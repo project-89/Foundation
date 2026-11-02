@@ -392,6 +392,10 @@ PROTECT_ABOVE = 0.4             # 1.6 x chance with 4 actions
 #       during it); on a reward s' = e^-LAM_R s, 0 in the fast-discharge limit. The organism integrates it in closed form
 #       (exact), so the proven gate (ConfidenceGate, ConfidenceSurpriseGate) holds unchanged; only the address moves
 #       from the computer's routing to the slot's own activity.
+#       "lit_routed" (11.173): as "lit", and the routed register too when it is not lit when the outcome arrives: the
+#       register whose answer the mouth gave always takes its outcome. 11.172's observe3, DEPTH 16 seed 105's dip path:
+#       under "lit" the young home's outcome missed it in 59 of 81 failures and reached the fillers' homes lit at the end
+#       of the recall instead, so its confidence, answer and row never learned that it fails there.
 #   `split_recency` "clock" (11.98): a split needs a reward within SPLIT_RECENT trials (a trial counter per memory, kept
 #       by the computer). "unit": a REWARD TRACE per slot, set to 1 when the slot is lit at a reward (a strong strike
 #       through the same channel) and leaking in the trajectory's time with RECENCY_TAU (SPLIT_RECENT presentations); a
@@ -400,7 +404,7 @@ PROTECT_ABOVE = 0.4             # 1.6 x chance with 4 actions
 #       records per memory (computed). False: no records test; a split is a surprise crossing of a recently rewarded
 #       memory (calibration 4, 11.98: what told R5 from the context world was the recency, not the cosine).
 # ---------------------------------------------------------------------------------------------------------------------
-EVIDENCE_ADDRESSES = ("routed", "lit")
+EVIDENCE_ADDRESSES = ("routed", "lit", "lit_routed")
 SPLIT_RECENCIES = ("clock", "unit")
 # THE CONTEXT COUPLINGS' OWN LENGTH AS THEIR CONSISTENCY: `context_rule` (2026-10-27, DESIGN 11.104).
 #   "normalized" (11.97-11.100): every context write is followed by rescaling each row to the context length, and the
@@ -1285,7 +1289,7 @@ class Organism:
         self.split_recent = None if split_recent is None else int(split_recent)
         if evidence_address not in EVIDENCE_ADDRESSES:
             raise ValueError(f"evidence_address must be one of {EVIDENCE_ADDRESSES}, not {evidence_address!r}")
-        if evidence_address == "lit" and evidence != "physical":
+        if evidence_address in ("lit", "lit_routed") and evidence != "physical":
             raise ValueError("evidence_address='lit' needs evidence='physical' (the slow units)")
         if split_recency not in SPLIT_RECENCIES:
             raise ValueError(f"split_recency must be one of {SPLIT_RECENCIES}, not {split_recency!r}")
@@ -1415,7 +1419,7 @@ class Organism:
         if gate_sharpness is not None and (write_gate != "bells" or not float(gate_sharpness) > 0.0):
             raise ValueError("gate_sharpness needs write_gate 'bells' and a positive exponent")
         self.gate_sharpness = None if gate_sharpness is None else float(gate_sharpness)
-        if failure_credit not in FAILURE_CREDITS or (failure_credit is not None and evidence_address != "lit"):
+        if failure_credit not in FAILURE_CREDITS or (failure_credit is not None and evidence_address not in ("lit", "lit_routed")):
             raise ValueError(f"failure_credit must be one of {FAILURE_CREDITS} (needs evidence_address 'lit')")
         self.failure_credit = failure_credit
         if gate_phase and (write_gate != "bells" or bell_omega is None or (bank_copies or 1) != 1):
@@ -1676,11 +1680,11 @@ class Organism:
         if getattr(self, "mouth_avoid", 0.0) > 0.0 and self.last_search_accepted:
             self._note_outcome_for_avoidance(corrected, action, rewarded)
         if rewarded and self._answer_young is not None and self.last_search_accepted:
-            for m in (slots if self.evidence_address == "lit" else [int(corrected)]):
+            for m in (slots if self.evidence_address in ("lit", "lit_routed") else [int(corrected)]):
                 self._answer_young[m], self._held_action[m] = False, int(action)   # `avoid_scope` above (11.144)
         if rewarded:
             if self.context_weight > 0.0 and self.last_search_accepted:
-                for m in (slots if self.evidence_address == "lit" else [int(corrected)]):
+                for m in (slots if self.evidence_address in ("lit", "lit_routed") else [int(corrected)]):
                     self._context_write(m)            # its context record: where its answer works (11.98)
                     self._last_rewarded[m] = self._trials
                     if self.split_recency == "unit":  # the reward trace's strike (11.103)
@@ -2302,7 +2306,8 @@ class Organism:
     def _outcome_address(self, register):
         """The slots an outcome reaches (THE SLOW UNITS' ADDRESS): [register] when routed; the slots lit now when "lit"
         (counted: how often that is not exactly the routed register)."""
-        if getattr(self, "evidence_address", "routed") != "lit":
+        mode = getattr(self, "evidence_address", "routed")
+        if mode not in ("lit", "lit_routed"):
             return [int(register)]
         lit = self._lit_now()
         stats = self.filing
@@ -2310,6 +2315,9 @@ class Organism:
         if lit != [int(register)]:
             stats.count_event("outcome_lit_none" if not lit else
                               "outcome_lit_multi" if len(lit) > 1 else "outcome_lit_other")
+        if mode == "lit_routed" and int(register) not in lit:      # (11.173): the answer's register takes its outcome
+            lit = list(lit) + [int(register)]
+            stats.count_event("outcome_routed_added")
         return lit
 
     def _lit_registers(self):
@@ -2354,7 +2362,7 @@ class Organism:
             self._gain_onset(learn, cue, mask)   # the context read at the cue's onset, held for the presentation
         elif eligibility:
             self._context_tag = self._context_now_vector().copy()     # the tag: the bells at the cue's onset
-        if learn and getattr(self, "evidence_address", "routed") == "lit" and self.body.key_weight is not None:
+        if learn and getattr(self, "evidence_address", "routed") in ("lit", "lit_routed") and self.body.key_weight is not None:
             # "in use" is a cache of the slot's own key trace (DESIGN 11.104): the race below reads the flag, so check,
             # at every learning search, that it says exactly "this slot's key trace has grown past its birth size"
             body = self.body

@@ -16094,3 +16094,29 @@ fall, its answer is not cut, its row is not written, so it keeps the trials. A l
 couplings are mutual, so during the recall the mouth's answer drives back into every register whose stored answer is that
 action; the fillers' homes with the same action light up and their inhibition takes the winner below the lit threshold.
 11.160's victim loop is this channel seen from the bystanders' side.
+
+## 11.173 The answer's register takes its outcome (development; committed before it runs; 17:48)
+
+**Why.** 11.172's observe3: under evidence_address "lit" the outcome reaches the registers lit at the end of the recall,
+and on DEPTH 16 seed 105's dip path the young home whose answer the mouth gave was not among them in 59 of its 81
+failures; the fillers' homes lit then took them. First principle (11.156): a failure's work is done on the coupling that
+erred. The register whose answer was given erred, whatever is lit when the verdict arrives. As a scaffold for an
+eligibility trace (a register that won the race and drove the recall carries the trace), the routed register is added
+to the lit set when it is not in it; everything "lit" reaches today is still reached (11.160's D2: the address cannot
+simply be switched to the winner, stage 2's filing rides on the lit set).
+
+**Built (organism.py; off by default; the evidence_address doc).** evidence_address "lit_routed": as "lit" at every site
+(the slow units, the young answers' holds, the key weights), and _outcome_address appends the routed register when it is
+not lit (counter: outcome_routed_added). Off, the paths are unchanged (the twin runs first and must pass).
+
+**Runs (development; XPSR; run-<this commit>; the noise thread; queued after 11.171's and 11.172's launches).**
+- the twin (must pass);
+- observe4 from t5300 on the dip path (as built; every outcome's lit set and routed register logged): how often the
+  routed register is missing from the lit set at failures and at successes, and whether the lit registers are homes
+  whose stored action is the action given (the mouth's back-drive, 11.172's guess);
+- C4: lit_routed from t5000 on the original noise streams; C5: lit_routed with row_fail "place";
+- DEPTH 16, full training (B6's protocol: 64 registers, bank 384, PER_COMBO 384), seeds 105-108, XPSR + lit_routed;
+- the Gate (11.164's XPSR config plus evidence_address "lit_routed"; life and controls; seeds 105-108).
+Lines: lit_routed fixes the DEPTH 16 line if the full trainings are at least 0.80 on 4 of 4 seeds (XPSR: 0.729, 0.852,
+0.841, 0.818), STABLE on each, and the Gate's R1-R5 pass on 4 of 4. Reported: C4's and C5's evaluations and counters, and
+observe4's read. A pass goes to the full re-screen of 11.164 (every depth, K = 8 and K = 32) before any claim.
