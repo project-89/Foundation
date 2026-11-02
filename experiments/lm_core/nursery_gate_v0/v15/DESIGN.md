@@ -16336,3 +16336,20 @@ the avoidance and the context depressions together, past what the sibling bar ca
 **11.175 complete (00:36; recorded 00:36).** lit_routed + VIG at DEPTH 16 seed 106: 0.625 (nulls 0.266, 0.229) against
 lit_routed alone 0.302 and XPSR 0.852: the vigilance softens the collapse on 106 but leaves both seeds far below XPSR
 (105: 0.359). With the 32-back runs (mean 0.544): neither of 11.175's reads holds.
+
+**11.176 complete: the safety line fails on seed 105 for both arms (00:49; recorded 00:49).** DEPTH 8 (d369, full): SOFT2
+0.820 and 0.878 (seeds 105-106; XPSR 0.956, 0.924: -0.136 and -0.046); SOFT3 0.852 and 0.927 (-0.104 and +0.003). Each arm
+misses by more than 0.05 on 105 only, so by the line neither is safe. The continuity line held for SOFT2 (the direct chain
+0.18 -> 0.30 mean, 3 of 4 seeds up; the hop 0.83-0.99) and not in substance for SOFT3. A caution about the guard: on seed
+105 at DEPTH 8 every change tried lands well below XPSR's 0.956 (tied rows 0.857, SOFT2 0.820, SOFT3 0.852, TSHORT 0.711),
+which is what a high draw of one noise path would look like. 11.177 measures that before the soft gap is judged further.
+
+## 11.177 How far a DEPTH 8 run moves on another noise path (a control for the guards; committed before it runs; 00:49)
+
+**Why.** The guards compare a changed organism with XPSR on the same seed, within 0.05. On one seed each, a path's luck
+counts against the change. history_world takes noise_tag (the body's and the bank's noise streams, the world and the
+training order unchanged), so XPSR itself can be rerun on other paths.
+**Runs.** XPSR, d369's history world at DEPTH 8, full training (64 registers, bank 384): seed 105 with noise_tag 1, 2 and 3;
+seed 106 with noise_tag 1 and 2. **Read** (no line; a calibration): the spread of XPSR's own evaluations on each seed. If
+seed 105's other paths fall well below 0.956, the guards' 0.05 on one path is too tight and they need several tags per
+seed (and 11.171's, 11.176's seed-105 misses are read against the spread); if they stay near 0.956, the misses stand.
