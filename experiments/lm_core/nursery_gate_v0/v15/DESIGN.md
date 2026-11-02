@@ -16332,3 +16332,7 @@ accepted), not from the sibling search. The Gate (XPSRV) holds: R1-R5 4 of 4 (22
 105: 0.359 (lit_routed alone 0.383; XPSR 0.729), contexts 0.45; sibling failures rose to 16,894 (11,654), context
 depressions 21,624 (13,624), avoiding recalls 3,080 (1,736): charging the answering register unsettles the protection,
 the avoidance and the context depressions together, past what the sibling bar can hold. Seed 106 is running.
+
+**11.175 complete (00:36; recorded 00:36).** lit_routed + VIG at DEPTH 16 seed 106: 0.625 (nulls 0.266, 0.229) against
+lit_routed alone 0.302 and XPSR 0.852: the vigilance softens the collapse on 106 but leaves both seeds far below XPSR
+(105: 0.359). With the 32-back runs (mean 0.544): neither of 11.175's reads holds.
