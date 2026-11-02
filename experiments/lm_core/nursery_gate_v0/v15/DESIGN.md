@@ -16506,3 +16506,26 @@ failures. Read so far: 11.143's failure again (with centered rows the answers ne
 is for FCC, C and FCG. The queue was reordered at 13:38 so FCG (no centering) runs first: the first runner was stopped
 (FCC 106, one minute in, stopped and requeued; FCGC 105 and FCC 105 left running, each under its own power guard), and
 p1181/run_1181b.sh runs FCG 105-107, FCC 106-107, C 105-107, then OBS.
+
+**11.181, FCGC complete: it does not lift 32 back (recorded 13:41).** Seed 105: 0.471 (nulls 0.219, 0.242). FCGC 0.471,
+0.297, 0.398 (mean 0.389) against from scratch 0.581, 0.503, 0.419 (mean 0.501): below on 3 of 3.
+
+**11.181, why FCGC's answers never settle (the traces; recorded 13:42).** A home's first 120 trials, its rewarded class or a
+failure: as built (SCRATCH_108) home 103 is rewarded in class 3 from its tenth trial on and keeps it through every
+misrouted failure, as does home 85 in class 2. Under FCGC (106) home 52 is rewarded five times in class 0, fails 16 times
+running, and is then rewarded in classes 3, 2, 3, 1, 3, 1, 2, 2, 3, 1, 0, 1, 1, 3, 0, 2, 3: its answer is cleared and
+wanders. The mechanism, from the rules: a failure counts against a sure home's answer only where its row lifts it (match
+at least gain_bar; elsewhere it is a sibling failure, the answer untouched), and two or three counted failures without a
+reward between them open its gate (the surprise grows by its confidence each time) and clear the answer. As built, the
+row's first failure write lowers its match EVERYWHERE (the shared part, 11.180), so every later failure elsewhere is a
+sibling failure until the next reward: the generalized mark is what protects the answer (and what multiplies the homes).
+With centered rows the mark stays local; the next misrouted failure lands where the noisy centered row reads at or above
+the bar, counts, and the gate opens. So in today's organism one mechanism carries both the churn and the answers'
+protection; centering removes both. A redesign that keeps marks local has to protect a sure answer some other way.
+
+**11.181, FCC 105 at chance, and the queue cut (recorded 14:06).** FCC (family_credit + row_center 32, no guard) seed 105:
+0.258 (nulls 0.229, 0.240; training targets 0.285): at chance, below FCGC on the same seed (0.471); 34 recruitment
+newborns (FCGC 24), answers rewarded in 2.2-2.3 classes per home. Family credit with centered rows fails in all four runs.
+FCC 106 and 107 are dropped (106 stopped four seconds in), and their lanes go to C (centering alone, the control that
+says whether centering by itself breaks the answers' protection) and OBS: p1181/run_1181c.sh from 14:06. FCG 105-107
+(no centering) run on, each under its own power guard.
