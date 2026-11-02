@@ -16391,3 +16391,14 @@ shallow practice. Traces: 11-13 target homes in the last quarter (from scratch 1
 to +0.77 in the evaluation (from scratch about +0.30), the best other row about 1.0-1.1 (from scratch about 1.6). STABLE
 on 105-107; 108's last eighth falls 0.109 below its best (0.78 to 0.67), just past the 0.10 line. Seed 105 still climbs
 in its last eighth (0.80): the quarter budget, not the curriculum, bounds it.
+
+**11.178: the soft gap's continuity costs context memory, on several paths (the runs ended 05:25; recorded 05:25).** DEPTH 8
+means over paths (each arm's tags 0-3 on seed 105, 0-2 on 106) against XPSR's (11.177): SOFT2 0.818 on 105 (0.820, 0.872,
+0.773, 0.805; XPSR 0.940: -0.122) and 0.887 on 106 (0.878, 0.867, 0.917; XPSR 0.915: -0.028); SOFT3 0.883 on 105 (0.852,
+0.922, 0.852, 0.906: -0.057) and 0.931 on 106 (0.927, 0.914, 0.951: +0.016). By the line (each seed's mean within 0.05)
+neither arm is safe: SOFT2 fails clearly on 105, SOFT3 by 0.007 on 105 and not on 106. Read with 11.176's Gate: the dose
+that carries the moment forward (depth 2: the direct chain 0.18 -> 0.30) costs about 0.12 of context memory on one seed;
+the dose that costs little (depth 3) carries nothing. Overlap through the registers competes with reading the context
+from the bells: the residue biases the next race toward the last winner, and the target's race should be decided by the
+context's echo. The full gap stays. Continuity across moments belongs to the bells and the beat (11.176's Why), or to a
+residue that does not enter the race (a priming of the bells' reading rather than of the registers).
