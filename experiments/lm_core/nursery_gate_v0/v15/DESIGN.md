@@ -16380,3 +16380,14 @@ round's targets are right at least 0.85 (at most 8 rounds, twice CURR's budget);
 128 registers, bank 768), traced; seeds 105-108 (studies/d383_curriculum/probe_trace.py, STAGES "8:u0.85:12:8"). Lines:
 CURRU lifts the failing seed if 105 reaches at least 0.683 (CURR 0.583 + 0.10), and keeps the rest if its mean over 105-108
 is at least CURR's (0.754). Reported: the rounds each seed needed, and the target homes in the last quarter.
+
+**11.179 HOLDS: a stage that runs until it has learned lifts the failing seed (the runs ended 04:56; recorded 04:57).**
+CURRU at 32 back: 0.818, 0.807, 0.706, 0.745 (seeds 105-108; nulls at most 0.260) against CURR's 0.583, 0.693, 0.880, 0.859
+and from scratch 0.581, 0.503, 0.419, 0.617. Seed 105 reaches 0.818 (the line 0.683) and the mean 0.769 is at least CURR's
+0.754: both lines hold. The worst seed rises from 0.583 to 0.706: the curriculum becomes reliable rather than lucky,
+though 107 and 108 land below their CURR runs. The DEPTH 8 stage took 4 rounds on 106 (0.880 at the stop), 5 on 107
+(0.896) and the cap of 8 on 105 (0.750) and 108 (its last rounds 0.734-0.802): 105, the slow learner, simply had twice the
+shallow practice. Traces: 11-13 target homes in the last quarter (from scratch 18-22), the target home's row match +0.54
+to +0.77 in the evaluation (from scratch about +0.30), the best other row about 1.0-1.1 (from scratch about 1.6). STABLE
+on 105-107; 108's last eighth falls 0.109 below its best (0.78 to 0.67), just past the 0.10 line. Seed 105 still climbs
+in its last eighth (0.80): the quarter budget, not the curriculum, bounds it.
