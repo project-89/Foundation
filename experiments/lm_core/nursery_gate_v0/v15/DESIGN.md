@@ -16133,3 +16133,14 @@ R1-R5 each pass on 4 of 4. Revise: the new answer 1.00 on every seed before and 
 11.164: 1.00, 1.00, 1.00, 0.79 and after a restart 0.83 on seed 108); A 1.00, 1.00, 1.00, 0.99; R6's direct chain 0.20,
 0.26, 0.01, 0.24 with the hop at 1.00, as before. Controls: shuffled A 0.20, 0.19, 0.35, 0.10 (XPSR 0.28, 0.45, 0.27, 0.42).
 The DEPTH 32 runs and the DEPTH 8 guards are running.
+
+**11.172 complete: the pairs cannot read the cascade, and "place" is set aside (18:53; recorded 18:53).** C3 (row_fail
+"place" from t5000, the original noise): 0.958 (nulls 0.227, 0.294; register 43's share of target 8 in the last 400
+trials 0.15; target 8 0.918; 18 place writes): one path, the same contingency as 11.169's C1. The pairs from t5300 (tags
+11-14), as built against "place": evaluations 0.826/0.875, 0.878/0.867, 0.932/0.953, 0.969/0.857; target 8 in the last
+400 trials 0.714/0.755, 0.776/0.801, 0.837/0.934, 0.847/0.837 (means 0.793 and 0.832); 43's share 0.105 and 0.107; 10-21
+place writes per run. As built dipped on none of the four paths (43 at most 0.14 of target 8), so by 11.172's own
+condition the pairs cannot read the cascade; and "place" cost 0.112 on tag 14. With observe3 (the rule's loop reaches 22
+of the dip's 81 failures; the channel is the outcome's address), row_fail "place" is set aside. What the pairs do show:
+the dip is rare among paths through the same state (none of 4 reseeds, nor 11.169's C2), so a fix is read on full
+trainings across seeds (11.173), not on one path.
