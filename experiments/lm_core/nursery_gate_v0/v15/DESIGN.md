@@ -16432,3 +16432,62 @@ shallow stage's rounds, the target homes in the last quarter. A reference for th
 seeds development never touched), not a claim: no from-scratch run at this budget on these seeds. Read: a mean of at
 least 0.85 is the bar a from-scratch organism has to meet; a mean near the quarter's 0.769 says the quarter budget did
 not bound the curriculum.
+
+## 11.181 The family learns from every outcome, and the family is searched before a new home (built; a development screen; committed before it runs; 10:48)
+
+**Why (11.180 and more groundwork; studies/d384_family_credit/groundwork, read-only and offline).**
+- The onset readings at 32 back share most of themselves: the cosine between two readings of different contexts is
+  0.53, of the same context 0.62, and the mean reading holds 0.54 of a reading's energy (SCRATCH_108, CURRU 105). With
+  the delta row at rate 0.5 one failure write moves a row to about -0.27 on EVERY other context (marked, below -0.15)
+  and one reward to about +0.27 everywhere (nearly the full lift, 0.30); a newborn's imprint matches every context at
+  about 0.53. So a failure marks a home everywhere (the next sibling search finds every sibling marked and makes a
+  spare), and a rewarded or newborn home is lifted everywhere (it wins the other classes' contexts and fails there; an
+  unsure home's answer wanders). homes.py on SCRATCH_108: target 9 settled into four specialists (right 0.90-0.94 in
+  their class); target 8 went through 14 homes, most rewarded in two to four classes.
+- Offline with ideal filing (emulate32.py: one home per target and class, answers fixed, d374's bar race): only the
+  winner writes 0.87-0.94; family credit (below) 0.91-0.97, equal to an oracle teaching every home its own +-1; rows
+  centered on the target's running mean lower family credit (0.80-0.93). With the filing right the rows separate the
+  classes; the organism's loss (0.42-0.62 from scratch) is in the filing.
+- A rough model of the filing (emulate_filing.py: the bar race, first_sure, the sibling search with marked exclusion,
+  imprints, home-gated failures, the gate's opening, unsure answers explored; on the real readings, resampled):
+  as built 0.74-0.90 with 10-15 homes per target; family credit alone 0.80-0.88 with more homes (16-17); the guard
+  alone 0.80-0.89 (9-11); centered rows (row_center 32) 0.95-0.98 (6); family credit with centered rows 0.95-0.97
+  (4-5 homes, the ideal 4); all three 0.95-0.97 (4). Qualitative only: its answers settle more easily than the
+  organism's, and 11.143's offline emulation also favoured centering where the organism (FS4RXOST) disagreed.
+
+**Built (organism.py; each off by default; the doc blocks at `family_credit`, `recruit_guard`, `count_births`).**
+- family_credit "answer": every other slot of the cue's family (in use, key at or above its bar for the cue) that is
+  sure of its answer learns its row from the outcome by whether its OWN answer would have been right (the produced
+  action's share of its answer couplings' power over the four orthogonal action codes, at least 1/2): same answer ->
+  +1 on a reward, -1 on a failure; another answer -> -1 on a reward, unwritten on a failure. The outcome's address is
+  written as built (only the slots outside it are added). Run before the evidence gate acts, from the outcome's state.
+- recruit_guard "family": the sibling search's recruitment race is run among the viable family only (in use, key at or
+  above its bar, not the failing slot, drop 0 at the onset); with none viable a spare is raced for, unless the family's
+  newest slot is within its fair chance (FAIR_CHANCE = 32 of the family's usual gaps since its birth): then no race.
+- count_births: newborns counted by the race that made them (born_race, born_novelty, born_recruit, born_split).
+- Centered rows are 11.143's `row_center` (with 1883633ab's fix), unchanged.
+- history_world.py keeps the new counters and the recruitment's (carved_events, no_accept, novelty_races, sibling_*).
+- Checks before the runs: the twin on the working tree identical to this commit (options off), and a training-only
+  smoke with all three options (studies/d384_family_credit/quick_smoke.py, DEPTH 16, 200 trials): no errors. At trial 160: family credit wrote 54 rows up, 31 down and 10 at failures (71 family members skipped, unsure); the guard ran 6 family races (6 existing siblings recruited) and 4 spare races (4 newborns) and waited 26 times; births by race 14, novelty 13, recruitment 4. Found by the smoke and fixed before this commit: the guard's spare race at BRANCH_QUENCH alone let a quenched sibling out-shine unlit spares in 5 of 8 races (an in-use winner was taken as familiar), so the guard now names who may take the trial and quenches as the split's race of spares (SPLIT_QUENCH): 0 of 4. The twin (options off): 15 passed (929 s) on the working tree before those two edits, which act only with recruit_guard on; the runner repeats it on the snapshot
+
+**The screen (development; 32 back from scratch, a quarter: PER_COMBO 96, 128 registers, bank 768; XPSR + count_births;
+traced through d383's probe_trace.py with no stages; seeds 105-107; from a snapshot of this commit; up to four lanes
+beside 11.180's reference, under the power guard; p1181/run_1181.sh).**
+- FCGC: family_credit + recruit_guard + row_center 32 (the joint redesign, centered rows);
+- FCC: family_credit + row_center 32 (no guard);
+- C: row_center 32 alone (11.143's option on XPSR);
+- FCG: family_credit + recruit_guard (the joint redesign as first proposed, rows as built);
+- OBS (last): XPSR as built with count_births, seed 105: must reproduce from scratch's 0.581 exactly; the births by path.
+
+**Lines (written before the runs).** An arm LIFTS 32 BACK FROM SCRATCH if its mean over seeds 105-107 is at least 0.75
+(the curriculum's quarter means were 0.754 and 0.769; from scratch 0.501) and it is above from scratch on 3 of 3
+(0.581, 0.503, 0.419), nulls at most 0.30. Reported for every run: the evaluation and nulls, STABLE (from the third
+eighth no eighth more than 0.10 below an earlier best), the target homes in the last quarter, the births by path, and
+family.py's statistics (the family's top row a right-class home; the best right-class row's lead).
+The best qualifying arm (highest mean) goes to the confirmation, preregistered when the screen reports: 32 back seed
+108 (from scratch 0.617), DEPTH 16 at the full training on seeds 105-108 (at least 0.80 on 4 of 4 and STABLE; XPSR
+0.729, 0.852, 0.841, 0.818: the dip line), DEPTH 2, 4 and 8 within 0.05 of XPSR's means over three noise paths on 105
+and 106 (11.177), the Gate's R1-R5 on 4 of 4, and the K = 32 and K = 8 worlds. No claim before fresh seeds.
+Expected: FCGC and FCC above the line if centering works in today's organism (its reading is pooled and floored and its
+answers steadier than 11.143's); FCG near from scratch or a little above; C between. If none qualifies, the next
+question is the organism's answer dynamics (11.143's lesson), not the rows.

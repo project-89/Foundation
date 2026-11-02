@@ -614,6 +614,38 @@ CLAIM_RATE = 3.0            # per presentation: a claim made at the end of one p
 #   repeat (the Gate's), no row stays marked from one reading to the next, and the option does nothing. Physics: the
 #   race's own quench, applied to each slot by its own row's output while the recruitment broadcast lasts; local.
 RECRUIT_EXCLUDES = ("none", "marked")
+# `family_credit` (11.181; None as built; context_mode "gain", evidence "physical"): THE FAMILY LEARNS FROM EVERY OUTCOME.
+#   As built a row is written only on the trials its slot is in the outcome's address (lit), so at 32 back a target
+#   home's row hears one in six to nine of its target's trials, and the family's top row is a right-class home only
+#   0.54-0.61 of the time from scratch (11.180). "answer": every other slot of the cue's family (in use, its key at or
+#   above its acceptance bar for this cue) that is sure of its answer (confidence at least sure_line) learns its row
+#   from this outcome by whether its OWN answer would have been right. Its answer's agreement with the produced action
+#   is the produced action's share of its answer couplings' power over the four action codes (orthogonal), the power
+#   the mouth, holding the produced action, sends back into it: same answer (share at least 1/2) -> toward +1 on a
+#   reward and -1 on a failure; another answer -> toward -1 on a reward (only one action is right), unwritten on a
+#   failure (one of the others is right). The outcome's address is written as built. Physics: a three-factor rule:
+#   the cue's drive (the key) and the mouth's back-drive (the answer) meet at the slot, and the broadcast outcome sets
+#   the sign of the row's change on the onset reading it holds (11.160's "contribution" eligibility, extended to the
+#   whole family; 11.143's offline "oracle teacher", reward-only).
+FAMILY_CREDITS = (None, "answer")
+# `recruit_guard` (11.181; None as built; gain_split "sibling"): SEARCH THE FAMILY BEFORE A NEW HOME. "family": the
+#   sibling search's recruitment race is run among the cue's viable family only (in use, key at or above its bar, not
+#   the failing slot, its row not marking this context: drop 0 at the onset); spares and other cues' slots sit it out
+#   (BRANCH_QUENCH). Only when no sibling is viable is a spare raced for (every slot in use quenched as in the split's
+#   race of spares, SPLIT_QUENCH x BRANCH_QUENCH). A winner outside those allowed takes nothing (counted: guard_unlit; at
+#   BRANCH_QUENCH alone a quenched sibling out-shone unlit spares in 5 of 8 spare races in the smoke, at SPLIT_QUENCH 0 of
+#   4). And a newborn has a fair chance first: while the family's newest slot is within FAIR_CHANCE of its cue's usual
+#   gaps of its birth, no spare is raced for (the search returns none; the failing slot keeps its trial uncut, as the
+#   sibling search's "none").
+#   An adaptive-resonance search (category search before recruitment), with one young category per family at a time.
+#   Physics: the recruitment broadcast's quench, applied to each slot by its own key and row (as recruit_exclude), and
+#   a newborn's openness holding the cue's novelty for a while.
+RECRUIT_GUARDS = (None, "family")
+FAIR_CHANCE = 32            # a newborn's fair chance, in its cue's usual gaps (32 presentations of a target is about
+#                             four of each of its eight contexts)
+# `count_births` (11.181; False as built): count every newborn by the race that made it (born_race: a spare won the cue's
+#   own race; born_novelty: the novelty race after an unaccepted winner; born_recruit: the sibling search's race;
+#   born_split: a context split). Counters only: nothing else changes.
 # `deep_floor` f (d358; gain_rule "bar" only; None as built): EXTINCTION DEEPENS WITH REPEATED ERRORS. Past the floor's
 #   corner the gain keeps falling with the row's evidence: deep = clip((-W.a - deep_bar) / deep_ramp, 0, 1) takes it
 #   from 1 - g toward f. With the delta row (rate 0.5) one failure write from a neutral row reads W.a = -0.5, and the gain
@@ -1165,6 +1197,11 @@ class Organism:
     row_tie = None
     sibling_bar = None
     recency_break = None
+    family_credit = None
+    recruit_guard = None
+    count_births = False
+    _born_t = None
+    _birth_path = None
     _recency_pending = None
     strike_depression = 0.0
     strike_recovery = 50.0
@@ -1204,7 +1241,8 @@ class Organism:
                  strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
                  recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0, place_judge=None, gate_sharpness=None, failure_credit=None, bell_omega=None, gate_phase=False,
                  bank_copies=None, read_floor=None, row_rpe=False, read_floor_source="band", read_pool=None,
-                 read_value="hard", read_pool_prior=0.0, recency_break=None, row_tie=None):
+                 read_value="hard", read_pool_prior=0.0, recency_break=None, row_tie=None, family_credit=None,
+                 recruit_guard=None, count_births=False):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1462,6 +1500,19 @@ class Organism:
         if recency_break not in (None, "clip") or (recency_break is not None and recency_period is None):
             raise ValueError("recency_break must be None or 'clip' (with recency_period)")
         self.recency_break = recency_break                                     # `recency_break` above (11.152)
+        if family_credit not in FAMILY_CREDITS or (family_credit is not None and (
+                context_mode != "gain" or evidence != "physical")):
+            raise ValueError(f"family_credit must be one of {FAMILY_CREDITS} (needs context_mode 'gain' and evidence "
+                             "'physical')")
+        self.family_credit = family_credit                                     # `family_credit` above (11.181)
+        if recruit_guard not in RECRUIT_GUARDS or (recruit_guard is not None and (
+                context_mode != "gain" or gain_split != "sibling" or evidence != "physical")):
+            raise ValueError(f"recruit_guard must be one of {RECRUIT_GUARDS} (needs context_mode 'gain', gain_split "
+                             "'sibling' and evidence 'physical')")
+        self.recruit_guard = recruit_guard                                     # `recruit_guard` above (11.181)
+        self.count_births = bool(count_births)                                 # `count_births` above (11.181)
+        if self.recruit_guard is not None:
+            self._born_t = np.full(self.body.registers, -np.inf)               # never born in this life: no chance held
         if not (0.0 <= strike_depression < 1.0) or not strike_recovery > 0.0 or (
                 strike_depression > 0.0 and not (self.bank and bank_source == "slots")):
             raise ValueError("strike_depression must be in [0, 1) (> 0 only with a slots bank) and strike_recovery > 0")
@@ -1656,6 +1707,8 @@ class Organism:
         c_before = {m: (float(conf[m]) if conf is not None else 0.0) for m in slots}
         if getattr(self, "row_rpe", False):           # `row_rpe` above (11.151): each slot's surprise at this outcome
             self._rpe = {m: (1.0 if rewarded else 0.0) - c_before[m] for m in slots}
+        if getattr(self, "family_credit", None) is not None and accepted and self._gain_match is not None:
+            self._family_credit(cue, mask, rewarded, slots)      # `family_credit` above (11.181): before the gate acts
         corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
         if getattr(self, "row_rule", "rewarded") in ("contrastive", "delta") and accepted and not rewarded:
             fail_log = getattr(self, "_row_fail_log", None)          # a probe's hook (a list), absent as built
@@ -1987,6 +2040,40 @@ class Organism:
         sd = np.maximum(np.sqrt(var), PLACE_SD_FLOOR)
         z = (body.place_mean - cos) / sd
         return float(np.clip(2.0 - z[others], 0.0, 1.0).max())
+
+    def _family_credit(self, cue, mask, rewarded, slots):
+        """`family_credit` "answer" (11.181): every other sure slot of the cue's family learns its row from this outcome by
+        whether its own answer would have been right (the doc above). `slots`: the outcome's address, written as
+        built and skipped here. Each slot's answer is read from its couplings into the mouth: the produced action's
+        share of their power over the four (orthogonal) action codes."""
+        body, f = self.body, self.filing
+        conf = f.confidence
+        if conf is None or self._produced_action is None:
+            return
+        k = keys.all_key_matches(body.C, body, keys.cue_pattern(np.ravel(cue), np.ravel(mask).astype(bool)))
+        codes = np.exp(1j * np.asarray(self.action_codes, dtype=float))
+        codes = codes / np.linalg.norm(codes, axis=1, keepdims=True)
+        mouth, a = self._mouth_units, int(self._produced_action)
+        skip = set(int(m) for m in slots)
+        for m in np.flatnonzero(f.in_use):
+            m = int(m)
+            if m in skip or k[m] < f.acceptance_bar(m):
+                continue
+            if float(conf[m]) < self.sure_line:
+                f.count_event("family_unsure")
+                continue
+            A = body.C[np.ix_(mouth, body.register_units(m))]
+            p = np.sum(np.abs(codes.conj() @ A) ** 2, axis=1)      # each action's power in m's answer
+            total = float(p.sum())
+            if total <= 0.0:
+                continue
+            same = float(p[a]) / total >= 0.5
+            if rewarded:
+                self._gain_write(m, 1.0 if same else -1.0)
+                f.count_event("family_up" if same else "family_down")
+            elif same:
+                self._gain_write(m, -1.0)
+                f.count_event("family_fail")
 
     def _sibling_failure(self, m):
         """gain_split "sibling": slot m is sure of its answer (confidence at least sure_line) and its row has not
@@ -2592,9 +2679,11 @@ class Organism:
             winner = self._winner(samples)
         return self._finish_search(winner, accepted, quench, samples, resets, familiar)
 
-    def _race_decided_search(self, cue2, mask2, rng, exclude, extra=None):
+    def _race_decided_search(self, cue2, mask2, rng, exclude, extra=None, allowed=None):
         """A LEARNING SEARCH WITH familiarity="race" (FAMILIARITIES above): the race decides familiar or new. `extra`:
-        more excitability offsets for this race (recruit_exclude "marked")."""
+        more excitability offsets for this race (recruit_exclude "marked"). `allowed` (recruit_guard, 11.181): who may
+        take the trial, a set of slots in use (each must also pass its bar) or "spares"; a winner outside it takes
+        nothing, and no novelty race follows."""
         body, filing = self.body, self.filing
         cue, mask = cue2[0], mask2[0]
         excluded = exclude
@@ -2605,6 +2694,16 @@ class Organism:
             offset = offset + extra
         _, samples = self._compete(cue2, mask2, offset, rng, first=True)
         winner = self._winner(samples)
+        if allowed is not None:                             # `recruit_guard` above (11.181)
+            if allowed == "spares":
+                accepted, familiar = bool(not filing.in_use[winner] and winner not in excluded), False
+            else:
+                accepted = bool(winner in allowed and keys.key_match(body.C, body.register_units(winner), body.width,
+                                                                     cue, mask) >= filing.acceptance_bar(winner))
+                familiar = accepted
+            if not accepted:
+                filing.count_event("guard_unlit")
+            return self._finish_search(winner, accepted, np.zeros(body.n_units), samples, 0, familiar)
         familiar = (bool(filing.in_use[winner]) and winner not in excluded
                     and keys.key_match(body.C, body.register_units(winner), body.width, cue, mask)
                     >= filing.acceptance_bar(winner))
@@ -2626,7 +2725,13 @@ class Organism:
                 _, samples = self._compete(cue2, mask2, novelty, rng, first=False)
                 winner = self._winner(samples)
                 accepted = not filing.in_use[winner] and winner not in excluded
-        return self._finish_search(winner, accepted, np.zeros(body.n_units), samples, 0, familiar)
+                if self._birth_path is None and getattr(self, "count_births", False):
+                    self._birth_path = "novelty"                  # `count_births` above (11.181): reset just below
+        try:
+            return self._finish_search(winner, accepted, np.zeros(body.n_units), samples, 0, familiar)
+        finally:
+            if self._birth_path == "novelty":
+                self._birth_path = None
 
     def _context_now_vector(self):
         """The bells as the context hears them: through the loss channel, relative to their slow average."""
@@ -2947,17 +3052,59 @@ class Organism:
             body = self.body                          # `recruit_exclude` above (d358): the marked sit the race out
             extra = np.zeros(body.n_units)
             extra[body.first_hidden:] = -BRANCH_QUENCH * np.repeat(self._gain_drop, len(body.register_units(0)))
+        allowed = None
+        if getattr(self, "recruit_guard", None) is not None:
+            guard = self._guard_offsets(cue2, mask2, int(parent))     # `recruit_guard` above (11.181)
+            if guard is None:
+                filing.count_event("recruit_none")
+                return None
+            extra, allowed = guard
         self._recruiting = True
+        self._birth_path = "recruit"
         try:
-            winner = self._race_decided_search(cue2, mask2, None, {int(parent)}, extra=extra)
+            winner = self._race_decided_search(cue2, mask2, None, {int(parent)}, extra=extra, allowed=allowed)
         finally:
             self._recruiting = False
+            self._birth_path = None
         if not self.last_search_accepted or winner == parent:
             filing.count_event("recruit_none")
             return None
         filing.count_event("recruits_existing" if was_in_use[winner] else "recruits_new")
         filing.last_used[winner] = filing.clock
         return winner
+
+    def _guard_offsets(self, cue2, mask2, parent):
+        """`recruit_guard` "family" (11.181): the recruitment race's offsets (per unit) and who may take the trial (the
+        viable slots, or "spares"), or None when the race must not run. The viable family (in use, key at or above its
+        bar for this cue, not the failing slot, its row's drop 0 at this onset) races alone. With none viable a spare
+        is raced for (every slot in use quenched as the split quenches them, SPLIT_QUENCH), unless the family's newest
+        slot is still within its fair chance (FAIR_CHANCE of the family's usual gap since its birth). A winner outside
+        those allowed takes nothing."""
+        body, f = self.body, self.filing
+        k = keys.all_key_matches(body.C, body, keys.cue_pattern(np.ravel(cue2[0]), np.ravel(mask2[0]).astype(bool)))
+        drop = getattr(self, "_gain_drop", None)
+        drop = np.zeros(body.registers) if drop is None else np.asarray(drop, float)
+        family = [int(m) for m in np.flatnonzero(f.in_use) if k[m] >= f.acceptance_bar(int(m))]
+        viable = [m for m in family if m != parent and drop[m] <= 0.0]
+        slot_q = np.full(body.registers, -BRANCH_QUENCH)
+        if viable:
+            slot_q[viable] = 0.0
+            allowed = set(viable)
+            f.count_event("guard_family")
+        else:
+            members = sorted(set(family) | {int(parent)})
+            newest = max(members, key=lambda m: float(self._born_t[m]))
+            period = getattr(body, "cue_period", None)
+            gap = max(float(period[m]) for m in members) if period is not None else PRESENTATION_TU
+            if float(self.substrate.elapsed) - float(self._born_t[newest]) < FAIR_CHANCE * gap:
+                f.count_event("guard_waits")
+                return None
+            slot_q = np.where(f.in_use, -SPLIT_QUENCH * BRANCH_QUENCH, 0.0)    # the split's race of spares (11.98)
+            allowed = "spares"
+            f.count_event("guard_spare")
+        extra = np.zeros(body.n_units)
+        extra[body.first_hidden:] = np.repeat(slot_q, len(body.register_units(0)))
+        return extra, allowed
 
     def _context_learned_vector(self):
         """The bells as the context LEARNS them (CONTEXT_LEARNINGS above): now ("late"), or the trial's eligibility tag
@@ -3044,10 +3191,12 @@ class Organism:
         accepted = not filing.in_use[winner]
         # gain mode (gain_split "crossing"): the newborn is born into this context, which is foreign to its parent
         self._recruiting = getattr(self, "context_mode", "drive") == "gain"
+        self._birth_path = "split"                              # `count_births` above (11.181)
         try:
             new = self._finish_search(winner, accepted, np.zeros(body.n_units), samples, 0, False)
         finally:
             self._recruiting = False
+            self._birth_path = None
         if not accepted:
             return None
         if parent is not None and self.split_inherit:
@@ -3116,6 +3265,11 @@ class Organism:
         if accepted:
             stats["carved_events"] += int(not self.filing.in_use[winner])
             self._newborn = bool(not self.filing.in_use[winner])
+            if self._newborn:
+                if self._born_t is not None:                     # `recruit_guard` above (11.181): the fair chance
+                    self._born_t[int(winner)] = float(self.substrate.elapsed)
+                if getattr(self, "count_births", False):          # `count_births` above (11.181)
+                    self.filing.count_event("born_" + (self._birth_path or "race"))
             if self._newborn and self._answer_young is not None:    # `avoid_scope` above (11.144)
                 self._answer_young[int(winner)], self._held_action[int(winner)] = True, -1
             if self._newborn and getattr(self, "born_open", False):      # `born_open` above (d362)
