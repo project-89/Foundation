@@ -16529,3 +16529,36 @@ newborns (FCGC 24), answers rewarded in 2.2-2.3 classes per home. Family credit 
 FCC 106 and 107 are dropped (106 stopped four seconds in), and their lanes go to C (centering alone, the control that
 says whether centering by itself breaks the answers' protection) and OBS: p1181/run_1181c.sh from 14:06. FCG 105-107
 (no centering) run on, each under its own power guard.
+
+**11.181, FCG: well above from scratch on every seed, short of the line (recorded 16:30).** family_credit + recruit_guard,
+rows as built, 32 back, a quarter: 0.719 (nulls 0.190, 0.253), 0.667 (0.185, 0.232), 0.458 (0.292, 0.255) on seeds
+105-107 (mean 0.615) against from scratch 0.581, 0.503, 0.419 (mean 0.501): above on 3 of 3 (+0.138, +0.164, +0.039),
+but the mean is under the line's 0.75, so FCG does not LIFT 32 BACK by 11.181's line, and no arm goes to the
+confirmation. Every run is still climbing when the quarter ends (eighths 0.28 ... 0.64; 0.34 ... 0.77; 0.26 ... 0.55;
+STABLE on 3 of 3 by both definitions). The traces: in the last quarter the target reaches a home of its own class 0.73,
+0.91 and 0.71 of the time (from scratch 0.62-0.67, the curriculum 0.76-0.85), each home is rewarded in 1.48, 1.17 and
+1.82 classes, and the family's top row is a right-class home 0.68, 0.54 and 0.55 of the time; target homes in the last
+quarter 29, 25 and 29 (more than from scratch's 18-22: duplicates of one answer learn the same rows under family credit
+and do no harm). The family credit's writes are mostly "not here" (down 5,358-7,111, up 738-910, at failures 758-968).
+The early quarters are where FCG loses time: answers still wander (rewarded classes per home 2.3-2.4 in the first
+quarter). C 106 and 107 were stopped four minutes in (16:30) to free lanes for 11.182; C 105 runs on, and the other two
+are run only if its result leaves the centering question open.
+
+## 11.182 FCG with newborns that avoid the family's answers, and family credit alone (development; committed before it runs; 16:30)
+
+**Why.** FCG (11.181) is the first change since the curriculum to lift 32 back from scratch on every seed (+0.11 mean),
+and it is still climbing at the quarter's end; it loses its early quarters to answers that wander while the families
+form, and it makes many homes. avoid_scope "family" (11.144, built) has a young home avoid the answers its family
+already holds and keep its answer from its first reward (the sibling search's ideal: a newborn learns an answer no
+sibling has). And whether the guard carries part of FCG's gain is asked by family credit alone.
+
+**Runs (from a snapshot of this commit; the code as 11.181's; p1182/run_1182.sh; lanes as they free, beside 11.180's
+reference and 11.181's last runs).** 32 back from scratch, a quarter (PER_COMBO 96, 128 registers, bank 768), XPSR +
+count_births, traced, seeds 105-107:
+- FCGA: family_credit + recruit_guard + avoid_scope "family";
+- FC: family_credit alone.
+**Lines (written before the runs).** FCGA improves on FCG if its mean is at least FCG's plus 0.05 (0.665) with no seed
+more than 0.05 below FCG's. The guard carries part of the gain if FC's mean is more than 0.05 below FCG's; otherwise the
+simpler arm (FC) is preferred. 11.181's line (mean at least 0.75, above from scratch on 3 of 3) stays the bar for the
+confirmation; an arm at or above it goes there (11.181's list), and an arm under it but above FCG goes to the full
+training on one seed beside a from-scratch run at the same budget.
