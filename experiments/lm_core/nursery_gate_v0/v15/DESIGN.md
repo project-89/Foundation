@@ -16127,3 +16127,9 @@ mean 0.647 against 0.719 (the line: 2 of 3 and a mean of at least 0.769). The DE
 0.622, 0.849, 0.866), but the extra stage did not carry to 32 back on 105 or 107. Moving the rows across the bands one
 stage at a time is not what the curriculum's gain needs; 11.171's tied rows test the band shift directly. 11.170 is
 complete: (a) holds (4 of 4), (b) reproduces exactly, (c) fails, (d) set 11.169's rule aside and led to 11.172-11.173.
+
+**11.171, the Gate guard holds (18:01; recorded 18:01).** XPSR + row_tie "slow" (XPSRT), life and controls, seeds 105-108:
+R1-R5 each pass on 4 of 4. Revise: the new answer 1.00 on every seed before and after a restart, the old 0.00 (XPSR in
+11.164: 1.00, 1.00, 1.00, 0.79 and after a restart 0.83 on seed 108); A 1.00, 1.00, 1.00, 0.99; R6's direct chain 0.20,
+0.26, 0.01, 0.24 with the hop at 1.00, as before. Controls: shuffled A 0.20, 0.19, 0.35, 0.10 (XPSR 0.28, 0.45, 0.27, 0.42).
+The DEPTH 32 runs and the DEPTH 8 guards are running.
