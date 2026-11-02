@@ -16188,3 +16188,9 @@ outcome 123 times. Training by hundreds 0.86, 0.91, 0.66, 0.64, 0.80, 0.91, 0.92
 after the change and a fall at the end. One path (the contingency of 11.169-11.172 applies: any change leaves the dip
 path), but a warning: charging the winner moves more than the dip (11.160's D2: the filing rides on the lit set). The
 full trainings and the Gate stay the read.
+
+**11.173, C5: lit_routed with "place" on the dip path (19:30; recorded 19:30).** 0.771 (nulls 0.245, 0.266) against C0's
+0.729, but target 8 right only 0.43 in the last 400 trials (C0 0.648) though register 43 serves 8% of it: target 8 fails
+through other homes. Both mid-training switches of the address (C4, C5) unsettle the organism; whether that is the switch
+(a body adapted for 5,000 trials to one address, then charged by another) or the address itself is for the full
+trainings, which use it from the first trial.
