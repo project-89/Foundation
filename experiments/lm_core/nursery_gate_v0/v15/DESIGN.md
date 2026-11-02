@@ -16211,3 +16211,10 @@ bands carry more than one trial at short depths, which the theorem's scope (one 
 **11.173, the Gate holds with lit_routed (20:03; recorded 20:04).** XPSRR: R1-R5 4 of 4 seeds, every number identical to
 XPSR's (11.164): in the Gate's worlds the answering register is presumably lit at its outcome, so the added address never
 acts there. The DEPTH 16 full trainings (seeds 105-108) are running.
+
+**11.174: the twin and C6 (20:53; recorded 20:53).** The twin on c9a334d5b (options off): 15 passed. C6 (evidence_address
+"race" from t5000, the original noise streams): 0.839 (nulls 0.245, 0.253; contexts 1.00) against C0's 0.729 and C4's
+0.576; register 43 serves none of target 8 in the last 400 trials, but target 8 is right only 0.633 there (C0 0.648),
+spread over six homes (4, 14, 19, 24, 63, 57); target 9 0.922. Training by hundreds 0.86, 0.90, 0.76, 0.79, 0.74, 0.74,
+0.80, 0.73, 0.75, 0.83, 0.72, 0.955 (unsettled after the switch, as C4 and C5). Counters: the race-end set held other or
+several registers 352 and 934 times in 19,448 presentations. One path; the full trainings are the read.
