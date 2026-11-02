@@ -16322,3 +16322,13 @@ XPSR's 0.25, 0.24, 0.01, 0.21: higher on 3 of 4, so the line's letter holds, but
 no real change. The hop 0.99, 1.00, 1.00, 0.98. Read across the arms, a dose-response: the 2% head start (depth 3) leaves
 chaining as it was; the 6.5% (depth 2) lifts the direct chain to a mean of 0.30 (from 0.18) and costs the hop a little
 (0.83-0.99). Both soft gaps bring seed 108's revision to 1.00 (XPSR 0.79). DEPTH 8 guards for both arms are running.
+
+**11.175: vigilance does not lift 32 back, nor rescue lit_routed (the runs ended 23:58; recorded 23:59).** VIG (XPSR +
+sibling_bar -0.15) at DEPTH 32, a quarter: 0.573, 0.609, 0.451 (seeds 105-107; nulls at most 0.258) against from scratch
+0.581, 0.503, 0.419: above on 2 of 3, mean 0.544 under the line's 0.60: FAILS. Target homes in the last quarter 19, 18, 16
+against 18, 19, 20 from scratch (fewer on the two seeds that rose, none near the curriculum's 10); recruits_new 24 on 105
+(from scratch 23): at 32 back the new homes come mostly from ordinary recruitment (a spare made home when no home is
+accepted), not from the sibling search. The Gate (XPSRV) holds: R1-R5 4 of 4 (22:52). lit_routed + VIG at DEPTH 16 seed
+105: 0.359 (lit_routed alone 0.383; XPSR 0.729), contexts 0.45; sibling failures rose to 16,894 (11,654), context
+depressions 21,624 (13,624), avoiding recalls 3,080 (1,736): charging the answering register unsettles the protection,
+the avoidance and the context depressions together, past what the sibling bar can hold. Seed 106 is running.
