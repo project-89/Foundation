@@ -16491,3 +16491,18 @@ and 106 (11.177), the Gate's R1-R5 on 4 of 4, and the K = 32 and K = 8 worlds. N
 Expected: FCGC and FCC above the line if centering works in today's organism (its reading is pooled and floored and its
 answers steadier than 11.143's); FCG near from scratch or a little above; C between. If none qualifies, the next
 question is the organism's answer dynamics (11.143's lesson), not the rows.
+
+**11.181, the twin on the snapshot (11:13).** run-737fa7a98 (options off): 15 passed (1,501 s). The screen's FCGC runs
+started at 10:49-10:51; FCC, C, FCG and OBS follow as lanes free.
+
+**11.181, FCGC fails (recorded 13:39; development).** family_credit + recruit_guard + row_center 32 at 32 back, a quarter:
+seed 106 0.297 (nulls 0.237, 0.271), seed 107 0.398 (0.255, 0.250), against from scratch 0.503 and 0.419; seed 105 in its
+evaluation, its training targets 0.390 (106: 0.286, 107: 0.299; chance 0.25). Training by eighths stays at 0.21-0.39
+throughout. The homes do not settle: 9-11 per target, each rewarded in 2.2-2.3 classes in the last quarter and right in
+its main class only 0.50-0.53 (as built 0.80-0.95, 11.180); the family's top row is a right-class home 0.41-0.42 of the
+time. Counters (106, 107): births by race 27/31, novelty 23/20, recruitment 24/23; sibling failures 184/192; the guard
+raced the family 48/56 times, spares 24/23, waited 38/48; family credit 7,749/11,978 up, 1,978/1,506 down, 470/655 at
+failures. Read so far: 11.143's failure again (with centered rows the answers never sort out); which option carries it
+is for FCC, C and FCG. The queue was reordered at 13:38 so FCG (no centering) runs first: the first runner was stopped
+(FCC 106, one minute in, stopped and requeued; FCGC 105 and FCC 105 left running, each under its own power guard), and
+p1181/run_1181b.sh runs FCG 105-107, FCC 106-107, C 105-107, then OBS.
