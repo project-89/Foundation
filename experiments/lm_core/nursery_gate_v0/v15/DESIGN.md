@@ -16157,3 +16157,25 @@ registers whose stored action it is, through the mutual couplings, lighting them
 directly: the produced action was not logged. lit_routed (running) puts the answering register back and leaves the leak;
 the address the physics suggests is the registers lit when the race ended (the decision, before the mouth's back-drive),
 a next option once 11.173 reads.
+
+## 11.174 The outcome reaches the race's participants (development; committed before it runs; 19:23)
+
+**Why.** 11.173's observe4: under "lit" the outcome reaches the registers lit at the end of the recall, and the mouth's
+answer lights about one filler home per target presentation by then (through the mutual couplings, observe3's reading),
+at wins and losses alike, while the answering register is missing at 59% of failures. The decision was made at the end
+of the race; the registers lit then are its participants (the winner, and any co-winner that drove the same answer). The
+eligibility tag already holds that state (the context rows learn from it, 11.100). lit_routed (11.173) restores the
+winner and keeps the leak; "race" addresses the outcome to the decision itself.
+
+**Built (organism.py; off by default; the evidence_address doc).** evidence_address "race": as "lit" at every site
+(LIT_ADDRESSES), with _outcome_address reading the slots lit in the eligibility tag's state (_lit_at_race: the same power
+threshold) instead of the state at the outcome; the slots lit now when no tag was taken. Off, unchanged (the twin first).
+
+**Runs (development; XPSR; run-<this commit>; the noise thread; queued after 11.173's last launch).**
+- the twin (must pass);
+- C6: "race" from t5000 on the original noise streams (reported, with outcome_lit_other/none/multi);
+- DEPTH 16, full training (B6's protocol), seeds 105-108, XPSR + evidence_address "race";
+- the Gate (11.164's XPSR config with evidence_address "race"; life and controls; seeds 105-108).
+Lines as 11.173's: the full trainings at least 0.80 on 4 of 4 seeds and STABLE, and the Gate's R1-R5 on 4 of 4. Read
+beside 11.173: if both pass, "race" is preferred (the physical address: the decision's participants, no added scaffold);
+a pass goes to 11.164's full re-screen before any claim.
