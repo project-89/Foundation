@@ -16279,3 +16279,8 @@ calibrated together with the lit outcome; moving only the outcome's address (to 
 participants) unbalances them, and here even the fillers' and contexts' answers fail. Credit assignment has to be
 redesigned as one piece (who is charged, whose answer is written, when a new home is made), not switched address by
 address.
+
+**11.174 complete: "race" FAILS, worse on every seed (23:13; recorded 23:13).** XPSR + evidence_address "race" at DEPTH 16,
+full training: 0.245, 0.513, 0.797, 0.773 (seeds 105-108) against XPSR's 0.729, 0.852, 0.841, 0.818: 0 of 4 at 0.80. With
+11.173 (0.383, 0.302, 0.794, 0.555): neither address change survives the full training, and seed 107 is the least hurt
+under both. The lit outcome stays as built; its leak is part of a calibrated whole (11.174's seed-105 entry).
