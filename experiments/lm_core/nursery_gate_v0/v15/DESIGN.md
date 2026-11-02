@@ -16068,3 +16068,16 @@ before any fix (committed before it runs): observe3, from t5300 on the dip path 
 target presentation whether the search accepted, register 43's key match to the target against its acceptance bar, its
 row match at the onset and whether it is in use. Read: the share of 43's failures on target 8 from trial 5,400 that are
 not accepted, and why (key below its bar, or in use and turned away).
+
+**11.170 (a), (b): the curriculum holds on 4 of 4 development seeds and works through the rows (17:22; recorded 17:22).**
+(a) Seed 108: CURR 0.859 (nulls 0.224, 0.240) against from scratch 0.617 (nulls 0.229, 0.260): above, so 11.168's line
+holds on 4 of 4 (CURR 0.583, 0.693, 0.880, 0.859, mean 0.754; from scratch 0.581, 0.503, 0.419, 0.617, mean 0.530). (b)
+The traced runs reproduce 11.168 exactly (0.5833 and 0.8802: the hooks only read). Seed 107 (analyze_trace2): with the
+curriculum the target home's row match is +0.30, +0.64, +0.77, +0.64 by quarter (+0.70 in the evaluation) against
++0.25, +0.18, +0.23, +0.28 (+0.30) from scratch; the best other row +0.70 to +0.89 against +1.22 to +1.83; 10 target
+homes in the last quarter against 20; targets rewarded 0.55, 0.81, 0.83, 0.75 against 0.26, 0.34, 0.41, 0.41. From scratch
+the target churns through homes whose rows learn the average context and outmatch the right one; the curriculum settles
+fewer, specialized homes while the context is easy. Seed 105 is the exception and says why: its DEPTH 8 stage learned
+only 0.518 (106-108: 0.684, 0.706, 0.672), and at 32 back it behaves as from scratch (+0.14 rising to +0.35; best other to
++1.31; 17 target homes). The curriculum helps where the shallow stage itself learns; a stage that runs until it has
+learned (a criterion, not a fixed length) is the next form to test.
