@@ -16081,3 +16081,16 @@ fewer, specialized homes while the context is easy. Seed 105 is the exception an
 only 0.518 (106-108: 0.684, 0.706, 0.672), and at 32 back it behaves as from scratch (+0.14 rising to +0.35; best other to
 +1.31; 17 target homes). The curriculum helps where the shallow stage itself learns; a stage that runs until it has
 learned (a criterion, not a fixed length) is the next form to test.
+
+**11.172, observe3: the dip's channel is the outcome's address, not acceptance (17:45; recorded 17:46).** observe3 reproduces
+the dip path from t5300 exactly (0.729; the same target log). The guess recorded with observe2 was wrong: all 81 of
+register 43's failures on target 8 from trial 5,400 were accepted (its key match 0.712 against its bar 0.583 at every
+one; in use). What observe2's failure log shows instead: the outcome reached 43 in 22 of the 81. XPSR's evidence_address
+is "lit": a trial's outcome reaches the registers lit when it arrives (the end of the recall), and in the other 59 the
+lit set did not hold 43. It held filler homes: registers 51, 23, 22, 54, 56 and 50 took 22, 13, 9, 6, 6 and 6 of those
+outcomes (the homes of the fillers at positions 5, 13, 9, 15, 6 and 8; sure and recently rewarded, so each failure wrote
+their rows toward -1). The register whose answer the mouth gave escapes three times in four: its confidence does not
+fall, its answer is not cut, its row is not written, so it keeps the trials. A likely mechanism (to be checked): the
+couplings are mutual, so during the recall the mouth's answer drives back into every register whose stored answer is that
+action; the fillers' homes with the same action light up and their inhibition takes the winner below the lit threshold.
+11.160's victim loop is this channel seen from the bystanders' side.
