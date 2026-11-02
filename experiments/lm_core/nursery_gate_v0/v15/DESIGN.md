@@ -16194,3 +16194,20 @@ full trainings and the Gate stay the read.
 through other homes. Both mid-training switches of the address (C4, C5) unsettle the organism; whether that is the switch
 (a body adapted for 5,000 trials to one address, then charged by another) or the address itself is for the full
 trainings, which use it from the first trial.
+
+**11.171 FAILS: tied rows do not lift 32 back (the runs ended 20:03; recorded 20:04).** RT (XPSR + row_tie "slow") at DEPTH
+32, a quarter: 0.456, 0.581, 0.544 (seeds 105-107; nulls at most 0.260; still climbing at the end, no fall) against from
+scratch 0.581, 0.503, 0.419: above on 2 of 3 but the mean 0.527 is under the line's 0.60. Guards: DEPTH 8 0.857 and 0.909
+against XPSR's 0.956 and 0.924 (seed 105 -0.099, outside 0.05: FAILS; 106 -0.015); the Gate holds (R1-R5 4 of 4, recorded
+18:01). The trace of seed 105: the tied input carries the context (decoded 0.96 from the tied place alone; 0.97 whole), yet
+the target home's row match stays +0.18 to +0.28 (+0.31 in the evaluation) while the best other row reaches +1.74, with
+22 target homes in the last quarter: the from-scratch picture. The smoke's gain at DEPTH 16 (0.885 against 0.688) does not
+carry to 32 back. Read: the band shift is not 32 back's obstacle; the homes' specialization is (the curriculum's 10 homes
+on 107 against 20-22 from scratch or tied). At DEPTH 8 the tie costs where the slowest bands hold many recent trials'
+contexts nearly equally (one trial is 9 presentations: the 1/81 and 1/243 bands blur the last tens of contexts). row_tie
+stays off. TiedReadout.lean stands as mathematics (a readout invariant across depths must be tied); the bank's slow
+bands carry more than one trial at short depths, which the theorem's scope (one memory) leaves out.
+
+**11.173, the Gate holds with lit_routed (20:03; recorded 20:04).** XPSRR: R1-R5 4 of 4 seeds, every number identical to
+XPSR's (11.164): in the Gate's worlds the answering register is presumably lit at its outcome, so the added address never
+acts there. The DEPTH 16 full trainings (seeds 105-108) are running.
