@@ -16229,3 +16229,28 @@ where under "lit" most failures went to the fillers' homes (sure in proven conte
 new cues find no room and are turned away, and the body collapses. The lit address's leak was load-bearing: the filing's
 sibling machinery (11.118-11.119) was calibrated with failures reaching the fillers' homes. Charging the answering register
 needs the sibling trigger recalibrated (evidence that the context is readable before a search), not the address alone.
+
+## 11.175 The sibling search's vigilance (development; committed before it runs; 21:10)
+
+**Why.** Two of today's failures run through one trigger. A sure slot's failure starts a sibling search (a new home for
+the context, gain_split "sibling") whenever its row's onset match is below gain_bar (+0.15): "the row has not proven this
+context". While the rows cannot yet read the contexts, that is true of every failure. At 32 back the target's homes then
+multiply (17-22 in the last quarter from scratch or with tied rows, where the curriculum's best runs keep 10; 11.170-11.171)
+and each home's row learns a blur; at 16 back, charging the answering register (11.173) turned its failures into 11,654
+sibling searches until the register pool filled. In an adaptive-resonance network a new category is made when the match
+falls below the vigilance; a high vigilance proliferates categories when the evidence is weak. The lower vigilance asks
+for disproof: a new home only where failures have driven the slot's own row negative (the delta rule's -1 writes).
+
+**Built (organism.py; off by default; the GAIN_SPLITS doc).** sibling_bar: the onset match below which a sure slot's
+failure is a sibling failure; None is gain_bar, as built. Off, unchanged (the twin first).
+
+**Runs (development; XPSR; run-<this commit>; the noise thread; queued after 11.174's last launch).**
+- the twin (must pass);
+- VIG: XPSR + sibling_bar -0.15 at DEPTH 32, a quarter (PER_COMBO 96, 128 registers, bank 768), seeds 105-107, traced;
+- XPSR + lit_routed + sibling_bar -0.15 at DEPTH 16, full training, seeds 105-106 (whether the vigilance lets the
+  answering register be charged without the collapse);
+- the Gate: XPSR + sibling_bar -0.15 (life and controls, seeds 105-108).
+Lines: vigilance helps 32 back if VIG is above from scratch (0.581, 0.503, 0.419) on at least 2 of 3 with a mean of at
+least 0.60, and its traces hold fewer target homes in the last quarter than from scratch on those seeds. The Gate's R1-R5
+on 4 of 4 is the guard. The DEPTH 16 pair is reported against XPSR (0.729, 0.852) and lit_routed alone (0.383 on 105),
+with its no_accept and registers in use.

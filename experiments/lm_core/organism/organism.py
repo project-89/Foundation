@@ -500,6 +500,13 @@ GAIN_RULES = ("usual", "distance", "bar")
 #       memories stayed generalists at K = 32. Here a memory widens only where it is rewarded, and the fold is siblings
 #       winning in the contexts of their class, with no merge.
 GAIN_SPLITS = ("recruit", "crossing", "sibling")
+# `sibling_bar` (11.175; None as built: gain_bar): THE SIBLING SEARCH'S VIGILANCE. A sure slot's failure starts a sibling
+#   search when its row's onset match is below this bar. As built the bar is gain_bar (+0.15): "the row has not proven
+#   this context", true of every context while the rows cannot yet read them, so at low signal every failure of a sure
+#   slot splits (32 back: 17-22 target homes from scratch against the curriculum's 10, 11.170-11.171; 16 back with the
+#   answering register charged: 11,654 sibling failures until the pool filled, 11.173). A bar below zero (-gain_bar)
+#   asks that the row has DISPROVEN the context (failures there have driven it negative) before a new home is made: the
+#   vigilance of an adaptive-resonance category, lowered.
 # `row_rule` (context_mode "gain"; 11.110, stage 2 at scale, way (b)):
 #   "rewarded" (11.106-11.109): the row takes a leaky imprint on a reward; a failure subtracts (1 - leak) d c of one
 #       (the depression, scaled by the confidence before the trial).
@@ -1156,6 +1163,7 @@ class Organism:
     read_value = "hard"
     read_pool_prior = 0.0
     row_tie = None
+    sibling_bar = None
     recency_break = None
     _recency_pending = None
     strike_depression = 0.0
@@ -1186,7 +1194,7 @@ class Organism:
                  split_recency="clock", split_records=True, context_rule="normalized", merge=True,
                  context_leak=CONTEXT_LEAK, context_mode="drive", context_gain=CONTEXT_GAIN,
                  recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual",
-                 gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded",
+                 gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded", sibling_bar=None,
                  gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict",
                  split_no_room="halve", gain_bar=0.5, gain_neutral=0.85, row_rate=0.5, merge_rows="keep",
                  gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False, awaken=0.0, awaken_bar=None,
@@ -1323,6 +1331,7 @@ class Organism:
         self.gain_dead, self.imprint = float(gain_dead), imprint
         if gain_split not in GAIN_SPLITS:
             raise ValueError(f"gain_split must be one of {GAIN_SPLITS}, not {gain_split!r}")
+        self.sibling_bar = None if sibling_bar is None else float(sibling_bar)   # `sibling_bar` above (11.175)
         self.gain_split = gain_split
         if row_rule not in ROW_RULES or (row_rule == "contrastive" and context_mode != "gain"):
             raise ValueError(f"row_rule must be one of {ROW_RULES} ('contrastive' needs context_mode='gain')")
@@ -1982,8 +1991,9 @@ class Organism:
     def _sibling_failure(self, m):
         """gain_split "sibling": slot m is sure of its answer (confidence at least sure_line) and its row has not
         proven this context (the onset match below gain_bar)."""
+        bar = self.gain_bar if getattr(self, "sibling_bar", None) is None else self.sibling_bar   # `sibling_bar` (11.175)
         return (float(self.filing.confidence[m]) >= self.sure_line
-                and float(self._gain_match[m]) < self.gain_bar
+                and float(self._gain_match[m]) < bar
                 and (not getattr(self, "sibling_recency", False) or self._reward_recent(m)))
 
     def _reward_recent(self, m):
