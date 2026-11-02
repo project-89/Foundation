@@ -29,6 +29,15 @@ WHAT IS PROVEN (kernel-checked; Mathlib only; no new axiom, no sorry):
   from an empty row RAISES the match on every other context by `η/(n - 1) > 0`: it can never mark it.
 * `organism_marks`: as built (`η = 1/2`, `θ = 3/20`) one failure marks every context whose reading overlaps the failing
   one by at least `3/10`; the measured 0.53 is well past it (the spread is 0.265).
+The mark as the answer's protection (DESIGN 11.181: a failure counts against a sure answer only where the row reads at
+least `θ`; two or three counted failures between rewards open the gate):
+* `counted_failure_lowers`: a counted failure (its match at least `θ`) lowers the match on every reading overlapping it
+  by `ρ ≥ 0` by at least `η (1 + θ) ρ`.
+* `as_built_protects` (THE SPREAD MARK PROTECTS): as built, a memory lifted to at most `9/20` everywhere reads under the
+  bar on every other context after one counted failure, so the next misrouted failure is a sibling failure and the gate
+  cannot open before a reward. This is why the as-built answers settle although the routing is poor.
+* `centered_failure_raises` (CENTERED, NO PROTECTION): on negatively overlapping (centered) readings a counted failure
+  raises the other contexts' matches: misrouted failures go on counting, and the gate opens (11.181's FCGC and FCC).
 
 SCOPE: one write from an empty row, and an idealized split of the readings into one shared part and orthonormal private
 parts (the measured readings also carry trial-to-trial noise and the earlier trials' contexts). Later writes add to
@@ -152,12 +161,54 @@ theorem organism_marks (a b : E) (h : 3 / 10 ≤ ⟪a, b⟫) : ⟪deltaStep 0 a 
   rw [marks_iff]
   linarith
 
+/-! ## The mark as the answer's protection (DESIGN 11.181)
+
+A sure memory's failure counts against its answer only where its row reads at least the bar `θ`; elsewhere it is a
+sibling failure and the answer is untouched; two or three counted failures without a reward between them open the
+memory's gate and clear its answer. As built, a counted failure's write lowers the row's match on every overlapping
+context, so the next misrouted failure is a sibling failure: the spread mark protects the answer. Centered, the write
+raises the other contexts' matches instead. -/
+
+/-- **THE COUNTED FAILURE LOWERS EVERY OVERLAPPING CONTEXT.** If the failure counted (its match was at least `θ`) and
+the readings overlap by `ρ ≥ 0`, the match on `b` falls by at least `η (1 + θ) ρ` from wherever it was. -/
+theorem counted_failure_lowers (W a b : E) {η θ M : ℝ} (hη : 0 ≤ η) (hρ : 0 ≤ ⟪a, b⟫) (ha : θ ≤ ⟪W, a⟫)
+    (hb : ⟪W, b⟫ ≤ M) : ⟪deltaStep W a η (-1), b⟫ ≤ M - η * (1 + θ) * ⟪a, b⟫ := by
+  rw [deltaStep_inner]
+  have h1 : η * (-1 - ⟪W, a⟫) * ⟪a, b⟫ ≤ η * (-1 - θ) * ⟪a, b⟫ := by
+    have : η * ⟪a, b⟫ * (-1 - ⟪W, a⟫) ≤ η * ⟪a, b⟫ * (-1 - θ) :=
+      mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg hη hρ)
+    nlinarith
+  nlinarith
+
+/-- **AS BUILT, ONE COUNTED FAILURE PROTECTS THE ANSWER.** With the row step `1/2`, the bar `3/20` and the measured
+overlap at least `53/100`, a memory lifted to at most `9/20` everywhere reads under the bar on every other context after
+one counted failure: the next misrouted failure is a sibling failure, and the gate cannot open before a reward. -/
+theorem as_built_protects (W a b : E) (hρ : 53 / 100 ≤ ⟪a, b⟫) (ha : 3 / 20 ≤ ⟪W, a⟫) (hb : ⟪W, b⟫ ≤ 9 / 20) :
+    ⟪deltaStep W a (1 / 2) (-1), b⟫ < 3 / 20 := by
+  have h := counted_failure_lowers W a b (η := 1 / 2) (θ := 3 / 20) (M := 9 / 20) (by norm_num) (by linarith) ha hb
+  nlinarith
+
+/-- **CENTERED, NO PROTECTION.** On readings that overlap negatively (centered contexts), a counted failure (match above
+`-1`) RAISES the match on the other context: the next misrouted failure can count, and the gate can open. -/
+theorem centered_failure_raises (W a b : E) {η : ℝ} (hη : 0 < η) (hρ : ⟪a, b⟫ < 0) (ha : -1 < ⟪W, a⟫) :
+    ⟪W, b⟫ < ⟪deltaStep W a η (-1), b⟫ := by
+  rw [deltaStep_inner]
+  have : 0 < η * (-1 - ⟪W, a⟫) * ⟪a, b⟫ := by
+    have h1 : η * (-1 - ⟪W, a⟫) < 0 := mul_neg_of_pos_of_neg hη (by linarith)
+    exact mul_pos_of_neg_of_neg h1 hρ
+  linarith
+
 /-! ## Bounded theorem-graph surface -/
 
 def node_marks_iff : NodeMeta :=
   { decl := ``marks_iff, rung := 0, kind := .proven, root := .mathematics,
     title := "One delta-rule failure write from an empty row marks another context iff the step times the readings' overlap reaches the marking bar",
     paper := "MarkingSpread.lean; DESIGN 11.180-11.181; SiblingSearch.lean" }
+
+def node_as_built_protects : NodeMeta :=
+  { decl := ``as_built_protects, rung := 0, kind := .proven, root := .mathematics,
+    title := "As built (step 1/2, bar 3/20, overlap >= 0.53) one counted failure puts every other context under the bar: the spread mark protects a sure answer until the next reward",
+    paper := "MarkingSpread.lean; DESIGN 11.181" }
 
 def node_centered_spread_pos : NodeMeta :=
   { decl := ``centered_spread_pos, rung := 0, kind := .proven, root := .mathematics,
