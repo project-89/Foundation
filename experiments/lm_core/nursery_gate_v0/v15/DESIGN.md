@@ -16179,3 +16179,12 @@ threshold) instead of the state at the outcome; the slots lit now when no tag wa
 Lines as 11.173's: the full trainings at least 0.80 on 4 of 4 seeds and STABLE, and the Gate's R1-R5 on 4 of 4. Read
 beside 11.173: if both pass, "race" is preferred (the physical address: the decision's participants, no added scaffold);
 a pass goes to 11.164's full re-screen before any claim.
+
+**11.173, C4: lit_routed on the dip path is worse, through other targets (19:29; recorded 19:29).** C4 (evidence_address
+"lit_routed" from t5000, the original noise streams): 0.576 (nulls 0.224, 0.240) against C0's 0.729; contexts 0.88 in the
+evaluation (C0 1.00); target 8 right 0.867 in the last 400 trials (C0 0.648) and register 43's share 0.10 (C0 0.38), but
+target 9 0.809 (C0 0.917), with the evaluation's combinations 0_9, 4_9 and 6_9 at 0.00. The winner was added to the
+outcome 123 times. Training by hundreds 0.86, 0.91, 0.66, 0.64, 0.80, 0.91, 0.92, 0.83, 0.97, 0.91, 0.73, 0.71: a dip right
+after the change and a fall at the end. One path (the contingency of 11.169-11.172 applies: any change leaves the dip
+path), but a warning: charging the winner moves more than the dip (11.160's D2: the filing rides on the lit set). The
+full trainings and the Gate stay the read.
