@@ -16315,3 +16315,10 @@ continuity line holds for this arm, pending DEPTH 8 for the safety line. The hop
 every seed: the residue competes a little with the re-entrant beat. Revise: new 1.00 on every seed before and after a
 restart, the old answer 0.00 (XPSR on 108: 0.79, 0.83 and 0.08); A 1.00 on every seed. Controls: frozen A 0.22-0.29,
 shuffled A 0.21-0.38, shuffled B 0.15-0.33.
+
+**11.176, the Gate with SOFT3 (23:49; recorded 23:49).** XPSR + clear_depth 3: R1-R5 each pass on 4 of 4; revise new 1.00 on
+every seed before and after a restart, the old 0.00; A 1.00 on every seed. R6's direct chain 0.27, 0.27, 0.02, 0.18 against
+XPSR's 0.25, 0.24, 0.01, 0.21: higher on 3 of 4, so the line's letter holds, but by 0.01-0.03 (and lower by 0.03 on 108):
+no real change. The hop 0.99, 1.00, 1.00, 0.98. Read across the arms, a dose-response: the 2% head start (depth 3) leaves
+chaining as it was; the 6.5% (depth 2) lifts the direct chain to a mean of 0.30 (from 0.18) and costs the hop a little
+(0.83-0.99). Both soft gaps bring seed 108's revision to 1.00 (XPSR 0.79). DEPTH 8 guards for both arms are running.
