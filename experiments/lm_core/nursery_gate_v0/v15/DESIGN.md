@@ -16402,3 +16402,33 @@ the dose that costs little (depth 3) carries nothing. Overlap through the regist
 from the bells: the residue biases the next race toward the last winner, and the target's race should be decided by the
 context's echo. The full gap stays. Continuity across moments belongs to the bells and the beat (11.176's Why), or to a
 residue that does not enter the race (a priming of the bells' reading rather than of the registers).
+
+## 11.180 Why 32 back's targets reach the wrong home, and the curriculum at the full budget (traces; a reference run; committed before it runs; 10:19)
+
+**Groundwork (no new run; studies/d384_family_credit/groundwork: churn.py, churn2.py, family.py, read-only, on the traces
+of 11.170's SCRATCH_108, 11.175's VIG 105 and 11.179's CURRU 105 and 108; by quarters of the training).**
+- The homes' answers are mostly stable. After the first quarter a target home is rewarded in 1.4-1.7 classes per quarter,
+  and when it serves its main class it is right 0.80-0.95 of the time.
+- The race sends a target to a home outside its main class about a third of the time from scratch (main-class share
+  0.62-0.67 in the last quarters; 0.76-0.85 with the curriculum), and those trials are right 0.09-0.13 of the time. The
+  trials are lost to routing, not to the answers.
+- Within the target's family (the homes that served it in the quarter: 6-9.5 per target, where the ideal is 4) the race
+  follows the rows: the winner is the family's top row 0.62-0.90 of the time. But the top row belongs to a right-class
+  home only 0.54-0.61 of the time from scratch in the second half (0.70-0.86 with the curriculum); the best right-class
+  row leads the best wrong-class row by +0.13 to +0.34 from scratch (+0.34 to +0.59 with the curriculum). Fewer than one
+  family home is fully lifted per onset, so the fold does not saturate.
+Read: at 32 back the bells carry the context and the race reads the rows; the rows do not yet separate the classes. A
+home's row is written only on the trials it serves (one in six to nine of its target's) and on its failures only when it
+is sure and recently rewarded. The curriculum's advantage is rows that separate better: fewer homes, each seeing more of
+its trials. This sets the redesign (11.181): every home of the cue's family learns its row from each outcome, by whether
+its own answer would have been right (a three-factor rule), and new homes are made only after the family has been
+searched.
+
+**The reference: CURRU at the full budget on fresh seeds (no claim).** 11.179's recipe (studies/d383_curriculum/
+probe_trace.py, STAGES "8:u0.85:12:8"), then 32 back at PER_COMBO 384 (the full training; 11.179 ran a quarter and seed
+105 was still climbing), 128 registers, bank 768, XPSR, traced; FRESH seeds 801-804, never used before; from a snapshot
+of this commit, four lanes, under the power guard. Reported: the evaluation and nulls, the training by sixteenths, the
+shallow stage's rounds, the target homes in the last quarter. A reference for the redesign (the best recipe so far, on
+seeds development never touched), not a claim: no from-scratch run at this budget on these seeds. Read: a mean of at
+least 0.85 is the bar a from-scratch organism has to meet; a mean near the quarter's 0.769 says the quarter budget did
+not bound the curriculum.
