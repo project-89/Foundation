@@ -16120,3 +16120,10 @@ not lit (counter: outcome_routed_added). Off, the paths are unchanged (the twin 
 Lines: lit_routed fixes the DEPTH 16 line if the full trainings are at least 0.80 on 4 of 4 seeds (XPSR: 0.729, 0.852,
 0.841, 0.818), STABLE on each, and the Gate's R1-R5 pass on 4 of 4. Reported: C4's and C5's evaluations and counters, and
 observe4's read. A pass goes to the full re-screen of 11.164 (every depth, K = 8 and K = 32) before any claim.
+
+**11.170 (c) FAILS: the stepped curriculum does not beat the plain one (17:50; recorded 17:50).** CURR3 ("8:48,16:48"):
+0.479, 0.794, 0.669 (seeds 105-107; nulls at most 0.248) against CURR's 0.583, 0.693, 0.880: at least CURR's on 1 of 3,
+mean 0.647 against 0.719 (the line: 2 of 3 and a mean of at least 0.769). The DEPTH 16 stage itself learned (targets
+0.622, 0.849, 0.866), but the extra stage did not carry to 32 back on 105 or 107. Moving the rows across the bands one
+stage at a time is not what the curriculum's gain needs; 11.171's tied rows test the band shift directly. 11.170 is
+complete: (a) holds (4 of 4), (b) reproduces exactly, (c) fails, (d) set 11.169's rule aside and led to 11.172-11.173.
