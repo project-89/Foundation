@@ -16562,3 +16562,9 @@ more than 0.05 below FCG's. The guard carries part of the gain if FC's mean is m
 simpler arm (FC) is preferred. 11.181's line (mean at least 0.75, above from scratch on 3 of 3) stays the bar for the
 confirmation; an arm at or above it goes there (11.181's list), and an arm under it but above FCG goes to the full
 training on one seed beside a from-scratch run at the same budget.
+
+**11.181, C 105: centering alone is at chance (recorded 16:52).** row_center 32 alone on XPSR, seed 105: 0.229 (nulls 0.245,
+0.229) against from scratch 0.581. Centering by itself breaks 32 back, without family credit or the guard, as on the
+older organism (11.143) and by the mechanism above (MarkingSpread.centered_failure_raises: a centered failure write
+raises the other contexts' matches, so misrouted failures keep counting and the gates open). The centering question is
+closed: C 106 and 107 are not run. 11.181's arms: FCGC 0.389, FCC 105 0.258, C 105 0.229, FCG 0.615 (from scratch 0.501).
