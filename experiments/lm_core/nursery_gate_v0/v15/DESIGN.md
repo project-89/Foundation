@@ -16144,3 +16144,16 @@ condition the pairs cannot read the cascade; and "place" cost 0.112 on tag 14. W
 of the dip's 81 failures; the channel is the outcome's address), row_fail "place" is set aside. What the pairs do show:
 the dip is rare among paths through the same state (none of 4 reseeds, nor 11.169's C2), so a fix is read on full
 trainings across seeds (11.173), not on one path.
+
+**11.173, observe4: the lit outcome leaks to the fillers' homes at wins and losses alike (19:22; recorded 19:23).** observe4
+reproduces the dip path from t5300 (0.729). Over every target presentation from trial 5,400 (all targets): at the 137
+failures the routed register was lit when the outcome arrived at 56 (41%) and not at 81; at the 607 successes it was lit
+at 485 (80%) and not at 122. The other registers lit then were fillers' homes almost always (122 at the failures, 492 at
+the successes; target homes 2 and 9); the lit set held 1.31 and 1.62 registers on average. So under "lit" a target's
+outcome reaches about one filler home per presentation, rewards and failures alike: the fillers' homes take credit for
+answers they did not give (their confidence and rows learn the target onsets), and at a failure the register that answered
+drops out of the set three times in five. Consistent with the guess of observe3 (the mouth's answer drives back into the
+registers whose stored action it is, through the mutual couplings, lighting them by the end of the recall), not tested
+directly: the produced action was not logged. lit_routed (running) puts the answering register back and leaves the leak;
+the address the physics suggests is the registers lit when the race ended (the decision, before the mouth's back-drive),
+a next option once 11.173 reads.
