@@ -16364,3 +16364,19 @@ look real but smaller than the one-path comparisons said (SOFT3 0.036 under XPSR
 guard compares each arm's paths with XPSR's paths on the same seeds (at least three noise tags each), not one path with
 one. The soft gap's question (does depth 2 or 3 cost context memory, beside its gain in direct chaining at depth 2) is
 open at this resolution: it needs SOFT arms on several tags.
+
+## 11.178 The soft gap's cost at DEPTH 8, on several paths (development; committed before it runs; 01:47)
+
+11.177 makes one path per seed too coarse for 11.176's safety line. SOFT2 and SOFT3 (clear_depth 2 and 3) at DEPTH 8
+(d369's world, full training, 64 registers, bank 384) on the paths XPSR has: seed 105 noise_tag 1-3 and seed 106
+noise_tag 1-2 (tag 0 ran in 11.176). Line (the guard as 11.177 recasts it): a soft gap is safe at DEPTH 8 if on each
+seed the mean over its paths is within 0.05 of XPSR's mean over its paths (105: 0.940 over 4; 106: 0.915 over 3).
+
+## 11.179 A curriculum stage that runs until it has learned (development; committed before it runs; 01:47)
+
+11.170 (b): the curriculum helps where its DEPTH 8 stage learns, and seed 105's fixed stage (768 trials) reached only
+0.518. CURRU: the DEPTH 8 stage in rounds of 12 pairs per combination (192 trials), each round with its own stream, until a
+round's targets are right at least 0.85 (at most 8 rounds, twice CURR's budget); then 32 back as 11.168 (PER_COMBO 96,
+128 registers, bank 768), traced; seeds 105-108 (studies/d383_curriculum/probe_trace.py, STAGES "8:u0.85:12:8"). Lines:
+CURRU lifts the failing seed if 105 reaches at least 0.683 (CURR 0.583 + 0.10), and keeps the rest if its mean over 105-108
+is at least CURR's (0.754). Reported: the rounds each seed needed, and the target homes in the last quarter.
