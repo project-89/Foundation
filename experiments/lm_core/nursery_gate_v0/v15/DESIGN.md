@@ -16284,3 +16284,27 @@ address.
 full training: 0.245, 0.513, 0.797, 0.773 (seeds 105-108) against XPSR's 0.729, 0.852, 0.841, 0.818: 0 of 4 at 0.80. With
 11.173 (0.383, 0.302, 0.794, 0.555): neither address change survives the full training, and seed 107 is the least hurt
 under both. The lit outcome stays as built; its leak is part of a calibrated whole (11.174's seed-105 entry).
+
+## 11.176 A soft gap: the last winner carries a faint residue into the next race (development; committed before it runs; 23:28)
+
+**Why (Michael, 2026-11-01).** For continuity, should the moments overlap more? The gap clears every register (depth 8)
+because whatever still rang when the next cue arrived kept it unless a rival's drive was about a third larger (11.35:
+incumbency 1.33 measured, 1.30-1.43 derived); the bells carry the past without racing (RESONANT_ORGANISM.md: "the fast
+units may be cleared between items; the slow bank is not"). A softer gap would leave the last winner a faint residue: a
+priming nudge into the next race rather than a capture of it, more of a trajectory from one moment to the next.
+
+**Derivation (no run; derive_soft_gap.py: d252's mean-field race, derive_race.py part 1, with the free gap given a
+depth D, mu_gap = mu_h - D for its 100 steps).** The engaged register's residue at the gap's end and the head start
+(the drive ratio the old home needs from an engaged copy, over the fresh start's): D 0: 0.94 and 1.352 (11.35's model,
+reproduced); D 1: 0.44 and 1.302; D 1.5: 0.27 and 1.135; D 2: 0.16 and 1.065; D 3: 0.056 and 1.018; D 4: 0.020 and 1.006;
+D 8 (as built): 0.0003 and 1.000. GapBonds: a latch survives a gap of depth D iff its inner loop gain reaches D - 0.05;
+trained registers' gains are at most 0.43 (median 0.04, 11.155 (d)), so from D 0.5 every latch tips and the residue only
+decays, as derived. The mean field has no noise: in the organism the residue competes with the thermal floor.
+
+**Runs (development; clear_depth exists, no code change; run-<this commit>; the noise thread).** Arms SOFT2 (XPSR +
+clear_depth 2: residue ~0.16, head start ~1.065) and SOFT3 (clear_depth 3: ~0.056, ~1.018):
+- the Gate per arm (11.164's XPSR config plus clear_depth; life and controls; seeds 105-108);
+- d369's history world at DEPTH 8 (full training, 64 registers, bank 384), seeds 105-106, per arm.
+Lines: a soft gap is safe if the Gate's R1-R5 pass on 4 of 4 (R5's revision is where incumbency hurt, 11.35) and DEPTH 8
+is within 0.05 of XPSR's own on each seed (0.956, 0.924). It carries the moment forward if R6's direct chain (XPSR 0.25,
+0.24, 0.01, 0.21; the hop 1.00) rises on at least 3 of 4 seeds. Reported: every rung's numbers against XPSR's.
