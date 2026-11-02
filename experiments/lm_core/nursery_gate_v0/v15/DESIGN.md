@@ -16254,3 +16254,16 @@ Lines: vigilance helps 32 back if VIG is above from scratch (0.581, 0.503, 0.419
 least 0.60, and its traces hold fewer target homes in the last quarter than from scratch on those seeds. The Gate's R1-R5
 on 4 of 4 is the guard. The DEPTH 16 pair is reported against XPSR (0.729, 0.852) and lit_routed alone (0.383 on 105),
 with its no_accept and registers in use.
+
+**11.173 complete: lit_routed FAILS, worse on every seed (21:43; recorded 21:43).** XPSR + lit_routed at DEPTH 16, full
+training: 0.383, 0.302, 0.794, 0.555 (seeds 105-108; nulls at most 0.273; contexts 0.93, 0.72, 0.95, 0.99) against XPSR's
+0.729, 0.852, 0.841, 0.818: 0 of 4 at 0.80, and none STABLE in the sense of a steady climb (eighths swing 0.27-0.88). On
+every seed all 64 registers end in use; the answering register was added to 2,326-11,477 outcomes; sibling failures
+1,614-11,654; no_accept 757-5,307 (XPSR 393 on 105). The Gate held (R1-R5 4 of 4, identical to XPSR's: its worlds never
+exercise the added address). C4's damage on the dip path was the address, not the switch. Read (11.173's): the leak of
+the lit outcome to the fillers' homes is load-bearing for the sibling search; charging the answering register without
+recalibrating the search fills the register pool. 11.175 (the search's vigilance) tests the recalibration, alone at 32
+back and with lit_routed at 16 back.
+
+**11.174, the Gate holds with "race" (21:23; recorded 21:43).** XPSRA: R1-R5 4 of 4, identical to XPSR's again. The DEPTH 16
+full trainings are running.
