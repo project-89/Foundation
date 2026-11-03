@@ -16802,3 +16802,10 @@ than its write count.
 
 **11.188, the twin (recorded 04:00).** On the slim snapshot run-8dc5534ca (experiments/lm_core/organism and nursery_gate_v0
 only, 224 MB), options off: 15 passed (1,385 s). The runs wait for 11.185's last launch.
+
+**11.184, FC at DEPTH 16, seed 105: the dip is gone (recorded 04:04).** Family credit at the full training (the long world,
+PER_COMBO 384, 64 registers, bank 384): 0.958 (nulls 0.219, 0.276; contexts and fillers 1.00) against XPSR's 0.729 (the
+seed whose late cascade failed 11.164's DEPTH 16 line, 11.170-11.175). Training by sixteenths 0.41, 0.68, 0.82, 0.86,
+0.89, 0.82, 0.90, 0.84, 0.85, 0.93, 0.85, 0.78, 0.85, 0.80, 0.87, 0.89 (the last eighth within 0.10 of the best; the
+largest fall 0.15, recovered). 10 and 11 homes per target in the evaluation; family credit's writes mostly "not here"
+(54,034 down, 8,590 up, 2,227 at failures); 179 sibling failures, 27 recruitment births. 106-108 running.
