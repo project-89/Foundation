@@ -16837,3 +16837,13 @@ last launch).
 **11.184, FC at DEPTH 16: 4 of 4 (recorded 06:31).** Seed 108: 0.945 (nulls 0.245, 0.260) against XPSR's 0.818. Family credit
 at DEPTH 16, the full training: 0.958, 0.938, 0.891, 0.945 (mean 0.933) against XPSR's 0.729, 0.852, 0.841, 0.818 (mean
 0.810): at least 0.80 on 4 of 4, the DEPTH 16 line 11.164 failed with XPSR.
+
+**11.184, FCF: family credit at the full training reaches 0.89-0.94 at 32 back from scratch (recorded 06:52).** FCF 106:
+0.893 (nulls 0.234, 0.229), FCF 107: 0.935 (0.242, 0.234), against as built at the same budget (XPSRF) 0.719 and 0.911
+and family credit at a quarter 0.724 and 0.766. Training by sixteenths: 106: 0.27, 0.30, 0.48, 0.66, 0.77, 0.86, 0.81,
+0.86, 0.84, 0.77, 0.69, 0.71, 0.76, 0.71, 0.86, 0.83 (at 0.86 by the sixth sixteenth, where as built is at 0.41; a
+mid-run dip to 0.69 and back; the last eighth within 0.10 of the best); 107: 0.34, 0.43, 0.61, 0.71, 0.82, 0.73, 0.83, 0.80, 0.85, 0.89, 0.87, 0.78, 0.77, 0.88, 0.85, 0.86. By 11.184's lines: FC REACHES
+0.80 FROM SCRATCH HOLDS (0.893 and 0.935 at least 0.80); FC'S GAIN HOLDS AT THE FULL TRAINING FAILS (+0.174 on 106,
++0.024 on 107, the line +0.10 on both; on 107 as built itself reaches 0.911). Read: family credit learns 32 back faster
+(at a quarter it is where as built is at about half its training) and ends higher on 106; on 107 both reach about 0.92.
+The as-built organism is not capped near 0.5 at 32 back; it was short of training.
