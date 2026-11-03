@@ -16833,3 +16833,7 @@ at most 0.276) against XPSR's 0.729, 0.852, 0.841 (11.164): the dip is gone and 
 DEPTH 8 (d369's world, full) on three noise paths, seed 105: 0.979, 0.974, 0.888 (mean 0.947) against XPSR's mean over
 paths 0.940 (11.177): within 0.05 (+0.007); 106's paths running. 11.185's re-screen started at 05:54 (the trigger: 11.184's
 last launch).
+
+**11.184, FC at DEPTH 16: 4 of 4 (recorded 06:31).** Seed 108: 0.945 (nulls 0.245, 0.260) against XPSR's 0.818. Family credit
+at DEPTH 16, the full training: 0.958, 0.938, 0.891, 0.945 (mean 0.933) against XPSR's 0.729, 0.852, 0.841, 0.818 (mean
+0.810): at least 0.80 on 4 of 4, the DEPTH 16 line 11.164 failed with XPSR.
