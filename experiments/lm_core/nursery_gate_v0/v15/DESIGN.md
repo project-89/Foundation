@@ -16847,3 +16847,10 @@ mid-run dip to 0.69 and back; the last eighth within 0.10 of the best); 107: 0.3
 +0.024 on 107, the line +0.10 on both; on 107 as built itself reaches 0.911). Read: family credit learns 32 back faster
 (at a quarter it is where as built is at about half its training) and ends higher on 106; on 107 both reach about 0.92.
 The as-built organism is not capped near 0.5 at 32 back; it was short of training.
+
+**11.184 complete: FC'S GUARDS HOLD (recorded 07:12).** DEPTH 8 on three noise paths, seed 106: 0.974, 0.810, 0.919 (mean
+0.901) against XPSR's 0.915 (-0.014); seed 105: mean 0.947 against 0.940 (+0.007): each within 0.05. With the Gate
+(R1-R5 on 4 of 4) and DEPTH 16 (0.958, 0.938, 0.891, 0.945: at least 0.80 on 4 of 4), 11.184's guard line holds for
+family credit. Also by 11.184's lines: FC REACHES 0.80 FROM SCRATCH at the full training (0.893, 0.935) HOLDS; FC'S GAIN
+HOLDS AT THE FULL TRAINING (+0.10 on both seeds) FAILS (+0.174, +0.024); FCA does not improve on FC. 11.185's re-screen
+(DEPTH 2, 4, 6, DEPTH 8 on 107-108, K = 32, K = 8) is running; d385 follows automatically on its verdict (11.189).
