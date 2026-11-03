@@ -16578,3 +16578,12 @@ siblings (69 to none: the guard's waits). So the guard did not spare homes: with
 rarely unmarked (drop 0), the viable family is empty, and once the fair chance has passed a spare is raced for, where as
 built a partly marked sibling still races (recruit_exclude quenches by the drop) and usually takes the trial. FCG's gain
 over from scratch then comes from family credit, not from sparing; 11.182's FC (family credit alone) tests that.
+
+**11.180 complete: the curriculum at the full budget on fresh seeds (recorded 19:40; a reference, no claim).** CURRU
+("8:u0.85:12:8", then 32 back at PER_COMBO 384), seeds 801-804: 0.799, 0.763, 0.570, 0.682 (mean 0.704; nulls at most
+0.271). The shallow stage took 8, 8, 7 and 4 rounds. Training by sixteenths reaches its level by about the fourth
+(0.73-0.79) and stays there to the end (last sixteenths 0.83, 0.71, 0.78, 0.79; seed 802 falls 0.20 from its best in the
+last sixteenth); 13 target homes in the last quarter on every seed. By 11.180's reading the full budget does not lift
+the curriculum (mean 0.704 against the quarter's 0.769 on the development seeds), and the evaluation sits well under the
+late training on two seeds (803: 0.57 against 0.77-0.80; 804: 0.68 against 0.76-0.80). The curriculum is not a path to
+0.85 at 32 back; as a bar, a from-scratch organism near 0.70-0.80 matches it.
