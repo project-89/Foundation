@@ -16869,3 +16869,9 @@ automatically. 11.188's DEPTH 64 runs started at 09:05 (its trigger, 11.185's la
 the shared cap. Two runners can both see a free lane at once (10:07: nine workers for a minute), so a cap keeper now
 holds the running workers at eight on AC power (scratchpad cap_keeper.sh: it pauses the newest worker over the cap and
 resumes it when a lane frees; on battery the power guards act alone). The judge (judge_d385.sh) runs at d385's end.
+
+**11.188, FCK 105 at 32 back: per-band clocks cost there (recorded 12:08).** Family credit + adapt_clock 1/3, seed 105, a
+quarter: 0.680 (nulls 0.211, 0.242) against FC's 0.742: -0.062, outside the no-harm line's 0.05, so 11.188's NO HARM AT
+32 BACK line fails whatever 106 and 107 give (they and the DEPTH 64 runs continue and are reported). A slower average on
+the slow bands keeps the older contexts readable longer too (the earlier trials' contexts, 65 and 98 back, which compete
+with the current one at 32 back): what lifts the far reading crowds the near one.
