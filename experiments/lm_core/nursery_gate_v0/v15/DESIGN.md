@@ -16940,3 +16940,71 @@ as built: half the heat doubles every bell's signal-to-noise at every depth and 
 sqrt 2. The lines stay as written. A pass would say the heat lever reaches 64 back (through the noise), not that
 heat_depth_trade is the mechanism; a failure would say the reading or the learner binds at 64 back, where the review
 points. The doc block at bank_temperature (organism.py) now says the same.
+
+**11.188, the 64-back runs (recorded 15:18): ALL AT CHANCE, AND THE TRACES SAY WHY.** A quarter (PER_COMBO 96), 128
+registers, bank 768: FC64 0.250 (105) and 0.258 (106); FCK64 0.276 and 0.299; XPSR64 105 still in its evaluation. Nulls
+0.21-0.27; training at chance throughout (targets 0.24-0.28). Read from the traces (read-only: d378_long/analyze_trace.py;
+scratchpad d1191/band_power.py and prior_screen.py):
+- THE BANK KEEPS THE CONTEXT 64 BACK. On the evaluation readings the 1/81 band alone names the context at 0.78-0.98
+  (nearest class mean, leave one out; chance 0.125), the 1/243 band at 0.58-0.96; the 1/27 band, which carries it 32
+  back (0.90-0.93), has lost it (0.11-0.21).
+- THE READING DROWNS IT. The context's share of the reading's power B is 0.010-0.026, against 0.061-0.080 at 32 back
+  (FC, the same budget): a factor 3-4.5 for twice the depth, BankReadingHorizon's drowning law at a near 1 (D^-2a: 4),
+  and below that file's readability line 1/25. The whole reading names the context at 0.15-0.23 on three of the four
+  traces (0.84 on FCK64 106). The fastest band holds 42-53% of the reading's power and none of the context (the present
+  presentation and the last fillers); the slow bands that hold the context are scaled by read_pool_prior 0.5 (amplitude
+  0.34 for 1/81, 0.20 for 1/243) and hold 5-8% of the power. The floor does its job (3-7% of the entries pass it), so
+  thermal noise is not what drowns the context.
+- THE REGISTERS RAN OUT, A FLAW OF THIS DESIGN: 121-128 of 128 in use, recruit_none 62-155 (12-18 at 32 back),
+  evictions 5-15. The 64-item world has 63 fillers; 16 back runs at 64 registers and 32 back at 128, so 64 back needed
+  256 by the same scaling. These runs are confounded by capacity: they do not measure the reading or the learner alone.
+- THE ROWS DO NOT LEARN: the target home's row match falls over training (+0.25 to -0.17, +0.26 to -0.09), where at 32
+  back it rises (+0.17 to +0.33, +0.15 to +0.44).
+- So the passive bound of MemoryBudget is not what binds (its review's point). As built the depth costs through the
+  reading's share B, and the rows' delta rule (normalized least mean squares on a unit reading) needs about 1/(eta B) of
+  a row's consistent writes to converge (11.152's critique (2)): about 4 times the training per doubling at a near 1,
+  where the passive model says 2. Heat enters this only through the floor and the pool constant.
+- Offline on the saved readings (an ideal reader; not the rows, not physics): with read_pool_prior 0 (every band's
+  pooled voice equal) B rises to 0.031-0.101 at 64 back (leave-one-out 0.50-0.92) and to 0.14-0.19 at 32 back
+  (0.94-0.98); with 0.25, to 0.016-0.054 and 0.105-0.132. 11.191 tests it.
+
+**11.190, amended before any of its runs (recorded 15:18).** 11.188's 64-back runs ran out of registers at 128 (above), so
+FC64T at 128 registers would measure capacity, not heat. FC64T runs at 256 registers and bank 1536, and its control is FC64
+at the same scale and seeds (105, 106), run here; FC64 at 128 is not its control. The line is otherwise unchanged: THE
+HEAT LEVER REACHES 64 BACK if FC64T is at least 0.60 on both seeds and at least FC64 + 0.20 on both, FC64 at 256 registers.
+These four still wait for d385's last launch (p1190/run_1190b.sh replaces run_1190.sh, which had started no run). FC32T
+(32 back, 128 registers: 80 of 128 in use there, not confounded) runs now in 11.191's lanes, read against FC (0.742,
+0.724). Expected from 11.188's traces (written before the runs): heat moves the context's share only through the floor
+(more weak deviations pass) and the pool constant (weak bands louder): FC32T within 0.05 of FC, FC64T under the line.
+
+## 11.191 The read prior off: every band's pooled voice equal (development; committed before it runs; 15:18)
+
+**Why.** 11.188's traces: at 64 back the bank keeps the context in its slow bands and the reading drowns it (B
+0.010-0.026), as BankReadingHorizon's drowning law says, and the rows' delta rule needs about 1/(eta B) consistent writes.
+read_pool_prior 0.5 (11.152) scales the slow bands' pooled voices by 0.59, 0.34 and 0.20 (1/27, 1/81, 1/243). 11.152 chose
+0.5 on proxies at DEPTH 2-16 (at 0, DEPTH 2 learned slowly early: the two slowest bands took 57% of the reading, and
+earlier trials' homes rang there nearly as loud as the deciding context). Offline at 32 and 64 back, prior 0 multiplies
+B by 2-4 (above). The trade is BankReadingHorizon's (retroactive against proactive interference), so the guards are the
+short depths and K = 32, where earlier contexts crowd the slow bands. Searched before this design: DESIGN 11.140-11.142
+and 11.149-11.153, BankReadingHorizon, PooledReading, ThermalReading, AdaptationHorizon, organism.py's read_pool block.
+The option exists; no code changes.
+
+**The change.** FCXP0 = FCX (d385's arm) with read_pool_prior 0: each band's floored deviations pass one shunting pool
+per band (as built) and no loss-channel prior; then the global norm. Physical form: the prior was a fixed weight per band
+on top of the pools; without it each timescale's own pool sets its voice. One weight fewer, not one more.
+
+**Runs (development; the slim snapshot run-0b91bec49, whose code differs from this commit's in comments only; scratchpad
+p1191/run_1191.sh; at most 3 of the 8 lanes beside d385, under the power guard).**
+- Stage A, 32 back at a quarter (PER_COMBO 96, 128 registers, bank 768, traced; 11.182's probe): FCXP0 on seeds 105-107
+  (FC 0.742, 0.724, 0.766; FC at the full training 0.893 on 106 and 0.935 on 107); 11.190's FC32T on 105-106 in the same
+  lanes.
+- The guards, for FCXP0: DEPTH 2 in d369's world (PER_COMBO 384, 64 registers, bank 384, seeds 105-108; FCX in 11.185:
+  1.000, 0.977, 1.000, 0.898) and K = 32 (PER_COMBO 512, 128 registers, bank 768, seeds 105-106; FCX 0.967, 0.988).
+**Lines (written before the runs).** FASTER: FCXP0 at 32 back at a quarter at least FC + 0.05 on 3 of 3, its mean at
+least 0.80. NO HARM NEAR: the DEPTH 2 mean at least 0.95 (11.164's line). NO HARM AT K = 32: at least 0.85 on 2 of 2,
+nulls at most 0.40. If all hold: stage B, 64 back at 256 registers and bank 1536 (FCXP0 against 11.190's FC64 at that
+scale, seeds 105-106; line: at least 0.60 on both and at least FC64 + 0.20), then 11.164's full re-screen. If FASTER
+fails, the share is not what limits the rows at 32 back (the filing is) and stage B is not run. If a guard fails,
+prior 0.25 is the next screen (offline B 0.016-0.054 at 64 back).
+**Expected.** From the share law: FCXP0 at a quarter near FC's full training (0.80-0.90). DEPTH 2 is the risk (11.152's
+proxy at prior 0: 0.78-0.80 early); K = 32 is uncertain.
