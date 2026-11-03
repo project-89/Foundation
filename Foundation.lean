@@ -335,4 +335,5 @@ import Foundation.Rung0_Substrate.MarkingSpread
 import Foundation.Rung0_Substrate.AdaptationHorizon
 import Foundation.Rung0_Substrate.ChunkReach
 import Foundation.Rung0_Substrate.FamilyCredit
+import Foundation.Rung0_Substrate.LongContextRoute
 import Foundation.FrozenRootFlags
