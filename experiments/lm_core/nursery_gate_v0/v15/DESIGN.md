@@ -16799,3 +16799,6 @@ reported.
 (the step falling with each row's writes since birth), are out while homes form; a later form would have to restart a
 row's count when its home's answers or contexts change (11.146's remark), or fall with the home's settled age rather
 than its write count.
+
+**11.188, the twin (recorded 04:00).** On the slim snapshot run-8dc5534ca (experiments/lm_core/organism and nursery_gate_v0
+only, 224 MB), options off: 15 passed (1,385 s). The runs wait for 11.185's last launch.
