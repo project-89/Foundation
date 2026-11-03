@@ -16670,3 +16670,9 @@ tag 0); DEPTH 16 (11.184's runs: at least 0.80, here on 4 of 4); K = 32 and K = 
 nulls at most 0.40, contexts at least 0.95, at most 16 memories per target); GATE (11.184's: R1-R5 on 4 of 4). If all
 hold, FCX goes to fresh seeds with d381's protocol plus 32 back, preregistered then; if not, the failing line is the
 next development question.
+
+**11.184, FC 108: family credit holds on the fourth seed (recorded 00:49).** FC at a quarter, seed 108: 0.755 (nulls 0.198,
+0.245) against from scratch 0.617, the curriculum 0.745 and FCGA 0.471. FC over four development seeds: 0.742, 0.724,
+0.766, 0.755 (mean 0.747, range 0.72-0.77), above from scratch on 4 of 4 (+0.161, +0.221, +0.347, +0.138; from scratch's
+mean 0.530). Where every other arm varies by seed (FCGA 0.45-0.81; the curriculum on fresh seeds 0.57-0.80), family
+credit's results sit within 0.05 of each other.
