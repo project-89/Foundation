@@ -16822,3 +16822,8 @@ reaches after about half its training. FCF (family credit at the full training, 
 raises the ceiling; 11.183's line (FCF at least XPSRF + 0.10) can now hold only if FCF exceeds 1.0 on this seed, so it
 will not, by construction of the numbers. The fresh-seed claims (11.189) test family credit at a quarter against as
 built at a quarter (L2): the speed, which is what it changes.
+
+**11.183, XPSRF 106 (recorded 04:39).** XPSR from scratch at the full training, seed 106: 0.719 (nulls 0.245, 0.237)
+against 0.503 at a quarter; training by sixteenths 0.27, 0.29, 0.31, 0.30, 0.42, 0.41, 0.51, 0.61, 0.66, 0.70, 0.75, 0.70, 0.69, 0.70, 0.74, 0.78. As built at the full training: 0.719 and 0.911 (106, 107);
+family credit at a quarter: 0.724 and 0.766. On 106 family credit at a quarter matches as built at the full training.
+FCF 106 and 107 (family credit at the full training) report at about 07:00.
