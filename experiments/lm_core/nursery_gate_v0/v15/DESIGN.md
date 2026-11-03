@@ -16700,3 +16700,8 @@ the new answer 1.00, 1.00, 1.00, 0.92 (old 0.00, 0.00, 0.00, 0.08 after a restar
 with the hop 1.00, 1.00, 0.99, 1.00 (XPSR's 11.164 values alike). Controls: frozen A 0.24-0.29, shuffled A 0.08-0.34. The
 11.164 and 11.184 GATE line holds for family credit. FCA (11.184, family credit + avoid_scope "family"): 105 0.716, 106
 0.753, 107 pending; FCR (11.186) 105-107 running since 00:52-01:09, ahead of the DEPTH 16 guards.
+
+**11.184, FCA: the family's answers do not help family credit (recorded 01:19).** FC + avoid_scope "family", a quarter:
+0.716, 0.753, 0.552 (seeds 105-107; nulls at most 0.266), mean 0.674 against FC's 0.744; seed 107 is 0.214 under FC's.
+By 11.184's line FCA does not improve on FC (it needed 0.794 with no seed more than 0.05 under). Family credit alone stays
+the arm; the young homes' avoidance of the family's answers costs on the seed where the families form slowest.
