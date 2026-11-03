@@ -16784,3 +16784,12 @@ here and commits it, and on go launches run_d385.sh from a slim snapshot of that
 - d381's Parts C (the transfer) and G (the gap) are not run: they are other stages' claims; FCX does not re-claim them.
 **What closes.** Long range closes (11.102's rule: earned on fresh seeds with every primary mechanism physical or
 broadcast) if L1, L2 and H1-H3 (H4 if claimed) hold with C6 passing, and Part S's stage-2 claims still hold with FCX.
+
+**11.186, FCR 105: averaging rows stop family credit from learning (recorded 03:37).** FC + row_average 0.05, seed 105: 0.253
+(nulls 0.245, 0.253; training targets 0.260, at chance in every eighth) against FC's 0.742. The homes never settle
+(rewarded in 2.7-3.2 classes per home in every quarter) and the family's top row is a right-class home 0.30 of the time.
+Read: with family credit every sure sibling's row is written on every rewarded trial, so each row's falling step reaches
+its floor within a few dozen writes, while the homes are still forming; the rows then freeze on the first quarters'
+assignments and the race cannot sort the classes (11.146's failure, faster). By 11.186's line FCR does not improve on
+FC (seed 105 alone is 0.489 under); the re-screen and the fresh seeds go with FC, as written. 106 and 107 finish and are
+reported.
