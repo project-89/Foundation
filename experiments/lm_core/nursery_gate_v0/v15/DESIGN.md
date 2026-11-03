@@ -16854,3 +16854,10 @@ The as-built organism is not capped near 0.5 at 32 back; it was short of trainin
 family credit. Also by 11.184's lines: FC REACHES 0.80 FROM SCRATCH at the full training (0.893, 0.935) HOLDS; FC'S GAIN
 HOLDS AT THE FULL TRAINING (+0.10 on both seeds) FAILS (+0.174, +0.024); FCA does not improve on FC. 11.185's re-screen
 (DEPTH 2, 4, 6, DEPTH 8 on 107-108, K = 32, K = 8) is running; d385 follows automatically on its verdict (11.189).
+
+**11.185, the re-screen so far (recorded 09:15; 11.164's lines; XPSR's 11.164 values in brackets).** DEPTH 6: 0.992, 0.987,
+0.961, 0.997 (at least 0.85 on 4 of 4) [0.911, 0.906, 0.971, 0.979]. DEPTH 4: 0.997, 1.000, 0.979, 0.995 (mean 0.993; the
+line 0.90) [mean 0.960]. DEPTH 2: 1.000, 0.977, 1.000, 0.898 (mean 0.969; the line 0.95) [mean 0.970]. K = 32: 0.967, 0.988,
+0.982, 0.995 (nulls at most 0.275, contexts at least 0.995, at most 12 memories per target) [0.954, 0.966, 0.972, 0.973].
+K = 8, seed 105: 1.000 [0.979]. DEPTH 8 on 107 and 108 and K = 8 on 106-108 running; the decision (choose_d385.py) follows
+automatically. 11.188's DEPTH 64 runs started at 09:05 (its trigger, 11.185's last launch).
