@@ -16693,3 +16693,10 @@ p1186/run_1186.sh).** FCR: XPSR + family_credit + row_average 0.05 (a window of 
 **Line (written before the runs).** FCR improves on FC if its mean is at least FC's plus 0.05 (0.794 over 105-107) with no
 seed more than 0.05 below FC's (0.742, 0.724, 0.766). If it does, the re-screen and the fresh seeds go with FCR (11.185
 re-preregistered for it); if not, with FC.
+
+**11.184, FC's Gate holds (recorded 01:09).** FCX (XPSR + family_credit; life and controls, seeds 105-108, 11 minutes): R1-R5
+each pass on 4 of 4. Life: A 1.00, 1.00, 1.00, 0.99 and after a restart 1.00 on every seed; B 1.00; A after B 1.00; revise
+the new answer 1.00, 1.00, 1.00, 0.92 (old 0.00, 0.00, 0.00, 0.08 after a restart); the direct chain 0.26, 0.26, 0.03, 0.22
+with the hop 1.00, 1.00, 0.99, 1.00 (XPSR's 11.164 values alike). Controls: frozen A 0.24-0.29, shuffled A 0.08-0.34. The
+11.164 and 11.184 GATE line holds for family credit. FCA (11.184, family credit + avoid_scope "family"): 105 0.716, 106
+0.753, 107 pending; FCR (11.186) 105-107 running since 00:52-01:09, ahead of the DEPTH 16 guards.
