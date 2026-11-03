@@ -16568,3 +16568,13 @@ training on one seed beside a from-scratch run at the same budget.
 older organism (11.143) and by the mechanism above (MarkingSpread.centered_failure_raises: a centered failure write
 raises the other contexts' matches, so misrouted failures keep counting and the gates open). The centering question is
 closed: C 106 and 107 are not run. 11.181's arms: FCGC 0.389, FCC 105 0.258, C 105 0.229, FCG 0.615 (from scratch 0.501).
+
+**11.181, OBS: as built reproduces, and where its homes come from (recorded 19:19).** XPSR with count_births, seed 105:
+0.5807 (nulls 0.198, 0.245), identical to 11.166's XPSR_D32_105 (the same training curve and evaluation): the counters
+and the new code paths change nothing with the options off, at scale. Births in the quarter: by the cue's own race 22,
+by novelty races 23 (61 novelty races), by the sibling search's recruitment 23 (of 252 sibling failures: 137 handed to an
+existing sibling, 5 to none). FCG on the same seed: race 22, novelty 26, recruitment 33, and only 21 handed to existing
+siblings (69 to none: the guard's waits). So the guard did not spare homes: with the marks spread (11.180) a sibling is
+rarely unmarked (drop 0), the viable family is empty, and once the fair chance has passed a spare is raced for, where as
+built a partly marked sibling still races (recruit_exclude quenches by the drop) and usually takes the trial. FCG's gain
+over from scratch then comes from family credit, not from sparing; 11.182's FC (family credit alone) tests that.
