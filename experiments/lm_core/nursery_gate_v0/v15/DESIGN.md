@@ -16587,3 +16587,28 @@ last sixteenth); 13 target homes in the last quarter on every seed. By 11.180's 
 the curriculum (mean 0.704 against the quarter's 0.769 on the development seeds), and the evaluation sits well under the
 late training on two seeds (803: 0.57 against 0.77-0.80; 804: 0.68 against 0.76-0.80). The curriculum is not a path to
 0.85 at 32 back; as a bar, a from-scratch organism near 0.70-0.80 matches it.
+
+**11.182, FCGA: better than FCG, under the line (recorded 19:40).** family_credit + recruit_guard + avoid_scope "family",
+32 back, a quarter: 0.810 (nulls 0.198, 0.232), 0.745 (0.219, 0.242), 0.451 (0.247, 0.253) on seeds 105-107, mean 0.669
+against FCG's 0.615 (per seed +0.091, +0.078, -0.007) and from scratch's 0.501 (+0.229, +0.242, +0.032). By 11.182's line
+FCGA IMPROVES ON FCG (mean at least 0.665, no seed more than 0.05 below FCG's), narrowly. 11.181's line (mean 0.75, 3 of
+3) is not reached: seed 107 stays near from scratch. Seeds 105 and 106 reach the curriculum's level without it (CURRU
+quarter 0.818 and 0.807). Training by eighths ends rising on every seed (0.72, 0.73, 0.51); STABLE 3 of 3. Seed 107's
+trace: target 8 has two clean homes (classes 2 and 0, right 0.98 and 0.92) and target 9 one weak one (class 0, 0.70), with
+new homes still being born and retired through the run (30 target homes in the last quarter; 31 recruitment births) and
+the family's top row a right-class home 0.40 of the time. By 11.182's rule FCGA goes to the full training beside a
+from-scratch run at the same budget (11.183).
+
+## 11.183 FCGA at the full training, beside from scratch (development; committed before it runs; 19:40)
+
+**Runs (from a snapshot of this commit; p1183/run_1183.sh; five lanes beside 11.182's FC runs).** 32 back, 128 registers,
+bank 768, traced (d383's probe_trace.py, no stages), count_births:
+- FULL: XPSR + FCGA's options and XPSR as built (from scratch), each at PER_COMBO 384 (the full training), seeds 106 and
+  107 (FCGA's middle and weakest seeds at a quarter; 107 is where every from-scratch variant has stayed near 0.42-0.46);
+- FCGA at a quarter on seed 108 (from scratch 0.617, the curriculum 0.745): the fourth development seed.
+**Lines (written before the runs).** FCGA'S GAIN HOLDS AT THE FULL TRAINING if FCGA's full evaluation is at least the
+from-scratch full run's plus 0.10 on both seeds. FCGA REACHES THE CURRICULUM'S LEVEL FROM SCRATCH if its full evaluation
+is at least 0.80 on both seeds. Reported: each full run's training by sixteenths (does FCGA keep climbing past the
+quarter, where the curriculum plateaued, 11.180?), STABLE (11.164's), the target homes in the last quarter, births by
+path; and against the curriculum's fresh-seed full-budget reference (mean 0.704). FCGA 108 is reported against from
+scratch and the curriculum on that seed.
