@@ -16910,3 +16910,33 @@ short), and that is the next question.
 
 **11.190, the twin (recorded 14:33).** On the slim snapshot run-0b91bec49, options off: 15 passed (1,433 s; one d385 run paused
 by PID for its length and resumed). The runs wait for d385's last launch.
+
+**11.190, MemoryBudget.lean (recorded 15:04).** Written by one agent and adversarially reviewed by a second (Foundation/
+Rung0_Substrate/MemoryBudget.lean, standalone, not yet in Foundation.lean): 25 theorems, compiled and axiom-checked again
+here (15 s, one 11.188 run paused by PID; every theorem on propext, Classical.choice and Quot.sound only; no sorry). In
+TraceInformation's passive model (independent linear modes, one rate for writing and decaying, variance T/rate) it proves:
+- MEMORY IS FREE ENERGY: a mode's Fisher information about a cue u is 2 dF/(T u^2), dF = T x KL the trace's excess free
+  energy over equilibrium; a nat of trace costs T (info_eq_free_energy, free_energy_eq_T_mul_kl);
+- THE BUDGET LAW: trials that read a cue D back reach Fisher information P only if they number n >= 2 e T D P/(S tau^2),
+  whatever the spectrum on each trial (budget_ge); with N modes of strength at most c0, S <= N c0^2 (budget_count); and
+  the bound is tight within 9/4 in information (modes at rate 1/(2D), written for tau <= D: budget_tight);
+- THE LEVERS (exact for the bound): twice the depth doubles it, half the heat halves it, k times the write power divides
+  it by k, twice the write length by 4; half the heat at twice the depth leaves it unchanged (heat_depth_trade);
+- A FREE-ENERGY ACCOUNT: a trial's trace holds T u^2 I/2 of free energy, at most u^2 S tau^2/(4 e D) whatever the heat,
+  so the heat prices each nat (free_energy_budget);
+- THE LATCH'S PRICE: an Arrhenius latch holds for t at a barrier T log(t/tau0), logarithmic in t, where a trace needs
+  write power linear in t (latch_barrier_ge, trace_power_ge, latch_vs_trace).
+
+**The review's finding, which corrects this entry's Why.** The bound's depth factor D is the passive medium's 1/t law,
+and the as-built bells are not that medium (checked here in dynamics.py): their noise is sqrt(2 T rate dt), so every bell
+has stationary variance T at every rate (heavy), and a strike moves a bell a fixed fraction of the way to its slot's
+phase at the ceiling through the lit gate, whatever its rate (SoftCeilingBank). A bell of rate r keeps a strike D back at
+a signal-to-noise near (deposit x e^{-rD})^2/T: the slowest band (e-fold about 486 presentations) keeps about 0.88 of its
+deposit's 32 back and 0.77 of it 64 back. So as built the STORAGE does not double its cost from 32 back to 64; the depth
+costs through the READING (the loss-channel weights, ThermalReading.strike_read_le; the slow average, AdaptationHorizon;
+crowding, BankReadingHorizon). The Why's "a lower bound on the training any reader needs" holds for the passive model
+only, and as_built_prediction is that model's prediction, not a consequence for the bells. The heat lever still applies
+as built: half the heat doubles every bell's signal-to-noise at every depth and lowers the reading's thermal floor by
+sqrt 2. The lines stay as written. A pass would say the heat lever reaches 64 back (through the noise), not that
+heat_depth_trade is the mechanism; a failure would say the reading or the learner binds at 64 back, where the review
+points. The doc block at bank_temperature (organism.py) now says the same.

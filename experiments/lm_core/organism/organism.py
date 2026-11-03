@@ -1047,9 +1047,13 @@ ADAPT_HELD = 2.0        # the bank rings about half of each presentation's time:
 # `bank_temperature` T_b (11.190; None as built: the body's temperature, TEMP): THE BELLS' OWN HEAT. As built one
 #   temperature sets every unit's noise and the bank's (substrate.bank_temperature, the bells' stationary variance T per
 #   component) and the thermal spread the reading's floor and pools use (_thermal_sd). With T_b only the bank and its
-#   reading take T_b; the registers, the mouth and the race keep the body's temperature. MemoryBudget.lean: the training a
-#   reader needs to read a context D back is at least proportional to T D / (write power): halving the bells' heat
-#   should make 64 back cost what 32 back costs (budget_half_heat, heat_depth_trade).
+#   reading take T_b; the registers, the mouth and the race keep the body's temperature. MemoryBudget.lean: through a
+#   PASSIVE linear medium (one rate for writing and decaying, variance T/rate) the training a reader needs to read a
+#   context D back is at least proportional to T D / (write power), so half the heat buys twice the depth
+#   (heat_depth_trade). The bells are not that medium (MemoryBudget SCOPE): they are heavy (variance T at every rate)
+#   and struck a fixed fraction of the way to the ceiling whatever their rate, so a slow bell keeps a strike 64 back
+#   nearly as well as 32 back and the depth costs through the reading. As built half the heat doubles every bell's
+#   signal-to-noise at every depth and lowers the reading's thermal floor by sqrt 2; whether that buys depth is 11.190.
 # Revision 6 (after the Gate check at w 5): CONTEXT COUNTS AS MUCH AS IT HAS PREDICTED (`context_consistency`, a power p;
 # 0 = off). A memory's context drive is scaled by |S|^p, S its success-context record: near 1 when its successes came in
 # one context (split siblings), small when they came in varied ones (a Gate cue in random order), so blended contexts
