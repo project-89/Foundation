@@ -16875,3 +16875,9 @@ quarter: 0.680 (nulls 0.211, 0.242) against FC's 0.742: -0.062, outside the no-h
 32 BACK line fails whatever 106 and 107 give (they and the DEPTH 64 runs continue and are reported). A slower average on
 the slow bands keeps the older contexts readable longer too (the earlier trials' contexts, 65 and 98 back, which compete
 with the current one at 32 back): what lifts the far reading crowds the near one.
+
+**11.188, FCK at 32 back complete (recorded 12:59).** Family credit + adapt_clock 1/3, a quarter: 0.680, 0.867, 0.568 (seeds
+105-107; nulls at most 0.242) against FC's 0.742, 0.724, 0.766: -0.062, +0.143, -0.198 (mean 0.705 against 0.744). The
+NO HARM AT 32 BACK line fails (two seeds outside 0.05). The per-band clocks make 32 back far more seed-dependent: they
+keep more of the past readable, which helps where the slow bands' context is what decides (106) and hurts where the
+earlier trials' contexts crowd it (107). The DEPTH 64 runs (where the shared clock's cap is near) report next.
