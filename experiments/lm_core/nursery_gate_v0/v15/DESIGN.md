@@ -16793,3 +16793,9 @@ its floor within a few dozen writes, while the homes are still forming; the rows
 assignments and the race cannot sort the classes (11.146's failure, faster). By 11.186's line FCR does not improve on
 FC (seed 105 alone is 0.489 under); the re-screen and the fresh seeds go with FC, as written. 106 and 107 finish and are
 reported.
+
+**11.186 complete: FCR fails on every seed (recorded 03:46).** FCR (FC + row_average 0.05): 0.253, 0.242, 0.247 (seeds
+105-107; nulls at most 0.253; training at chance on each) against FC's 0.742, 0.724, 0.766. Averaging rows, as built
+(the step falling with each row's writes since birth), are out while homes form; a later form would have to restart a
+row's count when its home's answers or contexts change (11.146's remark), or fall with the home's settled age rather
+than its write count.
