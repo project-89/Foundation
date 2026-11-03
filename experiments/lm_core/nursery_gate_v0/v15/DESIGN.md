@@ -16863,3 +16863,9 @@ K = 8, seed 105: 1.000 [0.979]. DEPTH 8 on 107 and 108 and K = 8 on 106-108 runn
 automatically. 11.188's DEPTH 64 runs started at 09:05 (its trigger, 11.185's last launch).
 
 **11.189, the decision (10:07; choose_d385.py, automatic).** STABLE: True HISTORY: True (DEPTH 2 mean 0.969, DEPTH 4 mean 0.993, DEPTH 6 [0.992, 0.987, 0.961, 0.997], DEPTH 8 [0.979, 0.974, 0.927, 0.958]) DEPTH 16: True ([0.958, 0.938, 0.891, 0.945]) K = 32: True (targets [0.967, 0.988, 0.982, 0.995], nulls max 0.27, contexts min 0.995, memories max 12) K = 8: True (targets [1.0, 1.0, 1.0, 1.0], nulls max 0.29, contexts min 1.000, memories max 8) GATE: True ({'R1': 4, 'R2': 4, 'R3': 4, 'R4': 4, 'R5': 4}) -> go True, arm FCX, depth8_claimed True 
+
+**11.189, d385 launched (recorded 10:09).** Every line of 11.164's re-screen holds for FCX (the decision above, committed
+90de1d67e by auto_d385.sh): d385 runs from the slim snapshot run-90de1d67e under the power guard, beside 11.188's runs on
+the shared cap. Two runners can both see a free lane at once (10:07: nine workers for a minute), so a cap keeper now
+holds the running workers at eight on AC power (scratchpad cap_keeper.sh: it pauses the newest worker over the cap and
+resumes it when a lane frees; on battery the power guards act alone). The judge (judge_d385.sh) runs at d385's end.
