@@ -16731,3 +16731,26 @@ integrated into the build:
   PhaseClock, GapBonds, EulerTrap, TiedReadout, MarkingSpread) and the four new ones. lake build 8,852 jobs; gen_views:
   1,207 nodes, every proven node within the axiom allowlist, no sorry, rung-clean, root flags checked; foundationctl
   check --strict PASS and the program views rendered and current.
+
+## 11.188 A slow average per band, and the 64-back world (built; development; committed before it runs; 01:43)
+
+**Why.** 11.187's AdaptationHorizon (and 11.157): the reading's one shared slow average caps every strike's readable
+span near 179 onsets however slow its bell; past about 100 back each band needs its own clock (11.157's "mechanism owed
+once DEPTH 32 is closed"). Family credit nearly closes 32 back (11.182-11.184). At 64 back the shared clock leaves a
+six-floor strike about 0.53 of itself (0.99^64), barely over the three-floor floor; on per-band clocks the slow bands
+keep 0.88-0.96.
+
+**Built (organism.py; off by default; the doc block at `adapt_clock`).** adapt_clock k: band b's slow average moves
+min(1/CONTEXT_ADAPT, k r_b) per onset (r_b the band's effective rate, nominal / ADAPT_HELD = 2), starting as a running
+mean; the thermal spread the floor and the pools use follows each band's own average. studies/d386_long64: the long world
+with a 63-item filler pool from its own stream (DEPTH to 64) and d383's probe on it. Smoke (40 trials, DEPTH 64, FC +
+adapt_clock 1/3, seed 105): runs (about 10 s a trial; 81 registers in use). The twin runs first on this commit's
+snapshot and gates the runs.
+
+**Runs (development; a slim snapshot of this commit: experiments/lm_core/organism and nursery_gate_v0; queued behind
+11.185's re-screen; p1188/run_1188.sh).** A quarter (PER_COMBO 96), 128 registers, bank 768, traced, count_births:
+- 64 back: FC64 (XPSR + family_credit) and FCK64 (+ adapt_clock 1/3) on seeds 105 and 106; XPSR64 (as built) on 105;
+- 32 back: FCK (FC + adapt_clock 1/3) on seeds 105-107 (no-harm check against FC's 0.742, 0.724, 0.766).
+**Lines (written before the runs).** PER-BAND AVERAGES LIFT 64 BACK if FCK64 is at least FC64 plus 0.05 on both seeds.
+FAMILY CREDIT REACHES 64 BACK if FC64 is at least XPSR64 plus 0.10 on seed 105 (one seed, reported). NO HARM AT 32 BACK
+if FCK is within 0.05 of FC on every seed. Development; no claim.

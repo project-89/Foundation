@@ -1032,6 +1032,18 @@ RECENCY_BAR = math.exp(-1.0)    # split_recency="unit": the reward trace one tim
 # (consistency 0.80-0.86 in the Gate, 0.71-1.00 in the context world) and the common part pushed every established
 # memory in every race (the Gate's cross-talk; the chain's new memories lost).
 CONTEXT_ADAPT = 100.0
+# `adapt_clock` k (11.187; None as built; context_mode "gain"): A SLOW AVERAGE PER BAND, ON THE BAND'S OWN CLOCK. As built
+#   every bell's slow average (amp_mean) moves 1/CONTEXT_ADAPT per onset, one clock for every band, so however slow the
+#   bell a strike's deviation fades at least as (1 - 1/100)^n (AdaptationHorizon.deviation_le: no strike of six floors is
+#   readable at the 179th onset or later) and turns to a deficit after about 199 presentations (11.157, HabitClock). With
+#   k, band b's average moves alpha_b = min(1/CONTEXT_ADAPT, k r_b) per onset, r_b the band's effective rate per
+#   presentation (its nominal rate / ADAPT_HELD: the effective e-folds 2, 6, 18, 54, 162, 486, 11.157): the fast bands
+#   keep the shared clock and the slow ones adapt on their own (k = 1/3: 11.157's crossing at 1.65 band e-folds, about
+#   800 presentations for the slowest; AdaptationHorizon.per_band_reach). Each average starts as a running mean (its n-th
+#   onset moves it by max(alpha_b, 1/n)), so a slow average does not spend its first thousand onsets away from the bells'
+#   resting level. The thermal spread the floor and the pools use (_thermal_sd) follows each band's own average.
+#   Physics: one leaky integrator per band, each on its band's time scale.
+ADAPT_HELD = 2.0        # the bank rings about half of each presentation's time: effective rate = nominal / 2 (11.157)
 # Revision 6 (after the Gate check at w 5): CONTEXT COUNTS AS MUCH AS IT HAS PREDICTED (`context_consistency`, a power p;
 # 0 = off). A memory's context drive is scaled by |S|^p, S its success-context record: near 1 when its successes came in
 # one context (split siblings), small when they came in varied ones (a Gate cue in random order), so blended contexts
@@ -1200,6 +1212,8 @@ class Organism:
     family_credit = None
     recruit_guard = None
     count_births = False
+    adapt_clock = None
+    _amp_onsets = 0
     _born_t = None
     _birth_path = None
     _recency_pending = None
@@ -1242,7 +1256,7 @@ class Organism:
                  recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0, place_judge=None, gate_sharpness=None, failure_credit=None, bell_omega=None, gate_phase=False,
                  bank_copies=None, read_floor=None, row_rpe=False, read_floor_source="band", read_pool=None,
                  read_value="hard", read_pool_prior=0.0, recency_break=None, row_tie=None, family_credit=None,
-                 recruit_guard=None, count_births=False):
+                 recruit_guard=None, count_births=False, adapt_clock=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1511,6 +1525,9 @@ class Organism:
                              "'sibling' and evidence 'physical')")
         self.recruit_guard = recruit_guard                                     # `recruit_guard` above (11.181)
         self.count_births = bool(count_births)                                 # `count_births` above (11.181)
+        if adapt_clock is not None and not (adapt_clock > 0.0 and context_mode == "gain" and bank):
+            raise ValueError("adapt_clock must be None or > 0 (needs context_mode 'gain' and a bank)")
+        self.adapt_clock = None if adapt_clock is None else float(adapt_clock)  # `adapt_clock` above (11.187)
         if self.recruit_guard is not None:
             self._born_t = np.full(self.body.registers, -np.inf)               # never born in this life: no chance held
         if not (0.0 <= strike_depression < 1.0) or not strike_recovery > 0.0 or (
@@ -2760,7 +2777,16 @@ class Organism:
         follows of a fluctuation of correlation time 1/rate: x sqrt(CONTEXT_ADAPT / (CONTEXT_ADAPT + 1/rate))."""
         T = float(getattr(self, "temperature", TEMP))
         r = np.asarray(self.bank_rates, float)
+        if getattr(self, "adapt_clock", None) is not None:   # `adapt_clock` above (11.187): each band's own average
+            ca = 1.0 / self._adapt_alphas()
+            return math.sqrt((4.0 - math.pi) / 2.0) * math.sqrt(T) * np.sqrt(ca / (ca + 1.0 / r))
         return math.sqrt((4.0 - math.pi) / 2.0) * math.sqrt(T) * np.sqrt(CONTEXT_ADAPT / (CONTEXT_ADAPT + 1.0 / r))
+
+    def _adapt_alphas(self):
+        """`adapt_clock` k (11.187): each band's slow-average step per onset at steady state, min(1/CONTEXT_ADAPT,
+        k r_eff), r_eff the band's effective rate per presentation (nominal / ADAPT_HELD)."""
+        r_eff = np.asarray(self.bank_rates, float) / ADAPT_HELD
+        return np.minimum(1.0 / CONTEXT_ADAPT, self.adapt_clock * r_eff)
 
     def _read_bells(self, amp):
         """The bells as the rows hear them (before the global norm). As built: the loss-channel weights times each
@@ -2809,7 +2835,12 @@ class Organism:
             self._awaken_owners()                           # `awaken` above (11.120; scaffold)
         amp = np.abs(sub.bank_state[0])
         a = self._read_bells(amp)                                   # `read_floor` (11.150), `read_pool` (11.152) above
-        sub.amp_mean = sub.amp_mean + (amp - sub.amp_mean) / CONTEXT_ADAPT
+        if getattr(self, "adapt_clock", None) is not None:  # `adapt_clock` above (11.187): a clock per band
+            self._amp_onsets += 1                           # (a running mean until the band's clock is reached)
+            step = np.maximum(self._adapt_alphas(), 1.0 / self._amp_onsets)
+            sub.amp_mean = sub.amp_mean + np.repeat(step, amp.size // step.size) * (amp - sub.amp_mean)
+        else:
+            sub.amp_mean = sub.amp_mean + (amp - sub.amp_mean) / CONTEXT_ADAPT
         if getattr(self, "claim_bells", 0.0) > 0.0:         # `claim_bells` above (11.123): the claim bells are bells
             self._claim_decay()
             dev = self._claim - self._claim_mean
