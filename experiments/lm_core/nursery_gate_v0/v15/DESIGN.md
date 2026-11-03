@@ -17008,3 +17008,29 @@ fails, the share is not what limits the rows at 32 back (the filing is) and stag
 prior 0.25 is the next screen (offline B 0.016-0.054 at 64 back).
 **Expected.** From the share law: FCXP0 at a quarter near FC's full training (0.80-0.90). DEPTH 2 is the risk (11.152's
 proxy at prior 0: 0.78-0.80 early); K = 32 is uncertain.
+
+**11.188, the last 64-back run (recorded 16:24).** XPSR64 105: 0.266, nulls 0.258 and 0.263: at chance like the other four.
+
+**11.191, ReadingBudget.lean (recorded 16:24).** Written by one agent, adversarially reviewed by a second, and extended here
+with the reviewer's kernel lemma (Foundation/Rung0_Substrate/ReadingBudget.lean, standalone, not yet in Foundation.lean):
+35 theorems, compiled and axiom-checked here (standard axioms only; no sorry). In the least-mean-squares MEAN model of a
+delta-rule row (the match's mean along the context's direction closes a fraction eta s^2 of its gap per consistent write):
+- THE SHARE SETS THE COST: k consistent writes bring the mean match to theta exactly when k >= W = log(t/(t - theta)) /
+  (-log(1 - eta s^2)), and L (1 - x)/x <= W <= L/x for x = eta s^2: about 1/(eta s^2) writes (writesNeeded_iff,
+  writesNeeded_bounds); a c-fold larger share needs at most 1/c of the writes (writesNeeded_mul).
+- THE KERNEL'S DOUBLING (share_double, the reviewer's): in BankReadingHorizon's kernel t^-a the oldest item's share at
+  least halves, and falls at least by 4^a, when the depth doubles, for every a >= 0; so a doubling multiplies the writes
+  by at least max(2, 4^a) (kernel_depth_cost). IN THE KERNEL, READING NEVER COSTS LESS THAN STORAGE PER DOUBLING
+  (MemoryBudget's passive bound exactly doubles), and more above the critical exponent a = 1/2
+  (kernel_reading_vs_storage): about 4 times the writes per doubling as built (a near 1).
+- THE PRIOR LEVER: the reading's share is the pooled-power-weighted mean of the bands' context shares; factors ordered
+  like the shares never lower it (bandShare_reweight_ge, Chebyshev); taking the prior off never lowers it exactly when
+  the power it restores carries the context at least at the current share (restored_share_iff); if each band quieter
+  than the 1/9 band carries at least the share of every louder band, it raises s^2 and cuts the writes at least in
+  proportion (prior_lever). Slow shares above fast ones alone are not enough (the review's counterexample).
+- AS BUILT: with eta = 1/2 and the share 64 back at most a third of 32 back's, a row's mean match needs at least three
+  times the writes 64 back (as_built_cost).
+Scope (the review's): the mean only (RowAveraging's fixed-step ceiling on a row's signal-to-noise stays); consistent
+writes on one context (filing churn and failures break it, and 11.188's falling row match lies outside the model); the
+pooled reading's non-negative common part is not modelled; whether prior_lever's band ordering holds as built is a
+measurement (11.191's runs test the organism).
