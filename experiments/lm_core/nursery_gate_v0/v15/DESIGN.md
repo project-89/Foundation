@@ -16612,3 +16612,39 @@ is at least 0.80 on both seeds. Reported: each full run's training by sixteenths
 quarter, where the curriculum plateaued, 11.180?), STABLE (11.164's), the target homes in the last quarter, births by
 path; and against the curriculum's fresh-seed full-budget reference (mean 0.704). FCGA 108 is reported against from
 scratch and the curriculum on that seed.
+
+**11.182, FC: family credit alone is the best arm (recorded 22:05).** family_credit alone (no guard, rows as built), 32 back,
+a quarter: 0.742 (nulls 0.190, 0.247), 0.724 (0.234, 0.242), 0.766 (0.247, 0.255) on seeds 105-107, mean 0.744 against
+from scratch's 0.501 (+0.161, +0.221, +0.347), FCG's 0.615 and FCGA's 0.669; seed 107, where every other from-scratch arm
+stayed at 0.42-0.46, reaches 0.766. By 11.182's line the guard does not carry the gain (FC's mean is 0.129 ABOVE FCG's,
+not 0.05 below): the simpler arm, FC, is preferred, and the guard hurt (11.181's OBS: it raced for spares where as built
+a partly marked sibling takes the trial). By 11.181's line FC does not LIFT 32 BACK: its mean is 0.006 under 0.75 (3 of 3
+above from scratch, nulls at most 0.255); the line stands as written. Training by eighths ends at 0.65, 0.74, 0.57
+(still rising; STABLE 3 of 3); seed 107's evaluation (0.766) is well above its last eighth (0.57), as 11.180's 803 fell
+well below its own: training and evaluation differ (learning off, no recruitment). Last quarter: the target reaches a
+home of its own class 0.77, 0.90, 0.70 of the time; each home is rewarded in 1.43, 1.25, 1.62 classes; target homes
+26, 24, 28; recruitment births 35, 33, 37 (more than as built's 23 on 105; family credit makes duplicates harmless).
+By 11.182's rule FC (under the line, above FCG) goes to the full training beside from scratch: 11.184.
+
+## 11.184 Family credit at the full training, a fourth seed, the family's answers, and FC's guards (development; committed before it runs; 22:05)
+
+**Changes to 11.183, recorded as made.** FCGAF 106 and 107 (FCGA at the full training) are stopped at about 2.3 hours
+of 9: FC dominates FCGA on the mean (0.744 against 0.669) without the guard that hurt, so the full training goes to FC.
+11.183's XPSRF 106 and 107 (from scratch at the full training) and FCGA 108 run on as they are.
+
+**Runs (from a snapshot of this commit; p1184/run_1184.sh; lanes as they free; 32 back, 128 registers, bank 768, traced,
+count_births, unless said).**
+- FCF: family_credit at PER_COMBO 384 (the full training), seeds 106 and 107, beside 11.183's XPSRF on the same seeds;
+- FC at a quarter, seed 108 (from scratch 0.617, the curriculum 0.745): the fourth development seed;
+- FCA: family_credit + avoid_scope "family" (FCGA's good half without the guard), a quarter, seeds 105-107;
+- FC's guards (development, the same configurations as 11.164's and 11.177's): the Gate (life and controls, seeds
+  105-108, 2 workers); DEPTH 16 at the full training (the long world, PER_COMBO 384, 64 registers, bank 384), seeds
+  105-108 (XPSR 0.729, 0.852, 0.841, 0.818: the dip); DEPTH 8 (d369's world, PER_COMBO 384, 64 registers, bank 384) on
+  noise tags 0-2, seeds 105 and 106 (XPSR's means over paths 0.940 and 0.915, 11.177).
+**Lines (written before the runs).**
+- FC'S GAIN HOLDS AT THE FULL TRAINING if FCF is at least XPSRF plus 0.10 on both seeds; FC REACHES 0.80 FROM SCRATCH if
+  FCF is at least 0.80 on both seeds.
+- FCA improves on FC if its mean is at least FC's plus 0.05 (0.794) with no seed more than 0.05 below FC's.
+- FC's guards hold if the Gate's R1-R5 pass on 4 of 4, DEPTH 16 is at least 0.80 on 4 of 4 (the dip gone), and each
+  DEPTH 8 seed's mean over the three paths is within 0.05 of XPSR's.
+None of these is a claim; a claim needs fresh seeds and the full battery (DEPTH 2 and 4, K = 32 and K = 8 as well).
