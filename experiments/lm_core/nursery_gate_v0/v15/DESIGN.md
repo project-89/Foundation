@@ -16809,3 +16809,16 @@ seed whose late cascade failed 11.164's DEPTH 16 line, 11.170-11.175). Training 
 0.89, 0.82, 0.90, 0.84, 0.85, 0.93, 0.85, 0.78, 0.85, 0.80, 0.87, 0.89 (the last eighth within 0.10 of the best; the
 largest fall 0.15, recovered). 10 and 11 homes per target in the evaluation; family credit's writes mostly "not here"
 (54,034 down, 8,590 up, 2,227 at failures); 179 sibling failures, 27 recruitment births. 106-108 running.
+
+**11.183, XPSRF 107: as built, at the full training, learns 32 back (recorded 04:30).** XPSR from scratch at PER_COMBO 384,
+seed 107: 0.911 (nulls 0.237, 0.263; contexts 1.00) against 0.419 at a quarter. Training by sixteenths 0.34, 0.43, 0.52,
+0.58, 0.65, 0.68, 0.74, 0.69, 0.74, 0.74, 0.75, 0.80, 0.84, 0.86, 0.83, 0.75 (the last eighth 0.79 within 0.10 of the
+best 0.85). Last quarter: the target reaches a home of its own class 0.88 of the time and each home is right in its
+class 0.90; 5 and 7 homes per target answer in the evaluation; 749 sibling failures, 30 recruitment births. Read: the
+quarter budget, not a mechanism, held 32 back from scratch near 0.5 (11.168-11.175); with four times the training the
+as-built organism sorts its families and reaches 0.91 on the seed every from-scratch arm found hardest at a quarter.
+Family credit's gain at a quarter (0.766 on this seed) is then mainly speed: it reaches at a quarter what as built
+reaches after about half its training. FCF (family credit at the full training, about 07:00) says whether it also
+raises the ceiling; 11.183's line (FCF at least XPSRF + 0.10) can now hold only if FCF exceeds 1.0 on this seed, so it
+will not, by construction of the numbers. The fresh-seed claims (11.189) test family credit at a quarter against as
+built at a quarter (L2): the speed, which is what it changes.
