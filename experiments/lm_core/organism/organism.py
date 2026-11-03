@@ -1044,6 +1044,12 @@ CONTEXT_ADAPT = 100.0
 #   resting level. The thermal spread the floor and the pools use (_thermal_sd) follows each band's own average.
 #   Physics: one leaky integrator per band, each on its band's time scale.
 ADAPT_HELD = 2.0        # the bank rings about half of each presentation's time: effective rate = nominal / 2 (11.157)
+# `bank_temperature` T_b (11.190; None as built: the body's temperature, TEMP): THE BELLS' OWN HEAT. As built one
+#   temperature sets every unit's noise and the bank's (substrate.bank_temperature, the bells' stationary variance T per
+#   component) and the thermal spread the reading's floor and pools use (_thermal_sd). With T_b only the bank and its
+#   reading take T_b; the registers, the mouth and the race keep the body's temperature. MemoryBudget.lean: the training a
+#   reader needs to read a context D back is at least proportional to T D / (write power): halving the bells' heat
+#   should make 64 back cost what 32 back costs (budget_half_heat, heat_depth_trade).
 # Revision 6 (after the Gate check at w 5): CONTEXT COUNTS AS MUCH AS IT HAS PREDICTED (`context_consistency`, a power p;
 # 0 = off). A memory's context drive is scaled by |S|^p, S its success-context record: near 1 when its successes came in
 # one context (split siblings), small when they came in varied ones (a Gate cue in random order), so blended contexts
@@ -1214,6 +1220,7 @@ class Organism:
     count_births = False
     adapt_clock = None
     _amp_onsets = 0
+    bank_temperature = None
     _born_t = None
     _birth_path = None
     _recency_pending = None
@@ -1256,7 +1263,7 @@ class Organism:
                  recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0, place_judge=None, gate_sharpness=None, failure_credit=None, bell_omega=None, gate_phase=False,
                  bank_copies=None, read_floor=None, row_rpe=False, read_floor_source="band", read_pool=None,
                  read_value="hard", read_pool_prior=0.0, recency_break=None, row_tie=None, family_credit=None,
-                 recruit_guard=None, count_births=False, adapt_clock=None):
+                 recruit_guard=None, count_births=False, adapt_clock=None, bank_temperature=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1321,6 +1328,9 @@ class Organism:
         # THE TEMPERATURE (DESIGN 11.95): None is v15's TEMP. Every unit's thermal noise scales with it; the mouth's heat
         # (explore_heat) multiplies on top, and the slow bank's own temperature follows it.
         self.temperature = TEMP if temperature is None else float(temperature)
+        if bank_temperature is not None and not bank_temperature > 0.0:
+            raise ValueError("bank_temperature must be None or > 0")
+        self.bank_temperature = None if bank_temperature is None else float(bank_temperature)   # (11.190): before the bank is grown
         if temperature is not None:
             self.substrate.temperature_scale = self.temperature / TEMP
         self.bank = int(bank)
@@ -2414,6 +2424,8 @@ class Organism:
         if getattr(self, "bell_omega", None) is not None:      # `bell_omega` above (11.162): bells that ring
             sub.bank_omega = np.repeat(np.asarray(self.bell_omega, float), n_units // len(rates))
         sub.bank_cap, sub.bank_temperature = float(cap), float(getattr(self, "temperature", TEMP))
+        if getattr(self, "bank_temperature", None) is not None:   # `bank_temperature` above (11.190): the bells alone
+            sub.bank_temperature = float(self.bank_temperature)
         sub.bank_state = np.zeros((1, n_units), dtype=np.complex128)
         sub.bank_rng = np.random.default_rng([0 if seed is None else int(seed), 506, int(tag)])
 
@@ -2776,6 +2788,8 @@ class Organism:
         (dynamics: per-step noise sqrt(2 T rate dt)), less what the slow average m (CONTEXT_ADAPT presentations)
         follows of a fluctuation of correlation time 1/rate: x sqrt(CONTEXT_ADAPT / (CONTEXT_ADAPT + 1/rate))."""
         T = float(getattr(self, "temperature", TEMP))
+        if getattr(self, "bank_temperature", None) is not None:   # `bank_temperature` above (11.190)
+            T = float(self.bank_temperature)
         r = np.asarray(self.bank_rates, float)
         if getattr(self, "adapt_clock", None) is not None:   # `adapt_clock` above (11.187): each band's own average
             ca = 1.0 / self._adapt_alphas()

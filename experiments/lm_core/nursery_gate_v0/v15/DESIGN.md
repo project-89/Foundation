@@ -16881,3 +16881,29 @@ with the current one at 32 back): what lifts the far reading crowds the near one
 NO HARM AT 32 BACK line fails (two seeds outside 0.05). The per-band clocks make 32 back far more seed-dependent: they
 keep more of the past readable, which helps where the slow bands' context is what decides (106) and hurts where the
 earlier trials' contexts crowd it (107). The DEPTH 64 runs (where the shared clock's cap is near) report next.
+
+## 11.190 The heat lever: half the bells' temperature at 64 back (built; development; committed before it runs; 14:08)
+
+**Why (Michael, 2026-11-03: unify and formalize the costs of remembering; MemoryBudget.lean, being written).** Composing
+TraceInformation's 1/t ceiling with the additivity of Fisher information over trials (Cramér-Rao) gives a lower bound on
+the training any reader needs to read a context D back: n >= 2 e T D P / (S tau^2), linear in the bells' temperature T and
+the depth D, inverse in the write power S (oscillators times strike strength squared). It predicts 11.188's DEPTH 64 runs
+(family credit at a quarter, training at chance, 0.24-0.28): a quarter of the training at 64 back is, by the bound, an
+eighth at 32 back, where family credit was still near chance (11.182's first eighths 0.24-0.34). And it names a lever:
+half the heat buys twice the depth at the same training (heat_depth_trade).
+
+**Built (organism.py; off by default; the doc block at `bank_temperature`).** bank_temperature T_b: the bank's noise
+(substrate.bank_temperature) and its reading's thermal spread (_thermal_sd) take T_b; the registers, the mouth and the race
+keep the body's temperature. Checked: with T_b = 0.025 the bank runs at 0.025 and the body at 0.05 (temperature_scale 1),
+and the slowest band's thermal spread falls by sqrt 2 (0.0791 to 0.0559). A first draft set it after the bank was grown
+(the option would have done nothing); fixed before any run. The twin runs first on this commit's slim snapshot.
+
+**Runs (development; a slim snapshot of this commit; queued behind d385's last launch; p1190/run_1190.sh).** Family credit
+with bank_temperature 0.025 (half the as-built 0.05), a quarter (PER_COMBO 96), 128 registers, bank 768, traced:
+- FC64T at DEPTH 64 (the 64-item world), seeds 105 and 106;
+- FC32T at DEPTH 32, seeds 105 and 106 (the same lever where family credit's baseline is known: 0.742, 0.724).
+**Lines (written before the runs).** THE HEAT LEVER REACHES 64 BACK if FC64T is at least 0.60 on both seeds and at least
+FC64 + 0.20 on both (FC64 as it reports; the bound predicts family credit at 32 back at a quarter, 0.72-0.77). At 32 back
+FC32T is reported against FC (the bound predicts it higher: half the heat is the training of 16 back). If 64 back stays at
+chance with half the heat, the budget bound is not what binds there (the organism's learner, not the information, is
+short), and that is the next question.
