@@ -16907,3 +16907,6 @@ FC64 + 0.20 on both (FC64 as it reports; the bound predicts family credit at 32 
 FC32T is reported against FC (the bound predicts it higher: half the heat is the training of 16 back). If 64 back stays at
 chance with half the heat, the budget bound is not what binds there (the organism's learner, not the information, is
 short), and that is the next question.
+
+**11.190, the twin (recorded 14:33).** On the slim snapshot run-0b91bec49, options off: 15 passed (1,433 s; one d385 run paused
+by PID for its length and resumed). The runs wait for d385's last launch.
