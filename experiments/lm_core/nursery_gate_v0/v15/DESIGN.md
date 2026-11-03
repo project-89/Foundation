@@ -16827,3 +16827,9 @@ built at a quarter (L2): the speed, which is what it changes.
 against 0.503 at a quarter; training by sixteenths 0.27, 0.29, 0.31, 0.30, 0.42, 0.41, 0.51, 0.61, 0.66, 0.70, 0.75, 0.70, 0.69, 0.70, 0.74, 0.78. As built at the full training: 0.719 and 0.911 (106, 107);
 family credit at a quarter: 0.724 and 0.766. On 106 family credit at a quarter matches as built at the full training.
 FCF 106 and 107 (family credit at the full training) report at about 07:00.
+
+**11.184, FC's guards so far (recorded 06:15).** DEPTH 16 at the full training: 0.958, 0.938, 0.891 on seeds 105-107 (nulls
+at most 0.276) against XPSR's 0.729, 0.852, 0.841 (11.164): the dip is gone and every seed is higher; 108 running.
+DEPTH 8 (d369's world, full) on three noise paths, seed 105: 0.979, 0.974, 0.888 (mean 0.947) against XPSR's mean over
+paths 0.940 (11.177): within 0.05 (+0.007); 106's paths running. 11.185's re-screen started at 05:54 (the trigger: 11.184's
+last launch).
