@@ -16754,3 +16754,33 @@ snapshot and gates the runs.
 **Lines (written before the runs).** PER-BAND AVERAGES LIFT 64 BACK if FCK64 is at least FC64 plus 0.05 on both seeds.
 FAMILY CREDIT REACHES 64 BACK if FC64 is at least XPSR64 plus 0.10 on seed 105 (one seed, reported). NO HARM AT 32 BACK
 if FCK is within 0.05 of FC on every seed. Development; no claim.
+
+## 11.189 d385: the fresh-seed claims with family credit (FCX), to close long range (committed before 11.185 reports; 01:47)
+
+**Why (Michael, 2026-11-03 00:00: close long range).** Family credit lifts 32 back from scratch on every development seed
+(11.182-11.184: 0.742, 0.724, 0.766, 0.755) and passes the Gate (11.184). If it also passes 11.164's re-screen (11.184's
+DEPTH 16 and DEPTH 8 paths, 11.185's DEPTH 2-8 and K worlds), it goes to fresh seeds as the long-range arm.
+
+**The go rule (studies/d385_fcx_claims/choose_d385.py; 11.164's lines unchanged, as 11.185 wrote them).** STABLE (every
+run), HISTORY (DEPTH 2 mean >= 0.95, DEPTH 4 mean >= 0.90, DEPTH 6 >= 0.85 on 4 of 4, DEPTH 8 >= 0.85 on 3 of 4; tag 0),
+DEPTH 16 (>= 0.80 on 4 of 4), K = 32 and K = 8 (G2), GATE (R1-R5 on 4 of 4). go = all five; EXTENDS (DEPTH 8 claimed) =
+DEPTH 6 on 4 of 4 and DEPTH 8 on 3 of 4. auto_d385.sh waits for every input run, applies the rule, records the verdict
+here and commits it, and on go launches run_d385.sh from a slim snapshot of that commit under the power guard.
+
+**The protocol (run_d385.sh; FRESH seeds never used: d381's blocks, carried over unrun, and a new one).**
+- Part S (stage 2, as d381; 701-708): K = 32 (PER_COMBO 512, 128 registers, bank 768) and K = 8 context worlds, d318's
+  world, the Gate (context on and off). Judged by d381's judges: the Gate's rungs, S32, S8, C1-C5, and C6 (the physical
+  audit, judge_c6p385.py: d381's forms plus family_credit "answer" as physics: a local three-factor rule, the cue's drive
+  through the slot's key times the produced action's back-drive through its answer couplings, the broadcast outcome
+  setting the sign of its own row's write; the same reading of the couplings as the directional failure write's).
+- Part H (the history world, as d381; 731-738): DEPTH 2, 4, 6, 8 and the no-history learner. H1-H4 as d381 (judge_h385.py:
+  targets >= 0.85 on at least 6 of 8, nulls <= 0.40 on every seed; H1 also the no-history learner <= 0.40 on every
+  seed; H3 and H4 also contexts and fillers >= 0.95; H4 claimed only if EXTENDS holds).
+- Part L (long range, new; 741-748; judge_l385.py). L1 sixteen back (d378's long world, the full training: PER_COMBO
+  384, 64 registers, bank 384): targets >= 0.80 on at least 6 of 8, nulls <= 0.40 and contexts and fillers >= 0.95 on
+  every seed. L2 thirty-two back from scratch (a quarter: PER_COMBO 96, 128 registers, bank 768): targets >= 0.65 on at
+  least 6 of 8, nulls <= 0.40 on every seed, and above the as-built arm (XPSR on the same seeds and protocol) on at
+  least 6 of 8 with a mean difference of at least +0.10.
+- d381's Parts C (the transfer) and G (the gap) are not run: they are other stages' claims; FCX does not re-claim them.
+**What closes.** Long range closes (11.102's rule: earned on fresh seeds with every primary mechanism physical or
+broadcast) if L1, L2 and H1-H3 (H4 if claimed) hold with C6 passing, and Part S's stage-2 claims still hold with FCX.
