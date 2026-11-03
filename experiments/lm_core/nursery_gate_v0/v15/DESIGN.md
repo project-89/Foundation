@@ -16705,3 +16705,29 @@ with the hop 1.00, 1.00, 0.99, 1.00 (XPSR's 11.164 values alike). Controls: froz
 0.716, 0.753, 0.552 (seeds 105-107; nulls at most 0.266), mean 0.674 against FC's 0.744; seed 107 is 0.214 under FC's.
 By 11.184's line FCA does not improve on FC (it needed 0.794 with no seed more than 0.05 under). Family credit alone stays
 the arm; the young homes' avoidance of the family's answers costs on the seed where the families form slowest.
+
+## 11.187 The route to far longer context, in Lean (no run; 01:43)
+
+Michael (00:00): unblock the Lean that models how we get far longer context. Three new modules (drafted and adversarially
+reviewed by a workflow of six agents; compiled and axiom-checked again here; acb01e963), and the standalone backlog
+integrated into the build:
+- AdaptationHorizon: the reading's slow average, not the bell, sets the horizon. The deviation a strike leaves fades at
+  least as (1 - alpha)^n whatever the bell's decay (deviation_le; exact for a permanent bell); as built (alpha = 1/100) no
+  strike of at most six floors is readable at the 179th onset or later (as_built_horizon); with a per-band average on the
+  band's own clock (alpha = r/3) the slowest band reads it to at least onset 303 (as_built_slowest_band). 11.157's
+  closed form (HabitClock) in discrete time, with both bounds.
+- ChunkReach: a hierarchy of banks (episodes of c items strike a bank of their own) carries (R+1) c^L presentations back
+  on L+1 banks, cost logarithmic in the reach, where a flat bank's reach is at most linear in its oscillators
+  (OscillatorReach): with the 32-back bank and episodes of 8, three levels carry 16,384 back on 4 banks; a flat bank
+  needs at least 512 (as_built_reach, as_built_flat). Assumes reliable chunk detection; carries gist, not detail.
+- FamilyCredit: a reward makes every home's label exact (reward_label_exact); family credit writes every label any exact
+  one-trial rule can (exact_rule_le_family); the label counts. The reviewer removed a reach claim: the added labels are
+  -1s on other classes' readings, which for a plain signed average add no SNR along one class's direction; family
+  credit's gain is in the race (the wrong homes put down where they would fail), not in averaging.
+- LongContextRoute: the chain as one checked statement (storage linear; the reading capped near 179 onsets and lifted
+  per band; exact labels and the spread mark's protection; the hierarchy's reach and the flat bank's cost).
+- Integrated (9546e08eb, 01550d706): the 15 standalone modules since b372bbabe (OscillatorReach, CenteredReading,
+  CueTimeWindow, GatedWriteReading, RowAveraging, ThermalReading, PooledReading, GateEcho, HabitClock, BellTransport,
+  PhaseClock, GapBonds, EulerTrap, TiedReadout, MarkingSpread) and the four new ones. lake build 8,852 jobs; gen_views:
+  1,207 nodes, every proven node within the axiom allowlist, no sorry, rung-clean, root flags checked; foundationctl
+  check --strict PASS and the program views rendered and current.
