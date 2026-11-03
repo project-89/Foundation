@@ -16676,3 +16676,20 @@ next development question.
 0.766, 0.755 (mean 0.747, range 0.72-0.77), above from scratch on 4 of 4 (+0.161, +0.221, +0.347, +0.138; from scratch's
 mean 0.530). Where every other arm varies by seed (FCGA 0.45-0.81; the curriculum on fresh seeds 0.57-0.80), family
 credit's results sit within 0.05 of each other.
+
+## 11.186 Family credit with averaging rows (development; committed before it runs; 00:50)
+
+**Why.** RowAveraging.lean: a fixed-step row (row_rate 0.5) rests at a signal-to-noise ratio s^2 (2 - eta)/(eta sigma^2)
+however long it trains; at 32 back the reading's context part is about 9% of its energy against about 38% trial noise
+(11.180), so the rows' ceiling is low. row_average (11.146: the n-th write moves the row by max(f, 1/(n + 2)), a running
+average down to the floor f) failed at DEPTH 8 because the sibling search kept reassigning homes and the rows' targets
+moved. Family credit settles the homes' answers (each home rewarded in 1.2-1.6 classes in the last quarter, 11.182) and
+writes every sure sibling's row on every rewarded trial, so the rows' targets are steadier and their writes many.
+
+**Runs (development; the code of run-9004253a2, identical to this commit's but for DESIGN.md; ahead of 11.185's
+re-screen, whose runner had launched nothing when it was stopped at 00:50 and is requeued behind these;
+p1186/run_1186.sh).** FCR: XPSR + family_credit + row_average 0.05 (a window of about 20 writes), 32 back, a quarter,
+128 registers, bank 768, traced, count_births, seeds 105-107.
+**Line (written before the runs).** FCR improves on FC if its mean is at least FC's plus 0.05 (0.794 over 105-107) with no
+seed more than 0.05 below FC's (0.742, 0.724, 0.766). If it does, the re-screen and the fresh seeds go with FCR (11.185
+re-preregistered for it); if not, with FC.
