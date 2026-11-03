@@ -16652,3 +16652,21 @@ None of these is a claim; a claim needs fresh seeds and the full battery (DEPTH 
 **11.183, FCGA 108 (recorded 22:26).** FCGA at a quarter, seed 108: 0.471 (nulls 0.211, 0.234) against from scratch 0.617 and
 the curriculum 0.745: below from scratch. FCGA over four seeds: 0.810, 0.745, 0.451, 0.471 (mean 0.619). FC 108 (11.184)
 is the comparison for family credit alone on this seed.
+
+## 11.185 Family credit through 11.164's re-screen (development; committed before it runs; 00:23)
+
+**Why (Michael, 2026-11-03 00:00: close long range).** FC (family credit alone) is the first change to lift 32 back from
+scratch on every seed (11.182) and is under test at the full training and at DEPTH 16 (11.184). For it to go to fresh
+seeds as the long-range arm it must pass the re-screen XPSR passed in 11.164 (except DEPTH 16, which 11.184 runs).
+
+**Runs (development; the code of run-9004253a2, identical to this commit's: they differ in DESIGN.md only; queued behind
+11.184 on the shared cap of 8; p1185/run_1185.sh).** XPSR + family_credit "answer" (FCX; the Gate config of 11.184):
+- HISTORY: d369's world at DEPTH 2, 4 and 6 (seeds 105-108) and at DEPTH 8 (seeds 107 and 108; 11.184 runs 105 and 106
+  on three noise paths), PER_COMBO 384, 64 registers, bank 384;
+- K = 32 (PER_COMBO 512, 128 registers, bank 768) and K = 8 (PER_COMBO 384, 64 registers, bank 384), seeds 105-108.
+**Lines: 11.164's, unchanged.** STABLE (every run: no lock-in, the last eighth within 0.10 of the best); HISTORY (the mean
+over seeds at least 0.95 at DEPTH 2 and 0.90 at DEPTH 4; at least 0.85 on 4 of 4 at DEPTH 6 and on 3 of 4 at DEPTH 8,
+tag 0); DEPTH 16 (11.184's runs: at least 0.80, here on 4 of 4); K = 32 and K = 8 (targets at least 0.85 on 3 of 4,
+nulls at most 0.40, contexts at least 0.95, at most 16 memories per target); GATE (11.184's: R1-R5 on 4 of 4). If all
+hold, FCX goes to fresh seeds with d381's protocol plus 32 back, preregistered then; if not, the failing line is the
+next development question.
