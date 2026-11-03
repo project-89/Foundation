@@ -16648,3 +16648,7 @@ count_births, unless said).**
 - FC's guards hold if the Gate's R1-R5 pass on 4 of 4, DEPTH 16 is at least 0.80 on 4 of 4 (the dip gone), and each
   DEPTH 8 seed's mean over the three paths is within 0.05 of XPSR's.
 None of these is a claim; a claim needs fresh seeds and the full battery (DEPTH 2 and 4, K = 32 and K = 8 as well).
+
+**11.183, FCGA 108 (recorded 22:26).** FCGA at a quarter, seed 108: 0.471 (nulls 0.211, 0.234) against from scratch 0.617 and
+the curriculum 0.745: below from scratch. FCGA over four seeds: 0.810, 0.745, 0.451, 0.471 (mean 0.619). FC 108 (11.184)
+is the comparison for family credit alone on this seed.
