@@ -17276,3 +17276,25 @@ alone 5.5 against 6.8 ns per sample. Production runs already draw the noise ahea
 (ORGANISM_NOISE_THREAD=1), which uses spare cores, so the gain there would be smaller still. The noise's cost is per
 sample; the lever is fewer samples (quiet registers in closed form: the active-set idea of d340-d343, retired for its
 multi-lit undercount) or fewer simulated units (smaller worlds: 11.195).
+
+## 11.195 A world with a filler vocabulary: depth at a quarter of the cost, and the phase organ at 128 back (built; development; committed before it runs; 12:00)
+
+**Why.** 11.194: the cost is linear in the registers, and the 64-item world needs 256 registers at 64 back mostly because
+each of its 63 fillers needs its own home; 128 back in that world would need about 512. Natural sequences reuse a small
+vocabulary. **Built: studies/d388_vocab (history_world_vocab.py, probe_trace.py, quick_smoke_vocab.py).** The history
+world with the DEPTH - 1 filler positions drawn from V recurring items (HISTORY_VOCAB, default 16): one fixed sequence per
+seed with no immediate repeat, the same on every trial, each depth its first DEPTH - 1 positions; codes and actions per
+item from their own stream. At 64 back it has 26 cues (the 64-item world 73). Successors are now ambiguous (an item
+recurs at several positions), as in a real sequence, so the write gate's predictions differ from the 64-item world's.
+Smoke (FCXP0, 64 back, 64 registers, bank 384, seed 105, training only): 0.085 s per presentation (about 4 times faster
+than 256 registers), 33 of 64 slots in use after 40 trials, recruit_none 1; not read further.
+**Runs (development; a quarter, PER_COMBO 96; traced; V = 16; 64 registers, bank 384; seeds 105-106; the snapshot of this
+commit; scratchpad d1195/run_1195.sh; at most 3 of the 8 lanes), in this order:** FCXPH and FCXP0 at 128 back; FCXPH and
+FCXP0 at 64 back; FCXP0 at 32 back.
+**Lines (written before the runs).** VW1 (valid runs): nulls at most 0.35, and at most 60 of 64 slots in use at the end
+(a run that exhausts the slots is reported as capacity-bound, not read). VW2 (THE PHASE ORGAN AT DEPTH, the decisive
+organism test of 11.193): at 128 back FCXPH at least FCXP0 + 0.10 on 2 of 2 seeds. Reported: 64 and 32 back, the
+training curves, slots in use, wall time per presentation against the 64-item world's.
+**Scheduling, decided now (before the affected runs start).** 11.193 (d) keeps its 32-back runs (PO1); its 64-back runs at
+256 registers are superseded by VW2 (the same question at twice the depth for a quarter of the cost) and are not run:
+PO2 is withdrawn, not failed. 11.190's FC64T pair (256 registers) is deferred until 11.195 reports (lanes), not dropped.
