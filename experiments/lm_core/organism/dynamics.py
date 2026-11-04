@@ -261,7 +261,7 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t, mouth_from_mouth_t,
            answer_columns, answer_rows, sensory_from_sensory_t, use_sensory_from_sensory,
            bank_resource=_NO_RESOURCE, use_resource=False, resource_use=0.0, drift_rate=False,
-           bank_open=_NO_OPEN, use_open=False, bank_rot=_NO_ROT, use_rot=False):
+           bank_open=_NO_OPEN, use_open=False, bank_rot=_NO_ROT, use_rot=False, bank_add=False):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
     drift_rate (THE RATE STEP, substrate.drift_step "rate"; 11.145): the hidden units' own drift is applied as a rate,
     w <- w exp(dt g) with g = excitability + cubic |w|^2 - quintic |w|^4 at the step's start, instead of w + dt g w.
@@ -289,6 +289,10 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
     extra damping). Quiet slots (A_m below the threshold) do not reach the bank at all; while lit, the bell relaxes
     toward the slot's phase at the ceiling's amplitude (bank_scale), so a strike moves it a fixed fraction of the way
     there and no bell grows past the ceiling (Lean: SoftCeilingBank). No cap is needed (bank_cap is infinite).
+    STRIKES THAT ADD (only with bank_add; organism.py bank_strike "add", 11.193): while lit the bell is driven without
+    the pull toward the target, dz = (g x bank_scale x phase(sum_u w_(m,u)) - bank_rate_q z) dt, with only its own
+    noise (no extra damping, so no fluctuation-dissipation term): strikes superpose instead of blending, and the strike's
+    phase is the slot's (PhasorSuperposition, PhaseRead). Decay alone bounds the bell.
     STRIKE DEPRESSION (only with use_resource; organism.py, strike_depression, 11.142): each simulated slot m also has
     a resource x_m in (0, 1] (bank_resource, indexed like the slots), and its channel conducts g x_m instead of g. While
     the channel is open the resource is used up, x_m <- x_m exp(-dt resource_use (A_m - lit_threshold)) after the slot's
@@ -412,12 +416,16 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                             g = slot_g[m]
                         target = slot_target[m]
                     zq = bank_state[b, q]
-                    if g == 0.0:
+                    if g == 0.0 or bank_add:
                         sd = quiet_sd[q]                                 # the same number, computed once
                     else:
                         sd = math.sqrt(bank_sd[q] * bank_sd[q] + bank_heat * g)
-                    zq = (zq + dt * (g * (target - zq) - bank_rate[q] * zq)
-                          + sd * (bank_noise[t, 0, b, q] + 1j * bank_noise[t, 1, b, q]))
+                    if bank_add:                             # STRIKES THAT ADD (docstring): dz = g target dt, no pull
+                        zq = (zq + dt * (g * target - bank_rate[q] * zq)
+                              + sd * (bank_noise[t, 0, b, q] + 1j * bank_noise[t, 1, b, q]))
+                    else:
+                        zq = (zq + dt * (g * (target - zq) - bank_rate[q] * zq)
+                              + sd * (bank_noise[t, 0, b, q] + 1j * bank_noise[t, 1, b, q]))
                     if use_rot:                              # ROTATION (docstring)
                         zq = zq * bank_rot[q]
                     if cap_finite and not (zq.real * zq.real + zq.imag * zq.imag <= cap_safe):
@@ -1160,6 +1168,7 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
     bank_scale = float(getattr(substrate, "bank_scale", 0.0))
     bank_heat = 2.0 * bank_temperature * DT
     bank_hold = bool(getattr(substrate, "bank_hold", False))
+    bank_add = bool(use_bank and getattr(substrate, "bank_add", False))   # STRIKES THAT ADD (_steps; organism 11.193)
     resource = getattr(substrate, "bank_resource", None)    # STRIKE DEPRESSION (_steps): the simulated slots' resources
     use_resource = bool(bank_channel > 0.0 and resource is not None)
     if use_resource:
@@ -1284,7 +1293,7 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
                                mouth_from_mouth_t, answer_columns, answer_rows, sensory_from_sensory_t,
                                use_sensory_from_sensory, resource_sim, use_resource, resource_use,
                                getattr(substrate, "drift_step", "euler") == "rate", bank_open, use_open,
-                               bank_rot, use_rot)
+                               bank_rot, use_rot, bank_add)
         done += n
     if use_resource:                                 # the simulated slots' resources, used up by their strikes
         substrate.bank_resource[simulated] = resource_sim
