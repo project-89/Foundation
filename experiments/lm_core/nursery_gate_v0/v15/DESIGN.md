@@ -17215,3 +17215,28 @@ the complex read alone, carries the gain. By 11.193's plan the phase organ is bu
 (an impulse strike for the slot bank, bell_omega, complex context rows; the twin first; off by default). Not tested here:
 ORDER and trajectories (which of two items came first at depth needs a clock fast against the gap and slow against decay:
 higher-Q bells or a mixed-radix clock, PhaseBinding's radix code); a probe of its own.
+
+**11.193 (c), the phase organ built (d1a9a6d4b; organism.py, dynamics.py; off by default; recorded 10:47).** bank_strike
+"add" (the lit-gated channel drives dz = g B v dt with no pull and no extra noise: strikes superpose); phase_tick (at
+every onset each bell turns by its band's angle exactly: a presentation-locked clock; the bells never turn while struck);
+read_phase (the floored, pooled reading times each bell's phase; complex context rows; matches Re(conj(w) . a); the delta
+row write with the complex reading). read_phase requires the pooled reading and phase_tick, and refuses row_tie,
+row_center, claim_bells, class_chord, readiness_echo, awaken, place_judge and row_fail "sure_place"/"place" (paths not yet
+made complex). A smoke (the worktree, quick_smoke.py, DEPTH 32, 40 training trials, FCXP0 plus the organ with angles
+pi/(4 3^b), a quarter turn per effective e-fold): ran without error (208 s; not read). The twin suite runs on the slim
+snapshot run-d1a9a6d4b before any organism run.
+
+## 11.193 (d) The phase organ in the organism (development; committed before it runs; 10:47)
+
+**Runs (the snapshot run-d1a9a6d4b, after its twin passes; scratchpad d1193/run_1193d.sh; at most 2 of the 8 lanes).**
+FCXPH = FCXP0 (FCX with read_pool_prior 0) + bank_strike "add" + phase_tick (pi/(4 3^b) for bands b = 0-5) +
+read_phase, a quarter (PER_COMBO 96), traced: at 32 back (128 registers, bank 768) on seeds 105-107; at 64 back (the
+64-item world, 256 registers, bank 1536) on seeds 105-106.
+**Lines (written before the runs).** PO1 (no harm at 32 back): FCXPH at least FCXP0 - 0.05 on 3 of 3 (FCXP0: 0.904,
+0.930, 0.938). PO2 (64 back): FCXPH at least 0.60 on both seeds and at least FCXP0 at the same scale and seeds (11.191
+stage B) - 0.02 on both; its difference from FCXP0 and from FC64 reported. Reported: the training curves, slots in use,
+the write gate's filler channels (strikes that add change its expectations).
+**What it can and cannot say.** In the probe the phase organ's large gain came at 128 back and beyond, where the
+amplitude reading fails; at 32 and 64 back the probe's arms were all near ceiling. So these runs mainly ask whether the
+organ runs and learns in the living organism without harm. The decisive organism test is a world deeper than 64 back
+(not yet built: 127 fillers need about 512 registers).
