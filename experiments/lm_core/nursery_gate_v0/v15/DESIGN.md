@@ -17423,3 +17423,19 @@ judged when the runs are in (V1 needs the eight seeds' mean; V2 the noise floor)
 Earlier evidence that the active set loses at depth: 11.144's exact runs at DEPTH 6 (split_recent 84) gave 0.880 and
 0.820 where the as-built active set gave 0.573 and 0.430 (then read as the trap). So far the fast path agrees with exact
 call by call and loses run by run; if V1 fails, the next question is what accumulates over 50,000 presentations.
+
+**11.193 (d) complete (16:44).** FCXPH at 32 back, seed 107: targets 0.849 (nulls 0.263, 0.247), contexts 0.977, against
+FCXP0's 0.938 (line 0.888). **PO1 FAILS on 3 of 3** (0.651, 0.383, 0.849 against 0.904, 0.930, 0.938). Seed 107 shows no
+loss at evaluation: evaluation 0.849 against its last training eighth 0.84, the fillers' slowest band 1.50 late in
+training and 1.97 in evaluation (FCXP0 1.41, 2.23), their gate channel 0.036 and 0.052, the routed home's row match 0.678
+and 0.626; it learns a little slower than FCXP0 (by eighth 0.32 to 0.84 against 0.46 to 0.93). So the write-gate leak
+with unbounded additive strikes explains 106's collapse and part of 105's loss, not every seed. PO2 was withdrawn
+(11.195). The organ as built is not adopted.
+
+**11.196, the third run (16:43).** Fast path, seed 743: 0.667 (exact 0.734; nulls 0.253, 0.234); by eighth 0.32, 0.35,
+0.28, 0.38, 0.46, 0.50, 0.55, 0.64 against exact 0.29, 0.30, 0.42, 0.32, 0.39, 0.55, 0.64, 0.71; 4,158 s against 10,306 s.
+So far (fast - exact): -0.296, -0.164, -0.067. The noise floor on 741 and 742 runs now (reordered first, 16:12: the same
+runs, scratchpad p1196/run_1196b.sh); also a trial replay from one checkpoint (speed/replay_trials.py; 150 fast-trained
+trials of seed 741, then 24 trials six times per path): targets 0.201 on both, contexts and fillers 1.00 on both; fewer
+novelty races on the fast path (0.8 against 2.2, about 2.3 standard errors) but the full runs went the other way (741:
+97 fast, 84 exact).
