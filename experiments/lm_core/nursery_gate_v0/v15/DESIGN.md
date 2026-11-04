@@ -17051,3 +17051,14 @@ FC + 0.05; mean 0.924 against the line's 0.80); nulls 0.18-0.28. FC at the full 
 from the first eighth. As the share law predicted (ReadingBudget: about 1/(eta s^2) writes; offline the share rose
 2-2.4x at 32 back), the same organism learns 32 back about four times cheaper. The guards (DEPTH 2 on 105-108, K = 32
 on 105-106) and 11.190's FC32T are running; stage B (64 back at 256 registers) waits for the guards.
+
+**11.191, DEPTH 2 guard and a correction to 11.188 (recorded 23:24).** NO HARM NEAR HOLDS: FCXP0 at DEPTH 2 (d369's world,
+PER_COMBO 384): 1.000, 0.932, 1.000, 1.000 on 105-108 (mean 0.983 against the line's 0.95; FCX 0.969). K = 32 (105, 106)
+runs. 11.190's FC32T (half the bells' heat, 32 back): 0.682 (105) and 0.862 (106) against FC's 0.742 and 0.724 (-0.060,
++0.138): seed-dependent, outside the expected band on both sides; two seeds do not say whether heat helps.
+CORRECTION (offline, d1191/present_screen.py, read-only on the saved readings): 11.188 described the fastest band's
+42-53% of the reading's power as "the present presentation and the last fillers". The target's own serving home holds
+0.00-0.01 of the power, and zeroing every home of the target cue moves the share by at most 0.009: the fast band's power
+is the LAST FILLERS', not the present's. Zeroing the whole fastest band doubles the share (0.077 to 0.174 and 0.080 to
+0.179 at 32 back; 0.012 to 0.021 and 0.026 to 0.059 at 64 back), but that band is the immediate past, which sequences
+need: the lever is its weight (the prior, or learned band gains), not removing it.
