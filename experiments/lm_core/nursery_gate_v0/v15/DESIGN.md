@@ -17406,3 +17406,20 @@ still runs (reported with 11.190). **STAGE B FAILS** (line: at least 0.60 on bot
 against 0.442 on 105). Not the budget: by eighth, 105 rose to 0.46 in the fourth and fell to 0.29 in the fifth, then
 held near 0.36; 106 stayed at 0.26-0.34 throughout. The prior's lever (11.191's FASTER at 32 back) is not enough at 64
 back; 11.164's full re-screen for FCXP0 is not run (it needed stage B). 64 back stays open.
+
+**11.196, the first two runs and three call-level checks (15:40; development; the validation runs on).** Fast path, d385's
+L32 arm: seed 741 0.602 (exact 0.898), seed 742 0.576 (exact 0.740); nulls at most 0.25; 4,271 s against 10,501 s (2.5x).
+741's training rose later (by eighth 0.24, 0.28, 0.22, 0.24, 0.41, 0.46, 0.55, 0.51 against exact 0.31, 0.32, 0.32, 0.42,
+0.56, 0.69, 0.72, 0.69); contexts and fillers 1.000; multi-lit 35 and 51 of 50,663 and 50,674 outcomes. The lines are
+judged when the runs are in (V1 needs the eight seeds' mean; V2 the noise floor). Checked meanwhile on the dumped calls
+(scratchpad speed/mouth_noise.py, ep_bias.py):
+- The mouth is not quieter on the fast path: in the recall windows its end state agrees between noise draws as much as
+  on the exact path (cosine 0.830 against 0.827; the as-built active set 0.828), and the commonest action's share is
+  the same (0.93 against 0.94).
+- The learning signal is not biased within the measurement: the EP update averaged over 60 (128 registers) and 40 (256)
+  noise draws agrees with the exact path's as two exact averages of that size agree with each other (cosine 0.84-0.92
+  against 0.82-0.92 expected from split halves), with the same norms (6.08 against 6.17, 3.80 against 3.66, 3.78 against
+  3.39, 6.09 against 6.27, 6.56 against 6.10).
+Earlier evidence that the active set loses at depth: 11.144's exact runs at DEPTH 6 (split_recent 84) gave 0.880 and
+0.820 where the as-built active set gave 0.573 and 0.430 (then read as the trap). So far the fast path agrees with exact
+call by call and loses run by run; if V1 fails, the next question is what accumulates over 50,000 presentations.
