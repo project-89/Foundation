@@ -17062,3 +17062,51 @@ CORRECTION (offline, d1191/present_screen.py, read-only on the saved readings): 
 is the LAST FILLERS', not the present's. Zeroing the whole fastest band doubles the share (0.077 to 0.174 and 0.080 to
 0.179 at 32 back; 0.012 to 0.021 and 0.026 to 0.059 at 64 back), but that band is the immediate past, which sequences
 need: the lever is its weight (the prior, or learned band gains), not removing it.
+
+## 11.192 A shared bank of phasors, binding by phase, and rotation counter machines, in Lean (no run; 00:20)
+
+**Why (Michael, 2026-11-03 night: "Can we have a large bank of general bell oscillators that CAN couple to different
+memory slots but that act as a sort of large storage bank? Or do we have to have everything isolated to bells per
+slot?"; then "do all the lean work you can ... superposition capacity, binding noise ... 'infinite memory' as well as
+showing Turing completeness for our rotational space").** Canon searched first: ContextCapacity (real Welch),
+AddressedBank, CharacterLattice (no angle product), PhaseClock, PowerLawMemoryHorizon (the "infinite memory": power-law
+horizons diverge), BankReadingHorizon; the July EXTREVIEW_GEOMETRIC_COMPUTER (an external paper's 2-counter Minsky
+machine on orbit rotations; Mathlib has Turing machines but no packaged Minsky reduction, LMH_LEAN_INTAKE_SPEC 6.1).
+Three files, each written by one agent and adversarially reviewed by another, compiled and axiom-checked again here (101
+theorems; propext, Classical.choice and Quot.sound only; no sorry; standalone, not yet in Foundation.lean):
+- PhasorSuperposition.lean (34). A read of a superposition is the item's own weight plus crosstalk; Fourier codes on N
+  bells hold N items with no crosstalk, and the per-slot bank is the same law in the standard basis (sharing costs
+  nothing in crosstalk up to N items); beyond N some pair overlaps by at least (K - N)/(N(K - 1)) (the complex Welch
+  ceiling); random phase codes cross-talk exactly 1/N per pair on average, and a k-item superposition (k - 1)/N; a
+  decaying band read at depth D has signal at least N(1 - rho^2) rho^(2D) times its mean squared crosstalk, and with the
+  rate tuned to the depth (rho^2 = D/(D + 1)) at least N/(e(D + 1)) times: reach LINEAR in the bells; squared power-law
+  weights t^-2a sum to a bounded crosstalk iff a > 1/2. So the canon's "infinite memory" window 1/2 < a <= 1 has a
+  divergent horizon with bounded crosstalk; for a <= 1/2 the crosstalk grows without bound.
+- PhaseBinding.lean (47). Binding is phase addition, unbinding by the conjugate is exact, binding by a fixed code is an
+  isometry (binding noise is superposition noise); Fourier-bound pairs read the true value exactly (plus collisions), and
+  CLEAN recall needs distinct cells: T keys times M words at most N (tight). A ringing bank binds every item to its age
+  (PhaseClock's rotation): a sequence memory, and clean recall of every T-item sequence over a vocabulary V needs
+  T |V| <= N. Bound codes depend only on the sum of the factors, so a sum rule generalizes to held-out pairs whose sum
+  was seen (G2 is the sum rule (f1 + f2) mod 4, and its cue places the factors side by side, unbound); no phase
+  operation gives a product of two variable phases (CharacterLattice's boundary, restated).
+- RotationCounterMachine.lean (20). A finite control driving rotation counters (INC multiplies by u, DEC by u^-1, an
+  EXACT zero test) simulates every counter machine step for step when u is not a root of unity (one radian works: pi is
+  irrational), halting at the same step with the counts read back from the phases; so, with Minsky's theorem (cited, not
+  proven), it is Turing complete in the infinite-precision idealization. At finite precision a zero test that resolves
+  phases to within epsilon confuses some nonzero count k <= 2 pi/epsilon + 1 with zero: at most ceil(2 pi/epsilon)
+  counts are distinguishable (no unbounded counter in a noisy phase).
+
+**Corrections the reviews made.** (1) The July review's "verified-correct" Turing completeness holds only for an exact
+zero test; the paper's test is a threshold (sigma < epsilon), so by zero_test_confuses its counters are bounded. (2) My
+spec's deterministic "N-fold noise gain" of a matched read is false (noise aligned with the code passes whole); the gain
+holds on average, and at equal strike energy a shared and a per-slot bank meet the same noise ratio. (3) 11.93's
+standalone run found the capped random mix lost the record past 16-32 items and per-slot rows held 256; 11.94, in the
+living organism to lag 64, found per-slot rows did NOT beat a random mix of the same size: the slot bank was chosen for
+its lit gating and soft ceiling, not for capacity.
+
+**What it means for the design.** A shared bank is legitimate physics and is the natural home of sequences, trajectories
+and sum-rule composition, with known capacity laws: N clean items (Fourier) or about N/k crosstalk with random codes;
+T |V| <= N for clean sequences; reach linear in N at a tuned rate. Its preconditions: a strike ADDS a phasor (the
+as-built bells relax toward a target at a soft ceiling, which blends items: 11.93's loss); a read that UNBINDS (a phase
+detector, multiplying by a conjugate), where the as-built rows read amplitude (|z|) and bell rotation is off; and
+products of variables lie outside it (a non-abelian bond or a branching program, not shown).
