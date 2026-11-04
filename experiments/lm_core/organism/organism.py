@@ -967,6 +967,10 @@ BOOST_RULES = ("count", "confidence")
 #   simulates any quiet register the quiet approximation does not hold for (dynamics.py, THE ACTIVE-SET CHECK); 0 is
 #   the one-piece run every earlier active-set run used. 11.144: d374's 2x probe on seed 107 collapsed when a quiet
 #   register was set at |h| = 5.16 and the explicit step then held it at the rail, where it won every race.
+#   `sparse_gram` and `sparse_recheck_max` (DESIGN 11.196) make that check cheap: the check's quiet field computed once
+#   a piece from a Gram matrix kept for the run, the quiet registers' exchange with the mouth kept (the 11.145 active
+#   set dropped it) (dynamics.py, THE QUIET FIELD, CACHED), and pieces that double while no register joins, up to
+#   sparse_recheck_max steps (PIECES THAT LENGTHEN). Off by default.
 DRIFT_STEPS = ("euler", "rate")
 # THE SLOW BANK: `bank` and `bank_cap` (2026-10-26, DESIGN 11.85; the registered next mechanism, 11.76). K slow units
 # that listen to the senses and fade, each at its own rate, the rates log-spaced: recent items ring strongly in the fast
@@ -1283,7 +1287,7 @@ class Organism:
                  bank_copies=None, read_floor=None, row_rpe=False, read_floor_source="band", read_pool=None,
                  read_value="hard", read_pool_prior=0.0, recency_break=None, row_tie=None, family_credit=None,
                  recruit_guard=None, count_births=False, adapt_clock=None, bank_temperature=None, bank_strike="relax",
-                 phase_tick=None, read_phase=False):
+                 phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1345,6 +1349,14 @@ class Organism:
             raise ValueError(f"sparse_recheck must be >= 0, not {sparse_recheck!r}")
         self.drift_step, self.sparse_recheck = drift_step, int(sparse_recheck)
         self.substrate.drift_step, self.substrate.sparse_recheck = self.drift_step, self.sparse_recheck
+        # THE QUIET FIELD, CACHED and PIECES THAT LENGTHEN (DESIGN 11.196; dynamics.py): how the active-set check is
+        # computed (with sparse_recheck > 0, active-set runs only). False and 0 are the check as 11.145 built it.
+        if int(sparse_recheck_max) < 0 or (int(sparse_recheck_max) > 0 and int(sparse_recheck) == 0):
+            raise ValueError("sparse_recheck_max is >= 0, and > 0 only with sparse_recheck > 0")
+        if bool(sparse_gram) and int(sparse_recheck) == 0:
+            raise ValueError("sparse_gram needs sparse_recheck > 0 (it caches the active-set check)")
+        self.sparse_gram, self.sparse_recheck_max = bool(sparse_gram), int(sparse_recheck_max)
+        self.substrate.sparse_gram, self.substrate.sparse_recheck_max = self.sparse_gram, self.sparse_recheck_max
         # THE TEMPERATURE (DESIGN 11.95): None is v15's TEMP. Every unit's thermal noise scales with it; the mouth's heat
         # (explore_heat) multiplies on top, and the slow bank's own temperature follows it.
         self.temperature = TEMP if temperature is None else float(temperature)

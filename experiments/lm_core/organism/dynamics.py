@@ -190,6 +190,17 @@ unit whose linear fixed point, or whose state, leaves the small-amplitude range 
 simulated too, and at the end of a piece a unit whose fixed point leaves that range keeps its state instead of being
 set there. Why (11.144): without it, a register outside the set came to match the senses at 0.90 during a 600-step
 run, was set at |h| = 5.16 (the physical lit amplitude is about 1), and the explicit step then held it at the rail.
+THE QUIET FIELD, CACHED (opt-in: substrate.sparse_gram with sparse_recheck > 0; 11.196). The check as built cost more
+than it saved (11.145: 1.06 of the exact path's time): each piece computed the quiet field three times, two of them
+thrown away, at O(quiet units x width^2) each. Measured on trained FCXP0 organisms (11.196), the joins were not the cost
+(0.6 registers a piece). The cached check (_run_sparse_cached) computes, once per run, the keys' gain-weighted Gram
+matrix, and once per piece the quiet units' fixed points (_fixed_points: one evaluation serves the piece's end and the
+next piece's check) and the mean field E from the Gram matrix (_cached_mean_field). It also keeps what the 11.145 active
+set left out: a quiet register with an answer pushes the mouth and hears it (_quiet_mouth_push; 12-16% of the mouth's
+coupling push in those organisms, near-constant within a window, so applied as a push per piece). With
+sparse_recheck_max the pieces double while no register joins (PIECES THAT LENGTHEN). Measured on 36 and 35 dumped calls
+(32 back, 128 registers; 64 back, 256 registers): 0.30 and 0.26 of the exact path's time per step (no noise thread);
+end to end, training presentations at 66 and 86 ms against 184 and 263 ms (exact with its noise thread).
 
 The loop's sums are organized for speed without changing a bit of their arithmetic (_steps, HOW THE SUMS ARE
 ORGANIZED; 2026-10-27: about 2.2 times faster per learning trial of the F2 context world, the same results bit for
@@ -763,8 +774,9 @@ def _register_power(substrate):
     return (hidden.real ** 2 + hidden.imag ** 2).reshape(body.registers, -1).sum(axis=1)
 
 
-def _active_set(substrate, excitability_offset, cue_drive=True):
-    """The registers an active-set run simulates from now on (ACTIVE-SET RUNS above), sorted."""
+def _active_set(substrate, excitability_offset, cue_drive=True, norms=None):
+    """The registers an active-set run simulates from now on (ACTIVE-SET RUNS above), sorted. `norms`: the key rows'
+    norms if already known (the cached check's), else computed here."""
     body = substrate.body
     n_registers, first_hidden, width = body.registers, body.first_hidden, body.width
     per_register = (body.n_units - first_hidden) // n_registers
@@ -777,7 +789,8 @@ def _active_set(substrate, excitability_offset, cue_drive=True):
     if cue_drive and substrate.sensory_hidden_scale != 0.0 and floor < 1.0:
         senses = substrate.state[0, :width]
         keys = body.C[first_hidden:, :width]
-        match = (np.abs(keys @ senses) / (np.linalg.norm(keys, axis=1) * np.linalg.norm(senses) + 1e-12)).reshape(
+        norms = np.linalg.norm(keys, axis=1) if norms is None else norms
+        match = (np.abs(keys @ senses) / (norms * np.linalg.norm(senses) + 1e-12)).reshape(
             n_registers, per_register).mean(axis=1)
         quenched = (np.zeros(n_registers, dtype=bool) if excitability_offset is None else
                     np.asarray(excitability_offset)[first_hidden::per_register][:n_registers] <= SPARSE_QUENCHED)
@@ -893,6 +906,146 @@ def _join_unsettled(substrate, simulated, excitability_offset):
     return np.union1d(np.asarray(simulated, dtype=np.int64), np.array(sorted(join), dtype=np.int64))
 
 
+def _quiet_cache(substrate, excitability_offset):
+    """THE QUIET FIELD, CACHED (opt-in: substrate.sparse_gram, with the active-set check; 11.196). What _quiet_field and
+    _join_unsettled compute afresh up to three times a piece, computed once per run (one call of _run_sparse):
+      - keys: every hidden unit's sensory couplings, unscaled (a view of body.C, so a plastic run's writes show at
+        once), their norms (recomputed after each piece of a plastic run), each unit's excitability with this run's
+        offset, and its input gain as the step loop applies it (only when plasticity is 0; otherwise 1);
+      - gram: the gain-weighted Gram matrix of all the keys, G = sum_k g_k conj(K_k)^T K_k (width x width). The
+        couplings are Hermitian (C[:width, k] = conj(K_k)), so the quiet units' mean field of _quiet_field is
+            E = feedback x s x sum over the quiet units that settle fast of c_k g_k conj(K_k)^T K_k,
+        and when they share one coefficient c (one excitability and one inhibition: the lit-only lateral inhibition,
+        the feedforward total and the frozen field are the same for every unit that is not lit), E = feedback x s x
+        (c (G - the terms of the units left out: simulated or slow) + the terms of the few whose c differs, times
+        their difference). Not built in plastic runs (the tuning windows, where the feedback is off anyway): there E,
+        if needed, is summed directly;
+      - answers: every hidden unit's mouth couplings (a view of body.C) and the rows that have one. A quiet unit with an
+        answer also hears the mouth, and pushes it (_quiet_mouth_push)."""
+    body = substrate.body
+    first_hidden, width = body.first_hidden, body.width
+    n_hidden = body.n_units - first_hidden
+    keys = body.C[first_hidden:, :width]
+    offset = np.zeros(n_hidden) if excitability_offset is None else np.asarray(excitability_offset)[first_hidden:]
+    plastic = float(substrate.plasticity) > 0.0
+    gain = getattr(substrate, "input_gain", None)
+    gain = np.asarray(gain, dtype=float)[first_hidden:] if (gain is not None and not plastic) else np.ones(n_hidden)
+    feedback = substrate.sensory_hidden_scale * substrate.sensory_feedback_scale
+    gram = keys.conj().T @ (gain[:, None] * keys) if (feedback != 0.0 and not plastic) else None
+    answers = body.C[first_hidden:, width:first_hidden]
+    return types.SimpleNamespace(keys=keys, norms=np.linalg.norm(keys, axis=1), a=EXCITABILITY_HIDDEN + offset,
+                                 gain=gain, plastic=plastic, feedback=feedback, scale=substrate.sensory_hidden_scale,
+                                 gram=gram, answers=answers, mouth_scale=substrate.mouth_hidden_scale,
+                                 answered=np.any(answers != 0, axis=1))
+
+
+def _fixed_points(substrate, cache):
+    """THE QUIET FIELD, CACHED (_quiet_cache): at the present state, for EVERY hidden unit, whether it settles fast
+    (QUIET_RELAX), its fixed-point coefficient c and its linear fixed point h = c (key . senses), the key scaled as the
+    step loop scales it: the quantities _quiet_field computes for the quiet units (the inhibition: the frozen field if
+    set, else the lit-only lateral inhibition plus the feedforward inhibition, computed as
+    Substrate.feedforward_inhibition computes it, with the cached key norms). A unit with an answer also hears the
+    mouth (THE QUIET UNITS AND THE MOUTH, _quiet_mouth_push): h = c (s g key . senses + m answer . mouth), m the mouth's
+    coupling scale (0 in encoding mode). Setting quiet units at their fixed points changes none of these (the lateral
+    inhibition counts only lit power, the feedforward match only the senses, and the mouth is not touched), so one
+    evaluation at a piece's end serves both that piece's setting and the next piece's check.
+    Returns (fast, coefficient, h, h_mouth), each over all hidden units (coefficient 0 where a unit is slow)."""
+    body = substrate.body
+    first_hidden, width = body.first_hidden, body.width
+    n_hidden = body.n_units - first_hidden
+    per_register = n_hidden // body.registers
+    senses = substrate.state[0, :width]
+    currents = cache.keys @ senses                    # every key's current (the feedforward match reads it too)
+    if substrate.frozen_inhibition is not None:
+        inhibition = np.broadcast_to(substrate.frozen_inhibition, (1, n_hidden))[0]
+    else:
+        inhibition = substrate.lateral_inhibition(substrate.state)[0]
+        if substrate.feedforward_gain > 0.0:
+            match = np.abs(currents) / (cache.norms * np.linalg.norm(senses) + 1e-12)
+            total = np.maximum(match.reshape(body.registers, per_register).mean(axis=1)
+                               - substrate.feedforward_floor, 0.0).sum()
+            inhibition = inhibition + substrate.feedforward_gain * total
+    q = np.exp(-DT * inhibition)
+    relax = 1.0 - (1.0 + DT * cache.a) * q
+    fast = relax >= QUIET_RELAX
+    coefficient = np.where(fast, DT * q / np.where(fast, relax, 1.0), 0.0)
+    h = coefficient * cache.scale * cache.gain * currents
+    h_mouth = np.zeros(n_hidden, dtype=np.complex128)
+    if cache.mouth_scale != 0.0:
+        heard = np.flatnonzero(cache.answered & fast)
+        if heard.size:
+            h_mouth[heard] = (coefficient[heard] * cache.mouth_scale
+                              * (cache.answers[heard] @ substrate.state[0, width:first_hidden]))
+            h = h + h_mouth
+    return fast, coefficient, h, h_mouth
+
+
+def _quiet_select(points, simulated, per_register):
+    """The quiet units of _fixed_points' evaluation for a simulated set: (quiet, fast, units, coefficient, h, h_mouth),
+    quiet over all hidden units, fast = quiet and settling fast, units its positions among the hidden units."""
+    fast_all, coefficient, h, h_mouth = points
+    quiet = np.ones(fast_all.size, dtype=bool)
+    quiet[(np.asarray(simulated, dtype=np.int64)[:, None] * per_register
+           + np.arange(per_register)[None, :]).ravel()] = False
+    fast = quiet & fast_all
+    units = np.flatnonzero(fast)
+    return quiet, fast, units, coefficient[units], h[units], h_mouth[units]
+
+
+def _quiet_terms(substrate, simulated, cache):
+    """_fixed_points and _quiet_select together (one evaluation for one simulated set)."""
+    body = substrate.body
+    return _quiet_select(_fixed_points(substrate, cache), simulated,
+                         (body.n_units - body.first_hidden) // body.registers)
+
+
+def _quiet_mouth_push(substrate, cache, units, h, h_mouth):
+    """THE QUIET UNITS AND THE MOUTH (the cached check; 11.196). A quiet register with an answer pushes the mouth through
+    its answer couplings, and hears it back; the 11.145 active set left both out (a quiet register does not push the
+    mouth). Measured on trained FCXP0 organisms (11.196): the quiet registers' push is 12-16% of the mouth's whole
+    coupling push on average (up to 60%), and varies by 1-2% within a window. So it is kept, as a constant push for each
+    piece, from the quiet units' fixed points at the piece's start (h, the senses' and the mouth's parts together):
+        on the mouth   m x sum over quiet units of C[mouth, k] h_k,
+        on the senses  s x feedback x sum over quiet units of C[senses, k] h_mouth_k
+    (the senses' part driven by the senses is the step loop's mean field E, felt at every step). The couplings are
+    Hermitian, so C[mouth, k] = conj(answer_k) and C[senses, k] = conj(key_k): the sums run over the rows of the
+    cached views, and only units with an answer push the mouth or carry a mouth-driven part. Returns the (2 x width)
+    push on the sensory and mouth units, or None when the mouth is switched off (encoding mode)."""
+    if cache.mouth_scale == 0.0 or units.size == 0:
+        return None
+    heard = np.flatnonzero(cache.answered[units])
+    if heard.size == 0:
+        return None
+    width = substrate.body.width
+    k = units[heard]
+    push = np.zeros(2 * width, dtype=np.complex128)
+    push[width:] = cache.mouth_scale * (cache.answers[k].conj().T @ h[heard])
+    if cache.feedback != 0.0:
+        push[:width] = cache.feedback * (cache.keys[k].conj().T @ h_mouth[heard])
+    return push
+
+
+def _cached_mean_field(cache, fast, units, coefficient):
+    """THE QUIET FIELD, CACHED: _quiet_field's E for the quiet units that settle fast (`units`, positions among the
+    hidden units, with their coefficients), from the cached Gram matrix when that is cheaper than the direct sum.
+    None without feedback or without such units (as _quiet_field)."""
+    if cache.feedback == 0.0 or units.size == 0:
+        return None
+    K, g = cache.keys, cache.gain
+    if cache.gram is not None:
+        c0 = float(np.median(coefficient))
+        differ = np.flatnonzero(coefficient != c0)
+        left_out = np.flatnonzero(~fast)
+        if left_out.size + differ.size < units.size:
+            out_terms = K[left_out].conj().T @ (g[left_out, None] * K[left_out])
+            E = c0 * (cache.gram - out_terms)
+            if differ.size:
+                k = units[differ]
+                E = E + K[k].conj().T @ (((coefficient[differ] - c0) * g[k])[:, None] * K[k])
+            return (cache.feedback * cache.scale) * E
+    return (cache.feedback * cache.scale) * (K[units].conj().T @ ((coefficient * g[units])[:, None] * K[units]))
+
+
 def _run_sparse(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every, clamp):
     """An ACTIVE-SET RUN (above). Same arguments and result as run."""
     body = substrate.body
@@ -919,6 +1072,8 @@ def _run_sparse(substrate, steps, cue, cue_mask, target, nudge, excitability_off
     segment = max(int(getattr(substrate, "sparse_segment", 16)), 1)
     mean_field = bool(getattr(substrate, "sparse_mean_field", True))
     recheck = int(getattr(substrate, "sparse_recheck", 0))     # THE ACTIVE-SET CHECK (11.145); 0 = off (as before)
+    if recheck > 0 and bool(getattr(substrate, "sparse_gram", False)):
+        return _run_sparse_cached(substrate, steps, args, adapt, everyone, segment, mean_field, recheck, reduced)
     pieces, tuned, done, sets = [], [], 0, []
     while done < steps:
         field = None
@@ -950,6 +1105,91 @@ def _run_sparse(substrate, steps, cue, cue_mask, target, nudge, excitability_off
                     units, h = units[small], h[small]
                 state[0, units] = h
                 substrate.state = state
+        done += n
+    substrate.last_tuned = np.concatenate(tuned)
+    substrate.sparse_log = sets                           # (step, registers simulated) of each piece (diagnostics)
+    use_context = (float(getattr(substrate, "bank_channel", 0.0)) > 0.0
+                   and getattr(body, "context_in", None) is not None
+                   and float(getattr(substrate, "context_length", 0.0)) > 0.0)
+    if (getattr(substrate, "bank_state", None) is not None and use_context and adapt is not None
+            and not bool(getattr(substrate, "bank_hold", False))):
+        _adapt_bank_mean(substrate, steps, adapt)          # once, for the whole run (as the plain run does)
+    records = [p for p in pieces if p.shape[0]]
+    return np.concatenate(records) if records else np.empty((0, n_copies, n_units), dtype=np.complex128)
+
+
+def _run_sparse_cached(substrate, steps, args, adapt, everyone, segment, mean_field, recheck, reduced):
+    """THE QUIET FIELD, CACHED (substrate.sparse_gram with sparse_recheck > 0; 11.196): _run_sparse's loop with the
+    active-set check, each piece's quiet field computed once from the run's cache (_quiet_cache, _quiet_terms,
+    _cached_mean_field) instead of three times afresh (the check's own field and the piece end's were thrown away),
+    and the quiet units' exchange with the mouth kept as a push for each piece (_quiet_mouth_push).
+    The rules are the check's: the active set chosen afresh at each piece, a quiet register joining when one of its
+    units has a fixed point or a state outside the small-amplitude range (|h|^2 or |w|^2 > QUIET_SMALL), the fast quiet
+    units set at their fixed points at each piece's end when those are small. Not bit-identical to the check without
+    the cache (the sums are reassociated); the same quantities.
+    PIECES THAT LENGTHEN (substrate.sparse_recheck_max > sparse_recheck): while the check finds every quiet register
+    inside the small-amplitude range (no register joins), each piece is twice as long as the one before, up to
+    sparse_recheck_max steps; a join brings the length back to sparse_recheck. (The active-set rule's own changes from
+    piece to piece, mostly low-power registers trading places among the sparse_top, do not shorten it: they are not a
+    failure of the quiet approximation.) Default: every piece sparse_recheck steps (as the check)."""
+    body = substrate.body
+    n_copies, n_units = substrate.state.shape
+    first_hidden = body.first_hidden
+    per_register = (n_units - first_hidden) // body.registers
+    excitability_offset = args[4]
+    recheck_max = max(int(getattr(substrate, "sparse_recheck_max", 0) or 0), recheck)
+    pieces, tuned, done, sets = [], [], 0, []
+    cache, length, previous, points = None, recheck, None, None
+    while done < steps:
+        lit = np.any(_register_power(substrate) > substrate.lit_threshold)
+        E = push = None
+        if lit:
+            if cache is None:
+                cache = _quiet_cache(substrate, excitability_offset)
+            simulated = _active_set(substrate, excitability_offset, norms=cache.norms)
+            if points is None:
+                points = _fixed_points(substrate, cache)
+            quiet, fast, units, coefficient, h, h_mouth = _quiet_select(points, simulated, per_register)
+            join = set((units[(h.real ** 2 + h.imag ** 2) > QUIET_SMALL] // per_register).tolist())
+            hidden = substrate.state[0, first_hidden:].reshape(body.registers, per_register)
+            loud = quiet.reshape(body.registers, per_register)[:, 0] & (
+                (hidden.real ** 2 + hidden.imag ** 2).max(axis=1) > QUIET_SMALL)
+            join.update(np.flatnonzero(loud).tolist())
+            if join:
+                joined = np.array(sorted(join), dtype=np.int64)
+                simulated = np.union1d(np.asarray(simulated, dtype=np.int64), joined)
+                keep = ~np.isin(units // per_register, joined)
+                fast = fast.copy()
+                fast[units[~keep]] = False
+                units, coefficient, h, h_mouth = units[keep], coefficient[keep], h[keep], h_mouth[keep]
+            length = min(2 * length, recheck_max) if (previous is not None and not join) else recheck
+            previous = simulated
+            n = min(length, steps - done)
+            if mean_field:
+                E = _cached_mean_field(cache, fast, units, coefficient)
+                push = _quiet_mouth_push(substrate, cache, units, h, h_mouth)
+        else:
+            n, simulated = min(segment, steps - done), everyone    # undecided: every register, a segment at a time
+        sets.append((done, len(simulated)))
+        pieces.append(_run(substrate, n, *args, simulated=simulated, hold_silent=True, draw_all=not reduced,
+                           step_offset=done, adapt_bank_mean=False, reduced=reduced, effective_sensory=E,
+                           noise_thread=False, extra_drive=push))
+        tuned.append(substrate.last_tuned)
+        if lit:
+            if cache.plastic:                                 # the keys changed: their norms with them
+                cache.norms = np.linalg.norm(cache.keys, axis=1)
+            points = _fixed_points(substrate, cache)          # at the piece's end; also the next piece's check
+            if mean_field:
+                # the quiet units that settle fast end the piece at their fixed points, under the inhibition and the
+                # senses as they are now, unless a fixed point is outside the small-amplitude range (the check)
+                _, _, units, _, h, _ = _quiet_select(points, simulated, per_register)
+                small = (h.real ** 2 + h.imag ** 2) <= QUIET_SMALL
+                if np.any(small):
+                    state = substrate.state.copy()
+                    state[0, first_hidden + units[small]] = h[small]
+                    substrate.state = state
+        else:
+            points = None                                     # a full segment moved everything: evaluate afresh
         done += n
     substrate.last_tuned = np.concatenate(tuned)
     substrate.sparse_log = sets                           # (step, registers simulated) of each piece (diagnostics)
@@ -1018,7 +1258,7 @@ def _recover_resource(substrate, steps):
 
 def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every, clamp,
          simulated=None, hold_silent=False, draw_all=False, step_offset=0, adapt_bank_mean=True, reduced=False,
-         effective_sensory=None):
+         effective_sensory=None, noise_thread=None, extra_drive=None):
     """run's body. The keyword options are for active-set runs (_run_sparse); their defaults are the plain run:
         simulated        the registers to simulate (None: substrate.active_registers, or all)
         hold_silent      registers not simulated keep their state (False: set to zero at the end, as with the screen)
@@ -1031,7 +1271,11 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
                          a = 1 - dt rate, exact in distribution), and no bank noise is drawn while the bank is held.
                          Fewer numbers are drawn from the bank's generator: its stream differs from the plain run's
         effective_sensory  a (width, width) matrix E: the sensory units also feel E @ (sensory state) (the quiet
-                         registers' mean field, _quiet_field)"""
+                         registers' mean field, _quiet_field)
+        noise_thread     draw the noise on the helper thread (None: NOISE_THREAD). The cached active-set check
+                         passes False: its pieces draw little noise, and the hand-offs cost more than they save
+        extra_drive      a constant push added to the drive of the sensory and mouth units (2 x width; the cached
+                         check's mouth terms, _quiet_mouth_push)"""
     body = substrate.body
     rng = body.rng if rng is None else rng
     n_copies, n_units = substrate.state.shape
@@ -1114,6 +1358,8 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
         drive[:, sensory] = (CLAMP if clamp is None else clamp) * np.where(cue_mask, np.exp(1j * cue), 0.0)
     if target is not None and nudge != 0.0:
         drive[:, mouth] = (nudge / float(n_mouth)) * np.exp(1j * target)
+    if extra_drive is not None:
+        drive[:, :first_hidden] += np.asarray(extra_drive, dtype=np.complex128)[None, :]
     drive = np.ascontiguousarray(drive[:, units])
 
     # The frozen inhibition field, if the learning rule has set one.
@@ -1266,14 +1512,15 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
     if kernel not in STEP_LOOPS:
         raise ValueError(f"kernel must be one of {sorted(STEP_LOOPS)}, not {kernel!r}")
     step_loop = STEP_LOOPS[kernel]
-    chunk = NOISE_THREAD_CHUNK if NOISE_THREAD else CHUNK
+    threaded = NOISE_THREAD if noise_thread is None else bool(noise_thread)
+    chunk = NOISE_THREAD_CHUNK if threaded else CHUNK
     sizes = [min(chunk, steps - done) for done in range(0, steps, chunk)]
     mouth_scale = math.sqrt(mouth_heat) if mouth_heat != 1.0 else 1.0     # the mouth runs hotter (explore_heat)
     draw_args = (rng, bank_rng, n_copies, n_units if draw_all else len(units),
                  bank_state.shape[1], slice(n_sensory, first_hidden), mouth_scale,
                  units if (draw_all and not everyone) else None)
     ahead = deque()
-    if NOISE_THREAD and len(sizes) > 1:
+    if threaded and len(sizes) > 1:
         # one worker: the chunks are drawn one after another, in order, from each generator
         ahead.extend(_noise_worker().submit(_draw_noise, draw_args[0], draw_args[1], n, *draw_args[2:])
                      for n in sizes)

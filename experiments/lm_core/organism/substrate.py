@@ -126,6 +126,11 @@ class Substrate:
     sparse_recheck: int = 0                    # THE ACTIVE-SET CHECK (dynamics.py; 11.145): once lit, pieces of this
     #                                            many steps, the active set chosen afresh and the quiet approximation
     #                                            checked at each; 0 = off (one piece, as before)
+    sparse_gram: bool = False                  # THE QUIET FIELD, CACHED (dynamics.py; 11.196): with sparse_recheck, the
+    #                                            check's quiet field once a piece, from a Gram matrix kept for the run,
+    #                                            and the quiet registers' exchange with the mouth
+    sparse_recheck_max: int = 0                # PIECES THAT LENGTHEN (dynamics.py; 11.196): with sparse_gram, pieces
+    #                                            double while no register joins, up to this many steps (0: fixed)
     drift_step: str = "euler"                  # THE RATE STEP (dynamics.py; 11.145): "rate" applies the hidden units'
     #                                            own drift as a factor exp(dt g); "euler" = the explicit step (as before)
 
