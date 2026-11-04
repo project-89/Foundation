@@ -17198,3 +17198,20 @@ and at 256, ph >= amp0 + 0.10 on at least 4 of 5; PB2 (the clock) at DEPTH 128, 
 (the previous trial, as a rate: defined with no errors) pooled at DEPTH 128, ph's evaluation errors that give the
 previous trial's context's answer, per evaluation trial, at most half of amp0's. Shuffled nulls at most 0.35. Reported:
 pho (the tuned ceiling). If PB1-PB3 hold, the phase organ is built into the organism as options (11.193's plan).
+
+**11.193 (b), d387b (recorded 10:37; scratchpad d1193/runs_b, judge_b.py; development, the probe's model, not the
+organism): EVERY LINE HOLDS on fresh seeds 106-110.** PER_COMBO 96:
+| arm | DEPTH 128 (106-110) | DEPTH 256 |
+|---|---|---|
+| amp0 (amplitude, prior off) | 0.745, 0.669, 0.719, 0.672, 0.737 (mean 0.708) | 0.260, 0.253, 0.284, 0.247, 0.250 (0.259: chance) |
+| ph (the phase organ) | 1.000, 1.000, 0.990, 1.000, 1.000 (0.998) | 0.740, 0.742, 0.747, 0.701, 0.677 (0.721) |
+| phi (no rotation) | 0.755, 0.688, 0.708, 0.607, 0.784 (0.708) | 0.487, 0.474, 0.497, 0.474, 0.505 (0.487) |
+| pho (oracle clock) | 0.997, 0.997, 1.000, 1.000, 1.000 (0.999) | 0.862, 0.815, 0.828, 0.766, 0.875 (0.829) |
+PB1 (reach) 5 of 5 at DEPTH 128 and 5 of 5 at 256; PB2 (the clock) 5 of 5 (without rotation the phase bank reads like
+the amplitude bank); PB3 (the previous trial) 0.0016 previous-trial errors per evaluation trial against 0.0641 (40 times
+fewer); shuffled nulls at most 0.286. In this model the phase organ moves the reach from about 64 back to about 256 at the
+same training; world-agnostic band clocks give up 0.11 at 256 to a trial-locked one; the clock, not the impulse strike or
+the complex read alone, carries the gain. By 11.193's plan the phase organ is built into the organism as options next
+(an impulse strike for the slot bank, bell_omega, complex context rows; the twin first; off by default). Not tested here:
+ORDER and trajectories (which of two items came first at depth needs a clock fast against the gap and slow against decay:
+higher-Q bells or a mixed-radix clock, PhaseBinding's radix code); a probe of its own.
