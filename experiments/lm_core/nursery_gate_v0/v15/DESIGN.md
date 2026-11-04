@@ -17240,3 +17240,25 @@ the write gate's filler channels (strikes that add change its expectations).
 amplitude reading fails; at 32 and 64 back the probe's arms were all near ceiling. So these runs mainly ask whether the
 organ runs and learns in the living organism without harm. The decisive organism test is a world deeper than 64 back
 (not yet built: 127 fillers need about 512 registers).
+
+**11.193 (e), PhaseRead.lean and RotationALU.lean (recorded 11:03; no run).** Each written by one agent and reviewed by
+another, compiled and axiom-checked again here (62 theorems; propext, Classical.choice and Quot.sound only; no sorry).
+- PhaseRead (34): an impulse strike's phase at age t is c e^{i omega t} whatever its strength (impulse_clean); a
+  relaxing strike's steady phase is arg v - arg(g + r - i omega), so two strengths, or a short and a whole-turn lit time,
+  leave different offsets (relax_offset, relax_whole_turn, relax_duration: 11.162's finding, proven); amplitude tells
+  ages t and t + 1 apart by 1 - e^{-r} <= r and phase by the chord 2|sin(omega/2)| (age_resolution); a row tuned to an
+  item at age D reads its occurrence k trials older with weight A e^{-r(D + kP)} cos(k pi/2) at a quarter turn per
+  trial: zero one trial older (quadrature_previous, previous_invisible); the complex delta rule follows the LMS step at
+  rate eta |s|^2 exactly (complex_rule_realizes, complex_lms).
+- A design caveat from the review, which reads 11.193 (b): under the design's rule omega_b = pi/(2 tau_b) the phase
+  chord per step in a slow bell is at most pi r/2, about pi/2 times the amplitude's step (age_resolution_design): the
+  phase organ does NOT resolve neighbouring ages better than amplitude in slow bells. Its gain in d387b must come from
+  separating whole trials (the previous trial's items turned by omega P, a large angle where P is near the band's
+  e-fold), which is what PB3 measured (40 times fewer previous-trial errors). Fine order at depth still needs faster
+  clocks (the ORDER probe owed in 11.193 (b)).
+- RotationALU (28; the bridge for Michael's SO(2) program, LMH_BOND_ALGEBRA and LMH_PLAQUETTE_MULTIPLIER): flat
+  holonomy is exactly a product of integer powers of the bond phasors and composes by adding phases (hol_eq_prod,
+  hol_append), with no angle product (flat_no_product); the curvature sector's leading bracket computes a b
+  (curvature_multiplies); the flat turns and an exact zero test simulate counter machines step for step
+  (control_simulates, runs_law); and at finite precision every sector holds finitely many distinguishable values (sums,
+  counts, products of bounded operands: precision_finite); rotation_alu states them together.
