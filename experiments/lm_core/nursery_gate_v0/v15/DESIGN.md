@@ -17110,3 +17110,13 @@ T |V| <= N for clean sequences; reach linear in N at a tuned rate. Its precondit
 as-built bells relax toward a target at a soft ceiling, which blends items: 11.93's loss); a read that UNBINDS (a phase
 detector, multiplying by a conjugate), where the as-built rows read amplitude (|z|) and bell rotation is off; and
 products of variables lie outside it (a non-abelian bond or a branching program, not shown).
+
+**11.191, the guards (recorded 02:23; p1191/judge_1191.py): EVERY LINE HOLDS, so stage B runs.** NO HARM AT K = 32: FCXP0
+1.000 (105) and 0.999 (106) against FCX's 0.967 and 0.988, nulls at most 0.25 (slots in use 95 and 83; FCX in d385
+61-73). With FASTER (3 of 3, mean 0.924) and NO HARM NEAR (mean 0.983), stage B follows as preregistered: FCXP0 at
+DEPTH 64 with 256 registers and bank 1536, a quarter, seeds 105-106, against FC64 at the same scale (line: at least 0.60
+on both seeds and at least FC64 + 0.20 on both). Scheduling, decided before it runs: FC64 at 256 registers is also
+11.190's amended control, so the same runs serve both (identical commands, the snapshot run-0b91bec49); they run now
+in at most 3 of the 8 lanes beside d385 (scratchpad p1191b/run_1191b.sh) instead of after d385's last launch, and
+11.190's runner keeps only FC64T (p1190/run_1190c.sh, still after d385's last launch). Then 11.164's full re-screen
+for FCXP0 if stage B holds.
