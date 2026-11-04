@@ -338,4 +338,7 @@ import Foundation.Rung0_Substrate.FamilyCredit
 import Foundation.Rung0_Substrate.LongContextRoute
 import Foundation.Rung0_Substrate.MemoryBudget
 import Foundation.Rung0_Substrate.ReadingBudget
+import Foundation.Rung0_Substrate.PhasorSuperposition
+import Foundation.Rung0_Substrate.PhaseBinding
+import Foundation.Rung0_Substrate.RotationCounterMachine
 import Foundation.FrozenRootFlags
