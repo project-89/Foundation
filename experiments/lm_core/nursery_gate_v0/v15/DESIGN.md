@@ -17363,3 +17363,14 @@ it). From the snapshot of this commit; scratchpad p1196/run_1196.sh; at most 4 o
 (each runner says so; the exact path stays the reference). If K1 and K2 also hold, so may the K-context worlds. Claims
 stay on the exact kernel (11.116, 11.145) until a claim-level equivalence is shown. If V1 or V2 fails, the fast path is
 not used, and the deviation is studied before anything else changes.
+
+**11.193 (d), PO1 judged on its first seed (14:18; results as they fell).** FCXPH at 32 back, seed 105: targets 0.651
+(nulls 0.208, 0.268), contexts 0.953, fillers 1.000, 72 slots in use; against FCXP0's 0.904 on the same seed (line:
+at least 0.854). **PO1 FAILS** (it needs 3 of 3; 106 and 107 still run and are reported). Training by eighths, FCXPH
+0.30, 0.47, 0.49, 0.45, 0.64, 0.72, 0.73, 0.72 against FCXP0 0.31, 0.48, 0.54, 0.44, 0.57, 0.70, 0.77, 0.93: the two
+track each other until the sixth eighth, then the phase organ plateaus near 0.72 while the amplitude reading keeps
+rising. By context (target 8): 0.92, 0.54, 0.50, 1.00, 0.88, 0.58, 0.33, 0.96 (FCXP0: all at least 0.88); multi-lit
+outcomes 33 (FCXP0 36). Not yet read: why. The probe assumed each slot strikes at a fixed phase (d387; measured
+coherence 0.93-1.00 for context homes' slow bells), and a plateau is what drifting strike phases would give a complex
+row; the saved trace cannot show it: probe_trace2.py writes the reading as float32, which keeps only the real part of
+FCXPH's complex reading (ComplexWarning in the logs). 11.195's VW2 (128 back) runs on.
