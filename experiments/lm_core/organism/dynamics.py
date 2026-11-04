@@ -228,6 +228,12 @@ FAST_MATH = {"contract", "reassoc", "nsz", "arcp"}
 NOISE_THREAD = os.environ.get("ORGANISM_NOISE_THREAD", "0") == "1"
 NOISE_THREAD_CHUNK = 64
 
+# THE NOISE'S PRECISION (opt-in, ORGANISM_NOISE=float32; NOT bit-identical; DESIGN 11.194): each run's Gaussian noise
+# drawn as 32-bit floats from the same generators (a different stream of values, the same law to float precision):
+# half the memory traffic and a faster draw. Measured (11.194): only about 8% faster wall time on 8 trials at 32
+# back (5.5 against 6.8 ns per sample): not adopted. The profile: drawing noise is 35% of a presentation's time.
+NOISE_F32 = os.environ.get("ORGANISM_NOISE", "exact") == "float32"
+
 # Active-set runs (ACTIVE-SET RUNS above): the defaults for substrates whose `sparse` / `sparse_noise` are None. Off by
 # default; ORGANISM_SPARSE=1 (or "aligned") switches them on, ORGANISM_SPARSE=reduced on with sparse_noise "reduced".
 SPARSE = os.environ.get("ORGANISM_SPARSE", "0") in ("1", "aligned", "reduced")
@@ -729,8 +735,9 @@ def _noise_worker():
 def _draw_noise(rng, bank_rng, n, n_copies, n_units, n_bank, mouth, mouth_scale, columns=None):
     """n steps of the run's noise, drawn exactly as the run's loop draws them (see run). With `columns`, the noise of
     n_units units is drawn and only those columns are kept (_run, draw_all)."""
-    noise = rng.standard_normal((n, 2, n_copies, n_units))
-    bank_noise = bank_rng.standard_normal((n, 2, n_copies, n_bank)) if bank_rng is not None else None
+    kw = {"dtype": np.float32} if NOISE_F32 else {}          # THE NOISE'S PRECISION above (opt-in; 11.194)
+    noise = rng.standard_normal((n, 2, n_copies, n_units), **kw)
+    bank_noise = bank_rng.standard_normal((n, 2, n_copies, n_bank), **kw) if bank_rng is not None else None
     if mouth_scale != 1.0:
         noise[:, :, :, mouth] *= mouth_scale
     if columns is not None:

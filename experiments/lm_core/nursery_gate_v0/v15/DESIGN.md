@@ -17262,3 +17262,17 @@ another, compiled and axiom-checked again here (62 theorems; propext, Classical.
   (curvature_multiplies); the flat turns and an exact zero test simulate counter machines step for step
   (control_simulates, runs_law); and at finite precision every sector holds finitely many distinguishable values (sums,
   counts, products of bounded operands: precision_finite); rotation_alu states them together.
+
+## 11.194 Where the time goes, and fast noise (development; 11:52)
+
+**Why (Michael, 2026-11-04: "3-12 hours is kind of crazy").** A profile (cProfile; FCXP0 at 32 back, 128 registers, 8
+training trials, 264 presentations; scratchpad profile/fcxp0_d32.prof): 0.13 s per presentation; 94% in the dynamics
+(the integration kernel 54%, drawing the Gaussian noise 35%); by purpose, choosing a response (the race of the physical
+search) about 62% and the two EP learning windows about 34%. A 64-back run at a quarter is about 100,000 presentations,
+and the cost is linear in the registers (11.115).
+**Fast noise (built, opt-in, ORGANISM_NOISE=float32, NOT bit-identical; dynamics.py): NOT ADOPTED.** Drawn as 32-bit
+floats: 41.3 s against 44.9 s wall (8 trials, the same configuration; user CPU 37.0 against 38.8), and the generator
+alone 5.5 against 6.8 ns per sample. Production runs already draw the noise ahead on a helper thread
+(ORGANISM_NOISE_THREAD=1), which uses spare cores, so the gain there would be smaller still. The noise's cost is per
+sample; the lever is fewer samples (quiet registers in closed form: the active-set idea of d340-d343, retired for its
+multi-lit undercount) or fewer simulated units (smaller worlds: 11.195).
