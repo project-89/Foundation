@@ -17127,3 +17127,45 @@ thirty-two back from scratch at a quarter of the training: FCX 0.898, 0.740, 0.7
 0.703, 0.688: FCX above on 6 of 8 (at the line; seed 748 by +0.028; 742 and 747 below), mean difference +0.128 (line
 +0.10). Part S's K = 32 is 8 of 8 (0.977-1.000, nulls at most 0.27). Parts H (DEPTH 2-8, the no-history learner) and S's
 K = 8, d318's world and the Gate run; long range closes if H1-H3 hold with C6 passing and Part S's claims still hold.
+
+## 11.193 The phase organ: bells that ring, strikes that add, rows that read phase (design; a standalone probe first; committed before it runs; 10:20)
+
+**Why (Michael, 2026-11-04: "I had always seen a thinking pressure ... the previous context as additive phases the same
+way that previous tokens averaged out help to determine the next token, like a phase accumulation over time ... the old
+trajectory influencing the next trajectory"; "Yes please do that").** As built the bank keeps only amplitude: a strike
+relaxes a bell toward its slot's phase at the soft ceiling, the bells do not turn (bell_omega off), and the rows read
+|z| relative to its slow average. PhaseBinding.lean (11.192): a ringing bank binds every item to its age, so its state is
+the past trajectory with each part turned by its age. Three canon facts shape the design: 11.162's smoke (a bell pulled
+toward its target while it turns starts its clock at a strength-dependent offset; the clean clock needs an impulse
+strike); 11.93 (a capped mix turns superposition into loss; strikes must add); and a measurement made for this design
+(d1191-style, read-only on 11.182's FC traces): at the evaluation targets the context home's slow bells (bands 2-5)
+repeat their phase across trials of the same context at coherence 0.93-1.00 (the fast bands, holding only noise, 0.13),
+so a slot's strike phase is reproducible and absolute phase can be read; with rotation it would carry the item's age.
+
+**The design (the phase organ).** (1) An IMPULSE strike: a lit slot adds a fixed phasor (its phase, the same deposit as a
+strike on a quiet bell) instead of relaxing toward the ceiling. (2) Rotation: band b turns by a quarter turn per e-fold
+(omega_b = pi/(2 tau_b), world-agnostic). (3) A complex read: the same thermal floor gates each bell by amplitude and its
+phase passes (complex value in thermal units), pooled per band, normalized. (4) Complex rows: Re(conj(w) x), learned by
+the same delta rule. Lean (PhaseRead.lean, being written): the impulse's clean clock against the relaxing strike's offset,
+phase against amplitude age resolution, the previous trial's item in quadrature at a quarter turn per trial, the complex
+delta rule's LMS rate.
+
+**The probe first (studies/d387_phase_bank/probe.py; standalone numpy; a model of the slot bank and an ideal reader, not
+the organism: no race, no filing, no growth).** One row of 6 bells per item (effective e-folds 2-486, heavy bells at
+T = 0.05, ceiling 16, strike fraction 0.25, fillers striking at 0.1 for the write gate's leak); at each target onset the
+bank is read and a reward-only learner (one row per (target, action); the delta rule at eta 0.5 with family credit's
+exact labels; exploration 0.1) acts. The world is the history world in miniature (8 contexts, 2 targets, DEPTH - 1 fixed
+fillers in fixed order, PER_COMBO trials per combination shuffled, an evaluation of 24 per combination with learning
+off, a shuffled null). Arms: amp05 (as built: relaxing strike, amplitude read, prior 0.5), amp0 (prior off), ph (the phase
+organ), phi (the phase organ without rotation: isolates the clock), pho (an oracle clock, a quarter turn per trial:
+reported as the tuned ceiling). DEPTH 16, 32, 64, 128; PER_COMBO 96 (a quarter); seeds 101-105. A machinery smoke (DEPTH
+16, PER_COMBO 4) ran clean (0.1 s per run); not read.
+**Lines (written before the runs; development).** PH1 (reach): at DEPTH 64 and at 128, ph >= amp0 + 0.10 on at least 4 of
+5 seeds. PH2 (no harm near): at DEPTH 16 and 32, ph >= amp0 - 0.03 on at least 4 of 5. PH3 (the clock is the cause): at
+DEPTH 64, ph >= phi + 0.05 on at least 4 of 5. PH4 (the previous trial): pooled over seeds at DEPTH 64, the share of ph's
+confusable errors that give the previous trial's context's answer is at most half of amp0's. Shuffled nulls at most 0.35.
+A model check, read before the lines: amp0 >= amp05 at DEPTH 32 on at least 3 of 5 (11.191's direction in the organism);
+if it fails, the amplitude arms do not model the organism's reading and the lines are reported with that caveat.
+**What follows.** PH1 and PH2 hold: the phase organ goes into the organism as options (an impulse strike, bell_omega,
+complex rows; twin first), tested at 32 and 64 back against FCXP0. PH1 fails: phase does not buy reach for a learned
+linear reader at these depths in this model, and the traces say why (noise, crosstalk, or the clock's blur).
