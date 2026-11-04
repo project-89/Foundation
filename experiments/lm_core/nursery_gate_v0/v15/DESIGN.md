@@ -17398,3 +17398,11 @@ has no tuning window and no second race, so its bells decay less between onsets,
 reads; untested). A phase organ needs strikes that stay bounded under a leaking gate (a ceiling on the additive
 strike) before it is tried again; and 11.195's VW2 runs the same organ (seeds 105-106 at 128 back), so it may show the
 same loss.
+
+**11.191, stage B judged (14:32; p1191b; the snapshot run-0b91bec49).** FCXP0 at 64 back, 256 registers, bank 1536, a
+quarter: targets 0.391 (seed 105) and 0.362 (106), nulls at most 0.28, contexts 1.000 and 0.948, fillers 1.000, slots in
+use 184 and 189 of 256, about 10.4 h each. The control FC64: 0.242 on 105 (training flat at 0.20-0.28 by eighth); 106
+still runs (reported with 11.190). **STAGE B FAILS** (line: at least 0.60 on both seeds and at least FC64 + 0.20: 0.391
+against 0.442 on 105). Not the budget: by eighth, 105 rose to 0.46 in the fourth and fell to 0.29 in the fifth, then
+held near 0.36; 106 stayed at 0.26-0.34 throughout. The prior's lever (11.191's FASTER at 32 back) is not enough at 64
+back; 11.164's full re-screen for FCXP0 is not run (it needed stage B). 64 back stays open.
