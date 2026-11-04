@@ -17120,3 +17120,10 @@ on both seeds and at least FC64 + 0.20 on both). Scheduling, decided before it r
 in at most 3 of the 8 lanes beside d385 (scratchpad p1191b/run_1191b.sh) instead of after d385's last launch, and
 11.190's runner keeps only FC64T (p1190/run_1190c.sh, still after d385's last launch). Then 11.164's full re-screen
 for FCXP0 if stage B holds.
+
+**11.189, d385 Part L complete (recorded 07:58; judge_l385.py read-only): L1 AND L2 HOLD on fresh seeds 741-748.** L2,
+thirty-two back from scratch at a quarter of the training: FCX 0.898, 0.740, 0.734, 0.776, 0.724, 0.841, 0.513, 0.716
+(at least 0.65 on 7 of 8; nulls at most 0.26) against the as-built arm XPSR 0.469, 0.792, 0.680, 0.573, 0.346, 0.672,
+0.703, 0.688: FCX above on 6 of 8 (at the line; seed 748 by +0.028; 742 and 747 below), mean difference +0.128 (line
++0.10). Part S's K = 32 is 8 of 8 (0.977-1.000, nulls at most 0.27). Parts H (DEPTH 2-8, the no-history learner) and S's
+K = 8, d318's world and the Gate run; long range closes if H1-H3 hold with C6 passing and Part S's claims still hold.
