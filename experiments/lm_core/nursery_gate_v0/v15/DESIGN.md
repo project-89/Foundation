@@ -17298,3 +17298,68 @@ training curves, slots in use, wall time per presentation against the 64-item wo
 **Scheduling, decided now (before the affected runs start).** 11.193 (d) keeps its 32-back runs (PO1); its 64-back runs at
 256 registers are superseded by VW2 (the same question at twice the depth for a quarter of the cost) and are not run:
 PO2 is withdrawn, not failed. 11.190's FC64T pair (256 registers) is deferred until 11.195 reports (lanes), not dropped.
+
+## 11.196 The speed lever: the active-set check made cheap, the mouth kept (built; development; the validation committed before it runs; 13:21)
+
+**Why (Michael, 2026-11-04: "lets try those big speed levers").** 11.194: 94% of a presentation is the dynamics, and the
+cost is linear in the registers. The active-set simulation (ACTIVE-SET RUNS, d340-d343) simulates only the registers
+that can matter once a competition is decided. 11.145 retired it: as built it took 0.56 of the exact time but had the
+trap (11.144); the check that fixed the trap cost more than it saved (1.06); F2 failed on single seeds while the means
+held. 11.117 (d345a) also found it understated co-lighting about 4x late in K = 32 training (multi-lit 0.031 against
+0.164), and that run's bank never filled where the exact run's did.
+
+**Measured first (development; dumped dynamics calls, scratchpad speed/; FCXP0 in the history world: 36 calls of one
+trial at 32 back, 128 registers, bank 768, after 24 training trials; 35 calls at 64 back, 256 registers, bank 1536,
+after 8).**
+- Accounting at 32 back, 128 registers: 3,335 steps per presentation, 163 ms; clamped windows 66% of the steps and 72% of
+  the time (50 us a step), races 25% (37 us), tuning 6%, gaps 3%. At 64 back, 256 registers: 298 ms a presentation.
+- The active set as built: 0.27 and 0.24 of the exact time per step (22 of 128 and 44 of 256 registers simulated). At
+  the end of each call it has the same lit set as exact on every call at 128 registers (0.97 at 256: races for
+  unfamiliar cues, whose winner changes with the noise on the exact path too: 230, 114, 110, 99, 110, 99 over six noise
+  draws), and its mouth state agrees with exact as well as exact on another noise stream does (cosine 0.689 against
+  0.699).
+- The check (N = 50) as built: 0.86. The cost is not its joins (0.6 registers a piece) but the quiet field, computed
+  three times a piece (two thrown away) at O(quiet units x width^2), 43% of the time, and the per-piece setup.
+- What the active set leaves out (exact end states of the clamped windows): the quiet registers' push on the mouth
+  through their answers is 12% of the mouth's coupling push at 128 registers and 16% at 256 (up to 60%), 9% from their
+  linear fixed points alone, and it varies 1-2% within a window. A quiet register also hears the mouth.
+
+**Built (dynamics.py, f92671148; organism options sparse_gram and sparse_recheck_max, off by default).** The default
+paths are unchanged bit for bit: the 36 calls replayed in the exact, active-set and check modes give the same 576 arrays
+(states, records, bells, couplings) as HEAD before the change.
+- THE QUIET FIELD, CACHED: the keys' gain-weighted Gram matrix once per run; one evaluation of every hidden unit's fixed
+  point per piece, serving that piece's end and the next piece's check; the mean field E from the Gram matrix (equal to
+  _quiet_field's to 2e-15 on every dumped call).
+- THE QUIET UNITS AND THE MOUTH: a quiet unit with an answer has the mouth's drive in its fixed point, and the quiet
+  units push the mouth (and, through that part, the senses) as a constant push for each piece.
+- PIECES THAT LENGTHEN: pieces double from sparse_recheck while no register joins, up to sparse_recheck_max.
+- Speed (sparse_recheck 50, sparse_recheck_max 400): 0.30 of the exact time per step at 128 registers and 0.26 at 256
+  (dumped calls, no noise thread). End to end on training presentations: 66 ms against 184 ms at 128 registers, 86
+  against 263 ms at 256 (exact with its noise thread): 2.8x and 3.1x. A smoke run of FCXP0 and FCXPH (DEPTH 4, 2 per
+  combination) completes: contexts 0.94, fillers 1.00.
+
+**The validation (development; committed before it runs).** THE FAST PATH: ORGANISM_SPARSE=reduced with
+"sparse_recheck": 50, "sparse_gram": true, "sparse_recheck_max": 400 added to the arm (drift_step "rate" is already in
+it). From the snapshot of this commit; scratchpad p1196/run_1196.sh; at most 4 of the 8 lanes.
+- Part V, long range (the regime the lever is for): d385's L32 arm (FCX, 32 back, a quarter: PER_COMBO 96, 128
+  registers, bank 768), its seeds 741-748, its command line, on the fast path. The noise floor: the same on 741-744
+  with "noise_tag": 1 (another noise stream for the same body, d343).
+- Part K, co-lighting (11.117's failure): d385's K32 arm (FCX, K = 32, PER_COMBO 512, 128 registers, bank 768), seeds
+  701-704, on the fast path.
+- Part T, the trap (11.145's F1): its two runs (studies/d375_numerics/results: k_fx_base768_d6_107 and k_fx_sr84_d6_105,
+  their seeds, depths, PER_COMBO and extras) on the fast path.
+**Lines (written before the runs).**
+- V1, no bias: |mean over 741-748 of (fast - d385)| <= 0.05 on the evaluation targets.
+- V2, the deviations are noise: mean over 741-744 of |fast - d385| <= mean over 741-744 of |fast - fast with noise_tag 1|
+  + 0.04. (If the fast path is the exact path in distribution, both are differences of two noise draws of one seed.)
+- K1, co-lighting kept: on each of 701-704 the fast run's multi-lit share of outcomes (stats outcome_lit_multi /
+  outcome_lit) at least 0.5 of d385's (0.223, 0.167, 0.129, 0.144), and the mean of the four within 0.7-1.4 times
+  d385's mean (0.166).
+- K2: fast targets >= 0.95 on 4 of 4 (d385: 0.985, 0.996, 0.986, 0.999).
+- H, health, every fast run: contexts and fillers >= 0.95; in Part V the nulls (shuffled, frozen) <= 0.30.
+- T: each run at least 2 distinct homes, contexts and fillers >= 0.95 (11.145's F1 lines).
+- Reported: seconds per run against d385's (10,300-10,500 s at L32; 10,500-14,800 s at K32); train curves; slots in use.
+**Decision rule (written now).** If V1, V2, H and T hold, development runs in the history worlds may use the fast path
+(each runner says so; the exact path stays the reference). If K1 and K2 also hold, so may the K-context worlds. Claims
+stay on the exact kernel (11.116, 11.145) until a claim-level equivalence is shown. If V1 or V2 fails, the fast path is
+not used, and the deviation is studied before anything else changes.
