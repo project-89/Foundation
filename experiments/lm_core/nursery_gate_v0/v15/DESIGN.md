@@ -17374,3 +17374,27 @@ outcomes 33 (FCXP0 36). Not yet read: why. The probe assumed each slot strikes a
 coherence 0.93-1.00 for context homes' slow bells), and a plateau is what drifting strike phases would give a complex
 row; the saved trace cannot show it: probe_trace2.py writes the reading as float32, which keeps only the real part of
 FCXPH's complex reading (ComplexWarning in the logs). 11.195's VW2 (128 back) runs on.
+
+**11.193 (d), seed 106, and why the phase organ loses at evaluation (14:31; development; post hoc, from the traces).**
+FCXPH at 32 back, seed 106: targets 0.383 (nulls 0.242, 0.253), contexts 0.596, fillers 0.969, against FCXP0's 0.930.
+Its training was as good as FCXP0's: whole-training averages contexts 0.964 and targets 0.579 (FCXP0 0.969, 0.603),
+last eighth 0.82 (FCXP0 0.75). The loss is at evaluation. From the run's trace (scratchpad d1193/home_shift.py,
+last_outcome.py, match_split.py):
+- Routing is unchanged: every context goes to the same home in evaluation as in late training, and the target homes
+  split the same way by context. The same homes answer wrong: (context 1, target 8) through home 22 was rewarded 0.88
+  in the last eighth and 0.00 in evaluation; homes 78, 52 and 31 were rewarded on each of their last six training
+  trials (no pending avoidance) and answer correctly 0.02-0.08 in evaluation. FCXP0's homes: 0.83-1.00.
+- The routed home's row match halves: +0.604 late in training, +0.292 in evaluation (seed 105: 0.599 and 0.611; FCXP0
+  unchanged, 0.663 and 0.730). The bells it reads are different.
+- The context home's bells are nearly the same (slow bands 6-7% weaker), but the fillers' slow bells are much louder:
+  slowest band 0.72 late in training, 2.45 in evaluation (3.4x; seed 105 1.9x; FCXP0 1.5-1.7x).
+- The write gate lets the fillers strike more in evaluation: their mean channel 0.011 late in training, 0.056 in
+  evaluation (6% of filler presentations above 0.5; seed 105 0.010 and 0.025; FCXP0 0.028 and 0.038, 0.012 and 0.023).
+**Reading.** The write gate leaks more for fillers in evaluation in every run. The relaxing strike's soft ceiling bounds
+what the leak can deposit; the phase organ's additive strikes have no ceiling (decay alone bounds a bell, 11.193 (c)),
+so the leaked filler strikes pile up in the slow bands and drown the context there, the reading the rows were trained on
+changes, and the homes answer wrong. Not yet known: why the gate leaks more in evaluation (an evaluation presentation
+has no tuning window and no second race, so its bells decay less between onsets, which flattens the fast bells the gate
+reads; untested). A phase organ needs strikes that stay bounded under a leaking gate (a ceiling on the additive
+strike) before it is tried again; and 11.195's VW2 runs the same organ (seeds 105-106 at 128 back), so it may show the
+same loss.
