@@ -17041,3 +17041,13 @@ seeds.** FCX at DEPTH 16, the full training, seeds 741-748: 0.883, 0.846, 0.917,
 0.891-0.958.) K = 32 on 701: 0.985. L2 (thirty-two back at a quarter) and Parts H and S are running. The Mac ran on its
 battery from 18:00 to 19:16: the power guards paused every run and resumed them on AC (wall time only; the runs are
 deterministic).
+
+**11.191, stage A (recorded 22:13; p1191/judge_1191.py): FASTER HOLDS. With the read prior off, 32 back at a quarter of
+the training reaches what the prior's full training reached.** FCXP0 (FCX with read_pool_prior 0), PER_COMBO 96, from
+scratch: 0.904 (105), 0.930 (106), 0.938 (107) against FC's 0.742, 0.724, 0.766 (+0.161, +0.206, +0.172; 3 of 3 at
+FC + 0.05; mean 0.924 against the line's 0.80); nulls 0.18-0.28. FC at the full training (PER_COMBO 384): 0.893 (106),
+0.935 (107). Training by eighths, FCXP0 against FC: 105 0.31/0.48/0.54/0.44/0.57/0.70/0.77/0.93 against
+0.24/0.31/0.31/0.34/0.46/0.54/0.58/0.65; 106 0.31-0.81, last 0.75 (FC 0.28-0.74); 107 0.46-0.93 (FC 0.25-0.57): ahead
+from the first eighth. As the share law predicted (ReadingBudget: about 1/(eta s^2) writes; offline the share rose
+2-2.4x at 32 back), the same organism learns 32 back about four times cheaper. The guards (DEPTH 2 on 105-108, K = 32
+on 105-106) and 11.190's FC32T are running; stage B (64 back at 256 registers) waits for the guards.
