@@ -17169,3 +17169,32 @@ if it fails, the amplitude arms do not model the organism's reading and the line
 **What follows.** PH1 and PH2 hold: the phase organ goes into the organism as options (an impulse strike, bell_omega,
 complex rows; twin first), tested at 32 and 64 back against FCXP0. PH1 fails: phase does not buy reach for a learned
 linear reader at these depths in this model, and the traces say why (noise, crosstalk, or the clock's blur).
+
+**11.193, d387 (recorded 10:26; scratchpad d1193/runs, judge.py; development): PH1 FAILS as preregistered (at DEPTH 64,
+a ceiling), PH2 HOLDS, PH3 FAILS (DEPTH 64, the same ceiling), PH4 NOT MEASURABLE (the phase organ made no confusable
+errors).** Means over seeds 101-105 at PER_COMBO 96 (min-max):
+| arm | DEPTH 16 | 32 | 64 | 128 |
+|---|---|---|---|---|
+| amp05 (as built) | 0.974 | 0.971 | 0.960 | 0.328 (0.30-0.36) |
+| amp0 (prior off) | 0.975 | 0.976 | 0.982 | 0.682 (0.58-0.73) |
+| ph (the phase organ) | 1.000 | 0.999 | 0.999 | 0.934 (0.85-1.00) |
+| phi (no rotation) | 0.960 | 0.859 | 0.960 | 0.679 (0.65-0.71) |
+| pho (oracle clock) | 1.000 | 0.999 | 0.999 | 0.999 |
+Shuffled nulls at most 0.302; the model check holds (amp0 >= amp05 at DEPTH 32 on 5 of 5).
+- PH1 needed both depths: at DEPTH 64 the amplitude reading with the prior off already reads 0.982 in this model, so no
+  arm can clear it by 0.10 (0 of 5); at DEPTH 128 ph clears amp0 by 0.10 on 5 of 5 (+0.25 mean; as built 0.328).
+- PH3 at DEPTH 64: 2 of 5 (ph 0.999 against phi 0.960, the same ceiling); at DEPTH 128 ph exceeds phi by 0.255 (not a
+  preregistered line).
+- PH4: ph's evaluation at DEPTH 64 had no confusable errors, so the share is undefined; amp0's 32 confusable errors at
+  DEPTH 64 gave the previous trial's context's answer in 87.5%.
+- Read: in this model (oracle filing: one row per target, no slots, no capacity limit) amplitude reading holds to about 64
+  back and fails at 128; the organism's 64-back failure (11.188) lies mostly outside this model (capacity and filing).
+  The phase organ reads 128 back at 0.934 with world-agnostic band clocks and 0.999 with a trial-locked clock. These are
+  not claims of 11.193's lines. They go to a new preregistered test on fresh seeds (d387b below), not reinterpreted here.
+
+**11.193 (b), d387b: the phase organ at 128 and 256 back on fresh seeds (committed before it runs; 10:26).** The same probe
+(83a9855a8), arms amp0, ph, phi, pho, DEPTH 128 and 256, PER_COMBO 96, seeds 106-110. Lines: PB1 (reach) at DEPTH 128
+and at 256, ph >= amp0 + 0.10 on at least 4 of 5; PB2 (the clock) at DEPTH 128, ph >= phi + 0.05 on at least 4 of 5; PB3
+(the previous trial, as a rate: defined with no errors) pooled at DEPTH 128, ph's evaluation errors that give the
+previous trial's context's answer, per evaluation trial, at most half of amp0's. Shuffled nulls at most 0.35. Reported:
+pho (the tuned ceiling). If PB1-PB3 hold, the phase organ is built into the organism as options (11.193's plan).
