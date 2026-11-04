@@ -17034,3 +17034,10 @@ Scope (the review's): the mean only (RowAveraging's fixed-step ceiling on a row'
 writes on one context (filing churn and failures break it, and 11.188's falling row match lies outside the model); the
 pooled reading's non-negative common part is not modelled; whether prior_lever's band ordering holds as built is a
 measurement (11.191's runs test the organism).
+
+**11.189, d385 Part L's sixteen back (recorded 20:05; judge_l385.py read-only on the finished runs): L1 HOLDS on fresh
+seeds.** FCX at DEPTH 16, the full training, seeds 741-748: 0.883, 0.846, 0.917, 0.924, 0.888, 0.898, 0.935, 0.919
+(8 of 8 at least 0.80; mean 0.901); nulls at most 0.27; contexts and fillers 1.00 on every seed. (Development: FC
+0.891-0.958.) K = 32 on 701: 0.985. L2 (thirty-two back at a quarter) and Parts H and S are running. The Mac ran on its
+battery from 18:00 to 19:16: the power guards paused every run and resumed them on AC (wall time only; the runs are
+deterministic).
