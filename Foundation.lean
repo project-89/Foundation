@@ -341,4 +341,6 @@ import Foundation.Rung0_Substrate.ReadingBudget
 import Foundation.Rung0_Substrate.PhasorSuperposition
 import Foundation.Rung0_Substrate.PhaseBinding
 import Foundation.Rung0_Substrate.RotationCounterMachine
+import Foundation.Rung0_Substrate.PhaseRead
+import Foundation.Rung0_Substrate.RotationALU
 import Foundation.FrozenRootFlags
