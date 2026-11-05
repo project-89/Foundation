@@ -17613,3 +17613,11 @@ both exact runs. **Reading: the mouth push was the cause; without it no active-s
 741** (the lines' 0.80, set before D0 showed the exact path's spread, reads D3 and D4 as partial; against the exact
 path's two runs they are not distinguishable). D1 and D2 were not needed. The re-validation without the push (11.196 (c),
 as amended) runs on 742-748.
+
+**11.195 complete (02:47; reported).** FCXP0 at 32 back in the vocabulary world (64 registers): 0.828 (seed 105; nulls
+0.219, 0.250) and 0.865 (106; nulls 0.211, 0.263); the 32-item world with 128 registers (11.191 stage A): 0.904 and 0.930.
+The whole study, FCXP0 (FCXPH) by depth, seeds 105 and 106, a quarter: 32 back 0.828, 0.865; 64 back 0.667, 0.708 (0.305,
+0.276); 128 back 0.266, 0.250 (0.266, 0.240). In the vocabulary world 64 back is learned at a quarter with 64
+registers, where the 64-item world gave 0.391 and 0.362 with 256; at 32 back the vocabulary world costs about 0.07
+against the 32-item world, with half the registers (recurring fillers make each position's successor ambiguous, which
+the write gate's predictions read). 128 back stays at chance at a quarter. VW2 failed; the phase organ is closed.
