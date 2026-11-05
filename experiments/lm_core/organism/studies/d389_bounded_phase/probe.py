@@ -59,6 +59,14 @@ ARMS = {
     "phix": dict(strike="add", clock="band", k=1, read="raw"),        # d387's ph
     "phrs": dict(strike="relax", clock="step", k=0, read="phase"),
     "phrsK": dict(strike="relax", clock="step", k=0, read="phase", adapt=1 / 3),
+    # 11.197 (d): PHASE BELLS BESIDE AMPLITUDE BELLS. The amplitude bells as in ampK or amp0 (still, relaxing, the
+    # deviation read); each slot also has a second row of 6 bells (pb), struck by the same strikes at the same strength
+    # with the relaxing strike, turned by the band clock k, read by their own read and averages, on their own noise.
+    # Each channel's reading is normalized on its own and the two are concatenated (equal weight).
+    "dK1": dict(strike="relax", clock="none", k=0, read="amp", adapt=1 / 3, pb=dict(k=1, read="phase", adapt=1 / 3)),
+    "dK3": dict(strike="relax", clock="none", k=0, read="amp", adapt=1 / 3, pb=dict(k=3, read="phase", adapt=1 / 3)),
+    "d03": dict(strike="relax", clock="none", k=0, read="amp", pb=dict(k=3, read="phase", adapt=0.0)),
+    "dKx1": dict(strike="relax", clock="none", k=0, read="amp", adapt=1 / 3, pb=dict(k=1, read="raw", adapt=0.0)),
 }
 QUIET = np.sqrt(np.pi / 2) * np.sqrt(TEMP)                # a quiet bell's mean amplitude (Rayleigh; d387's raw read)
 
@@ -104,19 +112,33 @@ def run(world, arm, seed, depth, per_combo):
     th_sd = (np.sqrt((4 - np.pi) / 2) * np.sqrt(TEMP) * np.sqrt((1 / alpha) / ((1 / alpha) + 1.0 / R_NOM))
              if alpha is not None else TH_SD)
     n_onsets = [0]
-    dim = n_items * 6
-    W = np.zeros((T_TARGETS, A, dim), complex if cfg["read"] in ("phase", "raw") else float)
+    pb = cfg.get("pb")                                        # 11.197 (d): the phase bells, if any
+    dim = n_items * 6 * (2 if pb else 1)
+    W = np.zeros((T_TARGETS, A, dim), complex if (cfg["read"] in ("phase", "raw") or pb) else float)
     nrng = np.random.default_rng([20261104, 388, seed, depth])
     probe = {"zmax": [], "share": []}
+    if pb:
+        zp = np.zeros((n_items, 6), complex)
+        mp = np.zeros((n_items, 6))
+        step_p = np.exp(-R_EFF + 1j * (pb["k"] * np.pi / (2 * TAU)))
+        alpha_p = np.minimum(1.0 / ADAPT, pb["adapt"] / TAU) if pb["adapt"] > 0 else None
+        th_sd_p = (np.sqrt((4 - np.pi) / 2) * np.sqrt(TEMP) * np.sqrt((1 / alpha_p) / ((1 / alpha_p) + 1.0 / R_NOM))
+                   if alpha_p is not None else TH_SD)
+        n_onsets_p = [0]
+        nrng_p = np.random.default_rng([20261105, 391, seed, depth])   # the phase bells' own noise
 
     def evolve():
-        nonlocal z
+        nonlocal z, zp
         z = z * step + noise_sd * (nrng.standard_normal(z.shape) + 1j * nrng.standard_normal(z.shape))
+        if pb:
+            zp = zp * step_p + noise_sd * (nrng_p.standard_normal(zp.shape) + 1j * nrng_p.standard_normal(zp.shape))
 
     def strike(i, kind):
         a, b = lo[kind]
         s = a if a == b else float(srng.uniform(a, b))
         v = np.exp(1j * slot_phase[i])
+        if pb:                                                # the same strike on the phase bells (relaxing)
+            zp[i] = zp[i] + s * FRAC * (CEIL * v - zp[i])
         if cfg["strike"] == "relax":
             z[i] = z[i] + s * FRAC * (CEIL * v - z[i])
         else:
@@ -126,27 +148,39 @@ def run(world, arm, seed, depth, per_combo):
                 z[i] = np.where(mag > CEIL, z[i] * (CEIL / np.maximum(mag, 1e-300)), z[i])
 
     def onset():
-        nonlocal m
+        nonlocal m, mp
         if alpha is None:
             m = m + (np.abs(z) - m) / ADAPT
         else:
             n_onsets[0] += 1
             m = m + (np.abs(z) - m) * np.maximum(alpha, 1.0 / n_onsets[0])[None, :]
+        if pb:
+            if alpha_p is None:
+                mp = mp + (np.abs(zp) - mp) / ADAPT
+            else:
+                n_onsets_p[0] += 1
+                mp = mp + (np.abs(zp) - mp) * np.maximum(alpha_p, 1.0 / n_onsets_p[0])[None, :]
 
-    def read():
-        if cfg["read"] == "raw":                              # d387's complex read: the state itself, floored
-            U = np.where(np.abs(z) > QUIET + FLOOR * th_sd[None, :], z / th_sd[None, :], 0.0)
+    def read_bank(zz, mm, ths, mode):
+        if mode == "raw":                                     # d387's complex read: the state itself, floored
+            U = np.where(np.abs(zz) > QUIET + FLOOR * ths[None, :], zz / ths[None, :], 0.0)
             R = U / (POOL + np.linalg.norm(U, axis=0, keepdims=True))
         else:
-            d = (np.abs(z) - m) / th_sd
+            d = (np.abs(zz) - mm) / ths
             E = np.where(d > FLOOR, d, 0.0)
             R = E / (POOL + np.linalg.norm(E, axis=0, keepdims=True))
-        if cfg["read"] == "phase":
-            mag = np.abs(z)
-            R = R * np.where(mag > 0, z / np.where(mag > 0, mag, 1.0), 1.0)
+        if mode == "phase":
+            mag = np.abs(zz)
+            R = R * np.where(mag > 0, zz / np.where(mag > 0, mag, 1.0), 1.0)
         x = R.T.ravel()                                       # band-major, as the organism
         n = np.linalg.norm(x)
         return x / n if n > 0 else x
+
+    def read():
+        x = read_bank(z, m, th_sd, cfg["read"])
+        if pb:                                                # each channel normalized on its own, equal weight
+            x = np.concatenate([x, read_bank(zp, mp, th_sd_p, pb["read"])]) / np.sqrt(2.0)
+        return x
 
     def q(t, x):
         return np.real(np.conj(W[t]) @ x) if np.iscomplexobj(W) else W[t] @ x
@@ -165,8 +199,10 @@ def run(world, arm, seed, depth, per_combo):
             onset(); strike(f, "fill"); evolve()
         x = read()
         if record:
-            probe["zmax"].append(float(np.abs(z).max()))
+            probe["zmax"].append(float(max(np.abs(z).max(), np.abs(zp).max() if pb else 0.0)))
             idx = np.arange(6) * n_items + k
+            if pb:
+                idx = np.concatenate([idx, idx + 6 * n_items])
             probe["share"].append(float(np.sum(np.abs(x[idx]) ** 2)))
         onset()
         a = int(np.argmax(q(t, x))) if rng.random() >= eps else int(rng.integers(A))

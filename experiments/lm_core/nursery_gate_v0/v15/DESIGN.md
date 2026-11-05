@@ -17900,3 +17900,27 @@ the evaluation targets (scratchpad d1197c/judge_1197c.py, as 11.195 (b)).
 fresh-seed test preregistered on its own. PB1 holds and PB2 fails: the crowding costs at 64 back as in 11.188, and PB3
 says whether the clock pays for it. PB1 fails: the model's lift does not carry to the organism; the traces are read for
 why before anything else.
+
+**11.197 (d), phase bells beside amplitude bells, in the model (Michael, 2026-11-05: "Should we try a 2 channel split
+for phase and amplitude? Or even adding phase bells alongside amplitude bells?"; development; committed before it runs;
+13:36).** The damage is in the bells, not the read: turning a bell between an item's repeats breaks the ceiling's hold
+(RecurrenceSilence), so a two-channel read of the same turning bells cannot protect amplitude. So each slot keeps its
+still amplitude bells (relaxing strike, deviation read) and gets a second row of six phase bells, struck by the same
+strikes at the same strength with the relaxing strike, turned by the band clock, read by their own read and averages on
+their own noise; each channel's reading is normalized on its own and the two are concatenated at equal weight (a
+physical reading: two banks, rate and phase, as hippocampal cells carry independent rate and theta-phase codes, Huxter,
+Burgess and O'Keefe 2003). Built (d389's probe, this commit; every earlier arm bit-identical, checked on five). Arms:
+dK1 and dK3 (amplitude bells as ampK; phase bells k 1 and k 3, phase read, per-band averages), d03 (amplitude bells as
+amp0; phase bells k 3, phase read, shared average), dKx1 (amplitude as ampK; phase bells k 1 read raw).
+**Runs (scratchpad d1197/run_1197d.sh; 4 lanes, with 4 of my 11.197 (c) organism runs paused by PID meanwhile):** the
+four arms in the vocab world at DEPTH 64, 128, 256 and the distinct world at DEPTH 128, 256; PER_COMBO 96; seeds
+101-105. ampK and amp0 from 11.197 (b) and 11.197.
+**Lines (written before the runs).** DM1 (no harm from the phase bells): vocab, dK3 at least ampK - 0.02 on at least 4
+of 5 at each of DEPTH 64, 128, 256. DM2 (the phase bells pay back the crowding): vocab, DEPTH 64, dK3 at least ampK +
+0.03 on at least 4 of 5, and dK3's previous-trial errors per evaluation trial (pooled) at most half of ampK's at DEPTH 64
+(0.071) and 128 (0.097). DM3 (beside the as-built bank): vocab, DEPTH 64, d03 at least amp0 - 0.02 on at least 4 of 5.
+Shuffled nulls at most 0.35. Reported: dK1, dKx1, the distinct world, shares, largest bells.
+**What follows.** DM1 and DM2 hold: phase bells are proposed for the organism (new code: a second row of bells per slot
+with its own clock and read; the twin first; organism runs against FCXP0K), put to Michael with the plan before it is
+built. DM1 holds and DM2 fails: phase bells are harmless beside still bells but add nothing over per-band averages here.
+DM1 fails: they cost even beside still bells.
