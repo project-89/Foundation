@@ -17523,3 +17523,7 @@ a bias of its numerics; at most 0.70 means the exact path itself swings that far
 exact repeats. D1-D4, each against 741's fast 0.60 and exact 0.898: at least 0.80 means removing that approximation
 removes the deficit (the cause, or part of it); at most 0.70 means it does not; between, reported as partial.
 Reported: training curves, the filing counters, seconds.
+
+**11.191 stage B, the last control (23:27).** FC64 at 64 back, 256 registers, seed 106: 0.245 (nulls 0.258, 0.260). Both
+controls at chance (0.242, 0.245); FCXP0 0.391 and 0.362 (stage B failed, recorded 14:30). These FC64 runs are also
+11.190's amended control; its FC64T arm stays deferred.
