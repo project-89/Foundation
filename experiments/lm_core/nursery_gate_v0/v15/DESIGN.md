@@ -17505,3 +17505,21 @@ world (short range, co-lighting included, 11.117's undercount gone) and on the t
 worse (8 of 8 seeds, mean -0.127). The cause is not found; the diagnosis (scratchpad p1196d/run_1196d.sh, seed 741) waits
 for Michael's go. A K-world-only use would need its own decision: the deficit's cause is unknown and could reach the
 K-context worlds in ways K1 and K2 do not see.
+
+## 11.196 (b) Why the fast path learns 32 back worse: an exact repeat and four ablations on seed 741 (development; committed before it runs; 23:23)
+
+**Why.** 11.196: the fast path is below exact on 8 of 8 seeds at 32 back (mean -0.127) while it agrees with exact call by
+call, on the EP update, over 24 trials from one state, at K = 32 and on the trap. Seed 741 has the largest gap and a
+narrow floor: fast 0.602 and 0.594 on two noise streams, exact 0.898. **Runs (d385's L32 arm: FCX, 32 back, PER_COMBO 96,
+128 registers, bank 768; seed 741; the snapshot run-969bc19d3; scratchpad p1196d/run_1196d.sh; at most 2 lanes, which are
+otherwise idle now: d385 has only its Gates left and 11.195 keeps its own 3):**
+- D0: the exact path on another noise stream (noise_tag 1).
+- D4: the as-built active set (sparse_recheck 0: the 11.144-era path, one piece per run once lit).
+- D2: the fast path with a larger active set (sparse_top 32, sparse_match 0.1, set on the substrate by a wrapper).
+- D1: the fast path drawing every unit's noise (ORGANISM_SPARSE=1, "aligned": no closed-form bells, no thermalized gaps).
+- D3: 11.145's check as built (sparse_recheck 50; no cache, no mouth push, fixed pieces).
+**Lines (written before the runs).** D0: at least 0.80 means the exact path reproduces 741 and the fast path's 0.60 is
+a bias of its numerics; at most 0.70 means the exact path itself swings that far on 741 and the comparison needs
+exact repeats. D1-D4, each against 741's fast 0.60 and exact 0.898: at least 0.80 means removing that approximation
+removes the deficit (the cause, or part of it); at most 0.70 means it does not; between, reported as partial.
+Reported: training curves, the filing counters, seconds.
