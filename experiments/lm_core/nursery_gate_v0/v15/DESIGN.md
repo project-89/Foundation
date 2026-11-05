@@ -18006,3 +18006,10 @@ license); Business Source License 1.1 (source-available, turning into an open li
 date); Apache-2.0 or MIT (fully permissive; Apache adds a patent grant). For the paper and the record CC BY 4.0 (or CC
 BY-NC 4.0); for the Lean, a permissive license keeps it usable with Mathlib (Apache-2.0). Publishing the code and the
 paper is itself prior art against anyone patenting the same ideas.
+
+**11.197 (c), the first run (16:13; results as they fell).** FCXP0K at 64 back, seed 105: targets 0.612 against FCXP0's
+0.667 (-0.055); nulls 0.22 and 0.27, contexts and fillers 1.000, 56 of 64 slots, largest bell 15.5, the context's
+share of the reading 0.124 (FCXP0's 0.108); by eighth 0.21, 0.23, 0.27, 0.28, 0.29, 0.43, 0.44, 0.52 (FCXP0's last
+eighths 0.37, 0.54, 0.64); 3.0 h. **PB2 FAILS** whatever seed 106 gives (it needs both seeds within 0.05). A larger
+context share with a lower score is the crowding's signature (the earlier trials' contexts stay readable too; 11.188,
+11.197 (b)); it is the cost the phase bells are built to repay (11.198 (b)). The other seven runs continue.
