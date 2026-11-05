@@ -17970,3 +17970,18 @@ so the phase row reaches the organism only through the reading. Off by default: 
 unturned, the phase row turned by exactly its band's angle, each row of the reading had length 0 or 1/sqrt(2) with the
 amplitude row real, and the gate's echo was the still row's; the rows learned complex parts; not read.** The twin suite
 (options off bit-identical) runs on this commit's snapshot before any organism run with phase bells.
+
+**11.198 (b), phase bells in the organism (development; committed before it runs; 14:31).** FCXP0KB = FCXP0K +
+phase_bells 3 pi/(4 3^b) (11.197 (d)'s dK3), bank 768 (two rows of 6 x 64). Vocabulary world, a quarter, traced, 64
+registers; 64 and 128 back on seeds 105 and 106 (4 runs; the slim snapshot run-e937b5083; scratchpad d1198/run_1198b.sh;
+up to 4 of my lanes). Launch (decided now, before any result): when the twin suite on run-e937b5083 passes and 11.197 (c)'s
+four 64-back runs have finished (their lanes free); the comparison is paired with FCXP0K on the same seeds and depths
+(11.197 (c)), so it does not wait for 11.197 (c)'s 128-back verdict.
+**Lines (written before the runs).** PBB1 (no harm): FCXP0KB at least FCXP0K - 0.05 at both depths on both seeds.
+PBB2 (the model's gain): FCXP0KB - FCXP0K at least +0.05 on at least 3 of the 4 (depth, seed) pairs (reported with the
+exact path's own spread, about 0.07 a run, 11.196 (c)). Valid runs: nulls at most 0.35, contexts and fillers at least
+0.95, at most 60 of 64 slots in use. Reported: the training curves, the still row's context share and the largest bell
+at the evaluation targets (at most 17 by relaxRun_norm_le), the run time against FCXP0K's.
+**What follows.** PBB1 and PBB2 hold: phase bells with per-band averages are the far-context candidate, for fresh-seed
+claims preregistered on their own. PBB1 holds and PBB2 fails: harmless in the organism, no gain readable on two seeds.
+PBB1 fails: they cost in the organism.
