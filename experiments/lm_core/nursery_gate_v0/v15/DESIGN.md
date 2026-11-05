@@ -17558,3 +17558,14 @@ first runner). Lines as above: at least 0.80 removes the deficit, at most 0.70 d
 learns 64 back on both seeds in the vocabulary world at a quarter (0.667, 0.708), where the 64-item world gave 0.391 and
 0.362 with four times the registers (11.191 stage B). FCXPH at 64 back: 0.305 and 0.276. At 128 back all four runs sit at
 chance (FCXP0 0.266, 0.250; FCXPH 0.266, 0.240). FCXP0 at 32 back runs now.
+
+**11.196 (b), D5: the mouth push is the cause (01:39).** D5, the fast path with the quiet units' mouth push switched off,
+seed 741: targets 0.839 (nulls 0.214, 0.245), contexts 0.974, fillers 1.000, by eighth 0.24, 0.29, 0.30, 0.45, 0.62, 0.74, 0.86, 0.83, family_up 1207, novelty races 64, 4268 s. **At least 0.80: by the line, removing the mouth push removes the deficit** (fast with it 0.602 and 0.594;
+the as-built active set D4 0.779; exact 0.898). The push was this session's addition (THE QUIET UNITS AND THE MOUTH): the
+quiet registers' answers pushing the mouth, measured at 12-16% of the mouth's coupling push in exact runs, applied as a
+constant push per piece from the quiet units' fixed points. As built it costs about 0.24 on this seed; leaving the term
+out (the 11.145 active set's choice) is much closer to exact than putting it in this way. The call-level checks did not
+see it (the mouth's spread, the EP update's average); a constant push that biases every read toward the quiet
+registers' common answer would act through which actions are tried and rewarded, which those checks did not measure.
+Owed: D3 (11.145's check, no push), D0 (the exact repeat), D1, D2; then a re-validation of the fast path without the
+push (V on the eight seeds and the floor), preregistered before it runs.
