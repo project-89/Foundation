@@ -343,4 +343,6 @@ import Foundation.Rung0_Substrate.PhaseBinding
 import Foundation.Rung0_Substrate.RotationCounterMachine
 import Foundation.Rung0_Substrate.PhaseRead
 import Foundation.Rung0_Substrate.RotationALU
+import Foundation.Rung0_Substrate.BoundedPhaseBank
+import Foundation.Rung0_Substrate.RecurrenceSilence
 import Foundation.FrozenRootFlags
