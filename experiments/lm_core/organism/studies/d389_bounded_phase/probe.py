@@ -48,7 +48,19 @@ ARMS = {
     "phr3": dict(strike="relax", clock="band", k=3, read="phase"),    # the bound and the ladder clock
     "phc3": dict(strike="cap", clock="band", k=3, read="phase"),      # a radial cap instead of the soft ceiling
     "phro": dict(strike="relax", clock="trial", k=0, read="phase"),   # the bound and an oracle trial clock
+    # 11.197 (b): the reading's horizon and the crowding. adapt k_a: each band's slow average on its own clock
+    # (organism.py adapt_clock: alpha_b = min(1/ADAPT, k_a / tau_b), a running mean at first; the thermal spread
+    # follows); read "raw": d387's read of the complex state itself (no slow average); clock "step": an oracle event
+    # clock, every band a quarter turn at each trial's start and never within a trial.
+    "ampK": dict(strike="relax", clock="none", k=0, read="amp", adapt=1 / 3),
+    "phr1K": dict(strike="relax", clock="band", k=1, read="phase", adapt=1 / 3),
+    "phr3K": dict(strike="relax", clock="band", k=3, read="phase", adapt=1 / 3),
+    "phx1": dict(strike="relax", clock="band", k=1, read="raw"),
+    "phix": dict(strike="add", clock="band", k=1, read="raw"),        # d387's ph
+    "phrs": dict(strike="relax", clock="step", k=0, read="phase"),
+    "phrsK": dict(strike="relax", clock="step", k=0, read="phase", adapt=1 / 3),
 }
+QUIET = np.sqrt(np.pi / 2) * np.sqrt(TEMP)                # a quiet bell's mean amplitude (Rayleigh; d387's raw read)
 
 
 def vocab_sequence(seed, length):
@@ -87,8 +99,13 @@ def run(world, arm, seed, depth, per_combo):
     noise_sd = np.sqrt(TEMP * (1 - np.exp(-2 * R_EFF)))
     z = np.zeros((n_items, 6), complex)
     m = np.zeros((n_items, 6))
+    ka = cfg.get("adapt", 0.0)
+    alpha = np.minimum(1.0 / ADAPT, ka / TAU) if ka > 0 else None      # per-band slow averages (adapt_clock)
+    th_sd = (np.sqrt((4 - np.pi) / 2) * np.sqrt(TEMP) * np.sqrt((1 / alpha) / ((1 / alpha) + 1.0 / R_NOM))
+             if alpha is not None else TH_SD)
+    n_onsets = [0]
     dim = n_items * 6
-    W = np.zeros((T_TARGETS, A, dim), complex if cfg["read"] == "phase" else float)
+    W = np.zeros((T_TARGETS, A, dim), complex if cfg["read"] in ("phase", "raw") else float)
     nrng = np.random.default_rng([20261104, 388, seed, depth])
     probe = {"zmax": [], "share": []}
 
@@ -110,12 +127,20 @@ def run(world, arm, seed, depth, per_combo):
 
     def onset():
         nonlocal m
-        m = m + (np.abs(z) - m) / ADAPT
+        if alpha is None:
+            m = m + (np.abs(z) - m) / ADAPT
+        else:
+            n_onsets[0] += 1
+            m = m + (np.abs(z) - m) * np.maximum(alpha, 1.0 / n_onsets[0])[None, :]
 
     def read():
-        d = (np.abs(z) - m) / TH_SD
-        E = np.where(d > FLOOR, d, 0.0)
-        R = E / (POOL + np.linalg.norm(E, axis=0, keepdims=True))
+        if cfg["read"] == "raw":                              # d387's complex read: the state itself, floored
+            U = np.where(np.abs(z) > QUIET + FLOOR * th_sd[None, :], z / th_sd[None, :], 0.0)
+            R = U / (POOL + np.linalg.norm(U, axis=0, keepdims=True))
+        else:
+            d = (np.abs(z) - m) / th_sd
+            E = np.where(d > FLOOR, d, 0.0)
+            R = E / (POOL + np.linalg.norm(E, axis=0, keepdims=True))
         if cfg["read"] == "phase":
             mag = np.abs(z)
             R = R * np.where(mag > 0, z / np.where(mag > 0, mag, 1.0), 1.0)
@@ -132,6 +157,9 @@ def run(world, arm, seed, depth, per_combo):
             W[t, b] = W[t, b] + ETA * (target - q(t, x)[b]) * x
 
     def trial(k, t, learn_on, eps, record=False):
+        nonlocal z
+        if cfg["clock"] == "step":                            # the oracle event clock: a quarter turn per trial
+            z = z * 1j
         onset(); strike(k, "ctx"); evolve()
         for f in fillers:
             onset(); strike(f, "fill"); evolve()

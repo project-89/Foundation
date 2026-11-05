@@ -17790,3 +17790,29 @@ suppresses the previous trial, so phase has nothing left to separate. d387's pha
 slow average); its gain at 128 and 256 back came at least partly from that read, which the organism's read_phase does not
 have (11.193 (c) attached the phasor to the deviation reading). 11.188 found the other half: per-band averages lift the
 horizon but let the earlier trials' contexts crowd the current one, the interference phase is built to cancel.
+
+**11.197 (b), the model's second round: the reading's horizon and the crowding (development; committed before it runs;
+11:07).** The reading above names two mechanisms; each gets a test, and one combination is the candidate repair. Built
+(d389's probe, this commit; the 11.197 arms bit-identical, checked on three of them): adapt k_a (each band's slow
+average on its own clock, organism.py adapt_clock: alpha_b = min(1/100, k_a/tau_b), a running mean at first, the thermal
+spread following), read "raw" (d387's read of the complex state itself, no slow average), and clock "step" (an oracle
+event clock: every band a quarter turn at each trial's start, never within a trial). Arms: ampK (amplitude, adapt 1/3:
+11.188's FCK), phr1K and phr3K (relax, k 1 and 3, phase read, adapt 1/3), phx1 (relax, k 1, raw), phix (add, k 1, raw:
+d387's ph), phrs and phrsK (relax, step clock, phase read; shared and per-band averages).
+**Runs (scratchpad d1197/run_1197b.sh; at most 6 lanes):** all seven arms in the vocab world at DEPTH 64, 128, 256 and
+in the distinct world at DEPTH 128, 256; PER_COMBO 96; seeds 101-105; amp0, ph1 and phr1 from 11.197.
+**Lines (written before the runs).** RC (this probe is d387's model; read first): distinct, DEPTH 128, phix within 0.005
+of d387's ph on each of seeds 101-105 (1.000, 1.000, 0.945, 0.846, 0.880); if RC fails, H1 is reported with that
+caveat. H1 (the reading's horizon): distinct, phix at least amp0 + 0.10 on at least 4 of 5 at DEPTH 128 and at 256. H2
+(phase cancels the crowding that per-band averages bring): distinct, DEPTH 128, phr1K at least ampK + 0.05 and at least
+amp0 + 0.05, each on at least 4 of 5. H3 (the repair where items recur): vocab, DEPTH 128, phr1K at least amp0 + 0.05 on
+at least 4 of 5, and at DEPTH 64 at least amp0 - 0.03 on at least 4 of 5. H4 (a clock that never turns between repeats
+keeps recurrence silent): vocab, DEPTH 64, phrs at least phr1 + 0.03 on at least 4 of 5 and its mean context share at
+least phr1's (0.100). Shuffled nulls at most 0.35. Reported: every other arm and depth, the shares, the previous-trial
+errors, the largest bells.
+**What follows.** H3 holds: the organism runs FCXPR1K = FCXP0 + adapt_clock 1/3 + phase_tick (as built) + read_phase,
+no new code (11.197 (c), committed before it runs): 64 and 128 back in the vocabulary world on 105-106 and 32 back in
+the history world on 105-107 (against FCXP0, and 11.188's FCK there). H3 fails and H2 holds: phase cancels the crowding
+where items are distinct and recurrence defeats it; to Michael with H4. H1 holds and H2, H3 fail: the lever is reading
+the complex state, a read change in the organism (to Michael before it is built). H4 holds: the clock must not turn
+between a recurring item's repeats; which physical event ticks it is a design question (to Michael).
