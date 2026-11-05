@@ -17544,3 +17544,12 @@ By 11.189's rule (earned on fresh seeds with every primary mechanism physical or
 and Part S still holding), **long range CLOSES** at what was claimed: 16 back at the full training (8 of 8 at least
 0.85) and 32 back at a quarter (7 of 8 at least 0.65), on top of stage 2 at 32 contexts per cue. 64 back stays open
 (11.191 stage B failed in the 64-item world; 11.195's vocabulary world learned it on seed 105, 0.667, reported).
+
+**11.196 (b), D4 and one more ablation (2026-11-05 00:25; development).** D4, the as-built active set on seed 741: 0.779
+(nulls 0.216, 0.242), by eighth 0.23, 0.31, 0.32, 0.48, 0.59, 0.48, 0.66, 0.74 (exact 0.31-0.69, fast 0.24-0.51),
+family_up 831 (exact 928, fast 453 and 513), 3,615 s: PARTIAL by the line (most of the deficit gone). So most of the fast
+path's loss comes from what 11.196's path adds to the as-built active set: the check (re-chosen set, joins, settings at
+every piece's end; 11.145), the quiet units' mouth push, and pieces that lengthen. **Added before it runs: D5**, the
+fast path with the mouth push switched off (the wrapper, DISABLE_MOUTH_PUSH=1; everything else as V). D3 (11.145's
+check as built) and D5 run now on idle lanes (scratchpad p1196d/run_1196d2.sh, at most 2), D1 after D0 and D2 (the
+first runner). Lines as above: at least 0.80 removes the deficit, at most 0.70 does not.
