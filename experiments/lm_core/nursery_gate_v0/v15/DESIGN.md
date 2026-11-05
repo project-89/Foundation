@@ -17924,3 +17924,28 @@ Shuffled nulls at most 0.35. Reported: dK1, dKx1, the distinct world, shares, la
 with its own clock and read; the twin first; organism runs against FCXP0K), put to Michael with the plan before it is
 built. DM1 holds and DM2 fails: phase bells are harmless beside still bells but add nothing over per-band averages here.
 DM1 fails: they cost even beside still bells.
+
+**11.197 (d) judged (13:44; scratchpad d1197/judge_1197d.py, judge_d.out; results as they fell; the four paused organism
+runs resumed at 13:43).** Means over seeds 101-105:
+| arm | vocab D64 | vocab D128 | vocab D256 | distinct D128 | distinct D256 |
+|---|---|---|---|---|---|
+| amp0 (as built) | 0.973 | 0.401 | 0.260 | 0.682 | 0.253 |
+| ampK (per-band averages) | 0.925 | 0.895 | 0.962 | 0.971 | 0.981 |
+| dK1 (ampK + phase bells k 1) | 0.940 | 0.894 | 0.970 | 0.982 | 0.982 |
+| dK3 (ampK + phase bells k 3) | 0.987 | 0.958 | 0.938 | 0.997 | 0.996 |
+| d03 (amp0 + phase bells k 3) | 0.965 | 0.337 | 0.259 | 0.721 | 0.246 |
+| dKx1 (ampK + raw phase bells k 1) | 0.861 | 0.750 | 0.773 | 0.996 | 0.966 |
+Previous-trial errors per evaluation trial, vocab: dK3 0.013, 0.033, 0.023 against ampK 0.071, 0.097, 0.021. Nulls at
+most 0.297; largest bells at most 15.4. **DM1 FAILS** (dK3 - ampK: D64 +0.055 to +0.076, D128 +0.047 to +0.094, but
+D256 -0.078, -0.026, +0.005, -0.034, +0.010, 3 of 5 within 0.02). **DM2 HOLDS** (D64 +0.055 to +0.076 on 5 of 5;
+previous-trial errors 0.013 against 0.071 at D64 and 0.033 against 0.097 at D128). **DM3 HOLDS** (d03 - amp0 at D64:
+-0.023, -0.013, 0, -0.008, 0). By the decision rule (DM1 fails) the phase bells are not proposed for the organism as
+written.
+**Reading (post hoc; development; the model).** Beside still amplitude bells the ladder-clocked phase bells pay back
+per-band averages' crowding and more where the organism works now: 0.987 at 64 back (above the as-built 0.973) and 0.958
+at 128 back, with previous-trial errors cut three to five times, and 0.997 and 0.996 at 128 and 256 back in the distinct
+world. Their one cost is at 256 back in the vocab world (-0.024 on average; the turning bells alone cost 0.185 there,
+11.197 (b)): keeping the amplitude bells still removed most of what phase cost. The slower clock (dK1) is harmless at
+256 and buys little at 64 and 128; the raw read on the phase bells hurts where items recur (0.861, 0.750) and is the
+best arm where they do not. Phase bells beside the as-built bank (shared average) are harmless at 64 back and buy
+nothing at 128, where the shared average's horizon binds (11.197 (b)).
