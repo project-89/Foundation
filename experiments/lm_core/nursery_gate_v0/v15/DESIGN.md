@@ -17453,3 +17453,11 @@ Both runs valid (VW1: nulls at most 0.35, at most 60 of 64 slots). **VW2 FAILS**
 whose probe (d387b) reached 0.998 there, does no better than the amplitude reading in the organism. With 11.193 (d)'s
 PO1 failure and its evaluation loss (write-gate leak, unbounded additive strikes), the organ as built is closed; the
 remaining 11.195 runs (128 back seed 106; 64 and 32 back) run on as reported data on the vocabulary world.
+
+**11.196, V1 decided (20:29; results as they fell).** Fast path: seed 745 0.680 (exact 0.724), 746 0.602 (0.841), 747 0.388
+(0.513); noise floor 743 0.701 (fast 0.667, exact 0.734). Seven of eight seeds are in, every one below its exact run:
+(fast - exact) -0.296, -0.164, -0.067, -0.047, -0.044, -0.239, -0.125, sum -0.982. **V1 FAILS** whatever seed 748
+gives (even 1.000 against its exact 0.716 leaves the mean at -0.087; the line is |mean| <= 0.05). By the decision rule
+the fast path is not used, and the deviation is studied before anything else changes. The remaining runs (748, the
+floor on 744, Part K's four K = 32 runs and Part T's two) finish as committed; K still says whether co-lighting is kept
+(11.117's failure), which bears on the cause.
