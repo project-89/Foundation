@@ -17461,3 +17461,15 @@ gives (even 1.000 against its exact 0.716 leaves the mean at -0.087; the line is
 the fast path is not used, and the deviation is studied before anything else changes. The remaining runs (748, the
 floor on 744, Part K's four K = 32 runs and Part T's two) finish as committed; K still says whether co-lighting is kept
 (11.117's failure), which bears on the cause.
+
+**11.196, Part V judged (20:40; p1196/judge_1196.py, output in scratchpad p1196/judge_V.out).** Seed 748: fast 0.682 (exact
+0.716); the floor on 744: 0.753 (fast 0.729, exact 0.776). All eight seeds below their exact runs: (fast - exact) -0.297,
+-0.164, -0.068, -0.047, -0.044, -0.240, -0.125, -0.034. **V1 FAILS** (mean -0.127). **V2 FAILS**: mean |fast - exact|
+0.144 on 741-744 against the fast path's own noise floor 0.044 (|fast - fast'| 0.008, 0.110, 0.034, 0.024) + 0.04. H holds
+(12 of 12 fast runs: contexts and fillers at least 0.98, nulls at most 0.28). Speed: 3,987-5,408 s against 10,306-10,524 s
+(2.0-2.6x). Eight of eight in the same direction is about 1 in 256 under a symmetric null, and the deviation is three
+times the floor: the fast path learns the targets systematically worse at 32 back, though it agrees with exact on single
+calls (11.196's call-level checks), on the EP update and over 24 trials from one state. The fast path is not used. Part K
+(co-lighting) and Part T run on. The diagnosis on seed 741 (scratchpad p1196d/run_1196d.sh: an exact run on another noise
+stream, and the as-built active set, a larger set, full noise and 11.145's check as built) is written; it waits for
+Michael's go.
