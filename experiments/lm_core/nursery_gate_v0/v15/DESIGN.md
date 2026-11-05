@@ -17699,3 +17699,58 @@ a quarter (FCXP0 took off only in its seventh eighth, so a slower start is consi
 would need bells that saturate (the body's own units' law, body.py: linear while quiet, so strikes still superpose, and
 bounded when loud) and slow bells that turn a sizeable angle per trial (higher Q: decay and rotation set apart). Not run;
 no code changes.
+
+## 11.197 The phase organ repaired: bounded strikes and a faster clock (design; the Lean; a standalone model first; committed before it runs; 10:58)
+
+**Why (Michael, 2026-11-05: "yes lets try fixing it, and make sure we have the Lean to help us understand what went
+wrong and what fixes it").** 11.195 (b): in the organism the phase organ's bells kept their phase, but its additive
+strikes piled up and its clock was too slow in the bands that hold the far context.
+**A measurement for the design (read-only, 11.195's 64-back traces; scratchpad d1195/strike_count.py, .out).** In the
+vocabulary world the write gate stays open for fillers: the slot's resource after a filler presentation averages
+0.69-0.78 (86-97% of filler presentations above 0.5; in the 64-item world at 32 back, 11.193 (d): 0.01-0.06); contexts
+0.87-0.92, targets 0.93-0.98. With additive strikes a filler home's slowest bell grows linearly in the presentations it
+took per trial (FCXPH 106: 18, 38, 49, 70, 84, -, 120, 135 for 1 to 8; about 16 per strike per trial); the relaxing
+bank's saturates at the ceiling (FCXP0 106: 10.5, 13.0, 13.6, 14.1, 14.5, -, 14.7, 15.0). An additive bell integrates
+how often its item came; the soft ceiling makes it say whether.
+**The Lean (Foundation/Rung0_Substrate/BoundedPhaseBank.lean; written by one agent from a spec, reviewed and fixed by a
+second; scratchpad lean_spec_bounded_phase.md; no run depends on it).** What went wrong: the additive bell is the plain
+sum of its strikes (addRun_eq_sum) and grows linearly in the count of aligned strikes with no ceiling
+(addRun_ge_count); a constant strike fills it to at least a s (tau - 1) (addRun_constant, level_ge_efold); with the
+as-built clock a row tuned to the current occurrence reads the previous trial's at cos(theta P) (tuned_previous), at
+least 0.80 and 0.97 in the two bands that hold the context at 64 back (design_interference_64); a band's pooled share
+falls as its loud entries grow (share_le_of_loud). What fixes it: a relaxing strike under the presentation-locked clock
+is a superposition of every past strike at exactly its own phase plus the clock's turn since, with real nonnegative
+weights summing to 1 - prod(1 - f s) (relaxRun_eq_sum, relaxWeight_sum), so the bell stays under the ceiling under any
+gate and any clock (relaxRun_norm_le) and no phase is destroyed; an item with no own strike in between (the context) is
+the same in both banks (relax_eq_add_of_once); the share is bounded below once the other bells are (share_ge_of_bounded);
+on a ratio-rho ladder (rho <= 3) the clock theta_b = rho pi/(2 tau_b) gives every trial length a band that turns its
+previous trial between a quarter and three quarters of a turn (cos <= 0; ladder_clock_rule; at 64 back the band of 162
+turns 108 degrees per trial); any radial saturation (a cap) keeps the phase and commutes with the clock (radial_phasor).
+11.93's "a capped mix turns superposition into loss" was about bells that mix many items through random patterns; its
+own table shows no loss from any cap with one row per item, which is the slots bank.
+**The repair (no new organism code).** FCXPR-k = FCXP0 + phase_tick + read_phase with the as-built relaxing strike
+(bank_strike "relax"): k = 1, the as-built angles pi/(4 3^b); k = 3, the ladder rule, 3 pi/(4 3^b).
+**The model first (studies/d389_bounded_phase/probe.py: d387's model of the slot bank and an ideal reader, not the
+organism; extended).** Worlds: distinct (d387's: distinct fillers at the leak 0.1) and vocab (16 recurring fillers, one
+fixed sequence per seed, no immediate repeat; strike strengths uniform as measured: fillers 0.4-1.0, contexts 0.8-1.0,
+targets 0.9-1.0). Strikes relax, add, cap (add, then a radial cap at 16). Clocks none, band k (k pi/(2 tau_b)), trial
+(oracle). Reads amp (the organism's amplitude reading, prior off) and phase (the organism's read_phase: the same floored,
+pooled reading times each bell's phasor; complex rows). Arms: amp0 (relax, none, amp: FCXP0), ph1 (add, k 1, phase:
+FCXPH as built), pha3 (add, k 3), phr1, phr2, phr3 (relax, k 1/2/3), phc3 (cap, k 3), phro (relax, oracle clock).
+**Runs (development; scratchpad d1197/run_1197.sh; at most 6 lanes).** vocab: every arm at DEPTH 32, 64, 128, 256;
+distinct: amp0, ph1, phr1, phr3 at DEPTH 128, 256; PER_COMBO 96 (a quarter); seeds 101-105. A machinery smoke (DEPTH
+16, PER_COMBO 4; one run at 256) ran clean; not read.
+**Lines (written before the runs).** MC (the model shows the organism's failure; read first): vocab, DEPTH 64, ph1 at
+most amp0 - 0.10 on at least 4 of 5 seeds; if MC fails the model misses the failure, the lines are reported with that
+caveat and the organism stage goes to Michael. MB (the Lean's ceiling, with noise): every relax and cap run's largest
+bell at the evaluation reads at most 17 (16 plus about four thermal sd). MR1 (no harm): vocab, DEPTH 32 and 64, phr3 at
+least amp0 - 0.03 on at least 4 of 5 at each depth. MR2 (reach): vocab, at the shallower of DEPTH 128 and 256 where
+amp0 is below 0.90 on at least 3 of 5 seeds (DEPTH*), phr3 at least amp0 + 0.10 on at least 4 of 5. MR3 (the clock):
+vocab, DEPTH*, phr3 at least phr1 + 0.05 on at least 4 of 5, and phr3's previous-trial errors per evaluation trial
+(pooled over seeds) at most half of phr1's. MR4 (the bound removes the loss, not the clock): vocab, DEPTH 64, pha3 at
+most phr3 - 0.10 on at least 4 of 5. Shuffled nulls at most 0.35. Reported: DEPTH 256 (if not DEPTH*), phr2, phc3, phro
+(the tuned ceiling), the distinct world, each arm's context share and largest bell.
+**What follows.** MC, MR1 and MR2 hold: the organism runs FCXPR3 (its own entry, 11.197 (b), committed before it runs)
+at 64 and 128 back in the vocabulary world (seeds 105-106, against FCXP0's 11.195 runs) and at 32 back in the history
+world (seeds 105-107, against FCXP0's 0.904, 0.930, 0.938: PO1's no-harm test). MR1 holds and MR2 fails: bounded phase is
+harmless in the model but buys nothing there; the organism stage goes to Michael. MR1 fails: the repair is not built.

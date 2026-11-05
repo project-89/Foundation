@@ -1,0 +1,188 @@
+"""d389 / DESIGN 11.197: the bounded phase bank, standalone (development). d387's model of the slot bank and an ideal
+reader (one row of 6 bells per item; at each target onset the bank is read and a reward-only learner, one row per
+(target, action) trained by the delta rule with family credit's exact labels, picks an action), extended so that it can
+show 11.195 (b)'s failure and test its repairs (BoundedPhaseBank.lean):
+
+  WORLDS   "distinct": d387's history world in miniature: DEPTH - 1 distinct fillers in a fixed order, each striking
+           at the write gate's leak 0.1; context and target strikes 1.0.
+           "vocab": the vocabulary world (DESIGN 11.195): the DEPTH - 1 filler positions are the first DEPTH - 1 of one
+           fixed sequence per seed over V = 16 recurring items with no immediate repeat. Strike strengths as measured on
+           the organism's 64-back traces (DESIGN 11.197; the slot's resource after the presentation): fillers uniform on
+           [0.4, 1.0] (mean 0.7: the write gate stays open), contexts uniform on [0.8, 1.0], targets on [0.9, 1.0].
+  STRIKES  "relax": the soft ceiling, a fraction s F of the way to C u (as built for amplitude);
+           "add": the phase organ as built, adds s F C u (the same deposit on a quiet bell);
+           "cap": add, then a radial cap at C (any radial law keeps the phase: BoundedPhaseBank.radial_phasor).
+  CLOCKS   "none"; "band" with k: band b turns k pi / (2 tau_b) per presentation (k = 1 as built: a quarter turn per
+           e-fold; k = 3 the ladder rule, BoundedPhaseBank.ladder_clock_rule); "trial": an oracle quarter turn per trial.
+  READS    "amp": the organism's amplitude reading (organism.py _read_bells: the deviation from the slow average in
+           thermal units, floored at 3, pooled per band, prior off, normalized); "phase": the organism's read_phase,
+           the same floored, pooled reading times each bell's unit phasor; complex rows read Re(conj(w) . x).
+
+Each presentation: the slow average moves (onset), the presented item strikes, then one presentation of free time
+(decay, heavy noise of stationary variance T per component, the clock's turn). The bank is read at the target's onset.
+Reported per run: evaluation (24 per combination, learning off), a shuffled null, the training curve by eighths, the
+previous trial's confusions (errors giving the previous trial's context's answer: share of confusable errors and per
+evaluation trial), the largest bell at the evaluation reads, the context's share of the reading's power.
+usage: python3 probe.py WORLD ARM SEED DEPTH PER_COMBO OUT.json"""
+import json
+import sys
+import time
+
+import numpy as np
+
+TAU = np.array([2.0, 6.0, 18.0, 54.0, 162.0, 486.0])     # effective e-folds per presentation (DESIGN 11.152 (1))
+R_EFF = 1.0 / TAU
+R_NOM = 3.0 ** -np.arange(6)
+TEMP, CEIL, FRAC = 0.05, 16.0, 0.25                        # heat, ceiling, strike fraction
+ADAPT, FLOOR, POOL, ETA, EPS = 100.0, 3.0, 2.0, 0.5, 0.1
+K, T_TARGETS, A, EVAL_PER, VOCAB = 8, 2, 4, 24, 16
+TH_SD = np.sqrt((4 - np.pi) / 2) * np.sqrt(TEMP) * np.sqrt(ADAPT / (ADAPT + 1.0 / R_NOM))   # _thermal_sd, per band
+STRENGTH = {"distinct": {"ctx": (1.0, 1.0), "tgt": (1.0, 1.0), "fill": (0.1, 0.1)},
+            "vocab": {"ctx": (0.8, 1.0), "tgt": (0.9, 1.0), "fill": (0.4, 1.0)}}
+ARMS = {
+    "amp0": dict(strike="relax", clock="none", k=0, read="amp"),      # FCXP0
+    "ph1": dict(strike="add", clock="band", k=1, read="phase"),       # FCXPH as built
+    "pha3": dict(strike="add", clock="band", k=3, read="phase"),      # the fast clock alone
+    "phr1": dict(strike="relax", clock="band", k=1, read="phase"),    # the bound alone
+    "phr2": dict(strike="relax", clock="band", k=2, read="phase"),
+    "phr3": dict(strike="relax", clock="band", k=3, read="phase"),    # the bound and the ladder clock
+    "phc3": dict(strike="cap", clock="band", k=3, read="phase"),      # a radial cap instead of the soft ceiling
+    "phro": dict(strike="relax", clock="trial", k=0, read="phase"),   # the bound and an oracle trial clock
+}
+
+
+def vocab_sequence(seed, length):
+    """One fixed filler sequence per seed over VOCAB items, no immediate repeat (history_world_vocab's rule)."""
+    rng = np.random.default_rng([20261105, 389, seed])
+    seq = [int(rng.integers(VOCAB))]
+    while len(seq) < length:
+        nxt = int(rng.integers(VOCAB - 1))
+        seq.append(nxt if nxt < seq[-1] else nxt + 1)
+    return seq
+
+
+def run(world, arm, seed, depth, per_combo):
+    cfg = ARMS[arm]
+    rng = np.random.default_rng([20261104, 387, seed, depth])
+    srng = np.random.default_rng([20261105, 390, seed, depth])       # strike strengths (the same for every arm)
+    targets = [K + t for t in range(T_TARGETS)]
+    if world == "vocab":
+        n_items = K + T_TARGETS + VOCAB
+        fillers = [K + T_TARGETS + i for i in vocab_sequence(seed, 255)[: depth - 1]]
+    else:
+        n_items = K + T_TARGETS + (depth - 1)
+        fillers = list(range(K + T_TARGETS, n_items))
+    lo = STRENGTH[world]
+    perm = [rng.permutation(A) for _ in range(T_TARGETS)]
+    answer = lambda t, k: int(perm[t][k % 4])
+    slot_phase = rng.uniform(-np.pi, np.pi, size=n_items)    # each item's strike phase (fixed per item)
+    P = depth + 1                                            # presentations per trial
+    if cfg["clock"] == "band":
+        omega = cfg["k"] * np.pi / (2 * TAU)
+    elif cfg["clock"] == "trial":
+        omega = np.full(6, np.pi / (2 * P))
+    else:
+        omega = np.zeros(6)
+    step = np.exp(-R_EFF + 1j * omega)
+    noise_sd = np.sqrt(TEMP * (1 - np.exp(-2 * R_EFF)))
+    z = np.zeros((n_items, 6), complex)
+    m = np.zeros((n_items, 6))
+    dim = n_items * 6
+    W = np.zeros((T_TARGETS, A, dim), complex if cfg["read"] == "phase" else float)
+    nrng = np.random.default_rng([20261104, 388, seed, depth])
+    probe = {"zmax": [], "share": []}
+
+    def evolve():
+        nonlocal z
+        z = z * step + noise_sd * (nrng.standard_normal(z.shape) + 1j * nrng.standard_normal(z.shape))
+
+    def strike(i, kind):
+        a, b = lo[kind]
+        s = a if a == b else float(srng.uniform(a, b))
+        v = np.exp(1j * slot_phase[i])
+        if cfg["strike"] == "relax":
+            z[i] = z[i] + s * FRAC * (CEIL * v - z[i])
+        else:
+            z[i] = z[i] + s * FRAC * CEIL * v
+            if cfg["strike"] == "cap":
+                mag = np.abs(z[i])
+                z[i] = np.where(mag > CEIL, z[i] * (CEIL / np.maximum(mag, 1e-300)), z[i])
+
+    def onset():
+        nonlocal m
+        m = m + (np.abs(z) - m) / ADAPT
+
+    def read():
+        d = (np.abs(z) - m) / TH_SD
+        E = np.where(d > FLOOR, d, 0.0)
+        R = E / (POOL + np.linalg.norm(E, axis=0, keepdims=True))
+        if cfg["read"] == "phase":
+            mag = np.abs(z)
+            R = R * np.where(mag > 0, z / np.where(mag > 0, mag, 1.0), 1.0)
+        x = R.T.ravel()                                       # band-major, as the organism
+        n = np.linalg.norm(x)
+        return x / n if n > 0 else x
+
+    def q(t, x):
+        return np.real(np.conj(W[t]) @ x) if np.iscomplexobj(W) else W[t] @ x
+
+    def learn(t, a, x, rewarded):
+        for b in ([a] if not rewarded else range(A)):
+            target = 1.0 if (rewarded and b == a) else 0.0
+            W[t, b] = W[t, b] + ETA * (target - q(t, x)[b]) * x
+
+    def trial(k, t, learn_on, eps, record=False):
+        onset(); strike(k, "ctx"); evolve()
+        for f in fillers:
+            onset(); strike(f, "fill"); evolve()
+        x = read()
+        if record:
+            probe["zmax"].append(float(np.abs(z).max()))
+            idx = np.arange(6) * n_items + k
+            probe["share"].append(float(np.sum(np.abs(x[idx]) ** 2)))
+        onset()
+        a = int(np.argmax(q(t, x))) if rng.random() >= eps else int(rng.integers(A))
+        right = a == answer(t, k)
+        if learn_on:
+            learn(t, a, x, right)
+        strike(targets[t], "tgt"); evolve()
+        return right, a, x
+
+    order = [(k, t) for k in range(K) for t in range(T_TARGETS) for _ in range(per_combo)]
+    rng.shuffle(order)
+    curve = []
+    for k, t in order:
+        right, _, _ = trial(k, t, True, EPS)
+        curve.append(int(right))
+    ev = [(k, t) for k in range(K) for t in range(T_TARGETS) for _ in range(EVAL_PER)]
+    rng.shuffle(ev)
+    rights, acts, xs, prevs = [], [], [], []
+    prev = order[-1][0]
+    for k, t in ev:
+        right, a, x = trial(k, t, False, 0.0, record=True)
+        rights.append(right); acts.append(a); xs.append(x); prevs.append(prev)
+        prev = k
+    confusable = [i for i in range(len(ev)) if answer(ev[i][1], prevs[i]) != answer(ev[i][1], ev[i][0])]
+    prev_err = [i for i in confusable if not rights[i] and acts[i] == answer(ev[i][1], prevs[i])]
+    wrong_conf = [i for i in confusable if not rights[i]]
+    perm_idx = rng.permutation(len(ev))
+    shuffled = np.mean([int(np.argmax(q(ev[i][1], xs[perm_idx[i]])) == answer(ev[i][1], ev[i][0]))
+                        for i in range(len(ev))])
+    n8 = len(curve) // 8
+    return {"world": world, "arm": arm, "seed": seed, "depth": depth, "per_combo": per_combo, **cfg,
+            "eval": float(np.mean(rights)), "shuffled": float(shuffled),
+            "previous_share_of_errors": float(len(prev_err) / len(wrong_conf)) if wrong_conf else None,
+            "previous_errors_per_trial": float(len(prev_err) / len(ev)),
+            "zmax": float(np.max(probe["zmax"])), "context_share": float(np.mean(probe["share"])),
+            "eighths": [float(np.mean(curve[i * n8:(i + 1) * n8])) for i in range(8)]}
+
+
+if __name__ == "__main__":
+    world, arm, seed, depth, per_combo, out = (sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]),
+                                               int(sys.argv[5]), sys.argv[6])
+    t0 = time.time()
+    res = run(world, arm, seed, depth, per_combo)
+    res["seconds"] = time.time() - t0
+    json.dump(res, open(out, "w"), indent=1)
+    print(json.dumps({k: res[k] for k in ("world", "arm", "seed", "depth", "eval", "shuffled", "zmax",
+                                          "context_share", "previous_errors_per_trial", "seconds")}))
