@@ -17621,3 +17621,25 @@ The whole study, FCXP0 (FCXPH) by depth, seeds 105 and 106, a quarter: 32 back 0
 registers, where the 64-item world gave 0.391 and 0.362 with 256; at 32 back the vocabulary world costs about 0.07
 against the 32-item world, with half the registers (recurring fillers make each position's successor ambiguous, which
 the write gate's predictions read). 128 back stays at chance at a quarter. VW2 failed; the phase organ is closed.
+
+**11.196 (c), the first four runs (reported; 03:53).** The fast path without the push, against d385's exact runs:
+742 0.836 (exact 0.740), 743 0.760 (0.734), 744 0.938 (0.776), 745 0.940 (0.724): (fast - exact) +0.096, +0.026, +0.161,
++0.216. With the push the same seeds gave 0.576, 0.667, 0.729, 0.680. Without any quiet exchange with the mouth the
+fast path runs above exact so far: the mouth reads cleaner than the organism's, whose quiet registers do push it
+(12-16% of its coupling push). V1' is judged when 746-748 are in; the exact repeats on 742-745 (V2'') run.
+
+## 11.196 (d) The live mouth loop: the faithful middle (development; committed before it runs; 03:53)
+
+**Why.** With the push (frozen per piece) the fast path ran below exact on 8 of 8 seeds; without it, above on 4 of 4.
+The quiet units' exchange with the mouth is mostly a loop, mouth -> quiet answered units -> mouth (E_mm); frozen per
+piece it is a positive feedback toward where the mouth was. **Built (270f9fbcd, opt-in, sparse_mouth_push "live";
+defaults unchanged).** E_mm felt at every step through the step loop's mouth coupling; the senses-driven part as a
+push per piece; the senses' mouth-driven part (2-3%) left out. Call level (recall windows, 24 draws): the mean mouth
+state's distance from exact 0.123 (no push 0.145, per-piece push 0.120; two exact means 0.132); the EP update cannot
+separate the three at 40 draws (0.58-0.62 against a null of 0.58).
+**Runs.** d385's L32 arm on 742-745 with the fast path and "sparse_mouth_push": "live" (the snapshot of this commit;
+scratchpad p1196f/run_1196f.sh; at most 2 lanes).
+**Lines (written before the runs).** Against each seed's exact mean (the mean of d385's run and 11.196 (c)'s exact
+repeat): LV1, |mean over 742-745 of (live - exact mean)| <= 0.05. Reported beside it, the same statistic for the fast
+path without the push (11.196 (c)) and with the per-piece push (11.196). The exact path's spread near 0.2 per run on
+741 makes four seeds weak: LV1 chooses a treatment for a full validation, it does not adopt one.
