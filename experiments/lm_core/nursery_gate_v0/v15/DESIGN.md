@@ -18026,3 +18026,9 @@ bells start when FCXPR3K's two 64-back runs finish.
 slots, largest bell 14.84, context share 0.100; by eighth 0.26, 0.23, 0.28, 0.26, 0.41, 0.53, 0.58, 0.78 (the steepest
 end yet: FCXP0K 0.52, FCXP0 0.64); 3.0 h. On this seed the ladder clock repays the per-band averages' crowding and more,
 the model's direction (phr3K - ampK at D64: +0.037). One seed; the exact path's own spread is about 0.07 a run.
+
+**11.197 (c), the fourth run (16:32; results as they fell).** FCXPR3K at 64 back, seed 106: 0.555 (FCXP0K 0.505: +0.049;
+FCXP0 0.708); nulls 0.25 and 0.22, contexts and fillers 1.000, but 62 of 64 slots in use: capacity-bound by the line
+written before the runs (at most 60), so reported, not read. By eighth 0.30, 0.24, 0.31, 0.29, 0.38, 0.40, 0.48, 0.57;
+3.2 h. The four 64-back runs are in: PB2 FAILS (FCXP0K -0.055, -0.203); PB3 (reported) +0.089 on 105 and +0.049 on 106
+(capacity-bound). The 128-back runs (PB1) continue; 11.198 (b) starts in the freed lanes.
