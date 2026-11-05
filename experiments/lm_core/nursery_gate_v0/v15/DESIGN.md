@@ -17674,3 +17674,28 @@ included), or simulating every register with an answer (sparse_answered: exact c
 ratio 1.05); H fails on one run (743's floor, contexts 0.948). V1' and V2'' failed (above). By the decision rule nothing
 is adopted: the fast path, in every treatment of the quiet exchange with the mouth, stays unused for development;
 claims stay on the exact kernel.
+
+**11.195 (b), why the phase organ failed at 64 back in the vocabulary world (10:35; development; post hoc, read-only on
+11.195's traces: scratchpad d1195/phase_decode.py, phase_read.py).** At the 384 evaluation target onsets of each run, from
+the trace's complex bank state (z_eval) and slow averages (m_eval); FCXPH's complex reading rebuilt from them and its saved
+real part (per band and trial one scale fits: residual at most 1.2e-6):
+- The phase works as physics. The context home's slow bells (bands 3-5) repeat their phase across same-context trials at
+  coherence 0.97-0.98 (FCXP0's, which do not turn: 0.89-0.97); every context keeps one home.
+- The additive strikes have no ceiling, and in this world the fillers recur. The loudest slowest-band bell is always a
+  filler home that took 7-8 of the trial's 63 filler presentations, at |z| 127 and 135 (FCXP0: 15.0 and 15.1, under the
+  soft ceiling); 14-16 registers' slowest bells stand above 30 (FCXP0: none). A bell that adds its strikes integrates
+  how often its item came; the ceiling makes it say whether its item came.
+- So the context's share of the organism's reading halves: 0.050 and 0.039 (FCXP0 0.108 and 0.100). A split-half
+  nearest-centroid decoder reads the context from the reading at 0.820 and 0.862 (FCXP0 0.945 and 0.966; chance 0.125).
+- Phase adds nothing to the reading at this depth: the same decoder on the reading's magnitude alone reads 0.833 and
+  0.880. The bells that carry the context at 64 back are the two slowest (above the floor on 0.80-0.90 of trials; band 3
+  on 0.01), and the clock (pi/(4 3^b) per onset) turns them 36 and 12 degrees per 65-presentation trial, far from the
+  quarter turn that sets one trial's items apart from the last's (PhaseRead's quadrature_previous; the probe's gain,
+  PB3). 11.193 (e)'s review caveat, measured in the organism.
+**Reading.** The organ failed in the organism on two things the probe did not model: recurring items pile up in bells
+that add without bound (the probe's fillers were distinct and struck at a fixed 0.1), and the world-agnostic clock is too
+slow in the bands that hold the far context. Not shown: that the halved share alone explains why FCXPH learned nothing in
+a quarter (FCXP0 took off only in its seventh eighth, so a slower start is consistent; untested). A second phase organ
+would need bells that saturate (the body's own units' law, body.py: linear while quiet, so strikes still superpose, and
+bounded when loud) and slow bells that turn a sizeable angle per trial (higher Q: decay and rotation set apart). Not run;
+no code changes.
