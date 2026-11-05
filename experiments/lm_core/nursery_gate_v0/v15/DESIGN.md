@@ -17643,3 +17643,10 @@ scratchpad p1196f/run_1196f.sh; at most 2 lanes).
 repeat): LV1, |mean over 742-745 of (live - exact mean)| <= 0.05. Reported beside it, the same statistic for the fast
 path without the push (11.196 (c)) and with the per-piece push (11.196). The exact path's spread near 0.2 per run on
 741 makes four seeds weak: LV1 chooses a treatment for a full validation, it does not adopt one.
+
+**11.196 (c), V1' judged (04:58; p1196c/judge_1196c.py).** The fast path without the push on 742-748: 0.836, 0.760,
+0.938, 0.940, 0.794, 0.859, 0.815 against d385's exact 0.740, 0.734, 0.776, 0.724, 0.841, 0.513, 0.716: mean (fast -
+exact) +0.128, 6 of 7 above. **V1' FAILS, on the high side.** The exact repeats so far: 742 0.823 (exact mean 0.781; the
+fast path +0.055 against it), 743 0.654 (mean 0.694; +0.066). With the per-piece push the mean was -0.127 (8 of 8 below),
+without any quiet exchange with the mouth +0.128: the organism's own reading sits between them, which is what 11.196
+(d)'s live loop is meant to match. V2'' (742-745) and K' still run; the fast path stays unused.
