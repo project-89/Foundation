@@ -18020,3 +18020,9 @@ eighth 0.31, 0.23, 0.34, 0.29, 0.31, 0.40, 0.38, 0.43; 3.0 h. PB2 FAILS on both 
 the per-band averages cost far more at 64 back than in the model (ampK - amp0 there: -0.05), and the cost varies by
 seed as at 32 back in 11.188 (-0.06, +0.14, -0.20). The 128-back runs (PB1) and FCXPR3K continue; 11.198 (b)'s phase
 bells start when FCXPR3K's two 64-back runs finish.
+
+**11.197 (c), the third run (16:15; results as they fell).** FCXPR3K at 64 back, seed 105: 0.701 against FCXP0K's
+0.612 (+0.089; PB3, reported) and FCXP0's 0.667 (+0.034); nulls 0.21 and 0.26, contexts and fillers 1.000, 57 of 64
+slots, largest bell 14.84, context share 0.100; by eighth 0.26, 0.23, 0.28, 0.26, 0.41, 0.53, 0.58, 0.78 (the steepest
+end yet: FCXP0K 0.52, FCXP0 0.64); 3.0 h. On this seed the ladder clock repays the per-band averages' crowding and more,
+the model's direction (phr3K - ampK at D64: +0.037). One seed; the exact path's own spread is about 0.07 a run.
