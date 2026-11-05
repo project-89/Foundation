@@ -1358,9 +1358,11 @@ class Organism:
             raise ValueError("sparse_gram needs sparse_recheck > 0 (it caches the active-set check)")
         self.sparse_gram, self.sparse_recheck_max = bool(sparse_gram), int(sparse_recheck_max)
         self.substrate.sparse_gram, self.substrate.sparse_recheck_max = self.sparse_gram, self.sparse_recheck_max
-        if bool(sparse_mouth_push) and not bool(sparse_gram):
+        if sparse_mouth_push not in (False, True, "live"):
+            raise ValueError("sparse_mouth_push is False, True (the per-piece push) or 'live' (the live mouth loop)")
+        if sparse_mouth_push and not bool(sparse_gram):
             raise ValueError("sparse_mouth_push needs sparse_gram (it is part of the cached check)")
-        self.sparse_mouth_push = self.substrate.sparse_mouth_push = bool(sparse_mouth_push)   # off: 11.196 (b)
+        self.sparse_mouth_push = self.substrate.sparse_mouth_push = sparse_mouth_push   # off: 11.196 (b); "live": (d)
         # THE TEMPERATURE (DESIGN 11.95): None is v15's TEMP. Every unit's thermal noise scales with it; the mouth's heat
         # (explore_heat) multiplies on top, and the slow bank's own temperature follows it.
         self.temperature = TEMP if temperature is None else float(temperature)

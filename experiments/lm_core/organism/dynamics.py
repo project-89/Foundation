@@ -1028,6 +1028,32 @@ def _quiet_mouth_push(substrate, cache, units, h, h_mouth):
     return push
 
 
+def _quiet_mouth_live(substrate, cache, units, coefficient, h, h_mouth):
+    """THE LIVE MOUTH LOOP (opt-in: substrate.sparse_mouth_push = "live"; 11.196 (d)). The quiet units' exchange with the
+    mouth, split by what drives it. The part the mouth drives is a loop, mouth -> quiet answered units -> mouth: at the
+    quiet units' fixed points it is the mouth <- mouth matrix
+        E_mm = m^2 x sum over quiet fast units with an answer of c_k conj(A_k)^T A_k     (A_k: unit k's answer row),
+    felt at every step through the step loop's mouth coupling (with the avoidance coupling, if any). 11.196 (b)'s
+    per-piece push froze this loop at each piece's start: a positive feedback toward where the mouth was, which pulls
+    against the lit register's answer. The part the senses drive (m x sum conj(A_k) h_senses_k) changes only as the
+    senses do (clamped by the cue) and stays a push for the piece. The quiet units' push on the senses through their
+    mouth-driven part (2-3% of the senses' coupling push) is left out. Returns (push, E_mm), either None when the mouth
+    is off or no quiet unit has an answer."""
+    if cache.mouth_scale == 0.0 or units.size == 0:
+        return None, None
+    heard = np.flatnonzero(cache.answered[units])
+    if heard.size == 0:
+        return None, None
+    width = substrate.body.width
+    k = units[heard]
+    A = cache.answers[k]
+    m = cache.mouth_scale
+    loop = (m * m) * (A.conj().T @ (coefficient[heard][:, None] * A))
+    push = np.zeros(2 * width, dtype=np.complex128)
+    push[width:] = m * (A.conj().T @ (h[heard] - h_mouth[heard]))
+    return push, loop
+
+
 def _cached_mean_field(cache, fast, units, coefficient):
     """THE QUIET FIELD, CACHED: _quiet_field's E for the quiet units that settle fast (`units`, positions among the
     hidden units, with their coefficients), from the cached Gram matrix when that is cheaper than the direct sum.
@@ -1146,7 +1172,7 @@ def _run_sparse_cached(substrate, steps, args, adapt, everyone, segment, mean_fi
     cache, length, previous, points = None, recheck, None, None
     while done < steps:
         lit = np.any(_register_power(substrate) > substrate.lit_threshold)
-        E = push = None
+        E = push = loop = None
         if lit:
             if cache is None:
                 cache = _quiet_cache(substrate, excitability_offset)
@@ -1171,14 +1197,17 @@ def _run_sparse_cached(substrate, steps, args, adapt, everyone, segment, mean_fi
             n = min(length, steps - done)
             if mean_field:
                 E = _cached_mean_field(cache, fast, units, coefficient)
-                if bool(getattr(substrate, "sparse_mouth_push", False)):   # off unless asked (11.196 (b))
+                mode = getattr(substrate, "sparse_mouth_push", False)
+                if mode == "live":                    # THE LIVE MOUTH LOOP (opt-in; 11.196 (d))
+                    push, loop = _quiet_mouth_live(substrate, cache, units, coefficient, h, h_mouth)
+                elif mode:                            # the per-piece push (opt-in; it hurt: 11.196 (b))
                     push = _quiet_mouth_push(substrate, cache, units, h, h_mouth)
         else:
             n, simulated = min(segment, steps - done), everyone    # undecided: every register, a segment at a time
         sets.append((done, len(simulated)))
         pieces.append(_run(substrate, n, *args, simulated=simulated, hold_silent=True, draw_all=not reduced,
                            step_offset=done, adapt_bank_mean=False, reduced=reduced, effective_sensory=E,
-                           noise_thread=False, extra_drive=push))
+                           noise_thread=False, extra_drive=push, extra_mouth=loop))
         tuned.append(substrate.last_tuned)
         if lit:
             if cache.plastic:                                 # the keys changed: their norms with them
@@ -1263,7 +1292,7 @@ def _recover_resource(substrate, steps):
 
 def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every, clamp,
          simulated=None, hold_silent=False, draw_all=False, step_offset=0, adapt_bank_mean=True, reduced=False,
-         effective_sensory=None, noise_thread=None, extra_drive=None):
+         effective_sensory=None, noise_thread=None, extra_drive=None, extra_mouth=None):
     """run's body. The keyword options are for active-set runs (_run_sparse); their defaults are the plain run:
         simulated        the registers to simulate (None: substrate.active_registers, or all)
         hold_silent      registers not simulated keep their state (False: set to zero at the end, as with the screen)
@@ -1280,7 +1309,9 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
         noise_thread     draw the noise on the helper thread (None: NOISE_THREAD). The cached active-set check
                          passes False: its pieces draw little noise, and the hand-offs cost more than they save
         extra_drive      a constant push added to the drive of the sensory and mouth units (2 x width; the cached
-                         check's mouth terms, _quiet_mouth_push)"""
+                         check's mouth terms, _quiet_mouth_push)
+        extra_mouth      a (width, width) mouth <- mouth matrix added to substrate.mouth_coupling for this run (the
+                         cached check's live mouth loop, sparse_mouth_push "live")"""
     body = substrate.body
     rng = body.rng if rng is None else rng
     n_copies, n_units = substrate.state.shape
@@ -1393,6 +1424,8 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
     noise_size = math.sqrt(2.0 * TEMP * DT * float(getattr(substrate, "temperature_scale", 1.0)))
     mouth_heat = float(getattr(substrate, "mouth_temperature_scale", 1.0))
     mouth_coupling = getattr(substrate, "mouth_coupling", None)
+    if extra_mouth is not None:
+        mouth_coupling = extra_mouth if mouth_coupling is None else np.asarray(mouth_coupling) + extra_mouth
     use_mouth_from_mouth = mouth_coupling is not None
     mouth_from_mouth = (np.ascontiguousarray(mouth_coupling, dtype=np.complex128) if use_mouth_from_mouth
                         else np.zeros((1, 1), dtype=np.complex128))
