@@ -17816,3 +17816,33 @@ the history world on 105-107 (against FCXP0, and 11.188's FCK there). H3 fails a
 where items are distinct and recurrence defeats it; to Michael with H4. H1 holds and H2, H3 fail: the lever is reading
 the complex state, a read change in the organism (to Michael before it is built). H4 holds: the clock must not turn
 between a recurring item's repeats; which physical event ticks it is a design question (to Michael).
+
+**11.197 (b) judged (11:12; scratchpad d1197/judge_1197b_model.py, judge_b.out; results as they fell).** Means over
+seeds 101-105:
+| arm | vocab D64 | vocab D128 | vocab D256 | distinct D128 | distinct D256 |
+|---|---|---|---|---|---|
+| amp0 (shared average) | 0.973 | 0.401 | 0.260 | 0.682 | 0.253 |
+| ampK (per-band averages: 11.188's FCK) | 0.925 | 0.895 | 0.962 | 0.971 | 0.981 |
+| phr1 (relax, k 1, phase read) | 0.915 | 0.344 | 0.251 | 0.634 | 0.245 |
+| phr1K | 0.917 | 0.887 | 0.895 | 0.958 | 0.934 |
+| phr3K | 0.962 | 0.920 | 0.777 | 0.955 | 0.934 |
+| phx1 (relax, k 1, raw read) | 0.300 | 0.265 | 0.262 | 0.963 | 0.739 |
+| phix (d387's ph) | 0.269 | 0.253 | 0.247 | 0.934 | 0.732 |
+| phrs (event clock) | 0.339 | 0.248 | 0.252 | 0.680 | 0.247 |
+| phrsK | 0.573 | 0.375 | 0.318 | 0.941 | 0.926 |
+Previous-trial errors per evaluation trial, vocab: ampK 0.071, 0.097, 0.021 (D64, 128, 256); phr3K 0.024, 0.041, 0.028;
+amp0 0.020, 0.140, 0.189. Context share, vocab D64: ampK 0.146, phr3K 0.101, phrs 0.009. Nulls at most 0.307.
+**RC HOLDS** (phix equals d387's ph on every seed: 1.000, 1.000, 0.945, 0.846, 0.880). **H1 HOLDS** (phix - amp0,
+distinct: D128 +0.12 to +0.36, D256 +0.44 to +0.50). **H2 FAILS** (phr1K - ampK at distinct D128: -0.026 to -0.005).
+**H3 FAILS** (phr1K - amp0, vocab: D128 +0.37 to +0.55, but D64 -0.04 to -0.08). **H4 FAILS** (phrs - phr1 at vocab D64:
+-0.51 to -0.62; context share 0.009). By the decision rule (H1 holds; H2, H3 fail): to Michael.
+**Reading (post hoc; development; the model, not the organism).** (1) THE READING'S SHARED SLOW AVERAGE WAS THE DEPTH
+LIMIT HERE. Per-band averages alone read 0.962 at 256 back in the vocab world and 0.981 in the distinct world, where
+every shared-average arm is at chance (AdaptationHorizon's cap, 11.187); they cost 0.05 at 64 back in the vocab world
+(previous-trial errors 0.071 against 0.020: 11.188's crowding). (2) d387b's phase gain was the read's horizon: d387's
+phase arm read the complex state with no slow average (RC exact, H1), and that read drowns where items recur (0.25-0.30).
+(3) Phase adds little on top of per-band averages: the ladder clock halves the previous-trial errors they bring at 64
+and 128 back (phr3K against ampK, +0.037 and +0.025) and costs 0.185 at 256 back. (4) Any turn between a recurring
+item's repeats unsilences it, even one turn per trial (phrs, share 0.009): with the deviation reading, recurrence stays
+silent only in bells that do not turn. adapt_clock is built in the organism (11.188) and has not been tried in the
+vocabulary world.
