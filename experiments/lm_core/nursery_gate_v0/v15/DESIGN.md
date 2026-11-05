@@ -17658,3 +17658,14 @@ The fast path without the push: mean |fast - exact| 0.125 on 742-745. **V2'' FAI
 fast path stands +0.055, +0.066, +0.211, +0.216 (mean +0.137). H: 11 of 12 so far (the floor on 743 has contexts 0.948;
 the fast path's contexts 0.948-1.000 against exact's 1.000). K' on 701: targets 0.992 (exact 0.985), multi-lit ratio
 1.05; 702 runs. **The fast path without the push is not used either: it learns 32 back better than the organism does.**
+
+**11.196 (d), LV1 judged (06:29).** The live mouth loop on 742-745: 0.612, 0.630, 0.729, 0.495 against the exact means
+0.781, 0.694, 0.727, 0.724: (live - exact mean) -0.169, -0.064, +0.002, -0.229, mean -0.115. **LV1 FAILS, low.** The three
+treatments of the quiet units' exchange with the mouth, against the exact means on 742-745: none +0.137; the live loop
+-0.115; the per-piece push -0.075 (from 11.196's runs: 742 0.521 over two runs, 743 0.684, 744 0.741, 745 0.680). The
+organism sits between no quiet exchange with the mouth and the full linear exchange of the quiet units' fixed points: the
+quiet registers' real feedback on the mouth is weaker than the adiabatic linear estimate (E_mm from the fixed points)
+and not zero. **No treatment tried is faithful at 32 back; the fast path is not used.** What holds for it: the K-context
+world (K1, K2 with the push; K' 701 without it), the trap (T), speed (2.0-2.9x), and every call-level check. Not tried: a
+quiet loop of the right strength from first principles (the quiet units' real response to the mouth, lag and noise
+included), or simulating every register with an answer (sparse_answered: exact crosstalk, little speed left).
