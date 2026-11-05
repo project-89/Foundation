@@ -17846,3 +17846,33 @@ and 128 back (phr3K against ampK, +0.037 and +0.025) and costs 0.185 at 256 back
 item's repeats unsilences it, even one turn per trial (phrs, share 0.009): with the deviation reading, recurrence stays
 silent only in bells that do not turn. adapt_clock is built in the organism (11.188) and has not been tried in the
 vocabulary world.
+
+**11.197, the Lean (recorded 13:11; Foundation/Rung0_Substrate/BoundedPhaseBank.lean and RecurrenceSilence.lean; each
+written by one agent from a spec, then reviewed and fixed by a second; compiled and axiom-checked again here: 37 and 31
+theorems, every one on propext, Classical.choice and Quot.sound, no sorry; not yet in the build).**
+- BoundedPhaseBank (what went wrong; what the relaxing strike and a faster clock do). The additive bell is the plain sum
+  of its strikes (addRun_eq_sum) and grows linearly in its aligned strikes with no ceiling (addRun_ge_count, and _rest
+  for strikes that partly cancel); a constant strike fills it to at least a s (tau - 1) (addRun_constant,
+  level_ge_efold). The relaxing bell under the presentation-locked clock is a superposition of every past strike at its
+  own phase plus the clock's turn since, with real nonnegative weights summing to 1 - prod(1 - f s) (relaxRun_eq_sum,
+  relaxWeight_sum), so it stays under the ceiling under any gate and any clock (relaxRun_norm_le, for targets of
+  modulus at most 1). For a tuned linear row the as-built clock reads the previous trial at no less than 0.80 and 0.97
+  in the two 64-back bands (design_interference_64), and the ladder clock gives every trial length a band that never
+  reads it positively (ladder_clock_rule); the same turn shrinks a bell that holds both occurrences (turned_pair_sq). Any
+  radial law keeps the phase (radial_phasor). Two corrections from the review: 11.197's "an item with no own strike in
+  between (the context) is the same in both banks" holds for one strike only; the context is struck about once a
+  trial, its latest strike enters both banks alike and its older occurrences shrink by 1 - f s per later strike
+  (relaxWeight_of_quiet, relax_sub_add_norm_le); and the clock theorems assume a linear read, where the organism's
+  read_phase is a radial law of each bell (named as a modelling hypothesis).
+- RecurrenceSilence (why the clock failed in the model; the reading's horizon). A recurring item's bell tends to one
+  steady state (recur_iterate_tendsto); a bell that neither turns nor decays holds it at the ceiling whatever its strength
+  (steady_no_turn), and a state rests under two strengths only in such a bell (common_rest_iff); under a turn the steady
+  amplitude follows the strength (turn_unsilences, silent_iff, steady_norm_sq). Correction from the review: decay alone
+  does too, about as much as the as-built turn at the model's numbers (band of 162, a repeat every 8 presentations:
+  spreads 2.68 decay, 2.56 turn, 3.47 both; decay_audible). So 11.197 (b)'s "recurrence stays silent only in bells that
+  do not turn" should read: only in bells that neither turn nor decay between repeats, which no band is; the turn adds
+  to the decay's audibility, as the model's falling context share shows. The horizon: a held amplitude's deviation from
+  its slow average fades exactly as (1 - alpha)^n (deviation_held, crowding_ratio); a context 128 back read through the
+  shared average keeps under 28% (127 updates; shared_horizon_128), over 91% through the slowest band's own average, and
+  one trial later the previous trial's context keeps over 95% of its own (slow_band_horizon_128: the crowding); a raw
+  read hears every filler at the ceiling (raw_share_le).
