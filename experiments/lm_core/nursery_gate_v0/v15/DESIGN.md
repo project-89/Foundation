@@ -17446,3 +17446,10 @@ So (fast - exact) on 741-744: -0.296, -0.164, -0.067, -0.047; |fast - fast'| on 
 with a floor, every fast run is below the exact run. Not judged yet (V2 needs 743 and 744's floors); a diagnosis on seed
 741 (an exact run on another noise stream and four ablations, scratchpad p1196d/run_1196d.sh) is written and waits for
 Michael's go.
+
+**11.195, VW2 judged on its first seed (19:02; results as they fell).** 128 back in the vocabulary world, seed 105: FCXPH 0.266 (nulls 0.271, 0.268; 56 of 64 slots; by eighth 0.23, 0.26, 0.23, 0.26, 0.24, 0.28, 0.24, 0.23), FCXP0 0.266 (nulls 0.255, 0.240; 53 of 64 slots; by eighth 0.25, 0.24, 0.26, 0.20, 0.24, 0.27, 0.27, 0.23).
+Both runs valid (VW1: nulls at most 0.35, at most 60 of 64 slots). **VW2 FAILS** (it needs FCXPH at least FCXP0 + 0.10 on
+2 of 2: 0.266 against 0.366). Neither reading learns anything at 128 back in a quarter of the training; the phase organ,
+whose probe (d387b) reached 0.998 there, does no better than the amplitude reading in the organism. With 11.193 (d)'s
+PO1 failure and its evaluation loss (write-gate leak, unbounded additive strikes), the organ as built is closed; the
+remaining 11.195 runs (128 back seed 106; 64 and 32 back) run on as reported data on the vocabulary world.
