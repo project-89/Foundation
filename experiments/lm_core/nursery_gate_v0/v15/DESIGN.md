@@ -17588,3 +17588,19 @@ least 0.5 of exact's. H: contexts and fillers at least 0.95, nulls at most 0.30 
 **Decision rule.** If V1', V2' and H hold, development runs in the history worlds may use the fast path (each runner
 says so; claims stay on the exact kernel); if K' also holds, so may the K-context worlds (11.196's K1, K2 and T already
 hold, with the push). If V1' or V2' fails, the fast path stays unused and the remaining deficit is studied.
+
+**11.196 (b), D0: the exact path swings on seed 741 (01:57).** The exact path on another noise stream: targets 0.693 (nulls 0.232, 0.247), contexts 1.000, by eighth 0.26, 0.33, 0.40, 0.36, 0.44, 0.53, 0.56, 0.67, 9192 s. Against
+d385's exact 0.898 on the same seed: the exact path moves by 0.205 between two noise streams (by D0's line, at most 0.70:
+the exact path itself swings that far on 741). The fast path's floor on 741 was 0.008 (0.602, 0.594). So the exact path is
+far noisier from run to run than the fast path on this seed, and **11.196's V2 used the wrong floor**: |fast - fast'| is
+not the null for |fast - exact| when the two paths' noise differs. What stands: within the fast path the mouth push moved
+741 from 0.84 (D5) to 0.60 (floor 0.01-0.11), a real effect; and 8 of 8 seeds below exact (V1) still says the fast path
+with the push ran low. What does not: the size of that bias against exact, and V2's verdict as a noise test.
+
+**11.196 (c), amended before any of its results (01:57; its first run started 01:42; no result exists).** V2' is replaced:
+**V2'': mean over 742-745 of |fast - exact| <= mean over 742-745 of |exact' - exact| + 0.04**, exact' = the exact path
+with "noise_tag": 1 (d385's L32 arm, ORGANISM_SPARSE=0, the snapshot run-90de1d67e's code path: the exact kernel is
+unchanged in every snapshot since), run now on 742-745 (scratchpad p1196e/run_1196e.sh, at most 2 lanes). The fast
+path's own floor (742-745 with noise_tag 1) is still run and reported. V1' is kept as written; with the exact path's
+spread near 0.2 per run on 741, a 7-seed mean of (fast - exact) carries about 0.06 of noise, so V1' is weak in power
+(reported with the mean over exact and exact' where both exist).
