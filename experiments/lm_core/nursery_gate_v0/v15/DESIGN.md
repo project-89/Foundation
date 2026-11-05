@@ -17569,3 +17569,22 @@ see it (the mouth's spread, the EP update's average); a constant push that biase
 registers' common answer would act through which actions are tried and rewarded, which those checks did not measure.
 Owed: D3 (11.145's check, no push), D0 (the exact repeat), D1, D2; then a re-validation of the fast path without the
 push (V on the eight seeds and the floor), preregistered before it runs.
+
+**11.196 (b), scheduling after D5 (01:41).** The cause is found, so D2 (the larger set, with the push) was stopped at 77
+minutes (no result) and D1 (full noise, with the push) is not run: both ablate the fast path with the push still on.
+D3 (11.145's check, no push) and D0 (the exact repeat) run on. The push is now opt-in, off (e326830d9: the new default
+cached path equals D5's configuration bit for bit on 36 dumped calls; the exact, active-set and check paths unchanged).
+
+## 11.196 (c) The fast path without the mouth push: re-validation (development; committed before it runs; 01:41)
+
+**Runs (the snapshot of this commit; ORGANISM_SPARSE=reduced with "sparse_recheck": 50, "sparse_gram": true,
+"sparse_recheck_max": 400, the push off by default; scratchpad p1196c/run_1196c.sh; at most 3 lanes).**
+- d385's L32 arm (FCX, 32 back, PER_COMBO 96, 128 registers, bank 768) on seeds 742-748 (741 is D5's, known before this
+  entry: 0.839, reported, not judged), and the floor ("noise_tag": 1) on 742-745.
+- d385's K32 arm on 701-702 (a guard: the K-context worlds held with the push; they must hold without it).
+**Lines (written before the runs).** V1': |mean over 742-748 of (fast - exact)| <= 0.05. V2': mean over 742-745 of |fast -
+exact| <= mean over 742-745 of |fast - fast'| + 0.04. K': on 701-702 targets at least 0.95 and the multi-lit share at
+least 0.5 of exact's. H: contexts and fillers at least 0.95, nulls at most 0.30 (L32).
+**Decision rule.** If V1', V2' and H hold, development runs in the history worlds may use the fast path (each runner
+says so; claims stay on the exact kernel); if K' also holds, so may the K-context worlds (11.196's K1, K2 and T already
+hold, with the push). If V1' or V2' fails, the fast path stays unused and the remaining deficit is studied.
