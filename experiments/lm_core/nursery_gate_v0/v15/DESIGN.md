@@ -17669,3 +17669,8 @@ and not zero. **No treatment tried is faithful at 32 back; the fast path is not 
 world (K1, K2 with the push; K' 701 without it), the trap (T), speed (2.0-2.9x), and every call-level check. Not tried: a
 quiet loop of the right strength from first principles (the quiet units' real response to the mouth, lag and noise
 included), or simulating every register with an answer (sparse_answered: exact crosstalk, little speed left).
+
+**11.196 (c) complete (07:12; p1196c/judge_final.out).** K' on 702:  702: fast targets 0.977 (exact 0.996), multi-lit 0.2142 (exact 0.1674, ratio 1.28), sec 4016. K' holds on both (701: targets 0.992, multi-lit
+ratio 1.05); H fails on one run (743's floor, contexts 0.948). V1' and V2'' failed (above). By the decision rule nothing
+is adopted: the fast path, in every treatment of the quiet exchange with the mouth, stays unused for development;
+claims stay on the exact kernel.
