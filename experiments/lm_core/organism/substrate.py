@@ -131,6 +131,8 @@ class Substrate:
     #                                            and the quiet registers' exchange with the mouth
     sparse_recheck_max: int = 0                # PIECES THAT LENGTHEN (dynamics.py; 11.196): with sparse_gram, pieces
     #                                            double while no register joins, up to this many steps (0: fixed)
+    sparse_mouth_push: bool = False            # THE QUIET UNITS AND THE MOUTH (dynamics.py; 11.196): with sparse_gram, the
+    #                                            quiet units' push on the mouth per piece; off (11.196 (b): it hurt)
     drift_step: str = "euler"                  # THE RATE STEP (dynamics.py; 11.145): "rate" applies the hidden units'
     #                                            own drift as a factor exp(dt g); "euler" = the explicit step (as before)
 

@@ -195,9 +195,10 @@ than it saved (11.145: 1.06 of the exact path's time): each piece computed the q
 thrown away, at O(quiet units x width^2) each. Measured on trained FCXP0 organisms (11.196), the joins were not the cost
 (0.6 registers a piece). The cached check (_run_sparse_cached) computes, once per run, the keys' gain-weighted Gram
 matrix, and once per piece the quiet units' fixed points (_fixed_points: one evaluation serves the piece's end and the
-next piece's check) and the mean field E from the Gram matrix (_cached_mean_field). It also keeps what the 11.145 active
-set left out: a quiet register with an answer pushes the mouth and hears it (_quiet_mouth_push; 12-16% of the mouth's
-coupling push in those organisms, near-constant within a window, so applied as a push per piece). With
+next piece's check) and the mean field E from the Gram matrix (_cached_mean_field). The quiet units' fixed points hear
+the mouth; their push back on the mouth (_quiet_mouth_push; 12-16% of the mouth's coupling push in those organisms,
+applied as a push per piece) is OFF by default: 11.196 (b) found it costs the fast path about 0.24 at 32 back (seed 741:
+0.60 with it, 0.84 without, exact 0.90); substrate.sparse_mouth_push = True restores it. With
 sparse_recheck_max the pieces double while no register joins (PIECES THAT LENGTHEN). Measured on 36 and 35 dumped calls
 (32 back, 128 registers; 64 back, 256 registers): 0.30 and 0.26 of the exact path's time per step (no noise thread);
 end to end, training presentations at 66 and 86 ms against 184 and 263 ms (exact with its noise thread).
@@ -1000,7 +1001,9 @@ def _quiet_terms(substrate, simulated, cache):
 
 
 def _quiet_mouth_push(substrate, cache, units, h, h_mouth):
-    """THE QUIET UNITS AND THE MOUTH (the cached check; 11.196). A quiet register with an answer pushes the mouth through
+    """THE QUIET UNITS AND THE MOUTH (the cached check; 11.196; OFF unless substrate.sparse_mouth_push: 11.196 (b) found
+    that, applied this way, it costs the fast path about 0.24 at 32 back on seed 741 (0.60 with it, 0.84 without, exact
+    0.90); the quiet units' fixed points still hear the mouth). A quiet register with an answer pushes the mouth through
     its answer couplings, and hears it back; the 11.145 active set left both out (a quiet register does not push the
     mouth). Measured on trained FCXP0 organisms (11.196): the quiet registers' push is 12-16% of the mouth's whole
     coupling push on average (up to 60%), and varies by 1-2% within a window. So it is kept, as a constant push for each
@@ -1122,7 +1125,8 @@ def _run_sparse_cached(substrate, steps, args, adapt, everyone, segment, mean_fi
     """THE QUIET FIELD, CACHED (substrate.sparse_gram with sparse_recheck > 0; 11.196): _run_sparse's loop with the
     active-set check, each piece's quiet field computed once from the run's cache (_quiet_cache, _quiet_terms,
     _cached_mean_field) instead of three times afresh (the check's own field and the piece end's were thrown away),
-    and the quiet units' exchange with the mouth kept as a push for each piece (_quiet_mouth_push).
+    and (with substrate.sparse_mouth_push only; off by default since 11.196 (b)) the quiet units' exchange with the
+    mouth kept as a push for each piece (_quiet_mouth_push).
     The rules are the check's: the active set chosen afresh at each piece, a quiet register joining when one of its
     units has a fixed point or a state outside the small-amplitude range (|h|^2 or |w|^2 > QUIET_SMALL), the fast quiet
     units set at their fixed points at each piece's end when those are small. Not bit-identical to the check without
@@ -1167,7 +1171,8 @@ def _run_sparse_cached(substrate, steps, args, adapt, everyone, segment, mean_fi
             n = min(length, steps - done)
             if mean_field:
                 E = _cached_mean_field(cache, fast, units, coefficient)
-                push = _quiet_mouth_push(substrate, cache, units, h, h_mouth)
+                if bool(getattr(substrate, "sparse_mouth_push", False)):   # off unless asked (11.196 (b))
+                    push = _quiet_mouth_push(substrate, cache, units, h, h_mouth)
         else:
             n, simulated = min(segment, steps - done), everyone    # undecided: every register, a segment at a time
         sets.append((done, len(simulated)))
