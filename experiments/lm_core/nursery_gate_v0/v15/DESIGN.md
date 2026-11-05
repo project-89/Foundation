@@ -17493,3 +17493,15 @@ why, not yet tested: what drowns the far context in the reading is the number of
 context and the target (BankReadingHorizon's share counts slots, not presentations), and 16 recurring fillers strike
 16 slots where 63 distinct ones strike 63. Seed 106 and FCXP0 at 32 back still run. 128 back stays at chance for both
 readings at a quarter (VW2).
+
+**11.196 judged in full (23:22; p1196/judge_1196.py; output in scratchpad p1196/judge.out).** Part K, K = 32 on the fast
+path: targets 0.999, 0.975, 0.988, 0.998 (exact 0.985, 0.996, 0.986, 0.999); multi-lit share 0.200, 0.208, 0.151, 0.210
+(exact 0.223, 0.167, 0.129, 0.144; ratios 0.90, 1.24, 1.17, 1.46, mean 1.16); 4,888-5,396 s against 10,537-14,773 s.
+**K1 HOLDS, K2 HOLDS.** Part T: base768 seed 107 24 homes, targets 0.802, contexts and fillers 1.000 (exact 0.810, 11.144);
+sr84 seed 105 21 homes, 0.901, 1.000 and 1.000 (exact 0.880). **T HOLDS.** H holds (18 of 18). With V1 and V2 failed (Part
+V, above), the decision rule (written before the runs) allows neither world: the K-context worlds were to follow only if
+the history worlds held. **The fast path is not used.** What the runs show: the fast path matches exact in the K-context
+world (short range, co-lighting included, 11.117's undercount gone) and on the trap, and learns 32 back systematically
+worse (8 of 8 seeds, mean -0.127). The cause is not found; the diagnosis (scratchpad p1196d/run_1196d.sh, seed 741) waits
+for Michael's go. A K-world-only use would need its own decision: the deficit's cause is unknown and could reach the
+K-context worlds in ways K1 and K2 do not see.
