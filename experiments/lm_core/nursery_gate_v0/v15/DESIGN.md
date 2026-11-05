@@ -17527,3 +17527,20 @@ Reported: training curves, the filing counters, seconds.
 **11.191 stage B, the last control (23:27).** FC64 at 64 back, 256 registers, seed 106: 0.245 (nulls 0.258, 0.260). Both
 controls at chance (0.242, 0.245); FCXP0 0.391 and 0.362 (stage B failed, recorded 14:30). These FC64 runs are also
 11.190's amended control; its FC64T arm stays deferred.
+
+**11.189, d385 judged: EVERY CLAIM HOLDS, AND LONG RANGE CLOSES (2026-11-05 00:06; judge_d385.sh, the snapshot's
+studies/d385_fcx_claims/judge.out; FCX, fresh seeds, exact kernel).**
+- Part L (741-748): L1, DEPTH 16 at the full training, targets 0.88, 0.85, 0.92, 0.92, 0.89, 0.90, 0.93, 0.92 (at least
+  0.80 on 8 of 8), HOLDS. L2, DEPTH 32 at a quarter, 0.90, 0.74, 0.73, 0.78, 0.72, 0.84, 0.51, 0.72 (at least 0.65 on 7 of
+  8), above the as-built XPSR on 6 of 8 by +0.128 on average, HOLDS. Nulls at most 0.27; contexts and fillers 1.00.
+- Part H (731-738): DEPTH 2, 4, 6 and 8 at least 0.85 on 8 of 8 (minima 0.94, 0.97, 0.92, 0.93): H1, H2, H3 and H4 HOLD;
+  the no-history learner at DEPTH 2 0.23-0.27.
+- Part S (701-708): K = 32 targets at least 0.977 (mean 0.992), memories per target at most 13, no collapse: PASSES; K =
+  8 all 1.000: PASSES; d318's world C1-C5 ALL HOLD; the Gate R1-R5 8 of 8 for FCX and for ctx0 (A after B at least
+  0.99, hops 1.00).
+- C6, the physical audit: every stage-2 mechanism in its physical form, the in-use flag equal to the slots' own key
+  traces at every learning search (0 mismatches in 12,288 world checks and 15,440 Gate checks): PASSES.
+By 11.189's rule (earned on fresh seeds with every primary mechanism physical or broadcast; L1, L2 and H1-H3 with C6,
+and Part S still holding), **long range CLOSES** at what was claimed: 16 back at the full training (8 of 8 at least
+0.85) and 32 back at a quarter (7 of 8 at least 0.65), on top of stage 2 at 32 contexts per cue. 64 back stays open
+(11.191 stage B failed in the 64-item world; 11.195's vocabulary world learned it on seed 105, 0.667, reported).
