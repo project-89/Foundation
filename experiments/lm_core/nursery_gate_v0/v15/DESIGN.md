@@ -17650,3 +17650,11 @@ exact) +0.128, 6 of 7 above. **V1' FAILS, on the high side.** The exact repeats 
 fast path +0.055 against it), 743 0.654 (mean 0.694; +0.066). With the per-piece push the mean was -0.127 (8 of 8 below),
 without any quiet exchange with the mouth +0.128: the organism's own reading sits between them, which is what 11.196
 (d)'s live loop is meant to match. V2'' (742-745) and K' still run; the fast path stays unused.
+
+**11.196 (c), V2'' judged (06:24; p1196c/judge_c.out).** The exact repeats (noise_tag 1) on 742-745: 0.823, 0.654, 0.677,
+0.724 (d385's 0.740, 0.734, 0.776, 0.724: the exact path's own |exact' - exact| 0.083, 0.080, 0.099, 0.000, mean 0.066).
+The fast path without the push: mean |fast - exact| 0.125 on 742-745. **V2'' FAILS** (line 0.066 + 0.04). Its own floor
+(noise_tag 1) 0.807, 0.862, 0.930, 0.781: |fast - fast'| mean 0.074, about the exact path's. Against the exact means the
+fast path stands +0.055, +0.066, +0.211, +0.216 (mean +0.137). H: 11 of 12 so far (the floor on 743 has contexts 0.948;
+the fast path's contexts 0.948-1.000 against exact's 1.000). K' on 701: targets 0.992 (exact 0.985), multi-lit ratio
+1.05; 702 runs. **The fast path without the push is not used either: it learns 32 back better than the organism does.**
