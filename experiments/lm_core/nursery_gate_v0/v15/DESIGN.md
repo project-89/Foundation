@@ -17604,3 +17604,12 @@ unchanged in every snapshot since), run now on 742-745 (scratchpad p1196e/run_11
 path's own floor (742-745 with noise_tag 1) is still run and reported. V1' is kept as written; with the exact path's
 spread near 0.2 per run on 741, a 7-seed mean of (fast - exact) carries about 0.06 of noise, so V1' is weak in power
 (reported with the mean over exact and exact' where both exist).
+
+**11.196 (b), D3 and the diagnosis read (02:46).** D3, 11.145's check as built (no cache, no push, fixed pieces), seed
+741: 0.766 (nulls 0.237, 0.234): partial by its line. All of seed 741's runs together: exact 0.898 and 0.693 (two noise
+streams, mean 0.796); without the push, D5 (the cached check) 0.839, D4 (the as-built active set) 0.779, D3 (the check
+as built) 0.766, all inside the exact path's own range on this seed; with the push, the fast path 0.602 and 0.594, below
+both exact runs. **Reading: the mouth push was the cause; without it no active-set variant shows a measurable cost on
+741** (the lines' 0.80, set before D0 showed the exact path's spread, reads D3 and D4 as partial; against the exact
+path's two runs they are not distinguishable). D1 and D2 were not needed. The re-validation without the push (11.196 (c),
+as amended) runs on 742-748.
