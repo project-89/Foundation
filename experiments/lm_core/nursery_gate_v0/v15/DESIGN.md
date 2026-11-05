@@ -17985,3 +17985,7 @@ at the evaluation targets (at most 17 by relaxRun_norm_le), the run time against
 **What follows.** PBB1 and PBB2 hold: phase bells with per-band averages are the far-context candidate, for fresh-seed
 claims preregistered on their own. PBB1 holds and PBB2 fails: harmless in the organism, no gain readable on two seeds.
 PBB1 fails: they cost in the organism.
+
+**11.198, the twin (recorded 14:46; scratchpad d1198/twin_1198.sh, twin_1198.log).** The twin suite on run-e937b5083
+(tests/test_twin.py, test_harness_twin.py): 15 passed in 873 s. With phase_bells off the organism is bit-identical.
+11.198 (b)'s runner now waits for 11.197 (c)'s 64-back runs.
