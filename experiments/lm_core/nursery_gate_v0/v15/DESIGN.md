@@ -17876,3 +17876,27 @@ theorems, every one on propext, Classical.choice and Quot.sound, no sorry; not y
   shared average keeps under 28% (127 updates; shared_horizon_128), over 91% through the slowest band's own average, and
   one trial later the previous trial's context keeps over 95% of its own (slow_band_horizon_128: the crowding); a raw
   read hears every filler at the ceiling (raw_share_le).
+
+## 11.197 (c) Per-band slow averages in the organism, with and without the ladder clock (development; Michael's choice, 2026-11-05; committed before it runs; 13:11)
+
+**Why.** 11.197 (b)'s model: per-band slow averages alone (adapt_clock 1/3) lift the vocabulary world from chance to
+0.895 at 128 back and 0.962 at 256 (0.925 against 0.973 at 64 back: the crowding); the ladder clock on top halves the
+previous-trial errors they bring at 64 and 128 back and costs 0.185 at 256 (RecurrenceSilence: the horizon and the
+crowding; BoundedPhaseBank: the bound). adapt_clock is built (11.188) and was never tried in the vocabulary world;
+11.188 ran it at 32 back (crowding: -0.06, +0.14, -0.20) and in the 64-item world at 128 registers (near chance).
+**Arms (no new code).** FCXP0K = FCXP0 + adapt_clock 1/3. FCXPR3K = FCXP0K + phase_tick 3 pi/(4 3^b) + read_phase,
+with the as-built relaxing strike.
+**Runs (the slim snapshot of this commit; scratchpad d1197c/run_1197c.sh; up to 8 lanes; a quarter, PER_COMBO 96;
+traced; V = 16, 64 registers, bank 384).** Both arms at 128 and at 64 back on seeds 105 and 106 (8 runs, 128 back
+first). Baselines: FCXP0's 11.195 runs (64 back 0.667, 0.708; 128 back 0.266, 0.250).
+**Lines (written before the runs).** PB1 (per-band averages lift 128 back in the organism): FCXP0K at least FCXP0 +
+0.10 at 128 back on both seeds. PB2 (no harm at 64 back): FCXP0K at least FCXP0 - 0.05 at 64 back on both seeds. PB3
+(the clock against the crowding; reported, not decisive: the exact path's own spread is about 0.07 a run, 11.196 (c),
+so differences under 0.1 are not readable on two seeds): FCXPR3K - FCXP0K at each depth and seed. Valid runs: nulls at
+most 0.35, contexts and fillers at least 0.95, at most 60 of 64 slots in use (a run that exhausts the slots is reported
+as capacity-bound, not read). Reported: the training curves, the context's share of the reading and the largest bell at
+the evaluation targets (scratchpad d1197c/judge_1197c.py, as 11.195 (b)).
+**What follows.** PB1 and PB2 hold: per-band averages are the far-context candidate in the vocabulary world, for a
+fresh-seed test preregistered on its own. PB1 holds and PB2 fails: the crowding costs at 64 back as in 11.188, and PB3
+says whether the clock pays for it. PB1 fails: the model's lift does not carry to the organism; the traces are read for
+why before anything else.
