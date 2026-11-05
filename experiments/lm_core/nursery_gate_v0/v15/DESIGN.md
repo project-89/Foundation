@@ -17553,3 +17553,8 @@ every piece's end; 11.145), the quiet units' mouth push, and pieces that lengthe
 fast path with the mouth push switched off (the wrapper, DISABLE_MOUTH_PUSH=1; everything else as V). D3 (11.145's
 check as built) and D5 run now on idle lanes (scratchpad p1196d/run_1196d2.sh, at most 2), D1 after D0 and D2 (the
 first runner). Lines as above: at least 0.80 removes the deficit, at most 0.70 does not.
+
+**11.195, 64 back in the vocabulary world, seed 106 (01:35; reported).** FCXP0: targets 0.708 (nulls 0.206, 0.255), contexts 1.000, fillers 1.000, 59 of 64 slots, 10832 s, by eighth 0.24, 0.28, 0.32, 0.30, 0.33, 0.51, 0.60, 0.69. With seed 105 (0.667): the amplitude reading
+learns 64 back on both seeds in the vocabulary world at a quarter (0.667, 0.708), where the 64-item world gave 0.391 and
+0.362 with four times the registers (11.191 stage B). FCXPH at 64 back: 0.305 and 0.276. At 128 back all four runs sit at
+chance (FCXP0 0.266, 0.250; FCXPH 0.266, 0.240). FCXP0 at 32 back runs now.
