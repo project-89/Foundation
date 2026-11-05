@@ -17949,3 +17949,24 @@ world. Their one cost is at 256 back in the vocab world (-0.024 on average; the 
 256 and buys little at 64 and 128; the raw read on the phase bells hurts where items recur (0.861, 0.750) and is the
 best arm where they do not. Phase bells beside the as-built bank (shared average) are harmless at 64 back and buy
 nothing at 128, where the shared average's horizon binds (11.197 (b)).
+
+## 11.198 Phase bells beside amplitude bells, built (organism.py; off by default; 14:31)
+
+**Why (Michael, 2026-11-05: "go ahead", on building the phase bells while 11.197 (c) runs).** 11.197 (d): in the model,
+phase bells beside still amplitude bells with per-band averages read 0.987, 0.958, 0.938 at 64, 128, 256 back in the
+vocabulary world (per-band averages alone 0.925, 0.895, 0.962), cutting the previous trial's confusions three to five
+times; DM1 failed at 256 back only, so by 11.197 (d)'s rule the build was Michael's call.
+**Built (organism.py, `phase_bells`: one angle per rate band; the doc block at `phase_bells`).** The slots bank gets a
+second row per slot (bank = 2 x rates x registers; copy 1 of each rate block), reached by the same lit-gated channel
+with the as-built relaxing strike, each bell with its own noise (the kernel's bank copies, 11.146, unchanged). At every
+onset only the second row turns, by its band's angle (_gain_onset). The two rows are read apart (_read_two_rows: each
+row's floored, pooled free-energy reading, the second keeping each bell's phase, each scaled to unit length and both to
+1/sqrt(2)); the context rows are complex and match and learn as with read_phase (_complex_rows); the write gate's echo
+hears the still row only (_fast_strikes). Refused with phase_tick, read_phase, bell_omega, bank_copies, the additive
+strike, and read_phase's own exclusions; needs read_pool. In gain mode the bank drives no hidden unit (context_length 0),
+so the phase row reaches the organism only through the reading. Off by default: nothing else changes.
+**Smoke (studies/d390_phase_bells/smoke_phase_bells.py; seed 105, DEPTH 16, 6 trials; FCXP0K + phase_bells 3 pi/(4 3^b);
+64 registers, bank 768; one of my 11.197 (c) runs paused for it): ran clean, 9 s; at every target onset the still row was
+unturned, the phase row turned by exactly its band's angle, each row of the reading had length 0 or 1/sqrt(2) with the
+amplitude row real, and the gate's echo was the still row's; the rows learned complex parts; not read.** The twin suite
+(options off bit-identical) runs on this commit's snapshot before any organism run with phase bells.

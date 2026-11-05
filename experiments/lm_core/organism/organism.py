@@ -752,6 +752,19 @@ BOOST_SCOPES = ("lit", "own")
 #   across trials at coherence 0.93-1.00, so the strike's phase is reproducible. The standalone probe (d387b, 11.193 (b)):
 #   0.998 at 128 back and 0.721 at 256, against amplitude reading's 0.708 and chance. Physics: bells that ring and a
 #   phase-aware read synapse (a phase detector); the tick is a pacemaker locked to the presentations.
+# `phase_bells` (11.198; None as built; bank_source "slots", the relaxing strike, read_pool; one angle per rate band,
+#   radians per presentation): PHASE BELLS BESIDE THE AMPLITUDE BELLS. Each slot keeps its row of still bells (struck,
+#   read and averaged as built) and gets a second row at the same rates (bank = 2 x rates x registers: copy 1 of each
+#   rate block), reached by the same lit-gated channel with the as-built relaxing strike, each bell with its own noise.
+#   At every onset only the second row turns, by its band's angle (as phase_tick turns every bell); the two rows are
+#   read apart (_read_two_rows: each row's floored, pooled reading, the second keeping each bell's phase, each scaled
+#   to unit length and both to 1/sqrt(2)); the context rows are complex and match by Re(conj(w) . a); the write gate's
+#   echo hears the still row only. Why two rows (DESIGN 11.197): a turn between a recurring item's repeats breaks the
+#   ceiling's hold on its bell (RecurrenceSilence.common_rest_iff), so a clock on the amplitude bells makes recurring
+#   fillers loud in the reading; on a row of its own it cannot. The model (11.197 (d), d389's dK3: per-band averages,
+#   angles 3 pi/(4 3^b)): 0.987, 0.958, 0.938 at 64, 128, 256 back in the vocabulary world against per-band averages
+#   alone at 0.925, 0.895, 0.962, the previous trial's confusions cut three to five times. Physical: two banks of
+#   oscillators per slot, one read for its energy and one for its phase (rate and phase codes side by side).
 # `failure_credit` (11.160; None as built; evidence_address "lit", row_rule "delta"): WHO A FAILURE CHARGES. As built a
 #   failure reaches every slot lit at the outcome: each one's confidence and surprise, the answer cut (write_target
 #   "lit"), and with row_rule "delta" each sure, recently rewarded slot's row is driven toward -1 on the trial's reading.
@@ -1224,6 +1237,7 @@ class Organism:
     bank_strike = "relax"
     phase_tick = None
     read_phase = False
+    phase_bells = None
     bank_copies = None
     succ_rate = 0.2
     write_floor = 0.0
@@ -1288,7 +1302,8 @@ class Organism:
                  bank_copies=None, read_floor=None, row_rpe=False, read_floor_source="band", read_pool=None,
                  read_value="hard", read_pool_prior=0.0, recency_break=None, row_tie=None, family_credit=None,
                  recruit_guard=None, count_births=False, adapt_clock=None, bank_temperature=None, bank_strike="relax",
-                 phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False):
+                 phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False,
+                 phase_bells=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1392,6 +1407,12 @@ class Organism:
         if read_phase and (bank_source != "slots" or phase_tick is None or bell_omega is not None):
             raise ValueError("read_phase needs bank_source 'slots' and phase_tick, without bell_omega")
         self.read_phase = bool(read_phase)                                       # `read_phase` above (11.193)
+        if phase_bells is not None and (bank_source != "slots" or len(phase_bells) != len(self.bank_rates)
+                                        or phase_tick is not None or read_phase or bell_omega is not None
+                                        or bank_strike != "relax" or bank_copies is not None):
+            raise ValueError("phase_bells needs bank_source 'slots', one angle per rate band and the relaxing strike, "
+                             "without phase_tick, read_phase, bell_omega or bank_copies (it brings its own row)")
+        self.phase_bells = None if phase_bells is None else tuple(float(t) for t in phase_bells)   # (11.198)
         if self.bank:
             default = {"hidden": BANK_GAIN_HIDDEN, "slots": BANK_CHANNEL}.get(bank_source, BANK_GAIN)
             gain = default if bank_gain is None else float(bank_gain)
@@ -1600,14 +1621,15 @@ class Organism:
             raise ValueError("row_center must be 0 or >= 1 onsets (> 0 needs context_mode 'gain', without class_chord, "
                              "readiness_echo or awaken)")
         self.row_center = float(row_center)
-        if self.read_phase and (getattr(self, "read_pool", None) is None or getattr(self, "row_tie", None) is not None
+        if self._complex_rows and (getattr(self, "read_pool", None) is None or getattr(self, "row_tie", None) is not None
                                 or self.row_center > 0.0
                                 or getattr(self, "claim_bells", 0.0) > 0.0 or getattr(self, "class_chord", 0.0) > 0.0
                                 or getattr(self, "readiness_echo", 0.0) > 0.0 or getattr(self, "awaken", 0.0) > 0.0
                                 or getattr(self, "place_judge", None) is not None
                                 or getattr(self, "row_fail", "all") in ("sure_place", "place")):
-            raise ValueError("read_phase (11.193) does not yet support row_tie, row_center, claim_bells, class_chord, "
-                             "readiness_echo, awaken, place_judge or row_fail 'sure_place'/'place'")
+            raise ValueError("read_phase (11.193) and phase_bells (11.198) need read_pool and do not yet support row_tie, "
+                             "row_center, claim_bells, class_chord, readiness_echo, awaken, place_judge or row_fail "
+                             "'sure_place'/'place'")
         if avoid_scope not in ("unsure", "young", "family") or (avoid_scope != "unsure" and not mouth_avoid > 0.0):
             raise ValueError("avoid_scope must be 'unsure', 'young' or 'family' (the last two need mouth_avoid > 0)")
         self.avoid_scope = avoid_scope
@@ -1635,7 +1657,7 @@ class Organism:
             self.body.ctx_w = np.zeros((self.body.registers, self.bank + (CLASS_CHORD_N if self.class_chord > 0.0 else 0)
                                         + (self.body.registers if self.readiness_echo > 0.0 else 0)
                                         + (self.body.registers if self.claim_bells > 0.0 else 0)),
-                                       dtype=np.complex128 if self.read_phase else float)   # `read_phase` (11.193)
+                                       dtype=np.complex128 if self._complex_rows else float)   # (11.193, 11.198)
             if self.claim_bells > 0.0:                                      # `claim_bells` above (11.123)
                 self._claim = np.zeros(self.body.registers)
                 self._claim_mean = np.zeros(self.body.registers)
@@ -1916,6 +1938,8 @@ class Organism:
         sub, R = self.substrate, self.body.registers
         amp = np.abs(sub.bank_state[0])
         nb = amp.size // len(self.bank_rates)
+        if getattr(self, "phase_bells", None) is not None:  # `phase_bells` (11.198): the gate hears the still bells only
+            nb = nb // 2                                    # (the fastest band's first copy)
         u = (amp[:nb] - sub.amp_mean[:nb]) / float(self._thermal_sd()[0])
         k = 3.0 if getattr(self, "read_floor", None) is None else float(self.read_floor)
         e = np.maximum(u - k, 0.0)
@@ -2458,6 +2482,8 @@ class Organism:
             # one row per memory slot: bank unit (rate q, register m) is joined to m by the lit-gated channel
             registers = self.body.registers
             copies = getattr(self, "bank_copies", None) or 1     # `bank_copies` above (11.146)
+            if getattr(self, "phase_bells", None) is not None:   # `phase_bells` above (11.198): copy 1 is the phase row
+                copies = 2
             if n_units != copies * len(rates) * registers:
                 raise ValueError(f"bank_source 'slots' needs bank = {copies} x {len(rates)} x {registers} registers")
             per_register = width // registers
@@ -2871,6 +2897,8 @@ class Organism:
         if pool is None:
             return self._tie_rows(sub.context_read * self._squelch(d))
         nr = len(self.bank_rates)
+        if getattr(self, "phase_bells", None) is not None:  # `phase_bells` above (11.198): two rows read apart
+            return self._read_two_rows(d, pool)
         U = d.reshape(nr, -1) / self._thermal_sd()[:, None]
         k = getattr(self, "read_floor", None) or 0.0
         E = np.maximum(U - k, 0.0) if self.read_value == "excess" else np.where(U > k, U, 0.0)
@@ -2883,6 +2911,36 @@ class Organism:
             mag = np.abs(z)
             return R.ravel() * np.where(mag > 0.0, z / np.where(mag > 0.0, mag, 1.0), 1.0)
         return self._tie_rows(R.ravel())
+
+    def _read_two_rows(self, d, pool):
+        """`phase_bells` (11.198): the free-energy reading of the two rows apart. d is each bell's amplitude deviation
+        from its slow average, stored (band, copy, slot) with copy 0 the still amplitude row and copy 1 the turning
+        phase row. Each row is read as _read_bells reads one (thermal units, the barrier read_floor, one pool per band,
+        the optional prior); the phase row's values keep each bell's phase; each row is then scaled to unit length and
+        both to 1/sqrt(2), so neither drowns the other (a row with nothing above the barrier reads zero)."""
+        sub, nr, R = self.substrate, len(self.bank_rates), self.body.registers
+        U = d.reshape(nr, 2, R) / self._thermal_sd()[:, None, None]
+        k = getattr(self, "read_floor", None) or 0.0
+        E = np.maximum(U - k, 0.0) if self.read_value == "excess" else np.where(U > k, U, 0.0)
+        X = E / (pool + np.linalg.norm(E, axis=2, keepdims=True))
+        if self.read_pool_prior > 0.0:
+            w = np.asarray(sub.context_read, float).reshape(nr, -1)[:, 0]
+            X = X * np.minimum(1.0, (w / w[min(2, nr - 1)]) ** self.read_pool_prior)[:, None, None]
+        z = np.asarray(sub.bank_state[0]).reshape(nr, 2, R)[:, 1, :]
+        mag = np.abs(z)
+        out = np.zeros((nr, 2, R), dtype=np.complex128)
+        out[:, 0, :] = X[:, 0, :]
+        out[:, 1, :] = X[:, 1, :] * np.where(mag > 0.0, z / np.where(mag > 0.0, mag, 1.0), 1.0)
+        for c in (0, 1):
+            n = float(np.linalg.norm(out[:, c, :]))
+            if n > 0.0:
+                out[:, c, :] = out[:, c, :] / n
+        return out.ravel() / math.sqrt(2.0)
+
+    @property
+    def _complex_rows(self):
+        """The context rows are complex (and match by Re(conj(w) . a)) with read_phase (11.193) or phase_bells (11.198)."""
+        return bool(getattr(self, "read_phase", False) or getattr(self, "phase_bells", None) is not None)
 
     def _tie_rows(self, a):
         """`row_tie` above (11.171): each register's slow bells (or every band) summed into one input per register,
@@ -2912,6 +2970,11 @@ class Organism:
         if tick is not None:                                # `phase_tick` above (11.193): the clock turns every bell
             turn = np.exp(1j * np.asarray(tick, float))     # by its band's angle at each onset, exactly
             sub.bank_state = sub.bank_state * np.repeat(turn, sub.bank_state.shape[1] // len(tick))[None, :]
+        pb = getattr(self, "phase_bells", None)
+        if pb is not None:                                  # `phase_bells` above (11.198): only the phase row turns
+            turn = np.ones((len(pb), 2, self.body.registers), dtype=np.complex128)   # (band, copy, slot), as stored
+            turn[:, 1, :] = np.exp(1j * np.asarray(pb, float))[:, None]
+            sub.bank_state = sub.bank_state * turn.reshape(1, -1)
         amp = np.abs(sub.bank_state[0])
         a = self._read_bells(amp)                                   # `read_floor` (11.150), `read_pool` (11.152) above
         if getattr(self, "adapt_clock", None) is not None:  # `adapt_clock` above (11.187): a clock per band
@@ -2950,7 +3013,7 @@ class Organism:
         if getattr(self, "row_center", 0.0) > 0.0:         # `row_center` above (11.143)
             match = self._centered_match(a, cue, mask, learn)
         else:
-            match = (np.real(body.ctx_w.conj() @ a) if getattr(self, "read_phase", False)   # Re(conj(w) . a) (11.193)
+            match = (np.real(body.ctx_w.conj() @ a) if self._complex_rows   # Re(conj(w) . a) (11.193, 11.198)
                      else body.ctx_w @ a)                   # own bells are zero in every row
         self._gain_match = match
         if getattr(self, "place_judge", None) is not None or getattr(self, "row_fail", "all") in ("sure_place", "place"):
@@ -3118,7 +3181,7 @@ class Organism:
                 rate = rate * min(1.0, abs(float(self._rpe.get(m, 1.0))))
             if rate_scale != 1.0:                         # `failure_credit` "race" (11.160): the loser's share
                 rate = rate * rate_scale
-            now = float(np.real(np.vdot(W, a))) if getattr(self, "read_phase", False) else float(W @ a)   # (11.193)
+            now = float(np.real(np.vdot(W, a))) if self._complex_rows else float(W @ a)   # (11.193, 11.198)
             body.ctx_w[m] = W + rate * (target - now) * a
             return
         elif scale > 0.0 or getattr(self, "row_rule", "rewarded") == "contrastive":
