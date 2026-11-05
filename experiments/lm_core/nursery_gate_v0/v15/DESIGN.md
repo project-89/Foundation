@@ -18013,3 +18013,10 @@ share of the reading 0.124 (FCXP0's 0.108); by eighth 0.21, 0.23, 0.27, 0.28, 0.
 eighths 0.37, 0.54, 0.64); 3.0 h. **PB2 FAILS** whatever seed 106 gives (it needs both seeds within 0.05). A larger
 context share with a lower score is the crowding's signature (the earlier trials' contexts stay readable too; 11.188,
 11.197 (b)); it is the cost the phase bells are built to repay (11.198 (b)). The other seven runs continue.
+
+**11.197 (c), the second run (16:15; results as they fell).** FCXP0K at 64 back, seed 106: 0.505 against FCXP0's 0.708
+(-0.203); nulls 0.27 and 0.21, contexts and fillers 1.000, 59 of 64 slots, largest bell 15.6, context share 0.109; by
+eighth 0.31, 0.23, 0.34, 0.29, 0.31, 0.40, 0.38, 0.43; 3.0 h. PB2 FAILS on both seeds (-0.055, -0.203). In the organism
+the per-band averages cost far more at 64 back than in the model (ampK - amp0 there: -0.05), and the cost varies by
+seed as at 32 back in 11.188 (-0.06, +0.14, -0.20). The 128-back runs (PB1) and FCXPR3K continue; 11.198 (b)'s phase
+bells start when FCXPR3K's two 64-back runs finish.
