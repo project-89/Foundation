@@ -17482,3 +17482,14 @@ speed/strike_bias.py; 24 calls, 16 noise draws each): the lit slots' change of |
 (fast to slow) -0.020, -0.016, -0.010, +0.001, +0.001, -0.002 on deposits of 0.75, 0.41, 0.50, 0.48, 0.41, 0.29 (about
 one standard error in the fast bands; equal in the slow bands, which carry the far context); the quiet slots' decay the
 same. Not yet found: what accumulates; the ablations wait for Michael's go.
+
+**11.195, 64 back in the vocabulary world (reported; 22:34).** Seed 105, a quarter, 64 registers, bank 384: FCXP0 targets
+0.667 (nulls 0.208, 0.242), contexts and fillers 1.000, 57 of 64 slots in use (VW1 holds; recruit_none 29), 11,713 s; by
+eighth 0.23, 0.26, 0.27, 0.31, 0.29, 0.37, 0.54, 0.64, still rising steeply at the end. FCXPH 0.305 (flat at 0.23-0.30).
+Against the 64-item world at the same depth and budget (11.191 stage B, 256 registers, bank 1536): FCXP0 0.391 there,
+peaking at 0.46 and falling back, 37,490 s. With fillers recurring from a vocabulary of 16, 64 back is learned by the
+amplitude reading in a quarter of the training, with a quarter of the registers, at a third of the cost. A reading of
+why, not yet tested: what drowns the far context in the reading is the number of distinct slots striking between the
+context and the target (BankReadingHorizon's share counts slots, not presentations), and 16 recurring fillers strike
+16 slots where 63 distinct ones strike 63. Seed 106 and FCXP0 at 32 back still run. 128 back stays at chance for both
+readings at a quarter (VW2).
