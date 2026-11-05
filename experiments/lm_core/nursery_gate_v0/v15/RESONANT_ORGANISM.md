@@ -77,3 +77,28 @@ is not lost. It is a picture to build toward and test, not a result.
    - Bounded and never settling.
    - Not exactly repeating.
    - Carrying content: which memories are visited depends on what was learned and seen.
+
+## 5. The roadmap (Michael, 2026-11-05)
+
+1. **Close stage 2 with deep context understood.** Far context and how the organism learns it, with each mechanism's
+   exact behaviour modelled in Lean. Now: per-band slow averages and phase bells in the organism (DESIGN 11.197 (c),
+   11.198 (b)); the 64-back fresh-seed claim in the vocabulary world; the Lean of what went wrong and what works
+   (BoundedPhaseBank, RecurrenceSilence, and more as findings land).
+2. **Continuous operation.** A substrate that keeps ringing: a pacemaker rhythm in place of the episode clock (the two
+   learning windows are the known obstacle, d239), and the self-loop a persistent limit cycle (test 5 above). The
+   society level needs this too: only an organism with a rhythm of its own reduces to one oscillator.
+3. **Paper and open release.** Write up the organism and its Lean, and release the code, the proofs and the record
+   openly, in Benjamin Franklin's spirit: no patents. The license is chosen before release (DESIGN 11.199).
+4. **Speed.** First in the current code: stop each window once its outcome is settled, and fast float32 noise, each
+   validated against exact runs. Then a Rust kernel ported bit-faithfully (the twin suite and identical-noise checks
+   as the oracle), then a larger stable step, then many organisms batched on the GPU.
+5. **Scaling and the society level.** Many modest organisms rather than one huge one: selection gets less reliable
+   with more competitors, and flat banks pay at least depth squared (hierarchy: ChunkReach). Organisms couple two ways:
+   content (one organism's mouth drives another's senses) and coordination (a shared phase field). An organism with a
+   rhythm reduces, under weak coupling, to one phase oscillator with a natural frequency and a phase response curve
+   (phase reduction), and near its onset to one Stuart-Landau oscillator, the law its own units follow, so the
+   hierarchy is self-similar; a population of them is the Foundation's Kuramoto lattice (R0Monotone;
+   StuartLandauReciprocalCLR's projection onto phases). The reduction keeps timing, not content: content travels by
+   the mouth, or by a few collective modes per organism. First tests: two of today's organisms, one telling the other
+   the context (no new physics); then an organism's phase response curve; then a society model in a standalone probe;
+   and the Lean of the reduction.

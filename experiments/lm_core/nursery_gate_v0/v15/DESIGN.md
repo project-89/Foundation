@@ -17989,3 +17989,20 @@ PBB1 fails: they cost in the organism.
 **11.198, the twin (recorded 14:46; scratchpad d1198/twin_1198.sh, twin_1198.log).** The twin suite on run-e937b5083
 (tests/test_twin.py, test_harness_twin.py): 15 passed in 873 s. With phase_bells off the organism is bit-identical.
 11.198 (b)'s runner now waits for 11.197 (c)'s 64-back runs.
+
+## 11.199 The roadmap (Michael, 2026-11-05; no run; 15:54)
+
+Recorded in RESONANT_ORGANISM.md section 5: (1) close stage 2 with deep context understood and modelled exactly in
+Lean; (2) continuous operation; (3) a paper and an open release; (4) speed (validated speedups in the current code,
+then a bit-faithful Rust kernel, then GPU batching); (5) scaling and the society level (organisms coupled by content and
+by a shared phase field; an organism with a rhythm phase-reduced to one oscillator). The two-organism communication test
+is the society level's first test and waits for its place on the roadmap.
+**The license, for decision before release (not legal advice; counsel to confirm).** The repository has no LICENSE
+file today (all rights reserved by default). A license that forbids commercial use is source-available, not open source
+by the OSI definition. Options: PolyForm Noncommercial 1.0.0 (anyone may use, change and share for noncommercial
+purposes; commercial use needs a separate license); AGPL-3.0 (open source; commercial use allowed, but whoever runs a
+changed version as a service must publish the change, which blocks closed capture; often paired with a commercial
+license); Business Source License 1.1 (source-available, turning into an open license such as Apache-2.0 after a set
+date); Apache-2.0 or MIT (fully permissive; Apache adds a patent grant). For the paper and the record CC BY 4.0 (or CC
+BY-NC 4.0); for the Lean, a permissive license keeps it usable with Mathlib (Apache-2.0). Publishing the code and the
+paper is itself prior art against anyone patenting the same ideas.
