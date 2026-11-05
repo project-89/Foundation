@@ -17439,3 +17439,10 @@ runs, scratchpad p1196/run_1196b.sh); also a trial replay from one checkpoint (s
 trials of seed 741, then 24 trials six times per path): targets 0.201 on both, contexts and fillers 1.00 on both; fewer
 novelty races on the fast path (0.8 against 2.2, about 2.3 standard errors) but the full runs went the other way (741:
 97 fast, 84 exact).
+
+**11.196, the fourth run and the first two noise floors (18:00).** Fast path: seed 744 0.729 (exact 0.776). The noise floor
+(the fast path with noise_tag 1): seed 741 0.594 (fast 0.602, exact 0.898), seed 742 0.466 (fast 0.576, exact 0.740).
+So (fast - exact) on 741-744: -0.296, -0.164, -0.067, -0.047; |fast - fast'| on 741-742: 0.008 and 0.110. On both seeds
+with a floor, every fast run is below the exact run. Not judged yet (V2 needs 743 and 744's floors); a diagnosis on seed
+741 (an exact run on another noise stream and four ablations, scratchpad p1196d/run_1196d.sh) is written and waits for
+Michael's go.
