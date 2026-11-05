@@ -17473,3 +17473,12 @@ calls (11.196's call-level checks), on the EP update and over 24 trials from one
 (co-lighting) and Part T run on. The diagnosis on seed 741 (scratchpad p1196d/run_1196d.sh: an exact run on another noise
 stream, and the as-built active set, a larger set, full noise and 11.145's check as built) is written; it waits for
 Michael's go.
+
+**11.196, Part K's first run and a strike check (22:00; development).** K = 32, seed 701, fast path: targets 0.999 (exact
+0.985), contexts 0.999, multi-lit 13,113 of 65,520 outcomes (0.200; exact 0.223: ratio 0.90, K1's line at least 0.5),
+5,396 s against 14,773 s. So the fast path keeps co-lighting (11.117's 4x understatement does not recur here) and learns
+the short-range world as well as exact; the deficit is at 32 back. The bells' strikes on the dumped calls (scratchpad
+speed/strike_bias.py; 24 calls, 16 noise draws each): the lit slots' change of |z| per call, fast against exact, by band
+(fast to slow) -0.020, -0.016, -0.010, +0.001, +0.001, -0.002 on deposits of 0.75, 0.41, 0.50, 0.48, 0.41, 0.29 (about
+one standard error in the fast bands; equal in the slow bands, which carry the far context); the quiet slots' decay the
+same. Not yet found: what accumulates; the ablations wait for Michael's go.
