@@ -17754,3 +17754,39 @@ most phr3 - 0.10 on at least 4 of 5. Shuffled nulls at most 0.35. Reported: DEPT
 at 64 and 128 back in the vocabulary world (seeds 105-106, against FCXP0's 11.195 runs) and at 32 back in the history
 world (seeds 105-107, against FCXP0's 0.904, 0.930, 0.938: PO1's no-harm test). MR1 holds and MR2 fails: bounded phase is
 harmless in the model but buys nothing there; the organism stage goes to Michael. MR1 fails: the repair is not built.
+
+**11.197, the model judged (11:05; scratchpad d1197/judge_1197.py, judge.out; results as they fell).** Means over seeds
+101-105 (vocab world unless named):
+| arm | D32 | D64 | D128 | D256 | context share D64 | largest bell |
+|---|---|---|---|---|---|---|
+| amp0 (FCXP0) | 0.949 | 0.973 | 0.401 | 0.260 | 0.121 | 15.4 |
+| ph1 (FCXPH as built) | 0.892 | 0.591 | 0.252 | 0.246 | 0.024 | 119.1 |
+| pha3 (add, k 3) | 0.851 | 0.485 | 0.256 | 0.256 | 0.024 | 50.2 |
+| phr1 (relax, k 1) | 0.923 | 0.915 | 0.344 | 0.251 | 0.100 | 15.3 |
+| phr2 (relax, k 2) | 0.914 | 0.860 | 0.382 | 0.242 | 0.090 | 15.0 |
+| phr3 (relax, k 3) | 0.929 | 0.798 | 0.313 | 0.260 | 0.077 | 14.7 |
+| phc3 (cap, k 3) | 0.889 | 0.760 | 0.313 | 0.236 | 0.057 | 16.0 |
+| phro (relax, oracle trial clock) | 0.880 | 0.766 | 0.316 | 0.262 | 0.053 | 12.6 |
+Distinct world: D128 amp0 0.682, ph1 0.654, phr1 0.634, phr3 0.677; D256 all 0.238-0.253. Nulls at most 0.292.
+**MC HOLDS** (ph1 - amp0 at D64: -0.41, -0.34, -0.31, -0.32, -0.54: the model shows the organism's failure). **MB
+HOLDS** (relax and cap bells at most 16.02; the add arms' 119.1 and 50.2). **MR1 FAILS** (phr3 - amp0: D32 +0.008,
+-0.036, -0.008, -0.029, -0.036, 3 of 5; D64 -0.14 to -0.24). DEPTH* = 128. **MR2 FAILS** (phr3 - amp0 at D128 -0.17 to
++0.03). **MR3 FAILS** (phr3 below phr1 on 4 of 5; previous-trial errors per trial 0.173 against 0.165). **MR4 HOLDS**
+(pha3 - phr3 at D64 -0.27 to -0.39). By the decision rule the repair as preregistered (FCXPR3) is not built and the
+organism stage is not run.
+**Reading (post hoc; development).** (1) The bound works as the Lean says: the relaxing and capped bells stay under
+the ceiling, and the bound alone (phr1) recovers most of the organ's loss at 64 back (0.915 against 0.591; amplitude
+0.973). (2) THE CLOCK TURNS RECURRENCE INTO NOVELTY. The faster the clock, the smaller the context's share (0.121, 0.100,
+0.090, 0.077 for no clock and k = 1, 2, 3 at 64 back) and the lower the score; the oracle trial clock, a quarter turn
+per trial spread over its presentations, likewise (0.053, 0.766). A recurring item's repeats, turned between them, no
+longer coincide, so the relaxing strike no longer holds its bell silently at the ceiling (SoftCeilingBank's fixed point
+is the target only for a bell that does not turn): its amplitude moves with every strike and the deviation reading hears
+it. The vocabulary world's cheapness (11.195: what drowns the context is the number of distinct things striking) rests on
+repeats being identical; a clock makes them distinct again. (3) THE READING, NOT THE BELLS, LIMITS DEPTH HERE. With the
+organism's reading (each bell's deviation from one shared slow average, alpha = 1/100) no arm beats amplitude at 128 back
+and all are at chance at 256, in the distinct world too (0.634-0.682, where d387b's phase arm read 0.998):
+AdaptationHorizon's 179-onset cap (11.187) binds at 128 back (129 presentations a trial), and the shared average already
+suppresses the previous trial, so phase has nothing left to separate. d387's phase arm read the complex state itself (no
+slow average); its gain at 128 and 256 back came at least partly from that read, which the organism's read_phase does not
+have (11.193 (c) attached the phasor to the deviation reading). 11.188 found the other half: per-band averages lift the
+horizon but let the earlier trials' contexts crowd the current one, the interference phase is built to cancel.
