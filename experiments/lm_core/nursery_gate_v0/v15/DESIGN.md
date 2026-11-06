@@ -18265,3 +18265,18 @@ against FCXP0K's 0.456 (+0.130). Nulls 0.24 and 0.27, contexts and fillers 1.000
   5,140-5,500 per run at 128 back in both arms, against 290-750 at 64 back (about 4 times as often per presentation).
   Homes per target at 128 back: FCXP0KB 8/5 (105) and 13/8 (106); FCXP0K 12/5 and 14/14. A filing stress of the depth,
   not of the phase bells; not studied further here.
+
+**11.200 (a), the third run (04:12; results as they fell).** FCXP0KB at 64 back, seed 107: 0.612 against FCXP0K's 0.602
+(+0.010). Nulls 0.27 and 0.24, contexts and fillers 1.000, 60 of 64 slots in use (at the line, valid). By eighth 0.30,
+0.27, 0.27, 0.26, 0.23, 0.43, 0.41, 0.51 (flat for five eighths, then rising). Still-row share 0.089. 5.2 h.
+- **DV1 FAILS on this pair's numbers too** (+0.010 against the +0.05 asked), not only on the comparator's slots. The
+  64-back gain so far: +0.242 (105), +0.135 (106), +0.010 (107); 108 is being evaluated.
+- **Launch (2) HOLDS** (FCXP0KB at least 0.60 and valid on 105, 106, 107: 0.854, 0.641, 0.612). Launch (1) failed
+  (PBB1), so the claim stays unlaunched.
+- **This seed's reading barely gained information.** The phase stamp holds (band 5 0.632 against 0.630, coherence
+  0.982; band 4 1.904 against 1.891, coherence 0.936). The reading names the context at 0.917, against FCXP0K's 0.911.
+  The context's bells clear the barrier less often than on 105 and 106: band 5 0.86 in the still row and 0.72 in the
+  phase row, against 0.96-0.99 and 0.84-0.89. The targets spread over more homes (14 and 14, against 8/12 and 6/13).
+- **The gain in information mostly tracks the gain in accuracy.** Ideal-reader errors cut 3 times on 105 (+0.242), 1.7
+  times on 106 (+0.135), not at all on 107 (+0.010), and 5.7 times at 128 back on 105 (+0.130). The exception is 128
+  back on 106: cut 2.4 times, and the organism lost 0.065.
