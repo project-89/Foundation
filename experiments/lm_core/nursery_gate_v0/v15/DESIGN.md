@@ -18046,3 +18046,13 @@ fillers 1.000, 57 of 64 slots in use: valid. By eighth 0.27, 0.21, 0.23, 0.24, 0
 climbing); context share 0.094, largest bell 15.8; 7.6 h on the clock (48 min of it paused, as the fifth). PB3 at 128
 back on 105 (reported): FCXPR3K - FCXP0K = -0.008, so the clock neither helps nor hurts here (well inside the 0.07 run
 spread).
+
+**11.197 (c), the seventh run (20:55; results as they fell).** FCXP0K at 128 back, seed 106: 0.438 against FCXP0's 0.250
+(+0.188); nulls 0.27 and 0.27, contexts and fillers 1.000, but 61 of 64 slots in use: capacity-bound by the line written
+before the runs (at most 60), so reported, not read. By eighth 0.28, 0.27, 0.27, 0.29, 0.26, 0.31, 0.33, 0.41; context
+share 0.095, largest bell 15.8; 7.7 h. **PB1 FAILS as written.** The judge (scratchpad d1197c/judge_1197c.py, written at
+13:12 before any result) needs both seeds valid and at least +0.10. The line holds on 105 (+0.190) and cannot be read on
+106. The lift itself is not missing: +0.188 on 106 is the same size as 105's. So the reading written for a PB1 failure
+("the model's lift does not carry to the organism") does not describe this one. The failure is the slot ceiling (61 of
+64 in use on 106, 57 on 105). Anything further on per-band averages at 128 back is a new test with room for its slots,
+preregistered on its own; this line stays failed. FCXPR3K's 106 (PB3, reported) is still running.
