@@ -18039,3 +18039,10 @@ written before the runs (at most 60), so reported, not read. By eighth 0.30, 0.2
 paused: from 18:28 another session's Blender renders pushed the machine load to about 270 (the level of the earlier
 crashes), so my runs were paused by PID and resumed by a load guard (seeded runs, so the results are unaffected). PB1 is
 FCXP0K's line and waits for its two 128-back runs; this run is half of PB3's 128-back difference.
+
+**11.197 (c), the sixth run (20:49; results as they fell).** FCXP0K at 128 back, seed 105: 0.456 against FCXP0's 0.266
+(+0.190; PB1 asks at least +0.10 on both seeds, so it holds on 105 and waits for 106); nulls 0.26 and 0.27, contexts and
+fillers 1.000, 57 of 64 slots in use: valid. By eighth 0.27, 0.21, 0.23, 0.24, 0.28, 0.31, 0.33, 0.40 (still
+climbing); context share 0.094, largest bell 15.8; 7.6 h on the clock (48 min of it paused, as the fifth). PB3 at 128
+back on 105 (reported): FCXPR3K - FCXP0K = -0.008, so the clock neither helps nor hurts here (well inside the 0.07 run
+spread).
