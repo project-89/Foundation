@@ -18073,3 +18073,12 @@ together, not as a line:
   slot room (128 registers) and its own preregistration.
 
 11.198 (b) (phase bells beside still bells, the model's best arm against the crowding) is running.
+
+**11.198 (b), the first run (22:27; results as they fell).** FCXP0KB at 64 back, seed 106: 0.641 against FCXP0K's 0.505
+(+0.135). PBB1 asks at least -0.05 on all four pairs and PBB2 at least +0.05 on three of them; both hold on this pair.
+Nulls 0.26 and 0.24, contexts and fillers 1.000, 59 of 64 slots in use: valid. By eighth 0.22, 0.21, 0.26, 0.28, 0.36,
+0.43, 0.52, 0.56 (still climbing). The still row hears the context as FCXP0K's one row did (share 0.107 against 0.109);
+largest bell 15.8 (at most 17 by relaxRun_norm_le). Against the phase organ as first built (FCXP0, 0.708 on 106), the
+phase bells win back two-thirds of the per-band crowding cost on this seed (0.708, then 0.505, now 0.641). 5.9 h on the
+clock, 2.1 h of it paused (17 pauses: the render storms and two battery blips), so about 3.8 h running against FCXP0K's
+3.0 h (the second row doubles the bank, and the machine was busier). The other three runs continue.
