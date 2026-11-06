@@ -18176,3 +18176,16 @@ titles and wording only. The four nodes:
 
 The traces' measured advances and cosines agree with these factors; the file calls them measurements, not
 derivations. It makes no claim about accuracy at any depth. The 128-back runs test the prediction above.
+
+**11.200 (a), the first run (03:50; results as they fell).** FCXP0K (the comparator, no phase bells) at 64 back, seed 107:
+0.602; nulls 0.22 and 0.27, contexts and fillers 1.000, but 62 of 64 slots in use: past the validity line (at most 60).
+By eighth 0.21, 0.26, 0.30, 0.30, 0.33, 0.43, 0.50, 0.51 (still climbing). Its one row's context share 0.105. 4.9 h on
+the clock (one 3-minute pause, 23:28-23:31).
+- DV1 asks every run valid, and the judge written before the runs (scratchpad d1200/judge_1200.py, 22:58) applies the
+  line to both arms. So **DV1 FAILS as written**, whatever FCXP0KB reads on 107 and 108. The 107 pair will be reported
+  with the comparator's status beside it, as 11.198 (b) does for 128 back on 106.
+- The claim's launch rule does not read DV1. It reads PBB1 and PBB2 (11.198 (b)) and FCXP0KB's own runs on 105-108, so
+  it stands as written.
+- The comparator sits at the slot line again: two of 11.197 (c)'s eight runs went past it (61, 62). FCXP0KB's four runs
+  so far used 56-59.
+The other three runs of (a) and both 128-back runs of 11.198 (b) have finished training and are being evaluated.
