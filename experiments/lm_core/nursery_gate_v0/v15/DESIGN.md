@@ -18096,3 +18096,42 @@ without per-band averages. Two pairs are in, and both lines hold on both. PBB2 n
 capacity-bound (61 of 64 slots). The judge (scratchpad d1198/judge_1198b.py, written at 14:33 before any result) applies
 the validity line to this study's own runs only, so that pair counts as written. It will be reported with the
 comparator's status beside it.
+
+## 11.200 The 64-back claim with phase bells (preregistered 22:56, before any 128-back result of 11.198 (b))
+
+**Why.** 11.198 (b)'s two 64-back pairs read 0.854 and 0.641 with FCXP0KB, against FCXP0K's 0.612 and 0.505. These are
+the highest 64-back readings the organism has given. The roadmap (11.199) names the 64-back fresh-seed claim as part of
+closing stage 2. Two development seeds that far apart are thin ground for a claim's bar. So two more development seeds
+run first, and the claim's bar and launch rule are fixed now, before them and before 11.198 (b)'s verdict.
+**(a) Two more development seeds (development; runs now).** Arms:
+- FCXP0KB: 11.198 (b)'s command line, snapshot run-e937b5083.
+- FCXP0K: 11.197 (c)'s command line, snapshot run-b5ebe9c57.
+
+Both at 64 back on seeds 107 and 108: 4 runs; vocabulary world (V = 16), a quarter, traced, 64 registers. Runner:
+scratchpad d1200/run_1200a.sh; up to 4 of my lanes beside 11.198 (b)'s two, on the shared cap of 8.
+
+Line DV1 (the 64-back gain replicates): FCXP0KB at least FCXP0K + 0.05 on both seeds, every run valid (11.198 (b)'s
+validity line). Reported: readings, curves, still-row shares, slots, run time.
+**(b) The claim.** FCXP0KB at 64 back with 11.198 (b)'s command line exactly (snapshot run-e937b5083), a quarter,
+traced, on fresh seeds 811-818. These seeds are unused anywhere in DESIGN, the run scripts, the result files or the
+registry.
+
+**Line C64 (written now):** at least 0.60 on at least 6 of the 8 seeds, each run valid:
+- nulls at most 0.35;
+- contexts and fillers at least 0.95;
+- at most 60 of 64 slots in use.
+
+An invalid run counts as a miss. Reported: the mean and the lowest reading; each run's curve, still-row share and
+slots; the run time.
+
+**Launch (decided now).** The claim launches only when both of these hold:
+1. 11.198 (b)'s PBB1 and PBB2 both hold. That study's rule: "phase bells with per-band averages are the far-context
+   candidate, for fresh-seed claims preregistered on their own".
+2. At least 3 of the 4 development seeds (105-108) read at least 0.60 with FCXP0KB, and those runs are valid.
+
+If either fails, the claim does not launch, and the choice goes to Michael. Lanes: up to 8 on the shared cap of 8.
+**What follows.**
+- C64 holds: 64 back is earned on fresh seeds at a quarter, narrowed to the vocabulary world, 64 registers, and phase
+  bells beside still bells with per-band averages. That is not a closure. Closing needs 11.189's rule (every primary
+  mechanism physical or broadcast), audited on its own.
+- C64 fails: reported as it fell, and 64 back stays open.
