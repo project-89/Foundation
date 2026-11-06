@@ -18032,3 +18032,10 @@ FCXP0 0.708); nulls 0.25 and 0.22, contexts and fillers 1.000, but 62 of 64 slot
 written before the runs (at most 60), so reported, not read. By eighth 0.30, 0.24, 0.31, 0.29, 0.38, 0.40, 0.48, 0.57;
 3.2 h. The four 64-back runs are in: PB2 FAILS (FCXP0K -0.055, -0.203); PB3 (reported) +0.089 on 105 and +0.049 on 106
 (capacity-bound). The 128-back runs (PB1) continue; 11.198 (b) starts in the freed lanes.
+
+**11.197 (c), the fifth run (20:48; results as they fell).** FCXPR3K at 128 back, seed 105: 0.448 against FCXP0's 0.266
+(+0.182); nulls 0.20 and 0.24, contexts and fillers 1.000, 55 of 64 slots in use: valid. By eighth 0.21, 0.27, 0.34,
+0.29, 0.23, 0.32, 0.33, 0.37 (still climbing); context share 0.065, largest bell 15.3. 7.6 h on the clock, 48 min of it
+paused: from 18:28 another session's Blender renders pushed the machine load to about 270 (the level of the earlier
+crashes), so my runs were paused by PID and resumed by a load guard (seeded runs, so the results are unaffected). PB1 is
+FCXP0K's line and waits for its two 128-back runs; this run is half of PB3's 128-back difference.
