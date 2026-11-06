@@ -18082,3 +18082,17 @@ largest bell 15.8 (at most 17 by relaxRun_norm_le). Against the phase organ as f
 phase bells win back two-thirds of the per-band crowding cost on this seed (0.708, then 0.505, now 0.641). 5.9 h on the
 clock, 2.1 h of it paused (17 pauses: the render storms and two battery blips), so about 3.8 h running against FCXP0K's
 3.0 h (the second row doubles the bank, and the machine was busier). The other three runs continue.
+
+**11.198 (b), the second run (22:31; results as they fell).** FCXP0KB at 64 back, seed 105: 0.854 against FCXP0K's 0.612
+(+0.242); both lines hold on this pair. Nulls 0.22 and 0.26, contexts and fillers 1.000, 56 of 64 slots in use: valid.
+By eighth 0.25, 0.26, 0.33, 0.31, 0.43, 0.52, 0.72, 0.78 (still climbing steeply). Still-row share 0.108 (FCXP0K's one
+row 0.124); largest bell 15.5. 6.0 h on the clock with the same 2.1 h paused, so about 3.9 h running against 3.0 h.
+This is the highest 64-back reading the organism has given in this task: the phase organ as first built read 0.667 on
+105 and 0.708 on 106 (11.195). At 64 back the two pairs read 0.854 and 0.641 against FCXP0K's 0.612 and 0.505 and
+FCXP0's 0.667 and 0.708. So the phase bells repay the per-band crowding on both seeds, and on 105 go well past the organ
+without per-band averages. Two pairs are in, and both lines hold on both. PBB2 needs one more gain of at least +0.05 at
+128 back; PBB1 needs both 128-back runs valid and at least FCXP0K - 0.05 (0.406 on 105, 0.388 on 106).
+**Noted before the 128-back results.** On 128 back, seed 106, the comparator (FCXP0K, 11.197 (c)'s seventh run) was
+capacity-bound (61 of 64 slots). The judge (scratchpad d1198/judge_1198b.py, written at 14:33 before any result) applies
+the validity line to this study's own runs only, so that pair counts as written. It will be reported with the
+comparator's status beside it.
