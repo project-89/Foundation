@@ -18186,6 +18186,6 @@ the clock (one 3-minute pause, 23:28-23:31).
   with the comparator's status beside it, as 11.198 (b) does for 128 back on 106.
 - The claim's launch rule does not read DV1. It reads PBB1 and PBB2 (11.198 (b)) and FCXP0KB's own runs on 105-108, so
   it stands as written.
-- The comparator sits at the slot line again: two of 11.197 (c)'s eight runs went past it (61, 62). FCXP0KB's four runs
-  so far used 56-59.
+- The comparator sits at the slot line again: two of 11.197 (c)'s eight runs went past it (61, 62). FCXP0KB's two finished runs
+  used 56 and 59.
 The other three runs of (a) and both 128-back runs of 11.198 (b) have finished training and are being evaluated.
