@@ -18280,3 +18280,28 @@ against FCXP0K's 0.456 (+0.130). Nulls 0.24 and 0.27, contexts and fillers 1.000
 - **The gain in information mostly tracks the gain in accuracy.** Ideal-reader errors cut 3 times on 105 (+0.242), 1.7
   times on 106 (+0.135), not at all on 107 (+0.010), and 5.7 times at 128 back on 105 (+0.130). The exception is 128
   back on 106: cut 2.4 times, and the organism lost 0.065.
+
+**11.200 (a), the fourth run and the verdict (04:13; results as they fell).** FCXP0KB at 64 back, seed 108: 0.750 against
+FCXP0K's 0.424 (+0.326). Nulls 0.25 and 0.24, contexts and fillers 1.000, but 61 of 64 slots in use: NOT VALID (one past
+the line). By eighth 0.19, 0.27, 0.31, 0.23, 0.42, 0.49, 0.54, 0.65 (climbing steeply at the end). Still-row share 0.103.
+5.2 h. The phase stamp holds (band 5 0.630 against 0.630, coherence 0.999; band 4 1.885 against 1.891, coherence
+0.995). The reading names the context at 0.969 against FCXP0K's 0.922 (errors cut 2.5 times). Homes per target 8 and 12.
+- **DV1 FAILS** (107's gain +0.010, and an invalid run in each pair). **Launch (2) HOLDS** (3 of 4 valid at least
+  0.60). **Launch (1) FAILED** (PBB1), so **the claim C64 is not launched**; the choice goes to Michael, as written.
+  11.200 (a) is complete.
+- The four development seeds at 64 back:
+
+  | seed | FCXP0KB | FCXP0K | gain | reading names the context (FCXP0KB / FCXP0K) |
+  |---|---|---|---|---|
+  | 105 | 0.854 | 0.612 | +0.242 | 0.979 / 0.935 |
+  | 106 | 0.641 | 0.505 | +0.135 | 0.964 / 0.938 |
+  | 107 | 0.612 | 0.602 (62 slots) | +0.010 | 0.917 / 0.911 |
+  | 108 | 0.750 (61 slots) | 0.424 | +0.326 | 0.969 / 0.922 |
+
+  Means 0.714 against 0.536 (+0.178). The gain follows the gain in what the reading holds, seed by seed.
+- **The slot line binds this world at 64 registers.** Four of the twelve runs in 11.197 (c)'s 128-back comparison,
+  11.198 (b) and 11.200 (a) went past 60 of 64 (61, 62, 63, 61), and three more sat at 59-60. For C64 as written an
+  invalid run is a miss, and one of the four development runs would have been one.
+- **For Michael.** (1) Launch C64 as preregistered, knowing the slot line may take a run or two of the eight. (2) Give
+  the slots room (128 registers) in a development step first, then preregister the claim on fresh seeds. (3) Turn to
+  the readout, where the gap is: the reading names the context 0.92-0.99 at 64 back, and the organism reads 0.61-0.85.
