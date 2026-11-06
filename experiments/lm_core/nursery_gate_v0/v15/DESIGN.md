@@ -18208,3 +18208,40 @@ The other three runs of (a) and both 128-back runs of 11.198 (b) have finished t
 **11.200 (a), the second run (03:51).** FCXP0K at 64 back, seed 108: 0.424; nulls 0.23 and 0.26, contexts and fillers
 1.000, 60 of 64 slots in use (at the line, valid). By eighth 0.23, 0.21, 0.26, 0.27, 0.35, 0.37, 0.43, 0.40. Its one
 row's context share 0.115. 4.8 h.
+
+**11.198 (b) and 11.200 (a), what bounds 64 and 128 back (03:58; reported, no line; scratchpad d1200/info_phase.py and
+mech_phase.py, saved traces only, no simulation).**
+- **The stamp holds at 128 back.** In FCXP0KB's 128-back trace on 106 (T = 129), the previous trial's context bells
+  turn by 1.248 in band 5 against 1.251 predicted (coherence 0.997; weighted cosine +0.318 against +0.315). In band 4
+  they turn by -2.526 against -2.531 (coherence 0.958; cosine -0.783 against -0.819). Band 3 no longer holds the context
+  (coherence 0.16). The still row is less crowded than at 64 back: the previous context keeps a median 0.49 of its
+  band-5 deviation (0.69 at 64 back), and its band-4 deviation changes sign (-0.36).
+- **The context is in the reading; the rows do not read it.** The organism's own reading at each evaluation target was
+  rebuilt from the saved bank state, with the organism's own _read_bells, and matches the stored reading to 1e-7. A
+  nearest-class-mean reader (leave-one-out, 8 contexts, chance 0.125) names the trial's context from it:
+
+  | run | depth, seed | context named by the reading | organism |
+  |---|---|---|---|
+  | FCXP0KB | 64, 105 | 0.979 | 0.854 |
+  | FCXP0KB | 64, 106 | 0.964 | 0.641 |
+  | FCXP0KB | 128, 106 | 0.935 | 0.372 |
+  | FCXP0K | 64, 105 / 106 / 107 / 108 | 0.935 / 0.938 / 0.911 / 0.922 | 0.612 / 0.505 / 0.602 / 0.424 |
+  | FCXP0K | 128, 105 / 106 | 0.943 / 0.841 | 0.456 / 0.438 |
+
+  So at 64 and 128 back, as at 32 back (2026-11-01: decode 0.96, rows fail), the rows bound the organism, not the bells.
+- **The phase bells did what the law says.** They cut the reader's errors 3 times on 105 and 1.7 times on 106 at 64
+  back, and 2.4 times at 128 back on 106 (0.159 to 0.065), as the separation predicted (more at 128 back). The organism
+  turned that into accuracy at 64 back only.
+- **Where the reading's power goes.** Each reading is 66-80% a part common to every trial (the fixed filler sequence's
+  bells at the target), 5-8% context-specific, and the rest noise. The two slowest bands alone name the context as well
+  (0.906-0.977) with a context share three times larger (0.15-0.23), but they get only a third of the reading's power
+  (0.32-0.35). Bands 0-3 name the context at chance at these depths.
+- **The share alone does not rank the arms.** FCXP0KB's context share is a little lower than FCXP0K's on every pair
+  (0.072 against 0.080 at 64 back on 105, where it won by +0.24; 0.050 against 0.061 at 128 back on 106, where it lost).
+  The share law (ReadingBudget; 11.191, where the prior's removal raised the share 2-4 times and learning ran about 4
+  times faster) sets the rows' speed, not what they can reach.
+- **What follows (no claim).** The next lever is the readout, not more memory. Candidates from the canon: a band
+  weighting that gives the slow bands more of the reading at depth (the 11-03 lever; the short-depth guards must hold,
+  since slow bands blur recent contexts, 11.171), and the training budget (11.180: the quarter budget held 32 back).
+  The single-pair -0.05 line at 128 back sits inside the path noise measured in 11.177 (about 0.1 between noise paths
+  at DEPTH 8), so a later no-harm line should compare means over noise paths.
