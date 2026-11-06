@@ -18304,4 +18304,4 @@ the line). By eighth 0.19, 0.27, 0.31, 0.23, 0.42, 0.49, 0.54, 0.65 (climbing st
   invalid run is a miss, and one of the four development runs would have been one.
 - **For Michael.** (1) Launch C64 as preregistered, knowing the slot line may take a run or two of the eight. (2) Give
   the slots room (128 registers) in a development step first, then preregister the claim on fresh seeds. (3) Turn to
-  the readout, where the gap is: the reading names the context 0.92-0.99 at 64 back, and the organism reads 0.61-0.85.
+  the readout, where the gap is: with phase bells the reading names the context 0.92-0.98 at 64 back, and the organism reads 0.61-0.85.
