@@ -18261,3 +18261,7 @@ against FCXP0K's 0.456 (+0.130). Nulls 0.24 and 0.27, contexts and fillers 1.000
   105). The organism follows on 105 (+0.130, slots past the line) but not on 106 (-0.065).
 - The claim C64 stays unlaunched (11.200's launch rule needs PBB1). FCXP0KB at 64 back on 107 and 108 are still being
   evaluated.
+- (04:01) Filing at 128 back, from the runs' own counters: learning searches that end with no accepted home number
+  5,140-5,500 per run at 128 back in both arms, against 290-750 at 64 back (about 4 times as often per presentation).
+  Homes per target at 128 back: FCXP0KB 8/5 (105) and 13/8 (106); FCXP0K 12/5 and 14/14. A filing stress of the depth,
+  not of the phase bells; not studied further here.
