@@ -18160,3 +18160,19 @@ in band 5 and -0.82 in band 4. So the phase row separates the previous trial's c
 back. If the previous trial's context is what limits per-band averages at 128 back, the phase bells' gain over FCXP0K
 there should be no smaller than at 64 back (+0.242, +0.135). A much smaller gain would say the limit at 128 back is
 something else: the context's own fading signal, the phase row's turned fillers (RecurrenceSilence), or the slots.
+
+**11.198 (b), the Lean (00:16; Foundation/Rung0_Substrate/PhaseBellSeparation.lean, c20a3d890 and views 92d996bd9).**
+The phase bells' law is now kernel-checked: 29 theorems, 4 nodes, 1,266 in all; check --strict PASS; standard axioms
+only. It was written from a spec by one agent and reviewed adversarially by another; the reviewer's fixes were to
+titles and wording only. The four nodes:
+- **phasor_phaseRow (the exact stamp).** The phase the reading keeps for a bell n onsets after its strike is the
+  strike's phase advanced by exactly n theta, whatever its decay.
+- **hear_turn_aligned.** A row learned in phase with an entry hears it, turned by psi, at exactly cos psi of what it
+  heard.
+- **separation.** A slot hears the previous trial's context at cs s1 + cp p1 cos(T theta_b): the still part in full,
+  the phase part scaled.
+- **more_separation_128.** On the runs' ladder, the two slowest bands' factors fall from about +0.81 and -0.31 at 64
+  back to +0.31 and -0.82 at 128 back, and their mean from above +0.24 to below -0.24.
+
+The traces' measured advances and cosines agree with these factors; the file calls them measurements, not
+derivations. It makes no claim about accuracy at any depth. The 128-back runs test the prediction above.
