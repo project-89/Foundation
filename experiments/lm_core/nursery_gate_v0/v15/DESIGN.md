@@ -18189,3 +18189,22 @@ the clock (one 3-minute pause, 23:28-23:31).
 - The comparator sits at the slot line again: two of 11.197 (c)'s eight runs went past it (61, 62). FCXP0KB's two finished runs
   used 56 and 59.
 The other three runs of (a) and both 128-back runs of 11.198 (b) have finished training and are being evaluated.
+
+**11.198 (b), the third run (03:51; results as they fell).** FCXP0KB at 128 back, seed 106: 0.372 against FCXP0K's
+0.438 (-0.065). Nulls 0.22 and 0.23, contexts and fillers 1.000, 57 of 64 slots in use: valid. By eighth 0.21, 0.26,
+0.31, 0.30, 0.27, 0.28, 0.28, 0.42 (flat through the middle, then a late rise). Still-row share 0.088 (FCXP0K's one row
+0.095); largest bell 15.78. 11.3 h on the clock against FCXP0K's 7.7 h.
+- PBB1 asks at least -0.05 on all four pairs, so **PBB1 FAILS as written** on this pair, whatever 128 back on 105
+  reads. The comparator on this pair was itself past the slot line (61 of 64, noted at 22:31 before this result); the
+  judge counts the pair as written, and it is reported with that status beside it. As written, "PBB1 fails: they cost
+  in the organism" (at 128 back on 106).
+- The prediction written at 23:03: if the previous trial's context limits per-band averages at 128 back, the gain there
+  should be no smaller than at 64 back. On 106 it fell from +0.135 to -0.065. So on this seed something else limits
+  128 back: the context's own fading signal, the phase row's turned fillers, or the slots. The mechanism check on this
+  run's trace follows.
+- **11.200's launch rule fails at its condition (1)**, which needs both PBB1 and PBB2. So the claim C64 (seeds 811-818)
+  does not launch, and the choice goes to Michael, as written at 22:56.
+
+**11.200 (a), the second run (03:51).** FCXP0K at 64 back, seed 108: 0.424; nulls 0.23 and 0.26, contexts and fillers
+1.000, 60 of 64 slots in use (at the line, valid). By eighth 0.23, 0.21, 0.26, 0.27, 0.35, 0.37, 0.43, 0.40. Its one
+row's context share 0.115. 4.8 h.
