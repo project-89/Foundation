@@ -18245,3 +18245,19 @@ mech_phase.py, saved traces only, no simulation).**
   since slow bands blur recent contexts, 11.171), and the training budget (11.180: the quarter budget held 32 back).
   The single-pair -0.05 line at 128 back sits inside the path noise measured in 11.177 (about 0.1 between noise paths
   at DEPTH 8), so a later no-harm line should compare means over noise paths.
+
+**11.198 (b), the fourth run and the verdict (03:59; results as they fell).** FCXP0KB at 128 back, seed 105: 0.586
+against FCXP0K's 0.456 (+0.130). Nulls 0.24 and 0.27, contexts and fillers 1.000, but 63 of 64 slots in use: NOT VALID
+(past the line). By eighth 0.29, 0.21, 0.25, 0.29, 0.26, 0.35, 0.38, 0.41 (still climbing). Still-row share 0.094
+(FCXP0K's 0.094); largest bell 15.83. 11.4 h on the clock against 7.6 h.
+- **PBB1 FAILS** (106 at -0.065; this run invalid). **PBB2:** the judge written at 14:33 counts the gains without the
+  validity line, so 3 of 4 and it HOLDS as written. Counted on valid runs only, it is 2 of 4. As written, "PBB1 fails:
+  they cost in the organism". In numbers: three gains (+0.242, +0.135, +0.130 with its slots past the line) and one loss
+  (-0.065, inside the path noise of 11.177). 11.198 (b) is complete.
+- The stamp on this trace: band 5 turns 1.251 against 1.251 (coherence 0.998), band 4 -2.559 against -2.531
+  (coherence 0.961). The reading names the context at 0.990 against FCXP0K's 0.943 on this pair (errors cut 5.7
+  times).
+- At 128 back the phase bells raise what the reading holds on both seeds (0.841 to 0.935 on 106, 0.943 to 0.990 on
+  105). The organism follows on 105 (+0.130, slots past the line) but not on 106 (-0.065).
+- The claim C64 stays unlaunched (11.200's launch rule needs PBB1). FCXP0KB at 64 back on 107 and 108 are still being
+  evaluated.
