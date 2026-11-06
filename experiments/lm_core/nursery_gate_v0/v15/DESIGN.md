@@ -18056,3 +18056,20 @@ share 0.095, largest bell 15.8; 7.7 h. **PB1 FAILS as written.** The judge (scra
 ("the model's lift does not carry to the organism") does not describe this one. The failure is the slot ceiling (61 of
 64 in use on 106, 57 on 105). Anything further on per-band averages at 128 back is a new test with room for its slots,
 preregistered on its own; this line stays failed. FCXPR3K's 106 (PB3, reported) is still running.
+
+**11.197 (c), the eighth run and the close (20:57; results as they fell).** FCXPR3K at 128 back, seed 106: 0.367 against
+FCXP0's 0.250 (+0.117); nulls 0.29 and 0.29, contexts and fillers 1.000, 59 of 64 slots in use: valid. By eighth 0.24,
+0.30, 0.24, 0.27, 0.23, 0.29, 0.33, 0.35; context share 0.056, largest bell 15.3; 7.7 h. **11.197 (c) is complete: PB1
+FAILS as written (106 capacity-bound), PB2 FAILS.** PB3 (reported): FCXPR3K - FCXP0K is +0.089 and +0.049 at 64 back
+(the second run capacity-bound) and -0.008 and -0.070 at 128 back (the second against a capacity-bound FCXP0K). Read
+together, not as a line:
+- Per-band averages lift 128 back by about 0.19 on both seeds (0.456 and 0.438 against 0.266 and 0.250). That is far
+  less than the model's lift (11.197 (b): chance to 0.895).
+- They cost at 64 back (-0.055 and -0.203). This is the crowding RecurrenceSilence predicts: under a slow band's own
+  average, the previous trial's context keeps its deviation.
+- The ladder clock on top pays back part of the 64-back crowding and nothing at 128 back. The model's sign was the same
+  at 64 back (+0.037) but positive at 128 back (+0.03).
+- Two of the eight runs went past the 60-slot line (61, 62) and two more reached 59. A further test at 128 back needs
+  slot room (128 registers) and its own preregistration.
+
+11.198 (b) (phase bells beside still bells, the model's best arm against the crowding) is running.
