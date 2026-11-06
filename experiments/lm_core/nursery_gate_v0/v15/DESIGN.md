@@ -18135,3 +18135,28 @@ If either fails, the claim does not launch, and the choice goes to Michael. Lane
   bells beside still bells with per-band averages. That is not a closure. Closing needs 11.189's rule (every primary
   mechanism physical or broadcast), audited on its own.
 - C64 fails: reported as it fell, and 64 back stays open.
+
+**11.198 (b), the mechanism in the traces (23:03; reported, no line; scratchpad d1200/mech_phase.py, saved traces only).**
+Between consecutive evaluation targets (both captured before the target's onset turn), the phase row turns the previous
+trial's context bells by exactly 65 theta_b (T = DEPTH + 1 = 65 onsets) in the bands that still hold the context at 64
+back:
+- band 5: 0.629-0.630 against 0.630 predicted, coherence 0.999;
+- band 4: 1.892-1.893 against 1.891, coherence 0.995;
+- band 3: -0.632 and -0.542 against -0.611, coherence 0.77-0.79;
+- bands 0-2: hold no context 64 back (coherence 0.03-0.09).
+
+So a row that learned that context one trial earlier hears its phase row scaled by cos(65 theta_b): +0.81 in band 5
+and -0.31 in band 4 (measured, reading-weighted: +0.808; -0.313 and -0.315, on both seeds).
+
+The still row carries the crowding. One trial later the previous context keeps a median 0.64-0.69 of its deviation in
+band 5 and 0.27-0.31 in band 4.
+
+Counting misses by route (whether they follow the previous trial's context) needs each answering slot's action. The
+trace keeps only the slot, and two rebuilds from training rewards failed the sanity check against the runs' own
+accuracy (they gave 0.62 and 0.95 against 0.854), so no count is reported.
+
+**Prediction, written before the 128-back results.** At 128 back (T = 129) the same law gives cos(129 theta_b) = +0.31
+in band 5 and -0.82 in band 4. So the phase row separates the previous trial's context more at 128 back than at 64
+back. If the previous trial's context is what limits per-band averages at 128 back, the phase bells' gain over FCXP0K
+there should be no smaller than at 64 back (+0.242, +0.135). A much smaller gain would say the limit at 128 back is
+something else: the context's own fading signal, the phase row's turned fillers (RecurrenceSilence), or the slots.
