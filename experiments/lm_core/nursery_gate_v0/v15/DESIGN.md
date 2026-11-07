@@ -18956,3 +18956,43 @@ They answer, with no line:
 - whether the line costs or helps at K = 32 and at 32 back, seed for seed;
 - whether seed 106's class-3 misfiling at K = 32 is the line's;
 - homes per target and the filing F at 32 back without the line (11.203 (a)'s 6.5 and 5.5 have no reference).
+
+## 11.206 The family-size law and the race, in Lean; the spread screen; a prediction for BL3 (no run; written before any 64-back result of 11.203 (a); 06:01)
+
+**Lean in progress (two agents, from specs; scratchpad lean_1206a and lean_1206b).** Neither is integrated yet.
+- FamilySpread.lean, the family-size law: the sibling search with marks that spread (worst-case race, permanent
+  marks).
+  - Spread confined to the answer class gives SiblingSearch's ideal exactly, so the fold bound holds.
+  - Full spread gives one home per answer switch: families grow without bound.
+  - Every extra home is paid for by a harmful mark (a memory marked where its answer is right).
+  - With the bias line, a mark from an empty row spreads only where the centered overlap is at least theta/(eta
+    (1 - c)): 3/4 as built (c = 3/5). Without the line the threshold is 3/10 on raw overlaps (MarkingSpread). From a
+    row with match m and context-part match p, the threshold is (p + theta)/(eta (1 + m)(1 - c)): 0.52 at m = 9/20,
+    p = 0.
+- RaceLead.lean, the race as a theorem (the atlas's c8, "no file proves the race"):
+  - under exchange-symmetric inhibition the largest drive leads at every instant from a fair start;
+  - bounded noise below half the margin cannot flip it;
+  - an incumbent ahead by more than Delta/mu keeps the race against a challenger stronger by Delta.
+
+**The spread screen (d1203/spread_1203.py; saved traces of FCXP0KB at 64 back, 8 runs: R128 105-108 and 64 registers
+105-108; reported, no line).** Pairs of evaluation readings of one target whose contexts want different answers (the
+world: target t after context k wants perm_t[k mod 4]):
+- Raw, as the rows read them without the line: mean overlap 0.61-0.74; at or above 3/10: 100% on every run. Every
+  failure's mark spreads to every context that wants another answer: MarkingSpread's regime, the families of 11.202.
+- Centered on the target's usual reading, as the line's marks read them: mean -0.024 to -0.035 (ProtectedShare's
+  -B/(n - 1)); 99th percentile 0.34-0.51; maximum 0.58-0.72. At or above 3/4: 0 on every run. At or above 0.52: 0.03%
+  to 0.82%.
+- Same-answer pairs, centered: mean +0.06 to +0.09. A mark there is harmless (the memory is wrong there too).
+
+**Prediction for 11.203 (a), written now, before its 64-back results.**
+- BL3 holds. With the line, harmful spread almost never happens (FamilySpread's confined case), so the families fall
+  toward the fold bound (4) plus the duplicates that are not spread marks: memories born while answers were still
+  being learned, and stale marks. At 32 back with the line those came to 1.5-2.5 homes per target (6.5 and 5.5, not
+  paired). Expected at 64 back: 4.5-7 homes per target, against FCXP0KB's 11.9.
+- BL1: if the families halve, each home gets about twice the writes. On 11.202's ladder that is worth +0.15 to +0.20
+  for the race-credited reader, which ran about 0.1 above the organism at the organism's own count. Expected mean
+  0.75-0.85 (line 0.740). This is less certain than BL3: the line also weakens the protection (c = 0.6 against cStar
+  0.54-0.58), which can add revisions.
+- If BL3 fails, spread marks are not the families' main source at 64 back. The duplicates not made by spread then
+  set the families, and FamilySpread's accounting (every extra home paid by a harmful mark) is the test to run on the
+  traces.
