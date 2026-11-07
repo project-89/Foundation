@@ -18473,3 +18473,44 @@ ProtectedShare's model (shared share minus s^2/7 for 8 contexts).
     protecting. The design for after this test if the band lever is spent.
 - Validation: S1 measures the shares and overlaps that ProtectedShare's identities predict. After the runs, learning
   speed against the share (ReadingBudget) is checked on the curves.
+
+**11.202, the screen (results as they fell; 23:49; ~/workspace/foundation-runs/d1202: screen_1202.py, .out, .json).
+S0 FAILS and S1 finds no gain under the floor: the arm is not run. C64R (11.201 (b)) launches tonight as approved, if
+L1 and L2 hold.**
+- S0, the diagnosis: 10 runs (FCXPR3K's two left out: its reading is complex and the trace kept only the real part).
+  Spearman rho between the context share s^2 and evaluation accuracy is 0.170 (p 0.64); the line was 0.4. The share is
+  low in every run and varies little (0.057-0.080), while accuracy spans 0.424-0.854. So the share does not explain the
+  spread between runs at 64 back: something else does (filing, below).
+- A validation of the model behind ProtectedShare: on all 10 runs the measured mean overlap between readings of
+  different contexts equals the shared share minus s^2/7 to three decimals (for balanced contexts this is an exact
+  identity of the means: centered_pair_sum's law). The protection can be read straight off the shares.
+- S1, the bands (FCXP0KB, 64 back, 105-108). The protection and the context live in different bands:
+  - bands 0-3: shared 0.79-0.98, context share at most 0.006 (the fillers' echo, nothing else);
+  - band 4: context 0.19-0.28, shared 0.23-0.49; band 5: context 0.14-0.15, shared 0.17-0.20.
+- S1, the grid (means over the four runs):
+
+| q | s^2 | x s^2(0) | shared | within | overlap | decode |
+|---|---|---|---|---|---|---|
+| 0 | 0.0642 | 1.00 | 0.705 | 0.231 | 0.696 | 0.957 |
+| 0.25 | 0.1215 | 1.89 | 0.449 | 0.430 | 0.432 | 0.923 |
+| 0.5 | 0.1471 | 2.29 | 0.298 | 0.555 | 0.277 | 0.875 |
+| 1 | 0.1502 | 2.34 | 0.209 | 0.641 | 0.188 | 0.779 |
+| 2 | 0.1444 | 2.25 | 0.188 | 0.667 | 0.168 | 0.712 |
+
+  The first step already falls under the overlap floor (0.432 < 0.53), and no grid point lies between: q* none, as the
+  rule was written. The slow bands also bring the older trials' variance (within 0.23 to 0.67), and the decode falls.
+- ProtectedShare's two-group law, computed from each run's measured bands (fast 0-3, slow 4-5): the share at overlap
+  0.53 is 0.105, 0.099, 0.113, 0.115 on 105-108: 1.46-1.98 times today's (mean about 1.7). That is the band lever's
+  ceiling under the protection, whatever the gains. By ReadingBudget it would cut the writes by at most that factor.
+  The bands' share mediant reproduces the whole reading's share to 3-4 decimals (ReadingBudget Part D, measured).
+- Reported, 128 back (FCXP0KB 105, 106): the context is in band 5 alone (0.26); s^2 rises 5x by q 2 with the decode
+  kept (0.96-0.97), but the overlap falls under 0.53 by q 0.25 (0.528); the two-group ceiling there is 2.1-2.6x.
+- Reading: the fillers' echo does two jobs, carried by different bands. Bands 0-3 protect sure answers (the overlap)
+  and carry no context; bands 4-5 carry the context and little protection. Reweighting trades one for the other along
+  a straight line, so the band lever is spent near 1.7x. Two consequences:
+  - the bias line (ProtectedShare Part D) is the design that separates the jobs (protection by a designed constant
+    input, marks judged on the context part alone, local);
+  - S0 points away from the share as the cause of the run-to-run spread. Next, post hoc and reported: homes per target
+    and filing against accuracy on the same 10 runs.
+- Tonight's lanes: C64R (11.201 (b)) when 11.201 (a) is complete and L1 and L2 hold. The read_pool_prior < 0 option is
+  not built (nothing would use it).
