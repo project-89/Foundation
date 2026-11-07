@@ -18634,3 +18634,20 @@ lanes, or has not launched, and after the twin passes.
   then elsewhere, reported as it fell.
 - BL3 fails: the marks still spread, so the model's assumption fails in the organism. Diagnosed from the traces.
 - A guard fails: no claim with the line; reported.
+
+**ProtectedShare, integrated (00:39; ef428c318, views 7b4884630; 1,276 nodes; gen_views gates and check --strict PASS).**
+Written by an agent from the spec (scratchpad lean_1202), reviewed, and compiled again independently. 41 theorems,
+standard axioms only (propext, Classical.choice, Quot.sound). The deviations from the spec, each a correction:
+- bias_separates needs c strictly above cStar. At c = cStar exactly, with the pair at the mean overlap, m = theta and
+  the match at M, the full match ends exactly at the bar, where a failure still counts.
+- Its fall bound needs the pair's centered overlap at least the mean, -Bc/(n-1); a regular simplex is at equality, and
+  a pair below the mean falls less. It also needs theta <= M (true as built: 3/20 <= 9/20).
+- protected_share_bound needs no Omega >= 0 (protected_share_iff is an exact equivalence), and share_headroom needs n >= 2.
+Added beyond the spec:
+- bias_dominates: the as-built reading is the bias reading at c = Gamma, so a protected one has cStar <= Gamma, and the
+  line at cStar keeps the protection with at least its share;
+- bias_share_eq: the line's share is (1 - rho) Bc / (1 + Bc/(n-1)), and it rises with Bc. Raising the centered
+  reading's own share no longer spends the protection.
+The agent's arithmetic at 11.202's means (Gamma 0.705, s^2 0.0642, Omega 0.231): cStar about 0.536 and the line's
+share about 0.101 (x1.57), near the band lever's ceiling (x1.7). The line's gain at 64 back is the local marks, not the
+share, which is what 11.203 (a)'s BL3 measures.
