@@ -18531,3 +18531,62 @@ its rewarded trials in the last eighth of training).
   the sibling search's bound, while the protection moves to a designed constant input. It is the next design; its Lean
   is being written (scratchpad lean_1202) before any code.
 - The run for tonight is C64R, as the screen's rule sends it (runner_b PID 93915 waits for 11.201 (a) and its judge).
+
+## 11.203 The bias line: the protection by design, the marks kept local (design from Lean; to build, off by default; development; 00:18)
+
+**Why.** 11.202's post hoc found where the 64-back loss is. Wrong-class homes win the race (0.12-0.51 of evaluation
+targets). Families hold 8.5-13.5 homes per target where SiblingSearch's fold bound allows 4 (one per answer), and runs
+with more homes do worse. MarkingSpread names the cause:
+- The fillers' echo makes readings of different contexts overlap by 0.65-0.78.
+- From overlap 0.3 on, one failure write marks a memory in every context (organism_marks).
+- So the fold bound's assumption fails: it needs a sibling marked only where its answer is wrong. Every sibling ends
+  up marked, and spares are born.
+- The same overlap protects sure answers (as_built_protects).
+- row_center removed it: marks stayed local, but the protection went with it, and the organism failed (11.143; 11.181:
+  C 0.229, FCC 0.258; centered_failure_raises).
+
+ProtectedShare (written tonight; integration under way) proves a reading can have both:
+- A designed constant input, the bias line, carries the overlap.
+- The rest of the reading is centered.
+- Marks are judged on the context part alone.
+- bias_separates: a counted failure never lowers another context's context-part match, so marks stay local. The full
+  match there falls by at least eta (1 + theta) biasOverlap, so for c > cStar the next misrouted failure is not counted
+  and the gate cannot open.
+- bias_dominates: today's reading is itself the bias reading at c = Gamma (0.66-0.79). At c = cStar the line keeps the
+  protection with at least today's share (x1.57 at 11.202's means).
+
+The band screen showed the share alone does not separate runs; this design goes at the family growth, the measured
+driver, and lifts the share as a side effect.
+
+**The mechanism (organism.py; options off by default; to build).**
+- `bias_line` c (None as built; needs row_center > 0). Each slot's row gains one weight w_b on a constant input. The
+  slot's onset reading is x = (sqrt(1 - c) unit(a - abar_m), sqrt c): row_center's centered reading (its own slow
+  average subtracted, its own bells zeroed), scaled, plus the line.
+- The full match is r = sqrt(1 - c) W . unit(a - abar_m) + sqrt(c) w_b; the context part is r_ctx, the first term.
+- The race's gain (the bar rule's lift and drop) and every count against an answer read r: the sibling search's
+  "unproven" test, the gate.
+- The marks read r_ctx: the drop recruit_exclude reads ("the marked sit the race out").
+- Every row write (the delta rule, family credit) writes the whole x:
+  - w_b += eta (y - r) sqrt c;
+  - W += eta (y - r) sqrt(1 - c) unit(a - abar_m);
+  - a newborn's w_b starts at 0.
+- row_center extended to complex rows (phase bells): r_ctx = Re(conj(W) . X), as the uncentered match does (11.198).
+- c = 0.6, above cStar(12/23, Bc, n) for every Bc in [0, 1] when n >= 8 (cStar <= 0.582 there): the theorem's
+  condition holds whatever the share. The tau of row_center as 11.181's: 32.
+- Physics:
+  - the line is a tonic input to each slot, one synapse written by the same three-factor rule;
+  - the centering is row_center's presynaptic covariance term (Sejnowski 1977);
+  - the recruitment quench reads the context synapses' drive;
+  - nothing new is broadcast.
+
+**Predictions (from Lean, written before any run).**
+- P1, the fold (SiblingSearch.fold_bound, with marks local by bias_separates): target homes in the last quarter near
+  4-6 per target (today 8.5-13.5; above 4 only by memories born while unsure, the fold bound's SCOPE).
+- P2, the filing: more evaluation targets filed to a home of their class (today 0.49-0.88), and accuracy with it
+  (11.202: Spearman 0.87).
+- P3, the protection: sure answers are not cleared by misrouted failures more often than as built.
+- P4, the share: the context's share of what the rows read rises about x1.5-1.6 (bias_gain at 11.202's means).
+
+**The test (preregistered with its lines when built and twinned; it runs when C64R frees the lanes).** FCXPB1 =
+FCXP0KB + row_center 32 + bias_line 0.6: 64 back, vocabulary world, a quarter, 128 registers (bank 1536), traced,
+seeds 105-108. Paired with 11.201 (a)'s FCXP0KB. Guards: K = 32 and 32 back on two seeds each.
