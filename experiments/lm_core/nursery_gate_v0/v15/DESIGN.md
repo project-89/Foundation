@@ -19250,3 +19250,7 @@ same worlds and seeds, at 128 registers, then FCXPB1 with the line:
   target 32. It is a seed-level failure of the K = 32 world, one class at a time.
 - Read with 11.203 (a)'s 64-back pairs: the line works at 32 back. At 64 back its gains pile every sibling onto the
   floor, which is what 11.207 addresses.
+
+**11.207, the twin (09:59).** The twin suite (test_twin.py, test_harness_twin.py) on snapshot run-ff1cde644: 15 passed in
+13.6 min. With the options off, the build is bit-identical. 11.207 (a) started at 09:58:45 (d1207/run_1207a.sh), with the
+four 64-back runs first, then the guards as lanes free. C64C's runner (run_1207b.sh) waits for the four.
