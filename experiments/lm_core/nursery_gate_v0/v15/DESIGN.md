@@ -18746,3 +18746,15 @@ that, fewer writes per home.
 nulls 0.24 and 0.22, contexts and fillers 1.000, 66 of 128 slots: valid. Still-row share 0.110. By eighth 0.32, 0.22,
 0.31, 0.35, 0.38, 0.40, 0.45, 0.62: climbing steeply at the end. 7.9 h. Against FCXP0K on 106: +0.167. L1 so far: 1 hit
 of 2 in (105 at 0.497 missed), so it needs both 107 and 108 at or above 0.60 and valid.
+
+**11.201 (a), the seventh run, and L1 FAILS (01:36).** FCXP0KB at 128 registers, 64 back, seed 107: 0.526 (at 64
+registers 0.612); nulls 0.26 and 0.27, contexts and fillers 1.000, 67 of 128 slots: valid. Still-row share 0.080. By
+eighth 0.22, 0.21, 0.20, 0.23, 0.23, 0.30, 0.33, 0.36: slow. 7.9 h. Against FCXP0K on 107: +0.070.
+- **L1 FAILS as written.** FCXP0KB reaches 0.60 and is valid on 1 of 3 seeds (105 0.497, 106 0.797, 107 0.526), so
+  even a hit on 108 gives 2 of 4 where 3 are needed. By 11.201's rule, C64R is NOT launched (run_1201b.sh stops on the
+  judge's "LAUNCH (b): NO" once 108 is in). There is no claim at 64 back; it stays open, reported as it fell.
+- By 11.203 (a)'s rule, written before this result, the bias-line test starts in the freed lanes as soon as C64R has
+  not launched, that is, tonight once 108 finishes. Its lines are unchanged.
+- At 128 registers, against 64, the phase-bell arm moved per seed by -0.357, +0.156 and -0.086; the comparator by
+  -0.073, +0.125, -0.146 and +0.204. The spread between seeds is larger than any arm effect, and 11.202's post hoc puts
+  the spread in the filing.
