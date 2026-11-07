@@ -18758,3 +18758,29 @@ eighth 0.22, 0.21, 0.20, 0.23, 0.23, 0.30, 0.33, 0.36: slow. 7.9 h. Against FCXP
 - At 128 registers, against 64, the phase-bell arm moved per seed by -0.357, +0.156 and -0.086; the comparator by
   -0.073, +0.125, -0.146 and +0.204. The spread between seeds is larger than any arm effect, and 11.202's post hoc puts
   the spread in the filing.
+
+**11.201 (a) COMPLETE (01:38; d1201/judge_1201_a.out). L1 FAILS, L2 HOLDS: C64R is not launched.**
+
+| seed | FCXP0KB (phase bells) | FCXP0K | difference | FCXP0KB at 64 registers |
+|---|---|---|---|---|
+| 105 | 0.497 | 0.539 | -0.042 | 0.854 |
+| 106 | 0.797 | 0.630 | +0.167 | 0.641 |
+| 107 | 0.526 | 0.456 | +0.070 | 0.612 |
+| 108 | 0.740 | 0.628 | +0.112 | 0.750 |
+| mean | 0.640 | 0.563 | +0.077 | 0.714 |
+
+- Every run is valid: nulls 0.22-0.27, contexts and fillers 0.997-1.000, 61-73 of 128 slots. The slot line did not
+  bind, as expected.
+- L1 FAILS: 2 of 4 at least 0.60 and valid, where 3 were needed. L2 HOLDS: the phase bells beat the comparator by
+  +0.077 on average and on 3 of 4 seeds. By 11.201's rule there is no claim: 64 back stays open in development,
+  reported as it fell.
+- Expected (written before the runs): "FCXP0KB reads near its 64-register readings (0.61-0.85)". It did on 106 and 108;
+  105 fell from 0.854 to 0.497 and 107 from 0.612 to 0.526. The risk written beside it ("with spares always free, the
+  organism may file the targets into more homes and lose some of the gain") describes 105: its homes per target went
+  from 8.5 to 11.5.
+- Curves: every FCXP0KB run was still climbing at the end (last eighths 0.51-0.54, 0.45-0.62, 0.33-0.36, 0.53-0.61).
+  The quarter budget leaves the readout short of writes (11.202's ladder).
+- Reading: room for the slots changes little on average (FCXP0KB 0.640 at 128 registers against 0.714 at 64; FCXP0K
+  0.563 against 0.536). The phase bells' gain over the comparator is kept (+0.077 against +0.178 at 64 registers). The
+  seed spread (0.50-0.80) is larger than any arm effect, and 11.202's post hoc puts it in the filing.
+- Next, by the rules written before this result: 11.203 (a), the bias line, starts in the freed lanes now.
