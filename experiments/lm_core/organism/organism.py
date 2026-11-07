@@ -889,6 +889,14 @@ BOOST_SCOPES = ("lit", "own")
 #   protection for c above cStar (<= 0.582 for 8 or more contexts at the as-built threshold 12/23). With phase bells
 #   the centered match is Re(conj(W) . x). Physics: a tonic input line to each slot through one synapse written by
 #   the same three-factor rule; the recruitment quench reads the context synapses' drive.
+# `line_race` "context" (11.207; None as built; needs bias_line): THE RACE READS THE ROWS' CONTEXT PART. With the line
+#   alone (None) the full match sets the race's gain. 11.203 (a)'s four 64-back pairs: every sibling's full match sat at
+#   or below -0.30, on the bar rule's floor, where their gains are equal and the race is a coin flip (RaceNoise); 0.235
+#   of the evaluation targets were lost in such ties, with the rows ranking the right home first in 0.81 of them.
+#   "context": the bar rule's lift and drop for the race's gain read the context part sqrt(1 - c) W . unit(a - abar_m)
+#   alone, the part that tells contexts apart. Every count against an answer (the unproven test, the home of a failure,
+#   the mismatch, the usual match, family credit) keeps the full match, where the protection lives
+#   (ProtectedShare.bias_separates), and the marks keep the context part as with the line alone.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -1281,6 +1289,8 @@ class Organism:
     strike_recovery = 50.0
     row_center = 0.0
     bias_line = None
+    line_race = None
+    _gain_match_ctx = None
     _row_mean = None
     _row_x = None
     _row_family = None
@@ -1319,7 +1329,7 @@ class Organism:
                  read_value="hard", read_pool_prior=0.0, recency_break=None, row_tie=None, family_credit=None,
                  recruit_guard=None, count_births=False, adapt_clock=None, bank_temperature=None, bank_strike="relax",
                  phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False,
-                 phase_bells=None, bias_line=None):
+                 phase_bells=None, bias_line=None, line_race=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1642,6 +1652,9 @@ class Organism:
             raise ValueError("bias_line must be None or in (0, 1), with row_center > 0, row_rule 'delta' and gain_rule "
                              "'bar' (11.203)")
         self.bias_line = None if bias_line is None else float(bias_line)
+        if line_race not in (None, "context") or (line_race is not None and self.bias_line is None):
+            raise ValueError("line_race must be None or 'context' (with bias_line, 11.207)")
+        self.line_race = line_race                                          # `line_race` above (11.207)
         if self._complex_rows and (getattr(self, "read_pool", None) is None or getattr(self, "row_tie", None) is not None
                                 or (self.row_center > 0.0 and self.bias_line is None)
                                 or getattr(self, "claim_bells", 0.0) > 0.0 or getattr(self, "class_chord", 0.0) > 0.0
@@ -3043,17 +3056,21 @@ class Organism:
             match = (np.real(body.ctx_w.conj() @ a) if self._complex_rows   # Re(conj(w) . a) (11.193, 11.198)
                      else body.ctx_w @ a)                   # own bells are zero in every row
         self._gain_match = match
+        self._gain_match_ctx = match_ctx                    # `bias_line` (11.203): the context part, for the trace
         if getattr(self, "place_judge", None) is not None or getattr(self, "row_fail", "all") in ("sure_place", "place"):
             self._onset_a = np.array(a, dtype=float)        # `place_judge` (11.156), row_fail "sure_place": the place
         g = self.context_gain
         if getattr(self, "gain_rule", "usual") == "bar":          # THE FOLD (GAIN_RULES above)
             theta, n, up = self.gain_bar, self.gain_neutral, self.gain_up
             w = 1.0 - theta if getattr(self, "gain_ramp", None) is None else self.gain_ramp
-            lift = np.clip((match - theta) / w, 0.0, 1.0)
-            drop = np.clip((-match - theta) / w, 0.0, 1.0)
+            race = match                                             # the match the race's gain reads
+            if match_ctx is not None and getattr(self, "line_race", None) == "context":   # `line_race` above (11.207)
+                race = match_ctx
+            lift = np.clip((race - theta) / w, 0.0, 1.0)
+            drop = np.clip((-race - theta) / w, 0.0, 1.0)
             slot_gain = n + (1.0 + up - n) * lift - (n - (1.0 - g)) * drop
             if getattr(self, "deep_floor", None) is not None:       # `deep_floor` above (d358)
-                deep = np.clip((-match - self.deep_bar) / self.deep_ramp, 0.0, 1.0)
+                deep = np.clip((-race - self.deep_bar) / self.deep_ramp, 0.0, 1.0)
                 slot_gain = slot_gain - ((1.0 - g) - self.deep_floor) * deep
             if match_ctx is not None:                                # `bias_line` (11.203): marks read the context part
                 drop = np.clip((-match_ctx - theta) / w, 0.0, 1.0)

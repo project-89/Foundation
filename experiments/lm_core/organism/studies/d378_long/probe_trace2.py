@@ -32,7 +32,7 @@ n_eval = K * T * hw.EVAL_PER_COMBO
 L = depth + 1                                    # presentations per trial
 _make = gate.make_organism
 rec = {"pres": [], "tgt": [], "reading": [], "reading_ctx": [], "match_all": [], "match_trial": [], "roles": [],
-       "z_eval": [], "m_eval": []}
+       "z_eval": [], "m_eval": [], "bias_w": [], "match_ctx": []}
 
 
 def make(config, world, s, tag):
@@ -98,6 +98,11 @@ def make(config, world, s, tag):
             if (trial >= n_train or trial % 4 == 0) and match.size == R:
                 rec["match_all"].append(match.astype(np.float32))
                 rec["match_trial"].append(trial)
+                bw = getattr(org.body, "bias_w", None)      # bias_line (11.203): each row's line weight at the onset
+                mc = getattr(org, "_gain_match_ctx", None)   # ... and the context part of its match (11.207)
+                if bw is not None and mc is not None:
+                    rec["bias_w"].append(np.asarray(bw, np.float32).copy())
+                    rec["match_ctx"].append(np.asarray(mc, np.float32).copy())
                 role = np.zeros(R, np.int8)           # 0 other, 1 a filler home, 2 the context home, 3 the target home
                 for fh in state["fill_homes"]:
                     role[fh] = 1
@@ -121,6 +126,8 @@ def make(config, world, s, tag):
 gate.make_organism = make
 hw.main(seed, K, depth, out, per_combo, extra)
 tg = rec["tgt"]
+line = {} if not rec["bias_w"] else {"bias_w": np.array(rec["bias_w"], np.float32),       # bias_line runs only
+                                     "match_ctx": np.array(rec["match_ctx"], np.float32)}
 np.savez_compressed(
     out + ".trace.npz",
     pres=np.array(rec["pres"], dtype=float),
@@ -132,5 +139,5 @@ np.savez_compressed(
     meta=np.array([seed, depth, per_combo, n_train, n_eval]),
     match_all=np.array(rec["match_all"], np.float32), match_trial=np.array(rec["match_trial"]),
     roles=np.array(rec["roles"], np.int8), z_eval=np.array(rec["z_eval"], np.complex64),
-    m_eval=np.array(rec["m_eval"], np.float32))
+    m_eval=np.array(rec["m_eval"], np.float32), **line)
 print("trace", out + ".trace.npz", "presentations", len(rec["pres"]), "targets", len(tg))
