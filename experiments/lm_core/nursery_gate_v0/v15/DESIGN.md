@@ -18900,3 +18900,17 @@ organism no longer needs the harness's per-outcome clock. Cost: about 1.3x today
   keep two cycle lengths and leave step 2 approximate.
 - Whether the pacemaker should be one global unit (11.54) or one per region.
 - When the bias line (11.203) and the 64-back work pause for this.
+
+**11.203 (a), the first three runs (05:45; results as they fell).** FCXPB1 (the bias line) at 128 registers:
+- GD, 32 back: 0.839 (seed 105) and 0.938 (106). Nulls 0.23/0.27 and 0.26/0.28, contexts and fillers 1.000, 41 and
+  39 slots: valid. GD HOLDS (line 0.80). The reference written with the line, FCXP0 at 64 registers (0.828, 0.865,
+  11.195), is not a paired arm.
+- Reported there: homes per target 6.5 and 5.5; filing F 0.878 and 0.969 (wrong home 0.122 and 0.031). By eighth,
+  105: 0.22 0.29 0.44 0.58 0.60 0.67 0.76 0.85; 106: 0.29 0.37 0.49 0.56 0.64 0.70 0.80 0.91. Both still climbing.
+  No 32-back run without the line is traced at 128 registers, so these counts do not test BL3, which is at 64 back.
+- GK, K = 32, seed 106: 0.913 (line 0.90), nulls 0.26/0.24, 85 slots: ok, narrowly (FCXP0 at 64 registers was 1.000
+  there, 11.191, again not paired). Its errors are one class: the class-3 contexts (3, 7, ..., 31) with target 32 score
+  0.125-0.958 (mean 0.43), and 16_33 0.50; every other combo is at least 0.875. That is the signature of one home filed
+  wrong, not of a spread.
+- Seed 105 of K = 32 has trained (context 0.997, target 0.942 in training) and is evaluating. GK waits for it. The
+  four 64-back runs are training.
