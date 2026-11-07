@@ -19448,3 +19448,8 @@ Reported:
   constants re-derived per cycle and step 2 (slow variables in time).
 - A line fails: the cycle is redesigned where the extra time hurts, not accepted. The candidates are the failed items'
   learn phase, the evaluation's tuning window and learn phase, and the elapsed-time windows that now see longer items.
+
+**11.208, the twin (15:09).** The twin suite (test_twin.py, test_harness_twin.py) ran on slim snapshot run-3be1b12bb: 15
+passed in 15.6 min. With the option off the build is bit-identical. 11.208 (a) stage A started at 15:08:45
+(d1208/run_1208a.sh), the 32-back pair on seed 105 first, then the Gate, then the rest as lanes free under the shared cap
+of 8 (11.207's four 64-back runs hold four lanes until about 18:00).
