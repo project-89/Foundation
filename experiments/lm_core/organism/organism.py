@@ -129,7 +129,7 @@ from typing import NamedTuple
 import numpy as np
 
 from . import keys
-from .body import (EXCITABILITY_HIDDEN, EXCITABILITY_IO, TEMP, Body, enforce_coupling_rules_on, pair_correlations,
+from .body import (DT, EXCITABILITY_HIDDEN, EXCITABILITY_IO, TEMP, Body, enforce_coupling_rules_on, pair_correlations,
                    random_start_state, read_mouth)
 from .filing import (ACCEPT_BAR_MATURE, HOLD, KEEP, MATURE_AFTER, MATURITIES, REFILE, Filing,
                      own_cue_median_match)
@@ -908,6 +908,12 @@ BOOST_SCOPES = ("lit", "own")
 #   learning runs' frozen inhibition and held bank. An evaluation's windows use the evaluation's noise generator. Extra
 #   races (novelty, recruitment, refiling) still add their own gap and race. The constants calibrated per presentation
 #   (PRESENTATION_TU, ADAPT_HELD) are unchanged: with one cycle they become exact multiples, re-derived in a later step.
+#   "exact" (11.209): the uniform cycle, with those constants derived from it. A presentation is the cycle, T = (gap +
+#   race + tune + recall + 2 learn) x DT (35 time units at v15's timing), and the bells ring during T less the two held
+#   learning runs (19 of 35 when the context is held, context_weight > 0; all of T otherwise), so ADAPT_HELD = T / that
+#   (35/19). Every conversion from presentations to time units (the bells' rates, the bank's slow mean, the claim
+#   bells, surprise, recency, the strike resource, the fair chance's default gap) and the per-band clocks then use the
+#   cycle's own numbers. Physics: the same leaky integrators, on the one pacemaker's period.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -1453,6 +1459,12 @@ class Organism:
             raise ValueError("phase_bells needs bank_source 'slots', one angle per rate band and the relaxing strike, "
                              "without phase_tick, read_phase, bell_omega or bank_copies (it brings its own row)")
         self.phase_bells = None if phase_bells is None else tuple(float(t) for t in phase_bells)   # (11.198)
+        self._p_tu, self._adapt_held = PRESENTATION_TU, ADAPT_HELD     # `cycle` "exact" above (11.209), before the bank
+        if cycle == "exact":
+            t = self.timing
+            self._p_tu = (t.gap + t.race + t.tune + t.recall + 2 * t.learn) * DT
+            held = 2 * t.learn * DT if float(context_weight) > 0.0 else 0.0
+            self._adapt_held = self._p_tu / (self._p_tu - held)
         if self.bank:
             default = {"hidden": BANK_GAIN_HIDDEN, "slots": BANK_CHANNEL}.get(bank_source, BANK_GAIN)
             gain = default if bank_gain is None else float(bank_gain)
@@ -1655,7 +1667,7 @@ class Organism:
         if self.strike_depression > 0.0:                # `strike_depression` above (11.142): every slot starts full
             self.substrate.bank_resource = np.ones(self.body.registers)
             self.substrate.resource_use = -math.log(1.0 - self.strike_depression) / STRIKE_INTEGRAL
-            self.substrate.resource_tau = self.strike_recovery * PRESENTATION_TU
+            self.substrate.resource_tau = self.strike_recovery * self._p_tu
         if not (row_center == 0.0 or row_center >= 1.0) or (row_center > 0.0 and (
                 context_mode != "gain" or class_chord > 0.0 or readiness_echo > 0.0 or awaken > 0.0)):
             raise ValueError("row_center must be 0 or >= 1 onsets (> 0 needs context_mode 'gain', without class_chord, "
@@ -1669,8 +1681,8 @@ class Organism:
         if line_race not in (None, "context") or (line_race is not None and self.bias_line is None):
             raise ValueError("line_race must be None or 'context' (with bias_line, 11.207)")
         self.line_race = line_race                                          # `line_race` above (11.207)
-        if cycle not in (None, "uniform"):
-            raise ValueError("cycle must be None or 'uniform' (11.208)")
+        if cycle not in (None, "uniform", "exact"):
+            raise ValueError("cycle must be None, 'uniform' (11.208) or 'exact' (11.209)")
         self.cycle = cycle                                                  # `cycle` above (11.208)
         if self._complex_rows and (getattr(self, "read_pool", None) is None or getattr(self, "row_tie", None) is not None
                                 or (self.row_center > 0.0 and self.bias_line is None)
@@ -1690,7 +1702,7 @@ class Organism:
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
-        self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
+        self._recency_tau = None if self.split_recent is None else self.split_recent * self._p_tu
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
         self._trials = 0
         self._last_rewarded = {}                    # register -> the trial of its last reward (the split's recency)
@@ -1724,13 +1736,13 @@ class Organism:
             self.body.reward_trace_t = np.zeros(self.body.registers)      # when each trace was last set (time units)
             if self.recency_period is not None:                           # `recency_period` above
                 # each slot's usual gap between its cue's presentations (time units), first the as-built window / N
-                self.body.cue_period_init = self.split_recent * PRESENTATION_TU / self.recency_period
+                self.body.cue_period_init = self.split_recent * self._p_tu / self.recency_period
                 self.body.cue_period = np.full(self.body.registers, self.body.cue_period_init)
                 self.body.cue_heard_t = np.full(self.body.registers, np.nan)   # its cue's last presentation (time)
             self.substrate.context_outcome_rate = OUTCOME_CONTEXT_RATE
             self.substrate.context_length = self.context_weight * self.substrate.key_length
             self.substrate.bank_mean = np.zeros(self.bank, dtype=np.complex128)
-            self.substrate.bank_adapt_rate = 1.0 / (CONTEXT_ADAPT * PRESENTATION_TU)
+            self.substrate.bank_adapt_rate = 1.0 / (CONTEXT_ADAPT * self._p_tu)
             per_rate = np.repeat(np.asarray(self.bank_rates, float), self.bank // len(self.bank_rates))
             self.substrate.context_read = CONTEXT_SCALE * (1.0 - np.exp(-per_rate)) / (1.0 - np.exp(-1.0))
             if self.read_exponent != 1.0:              # `read_exponent` above (11.141): the loss channel's weight to a power
@@ -1922,7 +1934,7 @@ class Organism:
             # Make it less likely: weaken the answer. (Not when the evidence gate refiled the cue to another
             # register: that register gave no answer to weaken.)
             self.weaken_answer()
-        if getattr(self, "cycle", None) == "uniform" and not self._item_ep:
+        if getattr(self, "cycle", None) in ("uniform", "exact") and not self._item_ep:
             self._idle_learn(cue, mask)                     # `cycle` above (11.208): the learning runs, nothing written
         if getattr(self, "claim_bells", 0.0) > 0.0:
             self._claim_strike()                          # `claim_bells` (11.123): the end of a presentation
@@ -1944,7 +1956,7 @@ class Organism:
         if getattr(self, "write_gate", None) is not None:
             self._note_successor(int(register), learn)
         self.measurements.record_read(self.body, register, final_state, samples, evaluating=not learn)
-        if not learn and getattr(self, "cycle", None) == "uniform":
+        if not learn and getattr(self, "cycle", None) in ("uniform", "exact"):
             self._idle_learn(cue, mask, rng)                # `cycle` above (11.208): an evaluation's learning runs
         if not learn and getattr(self, "claim_bells", 0.0) > 0.0:
             self._claim_strike()                          # `claim_bells` (11.123): the end of an evaluation presentation
@@ -2301,7 +2313,7 @@ class Organism:
             if getattr(self, "_surprise_t", None) is None:
                 self._surprise_t = np.full(self.body.registers, float(self.substrate.elapsed))
             dt = float(self.substrate.elapsed) - float(self._surprise_t[m])
-            s *= math.exp(-max(dt, 0.0) / (self.surprise_tau * PRESENTATION_TU))
+            s *= math.exp(-max(dt, 0.0) / (self.surprise_tau * getattr(self, "_p_tu", PRESENTATION_TU)))
             self._surprise_t[m] = float(self.substrate.elapsed)
         h = self._home(m)
         hp = self._place_h(m, rewarded, cue, mask) if getattr(self, "place_judge", None) is not None else 1.0
@@ -2560,7 +2572,8 @@ class Organism:
             patterns /= np.linalg.norm(patterns, axis=1, keepdims=True)
         sub.bank_in = (BANK_GAIN if gain is None else gain) * patterns.conj()
         sub.bank_reads_hidden = self.bank_source in ("hidden", "registers", "slots")
-        sub.bank_rate = np.repeat(np.asarray(rates, float), n_units // len(rates)) / PRESENTATION_TU
+        p_tu = getattr(self, "_p_tu", PRESENTATION_TU)                # `cycle` "exact" above (11.209)
+        sub.bank_rate = np.repeat(np.asarray(rates, float), n_units // len(rates)) / p_tu
         if getattr(self, "bell_omega", None) is not None:      # `bell_omega` above (11.162): bells that ring
             sub.bank_omega = np.repeat(np.asarray(self.bell_omega, float), n_units // len(rates))
         sub.bank_add = getattr(self, "bank_strike", "relax") == "add"   # `bank_strike` above (11.193): strikes add
@@ -2658,7 +2671,7 @@ class Organism:
                     self.filing.count_event("in_use_from_trace")
                     self.filing.in_use[:] = grown
         winner = self._search(cue, mask, learn, rng)      # steps 1-2: the gap and the competition(s)
-        if getattr(self, "cycle", None) == "uniform" and not self._item_tuned:
+        if getattr(self, "cycle", None) in ("uniform", "exact") and not self._item_tuned:
             self._idle_tune(rng)                            # `cycle` above (11.208): the tuning window, plasticity off
         if eligibility:
             self._tag_state = self.substrate.state[0].copy()           # the winner's activity at the end of its race
@@ -2943,7 +2956,7 @@ class Organism:
     def _adapt_alphas(self):
         """`adapt_clock` k (11.187): each band's slow-average step per onset at steady state, min(1/CONTEXT_ADAPT,
         k r_eff), r_eff the band's effective rate per presentation (nominal / ADAPT_HELD)."""
-        r_eff = np.asarray(self.bank_rates, float) / ADAPT_HELD
+        r_eff = np.asarray(self.bank_rates, float) / getattr(self, "_adapt_held", ADAPT_HELD)
         return np.minimum(1.0 / CONTEXT_ADAPT, self.adapt_clock * r_eff)
 
     def _read_bells(self, amp):
@@ -3163,7 +3176,7 @@ class Organism:
         """`claim_bells` (11.123): the claim bells ring down in closed form since their last update."""
         dt = float(self.substrate.elapsed) - self._claim_t
         if dt > 0.0:
-            self._claim = self._claim * math.exp(-CLAIM_RATE * dt / PRESENTATION_TU)
+            self._claim = self._claim * math.exp(-CLAIM_RATE * dt / getattr(self, "_p_tu", PRESENTATION_TU))
             self._claim_t = float(self.substrate.elapsed)
 
     def _claim_strike(self):
@@ -3356,7 +3369,8 @@ class Organism:
             members = sorted(set(family) | {int(parent)})
             newest = max(members, key=lambda m: float(self._born_t[m]))
             period = getattr(body, "cue_period", None)
-            gap = max(float(period[m]) for m in members) if period is not None else PRESENTATION_TU
+            gap = (max(float(period[m]) for m in members) if period is not None
+                   else getattr(self, "_p_tu", PRESENTATION_TU))
             if float(self.substrate.elapsed) - float(self._born_t[newest]) < FAIR_CHANCE * gap:
                 f.count_event("guard_waits")
                 return None
