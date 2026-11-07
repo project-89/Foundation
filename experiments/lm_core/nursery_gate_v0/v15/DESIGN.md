@@ -18590,3 +18590,47 @@ driver, and lifts the share as a side effect.
 **The test (preregistered with its lines when built and twinned; it runs when C64R frees the lanes).** FCXPB1 =
 FCXP0KB + row_center 32 + bias_line 0.6: 64 back, vocabulary world, a quarter, 128 registers (bank 1536), traced,
 seeds 105-108. Paired with 11.201 (a)'s FCXP0KB. Guards: K = 32 and 32 back on two seeds each.
+
+**11.203, built (eb351f6d3; off by default; 00:28).** As written above, with one correction to the text: a newborn's
+imprint is the whole reading, the line included (w_b = sqrt c), as the as-built imprint carried the echo; a slot
+recycled or merged in filing.py returns its line weight to 0, and a newborn of a new cue (imprint "recruited", no row)
+starts at 0. row_center accepts complex rows only together with the line. Smoke (d1203/smoke_1203.py; the working
+tree; one 11.201 (a) run paused by PID for its 3 minutes):
+- the organism's own write against ProtectedShare.bias_separates, on a regular simplex of complex centered parts
+  (overlap -1/7): after a counted failure (match 0.568), another context's context-part match rose by +0.04480, the
+  theorem's eta (1 + m)(1 - c)(1/7) exactly; its full match fell by 0.4256, at least the theorem's
+  eta (1 + theta) biasOverlap = 0.3121;
+- a tiny vocabulary-world run (8 back, PER_COMBO 3) with FCXP0KB + row_center 32 + bias_line 0.6 ran end to end; line
+  weights of slots in use -1.17 to 1.34 (mean 0.71), zero out of use.
+The twin suite on snapshot run-eb351f6d3 runs before any 11.203 run.
+
+## 11.203 (a) The bias line in the organism at 64 back (development; committed before it runs)
+
+**Arm.** FCXPB1 = 11.201 (a)'s FCXP0KB command line exactly, plus row_center 32 and bias_line 0.6, on snapshot
+run-eb351f6d3.
+
+**Runs (8 lanes at the shared cap of 8, under the power guard).** They start only after C64R (11.201 (b)) has taken its
+lanes, or has not launched, and after the twin passes.
+- 64 back, vocabulary world, a quarter, 128 registers (bank 1536), traced, seeds 105-108; paired with 11.201 (a)'s
+  FCXP0KB on the same seeds.
+- Guard K: the 32-context world (context_world_k.py, K 32, PER_COMBO 512, 128 registers), seeds 105-106.
+- Guard D: 32 back in the vocabulary world (a quarter, traced), seeds 105-106.
+
+**Lines (written now).**
+- BL1, the lever: FCXPB1's mean over 105-108 at 64 back at least FCXP0KB's + 0.10, every FCXPB1 run valid (11.201's
+  line: nulls <= 0.35, contexts and fillers >= 0.95, at most 120 of 128 slots).
+- BL2, no seed harmed: no seed more than 0.05 below its FCXP0KB pair.
+- BL3, the mechanism (P1): FCXPB1's mean target homes per target in the last quarter of training at most 7 (11.202's
+  count: homes a target used at least twice). Reported beside: FCXP0KB's at 128 registers.
+- GK: K = 32 at least 0.90 on both seeds, nulls <= 0.40 (FCXP0 there: 1.000, 0.999, 11.191).
+- GD: 32 back at least 0.80 on both seeds, nulls <= 0.35 (FCXP0 there at 64 registers: 0.828, 0.865, 11.195).
+- Reported, no line: the filing F and the errors by a wrong or a right home (11.202's post hoc), curves by eighth,
+  slots.
+
+**What follows.**
+- All hold: the bias line joins the arm. The 64-back claim on fresh seeds goes out with FCXPB1 (C64B, C64R's line), and
+  128 back gets a development step.
+- BL3 holds and BL1 fails: the families shrink as Lean says, but accuracy does not follow. The readout's next limit is
+  then elsewhere, reported as it fell.
+- BL3 fails: the marks still spread, so the model's assumption fails in the organism. Diagnosed from the traces.
+- A guard fails: no claim with the line; reported.
