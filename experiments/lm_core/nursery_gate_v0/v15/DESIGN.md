@@ -19298,3 +19298,28 @@ erases the ranking. The race on the context part removes the prior everywhere, a
 The candidate left on this line is the other half of 11.207's proposal: a graded floor that keeps the full match's
 ranking below -0.30. In 11.203 (a)'s lost ties the rows ranked the right home first 81% of the time. It is recorded, not
 started: Michael's two-night cap on the 64-back work ends with these runs.
+
+**11.207, the graded floor screened on saved traces (14:03; reported, no line, no run; d1207/graded_floor_1207.py).** The
+note above named a graded floor as the candidate left on this line. Screened post hoc on 11.203 (a)'s four FCXPB1
+64-back traces, holding the rows, families and filing as they were (11.207 showed that a change to the race moves all
+three, so this is a screen, not a prediction):
+- In the lost ties, the full-match gap between the best right-class home and the winner is large: median +0.31, +0.05,
+  +0.44 and +0.42 by seed. So any graded slope (k = 1 to 16 in g = 0.60 exp(k (m + 0.30)) below -0.30) decides those
+  races outright (RaceNoise: a 10% drive gap leaves under 1.2% to noise).
+- Pairwise against the winner, as 11.203 (a)'s post hoc counted it, that wins back 0.81 of the lost ties, +0.19 of the
+  targets. But a lost tie has a median of 9 tied homes, and the race goes to the family's top full match, not to the
+  better of two.
+- With the family's top full match deciding (the steep limit), the class proxy changes by +0.034, -0.172, +0.075 and
+  +0.083 (seeds 105-108; mean +0.005). It wins back 0.10, 0.00, 0.17 and 0.10 of the targets lost now, and loses 0.06,
+  0.17, 0.09 and 0.02 of the targets the coin flips win now.
+- The full match's top home is only partly context-dependent. Across a target's four context classes it names 3 and 2,
+  3 and 1, 2 and 3, and 4 and 4 distinct homes (seeds 105-108). On seed 106 one home tops every class of a target: the
+  line's per-home prior, not the context, is ranking there.
+- So the graded floor would not recover the line's 64-back deficit. 11.203 (a)'s "the floor costs about 0.19 of the
+  targets" was a pairwise upper bound; counted over the family, the floor's coin flips already win about what the full
+  match would. This also reads 11.207's guard failure: at 64 back neither part of the match ranks the contexts well
+  enough. The full match's ranking is carried by the prior; the context part alone is weak. Both point back to the
+  writes per home (11.203's diagnosis, ReadingBudget).
+- The 64-back line (11.201-11.207) therefore has no candidate left from the bias line. The four FCXPB2 64-back runs still
+  report RL1-RL3 at about 18:00. Their homes per target (4.0-4.5 at 32 back) test the one remaining question: do fewer
+  homes, and so more writes per home, help the rows at 64 back?
