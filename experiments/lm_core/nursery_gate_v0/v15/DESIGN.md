@@ -18514,3 +18514,20 @@ L1 and L2 hold.**
     and filing against accuracy on the same 10 runs.
 - Tonight's lanes: C64R (11.201 (b)) when 11.201 (a) is complete and L1 and L2 hold. The read_pool_prior < 0 option is
   not built (nothing would use it).
+
+**11.202, post hoc (reported, no line; 23:52; d1202/filing_1202.py, .out, .json): the spread between runs is the filing.**
+On the 12 traced 64-back runs (FCXPR3K included: the filing needs no reading). The world rewards target t after
+context k for perm_t[k mod 4], so each of a target's homes serves a class k mod 4 (its class here: the majority among
+its rewarded trials in the last eighth of training).
+- Accuracy tracks the share of evaluation targets filed to a home of their own class: Spearman 0.867 (p < 0.001).
+- Errors by a wrong home: 0.12-0.51 of the targets. Errors by a right home: 0.00-0.17.
+- The homes are class-pure (0.84-1.00 of their late rewards in one class): the race picks a wrong-class home.
+- Homes per target in the last quarter: 8.5-13.5, where 4 would do (one per class). More homes, lower accuracy:
+  Spearman -0.61 (p 0.035).
+- Reading: at 64 back the loss is the race among a target's homes, and the families are two to three times too
+  large. That is MarkingSpread's family growth: with readings overlapping 0.65-0.78, far above the 0.3 at which one
+  failure marks every context, the sibling search finds every sibling marked and spares are born. The bias line
+  (ProtectedShare Part D) targets this: marks judged on the context part stay local, so the families should stay near
+  the sibling search's bound, while the protection moves to a designed constant input. It is the next design; its Lean
+  is being written (scratchpad lean_1202) before any code.
+- The run for tonight is C64R, as the screen's rule sends it (runner_b PID 93915 waits for 11.201 (a) and its judge).
