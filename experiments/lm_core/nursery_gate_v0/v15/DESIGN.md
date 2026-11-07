@@ -19189,3 +19189,48 @@ says the race reads (at a 10% gap the weaker wins under 1.2%). The loss is up to
 
 **Measured alongside.** The probe also records each slot's line weight w_b and its context-part match at the recorded
 onsets, so the hypothesis behind the floor (w_b learns the mean outcome and goes negative) is measured, not inferred.
+
+**11.207, built (ff1cde644; off by default; 09:45).** As written above. The probe (d378_long/probe_trace2.py) also records
+each slot's line weight and context-part match at the recorded onsets, in bias_line runs only.
+- Smoke (d1207/smoke_1207.py, from the working tree): a tiny vocabulary-world run ran end to end with and without the
+  option. At the last onset the race's gains equal the bar rule on the context part with the option, and on the full
+  match without it.
+- A risk, written now: in the smoke's tiny run the line weights of slots in use were mostly POSITIVE (mean +0.77,
+  range -0.87 to +1.34), against 11.203's hypothesis. If they are positive at 64 back too, the tied siblings' context
+  parts sit even lower than their full matches. The race on the context part then floors them too, and the ties stay.
+  The new trace measures which.
+- The twin suite runs on snapshot run-ff1cde644 before any 11.207 run.
+
+## 11.207 (a) The race on the context part at 64 back (development; committed before it runs; 09:45)
+
+**Arm.** FCXPB2 = 11.203 (a)'s FCXPB1 command line exactly (FCXP0KB + row_center 32 + bias_line 0.6), plus line_race
+"context", on snapshot run-ff1cde644.
+
+**Runs (8 lanes at the shared cap of 8, under the power guard).** They start after the twin passes, as lanes free.
+- 64 back, vocabulary world, a quarter, 128 registers (bank 1536), traced, seeds 105-108. Paired with FCXP0KB (11.201
+  (a)) and FCXPB1 (11.203 (a)) on the same seeds.
+- Guard K: the 32-context world (PER_COMBO 512, 128 registers), seeds 105-106.
+- Guard D: 32 back, vocabulary world, a quarter, traced, seeds 105-106.
+
+**Lines (written now).** Valid means 11.201's line: nulls <= 0.35, contexts and fillers >= 0.95, at most 120 of 128
+slots.
+- RL1, the lever: FCXPB2's mean over 105-108 is at least FCXP0KB's + 0.10 (0.740), and every run is valid.
+- RL2, no seed harmed: no seed more than 0.05 below its FCXP0KB pair.
+- RL3, the mechanism: the share of evaluation targets lost in top-gain ties (eval_misfile_1206.py's TIE-LOST), as a
+  mean over 105-108, is at most 0.10. FCXPB1's was 0.235 and FCXP0KB's 0.07.
+- GK: K = 32 at least 0.90 on both seeds, nulls <= 0.40. GD: 32 back at least 0.80 on both seeds, nulls <= 0.35.
+- Reported, no line: the filing kinds (right, outranked, lost ties, missing); homes per target; curves by eighth. Also
+  the line weights of the homes in use, and the context-part matches of the siblings in the remaining lost ties (11.203's
+  hypothesis: w_b negative).
+
+**What follows.**
+- All hold: the 64-back claim on fresh seeds 811-818 with FCXPB2 (C64C, C64R's line: at least 0.60 on 6 of 8, every run
+  valid). Its runner launches it on the judge's all-hold, as C64R and C64B would have been. Michael is told, and can
+  stop it.
+- RL3 holds and RL1 fails: the ties resolve but accuracy does not follow. The next limit (outranked, missing) is
+  reported as it fell.
+- RL3 fails: the race on the context part still floors the tied siblings. The trace's line weights and context parts
+  show why. No claim with the option.
+- A guard fails: no claim with the option.
+- Either way, Michael's two-night cap on the 64-back work ends with these runs. The work then turns to continuous
+  operation (11.205).
