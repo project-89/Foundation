@@ -897,6 +897,17 @@ BOOST_SCOPES = ("lit", "own")
 #   alone, the part that tells contexts apart. Every count against an answer (the unproven test, the home of a failure,
 #   the mismatch, the usual match, family credit) keeps the full match, where the protection lives
 #   (ProtectedShare.bias_separates), and the marks keep the context part as with the line alone.
+# `cycle` "uniform" (11.208; None as built): ONE CYCLE FOR EVERY ITEM (DESIGN 11.205 step 1, toward continuous operation).
+#   As built an item's length depends on its outcome and on whether it is learned: a rewarded presentation runs the gap,
+#   the race, the tuning window, the recall and the two learning runs (35 time units); a failed one stops after the
+#   recall (19); an evaluation has no tuning window and no learning runs (17); a search that accepts nothing has no
+#   tuning window. The elapsed time, the bells' time and the counts disagree, and the organism's clock is the harness's.
+#   "uniform": every item runs the same phases. Where the tuning window did not run, it runs with plasticity off (_tune's
+#   cue, quench and coupling scales; nothing written). Where the learning runs did not run (a failure, an evaluation, a
+#   reward with nothing accepted), the two windows run with the nudge off and nothing measured or written, under the
+#   learning runs' frozen inhibition and held bank. An evaluation's windows use the evaluation's noise generator. Extra
+#   races (novelty, recruitment, refiling) still add their own gap and race. The constants calibrated per presentation
+#   (PRESENTATION_TU, ADAPT_HELD) are unchanged: with one cycle they become exact multiples, re-derived in a later step.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -1291,6 +1302,9 @@ class Organism:
     bias_line = None
     line_race = None
     _gain_match_ctx = None
+    cycle = None
+    _item_tuned = False
+    _item_ep = False
     _row_mean = None
     _row_x = None
     _row_family = None
@@ -1329,7 +1343,7 @@ class Organism:
                  read_value="hard", read_pool_prior=0.0, recency_break=None, row_tie=None, family_credit=None,
                  recruit_guard=None, count_births=False, adapt_clock=None, bank_temperature=None, bank_strike="relax",
                  phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False,
-                 phase_bells=None, bias_line=None, line_race=None):
+                 phase_bells=None, bias_line=None, line_race=None, cycle=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1655,6 +1669,9 @@ class Organism:
         if line_race not in (None, "context") or (line_race is not None and self.bias_line is None):
             raise ValueError("line_race must be None or 'context' (with bias_line, 11.207)")
         self.line_race = line_race                                          # `line_race` above (11.207)
+        if cycle not in (None, "uniform"):
+            raise ValueError("cycle must be None or 'uniform' (11.208)")
+        self.cycle = cycle                                                  # `cycle` above (11.208)
         if self._complex_rows and (getattr(self, "read_pool", None) is None or getattr(self, "row_tie", None) is not None
                                 or (self.row_center > 0.0 and self.bias_line is None)
                                 or getattr(self, "claim_bells", 0.0) > 0.0 or getattr(self, "class_chord", 0.0) > 0.0
@@ -1816,6 +1833,7 @@ class Organism:
         (The evidence gate only acts on wrong answers: a rewarded trial is always learned as usual.) An undo rewinds
         only couplings, counts and in-use flags: the clock and last-use records keep the trial (filing.undo_trial).
         If the beat fired during a learning trial, see _routed_beat: the learning write that follows is weak."""
+        self._item_ep = False                               # `cycle` above (11.208)
         _, action, register = self.respond(cue, mask)
         self._produced_action = int(action)
         self._trial_cue = (np.atleast_2d(cue), np.atleast_2d(mask))
@@ -1904,6 +1922,8 @@ class Organism:
             # Make it less likely: weaken the answer. (Not when the evidence gate refiled the cue to another
             # register: that register gave no answer to weaken.)
             self.weaken_answer()
+        if getattr(self, "cycle", None) == "uniform" and not self._item_ep:
+            self._idle_learn(cue, mask)                     # `cycle` above (11.208): the learning runs, nothing written
         if getattr(self, "claim_bells", 0.0) > 0.0:
             self._claim_strike()                          # `claim_bells` (11.123): the end of a presentation
         return action, rewarded
@@ -1924,6 +1944,8 @@ class Organism:
         if getattr(self, "write_gate", None) is not None:
             self._note_successor(int(register), learn)
         self.measurements.record_read(self.body, register, final_state, samples, evaluating=not learn)
+        if not learn and getattr(self, "cycle", None) == "uniform":
+            self._idle_learn(cue, mask, rng)                # `cycle` above (11.208): an evaluation's learning runs
         if not learn and getattr(self, "claim_bells", 0.0) > 0.0:
             self._claim_strike()                          # `claim_bells` (11.123): the end of an evaluation presentation
         return Response(final_state, int(read_mouth(final_state[:, self.body.mouth], self.action_codes)[0]), register)
@@ -2615,6 +2637,7 @@ class Organism:
     def _route(self, cue, mask, learn, rng):
         """Steps 1-4 of a presentation: (filing housekeeping,) the search, the recall, (the beat). Returns
         (winner, the state at the read, the read's recorded samples)."""
+        self._item_tuned = False                            # `cycle` above (11.208): did this item's tuning window run?
         if learn:
             self.filing.begin_learning_presentation()      # merge duplicates, snapshot for the evidence gate
         eligibility = learn and self.context_weight > 0.0 and getattr(self, "context_learning", "late") == "eligibility"
@@ -2635,6 +2658,8 @@ class Organism:
                     self.filing.count_event("in_use_from_trace")
                     self.filing.in_use[:] = grown
         winner = self._search(cue, mask, learn, rng)      # steps 1-2: the gap and the competition(s)
+        if getattr(self, "cycle", None) == "uniform" and not self._item_tuned:
+            self._idle_tune(rng)                            # `cycle` above (11.208): the tuning window, plasticity off
         if eligibility:
             self._tag_state = self.substrate.state[0].copy()           # the winner's activity at the end of its race
 
@@ -3565,6 +3590,7 @@ class Organism:
         competition's cue and quench, the mouth disconnected and the encoding feedback gate as in the competition,
         and plasticity on: every lit register's key follows the Hebbian trace (dynamics.py). `winner` is used only
         for the counters (which registers learned is decided by the lit test, not by this argument)."""
+        self._item_tuned = True                             # `cycle` above (11.208)
         cue, mask, quench = self._last_competition
         substrate = self.substrate
         substrate.mouth_hidden_scale = ENCODING_SCALE
@@ -3592,6 +3618,53 @@ class Organism:
         if len(registers) > 1:
             self.filing.count_event("tune_multi")
         return registers
+
+    def _idle_tune(self, rng=None):
+        """`cycle` "uniform" (11.208): the tuning window where none ran (an evaluation, or a search that accepted
+        nothing). The same window as _tune (the last competition's cue and quench, the mouth disconnected, the encoding
+        feedback gate as in the competition) with plasticity off: nothing is written."""
+        cue, mask, quench = self._last_competition
+        substrate = self.substrate
+        substrate.mouth_hidden_scale = ENCODING_SCALE
+        substrate.sensory_feedback_scale = self.encoding_feedback
+        try:
+            substrate.run(self.timing.tune, cue, mask, excitability_offset=quench, rng=rng)
+        finally:
+            substrate.mouth_hidden_scale = 1.0
+            substrate.sensory_feedback_scale = 1.0
+        self.filing.count_event("cycle_idle_tunes")
+
+    def _idle_learn(self, cue, mask, rng=None):
+        """`cycle` "uniform" (11.208): the two learning runs where none ran (a failure, an evaluation, a reward with
+        nothing accepted). The same windows as _ep_measure (the inhibition frozen at its value now, the bank held, the
+        cue clamped under the last search's quench, the mouth connected) with the nudge off: nothing is measured or
+        written."""
+        substrate = self.substrate
+        physical = self.selection == "physical"
+        if physical:
+            feedforward = substrate.feedforward_inhibition(substrate.state)
+            gain = substrate.feedforward_gain
+            substrate.feedforward_gain = 0.0
+            substrate.frozen_inhibition = substrate.lateral_inhibition(substrate.state) + feedforward
+        else:
+            substrate.frozen_inhibition = substrate.lateral_inhibition(substrate.state)
+        hold = float(getattr(self, "context_weight", 0.0)) > 0.0
+        if hold:
+            substrate.bank_hold = True
+        cue, mask, t = np.atleast_2d(cue), np.atleast_2d(mask), self.timing
+        try:
+            for _ in range(2):                                   # as the two runs of _ep_measure (_clamped_window)
+                quench = self.search_quench.copy()
+                substrate.run(t.learn - t.record, cue, mask, None, 0.0, excitability_offset=quench, rng=rng)
+                substrate.run(t.record, cue, mask, None, 0.0, excitability_offset=quench, rng=rng,
+                              record_every=t.record_every)
+        finally:
+            if hold:
+                substrate.bank_hold = False
+            substrate.frozen_inhibition = None
+            if physical:
+                substrate.feedforward_gain = gain
+        self.filing.count_event("cycle_idle_learns")
 
     def _run_gap(self, rng):
         """THE GAP (step 1), in the chosen mode (GAP_MODES above). The default runs exactly v15's gap."""
@@ -3791,6 +3864,7 @@ class Organism:
     def _ep_measure(self, cue, mask, target_code, units):
         """The two learning runs of _equilibrium_propagation, and the difference of the pair correlations among `units`
         between them, divided by 2 * NUDGE."""
+        self._item_ep = True                                # `cycle` above (11.208): this item's learning runs ran
         substrate = self.substrate
         physical = self.selection == "physical"
         if physical:

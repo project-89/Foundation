@@ -19386,3 +19386,65 @@ three, so this is a screen, not a prediction):
     equal length, so the complex rows can absorb it; the spread is about ±0.14 rad.
   - So rotation costs the fast band about a tenth of each strike and little else. The 17/19 bell-time mismatch between
     training and evaluation (above) is the larger risk.
+
+## 11.208 The uniform cycle (Michael, 2026-11-07: "Let's try the uniform cycle"; continuous operation, step 1; development; committed before it runs; 14:52)
+
+**Why.** 11.205 step 1, and Michael's first decision there. Today an item's length depends on its outcome and on whether
+it is learned:
+- a rewarded presentation runs the gap, the race, the tuning window, the recall and the two learning runs (35 time
+  units);
+- a failed one stops after the recall (19);
+- an evaluation has no tuning window and no learning runs (17);
+- a search that accepts nothing has no tuning window.
+So the elapsed time, the bells' time and the counts disagree, and the organism's clock is the harness's. One cycle for
+every item is the first step toward running the organism as one trajectory.
+
+**Build (`cycle` "uniform", off by default; organism.py).**
+- Where the tuning window did not run, it runs with plasticity off: _tune's cue, quench and coupling scales, nothing
+  written.
+- Where the learning runs did not run (a failure, an evaluation, a reward with nothing accepted), the two windows run
+  with the nudge off and nothing measured or written. They run under the learning runs' frozen inhibition and held bank.
+- An evaluation's windows use the evaluation's noise generator.
+- Extra races (novelty, recruitment, refiling) still add their own gap and race.
+- The constants calibrated per presentation are UNCHANGED (PRESENTATION_TU 33, ADAPT_HELD 2). This is a deliberate
+  split from 11.205's step 1, which also re-derived them (PRESENTATION_TU = T, ADAPT_HELD exact). Moving them would
+  change each bell's decay per item by 6% and the per-band clocks by 15%, which would confound this test. With one cycle
+  they become exact multiples, and re-deriving them is the next step.
+
+**Smoke (d1208/smoke_1208.py; FCX, d378's long world at DEPTH 4, PER_COMBO 3; development, no claim).** Per item,
+elapsed and bell time (TU):
+- As built: rewarded 35 / 19, failed 19 / 19, evaluation 17 / 17.
+- With "uniform": 35 / 19 for every kind. Items with extra races add 9 per race (44 / 28, 55 / 39).
+The tiny run's accuracies carry no meaning.
+
+**The twin.** The twin suite runs on this commit's snapshot before any run. With the option off the build must be
+bit-identical (15 passed).
+
+**11.208 (a), stage A (seeds 105 and 106; a slim snapshot of this commit).** FCX is d385's arm as built. FCXU is FCX plus
+cycle "uniform". The two are paired on each seed, because the FCX development results of 11.184-11.185 no longer exist
+as files (only DESIGN's numbers):
+- K = 32: context_world_k.py, PER_COMBO 512, 128 registers, bank 768.
+- 32 back from scratch: d378's long world at DEPTH 32, PER_COMBO 96, 128 registers, bank 768.
+- The Gate: life and controls, with d385's Gate config, scored by run_experiments.py --score.
+
+**Lines (each seed, FCXU against its paired FCX).**
+- U1, K = 32: target at least FCX's minus 0.05; nulls at most 0.40; contexts at least 0.95; at most 16 memories per
+  target.
+- U2, 32 back: target at least FCX's minus 0.05; nulls at most 0.40; contexts and fillers at least 0.95.
+- U3, the Gate: every rung of R1-R5 that FCX passes on the seed, FCXU passes too.
+
+Reported:
+- the elapsed time per item, and the hours against FCX's;
+- the extra races;
+- the paired FCX against the development numbers in DESIGN (K = 32: 0.967 and 0.988; 32 back: 0.742 and 0.724) as a
+  reproduction check.
+
+**Stage B.** It launches automatically when U1-U3 all hold. It runs the same three on seeds 107 and 108, and 16 back on
+105-108 (d378's long world at DEPTH 16, PER_COMBO 384, 64 registers, bank 384), each paired, under the same lines. U4,
+16 back, uses U2's line.
+
+**What each outcome means.**
+- Both stages hold: on these claims the organism no longer needs the harness's per-outcome clock. Next come the
+  constants re-derived per cycle and step 2 (slow variables in time).
+- A line fails: the cycle is redesigned where the extra time hurts, not accepted. The candidates are the failed items'
+  learn phase, the evaluation's tuning window and learn phase, and the elapsed-time windows that now see longer items.
