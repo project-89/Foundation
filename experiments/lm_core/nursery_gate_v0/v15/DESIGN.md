@@ -19127,3 +19127,38 @@ By eighth: 0.30 0.24 0.45 0.45 0.53 0.53 0.65 0.67.
 - So in three of the four line runs, ties at the gain floor cost 0.14-0.21 of the evaluation targets. All siblings'
   full matches sit at or below -0.30. The floor erases the rows' ranking where there is one (seed 105). On seed 106 at
   64 back the rows barely rank either.
+
+**11.203 (a) COMPLETE (09:34; d1203/judge_1203_a_final.out).** FCXPB1 (the bias line) at 64 back, 128 registers:
+- Per seed: 105 0.536, 106 0.711, 107 0.531, 108 0.602 (mean 0.595). FCXP0KB's are 0.497, 0.797, 0.526, 0.740 (mean
+  0.640). All valid.
+- BL1 FAILS: -0.045 against the +0.10 line.
+- BL2 FAILS: 106 is -0.086 and 108 is -0.138.
+- BL3 FAILS, narrowly: 7.75 homes per target against the line of 7 (FCXP0KB 11.38). The families shrank by a third.
+- GK and GD HOLD.
+- C64B was not launched (run_1203b.log: "LAUNCH (b): NO").
+- 11.206's prediction FAILED: homes per target 7.75 against the predicted 4.5-7, and accuracy 0.595 against the
+  predicted 0.75-0.85. Lean's direction held (the families shrank from 11.4 to 7.75); accuracy did not follow.
+- By the rule written before the runs: no claim with the line, and no 64-back claim.
+
+**The four pairs, post hoc (eval_misfile_1206.py, tie_plateau_1206.py; saved traces; reported, no line).** The
+evaluation's filing, FCXP0KB then FCXPB1, per seed (105, 106, 107, 108):
+- right class: 0.80/0.92/0.61/0.80, then 0.60/0.71/0.57/0.73 (means 0.78, then 0.65);
+- outranked: 0.16/0.04/0.23/0.15, then 0.06/0.09/0.02/0.13 (means 0.145, then 0.075: halved);
+- lost ties: 0.04/0.03/0.15/0.05, then 0.21/0.20/0.40/0.13 (means 0.07, then 0.235: tripled);
+- missing class: 0, then 0.12 on 105 only.
+The line's 362 lost ties sit at the gain FLOOR (354 of them; 8 at neutral). In them the rows rank the right home first
+in 0.83/0.56/0.91/0.88 (0.81 overall; median margin +0.31 to +0.44, except 106 at +0.05). About 0.19 of the
+evaluation targets are therefore lost to the floor alone, where the rows had the right home first. The line halved the
+outranking that spread marks caused, and its gains put every sibling's full match at or below -0.30. There the bar rule
+erases the rows' ranking and the race is a coin flip (RaceNoise).
+- Hypothesis, not measured (w_b is not in the trace): the line's weight learns each home's mean outcome. Siblings are
+  tried and fail in most contexts, so the full match sits low for all of them.
+- Not diagnosed: the families' remaining excess (7.75 against 4). The traces do not record marks (FamilySpread Part C's
+  per-birth test needs them).
+
+**Proposed next (for Michael; not preregistered, not built).** 11.207, the race reads the rows' ranking. With the line,
+the race's gain would read the context part, or the floor would be graded, so that siblings below the bar keep their
+order. The counts against an answer keep the full match, which is where ProtectedShare's protection lives. Measured
+ceiling: the floor ties hold about 0.19 of the targets with the right home first, and the line's homes answer reliably
+once filed right. It would be built off by default, twinned, and run at 64 back on 105-108 against FCXPB1 and FCXP0KB.
+Michael's two-night cap on the 64-back work ends with tonight.
