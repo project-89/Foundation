@@ -19174,7 +19174,7 @@ Michael's two-night cap on the 64-back work ends with tonight.
 - The full match carries the line's weight, which the hypothesis has learning each home's mean outcome. The race's
   job is to tell contexts apart, and that is the context part's job too.
 
-**The change (option  "context"; needs bias_line; None as built).**
+**The change (option line_race "context"; needs bias_line; None as built).**
 - The race reads the context part: the bar rule's lift and drop for the race's gain read sqrt(1 - c) W . unit(a -
   abar_m) alone.
 - The counts against an answer keep the full match: the unproven test, the home of a failure, the mismatch, the usual
