@@ -18660,3 +18660,7 @@ in 22.7 min, with one 11.201 (a) run paused by PID for its length and resumed. O
 registers 0.505, 11.197 (c)); nulls 0.25 and 0.22, contexts 0.997, fillers 1.000, 61 of 128 slots: valid. Still-row
 share 0.118. By eighth 0.21, 0.26, 0.28, 0.29, 0.34, 0.40, 0.44, 0.57: still climbing steeply. 7.2 h, under another
 session's load. L1 and L2 wait for the rest.
+
+**11.201 (a), the second run (00:57).** FCXP0K at 128 registers, 64 back, seed 105: 0.539 (64 registers: 0.612); nulls
+0.23 and 0.23, contexts and fillers 1.000, 67 of 128 slots: valid. Still-row share 0.112. By eighth 0.27, 0.27, 0.31,
+0.32, 0.32, 0.47, 0.51, 0.50: level at the end. 7.3 h.
