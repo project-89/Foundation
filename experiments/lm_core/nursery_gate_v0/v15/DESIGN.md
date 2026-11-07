@@ -19237,3 +19237,16 @@ slots.
 - (09:46, before any result; d1207/judge_1207.py) RL3's ties are ties in the gains the race used. For FCXPB2 those come
   from the bar rule on the context part (the trace's match_ctx), for the arms without the option from the full match.
   The judge reproduces 11.203's post hoc counts on FCXPB1 and FCXP0KB seed 105 (0.211 and 0.042).
+
+**11.203 (a), the paired controls for the guards (09:48; d1203/runs_p; reported, no line).** FCXP0KB without the line,
+same worlds and seeds, at 128 registers, then FCXPB1 with the line:
+- 32 back, 105: 0.771 (homes per target 12.5; right 0.83, outranked 0.09, lost ties 0.08), then 0.839 (6.5; 0.85,
+  0.01, 0.14).
+- 32 back, 106: 0.865 (11.0; 0.97, 0.01, 0.03), then 0.938 (5.5; 0.97, 0.02, 0.01).
+- So at 32 back the line halves the families, as FamilySpread predicts, keeps the filing, learns faster (third eighth:
+  0.44-0.49 against 0.24-0.30) and ends +0.07 on both seeds.
+- K = 32: 105 0.853 then 0.993; 106 0.999 then 0.913. The one-class misfiling is not the line's. Without the line seed
+  105 loses class 0 of target 33 (eight combos at 0.08-0.33), the mirror of seed 106 with the line losing class 3 of
+  target 32. It is a seed-level failure of the K = 32 world, one class at a time.
+- Read with 11.203 (a)'s 64-back pairs: the line works at 32 back. At 64 back its gains pile every sibling onto the
+  floor, which is what 11.207 addresses.
