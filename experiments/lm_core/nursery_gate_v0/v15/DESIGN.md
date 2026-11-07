@@ -18741,3 +18741,8 @@ Still-row share 0.106. By eighth 0.28, 0.33, 0.28, 0.35, 0.40, 0.45, 0.51, 0.54:
 105: -0.042. Under 0.60, so L1 now needs 106, 107 and 108 all at or above 0.60 and valid. This is the risk 11.201
 wrote before the runs: with spares always free, the targets file into more homes. 11.202's ladder gives the cost of
 that, fewer writes per home.
+
+**11.201 (a), the sixth run (01:34).** FCXP0KB at 128 registers, 64 back, seed 106: 0.797 (at 64 registers 0.641);
+nulls 0.24 and 0.22, contexts and fillers 1.000, 66 of 128 slots: valid. Still-row share 0.110. By eighth 0.32, 0.22,
+0.31, 0.35, 0.38, 0.40, 0.45, 0.62: climbing steeply at the end. 7.9 h. Against FCXP0K on 106: +0.167. L1 so far: 1 hit
+of 2 in (105 at 0.497 missed), so it needs both 107 and 108 at or above 0.60 and valid.
