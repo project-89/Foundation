@@ -18720,3 +18720,17 @@ with 108 to come.
 0.58: still climbing. 7.6 h, 22 min of it paused by PID for the 11.203 twin. FCXP0K is complete: 0.539, 0.630, 0.456,
 0.628 on 105-108, mean 0.563 (at 64 registers 0.536). Against 64 registers, per seed: -0.073, +0.125, -0.146, +0.204.
 The four FCXP0KB runs decide L1 and L2.
+
+**11.202, post hoc (reported, no line; 01:17; d1202/family_overlap_1202.py, .out, .json): families are saturated above
+MarkingSpread's threshold.** This is the atlas's prediction 5, on all 18 traced vocabulary-world runs with complete
+readings (32, 64, 128 back).
+- Every run's mean overlap between different contexts' readings is 0.57-0.89, far above the 0.3 at which one failure
+  marks every context (organism_marks).
+- Homes per target (last quarter): 7.0-13.5. By depth: 32 back 8.8 (overlap 0.58), 64 back 11.2 (0.72), 128 back 10.9
+  (0.78).
+- Overlap barely orders them: Spearman 0.21 over 18 runs, 0.32 over the 10 at 64 back (neither significant).
+- Reading: a threshold law predicts exactly this. Above 0.3 the marks spread whatever the overlap, and the families
+  saturate. No run so far has been below the threshold, so the bias line, whose context-part overlap is about
+  -Bc/(n-1) < 0, is the first test of the threshold's other side (11.203 (a)'s BL3).
+- At 32 back the organism tolerates families of 7-10.5 (0.83-0.87), its share being higher (0.106-0.118 against
+  0.06-0.08): fewer writes are needed per home, as the ladder's curve says.
