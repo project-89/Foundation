@@ -18664,3 +18664,48 @@ session's load. L1 and L2 wait for the rest.
 **11.201 (a), the second run (00:57).** FCXP0K at 128 registers, 64 back, seed 105: 0.539 (64 registers: 0.612); nulls
 0.23 and 0.23, contexts and fillers 1.000, 67 of 128 slots: valid. Still-row share 0.112. By eighth 0.27, 0.27, 0.31,
 0.32, 0.32, 0.47, 0.51, 0.50: level at the end. 7.3 h.
+
+**11.202, post hoc (reported, no line; 00:58; d1202/ladder_1202.py, ladder2_1202.py, ladder3_1202.py, .out, .json): the gap
+is how few writes each home gets.** This is the atlas's first untested prediction: apportion the 64-back gap between
+the row rule, the filing and the race. On the organism's own evaluation readings (the S0 set, 10 runs), per target,
+readers of the 4 answer classes are trained on a random half and tested on the other.
+- IDEAL (batch class means): 0.893 on average.
+- Race-credited rows (the winner written +1 or -1, the right class's row +1 on a miss) at the organism's fixed step
+  1/2, by training amount:
+
+| writes per row | 37 | 65 | 90 | 115 | 163 |
+|---|---|---|---|---|---|
+| held-out accuracy (mean of 10 runs) | 0.644 | 0.820 | 0.888 | 0.913 | 0.936 |
+
+- The organism: 192 training trials per answer class and target. Its homes (used at least twice) get about 52 each,
+  about 26 in the second half (the first half sits near chance). Its accuracy is 0.637 (the mean of the 10 runs), where
+  the curve puts rows with that few writes.
+- A correction, recorded as it fell. The first ladder compared readers trained for different amounts (one pass at the
+  fixed step against four with averaging) and suggested the fixed step costs about 0.20. At equal training it does not.
+  With four passes, the fixed steps 1/2, 1/4, 1/10 and 1/20 give 0.912, 0.901, 0.881 and 0.874, and averaging (1/n,
+  floors 0.1, 0.05, none) gives 0.884, 0.865 and 0.851. RowAveraging's fixed-step ceiling is not what binds here.
+- Reading: with these readings, rows of this kind reach 0.89-0.94 given 90-160 consistent writes each. The organism
+  splits each class's writes over 2-3.5 homes (families of 8.5-13.5 per target, 4 needed) and loses the first half of
+  training to the bells forming. ReadingBudget's share law sets the pace; the families divide it.
+- Prediction for 11.203 (a), written before its runs: if the bias line brings families near 4-5 per target, each home's
+  second-half writes rise from about 26 to about 50-90, so accuracy should rise toward 0.80-0.89 (BL1), with BL3 the
+  mechanism's check. The curve is an upper bound of a kind: it trains on end-of-run readings, which are already formed.
+
+**The Lean atlas (d1202; docs/LEAN_ATLAS_2026-11-07.md).** Michael asked that all existing Lean be researched.
+- All 368 Foundation files were surveyed (8 readers on headers and statements, one synthesis) and mapped to the
+  organism.
+- Since the 10-15 maps: 1,276 nodes, against 637.
+- Three loss points in the readout survive the laws:
+  - (A) the rows' fixed step and too few consistent writes per home (ReadingBudget, RowAveraging);
+  - (B) the echo's shared part: spread marks, fragmented families, wide rows (MarkingSpread, SharedContextSpan,
+    HomeDilution, ProtectedShare);
+  - (C) thin race margins, with no theorem for the race (SiblingFold, TopOneMarginStability).
+- The ladder above puts the binding part of (A) in the writes, which (B) divides.
+- 20 untested predictions are ranked there. The first is the ladder above; the third is the bias line, now 11.203.
+- For continuous operation the library has Stuart-Landau's radial law, nonreciprocal flow, Adler settling and the
+  phase-clock horizon. It has nothing on limit-cycle existence or orbital stability, Hopf bifurcation, phase response
+  or entrainment, a pacemaker-driven bell bank, EP under a running rhythm, or coupling between organisms: that is the
+  Lean program for roadmap step 2.
+- 24 stale or contradicting statements are listed, among them the Kuramoto/Ascent headers that still say
+  "unconditional", ThermalReading's header numbers, and duplicated definitions. Also two names recorded in project
+  notes on 10-19 (CLRBondCollapse, CoherencePartition) that exist nowhere in this library.
