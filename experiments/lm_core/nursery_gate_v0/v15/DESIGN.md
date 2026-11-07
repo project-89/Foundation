@@ -18305,3 +18305,71 @@ the line). By eighth 0.19, 0.27, 0.31, 0.23, 0.42, 0.49, 0.54, 0.65 (climbing st
 - **For Michael.** (1) Launch C64 as preregistered, knowing the slot line may take a run or two of the eight. (2) Give
   the slots room (128 registers) in a development step first, then preregister the claim on fresh seeds. (3) Turn to
   the readout, where the gap is: with phase bells the reading names the context 0.92-0.98 at 64 back, and the organism reads 0.61-0.85.
+
+## 11.201 The 64-back claim with room for the slots: 128 registers (Michael's choice, 2026-11-06; development first; committed before it runs; 17:35)
+
+**Why.** 11.200's launch rule failed at its condition (1) (PBB1), so C64 was not launched and the choice went to Michael.
+He chose option (2): give the slots room in a development step, then the claim on fresh seeds. It is capped at two
+nights; after that the work turns to the roadmap's step 2 (continuous operation, 11.199) whatever the claim does. The
+reasons, from the night's runs:
+- The slot line binds this world at 64 registers: 4 of the 12 runs went past 60 of 64, and 3 more sat at 59-60. An
+  invalid run is a miss for the claim. At the development seeds' rate (3 of 4 valid hits), 6 of 8 passes with
+  probability 0.68; at a rate of 0.85-0.90 it is 0.89-0.96.
+- Every 64-back run sat near chance for the first half of its training and was still climbing at the end (FCXP0KB's
+  last two eighths 0.72 0.78, 0.52 0.56, 0.41 0.51, 0.54 0.65 on 105-108). The quarter budget is not a ceiling. It is
+  not changed here: more training is not a sure gain (11.180), and long runs can dip (11.155 (c)).
+- A correction to 11.200's reading at 03:58 ("the rows bound the organism, not the bells"). What the night measured is
+  the gap between what the reading holds (an ideal reader names the context 0.92-0.98) and what the organism answers
+  (0.61-0.85). That gap is the readout as a whole, not the rows alone: which home a target lands in (the filing), the
+  race between homes, and each home's answer.
+  - At 32 back the same gap was traced to the filing (11.181: with ideal filing the rows separate the classes at
+    0.87-0.94; the homes do not settle).
+  - Centering the rows, the direct remedy for the reading's common part, failed in the organism twice (11.143, d374;
+    11.181, C). Lean has the reason (MarkingSpread.centered_failure_raises): the shared part that drowns the context also
+    makes a failure mark a home everywhere, and that mark protects a sure answer.
+  - So the readout is an open research problem: the paper's stated limit, with CenteredReading, ReadingBudget and
+    MarkingSpread. No readout change is made here.
+  - At 64 back the targets spread over 6-14 homes each (11.200 (a)).
+
+**(a) Development (runs now).** Each arm uses 11.200 (a)'s command line exactly, except the registers:
+- FCXP0KB: snapshot run-e937b5083, registers 128, bank 1536 (2 rows x 6 bands x 128);
+- FCXP0K: snapshot run-b5ebe9c57, registers 128, bank 768.
+
+Setup:
+- 64 back, vocabulary world (V = 16), a quarter (PER_COMBO 96), traced, seeds 105-108: 8 runs.
+- The cost is linear in the registers (11.194), so about 10-12 h a run.
+- Runner: scratchpad d1201/run_1201a.sh, 8 lanes on the shared cap of 8, under the power guard.
+
+**Valid at 128 registers (written now).** Nulls at most 0.35; contexts and fillers at least 0.95; at most 120 of 128
+slots in use (the same 15/16 as 60 of 64).
+
+**Launch rule for (b) (written now).** Both must hold:
+- L1: FCXP0KB at least 0.60 and valid on at least 3 of the 4 development seeds;
+- L2: FCXP0KB's mean over 105-108 at least FCXP0K's (no harm at 64 back). All eight runs count as they fell, with
+  validity reported beside.
+
+If both hold, (b) launches when (a) is complete; Michael agreed to the conditional launch on 2026-11-06. If either
+fails, there is no claim: 64 back stays open in development, reported as it fell, and the work turns to step 2.
+
+**(b) The claim C64R.** FCXP0KB at 64 back with (a)'s command line exactly (snapshot run-e937b5083, 128 registers, bank
+1536), a quarter, traced, on fresh seeds 811-818. These seeds were reserved for C64, which never launched, and no run has
+used them.
+
+Line C64R: at least 0.60 on at least 6 of the 8 seeds, each run valid by (a)'s line; an invalid run is a miss. Reported:
+- the mean and the lowest reading;
+- each run's curve, still-row share and slots;
+- the run time.
+
+128 back is not claimed. In development it stands at +0.130 (105, slots past the line) and -0.065 (106, valid, inside
+11.177's path noise of about 0.1). It stays open.
+
+**Expected (written before the runs).** The slot line stops binding: about 56-80 of 128 in use. FCXP0KB reads near its
+64-register readings (0.61-0.85) and above FCXP0K on average, so L1 and L2 hold. The risk: with spares always free, the
+organism may file the targets into more homes (at 32 back with 128 registers, 9-30 target homes per run, 11.181) and
+lose some of the gain.
+
+**What follows.**
+- C64R holds: 64 back is earned on fresh seeds at a quarter, narrowed to the vocabulary world, 128 registers, and phase
+  bells beside still bells with per-band averages. That is not a closure (11.189's rule).
+- C64R fails or does not launch: reported as it fell, and 64 back stays open.
+- Either way, the next work is the roadmap's step 2.
