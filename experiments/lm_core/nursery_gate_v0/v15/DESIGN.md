@@ -18709,3 +18709,8 @@ readers of the 4 answer classes are trained on a random half and tested on the o
 - 24 stale or contradicting statements are listed, among them the Kuramoto/Ascent headers that still say
   "unconditional", ThermalReading's header numbers, and duplicated definitions. Also two names recorded in project
   notes on 10-19 (CLRBondCollapse, CoherencePartition) that exist nowhere in this library.
+
+**11.201 (a), the third run (01:04).** FCXP0K at 128 registers, 64 back, seed 107: 0.456 (at 64 registers 0.602, which
+used 62 of 64 slots); nulls 0.22 and 0.25, contexts and fillers 1.000, 73 of 128 slots: valid. Still-row share 0.092.
+By eighth 0.22, 0.25, 0.24, 0.27, 0.31, 0.35, 0.35, 0.36: slow. 7.4 h. The comparator stands at 0.630, 0.539, 0.456
+with 108 to come.
