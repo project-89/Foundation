@@ -18996,3 +18996,48 @@ world: target t after context k wants perm_t[k mod 4]):
 - If BL3 fails, spread marks are not the families' main source at 64 back. The duplicates not made by spread then
   set the families, and FamilySpread's accounting (every extra home paid by a harmful mark) is the test to run on the
   traces.
+
+**11.206, the three files integrated (07:23; ee4023c78 plus views 0020fa9d4; 1,354 nodes; gen_views gates, check --strict
+and render --check PASS).** Each file was written by an agent from its spec (scratchpad lean_1206a-c), reviewed, and
+compiled again independently. Standard axioms only (propext, Classical.choice, Quot.sound).
+- FamilySpread, the family-size law (worst-case race, permanent marks):
+  - confined_answers and confined_fold: marks confined to the answer class give SiblingSearch's ideal exactly.
+  - full_spread_count: full spread buys one home per answer switch.
+  - bounded_iff_confined, the dichotomy: a family is bounded over all visit orders iff no mark ever crosses into a
+    context wanting another answer. One crossing, repeated, grows it without bound.
+  - extra_le_harmful: every home beyond one per answer is paid for by a harmful mark.
+  - line_marks_iff and organism_line_threshold: with the line, a first failure spreads only to centered overlaps of at
+    least 3/4. organism_lifted_threshold: from a row lifted to 9/20 the threshold is exactly 15/29 (the screen's 0.52).
+  - One spec statement was false as written: line_marks_general's "in particular" needs m >= -1 and eta >= 0, so it
+    became its own theorem, line_no_mark.
+  - What it says about the organism: its finite families (8.5-13.5) lie outside the model's dichotomy. They are set by
+    mark fading and race order. Part C gives a per-birth test on traces: a duplicate born where every memory with its
+    answer was marked is the spread kind; one born while such a memory was unmarked is an unsure birth. Today's traces
+    do not record marks.
+- RaceLead, the race as a theorem (the atlas's c8):
+  - lead_of_common and largest_leads_all: units sharing one law and one inhibition signal (global, lit-only or
+    feedforward) can tie only where their drifts agree. From a fair start the largest drive leads at every instant. No
+    regularity is needed.
+  - lead_robust and half_margin_sharp: bounded noise below half the margin cannot flip the race, and above half it can.
+  - race_diff_factor gives the exact race rate. Under lit-only inhibition an unlit lead feeds itself only through the
+    unit's own law, between 0.276 and 0.724 (unlit_tie_window). Once both racers are lit, mutual inhibition adds
+    kappa (x^2 + r_th^2) at a tie.
+  - incumbent_holds and challenger_overtakes: incumbency, both ways.
+  - Arithmetic in its scope, not a theorem: the thermal kick per step, sqrt(2 TEMP DT) = 0.032, is 7-14 times the
+    per-step advantage of a 1-2% drive gap, and the race is decided within about 10 steps. So near-tied sibling races
+    are likely decided by noise. OPEN: measure the organism's flip rate by replaying recorded races with fresh noise.
+- EPRhythmLeak, EP while the rhythm runs (the atlas's item 9; 11.205 step 6):
+  - settle_shift; ep_bias_le: a directed field eps G during the EP windows biases the contrast by at most
+    L |eps| g/(m beta), and ep_bias_sharp shows the bound is reached.
+  - ep_alternation_exact: the bias is zero in a measurement slot (EPAlternation).
+  - leak_rms_le and optimal_nudge_grows: the leak acts as extra window noise, and the best nudge rises with the gain.
+  - gain_budget: the bias stays below delta when |eps| <= delta m beta/(L g).
+  - rotation_keeps_coercive and linear_contrast_bias_le: a pure rotation never softens the curvature, and its bias is
+    |eps| a |t|/m^2 whatever beta. So the softer the body (near criticality), the worse.
+  - Correction to the atlas: its item 9 asked for "gain x residual power", which is the wrong quantity. At the settled
+    state the residual power is 0 and the bias is not. Gain x power bounds only the squared shift.
+  - Design reading for 11.205 step 6: gate the rhythm off in the learn phase (zero bias) unless its directed gain is
+    measured below the budget. Keep the directed coupling purely rotational. Run both learn windows at the same
+    pacemaker phase (suggested by the linear case, where effects common to both windows cancel; not proved).
+  - Not covered: a running pacemaker as a periodic drive (no fixed point), and the finite-time EP write (EPWriteGrowth).
+- The atlas gains section (h), which records these files and the corrections.

@@ -1135,3 +1135,37 @@ that day (four spine extensions, `PermutationTest`, `L1Law`).
   written alongside DESIGN decisions (read_floor with `ThermalReading`, the d345 fold failure with `HomeDilution`, the
   phase bells with `PhaseBellSeparation`, the bias line with `ProtectedShare`), but no edge audit like the 10-15 one,
   separating Lean-first from post-hoc and verified from untested, has been run for them.
+
+## (h) Added on 2026-11-07, after this survey
+
+Four files, each written by an agent from a spec, then reviewed and compiled again independently. They use standard
+axioms only (DESIGN 11.204, 11.206).
+
+| file | answers | main statements |
+|---|---|---|
+| `PacemakerCycle` (591924752) | (f) items 7 and 8 | `cycle_orbit` (a limit cycle of the spine's flow); `quintic_hysteresis`, `quintic_fold`; `adler_locks_iff`, `adler_beat`; `turn_per_onset` (the phase bells' tick as each bell's detuning times the period) |
+| `FamilySpread` (ee4023c78) | (f) item 3; (c) c4 | `confined_answers` and `confined_fold` (marks confined to the answer class give SiblingSearch's ideal); `full_spread_count` (one home per answer switch); `bounded_iff_confined` (THE DICHOTOMY); `extra_le_harmful` (every extra home is paid for by a harmful mark); `line_marks_iff`, `organism_line_threshold` (with the bias line a first failure spreads only to centered overlaps of at least 3/4; 3/10 on raw overlaps without it); `organism_lifted_threshold` (15/29 from a row lifted to 9/20); `line_bounded_iff` |
+| `RaceLead` (ee4023c78) | (c) c8; (f) item 5 | `lead_of_common`, `largest_leads_all` (from a fair start the largest drive leads at every instant); `lead_robust`, `half_margin_sharp` (bounded noise below half the margin cannot flip the race, and above half it can); `race_diff_factor`; `race_diff_unlit`, `race_diff_lit`, `unlit_tie_window` (under lit-only inhibition an unlit lead feeds itself only through the unit's own law, between 0.276 and 0.724); `incumbent_holds`, `challenger_overtakes` |
+| `EPRhythmLeak` (ee4023c78) | (f) item 9 | `settle_shift`; `ep_bias_le` (a directed field ε G during the EP windows biases the contrast by at most L abs(ε) g/(m β)); `ep_bias_sharp`; `ep_alternation_exact` (zero in a measurement slot); `leak_rms_le`, `optimal_nudge_grows` (the leak acts as extra window noise, and the best nudge rises); `gain_budget`; `rotation_keeps_coercive`, `rotation_shift`, `linear_contrast_bias_le` (a rotation's bias is abs(ε) a abs(t)/m², whatever β) |
+
+**Corrections to this atlas.**
+- (c) c8 "No file proves the race itself": `RaceLead` proves it for units with one shared law and a common inhibition
+  signal. That covers global, lit-only and feedforward inhibition. It assumes deterministic or bounded noise.
+  - Thermal noise is not covered.
+  - RaceLead's scope gives this arithmetic: the thermal kick per step, √(2 TEMP DT) ≈ 0.032, is 7-14 times the per-step
+    advantage of a 1-2% drive gap. Near-tied sibling races are therefore likely decided by noise.
+  - This is not yet measured in the organism.
+- (f) item 9 asked for "EP contrast bias ≤ C·gain·residual power". That is the wrong quantity. At the gated-off settled
+  state the residual power is 0, but the bias is not. The bias is set by the directed residual's size, abs(ε) ‖G‖/m.
+  Gain times power bounds only the squared shift, measured at the running state (`shift_sq_le_gain_mul_power`,
+  `kuramoto_shift_sq_le`).
+- (f) item 3's "explains 6-14": `FamilySpread` gives the exact laws in the worst-case race with permanent marks. Its
+  dichotomy has no middle ground, so the organism's finite families (8.5-13.5) are set by mark fading and race order,
+  which are outside the model.
+
+**Not covered yet.** These are the next items in (f):
+- a running pacemaker as a periodic drive, which has no fixed point;
+- the finite-time EP write;
+- the race under thermal noise (a Kramers-type flip rate);
+- families with fading marks;
+- item 1 (the readout law), item 4 (one composed depth law), item 10 (two organisms).
