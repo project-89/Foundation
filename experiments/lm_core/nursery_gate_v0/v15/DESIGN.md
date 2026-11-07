@@ -18784,3 +18784,63 @@ eighth 0.22, 0.21, 0.20, 0.23, 0.23, 0.30, 0.33, 0.36: slow. 7.9 h. Against FCXP
   0.563 against 0.536). The phase bells' gain over the comparator is kept (+0.077 against +0.178 at 64 registers). The
   seed spread (0.50-0.80) is larger than any arm effect, and 11.202's post hoc puts it in the filing.
 - Next, by the rules written before this result: 11.203 (a), the bias line, starts in the freed lanes now.
+
+## 11.204 Toward continuous operation: the Lean of a pacemaker, and what the organism takes from the trial clock (no run; 02:19)
+
+**PacemakerCycle, integrated (591924752, views c8b4d1275; 1,297 nodes; gen_views gates and check --strict PASS).**
+It answers the atlas's finding that the library had nothing on limit cycles or entrainment. Written by an agent from
+the spec (scratchpad lean_1204), with rfl bridges to LatchWindow's roots added at integration. 91 theorems, standard
+axioms only.
+- The cycle in the spine's own flow:
+  - cycle_orbit: one site, K = 0, the cycle w = sqrt(rho+) e^{i((omega - c rho+) t + phi0)} is an exact orbit of
+    slCanonFlow;
+  - radial_law_of_flow: an input-free site in any network follows d(a^2)/dt = 2 a^2 (mu + g a^2 - s a^4);
+  - cycle_periodic: the period is 2 pi / |omega - c rho|.
+- Attraction:
+  - cubic_attracts: the cubic cycle attracts every nonzero start, with an explicit e^{-2 mu t} bound, through
+    the logistic law (logistic_unique by Gronwall);
+  - radial_deriv_at_plus: the quintic cycle is linearly stable at radial rate 2 rho+ sqrt(D).
+- The organism's quintic is bistable:
+  - quintic_hysteresis: for -g^2/(4s) < mu < 0, a unit started above rho- rings on its own at sqrt(rho+), one
+    started below rests;
+  - quintic_fold: the fold where the two roots meet.
+  - This is a pacemaker that keeps its rhythm once struck: the self-loop as a real limit cycle.
+- Entrainment, phase-reduced and not derived from the flow (flagged unrooted):
+  - adler_locks_iff: locking iff |Delta| <= kappa;
+  - adler_stable_root: the stable root has slope -sqrt(kappa^2 - Delta^2);
+  - adler_slips, adler_beat: outside the range the phase slips one turn every 2 pi / sqrt(Delta^2 - kappa^2).
+- The pacemaker's turn:
+  - turn_per_onset: a bell detuned by delta advances by delta T per onset of a pacemaker of period T, so delta_b =
+    theta_b / T reproduces the phase bells' turns exactly;
+  - turn_drift gives the first-order shift from a period error;
+  - bell_is_flow: PhaseClock's bell is itself an orbit of the spine flow.
+
+**The inventory (docs/CONTINUOUS_OPERATION_INVENTORY_2026-11-07.md; a read-only search agent).** Every place the
+organism depends on the trial clock, with file:line, its unit, and its class (physics, scaffold, broadcast):
+- the per-presentation schedule: gap 100, race 800, tune 200, recall 800, and for rewarded items two 800-step EP
+  windows with the bank held;
+- three clocks that disagree:
+  - elapsed time: 35 / 19 / 17 TU for rewarded, failed and evaluation items;
+  - bell time: 19 / 17;
+  - counts;
+- the constants calibrated to a nominal 33 TU;
+- the onset-latched read and its once-consumed tag;
+- reward as a synchronous boolean;
+- outcome-triggered re-races;
+- the harness-only hooks.
+The five hardest: the EP windows (half-periods of about 2,000 steps or more), the onset-latched read, the time-base
+calibration, the retrospective races, and the computed decisions on the symbolic cue. Already continuous and ready to
+extend:
+- Substrate.elapsed;
+- the bells;
+- bell_omega (the continuous phase clock, refused with phase_bells today);
+- _adapt_bank_mean;
+- the closed-form decays;
+- the lit-time plasticity;
+- the feedforward match from live senses;
+- the Phase table (scale/event.py).
+
+**The canon's plan stands (11.54 section 4):** one global pacemaker with phases (clear, encode, recall and act,
+learn), inputs sampled at the cycle's onset, reward when the world gives it. Tests: the Gate as a stream with kill
+and restart at any phase, and a long life. Now with the Lean of the rhythm and the inventory of what must change. The
+step-2 design note (the first, smallest preregistrable step) is next, for Michael.
