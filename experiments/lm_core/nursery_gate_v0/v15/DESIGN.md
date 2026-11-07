@@ -19112,3 +19112,18 @@ the homes answer more reliably, and the filing loses on ties and on a missing cl
   while the counts against an answer keep the full match. ProtectedShare's protection needs the full match only for
   the counted failures, not for the race.
 - Seeds 106-108 decide BL1-BL3. This breakdown will be repeated on all four pairs.
+
+**11.203 (a), seed 106 at 64 back (09:30; results as they fell).** FCXPB1: 0.711 against FCXP0KB's 0.797 (-0.086).
+Nulls 0.27/0.24, 43 slots: valid. Homes per target 6.5 (against 12.5). Filing F 0.688 (wrong home 0.312) against 0.919.
+By eighth: 0.30 0.24 0.45 0.45 0.53 0.53 0.65 0.67.
+- BL2 FAILS: seed 106 is more than 0.05 below its pair. C64B will not launch (its runner needs all five lines).
+- BL1 and BL3 wait for 107-108. So far the mean is 0.624 against 0.647, and homes per target average 7.0 against 12.0.
+- Post hoc, the same breakdown (eval_misfile_1206.py, tie_plateau_1206.py):
+  - 64 back, seed 106 (FCXP0KB, then FCXPB1): right class 0.92, then 0.71; outranked 0.04, then 0.09; lost ties 0.03,
+    then 0.20; no class missing. Of the line's 77 lost ties, 76 sit at the gain floor. There the rows rank the right
+    home first in only 0.56 (median +0.05), against 0.83 on seed 105.
+  - 32 back, the line: seed 105 loses 0.14 of its targets in ties (51 of 52 at the floor; rows rank right in 0.75).
+    Seed 106 (0.938) loses 0.01.
+- So in three of the four line runs, ties at the gain floor cost 0.14-0.21 of the evaluation targets. All siblings'
+  full matches sit at or below -0.30. The floor erases the rows' ranking where there is one (seed 105). On seed 106 at
+  64 back the rows barely rank either.
