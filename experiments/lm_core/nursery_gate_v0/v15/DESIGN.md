@@ -19323,3 +19323,29 @@ three, so this is a screen, not a prediction):
 - The 64-back line (11.201-11.207) therefore has no candidate left from the bias line. The four FCXPB2 64-back runs still
   report RL1-RL3 at about 18:00. Their homes per target (4.0-4.5 at 32 back) test the one remaining question: do fewer
   homes, and so more writes per home, help the rows at 64 back?
+
+**11.205, Michael's three decisions: what today adds (14:05; no run).**
+- When the 64-back work pauses: now. The two-night cap ends with 11.207's four 64-back runs (about 18:00). The bias
+  line has no candidate left: 11.203 (a) and 11.207 failed, and the graded floor fails its screen on saved traces
+  (above). The limit stands at the writes per home.
+- The uniform cycle's +30%, or a shorter learn phase for failed items. Three facts bear on it:
+  - The learn phase cannot shrink. In d284 (11.63) reading tolerated shorter windows but learning did not: learning
+    runs of 400 steps at a doubled rate cost 0.25-0.27 on both seeds. So +30% is the uniform cycle's price, not an
+    opening bid.
+  - With two cycle lengths, a decay in time charges a rewarded item (35 TU) 1.84 times the exponent of a failed one
+    (19 TU). Step 2 can then only approximate today's per-outcome rules.
+  - Step 4 (the phase bells by rotation) needs one bell time per item in training and in evaluation. Today a training
+    item gives the bells 19 TU and an evaluation item 17 (no tune window). Turning at δ_b = θ_b/19 TU, an evaluation
+    onset turns each band by 17/19 of its angle (θ_b = 3π/(4·3^b)):
+    - band 0 (2.356 rad) falls 0.25 rad short per onset;
+    - band 3 (0.087) falls 0.009 short, 0.6 rad over 64 onsets;
+    - band 5 falls 0.001 short.
+    The uniform cycle removes this. With two cycle lengths, evaluation items would need the tune window's 2 TU as idle
+    time.
+  - Recommendation: the uniform cycle, at its +30%.
+- One global pacemaker or one per region: one global unit first (11.54's plan; PacemakerCycle proves the single unit).
+  Use one per region only when a test asks for it.
+- Then the first test as written above (steps 1 and 2 together), preregistered with its lines before any run.
+- For step 4, later: under rotation, a relaxing strike (dynamics: dz = (-r z + g (S e^{iφ} - z)) dt) settles at
+  κ/√(κ² + δ²) of its amplitude with a lag of atan(δ/κ), where κ = g + r. A short strike keeps sinc(δτ/2) of it. Which
+  law applies depends on the channel's g and the lit time, so it is measured before step 4 is designed.
