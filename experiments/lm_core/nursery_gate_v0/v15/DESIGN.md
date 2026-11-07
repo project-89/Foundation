@@ -18988,7 +18988,7 @@ world: target t after context k wants perm_t[k mod 4]):
 - BL3 holds. With the line, harmful spread almost never happens (FamilySpread's confined case), so the families fall
   toward the fold bound (4) plus the duplicates that are not spread marks: memories born while answers were still
   being learned, and stale marks. At 32 back with the line those came to 1.5-2.5 homes per target (6.5 and 5.5, not
-  paired). Expected at 64 back: 4.5-7 homes per target, against FCXP0KB's 11.9.
+  paired). Expected at 64 back: 4.5-7 homes per target, against FCXP0KB's 11.4 (11.5, 12.5, 10.5, 11.0).
 - BL1: if the families halve, each home gets about twice the writes. On 11.202's ladder that is worth +0.15 to +0.20
   for the race-credited reader, which ran about 0.1 above the organism at the organism's own count. Expected mean
   0.75-0.85 (line 0.740). This is less certain than BL3: the line also weakens the protection (c = 0.6 against cStar
