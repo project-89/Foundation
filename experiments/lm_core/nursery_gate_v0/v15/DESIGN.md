@@ -19041,3 +19041,45 @@ compiled again independently. Standard axioms only (propext, Classical.choice, Q
     pacemaker phase (suggested by the linear case, where effects common to both windows cancel; not proved).
   - Not covered: a running pacemaker as a periodic drive (no fixed point), and the finite-time EP write (EPWriteGrowth).
 - The atlas gains section (h), which records these files and the corrections.
+
+**11.206, RaceNoise integrated (08:28; 9af44c4a6 plus views e0795623b and 2d2ae426d; 1,374 nodes; gates, check --strict
+and render --check PASS).** The race under thermal noise: RaceLead's open question, and the atlas's loss point (C).
+Written by an agent from its spec (scratchpad lean_1206d), reviewed, and compiled again independently. Standard axioms
+only.
+- raceWalk_hasLaw: the lead between two lit racers, linearized at the race rate mu with the drive gap as drift and
+  Gaussian noise, has an exact Gaussian law (QuietBellClosedForm's walk). flip_prob_eq_Phi: the weaker unit wins with
+  probability Phi(-ratio).
+- flip_prob_tendsto_Phi and ratio_continuum: the sign is fixed early (within 1% of the limit after 4.6/mu, about 54
+  steps). The probability tends to Phi(-(d0 + delta/mu) sqrt(2 mu)/sigma).
+- ratio_anti_rate: a faster race is a noisier one. temperature_lever: scaling the race's temperature by tau divides the
+  ratio by sqrt(tau). incumbent_threshold: the noisy race's even point is RaceLead's margin delta/mu, smeared over head
+  starts of about 0.1.
+- organism_flip_odds, as proven brackets on Phi. Settings: T = 1/20, sigma^2 = 4T, mu = 79/5 - 3 sqrt 5 = 9.09 (RaceLead's
+  lit tie rate at the switching amplitude), drives 22. The weaker sibling wins:
+  - 40.7-41.1% of races at a 1% drive gap;
+  - 9.6-15.4% at 5%;
+  - under 1.2% at 10%.
+  The race is a probit soft-max whose scale is about 4.3% of the drive.
+- The levers on the race itself are weak. Halving the temperature or the race rate multiplies the ratio by sqrt 2 only
+  (the weaker still wins about 37% at a 1% gap). Thin gaps must be widened before the race: rows, gains, keys.
+- The law is a probit, not the Kramers or Adler rate the atlas anticipated: the race escapes an unstable tie; it does
+  not cross a barrier. A small spec error was corrected: r_th^2 = (5 - sqrt 5)/10 = 0.2764.
+
+**11.206 post hoc: the race's ties in the traces** (d1203/race_ties_1206.py, race_ties2_1206.py, race_ties3_1206.py;
+saved traces; reported, no line).
+- Why ties: the bar gain rule saturates (0.85 + 0.55 lift - 0.25 drop, plateaus 1.40, 0.85 and 0.60). Siblings on one
+  plateau tie exactly, and RaceNoise makes a tie a coin flip.
+- Method: at every recorded training target onset, take the target's family (homes it used at least twice) and each
+  member's gain from its row match. A home's answer is the class of its rewarded trials.
+- FCXP0KB at 64 back (no line, 4 runs):
+  - Two or more members tie at the top gain in 46-58% of races.
+  - HARMFUL ties (the right answer tied with another) are 24-39% of races. They are rewarded 0.24-0.37, against 0.33-0.35
+    for a coin flip among the tied answers, and they carry about 26-40% of the training errors.
+- Those ties sit at the NEUTRAL plateau. The tied homes' raw matches average 0.01-0.10, and right and wrong are level:
+  median margin 0.00, a margin of 0.2 or more in 2-13%. The rows have not learned these contexts, so the race is a fair
+  coin among unlearned siblings. A wider gain ramp would not help: the tie is 11.202's writes-per-home gap, seen at the
+  race.
+- FCXPB1 at 32 back (line, 2 runs): harmful ties are 14-30% of races, at higher matches (0.33-0.52). They are rewarded
+  0.60-0.68, above a coin flip (0.45-0.48), though the raw match does not rank them.
+- Read with FamilySpread: smaller families leave fewer siblings to tie with, and more writes per home lift matches off
+  the neutral plateau. The bias line acts on both.

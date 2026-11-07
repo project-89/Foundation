@@ -1147,11 +1147,12 @@ axioms only (DESIGN 11.204, 11.206).
 | `FamilySpread` (ee4023c78) | (f) item 3; (c) c4 | `confined_answers` and `confined_fold` (marks confined to the answer class give SiblingSearch's ideal); `full_spread_count` (one home per answer switch); `bounded_iff_confined` (THE DICHOTOMY); `extra_le_harmful` (every extra home is paid for by a harmful mark); `line_marks_iff`, `organism_line_threshold` (with the bias line a first failure spreads only to centered overlaps of at least 3/4; 3/10 on raw overlaps without it); `organism_lifted_threshold` (15/29 from a row lifted to 9/20); `line_bounded_iff` |
 | `RaceLead` (ee4023c78) | (c) c8; (f) item 5 | `lead_of_common`, `largest_leads_all` (from a fair start the largest drive leads at every instant); `lead_robust`, `half_margin_sharp` (bounded noise below half the margin cannot flip the race, and above half it can); `race_diff_factor`; `race_diff_unlit`, `race_diff_lit`, `unlit_tie_window` (under lit-only inhibition an unlit lead feeds itself only through the unit's own law, between 0.276 and 0.724); `incumbent_holds`, `challenger_overtakes` |
 | `EPRhythmLeak` (ee4023c78) | (f) item 9 | `settle_shift`; `ep_bias_le` (a directed field ε G during the EP windows biases the contrast by at most L abs(ε) g/(m β)); `ep_bias_sharp`; `ep_alternation_exact` (zero in a measurement slot); `leak_rms_le`, `optimal_nudge_grows` (the leak acts as extra window noise, and the best nudge rises); `gain_budget`; `rotation_keeps_coercive`, `rotation_shift`, `linear_contrast_bias_le` (a rotation's bias is abs(ε) a abs(t)/m², whatever β) |
+| `RaceNoise` (9af44c4a6) | (c) c8; (f) item 5 (thermal) | `raceWalk_hasLaw`, `flip_prob_eq_Phi`, `flip_prob_tendsto_Phi` (the weaker racer wins with probability Phi(-(d0 + δ/μ)√(2μ)/σ)); `ratio_anti_rate` (a faster race is a noisier one); `temperature_lever`; `organism_flip_odds` (proven brackets: 40.7-41.1% at a 1% drive gap, 9.6-15.4% at 5%, under 1.2% at 10%) |
 
 **Corrections to this atlas.**
 - (c) c8 "No file proves the race itself": `RaceLead` proves it for units with one shared law and a common inhibition
   signal. That covers global, lit-only and feedforward inhibition. It assumes deterministic or bounded noise.
-  - Thermal noise is not covered.
+  - Thermal noise: `RaceNoise` gives the flip probability in closed form (a probit, not a Kramers rate).
   - RaceLead's scope gives this arithmetic: the thermal kick per step, √(2 TEMP DT) ≈ 0.032, is 7-14 times the per-step
     advantage of a 1-2% drive gap. Near-tied sibling races are therefore likely decided by noise.
   - This is not yet measured in the organism.
