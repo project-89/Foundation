@@ -18714,3 +18714,9 @@ readers of the 4 answer classes are trained on a random half and tested on the o
 used 62 of 64 slots); nulls 0.22 and 0.25, contexts and fillers 1.000, 73 of 128 slots: valid. Still-row share 0.092.
 By eighth 0.22, 0.25, 0.24, 0.27, 0.31, 0.35, 0.35, 0.36: slow. 7.4 h. The comparator stands at 0.630, 0.539, 0.456
 with 108 to come.
+
+**11.201 (a), the fourth run (01:16).** FCXP0K at 128 registers, 64 back, seed 108: 0.628 (64 registers: 0.424); nulls
+0.24 and 0.25, contexts and fillers 1.000, 67 of 128 slots: valid. By eighth 0.25, 0.20, 0.28, 0.33, 0.29, 0.40, 0.52,
+0.58: still climbing. 7.6 h, 22 min of it paused by PID for the 11.203 twin. FCXP0K is complete: 0.539, 0.630, 0.456,
+0.628 on 105-108, mean 0.563 (at 64 registers 0.536). Against 64 registers, per seed: -0.073, +0.125, -0.146, +0.204.
+The four FCXP0KB runs decide L1 and L2.
