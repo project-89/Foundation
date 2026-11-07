@@ -18844,3 +18844,59 @@ extend:
 learn), inputs sampled at the cycle's onset, reward when the world gives it. Tests: the Gate as a stream with kill
 and restart at any phase, and a long life. Now with the Lean of the rhythm and the inventory of what must change. The
 step-2 design note (the first, smallest preregistrable step) is next, for Michael.
+
+## 11.205 Continuous operation, the first steps (a proposal for Michael; no run; 02:20)
+
+**The goal (roadmap step 2).** The organism runs as one trajectory, paced by its own pacemaker, a self-sustained
+oscillator, instead of by the harness's calls. Inputs and rewards arrive as signals. Nothing resets between items.
+Built on:
+- the canon's plan (11.54 section 4);
+- the Lean of the rhythm (11.204: PacemakerCycle);
+- the inventory of what the organism takes from the trial clock (docs/CONTINUOUS_OPERATION_INVENTORY_2026-11-07.md).
+
+**Principle.** Each step changes one dependency. Each is judged by whether the organism keeps its claims: development
+first, then fresh seeds where a claim is at stake. A step that loses a claim is redesigned, not accepted.
+
+**The steps (proposed order).**
+1. The uniform cycle.
+   - Every item gets the same schedule: gap, race, tune, recall, and a learn phase always present.
+   - The EP nudge acts only on a reward. The bank's hold is the same for every item.
+   - Elapsed time becomes cycles x T, so the three clocks agree. The calibrated constants become per-cycle
+     (PRESENTATION_TU = T; ADAPT_HELD exact for every item).
+   - Cost: failed items take 35 TU instead of 19, about +30% compute.
+2. Slow variables in time.
+   - Confidence, surprise, the boost, avoidance, maturity and the filing clock become decays in cycles, on the
+     template of surprise_tau.
+   - With step 1's uniform cycle, per outcome equals per cycle, so the behaviour should not move.
+3. The pacemaker.
+   - One Stuart-Landau unit in its bistable window (PacemakerCycle.quintic_hysteresis), struck once at birth, rings
+     on its own at sqrt(rho+). Its phase gates the phase table (scale/event.py's Phase) in place of the step counter.
+   - Kill and restart at any phase restores the bank, the pacemaker's phase and the slow variables (today only the
+     state is reset; inventory section 6).
+4. The phase bells by rotation.
+   - bell_omega with delta_b = theta_b / T replaces the per-onset tick (PacemakerCycle.turn_per_onset).
+   - The risk is the strike smear in the fast bands. The slow bands, which carry the context at 64 back, turn little
+     within a strike (band 5: 0.0097 rad per cycle).
+5. Inputs as a stream, reward as a pulse.
+   - Inputs are sampled at the cycle's onset; reward arrives when the world gives it.
+   - Eligibility traces that decay in cycles replace the once-consumed tags. The outcome's address becomes the slots
+     whose lit trace is above threshold when the pulse arrives.
+   - "No pulse" is distinct from a failure pulse.
+6. EP while the rhythm runs. This is the hardest dependency: half-periods of about 2,000 steps or more; the field
+   frozen and the bank held in the learn phases. Lean first: the atlas's new-territory item 9 (EP contrast bias
+   <= C x gain x residual power).
+
+**The first test (steps 1 and 2 together: no new physics, the clock made one).** Development seeds 105-108 on the
+current stage-2 arm (FCX) and the 64-back arm, against the episodic organism on the same seeds:
+- the Gate R1-R6;
+- K = 32;
+- 16 and 32 back.
+
+Proposed line: every claim within 0.05 of the episodic organism on each seed, every run valid. What it shows: the
+organism no longer needs the harness's per-outcome clock. Cost: about 1.3x today's runs.
+
+**Open for Michael.**
+- Whether step 1's cost (+30% compute) is acceptable, or the learn phase should shorten for failed items. That would
+  keep two cycle lengths and leave step 2 approximate.
+- Whether the pacemaker should be one global unit (11.54) or one per region.
+- When the bias line (11.203) and the 64-back work pause for this.
