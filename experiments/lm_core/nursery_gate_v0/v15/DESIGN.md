@@ -19234,3 +19234,6 @@ slots.
 - A guard fails: no claim with the option.
 - Either way, Michael's two-night cap on the 64-back work ends with these runs. The work then turns to continuous
   operation (11.205).
+- (09:46, before any result; d1207/judge_1207.py) RL3's ties are ties in the gains the race used. For FCXPB2 those come
+  from the bar rule on the context part (the trace's match_ctx), for the arms without the option from the full match.
+  The judge reproduces 11.203's post hoc counts on FCXPB1 and FCXP0KB seed 105 (0.211 and 0.042).
