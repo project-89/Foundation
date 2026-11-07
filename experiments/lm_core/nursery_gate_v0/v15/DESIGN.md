@@ -19349,3 +19349,40 @@ three, so this is a screen, not a prediction):
 - For step 4, later: under rotation, a relaxing strike (dynamics: dz = (-r z + g (S e^{iφ} - z)) dt) settles at
   κ/√(κ² + δ²) of its amplitude with a lag of atan(δ/κ), where κ = g + r. A short strike keeps sinc(δτ/2) of it. Which
   law applies depends on the channel's g and the lit time, so it is measured before step 4 is designed.
+
+**11.207, an audit of the graded-floor screen (14:27; reported, no line).**
+- Where the race's winner held the sole top gain, the full match's top home was the winner on every target (all four
+  seeds). So the screen's criterion is consistent with the gains.
+- The judge's lost ties are almost all true ties on the floor. FCXPB1: 0.208 of 0.211, 0.193 of 0.201, 0.362 of 0.398
+  and 0.115 of 0.133 (seeds 105-108). The losses in which a right-class home had a strictly higher gain are at most
+  0.036. RL3's count stands.
+- The race does not always follow the gains. On seed 107 the winner sat below its family's top gain on 82% of the
+  targets (106: 27%; 105 and 108: 1-4%), usually below a wrong-class home that lost the race. On such seeds a steeper
+  floor would move fewer races than the screen's steep limit assumes, so the screen's verdict (no recovery) only
+  strengthens.
+
+**11.205, Lean for steps 4 and 5 (14:27; no run).**
+- Step 5, the stream's address: `StreamAddress` (new, bfbf88f3d; 9 nodes, 1,383 in all; standard axioms only). Items come every T. A pulse comes d after
+  its item's onset, and a slot is addressed while its eligibility e^{-a/τ} is at least θ (horizon H = τ log(1/θ)).
+  - `exact_iff`: the pulse addresses its own item's slot and no earlier one iff d ≤ H < d + T.
+  - `exists_exact_iff`, THE JITTER LAW: a threshold exact for every delay in [d₀, d₁] exists iff d₁ − d₀ < T. The
+    world's reward may jitter by up to one cycle; the horizon goes between the latest delay and the earliest delay plus
+    one cycle.
+  - `share_eq`, `misattributed_le`: a graded address (credit in proportion to the traces) gives the item
+    (1 − q)/(1 − q^{n+1}) ≥ 1 − q of the credit, q = e^{-T/τ}, whatever the delay and the number of earlier items.
+  - `organism_exact`, `organism_graded`: under step 1's uniform cycle (T = 35 TU, the pulse at the recall's end, 19 TU
+    after the cycle's start), τ = 20 with θ = e^{-3/2} (H = 30) is exact for every delay in [0, 30]. A graded address
+    with τ = 10 misattributes under 1/30.
+  - The discrete version was already proved by the SH-04b toys (DelayedSuccessorEligibility, RewardGatedSuccessorCredit:
+    a tag with a lifetime in ticks, consumed once). CueTimeWindow is a different question (one slot's recency in its
+    cue's own time).
+- Step 4, the phase bells by rotation: no new file. `PhaseRead` already solves the relaxing strike under rotation
+  (`relax_from_rest`: from rest z(L) = z∞(1 − e^{-κL}), z∞ = gBv/κ, |κ|² = (g + r)² + ω²). With the organism's constants
+  (g = BANK_CHANNEL × STRIKE_INTEGRAL / lit time = 0.0022 × 131 / 13 ≈ 0.022 per TU; r_b = 3^{-b}/33 per TU;
+  ω_b = θ_b/19 TU):
+  - band 0 keeps 0.90 of the unrotated strike, with a phase advance of 0.71 rad; band 1 keeps 0.99 (0.25 rad); band 2
+    keeps 0.999 (0.09 rad); bands 3-5 keep more than 0.9995.
+  - A lit time of 10-16 TU moves band 0's advance between 0.57 and 0.85 rad. The advance is the same for strikes of
+    equal length, so the complex rows can absorb it; the spread is about ±0.14 rad.
+  - So rotation costs the fast band about a tenth of each strike and little else. The 17/19 bell-time mismatch between
+    training and evaluation (above) is the larger risk.
