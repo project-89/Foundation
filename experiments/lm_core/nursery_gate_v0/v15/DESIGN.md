@@ -18651,3 +18651,7 @@ Added beyond the spec:
 The agent's arithmetic at 11.202's means (Gamma 0.705, s^2 0.0642, Omega 0.231): cStar about 0.536 and the line's
 share about 0.101 (x1.57), near the band lever's ceiling (x1.7). The line's gain at 64 back is the local marks, not the
 share, which is what 11.203 (a)'s BL3 measures.
+
+**11.203, the twin (00:50).** The twin suite (test_twin.py, test_harness_twin.py) on snapshot run-eb351f6d3: 15 passed
+in 22.7 min, with one 11.201 (a) run paused by PID for its length and resumed. Options off, the build is bit-identical.
+11.203 (a)'s runner (d1203/run_1203a.sh) now waits only for C64R to take its lanes, then fills the free ones.
