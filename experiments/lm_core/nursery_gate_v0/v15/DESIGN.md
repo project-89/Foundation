@@ -19093,3 +19093,22 @@ saved traces; reported, no line).
 - By eighth: 0.29 0.35 0.34 0.39 0.56 0.60 0.55 0.54. It peaked at 0.60 in the sixth eighth and fell back (FCXP0KB's
   ends 0.54, still rising).
 - BL1 needs the mean of four at FCXP0KB's + 0.10. Seeds 106-108 are due within the hour.
+
+**11.203 (a) post hoc on seed 105 (09:29; d1203/eval_misfile_1206.py and race_ties*_1206.py; saved traces; reported, no
+line).** The evaluation's filing, by kind (FCXP0KB, then FCXPB1):
+- right class: 0.80, then 0.60;
+- a wrong home outranked every right home: 0.16, then 0.06;
+- a right home tied with the wrong winner at the top gain (a coin flip lost): 0.04, then 0.21;
+- no home of the right class in the family: 0, then 0.12 (target 8 covers 3 of 4 answers).
+Accuracy still rose (0.497 to 0.536): about 0.89 of right-filed targets answered correctly, against 0.62. With the line
+the homes answer more reliably, and the filing loses on ties and on a missing class.
+- Every one of the line's 81 lost ties sits at the gain FLOOR (0.60): all siblings' full matches are at or below
+  -0.30 (the right home -0.63 on average, the winner -0.91). The rows still rank the right home first in 83% of them
+  (median +0.31; by 0.2 or more in 68%). The bar rule's floor erases the ranking, and RaceNoise makes the floored race
+  a coin flip.
+- Hypothesis (w_b is not in the trace): the line's weight learns each home's mean outcome. Siblings are tried and fail
+  in most contexts, so w_b goes negative and drags every sibling's full match to the floor.
+- Candidate changes, not run and not preregistered: let the race's gain read the context part (or grade the floor),
+  while the counts against an answer keep the full match. ProtectedShare's protection needs the full match only for
+  the counted failures, not for the race.
+- Seeds 106-108 decide BL1-BL3. This breakdown will be repeated on all four pairs.
