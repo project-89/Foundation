@@ -18373,3 +18373,10 @@ lose some of the gain.
   bells beside still bells with per-band averages. That is not a closure (11.189's rule).
 - C64R fails or does not launch: reported as it fell, and 64 back stays open.
 - Either way, the next work is the roadmap's step 2.
+
+**11.201 (a), launched (17:56).** All eight runs started 17:36-17:42. The runner, judge and logs are in
+~/workspace/foundation-runs/d1201 (run_1201a.sh, judge_1201.py; results in runs/), not the scratchpad named above: a
+run of 10-12 h should not sit in /private/tmp, which the 10-23 crash wiped. The command lines are exactly those
+written above: run_1201a.sh check differs from 11.200 (a)'s only in registers and bank. Each run is under the power
+guard. Another session's render work shares the machine; the load average reached about 116 at 17:55, with our eight
+runs at about 20-80% of a core each.
