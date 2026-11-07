@@ -18380,3 +18380,96 @@ run of 10-12 h should not sit in /private/tmp, which the 10-23 crash wiped. The 
 written above: run_1201a.sh check differs from 11.200 (a)'s only in registers and bank. Each run is under the power
 guard. Another session's render work shares the machine; the load average reached about 116 at 17:55, with our eight
 runs at about 20-80% of a core each.
+
+## 11.202 The context louder: the slow bands turned up (Michael's choice of order, 2026-11-06; a screen on saved readings first; development; committed before it runs; 23:44)
+
+**Michael (23:4x): "Do the order you feel best. And lets make sure we use Lean as much as we can to understand
+mechanisms, validate things, and push into new territories, as well as research all existing Lean."** The order chosen:
+this test tonight; the 64-back claim tomorrow night on whichever arm wins. 11.201 (b)'s launch moves one night later
+with its line unchanged; 11.201 (a) is judged as it falls, L1 and L2 as written. The two-night cap grows by one night.
+
+**Why: the largest gap is the readout, and by our own laws it is starved, not broken.**
+- At 64 back an ideal reader names the context from the organism's own reading at 0.91-0.98; the organism answers
+  0.61-0.85. At 128 back: 0.84-0.94 against 0.37-0.59 (11.200, 11.201).
+- The reading is 66-80% a part every context shares (the fixed fillers' echo) and 5-8% context.
+  - ReadingBudget: a delta row needs about 1/(eta s^2) consistent writes. 64 back's share is 2-3x below 32 back's, so
+    a quarter of the training is roughly 40% of what it needs. Every 64-back curve was still climbing at the end.
+  - MarkingSpread: the same shared part makes one failure mark a home in every context, so families grow (6-14 homes
+    per target) and each home gets a fraction of the writes.
+- The two slowest bands alone hold the context at a share of 0.15-0.23, three times the whole reading's, and decode
+  it as well (11.200 (a), 04:10).
+- The lever has worked once on this axis: read_pool_prior 0.5 to 0 (the slow bands from muted to equal) made 32 back
+  learn about 4x faster (11.191: a quarter reached the full training's level), as ReadingBudget predicted.
+- The known risk: 11.141 (d372) heard the slow bells louder in an older organism. Depth rose (DEPTH 8 0.35 to 0.60),
+  but older trials' contexts came back (BankReadingHorizon's proactive side) and K = 32 slipped (0.945 to 0.863; flat
+  reading: chance). Since then two parts were built against exactly that: per-band slow averages (adapt_clock,
+  RecurrenceSilence) cancel recurring items, and phase bells separate this trial from the last (PhaseBellSeparation).
+  Going from muted to equal (11.191) kept K = 32 (1.000, 0.999) but used more slots (95, 83 against 61-73).
+- A second constraint, from Lean: turning the fast bands down also lowers the overlap between readings of different
+  contexts, and MarkingSpread's protection of sure answers (as_built_protects) is proven for overlap at least 0.53 (its
+  threshold at eta 1/2, theta 3/20, M 9/20 is 12/23, about 0.522). Below it the organism loses the protection the way
+  centering did (centered_failure_raises; 11.143, 11.181). So the gain is chosen under that floor.
+
+**The change (to build; off by default).** read_pool_prior below 0: every band's pooled voice times
+(lw_b / lw_2)^(read_pool_prior), unclamped (slow bands louder, fast bands quieter); 0 and above exactly as built (the
+clamp min(1, ...) stays for positive values). With the option off the code path is the one that runs today.
+
+**S0, the diagnosis (offline, on saved readings; no simulation; written before computing).** Over the traced
+vocabulary-world runs at 64 back whose readings are complete (scratchpad d1195 FCXP0, d1197c FCXP0K and FCXPR3K, d1198
+FCXP0KB, d1200 FCXP0KB and FCXP0K: 12 runs; FCXPH left out, its trace kept only the real part of a complex reading),
+evaluation accuracy rises with the reading's context share s^2 (between-context power share of the reading as the
+organism read it, rebuilt exactly from z_eval and m_eval as in 11.200 (a)'s info_phase.py): Spearman rho >= 0.4. If S0
+fails, the share is not shown to bind; the arm is not run tonight, and C64R (11.201 (b)) launches as approved.
+
+**S1, the gain (offline; written before computing).** On the four FCXP0KB 64-back runs (64 registers: 105, 106 of
+11.198 (b); 107, 108 of 11.200 (a)), each row's band b is scaled by (lw_b / lw_2)^(-q) and the row rescaled to unit
+length as the organism does, for q in {0, 0.25, 0.5, 0.75, 1, 1.5, 2}. For each q, over the evaluation targets: the
+mean context share s^2(q), the mean shared share, the mean overlap rho(q) between readings of different contexts
+(Re of the inner product, as the rows match) and the leave-one-out decode. q* is the smallest q with
+s^2(q) >= 2 s^2(0), decode(q) >= decode(0) - 0.02 and rho(q) >= 0.53. If none meets all three, q* is the q with the
+largest s^2 among those meeting the decode and overlap conditions, if s^2(q*) >= 1.3 s^2(0); otherwise the band lever
+is spent under the protection: the arm is not run and C64R launches tonight. Reported: the same at 128 back
+(FCXP0KB 105, 106 of 11.198 (b)); per-band shares and overlaps; how close each measured overlap is to
+ProtectedShare's model (shared share minus s^2/7 for 8 contexts).
+
+**The runs (if S0 and S1 allow; written now, q* filled in when S1 is computed).**
+- FCXP0KBS: 11.201 (a)'s FCXP0KB command line exactly plus read_pool_prior -q*, on a new snapshot (twin first): 64
+  back, vocabulary world, a quarter, 128 registers (bank 1536), traced, seeds 105-108. Paired with 11.201 (a)'s FCXP0KB
+  on the same seeds (no baseline rerun: the runs are seeded).
+- The guard, the 32-context world (context_world_k.py as 11.191's K32 guard: K 32, PER_COMBO 512, 128 registers):
+  FCXP0KB (bank 1536, its snapshot) and FCXP0KBS, seeds 105-106.
+- 8 lanes at the shared cap of 8, as 11.201 (a)'s lanes free, under the power guard.
+
+**Lines (written now).**
+- SB1, the lever: FCXP0KBS's mean over 105-108 at least FCXP0KB's + 0.10, the four FCXP0KBS runs valid (11.201's
+  line: nulls <= 0.35, contexts and fillers >= 0.95, at most 120 of 128 slots).
+- SB2, no seed harmed: no seed more than 0.05 below its FCXP0KB pair.
+- SB3, the guard: FCXP0KBS at K = 32 at least 0.90 on both seeds, nulls <= 0.40, and within 0.05 of FCXP0KB's on each.
+- Reported, no line: curves by eighth, slots, homes per target, and at evaluation the share and the overlap.
+
+**Expected (written before the screen).** S0 holds. q* about 0.5-1, with the overlap still above 0.53 (it starts near
+0.7 at 64 back). FCXP0KBS gains 0.10-0.20 at 64 back. K = 32 is the risk.
+
+**What follows.**
+- SB1-SB3 hold: the 64-back claim on fresh seeds 811-818 runs tomorrow night with FCXP0KBS (C64S, C64R's line), and
+  128 back gets a development step.
+- SB1 or SB2 fails: C64R as written in 11.201 (b), if L1 and L2 hold.
+- SB3 fails with SB1-SB2 holding: the lever buys depth by spending contexts, as in 11.141. No claim with it; C64R as
+  written; the bias line (below) is the next design.
+
+**Lean, alongside (Michael's ask).**
+- The atlas: all 368 Foundation files surveyed (header and statements of each), mapped to the organism, with untested
+  predictions and gaps (workflow; results to be recorded here).
+- ProtectedShare.lean (new; spec in the scratchpad's lean_1202). Composes ReadingBudget Part D with MarkingSpread:
+  - the mean overlap of any centered context family (why the measured overlap can be compared with the model);
+  - the protection threshold protectStar = (M - theta)/(eta (1 + theta)), 12/23 as built;
+  - THE PROTECTION BOUNDS THE SHARE: s^2 <= (n-1)/n (1 - rho* - Omega); the share still available equals (n-1)/n times
+    the overlap in excess of the threshold;
+  - band reweighting moves share and overlap along the same weighted mean, so the share reached at the protection
+    boundary is the linear interpolation of the bands' shares along their overlaps, whatever their powers;
+  - the bias line, new territory: center the reading and add a constant input that carries the protection. Its
+    reading attains the bound. Marks judged on the context part alone stay local (the sibling search's bound), while
+    the full match keeps the protection. This separates the two jobs the fillers' echo does today, drowning and
+    protecting. The design for after this test if the band lever is spent.
+- Validation: S1 measures the shares and overlaps that ProtectedShare's identities predict. After the runs, learning
+  speed against the share (ReadingBudget) is checked on the curves.
