@@ -19453,3 +19453,12 @@ Reported:
 passed in 15.6 min. With the option off the build is bit-identical. 11.208 (a) stage A started at 15:08:45
 (d1208/run_1208a.sh), the 32-back pair on seed 105 first, then the Gate, then the rest as lanes free under the shared cap
 of 8 (11.207's four 64-back runs hold four lanes until about 18:00).
+
+**11.208 (a), the Gate (15:24; d1208/gate_a_score.txt, judge_1208.py A). U3 HOLDS.**
+- FCX and FCXU both pass R1-R5 on seeds 105 and 106.
+- FCXU's life values equal FCX's: A 1.0, after the restart 1.0, B 1.0, A after B 1.0; revision new 1.0, others 0.0;
+  after the restart new 1.0, old 0.0.
+- Frozen controls: FCXU 0.20 and 0.22, against FCX's 0.29 and 0.24. Shuffled A: FCXU 0.12 and 0.45, against FCX's
+  0.19 and 0.14. 0.45 sits inside the known spread of shuffled nulls in this world (six cues per set; 0.14-0.51 in
+  11.66). The scorer passes the rung.
+- The Gate took 15 minutes for both arms and both seeds.
