@@ -18655,3 +18655,8 @@ share, which is what 11.203 (a)'s BL3 measures.
 **11.203, the twin (00:50).** The twin suite (test_twin.py, test_harness_twin.py) on snapshot run-eb351f6d3: 15 passed
 in 22.7 min, with one 11.201 (a) run paused by PID for its length and resumed. Options off, the build is bit-identical.
 11.203 (a)'s runner (d1203/run_1203a.sh) now waits only for C64R to take its lanes, then fills the free ones.
+
+**11.201 (a), the first run (00:55; results as they fell).** FCXP0K at 128 registers, 64 back, seed 106: 0.630 (at 64
+registers 0.505, 11.197 (c)); nulls 0.25 and 0.22, contexts 0.997, fillers 1.000, 61 of 128 slots: valid. Still-row
+share 0.118. By eighth 0.21, 0.26, 0.28, 0.29, 0.34, 0.40, 0.44, 0.57: still climbing steeply. 7.2 h, under another
+session's load. L1 and L2 wait for the rest.
