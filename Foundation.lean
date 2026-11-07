@@ -351,4 +351,5 @@ import Foundation.Rung0_Substrate.PacemakerCycle
 import Foundation.Rung0_Substrate.FamilySpread
 import Foundation.Rung0_Substrate.RaceLead
 import Foundation.Rung0_Substrate.EPRhythmLeak
+import Foundation.Rung0_Substrate.RaceNoise
 import Foundation.FrozenRootFlags
