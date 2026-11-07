@@ -346,6 +346,8 @@ class Filing:
                     body.ctx_w[survivor] = body.ctx_w[survivor] + body.ctx_w[merged]
                 body.ctx_w[merged] = 0.0
                 body.ctx_usual[merged] = 0.0
+            if getattr(body, "bias_w", None) is not None:              # organism.py, bias_line (11.203)
+                body.bias_w[merged] = 0.0
         self.presentations[survivor] = int(self.presentations[survivor]) + int(self.presentations[merged])
         self.presentations[merged] = 0
         if self.confidence is not None:
@@ -413,6 +415,8 @@ class Filing:
             if getattr(self.body, "ctx_w", None) is not None:
                 self.body.ctx_w[m] = 0.0
                 self.body.ctx_usual[m] = 0.0
+            if getattr(self.body, "bias_w", None) is not None:         # organism.py, bias_line (11.203)
+                self.body.bias_w[m] = 0.0
         self.in_use[m] = False
         self.presentations[m] = 0
         self.last_used[m] = 0

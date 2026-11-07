@@ -874,6 +874,21 @@ BOOST_SCOPES = ("lit", "own")
 #   left (the class's share of the reading at DEPTH 8: 0.010 -> 0.057; 11.140's post hoc table, "today, centered").
 #   The physics is the presynaptic term of the covariance rule (Sejnowski 1977): each synapse subtracts its own slow
 #   average input, the average moving only while its slot is driven by its cue.
+# `bias_line` c (11.203; None as built; needs row_center > 0, row_rule "delta", gain_rule "bar"): THE PROTECTION BY
+#   DESIGN, THE MARKS KEPT LOCAL. The fillers' echo did two jobs: its overlap across contexts protected sure answers
+#   (MarkingSpread.as_built_protects) and spread every failure's mark over all contexts, so the sibling search found
+#   every sibling marked and the families grew past the fold bound (11.202: 8.5-13.5 homes per target where 4 do).
+#   Centering (row_center) kept the marks local but lost the protection (centered_failure_raises). Here each row also
+#   reads a constant line: the slot's reading is x = (sqrt(1 - c) unit(a - abar_m), sqrt c), its weight on the line
+#   body.bias_w[m]. The full match r = sqrt(1 - c) W . unit(a - abar_m) + sqrt(c) w_b sets the race's gain and every
+#   count against an answer (the sibling search's "unproven" test, the home of a failure); the marks (the drop that
+#   recruit_exclude and recruit_guard read) read the context part alone. The delta rule writes the whole x; a newborn's
+#   imprint is the whole x (as built the imprint carried the echo); a merged or freed slot's weight returns to 0.
+#   ProtectedShare.bias_separates: a counted failure never lowers another context's context-part match (marks stay
+#   where they were made) and lowers the full match there by at least eta (1 + theta) biasOverlap, which keeps the
+#   protection for c above cStar (<= 0.582 for 8 or more contexts at the as-built threshold 12/23). With phase bells
+#   the centered match is Re(conj(W) . x). Physics: a tonic input line to each slot through one synapse written by
+#   the same three-factor rule; the recruitment quench reads the context synapses' drive.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -1265,6 +1280,7 @@ class Organism:
     strike_depression = 0.0
     strike_recovery = 50.0
     row_center = 0.0
+    bias_line = None
     _row_mean = None
     _row_x = None
     _row_family = None
@@ -1303,7 +1319,7 @@ class Organism:
                  read_value="hard", read_pool_prior=0.0, recency_break=None, row_tie=None, family_credit=None,
                  recruit_guard=None, count_births=False, adapt_clock=None, bank_temperature=None, bank_strike="relax",
                  phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False,
-                 phase_bells=None):
+                 phase_bells=None, bias_line=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1621,15 +1637,20 @@ class Organism:
             raise ValueError("row_center must be 0 or >= 1 onsets (> 0 needs context_mode 'gain', without class_chord, "
                              "readiness_echo or awaken)")
         self.row_center = float(row_center)
+        if bias_line is not None and not (0.0 < float(bias_line) < 1.0 and self.row_center > 0.0
+                                          and row_rule == "delta" and gain_rule == "bar"):
+            raise ValueError("bias_line must be None or in (0, 1), with row_center > 0, row_rule 'delta' and gain_rule "
+                             "'bar' (11.203)")
+        self.bias_line = None if bias_line is None else float(bias_line)
         if self._complex_rows and (getattr(self, "read_pool", None) is None or getattr(self, "row_tie", None) is not None
-                                or self.row_center > 0.0
+                                or (self.row_center > 0.0 and self.bias_line is None)
                                 or getattr(self, "claim_bells", 0.0) > 0.0 or getattr(self, "class_chord", 0.0) > 0.0
                                 or getattr(self, "readiness_echo", 0.0) > 0.0 or getattr(self, "awaken", 0.0) > 0.0
                                 or getattr(self, "place_judge", None) is not None
                                 or getattr(self, "row_fail", "all") in ("sure_place", "place")):
             raise ValueError("read_phase (11.193) and phase_bells (11.198) need read_pool and do not yet support row_tie, "
-                             "row_center, claim_bells, class_chord, readiness_echo, awaken, place_judge or row_fail "
-                             "'sure_place'/'place'")
+                             "row_center (except with bias_line, 11.203), claim_bells, class_chord, readiness_echo, "
+                             "awaken, place_judge or row_fail 'sure_place'/'place'")
         if avoid_scope not in ("unsure", "young", "family") or (avoid_scope != "unsure" and not mouth_avoid > 0.0):
             raise ValueError("avoid_scope must be 'unsure', 'young' or 'family' (the last two need mouth_avoid > 0)")
         self.avoid_scope = avoid_scope
@@ -1658,6 +1679,8 @@ class Organism:
                                         + (self.body.registers if self.readiness_echo > 0.0 else 0)
                                         + (self.body.registers if self.claim_bells > 0.0 else 0)),
                                        dtype=np.complex128 if self._complex_rows else float)   # (11.193, 11.198)
+            if self.bias_line is not None:                                  # `bias_line` above (11.203)
+                self.body.bias_w = np.zeros(self.body.registers)            # each row's weight on the line
             if self.claim_bells > 0.0:                                      # `claim_bells` above (11.123)
                 self._claim = np.zeros(self.body.registers)
                 self._claim_mean = np.zeros(self.body.registers)
@@ -3010,8 +3033,12 @@ class Organism:
             a = np.concatenate([a, self.readiness_echo * ready])
             n = float(np.linalg.norm(a))
             a = a / n if n > 0.0 else a
+        match_ctx = None
         if getattr(self, "row_center", 0.0) > 0.0:         # `row_center` above (11.143)
             match = self._centered_match(a, cue, mask, learn)
+            if getattr(self, "bias_line", None) is not None:   # `bias_line` above (11.203): the line joins the reading
+                match_ctx = math.sqrt(1.0 - self.bias_line) * match
+                match = match_ctx + math.sqrt(self.bias_line) * body.bias_w
         else:
             match = (np.real(body.ctx_w.conj() @ a) if self._complex_rows   # Re(conj(w) . a) (11.193, 11.198)
                      else body.ctx_w @ a)                   # own bells are zero in every row
@@ -3028,6 +3055,8 @@ class Organism:
             if getattr(self, "deep_floor", None) is not None:       # `deep_floor` above (d358)
                 deep = np.clip((-match - self.deep_bar) / self.deep_ramp, 0.0, 1.0)
                 slot_gain = slot_gain - ((1.0 - g) - self.deep_floor) * deep
+            if match_ctx is not None:                                # `bias_line` (11.203): marks read the context part
+                drop = np.clip((-match_ctx - theta) / w, 0.0, 1.0)
             self._gain_drop = drop                                   # read by `recruit_exclude` (d358)
             self._gain_home = np.clip((match + theta) / (2.0 * theta), 0.0, 1.0)
         elif getattr(self, "gain_rule", "usual") == "distance":
@@ -3060,7 +3089,7 @@ class Organism:
         if cue is None or mask is None:
             raise ValueError("row_center needs the cue at the onset")
         if self._row_mean is None:
-            self._row_mean = np.zeros((R, len(a)))
+            self._row_mean = np.zeros((R, len(a)), dtype=np.result_type(a, np.float64))   # complex with phase bells
             self._row_seen = np.zeros(R)
             slot_of = np.asarray(self.substrate.bank_slot)
             if len(a) > len(slot_of):                       # claim bells: coordinate m belongs to slot m
@@ -3069,7 +3098,10 @@ class Organism:
         X = np.where(self._row_own, 0.0, a[None, :] - self._row_mean)
         size = np.linalg.norm(X, axis=1, keepdims=True)
         X = np.divide(X, size, out=np.zeros_like(X), where=size > 0.0)
-        match = np.einsum("ij,ij->i", body.ctx_w, X)
+        if self._complex_rows:                              # Re(conj(w) . x), as the uncentered match (11.203)
+            match = np.real(np.einsum("ij,ij->i", body.ctx_w.conj(), X))
+        else:
+            match = np.einsum("ij,ij->i", body.ctx_w, X)
         floor = float(getattr(self.substrate, "feedforward_floor", FEEDFORWARD_FLOOR))
         k = keys.all_key_matches(body.C, body, keys.cue_pattern(np.ravel(cue), np.ravel(mask).astype(bool)))
         e = np.clip((k - floor) / (1.0 - floor), 0.0, 1.0)
@@ -3153,7 +3185,10 @@ class Organism:
         if center and not birth:                            # `row_center` above (11.143): the slot's centered tag
             a = self._row_x[m]
         W = body.ctx_w[m]
+        line = getattr(self, "bias_line", None)             # `bias_line` above (11.203)
         if birth:
+            if line is not None:                            # a newborn's weight on the line starts from nothing
+                body.bias_w[m] = 0.0
             if getattr(self, "row_average", None) is not None:     # `row_average` above: a newborn row starts again
                 body.row_writes[m] = 0.0
             if center:
@@ -3171,6 +3206,9 @@ class Organism:
             if center and not np.any(a):
                 return
             W = a.copy()
+            if line is not None:                            # the imprint is the whole reading, the line included
+                W = math.sqrt(1.0 - line) * W
+                body.bias_w[m] = math.sqrt(line)
         elif getattr(self, "row_rule", "rewarded") == "delta":       # the fold's row (ROW_RULES above), no length cap
             target = 1.0 if scale > 0.0 else -1.0
             rate = self.row_rate
@@ -3182,6 +3220,12 @@ class Organism:
             if rate_scale != 1.0:                         # `failure_credit` "race" (11.160): the loser's share
                 rate = rate * rate_scale
             now = float(np.real(np.vdot(W, a))) if self._complex_rows else float(W @ a)   # (11.193, 11.198)
+            if line is not None:                          # `bias_line` (11.203): the delta rule on the whole reading
+                sc, sb = math.sqrt(1.0 - line), math.sqrt(line)
+                now = sc * now + sb * float(body.bias_w[m])
+                body.ctx_w[m] = W + rate * (target - now) * sc * a
+                body.bias_w[m] = float(body.bias_w[m]) + rate * (target - now) * sb
+                return
             body.ctx_w[m] = W + rate * (target - now) * a
             return
         elif scale > 0.0 or getattr(self, "row_rule", "rewarded") == "contrastive":
