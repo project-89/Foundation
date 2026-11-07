@@ -19162,3 +19162,30 @@ order. The counts against an answer keep the full match, which is where Protecte
 ceiling: the floor ties hold about 0.19 of the targets with the right home first, and the line's homes answer reliably
 once filed right. It would be built off by default, twinned, and run at 64 back on 105-108 against FCXPB1 and FCXP0KB.
 Michael's two-night cap on the 64-back work ends with tonight.
+
+## 11.207 The race reads the rows' context part (Michael's choice, 2026-11-07; design from 11.203 (a)'s post hoc; to build, off by default; development; 09:38)
+
+**Why.** 11.203 (a) diagnosed the bias line's loss.
+- Every sibling's full match sat at or below -0.30, on the bar rule's gain floor (0.60), so the race among them was a
+  coin flip (RaceNoise).
+- Those ties cost 0.235 of the evaluation targets at 64 back. In 0.81 of them the rows ranked the right home first.
+- The line halved the outranked filings that spread marks had caused (0.145 to 0.075). Its homes answer reliably once
+  filed right.
+- The full match carries the line's weight, which the hypothesis has learning each home's mean outcome. The race's
+  job is to tell contexts apart, and that is the context part's job too.
+
+**The change (option  "context"; needs bias_line; None as built).**
+- The race reads the context part: the bar rule's lift and drop for the race's gain read sqrt(1 - c) W . unit(a -
+  abar_m) alone.
+- The counts against an answer keep the full match: the unproven test, the home of a failure, the mismatch, the usual
+  match and family credit. That is where ProtectedShare's protection lives: bias_separates needs the full match only
+  for the counted failure.
+- The marks keep the context part, as in 11.203 (FamilySpread.line_marks_iff).
+- Unlearned contexts read about 0 on the context part, which is the neutral gain, as before.
+
+**Expected from the traces (not a line).** In the floored ties the rows rank the right home first by a median of
++0.31 to +0.44 on three of the four seeds (+0.05 on 106). On the context part those become gain gaps that RaceNoise
+says the race reads (at a 10% gap the weaker wins under 1.2%). The loss is up to about 0.19 of the targets.
+
+**Measured alongside.** The probe also records each slot's line weight w_b and its context-part match at the recorded
+onsets, so the hypothesis behind the floor (w_b learns the mean outcome and goes negative) is measured, not inferred.
