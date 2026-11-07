@@ -18914,3 +18914,6 @@ organism no longer needs the harness's per-outcome clock. Cost: about 1.3x today
   wrong, not of a spread.
 - Seed 105 of K = 32 has trained (context 0.997, target 0.942 in training) and is evaluating. GK waits for it. The
   four 64-back runs are training.
+- (05:46) K = 32, seed 105: 0.993, nulls 0.23/0.24, 62 slots: ok; one combo under 0.875 (11_32 0.833). GK HOLDS (0.993,
+  0.913). Both guards hold. Seed 106's class-3 failure is not on 105. The storm guard never paused (load peak under
+  200 after 02:20) and exited with its four runs. The four 64-back runs train on; BL1-BL3 wait for them.
