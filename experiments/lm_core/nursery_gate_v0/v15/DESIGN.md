@@ -18734,3 +18734,10 @@ readings (32, 64, 128 back).
   -Bc/(n-1) < 0, is the first test of the threshold's other side (11.203 (a)'s BL3).
 - At 32 back the organism tolerates families of 7-10.5 (0.83-0.87), its share being higher (0.106-0.118 against
   0.06-0.08): fewer writes are needed per home, as the ladder's curve says.
+
+**11.201 (a), the fifth run (01:32).** FCXP0KB at 128 registers, 64 back, seed 105: 0.497 (at 64 registers 0.854, the
+best 64-back reading); nulls 0.24 and 0.24, contexts and fillers 1.000, 65 of 128 slots (56 at 64 registers): valid.
+Still-row share 0.106. By eighth 0.28, 0.33, 0.28, 0.35, 0.40, 0.45, 0.51, 0.54: climbing. 7.9 h. Against FCXP0K on
+105: -0.042. Under 0.60, so L1 now needs 106, 107 and 108 all at or above 0.60 and valid. This is the risk 11.201
+wrote before the runs: with spares always free, the targets file into more homes. 11.202's ladder gives the cost of
+that, fewer writes per home.
