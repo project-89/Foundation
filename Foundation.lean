@@ -348,4 +348,7 @@ import Foundation.Rung0_Substrate.RecurrenceSilence
 import Foundation.Rung0_Substrate.PhaseBellSeparation
 import Foundation.Rung0_Substrate.ProtectedShare
 import Foundation.Rung0_Substrate.PacemakerCycle
+import Foundation.Rung0_Substrate.FamilySpread
+import Foundation.Rung0_Substrate.RaceLead
+import Foundation.Rung0_Substrate.EPRhythmLeak
 import Foundation.FrozenRootFlags
