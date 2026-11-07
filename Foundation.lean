@@ -347,4 +347,5 @@ import Foundation.Rung0_Substrate.BoundedPhaseBank
 import Foundation.Rung0_Substrate.RecurrenceSilence
 import Foundation.Rung0_Substrate.PhaseBellSeparation
 import Foundation.Rung0_Substrate.ProtectedShare
+import Foundation.Rung0_Substrate.PacemakerCycle
 import Foundation.FrozenRootFlags
