@@ -19254,3 +19254,47 @@ same worlds and seeds, at 128 registers, then FCXPB1 with the line:
 **11.207, the twin (09:59).** The twin suite (test_twin.py, test_harness_twin.py) on snapshot run-ff1cde644: 15 passed in
 13.6 min. With the options off, the build is bit-identical. 11.207 (a) started at 09:58:45 (d1207/run_1207a.sh), with the
 four 64-back runs first, then the guards as lanes free. C64C's runner (run_1207b.sh) waits for the four.
+
+**11.207 (a), the guards (13:56; d1207/judge_1207.py).** As they fell (13:49-13:53):
+- GK (K = 32): 105 0.960 (nulls 0.24/0.24; its misses are one class, contexts 3, 7 … 31 with target 33, at 0.63-0.71),
+  106 0.991 (0.26/0.24). HOLDS.
+- GD (32 back): 105 0.724 (nulls 0.26/0.27; contexts 0.914 and fillers 0.943, so the run is NOT VALID), 106 0.753
+  (0.26/0.22; contexts 0.951). Both are under 0.80: GD FAILS.
+- By the rules written first: no claim with the option. C64C does not launch (its runner needs GD's HOLDS). The four
+  64-back runs go on to their end (about 18:00), and RL1-RL3 are reported as they fall.
+
+**11.207 (a), what the race on the context part did at 32 back (13:56; reported, no line; d1207/kinds32_1207.py,
+ctx_steal_1207.py, gainpattern_1207.py).** Each seed's three arms in order: FCXP0KB (no line), FCXPB1 (the line), FCXPB2
+(the line, with the race on the context part).
+- Accuracy: 105 0.771, 0.839, 0.724; 106 0.865, 0.938, 0.753. FCXPB2 learns fastest early (second eighth 0.42 and 0.48,
+  against FCXPB1's 0.29 and 0.37) and ends lowest (last eighth 0.71 and 0.77, against 0.85 and 0.91).
+- Homes per target: 105 12.5, 6.5, 4.5; 106 11.0, 5.5, 4.0. The K world needs 4 per target, one per class.
+- The filing (right / outranked / lost ties / missing):
+  - 105: 0.83/0.09/0.08/0.00, then 0.85/0.01/0.14/0.00, then 0.72/0.04/0.11/0.12.
+  - 106: 0.97/0.01/0.03/0.00, then 0.97/0.02/0.01/0.00, then 0.82/0.11/0.07/0.00.
+- The floor ties are gone: in no lost tie are both context parts on the floor (0.00). The line weights at the evaluation
+  are all negative (mean -0.55 and -0.74), as 11.203 (a)'s hypothesis had it. The smoke's positive weights did not carry
+  over, so the risk named at the build did not happen.
+- The losses moved. On seed 105 some targets' families lack a class (missing 0.12). On seed 106 the rows rank a wrong
+  class first (outranked 0.11).
+- Contexts split. Only FCXPB2 files a context cue in more than one home:
+  - At the evaluation, 2.0 homes per context cue on 105 (max 3) and 1.25 on 106.
+  - Through training, 36-59% and 10-16% of the context presentations land off the cue's usual home (FCXPB1: 0.00 after
+    the first eighth).
+  - The fillers split too: 1.44 and 1.36 homes per item.
+  - No home is ever shared by two context cues; the extra homes are the cue's own. In the second half of training, the
+    targets after an off-home context were rewarded no less (105: 0.64 against 0.61; 106: 0.77 against 0.68).
+  - So the split costs the context and filler answers (105 not valid), not the target's reading.
+- The gains at the evaluation's target onsets, over the homes in use:
+  - FCXP0KB and FCXPB1 floor 0.69-0.80 of the rows and lift 0.11-0.20.
+  - FCXPB2 floors 0.30-0.32 and leaves 0.43-0.46 on the neutral plateau or the ramps.
+  - The spread across rows is alike in all three (std 0.24-0.31).
+  - The context part is a weaker signal on the bar rule's scale: at most √(1−c)·|W|, about 0.5 with these weights. Its
+    race is softer and is decided more by the drive and the noise.
+
+Reading. In the full match, the line's weight w_b acts as a per-home prior: the home's mean outcome. At 32 back that
+prior ranks siblings well (FCXPB1 is +0.07 over no line on both seeds). At 64 back the bar rule's clip at the floor
+erases the ranking. The race on the context part removes the prior everywhere, and that costs more than the ties did.
+The candidate left on this line is the other half of 11.207's proposal: a graded floor that keeps the full match's
+ranking below -0.30. In 11.203 (a)'s lost ties the rows ranked the right home first 81% of the time. It is recorded, not
+started: Michael's two-night cap on the 64-back work ends with these runs.
