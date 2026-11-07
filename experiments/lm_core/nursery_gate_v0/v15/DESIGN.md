@@ -19083,3 +19083,13 @@ saved traces; reported, no line).
   0.60-0.68, above a coin flip (0.45-0.48), though the raw match does not rank them.
 - Read with FamilySpread: smaller families leave fewer siblings to tie with, and more writes per home lift matches off
   the neutral plateau. The bias line acts on both.
+
+**11.203 (a), the first 64-back run (09:27; results as they fell).** FCXPB1, seed 105:
+- 0.536 against FCXP0KB's 0.497 (+0.039). Nulls 0.21/0.23, contexts and fillers 1.000, 43 slots: valid.
+- Homes per target 7.5 against 11.5. The families shrank by a third, but sit above 11.206's predicted 4.5-7. BL3 is
+  judged on the mean of four.
+- Filing F 0.602 (wrong home 0.398) against 0.802 (0.198): twice the wrong-home share. This was not predicted. Smaller
+  families did not file better on this seed.
+- By eighth: 0.29 0.35 0.34 0.39 0.56 0.60 0.55 0.54. It peaked at 0.60 in the sixth eighth and fell back (FCXP0KB's
+  ends 0.54, still rising).
+- BL1 needs the mean of four at FCXP0KB's + 0.10. Seeds 106-108 are due within the hour.
