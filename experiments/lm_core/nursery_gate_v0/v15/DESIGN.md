@@ -19387,6 +19387,109 @@ three, so this is a screen, not a prediction):
   - So rotation costs the fast band about a tenth of each strike and little else. The 17/19 bell-time mismatch between
     training and evaluation (above) is the larger risk.
 
+**11.207 (a), the 64-back runs: RL1-RL3 as they fell (16:55; d1207/judge_1207.py; the runs ended 16:39-16:45).** FCXPB2
+(the line, with the race on the context part) at 64 back, 128 registers:
+- 105: 0.391 (nulls 0.21/0.24; contexts 0.833, NOT VALID). 106: 0.539 (0.25/0.26; contexts 0.906, NOT VALID). 107:
+  0.328 (0.22/0.24; contexts 0.922, NOT VALID). 108: 0.484 (0.28/0.27; valid).
+- Homes per target 4.0, 4.0, 4.0 and 6.0 (FCXP0KB 10.5-12.5, FCXPB1 6.5-9.0). The curves are flat after the fourth
+  eighth (last eighths 0.40, 0.52, 0.26, 0.41).
+- The filing (right / outranked / lost ties / missing): 105 0.44/0.17/0.14/0.25; 106 0.58/0.22/0.20/0.00; 107
+  0.34/0.16/0.12/0.38; 108 0.54/0.15/0.18/0.12.
+- Line weights at the evaluation: mean -0.98, -0.75, -0.90, -0.73 (0.88-1.00 of them negative). In no lost tie are both
+  context parts on the floor: the right home's and the winner's sit near zero (+0.01 to +0.10 against -0.03 to +0.06).
+- RL1 FAILS: mean 0.436 against FCXP0KB's 0.640 (-0.204; the line was +0.10), and three runs are not valid.
+- RL2 FAILS: every seed is more than 0.05 under its pair (-0.107, -0.258, -0.198, -0.255).
+- RL3 FAILS: the lost-tie share is 0.161 (line 0.10; FCXPB1 0.235, FCXP0KB 0.07). It fails, but not as "What follows"
+  expected: the ties are no longer on the floor. They sit on the neutral plateau, where the context part is too weak to
+  separate the classes (at most √(1−c)·|W|, about 0.5; the 32-back note above).
+- By the rules written first: no claim with the option, and C64C does not launch. Michael's two-night cap on the 64-back
+  work ends here.
+
+**11.207 (a), what the 64-back runs say (16:55; reported, no line; post hoc on saved traces; d1207/report_1207.py,
+purity_1207.py, specific_1207.py, combo_1207.py, mouth_1207.py, trade_1207.py).** Each 64-back run has 2 targets and 8
+contexts. The answer class is the context mod 4, so a class is two contexts.
+- The question 11.207 left was: do fewer homes, and so more writes per home, help the rows? The answer is no.
+  - The race on the context part reached one home per class (105-107; 1.5 on 108). Its homes got 50-91 rewarded writes
+    each, against FCXP0KB's 11-19.
+  - Its rows ranked the right class first less often: by the context part 0.43, 0.61, 0.36 and 0.57, against FCXP0KB's
+    full match 0.81, 0.89, 0.63 and 0.83.
+  - Seed 106 is the clean case. Every class has a home of its own. The class purity (the majority class's share of a
+    home's rewarded answers) is 0.87, the highest of any arm. The rewarded writes per class are 79 against 60. Yet
+    accuracy is 0.539 against 0.797.
+  - The arms get about the same rewarded writes per class (60-83 on 105-106, 31-47 on 107, 54-66 on 108). They differ
+    in how many homes share those writes.
+- Homes do not specialize by context in any arm. A home's top context takes 0.31-0.51 of its writes (0.5 is an even
+  split of its class's two contexts).
+  - Ideal readers on FCXP0KB's evaluation readings: one template per context beats one per class by 0.02-0.09 (0.893,
+    0.936, 0.707, 0.955 against 0.826, 0.912, 0.618, 0.922). Centering changes either by 0.03 or less.
+  - My hypothesis that the plain arm's extra homes are context-specific FAILED.
+- Where the targets are lost. Here a home's class is its last rewarded class (the answer it held last), not the judge's
+  majority class. "Right home" is the share of evaluation targets won by a home of the wanted class. "Lost after it" is
+  accuracy minus that share: the targets lost after the race chose a right home.
+
+| arm (seeds 105-108) | homes per class | rewarded writes per home | right home | lost after it | accuracy |
+|---|---|---|---|---|---|
+| FCXP0KB, 128 registers (11.201 (a)) | 4.41 | 15 | 0.801 | -0.161 | 0.640 |
+| FCXP0KB, 64 registers (11.198 (b), 11.200 (a)) | 3.66 | 20 | 0.793 | -0.079 | 0.714 |
+| FCXPB1, the line (11.203 (a)) | 1.97 | 40 | 0.646 | -0.051 | 0.595 |
+| FCXPB2, the line and the race on the context part | 1.12 | 66 | 0.459 | -0.023 | 0.436 |
+
+  - Per combination, accuracy follows the right-home share (r +0.72 to +0.96). The one exception is FCXP0KB at 128
+    registers on 106 (+0.28), where 15 of 16 combinations have a right home.
+  - The answer is read from the mouth after the recall (organism.respond: read_mouth). The couplings the recall drives
+    it through are written in the learn windows, which run on rewarded items only.
+  - Among combinations won by one right-class home, accuracy rises with that home's rewarded writes: Spearman +0.41,
+    +0.51 and +0.57 in FCXP0KB, FCXPB1 and FCXPB2. Homes with 80 or more writes answer 0.87-0.98. The plain arm's bins
+    are noisy: 0.61, 0.80, 0.50 and 0.81 at 0-10, 10-20, 20-40 and 40-80 writes (n 3, 4, 1, 11).
+  - The 64-register row is a check, with its prediction written in the script before it ran: fewer homes per class and
+    more writes per home than at 128, a smaller loss after the right home, and a right-home share about as high. It
+    held: 3.66 against 4.41 homes per class, 20 against 15 writes, -0.079 against -0.161, and 0.793 against 0.801. The
+    64-register arm's +0.074 is in the answers; the race is unchanged.
+- Reading.
+  - The 64-back loss has two parts: the race's choice of home, and the answer the chosen home gives.
+  - The answer improves with the writes per home, and the family size divides them.
+  - The plain race picks a right-class home about 0.80 of the time at 3.7 or 4.4 homes per class. With the line it
+    picks one less often: 0.65 with the full match on the floor, 0.46 on the context part.
+  - So 11.202's ladder ("the gap is writes per home") holds for the answers, not for the rows. The ladder's rows were an
+    oracle teacher (the right class's row written +1 on a miss), which a reward-only organism does not have.
+  - The bias line moved writes to the answers by changing the race, and the race lost more than the answers gained.
+- What it leaves, for when the 64-back work resumes: smaller families under the plain race.
+  - 11.181's guard does not do it. recruit_guard raced for spares, and FCG's mean was 0.129 under FC's at 32 back
+    (11.182).
+  - family_credit already shares the rows' learning across a family (11.181), which made duplicates harmless at 32
+    back. The answer couplings are still written only in the winner's learn windows, and at 64 back that is where
+    duplicates cost.
+  - Whether a family can share its answer's writes is the open question. It is not designed and not run.
+
+**The 64-back push closes (11.198-11.207; Michael's two-night cap, 2026-11-05 to 11-07; 16:55).**
+- Tried, in order:
+  - 11.198 (b): the phase bells at 128 back. PBB1 failed (128/106: -0.065).
+  - 11.200 (a): FCXP0KB (phase bells) against FCXP0K at 64 back and 64 registers: mean 0.714 against 0.536 (+0.178).
+    FCXP0KB 108 used 61 of 64 slots, over the slot line. C64 was not launched (PBB1 was a launch condition).
+  - 11.201 (a): 128 registers. FCXP0KB 0.640 (2 of 4 at 0.60 or more; L1 failed), FCXP0K 0.563. C64R was not
+    launched.
+  - 11.202: louder slow bands, screened out on saved readings (the protection floor; a ceiling of about 1.7x). Post
+    hoc: the filing explains the spread across runs; the ladder.
+  - 11.203 (a): the bias line (FCXPB1): 0.595, and BL1-BL3 failed. C64B was not launched.
+  - 11.207 (a): the race on the context part (FCXPB2): 0.436, and GD and RL1-RL3 failed. C64C was not launched. The
+    graded floor was screened out on saved traces.
+- No 64-back claim. The best 64-back development arm stays FCXP0KB: 0.714 at 64 registers (slot-bound) and 0.640 at
+  128. 128 back stays open.
+- Learned:
+  - The context is in the reading at 64 back. Ideal readers on the organism's own readings get 0.89-0.96 of the answer
+    classes on three seeds (0.71 on 107). The phase bells cut an ideal reader's errors 1.7-3x (11.200).
+  - The loss is in the readout, in two parts that the family size trades: the race's choice of home and the answer.
+    The plain race chooses well, but its answers starve as families grow. The line's races feed the answers and choose
+    badly.
+  - Corrections, recorded as they fell:
+    - 11.203's "the floor costs 0.19" was a pairwise upper bound; over the family it is about 0.
+    - 11.202's "writes per home" binds the answers, not the rows.
+    - My predictions for BL1 and for context-specific homes failed.
+  - The Lean written for this push holds: PhaseBellSeparation, ProtectedShare, FamilySpread, RaceLead, EPRhythmLeak and
+    RaceNoise. The failures were in the designs that used it. The next 64-back design starts from RaceNoise (near-tied
+    races are coin flips) and FamilySpread (no middle ground without fading marks).
+- The work turns to continuous operation (11.205). 11.208, its first step, is running.
+
 ## 11.208 The uniform cycle (Michael, 2026-11-07: "Let's try the uniform cycle"; continuous operation, step 1; development; committed before it runs; 14:52)
 
 **Why.** 11.205 step 1, and Michael's first decision there. Today an item's length depends on its outcome and on whether
