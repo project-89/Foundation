@@ -18917,3 +18917,42 @@ organism no longer needs the harness's per-outcome clock. Cost: about 1.3x today
 - (05:46) K = 32, seed 105: 0.993, nulls 0.23/0.24, 62 slots: ok; one combo under 0.875 (11_32 0.833). GK HOLDS (0.993,
   0.913). Both guards hold. Seed 106's class-3 failure is not on 105. The storm guard never paused (load peak under
   200 after 02:20) and exited with its four runs. The four 64-back runs train on; BL1-BL3 wait for them.
+
+## 11.203 (b) C64B: the 64-back claim with the bias line, on fresh seeds (committed before any 64-back result of 11.203 (a); 05:48)
+
+**Arm.** FCXPB1 exactly as 11.203 (a) ran it: FCXP0KB's command line plus row_center 32 and bias_line 0.6, snapshot
+run-eb351f6d3, 128 registers, bank 1536.
+
+**Runs.** 64 back, vocabulary world, a quarter, traced, on fresh seeds 811-818. These were reserved for C64 and C64R,
+neither of which launched; no run has used them. 8 lanes at the shared cap of 8, each taken as one frees, under the
+power guard.
+
+**Launch rule (written now).** Only when 11.203 (a)'s judge (d1203/judge_1203.py) prints HOLDS on all five of BL1,
+BL2, BL3, GK and GD. GK and GD held at 05:45. Anything else: not launched, reported as it fell.
+
+**The line (C64R's, 11.201 (b)).** At least 0.60 on 6 of 8 seeds, every run valid (11.201's validity: nulls <= 0.35,
+contexts and fillers >= 0.95, at most 120 of 128 slots). Reported, no line: the mean, homes per target, the filing F,
+curves by eighth.
+
+**What follows.** If it holds, the 64-back claim is earned with the bias line (development 105-108, fresh 811-818).
+Whether the line counts as physics or broadcast for the closure rule is reviewed then: one constant input to every
+row is a broadcast, and each row's weight on it follows the same delta rule as the rest of the row. If it fails, there
+is no 64-back claim; the result is reported as it fell. 128 back stays open either way.
+
+**Authority.** Michael approved C64R's launch on its judge's line (11.201). C64B is that claim with the line added, and
+11.203 (a) wrote that it goes out on all-hold. He is told in the morning.
+
+## 11.203 (a), paired controls for the guards (reported, no line; committed before they run; 05:48)
+
+FCXP0KB without the line (11.201 (a)'s command line exactly, snapshot run-e937b5083) at 128 registers, in the two
+guard worlds on the same seeds:
+- K = 32 (context_world_k.py, PER_COMBO 512), seeds 105-106;
+- 32 back (vocabulary world, a quarter, traced), seeds 105-106.
+
+In the four lanes the guard runs freed. A storm guard pauses them by PID (load above 200 twice, resume below 150);
+the 64-back runs are never paused. C64B, if it launches, takes lanes as they free.
+
+They answer, with no line:
+- whether the line costs or helps at K = 32 and at 32 back, seed for seed;
+- whether seed 106's class-3 misfiling at K = 32 is the line's;
+- homes per target and the filing F at 32 back without the line (11.203 (a)'s 6.5 and 5.5 have no reference).
