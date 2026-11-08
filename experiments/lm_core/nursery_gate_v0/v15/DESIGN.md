@@ -20186,3 +20186,129 @@ ALL HOLD.**
   compare one path with one, so the 32-back margins are inside the path spread: FCXU's two paths on 105 are already
   0.586 and 0.714. Whether step 3 (the pacemaker) builds on cycle "exact" follows 11.212's G2, its three-path guard
   against FCX, due this morning.
+
+**Correction to 11.213's "Why" (02:44).** `ReadingBudget.as_built_cost` (64 back needs at least three times the writes)
+assumes the share falls by at least 3 from 32 to 64 back. That held for FCX's arm with the read prior, as 11.188
+measured it. The arms actually run at 64 back are another matter: in the K family (prior 0, per-band averages) the
+share falls only ×0.87-0.89 per doubling.
+- Their shortfall at 96 per combination is the training EFFICIENCY. The organism's rows reach the contrast that the
+  LMS mean of a row on the same readings reaches in only 4-14% of their available writes, and that fraction falls
+  ×0.60-0.69 per doubling of depth (DESIGN_LAW.md section 5.1).
+- The conclusion stands: depth needs training, and more training lifts 32 back (FC 0.724 → 0.893 and 0.766 → 0.935
+  at four times the training, 11.183-11.184). The reason changes.
+
+## 11.214 The depth law: Lean, a depth × training ladder, and a confirmation at 64 back (stage 2's closure, 11.213; development, then fresh seeds; committed before it runs; 02:44)
+
+**The design.** studies/d1213_law/DESIGN_LAW.md, drafted by a design agent from three maps (the code, the Lean
+canon, the measured data; kept in foundation-runs/d1213/maps) and reviewed here. This entry is the preregistration.
+Where the two differ, this entry rules.
+
+**The law (DESIGN_LAW.md section 1).** The chain, in the order the target's answer depends on it:
+- the reading's share s²(D) at target onsets;
+- the rows: a delta row on K contexts with a shared part learns the contrast at rate x = η s²/(K − 1) per write, an
+  exact two-mode law (`twoMode_mean`, NEW; checked by hand here). On the organism's own readings the LMS mean learns at
+  0.92-1.00 of that rate;
+- the bar gain's plateaus: a plateau step decides the race, and homes on one plateau tie;
+- the answer.
+
+The organism learns at ε x per available write (8P per home), so its learned fraction is u(P, D) = 1 − (1 − ε x)^(8P).
+On 28 saved runs, accuracy ≈ 0.27 + 1.34 u. The training budget for a fixed accuracy then scales as D^β, with
+β = 2(a + a_ε): a is the share's exponent and a_ε the efficiency's.
+
+**The Lean.** Foundation/Rung0_Substrate/DepthLaw.lean is being written by a writer agent and checked by an
+independent reviewer (workflow wf_e69ae452-e20, no commits); it is integrated when it compiles.
+- Part A, exact: the bar gain's plateaus, the two-mode law, the lift threshold and its consequence that the floor
+  delays and does not cap, the between-context share, the delta rule's energy relation and steady state, the drive gap,
+  the bands needed for a depth, and the budget's scaling.
+- Part B, the composition and the CERTIFICATE: accuracy ≥ q (1 − εR − εW − εrace) at every depth D under the named
+  schedules (bands, training P(D), the noise headroom). The per-link tail probabilities enter as explicit hypotheses
+  that the ladder measures; they are not proven.
+
+**The arm: FCXP0K** = FCX + read_pool_prior 0 + adapt_clock 1/3 (+ count_births, counters only). The extra is the one
+in d1201/runs/FCXP0K_R128_D64_105.json (copied to d1213/fcxp0k_r128.json).
+- FCX and FCXP0 have a wall at D = 180 (`AdaptationHorizon.as_built_horizon`) whatever the training, so they cannot
+  carry a law that scales. FCXP0K's per-band averages reach 304 onsets with six bands, and one band more per factor 3
+  beyond (`bands_for_depth`).
+- Physics (11.102): the two changes are constants of forms d385's C6 already audits (the read synapses' band weights;
+  each band's slow average). judge_c6k.py, FCXP0K's audit (judge_c6p385.py requires prior 0.5), is written before any
+  ladder result is read.
+- Guards (S), so the law's arm does not break stage 2's claims: FCXP0K on the K = 32 world (seeds 105-108, at least
+  0.90 on 4 of 4) and on the Gate (R1-R5 on 4 of 4, seeds 101-104).
+
+**Amended from DESIGN_LAW.md.**
+- **Registers 128 (bank 768), not 64.** Homes keep being born all through training: 3-4 per 192 sequences at 64 and at
+  128 registers, still rising at the end of 96 per combination. That gives 56-62 of 64 and 61-73 of 128 by then
+  (saved traces, d1197c, d1200, d1201). At 64 registers, twice the training would run out of slots.
+  - Validity at each checkpoint used: slots in use at most 120 of 128 (11.201's line); nulls at most 0.35; contexts
+    and fillers at least 0.95.
+  - A checkpoint over the slot line is reported and left out of the fit. The register clause of the certificate is
+    then measured: homes against depth and training.
+- **Training to 256 per combination**, with checkpoints at P = 24, 48, 96 and 160 and the end at 256. One run per
+  cell, evaluated on deep copies (run_probe.py).
+- **Depths 16, 24 and 32** form the fit's domain. The edge cell (8) is dropped.
+- **Levers** (row step, registers, prior) and the optional 128-back confirmation are deferred and not part of the
+  closure.
+- **Fresh seeds: 8 seeds × 1 noise path** (1301-1308, unused anywhere: checked), in place of 4 × 3, for breadth over
+  worlds.
+
+**Runs (vocabulary world V16, K = 8, T = 2; snapshot run-5b55b83a2; HISTORY_VOCAB=16).**
+- **Ladder:** D ∈ {16, 24, 32} × seeds {105, 106} × noise tags {0, 1, 2}: 18 runs to 256 per combination.
+- **CV (checkpoint validity):** separate runs at D16, seeds 105-106, tag 0, at 48 and at 96 per combination: 4 runs.
+- **C64d (development confirmation):** 64 back, seeds 105-106 × tags 0-2, at P_c.
+  - P_c = P*(64; 0.80) from the domain fit, rounded up to a multiple of 8. It is committed with its 90% prediction
+    interval before C64d launches.
+- **C64f (fresh confirmation):** 64 back, seeds 1301-1308, tag 0, at P_c.
+- **The guards (S)** above.
+- **Twin:** twin_1213.sh shows the probed run's JSON equals history_world's (running; the ladder waits for its PASS).
+
+**The fit (written now; DESIGN_LAW.md 3.3).**
+- The model, for every checkpoint evaluation:
+  acc(D, P) = 1/4 + (A_inf − 1/4)/(1 + 2^(−k(log2 P − c − β log2(D/16)))),
+  with (A_inf, k, c, β) shared.
+- Weighted least squares on cell means (weight = runs over the between-run variance), on the domain's valid
+  checkpoints. Intervals come from a paired bootstrap over (seed, tag).
+- P*(D; A*) = 2^(c − (1/k) log2((A_inf − A*)/(A* − 1/4))) · (D/16)^β.
+- The same procedure on the rows' learned fraction u, from each checkpoint's matches and readings (DESIGN_LAW.md 2.1,
+  5.1), gives β_rows.
+
+**Predictions (prior; the lines use the fit).**
+- β = 0.55 ± 0.25.
+- At 128 registers (ε 15% below 64 registers' at 64 back), P*(0.80) ≈ 104 at 16 back, 130 at 24, 152 at 32 and
+  220 [150, 330] at 64.
+- A_inf ≈ 0.88 [0.82, 0.95].
+- Retrodiction: FCXP0K R128 at 64 back and 96 per combination (d1201, seeds 105-108, tag 0: mean 0.563) lies inside
+  the fit's interval at P = 96.
+
+**Lines (written now; DESIGN_LAW.md 3.5, with the amendments).**
+- **H-STRUCT** (domain 16-32), all of:
+  - the shared-shape fit has χ²/dof at most 2;
+  - the free per-depth shifts are monotone, and the 16 → 24 and 24 → 32 shifts per doubling differ by at most 0.5;
+  - A_inf, free per depth, differs by at most 0.06 between 16 and 32.
+- **H-EXP:** |β_acc − β_rows| ≤ 0.25 (the rows carry the depth cost).
+- **H-LINK1-5** (DESIGN_LAW.md 3.5), all of:
+  - storage of at least 0.80 in band 4 or 5 in every cell;
+  - x_read/(η s²/7) within [0.85, 1.10];
+  - σ_m ≤ sqrt(J_min/3) + 0.05 at the last checkpoint;
+  - with a plateau step of at least 1/4, the right home wins ≥ 0.98, and the top gain predicts the right-class winner
+    share within ±0.04;
+  - q at matched answer writes differs across depths by at most 0.06;
+  - accuracy regressed on u has a depth coefficient within ±0.06 per doubling.
+- **CV:** the mean of the 4 differences (separate run minus the ladder's checkpoint) is within ±0.07. If it fails,
+  the ladder's budgets become separate runs.
+- **H-CONFIRM-dev:**
+  - C64d's mean lies inside the committed interval and is at least 0.70;
+  - every run is valid;
+  - the retrodiction lies inside the fit's interval at P = 96.
+- **H-CONFIRM-fresh:** C64f's mean lies inside the development interval and is at least 0.72; at least 6 of 8 runs
+  reach 0.65; at most 2 of 8 are over the slot line (more fails the register clause, not the depth law).
+- **The law holds** iff H-STRUCT, H-EXP, H-LINK1-5, CV, H-CONFIRM-dev and H-CONFIRM-fresh all hold, judge_c6k passes on
+  every run, and the guards hold. With DepthLaw.lean kernel-checked on standard axioms, that is 11.213's closure.
+
+**Order and cost (128 registers; measured 0.102 s per training presentation at 64 registers, ×1.9 at 128).**
+1. The ladder, tag 0 of every cell first, longest first (D32, D24, D16), then tags 1 and 2.
+2. The CV runs and the guards in the gaps.
+3. The fit, and P_c committed.
+4. C64d, then C64f.
+
+About 370 lane-hours, roughly two days on 8 lanes. The ladder's first slice starts as 11.212's runs free their lanes
+(about 03:00-07:00), behind the twin's PASS.
