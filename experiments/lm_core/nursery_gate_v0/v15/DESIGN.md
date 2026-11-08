@@ -20326,3 +20326,42 @@ to split.
 - Order: tag 0 of D32, D24, D16; the CV runs at 105; tag 1; the CV runs at 106; tag 2; the Gate guard; the K = 32
   guards.
 - Watcher: watch_1213.sh A0 L0.
+
+**11.214, amended before any run (02:48): FCXP0K carries in_use_source "trace". This also uncovers a gap in d385's
+physical audit.**
+
+**The finding.** The race reads each slot's "in use" flag, a filing cache that the C6 audit requires to equal the slot's
+own key trace at every learning search (in_use_cache_mismatch absent). That cache disagrees with the traces for a large
+part of some long-world runs:
+
+| run | mismatches |
+|---|---|
+| d385 FCX_L32_743 (fresh) | 14,685 of 50,688 |
+| d385 FCX_L32_747 (fresh) | 16,434 of 50,688 |
+| d385 H_d6_736 (fresh) | 41,076 of 43,008 |
+| 11.208 FCX_L32_105 (and FCXC's identical run) | 3,828 |
+| 11.209 FCXE_L32_106 | 24,948 |
+| d1201 FCXP0KB R128 D64 105 | 9,815 |
+| d1201 FCXP0KB R128 D64 107 | 8,515 |
+
+Every other long-world and K-world run on disk has none, including FCXP0K's four 64-back runs.
+- **d385's C6 audited the K-world runs and the Gate lives only** (judge_c6p385.py), not the long-world runs. So the
+  physical audit behind long range's closure (11.189) did not cover 16 and 32 back.
+- On 2 of its 8 fresh 32-back runs and 1 of 8 depth-6 runs, the race read a computed flag that disagreed with the
+  physics. Seed 747 is also L2's one miss: 0.513.
+- **This is reported to Michael.** The claims' numbers stand as they fell; whether long range stays closed on the
+  physics rule is his call. The remedy below makes the audit hold by construction.
+
+**The amendment.**
+- FCXP0K for 11.214 adds `in_use_source` "trace" (organism.py, IN USE FROM THE TRACE, 11.115). At every learning
+  search the flag is overwritten by the slots' own key traces before the race reads it, so the race reads the physics.
+- Where no mismatch would arise, the run is unchanged: FCXP0K's four 64-back runs had none, so the retrodiction
+  stands.
+- The four keys over FCX are now read_pool_prior 0, adapt_clock 1/3, count_births and in_use_source "trace". The extra
+  is d1213/fcxp0k_r128.json, and the Gate guard's config carries the same keys.
+- **judge_c6k.py** accepts a run when either:
+  - the flag is FCX's and there are no mismatches; or
+  - the source is "trace" and every mismatch was corrected before the race read the flag
+    (in_use_from_trace = in_use_cache_mismatch).
+- The ladder driver was stopped while still waiting for the twin (nothing launched) and is relaunched with the
+  amended arm. The twin tests the probe, which does not depend on the arm, so it is not rerun.
