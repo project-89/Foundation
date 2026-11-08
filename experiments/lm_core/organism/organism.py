@@ -914,6 +914,11 @@ BOOST_SCOPES = ("lit", "own")
 #   (35/19). Every conversion from presentations to time units (the bells' rates, the bank's slow mean, the claim
 #   bells, surprise, recency, the strike resource, the fair chance's default gap) and the per-band clocks then use the
 #   cycle's own numbers. Physics: the same leaky integrators, on the one pacemaker's period.
+#   Two diagnostics (11.211; development only) split 11.208's loss at 32 back. "clock": the schedule as built (no window
+#   runs idle), but where a window is missing the trajectory's age advances by its length, so every item ages the
+#   clocks by one uniform cycle while the substrate, the bells and the writes run as built. "held": the uniform cycle's
+#   idle windows run, but the trajectory's age is restored after each, and the bank also holds through an idle tuning
+#   window, so every clock and the bells see as-built time while the substrate runs the uniform cycle's extra dynamics.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -1681,8 +1686,8 @@ class Organism:
         if line_race not in (None, "context") or (line_race is not None and self.bias_line is None):
             raise ValueError("line_race must be None or 'context' (with bias_line, 11.207)")
         self.line_race = line_race                                          # `line_race` above (11.207)
-        if cycle not in (None, "uniform", "exact"):
-            raise ValueError("cycle must be None, 'uniform' (11.208) or 'exact' (11.209)")
+        if cycle not in (None, "uniform", "exact", "clock", "held"):
+            raise ValueError("cycle must be None, 'uniform' (11.208), 'exact' (11.209), or 'clock' or 'held' (11.211)")
         self.cycle = cycle                                                  # `cycle` above (11.208)
         if self._complex_rows and (getattr(self, "read_pool", None) is None or getattr(self, "row_tie", None) is not None
                                 or (self.row_center > 0.0 and self.bias_line is None)
@@ -1934,8 +1939,10 @@ class Organism:
             # Make it less likely: weaken the answer. (Not when the evidence gate refiled the cue to another
             # register: that register gave no answer to weaken.)
             self.weaken_answer()
-        if getattr(self, "cycle", None) in ("uniform", "exact") and not self._item_ep:
+        if getattr(self, "cycle", None) in ("uniform", "exact", "held") and not self._item_ep:
             self._idle_learn(cue, mask)                     # `cycle` above (11.208): the learning runs, nothing written
+        elif getattr(self, "cycle", None) == "clock" and not self._item_ep:
+            self.substrate.elapsed += 2 * self.timing.learn * DT     # `cycle` "clock" (11.211): their time, no dynamics
         if getattr(self, "claim_bells", 0.0) > 0.0:
             self._claim_strike()                          # `claim_bells` (11.123): the end of a presentation
         return action, rewarded
@@ -1956,8 +1963,10 @@ class Organism:
         if getattr(self, "write_gate", None) is not None:
             self._note_successor(int(register), learn)
         self.measurements.record_read(self.body, register, final_state, samples, evaluating=not learn)
-        if not learn and getattr(self, "cycle", None) in ("uniform", "exact"):
+        if not learn and getattr(self, "cycle", None) in ("uniform", "exact", "held"):
             self._idle_learn(cue, mask, rng)                # `cycle` above (11.208): an evaluation's learning runs
+        elif not learn and getattr(self, "cycle", None) == "clock":
+            self.substrate.elapsed += 2 * self.timing.learn * DT     # `cycle` "clock" (11.211): their time, no dynamics
         if not learn and getattr(self, "claim_bells", 0.0) > 0.0:
             self._claim_strike()                          # `claim_bells` (11.123): the end of an evaluation presentation
         return Response(final_state, int(read_mouth(final_state[:, self.body.mouth], self.action_codes)[0]), register)
@@ -2671,8 +2680,10 @@ class Organism:
                     self.filing.count_event("in_use_from_trace")
                     self.filing.in_use[:] = grown
         winner = self._search(cue, mask, learn, rng)      # steps 1-2: the gap and the competition(s)
-        if getattr(self, "cycle", None) in ("uniform", "exact") and not self._item_tuned:
+        if getattr(self, "cycle", None) in ("uniform", "exact", "held") and not self._item_tuned:
             self._idle_tune(rng)                            # `cycle` above (11.208): the tuning window, plasticity off
+        elif getattr(self, "cycle", None) == "clock" and not self._item_tuned:
+            self.substrate.elapsed += self.timing.tune * DT          # `cycle` "clock" (11.211): its time, no dynamics
         if eligibility:
             self._tag_state = self.substrate.state[0].copy()           # the winner's activity at the end of its race
 
@@ -3639,13 +3650,21 @@ class Organism:
         feedback gate as in the competition) with plasticity off: nothing is written."""
         cue, mask, quench = self._last_competition
         substrate = self.substrate
+        held = getattr(self, "cycle", None) == "held"       # `cycle` "held" (11.211): as-built time for the clocks
+        t0, hold = float(substrate.elapsed), held and float(getattr(self, "context_weight", 0.0)) > 0.0
         substrate.mouth_hidden_scale = ENCODING_SCALE
         substrate.sensory_feedback_scale = self.encoding_feedback
+        if hold:
+            substrate.bank_hold = True
         try:
             substrate.run(self.timing.tune, cue, mask, excitability_offset=quench, rng=rng)
         finally:
             substrate.mouth_hidden_scale = 1.0
             substrate.sensory_feedback_scale = 1.0
+            if hold:
+                substrate.bank_hold = False
+            if held:
+                substrate.elapsed = t0
         self.filing.count_event("cycle_idle_tunes")
 
     def _idle_learn(self, cue, mask, rng=None):
@@ -3665,6 +3684,7 @@ class Organism:
         hold = float(getattr(self, "context_weight", 0.0)) > 0.0
         if hold:
             substrate.bank_hold = True
+        t0 = float(substrate.elapsed)                       # `cycle` "held" (11.211): restored below
         cue, mask, t = np.atleast_2d(cue), np.atleast_2d(mask), self.timing
         try:
             for _ in range(2):                                   # as the two runs of _ep_measure (_clamped_window)
@@ -3678,6 +3698,8 @@ class Organism:
             substrate.frozen_inhibition = None
             if physical:
                 substrate.feedforward_gain = gain
+            if getattr(self, "cycle", None) == "held":
+                substrate.elapsed = t0
         self.filing.count_event("cycle_idle_learns")
 
     def _run_gap(self, rng):
