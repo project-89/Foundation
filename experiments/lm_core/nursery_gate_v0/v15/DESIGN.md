@@ -20124,3 +20124,26 @@ uses of PRESENTATION_TU and of the elapsed clock (organism.py), sorted by what t
 - **So step 2 is small for FCX's arm.** No slow variable needs a new clock. The bells need T, and the surprise leak
   needs a decision: absolute (as built, so the gate is off at depth) or in the slot's own gap (the lever in the
   ClockInvariance entry).
+
+## 11.213 Stage 2 closes on a scaling law (Michael, 2026-11-08; 00:45)
+
+**Michael:** "Yes. i think that scaling law would close stage 2 if we can prove that it holds and we can certify it
+will scale up". This came after the question of whether further depth needs more capacity, and my proposal of a
+depth × training ladder with a Lean readout law.
+
+**The closure criterion for the roadmap's stage 2 (deep context understood).** It replaces chasing 64 back directly.
+- **Proven.** A Lean law that gives accuracy at depth D from the resources: training, step size, registers and the
+  reading's share. It also gives the resources that hold a fixed accuracy at every depth (the certificate that it
+  scales up). Standard axioms only.
+- **Holds.** Measured on the organism: a preregistered ladder of depths and training budgets fits the law's exponent,
+  with three noise paths per seed per arm (11.177's rule). The law then predicts the budget for a depth beyond the
+  ladder, and that prediction is confirmed on development seeds, then on fresh seeds.
+- **The physics rule still applies** (11.102). The arm the law is measured on must have every primary mechanism in
+  physics or broadcast.
+- 16 back, 32 back and context-shaped learning stay closed as they are (d330, d336, d385). 64 back becomes the law's
+  confirming point, not a separate push.
+
+**Why.** The 64-back runs had exactly the 32-back training: 96 trials per combination, 1,536 sequences. ReadingBudget's
+`as_built_cost` says 64 back needs at least 3 times the 32-back writes. Every 64-back run was still climbing in its
+last eighth (11.201 (a): 0.45 → 0.62, 0.53 → 0.61, 0.51 → 0.54, 0.33 → 0.36). The law's budget prediction has worked
+once already: 11.191 raised the share 2-4 times, and 32 back learned about 4 times cheaper.
