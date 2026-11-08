@@ -20441,3 +20441,9 @@ foundation-runs/d1213/lean.
   - q's dependence on answer writes (G7 stays open).
 
   The ladder measures each of them.
+
+**11.212, FCX's third path on 105 (04:25; recorded 04:26).** FCX 105 on noise tag 2 scored 0.625.
+- FCX's three paths on 105 are 0.742, 0.768 and 0.625: mean 0.712, range 0.143.
+- The as-built organism's own spread on one seed is as wide as U2's whole loss.
+- FCXU and FCXE each have their third 105 path still running. 11.212's runner launched its last job (FCXE 106 tag 2)
+  at 04:25, so the ladder takes lanes from here.
