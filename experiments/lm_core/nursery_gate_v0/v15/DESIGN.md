@@ -20723,3 +20723,21 @@ mode (DESIGN_LAW.md's code map), and the windows decide nothing (11.211, ClockIn
   - **Smoke (12:02-12:13; the diagnostic's smoke pickle at P 8, D4, seed 105, one ladder worker paused):** as built,
     path 0, REPRODUCES the original exactly (the curve from trial 128 and the evaluation 0.4141, nulls 0.2500 and
     0.2448). No failure reached more than one slot that early, so percut trained identically too.
+
+**11.214 Lean: the answer's chain (AnswerChain.lean, 8b92a28e4; 12:15).** DepthLaw takes q, the probability that a
+right-class winner answers right, as a measured constant (its H4; `answer_ge_of_writes`, G7, open). The ladder shows q
+falling late. This module gives q its dynamics, as the chain just measured on the ladder:
+- an owner's n-th own-class answer is right with share q_n, and q_(n+1) = (1 - e_n) q_n + (1 - w_n)(1 - q_n);
+- `chain_const_closed`: at constant rates q_n = q* + (q_0 - q*)(w - e)^n exactly, q* = (1 - w)/(1 - w + e); a peak
+  relaxes to q* monotonically (`chain_const_antitone`);
+- `slip_dominates`: over the same denominators the slip moves q* (1 - w)/e times as much as the persistence (4-8 at the
+  ladder's late rates), which is why the measured late loss is the slip's;
+- `chain_ge_const`, `chain_eventually_ge` (THE TRACKING BOUND): slips at most ē and persistences at most w̄ (ē ≤ w̄ ≤ 1)
+  keep the share at every answer above the constant chain's at (ē, w̄), so eventually above q*(ē, w̄) - ε;
+- `certificate_of_share`: DepthLaw's `depth_certificate_asymptote` with a per-depth q(D) bounded below by q̄ > 0;
+- `late_rates_qStar`: at ē = 3/20, w̄ = 41/100 (L24 106, P 208-256) q* = 59/74 ≈ 0.797, against the 0.9 of
+  `as_built_certificate`. So the certificate's accuracy line scales down by about 0.89 at those rates: what the
+  closure needs from the mechanism is a bound on the late slip.
+- Scope: the third state (stolen wins) is dropped, the rates are given, Markov order one is assumed (late data: 0.44
+  against 0.34 for two wrong against right-then-wrong), and the link from the chain's share to the evaluation's q(D)
+  is a hypothesis. Standard axioms only.
