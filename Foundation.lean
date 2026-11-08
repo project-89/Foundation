@@ -358,4 +358,5 @@ import Foundation.Rung0_Substrate.ClockInvariance
 import Foundation.Rung0_Substrate.DepthLaw
 import Foundation.Rung0_Substrate.AnswerChain
 import Foundation.Rung0_Substrate.SnapshotEvaluation
+import Foundation.Rung0_Substrate.RaceOrderCertificate
 import Foundation.FrozenRootFlags
