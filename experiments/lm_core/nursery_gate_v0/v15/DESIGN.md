@@ -20365,3 +20365,12 @@ Every other long-world and K-world run on disk has none, including FCXP0K's four
     (in_use_from_trace = in_use_cache_mismatch).
 - The ladder driver was stopped while still waiting for the twin (nothing launched) and is relaunched with the
   amended arm. The twin tests the probe, which does not depend on the arm, so it is not rerun.
+
+**11.211 (a) complete (02:48; recorded 02:49; d1211/judge_1211b.out).** FCXH 108 scored 0.536, against FCX 0.755 and FCXU
+0.784 (reported; 108 has no loss to split). The amended judge's final output: VERDICT "neither alone", as recorded at
+23:27.
+- The uniform cycle's dynamics with the as-built clocks (FCXH): 0.792, 0.693, 0.734 and 0.536 on 105-108, mean 0.689.
+- FCX: 0.742, 0.724, 0.766 and 0.755, mean 0.747.
+- FCXU: 0.586, 0.674, 0.828 and 0.784, mean 0.718.
+
+All are single paths. 11.212 measures the spread.
