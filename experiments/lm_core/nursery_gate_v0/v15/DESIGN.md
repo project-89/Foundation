@@ -20472,3 +20472,6 @@ tag 0) took the lane at 05:12.
 
 **11.212, FCX 106 complete (05:39; recorded 05:40).** On tag 2, 0.820. FCX's three paths on 106 are 0.724, 0.740 and
 0.820, mean 0.761. FCXU and FCXE on 106 are still running. The ladder's fourth run (L24 106, tag 0) took the lane.
+
+**11.212, FCXU 106 on tag 1 (05:55; recorded 05:56).** 0.688, against tag 0's 0.674. The ladder's fifth run (L16 105,
+tag 0) took the lane.
