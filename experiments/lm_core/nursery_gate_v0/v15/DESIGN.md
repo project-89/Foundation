@@ -20516,3 +20516,29 @@ tag 0) took the lane: tag 0 of every ladder cell is now running.
 
   Slots in use are 37-54 of 128.
 - Each checkpoint's evaluation (normal, shuffled, frozen) takes 20-40 minutes, as costed.
+
+**11.212 complete, as it fell (07:47; recorded 07:48; d1212/judge_1212.out): G1 FAILS, G2 HOLDS.** FCXE 106 on tag 2
+scored 0.865.
+
+| arm (three paths per seed) | 105 | 106 | mean of the seed differences |
+|---|---|---|---|
+| FCX (as built) | 0.712 | 0.761 | |
+| FCXU (uniform cycle, as-built constants) | 0.694 (−0.018) | 0.662 (−0.099) | −0.059: **G1 FAILS** |
+| FCXE (uniform cycle, its own constants) | 0.840 (+0.128) | 0.811 (+0.050) | +0.089: **G2 HOLDS** |
+
+Every path is valid: nulls at most 0.29; contexts and fillers at least 0.97.
+
+**What it decides.**
+- **Continuous operation, step 1, is settled at the resolution 11.177 requires.**
+  - The uniform cycle with the as-built constants costs 32 back on one seed, about 0.06 over both.
+  - With the cycle's own constants (cycle "exact", 11.209) it keeps 32 back and stands above the as-built organism on
+    both seeds.
+  - **Step 3 (the pacemaker, 11.210) builds on cycle "exact"**, as 11.209 said it would on E1-E3. That waits for
+    Michael's 11.210 choices (N, the noise, the build).
+- **11.208's U2 fails on its own line and fails again on this one.** The one-path loss sat on 105, where three paths
+  show none; the three-path loss sits on 106.
+- **The constants are a lever at depth, untested.** FCXE − FCXU is +0.146 on 105 and +0.149 on 106. The arms differ
+  only in T (35 against 33): the bells 5.7% slower per item, the slow mean's rate, and windows that, by 11.211, decide
+  nothing. So the bells' per-item rate is the likely lever.
+  - 11.213's simple separation model put the slower bells' effect at the 32-back band near 0.
+  - That gap is a measured fact the depth law has to explain. It is not explained yet.
