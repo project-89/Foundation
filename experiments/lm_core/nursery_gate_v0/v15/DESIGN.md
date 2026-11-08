@@ -19678,3 +19678,61 @@ neighbours often pass in the wrong order. A stiffer ring needs g cos ψ ≫ 2 TE
 sets the period, so stiffness would need units with their own counter-rotation, and even g = 5 leaves the lag's spread
 near 0.14 rad. **Step 3 takes the locked cluster, not the ring.** The chiral ring stays a result about circulation
 (ChiralRing.lean), not a clock at this noise.
+
+## 11.209 The cycle's own constants: cycle "exact" (continuous operation, step 1 completed; development; committed before it runs; 18:35)
+
+**What changes (71b45d85c; off by default).** cycle "exact" is the uniform cycle of 11.208 with the constants
+calibrated per presentation derived from the cycle itself:
+- PRESENTATION_TU becomes the cycle's length, T = (gap + race + tune + recall + 2 learn) × DT = 35 TU (33 as built).
+- ADAPT_HELD becomes T/(T − held) = 35/19 = 1.8421 (2 as built). Here held is the two learn windows, during which
+  the bank holds (context_weight > 0).
+- Every use of either now goes through the organism's own value:
+  - the bells' rates per TU (bank_rate = rate/T) and bank_adapt_rate = 1/(CONTEXT_ADAPT T);
+  - resource_tau (strike_recovery T), the recency window (split_recent T) and cue_period_init;
+  - surprise_tau's unit, the claim's decay and the fair-chance gap;
+  - the per-band clocks (adapt_clock, through ADAPT_HELD).
+- FCX's arm has adapt_clock off, so ADAPT_HELD is inert there and only T moves:
+  - the bells decay 5.7% slower per item (r_b × 19/35 against r_b × 19/33);
+  - surprise leaks over 280 TU instead of 264;
+  - the recency, strike-recovery and fair-chance windows lengthen by 35/33.
+- The scale/ modules keep their own PRESENTATION_TU; these runs do not use them.
+
+**Checks.**
+- d1209/check_1209.py builds the organism without dynamics. cycle None and "uniform" give 33 TU, ADAPT_HELD 2, bell
+  rates 0.030303 per TU, bank_adapt_rate 0.000303, recency 792 and cue period 132. "exact" gives 35, 1.8421, 0.028571,
+  0.000286, 840 and 140.
+- The twin on slim snapshot run-71b45d85c: 15 passed in 17.6 minutes (d1209/twin_1209.log). With the option off the
+  build is bit-identical.
+- The smoke (d1209/smoke_1209.py; FCX at DEPTH 4, PER_COMBO 3). Both cycles run 35 TU elapsed and 19 TU of bell time per
+  item for every kind (44/28 with one extra race). "exact" prints presentation 35 TU and ADAPT_HELD 1.8421.
+- With "uniform", the smoke equals 11.208's smoke on run-3be1b12bb in every field but wall seconds
+  (d1209/smoke_uniform.json against d1208/smoke_uniform.json). So this build leaves cycle "uniform" unchanged, and
+  11.208's FCXU runs serve as this test's pairs.
+
+**11.209 (a), stage A (seeds 105 and 106; run-71b45d85c).** FCXE is FCX plus cycle "exact". Each FCXE run is paired
+with 11.208's FCXU on the same seed, world and settings:
+- K = 32 (PER_COMBO 512, 128 registers, bank 768);
+- 32 back (PER_COMBO 96, 128 registers, bank 768);
+- the Gate (life and controls; d385's Gate config with cycle "exact").
+
+**Lines (each seed, FCXE against its FCXU).**
+- E1, K = 32: target at least FCXU's minus 0.05; nulls at most 0.40; contexts at least 0.95; at most 16 memories per
+  target.
+- E2, 32 back: target at least FCXU's minus 0.05; nulls at most 0.40; contexts and fillers at least 0.95.
+- E3, the Gate: every rung of R1-R5 that FCXU passes on the seed, FCXE passes too.
+
+Reported: hours against FCXU's, and FCXE against FCX (11.208's paired control). If an FCXU run fails its own 11.208
+line, the E line is still judged against it, and the outcome is read together with 11.208's.
+
+**Stage B.** It launches when 11.209 stage A all holds and 11.208's stage B has its FCXU pairs. It runs the same on
+107-108, and 16 back on 105-108 (E4, E2's line).
+
+**Ops (d1209/run_1209a.sh, judge_1209.py).** The runner is the second driver under the shared cap of 8. A single job
+launches only when fewer than 7 workers run, and the Gate (2 workers) when fewer than 6, so 11.208's runner keeps first
+claim on lanes. Stage A starts now, in the two lanes idle since 18:22.
+
+**What each outcome means.**
+- E1-E3 hold: the per-cycle constants keep the claims, and step 3 (the pacemaker, 11.205 (a)-(b)) builds on cycle
+  "exact".
+- A line fails: the 5.7% slower bells or the longer windows cost the claim. The cause is found by moving one constant
+  at a time, the bells first.
