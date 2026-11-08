@@ -20153,3 +20153,6 @@ once already: 11.191 raised the share 2-4 times, and 32 back learned about 4 tim
 - Contexts 1.000, fillers 1.000; nulls 0.24 (shuffled 0.21, frozen 0.24); memories per target 10 and 12.
 - No gate opening.
 - One pair is no estimate of the spread. G1 and G2 wait for three paths per arm per seed.
+
+**11.211 (a), FCXH 106 (01:47; recorded 01:47; reported, outside the verdict).** 0.693, against FCX 0.724 and FCXU 0.674
+on that seed. Seed 106 has no loss to split.
