@@ -20156,3 +20156,9 @@ once already: 11.191 raised the share 2-4 times, and 32 back learned about 4 tim
 
 **11.211 (a), FCXH 106 (01:47; recorded 01:47; reported, outside the verdict).** 0.693, against FCX 0.724 and FCXU 0.674
 on that seed. Seed 106 has no loss to split.
+
+**11.212, the second path (02:04; recorded 02:05).** FCXU 105 on noise tag 1 scored 0.714, against tag 0's 0.586
+(|a − b| 0.128).
+- Contexts 1.000, fillers 1.000; nulls 0.26 (shuffled 0.23, frozen 0.26).
+- On 105 so far: FCX 0.742 and 0.768 (mean 0.755); FCXU 0.586 and 0.714 (mean 0.650).
+- One FCXU pair already spans more than U2's whole tolerance. Each arm's third path is still to come.
