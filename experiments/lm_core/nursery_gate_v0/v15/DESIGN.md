@@ -20041,3 +20041,22 @@ into a decision through a threshold, and the module shows where the margins are.
 - A lever, not tested: a leak measured in the slot's own gap (τ = N p, like the recency window) would make the
   crossing law the same at every depth. Whether memories of rare cues should be revisable by failures is a design
   question, since continuous operation in a changing world would need it.
+
+**11.211 (a), FCXH 105 (23:02; recorded 23:03): 0.792. Held does not train as uniform does over a long run.**
+- FCXH 105 scored 0.792, against FCX 0.742 and FCXU 0.586. That is d = −0.049 and share −0.32: CLEAR, and the early
+  read is CLEAR too.
+  - Contexts 0.997, fillers 1.000.
+  - Nulls 0.27 (shuffled 0.21, frozen 0.27).
+  - Memories per target: 10 and 11.
+- Its training differs from FCXU's: target 0.380 against 0.384, 78 slots in use against 77, and the counters differ.
+  - The smoke's equality of held and uniform in training does not hold over 50,688 items.
+  - Under the uniform cycle's dynamics, the as-built clocks cross a threshold somewhere, and from there the two paths
+    part.
+- **Withdrawn:** the 22:31 entry's reading that FCXH "trains as FCXU does and differs only in its evaluations." FCXH is
+  the uniform cycle's dynamics with the as-built clocks, as 11.211 first defined it, and no finer split.
+- On 105 both arms are clear. The clocks alone (FCXC, 0.742, FCX's own path) and the dynamics alone (FCXH, 0.792)
+  lose nothing.
+- Seed 105 now has four distinct paths: FCX = FCXC 0.742, FCXH 0.792, FCXE 0.818 and FCXU 0.586.
+  - Read against the 32-back spread (11.196 (c)), FCXU's path is the low one.
+  - 11.212's paths decide whether that is luck.
+- judge_1211b.py: VERDICT not yet. Seed 106 has no loss to split (L = 0.049), and 107-108's FCXU are still running.
