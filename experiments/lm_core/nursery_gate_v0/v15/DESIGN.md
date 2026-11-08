@@ -19573,3 +19573,47 @@ pair lands).**
 - FCXU on 105 finished training in 7,950 s (FCX: 7,821 s), so the idle windows cost little wall time in training. Its
   running training accuracy was 0.384, against FCX's 0.429 (reported, no line). Its evaluations now run the full cycle
   (35 TU per item, against 17 as built). It lands about 19:00, and U2 on 105 is judged then.
+
+## 11.205 (a) Continuous operation, steps 2 and 3 re-scoped (corrections to 11.205; no run; 18:19)
+
+**Step 2 (slow variables in time) has no run of its own.** 11.205 said that under the uniform cycle "per outcome equals
+per cycle, so the behaviour should not move". That holds only for the clocks that tick on every item. It is wrong for
+the per-slot variables, which move only when their own slot is the outcome's address. A decay per cycle would change
+them between their slot's uses, which never happens today. That would be a new mechanism, not the clock made one.
+- The bells' slow average (amp_mean, one step per onset). Under the uniform cycle there is one onset per cycle. Only
+  the extra races add time without an onset: in FCX's 32-back run on 105, 86 novelty races and 74 sibling and
+  recruitment races in about 50,700 items (0.3%). Nothing changes before step 5 decides whether an extra race is a
+  cycle of its own.
+- The filing clock (filing.py: last_used, note_use, make_room) counts learning presentations. It acts only through
+  stale eviction, which never fired there (no evictions; 80 of 128 slots in use). Counting cycles instead is inert on
+  the current claims, and it moves with the pacemaker (step 3).
+- Confidence, surprise, the boost and avoidance (_slow_units_step, _boost_left, _note_outcome_for_avoidance) stay
+  event-driven: the outcome's pulse updates them at its address (step 5; StreamAddress). Their one time dependence,
+  surprise_tau's leak, is already in elapsed time, and 11.209's cycle "exact" makes its unit the cycle.
+- Maturity in FCX is "trace": the size of the Hebbian trace over HEARING_SIZE, not a count of presentations.
+
+**Step 3 (the pacemaker): one thermal unit cannot keep the schedule.** 11.205 proposed one Stuart-Landau unit, struck
+at birth. At the substrate's noise (TEMP 0.05; each step adds N(0, 2 TEMP DT) to each part), a unit ringing at radius
+r diffuses in phase at D = TEMP/r². A window whose ends are phase thresholds (first passage, so the gate does not
+flicker) then lasts τ on average with CV² = 2D/(ω²τ), where ω = 2π/35. A locked cluster of N units has mass N (as in
+WeightedDirectedQuotient), so its mean phase diffuses at D/N. A scratch simulation (foundation-runs/d1210/jitter2.py;
+256 pacemakers, 40 cycles each, no organism) matches the law within 3%. CV of each window's duration:
+
+| pacemaker | D (rad²/TU) | gap (100 steps) | tune (200) | race, recall, learn (800) |
+|---|---|---|---|---|
+| one unit, r 1.7 | 0.0173 | 1.05 | 0.74 | 0.36-0.37 |
+| one unit, r 3 | 0.0056 | 0.59 | 0.41 | 0.21 |
+| one unit, r 6 (AMP_MAX) | 0.0014 | 0.29 | 0.21 | 0.10 |
+| 16 locked units, r 1 | 0.0031 | 0.45 | 0.32 | 0.16 |
+| 64 locked units, r 1 | 0.00078 | 0.22 | 0.16 | 0.08 |
+
+A hidden unit's own ringing radius (μ −0.2, cubic 1, quintic 1: √ρ+ = 0.85) diffuses about 2.9 rad per cycle. It is
+no clock.
+- What the windows need. The race winner is fixed by about step 10 and the recall answer by step 123. The EP windows
+  settle by steps 440-495 of 800. The gap clears at rate 8 (e^-6 by 0.78 TU). With 64 units, 3 sd below an 800-step
+  window is about 610 steps, above the EP settling. The tune window's ±16% averages out in the trace, whose mean
+  duration is exact.
+- Proposed step 3: the pacemaker is one locked cluster of about 64 units, sized by this law and not tuned. Its period
+  varies 3.7% per cycle (CV over 35 TU), so the bells' decay per cycle varies the same and averages out.
+- Still open for step 3: kill and restart at any phase, and whether the cluster is driven by the organism at all
+  (11.54 section 4: one global pacemaker).
