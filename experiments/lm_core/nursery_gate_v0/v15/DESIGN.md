@@ -20457,3 +20457,15 @@ foundation-runs/d1213/lean.
 
 **11.212, FCX 106 on tag 1 (05:12; recorded 05:13).** 0.740, against tag 0's 0.724. The ladder's second run (L32 106,
 tag 0) took the lane at 05:12.
+
+**11.212, seed 105 complete at three paths (05:27; recorded 05:27).** FCXE 105 on tag 2 scored 0.797.
+
+| arm | tag 0 | tag 1 | tag 2 | mean | against FCX |
+|---|---|---|---|---|---|
+| FCX | 0.742 | 0.768 | 0.625 | 0.712 | |
+| FCXU (uniform) | 0.586 | 0.714 | 0.781 | 0.694 | −0.018 |
+| FCXE (exact) | 0.818 | 0.906 | 0.797 | 0.840 | +0.128 |
+
+- On 105 both guards hold: G1 (FCXU within 0.05 of FCX) and G2 (FCXE within 0.05, and above).
+- Every path is valid: nulls at most 0.27.
+- Seed 106 decides the lines; four of its paths are in or running.
