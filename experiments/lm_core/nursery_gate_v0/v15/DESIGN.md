@@ -19736,3 +19736,40 @@ claim on lanes. Stage A starts now, in the two lanes idle since 18:22.
   "exact".
 - A line fails: the 5.7% slower bells or the longer windows cost the claim. The cause is found by moving one constant
   at a time, the bells first.
+
+## 11.210 Continuous operation, step 3: a pacemaker clocks the cycle (a proposal for Michael; no run; 18:47)
+
+**What it replaces.** Each window of the cycle runs a fixed number of steps from `Timing`: gap 100, race 800, tune 200,
+recall 800, and two learn windows of 800. In step 3 a pacemaker's phase decides when each window ends. The organism is
+still called once per item, and inputs and reward stay as they are today (step 5 changes them).
+
+**The pacemaker (from 11.205 (a) and (b)).** A locked cluster of N Stuart-Landau units: μ = 1 (r = 1), all-to-all
+mean-field coupling K = 5, and frequency ω = 2π/T with T = 35 TU. It is integrated each step with the substrate's DT and
+TEMP, on its own noise stream. It is not coupled to the substrate. Its phase is a broadcast that gates the windows, as
+the Phase table (scale/event.py) already lists each window's channels. The chiral ring was the other candidate; it
+fails as a clock at this noise (11.205 (b)).
+- Window ends are thresholds on the cluster's mean phase, crossed by first passage, so a gate does not flicker. The
+  thresholds sit at half steps of the as-built schedule (99.5, 899.5, ... of 3,500). With the pacemaker's noise off,
+  every window then keeps its as-built length, and the organism should equal cycle "exact" bit for bit. That is this
+  step's twin.
+- With the noise on, the law of 11.205 (a) gives, for N = 64:
+  - CV 0.08 for the 800-step windows, 0.16 for the tune and 0.22 for the gap;
+  - a period that varies 3.7% per cycle.
+- Three sd below an 800-step window is 610 steps, above the EP windows' settling (440-495 steps).
+- Cost: N extra units per step, small against the substrate.
+
+**What stays a scaffold, for step 5.**
+- Extra races (novelty, recruitment and the sibling search; 0.3% of items) hold the pacemaker while they run.
+- Kill and restart: the pacemaker keeps its phase, as the bells and amp_mean do today. Restarting it at a random phase,
+  with the organism waiting for the next onset, is the harder test and comes after.
+- The organism is still called per item, and each call starts at the pacemaker's onset.
+
+**Proposed test (development, paired).** FCXP (FCXE plus a 64-unit pacemaker) against FCXE on seeds 105-106: K = 32,
+32 back and the Gate, under 11.209's lines. Also the twin (noise off: FCXP equals FCXE in every field but wall time) and
+the realized window CVs.
+
+**For Michael.**
+- The size: N = 64 (8% on the long windows) or 128 (5.5%). The jitter falls as 1/√N.
+- The noise: the substrate's TEMP (the physics as it stands) or a quieter oscillator of its own (as hardware would
+  have).
+- Whether the build waits for 11.209's verdict (recommended).
