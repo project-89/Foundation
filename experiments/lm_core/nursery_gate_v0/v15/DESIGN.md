@@ -21011,3 +21011,45 @@ post hoc, no line).**
   - Checks before it runs: the variant ran end to end at the smoke setting (no slot exceeded 3 there, so it trained
     as built). On the P160 pickle the cap touches exactly 12 slots, all filler slots (largest 8.47 → 3.0), keeps C
     Hermitian, and leaves the other 116 unchanged. C1 takes the next ladder lane (scratchpad d1214/c1_launch.sh).
+
+**11.214, the CV line HOLDS; a correction to the filler count; the late dip on the second noise path (16:26).**
+- **CV (preregistered line).** All four pairs are in (separate run minus the ladder's tag-0 checkpoint at the same P,
+  D16):
+
+  | seed | P | separate run | ladder checkpoint | difference |
+  |---|---|---|---|---|
+  | 105 | 48 | 0.435 | 0.602 | −0.167 |
+  | 105 | 96 | 0.693 | 0.779 | −0.086 |
+  | 106 | 48 | 0.484 | 0.453 | +0.031 |
+  | 106 | 96 | 0.878 | 0.844 | +0.034 |
+
+  The mean is −0.047, within ±0.07: the CV line HOLDS. Its power is low. Each difference carries two runs'
+  run-to-run noise (sd about 0.11 each, same-seed tag pairs), so the mean of four has sd near 0.08. With no
+  checkpoint bias at all the line would hold only about six times in ten, and with a bias of 0.07 about half the
+  time. It rules out a large bias (0.15 or more, about 85%), not a small one.
+- **A correction to the entry above** (the spill diagnostic's reading, and its commit message): a filler item is not
+  presented "about 15 times per trial". The shared middle is one fixed sequence of D − 1 positions drawn from 16
+  items with no immediate repeat (d388_vocab). So each item comes (D − 1)/16 times per trial on average, about 15
+  times per 16 trials at D16. The world's own sequences (scratchpad d1214/filler_counts.py):
+
+  | seed | D16 | D24 | D32 | D64 |
+  |---|---|---|---|---|
+  | 105: distinct items, most frequent item's count per trial | 9, 3 | 13, 4 | 16, 4 | 16, 7 |
+  | 106: distinct items, most frequent item's count per trial | 12, 2 | 13, 3 | 14, 3 | 15, 8 |
+
+  Each filler item is rewarded for the same action at every presentation. A target unit (class × target) comes once
+  in 8 trials, and its cue's answer differs by class. So a filler item gets 8-24 times a unit's presentations at D16,
+  and on average 31 times (up to 64) at D64. The reading of that entry stands: the counts set the filler slots' head start, and the
+  measured norms (4.05 against about 0 at P32) are as reported.
+- **The late dip on the second noise path.** Tag-1 checkpoints so far (tag 0 in brackets):
+
+  | run | P96 | P160 |
+  |---|---|---|
+  | L16 105 t1 | 0.784 (0.779) | 0.695 (0.859) |
+  | L24 105 t1 | 0.620 (0.734) | 0.721 (0.604) |
+  | L24 106 t1 | 0.810 (0.807) | 0.620 (0.734) |
+  | L32 105 t1 | 0.763 (0.758) | 0.872 (0.828) |
+  | L32 106 t1 | 0.675 (0.826) | 0.815 (0.906) |
+
+  P96 → P160 falls on 2 of 5 here and on 2 of 6 at tag 0 (L24 105, L24 106). A run that is high at P96 can drop 0.1-0.2
+  by P160 on any path. C1 (running since 16:22) tests whether the filler slots cause it.
