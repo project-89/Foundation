@@ -20072,3 +20072,10 @@ into a decision through a threshold, and the module shows where the margins are.
   - frozen A 0.20 and 0.22;
   - shuffled A 0.33 and 0.23, shuffled B 0.07 and 0.31.
 - 11.209 stage A now waits only for E1 (K = 32, launched 23:10).
+
+**11.211 (a), the fresh pair on 107 (23:14; recorded 23:14): FCXU 0.828 against FCX 0.766 (L = −0.062).**
+- On 107 the uniform cycle stands above the as-built organism, so the seed has no loss to split.
+- FCXU 107: contexts 1.000, fillers 1.000; nulls 0.27 (shuffled 0.27, frozen 0.24); memories per target 10 and 10;
+  no gate opening, no split.
+- The loss L by seed so far is +0.156, +0.049 and −0.062 (mean +0.048 over three; one path each). U2's loss does not
+  replicate on 107. Reported, no line, as 11.211 set it.
