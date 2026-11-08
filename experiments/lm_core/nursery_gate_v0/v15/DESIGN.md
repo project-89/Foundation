@@ -19658,3 +19658,23 @@ of n units on ZMod n. In the directed ring each unit is driven by its predecesso
 - Next for step 3, before any organism run: simulate a 64-unit locked cluster and a 35-unit chiral ring of
   Stuart-Landau units at the substrate's TEMP, and measure each window's CV as jitter2.py does. Then write the step-3
   design for Michael.
+
+**11.205 (b), the ring as a clock: it fails (18:32; foundation-runs/d1210/ring_jitter.py; 64 rings of 35 Stuart-Landau
+units, directed coupling K = 1.005 for a 35 TU period at ω 0, winding 1, struck at the twist, TEMP 0.05, 40 cycles).**
+Windows are the times the wave reaches the unit that opens each one. CV of each window's duration, against the law for
+a locked cluster of the same 35 units:
+
+| window | ring | locked cluster of 35 (law) |
+|---|---|---|
+| gap (1 unit, 100 steps) | 8.8 | 0.30 |
+| race (8 units) | 0.98 | 0.105 |
+| tune (2 units) | 1.97 | 0.21 |
+| recall, learn (8 units) | 0.60-0.71 | 0.105 |
+
+The ring's mean period also stretched to 40.2 TU. Why: the ring's mass sets only its global phase. The window times
+depend on the lag between neighbours, which is held with stiffness only g cos ψ ≈ 1 against both units' noise.
+Var(u) ≈ 2 TEMP/(r² g cos ψ) ≈ 0.1 rad², so the lag's spread (0.32 rad) exceeds the lag itself (2π/35 = 0.18 rad), and
+neighbours often pass in the wrong order. A stiffer ring needs g cos ψ ≫ 2 TEMP/(r² ψ²) ≈ 3. At ω = 0 the gain also
+sets the period, so stiffness would need units with their own counter-rotation, and even g = 5 leaves the lag's spread
+near 0.14 rad. **Step 3 takes the locked cluster, not the ring.** The chiral ring stays a result about circulation
+(ChiralRing.lean), not a clock at this noise.
