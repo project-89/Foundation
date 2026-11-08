@@ -19565,3 +19565,11 @@ of 8 (11.207's four 64-back runs hold four lanes until about 18:00).
   0.19 and 0.14. 0.45 sits inside the known spread of shuffled nulls in this world (six cues per set; 0.14-0.51 in
   11.66). The scorer passes the rung.
 - The Gate took 15 minutes for both arms and both seeds.
+
+**11.208 (a), 32 back, the paired FCX on seed 105 (18:07; d1208/runs/FCX_L32_105.json; no line is judged until its FCXU
+pair lands).**
+- FCX 0.742, the same as DESIGN's development number (0.742, +0.000): the reproduction check holds. Contexts 1.000,
+  fillers 1.000; shuffled 0.19, frozen 0.25; memories per target 12 and 6. 2.95 hours (training 7,821 s).
+- FCXU on 105 finished training in 7,950 s (FCX: 7,821 s), so the idle windows cost little wall time in training. Its
+  running training accuracy was 0.384, against FCX's 0.429 (reported, no line). Its evaluations now run the full cycle
+  (35 TU per item, against 17 as built). It lands about 19:00, and U2 on 105 is judged then.
