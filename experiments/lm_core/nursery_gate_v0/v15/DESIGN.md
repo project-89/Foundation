@@ -20643,3 +20643,83 @@ mode (DESIGN_LAW.md's code map), and the windows decide nothing (11.211, ClockIn
     arms are the same run.
   - To keep 8 workers, the ladder driver is paused until the next ladder run finishes. The diagnostic then takes that
     lane, about 2.6 h, and the driver resumes counting it.
+
+**11.214, L24 tag 0 finished; the late misses read through 11.155's cascade statistics; one cut for every lit slot
+(12:13; post hoc, no line).**
+- **L24 tag 0.** Seed 105 scored 0.885 (shuffled 0.208, frozen 0.232); seed 106 scored 0.727 (0.266, 0.219). Contexts
+  0.99-1.00, fillers 1.00; 64 and 68 slots in use. judge_c6k passes on both (102,400 in-use checks each, no mismatch).
+
+  | run | P = 24 | P = 48 | P = 96 | P = 160 | P = 256 |
+  |---|---|---|---|---|---|
+  | L24 105 | 0.273 | 0.466 | 0.734 | 0.604 | 0.885 |
+  | L24 106 | 0.323 | 0.326 | 0.807 | 0.734 | 0.727 |
+
+  - L24 105 fell at P160 and recovered by P256; L24 106 peaked at P96. Units (churn.py, W 24): 8/8 held on both;
+    4 loss episodes each (105 on units (0,8) and (1,8) only; 106's late ones on (1,8) and (1,9)).
+  - The late counters surged on L24 105 too (P 96-160 → P 160-256: no accept 286 → 4,309; writes missing the routed
+    slot 305 → 1,328; writes to more than one lit slot 303 → 2,442) while its accuracy ROSE (0.604 → 0.885). So the
+    surge is not by itself the erosion.
+- **The cascade statistics** (studies/d378_long/probes_1155/cascade.py, 11.155-11.156, ported to the ladder's traces:
+  scratchpad d1214/cascade_ladder.py; a home's owner is the unit whose rewarded trials it wins most in the second half):
+
+  | run | eval | largest fall | victim loop | stolen-to-right | errors: cue-mate / right home wrong / other homes |
+  |---|---|---|---|---|---|
+  | L16 105 | 0.857 | 0.23 | 13.57 | 5.63 | 196 / 150 / 880 |
+  | L16 106 | 0.810 | 0.20 | 6.13 | 5.27 | 164 / 146 / 952 |
+  | L24 105 | 0.885 | 0.19 | 4.44 | 3.60 | 275 / 322 / 832 |
+  | L24 106 | 0.727 | 0.22 | 4.01 | 2.81 | 248 / 238 / 951 |
+
+  - Stolen wins (another class's trial won by an owner) are frequent early and almost vanish after the first half
+    (0-15 per sixteenth). The late misses are owners answering wrong in their OWN class (L16 106: 2, 1, 5, 8, 13, 16,
+    10, 17 per sixteenth over the second half; L24 106: 5, 17, 27, 15, 16, 18, 25, 28).
+  - They persist: after an own wrong answer the next own answer is wrong 0.36-0.52 of the time, against 0.04-0.10
+    after an own right one (the victim loop 4.0-13.6; P2 2.35 in 11.156).
+  - The largest falls (0.19-0.23) sit near 11.153's scaffold training (0.26) and P2 (0.28), not near 11.155 (b)'s B6
+    with the bells gate (0.04).
+- **The owners' answers form a two-state chain, and late in training the SLIP rises** (scratchpad
+  d1214/answer_chain.py). Over each owner's consecutive own-class trials (stolen wins skipped), per window: the slip
+  e = P(wrong | last right), the persistence w = P(wrong | last wrong), the chain's stationary right share
+  q* = (1 - w)/(1 - w + e), and the measured right share q.
+
+  | run | P 96-160: q / q* / e / w | P 160-208 | P 208-256 |
+  |---|---|---|---|
+  | L16 105 | 0.920 / 0.917 / 0.047 / 0.49 | 0.940 / 0.944 / 0.032 / 0.46 | 0.896 / 0.890 / 0.054 / 0.56 |
+  | L16 106 | 0.965 / 0.964 / 0.024 / 0.36 | 0.921 / 0.921 / 0.075 / 0.12 | 0.872 / 0.875 / 0.089 / 0.38 |
+  | L24 105 | 0.885 / 0.884 / 0.076 / 0.42 | 0.830 / 0.832 / 0.132 / 0.35 | 0.863 / 0.862 / 0.094 / 0.41 |
+  | L24 106 | 0.926 / 0.925 / 0.060 / 0.26 | 0.842 / 0.843 / 0.120 / 0.36 | 0.802 / 0.800 / 0.148 / 0.41 |
+
+  - The chain's q* equals the measured share within 0.01 in every window from P 96 on (the chain relaxes at w - e,
+    0.25-0.45 per own answer, so each window is near its own stationary point).
+  - Where the share fell (L16 106 0.965 → 0.872, L24 106 0.926 → 0.802) the slip rose 3-4 and 2.5 times; the
+    persistence did not trend. At these rates q* moves (1 - w)/e, 4-8 times, more per unit of slip than per unit
+    of persistence, so the late loss is a loss of SLIPS: owners that answered right on their last own trial answer
+    wrong on the next.
+  - Markov order one is close but not exact: late (P 160-256, the four runs pooled) P(wrong | two wrong) 0.44 (n 153)
+    against P(wrong | right, then wrong) 0.34 (n 247).
+  - Between two of an owner's own trials come other units' trials, fillers and contexts. Their lit writes and shared
+    cuts (below), and readout noise, are the candidates for the slip. The diagnostic's snapshots and the
+    continuations' recorders tell them apart (a flipped stored answer against an intact one).
+- **In the code (read, not yet measured).** With evidence_address and write_target "lit":
+  - _physical_evidence resets self._phys_cut once and runs each outcome slot's evidence step; every failing slot's step
+    sets self._phys_cut (protect "chance": 0 at confidence >= 0.4, else 0.5 h; 1 when its gate opens). So the value
+    left is the LAST slot's.
+  - weaken_answer then applies that one cut to every slot lit at that moment.
+  - So, against organism.py's own description of the rule: a confident lit slot is cut by 0.5 h when the last slot
+    is unsure, and fully when the last slot's gate opened; an unsure routed slot escapes its cut when the last slot is
+    confident; and a slot whose failure the sibling search exempted ("its slow units and answer stay") is cut anyway.
+  - 11.160 found charging the other lit slots protective overall (most of them are accomplices driving the same wrong
+    action), so the direction of this effect is not known. It is a question for the continuations below, not a claim.
+- **Continuations from the diagnostic's pickles (built; scratchpad d1214/cont/run_probe.py; no line).** The diagnostic
+  pickles L16 106 tag 0 at P160 and P208. The training stream draws only presentation noise, so replaying the first
+  16 P trials' presentations restores it, and the pickle carries the organism's own streams.
+  - **As built, path 0:** must reproduce the original run's curve from 16 P and its evaluation exactly. Its recorders
+    are read-only. At every failure reaching more than one slot, they take each slot's own cut beside the cut applied;
+    at every own-class trial, they take whether the avoidance coupling was on in the recall and whether the stored
+    answer was intact just before it. Because the run is the original, these are the original run's internals.
+  - **percut:** each lit slot's own cut, as organism.py documents the rule.
+  - **noavoid:** mouth_avoid 0.
+  - Variants are read on matched noise paths (the stream re-seeded at the pickle), three per variant, against as built
+    on the same paths.
+  - **Smoke (12:02-12:13; the diagnostic's smoke pickle at P 8, D4, seed 105, one ladder worker paused):** as built,
+    path 0, REPRODUCES the original exactly (the curve from trial 128 and the evaluation 0.4141, nulls 0.2500 and
+    0.2448). No failure reached more than one slot that early, so percut trained identically too.
