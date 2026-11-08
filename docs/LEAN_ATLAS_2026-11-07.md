@@ -1138,8 +1138,8 @@ that day (four spine extensions, `PermutationTest`, `L1Law`).
 
 ## (h) Added on 2026-11-07, after this survey
 
-Six files. The first five were each written by an agent from a spec, then reviewed and compiled again independently;
-StreamAddress was written directly. All use standard axioms only (DESIGN 11.204, 11.205, 11.206).
+Seven files. The first five were each written by an agent from a spec, then reviewed and compiled again independently;
+StreamAddress and ChiralRing were written directly. All use standard axioms only (DESIGN 11.204-11.206, 11.205 (b)).
 
 | file | answers | main statements |
 |---|---|---|
@@ -1148,7 +1148,8 @@ StreamAddress was written directly. All use standard axioms only (DESIGN 11.204,
 | `RaceLead` (ee4023c78) | (c) c8; (f) item 5 | `lead_of_common`, `largest_leads_all` (from a fair start the largest drive leads at every instant); `lead_robust`, `half_margin_sharp` (bounded noise below half the margin cannot flip the race, and above half it can); `race_diff_factor`; `race_diff_unlit`, `race_diff_lit`, `unlit_tie_window` (under lit-only inhibition an unlit lead feeds itself only through the unit's own law, between 0.276 and 0.724); `incumbent_holds`, `challenger_overtakes` |
 | `EPRhythmLeak` (ee4023c78) | (f) item 9 | `settle_shift`; `ep_bias_le` (a directed field ε G during the EP windows biases the contrast by at most L abs(ε) g/(m β)); `ep_bias_sharp`; `ep_alternation_exact` (zero in a measurement slot); `leak_rms_le`, `optimal_nudge_grows` (the leak acts as extra window noise, and the best nudge rises); `gain_budget`; `rotation_keeps_coercive`, `rotation_shift`, `linear_contrast_bias_le` (a rotation's bias is abs(ε) a abs(t)/m², whatever β) |
 | `RaceNoise` (9af44c4a6) | (c) c8; (f) item 5 (thermal) | `raceWalk_hasLaw`, `flip_prob_eq_Phi`, `flip_prob_tendsto_Phi` (the weaker racer wins with probability Phi(-(d0 + δ/μ)√(2μ)/σ)); `ratio_anti_rate` (a faster race is a noisier one); `temperature_lever`; `organism_flip_odds` (proven brackets: 40.7-41.1% at a 1% drive gap, 9.6-15.4% at 5%, under 1.2% at 10%) |
-| `StreamAddress` (bfbf88f3d) | 11.205 step 5 (new territory: continuous operation's credit) | `elig_ge_iff` (the horizon τ log(1/θ)); `exact_iff` (a pulse d after its item's onset addresses that item's slot and no earlier one iff d ≤ H < d + T); `exists_exact_iff` (THE JITTER LAW: a threshold exact for every delay in [d₀, d₁] exists iff d₁ − d₀ < T); `share_eq`, `misattributed_le` (a graded address gives the item at least 1 − e^(−T/τ) of the credit); `organism_exact`, `organism_graded` (at T = 35 TU: τ = 20, θ = e^(−3/2) is exact for delays in [0, 30]; τ = 10 graded misattributes under 1/30) |
+| `StreamAddress` (bfbf88f3d) | 11.205 step 5 (new territory: continuous operation's credit) | `elig_ge_iff` (the horizon τ log(1/θ)); `exact_iff` (a pulse d after its item's onset addresses that item's slot and no earlier one iff d ≤ H < d + T); `exists_exact_iff` (THE JITTER LAW: a threshold exact for every delay in [d₀, d₁] exists iff d₁ − d₀ < T); `share_eq`, `misattributed_le` (a graded address gives the item at least 1 − e^(−T/τ) of the credit); `organism_exact`, `organism_graded` (at T = 35 TU: τ = 20, θ = e^(−3/2) is exact for delays in [0, 30]; τ = 10 graded misatt
+| `ChiralRing` (dd8645380) | (f) item 7(b); 11.205 (b) (the pacemaker) | `directed_twist`, `directed_wave_still_frame` (THE CIRCULATION: a ring driven by predecessors carries its winding round at g sin(2πq/n), with no unit frequency); `reciprocal_twist` (the reciprocal ring holds it still); `directed_lyapunov`, `stationary_iff_rigid` (W = −Σ cos u falls at (g/2) Σ (sin u_i − sin u_{i−1})² until the ring rotates rigidly); `linear_contracts_iff` (stable iff g cos ψ ≥ 0); `circulation_stability_circle` (circulation² + stability² = g²); `five_units_circulate` |ributes under 1/30) |
 
 **Corrections to this atlas.**
 - (c) c8 "No file proves the race itself": `RaceLead` proves it for units with one shared law and a common inhibition

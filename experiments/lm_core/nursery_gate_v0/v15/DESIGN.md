@@ -19617,3 +19617,44 @@ no clock.
   varies 3.7% per cycle (CV over 35 TU), so the bells' decay per cycle varies the same and averages out.
 - Still open for step 3: kill and restart at any phase, and whether the cluster is driven by the organism at all
   (11.54 section 4: one global pacemaker).
+
+## 11.205 (b) The chiral ring in Lean: a pacemaker with mass that carries its own rotation (no run; 18:30)
+
+**ChiralRing.lean (dd8645380; 22 theorems, standard axioms only; written directly).** The model is a phase-reduced ring
+of n units on ZMod n. In the directed ring each unit is driven by its predecessor alone:
+φ̇_i = ω + g sin(φ_{i−1} − φ_i). In the reciprocal ring each is driven by both neighbours, with the same gain.
+- The circulation (directed_twist, directed_wave, directed_wave_still_frame). The twisted state with winding q (lag
+  ψ = 2πq/n) turns every unit at ω + g sin ψ: an exact travelling wave. With ω = 0 it still turns, at g sin ψ, so
+  the circulation comes from the chirality alone.
+- The still winding (reciprocal_twist, reciprocal_wave). Driven both ways, the two pulls cancel and every unit turns at
+  ω. At ω = 0 the winding is a fixed point: held, not carried.
+- The Lyapunov function (directed_lyapunov, stationary_iff_rigid, rigid_rotation). Along any trajectory of the directed
+  ring, W = −Σ cos u_i (u_i = φ_{i−1} − φ_i) falls at (g/2) Σ (sin u_i − sin u_{i−1})². It stops falling exactly when
+  every unit turns at one frequency. NonreciprocalFlow showed the directed field has no potential in the phases; it has
+  one in the differences.
+- The stability (twist_jacobian, linear_contracts_iff, twist_stable_of_small_winding). The linearization at the twist
+  is δ̇_i = g cos ψ (δ_{i−1} − δ_i). It contracts iff g cos ψ ≥ 0, and |q| < n/4 is enough.
+- The trade (circulation_stability_circle): (g sin ψ)² + (g cos ψ)² = g². The faster the wave, the weaker its hold.
+- five_units_circulate and four_units_marginal: five units with one winding is the smallest ring that both circulates
+  and is stable.
+
+**Checked numerically (foundation-runs/d1210/ring_check.py; 8 units, g 1, ω 0, Euler dt 0.001).**
+- The directed twist turns every unit at 0.7071 (sin π/4); the reciprocal one at 0.0000.
+- From 20 random starts, W never rose (largest rise 1.8e-15, rounding), and every run ended rigid (frequency spread
+  under 1e-11).
+- 14 of the 20 ended at winding 0, which does not circulate when ω = 0. Six ended at winding ±1.
+
+**What it means for step 3.**
+- A ring is a pacemaker with mass. It has n units, so its global phase diffuses at D/n, as a locked cluster's does
+  (11.205 (a)). It also carries its own rotation, set by the gain and the winding rather than by any unit's frequency.
+  This is the "self as a chiral circulating loop" of Michael's north star, in its simplest form.
+- It must be struck into its winding, because random starts mostly fall to winding 0. The flow conserves the winding
+  (the differences always sum to zero, so Σ u_i is fixed), and a ring struck once keeps it until a slip.
+- A schedule from a ring: with q = 1 the wave passes unit i at the fraction i/n of the period. A 35-unit ring, one unit
+  per TU, marks the cycle's windows by where the wave is. With ω = 0 its period is 2π/(g sin(2π/35)), which is 35 TU
+  at g = 1.005 per TU.
+- Not shown: the units' amplitudes (the substrate's units are Stuart-Landau), heterogeneous units, and the noise on
+  the ring's shape modes. Those relax at only g cos ψ (1 − cos(2π/n)), 0.016 per TU for 35 units, about two cycles.
+- Next for step 3, before any organism run: simulate a 64-unit locked cluster and a 35-unit chiral ring of
+  Stuart-Landau units at the substrate's TEMP, and measure each window's CV as jitter2.py does. Then write the step-3
+  design for Michael.
