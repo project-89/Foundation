@@ -20096,3 +20096,12 @@ into a decision through a threshold, and the module shows where the margins are.
   - The trace is deferred to 11.212. If G1 fails, the trace runs. If G1 holds, there is no loss to trace.
 - FCXH 106-108 still run as preregistered and are reported. With no loss on those seeds they do not enter the verdict;
   they add paths of the uniform cycle's dynamics on three more seeds.
+
+**Correction to the 23:03 entry (23:28).** That entry says FCXH and FCXU part because "the as-built clocks cross a
+threshold somewhere". Not shown. Held differs from uniform in training in two ways:
+- the clocks (the elapsed time restored after each idle window);
+- the bells during the idle tune of a training item whose search accepted nothing. Held holds them; uniform lets them
+  run for 2 TU. FCXU 105 had 23 such items.
+Their training curves part at sequence 22 of 1,536, almost at once, and which difference parts them is not traced.
+What stands: as built, the clocks change nothing over the whole run (FCXC = FCX). Under the uniform cycle's dynamics,
+FCXH is another path.
