@@ -20079,3 +20079,20 @@ into a decision through a threshold, and the module shows where the margins are.
   no gate opening, no split.
 - The loss L by seed so far is +0.156, +0.049 and −0.062 (mean +0.048 over three; one path each). U2's loss does not
   replicate on 107. Reported, no line, as 11.211 set it.
+
+**11.211 (a), VERDICT (23:27; recorded 23:27; judge_1211b.py): neither alone.**
+- FCXU 108 scored 0.784, against FCX 0.755 (L = −0.029).
+  - Contexts 1.000, fillers 1.000; nulls 0.26 (shuffled 0.23, frozen 0.26); memories per target 9 and 10.
+  - No gate opening and no split.
+- The loss L by seed is +0.156, +0.049, −0.062 and −0.029, a mean of +0.029 over four seeds. A one-path pair spreads
+  about 0.08, so the mean carries about ±0.04.
+- Only 105 has a loss to split (L above 0.05). There both arms are clear: FCXC's share is 0.00 (FCX's own path) and
+  FCXH's is −0.32. By the rule the verdict is "neither alone".
+- **What it means.** The prereg reads "neither alone" as the two parts acting only together, and asks for an FCXU run
+  to be traced before any redesign. Read with the paths' spread, a simpler account fits: 11.208's loss on 105 is
+  FCXU's low path.
+  - On 107 and 108 the uniform cycle stands above the as-built organism.
+  - On 105 every other variant of the cycle stands above FCX: FCXH 0.792 and FCXE 0.818, against 0.742.
+  - The trace is deferred to 11.212. If G1 fails, the trace runs. If G1 holds, there is no loss to trace.
+- FCXH 106-108 still run as preregistered and are reported. With no loss on those seeds they do not enter the verdict;
+  they add paths of the uniform cycle's dynamics on three more seeds.
