@@ -20374,3 +20374,7 @@ Every other long-world and K-world run on disk has none, including FCXP0K's four
 - FCXU: 0.586, 0.674, 0.828 and 0.784, mean 0.718.
 
 All are single paths. 11.212 measures the spread.
+
+**11.212, the third path (02:56; recorded 02:57).** FCXE 105 on noise tag 1 scored 0.906, against tag 0's 0.818.
+- Nulls 0.27 (shuffled 0.20, frozen 0.27).
+- On 105 so far: FCX 0.742 and 0.768; FCXU 0.586 and 0.714; FCXE 0.818 and 0.906.
