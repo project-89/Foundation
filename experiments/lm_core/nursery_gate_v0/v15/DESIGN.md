@@ -20162,3 +20162,7 @@ on that seed. Seed 106 has no loss to split.
 - Contexts 1.000, fillers 1.000; nulls 0.26 (shuffled 0.23, frozen 0.26).
 - On 105 so far: FCX 0.742 and 0.768 (mean 0.755); FCXU 0.586 and 0.714 (mean 0.650).
 - One FCXU pair already spans more than U2's whole tolerance. Each arm's third path is still to come.
+
+**11.209 (a), K = 32 on 106 (02:11; recorded 02:12).** FCXE 0.998, against FCXU 0.993 (+0.005) and FCX 0.988.
+- Contexts 1.000; nulls 0.26 (shuffled 0.25, frozen 0.26); at most 13 memories per target; hours 0.97 of FCXU's.
+- E1 holds on 106. 105 is still running.
