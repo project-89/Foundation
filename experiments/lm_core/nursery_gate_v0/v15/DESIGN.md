@@ -20475,3 +20475,6 @@ tag 0) took the lane at 05:12.
 
 **11.212, FCXU 106 on tag 1 (05:55; recorded 05:56).** 0.688, against tag 0's 0.674. The ladder's fifth run (L16 105,
 tag 0) took the lane.
+
+**11.212, FCXE 106 on tag 1 (06:09; recorded 06:10).** 0.807, against tag 0's 0.760. The ladder's sixth run (L16 106,
+tag 0) took the lane: tag 0 of every ladder cell is now running.
