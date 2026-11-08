@@ -20854,3 +20854,31 @@ runs.
     error near 0.01-0.02;
   - so the fit's power, the CV line's and C64d's interval are set by the snapshot noise. The measure is
     preregistered; changing it is Michael's call.
+
+**11.214, the tag-0 slice complete, and a PRELIMINARY judge (only tag 0: two runs per cell; nothing is decided)
+(13:48).**
+- **L32 106 tag 0:** 0.818 (shuffled 0.237, frozen 0.247); checkpoints 0.273, 0.313, 0.826, 0.906, then 0.818.
+  judge_c6k passes (135,168 checks, no mismatch). 9 loss episodes (12% of held time down). Its training share over the
+  serving homes drifted from 0.777 to 0.743 as the slip rose from 0.163 to 0.199.
+- **judge_1214.py on the tag-0 slice** (with --retro d1201/runs; scratchpad d1214/judge_tag0.txt):
+  - THE FIT: A 0.847, k 3.51, c 5.54, beta 0.373, chi2/dof 1.66 (11 dof); beta's 90% interval [0.269, 0.433] (below
+    the prior's 0.55).
+  - P*(D; 0.80): 93, 109, 121 at 16, 24, 32; 156 at 64 (lower 5% 103; the upper end is not finite in some resamples,
+    whose asymptote falls below 0.80).
+  - H-STRUCT FAILS on this slice: the per-depth shifts are c16 5.49, c24 5.89, c32 5.86 (not monotone; per doubling
+    0.69 and -0.08). L24's P160 dip carries it. |A32 - A16| 0.030.
+  - H-EXP holds (beta_acc 0.373, beta_rows 0.495).
+  - Links: H-LINK1 holds (storage 0.99); H-LINK2 fails (x_read ratio 0.83-0.89); H-LINK3 holds; H-LINK4 fails (step
+    win 0.989, |top - winner| 0.059 against 0.04); H-LINK5 fails (q spread 0.335 across depths).
+  - RETRODICTION (64, 96): observed 0.563, predicted 0.654 [0.555, 0.753]: holds.
+  - P_c = 160 per combination; C64d's mean predicted 0.803 [0.740, 0.867] (run sd 0.079).
+- **The certificate is vacuous at the measured constants.** At the last checkpoint the right home's mean match is
+  m_R +0.11, -0.04, -0.00 (D16, D24, D32) and the wrong homes' m_W -1.01, -0.93, -0.91. So DepthLaw's depth_law bound
+  at these constants is 0 against measured 0.83, 0.81, 0.71: its regime needs m_R >= 3/10.
+  - The organism wins on a different gap. The right home sits on the bar gain's NEUTRAL plateau (|m| <= 0.15, gain
+    0.85); the wrong homes sit deep on the FLOOR (m <= -0.3, gain 0.60). The drive gap is D0 k (0.85 - 0.60) = 5.6,
+    not the lift's 12.3.
+  - A certificate in this regime is the Lean work this needs: the right home stays above the floor line while every
+    wrong home stays on the floor, with RaceNoise's flip at the smaller gap. Without it, "certify it will scale up"
+    rests on a theorem whose hypotheses the organism does not meet.
+- **Tags 1 and 2 decide.** The fit's lines are judged on the full ladder, as preregistered.
