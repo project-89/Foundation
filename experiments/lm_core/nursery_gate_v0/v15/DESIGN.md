@@ -20478,3 +20478,24 @@ tag 0) took the lane.
 
 **11.212, FCXE 106 on tag 1 (06:09; recorded 06:10).** 0.807, against tag 0's 0.760. The ladder's sixth run (L16 106,
 tag 0) took the lane: tag 0 of every ladder cell is now running.
+
+**11.212, G1 on 106 FAILS (06:19; recorded 06:21): the uniform cycle costs 32 back on 106.** FCXU 106 on tag 2 scored
+0.625.
+
+| seed 106 | tag 0 | tag 1 | tag 2 | mean |
+|---|---|---|---|---|
+| FCX | 0.724 | 0.740 | 0.820 | 0.761 |
+| FCXU | 0.674 | 0.688 | 0.625 | 0.662 |
+
+- FCXU's mean is 0.099 below FCX's, under the 0.05 guard. **G1 FAILS** whatever remains, since it needs both seeds.
+- On 106 all three FCXU paths lie below all three FCX paths. With no effect, that happens 1 time in 20.
+- On 105 the difference is −0.018. Over both seeds it is −0.059.
+- So the uniform cycle as built, with the as-built constants, does cost depth on at least one seed. 11.208's U2 had
+  the right sign, on the wrong seed: its one-path loss was large on 105, where three paths show none, and small on
+  106, where three paths show it.
+- **Read beside FCXE (reported, no line).** FCXE − FCXU is +0.146 on 105 and +0.12 to +0.15 on 106 with two of its
+  paths in (0.760, 0.807). The only difference between the two arms is the cycle's own constants (11.209: T = 35
+  where the as-built 33 is kept), so those constants matter at 32 back, and they more than recover the uniform cycle's
+  cost.
+- G2 waits for FCXE 106's third path.
+- The CV run (D16, 48 per combination, seed 105) took the freed lane.
