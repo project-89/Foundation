@@ -20147,3 +20147,9 @@ depth × training ladder with a Lean readout law.
 `as_built_cost` says 64 back needs at least 3 times the 32-back writes. Every 64-back run was still climbing in its
 last eighth (11.201 (a): 0.45 → 0.62, 0.53 → 0.61, 0.51 → 0.54, 0.33 → 0.36). The law's budget prediction has worked
 once already: 11.191 raised the share 2-4 times, and 32 back learned about 4 times cheaper.
+
+**11.212, the first path (01:19; recorded 01:20).** FCX 105 on noise tag 1 scored 0.768, against tag 0's 0.742
+(|a − b| 0.026).
+- Contexts 1.000, fillers 1.000; nulls 0.24 (shuffled 0.21, frozen 0.24); memories per target 10 and 12.
+- No gate opening.
+- One pair is no estimate of the spread. G1 and G2 wait for three paths per arm per seed.
