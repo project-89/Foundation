@@ -21053,3 +21053,47 @@ post hoc, no line).**
 
   P96 → P160 falls on 2 of 5 here and on 2 of 6 at tag 0 (L24 105, L24 106). A run that is high at P96 can drop 0.1-0.2
   by P160 on any path. C1 (running since 16:22) tests whether the filler slots cause it.
+
+**11.214, C0: the continuation reproduces the original; the filler slots take the RECALL, not the race (16:33; post hoc,
+no line).**
+- **Validity.** C0 (as built, path 0, from the diagnostic's P160 pickle) ends exactly where L16_106_t0 ends: final
+  evaluation 0.8099 against 0.8099 ("CONTINUATION REPRODUCES THE ORIGINAL"; training's last 1,536 targets 0.8275). So
+  the continuation tool is exact and its records are the original run's.
+- **At the race's end the owner is alone** (the recall record, taken when the mouth's avoidance is set, before the
+  recall runs; scratchpad d1214/cont/analyze_cont.py):
+  - In 675 of the owners' 677 own-class trials (P 160-256) the winner holds at least 95% of the lit power.
+  - Its stored answer is intact at 76 of the 79 wrong answers (plus 2 with the avoidance on, 1 co-lit).
+  - The lit set's linear readout predicts every right answer (598 of 598) and none of the wrong ones (0 of 79).
+  So the wrong answer comes from no slot lit when the race ends.
+- **By the write it does** (the lit set when the outcome arrives, after the recall; cont/analyze_write_lit.py):
+
+  | own-class trials | a filler slot lit | the winner no longer lit | the largest lit filler stores the produced action |
+  |---|---|---|---|
+  | right (598) | 531 | 415 | 531 of 531 (all the right action) |
+  | wrong (79) | 65 | 58 | 64 of 65 (the wrong action; the right one once) |
+
+  - The stored action is read from the answer couplings before the trial, so the match is not made by the write.
+  - The wrong action is the last filler's in 22 of 79, about the share of an even spread over the three wrong
+    actions. It is not the mouth carrying the previous item over.
+  - It is the wrong action whose filler slots are strongest (the largest sum of answer norms) in 0.52 of wrong answers
+    (chance 0.33; the weakest 0.22; cont/ignite.py). It leans toward the strongest filler slots, which drift as they
+    grow: the global bias of the frozen-transient entry.
+- **Reading.** The filler slots are lit DURING the recall, through the mouth (11.173's observe3-4 reading of the mutual
+  couplings, now with the produced action logged).
+  - In this arm the mouth regrows from noise at a random phase during the race (mouth_gap "gap"; the mouth is
+    disconnected there).
+  - When the recall reconnects it, every slot is driven by the mouth through its answer couplings (C is Hermitian).
+    A filler slot of norm 7-11 is driven 7-11 times harder by a given mouth pattern than the winner by its own (norm
+    about 1).
+  - The slot it lights pushes the mouth to its stored action, and the lit-only inhibition puts the winner out (unlit at
+    473 of 677 writes).
+  - At a right answer the mouth follows the winner first and lights a filler slot storing the right action. The write
+    then lands on that slot, not the winner. So the filler slots absorb the targets' rewarded writes and keep growing,
+    while the target slots' answers stay near 1 (0.96, 0.98, 0.99 at P160, 176, 208): the positive loop.
+  - At a wrong answer a filler slot storing another action takes the recall.
+  - Corrects the spill entry's "competes at the mouth with lit filler slots": at the race's end they are not lit;
+    they light during the recall.
+- **Not shown:** the order within the recall at a wrong answer (does the wrong filler slot light before the mouth
+  leaves the winner's action, from the mouth's random pattern, or after the mouth drifts?). A recall trace (the state
+  every few steps of the 800-step recall) would show it. C1 tests the loop's strength directly: capping every slot's
+  answer couplings at norm 3 cuts the filler slots' drive by the mouth 2-4 fold.
