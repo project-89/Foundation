@@ -20447,3 +20447,10 @@ foundation-runs/d1213/lean.
 - The as-built organism's own spread on one seed is as wide as U2's whole loss.
 - FCXU and FCXE each have their third 105 path still running. 11.212's runner launched its last job (FCXE 106 tag 2)
   at 04:25, so the ladder takes lanes from here.
+
+**11.212, FCXU's third path on 105 (04:43; recorded 04:44).** FCXU 105 on noise tag 2 scored 0.781.
+- FCXU's three paths on 105 are 0.586, 0.714 and 0.781: mean 0.694, against FCX's 0.712. G1's difference on 105 is
+  −0.018, inside the 0.05 guard.
+- 11.208's U2 loss on 105 (−0.156, one path against one) is not there at three paths.
+- G1 needs 106 too.
+- 11.214's first ladder run (L32 105, tag 0) started at 04:43.
