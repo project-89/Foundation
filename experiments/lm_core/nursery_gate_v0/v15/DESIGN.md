@@ -20312,3 +20312,17 @@ in d1201/runs/FCXP0K_R128_D64_105.json (copied to d1213/fcxp0k_r128.json).
 
 About 370 lane-hours, roughly two days on 8 lanes. The ladder's first slice starts as 11.212's runs free their lanes
 (about 03:00-07:00), behind the twin's PASS.
+
+**11.211 (a), FCXH 107 (02:44; recorded 02:46; reported).** 0.734, against FCX 0.766 and FCXU 0.828. Seed 107 has no loss
+to split.
+
+**11.214, ops (02:46).**
+- The probe's snapshot is run-5b55b83a2 (run_probe.py at 5b55b83a2).
+- twin_1213.sh is running since 02:42: D4, 16 per combination, checkpoints at 8 and 12, unprobed against probed. Two
+  11.212 runs (FCX and FCXU 106, tag 1) are paused by verified PID for its two lanes and are resumed automatically
+  when it ends (watch_twin.sh).
+- d1213/run_1213a.sh (PID 90583, power guard 90584) waits for the twin's PASS. It launches below 7 workers while
+  11.212's runner still has jobs to launch, then below 8.
+- Order: tag 0 of D32, D24, D16; the CV runs at 105; tag 1; the CV runs at 106; tag 2; the Gate guard; the K = 32
+  guards.
+- Watcher: watch_1213.sh A0 L0.
