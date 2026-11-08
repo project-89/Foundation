@@ -19882,3 +19882,25 @@ L is above 0.05.
 diagnosis takes the lanes first. 11.208's runner launches nothing more: its judge will say NOT ALL HOLD.
 The order is FCXC and FCXH on 105, then FCX and FCXU on 107 and 108, then FCXC and FCXH on 106-108. That is 12 runs of
 about 3-4.5 hours, overnight.
+
+**11.208 (a), stage A, as it fell (19:50; d1208/judge_1208_A.out): U1 HOLDS, U2 FAILS, U3 HOLDS. STAGE A: NOT ALL HOLD;
+stage B did not launch.**
+
+| claim | seed | FCX | FCXU | FCXU − FCX | hours FCXU/FCX |
+|---|---|---|---|---|---|
+| K = 32 | 105 | 0.967 | 0.995 | +0.029 | 1.06 |
+| K = 32 | 106 | 0.988 | 0.993 | +0.005 | 1.08 |
+| 32 back | 105 | 0.742 | 0.586 | −0.156 | 1.29 |
+| 32 back | 106 | 0.724 | 0.674 | −0.049 | 1.27 |
+| the Gate R1-R5 | 105, 106 | all pass | all pass | | |
+
+- The paired FCX reproduced DESIGN's development numbers on every run, to the third decimal.
+- FCXU is valid everywhere: nulls 0.23-0.26; contexts 0.97-1.00; at most 14 memories per target at K = 32.
+- The uniform cycle's cost in hours is 1.06-1.08 at K = 32 (few failures) and 1.27-1.29 at 32 back, below 11.205's +30%
+  estimate.
+- Reported, no line: at K = 32 on 105, outcomes reaching more than one lit slot fell under the uniform cycle (7,268
+  against 14,326), and family credit never fired (no family members). At 32 back the same counter rose (214 against
+  35). In both worlds more such outcomes go with lower accuracy, but the uniform cycle moves the counter opposite ways.
+  The counter is a sign of the loss, not yet its cause.
+- So the loss is in carrying the context across items, not in the race or the readout of a context present now.
+  11.211 (running) separates the clocks from the idle dynamics.
