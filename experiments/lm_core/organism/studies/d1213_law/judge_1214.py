@@ -24,6 +24,10 @@ RETRODICTION: d1201's FCXP0K R128 D64 at 96 per combination (seeds 105-108; mean
   interval at (64, 96).
 P_c = P*(64; 0.80) rounded up to a multiple of 8, with the 90% prediction interval for C64d's mean (bootstrap of the
   curve at (64, P_c) plus the between-run variance over 6 runs). Committed in DESIGN before C64d launches.
+REPORTED (amended before any ladder result, after the Lean review of DepthLaw.lean): per depth, the readings' right-home
+  asymptote a_R (the held-out LMS mean's own-class match at the largest k) and b_R (other classes), the organism's
+  right- and wrong-home mean matches m_R and m_W, the wrong homes per target onset n_W, q, and DepthLaw.depth_law's
+  accuracy bound at those measured constants against the measured accuracy.
 usage: python3 judge_1214.py RUNS_DIR [--retro D1201_RUNS_DIR]"""
 import glob
 import json
@@ -118,7 +122,7 @@ def power_split(X, ctx):
 
 def lms_model(X, ctx, tgt, rng, splits=10):
     """C_model(k) (held-out contrast of the LMS mean of one class row, eta = 1/2) and J_min (held-out ridge MSE)."""
-    Cs, Js = [], []
+    Cs, Js, owns, oths = [], [], [], []
     for t in np.unique(tgt):
         Xt, ct = X[tgt == t], ctx[tgt == t]
         if len(ct) < 8:
@@ -143,9 +147,13 @@ def lms_model(X, ctx, tgt, rng, splits=10):
                     m = Pb @ (g * pp)
                     row.append(float(m[own].mean() - m[~own].mean()))
                 Cs.append(row)
+                g = (1.0 - (1.0 - ETA * lam) ** KGRID[-1]) / lam
+                mk = Pb @ (g * pp)
+                owns.append(float(mk[own].mean()))
+                oths.append(float(mk[~own].mean()))
                 m = Pb @ (pp / (lam + 1e-3 * lam.mean()))
                 Js.append(float(np.mean((np.where(own, 1.0, -1.0) - m) ** 2)))
-    return np.mean(np.array(Cs), axis=0), float(np.mean(Js))
+    return np.mean(np.array(Cs), axis=0), float(np.mean(Js)), float(np.mean(owns)), float(np.mean(oths))
 
 
 def k_half(Cm):
@@ -197,6 +205,7 @@ def links(run, rng):
         own_v, oth_v, res = [], [], defaultdict(list)
         step_hits, step_n, top_right, win_right = 0, 0, 0, 0
         q_bins = defaultdict(list)
+        nW, q_all = [], []
         for i in range(len(rows)):
             t, c = int(tgt[i]), int(ctx[i])
             homes = [h for h in fam.get(t, ()) if (t, h) in cls]
@@ -204,6 +213,7 @@ def links(run, rng):
                 continue
             right = [h for h in homes if cls[(t, h)] == c % 4]
             wrong = [h for h in homes if cls[(t, h)] != c % 4]
+            nW.append(len(wrong))
             for h in homes:
                 (own_v if cls[(t, h)] == c % 4 else oth_v).append(M[i, h])
                 res[(t, h, cls[(t, h)] == c % 4)].append(M[i, h])
@@ -218,10 +228,11 @@ def links(run, rng):
                     step_hits += int(w_right)
                 if w_right:
                     q_bins[int(n_ans.get((t, int(win[i])), 0))].append(int(okv[i]))
+                    q_all.append(int(okv[i]))
         C_org = float(np.mean(own_v) - np.mean(oth_v)) if own_v and oth_v else float("nan")
         resid = [x - np.mean(v) for v in res.values() if len(v) >= 3 for x in v]
         sigma_m = float(np.std(resid)) if resid else float("nan")
-        Cm, J = lms_model(X, ctx, tgt, rng)
+        Cm, J, a_R, b_R = lms_model(X, ctx, tgt, rng)
         s2 = power_split(X, ctx)
         kh = k_half(Cm)
         x_read = math.log(2.0) / kh if kh > 0 and math.isfinite(kh) else float("nan")
@@ -238,7 +249,11 @@ def links(run, rng):
                         sigma_pred=math.sqrt(J / 3.0), storage=float(np.mean(stor)) if stor else float("nan"),
                         step_n=step_n, step_win=step_hits / step_n if step_n else float("nan"),
                         top_right=top_right / nrows, win_right=win_right / nrows,
-                        q_bins={k: (float(np.mean(v)), len(v)) for k, v in q_bins.items()}))
+                        q_bins={k: (float(np.mean(v)), len(v)) for k, v in q_bins.items()},
+                        a_R=a_R, b_R=b_R, m_R=float(np.mean(own_v)) if own_v else float("nan"),
+                        m_W=float(np.mean(oth_v)) if oth_v else float("nan"),
+                        n_W=float(np.mean(nW)) if nW else float("nan"),
+                        q=float(np.mean(q_all)) if q_all else float("nan")))
     return out
 
 
@@ -350,6 +365,22 @@ def main(argv):
             f"D{D}: storage {np.mean([r['storage'] for r in v]):.2f}, x_read ratio {np.mean([r['ratio'] for r in v]):.2f}, "
             f"s2 {np.mean([r['s2'] for r in v]):.3f}, sigma_m {np.mean([r['sigma_m'] for r in v]):.2f} vs "
             f"{np.mean([r['sigma_pred'] for r in v]):.2f}, u {np.mean([r['u'] for r in v]):.2f}"
+            for D, v in sorted(byD.items())))
+        def lean_bound(r):
+            # DepthLaw.depth_law at the measured constants: q (1 - exp(-(m_R - 3/10)^2/(2 s^2))
+            #   - n_W exp(-(3/20 - m_W)^2/(2 s^2)) - n_W Phi(-fairRatio)), the race term < 1e-3 as built;
+            # in its regime (m_R >= 3/10, m_W <= 3/20), else no bound (0)
+            sg, mR, mW, nw, q = r["sigma_m"], r["m_R"], r["m_W"], r["n_W"], r["q"]
+            if not all(math.isfinite(v) for v in (sg, mR, mW, nw, q)) or sg <= 0 or mR < 0.3 or mW > 0.15:
+                return 0.0
+            return max(0.0, q * (1 - math.exp(-(mR - 0.3) ** 2 / (2 * sg ** 2))
+                                 - nw * math.exp(-(0.15 - mW) ** 2 / (2 * sg ** 2)) - 1e-3))
+        out.append("certificate inputs by depth (last valid checkpoint, mean over runs; REPORTED, 11.214's amendment "
+                   "after the Lean review): " + "; ".join(
+            f"D{D}: a_R {np.mean([r['a_R'] for r in v]):+.2f} (b_R {np.mean([r['b_R'] for r in v]):+.2f}), "
+            f"m_R {np.mean([r['m_R'] for r in v]):+.2f}, m_W {np.mean([r['m_W'] for r in v]):+.2f}, "
+            f"n_W {np.mean([r['n_W'] for r in v]):.1f}, q {np.mean([r['q'] for r in v]):.2f}, "
+            f"Lean bound {np.mean([lean_bound(r) for r in v]):.3f} vs measured {np.mean([r['acc'] for r in v]):.3f}"
             for D, v in sorted(byD.items())))
         out.append(f"H-LINK1 {'HOLDS' if l1 else 'FAILS'}; H-LINK2 {'HOLDS' if l2 else 'FAILS'}; H-LINK3 "
                    f"{'HOLDS' if l3 else 'FAILS'}; H-LINK4 (step win {stepw:.3f}, |top - winner| {gap:.3f}) "
