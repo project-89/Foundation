@@ -20005,3 +20005,39 @@ each difference.
 
 **11.211 (a), FCX 108 (22:35).** 0.755. Contexts 1.000, fillers 1.000; nulls 0.24 (shuffled 0.20, frozen 0.24);
 memories per target 8 and 13.
+
+**11.211, Lean: why the clocks change no decision (22:55; Foundation/Rung0_Substrate/ClockInvariance.lean, ba1195593;
+standard axioms only; written directly).** FCX's arm reads the elapsed clock in three mechanisms. Each turns a time
+into a decision through a threshold, and the module shows where the margins are.
+- **The sure line.** first_sure's rate lies in [0.3, 0.4] (`sure_rate_mem`).
+  - From no confidence, one reward makes a slot sure exactly when its trace is empty (`one_reward_sure_iff`).
+  - Any two rewards leave a slot at 0.51 or more, above the sure line 0.4, whatever the ages behind the rates
+    (`two_first_sure_rewards`).
+- **Windows in the slot's own gap** see only the ratio of two stretches. CueTimeWindow's `recent_stretch` covers the
+  case of one common stretch.
+  - If ages and gaps are stretched by factors in [m, M], a reward younger than N p · m/M stays recent, and one at
+    least N p · M/m old stays stale (`recent_robust`, `stale_robust`).
+  - The clock arm's factors lie in [1, 35/17].
+- **The surprise leak in time closes the evidence gate.**
+  - With leaks of at most 5/24 between a slot's outcomes, no run of failures at any confidences in [0, 1] reaches the
+    crossing 6/5 (`organism_closed`). The line is exact (`closed_line_exact`).
+  - A leak of at most 5/24 needs an interval of about 1.57 τ; two τ suffice (`leak_of_interval`).
+  - At 32 back a slot's own cue returns once per 33-item sequence. That is at least 627 TU in training as built,
+    beyond 2τ = 528 TU, so the gate cannot open there (`depth32_closed`).
+  - Measured: none of the nine 32-back runs of tonight (FCX, FCXU, FCXE, FCXC) records a gate opening or a context
+    split. The Gate's life runs record one opening each (11.208's FCX and FCXU on 105 and 106).
+- With the leak, HomeGatedFailure's crossing at the second foreign failure needs the leak between the two failures to
+  be at least 1/4 at full confidence (`organism_two_failures_leak`).
+
+**What it means.**
+- At 32 back FCX's evidence gate is closed by its own leak. However many failures come, they cannot reopen a memory
+  there. Learning at depth rests on the cuts, the sibling search and family credit. The Gate's single opening per life
+  run happens where its cues return within the leak (d366 set 8 presentations for that).
+- For continuous operation (11.205 step 2), the clocks that matter are the ones in absolute time whose threshold is
+  within reach. Windows in the slot's own gap carry over.
+  - The surprise leak is absolute (8 × 33 TU). Its effect is to switch the gate off for any cue rarer than about one
+    item in 22, as built.
+  - With the uniform cycle (35 TU an item), the gate is off for any cue rarer than about one item in 12.
+- A lever, not tested: a leak measured in the slot's own gap (τ = N p, like the recency window) would make the
+  crossing law the same at every depth. Whether memories of rare cues should be revisable by failures is a design
+  question, since continuous operation in a changing world would need it.

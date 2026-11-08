@@ -1138,8 +1138,9 @@ that day (four spine extensions, `PermutationTest`, `L1Law`).
 
 ## (h) Added on 2026-11-07, after this survey
 
-Seven files. The first five were each written by an agent from a spec, then reviewed and compiled again independently;
-StreamAddress and ChiralRing were written directly. All use standard axioms only (DESIGN 11.204-11.206, 11.205 (b)).
+Eight files. The first five were each written by an agent from a spec, then reviewed and compiled again independently;
+StreamAddress, ChiralRing and ClockInvariance were written directly. All use standard axioms only (DESIGN 11.204-11.206,
+11.205 (b), 11.211).
 
 | file | answers | main statements |
 |---|---|---|
@@ -1150,6 +1151,7 @@ StreamAddress and ChiralRing were written directly. All use standard axioms only
 | `RaceNoise` (9af44c4a6) | (c) c8; (f) item 5 (thermal) | `raceWalk_hasLaw`, `flip_prob_eq_Phi`, `flip_prob_tendsto_Phi` (the weaker racer wins with probability Phi(-(d0 + δ/μ)√(2μ)/σ)); `ratio_anti_rate` (a faster race is a noisier one); `temperature_lever`; `organism_flip_odds` (proven brackets: 40.7-41.1% at a 1% drive gap, 9.6-15.4% at 5%, under 1.2% at 10%) |
 | `StreamAddress` (bfbf88f3d) | 11.205 step 5 (new territory: continuous operation's credit) | `elig_ge_iff` (the horizon τ log(1/θ)); `exact_iff` (a pulse d after its item's onset addresses that item's slot and no earlier one iff d ≤ H < d + T); `exists_exact_iff` (THE JITTER LAW: a threshold exact for every delay in [d₀, d₁] exists iff d₁ − d₀ < T); `share_eq`, `misattributed_le` (a graded address gives the item at least 1 − e^(−T/τ) of the credit); `organism_exact`, `organism_graded` (at T = 35 TU: τ = 20, θ = e^(−3/2) is exact for delays in [0, 30]; τ = 10 graded misatt
 | `ChiralRing` (dd8645380) | (f) item 7(b); 11.205 (b) (not the pacemaker: at TEMP 0.05 the neighbours' lag is too loose to time windows) | `directed_twist`, `directed_wave_still_frame` (THE CIRCULATION: a ring driven by predecessors carries its winding round at g sin(2πq/n), with no unit frequency); `reciprocal_twist` (the reciprocal ring holds it still); `directed_lyapunov`, `stationary_iff_rigid` (W = −Σ cos u falls at (g/2) Σ (sin u_i − sin u_{i−1})² until the ring rotates rigidly); `linear_contracts_iff` (stable iff g cos ψ ≥ 0); `circulation_stability_circle` (circulation² + stability² = g²); `five_units_circulate` |ributes under 1/30) |
+| `ClockInvariance` (ba1195593) | 11.211 (why the clock arm equals FCX); 11.205 step 2 (which clocks matter) | `two_first_sure_rewards`, `one_reward_sure_iff` (first_sure's rate in [0.3, 0.4]: one reward is sure iff the trace is empty, two always are); `recent_robust`, `stale_robust` (a window in the slot's own gap sees only the ratio M/m of an uneven stretch); `organism_closed`, `closed_line_exact` (leaks of at most 5/24 between a slot's outcomes keep the surprise below 6/5 at any confidences; the line is exact); `leak_of_interval`, `depth32_closed` (THE GATE IS CLOSED AT 32 BACK: a cue's return, at least 627 TU, is beyond 2τ = 528 TU); `organism_two_failures_leak` (the trial-indexed crossing needs a leak of at least 1/4) |
 
 **Corrections to this atlas.**
 - (c) c8 "No file proves the race itself": `RaceLead` proves it for units with one shared law and a common inhibition
