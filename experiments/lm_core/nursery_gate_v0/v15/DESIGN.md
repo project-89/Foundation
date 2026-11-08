@@ -19994,3 +19994,14 @@ each difference.
   3. tag 2 on 105 (FCXU, FCX, FCXE);
   4. 106 on tags 1 and 2, in the same order.
 - About 55 lane-hours, ending about 07:00-08:00.
+
+**11.209 (a), FCXE at 32 back on 106 (22:35; recorded 22:35): E2 HOLDS on its line (one path per seed).**
+- FCXE 106 0.760 against FCXU 0.674 (+0.086) and FCX 0.724 (+0.036). Contexts 1.000, fillers 1.000; nulls 0.25
+  (shuffled 0.24, frozen 0.25); memories per target 11 and 18; hours 0.97 of FCXU's.
+- On both seeds FCXE stands above FCXU (+0.232, +0.086) and above FCX (+0.076, +0.036). One path per seed cannot say
+  more; 11.212 has the paths to say it.
+- Reported, no line: outcomes lit on more than one slot 39 on 106 (210 on 105). That counter does not follow the cycle.
+- 11.209's stage A waits for E1 (K = 32) and E3 (the Gate), which launch next in 11.209's runner.
+
+**11.211 (a), FCX 108 (22:35).** 0.755. Contexts 1.000, fillers 1.000; nulls 0.24 (shuffled 0.20, frozen 0.24);
+memories per target 8 and 13.
