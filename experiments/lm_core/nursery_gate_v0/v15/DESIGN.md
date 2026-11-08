@@ -20378,3 +20378,17 @@ All are single paths. 11.212 measures the spread.
 **11.212, the third path (02:56; recorded 02:57).** FCXE 105 on noise tag 1 scored 0.906, against tag 0's 0.818.
 - Nulls 0.27 (shuffled 0.20, frozen 0.27).
 - On 105 so far: FCX 0.742 and 0.768; FCXU 0.586 and 0.714; FCXE 0.818 and 0.906.
+
+**11.214, the twin passed (03:01; recorded 03:01; d1213/twin_1213.log).** At D4 with 16 per combination, the probed run
+(checkpoints at 8 and 12) and the unprobed run agree in every field but wall seconds.
+- The last checkpoint is the run's own evaluation.
+- The checkpoints: 0.370 at P = 8, 0.310 at 12, 0.414 at 16 (21-25 slots in use).
+- So a deep copy's evaluation leaves the trained organism exactly as it was.
+- The two paused 11.212 runs resumed at 03:01.
+- judge_1214.py's link measures run on the twin's trace (a check of the code, not a result):
+  - u 0.08, 0.17, 0.22;
+  - x_read/(η s²/7) 0.85-0.89; storage 0.92-0.94;
+  - σ_m 0.18-0.20 against sqrt(J_min/3) 0.15-0.17;
+  - the right home wins 1.00 at a plateau step;
+  - top-gain share against the winner share within 0.04.
+- The ladder driver (PID 91824) starts on the PASS.
