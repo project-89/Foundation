@@ -19904,3 +19904,93 @@ stage B did not launch.**
   The counter is a sign of the loss, not yet its cause.
 - So the loss is in carrying the context across items, not in the race or the readout of a context present now.
   11.211 (running) separates the clocks from the idle dynamics.
+
+**11.209 (a), FCXE at 32 back on 105 (22:14; d1209/runs).** FCXE **0.818**, against its pair FCXU 0.586 (+0.232; E2's
+line holds on 105) and against FCX 0.742 (+0.076).
+- Contexts 0.992, fillers 1.000; nulls 0.23 (shuffled 0.21, frozen 0.23); memories per target 10 and 16.
+- Hours: 0.96 of FCXU's, 1.24 of FCX's.
+- Reported, no line (FCXE; FCXU; FCX): outcomes lit on more than one slot 210, 214, 35; family credit up 4,455,
+  3,583, 739 and down 7,621, 5,331, 6,459; sibling failures 183, 129, 164. The counter that marked FCXU's loss is as
+  high in FCXE, which scored highest. It is not the loss's cause.
+
+**11.211 (a), the clock arm on 105: the clocks change no decision (22:16; recorded 22:31).**
+- FCXC 105 equals FCX 105 in every field but wall seconds: the evaluation (0.742; shuffled 0.190, frozen 0.247), all
+  20 counters and the training curve. The early read is d = 0.000: CLEAR.
+- The smoke had already shown this, and I did not read it before the runs. Clock against None differs in no field;
+  held against uniform differs only in the evaluation. (The smoke script compared None and uniform with the earlier
+  smokes, not the new arms with each other.)
+- A probe (d1211/probe_clock.py) runs FCX at DEPTH 4 on run-ca88a1aa8, None against clock, and logs every reader of the
+  elapsed clock. The clocks do run on the cycle's time:
+  - slot 50's age at first_sure is 127 TU against 175, and its rho 0.852 against 0.802;
+  - slot 41's recency window is 787 TU against 835;
+  - the surprise leak's intervals differ likewise.
+  The outcomes still agree.
+- Why. In FCX's arm a slot's confidence reaches the dynamics only through thresholds at 0.4:
+  - protect "chance" cuts a failure by FAILURE_CUT or not at all, as c is below or above PROTECT_ABOVE;
+  - the sibling search asks c ≥ sure_line;
+  - the surprise crossing opens or splits a slot.
+  first_sure's rate after a reward lies between CONF_RATE (0.3) and sure_line (0.4). A first reward from zero makes a
+  slot sure only when its trace is empty (rho = 0 in both arms), and any two rewards make it sure. On these runs the
+  shifted ages moved values between thresholds, never across one.
+- So on 105 the clocks are exactly clear at 32 back. The uniform cycle's time in the clocks is not where its loss is.
+- Held equals uniform in training on the smoke, so FCXH trains as FCXU does. It differs from FCXU only in its
+  evaluations, whose bells hold through the idle tune: 17 TU of bell time per evaluation item against 19. FCXH
+  therefore splits FCXU's loss between the cycle's dynamics (FCXH carries it) and the evaluations' 2 TU of bell time
+  (FCXH clear).
+- **Deviation (made after this entry is committed).**
+  - FCXC 106 (started 22:14) and 107 (started 22:28) are stopped, and FCXC 108 is not run. On 105 and on the smoke the
+    arm reproduced FCX in every field. On another seed it could differ only where a value sits at a threshold, which
+    adds a noise path (11.212), not a clock effect.
+  - judge_1211b.py takes the clock arm's share from 105 (0.00) and the verdict from FCXH's mean share.
+  - FCXH 105-108 and FCX/FCXU 107-108 run as preregistered.
+- FCX 107 (22:28): 0.766. Contexts 1.000, fillers 1.000; nulls 0.26 (shuffled 0.25, frozen 0.26); memories per target
+  11 and 18.
+
+**One path per seed was too coarse (a miss in 11.208, 11.209 and 11.211).**
+- 11.177 set the rule: a guard compares each arm's paths with the reference's paths on the same seeds, at least three
+  noise tags each, because one path carries about ±0.05 of luck at DEPTH 8.
+- At 32 back the luck is larger. In 11.196 (c), d385's arm (FCX) on a second noise path moved 0.083, 0.080, 0.099 and
+  0.000 on 742-745, and 0.205 on 741.
+- U2, E2 and 11.211's shares were written with one path per seed and a 0.05 tolerance. With a pair's difference spread
+  near 0.08, U2's line fails about half the time over two seeds when the cycle changes nothing.
+- U2's failure stands as it fell, but it shows less than 11.208 read. FCXU's −0.156 on 105 is about two pair spreads,
+  and −0.049 on 106 is inside one. The same holds for FCXE's +0.232 against FCXU and +0.076 against FCX.
+
+## 11.212 32 back on three noise paths per seed: FCX, FCXU and FCXE (11.177's guard; development; committed before it runs; 22:31)
+
+**Runs.** d378's long world at 32 back (PER_COMBO 96, 128 registers, bank 768), seeds 105 and 106, with noise_tag 1 and
+2. The noise tag changes the body's and the bank's noise streams; the world and the training order stay the same.
+- FCX and FCXU run on run-ca88a1aa8, where cycle None and "uniform" equal 11.208's builds on the smoke.
+- FCXE runs on run-71b45d85c (11.209's snapshot).
+
+That is 12 runs. With tag 0 (11.208, 11.209), each arm has three paths per seed.
+
+**Lines (11.177's guard; written before any result).**
+- G1, the uniform cycle: on each seed, FCXU's mean over its three paths is at least FCX's mean minus 0.05.
+- G2, the cycle with its own constants: on each seed, FCXE's mean over its three paths is at least FCX's mean minus
+  0.05.
+- On every path: nulls at most 0.40; contexts and fillers at least 0.95.
+- With a path's spread near 0.06 (11.196 (c)), one three-path mean against another fails a 0.05 line about 15% of the
+  time on one seed when nothing changed. One path against one fails it about 27% of the time.
+
+**Reported.** Each arm's mean and range on each seed, the spread between its paths, and the mean over both seeds of
+each difference.
+
+**What it decides.**
+- U2 stays FAILED on its own line. G1 asks U2's question at the resolution 11.177 requires.
+  - If G1 holds, the uniform cycle's cost at 32 back is within the guard on these seeds, and what 11.211 splits is a
+    loss inside the noise.
+  - If G1 fails, the loss is real at this resolution, and FCXH says where it lies.
+- G2 decides whether step 1 as completed (cycle "exact") keeps 32 back. 11.209's E2 is still judged as written.
+
+**Ops (d1212/run_1212a.sh, judge_1212.py).**
+- It is the first driver from now: single jobs below 8. It carries 11.211's FCXH 107-108 and 11.212's runs.
+- After its first two runs it waits until 11.209's runner has launched the Gate and both K = 32 runs, so that 11.209's
+  stage A finishes tonight.
+- 11.211's runner is stopped (22:31). Its five running jobs continue, each under its own power guard.
+- Order:
+  1. FCXU and FCX on 105, tag 1;
+  2. after 11.209's launches, FCXH 107, FCXH 108 and FCXE on 105, tag 1;
+  3. tag 2 on 105 (FCXU, FCX, FCXE);
+  4. 106 on tags 1 and 2, in the same order.
+- About 55 lane-hours, ending about 07:00-08:00.
