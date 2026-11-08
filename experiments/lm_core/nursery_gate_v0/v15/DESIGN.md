@@ -20948,3 +20948,66 @@ sits on the neutral plateau, its wrong homes on the floor, and the race goes by 
 - **CV D16 P48 seed 106** (14:36): 0.484 against the ladder's checkpoint 0.453, +0.031. The CV pairs so far: -0.167,
   -0.086, +0.031. The line (|mean of 4| <= 0.07) holds only if the last pair (P96, seed 106) is at least -0.058. The
   run's lane sat idle 14:36-14:55 while the driver was paused for the diagnostic's final evaluation.
+
+**11.214, the spill diagnostic's reading: over-trained FILLER slots take the target's recall and its writes (15:11;
+post hoc, no line).**
+- **Validity:** the replay is IDENTICAL to L16_106_t0.json (final evaluation 0.8099), so the recorders were
+  read-only and the pickles are the run's own states (the P160 pickle evaluates to the checkpoint's 0.9453 exactly).
+- **The writes at target presentations** (diag/analyze.py; the routed slot = the search's winner):
+
+  | P | target writes | not exactly the routed slot | routed slot NOT lit at the write | a filler slot lit at the write |
+  |---|---|---|---|---|
+  | 96-160 | 1,000 | 0.150 | 0.049 | 0.112 |
+  | 160-208 | 768 | 0.863 | 0.628 | 0.857 |
+  | 208-256 | 768 | 0.919 | 0.773 | 0.915 |
+
+  - Late, nine target writes in ten reach a slot whose main work is a filler, and three in four miss the winner.
+  - The rewarded target answers written onto filler slots in P 160-208: actions 0, 1, 3 and 2 written 164, 165, 126
+    and 107 times. The filler slots absorb every target answer.
+  - Those slots serve fillers at many positions of the shared middle (positions 1, 2, 8, 10, 11, 13-15), not just
+    the last one.
+- **The stored answers are intact.** Every late own-class wrong answer of an owner had its stored answer intact (P
+  160-208: 103 of 103; 208-256: 140 of 140; T4). The tracked owners' right components held or grew (home 104: 1.06 →
+  1.08 against 0.51 → 0.49 for the best other action). Every late owner trial was accepted (T5). Harmful spill onto
+  owners is about zero, and the shared failure cut almost never acts (47 multi-slot cuts, 43 of them zero; T1, T3).
+  The loss is at the READ.
+- **Why the filler slots.** The diagnostic's snapshots of each slot's answer-coupling norm ‖C[mouth, slot]‖:
+
+  | P | filler slots: median (max) | target slots: median (max) | context slots: median |
+  |---|---|---|---|
+  | 32 | 4.05 (6.27) | 0.00 (1.12) | 1.35 |
+  | 96 | 4.27 (5.59) | 0.80 (1.48) | 2.07 |
+  | 128 | 4.90 (6.50) | 0.90 (1.62) | 2.39 |
+  | 160 | 6.83 (8.47) | 0.96 (1.70) | 2.69 |
+  | 176 | 7.75 (9.69) | 0.98 (1.79) | 2.82 |
+  | 208 | 7.67 (11.59) | 0.99 (1.82) | 3.03 |
+
+  - Each filler item is presented about 15 times per trial (the shared middle), against one presentation of the
+    target. So the filler slots' answers are four times the target slots' from early on.
+  - Between P128 and P176 they jump to seven or eight times, as they start being lit at the targets' writes and
+    absorbing their answers (a positive loop).
+  - A target winner's answer of norm about 1 then competes at the mouth with lit filler slots of norm 7-11. Its stored
+    answer is intact, but the read is not: hence the slips, and the GLOBAL answer bias that drifts with the filler
+    slots' mixed answers.
+- **Not yet shown:** how the filler slots are lit at the target's presentation (by the mouth's reafferent drive
+  through their large answer couplings, or by their keys). The tuning window does not light them: tune_multi
+  ≤ 0.5%, tune_missed_winner 0 on every run.
+- **Depth.** The owners' slip (all serving homes, 16-P windows) rises from about P 160-176 at D16, P 144 at D24 and
+  P 128 at D32. Its floor also rises with depth: 0.01-0.05 at D16, 0.09-0.12 at D32. In the vocabulary world each
+  filler item comes (D - 1)/16 times per trial, so the filler slots outgrow the target slots sooner at depth.
+  - If the onset keeps moving earlier, 64 back may meet it before P_c (the preliminary fit's 160).
+  - The logistic law does not model it. H-STRUCT and C64d will show whether that matters on the ladder.
+- **The causal test, preregistered here (C1; post hoc, no line).** Before it runs: from the diagnostic's P160
+  pickle, continue to P256 with `anscap`. Every slot's answer couplings are scaled down to norm 3 whenever they exceed
+  it: once at the pickle, then after each answer write on the slots it reached. This is a local homeostatic rule
+  (each slot scales its own coupling to the mouth): target slots (1-2) are untouched, filler slots (4-11) are cut
+  to 3. Path 0, against C0 (as built, path 0 = the original: 0.810 at P256).
+  - **Reads as the cause** if C1's final evaluation is at least 0.90, its owners' late slip (all serving homes, P
+    208-256) at most 0.05, and its fillers at least 0.95.
+  - **Not the cause** if the evaluation is within 0.05 of 0.810.
+  - In between, two more matched paths per arm decide.
+  - It is a mechanism test, not an arm: a physical form of the rule, the Gate and the guards would come first for
+    any adoption.
+  - Checks before it runs: the variant ran end to end at the smoke setting (no slot exceeded 3 there, so it trained
+    as built). On the P160 pickle the cap touches exactly 12 slots, all filler slots (largest 8.47 → 3.0), keeps C
+    Hermitian, and leaves the other 116 unchanged. C1 takes the next ladder lane (scratchpad d1214/c1_launch.sh).
