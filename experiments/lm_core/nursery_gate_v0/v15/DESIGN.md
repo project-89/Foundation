@@ -20564,3 +20564,82 @@ mode (DESIGN_LAW.md's code map), and the windows decide nothing (11.211, ClockIn
   paths per seed; plus the probe's storage measure by band.
 - **For the depth law:** the floor would make storage, H-LINK1, depend on each band's position relative to the floor,
   which the ladder records per checkpoint.
+
+**11.214, the first two finished runs; the checkpoints' copy is faithful (10:30; recorded 10:52).**
+- **L16 tag 0 finished.** Seed 105 scored 0.857 at 256 per combination (P160 0.859); seed 106 scored 0.810 (P160 0.945).
+  - Both are valid: shuffled 0.22 and 0.27, frozen 0.24 and 0.24; contexts and fillers 1.00; 62 and 65 slots in use.
+  - judge_c6k passes on both and on the two CV runs. On L16 106 the trace source corrected 2 in-use cache mismatches
+    before the race read the flag (the amendment at work). The other three runs had none.
+- **Copy fidelity (10:17-10:30; scratchpad d1214/copy_fidelity.py).** The twin showed that a checkpoint leaves the
+  trained organism alone. This checks the other half.
+  - At the twin's setting (D4, 16 per combination, seed 105, P = 12), the probe's deep copy and the original organism
+    score the same bit for bit: normal, shuffled, frozen, the registers and every traced onset (0.3099, 0.2474,
+    0.2448).
+  - The copy's numbers also equal the twin's own P = 12 checkpoint.
+  - So the ladder's checkpoints are the organism's own scores at those budgets, and a CV pair's difference is the
+    training order's draw (the separate run's shuffle and noise), not the probe.
+- **Checkpoints since 08:25 (tag 0 unless marked):**
+
+  | run | P = 24 | P = 48 | P = 96 | P = 160 | P = 256 |
+  |---|---|---|---|---|---|
+  | L16 105 | 0.302 | 0.602 | 0.779 | 0.859 | 0.857 |
+  | L16 106 | 0.336 | 0.453 | 0.844 | 0.945 | 0.810 |
+  | L24 105 | 0.273 | 0.466 | 0.734 | 0.604 | |
+  | L24 106 | 0.323 | 0.326 | 0.807 | 0.734 | |
+  | L32 105 | 0.354 | 0.432 | 0.758 | | |
+  | L32 106 | 0.273 | 0.313 | 0.826 | | |
+  | L32 105 tag 1 | 0.232 | 0.531 | | | |
+  | L32 106 tag 1 | 0.250 | | | | |
+
+  - L24 falls from P96 to P160 on both seeds (−0.130, −0.073), and L16 106 from P160 to P256 (−0.135). A logistic
+    cannot fall; H-STRUCT's χ² will carry it.
+
+**A reading (post hoc, no line): accuracy moves in units, and late in training the units' answers erode.**
+- Contexts c and c+4 share a class (c mod 4) and, for each target, the answer. So the 16 combinations are 8 units,
+  and a unit's two combinations fail together at every checkpoint (L16 105: 3_8 with 7_8 at P96, 1_9 with 5_9 at
+  P256).
+- Units learn at widely spread budgets, and can be lost and relearned. From the training record (a unit's rolling
+  accuracy over its own last 24 trials; held ≥ 0.70, lost < 0.40):
+  - on L16 105 the 8 units first hold between P 22 and P 130, then show 6 loss episodes (11% of held time down);
+  - on L16 106 there are 2 episodes (3.5%), but in the evaluation four units degrade together between P160 and P256.
+- A unit lost costs about 0.09 of accuracy. So a run's accuracy at one budget carries a spread of 0.09 or more, and
+  both CV pairs so far (−0.167, −0.086) are one to two units.
+- **Where the misses come from.** From the evaluation rows; a home's owner is the unit whose trials it wins most.
+
+  | run | P | misses | won by another unit's home | won by the unit's own home |
+  |---|---|---|---|---|
+  | L16 105 | 48 | 153 | 118 | 35 |
+  | L16 105 | 96 | 85 | 34 | 51 |
+  | L16 105 | 160 | 54 | 8 | 46 |
+  | L16 105 | 256 | 55 | 9 | 46 |
+  | L16 106 | 160 | 21 | 1 | 20 |
+  | L16 106 | 256 | 73 | 2 | 71 |
+
+  - Early misses are the race's choice. Late misses are answers lost in homes the race still picks.
+  - The late ones are all old homes (first target win at P 3-112). L16 105's home 80 (unit (1,9), since P 3) answers
+    wrong on all 19 of its P256 wins; L16 106's homes 11, 103 and 104 behave the same.
+  - In training each served its one unit only (home 80: 42 of 43 target wins in P 96-160, 32 of 33 in P 200-256),
+    while its training accuracy fell (home 80 0.71 → 0.31; home 11 0.97 → 0.52).
+- **The counters move late** (events per 256 trials, L16 105 / 106, P 24-96 against P 160-256):
+  - no register accepted (a home in use won the race below its bar, and the race of spares accepted none): about
+    5 / 3 → 254 / 149, which is 3-6% of searches;
+  - writes whose lit set misses the routed register: 10-25 / 7-24 → 156 / 219;
+  - writes reaching more than one lit slot: 6-17 / 6 → 218 / 304.
+- With write_target and evidence_address "lit", a write goes to every slot lit at that moment. So a home can be
+  written by trials it did not win. That is the leading suspect for the late erosion (11.207's "writes per home bind
+  the answers"); it is not yet shown.
+- **For the law:**
+  - The asymptote below 1 is the units' churn, not a ceiling on the reading.
+  - If the erosion grows with training, the curve falls after its peak. That matters for P_c at 64 back: the prior's
+    P*(64; 0.80) of about 220 lies past the peak seen at 16 back.
+- **The spill diagnostic (armed 10:52; no line).** L16 106 tag 0 is replayed through the probe with read-only
+  recorders (scratchpad d1214/diag/run_probe.py) to test the suspect.
+  - Per learning search, the recorders take acceptance. Per answer write, they take the lit set it reached and the
+    failure's cut. Every 16 trials, they take each home's answer along each action.
+  - The organism is pickled at P 160 and 208, for continuations that test a cause without retraining.
+  - **Valid only if** the replay's JSON equals L16_106_t0.json in every field but seconds.
+  - A smoke at the twin's setting passed: identical to the twin's run, with the twin's arm differing only by the
+    in-use key. The twin ran on the arm from before the amendment; at its setting there are no mismatches, so the two
+    arms are the same run.
+  - To keep 8 workers, the ladder driver is paused until the next ladder run finishes. The diagnostic then takes that
+    lane, about 2.6 h, and the driver resumes counting it.
