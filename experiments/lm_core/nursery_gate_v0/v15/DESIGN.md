@@ -20542,3 +20542,10 @@ Every path is valid: nulls at most 0.29; contexts and fillers at least 0.97.
   nothing. So the bells' per-item rate is the likely lever.
   - 11.213's simple separation model put the slower bells' effect at the 32-back band near 0.
   - That gap is a measured fact the depth law has to explain. It is not explained yet.
+
+**11.214, the second CV run (08:24; recorded 08:25).** CV_D16_P96_105 scored 0.693, against the L16 105 tag 0 checkpoint
+at P = 96 of 0.779 (−0.086).
+- The two pairs on 105 are −0.167 and −0.086 (mean −0.127). The line takes the mean of 4 pairs within ±0.07, and
+  106's pairs run after tag 1. If it fails, the ladder's budgets become separate runs, as preregistered.
+- **Checkpoints at P = 96 (tag 0):** L16 105 0.779, L16 106 0.844, L24 105 0.734. Slots in use 58-62 of 128.
+- At P = 48: L16 106 0.453, L24 106 0.326, L32 106 0.313.
