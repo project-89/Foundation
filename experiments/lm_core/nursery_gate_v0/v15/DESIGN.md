@@ -20166,3 +20166,23 @@ on that seed. Seed 106 has no loss to split.
 **11.209 (a), K = 32 on 106 (02:11; recorded 02:12).** FCXE 0.998, against FCXU 0.993 (+0.005) and FCX 0.988.
 - Contexts 1.000; nulls 0.26 (shuffled 0.25, frozen 0.26); at most 13 memories per target; hours 0.97 of FCXU's.
 - E1 holds on 106. 105 is still running.
+
+**11.209 (a), stage A as it fell (02:13; recorded 02:14; d1209/judge_1209_A.out): E1 HOLDS, E2 HOLDS, E3 HOLDS. STAGE A:
+ALL HOLD.**
+
+| claim | seed | FCXE | FCXU | FCXE − FCXU | FCXE − FCX |
+|---|---|---|---|---|---|
+| K = 32 | 105 | 0.986 | 0.995 | −0.010 | +0.019 |
+| K = 32 | 106 | 0.998 | 0.993 | +0.005 | +0.010 |
+| 32 back | 105 | 0.818 | 0.586 | +0.232 | +0.076 |
+| 32 back | 106 | 0.760 | 0.674 | +0.086 | +0.036 |
+| the Gate R1-R5 | 105, 106 | all pass | all pass | | |
+
+- FCXE is valid everywhere: nulls 0.23-0.26; contexts 0.99-1.00; at most 13 memories per target at K = 32. Its hours are
+  0.96-1.00 of FCXU's.
+- **Stage B does not launch.** The prereg needs 11.208's stage B FCXU pairs as well, and 11.208's stage B never ran
+  (U2 failed).
+- **What this does and does not show.** By its own lines, cycle "exact" keeps K = 32, 32 back and the Gate. Those lines
+  compare one path with one, so the 32-back margins are inside the path spread: FCXU's two paths on 105 are already
+  0.586 and 0.714. Whether step 3 (the pacemaker) builds on cycle "exact" follows 11.212's G2, its three-path guard
+  against FCX, due this morning.
