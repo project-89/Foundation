@@ -20882,3 +20882,36 @@ runs.
     wrong home stays on the floor, with RaceNoise's flip at the smaller gap. Without it, "certify it will scale up"
     rests on a theorem whose hypotheses the organism does not meet.
 - **Tags 1 and 2 decide.** The fit's lines are judged on the full ladder, as preregistered.
+
+**11.214 Lean: the certificate in the organism's regime (RaceOrderCertificate.lean, 0ea0d779d; 13:55).** DepthLaw's
+certificate is vacuous at the measured constants (above): its right home must reach the lift. The organism's right home
+sits on the neutral plateau, its wrong homes on the floor, and the race goes by ORDER on the monotone bar gain.
+- **Measured** (scratchpad d1214/order_cert.py; the judge's families and classes; at each evaluation target onset the
+  best right-class home's gain against every wrong-class home's):
+
+  | run | P | accuracy | right-class wins | q | P(gain lead >= 3/20) | bound q (P(lead) - n_W/2500) |
+  |---|---|---|---|---|---|---|
+  | L16 105 | 160 / 256 | 0.859 / 0.857 | 0.977 / 0.977 | 0.877 / 0.877 | 0.958 / 0.966 | 0.838 / 0.845 |
+  | L16 106 | 160 / 256 | 0.945 / 0.810 | 0.997 / 0.995 | 0.948 / 0.814 | 0.987 / 0.987 | 0.932 / 0.801 |
+  | L24 105 | 160 / 256 | 0.604 / 0.885 | 0.951 / 0.995 | 0.625 / 0.890 | 0.932 / 0.992 | 0.581 / 0.881 |
+  | L24 106 | 160 / 256 | 0.734 / 0.727 | 0.979 / 0.979 | 0.747 / 0.739 | 0.602 / 0.612 | 0.447 / 0.450 |
+  | L32 105 | 160 / 256 | 0.828 / 0.602 | 0.961 / 0.951 | 0.854 / 0.625 | 0.945 / 0.911 | 0.805 / 0.568 |
+  | L32 106 | 160 / 256 | 0.906 / 0.818 | 0.984 / 0.990 | 0.915 / 0.826 | 0.609 / 0.602 | 0.555 / 0.495 |
+
+  - The bound is below the measured accuracy everywhere, and within 0.01-0.03 of it on four of six runs.
+  - On L24 106 and L32 106 the right class wins 98-99% of onsets while the gain lead holds at only about 60%. There
+    the race is decided by what the bound does not see (the keys, the incumbent's head start).
+  - Late, the race is not the bottleneck (right-class wins 0.95-0.997). The ANSWER is: q, which AnswerChain governs.
+- **Proven** (standard axioms only):
+  - `gainAB_drop`: on the drop ramp the gain is 11/10 + (5/3) m.
+  - `floor_lead`: a right home at a line l on the ramp leads a wrong home on the floor by (5/3)(l + 3/10).
+  - `drive_lead_of_gain_lead`: a gain lead gamma is a drive lead of at least D0 (k_lo gamma - (k_hi - k_lo) 7/5).
+  - `order_certificate`: accuracy >= q (P(lead) - n_W Phi(-rho)); `order_certificate_chain` with q bounded below by
+    AnswerChain's share.
+  - `order_race_as_built`: a lead of 3/20 is a drive lead of 3.35475, so Phi(-rho) <= 1/2500 per wrong home (from
+    Mathlib's exp partial sums).
+  - `measured_L16_106_P160`: the certificate exceeds 0.929 there, against 0.945 measured.
+- **For the closure:** the certificate now holds at the measured constants, with two factors: the race's order
+  (P(lead), 0.60-0.99 late, depth-independent on this slice) and the answer (q, 0.63-0.95 late, the slip's). Scaling
+  it up needs a law for each: how P(lead) and q move with depth and training. AnswerChain gives q's dynamics. P(lead)'s
+  dependence on the readings' contrast (DepthLaw's two-mode law) is the next piece.
