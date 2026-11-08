@@ -20392,3 +20392,52 @@ All are single paths. 11.212 measures the spread.
   - the right home wins 1.00 at a plateau step;
   - top-gain share against the winner share within 0.04.
 - The ladder driver (PID 91824) starts on the PASS.
+
+**11.214, Lean: DepthLaw.lean (04:03; Foundation/Rung0_Substrate/DepthLaw.lean, cf2eae184; standard axioms only).** A writer
+agent wrote it from DESIGN_LAW.md section 1 and an independent reviewer checked it (workflow wf_e69ae452-e20). Both
+compiled it against the warm worktree. It has 64 theorems and 14 nodes; NOTES.md and REVIEW.md are kept in
+foundation-runs/d1213/lean.
+- **Part A, exact.**
+  - The bar gain's plateaus, 3/5, 17/20 and 7/5 (`barGain_plateaus`).
+  - **The two-mode law** (`twoMode_mean`, exact for every η): the LMS mean of a delta row learns the labels' mean at the
+    fast rate η(Γ + s₀/K) and the contrast at the slow rate η s₀/K. `twoMode_gram` gives the same for any readings with
+    that Gram matrix.
+  - Its class forms (`twoMode_classes`) and the lift in writes (`lift_writes`, about 0.762/x).
+  - **The gain floor delays and does not cap** (`own_tendsto_one_of`).
+  - The between-context share (`betweenShare_eq`: x = η s²/(K − 1)).
+  - The delta rule's energy relation (`nlms_energy`). Its steady state is RowAveraging's fixed-step noise
+    (`nlms_steady`, `nlms_steady_of_ensemble`).
+  - The drive gap (`drive_gap_of_plateaus`, 12.3 and 5.6 as built).
+  - The bands:
+    - one band per factor 3 (`bands_for_depth`);
+    - 6, 7 and 8 bands reach 304, 912 and 2,734 at a six-floor strike;
+    - `bands_raised_floor`: 219, 657 and 1,969 at five halves of a floor.
+  - The budget's scaling (`budget_scaling`, `rate_power_law`: β = 2(a + a_ε)).
+- **Part B, the composition.** The per-link probabilities are given reals; no probability space is built.
+  - `acc_ge`: accuracy ≥ q(1 − ε_R − ε_W − ε_race).
+  - The tails' monotonicity.
+  - `wrong_wins_le` (RaceNoise) and `winner_not_wrong` (RaceLead).
+  - `depth_law`.
+  - **`depth_certificate`** (every depth D) with `certified_budget`.
+  - **`depth_certificate_asymptote`**: the same certificate with H2 in the form the ladder measures, a rise toward the
+    right home's own asymptote a_R(D).
+  - `as_built_certificate`: 0.77 at every depth under the design's 64-register receipts.
+
+**What the review changes, recorded as it fell.**
+- **The certificate to use is `depth_certificate_asymptote`.** The two-mode forms have asymptotes ±1, but the
+  readings' LMS contrast saturates at C_inf 1.6-1.7. So `as_built_certificate`'s 0.77 rests on a ceiling the readings
+  may not reach. judge_1214.py now reports a_R, b_R, the organism's m_R and m_W, n_W and q per depth, and
+  `depth_law`'s bound at those measured constants beside the measured accuracy. These are reported only, amended
+  before any ladder result (7991851d3). On the twin's short D4 run a_R is 0.89-0.91.
+- **The 64-register receipts** (σ 0.20, n_W 8) are not the ladder's. At 128 registers families are larger, and the
+  same split certifies about 0.768 at n_W = 9 and 0.754 at 12. The judge measures n_W.
+- **Correction to 11.214's arm paragraph.** "Reach 304 onsets with six bands" holds at a six-floor strike. At the floor
+  AdaptationHorizon's own SCOPE expects for per-band averages (about five halves), six bands reach 219 (seven 657,
+  eight 1,969). That is still one band per factor 3, and the ladder's depths (16-64) lie inside both.
+- **Hypotheses, not lemmas:**
+  - the sub-Gaussian tails (Mathlib's `HasSubgaussianMGF.measure_ge_le` could prove them on a probability space);
+  - the union bounds;
+  - the race's multiplication rule and the thermal race;
+  - q's dependence on answer writes (G7 stays open).
+
+  The ladder measures each of them.

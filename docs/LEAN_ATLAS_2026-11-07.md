@@ -1138,9 +1138,9 @@ that day (four spine extensions, `PermutationTest`, `L1Law`).
 
 ## (h) Added on 2026-11-07, after this survey
 
-Eight files. The first five were each written by an agent from a spec, then reviewed and compiled again independently;
-StreamAddress, ChiralRing and ClockInvariance were written directly. All use standard axioms only (DESIGN 11.204-11.206,
-11.205 (b), 11.211).
+Nine files. The first five and DepthLaw were each written by an agent from a spec, then reviewed and compiled again
+independently; StreamAddress, ChiralRing and ClockInvariance were written directly. All use standard axioms only (DESIGN
+11.204-11.206, 11.205 (b), 11.211, 11.214).
 
 | file | answers | main statements |
 |---|---|---|
@@ -1152,6 +1152,7 @@ StreamAddress, ChiralRing and ClockInvariance were written directly. All use sta
 | `StreamAddress` (bfbf88f3d) | 11.205 step 5 (new territory: continuous operation's credit) | `elig_ge_iff` (the horizon τ log(1/θ)); `exact_iff` (a pulse d after its item's onset addresses that item's slot and no earlier one iff d ≤ H < d + T); `exists_exact_iff` (THE JITTER LAW: a threshold exact for every delay in [d₀, d₁] exists iff d₁ − d₀ < T); `share_eq`, `misattributed_le` (a graded address gives the item at least 1 − e^(−T/τ) of the credit); `organism_exact`, `organism_graded` (at T = 35 TU: τ = 20, θ = e^(−3/2) is exact for delays in [0, 30]; τ = 10 graded misatt
 | `ChiralRing` (dd8645380) | (f) item 7(b); 11.205 (b) (not the pacemaker: at TEMP 0.05 the neighbours' lag is too loose to time windows) | `directed_twist`, `directed_wave_still_frame` (THE CIRCULATION: a ring driven by predecessors carries its winding round at g sin(2πq/n), with no unit frequency); `reciprocal_twist` (the reciprocal ring holds it still); `directed_lyapunov`, `stationary_iff_rigid` (W = −Σ cos u falls at (g/2) Σ (sin u_i − sin u_{i−1})² until the ring rotates rigidly); `linear_contracts_iff` (stable iff g cos ψ ≥ 0); `circulation_stability_circle` (circulation² + stability² = g²); `five_units_circulate` |ributes under 1/30) |
 | `ClockInvariance` (ba1195593) | 11.211 (why the clock arm equals FCX); 11.205 step 2 (which clocks matter) | `two_first_sure_rewards`, `one_reward_sure_iff` (first_sure's rate in [0.3, 0.4]: one reward is sure iff the trace is empty, two always are); `recent_robust`, `stale_robust` (a window in the slot's own gap sees only the ratio M/m of an uneven stretch); `organism_closed`, `closed_line_exact` (leaks of at most 5/24 between a slot's outcomes keep the surprise below 6/5 at any confidences; the line is exact); `leak_of_interval`, `depth32_closed` (THE GATE IS CLOSED AT 32 BACK: a cue's return, at least 627 TU, is beyond 2τ = 528 TU); `organism_two_failures_leak` (the trial-indexed crossing needs a leak of at least 1/4) |
+| `DepthLaw` (cf2eae184) | 11.213-11.214 (stage 2's closure: the depth law and its certificate) | `twoMode_mean`, `twoMode_gram` (THE TWO-MODE LAW: a delta row's LMS mean learns the labels' mean at η(Γ + s₀/K) and the contrast at η s₀/K, exactly); `lift_writes`, `own_tendsto_one_of` (the gain floor delays, it does not cap); `betweenShare_eq` (x = η s²/(K − 1)); `nlms_energy`, `nlms_steady` (the delta rule's resting excess error is RowAveraging's ηJ/(2 − η)); `barGain_plateaus`, `drive_gap_of_plateaus`; `bands_for_depth`, `bands_raised_floor` (one band per factor 3: 304/912/2734 at six floors, 219/657/1969 at five halves); `budget_scaling`, `rate_power_law` (β = 2(a + a_ε)); `acc_ge`, `depth_law`, `depth_certificate`, `depth_certificate_asymptote` (accuracy ≥ A* at every depth given the measured links); `as_built_certificate` (0.77 under the 64-register receipts) |
 
 **Corrections to this atlas.**
 - (c) c8 "No file proves the race itself": `RaceLead` proves it for units with one shared law and a common inhibition
