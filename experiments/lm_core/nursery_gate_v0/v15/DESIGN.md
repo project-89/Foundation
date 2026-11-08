@@ -20549,3 +20549,18 @@ at P = 96 of 0.779 (−0.086).
   106's pairs run after tag 1. If it fails, the ladder's budgets become separate runs, as preregistered.
 - **Checkpoints at P = 96 (tag 0):** L16 105 0.779, L16 106 0.844, L24 105 0.734. Slots in use 58-62 of 128.
 - At P = 48: L16 106 0.453, L24 106 0.326, L32 106 0.313.
+
+**11.212, a candidate mechanism for the constants' +0.15 (08:26; a reading, not a claim, untested).** In FCX's arm, T
+reaches the dynamics only through the bells' decay per item. The reading's slow mean steps per presentation in gain
+mode (DESIGN_LAW.md's code map), and the windows decide nothing (11.211, ClockInvariance).
+- As built, a band of rate r keeps e^(−r·D·19/33) of a strike D items later.
+  - The 1/9 band keeps 0.13 of it at 32 back, 0.145 at T = 35 (+12%).
+  - The 1/27 band keeps 0.51, 0.53 at T = 35.
+- The reading floors each bell at 3 thermal units (read_value "hard"). So a band whose context strike sits near the
+  floor at depth turns a few percent more amplitude into a much larger share of crossings above the floor.
+- That would make the per-item rate a steep lever exactly where a band is near the floor. The separation model of
+  11.213, which has no floor, cannot see it.
+- **The test (proposed, not run):** FCX with T = 35 and the as-built schedule (no idle windows), against FCX on three
+  paths per seed; plus the probe's storage measure by band.
+- **For the depth law:** the floor would make storage, H-LINK1, depend on each band's position relative to the floor,
+  which the ladder records per checkpoint.
