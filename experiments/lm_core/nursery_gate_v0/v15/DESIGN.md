@@ -20819,3 +20819,38 @@ runs.
 - **Read:** if clearing the avoidance raises P208 or P256 by a unit or more (≥ 0.09), and the units it restores are
   owners that were unsure and holding an avoidance, then that much of the late evaluation loss is the frozen transient,
   not the stored answers. The evaluation protocol itself stays as preregistered.
+
+**11.214, units are served by two or three homes; the chain over all of them; the frozen evaluation as a snapshot
+(13:29; post hoc, no line).**
+- **Who wins.** Owners (a unit's, or a combination's, most frequent rewarded winner) win only 40-65% of their units'
+  trials, in training and in the evaluation alike (scratchpad d1214/eval_winners.py; the evaluation's race is not the
+  difference). Most units are served by two or three homes with comparable win counts (L16 106: unit (0,8) homes 14
+  and 16 with 129 and 112 rewarded wins; unit (1,8) homes 42, 51 and 22 with 89, 74 and 72). They share the key and
+  the answer and take turns winning (near-tied races are decided by noise, RaceNoise).
+- **The chain over every serving home** (each home holding at least 15% of a unit's rewarded wins; 93% of late
+  trials) fits as well, q* within 0.01 of the measured share, and the late loss is still the slip's:
+
+  | run | q: P 96-160 → 160-208 → 208-256 | slip e | persistence w |
+  |---|---|---|---|
+  | L16 105 | 0.907 → 0.889 → 0.878 | 0.053 → 0.066 → 0.074 | 0.52 → 0.44 → 0.48 |
+  | L16 106 | 0.961 → 0.875 → 0.843 | 0.028 → 0.116 → 0.116 | 0.31 → 0.19 → 0.37 |
+  | L24 105 | 0.879 → 0.785 → 0.855 | 0.085 → 0.159 → 0.094 | 0.38 → 0.41 → 0.46 |
+  | L24 106 | 0.907 → 0.785 → 0.761 | 0.076 → 0.157 → 0.180 | 0.28 → 0.42 → 0.44 |
+  | L32 105 | 0.784 → 0.761 → 0.807 | 0.160 → 0.163 → 0.138 | 0.42 → 0.48 → 0.42 |
+
+  Mean over the five runs: q 0.888 → 0.829 from P 96-160 to P 208-256.
+- **The late training share predicts the final evaluation's mean:** 0.878 → 0.857, 0.843 → 0.810, 0.855 → 0.885,
+  0.761 → 0.727, and L32 105 0.807 → 0.602 (two units caught frozen, above).
+- **Lean SnapshotEvaluation** (e06e34063; standard axioms only): a frozen evaluation averaging N independent unit shares in
+  [0, 1] has expectation equal to the mean of the units' expected shares (`evalAcc_mean`, `evalAcc_mean_ge`: a
+  right-state probability of at least q̄ per unit gives at least q̄ a_R), and variance at most
+  (1/N²) Σ m_u (1 − m_u) ≤ 1/(4N) (`evalAcc_variance_le`, `_quarter`; Mathlib's independent variance sum and the
+  Bhatia-Davis bound). At the ladder's 8 units and m = 0.8 the bound is a standard deviation of 0.14 per run
+  (`organism_sd_bound`).
+- **For the law:**
+  - the checkpoints' and the final evaluation's run-to-run noise is about a unit, as measured (CV pairs −0.167 and
+    −0.086; same-seed tag pairs sd ≈ 0.11);
+  - the training share, averaged over a window of about 700 own trials, estimates the same quantity with a standard
+    error near 0.01-0.02;
+  - so the fit's power, the CV line's and C64d's interval are set by the snapshot noise. The measure is
+    preregistered; changing it is Michael's call.
