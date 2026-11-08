@@ -20915,3 +20915,36 @@ sits on the neutral plateau, its wrong homes on the floor, and the race goes by 
   (P(lead), 0.60-0.99 late, depth-independent on this slice) and the answer (q, 0.63-0.95 late, the slip's). Scaling
   it up needs a law for each: how P(lead) and q move with depth and training. AnswerChain gives q's dynamics. P(lead)'s
   dependence on the readings' contrast (DepthLaw's two-mode law) is the next piece.
+
+**11.214, the frozen-transient test on L16 106, and a global answer bias (14:43; post hoc, no line).**
+- **The test** (scratchpad d1214/cont/eval_pickle.py, the checkpoints' normal pass verbatim; one ladder worker paused
+  14:02-14:42):
+
+  | pickle | as is | avoidance cleared | sure | slots holding an avoidance (unsure) |
+  |---|---|---|---|---|
+  | P160 | 0.9453 | 0.9219 | not run | 19 (2) |
+  | P208 | 0.7630 | 0.7630 | 0.7630 | 17 (1) |
+
+  - VALID: P160 as is equals the checkpoint's 0.9453 exactly.
+  - At P160, clearing the avoidance LOWERS the evaluation (unit (1,9) 0.96 → 0.77). There the stored avoidance steers
+    a home away from a wrong action.
+  - At P208 it changes nothing, unit for unit. So L16 106's dip (0.945 at P160, 0.763 at P208, 0.810 at P256) is not
+    the frozen avoidance. By 11.214's read, the frozen transient explains L32 105's lost units (an unsure owner
+    holding an avoidance), not this run's loss.
+- **Where the P208 loss is.** The same homes win at P160 and P208. Unit (0,9)'s homes 20, 119, 114 and 38 win all its
+  evaluation trials at both, answering 1 (right) at P160 and mostly 0 or 2 at P208. Units (1,8) and (2,9) do the same.
+  So the stored answers changed, not the race.
+- **A global answer bias.** At each checkpoint most errors land on ONE action, and usually the same one for both
+  target cues: L24 105 P160 3 (79/88, 60/64); L24 106 P160 3, P256 0; L32 105 P96 0, P256 3; L32 106 P96 2, P160 3,
+  P256 2. The action drifts between checkpoints.
+  - It is not the last filler's answer: errors on that action exceed an even spread at some checkpoints (L16 106
+    P256 54 vs 24) and fall short at others (L24 105 P160 7 vs 30).
+  - It is not a per-cue association either: both targets share it.
+  - A driver active at every target recall whose content drifts is suggested. Candidates: a filler home whose
+    activity lingers into the target's recall and so is lit when the target's write lands (lit spill both ways), or
+    the mouth's own couplings, which every write's visible block changes.
+  - The diagnostic's write log (lit sets at target writes) and C0's recall records (the strongest co-lit slot at
+    each target recall) can test the first.
+- **CV D16 P48 seed 106** (14:36): 0.484 against the ladder's checkpoint 0.453, +0.031. The CV pairs so far: -0.167,
+  -0.086, +0.031. The line (|mean of 4| <= 0.07) holds only if the last pair (P96, seed 106) is at least -0.058. The
+  run's lane sat idle 14:36-14:55 while the driver was paused for the diagnostic's final evaluation.
