@@ -20060,3 +20060,15 @@ into a decision through a threshold, and the module shows where the margins are.
   - Read against the 32-back spread (11.196 (c)), FCXU's path is the low one.
   - 11.212's paths decide whether that is luck.
 - judge_1211b.py: VERDICT not yet. Seed 106 has no loss to split (L = 0.049), and 107-108's FCXU are still running.
+
+**11.209 (a), the Gate (23:02-23:10; recorded 23:10; d1209/gate_a_score.txt): E3 HOLDS.**
+- FCXE passes R1-R5 on 105 and on 106, as FCXU does.
+- Life on both seeds:
+  - A 1.0, after restart 1.0, B 1.0, A after B 1.0;
+  - revise new 1.0 (others 0.0), and after restart new 1.0 (old 0.0);
+  - hop 0.99 and 1.0 (direct 0.2 and 0.3).
+- Controls:
+  - reset 0.20 and 0.22;
+  - frozen A 0.20 and 0.22;
+  - shuffled A 0.33 and 0.23, shuffled B 0.07 and 0.31.
+- 11.209 stage A now waits only for E1 (K = 32, launched 23:10).
