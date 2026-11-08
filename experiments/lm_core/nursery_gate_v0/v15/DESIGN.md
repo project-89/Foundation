@@ -19773,3 +19773,45 @@ the realized window CVs.
 - The noise: the substrate's TEMP (the physics as it stands) or a quieter oscillator of its own (as hardware would
   have).
 - Whether the build waits for 11.209's verdict (recommended).
+
+**11.208 (a), 32 back: the paired FCX on 106, and U2 on 105 FAILS (18:59; d1208/runs, judge_1208.py A).**
+- FCX 106 (18:22): 0.724, the same as DESIGN's development number (0.724, +0.000). Contexts 1.000, fillers 1.000;
+  shuffled 0.23, frozen 0.24. The reproduction check holds on both seeds.
+- FCXU 105 (18:56): **0.586 against FCX's 0.742 (−0.156), under the line (FCX − 0.05).** Contexts 0.971, fillers
+  1.000, nulls 0.23 (shuffled 0.20, frozen 0.23). Memories per target 10 and 7 (FCX: 12 and 6). 1.29 times FCX's hours.
+- U2 needs both seeds, so it fails whatever 106 gives. Stage A cannot all hold, and stage B does not launch (the runner
+  stops after judge A). By the prereg, the cycle is redesigned where the extra time hurts, not accepted.
+
+**Reported, no line: where FCXU differs (seed 105).**
+
+| counter | FCX | FCXU |
+|---|---|---|
+| outcomes lit on more than one slot (outcome_lit_multi) | 35 | 214 |
+| outcomes lit on one slot other than the routed one | 101 | 196 |
+| family credit up (a sure family member whose answer agrees with a rewarded action) | 739 | 3,583 |
+| family credit down | 6,459 | 5,331 |
+| family members skipped as unsure | 4,296 | 3,994 |
+| sibling failures | 164 | 129 |
+
+The training curve on the target items, by eighth (FCX, FCXU): 0.240/0.250, 0.312/0.276, 0.312/0.297, 0.344/0.333,
+0.458/0.365, 0.536/0.427, 0.578/0.552, 0.651/0.573. The arms track through the first half; the gap opens in eighths
+5-6 (−0.09 and −0.11; each eighth has 192 items, so about 2 sd each). Training ended at 0.384 against 0.429.
+
+**What this says about the three candidates the prereg named.**
+- The evaluation's tuning window and learning runs: they cannot be the whole cause, since FCXU was already behind in
+  training.
+- The failed items' idle learning runs (16 TU with the cue clamped and the mouth connected): they touch the next item
+  only through the state the gap leaves. The gap is decoupled at excitability −8 for 1 TU, which should clear a lit
+  register. Not ruled out.
+- The elapsed-time windows: under the uniform cycle every item takes 35 TU. As built, a failure took 19 and a reward
+  35, about 26 TU per item at this training's reward rate. Every window written in presentations (k × 33 TU) therefore
+  covered about 1.27k items as built, and covers 0.94k under the uniform cycle, about 26% fewer. The windows are
+  surprise_tau's leak, first_sure's reward-trace age, the recency window, and the newborn's fair chance. Cycle "exact"
+  (11.209) restores only 35/33 of this.
+- The counters point at credit: more outcomes reach two lit slots, and more family members are sure and agree with
+  the rewarded action. That is what more slots confident sooner would do. It fits the windows (first_sure's rate rises
+  as the reward-trace age grows), but it is one seed and not yet traced.
+- Next: FCXU 106, then K = 32. If K = 32 holds while 32 back fails, the loss is in the context's depth. Then a
+  diagnostic pair, preregistered first, to separate the two live candidates: the uniform cycle with the slow clocks
+  held during the idle windows (as-built time, uniform dynamics), and with the idle windows' dynamics skipped but
+  their time counted.
