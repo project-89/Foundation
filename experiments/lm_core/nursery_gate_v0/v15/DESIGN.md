@@ -19815,3 +19815,70 @@ The training curve on the target items, by eighth (FCX, FCXU): 0.240/0.250, 0.31
   diagnostic pair, preregistered first, to separate the two live candidates: the uniform cycle with the slow clocks
   held during the idle windows (as-built time, uniform dynamics), and with the idle windows' dynamics skipped but
   their time counted.
+
+**11.208 (a), 32 back, FCXU on 106 (19:10): 0.674 against FCX's 0.724 (−0.049), inside the line by 0.001.** Contexts
+0.987, fillers 1.000, nulls 0.26; 1.27 times FCX's hours. U2 FAILS (seed 105). The loss is −0.156 and −0.049, mean
+−0.103.
+
+## 11.211 Which part of the uniform cycle costs 32 back: the clocks or the idle dynamics (a diagnostic; development; committed before it runs; 19:23)
+
+**Why.** 11.208's U2 failed on seed 105: FCXU 0.586 against FCX 0.742. The uniform cycle changes two things at once.
+- The clocks: every item now ages the trajectory by one cycle (35 TU), where as built a failure aged it 19 and an
+  evaluation 17. Every elapsed-time window then covers fewer items. surprise_tau's leak (8 × 33 TU) is the one fixed in
+  absolute time; first_sure's age, the recency window and the fair chance are scaled by each slot's usual gap.
+- The idle dynamics: the windows that did not run now run with plasticity off, 16-18 TU with the cue clamped and the
+  mouth connected.
+11.211 separates them with two diagnostic cycles (ca88a1aa8; off by default):
+- "clock": the schedule as built, with every item ageing the clocks by one uniform cycle. The substrate, the bells and
+  the writes run as built.
+- "held": the uniform cycle's idle windows run, with the trajectory's age restored after each and the bank also held
+  through an idle tuning window. Every clock and the bells see as-built time.
+
+**Checks.**
+- The twin on slim snapshot run-ca88a1aa8: 15 passed in 16.7 minutes (d1211/twin_1211.log).
+- The smoke (d1211/smoke_1211.py; FCX at DEPTH 4, PER_COMBO 3). Per item, elapsed TU and bell TU for rewarded,
+  failed and evaluation items:
+
+  | cycle | rewarded | failed | evaluation |
+  |---|---|---|---|
+  | None (as built) | 35, 19 | 19, 19 | 17, 17 |
+  | "clock" | 35, 19 | 35, 19 | 35, 17 |
+  | "held" | 35, 19 | 19, 19 | 17, 17 |
+  | "uniform" | 35, 19 | 35, 19 | 35, 19 |
+
+  An extra race adds 9 to each clock that runs.
+- On this snapshot, cycle None equals 11.208's smoke and "uniform" equals 11.209's, in every field but wall seconds.
+  The tiny run's accuracies carry no meaning.
+
+**11.211 (a).** FCXC (FCX + cycle "clock") and FCXH (FCX + cycle "held"), at 32 back (d378's long world at DEPTH 32,
+PER_COMBO 96, 128 registers, bank 768), on slim snapshot run-ca88a1aa8. Seeds:
+- 105 and 106, paired with 11.208's FCX and FCXU. Seed 106 lost only 0.049, so it has little to split.
+- 107 and 108, with FCX and FCXU run here as well. They also show whether the loss replicates; that is reported, with no
+  line, since U2 has already failed.
+On this snapshot cycle None and "uniform" reproduce 11.208's builds bit for bit on the smoke (checks above).
+
+**The classification (judge_1211.py).** On each seed the loss is L = FCX − FCXU, and a seed has a loss to split when
+L is above 0.05.
+- On such a seed, an arm's share of the loss is r = (FCX − arm)/L. The arm CARRIES the loss if r ≥ 2/3, is CLEAR if
+  r ≤ 1/3, and is PARTIAL otherwise.
+- The VERDICT comes from the mean shares S over the seeds with a loss:
+  - "the clocks" if S(FCXC) ≥ 2/3 and S(FCXH) ≤ 1/3;
+  - "the idle dynamics" if S(FCXH) ≥ 2/3 and S(FCXC) ≤ 1/3;
+  - "neither alone" if both are at most 1/3 (the two act only together);
+  - "both" otherwise.
+- The early read, seed 105 alone, uses the first rule: d = FCX − arm ≥ 0.10 carries, ≤ 0.05 clear.
+- Reported: L on every seed and its mean, and each run's validity (nulls at most 0.40, contexts and fillers at least
+  0.95).
+
+**What each outcome means.**
+- The clocks. The next arm finds which one, surprise_tau's leak first. In continuous operation those windows must be
+  set in cycles. As built they covered about 33/26 = 1.27 times their nominal presentations at this training's reward
+  rate, and the value in cycles must be derived, not tuned.
+- The idle dynamics. An item with nothing to learn must not hold its cue clamped with the mouth connected. The idle
+  windows become quiet, like the gap. That is a redesign of what the organism does between learning.
+- Both, or neither alone. Trace an FCXU run (outcome addresses and family credit) before any redesign.
+
+**Ops.** d1211/run_1211a.sh is now the first driver (single jobs below 8). 11.209's runner launches only below 7, so the
+diagnosis takes the lanes first. 11.208's runner launches nothing more: its judge will say NOT ALL HOLD.
+The order is FCXC and FCXH on 105, then FCX and FCXU on 107 and 108, then FCXC and FCXH on 106-108. That is 12 runs of
+about 3-4.5 hours, overnight.
