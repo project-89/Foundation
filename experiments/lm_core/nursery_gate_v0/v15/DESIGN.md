@@ -20741,3 +20741,30 @@ falling late. This module gives q its dynamics, as the chain just measured on th
 - Scope: the third state (stolen wins) is dropped, the rates are given, Markov order one is assumed (late data: 0.44
   against 0.34 for two wrong against right-then-wrong), and the link from the chain's share to the evaluation's q(D)
   is a hypothesis. Standard axioms only.
+
+**11.214, the continuation C0 (armed 12:33; post hoc, no line).** It tells the slip's channel apart before any variant
+runs.
+- **The run.** From the diagnostic's org_P160.pkl (L16 106 tag 0 at P 160): as built, path 0, P 160 → 256, with
+  cont/run_probe.py's recorders as smoked. The smoke at the twin's setting reproduced the original exactly with every
+  recorder on (12:25-12:33).
+- **Valid only if** the curve from trial 2,560 and the evaluation (target, nulls, contexts) equal L16_106_t0.json's.
+- **The lane.** C0 takes the diagnostic's lane when the diagnostic exits with its replay IDENTICAL
+  (scratchpad d1214/cont_launch.sh). The driver pauses only during the diagnostic's final evaluation, when no ladder run
+  is due to finish. If the replay differs or the pickle is missing, nothing launches and the driver resumes.
+- **The reading** (cont/analyze_cont.py). For the owners' own-class trials, each wrong answer and each slip is
+  classified by three things:
+  - the stored answer at the trial's start: intact (the right action's component above every other's) or flipped;
+  - the avoidance coupling in the recall: on or off;
+  - co-lighting at the recall: alone, or with a co-lit slot whose own unit's answer differs.
+
+  Then:
+  - the right share by recall co-lighting, and by the winner's share of the lit power;
+  - for flipped slips, the answer writes that reached the owner since its last own trial (rewarded writes toward
+    another action, cuts of its right action; as routed slot or lit bystander);
+  - the shared-cut discrepancies (slots cut more or less than their own evidence step decides).
+- **The channels this separates:**
+  - (a) flipped, with writes reaching the owner as a bystander: spill of writes and cuts;
+  - (b) intact, with a co-lit slot of another answer: the recall's sum over the lit slots;
+  - (c) intact, alone, with the avoidance on: the avoidance coupling;
+  - (d) intact, alone, with the avoidance off: the recall's noise.
+- No variant (percut, noavoid) runs before C0 is read and its variants are written here.
