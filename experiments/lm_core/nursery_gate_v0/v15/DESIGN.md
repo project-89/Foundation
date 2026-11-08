@@ -20469,3 +20469,6 @@ tag 0) took the lane at 05:12.
 - On 105 both guards hold: G1 (FCXU within 0.05 of FCX) and G2 (FCXE within 0.05, and above).
 - Every path is valid: nulls at most 0.27.
 - Seed 106 decides the lines; four of its paths are in or running.
+
+**11.212, FCX 106 complete (05:39; recorded 05:40).** On tag 2, 0.820. FCX's three paths on 106 are 0.724, 0.740 and
+0.820, mean 0.761. FCXU and FCXE on 106 are still running. The ladder's fourth run (L24 106, tag 0) took the lane.
