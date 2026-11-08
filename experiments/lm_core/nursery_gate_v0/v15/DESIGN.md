@@ -20454,3 +20454,6 @@ foundation-runs/d1213/lean.
 - 11.208's U2 loss on 105 (−0.156, one path against one) is not there at three paths.
 - G1 needs 106 too.
 - 11.214's first ladder run (L32 105, tag 0) started at 04:43.
+
+**11.212, FCX 106 on tag 1 (05:12; recorded 05:13).** 0.740, against tag 0's 0.724. The ladder's second run (L32 106,
+tag 0) took the lane at 05:12.
