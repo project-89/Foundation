@@ -20499,3 +20499,20 @@ tag 0) took the lane: tag 0 of every ladder cell is now running.
   cost.
 - G2 waits for FCXE 106's third path.
 - The CV run (D16, 48 per combination, seed 105) took the freed lane.
+
+**11.214, the first CV run and the first checkpoints (07:07; recorded 07:09).**
+- CV_D16_P48_105 (a separate run at 48 per combination) scored 0.435. The ladder's L16 105 tag 0 checkpoint at P = 48
+  is 0.602, so this pair differs by −0.167. The CV line is the mean of 4 pairs; one pair lies inside a path's spread.
+- **Checkpoints so far (tag 0).** The early order runs with depth, as the law expects.
+
+  | run | P = 24 | P = 48 |
+  |---|---|---|
+  | L16 105 | 0.302 | 0.602 |
+  | L16 106 | 0.336 | |
+  | L24 105 | 0.273 | 0.466 |
+  | L24 106 | 0.323 | |
+  | L32 105 | 0.354 | 0.432 |
+  | L32 106 | 0.273 | |
+
+  Slots in use are 37-54 of 128.
+- Each checkpoint's evaluation (normal, shuffled, frozen) takes 20-40 minutes, as costed.
