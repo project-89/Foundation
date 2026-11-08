@@ -20768,3 +20768,54 @@ runs.
   - (c) intact, alone, with the avoidance on: the avoidance coupling;
   - (d) intact, alone, with the avoidance off: the recall's noise.
 - No variant (percut, noavoid) runs before C0 is read and its variants are written here.
+
+**11.214, the slip is not sibling gain drift (13:19; post hoc, no line; scratchpad d1214/match_gap.py).**
+- SiblingFold (c8) warns that same-key siblings are told apart only by their gains, so gain drift would co-light them.
+  If that drove the late slips, the owner's context match would lose its lead over the other classes' owners late in
+  training.
+- It does the opposite. At the sampled target onsets (every 4th trial) where the owner won, its match minus the best
+  match among the same target's other owners:
+
+  | run | P 0-48 | P 48-96 | P 96-160 | P 160-208 | P 208-256 |
+  |---|---|---|---|---|---|
+  | L16 105 | +0.69 (0.27) | +0.93 (0.14) | +1.13 (0.02) | +1.46 (0.00) | +1.29 (0.00) |
+  | L16 106 | +0.35 (0.30) | +0.71 (0.15) | +1.30 (0.00) | +1.54 (0.00) | +1.49 (0.00) |
+  | L24 105 | +0.28 (0.43) | +0.75 (0.21) | +1.26 (0.02) | +1.42 (0.01) | +1.47 (0.00) |
+  | L24 106 | +0.12 (0.52) | +0.93 (0.06) | +1.30 (0.02) | +1.53 (0.00) | +1.35 (0.00) |
+
+  (Median lead; in brackets, the share of onsets with a lead under 0.15, inside the bar gain's ramp.)
+- The late wrong answers come with leads above 0.15 (right share 0.77-0.94 there). So the late co-lit slots, if they
+  matter, are not the other classes' owners. The candidates left: the families' extra homes (up to 12 homes win a unit
+  at some point), spill onto the owner's couplings, the avoidance coupling, a winner rejected below its bar (quenched
+  through its recall), and the recall's noise. The diagnostic's T5 (acceptance at the owners' trials) and C0's records
+  separate them.
+
+**11.214, L32 105 tag 0, and the evaluation freezes a transient (13:19; post hoc, no line).**
+- **L32 105 tag 0:** 0.602 (shuffled 0.224, frozen 0.237); checkpoints 0.354, 0.432, 0.758, 0.828, then 0.602 at
+  P256. judge_c6k passes (135,168 checks, 1 mismatch corrected from the traces). Units 8/8 held, 6 loss episodes.
+- **Its training did not fall.** Training by sixteenths ends 0.75, 0.77, 0.80, 0.78; the owners' own-class share in
+  P 208-256 is 0.868 (slip 0.110, down from 0.128). The evaluation is 0.18 below the training's end.
+- **Per unit at P256** (scratchpad d1214/eval_units.py; evaluation rows against the training record before the
+  checkpoint):
+  - unit (3,8): its owner (home 109) wins 94% of the unit's evaluation trials but answers right 11% of them, never
+    producing its right action 1; in training its last six own answers were all right, and its one event since its
+    last reward was a STOLEN failure (it answered 1 in another class's trial for target 8);
+  - unit (3,9): its owner (home 65) answers right 0% (never action 1); its last own answers 1, 1, 1, 1, 1, then one
+    failure at the end of training.
+- **The reading.** A stolen failure stores, for the winner, an avoidance of the action it produced (here its own
+  right answer) and lowers its confidence by 30%. Below 0.4 the avoidance switches on in its recalls (11.156's
+  victim channel). In training the owner's next reward clears it within a few trials. The evaluation writes nothing,
+  so a transient caught at the snapshot stays on for all 48 of the unit's evaluation trials: a few trials of training
+  loss become a whole unit lost.
+- **Evidence so far:** the smoke's P12 pickle (D4, seed 105) evaluated as is gives 0.3099, exactly the twin's P12
+  checkpoint. With every stored avoidance cleared (mouth_avoid 0) it gives 0.3698. Unit (3,8) goes 0.19 → 0.94, and
+  two units fall (0,8: 0.23 → 0.06; 2,8: 0.10 → 0.00). So the avoidance swings units both ways at the snapshot.
+- **The test (scratchpad d1214/cont/eval_pickle.py, the checkpoints' normal pass verbatim; launched 13:19, with one
+  ladder worker paused):**
+  - the diagnostic's P160 pickle as is (valid only if 0.9453, the checkpoint's) and with the avoidance cleared;
+  - P208: as is, avoidance cleared, and "sure" (every confidence raised to 0.4: the stored couplings kept but none
+    switched on);
+  - C0's trained organism at P256 (pickled before its evaluation) the same way.
+- **Read:** if clearing the avoidance raises P208 or P256 by a unit or more (≥ 0.09), and the units it restores are
+  owners that were unsure and holding an avoidance, then that much of the late evaluation loss is the frozen transient,
+  not the stored answers. The evaluation protocol itself stays as preregistered.
