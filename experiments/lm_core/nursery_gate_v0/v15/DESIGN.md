@@ -20105,3 +20105,22 @@ threshold somewhere". Not shown. Held differs from uniform in training in two wa
 Their training curves part at sequence 22 of 1,536, almost at once, and which difference parts them is not traced.
 What stands: as built, the clocks change nothing over the whole run (FCXC = FCX). Under the uniform cycle's dynamics,
 FCXH is another path.
+
+**11.205 step 2, re-read after 11.211 (23:30; no run): which slow variables keep time in FCX's arm.** These are the
+uses of PRESENTATION_TU and of the elapsed clock (organism.py), sorted by what they do in d385's arm at 32 back.
+- **Live, in bell time** (they run on the substrate's steps while the bank is not held):
+  - the bells' rates, bank_rate = rate/T;
+  - the bells' slow mean, bank_adapt_rate = 1/(CONTEXT_ADAPT T).
+
+  These are physics already. Continuous operation needs only the right T, which is what cycle "exact" sets.
+- **Live, in elapsed time: the surprise leak** (τ = 8T). At 32 back it keeps the evidence gate shut (ClockInvariance
+  `depth32_closed`). A crossing needs a slot's outcomes within τ log(24/5), about 414 TU as built.
+- **Period-relative.** These are measured in the slot's own usual gap and carry over unchanged:
+  - first_sure's trace and the sibling recency (recency_period 6);
+  - the newborn's fair chance (FAIR_CHANCE usual gaps);
+  - the usual gap's start value, used once.
+- **Off in this arm:** the claim's decay (claim_bells), strike recovery (strike_depression 0) and the per-band clocks
+  (adapt_clock).
+- **So step 2 is small for FCX's arm.** No slow variable needs a new clock. The bells need T, and the surprise leak
+  needs a decision: absolute (as built, so the gate is off at depth) or in the slot's own gap (the lever in the
+  ClockInvariance entry).
