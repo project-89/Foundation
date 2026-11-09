@@ -22763,3 +22763,17 @@ pair_1215.py).**
     single-winner median 7.92 gives each copy 1.19 and a total lit power of 4.48; scratch cert_detail/colit_law.py).
   - If the co-lit recalls fall outside (0, 8), the family size does not say where copies co-light, and the 14:17
     reading needs a second variable.
+
+**11.215, L32_105_t1's per-recall certificate (16:18; recorded 16:19; scratch cert_detail/detail_L32_105_t1.json,
+an2_L32_105_t1.txt, colit_law.py 7.95): the expectation written at 16:03 holds on every part.**
+- **Co-lit recalls:** 12 of 179 have a second slot lit at the winner's weakest moment, every one a copy of the winner's
+  answer in the target's family.
+- **Where:** all 12 are recalls of unit (0, 8), the 7-home unit, and in each all seven homes are lit together. The unit
+  has 14 owner recalls: 12 co-lit and uncertified, 2 single-winner and certified.
+- **The uncertified recalls:** 15, of which the 12 co-lit ones; the other 3 are single-winner recalls in (0, 9), (1, 9)
+  and (2, 8). Without co-lighting the coverage is 0.982; counting the whole lit-only inhibition changes nothing.
+- **The weak tail:** the 5th-percentile winner power 1.49 is the co-lit recalls' (1.20-1.60; single-winner median 7.95).
+- **CoLitCopies' symmetric law:** at the single-winner median 7.95 (drive h 23.98), seven copies give each copy 1.20 and
+  a total lit power of 4.52; measured medians 1.38 and 4.83 (the law is 13% and 6% under).
+- **Reading:** two runs now lose their coverage the same way, one unit's whole family lit together (6 copies on
+  L24_105_t1, 7 here). The family-growth law (Lean FamilyLottery, being integrated) is the next entry.
