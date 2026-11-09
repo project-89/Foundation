@@ -22389,3 +22389,34 @@ nodes).**
     κ times the mouth's norm).
 - **Scope:** symmetric steady states (the law underestimates 106's measured totals by 10-35%); the drive is measured;
   no noise or race.
+
+**11.215, the fifth ladder run: L32_105_t0 on FCXP0KS (10:33; recorded 10:34; scratchpad d1215/post_L32_105_t0.txt,
+pair_1215.py). The 09:57 expectation fails on 105.**
+- **Result:** target **0.997**, contexts 1.000, fillers 1.000; nulls 0.219 (shuffled) and 0.247 (frozen); 70 slots in
+  use. Every checkpoint is valid (47-70 in use, nulls 0.214-0.258, contexts and fillers 1.000).
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.354 | 0.432 | 0.758 | 0.828 | 0.602 |
+  | soft (FCXP0KS) | 0.299 | 0.440 | 0.943 | 0.987 | 0.997 |
+
+  - no_accept at P96, P160 and P256: 59, 643 and 7,608 as built; 73, 548 and 2,935 soft.
+  - Sibling failures 228 → 129; context depressions 972 → 276; slots in use 65 → 70.
+  - As built this run eroded from 0.828 to 0.602 between P160 and P256; the soft run does not.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.997, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (32 filler units at it; contexts at most 1.796, targets 1.582). The gain cut 244,813.
+  - H-READ: 214 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.986**
+    (lowest margin −7.30); P_5 7.54, M_95 11.68; another slot lit at the recall's end 0.028.
+  - H-SLIP: late slip 0.000. H-HOLD: 0.987 at P160, 0.997 at P256.
+  - PHYSICS: judge_c6s passes (135,168 in-use checks, no mismatch).
+- **The 09:57 expectation for 32 back fails on 105.** It said: co-lit recalls at least as common as at 24 back, and the
+  certified share at most 0.946 + 0.02 = 0.966. Measured: 0.986, with a second slot lit at the end of 2.8% of recalls
+  (16.8% at 24 back).
+  - So co-lighting does not grow with depth on this seed. At 24 back it came from one unit with a 6-copy family.
+  - Read as: which units grow large families and light their copies together varies from run to run; it is not set
+    by depth alone.
+  - On this tag H-READ's trend clause has 105's D32 at 0.986 against its D16 at 0.990. The clause is judged on cell
+    means over 3 tags, so it is not decided here.
+  - The per-recall run on this organism (scratch cert_detail) is running.
