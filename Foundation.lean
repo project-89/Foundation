@@ -362,4 +362,5 @@ import Foundation.Rung0_Substrate.RaceOrderCertificate
 import Foundation.Rung0_Substrate.MouthCapture
 import Foundation.Rung0_Substrate.AnswerHomeostasis
 import Foundation.Rung0_Substrate.SoftAnswerBound
+import Foundation.Rung0_Substrate.FillerLoop
 import Foundation.FrozenRootFlags
