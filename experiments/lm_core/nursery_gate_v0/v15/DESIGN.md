@@ -22520,3 +22520,86 @@ line; scratch d1215/cert_detail).**
     - CoLitCopies: copies of one answer lit together leave the other units less inhibition than one copy alone.
   - **The count does not track harm.** FCXP0KS 108 has 17 memories and scores 1.000; FCXP0K 105 had 24 and 18 and
     scored 0.858.
+
+## 11.215 PG: the physics gate at K = 32, in place of the memories clause (preregistered before any traced K = 32 run; 13:22)
+
+**Why.** Michael's ruling (the entry above) retired the clause "at most 16 memories per target". Option (a) of
+the analysis puts a physics gate in its place, judged on fresh seeds. A family can harm the organism in three physical ways:
+- **The race** (RaceOrderCertificate):
+  - each wrong home is one more chance for the race to flip;
+  - the certificate's bound q (P(lead) − n_W Φ(−ρ)) prices them;
+  - P(lead) falls when a wrong home is not on the bar gain's floor, and n_W Φ(−ρ) is the flip price (at most 1/2500
+    per wrong home behind a lead of 3/20, `order_race_as_built`).
+- **The substrate's size:** every memory takes a register, and the substrate has 128.
+- **The read** (CoLitCopies):
+  - copies of one answer lit together leave the other units less inhibition than one copy alone;
+  - no theorem yet carries co-lighting to a K = 32 failure, so it is reported, not lined (below).
+
+**A change from the proposal given to Michael.** That proposal named "the read certificate on K = 32 recalls". The read
+certificate (MouthCapture, read_cert.py) holds filler slots out of the recall, and the K-context world has no fillers.
+The units a family adds are the target's own siblings, which share its key and are kept out by the race. The race
+certificate is the theorem that prices them, so it takes the read certificate's place here.
+
+**Runs.**
+- **What:** FCXP0KS (d1215/fcxp0ks_r128.json) at K = 32, 512 per combination, noise tag 0, the guards' length.
+- **Seeds:** fresh, 1401-1404. No run, line or entry has used them.
+- **Code:**
+  - snapshot run-835de3246: organism, organism studies' d326_context_scale and lm_core/__init__.py identical, file for
+    file, to run-4d4a32cce's, from which the guards ran;
+  - the probe studies/d1215_k32/run_probe.py, run from studies/d385_fcx_claims as the guards ran;
+  - PROBE_FINAL_PKL pickles each trained organism, for a later co-lighting replay.
+- **Driver d1215/run_pg.sh:**
+  - nohup with the power guard;
+  - at most 7 counted workers, one below the shared cap, so the ladder and C64 keep priority;
+  - each run is measured by race_k32.py; once all four exist, judge_c6s.py audits them and judge_pg.py judges.
+- **The probe's identity (development, before this entry; d1215/pg_smoke):** context_world_k.py (run-4d4a32cce) and the probe (run-835de3246, with
+  PROBE_FINAL_PKL) on seed 105, K = 8, 8 per combination, FCXP0KS: IDENTICAL, field for field but seconds. K = 8
+  was for speed; the probe runs the script's own code path at any K. race_k32.py ran on the probe's records (its
+  numbers mean nothing at 8 per combination). The two ladder workers paused for it were resumed.
+
+**Lines** (judge_pg.py; no line is set anywhere else):
+- **VALID**, on every run:
+  - one respond call per training presentation (the probe's hook read every winner);
+  - every slot unit's answer column at most 2 (the soft bound);
+  - judge_c6s.py's physical audit passes.
+- **PG-OUT**, on every run:
+  - target at least 0.90;
+  - nulls (shuffled, frozen) at most 0.40;
+  - contexts at least 0.95.
+
+  These are the guard's clauses. The guard's "FCXP0K's S_K32 − 0.05" needs as-built runs on these seeds, which are
+  not run, so the floor 0.90 alone applies.
+- **PG-CAP** (the substrate's size), on every run: the substrate never fills. Slots in use stay at most 127 of 128
+  after every training presentation and at the end.
+- **PG-RACE** (RaceOrderCertificate), on at least 3 of 4:
+  - the certificate's bound at a gain lead of 3/20 is at least 0.80, H-READ's coverage line;
+  - measured by race_k32.py with order_cert.py's definitions (11.214; studies/d1214_erosion/scratch);
+  - families are the slots that won at least two of the target's training presentations;
+  - a home's class is the context class it most often answered right, from the second half of training if it
+    answered right there, else from the whole run;
+  - the drive scale D0 = 31.5 and key 0.71 are `order_race_as_built`'s receipts.
+- **THE GATE HOLDS** iff VALID, PG-OUT and PG-CAP hold on every run and PG-RACE on at least 3 of 4.
+- **Closure:** 11.215's "the guards hold" now reads: GUARDS under the ruling (holds) and the physics gate holds.
+
+**Reported, no line:**
+- the family's race price n_W Φ(−ρ);
+- P(lead) at gains 0.10, 0.15 and 0.25, with their bounds;
+- the share of onsets won by a right-class home;
+- memories per target against SiblingSearch's 4, and family sizes;
+- homes answering each (class, target) unit right;
+- the headroom in slots;
+- co-lighting from the saved organisms, if a replay tool is built (read_cert's replay, adapted).
+
+**Expectations, written before any traced K = 32 data:**
+- **PG-OUT holds:** the dev guards scored 0.993-1.000, with contexts 1.000.
+- **PG-CAP holds:** the dev guards ended with 77-92 of 128 slots in use. This assumes the training maximum sits near
+  the end value.
+- **The family price** will be small: about 10-14 wrong homes at about 2.0e-4 each, 0.002-0.003.
+- **PG-RACE is uncertain.**
+  - On the ladder (11.214, tag 0) the bound came within 0.01-0.03 of the accuracy on four of six runs.
+  - On two runs it was loose: the gain lead held at about 60% of onsets while the right home won about 98%, so the
+    race was decided by keys or incumbency, which the bound does not see.
+  - At K = 32 each onset races about 10 or more wrong homes, and every one must sit low on the bar gain for the lead
+    to hold.
+  - If PG-RACE fails while PG-OUT holds, the certificate does not cover K = 32. That is reported as a gap in the
+    physics, for Michael's ruling; no line is amended.
