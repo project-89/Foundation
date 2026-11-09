@@ -933,6 +933,16 @@ BOOST_SCOPES = ("lit", "own")
 #   from 0.810 to 0.997. MouthCapture.lean: a unit whose column is at most kappa stays out of the recall whenever
 #   H_k + kappa M <= r_th 8 (P - LIT), at any training length; 2.0 is the column it certifies at C1's measured inputs
 #   (organism_held_out; calibrated there, so it retrodicts C1). Counter: answer_bounds (units scaled).
+# `answer_bound_form` (11.215; "rescale" as built, with answer_bound): how the bound is held. "rescale" is the step
+#   above. "gain" is its flow form, the bells' rule of 11.96 applied to the answers ("a strike should shrink as a bell
+#   grows loud"): unit k makes the mouth part of each learning write (its column and mirror row of the change) at its
+#   own gain g = max(0, 1 - (||C[mouth, k]|| / kappa)^p), with p = `answer_bound_power` (default 2) and the column read
+#   just before the write. Nothing is rescaled after the write. The gain vanishes at the bound, so a column's growth
+#   stops there. SoftAnswerBound.lean: as a flow it keeps the bound for any write; in discrete time, for writes of at
+#   most kappa / p per column (sharp). The writes measured are at most 0.51 (DESIGN 11.215, write_sizes). The rescale
+#   is a projection, which merges states (no time slice of a flow). The gain slows every unit below the bound, by
+#   (||C[mouth, k]|| / kappa)^p, where the rescale leaves it untouched. Counters: answer_gain_stops (unit-writes made
+#   at gain 0) and answer_gain_cut (the summed 1 - g over unit-writes).
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -1329,6 +1339,8 @@ class Organism:
     _gain_match_ctx = None
     cycle = None
     answer_bound = None
+    answer_bound_form = "rescale"
+    answer_bound_power = 2
     _item_tuned = False
     _item_ep = False
     _row_mean = None
@@ -1369,7 +1381,8 @@ class Organism:
                  read_value="hard", read_pool_prior=0.0, recency_break=None, row_tie=None, family_credit=None,
                  recruit_guard=None, count_births=False, adapt_clock=None, bank_temperature=None, bank_strike="relax",
                  phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False,
-                 phase_bells=None, bias_line=None, line_race=None, cycle=None, answer_bound=None):
+                 phase_bells=None, bias_line=None, line_race=None, cycle=None, answer_bound=None,
+                 answer_bound_form="rescale", answer_bound_power=2):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1707,6 +1720,12 @@ class Organism:
         if answer_bound is not None and not float(answer_bound) > 0.0:
             raise ValueError("answer_bound must be None or a positive number (11.215)")
         self.answer_bound = None if answer_bound is None else float(answer_bound)   # `answer_bound` above (11.215)
+        if answer_bound_form not in ("rescale", "gain"):
+            raise ValueError("answer_bound_form must be 'rescale' or 'gain' (11.215)")
+        if int(answer_bound_power) != answer_bound_power or int(answer_bound_power) < 1:
+            raise ValueError("answer_bound_power must be a positive integer (11.215)")
+        self.answer_bound_form = answer_bound_form                          # `answer_bound_form` above (11.215)
+        self.answer_bound_power = int(answer_bound_power)
         if self._complex_rows and (getattr(self, "read_pool", None) is None or getattr(self, "row_tie", None) is not None
                                 or (self.row_center > 0.0 and self.bias_line is None)
                                 or getattr(self, "claim_bells", 0.0) > 0.0 or getattr(self, "class_chord", 0.0) > 0.0
@@ -3952,12 +3971,32 @@ class Organism:
         units = self.body.register_units(register)
         visible = np.arange(self.body.first_hidden)
         own = np.arange(self.body.first_hidden, self.body.first_hidden + len(units))   # the register's rows in `change`
+        bound = getattr(self, "answer_bound", None)
+        soft = bound is not None and getattr(self, "answer_bound_form", "rescale") == "gain"
+        if soft:                                    # `answer_bound_form` "gain" above (11.215): the write's mouth part
+            change = self._gain_answers(units, own, change)                # at each unit's own gain
         C[np.ix_(units, visible)] += change[np.ix_(own, visible)]
         C[np.ix_(visible, units)] += change[np.ix_(visible, own)]
         C[np.ix_(units, units)] += change[np.ix_(own, own)]
         enforce_coupling_rules_on(C, units, self.body.allowed_bonds)
-        if getattr(self, "answer_bound", None) is not None:
+        if bound is not None and not soft:
             self._bound_answers(units)
+
+    def _gain_answers(self, units, own, change):
+        """`answer_bound_form` "gain" above (11.215): a copy of `change` whose mouth part for each of `units` (its column
+        to the mouth and the mirror row) is scaled by the unit's gain max(0, 1 - (||C[mouth, k]|| / kappa)^p), read before
+        the write (C stays Hermitian: column and row take the same real factor)."""
+        kappa, p = self.answer_bound, self.answer_bound_power
+        mouth = self._mouth_units
+        norms = np.linalg.norm(self.body.C[np.ix_(mouth, units)], axis=0)
+        g = np.maximum(0.0, 1.0 - (norms / kappa) ** p)
+        change = np.array(change, copy=True)
+        change[np.ix_(mouth, own)] *= g[None, :]
+        change[np.ix_(own, mouth)] *= g[:, None]
+        stats = self.filing.stats
+        stats["answer_gain_stops"] = stats.get("answer_gain_stops", 0) + int(np.count_nonzero(g <= 0.0))
+        stats["answer_gain_cut"] = stats.get("answer_gain_cut", 0.0) + float(np.sum(1.0 - g))
+        return change
 
     def _bound_answers(self, units):
         """`answer_bound` above (11.215): each of `units` whose coupling column to the mouth is above the bound scales
