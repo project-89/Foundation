@@ -22654,3 +22654,28 @@ pair_1215.py). It matches tag 0, and one unit has 6 homes; a per-recall expectat
   - more than half of them are recalls of unit (3, 8), the 6-home unit;
   - most of the uncertified recalls (about 11) are co-lit ones.
   - If the co-lit recalls fall elsewhere, family size alone does not say where copies co-light.
+
+**11.215, the ninth ladder run: L16_106_t1 on FCXP0KS (14:22; recorded 14:23; scratchpad d1215/post_L16_106_t1.txt,
+pair_1215.py). 16 back is complete on tag 1.**
+- **Result:** target **0.995**, contexts 1.000, fillers 1.000; nulls 0.266 (shuffled) and 0.234 (frozen); 61 slots in
+  use. Every checkpoint is valid (41-61 in use, nulls 0.232-0.266, contexts and fillers 1.000).
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.305 | 0.435 | 0.732 | 0.841 | 0.917 |
+  | soft (FCXP0KS) | 0.331 | 0.583 | 0.982 | 0.992 | 0.995 |
+
+  - no_accept at P96, P160 and P256: 36, 69 and 332 as built; 20, 40 and 227 soft.
+  - Sibling failures 194 → 119; context depressions 642 → 249; slots in use 67 → 61.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.939, 1.997, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (24 filler units at it; contexts at most 1.831, targets 1.742). The gain cut 121,682.
+  - H-READ: 195 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.980**
+    (lowest margin −2.06); P_5 7.64, M_95 11.53; another slot lit at the recall's end 0.036.
+  - H-SLIP: late slip 0.000. H-HOLD: 0.992 at P160, 0.995 at P256.
+  - PHYSICS: judge_c6s passes (69,632 in-use checks, no mismatch).
+- **Families:** memories per target 10 and 11; homes answering each unit right 4, 4, 3, 3, 2, 2, 2, 1 (no unit at 5 or
+  more; no per-recall certificate run).
+- **16 back, tags 0-1** (P256): targets 0.995 on all four runs; certified 0.990 and 0.990 on 105, 0.988 and 0.980 on
+  106.
