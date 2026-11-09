@@ -22679,3 +22679,30 @@ pair_1215.py). 16 back is complete on tag 1.**
   more; no per-recall certificate run).
 - **16 back, tags 0-1** (P256): targets 0.995 on all four runs; certified 0.990 and 0.990 on 105, 0.988 and 0.980 on
   106.
+
+**11.215, the tenth ladder run: L24_106_t1 on FCXP0KS (14:26; recorded 14:27; scratchpad d1215/post_L24_106_t1.txt,
+pair_1215.py). The weakest cell of tag 0 (24 back on 106, certified 0.887) certifies 0.995 on tag 1, with no unit above
+4 homes.**
+- **Result:** target **0.997**, contexts 1.000, fillers 1.000; nulls 0.237 (shuffled) and 0.286 (frozen); 65 slots in
+  use. Every checkpoint is valid (42-65 in use, nulls 0.237-0.294, contexts and fillers 1.000).
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.258 | 0.419 | 0.810 | 0.620 | 0.859 |
+  | soft (FCXP0KS) | 0.307 | 0.497 | 0.878 | 0.995 | 0.997 |
+
+  - no_accept at P96, P160 and P256: 51, 189 and 2,294 as built; 51, 181 and 1,624 soft.
+  - Sibling failures 208 → 135; context depressions 748 → 306; slots in use 69 → 65.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.986, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (26 filler units at it; contexts at most 1.811, targets 1.585). The gain cut 183,623.
+  - H-READ: 209 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.995**
+    (lowest margin −0.37); P_5 7.49, M_95 11.50; another slot lit at the recall's end 0.038.
+  - H-SLIP: late slip 0.000. H-HOLD: 0.995 at P160, 0.997 at P256.
+  - PHYSICS: judge_c6s passes (102,400 in-use checks, no mismatch).
+- **Families:** memories per target 9 and 10; homes answering each unit right 4, 3, 3, 2, 2, 2, 2, 1.
+- **Against tag 0 on the same seed and depth** (development reading): L24_106_t0 had units of 5 and 5 homes, 18 of 177
+  recalls with copies co-lit and certified 0.887; here the largest unit has 4 homes, another slot is lit at the end in
+  0.038 and the certificate covers 0.995. The coverage lost on tag 0 went with the noise path's families, not with the
+  depth, as the 11:03 entry read it.
