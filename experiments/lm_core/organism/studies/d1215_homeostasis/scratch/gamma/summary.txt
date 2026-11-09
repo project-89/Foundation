@@ -18,6 +18,16 @@
   FillerLoop's check rho <= sum beta^2 / J: 576 of 576;  its bound gamma sum beta^2 / J: 0.148 / 0.467 / 0.719 (max 1.251, n 576)
   phase model gamma_pm: 0.996 / 1.306 / 2.477 (max 3.919, n 192);  measured / model: 0.197 / 0.540 / 0.782 (max 1.034, n 192)
   replays whose read action changed under the push: 0
+== soft_L24_105.json: 192 target recalls, accuracy 0.984, W 64, pushes [0.1, 0.2, 0.4]
+  winner power P (5/50/95%): 2.156 / 10.315 / 10.633 (max 10.741, n 192);  J = 8 (P - LIT) - 1/20: 12.768 / 78.045 / 80.590 (max 81.454, n 192)
+  sum beta^2 over every non-winner unit, largest wrong action: 49.198 / 54.909 / 54.926 (max 54.926, n 192)
+  gamma, most-coupled wrong action (x 0.2): 0.268 / 0.761 / 0.992 (max 1.290, n 192)
+  gamma, every wrong action (x 0.2): 0.253 / 0.757 / 0.954 (max 1.403, n 576)
+  linearity gamma(x 0.4) / gamma(x 0.1): 0.964 / 1.001 / 1.039 (max 1.162, n 192)
+  loop gain g, most-coupled: 0.113 / 0.311 / 0.438 (max 0.641, n 192);  every wrong action: 0.093 / 0.280 / 0.408 (max 0.641, n 576)
+  FillerLoop's check rho <= sum beta^2 / J: 576 of 576;  its bound gamma sum beta^2 / J: 0.158 / 0.479 / 1.646 (max 5.228, n 576)
+  phase model gamma_pm: 0.862 / 1.155 / 2.919 (max 5.543, n 192);  measured / model: 0.171 / 0.685 / 0.826 (max 0.860, n 192)
+  replays whose read action changed under the push: 0
 == built_L16_106_P160.json: 192 target recalls, accuracy 0.943, W 64, pushes [0.1, 0.2, 0.4]
   winner power P (5/50/95%): 0.133 / 9.771 / 10.488 (max 10.671, n 192);  J = 8 (P - LIT) - 1/20: -3.411 / 73.691 / 79.430 (max 80.893, n 192)
   sum beta^2 over every non-winner unit, largest wrong action: 159.632 / 168.467 / 168.497 (max 168.497, n 192)

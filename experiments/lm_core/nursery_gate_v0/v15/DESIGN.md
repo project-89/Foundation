@@ -22179,3 +22179,84 @@ as preregistered (07:44; recorded 07:46).**
     is Michael's ruling, as with the CV line. It is not amended here.
   - The ladder, the law's lines, the arm's other lines and C64d and C64f continue as preregistered, each judged on its
     own lines.
+
+**11.215, the third ladder run: L24_105_t0 on FCXP0KS (09:08; recorded 09:20; scratchpad d1215/post_L24_105_t0.txt,
+pair_1215.py).**
+- **Result:** target **0.987**, contexts 1.000, fillers 1.000; nulls 0.214 (shuffled) and 0.229 (frozen); 63 slots in
+  use. Every checkpoint is valid (41-63 in use, nulls 0.208-0.258, contexts and fillers 1.000).
+- **Against the as-built run** with the same seed and noise path (d1213/runs/L24_105_t0; development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.273 | 0.466 | 0.734 | 0.604 | 0.885 |
+  | soft (FCXP0KS) | 0.289 | 0.620 | 0.969 | 0.977 | 0.987 |
+
+  - no_accept at P96, P160 and P256: 42, 328 and 4,637 as built; 38, 167 and 1,119 soft.
+  - Sibling failures 230 → 112; context depressions 867 → 246; slots in use 64 → 63; recruits new/existing 34/75 →
+    36/58.
+  - The as-built run's P160 dip (0.604; the D24 cells' dip that H-STRUCT's free shift c24 fits) is absent: 0.977.
+- **The arm's per-run inputs** (none decided here; each line is judged on cell means over 3 tags):
+  - H-BOUND: the largest answer column is 1.997, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (26 filler units at it; contexts at most 1.806, targets 1.480). The gain cut 184,985.
+  - H-READ: 185 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.946**
+    (lowest margin −25.04).
+  - H-SLIP: late slip (P 208-256) 0.001. H-HOLD: 0.977 at P160, 0.987 at P256.
+  - PHYSICS: judge_c6s passes (102,400 in-use checks; 1 mismatch, corrected from the traces before the race, which the
+    audit's in-use clause allows).
+- **H-READ's inputs against depth** (the trend the line asks to be reported; one run per depth so far):
+
+  | | D16 105 | D16 106 | D24 105 |
+  |---|---|---|---|
+  | certified share | 0.990 | 0.988 | 0.946 |
+  | smallest margin | −3.60 | −4.56 | −25.04 |
+  | winner power, 5th percentile (P_5) | 7.88 | 7.54 | 6.55 |
+  | winner power, median | 8.32 | 7.94 | 8.04 |
+  | mouth norm, 95th percentile (M_95) | 11.40 | 11.38 | 11.58 |
+  | fillers' key current H (max) | 5.81 | 3.97 | 5.01 |
+  | the looser pairing at P_5 and M_95 (lhs against rhs) | 28.6 ≤ 30.8 | 26.7 ≤ 29.4 | 28.2 > 25.2 |
+  | another unit lit at the recall's end | 0.011 | 0.041 | 0.168 |
+  | read_cert fillers' summed squared overlap, largest action | 23.7 | 31.7 | 31.7 |
+
+  - The input that moved is the winner's power in its weakest recalls. The median barely moved, and the mouth's norm
+    and the fillers' overlaps did not grow. So the looser pairing fails for the first time at 24 back, while the read
+    itself is perfect.
+  - The recalls that end with a second unit lit rose from 1-4% to 17%. A second lit unit inhibits the winner, so it is
+    the likely source of the weak tail. Not yet checked: read_cert keeps only the summaries, not which recalls are
+    which.
+  - **For H-READ's trend clause** (on each seed, the D32 cell mean of the certified share at least the D16 cell mean
+    minus 0.05): on 105, D24's one run is already 0.044 below D16's. If the D32 cells continue the trend, the clause
+    fails on 105. As preregistered, that would read as "the winner's power falls with depth", not as the bound failing.
+    Nothing is decided on one run.
+- **The loop at 24 back** (gamma/run_probe.py on this run's organism, 192 target recalls; post hoc, development, no
+  line; scratch gamma/soft_L24_105.json):
+  - The population did not grow with depth: Σβ² over every non-winner unit is 49.2-54.9 on the most-coupled action
+    (47.2-47.9 and 47.1-56.0 at 16 back).
+  - γ: median 0.76, 95th percentile 0.99, max 1.29 (16 back: 0.76-0.77, 0.98-1.00).
+  - The measured loop gain: median 0.31, 95th percentile 0.44, max 0.64 (16 back: 0.26-0.31, 0.37-0.46, 0.53-0.74).
+    ρ ≤ Σβ²/J holds in 576 of 576. No replay changed its read action under a push.
+  - What moved is the winner's power at the recall's start: 5th percentile 2.16 (9.46-10.08 at 16 back; medians 10.3
+    against 10.1-10.6). In those recalls J is small (12.8 at the 5th percentile), so FillerLoop's bound γ Σβ²/J
+    exceeds 1 (95th percentile 1.65), while the measured gain stays at most 0.64.
+  - So read_cert and the probe agree: at 24 back the certificate covers fewer recalls because some recalls start with a
+    weak winner, not because the loop or the mouth grew.
+  - Running: a per-recall certificate (scratch cert_detail/run_probe.py: read_cert unchanged, plus per-recall fields,
+    written to scratch) on this run and L16_105_t0. It asks whether the weak-winner recalls are the ones with a second
+    register lit, and it scores the certificate with the substrate's whole lit-only inhibition (8 × the summed lit
+    power of every lit register; substrate.py lateral_inhibition) beside the line's winner-only budget.
+
+**Correction to the 07:46 entry (S_K32_108's memories).** It said the memories clause "comes from 11.164's K = 32 line
+(64 registers then; 128 here)". The register count is wrong.
+- The clause began as d346's E3 (11.118, 2026-10-27): "memories per target in the evaluation <= 16 on every seed (FG
+  keeps about one per context, 32; the ideal is 4)". It sits between the per-context filing it guards against and
+  SiblingSearch's ideal (one memory per answer). It is a filing-health line, not a capacity line.
+- d346 already ran K = 32 at 128 registers, as 11.214's and 11.215's K = 32 guards do (registers 0-127). The organism at
+  K = 32 is the size it was when the line was set.
+- 11.214's as-built guard broke the same clause on 105 (24 and 18 memories) and on 108 (17 on target 32). Its verdict
+  named only the target miss. On FCXP0KS: 15/16, 12/14, 16/12 and 17/13.
+- Lean on why families exceed one memory per answer: FamilySpread (11.206). `extra_le_harmful`: every memory beyond one
+  per answer is paid for by a harmful mark (a memory marked foreign where its answer is wanted).
+  `bounded_iff_confined`: families stay at the fold bound iff marks stay inside the answer class. MarkingSpread's
+  `marks_iff` says why marks cross (one failure marks every context overlapping by θ/η = 0.3 or more). The finite sizes
+  measured (12-17 here) are set by mark fading and race order, which no file models yet (the atlas's open "families
+  with fading marks").
+- The ruling owed to Michael is unchanged; the clause is not amended here.
