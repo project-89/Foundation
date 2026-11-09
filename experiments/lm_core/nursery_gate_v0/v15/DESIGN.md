@@ -21711,3 +21711,30 @@ raised with Michael (above) precise. It does not answer it.
   - The hard rule leaves those units exactly as they were (`bound_eq_of_le`).
 - **The input it needs.** The discrete guarantee needs every learning write to move an answer column by at most κ/p.
   studies/d1215_homeostasis/write_sizes/run_probe.py measures that next. The soft gain is not built in organism.py.
+
+**11.215, the soft rule's input measured: every learning write moves an answer column by at most 0.51 (23:34; recorded
+23:36; studies/d1215_homeostasis/write_sizes/run_probe.py, f58603522; foundation-runs/d1215/write_sizes/).**
+SoftAnswerBound's discrete guarantee needs each learning write to move a unit's answer column by at most κ/p (1 for
+p = 2).
+- **The measurement.** The tool wraps _write read-only (the class's own _write does the writing). It ran on seed 105 at
+  D16 with FCXP0KH, in two legs:
+  - leg A: from smoke 2's trained organism (P48), 64 more sequences;
+  - leg B: from a fresh organism, the run's own first 64 sequences.
+- L32_105_t2 (as built) was paused for the 5 minutes it ran (23:28-23:34), so 8 workers stayed running. It resumed.
+
+| move of one unit's answer column by one write | leg A (trained, after P48) | leg B (fresh, first 64 sequences) |
+|---|---|---|
+| all: unit-writes, median, 99.9%, largest | 2,116; 0.031; 0.074; 0.383 | 2,006; 0.049; 0.498; **0.509** |
+| at filler presentations: median, largest | 0.031, 0.040 | 0.048, 0.490 |
+| at target presentations: median, largest | 0.053, 0.383 | 0.353, 0.509 |
+| at context presentations: median, largest | 0.039, 0.051 | 0.302, 0.479 |
+| on columns already at 1.5 or more: writes, largest | 1,920 (all at the bound), 0.040 | 100, 0.045 |
+
+- **p = 2 (writes of at most 1): every write measured is within it, with a factor of 2 to spare.** The largest is 0.509,
+  a target write at the fresh start on a column of 0.77. So SoftAnswerBound's certificate covers the organism's writes as
+  measured (`organism_soft_held_out_every_step`, κ = 2, p = 2).
+- **p = 4 (at most 0.5): 2 of 4,122 writes exceed it** (0.509 and one other target write in leg B). Both are on
+  columns far below the bound. Near it, writes are at most 0.045, so the bound would hold in practice, but the theorem's
+  condition is not met.
+- **The fillers' columns grow by many small writes** (median 0.03-0.05). The large writes are early target and context
+  writes, on columns that are far from the bound.
