@@ -22420,3 +22420,40 @@ pair_1215.py). The 09:57 expectation fails on 105.**
   - On this tag H-READ's trend clause has 105's D32 at 0.986 against its D16 at 0.990. The clause is judged on cell
     means over 3 tags, so it is not decided here.
   - The per-recall run on this organism (scratch cert_detail) is running.
+
+**11.215, the sixth ladder run: L32_106_t0 on FCXP0KS (10:35; recorded 10:36; scratchpad d1215/post_L32_106_t0.txt,
+pair_1215.py). Tag 0 is complete at every depth; the 09:57 expectation fails on both seeds.**
+- **Result:** target **0.995**, contexts 1.000, fillers 1.000; nulls 0.240 (shuffled) and 0.258 (frozen); 71 slots in
+  use. Every checkpoint is valid (43-71 in use, nulls 0.229-0.258, contexts and fillers 1.000).
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.273 | 0.312 | 0.826 | 0.906 | 0.818 |
+  | soft (FCXP0KS) | 0.276 | 0.471 | 0.862 | 0.987 | 0.995 |
+
+  - no_accept at P96, P160 and P256: 67, 670 and 6,191 as built; 65, 422 and 3,023 soft.
+  - Sibling failures 233 → 143; context depressions 1,029 → 330; slots in use 63 → 71.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.986, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (28 filler units at it; contexts at most 1.802, targets 1.405). The gain cut 245,608.
+  - H-READ: 188 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.968**
+    (lowest margin −5.89); P_5 7.33, M_95 11.59; another slot lit at the recall's end 0.032.
+  - H-SLIP: late slip 0.000. H-HOLD: 0.987 at P160, 0.995 at P256.
+  - PHYSICS: judge_c6s passes (135,168 in-use checks, no mismatch).
+- **Tag 0 at every depth** (P256; the lines are judged on cell means over 3 tags):
+
+  | | D16 | D24 | D32 |
+  |---|---|---|---|
+  | target, 105 / 106 | 0.995 / 0.995 | 0.987 / 0.997 | 0.997 / 0.995 |
+  | as built, 105 / 106 | 0.857 / 0.810 | 0.885 / 0.727 | 0.602 / 0.818 |
+  | certified, 105 / 106 | 0.990 / 0.988 | 0.946 / 0.887 | 0.986 / 0.968 |
+  | second slot lit at the end, 105 / 106 | 0.011 / 0.041 | 0.168 / 0.350 | 0.028 / 0.032 |
+  | target at P48, 105 / 106 | 0.760 / 0.542 | 0.620 / 0.557 | 0.440 / 0.471 |
+
+  - The 09:57 expectation (certified at most the 24-back value + 0.02) fails on both seeds: 0.986 against 0.966, and
+    0.968 against 0.907. The co-lit copies that cost the 24-back runs their coverage are rare in both 32-back runs. So
+    co-lighting is not set by depth; at 24 back it came from particular units' large families.
+  - On tag 0, H-READ's trend clause reads D32 − D16 = −0.004 (105) and −0.020 (106), inside its 0.05.
+  - Every soft run ends at 0.987-0.997. Depth shows in the learning phase (P48: 0.65 mean at 16 back, 0.59 at 24 back,
+    0.46 at 32 back), which is where the law's shifts are read.
