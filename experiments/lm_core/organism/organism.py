@@ -925,13 +925,14 @@ BOOST_SCOPES = ("lit", "own")
 #   multiplicative synaptic scaling. The direction is kept (the action the unit stores, and its phase); only the
 #   strength saturates. The failure cuts never raise a column's norm and the key writes touch only the sensory columns,
 #   so the learning write is the one place the bound can be crossed. Local: one unit's own couplings and one constant
-#   for every unit (rule 3's ENTRY_CAP, body.py, at the level of the unit). DESIGN 11.214: filler items come (D - 1)/16
-#   times per trial, so as built their slots' answer couplings grow without bound (blocks 5-11.6 at P208 against about
-#   1 for target slots). In the recall the mouth then lights a filler slot, which puts the winner out (the recall
-#   trace). A cap on every slot's answer block, imposed by the experiment from P160 (C1), took L16 106 from 0.810 to
-#   0.997. MouthCapture.lean: a unit whose column is at most kappa stays out of the recall whenever
+#   for every unit, the form of the context rows' bound (_gain_write: a row longer than 1 is scaled to length 1) and of
+#   the keys' normalization (THE HEBBIAN TRACE, keys.py: key = KEY_LENGTH trace / |trace|). DESIGN 11.214: filler
+#   items come (D - 1)/16 times per trial, so as built their slots' answer couplings grow without bound (blocks 5-11.6
+#   at P208 against about 1 for target slots). In the recall the mouth then lights a filler slot, which puts the winner
+#   out (the recall trace). A cap on every slot's answer block, imposed by the experiment from P160 (C1), took L16 106
+#   from 0.810 to 0.997. MouthCapture.lean: a unit whose column is at most kappa stays out of the recall whenever
 #   H_k + kappa M <= r_th 8 (P - LIT), at any training length; 2.0 is the column it certifies at C1's measured inputs
-#   (organism_held_out). Counter: answer_bounds (units scaled).
+#   (organism_held_out; calibrated there, so it retrodicts C1). Counter: answer_bounds (units scaled).
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has

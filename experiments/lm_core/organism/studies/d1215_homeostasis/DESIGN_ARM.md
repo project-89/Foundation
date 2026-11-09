@@ -1,5 +1,9 @@
 # d1215: answer homeostasis, the closure arm for stage 2 (DRAFT, not frozen)
 
+Status: SUPERSEDED by DESIGN 11.215 (the preregistration) and PRIOR_ART.md (the sweep). In particular, the
+physics analogy below (ENTRY_CAP) is corrected there: v14's catalogue classes ENTRY_CAP as scaffold (B14); the
+precedents are the context rows' bound (_gain_write) and the keys' normalization (the Hebbian trace).
+
 Status: a DRAFT for the prior-art sweep (RESEARCH_AGENT_GUIDE step 1b). Nothing here is preregistered. The frozen
 preregistration will be a DESIGN entry (11.215) after the sweep, the smoke and C2's reading.
 

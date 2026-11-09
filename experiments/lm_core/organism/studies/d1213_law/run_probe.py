@@ -105,6 +105,13 @@ def attach_hooks(org, world, depth, n_train, rec):
     org.respond, org.learn_from_reward = respond, learn_from_reward
 
 
+def max_answer_column(org):
+    """The largest hidden unit's coupling column to the mouth, ||C[mouth, k]|| (11.215's H-BOUND, at every checkpoint)."""
+    b = org.body
+    mouth = np.asarray(org._mouth_units)
+    return float(np.linalg.norm(b.C[np.ix_(mouth, np.arange(b.first_hidden, b.n_units))], axis=0).max())
+
+
 def fresh_copy(org):
     """A deep copy of the organism with the instance hooks taken off (the copy uses the class's own methods)."""
     saved = {k: org.__dict__.pop(k) for k in HOOKS if k in org.__dict__}
@@ -250,7 +257,8 @@ def main():
                 "P": p, "sequences": n, "training": training, "eval": normal, "shuffled": shuffled, "frozen": frozen,
                 "memories_per_target": {str(tg): len(registers[str(tg)]) for tg in targets},
                 "in_use": int(ev.filing.in_use.sum()), "homes_used": len(homes),
-                "stats": dict(ev.filing.stats), "seconds": time.time() - tc, "elapsed_run": time.time() - t0})
+                "stats": dict(ev.filing.stats), "max_answer_column": max_answer_column(ev),
+                "seconds": time.time() - tc, "elapsed_run": time.time() - t0})
             ck_trace[p] = tr
             print(f"checkpoint P {p}: eval {normal['target']:.4f} shuffled {shuffled['target']:.4f} frozen "
                   f"{frozen['target']:.4f} in_use {law['checkpoints'][-1]['in_use']} ({time.time() - tc:.0f}s)",
@@ -296,7 +304,8 @@ def main():
     law["checkpoints"].append({
         "P": per_combo, "sequences": n_train, "training": training, "eval": normal, "shuffled": shuffled,
         "frozen": frozen, "memories_per_target": out["memories_per_target"], "in_use": out["in_use"],
-        "homes_used": len(homes), "stats": stats_after_training, "seconds": None, "elapsed_run": time.time() - t0})
+        "homes_used": len(homes), "stats": stats_after_training, "max_answer_column": max_answer_column(org),
+        "seconds": None, "elapsed_run": time.time() - t0})
     law["noise_tag"] = noise_tag
     with open(out_path + ".law.json", "w") as f:
         json.dump(law, f)
