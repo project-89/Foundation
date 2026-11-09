@@ -22706,3 +22706,23 @@ pair_1215.py). The weakest cell of tag 0 (24 back on 106, certified 0.887) certi
   recalls with copies co-lit and certified 0.887; here the largest unit has 4 homes, another slot is lit at the end in
   0.038 and the certificate covers 0.995. The coverage lost on tag 0 went with the noise path's families, not with the
   depth, as the 11:03 entry read it.
+
+**11.215, L24_105_t1's per-recall certificate (14:28; recorded 14:29; scratch cert_detail/detail_L24_105_t1.json,
+analyze2.py, colit_law.py 8.06): the expectation written at 14:17 holds on all three parts.**
+- **Co-lit recalls:** 8 of 190 have a second slot lit at the winner's weakest moment. Every second slot is a copy of
+  the winner's answer in the target's family (40 copies in all).
+- **Where:** all 8 are recalls of unit (3, 8), the 6-home unit, and in each all six homes are lit together. Unit (3, 8)
+  has 11 owner recalls: 8 co-lit and uncertified, 3 single-winner and certified.
+- **The uncertified recalls:** 11, of which the 8 co-lit ones; the other 3 are single-winner recalls in (0, 9), (2, 8)
+  and (1, 9). Counting the whole lit-only inhibition changes nothing (0.942 either way).
+- **CoLitCopies' symmetric law, against the measurement:**
+  - one lit copy at the single-winner median power 8.06 fixes the drive (h 24.91);
+  - six copies at that drive: each copy's power 1.32 and the total lit power 4.60;
+  - measured on the 8 co-lit recalls: each winner's power 1.21-1.39 and the total 4.75-4.90 (medians 1.29 and 4.83);
+  - so here the law is within 5%. It underestimated L24_106_t0's totals by 10-35%.
+- **Reading:**
+  - the coverage this run loses is one unit's family lit together, as the law says such a family must lose it;
+  - memories per target are 14 and 10, inside the retired clause's 16; the loss is set by copies per unit that light
+    together, not by the count per target;
+  - open: why this unit's six copies light together while the 4-home units' copies do not. A family-size law with
+    fading marks, and the bistability between the single-winner and the shared state, would say.
