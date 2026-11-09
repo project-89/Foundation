@@ -21377,3 +21377,266 @@ integration worktree.
 - **Smoke 2** (d1215/smoke2_1215.sh, from 20:14, on snapshot run-d2811dae3): FCXP0KH at CV_D16_P48_105's setting (D16,
   48 per combination, seed 105, tag 0), against the as-built CV run (0.435). It carries PROBE_FINAL_PKL and PROBE_CERT,
   so it also tests the in-process certificate.
+
+**11.215, the prior-art sweep (wf_1ca7cce8-b82; studies/d1215_homeostasis/PRIOR_ART.md; 19:47-21:04, run before this preregistration was frozen; 75 items: 4 confirmed, 20 narrowed, 51 not verified, 0 refuted).** What the canon
+already says about a bound on the answer couplings, and what it changes here:
+- **No duplicate.** No preregistration, intake item, hypothesis or Decision proposes a per-unit bound on answer or mouth
+  couplings. ("Homeostat" in the program means the phase controller and the 2/π edge.)
+- **The asymmetry has a Lean cause.** AnswerBalance.lean: with no failure cut an answer grows by D every cycle
+  (`protected_grows`: "until the coupling cap stops it"), while an answer that keeps being cut stays under
+  max(start, qD/(1 − q)) (`iterate_le_max`).
+  - Fillers are rewarded for the same action at every presentation, so they sit in the never-cut regime.
+  - EPWriteGrowth.lean: the EP write slows but does not saturate.
+  - So the bound is a stop the EP physics does not supply. It does not replace one.
+- **The physics precedents.** Two stage-2 stores already carry a unit-level bound of this kind:
+  - **the context rows** (organism.py `_gain_write`, 3318-3319): after a row write under the "rewarded" and
+    "contrastive" row rules, a row longer than 1 is scaled to length 1. That is the arm's form: post-write, per unit,
+    direction kept. Stage 2's closures d330 and d336 ran with it and were ruled physics on Michael's readings of
+    2026-10-27. FCXP0K's delta rows (row_rule "delta") return before the clip and have no length cap (the verifier's
+    narrowing);
+  - **the keys** (11.62, d283, the Hebbian trace, a law inside dynamics.py's step 6; its harness form, keys.update_key,
+    is labelled computed): each hidden unit sets key = KEY_LENGTH · trace/|trace|, dividing its
+    key couplings by their total and rescaling each bond with its Hermitian partner. This was preregistered and passed
+    on fresh seeds (C4 −0.010) as the physical form of key learning.
+  - So keys have a fixed length, the earlier context rows |W| ≤ 1, and bells a soft ceiling. Answers (and FCXP0K's
+    delta rows) are unbounded.
+  - v0.5's diagnostics: per-unit rescaling worked when restricted to the units actually written (diag9) and ran away
+    when applied to all hidden units (diag3, diag8). _bound_answers touches only the written registers' units.
+  - **Correction to the rule's entry above.** v14's catalogue classes body.py's |C| ≤ 6 entry projection (ENTRY_CAP,
+    B14) as SCAFFOLD. ENTRY_CAP is therefore the wrong analogy (and it binds only near a column of 48, 24 κ). The
+    precedents are the keys' law and the context-row clip's form; B14 is the counter-precedent.
+  - The program draws the line by where a rule lives. Laws inside the dynamics (the keys' trace) and the context gain
+    were accepted as physics; harness-side post-write projections (B14, L03, keys.update_key) were scaffold. As built,
+    answer_bound is a rescale at the end of `_write`. It is primary by C1's knock-out, so a "computed" ruling would leave
+    stage 2 earned, not closed.
+- **But no LEDGER ruling names a post-write rescale of couplings, and Lean classes an exact projection as a hybrid
+  step.**
+  - NormalizationFlowObstruction: a non-injective map is not a time slice of a two-sided flow.
+  - SpineStuartLandau's only rooted radial cap is the amplitude clip.
+  - Lean's physical form of a coupling bound would be a finite-rate leak, of which the hard bound is the infinite-rate
+    limit.
+  - **Raised with Michael:** does the per-unit post-write rescale of the answer couplings count as physics, as the
+    earlier context rows' clip and the keys' normalization did? The options are:
+    - (a) his ruling, as for the context gain (11.109);
+    - (b) the rule moved into the dynamics' own step;
+    - (c) filed as computed, with the stage left open.
+
+    The reserve, if (a) is no, is the soft form: a write gain (1 − ‖A_k‖²/κ²)₊ on each
+    unit's mouth column, which keeps every column within κ when no single write moves it by more than κ/2 (the bells'
+    rule, 11.96: "a strike should shrink as a bell grows loud").
+- **The bell bank met the same failure class** (11.96, 11.195 (b)): additive strikes of recurring fillers piled up
+  (filler bells at |z| 127-135) and a soft ceiling cured it. A hard cap pins every recurring unit exactly at the cap.
+  Here the over-trained fillers, and the upper part of the context slots (columns 1.3-2.3 at P208, as built), will sit
+  at κ.
+- **The quiet registers' push costs 32 back even before late erosion** (11.196: removing the quiet units' exchange with
+  the mouth lifted 32-back learning on 6 of 7 seeds). The bound may therefore lift the early checkpoints too. The new
+  ladder's gain over FCXP0K is not all the late-erosion cure.
+- **The loop below the threshold is a population sum** (scale/REPORT.md: the quiet registers' summed feedback grows with
+  R). A per-unit bound caps each filler's weight, not their sum. In the vocabulary world the filler slots are bounded by
+  the vocabulary (16 items), not by depth. Scaling R up is outside this certificate.
+- **κ = 2.0 is calibrated, with about 2% slack, and it retrodicts C1.** It comes from `organism_held_out` at C1's
+  measured inputs (4 + 2 · 12 = 28 against 28.55-28.59):
+  - the winner's power, at least 7.35 (the 5th percentile of the per-recall minimum, C1's final trace);
+  - the mouth's norm, at most 12;
+  - key currents, at most 4 (key_currents.py on the as-built P208 pickle).
+
+  Those inputs were measured in an organism already under C1's cap, and about 5% of C1's own recalls fall below the
+  certified winner power. So κ is not emergent, and the certificate
+  is unverified on the arm until FCXP0KH's screens measure its inputs on FCXP0KH itself (H-READ). The over-trained
+  columns sitting at κ is the rule's definition (ProjectedAscent), not evidence; the read and the evaluation are the
+  evidence.
+  - The independent audit of Lean-to-organism edges (LEAN_TO_ORGANISM_EDGES 2026-10-15) found most such edges
+    post hoc.
+- **Where bounds and equalisers failed before.** These are the screens that catch it:
+  - d373 strike depression (a use-dependent per-slot resource) failed K = 32 on 0 of 4 seeds;
+  - suppressing repeated items' writes cost revision (11.146);
+  - a per-node budget starved later arrivals in the K-budget substrate (exp20);
+  - so the K = 32 guard and the Gate's R5 are the right screens.
+  - 11.173's "race" address left the lit set as the winner alone, as C1 does, and collapsed the body at D16. C1 started
+    from formed homes; C2 and smoke 2 are the from-scratch tests.
+- **Cautions carried into the lines:**
+  - a cap that cures a short screen can only postpone a failure (LM-22): H-HORIZON;
+  - a bound enforced on one channel lets growth move to another (V13B): the bound is checked at every checkpoint, not
+    only at the end;
+  - a binding budget dilutes what is written (multiscale CLR): binding is reported by slot role;
+  - a winner whose answer drive falls by about 15% can miss its 800-step settle (AdlerRelaxation: 680 steps needed at
+    the median drive): target-home units at the bound are reported, and must stay rare.
+- **What the Lean claims, and no more:**
+  - C stays exactly Hermitian;
+  - each settle remains a gradient flow;
+  - the bound holds at every step for the modelled write and cut cases.
+
+  The exactness of the EP contrast across the projection is not covered.
+- **ReciprocalBackAction:** in a gradient body the mouth must drive the slot back through the same Hermitian block, so
+  making answer couplings one-way is ruled out. The coupling's magnitude is the only lever, which is the cap.
+
+**11.215, PREREGISTERED: FCXP0KH's screens, its ladder, and the lines that close stage 2 on the scaling law (21:40;
+committed before any FCXP0KH run that counts).**
+
+**Order.** The driver d1215/run_1215a.sh runs on snapshot run-b23d552e7 (b23d552e7: organism.py as twinned at 45654cdfa but for comments; read_cert, judge_1215 and run_probe's max_answer_column), under the shared cap of 8, one lane below the cap
+until 11.214's driver has launched its last job.
+1. It waits for the twin's pass.
+2. **The Gate h** runs first: FCXP0KH, seeds 101-104, life and controls, 2 workers.
+3. Nothing else launches unless all 20 rung lines pass.
+4. Then **the ladder**, D32's tag-0 pair first, with **the K = 32 guards** (105-108) after it, then D24 and D16 tag 0,
+   then tags 1 and 2.
+5. Last, **the horizon pair**.
+- **Headroom.** The largest target-home columns under C1's cap are about 1.4-1.5 (blocks 1.94-2.14), so κ is about
+  1.4 times the largest, not 2.6 (0.76 is the median). Context slots (columns 1.3-2.3 at P208, as built) straddle κ. Both
+  are reported per run: each role's largest column and its units at the bound.
+- Each ladder run's trained organism is pickled before its evaluation (PROBE_FINAL_PKL). The read certificate is then
+  measured in the same process (PROBE_CERT; read_cert.py).
+- Every checkpoint also records the largest mouth column (max_answer_column).
+- Run names are 11.214's (L{D}_{seed}_t{tag}, S_K32_{seed}), in d1215/runs, so judge_1214.py reads them unchanged.
+- C2 (bdb73f432) is read when it ends (about 22:30), before any FCXP0KH run can launch on the cap. It reports on early
+  learning under a cap from scratch and does not gate the driver.
+
+**The ladder** (11.214's design, with the arm changed):
+- FCXP0KH, vocabulary world V16, K = 8, T = 2, 128 registers, bank 768;
+- D ∈ {16, 24, 32} × seeds {105, 106} × noise tags {0, 1, 2}: 18 runs to 256 per combination;
+- checkpoints at 24, 48, 96 and 160.
+
+Not rerun:
+- the CV pairs: 11.214's CV line held, and the probe's checkpoint copy is exact (copy fidelity), so neither depends on
+  the arm;
+- the retrodiction: no FCXP0KH run at 64 back exists.
+
+**The horizon pair** (H-HORIZON): D32 × seeds 105-106 ×
+noise tag 3, to 512 per combination, checkpoints 24, 48, 96, 160, 256 and 384. Names HZ32_{seed}_t3, outside the law's
+fit. D32 is the stringent depth: as built its slip started earliest (about P128) and ran highest late (0.148-0.155 at
+tag 1). D16 and D24 erode later and less, so they are not extended.
+
+**Cost:** about 125 lane-hours for the ladder (D16 about 4.5 h, D24 7 h, D32 9 h), 36 for the horizon pair, plus the
+guards. That is about a day on 8 lanes from about 02:30 on 2026-11-09, when 11.214 frees its lanes.
+
+**The fit.** 11.214's, unchanged: judge_1214.py's model, weights, bootstrap and P*(D; A*), on the 18 runs' valid
+checkpoints. P_c = P*(64; 0.80), rounded up to a multiple of 8, is committed with its 90% interval before C64d
+launches.
+
+**C64d** (development): 64 back, seeds 105-106 × tags 0-2, at P_c. **C64f** (fresh): 64 back, seeds 1301-1308, tag 0,
+at P_c. Both carry PROBE_FINAL_PKL and PROBE_CERT.
+
+**Lines** (the law's lines are 11.214's; then the arm's own):
+- **The law** (11.214, as written): H-STRUCT, H-EXP and H-LINK1-5. H-CONFIRM-dev and H-CONFIRM-fresh apply without the
+  retrodiction clause:
+  - dev: C64d's mean lies inside the committed interval and is at least 0.70, and every run is valid;
+  - fresh: C64f's mean lies inside the development interval and is at least 0.72; at least 6 of 8 runs reach 0.65; at
+    most 2 of 8 are over the slot line.
+- **H-BOUND:** on every run (ladder, horizon, C64d, C64f), at every checkpoint and in the trained organism, every hidden
+  unit's mouth column is at most 2 + 10⁻⁹, and the bound acted (answer_bounds > 0). Reported: the units at the bound,
+  by slot role.
+- **H-READ** (the certificate's empirical side), on every ladder cell and on C64d and C64f, from read_cert.py on each
+  run:
+  - the replay of the run's own evaluation is identical (a run without it is invalid for this line);
+  - cell mean of the owner recalls with no filler slot lit: at least 0.95;
+  - cell mean of the owner recalls certified by the per-recall certificate, unit by unit, at the recall's own inputs:
+    at least 0.80 at every depth;
+  - the certified share does not fall with depth: on each seed, the D32 cell mean is at least the D16 cell mean minus
+    0.05, and C64d's mean is at least the D32 means' minus 0.05.
+  - Why 0.80 and the trend, not 0.90: smoke 2 (below; development, read before this line was frozen) had no filler lit
+    in any owner recall and owners right 0.994. Its coverage was still 0.883, because the winner's power dips during a
+    recall (5% at 6.08) below what the sufficient condition needs. The certificate is sufficient, not necessary, so the
+    scaling question is whether its coverage holds up with depth.
+  - Reported against depth:
+    - P_5, M_95, H and the looser pairing;
+    - the smallest margin;
+    - each role's largest column and its units at the bound;
+    - the filler units' summed squared overlap per action (the loop below the threshold is a population sum, on
+      which the per-unit certificate is silent).
+  - A miss reads as "the inputs left the certified range" (the winner's power fell, the mouth's norm or the key
+    currents grew), not as "the bound failed". The inputs are outputs of the arm.
+- **H-SLIP:** the owners' late slip (answer_chain.py, all serving homes with CHAIN_SHARE 0.15, P 208-256) has a cell
+  mean of at most 0.05 at every depth. As built, tag 1 gave 0.086-0.155.
+- **H-HOLD** (no late erosion): every cell's mean evaluation at P256 is at least its mean at P160 minus 0.03.
+- **H-HORIZON:** on each horizon run:
+  - the P512 evaluation is at least its own P256 checkpoint minus 0.03, and at least its P384 checkpoint minus 0.03;
+  - the owners' slip over P 384-512 is at most 0.05 (answer_chain's chain with serving homes from the run's second
+    half; windows extended to 512).
+- **Physics:** judge_c6h.py passes on every run (the 18, the horizon pair, C64d, C64f, the K = 32 guards, and the Gate
+  lives). Whether answer_bound itself counts as physics is Michael's ruling (above).
+- **Guards:**
+  - the Gate h: R1-R5 pass on 4 of 4 seeds (20 of 20 rung lines, as FCXP0K's 11.214 guard);
+  - K = 32 h, on each of 105-108:
+    - target at least max(0.90, FCXP0K's S_K32 on the seed − 0.05);
+    - nulls (shuffled, frozen) at most 0.40;
+    - contexts at least 0.95;
+    - at most 16 memories per target.
+
+    Slots in use are reported against FCXP0K's: d373's equaliser failed K = 32 through filing damage, 24-27 slots
+    against 42-60.
+  - Reported with the Gate: the life's chain (direct, hop) against FCXP0K's, and R5's revised cue's column against κ.
+  - Reported per ladder run: slots in use (validity at most 120 of 128), no_accept, sibling_failures, recruits and
+    context depressions. The from-scratch D32 cells are the first test of the capped regime with many failures.
+- **Amendments:** these lines may be amended until the first FCXP0KH ladder run finishes (not before about 10:00 on
+  2026-11-09), and not after.
+  - 11.214's full judge (after its tag 2, about 02:30) is read first.
+  - Anything it shows about the law's lines that does not depend on the arm may be carried here before then, each change
+    with its reason.
+
+**Stage 2 closes on the scaling law iff:**
+- the law holds (H-STRUCT, H-EXP, H-LINK1-5, H-CONFIRM-dev, H-CONFIRM-fresh);
+- H-BOUND, H-READ (64 back included), H-SLIP, H-HOLD and H-HORIZON hold;
+- the physics audit passes on every run, Michael rules answer_bound physics (or its finite-rate form replaces it), and
+  the guards hold;
+- and the Lean (DepthLaw, AnswerChain, RaceOrderCertificate, SnapshotEvaluation, MouthCapture, AnswerHomeostasis) is
+  kernel-checked on standard axioms.
+
+That is Michael's criterion (2026-11-08): a law proven to hold, certified to scale. The bound holds at every training
+length and depth by construction (AnswerHomeostasis.bounded_any_schedule). The read certificate's measured inputs hold
+at every depth measured, the horizon pair shows no late erosion at twice the ladder's training, and the law's
+prediction at 64 back is confirmed on development and fresh seeds.
+
+**What each outcome means.**
+- **The Gate h fails:** the bound breaks a stage-2 rung, and nothing else runs. The rung's failure is diagnosed before
+  any redesign. Well-learned Gate answers sit near the bound (ANSWER_ESTABLISHED: 1.6-2.2), so the Gate is a real test.
+- **H-BOUND fails:** a code path grows a column past the bound. That is a defect, fixed and twinned again.
+- **H-READ fails at some depth:**
+  - a filler still lights, or the per-recall certificate covers fewer recalls: the winner's power falls or the mouth's
+    norm grows with depth;
+  - the inputs' trend against depth says which;
+  - a smaller κ is the lever MouthCapture names, at a new preregistration.
+- **H-SLIP, H-HOLD or H-HORIZON fails with H-READ holding:** another slip channel than the filler capture. It is the
+  next mechanism.
+- **H-STRUCT or H-LINK fails with the arm's lines holding:** the read is fixed, but the law's shape or its links are not
+  the organism's. The law is revised, not the arm.
+- **C64d outside its interval:** the law does not extrapolate to 64 back. P_c's interval was too narrow, or depth costs
+  something the domain 16-32 does not show. A bound's working window need not carry across scale (FASTSLOW_SCALING,
+  canon).
+
+**11.215, smoke 2, and 11.214's first K = 32 guard (21:40).**
+- **Smoke 2** (d1215/smoke2_1215.sh on run-d2811dae3; development, no claim): FCXP0KH at the as-built CV run's
+  setting (D16, 48 per combination, seed 105, tag 0), from scratch.
+
+  | | FCXP0K (CV_D16_P48_105) | FCXP0KH |
+  |---|---|---|
+  | final evaluation (target) | 0.435 | **0.638** |
+  | nulls (shuffled, frozen) | | 0.240, 0.240 |
+  | training (contexts, targets, fillers) | 0.977, 0.301, 0.999 | 0.977, 0.327, 0.999 |
+
+  - At D16 the bound changes behaviour from the start: every filler slot (9, 18 units) sits at κ by P48.
+  - One path and one seed make this an anecdote. Its direction matches 11.196, where removing the quiet registers'
+    exchange with the mouth lifted 32-back learning on 6 of 7 seeds: the bound also lifts early learning. The early
+    checkpoints of the ladder will show how much.
+- **Its read certificate** (in process, PROBE_CERT, which also tests that path; then re-run with read_cert.py's unit-by-unit
+  form, f922ef5a4):
+  - the replay is identical (0.6380);
+  - H-BOUND holds: max column 2.0000, the 18 units at the bound all fillers;
+  - context homes reach at most 1.25 and target homes at most 0.89, so neither binds;
+  - 162 owner recalls: owners right 0.994, no filler lit in any, no other slot lit at a window's end;
+  - the certificate covers 0.883 of them unit by unit (looser pairing 0.877; smallest margin −2.72);
+  - inputs: winner power 6.08 (5%) and 7.27 (median); mouth norm 10.0 (95%); filler key currents up to 4.92;
+  - the filler units' summed squared overlap per action is 7.9, 15.8, 23.6 and 23.6.
+  - So at P48 the read is perfect while the sufficient condition covers 88% of recalls. H-READ's line was set from
+    this before being frozen (above).
+- **11.214's K = 32 guard on 105** (S_K32_105, FCXP0K, 512 per combination, 128 registers, bank 768; C6K PASSES): target
+  **0.858**, contexts **0.772**, nulls 0.238 and 0.242, memories per target 24 and 18, 93 slots in use. So it is
+  **below the guard line** (at least 0.90).
+  - FCX at the same setting scored 0.967 on 105 in 11.208.
+  - **The training share shows late erosion:** by eighths 0.738, 0.995, 1.000, 1.000, 1.000, 0.995, 0.997, **0.928**.
+    The final evaluation catches the decline, worst on the contexts.
+  - Context cues are the K world's most frequently rewarded, never-cut items: the fillers' regime, in which answers grow
+    without bound (AnswerBalance.protected_grows). The same capture by over-trained answers is the reading this
+    suggests. It is untested on this run (no pickle).
+  - FCXP0KH's K = 32 guard on 105-108 tests it directly. The bound predicts the late decline gone (target at least
+    0.90, contexts at least 0.95), under the guard's line as written.
+  - S_K32_106 (as built) started at 21:19.
