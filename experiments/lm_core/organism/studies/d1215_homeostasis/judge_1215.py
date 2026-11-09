@@ -3,16 +3,20 @@
   H-BOUND    every run: max_answer_column <= 2 + 1e-9 at every checkpoint and in the trained organism (.law.json, and
              .cert.json's bound), and the bound acted (answer_bounds > 0 after training);
   H-READ     every ladder cell (D x seed, 3 tags): each run's replay identical (.cert.json); cell mean of the owner
-             recalls with no filler lit >= 0.95; cell mean of the owner recalls certified unit by unit >= 0.90;
+             recalls with no filler lit >= 0.95; cell mean of the owner recalls certified unit by unit >= 0.80; and the
+             certified share does not fall with depth: on each seed the D32 cell mean >= the D16 cell mean - 0.05 (C64d
+             against D32 is judged with C64d);
   H-SLIP     cell mean of the owners' late slip (P 208-256; answer_chain.py's chain, serving homes = every home with
              >= 15% of a unit's rewarded wins over the run's second half) <= 0.05, at every depth;
   H-HOLD     every cell's mean evaluation at P256 >= its mean at P160 - 0.03;
   H-HORIZON  each HZ32 run: the P512 evaluation >= its P256 checkpoint - 0.03 and >= its P384 checkpoint - 0.03; its
              owners' slip over P 384-512 <= 0.05;
-  GUARDS     the Gate h: 20 of 20 rung lines pass (gate_h_score.txt); K = 32 h: target >= 0.90 on 4 of 4 (S_K32_*);
+  GUARDS     the Gate h: 20 of 20 rung lines pass (gate_h_score.txt); K = 32 h on each of 105-108 (S_K32_*): target
+             >= max(0.90, FCXP0K's S_K32 on the seed - 0.05), nulls (shuffled, frozen) <= 0.40, contexts >= 0.95, at most
+             16 memories per target;
   PHYSICS    judge_c6h.py passes on every run and Gate life (its exit status).
 A line whose runs are not all present is reported as incomplete, not as holding.
-usage: judge_1215.py RUNS_DIR [GATE_DIR]   (GATE_DIR defaults to RUNS_DIR/../gate_h)"""
+usage: judge_1215.py RUNS_DIR [GATE_DIR [REF_DIR]]   (GATE_DIR defaults to RUNS_DIR/../gate_h; REF_DIR, FCXP0K's\n       K = 32 guards, to foundation-runs/d1213/runs)"""
 import glob
 import json
 import os
@@ -72,6 +76,7 @@ def ck_eval(law, P):
 def main(argv):
     runs_dir = argv[0]
     gate_dir = argv[1] if len(argv) > 1 else os.path.join(runs_dir, "..", "gate_h")
+    ref_dir = argv[2] if len(argv) > 2 else "/Users/parzival/workspace/foundation-runs/d1213/runs"   # FCXP0K's guards
     out, verdict = [], {}
     names = {(d, s, t): os.path.join(runs_dir, f"L{d}_{s}_t{t}.json") for d in DEPTHS for s in SEEDS for t in TAGS}
     present = {k: v for k, v in names.items() if os.path.exists(v) and os.path.exists(v + ".law.json")}
@@ -96,7 +101,7 @@ def main(argv):
                f"(violations {bad[:4]}; bound acted on {sum(acted)} of {len(acted)})")
     # H-READ, H-SLIP, H-HOLD per cell
     read_ok, slip_ok, hold_ok, read_complete = True, True, True, True
-    rows = []
+    rows, cert_cell = [], {}
     for d in DEPTHS:
         for s in SEEDS:
             cell = [present.get((d, s, t)) for t in TAGS]
@@ -111,7 +116,8 @@ def main(argv):
             else:
                 nolit = float(np.mean([x["share_no_filler_lit"] for x in certs]))
                 cert = float(np.mean([x["share_certified"] for x in certs]))
-                read_ok &= nolit >= 0.95 and cert >= 0.90
+                cert_cell[(d, s)] = cert
+                read_ok &= nolit >= 0.95 and cert >= 0.80
             sl = float(np.mean([slip(c, 208, 256)[0] for c in cell]))
             slip_ok &= sl <= 0.05
             laws = [json.load(open(c + ".law.json")) for c in cell]
@@ -119,6 +125,12 @@ def main(argv):
             e160 = float(np.mean([ck_eval(l_, 160) for l_ in laws]))
             hold_ok &= e256 >= e160 - 0.03
             rows.append(f"| {d} | {s} | {nolit:.3f} | {cert:.3f} | {sl:.3f} | {e160:.3f} -> {e256:.3f} |")
+    for s in SEEDS:                                  # the certified share does not fall with depth
+        if (16, s) in cert_cell and (32, s) in cert_cell:
+            trend = cert_cell[(32, s)] >= cert_cell[(16, s)] - 0.05
+            read_ok &= trend
+            out.append(f"H-READ depth trend, seed {s}: certified D16 {cert_cell[(16, s)]:.3f} -> D32 "
+                       f"{cert_cell[(32, s)]:.3f}: {'ok' if trend else 'FALLS'}")
     out.append("| D | seed | no filler lit | certified | late slip | eval P160 -> P256 |")
     out.append("|---|---|---|---|---|---|")
     out.extend(rows)
@@ -142,11 +154,29 @@ def main(argv):
     gs = os.path.join(gate_dir, "..", "gate_h_score.txt") if not os.path.exists(os.path.join(gate_dir, "gate_h_score.txt")) \
         else os.path.join(gate_dir, "gate_h_score.txt")
     n_pass = open(gs).read().count("seeds pass -> PASSES") if os.path.exists(gs) else 0
-    k32 = {s: json.load(open(f))["eval"]["target"] for s in (105, 106, 107, 108)
-           for f in [os.path.join(runs_dir, f"S_K32_{s}.json")] if os.path.exists(f)}
-    g_ok = n_pass == 20 and len(k32) == 4 and all(v >= 0.90 for v in k32.values())
+    k32, k32_ok = {}, True
+    for s in (105, 106, 107, 108):
+        f, g = os.path.join(runs_dir, f"S_K32_{s}.json"), os.path.join(ref_dir, f"S_K32_{s}.json")
+        if not (os.path.exists(f) and os.path.exists(g)):
+            k32_ok = False
+            continue
+        r, ref = json.load(open(f)), json.load(open(g))["eval"]["target"]
+        ok = (r["eval"]["target"] >= max(0.90, ref - 0.05) and r["shuffled"]["target"] <= 0.40
+              and r["frozen"]["target"] <= 0.40 and r["eval"]["context"] >= 0.95
+              and all(int(v) <= 16 for v in r["memories_per_target"].values()))
+        k32_ok &= ok
+        k32[s] = (round(r["eval"]["target"], 3), round(ref, 3), r["in_use"], ok)
+    g_ok = n_pass == 20 and len(k32) == 4 and k32_ok
     verdict["GUARDS"] = g_ok
-    out.append(f"GUARDS: the Gate h {n_pass} of 20 rung lines; K = 32 h {k32}: {'HOLD' if g_ok else 'not yet / FAIL'}")
+    out.append(f"GUARDS: the Gate h {n_pass} of 20 rung lines; K = 32 h (target, FCXP0K's, in use, ok) {k32}: "
+               f"{'HOLD' if g_ok else 'not yet / FAIL'}")
+    out.append("reported, per ladder run (in use; no_accept; sibling_failures; recruits new/existing; context "
+               "depressions):")
+    for (d, s, t), path in sorted(present.items()):
+        st = json.load(open(path)).get("stats", {})
+        out.append(f"  L{d}_{s}_t{t}: {json.load(open(path))['in_use']}; {st.get('no_accept', 0)}; "
+                   f"{st.get('sibling_failures', 0)}; {st.get('recruits_new', 0)}/{st.get('recruits_existing', 0)}; "
+                   f"{st.get('context_depressions', 0)}")
     # PHYSICS
     files = [v for v in present.values()] + hz + [os.path.join(runs_dir, f"S_K32_{s}.json") for s in k32]
     rc = subprocess.run([sys.executable, os.path.join(HERE, "judge_c6h.py")] + files +

@@ -80,6 +80,15 @@ def certify(run_json, studies=None, rp=None):
                                    for k in names}
     fill_cols = cols[fill]
     kappa = float(fill_cols.max()) if fill.any() else 0.0
+    rnames = {0: "context", 1: "filler", 2: "target", -1: "unused"}
+    roles = np.array([role.get(s, -1) for s in range(R)])
+    bound["max_column_by_role"] = {rnames[k]: (float(cols[roles == k].max()) if (roles == k).any() else None)
+                                   for k in rnames}
+    # the loop below the threshold is a population sum (scale/REPORT.md): per action b, the filler units' summed
+    # squared overlap with b's code, sum_k |c_b^H A_k|^2 (the top singular value squared of their stacked answers on b)
+    Af = C[np.ix_(mouth, np.concatenate([body.register_units(int(s_)) for s_ in np.flatnonzero(fill)]))] \
+        if fill.any() else np.zeros((len(mouth), 0))
+    bound["filler_sum_sq_by_action"] = [float(v) for v in (np.abs(codes.conj() @ Af) ** 2).sum(axis=1)]
     # ---- key currents of filler units at the target cues ------------------------------------------------------------
     # per filler unit (in slot order, `per` units each): its key current at each target cue and its own mouth column
     fidx = np.flatnonzero(fill)
