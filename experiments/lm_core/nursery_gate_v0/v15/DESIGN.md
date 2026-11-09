@@ -21670,3 +21670,44 @@ L16_106_t0's own path (the start's first 160 trials identical as built).
 - **What it does not show.** It is one path of one seed, and the scaffold form (block 3, after answer writes on the lit
   slots), not answer_bound's per-unit column of 2 after every learning write. FCXP0KH's ladder (11.215, running from
   about 01:15 as lanes free) measures the physical form at three depths, on three paths per seed.
+
+**11.214, L16 105 on path 2 (22:52; recorded 23:24; scratchpad d1214/post_L16_105_t2.txt).** Final evaluation **0.867**
+(tag 1: 0.823). C6K PASSES. Owners' slip, all serving homes, P 96-160 → 160-208 → 208-256: 0.088 → 0.088 → **0.047**
+(tag 1: 0.058 → 0.074 → 0.086). On this path the late slip falls, so the late rise is not on every path. Training by
+sixteenths dips at the tenth (0.70; largest fall 0.22) and recovers to 0.89-0.93. Units held 8 of 8, with 4 loss
+episodes. S_K32_108 (as built) started at 22:52, the as-built driver's last launch.
+
+**11.215, Lean: SoftAnswerBound.lean, the hard rule classed and the reserve form proven (23:24; standard axioms only,
+19 theorems, 9 registry nodes).** Foundation/Rung0_Substrate/SoftAnswerBound.lean (3100f8a60), on AnswerHomeostasis and
+NormalizationFlowObstruction, written directly and compiled in the integration worktree. It makes the physics question
+raised with Michael (above) precise. It does not answer it.
+- **The hard rule is a projection.**
+  - `bound_scale`: a block whose columns are all above κ, scaled up by any s ≥ 1, is bounded to the same block.
+  - `bound_not_injective`, `boundStep_not_injective`: so the bound, and any learning write followed by it, merge
+    distinct states.
+  - `bound_ne_flowTime`, `boundStep_ne_flowTime`: neither is a time slice of any two-sided flow on the answer couplings
+    (NormalizationFlowObstruction).
+  - In the Lean classes, answer_bound as built is a hybrid projection step, as body.py's ENTRY_CAP clip is (which v14 B14
+    classes as scaffold).
+- **The reserve form in continuous time.** It is the bells' rule of 11.96 applied to the answers: unit k makes its
+  learning write to its answer column at its own gain g_p = max(0, 1 − (‖a‖/κ)^p).
+  - `soft_flow_keeps_bound`: a column that learns as da/dt = g_p(a) v(t) stays within κ at every time, for ANY write
+    signal v.
+  - The gain vanishes on the sphere ‖a‖ = κ, so the bound is a property of the learning flow, with no step after it
+    (`fence_of_flat_outside`, from Mathlib's fencing theorem).
+- **The reserve form in discrete time.**
+  - `soft_core`, `soft_step_le`: one write of at most κ/p per column, made at the gain, keeps a column within κ
+    (Bernoulli: 1 − x^p ≤ p (1 − x)).
+  - `soft_step_sharp`: κ/p is sharp. For every c > 1/p, some column within κ, written at the gain by a write of c κ
+    along itself, leaves the bound.
+  - `keeps_bound_soft`, `soft_bounded_any_schedule`: on the answer couplings it is a KeepsBound step, so it composes
+    with the cuts.
+  - `organism_soft_held_out_every_step`: κ = 2, p = 2 and writes of at most 1 per column give MouthCapture's read
+    certificate at every training length, as the hard rule does.
+- **The cost.** `softGain_eq`: below the bound the gain is exactly 1 − (‖a‖/κ)^p, so the soft rule slows every unit,
+  not only the full ones.
+  - At a target home's column (at most 0.89 in smoke 2) the gain is 0.80 for p = 2, and 0.96 for p = 4 (whose writes
+    must then be at most 0.5).
+  - The hard rule leaves those units exactly as they were (`bound_eq_of_le`).
+- **The input it needs.** The discrete guarantee needs every learning write to move an answer column by at most κ/p.
+  studies/d1215_homeostasis/write_sizes/run_probe.py measures that next. The soft gain is not built in organism.py.
