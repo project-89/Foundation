@@ -22358,3 +22358,34 @@ read_cert.py unchanged plus per-recall fields, analyze2.py, colit_law.py).**
   - so the certified share at most the 24-back value plus 0.02.
   - If that holds across the cells, H-READ's trend clause (D32 at least D16 − 0.05 on each seed) fails as
     preregistered. By this entry it would fail through copies sharing the recall, with every owner recall right.
+
+**11.215, Lean: CoLitCopies.lean, copies of one answer lit together (10:19; bec3c19e7; standard axioms only; 5 registry
+nodes).**
+- **Why.** The per-recall certificate (09:57 entry) found that every recall lost at 24 back has copies of the answer lit
+  together. Their total lit power, the inhibition the fillers see, falls from 6.7-7.8 to 4.3-5.1. MouthCapture's
+  certificate takes any inhibition; this file says what co-lit copies do to it.
+- **Proven:**
+  - `drive_bound`: in every steady state h = φ_I(r) with r ≥ 0, r I ≤ h + 1/20.
+  - `colit_share_le` (THE SHARED DRIVE): n copies lit together, each unit under the others' lit-only inhibition
+    I = 8 (n − 1)(2r² − LIT), have total lit power T = n (2r² − LIT) with 8 (n − 1) r T ≤ n (h + 1/20).
+  - `colit_total_lt` (THE CAP, for every n ≥ 2): if τ ≥ 6 LIT, ρ² ≤ LIT/2 and h + 1/20 < 8 τ ρ, then T < τ. The step:
+    (LIT n + τ)(n − 1)² − LIT n³ = (τ − 6 LIT)(n − 1)² + LIT (n − 2)(4n − 3) ≥ 0.
+  - `organism_colit_cut`: as built, at any drive up to 27.5, T < 6.6 for every n ≥ 2. A drive of 27.5 is one copy of
+    power 8.35 lit alone, the largest single-copy median at 24 back. `organism_one_copy`: one copy of power at least 8
+    leaves T ≥ 7.44.
+  - `organism_colit_budget`: there the certificate's budget r_th 8 T is below 27.78 (`rt_lt_526`), under the 27.87
+    measured at 105's co-lit recalls.
+- **Reading.**
+  - At the organism's drive, copies of one answer that light together leave the fillers less inhibition than one copy
+    alone, however many light.
+  - So a recall with co-lit copies drops out of the certificate at the measured inputs, though the copies give the
+    same answer.
+  - H-READ's coverage at depth is then bounded by the share of recalls without co-lit copies: a family-size effect.
+- **For the scaling question** (nothing preregistered here; the ladder and its lines continue as preregistered), the
+  certificate's coverage at depth needs one of:
+  - fewer copies (FamilySpread: marks confined to the answer class keep the fold bound);
+  - copies that do not light together;
+  - a certificate that counts what co-lit copies actually push on each filler unit (the mouth's drive on the unit, not
+    κ times the mouth's norm).
+- **Scope:** symmetric steady states (the law underestimates 106's measured totals by 10-35%); the drive is measured;
+  no noise or race.
