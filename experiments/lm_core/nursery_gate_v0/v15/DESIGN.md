@@ -22484,3 +22484,39 @@ line; scratch d1215/cert_detail).**
     together.
 - **For H-READ:** the coverage lost at 24 back on tag 0 is the share of recalls in units with large families. Tags 1-2
   will show whether such families recur at any depth.
+
+**11.215, Michael's ruling: the memories clause is retired (13:14).**
+- **The ruling.** Michael, at 13:14: "Lets retire the 16". He was answering the analysis below, which offered two options:
+  - (a) retire the clause as not physics, and preregister a physics gate for fresh, traced K = 32 runs;
+  - (b) keep it.
+
+  His words name the retirement. The physics gate of (a) is preregistered in its own entry, before any traced K = 32
+  run exists. It joins the guards as (a) offered; Michael can drop it.
+- **What is retired:** GUARDS' K = 32 clause "at most 16 memories per target". Verdicts under older lines that carried
+  the same clause (d346's E3, 11.164's line and the others) stand as recorded.
+- **The as-preregistered verdict stays on record:** GUARDS FAILS as written (S_K32_108: 17 memories on target 32; the
+  07:46 entry).
+- **Under the ruling (post hoc, Michael's), GUARDS holds:**
+  - the Gate ks: R1-R5 on 4 of 4 seeds (20 of 20 rung lines);
+  - K = 32 h on 105-108:
+    - targets 1.000, 1.000, 0.993 and 1.000, against lines 0.900, 0.947, 0.928 and 0.950;
+    - nulls 0.234-0.253 (line 0.40);
+    - contexts 1.000 (line 0.95);
+  - memories per target, reported only: 15/16, 12/14, 16/12 and 17/13.
+- **Why the count is not physics** (the analysis given to Michael before the ruling):
+  - **Origin.** d346's E3 (11.118) set a filing-health line between per-context filing (about 32 per target) and
+    SiblingSearch's ideal (4). No theorem gives 16.
+  - **The ideal.** SiblingSearch `organism_bounds`: the ideal search keeps at most 4 memories per target, at any K.
+  - **No fixed ceiling in this regime.**
+    - FamilySpread `bounded_iff_confined`: a family stays at that bound only if a failure's marks stay among contexts
+      wanting the same answer. One crossing, repeated, grows it without bound.
+    - FCXP0KS runs without the bias line. The overlaps between contexts' readings (0.57-0.89 in the vocabulary world,
+      11.202) are far above the 0.3 at which one failure marks every context (MarkingSpread `organism_marks`).
+    - Marks fade in the organism (sibling_recency), which keeps the families finite. No file models fading, and in
+      the worst case re-marking keeps old memories marked even with fading.
+  - **What Lean does price:**
+    - RaceOrderCertificate `order_race_as_built`: each wrong home behind a gain lead of 3/20 flips the race at most
+      once in 2,500 recalls;
+    - CoLitCopies: copies of one answer lit together leave the other units less inhibition than one copy alone.
+  - **The count does not track harm.** FCXP0KS 108 has 17 memories and scores 1.000; FCXP0K 105 had 24 and 18 and
+    scored 0.858.
