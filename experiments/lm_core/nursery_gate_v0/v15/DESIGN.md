@@ -21156,3 +21156,41 @@ filler lights and puts the winner out (17:05; post hoc, no line).**
   - So the erosion is a property of training length, and of depth through the presentation rate.
   - The logistic ladder law cannot carry it to 64 back unless the strength is bounded.
   - C1 (running) caps it at block norm 3, unit column 2.1.
+
+**11.214, C1 READS AS THE CAUSE: capping every slot's answer couplings at norm 3 from P160 removes the late erosion
+(17:50; the causal test preregistered in 8b388f42b before it ran).**
+- **The reading, as written** (scratchpad d1214/cont/judge_c1.py). C1 (anscap, path 0, from the diagnostic's P160
+  state; C0 is the same continuation as built, identical to the original):
+
+  | P160 → 256 | C0 (as built) | C1 (anscap 3) |
+  |---|---|---|
+  | final evaluation (target) | 0.8099 | **0.9974** |
+  | fillers / contexts in the evaluation | 1.000 / 1.000 | 1.000 / 1.000 |
+  | training, last 1,536 targets | 0.8275 | 0.9909 |
+  | owners' slip, all serving homes, P 160-208 / 208-256 | 0.116 / 0.116 | **0.000 / 0.000** (n 746 late) |
+  | target writes with a filler slot lit | 0.886 | 0.000 |
+  | target writes with the winner lit | 0.299 | 0.998 |
+  | filler answer norms at P256, median (max) | 7.31 (9.69) | 3.00 (3.00) |
+  | target-home answer norms at P256, median (max) | 1.07 (1.94) | 1.08 (2.14) |
+
+  Evaluation ≥ 0.90: yes. Late slip ≤ 0.05: yes. Fillers ≥ 0.95: yes. **C1 READS AS THE CAUSE.** The evaluation is
+  right on 15 of the 16 combinations without error and 0.958 on the sixteenth. The cap acted 23,819 times (once on the
+  12 filler slots at the pickle, then after the answer writes on the slots they reached).
+- **What it shows.** On this path the late loss is the filler slots' unbounded answer couplings capturing the recall
+  through the mouth (the recall trace above).
+  - Bounded at 3, no filler slot is lit at any target outcome. The winner keeps the recall and takes its write, and the
+    slip vanishes.
+  - The target homes' own answers did not have to grow (median 1.08 at P256): the read needs the competition removed,
+    not a stronger winner.
+  - The certificate (MouthCapture, next entry) predicts this direction: a capped slot is held out when its key current
+    plus its column norm times the mouth's norm stays under the winner's holding bar. Whether 3 (columns 2.1) is inside
+    the certified range depends on the mouth's norm under the cap, which C1's recall trace measures.
+- **What it does not show.** It is a mechanism test from one state on one path, not an arm.
+  - The cap was imposed by the experiment from P160, after the homes had formed under strong fillers.
+  - The Gate, the guards, other seeds, depths and noise paths, and training from scratch with a cap are untested.
+  - A physical form comes first: each unit's coupling to the mouth saturating at a bound it holds itself (a
+    homeostatic, local rule), with its smoke against the reference, the twin, the Gate and the guards before any run that
+    counts.
+- **For stage 2.** The ladder (11.214, running) measures the arm as built, and the as-built arm erodes late. The
+  erosion comes sooner the deeper the context, because filler items come (D − 1)/16 times per trial. A law with a
+  certificate that the arm scales up needs this bounded. The choice of arm for the closure runs is Michael's.
