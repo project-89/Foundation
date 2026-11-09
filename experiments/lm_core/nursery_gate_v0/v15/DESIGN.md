@@ -21097,3 +21097,62 @@ no line).**
   leaves the winner's action, from the mouth's random pattern, or after the mouth drifts?). A recall trace (the state
   every few steps of the 800-step recall) would show it. C1 tests the loop's strength directly: capping every slot's
   answer couplings at norm 3 cuts the filler slots' drive by the mouth 2-4 fold.
+
+**11.214, the recall trace: the mouth and the large filler slots amplify each other below the lit threshold, then one
+filler lights and puts the winner out (17:05; post hoc, no line).**
+- **The tool** (scratchpad d1214/trace/recall_trace.py): evaluate_copy's normal pass on a pickled organism, with every
+  target recall's 800-step window run as built but its state copied every 8 steps (record_every only copies; the noise
+  and the dynamics are unchanged). VALID: on the diagnostic's P208 state the 384 rows are IDENTICAL to eval_pickle's
+  (0.7630). Per sample: each slot's power, the mouth's overlap |c_j^H m| with each action code, the mouth's norm.
+- **The answer blocks** (blocks_svd.py, P208): the four action codes are exactly orthogonal. Every answer block is
+  exactly rank one (top singular share 1.000), spread evenly over the slot's two units (|u_k| 0.70-0.72):
+  - filler slots: a pure stored action (overlap 0.990-0.998), unit column norms 3.6-8.3 (block norms 5.1-11.6);
+  - context slots: overlap 0.95-0.99, columns 1.3-2.3;
+  - target slots: mixtures (overlap 0.84-0.93), columns about 1.0-1.3.
+  Key currents at the target cues (key_currents.py): fillers median 2.1 (at most 4.0); the targets' own homes up to 19.
+- **What the recall does** (166 owner recalls at P208, analyze_trace.py):
+  - The winner starts at power 7.5 (5th percentile 6.7) and alone. The mouth starts at norm 8.0 (unit amplitude, a
+    random phase pattern), then grows to about 12 (at most 14) before any filler lights.
+  - A filler slot lights in 165 of 166 recalls, at about step 110-130. It stores the produced action at 19 of 20
+    wrong answers and 135 of 146 right ones.
+  - At the sample before it lights, its drive (column norm × the mouth's overlap with its action: 56-59, exact for a
+    rank-one block) is well above the winner's holding bar r_th · 8 (P − LIT), 37-39 at winner power 9.4-9.9. This is
+    DrivenLighting's condition, measured.
+  - Once lit, the filler goes to power 13-17, the mouth locks on its action (overlap 15-16 of norm 16.5), and the
+    winner's power falls to about 0.05.
+- **How a wrong answer starts.** At 12 of the 20 wrong answers the mouth moves toward the wrong action BEFORE any
+  filler is lit; at 8 a filler lights first. The timelines show both:
+  - Recall 77 (unit (0, 8), winner 16 storing the right action 3, column 1.06): three action-1 filler slots (29, 37
+    and 44, columns 6.1, 5.3 and 3.6) are not lit (power 0.05-0.6), yet in the first 100 steps the mouth's overlap
+    with action 1 grows from 1.5 to 8 by step 88 while action 3's grows to 3. Slot 29 crosses the lit threshold (power
+    0.553) near step 100, and the winner is out by step 208.
+  - Recalls 14, 92 and 95: the same, toward action 0, whose fillers 80 and 81 are the strongest (columns 8.2 and 6.7).
+  So a filler slot's coupling acts below the lit threshold too. The mouth drives the unlit fillers storing an action;
+  their response, proportional to the drive over the inhibition, drives the mouth back along that action. The loop's
+  gain grows as the square of their column norms. When an action's fillers are strong enough, that action outgrows the
+  winner's weak push (column about 1) on the right one.
+  - The deterministic version (the winner's answer mixture times the strongest filler per action, cont/amplify.py)
+    predicts every right answer and NO wrong one (0 of 79 in C0). A slip is a fluctuation the loop amplifies. The
+    random-phase start matters: a wrong action's filler drive at the start exceeds the right one's at 0.90 of wrong
+    answers against 0.73 of right ones. Fillers with a larger drive at the start light more often (0.15-0.18 at the
+    lowest drives, 0.36 at the highest).
+- **Dose and response: P160 against P208** (the same run 48 P earlier; filler block norms 4.2-8.5 against 5.1-11.6;
+  trace_P160, rows IDENTICAL to eval_pickle's, 0.9453):
+
+  | owner recalls | P160 | P208 |
+  |---|---|---|
+  | right / wrong | 176 / 9 | 146 / 20 |
+  | right with no filler lit at all | 39 (22%) | 1 |
+  | first filler lit, median step (right / wrong) | 280 / 212 | 128 / 108 |
+  | winner's power at the start (right / wrong) | 7.45 / 5.58 | 7.48 / 7.46 |
+  | filler slots lighting, lowest / highest drive at the start | 0.08 / 0.17 | 0.18 / 0.36 |
+
+  - With the fillers about 30% weaker, they light later and less often, and a right answer often keeps its winner to
+    the end of the recall.
+  - A wrong answer then needs a weak winner (power 5.6). At P208 it happens against winners of normal power.
+- **For the law:** the read's failure grows with the filler slots' answer strength, and nothing bounds that strength
+  in the arm as built. Each filler presentation's rewarded write adds to it, and so does every target write it takes
+  while lit.
+  - So the erosion is a property of training length, and of depth through the presentation rate.
+  - The logistic ladder law cannot carry it to 64 back unless the strength is bounded.
+  - C1 (running) caps it at block norm 3, unit column 2.1.
