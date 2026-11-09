@@ -22777,3 +22777,39 @@ an2_L32_105_t1.txt, colit_law.py 7.95): the expectation written at 16:03 holds o
   a total lit power of 4.52; measured medians 1.38 and 4.83 (the law is 13% and 6% under).
 - **Reading:** two runs now lose their coverage the same way, one unit's whole family lit together (6 copies on
   L24_105_t1, 7 here). The family-growth law (Lean FamilyLottery, being integrated) is the next entry.
+
+**11.215, the twelfth ladder run: L32_106_t1 on FCXP0KS (16:18; recorded 16:20; scratchpad d1215/post_L32_106_t1.txt,
+pair_1215.py).**
+- **Result:** target **0.992**, contexts 1.000, fillers 1.000; nulls 0.250 (shuffled) and 0.279 (frozen); 73 slots in
+  use. Every checkpoint is valid (40-73 in use, nulls 0.242-0.323, contexts and fillers 1.000).
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.250 | 0.370 | 0.674 | 0.815 | 0.849 |
+  | soft (FCXP0KS) | 0.289 | 0.393 | 0.706 | 0.966 | 0.992 |
+
+  - no_accept at P96, P160 and P256: 60, 310 and 3,813 as built; 62, 283 and 2,339 soft.
+  - Sibling failures 298 → 212; context depressions 856 → 436; slots in use 68 → 73.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.987, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (28 filler units at it; contexts at most 1.801, targets 1.626). The gain cut 246,644.
+  - H-READ: 214 owner recalls, 0.995 right (the replay is identical); no filler lit in all of them; certified **0.888**
+    (lowest margin −27.13); the winner's power: median 7.83, 5th percentile **1.06**; another slot lit at the recall's
+    end **0.140**.
+  - H-SLIP: late slip 0.001. H-HOLD: 0.966 at P160, 0.992 at P256.
+  - PHYSICS: judge_c6s passes (135,168 in-use checks; 1 mismatch, corrected from the traces before the race).
+- **Families:** memories per target 8 and 15; homes answering each unit right 8, 3, 3, 3, 2, 2, 1, 1. Unit (1, 9) has
+  **8 homes**.
+  - Its homes first won at P27, 40, 76, 90, 108, 116, 120 and 149: births went on late.
+  - They stayed marked at their own contexts: every existing copy read below −0.15 at 12 of 23 sampled own-class
+    onsets in P32-64, 16 of 24 in P64-128 and 9 of 71 after (their mean own match +0.17, against +0.25-0.48 in the
+    other units).
+  - So the 7-home unit of L32_105_t1 and this one grew the same way: a class whose homes stay marked at home keeps
+    making homes, and they settle there.
+- **Expectation for the per-recall certificate** (development, no line; written before it runs):
+  - the recalls with a copy co-lit at the winner's weakest moment fall in unit (1, 9), and most have most of its
+    homes lit;
+  - most of the 24 uncertified recalls are those co-lit ones;
+  - the 5th-percentile winner power 1.06 is a co-lit recall's (CoLitCopies' symmetric law at n = 8 and the run's
+    single-winner median 7.83 gives each copy 1.11 and a total lit power of 4.42).
