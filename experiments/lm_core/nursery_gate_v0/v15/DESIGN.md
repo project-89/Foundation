@@ -21640,3 +21640,33 @@ prediction at 64 back is confirmed on development and fresh seeds.
   - FCXP0KH's K = 32 guard on 105-108 tests it directly. The bound predicts the late decline gone (target at least
     0.90, contexts at least 0.95), under the guard's line as written.
   - S_K32_106 (as built) started at 21:19.
+
+**11.214, C2 READS AS SUPPORTING THE CAP AS AN ARM CANDIDATE (21:19; recorded 21:42; preregistered in bdb73f432; scratchpad
+d1214/cont/judge_c2.py, its output in studies/d1214_erosion/scratch/c2/).** The scaffold cap (anscap 3: every slot's
+answer block scaled to norm 3 after each answer write on the slots it reached) ran from a fresh organism on
+L16_106_t0's own path (the start's first 160 trials identical as built).
+
+| L16 106, path 0 | as built (L16_106_t0) | C2 (anscap 3 from P0) |
+|---|---|---|
+| final evaluation (target) | 0.810 | **0.995** |
+| fillers, contexts | 1.000, 1.000 | 1.000, 1.000 |
+| nulls (shuffled, frozen) | | 0.263, 0.271 |
+| training share, P 0-48 / 48-64 / 64-96 | 0.285 / 0.379 / 0.648 | 0.289 / **0.516** / **0.881** |
+| training share, P 96-160 / 160-208 / 208-256 | 0.894 / 0.852 / 0.803 | 0.979 / 0.988 / 0.984 |
+| owners' slip, all serving homes, P 160-208 / 208-256 | 0.116 / 0.116 (C0) | **0.000 / 0.000** (n 746, 740) |
+
+- **The reading, as written.**
+  - Evaluation at least 0.90: yes.
+  - Fillers at least 0.95: yes.
+  - Late slip at most 0.05: yes (0.000; also 0.000 over P 96-160, n 986).
+  - P 64-96 share at least 0.598: yes (0.881).
+  - **C2 READS AS SUPPORTING THE CAP AS AN ARM CANDIDATE.** It does not read as slowing early learning (that needed
+    below 0.548).
+- **What it shows.** From scratch the cap does not slow early learning; it speeds it, from P48 on. The late slip never
+  appears, and the evaluation is right on all but a few of 384 trials.
+  - With smoke 2 (FCXP0KH, the physical form, seed 105, D16 at 48 per combination: 0.638 against 0.435), the early gain
+    shows on both development seeds and under both forms.
+  - 11.196 had already found the quiet registers' push on the mouth costs learning early.
+- **What it does not show.** It is one path of one seed, and the scaffold form (block 3, after answer writes on the lit
+  slots), not answer_bound's per-unit column of 2 after every learning write. FCXP0KH's ladder (11.215, running from
+  about 01:15 as lanes free) measures the physical form at three depths, on three paths per seed.
