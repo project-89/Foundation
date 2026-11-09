@@ -21738,3 +21738,33 @@ p = 2).
   condition is not met.
 - **The fillers' columns grow by many small writes** (median 0.03-0.05). The large writes are early target and context
   writes, on columns that are far from the bound.
+
+**11.215, the reserve form built: answer_bound_form "gain" (4d4a32cce; "rescale" as built) and its screens (23:40;
+recorded 23:40).**
+- **The rule.** With answer_bound κ and form "gain", unit k makes the mouth part of each learning write (its column
+  and mirror row of the change) at its own gain g_k = max(0, 1 − (‖C[mouth, k]‖/κ)^p).
+  - p = answer_bound_power, 2 here. The column is read just before the write.
+  - Nothing is rescaled after the write.
+  - This is SoftAnswerBound's softWrite: the bells' rule of 11.96, applied to the answers.
+- **Unit check** (scratchpad d1215/unit_soft.py, unit_soft2.py):
+  - under "gain", C equals a reference built through body.py's own coupling rules, at columns 0, 0.5, 1, 1.9, 2 and 3
+    (error 0; C Hermitian; gains 1, 0.94, 0.75, 0.10, 0 and 0);
+  - 400 maximal writes from 0 (1.0 per column, every third along the column) never take a column past 2 + 4.4 × 10⁻¹⁶;
+  - answer_bound 2.0 (form by default), form "rescale" and None each equal the old path exactly;
+  - a column above the bound is held, not pulled down: gain 0, no projection.
+- **The arm.** FCXP0KS = FCXP0KH + answer_bound_form "gain" and answer_bound_power 2 (d1215/fcxp0ks_r128.json).
+  judge_c6s.py audits it, and fails an FCXP0KH run (smoke 2).
+- **The screens** (d1215/soft_screens.sh, snapshot run-4d4a32cce):
+  - the twin (test_twin + test_harness_twin), with L32_106_t2 paused for it;
+  - smoke 3: FCXP0KS at smoke 2's setting (D16, 48 per combination, seed 105, tag 0), pickled and certified in
+    process, with L24_106_t2 paused for it.
+- **Smoke 3's reading, written before it ends** (development, no claim). It is one path, and the path spread at 32 back
+  is about 0.06 (11.177).
+  - The soft form keeps the cap's gain if all three hold:
+    - its evaluation is at least 0.578 (smoke 2's 0.638 minus one path spread);
+    - no filler lights (share at least 0.95);
+    - every column stays within 2 + 10⁻⁹.
+  - If it is below 0.578 with the read intact, the gain's slowing of units below the bound costs learning at this
+    budget.
+- **What it changes.** Nothing in 11.215's preregistered ladder (FCXP0KH), which starts with the Gate as lanes free.
+  The soft form is ready if Michael rules that the rescale is not physics.
