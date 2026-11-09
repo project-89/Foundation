@@ -21768,3 +21768,47 @@ recorded 23:40).**
     budget.
 - **What it changes.** Nothing in 11.215's preregistered ladder (FCXP0KH), which starts with the Gate as lanes free.
   The soft form is ready if Michael rules that the rescale is not physics.
+
+**11.215, smoke 3 and the soft form's twin; THE LADDER'S ARM IS AMENDED BEFORE ANY LADDER RUN: the Gates choose,
+FCXP0KS first (00:37-00:46; recorded 00:41).**
+- **The twin (23:57):** 15 passed in 17.4 minutes (d1215/twin_soft.out, run-4d4a32cce). With answer_bound off, the
+  build that carries the gain is bit-identical.
+- **Smoke 3 (00:36; d1215/smoke3/):**
+
+  | D16, 48 per combination, seed 105, tag 0 | FCXP0K (as built) | FCXP0KH (smoke 2: rescale) | FCXP0KS (smoke 3: gain) |
+  |---|---|---|---|
+  | final evaluation | 0.435 | 0.638 | **0.664** |
+  | nulls (shuffled, frozen) | 0.240, 0.250 | 0.240, 0.240 | 0.268, 0.276 |
+  | training target share | 0.301 | 0.327 | 0.392 |
+  | largest answer column | unbounded | 2.000 | 1.9998 |
+  | owner recalls with no filler lit | | 1.000 | 1.000 |
+  | owner recalls certified unit by unit | | 0.883 | **0.967** |
+
+  - **The reading, as written: the soft form keeps the cap's gain.** 0.664 is at least 0.578; no filler lit; every
+    column stayed within 2.
+  - It is one path. Its 0.026 over the rescale is inside the path spread.
+- **THE AMENDMENT.** Written before any ladder run; no ladder data exists.
+  - **Why.**
+    1. SoftAnswerBound shows the rescale is a projection: it merges states and is no time slice of any flow. In the
+       program's classes it sits with ENTRY_CAP's clip, which v14 B14 calls scaffold. The soft gain is a flow that
+       keeps the same bound for any write, in the form of the bells' soft ceiling (11.96).
+    2. The organism's writes meet the gain's discrete condition with a factor of 2 to spare (write_sizes).
+    3. Smoke 3 passed its reading, with a higher training share and certificate coverage than the rescale on the
+       same path.
+    4. The closure condition above already provides for it: "Michael rules answer_bound physics (or its finite-rate
+       form replaces it)".
+  - **What changes.** The Gates choose the ladder's arm (d1215/run_1215s.sh). run_1215a.sh's main loop was stopped by
+    PID at 00:39, after it had launched only the Gate h. That Gate finishes, as a comparison.
+    - The Gate ks (FCXP0KS, seeds 101-104, 2 workers) runs first, as lanes allow.
+    - If the Gate ks holds (20 of 20 rung lines), the ladder, the K = 32 guards and the horizon pair run on FCXP0KS
+      exactly as preregistered for FCXP0KH (snapshot run-4d4a32cce, runs in d1215/runs_ks).
+    - If it fails, the ladder runs FCXP0KH as preregistered, once the Gate h holds.
+    - judge_1215.py --arm ks changes three things:
+      - H-BOUND's "the bound acted" reads answer_gain_cut > 0 (the rescale never acts under the gain);
+      - the GUARDS read the Gate ks;
+      - PHYSICS is judge_c6s.py's exit status.
+    - Every other line is unchanged: the law's lines (judge_1214.py), H-READ, H-SLIP, H-HOLD, H-HORIZON and the
+      guards' numbers. C64d and C64f run on the chosen arm (run_1215c.sh reads d1215/arm.txt).
+  - **What stays open.** Michael has not ruled on the rescale or on the gain. The gain has the bells' form and is a
+    flow (Lean), so it is the stronger candidate for physics. He can reverse the switch, and the ladder would then run
+    FCXP0KH, at the cost of the runs already made.

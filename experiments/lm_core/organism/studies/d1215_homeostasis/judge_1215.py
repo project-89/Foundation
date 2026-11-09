@@ -16,7 +16,12 @@
              16 memories per target;
   PHYSICS    judge_c6h.py passes on every run and Gate life (its exit status).
 A line whose runs are not all present is reported as incomplete, not as holding.
-usage: judge_1215.py RUNS_DIR [GATE_DIR [REF_DIR]]   (GATE_DIR defaults to RUNS_DIR/../gate_h; REF_DIR, FCXP0K's\n       K = 32 guards, to foundation-runs/d1213/runs)"""
+AMENDED before any ladder run (DESIGN 11.215, the arm chosen by the Gates): with --arm ks the arm is FCXP0KS (the bound
+held by the soft write gain, answer_bound_form "gain"): H-BOUND's "the bound acted" reads answer_gain_cut > 0 (the gain
+slowed some write) in place of answer_bounds > 0 (the rescale never acts under the gain); the GUARDS read the Gate ks
+(gate_ks_score.txt); PHYSICS is judge_c6s.py's exit status. Every other line is unchanged.
+usage: judge_1215.py [--arm h|ks] RUNS_DIR [GATE_DIR [REF_DIR]]   (arm h by default; GATE_DIR defaults to
+       RUNS_DIR/../gate_h, or ../gate_ks with --arm ks; REF_DIR, FCXP0K's K = 32 guards, to foundation-runs/d1213/runs)"""
 import glob
 import json
 import os
@@ -74,8 +79,15 @@ def ck_eval(law, P):
 
 
 def main(argv):
+    arm = "h"
+    if argv and argv[0] == "--arm":
+        arm, argv = argv[1], argv[2:]
+    if arm not in ("h", "ks"):
+        raise SystemExit("--arm must be h or ks")
+    gname, counter, audit = (("gate_h", "answer_bounds", "judge_c6h.py") if arm == "h" else
+                             ("gate_ks", "answer_gain_cut", "judge_c6s.py"))
     runs_dir = argv[0]
-    gate_dir = argv[1] if len(argv) > 1 else os.path.join(runs_dir, "..", "gate_h")
+    gate_dir = argv[1] if len(argv) > 1 else os.path.join(runs_dir, "..", gname)
     ref_dir = argv[2] if len(argv) > 2 else "/Users/parzival/workspace/foundation-runs/d1213/runs"   # FCXP0K's guards
     out, verdict = [], {}
     names = {(d, s, t): os.path.join(runs_dir, f"L{d}_{s}_t{t}.json") for d in DEPTHS for s in SEEDS for t in TAGS}
@@ -91,7 +103,7 @@ def main(argv):
         cols = [c.get("max_answer_column") for c in law["checkpoints"]]
         if any(c is None or c > KAPPA + EPS for c in cols):
             bad.append((os.path.basename(path), cols))
-        acted.append(law["checkpoints"][-1]["stats"].get("answer_bounds", 0) > 0)
+        acted.append(law["checkpoints"][-1]["stats"].get(counter, 0) > 0)
         cp = path + ".cert.json"
         if os.path.exists(cp) and not json.load(open(cp))["bound"]["holds"]:
             bad.append((os.path.basename(path), "cert bound"))
@@ -151,8 +163,8 @@ def main(argv):
     verdict["H-HORIZON"] = hz_ok
     out.append(f"H-HORIZON: {'HOLDS' if hz_ok else 'incomplete' if len(hz) < 2 else 'FAILS'}")
     # GUARDS
-    gs = os.path.join(gate_dir, "..", "gate_h_score.txt") if not os.path.exists(os.path.join(gate_dir, "gate_h_score.txt")) \
-        else os.path.join(gate_dir, "gate_h_score.txt")
+    gs = os.path.join(gate_dir, "..", gname + "_score.txt") if not os.path.exists(os.path.join(gate_dir, gname + "_score.txt")) \
+        else os.path.join(gate_dir, gname + "_score.txt")
     n_pass = open(gs).read().count("seeds pass -> PASSES") if os.path.exists(gs) else 0
     k32, k32_ok = {}, True
     for s in (105, 106, 107, 108):
@@ -168,7 +180,7 @@ def main(argv):
         k32[s] = (round(r["eval"]["target"], 3), round(ref, 3), r["in_use"], ok)
     g_ok = n_pass == 20 and len(k32) == 4 and k32_ok
     verdict["GUARDS"] = g_ok
-    out.append(f"GUARDS: the Gate h {n_pass} of 20 rung lines; K = 32 h (target, FCXP0K's, in use, ok) {k32}: "
+    out.append(f"GUARDS: the Gate {arm} {n_pass} of 20 rung lines; K = 32 {arm} (target, FCXP0K's, in use, ok) {k32}: "
                f"{'HOLD' if g_ok else 'not yet / FAIL'}")
     out.append("reported, per ladder run (in use; no_accept; sibling_failures; recruits new/existing; context "
                "depressions):")
@@ -179,11 +191,11 @@ def main(argv):
                    f"{st.get('context_depressions', 0)}")
     # PHYSICS
     files = [v for v in present.values()] + hz + [os.path.join(runs_dir, f"S_K32_{s}.json") for s in k32]
-    rc = subprocess.run([sys.executable, os.path.join(HERE, "judge_c6h.py")] + files +
+    rc = subprocess.run([sys.executable, os.path.join(HERE, audit)] + files +
                         (["--gate", gate_dir, "101,102,103,104"] if n_pass else []),
                         capture_output=True, text=True).returncode if files else 1
     verdict["PHYSICS"] = rc == 0 and complete
-    out.append(f"PHYSICS (judge_c6h): {'PASSES' if rc == 0 else 'FAILS'} on {len(files)} runs"
+    out.append(f"PHYSICS ({audit[:-3]}): {'PASSES' if rc == 0 else 'FAILS'} on {len(files)} runs"
                f"{' and the Gate lives' if n_pass else ''}")
     out.append("ARM LINES: " + ", ".join(f"{k} {'HOLDS' if v else 'no'}" for k, v in verdict.items()))
     print("\n".join(out))
