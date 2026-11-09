@@ -1,0 +1,19 @@
+ladder runs present: 1 of 18; horizon runs: 0 of 2
+H-BOUND: incomplete (violations []; bound acted on 1 of 1)
+| D | seed | no filler lit | certified | late slip | eval P160 -> P256 |
+|---|---|---|---|---|---|
+| 16 | 105 | incomplete |
+| 16 | 106 | incomplete |
+| 24 | 105 | incomplete |
+| 24 | 106 | incomplete |
+| 32 | 105 | incomplete |
+| 32 | 106 | incomplete |
+H-READ: incomplete
+H-SLIP: incomplete
+H-HOLD: incomplete
+H-HORIZON: incomplete
+GUARDS: the Gate ks 20 of 20 rung lines; K = 32 ks (target, FCXP0K's, in use, ok) {105: (1.0, 0.858, 84, True), 106: (1.0, 0.997, 77, True)}: not yet / FAIL
+reported, per ladder run (in use; no_accept; sibling_failures; recruits new/existing; context depressions):
+  L16_105_t0: 53; 434; 105; 28/71; 234
+PHYSICS (judge_c6s): PASSES on 3 runs and the Gate lives
+ARM LINES: H-BOUND no, H-READ no, H-SLIP no, H-HOLD no, H-HORIZON no, GUARDS no, PHYSICS no

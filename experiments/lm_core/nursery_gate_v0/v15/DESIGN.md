@@ -22032,3 +22032,47 @@ registry nodes).**
 - The line holds on 106: target at least max(0.90, 0.997 − 0.05) = 0.947; nulls at most 0.40; contexts at least 0.95;
   at most 16 memories per target.
 - Two of four guards are in. S_K32_107 has run since 04:01 and S_K32_108 since 04:45.
+
+**11.215, the first ladder run: L16_105_t0 on FCXP0KS (07:04; recorded 07:07; scratchpad d1215/post_L16_105_t0.txt,
+pair_1215.py).**
+- **Result:** target **0.995**, contexts 1.000, fillers 1.000; nulls 0.219 (shuffled) and 0.224 (frozen); 53 slots in
+  use. Every checkpoint is valid.
+- **Against the as-built run** with the same seed and noise path (d1213/runs/L16_105_t0; a development reading, no
+  line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.302 | 0.602 | 0.779 | 0.859 | 0.857 |
+  | soft (FCXP0KS) | 0.391 | 0.760 | 0.974 | 0.984 | 0.995 |
+
+  - no_accept at P96, P160 and P256: 30, 114 and 1,636 as built; 15, 35 and 434 soft.
+  - Sibling failures 192 → 105; context depressions 764 → 234; slots in use 62 → 53; recruits new/existing 38/69 →
+    28/71.
+- **The arm's per-run inputs.** Each line is judged on cell means over 3 tags, so none is decided here.
+  - H-BOUND: the largest answer column is 1.986, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism: 18 filler units sit at it; contexts reach at most 1.816 and targets 1.703. The gain slowed
+    writes (answer_gain_cut 122,972), so the bound acted.
+  - H-READ: 191 owner recalls, all right; no filler lit in all of them; certified unit by unit 0.990 (lowest margin
+    −3.60).
+  - H-SLIP: the late slip (P 208-256) is 0.000. The answer chain's q is 1.000 from P96.
+  - H-HOLD: 0.984 at P160, 0.995 at P256.
+  - PHYSICS: judge_c6s passes.
+- **FillerLoop at this run's measured fillers.**
+  - Summed squared overlaps by action: 7.9, 15.9, 23.7 and 23.7. Winner power is at least 7.88 in 95% of recalls.
+  - So J = 8 (7.88 − 0.553) − 1/20 = 58.5, and the gain is at most 0.41 γ (factor 1.68 at γ = 1).
+  - organism_loop_gain's hypotheses hold (A ≤ 24, P ≥ 6.44). The mouth's response γ is still not measured.
+- **For the law:** at 16 back the soft arm is near its ceiling from P96. So at this depth the fit's shift and slope
+  are read from P24-P96, and the ceiling cells pin the asymptote A.
+
+**11.215, the third K = 32 guard on FCXP0KS holds (07:07; recorded 07:08).**
+- S_K32_107 (3.11 hours):
+  - target **0.993** and contexts **1.000** (as built 0.978 and 1.000);
+  - nulls 0.251 (shuffled) and 0.244 (frozen);
+  - memories per target 16 and 12 (as built 15 and 13);
+  - 92 slots in use (as built 90);
+  - context depressions 769 (as built 700).
+- The training share by eighths is 0.733, then 0.969-0.990.
+- judge_c6s passes (65,536 in-use checks, no mismatch).
+- The line holds on 107: target at least max(0.90, 0.978 − 0.05) = 0.928; nulls at most 0.40; contexts at least 0.95;
+  at most 16 memories per target. Target 32's 16 memories sit at that limit.
+- Three of four guards are in. S_K32_108 has run since 04:45.
