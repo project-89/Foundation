@@ -21985,3 +21985,37 @@ judge_1214.py --amend-1215; scratchpad d1214/lean_bound2.py, beta_star.py, race6
       rate ratio, about 0.85-0.9);
     - no_accept stays near the ladder's D32 level.
     - If C64d misses its interval with both holding, the loss is elsewhere (the answer, or the race's noise).
+
+**11.215, Lean: FillerLoop.lean, the filler population below the lit threshold (04:32; 14b239d32; standard axioms only; 7
+registry nodes).**
+- **Why.**
+  - MouthCapture certifies one slot unit at a time, with the mouth's norm a measured input.
+  - 11.214's recall trace saw wrong answers start below the lit threshold: the mouth and the unlit fillers of one
+    action amplify each other.
+  - read_cert.py reports that population (filler_sum_sq_by_action) because the per-unit certificate is silent on it.
+  - Under the soft bound every column is capped at any depth and schedule (SoftAnswerBound). The number of filler
+    units coupled to one action is not. It is the one place the capture could come back with depth or training.
+- **Proven:**
+  - `response_le`: φ_I(r) = r (I − 1/20) + r (r² − 1/2)². So in every steady state, lit or not, a unit's amplitude is
+    at most its drive over I − 1/20.
+  - `loop_closure`: below unit gain, g = γ Σ β_k² / J < 1, the mouth's overlap with an action is at most
+    (ω0 + γ Σ β_k H_k / J) / (1 − g). Here β_k is unit k's answer column's overlap with the action, γ the mouth's
+    response to a push, ω0 its outside overlap, and H_k the unit's other drive.
+  - `loop_unbounded`: at g = 1 no bound holds. The condition is sharp.
+  - `gain_lt_of_count`, `count_line`: under the answer bound 2, against a winner of power P, the gain is below 1
+    whenever fewer than 2 (P − LIT) − 1/80 units couple to the action. That is 13.6 at C1's 7.35 and 11.8 at 6.44.
+  - `population_held_out` (**THE POPULATION CERTIFICATE**): below unit gain, with each unit's budget holding at the
+    closed-loop overlap, every unit is held out in every steady state. No unit is assumed held out, because the
+    response bound holds lit or not.
+  - `organism_loop_gain`, at smoke 3's measured fillers (summed squared overlaps 7.9-23.2 per action; winner power at
+    least 6.44 in 95% of recalls), with the mouth's response at most 1 (assumed; not measured):
+    - the gain is below 0.52;
+    - so the fillers at most double the mouth's outside overlap (factor 2.1).
+- **For the scaling question.**
+  - The soft bound caps each column. What can still grow is the population's summed overlap, with the number of filler
+    units on one action, not with depth itself.
+  - H-READ reports it on every run. The line it must stay under is J = 8 (P − LIT) − 1/20 at the winner's power (about
+    47 at 6.44).
+  - A run near that line would say the fillers need a population rule, not a stronger cap.
+- **Scope:** steady states, one action at a time; the mouth's response γ is an input; units couple only through the
+  mouth; no noise and no race.
