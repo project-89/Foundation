@@ -22152,3 +22152,30 @@ development, no line; scratchpad d1215/gamma/run_probe.py and summarize.py).**
     recall's measured γ, Σβ² and J.
   - read_cert's filler_sum_sq_by_action stays as H-READ reports it. It under-counts the loop's population; reported
     only.
+
+**11.215, the fourth K = 32 guard: target 1.000, but target 32 has 17 memories, one over the line's 16. GUARDS FAILS
+as preregistered (07:44; recorded 07:46).**
+- S_K32_108 (2.99 hours):
+  - target **1.000** and contexts **1.000** (as built 1.000 and 1.000);
+  - nulls 0.245 (shuffled) and 0.243 (frozen);
+  - memories per target **17** and 13 (as built 17 and 14);
+  - 79 slots in use (as built 78);
+  - context depressions 326 (as built 558).
+- The training share by eighths is 0.773, then 1.000 for the other seven.
+- judge_c6s passes (65,536 in-use checks, no mismatch).
+- The line on 108:
+  - target at least max(0.90, 1.000 − 0.05) = 0.950: holds;
+  - nulls at most 0.40: holds;
+  - contexts at least 0.95: holds;
+  - **at most 16 memories per target: fails** (17 on target 32).
+- **GUARDS: FAILS.**
+  - The Gate ks holds (20 of 20 rung lines).
+  - On K = 32 every target, context and null clause holds on all four seeds (targets 1.000, 1.000, 0.993 and 1.000).
+  - The one miss is the memory count on 108. The as-built run on 108 has the same 17. 11.214's guard had no memory
+    clause, so its record "3 of 4 at 0.90" stands.
+- **What this means.**
+  - As preregistered, 11.215's closure needs "the guards hold". That condition cannot now be met, whatever the law shows.
+  - The clause comes from 11.164's K = 32 line (64 registers then; 128 here). Whether it should govern at 128 registers
+    is Michael's ruling, as with the CV line. It is not amended here.
+  - The ladder, the law's lines, the arm's other lines and C64d and C64f continue as preregistered, each judged on its
+    own lines.
