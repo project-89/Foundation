@@ -21770,7 +21770,7 @@ recorded 23:40).**
   The soft form is ready if Michael rules that the rescale is not physics.
 
 **11.215, smoke 3 and the soft form's twin; THE LADDER'S ARM IS AMENDED BEFORE ANY LADDER RUN: the Gates choose,
-FCXP0KS first (00:37-00:46; recorded 00:41).**
+FCXP0KS first (00:37-00:41; recorded 00:41).**
 - **The twin (23:57):** 15 passed in 17.4 minutes (d1215/twin_soft.out, run-4d4a32cce). With answer_bound off, the
   build that carries the gain is bit-identical.
 - **Smoke 3 (00:36; d1215/smoke3/):**
