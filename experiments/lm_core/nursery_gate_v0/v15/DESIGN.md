@@ -22726,3 +22726,40 @@ analyze2.py, colit_law.py 8.06): the expectation written at 14:17 holds on all t
     together, not by the count per target;
   - open: why this unit's six copies light together while the 4-home units' copies do not. A family-size law with
     fading marks, and the bistability between the single-winner and the shared state, would say.
+
+**11.215, the eleventh ladder run: L32_105_t1 on FCXP0KS (15:59; recorded 16:03; scratchpad d1215/post_L32_105_t1.txt,
+pair_1215.py).**
+- **Result:** target **0.997**, contexts 1.000, fillers 1.000; nulls 0.206 (shuffled) and 0.255 (frozen); 71 slots in
+  use. Every checkpoint is valid (42-71 in use, nulls 0.206-0.289, contexts and fillers 1.000).
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.232 | 0.531 | 0.763 | 0.872 | 0.805 |
+  | soft (FCXP0KS) | 0.344 | 0.510 | 0.849 | 0.979 | 0.997 |
+
+  - no_accept at P96, P160 and P256: 52, 479 and 8,455 as built; 52, 328 and 2,420 soft.
+  - Sibling failures 198 → 130; context depressions 925 → 268; slots in use 63 → 71.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.997, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (32 filler units at it; contexts at most 1.788, targets 1.678). The gain cut 245,536.
+  - H-READ: 179 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.916**
+    (lowest margin −23.70); the winner's power: median 7.92, 5th percentile **1.49**; another slot lit at the recall's
+    end 0.056.
+  - H-SLIP: late slip 0.000. H-HOLD: 0.979 at P160, 0.997 at P256.
+  - PHYSICS: judge_c6s passes (135,168 in-use checks, no mismatch).
+- **Families:** memories per target 14 and 13; homes answering each unit right 7, 4, 4, 4, 3, 2, 2, 1. Unit (0, 8) has
+  **7 homes**, the most on the ladder so far.
+  - It was the last class of target 8 to be served: its homes first won at P35, 38, 66, 77, 83, 93 and 108; the
+    other three classes had homes by P16.
+  - Its homes stayed marked at their own contexts long after: every existing copy read below −0.15 at 6 of 8 of
+    context 0's sampled onsets and 4 of 4 of context 4's in P32-64, 7 of 19 and 6 of 13 in P64-128, and 0 of 24 and
+    1 of 32 after P128 (the best copy's median match −0.39 and −0.68 in P32-64, +0.91 and +0.90 after P128).
+- **Expectation for the per-recall certificate** (development, no line; written before it runs, as at 14:17):
+  - the recalls with a copy co-lit at the winner's weakest moment fall in unit (0, 8), the 7-home unit, and most of
+    them have most of its homes lit;
+  - most of the 15 uncertified recalls are those co-lit ones;
+  - the 5th-percentile winner power 1.49 is a co-lit recall's (CoLitCopies' symmetric law at n = 7 and the run's
+    single-winner median 7.92 gives each copy 1.19 and a total lit power of 4.48; scratch cert_detail/colit_law.py).
+  - If the co-lit recalls fall outside (0, 8), the family size does not say where copies co-light, and the 14:17
+    reading needs a second variable.
