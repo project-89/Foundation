@@ -22076,3 +22076,79 @@ pair_1215.py).**
 - The line holds on 107: target at least max(0.90, 0.978 − 0.05) = 0.928; nulls at most 0.40; contexts at least 0.95;
   at most 16 memories per target. Target 32's 16 memories sit at that limit.
 - Three of four guards are in. S_K32_108 has run since 04:45.
+
+**11.215, the second ladder run: L16_106_t0 on FCXP0KS (07:25; recorded 07:37; scratchpad d1215/post_L16_106_t0.txt).**
+- **Result:** target **0.995**, contexts 1.000, fillers 1.000; nulls 0.266 (shuffled) and 0.232 (frozen); 67 slots in
+  use. Every checkpoint is valid.
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.336 | 0.453 | 0.844 | 0.945 | 0.810 |
+  | soft (FCXP0KS) | 0.378 | 0.542 | 0.867 | 0.995 | 0.995 |
+
+  - no_accept at P96, P160 and P256: 20, 47 and 941 as built; 25, 39 and 245 soft.
+  - Sibling failures 183 → 130; context depressions 646 → 272.
+  - Here the soft arm learns about as fast as built. Its gain is the late erosion it does not have (as built fell 0.945
+    → 0.810 from P160 to P256). On 105 it was also faster (0.974 against 0.779 at P96).
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.938, 1.997, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (24 filler units at it; contexts at most 1.823, targets 1.286). The gain cut 121,144.
+  - H-READ: 169 owner recalls, all right; no filler lit in all of them; certified 0.988 (lowest margin −4.56).
+  - H-SLIP: late slip 0.000. H-HOLD: 0.995 at P160 and at P256. PHYSICS: judge_c6s passes.
+- **The 16-back cell (seeds 105 and 106, tag 0):** 0.995 and 0.995 at P256; certified 0.990 and 0.988; no filler lit
+  1.000 and 1.000.
+- read_cert's filler units reach a summed squared overlap of 31.7 on one action (15.8-31.7). That is above the 24 that
+  FillerLoop's `organism_loop_gain` assumed; see the next entry for the loop's whole population.
+
+**11.215, FillerLoop measured on both arms: the mouth's response γ and the loop's gain (07:36; recorded 07:37; post hoc,
+development, no line; scratchpad d1215/gamma/run_probe.py and summarize.py).**
+- **Why.** FillerLoop's organism corollary assumed the mouth's response γ ≤ 1, and it counted only read_cert's filler
+  units. The theorem proves neither.
+- **The probe.** At every target recall of the evaluation's normal pass (192 per organism), from the state after the
+  race, the recall window is replayed with the same noise:
+  - once as built, and once with a push of size x along a wrong action's unit code, through the learning nudge
+    (x = 0.1, 0.2 and 0.4 on the most-coupled wrong action; 0.2 on the others);
+  - then the recall runs as built, so the evaluation is unchanged (accuracy reproduced: 0.995, 0.995, 0.943, 0.755).
+  - From the change in the mouth's overlap with that action (dz) and in the other units' push along it (df):
+    - γ = |dz| / |x + df|;
+    - the loop's gain g = |df| / |x + df|, the other units' share of the total push change;
+    - ρ = |df| / |dz|.
+  - One ladder worker (L32_106_t1) was paused for the 21 minutes of the probe.
+- **The loop's population is every hidden unit outside the winner, not read_cert's filler units.** The homes of
+  contexts and of other targets answer too.
+  - On the soft organisms its summed squared overlap with the most-coupled wrong action is 47-56.
+  - read_cert's fillers alone give 7.9-31.7.
+- **Results.** γ, g, ρ and the certificate are read over recalls with a lit winner. As built Σβ² is 160-249, because
+  no bound caps the columns.
+
+  | organism | accuracy | lit winner at the recall's start | γ median (95%) | g median (95%; max) | ρ ≤ Σβ²/J | γ Σβ²/J < 1 | answers flipped by the push |
+  |---|---|---|---|---|---|---|---|
+  | soft L16_105_t0, P256 | 0.995 | 192 of 192 | 0.76 (0.98) | 0.26 (0.37; 0.53) | 192 of 192 | 192 of 192 | 0 |
+  | soft L16_106_t0, P256 | 0.995 | 192 of 192 | 0.77 (1.00) | 0.31 (0.46; 0.74) | 192 of 192 | 190 of 192 | 0 |
+  | as built L16 106, P160 | 0.943 | 176 of 192 | 0.56 (0.69) | 0.73 (0.92; 0.98) | 175 of 176 | 35 of 176 | 7 (and 1 unlit) |
+  | as built L16 106, P208 | 0.755 | 44 of 192 | 0.45 (0.52) | 0.89 (0.98; 1.08) | 44 of 44 | 0 of 44 | 4 (and 5 unlit) |
+
+- **What it says.**
+  - **FillerLoop's population inequality holds.** ρ ≤ Σβ²/J, built from `response_le` unit by unit, holds in 603 of
+    604 lit recalls across both arms.
+  - **γ is a measured input, and it varies.** It is linear in the push: the ratio between x = 0.4 and x = 0.1 is
+    0.97-1.05 on the soft organisms. It is at most 1 in 95% of soft recalls.
+    - It reaches 1.37-1.63 where the winner pushes its answer weakly (median 2.2, against 4.2-4.6 overall). The
+      always-on mouth follows the strongest push. So γ scales as the mouth's amplitude times √W over the winner's
+      push: the phase model r_m √W / (2 |push_a|) gives measured/model 0.54-0.66 (median), at most 1.16.
+  - **The certificate separates the arms.** Its sufficient condition γ Σβ²/J < 1 holds in 382 of 384 soft recalls,
+    against 35 of 176 (P160) and 0 of 44 (P208) lit recalls as built.
+    - As built, the loop's gain nears 1 (median 0.73 at P160, 0.89 at P208), and the lit winner disappears from 176
+      to 44 of 192 recalls.
+    - Accuracy is 0.955 with a lit winner, and 0.70-0.81 without one.
+    - That is 11.214's erosion, read as the loop crossing unit gain.
+  - **So the soft bound works as FillerLoop says.** It caps Σβ² (47-56 against 160-249), and that keeps the loop's
+    gain near 0.3.
+- **Corrections to the FillerLoop entry (04:32).**
+  - `organism_loop_gain`'s A ≤ 24 counted read_cert's filler units, but the loop's population reaches 56. Its γ ≤ 1
+    holds in about 95% of recalls, not all.
+  - The theorem is unchanged; it is the bound's arithmetic. The receipt is now the per-recall check above, at each
+    recall's measured γ, Σβ² and J.
+  - read_cert's filler_sum_sq_by_action stays as H-READ reports it. It under-counts the loop's population; reported
+    only.

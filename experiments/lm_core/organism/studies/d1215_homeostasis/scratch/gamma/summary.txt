@@ -1,0 +1,40 @@
+== soft_L16_105.json: 192 target recalls, accuracy 0.995, W 64, pushes [0.1, 0.2, 0.4]
+  winner power P (5/50/95%): 10.075 / 10.580 / 11.147 (max 11.225, n 192);  J = 8 (P - LIT) - 1/20: 76.123 / 80.165 / 84.699 (max 85.327, n 192)
+  sum beta^2 over every non-winner unit, largest wrong action: 47.234 / 47.905 / 47.922 (max 47.922, n 192)
+  gamma, most-coupled wrong action (x 0.2): 0.278 / 0.759 / 0.982 (max 1.371, n 192)
+  gamma, every wrong action (x 0.2): 0.253 / 0.762 / 0.953 (max 1.541, n 576)
+  linearity gamma(x 0.4) / gamma(x 0.1): 0.983 / 1.000 / 1.033 (max 1.150, n 192)
+  loop gain g, most-coupled: 0.102 / 0.263 / 0.374 (max 0.526, n 192);  every wrong action: 0.070 / 0.226 / 0.337 (max 0.526, n 576)
+  FillerLoop's check rho <= sum beta^2 / J: 576 of 576;  its bound gamma sum beta^2 / J: 0.117 / 0.376 / 0.554 (max 0.866, n 576)
+  phase model gamma_pm: 0.698 / 1.184 / 2.378 (max 2.447, n 192);  measured / model: 0.205 / 0.662 / 1.103 (max 1.160, n 192)
+  replays whose read action changed under the push: 0
+== soft_L16_106.json: 192 target recalls, accuracy 0.995, W 64, pushes [0.1, 0.2, 0.4]
+  winner power P (5/50/95%): 9.456 / 10.075 / 10.337 (max 10.412, n 192);  J = 8 (P - LIT) - 1/20: 71.169 / 76.125 / 78.222 (max 78.822, n 192)
+  sum beta^2 over every non-winner unit, largest wrong action: 47.089 / 55.932 / 55.957 (max 55.958, n 192)
+  gamma, most-coupled wrong action (x 0.2): 0.289 / 0.774 / 0.999 (max 1.634, n 192)
+  gamma, every wrong action (x 0.2): 0.271 / 0.786 / 1.015 (max 1.634, n 576)
+  linearity gamma(x 0.4) / gamma(x 0.1): 0.971 / 1.000 / 1.048 (max 1.382, n 192)
+  loop gain g, most-coupled: 0.123 / 0.312 / 0.457 (max 0.742, n 192);  every wrong action: 0.086 / 0.274 / 0.425 (max 0.742, n 576)
+  FillerLoop's check rho <= sum beta^2 / J: 576 of 576;  its bound gamma sum beta^2 / J: 0.148 / 0.467 / 0.719 (max 1.251, n 576)
+  phase model gamma_pm: 0.996 / 1.306 / 2.477 (max 3.919, n 192);  measured / model: 0.197 / 0.540 / 0.782 (max 1.034, n 192)
+  replays whose read action changed under the push: 0
+== built_L16_106_P160.json: 192 target recalls, accuracy 0.943, W 64, pushes [0.1, 0.2, 0.4]
+  winner power P (5/50/95%): 0.133 / 9.771 / 10.488 (max 10.671, n 192);  J = 8 (P - LIT) - 1/20: -3.411 / 73.691 / 79.430 (max 80.893, n 192)
+  sum beta^2 over every non-winner unit, largest wrong action: 159.632 / 168.467 / 168.497 (max 168.497, n 192)
+  gamma, most-coupled wrong action (x 0.2): 0.173 / 0.556 / 0.685 (max 0.780, n 192)
+  gamma, every wrong action (x 0.2): 0.193 / 0.552 / 0.721 (max 1.166, n 576)
+  linearity gamma(x 0.4) / gamma(x 0.1): 0.912 / 1.004 / 1.078 (max 4.161, n 192)
+  loop gain g, most-coupled: 0.195 / 0.700 / 0.918 (max 0.977, n 192);  every wrong action: 0.184 / 0.603 / 0.892 (max 2.386, n 576)
+  FillerLoop's check rho <= sum beta^2 / J: 527 of 576;  its bound gamma sum beta^2 / J: -7.760 / 1.049 / 1.571 (max 27.985, n 576)
+  phase model gamma_pm: 1.267 / 2.074 / 126.018 (max 681.688, n 192);  measured / model: 0.002 / 0.223 / 0.451 (max 0.506, n 192)
+  replays whose read action changed under the push: 14
+== built_L16_106_P208.json: 192 target recalls, accuracy 0.755, W 64, pushes [0.1, 0.2, 0.4]
+  winner power P (5/50/95%): 0.034 / 0.096 / 9.925 (max 10.347, n 192);  J = 8 (P - LIT) - 1/20: -4.206 / -3.709 / 74.920 (max 78.299, n 192)
+  sum beta^2 over every non-winner unit, largest wrong action: 218.150 / 249.086 / 249.129 (max 249.130, n 192)
+  gamma, most-coupled wrong action (x 0.2): 0.091 / 0.239 / 0.503 (max 0.723, n 192)
+  gamma, every wrong action (x 0.2): 0.101 / 0.234 / 0.526 (max 1.112, n 576)
+  linearity gamma(x 0.4) / gamma(x 0.1): 0.920 / 1.002 / 1.170 (max 2.528, n 192)
+  loop gain g, most-coupled: 0.067 / 0.210 / 0.951 (max 1.082, n 192);  every wrong action: 0.083 / 0.204 / 0.945 (max 1.427, n 576)
+  FillerLoop's check rho <= sum beta^2 / J: 132 of 576;  its bound gamma sum beta^2 / J: -23.394 / -10.016 / 1.736 (max 24.031, n 576)
+  phase model gamma_pm: 1.641 / 21.725 / 713.912 (max 3618.628, n 192);  measured / model: 0.000 / 0.006 / 0.282 (max 0.306, n 192)
+  replays whose read action changed under the push: 13
