@@ -16,10 +16,11 @@ under PROBE_FINAL_PKL), its JSON (RUN.json) and its trace (RUN.json.trace.npz).
   at the window's end.
 - KEY CURRENTS: each filler slot unit's |K e^{i theta}| at the target cues (K = C[unit, sensory]; theta the clean cue
   code). H is their largest.
-- THE CERTIFICATE PER RECALL (MouthCapture.column_capped_held_out, with kappa the largest filler column):
-  H + kappa M_rec <= r_th 8 (P_rec - LIT), with r_th = 0.525731 (the lower root of r^4 - r^2 + 1/5) and LIT the
-  organism's lit threshold. Reported: the share of owner recalls it certifies, and the budget at the 5% winner power
-  and the 95% mouth norm.
+- THE CERTIFICATE PER RECALL (MouthCapture.column_capped_held_out, unit by unit): every filler unit k, with its own
+  key current H_k at the recall's target and its own column kappa_k, has H_k + kappa_k M_rec <= r_th 8 (P_rec - LIT),
+  with r_th = 0.525731 (the lower root of r^4 - r^2 + 1/5) and LIT the organism's lit threshold. Reported: the share of
+  owner recalls it certifies, the smallest margin, the looser pairing (the largest H with the largest column), and the
+  budget at the 5% winner power and the 95% mouth norm.
 usage: read_cert.py RUN.json [SNAPSHOT_STUDIES]   (writes RUN.json.cert.json; importable: certify(run_json, studies))"""
 import collections
 import json
@@ -80,12 +81,15 @@ def certify(run_json, studies=None, rp=None):
     fill_cols = cols[fill]
     kappa = float(fill_cols.max()) if fill.any() else 0.0
     # ---- key currents of filler units at the target cues ------------------------------------------------------------
-    H = 0.0
+    # per filler unit (in slot order, `per` units each): its key current at each target cue and its own mouth column
+    fidx = np.flatnonzero(fill)
+    unit_cols = cols[fidx].reshape(-1) if fill.any() else np.zeros(0)
+    Hk = {}
     for t in targets:
         cue = np.exp(1j * np.asarray(world.cue_codes[t], float))
-        for s in np.flatnonzero(fill):
-            u = body.register_units(int(s))
-            H = max(H, float(np.abs(C[np.ix_(u, np.arange(W))] @ cue).max()))
+        Hk[t] = (np.concatenate([np.abs(C[np.ix_(body.register_units(int(s)), np.arange(W))] @ cue) for s in fidx])
+                 if fill.any() else np.zeros(0))
+    H = max((float(v.max()) for v in Hk.values() if len(v)), default=0.0)
     # ---- the replay, with the target recalls traced ----------------------------------------------------------------
     def summary(states):
         s = np.asarray(states).reshape(-1, body.n_units)
@@ -144,7 +148,7 @@ def certify(run_json, studies=None, rp=None):
         if x[4]:
             win[units[k]][int(x[2])] += 1
     owner = {u: c.most_common(1)[0][0] for u, c in win.items()}
-    P_rec, M_rec, lit_any, other_end, ok_own = [], [], [], [], []
+    P_rec, M_rec, lit_any, other_end, ok_own, tgt = [], [], [], [], [], []
     for k, x in enumerate(rows):
         w = int(x[2])
         if owner.get(units[k]) != w:
@@ -159,9 +163,14 @@ def certify(run_json, studies=None, rp=None):
         end_lit = np.flatnonzero(pw[-1] > thr)
         other_end.append(bool(any(int(s) != w for s in end_lit)))
         ok_own.append(int(x[4]))
+        tgt.append(int(x[1]))
     P_rec, M_rec = np.array(P_rec), np.array(M_rec)
     budget = RT * 8.0 * (P_rec - thr)
-    certified = (H + kappa * M_rec) <= budget
+    # per recall, every filler unit with its own key current at this target and its own column (the theorem, unit by
+    # unit); and the looser pairing of the largest key current with the largest column (reported)
+    lhs = np.array([float(np.max(Hk[t] + unit_cols * m)) if len(unit_cols) else 0.0 for t, m in zip(tgt, M_rec)])
+    certified = lhs <= budget
+    certified_loose = (H + kappa * M_rec) <= budget
     P5 = float(np.percentile(P_rec, 5)) if len(P_rec) else float("nan")
     M95 = float(np.percentile(M_rec, 95)) if len(M_rec) else float("nan")
     out = {"run": os.path.basename(run_json), "seed": seed, "depth": depth, "per_combo": per_combo,
@@ -171,6 +180,8 @@ def certify(run_json, studies=None, rp=None):
            "share_no_filler_lit": float(1.0 - np.mean(lit_any)) if lit_any else None,
            "share_other_lit_at_end": float(np.mean(other_end)) if other_end else None,
            "share_certified": float(np.mean(certified)) if len(certified) else None,
+           "share_certified_loose": float(np.mean(certified_loose)) if len(certified_loose) else None,
+           "min_margin": float(np.min(budget - lhs)) if len(lhs) else None,
            "winner_power_5pct": P5, "winner_power_median": float(np.median(P_rec)) if len(P_rec) else None,
            "mouth_norm_95pct": M95, "mouth_norm_max": float(M_rec.max()) if len(M_rec) else None,
            "budget_at_5_95": {"lhs": H + kappa * M95, "rhs": RT * 8.0 * (P5 - thr),
