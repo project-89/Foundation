@@ -21217,3 +21217,36 @@ not a closure line).**
 - **Reads as slowing early learning** if the P 64-96 share falls below 0.548 (as built minus 0.10). Anything else is
   reported as it is.
 - One path and one seed: a feasibility read for Michael's choice of the closure arm, not a claim.
+
+**11.214, Lean MouthCapture: the read certificate, and the as-built capture in numbers (18:16; standard axioms only).**
+Foundation/Rung0_Substrate/MouthCapture.lean, on DrivenLighting (a hidden unit under extra decay I > 1/4 is lit iff its
+drive beats r_th I, r_th = 0.5257). The coupling matrix is Hermitian, so a slot's answer couplings A also carry the mouth
+m back into the slot: unit k is driven by Σ_j conj(A_jk) m_j besides its key current.
+- **The drive bound** (`mouthDrive_norm_le`, `_column`): at most the answer block's (or the unit's own column's) norm
+  times the mouth's norm.
+- **THE READ CERTIFICATE** (`capped_slot_held_out`, `column_capped_held_out`, `capped_slot_held_out_by_winner`): a slot
+  unit whose answer is capped at κ, with the mouth's norm at most M and its key current at most H_k, stays at or below
+  the switching amplitude when H_k + κ M ≤ r_th · 8 (P − LIT) (one lit winner of power P; lit-only inhibition L = 4).
+  - Nothing in the bound depends on how long the organism has trained. A homeostatic cap on every slot's answer couplings
+    therefore certifies the read against capture at any training length, while the winner's power and the mouth's norm
+    stay in range.
+  - That is what stage 2's law needs to scale in training. In depth, the arm as built lets the filler slots grow
+    without bound, faster the deeper the context.
+- **What a held-out slot can still do** (`held_out_response`: below r_th the response is at most linear, r I ≤ h;
+  `slotPush_norm_le`: a slot pushes the mouth by at most its block norm times its state's norm). These bound the loop
+  below the lit threshold that starts a wrong answer (the recall trace).
+- **THE CAPTURE** (`mouthDrive_rank_one`, `slot_lights_of_drive`, `rank_one_lights`): a rank-one answer a c u^H (the
+  organism's blocks are exactly rank one) gets drive a |u_k| ω from a mouth of overlap ω with c. It lights once that
+  beats r_th I plus its key current, and the drive grows with a without bound.
+- **The organism's numbers** (receipts: the recall traces and key_currents.py):
+  - `organism_capture`: as built (L16 106 at P208), a filler of unit column 8 with the mouth's overlap 7 on its action
+    lights against any winner of power up to 10.
+  - `organism_held_out`: under C1's cap the winner's power stays at least 7.35 through 95% of the recalls and the
+    mouth's norm at most 11.92 (C1's recall trace: no filler lit in 175 owner recalls). A unit column of norm at most 2
+    (block 2.83) is then held out against every such recall.
+  - C1's cap of 3 (columns 2.12) lies 6% above that certified bound. It held in practice: the bound assumes the mouth
+    fully on the slot's own action.
+  - `half_lt_rt`, `rt_gt`, `rt_lt`: r_th lies in (0.525, 0.53).
+- **Scope:** steady states of one unit (DrivenLighting's), no noise, no transient race. The winner's power and the
+  mouth's norm are measured inputs. The loop below the threshold is bounded, not solved; its linear stability (the
+  slots' Σ a²/I against the winner's restoring rate) is an estimate, not a theorem.
