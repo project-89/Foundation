@@ -28,7 +28,17 @@ REPORTED (amended before any ladder result, after the Lean review of DepthLaw.le
   asymptote a_R (the held-out LMS mean's own-class match at the largest k) and b_R (other classes), the organism's
   right- and wrong-home mean matches m_R and m_W, the wrong homes per target onset n_W, q, and DepthLaw.depth_law's
   accuracy bound at those measured constants against the measured accuracy.
-usage: python3 judge_1214.py RUNS_DIR [--retro D1201_RUNS_DIR]"""
+--amend-1215 (DESIGN 11.215, amended under its own clause from 11.214's full judge, before any 11.215 ladder
+  checkpoint was read; the lines as written are still printed, unchanged):
+  THE DESIGNATED RIGHT HOME. Per (target, context), the right-class home with the highest mean match on the
+  checkpoint's even evaluation rows; every statistic below is scored on the odd rows. m_R* = its mean match; m_W* =
+  the mean of the wrong-class homes' own mean matches; u* = (m_R* - m_W*) / 2.
+  H-EXP (amended): the same fit on u* gives beta_rows*; |beta_acc - beta_rows*| <= 0.25.
+  H-STRUCT (amended): chi^2/dof <= 2; freeing the per-depth shifts c_D lowers the weighted chi^2 by at most 2.71
+  (chi^2 with 1 dof at 90%); |A_32 - A_16| <= 0.06.
+  REPORTED: per depth, m_R*, p_R* (its match below 3/10), p_W* (some wrong-class home above 3/20), the right-class
+  winner share, q, DepthLaw.depth_law's bound at the designated home, and the composition q (1 - p_R* - p_W*).
+usage: python3 judge_1214.py RUNS_DIR [--retro D1201_RUNS_DIR] [--amend-1215]"""
 import glob
 import json
 import math
@@ -166,6 +176,60 @@ def k_half(Cm):
     return float("inf")
 
 
+def designated(M, ctx, tgt, win, okv, fam, cls):
+    """--amend-1215's designated right home at one checkpoint (see the docstring): split half, even rows designate,
+    odd rows score. Returns u_star and the REPORTED inputs (nan when nothing is designated)."""
+    nan = float("nan")
+    des_s = defaultdict(lambda: defaultdict(list))
+    for i in range(0, len(ctx), 2):
+        t, c = int(tgt[i]), int(ctx[i])
+        for h in fam.get(t, ()):
+            if (t, h) in cls and cls[(t, h)] == c % 4:
+                des_s[(t, c)][h].append(M[i, h])
+    des = {k: max(v, key=lambda h: np.mean(v[h])) for k, v in des_s.items() if v}
+    dm, below, anyw, rcw, qv, res = [], [], [], [], [], defaultdict(list)
+    for i in range(1, len(ctx), 2):
+        t, c = int(tgt[i]), int(ctx[i])
+        homes = [h for h in fam.get(t, ()) if (t, h) in cls]
+        if not homes or (t, c) not in des:
+            continue
+        right = [h for h in homes if cls[(t, h)] == c % 4]
+        wrong = [h for h in homes if cls[(t, h)] != c % 4]
+        h0 = des[(t, c)]
+        dm.append(M[i, h0])
+        below.append(M[i, h0] < 0.3)
+        anyw.append(any(M[i, h] > 0.15 for h in wrong))
+        for h in homes:
+            res[(t, h, cls[(t, h)] == c % 4)].append(M[i, h])
+        w_right = int(win[i]) in right
+        rcw.append(w_right)
+        if w_right:
+            qv.append(int(okv[i]))
+    wmeans = {(t, h): float(np.mean(v)) for (t, h, isr), v in res.items() if not isr and len(v) >= 3}
+    if not dm or not wmeans:
+        return dict(u_star=nan, m_R_star=nan, m_W_star=nan, p_R_star=nan, p_W_star=nan, rc_win_star=nan,
+                    q_star=nan, bound_star=nan, comp_star=nan)
+    resid = [x - np.mean(v) for v in res.values() if len(v) >= 3 for x in v]
+    sg = float(np.std(resid)) if resid else nan
+    mR, mW = float(np.mean(dm)), float(np.mean(list(wmeans.values())))
+    q = float(np.mean(qv)) if qv else nan
+    pR, pW = float(np.mean(below)), float(np.mean(anyw))
+    bound = 0.0
+    if math.isfinite(sg) and sg > 0 and mR >= 0.3 and math.isfinite(q):
+        uw = []
+        for i in range(1, len(ctx), 2):
+            t, c = int(tgt[i]), int(ctx[i])
+            homes = [h for h in fam.get(t, ()) if (t, h) in cls]
+            if not homes or (t, c) not in des:
+                continue
+            uw.append(sum(math.exp(-(0.15 - wmeans[(t, h)]) ** 2 / (2 * sg * sg)) if wmeans.get((t, h), 1.0) <= 0.15
+                          else 1.0 for h in homes if cls[(t, h)] != c % 4))
+        bound = max(0.0, q * (1 - math.exp(-(mR - 0.3) ** 2 / (2 * sg * sg)) - float(np.mean(uw)) - 1e-3))
+    return dict(u_star=(mR - mW) / 2.0, m_R_star=mR, m_W_star=mW, p_R_star=pR, p_W_star=pW,
+                rc_win_star=float(np.mean(rcw)), q_star=q, bound_star=bound,
+                comp_star=q * (1 - pR - pW) if math.isfinite(q) else nan)
+
+
 def links(run, rng):
     """Per checkpoint of one run: u, x_read ratio, s2, J_min, sigma_m, storage, plateau race, q by answer writes."""
     js, law = json.load(open(run)), json.load(open(run + ".law.json"))
@@ -244,7 +308,8 @@ def links(run, rng):
             if X.shape[1] >= 6 * R and 0 <= hcx < R:
                 stor.append(int(X[i, 4 * R + hcx] != 0.0 or X[i, 5 * R + hcx] != 0.0))
         nrows = max(1, sum(1 for i in range(len(rows)) if fam.get(int(tgt[i]))))
-        out.append(dict(P=P, u=C_org / Cm[-1] if Cm[-1] > 0 else float("nan"), C_org=C_org, C_inf=float(Cm[-1]),
+        dz = designated(M, ctx, tgt, win, okv, fam, cls)
+        out.append(dict(P=P, u=C_org / Cm[-1] if Cm[-1] > 0 else float("nan"), C_org=C_org, C_inf=float(Cm[-1]), **dz,
                         x_read=x_read, ratio=ratio, s2=s2, J_min=J, sigma_m=sigma_m,
                         sigma_pred=math.sqrt(J / 3.0), storage=float(np.mean(stor)) if stor else float("nan"),
                         step_n=step_n, step_win=step_hits / step_n if step_n else float("nan"),
@@ -265,6 +330,7 @@ def unit_of(name):
 def main(argv):
     runs_dir = argv[0]
     retro_dir = argv[argv.index("--retro") + 1] if "--retro" in argv else None
+    amend = "--amend-1215" in argv
     files = sorted(f for f in glob.glob(os.path.join(runs_dir, "L*_*_t*.json")) if not f.endswith(".law.json"))
     cells, ucells, units_by = defaultdict(list), defaultdict(list), defaultdict(dict)
     out = ["11.214: the depth law's ladder"]
@@ -334,6 +400,22 @@ def main(argv):
     if pu is not None:
         out.append(f"H-EXP: beta_acc {params[3]:.3f}, beta_rows {pu[3]:.3f}: "
                    f"{'HOLDS' if abs(params[3] - pu[3]) <= 0.25 else 'FAILS'}")
+    if amend:
+        dchi = chi2 - chs
+        hs2 = chi2 / dof <= 2.0 and dchi <= 2.71 and aa <= 0.06
+        out.append(f"H-STRUCT (11.215 amended): chi2/dof {chi2 / dof:.2f}; freeing the shifts lowers chi2 by "
+                   f"{dchi:.2f} (line 2.71); |A32 - A16| {aa:.3f}: {'HOLDS' if hs2 else 'FAILS'}")
+        uc2 = defaultdict(list)
+        for r in link_rows:
+            if math.isfinite(r.get("u_star", float("nan"))):
+                uc2[(r["D"], r["P"])].append(r["u_star"])
+        pu2, chu2, du2 = fit_cells(uc2, value="u")
+        if pu2 is not None:
+            out.append(f"H-EXP (11.215 amended, the designated right home): beta_acc {params[3]:.3f}, beta_rows* "
+                       f"{pu2[3]:.3f} (u* fit: A {pu2[0]:.3f}, chi2/dof {chu2 / du2:.2f}): "
+                       f"{'HOLDS' if abs(params[3] - pu2[3]) <= 0.25 else 'FAILS'}")
+        else:
+            out.append("H-EXP (11.215 amended): not yet (too few u* cells)")
     # links, at each run's last valid checkpoint and over all checkpoints
     if link_rows:
         last = {}
@@ -387,6 +469,17 @@ def main(argv):
                    f"{'HOLDS' if l4 else 'FAILS'}; H-LINK5 (q spread {max(qspread) if qspread else float('nan'):.3f}) "
                    f"{'HOLDS' if l5 else 'FAILS'}; acc on u: {coef[0]:+.3f} {coef[1]:+.3f} u {coef[2]:+.3f} log2 D "
                    f"({'within' if abs(coef[2]) <= 0.06 else 'OUTSIDE'} +-0.06)")
+        if amend:
+            def mn(v, k):
+                x = [r[k] for r in v if math.isfinite(r.get(k, float("nan")))]
+                return float(np.mean(x)) if x else float("nan")
+            out.append("REPORTED (11.215 amended), the designated right home by depth (last valid checkpoint, mean over "
+                       "runs): " + "; ".join(
+                           f"D{D}: m_R* {mn(v, 'm_R_star'):+.2f}, m_W* {mn(v, 'm_W_star'):+.2f}, p_R* "
+                           f"{mn(v, 'p_R_star'):.3f}, p_W* {mn(v, 'p_W_star'):.3f}, right-class winners "
+                           f"{mn(v, 'rc_win_star'):.3f}, q {mn(v, 'q_star'):.3f}, Lean bound {mn(v, 'bound_star'):.3f}, "
+                           f"composition {mn(v, 'comp_star'):.3f} vs measured {mn(v, 'acc'):.3f}"
+                           for D, v in sorted(byD.items())))
     # CV
     diffs = []
     for s in (105, 106):

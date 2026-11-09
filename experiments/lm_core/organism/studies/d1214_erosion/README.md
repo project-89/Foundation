@@ -25,6 +25,9 @@ foundation-runs/d1213. They are records of what ran, not packaged tools.
 | the spill diagnostic (replay with recorders, pickles at P160/208) | diag/run_probe.py, diag/analyze.py, analyze2.py, diag_launch.sh |
 | the continuation C0 and the causal test C1 (anscap), C2 (anscap from P0) | cont/run_probe.py, cont/mk_p0.py, cont/judge_c1.py, cont/analyze_cont.py, cont/analyze_write_lit.py, cont/ignite.py, cont/amplify.py, cont/eval_pickle.py, c1_launch.sh, c2/c2_launch.sh, cont_launch.sh |
 | the recall trace (ignition, the loop below the threshold, the certificate's inputs) | trace/recall_trace.py, trace/analyze_trace.py, trace/blocks_svd.py, trace/key_currents.py, trace/*_analysis.txt |
-| per-run analyses of the tag-1 runs | post_*.txt |
+| per-run analyses of the ladder's runs (tags 0-2) | post_*.txt, post_1214.sh |
+| 11.214's full judge (2026-11-09 02:23), and with 11.215's amendment | judge_full.txt, judge_full_amend.txt |
+| the designated right home: DepthLaw's bound at the measured constants, the rows' exponent (11.215's amendment) | lean_bound2.py, lean_bound2_all.txt, lean_bound2_table.txt, beta_star.py |
+| the race at 64 back (d1201) against the ladder's P96 | race64.py |
 
 The measured read certificate for DESIGN 11.215's arm is a general tool, studies/d1215_homeostasis/read_cert.py.

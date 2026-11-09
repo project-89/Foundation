@@ -21895,3 +21895,93 @@ d1214/judge_full.txt and post_L*_t*.txt).** This is the baseline (19:35); 11.215
 - context_world_k records no answer-gain counters, so this run does not show how often the gain acted. The ladder's
   runs do (H-BOUND reads answer_gain_cut).
 - S_K32_106 has run since 01:42 and S_K32_107 since 04:01. S_K32_108 is next in the driver's order.
+
+**11.215 AMENDED under its own clause, from 11.214's full judge: H-EXP is read at the designated right home, and
+H-STRUCT's shape clauses become a nested test (04:22; written before any 11.215 ladder checkpoint was read;
+judge_1214.py --amend-1215; scratchpad d1214/lean_bound2.py, beta_star.py, race64.py, judge_full_amend.txt).**
+- **The clause** (above): anything 11.214's full judge shows about the law's lines that does not depend on the arm may
+  be carried here, each change with its reason, until the first ladder run finishes.
+  - The first ladder run to finish is L16_105_t0 (from 02:09; about 06:40). This entry is committed before then.
+  - Read from 11.215 so far: the Gates and S_K32_105 (above; a guard, not one of the 18 ladder runs, and it
+    informs no law line). No ladder checkpoint, and no ladder log.
+- **1. H-EXP's u and the REPORTED bound read a mixture, not the right home.**
+  - judge_1214 takes m_R and u from every right-class home of the target's family. Contexts c and c+4 share a class
+    and its answer, so a family has 3.8-5.4 right-class homes per onset (at P96). Only one of them serves the context.
+  - DepthLaw's hypothesis hmR is about one right home. Any right-class winner answers in the right class, so one lifted
+    right home is what the race needs.
+  - **The designated right home.** Per (target, context), it is the right-class home with the highest mean match on
+    the even evaluation rows. Every statistic is scored on the odd rows.
+  - **As built** (18 runs × 5 checkpoints), its mean match by checkpoint, the same at 16, 24 and 32 back:
+
+    | checkpoint | P24 | P96 | P160 | P256 |
+    |---|---|---|---|---|
+    | designated home's mean match | −0.26 to −0.32 | +0.43 to +0.55 | +0.81 to +0.86 | +0.92 to +0.95 |
+
+    - The judge's m_R over every right-class home is about 0 at P256. So the other right-class homes average about
+      −0.3 under this context.
+    - **Correction to 11.214's 13:55 entry:** its reading "the right home sits on the neutral plateau" came from this
+      mixture. The right home is lifted from P96-P160, in DepthLaw's own regime.
+    - RaceOrderCertificate's measured bound uses the best right-class home's gain lead, so it is unaffected.
+  - **DepthLaw.depth_law at the designated home, at the measured constants:**
+    - The bound is 0.62-0.67 at P256 (0.01-0.15 at P96), against measured 0.82-0.85.
+    - It is below the measured accuracy on 87 of 90 checkpoints.
+    - The 3 exceptions (D32 P256) come from H3's tail model:
+      - the designated home's measured share below the lift edge exceeds the sub-Gaussian tail at the residual σ on
+        32 of the 54 checkpoints in the lift regime (D32 P256: 0.099 against 0.049);
+      - the wrong homes' union tail underestimates p_W* on 22 of 54.
+    - The composition itself (acc_ge, with the measured p_R* and p_W* in place of the tails) holds on 90 of 90:
+      q (1 − p_R* − p_W*) ≤ accuracy.
+    - It is loose (0.60-0.63 against 0.82-0.85 at P256), because the plateau order is sufficient, not necessary.
+      Right-class homes win 0.97-0.985 of the onsets while 1 − p_R* − p_W* is 0.70-0.76.
+  - **The rows' exponent at the designated home.** u* = (m_R* − m_W*)/2, where m_W* is the mean of the wrong-class
+    homes' own means.
+    - β_rows* is −0.001 (90% interval −0.080 to 0.075; 500 resamples over (seed, tag) units), against β_acc 0.115.
+    - So the rows learn at the same rate at 16, 24 and 32 back, as accuracy does.
+    - As written, β_rows 0.528 came from the mixture.
+- **2. H-STRUCT's monotone shifts cannot be read at the measured β.**
+  - The bootstrap sd of the free shifts c16, c24 and c32 is 0.13 each.
+  - The per-doubling slopes' sd is 0.27 and 0.44, so their difference's sd is 0.66, against the line's 0.5.
+  - If the shared law were exact at β 0.115, the clauses (a rise at both steps, slopes within 0.5) would pass on 29% of
+    resamples. The line decides by noise.
+  - The question they ask, whether the depth shifts are a power law in D, has a standard test with a stated
+    false-alarm rate: freeing the three shifts must not lower the weighted χ² by more than 2.71 (χ² with 1 dof at 90%).
+  - **As built:** Δχ² is 5.02 (c24 6.07 against the shared law's 5.91; the D24 cells' P160 dip, 0.717). The as-built
+    ladder fails the amended line too, so the amendment does not rescue it.
+- **THE AMENDMENTS.** judge_1214.py --amend-1215 prints the lines as written (unchanged; identical output without the
+  flag, checked) and the amended lines beside them. The amended lines govern 11.215's verdict.
+  - **H-EXP (amended):** the same fit on u* gives β_rows*, and |β_acc − β_rows*| ≤ 0.25.
+  - **H-STRUCT (amended):** χ²/dof ≤ 2; freeing the per-depth shifts lowers the weighted χ² by at most 2.71; and
+    |A32 − A16| ≤ 0.06.
+  - **REPORTED (added):** per depth:
+    - the designated home's m_R* and m_W*, p_R* and p_W*;
+    - the right-class winner share and q;
+    - DepthLaw's bound at the designated home, and the composition.
+  - **On the as-built ladder:** H-EXP (amended) HOLDS (β_rows* −0.001); H-STRUCT (amended) FAILS (Δχ² 5.02).
+  - **Unchanged:**
+    - H-LINK1-5 and the depth coefficient;
+    - H-CONFIRM;
+    - the arm's lines (H-BOUND, H-READ, H-SLIP, H-HOLD, H-HORIZON);
+    - the physics audit and the guards.
+    - The CV line is not rerun (as preregistered). Its low power stays Michael's to rule on.
+- **Why the as-built 64-back runs miss the law** (post hoc on d1201's traces; no line). At the same training (P96 per
+  combination):
+  - **The reading is about as learnable at 64 back as at 16-32:**
+    - between-context share 0.063-0.076 (0.065-0.102 at 16-32); at 64 back only bands 4 and 5 carry it;
+    - the held-out LMS asymptote a_R 0.74-0.78 (0.76-0.82);
+    - the LMS rate x_read 0.0041-0.0050 (0.0048-0.0059).
+  - **But the designated right home is barely lifted:** m_R* +0.06 to +0.29 (+0.31 to +0.52 at 32 back).
+    - So right-class homes win 0.56-0.74 of the onsets (0.80-0.96 at 32 back).
+    - The answer given a right-class winner is about the same: accuracy over the right-class winner share is 0.81-0.98
+      at 64 back and 0.79-1.04 at 32.
+  - **The write losses are already at the capture's level:**
+    - no_accept is 438-795 at 64 back by P96;
+    - at 32 back it is 59-67 by P96, and 643-670 by P160, after the capture's onset.
+    - The fillers' training per trial grows with depth. So the capture's onset (about P128 at 32 back, as built) comes
+      before P96 at 64 back.
+  - **So the retrodiction's miss** (0.563 against 0.710) reads as the filler capture arriving inside the learning phase
+    at 64 back. That is the mechanism FCXP0KS removes.
+  - **For C64d (REPORTED; not a line):** with the capture removed:
+    - the designated right home at 64 back is lifted about as at 32 back at the same training (within the reading's
+      rate ratio, about 0.85-0.9);
+    - no_accept stays near the ladder's D32 level.
+    - If C64d misses its interval with both holding, the loss is elsewhere (the answer, or the race's noise).
