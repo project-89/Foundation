@@ -1138,10 +1138,10 @@ that day (four spine extensions, `PermutationTest`, `L1Law`).
 
 ## (h) Added on 2026-11-07, after this survey
 
-Thirteen files. The first five and DepthLaw were each written by an agent from a spec, then reviewed and compiled
-again independently; StreamAddress, ChiralRing and ClockInvariance were written directly, and so were the four of
-2026-11-08 (AnswerChain, SnapshotEvaluation, RaceOrderCertificate, MouthCapture). All use standard axioms only (DESIGN
-11.204-11.206, 11.205 (b), 11.211, 11.214).
+Fourteen files. The first five and DepthLaw were each written by an agent from a spec, then reviewed and compiled
+again independently; StreamAddress, ChiralRing and ClockInvariance were written directly, and so were the five of
+2026-11-08 (AnswerChain, SnapshotEvaluation, RaceOrderCertificate, MouthCapture, AnswerHomeostasis). All use standard
+axioms only (DESIGN 11.204-11.206, 11.205 (b), 11.211, 11.214, 11.215).
 
 | file | answers | main statements |
 |---|---|---|
@@ -1158,6 +1158,7 @@ again independently; StreamAddress, ChiralRing and ClockInvariance were written 
 | `SnapshotEvaluation` (e06e34063) | 11.214 (the frozen evaluation: whole-unit noise) | `evalAcc_mean`, `evalAcc_mean_ge` (the evaluation's expectation is the units' mean expected share: AnswerChain's share at the snapshot, in expectation); `unit_variance_le` (a share in [0, 1]: variance ≤ m(1 − m)); `evalAcc_variance_le`, `evalAcc_variance_le_quarter` (THE SNAPSHOT NOISE: independent units give variance ≤ (1/N²) Σ m_u(1 − m_u) ≤ 1/(4N)); `organism_sd_bound` (8 units at m = 0.8: standard deviation 0.14) |
 | `RaceOrderCertificate` (0ea0d779d) | 11.214 (the certificate in the organism's regime: neutral right home, floor wrong homes) | `gainAB_drop` (on the drop ramp g = 11/10 + (5/3) m); `floor_lead`; `drive_lead_of_gain_lead` (a gain lead γ is a drive lead D₀(k_lo γ − (k_hi − k_lo) 7/5)); `order_certificate`, `order_certificate_chain` (THE ORDER CERTIFICATE: accuracy ≥ q (P(lead ≥ γ) − n_W Φ(−ρ)); within 0.01-0.03 of measured on 4 of 6 tag-0 runs); `order_race_as_built` (lead 3/20: Φ(−ρ) ≤ 1/2500 per wrong home); `measured_L16_106_P160` (0.929 vs 0.945) |
 | `MouthCapture` (32c2942da) | 11.214 (the late erosion: over-trained filler slots take the recall through the mouth; C1's answer cap removes it) | `mouthDrive_norm_le`, `mouthDrive_norm_le_column` (through Hermitian answer couplings the mouth drives a slot by at most its answer norm times the mouth's); `capped_slot_held_out`, `column_capped_held_out`, `capped_slot_held_out_by_winner` (THE READ CERTIFICATE: Hk + κM ≤ r_th 8 (P − LIT) holds a capped slot out, at any training length); `held_out_response` (below r_th the response is at most linear, r I ≤ h), `slotPush_norm_le`; `mouthDrive_rank_one`, `slot_lights_of_drive`, `rank_one_lights` (THE CAPTURE: drive a‖u_k‖ω, unbounded in a); `organism_capture` (as built: column 8, overlap 7 lights against any winner up to power 10); `organism_held_out` (under C1's cap: a column of norm ≤ 2 is held out at winner power ≥ 7.35, mouth norm ≤ 12, key ≤ 4); `half_lt_rt`, `rt_gt`, `rt_lt` (r_th in (0.525, 0.53)) |
+| `AnswerHomeostasis` (0f329b0bb) | 11.215 (the closure arm: each hidden unit holds its coupling to the mouth under one bound, organism.py `answer_bound`) | `bound_col_le`, `bound_eq_of_le`, `boundFactor_pos`, `boundFactor_le_one` (after the bound every answer column is within κ; a column within it is untouched; the bound only shrinks, by a positive factor, so the stored action is kept); `cut_colSq` (exact: on a unit code the directional cut takes t (2 − t) |c^H a|² from a column's squared norm), `cut_col_le`, `shrink_col_le` (for 0 ≤ t ≤ 2 neither failure cut raises a column); `KeepsBound`, `keeps_bound_write`, `keeps_bound_cut`, `keeps_bound_shrink`, `keeps_bound_id`, `bounded_forever`, `bounded_any_schedule` (along any sequence of such steps, whichever steps write, every column stays within κ: the training length and the writes per trial, a filler's (D − 1)/16, never enter); `held_out_every_step`, `organism_held_out_every_step` (THE READ CERTIFICATE AT EVERY TRAINING LENGTH, with MouthCapture; at κ = 2 and the organism's measured inputs); `frobSq_le_of_cols` (n units within κ: squared block norm at most n κ²) |
 
 **Corrections to this atlas.**
 - (c) c8 "No file proves the race itself": `RaceLead` proves it for units with one shared law and a common inhibition

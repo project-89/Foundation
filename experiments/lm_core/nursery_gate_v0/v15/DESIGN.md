@@ -21271,3 +21271,109 @@ m back into the slot: unit k is driven by Σ_j conj(A_jk) m_j besides its key cu
     filler presentations per trial at depth).
   - L24 105 t1 is already high at P 96-160.
 - Tag 2 runs (all six launched; L16_106_t2 paused for C2 from 18:08); the full judge after tag 2.
+
+**11.215, Michael's decision: the closure arm is answer homeostasis; the 89 local commits are pushed (19:35; recorded
+20:22).**
+- Michael chose the recommendation that closed 11.214's C1 reading ("lets go with your recommendation"):
+  1. build the answer cap as a physical, local rule, in which each unit's coupling to the mouth saturates at a bound it
+     holds itself;
+  2. screen it with the twin, a smoke against the reference, the Gate and the guards;
+  3. run a new preregistered ladder, then C64d and C64f, on it.
+- The as-built ladder (11.214, FCXP0K) finishes as it was registered, as the baseline.
+- He also approved a push. Before pushing:
+  - origin was fetched, and the push was a fast-forward;
+  - the outgoing diff was scanned for keys (none found);
+  - result: claude/organism to origin main, 33eb6a340..0b69f2c53, 89 commits.
+  The approval is used.
+
+**11.215, the rule: ANSWER HOMEOSTASIS (organism.py option `answer_bound`, 45654cdfa; None = off, as built).**
+- **The rule.** Each hidden unit holds one budget κ on its total coupling to the mouth: ‖C[mouth, k]‖ ≤ κ over the 64
+  mouth units.
+  - After every learning write (`_write`, after body.py's coupling rules), a unit whose mouth column is above κ scales
+    that column, and its mirror row, by κ / norm. C stays Hermitian.
+  - This is multiplicative synaptic scaling. The direction is kept (the action the unit stores, and its phase); only
+    the strength saturates.
+  - Counter: answer_bounds (units scaled).
+- **Why only after the learning write.** It is the one place a column can grow:
+  - the failure cuts never raise a column: "directional" A ← A − t c (c^H A) with t = FAILURE_CUT (1 − confidence)
+    h ≤ 1/2, or 1 where a gate clears; "whole" A ← (1 − t) A;
+  - the key writes (dynamics.py, filing.py, keys.py) change only the sensory columns.
+- **Physics.** Local: the rule reads one unit's own couplings and one constant shared by every unit. There is no
+  address, no outcome and no per-memory decision. It is body.py's rule 3 (ENTRY_CAP = 6, the per-entry saturation
+  imposed after every write) at the level of the unit.
+- **κ = 2.0 is derived, not tuned.** MouthCapture.organism_held_out certifies a unit column of 2 at C1's measured
+  inputs:
+  - winner power at least 7.35 through 95% of recalls, mouth norm at most 11.92, filler key currents at most 4;
+  - (r_th · 8 (7.35 − 0.553) − 4) / 12 = 2.05.
+
+  C1's scaffold cap (block 3, columns 2.12) sat 6% above it. Target homes' columns stay near 0.76 (block median
+  1.08 under C1's cap), so the bound touches only over-trained slots.
+- **The arm.** FCXP0KH = FCXP0K + answer_bound 2.0 (d1215/fcxp0kh_r128.json, checked by run_1215a.sh to be FCXP0K plus
+  that one key). The Gate's config carries the same key.
+- **The audit.** studies/d1215_homeostasis/judge_c6h.py is judge_c6k.py (FCXP0K's forms and the in-use clause) plus
+  answer_bound 2.0. It FAILS an as-built run (answer_bound None), as checked on L16_106_t0.
+- **Unit check** (scratchpad d1215/unit_bound.py, working tree):
+  - a column of norm 5 is scaled to exactly 2, with direction cosine 1.000000000000;
+  - a column of 1.5 is untouched;
+  - max |C − C^H| = 0 and no other entry changes;
+  - with the option off, nothing changes.
+
+**11.215, Lean: AnswerHomeostasis.lean, the bound at every step of any training (20:22; standard axioms only, 12
+theorems).** Foundation/Rung0_Substrate/AnswerHomeostasis.lean (0f329b0bb), on MouthCapture, written directly and compiled in the
+integration worktree.
+- **The rule's bookkeeping.**
+  - `bound_col_le`: after the bound, every answer column is within κ.
+  - `bound_eq_of_le`: a column already within the bound is left exactly as it was.
+  - `boundFactor_pos`, `boundFactor_le_one`: the bound only shrinks a column, by a positive real factor, so the stored
+    action and its phase are kept.
+- **The cuts.**
+  - `cut_colSq` (exact): on a unit code, the directional cut takes t (2 − t) |c^H a|² from a column's squared norm.
+  - `cut_col_le`, `shrink_col_le`: for 0 ≤ t ≤ 2 neither failure cut raises a column. The organism's cuts have t ≤ 1.
+- **BOUNDED FOREVER.**
+  - `KeepsBound` and its cases: a write of any kind followed by the bound, a cut, a whole cut, a step that leaves the
+    block alone.
+  - `bounded_forever` (induction): along any sequence of such steps, every column stays within κ at every step.
+  - `bounded_any_schedule`: the same whichever steps write and whichever do not.
+  - The number of writes never enters the bound: neither the training length nor how often a unit is written per trial
+    (a filler's (D − 1)/16). So the depth does not enter either.
+- **THE READ CERTIFICATE AT EVERY TRAINING LENGTH.**
+  - `held_out_every_step`, composed with MouthCapture's `column_capped_held_out`: at every step, every unit is held out
+    of every recall that meets H_k + κ M ≤ r_th I.
+  - `organism_held_out_every_step`: at κ = 2 and the organism's measured inputs (`organism_held_out`), this holds for
+    every unit of every slot at every training length.
+- `frobSq_le_of_cols`: n units, each within κ, give a squared block norm of at most n κ² (2.83 for two units at κ = 2).
+- **What it does not prove.** The winner's power, the mouth's norm and the key currents are measured inputs. Whether they
+  stay in range at every depth is what H-READ measures (below). The loop below the threshold is still an estimate.
+- Registry: 8 nodes. Root flags: `.mathematics`, with receipts (`.unrooted`) where the statement names the organism's
+  code or numbers.
+
+**11.215, the twin and the first smoke (20:13; recorded 20:22).**
+- **The twin passed.** The suite (test_twin.py, test_harness_twin.py) ran on slim snapshot run-45654cdfa: 15 passed in
+  19.2 minutes (d1215/twin_1215.out). With answer_bound off, the build is bit-identical.
+  - One lane: L16_105_t2 was paused by PID from 19:49 to 20:08 (d1215/twin_1215.sh).
+  - A first attempt at 19:48 failed to collect: the snapshot then held only organism/, and the suite needs v15's
+    harness. The snapshot was completed from the same commit and the suite run again.
+  - Snapshots from here on carry lm_core/__init__.py, nursery_gate_v0 and organism, as 11.214's did.
+- **Smoke 1, at the twin's setting** (d1215/smoke_1215.sh: D4, 16 per combination, seed 105, checkpoints 8 and 12).
+  FCXP0KH was run against the twin's probed FCXP0K run at the same setting. The run JSON is identical in every field but
+  the config:
+  - eval 0.4141; checkpoints 0.3698 and 0.3099;
+  - training: contexts 0.973, targets 0.266, fillers 0.987.
+
+  The bound acted: answer_bounds 22, and the trained organism holds the three filler slots' units at 2.000 (four
+  exactly, two at 1.999), with every other unit at or below 0.95. At this size no decision flipped. That is not a null
+  arm, but the smoke does not show the rule changing behaviour. Smoke 2 (below) is at a setting where the as-built
+  filler columns pass the bound early.
+- **read_cert.py on smoke 1** (the tool's test; studies/d1215_homeostasis/read_cert.py):
+  - the replay of the run's own evaluation is identical (target 0.4141);
+  - H-BOUND holds: max column 2.0000, the 4 units at the bound all filler units;
+  - 238 owner recalls: no filler lit in any of them, and no other slot lit at a window's end;
+  - the per-recall certificate, unit by unit (each filler unit's own key current at the recall's target and its own
+    column), covers 0.996 of them; the smallest margin is −0.19;
+  - the looser pairing (the largest key current with the largest column) covers 0.979;
+  - inputs: winner power 6.33 (5%) and 7.15 (median); mouth norm 9.45 (95%) and 9.57 (max); filler key currents up to
+    5.48.
+  - So at D4 the certificate covers nearly every recall without the bound being needed to stop a capture.
+- **Smoke 2** (d1215/smoke2_1215.sh, from 20:14, on snapshot run-d2811dae3): FCXP0KH at CV_D16_P48_105's setting (D16,
+  48 per combination, seed 105, tag 0), against the as-built CV run (0.435). It carries PROBE_FINAL_PKL and PROBE_CERT,
+  so it also tests the in-process certificate.
