@@ -21828,3 +21828,70 @@ d1215/gate_ks_score.txt, d1215/gate_ks_c6s.txt).**
   - The gain touches every write, so the trajectories differ from the rescale's. No rung moves.
 - **By the amendment's rule the ladder runs FCXP0KS** (d1215/arm.txt: KS, run-4d4a32cce, runs_ks). L32_105_t0 started
   at 00:58, then L32_106_t0, the K = 32 guards on 105-106, D24 and D16 on tag 0, and so on, exactly as preregistered.
+
+**11.214, THE AS-BUILT LADDER IS COMPLETE: the full judge (the last run ended 02:23; recorded 04:06; scratchpad
+d1214/judge_full.txt and post_L*_t*.txt).** This is the baseline (19:35); 11.215's arm is measured against it.
+- **The runs.** All 18 runs are valid at every checkpoint (the judge left none out), and judge_c6k passes on each.
+  - Cell means at P 24, 48, 96, 160 and 256:
+    - D16: 0.325, 0.461, 0.768, 0.831, 0.842;
+    - D24: 0.290, 0.395, 0.746, 0.717, 0.846;
+    - D32: 0.285, 0.429, 0.766, 0.860, 0.816.
+  - The last four runs: L32_105_t2 0.940, L32_106_t2 0.880, L24_106_t2 0.846, L16_106_t2 0.779. Earlier: L24_105_t2
+    0.927, L16_105_t2 0.867.
+- **The fit:** A 0.867, k 3.02, c 5.84, β 0.115 (90% interval −0.088 to 0.307); χ²/dof 1.93 on 11 dof.
+  - P*(D; 0.80): 115, 121 and 125 per combination at D 16, 24 and 32.
+  - At 64: 135 (interval 109-171).
+- **11.214's lines:**
+  - **H-STRUCT FAILS.** χ²/dof (≤ 2) and |A32 − A16| = 0.047 (≤ 0.06) hold. The free shifts do not rise with D: c16
+    5.79, c24 6.07, c32 5.87, so +0.48 then −0.49 per doubling.
+  - **H-EXP FAILS:** β_acc 0.115 against β_rows 0.528.
+  - **H-LINK1 HOLDS:** storage 0.97-0.99.
+  - **H-LINK2 FAILS:** the x_read ratio is 0.86, 0.84 and 0.87 against the line's [0.85, 1.10]; D24 misses by 0.01.
+  - **H-LINK3 HOLDS.**
+  - **H-LINK4 FAILS:** the step win is 0.986 (≥ 0.98), but |top − winner| = 0.044 (> 0.04).
+  - **H-LINK5 FAILS:** the q spread is 0.283 (> 0.06). Accuracy on u has a depth coefficient of +0.036 per doubling,
+    within ±0.06.
+  - **CV HOLDS:** the pairs differ by −0.167, −0.086, +0.031 and +0.034, mean −0.047.
+  - **RETRODICTION FAILS:** d1201's 64-back runs at 96 per combination scored 0.563 against a predicted 0.710
+    (interval 0.609-0.812).
+  - **Guards.**
+    - The Gate s holds (18:20, 20 of 20 rung lines).
+    - **The K = 32 guard FAILS, 3 of 4 at 0.90:** 105 0.858 (contexts 0.772), 106 0.997, 107 0.978, 108 1.000 (contexts
+      1.000 on 106-108).
+  - **P_c as built = 136**, with C64d's mean predicted 0.802 (interval 0.737-0.866). It is not launched: the as-built
+    ladder is the baseline, and the closure arm is 11.215's (19:35).
+  - **REPORTED:** DepthLaw.depth_law's accuracy bound is 0.000 at every depth at the measured constants, against
+    measured 0.82-0.85.
+    - The constants: a_R 0.78-0.80, b_R −0.92 to −0.93, m_R about 0, m_W −0.91 to −0.97, n_W 13.6-15.8, q 0.83-0.87.
+    - The theorem's sufficient condition is not met at the organism's operating point, so it certifies nothing there.
+- **11.215's arm lines, scored on the as-built ladder for comparison.** These are not 11.214's lines.
+  - **H-SLIP** (cell mean of the owners' slip over P 208-256 at most 0.05): the means are 0.087, 0.127 and 0.161 at
+    D16, D24 and D32 (runs 0.047-0.116, 0.094-0.180, 0.121-0.204). It fails at every depth, and the slip grows with
+    depth.
+  - **H-HOLD** (each cell's P256 at least its P160 − 0.03): +0.011 at D16 and +0.129 at D24 hold; D32 fails at −0.044.
+- **Reading.**
+  - As built, accuracy at 256 per combination barely depends on depth over 16-32: β's interval includes 0.
+  - The 16-32 law does not carry to 64 as built: the fit misses the 64-back runs by 0.15.
+  - The late slip grows with depth. That is the erosion 11.215's bound is built to remove.
+- **Amendments: none.** 11.215's law lines are 11.214's and stay as written; none is amended on these results. When
+  this was recorded, one 11.215 result had been read (S_K32_105 on FCXP0KS, next entry) and no ladder checkpoint.
+
+**11.215, the first K = 32 guard on FCXP0KS: the late decline is gone on 105 (04:00; recorded 04:06).**
+- S_K32_105 on FCXP0KS (512 per combination, 128 registers, bank 768; 3.0 hours):
+  - target **1.000** and contexts **1.000** (as built 0.858 and 0.772);
+  - nulls 0.234 (shuffled) and 0.251 (frozen);
+  - memories per target 15 and 16 (as built 24 and 18);
+  - 84 slots in use (as built 93);
+  - context depressions 342 (as built 1,326).
+- **The training share by eighths:** 0.792, then 1.000 for all seven later eighths. As built the last eighth was 0.928.
+  This is the late decline that 11.214's entry (21:40) predicted the bound removes, there for FCXP0KH, under the
+  guard's line as written.
+- judge_c6s passes (65,536 in-use checks, no mismatch).
+- **The guard line holds on 105:**
+  - target at least max(0.90, 0.858 − 0.05) = 0.90;
+  - nulls at most 0.40;
+  - contexts at least 0.95;
+  - at most 16 memories per target.
+- context_world_k records no answer-gain counters, so this run does not show how often the gain acted. The ladder's
+  runs do (H-BOUND reads answer_gain_cut).
+- S_K32_106 has run since 01:42 and S_K32_107 since 04:01. S_K32_108 is next in the driver's order.
