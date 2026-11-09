@@ -22312,3 +22312,49 @@ pair_1215.py).**
   - The per-recall run (queued on this run and L16_106_t0, after 105's pair) scores the certificate both ways. It does
     not change the preregistered line. It says whether the fall is a second slot sharing the recall (a smaller budget
     in the certificate, not a weaker hold on the fillers) or weak recalls.
+
+**11.215, why the read certificate covers fewer recalls at 24 back: copies of one answer light together (09:57; post
+hoc, development, no line; written before any 32-back run finished; scratch d1215/cert_detail: run_probe.py is
+read_cert.py unchanged plus per-recall fields, analyze2.py, colit_law.py).**
+- **The per-recall certificate** on the four tag-0 runs at 16 and 24 back. The replays are identical, and the line's
+  certified shares are reproduced exactly: 0.990, 0.988, 0.946, 0.887.
+
+  | | D16 105 | D16 106 | D24 105 | D24 106 |
+  |---|---|---|---|---|
+  | owner recalls | 191 | 169 | 185 | 177 |
+  | a second slot lit at the winner's weakest moment | 0 | 0 | 8 | 18 |
+  | certified without it | 0.990 | 0.988 | 0.989 | 0.987 |
+  | certified with it | — | — | 0.000 | 0.000 |
+  | total lit power with it (range) | — | — | 4.60-5.11 | 4.34-5.02 |
+
+  - Every one of the 26 is right, and in none does a filler light.
+  - The lit slots beside the winner are the target's own memories that answer the same class elsewhere in the
+    evaluation (copies): 40 of 40 on 105 and 45 of 46 on 106. One unit carries them on 105: (class 0, target 8), with 6
+    copies. Two carry them on 106: (0, 9) with 5 or 6, and (2, 9) with 2. In 3 of 106's recalls the first winner went
+    out (power 0.27-0.33) while a copy held the answer.
+  - Those units have the largest families in the run: 6 homes answering (0, 8) on 105 (the others 2-3), and 5 answering
+    (0, 9) on 106 (the others 1-5). The copies are FamilySpread's extra homes (`extra_le_harmful`: each one paid for by
+    a harmful mark).
+- **Scoring with the whole lit-only inhibition does not recover them:** 0.946 and 0.887 either way.
+  - Each lit register adds only its power above LIT. Copies that share a recall inhibit each other down, so the total
+    falls from 6.7-7.8 (one copy lit) to 4.3-5.1.
+  - The certificate needs at least 6.1-6.7 at these recalls' inputs (left side 25.4-28.2 over r_th 8).
+- **The symmetric steady state** (colit_law.py). n copies of 2 units, each at drive h, satisfy h = φ_I(r) with
+  I = 8 (n − 1)(2r² − LIT), and h is fixed by the unit's own single-copy power.
+  - The predicted total lit power falls from the single copy's to about 4-5 as soon as n = 2, and stays near there for
+    any n.
+  - Against the measurement: 105's unit (0, 8): 4.97 at n = 6, against 4.60-5.11 measured. 106's: 3.65 (n = 5) and 3.96
+    (n = 2), against 4.34-5.02 and 4.36-4.74. So the law gives the collapse and its independence of n, and
+    underestimates the total by 10-35% on 106; real copies are not symmetric.
+- **So at 24 back, H-READ's coverage is limited by the family size (memory formation), not by the fillers, the bound or
+  the mouth.**
+  - The line's named lever, a smaller κ, would need κ ≤ (r_th 8 T − H)/M ≈ (4.2 × 4.3 − 5)/11.6 ≈ 1.1 to certify these
+    recalls, about half of 2.0.
+  - The lever the mechanism names is fewer copies (FamilySpread: marks confined to the answer class keep the fold
+    bound), or copies that do not light together.
+- **Expected at 32 back** (development, from the mechanism, before any 32-back result is read):
+  - on each seed, co-lit recalls at least as common as at 24 back (at least 4% on 105 and 10% on 106);
+  - recalls without co-lighting certified at the 16-back level (at least 0.97);
+  - so the certified share at most the 24-back value plus 0.02.
+  - If that holds across the cells, H-READ's trend clause (D32 at least D16 − 0.05 on each seed) fails as
+    preregistered. By this entry it would fail through copies sharing the recall, with every owner recall right.
