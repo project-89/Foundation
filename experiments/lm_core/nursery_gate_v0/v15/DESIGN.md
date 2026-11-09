@@ -22019,3 +22019,16 @@ registry nodes).**
   - A run near that line would say the fillers need a population rule, not a stronger cap.
 - **Scope:** steady states, one action at a time; the mouth's response γ is an input; units couple only through the
   mouth; no noise and no race.
+
+**11.215, the second K = 32 guard on FCXP0KS holds (04:45; recorded 04:46).**
+- S_K32_106 (3.05 hours):
+  - target **1.000** and contexts **1.000** (as built 0.997 and 1.000);
+  - nulls 0.253 (shuffled) and 0.243 (frozen);
+  - memories per target 12 and 14 (as built 13 and 14);
+  - 77 slots in use (as built 87);
+  - context depressions 308 (as built 675).
+- The training share by eighths is 0.775, then 0.999-1.000. As built it dipped to 0.969 at the sixth eighth.
+- judge_c6s passes (65,536 in-use checks, no mismatch).
+- The line holds on 106: target at least max(0.90, 0.997 − 0.05) = 0.947; nulls at most 0.40; contexts at least 0.95;
+  at most 16 memories per target.
+- Two of four guards are in. S_K32_107 has run since 04:01 and S_K32_108 since 04:45.
