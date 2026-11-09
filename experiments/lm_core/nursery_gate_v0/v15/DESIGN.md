@@ -22265,3 +22265,50 @@ pair_1215.py).**
 clause: it was "at least 0.90 on 4 of 4" (11.214, Guards (S)). So its verdict was complete as written. The as-built
 runs it judged would break 11.215's clause (24 and 18 memories on 105, 17 on 108's target 32), which 11.215 took from
 the older K = 32 lines (11.164's, from d346's E3).
+
+**11.215, the fourth ladder run: L24_106_t0 on FCXP0KS (09:21; recorded 09:25; scratchpad d1215/post_L24_106_t0.txt,
+pair_1215.py).**
+- **Result:** target **0.997**, contexts 1.000, fillers 0.999; nulls 0.253 (shuffled) and 0.268 (frozen); 81 slots in
+  use. Every checkpoint is valid (44-81 in use, nulls 0.237-0.268, contexts 1.000, fillers at least 0.999).
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.323 | 0.326 | 0.807 | 0.734 | 0.727 |
+  | soft (FCXP0KS) | 0.323 | 0.557 | 0.685 | 0.987 | 0.997 |
+
+  - no_accept at P96, P160 and P256: 42, 217 and 4,555 as built; 43, 154 and 1,056 soft.
+  - Context depressions 883 → 432; slots in use 69 → 81; recruits new/existing 39/70 → 50/90.
+  - The soft run is behind at P96 (0.685 against 0.807), reaches 0.987 by P160 and does not erode (as built fell from
+    0.807 to 0.727).
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.985, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (26 filler units at it; contexts at most 1.809, targets 1.585). The gain cut 184,800.
+  - H-READ: 177 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.887**
+    (lowest margin −26.76).
+  - H-SLIP: late slip 0.000. H-HOLD: 0.987 at P160, 0.997 at P256.
+  - PHYSICS: judge_c6s passes (102,400 in-use checks; 2 mismatches, both corrected from the traces before the race).
+- **The D24 cell (seeds 105 and 106, tag 0):** 0.987 and 0.997 at P256; certified 0.946 and 0.887; no filler lit 1.000
+  and 1.000.
+- **H-READ's inputs against depth** (one run per seed and depth so far):
+
+  | | D16 105 | D16 106 | D24 105 | D24 106 |
+  |---|---|---|---|---|
+  | certified share | 0.990 | 0.988 | 0.946 | 0.887 |
+  | smallest margin | −3.60 | −4.56 | −25.04 | −26.76 |
+  | winner power, 5th percentile (P_5) | 7.88 | 7.54 | 6.55 | 1.07 |
+  | winner power, median | 8.32 | 7.94 | 8.04 | 7.50 |
+  | mouth norm, 95th percentile | 11.40 | 11.38 | 11.58 | 11.56 |
+  | another slot lit at the recall's end | 0.011 | 0.041 | 0.168 | 0.350 |
+
+  - On 106 the certified share fell 0.10 from D16 to D24. The trend clause allows 0.05 from D16 to D32. If the D32
+    cells follow, H-READ's trend clause fails on both seeds.
+  - The weakest winners now sit near the lit threshold (P_5 1.07 against LIT 0.553), and a third of the recalls end
+    with a second slot lit. Every owner recall is still right, and no filler lights.
+  - MouthCapture's certificate (`column_capped_held_out`) takes any inhibition I. read_cert uses the winner's alone
+    (`capped_slot_held_out_by_winner`, I = 8 (P − LIT)). The substrate's lit-only inhibition on an unlit unit is 8 × the
+    summed lit power of every lit register (substrate.py lateral_inhibition). So with a second slot lit, the line's
+    budget is below the inhibition the fillers actually receive.
+  - The per-recall run (queued on this run and L16_106_t0, after 105's pair) scores the certificate both ways. It does
+    not change the preregistered line. It says whether the fall is a second slot sharing the recall (a smaller budget
+    in the certificate, not a weaker hold on the fillers) or weak recalls.
