@@ -22626,3 +22626,31 @@ pair_1215.py). The first tag-1 run matches tag 0.**
   - PHYSICS: judge_c6s passes (69,632 in-use checks, no mismatch).
 - **Families:** memories per target 12 and 9; homes answering each unit right 4, 4, 3, 3, 2, 2, 2, 1 (no unit at 5 or
   more; another slot lit at the end is low, so no per-recall certificate was run).
+
+**11.215, the eighth ladder run: L24_105_t1 on FCXP0KS (14:16; recorded 14:17; scratchpad d1215/post_L24_105_t1.txt,
+pair_1215.py). It matches tag 0, and one unit has 6 homes; a per-recall expectation is written before its check.**
+- **Result:** target **0.995**, contexts 1.000, fillers 1.000; nulls 0.208 (shuffled) and 0.253 (frozen); 64 slots in
+  use. Every checkpoint is valid (42-64 in use, nulls 0.208-0.258, contexts and fillers 1.000).
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.344 | 0.484 | 0.620 | 0.721 | 0.831 |
+  | soft (FCXP0KS) | 0.279 | 0.500 | 0.964 | 0.990 | 0.995 |
+
+  - no_accept at P96, P160 and P256: 57, 390 and 5,787 as built; 43, 226 and 1,923 soft.
+  - Sibling failures 150 → 120; context depressions 830 → 277; slots in use 60 → 64.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.997, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (26 filler units at it; contexts at most 1.814, targets 1.605). The gain cut 183,264.
+  - H-READ: 190 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.942**
+    (lowest margin −26.1); P_5 6.46, M_95 11.61; another slot lit at the recall's end 0.063.
+  - H-SLIP: late slip 0.001. H-HOLD: 0.990 at P160, 0.995 at P256.
+  - PHYSICS: judge_c6s passes (102,400 in-use checks, no mismatch).
+- **Families:** memories per target 14 and 10; homes answering each unit right: 6 on (3, 8), then 4, 4, 3, 2, 2, 2, 1.
+- **Expectation, written before the per-recall check** (development, no line; from the 11:03 pattern, co-lighting
+  only where some unit has 5 or more homes):
+  - some recalls have a copy co-lit at the winner's weakest moment (L24_105_t0, largest unit 6 homes: 8 of 185);
+  - more than half of them are recalls of unit (3, 8), the 6-home unit;
+  - most of the uncertified recalls (about 11) are co-lit ones.
+  - If the co-lit recalls fall elsewhere, family size alone does not say where copies co-light.
