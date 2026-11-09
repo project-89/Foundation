@@ -22457,3 +22457,30 @@ pair_1215.py). Tag 0 is complete at every depth; the 09:57 expectation fails on 
   - On tag 0, H-READ's trend clause reads D32 − D16 = −0.004 (105) and −0.020 (106), inside its 0.05.
   - Every soft run ends at 0.987-0.997. Depth shows in the learning phase (P48: 0.65 mean at 16 back, 0.59 at 24 back,
     0.46 at 32 back), which is where the law's shifts are read.
+
+**11.215, the per-recall certificate at 32 back, and the family sizes behind co-lighting (11:03; post hoc, development, no
+line; scratch d1215/cert_detail).**
+- **At 32 back no recall has a second slot lit at the winner's weakest moment:** 0 of 214 (105) and 0 of 188 (106).
+  Six recalls on each seed end with a same-class copy lit.
+  - The uncertified recalls (3 and 6) are single-winner recalls whose winners are weaker (P_rec 5.66-7.16, against a
+    median of 7.94-8.07).
+  - Counting the whole lit-only inhibition changes nothing (0.986 and 0.968 either way).
+- **Homes answering each unit right in the evaluation** (largest first), against the recalls with copies co-lit at the
+  winner's weakest moment:
+
+  | run | homes per unit | co-lit recalls |
+  |---|---|---|
+  | L16_105_t0 | 4, 4, 3, 3, 3, 2, 2, 1 | 0 of 191 |
+  | L16_106_t0 | 4, 4, 4, 4, 3, 3, 3, 2 | 0 of 169 |
+  | L24_105_t0 | 6, 3, 3, 2, 2, 2, 2, 2 | 8 of 185 |
+  | L24_106_t0 | 5, 5, 4, 4, 4, 3, 2, 1 | 18 of 177 |
+  | L32_105_t0 | 4, 4, 4, 3, 2, 2, 2, 1 | 0 of 214 |
+  | L32_106_t0 | 4, 3, 3, 3, 2, 2, 2, 2 | 0 of 188 |
+
+  - Co-lighting appears only in the two runs where some unit has 5 or more homes. On 106 at 24 back it also appears on a
+    2-home unit, (2, 9).
+  - This is suggestive, from six runs. The family-size law the atlas lists as open (families with fading marks) would
+    say when a unit's family reaches that size; CoLitCopies says what its copies do to the read once they light
+    together.
+- **For H-READ:** the coverage lost at 24 back on tag 0 is the share of recalls in units with large families. Tags 1-2
+  will show whether such families recur at any depth.
