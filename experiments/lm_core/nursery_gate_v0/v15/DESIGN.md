@@ -21250,3 +21250,24 @@ m back into the slot: unit k is driven by Σ_j conj(A_jk) m_j besides its key cu
 - **Scope:** steady states of one unit (DrivenLighting's), no noise, no transient race. The winner's power and the
   mouth's norm are measured inputs. The loop below the threshold is bounded, not solved; its linear stability (the
   slots' Σ a²/I against the winner's restoring rate) is an estimate, not a theorem.
+
+**11.214, tag 1 complete and the Gate guard holds (18:20).**
+- **The Gate** (seeds 101-104, life and controls, 2 workers; d1213/gate_s_score.txt): R1-R5 PASS on 4 of 4 seeds (20
+  of 20 rung lines). Life: A 1.000 and A after B 1.000 on every seed; controls frozen A 0.220, shuffled A 0.236 (means).
+  The K = 32 guards follow (S_K32_105 from 18:19).
+- **Tag 1** (every run C6K PASSES; scratchpad d1214/post_*.txt):
+
+  | run | final evaluation | owners' slip, all serving homes: P 96-160 → 160-208 → 208-256 |
+  |---|---|---|
+  | L16 105 t1 | 0.823 | 0.058 → 0.074 → 0.086 |
+  | L16 106 t1 | 0.917 | 0.051 → 0.095 → 0.088 |
+  | L24 105 t1 | 0.831 | 0.132 → 0.130 → 0.102 |
+  | L24 106 t1 | 0.859 | 0.089 → 0.119 → 0.107 |
+  | L32 105 t1 | 0.805 | 0.108 → 0.217 → 0.155 |
+  | L32 106 t1 | 0.849 | 0.064 → 0.094 → 0.148 |
+
+  - The slip rises from P 96-160 to the late windows on 5 of 6 runs: the mean goes 0.084 → 0.114.
+  - The late slip is highest at D32 (0.148-0.155, against 0.086-0.088 at D16), as the filler mechanism predicts (more
+    filler presentations per trial at depth).
+  - L24 105 t1 is already high at P 96-160.
+- Tag 2 runs (all six launched; L16_106_t2 paused for C2 from 18:08); the full judge after tag 2.
