@@ -22603,3 +22603,26 @@ certificate is the theorem that prices them, so it takes the read certificate's 
     to hold.
   - If PG-RACE fails while PG-OUT holds, the certificate does not cover K = 32. That is reported as a gap in the
     physics, for Michael's ruling; no line is amended.
+
+**11.215, the seventh ladder run: L16_105_t1 on FCXP0KS (13:48; recorded 13:50; scratchpad d1215/post_L16_105_t1.txt,
+pair_1215.py). The first tag-1 run matches tag 0.**
+- **Result:** target **0.995**, contexts 1.000, fillers 1.000; nulls 0.203 (shuffled) and 0.263 (frozen); 62 slots in
+  use. Every checkpoint is valid (38-62 in use, nulls 0.203-0.281, contexts and fillers 1.000).
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.370 | 0.464 | 0.784 | 0.695 | 0.823 |
+  | soft (FCXP0KS) | 0.339 | 0.617 | 0.964 | 0.984 | 0.995 |
+
+  - no_accept at P96, P160 and P256: 22, 62 and 2,049 as built; 30, 49 and 519 soft.
+  - Sibling failures 216 → 128; context depressions 673 → 273; slots in use 64 → 62.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.986, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (18 filler units at it; contexts at most 1.816, targets 1.704). The gain cut 122,613.
+  - H-READ: 191 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.990**
+    (lowest margin −2.53); P_5 7.57, M_95 11.53; another slot lit at the recall's end 0.042.
+  - H-SLIP: late slip 0.000. H-HOLD: 0.984 at P160, 0.995 at P256.
+  - PHYSICS: judge_c6s passes (69,632 in-use checks, no mismatch).
+- **Families:** memories per target 12 and 9; homes answering each unit right 4, 4, 3, 3, 2, 2, 2, 1 (no unit at 5 or
+  more; another slot lit at the end is low, so no per-recall certificate was run).
