@@ -21812,3 +21812,19 @@ FCXP0KS first (00:37-00:41; recorded 00:41).**
   - **What stays open.** Michael has not ruled on the rescale or on the gain. The gain has the bells' form and is a
     flow (Lean), so it is the stronger candidate for physics. He can reverse the switch, and the ladder would then run
     FCXP0KH, at the cost of the runs already made.
+
+**11.215, BOTH GATES HOLD; THE LADDER RUNS FCXP0KS (00:58; recorded 00:59; d1215/gate_h_score.txt,
+d1215/gate_ks_score.txt, d1215/gate_ks_c6s.txt).**
+- **The Gate h (FCXP0KH, the rescale; 00:36-00:47): R1-R5 pass on 4 of 4 seeds (20 of 20 rung lines).**
+  - Every life and control number equals FCXP0K's Gate s exactly (11.214): life A, A after a restart, B and A after B
+    all 1.0; revision new 1.0, others 0.0; chain direct 0.10, 0.01, 0.10 and 0.45, hop 1.0; controls frozen A
+    0.19-0.24, shuffled A 0.19-0.31, shuffled B 0.21-0.42.
+  - So in the Gate's world the rescale changes no outcome.
+- **The Gate ks (FCXP0KS, the gain; 00:47-00:58): R1-R5 pass on 4 of 4 seeds (20 of 20 rung lines).**
+  - Life A, A after a restart, B and A after B all 1.0; revision new 1.0, others 0.0 (and after a restart new 1.0,
+    old 0.0); chain direct 0.06, 0.03, 0.14 and 0.30, hop 1.0.
+  - Controls: frozen A 0.19-0.24, shuffled A 0.09-0.41, shuffled B 0.08-0.34.
+  - judge_c6s passes on the four Gate lives (1,930 in-use checks each, no mismatch).
+  - The gain touches every write, so the trajectories differ from the rescale's. No rung moves.
+- **By the amendment's rule the ladder runs FCXP0KS** (d1215/arm.txt: KS, run-4d4a32cce, runs_ks). L32_105_t0 started
+  at 00:58, then L32_106_t0, the K = 32 guards on 105-106, D24 and D16 on tag 0, and so on, exactly as preregistered.
