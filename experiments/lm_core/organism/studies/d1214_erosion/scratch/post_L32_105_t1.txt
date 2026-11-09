@@ -1,0 +1,43 @@
+required forms: {'evidence_address': 'lit', 'split_recency': 'unit', 'split_records': False, 'split_inherit': False, 'merge': False, 'context_learning': 'eligibility', 'context_mode': 'gain', 'gain_split': 'sibling', 'gain_rule': 'bar', 'imprint': 'recruited', 'row_rule': 'delta', 'row_fail': 'sure', 'sibling_recency': True, 'recruit_exclude': 'marked', 'born_open': True, 'first_sure': True, 'surprise_tau': 8.0, 'recency_period': 6, 'read_pool': 2.0, 'read_floor': 3.0, 'read_floor_source': 'thermal', 'read_value': 'hard', 'recency_break': 'clip', 'write_gate': 'bells', 'gate_sharpness': 4.0, 'family_credit': 'answer', 'drift_step': 'rate', 'read_pool_prior': 0.0, 'adapt_clock': 0.3333333333333333, 'in_use_source': 'trace'}
+| run | forms | in use | |
+|---|---|---|---|
+| L32_105_t1.json | ok | 135168 checks, no mismatch | ok |
+C6K PASSES: every audited run has FCXP0K's physical forms, and the race read 'in use' as the slots' own key traces at every learning search
+c6k rc 0
+== churn
+L32_105_t1.json: depth 32, W 24; units held 8/8; loss episodes 5; share of held time down 0.098
+  unit (0,8): first held at P 132.3125  loss episodes 1: P 176-238
+  unit (0,9): first held at P 68.375  loss episodes 0: 
+  unit (1,8): first held at P  65.0  loss episodes 0: 
+  unit (1,9): first held at P 73.0625  loss episodes 0: 
+  unit (2,8): first held at P 100.5625  loss episodes 0: 
+  unit (2,9): first held at P 69.375  loss episodes 0: 
+  unit (3,8): first held at P 117.75  loss episodes 2: P 149-160, P 238-246
+  unit (3,9): first held at P 66.1875  loss episodes 2: P 184-218, P 231-end
+== cascade_ladder
+== L32_105_t1 (D 32; eval 0.805)
+  training by sixteenths [0.22, 0.27, 0.38, 0.42, 0.61, 0.68, 0.79, 0.72, 0.92, 0.79, 0.7, 0.64, 0.7, 0.74, 0.75, 0.8] | largest fall 0.28
+  owners 8; errors 1501: cue-mate 205, right home wrong 373, other homes 923
+  P(own wrong | prev stolen) 0.407 (n 140), | own right 0.128 (n 1450), | own wrong 0.387 (n 333)
+  victim loop 3.02; stolen-to-right 3.17
+  own-class wrong by sixteenth [18, 26, 29, 28, 28, 27, 12, 23, 5, 22, 34, 31, 29, 26, 22, 13]
+  stolen wins by sixteenth     [82, 62, 30, 6, 8, 11, 7, 2, 1, 2, 10, 8, 4, 2, 1, 1]
+| run | D | eval | largest fall | victim loop | stolen-to-right | cue-mate errors | right home wrong | other |
+|---|---|---|---|---|---|---|---|---|
+| L32_105_t1 | 32 | 0.805 | 0.28 | 3.02 | 3.17 | 205 | 373 | 923 |
+== eval_winners
+| run | P | eval | owner wins (eval) | owner right | others right | owner wins (training, 16 P before) |
+|---|---|---|---|---|---|---|
+| L32_105_t1 | 24 | 0.232 | 0.28 | 0.29 | 0.21 | 0.12 |
+| L32_105_t1 | 48 | 0.531 | 0.45 | 0.64 | 0.44 | 0.28 |
+| L32_105_t1 | 96 | 0.763 | 0.57 | 0.87 | 0.63 | 0.56 |
+| L32_105_t1 | 160 | 0.872 | 0.57 | 0.93 | 0.80 | 0.55 |
+| L32_105_t1 | 256 | 0.805 | 0.53 | 0.93 | 0.67 | 0.59 |
+== answer_chain 0.15
+== L32_105_t1.json (D 32; eval 0.805)
+  | P | own trials | q measured | e (slip) | w (persist) | q* | P(wrong | wrong, wrong) | P(wrong | right, wrong) |
+  | 0-48 | 234 | 0.504 | 0.439 | 0.527 (n 112) | 0.519 | 0.61 (n 57) | 0.51 (n 45) |
+  | 48-96 | 558 | 0.711 | 0.197 | 0.506 (n 160) | 0.715 | 0.52 (n 82) | 0.49 (n 76) |
+  | 96-160 | 937 | 0.859 | 0.108 | 0.336 (n 134) | 0.860 | 0.47 (n 45) | 0.27 (n 89) |
+  | 160-208 | 715 | 0.719 | 0.217 | 0.447 (n 199) | 0.718 | 0.55 (n 85) | 0.37 (n 114) |
+  | 208-256 | 730 | 0.786 | 0.155 | 0.432 (n 155) | 0.786 | 0.49 (n 70) | 0.39 (n 85) |

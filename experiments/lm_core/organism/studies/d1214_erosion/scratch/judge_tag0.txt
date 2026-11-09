@@ -1,0 +1,25 @@
+/Users/parzival/.pyenv/versions/3.11.2/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:4671: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = subtract(b, a)
+11.214: the depth law's ladder
+L16 seed 105 tag 0: P24 0.302, P48 0.602, P96 0.779, P160 0.859, P256 0.857
+L16 seed 106 tag 0: P24 0.336, P48 0.453, P96 0.844, P160 0.945, P256 0.810
+L24 seed 105 tag 0: P24 0.273, P48 0.466, P96 0.734, P160 0.604, P256 0.885
+L24 seed 106 tag 0: P24 0.323, P48 0.326, P96 0.807, P160 0.734, P256 0.727
+L32 seed 105 tag 0: P24 0.354, P48 0.432, P96 0.758, P160 0.828, P256 0.602
+L32 seed 106 tag 0: P24 0.273, P48 0.312, P96 0.826, P160 0.906, P256 0.818
+cells (D, P): mean accuracy over runs (n): (16,24) 0.319 (2); (16,48) 0.527 (2); (16,96) 0.811 (2); (16,160) 0.902 (2); (16,256) 0.833 (2); (24,24) 0.298 (2); (24,48) 0.396 (2); (24,96) 0.771 (2); (24,160) 0.669 (2); (24,256) 0.806 (2); (32,24) 0.314 (2); (32,48) 0.372 (2); (32,96) 0.792 (2); (32,160) 0.867 (2); (32,256) 0.710 (2)
+THE FIT: A 0.847, k 3.51, c 5.54, beta 0.373; chi2/dof 1.66 (11 dof)
+  beta 90% interval [0.269, 0.433] (2000 resamples)
+  P*(16; 0.80) = 93 [71, nan]
+  P*(24; 0.80) = 109 [79, nan]
+  P*(32; 0.80) = 121 [85, nan]
+  P*(64; 0.80) = 156 [103, nan]
+  P*(128; 0.80) = 203 [124, nan]
+H-STRUCT: chi2/dof 1.66; shifts c16 5.49 c24 5.89 c32 5.86 (monotone False; per doubling 0.69 and -0.08); |A32 - A16| 0.030: FAILS
+H-EXP: beta_acc 0.373, beta_rows 0.495: HOLDS
+links by depth (last valid checkpoint, mean over runs): D16: storage 0.99, x_read ratio 0.86, s2 0.107, sigma_m 0.24 vs 0.20, u 0.64; D24: storage 0.99, x_read ratio 0.83, s2 0.088, sigma_m 0.22 vs 0.22, u 0.51; D32: storage 0.99, x_read ratio 0.89, s2 0.084, sigma_m 0.24 vs 0.25, u 0.54
+certificate inputs by depth (last valid checkpoint, mean over runs; REPORTED, 11.214's amendment after the Lean review): D16: a_R +0.82 (b_R -0.94), m_R +0.11, m_W -1.01, n_W 15.8, q 0.85, Lean bound 0.000 vs measured 0.833; D24: a_R +0.81 (b_R -0.94), m_R -0.04, m_W -0.93, n_W 15.2, q 0.81, Lean bound 0.000 vs measured 0.806; D32: a_R +0.76 (b_R -0.92), m_R -0.00, m_W -0.91, n_W 12.8, q 0.73, Lean bound 0.000 vs measured 0.710
+H-LINK1 HOLDS; H-LINK2 FAILS; H-LINK3 HOLDS; H-LINK4 (step win 0.989, |top - winner| 0.059) FAILS; H-LINK5 (q spread 0.335) FAILS; acc on u: +0.231 +1.050 u +0.009 log2 D (within +-0.06)
+CV: 2 pairs, differences -0.167, -0.086, mean -0.126: not complete
+RETRODICTION (64, 96): observed mean 0.563 over 4; predicted 0.654 [0.555, 0.753]: HOLDS
+P_c = 160 per combination (P*(64; 0.80) 156.4); C64d's mean predicted 0.803, 90% prediction interval [0.740, 0.867] (run sd 0.079)

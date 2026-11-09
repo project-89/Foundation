@@ -17,7 +17,10 @@ The copies are made with the hooks taken off the instance (a deep copy would kee
 Named run_probe.py so the shared worker cap's pattern counts it (the runners' mine() lists run_probe.py).
 usage (from a snapshot's studies/d388_vocab): python3 ../d1213_law/run_probe.py SEED K DEPTH OUT.json PER_COMBO
     EXTRA_JSON CHECKPOINTS   (CHECKPOINTS: comma-separated trials per combination, each below PER_COMBO, e.g. 24,48,96)
-Writes OUT (history_world's JSON), OUT.law.json (the checkpoints) and OUT.trace.npz (the traces)."""
+Writes OUT (history_world's JSON), OUT.law.json (the checkpoints) and OUT.trace.npz (the traces).
+Optional (11.215), neither changes any output above: env PROBE_FINAL_PKL=PATH pickles the trained organism (hooks off)
+before its evaluation; with it, env PROBE_CERT=1 then measures the read certificate on that pickle in this process
+(studies/d1215_homeostasis/read_cert.py, OUT.cert.json)."""
 import copy
 import json
 import os
@@ -320,6 +323,16 @@ def main():
         arrays[f"ck{p}_rows"] = np.array(tr["rows"], np.int32)     # (context, target, context home, winner, action, ok)
     np.savez_compressed(out_path + ".trace.npz", **arrays)
     print("law", out_path + ".law.json", "checkpoints", [c["P"] for c in law["checkpoints"]], flush=True)
+    if final_pkl and os.environ.get("PROBE_CERT"):   # optional (11.215): the read certificate measured in this process,
+        try:                                         # after every output above is written (nothing above can change)
+            sys.path.insert(0, os.path.join(HERE, "..", "d1215_homeostasis"))
+            import read_cert
+            c = read_cert.certify(out_path, rp=sys.modules[__name__])
+            print(f"cert: replay identical {c['replay_identical']}, bound holds {c['bound']['holds']} (max column "
+                  f"{c['bound']['max_column']:.4f}), no filler lit {c['share_no_filler_lit']}, certified "
+                  f"{c['share_certified']} ({c['seconds']:.0f}s)", flush=True)
+        except Exception as e:                       # the run's outputs stand; the certificate is reported missing
+            print(f"cert not measured: {e!r}", flush=True)
 
 
 if __name__ == "__main__":

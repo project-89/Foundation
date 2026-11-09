@@ -1,0 +1,57 @@
+"""11.215's physical audit for FCXP0KH = FCXP0K + answer_bound 2.0 (DESIGN 11.215; organism.py ANSWER HOMEOSTASIS).
+
+judge_c6k.py's audit (studies/d1213_law: d385's stage-2 forms, FCXP0K's four keys and the in-use clause) with one more
+required form: answer_bound 2.0, each hidden unit's coupling column to the mouth scaled down to 2 after every learning
+write. Gate lives are read from FCXP0KH_R64_W64_life_{seed}.json.
+usage: python3 judge_c6h.py [--gate GATE_DIR SEEDS] RUN.json ...   (exit status 0 iff every audited run passes)"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "d1213_law"))
+import judge_c6k as K  # noqa: E402
+
+K.PHYSICAL["answer_bound"] = 2.0          # FCXP0KH's one key over FCXP0K
+
+
+def audit_gate(gdir, seed):
+    life = json.load(open(os.path.join(gdir, f"FCXP0KH_R64_W64_life_{seed}.json")))
+    cfg, ga = life["config"], life["routing"]["address"]
+    bad = {k: cfg.get(k) for k, v in K.PHYSICAL.items() if not K.same(cfg.get(k), v)}
+    if cfg.get("context_consistency", 0.0) != 0.0:
+        bad["context_consistency"] = cfg.get("context_consistency")
+    ok_in, why = K.in_use_ok(cfg, ga)
+    return (not bad and ok_in), bad, why
+
+
+def main(argv):
+    runs, gate = [], None
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--gate":
+            gate = (argv[i + 1], [int(s) for s in argv[i + 2].split(",")])
+            i += 3
+        else:
+            runs.append(argv[i])
+            i += 1
+    print("required forms:", K.PHYSICAL)
+    print("| run | forms | in use | |")
+    print("|---|---|---|---|")
+    all_ok = True
+    for p in runs:
+        ok, bad, why = K.audit_run(p)
+        all_ok &= ok
+        print(f"| {os.path.basename(p)} | {'ok' if not bad else 'WRONG ' + str(bad)} | {why} | {'ok' if ok else 'FAIL'} |")
+    if gate is not None:
+        for s in gate[1]:
+            ok, bad, why = audit_gate(gate[0], s)
+            all_ok &= ok
+            print(f"| Gate life {s} | {'ok' if not bad else 'WRONG ' + str(bad)} | {why} | {'ok' if ok else 'FAIL'} |")
+    print(f"C6H {'PASSES' if all_ok else 'FAILS'}: every audited run has FCXP0KH's physical forms (FCXP0K's and "
+          f"answer_bound 2.0), and the race read 'in use' as the slots' own key traces at every learning search")
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

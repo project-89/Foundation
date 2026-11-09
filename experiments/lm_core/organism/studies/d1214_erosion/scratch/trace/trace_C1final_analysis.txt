@@ -1,0 +1,15 @@
+trace_C1final.npz: 384 target recalls, accuracy 0.9974; lit threshold 0.5533520000000001; filler slots 12 (norms [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0])
+the first filler slot to light, by outcome and what it stores: {(1, 'no filler lit'): 175}
+at wrong answers, the order: {}
+   right (175): start drive, largest wrong-action filler 3.96, largest right-action filler 2.67; wrong > right in 0.75; mouth power 64.11, winner power 7.39
+filler slots: start drive bin -> share that lit during the recall (n)
+   [  0.16,   1.17]: 0.000 (263)
+   [  1.17,   1.70]: 0.000 (264)
+   [  1.70,   2.12]: 0.000 (265)
+   [  2.12,   2.62]: 0.000 (264)
+   [  2.62,   3.08]: 0.000 (265)
+   [  3.08,   3.71]: 0.000 (267)
+   [  3.71,   4.49]: 0.000 (264)
+   [  4.49,   9.37]: 0.000 (263)
+winner's power at the recall's start: median 7.39 (5% 6.76); its minimum before any filler lights: median 7.93 (5% 7.35, min 1.59)
+mouth's norm before any filler lights: median 11.51, 95% 11.74, max 11.92

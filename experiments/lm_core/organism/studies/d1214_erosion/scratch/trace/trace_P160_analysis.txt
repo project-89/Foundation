@@ -1,0 +1,20 @@
+trace_P160.npz: 384 target recalls, accuracy 0.9453; lit threshold 0.5533520000000001; filler slots 12 (norms [8.470000267028809, 7.920000076293945, 7.099999904632568, 7.039999961853027, 6.980000019073486, 6.909999847412109, 6.760000228881836, 5.889999866485596, 5.71999979019165, 5.170000076293945, 4.199999809265137, 4.170000076293945])
+the first filler slot to light, by outcome and what it stores: {(0, 'no filler lit'): 3, (0, 'produced'): 5, (0, 'right'): 1, (1, 'no filler lit'): 39, (1, 'produced'): 137}
+   right: first filler lights at step median 280 (quartiles 208-392)
+   wrong: first filler lights at step median 212 (quartiles 128-254)
+at wrong answers, the order: {'mouth leads first': 5, 'filler lights first': 1}
+   right (176): start drive, largest wrong-action filler 9.72, largest right-action filler 6.78; wrong > right in 0.75; mouth power 64.38, winner power 7.45
+   wrong (9): start drive, largest wrong-action filler 10.43, largest right-action filler 6.80; wrong > right in 0.78; mouth power 64.32, winner power 5.58
+filler slots: start drive bin -> share that lit during the recall (n)
+   [  0.07,   2.32]: 0.079 (278)
+   [  2.32,   3.36]: 0.072 (277)
+   [  3.36,   4.27]: 0.083 (278)
+   [  4.27,   5.23]: 0.097 (277)
+   [  5.23,   6.33]: 0.079 (277)
+   [  6.33,   7.75]: 0.097 (278)
+   [  7.75,   9.69]: 0.152 (277)
+   [  9.69,  22.07]: 0.165 (278)
+winner's power at the recall's start: median 7.43 (5% 6.72); its minimum before any filler lights: median 7.90 (5% 7.15, min 5.50)
+mouth's norm before any filler lights: median 12.43, 95% 12.94, max 13.12
+   right (137): the first lit filler, the sample before: column norm 5.60, mouth overlap with its action 11.00 (quartiles 10.35-11.54), drive bound col x overlap 59.1 against the winner's bar r_th 8 (P - LIT) 39.5 (winner power 9.94); stores the produced action 1.00
+   wrong (6): the first lit filler, the sample before: column norm 5.29, mouth overlap with its action 7.74 (quartiles 7.48-8.39), drive bound col x overlap 40.8 against the winner's bar r_th 8 (P - LIT) 26.3 (winner power 6.81); stores the produced action 0.83

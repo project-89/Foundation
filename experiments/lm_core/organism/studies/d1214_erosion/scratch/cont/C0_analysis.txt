@@ -1,0 +1,37 @@
+asbuilt path 0 from P 160: eval 0.8099; trained 0.8275; owners {(0, 8): 14, (0, 9): 119, (1, 8): 42, (1, 9): 104, (2, 8): 25, (2, 9): 27, (3, 8): 55, (3, 9): 84}; right {(0, 8): 3, (0, 9): 1, (1, 8): 1, (1, 9): 0, (2, 8): 0, (2, 9): 3, (3, 8): 2, (3, 9): 2}
+cuts: {'multi_fail': 27, 'slots_seen': 60, 'over': 0, 'under': 1, 'equal': 59, 'over_protected': 0, 'over_full': 0, 'under_routed': 1, 'weaken_calls': 265, 'weaken_multi': 27, 'not_in_steps': 1}
+== the strongest co-lit slot at owners' own-class recalls, by kind (all / at wrong answers):
+   not an owner: 1 / 1
+   co-lit share of owners' own-class recalls: 0.001 (n 677)
+== owners' own-class wrong answers: 79
+     76  intact / avoid off / alone
+      2  intact / avoid on / alone
+      1  intact / avoid on / co-lit, other stored answer
+== slips (wrong after a right own answer): 57
+     57  intact / avoid off / alone
+== right share by recall co-lighting (owners' own-class trials):
+   alone: 0.885 (n 676)
+   co-lit, same answer: nan (n 0)
+   co-lit, other answer: 0.000 (n 1)
+== right share by the winner's share of the lit power at the recall:
+   [0.0, 0.6): 0.000 (n 1)
+   [0.6, 0.8): 1.000 (n 1)
+   [0.8, 0.95): nan (n 0)
+   [0.95, 1.01): 0.884 (n 675)
+== flipped slips: answer writes reaching the owner since its previous own trial
+== the linear recall (owners' own-class trials): predicted action = argmax_j (a_h v_h,j + a_s v_s,j)
+   power     alone  right: predicted the produced action 598/598
+   power     alone  wrong: predicted the produced action 0/78
+   power     co-lit wrong: predicted the produced action 0/1
+   amplitude alone  right: predicted the produced action 598/598
+   amplitude alone  wrong: predicted the produced action 0/78
+   amplitude co-lit wrong: predicted the produced action 0/1
+== owners' own-class recalls by the strongest co-lit slot's role: right share (n), P 160-208 | P 208-256
+   alone: 0.899 (326) | 0.871 (350)
+   context home: nan (0) | nan (0)
+   filler home: nan (0) | nan (0)
+   target home: nan (0) | 0.000 (1)
+   co-lit, winner's power share in [0, 0.5): right 0.000 (n 1)
+   co-lit, winner's power share in [0.5, 0.7): right nan (n 0)
+   co-lit, winner's power share in [0.7, 0.9): right nan (n 0)
+   co-lit, winner's power share in [0.9, 1.01): right nan (n 0)
