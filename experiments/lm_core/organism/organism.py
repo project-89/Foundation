@@ -919,6 +919,19 @@ BOOST_SCOPES = ("lit", "own")
 #   clocks by one uniform cycle while the substrate, the bells and the writes run as built. "held": the uniform cycle's
 #   idle windows run, but the trajectory's age is restored after each, and the bank also holds through an idle tuning
 #   window, so every clock and the bells see as-built time while the substrate runs the uniform cycle's extra dynamics.
+# `answer_bound` kappa (11.215; None as built): ANSWER HOMEOSTASIS. Each hidden unit holds one budget on its total
+#   coupling to the mouth, ||C[mouth, k]|| <= kappa over the mouth's units. After every learning write (_write, after the
+#   coupling rules) a unit whose mouth column is above kappa scales that column, and its mirror row, by kappa / norm:
+#   multiplicative synaptic scaling. The direction is kept (the action the unit stores, and its phase); only the
+#   strength saturates. The failure cuts never raise a column's norm and the key writes touch only the sensory columns,
+#   so the learning write is the one place the bound can be crossed. Local: one unit's own couplings and one constant
+#   for every unit (rule 3's ENTRY_CAP, body.py, at the level of the unit). DESIGN 11.214: filler items come (D - 1)/16
+#   times per trial, so as built their slots' answer couplings grow without bound (blocks 5-11.6 at P208 against about
+#   1 for target slots). In the recall the mouth then lights a filler slot, which puts the winner out (the recall
+#   trace). A cap on every slot's answer block, imposed by the experiment from P160 (C1), took L16 106 from 0.810 to
+#   0.997. MouthCapture.lean: a unit whose column is at most kappa stays out of the recall whenever
+#   H_k + kappa M <= r_th 8 (P - LIT), at any training length; 2.0 is the column it certifies at C1's measured inputs
+#   (organism_held_out). Counter: answer_bounds (units scaled).
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -1314,6 +1327,7 @@ class Organism:
     line_race = None
     _gain_match_ctx = None
     cycle = None
+    answer_bound = None
     _item_tuned = False
     _item_ep = False
     _row_mean = None
@@ -1354,7 +1368,7 @@ class Organism:
                  read_value="hard", read_pool_prior=0.0, recency_break=None, row_tie=None, family_credit=None,
                  recruit_guard=None, count_births=False, adapt_clock=None, bank_temperature=None, bank_strike="relax",
                  phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False,
-                 phase_bells=None, bias_line=None, line_race=None, cycle=None):
+                 phase_bells=None, bias_line=None, line_race=None, cycle=None, answer_bound=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1689,6 +1703,9 @@ class Organism:
         if cycle not in (None, "uniform", "exact", "clock", "held"):
             raise ValueError("cycle must be None, 'uniform' (11.208), 'exact' (11.209), or 'clock' or 'held' (11.211)")
         self.cycle = cycle                                                  # `cycle` above (11.208)
+        if answer_bound is not None and not float(answer_bound) > 0.0:
+            raise ValueError("answer_bound must be None or a positive number (11.215)")
+        self.answer_bound = None if answer_bound is None else float(answer_bound)   # `answer_bound` above (11.215)
         if self._complex_rows and (getattr(self, "read_pool", None) is None or getattr(self, "row_tie", None) is not None
                                 or (self.row_center > 0.0 and self.bias_line is None)
                                 or getattr(self, "claim_bells", 0.0) > 0.0 or getattr(self, "class_chord", 0.0) > 0.0
@@ -3938,3 +3955,21 @@ class Organism:
         C[np.ix_(visible, units)] += change[np.ix_(visible, own)]
         C[np.ix_(units, units)] += change[np.ix_(own, own)]
         enforce_coupling_rules_on(C, units, self.body.allowed_bonds)
+        if getattr(self, "answer_bound", None) is not None:
+            self._bound_answers(units)
+
+    def _bound_answers(self, units):
+        """`answer_bound` above (11.215): each of `units` whose coupling column to the mouth is above the bound scales
+        that column, and its mirror row, down to the bound (C stays Hermitian; the column's direction is kept)."""
+        kappa = self.answer_bound
+        C, mouth = self.body.C, self._mouth_units
+        A = C[np.ix_(mouth, units)]                                   # (mouth, units): one column per unit
+        norms = np.linalg.norm(A, axis=0)
+        over = norms > kappa
+        if not np.any(over):
+            return
+        A = A * np.where(over, kappa / np.maximum(norms, 1e-300), 1.0)[None, :]
+        C[np.ix_(mouth, units)] = A
+        C[np.ix_(units, mouth)] = A.conj().T
+        stats = self.filing.stats
+        stats["answer_bounds"] = stats.get("answer_bounds", 0) + int(np.count_nonzero(over))

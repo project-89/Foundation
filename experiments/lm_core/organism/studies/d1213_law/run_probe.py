@@ -258,6 +258,11 @@ def main():
         training["filler"] = filler_wins / (len(order) * len(fillers))
     print(f"trained {training} ({time.time() - t0:.0f}s)", flush=True)
     stats_after_training = dict(org.filing.stats)
+    final_pkl = os.environ.get("PROBE_FINAL_PKL")         # optional (11.215): the trained organism, hooks off, pickled
+    if final_pkl:                                         # before its evaluation (a deep copy: org is not touched)
+        import pickle
+        with open(final_pkl, "wb") as f:
+            pickle.dump(fresh_copy(org), f, protocol=pickle.HIGHEST_PROTOCOL)
     # the run's own evaluation: main's, on the trained organism itself (as main does), traced like a checkpoint
     tr = {"match": [], "reading": [], "rows": []}
     for k in HOOKS:                                         # main's evaluation calls the class's methods (no hooks)
