@@ -22260,3 +22260,8 @@ pair_1215.py).**
   measured (12-17 here) are set by mark fading and race order, which no file models yet (the atlas's open "families
   with fading marks").
 - The ruling owed to Michael is unchanged; the clause is not amended here.
+
+**Correction to the 09:20 entry's third correction bullet (recorded 09:21).** 11.214's K = 32 guard had no memories
+clause: it was "at least 0.90 on 4 of 4" (11.214, Guards (S)). So its verdict was complete as written. The as-built
+runs it judged would break 11.215's clause (24 and 18 memories on 105, 17 on 108's target 32), which 11.215 took from
+the older K = 32 lines (11.164's, from d346's E3).
