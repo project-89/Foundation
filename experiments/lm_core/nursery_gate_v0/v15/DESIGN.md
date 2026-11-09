@@ -21194,3 +21194,26 @@ filler lights and puts the winner out (17:05; post hoc, no line).**
 - **For stage 2.** The ladder (11.214, running) measures the arm as built, and the as-built arm erodes late. The
   erosion comes sooner the deeper the context, because filler items come (D − 1)/16 times per trial. A law with a
   certificate that the arm scales up needs this bounded. The choice of arm for the closure runs is Michael's.
+
+**11.214, C2 preregistered: the answer cap from scratch (18:07; development, a feasibility read for the arm decision,
+not a closure line).**
+- **Why.** C1 imposed the cap at P160, after the homes had formed under strong fillers. An arm would carry it from the
+  first trial, so the filler slots would always read with answers of norm at most 3, and every write would saturate.
+  - Does early learning still work, at the as-built speed?
+  - Does the late erosion stay away when the cap is there from the start?
+- **What.** The continuation tool started from a fresh organism (scratchpad d1214/cont/mk_p0.py: L16_106_t0's own
+  recorded config, seed 106, noise tag 0, gate.make_organism with no hooks, pickled before any trial).
+  - VALIDITY of the start, checked before this entry: as built, path 0, its first 160 trials are IDENTICAL (scratchpad d1214/c2/prefix.log; the tool's CONT_STOP prefix check) to
+    L16_106_t0's.
+  - C2 = anscap 3 from trial 0 (the cap at the pickle touches nothing; it acts after every answer write on the slots it
+    reached), path 0 (L16_106_t0's own training stream), to P256, then the run's own evaluation.
+  - Against L16_106_t0 as built: evaluation 0.810; training shares 0.285, 0.379, 0.648, 0.894, 0.852 and 0.803 over
+    P 0-48, 48-64, 64-96, 96-160, 160-208 and 208-256.
+- **Reads as supporting the cap as an arm candidate** (for a physical form and the screens: twin, Gate, guards) if:
+  - the final evaluation is at least 0.90;
+  - fillers are at least 0.95;
+  - the owners' late slip (all serving homes, P 208-256) is at most 0.05;
+  - the training share over P 64-96 is at least 0.598 (as built minus 0.05).
+- **Reads as slowing early learning** if the P 64-96 share falls below 0.548 (as built minus 0.10). Anything else is
+  reported as it is.
+- One path and one seed: a feasibility read for Michael's choice of the closure arm, not a claim.
