@@ -1,0 +1,11 @@
+Written at 06:30 on 2026-11-10, before signature_check.py part E3 ran. Post hoc and descriptive (development, no line).
+The numbers are again 11.218's squared distances between class centres (saved shape_140x.json, simplex.centroid_d2).
+Part E's shares and cosines had been read; they are functions of the same six distances, so these expectations are
+informed by them. The six overlaps themselves had not been computed for any case.
+
+What is computed: the four class centres, centred over the four classes; the cosine between each two (six values).
+Four equally separated points (a regular tetrahedron) give -1/3 six times.
+
+E3-a. The six overlaps are not equal. Largest minus smallest is above 0.15 in at least 6 of the 8 cases.
+E3-b. Their mean stays near -1/3 all the same: within 0.05 of -1/3 in all 8 cases. (For centred vectors of equal
+      length the mean is -1/3 exactly, ProtectedShare.centered_pair_mean; unequal lengths move it a little.)

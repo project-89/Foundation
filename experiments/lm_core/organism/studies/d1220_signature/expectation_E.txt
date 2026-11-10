@@ -1,0 +1,12 @@
+Written at 05:32 on 2026-11-10, before signature_check.py part E ran. Post hoc (development, no line): the numbers are
+11.218's own squared distances between class centres (saved shape_140x.json, simplex.centroid_d2), read a new way.
+What had been seen: the shares of one case (seed 1401, target 32), worked by hand: 0.331, 0.329, 0.340. No cosine
+between contrasts had been computed for any case.
+
+E1. Shares. Each of the three contrast shares is within 0.05 of 1/3 in all eight cases (four seeds, two targets),
+    whatever the unit sizes: one set of homes for each class puts the shape at the centre of the triangle
+    (ShapeSignature.orthogonal_contrast), and unequal sizes do not move it.
+E2. Tilt. The contrasts are not at right angles when the unit sizes differ. If a class's squared length goes as its
+    number of homes n, the cosines are (n_a + n_d - n_b - n_c)/N between the first two contrasts,
+    (n_a + n_c - n_b - n_d)/N between the first and the third, (n_a + n_b - n_c - n_d)/N between the second and the
+    third, N the four sizes together. Measured and predicted agree within 0.15 in at least 20 of the 24 values.

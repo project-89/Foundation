@@ -1,0 +1,14 @@
+Written at 06:14 on 2026-11-10, before the second half of signature_check.py part G ran (the four-unit example of DESIGN
+11.219, two strong bonds s on 0-1 and 2-3 and four weak bonds w, split into its stiffness part and its share part in
+log coordinates). Mathematics, no organism. Hand estimates to leading order in w/s, units taken out in the order 0, 1:
+
+G-a. The stiffness part has three eigenvalues above zero: about (1/2)(1 - 4 w/s), (1/2)(1 - 2 w/s) and 1/8. At ratio
+     100: about 0.480, 0.490 and 0.125.
+G-b. The share part has three eigenvalues above zero. The largest is about 1.5 w/s (0.015 at ratio 100): the direction
+     that moves unit 0's stiffness between its strong bond and its two weak ones. A second is near (1/4) w/s. The
+     smallest is of order (w/s)^2.
+G-c. The two parts' sum has the eigenvalues of 11.219's table: 0.490 (twice), 0.125, 0.00248 (twice) and 0.0000245 at
+     ratio 100.
+G-d. So "the three heavy eigenvalues are the stiffnesses and the three light ones are the shares" is exact only in the
+     limit: at a finite ratio the largest share eigenvalue sits above the light eigenvalues of the sum, because the
+     split depends on the order and the shares mix into the strong bond's direction at first order.

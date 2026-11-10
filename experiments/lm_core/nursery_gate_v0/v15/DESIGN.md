@@ -24319,3 +24319,382 @@ Recomputed both ways with the same formula:
 **Next.** The Lean, as its own entry: the covariance metric as a positive form with its product law (GibbsMetric, on
 FiniteTempEP), and the triangle's exact algebra (the split into scale and shape, the ideal triangle, the tree on a
 side, the bound at a corner, the flux gate). No organism run is proposed by this entry.
+
+## 11.220 THE SEED IN LEAN: one unit in the field of the rest, the triangle's exact algebra, and the shape of four classes as a point of a triangle (Lean GibbsMetric, TriangleSeed, ShapeSignature; development, no line; no organism was run; 06:33)
+
+**Why.** Michael asked for a small seed of the whole structure, and for the Lean. The section above found the seed in
+three units and checked it by number, and its last line named the Lean as the next entry. This is that entry. It adds
+one thing the section above did not have: the seed at any size and at any temperature, which is one unit in the field
+of the rest. It also reads the four classes that 11.218 measured against the exact algebra, post hoc. The number
+checks are in experiments/lm_core/organism/studies/d1220_signature (signature_check.py and its output; the letters A-G
+below are the sections of that output). No organism was run, no line is judged, and nothing in 11.215 changes.
+
+**The Lean** (GibbsMetric.lean, TriangleSeed.lean and ShapeSignature.lean in Foundation/Rung0_Substrate; commit
+4d62777a8; 56 registry nodes; standard axioms, no sorry).
+
+GibbsMetric is about every finite thermal state whose energy is one term for each coupling. It is built on
+FiniteTempEP's `gibbsMeanOf` and `gibbsCov`.
+- `gibbsMetric_form_eq`, `gibbsMetric_form_nonneg`: the table of covariances of the bonds' observables is a metric.
+  Its form on a direction c is the variance of the combined observable Σ c_e A_e, so it is never negative.
+- `gibbsResponse_hasDerivAt`, `gibbsMetric_response`: an entry is a response. When the couplings move along a
+  direction d, the mean of one observable moves at β times the metric applied to d.
+- `gibbsCov_prod_cross`, `gibbsCov_prod_fst`, `gibbsCov_prod_snd`, `gibbsMeanOf_pi_prod`, `tree_metric_offdiag`,
+  `tree_metric_diag`: pieces that share nothing do not see each other. A tree written in its own coordinates has one
+  free state for each bond, so its metric has no entry between two different bonds at any temperature, and the entry
+  on one bond is that bond's own covariance. That is the section above's "a tree is flat", as a theorem. The change of
+  variables from phases to bond differences is the reader's step.
+- `gibbsMeanOf_unit_out`, `gibbsCov_unit_out`, `gibbsCov_unit_out_ge`, `gibbsCov_unit_out_fst`, with `unitFree`,
+  `unitMean` and `unitCov`: taking one unit out (the seed, below).
+
+TriangleSeed is the triangle at low temperature: three units, couplings a on bond 13, b on bond 23, c on bond 12, and
+τ = ab + bc + ca. Its object is the form the section above derived and checked by number; that the form is the cold
+limit of the covariance metric is not a theorem.
+- `tri_split`, `tri_split_path`: scale times shape. The metric is ¼ (d log τ)² + (dx² + dy²)/y², with x = −c/(b + c)
+  and y = √τ/(b + c), for every change of the couplings and along every differentiable path: a flat line times the
+  hyperbolic form.
+- `triMetric_eq_neg_half_hess`: along every straight line of couplings the metric is minus half the second derivative
+  of log τ.
+- `shapeX_gt`, `shapeX_lt`, `shape_circle`, `shape_circle_pos`, `shape_onto`, `shape_scale`, `shape_determines`,
+  `shape_centre`: the shapes fill the ideal triangle. They lie between the lines x = −1 and x = 0 and above the half
+  circle on them. Every such point is a shape. Scaling the couplings keeps the shape, and two triangles with one shape
+  differ by scale only. Equal couplings sit at (−1/2, √3/2).
+- `tri_tree_face`, `shape_on_side`, `tri_cross`: a side is a tree and the inside is the cycle. With one bond dead the
+  metric is that of two bonds that do not see each other, and the shape sits on a side. With all three alive the entry
+  between two bonds is the square of the third bond over 2τ².
+- `tau_eq_mul_aEff`, `shapeYsq_eq`, `tri_chain_split`, `tri_chain_path`: the triangle is a chain of two bonds plus one
+  direction. Take unit 2 out. Its stiffness is κ = b + c and it leaves one bond a_eff = a + bc/(b + c) between the
+  other two. Then τ = κ a_eff, and the metric is ½ (d log a_eff)² + ½ (d log κ)² + (κ/a_eff) dx², where x is the share
+  of unit 2's stiffness on each of its two bonds. The height of the shape is the ratio of the chain's two bonds: y² =
+  a_eff/κ.
+- `le_aEff`, `aEff_le`, `fold_weight_le`, `tri_fold_pure`, `tri_fold_plain`, `tri_fold_pure_le`: a corner is the
+  quotient. a ≤ a_eff ≤ a + (b + c)/4. The weight of the direction x is at most (b + c)/a. Moving strength t between
+  unit 2's two bonds with the chain held fixed costs exactly t²/τ, at most t²/(a (b + c)). When bond a is far the
+  strongest, which of unit 2's two bonds holds the strength stops mattering.
+- `flux_fold`, `flux_strength_range`, `flux_equal_bonds`, `flux_open`, `flux_closed`: the flux gate. Two bonds whose
+  preferred phases differ by F act as one bond of squared strength a² + b² + 2ab cos F, between (a − b)² and (a + b)².
+  Equal bonds give (2a cos(F/2))². No flux adds them. Half a turn with equal bonds cancels them at every phase. The
+  squared strength is the law of cosines the canon has (`EPWriteGrowth.twoCue_normSq`); what is added is the identity
+  of the two energies at every phase, and the range.
+- `fold_many`, `fold_many_le`, `fold_many_aligned`: any number of bonds to units held at fixed phases act as one bond.
+  Its strength is the length of the sum of their phasors, never more than the strengths added up, and equal to their
+  sum when the phases agree.
+- `series_along_line`, `series_bend`: the series law along a write. Along a straight write, the bond a unit leaves
+  between two of its neighbours, pq/s, moves along a straight line plus one bent term, and the bend is the unit's
+  stiffness times the rates of its two shares. A write that leaves the unit's shares alone moves the bond in a
+  straight line.
+
+ShapeSignature is four class centres in a real inner product space, laid out as a two by two table: a, b over c, d.
+The rows are the first factor and the columns are the second. The three contrasts are a + b − c − d (the first
+factor), a − b + c − d (the second factor) and the minor a − b − c + d (what the pair says beyond what each factor
+says alone).
+- `additive_minor`, `additive_of_minors`: composition is closed minors, for tables of any size. A code that adds one
+  vector for each factor closes every minor, and a code whose minors against one base class all close adds one vector
+  for each factor.
+- `minor_normSq`, `equiangular_minor`: four unit classes that overlap by the same amount s have a minor of squared
+  length 4 (1 − s). A lookup's minor does not close.
+- `contrast_budget`, `centred_contrast`, `centred_contrast_snd`, `centred_minor`, `centred_budget`: for four unit
+  classes that sum to zero, each contrast's squared length is 8 (1 + one overlap), and the three sum to 16. The shape
+  of four such classes is three numbers, none negative, with a fixed sum: a point of a triangle.
+- `lookup_overlap`, `lookup_minor`, `equal_contrasts_lookup`: the centre is a lookup. Equal overlaps are −1/3 and give
+  each contrast a third of the budget, and three equal contrasts force every overlap to be −1/3.
+- `additive_centred`, `minor_zero_iff`: an edge is a composition. The minor closes exactly when the classes that share
+  no factor are opposite. A composition of two factors is a rectangle, one dimension fewer than a lookup.
+- `binding_corner`: a corner is a quotient. When the two classes that share no factor are one class, both factors'
+  contrasts vanish and the minor takes the whole budget. The code tells only whether the two factors agree.
+- `corner_inner`, `box_sum`, `corner_unit`, `shapes_fill`: every point of the triangle is the shape of four unit
+  classes, the alternate corners of a box with right angles.
+- `contrast_dist`, `contrast_dist_budget`, `contrast_shift`, `orthogonal_contrast`: measured classes. For any four
+  classes, of any lengths and with any shared part, the contrasts come from the six squared distances alone, and their
+  squared lengths sum to the six squared distances. Four classes at right angles to one another have three equal
+  contrasts whatever their lengths.
+- `contrast_inner`, `contrast_diff`, `equal_contrasts_iff`, `opposite_edges_third`, `perpendicular_contrasts_iff`: the
+  opposite edges. The inner product of two contrasts is the difference of two opposite edges' squared lengths, and
+  their difference in squared length is four times the inner product of two opposite edges. So the contrasts are equal
+  exactly when opposite edges are at right angles, and at right angles exactly when opposite edges are equal.
+
+**The seed at any size: one unit in the field of the rest.** The section above's seed was three units. The Lean and
+the numbers here say why three were enough: the step that builds the triangle from a chain of two bonds is the step
+that builds any system from a smaller one.
+- The step, at any temperature (`gibbsCov_unit_out`; every finite thermal state). Split a configuration into one unit
+  and the rest. The metric of the whole is the sum of two metrics. One is the unit's own covariance in the field the
+  rest sets, averaged over the rest. The other is the covariance, over the rest with the unit summed out, of the
+  unit's two means. The rest with the unit summed out is again a thermal state: its energy is the unit's free energy
+  (`unitFree`). Summing a unit out can only lose metric (`gibbsCov_unit_out_ge`). A bond that does not touch the unit
+  meets every other bond through the unit's mean alone (`gibbsCov_unit_out_fst`). This is the law of total covariance,
+  the chain rule of Fisher information. It is standard.
+- For oscillators the unit's own part is the metric of one bond. With the rest held, the unit's bonds fold into one
+  bond (`fold_many`) of strength k and phase ψ, k e^{iψ} = β Σ_i K_iv e^{iθ_i}. So the unit's own part is the rest's
+  mean of χ(k) dk² + k r(k) dψ², with r = I1/I0 and χ(k) = 1 − r² − r/k, the one-bond variance of the section above.
+  That is two directions for each arrangement of the rest: the strength of the folded bond and its phase.
+  - On the triangle at four settings of the couplings (F3): the full metric against the two parts, largest difference
+    6.7e−16 to 1.6e−15. The unit's own part holds 0.310 to 0.769 of the metric's trace.
+  - On a unit held by m bonds to clamped phases (F5; m = 2, 6 and 24): its metric on the m bonds is χ c cᵀ + (r/k) s
+    sᵀ, with c_j and s_j the cosine and sine of bond j's phase against the folded phase, to 5.1e−15. It has two
+    directions above 1e−12 however many bonds there are. With 2, 3 and 5 cues seen equally often it has 4, 6 and 10.
+  - A matched cue and an unmatched one (F5; 24 bonds of strength 1). With every bond at the cue's phase but one, the
+    folded strength is 23.022 and the two directions weigh 0.046 and 0.021. With the phases spread over nine tenths of
+    a turn the folded strength is 1.550 and they weigh 5.010 and 2.669. A unit that a cue holds hard is nearly blind
+    to a write on its bonds under that cue. A unit the cue barely holds sees the same write about a hundred times
+    more.
+- Cold (the limit of the step as the temperature falls). The unit's own part becomes ½ (d log κ_v)² + κ_v dwᵀ L′⁺ dw.
+  The rest becomes the cold metric of the reduced graph, in which the unit has left a bond K_iv K_jv/κ_v between each
+  two of its neighbours (the series law; the star-mesh step of circuit theory). Here κ_v = Σ_i K_iv is the unit's
+  stiffness, w_i = K_iv/κ_v is the share of it on neighbour i, and L′⁺ is the inverse of the reduced graph's Laplacian
+  on the directions that sum to zero.
+  - The stiffness is one flat direction for each unit. The shares are one direction fewer than the unit has
+    neighbours, weighted by the stiffness times the resistance between the neighbours in the reduced graph. Where the
+    neighbours are tightly bound to each other that resistance is small and the shares go dark: the quotient. On the
+    triangle the weight is κ/a_eff (`tri_chain_split`) and the dark direction costs t²/τ (`tri_fold_pure`).
+  - A leaf has one neighbour and no share. Taking the leaves off a tree one at a time gives the section above's flat
+    tree.
+  - Why the fold term has that form: the bond the unit leaves is pq/s, and along a straight write its bend is the
+    stiffness times the rates of the two shares (`series_bend`). A write that leaves the shares alone bends nothing.
+  - Exactly, on four units with all six bonds (B, F1, F2): τ = κ τ′ with difference 0. The metric against stiffness +
+    fold + reduced metric at 40 random rational points: largest difference 0. The fold term against κ dwᵀ L′⁺ dw on
+    200 random points and writes: 1.7e−14. It is never negative (smallest eigenvalue over the 40 points −6.2e−17).
+  - As a limit, on the triangle (F4; relative differences of the entries times β²): at β = 1, 4, 16, 64 and 256 the
+    unit's own part differs from stiffness + fold by 0.1842, 0.0551, 0.0111, 0.0027 and 0.0007, and the rest differs
+    from the reduced bond by 0.0885, 0.0998, 0.0189, 0.0045 and 0.0011. Both fall like 1/β from β = 4 on. The script
+    takes unit 3 out and the Lean file takes unit 2 out; the triangle does not care.
+- Repeating the step (G; exact fractions). Take the units out one at a time, in any order. Each step multiplies the
+  tree polynomial by one stiffness. So the cold metric of a whole graph is the sum of its units' stiffness terms and
+  share terms, with ½ (d log K)² for the last bond left. Checked on eight graphs (the triangle; four and five units
+  with every bond; rings of four and six; two poles joined by three routes; a tree of five; six units with nine bonds
+  drawn at random), at three random rational points each, in two orders each, against −½ d² log τ with τ summed over
+  the spanning trees themselves: largest difference 0.
+  - Every graph has N − 1 stiffness directions, in every order. Each is ½ (d log κ)², flat in its own log coordinate.
+  - With every bond present the share directions number one for each independent cycle (1, 3 and 6 on three, four and
+    five units). Stiffnesses and shares are then as many as the bonds, N − 1 and (N − 1)(N − 2)/2, and they are
+    coordinates on the couplings, because each step can be undone: K_iv = κ w_i and K_ij = K′_ij − κ w_i w_j.
+  - On a sparse graph a unit leaves a bond between two neighbours that had none, and that bond is a function of the
+    unit's own stiffness and shares. The terms are still positive and still sum to the metric, but there are more of
+    them than bonds and they are not coordinates. A ring of four has 3 stiffness directions and 2 share directions for
+    its 4 bonds. The two poles with three routes have 3, 4 or 5 share directions by the order. A tree of five taken
+    from its leaves has none, and in another order drawn it has 4. The order is a choice, and each order is one
+    reading of the same metric.
+  - The four-unit example of the section above, split into the two kinds (G; hand estimates written before it ran, in
+    expectation_G.txt; the four held). Two strong bonds s, four weak bonds w, log coordinates, units 0 and 1 taken
+    out. At s/w = 100 the stiffness part has eigenvalues 0.4902, 0.4808 and 0.1225, and the share part has 0.0143,
+    0.00248 and 0.0000245. At s/w = 10000 they are 0.4999, 0.4998 and 0.1250 against 0.00015, 0.000025 and 2.5e−09.
+    Their sum has the eigenvalues of the section above's table (0.490 twice, 0.125, 0.00248 twice, 0.0000245). At
+    equal couplings the two parts weigh about the same (0.2500, 0.1250 and 0.1042 against 0.125, 0.0833 and 0.0625).
+    Taking units 0 and 2 out instead gives other shares (0.0164, 0.012 and 0.0000444 at s/w = 100) and the same sum.
+  - So the section above's "at resolution 0.01 the six couplings are three" reads: in a strong hierarchy the metric is
+    its N − 1 stiffnesses (½, ½, and the folded bond's ½ spread over four weak bonds, ⅛), and the shares fall away as
+    w/s and (w/s)². The match of heavy eigenvalues to stiffnesses is exact only in that limit. At s/w = 100 the
+    largest share (0.0143) sits above the metric's light eigenvalues (0.00248), because the split depends on the order
+    and a share reaches into a strong bond's direction at first order.
+
+**What the step says to the two questions** (how many dimensions at what scale; what shape learning makes of it).
+Readings, mine. Nothing in this paragraph is measured on the organism.
+- Dimension at a scale, counted by unit. Cold, a unit gives the metric one stiffness direction and its shares. Read in
+  the log coordinates of the bonds, a stiffness ½ (d log κ)² weighs ½ Σ_e (∂ log κ/∂ log K_e)². That is ½ when one
+  bond carries the unit and 1/(2n) when n equal bonds do (the ⅛ of the four-unit example is n = 4). A share weighs the
+  stiffness times a resistance in the rest, and a hierarchy makes it dark. So at a resolution the couplings count as
+  the units whose stiffness is above it, and the shares the rest has not bound. Only at infinite resolution do they
+  count as the bonds.
+- What learning does to the shape. The manifold does not change when the organism learns. The organism's place in it
+  does. A rule that strengthens some bonds over others walks from the inside, where every direction weighs about
+  alike, toward the boundary, where groups of bonds act as one bond. On the triangle the boundary has two kinds of
+  place, and they are not equally far.
+  - A side (one bond dead; a tree) is a finite walk: ½ log 3 = 0.549306 from equal couplings by the shortest way (A).
+    That way keeps τ and moves the dying bond's strength onto the other two (1, 1, 1 to √3, √3, 0). The straight walk
+    of the section above is 0.776836, and the shortest of 400 random bent paths is 0.580229. The value is the distance
+    from a point to a line in the hyperbolic plane, which is standard. It is not in the Lean.
+  - A corner (two units fused; the quotient) is infinitely far (the section above). Fusion is approached and never
+    finished.
+- A home under a clamped cue. This is conditional: it assumes a hidden unit meets the clamped senses through bonds of
+  the form K cos(θ − θ_s − φ), and the organism's code was not re-read for this entry. Under one cue a hidden unit's
+  bonds fold into one bond (`fold_many`; this holds for any bonds), and the unit's own part of the metric has two
+  directions however many bonds it has. Each further cue opens two more (F5). When every bond sits at the cue's phase
+  the folded bond is the sum of the bonds (`fold_many_aligned`), the phase direction vanishes, and one direction is
+  left: the stiffness.
+  - Two facts 11.218 measured bear on this. A trained home's key lies along its own cue's code: alignment 0.962-0.983,
+    against 0.106-0.113 for other cues. The alignment is the strength of the folded bond under that cue, as a part of
+    the most a key of that length could give. And a home's units hold one key between them: one-bond share
+    0.995-1.000, against 0.568-0.570 at birth. So a trained home is close to the aligned case under its own cue and is
+    held about a ninth as hard by any other cue.
+  - The section above tied the one-bond share to the folding of its four-unit example. More exactly: the one-bond
+    share says the home's units hold one key, the alignment says the key matches the cue, and the fold under a clamped
+    cue holds for any bonds at all.
+  - In these terms a newborn home is a unit that no cue holds hard, and a trained home is a unit its own cue holds
+    hard, with one small direction left under that cue. Learning a key is a walk to the place where the home's own cue
+    no longer moves it.
+  - Whether that has anything to do with the organism's protection of mature memories is not known. There the
+    protection is a rule (vigilance and write gating). Here it is a property of a thermal state. An analogy until it
+    is measured.
+- The learned arrangement's own dimension is the third meaning of the section above, and it stays as 11.218 measured
+  it (keys 2 heavy directions and about one per cue, answers 4, the context reading 3). The next paragraphs re-read
+  the 3.
+
+**The shape of four classes** (ShapeSignature; C). This is classical geometry, said in this system's terms.
+- Lay four class centres out as a table, a b over c d. There are three contrasts: the rows (a + b − c − d), the
+  columns (a − b + c − d) and the interaction, the minor (a − b − c + d). Each is twice a segment joining the
+  midpoints of two opposite edges of the tetrahedron a b c d. Their squared lengths add up to the sum of the six
+  squared distances (`contrast_dist_budget`), so their three shares are a point of a triangle.
+- The centre of the triangle is three equal shares: no pairing of the four classes is preferred. That holds exactly
+  when opposite edges are perpendicular (`equal_contrasts_iff`; the orthocentric tetrahedron of the textbooks). Four
+  classes in four perpendicular directions from a common point, of any lengths, are of this kind
+  (`orthogonal_contrast`; C: squared lengths 3, 0.5, 7 and 1.5 give shares of ⅓ each). So are four unit classes with
+  equal overlaps, the regular tetrahedron (`lookup_overlap`, `equal_contrasts_lookup`). This is the lookup: one code
+  for each class and nothing shared.
+- An edge of the triangle is one share at zero: a composition. The interaction vanishes exactly when the table is a
+  row vector plus a column vector (`additive_minor`, `additive_of_minors`, for tables of any size). The four classes
+  are then a parallelogram: the step along one factor is the same at both values of the other.
+- A corner is one share holding everything: a quotient. Two pairs of classes have merged into two classes
+  (`binding_corner` is the interaction's corner, where the two classes that share no factor are one class).
+- The contrasts are perpendicular to each other exactly when opposite edges are equal (`perpendicular_contrasts_iff`;
+  the tetrahedron of four equal faces). That is a second property, apart from the first. The regular tetrahedron has
+  both.
+- One number says where a table sits: the cosine between the step along one factor at one value of the other and the
+  same step at the other value. It is +1 for a composition, 0 at the centre and −1 at the interaction's corner
+  (`contrast_diff`). This is the parallelogram test for analogies, and it is standard.
+- Checks (C): four unit classes that sum to zero, as alternate corners of 500 random boxes (`shapes_fill`). The
+  eigenvalues of their table of overlaps are 0 and 2 (1 + p), 2 (1 + q), 2 (1 + r) for the three overlaps p, q, r, to
+  2.7e−15 (`centred_contrast`). Any four classes, 500 random: the contrasts from the six distances to 2.0e−13
+  (`contrast_dist`), and their inner products as differences of opposite distances to 5.7e−14 (`contrast_inner`).
+- A rhyme, not a claim. The seed of the coupling space is a triangle, and the shapes of four classes are a triangle.
+  In both the centre is where nothing is preferred and a corner is where two things have become one. The sides differ:
+  a dead bond there, a composition here.
+
+**Tables of any size: a signature for a later stage** (D; definitions and numbers only, no organism). For n × m
+classes the between-class variance splits into the first factor, the second factor and the interaction. Three made-up
+codes: a lookup (one code for each class, equally separated), a code that adds (one vector for each value of each
+factor, the two factors weighing the same) and a code that binds (the product of the two factors' codes).
+
+  | table | a lookup's shares (first, second, interaction) | a lookup's overlap | adds: overlaps (first shared, second shared, neither) | binds: overlaps |
+  |---|---|---|---|---|
+  | 2 × 2 | 0.333, 0.333, 0.333 | −0.333 | 0.000, 0.000, −1.000 | −1.000, −1.000, +1.000 |
+  | 2 × 3 | 0.200, 0.400, 0.400 | −0.200 | +0.250, 0.000, −0.750 | −0.500, −1.000, +0.500 |
+  | 3 × 3 | 0.250, 0.250, 0.500 | −0.125 | +0.250, +0.250, −0.500 | −0.500, −0.500, +0.250 |
+  | 4 × 4 | 0.200, 0.200, 0.600 | −0.067 | +0.333, +0.333, −0.333 | −0.333, −0.333, +0.111 |
+  | 4 × 8 | 0.097, 0.226, 0.677 | −0.032 | +0.429, +0.333, −0.238 | −0.143, −0.333, +0.048 |
+  | 8 × 8 | 0.111, 0.111, 0.778 | −0.016 | +0.429, +0.429, −0.143 | −0.143, −0.143, +0.020 |
+
+- The code that adds has shares 0.5, 0.5 and 0 at every size, and the code that binds has 0, 0 and 1. A lookup's
+  shares go by the count of directions: (n − 1), (m − 1) and (n − 1)(m − 1) parts of nm − 1.
+- So an interaction share of 0 marks a composition at any size. A large interaction share does not mark binding,
+  because a large lookup has it too (0.778 at 8 × 8). The overlaps tell those two apart: a lookup has one level, a
+  code that adds has classes that share a factor closer than classes that share none, and a code that binds has the
+  reverse.
+- This sharpens the proposal of the section above for the shared-directions stage. It is not a line now. The present
+  world's four classes have no factors, so nothing of the kind can be read from the present organisms.
+
+**11.218's four classes, read as a point of that triangle** (E; post hoc, development, no line). The input is 11.218's
+recorded squared distances between the four class centres (match space, both targets, the four physics-gate
+organisms). No new measurement was made. Two expectations were written before the numbers were read
+(expectation_E.txt, 05:32). The shares of one case had been worked by hand before that, and no cosine had been
+computed.
+
+  | case | family homes by class | contrast shares | cosines between contrasts | the cosines home counts alone would give |
+  |---|---|---|---|---|
+  | 1401 t32 | 4, 6, 4, 5 | 0.331, 0.329, 0.340 | −0.261, −0.134, −0.021 | −0.053, −0.158, +0.053 |
+  | 1401 t33 | 6, 15, 5, 3 | 0.333, 0.329, 0.338 | −0.559, −0.359, +0.364 | −0.379, −0.241, +0.448 |
+  | 1402 t32 | 7, 5, 7, 8 | 0.331, 0.334, 0.335 | +0.074, 0.000, −0.168 | +0.111, +0.037, −0.111 |
+  | 1402 t33 | 5, 7, 1, 9 | 0.334, 0.337, 0.329 | +0.330, −0.189, +0.218 | +0.273, −0.455, +0.091 |
+  | 1403 t32 | 5, 3, 4, 6 | 0.333, 0.335, 0.331 | −0.006, +0.198, −0.001 | +0.222, 0.000, −0.111 |
+  | 1403 t33 | 4, 5, 5, 7 | 0.331, 0.333, 0.337 | −0.273, +0.077, −0.071 | +0.048, −0.143, −0.143 |
+  | 1404 t32 | 6, 9, 4, 4 | 0.332, 0.332, 0.336 | −0.305, −0.198, +0.408 | −0.130, −0.130, +0.304 |
+  | 1404 t33 | 8, 5, 5, 5 | 0.328, 0.335, 0.337 | +0.433, +0.323, +0.327 | +0.130, +0.130, +0.130 |
+
+- **E1 holds.** Asked: every share within 0.05 of ⅓. Found: 0.328 to 0.340, the farthest 0.007 away, in all 8 cases.
+  The four classes sit at the centre of the triangle. (From the committed report's two-decimal distances the same:
+  0.328 to 0.339.)
+- **E2 fails.** Asked: the cosines between contrasts within 0.15 of what the home counts alone would give, in at least
+  20 of 24. Found: 13 of 24. The contrasts are tilted against each other (cosines up to 0.56 in size), and the home
+  counts do not say how. No other predictor was tried after the miss.
+- Why E1 was to be expected, worked out afterwards. Suppose each home reads one value on its own class's contexts and
+  one value on the contexts of the three other classes. Then the squared distance between classes i and j is L_i +
+  L_j, where L_i adds up the squared difference of those two values over class i's homes. Those are the distances
+  between four points in four perpendicular directions from a common point, with squared lengths L_i, and such points
+  have equal contrasts whatever the lengths are (`orthogonal_contrast`, with `contrast_shift`). The family rule of
+  11.218 teaches exactly this (+ on the class's eight contexts, − on the other 24). So E1 restates the rule: each home
+  tells its own class from the rest, and treats the rest alike. It is not independent evidence of anything more.
+- What E2's miss says. With distances of that form the cosines are (L_a + L_d − L_b − L_c)/(L_a + L_b + L_c + L_d) and
+  its two partners (`contrast_inner`), so they read the lengths directly. The lengths are not in proportion to the
+  home counts. 11.218's own line on this (distance per home within 0.3 over the six pairs) held, with a spread of
+  0.045-0.248. That spread is the same fact seen less sharply.
+  - A lead, not tested: 11.218 found that the dark homes (58 of the 182 family homes) read every condition alike. A
+    dark home then counts in its class's number and adds nothing to its length. Checking that now would be choosing a
+    new measure after a miss. It can be a preregistered line if it is wanted.
+
+**Two corrections to 11.218 and to the section above** (mine).
+- The −1/3. 11.218 reported a correlation of −0.315 to −0.330 between conditions of different classes and set it
+  beside the −1/3 of four equally separated points. The section above repeated it ("3 dimensions and correlation −1/3
+  between any two. That is what a lookup looks like."). That mean is forced, and it does not show a lookup.
+  - Any family of centred vectors of one length has a mean overlap of −1/(n − 1), whatever its shape
+    (`ProtectedShare.centered_pair_mean`). The section above's own product row (−1.000 twice, 0.000 four times)
+    averages −1/3 as well.
+  - The probe centres the 64 conditions' vectors over the conditions and reports one mean over all pairs of different
+    class (read again in shape_probe.py). With 16 conditions to a class and a correlation of 0.993 inside a class,
+    centring alone gives −(1 + 15 × 0.993)/48 = −0.331. So that number shows tight classes and nothing more.
+  - What tells a lookup from a product is the pattern of the six overlaps and the dimension, not their mean.
+- "Regular". 11.218's read-out and the section above said the four classes sit at the corners of a regular
+  tetrahedron, with every pair of classes equally far apart. They do not. E3 (descriptive, from the same recorded
+  distances; expectations written at 06:30, both held) gives the six overlaps between the class centres:
+  - They run from −0.541 to +0.074. The spread inside a case is 0.151 to 0.615 (asked: above 0.15 in at least 6 of 8;
+    found 8 of 8, one of them at 0.151). Seed 1401, target 33, with 6, 15, 5 and 3 homes: −0.534, −0.135, +0.074,
+    −0.541, −0.540, −0.123.
+  - Their mean stays at −0.300 to −0.332 (asked: within 0.05 of −1/3 in all 8; found 8 of 8), as it must.
+  - The shape is four perpendicular directions of unequal lengths: the tetrahedron whose opposite edges are
+    perpendicular, not the regular one. 11.218's own line "stretched by copies" had already said the distances are
+    unequal. Its read-out and the section above overstated it.
+- What stands. "Lookup" here is the section above's sense: one code for each of the four classes, and nothing shared
+  between classes. (11.218's "not a lookup table" was about contexts: the 32 contexts of a target share four codes.
+  Both hold.) The lookup reading stands on three dimensions at every scale (a fourth share of at most 0.001; a 2 × 2
+  product would have two), on the distance law, and on the three equal contrasts. All three are what the rule the
+  homes are taught would give (the distance law also needs the homes to have one scale, and that held only roughly).
+  The measurement shows the organism does what the rule says, to within 0.007 in the shares. It does not show a
+  structure beyond the rule.
+
+**Hits and misses.**
+- Lean: three files, 56 nodes, no sorry, standard axioms. Everything listed under "The Lean" above is proven.
+- Number checks A to G (signature_check.py; 141 lines of output): every identity holds, exactly in fractions (B, F1,
+  G) or to rounding (A, C, F2, F3, F5). F4 shows the cold limit being approached as 1/β (relative difference 0.0007
+  and 0.0011 at β = 256).
+- Expectations written before their numbers were read: E1 holds, **E2 fails** (13 of 24, asked 20), E3-a and E3-b
+  hold, G-a to G-d hold to the leading order stated. G's four come from the same theory as the computation, and E3's
+  two were informed by E. They check my working, and they are not independent evidence.
+- Corrected in this entry: the −1/3 and "regular" (above). Already corrected in the section above: "curvature is
+  nonpositive on every graph" (refuted by two poles joined by three routes) and "the trace is (N − 1)/2 whatever the
+  number of bonds".
+
+**What is standard here, and not claimed as new.** The step "one unit in the field of the rest" is the law of total
+covariance (the chain rule of Fisher information). Its cold form is the star-mesh step of circuit theory (the Schur
+complement of the Laplacian) with the matrix-tree theorem. The triangle's shape plane is the upper half-plane and its
+ideal triangle. The contrasts of four points are the tetrahedron's three segments between midpoints of opposite edges,
+by the polarization identity. Equal contrasts is the textbook orthocentric tetrahedron, perpendicular contrasts the
+tetrahedron of four equal faces. The cosine between two steps is the parallelogram test for analogies. What this entry
+adds is the dictionary into this system's terms, the proofs in this library, and the numbers.
+
+**What is not claimed.**
+- Nothing new was measured on the organism. E and E3 re-read distances that 11.218 recorded, post hoc.
+- That the triangle's form is the cold limit of the thermal metric is not a theorem here. F4 and the section above's
+  checks are numbers. In Lean, `triMetric_eq_neg_half_hess` ties the form to the tree polynomial, and GibbsMetric
+  proves the thermal identities.
+- The cold step on a general graph and its repetition (B, F1, F2, G) are numbers. In Lean only the triangle's step
+  (`tri_chain_split`) and the step at any temperature (`gibbsCov_unit_out`) are proven.
+- The oscillator reading of a unit's own part (one bond of strength k and phase ψ; F3, F5) is numbers, with the fold
+  itself proven (`fold_many`).
+- ½ log 3 is a number check against a standard formula.
+- The reading of a home under a clamped cue is conditional on the form of the bonds, and the organism's own metric is
+  not measured. As the section above said, the organism is directed and driven and its state is not this equilibrium
+  family. This is the geometry of the symmetric, settling medium it is built from.
+
+**Open.**
+- New here:
+  - The cold step for a general graph as a theorem (the Schur complement of the Laplacian and the tree polynomial of a
+    general graph), and the cold limit itself as a theorem.
+  - What sets a class's length (E2's miss). The dark homes are a candidate. A preregistered line if it is wanted.
+  - The table signature (interaction share and overlap levels) as a preregistered line for the shared-directions
+    stage.
+  - Whether a unit that its cue holds hard has anything to do with the protection of mature memories. An analogy now.
+- Carried from the section above:
+  - The rule for which graphs carry a positive plane.
+  - The organism's own metric, which needs a replay tool that is not built (Michael's call). This entry gives it a
+    sharper question: whether a trained home under its own cue shows one small direction, and a newborn home many.
+  - Whether any learning rule respects the quotient.
+  - The correction to the canon paper's sections 5, 6.4 and 10 (Michael's call; not made here).
+
+**Next.** No organism run is proposed by this entry. No line was judged and nothing in 11.215 changes: the physics
+gate's verdict, the law's failed link lines, H-CONFIRM (unjudged) and the unread 64-back output are as they were.
