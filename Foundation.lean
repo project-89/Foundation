@@ -366,4 +366,7 @@ import Foundation.Rung0_Substrate.FillerLoop
 import Foundation.Rung0_Substrate.CoLitCopies
 import Foundation.Rung0_Substrate.FamilyLottery
 import Foundation.Rung0_Substrate.CopiesSplit
+import Foundation.Rung0_Substrate.GibbsMetric
+import Foundation.Rung0_Substrate.TriangleSeed
+import Foundation.Rung0_Substrate.ShapeSignature
 import Foundation.FrozenRootFlags
