@@ -25685,3 +25685,103 @@ preregister later is the rule that makes and keeps dark homes, the cost of depth
 copies splitting the writes is not the main cost. If live homes carry it (C2 misses), the family lever on working
 copies is the candidate for the lost efficiency. Either way this is a count: it gives no cause, and no rule is
 changed on it.
+
+#### 11.224, THE PASSIVE COUNT IS READ (14:17, 2026-11-10)
+
+**Run.** `copies_count.py` on the 18 soft-ladder runs at their five checkpoints (90 run-checkpoints), niced and
+single-threaded, then `copies_report.py`. No organism was run and no 64-back file was opened. The count is
+`foundation-runs/d1215/copies/ladder_count.json`; the report is kept here as
+`studies/d1224_copies/copies_report.txt`. The post hoc looks further down are `copies_posthoc.py` and
+`copies_posthoc.txt` in the same folder, written after the six expectations were judged.
+
+**Identity control.** The count's family homes with a class agree with the link table of 11.223 on 180 of 180
+(run, checkpoint, target). The report went on.
+
+**The count (per target, mean over the six runs of a depth; 16 / 24 / 32 back).**
+
+| checkpoint | accuracy | family | live | dark | mixed | foreign | working copies | units with a live home |
+|---|---|---|---|---|---|---|---|---|
+| 24 | 0.357 / 0.299 / 0.301 | 8.33 / 8.58 / 7.92 | 0.58 / 0.58 / 0.17 | 5.33 / 6.75 / 6.33 | 2.42 / 1.25 / 1.42 | 0.00 / 0.00 / 0.08 | 0.17 / 0.08 / 0.00 | 0.42 / 0.50 / 0.17 |
+| 48 | 0.611 / 0.525 / 0.454 | 12.92 / 13.75 / 13.67 | 2.33 / 1.58 / 1.33 | 7.17 / 8.83 / 8.75 | 3.33 / 3.25 / 3.58 | 0.08 / 0.17 / 0.17 | 1.25 / 0.67 / 0.58 | 1.08 / 0.92 / 0.75 |
+| 96 | 0.943 / 0.873 / 0.830 | 17.75 / 18.83 / 19.00 | 9.33 / 7.58 / 5.83 | 7.17 / 8.50 / 10.08 | 1.25 / 2.75 / 3.00 | 0.17 / 0.17 / 0.25 | 5.58 / 4.25 / 3.08 | 3.75 / 3.33 / 2.75 |
+| 160 | 0.986 / 0.987 / 0.977 | 18.67 / 19.50 / 21.17 | 11.75 / 11.83 / 10.25 | 6.67 / 7.50 / 9.83 | 0.25 / 0.17 / 1.08 | 0.25 / 0.25 / 0.33 | 7.75 / 7.83 / 6.42 | 4.00 / 4.00 / 3.83 |
+| 256 | 0.994 / 0.994 / 0.995 | 18.75 / 20.08 / 21.50 | 11.83 / 12.08 / 11.50 | 6.92 / 7.92 / 9.92 | 0 / 0 / 0 | 0.25 / 0.33 / 0.33 | 7.83 / 8.08 / 7.50 | 4.00 / 4.00 / 4.00 |
+
+A target has four units (one per context class). Homes with no class at 256: 0.00 / 0.08 / 0.08 per target. Homes
+that win at evaluation, per target at 256: 11.58 / 12.17 / 11.58. Own-class match at 256: live homes (425) from
++0.53 to +1.35, median +0.97; dark homes (297) from -1.31 to -0.15, median -0.96. No classed home at 256 lies between -0.15 and +0.53.
+
+Per run at 256, live / dark per target, in the order seed 105 paths 0 to 2, then seed 106 paths 0 to 2:
+- 16 back: 11.0 / 5.0, 10.5 / 9.0, 11.5 / 6.5, 14.0 / 7.5, 11.5 / 7.5, 12.5 / 6.0
+- 24 back: 11.0 / 8.0, 12.5 / 6.0, 14.0 / 6.0, 14.0 / 12.0, 9.5 / 11.0, 11.5 / 4.5
+- 32 back: 10.5 / 9.0, 13.5 / 8.0, 13.0 / 4.5, 11.0 / 11.0, 11.5 / 12.0, 9.5 / 15.0
+
+**The six expectations, judged as written.**
+- **C1 (size): HIT.** Family homes per target at 256: 18.75, 20.08, 21.50.
+- **C2 (the question): HIT as written, and carried by one seed.** From 16 to 32 back the cell mean of dark homes
+  per target rises by 3.00 and that of live homes falls by 0.33; the dark share of classed homes is 0.369, 0.396,
+  0.463. By seed (post hoc, mean of three paths): on seed 105 dark homes are 6.83, 6.67, 7.17 and live homes
+  11.00, 12.50, 12.33, so on that seed alone the line would have missed (dark +0.33, live +1.33); on seed 106 dark
+  homes are 7.00, 9.17, 12.67 and live homes 12.67, 11.67, 10.67 (dark +5.67, live -2.00). The whole rise in dark
+  homes is seed 106's.
+- **C3: HIT.** Every unit that has a home has a live home at 256 (1.000; asked 0.95).
+- **C4: HIT.** No mixed home at 256 (asked at most 0.05 of classed homes).
+- **C5: MISS.** Foreign homes per target at 160: 0.25, 0.25, 0.33; at 256: 0.25, 0.33, 0.33. They are few and
+  they are not most numerous at 24 back. The cause 11.223 suspected for the race beating the gain order at 24 back
+  (foreign homes admitted by the two-wins family rule) is not supported by this count. That excess has no
+  explanation on record.
+- **C6: MISS, with the sign reversed.** At 96, a run's accuracy above its cell's mean goes with MORE working
+  copies (r +0.69) and with FEWER dark homes (r -0.74). I expected working copies to cost accuracy and dark homes
+  to be neutral.
+
+**Post hoc looks (not preregistered; `copies_posthoc.txt`).**
+- *Spread.* Dark homes per target at 256 over the six runs of a depth: sd 1.39, 3.01, 3.61 (ranges 5.0 to 9.0,
+  4.5 to 12.0, 4.5 to 15.0). Live homes: sd 1.25, 1.77, 1.52. With depth labels shuffled over the 18 runs, 0.041
+  of 20,000 shuffles reach a rise of 3.00 or more. That figure treats the runs as exchangeable; three paths of a
+  seed are not independent, so it overstates the evidence. With seeds as the unit there are two.
+- *A dark home's life.* First win at a median of 0.171 / 0.166 / 0.163 of training (live homes: 0.081 / 0.081 /
+  0.105). Wins: median 10 / 15 / 15, of them rewarded 3 / 3 / 4 (live homes: 164 / 144 / 159 wins, 134 / 116 / 128
+  rewarded). Last win at a median of 0.215 / 0.241 / 0.296 of training; 0.08 / 0.12 / 0.12 of dark homes still win
+  after half of training (the largest last-win time is 0.993). Of dark homes 0.00 / 0.02 / 0.01 win any
+  evaluation row (of live homes 0.98 to 0.99). On the physics-gate organisms 11.218 found no dark home winning after 0.155 of
+  training; here about one in ten does.
+- *Growth.* The family grows until about checkpoint 96 at 16 back and until about 160 at 32 back: from 96 to 160
+  it adds 0.92 / 0.67 / 2.17 homes per target, and from 160 to 256 it adds 0.08 / 0.58 / 0.33.
+- *Slots.* Homes with any win, over all cues, at 256: 60.2 / 66.7 / 71.8. Of the rise of 11.6 from 16 to 32 back,
+  the two targets' families account for 5.5. The rest is on cues this count does not cover (the context cues and
+  the fillers).
+
+**Readings (mine).**
+1. At full training a unit holds about three live homes at every depth (11.5 to 12.1 live homes per target, four
+   units), so 7.5 to 8.1 working copies per target stand at 16, 24 and 32 back alike. The redundancy a family
+   lever would act on is there at every depth and does not grow with depth in this range.
+2. On the cell means, what depth adds to a target's family is dark homes. On the seeds, one of two shows it. I
+   count the question as leaning toward dark homes and not settled. This is the case the seeds rule Michael
+   adopted is for: two seeds with three paths each cannot tell a depth effect from a seed.
+3. A dark home is a short failed attempt. It is born later than its family's live homes, wins ten to fifteen
+   times with three or four rewards, goes quiet after about a quarter of training, and holds its slot to the end.
+4. Deeper cells turn homes live more slowly. At 96 the live homes per target are 9.33 / 7.58 / 5.83 while dark
+   ones are 7.17 / 8.50 / 10.08 and mixed ones 1.25 / 2.75 / 3.00; mixed homes are a passing stage (none is left
+   at 256). This agrees with the reason I gave for C2 (a newborn's row separates the classes more slowly when the
+   reading's context share is smaller) and does not test it.
+5. C6's reversed sign is most simply stage. At 96 the runs are in the middle of learning (accuracy 0.69 to 0.98),
+   and a run that is further along has more homes turned live, so more working copies, and higher accuracy.
+   Eighteen points with cell means removed cannot separate that from a cost or a benefit of copies. My reason for
+   C6 (a working copy takes answer writes from its sibling) is neither supported nor refuted here.
+
+**What follows.**
+- By the outcome paragraph written before the count, C2's hit names the rule that makes and keeps dark homes as
+  the first lever to preregister later, ahead of a lever on working copies. The seed split makes that pointer
+  weak, and I would not preregister a lever on it alone. Michael flagged the lever for later. No rule is changed.
+- The cheapest way to strengthen it: this same count on the eight fresh-seed 64-back organisms (C64f) once the
+  link lines are frozen and those runs are done. Eight seeds at one depth give the seed spread of dark homes,
+  which two seeds cannot; they give no depth comparison. It would be preregistered as a further use of this
+  script before any 64-back count is read. A depth comparison on more seeds needs new ladder runs under the
+  seeds rule and is not proposed now.
+- For the replay tool: dark homes almost never win at evaluation. Whether they light without winning, and so
+  take part in the race or the co-lighting, is a question a replay can answer and this count cannot.
+
+**Not claimed.** No cause. No statement that dark homes or working copies cost accuracy. Nothing about 64 back.
+The count covers the two targets' families only. The kinds use 11.218's thresholds (+0.30 and -0.15 on the
+own-class match), taken unchanged from another world; at 256 nothing lies near either threshold, at earlier
+checkpoints mixed homes do.

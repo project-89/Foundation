@@ -1,0 +1,16 @@
+by seed at 256 (mean of 3 paths): depth: live, dark, family, working copies
+ seed 105 16: 11.00, 6.83, 17.83, 7.00; 24: 12.50, 6.67, 19.33, 8.50; 32: 12.33, 7.17, 19.67, 8.33
+ seed 106 16: 12.67, 7.00, 19.67, 8.67; 24: 11.67, 9.17, 20.83, 7.67; 32: 10.67, 12.67, 23.33, 6.67
+ 16 back: dark mean 6.92 sd 1.39 range 5.0-9.0; live mean 11.83 sd 1.25; in use 60.2
+ 24 back: dark mean 7.92 sd 3.01 range 4.5-12.0; live mean 12.08 sd 1.77; in use 66.7
+ 32 back: dark mean 9.92 sd 3.61 range 4.5-15.0; live mean 11.50 sd 1.52; in use 71.8
+rise in dark 16->32 +3.00; depth-label shuffles over the 18 runs at or above it 0.041
+ dark 16 back: n 83; first win median 0.171 (90th 0.347); last win median 0.215, after 0.5: 0.08; rewarded wins median 3; wins median 10; serve at evaluation 0.00
+ dark 24 back: n 95; first win median 0.166 (90th 0.358); last win median 0.241, after 0.5: 0.12; rewarded wins median 3; wins median 15; serve at evaluation 0.02
+ dark 32 back: n 119; first win median 0.163 (90th 0.442); last win median 0.296, after 0.5: 0.12; rewarded wins median 4; wins median 15; serve at evaluation 0.01
+ live 16 back: n 142; first win median 0.081 (90th 0.268); last win median 0.996, after 0.5: 0.99; rewarded wins median 134; wins median 164; serve at evaluation 0.98
+ live 24 back: n 145; first win median 0.081 (90th 0.279); last win median 0.996, after 0.5: 1.00; rewarded wins median 116; wins median 144; serve at evaluation 0.99
+ live 32 back: n 138; first win median 0.105 (90th 0.338); last win median 0.996, after 0.5: 1.00; rewarded wins median 128; wins median 159; serve at evaluation 0.99
+ 16 back: family by checkpoint {24: 8.33, 48: 12.92, 96: 17.75, 160: 18.67, 256: 18.75}
+ 24 back: family by checkpoint {24: 8.58, 48: 13.75, 96: 18.83, 160: 19.5, 256: 20.08}
+ 32 back: family by checkpoint {24: 7.92, 48: 13.67, 96: 19.0, 160: 21.17, 256: 21.5}
