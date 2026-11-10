@@ -16,3 +16,5 @@
 - `out/`: the outputs quoted in DESIGN 11.216.
 - Note: `sim_lottery.py` reads every finished ladder run when rerun. DESIGN 11.216 quotes the 22 families of the 11
   runs complete at 16:12 (L32_106_t1 and the tag-2 runs came later).
+- `split_numbers.py` (DESIGN 11.217, Lean CopiesSplit): for n copies lit together at drives 20-27.5, the copies' power,
+  the split rate μ_n and the drive on the line, by arithmetic from the law. Output: `out/split_numbers.txt`.
