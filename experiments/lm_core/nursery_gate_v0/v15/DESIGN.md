@@ -25785,3 +25785,155 @@ Per run at 256, live / dark per target, in the order seed 105 paths 0 to 2, then
 The count covers the two targets' families only. The kinds use 11.218's thresholds (+0.30 and -0.15 on the
 own-class match), taken unchanged from another world; at 256 nothing lies near either threshold, at earlier
 checkpoints mixed homes do.
+
+## 11.225 THE REPLAY TOOL AND ITS FIRST USE: who wins the first race of a search that accepts nothing? (preregistered; every expectation is written before any value is read; part P runs no organism; part R runs copies of saved organisms under the cap of 8 workers; 14:44)
+
+**Why.** Michael ruled yes to the replay tool, with the terms recorded in the rulings entry: a replay must first
+reproduce a recorded evaluation exactly; the uses come in a fixed order, each with its expectation written first;
+replays count as organism work under the cap. The first use is the question the horizon addendum of 11.215 left
+open. In the two horizon organisms (32 back, seeds 105 and 106, trained to 512 per combination) the share of
+searches that accept no home, and so write nothing, grows through training: seed 105 0.057, 0.140, 0.264 over the
+stretches 160-256, 256-384, 384-512; seed 106 0.034, 0.092, 0.151.
+
+**A correction of my own reasoning, made before any measurement.** The addendum compared each home's key with its
+cue shown CLEAN AND FULLY VISIBLE, found no home under its bar, and concluded: "Not keys that fell under their
+bars." From that it inferred that the first race must have been won by a memory in use whose key does not match
+the cue, and named the memory of the presentation before as the natural suspect (a guess, marked as untested).
+That check tested the wrong cue. The acceptance test in the code (`_race_decided_search`, organism.py) compares
+the winner's key with THE PRESENTATION: the cue's phases with von Mises noise (kappa 4.0, mean resultant 0.8635)
+and a third of the 64 sensory units hidden (43 visible). The match is normalized by the whole key, hidden part
+included. So a key that lies exactly along its cue scores about 0.8635 x sqrt(43/64) = 0.708 on a presentation,
+not 1. A filler home whose clean match is 0.861 (the median on seed 105) scores about 0.61, and I estimate the
+presentation-to-presentation spread at 0.05 to 0.06. The mature bar is 0.583. On that arithmetic such a home
+falls under its own bar on about three presentations in ten.
+
+The code's own record agrees with this reading of the bar. The mature bar was set (11.24; filing.py) as the 5th
+percentile of a mature register's match with its own cue, for keys with 16 presentations: by construction a
+mature memory refuses its own cue now and then. In this world the share starts far below one in twenty (0.0009
+over the first 24 per combination) and grows to a quarter, so I do not lean on 11.24's number, only on the fact
+that the bar was drawn inside the spread of a memory's match with its own cue. If a key were the plain average
+of n noisy, partly hidden hearings, its clean match would be sqrt(n s^2 / (n s^2 + v)) with s = 0.576 and
+v = 0.335: 0.970 at 16 hearings, 0.865 at three (my estimate; the key rule is not a plain average). The filler
+homes' medians are 0.861 and 0.844. Contexts' and targets' homes sit at 0.99.
+
+**So the hypothesis is the plain one: on a search that accepts nothing, the first race is won by the cue's own
+memory, and that memory fails its own bar because the presentation is noisy and partly hidden.** It would also
+explain, with nothing added, why such a presentation "ends on the cue's own memory". The incumbent of the
+presentation before is now the less likely account. Neither is measured yet. If this holds, the addendum's "what
+is left" paragraph was wrong and will be marked so; if it fails, the addendum's guess stands or a third thing
+shows.
+
+What the hypothesis needs, and what it leaves open, stated now so neither is claimed later.
+- It needs the growth of the share (0.0009 at the start, 0.012 by 96-160, then 0.057, 0.140, 0.264 on seed 105)
+  to be the filler homes' keys falling toward their bars as training goes on. Only final organisms are saved,
+  but the six ladder organisms at 32 back are the same world and seeds saved at 256 per combination, where the
+  share over their last stretch was 0.0471, 0.0413, 0.0769 (seed 105) and 0.0513, 0.0406, 0.0390 (seed 106).
+  Part P reads them too (line P5).
+- It leaves open WHY a filler home's key would be worse than a context's or a target's, and worse late than
+  early.
+- It leaves open why the second race gives birth to nothing late in training. There are spares (66 and 97 units
+  in use at the end), the novelty broadcast quenches every memory in use, and still a memory in use wins: 1 and
+  0 memories were born from 256 on. The hooked pass records both races.
+
+**The tool** (`studies/d1225_replay`). `replay.py` loads a saved organism from its pickle, works on that copy in
+memory, and saves nothing back. Four modes:
+- `eval`: the run's own evaluation pass, with the run's own streams, on the saved organism. **Control 1:** its
+  rows must equal the rows recorded at the last checkpoint (`ck512_rows`: 384 rows; context, target, context's
+  home, answering home, action, right or wrong), every field of every row. Nothing from an organism is read as
+  a result until its control 1 holds.
+- `plain`: a short learning pass, the training loop of `run_probe.py` line for line: 16 trials per combination,
+  256 trials, 8,448 presentations (33 per trial), presentation stream `[seed, 1225, 1]`.
+- `hooked`: the same pass with three read-only wrappers on the organism's own methods (the gap, the race, the
+  end of a search). For every race they record the winner, whether it is in use, every register's key match
+  with the presentation, the winner's bar, and every register's mean amplitude before the race, after the gap
+  and during the samples; for every search the final winner, accepted or not, familiar or not, and resets.
+- `compare`: **control 2, the hooks are read-only.** The plain and the hooked pass must agree on every
+  presentation (cue, action, rewarded, accepted, all counters) and on the hash of the end state (couplings,
+  activity, slots in use, presentation counts, counters, clocks). If control 2 fails, nothing from the hooked
+  pass is read as a result, and a second plain pass decides between "the organism is not repeatable from a
+  pickle" and "the hooks disturb it".
+The pass starts from the organism as saved, after 512 per combination. It samples the regime just past the last
+stretch, not the last stretch itself. The runs use the drivers' environment and working folder exactly, from the
+same code snapshot the horizon runs used (`run-4d4a32cce`). The launcher (`run_replay.sh`) starts each process
+only when fewer than 8 organism workers are running, counting its own.
+
+**Part P, passive, runs now** (`noisy_keys.py`; no organism is run). For every pair (home, cue) that took a
+presentation in the last stretch of the run's own training trace, draw 2,000 presentations of the cue (stream
+`[seed, 1225, 0]`), compute the key match exactly as the code does on the keys as saved, and compare with the
+home's bar as saved. The predicted share is the share of presentations under the bar, weighted by how many
+presentations each pair took. The measured share is the last stretch's own count (0.264 on seed 105, 0.151 on
+seed 106; searches exceed presentations by 135 in 270,471, so nearly every search is a presentation's main one).
+
+Part P is a consistency check and no more. It cannot say who won a race. It is crude in three ways, all stated
+first: where a cue has several homes the race is likely to favour the one that matches this presentation better,
+which biases the prediction upward; the keys and bars are the final ones, while the stretch ran on earlier ones;
+and the measured share counts every search.
+
+Lines for part P, written before any output is read:
+- **P1.** Predicted over measured lies in [0.5, 2.0] on both seeds. I hold this firmly for seed 105 (my rough
+  arithmetic gives about 0.27 to 0.31 against 0.264) and weakly for seed 106, where the same arithmetic gives
+  more than the measured 0.151.
+- **P2.** Filler presentations carry at least 0.90 of the predicted failures on both seeds.
+- **P3.** The same prediction with clean, fully visible cues is at most 0.001 on both seeds. This repeats the
+  addendum's check; a miss would mean that check was wrong in a second way.
+- **P4.** The prediction orders the seeds as measured: seed 105 above seed 106. This is what the hypothesis
+  needs if keys alone explain the seed difference. I hold it weakly: the filler homes' clean medians (0.861 and
+  0.844) lean the other way. A miss says the difference between the seeds is not in the saved keys' quality, and
+  the number of homes per filler cue (printed, no line) is the first thing to look at.
+- **P5, the growth.** The same script on the six ladder organisms at 32 back (L32_105_t0-t2, L32_106_t0-t2, saved
+  at 256 per combination; last stretch 160-256). **P5a:** each one's prediction lies below the horizon
+  organism's prediction for its seed, all six. **P5b:** predicted over measured lies in [0.5, 2.0] for at least
+  four of the six. P5a is the hypothesis's account of the growth; if it misses, the keys as saved do not carry
+  the growth and the hypothesis is at best half the story. Small shares hang on the tail of the match, so I
+  hold P5b less firmly than P5a.
+- **P6, a guess at the why, held weakly.** Every trial plays the same 31 fillers in the same order, so a filler
+  always follows the same few cues. If a home's key picks up what was on the sensory units just before its own
+  cue, the key carries a part along the cue that comes before. Line: for at least half of the filler cues, the
+  main home's largest clean match with ANOTHER cue is with a cue that comes directly before it in the trial
+  (chance is about 2 in 25). The addendum already saw other-cue matches up to 0.366 and 0.319, well above the
+  0.11 of unrelated cues (11.218), without asking which cues. A miss leaves the why open and costs nothing.
+
+**Part R, the replay, runs when worker slots are free** (`replay.py`, `run_replay.sh`, `replay_report.py`). Both
+horizon organisms; the two controls first. Definitions, fixed in `replay_report.py` before any run:
+- A presentation's MAIN SEARCH is its first search. A search's FIRST RACE is its first race. X is that race's
+  winner.
+- A home's OWN CUE is the cue it won most often in the run's training trace.
+- **OWN:** X's own cue is the presented cue. **PREV** (only if not OWN): X is the winner of the presentation
+  before (of its main or of its last search). **OTHER:** neither.
+
+Lines for part R, written before any replay is run:
+- **R-E1.** On both organisms, X is OWN on at least 0.80 of the main searches that accept nothing.
+- **R-E2.** X is PREV on at most 0.10 of them.
+- **R-E3.** Where X is OWN, X's key as saved matches the cue clean and fully visible at its bar or above in at
+  least 0.95 of the cases. (The memory would have been accepted on a clean cue; the presentation's noise and
+  mask are what failed it.)
+- **R-E4.** The pass's share of searches that accept nothing is at least 0.8 of the last stretch's: at least
+  0.211 on seed 105 and 0.121 on seed 106. (The pass is a fair sample of the regime in question.)
+- **R-E5.** Fillers are at least 0.90 of the main searches that accept nothing.
+- **R-E6, a check of the definition.** On main searches accepted as familiar, X is OWN in at least 0.99.
+Described without a line: the share by role; how often another home of the same cue would have passed its bar
+on that presentation; how often a second race ran and where the search ended; the roles of X when it is not
+OWN; the recorded amplitudes after the gap (what is still lit from the presentation before).
+
+**What each outcome would say.**
+- R-E1 and R-E3 hold: the share of presentations that write nothing is the acceptance bar meeting the
+  presentation's noise on keys that have drifted toward it. The addendum's "what is left" is then wrong and
+  gets marked. The questions that follow are the two left open above (why filler keys are worse and worsen, and
+  why nothing is born), not the incumbent. Levers would come later and are not proposed here; I only note where
+  they would sit: the test is made on one noisy presentation, the match is normalized by the whole key while a
+  third of the cue is hidden, and the bar was read off another world's spread.
+- PREV is large: the incumbent is real and the addendum's guess stands. Then the amplitudes after the gap say
+  how much of it survives.
+- OTHER is large: a third thing. The role table says what kind of memory it is.
+- Part P disagrees with part R (P1 or P5 hit while R-E1 fails, or the reverse): the passive prediction is not a
+  safe stand-in for the race, and later passive reads of this kind get that caveat.
+
+**Not claimed.** Nothing about 64 back; no 64-back output is read here (the link lines are not frozen). No lever
+and no rule change. Part P cannot say who won a race. The replay pass starts after 512 per combination and is
+256 trials long; it does not show how the share grew. Two organisms, one path each: seed spread is not measured.
+
+**Run plan.** Part P now: niced, single-threaded, one organism after another (the two horizon organisms, then the
+six ladder organisms with the last stretch from 160). Part R: the launcher under the power guard; at the time of
+writing the eight 64-back fresh-seed runs hold all eight slots, so it waits for them. Six processes in all (two
+organisms times eval, plain, hooked), about 16 to 22 minutes each. The other uses Michael approved (co-lighting
+on the four physics-gate organisms; the home's own metric) come after this one, each with its own expectations.
