@@ -23194,3 +23194,40 @@ back. What separates the two kinds is how much the owner leads its copies.**
 - **Prediction** (development, no line; for the next units of 5 or more homes, written before their per-recall
   checks): an owner with at least 0.27 of its unit's last-quarter training wins gives the brief kind, and one with at
   most 0.22 the held kind.
+
+**11.215, the seventeenth ladder run: L24_105_t2 on FCXP0KS (20:17; recorded 20:20; scratchpad d1215/post_L24_105_t2.txt,
+pair_L24_105_t2.txt).**
+- **Result:** target **0.990**, contexts 1.000, fillers 0.9999 (1 of 8,832 filler trials wrong at P256, as
+  L24_106_t0 and L32_105_t1 had at a checkpoint); nulls 0.214 (shuffled) and 0.237 (frozen); 69 slots in use. Every checkpoint is valid
+  (41-69 in use, nulls 0.214-0.258, contexts 1.000, fillers at least 0.9999 against the 0.95 of 11.215's rule). The
+  target misses at P256 are 1 of 24 each at contexts 0 and 4 with target 9, context 1 with target 8 and context 7
+  with target 8.
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.268 | 0.370 | 0.854 | 0.648 | 0.927 |
+  | soft (FCXP0KS) | 0.260 | 0.620 | 0.958 | 0.987 | 0.990 |
+
+  - no_accept at P96, P160 and P256: 47, 406 and 3,961 as built; 73, 452 and 2,568 soft.
+  - Sibling failures 193 → 128; context depressions 884 → 277; slots in use 57 → 69.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.997, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (26 filler units at it; contexts at most 1.804, targets 1.588). The gain cut 182,013.
+  - H-READ: 181 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.867**,
+    the lowest on this arm (lowest margin −27.57); the winner's power: median 7.82, 5th percentile **1.18**; another
+    slot lit at the recall's end 0.110. Seed 105's D24 cell is 0.946, 0.942 and 0.867 (mean 0.918, line 0.80).
+  - H-SLIP: late slip 0.000. H-HOLD: 0.987 at P160, 0.990 at P256.
+  - PHYSICS: judge_c6s passes (102,400 in-use checks, no mismatch).
+- **Families:** memories per target 16 and 14; homes answering each unit right 7, 6, 4, 3, 3, 3, 2, 1. Two units have
+  5 or more: **(1, 9) with 7 homes** and **(0, 8) with 6**.
+- **The test of the prediction above** (written before the per-recall check runs). A unit's owner is its most frequent
+  right winner at P256, as read_cert takes it; computed from the trace, that rule gives all 8 earlier owners.
+  - (1, 9): owner 77, with 0.151 of the unit's last-quarter training wins (the others 27, 26, 25, 21, 18, 12 against
+    its 23). Predicted: **held**.
+  - (0, 8): owner 105, with 0.312 (39 against 29, 28, 14, 13, 2). Predicted: **brief**.
+- **Further expectations** (development, no line):
+  - Both units have co-lit recalls (8 of 8 units of 5 or more homes so far), and no other unit does.
+  - Most of (1, 9)'s own recalls are co-lit, as in the five held units so far (62-100%), and its co-lit recalls are
+    most of the 20 with another slot lit at the window's end.
+  - (0, 8)'s co-lit recalls are lit only at the window's start, with its owner alone at about 10 by the end.
