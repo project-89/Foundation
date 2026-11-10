@@ -23455,3 +23455,57 @@ read).
     2. a rung at 128 back;
     3. registers and copies in the law's schedule, with a family lever as the test of whether copies cause the cost;
     4. more seeds and fewer paths per seed on fresh-seed ladders.
+
+**11.215, THE PHYSICS GATE IS JUDGED: it HOLDS on the four fresh seeds, with PG-RACE on 3 of 4 (judged 23:32; recorded
+23:35; d1215/runs_pg: judge_pg.txt, c6s.txt, PG_K32_140x.json.pg.json and .probe.json; judge_pg.py and judge_c6s.py
+unchanged; no line is changed).** K = 32 at 128 registers, FCXP0KS, seeds 1401-1404, one run each.
+- **VALID holds on every run.**
+  - One respond call per training presentation (65,536 each).
+  - The largest answer column is 1.9983-2.0000 (1.99999636 on seed 1402), within the soft bound of 2.
+  - judge_c6s.py: C6S PASSES. Every run has FCXP0KS's physical forms. The race read "in use" from the slots' own key
+    traces at every learning search: 65,536 checks per run, no mismatch on 1403 and one on each of 1401, 1402 and
+    1404, "corrected from the traces before the race" (the judge's words).
+- **PG-OUT holds on every run.** Target 1.000, 0.994, 1.000 and 1.000 (line 0.90). Nulls 0.242-0.261 over both kinds
+  (line 0.40). Contexts 0.988, 1.000, 1.000 and 0.993 (line 0.95).
+- **PG-CAP holds on every run.** The most slots in use during training is 84, 85, 77 and 86 of 128, and each run ends
+  at its maximum. Headroom is 42-51 slots. No split was refused for room and there were no evictions.
+- **PG-RACE holds on 3 of 4** (line: the certificate's bound at a gain lead of 3/20 at least 0.80, on at least 3).
+
+  | seed | P(lead) at 0.10 / 0.15 / 0.25 | bound at 0.10 / 0.15 / 0.25 | PG-RACE |
+  |---|---|---|---|
+  | 1401 | 1.000 / 1.000 / 1.000 | 0.834 / 0.996 / 1.000 | holds |
+  | 1402 | 0.625 / 0.625 / 0.625 | 0.453 / 0.618 / 0.621 | fails |
+  | 1403 | 1.000 / 1.000 / 1.000 | 0.865 / 0.997 / 1.000 | holds |
+  | 1404 | 1.000 / 1.000 / 1.000 | 0.841 / 0.996 / 1.000 | holds |
+
+  - On seed 1402 a right-class home won every one of the 1,536 onsets and the target reads 0.994. The gain lead is at
+    least 0.25 on 960 onsets (0.625) and below 0.10 on the other 576. On that run the certificate's bound does not
+    account for the result. What decided those 576 onsets is not measured here.
+- **THE GATE HOLDS** under its rule (VALID, PG-OUT and PG-CAP on every run, PG-RACE on at least 3 of 4).
+- **Reported, no line.**
+  - The family's race price: 0.0037, 0.0037, 0.0030 and 0.0035, from 18.0, 18.4, 14.6 and 17.2 wrong homes per onset
+    at 2.03e-4 each.
+  - A right-class home won 1.000 of onsets on every run; no onset lacked a right home.
+  - Memories per target (SiblingSearch's ideal is 4): 14 and 19, 22 and 15, 10 and 11, 17 and 12. Family sizes: 19 and
+    31, 27 and 23, 18 and 21, 24 and 24.
+  - Homes per (class, target) unit: [11, 5, 4, 4, 3, 2, 2, 2], [7, 6, 5, 5, 5, 4, 4, 1], [4, 3, 3, 3, 2, 2, 2, 2] and
+    [8, 5, 4, 3, 3, 2, 2, 2].
+  - Co-lighting: not replayed (no replay tool is built). The four trained organisms are saved
+    (PG_K32_140x.final.pkl).
+- **Against the expectations written before the data.**
+  - PG-OUT and PG-CAP hold, as expected. Slots in use (77-86) are inside the dev guards' 77-92, and the assumption
+    that the training maximum sits at the end value held on all four.
+  - The family price was expected at 0.002-0.003, from 10-14 wrong homes. The price per wrong home is as expected
+    (2.03e-4). The count is higher (14.6-18.4), so the price is above the range on three runs (0.0035-0.0037) and
+    inside it on 1403 (0.0030). That expectation is missed.
+  - PG-RACE was written as uncertain. It holds on three seeds with bounds 0.996-0.997. Its one miss has the shape the
+    expectation described from two ladder runs: the lead holds on about 60% of onsets while a right home wins.
+- **For the record (no line; the 16-memory clause is retired, entries above).** Three of the four runs hold more than
+  16 memories on one target (19, 22 and 17) and read 0.994-1.000.
+- **What this settles and what it leaves.**
+  - 11.215's closure clause "the guards hold" reads "GUARDS under the ruling (holds) and the physics gate holds". With
+    this verdict that clause is met.
+  - The other clauses are unchanged. The law's link lines 2, 4 and 5 fail on the complete ladder (the entry above),
+    H-CONFIRM is not judged, and no 64-back output has been read.
+  - Owed to Michael, unchanged: whether the physics gate stays as a standing line, and the proposals listed in the
+    entry above.
