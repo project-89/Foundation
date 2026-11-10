@@ -22813,3 +22813,124 @@ pair_1215.py).**
   - most of the 24 uncertified recalls are those co-lit ones;
   - the 5th-percentile winner power 1.06 is a co-lit recall's (CoLitCopies' symmetric law at n = 8 and the run's
     single-winner median 7.83 gives each copy 1.11 and a total lit power of 4.42).
+
+**11.215, L32_106_t1's per-recall certificate (17:02; recorded 17:16; scratch cert_detail/detail_L32_106_t1.json,
+an2_L32_106_t1.txt, colit_law.py 7.83): the 16:20 expectation holds on where and how many; the symmetric law's numbers
+miss by a factor of 2; and for the first time a co-lit recall is wrong.**
+- **Co-lit recalls:** 16 of 214 have a second slot lit at the winner's weakest moment. 15 are recalls of unit (1, 9),
+  the 8-home unit, and in each all eight homes are lit together. The 16th is a recall of unit (3, 9) with 10 slots lit:
+  its winner (power 0.54), all eight homes of (1, 9), and one more home of (3, 9).
+- **Unit (1, 9):** 15 owner recalls, all 15 co-lit, all right, none certified.
+- **The uncertified recalls:** 24: the 16 co-lit ones and 8 single-winner recalls ((0, 9) 4, (2, 8) 2, (1, 8) 1,
+  (0, 8) 1). Without co-lighting the coverage is 0.960; counting the whole lit-only inhibition changes nothing.
+- **The weak tail:** the 5th-percentile winner power 1.06 is the co-lit recalls' (0.54-1.28; single-winner median 7.85).
+- **CoLitCopies' symmetric law misses here:** at the single-winner median (drive 22.98) eight copies give each copy
+  1.11 and a total lit power of 4.42; measured medians 0.83 and 2.21 (total range 1.49-5.24). The law's proven bound
+  (`organism_colit_cut`: total below 6.6 for every n ≥ 2) holds. Its equal-drive estimate, within 5% at 6 copies
+  (L24_105_t1) and 6-13% at 7 (L32_105_t1), is twice the measured total at 8: the copies here are not driven alike.
+- **The first wrong co-lit recall:** the one wrong recall of the run (owner right 0.995) is the (3, 9) recall above,
+  where the whole 8-home family of (1, 9) lit beside the winner and took the answer. Until now every co-lit recall
+  was right (8 of 8, 12 of 12, and 15 of 15 here in (1, 9)): a large family can cost an answer, not only the
+  certificate.
+
+## 11.216 THE FAMILY-GROWTH LAW: newborns settle by lottery, and a class that stays unserved piles up homes (Lean FamilyLottery; development, no line; 17:16)
+
+**Why.** Michael (15:29): "yes we should work on the lean law for how families grow". Three of 11.215's units hold 6, 7
+and 8 homes (L24_105_t1 (3, 8), L32_105_t1 (0, 8), L32_106_t1 (1, 9)), and each loses the read certificate's coverage
+when its homes light together (CoLitCopies; the per-recall entries above). The Lean we had says why a family can grow:
+- SiblingSearch's ideal folds a family to one home per answer;
+- FamilySpread: with permanent marks, a worst-case race, and newborns that learn their birth context's answer, every
+  extra home is paid for by a harmful mark (`extra_le_harmful`), and the family is bounded iff marks stay in their class.
+
+The organism differs in two ways. Its marks fade (sibling_recency; rows relearn). And a newborn has no answer at birth:
+it learns one by reward, wherever it is first rewarded. No theorem said how such a family grows.
+
+**The birth trace** (development, no line; scratch famlaw/birth):
+- **Tool:** a read-only replay of two ladder runs, with a recorder at every target presentation. It logs each slot
+  taken into use, the counters, and every slot's state at the onset: member of the family, confidence, row match,
+  reward recency, answer.
+  - L24_105_t1 to P84: its 3,200-presentation smoke and the whole replay are IDENTICAL to the original run.
+  - L16_106_t0 to P84: its smoke and all 22,848 presentations IDENTICAL.
+- **Settled class:** each newborn's settled class is read from the FULL original run: the class it won most in the
+  second half of training. A newborn that wins no target race there is "gone".
+- **What the births are:** 74 births in the four families (35 and 39).
+  - M1, 47 (64%): every home holding the birth class's answer was marked at the birth context.
+  - M0, 22 (30%): no home held that answer.
+  - M3, 5 (7%): a home with the right answer failed its own read there.
+- **Where the newborns settle:** 51 settled; 23 (31%) never did (they stopped winning).
+  - 17 of the 51 (0.33) settled in their birth class: by family 2 of 14, 2 of 11, 2 of 10 and 11 of 16, against
+    0.25 for a fair lottery.
+  - L24_105_t1's settled homes per class are its final homes (target 8: 4, 3, 1, 6).
+- **Strays:** 35 of the 51 settled homes (69%) are strays, second copies of a class already served.
+  - 24 are lottery strays, born at another class's context.
+  - 11 are mark strays, born at their own class's context while its homes were marked there.
+  - Of the 16 first homes, 6 settled in their birth class and 10 came from another class's births.
+
+**The law** (Lean FamilyLottery.lean; 92d63efdc; standard axioms, no sorry). A family keeps making homes while a class
+is unserved. Each newborn settles on class k with chance π_k.
+- **Accounting (exact):**
+  - `family_eq`: homes = classes served + strays;
+  - `fold_of_fresh`: with no strays, at most one home per class. SiblingSearch's fold is the lottery's limit.
+- **The attempts of one class:**
+  - `geometric_mean`: 1/q attempts on average;
+  - `shadow_copies`: a class that strays onto class j with chance r gives j r/q homes.
+- **The lottery:**
+  - `births_solves`, `births_unique`: the first-step equation has exactly one solution;
+  - `land_eq_mul` (Wald, class by class): a class's expected homes = π_j × the family's expected size;
+  - `wait_for_class`: the family waits at least 1/π_j while class j is unserved;
+  - `popular_copies`: so class i expects at least π_i/π_j homes;
+  - `uniform_births`: n H_m (the coupon collector);
+  - `organism_uniform`: 4 classes, a fair lottery: 25/3 homes per family, 25/12 per class.
+- **Chances that move as classes are served:** `wait_for_class_sup` and `popular_copies_sup` give the same bounds, with
+  π_j's largest value and π_i's smallest, whatever the chances do.
+
+**Against the ladder's families** (22 families of the 11 runs P256-complete before 16:00; development):
+- The fair lottery predicts family size 8.33 (sd 3.78), 2.08 homes per class, and a unit of 6 or more in 13% of
+  families (simulation; scratch famlaw/sim_lottery.py).
+- Measured: family size 11.55 (sd 1.92), 2.89 per unit, a unit of 6 or more in 14%.
+- So the lottery gets the tail of big units, but the families are larger and more even than a fair lottery makes
+  them (by 3.2 homes per family). In the four traced families both kinds of stray add to it:
+  - 6 lottery strays per family, against the fair lottery's 4.33;
+  - 2.75 mark strays per family, which the lottery does not make (homes made in classes already served, while
+    their homes are marked at home).
+- A class's private reading power s0 (DepthLaw's slow rate) does not predict its homes (Spearman −0.01, 88 units;
+  s0 0.047-0.110). The two targets' units of one class differ as much as any (L32_105_t1 class 0: 7 and 4). Which unit
+  grows big is the birth process's luck, not the readings' geometry.
+
+**The big units: one law, two routes.** Each comes from a class that stayed unserved for a long time while births
+went on. The big unit is either that class's shadow (a) or that class itself (b).
+- **(a) Lottery strays** (L24_105_t1 (3, 8), 6 homes): births meant for a class (1, 8) that was served last (its first
+  home settled about P45) settled elsewhere, many of them in class 3 (`shadow_copies`; `popular_copies`).
+  - Register 91 held class 1's answer (a3, confidence 0.64), but its row read −0.57 to −1.14 at class 1's contexts
+    from P13 to P42.
+  - It had been marked there while its first answer (a2, class 0's) was wrong there. The marks stayed after its answer
+    changed. SiblingSearch's scope: "a sibling marked foreign stays marked even if its answer later changes".
+  - Every birth at class 1's contexts in that time was M1 or M3. Of the class's 12 births, 4 settled in class 0, 4 in
+    class 3, 1 at home (P76), and 3 never settled.
+  - The class's first settled home (121, P45) was born at a class-0 context.
+- **(b) Occupation** (L32_106_t1 (1, 9), 8 homes; L32_105_t1 (0, 8), 7 homes): other homes, whose rows had proven the
+  class's contexts, kept answering there.
+  - L32_106_t1: at P24, class 1 of target 9 (it wants a0) was answered a1 (class 0's answer) on 41 of 48 evaluation
+    trials, by class 0's homes 114 and 72. Its training trials were rewarded 0.18, 0.22 and 0.07 of the time in P0-32,
+    P32-64 and P64-96. It was served only after P96 (0.44, 0.59, then 0.96 after P160).
+  - L32_105_t1: class 0 of target 8 was held by a generalist. Register 64 won all 48 of its evaluation trials at P48
+    and was right in all four classes at that checkpoint. Training reward there was 0.08, 0.00 and 0.33 in P0-32,
+    P32-64 and P64-96, then 0.82 and 0.96.
+  - Its own newborns piled up as it freed: first wins at P27-149, every existing copy marked at home on 12 of 23 and
+    16 of 24 sampled own-class onsets in P32-64 and P64-128.
+  - A home whose row claims a context treats its failure there as its own (the evidence gate revises it), not a
+    sibling failure, so the occupation ends only when its rows learn "not here".
+- `wait_for_class` and `geometric_mean` count both routes. What makes a class hard to serve (where a newborn first
+  meets a reward, and which neighbours' rows claim the class) is not in the Lean.
+
+**Levers** (none run; for Michael):
+- **(1) Newborns settle home.** avoid_scope "family" (11.144, built): a young home avoids the answers its family holds.
+  By the law it removes strays of route (a) (`fold_of_fresh`'s limit). FCA (11.184, the older organism, 32 back) did
+  not beat family credit on accuracy (0.674 vs 0.744); its family size was never measured.
+- **(2) Free an occupied class sooner.** A failure where the row claims the context could count as a sibling failure
+  when the answer is sure and the class's other contexts disagree (route (b)). Not built.
+- **(3) Merge copies of one class** (DuplicateHygiene, d249's merge): removes the homes after they are made. It does
+  not stop them being made.
+- **(4) Leave families alone.** The certificate could price co-lit copies instead (CoLitCopies). But L32_106_t1's
+  one wrong recall is a co-lit one: the 8-home family of (1, 9) lit in a (3, 9) recall and took the answer (the entry
+  above). So a big family can cost answers too.
