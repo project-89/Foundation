@@ -22980,3 +22980,36 @@ pair_L32_105_t2.txt).**
   - If (b) fails with co-lit recalls outside (2, 9), family size does not say where copies co-light. If (c) fails
     (the wins spread over the homes as in the co-lit units, while they seldom light together), what keeps the copies
     apart is not their drive at the recall.
+
+**11.215, the fourteenth ladder run: L32_106_t2 on FCXP0KS (19:46; recorded 19:49; scratchpad d1215/post_L32_106_t2.txt,
+pair_L32_106_t2.txt).**
+- **Result:** target **0.995**, contexts 1.000, fillers 1.000; nulls 0.253 (shuffled) and 0.266 (frozen); 82 slots in
+  use. Every checkpoint is valid (47-82 in use, nulls 0.211-0.271, contexts and fillers 1.000). The run's only misses
+  are 1 of 24 trials at each of contexts 2 and 6 with target 8 (unit (2, 8)) at P256.
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.286 | 0.357 | 0.708 | 0.893 | 0.880 |
+  | soft (FCXP0KS) | 0.229 | 0.357 | 0.693 | 0.945 | 0.995 |
+
+  - no_accept at P96, P160 and P256: 68, 266 and 4,657 as built; 87, 319 and 2,296 soft.
+  - Sibling failures 292 → 226; context depressions 950 → 462; slots in use 66 → 82.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.986, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (30 filler units at it; contexts at most 1.810, targets 1.455). The gain cut 246,280.
+  - H-READ: 215 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.986**
+    (lowest margin −7.89); the winner's power: median 7.67, 5th percentile 7.23; another slot lit at the recall's
+    end 0.060.
+  - H-SLIP: late slip 0.001. H-HOLD: 0.945 at P160, 0.995 at P256.
+  - PHYSICS: judge_c6s passes (135,168 in-use checks; 5 mismatches, all corrected from the traces before the race).
+- **Families:** memories per target 9 and 10; homes answering each unit right 4, 3, 3, 2, 2, 2, 2, 1. No unit has 5
+  or more homes, so no per-recall check is run (the routine of the entries above).
+- **The H-READ depth trend (11.215's line, read, not amended):** the D32 cells are complete. Seed 105: D32 0.986,
+  0.916 and 0.970, mean 0.957; seed 106: 0.968, 0.888 and 0.986, mean 0.947. The D16 cells have two of three runs
+  (105: 0.990 and 0.990; 106: 0.988 and 0.980). Even if both remaining D16 runs certify 1.000, the lines are 0.943
+  (105) and 0.939 (106), so the trend clause holds on both seeds. After two D32 tags seed 106 stood at 0.928, below
+  its line of about 0.934; this run lifts it to 0.947.
+  - H-READ's cell lines (no filler lit at least 0.95, certified at least 0.80) hold in both complete cells. Every
+    run so far has no filler lit in all its recalls and an identical replay. The open cells fail the certified line
+    only if their tag-2 run certifies below 0.51 (D24, 105), 0.52 (D24, 106), 0.42 (D16, 105) or 0.43 (D16, 106).
