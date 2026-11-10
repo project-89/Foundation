@@ -25634,3 +25634,54 @@ miss 10% of wins lost half the time. L5'a is loose on purpose (it failed only un
 
 **Not claimed.** That any of these lines holds at 64 back. That the rate factor, the race or the answers are
 independent of depth beyond 32 back. That the suspected cause of the race's excess at 24 back is the cause.
+
+## 11.224 THE PASSIVE COUNT: are the slots that deeper context adds dark homes or working copies? (preregistered; expectations written before any value is read; no organism is run; 14:11)
+
+**What it is.** Michael's ruling on proposal 3 (rulings entry before 11.222): count now, lever later. The count reads
+the saved traces and run files of the 18 soft-ladder runs (16, 24 and 32 back; seeds 105 and 106; three noise paths
+each; `d1215/runs_ks`). Nothing is run and nothing in the organism is changed. Script:
+`studies/d1224_copies/copies_count.py` (committed with this entry, before it is run on any run).
+
+**Definitions (fixed here).** At a checkpoint P (24, 48, 96, 160, 256 presentations per combination):
+- a target's FAMILY: the homes that won at least 2 of its training presentations up to P (the judge's rule);
+- FOREIGN: a family home most of whose training wins up to P are for another cue;
+- a home's CLASS: the context class it most often answered right for that target (the second half of training
+  first, as `judge_1214.links` does); NO CLASS if it never answered right;
+- kinds of a home with a class, by 11.218's rule and thresholds unchanged, on the checkpoint's evaluation rows: LIVE
+  if its mean match on its own class's contexts is at least +0.30, DARK if at most -0.15, MIXED otherwise;
+- a UNIT: one (target, class) pair; a WORKING COPY: a live home beyond the first of its unit.
+Counts are per target (a run has two) and averaged over the six runs of a depth. The last checkpoint (256) is the
+main one; 96 is shown beside it because accuracy is not yet saturated there.
+
+**What I have already seen (stated so the expectations can be weighed).** The ladder's slots in use rise with depth
+and, inside a cell, runs with more slots have lower accuracy (-0.43; the review of 11-09). On the four physics-gate
+organisms (another world: 32 contexts, no depth) 58 of 182 classed family homes are dark and none is mixed
+(11.218). While checking the trace layout today I saw one ladder run's list of homes that win at evaluation
+(L32_105_t0: 13 and 9 on its two targets). I have not seen a kind, a class or a family count of any ladder run.
+
+**Expectations (mine; each is judged hit or miss as written).**
+- **C1 (size).** Family homes per target at 256, without foreign ones, rise with depth: the cell means are ordered
+  16 < 24 < 32. (Known in outline from the slots in use; a check of the count.)
+- **C2 (the question).** The rise from 16 to 32 back is carried more by dark homes than by live ones: the cell-mean
+  number of dark homes per target rises by more than the cell-mean number of live homes per target, and the dark
+  share of classed homes is higher at 32 back than at 16. Reason: 11.218 found that a dark home begins as a home
+  whose first rewarded wins are spread over classes, and a newborn's row separates the classes more slowly when the
+  reading's context share is smaller, which it is at depth. I hold this at about 60%.
+- **C3.** At 256, at least 0.95 of the units that have a home have a live home (11.218 found every unit had one).
+- **C4.** At 256, mixed homes are at most 0.05 of the classed homes (11.218 found none).
+- **C5 (the suspected cause in 11.223, which that entry left unverified).** Foreign homes per target are most
+  numerous at 24 back at checkpoints 160 and 256, where the race beat the gain order most.
+- **C6 (descriptive; 18 points, weak).** At 96, a run's accuracy minus its cell's mean falls with its working
+  copies minus the cell's mean (correlation below 0), and that correlation is more negative than the same one for
+  dark homes. Reason: a working copy takes answer writes from its sibling; a dark home has stopped winning and
+  takes none.
+
+**Identity control (before any count is read).** The count's number of family homes with a class must equal the
+judge mirror's (the link table of 11.223) on every run, checkpoint and target. If it does not, the report stops.
+If a correlation of C6 cannot be computed (a count without spread), C6 is not judged.
+
+**What each outcome would mean (written first).** If dark homes carry the rise (C2 hits), the first lever to
+preregister later is the rule that makes and keeps dark homes, the cost of depth in registers is mostly waste, and
+copies splitting the writes is not the main cost. If live homes carry it (C2 misses), the family lever on working
+copies is the candidate for the lost efficiency. Either way this is a count: it gives no cause, and no rule is
+changed on it.
