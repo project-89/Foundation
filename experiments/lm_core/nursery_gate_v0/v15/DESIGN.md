@@ -22934,3 +22934,49 @@ went on. The big unit is either that class's shadow (a) or that class itself (b)
 - **(4) Leave families alone.** The certificate could price co-lit copies instead (CoLitCopies). But L32_106_t1's
   one wrong recall is a co-lit one: the 8-home family of (1, 9) lit in a (3, 9) recall and took the answer (the entry
   above). So a big family can cost answers too.
+
+**11.215, the thirteenth ladder run: L32_105_t2 on FCXP0KS (19:26; recorded 19:34; scratchpad d1215/post_L32_105_t2.txt,
+pair_L32_105_t2.txt).**
+- **Result:** target **0.995**, contexts 1.000, fillers 1.000; nulls 0.211 (shuffled) and 0.240 (frozen); 66 slots in
+  use. Every checkpoint is valid (47-66 in use, nulls 0.206-0.266, contexts and fillers 1.000). The run's only misses
+  are 2 of context 5's 24 trials with target 9 (unit (1, 9)) at P256.
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.315 | 0.570 | 0.865 | 0.844 | 0.940 |
+  | soft (FCXP0KS) | 0.370 | 0.552 | 0.927 | 0.997 | 0.995 |
+
+  - no_accept at P96, P160 and P256: 79, 996 and 7,644 as built; 59, 503 and 4,401 soft.
+  - Sibling failures 259 → 108; context depressions 998 → 249; slots in use 69 → 66.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.997, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (32 filler units at it; contexts at most 1.791, targets 1.366). The gain cut 241,694.
+  - H-READ: 165 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.970**
+    (lowest margin −26.18); the winner's power: median 8.15, 5th percentile **7.68**; another slot lit at the recall's
+    end 0.012.
+  - H-SLIP: late slip 0.000. H-HOLD: 0.997 at P160, 0.995 at P256.
+  - PHYSICS: judge_c6s passes (135,168 in-use checks, no mismatch).
+- **Families:** memories per target 11 and 15; homes answering each unit right 6, 4, 4, 3, 3, 2, 2, 2. Unit **(2, 9)**
+  has **6 homes**.
+  - Seen before this entry was written (the checkpoint accuracies): (2, 9) was target 9's last class served. Its two
+    contexts (2 and 6) were answered right 0 of 48 times at P24, 4 of 48 at P48 and 44 of 48 at P96, where a guess is
+    right a quarter of the time.
+- **Expectations** (development, no line). They are written before the per-recall check runs, and before the P24 and
+  P48 winners, the P256 winners by context and the homes' first wins are read.
+  - **(a) The route (11.216):** (2, 9) is an occupied class (route (b)). At P24 and P48 most of its evaluation trials
+    were won by one to three slots holding another class's answer (homes of another class of target 9, or a
+    generalist), not by guesses spread over the four answers. Most of its six homes first won a target race after P24.
+  - **(b) The per-recall certificate:** at most 5 recalls have a second slot lit at the winner's weakest moment,
+    and they are (2, 9)'s. All 62 co-lit recalls so far (five runs) were uncertified, and this run has 5 uncertified
+    recalls. (The 5th-percentile power 7.68 alone allows 8, since every co-lit recall so far had winner power
+    0.27-1.63.) So (2, 9) would be the first unit with 5 or more homes whose own recalls are mostly single-winner. In
+    the six earlier ones (5 to 8 homes), 8 of 11, 8 of 11, 9 of 13, 9 of 15, 12 of 14 and 15 of 15 of the unit's own
+    recalls were co-lit. No unit with 4 homes or fewer (66 units) had its own copies lit together; the one co-lit
+    recall among them, L32_106_t1's wrong (3, 9) recall, lit another unit's family.
+  - **(c) Why (the reading to test):** the six homes are not driven alike at a recall, so one of them wins. At each
+    of the class's two contexts, the most frequent winner takes at least half of the 24 evaluation trials at P256. In
+    the six co-lit units it took 5 to 9 of 24, the wins spread over 5 to 7 homes.
+  - If (b) fails with co-lit recalls outside (2, 9), family size does not say where copies co-light. If (c) fails
+    (the wins spread over the homes as in the co-lit units, while they seldom light together), what keeps the copies
+    apart is not their drive at the recall.
