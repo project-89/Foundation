@@ -1,0 +1,137 @@
+A. THE TRIANGLE: the low-temperature metric is a scale line times the hyperbolic plane
+   300 random couplings over e^-4..e^4: (1/2) R o R against the closed form: 3.9e-14
+   closed form against (1/4)(d log tau)^2 + (dx^2 + dy^2)/y^2: 6.6e-16; gradients against differences: 4.7e-08
+   x^2 + x + y^2 = a/(b+c): 1.4e-13; every image inside the ideal triangle: True
+   equal couplings sit at x = -0.5000, y = 0.866025 (the centre: -1/2, sqrt(3)/2 = 0.866025)
+   area of the positive couplings' shapes: 3 x 1.04719755 = 3.14159265 (pi = 3.14159265; quadrature error 3.0e-11)
+B. CURVATURE AT LOW TEMPERATURE (closed form for a Hessian metric)
+   calibration on the normal family (curvature -1/2 everywhere): -0.500000, -0.500000, -0.500000
+   triangle, 300 random couplings: planes through the scale direction |K| <= 2.0e-14; shape plane |K + 1| <= 2.0e-14
+   sectional curvature of 2,000 random planes at random couplings (e^-2..e^2), and the scalar curvature
+   (the sum over an orthonormal frame's ordered pairs) at equal couplings:
+     graph                          bonds   min       median    max       share above 0   scalar at equal couplings
+     path of 3 bonds (tree)           3    -0.00000   0.00000   0.00000   0.000              0.00000
+     star of 4 bonds (tree)           4    -0.00000   0.00000   0.00000   0.000              0.00000
+     triangle                         3    -0.99912  -0.24774  -0.00000   0.000             -2.00000
+     triangle with a tail             4    -0.93253  -0.02508  -0.00000   0.000             -2.00000
+     two triangles sharing a unit     6    -0.92726  -0.09193  -0.00001   0.000             -4.00000
+     four-cycle                       4    -0.85079  -0.22697  -0.00024   0.000             -2.50000
+     five-cycle                       5    -0.83368  -0.19364  -0.00072   0.000             -2.44444
+     square with a diagonal           5    -0.91279  -0.17699  -0.00023   0.000             -5.00000
+     K4                               6    -0.94695  -0.20075  -0.00016   0.000             -7.50000
+     K5                              10    -0.73539  -0.16306  -0.00782   0.000            -18.00000
+     2 units bonded to 3 (K2,3)       6    -0.84638  -0.18004   0.09566   0.006             -5.66667
+     3 units bonded to 3 (K3,3)       9    -0.78545  -0.17851  -0.00124   0.000            -13.06667
+     cube                            12    -0.77688  -0.14955  -0.01080   0.000            -16.03077
+   a search for positive curvature (24 starts a graph): the largest value found over planes, at equal
+   couplings and over couplings in e^-2.5..e^2.5, with the general coordinate formula at the same point
+     graph                                at equal couplings (independent)    over couplings (independent)    there: couplings
+     four-cycle (2 units bonded to 2)     -0.000000 (+0.000000)             -0.000000 (-0.000000)       [1.62 0.55 1.75 5.  ]
+     five-cycle                           -0.000000 (-0.000000)             -0.000000 (-0.000000)       [0.25 1.33 0.2  0.18 1.24]
+     square with a diagonal               -0.000000 (-0.000000)             -0.000000 (-0.000000)       [3.89 1.39 5.4  0.6  0.76]
+     K4                                   -0.000000 (+0.000000)             -0.000000 (+0.000000)       [0.62 0.56 3.27 1.82 0.32 1.87]
+     2 units bonded to 3 (K2,3)           +0.166667 (+0.166667)             +0.166667 (+0.166667)       [0.38 0.38 0.53 0.38 0.38 0.25]
+     2 units bonded to 4 (K2,4)           +0.100000 (+0.100000)             +0.166106 (+0.166106)       [12.18  0.08 12.18 12.18 12.18  0.08 12.18 12.18]
+     3 units bonded to 3 (K3,3)           +0.266667 (+0.266667)             +0.266667 (+0.266667)       [12.18 11.84 12.18 12.18 11.84 12.18 12.18 11.84 12.18]
+     prism (two triangles, three rungs)   +0.076125 (+0.076125)             +0.184775 (+0.184816)       [ 1.72  0.08  0.08  0.08  1.72  0.08 12.18  0.08 12.18]
+     cube                                 +0.080593 (+0.080593)             +0.189565 (+0.189562)       [12.18  0.08 12.18  0.08  0.29  0.62  0.75  1.44  0.32  1.37  0.95  0.08]
+   the two formulas at a generic point of K2,3: -0.19266233 and -0.19266238
+   two poles joined by three routes (K2,3), equal couplings: the curvature of named planes
+     strength moved between the routes (2 to 3, 3 to 4)     +0.166667
+     which pole holds route 2, which pole holds route 3     -0.333333
+     which pole holds route 2, the strength of route 2      -0.300000
+     which pole holds route 2, the strength of route 3      -0.150000
+     one bond and its partner on the same route             -0.300000
+     one bond and a bond of another route                   -0.100000
+     the curvature operator on planes (15 values): [-0.5    -0.5    -0.5    -0.3333 -0.3333 -0.3333 -0.1667 -0.1667 -0.1667  0.      0.      0.      0.      0.      0.1667]
+   complete graphs against the symmetric space of positive matrices (scalar curvature -(n/2)(n(n+1)/2 - 1), n = N - 1):
+     N = 3: measured -2.000000, the symmetric space -2.000000
+     N = 4: measured -7.500000, the symmetric space -7.500000
+     N = 5: measured -18.000000, the symmetric space -18.000000
+C. CURVATURE AT A SCALE: the triangle with equal couplings, exact integration (theta = beta K)
+   expected at theta -> 0: metric I/2, loop cumulant 1/4, curvature +1/8 on every plane; at theta -> inf: -1 and 0
+     theta     coherence  dimension  K(shape plane)  K(scale plane)  loop cumulant
+        0.001   0.00050    0.00000       0.124875       0.125062      2.500e-01
+        0.100   0.05242    0.03285       0.111330       0.130146      2.470e-01
+        0.500   0.29486    0.94111       0.024018       0.127473      1.723e-01
+        1.000   0.56964    2.62216      -0.199948       0.065713      5.246e-02
+        1.500   0.73001    2.99687      -0.525171      -0.038942      1.252e-02
+        2.000   0.81030    2.73395      -0.777097      -0.098054      4.626e-03
+        3.000   0.88075    2.35346      -0.925463      -0.064307      1.435e-03
+        5.000   0.93077    2.16645      -0.960551      -0.023969      3.104e-04
+       10.000   0.96607    2.07365      -0.981867      -0.009711      3.796e-05
+       30.000   0.98883    2.02293      -0.994289      -0.002911      1.383e-06
+      100.000   0.99666    2.00673      -0.998320      -0.000845      3.713e-08
+      300.000   0.99889    2.00223      -0.999443      -0.000279      1.373e-09
+   the shape plane is flat at theta = 0.574149 (coherence 0.34100, dimension 1.21763); positive below, negative above
+   unequal couplings (a, b, c) at one scale: curvature of the plane orthogonal to scale
+     (0.3, 0.3, 3.0): K =  -0.10250; dimension 1.6514
+     (3.0, 3.0, 0.3): K =  -0.69236; dimension 2.6588
+     (1.0, 2.0, 4.0): K =  -0.75165; dimension 2.6049
+     (10.0, 10.0, 0.1): K =  -0.92277; dimension 2.1191
+     (30.0, 3.0, 3.0): K =  -0.93093; dimension 2.1452
+   the hot limit on other graphs (theta = 0.001 on every bond, exact integration):
+     four-cycle metric against I/2: 1.9e-07; third cumulant on triangles none, elsewhere at most 3.7e-04; curvature of 2,000 random planes -0.000000..+0.000000
+     K4         metric against I/2: 2.5e-04; third cumulant on triangles 0.250000..0.250000, elsewhere at most 3.8e-04; curvature of 2,000 random planes +0.002851..+0.218899
+D. THE QUOTIENT IN THE METRIC: K4 with two strong bonds (0-1, 2-3) and four weak bonds
+   low temperature, log coordinates: eigenvalues of (1/2) P o P (expected 1/2, 1/2, 1/8, 0, 0, 0)
+     strong/weak       1: 2.50e-01 1.25e-01 1.25e-01 1.25e-01 6.25e-02 6.25e-02; weak block against one bond of strength 4w: 9.4e-02
+     strong/weak      10: 4.16e-01 4.13e-01 1.24e-01 2.27e-02 2.27e-02 2.07e-03; weak block against one bond of strength 4w: 1.2e-02
+     strong/weak     100: 4.90e-01 4.90e-01 1.25e-01 2.48e-03 2.48e-03 2.45e-05; weak block against one bond of strength 4w: 1.2e-03
+     strong/weak    1000: 4.99e-01 4.99e-01 1.25e-01 2.50e-04 2.50e-04 2.50e-07; weak block against one bond of strength 4w: 1.2e-04
+     strong/weak   10000: 5.00e-01 5.00e-01 1.25e-01 2.50e-05 2.50e-05 2.50e-09; weak block against one bond of strength 4w: 1.2e-05
+   at a scale between the two (exact integration, 112 points an axis): the weak block against the
+   one-bond metric chi(4 theta_w) of the folded pair of units
+     theta_s   5.0 theta_w 0.25: entries 0.28610..0.37611 against 0.35435; eigenvalues 1.31856 9.0e-02 9.0e-02 5.9e-03; strong-weak block <= 4.4e-03
+     theta_s   5.0 theta_w 1.00: entries 0.02291..0.06283 against 0.03845; eigenvalues 0.16540 4.0e-02 4.0e-02 6.1e-03; strong-weak block <= 4.3e-03
+     theta_s  20.0 theta_w 0.25: entries 0.33720..0.35952 against 0.35435; eigenvalues 1.39311 2.2e-02 2.2e-02 3.5e-04; strong-weak block <= 2.5e-04
+     theta_s  20.0 theta_w 1.00: entries 0.03358..0.04414 against 0.03845; eigenvalues 0.15498 1.1e-02 1.1e-02 4.6e-04; strong-weak block <= 3.0e-04
+     theta_s  80.0 theta_w 0.25: entries 0.35005..0.35563 against 0.35435; eigenvalues 1.41133 5.6e-03 5.6e-03 2.2e-05; strong-weak block <= 1.6e-05
+     theta_s  80.0 theta_w 1.00: entries 0.03716..0.03984 against 0.03845; eigenvalues 0.15397 2.7e-03 2.7e-03 3.0e-05; strong-weak block <= 2.0e-05
+   which directions go dark (low temperature, strong/weak 100, 1000): the form (1/2) P o P on four patterns
+     sum of the four                    1.250e-01 (residual 2e-17)   1.250e-01 (residual 2e-17)
+     unit 0's bonds against unit 1's    2.475e-03 (residual 2e-17)   2.498e-04 (residual 1e-17)
+     unit 2's bonds against unit 3's    2.475e-03 (residual 6e-16)   2.498e-04 (residual 8e-18)
+     crossed                            2.451e-05 (residual 8e-18)   2.495e-07 (residual 8e-18)
+E. THE QUOTIENT WITH FLUX: a unit bonded (a, b) to a pair locked at phase F sees one bond |a + b exp(iF)|
+     a    b    F/pi   folded bond   weak energy: predicted, error at theta_s 30 / 300 / 3000        log Z gain: predicted, error at 3000
+     1.5  1.0  0.000    2.50000       1.91249  -1.0e-02 / -1.0e-03 / -1.0e-04         1.19084  -7.7e-05
+     1.5  1.0  0.333    2.17945       1.58042  +1.5e-04 / +2.8e-05 / +3.0e-06         0.95173  -2.2e-05
+     1.5  1.0  0.500    1.80278       1.19448  +9.9e-03 / +1.0e-03 / +1.0e-04         0.68975  +3.1e-05
+     1.5  1.0  0.667    1.32288       0.72653  +1.8e-02 / +1.8e-03 / +1.8e-04         0.39726  +7.9e-05
+     1.5  1.0  1.000    0.50000       0.12125  +2.4e-02 / +2.4e-03 / +2.4e-04         0.06155  +1.2e-04
+     1.0  1.0  0.000    2.00000       1.39555  -8.6e-03 / -8.6e-04 / -8.6e-05         0.82399  -5.8e-05
+     1.0  1.0  0.333    1.73205       1.12321  -1.4e-03 / -1.3e-04 / -1.3e-05         0.64338  -2.1e-05
+     1.0  1.0  0.500    1.41421       0.81204  +5.4e-03 / +5.5e-04 / +5.5e-05         0.44858  +1.6e-05
+     1.0  1.0  0.667    1.00000       0.44639  +1.2e-02 / +1.2e-03 / +1.2e-04         0.23591  +5.1e-05
+     1.0  1.0  1.000    0.00000       0.00000  +1.7e-02 / +1.7e-03 / +1.7e-04         0.00000  +8.3e-05
+     4.0  3.0  0.000    7.00000       6.47873  -2.8e-02 / -2.9e-03 / -2.9e-04         5.12749  -2.6e-04
+     4.0  3.0  0.333    6.08276       5.55737  +6.0e-02 / +6.4e-03 / +6.5e-04         4.28375  +1.9e-04
+     4.0  3.0  0.500    5.00000       4.46692  +1.5e-01 / +1.5e-02 / +1.5e-03         3.30468  +6.2e-04
+     4.0  3.0  0.667    3.60555       3.05186  +2.2e-01 / +2.3e-02 / +2.3e-03         2.08759  +9.7e-04
+     4.0  3.0  1.000    1.00000       0.44639  +1.7e-01 / +1.6e-02 / +1.6e-03         0.23591  +8.9e-04
+F. A SHAPE SIGNATURE (definitions only, no organism): what a lookup and a product look like as shapes
+     case                                 dimensions  participation  correlations between classes
+     4 classes, lookup (one code each)         3         3.000       -0.333 x6
+     4 classes as a 2 x 2 product              2         2.000       -1.000 x2, +0.000 x4
+     8 classes, lookup                         7         7.000       -0.143 x28
+     8 classes as a 2 x 2 x 2 product          3         3.000       -1.000 x4, -0.333 x12, +0.333 x12
+     8 classes as a 4 x 2 product              4         3.571       -0.600 x12, +0.200 x16
+G. BLOCKS AND DUAL COORDINATES at any temperature (exact integration)
+   triangle with a tail: covariance of the tail with the triangle's bonds <= 6.1e-18; tail entry 0.37665880 against the one-bond value 0.37665880
+   two triangles sharing a unit: covariance between the triangles <= 1.4e-17; first block against the lone triangle: 5.6e-17
+   the metric is the response of the coherences to the couplings, d r_e / d theta_f = G_ef: 6.6e-12
+   the divergence between two coupling states is the relative entropy of their Gibbs states: 0.5897234327 against 0.5897234327
+H. THE METRIC AND RANDOM SPANNING TREES (low temperature, log coordinates): G = (1/2)(diag(P) - Cov_tree)
+   K4: 16 trees; P(bond in the tree) against diag(P): 2.2e-16; tree covariance against diag(P) - P o P: 1.1e-16
+   square with a diagonal: 8 trees; P(bond in the tree) against diag(P): 1.7e-15; tree covariance against diag(P) - P o P: 2.4e-15
+   K5: 125 trees; P(bond in the tree) against diag(P): 2.2e-16; tree covariance against diag(P) - P o P: 2.2e-16
+I. ONE BOND AS A LINE: arc length from theta = 0 in the metric chi(theta) = 1 - r^2 - r/theta
+   theta: length (length minus log(theta)/sqrt(2)):  0.5: 0.34818 (+0.83831);  1: 0.66725 (+0.66725);  2: 1.16555 (+0.67542);  5: 1.90100 (+0.76296);  10: 2.41472 (+0.78654);  100: 4.06021 (+0.80386);  1000: 5.68999 (+0.80547);  10000: 7.31832 (+0.80562)
+J. THE CANON'S ONE-BOND FAMILY (K, mu): the Gaussian curvature its paper tabulates
+     K        paper    density metric diag(1 - A2(2K), K R0)    Fisher metric diag(Var, K R0)
+     0.0500   0.997    +0.997089                                -0.000625
+     0.6366   0.649    +0.648622                                -0.099661
+     0.8106   0.512    +0.512393                                -0.157677
+     1.6211   0.137    +0.136650                                -0.434486
+     the Fisher metric at K = 5, 20, 80 (the normal family's value is -0.5): -0.500859  -0.500007  -0.500000

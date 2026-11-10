@@ -1,0 +1,59 @@
+1. LOW TEMPERATURE: theta_e theta_f Cov(cos d_e, cos d_f) against (1/2) Pi_ef^2 (exact integration)
+   triangle           beta    10: max |Gt - Pi o Pi / 2| 0.00953  (largest entry of the reference 0.3356); beta x error 0.095
+   triangle           beta    30: max |Gt - Pi o Pi / 2| 0.00301  (largest entry of the reference 0.3356); beta x error 0.090
+   triangle           beta   100: max |Gt - Pi o Pi / 2| 0.00089  (largest entry of the reference 0.3356); beta x error 0.089
+   triangle           beta   300: max |Gt - Pi o Pi / 2| 0.00029  (largest entry of the reference 0.3356); beta x error 0.088
+   K4                 beta    10: max |Gt - Pi o Pi / 2| 0.00464  (largest entry of the reference 0.2235); beta x error 0.046
+   K4                 beta    30: max |Gt - Pi o Pi / 2| 0.00148  (largest entry of the reference 0.2235); beta x error 0.045
+   K4                 beta   100: max |Gt - Pi o Pi / 2| 0.00044  (largest entry of the reference 0.2235); beta x error 0.044
+   K4                 beta   300: max |Gt - Pi o Pi / 2| 0.00015  (largest entry of the reference 0.2235); beta x error 0.044
+   square + diagonal  beta    10: max |Gt - Pi o Pi / 2| 0.00802  (largest entry of the reference 0.2854); beta x error 0.080
+   square + diagonal  beta    30: max |Gt - Pi o Pi / 2| 0.00253  (largest entry of the reference 0.2854); beta x error 0.076
+   square + diagonal  beta   100: max |Gt - Pi o Pi / 2| 0.00074  (largest entry of the reference 0.2854); beta x error 0.074
+   square + diagonal  beta   300: max |Gt - Pi o Pi / 2| 0.00025  (largest entry of the reference 0.2854); beta x error 0.074
+2. A TREE AT ANY TEMPERATURE: the metric is diagonal, G_ee = 1 - r^2 - r/theta
+   star, theta [0.3 0.7 1.5]: largest off-diagonal 5.55e-17; diagonal [0.483538 0.419301 0.247203] against chi(theta) [0.483538 0.419301 0.247203]; means [0.148337 0.330177 0.596133] against r [0.148337 0.330177 0.596133]
+   star, theta [2.  5.  0.9]: largest off-diagonal 1.11e-16; diagonal [0.164223 0.02319  0.376659] against chi(theta) [0.164223 0.02319  0.376659]; means [0.697775 0.893383 0.409837] against r [0.697775 0.893383 0.409837]
+   star, theta [20. 60. 35.]: largest off-diagonal 3.33e-16; diagonal [0.001284 0.00014  0.000414] against chi(theta) [0.001284 0.00014  0.000414]; means [0.974671 0.991631 0.985609] against r [0.974671 0.991631 0.985609]
+   its cut projector is the identity: max |Pi - I| 3.53e-16
+3. COMPLETE GRAPH, EQUAL COUPLINGS: eigenvalues of (1/2) Pi o Pi
+   N  3: 0.333333 x1, 0.166667 x2   | predicted 1/N 0.333333 x1, 1/(2N) 0.166667 x2, 1/N^2 0.111111 x0; trace 0.666667 against (N-1)/N 0.666667
+   N  4: 0.250000 x1, 0.125000 x3, 0.062500 x2   | predicted 1/N 0.250000 x1, 1/(2N) 0.125000 x3, 1/N^2 0.062500 x2; trace 0.750000 against (N-1)/N 0.750000
+   N  5: 0.200000 x1, 0.100000 x4, 0.040000 x5   | predicted 1/N 0.200000 x1, 1/(2N) 0.100000 x4, 1/N^2 0.040000 x5; trace 0.800000 against (N-1)/N 0.800000
+   N  6: 0.166667 x1, 0.083333 x5, 0.027778 x9   | predicted 1/N 0.166667 x1, 1/(2N) 0.083333 x5, 1/N^2 0.027778 x9; trace 0.833333 against (N-1)/N 0.833333
+   N  8: 0.125000 x1, 0.062500 x7, 0.015625 x20   | predicted 1/N 0.125000 x1, 1/(2N) 0.062500 x7, 1/N^2 0.015625 x20; trace 0.875000 against (N-1)/N 0.875000
+   N 12: 0.083333 x1, 0.041667 x11, 0.006944 x54   | predicted 1/N 0.083333 x1, 1/(2N) 0.041667 x11, 1/N^2 0.006944 x54; trace 0.916667 against (N-1)/N 0.916667
+4. EQUIPARTITION on random connected graphs with random couplings
+   N 10, bonds 24: tr Pi 9.000000 (N-1 = 9); 1^T (Pi o Pi) 1 / 2 4.500000 ((N-1)/2 = 4.5); max |row sum - Pi_ee| 3.33e-16; Pi^2 = Pi to 3.6e-16; rank of Pi o Pi 24 of 24
+   N  9, bonds 17: tr Pi 8.000000 (N-1 = 8); 1^T (Pi o Pi) 1 / 2 4.000000 ((N-1)/2 = 4.0); max |row sum - Pi_ee| 2.11e-15; Pi^2 = Pi to 2.7e-15; rank of Pi o Pi 17 of 17
+   N  5, bonds  5: tr Pi 4.000000 (N-1 = 4); 1^T (Pi o Pi) 1 / 2 2.000000 ((N-1)/2 = 2.0); max |row sum - Pi_ee| 4.44e-16; Pi^2 = Pi to 4.4e-16; rank of Pi o Pi 5 of 5
+   N  6, bonds  6: tr Pi 5.000000 (N-1 = 5); 1^T (Pi o Pi) 1 / 2 2.500000 ((N-1)/2 = 2.5); max |row sum - Pi_ee| 8.88e-16; Pi^2 = Pi to 1.6e-15; rank of Pi o Pi 6 of 6
+   N  5, bonds  6: tr Pi 4.000000 (N-1 = 4); 1^T (Pi o Pi) 1 / 2 2.000000 ((N-1)/2 = 2.0); max |row sum - Pi_ee| 1.11e-16; Pi^2 = Pi to 4.3e-16; rank of Pi o Pi 6 of 6
+5. TREE POLYNOMIAL: (1/2) R o R against -(1/2) Hess log det L_red (finite differences)
+   d log det / d theta_e = R_ee: max difference 8.79e-10
+   Hessian = -R o R: max difference 3.79e-08
+6. log Z against sum theta - (1/2) log det L_red + ((N-1)/2) log 2 pi + log 2 pi
+   K4 beta    10: exact 58.86568, harmonic 58.84509, difference +0.02059
+   K4 beta    30: exact 175.20392, harmonic 175.19718, difference +0.00675
+   K4 beta   100: exact 586.39323, harmonic 586.39122, difference +0.00201
+   K4 beta   300: exact 1764.74397, harmonic 1764.74330, difference +0.00067
+7. DIMENSION AT A SCALE: D(beta) = 2 Var(beta E) = the effective number of locked relative phases
+   one bond, kappa: 0.1: 0.010, 0.3: 0.087, 1: 0.709, 2: 1.314, 3: 1.331, 5: 1.159, 10: 1.060, 30: 1.018, 100: 1.005, 1000: 1.001
+   one bond: the count overshoots 1 (the rotor's heat-capacity hump): maximum 1.3598 at kappa 2.48; it reaches 1/2 at kappa 0.79
+   two pairs, K_strong 100, K_weak 0.01 (three relative phases):
+      beta: 0.01: 1.417, 0.03: 2.661, 0.1: 2.119, 0.3: 2.035, 1: 2.011, 3: 2.007, 10: 2.040, 30: 2.316, 100: 3.314, 300: 3.119, 1000: 3.027, 3000: 3.009
+   two pairs, K_strong 100, K_weak 0.1 (three relative phases):
+      beta: 0.01: 1.417, 0.03: 2.661, 0.1: 2.120, 0.3: 2.039, 1: 2.050, 3: 2.319, 10: 3.315, 30: 3.119, 100: 3.027, 300: 3.009, 1000: 3.003, 3000: 3.001
+   two pairs, K_strong 10, K_weak 1 (three relative phases):
+      beta: 0.01: 0.020, 0.03: 0.176, 0.1: 1.454, 0.3: 2.989, 1: 3.487, 3: 3.172, 10: 3.041, 30: 3.013, 100: 3.004, 300: 3.001, 1000: 3.000, 3000: 3.000
+8. PHASE DIRECTIONS at A = 0: theta_e theta_f Cov(sin d_e, sin d_f) against Theta^(1/2) Pi Theta^(1/2)
+   K4 beta    10: max |G_A - ref| / max ref 0.0174; eigenvalues of G_A / beta: 1.4344, 1.0578, 0.6304, 0.0002, 0.0002, 0.0001  (three pattern, three flux)
+   K4 beta    30: max |G_A - ref| / max ref 0.0058; eigenvalues of G_A / beta: 1.4539, 1.0750, 0.6451, 0.0000, 0.0000, 0.0000  (three pattern, three flux)
+   K4 beta   100: max |G_A - ref| / max ref 0.0017; eigenvalues of G_A / beta: 1.4607, 1.0809, 0.6501, 0.0000, 0.0000, 0.0000  (three pattern, three flux)
+   K4 beta   300: max |G_A - ref| / max ref 0.0006; eigenvalues of G_A / beta: 1.4626, 1.0826, 0.6516, 0.0000, 0.0000, 0.0000  (three pattern, three flux)
+   exact identity at beta 30: Cov(force_i, force_j) = <Hessian_ij>: max difference 3.55e-14
+   triangle, equal couplings theta, flux F: the information about F once the pattern shift is projected out
+   (Schur complement over the two pattern directions), against the harmonic value (tan(F/3)/3)^2
+      theta     10: F 0.0: 0.00135 (0.00000), F 0.3: 0.00261 (0.00112), F 0.6: 0.00650 (0.00457), F 1.2: 0.02419 (0.01986)
+      theta    100: F 0.0: 0.00012 (0.00000), F 0.3: 0.00126 (0.00112), F 0.6: 0.00474 (0.00457), F 1.2: 0.02024 (0.01986)
+      theta   1000: F 0.0: 0.00001 (0.00000), F 0.3: 0.00113 (0.00112), F 0.6: 0.00458 (0.00457), F 1.2: 0.01990 (0.01986)

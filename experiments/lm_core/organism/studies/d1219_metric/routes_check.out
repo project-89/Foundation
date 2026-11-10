@@ -1,0 +1,20 @@
+K. PARALLEL ROUTES: two poles joined by m two-bond routes (low temperature)
+   1. the slice a_i = b_i = t_i: metric against (1/2)(diag(1/t^2) + 1 1^T / S^2), 50 random t over e^-2..e^2
+      m = 2: largest relative difference 9.9e-16
+      m = 3: largest relative difference 2.0e-15
+      m = 4: largest relative difference 5.4e-15
+      m = 5: largest relative difference 5.5e-15
+      m = 6: largest relative difference 7.2e-15
+   2. the slice's own curvature (graph of log-sum-exp, metric halved) against the full space's, random planes
+      m = 3: largest difference 9.1e-14; curvature on the slice's planes +0.000000..+0.140492
+      m = 4: largest difference 3.6e-14; curvature on the slice's planes +0.000059..+0.100769
+      m = 5: largest difference 1.6e-14; curvature on the slice's planes +0.000093..+0.082078
+      m = 6: largest difference 9.7e-15; curvature on the slice's planes +0.000417..+0.060976
+   3. equal couplings: strength moved between routes, against 2/(m(m+1))
+      m = 2: the slice has one plane (between the routes, and scale): -0.000000 (flat: 0)
+      m = 3: +0.166667 against +0.166667
+      m = 4: +0.100000 against +0.100000
+      m = 5: +0.066667 against +0.066667
+      m = 6: +0.047619 against +0.047619
+      m = 8: +0.027778 against +0.027778
+      m = 12: +0.012821 against +0.012821

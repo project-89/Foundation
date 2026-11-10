@@ -23907,3 +23907,415 @@ registers), niced and one at a time, 1-2 s each. It is passive. The expectations
     that also asks for the target's key would not. That is a note for the next certificate, not a change to this one.
   - The shape is measured. The space it sits in (the couplings as a manifold, its metric, and what could move on it)
     is the next entry.
+
+## 11.219 THE COUPLING SPACE AS A MANIFOLD: its metric, its dimension at a scale, its curvature, and a three-unit seed (mathematics checked by number, not yet in Lean; development, no line; no organism was run; 04:27)
+
+**Why.** Michael (11-10): "We may in fact want to look into the riemannian manifold math of our memory space. How many
+dimensions does it have at what scale? What shape does learning turn it into? I think stepping back and looking to
+find a small seed of the whole structure could help us. And we should look at the lean for that." The section above
+measured the shape learning left in three of the organism's spaces. This entry is about the space that shape sits in:
+the couplings themselves, as a manifold with a metric. It is mathematics, checked by number in
+experiments/lm_core/organism/studies/d1219_metric (metric_check.py, geometry_check.py and routes_check.py with their
+outputs; the numbers 1-8 and letters A-K below are the sections of those outputs). No organism was run, no line is
+judged, and nothing in 11.215 changes. The Lean is the next entry.
+
+**What the canon already has** (searched before anything was computed; the section above lists the first findings).
+- The canon's information geometry is one bond. papers/current/lattice_theory/coherence_landscape_manifold.md has one
+  bond's Fisher metric 1 − R0² − R0/K (its section 1.2), its information density R0/K (1.3), the two-parameter family
+  (K, μ) (1.4), distances (4) and a curvature table (5). Its section 10 says: "The BKT transition is special because
+  of collective vortex physics invisible in single-bond information geometry."
+- Three metrics on coupling space are on record and they disagree (the section above): 1/K, the one-bond variance, and
+  the mobility metric dk²/(η R0) of JointCoherenceAscent.lean. None of them has a term between two different bonds.
+- The nearest Lean is FiniteTempEP.lean. Its gibbsCov is the covariance under the free state, and its
+  gibbsLossGrad_hasDerivAt says that the gradient of an expected loss in a coupling is β times the covariance of the
+  loss with that coupling's energy term. The metric of this entry is that covariance with a second bond's energy term
+  in place of the loss. No Lean file names it or uses it as a metric.
+- The quotient files (WeightedDirectedQuotient, ApproximateLockedQuotient, and pushforwardCoupling in
+  KuramotoTopologyTransport) fold clusters that are locked at zero offset. A cluster locked at a nonzero phase is
+  folded nowhere. EPWriteGrowth.lean's twoCue_normSq has the algebra that case needs (|n1 + n2 e^{iΔ}|² = n1² + n2² +
+  2 n1 n2 cos Δ).
+- CoherenceSelection.lean proves that four balanced unit directions in space meet at inner product −1/3
+  (balanced_unit_tight_four_equiangular). That is the Gram matrix the four classes showed in the section above, proven
+  there for bond stars in space.
+- BondTwistAlgebra.lean has the energy with a twist on each bond (twistedBondEnergy). That is the setting of the flux
+  checks below.
+
+**The setting.** Units carry phases. Bond e has coupling K_e and phase difference δ_e. The energy is E = −Σ K_e cos
+δ_e, the temperature is 1/β, and θ_e = βK_e. The equilibrium state is an exponential family: its natural parameters
+are the couplings θ_e and its dual coordinates are the bond coherences r_e = ⟨cos δ_e⟩. Its Fisher metric is
+- G_ef = Cov(cos δ_e, cos δ_f) = ∂² log Z / ∂θ_e ∂θ_f = ∂r_e / ∂θ_f.
+- The distance it defines is how easily two coupling settings are told apart from the states they produce. Settings
+  whose states cannot be told apart are at distance zero.
+- G_ef is what a small write on bond f does to the coherence read at bond e. It is the EP gradient when the loss is
+  another bond's coherence. Where G_ef is zero, a write on f is invisible at e.
+- "Log coordinates" below means dθ_e/θ_e, with M_ef = θ_e θ_f G_ef.
+- This is standard information geometry applied to this system. It is new to this canon as an object with more than
+  one bond. Checked (G): ∂r_e/∂θ_f against G_ef by differences on exact integration, 6.6e-12; the divergence between
+  two coupling settings against the relative entropy of their states, 0.5897234327 on both sides.
+
+**The metric in closed form.**
+- A tree, at any temperature (2). The bonds are independent, G is diagonal, and each entry is the one-bond variance
+  χ(θ) = 1 − r² − r/θ with r = I1(θ)/I0(θ). On a three-bond star at three coupling sets the largest off-diagonal entry
+  is 3.33e-16 and the diagonals equal χ to six places. A tree is a product of lines, so it is flat at every
+  temperature.
+- One bond as a line (I). Its length from θ = 0 is finite at any finite θ and grows as log(θ)/√2 + 0.8056: 0.34818 at
+  θ = 0.5, 0.66725 at 1, 2.41472 at 10, 5.68999 at 1000. Zero coupling is a finite walk away. Infinite coupling is
+  not.
+- Low temperature, any graph (1). The phases are Gaussian around the locked state, cos δ is 1 − δ²/2, and Wick's rule
+  gives G_ef → ½ R_ef². Here R = Bᵀ L⁺ B, with B the incidence matrix and L = B Θ Bᵀ the weighted Laplacian. R_ee is
+  the effective resistance across bond e, and R_ef is the potential drop across e when a unit current is driven
+  through f. In log coordinates M_ef = ½ Π_ef², where Π = Θ^{1/2} R Θ^{1/2} is a projection of rank N − 1. Exact
+  integration at β = 10, 30, 100 and 300: the largest error is 0.00953, 0.00301, 0.00089, 0.00029 on the triangle,
+  0.00464, 0.00148, 0.00044, 0.00015 on K4, and 0.00802, 0.00253, 0.00074, 0.00025 on the square with a diagonal,
+  against entries of 0.22-0.34. The error falls as 1/β.
+- The same metric is a Hessian (5, 6). With τ the weighted spanning-tree polynomial (the determinant of the reduced
+  Laplacian), ∂ log τ/∂θ_e = R_ee and ∂² log τ/∂θ_e ∂θ_f = −R_ef². So G = −½ Hess log τ at low temperature (by
+  differences: 8.79e-10 and 3.79e-08), and the third derivative of −½ log τ is −R_ef R_fg R_ge. The same expansion
+  gives log Z = Σθ − ½ log τ + ((N + 1)/2) log 2π up to 1/β (K4: off by 0.02059, 0.00675, 0.00201, 0.00067).
+- In random spanning trees (H). Π_ee is the probability that bond e is in the random weighted spanning tree, and
+  −Π_ef² is the covariance of "e is in the tree" with "f is in the tree" (the transfer-current theorem). So M = ½
+  (diag(Π) − Cov_tree): the cross term of two bonds is half of how strongly they exclude one another from the random
+  spanning tree. On K4 (16 trees), the square with a diagonal (8) and K5 (125) the differences are 2.4e-15 at most.
+- A fixed budget (3, 4). Σ_e Π_ee = N − 1 on any connected graph (Foster's theorem). The entries of row e of M sum to
+  ½ Π_ee (Π is a projection). So the scale direction (every coupling multiplied by one factor) has squared length (N −
+  1)/2 whatever the number of bonds. The trace of M is at most (N − 1)/2: equal to it on a tree, and (N − 1)/N on a
+  complete graph with equal couplings (eigenvalues 1/N once, 1/(2N) N − 1 times, 1/N² N(N − 3)/2 times; checked for N
+  = 3 to 12). The rank of M was the number of bonds on every graph tried. When cold every coupling direction is
+  visible, but more bonds among the same units do not add visibility. They divide it.
+- Pieces that share one unit (G). At any temperature they are independent: a tail's covariance with a triangle's bonds
+  is 6.1e-18 at most, and two triangles sharing a unit 1.4e-17. The manifold of a graph is the product of the
+  manifolds of its pieces that have no cut unit. Cross terms and curvature live inside cycles only, and the smallest
+  cycle is the triangle.
+- Sign. At low temperature G_ef = ½ R_ef² ≥ 0. At any temperature G_ef ≥ 0 for nonnegative couplings is Ginibre's
+  inequality for plane rotors (standard; not checked again here). A write on one bond of a cycle raises the coherence
+  of the cycle's other bonds. On a tree it raises nothing else.
+
+**How many dimensions, at what scale.** Three different things answer to that name. They are kept apart here.
+- The medium's dimension at a temperature (7). D(β) = 2 Var(βE) = 2 Σ_ef M_ef: twice the heat capacity, and twice the
+  squared length of the scale direction. A locked relative phase counts 1 (equipartition) and a free one counts 0.
+  - One bond: 0.010 at θ = 0.1, 0.709 at 1, 1.314 at 2, 1.060 at 10, 1.001 at 1000. It reaches ½ at θ = 0.79 and
+    overshoots to 1.3598 at θ = 2.48 before it settles to 1.
+  - Two strong pairs joined weakly (four units; strong bonds 100, weak bonds 0.01): 1.417 at β = 0.01, then a plateau
+    at 2 (2.035, 2.011, 2.007 at β = 0.3, 1, 3), then 3 once the weak bonds lock (3.027 at β = 1000, 3.009 at 3000).
+    Each step overshoots (2.661 at β = 0.03, 3.314 at β = 100).
+  - So for the medium the answer is a staircase. At each temperature the dimension is the number of relative phases
+    locked at that temperature. It ends at N − 1, and each step shows a bump.
+- The coupling manifold's dimension at a resolution: the number of eigenvalues of M above the resolution (the
+  definition of the section above, applied to the metric). On four units with two strong bonds and four weak ones at
+  ratio 100 (D), the six eigenvalues are 0.490, 0.490, 0.125, 0.00248, 0.00248 and 0.0000245. At resolution 0.01 the
+  six couplings are three: the two strong bonds and one folded bond. The number of bonds is the dimension only at
+  infinite resolution.
+- The learned arrangement's dimension (the section above, measured on the four saved organisms): the context reading
+  has 3 directions at every scale down to 0.003, the answers have 4, and the keys have 2 heavy directions and about
+  one per cue at 0.003.
+- The second and the third meet in one measured fact of the section above: a home's 128 bonds to the senses act as one
+  bond (one-bond share 0.995-1.000, against 0.568-0.570 at birth). That is the folding of the four-unit example, read
+  off the couplings. The organism's own metric is not measured. It would be the covariance of its bonds' coherences
+  over presentations, and the replay tool that needs is not built.
+
+**The seed: three units.** The triangle is the smallest graph with a cycle. Take couplings a, b, c on bonds 13, 23,
+12, and τ = ab + bc + ca. At low temperature (A):
+- G = (1/(2τ²)) × [[(b+c)², c², b²], [c², (a+c)², a²], [b², a², (a+b)²]].
+- It splits exactly: G = ¼ (d log τ)² + (dx² + dy²)/y², with x = −c/(b+c) and y = √τ/(b+c). That is one flat line
+  (scale: log τ) times the hyperbolic plane (shape: the two ratios of the couplings). On 300 random couplings over
+  e^−4..e^4 the closed form matches ½ R_ef² to 3.9e-14 and the split to 6.6e-16.
+- The shapes of all triangles fill the ideal triangle: the part of the upper half-plane with −1 < x < 0 and (x + ½)² +
+  y² > ¼, whose three corners lie at infinity. Its area is π (quadrature: 3 × 1.04719755). Equal couplings sit at its
+  centre (−½, √3/2). The six relabelings of the bonds are its six symmetries. A point gives the couplings back by a :
+  b : c = (x² + x + y²) : (1 + x) : (−x).
+- The dictionary.
+  - Inside: all three bonds alive. This is the cycle.
+  - A side: one bond dead (x = 0 is c = 0, x = −1 is b = 0, the half-circle is a = 0). What is left is a tree of two
+    bonds. A side is a finite walk from the inside: G_aa → ½ (1/b + 1/c)² as a → 0, half the squared resistance of the
+    other route. In a cycle a bond can die at a cost that stays bounded however cold the medium is (a straight walk
+    from equal couplings has length log(3)/√2 = 0.777), because the other route holds its two units together. On a
+    tree the cold metric puts a bond's death infinitely far (da²/(2a²)): at a temperature the walk to zero is finite
+    (I), but its length grows as log(θ)/√2 as the medium cools. Each side is a geodesic, and along it the metric is
+    the tree's own flat one.
+  - A corner: one bond far stronger than the other two. Its two units act as one, the two weak bonds fold into one
+    bond of strength b + c, and the direction "which of the two holds it" goes dark as (b+c)²/τ, which is at most
+    (b+c)/a. A corner is infinitely far. This is the quotient: seen from the corner the triangle is a bond again, one
+    scale up.
+- The cross term between bonds a and b is c²/(2τ²). It runs through the third bond and vanishes with it.
+- So the seed carries three things, and they are the three parts of the ideal triangle. The tree is a side: flat, with
+  no cross term. The cycle is the inside: the smallest curved piece, the smallest piece where a write is felt on
+  another bond, and the smallest place a circulation could live. The quotient is a corner: two units fuse and the
+  triangle becomes a bond.
+
+**Curvature by scale** (C; the triangle with equal couplings θ, exact integration; the curvature formula is in the
+next paragraph). The shape plane is the plane orthogonal to the scale direction. The plane through scale is spanned by
+scale and the difference of two bonds. The loop cumulant is the third cumulant of the three bonds' cosines.
+
+  | θ | coherence | dimension D | K, shape plane | K, a plane through scale | loop cumulant |
+  |---|---|---|---|---|---|
+  | 0.001 | 0.00050 | 0.00000 | +0.124875 | +0.125062 | 2.500e-01 |
+  | 0.1 | 0.05242 | 0.03285 | +0.111330 | +0.130146 | 2.470e-01 |
+  | 0.5 | 0.29486 | 0.94111 | +0.024018 | +0.127473 | 1.723e-01 |
+  | 1 | 0.56964 | 2.62216 | −0.199948 | +0.065713 | 5.246e-02 |
+  | 1.5 | 0.73001 | 2.99687 | −0.525171 | −0.038942 | 1.252e-02 |
+  | 2 | 0.81030 | 2.73395 | −0.777097 | −0.098054 | 4.626e-03 |
+  | 3 | 0.88075 | 2.35346 | −0.925463 | −0.064307 | 1.435e-03 |
+  | 5 | 0.93077 | 2.16645 | −0.960551 | −0.023969 | 3.104e-04 |
+  | 10 | 0.96607 | 2.07365 | −0.981867 | −0.009711 | 3.796e-05 |
+  | 30 | 0.98883 | 2.02293 | −0.994289 | −0.002911 | 1.383e-06 |
+  | 100 | 0.99666 | 2.00673 | −0.998320 | −0.000845 | 3.713e-08 |
+  | 300 | 0.99889 | 2.00223 | −0.999443 | −0.000279 | 1.373e-09 |
+
+- Hot. At θ = 0 the metric is I/2, and the only third cumulant is ¼, on three bonds that close a triangle. For the
+  triangle that gives curvature +1/8 on every plane (by hand; 0.124875 and 0.125062 at θ = 0.001). Near zero coupling
+  a triangle's coupling space curves like a round sphere of radius √8.
+- Cold. −1 on the shape plane and 0 on planes through scale: the split of the paragraph above.
+- Between. The shape plane is flat at θ = 0.574149, where the bonds are 0.341 coherent and the dimension is 1.218. It
+  is sphere-like below that and hyperbolic above.
+- Unequal couplings, the plane orthogonal to scale: −0.10250 at (0.3, 0.3, 3.0), −0.69236 at (3, 3, 0.3), −0.75165 at
+  (1, 2, 4), −0.92277 at (10, 10, 0.1), −0.93093 at (30, 3, 3).
+- Other graphs when hot (θ = 0.001). The four-cycle is flat (it has no triangle; 2,000 random planes all 0.000000). K4
+  is positive on every plane tried (+0.002851 to +0.218899).
+
+**Curvature by graph, at low temperature** (B, K).
+- The tool. For a metric that is the Hessian of a function, K(u, v) = ¼ [|T(u,v,·)|² − ⟨T(u,u,·), T(v,v,·)⟩] / (g(u,u)
+  g(v,v) − g(u,v)²), with T the third derivative and the norms taken in the inverse metric. It is calibrated on the
+  normal family (−0.500000 at three points). In the sign search every value was computed a second time by a formula
+  that differentiates the metric in coordinates, and the two agree to six places (at a generic point of K2,3:
+  −0.19266233 against −0.19266238).
+- Trees: 0 on every plane.
+- Complete graphs are a classical space. The couplings map linearly onto the symmetric (N − 1) × (N − 1) matrices (the
+  reduced Laplacian P), positive couplings onto an open part of the positive definite ones, and G = −½ Hess log det P
+  = ½ tr((P⁻¹ dP)²). That is the symmetric space of positive definite matrices. In this normalisation its sectional
+  curvature lies in [−1, 0] and its scalar curvature is −(n/2)(n(n+1)/2 − 1) with n = N − 1: −2, −7.5 and −18 for N =
+  3, 4, 5, and measured −2.000000, −7.500000 and −18.000000. The triangle's line times hyperbolic plane is the case n
+  = 2.
+- A graph with missing bonds is a linear slice of that space with the metric it inherits. A tree is a flat slice. A
+  slice need not be totally geodesic, so its curvature can exceed the surrounding space's. It does. Sectional
+  curvature of 2,000 random planes at random couplings (e^−2..e^2), and the scalar curvature at equal couplings:
+
+  | graph | bonds | min | median | max | share above 0 | scalar, equal couplings |
+  |---|---|---|---|---|---|---|
+  | path of 3 bonds (tree) | 3 | 0.00000 | 0.00000 | 0.00000 | 0.000 | 0.00000 |
+  | star of 4 bonds (tree) | 4 | 0.00000 | 0.00000 | 0.00000 | 0.000 | 0.00000 |
+  | triangle | 3 | −0.99912 | −0.24774 | 0.00000 | 0.000 | −2.00000 |
+  | triangle with a tail | 4 | −0.93253 | −0.02508 | 0.00000 | 0.000 | −2.00000 |
+  | two triangles sharing a unit | 6 | −0.92726 | −0.09193 | −0.00001 | 0.000 | −4.00000 |
+  | four-cycle | 4 | −0.85079 | −0.22697 | −0.00024 | 0.000 | −2.50000 |
+  | five-cycle | 5 | −0.83368 | −0.19364 | −0.00072 | 0.000 | −2.44444 |
+  | square with a diagonal | 5 | −0.91279 | −0.17699 | −0.00023 | 0.000 | −5.00000 |
+  | K4 | 6 | −0.94695 | −0.20075 | −0.00016 | 0.000 | −7.50000 |
+  | K5 | 10 | −0.73539 | −0.16306 | −0.00782 | 0.000 | −18.00000 |
+  | 2 units bonded to 3 (K2,3) | 6 | −0.84638 | −0.18004 | +0.09566 | 0.006 | −5.66667 |
+  | 3 units bonded to 3 (K3,3) | 9 | −0.78545 | −0.17851 | −0.00124 | 0.000 | −13.06667 |
+  | cube | 12 | −0.77688 | −0.14955 | −0.01080 | 0.000 | −16.03077 |
+
+- The search for a positive plane (24 starts a graph, at equal couplings and over couplings in e^−2.5..e^2.5). None on
+  the four-cycle, the five-cycle, the square with a diagonal or K4: the largest value found is 0.000000, and on K4
+  none can exist. Found on K2,3 (+0.166667), K2,4 (+0.100000 at equal couplings, +0.166106 over couplings), K3,3
+  (+0.266667), the prism (+0.076125, +0.184775) and the cube (+0.080593, +0.189565). Random planes almost never hit
+  them (K3,3 and the cube show none in the table).
+- Where the positive plane sits. K2,3 is two poles joined by three routes of two bonds each. At equal couplings:
+
+  | plane | curvature |
+  |---|---|
+  | strength moved between the routes | +0.166667 |
+  | which pole holds one route, which pole holds another | −0.333333 |
+  | which pole holds a route, that route's strength | −0.300000 |
+  | which pole holds a route, another route's strength | −0.150000 |
+  | a bond and its partner on the same route | −0.300000 |
+  | a bond and a bond of another route | −0.100000 |
+
+  The curvature operator on planes has one positive value (+1/6), five zeros and nine negative ones (−1/2, −1/3 and
+  −1/6, three of each).
+- Why (K). For m routes of two bonds between two poles, τ = Π (a_i + b_i) × Σ a_i b_i/(a_i + b_i). Take the slice
+  where each route holds its two bonds equal (a_i = b_i = t_i). It is the set of couplings left fixed by swapping the
+  poles, so it is totally geodesic. On it the metric is ½ (Σ du_i² + (d log S)²), with u_i = log t_i and S = Σ t_i.
+  That is half the metric of the graph of log Σ e^{u_i} over flat space, a convex surface, whose curvature is never
+  negative.
+  - Checked: the metric for m = 2 to 6 (7.2e-15), and the slice's own curvature against the full space's on random
+    planes at random unequal couplings (m = 3 to 6: 9.1e-14; every value between 0 and +0.1405).
+  - At equal couplings the plane of strength moved between routes has curvature 2/(m(m + 1)): 1/6, 1/10, 1/15, 1/21
+    for m = 3 to 6 (measured to six places, and at m = 8 and 12).
+  - With two routes (the four-cycle) the slice is flat.
+- Reading. On parallel routes, the directions that change how much each route carries span a sphere-like surface (flat
+  for two routes). Every named plane that holds a direction of the other kind (which end of a route holds its
+  strength) is negatively curved, as in the triangle.
+- The scalar curvature is negative on every graph with a cycle that was tried.
+- Not known: the rule for which graphs carry a positive plane. Three routes are not enough when one of them is a
+  single bond. The square with a diagonal has three routes between the diagonal's ends, and no positive plane was
+  found on it.
+
+**The quotient, in the metric** (D). Four units with every pair bonded: two strong bonds (units 0-1 and 2-3) and four
+weak bonds between the two pairs.
+- Low temperature, log coordinates. The eigenvalues of M as the strong bonds grow, and how far the weak block is from
+  the metric of one bond of strength 4w:
+
+  | strong/weak | eigenvalues of M | weak block against one folded bond |
+  |---|---|---|
+  | 1 | 0.250, 0.125 ×3, 0.0625 ×2 | 9.4e-02 |
+  | 10 | 0.416, 0.413, 0.124, 0.0227 ×2, 0.00207 | 1.2e-02 |
+  | 100 | 0.490 ×2, 0.125, 0.00248 ×2, 0.0000245 | 1.2e-03 |
+  | 1000 | 0.499 ×2, 0.125, 0.000250 ×2, 2.50e-07 | 1.2e-04 |
+  | 10000 | 0.500 ×2, 0.125, 0.0000250 ×2, 2.50e-09 | 1.2e-05 |
+
+  The limit is ½, ½, ⅛, 0, 0, 0: each strong bond is a line of its own, and the four weak bonds are one bond.
+- Which patterns of the four weak bonds go dark, and how fast (at ratio 100 and 1000; these are the eigenvectors).
+  Their sum stays: 0.125 and 0.125. "Unit 0's two bonds against unit 1's" and "unit 2's against unit 3's" fall as ¼
+  (w/s): 0.002475 and 0.0002498. The crossed pattern falls as ¼ (w/s)²: 0.00002451 and 0.0000002495. Which member of a
+  locked pair holds a weak bond is seen at first order in weak over strong, and the crossed pattern at second order.
+- At a scale between the two (strong bonds cold, weak bonds warm; exact integration). Every entry of the weak block of
+  G should be the one-bond variance χ(4θ_w) of the folded bond, which is 0.35435 at θ_w = 0.25 and 0.03845 at θ_w = 1.
+
+  | θ_s | θ_w | weak block entries | χ(4θ_w) | strong-weak block at most |
+  |---|---|---|---|---|
+  | 5 | 0.25 | 0.28610..0.37611 | 0.35435 | 4.4e-03 |
+  | 5 | 1 | 0.02291..0.06283 | 0.03845 | 4.3e-03 |
+  | 20 | 0.25 | 0.33720..0.35952 | 0.35435 | 2.5e-04 |
+  | 20 | 1 | 0.03358..0.04414 | 0.03845 | 3.0e-04 |
+  | 80 | 0.25 | 0.35005..0.35563 | 0.35435 | 1.6e-05 |
+  | 80 | 1 | 0.03716..0.03984 | 0.03845 | 2.0e-05 |
+
+  In these six cases the folding is not only a cold fact. With the two pairs locked, the four weak bonds act as one
+  bond at the weak bonds' own temperature too, more closely the stronger the lock.
+
+**The quotient with flux** (E). Three units: a pair held at a phase offset F by a strong twisted bond (strength θ_s),
+and an outside unit bonded a and b to the pair's two members. Since a cos x + b cos(x − F) = κ cos(x − ψ) with κ = |a
++ b e^{iF}|, the outside unit should see one bond of strength κ. Compared: the two weak bonds' mean energy against κ
+I1(κ)/I0(κ), and the gain in log Z against log I0(κ).
+
+  | a, b | F/π | folded bond κ | weak energy, predicted | error at θ_s = 30 / 300 / 3000 | log Z gain, predicted | error at 3000 |
+  |---|---|---|---|---|---|---|
+  | 1.5, 1 | 0 | 2.50000 | 1.91249 | −1.0e-02 / −1.0e-03 / −1.0e-04 | 1.19084 | −7.7e-05 |
+  | 1.5, 1 | 1/3 | 2.17945 | 1.58042 | +1.5e-04 / +2.8e-05 / +3.0e-06 | 0.95173 | −2.2e-05 |
+  | 1.5, 1 | 1/2 | 1.80278 | 1.19448 | +9.9e-03 / +1.0e-03 / +1.0e-04 | 0.68975 | +3.1e-05 |
+  | 1.5, 1 | 2/3 | 1.32288 | 0.72653 | +1.8e-02 / +1.8e-03 / +1.8e-04 | 0.39726 | +7.9e-05 |
+  | 1.5, 1 | 1 | 0.50000 | 0.12125 | +2.4e-02 / +2.4e-03 / +2.4e-04 | 0.06155 | +1.2e-04 |
+  | 1, 1 | 0 | 2.00000 | 1.39555 | −8.6e-03 / −8.6e-04 / −8.6e-05 | 0.82399 | −5.8e-05 |
+  | 1, 1 | 1/3 | 1.73205 | 1.12321 | −1.4e-03 / −1.3e-04 / −1.3e-05 | 0.64338 | −2.1e-05 |
+  | 1, 1 | 1/2 | 1.41421 | 0.81204 | +5.4e-03 / +5.5e-04 / +5.5e-05 | 0.44858 | +1.6e-05 |
+  | 1, 1 | 2/3 | 1.00000 | 0.44639 | +1.2e-02 / +1.2e-03 / +1.2e-04 | 0.23591 | +5.1e-05 |
+  | 1, 1 | 1 | 0.00000 | 0.00000 | +1.7e-02 / +1.7e-03 / +1.7e-04 | 0.00000 | +8.3e-05 |
+  | 4, 3 | 0 | 7.00000 | 6.47873 | −2.8e-02 / −2.9e-03 / −2.9e-04 | 5.12749 | −2.6e-04 |
+  | 4, 3 | 1/3 | 6.08276 | 5.55737 | +6.0e-02 / +6.4e-03 / +6.5e-04 | 4.28375 | +1.9e-04 |
+  | 4, 3 | 1/2 | 5.00000 | 4.46692 | +1.5e-01 / +1.5e-02 / +1.5e-03 | 3.30468 | +6.2e-04 |
+  | 4, 3 | 2/3 | 3.60555 | 3.05186 | +2.2e-01 / +2.3e-02 / +2.3e-03 | 2.08759 | +9.7e-04 |
+  | 4, 3 | 1 | 1.00000 | 0.44639 | +1.7e-01 / +1.6e-02 / +1.6e-03 | 0.23591 | +8.9e-04 |
+
+- The errors fall as 1/θ_s in every row.
+- With a = b and F = π the folded bond is zero: the outside unit is cut loose. The three units are a triangle with a
+  flux F through it. The flux of a cycle at one level sets the strength of the bond at the next level, anywhere
+  between a + b and |a − b|.
+- The canon's Lean quotients are the F = 0 rows.
+
+**Phase directions: what the equilibrium state sees of a flux** (8). Give each bond a twist A_e, so that E = −Σ K_e
+cos(δ_e − A_e) (the energy of BondTwistAlgebra.lean). The twists are more coordinates on the same family, and their
+metric at A = 0 is θ_e θ_f Cov(sin δ_e, sin δ_f).
+- At low temperature it tends to Θ^{1/2} Π Θ^{1/2}, of rank N − 1 (K4 at β = 10, 30, 100, 300: relative error 0.0174,
+  0.0058, 0.0017, 0.0006). On K4's six bonds its eigenvalues are 1.46 β, 1.08 β and 0.65 β, and three that vanish
+  (0.0002 β at β = 10).
+- The three it sees are the twists that move the pattern of phases. The three it does not see are the fluxes through
+  cycles. At zero flux the equilibrium state is blind to a small flux.
+- Behind it is an exact statement at any temperature (integration by parts): the covariance of the forces on two units
+  is the temperature times the mean second derivative of the energy between them (3.55e-14 at β = 30). So the
+  information about a twist that moves the pattern is the mean stiffness.
+- A triangle with a flux F through it. The information about F that is left after the two pattern directions are
+  projected out, against (tan(F/3)/3)²:
+
+  | θ | F = 0 | 0.3 | 0.6 | 1.2 |
+  |---|---|---|---|---|
+  | 10 | 0.00135 | 0.00261 | 0.00650 | 0.02419 |
+  | 100 | 0.00012 | 0.00126 | 0.00474 | 0.02024 |
+  | 1000 | 0.00001 | 0.00113 | 0.00458 | 0.01990 |
+  | (tan(F/3)/3)² | 0.00000 | 0.00112 | 0.00457 | 0.01986 |
+
+- The limit is the information a flux leaves through the stiffness alone: each bond holds a twist F/3, the stiffness
+  is θ cos(F/3), and the state is a Gaussian of that stiffness in two dimensions. The equilibrium state sees a flux as
+  a loss of stiffness. It does not see it as a pattern.
+
+**A shape signature for a later stage** (F; definitions only, no organism). The section above found the four classes
+at the corners of a regular tetrahedron: 3 dimensions and correlation −1/3 between any two. That is what a lookup
+looks like. What a product would look like:
+
+  | case | dimensions | participation ratio | correlations between classes |
+  |---|---|---|---|
+  | 4 classes, a lookup (one code each) | 3 | 3.000 | −0.333 ×6 |
+  | 4 classes as a 2 × 2 product | 2 | 2.000 | −1.000 ×2, 0.000 ×4 |
+  | 8 classes, a lookup | 7 | 7.000 | −0.143 ×28 |
+  | 8 classes as a 2 × 2 × 2 product | 3 | 3.000 | −1.000 ×4, −0.333 ×12, +0.333 ×12 |
+  | 8 classes as a 4 × 2 product | 4 | 3.571 | −0.600 ×12, +0.200 ×16 |
+
+- A lookup of C classes has C − 1 dimensions and one correlation, −1/(C − 1). A product has Σ (factors − 1) dimensions
+  and several correlation levels, one for each number of shared factors.
+- Proposal for the shared-directions stage, not a line now: composition would show as a drop in the reading's
+  dimension from C − 1 to Σ (factors − 1), and as the split of the one correlation level into several. The present
+  world's four classes have no factor structure, so nothing of the kind can be read from the present organisms.
+
+**The canon's one curvature statement** (J; a discrepancy, flagged for Michael; the paper is not edited here).
+coherence_landscape_manifold.md section 5 gives the Gaussian curvature of the two-parameter family (K, μ) of one bond
+as "positive everywhere (sphere-like)" and falling from 1 to 0, with a table. Its section 1.4 gives that family's
+Fisher metric as diag(ψ''(K), K R0(K)), where ψ'' is the variance of section 1.2. The paper's script
+(experiments/lattice_theory/scripts/coherence_landscape_explorer.py) computes the curvature from fisher_KK(K), which
+returns R0(K)/K in the script's convention: the information density of section 1.3, not the variance of section 1.2.
+Recomputed both ways with the same formula:
+
+  | K | paper | density metric diag(R0/K, K R0) | Fisher metric diag(variance, K R0) |
+  |---|---|---|---|
+  | 0.0500 | 0.997 | +0.997089 | −0.000625 |
+  | 0.6366 | 0.649 | +0.648622 | −0.099661 |
+  | 0.8106 | 0.512 | +0.512393 | −0.157677 |
+  | 1.6211 | 0.137 | +0.136650 | −0.434486 |
+
+- The paper's table is the curvature of the density metric. The Fisher metric's curvature is negative at every K tried
+  and tends to −½, the normal family's value (−0.500859, −0.500007, −0.500000 at K = 5, 20, 80).
+- Reach: section 5's table and its "key result", section 10's new result 3 ("Curvature is monotonically decreasing"),
+  and the v_Fisher column of section 6.4, which divides by the density where section 6.3's formula has ψ''. Section
+  4's distances are labelled as distances in the density metric, and they are that.
+- The (K, μ) family is not the coupling space of this entry (it adds the location μ of one bond). It is recorded here
+  because it is the canon's one statement about curvature, and the sign is the opposite of the one printed.
+
+**Readings** (mine; nothing in this paragraph is measured on the organism).
+- Writes and cross-talk. G_ef is what a write on bond f does to the coherence at bond e. On a tree a write is felt
+  nowhere else. In a cycle it is felt on the cycle's other bonds, always as a rise. "Sympathetic awakening" in
+  Michael's sense is a statement about activity, not about this static response. The likeness is an analogy.
+- CLR and this metric. JointCoherenceAscent.lean has the joint flow of phases and couplings as the gradient of one
+  function in the metric dφ² + Σ dk_e²/(η R0(k_e)) (its header's reading of joint_dissipation). That metric has no
+  term between two bonds. The Fisher metric is diagonal on trees only. A natural-gradient learning rule in the Fisher
+  metric would have to carry a write on one bond to the other bonds of its cycles, so it would not be local. A lead,
+  not a proposal.
+- A lookup is a tree. Cue to home to answer, with nothing closing a loop, is a tree of bonds: flat, no cross term, no
+  cycle space. The canon already says a tree has no harmonic memory. The shape the section above measured (corners
+  only, no line or surface, nothing moving) is what a flat space of independent lines can hold.
+- Movement needs the cycle, and equilibrium does not show it. The smallest piece that can hold a circulation is the
+  triangle, and the equilibrium state sees a circulation only as lost stiffness. The canon's Lean says the same from
+  the other side: symmetric couplings only settle (KuramotoFlowGlobal), and a directed field has no potential
+  (NonreciprocalFlow). This entry is the geometry of the settling half. The moving half is not in it.
+- Families and parallel routes. A family is several homes that store one class. In a symmetric medium, several routes
+  between the same two ends are the pattern with the one sphere-like direction: strength moved between the routes. The
+  organism's routes are directed and driven, so this is an analogy. It names what a measurement of the organism's own
+  metric could look for.
+- The quotient is static here. The canon asked whether the learning flow is the same law at the next scale, and its
+  answer is no: "CLR relaxes to a point in coupling-space, it does not coarse-grain"
+  (docs/RG_BRIDGE_IDENTITY_2026-07-05.md). What this entry has is weaker: the metric of a locked cluster's outside
+  bonds is the metric of one bond, with a flux deciding its strength. No learning rule is shown to respect that.
+
+**What is not claimed.**
+- Nothing here is measured on the organism. The organism is directed and driven, its couplings are not symmetric, and
+  its state is not this equilibrium family. The entry is the geometry of the symmetric, settling medium the organism
+  is built from.
+- None of the mathematics is claimed as new. The Fisher metric of an exponential family, Foster's theorem, the
+  transfer-current theorem, the symmetric space of positive definite matrices and Ginibre's inequality are standard.
+  What is assembled here is their meaning for this system. No literature search was made on whether the
+  low-temperature form (half the squared transfer currents, a slice of the positive definite matrices) or the
+  parallel-routes result is on record elsewhere.
+- Every statement above is checked by number, not proven. The low-temperature statements are limits, checked at finite
+  β with the error shown. The Lean is the next entry.
+- One guess made while working was wrong and is recorded: that the low-temperature curvature is nonpositive on every
+  graph. K4 and the triangle have it so. K2,3 refuted it for graphs in general.
+
+**Open.**
+- The rule for which graphs carry a positive plane.
+- The organism's own metric: the covariance of its bonds' coherences over presentations, on the saved organisms. It
+  needs a replay tool that is not built. It would say whether a home's 128 bonds are one direction in the metric as
+  they are in the couplings, and whether a family's homes show the parallel-routes direction. Michael's call.
+- Whether any learning rule respects the quotient. The canon's finding for CLR is that it does not coarse-grain.
+- A correction to the canon paper's sections 5, 6.4 and 10 (Michael's call; not made here).
+
+**Next.** The Lean, as its own entry: the covariance metric as a positive form with its product law (GibbsMetric, on
+FiniteTempEP), and the triangle's exact algebra (the split into scale and shape, the ideal triangle, the tree on a
+side, the bound at a corner, the flux gate). No organism run is proposed by this entry.
