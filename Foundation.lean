@@ -364,4 +364,5 @@ import Foundation.Rung0_Substrate.AnswerHomeostasis
 import Foundation.Rung0_Substrate.SoftAnswerBound
 import Foundation.Rung0_Substrate.FillerLoop
 import Foundation.Rung0_Substrate.CoLitCopies
+import Foundation.Rung0_Substrate.FamilyLottery
 import Foundation.FrozenRootFlags
