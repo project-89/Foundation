@@ -23676,3 +23676,234 @@ judgment, set between the synthetic test's two anchors where there are anchors. 
 
 **Order of work.** This entry and the tools are committed before the probe runs. The four JSONs are then read
 through shape_report.py and set against the expectations above, hits and misses alike.
+
+**11.218, THE SHAPE PROBE IS READ: the keys are a codebook, the context reading is a tetrahedron of the four classes
+shared by both targets, and about a third of the families' homes are dark (03:01; development, no line; nothing is re-judged;
+foundation-runs/d1218: shape_140x.json, shape_report.txt, shape_homes.txt; studies/d1218_shape: shape_report.py,
+shape_homes.py).** The probe ran on the four physics-gate organisms (PG_K32_1401-1404, FCXP0KS, K = 32, 128
+registers), niced and one at a time, 1-2 s each. It is passive. The expectations are the section above, committed
+(bdc055873) before any value was read. "Most" there means at least 6 of the 8 target cases, or 3 of the 4 seeds.
+- **S1, the keys: a codebook, as expected. 10 lines hold, 1 is missed.**
+  - A home's key lies along its own cue's code: alignment 0.983, 0.972, 0.962 and 0.969 (line 0.85; other cues
+    0.106-0.113, random 0.111). The best cue is the home's own for every labelled home (line 0.9). 0.968-0.987 of the
+    key's power is inside the span of the 34 cue codes (line 0.9).
+  - A home's 128 bonds to the senses act as one bond: one-bond share 0.995-1.000 (line 0.9; 0.568-0.570 at birth).
+  - The keys carry no class: same-class and different-class context keys overlap alike (0.102-0.113 against
+    0.105-0.112; permutation p 0.348, 0.799, 0.311 and 0.899; line p above 0.05). The overlap of two keys follows the
+    overlap of their cues' codes (correlation 0.915-0.935; line 0.8).
+  - A family's homes hold one key: mean overlap 0.863-0.995 in the 8 cases (line 0.8). Across the two families
+    0.058-0.110 (line below 0.2). In four cases the smallest overlap is near chance (0.098-0.260): at least one home
+    counted in the family by the wins rule holds another cue's key (home 103 below is one).
+  - Dimension. At birth the keys fill the space: participation ratio 45.5-47.2 (expected about 46), no direction
+    above 0.1, 62-63 above 0.003. Trained: participation ratio 5.45-7.12 (line 5 to 8), 30-33 directions above 0.003
+    (line 30 to 36).
+  - **Missed:** "2 directions at scales 0.1 and 0.03". There are 2 above 0.1 on every seed (the two targets' codes,
+    shares 0.273-0.354 and 0.225-0.264) and 4, 4, 6 and 4 above 0.03. The third and fourth shares are 0.035-0.042 and
+    0.030-0.037. What they are was not examined.
+- **S2, the answers: four directions, but less clean than expected. 2 lines hold, 4 are missed.**
+  - Holds: 4 directions above 0.1 and above 0.03 on every seed (the four action codes). 83 of 84, 81 of 85, 74 of 77
+    and 81 of 86 homes in use hold an answer (line 0.95; met on 3 seeds, 0.942 on 1404).
+  - **Missed, all four on the same count:** best-action alignment 0.817, 0.816, 0.796 and 0.816 (line 0.9); power
+    inside the four codes' span 0.795, 0.778, 0.768 and 0.800 (line 0.8); the best action is the rule's for 0.904,
+    0.889, 0.851 and 0.901 of homes (line 0.9, met on 2); the top four directions hold 0.797, 0.781, 0.770 and 0.801
+    (line 0.8, met on 1).
+  - Below the four there is a tail: 13-14 directions above 0.01 and 20-23 above 0.003. The post hoc look below says
+    whose answers these are.
+- **S4, the match: the class separator on every line but one. 7 lines hold, 1 is missed.** The match is a home's
+  recorded match at an evaluation target onset, averaged over a context's 24 onsets. Siblings are the family's other
+  homes of the context's class; strangers are its homes of the other classes.
+
+  | case | family | serving | winner | siblings | strangers | sibling lift | dimension across halves | d2 per home, spread |
+  |---|---|---|---|---|---|---|---|---|
+  | 1401 t32 | 19 | 9 | 0.912 | 0.244 | -0.990 | 0.268 | 2.84 | 0.128 |
+  | 1401 t33 | 29 | 13 | 0.913 | 0.025 | -1.006 | 0.027 | 2.17 | 0.166 |
+  | 1402 t32 | 27 | 19 | 0.949 | 0.515 | -0.951 | 0.543 | 2.94 | 0.045 |
+  | 1402 t33 | 22 | 13 | 0.938 | 0.401 | -0.859 | 0.428 | 2.67 | 0.213 |
+  | 1403 t32 | 18 | 10 | 0.937 | -0.094 | -0.982 | -0.101 | 2.93 | 0.188 |
+  | 1403 t33 | 21 | 10 | 0.949 | -0.151 | -0.979 | -0.159 | 2.84 | 0.225 |
+  | 1404 t32 | 23 | 10 | 0.980 | 0.221 | -0.950 | 0.225 | 2.50 | 0.131 |
+  | 1404 t33 | 23 | 8 | 0.950 | -0.005 | -0.944 | -0.006 | 2.38 | 0.248 |
+
+  - Holds, 8 of 8 each: the strangers' mean match is at most -0.15 (it is -0.859 to -1.006); at least 0.7 of
+    (context, stranger) pairs are at or below -0.15 (1.000 in seven cases, 0.955 on 1402 t33); class holds 0.997-0.998
+    of the variance that repeats across the two halves of the onsets (line 0.7, and 0.3 above the winners' reference of
+    0.227-0.547); the participation ratio across halves is at most 5 (2.17-2.94); there are 3 directions above 0.1;
+    the squared distance between two contexts of one class is 0.001-0.003 of that between two of different classes
+    (line below a quarter); the squared distance between two classes, per home, varies by 0.045-0.248 over the six
+    pairs of classes (coefficient of variation; line 0.3).
+  - The count of 3 does not move with the scale: 3 directions above 0.1, 0.03, 0.01 and 0.003 in all 8 cases. The
+    fourth share is at most 0.001.
+  - **Missed:** "sibling lift at least 0.5" is met in 1 case of 8. The lookup table's own line, "sibling lift at most
+    0.25", is met in 5 (needs 6). Neither picture holds on this line as written.
+  - The report shows why. The siblings are of two kinds and nothing lies between: 0.412-0.783 of (context, sibling)
+    pairs read at or above +0.30, the rest at or below -0.15, and no pair is neutral. The best sibling reads 0.90-1.01,
+    as high as the winner. A sibling lift near 0.25 is a mixture of the two kinds, and neither picture's value.
+  - Gains: the winner's gain is 1.400 and the best sibling's is 1.400 in every case; the best stranger's is 0.600-0.602
+    in seven cases. Among a class's live homes there is no gain lead. A right-class home of the family won every onset.
+  - Fine scale (no expectation was written): a serving home leads 1 to 8 contexts. The leading home takes 0.306-0.607
+    of a context's 24 onsets on average (the smallest is 0.167-0.375), which is the range of a lottery among 2 to 5
+    equal copies (0.58 to 0.31). There is no lookup table underneath the class structure: which copy serves a context
+    is not stored in the rows (S3: a serving home's weight on its own contexts equals its weight on its class's
+    others).
+- **S3, the rows: class rows, the same for both targets. 5 lines hold, 1 is missed.**
+  - A serving home's stored weight on the bells of its own contexts' homes and on the bells of its class's other
+    contexts' homes is the same: 3.68-3.93 against 3.66-3.97 in the 8 cases (line: at least half). On the other
+    classes' contexts it is -1.84 to -2.29 (line: below zero). A row does not single out the contexts its home serves.
+  - Serving rows of one (class, target) unit: mean cosine 0.967-0.986 (line 0.5). **Serving rows of the same class
+    under the other target: 0.954-0.978** (line 0.5). The two targets' families store the same four rows.
+  - Rows of different classes: -0.188 to -0.288 (the line, within 0.35 of zero, does not tell the pictures apart; a
+    regular tetrahedron gives -0.333).
+  - **Missed:** "the serving rows' participation ratio is 4 to 8". It is 3.08, 3.32, 3.65 and 3.33, with 3, 3, 4 and
+    3 directions above 0.1. The expectation allowed for row structure beyond class; there is next to none.
+  - Reported, no line. A row's power sits 0.51-0.72 in the first band and 0.12-0.25 in the last. By source: own
+    contexts 0.08-0.12, the class's other contexts 0.23-0.39, other classes 0.28-0.34. A target home's row has norm
+    8.6-11.1 and a context home's 2.2-2.5. Family homes that serve nothing hold weaker rows: +0.49 to +1.77 on their
+    class's contexts on three seeds, and -0.36 and -0.77 on seed 1403 (the post hoc look below takes this up).
+- **The whole match space, the two tilings and the growth: 4 lines hold.**
+  - All 64 conditions (32 contexts under 2 targets) against every home in use (84, 85, 77 and 86): participation ratio
+    across halves 2.52-2.94, and **3 directions above 0.1, 0.03, 0.01 and 0.003 on every seed**. The fourth share is
+    0.0006-0.0009. The section above expected class-free directions below the three. They are fainter than that: 16,
+    8, 13 and 11 further directions repeat above the noise floor, and together they hold 0.0036, 0.0027, 0.0022 and
+    0.0049 of the variance. None reaches the 0.003 scale.
+  - Correlation of two conditions' match vectors across halves: the same condition 0.997-0.998; the same context
+    under the other target 0.996-0.998 (line: within 0.1); another context of the class 0.991-0.995, under either
+    target; a context of another class **-0.315, -0.330, -0.330 and -0.323**. Four equally separated points have
+    -1/3.
+  - Which homes serve which contexts of a class is not shared by the two targets: adjusted Rand index 0.025, 0.075 and
+    0.073 on three seeds and -0.118 on 1401, against a shuffle's 0.000 with sd 0.081-0.088 (p 0.170-1.000; line p
+    above 0.05).
+  - Growth: the slots in use reach their final count within the first 2 to 3 of 16 windows (78 to 84, 80 to 85, 74 to
+    77, 80 to 86), the stretch in which the target reward climbs from 0.45-0.60 to 1.00. A context ends with 1.00-1.06
+    effective homes (line 1.0 to 1.3). A target ends with 13.5, 16.9, 10.2 and 11.3 effective homes (line: between 4
+    and its memories).
+- **Seed 1402's guess (written before the data) holds.** The share of (context, stranger) pairs at or above +0.15 is
+  0.0455 on 1402's second target and 0.0000 in the other seven cases (line 0.02). There the best stranger's gain is
+  1.205 against 0.600-0.602 elsewhere.
+- **Against the expectations written before the data.** 28 lines hold and 7 are missed (S1 10 and 1, S2 2 and 4, S4
+  7 and 1, S3 5 and 1, the whole space 4 and 0), and the guess about seed 1402 holds.
+  - Held: the keys are a codebook (one direction per cue, one bond, no class). The answers have four directions. The
+    match and the rows are the class separator, on every line that tells it from a lookup table except the sibling
+    lift. The two targets share one context geometry and split a class's contexts independently. The slots are filled
+    early, while the reward is still climbing.
+  - Missed, and what the miss says:
+    1. S1, "2 directions at scale 0.03": there are 4 to 6. Not examined.
+    2. to 5. S2's four alignment and span lines. The post hoc look below splits the measures by kind of home. The
+       dark homes hold weak answers that mix two actions (alignment 0.186-0.247) and pull the means under the lines.
+       The live family homes read 0.941, 0.862, 0.984 and 0.948 and the context homes 0.879-0.917, so seed 1402's
+       live answers and two seeds' context answers are also under 0.9 on their own.
+    6. S4, "sibling lift at least 0.5". The expectation took every sibling for a working copy. A third of them are
+       dark homes that read the class's contexts at about -1. The working siblings read as high as the winner.
+    7. S3, "the serving rows' participation ratio is 4 to 8": it is 3.1-3.7. The rows hold class and next to nothing
+       else.
+  - One expectation without a line was also wrong in size: class-free directions were expected below the three class
+    directions of the whole match space. What repeats there holds 0.002-0.005 of the variance.
+  - The prior told to Michael on 11-09 ("a lookup table") was revised in the section above before any value, from
+    the write rule. The measurement agrees with the revision: the context reading is shared class structure, across
+    contexts and across targets. The keys and the answers are lookup tables, as designed. The sense of "lookup
+    table" that the section above set aside is untouched: the boundary is learned context by context, and this probe
+    says nothing about a context the organism never met.
+- **A post hoc look, home by home (shape_homes.py, written after the report was read; development, no line, no
+  expectation).** The siblings' two kinds asked for it. A family home with a class is called live if its mean match
+  on its own class's contexts is at least +0.30 and dark if it is at most -0.15.
+  - **Of the 182 family homes that have a class, 124 are live and 58 are dark. None lies between.** The dark share is 5 of 19, 10 of 29, 5
+    of 27, 6 of 22, 8 of 18, 10 of 21, 6 of 23 and 8 of 23 (19% to 48%; 32% overall). Every (class, target) unit has
+    at least one live home (1 to 11); a unit has 0 to 5 dark ones.
+
+    | | live (123, without home 103 below) | dark (58) |
+    |---|---|---|
+    | wins on its target in training | median 996 (123 to 4,015) | median 18 (2 to 141) |
+    | when | to the end (last win at 0.83 or later) | early (first win at median 0.019, last by 0.155) |
+    | match on its own class's contexts | +0.846 to +1.081 | -1.056 to -0.598 |
+    | match on the other classes' contexts | -1.034 to -0.795 | -1.048 to -0.608 |
+    | its key lies along the target's code | at least 0.904 | at least 0.851 |
+    | largest action's share of the answer | median 0.977, the class's right action in all | median 0.438, under half in 56 |
+    | answer's norm | median 2.749 | median 0.819 |
+    | confidence | median 1.000 | median 0.647 |
+    | at evaluation | 92 serve a context, 120 win an onset | none wins an onset |
+
+  - S2's measures by kind (seeds in order). Context homes: best-action alignment 0.917, 0.885, 0.909 and 0.879. Live
+    family homes: 0.941, 0.862, 0.984 and 0.948. Dark homes: 0.247, 0.215, 0.247 and 0.186, with 0.160, 0.119, 0.153
+    and 0.091 of their power inside the four codes and a column norm of 0.53-0.61 against the live homes' 1.49-1.97.
+    The light tail under S2's four directions is the dark homes' answers.
+  - How a dark home began. Its rewarded wins are few and spread over classes: 0.73-0.93 of dark homes were rewarded
+    on two or more classes, the largest class holds 0.58-0.69 of a dark home's rewarded wins (0.997-0.999 for a live
+    home), and its longest run of rewards in a row is 1 or 2 (median; 718 to 1,281 for a live home). Its answer is
+    the sum of what those wins wrote: the largest action holds 0.43-0.47 of it and the second 0.29-0.34.
+  - **The rule that keeps a dark home dark (read from the code; not tested by a change).** `_family_credit` writes
+    the row of every other slot in use whose key matches the cue and whose confidence is at the sure line or above.
+    On a reward the write is +1 if the produced action holds at least half of that slot's answer power, and -1 if it
+    does not. On a failure it is -1 if the produced action holds at least half, and nothing otherwise. A slot's first
+    reward takes its confidence to the sure line (`first_sure`, on in this arm).
+    - So a home that has been rewarded once and has no action at half is written -1 on every rewarded trial of its
+      cue, in every context, and never +1. Its gain goes to 0.60 everywhere and it stops winning. No dark home won
+      after 0.155 of training, and nothing released one (no merge in this arm, no eviction in these runs).
+    - 56 of the 58 dark homes are in exactly that state: sure, holding the cue's key, no action at half. The other two
+      (1402 t33 home 18, 1404 t33 home 38) have confidence 0.000, which the rule skips; their rows are all-minus too.
+    - The section above said "every sure family home is taught the whole class boundary". That assumed the home has
+      an answer. A sure home without one is taught "not here" on all 32 contexts.
+    - Five dark homes had served a class first: 92 and 65 rewarded wins on class 0 (1401 t33, homes 45 and 125), 62
+      on class 2 (1404 t33, home 122), 27 on class 3 (1404 t32, home 19) and 14 on class 1 (1402 t33, home 105).
+      Their answers are mixed now (largest share 0.36-0.48). What turned them is not read here.
+    - Size. The dark homes are 58 of the 332 slots in use (17%). Without them a family would hold 15.5 homes, not
+      22.75. 11.215's missed expectation on the family price (14.6-18.4 wrong homes per onset where 10-14 were
+      expected) is of that size. Whether removing them would change any outcome is not known.
+  - **Home 103 on seed 1402, and PG-RACE's one miss.** Home 103 is the home of context cue 18: its key lies along
+    cue 18's code (0.321 along target 33's), it has 1,024 presentations and confidence 1.000. It won target 33 three
+    times at 0.035-0.036 of training, so the two-wins rule counts it in target 33's family, with class 3. It reads
+    every context high (+1.011 on class 3, +0.969 on the others) and won no evaluation onset.
+    - In the family it counts as a wrong-class home at full gain on the 24 contexts outside class 3: 24 x 24 = 576
+      onsets. PG-RACE found the lead below 0.10 on exactly 576 onsets of seed 1402 and at least 0.25 on the other
+      960 (target 32's 768 and class 3's 192 under target 33).
+    - So that miss comes from the family rule admitting a context's home, which the certificate then counts at full
+      strength although its key is another cue's. The verdict as judged (PG-RACE on 3 of 4) stands; this is a post
+      hoc reading of it.
+  - **Seed 1402's five live homes with confidence 0.000** (target 32, class 2: homes 20, 33, 47, 104 and 122). They
+    hold the right answer (0.84-0.95 of the power) at a norm of 0.67-0.92 against the usual 2.7-2.8, won 565 to 744
+    times each and serve one context each.
+    - They failed early and again late. By tenth of training home 20 failed 68, 0, 0, 0, 1, 1, 1, 2, 1 and 2 times
+      (76 of 744 wins); homes 33, 104 and 122 alike (49, 72 and 35), home 47 seven times.
+    - All 11 failed target presentations in the last sixteenth of seed 1402's training are theirs (homes 20, 33, 104
+      and 122, between 0.950 and 0.992): that seed's last window reads 0.99.
+    - All 9 wrong evaluation onsets of seed 1402 (1,527 of 1,536 right, the 0.994) are theirs too: class-2 contexts
+      under target 32, won by homes 33, 47, 104 and 122, each time with action 1.
+    - Not explained: their confidence is stored as exactly 0.000 although each has rewarded wins after its last
+      failure, and a reward addressed to a slot leaves it at 0.3 or more. One lead: in this arm an outcome is
+      addressed to the slot lit at the outcome, and on seed 1402 that was a single slot other than the routed one
+      5,807 times (304, 2 and 247 on the other seeds). Gates opened 7, 10, 4 and 7 times.
+- **Readings (mine).**
+  - **How many dimensions, at what scale.** Keys: 2 heavy directions (the two targets' codes, each shared by a whole
+    family) and one light direction per context cue, 30-33 in all at the 0.003 scale, against 62-63 at birth. Answers:
+    4, and a light tail that belongs to the dark homes. The context reading (match and rows): 3, at every scale down
+    to 0.003, in each family and in the whole space.
+  - **What shape learning made.** Points. 34 key directions, 4 answer directions, and for the context reading four
+    points at the corners of a regular tetrahedron (correlation between classes -0.315 to -0.330; -1/3 exactly for
+    four equally separated points). Eight contexts sit on each corner (the squared distance inside a corner is
+    0.001-0.003 of that between corners), and both targets read the same four corners.
+  - A regular tetrahedron is the least structure four classes can have: every pair of classes is equally far apart,
+    so the shape says "different" and nothing more. That is this world's own structure (the classes have no parts),
+    and the organism added nothing to it and lost nothing of it. It is a quotient of the 32 contexts, read by each
+    target through its own table of four answers.
+  - No further dimension opens at any scale measured, and nothing varies along a direction: there is no line or
+    surface in any of the three spaces, only corners. In Michael's phrase ("a shape, and a movement on that shape"):
+    the shape is there, and nothing moves on it yet.
+  - Among a class's live homes nothing in the stored weights says which one serves a context. The split is a lottery
+    among equals, drawn separately under each target.
+  - The dark homes are not part of the shape. They read every condition alike, so they add no dimension; they hold
+    slots and add to the family's race price.
+- **What this settles and what it leaves.**
+  - Settled as a measurement on four seeds at K = 32: the dimensions and shapes above; the context reading is shared
+    class structure and not a lookup table; the two targets share it; among live copies there is no gain lead.
+  - No line was judged and nothing in 11.215 changes. The physics gate's verdict, the law's failed link lines,
+    H-CONFIRM (unjudged) and the unread 64-back output are as they were.
+  - The dark homes are a reading from the code and the stored state. The test is a change to the rule (for example:
+    the family credit leaves a slot with no action at half alone, or such a slot is released), preregistered, with
+    the slots in use, the family size and the outcome lines as its measures. It is not proposed as a run here; it is
+    owed to Michael as a finding.
+  - Leads not followed: the third and fourth key directions (shares 0.030-0.042); what turned the five homes that
+    served a class and then went dark; the stored confidence of 0.000 on seed 1402; and whether the slots that deeper
+    context adds are dark homes (the 18 saved ladder organisms at 16, 24 and 32 back could say, passively; the probe
+    would need their world's trace format).
+  - One certificate note: the two-wins family rule admits a context's home on one seed in four here. A family rule
+    that also asks for the target's key would not. That is a note for the next certificate, not a change to this one.
+  - The shape is measured. The space it sits in (the couplings as a manifold, its metric, and what could move on it)
+    is the next entry.
