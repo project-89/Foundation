@@ -25282,3 +25282,75 @@ horizon_noaccept_keys.py, horizon_noaccept.txt).**
   - Which memory wins the first race of such a search. A read-only counter in the probe would say, on any later run.
   - Whether an old organism can still file a correction or a new cue: the same question asked of an organism at P 96
     and at P 512. It would be preregistered, and it belongs to continuous operation.
+
+**MICHAEL'S RULINGS OF 2026-11-10, EARLY AFTERNOON: stage 2 is granted narrowed; the revised link lines are approved
+as work and come back to Michael before they are frozen; the 128-back rung waits for the fast kernel; the passive
+count runs now and the lever waits; later ladders use more seeds; the replay tool is approved; the physics gate
+stands; the prior-art sweep and the license plan pause (recorded 13:41).**
+- **Michael's words.** "Lets go with you rrecommend for the stage 2 ruling, though I do want to understand what it
+  wold take to cerify the scaling and understand the mechanisms required to scale. For the 4 reviews, yes to 1 on
+  your recommendation. For 2 not now. but we should flag to revisit it once we have worked on performance roadmap to
+  get a perfomant kernel and things into Rust. 3 lets go with the passive count now and flah the lever for later. And
+  for 4 yes to adopting the rule for ever later ladder. yes to the replay tool. That seems very useful. And if you
+  agree yes to the physics gate becoming a standing line. And lets pause on the prior art sweep and licene plan for
+  now."
+- **Stage 2: the narrowed grant** (the recommendation of the independent re-read, as changed on 2026-11-09 and
+  repeated in the brief of this morning).
+  - **What stage 2 now says.** Deep context to 32 back, by physical mechanisms, with a measured depth curve:
+    - the soft ladder at 16, 24 and 32 back (arm FCXP0KS, 128 registers; 18 runs; the entry "SOFT LADDER COMPLETE");
+    - the horizon pair to 512 per combination (H-BOUND and H-HORIZON hold);
+    - H-READ, H-SLIP, H-HOLD and H-PHYSICS hold, and the physics gate holds on four fresh seeds at K = 32.
+  - **What it does not say.** "The law holds" is not claimed. H-LINK2, H-LINK4 and H-LINK5 failed on the complete
+    ladder and stay failed on the record, with the preregistered reading "The law is revised, not the arm". The
+    closure of 11.213 (a proven law, a certificate, a ladder and a confirmed prediction) is not met; it stays open as
+    a named goal.
+  - **The 64-back prediction** (accuracy 0.814, interval 0.730 to 0.899, at 120 per combination; committed 4deb0bc6d
+    before the runs) is judged exactly as preregistered when C64 finishes. Whichever way it falls, it is recorded as
+    the first test of the fitted curve outside its range, not as the law.
+  - **Owed by name:** the law's revision, on the organism that is published (the one continuous operation builds),
+    not on this arm.
+  - **The main line** moves to continuous operation step 3, built on cycle "exact" (11.212).
+- **Michael's question** ("what it wold take to cerify the scaling ... the mechanisms required to scale") is answered
+  in its own section, 11.222, below.
+- **The four proposals of the independent re-read.**
+  1. **Revised link lines: yes.** Each revised line is first tried on shuffled labels, to show that it can fail as
+     well as pass. The drafts go to Michael for approval before they are frozen. They are frozen (committed) before
+     any 64-back trace is read. The original H-LINK2, H-LINK4 and H-LINK5 stay failed; the revised lines are new
+     lines for the 64-back data and for later ladders, not a second judgement of the 16-32 ladder. No 64-back output
+     has been read, and none is read until that commit exists.
+  2. **A rung at 128 back: not now.** Flagged to revisit once the performance roadmap has given a fast kernel and the
+     Rust port. The measured cost supports the order: about 15,000 presentations per hour per worker, so one 128-back
+     run to 160 per combination is about 22 hours and a 256-back run several days.
+  3. **Registers and copies in the law's schedule: the passive count now, the lever later.** The count asks of the 18
+     saved ladder organisms whether the slots that deeper context adds are dark homes or working copies. It is
+     preregistered in its own entry, with expectations written first. The family lever, and with it any change to the
+     rule that makes dark homes (11.218), are flagged for later; nothing is changed in the organism now.
+  4. **More seeds and fewer paths per seed: adopted for every later ladder.** A ladder's fit and its intervals must
+     carry the spread between seeds (seeds differed by 0.121 where paths had sd 0.067). Each later ladder's
+     preregistration states its seeds and paths; the default is one path per seed and as many seeds as the budget
+     gives (six seeds where the soft ladder ran two seeds by three paths), with intervals resampled over seeds. The
+     standing rule of 11.177 is unchanged and covers a different case: a comparison of two arms on one seed still
+     needs at least three noise paths.
+- **The replay tool: yes.** Evaluation-only replays on copies of saved organisms.
+  - **Control first:** a replay must reproduce a recorded evaluation exactly before any use is read.
+  - **Uses, in order,** each with its expectation written first: which memory wins the first race on presentations
+    that write nothing (a short learning pass on a copy of each horizon organism); co-lighting on the four saved
+    physics-gate organisms; the home's own metric. The circulation test waits for continuous operation.
+  - Replays count as organism work under the cap of 8 workers.
+- **The physics gate becomes a standing line.** Michael's yes was conditional on agreement, and it is given.
+  - **Why:** its lines come from theorems (the race certificate, the substrate's size) and replaced a heuristic; it
+    is judged on fresh seeds; and it is the line that says a stage's working memories are held by physics, which the
+    closure rule of 11.102 asks of every stage.
+  - **Terms.** The lines stand as preregistered in 11.215 PG. Each use takes fresh seeds and states them first; seeds
+    1401-1404 are seen and are development seeds from now on. A use at another size states its own numbers first
+    (slots at most R - 1; K; the training length).
+  - **A known gap, kept visible.** PG-RACE's one miss (seed 1402) came from the two-wins family rule admitting
+    another cue's home, which the certificate then counted at full strength (11.218, post hoc). The certificate
+    cannot see a key, so the line can fail on a healthy run. A refinement (each family member enters with its own key
+    match) would be preregistered on the four seen organisms before any fresh use; it is not adopted here.
+  - Co-lighting stays reported without a line until a theorem carries it to a failure; the replay tool gives the
+    first numbers.
+- **Paused on Michael's word:** the prior-art sweep and the license plan.
+- **Not ruled, still open:** the second finding in the canon paper (the 1/sqrt(e) ratio's convention); whether the
+  paper and its check script are committed in the parent repository; the explorer script; a new push approval (the
+  approval of this morning is used).
