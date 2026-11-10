@@ -23231,3 +23231,34 @@ pair_L24_105_t2.txt).**
   - Most of (1, 9)'s own recalls are co-lit, as in the five held units so far (62-100%), and its co-lit recalls are
     most of the 20 with another slot lit at the window's end.
   - (0, 8)'s co-lit recalls are lit only at the window's start, with its owner alone at about 10 by the end.
+
+**11.215, L24_105_t2's per-recall certificate (20:31; recorded 20:34; scratch cert_detail/detail_L24_105_t2.json,
+an2_L24_105_t2.txt; cert_free.sh, no worker paused): the held prediction holds for (1, 9); the brief prediction for
+(0, 8) holds at one of its two contexts. The owner's share of late wins is only a partial sign, and the row match at
+the recall's onset does not separate the two kinds.**
+- **Where:** 15 recalls have a second slot lit at the winner's weakest moment, all in the two big units; both have
+  some and no other unit has any. As expected.
+- **(1, 9), predicted held:** holds. All 11 of its owner recalls are co-lit with all 7 homes lit, and all 11 still
+  have them lit at the window's end. The owner is at 1.01-1.18 at its weakest and 1.32-1.65 at the end; the total is
+  4.45-5.25. These are 11 of the 20 recalls with another slot lit at the window's end.
+- **(0, 8), predicted brief:** holds at context 4 and fails at context 0. Its 4 co-lit recalls all start with the six
+  homes lit.
+  - The owner is at its weakest, 1.30-1.59, within the window's first 4 samples in all four.
+  - At context 4 (2 recalls) the owner breaks away to 10.23 by the end; in one, one copy is still faintly lit.
+  - At context 0 (2 recalls) all six stay lit to the end, the owner at 2.21-2.80.
+  - Its 11 single-winner recalls: 7.90-8.62 at their weakest, 10.04-10.53 at the end.
+- **The 24 uncertified recalls:** the 15 co-lit ones; 6 single-winner recalls of (0, 9), a one-home unit, that miss by
+  0.02-1.33 (its winner at 7.02-7.32 and a left side of 28.39-28.64, against a median of 26.45 in the other units);
+  and 3 more single-winner recalls. Without co-lighting the coverage is 0.946.
+- **The owner's share, context by context** (post hoc, development; the ten units of 5 or more homes; a recall is
+  brief when the owner ends at 5 or more):
+  - Where the owner had at most 0.22 of its context's last-quarter training wins, the copies held: 11 of 11 contexts,
+    54 recalls.
+  - Where it had 0.26 or more, the owner broke away at 7 of 9 contexts (21 recalls). The copies held at 2 (8
+    recalls): L24_105_t1's (3, 8) at context 3 (share 0.28) and L24_105_t2's (0, 8) at context 0 (0.32).
+  - So a low share has meant held every time, and a high share has not been enough for brief.
+- **The row match at the recall's onset** (each slot's match in the trace's ck256_match) does not separate the kinds.
+  The owner's lead over its best lit copy has a median of −0.019 in the 63 held recalls and −0.020 in the 21 brief
+  ones (ranges −0.15 to +0.30 and −0.19 to +0.29).
+- **Open:** what makes an owner break away is not found. CopiesSplit says the split needs the owner driven above its
+  copies; a replay that records each copy's drive through the window would test that directly.
