@@ -23262,3 +23262,34 @@ the recall's onset does not separate the two kinds.**
   ones (ranges −0.15 to +0.30 and −0.19 to +0.29).
 - **Open:** what makes an owner break away is not found. CopiesSplit says the split needs the owner driven above its
   copies; a replay that records each copy's drive through the window would test that directly.
+
+**11.215, the eighteenth and last ladder run: L24_106_t2 on FCXP0KS (20:51; recorded 20:53; scratchpad
+d1215/post_L24_106_t2.txt, pair_L24_106_t2.txt). The ladder is complete.**
+- **Result:** target **1.000**, contexts 1.000, fillers 1.000; nulls 0.263 (shuffled) and 0.266 (frozen); 61 slots in
+  use. Every checkpoint is valid (40-61 in use, nulls 0.237-0.297, contexts and fillers 1.000). No miss at P256.
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.273 | 0.307 | 0.651 | 0.977 | 0.846 |
+  | soft (FCXP0KS) | 0.333 | 0.354 | 0.784 | 0.987 | 1.000 |
+
+  - no_accept at P96, P160 and P256: 49, 201 and 1,728 as built; 43, 155 and 702 soft.
+  - Sibling failures 259 → 133; context depressions 794 → 327; slots in use 71 → 61.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.986, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (24 filler units at it; contexts at most 1.805, targets 1.636). The gain cut 184,046.
+  - H-READ: 188 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.968**
+    (lowest margin −5.84); the winner's power: median 8.23, 5th percentile 7.58; another slot lit at the recall's end
+    0.021. Seed 106's D24 cell is 0.887, 0.995 and 0.968 (mean 0.950).
+  - H-SLIP: late slip 0.000. H-HOLD: 0.987 at P160, 1.000 at P256.
+  - PHYSICS: judge_c6s passes (102,400 in-use checks; 1 mismatch, corrected from the traces before the race).
+- **Families:** memories per target 13 and 11; homes answering each unit right 5, 4, 4, 4, 2, 2, 2, 1. Unit **(2, 8)**
+  has **5 homes**.
+- **Expectations for its per-recall check** (development, no line; written before the check runs):
+  - (2, 8) has co-lit recalls (10 of 10 units of 5 or more homes so far), at most 6 (the uncertified count), and no
+    other unit has any.
+  - Its owner is 73 (13 of the unit's 48 right wins at P256). Its share of the last-quarter training wins is 0.283 at
+    context 2 and 0.190 at context 6 (0.236 over the unit).
+  - By the reading in the entry above, co-lit recalls at context 6 are held. At context 2 a high share has given the
+    brief kind at 7 of 9 contexts, so they are probably brief.
