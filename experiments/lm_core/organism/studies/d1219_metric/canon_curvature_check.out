@@ -1,0 +1,94 @@
+closed forms (r stands for the R0 of the metric's own convention)
+  kappa_Fisher(K, r)  = (K**2*r**6 - K**2*r**4 - K**2*r**2 + K**2 + 2*K*r**5 + 2*K*r**3 - 4*K*r + 4*r**2)/(4*r**2*(K**2*r**4 - 2*K**2*r**2 + K**2 + 2*K*r**3 - 2*K*r + r**2))
+  kappa_density(K, r) = 2*(-K*r**4 + K - r)/r**3
+
+A. the Fisher matrix of the von Mises family by quadrature, against psi'' and K R0
+  K 0.0500000: g_KK 0.499531575325 vs psi'' 0.499531575325; g_mumu 0.00124960953769 vs K R0 0.00124960953769; cross 3.47e-50
+  K 0.636620: g_KK 0.431798954171 vs psi'' 0.431798954171; g_mumu 0.193024682129 vs K R0 0.193024682129; cross 3.42e-49
+  K 1.62114: g_KK 0.224434144098 vs psi'' 0.224434144098; g_mumu 1.01269891267 vs K R0 1.01269891267; cross 0.0
+  K 5.00000: g_KK 0.0231899430365 vs psi'' 0.0231899430365; g_mumu 4.46691568522 vs K R0 4.46691568522; cross 2.74e-48
+
+B. closed forms against nested numerical differentiation (largest absolute difference)
+  Fisher metric 1.04e-37; density metric 7.30e-39
+
+C. the paper's table: curvature of the density metric (as printed) and of the Fisher metric
+  K (as the paper lists it)   printed   density metric   Fisher metric at K   Fisher metric at 2K
+  0.05     0.0500000   0.997     0.997089   -0.000156250   -0.000625000
+  K_BKT     0.636620   0.649     0.648622   -0.0253021   -0.0996607
+  K_cross   0.810569   0.512     0.512393   -0.0409459    -0.157677
+  K_bulk     1.62114   0.137     0.136650    -0.157677    -0.434486
+
+D. the Fisher metric's curvature: limits, sign, turning point
+  K 0.00100: kappa -6.2500000e-8, kappa / K^2 -0.062500000
+  K 0.0100: kappa -6.2500000e-6, kappa / K^2 -0.062500000
+  K 0.100: kappa -0.00062499957, kappa / K^2 -0.062499957
+  K 5: kappa -0.5098580639
+  K 20: kappa -0.5000657549
+  K 80: kappa -0.5000007911
+  K 500: kappa -0.5000000030
+  on 281 points from 0.000100 to 1.00e+3: largest value -6.25000e-10, smallest -0.50998821; positive values 0
+  minimum at K 5.18016: kappa -0.51007829 (below -1/2 by 0.01008)
+  kappa crosses -1/2 at K 4.24195
+  falls on the grid below the minimum: True; rises on the grid above it: True
+  steepest fall at K 2.06262: kappa -0.241253, slope -0.194131
+
+E. the density metric's curvature (the quantity printed before the correction)
+  K 0.001: 0.99999883
+  K 0.01: 0.99988334
+  K 5: 0.00662000
+  K 20: 0.000333175
+  K 80: 1.98407e-5
+  positive on the whole grid: True; falls on the whole grid: True
+  zeros of its second derivative on [0.02, 5]: 0.598926
+    at K 0.598926: kappa 0.679238, slope -0.813135
+  second derivative below K 0.02 (93 grid points): all negative True; above K 5 (93 grid points): all positive True
+  for comparison, the Fisher curvature's second derivative changes sign on the grid between 1.995 and 2.113; 5.957 and 6.310
+    inflection at K 2.06262: kappa -0.241253, slope -0.194131
+    inflection at K 6.04782: kappa -0.507652, slope 0.00391095
+
+F. section 6.4: the CLR flow R0(K) - 2K/r at r = 6.92, three ways
+  K_eq 2.72416
+  K        v_Euclid   psi''      natural v/psi''   ratio   Fisher length sqrt(psi'') v   printed: F_c   v/F_c
+  0.1000   0.02104   0.4981   0.04223   2.008   0.01485   0.9950   0.02114
+  0.6809   0.1253   0.4231   0.2962   2.363   0.08153   0.8225   0.1524
+  1.262   0.1668   0.2963   0.5631   3.375   0.09080   0.6083   0.2743
+  1.843   0.1376   0.1872   0.7352   5.343   0.05953   0.4614   0.2982
+  2.424   0.05595   0.1157   0.4835   8.643   0.01903   0.3671   0.1524
+  K 0.00100: psi'' 0.49999981, 2 K^2 psi'' 9.9999963e-7
+  K 10.0: psi'' 0.0052983876, 2 K^2 psi'' 1.0596775
+  K 50.0: psi'' 0.00020206264, 2 K^2 psi'' 1.0103132
+
+G. the information density in the two conventions, and psi'' at the three couplings
+  coupling   K          psi''(K)   R0(K)/K (paper conv.)   F_c(K) = R0(2K)/K (as printed)
+  K_BKT      0.636620   0.431799   0.476269   0.840191
+  K_cross    0.810569   0.396192   0.462977   0.770673
+  K_bulk     1.62114   0.224434   0.385336   0.509775
+  ratio bulk/BKT: as printed (code convention) 0.60673684, 1/sqrt(e) 0.60653066, gap 339.9 ppm; paper convention 0.80907218
+  density-metric distances int sqrt(F_c) dK (section 4, as printed) beside Fisher-Rao int sqrt(psi'') dK
+  d(0+, K_BKT)         0.6175   0.4392
+  d(K_BKT, K_cross)    0.1561   0.1120
+  d(K_BKT, K_bulk)     0.7977   0.5601
+  d(K_cross, K_bulk)   0.6416   0.4481
+  d(0+, K_bulk)        1.415   0.9993
+  the same two '0+' rows from K = 0.005 (the lower limit the explorer script used)
+  d(0.005, K_BKT)      0.6125   0.4357
+  d(0.005, K_bulk)     1.410   0.9958
+  ratios d(vacuum, K_BKT) / d(K_BKT, K_bulk) and d(vacuum, K_BKT) / d(vacuum, K_bulk)
+  density metric from 0.005: 0.7679, 0.4343
+  density metric from 0:     0.7741, 0.4363
+  Fisher-Rao from 0:         0.7843, 0.4395
+
+H. both curvatures in the first two circular moments, R0 and A2 = I2/I0 = 1 - 2 R0 / K
+  kappa_Fisher  = -(R0^2 - A2)(A2 - R0^4) / (4 R0^2 psi''^2)            at concentration K
+  kappa_density = x (A2 - R0^4) / R0^3                                  at concentration x = 2K
+  largest difference from the closed forms above on the grid: Fisher 5.36e-29, density 1.63e-33
+  R0^2 - A2 > 0 on the whole grid: True (Turan: I1^2 > I0 I2)
+  A2 - R0^4 > 0 on the whole grid: True (a wrapped normal has A2 = R0^4)
+  K 0.00100: (A2 - R0^4) / K^2 0.12499992   (1/8 expected)
+  K 0.0100: (A2 - R0^4) / K^2 0.12499167   (1/8 expected)
+  K 100.0: (A2 - R0^4) K^3 0.50510922   (1/2 expected)
+  K 1000.: (A2 - R0^4) K^3 0.50050107   (1/2 expected)
+  K_BKT     K 0.636620: R0 0.303202, A2 0.0474614, R0^4 0.00845144, kappa_Fisher -0.0253021
+  2 K_BKT   K 1.27324: R0 0.534882, A2 0.159809, R0^4 0.0818524, kappa_Fisher -0.0996607
+  K_bulk    K 1.62114: R0 0.624684, A2 0.229327, R0^4 0.152279, kappa_Fisher -0.157677
+  2 K_bulk  K 3.24228: R0 0.826415, A2 0.490225, R0^4 0.466438, kappa_Fisher -0.434486

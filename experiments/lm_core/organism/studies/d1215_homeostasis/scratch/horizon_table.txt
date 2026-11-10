@@ -1,0 +1,26 @@
+== HZ32_105_t3: final eval 0.9896 context 1.0 shuffled 0.2161 frozen 0.2344 in_use 66
+  top-level keys of a checkpoint: ['P', 'elapsed_run', 'eval', 'frozen', 'homes_used', 'in_use', 'max_answer_column', 'memories_per_target', 'seconds', 'sequences', 'shuffled', 'stats', 'training']
+  P 24: eval 0.3125 context 1.0 max col 1.996551 gain_cut 16288.010689253917 in_use 43 valid None
+  P 48: eval 0.5755 context 1.0 max col 1.999988 gain_cut 39358.05505607708 in_use 50 valid None
+  P 96: eval 0.9010 context 1.0 max col 2.000000 gain_cut 87336.60067898597 in_use 62 valid None
+  P160: eval 0.9818 context 1.0 max col 2.000000 gain_cut 151384.3652376784 in_use 63 valid None
+  P256: eval 0.9844 context 1.0 max col 2.000000 gain_cut 243638.71343925243 in_use 65 valid None
+  P384: eval 0.9948 context 1.0 max col 2.000000 gain_cut 356550.11905298574 in_use 66 valid None
+  P512: eval 0.9896 context 1.0 max col 2.000000 gain_cut 453550.04007221904 in_use 66 valid None
+  final stats: answer_gain_cut None answer_bounds None no_accept 30707 sibling_failures 152 recruits 38 / 72 context_depressions 308
+  memories_per_target: {'8': 14, '9': 13}
+  cert keys: ['H_filler_key_max', 'bound', 'budget_at_5_95', 'depth', 'filler_slots', 'kappa_filler_max', 'lit_threshold', 'min_margin', 'mouth_norm_95pct', 'mouth_norm_max', 'owner_recalls', 'owner_right', 'per_combo', 'r_th', 'replay_identical', 'run', 'seconds', 'seed', 'share_certified', 'share_certified_loose', 'share_no_filler_lit', 'share_other_lit_at_end', 'target_accuracy_replay', 'winner_power_5pct', 'winner_power_median']
+  cert: replay_identical True no filler lit 1.0 certified 0.6038961038961039 bound {'max_column': 1.9999999999999996, 'rule': 2.0, 'holds': True, 'units_at_bound': {'context': 0, 'filler': 32, 'target': 0, 'unused': 0}, 'max_column_by_role': {'context': 1.967873962191026, 'filler': 1.9999999999999996, 'target': 1.683416483479314, 'unused': 0.0}, 'filler_sum_sq_by_action': [31.742130326224395, 31.66258604624669, 31.618447029507134, 31.645567475406406]}
+== HZ32_106_t3: final eval 0.9896 context 1.0 shuffled 0.2448 frozen 0.2526 in_use 97
+  top-level keys of a checkpoint: ['P', 'elapsed_run', 'eval', 'frozen', 'homes_used', 'in_use', 'max_answer_column', 'memories_per_target', 'seconds', 'sequences', 'shuffled', 'stats', 'training']
+  P 24: eval 0.2630 context 1.0 max col 1.986488 gain_cut 16412.199446469363 in_use 46 valid None
+  P 48: eval 0.3359 context 1.0 max col 1.999827 gain_cut 39687.017723812314 in_use 59 valid None
+  P 96: eval 0.7682 context 1.0 max col 2.000000 gain_cut 87753.25903891303 in_use 78 valid None
+  P160: eval 0.9401 context 1.0 max col 2.000000 gain_cut 152242.83484702444 in_use 88 valid None
+  P256: eval 0.9271 context 1.0 max col 2.000000 gain_cut 247014.31810897304 in_use 97 valid None
+  P384: eval 0.9844 context 1.0 max col 2.000000 gain_cut 366883.7516884407 in_use 97 valid None
+  P512: eval 0.9896 context 1.0 max col 2.000000 gain_cut 480026.721251156 in_use 97 valid None
+  final stats: answer_gain_cut None answer_bounds None no_accept 18416 sibling_failures 354 recruits 58 / 124 context_depressions 655
+  memories_per_target: {'8': 9, '9': 12}
+  cert keys: ['H_filler_key_max', 'bound', 'budget_at_5_95', 'depth', 'filler_slots', 'kappa_filler_max', 'lit_threshold', 'min_margin', 'mouth_norm_95pct', 'mouth_norm_max', 'owner_recalls', 'owner_right', 'per_combo', 'r_th', 'replay_identical', 'run', 'seconds', 'seed', 'share_certified', 'share_certified_loose', 'share_no_filler_lit', 'share_other_lit_at_end', 'target_accuracy_replay', 'winner_power_5pct', 'winner_power_median']
+  cert: replay_identical True no filler lit 1.0 certified 0.5654450261780105 bound {'max_column': 1.9999999999999993, 'rule': 2.0, 'holds': True, 'units_at_bound': {'context': 0, 'filler': 30, 'target': 0, 'unused': 0}, 'max_column_by_role': {'context': 1.9682964442470683, 'filler': 1.9999999999999993, 'target': 1.635809407534136, 'unused': 0.0}, 'filler_sum_sq_by_action': [23.790004114795103, 23.819453354426734, 31.676386787051896, 39.47384620413522]}

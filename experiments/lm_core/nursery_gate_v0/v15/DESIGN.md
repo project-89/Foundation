@@ -25053,3 +25053,157 @@ along it, unless it is built to do none. Section 11.215 is unchanged. The horizo
 writing (HZ32_105_t3 finished and HZ32_106_t3 is running), so H-BOUND and H-HORIZON are not yet judged. The 64-back
 confirmation is running and its output is unread. The stage-2 ruling, the proposals of the Fable review and the push
 are with Michael.
+
+**11.215, THE HORIZON PAIR IS COMPLETE: H-BOUND and H-HORIZON hold on the preregistered judge; one guess of mine
+failed, and the certificate covers far fewer recalls at P512 than at P256 (expectations written 11:25, judge run
+11:26, recorded 12:01; studies/d1215_homeostasis/scratch: judge_1215_horizon.txt from judge_1215.py --arm ks,
+horizon_expectation.md, horizon_table.txt, horizon_chain.txt, post_HZ32_105_t3.txt, post_HZ32_106_t3.txt).**
+- **The runs.** HZ32_105_t3 and HZ32_106_t3: depth 32, the soft arm FCXP0KS, the fourth noise path (tag 3) of seeds
+  105 and 106, trained to P512 with checkpoints at P 24, 48, 96, 160, 256, 384 and 512. The audit (judge_c6s) passes
+  on each.
+- **The judge's lines, as printed.**
+  - "ladder runs present: 18 of 18; horizon runs: 2 of 2".
+  - "H-BOUND: HOLDS (violations []; bound acted on 20 of 20)".
+  - "HZ32_105_t3.json: P256 0.984375, P384 0.9947916666666666, P512 0.990; slip P 384-512 0.000 (n 1927): ok".
+  - "HZ32_106_t3.json: P256 0.9270833333333334, P384 0.984375, P512 0.990; slip P 384-512 0.001 (n 2000): ok".
+  - "H-HORIZON: HOLDS".
+  - "PHYSICS (judge_c6s): PASSES on 24 runs and the Gate lives".
+  - "ARM LINES: H-BOUND HOLDS, H-READ HOLDS, H-SLIP HOLDS, H-HOLD HOLDS, H-HORIZON HOLDS, GUARDS no, PHYSICS HOLDS".
+  - GUARDS prints "not yet / FAIL" only through the memories clause on S_K32_108. Michael retired that clause on
+    2026-11-09, and the physics gate (the entry "PG judged") stands in its place. H-READ, H-SLIP and H-HOLD read the
+    same files as on 2026-11-09 at 20:56 and print the same.
+- **What the evaluation clauses were worth.** Both P512 evaluations (0.9896) were seen in the driver's done lines
+  before the judge ran. An evaluation is at most 1, so "P512 at least P256 minus 0.03" and "at least P384 minus 0.03"
+  were decided before the checkpoints were read. The open parts were the slip clause of H-HORIZON, and H-BOUND.
+- **Expectations, written before the judge, against the values.**
+  - The owners' slip over P 384-512 at most 0.01 on both runs (the line asks 0.05): met, 0.000 and 0.001.
+  - H-BOUND holds: met. The largest answer column is 1.9966 and 1.9865 at P24 and 2.0000 from P96 on, on both runs.
+    The soft gain acted on both (answer_gain_cut 453,550 and 480,027) and never stopped a write (answer_gain_stops 0).
+  - PHYSICS passes on 24 runs (18 ladder, 2 horizon, 4 guards at K = 32) and the Gate lives: met.
+  - Every other line as on 2026-11-09 at 20:56: met.
+  - A descriptive guess, not a line: "the P256 and P384 checkpoints of both horizon runs lie in 0.97-1.00".
+    **Failed:** HZ32_106_t3 is 0.927 at P256. The other three values are 0.984, 0.995 and 0.984.
+- **Checkpoints (evaluation, then units in use, at P 24, 48, 96, 160, 256, 384, 512).**
+  - HZ32_105_t3: 0.3125, 0.5755, 0.9010, 0.9818, 0.9844, 0.9948, 0.9896; 43, 50, 62, 63, 65, 66, 66. Shuffled 0.2161,
+    frozen 0.2344.
+  - HZ32_106_t3: 0.2630, 0.3359, 0.7682, 0.9401, 0.9271, 0.9844, 0.9896; 46, 59, 78, 88, 97, 97, 97. Shuffled 0.2448,
+    frozen 0.2526.
+- **Observation 1, a slow path (reported; the comparison with the ladder is post hoc).**
+  - Seed 106's fourth noise path was at 0.940 at P160 and 0.927 at P256. The three ladder paths of that seed at depth
+    32 were 0.987, 0.966 and 0.945 at P160 and 0.995, 0.992 and 0.995 at P256. It reached 0.984 at P384 and 0.990 at
+    P512.
+  - The owners were right 1.00 from P160 on. The shortfall at P256 is in the other homes' answers: others right 0.85
+    at P256, 0.97 at P384 and 0.98 at P512, with the owners winning about half of the recalls throughout.
+  - So one path in four on that seed needed about P384 to reach what the other three had at P256. The law's fit used
+    the ladder's three paths per seed and is not refitted here.
+- **Observation 2, the certificate covers fewer recalls at P512 (reported; the reading is post hoc and confounded).**
+  - The certified share is 0.604 (HZ32_105_t3) and 0.565 (HZ32_106_t3) at P512; the loose share is 0.558 and 0.393.
+    Across the 18 ladder runs at P256 the certified share runs from 0.867 to 0.995, and the six at depth 32 are 0.986,
+    0.916 and 0.970 (seed 105) and 0.968, 0.888 and 0.986 (seed 106).
+  - What still holds on both horizon runs: no filler lit 1.000, owner right 1.000, the replay identical, the bound.
+  - Inputs of the certificate, against all 18 ladder runs. On both horizon runs the context units' largest column is
+    1.968 (ladder 1.788-1.831). On HZ32_105_t3 the 95% mouth norm is 12.203 (ladder 11.377-12.051) and the budget's
+    left side is 31.44, above every ladder value (26.53-29.47), against a right side of 29.04. On HZ32_106_t3 the norm
+    (12.017), the budget's two sides (28.92 against 26.05) and the winner's power at the 5% point (6.746) all lie
+    inside the ladder's ranges; outside them are the share of recalls with another home lit at the end (0.382; ladder
+    0.010-0.350) and the units in use (97; ladder at most 82). The budget fails on both horizon runs; it also fails on
+    7 of the 18 ladder runs.
+  - My reading. On HZ32_105_t3 the picture is growth: with longer training the columns that are not fillers keep
+    growing toward the bound, the mouth's norm grows with them, and more recalls leave the range the sufficient
+    condition covers. On HZ32_106_t3 the picture is crowding: 97 units in use, and a second home lit at the end of
+    nearly four recalls in ten. Two runs and two pictures: I do not claim one cause. On both, the behaviour holds
+    while the certificate covers less of it.
+  - The confound: there is no certificate at these runs' own P256, so training length and the noise path are not
+    separated.
+  - No line fails: H-READ reads the ladder and not the horizon pair. I add no line. Whether this matters for "certify
+    it will scale up" belongs to the stage-2 ruling.
+  - Open: whether the certified share levels off once every column sits at the bound, and whether a certificate that
+    stays tight under long training exists. The bound gives every column the same ceiling, so a certificate stated at
+    the ceiling is the natural candidate. It is not derived.
+- **The extended chain (horizon_chain.txt; answer_chain with share 0.15, windows extended to 512).**
+  - Owners' slip by window, HZ32_105_t3: 0.184 (P 0-48), 0.046, 0.003, then 0.000 in every window to P 384-512.
+  - HZ32_106_t3: 0.210, 0.052, 0.025, 0.009, 0.004, 0.002 (P 256-384), 0.001 (P 384-512).
+  - Training by sixteenths has its largest fall at 0.01 on both runs. The units are held 8 of 8 on both. HZ32_106_t3
+    had two loss episodes, both before P 96 (unit (0,9) over P 44-65 and unit (3,8) over P 72-83); HZ32_105_t3 had
+    none.
+- **Not claimed.** Two runs at one depth are a horizon check, not a law about long training. The 64-back confirmation
+  (H-CONFIRM) is running and its output is unread. Stage 2 stays with Michael: H-LINK2, H-LINK4 and H-LINK5 fail as
+  recorded on 2026-11-09, and nothing here changes them.
+
+**MICHAEL'S RULINGS OF 11:33: the push is done and the canon paper's curvature is corrected; with them a correction to
+11.219's own table, and a second finding in the paper that is left for Michael (recorded 12:01; check files
+studies/d1219_metric/canon_curvature_check.py and canon_curvature_check.out).**
+- **Michael's words.** "First I would love to know where the last video walkthrough we made of our work lives in the
+  filesystem. Then Yes push. Correct the canon paper. And I need more details on trhe decisions you need on the stage
+  2 ruling, the four review proposals, the dark-home line, and the replay tool."
+- **The push.** `git push origin claude/organism:main` at 11:36: 0b69f2c53..9c9ae3841. origin/main is at 9c9ae3841 (81
+  commits; the sections through 11.221). That approval is used; the commits after it wait for a new one.
+- **The film.** 04_production/organism_explainer/out/The_Resonant_Organism.mp4 in the parent repository (30:25,
+  finished 2026-11-01). No later video of the work was found.
+- **The paper:** papers/current/lattice_theory/coherence_landscape_manifold.md in the parent repository
+  (coherence_lattice). Section 11.219 flagged it and left it alone; Michael's ruling is the permission to edit it.
+  - **The error.** The paper's section 1.4 gives the Fisher matrix of the von Mises family as diag(ψ''(K), K R0(K)),
+    where ψ'' is the variance of cos θ. The script behind the numbers (coherence_landscape_explorer.py) took its
+    curvature from diag(F_c, K R0c) with F_c(K) = R0(2K)/K = 1 - A2(2K), the "information density" in the code's
+    convention. That is another metric. Its curvature is positive (0.649 at K_BKT). The Fisher metric's curvature is
+    negative.
+  - **Reach.** The abstract, the curvature rows of 3.1 to 3.3, all of section 5, the "v_Fisher" column of 6.4 and item
+    3 of section 10. The list in 11.219 named 5, 6.4 and 10 only: the abstract and section 3 were missed there.
+  - **The closed form (new).** κ(K) = -(R0² - A2)(A2 - R0⁴) / (4 R0² ψ''²), with R0 = I1/I0, A2 = I2/I0 = 1 - 2 R0/K
+    and ψ'' = (1 + A2)/2 - R0². The first factor is positive for every K by Turán's inequality. The second compares
+    the second moment with the wrapped normal's at the same R0, which is exactly R0⁴. It is positive at both ends and
+    at all 281 grid points from 10⁻⁴ to 10³. A proof for every K is not given, so "negative everywhere" is computed
+    and not proven.
+  - **Values, with K the concentration (the paper's convention).** About -K²/16 at small K, where the manifold is a
+    flat disc around the uniform distribution; -0.0253 at K_BKT = 2/π; -0.0409 at K_cross = 8/π²; -0.1577 at K_bulk =
+    16/π²; the steepest fall at K = 2.063; -1/2 crossed at K = 4.242; a shallow minimum of -0.5101 at K = 5.180; then
+    a rise to -1/2, the normal family's value. It is not monotone.
+  - **The old numbers are kept in the paper and named.** They are the curvature of the density metric: x (A2(x) -
+    R0(x)⁴) / R0(x)³ at x = 2K, the same second factor with the opposite sign. It is positive and falling, with one
+    inflection at K = 0.599. The paper's old "steepest descent at K ≈ 0.592" and "inflection at K ≈ 0.054"
+    contradicted each other and had no code behind them; they are corrected.
+  - **Section 6.4 is rebuilt.** The natural gradient v/ψ'' is 2.0 to 8.6 times the Euclidean flow on the five rows.
+    The old column divided by F_c and read "about 3 times". The old sentence about a "stretched" manifold at high K
+    had the direction reversed: at high K a step dK is short in Fisher length.
+  - **Section 7.2, one phrase.** "The local curvature of the information manifold at K_BKT" became "the local mass gap
+    at K_BKT": the perimeter term depends on R0(K_BKT) through m = -ln R0 and not on a curvature.
+  - **Not changed:** sections 2, 6.1 to 6.3, 7.1, 7.3, 8 and 9, and the α formula.
+  - **How it was checked** (the check script, 40 digits, 94 lines of output, exit 0): the Fisher matrix by quadrature
+    against ψ'' and K R0; the closed form against nested numerical differentiation (to 10⁻³⁷) and against the Brioschi
+    formula in sympy (to 5·10⁻²⁹ on the grid); the old table reproduced to its printed digits as the density metric's
+    curvature; the two limits; the old distances reproduced from K = 0.005, which is the script's "0⁺".
+- **Correction to 11.219's own table.** Its column "Fisher metric diag(variance, K R0)" is the Fisher curvature at
+  concentration 2K, the code's convention, and not at concentration K as its label says.
+
+  | K | as printed in 11.219 (concentration 2K) | at concentration K |
+  |---|---|---|
+  | 0.0500 | -0.000625 | -0.000156 |
+  | 0.6366 (K_BKT) | -0.099661 | -0.025302 |
+  | 0.8106 (K_cross) | -0.157677 | -0.040946 |
+  | 1.6211 (K_bulk) | -0.434486 | -0.157677 |
+  | 5 | -0.500859 | -0.509858 |
+  | 20 | -0.500007 | -0.500066 |
+  | 80 | -0.500000 | -0.500001 |
+
+  - The sign, the trend and the limit -1/2 stand. The small-K law is -K²/16 in the concentration. The curve is not
+    monotone, which 11.219's rows did not show: it dips to -0.5101 before it rises to -1/2.
+  - Nothing else in 11.219 used that column: the metric of the couplings there is the covariance of the bonds'
+    cosines, and its Lean (GibbsMetric, TriangleSeed) does not depend on the paper's table.
+- **A second finding in the paper, left for Michael.**
+  - The printed information densities (0.840191, 0.770673, 0.509775), the distances of section 4 and the "key result"
+    of section 1.3 (a ratio within 340 ppm of 1/√e) are in the code's convention F_c(K) = R0(2K)/K, as
+    fisher_info_exponent.py says in its header. The displayed formula F(K) = R0(K)/K and the appendix declare the
+    paper's convention.
+  - In the paper's convention the three values are 0.476269, 0.462977 and 0.385336, and the ratio is 0.8091, far from
+    1/√e = 0.6065 (the code's convention gives 0.6067). The tables of section 3 show the mismatch on their own: their
+    R0 rows divided by their K rows give these values and not the printed ones.
+  - So the near-identity with 1/√e is a statement about concentrations 4/π and 32/π², while the α formula takes
+    concentration 2/π for the same K_BKT.
+  - The paper now carries a note that records the two readings and does not choose between them. The printed numbers
+    and the claim are as they were. Which reading the theory means is Michael's call.
+- **Where things are.** The paper and the check script are edited in the parent repository's working tree and are not
+  committed there: that repository holds other uncommitted work that is not mine, and I commit there only when asked.
+  The check script and its output are copied into studies/d1219_metric, so this record does not depend on that tree.
+  The explorer script is untouched; its `fisher_KK` is the density and not ψ''.
+- **The decision details** Michael asked for (the stage-2 ruling, the four review proposals, the dark-home line, the
+  replay tool) go to them in the session. Nothing is ruled in this entry.
