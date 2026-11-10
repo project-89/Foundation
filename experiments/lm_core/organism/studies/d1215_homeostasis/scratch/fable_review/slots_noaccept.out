@@ -1,0 +1,19 @@
+18 runs
+1. SEARCHES WITHOUT AN ACCEPTED WINNER (cumulative; mean over the 6 runs)
+  D16: P24 8 of 6552; P48 14 of 13110; P96 25 of 26208; P160 47 of 43628; P256 334 of 69747
+  D24: P24 11 of 9622; P48 19 of 19252; P96 48 of 38503; P160 222 of 64118; P256 1499 of 102527
+  D32: P24 12 of 12696; P48 21 of 25395; P96 66 of 50789; P160 400 of 84607; P256 2902 of 135304
+2. THE SAME AS A RATE INSIDE EACH STRETCH OF TRAINING (new no-accepts / new searches; mean over runs)
+  D16: P0-24 0.0012 (runs 0.0005-0.0018); P24-48 0.0009 (runs 0.0003-0.0014); P48-96 0.0008 (runs 0.0005-0.0011); P96-160 0.0013 (runs 0.0008-0.0021); P160-256 0.0110 (runs 0.0057-0.0180)
+  D24: P0-24 0.0012 (runs 0.0005-0.0020); P24-48 0.0008 (runs 0.0005-0.0011); P48-96 0.0015 (runs 0.0007-0.0029); P96-160 0.0068 (runs 0.0043-0.0148); P160-256 0.0332 (runs 0.0142-0.0551)
+  D32: P0-24 0.0010 (runs 0.0008-0.0012); P24-48 0.0007 (runs 0.0005-0.0009); P48-96 0.0018 (runs 0.0013-0.0027); P96-160 0.0099 (runs 0.0065-0.0141); P160-256 0.0493 (runs 0.0390-0.0769)
+  seed 105, P160-256: D16 0.0151; D24 0.0414; D32 0.0551
+  seed 106, P160-256: D16 0.0069; D24 0.0251; D32 0.0436
+  resets: 0 in all runs and checkpoints
+3. SLOTS IN USE (128 registers; the validity line is 120; the world itself needs 26 homes)
+  P24: mean 38.0, 41.7, 44.3 (largest run 41, 44, 47); +6.3 per doubling; a straight line in log2 D gives 51 at 64, 57 at 128, 63 at 256, 70 at 512; it meets 120 at 127290 back
+  P48: mean 47.5, 52.2, 55.7 (largest run 51, 55, 58); +8.2 per doubling; a straight line in log2 D gives 64 at 64, 72 at 128, 80 at 256, 88 at 512; it meets 120 at 7616 back
+  P96: mean 57.8, 64.0, 66.7 (largest run 63, 77, 72); +8.9 per doubling; a straight line in log2 D gives 76 at 64, 85 at 128, 94 at 256, 103 at 512; it meets 120 at 1936 back
+  P160: mean 59.7, 65.2, 70.7 (largest run 66, 80, 80); +10.9 per doubling; a straight line in log2 D gives 81 at 64, 92 at 128, 103 at 256, 114 at 512; it meets 120 at 755 back
+  P256: mean 60.2, 67.2, 72.2 (largest run 67, 81, 82); +12.0 per doubling; a straight line in log2 D gives 84 at 64, 96 at 128, 108 at 256, 120 at 512; it meets 120 at 508 back
+  slots beyond the world's 26 homes at P256: 34.2, 41.2, 46.2 (exponent 16 to 32 back +0.43; of all slots +0.26)

@@ -1,0 +1,18 @@
+1. READING SHARE s2: mean (sd over the 6 runs)
+  P24: D16 0.1241 (0.0047), D24 0.1074 (0.0115), D32 0.1051 (0.0120); at 64 back: 0.1062 if flat past 24 back, 0.0890 if the 16-to-32 fall continues
+  P48: D16 0.1035 (0.0124), D24 0.0873 (0.0051), D32 0.0887 (0.0072); at 64 back: 0.0880 if flat past 24 back, 0.0761 if the 16-to-32 fall continues
+  P96: D16 0.0871 (0.0084), D24 0.0749 (0.0055), D32 0.0779 (0.0065); at 64 back: 0.0764 if flat past 24 back, 0.0696 if the 16-to-32 fall continues
+  P160: D16 0.0854 (0.0101), D24 0.0753 (0.0068), D32 0.0746 (0.0045); at 64 back: 0.0749 if flat past 24 back, 0.0651 if the 16-to-32 fall continues
+  P256: D16 0.0868 (0.0072), D24 0.0766 (0.0074), D32 0.0760 (0.0022); at 64 back: 0.0763 if flat past 24 back, 0.0666 if the 16-to-32 fall continues
+2. THE SHARE BY SEED AT P96 AND P256
+  P96: D16 0.0833 / 0.0909; D24 0.0767 / 0.0731; D32 0.0757 / 0.0801
+  P256: D16 0.0837 / 0.0899; D24 0.0820 / 0.0712; D32 0.0762 / 0.0758
+3. SLOTS BEYOND THE WORLD'S 26 HOMES: mean, and the exponent from 16 to 32 back
+  P24: 12.0, 15.7, 18.3; exponent +0.61 (16 to 24: +0.66; 24 to 32: +0.55)
+  P48: 21.5, 26.2, 29.7; exponent +0.46 (16 to 24: +0.48; 24 to 32: +0.44)
+  P96: 31.8, 38.0, 40.7; exponent +0.35 (16 to 24: +0.44; 24 to 32: +0.24)
+  P160: 33.7, 39.2, 44.7; exponent +0.41 (16 to 24: +0.37; 24 to 32: +0.46)
+  P256: 34.2, 41.2, 46.2; exponent +0.43 (16 to 24: +0.46; 24 to 32: +0.40)
+4. WRONG-CLASS HOMES IN THE RACE n_W, AND THE RIGHT HOME'S GAIN u* (designated right home)
+  n_W: D16: 6.25 9.62 13.31 14.06 14.12 | D24: 6.44 10.31 14.19 14.69 15.12 | D32: 5.94 10.25 14.25 16.00 16.19
+  u_star: D16: 0.24 0.43 0.78 0.95 0.98 | D24: 0.20 0.37 0.69 0.92 0.96 | D32: 0.17 0.30 0.67 0.91 0.99

@@ -1,0 +1,37 @@
+F. THE 64-BACK RUNS (C64d: seeds 105-106, tags 0-2; 120 per combination, checkpoints at 48 and 96)
+  power : half-way training P50(64) 85.3 (log2 6.414); local exponent 32 to 64 0.439, 64 to 128 0.439; mean accuracy at P48 / P96 / P120: 0.350 / 0.696 / 0.814
+  log   : half-way training P50(64) 79.0 (log2 6.304); local exponent 32 to 64 0.335, 64 to 128 0.272; mean accuracy at P48 / P96 / P120: 0.374 / 0.740 / 0.846
+  linear: half-way training P50(64) 96.5 (log2 6.592); local exponent 32 to 64 0.610, 64 to 128 0.757; mean accuracy at P48 / P96 / P120: 0.320 / 0.622 / 0.753
+  seed 105 alone, at P48/P96/P120: power 0.367/0.771/0.877; log 0.397/0.812/0.903; linear 0.330/0.695/0.824
+  seed 106 alone, at P48/P96/P120: power 0.332/0.657/0.784; log 0.347/0.695/0.814; linear 0.307/0.582/0.717
+  slope of accuracy per log2 unit of shift at (64, 48): 0.196
+  slope of accuracy per log2 unit of shift at (64, 96): 0.407
+  slope of accuracy per log2 unit of shift at (64, 120): 0.315
+G. THE HORIZON PAIR'S FIRST CHECKPOINTS (32 back, tag 3: a fourth noise path; read from their logs)
+  P24: pair mean 0.288 (105 0.312, 106 0.263); the fit 0.281; the ladder's cell mean 0.301
+  P48: pair mean 0.456 (105 0.576, 106 0.336); the fit 0.470; the ladder's cell mean 0.454
+  P96: pair mean 0.835 (105 0.901, 106 0.768); the fit 0.849; the ladder's cell mean 0.830
+H. SLOTS IN USE AGAINST ACCURACY INSIDE A CELL
+  P48 and P96: correlation of (slots - cell mean) with (accuracy - cell mean) over 36 run-checkpoints -0.43; slope -0.0106 per slot
+  P160 and P256: correlation of (slots - cell mean) with (accuracy - cell mean) over 36 run-checkpoints -0.24; slope -0.0004 per slot
+  P48 and P96, inside a seed as well: correlation -0.37 over 36
+  seed 105, slots at P96 / P256: D16 56.0 / 57.7; D24 62.0 / 65.3; D32 66.3 / 69.0
+  seed 106, slots at P96 / P256: D16 59.7 / 62.7; D24 66.0 / 69.0; D32 67.0 / 75.3
+I. LOCAL EXPONENTS PER DOUBLING OF DEPTH (16 to 24, 24 to 32, 16 to 32)
+  P24: reading share falls +0.36, +0.07, +0.24; per-write rate falls +0.44, +0.19, +0.34; slots rise +0.23, +0.22, +0.22
+  P48: reading share falls +0.42, -0.05, +0.22; per-write rate falls +0.47, -0.13, +0.22; slots rise +0.23, +0.23, +0.23
+  P96: reading share falls +0.37, -0.14, +0.16; per-write rate falls +0.37, -0.20, +0.13; slots rise +0.25, +0.14, +0.21
+  P160: reading share falls +0.31, +0.03, +0.20; per-write rate falls +0.30, +0.03, +0.19; slots rise +0.22, +0.28, +0.24
+  P256: reading share falls +0.31, +0.03, +0.19; per-write rate falls +0.30, -0.01, +0.17; slots rise +0.27, +0.25, +0.26
+  the accuracy's shift rises +0.44 (se 0.17), +0.43 (se 0.24), +0.44 (se 0.09); the standard errors are from the cell weights (they treat the 6 runs of a cell as independent)
+J. 64 AND 128 BACK AS A FUNCTION OF THE LOCAL EXPONENT (the free-shift fit's A, k and 32-back shift; the shift at 64 back = the 32-back shift + e, at 128 back + 2e)
+  A 1.000, k 3.25, shifts 5.535, 5.794, 5.974 (se of the 32-back shift 0.071)
+  e 0.000: 64 back at P48 / P96 / P120: 0.470 / 0.849 / 0.918; 128 back at P120 / P160 / P192: 0.918 / 0.966 / 0.981
+  e 0.200: 64 back at P48 / P96 / P120: 0.407 / 0.787 / 0.879; 128 back at P120 / P160 / P192: 0.826 / 0.921 / 0.954
+  e 0.250: 64 back at P48 / P96 / P120: 0.394 / 0.770 / 0.867; 128 back at P120 / P160 / P192: 0.795 / 0.903 / 0.943
+  e 0.300: 64 back at P48 / P96 / P120: 0.381 / 0.751 / 0.855; 128 back at P120 / P160 / P192: 0.759 / 0.883 / 0.930
+  e 0.335: 64 back at P48 / P96 / P120: 0.373 / 0.738 / 0.845; 128 back at P120 / P160 / P192: 0.733 / 0.866 / 0.920
+  e 0.440: 64 back at P48 / P96 / P120: 0.350 / 0.696 / 0.814; 128 back at P120 / P160 / P192: 0.647 / 0.806 / 0.879
+  e 0.610: 64 back at P48 / P96 / P120: 0.321 / 0.625 / 0.756; 128 back at P120 / P160 / P192: 0.508 / 0.679 / 0.780
+  six runs at P96: slope 0.407 per unit of shift; the 64-back shift to about +-0.067, e to about +-0.098 (path sd 0.067 inside a seed; the two seeds are the ladder's own)
+  six runs at P120: slope 0.315 per unit of shift; the 64-back shift to about +-0.087, e to about +-0.112 (path sd 0.067 inside a seed; the two seeds are the ladder's own)

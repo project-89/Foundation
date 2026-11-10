@@ -23359,3 +23359,99 @@ an2_L24_106_t2.txt; cert_free.sh, no worker paused): no recall has a second slot
   stable), and the single-winner state is stable too, so a big family need not ever light together. In the 13 runs
   with a per-recall check, family size is necessary for co-lighting and not sufficient: 10 of the 11 units of 5 or
   more homes co-lit, and of the 93 smaller units only one, once, beside another unit's 8 homes.
+
+**11.215, AN INDEPENDENT RE-READ OF THE SOFT LADDER, with forecasts for the 64-back runs written before any of their
+checkpoints exists (22:14; development, no line; nothing is re-judged and no preregistered line is changed; scratch
+fable_review/: refit.py, refit2.py, link_rows.py, links_by_cell.py, share_cells.py, slots_noaccept.py and their .out
+files).** Michael brought a new model (Fable) into the session and asked for its view. It re-read the primary data:
+the 18 runs' .law.json checkpoints and the judge's own link rows (judge_1214.links(), unchanged; 90 rows). It has
+read no 64-back output: when this entry is recorded neither running C64d log has a checkpoint line (counted, not
+read).
+- **The fit reproduces, and it is stable.**
+  - From the checkpoints alone: A 1.000, k 3.25, c 5.54, β 0.439, χ²/dof 0.55, accuracy at (64 back, P 120) 0.814.
+    These are the judge's numbers.
+  - Leaving one depth out and predicting it: β 0.440-0.454 and P*(64; 0.80) 117-119. The left-out depth's five cell
+    means are predicted within 0.041 (the largest miss is D16 at P48: 0.652 against 0.611).
+  - The horizon pair's first three checkpoints (tag 3, a fourth noise path at 32 back) read 0.288, 0.456 and 0.835
+    against the fit's 0.281, 0.470 and 0.849.
+- **The two seeds differ by more than the noise paths do.**
+  - At P48 and P96 seed 105 leads seed 106 in every cell, by 0.056-0.181 (mean 0.121). The sd over paths inside a
+    seed is 0.067.
+  - Each seed fitted alone: seed 105 gives β 0.445, P*(64) 101 and 0.877 at (64, 120); seed 106 gives β 0.381,
+    P*(64) 124 and 0.784.
+  - The judge's bootstrap resamples the six (seed, tag) units as if they were independent. For C64d (the same two
+    seeds) the committed interval is a fair test. For C64f (eight fresh seeds) it does not carry the seed-to-seed
+    spread, and two seeds cannot size that spread.
+- **One octave does not fix the form of the depth shift.** The same logistic, with the half-way training P50 growing
+  as a power of D, as 1 + b log2(D/16), or as 1 + b (D/16 − 1), fits the 15 cells equally: χ² 6.06, 6.08 and 6.12 on
+  11 dof.
+  - P*(0.80) at 64, 128 and 256 back: 116, 158 and 214 (power); 108, 130 and 153 (logarithmic); 132, 222 and 404
+    (linear).
+  - All three are inside H-CONFIRM-dev's interval at P 120 (0.814, 0.846 and 0.753 against [0.730, 0.899]), so that
+    line cannot tell them apart.
+- **Forecasts for C64d's three checkpoints** (mean accuracy at P48 / P96 / P120):
+
+  | form | local exponent, 32 to 64 back | all six runs | seed 105 | seed 106 |
+  |---|---|---|---|---|
+  | power | 0.439 | 0.350 / 0.696 / 0.814 | 0.367 / 0.771 / 0.877 | 0.332 / 0.657 / 0.784 |
+  | logarithmic | 0.335 | 0.374 / 0.740 / 0.846 | 0.397 / 0.812 / 0.903 | 0.347 / 0.695 / 0.814 |
+  | linear | 0.610 | 0.320 / 0.622 / 0.753 | 0.330 / 0.695 / 0.824 | 0.307 / 0.582 / 0.717 |
+
+  - Six runs pin the local exponent to about ±0.10 (from P96, where the curve is steepest: slope 0.407 per unit of
+    shift). So C64d can tell the linear form from the logarithmic one (0.610 against 0.335), and cannot cleanly tell
+    the power law from either neighbour.
+  - A rung at 128 back would: at P 160 the three forms give 0.806, 0.882 and 0.613.
+- **The failing link lines, cell by cell.** As judged they FAIL. This is where and how.
+  - **H-LINK2** (as judged, at each run's last valid checkpoint: 0.818, 0.819 and 0.829 against [0.85, 1.10]). The
+    ratio is the same at every depth and falls with training: 0.85-0.91 at P24, 0.82-0.83 at P256 (over all
+    checkpoints 0.852, 0.843 and 0.846). The miss is a constant factor of the two-mode law, with no depth trend. As
+    built the ratio read 0.86, 0.84 and 0.87, so the soft arm lowered it by 0.03-0.05 at every depth.
+  - **H-LINK4** (as judged, |top − winner| 0.0426 against 0.04). By depth, on seeds 105 and 106: 0.022 and 0.042
+    (D16), 0.026 and 0.089 (D24), 0.031 and 0.046 (D32).
+    - The largest cells are D24's late ones: 0.067, 0.068 and 0.101 at P96, P160 and P256. There the designated right
+      home has the top gain in 0.919 and 0.895 of recalls (P160, P256), while a right-class home wins 0.987 and 0.993.
+    - D24's seed-106 runs hold three of the 5-home units (entries above).
+  - **H-LINK5** (as judged 0.574 against 0.06, from the bin of 2-3 answer writes: 0.459, 0.227 and 0.801 at D16, D24
+    and D32, from 5, 6 and 3 runs).
+    - With the depth labels shuffled over the 18 runs, so that depth cannot matter, the statistic has median 0.310 and
+      5th-95th percentiles 0.163-0.567. Its smallest value in 2,000 shuffles is 0.092. Shuffled inside each seed:
+      median 0.315, smallest 0.099. No shuffle reaches 0.06, so on 18 runs the line as written fails whether or not
+      q depends on depth.
+    - The observed 0.574 is at the null's 95th-96th percentile (0.044 and 0.051 of the shuffles are at or above it),
+      so a depth effect at low write counts is not excluded either. At 4-7 writes D32 reads 0.484 against 0.716 and
+      0.782; at 8-15 writes, 0.829 against 0.939 and 0.891.
+    - At 16 or more writes q is 0.987-1.000 at every depth (spread at most 0.005).
+- **What the depth cost is made of** (exponents per doubling of depth: 16 to 24, 24 to 32, 16 to 32).
+  - The accuracy's shift: +0.44 (se 0.17), +0.43 (se 0.24), +0.44 (se 0.09).
+  - The reading share s²: +0.31 to +0.42, then −0.14 to +0.07; over the octave +0.16 to +0.24. It falls from 16 to 24
+    back and is flat from 24 to 32 (0.087, 0.075 and 0.078 at P96; run sd 0.006-0.008). DESIGN_LAW 1.11 expects this
+    of a vocabulary that fills by 24-32 back.
+  - Slots in use: +0.21 to +0.26 over the octave at every checkpoint (60.2, 67.2 and 72.2 at P256). The slots beyond
+    the world's own 26 homes: +0.35 to +0.46 over the octave from P48 on, and +0.24 to +0.48 in each half-step
+    (34.2, 41.2 and 46.2 at P256).
+  - Inside a cell at P48 and P96, a run with more slots reads lower: correlation −0.43 over 36 run-checkpoints (18
+    runs), −0.37 inside a seed as well, slope −0.011 per slot.
+  - **Reading (post hoc; a hypothesis, not a finding).** On this ladder the depth cost is partly the reading share and
+    partly the family copies, and past 24 back the copies are the part still growing. The law's chain has no link for
+    copies, and its resource schedule holds registers fixed (DESIGN_LAW 1.8). The correlation does not give the
+    direction: slow learning may itself add births.
+  - **What the 64-back traces can say** (forecasts, no line): the share at P96 is 0.076 if it stays flat and 0.070 if
+    the fall from 16 to 32 back continues; slots in use at P48 and P96 are 64 and 76 on a straight line in log2 D.
+- **Capacity and the late no-accepts.**
+  - A straight line in log2 D through the P256 means (+12.0 slots per doubling) gives 84, 96 and 108 slots at 64, 128
+    and 256 back, and meets the validity line of 120 near 510 back at 128 registers. The largest single runs are at
+    81 and 82 already (D24, D32).
+  - Searches that end without an accepted winner are 0.07-0.18% of searches through P96 at every depth. In the
+    stretch from P160 to P256 they are 1.1%, 3.3% and 4.9% at D16, D24 and D32 (D32's runs: 3.9-7.7%). Accuracy holds
+    to P256 (H-HOLD). The horizon pair (to 512) tests whether this costs anything later.
+- **What follows under 11.215's rule as written** (no ruling here; the rulings are Michael's).
+  - The closure rule needs the law to hold, and the law's lines include H-LINK1-5. Links 2, 4 and 5 fail on the
+    complete ladder, so the condition is not met whatever C64d and C64f give. The preregistered reading of that case
+    is "The law is revised, not the arm".
+  - C64 still decides H-CONFIRM, the first test of the fitted curve outside its range.
+  - Proposed to Michael, none adopted:
+    1. revised link lines, each tried on shuffled labels before it is frozen, and frozen before any 64-back trace is
+       read;
+    2. a rung at 128 back;
+    3. registers and copies in the law's schedule, with a family lever as the test of whether copies cause the cost;
+    4. more seeds and fewer paths per seed on fresh-seed ladders.

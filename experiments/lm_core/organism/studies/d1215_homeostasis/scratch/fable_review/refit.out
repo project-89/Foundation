@@ -1,0 +1,22 @@
+A. THE JUDGE'S FIT, REPRODUCED
+  A 1.000, k 3.25, c 5.54, beta 0.439; chi2/dof 0.55 (11 dof); P*(64) 116.4; acc(64, 120) 0.814
+B. THE SEED EFFECT
+  seed 105 alone (3 paths): A 1.000, k 3.62, c 5.37, beta 0.445; chi2/dof 1.56; P*(16) 55, P*(32) 74, P*(64) 101; acc(64, 120) 0.877
+  seed 106 alone (3 paths): A 1.000, k 3.28, c 5.75, beta 0.381; chi2/dof 1.11; P*(16) 73, P*(32) 95, P*(64) 124; acc(64, 120) 0.784
+  P48, seed 105 / 106: D16 0.677 / 0.544; D24 0.580 / 0.470; D32 0.501 / 0.407
+  P96, seed 105 / 106: D16 0.970 / 0.915; D24 0.964 / 0.782; D32 0.906 / 0.753
+  residuals at P48 and P96: sd over paths within a seed 0.067; seed 105 minus 106, per cell: +0.133, +0.056, +0.110, +0.181, +0.094, +0.153 (mean +0.121)
+C. THE FORM OF THE DEPTH SHIFT (the same logistic; P50 as a function of D)
+  power : chi2 6.06 (11 dof), A 1.000, k 3.25, c 5.54, b 0.439; P*(0.80) at 16/24/32/64/128/256: 63/76/86/116/158/214; acc(64, 120) 0.814
+  log   : chi2 6.08 (11 dof), A 1.000, k 3.25, c 5.53, b 0.354; P*(0.80) at 16/24/32/64/128/256: 63/76/86/108/130/153; acc(64, 120) 0.846
+  linear: chi2 6.12 (11 dof), A 1.000, k 3.26, c 5.54, b 0.357; P*(0.80) at 16/24/32/64/128/256: 64/75/86/132/222/404; acc(64, 120) 0.753
+  what a run at 128 back would read under each form, at P = 160 / 192 / 224: power 0.806/0.879/0.922; log 0.882/0.930/0.956; linear 0.613/0.723/0.803
+  what a run at 8 back would read under each form, at P = 24 / 32 / 48: power 0.430/0.584/0.813; log 0.497/0.666/0.867; linear 0.385/0.519/0.758
+D. LEAVE ONE DEPTH OUT (power form; fit on two depths, read the third)
+  without D16: beta 0.454, P*(64) 117, acc(64, 120) 0.813; D16 predicted vs measured: P24 0.327 vs 0.357, P48 0.652 vs 0.611, P96 0.941 vs 0.943, P160 0.989 vs 0.986, P256 0.998 vs 0.994
+  without D24: beta 0.440, P*(64) 117, acc(64, 120) 0.813; D24 predicted vs measured: P24 0.298 vs 0.299, P48 0.541 vs 0.525, P96 0.891 vs 0.873, P160 0.976 vs 0.987, P256 0.995 vs 0.994
+  without D32: beta 0.453, P*(64) 119, acc(64, 120) 0.804; D32 predicted vs measured: P24 0.282 vs 0.301, P48 0.469 vs 0.454, P96 0.843 vs 0.830, P160 0.963 vs 0.977, P256 0.991 vs 0.995
+E. SLOTS IN USE (mean over the 6 runs)
+  D16: P24 38.0, P48 47.5, P96 57.8, P160 59.7, P256 60.2
+  D24: P24 41.7, P48 52.2, P96 64.0, P160 65.2, P256 67.2
+  D32: P24 44.3, P48 55.7, P96 66.7, P160 70.7, P256 72.2

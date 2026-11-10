@@ -1,0 +1,37 @@
+1. LINK QUANTITIES BY DEPTH (columns: P24 P48 P96 P160 P256; mean over the 6 runs)
+  s2         D16: 0.124 0.103 0.087 0.085 0.087 | D24: 0.107 0.087 0.075 0.075 0.077 | D32: 0.105 0.089 0.078 0.075 0.076
+  ratio      D16: 0.91 0.87 0.83 0.83 0.82 | D24: 0.88 0.85 0.83 0.83 0.82 | D32: 0.85 0.87 0.85 0.83 0.83
+  x_read     D16: 0.0081 0.0065 0.0052 0.0051 0.0051 | D24: 0.0067 0.0053 0.0045 0.0045 0.0045 | D32: 0.0064 0.0055 0.0047 0.0044 0.0045
+  u          D16: 0.18 0.30 0.53 0.66 0.68 | D24: 0.12 0.21 0.42 0.63 0.66 | D32: 0.10 0.19 0.37 0.54 0.61
+  u_star     D16: 0.24 0.43 0.78 0.95 0.98 | D24: 0.20 0.37 0.69 0.92 0.96 | D32: 0.17 0.30 0.67 0.91 0.99
+  storage    D16: 0.98 0.98 0.98 0.98 0.98 | D24: 0.99 0.99 0.99 0.99 1.00 | D32: 1.00 0.99 1.00 1.00 1.00
+  sigma_m    D16: 0.17 0.22 0.25 0.24 0.23 | D24: 0.14 0.18 0.23 0.25 0.24 | D32: 0.17 0.18 0.22 0.22 0.22
+  sigma_pred D16: 0.25 0.24 0.22 0.21 0.20 | D24: 0.25 0.26 0.23 0.22 0.21 | D32: 0.23 0.25 0.22 0.22 0.20
+  step_win   D16: 0.902 0.931 1.000 0.999 1.000 | D24: 1.000 0.921 0.981 1.000 0.999 | D32: 0.961 1.000 0.962 1.000 0.999
+  top_right  D16: 0.403 0.655 0.944 0.983 0.992 | D24: 0.289 0.502 0.829 0.919 0.895 | D32: 0.325 0.438 0.825 0.949 0.968
+  win_right  D16: 0.348 0.584 0.941 0.985 0.994 | D24: 0.291 0.526 0.862 0.987 0.993 | D32: 0.261 0.448 0.821 0.981 0.995
+  q          D16: 0.782 0.890 0.995 1.000 1.000 | D24: 0.545 0.840 0.983 1.000 1.000 | D32: 0.604 0.764 0.966 0.995 0.999
+  n_W        D16: 6.2 9.6 13.3 14.1 14.1 | D24: 6.4 10.3 14.2 14.7 15.1 | D32: 5.9 10.2 14.2 16.0 16.2
+  m_R        D16: -0.40 -0.28 +0.02 +0.22 +0.25 | D24: -0.49 -0.36 -0.10 +0.17 +0.22 | D32: -0.54 -0.40 -0.19 +0.02 +0.13
+  m_R_star   D16: -0.23 +0.07 +0.67 +0.97 +1.02 | D24: -0.30 +0.02 +0.55 +0.92 +1.00 | D32: -0.37 -0.12 +0.52 +0.92 +1.06
+  m_W_star   D16: -0.71 -0.80 -0.88 -0.93 -0.94 | D24: -0.69 -0.71 -0.82 -0.92 -0.93 | D32: -0.71 -0.73 -0.82 -0.90 -0.92
+  in_use     D16: 38 48 58 60 60 | D24: 42 52 64 65 67 | D32: 44 56 67 71 72
+2. H-LINK2 AND H-LINK4
+  H-LINK2 D16: as judged (last valid checkpoint) 0.818 (runs 0.79-0.84); over all checkpoints 0.852
+  H-LINK2 D24: as judged (last valid checkpoint) 0.819 (runs 0.78-0.86); over all checkpoints 0.843
+  H-LINK2 D32: as judged (last valid checkpoint) 0.829 (runs 0.77-0.87); over all checkpoints 0.846
+  H-LINK4 |top - winner| by cell: D16: 0.069 0.074 0.008 0.006 0.003 | D24: 0.005 0.047 0.067 0.068 0.101 | D32: 0.064 0.027 0.039 0.032 0.030
+    as judged (all rows) 0.0426; signed top - winner -0.0069
+    D16 seed 105: 0.022;    D16 seed 106: 0.042;    D24 seed 105: 0.026;    D24 seed 106: 0.089;    D32 seed 105: 0.031;    D32 seed 106: 0.046;
+3. H-LINK5, BIN BY BIN (q = a right-class winner answers right; recalls pooled over checkpoints)
+         0-1 writes: D16 0.208 (n 72; runs with recalls 2, their q 0.00-0.34); D24 0.154 (n 156; runs with recalls 4, their q 0.02-0.50); D32 0.172 (n 134; runs with recalls 5, their q 0.05-1.00); spread 0.054
+         2-3 writes: D16 0.459 (n 220; runs with recalls 5, their q 0.13-1.00); D24 0.227 (n 216; runs with recalls 6, their q 0.11-0.92); D32 0.801 (n 161; runs with recalls 3, their q 0.71-1.00); spread 0.574
+         4-7 writes: D16 0.716 (n 458; runs with recalls 6, their q 0.41-0.94); D24 0.782 (n 618; runs with recalls 6, their q 0.54-0.95); D32 0.484 (n 409; runs with recalls 6, their q 0.32-0.74); spread 0.297
+        8-15 writes: D16 0.939 (n 902; runs with recalls 6, their q 0.89-0.98); D24 0.891 (n 742; runs with recalls 6, their q 0.77-1.00); D32 0.829 (n 955; runs with recalls 6, their q 0.51-0.99); spread 0.110
+       16-31 writes: D16 0.990 (n 1167; runs with recalls 6, their q 0.95-1.00); D24 0.992 (n 1057; runs with recalls 6, their q 0.98-1.00); D32 0.987 (n 1027; runs with recalls 6, their q 0.96-1.00); spread 0.005
+       32-63 writes: D16 1.000 (n 1725; runs with recalls 6, their q 1.00-1.00); D24 1.000 (n 1647; runs with recalls 6, their q 1.00-1.00); D32 1.000 (n 1416; runs with recalls 6, their q 1.00-1.00); spread 0.000
+  64 or more writes: D16 1.000 (n 4332; runs with recalls 6, their q 1.00-1.00); D24 1.000 (n 3997; runs with recalls 6, their q 1.00-1.00); D32 1.000 (n 3976; runs with recalls 6, their q 1.00-1.00); spread 0.000
+  the statistic (largest spread): 0.574
+4. THE STATISTIC WHEN DEPTH CANNOT MATTER (depth labels shuffled over the runs; 2,000 shuffles each)
+  over all 18 runs: median 0.310, 5th-95th percentile 0.163-0.567, smallest 0.092; at or below the line's 0.06: 0 of 2000; at or above the observed 0.574: 0.044
+  inside each seed: median 0.315, 5th-95th percentile 0.170-0.577, smallest 0.099; at or below the line's 0.06: 0 of 2000; at or above the observed 0.574: 0.051
