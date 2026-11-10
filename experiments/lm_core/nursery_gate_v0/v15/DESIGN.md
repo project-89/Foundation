@@ -25937,3 +25937,141 @@ six ladder organisms with the last stretch from 160). Part R: the launcher under
 writing the eight 64-back fresh-seed runs hold all eight slots, so it waits for them. Six processes in all (two
 organisms times eval, plain, hooked), about 16 to 22 minutes each. The other uses Michael approved (co-lighting
 on the four physics-gate organisms; the home's own metric) come after this one, each with its own expectations.
+
+#### 11.225, PART P IS READ (15:02, 2026-11-10)
+
+Part P ran after its lines were committed (803ab4604): eight saved organisms, no dynamics, niced, one after
+another. Outputs: `foundation-runs/d1225/P_<name>.json` and `part_P_report.txt`. Part R is queued (launcher PID
+24763 under the power guard, started 14:51); it waits for the eight 64-back runs to free their slots.
+
+| line | what it asked | result | |
+|---|---|---|---|
+| P1 | predicted / measured share in [0.5, 2.0], both horizon organisms | 105: 0.3235 / 0.2643 = 1.22; 106: 0.2130 / 0.1507 = 1.41 | HIT |
+| P2 | fillers carry at least 0.90 of the predicted failures | 1.000 and 1.000 (contexts 0.0001-0.0002, targets 0.0005-0.0010) | HIT |
+| P3 | the same prediction on clean, fully visible cues is at most 0.001 | 0.00001 and 0.00003 | HIT |
+| P4 | the prediction orders the seeds as measured (105 above 106) | 0.3235 above 0.2130 | HIT |
+| P5a | each ladder organism's prediction (at 256) is below its seed's horizon prediction (at 512) | 0.073-0.142 against 0.324; 0.077-0.086 against 0.213 | HIT, 6 of 6 |
+| P5b | ladder predicted / measured in [0.5, 2.0] for at least four of six | 1.59, 1.78, 1.85, 1.67, 2.00, 1.97 | HIT, 6 of 6 (one at 1.996) |
+| P6 | (weak guess) the largest other-cue match of a filler's home is with the cue just before it, for at least half the filler cues | 0 of 16 and 1 of 14 (ladder: 2, 0, 0, 0, 0, 0) | MISS |
+
+**What the hits say.** A memory's key, read the way the acceptance test reads it (on a noisy presentation with a
+third of the senses hidden), fails its own bar often enough to account for the searches that accept nothing: no
+other winner is needed. A perfect key scores about 0.708 on a presentation (0.8635 times the square root of
+43/64); the mature bar is 0.583. The contexts' and targets' homes sit at 0.700 and 0.707 (sd 0.026) and almost
+never fail. The fillers' homes sit at 0.601 (seed 105) and 0.613 (seed 106), sd 0.037, a hair above the bar, and
+fail a third of the time. On clean cues the same keys pass every time, which is why the horizon addendum's check
+saw nothing.
+
+**The prediction runs high everywhere** (ratios 1.2 to 2.0, never below 1). That was the stated bias: the keys
+are read as saved at the end, and the stretch ran on the keys as they were before. It is one-sided and largest on
+the ladder organisms. The prediction is a bound from above, not an estimate.
+
+**My doubt about P4 was wrong.** I had expected seed 106's keys to be the worse ones, from the addendum's medians
+over every home that ever won. Weighted by presentations, the fillers' clean match is 0.844 on seed 105 and 0.861
+on seed 106: the order of the measured shares.
+
+**What the miss says.** A filler key's lost match does not point at the cue before it, nor at any cue. The largest
+match with another cue is the same for contexts', fillers' and targets' homes (means 0.22 to 0.27, at most
+0.366), which is what the largest of 25 unrelated matches gives by chance. Whatever the fillers' keys have picked
+up, it is not another cue.
+
+**Not shown.** Part P cannot say who won a race. The addendum's paragraph ("not keys that fell under their
+bars") is not marked wrong until part R is judged.
+
+**Post hoc: a key gets worse the more it is used.** Two looks after the lines were read, on the same eight
+organisms. Neither has a line.
+
+1. Per filler home of the horizon organisms, how often its cue plays in a trial against its key's clean match:
+   r = -0.91 over 16 homes (seed 105), -0.41 over 15 homes (seed 106). On seed 105 the two cues that play four
+   times a trial have clean matches 0.780 and 0.796 and predicted failures 0.72 and 0.64; the cues that play once
+   have 0.90 to 0.91 and fail 0.03 to 0.05.
+2. All eight organisms, homes grouped by how many presentations the home has had by the end (plays per trial
+   times 16 combinations times the per-combination count; contexts: 2 per combination):
+
+   | hearings | group | clean match, seed 105 | seed 106 | (1 - c^2) / c^2 |
+   |---|---|---|---|---|
+   | 512 | contexts at 256 | 0.993 | 0.993 | 0.014 |
+   | 1,024 | contexts at 512 | 0.986 | 0.987 | 0.028 |
+   | 4,096 | fillers once a trial, at 256 | 0.952 | 0.949 | 0.10-0.11 |
+   | 8,192 | twice at 256 / once at 512 | 0.913 / 0.901 | 0.912 / 0.896 | 0.20-0.25 |
+   | 12,288 | three times at 256 | 0.880 | 0.882 | 0.29 |
+   | 16,384 | four times at 256 / twice at 512 | 0.849 / 0.860 | - / 0.854 | 0.35-0.39 |
+   | 24,576 | three times at 512 | 0.808 (one home) | 0.859 | 0.36-0.53 |
+   | 32,768 | four times at 512 | 0.788 | - | 0.61 |
+
+   The same number of hearings gives the same key at 256 and at 512, whatever the role. The key's power off its
+   cue, as a share of its power along it, grows about in proportion to the hearings: 2.3e-5 to 2.7e-5 per hearing
+   up to 16,000, and 1.9e-5 at the top (where the home also fails its bar most often, so fewer of the counted
+   presentations were taken in).
+
+**Why this is a surprise.** A key is a running average of what its home hears (keys.py; the trace's size grows
+with every hearing). An average of noisy copies of one cue gets better with every hearing: 11.24's estimate gives
+0.970 after 16 and 0.9995 after 1,000. The measured keys go the other way from a few hundred hearings on. Read
+as (off-cue power) / (on-cue power) = a / n + rho n, with a = v / s^2 = 1.01 from 11.24 and rho = 2.7e-5, a key
+is best near n = 190 hearings (clean match 0.995), and passes 0.91 (where a twentieth of its presentations fail
+the mature bar, taking the fillers' measured sd 0.037) near 7,700 hearings and 0.823 (where half fail) near 17,600. A cue
+that plays four times a trial takes 64 hearings per unit of the per-combination count, so it reaches the first
+mark near 120 and the second near 275. The horizon runs' share of searches that accept nothing starts to rise in
+the stretch from 96 to 160.
+
+**The canon on this.** Two earlier entries bear on it.
+- 8.9 (d181, "EP barely moves the keys"): one learning write moves the key along itself by a few hundredths of
+  the answer's change, and adds "a perpendicular jitter ... 3-4x larger at act > 0.2 but zero-mean, so it does
+  not accumulate coherently."
+- The derivation table of the filing night ("derive_key_drift.py: hypothesis: EP writes drift the keys apart.
+  Refuted. Physical rows match a pure CRM copy at 0.998"), measured after tens of presentations.
+Both hold as written, at their hearing counts: 0.998 is what the fitted rate gives near 150 hearings. Neither
+looked at ten thousand.
+
+**Candidate cause (a hypothesis, not tested): the learning write's jitter on the key is a walk the average
+cannot undo.** Every rewarded presentation, fillers included (each cue has its own answer), is followed by a
+learning write, and `_write` adds the write's change to the home's couplings with every visible unit: the mouth
+(the answer) and the senses (the key). The soft answer bound scales the mouth part only. The key part lands on
+the key at its standard length, so in the trace's terms it carries the weight of everything the home has ever
+heard. The next hearing pulls the key back by one part in n. A zero-mean step of relative size d per write
+then gives off-cue power d^2 n / 3 (the recursion v' = (n / (n + 1))^2 (v + d^2) has u = n^2 v growing by
+n^2 d^2 a step). With rho = 2.7e-5 that is d = 0.9 per cent of the key's length per write. keys.py's own note
+puts one write's change of the key's length at "under 1%"; whether the jitter has this size is what a direct
+measurement would show. Other causes are not excluded: anything that perturbs a key by an amount that does not
+shrink as the trace grows gives the same law.
+
+**Follow-up, passive, lines written before any of its values is read.** `studies/d1225_replay/key_wear.py`
+(one row per home with at least 50 wins: its own cue, its trace's size in hearings `n` = filing.effective_count,
+its key's clean match `c`, r = (1 - c^2) / c^2, and c split exactly into A times Phi: A = how even the key's
+sizes are over the 64 senses, Phi = how well its phases agree with the cue's) and `noisy_keys.py` unchanged.
+Twenty saved organisms: the eight read above and the twelve ladder organisms at 16 and 24 back (two seeds, three
+paths each, saved at 256), whose keys and whose shares of searches that accept nothing I have not looked at. A
+smoke run of key_wear.py on L32_105_t0 printed only its count of homes; its values are unread.
+
+- **K0 (described, fitted on the eight):** rho = the median of (r - 1.01 / n) / n over homes with n at least
+  2,000. Stated with it: how n compares with the nominal count used above.
+- **K1 (the law out of sample):** on each of the twelve, over homes with n at least 2,000, predicted clean
+  match 1 / sqrt(1 + 1.01 / n + rho n) against measured: median absolute error at most 0.02 in at least ten of
+  twelve; pooled over the twelve, correlation at least 0.80.
+- **K2 (one rate for every role):** on the twelve pooled, the contexts' median of (r - 1.01 / n) / n is within a
+  factor 1.5 of the fillers'. (A cause tied to the fillers' place in the trial would fail this.)
+- **K3 (not another cue):** the share of a filler key's off-cue power inside the span of the other 25 cues,
+  median over filler homes with n at least 2,000, is within 0.10 of chance (25 / 63 = 0.397) on each depth.
+- **K4 (where the loss sits; a guess from the candidate cause, weak):** a write's jitter turns and stretches the
+  entries on the visible senses at random, so both factors fall: with LA = 1 - A^2 and LP = 1 - Phi^2, the
+  median of LA / (LA + LP) over filler homes with n at least 2,000 is between 0.25 and 0.75, on the twenty
+  pooled. (All in the sizes or all in the phases would point elsewhere.)
+- **K5 (part P's method at 16 and 24 back):** noisy_keys.py with the last stretch from 160. Predicted / measured
+  in [1.0, 2.2] for at least nine of twelve (above 1 by the stated bias); the measured share, averaged over a
+  depth's six organisms, rises from 16 to 24 back and from 24 to the 32-back value read above (0.050), because a
+  deeper trial plays each filler more often.
+- **Described, no line:** how alike a home's two key rows are (rows that keep proportional while both lose their
+  cue would say the two hidden units take the same steps); the largest and smallest n per role.
+
+**If K1 and K2 hold,** the wear law is a property of the key rule with the write, not of this world's depth, and
+it gives every later run a number to check before it is launched: the busiest cue's hearings. **If they fail,**
+the table above is a coincidence of the 32-back runs and the candidate cause is dropped.
+
+**Proposed, not run (each needs its own preregistration; the second needs Michael's word).**
+- A further use of the replay tool, after part R is judged: on a copy, record a home's key before and after
+  each tuning window and each learning write, and measure the step off the cue. The candidate cause says the
+  write's step is zero-mean, about 0.9 per cent of the key's length, and does not shrink with the trace, and
+  that the tuning window's step shrinks as 1 / n.
+- A lever, flagged for later with 11.224's: the write leaves the key alone (the trace sets the key), or the
+  write's key part enters the trace at its own size and is averaged like a hearing. This bears on continuous
+  operation directly: an organism that never stops wears out its most used keys.
