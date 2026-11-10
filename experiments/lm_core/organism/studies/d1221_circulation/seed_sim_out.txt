@@ -1,0 +1,71 @@
+J. THE SEED IN MOTION: three units, the cyclic rotated pull, simulated
+   bonds 1.0, 1.3, 0.7; T = 0.5; step 0.005; 4000 chains from (0.0, 2.5, -2.0); 30 time units discarded, 200 read; seed 20261112
+J1. means of the bond cosines (simulated, standard error from 20 groups of chains, Gibbs, difference)
+      c = +0  bond 0-1: 0.80227 +- 0.00029   Gibbs 0.80245   difference -0.00018
+      c = +0  bond 1-2: 0.83447 +- 0.00012   Gibbs 0.83424   difference +0.00023
+      c = +0  bond 0-2: 0.77491 +- 0.00039   Gibbs 0.77487   difference +0.00005
+      c = +1  bond 0-1: 0.80303 +- 0.00019   Gibbs 0.80245   difference +0.00058
+      c = +1  bond 1-2: 0.83445 +- 0.00015   Gibbs 0.83424   difference +0.00022
+      c = +1  bond 0-2: 0.77531 +- 0.00025   Gibbs 0.77487   difference +0.00044
+      c = +3  bond 0-1: 0.80273 +- 0.00022   Gibbs 0.80245   difference +0.00028
+      c = +3  bond 1-2: 0.83447 +- 0.00021   Gibbs 0.83424   difference +0.00023
+      c = +3  bond 0-2: 0.77517 +- 0.00026   Gibbs 0.77487   difference +0.00031
+      c = -1  bond 0-1: 0.80268 +- 0.00021   Gibbs 0.80245   difference +0.00023
+      c = -1  bond 1-2: 0.83427 +- 0.00015   Gibbs 0.83424   difference +0.00003
+      c = -1  bond 0-2: 0.77510 +- 0.00024   Gibbs 0.77487   difference +0.00023
+    largest difference 0.00058 against 0.005: HOLDS
+J2. covariances of the bond cosines (simulated, standard error, Gibbs, difference)
+      c = +0  bonds 0-1, 0-1: 0.07650 +- 0.00025   Gibbs 0.07641   difference +0.00008
+      c = +0  bonds 0-1, 1-2: 0.01202 +- 0.00008   Gibbs 0.01193   difference +0.00009
+      c = +0  bonds 0-1, 0-2: 0.03878 +- 0.00024   Gibbs 0.03879   difference -0.00001
+      c = +0  bonds 1-2, 1-2: 0.05507 +- 0.00014   Gibbs 0.05512   difference -0.00005
+      c = +0  bonds 1-2, 0-2: 0.02243 +- 0.00012   Gibbs 0.02244   difference -0.00001
+      c = +0  bonds 0-2, 0-2: 0.09415 +- 0.00041   Gibbs 0.09418   difference -0.00002
+      c = +1  bonds 0-1, 0-1: 0.07578 +- 0.00022   Gibbs 0.07641   difference -0.00063
+      c = +1  bonds 0-1, 1-2: 0.01183 +- 0.00008   Gibbs 0.01193   difference -0.00010
+      c = +1  bonds 0-1, 0-2: 0.03840 +- 0.00018   Gibbs 0.03879   difference -0.00039
+      c = +1  bonds 1-2, 1-2: 0.05491 +- 0.00015   Gibbs 0.05512   difference -0.00020
+      c = +1  bonds 1-2, 0-2: 0.02236 +- 0.00012   Gibbs 0.02244   difference -0.00008
+      c = +1  bonds 0-2, 0-2: 0.09370 +- 0.00027   Gibbs 0.09418   difference -0.00048
+      c = +3  bonds 0-1, 0-1: 0.07628 +- 0.00019   Gibbs 0.07641   difference -0.00013
+      c = +3  bonds 0-1, 1-2: 0.01194 +- 0.00007   Gibbs 0.01193   difference +0.00000
+      c = +3  bonds 0-1, 0-2: 0.03873 +- 0.00013   Gibbs 0.03879   difference -0.00007
+      c = +3  bonds 1-2, 1-2: 0.05503 +- 0.00019   Gibbs 0.05512   difference -0.00008
+      c = +3  bonds 1-2, 0-2: 0.02244 +- 0.00012   Gibbs 0.02244   difference +0.00000
+      c = +3  bonds 0-2, 0-2: 0.09404 +- 0.00027   Gibbs 0.09418   difference -0.00013
+      c = -1  bonds 0-1, 0-1: 0.07618 +- 0.00021   Gibbs 0.07641   difference -0.00023
+      c = -1  bonds 0-1, 1-2: 0.01188 +- 0.00008   Gibbs 0.01193   difference -0.00005
+      c = -1  bonds 0-1, 0-2: 0.03867 +- 0.00013   Gibbs 0.03879   difference -0.00012
+      c = -1  bonds 1-2, 1-2: 0.05499 +- 0.00013   Gibbs 0.05512   difference -0.00012
+      c = -1  bonds 1-2, 0-2: 0.02237 +- 0.00010   Gibbs 0.02244   difference -0.00008
+      c = -1  bonds 0-2, 0-2: 0.09402 +- 0.00022   Gibbs 0.09418   difference -0.00016
+    largest difference 0.00063 against 0.005: HOLDS
+J3. the order of two readings: D(lag) = <f(t) g(t + lag)> - <g(t) f(t + lag)>, f = sin(phi0 - phi1), g = sin(phi1 - phi2)
+    slope at lag zero for c = 1, by quadrature: S = 2.044091   (the same by parts, 6 T <cos cos>: 2.044091)
+      (a) control c = 0, lag 0.005: D = -0.000001 +- 0.000003
+      (a) control c = 0, lag 0.010: D = -0.000003 +- 0.000007
+      (a) control c = 0, lag 0.050: D = -0.000016 +- 0.000036
+      (a) control c = 0, lag 0.200: D = -0.000033 +- 0.000101
+    (a) largest |D| in the control 0.000033 against 0.002: HOLDS
+      (b) c = +1: D(0.01) = +0.019886 +- 0.000010   0.01 S = +0.020441   ratio 0.9729;  D / (lag S) at lags 0.005, 0.01, 0.05, 0.2: 0.9865, 0.9729, 0.8668, 0.5207
+      (b) c = +3: D(0.01) = +0.059464 +- 0.000029   0.01 S = +0.061323   ratio 0.9697;  D / (lag S) at lags 0.005, 0.01, 0.05, 0.2: 0.9851, 0.9697, 0.8133, 0.1302
+      (b) c = -1: D(0.01) = -0.019891 +- 0.000011   0.01 S = -0.020441   ratio 0.9731;  D / (lag S) at lags 0.005, 0.01, 0.05, 0.2: 0.9866, 0.9731, 0.8670, 0.5208
+    (b) D(0.01) within 10 percent of 0.01 S at c = 1, 3, -1: HOLDS
+    (c) handedness: D(0.01) at c = +1 +0.019886, at c = -1 -0.019891; relative gap 0.0002 against 0.05: HOLDS
+J4. the price
+    <|d|^2> by quadrature 2.42936343; 2 T (sum of k <cos>) 2.42936343; relative gap 1.8e-16 against 1e-06: HOLDS
+      c = +0: simulated <|d|^2> = 2.42814 +- 0.00095   relative gap -0.00051
+      c = +1: simulated <|d|^2> = 2.42767 +- 0.00102   relative gap -0.00070
+      c = +3: simulated <|d|^2> = 2.42655 +- 0.00147   relative gap -0.00116
+      c = -1: simulated <|d|^2> = 2.42916 +- 0.00119   relative gap -0.00008
+    largest relative gap 0.00116 against 0.02: HOLDS
+      entropy produced by the rotation in a unit of time at the thermal density, c = 1: 3 c^2 <|d|^2> / T = 14.57618
+      entropy produced by the rotation in a unit of time at the thermal density, c = 3: 3 c^2 <|d|^2> / T = 131.18563
+J5. descriptive, no line: mean energy from the far start (Gibbs mean energy -2.42936)
+      time  0.5: c = +0 +0.0100 +- 0.0173  c = +1 +0.0365 +- 0.0177  c = +3 -0.1528 +- 0.0199  c = -1 -0.3542 +- 0.0212   spread 0.3907
+      time  1.0: c = +0 -1.2433 +- 0.0213  c = +1 -1.3505 +- 0.0214  c = +3 -1.4437 +- 0.0212  c = -1 -1.5982 +- 0.0204   spread 0.3549
+      time  2.0: c = +0 -2.2255 +- 0.0135  c = +1 -2.2930 +- 0.0128  c = +3 -2.2858 +- 0.0123  c = -1 -2.3111 +- 0.0124   spread 0.0856
+      time  4.0: c = +0 -2.4222 +- 0.0096  c = +1 -2.4253 +- 0.0092  c = +3 -2.4225 +- 0.0092  c = -1 -2.4338 +- 0.0093   spread 0.0116
+      time  8.0: c = +0 -2.4272 +- 0.0094  c = +1 -2.4464 +- 0.0088  c = +3 -2.4215 +- 0.0094  c = -1 -2.4226 +- 0.0095   spread 0.0249
+      time 16.0: c = +0 -2.4436 +- 0.0088  c = +1 -2.4352 +- 0.0092  c = +3 -2.4490 +- 0.0089  c = -1 -2.4294 +- 0.0092   spread 0.0197
+    my guess (curves within 0.01 of each other from time 8 on): largest spread 0.0249: NOT as guessed

@@ -1,0 +1,86 @@
+A. A STATE AT REST SPLITS IN TWO (random strict rates, 200 draws for each size)
+   size  A1 row sums of A   A2 rest of the reversible part   A4 row sums + velocity/2 (p not at rest)
+   2     4.4e-16            2.2e-16                          0.0e+00        largest |A| 4.4e-16
+   3     3.1e-15            4.4e-16                          2.2e-16        largest |A| 4.7e-01
+   4     1.2e-14            4.4e-16                          4.4e-16        largest |A| 4.4e-01
+   5     1.3e-14            4.4e-16                          4.4e-16        largest |A| 4.8e-01
+   6     6.2e-15            4.4e-16                          4.4e-16        largest |A| 4.5e-01
+   7     7.5e-15            4.4e-16                          8.9e-16        largest |A| 3.7e-01
+   8     3.9e-15            6.7e-16                          6.7e-16        largest |A| 3.6e-01
+   A3: the size-2 row's largest |A| is the two-state claim (no circulation on two states).
+
+B. THE PRICE AT REST
+   size  B1 |sigma - sum 4 A artanh(A/s)|   B2 least sigma / sum J^2/s   draws below 1
+   3     8.9e-16                         1.000000                     0
+   4     8.9e-16                         1.000990                     0
+   5     1.8e-15                         1.013624                     0
+   6     2.2e-15                         1.036019                     0
+   7     4.4e-15                         1.071322                     0
+   8     5.3e-15                         1.066070                     0
+   B2 scaling: same rest state and shared activity, circulation scaled by c (size 5, one draw)
+      c = 1.0  : rest kept 8.9e-16; sigma 4.427168e+00; bound 3.429480e+00; ratio 1.290915
+      c = 0.3  : rest kept 8.9e-16; sigma 3.136482e-01; bound 3.086532e-01; ratio 1.016183
+      c = 0.1  : rest kept 2.2e-16; sigma 3.435473e-02; bound 3.429480e-02; ratio 1.001748
+      c = 0.03 : rest kept 1.1e-16; sigma 3.087016e-03; bound 3.086532e-03; ratio 1.000157
+      c = 0.01 : rest kept 2.2e-16; sigma 3.429539e-04; bound 3.429480e-04; ratio 1.000017
+
+C. THE FALL TO REST WITH A CURRENT (random strict rates, random p, 200 draws for each size)
+   size  C1 identity   C2 largest velocity   C3 split (any reference)   C4 least excess / least housekeeping   at rest: excess, |hk - sigma|
+   2     2.2e-15       -2.755e-07            1.8e-15                    2.755e-07 / -1.912e-15            0.0e+00, 1.9e-16
+   3     1.5e-13       -3.972e-03            5.3e-15                    3.972e-03 / 5.691e-06            0.0e+00, 8.9e-16
+   4     1.1e-14       -9.419e-03            3.6e-15                    9.419e-03 / 1.332e-02            0.0e+00, 1.8e-15
+   5     1.8e-14       -2.148e-01            7.1e-15                    2.148e-01 / 1.331e-01            0.0e+00, 1.3e-15
+   6     2.3e-14       -4.498e-01            7.1e-15                    4.498e-01 / 5.925e-01            0.0e+00, 2.7e-15
+   7     8.5e-14       -8.735e-01            1.1e-14                    8.735e-01 / 9.189e-01            0.0e+00, 5.3e-15
+   8     4.1e-14       -7.424e-01            1.8e-14                    7.424e-01 / 1.431e+00            0.0e+00, 5.3e-15
+   C4 control: with a reference that is NOT at rest, draws with a negative part: 49 of 200 (size 5)
+   C5 detailed balance: largest |housekeeping| over 200 draws 1.3e-14
+   C6 second-moment distance: |velocity + sum s (h_i - h_j)^2| 8.2e-14; change when A is scaled to 0.3 or 0: 8.1e-14
+
+D. THE TWO READINGS (random strict rates, random f and g, 200 draws for each size)
+   size  D1 lag rate vs finite difference   D2 antisymmetric part (any p)   D3 symmetric part at rest   D3 control (p not at rest), median gap
+   2     5.2e-07                            1.9e-15                         3.6e-15                     3.1e-01
+   3     1.2e-06                            4.4e-15                         2.4e-14                     6.6e-01
+   4     1.4e-06                            7.1e-15                         1.9e-14                     8.1e-01
+   5     2.1e-06                            4.9e-15                         2.0e-14                     1.0e+00
+   6     3.9e-06                            2.7e-15                         1.6e-14                     1.3e+00
+   7     3.0e-06                            8.9e-15                         1.7e-14                     1.4e+00
+   8     5.1e-06                            7.1e-15                         1.4e-14                     1.5e+00
+
+E. ADDING A CIRCULATION TO A STATE AT REST (Gibbs state, detailed-balance rates, plus c times a loop table)
+   size  E1 rest kept   E3 |s - base|, |A - cC|   E4 draws slower than the reversible part   slowest rate / gap
+   3     1.8e-15       4.4e-16                 0 of 180                                   1.0009 .. 1.4971
+   4     1.8e-15       5.6e-16                 0 of 180                                   1.0001 .. 1.3589
+   5     1.8e-15       6.5e-16                 0 of 180                                   1.0000 .. 1.1886
+   6     3.6e-15       8.9e-16                 0 of 180                                   1.0000 .. 1.1006
+   7     3.6e-15       5.6e-16                 0 of 180                                   1.0000 .. 1.0627
+   8     3.6e-15       6.0e-16                 0 of 180                                   1.0000 .. 1.0347
+   E2: the price grows as the square of the circulation (size 5, one draw)
+      c = 0.4   : sigma 1.633994e+00
+      c = 0.2   : sigma 3.976660e-01; previous / this = 4.1090
+      c = 0.1   : sigma 9.879191e-02; previous / this = 4.0253
+      c = 0.05  : sigma 2.465967e-02; previous / this = 4.0062
+      c = 0.025 : sigma 6.162535e-03; previous / this = 4.0015
+
+F. COUNTING
+   size  F1 dimension of the circulations   (m - 1)(m - 2)/2   F2 worst error of the triangle-loop sum, every root
+   2     0                                  0                  3.3e-16
+   3     1                                  1                  4.6e-15
+   4     3                                  3                  7.2e-16
+   5     6                                  6                  2.4e-15
+   6     10                                 10                 2.4e-15
+   7     15                                 15                 7.2e-15
+   8     21                                 21                 1.1e-14
+
+G. THE SMALLEST MOVING THING: three states, uniform rest, clockwise rate 2, counter-clockwise rate 1
+   G1 velocity at uniform 0.0e+00; A01, A12, A20 = 0.166667, 0.166667, 0.166667 (1/6 = 0.166667); shared activity 0.500000
+   G2 sigma 0.693147 (log 2 = 0.693147); bound 0.666667 (2/3 = 0.666667)
+
+H. THE OSCILLATOR MEDIUM (continuum noise law; random couplings, amplitudes, phases; 100 draws for each size)
+   size  H1 sum of drifts   H2 worst relative error   H3 common frequency: residual / rho   H4 unequal: median   H5 div, median power / |R||drift|
+   2     0.0e+00            6.9e-10                   3.8e-10                              0.411                1.6e-10, 0.000e+00
+   3     8.9e-16            3.0e-09                   5.7e-09                              1.254                1.5e-10, 3.383e-01
+   4     8.9e-16            3.2e-09                   2.6e-08                              2.514                3.6e-10, 3.831e-01
+   5     1.8e-15            1.1e-08                   3.4e-08                              3.968                4.1e-10, 3.254e-01
+   6     2.2e-15            7.6e-09                   5.9e-08                              3.872                3.3e-10, 3.315e-01
+

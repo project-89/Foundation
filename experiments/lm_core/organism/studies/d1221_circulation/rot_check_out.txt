@@ -1,0 +1,14 @@
+I. THE ROTATED PULL (v = c J drift; 100 draws for each size; T = 0.7; step 1e-6)
+   worst value over the draws and the three strengths, each divided by its stated tolerance (a hit is <= 1)
+   size  I1 power   I2 divergence   I3 residual   I7a 1 - least singular value   I7b fall
+   2     0.00e+00   1.88e-03        1.88e-03      0.00e+00                     2.94e-03
+   3     5.07e-05   4.94e-04        7.86e-04      5.44e-03                     5.96e-03
+   4     4.69e-05   3.14e-04        9.34e-04      0.00e+00                     3.61e-03
+   5     3.42e-05   2.50e-04        1.13e-03      7.77e-03                     3.33e-03
+   6     3.56e-05   1.68e-04        1.25e-03      0.00e+00                     5.03e-03
+   size  I4 median |J drift| / |drift|   I5 median |v - mean v| / |v| (largest |v_i - mean v|)   I6 control: median |power|, median |residual| / rho
+   2     1.001                         0.000e+00 (0.0e+00)                              0.348, 1.187
+   3     1.735                         6.638e-01 (1.1e+01)                              2.862, 5.212
+   4     2.159                         9.060e-01 (1.7e+01)                              8.798, 11.950
+   5     2.529                         9.302e-01 (2.2e+01)                              12.137, 21.718
+   6     3.089                         9.436e-01 (2.7e+01)                              17.056, 29.259

@@ -24698,3 +24698,358 @@ adds is the dictionary into this system's terms, the proofs in this library, and
 
 **Next.** No organism run is proposed by this entry. No line was judged and nothing in 11.215 changes: the physics
 gate's verdict, the law's failed link lines, H-CONFIRM (unjudged) and the unread 64-back output are as they were.
+
+## 11.221 THE MOVEMENT HALF: a current through a medium that keeps its shape, what it costs, and which readings see it (Lean StationaryCirculation, SpineCirculation; development, no line; no organism was run; 11:09)
+
+**Why.** Sections 11.218 to 11.220 were about a shape: the couplings as a space, its metric, and its three-unit seed.
+Michael's sentence for the aim has two halves: "intelligence is a shape. And a movement on that shape". The canon
+keeps the two apart as different objects (`CurrentMemorySeparation`: the reciprocal memory and the antisymmetric
+current). This entry is the movement half in its smallest exact form: a state that keeps still while a current flows
+through it. It asks three questions. When does a medium keep its thermal shape with a current flowing? What does the
+current cost? Which readings can see it? It also settles a lead I gave Michael in conversation on 2026-11-09 and did
+not write down here: a rotation applied to the pull itself. Michael asked for "any lean you want to explore", and this
+is where the mathematics pulled. The number checks are in experiments/lm_core/organism/studies/d1221_circulation:
+circ_check.py (parts A to H), rot_check.py (part I) and seed_sim.py (part J). Its expectations.md holds what I
+expected, written before each part was run, and its results.md holds what came back. No organism was run, no line is
+judged, and nothing in 11.215 changes.
+
+**The Lean** (StationaryCirculation.lean and SpineCirculation.lean in Foundation/Rung0_Substrate; commit b77a7240c; 69
+registry nodes; standard axioms, no sorry).
+
+StationaryCirculation is general mathematics, and its 29 nodes are flagged so. It is about any finite set of states
+with rates between them. It is built on FiniteMarkovThermodynamics' `StrictFiniteMarkovRates`, `edgeActivity` and
+`entropyProduction`. At a state p the traffic on the bond from i to j is p_i times the rate. Split it in two: the half
+the two directions share (`sharedActivity`, written s) and the half they differ by (`circulation`, written A). The net
+current on the bond is 2A.
+- `stationary_iff_circulation_rowSum_zero`, `detailedBalance_iff_circulation_zero`, `reversiblePart_detailedBalance`:
+  a state is at rest exactly when the circulation out of every state sums to zero. Detailed balance is the case of no
+  circulation on any bond. The shared traffic alone is a reversible medium that rests in the same state.
+- `withCirculation_stationary_iff` (A CIRCULATION KEEPS THE STATE): hold the shared traffic fixed and lay on it any
+  table that changes sign with the direction of the bond and is smaller than the shared traffic. The state is at rest
+  exactly when every row of the table sums to zero. So the current is a second object on the same states. It can be
+  changed without moving the resting state.
+- `pairEntropyProduction_eq_four_mul_circulation_mul_artanh`,
+  `two_mul_sum_sq_circulation_div_shared_le_entropyProduction`, `entropyProduction_eq_zero_iff_circulation_zero` (THE
+  PRICE): one bond produces entropy at exactly 4 A artanh(A/s). The whole medium produces at least twice the sum of
+  A²/s over ordered pairs of states. No entropy is produced exactly when no bond carries a circulation.
+- `relativeEntropyVelocity_eq_neg_sum_logGap`, `relativeEntropyVelocity_nonpositive_of_stationary`,
+  `relativeEntropyVelocity_eq_zero_iff_of_stationary`, `relativeEntropyAlong_deriv_nonpositive_of_stationary`,
+  `squaredDistanceAlong_hasDerivAt_of_stationary` (THE FALL TO REST WITH A CURRENT FLOWING): the relative entropy to a
+  state at rest never grows, and it stands still only at that state. Detailed balance is not asked. The squared
+  distance to rest falls at a rate set by the shared traffic alone. The circulation does not enter it.
+- `entropyProduction_eq_excess_add_housekeeping`, `entropyProduction_ge_parts_of_stationary`, `housekeepingRate_self`,
+  `housekeepingRate_eq_zero_of_detailedBalance` (THE SPLIT): the entropy production is what the fall to a reference
+  pays plus what holding the current pays. With the reference at rest both parts are non-negative. At the reference
+  itself the holding cost is the whole production. In detailed balance the holding cost is zero in every state.
+- `lagRate_sub_lagRate_swap`, `lagRate_add_lagRate_swap_of_stationary`, `lagRate_symm_iff_detailedBalance`,
+  `lagRate_eq_reversiblePart_add_circulation`, `withCirculation_lagRate` (TWO READINGS IN AN ORDER): `lagRate f g` is
+  the rate at which the average of f now times g a moment later leaves its value at equal times. Reading f then g,
+  minus reading g then f, is the current paired with f and g, in any state. At rest the sum of the two orders is fixed
+  by the shared traffic alone. Every reading is the same in both orders exactly when the state is in detailed balance.
+  A laid table whose rows sum to zero adds its own form, the sum of C_ij f_i g_j, to every reading, and leaves the
+  reversible medium's reading as it was.
+- `withCirculation_entropyProduction_ge`, `withCirculation_entropyProduction_eq_zero_iff`: the price again, for a laid
+  table. It is free exactly when it is zero.
+- `detailedBalance_of_stationary_fin_two`, `threeLoopRates_stationary`, `threeLoopRates_entropyProduction`,
+  `threeLoopRates_not_detailedBalance`, `eq_half_sum_triLoop`, `circulation_eq_half_sum_triLoop` (THE SEED): two
+  states cannot carry a current at rest. Three can. The loop with rate 2 one way and 1 the other rests in the uniform
+  state, is not in detailed balance, and produces entropy at the rate log 2. Every circulation is a sum of triangle
+  loops through any chosen root.
+
+SpineCirculation is the same question asked of the spine's own objects (`Spine.energy`, `phaseDrift`,
+`canonPhaseFlow`, `SpineNoise.gibbsDensity`, `jumpRates`, `gibbsLaw`). Of its 40 nodes 39 are rooted in the spine and
+one is general mathematics. "The pull" below is `phaseDrift`, the downhill slope of the energy on each unit. "The
+thermal density" is exp(-energy/T), the shape of 11.219.
+- `phaseDrift_sum_eq_zero`, `gibbsDensity_commonShift`: the pulls on all the units sum to zero, and the thermal
+  density is the same when every phase is shifted by one angle.
+- `extraDrift_gibbs_divergence`, `extraDrift_gibbs_divergence_eq_zero_iff` (THE RULE EVERYTHING ELSE USES): add any
+  extra drift v to the settling medium. The flow of the thermal density along v has divergence equal to the density
+  times (the divergence of v plus the power of v against the pull, over T). So v keeps the thermal shape exactly where
+  that bracket is zero.
+- `drivenCurrent_gibbs`, `drivenCurrent_gibbs_divergence`, `drivenCurrent_gibbs_divergence_eq_zero_iff`,
+  `power_sub_common`, `twoUnit_power` (EACH UNIT AT ITS OWN FREQUENCY): constant frequencies have no divergence, so
+  the bracket is the power of the pulls along the frequencies over T. Only differences of frequency do work. With two
+  units the power is the frequency difference times the pull on the first. So unequal frequencies bend the thermal
+  shape wherever the pulls are not zero. This is the plain statement of why a driven medium is not the manifold of
+  11.219.
+- `commonTurn_gibbs_stationary`, `commonTurn_current_ne_zero` (THE COMMON TURN): one frequency for every unit keeps
+  the thermal density at every phase state, and the current is the frequency times the density, which is not zero.
+  That is rest with a current, not balance. It is also trivial: a frame turning with the units removes it.
+- `canonPhaseFlow_symm_eq`, `canonCurrent_gibbs_divergence`, `canon_commonTurn_stationary`,
+  `canon_commonTurn_current`: the same for the canon's own phase flow with a symmetric coupling. Its thermal density
+  is that of half the coupling energy. Its current bends that density by the power of the pull along frequency plus
+  drive, over T. With frequency plus drive the same for every unit the density is kept and carried round at the common
+  frequency.
+- `pullSlope_symm`, `rotatedPull_power`, `rotated_fall`, `rotated_rest_iff`, `rotatedPull_divergence`,
+  `rotatedPull_gibbs_stationary` (THE ROTATED PULL): take a constant table J that changes sign with its indices and
+  let the extra drift on unit i be the sum over j of J_ij times the pull on j. It does no work against the pull,
+  because J changes sign. It has no divergence, because the slopes of the pulls are symmetric. Both terms of the
+  bracket vanish, so the thermal density is kept at every phase state and at any strength. Without noise the flow
+  rests exactly where the plain flow rests, and the pull does the same work along it.
+- `rotatedCurrent_gibbs`, `rotatedCurrent_gibbs_stationary`, `rotatedCurrent_gibbs_rest`,
+  `rotatedCurrent_along_contours`: the noisy medium with the rotated pull rests in the settling medium's thermal
+  density. Its current there is the density carried along the rotated pull. The current is zero where the medium
+  rests, and it runs along the contours of the density, never across them.
+- `skew_add_eq_zero_iff` (ANY PULLS, flagged mathematics): for any list of pulls g and any such table J, the numbers
+  g_i + (J g)_i are all zero exactly when g is all zero. The helpers `skew_power` and `skew_add_power` say J g does no
+  work against g and that g + J g does the work of g alone. Nothing here asks where g came from.
+- `twoUnit_rotatedPull`, `cyclic_rotatedPull_sum`, `cyclic_rotatedPull_sub`, `cyclic_rotatedPull_sq`,
+  `cyclic_commonTurn_iff_rest` (THREE UNITS, THE SEED): with two units the rotated pull moves both alike, so it is a
+  common turn and nothing more. With three units and the cyclic table (`cyclicTable`: +1 to the next unit round the
+  triangle, -1 to the one before) the rotated pulls sum to zero, so no part of the rotation is a common turn. The
+  rotated pulls on two units differ by three times the pull on the third. The squared rotated pulls sum to three times
+  the squared pulls. All three units move alike only where the medium rests. In the plane of the two phase differences
+  the rotated pull is the pull turned a quarter turn and stretched by the square root of 3.
+- `jumpRates_circulation_eq_zero`, `jumpRates_lagRate_symm`, `jumpRates_housekeepingRate_eq_zero` (THE GRID MEDIUM HAS
+  NO CIRCULATION OF ITS OWN): the spine's grid jump medium carries zero circulation on every bond at its thermal law.
+  Every time-ordered reading of it is the same in both orders. It pays no holding cost in any state.
+- `drivenJumpRates_stationary_iff`, `drivenJumpRates_relativeEntropyVelocity_nonpositive`, `drivenJumpRates_lagRate`,
+  `drivenJumpRates_lagRate_sub_swap`, `drivenJumpRates_entropyProduction_ge`,
+  `drivenJumpRates_entropyProduction_eq_zero_iff` (A CIRCULATION LAID ON THE GRID MEDIUM): lay a table C on the grid
+  medium (`drivenJumpRates`). The thermal law is kept exactly when every row of C sums to zero. The relative entropy
+  to the thermal law still does not rise. A reading is the settling medium's reading plus the sum of C_ij f_i g_j. The
+  order of two readings sees twice that sum and nothing else. The entropy production at the thermal law is at least
+  twice the sum of C² over the thermal traffic, and it is zero exactly when C is zero.
+
+**What it says, in plain words.** Three things, and each is a theorem above.
+
+*A shape can be kept with a current flowing through it.* The resting state fixes the shape. The current is a second
+object on the same states: a table that changes sign with the direction of the bond and whose rows sum to zero. Any
+such table can be laid on the medium, up to the size of the shared traffic, and the resting state does not move. On n
+states these tables have (n - 1)(n - 2)/2 independent directions: none on two states, one on three. That count is
+numbers (part F: 0, 1, 3, 6, 10, 15, 21 for two to eight states). Lean has the spanning statement, that every one is a
+sum of triangle loops through a chosen root, and not the count. So the seed of a movement is a triangle too, as the
+seed of the shape was in 11.219. The two triangles are different graphs: 11.219's is three units and their bonds, and
+this one is three states and the traffic between them.
+
+*It is not free.* A current that keeps the state still pays. One bond pays exactly 4 A artanh(A/s). That is at least
+4A²/s, and close to it when the current is small against the shared traffic. So a given current is cheapest where the
+two directions already share the most traffic, and a current on a bond with little traffic is dear. The price is zero
+only when there is no current anywhere.
+
+*Equal-time readings cannot see it. An ordered pair of readings sees it and nothing else.* Two media with the same
+resting state and the same shared traffic, one with a current and one without, agree on every average taken at one
+time: the means, the covariances, the metric of 11.219. They differ in the order of two readings. Reading f and then g
+a moment later, minus g and then f, is the current paired with f and g. In detailed balance that difference is zero
+for every f and g, and only then. A rule that reads the medium at one time (a plain Hebbian product, or the two
+settled states of equilibrium propagation) reads the shape. A rule that reads it in an order (a trace key as in d283,
+a slow average beside a fast one) can read a movement.
+
+**The oscillator medium.** For the spine the one rule is the bracket: an extra drift keeps the thermal shape exactly
+where its divergence plus its power against the pull, over T, is zero.
+- Unequal frequencies fail the rule. They have no divergence, and their power against the pulls is zero only where the
+  pulls happen to do no work along them. The shape bends by exactly that power. This is why 11.219 and 11.220 were
+  careful to say their geometry is that of the settling medium.
+- A common turn passes the rule and is trivial. Every unit turns at one frequency, the shape is kept at every phase
+  state, and a current flows. A frame turning with the units removes it, so nothing about the shape or the readings of
+  phase differences changes.
+- The rotated pull passes the rule at every strength and is not trivial from three units on. The drift is the pull
+  itself with a sign-changing table applied to it. It is zero wherever the pull is zero, so the medium's resting
+  points are untouched. Away from rest it carries the thermal density round its own contours. With three units and the
+  cyclic table no part of it is a common turn. `rotatedPull_power`, `cyclic_rotatedPull_sum` and
+  `cyclic_rotatedPull_sq` together say it is the pull turned a quarter turn, in the plane of directions that leave the
+  common phase alone, and stretched by the square root of 3. On three units the sign-changing tables whose rows sum to
+  zero are the multiples of the cyclic table (the count above is 1), so this seed is the only one, up to strength and
+  handedness. At any size a table whose rows sum to zero gives a rotated pull with no common-turn part: its column
+  sums are minus its row sums, so the rotated pulls sum to zero. That line is by hand and is not in Lean. For random
+  tables, whose rows do not sum to zero, the share of the rotated pull that moves phase differences is numbers (part
+  I: median 0.664, 0.906, 0.930, 0.944 at three to six units).
+- It is not a pairwise coupling. The drift on unit i is a sum over j of J_ij times the whole pull on j, and that pull
+  already sums over j's bonds. So unit i is moved by bonds it does not sit on. It is a rule for how the medium moves,
+  not a term in the couplings.
+- It is not a clock. It vanishes at settled states, and without noise it settles. It makes the medium whirl on its way
+  down and whirl in its thermal wandering. It does not carry the state from one memory to the next, and nothing here
+  replaces the pacemaker.
+
+**Any pull, and so a nudged one.** `skew_add_eq_zero_iff` asks nothing of the pulls. Take any energy on the phases,
+including the spine's energy with a nudge, a clamp or an input added, and let g be its pull. The flow along g plus J g
+rests exactly where the flow along g rests, and the energy falls along it at the same rate at every point
+(`skew_add_power`). So the two settled states that equilibrium propagation compares are resting points of the rotated
+flow as well.
+
+This is the opposite of what `EPRhythmLeak` Part C found, and the difference is where the rotation acts. There the
+rhythm's directed part is a rotation applied to the STATE: the body near its settled state solves (H - eps A) x = y
+with A skew, and `rotation_shift` bounds how far the settled state moves, |eps| a |y| / m². Unless A x vanishes there
+it does move, and the contrast is biased by it. Here the rotation is applied to the PULL: (1 + c J)(H x - y) = 0 has
+exactly the solutions of H x = y, at any strength, because 1 + c J can be undone. A rotation of the state leaks into
+the settled state. A rotation of the pull cannot.
+
+Two limits on this, stated plainly. First, the resting points are the same, but which one a given start reaches can
+differ: the rotated flow takes another road downhill and may cross into another basin. Lean says nothing about basins.
+Second, the thermal statement (the density is kept) is proven for the spine's energy only. For a general nudged energy
+the same two facts would be needed (the slopes of its pull are symmetric, which holds for any smooth energy, and the
+table is constant), and I have not written that theorem.
+
+**The numbers** (studies/d1221_circulation; expectations written before each part was run; pure mathematics).
+- Parts A to G (circ_check.py; random strict rates on two to eight states, seed 20261110) check every statement of
+  StationaryCirculation in numbers before or beside its proof. At rest the rows of the circulation sum to zero
+  (1.3e-14), and away from rest they equal minus half the velocity. The reversible part is in detailed balance. The
+  price is 4 A artanh(A/s) on each bond (5.3e-15), and no draw in 1,200 falls below the bound (least ratio 1.000000 to
+  1.071322; as the circulation is scaled by 1, 0.3, 0.1, 0.03, 0.01 the ratio is 1.290915, 1.016183, 1.001748,
+  1.000157, 1.000017, so the bound is the small-current limit). The relative entropy to rest never rose in 1,400
+  draws. The split into excess and holding cost is exact for any reference (1.8e-14), both parts are non-negative when
+  the reference is at rest, and with a reference that is not at rest 49 of 200 draws have a negative part, so the
+  hypothesis is needed. The squared distance to rest does not feel the circulation (8.1e-14). The two orders of
+  reading differ by the current's form in any state (8.9e-15), and their sum is the shared traffic's form at rest
+  (2.4e-14) and not away from rest. A loop table laid on a balanced medium keeps the state (3.6e-15) and leaves the
+  shared traffic as it was (8.9e-16). The count of independent loops is 0, 1, 3, 6, 10, 15, 21 on two to eight states,
+  and the triangle sum holds for every root (1.1e-14). The three-state loop has A = 1/6 on each bond, shared traffic
+  1/2, entropy production 0.693147 = log 2 against the bound 0.666667.
+- Two lines of parts A to G did not fall as written. They are in "Hits and misses" below.
+- One line of part E is numbers only and is not in Lean: with a loop laid on a balanced medium, no nonzero eigenvalue
+  of the generator decays more slowly than the balanced medium's slowest (0 of 1,080 draws; the slowest rate over the
+  balanced gap ran from 1.0000 to 1.4971). A current never slowed the fall to rest, and often quickened it. This is
+  the known result of Hwang, Hwang-Ma and Sheu.
+- Part H (the oscillator medium, two to six units, random couplings, amplitudes and phases): the pulls sum to zero
+  (2.2e-15). The bracket rule holds by finite differences (1.1e-08). A common turn leaves no residual (5.9e-08 of the
+  density at most). Unequal frequencies leave a residual of 0.41 to 3.97 of the density at the median. And one line
+  that matters for the organism's own directed part: the flow of an antisymmetric COUPLING part has no divergence, and
+  with two units it does no work against the pull, but with three to six units its power is 0.33 to 0.38 of the
+  product of the two lengths at the median. So a directed part of the couplings bends the thermal shape from three
+  units on. Numbers only.
+- Part I (rot_check.py; the rotated pull, random sign-changing tables, two to six units, strengths 0.1, 1 and 10): no
+  work against the pull, no divergence, no residual at the thermal density at any of the three strengths. The rotated
+  pull is 1.001, 1.735, 2.159, 2.529, 3.089 times as long as the pull at the median, at two to six units. Control: a
+  symmetric table in place of the sign-changing one does work and leaves a residual of 1.187 to 29.259 of the density
+  at the median, so the sign change is what keeps the shape. Without noise the least singular value of 1 + c J is at
+  least 1 in every draw.
+- Part J (seed_sim.py; the seed in motion). Lean proves that the thermal density is at rest under the rotated flow. It
+  does not prove that a medium started somewhere else falls to it. Part J tests that by simulation for the three-unit
+  seed: bonds 1.0, 1.3, 0.7, T = 0.5, the cyclic table at strengths 0 (the control), 1, 3 and -1, stochastic Heun with
+  step 0.005, 4,000 chains all started at one far point, 30 time units discarded, 200 read, seed 20261112, run once.
+  The Gibbs values are by quadrature.
+
+| part J | what was asked | what came back |
+|---|---|---|
+| J1 the shape is kept | means of the three bond cosines within 0.005 of Gibbs, every strength | largest difference 0.00058: HOLDS |
+| J2 the metric is kept | their six covariances within 0.005 of Gibbs, every strength | largest difference 0.00063: HOLDS |
+| J3a control | order of two readings makes no difference: at most 0.002 at four lags | at most 0.000033: HOLDS |
+| J3b the current is seen | D(0.01) within 10 percent of 0.01 c S, S = 2.044091 | ratios 0.9729, 0.9697, 0.9731 at c = 1, 3, -1: HOLDS |
+| J3c handedness | D at c = -1 is minus D at c = 1 within 5 percent | +0.019886 against -0.019891: HOLDS |
+| J4 the price | simulated mean squared pull within 2 percent of 2.429363 | largest relative gap 0.00116: HOLDS |
+| J5 descriptive | my guess: mean energies within 0.01 of each other from time 8 on | 0.0249: NOT as guessed |
+
+Here f = sin(phi0 - phi1), g = sin(phi1 - phi2), and D(lag) is the average of f now times g a lag later, minus g now
+times f a lag later. S is the slope at lag zero that the rotation gives, from `cyclic_rotatedPull_sub`. The ratio D /
+(lag c S) at lags 0.005, 0.01, 0.05, 0.2 is 0.9865, 0.9729, 0.8668, 0.5207 at c = 1 and 0.9851, 0.9697, 0.8133, 0.1302
+at c = 3: the slope is right at short lags, and the difference dies away at long lags, sooner at the larger strength.
+The mean squared pull is 2 T times the sum of each bond times its mean cosine, by parts (1.8e-16 by quadrature). With
+`cyclic_rotatedPull_sq` the rotation's entropy production at the thermal density is then 6 c² times that sum: 14.576
+in a unit of time at c = 1 and 131.186 at c = 3. That formula is the standard one for a drift that keeps the density,
+and it is by hand, not in Lean.
+
+J5 has no line. Each mean energy has a standard error near 0.009, so four of them spread about 0.02 with no real
+difference between them. My guess was tighter than the sampling allows and shows nothing either way. Early on the
+rotated runs were ahead of the control from this one start: at time 0.5 the mean energies were +0.010 (control),
++0.037 (c = 1), -0.153 (c = 3), -0.354 (c = -1), and at time 1.0 they were -1.243, -1.351, -1.444, -1.598, with
+standard errors near 0.02. That is one starting point, and the two handednesses differ, so I claim nothing from it. It
+agrees in direction with part E's eigenvalue line.
+
+**Hits and misses.** Parts A to J carry 44 written lines. Two were not printed on their own: B3, which follows from
+B2, and D4, which I had marked trivial. Of the other 42, all hold but these.
+- D1 MISSES its stated tolerance. I asked that the lag rate equal the slope at lag zero of the lagged average, by
+  finite differences, to 1e-6. At three to eight states the gap was 1.2e-06 to 5.1e-06. A follow-up added after the
+  first run, and marked so in the script, used a step ten times smaller: the gap fell a hundredfold at every size
+  (8.8e-09 to 3.9e-08), which is the error of a second-order difference. The tolerance I wrote did not allow for the
+  step I used. The identity is the unfolding of a definition, and the Lean file takes the lag rate as its definition,
+  so Lean does not prove it either.
+- E2 MISSES as written at its first halving. I asked that halving a small loop strength divide the entropy production
+  by 4, to 1 percent. From c = 0.4 the ratios were 4.1090, 4.0253, 4.0062, 4.0015. The first is 2.7 percent off: c =
+  0.4 is not small, and the price is 4 A artanh(A/s), which lies above the square. I had not said which strengths
+  count as small.
+- J5's guess failed. It is descriptive, with no line, and the paragraph above says why it shows nothing.
+- H3 was written without a tolerance. It holds to the accuracy of the difference (5.9e-08 of the density).
+
+**What is standard here, and not claimed as new.** All of it. The split of the traffic into a shared half and a
+circulation, and the loops, are Schnakenberg's network theory (1976). The fall of the relative entropy to a state at
+rest without detailed balance is the classical H-theorem for a Markov chain. The split of the entropy production into
+the fall and the holding cost is Hatano and Sasa (2001) and Esposito and Van den Broeck (2010). The price bound rests
+on the elementary inequality (a - b) log(a/b) >= 2 (a - b)²/(a + b). That the order of two readings vanishes exactly
+in detailed balance is the textbook statement of time reversal. A drift with no divergence that does no work against
+the gradient, added to keep the Gibbs density, and in particular a sign-changing table applied to the gradient, is the
+standard way to build a sampler without detailed balance (Hwang, Hwang-Ma and Sheu 1993, 2005; Lelièvre, Nier and
+Pavliotis 2013; Rey-Bellet and Spiliopoulos 2015), and so is the result that it never slows the fall. What this entry
+adds is the statements in the spine's own objects, checked by Lean, and the reading of them for the program.
+
+**What is not claimed.**
+- Nothing here is measured on the organism. No organism was run. Whether the organism's own traffic between memories
+  carries a circulation is not known.
+- The rotated pull is not in the organism, and I do not propose putting it there on this evidence. It is not a
+  pairwise coupling and it is not a clock.
+- The thermal statements say the thermal density is at rest. On the grid Lean has, for any laid table whose rows sum
+  to zero, that the relative entropy to it does not rise, and StationaryCirculation has that it stands still only at
+  rest. Convergence itself is not written as a theorem. In the continuum neither is proven, and part J simulates the
+  fall for one seed, one temperature and one starting point.
+- For tables other than the cyclic one, and for more than three units, that the rotated pull moves phase differences
+  is numbers (part I).
+- `drivenJumpRates` lays a chosen table on the grid. Which table a given drive on the oscillators lays is not derived.
+  The grid form of the common turn and of the rotated pull is not written.
+- A coupling that is not symmetric, the motion of the amplitudes, and a table that changes with the state are not
+  covered.
+- One line of the canon's own Lean reads too strongly beside this. The header of SpineNoise lists stationary
+  statements with frequencies, a drive or a coupling that is not symmetric as not covered, and says "but then there is
+  no Gibbs law, and non-equilibrium steady states are not treated". With frequency plus drive the same on every unit
+  there is one (`canon_commonTurn_stationary`), and SpineCirculation now treats the first states at rest with a
+  current. SpineNoise.lean is left as it is. I record the difference here.
+
+**Readings for the program** (mine; nothing below is measured).
+- *The canon's separation of shape and movement is now an exact statement about one medium.* `CurrentMemorySeparation`
+  keeps the reciprocal memory and the antisymmetric current as different types. Here they are the two halves of one
+  traffic. The shared half, with the resting state, is the settling medium, and it alone sets the rate at which the
+  squared distance to rest falls from any state. The other half is the current. It can be changed (its rows summing to
+  zero, its size below the shared traffic) without moving the resting state or the shared half.
+- *Writing or reading a movement needs a reading taken in an order.* A rule that compares the medium with itself at
+  one time is blind to any current that keeps the state. The organism already owns two readings that are taken in an
+  order (the trace keys of d283 and the slow averages beside the bells), so the kind of rule a movement needs is not
+  foreign to it.
+- *A movement has a price that the shape does not.* Holding a shape at rest costs nothing. Holding a current through
+  it costs at least 4A²/s on every bond that carries it. A design that wants a standing current, the "chiral
+  circulating loop" of the north star, should expect to pay that continuously, and it pays least on bonds with heavy
+  shared traffic.
+- *A drive that keeps the shape must satisfy the bracket.* Unequal frequencies and, from three units on, a directed
+  part of the couplings do not (parts H4 and H5). So a driven organism is not on the manifold of 11.219. To first
+  order in the drive the bend of the thermal shape has one source, the bracket: the power of the pulls along the
+  drive, over T (standard linear response; not in Lean). That power is a number one could measure on a replay.
+- *A twist is a shape and a circulation is a movement.* The Hermitian couplings of the canon (a twist of the bonds)
+  change the energy and are still an equilibrium: they move the shape and carry no current. The two should not be
+  confused when a "chiral" structure is designed.
+- *The seed of a movement is a triangle,* as the seed of the shape was. Three states carry the first current that
+  rests. Three units carry the first rotation that no turning frame removes, and on three units it is unique.
+
+**Open.**
+- The fall to the thermal density in the continuum, with the rotated pull, as a theorem. Part J is one simulation.
+- The thermal statement for any smooth energy on the phases, so that it covers a nudged or clamped medium. The proof
+  would be the same two facts.
+- At any size, a table whose rows sum to zero gives a rotated pull with no common-turn part. One line by hand, not in
+  Lean. With it, the tables of StationaryCirculation and the tables of the rotated pull are the same objects, and
+  `eq_half_sum_triLoop` would say every pure rotation is a sum of triangle rotations.
+- On an even number of units a table whose rows sum to zero always has a direction of pulls that it sends to zero (a
+  sign-changing table on a space of odd dimension is singular). Near a settled state every small pull occurs, so there
+  are states where the pull is not zero and the rotated pull is. So `cyclic_commonTurn_iff_rest` cannot hold as it
+  stands at four units, and three is special. On an odd number of units it should hold for a generic table. By hand;
+  not checked in numbers.
+- The grid form of the common turn and of the rotated pull: which table each lays on the jump medium.
+- A table that changes with the state. A constant table gives a current that vanishes at rest. Carrying the state from
+  one memory to the next needs a drive that is not zero at rest, and then the bracket says what it must satisfy to
+  keep the shape.
+- The price in the continuum as a theorem: the entropy production of a drift that keeps the density is the mean of its
+  square over T. Part J4 uses it by hand.
+- That a current never slows the fall (part E4) is numbers here. The squared-distance theorem gives the half of it
+  that Lean has: the rate of fall of that distance does not contain the circulation.
+- Whether the organism's traffic between memories carries a circulation. The order of two readings measures it, on a
+  replay of a saved organism, with the control that a shuffled order gives zero. It needs the replay tool, which is
+  Michael's call, and it would be preregistered before it was run.
+- The whirl near a settled state, as a statement about rates. By hand, for three units and the cyclic table: the
+  linear flow there keeps the sum of the plain flow's two rates and multiplies their product by 1 + 3c². So the slower
+  rate rises with the strength until the two meet at their mean, and past that strength the medium spirals in at the
+  mean rate. That is the same direction as part E's eigenvalue line. Not in Lean and not checked in numbers.
+
+**Next.** No organism run is proposed from this entry, and no line was judged in it. It is mathematics for the later
+stages: continuous operation, where the medium no longer settles between items, and the "movement on a shape" of the
+north star. What I would carry forward is one test and one caution. The test is the order of two readings: it is the
+exact detector of a movement, it has a built-in control, and the organism's saved runs could be read with it. The
+caution is the bracket: any drive added for continuous operation bends the learned shape by the power the pulls do
+along it, unless it is built to do none. Section 11.215 is unchanged. The horizon pair is not complete at the time of
+writing (HZ32_105_t3 finished and HZ32_106_t3 is running), so H-BOUND and H-HORIZON are not yet judged. The 64-back
+confirmation is running and its output is unread. The stage-2 ruling, the proposals of the Fable review and the push
+are with Michael.
