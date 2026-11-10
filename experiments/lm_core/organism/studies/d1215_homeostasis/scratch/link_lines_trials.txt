@@ -1,0 +1,38 @@
+shuffled labels: 729 pseudo-cells (each seed and noise path draws its depth), checkpoints (24, 48, 96), reference = the other 12 runs at matched accuracy (8 nearest)
+  ratio: mean +0.0002 sd 0.0142 min -0.0362 max +0.0327; adverse side 95th 0.0270 99th 0.0327 largest 0.0362
+  step : mean -0.0019 sd 0.0221 min -0.0560 max +0.0553; adverse side 95th 0.0355 99th 0.0485 largest 0.0560
+  short: mean +0.0008 sd 0.0192 min -0.0355 max +0.0516; adverse side 95th 0.0334 99th 0.0491 largest 0.0516
+  q    : mean +0.0009 sd 0.0218 min -0.0455 max +0.0506; adverse side 95th 0.0336 99th 0.0421 largest 0.0455
+  plain numbers over pseudo-cells: rate ratio at the last checkpoint 0.805 to 0.856; answers after 16 writes from 0.9906; answers' share of the loss at most 0.258
+tolerances used below: ratio 0.0327, step 0.0485, short 0.0491, q 0.0421 (99th percentile of the shuffles)
+share of pseudo-cells on which each line HOLDS
+  depth does not matter (as shuffled): L2' rate 0.989; L4'a step 0.989; L4'b shortfall 0.989; L5'a after 16 writes 1.000; L5'b share 1.000; L5'c matched 0.989; all 0.962
+  rate ratio times 0.88: L2' rate 0.000; L4'a step 0.989; L4'b shortfall 0.989; L5'a after 16 writes 1.000; L5'b share 1.000; L5'c matched 0.989; all 0.000
+  rate ratio times 0.92: L2' rate 0.000; L4'a step 0.989; L4'b shortfall 0.989; L5'a after 16 writes 1.000; L5'b share 1.000; L5'c matched 0.989; all 0.000
+  rate ratio times 0.95: L2' rate 0.251; L4'a step 0.989; L4'b shortfall 0.989; L5'a after 16 writes 1.000; L5'b share 1.000; L5'c matched 0.989; all 0.233
+  rate ratio times 1.05: L2' rate 0.241; L4'a step 0.989; L4'b shortfall 0.989; L5'a after 16 writes 1.000; L5'b share 1.000; L5'c matched 0.989; all 0.233
+  rate ratio times 1.08: L2' rate 0.005; L4'a step 0.989; L4'b shortfall 0.989; L5'a after 16 writes 1.000; L5'b share 1.000; L5'c matched 0.989; all 0.005
+  2% of right-class wins lost: L2' rate 0.989; L4'a step 0.888; L4'b shortfall 0.975; L5'a after 16 writes 1.000; L5'b share 1.000; L5'c matched 0.989; all 0.863
+  5% of right-class wins lost: L2' rate 0.989; L4'a step 0.458; L4'b shortfall 0.868; L5'a after 16 writes 1.000; L5'b share 1.000; L5'c matched 0.989; all 0.440
+  10% of right-class wins lost: L2' rate 0.989; L4'a step 0.001; L4'b shortfall 0.534; L5'a after 16 writes 1.000; L5'b share 1.000; L5'c matched 0.989; all 0.001
+  winner drawn at random from the family: L2' rate 0.989; L4'a step 0.000; L4'b shortfall 0.000; L5'a after 16 writes 1.000; L5'b share 1.000; L5'c matched 0.989; all 0.000
+  2% of right answers lost: L2' rate 0.989; L4'a step 0.989; L4'b shortfall 0.989; L5'a after 16 writes 1.000; L5'b share 0.981; L5'c matched 0.852; all 0.808
+  5% of right answers lost: L2' rate 0.989; L4'a step 0.989; L4'b shortfall 0.989; L5'a after 16 writes 1.000; L5'b share 0.298; L5'c matched 0.479; all 0.123
+  10% of right answers lost: L2' rate 0.989; L4'a step 0.989; L4'b shortfall 0.989; L5'a after 16 writes 0.000; L5'b share 0.000; L5'c matched 0.004; all 0.000
+  answer writes divided by 2: L2' rate 0.989; L4'a step 0.989; L4'b shortfall 0.989; L5'a after 16 writes 1.000; L5'b share 0.051; L5'c matched 0.000; all 0.000
+  answer writes divided by 4: L2' rate 0.989; L4'a step 0.989; L4'b shortfall 0.989; L5'a after 16 writes 1.000; L5'b share 0.000; L5'c matched 0.000; all 0.000
+the ladder's own depths, each against the other two (real labels)
+ 16 back:
+  matched (cell minus ladder at the same accuracy): rate ratio +0.027 (allowed +-0.033); step win -0.016 (allowed down to -0.049); shortfall +0.030 (allowed up to +0.049); answer quality +0.009 (allowed down to -0.042)
+  plain: rate ratio at the last checkpoint 0.831 (reported); answers after 16 writes 0.996 (>= 0.9); answers' share of the loss P24 0.14, P48 0.17, P96 0.08 (each <= 0.33)
+  L2' rate HOLDS; L4' race HOLDS; L5' answer HOLDS
+ 24 back:
+  matched (cell minus ladder at the same accuracy): rate ratio -0.014 (allowed +-0.033); step win +0.011 (allowed down to -0.049); shortfall -0.034 (allowed up to +0.049); answer quality -0.016 (allowed down to -0.042)
+  plain: rate ratio at the last checkpoint 0.825 (reported); answers after 16 writes 0.997 (>= 0.9); answers' share of the loss P24 0.19, P48 0.17, P96 0.10 (each <= 0.33)
+  L2' rate HOLDS; L4' race HOLDS; L5' answer HOLDS
+ 32 back:
+  matched (cell minus ladder at the same accuracy): rate ratio -0.016 (allowed +-0.033); step win +0.005 (allowed down to -0.049); shortfall +0.001 (allowed up to +0.049); answer quality -0.001 (allowed down to -0.042)
+  plain: rate ratio at the last checkpoint 0.836 (reported); answers after 16 writes 0.994 (>= 0.9); answers' share of the loss P24 0.13, P48 0.19, P96 0.16 (each <= 0.33)
+  L2' rate HOLDS; L4' race HOLDS; L5' answer HOLDS
+ladder answer quality by rewarded answer writes (0-1, 2-3, 4-7, 8-15, 16-31, 32-63, 64+): 0.171 (362), 0.467 (597), 0.679 (1485), 0.885 (2599), 0.990 (3251), 1.000 (4788), 1.000 (12305)
+the ORIGINAL H-LINK5 number on the ladder: 0.574; shuffles at or below it 0.958; shuffle median 0.307, 95th 0.562

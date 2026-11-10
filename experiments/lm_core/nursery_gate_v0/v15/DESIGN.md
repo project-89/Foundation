@@ -25433,3 +25433,204 @@ operation, where they are mechanisms and not only terms; the octaves after the k
 
 **Not claimed.** Nothing is measured in this section. The list is what the record shows is missing; it is not a proof
 that nothing else is.
+
+## 11.223 THE REVISED LINK LINES, DRAFT FOR MICHAEL'S APPROVAL: the three failed links judged against the 16-32 ladder at the same accuracy (draft, not frozen; post hoc on the ladder; no 64-back output read; 14:06)
+
+**Status.** This is the draft that Michael's ruling on proposal 1 asked for (rulings entry before 11.222). Nothing here
+is frozen. The lines become lines when Michael approves them and one commit sets the four tolerances in
+`link_lines_rev.py`; no 64-back trace, log or result is read before that commit exists. The original H-LINK2, H-LINK4
+and H-LINK5 of 11.215 stay failed on the soft ladder. The revised lines are new lines for the 64-back cells (C64d,
+C64f) and for later ladders. Passing them does not close stage 2 and does not earn "the law holds"; what a pass or a
+miss means for the grant is Michael's ruling.
+
+**No independent reviewer.** I wrote these lines alone and did not send them to a reviewing agent (the standing rule
+on agent cost; Michael's approval is the review). The trials below are the check that the lines can fail.
+
+**Scripts and outputs** (`studies/d1215_homeostasis/scratch/`): `link_lines_table.py` builds one table per set of runs
+with the judge's own link computation (`judge_1214.links`) plus a per-row copy of the race that reproduces the
+judge's counts (the copy agrees on 90 of 90 run-checkpoints); each run has its own random stream, so a table does
+not depend on the order of the runs. `link_lines_rev.py` holds the lines, their trials and the judge for a later
+cell. `link_lines_trials.txt` is the trial output quoted below. The ladder's table is
+`~/workspace/foundation-runs/d1215/links/ladder_rev.json` (18 runs: 16, 24 and 32 back, seeds 105 and 106, three
+noise paths each; checkpoints at 24, 48, 96, 160 and 256 presentations per cue; 384 evaluation rows per checkpoint).
+
+### What the ladder shows about the three failed links (post hoc; the ladder's own data)
+
+**Rows (H-LINK2 asked: learning rate over the predicted rate between 0.85 and 1.10 at every depth).** Mean ratio of
+the six runs of a cell:
+
+| presentations per cue | 16 back | 24 back | 32 back |
+|---|---|---|---|
+| 24 | 0.911 | 0.877 | 0.848 |
+| 48 | 0.872 | 0.855 | 0.874 |
+| 96 | 0.831 | 0.833 | 0.848 |
+| 160 | 0.828 | 0.832 | 0.832 |
+| 256 | 0.818 | 0.819 | 0.829 |
+
+The ratio falls with training (0.88 to 0.82) and shows no trend with depth from 48 presentations on; only the
+first checkpoint has one (0.911, 0.877, 0.848). Runs of one cell differ by 0.016 to 0.057 (standard deviation);
+single runs range from 0.763 to 0.945 after the first checkpoint. The judge's own random split adds 0.019 per
+run-checkpoint (largest 0.072; two tables that differ only in the random stream). So the original line failed
+because the factor is about 0.83 late in training and the line's lower edge was 0.85, not because the factor
+depends on depth. A constant factor c below 1 costs a factor 1/c in training and does not change the form of the law.
+
+**Race (H-LINK4 asked: among recalls where the best right-class home leads the best wrong-class home by a gain step
+of 1/4 or more, the right class wins at least 0.98; and the share of recalls the race gives to the right class
+differs from the share the gain order predicts by at most 0.04).** Pooled over all checkpoints the step win is
+0.9838, 0.9903 and 0.9883 at 16, 24 and 32 back: that half held. The gap half failed (mean absolute gap 0.0426),
+and the sign shows why. The race falls short of the gain order early (16 back: by 0.055 at 24 presentations and
+0.071 at 48; 32 back: by 0.064 at 24) and beats it late, most at 24 back (by 0.068 at 160 presentations and 0.099
+at 256; one run by 0.375). Shortfall alone, (gain order minus race, zero when negative): 0.028, 0.006 and 0.019 by
+depth, 0.018 over the ladder. Excess alone: 0.004, 0.051 and 0.019. The original failure is mostly the race doing
+better than the judge's gain order at 24 back. A suspected cause, not verified: the two-wins family rule admits
+homes of other cues to a family (as with home 103 on physics-gate seed 1402), and those depress the gain order's
+count. The certificate's race hypothesis (`hwin` in `DepthLaw.acc_ge`) is one-sided: it needs the race to win at
+least what the order gives. Only the shortfall can break it.
+
+**The stage problem.** The step win by checkpoint, pooled over depths, is 0.959, 0.950, 0.985, 0.9998 and 0.9995
+(lowest single runs 0.656, 0.588, 0.800, 0.996 and 0.995). The pooled 0.98 is carried by the saturated late
+checkpoints. The 64-back cells stop at the predicted 0.80 point (checkpoints at 48, 96 and 120 presentations), so
+they have no saturated checkpoints: at a like stage the ladder itself is lower (32 back at 96 presentations:
+0.963). A pooled line as written would be biased against the 64-back cells. Every revised line therefore compares
+at the same accuracy.
+
+**Answers (H-LINK5 asked: the chance q that a right-class winner answers right depends on its rewarded answer
+writes and not on depth; largest spread across depths at matched writes at most 0.06).** q by the winner's
+rewarded answer writes, pooled over the ladder (entries in brackets):
+
+| writes | 0-1 | 2-3 | 4-7 | 8-15 | 16-31 | 32-63 | 64 and more |
+|---|---|---|---|---|---|---|---|
+| q | 0.171 (362) | 0.467 (597) | 0.679 (1,485) | 0.885 (2,599) | 0.990 (3,251) | 1.000 (4,788) | 1.000 (12,305) |
+
+(11.215's judge keys its bins by powers of two; bin 0 holds 0 and 1 writes.) The original number on the ladder is
+0.574. Among 2,000 shuffles of the depth labels 0.958 are at or below it (median 0.307, 95th percentile 0.562): the
+number is large mostly because thin bins are noisy, and there is weak evidence that q at few writes does depend on
+depth (at 48 presentations, 32 back is lower at 4-7 writes, 0.440 against 0.729 and 0.661, and at 8-15 writes,
+0.832 against 0.954 and 0.922). What the certificate uses is weaker than H-LINK5: a floor on q for homes that have
+their writes (`hacc`: q times the right-class win share is at most the accuracy; the as-built certificate takes
+q = 0.90), and DESIGN_LAW 1.8's statement that a deep cell is never bound by answers before rows. On the ladder q
+after 16 writes is 0.990 or more, and the answers' share of the loss (right-class winner, wrong answer, over all
+wrong answers) is 0.08 to 0.19 by cell at the first three checkpoints. The one recorded case where answers did
+starve is 11.207 (a): 64 back, FCXP0KB at 128 registers, the arm before answer homeostasis. By that entry's own
+measure (accuracy minus the right-home share, over the whole loss) its share is 0.161 / 0.360 = 0.45; the same arm
+at 64 registers has 0.079 / 0.286 = 0.28.
+
+### The draft lines
+
+**One rule.** A cell is the runs of one depth (C64d: seeds 105 and 106 with three noise paths each, six runs; C64f:
+fresh seeds 1301 to 1308, eight runs), each judged at every valid checkpoint. For every run-checkpoint of the cell,
+the reference is the 8 run-checkpoints of the 16-32 ladder nearest in evaluation accuracy (all 90 are candidates).
+A matched number is the cell's value minus its reference's, averaged over the cell (rate ratio and shortfall as
+means over run-checkpoints; step win and answer quality pooled over recalls). The allowed difference is what the
+ladder's own runs show among themselves when depth is made not to matter: each of the six (seed, noise path) units
+draws one of the three depths, which gives 3^6 = 729 six-run pseudo-cells; a pseudo-cell's first three checkpoints
+(accuracy 0.23 to 0.98, the stage the 64-back cells are in) are matched against the other twelve runs at all their
+checkpoints. The tolerance is the 99th percentile of the adverse side over the 729.
+
+| line | what it asks of a cell | draft tolerance |
+|---|---|---|
+| L2' rows | the matched rate ratio differs from the ladder's by no more than the tolerance, either way | 0.033 |
+| L4'a race, step | the matched step win (recalls with a gain step of 1/4 or more) is not below the ladder's by more than the tolerance | 0.049 |
+| L4'b race, shortfall | the matched shortfall (gain order minus race, zero when negative) is not above the ladder's by more than the tolerance | 0.049 |
+| L5'a answer, floor | right-class winners with 16 or more rewarded answer writes answer right at least 0.90 of the time (pooled over the cell) | none (the certificate's q) |
+| L5'b answer, share | at every checkpoint the answers' share of the loss is at most 1/3 | none |
+| L5'c answer, matched | the matched answer quality of right-class winners is not below the ladder's by more than the tolerance | 0.042 |
+
+L4' holds when both its parts hold; L5' when all three do. Reported beside the lines and not lined: the rate ratio at
+each run's last checkpoint (ladder 0.80 to 0.86), the race's excess over the gain order, the per-checkpoint values,
+the number of run-checkpoints whose accuracy lies outside the ladder's range (0.229 to 1.000; they are still
+matched to the nearest 8), and the original H-LINK5 number with its place among shuffles. H-LINK1 and H-LINK3 and
+the regression of accuracy on the reading are computed on the 64-back cells as 11.215 wrote them.
+
+**Why these forms.** L2' is two-sided because the claim is a constant factor: a ratio that moved with depth in
+either direction would change the law's form. L4' is one-sided because `hwin` is. L5'a uses the constant the
+as-built certificate assumes and nothing tighter, and L5'b states "never answer-bound before row-bound" as a
+number; 1/3 lies between the ladder's largest (0.19 by cell, 0.26 over pseudo-cells) and the starved case (0.45).
+L5'c is the tight one. H-LINK5's own claim (q depends on writes only) is not carried as a line: the ladder gives
+weak evidence against it, and the certificate does not need it.
+
+### Trials: the lines can pass and can fail
+
+Matched differences over the 729 pseudo-cells (`link_lines_trials.txt`):
+
+| number | mean | standard deviation | adverse side: 95th | 99th (the tolerance) | largest |
+|---|---|---|---|---|---|
+| rate ratio | +0.0002 | 0.0142 | 0.0270 | 0.0327 | 0.0362 |
+| step win | -0.0019 | 0.0221 | 0.0355 | 0.0485 | 0.0560 |
+| shortfall | +0.0008 | 0.0192 | 0.0334 | 0.0491 | 0.0516 |
+| answer quality | +0.0009 | 0.0218 | 0.0336 | 0.0421 | 0.0455 |
+
+Share of the 729 pseudo-cells on which each part holds, as shuffled and after a planted change (a plant alters the
+pseudo-cell's counts by expectation; no random numbers):
+
+| condition | L2' | L4'a | L4'b | L5'a | L5'b | L5'c | all |
+|---|---|---|---|---|---|---|---|
+| depth does not matter (as shuffled) | 0.989 | 0.989 | 0.989 | 1.000 | 1.000 | 0.989 | 0.962 |
+| rate ratio times 0.88 | 0.000 | | | | | | 0.000 |
+| rate ratio times 0.92 | 0.000 | | | | | | 0.000 |
+| rate ratio times 0.95 | 0.251 | | | | | | 0.233 |
+| rate ratio times 1.05 | 0.241 | | | | | | 0.233 |
+| rate ratio times 1.08 | 0.005 | | | | | | 0.005 |
+| 2% of right-class wins lost | | 0.888 | 0.975 | | | | 0.863 |
+| 5% of right-class wins lost | | 0.458 | 0.868 | | | | 0.440 |
+| 10% of right-class wins lost | | 0.001 | 0.534 | | | | 0.001 |
+| winner drawn at random from the family | | 0.000 | 0.000 | | | | 0.000 |
+| 2% of right answers lost | | | | 1.000 | 0.981 | 0.852 | 0.808 |
+| 5% of right answers lost | | | | 1.000 | 0.298 | 0.479 | 0.123 |
+| 10% of right answers lost | | | | 0.000 | 0.000 | 0.004 | 0.000 |
+| answer writes divided by 2 (answers redrawn from the ladder's table) | | | | 1.000 | 0.051 | 0.000 | 0.000 |
+| answer writes divided by 4 | | | | 1.000 | 0.000 | 0.000 | 0.000 |
+
+(Blank: the plant does not touch that part; it holds at its shuffled rate.) The ladder's three real depths, each
+against the other two: all lines hold on each. 16 back: rate ratio +0.027, step win -0.016, shortfall +0.030,
+answer quality +0.009. 24 back: -0.014, +0.011, -0.034, -0.016. 32 back: -0.016, +0.005, +0.001, -0.001. Answers
+after 16 writes 0.996, 0.997, 0.994; largest share 0.17, 0.19, 0.19.
+
+**What the trials show.** The lines pass when depth does not matter (each part about 99 times in 100; all together
+96) and fail under a planted change of 8% in the rate, 10% of right-class wins, 5% to 10% of right answers, or a
+halving of the answer writes. They do not see small changes: a 5% change in the rate passes one time in four, and
+5% of wins lost passes almost half the time. The step line carries the race test; the shortfall line alone would
+miss 10% of wins lost half the time. L5'a is loose on purpose (it failed only under the 10% plant).
+
+### Limits, stated before any use
+
+- **The ladder made these lines and cannot test them.** Everything above is post hoc on the 16-32 ladder: the forms,
+  the matching rule, the 8 neighbours, the 16-write cut and the tolerances were chosen with its numbers in view.
+  Their first test is the 64-back data, which no one has read.
+- **The tolerance is a description of spread, not a calibrated error rate.** The 729 pseudo-cells are rearrangements
+  of 18 runs and overlap heavily. "99th percentile" means the lines pass on the ladder's own rearrangements about
+  99 times in 100; it does not mean a false alarm has a chance of 1 in 100.
+- **Seeds.** The ladder has two seeds. A pseudo-cell shares its seeds with its reference, as C64d does. C64f does
+  not (fresh seeds 1301 to 1308, one path each), so the tolerance holds little of the spread between seeds. C64f is
+  the harder test. A narrow miss there could be seeds and not depth; it is reported as a miss all the same, with
+  the margin.
+- **Stage.** Matching by accuracy removes the stage bias only as far as accuracy measures the stage. The ladder is
+  thin between 0.40 and 0.90 accuracy (25 of its 90 run-checkpoints), which is where the 64-back checkpoints are
+  expected; 8 neighbours there span about 0.1 to 0.2 in accuracy.
+- **The family rule.** The gain order and the shortfall use the two-wins family, which can admit homes of other
+  cues. The matched comparison shares that flaw on both sides; it is not repaired here.
+- **Small effects pass.** See the trials: these lines guard against a broken link, not against a slow drift of a
+  few per cent per octave. A drift of that size would show only across several octaves (the 128-back rung,
+  flagged for after the kernel work).
+
+### What Michael is asked to approve, and the choices inside it
+
+1. The rule (same accuracy, the ladder as reference) and the six parts above. Recommended as written.
+2. The tolerance: the 99th percentile of the shuffles (0.033, 0.049, 0.049, 0.042; recommended) or the largest
+   adverse value (0.036, 0.056, 0.052, 0.046; looser, passes every rearrangement of the ladder).
+3. L5'a at the certificate's 0.90 (recommended: it is the number the theorem uses), or tighter. The ladder's own
+   value is 0.99, so 0.98 would turn a 2% loss of answers into a failure; I see no principled reason for 0.98.
+4. L5'b's cap of 1/3 (recommended), which is a judgment between 0.26 and 0.45 and not a derived number.
+5. Whether the original H-LINK5 claim (q depends on writes only) is retired as a claim or kept open as a question.
+   I recommend keeping it open and unlined: the ladder's evidence against it is weak (95.8th percentile).
+
+### After approval (nothing below is done yet)
+
+1. Set the four tolerances in `link_lines_rev.py` and commit: that commit is the freeze.
+2. When the 64-back cells have finished: judge H-CONFIRM-dev and H-CONFIRM-fresh exactly as 11.215 preregistered
+   them (the prediction 0.814, interval 0.730 to 0.899, committed 4deb0bc6d), before and apart from these lines.
+3. Build the 64-back table (`link_lines_table.py`, the 14 run names) and run `link_lines_rev.py judge` on C64d and
+   on C64f. Report every part, hits and misses alike, with the margins.
+
+**Not claimed.** That any of these lines holds at 64 back. That the rate factor, the race or the answers are
+independent of depth beyond 32 back. That the suspected cause of the race's excess at 24 back is the cause.
