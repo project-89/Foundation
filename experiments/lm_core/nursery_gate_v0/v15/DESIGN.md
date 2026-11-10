@@ -23075,3 +23075,42 @@ pair_L16_105_t2.txt).**
 - **Families:** memories per target 10 and 13; homes answering each unit right 4, 4, 3, 3, 3, 2, 2, 2. No unit has 5
   or more homes, so no per-recall check is run.
 - **The H-READ depth trend on seed 105** is now final: D16 cell 0.991, D32 cell 0.957, line 0.941.
+
+**11.215, the sixteenth ladder run: L16_106_t2 on FCXP0KS (20:00; recorded 20:02; scratchpad d1215/post_L16_106_t2.txt,
+pair_L16_106_t2.txt).**
+- **Result:** target **0.987**, contexts 1.000, fillers 1.000; nulls 0.240 (shuffled) and 0.266 (frozen); 60 slots in
+  use. Every checkpoint is valid (37-60 in use, nulls 0.229-0.279, contexts and fillers 1.000). The misses at P256:
+  context 0 with target 8, 2 of 24; contexts 4 and 6 with target 8 and context 2 with target 9, 1 of 24 each.
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.281 | 0.411 | 0.661 | 0.844 | 0.779 |
+  | soft (FCXP0KS) | 0.273 | 0.508 | 0.896 | 0.984 | 0.987 |
+
+  - no_accept at P96, P160 and P256: 26, 48 and 304 as built; 26, 49 and 198 soft.
+  - Sibling failures 200 → 101; context depressions 626 → 287; slots in use 65 → 60.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.941, 1.997, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (22 filler units at it; contexts at most 1.815, targets 1.371). The gain cut 120,682.
+  - H-READ: 165 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.976**
+    (lowest margin −22.34); the winner's power: median 8.15, 5th percentile 7.59; another slot lit at the recall's
+    end 0.042.
+  - H-SLIP: late slip 0.000. H-HOLD: 0.984 at P160, 0.987 at P256.
+  - PHYSICS: judge_c6s passes (69,632 in-use checks, no mismatch).
+- **The H-READ depth trend is final on both seeds** (the D16 and D32 cells are complete): seed 106's D16 cell is 0.981
+  (0.988, 0.980, 0.976) and its D32 cell 0.947, against a line of 0.931; seed 105's is in the entry above.
+- **Families:** memories per target 15 and 10; homes answering each unit right 6, 4, 4, 3, 2, 2, 2, 2. Unit **(1, 8)**
+  has **6 homes**, the first unit of 5 or more at 16 back (the other five D16 runs have at most 4).
+- **Expectations for the per-recall check** (development, no line). They are written before the check runs, and before
+  (1, 8)'s checkpoint accuracies, winners and first wins are read.
+  - **(a) The route (11.216):** (1, 8) was target 8's last or second-last class served, judged by its accuracy at P48.
+  - **(b) The per-recall certificate:** 1 to 4 recalls have a second slot lit at the winner's weakest moment, all of
+    them (1, 8)'s. Every unit of 5 or more homes so far has some (7 of 7). All 66 co-lit recalls so far were
+    uncertified, and this run has 4 uncertified recalls. So, as in L32_105_t2's (2, 9), most of (1, 8)'s own recalls
+    have one slot lit.
+  - **(c) The kind:** held. In the co-lit recalls the copies are still lit at the window's end, as in every co-lit
+    unit at 24 back and on seed 106 so far. The brief kind (lit only at the window's start, then split) has been seen
+    only on seed 105 at 32 back.
+  - If (1, 8) has no co-lit recall, it is the first unit of 5 or more homes without one. If its co-lit recalls are of
+    the brief kind, that kind is not a matter of seed 105 at 32 back.
