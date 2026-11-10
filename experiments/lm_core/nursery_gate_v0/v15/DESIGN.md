@@ -23114,3 +23114,54 @@ pair_L16_106_t2.txt).**
     only on seed 105 at 32 back.
   - If (1, 8) has no co-lit recall, it is the first unit of 5 or more homes without one. If its co-lit recalls are of
     the brief kind, that kind is not a matter of seed 105 at 32 back.
+
+## 11.217 COPIES LIT TOGETHER STAY TOGETHER ONLY IN NUMBERS: the split rate of a family's copies (Lean CopiesSplit; development, no line; 20:10)
+
+**Why.** Copies of one answer lit beside the winner cost the read certificate its coverage (CoLitCopies), and in
+L32_106_t1 they cost an answer.
+- In the ten ladder runs with a per-recall check, every co-lit recall (66) lights the homes of a unit with 5 to 8
+  homes, and each of the seven such units has some.
+- In the 73 units with 4 homes or fewer, copies lit together once, and then beside another unit's 8 homes (L32_106_t1's
+  wrong recall).
+- Some families keep their copies lit together to the end of the recall window (four runs, 50 recalls). Others light
+  them only at its start and split (seed 105 at D32, 16 recalls; the entry above).
+
+CoLitCopies says what copies lit together do to the certificate, not which copies light together. 11.216 says how
+families grow. The question here: how many copies does it take for copies lit together to stay together?
+
+**The law** (Lean CopiesSplit.lean; df17753d1; standard axioms, no sorry). It is built on RaceLead's lit-only race
+(`race_diff_lit`) and CoLitCopies' symmetric steady state.
+- `split_is_race`, `splitRate_eq`: of n equal copies lit at amplitude x, two race beside the other n − 2. At their tie
+  the lead grows at μ_n(x) = −1/5 + 3x² − 5x⁴ + 16 ((3 − n) x² + (n − 1) r_th²). If μ_n is positive, one copy wins; if
+  it is negative, the copies stay lit together.
+- `splitRate_antitone`: each further copy slows every pair's lead by 16 (x² − r_th²).
+- `hold_iff_drive`: at the copies' steady state, x μ_n = 34 x³ − 4 x⁵ − h. Copies lit together stay together exactly
+  when their drive h exceeds 34 x³ − 4 x⁵.
+- At the organism (`few_split_at_drive`, `four_at_drive`, `many_hold_at_drive`):
+  - two or three copies always split, at any drive up to 27.5;
+  - four copies split at drives up to 20 and hold at drives of 22 or more. The organism's single copies are driven at
+    about 20 to 27.5, so four sit on the line;
+  - five or more hold at every drive of 14.5 or more.
+- Numbers (arithmetic from the law): the drive on the line is 144 for 2 copies, 58 for 3, 21.1 for 4, 13.0 for 5, 10.1
+  for 6 and 7.9 for 8. In the held state at drives 20 to 27.5 each copy's power is 1.32-1.53 (5 copies), 1.20-1.38 (6)
+  and 1.05-1.19 (8). The measured winner's power in co-lit recalls is 1.2-1.6 in most runs.
+
+**Against the runs.** At the organism's drives the line falls between 4 and 5 copies. That is where the runs put it:
+no unit with 4 homes or fewer lit its own copies together except beside a foreign 8-home family, and every unit with 5
+to 8 homes did.
+
+**What the law does not decide.**
+- For 5 or more copies the single-winner state is stable too: a winner of power about 8 holds out every copy driven
+  below about 31 (DrivenLighting's `held_out_below`). So a recall can end in either state. Which one is decided while
+  the copies light, by their drive gaps and noise (RaceLead's unlit race, RaceNoise). Unit (2, 9) of L32_105_t2 ended
+  alone in 9 recalls and all-lit in 4.
+- Unequal drives can remove the held state: seed 105's D32 families lit their copies together only at the window's
+  start and split before its end. The gap that does this is not computed.
+
+**What follows for families** (none run; for Michael):
+- A unit of 3 copies or fewer resolves every recall to one winner at every organism drive (`few_split_at_drive`).
+  Holding families there is the guarantee. That can be done on the birth side (11.216's levers 1 and 2), or by merging
+  copies after they are made (11.216's lever 3).
+- Bigger worlds make bigger families: the K = 32 runs on this arm (S_K32_105-108) hold 12 to 17 memories per target,
+  the K = 8 ladder 8 to 15. So more units should cross the line there (not counted: those runs keep no trace). The read certificate's coverage at scale depends on how many units reach 5 homes, and on
+  which state their recalls reach.
