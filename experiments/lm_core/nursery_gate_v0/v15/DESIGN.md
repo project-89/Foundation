@@ -23013,3 +23013,65 @@ pair_L32_106_t2.txt).**
   - H-READ's cell lines (no filler lit at least 0.95, certified at least 0.80) hold in both complete cells. Every
     run so far has no filler lit in all its recalls and an identical replay. The open cells fail the certified line
     only if their tag-2 run certifies below 0.51 (D24, 105), 0.52 (D24, 106), 0.42 (D16, 105) or 0.43 (D16, 106).
+
+**11.215, L32_105_t2's per-recall certificate (19:49; recorded 19:53; scratch cert_detail/detail_L32_105_t2.json,
+an2_L32_105_t2.txt; run in a lane that was free, by cert_free.sh, with no worker paused): of the expectations for unit
+(2, 9), (a) holds on the route and misses on the timing, (b) holds, and (c) fails. The unit's six homes light either
+alone or all together.**
+- **(a) The route:** occupation, as expected.
+  - At P24, (2, 9)'s 48 evaluation trials were all wrong. Homes of other classes of target 9 won them: 12 and 60
+    (class 1's, answering a0) won 38; 119 and 16 (class 3's) won 10.
+  - At P48, slot 104 won 44 of the 48, most with class 3's answer a1 (33). It was then right in classes 0, 2 and 3
+    of target 9 (a generalist). It is now one of (2, 9)'s six homes.
+  - The miss: only 3 of the six homes first won a target race after P24 (104 at P46, 46 at P62, 125 at P79). 116, 74
+    and 21 first won at P9-17. Four of the six first won at class 0's contexts, and class 0 of target 9 was also
+    unserved then (0 of 48 right at P24). So the unit's homes came by both of 11.216's routes: its own occupation, and
+    strays from class 0.
+- **(b) The per-recall certificate:** holds. 4 recalls have a second slot lit at the winner's weakest moment, all
+  (2, 9)'s, so 9 of (2, 9)'s 13 owner recalls have one slot lit. (2, 9) is the first unit with 5 or more homes whose own
+  recalls are mostly single-winner; the earlier six were co-lit on 62-100% of theirs.
+  - The 5 uncertified recalls are the 4 co-lit ones and one single-winner recall of (3, 9) (winner power 6.49).
+    Without co-lighting the coverage is 0.994.
+- **(c) Why:** fails. At P256 the six homes share each context's wins as the co-lit units' homes did. Context 2: 116
+  won 7, 74 5, 104 4, 21 3, 46 3, 125 2. Context 6: 116 6, 125 5, 46 4, 21 3, 74 3, 104 3. By the stated falsifier,
+  what keeps the copies apart is not a standing drive advantage of one home.
+- **What the per-recall data show instead:** all 13 of (2, 9)'s owner recalls are won by its owner, 116.
+  - In 9 the owner is alone through the recall window: winner power 7.69-8.34 at its weakest.
+  - In 4 all six homes are lit together at the window's start, in its first 0-3 of 125 samples. The owner is then at
+    1.30-1.63 and the total lit power is 4.72-5.32. CoLitCopies' symmetric law at 6 copies, at the drive of the
+    single-winner median (25.7), gives each copy 1.34 and a total of 4.71: 0-12% below the measured totals. The copies
+    split before the window ends, leaving the owner alone at 9.92-10.17.
+- **Two kinds of co-lighting across the runs:**
+  - Brief, then split: L32_105_t1's (0, 8) did the same as this unit (12 co-lit recalls, all in the window's first 8
+    samples, none lit at its end, the owner alone at 10.03-11.02 at the end).
+  - Held to the end: in L24_105_t0, L24_105_t1, L24_106_t0 and L32_106_t1 every co-lit recall (50 of 50) still has
+    its copies lit at the window's end.
+  - A unit's own copies light together, of either kind, only in units with 5 or more homes. Which kind a family shows
+    is not its size alone (seed 105 at D32 split on both tags). 11.217 (below) says when copies lit together
+    can stay together.
+
+**11.215, the fifteenth ladder run: L16_105_t2 on FCXP0KS (19:51; recorded 19:53; scratchpad d1215/post_L16_105_t2.txt,
+pair_L16_105_t2.txt).**
+- **Result:** target **0.997**, contexts 1.000, fillers 1.000; nulls 0.221 (shuffled) and 0.247 (frozen); 58 slots in
+  use. Every checkpoint is valid (36-58 in use, nulls 0.211-0.273, contexts and fillers 1.000). The run's only miss
+  is 1 of context 2's 24 trials with target 9 (unit (2, 9)) at P256.
+- **Against the as-built run** with the same seed and noise path (development reading, no line):
+
+  | checkpoint | P24 | P48 | P96 | P160 | P256 |
+  |---|---|---|---|---|---|
+  | as built (FCXP0K) | 0.357 | 0.404 | 0.807 | 0.802 | 0.867 |
+  | soft (FCXP0KS) | 0.430 | 0.654 | 0.974 | 0.977 | 0.997 |
+
+  - no_accept at P96, P160 and P256: 30, 155 and 1,255 as built; 32, 69 and 381 soft.
+  - Sibling failures 178 → 122; context depressions 659 → 264; slots in use 57 → 58.
+- **The arm's per-run inputs** (none decided here):
+  - H-BOUND: the largest answer column is 1.986, 2.000, 2.000, 2.000 and 2.000 at P24-P256. The bound holds in the
+    trained organism (18 filler units at it; contexts at most 1.810, targets 1.389). The gain cut 122,729.
+  - H-READ: 178 owner recalls, all right (the replay is identical); no filler lit in all of them; certified **0.994**
+    (lowest margin −0.94); the winner's power: median 8.13, 5th percentile 7.57; another slot lit at the recall's end
+    0.034.
+  - H-SLIP: late slip 0.000. H-HOLD: 0.977 at P160, 0.997 at P256.
+  - PHYSICS: judge_c6s passes (69,632 in-use checks, no mismatch).
+- **Families:** memories per target 10 and 13; homes answering each unit right 4, 4, 3, 3, 3, 2, 2, 2. No unit has 5
+  or more homes, so no per-recall check is run.
+- **The H-READ depth trend on seed 105** is now final: D16 cell 0.991, D32 cell 0.957, line 0.941.
