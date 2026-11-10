@@ -1,0 +1,26 @@
+A class separator
+  serving homes 12 contexts per home [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2]
+  triple win/sib/stranger: 0.592 0.605 -0.601  lift 1.022
+  class share measured 0.999 split-half 1.000 winners 0.282
+  split-half: n above noise 3 pr 3.00 n_above {'0.1': 3, '0.03': 3, '0.01': 3, '0.003': 3} top5 [0.336 0.333 0.331 0.    0.   ]
+  plain spectrum pr 3.01 n_above {'0.1': 3, '0.03': 3, '0.01': 3, '0.003': 3}
+  winners ref pr 10.69 {'0.1': 7, '0.03': 11, '0.01': 11, '0.003': 11}
+  distance {'same_home': -0.001, 'same_class_other_home': 0.0, 'different_class': 8.665, 'pairs': [56, 168, 768]}
+  simplex d2 per home [1.45  1.45  1.447 1.441 1.437 1.44 ] cv 0.004 within-class d2 0.000
+  shares {'sibling_pairs': 64, 'stranger_pairs': 288, 'sibling_at_least_0.15': 1.0, 'sibling_at_least_0.30': 1.0, 'sibling_at_most_-0.15': 0.0, 'stranger_at_most_-0.15': 1.0, 'stranger_at_most_-0.30': 1.0, 'stranger_neutral': 0.0, 'stranger_at_least_0.15': 0.0}
+  tilings {'rand_index_within_class': [-0.222, -0.222, 1.0, 1.0], 'mean': 0.389, 'null_mean': -0.003, 'null_sd': 0.104, 'p_at_least': 0.0}
+  condition corr {'same_condition': 0.996, 'same_context_other_target': 0.996, 'same_class_other_context_same_target': 0.996, 'same_class_other_context_other_target': 0.996, 'different_class': -0.332}
+  whole split-half n above noise 3 pr 2.99
+B lookup table
+  serving homes 12 contexts per home [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2]
+  triple win/sib/stranger: 0.600 -0.001 0.001  lift -0.001
+  class share measured 0.277 split-half 0.280 winners 0.282
+  split-half: n above noise 11 pr 10.55 n_above {'0.1': 5, '0.03': 11, '0.01': 11, '0.003': 11} top5 [0.116 0.114 0.107 0.102 0.1  ]
+  plain spectrum pr 10.58 n_above {'0.1': 4, '0.03': 11, '0.01': 11, '0.003': 11}
+  winners ref pr 10.69 {'0.1': 7, '0.03': 11, '0.01': 11, '0.003': 11}
+  distance {'same_home': -0.0, 'same_class_other_home': 0.719, 'different_class': 0.717, 'pairs': [56, 168, 768]}
+  simplex d2 per home [0.041 0.041 0.038 0.042 0.041 0.041] cv 0.036 within-class d2 0.540
+  shares {'sibling_pairs': 64, 'stranger_pairs': 288, 'sibling_at_least_0.15': 0.0, 'sibling_at_least_0.30': 0.0, 'sibling_at_most_-0.15': 0.0, 'stranger_at_most_-0.15': 0.0, 'stranger_at_most_-0.30': 0.0, 'stranger_neutral': 1.0, 'stranger_at_least_0.15': 0.0}
+  tilings {'rand_index_within_class': [-0.222, -0.222, 1.0, 1.0], 'mean': 0.389, 'null_mean': -0.003, 'null_sd': 0.104, 'p_at_least': 0.0}
+  condition corr {'same_condition': 0.92, 'same_context_other_target': -0.037, 'same_class_other_context_same_target': 0.175, 'same_class_other_context_other_target': -0.04, 'different_class': -0.038}
+  whole split-half n above noise 25 pr 23.57

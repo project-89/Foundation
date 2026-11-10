@@ -23509,3 +23509,170 @@ unchanged; no line is changed).** K = 32 at 128 registers, FCXP0KS, seeds 1401-1
     H-CONFIRM is not judged, and no 64-back output has been read.
   - Owed to Michael, unchanged: whether the physics gate stays as a standing line, and the proposals listed in the
     entry above.
+
+## 11.218 THE SHAPE PROBE: how many dimensions the organism's memory spaces have, and what learning made of them (development, no line; expectations written before any value is read; 02:34)
+
+**Why.** Michael asked (11-10): how many dimensions does the memory space have, at what scale, and what shape does
+learning turn it into? This entry measures that on organisms already trained and saved: the four physics-gate runs
+(11.215 PG: K = 32 contexts, T = 2 targets, 128 registers, FCXP0KS, seeds 1401-1404, one run each;
+d1215/runs_pg/PG_K32_140x.final.pkl with its JSON and trace). The probe is passive: it loads the saved organism and
+the saved evaluation and steps nothing.
+
+**The tools** (studies/d1218_shape/).
+- shape_probe.py: one seed in, one JSON out. It prints no measured value.
+- synthetic_test.py: runs the probe's match measures on two made-up organisms, a class separator and a lookup table.
+  It reads no organism.
+- shape_report.py reads the four JSONs. It is written after this entry and computes nothing new.
+
+**The five spaces.**
+- **S1 keys:** each hidden unit's key, 64 complex numbers: which cue lights its home.
+- **S2 answers:** each hidden unit's bonds to the 64 mouth units: what its home says.
+- **S3 rows:** each home's context row over the 768 bells (6 bands of 128): which earlier winners it listens for.
+- **S4 match:** for one target, the 32 contexts as points. A point's coordinates are the family homes' mean match
+  (row times reading) at the evaluation's target onsets after that context. This is the space the race reads.
+- **S5 growth:** slots in use, and the effective number of winning homes, over 16 windows of training.
+
+**Dimension at a scale.** A space's Gram matrix has eigenvalues; take each as a share of their sum. The dimension at
+scale s is the number of shares above s (s = 0.1, 0.03, 0.01, 0.003). The participation ratio is reported beside it.
+In S4 the spectrum is also taken across halves (even repeats against odd), which counts only directions that repeat.
+
+**Definitions** (the physics gate's, race_k32.py, unchanged).
+- A context's class is its action, k mod 4: eight contexts to a class. For one target the four classes map one to one
+  onto the four actions, so within a target's family "same class" and "same answer" are the same thing.
+- A target's family: the slots that won at least 2 of its training presentations (presentations with no winner are
+  left out). A home's class: the context class it most often answered right. A unit: one (class, target) pair's homes.
+- A context's serving home, for a target: the home that wins most of its 24 evaluation onsets. For that context the
+  family's other homes of the same class are its siblings and the homes of other classes are its strangers.
+
+**What the canon already has** (searched before this entry: Lean, docs and papers of every date, and the parent
+repository).
+- No measurement of the present organism's keys, rows or match as a space. Effective ranks exist for older systems.
+- Composition on held-out pairs (G2) is 0.00-0.03 for every current arm (11.54 section 6c). The family-credit rule that
+  teaches a class to a whole family is 11.181.
+- "A tree has no cycle space and hence no harmonic memory" (docs/OMEGA_VEHICLE_PREREG_2026-07-04.md, line 185).
+- Three metrics on coupling space are on record and they disagree: 1/K (papers/current/lattice_theory/
+  universal_plm_manifold.md, asserted), the one-bond susceptibility 1 − R0² − R0/K (coherence_landscape_manifold.md
+  section 1.2), and the mobility metric dk²/(η R0) (JointCoherenceAscent.lean, proven as the ascent's metric). The
+  covariance between different bonds as a metric is not in the canon. It is taken up in the next entry, not here.
+- "The same law at the next scale" was tested and came out negative: "CLR relaxes to a point in coupling-space, it
+  does not coarse-grain" (docs/RG_BRIDGE_IDENTITY_2026-07-05.md).
+
+**What has been seen already** (so that no expectation below passes as independent of it).
+- The physics gate's verdict on these four runs (11.215, the entry above): target and context accuracy; memories per
+  target (14 and 19, 22 and 15, 10 and 11, 17 and 12); family sizes (19 and 31, 27 and 23, 18 and 21, 24 and 24); homes
+  per unit; slots in use (84, 85, 77, 86); a right-class home won every onset.
+- PG-RACE: the best right-class home's gain led the best wrong-class home's by at least 0.25 on every onset of seeds
+  1401, 1403 and 1404, and on 960 of 1,536 onsets of 1402 (below 0.10 on the other 576). So "strangers read lower than
+  the winner" is already known on three seeds. How low, and how the siblings read, is not.
+- The ladder runs' co-lit copies (11.217): a unit's copies light together, which needs comparable gains. That already
+  leans against a pure lookup table.
+- A smoke run of the probe's first version on seed 1401 (01:18). Its values were not read. A listing of the JSON's
+  structure showed five things by accident: 9 and 13 serving homes on seed 1401, three entries in the unit-size
+  tables, an empty entry for idle slots, all four row relations present, and 16 growth windows.
+- The probe was extended after that smoke (birth keys, one-bond shares, distances between class centres, correlations
+  between conditions). The extended version has run on made-up data only.
+- The synthetic test's output (made-up data; saved as synthetic_test.out and quoted below as anchors).
+
+**The prior, and its revision before any data.**
+- **The prior told to Michael (11-09): "a lookup table".** Each home's row holds the contexts it serves and says
+  nothing about the rest. On a context it does not serve, a family home reads neutral whatever its class.
+- **Revised on re-reading the write rule** (organism.py `_family_credit`, lines 2267-2298; 11.181), before any value.
+  On every rewarded outcome, every other sure home whose key matches the cue has its row written on this trial's
+  reading: toward +1 if its own answer is the rewarded action, toward −1 if it is not. A target's family shares one
+  key, and in a family class and answer are the same thing. So every sure family home is taught the whole class
+  boundary, one context at a time: + on its class's eight contexts, − on the other 24.
+- **The revised expectation is a class separator.** For one target the 32 contexts sit on four points, eight to a
+  point: the corners of a tetrahedron, three dimensions. A lookup table would instead spread them over as many
+  directions as there are serving homes, less one.
+- The prior was mine and was wrong about the rule as built. Both pictures are kept below, with the lines that tell
+  them apart, because the rule only says what sure homes are taught. Homes below the sure line are not taught, and
+  what the rows hold after 32,768 trials is the measurement.
+- One sense of "lookup table" survives and this probe cannot test it. Nothing in the reading ties the contexts of a
+  class together (class_chord 0, claim_bells 0), so the boundary is learned context by context and has nothing to
+  say about a context it never met.
+
+**Expectations.** There are 8 target cases (2 targets on 4 seeds). "Most" means at least 6 of 8, or at least 3 of 4
+seeds for a per-seed number. The direction of each line follows from the rules as built. The thresholds are my
+judgment, set between the synthetic test's two anchors where there are anchors. Guesses are marked.
+
+**S1 keys: a codebook, one direction per cue.**
+- A key is the running average of the cue hearings its home was lit on (keys.py). One noisy, masked hearing matches
+  the clean code at 0.705 and n hearings at 1/sqrt(1 + 1.01/n). Chance is 0.111. Expected: mean alignment of a home's
+  key with its own cue at least 0.85, and the best-matching cue is the home's own for at least 0.9 of labelled homes.
+- At least 0.9 of a key's power lies in the span of the 34 cue codes (chance 34/64 = 0.53).
+- A target's family is copies of one key: mean overlap inside a family at least 0.8; across the two families near
+  chance (below 0.2).
+- A home's two hidden units hold the same key up to a factor: one-bond share at least 0.9 (two random keys: 0.56).
+- **Keys carry no class.** Same-class context keys are no closer than different-class ones: the difference is inside
+  its permutation null (p above 0.05) on most seeds, and key overlap follows code overlap (correlation above 0.8).
+- **Dimension.** At birth the keys in use are random: participation ratio about 46 of 64 (for about 168 units), no
+  direction above a tenth, about 60 above 0.003. Trained: two heavy directions (the two families, shares near 0.2 to
+  0.4 each) and about 32 light ones (one per context, each near 0.012): 2 dimensions at scale 0.1 and 0.03, 30 to 36 at
+  scale 0.003, participation ratio 5 to 8. Learning takes the key space from 64 dimensions to 34, the number of cues.
+
+**S2 answers: four directions.**
+- At least 0.95 of homes in use hold an answer. Its best action code carries it: alignment at least 0.9 on average,
+  at least 0.8 of its power inside the span of the four codes (chance 4/64), and the best action is the rule's for at
+  least 0.9 of labelled homes.
+- **Dimension.** The top four directions hold at least 0.8 of the answers' Gram: 4 dimensions at scales 0.1 and 0.03.
+  In this space the classes are fully folded: every home of a class points the same way.
+
+**S4 match: the lines that tell the two pictures apart.** Each line gives the synthetic test's two anchors first
+(class separator / lookup table; family of 12, row scale 0.6, repeat noise 0.1).
+- **Sibling lift:** the siblings' mean match over the serving home's (1.02 / 0.00). Expected at least 0.5 in most
+  cases. At most 0.25 in most cases would be the lookup table.
+- **Strangers:** their mean match (−0.60 / 0.00). Expected at most −0.15 in most cases, with at least 0.7 of
+  (context, stranger) pairs at or below −0.15. Between −0.15 and 0.15 in most cases would be the lookup table.
+- **Class share:** the share of the match's variance over contexts that lies between classes, across halves
+  (1.00 / 0.28, where the winners' own table gives 0.28). Expected at least 0.7 in most cases and at least 0.3 above
+  the winners' reference. Within 0.1 of the reference in most cases would be the lookup table.
+- **Dimension across halves** (participation ratio 3.0 / 10.6; directions that repeat 3 / 11 = serving homes less
+  one; at scale 0.1 the counts are 3 / 5). Expected a participation ratio of at most 5 and 3 directions at scale 0.1
+  in most cases. Finer scales may hold more: that count is the measurement, with no line.
+- **Distances:** contexts of one class served by different homes sit much closer than contexts of different classes
+  (0.0 against 8.7 / 0.72 against 0.72). Expected a ratio below a quarter in most cases.
+- **The tetrahedron is stretched by copies.** For a class separator of scale a, the squared distance between two
+  class centres is 4a² (n_i + n_j), with n the classes' numbers of family homes. So the distance per home is one
+  number for all six pairs (1.44 with spread 0.004 / 0.04). Expected spread (sd over mean) at most 0.3 in most cases.
+- **The fine scale is open.** If the class picture were exact, siblings would tie in gain and which sibling wins a
+  context would be a lottery: for n equal copies the leading home takes about 0.58, 0.43 and 0.31 of 24 onsets at n
+  = 2, 3 and 5. Leading shares near 1 in units of several homes would mean the rows also hold a home's own contexts
+  (a lookup table underneath the class separator). No expectation: this is the question the fine scale answers.
+- **Seed 1402** (576 low-lead onsets, as many as 24 of its 64 conditions hold). A guess: one or a few family homes
+  read high on contexts of other classes. Then the share of stranger pairs at or above 0.15 is above 0.02 on a
+  target of 1402 and below 0.02 on the other seeds. The other possibility, a serving home that reads neutral,
+  shows as a winner's gain near 0.85 there.
+
+**S3 rows: where the match is stored.**
+- A serving home's row puts positive weight on the bells of its own contexts' homes and of its siblings' contexts'
+  homes, and negative weight on the bells of strangers' contexts' homes. Expected in most cases: the sibling weight is
+  at least half the own weight, and the stranger weight is below zero. The lookup table has both near zero.
+- Two serving rows of one class point the same way, inside a target and across the two targets (mean cosine at least
+  0.5 for both), because both targets listen to the same context homes. The lookup table has these near zero.
+- Rows of different classes are near orthogonal: two ±1 class boundaries over four equal classes have inner
+  product zero, and unequal sizes of the + and − parts move the cosine either way (mean between −0.35 and 0.35).
+  This line does not tell the two pictures apart.
+- **Dimension.** The serving rows span about four directions (three class contrasts and the constant): participation
+  ratio 4 to 8. The lookup table gives about one direction per serving home.
+
+**The whole match space, tilings and growth.**
+- The reading at a target's onset does not know which target is coming. So a context's two conditions (one per
+  target) sit on one point: their correlation over all slots in use is within 0.1 of a condition's correlation with
+  itself across halves. This holds in both pictures. (The synthetic lookup table lights only the coming target's
+  home, so its −0.04 on this measure is an artifact of how it was made.)
+- Context homes' rows are taught nothing about class, so over all slots the space has the three class dimensions at
+  scale 0.1 and more, class-free ones below. Their number is reported, no line.
+- The two targets split a class's contexts among their serving homes independently (no mechanism ties them): the
+  agreement of the two splits is inside its permutation null (p above 0.05) on most seeds.
+- Growth: slots in use rise with a falling slope to the known 77-86. A context ends with about one effective home
+  (1.0 to 1.3 in the last window). A target's effective homes lie between 4 (one per class) and its known memories
+  (10 to 22).
+
+**What the probe cannot say.**
+- It is passive and reads one moment: the end of training. It says nothing about movement on the shape, about
+  transfer to a context never met, or about depth (these runs are one item back).
+- The readings themselves are not saved. S4 uses the saved match at each of the 1,536 evaluation onsets.
+- Four seeds, one run each, one arm. Every number is development, no line.
+
+**Order of work.** This entry and the tools are committed before the probe runs. The four JSONs are then read
+through shape_report.py and set against the expectations above, hits and misses alike.
