@@ -23165,3 +23165,32 @@ to 8 homes did.
 - Bigger worlds make bigger families: the K = 32 runs on this arm (S_K32_105-108) hold 12 to 17 memories per target,
   the K = 8 ladder 8 to 15. So more units should cross the line there (not counted: those runs keep no trace). The read certificate's coverage at scale depends on how many units reach 5 homes, and on
   which state their recalls reach.
+
+**11.215, L16_106_t2's per-recall certificate (20:10; recorded 20:15; scratch cert_detail/detail_L16_106_t2.json,
+an2_L16_106_t2.txt; cert_free.sh, no worker paused): (a) and (b) hold; (c) fails, with the brief kind on seed 106 at 16
+back. What separates the two kinds is how much the owner leads its copies.**
+- **(a) The route:** holds. At P48 (1, 8) was right 0.31 of the time, against 0.71-0.96 for target 8's other classes.
+  It was at 0.48 at P96 and served by P160 (0.98).
+  - Occupation: at P24 a generalist, 77, won 44 of (1, 8)'s 48 trials, 36 with class 0's answer a3. It was then right
+    in classes 0, 1 and 3, and is now a home of (0, 8). At P96, class 2's homes 1 and 91 won 14 with a0.
+  - Its six homes first won at P32-105 (86, 40, 93, 21, 87, 15), four of them at its own contexts.
+- **(b) The per-recall certificate:** holds. 3 recalls have a second slot lit at the winner's weakest moment, all
+  (1, 8)'s, so 12 of its 15 owner recalls have one slot lit. The 4 uncertified recalls are these 3 and one
+  single-winner recall of (0, 8) (winner power 6.50). Without co-lighting the coverage is 0.994.
+- **(c) The kind:** fails. The 3 co-lit recalls are of the brief kind.
+  - All six homes are lit at the window's start: the owner, 86, at 1.32-1.64, and a total of 4.34-4.97. CoLitCopies'
+    law at 6 copies gives 1.34 and 4.71.
+  - By the window's end the owner is alone at 10.12-10.68.
+  - By the stated falsifier, the brief kind is not a matter of seed 105 at 32 back.
+- **What separates the two kinds** (post hoc, development, the eight units of 5 or more homes):
+  - Every winner's power rises through the window. In single-winner recalls it goes from about 8 at the start (medians
+    7.54-8.34) to 9.62-10.67 at the end, in every run.
+  - In the held kind the whole family stays lit and shares the rise: the owner ends at 0.4-2.6. In the brief kind the
+    owner breaks away.
+  - CopiesSplit says a common rise keeps equal copies together (`hold_iff_drive`), so the break needs the owner driven
+    above its copies. The training races agree. In the last quarter of training the owner won 0.14, 0.20, 0.20, 0.21
+    and 0.22 of its unit's races in the five held units, and 0.27, 0.28 and 0.37 in the three brief ones.
+  - Co-lit recalls so far: 50 of the held kind (four runs) and 19 of the brief kind (three runs).
+- **Prediction** (development, no line; for the next units of 5 or more homes, written before their per-recall
+  checks): an owner with at least 0.27 of its unit's last-quarter training wins gives the brief kind, and one with at
+  most 0.22 the held kind.
