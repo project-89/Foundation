@@ -26175,3 +26175,64 @@ r = e a / 2 (about 0.005 for e near one per cent) and stops; the measured r runs
   test (does the answer still learn; does the wear stop).
 - Lean: the recursion's closed form, the best age sqrt(3 a) / d, and the contrast (a step with its own signal
   settles; a step without it does not).
+
+#### 11.225, THE WEAR FORECAST FOR 64 BACK, WRITTEN BEFORE ANY 64-BACK OUTPUT IS READ (15:15, 2026-11-10)
+
+No 64-back output has been read. This entry uses the world generator alone (the filler sequence of each
+64-back seed) and the twenty organisms at 16 to 32 back. Its lines are judged only after Michael approves
+11.223 and the freeze commit exists. I worked alone; no independent reviewer has read this entry.
+
+**The forecast (`studies/d1225_replay/wear_forecast.py`).** A filler cue played k times a trial gains
+16 k U (1 - f) hearings per unit of P (U = 0.95, the entry above; f = its current share of failed tests). Its
+key's clean match is c(n) = 1 / sqrt(1 + 1.01 / n + rho n) with rho = 2.572e-5. The chance that the noisy
+presentation falls under the mature bar 0.583 is taken as normal: mean m0 c, variance s0^2 + kap (1 - c^2).
+The share of searches that accept nothing is the sum over fillers of k f, over depth + 1.
+
+**Calibration on the twenty (post hoc; these organisms set rho).**
+- Fit on 266 mature filler pairs: m0 = 0.7110 (largest miss of the mean 0.0024), s0 = 0.0240, kap = 0.00314.
+  Failure share from the fit against each pair's own: correlation 0.999, median miss 0.0036, largest 0.031.
+- Forecast against the runs' own counters, by stretch, where the measured share is at least 0.01
+  (26 stretches): forecast over measured has median 0.883, quartiles 0.650 and 1.038, range 0.355 to 1.955;
+  24 of 26 lie in [0.5, 2.0]; the logs correlate at 0.934.
+- Horizon pair, forecast / measured: seed 105: 0.0072 / 0.0120 (96 to 160), 0.0475 / 0.0572 (to 256),
+  0.1452 / 0.1400 (to 384), 0.2661 / 0.2643 (to 512). Seed 106: 0.0038 / 0.0058, 0.0351 / 0.0344,
+  0.1443 / 0.0922, 0.2946 / 0.1507. The forecast overshoots seed 106 late; there some cues are split over two
+  homes, so each key has heard less than the forecast assumes.
+- Unlike part P's prediction this is not an upper bound; it is roughly centred.
+- A floor the wear does not explain: in the stretches up to P 48 the measured share is 0.0003 to 0.0020
+  (median 0.0009) while the forecast is 0.0000 to 0.0003. Another, small source; not studied.
+
+**The forecast for the fourteen 64-back organisms (P 120; stretches 0 to 48, 48 to 96, 96 to 120).**
+
+| seed | busiest cue, plays a trial | 48 to 96 | 96 to 120 | busiest key at the end: hearings, clean |
+|---|---|---|---|---|
+| 105 (three paths) | 7 | 0.0089 | 0.0408 | 12,343, 0.871 |
+| 106 (three paths) | 8 | 0.0132 | 0.0556 | 13,818, 0.859 |
+| 1301 | 8 | 0.0179 | 0.0715 | 13,818, 0.859 |
+| 1302 | 9 | 0.0157 | 0.0615 | 15,164, 0.848 |
+| 1303 | 8 | 0.0123 | 0.0507 | 13,818, 0.859 |
+| 1304 | 6 | 0.0055 | 0.0285 | 10,746, 0.885 |
+| 1305 | 6 | 0.0059 | 0.0300 | 10,746, 0.885 |
+| 1306 | 9 | 0.0143 | 0.0544 | 15,164, 0.848 |
+| 1307 | 8 | 0.0113 | 0.0482 | 13,818, 0.859 |
+| 1308 | 6 | 0.0037 | 0.0202 | 10,746, 0.885 |
+
+Up to P 48 every forecast is at most 0.0003. In plain words: at this rung the forecast says wear is small.
+Two to seven searches in a hundred accept nothing in the last stretch, about what 32 back showed at P 256
+(0.049), because 63 fillers for 120 rounds is nearly the same use as 31 fillers for 256.
+
+**Lines for the 64-back organisms (judged after the freeze, scripts unchanged).**
+
+| line | statement | holds if |
+|---|---|---|
+| K6a | the wear law at the fixed rate: `key_wear.py`, filler homes with at least 2,000 hearings, predicted clean 1 / sqrt(1 + 1.01 / n + 2.572e-5 n) | median absolute error of clean at most 0.02 on at least 12 of 14 organisms, and on at least 6 of the 8 fresh seeds |
+| K6b | the forecast share on 96 to 120 (table above) against the run's own counters | forecast over measured in [0.5, 2.0] on at least 10 of 14 |
+| K6c | part P's bound: `noisy_keys.py` unchanged (2,000 draws, last stretch from 96) | predicted at least the measured share on at least 13 of 14 |
+| K6d | one rate for every role, at a depth not seen | contexts' median rate over fillers' between 0.8 and 1.2, pooled over the fourteen |
+
+Described, not judged: the stretch 48 to 96 (most forecasts sit near the unexplained floor); the busiest key's
+hearings against the table; the rate by hearings (does the bend above 14,000 show again).
+
+**What a miss would mean.** K6a missing on the fresh seeds: the rate is a property of the two ladder seeds, not
+of the organism. K6b missing low (forecast under half the measured): another source of failed tests grows with
+depth. K6b missing high: cues split over homes more at 64 back, and the hearings fall short of the forecast.
