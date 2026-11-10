@@ -23344,3 +23344,18 @@ judge_1214.py runs_ks --amend-1215, and d1215/judge_1215_ladder.txt from judge_1
     0.65; at most 2 of 8 are over the slot line.
   - d1215/pc.txt is written with this entry's commit, and run_1215c.sh then runs C64d (seeds 105-106 × tags 0-2) and
     C64f (seeds 1301-1308), each at 120 per combination with checkpoints at 48 and 96.
+
+**11.215, L24_106_t2's per-recall certificate (21:05; recorded 21:06; scratch cert_detail/detail_L24_106_t2.json,
+an2_L24_106_t2.txt; cert_free.sh, no worker paused): no recall has a second slot lit at the winner's weakest moment,
+(2, 8)'s included. The first expectation fails, so the kind predictions have nothing to test.**
+- **(2, 8)**, 5 homes: all 13 of its owner recalls (7 at context 2, 6 at context 6) have one slot lit, the owner (73)
+  at 7.81-8.61 at its weakest. It is the first unit of 5 or more homes without a co-lit recall. The other ten such
+  units had them on 20-100% of their own recalls, including two other 5-home units (L24_106_t0's (0, 9) and (2, 9):
+  9 of 13 and 9 of 15).
+- **The run:** another slot is lit at the window's end in 4 recalls (all homes of the same unit). The 6 uncertified
+  recalls are single-winner recalls of (3, 9) (3, a one-home unit) and (0, 8) (3); the weakest, at (0, 8), has its
+  winner at 5.66. The coverage is 0.968 with no co-lighting at all.
+- **Reading.** This is what CopiesSplit allows and no more: 5 or more copies can stay lit together (their tie is
+  stable), and the single-winner state is stable too, so a big family need not ever light together. In the 13 runs
+  with a per-recall check, family size is necessary for co-lighting and not sufficient: 10 of the 11 units of 5 or
+  more homes co-lit, and of the 93 smaller units only one, once, beside another unit's 8 homes.
