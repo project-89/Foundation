@@ -25207,3 +25207,78 @@ studies/d1219_metric/canon_curvature_check.py and canon_curvature_check.out).**
   The explorer script is untouched; its `fisher_KK` is the density and not ψ''.
 - **The decision details** Michael asked for (the stage-2 ruling, the four review proposals, the dark-home line, the
   replay tool) go to them in the session. Nothing is ruled in this entry.
+
+**11.215, AN ADDENDUM TO THE HORIZON PAIR: the share of learning searches that accept no memory keeps rising to P 512,
+and by the last stretch a quarter of seed 105's presentations write nothing (post hoc and passive, no line, no
+organism run; recorded 12:13; studies/d1215_homeostasis/scratch: horizon_noaccept.py, horizon_noaccept_where.py,
+horizon_noaccept_keys.py, horizon_noaccept.txt).**
+
+- **Why this was looked at.** The independent re-read of the ladder recorded that searches without an accepted winner
+  rise late (1.1%, 3.3% and 4.9% of searches from P 160 to P 256 at 16, 24 and 32 back) and wrote: "The horizon pair
+  (to 512) tests whether this costs anything later." The horizon entry (two entries up) did not answer that. This one
+  does, as far as the saved data reach. Earlier records of the same counter: at 128 back, among 11.200's entries ("A
+  filing stress of the depth, not of the phase bells; not studied further here."), and on the as-built ladder ("So the
+  surge is not by itself the erosion.").
+- **What such a search is, read from the code** (organism.py, `_race_decided_search`, `_finish_search` and
+  `learn_from_reward`; read, not changed). On a learning presentation the race's winner is accepted if it is a memory
+  in use whose key match with the cue reaches its acceptance bar (0.401 young, 0.583 mature), or if it is a spare,
+  which becomes a new memory. Otherwise the novelty broadcast quenches every memory in use and a second race is run,
+  and its winner is accepted only if it is a spare. When neither happens the search accepts nothing. The presentation
+  then tunes no key and its outcome is written to no memory.
+- **The counts, per stretch of training** (searches that accepted nothing / searches; from the checkpoints' counters):
+
+  | stretch | HZ32_105_t3 | rate | HZ32_106_t3 | rate |
+  |---|---|---|---|---|
+  | P 0-24 | 11 / 12,697 | 0.0009 | 9 / 12,689 | 0.0007 |
+  | P 24-48 | 12 / 12,699 | 0.0009 | 12 / 12,701 | 0.0009 |
+  | P 48-96 | 44 / 25,391 | 0.0017 | 33 / 25,399 | 0.0013 |
+  | P 96-160 | 407 / 33,802 | 0.0120 | 196 / 33,843 | 0.0058 |
+  | P 160-256 | 2,902 / 50,692 | 0.0572 | 1,748 / 50,742 | 0.0344 |
+  | P 256-384 | 9,463 / 67,592 | 0.1400 | 6,230 / 67,603 | 0.0922 |
+  | P 384-512 | 17,868 / 67,598 | 0.2643 | 10,188 / 67,595 | 0.1507 |
+
+  The six ladder runs at 32 back gave 0.0471, 0.0413 and 0.0769 (seed 105) and 0.0513, 0.0406 and 0.0390 (seed 106)
+  over P 160-256: the horizon runs sit beside them there (0.0572 inside seed 105's three; 0.0344 just under seed 106's
+  three), and then go on rising.
+- **What the other counters say.**
+  - From P 256 on, every such search is a novelty race that ended on a memory in use: 9,464 novelty races against
+    9,463 searches that accepted nothing and 17,868 against 17,868 (seed 105); 6,230 against 6,230 and 10,188 against
+    10,188 (seed 106).
+  - Memories born from P 256 on: 1 (seed 105) and 0 (seed 106), out of 27,332 and 16,418 novelty races. Units in use
+    at P 256, 384 and 512: 65, 66, 66 (seed 105) and 97, 97, 97 (seed 106).
+  - The writes follow. Outcome writes in the last stretch: 49,709 on seed 105 (58,115 in the stretch before, of the
+    same length) and 57,388 on seed 106 (61,340). Key tunings: 49,730 and 57,407.
+- **What it is not** (two passive checks: the saved trained organisms and the training traces).
+  - Not keys that fell under their bars. On both trained organisms every memory that ever won a presentation matches
+    its own cue above its bar. Seed 105: context homes 0.621-0.990 (median 0.987), filler homes 0.707-0.914 (median
+    0.861), target homes 0.866-0.996 (median 0.994). Seed 106: context homes 0.983-0.996, filler homes 0.568-0.912
+    (median 0.844; the ones under 0.583 are young, with the bar 0.401, and took no presentation in the last stretch),
+    target homes 0.823-0.997 (median 0.985). No such memory matches a cue that is not its own at its bar or above
+    (largest 0.366 and 0.319). Two units in use on seed 106 never won a presentation.
+  - Not presentations that end on another cue's memory. The recorded winner of a presentation is a memory of the
+    presented cue on all but 1 (seed 105) and 2 (seed 106) of the last stretch's 67,584 presentations, and its key
+    passes its bar on the presented cue.
+  - What is left. On these searches the first race was won by a memory in use whose key does not match the cue, so it
+    was not taken as familiar. The novelty race was then run, and the presentation ended on the cue's own memory,
+    which that race cannot accept because it is in use. Which memory won the first race is not recorded. The memory of
+    the presentation before is the natural suspect (the incumbent's advantage of 11.35); that is a guess and it is not
+    tested. The check uses the keys at P 512 for the whole last stretch.
+- **What it costs so far: nothing that a line measures.** Accuracy is 0.990 on both runs at P 512, the slip over P
+  384-512 is 0.000 and 0.001, and owners answer right 1.00. Evaluation applies no acceptance test, so the rate cannot
+  lower a score directly. What it lowers is the number of presentations that write.
+- **Why it is recorded.**
+  - The rate has not levelled off. Over the last three stretches it is 0.057, 0.140, 0.264 on seed 105 and 0.034,
+    0.092, 0.151 on seed 106.
+  - The next stage is an organism that runs without end. A share of presentations that write nothing, growing with the
+    organism's age, and no birth of a memory after P 256, are facts about that stage. Whether this is protection (a
+    settled memory left alone) or a loss (a correction or a new cue that cannot be filed) is not known: nothing new
+    was asked of these organisms after P 256.
+  - It stands beside the horizon entry's second observation (the certificate covers fewer recalls at P 512). Both say
+    that the organism at P 512 is not the organism at P 256 with more practice, while every scored line holds. Whether
+    the two share a cause is not known.
+- **Not claimed.** No line is judged or added, and nothing in 11.215's lines or the law's changes. The cause is not
+  identified. Two runs, one noise path each.
+- **Open** (nothing is proposed as a run here):
+  - Which memory wins the first race of such a search. A read-only counter in the probe would say, on any later run.
+  - Whether an old organism can still file a correction or a new cue: the same question asked of an organism at P 96
+    and at P 512. It would be preregistered, and it belongs to continuous operation.

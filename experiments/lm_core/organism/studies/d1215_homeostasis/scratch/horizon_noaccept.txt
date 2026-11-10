@@ -1,0 +1,137 @@
+horizon_noaccept.py (the horizon pair, then the six ladder runs at 32 back)
+HZ32_105_t3
+  stretch     searches  no accept     rate  novelty races  born  accepted familiar  outcome writes  key tunings  in use
+  P   0-24      12697         11  0.0009             44    43              12643           12640        12686  43
+  P  24-48      12699         12  0.0009             19     7              12680           12638        12687  50
+  P  48-96      25391         44  0.0017             56    12              25335           25259        25347  62
+  P  96-160     33802        407  0.0120            408     1              33394           33376        33395  63
+  P 160-256     50692       2902  0.0572           2904     2              47788           47782        47790  65
+  P 256-384     67592       9463  0.1400           9464     1              58128           58115        58129  66
+  P 384-512     67598      17868  0.2643          17868     0              49730           49709        49730  66
+HZ32_106_t3
+  stretch     searches  no accept     rate  novelty races  born  accepted familiar  outcome writes  key tunings  in use
+  P   0-24      12689          9  0.0007             44    46              12634           12648        12680  46
+  P  24-48      12701         12  0.0009             25    13              12676           12634        12689  59
+  P  48-96      25399         33  0.0013             51    18              25348           25262        25366  78
+  P  96-160     33843        196  0.0058            204     8              33639           33553        33647  88
+  P 160-256     50742       1748  0.0344           1754     6              48988           48913        48994  97
+  P 256-384     67603       6230  0.0922           6230     0              61373           61340        61373  97
+  P 384-512     67595      10188  0.1507          10188     0              57407           57388        57407  97
+L32_105_t0
+  stretch     searches  no accept     rate  novelty races  born  accepted familiar  outcome writes  key tunings  in use
+  P   0-24      12699         15  0.0012             50    47              12637           12636        12684  47
+  P  24-48      12703         11  0.0009             22    11              12681           12635        12692  58
+  P  48-96      25394         47  0.0019             57    10              25337           25251        25347  68
+  P  96-160     33802        475  0.0141            475     0              33327           33309        33327  68
+  P 160-256     50695       2387  0.0471           2389     2              48306           48295        48308  70
+L32_105_t1
+  stretch     searches  no accept     rate  novelty races  born  accepted familiar  outcome writes  key tunings  in use
+  P   0-24      12698         12  0.0009             42    42              12644           12640        12686  42
+  P  24-48      12700          6  0.0005             17    11              12683           12641        12694  53
+  P  48-96      25396         34  0.0013             49    15              25347           25263        25362  68
+  P  96-160     33806        276  0.0082            279     3              33527           33506        33530  71
+  P 160-256     50694       2092  0.0413           2092     0              48602           48591        48602  71
+L32_105_t2
+  stretch     searches  no accept     rate  novelty races  born  accepted familiar  outcome writes  key tunings  in use
+  P   0-24      12699         14  0.0011             52    47              12638           12637        12685  47
+  P  24-48      12700          7  0.0006             18    11              12682           12641        12693  58
+  P  48-96      25373         38  0.0015             43     5              25330           25279        25335  63
+  P  96-160     33801        444  0.0131            444     0              33357           33341        33357  63
+  P 160-256     50698       3898  0.0769           3901     3              46797           46781        46800  66
+L32_106_t0
+  stretch     searches  no accept     rate  novelty races  born  accepted familiar  outcome writes  key tunings  in use
+  P   0-24      12693         10  0.0008             37    43              12640           12645        12683  43
+  P  24-48      12704         11  0.0009             24    13              12680           12633        12693  56
+  P  48-96      25388         44  0.0017             53     9              25335           25266        25344  65
+  P  96-160     33817        357  0.0106            362     5              33455           33418        33460  70
+  P 160-256     50697       2601  0.0513           2602     1              48095           48080        48096  71
+L32_106_t1
+  stretch     searches  no accept     rate  novelty races  born  accepted familiar  outcome writes  key tunings  in use
+  P   0-24      12690         14  0.0011             41    40              12636           12643        12676  40
+  P  24-48      12696          9  0.0007             20    11              12676           12642        12687  51
+  P  48-96      25391         39  0.0015             51    12              25340           25267        25352  64
+  P  96-160     33836        221  0.0065            229     8              33607           33536        33615  72
+  P 160-256     50701       2056  0.0406           2057     1              48644           48621        48645  73
+L32_106_t2
+  stretch     searches  no accept     rate  novelty races  born  accepted familiar  outcome writes  key tunings  in use
+  P   0-24      12695         10  0.0008             45    47              12638           12641        12685  47
+  P  24-48      12691          9  0.0007             19    10              12672           12648        12682  58
+  P  48-96      25424         68  0.0027             81    13              25343           25217        25356  72
+  P  96-160     33846        232  0.0069            240     8              33606           33511        33614  80
+  P 160-256     50699       1977  0.0390           1978     1              48721           48700        48722  82
+
+horizon_noaccept_where.py
+HZ32_105_t3 presentations 270336 cues 26 registers that ever won 66
+  registers whose top cue holds under 0.9 of their wins: 0
+  stretch | no-accept rate (law.json) | foreign-winner share: all, context, fillers, target | n
+  P   0-24  | 0.0009 | 0.0002, 0.0026, 0.0001, 0.0000 | 12672
+  P  24-48  | 0.0009 | 0.0001, 0.0000, 0.0000, 0.0026 | 12672
+  P  48-96  | 0.0017 | 0.0000, 0.0000, 0.0000, 0.0013 | 25344
+  P  96-160 | 0.0120 | 0.0000, 0.0000, 0.0000, 0.0000 | 33792
+  P 160-256 | 0.0572 | 0.0000, 0.0000, 0.0000, 0.0000 | 50688
+  P 256-384 | 0.1400 | 0.0000, 0.0000, 0.0000, 0.0000 | 67584
+  P 384-512 | 0.2643 | 0.0000, 0.0000, 0.0000, 0.0005 | 67584
+  last stretch, foreign wins by presented cue (cue: foreign / presented): 9: 1/1047, 0: 0/230, 23: 0/4096, 22: 0/4096, 21: 0/6144, 20: 0/2048, 19: 0/4096, 18: 0/2048
+  last stretch, foreign wins by winning register (register[its cue]: count): 39[11]: 1, 0[0]: 0, 92[0]: 0, 91[8]: 0, 90[0]: 0, 89[0]: 0, 88[0]: 0, 87[5]: 0
+  last stretch, registers taking any foreign win: 1 of 66
+HZ32_106_t3 presentations 270336 cues 26 registers that ever won 95
+  registers whose top cue holds under 0.9 of their wins: 0
+  stretch | no-accept rate (law.json) | foreign-winner share: all, context, fillers, target | n
+  P   0-24  | 0.0007 | 0.0001, 0.0026, 0.0000, 0.0000 | 12672
+  P  24-48  | 0.0009 | 0.0001, 0.0000, 0.0000, 0.0026 | 12672
+  P  48-96  | 0.0013 | 0.0000, 0.0000, 0.0000, 0.0000 | 25344
+  P  96-160 | 0.0058 | 0.0000, 0.0000, 0.0000, 0.0000 | 33792
+  P 160-256 | 0.0344 | 0.0000, 0.0000, 0.0000, 0.0013 | 50688
+  P 256-384 | 0.0922 | 0.0000, 0.0000, 0.0000, 0.0000 | 67584
+  P 384-512 | 0.1507 | 0.0000, 0.0000, 0.0000, 0.0010 | 67584
+  last stretch, foreign wins by presented cue (cue: foreign / presented): 8: 1/1055, 9: 1/993, 0: 0/271, 23: 0/2048, 22: 0/6144, 21: 0/6144, 20: 0/4096, 19: 0/4096
+  last stretch, foreign wins by winning register (register[its cue]: count): 61[1]: 1, 80[11]: 1, 91[9]: 0, 90[8]: 0, 89[22]: 0, 88[0]: 0, 87[8]: 0, 86[0]: 0
+  last stretch, registers taking any foreign win: 2 of 95
+
+horizon_noaccept_keys.py
+HZ32_105_t3 codes (26, 64) width 64 registers 128 in use 66 maturity mode trace familiarity race selection physical
+  bars in use: [0.401, 0.583] mature in use: 61 of 66
+  context homes 9: own-cue key match min 0.621, 5% 0.764, median 0.987, max 0.990; below their bar 0
+  filler homes 17: own-cue key match min 0.707, 5% 0.766, median 0.861, max 0.914; below their bar 0
+  target homes 40: own-cue key match min 0.866, 5% 0.937, median 0.994, max 0.996; below their bar 0
+  in use but never a recorded winner: 0
+  largest key match of a home that ever won with a cue not its own: 0.366 (register 39, its cue 11, the other cue 9, its bar 0.583); homes that ever won with any such match at or above their bar: 0
+  last stretch: share of presentations whose recorded winner is below its bar on its own cue (final keys): 0.0000; on the presented cue: 0.0000
+  last stretch no-accept rate (law.json): 0.2643
+    context presentations 2048: below-bar share 0.0000
+    filler presentations 63488: below-bar share 0.0000
+    target presentations 2048: below-bar share 0.0005
+  ten lowest own-cue matches (register[cue] role match bar wins in last stretch):
+    87[5] context 0.621 0.401 0
+    28[13] filler 0.707 0.401 0
+    19[14] filler 0.780 0.583 8192
+    25[13] filler 0.796 0.583 8192
+    113[21] filler 0.808 0.583 6144
+    47[25] filler 0.822 0.583 4096
+    118[16] filler 0.857 0.583 4096
+    32[23] filler 0.857 0.583 4096
+    39[11] filler 0.860 0.583 4097
+    44[24] filler 0.861 0.583 2048
+HZ32_106_t3 codes (26, 64) width 64 registers 128 in use 97 maturity mode trace familiarity race selection physical
+  bars in use: [0.401, 0.583] mature in use: 79 of 97
+  context homes 9: own-cue key match min 0.983, 5% 0.984, median 0.989, max 0.996; below their bar 0
+  filler homes 22: own-cue key match min 0.568, 5% 0.583, median 0.844, max 0.912; below their bar 0
+  target homes 64: own-cue key match min 0.823, 5% 0.918, median 0.985, max 0.997; below their bar 0
+  in use but never a recorded winner: 2
+  largest key match of a home that ever won with a cue not its own: 0.319 (register 54, its cue 8, the other cue 1, its bar 0.583); homes that ever won with any such match at or above their bar: 0
+  last stretch: share of presentations whose recorded winner is below its bar on its own cue (final keys): 0.0000; on the presented cue: 0.0000
+  last stretch no-accept rate (law.json): 0.1507
+    context presentations 2048: below-bar share 0.0000
+    filler presentations 63488: below-bar share 0.0000
+    target presentations 2048: below-bar share 0.0010
+  ten lowest own-cue matches (register[cue] role match bar wins in last stretch):
+    120[0] none 0.045 0.401 0
+    74[0] none 0.159 0.401 0
+    95[24] filler 0.568 0.401 0
+    38[13] filler 0.582 0.401 0
+    53[18] filler 0.608 0.401 0
+    100[20] filler 0.616 0.401 0
+    49[18] filler 0.623 0.401 0
+    67[23] filler 0.692 0.401 0
+    21[12] filler 0.710 0.401 0
+    78[20] filler 0.820 0.583 4096
