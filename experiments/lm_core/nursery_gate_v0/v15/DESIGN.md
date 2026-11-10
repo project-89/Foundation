@@ -26075,3 +26075,103 @@ the table above is a coincidence of the 32-back runs and the candidate cause is 
 - A lever, flagged for later with 11.224's: the write leaves the key alone (the trace sets the key), or the
   write's key part enters the trace at its own size and is averaged like a hearing. This bears on continuous
   operation directly: an organism that never stops wears out its most used keys.
+
+#### 11.225, THE FOLLOW-UP IS READ: THE WEAR LAW HOLDS OUT OF SAMPLE (15:09, 2026-11-10)
+
+Passive, on the twenty saved organisms; lines as written in the entry above (commit 827559dc1) before any value
+was read. Outputs: `foundation-runs/d1225/W_*.json`, `P_*.json`, `followup_report.txt`; the reader is
+`studies/d1225_replay/key_wear_report.py`. Part R (the replay) is still waiting for free workers.
+
+| line | asked | found | |
+|---|---|---|---|
+| K0 | rho, fitted on the eight | **2.57e-5 per hearing** (123 filler homes; quartiles 2.22e-5, 2.90e-5) | fitted |
+| K1 | on each of the twelve, median error of the predicted clean match at most 0.02 in ten of twelve; pooled correlation at least 0.80 | 12 of 12 (errors 0.006 to 0.013; signed error -0.005 to +0.007); correlation 0.880 over 143 homes | **HIT** |
+| K2 | contexts' rate within a factor 1.5 of the fillers', the twelve pooled | contexts 2.42e-5 (99 homes), fillers 2.58e-5 (143 homes): ratio 0.94 | **HIT** |
+| K3 | a filler key's off-cue power inside the other cues' span is at chance (0.397) within 0.10 | 0.543 (16 back), 0.539 (24 back), 0.577 (32 back) | **MISS** |
+| K4 | the sizes carry between 0.25 and 0.75 of the loss | 0.156 (quartiles 0.128, 0.204; A 0.988, Phi 0.935): the loss is in the phases | **MISS** |
+| K5a | part P's prediction over the measured share in [1.0, 2.2] for nine of twelve | 7 of 12 (24 back: 1.62 to 2.16, six of six; 16 back: 1.59 to 3.77, one of six) | **MISS** |
+| K5b | the measured share rises 16 to 24 to 32 back | 0.0110, 0.0332, 0.0493 (means of six, last stretch from 160) | **HIT** |
+
+**K1 and K2: one law, one rate.** A key's power off its cue over its power along it is r(n) = 1.01 / n + rho n,
+with n the size of the key's own trace in hearings and one rate rho = 2.57e-5 for every role, both seeds, every
+path and all three depths.
+- On the eight organisms the rate is 2.56e-5 for contexts (n 241 to 1,028), 2.58e-5 for targets (n 53 to 786)
+  and 2.57e-5 for fillers (n 3,978 to 23,864): the same number over a range of 400 in n.
+- On the twelve that were not looked at, the law places each filler key's clean match within about 0.01.
+
+| trace size n | twelve unseen: homes, clean | eight seen: homes, clean | law |
+|---|---|---|---|
+| under 300 | 272, 0.994 | 149, 0.994 | 0.995 |
+| 300 to 700 | 103, 0.993 | 80, 0.994 | 0.993 |
+| 700 to 1,500 | none | 17, 0.988 | 0.987 |
+| 3,000 to 6,000 | 78, 0.951 | 30, 0.952 | 0.952 |
+| 6,000 to 10,000 | 48, 0.914 | 45, 0.911 | 0.912 |
+| 10,000 to 14,000 | 15, 0.892 | 27, 0.871 | 0.879 |
+| 14,000 to 20,000 | 2, 0.850 | 16, 0.865 | 0.853 |
+| over 20,000 | none | 5, 0.846 | 0.805 |
+
+- **K0, the dose.** A trace takes in 0.95 of the presentations its home wins (fillers and targets; contexts
+  1.00). Against the nominal count used in the entry above, n is 0.93 to 0.96 on the ladder organisms and 0.86
+  to 0.89 on the two horizon organisms, down to 0.47 for the homes that fail their bar most.
+- **The law bends at the top (post hoc).** The rate is 2.60e-5 from 2,000 to 14,000 hearings, 2.28e-5 from
+  14,000 to 20,000 (18 homes) and 1.94e-5 above 20,000 (5 homes). Counting the dose by the trace itself did not
+  remove the bend seen above. Above about 14,000 hearings the law overstates the wear.
+
+**K5.** The share of searches that accept nothing rises with depth as the wear law says it should (a deeper
+trial plays each filler more often): 0.011, 0.033, 0.049. Fillers carry 0.998 or more of the predicted failures
+at every depth. Part P's prediction stays an upper bound, and the bound gets looser as the share gets small: 1.2
+to 1.4 times at shares of 0.15 to 0.26, 1.6 to 2.2 times at 0.014 to 0.08, up to 3.8 times at 0.006 to 0.018.
+My band was drawn from the larger shares only.
+
+**K3 and K4: the shape of the worn part is not what I guessed.** Both misses are about the step's shape; the law
+itself does not rest on them.
+- **K4.** The worn part turns the key's phases and hardly changes its sizes: the sizes carry 0.156 of the loss,
+  the same at every wear (0.150, 0.163, 0.160 by thirds of n). I had asked for a random step, which gives a half.
+- **Post hoc, one number:** a presentation's own phase noise (von Mises, kappa 4) on a sense that is shown has
+  0.0384 of its power along the cue's phase and 0.2159 across it: the sizes' share is **0.151** (computed). The
+  worn part has the split of the presentation's noise. With the hiding counted as noise the share would be
+  0.571; targets (0.504, n near 164, where the averaging term is the larger one) and contexts (0.261, n near 514)
+  sit between the two as a mix would. A coincidence is not excluded.
+- **K3.** The worn part leans toward the other cues taken together: 0.54 to 0.58 of it lies in their span
+  against 0.40 for a random direction, and the lean grows with the wear (0.536, 0.560, 0.580 by thirds of n;
+  contexts 0.434, targets 0.406). Post hoc: it is not from winning other cues' presentations (their share of a
+  home's wins is 0.0005 at most), and no single cue stands out (P6 above). **Not explained.** One guess, not
+  checked: the senses hidden on a presentation run free, and free senses feel every stored pattern.
+- **Described.** A home's two key rows stay alike (1.000 at every role and depth, while clean^2 falls to 0.82):
+  the two hidden units take the same steps. The noise is in what both see, not in each unit's own heat.
+
+**The candidate cause, restated (still a hypothesis; nothing here measures a write).** What the data ask of the
+cause: a step of fixed size that does not shrink as the trace grows; common to the home's two units; shaped like
+the presentation's noise; and with no gain along the cue. The last point is forced by the straight line: a step
+that carried its own signal at weight e would make the key a running average of fixed weight, which settles at
+r = e a / 2 (about 0.005 for e near one per cent) and stops; the measured r runs straight to 0.4.
+- The learning write fits all four. Its change is the difference of two noisy windows (toward and away),
+  divided by twice the nudge, times LEARNING_RATE (`_ep_measure`, `learn_toward`). On a key row that is a
+  number (how the hidden unit's mean state differs between the two windows) times the present noisy cue. Once
+  the answer is learned the number averages to nothing, but each sample does not vanish. `_write` adds it to the
+  rows of every lit home, and the soft gain scales the mouth part only.
+- In plain words: **a learning rule at a fixed rate keeps shaking what it has already learned.** The answers
+  are held in place by the reward. The key's directions off its cue are held only by the trace's average, and
+  that hold weakens as 1 / n. So the shake wins after about 200 hearings (where 1.01 / n = rho n) and the key drifts for good.
+- This is the 8.9 jitter, and `derive_key_drift.py`'s refutation stands at its range (0.998 after tens of
+  presentations is what the law gives). What neither looked at is ten thousand hearings.
+
+**What it means.**
+- **For depth.** A cue played k times a trial takes 0.95 x 16 x k hearings per unit of the per-combination
+  count. Wear is a loss that grows with depth times training length, and it is not in 11.215's law. It joins
+  11.222's list of what scaling needs: a certificate must either bound the busiest cue's hearings (with the fitted
+  rate, 5 per cent of its presentations fail their bar near 8,000 hearings and half near 18,500, later if the
+  bend is real) or remove the wear.
+- **For continuous operation.** An organism that never stops wears out the keys it uses most. This has to be
+  settled before step 3's long runs are read as anything but wear.
+- **Not shown.** What a search that accepts nothing costs in accuracy (part R's first-race lines and the
+  horizon study's curves bear on it); that the write is the cause; why the law bends above 14,000 hearings.
+
+**Next (proposals; none run).**
+- The replay use named above, with its lines written first: a key's step at a write and at a tuning window,
+  split into sizes and phases, into shown and hidden senses, and into the other cues' span and the rest.
+- A lever for Michael's ruling, with 11.224's: the write leaves the key rows alone, or its key part goes
+  through the trace at its true size. Either is a change to the learning rule and needs its own preregistered
+  test (does the answer still learn; does the wear stop).
+- Lean: the recursion's closed form, the best age sqrt(3 a) / d, and the contrast (a step with its own signal
+  settles; a step without it does not).

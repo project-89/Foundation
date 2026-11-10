@@ -1,0 +1,74 @@
+K0 (fitted on the eight organisms already read)
+   homes with n >= 2000: 123; rho = median (r - 1.01/n)/n = 2.572e-05  (quartiles 2.219e-05, 2.901e-05)
+   context  homes  66: n from      241 to     1028; n / (presentations of its cue it won) median 1.003; rate median 2.559e-05
+   target   homes 180: n from       53 to      786; n / (presentations of its cue it won) median 0.948; rate median 2.576e-05
+   filler   homes 123: n from     3978 to    23864; n / (presentations of its cue it won) median 0.950; rate median 2.572e-05
+   HZ32_105_t3: filler homes 16; n / nominal count (plays x 16 x 512) median 0.887, least 0.597, most 0.954
+   HZ32_106_t3: filler homes 15; n / nominal count (plays x 16 x 512) median 0.857, least 0.467, most 0.953
+   L32_105_t0: filler homes 16; n / nominal count (plays x 16 x 256) median 0.960, least 0.865, most 0.987
+   L32_105_t1: filler homes 16; n / nominal count (plays x 16 x 256) median 0.959, least 0.883, most 0.984
+   L32_105_t2: filler homes 16; n / nominal count (plays x 16 x 256) median 0.961, least 0.806, most 0.982
+   L32_106_t0: filler homes 14; n / nominal count (plays x 16 x 256) median 0.948, least 0.880, most 0.979
+   L32_106_t1: filler homes 15; n / nominal count (plays x 16 x 256) median 0.931, least 0.488, most 0.986
+   L32_106_t2: filler homes 15; n / nominal count (plays x 16 x 256) median 0.941, least 0.477, most 0.988
+K1 (the law out of sample: the twelve at 16 and 24 back; homes with n >= 2000)
+   L16_105_t0: homes   9  n    4005-  11639  measured clean 0.885-0.960  median |error| 0.0081  mean signed error (predicted - measured) -0.0016  ok
+   L16_105_t1: homes   9  n    4010-  11455  measured clean 0.861-0.958  median |error| 0.0059  mean signed error (predicted - measured) +0.0020  ok
+   L16_105_t2: homes   9  n    3996-  11515  measured clean 0.889-0.960  median |error| 0.0106  mean signed error (predicted - measured) -0.0043  ok
+   L16_106_t0: homes  12  n    4001-   7846  measured clean 0.884-0.958  median |error| 0.0068  mean signed error (predicted - measured) +0.0067  ok
+   L16_106_t1: homes  12  n    4011-   7824  measured clean 0.901-0.967  median |error| 0.0065  mean signed error (predicted - measured) +0.0023  ok
+   L16_106_t2: homes  13  n    3911-   7829  measured clean 0.909-0.965  median |error| 0.0056  mean signed error (predicted - measured) +0.0023  ok
+   L24_105_t0: homes  13  n    3994-  14924  measured clean 0.862-0.958  median |error| 0.0082  mean signed error (predicted - measured) -0.0025  ok
+   L24_105_t1: homes  13  n    4006-  14002  measured clean 0.838-0.959  median |error| 0.0069  mean signed error (predicted - measured) -0.0015  ok
+   L24_105_t2: homes  13  n    3962-  13184  measured clean 0.818-0.960  median |error| 0.0134  mean signed error (predicted - measured) -0.0045  ok
+   L24_106_t0: homes  13  n    4003-  11546  measured clean 0.875-0.959  median |error| 0.0074  mean signed error (predicted - measured) -0.0015  ok
+   L24_106_t1: homes  13  n    4008-  11506  measured clean 0.842-0.962  median |error| 0.0102  mean signed error (predicted - measured) -0.0008  ok
+   L24_106_t2: homes  14  n    4016-  11589  measured clean 0.890-0.963  median |error| 0.0110  mean signed error (predicted - measured) -0.0047  ok
+   organisms with median |error| <= 0.02: 12 of 12 (asked 10); pooled correlation 0.880 (asked 0.80) over 143 homes: HIT
+K2 (one rate for every role; the twelve pooled, every home)
+   context  homes  99  rate median 2.418e-05  quartiles 2.142e-05, 2.799e-05
+   target   homes 276  rate median 3.182e-05  quartiles 1.705e-05, 6.237e-05
+   filler   homes 143  rate median 2.576e-05  quartiles 2.189e-05, 2.922e-05
+   contexts / fillers = 0.939 (asked within a factor 1.5): HIT
+K3 (not another cue: the off-cue power inside the other cues' span; filler homes with n >= 2000)
+   16 back: homes  64  median 0.543  (chance 0.397)  off
+   24 back: homes  79  median 0.539  (chance 0.397)  off
+   32 back: homes 123  median 0.577  (chance 0.397)  off
+   MISS
+K4 (where the loss sits: sizes against phases; filler homes with n >= 2000, the twenty pooled)
+   homes 266: the sizes' share of the loss, median 0.156 (quartiles 0.128, 0.204); A median 0.9876, Phi median 0.9345: MISS (asked 0.25 to 0.75)
+K5 (part P's method at 16 and 24 back)
+   L16_105_t0: predicted 0.0341  measured 0.0153  ratio 2.230  fillers' share of predicted failures 1.000  filler clean 0.918
+   L16_105_t1: predicted 0.0525  measured 0.0180  ratio 2.920  fillers' share of predicted failures 1.000  filler clean 0.913
+   L16_105_t2: predicted 0.0276  measured 0.0119  ratio 2.310  fillers' share of predicted failures 1.000  filler clean 0.922
+   L16_106_t0: predicted 0.0297  measured 0.0079  ratio 3.770  fillers' share of predicted failures 0.998  filler clean 0.927
+   L16_106_t1: predicted 0.0163  measured 0.0072  ratio 2.283  fillers' share of predicted failures 0.999  filler clean 0.933
+   L16_106_t2: predicted 0.0090  measured 0.0057  ratio 1.586  fillers' share of predicted failures 0.998  filler clean 0.940
+   L24_105_t0: predicted 0.0536  measured 0.0248  ratio 2.164  fillers' share of predicted failures 0.999  filler clean 0.912
+   L24_105_t1: predicted 0.0721  measured 0.0442  ratio 1.633  fillers' share of predicted failures 1.000  filler clean 0.910
+   L24_105_t2: predicted 0.0890  measured 0.0551  ratio 1.615  fillers' share of predicted failures 1.000  filler clean 0.912
+   L24_106_t0: predicted 0.0436  measured 0.0235  ratio 1.856  fillers' share of predicted failures 1.000  filler clean 0.913
+   L24_106_t1: predicted 0.0682  measured 0.0376  ratio 1.815  fillers' share of predicted failures 1.000  filler clean 0.911
+   L24_106_t2: predicted 0.0304  measured 0.0142  ratio 2.133  fillers' share of predicted failures 1.000  filler clean 0.923
+   ratio in [1.0, 2.2]: 7 of 12 (asked 9): MISS;  measured share, mean of six: 16 back 0.0110, 24 back 0.0332, 32 back 0.0493: HIT (asked rising)
+Described, no line
+   16 back          context  homes  50  n     187-    519  clean median 0.993  rows alike median 1.000  clean^2 median 0.986
+   16 back          target   homes 137  n      50-    467  clean median 0.994  rows alike median 1.000  clean^2 median 0.988
+   16 back          filler   homes  64  n    3911-  11639  clean median 0.945  rows alike median 1.000  clean^2 median 0.894
+   24 back          context  homes  49  n     251-    518  clean median 0.993  rows alike median 1.000  clean^2 median 0.986
+   24 back          target   homes 139  n      51-    449  clean median 0.994  rows alike median 1.000  clean^2 median 0.989
+   24 back          filler   homes  79  n    3962-  14924  clean median 0.936  rows alike median 1.000  clean^2 median 0.875
+   32 back (eight)  context  homes  66  n     241-   1028  clean median 0.992  rows alike median 1.000  clean^2 median 0.985
+   32 back (eight)  target   homes 180  n      53-    786  clean median 0.995  rows alike median 1.000  clean^2 median 0.989
+   32 back (eight)  filler   homes 123  n    3978-  23864  clean median 0.907  rows alike median 1.000  clean^2 median 0.823
+   clean match by the trace's size, the twelve (out of sample) against the eight:
+      n      0-   300: twelve 272 homes clean 0.994   eight 149 homes clean 0.994   law at the median n 0.995
+      n    300-   700: twelve 103 homes clean 0.993   eight  80 homes clean 0.994   law at the median n 0.993
+      n    700-  1500: twelve   0 homes clean nan   eight  17 homes clean 0.988   law at the median n 0.987
+      n   1500-  3000: twelve   0 homes clean nan   eight   0 homes clean nan   law at the median n nan
+      n   3000-  6000: twelve  78 homes clean 0.951   eight  30 homes clean 0.952   law at the median n 0.952
+      n   6000- 10000: twelve  48 homes clean 0.914   eight  45 homes clean 0.911   law at the median n 0.912
+      n  10000- 14000: twelve  15 homes clean 0.892   eight  27 homes clean 0.871   law at the median n 0.879
+      n  14000- 20000: twelve   2 homes clean 0.850   eight  16 homes clean 0.865   law at the median n 0.853
+      n  20000- 28000: twelve   0 homes clean nan   eight   5 homes clean 0.846   law at the median n 0.805
+      n  28000-1000000000: twelve   0 homes clean nan   eight   0 homes clean nan   law at the median n nan
