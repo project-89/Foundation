@@ -25354,3 +25354,82 @@ stands; the prior-art sweep and the license plan pause (recorded 13:41).**
 - **Not ruled, still open:** the second finding in the canon paper (the 1/sqrt(e) ratio's convention); whether the
   paper and its check script are committed in the parent repository; the explorer script; a new push approval (the
   approval of this morning is used).
+
+## 11.222 What it would take to certify the scaling, and the mechanisms scaling needs (an answer to Michael; no run, no line; 13:45)
+
+**Why.** Michael, with the ruling above: "I do want to understand what it wold take to cerify the scaling and
+understand the mechanisms required to scale." This section answers from the law's own documents (11.213-11.215,
+studies/d1213_law/DESIGN_LAW.md, Foundation/Rung0_Substrate/DepthLaw.lean) and from the ladder's record. It measures
+nothing new.
+
+**What is proven, and its form.** DepthLaw.lean is kernel-checked on standard axioms. Its theorems are conditionals.
+- `depth_law`: at one depth, if the right home's mean match is at least the two-mode law's and each wrong home's at
+  most its bound, if the match noise has the stated tails, and if the race and the answer links hold, then accuracy
+  is at least q (1 - the three tail terms).
+- `depth_certificate`: if those links hold at every depth, the bands follow B(D) >= 1 + ceil(log3((D - 1)/1.25)) and
+  the training P(D) gives the writes that the rate x(D) = eps(D) eta s^2(D)/7 needs, then accuracy is at least A* at
+  every depth.
+- `budget_scaling`: if the rate has a power-law floor, x(D) >= x0 (D/D0)^(-beta), then the training needed grows no
+  faster than (D/D0)^beta.
+- So the mathematics already says "it scales if the links hold and the rate falls no faster than a power of depth".
+  Certifying the scaling is showing that the organism meets those "ifs". The theorem cannot do that; measurement
+  must, and where a link fails, a mechanism must change.
+
+**What certification would take.**
+1. **Links that hold.** H-LINK2, H-LINK4 and H-LINK5 failed on the complete ladder. Until revised lines hold on data
+   they were not drawn from, the theorem's hypotheses are not the organism's. The revised lines (the ruling above)
+   and the 64-back data are the first test.
+2. **A link for copies and room.** The chain has no term for the copies a family adds, and the schedule holds
+   registers fixed (DESIGN_LAW 1.8). On the ladder the slots beyond the world's own 26 homes grow by about 12 per
+   doubling of depth, and that trend meets the validity line of 120 near 510 back at 128 registers. A certificate
+   needs R(D) and the number of wrong homes n_W(D) as schedules, or a mechanism that bounds the copies.
+3. **A law for the training efficiency eps.** The rows reach their contrast with a small part of their writes, and
+   that part falls with depth. The exponent is beta = 2 (a + a_eps). On the soft ladder the reading's share accounts
+   for about half of the fitted shift (0.16 to 0.24 of 0.44 per doubling); the rest is the efficiency. DESIGN_LAW
+   1.11 lists eps as "hypothesis, measured"; nothing derives it. H-EXP as written failed (0.439 fitted against 0.738
+   from the rows) and holds only for the designated right home.
+4. **The growth form over more than one octave.** On 16-32 back a power law, a logarithm and a straight line fit
+   equally (chi^2 6.06, 6.08 and 6.12 on 11 degrees of freedom). They part at 128 back (0.806, 0.882 and 0.613 at
+   160 per combination) and further at 256. One 128-back run takes about 22 hours on this organism and a 256-back
+   run several days; with six seeds a rung, that is the fast kernel's work. Michael's order (performance, then the
+   rung) is the order the cost gives.
+5. **An organism that stays itself as it ages.** At 512 per combination every scored line holds, but searches that
+   accept no memory reach 0.264 and 0.151, the certified share of recalls falls to 0.604 and 0.565, and no memory is
+   born after 256 (the horizon entries). A certificate of the form "train P(D)" assumes that more training does no
+   harm and that the organism can still write.
+6. **Depth beyond the bank.** Six bands reach 304 back. Beyond that the schedule adds one band per factor 3 of
+   depth, and each added band dilutes the share by about 6/B(D) (DESIGN_LAW 1.11). No run has gone past the bank.
+7. **Intervals that carry seeds, and the physics gate at each size.** Both are rules now (the ruling above).
+8. **Then the Lean again.** The certificate is conservative by a factor 3.3 in training (one right home,
+   sub-Gaussian tails). With the links revised it needs the copies term and the age term, and can be tightened.
+
+**The mechanisms scaling needs, and where each stands.**
+
+| mechanism | what it is for | state |
+|---|---|---|
+| a carrier that reaches back | per-band slow averages (bells), one band per factor 3 of depth | built; reach proven (`bands_for_depth`) to 304 back; untested beyond; the one-clock arm FCX walls at 180 |
+| a reading whose context share survives depth | the share s^2 sets the rows' rate | on this world it falls from 16 to 24 back and is flat to 32; on a long world it is expected to fall as 1/D; phase bells are the candidate if interference binds |
+| an answer read that does not drown | the mouth reads the winner, not the fillers | fixed by the soft answer bound (H-READ, H-SLIP, H-HOLD hold; SoftAnswerBound, FillerLoop) |
+| rows that learn efficiently from the share | eps, the part of the writes that counts | no law; falls with depth; candidates in DESIGN_LAW 1.10 (credit to unsure members, a step size from `nlms_steady`) |
+| filing that does not multiply copies | each copy takes a register, splits the answer writes and adds a racer | missing; families grow with depth; 58 of 332 slots were dark homes on the physics-gate organisms; the lever is flagged for later |
+| a race that stays decided as families grow | the right home must win among more homes | PG-RACE holds on 3 of 4 fresh seeds; the certificate cannot see keys or incumbency |
+| room that grows with the task | registers and inhibition at size | designed and tested for size (11.51-11.58: 384 cues at 1,024 oscillators); not joined to the depth law |
+| an old organism that can still write | corrections and new cues late in life | unknown; no birth after 256 per combination; belongs to continuous operation |
+| a clock of its own | no trial scaffold | cycle "exact" holds its guard (11.212, G2); step 3 builds on it |
+| compute | octaves beyond 64 back | total work grows as about D^(1 + beta) log D; needs the fast kernel |
+
+**Reading (mine; a view, not a finding).**
+- The near end of the certificate is the reading: its reach is a theorem and the ladder agrees with it.
+- The far end is two mechanisms the organism does not have: one that keeps the rows efficient and one that keeps
+  the copies bounded. They may be one. A copy takes writes from its siblings, so more copies could be what lowers
+  the efficiency; the ladder's correlation (more slots, lower accuracy, -0.43 inside a cell) does not give the
+  direction. The passive count of the ruling above is the first look, and the lever is the test.
+- Two axes have been measured apart: depth (this law) and size (11.51-11.58). A certificate that the organism
+  scales needs them joined: depth, vocabulary and registers in one schedule.
+
+**What follows for the order of work.** Nothing here changes the ruling. It gives the reasons for it: the links
+first (cheap, and the 64-back data are already paid for); the copies and the old organism inside continuous
+operation, where they are mechanisms and not only terms; the octaves after the kernel.
+
+**Not claimed.** Nothing is measured in this section. The list is what the record shows is missing; it is not a proof
+that nothing else is.
