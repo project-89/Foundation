@@ -1,0 +1,58 @@
+required forms: {'evidence_address': 'lit', 'split_recency': 'unit', 'split_records': False, 'split_inherit': False, 'merge': False, 'context_learning': 'eligibility', 'context_mode': 'gain', 'gain_split': 'sibling', 'gain_rule': 'bar', 'imprint': 'recruited', 'row_rule': 'delta', 'row_fail': 'sure', 'sibling_recency': True, 'recruit_exclude': 'marked', 'born_open': True, 'first_sure': True, 'surprise_tau': 8.0, 'recency_period': 6, 'read_pool': 2.0, 'read_floor': 3.0, 'read_floor_source': 'thermal', 'read_value': 'hard', 'recency_break': 'clip', 'write_gate': 'bells', 'gate_sharpness': 4.0, 'family_credit': 'answer', 'drift_step': 'rate', 'read_pool_prior': 0.0, 'adapt_clock': 0.3333333333333333, 'in_use_source': 'trace', 'answer_bound': 2.0, 'answer_bound_form': 'gain', 'answer_bound_power': 2}
+| run | forms | in use | |
+|---|---|---|---|
+| L32_105_t2.json | ok | 135168 checks, no mismatch | ok |
+C6S PASSES: every audited run has FCXP0KS's physical forms (FCXP0K's, and answer_bound 2.0 held by the soft write gain, p = 2), and the race read 'in use' as the slots' own key traces at every learning search
+judge_c6s rc 0
+== cert
+bound holds True max column 2.0 units at bound {'context': 0, 'filler': 32, 'target': 0, 'unused': 0} by role {'context': 1.791, 'filler': 2.0, 'target': 1.366, 'unused': 0.0}
+filler sum sq by action [31.7, 31.7, 31.6, 31.6]
+owner_recalls 165
+owner_right 1.0
+share_no_filler_lit 1.0
+share_other_lit_at_end 0.0121
+share_certified 0.9697
+share_certified_loose 0.9697
+min_margin -26.1795
+winner_power_5pct 7.6755
+mouth_norm_95pct 11.6151
+seconds 833.971
+max answer column by checkpoint (the last is the trained organism) [(24, 1.9968), (48, 2.0), (96, 2.0), (160, 2.0), (256, 2.0)]
+answer_bounds None answer_gain_cut 241693.97989700708 answer_gain_stops 0
+== churn
+L32_105_t2.json: depth 32, W 24; units held 8/8; loss episodes 1; share of held time down 0.015
+  unit (0,8): first held at P 65.75  loss episodes 0: 
+  unit (0,9): first held at P 41.3125  loss episodes 1: P 52-72
+  unit (1,8): first held at P 50.4375  loss episodes 0: 
+  unit (1,9): first held at P 25.0625  loss episodes 0: 
+  unit (2,8): first held at P 71.625  loss episodes 0: 
+  unit (2,9): first held at P 87.625  loss episodes 0: 
+  unit (3,8): first held at P 73.9375  loss episodes 0: 
+  unit (3,9): first held at P 59.125  loss episodes 0: 
+== cascade_ladder
+== L32_105_t2 (D 32; eval 0.995)
+  training by sixteenths [0.26, 0.33, 0.41, 0.52, 0.86, 0.95, 0.98, 0.98, 0.99, 0.99, 0.99, 1.0, 0.99, 0.99, 0.97, 1.0] | largest fall 0.03
+  owners 8; errors 714: cue-mate 197, right home wrong 50, other homes 467
+  P(own wrong | prev stolen) 0.292 (n 106), | own right 0.002 (n 1332), | own wrong 0.536 (n 28)
+  victim loop 356.79; stolen-to-right 194.77
+  own-class wrong by sixteenth [18, 13, 4, 13, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  stolen wins by sixteenth     [89, 59, 25, 20, 10, 3, 0, 1, 0, 1, 1, 0, 1, 2, 3, 0]
+| run | D | eval | largest fall | victim loop | stolen-to-right | cue-mate errors | right home wrong | other |
+|---|---|---|---|---|---|---|---|---|
+| L32_105_t2 | 32 | 0.995 | 0.03 | 356.79 | 194.77 | 197 | 50 | 467 |
+== eval_winners
+| run | P | eval | owner wins (eval) | owner right | others right | owner wins (training, 16 P before) |
+|---|---|---|---|---|---|---|
+| L32_105_t2 | 24 | 0.370 | 0.17 | 0.88 | 0.26 | 0.19 |
+| L32_105_t2 | 48 | 0.552 | 0.26 | 0.98 | 0.41 | 0.18 |
+| L32_105_t2 | 96 | 0.927 | 0.39 | 1.00 | 0.88 | 0.44 |
+| L32_105_t2 | 160 | 0.997 | 0.36 | 1.00 | 1.00 | 0.46 |
+| L32_105_t2 | 256 | 0.995 | 0.34 | 1.00 | 0.99 | 0.35 |
+== answer_chain 0.15
+== L32_105_t2.json (D 32; eval 0.995)
+  | P | own trials | q measured | e (slip) | w (persist) | q* | P(wrong | wrong, wrong) | P(wrong | right, wrong) |
+  | 0-48 | 255 | 0.722 | 0.125 | 0.561 (n 66) | 0.779 | 0.57 (n 35) | 0.39 (n 18) |
+  | 48-96 | 598 | 0.928 | 0.026 | 0.574 (n 47) | 0.943 | 0.62 (n 29) | 0.47 (n 17) |
+  | 96-160 | 975 | 0.997 | 0.002 | 0.250 (n 4) | 0.997 | 0.00 (n 1) | 0.00 (n 2) |
+  | 160-208 | 729 | 1.000 | 0.000 | 0.000 (n 0) | 1.000 | 0.00 (n 0) | 0.00 (n 0) |
+  | 208-256 | 719 | 1.000 | 0.000 | 0.000 (n 0) | 1.000 | 0.00 (n 0) | 0.00 (n 0) |

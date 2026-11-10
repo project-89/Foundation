@@ -1,0 +1,36 @@
+11.214: the depth law's ladder
+L16 seed 105 tag 0: P24 0.391, P48 0.760, P96 0.974, P160 0.984, P256 0.995
+L16 seed 105 tag 1: P24 0.339, P48 0.617, P96 0.964, P160 0.984, P256 0.995
+L16 seed 105 tag 2: P24 0.430, P48 0.654, P96 0.974, P160 0.977, P256 0.997
+L16 seed 106 tag 0: P24 0.378, P48 0.542, P96 0.867, P160 0.995, P256 0.995
+L16 seed 106 tag 1: P24 0.331, P48 0.583, P96 0.982, P160 0.992, P256 0.995
+L16 seed 106 tag 2: P24 0.273, P48 0.508, P96 0.896, P160 0.984, P256 0.987
+L24 seed 105 tag 0: P24 0.289, P48 0.620, P96 0.969, P160 0.977, P256 0.987
+L24 seed 105 tag 1: P24 0.279, P48 0.500, P96 0.964, P160 0.990, P256 0.995
+L24 seed 105 tag 2: P24 0.260, P48 0.620, P96 0.958, P160 0.987, P256 0.990
+L24 seed 106 tag 0: P24 0.323, P48 0.557, P96 0.685, P160 0.987, P256 0.997
+L24 seed 106 tag 1: P24 0.307, P48 0.497, P96 0.878, P160 0.995, P256 0.997
+L24 seed 106 tag 2: P24 0.333, P48 0.354, P96 0.784, P160 0.987, P256 1.000
+L32 seed 105 tag 0: P24 0.299, P48 0.440, P96 0.943, P160 0.987, P256 0.997
+L32 seed 105 tag 1: P24 0.344, P48 0.510, P96 0.849, P160 0.979, P256 0.997
+L32 seed 105 tag 2: P24 0.370, P48 0.552, P96 0.927, P160 0.997, P256 0.995
+L32 seed 106 tag 0: P24 0.276, P48 0.471, P96 0.862, P160 0.987, P256 0.995
+L32 seed 106 tag 1: P24 0.289, P48 0.393, P96 0.706, P160 0.966, P256 0.992
+L32 seed 106 tag 2: P24 0.229, P48 0.357, P96 0.693, P160 0.945, P256 0.995
+cells (D, P): mean accuracy over runs (n): (16,24) 0.357 (6); (16,48) 0.611 (6); (16,96) 0.943 (6); (16,160) 0.986 (6); (16,256) 0.994 (6); (24,24) 0.299 (6); (24,48) 0.525 (6); (24,96) 0.873 (6); (24,160) 0.987 (6); (24,256) 0.994 (6); (32,24) 0.301 (6); (32,48) 0.454 (6); (32,96) 0.830 (6); (32,160) 0.977 (6); (32,256) 0.995 (6)
+THE FIT: A 1.000, k 3.25, c 5.54, beta 0.439; chi2/dof 0.55 (11 dof)
+  beta 90% interval [0.296, 0.594] (2000 resamples)
+  P*(16; 0.80) = 63 [56, 71]
+  P*(24; 0.80) = 76 [68, 83]
+  P*(32; 0.80) = 86 [78, 94]
+  P*(64; 0.80) = 116 [100, 137]
+  P*(128; 0.80) = 158 [123, 203]
+H-STRUCT: chi2/dof 0.55; shifts c16 5.54 c24 5.79 c32 5.97 (monotone True; per doubling 0.44 and 0.43); |A32 - A16| 0.001: HOLDS
+H-EXP: beta_acc 0.439, beta_rows 0.738: FAILS
+H-STRUCT (11.215 amended): chi2/dof 0.55; freeing the shifts lowers chi2 by 0.00 (line 2.71); |A32 - A16| 0.001: HOLDS
+H-EXP (11.215 amended, the designated right home): beta_acc 0.439, beta_rows* 0.309 (u* fit: A 1.000, chi2/dof 7.32): HOLDS
+links by depth (last valid checkpoint, mean over runs): D16: storage 0.98, x_read ratio 0.82, s2 0.087, sigma_m 0.23 vs 0.20, u 0.68; D24: storage 1.00, x_read ratio 0.82, s2 0.077, sigma_m 0.24 vs 0.21, u 0.66; D32: storage 1.00, x_read ratio 0.83, s2 0.076, sigma_m 0.22 vs 0.20, u 0.61
+certificate inputs by depth (last valid checkpoint, mean over runs; REPORTED, 11.214's amendment after the Lean review): D16: a_R +0.80 (b_R -0.93), m_R +0.25, m_W -0.94, n_W 14.1, q 1.00, Lean bound 0.007 vs measured 0.994; D24: a_R +0.81 (b_R -0.93), m_R +0.22, m_W -0.92, n_W 15.1, q 1.00, Lean bound 0.022 vs measured 0.994; D32: a_R +0.80 (b_R -0.93), m_R +0.13, m_W -0.92, n_W 16.2, q 1.00, Lean bound 0.046 vs measured 0.995
+H-LINK1 HOLDS; H-LINK2 FAILS; H-LINK3 HOLDS; H-LINK4 (step win 0.987, |top - winner| 0.043) FAILS; H-LINK5 (q spread 0.574) FAILS; acc on u: +0.031 +1.121 u +0.055 log2 D (within +-0.06)
+REPORTED (11.215 amended), the designated right home by depth (last valid checkpoint, mean over runs): D16: m_R* +1.02, m_W* -0.94, p_R* 0.034, p_W* 0.071, right-class winners 0.994, q 1.000, Lean bound 0.921, composition 0.895 vs measured 0.994; D24: m_R* +1.00, m_W* -0.93, p_R* 0.030, p_W* 0.161, right-class winners 0.993, q 1.000, Lean bound 0.828, composition 0.810 vs measured 0.994; D32: m_R* +1.06, m_W* -0.92, p_R* 0.050, p_W* 0.138, right-class winners 0.994, q 1.000, Lean bound 0.852, composition 0.812 vs measured 0.995
+P_c = 120 per combination (P*(64; 0.80) 116.4); C64d's mean predicted 0.814, 90% prediction interval [0.730, 0.899] (run sd 0.062)

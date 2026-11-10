@@ -23293,3 +23293,54 @@ d1215/post_L24_106_t2.txt, pair_L24_106_t2.txt). The ladder is complete.**
     context 2 and 0.190 at context 6 (0.236 over the unit).
   - By the reading in the entry above, co-lit recalls at context 6 are held. At context 2 a high share has given the
     brief kind at 7 of 9 contexts, so they are probably brief.
+
+**11.215, THE SOFT LADDER IS COMPLETE: the law's judge and the arm's judge, and P_c = 120 committed with its 90%
+interval before C64d launches (the last run ended 20:51; recorded 20:56; scratchpad d1215/judge_1214_ks.txt from
+judge_1214.py runs_ks --amend-1215, and d1215/judge_1215_ladder.txt from judge_1215.py --arm ks).**
+- **The runs.** All 18 are valid at every checkpoint (the judge left none out), and judge_c6s passes on each.
+  - Cell means at P 24, 48, 96, 160 and 256:
+    - D16: 0.357, 0.611, 0.943, 0.986, 0.994;
+    - D24: 0.299, 0.525, 0.873, 0.987, 0.994;
+    - D32: 0.301, 0.454, 0.830, 0.977, 0.995.
+  - As built (the entry for 11.214's full judge): 0.842, 0.846 and 0.816 at P256.
+- **The fit:** A 1.000, k 3.25, c 5.54, β 0.439 (90% interval 0.296-0.594); χ²/dof 0.55 on 11 dof.
+  - P*(D; 0.80): 63, 76 and 86 per combination at D 16, 24 and 32 (intervals 56-71, 68-83, 78-94).
+  - At 64: 116 (100-137). At 128: 158 (123-203).
+  - As built: A 0.867, β 0.115, χ²/dof 1.93, P*(64) 135.
+- **11.214's lines** (as written, with 11.215's two amendments):
+  - **H-STRUCT HOLDS.** χ²/dof 0.55. The free shifts rise with D: c16 5.54, c24 5.79, c32 5.97, so +0.44 and +0.43
+    per doubling. |A32 − A16| = 0.001. Amended form: freeing the shifts lowers χ² by 0.00 (line 2.71).
+  - **H-EXP:** as written it FAILS (β_acc 0.439 against β_rows 0.738). At the designated right home (amended) it
+    HOLDS: β_rows* 0.309, |0.439 − 0.309| = 0.13 within 0.25. The u* fit itself is poor (χ²/dof 7.32).
+  - **H-LINK1 HOLDS:** storage 0.98-1.00.
+  - **H-LINK2 FAILS:** the x_read ratio is 0.82, 0.82 and 0.83 against [0.85, 1.10] (as built 0.86, 0.84, 0.87).
+  - **H-LINK3 HOLDS.**
+  - **H-LINK4 FAILS:** the step win is 0.987 (≥ 0.98), but |top − winner| = 0.043 (> 0.04; as built 0.044).
+  - **H-LINK5 FAILS:** the q spread is 0.574 (> 0.06; as built 0.283). Accuracy on u has a depth coefficient of
+    +0.055 per doubling, within ±0.06.
+  - The CV pairs and the retrodiction are not run on this arm (above: neither depends on the arm, and no FCXP0KS run
+    at 64 back exists).
+- **11.215's arm lines:**
+  - **H-READ HOLDS.** Certified cell means 0.991 and 0.981 (D16), 0.918 and 0.950 (D24), 0.957 and 0.947 (D32), on
+    seeds 105 and 106. No filler lit in any recall, and the depth trend holds on both seeds.
+  - **H-SLIP HOLDS:** late slip 0.000-0.001 in every cell.
+  - **H-HOLD HOLDS:** P160 → P256 is 0.982 → 0.996 and 0.990 → 0.992 (D16), 0.984 → 0.990 and 0.990 → 0.998 (D24),
+    0.988 → 0.997 and 0.966 → 0.994 (D32).
+  - **PHYSICS HOLDS:** judge_c6s passes on 22 runs and the Gate lives.
+  - **H-BOUND and H-HORIZON:** incomplete until the horizon pair (HZ32_105_t3, HZ32_106_t3) finishes. No violation in
+    the 18 runs, and the bound acted on all 18 (answer_gain_cut > 0).
+  - **GUARDS:** the Gate ks holds (20 of 20). The K = 32 targets are 1.000, 1.000, 0.993 and 1.000. The judge still
+    reads the retired memories clause (108: 17 memories). Under Michael's ruling that retired it (an entry above) the
+    physics gate PG replaces it, and PG's four runs are running.
+- **REPORTED, the certificate's inputs by depth** (last valid checkpoint, mean over runs):
+  - 11.214's: m_R +0.25, +0.22 and +0.13; m_W −0.94, −0.92 and −0.92; n_W 14.1, 15.1 and 16.2; q 1.00. DepthLaw's
+    bound 0.007, 0.022 and 0.046 against measured 0.994-0.995.
+  - At the designated right home: m_R* +1.02, +1.00 and +1.06; p_R* 0.034, 0.030 and 0.050; p_W* 0.071, 0.161 and
+    0.138. DepthLaw's bound 0.921, 0.828 and 0.852; the composition 0.895, 0.810 and 0.812, against measured 0.994-0.995.
+- **P_c = 120 per combination** (P*(64; 0.80) = 116.4, rounded up to a multiple of 8). **C64d's mean is predicted
+  0.814, with the 90% prediction interval [0.730, 0.899]** (run sd 0.062). Committed here, before C64d launches.
+  - H-CONFIRM-dev: C64d's mean lies inside [0.730, 0.899] and is at least 0.70, and every run is valid.
+  - H-CONFIRM-fresh: C64f's mean lies inside the development interval and is at least 0.72; at least 6 of 8 runs reach
+    0.65; at most 2 of 8 are over the slot line.
+  - d1215/pc.txt is written with this entry's commit, and run_1215c.sh then runs C64d (seeds 105-106 × tags 0-2) and
+    C64f (seeds 1301-1308), each at 120 per combination with checkpoints at 48 and 96.

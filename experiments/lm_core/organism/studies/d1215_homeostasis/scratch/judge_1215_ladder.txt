@@ -1,0 +1,38 @@
+ladder runs present: 18 of 18; horizon runs: 0 of 2
+H-BOUND: incomplete (violations []; bound acted on 18 of 18)
+H-READ depth trend, seed 105: certified D16 0.991 -> D32 0.957: ok
+H-READ depth trend, seed 106: certified D16 0.981 -> D32 0.947: ok
+| D | seed | no filler lit | certified | late slip | eval P160 -> P256 |
+|---|---|---|---|---|---|
+| 16 | 105 | 1.000 | 0.991 | 0.000 | 0.982 -> 0.996 |
+| 16 | 106 | 1.000 | 0.981 | 0.000 | 0.990 -> 0.992 |
+| 24 | 105 | 1.000 | 0.918 | 0.001 | 0.984 -> 0.990 |
+| 24 | 106 | 1.000 | 0.950 | 0.000 | 0.990 -> 0.998 |
+| 32 | 105 | 1.000 | 0.957 | 0.000 | 0.988 -> 0.997 |
+| 32 | 106 | 1.000 | 0.947 | 0.001 | 0.966 -> 0.994 |
+H-READ: HOLDS
+H-SLIP: HOLDS
+H-HOLD: HOLDS
+H-HORIZON: incomplete
+GUARDS: the Gate ks 20 of 20 rung lines; K = 32 ks (target, FCXP0K's, in use, ok) {105: (1.0, 0.858, 84, True), 106: (1.0, 0.997, 77, True), 107: (0.993, 0.978, 92, True), 108: (1.0, 1.0, 79, False)}: not yet / FAIL
+reported, per ladder run (in use; no_accept; sibling_failures; recruits new/existing; context depressions):
+  L16_105_t0: 53; 434; 105; 28/71; 234
+  L16_105_t1: 62; 519; 128; 36/80; 273
+  L16_105_t2: 58; 381; 122; 37/69; 264
+  L16_106_t0: 67; 245; 130; 40/72; 272
+  L16_106_t1: 61; 227; 119; 36/62; 249
+  L16_106_t2: 60; 198; 101; 33/52; 287
+  L24_105_t0: 63; 1119; 112; 36/58; 246
+  L24_105_t1: 64; 1923; 120; 35/61; 277
+  L24_105_t2: 69; 2568; 128; 43/61; 277
+  L24_106_t0: 81; 1056; 229; 50/90; 432
+  L24_106_t1: 65; 1624; 135; 39/76; 306
+  L24_106_t2: 61; 702; 133; 31/83; 327
+  L32_105_t0: 70; 2935; 129; 37/70; 276
+  L32_105_t1: 71; 2420; 130; 42/65; 268
+  L32_105_t2: 66; 4401; 108; 34/54; 249
+  L32_106_t0: 71; 3023; 143; 40/63; 330
+  L32_106_t1: 73; 2339; 212; 42/78; 436
+  L32_106_t2: 82; 2296; 226; 45/110; 462
+PHYSICS (judge_c6s): PASSES on 22 runs and the Gate lives
+ARM LINES: H-BOUND no, H-READ HOLDS, H-SLIP HOLDS, H-HOLD HOLDS, H-HORIZON no, GUARDS no, PHYSICS HOLDS
