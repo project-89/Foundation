@@ -27316,3 +27316,152 @@ workers, the Gate and the six 32-back runs first, the K = 32 runs two at a time 
 that).
 
 I worked alone. No one else has read the driver, the controls, the judging script or this entry.
+
+## 11.236 The pacemaker, built: code only, off by default, no organism run (00:26, 2026-11-11)
+
+Michael's word of 2026-11-10 ("Yeah go ahead with these", recorded in 11.235) covered building the pacemaker's code
+while the lever batch (11.233) holds the machine. This entry records the build. No organism dynamics ran for it: all
+eight workers belong to the lever batch. Nothing of 11.233's runs is read here. The pacemaker is not used by any arm
+yet. Step 3's test is preregistered only after the bridge (11.235) is judged, and only if it holds.
+
+**What exists now.**
+- `organism/pacemaker.py`: the clock and the cycle's pointer.
+- `Organism(pacemaker=N, pacemaker_noise=True)`. The default is None, the organism as built. A pacemaker is refused
+  unless the cycle is "exact", and unless N is a whole number of at least 2.
+- `studies/d1236_pacemaker/check_pacemaker.py` (the pacemaker alone) and `check_wiring.py` (the organism at birth).
+  Neither runs organism dynamics.
+
+**The clock (11.210, with Michael's two choices: N = 64 with 128 as the named fallback; the substrate's own TEMP).**
+- N Stuart-Landau units with μ = 1 and mean-field coupling 5, stepped with the substrate's DT. Each step adds noise
+  of variance 2 TEMP DT to each part of each unit, from the pacemaker's own stream, [seed, 507, noise tag]. Nothing
+  couples the cluster to the substrate in either direction.
+- One turn of the cluster's mean phase is one cycle of 3,500 steps (35 time units). Ten thresholds on that phase,
+  each crossed by first passage, end the gap, the race, the tuning window, the recall and the two learning runs,
+  and start the recorded end of the race, the recall and each learning run. Each threshold sits half a step before
+  its as-built step.
+- ω is sin(2π/3,500)/DT, not 2π/(35 time units). With that value one noiseless Euler step turns the phase by
+  exactly one 3,500th of a turn, at the radius where the step keeps the amplitude; the units start at that radius.
+  With ω = 2π/T every cycle would run short by 5e-7 of itself, which is half a step after about 260 cycles, and the
+  noise-off twin would break there.
+- The phase is kept within the cycle: a full turn is subtracted when the last threshold is passed, and the overshoot
+  carries into the next cycle.
+- Floors: a window lasts at least 1 step and a recorded end at least 4 (one record). A window the noise would have
+  made shorter is lengthened to its floor and counted.
+- The organism's computer runs the cluster ahead to the next threshold, counts the steps, and then runs the
+  substrate for that many. Because nothing couples the two, this equals stepping them side by side.
+- The kernel is compiled without numba's cache. A cached kernel is stored under the name its module was imported
+  by, and the package is imported by two names (`lm_core.organism` by the studies, `experiments.lm_core.organism`
+  by other tools). My first check wrote a cache under the second name, and the wiring check, which imports the way
+  the runs do, then failed to load it. A pacemaker run would have crashed at its first window in the same way.
+
+**Three things 11.210 left open, and what I chose.** Each is a choice of mine and can be changed before step 3 is
+preregistered.
+
+1. *The recorded end gets its own threshold.* As built, a race, a recall and a learning run each record their last
+   200 steps, counted back from the end. A clock cannot count back from an end it has not reached. So the start of
+   each recorded end is its own threshold (700, 1,700, 2,500 and 3,300 of 3,500, each minus one half). Two things
+   follow.
+   - The stretch before recording is 600 steps and has its own spread: CV 0.090 at N = 64, an sd of 54 steps.
+     11.210 said "Three sd below an 800-step window is 610 steps, above the EP windows' settling (440-495 steps)".
+     That margin was for the whole window. For the stretch before recording, three sd below is 438 steps. Measured
+     on 12,000 learning runs of the pacemaker alone at N = 64: 2.0% start recording before step 495 and 0.03%
+     (4 runs) before step 440; the shortest stretch was 428 steps. At N = 128: 0.16% before 495, none before 440,
+     shortest 468. Before the run I had written, from the normal approximation, about 2 to 3% and 0.1 to 0.2% at
+     N = 64, and about 0.3% and near 0 at N = 128: the measured shares sit at or below those. What an early
+     recording does to a learning run is not measured here.
+   - The recorded end itself varies: 200 steps with CV 0.157 at N = 64, so about 50 records give or take 8, where
+     the organism as built always has 50. The two learning runs of one item can hold different numbers of records;
+     the correlations are averages over records, so the code accepts that.
+2. *Further windows hold the pacemaker.* A cycle has one gap, one race, one tuning window, one recall and two
+   learning runs. A further race, gap, tuning window or learning run in the same item (after a rejection, in the
+   sibling search, in the refile search) asks the pacemaker, gets no length, keeps its as-built length, and is
+   counted as held. `read_on_register`, a replay and the routed beat do not ask the pacemaker at all and keep their
+   as-built lengths. 11.210 named the extra races as a scaffold for step 5; this is that scaffold, made exact.
+3. *A cut cycle.* When no memory accepts the cue, the training loop runs no learning runs, so the item's cycle
+   stops after the recall (or earlier). The next item then opens a new cycle from the phase the clock has at that
+   moment: the phase's reference is set to that moment, the units are not touched, and the cut is counted. So the
+   organism's computer still says when a cycle starts ("each call starts at the pacemaker's onset", 11.210). A
+   delay between items leaves the pacemaker standing. A kill and restart redraws the substrate's state and keeps
+   the pacemaker's (11.210's scaffold).
+
+**What stays as built.** All time constants that are set per presentation (the bank's adaptation, the per-band
+clocks, the traces) keep the values of the nominal 35-unit cycle. Only the windows' lengths vary.
+
+**The static checks.** The lines and their sizes were written in each script before its first run. Outputs:
+`~/workspace/foundation-runs/d1236`.
+
+The pacemaker alone (`check_pacemaker.py`):
+
+| line | what it asks | result |
+|---|---|---|
+| P-C1 | noise off: every window keeps its as-built length, and the noise stream is not touched | holds: 100,000 cycles at N = 64 and 2,000 at N = 128, none with a wrong length |
+| P-C2 | noise on, N = 64, 3 streams of 2,000 cycles: each CV within a tenth of the formula, each mean within 1% (the cycle within 0.5%), no window at its floor | holds |
+| P-C3 | the same at N = 128 | holds |
+| P-C4 | the pointer: a window asked before any cycle is held; a further window is held; a skipped window raises; a cut is counted | holds |
+| P-C5 | a pickle round trip continues the same sequence of lengths | holds over 48 cycles |
+
+Realized lengths with the noise on (steps; the formula's CV in brackets):
+
+| window | N = 64 mean | N = 64 CV | N = 128 mean | N = 128 CV |
+|---|---|---|---|---|
+| cycle | 3,498.4 | 0.0378 (0.0372) | 3,501.7 | 0.0266 (0.0263) |
+| gap | 100.5 | 0.2215 (0.2202) | 100.1 | 0.1592 (0.1557) |
+| race | 801.0 | 0.0792 (0.0778) | 799.9 | 0.0558 (0.0550) |
+| race, recorded end | 200.6 | 0.1587 (0.1557) | 200.2 | 0.1119 (0.1101) |
+| tuning window | 199.4 | 0.1579 (0.1557) | 200.7 | 0.1111 (0.1101) |
+| recall | 799.4 | 0.0784 (0.0778) | 800.7 | 0.0550 (0.0550) |
+| recall, recorded end | 199.6 | 0.1594 (0.1557) | 200.2 | 0.1133 (0.1101) |
+| learning run | 799.1 | 0.0784 (0.0778) | 800.2 | 0.0562 (0.0550) |
+| learning run, before recording | 599.3 | 0.0906 (0.0899) | 600.3 | 0.0647 (0.0636) |
+| learning run, recorded end | 199.9 | 0.1574 (0.1557) | 199.8 | 0.1123 (0.1101) |
+
+- The full check ran twice: once on the file as first written, and again on the file as committed, after the
+  numba cache was dropped and the import name changed. The two outputs are identical except for the time line.
+- Before the full check I ran a shake-out at small sizes to find bugs (300 cycles with the noise off, 150 cycles
+  a stream with it on). It exited with P-C2 missed on three mean rows, each over 450 cycles: the gap -1.03%, the
+  race's recorded end +1.3%, the tuning window -1.1%. Those sizes are not the ones the lines were written for,
+  and I changed no tolerance. I report it so the count of runs is complete.
+
+The organism at birth (`check_wiring.py`; seed 105, noise tag 0, built the way the runs build it; E is the bridge's
+arm FCXP0KSE, T is E with a 64-unit pacemaker and its noise off, N is E with a 64-unit pacemaker):
+
+| line | what it asks | result |
+|---|---|---|
+| W-A | E has no pacemaker, and no window asks one | holds |
+| W-B | T and N hold a 64-unit pacemaker on the organism's own schedule (3,500 steps) | holds |
+| W-C | E, T and N are identical at birth: the couplings, the substrate's state, and the positions of the body's and the bank's random streams | holds |
+| W-D | a pacemaker is refused without cycle "exact", with cycle "uniform", with 1 unit, with 64.5 units | holds |
+| W-E | T's first cycle has the as-built lengths in order, and a further race gets none and is counted as held | holds |
+| W-F | N survives a pickle round trip with its pacemaker's units, phase, position and next race length intact | holds |
+
+N's first gap came out at 72 steps where the organism as built counts 100.
+
+**How sharp the lines are.** At 6,000 cycles the 1% line on a mean is about 3.5 standard errors wide for the gap
+and about 5 for a recorded end, so it can see a wrong threshold. The CV line (a tenth) is about 11 standard errors
+wide: it is loose. It would catch a wrong N or a wrong temperature by a factor near 1.2 or more, and nothing finer.
+
+**Post hoc.** Nineteen of the twenty realized CVs sit above the formula's, by 0.6 to 2.9%; the twentieth equals it
+to the fourth decimal. The standard error of one CV here is 0.6 to 0.9%, and the rows are not independent. I name
+no cause and I did not test one. The formula takes the cluster's radius as 1 and time as continuous.
+
+**What is not checked.** Each of these needs organism dynamics and waits for free workers. They would be the first
+controls of step 3's preregistration.
+- That the default (no pacemaker) equals the snapshot before this change, bit for bit, on a run. By reading only:
+  with no pacemaker every changed line passes on the same whole numbers as before.
+- The twin: T equals E bit for bit on a run.
+- A noisy run's counts: cycles and cuts together equal to the items heard, a cut only where an item ran no
+  learning runs, and held windows equal to the further windows the search ran. The twin cannot see a window that
+  is wrongly held, because with the noise off a held window and a clocked one have the same length. Only these
+  counts can.
+- What a varying recall, a varying race and an early or short recorded end do to learning. That is step 3's
+  question.
+
+**Lean.** None added. `PacemakerCycle` covers the noiseless cycle. I found no proven statement for the cluster's
+window CV; the formula above is 11.205 (a)'s, checked here by simulation of the pacemaker alone.
+
+**Next.** Nothing runs until the lever batch ends and 11.233 is judged. Then the bridge (11.235). Step 3 is
+preregistered only if the bridge holds. Its arm needs a new name (11.210's "FCXP" has since been used for other
+arms). It would state N = 64 with 128 as the fallback named beforehand, and it would have to say what is done
+about point 1 above.
+
+I worked alone. No one else has read `pacemaker.py`, the changes to `organism.py`, either check or this entry.

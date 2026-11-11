@@ -134,6 +134,7 @@ from .body import (DT, EXCITABILITY_HIDDEN, EXCITABILITY_IO, TEMP, Body, enforce
 from .filing import (ACCEPT_BAR_MATURE, HOLD, KEEP, MATURE_AFTER, MATURITIES, REFILE, Filing,
                      own_cue_median_match)
 from .measurements import Measurements
+from .pacemaker import Pacemaker
 from .substrate import Substrate
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -948,6 +949,16 @@ BOOST_SCOPES = ("lit", "own")
 #   is dropped, so a key is changed only by the tuning window's trace. 11.230 measured the write's key part: a walk of
 #   about 0.9% of the key's length a write, 0.75 of its power on the senses the cue does not show, the wear of the
 #   key-wear law (11.225). 8.9: a cue-locked key's own signal in the write is a few hundredths of the answer's.
+# `pacemaker` N (11.236; None as built; needs cycle "exact"): THE PACEMAKER TIMES THE WINDOWS (DESIGN 11.210;
+#   pacemaker.py). A cluster of N Stuart-Landau units at the substrate's own temperature, coupled to nothing. The
+#   windows of each item's cycle (the gap, the race, the tuning window, the recall, the two learning runs, and the
+#   start of each recorded end) end at first passages of the cluster's mean phase, where the organism as built
+#   counts steps. A window the cycle does not have keeps its as-built length, and the pacemaker stands still while
+#   it runs: a further race, gap, tuning window or learning run asks the pacemaker and is counted there as held
+#   (_clocked); read_on_register, a replay and the beat do not ask it. The time constants stay those of the nominal
+#   cycle. `pacemaker_noise` False: the cluster runs without noise, every window keeps its as-built length, and the
+#   organism equals cycle "exact" bit for bit (the twin). The counts and the realized lengths are in
+#   organism._pacemaker.report().
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -1347,6 +1358,9 @@ class Organism:
     answer_bound_form = "rescale"
     answer_bound_power = 2
     write_keys = "all"
+    pacemaker = None
+    pacemaker_noise = True
+    _pacemaker = None
     _item_tuned = False
     _item_ep = False
     _row_mean = None
@@ -1388,7 +1402,8 @@ class Organism:
                  recruit_guard=None, count_births=False, adapt_clock=None, bank_temperature=None, bank_strike="relax",
                  phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False,
                  phase_bells=None, bias_line=None, line_race=None, cycle=None, answer_bound=None,
-                 answer_bound_form="rescale", answer_bound_power=2, write_keys="all"):
+                 answer_bound_form="rescale", answer_bound_power=2, write_keys="all", pacemaker=None,
+                 pacemaker_noise=True):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1735,6 +1750,12 @@ class Organism:
         if write_keys not in ("all", "none"):
             raise ValueError("write_keys must be 'all' or 'none' (11.233)")
         self.write_keys = write_keys                                        # `write_keys` above (11.233)
+        if pacemaker is not None and (cycle != "exact" or int(pacemaker) != pacemaker or int(pacemaker) < 2):
+            raise ValueError("pacemaker must be None or a number of units, at least 2, with cycle 'exact' (11.236)")
+        self.pacemaker = None if pacemaker is None else int(pacemaker)      # `pacemaker` above (11.236)
+        self.pacemaker_noise = bool(pacemaker_noise)
+        self._pacemaker = (None if pacemaker is None else
+                           Pacemaker(self.timing, seed, tag, units=self.pacemaker, noise=self.pacemaker_noise))
         if self._complex_rows and (getattr(self, "read_pool", None) is None or getattr(self, "row_tie", None) is not None
                                 or (self.row_center > 0.0 and self.bias_line is None)
                                 or getattr(self, "claim_bells", 0.0) > 0.0 or getattr(self, "class_chord", 0.0) > 0.0
@@ -2706,6 +2727,8 @@ class Organism:
         """Steps 1-4 of a presentation: (filing housekeeping,) the search, the recall, (the beat). Returns
         (winner, the state at the read, the read's recorded samples)."""
         self._item_tuned = False                            # `cycle` above (11.208): did this item's tuning window run?
+        if getattr(self, "_pacemaker", None) is not None:
+            self._pacemaker.begin()                         # `pacemaker` above (11.236): this item's cycle starts
         if learn:
             self.filing.begin_learning_presentation()      # merge duplicates, snapshot for the evidence gate
         eligibility = learn and self.context_weight > 0.0 and getattr(self, "context_learning", "late") == "eligibility"
@@ -2742,7 +2765,8 @@ class Organism:
                                           for m in range(self.body.registers)])
         self.substrate.mouth_coupling = self._mouth_avoidance(winner)
         try:
-            final_state, samples = self._clamped_window(np.atleast_2d(cue), np.atleast_2d(mask), rng=rng)
+            final_state, samples = self._clamped_window(np.atleast_2d(cue), np.atleast_2d(mask), rng=rng,
+                                                        clock="recall")
         finally:
             self.substrate.mouth_temperature_scale = 1.0
             self.substrate.mouth_coupling = None
@@ -3643,10 +3667,11 @@ class Organism:
             if self._plastic_search:
                 substrate.plasticity = TRACE_RATE
             t = self.timing
-            substrate.run(t.race - t.record, cue, mask, excitability_offset=quench, rng=rng)
+            head, recorded = self._clocked("race") or (t.race - t.record, t.record)     # `pacemaker` above (11.236)
+            substrate.run(head, cue, mask, excitability_offset=quench, rng=rng)
             if self._plastic_search:
                 self._count_tuned(substrate.last_tuned)
-            samples = substrate.run(t.record, cue, mask, excitability_offset=quench, rng=rng,
+            samples = substrate.run(recorded, cue, mask, excitability_offset=quench, rng=rng,
                                     record_every=t.record_every)
             if self._plastic_search:
                 self._count_tuned(substrate.last_tuned)
@@ -3670,7 +3695,8 @@ class Organism:
         substrate.context_plastic = (self.context_weight > 0.0 and bool(getattr(self, "_newborn", False))
                                      and getattr(self, "context_learning", "late") == "late")
         try:
-            substrate.run(self.timing.tune, cue, mask, excitability_offset=quench)
+            steps = (self._clocked("tune") or (self.timing.tune,))[0]                    # `pacemaker` above (11.236)
+            substrate.run(steps, cue, mask, excitability_offset=quench)
         finally:
             substrate.mouth_hidden_scale = 1.0
             substrate.sensory_feedback_scale = 1.0
@@ -3703,7 +3729,8 @@ class Organism:
         if hold:
             substrate.bank_hold = True
         try:
-            substrate.run(self.timing.tune, cue, mask, excitability_offset=quench, rng=rng)
+            steps = (self._clocked("tune") or (self.timing.tune,))[0]                    # `pacemaker` above (11.236)
+            substrate.run(steps, cue, mask, excitability_offset=quench, rng=rng)
         finally:
             substrate.mouth_hidden_scale = 1.0
             substrate.sensory_feedback_scale = 1.0
@@ -3735,8 +3762,9 @@ class Organism:
         try:
             for _ in range(2):                                   # as the two runs of _ep_measure (_clamped_window)
                 quench = self.search_quench.copy()
-                substrate.run(t.learn - t.record, cue, mask, None, 0.0, excitability_offset=quench, rng=rng)
-                substrate.run(t.record, cue, mask, None, 0.0, excitability_offset=quench, rng=rng,
+                head, recorded = self._clocked("learn") or (t.learn - t.record, t.record)   # `pacemaker` above
+                substrate.run(head, cue, mask, None, 0.0, excitability_offset=quench, rng=rng)
+                substrate.run(recorded, cue, mask, None, 0.0, excitability_offset=quench, rng=rng,
                               record_every=t.record_every)
         finally:
             if hold:
@@ -3754,7 +3782,8 @@ class Organism:
         if self.gap == "decoupled":
             substrate.sensory_hidden_scale = 0.0
         try:
-            substrate.run(self.timing.gap, excitability_offset=self._gap_offset(), rng=rng)
+            steps = (self._clocked("gap") or (self.timing.gap,))[0]                      # `pacemaker` above (11.236)
+            substrate.run(steps, excitability_offset=self._gap_offset(), rng=rng)
         finally:
             substrate.sensory_hidden_scale = 1.0
 
@@ -3783,15 +3812,25 @@ class Organism:
             offset[self.body.mouth] -= depth
         return offset
 
-    def _clamped_window(self, cue, mask, target=None, nudge=0.0, rng=None):
+    def _clocked(self, name):
+        """`pacemaker` above (11.236). The lengths, in steps, of the item's window `name` as the pacemaker times it:
+        (before the recorded end, the recorded end). None when the organism has no pacemaker, and for a window the
+        item's cycle no longer has (pacemaker.py): the caller then runs the window at its as-built length."""
+        pacemaker = getattr(self, "_pacemaker", None)
+        return None if pacemaker is None else pacemaker.window(name)
+
+    def _clamped_window(self, cue, mask, target=None, nudge=0.0, rng=None, clock=None):
         """One more window of the trajectory with the cue clamped (and, for learning, the mouth nudged toward or away
         from `target`), under the last search's quench, with the mouth connected. Returns (the state at the end, the
-        recorded samples). The recall window, the learning runs and read_on_register are all such windows."""
+        recorded samples). The recall window, the learning runs and read_on_register are all such windows. `clock`
+        ("recall" or "learn"; `pacemaker` above, 11.236): the item's own window of that name, which the pacemaker
+        times when the organism has one. Without it the window keeps its as-built length."""
         quench = self.search_quench.copy()
         t = self.timing
         window = t.learn if target is not None else t.recall
-        self.substrate.run(window - t.record, cue, mask, target, nudge, excitability_offset=quench, rng=rng)
-        samples = self.substrate.run(t.record, cue, mask, target, nudge, excitability_offset=quench, rng=rng,
+        head, recorded = (self._clocked(clock) if clock else None) or (window - t.record, t.record)
+        self.substrate.run(head, cue, mask, target, nudge, excitability_offset=quench, rng=rng)
+        samples = self.substrate.run(recorded, cue, mask, target, nudge, excitability_offset=quench, rng=rng,
                                      record_every=t.record_every)
         return self.substrate.state.copy(), samples
 
@@ -3961,8 +4000,8 @@ class Organism:
             substrate.bank_hold = True                           # the context held as a fixed field (11.97)
         try:
             nudge = float(getattr(self, "nudge", NUDGE))         # the teaching signal's size (11.83)
-            _, samples_toward = self._clamped_window(cue, mask, target_code, +nudge)
-            _, samples_away = self._clamped_window(cue, mask, target_code, -nudge)
+            _, samples_toward = self._clamped_window(cue, mask, target_code, +nudge, clock="learn")
+            _, samples_away = self._clamped_window(cue, mask, target_code, -nudge, clock="learn")
         finally:
             if hold:
                 substrate.bank_hold = False
