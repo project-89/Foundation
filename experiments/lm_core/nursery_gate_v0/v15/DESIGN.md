@@ -26787,3 +26787,82 @@ unchanged since the freeze; the per-onset mirror agrees with the judge's own num
   runs change its wording (64 back learned; the law not confirmed) is Michael's ruling, not mine.
 
 I worked alone on this judging; no independent reviewer has read the scripts, the lines or this entry.
+
+## 11.232 The passive count on the fourteen 64-back organisms (preregistered 22:02, 2026-11-10, before `copies_count.py` is run on any 64-back trace)
+
+**Why.** 11.224 counted the homes of a target's family on the ladder and left one thing open: dark homes (short failed
+attempts that keep their slot) rose with depth, but the rise was carried by seed 106 alone, and two seeds cannot tell
+depth from seed. 11.224 named the next cheap step: the same count on the eight fresh-seed 64-back organisms, for the
+spread across seeds. This entry is that step. The six development 64-back organisms are added, because they are the
+ladder's own seeds one rung deeper.
+
+**What is run.** `studies/d1224_copies/copies_count.py`, unchanged, on the fourteen runs at their three checkpoints
+(42 run-checkpoints). It reads saved traces and run files only; no organism is run. The judging script
+`studies/d1224_copies/copies_c64.py` is committed with this entry. It was tested on a stand-in built from ladder runs
+under 64-back names, and on nothing else.
+
+**What has been read already, said plainly.** The fourteen runs' accuracies, slots in use (65 to 83 of 128 at 120),
+link-line numbers, certificates and wear (15 to 19 filler homes a run) are read (the entry above). So the family's
+size is known to within a few homes: slots less contexts less fillers leaves about 20 to 29 homes a target at most.
+The split of a family into live, dark and mixed homes is NOT known: no count of homes by kind has been read on any
+64-back run. The link table's onsets file holds the number of classed family homes per onset; it is used for the
+identity control only, and its values have not been looked at.
+
+**Reference: the ladder at checkpoint 96, per target, by seed (11.224's table, three paths a cell).**
+
+| depth, seed | accuracy | family | live | dark (by path) | mixed | units with a live home (of 4) |
+|---|---|---|---|---|---|---|
+| 16, 105 | 0.970 | 17.50 | 9.83 | 6.67 (4.5, 9.0, 6.5) | 1.00 | 4.00 |
+| 16, 106 | 0.915 | 18.00 | 8.83 | 7.67 (9.0, 6.0, 8.0) | 1.50 | 3.50 |
+| 24, 105 | 0.964 | 18.33 | 9.50 | 6.50 (9.0, 4.5, 6.0) | 2.33 | 3.83 |
+| 24, 106 | 0.782 | 19.33 | 5.67 | 10.50 (17.0, 9.0, 5.5) | 3.17 | 2.83 |
+| 32, 105 | 0.906 | 18.83 | 7.50 | 7.67 (9.0, 9.0, 5.0) | 3.50 | 3.17 |
+| 32, 106 | 0.753 | 19.17 | 4.17 | 12.50 (11.0, 12.0, 14.5) | 2.50 | 2.33 |
+
+Read off this table now (post hoc on the ladder): the paths of one seed differ by about 3.0 dark homes a target
+(pooled sd over the six cells), so the gap between the seeds at 32 back (4.8) is under two standard errors of a
+difference of three-path means (2.5). A run's dark homes hardly change after checkpoint 96 (11.0, 12.0, 14.5 at 96
+against 11.0, 12.0, 15.0 at 256 on seed 106 at 32 back). Across the 18 runs at 96, accuracy goes with units that have
+a live home (r +0.93) and against dark homes (r -0.77).
+
+**Control and lines (fixed in `copies_c64.py` before the count).**
+
+- **CF-C, identity.** The count's family homes with a class agree with the link table on every (run, checkpoint,
+  target). If not, the count is not read.
+- **CF1, the lean toward dark homes, out of sample.** Dark homes per target at checkpoint 96 on both sides (the same
+  training length, as 11.224 compared depths). SUPPORTED if C64f's mean is above the ladder's 32-back mean (10.08)
+  AND C64d's mean on each development seed is at least that seed's 32-back mean (7.67 on 105, 12.50 on 106). NOT
+  SUPPORTED if C64f's mean is below the ladder's 24-back mean (8.50). Otherwise NOT SETTLED. The seed-106 clause is
+  demanding, since its 32-back value is the ladder's highest; a miss there with the other two met reads "not settled".
+- **CF2, the stage relation, out of sample.** 11.224's C6 missed with the sign reversed: accuracy went with working
+  copies and against dark homes. Here, across the eight fresh seeds at 120: accuracy against dark homes r at most
+  -0.30, and accuracy against units with a live home r at least +0.50.
+- **CF3, seeds beyond paths.** At checkpoint 96: the variance of dark homes per target across the eight fresh seeds,
+  over the pooled within-seed variance of the ladder's six cells and C64d's two cells (16 degrees of freedom). "Seeds
+  differ beyond paths" is said only if the ratio is at least 2.657 (F with 7 and 16, 5%).
+
+**Expectations, written now.**
+
+- CF-C holds (the count and the link table use the same family rule).
+- CF1: NOT SETTLED. C64f's mean about 10.5 dark homes a target (9 to 12); C64d about 8.5 on seed 105 and about 11 on
+  seed 106. My reason is the slots: at 64 back the runs use 65 to 83 slots at 120, about what 32 back used (63 to 72
+  at 96, 66 to 80 at 256). If dark homes kept rising at the ladder's rate there would be about 13 a target, and the
+  slots do not show the room for it. This expectation leans on numbers already read, as said above.
+- CF2: HIT (dark about -0.6, units with a live home about +0.8).
+- CF3: not shown (ratio 1 to 2.5).
+- Described, no line. At 120, per target: family 19 to 21 on C64d and 20 to 23 on C64f; live 8 to 10 on C64d and 6.5
+  to 8.5 on C64f; mixed 1.5 to 3.5 (the learning is unfinished); units with a live home 3.3 to 3.7 of 4 on C64d and
+  2.8 to 3.4 on C64f; foreign at most 0.5; dark homes hold 0.25 to 0.35 of the slots in use. The ladder's rule of
+  thumb (accuracy = 0.5 + 0.5 x the share of units with a live home; mean absolute error 0.035 on the ladder at 96,
+  fitted there post hoc) misses by at most 0.06 on the fourteen.
+
+**What it can and cannot say.** It gives the spread across seeds at one depth, and one more rung on the ladder's own
+two seeds. The fresh seeds are not the ladder's seeds, so a difference between C64f and the ladder mixes depth with
+seed; CF1's three-way rule is the most this count can say about depth. No cause is tested. No rule changes: the
+dark-home lever stays flagged for later (Michael's ruling of 2026-11-10).
+
+**Run.** Niced, one thread, one after another: `copies_count.py RUNS64 c64_count.json` with the fourteen names, then
+`copies_c64.py c64_count.json c64_rev.onsets.npz ladder_count.json`. Outputs in
+`~/workspace/foundation-runs/d1215/copies/`; the report is kept as `studies/d1224_copies/copies_c64_report.txt`.
+
+I worked alone on this entry; no independent reviewer has read the lines or the script.
