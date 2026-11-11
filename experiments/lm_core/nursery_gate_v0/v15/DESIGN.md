@@ -26922,3 +26922,171 @@ I worked alone on this entry; no independent reviewer has read the lines or the 
 
 No cause is tested and no rule changes. The dark-home lever stays flagged for later. I worked alone on this count; no
 independent reviewer has read the script, the lines or this reading.
+
+## 11.233 The key-write lever: the learning write leaves the key rows alone (preregistered 22:36, 2026-11-10, before any run with the switch)
+
+**Why.** 11.230 measured the cause of key wear as to size and kind: the learning write moves a home's key rows as a
+random walk of the size the wear law needs, the tuning window cleans them as a running mean, and nothing else moves a
+key. Its lever rule was met (controls, W2, W3, W5). 11.229 showed what wear costs at the horizon: late in a long run
+the cue's own memory wins the first race and then fails its own bar, so the search accepts nothing and writes nothing
+(0.264 and 0.151 of the searches over 384 to 512 per combination). Michael's answer on the lever was "3. whatever you
+think" (11.226). My decision there: one preregistered arm on the development seeds, three noise paths a seed, the
+horizon setting; nothing becomes the organism's default before Michael has seen the result. This entry is that
+preregistration. The machine cost (below) was told to Michael this evening, before anything ran.
+
+**The arm.** FCXP0KS with one new key, `write_keys: "none"`. In `Organism._write` the learning write's change is
+added to a lit home's couplings with the mouth and inside the home, as built; its part on the home's couplings with
+the 64 senses is dropped. The tuning window (`_tune`) is untouched, so keys are still learned, by the trace alone.
+The default, `"all"`, is the code as built.
+
+**How the arm reads as a mechanism (my reading; the ruling is Michael's).** As built, one contrast rule writes every
+coupling of a lit home. Under the lever there are two classes of coupling with two rules: a home's sensory couplings
+change only in the tuning window (the Hebbian trace, `HebbianTrace.lean`), and its mouth and own couplings change only
+in the learning write. Both rules are local to the home and use no label. In the code it is a mask in the
+controller's write. Whether that counts as physics under 11.102's closure rule is not settled by this entry.
+
+**Canon searched.**
+
+- 8.9 (d181, "EP barely moves the keys"): the write's systematic part along the key is 0.015 to 0.042 of the output
+  change, with a perpendicular jitter three to four times larger, and "Key learning is the controller's `crm_key`, an
+  explicit running average". So canon already holds that the write is not the key's teacher. 8.9 said the jitter
+  "does not accumulate coherently"; 11.230 found that it adds as a walk.
+- 11.63's smoke tests (d284): at a larger learning rate "key purity falls to 0.949: equilibrium propagation also
+  writes the keys' rows, and a larger write adds noise to them".
+- d177: a floor write "masked to the output block, so the key and internal bonds stay as committed". That is the
+  precedent for a masked write. The present arm masks less: the home's internal couplings stay in the write.
+- d254's "oracle pure keys" replaced keys from outside the organism. It is a different thing and no precedent here.
+
+**What has been read already, said plainly.** Every as-built number in this entry. No run with the switch exists.
+Two things were done before this entry, neither with dynamics. (1) The static control K-C2 was run in the working
+tree and holds on three registers. My first version of it failed on the second and third register through its own
+fault: it compared the two organisms after an earlier register's test write, where they must differ. It now builds a
+fresh pair for every register. (2) The judging script was tried on stand-ins: as-built runs under the lever's names.
+There WEAR and ACCEPT fail, as they must on as-built organisms (rates 1.00 and 0.90 of the law's; shares 0.264 and
+0.151), so the lines can fail.
+
+**What is run.** World as on the ladder (8 contexts, 2 targets, 16 filler cues, 128 registers), configuration
+`fcxp0ks_r128.json` (a byte-for-byte copy sits in the study folder and the driver checks it against the ladder's).
+Everything runs from one new snapshot of the commit that carries this entry. Outputs go to
+`foundation-runs/d1233` (`runs`, `smoke`, `ks`, `wear`). Driver: `studies/d1233_keylever/run_1233.sh`, under the
+power guard, at most eight workers. The driver prints no accuracy.
+
+| name | arm | depth | seeds | paths | per combination | checkpoints |
+|---|---|---|---|---|---|---|
+| S_old, S_new, S_lever | as built (old snapshot), as built, lever | 4 | 105 | 0 | 6 | none |
+| KG16_s_t0 | lever | 16 | 105, 106 | 0 | 48 | 24 |
+| KL32_s_t3, _t4, _t5 | lever | 32 | 105, 106 | 3, 4, 5 | 512 | 24, 48, 96, 160, 256, 384 |
+| HZ32_s_t4 | as built | 32 | 105, 106 | 4 | 512 | 24, 48, 96, 160, 256, 384 |
+
+The lever runs on path 3 share seed and noise path with the as-built horizon pair HZ32_s_t3 (11.215). The two new
+as-built runs give the as-built side a second path to 512. The 32-back runs save the trained organism and the
+certificate.
+
+**Controls (the driver stops at the first that fails; the lines are not read if one fails).**
+
+- **K-C1, the default is unchanged.** S_old (snapshot run-4d4a32cce, the ladder's) against S_new (the new snapshot),
+  both as built: the trained organisms, every trace array and the law files (clock times removed) must be identical
+  (`same_run.py` prints "K-C1 HOLDS").
+- **K-C1b, the switch does something.** S_lever against S_new must differ in the organism's couplings.
+- **K-C2, the switch does what it says** (`check_write_keys.py`; no dynamics). On registers 0, 7 and 127, from a
+  fresh pair of organisms and one random change: under "none" the home's sensory couplings are untouched, exactly;
+  under "all" they change; the home's mouth and own couplings are the same under both, to rounding; nothing outside
+  the home changes; the tuning window writes the same key under both.
+- **K-C3, in the trained organisms.** A read-only key-step pass (11.227's tool, 16 per combination) on each of the
+  six lever organisms: the count of key changes at a learning write is zero, and so is the count of changes from
+  anything else; changes at tuning windows exist. On KL32_105_t3 and KL32_106_t3 the hooked pass also equals a
+  plain pass (the hooks only read).
+
+**Launch guard (about an hour and a half on two workers; I told Michael "about an hour", which was low).** The lever
+at 16 back to 48 per combination, seeds 105 and 106. It holds if on each seed accuracy at 48 is at least the lowest
+of the three as-built paths at 48 less 0.10, and contexts and fillers are heard at 0.95 or better. As built at 48:
+seed 105 0.760, 0.617, 0.654; seed 106 0.542, 0.583, 0.508. So the lines are 0.517 and 0.408. If the guard does not
+hold, the batch is not launched, Michael is told, and the gentler arm (the write's key part goes through the trace)
+is preregistered next. The guard's purpose is to save 168 core-hours if the lever breaks learning outright.
+
+**As built, for reference** (accuracy at 24 / 48 / 96 / 160 / 256 / 384 / 512 per combination; all read before):
+
+| run | accuracy | slots |
+|---|---|---|
+| L32_105_t0, t1, t2 | 0.299 0.440 0.943 0.987 0.997; 0.344 0.510 0.849 0.979 0.997; 0.370 0.552 0.927 0.997 0.995 | 70, 71, 66 |
+| L32_106_t0, t1, t2 | 0.276 0.471 0.862 0.987 0.995; 0.289 0.393 0.706 0.966 0.992; 0.229 0.357 0.693 0.945 0.995 | 71, 73, 82 |
+| HZ32_105_t3 | 0.312 0.576 0.901 0.982 0.984 0.995 0.990 | 66 |
+| HZ32_106_t3 | 0.263 0.336 0.768 0.940 0.927 0.984 0.990 | 97 |
+
+Share of searches that accept no memory, by stretch, on the horizon pair: seed 105 0.0009, 0.0009, 0.0017, 0.0120,
+0.0572, 0.1400, 0.2643; seed 106 0.0007, 0.0009, 0.0013, 0.0058, 0.0344, 0.0922, 0.1507. Old filler keys there
+(homes with at least 2,000 hearings): seed 105, 16 homes, 7,386 to 23,864 hearings, clean median 0.867 (least
+0.780), wear rate 1.00 of the law's; seed 106, 15 homes, 7,625 to 21,223 hearings, clean median 0.872 (least 0.820),
+rate 0.90. Certified share at 512: 0.604 and 0.565.
+
+**The forecast, with and without wear** (`forecast_lever.py`; passive, from the filler sequence and 11.225's fit
+alone). As built it gives the share over 384 to 512 as 0.266 on seed 105 (measured 0.264) and 0.295 on seed 106
+(measured 0.151: it overshoots that seed, as 11.225 noted). With the wear rate set to zero it gives less than one in
+a million on every stretch. The measured early stretches sit near 0.001, a floor the fit does not explain, and the
+lever is not expected to remove it.
+
+**Lines** (fixed in `judge_1233.py`, written before any lever run; nothing is judged on a part).
+
+- **WEAR.** On filler homes with at least 2,000 hearings (`key_wear.py`, unchanged), the median of (r − 1.01/n)/n is
+  at most a quarter of the law's rate 2.572e-5, on at least 5 of the 6 lever organisms.
+- **ACCEPT.** The share of searches that accept no memory over 384 to 512 is at most 0.02, on at least 5 of 6.
+- **LEARN.** The six lever runs' mean accuracy is not below the ten as-built runs' mean (L32 paths 0 to 2 and HZ32
+  paths 3 and 4, two seeds each) by more than 0.08 at 96, 0.03 at 160 and 0.03 at 256.
+- **HORIZON.** At 512 the lever's mean is at least 0.97 on each seed and every lever run is at least 0.95.
+- **VALID** at 512 on every lever run (`judge_1214.valid`). **H-BOUND** on every lever run, as in 11.215.
+- **PHYSICS.** `judge_c6s.py` passes on the six lever runs. It audits FCXP0KS's forms. It says nothing about the
+  lever itself.
+
+Described, no line: every curve, the shares by stretch, slots, births, certified share, clean keys.
+
+**Where LEARN's tolerances come from.** Each is set from the spread of the as-built runs within a seed (four runs a
+seed: three ladder paths and the horizon run). Pooled within-seed sd of accuracy: 0.062 at 96, 0.016 at 160, 0.024
+at 256. The standard error of a six-run mean less a ten-run mean is then 0.032, 0.008 and 0.012. So 0.08 is about
+2.5 standard errors, 0.03 at 160 about 3.6, and 0.03 at 256 about 2.4. The line can see a loss of that size and no
+smaller. One change must be said plainly: I first wrote 0.02 at 256. The stand-in trial showed the as-built spread
+there is wider than I had assumed (one as-built run stands at 0.927 at 256), so I widened it to 0.03. That was done
+before any lever run existed, but after seeing as-built numbers I had already read.
+
+**Expectations, written before any run.**
+
+1. *Wear.* The rate is about zero: old filler keys stay clean at 0.999 or better (as built: median about 0.87).
+   WEAR holds on six of six. If keys still wear at a rate near the law's, 11.230's reading is wrong or incomplete,
+   and K-C3 says which: a key change at a write would be a fault in the switch; none would mean wear has another
+   source in a whole run that one pass at the end of training did not show.
+2. *Accepting nothing.* The share stays near 0.001 on every stretch, 384 to 512 included (as built 0.264 and
+   0.151). ACCEPT holds on six of six.
+3. *Learning.* Unchanged within the tolerances. By 8.9 the write's key part is a few hundredths of signal under a
+   zero-mean jitter, and 11.230 put the pattern-carrying share of the key step near 0.02. I do not expect faster
+   learning before 160: wear is small there.
+4. *The horizon.* At 512 the lever is at 0.99 or better on both seeds. As built already stands at 0.990 there, so
+   HORIZON can show harm and cannot show gain.
+5. *What I cannot call.* (a) Whether the write's small systematic key part, or a key's size, matters to the race:
+   if it does, LEARN shows it at 96. (b) The certified share at 512 (0.60 and 0.57 as built): the horizon addendum set
+   its fall beside the rise of searches that write nothing, with no tested link. I lean to a rise, with no number.
+   (c) Slots and births: when nothing is accepted nothing is born (11.229), so wear does not seat homes; I expect
+   slots in the as-built range (66 to 97).
+
+**What follows from each outcome.**
+
+- Controls hold and every line holds: the result goes to Michael with the described numbers. The lever is not made
+  the default by me. Whether it is adopted, and whether it counts as physics, are Michael's rulings.
+- The guard or LEARN fails: the lever as cut costs learning. It is reported so, and the gentler arm is preregistered
+  next.
+- WEAR or ACCEPT fails while K-C3 holds: the cause reading of 11.230 is wrong or incomplete. It is reported so, and
+  no lever is proposed until the source is found.
+- HORIZON, VALID, H-BOUND or PHYSICS fails: reported as a failure of the arm, with the run that fails.
+
+**What this can and cannot say.** Two development seeds, three paths a seed, one depth, one horizon. It can say
+whether the lever stops wear and the accept-nothing searches at that setting without a loss of learning of the sizes
+named above. It cannot say that the lever helps accuracy (as built is at 0.99 at 512), that it holds on fresh seeds
+or at other depths, or what a longer life than 512 does. As built has two paths a seed at 384 and 512, so the lines
+there are absolute numbers and not comparisons. The certified share is described only. For continuous operation the
+bearing is direct (an organism that never stops wears its most used keys), and it is still an inference from this
+horizon to that one.
+
+**Machine cost.** Smokes about a quarter of an hour on three workers. Guard about an hour and a half on two. Batch:
+eight workers for about 21 hours, about 168 core-hours. Then the passive wear tables and the key-step passes, about
+an hour. Disk: about 0.4 GB with the snapshot (33 GB free).
+
+**Who has read this.** I worked alone. No one else has read the switch, the controls, the judging script, the
+driver or this entry.

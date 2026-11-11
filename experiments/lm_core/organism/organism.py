@@ -943,6 +943,11 @@ BOOST_SCOPES = ("lit", "own")
 #   is a projection, which merges states (no time slice of a flow). The gain slows every unit below the bound, by
 #   (||C[mouth, k]|| / kappa)^p, where the rescale leaves it untouched. Counters: answer_gain_stops (unit-writes made
 #   at gain 0) and answer_gain_cut (the summed 1 - g over unit-writes).
+# `write_keys` (11.233; "all" as built): which of a home's couplings the learning write changes. "all": its couplings
+#   with the senses (its key rows), with the mouth (its answers) and inside itself. "none": the write's sensory part
+#   is dropped, so a key is changed only by the tuning window's trace. 11.230 measured the write's key part: a walk of
+#   about 0.9% of the key's length a write, 0.75 of its power on the senses the cue does not show, the wear of the
+#   key-wear law (11.225). 8.9: a cue-locked key's own signal in the write is a few hundredths of the answer's.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -1341,6 +1346,7 @@ class Organism:
     answer_bound = None
     answer_bound_form = "rescale"
     answer_bound_power = 2
+    write_keys = "all"
     _item_tuned = False
     _item_ep = False
     _row_mean = None
@@ -1382,7 +1388,7 @@ class Organism:
                  recruit_guard=None, count_births=False, adapt_clock=None, bank_temperature=None, bank_strike="relax",
                  phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False,
                  phase_bells=None, bias_line=None, line_race=None, cycle=None, answer_bound=None,
-                 answer_bound_form="rescale", answer_bound_power=2):
+                 answer_bound_form="rescale", answer_bound_power=2, write_keys="all"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1726,6 +1732,9 @@ class Organism:
             raise ValueError("answer_bound_power must be a positive integer (11.215)")
         self.answer_bound_form = answer_bound_form                          # `answer_bound_form` above (11.215)
         self.answer_bound_power = int(answer_bound_power)
+        if write_keys not in ("all", "none"):
+            raise ValueError("write_keys must be 'all' or 'none' (11.233)")
+        self.write_keys = write_keys                                        # `write_keys` above (11.233)
         if self._complex_rows and (getattr(self, "read_pool", None) is None or getattr(self, "row_tie", None) is not None
                                 or (self.row_center > 0.0 and self.bias_line is None)
                                 or getattr(self, "claim_bells", 0.0) > 0.0 or getattr(self, "class_chord", 0.0) > 0.0
@@ -3975,6 +3984,8 @@ class Organism:
         soft = bound is not None and getattr(self, "answer_bound_form", "rescale") == "gain"
         if soft:                                    # `answer_bound_form` "gain" above (11.215): the write's mouth part
             change = self._gain_answers(units, own, change)                # at each unit's own gain
+        if getattr(self, "write_keys", "all") == "none":   # `write_keys` above (11.233): the sensory part is dropped
+            visible = self._mouth_units
         C[np.ix_(units, visible)] += change[np.ix_(own, visible)]
         C[np.ix_(visible, units)] += change[np.ix_(visible, own)]
         C[np.ix_(units, units)] += change[np.ix_(own, own)]
