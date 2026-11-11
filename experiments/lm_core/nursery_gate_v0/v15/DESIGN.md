@@ -26283,3 +26283,136 @@ preregistration is the next entry.
   for one push; a later push needs a new approval.
 
 I worked alone on this entry; no independent reviewer has read the frozen lines.
+
+## 11.227 THE KEY'S STEP: does the learning write wear the key? (preregistered; every line and every expectation is written before any pass is run) (17:22, 2026-11-10)
+
+**Since the entry above.** Its gate passed (views 75803bd2a) and the one delegated push was made at 17:05:
+`origin/main` is 75803bd2a, so the frozen link lines and the 64-back forecast carry a remote date. That delegation is
+used; a later push needs a new approval from Michael. No 64-back output has been read.
+
+**The question.** The wear law (11.225, follow-up) says a key's power off its cue over its power along it is
+r(n) = 1.01 / n + rho n, rho = 2.572e-5 per hearing. The cause I proposed is a hypothesis: the learning write
+(`learn_toward` -> `_ep_measure` -> `_write`) adds a step of fixed size to the key rows of every lit home, while the
+tuning window (`_tune`) only averages, with a hold that weakens as 1/n. Nothing has measured a write. This entry
+measures one. Michael's word: "yes run the weat hypothesis test".
+
+**What the code does (read in the snapshot, run-4d4a32cce, before writing the lines).**
+- The tuning window is the only place the key's trace grows. For each hidden unit of a lit home the trace is the key
+  row times `key_weight / |row|`; the window adds `dt * plasticity * z_k * conj(state_j)` for 200 steps; the new key is
+  the trace's direction at the old length. So a window is one step of a running mean.
+- The learning write adds `rate * (correlations toward - correlations away) / (2 nudge)` to the key rows of every lit
+  home, on rewarded presentations whose search accepted a memory. It does NOT change `key_weight`. So whatever a write
+  does to the key's direction is carried by the whole trace until later hearings dilute it.
+
+**The model's numbers (algebra, mine; stated so the lines have a source).** With s the trace's along-cue size in
+hearings, a write of off-cue power d^2 (in units of the along-cue power) and a window of off-cue share a:
+r' = (s^2 (r + d^2) + a) / (s + 1)^2. On the law this is a write step of d^2 = 3 rho = 7.716e-5 a hearing, a window
+step of about -2 r / s + a / s^2 (about -2 rho), and a net drift of rho - a / s^2. The law's n is
+`filing.effective_count`, the trace's TOTAL size; it exceeds s by the factor sqrt(1 + r) (at most 1.17 in the range
+used below). The bands of W2 and W4 are wide enough to hold that factor; a synthetic key that follows the model
+exactly gives W1 1.000, W2 1.10, W4 1.04, W5 1.006 through the report script (`key_step_synth_test.py`, 8 homes,
+4,000 hearings each).
+
+**The measurement (`studies/d1225_replay/key_step.py`; a replay use; the hooks only read).** The same short learning
+pass as `replay.py`'s (16 per combination, 256 trials, 8,448 presentations, stream [seed, 1225, 1]) on a fresh
+unpickle of a saved organism. Read-only wrappers sit around the organism's own `_tune` and `_write`. Around each
+call, and at the start and end of every presentation, every hidden unit's key row and trace size is compared with a
+shadow copy; each home whose rows changed gets one event: kind (0 tuning window, 1 learning write, 2 anything else),
+the home's r before and after (against its OWN cue: the cue it won most often in the saved run's training trace, as
+`key_wear.py` assigns it), its trace size before and after, the step's off-cue power, its product with the off-cue
+part already there, and the step's shape. Because the shadow is renewed at every comparison, a home's events add up
+exactly to its change over the pass.
+
+**Checked before any pass (passive; no dynamics run).** On an in-memory copy of L32_105_t0: the start table agrees
+with `key_wear.py`'s (same own cues, same trace sizes, r within 1e-5); a hand-made write step and a hand-made window
+step come back with the numbers put in; a home's start r plus its events' steps equals its end r to the last digit
+(`key_step_passive_test.py`).
+
+**The organisms.** Primary, pooled: the six 32-back ladder organisms L32_105_t0, t1, t2 and L32_106_t0, t1, t2
+(88 filler homes with a trace between 2,000 and 14,000 hearings; r from 0.07 to 0.54). Described only: the horizon
+pair HZ32_105_t3 and HZ32_106_t3 (14 homes in that range, 17 above 14,000 hearings, where the law bends).
+
+**Which homes count.** A home QUALIFIES when its own cue is a filler, its trace at the start of the pass is between
+2,000 and 14,000 hearings (the range where the law held), and the pass gives it at least 100 tuning windows on its
+own cue. Over the qualifying homes of the six organisms together: H = the hearings the pass adds to their traces
+(the sum of the trace sizes' changes); G_w, G_t, G_o = the summed change of r at learning writes, at tuning windows,
+and outside both, each divided by H.
+
+**Controls, judged first. If one fails nothing below is judged; the tool is repaired and the same pass (same stream)
+is run again.**
+- **W-C1 (the hooks only read).** `replay.py plain` and `key_step.py` on L32_105_t0 and on L32_106_t0 give the same
+  presentation rows and the same final digest (`replay.py compare`). The same on the smoke organism, and on the
+  horizon pair against part R's plain pass.
+- **W-C2 (the books close).** For every home of every organism, start r + the sum of its events' steps = end r
+  within 1e-9.
+
+**The lines (a = 1.01 and rho = 2.572e-5 are the wear law's, fixed).**
+- **W1 The tuning window is a running mean.** Over the qualifying homes' own-cue windows, the summed change of r
+  over the summed prediction is between 0.7 and 1.3. The prediction for one window: the trace takes an increment
+  whose along-cue part is the measured one and whose off-cue part has a times that power and no lasting product with
+  the off-cue part already there.
+- **W2 The write wears the key by the size the law needs.** G_w is between 0.5 and 2.0 times 3 rho (3.86e-5 to
+  1.54e-4 a hearing).
+- **W3 Nothing else moves a key.** |G_o| is at most 0.1 of 3 rho (7.7e-6 a hearing).
+- **W4 Each home's own drift is the law's slope.** G_w + G_t + G_o is between 0.5 and 2.0 times rho.
+- **W5 The write's steps are a walk.** The summed change of r at writes over the summed step power (the step's
+  off-cue power over the key's along-cue power) is between 0.5 and 1.5.
+- **W6 A write's step is a multiple of the presented pattern.** On the shown senses, the median share of an own-cue
+  write's step that lies along the presented noisy pattern is at least 0.5 (a random direction gives 1/43).
+
+**How sharp the pass is (stated first, so a miss is not excused afterwards).** If the steps are a walk, one write's
+product with the off-cue part already there has a spread near 7e-4 in r, nine times the step's own mean. With about
+88 homes and 500 hearings each, the standard error of G_w and of the sum is near 3.3e-6 a hearing: 0.04 of 3 rho,
+0.13 of rho. So W2, W4 and W5 each sit several standard errors inside their bands if the model is right.
+
+**Described, with my expectation written first (not judged).**
+- *The step's shape, sizes against phases.* The worn part of a key has a sizes share of 0.156 (K4), the phase
+  noise's own 0.151. A step that is an in-phase multiple of a noisy pattern with no hole where senses were hidden
+  gives about 0.15; the same with the hole gives 0.57; a multiple of random phase gives 0.5. I expect 0.10 to 0.25.
+  A value near 0.5 or above would say the worn part is not made of these steps as they are, even if W2 holds.
+- *The hidden senses' share of an own-cue write's step.* 0 if hidden senses take no step; near 21/64 = 0.33 if
+  they take one like the shown senses. Because the worn part shows no hole, I expect 0.2 to 0.4, with low confidence.
+- *In phase or turned.* The spread of a write's along-key part in phase with the key against in quadrature: I
+  expect the in-phase spread to be the larger.
+- *The other cues' span* (K3's unexplained 0.54 to 0.58 against chance 0.40). Own-cue writes: I expect chance,
+  0.35 to 0.45. Foreign-cue writes (the home was lit under another cue): about 0.70. K3 would be explained if
+  foreign-cue writes carry about half of the writes' step power; under 0.1, K3 stays unexplained by this.
+- *Writes per own-cue window:* 0.85 to 1.0. *Hearings a window adds to the trace:* 0.7 to 1.1.
+- *The window's own off-cue share* (summed off-cue over summed along-cue power of the increments): 0.8 to 1.25
+  (0.995 from the presented pattern's match of 0.708 with its cue; the law's a is 1.01).
+- *A home's two rows step alike:* median likeness at least 0.9.
+- *The bend.* On the horizon pair, the mean step power of a write for homes above 14,000 hearings over that for
+  homes in range: 0.7 to 1.4 (the step does not know the trace's size); the same lines W1 to W5 printed for both
+  groups. If the step is the same and G_w + G_t + G_o is lower above 14,000, the bend is in the window or in the
+  factor sqrt(1 + r), not in the write.
+- *W2 by seed* (the 105 trio, the 106 trio), and contexts and targets (too few hearings in a pass to weigh).
+
+**What a miss would mean.**
+- W1 above 1.3: the window cleans more than a mean; below 0.7: its noise is not fresh, or its share is above a.
+  The law's 1/n term then has another source. W2 to W6 can still be read.
+- W2 below 0.5 with W4 holding: the wear is each home's own, and the write is not its main source; the events name
+  the source (foreign-cue windows, or kind 2). W2 above 2.0: the write wears more than the law needs and something
+  restores.
+- W3 fails: something outside both moves keys; the events' presentation flags say what.
+- W4 fails: the law across homes is not each home's drift in this pass (a cohort effect, or the continued pass
+  differs from the training that made the law).
+- W5 above 1.5: a drift, the steps line up with the off-cue part already there. Below 0.5: the writes partly undo it.
+- W6 fails: the picture "a multiple of the presented pattern" is wrong, whatever the sizes say.
+
+**The lever rule (11.226's item 3, made exact).** The lever "the learning write leaves the key rows alone" is
+preregistered and tested only if the controls pass and W2, W3 and W5 hold. If W2 fails low, no lever on the write.
+
+**The runs (`run_keystep.sh`; replays are organism work under the cap of 8 workers).** The driver first waits for
+the line "11.225 replay done" in `d1225/run_replay.log`, because part R's slot counter does not see `key_step.py`;
+after that it counts organism workers, `replay.py` and `key_step.py` together and starts a job only below 8.
+1. Smoke: L16_105_t0 at 1 per combination, plain + key step + compare. The driver stops if any job fails or the
+   compare says the hooks changed anything. The smoke's numbers are not evidence and change no band.
+2. Plain passes on L32_105_t0 and L32_106_t0; key-step passes on the six primary organisms; key-step passes on the
+   horizon pair (own output prefix; part R's plain files are copied beside them for the compare).
+3. Compares, then `key_step_report.py` on the six pooled, and on the horizon pair.
+Ten passes of about 35 minutes each on one core; they start when the 64-back runs free slots.
+
+**Order of reading.** Controls first. Then W1 to W6 on the six pooled, as written; nothing is judged on a part of
+the six. Then the described numbers against the expectations above. Hits and misses are both recorded.
+
+I worked alone on this entry; no independent reviewer has read the design, the lines or the scripts.
