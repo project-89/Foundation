@@ -25263,6 +25263,12 @@ horizon_noaccept_keys.py, horizon_noaccept.txt).**
     which that race cannot accept because it is in use. Which memory won the first race is not recorded. The memory of
     the presentation before is the natural suspect (the incumbent's advantage of 11.35); that is a guess and it is not
     tested. The check uses the keys at P 512 for the whole last stretch.
+  - **MARKED WRONG (11.229, 20:18, 2026-11-10).** The replay of 11.225 part R measured the first race: on a search
+    that accepts nothing its winner is the cue's OWN memory (2,872 of 2,873 and 1,947 of 1,947 main searches) and
+    never the memory of the presentation before (0 of 4,820). "A memory in use whose key does not match the cue" is
+    wrong as written: the key passes its bar on the clean cue and misses it by a few hundredths on the noisy,
+    one-third-hidden presentation the test sees. The first check above stands as a measurement on the clean, fully
+    visible cue; it does not show that the keys pass the test the organism applies.
 - **What it costs so far: nothing that a line measures.** Accuracy is 0.990 on both runs at P 512, the slip over P
   384-512 is 0.000 and 0.001, and owners answer right 1.00. Evaluation applies no acceptance test, so the rate cannot
   lower a score directly. What it lowers is the number of presentations that write.
@@ -26451,3 +26457,102 @@ other sessions use its working tree, so I built the two commits with a temporary
 working tree were not touched. The branch is not merged and not pushed; landing it is Michael's word.
 
 I worked alone on this entry; no independent reviewer has read the paper's new wording or the script.
+
+## 11.229 PART R READ: on a search that accepts nothing the first race is won by the cue's own memory; the incumbent guess is wrong (11.225's replay; controls first; all six lines hit on both organisms; 20:18, 2026-11-10)
+
+**What ran.** Part R of 11.225 exactly as preregistered there (803ab4604): `run_replay.sh` waited for worker slots
+from 14:51, ran the evaluation replay, a plain learning pass and a hooked learning pass (16 per combination: 256
+trials, 8,448 presentations) on copies of the two horizon organisms, HZ32_105_t3 and HZ32_106_t3, and ended at
+20:09 ("11.225 replay done"; every step rc 0). Nothing was written to the runs' folder. No 64-back output was
+read for this entry.
+
+**The two controls, read first. Both hold on both organisms.**
+- Control 1 (the replay is the organism): the evaluation replay's rows equal the rows recorded at the last
+  checkpoint, 384 of 384, on both.
+- Control 2 (the hooks only read): the plain pass and the hooked pass agree presentation by presentation and in
+  the organism's state at the start and at the end (`replay.py compare`: hooks_read_only true on both).
+
+**The six lines, as written in 11.225** (seed 105 / seed 106; a pass has 8,448 presentations; main searches that
+accept nothing: 2,873 / 1,947).
+
+| line | asked | measured | |
+|---|---|---|---|
+| R-E1 | X is OWN on at least 0.80 of them | 0.9997 (2,872 of 2,873) / 1.000 (1,947 of 1,947) | HIT |
+| R-E2 | X is PREV on at most 0.10 | 0.000 / 0.000 (0 of 4,820) | HIT |
+| R-E3 | where OWN, the saved key passes its bar on the clean cue in at least 0.95 | 1.000 / 1.000 | HIT |
+| R-E4 | share of searches that accept nothing at least 0.211 / 0.121 | 0.340 / 0.230 | HIT |
+| R-E5 | fillers at least 0.90 of them | 1.000 / 1.000 | HIT |
+| R-E6 | accepted as familiar: X is OWN in at least 0.99 | 1.000 (5,575) / 1.000 (6,501) | HIT |
+
+The one search that is not OWN (seed 105) was won by another filler's home. No main search was accepted as new on
+either organism: nothing was born in either pass. Contexts and targets had no search that accepted nothing;
+fillers had one on 0.362 / 0.245 of their presentations.
+
+**Described, no line** (the items 11.225 promised, from the report and from `replay_describe.py`; that sheet and
+`replay_describe2.py` are passive, were written after the six lines were read, and are post hoc where marked).
+- **The miss is narrow.** Noisy match minus the bar at the first race, quantiles 5 / 25 / 50 / 75 / 95: searches
+  that accept nothing, -0.092 / -0.054 / -0.029 / -0.013 / -0.003 (seed 105) and -0.069 / -0.039 / -0.020 /
+  -0.009 / -0.002 (seed 106); searches accepted as familiar, +0.005 / +0.023 / +0.046 / +0.075 / +0.125 and
+  +0.005 / +0.024 / +0.045 / +0.071 / +0.121. By the test's definition the bar cuts one spread in two; what the
+  numbers show is how near the bar the misses sit: half of them within 0.03 / 0.02 of it.
+- **Part P's passive prediction, cue by cue** (post hoc comparison; the expectation was written in the script
+  before it ran: rank agreement at least 0.9, measured a little above predicted, since the pass goes on wearing
+  the keys). Per filler cue, the failure rate predicted from the saved key of its main home beside the share
+  measured in the pass: rank agreement 0.985 / 0.974, correlation 0.997 / 0.968, mean predicted 0.244 / 0.208,
+  mean measured 0.256 / 0.226, mean absolute difference 0.019 / 0.030. Met. Whole pass: predicted 0.3235 /
+  0.2130, measured 0.340 / 0.230 (the last training stretch, P 384-512, had 0.264 / 0.151: the share is still
+  rising).
+- **What is still lit from the presentation before: nothing above the rest.** The previous winner's amplitude
+  is 2.47 / 2.44 on entry to the first race and 0.105 / 0.105 after the gap, against 0.102 / 0.102 for all
+  registers; it wins this first race in 0.000 of the searches. The same figures hold on searches accepted as
+  familiar. The gap clears the last winner.
+- **Where the search ends.** A second race ran on every such search and the search ended on the cue's own memory
+  in 1.000 / 1.000. The second race's winner is the same home in 1.000 / 0.979 (another home of the cue in the
+  other 0.021 on seed 106), always a register in use, with the same miss (median -0.029 / -0.020 below its bar).
+- **The second race in detail** (post hoc sheet). It is the novelty race: every register in use carries an
+  excitability offset of -10.000 (BRANCH_QUENCH), the spares none (62 / 31 spares). A gap ran before every one.
+  The first winner is at 2.07 / 2.08 on entry and 0.106 / 0.107 after the gap, and then lights again: its mean
+  amplitude is 2.07 / 2.08 in the first race and 1.76 / 1.74 in the second. The best spare reaches 0.117 /
+  0.109, the best other quenched register 0.182 / 0.212. The quenched memory is above the best spare in 1.000 /
+  1.000 of these races. That is why nothing is born on these presentations, as far as the record goes: the
+  memory its cue drives hard lights under the novelty quench and no spare does. The canon has met this twice
+  (11.98, calibration 4: "the parent matches its cue so well that the novelty quench left it the winner";
+  11.181's smoke: a quenched sibling out-shone unlit spares in 5 of 8 spare races). No arm here removes it, so
+  it is a description, not a tested cause.
+- **Copies that would have passed** (post hoc sheet). On 0.237 / 0.323 of these searches another home of the
+  same cue matched the presentation at its own bar or above. Those homes are young (bar 0.401 in 1.000 / 0.949
+  of the cases), in use, and won a median of one presentation in training (about one such home on seed 105,
+  four on seed 106). Their match is lower than the first winner's (mean 0.502 / 0.478 against 0.542 / 0.558);
+  they would pass only because their bar is lower, and they do not win the race. Described, not explained.
+
+**The reading, as 11.225 fixed it before the run.** R-E1 and R-E3 hold, so: the share of presentations that
+write nothing is the acceptance bar meeting the presentation's noise on keys that have drifted toward it. The
+cue's own memory wins the race, its key would pass on a clean cue, and it misses its bar by a few hundredths on
+the noisy, one-third-hidden presentation it is given. PREV is zero: the incumbent of the presentation before
+plays no part, and the horizon addendum's "what is left" paragraph is wrong. It is marked where it stands (in
+the addendum before 11.222). Part P and part R agree (P1-P5 hit, R-E1 holds, and the cue-by-cue comparison
+above), so on these organisms the passive prediction from the saved keys is a fair stand-in for the race.
+
+**What follows, and what does not.**
+- The two questions 11.225 left open are the ones that matter now. Why filler keys worsen: the wear law of the
+  follow-up holds out of sample, and its cause (the learning write) is the hypothesis 11.227 tests; that
+  driver's smoke held at 20:10 and its passes are running. Why nothing is born: described above (the quenched
+  memory lights again and no spare does), not tested.
+- A note of mine for whoever designs a lever, not a result: had the novelty quench held the memory down, each of
+  these presentations would have seated a second home for a cue that already has one, 2,873 and 1,947 times in a
+  pass of 256 trials. On this evidence the place to act is the key or the test (11.225 names three: one noisy
+  presentation decides, the match is normalized by the whole key while a third of the cue is hidden, the bar was
+  read off another world's spread), not the novelty race. No lever is proposed here.
+- The pass's share (0.340 / 0.230) is above the last training stretch's (0.264 / 0.151), in the direction the
+  wear law gives. No line was written for that, so it is noted and not judged.
+
+**Not claimed.** Nothing about 64 back. No lever and no rule change. Two organisms, one path each, one pass of
+256 trials after P 512: seed spread and the growth of the share are not measured here. The cause of the wear is
+not measured here. Why a quenched memory lights again is the canon's observation and this record's, not a
+derivation. The copies that would have passed are counted, not explained. The reports do not carry accuracy.
+
+**Files.** `studies/d1225_replay/replay_describe.py` and `replay_describe2.py` (added with this entry). Outputs
+beside the replay's in `~/workspace/foundation-runs/d1225`: `HZ32_10x_t3.report.{txt,json}`, `.describe.txt`,
+`.describe2.txt`, `.compare.json`, `.eval.json`, `.hooked.npz`.
+
+I worked alone on this entry; no independent reviewer has read the replay tool, the report or the two sheets.
