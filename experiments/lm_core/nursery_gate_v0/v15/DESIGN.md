@@ -26670,3 +26670,120 @@ can be integrated beside `Rung0_Substrate/HebbianTrace.lean` as drafted; its ste
 hearing in units of the key's along-cue power.
 
 I worked alone on this reading; no independent reviewer has read the design, the scripts, the lines or this entry.
+
+
+## 11.231 THE 64-BACK RUNS JUDGED (21:57, 2026-11-10): 64 back is learned on fourteen of fourteen runs (0.916 on the development seeds, 0.852 on eight fresh seeds); the committed prediction misses on the development seeds, on the high side; the frozen rate line fails on both cells the same way; the wear law and its forecast hold on all fourteen
+
+All fourteen 64-back runs of 11.215 finished at 21:49:27 (driver line "11.215 C64 done"; no error log; fourteen
+certificates and fourteen saved organisms). No 64-back output was read before that, and nothing was judged on a part.
+The judging followed the order recorded in 11.226: the confirmation lines exactly as 11.215 preregistered them; then
+the link lines frozen by commit 27b503245; then the arm's lines; then 11.225's K6 lines. The passive count on the eight
+fresh-seed organisms is preregistered in the next entry and run after this one is committed. Every judging script was
+committed before the read (969eff46f, 27b503245, b8bd40d55, 4d29eb561) and is unchanged. Outputs:
+`~/workspace/foundation-runs/d1215/judge64/` (confirm.txt, confirm.json, arm.txt),
+`~/workspace/foundation-runs/d1215/links/` (c64_rev.json, judge_C64d.txt, judge_C64f.txt),
+`~/workspace/foundation-runs/d1225/k6/` (k6_report.txt).
+
+**1. The confirmation lines (11.215; prediction 0.814 at 120 per combination, 90% interval 0.730 to 0.899, committed
+4deb0bc6d before any 64-back run).**
+
+| cell | runs | target accuracy at 120 | mean | sd | line |
+|---|---|---|---|---|---|
+| C64d (seeds 105, 106; three noise paths each) | 6 | 0.927, 0.898, 0.932, 0.966, 0.927, 0.844 | **0.916** | 0.041 | **H-CONFIRM-dev FAILS** |
+| C64f (fresh seeds 1301 to 1308) | 8 | 0.969, 0.672, 0.883, 0.812, 0.953, 0.828, 0.961, 0.740 | **0.852** | 0.109 | **H-CONFIRM-fresh HOLDS** |
+
+- H-CONFIRM-dev asked: the mean inside the interval, at least 0.70, every run valid. The mean is 0.916, above the
+  interval's upper end by 0.017 (0.102 above the prediction). At least 0.70: yes. Every run valid: yes (slots in use 65
+  to 72 of 128, nulls 0.21 to 0.27, contexts and fillers 1.000). The line fails because the organism learned MORE than
+  the law said. It is a miss of the prediction all the same, and it is recorded as one.
+- H-CONFIRM-fresh asked: the mean inside the development interval, at least 0.72, at least 6 of 8 runs reaching 0.65,
+  at most 2 of 8 over the slot line. The mean is 0.852 (0.038 above the prediction); 8 of 8 reach 0.65; none is over
+  the slot line (slots 65 to 83); every run is valid. It holds.
+- Described: the fourteen together average 0.880. On the development seeds the two seeds agree (0.919 and 0.912) and
+  the paths differ by sd 0.046 within a seed; the fresh seeds differ by sd 0.109. Seeds differ more than paths, as on
+  the ladder. Of the fresh seeds three end above the interval (0.969, 0.961, 0.953), four inside, one below (0.672).
+  Two runs fell between the checkpoints 96 and 120 (C64d_105_t0 from 0.951 to 0.927; C64f_1302 from 0.742 to 0.672);
+  the other twelve rose.
+
+
+**2. The frozen link lines (11.223 as approved, frozen 27b503245; a cell is compared with the 16-32 ladder at the same
+accuracy, the eight nearest run-checkpoints).** The table was built with the frozen script (the scratch folder is
+unchanged since the freeze; the per-onset mirror agrees with the judge's own numbers on 42 of 42 run-checkpoints).
+
+| line | asks (cell minus ladder at the same accuracy) | C64d | C64f |
+|---|---|---|---|
+| L2' rate (measured rate over the law's) | within 0.033 either way | +0.067 **FAILS** | +0.092 **FAILS** |
+| L4' race: step win | not below -0.049 | +0.012 holds | +0.012 holds |
+| L4' race: shortfall | not above +0.049 | +0.003 holds | -0.001 holds |
+| L5' answer quality (matched) | not below -0.042 | +0.006 holds | -0.028 holds |
+| L5'a answers after 16 writes | at least 0.90 | 0.994 holds | 0.986 holds |
+| L5'b answers' share of the loss | at most 1/3 at every checkpoint | 0.22, 0.06, 0.08 holds | 0.26, 0.14, 0.29 holds |
+
+- **L2' fails on both cells, in the same direction as the confirmation's miss.** At the same accuracy the 64-back cells
+  learn at a larger share of the rate the law gives them than the ladder's cells did (rate ratio at 48, 96, 120:
+  0.963, 0.907, 0.876 on C64d; 0.994, 0.934, 0.898 on C64f; the ladder late in training sat near 0.83). Said plainly:
+  the law, fitted on 16 to 32 back, under-states how fast 64 back is learned.
+- L4' and L5' hold on both cells: the race picks by the gain order as on the ladder (step win 0.98 to 1.00), and the
+  answers are learned as on the ladder.
+- Reported only, as the freeze said: the ORIGINAL H-LINK5 number with a cell added is 0.574 (C64d) and 0.655 (C64f);
+  depth-label shuffles at or below it 0.966 and 0.932.
+
+**3. The arm's lines where they name the 64-back cells (11.215; `judge_c64_arm.py`, readings fixed before the read).**
+
+- **H-BOUND HOLDS** on fourteen of fourteen: no answer column above 2 at any checkpoint or in the trained organism,
+  and the bound acted in every run.
+- **H-READ FAILS, on its trend clause.** The cells' own parts hold: replays identical on all fourteen; owner recalls
+  with no filler lit 1.000 (C64d) and 0.998 (C64f), asked 0.95; certified unit by unit 0.902 (C64d; runs 0.860, 0.805,
+  0.969, 0.961, 0.933, 0.885) and 0.842 (C64f; runs 0.974, 0.812, 0.933, 0.667, 0.893, 0.687, 0.957, 0.813), asked
+  0.80; owners right 0.997 and 0.962. The trend clause ("C64d's mean is at least the D32 means' minus 0.05") fails:
+  on seed 105 C64d's certified share is 0.878 against the seed's 32-back 0.957; on seed 106 it is 0.926 against 0.947
+  (holds). The clause can be read per seed (as the script fixed it before the read) or pooled; pooled it is 0.9022
+  against 0.9523 - 0.05 = 0.9023, which also fails, by 0.0002. So the certificate's coverage falls from 32 to 64 back
+  by 0.05 on the development seeds: its cells still pass, its trend does not.
+- **PHYSICS PASSES** on fourteen of fourteen (`judge_c6s.py`).
+
+
+**4. The key-wear lines K6a to K6d (11.225's follow-up; forecast and lines committed 666695f90 before the freeze;
+`run_k6.sh`, passive).** All four hit.
+
+| line | asks | measured | |
+|---|---|---|---|
+| K6a the wear law at the fixed rate (filler homes with at least 2,000 hearings) | median error of clean at most 0.02 on 12 of 14, and on 6 of 8 fresh | 14 of 14, 8 of 8 (median errors 0.005 to 0.013) | HIT |
+| K6b the forecast share of searches accepting nothing, 96 to 120 | forecast over measured in 0.5 to 2.0 on 10 of 14 | 14 of 14 (ratios 0.56 to 1.72) | HIT |
+| K6c part P's bound | predicted at least measured on 13 of 14 | 14 of 14 | HIT |
+| K6d one rate for every role | contexts' median rate over fillers' in 0.8 to 1.2 | 1.127 | HIT |
+
+- Described: the measured share of searches that accept nothing on 96 to 120 is 0.026 to 0.063 (forecast 0.020 to
+  0.072): wear is small at this rung, as forecast. The forecast runs high on six of the eight fresh seeds (ratios 1.15
+  to 1.72) and low on 1304 and 1308. The busiest filler key was heard 10,572 to 15,538 times (forecast 10,746 to
+  15,164). By hearings the fillers' rate is flat at 2.3 to 2.5e-5 from 1,500 to 14,000 hearings and 2.0e-5 on the six
+  homes above 14,000 (the bend again, in the stored keys). The targets' homes show a median rate of 4.9e-5 with wide
+  quartiles (2.8 to 8.6e-5); they are heard few times (most below 300), where the rate is poorly determined; K6d named
+  contexts over fillers and is judged on that.
+- So the wear law (fitted on the eight 32-back organisms) and the forecast (made from the filler sequence alone) held
+  on fourteen organisms at a depth neither had seen, eight of them on fresh seeds.
+
+**5. What this says, and what it does not.**
+
+- **64 back is learned by the organism as it stands (arm FCXP0KS: answer homeostasis by the soft gain), by the same
+  physical mechanisms as 32 back:** fourteen of fourteen runs valid, the physics lines pass on all, the bound holds on
+  all, 0.916 on the development seeds and 0.852 on eight fresh seeds at 120 per combination. For scale: the earlier 64-back
+  push's best development arm at 128 registers (FCXP0KB, seeds 105 to 108, 96 per combination; 11.201 (a)) ended at
+  0.640; at the same 96 per combination these cells stand at 0.810 (development seeds 105 and 106) and 0.736 (fresh
+  seeds). Different seeds, so this is described, not a judged comparison.
+- **The scaling law as fitted does not predict it.** The committed prediction missed on the development seeds (above
+  the interval), and the frozen rate line fails on both cells in the same direction. The fresh-seed mean is inside the
+  interval, but three of eight fresh seeds are above it and one below, so that line holding is not evidence the law is
+  right. By the ruling of 2026-11-10 "the law holds" was not claimed; these runs say the fitted law is too
+  pessimistic at 64 back. 11.213's closure (law, certificate, ladder, confirmed prediction) is NOT met: H-CONFIRM-dev
+  failed, the original H-LINK2, 4 and 5 failed on the ladder, and the revised L2' fails at 64 back.
+- **What scales and what does not, link by link:** the race and the answers behave at 64 back as on the ladder (L4',
+  L5'); the bound holds; the rate does not follow the law (L2'); the read certificate's coverage falls with depth
+  (H-READ's trend; 0.95 at 32 back, 0.90 at 64 back on the development seeds, 0.84 on fresh seeds) while its cells
+  still pass; key wear follows its law and is small at this rung.
+- Not examined here, and not claimed: why the rate is higher than the law's at 64 back; why seeds 1302 and 1308 end
+  low; why two runs fell between 96 and 120. No cause is offered for any of them.
+- The stage-2 grant stays as ruled (narrowed: deep context to 32 back with a measured depth curve). Whether these
+  runs change its wording (64 back learned; the law not confirmed) is Michael's ruling, not mine.
+
+I worked alone on this judging; no independent reviewer has read the scripts, the lines or this entry.
