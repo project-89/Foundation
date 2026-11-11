@@ -26866,3 +26866,59 @@ dark-home lever stays flagged for later (Michael's ruling of 2026-11-10).
 `~/workspace/foundation-runs/d1215/copies/`; the report is kept as `studies/d1224_copies/copies_c64_report.txt`.
 
 I worked alone on this entry; no independent reviewer has read the lines or the script.
+
+**11.232 RESULTS (22:03, 2026-11-10; the count ran after commit 04a03e9a0; report `studies/d1224_copies/copies_c64_report.txt`).**
+
+- **CF-C holds:** 84 of 84 (run, checkpoint, target).
+- **CF1: NOT SETTLED, as expected, and the two seeds traded places.** Dark homes per target at checkpoint 96: C64f
+  11.50 (above the ladder's 32-back 10.08); seed 105 on C64d 10.00 against its 32-back 7.67 (met); seed 106 on C64d
+  8.50 against its 32-back 12.50 (not met). Seed 106 carried the ladder's rise; one rung deeper it has FEWER dark homes
+  than seed 105. By path: seed 105 has 8.0, 12.0, 10.0 and seed 106 has 6.0, 7.5, 12.0.
+- **CF2: MISS.** Across the eight fresh seeds at 120, accuracy against dark homes r -0.42 (asked at most -0.30: met);
+  accuracy against units with a live home r +0.49 (asked at least +0.50: not met, by 0.01). I expected -0.6 and +0.8.
+  The relation has the ladder's signs but is weaker at 64 back.
+- **CF3: not shown, as expected.** At 96 the eight fresh seeds differ by sd 3.02 dark homes a target; the paths of one
+  seed differ by 2.95 (pooled, 16 degrees of freedom); variance ratio 1.05 against the line 2.657.
+
+| per target | accuracy | slots | family | live | dark | mixed | foreign | units with a live home (of 4) |
+|---|---|---|---|---|---|---|---|---|
+| C64d at 96 | 0.810 | 66.2 | 18.92 | 7.33 | 9.25 | 2.25 | 0.17 | 3.00 |
+| C64f at 96 | 0.736 | 66.1 | 19.00 | 4.75 | 11.50 | 2.69 | 0.31 | 2.44 |
+| C64d at 120 | 0.916 | 68.7 | 20.00 | 9.50 | 9.42 | 1.08 | 0.25 | 3.58 |
+| C64f at 120 | 0.852 | 71.8 | 21.56 | 7.31 | 12.06 | 2.19 | 0.31 | 3.31 |
+
+- Described expectations. Met: family (20.00, 21.56), live (9.50, 7.31), units with a live home (3.58, 3.31), foreign,
+  the dark homes' share of the slots in use (0.272 on C64d, 0.331 on C64f; the largest is 0.476, on C64f_1304: 39 of
+  its 82 slots), mixed on C64f (2.19). Missed: mixed on C64d (1.08; I said 1.5 to 3.5), and the rule of thumb (mean
+  absolute error 0.070; I said at most 0.06). The rule fails on single runs in both directions: C64f_1302 has three
+  of four units with a live home and answers 0.672; C64d_105_t1 has 2.5 and answers 0.898.
+
+**Reading.**
+
+- **How many dark homes a family has is a matter of the run, not of the seed.** Two things say so. The fresh seeds
+  spread no wider than the noise paths of one seed (CF3). And the seed that had more dark homes at 32 back has fewer
+  at 64 back (CF1). So 11.224's "seed 106 carries the rise" was path noise in a three-path cell, and its caution
+  ("leans toward dark homes, not settled") was the right one.
+- **Depth, post hoc.** At the same training length (96), dark homes per target with the standard error of each cell:
+  7.17 (0.74) at 16 back, 8.50 (1.86) at 24, 10.08 (1.32) at 32, and 10.54 (0.79) at 64 back on the fourteen pooled.
+  From 16 back to 32 or 64 back there are about three more, some two standard errors; from 32 to 64 back there is no
+  visible change (+0.46, well inside the errors). I pooled the fourteen after seeing CF3, so this is a description,
+  not a line. A family's size follows the same shape: 17.75, 18.83, 19.00 on the ladder at 96, and 18.92 and 19.00 at
+  64 back.
+- **What a dark home is, at 64 back (described).** The same thing as on the ladder, a short failed attempt: 17 wins,
+  4 of them rewarded (ladder 14 to 15 and 3 to 4), first win at about 42 to 48 presentations per combination (ladder
+  41 to 44), own-class match -0.96. It goes quiet later (last win at about 76 to 83 per combination; ladder 64 to
+  66). And at 64 back the kinds are not yet fixed at 96: of the 295 homes dark at 96, 256 are dark at 120, 26 are
+  mixed and 13 are live, and 50 homes are dark at 120 that were not at 96. On the ladder a run's dark homes were the
+  same from 96 to 256.
+- **Slots.** Dark homes hold about three in ten of the slots in use at 64 back (up to nearly half on one run). With
+  128 registers no run is near the slot line (the largest uses 83 of 128). Since the count does not grow from 32 to
+  64 back, this count gives no sign that dark homes alone would bind the slots one rung deeper; that is an
+  extrapolation from one rung, and the 128-back rung is not run (Michael's ruling: after the Rust kernel).
+- **Not explained:** why accuracy follows the units with a live home less closely at 64 back (half-learned homes are not the
+  reason: live homes match their own class at a median +0.60 at 96 and +0.64 at 120, and the ladder's did at +0.66 at
+  96, where the relation held at r +0.93); which runs make many dark homes (the path decides, and nothing here says what in
+  the path).
+
+No cause is tested and no rule changes. The dark-home lever stays flagged for later. I worked alone on this count; no
+independent reviewer has read the script, the lines or this reading.
