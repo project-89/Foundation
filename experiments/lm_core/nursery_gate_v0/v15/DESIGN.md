@@ -27465,3 +27465,155 @@ arms). It would state N = 64 with 128 as the fallback named beforehand, and it w
 about point 1 above.
 
 I worked alone. No one else has read `pacemaker.py`, the changes to `organism.py`, either check or this entry.
+
+## 11.237 THE KEY-WRITE LEVER READ (16:58, 2026-11-11): with the learning write kept off the key rows, keys do not wear, the searches that accept nothing go away, and learning is not lost; every control and every line of 11.233 holds
+
+**What ran.** 11.233's driver, from snapshot run-d8bfa76f1, under the power guard, as preregistered. The static
+control and the three smokes held by 22:43 on 2026-11-10. The launch guard (the lever at 16 back, seeds 105 and 106)
+held at 23:32:19 and the batch started: six lever runs (KL32, seeds 105 and 106, paths 3, 4, 5) and two new as-built
+runs (HZ32, both seeds, path 4), all at 32 back to 512 per combination. The eight runs finished between 15:57 and
+16:28 on 2026-11-11, about 17 hours against the 21 I had estimated. The passive wear tables and the key-step passes
+followed. The log's last line is "11.233 done" at 16:50:42. No run returned a non-zero code and no stop line was
+printed. I read no accuracy, no guard file and no wear table of a lever run before that line. The judge
+(`judge_1233.py lines`) was run once, at 16:52, single-threaded and niced. Its output is kept at
+`foundation-runs/d1233/judge_lines.txt`. Every number below is from that file.
+
+**Controls.** K-C1 holds (the switch at its default is the ladder's code, bit for bit). K-C1b holds (the lever run
+differs from the as-built run). K-C2 holds (one write under "none" leaves the key rows untouched and the rest as
+under "all"). K-C3 holds on all six lever organisms: key changes at a tuning window number 8,448, 8,721, 9,224,
+10,463, 9,542 and 8,468; at a learning write, 0 on every organism; outside both, 0 on every organism. On
+KL32_105_t3 and KL32_106_t3 the hooked pass equals the plain pass, so the hooks only read.
+
+**The lines.**
+
+| line | asked | found | verdict |
+|---|---|---|---|
+| WEAR | wear rate at most a quarter of the law's on 5 of 6 | rate +0.000 of the law's on 6 of 6 | HOLDS |
+| ACCEPT | share accepting no memory at most 0.02 over 384 to 512 on 5 of 6 | 0.0000 to 0.0001 on 6 of 6 | HOLDS |
+| LEARN | lever mean not below as built by more than 0.08 / 0.03 / 0.03 at 96 / 160 / 256 | +0.034 / +0.013 / +0.010 | HOLDS |
+| HORIZON | at 512, each seed's mean at least 0.97, every run at least 0.95 | 0.998 and 0.996; least run 0.992 | HOLDS |
+| VALID | at 512 on every lever run | six of six | HOLDS |
+| H-BOUND | on every lever run | six of six | HOLDS |
+| PHYSICS | `judge_c6s.py` on the six lever runs | passes | HOLDS |
+
+PHYSICS audits FCXP0KS's forms. It says nothing about the lever itself, as 11.233 said.
+
+**WEAR, in numbers.** Filler homes with at least 2,000 hearings.
+
+| run | arm | homes | hearings | clean, median (least) | rate, of the law's |
+|---|---|---|---|---|---|
+| KL32_105_t3, t4, t5 | lever | 16, 16, 16 | 8,272 to 33,923 | 1.0000 (0.9999) on each | +0.000 on each |
+| KL32_106_t3, t4, t5 | lever | 15, 14, 14 | 8,283 to 25,310 | 1.0000 (0.9999) on each | +0.000 on each |
+| HZ32_105_t3, t4 | as built | 16, 16 | 7,313 to 24,451 | 0.8667 (0.7804), 0.8516 (0.7910) | +1.001, +1.092 |
+| HZ32_106_t3, t4 | as built | 15, 15 | 7,625 to 21,223 | 0.8719 (0.8204), 0.8519 (0.7953) | +0.896, +0.973 |
+
+The least clean lever key, 0.9999, is what the law's first term alone gives at the fewest hearings (1.01 / 8,272 is
+0.00012). So under the lever the key follows the term that falls with use, and the term that grows with use is gone.
+The two new as-built runs wear at the law's rate, as the two old ones did.
+
+**ACCEPT, in numbers.** Share of searches that accept no memory, by stretch (per combination up to 24, 48, 96, 160,
+256, 384, 512).
+
+| run | arm | 24 | 48 | 96 | 160 | 256 | 384 | 512 |
+|---|---|---|---|---|---|---|---|---|
+| KL32_105_t3 | lever | 0.0010 | 0.0003 | 0.0003 | 0.0000 | 0.0000 | 0.0000 | 0.0001 |
+| KL32_105_t4 | lever | 0.0006 | 0.0006 | 0.0005 | 0.0002 | 0.0000 | 0.0000 | 0.0001 |
+| KL32_105_t5 | lever | 0.0009 | 0.0007 | 0.0003 | 0.0001 | 0.0000 | 0.0001 | 0.0001 |
+| KL32_106_t3 | lever | 0.0010 | 0.0005 | 0.0009 | 0.0006 | 0.0001 | 0.0001 | 0.0001 |
+| KL32_106_t4 | lever | 0.0012 | 0.0007 | 0.0004 | 0.0002 | 0.0001 | 0.0001 | 0.0001 |
+| KL32_106_t5 | lever | 0.0012 | 0.0004 | 0.0003 | 0.0001 | 0.0000 | 0.0000 | 0.0000 |
+| HZ32_105_t3 | as built | 0.0009 | 0.0009 | 0.0017 | 0.0120 | 0.0572 | 0.1400 | 0.2643 |
+| HZ32_105_t4 | as built | 0.0011 | 0.0011 | 0.0019 | 0.0084 | 0.0505 | 0.1456 | 0.2895 |
+| HZ32_106_t3 | as built | 0.0007 | 0.0009 | 0.0013 | 0.0058 | 0.0344 | 0.0922 | 0.1507 |
+| HZ32_106_t4 | as built | 0.0009 | 0.0006 | 0.0016 | 0.0068 | 0.0368 | 0.1297 | 0.2457 |
+
+The second as-built path repeats the first: by the last stretch between a seventh and three tenths of the searches
+accept nothing. Under the lever the share starts where as built starts and then falls.
+
+**LEARN and HORIZON, in numbers.** Accuracy by checkpoint.
+
+| run | arm | 24 | 48 | 96 | 160 | 256 | 384 | 512 |
+|---|---|---|---|---|---|---|---|---|
+| KL32_105_t3 | lever | 0.328 | 0.589 | 0.961 | 0.995 | 0.984 | 0.987 | 1.000 |
+| KL32_105_t4 | lever | 0.320 | 0.630 | 0.875 | 0.992 | 1.000 | 0.984 | 0.997 |
+| KL32_105_t5 | lever | 0.344 | 0.445 | 0.870 | 0.982 | 1.000 | 0.987 | 0.997 |
+| KL32_106_t3 | lever | 0.326 | 0.461 | 0.776 | 0.982 | 0.997 | 0.997 | 0.997 |
+| KL32_106_t4 | lever | 0.315 | 0.654 | 0.974 | 0.987 | 0.995 | 0.997 | 0.992 |
+| KL32_106_t5 | lever | 0.302 | 0.547 | 0.828 | 0.995 | 0.995 | 0.995 | 0.997 |
+| HZ32_105_t4 | as built | 0.263 | 0.706 | 0.956 | 0.990 | 0.987 | 0.992 | 0.992 |
+| HZ32_106_t4 | as built | 0.276 | 0.479 | 0.865 | 0.979 | 0.982 | 0.992 | 0.997 |
+
+The other eight as-built runs (L32 paths 0 to 2 and HZ32 path 3) are in 11.233's reference table. Means, lever's
+six against as built's ten: at 96, 0.881 against 0.847; at 160, 0.989 against 0.975; at 256, 0.995 against 0.985.
+By 11.233's own standard errors (0.032, 0.008, 0.012) the differences are about 1.1, 1.6 and 0.8 standard errors.
+The sample sd at 96 is 0.076 for the lever's six and 0.095 for as built's ten. So the lever is above as built at all
+three checkpoints by amounts the spread can produce. No gain in learning is claimed. At 512: seed 105, lever 0.998
+(as built 0.990 and 0.992); seed 106, lever 0.996 (as built 0.990 and 0.997).
+
+**Described, no line.**
+
+| run | arm | slots | births | certified share | no filler lit | searches | tuning runs | writes to lit homes |
+|---|---|---|---|---|---|---|---|---|
+| KL32_105_t3 | lever | 69 | 138 | 0.963 | 1.000 | 270,467 | 270,433 | 270,190 |
+| KL32_105_t4 | lever | 71 | 144 | 0.919 | 1.000 | 270,481 | 270,441 | 270,175 |
+| KL32_105_t5 | lever | 75 | 150 | 0.770 | 1.000 | 270,476 | 270,431 | 270,175 |
+| KL32_106_t3 | lever | 88 | 172 | 0.731 | 1.000 | 270,513 | 270,437 | 270,136 |
+| KL32_106_t4 | lever | 70 | 140 | 0.889 | 1.000 | 270,488 | 270,432 | 270,160 |
+| KL32_106_t5 | lever | 72 | 140 | 0.989 | 1.000 | 270,455 | 270,418 | 270,193 |
+| HZ32_105_t3 | as built | 66 | 132 | 0.604 | 1.000 | 270,471 | 239,764 | 239,519 |
+| HZ32_105_t4 | as built | 63 | 122 | 0.828 | 0.991 | 270,454 | 238,117 | 237,901 |
+| HZ32_106_t3 | as built | 97 | 182 | 0.565 | 1.000 | 270,572 | 252,156 | 251,738 |
+| HZ32_106_t4 | as built | 76 | 152 | 0.837 | 0.995 | 270,509 | 242,980 | 242,655 |
+
+Owners are right at 1.000 on all ten. Under the lever nearly every search ends in a tuning run and a write. As
+built, between 18,416 and 32,337 searches in a life end with neither, which is the accept-nothing share counted
+another way. The certified share's mean is 0.877 for the lever's six (0.731 to 0.989) and 0.708 for as built's four
+(0.565 to 0.837). On each of the four pairs that share seed and path the lever's share is the higher (0.963 against
+0.604, 0.919 against 0.828, 0.731 against 0.565, 0.889 against 0.837). A shared seed and path does not keep two runs
+matched once they differ, the ranges overlap, and no line was set on it. It is described only.
+
+**The expectations of 11.233, scored.**
+
+1. *Wear.* HIT. Expected a rate of about zero and old keys clean at 0.999 or better; found +0.000 of the law's and
+   0.9999 at the least, on six of six.
+2. *Accepting nothing.* The line is a HIT on six of six. The detail MISSED. I wrote that the share would stay near
+   0.001 on every stretch, and that the lever "is not expected to remove" that early floor. It did not stay. It
+   starts at 0.0006 to 0.0012, as as built does, and falls to 0.0000 to 0.0001 from 256 on. So the early floor is
+   not a constant of the organism.
+3. *Learning.* HIT within the tolerances. I wrote "I do not expect faster learning before 160". The lever's mean is
+   higher at 96 by about one standard error, which neither confirms nor contradicts that sentence.
+4. *The horizon.* HIT. Expected 0.99 or better on both seeds; found 0.998 and 0.996.
+5. *What I could not call.* (a) No harm shows at 96, so the write's small systematic key part is not needed by the
+   race at this setting. (b) I leaned to a rise of the certified share, with no number; the mean rose and the ranges
+   overlap. (c) Slots are 69 to 88 against the expected 66 to 97: HIT. One of the new as-built runs has 63, below
+   the range I had taken as built's.
+
+**Post hoc, on the miss (a thought, not tested).** Early accept-nothing searches may be young keys failing their own
+bar: the law's first term, 1.01 / n, is large while a home has been heard few times and falls with every hearing.
+With no wear nothing replaces it, so the share falls toward zero. As built, wear takes over from about 96 on. This
+agrees with `KeyWear`'s statement that with no step from the write a key only gets cleaner (11.234). It was not
+predicted and no pass has checked which searches these are.
+
+**What the result means.** 11.230 measured that the learning write moves the key rows as a walk of the size the wear
+law needs. That was a reading of steps. This is the intervention: with the write's key part removed and nothing else
+changed, the wear is gone (K-C3 counts no key change at a write, and the rate is zero), and the late searches that
+accept nothing are gone with it. So at this setting the learning write's key part is the cause of the wear, and the
+wear is the cause of the accept-nothing searches at the horizon. The second half rests on these six runs against
+four; 11.229 had shown the mechanism (the cue's own memory wins the first race and fails its own bar).
+
+**What this can and cannot say.** As 11.233 wrote: two development seeds, three paths a seed, one depth (32 back),
+one horizon (512). It says the lever stops the wear and the accept-nothing searches at that setting with no loss of
+learning of the sizes named. It does not say the lever helps accuracy, that it holds on fresh seeds, at 16 or 64
+back, in the stage-2 world or on the Gate, or what a life longer than 512 does. The certified share is described
+only. Its bearing on continuous operation is direct (an organism that never stops wears its most used keys) and is
+still an inference from this horizon to that one.
+
+**What follows.** By 11.233's outcome clause the result goes to Michael with the described numbers, and the lever is
+not made the default by me. Two rulings are theirs: whether the lever is adopted, and whether it counts as physics
+under 11.102 (11.233 gave my reading: two classes of coupling with two local, label-free rules, written in the code
+as a mask in the controller's write). If it is to be adopted, my recommendation is that it first earn the standing
+lines the default arm has earned, in one preregistered confirmation: fresh seeds at 32 back, one other depth, the
+stage-2 world at K = 32 and the Gate. Nothing of that is launched by this entry. The bridge (11.235) is launched
+next, as approved, on the arm as built. It does not use the lever.
+
+**Who has read this.** I worked alone. No one else has read the judge's output, the driver's log or this entry.
