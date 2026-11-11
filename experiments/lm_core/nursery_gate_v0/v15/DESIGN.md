@@ -26236,3 +26236,50 @@ hearings against the table; the rate by hearings (does the bend above 14,000 sho
 **What a miss would mean.** K6a missing on the fresh seeds: the rate is a property of the two ladder seeds, not
 of the organism. K6b missing low (forecast under half the measured): another source of failed tests grows with
 depth. K6b missing high: cues split over homes more at 64 back, and the hearings fall short of the forecast.
+
+## 11.226 THE FREEZE: Michael approves the revised link lines as recommended; the other rulings of the afternoon (17:01, 2026-11-10)
+
+**Michael, in reply to the four open items (verbatim):** "1. Approve as recommended 2. yes run the weat hypothesis
+test 3. whatever you think 4. Whatever you thnk best". The items were: (1) the draft link lines of 11.223; (2) the
+direct test of the wear hypothesis (a replay that measures a key's step at one write); (3) the key-write lever; (4)
+finding B in the canon paper, committing the paper and its check script, the explorer script, and a new push.
+
+**1. The revised link lines are frozen by this commit.** No 64-back output had been read when it was made.
+- The rule and its six parts are 11.223's, unchanged: a cell is compared with the 16 to 32 ladder at the same
+  accuracy (the 8 nearest run-checkpoints).
+- Tolerances, as printed in the approved draft: rate ratio 0.033 (either way), step win 0.049, shortfall 0.049,
+  answer quality 0.042. The unrounded 99th percentiles are 0.0327, 0.0485, 0.0491 and 0.0421; the printed values
+  are the ones frozen. `link_lines_rev.py` now holds them (`TOL`), and its trials on the ladder were run again with
+  the frozen values (`link_lines_trials_frozen.txt`).
+- L5'a stays at the certificate's 0.90 after 16 writes. L5'b's cap stays at 1/3.
+- The original H-LINK5 claim (answer quality depends on writes only) stays open as a question, with no line.
+- The original H-LINK2, H-LINK4 and H-LINK5 stay failed on the ladder. These lines do not replace them.
+- Order of judging when the 64-back cells finish: H-CONFIRM-dev and H-CONFIRM-fresh first, exactly as 11.215
+  preregistered them; then these lines on C64d and on C64f; then 11.225's K6a to K6d; then (preregistered first)
+  the passive count on the eight fresh-seed organisms. Nothing is judged on a part of the fourteen.
+
+**2. The wear hypothesis test: yes.** It is the next use of the replay tool, under 11.225's terms: its lines are
+written before it runs, the identity control comes first, and it counts under the cap of 8 workers. Its
+preregistration is the next entry.
+
+**3. The key-write lever: left to me ("whatever you think"). My decision, which Michael can overrule.**
+- The direct test comes first. A lever is tested only if that test shows the learning write moves the key by
+  about the size the wear law needs.
+- If it does: one preregistered test of the simplest arm, "the learning write leaves the key rows alone" (the key
+  is then written by its trace only). The gentler arm (the key part of the write goes through the trace at its
+  true size) is tried only if the first costs learning.
+- Where: development seeds, three noise paths a seed, the horizon setting (32 back to 512 per combination), where
+  wear shows. It waits for the 64-back runs to free the workers.
+- Nothing becomes the organism's default until that test is read and Michael has seen it.
+
+**4. The four housekeeping items: left to me ("Whatever you thnk best"). My decisions.**
+- **Finding B (canon paper).** I will make the paper say in which convention its 1/sqrt(e) ratio holds, print the
+  values in both conventions, and stop calling it a result about the alpha formula's K_BKT until a bridge between
+  the two conventions is stated. The numbers stay as they are.
+- **The paper and its check script** get committed in the wayfaring repository, those files only.
+- **The explorer script** gets corrected so that the name `fisher_KK` means the Fisher entry.
+- **One push** of `claude/organism` to `origin main`, after this entry has passed the gates. Reason: the freeze and
+  the 64-back forecast then carry a remote date from before any 64-back output is read. This uses the delegation
+  for one push; a later push needs a new approval.
+
+I worked alone on this entry; no independent reviewer has read the frozen lines.

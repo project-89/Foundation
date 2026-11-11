@@ -19,7 +19,8 @@ import numpy as np
 
 K_NN = 8
 FLOOR_Q16, CAP_SHARE = 0.90, 1.0 / 3.0
-TOL = dict(ratio=None, step=None, short=None, q=None)  # set from the trials; frozen with the lines
+TOL = dict(ratio=0.033, step=0.049, short=0.049, q=0.042)  # FROZEN 2026-11-10 on Michael's approval of DESIGN 11.223
+# (the 99th percentiles of the shuffles, 0.0327, 0.0485, 0.0491, 0.0421, as printed in the approved draft)
 TRIAL_P = (24, 48, 96)  # a pseudo-cell's checkpoints: the ladder's unsaturated ones
 
 
