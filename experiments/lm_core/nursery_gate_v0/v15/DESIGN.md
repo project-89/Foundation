@@ -27090,3 +27090,67 @@ an hour. Disk: about 0.4 GB with the snapshot (33 GB free).
 
 **Who has read this.** I worked alone. No one else has read the switch, the controls, the judging script, the
 driver or this entry.
+
+## 11.234 Lean: `KeyWear`, the wear law as a recursion; with no step from the write a key only gets cleaner (23:02, 2026-11-10)
+
+11.230 ended with "`KeyWearDraft.lean` can be integrated ... as drafted". This entry is that integration. It adds
+no measurement, and it adds no line to 11.233, whose runs were launched before this entry was written and are not
+read here.
+
+**The file.** `Foundation/Rung0_Substrate/KeyWear.lean` (Lean commit c5ee86fa6), eight nodes; the registry now holds
+1,622 Lean nodes. Every statement uses the standard axioms only (propext, Classical.choice, Quot.sound).
+
+**The model.** One number per key: r, its power off its cue over its power along it (`key_wear.py`'s r; the match
+with the clean cue is 1/sqrt(1 + r)). `wearPower a d2 n` is r after n + 1 hearings under three assumptions. Each
+hearing brings off-cue power a, independent from hearing to hearing. Before each new hearing a zero-mean step of
+power d2, independent of everything else, is added to the key. The new hearing then enters at the running mean's
+weight 1/(n + 2). This is 11.225's follow-up recursion; 11.230 measured its three parts on trained organisms (W1,
+W5 with 1.000 writes a window, W3).
+
+**What is proven.**
+
+| statement | what it says |
+|---|---|
+| `wearPower_closed` | after N = n + 1 hearings, r = (a + d2/6)/N + (d2/3) N - d2/2, exactly |
+| `wearPower_no_write` | with d2 = 0, r = a/N |
+| `wearPower_no_write_antitone` | with d2 = 0 and a at least 0, one more hearing never raises r |
+| `wearPower_ge_line` | with a and d2 at least 0, r is at least (d2/3) N - d2/2 |
+| `wear_floor` | for A and rho at least 0 and any age x above 0, A/x + rho x is at least 2 sqrt(A rho) |
+| `wearPower_ge_floor` | with a and d2 at least 0, r is at least 2 sqrt(A rho) - d2/2 at every N, where A = a + d2/6 and rho = d2/3 |
+| `wear_best_age` | for rho at least 0 and x above 0 with rho x^2 = A, A/x + rho x equals 2 sqrt(A rho) |
+| `best_age_as_measured` | 2.572e-5 times 198^2 is below 1.01, and 1.01 is below 2.572e-5 times 199^2 |
+| `settle_iterate` | a different rule: a fresh hearing taken in at a fixed weight e above 0; r's distance from e a/(2 + e) is divided by (1 + e)^2 at every step |
+
+**How it meets the measured law.** The fitted law is r(n) = A/n + rho n with A = 1.01 and rho = 2.572e-5 a hearing
+(11.225). The closed form has that shape with rho = d2/3 and A = a + d2/6, and one constant more, -d2/2. With the
+fitted rho, d2 = 7.716e-5, so the constant is -3.9e-5 and the d2/6 in A is 1.3e-5: both far below anything the fit
+can see. The step power 11.230 measured directly is 9.32e-5 a hearing (1.21 of 3 rho; W2's band was 0.5 to 2.0).
+So the file states the form; the two measured sizes agree to about a fifth, not exactly.
+
+**Three rules, three fates.** The file sets three ways of treating a key side by side.
+- Running mean, and a noise step before every hearing (the organism as built): r falls, turns, then rises without
+  bound (`wearPower_closed`, `wearPower_ge_line`). It is never below 2 sqrt(A rho) - d2/2 (`wearPower_ge_floor`).
+  With the fitted constants the law's two terms are equal between 198 and 199 hearings (`best_age_as_measured`).
+  The floor's value there, 0.0102 (a match of 0.995), is arithmetic on the fitted constants and is not a node;
+  11.225 measured 0.994 on keys under 300 hearings.
+- Running mean, no step (11.233's arm, in this model): r = a/N, falling at every hearing (`wearPower_no_write`,
+  `wearPower_no_write_antitone`). At the horizon pair's filler ages (7,386 to 23,864 hearings) that is 1.4e-4 to
+  4.2e-5. This is the model behind the expectation 11.233 wrote before launch (clean at least 0.999); it is not
+  evidence for it.
+- A fixed-weight step that carries the cue (`settle_iterate`): r settles at e a/(2 + e) and does not grow. This is
+  for contrast. It is not the organism as built (W6: the write's key step is mostly not along the pattern), and
+  it is not 11.233's gentler arm, which would send the write's key part through the trace.
+
+**What is not proven.**
+- The recursion is assumed, not derived from the dynamics. That the organism follows it is a measurement: 11.225
+  out of sample on twelve organisms, 11.230 at single steps on six.
+- Independence of the steps from the key and from one another is an assumption (W5 measured 0.987 against 1 for a
+  walk).
+- One step a hearing, and one hearing a window. Filler homes measured 1.000 writes a window and 0.919 hearings a
+  window; target homes measured 0.71 writes a window and are outside the file as written.
+- The bend above about 14,000 hearings is not in the model.
+- Why the write's key step is mostly noise is not proven; 11.230's reading of the code is still a reading.
+- Nothing here says what a cleaner key does to the race, to searches that accept nothing, or to learning. Those
+  are 11.233's lines.
+
+I worked alone. No one else has read the module, its node titles or this entry.
