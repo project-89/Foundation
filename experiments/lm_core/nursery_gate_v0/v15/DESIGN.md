@@ -26416,3 +26416,38 @@ Ten passes of about 35 minutes each on one core; they start when the 64-back run
 the six. Then the described numbers against the expectations above. Hits and misses are both recorded.
 
 I worked alone on this entry; no independent reviewer has read the design, the lines or the scripts.
+
+## 11.228 HOUSEKEEPING DONE: the canon paper's ratio, the explorer's names, the state of the queue (17:34, 2026-11-10)
+
+Since the entry above. Its gate passed (views b4d882bcb, local; not pushed). The key-step driver waits behind Part R,
+which waits for slots behind the 64-back runs. No pass has run and no 64-back output has been read.
+
+The three housekeeping decisions of 11.226 (Michael left them to me) are carried out. All of it is in the parent
+repository (wayfaring), outside Foundation.
+
+**(a) The 1/sqrt(e) ratio in `coherence_landscape_manifold.md` (finding B).** Section 1.3 now states the ratio in
+the convention in which it holds: for F_c(K) = R0(2K)/K it is 0.509775 / 0.840191 = 0.606737, within 340 ppm of
+1/sqrt(e) = 0.606531; for R0(K)/K, the function the section displays, it is 0.385336 / 0.476269 = 0.8091. Both rows
+are printed. The paper says the near-identity is about the concentrations 4/pi and 32/pi^2, while the alpha formula
+reads K_BKT at concentration 2/pi, and that it is no longer presented as a result about the alpha formula's K_BKT
+until a bridge between the two conventions is stated. No number in the paper is changed. I recomputed the six values
+and both ratios before writing them.
+
+**(b) The explorer script.** `coherence_landscape_explorer.py` called the information density "fisher_KK" and built
+its distances and its curvature from it. The old quantities keep their numbers under honest names (`density_KK`,
+`density_mumu`, `density_distance`, `density_metric_curvature`, `clr_flow_density`); `fisher_KK`, `fisher_mumu`,
+`fisher_distance`, `fisher_curvature` and `clr_flow_fisher` now mean the Fisher metric diag(psi''(K), K R0(K)).
+Control: the old and the new script were run side by side and their printed outputs compared line by line; every
+number the old script printed is unchanged, and the added values (psi'' 0.431799 / 0.396192 / 0.224434, curvature
+-0.025302 / -0.040946 / -0.157677, distance from 0.005 to K_BKT 0.4357) agree with the check script. Two sibling
+scripts (`curvature_at_kbulk.py`, `curvature_rho_invariant.py`) define the same function under the old name with a
+docstring that says what it is; I left them. The second already records, from March, that the true Fisher-Rao
+curvature is negative: the canon had the finding before the paper was corrected.
+
+**(c) The commit.** Paper, check script and explorer are committed on a new branch of the parent repository,
+`theory/coherence-landscape-curvature-correction` (19d97f0b7, 149e089a3, on its main c87e616d3). That repository's
+agent guide asks for one branch per agent, its main has about thirty-four working changes that are not mine, and
+other sessions use its working tree, so I built the two commits with a temporary index: its main, its index and its
+working tree were not touched. The branch is not merged and not pushed; landing it is Michael's word.
+
+I worked alone on this entry; no independent reviewer has read the paper's new wording or the script.
