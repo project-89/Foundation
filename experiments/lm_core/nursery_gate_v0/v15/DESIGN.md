@@ -27154,3 +27154,165 @@ So the file states the form; the two measured sizes agree to about a fifth, not 
   are 11.233's lines.
 
 I worked alone. No one else has read the module, its node titles or this entry.
+
+## 11.235 The bridge: the stage-2 organism on cycle "exact", against itself as built (preregistered 23:52, 2026-11-10, before any run of this arm)
+
+**Why.** Michael's stage-2 ruling (2026-11-10) moved the main line to continuous operation, step 3, "on cycle
+'exact'". Step 3 is the pacemaker of 11.210, and its twin test is "with the pacemaker's noise off the organism equals
+cycle 'exact' bit for bit". But the stage-2 organism, FCXP0KS, has never been run on cycle "exact". Its configuration
+holds no `cycle` key, so every stage-2 result (the ladder, the horizon pair, the 64-back runs, the physics gate, the
+Gate) is on the cycle as built. Cycle "exact" was earned on an earlier arm: FCXE against FCX in 11.209 (K = 32 and
+the Gate) and 11.212 (32 back, three noise paths, +0.089). So before a pacemaker is built on it, one test has to
+carry the stage-2 organism across. I found this gap on the evening of 2026-11-10 while preparing step 3 and told
+Michael the same hour.
+
+**Michael's word.** I put the plan (this bridge, then the pacemaker only if the bridge holds) and the two open choices
+of 11.210 with my recommendations: 64 units with 128 named beforehand as the fallback, and the substrate's own
+temperature. Michael answered "Yeah go ahead with these". I read that as: the plan goes ahead, and the two choices
+are settled as recommended. I do not read it as an approval to push, as the wayfaring merge, or as a ruling on the
+stage-2 grant's wording; those three stay open until Michael says so.
+
+**The arm.** FCXP0KSE = FCXP0KS with one more key, `"cycle": "exact"`. Cycle "exact" (11.209) is the uniform cycle
+of 11.208 (every presentation runs every window: gap, race, tune, recall and two learn windows, 35 TU) with the two
+constants that are calibrated per presentation taken from the cycle itself: the presentation's length 35 TU (33 as
+built) and the held ratio 35/19 (2 as built). Nothing else differs.
+
+**One thing is new in this combination.** FCX, the arm of 11.209 and 11.212, has `adapt_clock` off, so there the
+held ratio was inert. FCXP0KS has `adapt_clock` 1/3: each band's clock steps at rate / held ratio, so under "exact"
+the bands step 2/(35/19) = 1.086 times as fast per presentation, while the bank's adaptation rate per TU falls by
+33/35. This pairing has never been run. It is the first suspect if the bridge fails.
+
+**Canon searched.** 11.208 (the uniform cycle fails 32 back on one-path lines, 1.27 to 1.29 times the hours), 11.209
+(cycle "exact"; stage A: K = 32 at 0.986 and 0.998, the Gate's R1 to R5 on both seeds), 11.211 (the clocks are
+inert on FCX), 11.212 (three paths: "exact" +0.089 over FCX at 32 back, uniform -0.059; "step 3 builds on exact"),
+11.210 (the pacemaker), 11.205 (the uniform cycle recommended; the learn phase cannot shrink), 11.215 (the ladder,
+the soft answer bound, PG: the physics gate at K = 32), 11.233 (the same-run control and the as-built pair on noise
+path 4). Lean: `PacemakerCycle`, `StreamAddress`, `ClockInvariance`. 11.209 names `adapt_clock` as one use of the
+held ratio and says it is inert on FCX. `ClockInvariance` is about the elapsed clock on FCX's arm (the sure line,
+the recency window, the surprise leak), not about the per-band clocks. So nothing in the canon, measured or proven,
+says what `adapt_clock` does under the cycle's own constants.
+
+**What has been read already, said plainly.** Every as-built number in this entry: the six ladder runs at 32 back
+(L32, paths 0 to 2), the horizon pair (HZ32, path 3), the physics gate on 1401 to 1404, the Gate on 101 to 104. The
+two as-built runs on path 4 (HZ32_105_t4, HZ32_106_t4) belong to 11.233's batch, which is running as this is
+written; nothing of that batch has been read, and this entry's judge is not run before 11.233 is judged. No run of
+FCXP0KSE exists. Two things were done before this entry, neither with dynamics. (1) The static control B-C2 was run
+in the working tree and holds. (2) The judging script was tried on stand-ins made only of already-read files (the
+ladder's runs under the bridge's names, HZ32 path 3 under path 4's names, the as-built physics gate and Gate under
+this arm's names): every line computes; the control "every bridge run records cycle 'exact'" fails on the stand-ins,
+as it must. The smoke control was tried on scratch copies with the cycle key written in by hand, to see its passing
+branch run. Those copies are in the scratchpad and are no part of any record.
+
+**What is run.** Worlds, configuration and probes as on the ladder and in the physics gate. The configuration
+`fcxp0ks_r128.json` sits in the study folder as a byte-for-byte copy; the driver checks it against the ladder's and
+checks that FCXP0KSE is FCXP0KS plus the one key, for the probes and for the Gate. Everything runs from one new
+snapshot of the commit that carries this entry, taken before any pacemaker code touches `organism.py`. Outputs go to
+`foundation-runs/d1235` (`smoke`, `runs`, `runs_k32`, `gate_e`). Driver: `studies/d1235_bridge/run_1235.sh`, under
+the power guard, at most eight workers. The driver prints no accuracy.
+
+| name | arm | world | seeds | paths | per combination | checkpoints |
+|---|---|---|---|---|---|---|
+| S_old, S_new, S_exact | as built (the ladder's snapshot), as built, exact | 4 back | 105 | 0 | 6 | none |
+| C_new, C_exact | as built, exact, with the certificate | 4 back | 105 | 0 | 6 | none |
+| KS_new, KS_exact | as built, exact, traced | K = 8 | 105 | 0 | 8 | none |
+| BE32_s_t0, _t1, _t2 | exact | 32 back | 105, 106 | 0, 1, 2 | 256 | 24, 48, 96, 160 |
+| the Gate | exact | life and controls | 101 to 104 | | | |
+| BE_K32_s | exact, traced | K = 32 | 1401 to 1404 | 0 | 512 | none |
+
+The 32-back runs save the trained organism and the certificate. The K = 32 runs are measured by `race_k32.py`, as
+in the physics gate.
+
+**Controls (the driver stops at the first that fails; the lines are not read if one fails).**
+
+- **B-C2, what the cycle sets** (`check_cycle.py`; no dynamics). Two organisms built as the probe builds them, one as
+  built and one exact. As built: no cycle, 33 TU, held ratio 2. Exact: cycle "exact", 35 TU, held ratio 35/19. Both:
+  the same window lengths (100, 800, 200, 800, 800) and identical couplings at birth. The bank's adaptation rate
+  stands in the ratio 33/35.
+- **B-C1, the default is unchanged.** S_old (snapshot run-4d4a32cce, the ladder's) against S_new (the new snapshot),
+  both as built: the trained organisms, every trace array and the law files (clock times removed) must be
+  identical (11.233's `same_run.py`).
+- **B-C1b, the cycle does something.** S_exact against S_new must differ in the organism's couplings.
+- **B-C3, the instruments carry over** (`judge_1235.py smoke`). None of the following has ever run on cycle
+  "exact" with this arm: the physics audit, the certificate, the traced K-world probe, `race_k32.py`. On the short
+  runs: the as-built ones record no cycle and the exact ones record "exact"; the audit (`judge_c6s.py`) passes on
+  S_new, S_exact, KS_new and KS_exact; the traced probe saw one respond per presentation on KS_new and on KS_exact
+  and `race_k32.py` measured both; S_exact's largest answer column is at most 2; and if the certificate ran on
+  C_new it ran on C_exact. If the certificate ran on neither (a run this short may not allow it), that part is no
+  control and the script says so.
+- **In the judge:** every bridge run and every Gate life records cycle "exact".
+
+**Lines (fixed in `judge_1235.py` before any run; nothing is judged on a part).** The as-built side at 32 back is
+ten runs, five a seed: L32 on paths 0 to 2, HZ32 on paths 3 and 4, each read at its checkpoints up to 256 (the HZ32
+runs go on to 512; that part is not used here). The as-built side is not run again: B-C1 is what ties this
+snapshot's default to the ladder's code.
+
+- **VALID.** Every exact 32-back run is valid at 256 by the ladder's rule (at most 120 slots in use, nulls at most
+  0.35, contexts and fillers at least 0.95).
+- **H-BOUND.** On every exact 32-back run the largest answer column is at most 2 at every checkpoint and in the
+  certificate, and the bound acted.
+- **B-LEARN.** The six exact runs' mean accuracy is not below the ten as-built runs' mean by more than 0.08 at 96,
+  0.03 at 160 and 0.03 at 256. These are 11.233's tolerances.
+- **B-HOLD.** On each exact run, accuracy at 256 is at least its accuracy at 160 minus 0.03. (The smallest such
+  difference on the eight as-built runs read so far is -0.013.)
+- **B-GATE.** The Gate's rungs R1 to R5 pass on each of the seeds 101 to 104 (20 of 20 rung lines, as the arm as
+  built).
+- **B-K32.** The physics gate's judge (`judge_pg.py`, the lines of 11.215 PG unchanged) holds on the four exact
+  runs: each valid, target at least 0.90, nulls at most 0.40, contexts at least 0.95, the substrate never full, and
+  the race bound at least 0.80 on at least 3 of 4. And each run's target accuracy is at least the larger of 0.90
+  and the arm as built on that seed minus 0.05 (as built: 1.000, 0.994, 1.000, 1.000).
+- **PHYSICS.** The audit (`judge_c6s.py`) passes on the six 32-back runs and the four K = 32 runs, and the same
+  audit passes on the four Gate lives (the forms, context consistency 0, the in-use clause). The audit checks
+  FCXP0KS's forms. It does not look at the cycle.
+
+**The bridge holds** if every control and every line holds.
+
+**How often B-LEARN would miss by chance.** From the eight as-built runs already read, with both arms holding the
+two seeds in equal numbers: the difference of the two means has sd about 0.032 at 96, 0.008 at 160 and 0.013 at
+256, so a miss with nothing changed is about 1 in 160 at 96, less at 160, about 1 in 125 at 256. If the pooled
+spread is the right one instead (seed and path together), the chance at 96 is about 1 in 18. Four runs a seed is a
+thin base for either figure. The other side: the line cannot see a loss smaller than its tolerance.
+
+**Described, no line.** Every curve; the differences against L32 on the same seed and path label (the noise is not
+the same noise once the cycle differs, so this is no paired test); hours; slots in use; memories per target;
+certified share; the physics gate's table.
+
+**Expectations, written before any run.**
+- B-C2 holds (it already did in the working tree). B-C1 holds: the snapshot adds no organism code over 11.233's,
+  which passed the same control. B-C1b holds.
+- B-C3: I expect the audit and the K-world measures to carry over. Whether the certificate runs on a run this short
+  I do not know.
+- VALID, H-BOUND, PHYSICS hold: none depends on the cycle.
+- B-LEARN holds. At 96 I expect the exact mean within 0.05 of the as-built mean, leaning higher, because FCX gained
+  0.089 at 32 back in 11.212. I make no call at 24 and 48. I hold this loosely: the per-band clocks have never run
+  under the cycle's own constants.
+- B-HOLD holds.
+- B-GATE: 20 of 20.
+- B-K32 holds, each target at least 0.98. On the race bound I expect 3 of 4 at least, and I make no call on seed
+  1402, which missed as built (0.618) through the family rule.
+- Hours: 1.25 to 1.30 times the arm as built.
+- Certified share: no call.
+
+**What each outcome means.**
+- The bridge holds: step 3 builds on FCXP0KSE, and its twin is FCXP0KSE.
+- B-LEARN, B-HOLD, B-K32 or B-GATE fails: the pacemaker is not built on this cycle yet. The cycle is first
+  understood for this arm (the per-band clocks under the cycle's constants come first), with any new arm
+  preregistered before it runs. No stage-2 claim changes: they were all earned as built.
+- A control, VALID, H-BOUND or PHYSICS fails: a fault in the set-up or the instruments, not a result about the
+  cycle.
+
+**What this is not.** A development test on development seeds: 105 and 106, and 1401 to 1404, which stopped being
+fresh when the physics gate used them. It is not a use of the standing physics gate for a claim, and it re-grants
+nothing. On cycle "exact" it does not test 16, 24 or 64 back, the horizon to 512, or fresh seeds. If the bridge
+holds, those remain untested on this cycle and I will say so wherever FCXP0KSE is used.
+
+**The two choices for step 3, as settled above.** The pacemaker has 64 units; 128 is the fallback, named now, and
+step 3's own preregistration will say when it is used. Its noise is the substrate's own temperature. Step 3 gets its own entry and its own lines before anything of it runs. Its code can be written while
+the machine is busy: off by default, and the default checked bit for bit before any use.
+
+**Machine and time.** The bridge waits for 11.233's batch, which holds all eight workers until the evening of
+2026-11-11, and for 11.233 to be judged and recorded. Then: the short runs (minutes), and the batch on eight
+workers, the Gate and the six 32-back runs first, the K = 32 runs two at a time as the Gate's slots free. About
+12 to 14 hours in all (32 back to 256 took 8.5 to 9.4 hours as built; the uniform cycle costs about 1.28 times
+that).
+
+I worked alone. No one else has read the driver, the controls, the judging script or this entry.
