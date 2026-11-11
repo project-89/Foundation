@@ -371,4 +371,5 @@ import Foundation.Rung0_Substrate.TriangleSeed
 import Foundation.Rung0_Substrate.ShapeSignature
 import Foundation.Rung0_Substrate.StationaryCirculation
 import Foundation.Rung0_Substrate.SpineCirculation
+import Foundation.Rung0_Substrate.KeyWear
 import Foundation.FrozenRootFlags
