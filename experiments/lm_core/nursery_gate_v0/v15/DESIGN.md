@@ -28108,3 +28108,129 @@ program's dynamics. The retirement stands.
 B6, by hand. Everything else in this entry is the workers' reading of the files, taken from their reports.
 
 **Who has read this.** Three independent workers (Opus) wrote the reviews. I wrote this entry from their reports.
+
+## 11.244 THE LEVER'S CONFIRMATION (preregistered 23:35, 2026-11-11, before any of its runs exists): fresh seeds at 32 back, 64 back, the stage-2 world at K = 32, and the Gate
+
+Michael approved this run in 11.242. Its design is the one the lever's independent reviewer drew up
+(`studies/d1243_reviews/review_lever.md`, section 6), with two changes of mine that are stated below. Every line,
+control and expectation here is fixed by this commit. The judge is committed before the driver starts. Nothing is
+judged on a part, no run is dropped, and the driver prints no accuracy.
+
+**The two arms.** As built: FCXP0KS on its own cycle, from `d1215/fcxp0ks_r128.json`. Lever: the same plus
+`"write_keys": "none"` (the learning write leaves the key rows alone; 11.233). The lever is tested here on the
+organism's own cycle. The lever on cycle "exact" (the bridge's arm, 11.235, unread) is not tested by this run.
+
+**What is run.**
+
+| part | arms | world | seeds | budget per combination | checkpoints |
+|---|---|---|---|---|---|
+| A | as built and lever | 32 back (8 contexts, 2 targets, 128 registers) | 1301 to 1308 | 256 | 24, 48, 96, 160 |
+| B | lever only | 64 back | 1301 to 1308 | 120 | 48, 96 |
+| C | as built and lever | the stage-2 world at K = 32, with the traced probe | 1701 to 1704 | 512 | none |
+| D | lever on 101 to 104; as built and lever on 1801 to 1808 | the Gate (life and controls) | as named | | |
+
+- Part B's as-built side is the eight fresh-seed runs at 64 back that 11.231 judged (C64f). They are reused, and
+  control L-C1D ties this snapshot's code to theirs at that depth.
+- All runs of A and B are on noise path 0 and carry the certificate.
+- **My first change: part A runs on 1301 to 1308, where the reviewer proposed six unused seeds (1501 to 1506).**
+  These eight seeds have never been run at 32 back in either arm, so they are fresh for part A. Their as-built
+  results at 64 back are known. Using them gives each arm 32 back and 64 back on the same eight seeds, which is
+  the seed-paired step in depth that the stage-2 law needs and that only seeds 105 and 106 have so far. The cost
+  is four more runs than the reviewer's six-seed plan.
+- **My second change follows from the first:** lines the reviewer wrote for "5 of 6" are asked on 7 of 8. The
+  tolerances of A-LEARN are kept as the reviewer derived them for six seeds; with eight seeds they are a little
+  stricter in standard errors (about 2.3, 3.8 and 2.9).
+- Seeds 1701 to 1704 and 1801 to 1808 are unused: the reviewer searched the run folders and this record for them,
+  and the driver repeats the check on the run folders before it starts.
+
+**Controls. The driver stops at the first that fails, and then no line is read.**
+- **L-C0, configurations.** Every lever configuration (probe, K world, Gate) equals its as-built twin plus exactly
+  `write_keys: "none"`. No as-built configuration holds a `write_keys` key. The configuration file is the ladder's,
+  byte for byte.
+- **L-C1, as built this snapshot is the ladder's code.** A short run (seed 105, 4 back, 6 per combination) from the
+  ladder's snapshot and from this one are the same bit for bit.
+- **L-C1D, the same at 64 back** (2 per combination, as built), against the snapshot that ran C64f.
+- **L-C1L, the lever is 11.233's lever.** A short lever run from 11.233's snapshot and from this one are the same
+  bit for bit. (The pacemaker's code entered the organism after 11.233, off by default.)
+- **L-C1b, the switch does something.** The short lever run differs from the short as-built run in its couplings.
+- **L-C2, static.** `check_write_keys.py` on this snapshot, with one clause added before the run: on identical
+  states, one tuning call gives the same key rows under both settings. 11.233 listed that clause and did not test it.
+- **L-C3, the switch is live in trained organisms.** A key-step pass on one lever organism of A and one of B: no
+  key change at a learning write, and none outside tuning and writes. This checks the switch. It is no evidence
+  about wear.
+- **L-C4, the lines have teeth on these seeds.** As built in part A: the median wear rate is at least half the
+  law's on at least 7 of 8, and the share of searches that accept nothing over 160 to 256 is at least 0.01 on at
+  least 7 of 8. If L-C4 fails, A-WEAR and A-ACCEPT are reported as "not testable on these seeds" and are not passes.
+- **L-C5, records.** Every lever output records `write_keys: "none"` and no as-built output does.
+- **Launch guard.** The lever on the Gate, seeds 101 to 104: rungs R1 to R5 pass on 20 of 20, as the arm as built
+  does. If not, the driver stops: the lever breaks a standing rung.
+
+**Lines.** Every accuracy line is a mean over seeds; none compares accuracy on one seed.
+
+| line | asked |
+|---|---|
+| A-WEAR | lever: the median of (r − 1.01/n)/n over filler homes with at least 2,000 hearings is at most a quarter of the law's 2.572e-5, on at least 7 of 8 (11.233's line, unchanged) |
+| A-ACCEPT | lever: the share of searches that accept nothing over 160 to 256 is at most 0.005, on at least 7 of 8 |
+| A-LEARN | the mean over the eight seeds of (lever − as built) is at least −0.08 at 96, −0.025 at 160 and −0.025 at 256 |
+| A-VALID, A-H-BOUND, A-PHYSICS | as in 11.233, at 256, on every lever run |
+| B-WEAR | as A-WEAR, on at least 7 of 8 |
+| B-ACCEPT | lever: the share over 96 to 120 is at most 0.005, on at least 7 of 8 (as built there: 0.026 to 0.051 on all eight) |
+| B-LEARN | the mean over the eight seeds of (lever − as built) is at least −0.06 at 120 and −0.10 at 96 |
+| B-VALID, B-H-BOUND, B-PHYSICS | at 120, on every lever run |
+| C-PG | the physics gate's judge, unchanged, holds on the lever's four runs (VALID, PG-OUT and PG-CAP on 4 of 4, PG-RACE on at least 3 of 4) |
+| C-OUT | every lever run's target accuracy is at least 0.95, and the lever's mean is no more than 0.02 below as built's |
+| D-GATE-DEV | the launch guard: 20 of 20 on 101 to 104 |
+| D-GATE-FRESH | on 1801 to 1808 the lever passes R1 to R5 on at least (as built's total − 2) of the 40 rung-seeds, and R5 on at least (as built's R5 count − 1) seeds |
+| PHYSICS-ALL | the forms audit passes on every lever run of A, B and C and on the lever's Gate lives |
+
+- Where the tolerances come from (the reviewer's reading of spreads already on record): at 32 back the pooled
+  within-seed spread is 0.071 at 96, 0.0131 at 160 and 0.0175 at 256; at 64 back it is 0.0885 at 96 and 0.0460 at
+  120, the latter two on four degrees of freedom. If the true path spread at 120 were 0.08, B-LEARN at −0.06 would
+  fail by chance about 7% of the time.
+- A-LEARN at 96 can only see a gross loss. D-GATE-FRESH's allowance is a judgment: this arm has no Gate data on
+  fresh seeds.
+
+**Described, with no line.** Every curve; paired differences at 24 and 48; differences per seed; the spread late in
+a run; slots, births, certified share; r·n of the lever's keys; the race bound, memories per target and family
+price in part C; the Gate's `similar` part if its cost allows. And the step in depth: for each arm and each of the
+eight seeds, accuracy at 64 back less accuracy at 32 back at 48 and at 96 per combination.
+
+**These runs are also the first data for the stage-2 law on fresh seeds at two depths.** This entry sets no law
+line. The law's form and its lines will be fixed in their own entry before any run of this batch is read.
+
+**My expectations, written before any run.**
+- Every control holds, L-C4 included: as built, the keys wear on these seeds as on the others.
+- A-WEAR, A-ACCEPT, B-WEAR and B-ACCEPT hold on 8 of 8.
+- A-LEARN holds, with mean differences inside ±0.05 at 96 and ±0.02 at 160 and 256. I expect no gain at 32 back.
+- B-LEARN holds, with the difference at 120 between −0.03 and +0.05.
+- C-PG holds on the lever's four, and its targets are at least 0.99. I make no call on the race bound.
+- The launch guard gives 20 of 20. D-GATE-FRESH holds; if a rung fails anywhere it will be R5, revision, where the
+  key part of a write could matter.
+- The step in depth as built is small on these seeds: a mean within ±0.05 at 96. On seeds 105 and 106 it was
+  +0.012 at 48 and −0.020 at 96 (a worker's count from saved runs, which I have not recomputed).
+
+**What each outcome means.**
+- A control fails: a fault in the set-up. Nothing is judged. Repair and run again.
+- The launch guard fails: do not adopt. The lever breaks a standing rung.
+- A-LEARN fails at 160 or 256, or B-LEARN fails at 120: do not adopt. The lever costs late learning.
+- A-LEARN or B-LEARN fails at 96 only: learning is slower early and catches up. No adoption without a ruling.
+- C-PG fails on the lever while it holds as built, or C-OUT fails: do not adopt. It breaks the stage-2 world. If
+  both arms fail PG-RACE on these seeds, the gate is not informative here and the race bounds are compared.
+- D-GATE-FRESH fails: do not adopt until the failing rung is understood.
+- A wear or accept line fails while L-C4 holds: another source of wear exists at that seed or depth. Do not adopt;
+  find the source first (11.233's rule).
+- VALID, H-BOUND or PHYSICS fails on a lever run: do not adopt until understood.
+- Everything holds: the lever has earned the standing lines on fresh seeds, at 64 back, in the stage-2 world and
+  on the Gate. Adoption, and whether a write that leaves the key rows alone counts as physics under 11.102, are
+  Michael's rulings. Every stage-2 claim made so far stays "earned as built".
+
+**What this run cannot say.** Anything about a life longer than the budgets above; the lever on cycle "exact"; a
+world whose cues drift (under the lever an old key moves only by its running mean, about 1/n a hearing); arms
+that copy keys at a split.
+
+**Cost.** Part A is 16 runs of about 9.5 hours, part B 8 runs of 10 to 11.5 hours, part C 8 runs of about 3.2
+hours, and the Gate is minutes: about 270 core-hours, about 35 hours on 8 workers. It starts when the bridge has
+freed the workers.
+
+**Who has read this.** The design is the independent reviewer's, with the two changes named above, which no one
+else has checked. I wrote the entry.
