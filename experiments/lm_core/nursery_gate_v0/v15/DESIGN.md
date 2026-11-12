@@ -27701,3 +27701,52 @@ A miss on R1, R2, R3, R5 or the stated parts of R6 and R8 means a derivation abo
 such. R7 and R9 are guesses and are scored as guesses.
 
 **Who has read this.** I worked alone. No one else has checked the derivations.
+
+## 11.239 The self-writing ring in numbers (17:15, 2026-11-11): the derivations hold; two wordings of mine and two guesses miss
+
+Toy model, one thread, niced. Scripts and outputs: `/Users/parzival/workspace/foundation-runs/ring_2026-11-11/`
+(`ring_lib.py`, `ring_check.py`, `ring_fate.py`, `ring_posthoc.py`; `check_r1_r5.txt`, `check_r6_r9.txt`,
+`check_posthoc.txt`). Settings as in the entry above. Nothing here is the organism.
+
+| check | result | score |
+| --- | --- | --- |
+| R1 | worst gap between the measured slope of `C` and the formula 5.5e-5; `C` never fell | HIT |
+| R2 | `q = 1, 2, 3` stay exactly; turn rates 0.7071, 1.0000, 0.7071; `C*` 13.656854, 8, 2.343146 and `P*` 8, 16, 8 match to nine places | HIT |
+| R3 | `q = 1` decays (5.3e-6 to 3.7e-14); `q = 3` grows to order 10, fitted rate 0.504 against the linear 0.521 (3.2 percent) | HIT |
+| R3 control | `q = 3` with bonds held still: the deviation went 5.3e-6 to 1.3e-5 and stayed at 1.1e-5 | MISS as worded ("decays") |
+| R4 | the edge `q = 2`: the deviation fell slowly, 5.3e-6 to 3.6e-6 by `t = 2000` | no expectation |
+| R5 | `P` rose at every step; `C` did not at every step; both reached `C*` and `P*` to nine places | MISS as worded for `C` |
+| R6 | 9 stays at `j = 2` (40 degrees); 7 and 5 leave; 8 stayed at 45 degrees with a spread of 5e-7 still unrelaxed | HIT (8: no expectation) |
+| R7 | 7 ends at `j = 1`, one negative bond, 25.71 degrees, `P` 4.2788, flowing; 5 ends at `j = 0` with two negative bonds, the crystal, `P` 0 | guess HIT for 7, MISS for 5 |
+| R8 | all 200 settle to a uniform state (spread below 1e-13), classes -2: 2, -1: 44, 0: 105, +1: 47, +2: 2; `P` and `C` of each class match item 4 to six places | HIT |
+| R9 | ten of ten end flowing, seven at `j = 1` and three at `j = 2`, with five and four negative bonds; none at 3 | guess MISS |
+
+**The two misses in wording.** Both are faults of the check as I wrote it, found by reading what ran. In the R3
+control I also perturbed the bonds I then held still, so the ring settled beside the state it started from, at the
+offset those bonds fix (about 3.15 times the bond offset, as `tan psi / (r cos psi)` gives). The deviation stays
+bounded and does not grow; "decays" was the wrong word for that run. In R5 the first fall of `C` came at
+`t = 61.83`, after `C` had reached its ceiling to twelve places, and its size was 3.6e-15, which is rounding. Post
+hoc, not rescoring either line: with the phases alone perturbed and the bonds exactly at `r cos psi`, the frozen
+ring's deviation falls from 2.5e-6 to 7.9e-11 by `t = 400`.
+
+**The two guesses.** I guessed an unstable ring sheds one half step and stops at the first stable class. It sheds
+more than it needs to. From `q = 3` on sixteen units (class 6) it ended at class 1 or 2, never 3. On five units it
+shed both half steps and ended as the crystal. I have no derivation of where a shedding ring stops.
+
+**Described, no line.** From random phases and zero bonds on sixteen units, 95 of 200 runs (0.475) end flowing.
+The flowing classes reached are the small ones (`|j| <= 2` of the stable `|j| <= 3`). Starting classes moved in 115
+of 200 runs.
+
+**What the numbers support.** Items 1 to 8 of the entry above, at these settings: capital rises along the one-way
+flow by the stated sum of squares; the flowing states and their capital and power are as derived; the stable range
+is `cos 2 psi > 0` when the bonds write themselves, against `cos psi > 0` when they are held; and signed bonds give
+half steps. One setting of `r` and `eta`, rings of 5 to 16, no noise.
+
+**What it means for the question asked.** Within one class, bonds growing from zero raise stored order and power
+drawn together. Across classes they trade: the settled ring obeys `(2f/r)^2 + cos^2 2 psi = 1`, the crystal has
+the most order and draws nothing, and the write itself removes twist beyond 45 degrees. So in this model stored
+order does not raise the intake. The flow that survives is the flow the ring was born with, or what is left after
+shedding. That is a memory held in the topology, not a loop that feeds itself. The loop of the third line needs a
+write that the current feeds, and this model has none.
+
+**Who has read this.** I worked alone. No one else has checked the scripts or the scoring.
