@@ -28234,3 +28234,69 @@ freed the workers.
 
 **Who has read this.** The design is the independent reviewer's, with the two changes named above, which no one
 else has checked. I wrote the entry.
+
+## 11.245 The confirmation's driver and judge, committed before any run; what 11.244 left open, ruled; two corrections (00:39, 2026-11-12)
+
+**The files** are in `studies/d1244_confirm/`: `run_1244.sh` (the driver), `judge_1244.py` (modes `smoke`, `lc3` and
+`lines`), `check_write_keys.py` (11.233's, with the tuning clause of L-C2 added) and the ladder's configuration,
+byte for byte. This commit is the judge's commit. No run of 11.244 exists.
+
+**How they were made.** One worker built them from the bridge's and the lever's drivers and judges. Two others
+reviewed them independently against 11.244, one the driver and one the judge. A fourth applied the reviewers'
+defects and ran the tests again. Their notes are beside the files (`BUILD_NOTES.md`, `REVIEW_DRIVER.md`,
+`REVIEW_JUDGE.md`, `FIX_NOTES.md`). I read the driver line by line and checked every threshold in the judge
+against 11.244's table.
+- The reviewers found four faults that had to be fixed, and they are fixed: a restart from a repaired snapshot
+  would have reused old outputs; a crashed launch-guard Gate would have been recorded as "the lever breaks a
+  rung"; the judge could print verdicts before finding a malformed file; a missing judging tool became a failing
+  line.
+- Tested without running any organism: the shell and Python parse; the driver's check mode on a stand-in
+  snapshot; the judge on stand-in data made from saved runs, where it reproduces 11.237's digits wherever the
+  quantities coincide, and on 62 altered cases, where every line that should fail fails.
+- Not tested, because it needs an organism to run: the short runs and their bit-for-bit controls, the new tuning
+  clause on a real organism, and the lever on the Gate and in the K world, where it has never run.
+
+**My two changes to what the workers delivered.**
+- The seed check no longer searches the workers' report folders, which hold reports and no runs. A report file
+  named after a seed would otherwise have stopped the driver.
+- The Gate's `similar` part is off unless asked for. 11.244 listed it as described, "if its cost allows", and its
+  cost has never been measured. It is not run in this batch.
+
+**Rulings on what 11.244 left open, made before any run.**
+- L-C4 cannot be tested before the batch, since it needs the as-built runs of part A. The judge reads it at the
+  end. If it fails, A-WEAR and A-ACCEPT are "not testable" and every other line is still read, as L-C4's own clause
+  says. The sentence "the driver stops at the first that fails, and then no line is read" covers the controls the
+  driver can test.
+- The driver also stops for set-up faults that are not controls: a missing file, a crash, outputs from another
+  snapshot, runs of an earlier start still alive. Each has its own "stops" line and is no verdict.
+- After any repair the run starts again in an empty folder, with the old one moved out of the run folders.
+- L-C0 gained one clause: the Gate's as-built configuration must equal the one the Gate recorded when the arm
+  earned 20 of 20.
+- L-C3's replay comparison runs on the 32-back organism; the key-step pass runs on both.
+- Not covered by any control: that the switch is live inside the Gate and the K world, beyond their records
+  saying so (L-C5) and their configurations (L-C0). The short K-world pair and the guard Gate are the first runs
+  of the lever there.
+
+**The order of the queue has changed.** Michael approved the 128-back rung on 2026-11-12 ("128 back now"). It
+starts first when the bridge ends, on six of the eight workers. This driver starts beside it, runs its controls and
+short runs on the two free workers, and takes the others as they free. Both drivers count every organism worker on
+the machine, and the rung's later launches wait for one more free slot than this driver's, so the two cannot pass
+eight together.
+
+**Correction to 11.237 and 11.243: the births were counted twice.** The lever's judge summed four birth counters,
+and one of them is counted at every birth beside its path's own counter. The births stated there (138 to 172 for
+the lever, 122 to 182 as built) are double the true counts, about 69 to 86 and 61 to 91. On KL32_105_t3 the true
+count is 69, equal to its carved events. This was a described quantity; no line or verdict used it. The builder
+found it and the new judge counts births once.
+
+**Two breaches of "the bridge's folder is closed", both harmless.** One worker's recursive search over the run
+folders passed through the bridge's folder; it matched nothing and printed nothing. Another's file listing showed
+folder names there, three levels deep. No file content and no result reached either worker or me. Later briefs
+name the folders to skip in the search command itself.
+
+**Cost of the workers.** Twelve on the first errand used about 3.8 million tokens; these five used about 1.5
+million. On Michael's word of 2026-11-12, the strongest model is from now on kept for review, adjudication,
+synthesis and hard mathematics, and lighter models do the sweeps and the builds from templates.
+
+**Who has read this.** Four workers built and reviewed the files. I reviewed the driver and the thresholds and
+wrote this entry.
