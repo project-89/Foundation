@@ -28622,3 +28622,109 @@ cell (M120 0.9158; band 4 at 0.0426 and band 5 at 0.0239; χ² 0.60), and found 
 and eleven smaller ones. I applied the four and nine of the eleven (the review is in the study folder), ran the
 builder's 49 passive tests again on the corrected judge (49 of 49 met), read the driver line by line, and wrote the
 expectations. I did not recompute the predictions myself.
+
+## 11.248 THE BRIDGE READ (06:22, 2026-11-12): on cycle "exact" the stage-2 organism learns as it does as built; every control and every line of 11.235 holds
+
+**What ran.** 11.235's driver, from snapshot run-48957fc51, under the power guard, as preregistered. It was launched
+at 16:59:16 on 2026-11-11. B-C2 held at 16:59:17. The seven smokes finished by 17:13:10 and B-C1, B-C1b and B-C3
+held. The Gate (arm FCXP0KSE, seeds 101 to 104) ran from 17:13 to 17:28. The four K = 32 runs ran in two pairs and
+finished at 20:57 and 00:17. The six 32-back runs (seeds 105 and 106, noise paths 0, 1, 2, to 256 per combination)
+started between 17:13:41 and 17:16:12 and finished between 06:08 and 06:19 on 2026-11-12. The log's last line is
+"11.235 done" at 06:19:30. No run returned a non-zero code and no stop line was printed.
+
+Before that line I read no accuracy. Twice in the night (03:38 and 05:38) I checked how far the runs were by
+matching only the words "checkpoint P n", "trained" and "cert" in the run logs, and by file times; no value was
+printed. The judge file in the working tree is the snapshot's, byte for byte. The judge (`judge_1235.py lines`) was
+run once, at 06:20, single-threaded and niced. Its output is kept at `foundation-runs/d1235/judge_lines.txt`, with a
+copy committed beside the judge in `studies/d1235_bridge`. Every number in the tables below is from that file; the by-seed means, the hours ratios and the certificate means further
+down are my arithmetic on that file's rows.
+
+**Controls.** B-C1 holds (this snapshot as built is the ladder's code, bit for bit). B-C1b holds (the exact short
+run is not the as-built short run). B-C2 holds (only the cycle's two constants and what they feed differ at birth).
+B-C3 holds (the audit, the certificate and the K-world measures carry over). Every bridge run and every Gate life
+records cycle "exact".
+
+**The lines.**
+
+| line | asked | found | verdict |
+|---|---|---|---|
+| VALID | each exact 32-back run valid at 256 | six of six (slots in use 62 to 83, nulls 0.242 to 0.268) | HOLDS |
+| H-BOUND | largest answer column at most 2 at every checkpoint and in the certificate; the bound acted | six of six; each certificate replays identically with largest column 2.0000 | HOLDS |
+| B-LEARN at 96 | exact mean minus as-built mean at least -0.08 | +0.022 (0.869 against 0.847) | ok |
+| B-LEARN at 160 | at least -0.03 | +0.012 (0.987 against 0.975) | ok |
+| B-LEARN at 256 | at least -0.03 | +0.007 (0.993 against 0.985) | HOLDS |
+| B-HOLD | each run's 256 at least its 160 minus 0.03 | +0.005, +0.026, +0.000, +0.005, -0.010, +0.008 | HOLDS |
+| B-GATE | R1 to R5 on seeds 101 to 104, 20 of 20 | 20 of 20 | HOLDS |
+| B-K32 | the physics gate's lines; each target at least max(0.90, as built - 0.05) | the gate holds, race bound on 4 of 4; targets 1.000, 0.996, 0.998, 0.999 (as built 1.000, 0.994, 1.000, 1.000) | HOLDS |
+| PHYSICS | the audit passes on every run and Gate life | six 32-back runs, four K = 32 runs, four Gate lives (1,930 in-use checks each, no mismatch) | PASSES |
+
+**The bridge holds.**
+
+**The six exact runs (target accuracy by presentations per combination).**
+
+| run | 24 | 48 | 96 | 160 | 256 | slots | certified share | hours |
+|---|---|---|---|---|---|---|---|---|
+| BE32_105_t0 | 0.263 | 0.552 | 0.982 | 0.990 | 0.995 | 62 | 0.995 | 12.51 |
+| BE32_105_t1 | 0.266 | 0.500 | 0.763 | 0.969 | 0.995 | 83 | 0.920 | 12.70 |
+| BE32_105_t2 | 0.344 | 0.414 | 0.831 | 0.992 | 0.992 | 75 | 0.993 | 12.68 |
+| BE32_106_t0 | 0.263 | 0.607 | 0.878 | 0.990 | 0.995 | 69 | 0.966 | 12.61 |
+| BE32_106_t1 | 0.229 | 0.706 | 0.888 | 0.997 | 0.987 | 64 | 0.982 | 12.53 |
+| BE32_106_t2 | 0.266 | 0.503 | 0.872 | 0.984 | 0.992 | 72 | 0.913 | 12.59 |
+| mean of the six | 0.272 | 0.547 | 0.869 | 0.987 | 0.993 | | 0.962 | 12.60 |
+| mean of the ten as built | 0.292 | 0.482 | 0.847 | 0.975 | 0.985 | | | 9.32 |
+
+The ten as-built rows (L32 on paths 0 to 2, HZ32 on paths 3 and 4) are in the judge's file.
+
+**Expectations against what was found.**
+
+| what | I expected (11.235) | found | |
+|---|---|---|---|
+| the four controls | hold | hold | hit |
+| VALID, H-BOUND, PHYSICS | hold | hold | hit |
+| B-LEARN at 96 | within 0.05 of as built, leaning higher | +0.022 | hit |
+| B-HOLD | holds | holds | hit |
+| B-GATE | 20 of 20 | 20 of 20 | hit |
+| B-K32 targets | each at least 0.98 | lowest 0.996 | hit |
+| race bound | at least 3 of 4; no call on seed 1402 | 4 of 4; seed 1402 holds (0.993) | hit |
+| hours | 1.25 to 1.30 times as built | 1.35 times the ten (1.41 times L32, 1.27 times HZ32) | MISS, with a caveat |
+| certified share | no call | 0.913 to 0.995, mean 0.962 (L32: 0.888 to 0.986, mean 0.952) | |
+
+The caveat on hours: the as-built runs come from three earlier batches under different machine loads, and the
+bridge's six shared the machine with the Gate and the K = 32 runs until 00:17. The ratio is wall time, not a clean
+measure of what the cycle costs.
+
+**Described, no line. The by-seed reading is post hoc.**
+
+- *No gain is claimed.* The difference at 96 (+0.022) is inside the spread 11.235 gave for it with nothing changed
+  (sd about 0.032). FCX gained 0.089 at 32 back from the exact cycle in 11.212; nothing of that size shows on this
+  arm. The line also cannot see a loss smaller than its tolerance.
+- *By seed.* Seed 105: the exact mean is below the as-built mean by 0.068 at 48 and 0.057 at 96, and level from 160
+  on (-0.003, +0.002). Seed 106: above by 0.198 at 48 and 0.101 at 96, then +0.027 and +0.013. So on the exact
+  cycle the two seeds' early curves lie together (0.859 and 0.879 at 96) where as built they lie apart (0.915 and
+  0.779). This is three runs a seed against five, with a spread across runs at 96 of 0.07 (the six) and 0.10 (the
+  ten), and I looked for it after seeing the table. It is a description, not a finding.
+- *The end of the runs.* At 256 the six exact runs lie between 0.987 and 0.995. The ten as built lie between 0.927
+  and 0.997; the low one is HZ32_106_t3.
+- *Seed 1402's race bound.* As built it missed (0.618) through the family rule. On the exact cycle it holds
+  (0.993). One seed, one run; no cause is known and none is claimed.
+- *Paired by seed and path label* (the noise is not the same noise once the cycle differs), at 96: +0.039, -0.086,
+  -0.096 on seed 105; +0.016, +0.182, +0.180 on seed 106.
+
+**What it means, as preregistered.** Step 3 of continuous operation (the pacemaker test) builds on FCXP0KSE, and
+FCXP0KSE is also its twin with the pacemaker off. No stage-2 claim changes: they were all earned as built. The
+128-back rung (11.247) and the lever's confirmation (11.244) run on the arm as built, as preregistered; this entry
+changes neither.
+
+**Limits.**
+- Two development seeds at 32 back with three noise paths each; the Gate on its development seeds; the K = 32 world
+  on seeds 1401 to 1404, which the arm as built had already used. There is no fresh-seed leg.
+- The as-built side is ten earlier runs, not run again beside the six. B-C1 ties the code; it does not tie the
+  machine or the day.
+- No independent reviewer has read the bridge's driver, controls, judge or this entry. My own check was small: for
+  BE32_105_t1 and BE32_106_t2 the stored checkpoint values equal the judge's rows, and the six certificate lines in
+  the run logs read "replay identical True, bound holds True".
+- My two estimates of the end (03:00, then 08:30 to 10:00) were both wrong; it ended at 06:19.
+
+**Next.** The pacemaker test gets its own preregistration before anything of it runs. When it runs is Michael's to
+say; the machine is taken by the rung and then the confirmation in any case. The chain started the rung's driver at
+06:20:24; its static controls (R-C0, R-C1c) held and its smokes are running as this is written.

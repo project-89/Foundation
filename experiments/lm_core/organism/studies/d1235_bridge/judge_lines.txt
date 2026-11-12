@@ -1,0 +1,95 @@
+B-C1 (this snapshot as built is the ladder's code, bit for bit): holds
+B-C1b (the exact short run is not the as-built short run): holds
+B-C2 (static: only the cycle's two constants and what they feed differ at birth): holds
+B-C3 (the audit, the certificate and the K-world measures carry over to the exact cycle): holds
+every bridge run records cycle 'exact': holds
+VALID at 256: BE32_105_t0 ok (slots 62, nulls 0.247), BE32_105_t1 ok (slots 83, nulls 0.242), BE32_105_t2 ok (slots 75, nulls 0.245), BE32_106_t0 ok (slots 69, nulls 0.260), BE32_106_t1 ok (slots 64, nulls 0.260), BE32_106_t2 ok (slots 72, nulls 0.268): HOLDS
+H-BOUND: HOLDS
+B-LEARN (accuracy by checkpoint; the exact cycle's six against the as-built ten)
+   BE32_105_t0: 24 0.263  48 0.552  96 0.982  160 0.990  256 0.995
+   BE32_105_t1: 24 0.266  48 0.500  96 0.763  160 0.969  256 0.995
+   BE32_105_t2: 24 0.344  48 0.414  96 0.831  160 0.992  256 0.992
+   BE32_106_t0: 24 0.263  48 0.607  96 0.878  160 0.990  256 0.995
+   BE32_106_t1: 24 0.229  48 0.706  96 0.888  160 0.997  256 0.987
+   BE32_106_t2: 24 0.266  48 0.503  96 0.872  160 0.984  256 0.992
+   L32_105_t0: 24 0.299  48 0.440  96 0.943  160 0.987  256 0.997
+   L32_105_t1: 24 0.344  48 0.510  96 0.849  160 0.979  256 0.997
+   L32_105_t2: 24 0.370  48 0.552  96 0.927  160 0.997  256 0.995
+   L32_106_t0: 24 0.276  48 0.471  96 0.862  160 0.987  256 0.995
+   L32_106_t1: 24 0.289  48 0.393  96 0.706  160 0.966  256 0.992
+   L32_106_t2: 24 0.229  48 0.357  96 0.693  160 0.945  256 0.995
+   HZ32_105_t3: 24 0.312  48 0.576  96 0.901  160 0.982  256 0.984
+   HZ32_106_t3: 24 0.263  48 0.336  96 0.768  160 0.940  256 0.927
+   HZ32_105_t4: 24 0.263  48 0.706  96 0.956  160 0.990  256 0.987
+   HZ32_106_t4: 24 0.276  48 0.479  96 0.865  160 0.979  256 0.982
+   at 96: exact 0.869, as built 0.847, difference +0.022 (asked at least -0.08): ok
+   at 160: exact 0.987, as built 0.975, difference +0.012 (asked at least -0.03): ok
+   at 256: exact 0.993, as built 0.985, difference +0.007 (asked at least -0.03): ok
+   B-LEARN HOLDS
+B-HOLD (accuracy at 256 minus at 160, asked at least -0.03 on each run): BE32_105_t0 +0.005, BE32_105_t1 +0.026, BE32_105_t2 +0.000, BE32_106_t0 +0.005, BE32_106_t1 -0.010, BE32_106_t2 +0.008: HOLDS
+B-GATE: 20 of 20 rung lines pass (R1-R5 on seeds 101-104): HOLDS
+   R1: 1/1 seeds pass -> PASSES (all seeds)
+   R2: 1/1 seeds pass -> PASSES (all seeds)
+   R3: 1/1 seeds pass -> PASSES (all seeds)
+   R4: 1/1 seeds pass -> PASSES (all seeds)
+   R5: 1/1 seeds pass -> PASSES (all seeds)
+   R1: 1/1 seeds pass -> PASSES (all seeds)
+   R2: 1/1 seeds pass -> PASSES (all seeds)
+   R3: 1/1 seeds pass -> PASSES (all seeds)
+   R4: 1/1 seeds pass -> PASSES (all seeds)
+   R5: 1/1 seeds pass -> PASSES (all seeds)
+   R1: 1/1 seeds pass -> PASSES (all seeds)
+   R2: 1/1 seeds pass -> PASSES (all seeds)
+   R3: 1/1 seeds pass -> PASSES (all seeds)
+   R4: 1/1 seeds pass -> PASSES (all seeds)
+   R5: 1/1 seeds pass -> PASSES (all seeds)
+   R1: 1/1 seeds pass -> PASSES (all seeds)
+   R2: 1/1 seeds pass -> PASSES (all seeds)
+   R3: 1/1 seeds pass -> PASSES (all seeds)
+   R4: 1/1 seeds pass -> PASSES (all seeds)
+   R5: 1/1 seeds pass -> PASSES (all seeds)
+B-K32 (the K = 32 world on the exact cycle; judge_pg.py's table, then each run against the arm as built)
+   | run | valid | target | nulls | contexts | PG-OUT | max in use (of R) | PG-CAP | q | n_W | P(lead>=3/20) | bound | PG-RACE | family price | memories per target | homes per unit |
+   |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+   | BE_K32_1401.json | True | 1.000 | 0.242, 0.246 | 0.999 | True | 81 (128) | True | 1.000 | 16.9 | 1.000 | 0.997 | True | 0.0034 | {'32': 20, '33': 12} | [7, 6, 4, 4, 4, 3, 2, 2] |
+   | BE_K32_1402.json | True | 0.996 | 0.257, 0.250 | 0.999 | True | 84 (128) | True | 0.996 | 16.5 | 1.000 | 0.993 | True | 0.0033 | {'32': 18, '33': 16} | [6, 6, 5, 4, 4, 3, 3, 3] |
+   | BE_K32_1403.json | True | 0.998 | 0.252, 0.254 | 1.000 | True | 79 (128) | True | 0.998 | 16.1 | 1.000 | 0.995 | True | 0.0033 | {'32': 19, '33': 15} | [7, 6, 5, 4, 4, 3, 3, 2] |
+   | BE_K32_1404.json | True | 0.999 | 0.262, 0.240 | 0.999 | True | 81 (128) | True | 0.999 | 14.2 | 1.000 | 0.996 | True | 0.0029 | {'32': 18, '33': 14} | [7, 6, 5, 5, 3, 3, 2, 1] |
+   PG-RACE on 4 of 4; THE PHYSICS GATE HOLDS
+   seed 1401: exact 1.000, as built 1.000, asked at least 0.950: ok
+   seed 1402: exact 0.996, as built 0.994, asked at least 0.944: ok
+   seed 1403: exact 0.998, as built 1.000, asked at least 0.950: ok
+   seed 1404: exact 0.999, as built 1.000, asked at least 0.950: ok
+   B-K32 HOLDS
+PHYSICS (judge_c6s.py on the six 32-back runs and the four K = 32 runs; the Gate's lives by the same audit)
+   Gate life 101: forms ok; in use: 1930 checks, no mismatch
+   Gate life 102: forms ok; in use: 1930 checks, no mismatch
+   Gate life 103: forms ok; in use: 1930 checks, no mismatch
+   Gate life 104: forms ok; in use: 1930 checks, no mismatch
+   32-back runs pass, K = 32 runs pass, Gate lives pass: PASSES
+Described, no line
+   paired by seed and noise path (the paths' noise is not the same noise once the cycle differs):
+   seed 105 path 0: 24 -0.036  48 +0.112  96 +0.039  160 +0.003  256 -0.003
+   seed 105 path 1: 24 -0.078  48 -0.010  96 -0.086  160 -0.010  256 -0.003
+   seed 105 path 2: 24 -0.026  48 -0.138  96 -0.096  160 -0.005  256 -0.003
+   seed 106 path 0: 24 -0.013  48 +0.135  96 +0.016  160 +0.003  256 +0.000
+   seed 106 path 1: 24 -0.060  48 +0.312  96 +0.182  160 +0.031  256 -0.005
+   seed 106 path 2: 24 +0.036  48 +0.146  96 +0.180  160 +0.039  256 -0.003
+   (the certificate is measured at a run's end: 256 per combination, but 512 on the HZ32 runs)
+   BE32_105_t0: slots in use 62, memories per target {'8': 12, '9': 7}, certified share 0.995, hours to 256 12.51
+   BE32_105_t1: slots in use 83, memories per target {'8': 14, '9': 11}, certified share 0.920, hours to 256 12.70
+   BE32_105_t2: slots in use 75, memories per target {'8': 15, '9': 13}, certified share 0.993, hours to 256 12.68
+   BE32_106_t0: slots in use 69, memories per target {'8': 10, '9': 13}, certified share 0.966, hours to 256 12.61
+   BE32_106_t1: slots in use 64, memories per target {'8': 11, '9': 15}, certified share 0.982, hours to 256 12.53
+   BE32_106_t2: slots in use 72, memories per target {'8': 14, '9': 15}, certified share 0.913, hours to 256 12.59
+   L32_105_t0: slots in use 70, memories per target {'8': 13, '9': 9}, certified share 0.986, hours to 256 9.35
+   L32_105_t1: slots in use 71, memories per target {'8': 14, '9': 13}, certified share 0.916, hours to 256 8.67
+   L32_105_t2: slots in use 66, memories per target {'8': 11, '9': 15}, certified share 0.970, hours to 256 8.65
+   L32_106_t0: slots in use 71, memories per target {'8': 12, '9': 10}, certified share 0.968, hours to 256 9.37
+   L32_106_t1: slots in use 73, memories per target {'8': 8, '9': 15}, certified share 0.888, hours to 256 8.97
+   L32_106_t2: slots in use 82, memories per target {'8': 9, '9': 10}, certified share 0.986, hours to 256 8.49
+   HZ32_105_t3: slots in use 65, memories per target {'8': 14, '9': 12}, certified share 0.604, hours to 256 10.01
+   HZ32_106_t3: slots in use 97, memories per target {'8': 10, '9': 12}, certified share 0.565, hours to 256 10.08
+   HZ32_105_t4: slots in use 62, memories per target {'8': 11, '9': 11}, certified share 0.828, hours to 256 9.78
+   HZ32_106_t4: slots in use 74, memories per target {'8': 13, '9': 13}, certified share 0.837, hours to 256 9.81
+SUMMARY: VALID holds, H-BOUND holds, B-LEARN holds, B-HOLD holds, B-GATE holds, B-K32 holds, PHYSICS holds
