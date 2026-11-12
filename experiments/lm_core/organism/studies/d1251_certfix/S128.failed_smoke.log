@@ -1,0 +1,6 @@
+smoke probe: history_world.EVAL_PER_COMBO 24 -> 1 (smoke only)
+checkpoint P 1: eval 0.0625 shuffled 0.0625 frozen 0.0625 in_use 31 (258s)
+trained {'context': 0.4375, 'target': 0.21875, 'filler': 0.9926181102362205} (606s)
+eval 0.3125 shuffled 0.3125 frozen 0.3125
+law /Users/parzival/workspace/foundation-runs/d1247/smoke/S128.json.law.json checkpoints [1, 2]
+cert not measured: TypeError("certify.<locals>.traced() got an unexpected keyword argument 'clock'")

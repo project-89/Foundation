@@ -28977,3 +28977,58 @@ and the tokens at return.
 named above. The two-dimensional vortex test is a toy written by a worker in one night; its code is in the scratch
 folder under `foundation-runs/research_2026-11-12` and has had no review. One researcher used web search for
 published physics; no literature claim here has been checked by me, and no novelty is claimed anywhere.
+
+## 11.251 THE RUNG STOPPED AT ITS SMOKE, AND THE REPAIR (06:46, 2026-11-12): the pacemaker build had broken the read certificate's hook; no real run was lost; the tool is repaired and checked against stored certificates, and the rung starts again from a new snapshot
+
+**What happened.** The chain started the rung's driver at 06:20:24 from snapshot run-4023d24bb. R-C0 and R-C1c held.
+The two 4-back short runs finished at 06:25. The 128-back smoke S128 (seed 105, 2 per combination, one evaluation
+trial per combination, certificate on) trained and evaluated, and its log ends:
+`cert not measured: TypeError("certify.<locals>.traced() got an unexpected keyword argument 'clock'")`. Its
+certificate file was therefore missing, and the driver printed "S128 did not finish ...: R-C2 does not hold: stops" at
+06:35:53. The chain printed its own stop at 06:35:55 and did not start 11.244's driver. No run of the rung and no run
+of 11.244 exists. Nothing was read: a smoke's accuracies mean nothing and are not used.
+
+**Cause: a fault in the set-up, not a result.** 11.236, the pacemaker build (commit eeb8b6199), gave
+`Organism._clamped_window` a new keyword, `clock`, and the recall and learning calls now pass it. `read_cert.py`
+(11.215) replaces that method with a tracing wrapper while it replays the evaluation, and the wrapper still had the
+old signature. Every earlier snapshot predates 11.236 (the bridge ran from run-48957fc51, the lever from
+run-d8bfa76f1), so this was the first time the certificate ran on the new code. 11.236's static checks did not cover
+the certificate tool. That was a gap in my checks of that build.
+
+**What the smoke saved.** The rung's eight runs and 11.244's twenty-four runs at 32 and 64 back all measure the
+certificate at their end. Without R-C2 they would have trained for a day or more and then failed their completeness
+checks. The certificate can be measured afterwards from a run's saved files, so nothing would have been lost for
+good. 11.244's own smokes do not exercise the certificate: it relies on the rung's S128 from the same snapshot, and
+the chain's order enforces that. This is a limit of 11.245's driver, recorded here and not changed.
+
+**The repair** (`studies/d1215_homeostasis/read_cert.py`, the wrapper only). It accepts `clock` and passes it on.
+The traced recall takes its two lengths as `_clamped_window` does: from the pacemaker when the organism has one,
+otherwise the as-built lengths, as before.
+
+**Checks of the repair** (`studies/d1251_certfix`; three short single replays, run while no other organism work was
+running):
+
+| check | what | found |
+|---|---|---|
+| a | the bridge's as-built smoke C_new, pickled and certified by the old code: the repaired tool on today's organism code against the stored certificate | 24 of 24 fields equal (all but the timing); replay identical; 185 owner recalls |
+| b | the same on the bridge's exact-cycle smoke C_exact | 24 of 24 fields equal; replay identical; 322 owner recalls |
+| c | the certificate on S128 itself, loaded as the smoke's wrapper loads it | completes; replay identical; bound holds (largest column 1.7293); 7 owner recalls |
+
+So for organisms without a pacemaker the repaired tool measures what the old tool measured, and it now runs on the
+current code. I also read the other tools that hook organism methods: the replay tool (`_run_gap`, `_compete`,
+`_finish_search`) and the key-step tool (`_tune`, `_write`) hook methods whose signatures and call sites 11.236
+did not change, and no other tool outside scratch folders wraps `_clamped_window`.
+
+**What does not change.** No line, seed, prediction, tolerance or sentence of 11.244, 11.245, 11.247 or 11.249. The
+drivers and judges are the committed ones. The new snapshot differs from run-4023d24bb in `read_cert.py` and in
+what this morning's entries added (the bridge's judge output, `d1249_step`, `d1250_readings`, `d1251_certfix`,
+three Lab labels and this document).
+
+**Restart.** The stopped run folder is moved out of `foundation-runs` and kept. A new snapshot is taken from the
+commit that holds this entry, both drivers' `check` modes are run on it, and the chain is started again: the rung
+first, then 11.244 once the rung's eight runs are launched. The times are in the next entry that reads either run.
+The stop cost about fifteen minutes of smokes and about three quarters of an hour of an idle machine.
+
+**The lesson, as a rule.** A change to the signature of an organism method is checked against every tool that wraps
+that method before it is committed: `read_cert.py`'s traced window, the replay tool's three hooks and the key-step
+tool's two. 11.236's wiring check did not do this.

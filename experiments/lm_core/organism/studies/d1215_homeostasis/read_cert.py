@@ -109,15 +109,20 @@ def certify(run_json, studies=None, rp=None):
     orig = ev._clamped_window
     flag = {"on": False, "traj": None}
 
-    def traced(cue, mask, target=None, nudge=0.0, rng=None):
+    def traced(cue, mask, target=None, nudge=0.0, rng=None, clock=None):
+        # `clock` (11.236, repaired in 11.251): since the pacemaker build the organism names the window it asks for
+        # ("recall", "learn"). It is passed through. The traced recall takes its two lengths as _clamped_window does:
+        # from the pacemaker when the organism has one, otherwise the as-built lengths (unchanged from 11.215).
         if not flag["on"] or target is not None:
-            return orig(cue, mask, target, nudge, rng)
+            return orig(cue, mask, target, nudge, rng, **({"clock": clock} if clock is not None else {}))
         quench = ev.search_quench.copy()
         tm = ev.timing
+        timed = getattr(ev, "_clocked", None)
+        head, recorded = (timed(clock) if timed is not None and clock else None) or (tm.recall - tm.record, tm.record)
         start = ev.substrate.state.copy()
-        a = ev.substrate.run(tm.recall - tm.record, cue, mask, target, nudge, excitability_offset=quench, rng=rng,
+        a = ev.substrate.run(head, cue, mask, target, nudge, excitability_offset=quench, rng=rng,
                              record_every=EVERY)
-        samples = ev.substrate.run(tm.record, cue, mask, target, nudge, excitability_offset=quench, rng=rng,
+        samples = ev.substrate.run(recorded, cue, mask, target, nudge, excitability_offset=quench, rng=rng,
                                    record_every=tm.record_every)
         flag["traj"] = (summary(start), summary(a), summary(samples))
         return ev.substrate.state.copy(), samples
