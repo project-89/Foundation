@@ -1,0 +1,23 @@
+import Foundation.Rung0_Substrate.SelfWritingRing
+
+open Foundation.Rung0.SelfWritingRing
+
+#print axioms capital_ascent
+#print axioms bondForm_neg_iff
+#print axioms second_capital_ascent
+#print axioms unstable_witness
+#print axioms settled_trade
+#print axioms corise
+#print axioms capital_le_crystal
+#print axioms halfTwist_uniform
+#print axioms flowing_solution
+
+/-! Review lemma (scratch, not for the repo): the trade is the generic relation p = c'^2 for the Hebbian bond.
+With c(ψ) = (r/2) cos² ψ, its slope is c' = -(r) cos ψ sin ψ, so p = (r cos ψ sin ψ)^2 = c'^2, and
+dp/dc = 2 c'' where c'' = -r cos 2ψ: the derivative of p = 2c(r - 2c) in c is 2r - 8c. -/
+example (r ψ : ℝ) :
+    2 * r - 8 * (r / 2 * Real.cos ψ ^ 2) = 2 * (-(r * Real.cos (2 * ψ))) := by
+  rw [Real.cos_two_mul]; ring
+
+/-! Review lemma: lab-frame work of the one-way pulls, Σ f (ω + f) = ω Σ f + Σ f², is not Σ f² unless ω Σ f = 0. -/
+example (ω f : ℝ) (n : ℕ) : (n : ℝ) * (f * (ω + f)) = n * f ^ 2 + n * ω * f := by ring

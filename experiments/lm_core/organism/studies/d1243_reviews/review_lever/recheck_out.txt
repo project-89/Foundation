@@ -1,0 +1,58 @@
+== LEARN recomputed
+P96: lever mean 0.8806 (sd 0.0762), as built mean 0.8469 (sd 0.0948); diff +0.0338; pooled within-seed sd as built (4/seed) 0.0619, (5/seed) 0.0654, lever 0.0811; se 0.0320; diff/se +1.06
+   seed 105: lever 0.9019 ['0.961', '0.875', '0.870']; as built 0.9151 ['0.956', '0.901', '0.943', '0.849', '0.927']
+   seed 106: lever 0.8594 ['0.776', '0.974', '0.828']; as built 0.7786 ['0.865', '0.768', '0.862', '0.706', '0.693']
+P160: lever mean 0.9887 (sd 0.0061), as built mean 0.9753 (sd 0.0190); diff +0.0135; pooled within-seed sd as built (4/seed) 0.0162, (5/seed) 0.0154, lever 0.0067; se 0.0084; diff/se +1.61
+   seed 105: lever 0.9896 ['0.995', '0.992', '0.982']; as built 0.9870 ['0.990', '0.982', '0.987', '0.979', '0.997']
+   seed 106: lever 0.9878 ['0.982', '0.987', '0.995']; as built 0.9635 ['0.979', '0.940', '0.987', '0.966', '0.945']
+P256: lever mean 0.9952 (sd 0.0058), as built mean 0.9852 (sd 0.0211); diff +0.0101; pooled within-seed sd as built (4/seed) 0.0241, (5/seed) 0.0210, lever 0.0065; se 0.0124; diff/se +0.81
+   seed 105: lever 0.9948 ['0.984', '1.000', '1.000']; as built 0.9922 ['0.987', '0.984', '0.997', '0.997', '0.995']
+   seed 106: lever 0.9957 ['0.997', '0.995', '0.995']; as built 0.9781 ['0.982', '0.927', '0.995', '0.992', '0.995']
+== early checkpoints (not lined)
+P24: lever 0.3225, as built 0.2922, diff +0.0303
+P48: lever 0.5543, as built 0.4820, diff +0.0722
+== HORIZON recomputed
+105 0.998263888888889 [1.0, 0.9973958333333334, 0.9973958333333334] [0.9895833333333334, 0.9921875]
+106 0.9956597222222223 [0.9973958333333334, 0.9921875, 0.9973958333333334] [0.9895833333333334, 0.9973958333333334]
+== ACCEPT shares recomputed (stretch)
+KL32_105_t3 0.0010 0.0003 0.0003 0.0000 0.0000 0.0000 0.0001  raw no_accept by stretch: [13, 4, 8, 0, 2, 2, 5]
+KL32_105_t4 0.0006 0.0006 0.0005 0.0002 0.0000 0.0000 0.0001  raw no_accept by stretch: [7, 7, 12, 6, 1, 3, 4]
+KL32_105_t5 0.0009 0.0007 0.0003 0.0001 0.0000 0.0001 0.0001  raw no_accept by stretch: [12, 9, 7, 4, 1, 6, 6]
+KL32_106_t3 0.0010 0.0005 0.0009 0.0006 0.0001 0.0001 0.0001  raw no_accept by stretch: [13, 6, 24, 19, 3, 6, 5]
+KL32_106_t4 0.0012 0.0007 0.0004 0.0002 0.0001 0.0001 0.0001  raw no_accept by stretch: [15, 9, 11, 6, 5, 4, 6]
+KL32_106_t5 0.0012 0.0004 0.0003 0.0001 0.0000 0.0000 0.0000  raw no_accept by stretch: [15, 5, 8, 4, 0, 2, 3]
+HZ32_105_t4 0.0011 0.0011 0.0019 0.0084 0.0505 0.1456 0.2895  raw no_accept by stretch: [14, 14, 48, 285, 2562, 9844, 19570]
+HZ32_106_t4 0.0009 0.0006 0.0016 0.0068 0.0368 0.1297 0.2457  raw no_accept by stretch: [12, 7, 40, 231, 1865, 8768, 16606]
+HZ32_105_t3 0.0009 0.0009 0.0017 0.0120 0.0572 0.1400 0.2643  raw no_accept by stretch: [11, 12, 44, 407, 2902, 9463, 17868]
+HZ32_106_t3 0.0007 0.0009 0.0013 0.0058 0.0344 0.0922 0.1507  raw no_accept by stretch: [9, 12, 33, 196, 1748, 6230, 10188]
+== WEAR recomputed
+KL32_105_t3: homes 16 rate median +0.0000 (min +0.0000 max +0.0003); r*n median 1.257 (min 1.044, max 1.614); all-role homes 48; roles ['context', 'filler', 'target']
+     context: n 8 clean median 0.9994 least 0.9992 n_eff 1028-1033
+     target: n 24 clean median 0.9967 least 0.9907 n_eff 154-518
+KL32_105_t4: homes 16 rate median +0.0000 (min +0.0000 max +0.0003); r*n median 1.294 (min 1.016, max 1.599); all-role homes 50; roles ['context', 'filler', 'target']
+     context: n 8 clean median 0.9994 least 0.9993 n_eff 1027-1035
+     target: n 26 clean median 0.9949 least 0.9879 n_eff 59-822
+KL32_105_t5: homes 16 rate median +0.0000 (min +0.0000 max +0.0003); r*n median 1.249 (min 1.051, max 1.610); all-role homes 51; roles ['context', 'filler', 'target']
+     context: n 9 clean median 0.9993 least 0.9986 n_eff 489-1034
+     target: n 26 clean median 0.9979 least 0.9915 n_eff 152-973
+KL32_106_t3: homes 15 rate median +0.0000 (min -0.0000 max +0.0002); r*n median 1.271 (min 0.962, max 1.632); all-role homes 53; roles ['context', 'filler', 'target']
+     context: n 8 clean median 0.9994 least 0.9993 n_eff 1023-1032
+     target: n 30 clean median 0.9982 least 0.9956 n_eff 125-935
+KL32_106_t4: homes 14 rate median +0.0000 (min +0.0000 max +0.0003); r*n median 1.267 (min 1.042, max 1.564); all-role homes 51; roles ['context', 'filler', 'target']
+     context: n 8 clean median 0.9994 least 0.9993 n_eff 1014-1033
+     target: n 29 clean median 0.9986 least 0.9953 n_eff 109-1016
+KL32_106_t5: homes 14 rate median +0.0000 (min -0.0000 max +0.0003); r*n median 1.290 (min 0.956, max 1.805); all-role homes 46; roles ['context', 'filler', 'target']
+     context: n 8 clean median 0.9993 least 0.9993 n_eff 1020-1034
+     target: n 24 clean median 0.9968 least 0.9893 n_eff 66-835
+HZ32_105_t4: homes 16 rate median +1.0918 (min +0.7613 max +1.8786); r*n median 5413.300 (min 1299.289, max 12207.003); all-role homes 47; roles ['context', 'filler', 'target']
+     context: n 8 clean median 0.9870 least 0.9812 n_eff 1018-1028
+     target: n 23 clean median 0.9953 least 0.9899 n_eff 70-965
+HZ32_106_t4: homes 15 rate median +0.9728 (min +0.7166 max +1.3894); r*n median 5372.706 (min 1443.639, max 10050.899); all-role homes 51; roles ['context', 'filler', 'target']
+     context: n 8 clean median 0.9857 least 0.9833 n_eff 1016-1028
+     target: n 28 clean median 0.9949 least 0.9858 n_eff 82-932
+HZ32_105_t3: homes 16 rate median +1.0010 (min +0.8080 max +1.8334); r*n median 4487.033 (min 1528.430, max 13802.054); all-role homes 51; roles ['context', 'filler', 'target']
+     context: n 8 clean median 0.9877 least 0.9775 n_eff 1018-1027
+     target: n 27 clean median 0.9948 least 0.9742 n_eff 61-514
+HZ32_106_t3: homes 15 rate median +0.8962 (min +0.5987 max +1.4583); r*n median 4942.074 (min 1575.398, max 8763.354); all-role homes 46; roles ['context', 'filler', 'target']
+     context: n 9 clean median 0.9887 least 0.9831 n_eff 311-1028
+     target: n 22 clean median 0.9954 least 0.9897 n_eff 60-786

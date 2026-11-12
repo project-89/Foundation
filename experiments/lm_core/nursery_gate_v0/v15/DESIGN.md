@@ -27978,3 +27978,133 @@ them. Their reports go to `/Users/parzival/workspace/foundation-runs/workers_202
 **The bridge** (11.235) is still running. Nothing of it has been read.
 
 I worked alone on this entry.
+
+## 11.243 THE INDEPENDENT REVIEWS: the lever's read stands; `FiniteNudge` is correct and says less than my prose did; the ring's core holds and two of my readings were too strong (23:31, 2026-11-11)
+
+Three of the twelve workers of 11.242 reviewed work that only I had read: 11.237, 11.238 to 11.240 and 11.241.
+Their reports, with their check scripts and outputs, are in `studies/d1243_reviews/`. Each was told to doubt. What
+follows is their reading, except where I say I checked a point myself. Earlier entries are left as written; this
+entry corrects them.
+
+**A. The lever's read (11.237) stands** (`review_lever.md`).
+- The reviewer recomputed every judged number from the saved law, wear and key-step files and got the same digits.
+  Every line was scored as preregistered and no run was dropped. The judge was committed 17 seconds before the
+  driver started and has not changed since.
+- The trivial readings fail. Keys are still learned through the trace: thousands of changes at tuning windows,
+  138 to 172 births, young target keys reach 0.99. The searches that used to accept nothing are now accepted by
+  their own home; they did not turn into births. The bar and the maturity count are unchanged.
+- What 11.237 under-read or overstated:
+  - The +0.034 at 96 per combination comes from seed 106 alone. On seed 105 the lever is below as built (0.902
+    against 0.915).
+  - The title's "learning is not lost" says too much. The lines could only see a loss of 0.08, 0.03 or 0.03 or more.
+  - K-C2 does not test the tuning-window clause that 11.233 lists; that clause holds by reading the code. K-C3
+    checks that the switch is on and is no separate evidence about wear.
+  - That wear causes the searches that accept nothing rests mainly on 11.229, not on these runs.
+- New from the saved files:
+  - Late in life the lever runs vary far less: within-seed spread 0.0065 against 0.021 as built at 256.
+  - The lever's keys measure the law's first term directly: the median of r·n is about 1.27, against the fitted 1.01.
+    The WEAR verdict is unaffected.
+  - The early floor: to 24 per combination the two arms are equal (7.7 against 8.1 main-path searches a run that
+    accept nothing; about a third of the total are recruitment searches). They split by 48 (2.5 against 6.1). So
+    wear shows as built from 48, earlier than the "from about 96" I had in mind. Whether young keys explain the
+    remaining floor cannot be tested from saved files: the training trace does not record acceptance.
+
+**B. `FiniteNudge` (11.241): the mathematics is correct** (`review_finite_nudge.md`). The reviewer re-derived the
+main identities on paper, checked them in numbers to 1e-8, confirmed that the eleven headline theorems use only the
+standard axioms, and showed in Lean that the ascent hypothesis can always be met. No theorem is vacuous and none
+assumes its conclusion. The prose said more than the Lean in these places:
+1. **The ascent is the gradient-flow identity.** `finite_nudge_ascent` and `one_ascent` hold because each capital
+   was built as its write's potential; the same step holds for any function and its gradient. The content is
+   narrower: the write is an exact gradient at every nonzero nudge (`nudgeCapital_path_hasDerivAt`), and its
+   potential is the reward averaged over the swing (`bracket_eq_average_reward`).
+2. **"At any size of nudge" hides that the objective moves with the nudge.** The bias is moved into the capital:
+   C_n = ⟨R⟩₀ − cost + β² κ₃(R) n²/6 + O(n⁴), with κ₃ the reward's third cumulant when the world is silent. At large
+   n the reward part tends to (max R + min R)/2, which no bond can change, and the reward part of the write fades
+   like 1/n. At n = 0 Lean's division by zero leaves cost decay alone. (Derived by the reviewer and checked in
+   numbers; not in Lean. I checked the n² term by hand.)
+3. **"One function" is the sum of two potentials** with a free weight μ and one cost. And the two writes in the file
+   are idealised: the organism's write uses samples over finite windows, complex pair moments, projection and caps;
+   the canon's law is the CLR, with mobility η R₀(k) and decay 2k/r.
+4. **The atlas row** dropped "with the world silent" from the scaling statement. With λ = 1 the reviewer's
+   three-state example has entropy rising at +0.424. Corrected in this commit.
+5. **The docstring of `write_eq_centeredEPContrast`** mislabelled the canon's phases. In the canon's own use the
+   minus phase is u + ν·loss; with loss = −reward that is the pull away from the reward, and the canon's contrast is
+   minus this file's term (the slope of the expected loss against the slope of the expected reward). The identity
+   is true by definition either way. I checked this against `CenteredEPRefinesTwoSlotProtectedUpdate`. Corrected in
+   this commit.
+6. **"The free capital one slow swing delivers"** invited the wrong reading. Φ(K, n) − Φ(K, −n) is the rise of free
+   capital over the swing, which is the work the settled state does on whatever moves the pull. (I checked the
+   sign by hand.)
+7. **"A relaxation quantity" was wrong for this file.** With the state settled at every instant its own entropy
+   production is zero; the ascent is the bonds' gradient flow. The state's entropy rose along the write in 326 of
+   the reviewer's 400 random cases. 11.241's "exact form of the page's arithmetic" is the quasi-static equality
+   only; "at least that much heat" for other paths is not in the file.
+8. **Names.** `joint_coherence_ascent` and `thermal_joint_coherence_ascent` are the CLR law. The plain Hebbian case
+   with decay is `thermal_joint_ascent_hebbian`, and its cost is k²/r against this file's K²/(2r).
+9. **Not in the file:** a Lean statement that the canon's nudge error is zero for the capital nominated here. The
+   canon's theorem does not contain this file's μ = 0 case and the converse fails too: a finite-rate master
+   equation there, a state settled at every instant here.
+
+**Changes made for B.** Comments only in `FiniteNudge.lean` (the header's scope, the docstring, and a paragraph
+that states limits 1 to 3); no statement changed, both modules rebuild, the registry is unchanged. The atlas row.
+The page (version 5) now states these limits.
+
+**C. The ring (11.238 to 11.240): the core holds** (`review_ring.md`). The reviewer re-derived the ascent and its
+two terms, the flowing states, the per-bond form (negative exactly when cos 2ψ > 0) and the trade
+p = 2c(r − 2c), and found each in Lean on the standard axioms. Stability of whole paths is derived and measured,
+and is not in Lean: Lean proves one direction of "8|q| < n". Corrections:
+1. **"Within one class, bonds growing from zero raise stored order and power together" (11.239) is true at a
+   fixed lag only.** `corise` is algebra at one lag with no time in it, and R5 tested the exactly uniform family,
+   which is a single equation. In the reviewer's 9 perturbed starts capital never fell, but power fell for a while
+   in 3 that kept their class, once overshooting its settled value. The docstring and the file's header now say
+   so (comments only).
+2. **"Items 1 to 8 supported by the numbers" was too broad.** The numbers do not test item 3, the growth rate of
+   item 6, or the co-rise of item 7.
+3. **"Against cos ψ > 0 when they are held"** mixed two cases: bonds held at their settled value, where every twist
+   is linearly stable, and a fixed positive gain.
+4. **"A memory held in the topology" said too much.** In every shedding end state the count of negative bonds
+   equals 2q − j exactly. The surviving flow is the winding less the twist the write has parked in negative bonds,
+   so the bond field holds part of it. The ring of five keeps its winding with zero flow.
+5. **"Power drawn" needs a model it does not have.** It holds under an added mechanical embedding and frame; what
+   supplies the one-way coupling is not modelled, and ω drops out of the dynamics. The Lean scope line, "a name for
+   the flow's size, not a thermodynamic work rate", is the honest version.
+6. **Rest states the record left out.** Non-uniform rest states exist (u_i in {a, π/2 − a}). They are saddles in
+   the reviewer's examples. At the edge they form a family with the same capital, so my reading that the ring of
+   eight was "still unrelaxed" is not established.
+7. **The edge is unstable to small finite kicks.** At n = 8, kicks of 0.05 and 0.2 shed the winding in 4 of 4
+   runs. My kicks of 1e-6 could not show this.
+8. **Lean housekeeping.** The node title of `nine_units_flow` also names the eight-unit and five-unit results,
+   which are proved by theorems without node records. `flow_stability_budget` and `power_edge` are Pythagorean
+   identities.
+9. The scoring of R1 to R9 was fair: no miss was softened.
+
+**A result that came out of the ring's review (the reviewer's derivation, checked in numbers on one other bond;
+not in Lean; literature not searched).** The trade is structural. Take any ring where one bond capital b(u, K)
+gives both the write (K̇ = η ∂b/∂K) and the pull (f = −∂b/∂u), and let c(ψ) be the bond's capital at its settled
+size. Then:
+- the power per bond is p = c′(ψ)²;
+- the settled state is stable exactly when c″(ψ) < 0;
+- along the settled states dp/dc = 2c″(ψ).
+So on the stable branch more stored order always means less flow, and the flow is largest at the edge of
+stability, whatever the write law. For the Hebbian bond this is `settled_trade` differentiated. The consequence
+for the third line of the life law: a system whose write and pull come from one function cannot close the loop
+across its settled states. Closing it needs one of three breaks: a write that climbs a function other than the
+one whose slope sets the pull; bonds that are not separable (a shared resource); or target states that are not
+stationary.
+- The reviewer's proposed next model: K̇_i = η(cos u_i − K_i/r) + μ f_i sin u_i. With m = μr/η, by their
+  analysis the trade persists for m < 1 and turns to co-rise for m > 1, where the bonds diverge and need a
+  saturating cost; fast writes add an oscillatory instability. Nothing of this is run or preregistered.
+- The general trade is a candidate for Lean.
+
+**D. A qualification to 11.242, item 5.** "The ascent is nowhere proved for the product" was too strong. Lean
+proves the product's ascent under added conditions in five theorems (for example
+`capital_deriv_nonneg_of_sector_rates` and `pasCapital_monotone_of_kuramotoFlow`, both in
+`UniversalCoherenceProduction.lean`; I checked that the two names exist). Each assumes the sign of the richness
+rate or holds richness fixed. What is not proved is an ascent with no conditions, or one derived from the
+program's dynamics. The retirement stands.
+
+**What I checked myself:** the atlas wording; the canon's phase signs; the existence of
+`thermal_joint_ascent_hebbian` and of the two names in D; the n² term of the expansion in B2 and the work sign in
+B6, by hand. Everything else in this entry is the workers' reading of the files, taken from their reports.
+
+**Who has read this.** Three independent workers (Opus) wrote the reviews. I wrote this entry from their reports.

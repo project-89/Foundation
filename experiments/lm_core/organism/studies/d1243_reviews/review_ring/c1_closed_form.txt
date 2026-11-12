@@ -1,0 +1,22 @@
+[1] dC/dt identity, 200 random states n in 2..19: worst scaled gap 1.6e-10
+[2] power_split identity: worst gap 1.1e-14
+[3] trade p = 2c(r-2c): worst gap 6.1e-16
+[4] n=16 q=1 psi= 22.50 cos2psi=+0.7071 full rate -0.17208 frozen(at r cos psi) -0.12995
+[4] n=16 q=2 psi= 45.00 cos2psi=+0.0000 full rate -0.00000 frozen(at r cos psi) -0.07612
+[4] n=16 q=3 psi= 67.50 cos2psi=-0.7071 full rate +0.52112 frozen(at r cos psi) -0.02230
+[4] n= 5 q=1 psi= 72.00 cos2psi=-0.8090 full rate +0.61832 frozen(at r cos psi) -0.13197
+[4] n= 7 q=1 psi= 51.43 cos2psi=-0.2225 full rate +0.11560 frozen(at r cos psi) -0.29273
+[4] n= 8 q=1 psi= 45.00 cos2psi=+0.0000 full rate -0.00000 frozen(at r cos psi) -0.29289
+[4] n= 9 q=1 psi= 40.00 cos2psi=+0.1736 full rate -0.06679 frozen(at r cos psi) -0.27458
+[4b] n=16 q=3 eta=0.5: full top rate 0.521118  slow formula 1.207107
+[4b] n=16 q=3 eta=0.05: full top rate 0.099546  slow formula 0.120711
+[4b] n=16 q=3 eta=0.005: full top rate 0.011784  slow formula 0.012071
+[4b] n=16 q=3 eta=0.0005: full top rate 0.001204  slow formula 0.001207
+[5] n=16 q=3: cos psi +0.383; frozen-at-settled gain r cos^2 psi 0.293 (always >= 0); fixed positive gain g=2: g cos psi +0.765
+[5] n=16 q=5: cos psi -0.383; frozen-at-settled gain r cos^2 psi 0.293 (always >= 0); fixed positive gain g=2: g cos psi -0.765
+[5] n=16 q=7: cos psi -0.924; frozen-at-settled gain r cos^2 psi 1.707 (always >= 0); fixed positive gain g=2: g cos psi -1.848
+[6] tan psi/(r cos psi) at 67.5 deg: 3.1543
+[7] n=5 q=1 end j=0 negative bonds=2: parity check (j - 2q - neg) even: True; twist held in sign defects: 2q - j = 2 half turns
+[7] n=7 q=1 end j=1 negative bonds=1: parity check (j - 2q - neg) even: True; twist held in sign defects: 2q - j = 1 half turns
+[7] n=16 q=3 end j=1 negative bonds=5: parity check (j - 2q - neg) even: True; twist held in sign defects: 2q - j = 5 half turns
+[7] n=16 q=3 end j=2 negative bonds=4: parity check (j - 2q - neg) even: True; twist held in sign defects: 2q - j = 4 half turns

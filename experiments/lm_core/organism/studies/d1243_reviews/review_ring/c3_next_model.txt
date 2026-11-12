@@ -1,0 +1,18 @@
+(a) generic bond capital b = K(cos u + 0.3 cos 2u) - K^2/(2r) - K^4/12
+  max |p - c'^2| = 2.5e-08; sign(top rate) agrees with sign(c'') on 100% of 30 lags; max |dp/dc - 2c''| (finite diff, interior) = 1.17e+00; b_KK<0 everywhere: True
+  on the stable lags dp/dc < 0 everywhere: True (13 stable lags)
+(b) W1 stability boundary: predicted (slow bonds) sin^2 psi < 1/(2-m) and m sin^2 psi < 1
+  m=0.0 eta=0.5: first unstable lag (n=64 modes) 45.1 deg; predicted 45.0 deg
+  m=0.0 eta=0.01: first unstable lag (n=64 modes) 45.1 deg; predicted 45.0 deg
+  m=0.5 eta=0.5: first unstable lag (n=64 modes) 54.9 deg; predicted 54.7 deg
+  m=0.5 eta=0.01: first unstable lag (n=64 modes) 54.9 deg; predicted 54.7 deg
+  m=0.9 eta=0.5: first unstable lag (n=64 modes) 20.2 deg; predicted 72.5 deg
+  m=0.9 eta=0.01: first unstable lag (n=64 modes) 72.5 deg; predicted 72.5 deg
+  m=1.0 eta=0.5: first unstable lag (n=64 modes) 17.9 deg; predicted 90.0 deg
+  m=1.0 eta=0.01: first unstable lag (n=64 modes) 90.0 deg; predicted 90.0 deg
+  m=1.5 eta=0.5: first unstable lag (n=64 modes) 12.8 deg; predicted 54.7 deg
+  m=1.5 eta=0.01: first unstable lag (n=64 modes) 54.9 deg; predicted 54.7 deg
+(b) W1 settled family: does alignment K cos psi (and capital) rise with power across stable states?
+  m=0.0: across stable lags, power rises True; alignment K cos psi rises False; own capital c_m rises False; K at the last stable lag 1.43
+  m=0.5: across stable lags, power rises True; alignment K cos psi rises False; own capital c_m rises False; K at the last stable lag 1.75
+  m=1.5: across stable lags, power rises True; alignment K cos psi rises True; own capital c_m rises True; K at the last stable lag 58.88

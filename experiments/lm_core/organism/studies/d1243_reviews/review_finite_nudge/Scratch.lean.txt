@@ -1,0 +1,58 @@
+import Foundation.Rung0_Substrate.FiniteNudge
+
+open Foundation.Rung0 Foundation.Rung0.FiniteNudge
+
+-- 1. Axioms of the headline statements.
+#print axioms Foundation.Rung0.FiniteNudge.Phi_path_hasDerivAt
+#print axioms Foundation.Rung0.FiniteNudge.nudgeCapital_path_hasDerivAt
+#print axioms Foundation.Rung0.FiniteNudge.finite_nudge_ascent
+#print axioms Foundation.Rung0.FiniteNudge.bracket_eq_average_reward
+#print axioms Foundation.Rung0.FiniteNudge.write_tendsto
+#print axioms Foundation.Rung0.FiniteNudge.rewardCapital_path_hasDerivAt
+#print axioms Foundation.Rung0.FiniteNudge.one_ascent
+#print axioms Foundation.Rung0.FiniteNudge.held_path_hasDerivAt
+#print axioms Foundation.Rung0.FiniteNudge.entropy_path_hasDerivAt
+#print axioms Foundation.Rung0.FiniteNudge.entropy_scaling_hasDerivAt
+#print axioms Foundation.Rung0.FiniteNudge.write_eq_centeredEPContrast
+
+-- 2. The hypothesis of `finite_nudge_ascent` is satisfiable at every starting point:
+--    the straight line through K0 with velocity eta * write(K0) meets it at t = 0.
+example {ι B : Type*} [Fintype ι] [Nonempty ι] [Fintype B]
+    (β : ℝ) (hβ : β ≠ 0) (a : B → ι → ℝ) (R : ι → ℝ) (n r η : ℝ) (K0 : B → ℝ) :
+    HasDerivAt (fun s => nudgeCapital β a R n r (fun b => K0 b + s * (η * write β a R n r K0 b)))
+      (η * ∑ b, write β a R n r K0 b ^ 2) 0 := by
+  have hK : ∀ b, HasDerivAt (fun s => (fun s b => K0 b + s * (η * write β a R n r K0 b)) s b)
+      (η * write β a R n r ((fun s b => K0 b + s * (η * write β a R n r K0 b)) 0) b) 0 := by
+    intro b
+    have h := ((hasDerivAt_id (0:ℝ)).mul_const (η * write β a R n r K0 b)).const_add (K0 b)
+    simpa using h
+  simpa using (finite_nudge_ascent β hβ a R n r η (fun s b => K0 b + s * (η * write β a R n r K0 b)) 0 hK)
+
+-- 3. The degenerate nudge n = 0 is not excluded: Lean's x / 0 = 0 makes the bracket 0 and the
+--    capital minus the cost, so `finite_nudge_ascent` at n = 0 is a statement about the decay alone.
+example {ι B : Type*} [Fintype ι] [Fintype B] (β : ℝ) (a : B → ι → ℝ) (R : ι → ℝ) (K : B → ℝ) :
+    bracket β a R 0 K = 0 := by simp [bracket]
+
+example {ι B : Type*} [Fintype ι] [Fintype B] (β : ℝ) (a : B → ι → ℝ) (R : ι → ℝ) (r : ℝ) (K : B → ℝ) (b : B) :
+    write β a R 0 r K b = - (K b / r) := by simp [write]
+
+-- 4. The bracket is even in n (the capital at -n is the capital at n).
+example {ι B : Type*} [Fintype ι] [Fintype B] (β : ℝ) (a : B → ι → ℝ) (R : ι → ℝ) (n : ℝ) (K : B → ℝ) :
+    bracket β a R (-n) K = bracket β a R n K := by
+  unfold bracket
+  rw [neg_neg]
+  by_cases hn : n = 0
+  · subst hn; simp
+  · field_simp
+    ring
+
+-- 5. The ascent rule is gradient flow on ANY function whose path derivative is a pairing with a
+--    "write": the ascent step itself uses nothing about Gibbs states. (Abstract form.)
+example {B : Type*} [Fintype B] (C : (B → ℝ) → ℝ) (w : (B → ℝ) → B → ℝ) (η : ℝ)
+    (hgrad : ∀ (K : ℝ → B → ℝ) (K' : B → ℝ) (t : ℝ), (∀ b, HasDerivAt (fun s => K s b) (K' b) t) →
+      HasDerivAt (fun s => C (K s)) (∑ b, K' b * w (K t) b) t)
+    (K : ℝ → B → ℝ) (t : ℝ) (hK : ∀ b, HasDerivAt (fun s => K s b) (η * w (K t) b) t) :
+    HasDerivAt (fun s => C (K s)) (η * ∑ b, w (K t) b ^ 2) t := by
+  convert hgrad K _ t hK using 1
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl (fun b _ => by ring)

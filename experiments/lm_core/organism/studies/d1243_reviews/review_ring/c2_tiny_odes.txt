@@ -1,0 +1,29 @@
+A. non-uniform equilibria u_i in {a, pi/2 - a} (all pulls equal)
+  n=16 q=1 k=15: a=19.29 deg, other 70.71 deg; max|rhs| 2.2e-16; top eigenvalues [ 0.4257+0.j     -0.    +0.j     -0.2174+0.0002j]
+  n=16 q=1 k=12: a=0.00 deg, other 90.00 deg; max|rhs| 1.2e-16; top eigenvalues [0.7202+0.j     0.6309+0.1427j 0.6309-0.1427j]
+  n=16 q=2 k=10: a=45.00 deg, other 45.00 deg; max|rhs| 0.0e+00; top eigenvalues [ 0.+0.j -0.+0.j -0.-0.j]
+A2. n=8, q=1 edge: family u = pi/4 +- d (four each) are exact equilibria with C = C*
+  d=0.001: max|rhs| 1.1e-16; C 4.000000000000 (C* = 4); P 7.999968 (P* = 8)
+  d=0.01: max|rhs| 2.2e-16; C 4.000000000000 (C* = 4); P 7.996800 (P* = 8)
+  d=0.1: max|rhs| 0.0e+00; C 4.000000000000 (C* = 4); P 7.684244 (P* = 8)
+B. n=8 q=1 edge, phases perturbed with sum x = 0, bonds at r cos u
+  sign +1 eps 0.05: C0-C* +4.99e-04; end t=3000: class +1.0000 C 6.828427 P 4.000000 negative bonds 1 spread(u) 3.80e-14
+  sign +1 eps 0.2: C0-C* +3.07e-02; end t=3000: class +1.0000 C 6.828427 P 4.000000 negative bonds 1 spread(u) 3.77e-14
+  sign -1 eps 0.05: C0-C* -4.99e-04; end t=3000: class +1.0000 C 6.828427 P 4.000000 negative bonds 1 spread(u) 3.82e-14
+  sign -1 eps 0.2: C0-C* -3.07e-02; end t=3000: class +1.0000 C 6.828427 P 4.000000 negative bonds 1 spread(u) 3.73e-14
+C. n=16, q=1 twist + phase noise, bonds zero: monotone C? monotone P?
+  noise 0.1 seed 0: start class +2.00 end class +2.00; C falls 0 steps; P falls 0 steps; P max 8.0000 at t=151.1, P end 8.0000, P* class1 2.3431
+  noise 0.1 seed 1: start class +2.00 end class +2.00; C falls 0 steps; P falls 0 steps; P max 8.0000 at t=150.9, P end 8.0000, P* class1 2.3431
+  noise 0.1 seed 2: start class +2.00 end class +2.00; C falls 0 steps; P falls 0 steps; P max 8.0000 at t=159.2, P end 8.0000, P* class1 2.3431
+  noise 0.3 seed 0: start class +1.00 end class +1.00; C falls 0 steps; P falls 539 steps; P max 2.3431 at t=138.9, P end 2.3431, P* class1 2.3431
+  noise 0.3 seed 1: start class +2.00 end class +2.00; C falls 0 steps; P falls 0 steps; P max 8.0000 at t=165.5, P end 8.0000, P* class1 2.3431
+  noise 0.3 seed 2: start class +2.00 end class +2.00; C falls 0 steps; P falls 0 steps; P max 8.0000 at t=143.1, P end 8.0000, P* class1 2.3431
+  noise 0.6 seed 0: start class +1.00 end class +1.00; C falls 0 steps; P falls 480 steps; P max 2.3497 at t=8.0, P end 2.3431, P* class1 2.3431
+  noise 0.6 seed 1: start class +1.00 end class +1.00; C falls 0 steps; P falls 213 steps; P max 2.3431 at t=184.7, P end 2.3431, P* class1 2.3431
+  noise 0.6 seed 2: start class +2.00 end class +2.00; C falls 0 steps; P falls 0 steps; P max 8.0000 at t=175.3, P end 8.0000, P* class1 2.3431
+D. n=16 random phases, bonds zero, 8 runs to t=400: P monotone?
+  start class [ 1. -1. -0.  1. -1.  1.  1. -0.]
+  end class   [-0. -0.  1.  1.  1. -0.  0.  0.]
+  P-falling steps [7736 7297    0    0  168 7562 7650 7662]
+  P max  [2.14  0.938 2.343 2.343 2.343 0.925 1.121 1.474]
+  P end  [0.    0.    2.343 2.343 2.343 0.    0.    0.   ]

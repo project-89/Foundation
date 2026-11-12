@@ -11,8 +11,9 @@ WHY. Michael's picture of life (2026-11-11): coupling that grows, a drive that k
 holds it just past equilibrium. `ChiralRing` gives the one-way ring with a FIXED gain. `JointCoherenceAscent` gives the
 ascent law for bonds that write themselves under a RECIPROCAL (gradient) phase flow. This file joins the two in the
 smallest system that has all three ingredients, and asks one question that can fail: do stored order and the flow's
-power rise together? The answer here is in two parts. Within one winding, as bonds grow from zero toward their settled
-value, both rise (`corise`). Across settled states they trade (`settled_trade`, `trade_antitone`).
+power rise together? The answer here is in two parts. At a fixed lag (the uniform path of one winding), as bonds
+grow from zero toward their settled value, both rise (`corise`); off that path the power can fall for a while
+(review, DESIGN 11.243). Across settled states they trade (`settled_trade`, `trade_antitone`).
 
 THE MODEL. `n` units on a ring indexed by `ZMod n`, phases `φ i`, bonds `K i` (bond `i` runs from unit `i − 1` onto
 unit `i`), `u_i = φ_{i−1} − φ_i` (`ChiralRing.diff`). Phases: `φ̇_i = ω + K_i sin u_i`. Bonds: `K̇_i = η (cos u_i −
@@ -464,8 +465,10 @@ theorem power_edge {r : ℝ} (hr : r ≠ 0) (ψ : ℝ) :
     nlinarith
 
 omit [NeZero n] in
-/-- WITHIN ONE CLASS STORED ORDER AND POWER RISE TOGETHER: at a fixed lag, as the bonds grow from `K₁` to `K₂`
-on the way to their settled size `r cos ψ`, neither the capital per bond nor the power per bond falls. -/
+/-- AT A FIXED LAG, STORED ORDER AND POWER RISE TOGETHER: for bonds of size `K₁ ≤ K₂` below the settled size
+`r cos ψ`, neither the capital per bond nor the power per bond is smaller at `K₂`. This is algebra at one lag, with
+no time in it. It covers the exactly uniform path of bonds growing at that lag. It is NOT a statement about every
+path inside a winding class: off the uniform path the power can fall for a while (review, DESIGN 11.243). -/
 theorem corise {r : ℝ} (hr : 0 < r) {ψ K₁ K₂ : ℝ} (h0 : 0 ≤ K₁) (h12 : K₁ ≤ K₂) (h2 : K₂ ≤ r * Real.cos ψ) :
     K₁ * Real.cos ψ - K₁ ^ 2 / (2 * r) ≤ K₂ * Real.cos ψ - K₂ ^ 2 / (2 * r) ∧
       (K₁ * Real.sin ψ) ^ 2 ≤ (K₂ * Real.sin ψ) ^ 2 := by

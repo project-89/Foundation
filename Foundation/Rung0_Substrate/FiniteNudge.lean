@@ -26,10 +26,13 @@ WHAT IS PROVEN (kernel-checked; Mathlib and the canon's Gibbs files only; no new
   `dC_n/dt = Σ_b K'_b · write_b`, with `write_b = (⟨a_b⟩_{+n} − ⟨a_b⟩_{−n})/(2n) − K_b/r`. No smallness of `n`.
 * `finite_nudge_ascent`, `finite_nudge_rate_nonneg`, `finite_nudge_ascent_gains` (THE LAW): if `K̇_b = η · write_b`
   then `dC_n/dt = η Σ_b write_b²`, which is never negative for `η ≥ 0`; the same with a gain on each bond.
-* `write_eq_centeredEPContrast`: the write's first term is the canon's `centeredEPContrast` read on exact settled
-  averages (its "minus" phase is the pull toward the reward).
+* `write_eq_centeredEPContrast`: the write's first term has the form of the canon's `centeredEPContrast` on exact
+  settled averages, with the pull toward the reward in the slot the canon calls "minus". In the canon's own use (a
+  loss `L`, minus phase `u + ν L`) that slot holds the pull AWAY from the reward when `L = −R`, so the canon's
+  contrast is minus this term: it estimates the slope of the expected loss, this term that of the reward.
 * `bracket_eq_average_reward` (WHAT THE CAPITAL IS): `[Φ(K, n) − Φ(K, −n)]/(2n) = (1/2n) ∫_{−n}^{n} ⟨R⟩_l dl`.
-  The difference `Φ(K, n) − Φ(K, −n)` is the free capital one slow swing of the pull from −n to +n delivers.
+  The difference `Φ(K, n) − Φ(K, −n)` is the rise in free capital (the fall in free energy) over one slow swing of
+  the pull from −n to +n: on such a swing, the work the settled state does on whatever moves the pull.
 * `bracket_tendsto_reward`, `write_tendsto`, `nudgeCapital_tendsto`, `rewardCapital_path_hasDerivAt` (THE LIMIT): as
   `n → 0` the bracket tends to `⟨R⟩` with the world silent, the write tends to `β Cov(a_b, R) − K_b/r`, and that
   limit is the exact slope of the limit capital `⟨R⟩ − cost`.
@@ -51,10 +54,22 @@ SCOPE (what is NOT shown). Exact Gibbs averages of a finite state set, with the 
 finite windows of a driven system with amplitudes, takes finite steps, and has acceptance bars, births, races,
 bells and avoidance: none of that is covered, and nothing here is measured on the organism. `heatOut` is a name
 for `β Cov(u, u')` under the reading energy = −utility; no bath is modelled. The sign of the entropy rate along
-the learning write itself is NOT fixed by any statement here. This free capital is a relaxation quantity: its
-ascent is not a claim that the system does work or survives (see `ThermalJointCoherenceAscent`'s header). That the free
+the learning write itself is NOT fixed by any statement here. The ascent here is the bonds' gradient flow on
+a capital built as the write's potential: in this quasi-static setting the state's own entropy production is zero.
+It is not a claim that the system does work or survives (see `ThermalJointCoherenceAscent`'s header). That the free
 energy difference between the two nudged phases serves as an objective at a finite nudge is, I believe, known in
 the equilibrium-propagation literature. The literature was not searched. No novelty is claimed.
+
+INDEPENDENT REVIEW (2026-11-11, DESIGN 11.243; a worker's reading, its own derivations are not in Lean). The
+mathematics stands and no theorem is vacuous. Three limits on how to read it. (a) The ascent theorems are the
+gradient-flow identity: they hold because each capital is built as its write's potential. The content is that the
+write IS an exact gradient, and what its potential is. (b) `C_n` depends on `n`: the finite-nudge bias is moved into
+the objective, `C_n = ⟨R⟩₀ − cost + β² κ₃(R) n²/6 + O(n⁴)` (`κ₃` the reward's third cumulant with the world silent),
+and as `n` grows the reward part tends to `(max R + min R)/2`, which no bond can change, so the reward part of the
+write fades like `1/n`. (c) "One function" is the sum of two potentials with a free weight `μ` and one cost.
+Idealised versions of the program's two kinds of write climb it, with constant mobility and the cost `K²/(2r)`; the
+canon's own laws are the CLR (`thermal_joint_coherence_ascent`) and the Hebbian-decay instance
+`thermal_joint_ascent_hebbian`, whose cost is `k²/r`.
 -/
 import Mathlib
 import Foundation.Meta
@@ -197,8 +212,11 @@ theorem finite_nudge_ascent_gains (β : ℝ) (hβ : β ≠ 0) (a : B → ι → 
   exact Finset.sum_congr rfl (fun b _ => by ring)
 
 omit [Nonempty ι] in
-/-- The write's first term is the canon's centred contrast (`EngineRuntimeBridge.lean`), read on the exactly
-settled averages: "minus" is the pull toward the reward, "plus" the pull away (the canon nudges a loss). -/
+/-- The write's first term has the form of the canon's centred contrast (`EngineRuntimeBridge.lean`) on the exactly
+settled averages, with the pull toward the reward in the slot the canon calls "minus" and the pull away in "plus".
+In the canon's own use (`CenteredEPRefinesTwoSlotProtectedUpdate`: a loss `L`, minus phase `u + ν L`) the minus
+phase is the pull away from the reward when `L = −R`, so the canon's contrast is minus this term (the slope of the
+expected loss against the slope of the expected reward). True by definition under either labelling. -/
 theorem write_eq_centeredEPContrast (β : ℝ) (a : B → ι → ℝ) (R : ι → ℝ) (n r : ℝ) (K : B → ℝ) (b : B) :
     write β a R n r K b
       = centeredEPContrast n (fun b => gibbsMeanOf β (util a R K n) (a b))

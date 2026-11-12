@@ -1,0 +1,32 @@
+1. write vs finite-difference gradient of C_n
+   n=0.001   max|grad - write| = 2.15e-08   write=[ 0.20642 -0.07751  0.67043]
+   n=0.3     max|grad - write| = 1.63e-11   write=[ 0.21748 -0.08519  0.66376]
+   n=1.0     max|grad - write| = 1.88e-11   write=[ 0.25011 -0.12258  0.64679]
+   n=5.0     max|grad - write| = 1.37e-11   write=[ 0.08916 -0.1069   0.75855]
+   n=50.0    max|grad - write| = 1.17e-11   write=[ 0.03142 -0.06391  0.76452]
+2. bracket vs (1/2n) int_{-n}^{n} <R>_l dl (Simpson, 4001 pts)
+   n=0.3   bracket=-0.5433141080  average=-0.5433141080
+   n=2.0   bracket=-0.9545625009  average=-0.9545625009
+   n=10.0  bracket=-1.1222949787  average=-1.1222949787
+3. bracket - <R>_0 vs beta^2 kappa3 n^2/6
+   n=0.2   diff=-1.011976e-02  pred=-1.018983e-02
+   n=0.1   diff=-2.543146e-03  pred=-2.547457e-03
+   n=0.05  diff=-6.365959e-04  pred=-6.368642e-04
+4. large n: (maxR+minR)/2 = -1.122748
+   n=1     bracket=-0.723854  |reward part of write|=2.259e-01
+   n=10    bracket=-1.122295  |reward part of write|=3.442e-02
+   n=100   bracket=-1.122915  |reward part of write|=3.629e-03
+   n=1000  bracket=-1.122764  |reward part of write|=3.629e-04
+5. ledger, along u(t) = u0 + t u1 at t=0 (finite differences)
+   d<u>/dt fd=0.69925738  formula=0.69925738
+   dS/dt   fd=-0.38367788  formula=-0.38367788
+   Phi = <u> + S/beta: 1.7401788525 vs 1.7401788525
+6. proportional growth at lam != 0 (counterexample to the unqualified atlas wording)
+   dS/dt under K' = K (c=1), lam=1: +0.424405  (positive = entropy rises)
+   same at lam=0:                    -0.424405
+7. dS/dt along the write (lam=0 state), 400 random instances: rises 326, falls 74
+8. one Euler step K + eta*write: C_n change, for growing eta (n=0.6)
+   eta=0.1   dC = +0.048095
+   eta=1.0   dC = +0.384598
+   eta=5.0   dC = -1.113401
+   eta=20.0  dC = -39.626958
