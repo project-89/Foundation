@@ -1,0 +1,45 @@
+============================== 4. smoke on a synthetic S128
+R-C2: the 128-back smoke (no accuracy is read)
+   the run's JSON records depth 128 (asked 128): ok
+   the law file records depth 128: ok
+   the certificate records depth 128: ok
+   the trace's meta [105, 8, 128, 2, 0] (seed, K, depth, per combination, noise tag; asked [105, 8, 128, 2, 0]): ok
+   fillers in the JSON 127 (asked 127): ok
+   per combination 2 (asked 2): ok
+   the law file's checkpoints [1, 2] (asked [1, 2]): ok
+   training presentations 4128: 129 in each of 32 trials, positions 0-128: ok
+   checkpoint 1: readings (16, 768), rows (16, 6) (asked 16 x 768 with no gap, 16 x 6: one evaluation trial per combination): ok
+   checkpoint 2: readings (16, 768), rows (16, 6) (asked 16 x 768 with no gap, 16 x 6: one evaluation trial per combination): ok
+   the recorded configuration is the as-built one (no write_keys, no cycle): ok
+   noise tag 0 (asked 0): ok
+   the certificate's replay identical True: ok
+   the certificate's answer bound holds True: ok
+   largest answer column at each checkpoint ['2.000', '2.000'] (at most 2): ok
+   the physics audit (judge_c6s.py): ok
+R-C2 HOLDS
+
+[PASS] 4a the synthetic S128: R-C2 HOLDS, exit 0
+[PASS] 4a no accuracy printed in smoke mode
+[PASS] 4b smoke altered (meta depth 64): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (JSON depth 64): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (law depth 64): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (certificate depth 64): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (a trial with 128 presentations): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (a repeated position): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (write_keys none recorded): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (replay not identical): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (certificate bound broken): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (answer column 2.5): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (767 reading columns): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (a missing reading): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (a full-size evaluation): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (noise tag 1): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (63 fillers): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (per combination 3): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (one checkpoint): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (in-use mismatch uncorrected): R-C2 FAILS, exit 0
+[PASS] 4b smoke altered (answer bound form rescale): R-C2 FAILS, exit 0
+[PASS] 4c smoke without its certificate: exit 1 (missing)
+[PASS] 4d smoke with an unreadable JSON: exit 1
+
+23 of 23 test expectations met

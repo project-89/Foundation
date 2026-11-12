@@ -1,0 +1,32 @@
+run | training s (120 per combination) | s per P | checkpoint 48 s | checkpoint 96 s | final evaluation s | certificate s | hours, run + certificate
+C64d_105_t0 | 20788 | 173.2 | 6643 | 6172 | 5666 | 1822 | 11.41
+C64d_105_t1 | 20892 | 174.1 | 6116 | 5968 | 5729 | 1985 | 11.30
+C64d_105_t2 | 21014 | 175.1 | 6118 | 5921 | 5820 | 1997 | 11.35
+C64d_106_t0 | 20636 | 172.0 | 6618 | 6094 | 5633 | 1816 | 11.33
+C64d_106_t1 | 20742 | 172.9 | 6109 | 5968 | 5699 | 1969 | 11.25
+C64d_106_t2 | 20643 | 172.0 | 6032 | 5785 | 5897 | 2025 | 11.22
+C64f_1301 | 18006 | 150.1 | 5418 | 5649 | 5418 | 3901 | 10.66
+C64f_1302 | 18041 | 150.3 | 5444 | 5601 | 7710 | 1783 | 10.72
+C64f_1303 | 20998 | 175.0 | 4890 | 5181 | 5827 | 1955 | 10.79
+C64f_1304 | 21070 | 175.6 | 4886 | 5236 | 5957 | 1979 | 10.87
+C64f_1305 | 20869 | 173.9 | 4913 | 5262 | 5905 | 1926 | 10.80
+C64f_1306 | 20885 | 174.0 | 5011 | 5349 | 5970 | 1874 | 10.86
+C64f_1307 | 20361 | 169.7 | 5030 | 5325 | 5829 | 1824 | 10.66
+C64f_1308 | 17727 | 147.7 | 5414 | 7573 | 5629 | 1155 | 10.42
+
+C64d (6 runs, under the 8-worker load): training 20786 s (sd 147), 173.2 s per P, 0.1666 s per training presentation;
+   one evaluation (normal, shuffled, frozen) 5999 s (range 5633-6643), 0.0801 s per evaluation presentation;
+   certificate 1936 s (range 1816-2025); run + certificate 11.31 h (range 11.22-11.41)
+
+128 BACK, scaled by 129/65 = 1.9846 (same per-presentation cost, same load):
+   training to 120 per combination: 41252 s = 11.46 h (344 s per P)
+   each of the three evaluations (48, 96, final): 11906 s = 3.31 h
+   certificate: 3842 s = 1.07 h
+   one run with checkpoints 48 and 96 and the certificate: 22.4 h (range from the six: 22.3-22.7 h)
+   law_test_design's linear fits (training 2.51 D s per P; a checkpoint 92.5 D - 240 s): 20.4 h before the certificate
+
+THE SMOKE (128 back, 2 per combination, checkpoint 1, evaluation 1 per combination): training 688 s, two evaluations 992 s, certificate about 160 s, plus start-up: about 34 min
+   the same smoke with the full evaluation (24 per combination): about 7.9 h
+THE SHORT RUNS (4 back, 6 per combination, no checkpoint, no certificate): about 9 min each
+
+WORKER-HOURS: six as built + two lever = 8 x 22.4 = 180; with the smoke and the two short runs about 181

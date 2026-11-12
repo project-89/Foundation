@@ -1,0 +1,45 @@
+distinct filler cues in the window (trial 0) and filler homes (distinct winners at filler positions), by run:
+  C64d_105_t0    D 64 distinct 16 filler-homes  16
+  C64d_105_t1    D 64 distinct 16 filler-homes  17
+  C64d_105_t2    D 64 distinct 16 filler-homes  19
+  C64d_106_t0    D 64 distinct 15 filler-homes  15
+  C64d_106_t1    D 64 distinct 15 filler-homes  18
+  C64d_106_t2    D 64 distinct 15 filler-homes  17
+  C64f_1301      D 64 distinct 16 filler-homes  18
+  C64f_1302      D 64 distinct 15 filler-homes  15
+  C64f_1303      D 64 distinct 16 filler-homes  16
+  C64f_1304      D 64 distinct 16 filler-homes  16
+  C64f_1305      D 64 distinct 16 filler-homes  17
+  C64f_1306      D 64 distinct 16 filler-homes  19
+  C64f_1307      D 64 distinct 15 filler-homes  19
+  C64f_1308      D 64 distinct 16 filler-homes  17
+  L16_105_t0     D 16 distinct  9 filler-homes  10
+  L16_105_t1     D 16 distinct  9 filler-homes  10
+  L16_105_t2     D 16 distinct  9 filler-homes  10
+  L16_106_t0     D 16 distinct 12 filler-homes  12
+  L16_106_t1     D 16 distinct 12 filler-homes  12
+  L16_106_t2     D 16 distinct 12 filler-homes  14
+  L24_105_t0     D 24 distinct 13 filler-homes  13
+  L24_105_t1     D 24 distinct 13 filler-homes  14
+  L24_105_t2     D 24 distinct 13 filler-homes  14
+  L24_106_t0     D 24 distinct 13 filler-homes  16
+  L24_106_t1     D 24 distinct 13 filler-homes  15
+  L24_106_t2     D 24 distinct 13 filler-homes  15
+  L32_105_t0     D 32 distinct 16 filler-homes  20
+  L32_105_t1     D 32 distinct 16 filler-homes  18
+  L32_105_t2     D 32 distinct 16 filler-homes  20
+  L32_106_t0     D 32 distinct 14 filler-homes  16
+  L32_106_t1     D 32 distinct 14 filler-homes  16
+  L32_106_t2     D 32 distinct 14 filler-homes  18
+
+cell P | band power share w_b (b=0..5) | between-context share by band (sums to s2) | s2
+C64d 48 | 0.169 0.166 0.168 0.161 0.162 0.174 | 0.0001 0.0001 0.0002 0.0004 0.0489 0.0307 | 0.0805  within-band share b4 0.302 b5 0.177
+C64f 48 | 0.166 0.166 0.169 0.165 0.163 0.171 | 0.0001 0.0002 0.0003 0.0005 0.0413 0.0337 | 0.0760  within-band share b4 0.253 b5 0.197
+C64d 96 | 0.168 0.165 0.167 0.160 0.164 0.176 | 0.0001 0.0001 0.0002 0.0005 0.0426 0.0239 | 0.0674  within-band share b4 0.260 b5 0.136
+C64f 96 | 0.164 0.165 0.168 0.164 0.164 0.174 | 0.0001 0.0002 0.0003 0.0004 0.0364 0.0260 | 0.0633  within-band share b4 0.222 b5 0.149
+L16 48 | 0.171 0.144 0.152 0.169 0.180 0.184 | 0.0001 0.0003 0.0226 0.0507 0.0224 0.0074 | 0.1035  within-band share b4 0.125 b5 0.040
+L16 96 | 0.169 0.143 0.152 0.170 0.181 0.184 | 0.0001 0.0003 0.0202 0.0423 0.0179 0.0063 | 0.0871  within-band share b4 0.099 b5 0.034
+L24 48 | 0.166 0.159 0.158 0.163 0.174 0.180 | 0.0001 0.0002 0.0008 0.0426 0.0322 0.0113 | 0.0873  within-band share b4 0.185 b5 0.063
+L24 96 | 0.164 0.158 0.157 0.164 0.176 0.181 | 0.0001 0.0002 0.0007 0.0384 0.0262 0.0093 | 0.0749  within-band share b4 0.149 b5 0.051
+L32 48 | 0.171 0.150 0.158 0.162 0.176 0.183 | 0.0002 0.0006 0.0005 0.0319 0.0401 0.0155 | 0.0887  within-band share b4 0.228 b5 0.085
+L32 96 | 0.170 0.149 0.156 0.163 0.177 0.184 | 0.0002 0.0005 0.0005 0.0303 0.0336 0.0127 | 0.0779  within-band share b4 0.190 b5 0.069

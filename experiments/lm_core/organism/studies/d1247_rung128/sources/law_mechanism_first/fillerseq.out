@@ -1,0 +1,27 @@
+seed  D: distinct, busiest filler per trial, mean per distinct filler
+105 D16: 9, 3, 1.67 | D24: 13, 4, 1.77 | D32: 16, 4, 1.94 | D64: 16, 7, 3.94 | D128: 16, 12, 7.94 | D256: 16, 23, 15.94
+106 D16: 12, 2, 1.25 | D24: 13, 3, 1.77 | D32: 14, 3, 2.21 | D64: 15, 8, 4.20 | D128: 16, 15, 7.94 | D256: 16, 22, 15.94
+1301 D16: 11, 2, 1.36 | D24: 11, 3, 2.09 | D32: 11, 4, 2.82 | D64: 16, 8, 3.94 | D128: 16, 12, 7.94 | D256: 16, 22, 15.94
+1302 D16: 9, 4, 1.67 | D24: 13, 4, 1.77 | D32: 15, 5, 2.07 | D64: 15, 9, 4.20 | D128: 16, 12, 7.94 | D256: 16, 20, 15.94
+1303 D16: 10, 3, 1.50 | D24: 13, 4, 1.77 | D32: 14, 6, 2.21 | D64: 16, 8, 3.94 | D128: 16, 13, 7.94 | D256: 16, 27, 15.94
+1304 D16: 9, 3, 1.67 | D24: 12, 3, 1.92 | D32: 13, 4, 2.38 | D64: 16, 6, 3.94 | D128: 16, 13, 7.94 | D256: 16, 23, 15.94
+1305 D16: 11, 3, 1.36 | D24: 12, 4, 1.92 | D32: 13, 4, 2.38 | D64: 16, 6, 3.94 | D128: 16, 10, 7.94 | D256: 16, 21, 15.94
+1306 D16: 12, 2, 1.25 | D24: 14, 3, 1.64 | D32: 15, 4, 2.07 | D64: 16, 9, 3.94 | D128: 16, 12, 7.94 | D256: 16, 21, 15.94
+1307 D16: 12, 3, 1.25 | D24: 15, 4, 1.53 | D32: 15, 4, 2.07 | D64: 15, 8, 4.20 | D128: 16, 13, 7.94 | D256: 16, 24, 15.94
+1308 D16: 10, 3, 1.50 | D24: 12, 3, 1.92 | D32: 14, 4, 2.21 | D64: 16, 6, 3.94 | D128: 16, 12, 7.94 | D256: 16, 24, 15.94
+
+D32 P48: mean hearings per distinct filler = 16*P*(D-1)/V = 1,587
+D32 P96: mean hearings per distinct filler = 16*P*(D-1)/V = 3,174
+D32 P108: mean hearings per distinct filler = 16*P*(D-1)/V = 3,571
+D32 P120: mean hearings per distinct filler = 16*P*(D-1)/V = 3,968
+D32 P160: mean hearings per distinct filler = 16*P*(D-1)/V = 5,291
+D64 P48: mean hearings per distinct filler = 16*P*(D-1)/V = 3,122
+D64 P96: mean hearings per distinct filler = 16*P*(D-1)/V = 6,243
+D64 P108: mean hearings per distinct filler = 16*P*(D-1)/V = 7,023
+D64 P120: mean hearings per distinct filler = 16*P*(D-1)/V = 7,804
+D64 P160: mean hearings per distinct filler = 16*P*(D-1)/V = 10,405
+D128 P48: mean hearings per distinct filler = 16*P*(D-1)/V = 6,096
+D128 P96: mean hearings per distinct filler = 16*P*(D-1)/V = 12,192
+D128 P108: mean hearings per distinct filler = 16*P*(D-1)/V = 13,716
+D128 P120: mean hearings per distinct filler = 16*P*(D-1)/V = 15,240
+D128 P160: mean hearings per distinct filler = 16*P*(D-1)/V = 20,320

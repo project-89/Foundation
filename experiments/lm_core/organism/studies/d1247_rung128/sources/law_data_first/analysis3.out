@@ -1,0 +1,19 @@
+1. paired step c(128) - c(64), joint fit (ladder + C64d), 90% intervals
+  F0: step +0.000, fit-only 90% [+0.000, +0.000]; measured mean of 8 paired seeds 90% [-0.168, +0.142]; measured mean of 12 paired seeds 90% [-0.131, +0.123]
+  F1: step +0.236, fit-only 90% [+0.178, +0.291]; measured mean of 8 paired seeds 90% [+0.074, +0.412]; measured mean of 12 paired seeds 90% [+0.080, +0.374]
+  F2: step +0.196, fit-only 90% [+0.160, +0.230]; measured mean of 8 paired seeds 90% [+0.007, +0.368]; measured mean of 12 paired seeds 90% [+0.069, +0.332]
+  F3: step +0.426, fit-only 90% [+0.334, +0.501]; measured mean of 8 paired seeds 90% [+0.206, +0.588]; measured mean of 12 paired seeds 90% [+0.257, +0.574]
+  F4: step +0.085, fit-only 90% [+0.065, +0.105]; measured mean of 8 paired seeds 90% [-0.071, +0.254]; measured mean of 12 paired seeds 90% [-0.036, +0.231]
+
+2. in-domain replication on new fresh seeds: per-seed steps from the development cells' free shifts
+  c(32) - c(16) = +0.439; with 8 new paired seeds, 90% [+0.170, +0.755]
+  c(32) - c(16) = +0.439; with 12 new paired seeds, 90% [+0.169, +0.773]
+  c(64) - c(32) = +0.047; with 8 new paired seeds, 90% [-0.215, +0.301]
+  c(64) - c(32) = +0.047; with 12 new paired seeds, 90% [-0.221, +0.303]
+
+3. closed-form wear at 128 back (law + forecast calibration; an overstatement above 14,000 hearings)
+  cue played 4 times a trial: P48: hearings 2,918, clean 0.964, fails 0.000; P96: hearings 5,837, clean 0.932, fails 0.005; P120: hearings 7,296, clean 0.918, fails 0.017; P160: hearings 9,728, clean 0.894, fails 0.064
+  cue played 8 times a trial: P48: hearings 5,837, clean 0.932, fails 0.005; P96: hearings 11,674, clean 0.877, fails 0.131; P120: hearings 14,592, clean 0.853, fails 0.269; P160: hearings 19,456, clean 0.816, fails 0.525
+  cue played 12 times a trial: P48: hearings 8,755, clean 0.903, fails 0.040; P96: hearings 17,510, clean 0.830, fails 0.426; P120: hearings 21,888, clean 0.800, fails 0.635; P160: hearings 29,184, clean 0.756, fails 0.851
+  cue played 16 times a trial: P48: hearings 11,674, clean 0.877, fails 0.131; P96: hearings 23,347, clean 0.790, fails 0.692; P120: hearings 29,184, clean 0.756, fails 0.851; P160: hearings 38,912, clean 0.707, fails 0.959
+  (32 back: 31 filler plays a trial, busiest cue 4; 64 back: 63 plays, busiest 6-9 (11.225 forecast table); 128 back: 127 plays over 16 filler cues, mean 7.9 a cue)

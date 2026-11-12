@@ -1,0 +1,130 @@
+=== A. THE JUDGE'S FIT REPRODUCED (soft ladder, 18 runs, all valid checkpoints) ===
+A 1.000  k 3.252  c 5.536  beta 0.439  chi2 6.06 on 11 dof (chi2/dof 0.55)
+acc(64, 48/96/120) = 0.350 / 0.696 / 0.814
+A and k are FIXED below at A 1.0000, k 3.2519
+
+=== B. CELL MEANS BY RUNG (mean, sd, n) ===
+ladder D16: P24 0.357 sd 0.055 n6; P48 0.611 sd 0.090 n6; P96 0.943 sd 0.049 n6; P160 0.986 sd 0.007 n6; P256 0.994 sd 0.004 n6
+    seed 105: P24 0.386; P48 0.677; P96 0.970; P160 0.982; P256 0.996
+    seed 106: P24 0.327; P48 0.544; P96 0.915; P160 0.990; P256 0.992
+ladder D24: P24 0.299 sd 0.028 n6; P48 0.525 sd 0.100 n6; P96 0.873 sd 0.117 n6; P160 0.987 sd 0.006 n6; P256 0.994 sd 0.005 n6
+    seed 105: P24 0.276; P48 0.580; P96 0.964; P160 0.984; P256 0.990
+    seed 106: P24 0.321; P48 0.470; P96 0.782; P160 0.990; P256 0.998
+ladder D32: P24 0.301 sd 0.050 n6; P48 0.454 sd 0.073 n6; P96 0.830 sd 0.108 n6; P160 0.977 sd 0.019 n6; P256 0.995 sd 0.002 n6
+    seed 105: P24 0.338; P48 0.501; P96 0.906; P160 0.988; P256 0.997
+    seed 106: P24 0.265; P48 0.407; P96 0.753; P160 0.966; P256 0.994
+HZ32 t3+t4 (new paths, 32 back): P24 0.279 sd 0.023 n4; P48 0.524 sd 0.156 n4; P96 0.872 sd 0.079 n4; P160 0.973 sd 0.022 n4; P256 0.970 sd 0.029 n4
+    seed 105: P24 0.288; P48 0.641; P96 0.928; P160 0.986; P256 0.986
+    seed 106: P24 0.270; P48 0.408; P96 0.816; P160 0.960; P256 0.954
+C64d (64 back, seeds 105-106): P48 0.466 sd 0.130 n6; P96 0.810 sd 0.095 n6; P120 0.916 sd 0.041 n6
+    seed 105: P48 0.538; P96 0.858; P120 0.919
+    seed 106: P48 0.394; P96 0.762; P120 0.912
+C64f (64 back, fresh 1301-1308): P48 0.354 sd 0.075 n8; P96 0.736 sd 0.112 n8; P120 0.852 sd 0.109 n8
+
+=== C. 32 BACK ON NEW NOISE PATHS (HZ32 t3, t4) AGAINST THE LADDER FIT (no line; t3's first three checkpoints were read by the 11.215 re-read) ===
+P24: 4 runs mean 0.279 (se 0.012); fit 0.281; diff -0.003
+P48: 4 runs mean 0.524 (se 0.078); fit 0.470; diff +0.054
+P96: 4 runs mean 0.872 (se 0.039); fit 0.849; diff +0.024
+P160: 4 runs mean 0.973 (se 0.011); fit 0.966; diff +0.007
+P256: 4 runs mean 0.970 (se 0.014); fit 0.992; diff -0.022
+
+=== D. MEASURED COVARIATES BY DEPTH (link tables; mean over runs) ===
+D 16: P24: s2 0.1241 x_read 0.00815 ratio 0.920 slots 38.0 | P48: s2 0.1035 x_read 0.00646 ratio 0.874 slots 47.5 | P96: s2 0.0871 x_read 0.00518 ratio 0.831 slots 57.8 | P160: s2 0.0854 x_read 0.00508 ratio 0.830 slots 59.7 | P256: s2 0.0868 x_read 0.00505 ratio 0.814 slots 60.2
+D 24: P24: s2 0.1074 x_read 0.00660 ratio 0.858 slots 41.7 | P48: s2 0.0873 x_read 0.00538 ratio 0.861 slots 52.2 | P96: s2 0.0749 x_read 0.00442 ratio 0.825 slots 64.0 | P160: s2 0.0753 x_read 0.00447 ratio 0.830 slots 65.2 | P256: s2 0.0766 x_read 0.00450 ratio 0.821 slots 67.2
+D 32: P24: s2 0.1051 x_read 0.00641 ratio 0.852 slots 44.3 | P48: s2 0.0887 x_read 0.00546 ratio 0.860 slots 55.7 | P96: s2 0.0779 x_read 0.00465 ratio 0.836 slots 66.7 | P160: s2 0.0746 x_read 0.00448 ratio 0.840 slots 70.7 | P256: s2 0.0760 x_read 0.00450 ratio 0.827 slots 72.2
+D 64d: P48: s2 0.0805 x_read 0.00554 ratio 0.963 slots 53.5 | P96: s2 0.0674 x_read 0.00437 ratio 0.907 slots 66.2 | P120: s2 0.0670 x_read 0.00420 ratio 0.876 slots 69.2
+D 64f: P48: s2 0.0760 x_read 0.00539 ratio 0.994 slots 54.5 | P96: s2 0.0633 x_read 0.00422 ratio 0.934 slots 66.4 | P120: s2 0.0608 x_read 0.00391 ratio 0.898 slots 72.4
+F5/F6 covariates (mean of P48 and P96): s2 D16 0.0953, D24 0.0811, D32 0.0833, D64 0.0739; x_read D16 0.00582, D24 0.00490, D32 0.00506, D64 0.00496
+  implied log2 P50 shift over D16 (F5, from s2): D16 +0.000, D24 +0.232, D32 +0.194, D64 +0.366
+  implied log2 P50 shift over D16 (F6, from x_read): D16 +0.000, D24 +0.249, D32 +0.203, D64 +0.231
+
+=== E. FREE SHIFT PER CELL (c = log2 P50 at A, k fixed), with bootstrap se over runs ===
+D16   seeds both: c 5.535 (se 0.114); P50 46.4; P*(0.80) 63.3; per-run c 5.24, 5.57, 5.42, 5.77, 5.67, 5.86
+D16   seeds 105 : c 5.343 (se 0.106); P50 40.6; P*(0.80) 55.4; per-run c 5.24, 5.57, 5.42
+D16   seeds 106 : c 5.757 (se 0.049); P50 54.1; P*(0.80) 73.8; per-run c 5.77, 5.67, 5.86
+D24   seeds both: c 5.794 (se 0.051); P50 55.5; P*(0.80) 75.7; per-run c 5.59, 5.80, 5.61, 6.08, 5.88, 6.24
+D24   seeds 105 : c 5.638 (se 0.025); P50 49.8; P*(0.80) 67.9; per-run c 5.59, 5.80, 5.61
+D24   seeds 106 : c 5.852 (se 0.117); P50 57.8; P*(0.80) 78.8; per-run c 6.08, 5.88, 6.24
+D32   seeds both: c 5.974 (se 0.093); P50 62.9; P*(0.80) 85.8; per-run c 5.91, 5.87, 5.70, 5.96, 6.32, 6.40
+D32   seeds 105 : c 5.789 (se 0.068); P50 55.3; P*(0.80) 75.5; per-run c 5.91, 5.87, 5.70
+D32   seeds 106 : c 6.158 (se 0.112); P50 71.4; P*(0.80) 97.5; per-run c 5.96, 6.32, 6.40
+HZ32  seeds both: c 5.914 (se 0.135); P50 60.3; P*(0.80) 82.3; per-run c 5.71, 5.47, 6.30, 5.94
+HZ32  seeds 105 : c 5.640 (se 0.000); P50 49.9; P*(0.80) 68.1; per-run c 5.71, 5.47
+HZ32  seeds 106 : c 6.114 (se 0.000); P50 69.2; P*(0.80) 94.5; per-run c 6.30, 5.94
+C64d  seeds both: c 6.022 (se 0.094); P50 65.0; P*(0.80) 88.7; per-run c 5.83, 6.18, 5.50, 5.92, 6.30, 6.30
+C64d  seeds 105 : c 5.928 (se 0.103); P50 60.9; P*(0.80) 83.1; per-run c 5.83, 6.18, 5.50
+C64d  seeds 106 : c 6.182 (se 0.105); P50 72.6; P*(0.80) 99.1; per-run c 5.92, 6.30, 6.30
+C64f  seeds both: c 6.332 (se 0.098); P50 80.6; P*(0.80) 110.0; per-run c 5.99, 6.52, 6.35, 6.41, 6.09, 6.57, 5.91, 6.67
+  restricted to P48 and P96 (like for like):
+    D16: c 5.582; seed 105 c 5.392; seed 106 c 5.770
+    D24: c 5.838; seed 105 c 5.561; seed 106 c 6.092
+    D32: c 6.027; seed 105 c 5.843; seed 106 c 6.213
+    HZ32: c 5.860; seed 105 c 5.563; seed 106 c 6.110
+    C64d: c 6.061; seed 105 c 5.844; seed 106 c 6.241
+    C64f: c 6.347
+  local exponents (shift per doubling of depth), pooled seeds / seed 105 / seed 106:
+    16->24: +0.443 (se 0.213) / +0.504 (se 0.185) / +0.162 (se 0.216)
+    24->32: +0.434 (se 0.255) / +0.366 (se 0.174) / +0.737 (se 0.390)
+    16->32: +0.439 (se 0.147) / +0.446 (se 0.125) / +0.401 (se 0.123)
+    32->64: +0.047 (se 0.132) / +0.138 (se 0.123) / +0.024 (se 0.154)
+
+=== F. THE FORMS ===
+F0: LADDER ONLY q [5.767] chi2 29.03/14 = 2.07; predicts C64d P48/96/120 0.549/0.898/0.947 against 0.466/0.810/0.916 (z -1.6, -2.3, -1.8; chi2 of the 3 cells 10.9)
+    JOINT (ladder + C64d) q [5.81] chi2 38.40/17 = 2.26; c(64) 5.810; C64d z -1.2, -2.0, -1.5; largest ladder |z| 2.8; SURVIVES False
+    C64f (fresh) at P48/96/120: 0.354/0.736/0.852 against the joint form's 0.532/0.889/0.942
+F1: LADDER ONLY q [5.536, 0.439] chi2 6.06/13 = 0.47; predicts C64d P48/96/120 0.350/0.696/0.814 against 0.466/0.810/0.916 (z +2.2, +2.9, +6.0; chi2 of the 3 cells 49.7)
+    JOINT (ladder + C64d) q [5.621, 0.236] chi2 12.95/16 = 0.81; c(64) 6.092; C64d z +0.7, -0.1, +1.1; largest ladder |z| 2.0; SURVIVES True
+    C64f (fresh) at P48/96/120: 0.354/0.736/0.852 against the joint form's 0.431/0.814/0.897
+F2: LADDER ONLY q [5.532, 0.354] chi2 6.08/13 = 0.47; predicts C64d P48/96/120 0.374/0.740/0.847 against 0.466/0.810/0.916 (z +1.7, +1.8, +4.1; chi2 of the 3 cells 23.1)
+    JOINT (ladder + C64d) q [5.6, 0.205] chi2 11.63/16 = 0.73; c(64) 6.095; C64d z +0.7, -0.1, +1.2; largest ladder |z| 1.9; SURVIVES True
+    C64f (fresh) at P48/96/120: 0.354/0.736/0.852 against the joint form's 0.430/0.813/0.896
+F3: LADDER ONLY q [5.541, 0.357] chi2 6.13/13 = 0.47; predicts C64d P48/96/120 0.320/0.622/0.753 against 0.466/0.810/0.916 (z +2.8, +4.9, +9.7; chi2 of the 3 cells 124.6)
+    JOINT (ladder + C64d) q [5.665, 0.116] chi2 17.59/16 = 1.10; c(64) 6.094; C64d z +0.7, -0.1, +1.1; largest ladder |z| 2.5; SURVIVES True
+    C64f (fresh) at P48/96/120: 0.354/0.736/0.852 against the joint form's 0.431/0.813/0.896
+F4: LADDER ONLY q [5.528, 0.866] chi2 6.21/13 = 0.48; predicts C64d P48/96/120 0.406/0.786/0.878 against 0.466/0.810/0.916 (z +1.1, +0.6, +2.2; chi2 of the 3 cells 6.6)
+    JOINT (ladder + C64d) q [5.563, 0.681] chi2 8.60/16 = 0.54; c(64) 6.074; C64d z +0.5, -0.3, +0.9; largest ladder |z| 1.4; SURVIVES True
+    C64f (fresh) at P48/96/120: 0.354/0.736/0.852 against the joint form's 0.437/0.820/0.901
+F5: LADDER ONLY q [5.632] chi2 14.36/14 = 1.03; predicts C64d P48/96/120 0.462/0.842/0.914 against 0.466/0.810/0.916 (z +0.1, -0.8, +0.1; chi2 of the 3 cells 0.7)
+    JOINT (ladder + C64d) q [5.638] chi2 15.04/17 = 0.88; c(64) 6.004; C64d z +0.1, -0.8, +0.1; largest ladder |z| 2.3; SURVIVES True
+    C64f (fresh) at P48/96/120: 0.354/0.736/0.852 against the joint form's 0.460/0.841/0.913
+F6: LADDER ONLY q [5.624] chi2 14.16/14 = 1.01; predicts C64d P48/96/120 0.514/0.879/0.936 against 0.466/0.810/0.916 (z -0.9, -1.8, -1.2; chi2 of the 3 cells 5.4)
+    JOINT (ladder + C64d) q [5.658] chi2 18.64/17 = 1.10; c(64) 5.889; C64d z -0.7, -1.6, -0.9; largest ladder |z| 2.0; SURVIVES True
+    C64f (fresh) at P48/96/120: 0.354/0.736/0.852 against the joint form's 0.501/0.871/0.931
+
+  per seed (3 runs a cell; the joint fit on that seed's ladder + its C64d cells):
+  seed 105 F0: ladder-only chi2/dof 2.92, predicts C64d 0.615/0.925/0.962 against 0.538/0.858/0.919; joint chi2/dof 2.86, C64d z -0.9, -1.0, -3.8
+  seed 105 F1: ladder-only chi2/dof 1.57, predicts C64d 0.386/0.759/0.861 against 0.538/0.858/0.919; joint chi2/dof 1.54, C64d z +1.1, +0.3, +0.7
+  seed 105 F2: ladder-only chi2/dof 1.56, predicts C64d 0.417/0.799/0.887 against 0.538/0.858/0.919; joint chi2/dof 1.45, C64d z +1.1, +0.3, +0.7
+  seed 105 F3: ladder-only chi2/dof 1.60, predicts C64d 0.347/0.690/0.809 against 0.538/0.858/0.919; joint chi2/dof 1.79, C64d z +1.2, +0.4, +1.0
+  seed 105 F4: ladder-only chi2/dof 1.56, predicts C64d 0.458/0.839/0.912 against 0.538/0.858/0.919; joint chi2/dof 1.33, C64d z +0.9, +0.1, -0.0
+  seed 105 F5: ladder-only chi2/dof 1.98, predicts C64d 0.530/0.888/0.941 against 0.538/0.858/0.919; joint chi2/dof 1.73, C64d z +0.2, -0.4, -1.9
+  seed 105 F6: ladder-only chi2/dof 1.98, predicts C64d 0.589/0.915/0.956 against 0.538/0.858/0.919; joint chi2/dof 1.95, C64d z -0.6, -0.9, -3.3
+  seed 106 F0: ladder-only chi2/dof 2.16, predicts C64d 0.505/0.873/0.933 against 0.394/0.762/0.912; joint chi2/dof 2.41, C64d z -1.6, -2.6, -0.4
+  seed 106 F1: ladder-only chi2/dof 0.94, predicts C64d 0.334/0.658/0.784 against 0.394/0.762/0.912; joint chi2/dof 1.06, C64d z +0.1, +0.0, +1.4
+  seed 106 F2: ladder-only chi2/dof 0.96, predicts C64d 0.350/0.695/0.813 against 0.394/0.762/0.912; joint chi2/dof 1.02, C64d z +0.1, +0.0, +1.4
+  seed 106 F3: ladder-only chi2/dof 0.92, predicts C64d 0.308/0.583/0.717 against 0.394/0.762/0.912; joint chi2/dof 1.26, C64d z +0.2, +0.1, +1.5
+  seed 106 F4: ladder-only chi2/dof 0.99, predicts C64d 0.375/0.742/0.848 against 0.394/0.762/0.912; joint chi2/dof 0.93, C64d z -0.0, -0.2, +1.2
+  seed 106 F5: ladder-only chi2/dof 1.34, predicts C64d 0.411/0.792/0.882 against 0.394/0.762/0.912; joint chi2/dof 1.18, C64d z -0.3, -0.7, +0.9
+  seed 106 F6: ladder-only chi2/dof 1.33, predicts C64d 0.454/0.835/0.910 against 0.394/0.762/0.912; joint chi2/dof 1.34, C64d z -0.9, -1.7, +0.2
+
+=== G. WHAT A NEXT RUNG WOULD READ (surviving forms, joint fit; dev-seed level) ===
+F0 (survives False): D48: P50 56, P*(0.80) 77, acc@96 0.889, @120 0.942, @160 0.976 | D96: P50 56, P*(0.80) 77, acc@96 0.889, @120 0.942, @160 0.976 | D128: P50 56, P*(0.80) 77, acc@96 0.889, @120 0.942, @160 0.976 | D256: P50 56, P*(0.80) 77, acc@96 0.889, @120 0.942, @160 0.976
+F1 (survives True): D48: P50 64, P*(0.80) 87, acc@96 0.843, @120 0.915, @160 0.964 | D96: P50 75, P*(0.80) 102, acc@96 0.767, @120 0.866, @160 0.941 | D128: P50 80, P*(0.80) 110, acc@96 0.731, @120 0.840, @160 0.928 | D256: P50 95, P*(0.80) 129, acc@96 0.634, @120 0.763, @160 0.885
+F2 (survives True): D48: P50 64, P*(0.80) 88, acc@96 0.840, @120 0.913, @160 0.963 | D96: P50 74, P*(0.80) 101, acc@96 0.774, @120 0.870, @160 0.943 | D128: P50 78, P*(0.80) 107, acc@96 0.745, @120 0.850, @160 0.933 | D256: P50 88, P*(0.80) 120, acc@96 0.676, @120 0.798, @160 0.905
+F3 (survives True): D48: P50 62, P*(0.80) 85, acc@96 0.851, @120 0.920, @160 0.966 | D96: P50 80, P*(0.80) 109, acc@96 0.733, @120 0.841, @160 0.929 | D128: P50 92, P*(0.80) 125, acc@96 0.652, @120 0.779, @160 0.894 | D256: P50 139, P*(0.80) 189, acc@96 0.424, @120 0.538, @160 0.710
+F4 (survives True): D48: P50 65, P*(0.80) 88, acc@96 0.837, @120 0.911, @160 0.962 | D96: P50 70, P*(0.80) 96, acc@96 0.802, @120 0.889, @160 0.952 | D128: P50 71, P*(0.80) 98, acc@96 0.792, @120 0.883, @160 0.949 | D256: P50 74, P*(0.80) 100, acc@96 0.778, @120 0.873, @160 0.944
+F5 (survives True): 
+F6 (survives True): 
+
+=== H. FRESH-SEED ANCHOR FOR A 128-BACK RUNG (bootstrap over C64f runs and over the joint fit's units) ===
+F1: c(128) - c(64) = +0.236; C128f mean of 8 fresh seeds: P96 0.632 [0.540, 0.735]; P120 0.762 [0.666, 0.850]; P160 0.884 [0.808, 0.959]
+F2: c(128) - c(64) = +0.196; C128f mean of 8 fresh seeds: P96 0.649 [0.557, 0.764]; P120 0.776 [0.688, 0.868]; P160 0.893 [0.814, 0.961]
+F4: c(128) - c(64) = +0.085; C128f mean of 8 fresh seeds: P96 0.695 [0.606, 0.797]; P120 0.813 [0.738, 0.898]; P160 0.914 [0.843, 0.984]
+F0: c(128) - c(64) = +0.000; C128f mean of 8 fresh seeds: P96 0.729 [0.640, 0.819]; P120 0.839 [0.755, 0.917]; P160 0.927 [0.852, 0.993]
+
+(paired design) the same forms as a per-seed difference c(128) - c(64), and the accuracy gap at P96 / P120 for a seed at C64f's mean shift:
+  F0: delta c +0.000; acc(64) - acc(128) at P96 +0.000, at P120 +0.000
+  F1: delta c +0.236; acc(64) - acc(128) at P96 +0.097, at P120 +0.077
+  F2: delta c +0.196; acc(64) - acc(128) at P96 +0.080, at P120 +0.063
+  F3: delta c +0.426; acc(64) - acc(128) at P96 +0.176, at P120 +0.152
+  F4: delta c +0.085; acc(64) - acc(128) at P96 +0.034, at P120 +0.026

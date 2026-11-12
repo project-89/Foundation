@@ -1,0 +1,31 @@
+ladder cells (D, P): mean (n): (16,24) 0.357 (6); (16,48) 0.611 (6); (16,96) 0.943 (6); (16,160) 0.986 (6); (16,256) 0.994 (6); (24,24) 0.299 (6); (24,48) 0.525 (6); (24,96) 0.873 (6); (24,160) 0.987 (6); (24,256) 0.994 (6); (32,24) 0.301 (6); (32,48) 0.454 (6); (32,96) 0.830 (6); (32,160) 0.977 (6); (32,256) 0.995 (6)
+invalid checkpoints: []
+
+A. THE 11.215 SOFT-LADDER FIT (judge_1214 method; DESIGN 23306 says A 1.000, k 3.25, c 5.54, beta 0.439, chi2/dof 0.55, P*(128) 158 [123, 203]):
+   A 1.0000 k 3.2519 c 5.5357 beta 0.4394; chi2 6.056 on 11 dof (0.55)
+   P*(64; 0.80) = 116.4;  acc at (64, P48 / P96 / P120 / P160) = 0.350 / 0.696 / 0.814 / 0.914
+   P*(128; 0.80) = 157.9;  acc at (128, P48 / P96 / P120 / P160) = 0.291 / 0.515 / 0.647 / 0.806
+   bootstrap (2000 over (seed, tag)): beta 90% [0.296, 0.594] (DESIGN: 0.296-0.594)
+   P*(64; 0.80) 90% [100, 137]
+   P*(128; 0.80) 90% [123, 203]
+   run sd (judge_1214's sd_run over the domain cells) 0.0619 (DESIGN 23341: 0.062)
+   OLD FIT at (64, P120): mean of 6 predicted 0.814, 90% interval [0.730, 0.899] (curve-only 90% [0.728, 0.876])  <- check against 11.215's committed [0.730, 0.899]
+   OLD FIT at (128, P48): mean of 6 predicted 0.291, 90% interval [0.235, 0.346] (curve-only 90% [0.266, 0.339])
+   OLD FIT at (128, P96): mean of 6 predicted 0.515, 90% interval [0.371, 0.659] (curve-only 90% [0.389, 0.665])
+   OLD FIT at (128, P120): mean of 6 predicted 0.647, 90% interval [0.493, 0.802] (curve-only 90% [0.493, 0.790])
+
+B. F1, THE POWER LAW REFITTED ON 16-64 BACK (ladder + C64d; A 1.0000 and k 3.2519 fixed; law_data_first analysis.py / analysis2.py section 3; reported: b 0.236, c(128) 6.328, P* 110, P120 0.840 [0.749, 0.916])
+   c0 5.6205, b 0.2358; chi2/dof 0.81 (16 dof); c(64) 6.092, c(128) 6.328; P*(128) 109.7
+   acc at 128 back, P48 / P96 / P120 / P160: 0.368 / 0.731 / 0.840 / 0.928
+   bootstrap 90% (400 over units, plus the new cell's run sampling, as analysis2.py): P48 [0.295, 0.456]; P96 [0.627, 0.817]; P120 [0.749, 0.922]; P160 [0.880, 0.966]
+   b 90% [0.179, 0.286] (law_data_first: fit-only 0.178-0.291)
+
+C. THE BAND MODEL (law_mechanism_first predict128.py: C64d's own shift, A 1, k 3.25 unweighted, then the x_read ratio 64 -> 128 as a budget factor; reported 0.861 central, 0.814 low, 0.902 high at P120)
+   C64d shift (unweighted, A 1, k 3.25): 6.032 (predict128.out: 6.032)
+   central: x_read ratio 0.860, shift +0.218: P*(128) 103.9; acc P48 0.387, P96 0.760, P120 0.861
+   low (costly): x_read ratio 0.768, shift +0.382: P*(128) 116.4; acc P48 0.350, P96 0.696, P120 0.814
+   high (cheap): x_read ratio 0.978, shift +0.031: P*(128) 91.3; acc P48 0.440, P96 0.823, P120 0.902
+
+D. THE SHIFT STEP 64 -> 128 PREDICTED BY EACH (log2 units of the half-way budget, per doubling)
+   old fit: beta 0.439 per doubling; F1: b 0.236; band model: +0.218 central [+0.031, +0.382] (predict128.out); F4 saturating +0.085, F0 0 (law_data_first.md:273)
+   free shift of C64d (A 1.0000, k 3.2519, weights n/var floored 0.03^2): 6.022 (law_data_first.md:141: 6.022)

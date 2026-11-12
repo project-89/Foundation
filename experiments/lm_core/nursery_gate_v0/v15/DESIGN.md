@@ -28349,3 +28349,276 @@ searched; the envelope theorem and Schur complements are standard, and no novelt
 
 **Who has read this.** A worker wrote and compiled the file. The kernel checks its proofs. I read the header and
 the main statements and integrated it. No second reader has checked that the prose fits the statements.
+
+## 11.247 THE 128-BACK RUNG (preregistered 02:03, 2026-11-12, before any of its runs exists): the stage-2 depth law one octave past 64 back, on seeds 105 and 106 with three noise paths, against three competing predictions, with a LAW tier and a BOUND tier
+
+A worker drafted this entry; a number taken from a report or the record carries its source in brackets. Source keys:
+- [D n] is `v15/DESIGN.md` line n.
+- [LDF n] is `studies/d1247_rung128/sources/law_data_first.md` line n. [LDF a2 §k] is section k of `law_data_first/analysis2.out`.
+- [LMF n] is `studies/d1247_rung128/sources/law_mechanism_first.md` line n. [LMF p128], [LMF h2], [LMF w128] and [LMF bands] are
+  `law_mechanism_first/predict128.out`, `handoff2.out`, `wear128.out` and `bands.out`.
+- [LTD n] is `studies/d1247_rung128/sources/law_test_design.md` line n.
+- [R pred], [R time], [R mem] and [R test] are this entry's own scratch outputs in `studies/d1247_rung128/scratch/`.
+
+**Michael, 2026-11-12:** "128 back now" [D 28280]. That replaces the ruling of 2026-11-10, which put this rung after
+the fast kernel [D 25327-25329]. The rung starts first when the bridge (11.235) ends, on all eight workers: the six and the
+lever pair launch together. 11.244's driver starts only after the line "the eight are launched" and takes workers as
+the rung's runs end. This replaces the arrangement of 11.245, in which the two drivers would have started side by
+side [D 28280-28284]: with both launching at once they could have passed eight workers.
+
+**Why this rung.** The depth law fitted on 16-32 back predicted 0.814 [0.730, 0.899] at 64 back. The development seeds
+gave 0.916, a high miss [D 23340-23341, 26692]. On 2026-11-11 three independent reports wrote down predictions for 128
+back before any 128-back run existed:
+- the old fit (β 0.439);
+- a power law refitted on 16-64 back (β 0.236);
+- a band hand-off model.
+
+At 128 back their predictions separate partly. 128 back lies inside the six bands' reach: 219 onsets at the raised
+floor, 304 at a six-floor strike (`DepthLaw.bands_for_depth`, `bands_raised_floor`) [D 20411-20414, 20434-20436].
+The filler vocabulary is full on both seeds at 128 back (16 distinct items); at 64 back it was 16 on seed 105 and 15
+on seed 106 [LMF 191].
+
+**The arm.** FCXP0KS as built: `d1215/fcxp0ks_r128.json`, the file the ladder and C64d ran (`d1215/arm.txt`), copied
+byte for byte to `studies/d1247_rung128/`. It has 128 registers, bank 768, the soft answer bound 2.0 ("gain", power 2),
+read prior 0, `in_use_source` "trace", on its own cycle.
+- **The lever pair** is the same arm plus `"write_keys": "none"` (11.233). It is described only.
+- **This arm has never run at 128 back.** The only earlier 128-back runs were FCXP0K and FCXPR3K at 64 registers and 96
+  per combination (11.197 (c)). FCXP0K scored 0.456 on seed 105 and 0.438 on seed 106; the 106 run was over its slot
+  line [D 18036-18058].
+
+**What runs** (world V16: K 8, T 2, HISTORY_VOCAB 16, 128 back, so 127 fillers and 129 presentations a trial).
+
+| part | arm | seeds | noise paths | per combination | checkpoints | names | role |
+|---|---|---|---|---|---|---|---|
+| the six | as built | 105, 106 | 0, 1, 2 | 120 | 48, 96 | C128d_{seed}_t{path} | the lines |
+| lever pair | as built + write_keys none | 105, 106 | 0 | 120 | 48, 96 | C128L_{seed}_t0 | described only |
+| short pair | as built | 105 | 0 | 6, at 4 back | none | S_old, S_new | control R-C1 |
+| smoke | as built | 105 | 0 | 2, at 128 back | 1 | S128 | control R-C2 |
+
+- Every run of the six and of the lever pair keeps its trained organism (PROBE_FINAL_PKL) and carries the read
+  certificate (PROBE_CERT), as C64d did [D 21516-21517].
+- The six are C64d's design moved to 128 back: the same seeds, noise tags, budget and checkpoints [D 23345-23346]. Each
+  C128d run is paired with the C64d run of the same seed and tag (`d1215/runs64_ks`). The world's cues and its filler
+  sequence are the seed's at both depths: 128 back's first 63 fillers are 64 back's. The organism's noise stream is the
+  tag's. The presentation noise differs with depth, so the pairing removes the seed's world, not the noise.
+- The driver is `studies/d1247_rung128/run_128.sh`; the judge is `judge_128.py`. The smoke's probe is the law's
+  `run_probe.py`, unchanged, called through `d1247_rung128/run_probe.py`. That wrapper sets one evaluation trial per
+  combination in place of 24, and nothing else changes.
+
+**Controls.** The driver stops at the first one that fails, and then no line is read.
+- **R-C0, configurations.** The rung's configuration file is `d1215/fcxp0ks_r128.json` byte for byte. The as-built
+  configuration holds no `write_keys`, `noise_tag` or `cycle` key. The lever configuration equals it plus exactly
+  `write_keys: "none"`. It has 128 registers, bank 768, answer bound 2.0 "gain", read prior 0 and in-use source "trace".
+- **R-C1c, code.** `d1213_law/run_probe.py` and `d1215_homeostasis/read_cert.py` are byte for byte those of the ladder's
+  snapshot run-4d4a32cce, which also ran C64d. The short pair reaches neither the checkpoints nor the certificate.
+- **R-C1, as built this snapshot is the ladder's code.** S_old (from run-4d4a32cce) and S_new (from this snapshot) are
+  the same run bit for bit (`d1233_keylever/same_run.py`: "K-C1 HOLDS").
+- **R-C2, the 128-back smoke completes and records 128 back.** S128 must have its JSON, law file, trace, trained
+  organism and certificate. It must record:
+  - depth 128 in the JSON, the law file, the certificate and the trace's meta;
+  - 127 fillers;
+  - 129 presentations in each of its 32 training trials, positions 0-128;
+  - readings of 6 × 128 columns at both checkpoints;
+  - the as-built configuration and noise tag 0.
+
+  Its certificate's replay must be identical and its answer bound must hold, and `judge_c6s.py` must pass on it. No
+  accuracy is read: these are 16 evaluation trials after 2 training trials per combination.
+- **R-C3, records** (read by the judge before any line). Every C128d output records:
+  - the as-built configuration, 128 back, 120 per combination;
+  - its own seed and noise tag;
+  - checkpoints 48, 96 and 120;
+  - meta [seed, 8, 128, 120, tag];
+  - 127 fillers.
+
+  Every C128L output records the lever configuration and tag 0.
+- **Set-up faults that are not controls** each have their own "stops" line and give no verdict: a missing file, a
+  crash, outputs of another snapshot, an earlier start still alive.
+
+**The primary statistic.** M120 is the mean over the six C128d runs of the target accuracy at 120 per combination: each
+run's own evaluation, the last checkpoint of its `.law.json`. This is 11.215's H-CONFIRM statistic [D 23342]. Invalid
+runs are included in the mean, as for H-CONFIRM; an invalid run fails V128.
+
+**The three competing predictions, written before the run.** All three are for the mean of these six runs.
+
+| prediction | M120, point [90% interval] | M96 | P*(128; 0.80) | step in the half-way budget, 64 → 128 back (log2 per doubling) | source |
+|---|---|---|---|---|---|
+| **OLD**: 11.215's soft-ladder fit, fitted on 16-32 back; A 1.000, k 3.25, c 5.54, β 0.439 | **0.647 [0.493, 0.802]** | 0.515 [0.371, 0.659] | 158 [123, 203] | +0.439 | fit and P* [D 23306-23308]; M120 and M96 computed here with judge_1214.py's own P_c method [R pred]. That computation reproduces the committed 64-back interval [0.730, 0.899] exactly. The report's 0.646 [LMF 334] used the rounded c 5.54 |
+| **F1**: the power law refitted on 16-64 back (ladder + C64d, A and k held); β 0.236, fit-only 90% [0.178, 0.291] | **0.840 [0.749, 0.916]** | 0.731 [0.635, 0.820] | 110 | +0.236 | [LDF 265, 273, 275], [LDF a2 §3]; point reproduced (0.840; interval [0.749, 0.922] with my resampling) [R pred] |
+| **BAND**: the hand-off model, C64d's own curve moved by the predicted fall of the reading's rate | **0.86 [0.77, 0.94]** (central 0.861) | 0.76 [0.65, 0.87] | 104 [91, 117] | +0.218 [+0.031, +0.382] | [LMF 334-336], [LMF p128]; reproduced exactly [R pred] |
+
+- The BAND interval is not a sampling interval. It runs from the model's costly variant (0.814) to its cheap variant
+  (0.902), widened by ±0.04 for the spread of a six-run mean [LMF 326-330].
+- The F1 and OLD intervals are bootstraps over (seed, path) units plus the new cell's run sampling, at 90%. They do not
+  carry the spread between seeds [D 23382-23384], [LDF 278-279].
+- **The rivals, described with no line** [LDF a2 §3; LDF 275]:
+  - F2, logarithmic: 0.850 [0.758, 0.929];
+  - F4, saturating, added after C64d was seen: 0.883 [0.799, 0.939];
+  - F0, no cost after 64 back: 0.942;
+  - F3, linear: 0.779 [0.687, 0.862].
+
+**The band model's own signature (BAND-SIG), with the exact quantity.** The source of the prediction is [LMF 340]. The
+file it is read from is each C128d run's `C128d_{seed}_t{path}.json.trace.npz`:
+- `ck96_reading` is 384 × 768: the organism's own unit-norm onset reading at each evaluation target onset, at the
+  checkpoint of 96 per combination;
+- `ck96_rows[:, 0]` is the context of each of those rows.
+
+For band b, take the coordinates 128b to 128b + 127 (`organism._read_bells`: bands × registers). The between-context
+share of band b is
+
+  Σ_{j in band b} Σ_c p_c (x̄_{c,j} − x̄_j)² / mean_i ‖x_i‖².
+
+This is `law_mechanism_first/bands.py`'s split. The cell's value is the mean over the six runs.
+- **BAND-SIG** asks that band 5's share is above band 4's. At 64 back the order was the reverse: C64d at 96 has band 4
+  at 0.0426 and band 5 at 0.0239 [LMF bands]. `judge_128.py` reproduces both digits from the saved traces [R test].
+- **BAND-LEVELS** are reported with no line. The model's ranges are [LMF 339-340]:
+  - band 3 at most 0.002;
+  - band 4 from 0.013 to 0.026;
+  - band 5 from 0.030 to 0.045;
+  - s² from 0.048 to 0.061.
+
+  The model's raw values at 128 back are band 4 at 0.0164-0.0212 and band 5 at 0.0354-0.0393 [LMF h2].
+
+**Lines** (`judge_128.py lines`; every threshold is fixed here).
+
+| line | asks |
+|---|---|
+| V128 | every C128d run is valid at 48, 96 and 120 (judge_1214.valid: slots ≤ 120 of 128, nulls ≤ 0.35, contexts and fillers ≥ 0.95) |
+| H-BOUND128 | on every C128d run the largest answer column is ≤ 2 + 1e-9 at every checkpoint and in the certificate, and the bound acted (answer_gain_cut > 0 at 120) |
+| PHYSICS128 | `judge_c6s.py` passes on the six |
+| SHAPE128 | with A and k held at the soft ladder's 1.000 and 3.252, one free shift fitted to the six's cell means at 48, 96 and 120 leaves χ² ≤ 5.99 (2 dof, 95%). The weights are n / variance, with the variance floored at 0.03² (judge_1214's). On C64d this χ² is 0.60 [R test] |
+| C128-OLD | M120 in [0.493, 0.802] |
+| C128-F1 | M120 in [0.749, 0.916], M120 ≥ 0.70, and V128 |
+| C128-BOUND | M120 ≥ 0.749 (F1's lower 90% end, a one-sided 95% bound), and V128 |
+| C128-BAND | BAND-ACC (M120 in [0.77, 0.94]) and BAND-SIG (band 5 above band 4 at 96) |
+
+- Every interval is closed at both ends. At a shared endpoint the inclusive line decides the row: M120 = 0.749 is LAW,
+  and M120 = 0.916 is LAW, not BOUND.
+- In SHAPE128 only valid checkpoints enter, as in the ladder's judge. Rows without a reading are left out of the
+  band shares and counted.
+- The judge needs all eight runs. A lever run that fails to finish is a set-up fault, and the lines wait until it
+  is run again from the same snapshot.
+
+**Tiers**, in the form law_test_design.md proposes [LTD 166-172].
+
+| tier | requires | what may then be said |
+|---|---|---|
+| **LAW (development leg)** | V128, H-BOUND128, PHYSICS128, SHAPE128, C128-F1 | "On the development seeds, the power law fitted on 16-64 back (β 0.236) predicted accuracy at 128 back: one curve shape, and the measured mean inside the interval committed before the run. A cell with no cost at all over 64 back would also
+land here: the 64-back cell's own 0.916 is inside the interval." This is the development leg of 11.213's "holds" only. Still owed: the fresh-seed leg, the certificate tier and the physics ruling on the soft gain. |
+| **BOUND** | V128, H-BOUND128, PHYSICS128, SHAPE128, C128-BOUND | "On the development seeds, accuracy at 128 back was at least the lower 90% end of what the 16-64 power law predicts (0.749), so the budget was no larger than that law allows." It is used when C128-F1 misses high. |
+| none | anything else | a measured 128-back point, with no law |
+
+**What each outcome means** (when V128, H-BOUND128, PHYSICS128 and SHAPE128 hold).
+
+| M120 | OLD | F1 | BAND (accuracy part) | tier |
+|---|---|---|---|---|
+| below 0.493 | refuted, low | refuted, low | refuted, low | none: depth costs more past 64 than any model said |
+| 0.493 to 0.749 | not refuted | refuted, low | refuted, low | none: the cost resumed at about the 16-32 rate |
+| 0.749 to 0.770 | not refuted | not refuted | refuted, low | LAW (development leg) |
+| 0.770 to 0.802 | not refuted | not refuted | not refuted; BAND-SIG decides the mechanism | LAW (development leg); accuracy separates none of the three |
+| 0.802 to 0.916 | refuted, high | not refuted | not refuted; BAND-SIG decides | LAW (development leg) |
+| 0.916 to 0.940 | refuted, high | refuted, high (the C64d pattern again) | not refuted; BAND-SIG decides | BOUND |
+| above 0.940 | refuted, high | refuted, high | refuted, high | BOUND: every model was too pessimistic |
+
+The band model's own readings of its outcomes [LMF 343-349]:
+- Accuracy in range with band 5 above band 4: the hand-off model holds one rung out of sample.
+- Accuracy in range with band 5 not above band 4: the accuracy agrees and the mechanism does not.
+- M120 ≥ 0.91 with s² not falling (this entry's reading: not below C64d's 0.0674): the reading did not lose its slow edge as modelled.
+- Accuracy below 0.77 with the band levels met: the rows' efficiency ε fell with depth, and the law needs an ε(D) term.
+
+If a control fails, nothing is judged; repair and start again. If V128 fails, the cell is reported and not re-seeded.
+If PHYSICS128 or H-BOUND128 fails, it is a defect, found before anything else.
+
+**Described, with no line.**
+- Every curve at 48, 96 and 120, by seed.
+- Each C128d run against its C64d pair, by seed and path.
+- The cell's shift c(128) and the step from C64d's 6.022 [LDF 141], by seed and pooled, against the predicted steps:
+  OLD +0.439, F1 +0.236, BAND +0.218, F4 +0.085, F0 0. The paired step's standard error is about 0.115 for six
+  independent seeds with one path each [LDF a2 §2]; for two seeds with three paths it has not been computed.
+- P*(128; 0.80) from the cell's shift.
+- M96 against each prediction at 96, and the rivals at 120.
+- Slots, homes and memories per target.
+- The certificate's shares (no filler lit, certified unit by unit), against C64d's 1.000 and 0.902 [D 26736-26737].
+- The share of searches that accept nothing over 0-48, 48-96 and 96-120. As built it is forecast from the wear law at
+  0.0025 / 0.0835 / 0.2303 on seed 105 and 0.0041 / 0.1076 / 0.2666 on seed 106 [LMF w128]. Each run is forecast in
+  [0.12, 0.45] over 96-120 [LMF 337]. The lever's forecast is 0.
+- The lever pair: lever minus as built on path 0 at 48, 96 and 120, by seed and as a mean. The mechanism report
+  expects the mean at 120 within ±0.05 [LMF 334]. The lever pair's validity, bound and physics audit are reported too.
+- Every run's band shares at 48 and 96, beside C64d's.
+- Hours per run.
+
+**What this run cannot conclude.**
+1. **The form of the law.** At 128 back on these seeds, F1 (power, β 0.24), F2 (log) and the band model predict M120
+   0.840, 0.850 and 0.861. F4 (saturating) predicts 0.883. Their intervals overlap.
+   - On six independent seeds the paired step's standard error would be about 0.115 log2 units, and F1 against F4
+     would be 1.3 standard errors [LDF a2 §2]. This cell has two seeds, so it separates them less.
+   - No accuracy outcome inside about [0.80, 0.92] tells a weak power law from a logarithm, a saturation or the band
+     model.
+   - BAND-SIG tests the band model's mechanism, not the form of the budget law. law_data_first said this of the
+     power law and saturation [LDF 286-291]; law_test_design said it of the form beyond the last rung [LTD 294-297].
+2. **C128-F1 holding does not show that 128 back costs more than 64 back.** C64d's own mean, 0.9158, lies inside F1's
+   interval, just under its upper end of 0.916 [R test]. A 128-back cell with no extra cost would therefore land
+   inside about half the time (my rough estimate). The step is described, not lined (see NOTES, choice 6).
+3. **Two development seeds.** The seeds differ by about as much as depth costs: seed 106 is +0.34 to +0.45 log2 units
+   slower than 105 at every depth [LDF 157-159]. The intervals are over (seed, path) units and do not carry the
+   population's spread between seeds [D 23382-23384]. Nothing here speaks for fresh seeds. C64f's fresh seeds sat 0.31
+   log2 units slower than C64d [LDF 159].
+4. **A hit is a development leg, not the law.** 11.213 asks for a confirmation on fresh seeds, the certificate and the
+   physics rule [D 20134-20142]. The soft gain's physics status is unruled [LTD 70], and so is the lever's [D 27931].
+5. **Vocabulary.** It is full (16) on both seeds at 128 back. At 64 back it was 16 on seed 105 and 15 on seed 106
+   [LMF 191], so on seed 106 this octave also adds one item. Whatever it shows is for a world whose 16 interfering
+   items recur [LMF 294-295].
+6. **Wear.** As built, the filler keys are forecast to fail their bar on 23-27% of searches over 96-120 [LMF w128].
+   That is a possible confound for accuracy. The lever pair has one path per seed, so it can show a gross effect
+   only (11.177's rule needs three paths for a two-arm comparison on one seed).
+7. **Nothing past 120 per combination.** The horizon at 128 back is untested.
+
+**My expectations, written before any run.**
+- Every control holds. V128, H-BOUND128 and PHYSICS128 hold on the six.
+- M120 lands between 0.80 and 0.90. OLD is refuted high. F1 is not refuted, so the tier is LAW (development leg).
+- SHAPE128 holds.
+- BAND-SIG: I make a weak call that band 5's share is above band 4's. I have not checked the band model myself.
+- As built, the share of searches that accept nothing over 96 to 120 is between 0.10 and 0.35 on every run.
+- The lever pair: lever less as built at 120 lies between −0.03 and +0.08 on each seed. A clearly positive
+  difference on both seeds would mean wear already costs accuracy at this depth.
+- The step from 64 back is between +0.05 and +0.30 log2 units, pooled.
+
+**Cost** [R time], from the six C64d runs' own records under the 8-worker load, scaled by 129/65 presentations a trial.
+- At 64 back the measured times were:
+  - training to 120 per combination, 20,786 s;
+  - one evaluation (normal, shuffled, frozen), 5,999 s;
+  - the certificate, 1,936 s;
+  - in all 11.22-11.41 h a run.
+- At 128 back that scales to:
+  - training, 11.5 h;
+  - each of the three evaluations, 3.3 h;
+  - the certificate, 1.1 h;
+  - **about 22.4 h a run (22.3-22.7)**.
+- law_test_design's linear timing model gives 20.4 h before the certificate [LTD 146-148].
+- **The record's own estimate** was "about 15,000 presentations per hour per worker, so one 128-back run to 160 per
+  combination is about 22 hours" [D 25328-25329]. The C64d records give a faster training rate, about 21,600 training
+  presentations an hour. But each evaluation at 128 back costs 3.3 h, so a run to 120 with two checkpoints lands at
+  the same order, 22.4 h.
+- The smoke takes about 35 minutes; each short run about 9 minutes.
+- The eight end about 23 hours after they launch.
+- In all about 181 worker-hours.
+- **Memory** [R mem]: the depth-dependent structures of one run measured about 0.2 GB in all, including one trained
+  organism and its checkpoint copy; a whole process is likely under 0.5 GB. Disk is about 25 MB a run.
+
+**Files.** `studies/d1247_rung128/`:
+- `run_128.sh`, the driver;
+- `judge_128.py`, with modes `smoke` and `lines`;
+- `run_probe.py`, the smoke's wrapper;
+- `fcxp0ks_r128.json`, the ladder's file, byte for byte.
+
+Run folder `foundation-runs/d1247`: `runs/`, `smoke/`, `run_128.log`, and `judge_lines.json` after the judge.
+
+**Bit identity at depth.** R-C1 compares this snapshot with the ladder's at 4 back. The same snapshot runs 11.244,
+whose control L-C1D compares them at 64 back, bit for bit, about a day after this rung starts. If L-C1D fails, this
+rung's runs are not the ladder's code at depth and the rung is void.
+
+**Who has read this.** One worker drafted the entry, the driver and the judge. A second, independent worker reviewed
+all three against each other and the sources: it recomputed the three predictions, ran the judge on the 64-back
+cell (M120 0.9158; band 4 at 0.0426 and band 5 at 0.0239; χ² 0.60), and found four faults that had to be fixed
+and eleven smaller ones. I applied the four and nine of the eleven (the review is in the study folder), ran the
+builder's 49 passive tests again on the corrected judge (49 of 49 met), read the driver line by line, and wrote the
+expectations. I did not recompute the predictions myself.

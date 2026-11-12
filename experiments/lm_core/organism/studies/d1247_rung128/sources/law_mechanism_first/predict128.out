@@ -1,0 +1,16 @@
+C64d: c 6.032  fitted acc 0.451 0.832 0.908  measured [0.466, 0.81, 0.916]  P*(0.80) 89.4
+C64f: c 6.321  fitted acc 0.370 0.734 0.842  measured [0.3535, 0.736, 0.852]  P*(0.80) 109.1
+L32: c 6.024  fitted acc 0.453 0.835 0.962  measured [0.454, 0.83, 0.977]  P*(0.80) 88.8
+L24: c 5.837  fitted acc 0.521 0.883 0.974  measured [0.525, 0.873, 0.987]  P*(0.80) 78.0
+L16: c 5.603  fitted acc 0.617 0.926 0.985  measured [0.611, 0.943, 0.986]  P*(0.80) 66.4
+local exponent 32->64 (dev) 0.009, (fresh) 0.297
+local exponent 16->32 0.420 per doubling
+central: x_read ratio 0.860 -> budget x1.163, shift 0.218
+   from C64d: P*(128;0.80) 103.9; acc at 128 back: P48 0.387, P96 0.760, P120 0.861, P160 0.938
+   from C64f: P*(128;0.80) 126.9; acc at 128 back: P48 0.328, P96 0.645, P120 0.772, P160 0.890
+low (costly): x_read ratio 0.768 -> budget x1.303, shift 0.382
+   from C64d: P*(128;0.80) 116.4; acc at 128 back: P48 0.350, P96 0.696, P120 0.814, P160 0.914
+   from C64f: P*(128;0.80) 142.1; acc at 128 back: P48 0.306, P96 0.576, P120 0.710, P160 0.851
+high (cheap): x_read ratio 0.978 -> budget x1.022, shift 0.031
+   from C64d: P*(128;0.80) 91.3; acc at 128 back: P48 0.440, P96 0.823, P120 0.902, P160 0.958
+   from C64f: P*(128;0.80) 111.5; acc at 128 back: P48 0.363, P96 0.721, P120 0.833, P160 0.924

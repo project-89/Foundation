@@ -1,0 +1,90 @@
+IMPLIED SHIFT (log2 P50 under the ladder's A, k) from the CELL MEAN; power-form prediction c+beta*log2(D/16)
+  C64d   D 64 P  48 mean 0.466 shift 5.986 power-pred 6.414
+  C64d   D 64 P  96 mean 0.810 shift 6.106 power-pred 6.414
+  C64d   D 64 P 120 mean 0.916 shift 5.99 power-pred 6.414
+  C64f   D 64 P  48 mean 0.354 shift 6.398 power-pred 6.414
+  C64f   D 64 P  96 mean 0.736 shift 6.313 power-pred 6.414
+  C64f   D 64 P 120 mean 0.852 shift 6.284 power-pred 6.414
+  HZ_ab  D 32 P  24 mean 0.279 shift 6.016 power-pred 5.975
+  HZ_ab  D 32 P  48 mean 0.524 shift 5.83 power-pred 5.975
+  HZ_ab  D 32 P  96 mean 0.872 shift 5.882 power-pred 5.975
+  ladder D 16 P  24 mean 0.357 shift 5.382 power-pred 5.536
+  ladder D 16 P  48 mean 0.611 shift 5.619 power-pred 5.536
+  ladder D 16 P  96 mean 0.943 shift 5.479 power-pred 5.536
+  ladder D 24 P  24 mean 0.299 shift 5.769 power-pred 5.793
+  ladder D 24 P  48 mean 0.525 shift 5.828 power-pred 5.793
+  ladder D 24 P  96 mean 0.873 shift 5.88 power-pred 5.793
+  ladder D 32 P  24 mean 0.301 shift 5.744 power-pred 5.975
+  ladder D 32 P  48 mean 0.454 shift 6.022 power-pred 5.975
+  ladder D 32 P  96 mean 0.830 shift 6.041 power-pred 5.975
+  lever  D 32 P  24 mean 0.322 shift 5.577 power-pred 5.975
+  lever  D 32 P  48 mean 0.554 shift 5.754 power-pred 5.975
+  lever  D 32 P  96 mean 0.881 shift 5.846 power-pred 5.975
+
+PER-RUN SHIFT at steep checkpoints (P 48, 96; and 120 for C64), mean over checkpoints with 0.30<acc<0.97
+  C64d_105_t0    C64d   D64 seed 105 shift 5.747
+  C64d_105_t1    C64d   D64 seed 105 shift 6.149
+  C64d_105_t2    C64d   D64 seed 105 shift 5.726
+  C64d_106_t0    C64d   D64 seed 106 shift 5.840
+  C64d_106_t1    C64d   D64 seed 106 shift 6.225
+  C64d_106_t2    C64d   D64 seed 106 shift 6.396
+  C64f_1301      C64f   D64 seed 1301 shift 5.845
+  C64f_1302      C64f   D64 seed 1302 shift 6.556
+  C64f_1303      C64f   D64 seed 1303 shift 6.255
+  C64f_1304      C64f   D64 seed 1304 shift 6.366
+  C64f_1305      C64f   D64 seed 1305 shift 6.009
+  C64f_1306      C64f   D64 seed 1306 shift 6.596
+  C64f_1307      C64f   D64 seed 1307 shift 5.841
+  C64f_1308      C64f   D64 seed 1308 shift 6.622
+  HZ32_105_t3    HZ_ab  D32 seed 105 shift 5.726
+  HZ32_105_t4    HZ_ab  D32 seed 105 shift 5.374
+  HZ32_106_t3    HZ_ab  D32 seed 106 shift 6.360
+  HZ32_106_t4    HZ_ab  D32 seed 106 shift 5.932
+  L16_105_t0     ladder D16 seed 105 shift 5.249
+  L16_105_t1     ladder D16 seed 105 shift 5.434
+  L16_105_t2     ladder D16 seed 105 shift 5.517
+  L16_106_t0     ladder D16 seed 106 shift 5.844
+  L16_106_t1     ladder D16 seed 106 shift 5.684
+  L16_106_t2     ladder D16 seed 106 shift 5.824
+  L24_105_t0     ladder D24 seed 105 shift 5.396
+  L24_105_t1     ladder D24 seed 105 shift 5.579
+  L24_105_t2     ladder D24 seed 105 shift 5.463
+  L24_106_t0     ladder D24 seed 106 shift 6.094
+  L24_106_t1     ladder D24 seed 106 shift 5.880
+  L24_106_t2     ladder D24 seed 106 shift 6.289
+  L32_105_t0     ladder D32 seed 105 shift 5.772
+  L32_105_t1     ladder D32 seed 105 shift 5.919
+  L32_105_t2     ladder D32 seed 105 shift 5.678
+  L32_106_t0     ladder D32 seed 106 shift 5.948
+  L32_106_t1     ladder D32 seed 106 shift 6.308
+  L32_106_t2     ladder D32 seed 106 shift 6.402
+  KL32_105_t3    lever  D32 seed 105 shift 5.485
+  KL32_105_t4    lever  D32 seed 105 shift 5.722
+  KL32_105_t5    lever  D32 seed 105 shift 5.970
+  KL32_106_t3    lever  D32 seed 106 shift 6.104
+  KL32_106_t4    lever  D32 seed 106 shift 5.517
+  KL32_106_t5    lever  D32 seed 106 shift 5.910
+
+VARIANCE OF THE PER-RUN SHIFT
+  ladder D16: seeds 2, runs 6; seed means [np.float64(5.4), np.float64(5.784)]; within-seed sd 0.115; sd of seed means 0.271
+  ladder D24: seeds 2, runs 6; seed means [np.float64(5.479), np.float64(6.088)]; within-seed sd 0.159; sd of seed means 0.430
+  ladder D32: seeds 2, runs 6; seed means [np.float64(5.79), np.float64(6.219)]; within-seed sd 0.190; sd of seed means 0.304
+  C64d: seeds 2, runs 6; seed means [np.float64(5.874), np.float64(6.154)]; within-seed sd 0.263; sd of seed means 0.198
+  C64f (one path per seed): seeds 8, runs 8; seed means [np.float64(5.845), np.float64(6.556), np.float64(6.255), np.float64(6.366), np.float64(6.009), np.float64(6.596), np.float64(5.841), np.float64(6.622)]; within-seed sd nan; sd of seed means 0.328
+  lever KL32: seeds 2, runs 6; seed means [np.float64(5.726), np.float64(5.843)]; within-seed sd 0.272; sd of seed means 0.083
+  as-built HZ32 t3,t4: seeds 2, runs 4; seed means [np.float64(5.55), np.float64(6.146)]; within-seed sd 0.277; sd of seed means 0.421
+  as-built D32 all (L32 t0-2 + HZ t3-4): seeds 2, runs 10; seed means [np.float64(5.694), np.float64(6.19)]; within-seed sd 0.216; sd of seed means 0.351
+
+SAME-SEED DEPTH STEP 32 -> 64 (as-built D32 = ladder + HZ t3/t4; C64d)
+  seed 105: shift D16 5.400 (n3), D24 5.479, D32 5.694 (n5), D64 5.874 (n3); local exponent 16->32 0.293, 32->64 0.180
+  seed 106: shift D16 5.784 (n3), D24 6.088, D32 6.190 (n5), D64 6.154 (n3); local exponent 16->32 0.406, 32->64 -0.036
+
+POST HOC REFITS on ladder + C64d (dev seeds 105/106, depths 16-64)
+  power : chi2 12.67 on 14 dof; A 1.000 k 3.34 c 5.619 b 0.242; P*(0.80) at 16/32/48/64/96: 67/79/87/93/103
+  log   : chi2 11.38 on 14 dof; A 1.000 k 3.33 c 5.598 b 0.210; P*(0.80) at 16/32/48/64/96: 66/79/87/93/101
+  linear: chi2 17.15 on 14 dof; A 1.000 k 3.36 c 5.662 b 0.121; P*(0.80) at 16/32/48/64/96: 68/77/85/93/110
+  sat(1-16/D): chi2 8.54 on 14 dof; params [1.    3.291 5.562 0.687]
+  C64f cell means P48/96/120: {48: np.float64(0.354), 96: np.float64(0.736), 120: np.float64(0.852)}
+   power at 64 back P48/96/120: 0.424/0.815/0.899
+   log at 64 back P48/96/120: 0.424/0.814/0.898
+   linear at 64 back P48/96/120: 0.421/0.814/0.899

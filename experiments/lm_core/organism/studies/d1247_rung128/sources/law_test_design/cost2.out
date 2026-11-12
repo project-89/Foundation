@@ -1,0 +1,42 @@
+train s/P = 2.51 D + 0.2; full eval s = 92.5 D + -239; cert s = 31.1 D + -127
+  D16: train 40 s/P, full eval 1241 s, normal-only eval ~414 s, cert 370 s
+  D32: train 81 s/P, full eval 2721 s, normal-only eval ~907 s, cert 868 s
+  D48: train 121 s/P, full eval 4201 s, normal-only eval ~1400 s, cert 1365 s
+  D64: train 161 s/P, full eval 5681 s, normal-only eval ~1894 s, cert 1863 s
+  D96: train 241 s/P, full eval 8640 s, normal-only eval ~2880 s, cert 2857 s
+
+checks against measured totals: D32 P256 4 cp 9.75 (measured 8.7-9.6); D64 P120 2 cp 10.61 (measured 10.4-11.4); D32 P512 6 cp 16.99 (measured 16.4-18.4)
+
+RECOMMENDED
+| item | role | runs | h/run | worker-h |
+|---|---|---|---|---|
+| lever, 32 back to 512; cp 24,48,72,96,160,256,384 (full) | lever test + law rung 32 | 8 | 17.7 | 142 |
+| as built, 32 back to 256; cp 24,48,72,96,160 (full) | lever LEARN comparator; fallback rung | 8 | 10.5 | 84 |
+| lever, 64 back to 160; cp 48,72,108 (full) | lever other depth + law rung 64 | 8 | 14.0 | 112 |
+| as built, 64 back to 160; cp 48,72,108 (full) | paired comparator; fallback rung | 8 | 14.0 | 112 |
+| lever, 16 back to 128; cp 24,48,72,96 (normal only) | law rung 16 | 8 | 2.3 | 19 |
+| as built, 16 back to 128; cp 24,48,72,96 (normal only) | fallback rung 16 | 8 | 2.3 | 19 |
+| lever, V16-perm world, 16 back to 128 (normal only) | THE CONTROL (vocabulary) | 8 | 2.3 | 19 |
+| K = 32 world, lever, 4 fresh seeds | lever guard (PG lines) | 4 | 3.1 | 12 |
+| the Gate, lever, seeds 101-104 | lever guard | 4 | 0.1 | 0 |
+| C96d: 96 back to P_c~128; cp ~64, ~96 (normal only) | law: dev confirmation (F seeds) | 8 | 13.4 | 107 |
+| C96f: 96 back to P_c~128; cp ~64, ~96 (normal only) | law: fresh confirmation (C seeds) | 8 | 13.4 | 107 |
+| TOTAL | | | | 733 (about 92 h on 8 lanes) |
+of which the lever confirmation as shaped here (first four rows + guards): 462
+
+MINIMUM (no as-built 64 or 16 comparators: C64f as unpaired 64-back reference; dev confirmation on 4 F seeds)
+| item | role | runs | h/run | worker-h |
+|---|---|---|---|---|
+| lever, 32 back to 512; cp 24,48,72,96,160,256,384 (full) | lever test + law rung 32 | 8 | 17.7 | 142 |
+| as built, 32 back to 256; cp 24,48,72,96,160 (full) | lever LEARN comparator; fallback rung | 8 | 10.5 | 84 |
+| lever, 64 back to 160; cp 48,72,108 (full) | lever other depth + law rung 64 | 8 | 14.0 | 112 |
+| lever, 16 back to 128; cp 24,48,72,96 (normal only) | law rung 16 | 8 | 2.3 | 19 |
+| lever, V16-perm world, 16 back to 128 (normal only) | THE CONTROL (vocabulary) | 8 | 2.3 | 19 |
+| K = 32 world, lever, 4 fresh seeds | lever guard (PG lines) | 4 | 3.1 | 12 |
+| the Gate, lever, seeds 101-104 | lever guard | 4 | 0.1 | 0 |
+| C96d: 96 back to P_c~128; cp ~64, ~96 (normal only) | law: dev confirmation (F seeds) | 4 | 13.4 | 53 |
+| C96f: 96 back to P_c~128; cp ~64, ~96 (normal only) | law: fresh confirmation (C seeds) | 8 | 13.4 | 107 |
+| TOTAL | | | | 549 (about 69 h on 8 lanes) |
+
+law-only marginal cost (16-back rung, control, C96d, C96f): 251
+cycle 'exact' multiplier if the arm adopts it: x1.25-1.30 (DESIGN 11.235 line ~27315)

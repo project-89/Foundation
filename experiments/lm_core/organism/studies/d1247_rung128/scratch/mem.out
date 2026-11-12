@@ -1,0 +1,18 @@
+start (python + numpy): peak 24 MB
+organism code imported: peak 80 MB (0s)
+one trained 64-back organism unpickled (17.9 MB on disk): peak 98 MB
+largest arrays held by the organism:
+   substrate.bank_in: (768, 256) complex128 3.1 MB
+   body.context_in: (256, 768) complex128 3.1 MB
+   filing.birth_couplings: (384, 384) complex128 2.4 MB
+   body.C: (384, 384) complex128 2.4 MB
+   body.context_usual: (128, 768) complex128 1.6 MB
+   body.context_success: (128, 768) complex128 1.6 MB
+   body.context_failure: (128, 768) complex128 1.6 MB
+   body.ctx_w: (128, 768) float64 0.8 MB
+   total of the arrays listed above and below: 16.9 MB
+one deep copy (a checkpoint's evaluation copy): peak 115 MB
+the training trace at 128 back (247,680 5-tuples, as run_probe.py keeps it): peak 144 MB
+the evaluation's presentations at 128 back (384 x 129 noisy cues): peak 190 MB
+the evaluation's 384 saved bank states: peak 194 MB
+done
