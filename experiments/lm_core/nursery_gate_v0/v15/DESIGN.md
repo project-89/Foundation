@@ -28300,3 +28300,52 @@ synthesis and hard mathematics, and lighter models do the sweeps and the builds 
 
 **Who has read this.** Four workers built and reviewed the files. I reviewed the driver and the thresholds and
 wrote this entry.
+
+## 11.246 Lean: `OneCapitalTrade`, the trade between stored order and flow for any bond whose write and pull are two slopes of one function, and where that trade stops (01:00, 2026-11-12)
+
+**Where it comes from.** The ring's reviewer derived on paper that the ring's trade does not depend on the
+Hebbian law (11.243, part C). A worker then wrote this file and compiled it; I read its header and its main
+statements against the proofs' hypotheses, set its record fields and integrated it. Commit a15fa3c53 holds the file;
+the library builds; the registry has 1,705 nodes, 34 of them this file's, all flagged mathematics; every
+theorem rests on the three standard axioms only.
+
+**The setting.** One bond with a capital b(u, K) in its lag u and its strength K. The write climbs b in K. The pull
+is f = −∂b/∂u. K*(u) is the strength at which the write rests, and c(u) = b(u, K*(u)) is the bond's capital at its
+settled strength. The power per bond is the squared settled pull.
+
+**What is proved.**
+
+| statement | in words |
+|---|---|
+| `envelope`, `envelope_of_max`, `settled_pull_power` | c′(ψ) = ∂b/∂u at the settled strength, so the settled pull is −c′(ψ) and the power per bond is c′(ψ)² |
+| `power_slope`, `trade_slope_of_chain`, `trade_slope` | the power has slope 2c′c″ along the lag; where c′ is not zero the power is locally a function of the capital with slope 2c″ |
+| `bondQuad_isGreatest`, `bondQuad_neg_iff`, `reduced_curvature`, `form_neg_iff_curvature` | the bond's second-order form, taken at its best over the strength, is c″(ψ)x²; the form is negative at every nonzero change exactly when c″(ψ) < 0. The mixed slopes are proved equal, not assumed |
+| `trade`, `trade_iff`, `trade_of_ne_zero`, `no_corise` | on a connected stretch where c″ < 0 and c′ is never zero, more stored capital means less power, the two orders are exactly reversed, and capital and power never rise together |
+| `power_stationary_at_edge` | where c″ = 0, the edge of stability, the power is stationary |
+| `hebb_power`, `hebb_trade_slope`, `hebb_schur`, `hebb_reduced`, `hebb_trade`, `hebb_edge` | the Hebbian bond meets every hypothesis and gives back p = 2c(r − 2c), the statement of `SelfWritingRing.settled_trade` |
+
+**Where the trade stops, as kernel-checked counterexamples.** This is narrower than what 11.243 reported from the
+review ("on the stable branch more stored order always means less flow").
+- `one_sign_needed`: with c″ < 0 throughout but the flow changing direction on the way (c′ passing through zero),
+  capital and power can both rise.
+- `stretch_needed`: two stable settled states on different stretches of the stable branch, with an unstable
+  stretch between them and the flow in the same direction at both, can have more capital and more power.
+So one function forces the trade along one connected stretch of stable settled states on which the flow keeps
+its direction. Across a flowless state, or from one stable stretch to another, it does not. The Hebbian ring has
+the trade on its whole stable branch because of its symmetry (`SelfWritingRing.trade_antitone`), and this file
+does not give that.
+
+**What it means for the third line of the life law (a reading, not a theorem).** A system whose write and pull
+come from one function cannot have stored order and flow rise together along a connected stretch of its stable
+settled states. There are four ways out, and the file shows that none of them is closed: a write that climbs a
+function other than the one whose slope sets the pull; bonds that share a resource; states that never settle; or
+a jump from one stable stretch to another across an unstable one. The last was not on the reviewer's list. The
+file does not show that any of the four succeeds.
+
+**What is not shown.** No dynamics: no path, rate or basin. No stability theorem for the ring as a whole: the sign
+of each bond's form is shown, which is the per-bond condition only. Uniform settled states and separable bonds
+only. K* is assumed differentiable. "Power" is the squared pull, a name for the flow's size. No literature was
+searched; the envelope theorem and Schur complements are standard, and no novelty is claimed.
+
+**Who has read this.** A worker wrote and compiled the file. The kernel checks its proofs. I read the header and
+the main statements and integrated it. No second reader has checked that the prose fits the statements.
