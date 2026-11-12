@@ -1,4 +1,5 @@
 """shape_check.py: the shape line's statistic on cells that are already judged (development 32 back, C64d, C64f)."""
+import json
 import os
 import numpy as np
 import judge_step as J
@@ -6,8 +7,9 @@ import judge_step as J
 R = "/Users/parzival/workspace/foundation-runs"
 
 
-def L(f, n):
-    return J.load(os.path.join(R, f), n)
+def L(f, n):   # a plain loader: judge_step.load checks a run against 11.244's names, which these judged runs do not have
+    d = json.load(open(os.path.join(R, f, n + ".json.law.json")))
+    return {int(c["P"]): c for c in d["checkpoints"]}
 
 
 dev32 = {s: [L("d1215/runs_ks", f"L32_{s}_t{t}") for t in (0, 1, 2)] + [L("d1215/runs_ks", f"HZ32_{s}_t3"), L("d1233/runs", f"HZ32_{s}_t4")]

@@ -29078,3 +29078,114 @@ preregistered with its own control.
 
 **Restart.** A new snapshot is taken from the commit that holds this entry. Both drivers' `check` modes must pass on
 it before the chain is started. The entry that reads either run gives the times.
+
+## 11.253 THE REVIEW OF 11.249, AND WHAT IT CHANGES (06:59, 2026-11-12, before any run of 11.244 exists): the five lines stand; the sentences they allow are replaced; the judge now checks what its files record; the power of the step is uncertain both ways
+
+**The review.** One independent reviewer read 11.249, its judge and its numbers (Opus; about 261 thousand tokens;
+report in `studies/d1249_step/REVIEW.md`, its scratch in `foundation-runs/d1249_step/review_scratch`). It recomputed
+every frozen number with its own code and all agree, including the filler counts I had not checked (recounted from
+each run's own `fillers` field). It found three faults that had to be fixed, eight that should be, and a list of
+notes. I checked three of its points myself: the tag-matched spread below (by hand from `step_prereg.out`), the
+training-order code (`run_probe.py`, lines 222 to 224), and 11.213's wording. At 06:59 no run of 11.244 exists: the
+folder `foundation-runs/d1244` does not exist, and the chain starts that driver only after the restarted rung's
+eight runs are launched.
+
+**What stands.** The statistic, the fixed inputs, and the five lines with their thresholds (S-VALID, S-SHAPE, S-F1,
+S-BOUND, S-COST) are unchanged.
+
+**1. The sentences. This table replaces "What may be said, fixed now" in 11.249.** The old table could print two
+sentences that contradict each other (S-F1 and S-COST both hold in 44% of outcomes at F1's step, and the old S-F1
+sentence said no cost could not have been refuted). It had no sentence for S-BOUND failing or S-VALID failing. Its
+sentence for "S-F1 fails, step smaller" claimed that one exponent does not describe the cost of depth, which no line
+here tests.
+
+| outcome | sentence |
+|---|---|
+| always, if S-VALID and S-SHAPE hold | "On n fresh seeds (n = 7 or 8), doubling the depth from 32 to 64 back multiplies the training needed to reach a given accuracy on the shared curve by 2^Δ, 90% interval [2^L, 2^U]. The 64-back runs are C64f, from an earlier batch and snapshot; L-C1D ties the code." An estimate; it claims no form. |
+| S-BOUND holds | "On fresh seeds this octave costs less than the first law's exponent (0.439, taken as stated, without its fit error), at 95% one-sided." |
+| S-BOUND fails | "The fresh seeds cannot exclude a cost as large as the first law's exponent in this octave." |
+| S-COST holds | "A cost of depth is detected in this octave on fresh seeds (L > 0)." With the caveat of point 8 below. |
+| S-COST fails | "No cost is detected; the interval is [L, U]." |
+| S-F1 holds | "The fresh-seed step does not refute the power law fitted on the development seeds." If S-COST fails, add: "It does not separate that law from no cost: 0 is inside [L, U]." If S-BOUND fails, add: "Nor from the first law's cost: 0.439 is inside [L, U]." Not: "confirmed on fresh seeds." |
+| S-F1 fails, step smaller | "On fresh seeds this octave costs less than the power law fitted on 16 to 64 back says (F1, +0.236). The forms whose step lies above U are refuted with it: [the judge's list]. Those inside [L, U] are not." (S-BOUND then holds necessarily.) |
+| S-F1 fails, step larger | "The power law fitted on the development seeds under-states this octave on fresh seeds." (S-COST then holds necessarily.) |
+| S-SHAPE fails | "The shared curve does not describe the fresh 32-back cell." The step lines are not read; accuracies are reported as they are. |
+| S-VALID fails | "Fewer than seven seeds are usable, or C64f's shifts are not the preregistered ones: no step is read." The per-seed values are reported and the cause is found before anything is said. |
+
+**2. The judge** (`judge_step.py`; the version before the review is kept beside it).
+- A C64f run with no valid checkpoint used to pass the table check silently and S-VALID could print HOLDS. It now
+  counts as "not reproduced".
+- A malformed file used to exit with the code for "not complete". Anything missing, malformed or not what its name
+  says now gives exit 2 and no verdict.
+- Each file is checked against its name: seed, depth, budget, noise path 0, K 8, T 2, every needed checkpoint present
+  and finite, and the arm (as built: no `write_keys`, no cycle, no pacemaker; lever: `write_keys` "none"). A missing
+  checkpoint is malformed, no longer "not valid". A shift at the edge of the grid is malformed.
+- Described lines added or changed: the forms against [L, U] are labelled as without F1's fit error; exact sign-flip
+  p values for "mean step ≤ 0" and "mean step ≥ 0.439"; the all-checkpoint step over every seed that has a valid
+  checkpoint, which shows what the drop rule costs; predicted accuracies computed on the usable seeds; c(32) against
+  the distinct fillers at 32 back (11, 15, 14, 13, 13, 15, 15, 14), which carries the vocabulary question more
+  directly than the slope of the step; the lever lines say that the lever's step is inside one batch and the
+  as-built step crosses two.
+- The tests are 25 of 25 (`test_judge_step.out`), with new cases for each fault above. The test refuses a temporary
+  folder under `foundation-runs`.
+
+**3. S-SHAPE's wording.** It is asked at the 95% point for (usable marks − 1) degrees of freedom, and fails if fewer
+than two marks are usable. With all four marks that is 7.81 on 3, as 11.249 said. The reviewer also found the line
+lenient (it uses the between-seed variance) and blind to a slope pattern C64f shows. So "S-SHAPE holds" is weak
+support for "the same factor at every accuracy".
+
+**4. How much the step can settle: uncertain both ways. This replaces the confidence of 11.249's title.** 11.249
+added the two depths' path spreads as if independent (0.376 a seed, 0.133 for eight seeds). Two things it missed:
+- *Pairing.* A fresh seed's two runs share their noise tag. On the development seeds, pairing L32 with C64d by tag
+  gives a step spread of 0.287 on seed 105 and 0.091 on seed 106: 0.213 pooled, on 4 degrees of freedom (90% interval
+  0.14 to 0.51, the reviewer's). That is not significantly below 0.376. If it is real, eight seeds give about 0.075
+  and S-COST at F1's step would hold near 88%, not 49%.
+- *Training order.* The order of training depends on the seed and the budget, not the tag. The development paths
+  at one depth all share one order. A fresh seed's two runs have different orders (256 and 120 per combination). That
+  adds a spread the development figures do not hold.
+
+The lines are unaffected: they use the fresh seeds' own spread. The power tables in 11.249 are one model's figures.
+The sentences above depend on the realized [L, U], not on those tables.
+
+**5. "Decisive" was too strong.** With three paths a seed, a development-like step refutes F1 only 66% of the time;
+with four, 76%. The offer stands as "sharper", with two additions: the new paths are paired by tag at both depths,
+and running them only to 96 per combination changes the training order (the reviewer puts the effect on the shift
+near 0.003).
+
+**6. Multiplicity, and how the lines hang together.** The three step lines read one 90% interval. Every claim they
+allow is true whenever [L, U] covers the true mean step, so the chance that any is false is at most 10%. S-F1
+refutes F1 falsely about 8% of the time; S-BOUND and S-COST each make a false claim at most 5% of the time at their
+boundary. S-F1's holding is not support. S-F1 failing low implies S-BOUND holds; failing high implies S-COST holds.
+S-BOUND takes 0.439 as exact while S-F1 adds F1's fit error; both choices make "holds" more likely, and with the
+first law's own error (0.147) S-BOUND would rarely hold.
+
+**7. The forms, said exactly.** OLD was fitted on 16 to 32 back; F1 to F4 on 16 to 64 back; F4 was written after
+C64d was seen; "F0" in 11.249's table means no cost in this octave, not the fitted constant form. It is the
+two-parameter forms in depth (F1 to F4) that put a middling cost on this octave. Of the covariate forms that also
+survived, the read-rate form puts about +0.03 on it and the share form about +0.21 (the reviewer's figures from the
+development cells). F1's exponent was fitted on weighted cell shifts; in this entry's statistic the development step
+is +0.072, and the Monte Carlo row "+0.047" is the cell-fit figure.
+
+**8. The law, and the batch.**
+- 11.249's last reason was the weaker one. 11.213 asks for a prediction for a depth beyond the ladder, confirmed on
+  development seeds and then on fresh seeds. The octave from 32 to 64 back lies inside the range F1 was fitted on. So
+  this step cannot be that leg, whatever its power.
+- S-COST cannot tell a cost of depth from a difference between the two batches. The as-built step sets new runs
+  against C64f's, which ran from an older snapshot in an older environment. L-C1D ties the code on a short run made
+  today; it does not tie the environment C64f ran in. I looked in `foundation-runs/d1215` for a short 64-back run
+  saved from that batch and found none. A partial tie is possible and will be described if a worker is free before
+  the step is judged: the read certificate re-measured on one C64f run today, against its stored certificate.
+
+**9. Smaller points, accepted.**
+- "Other statistics do no better" was slightly wrong: every checkpoint below 0.97 has a little less spread (0.122
+  against 0.133). The reason for the two-point statistic is that its checkpoints match at both depths.
+- The relation of a seed's step to its own 64-back shift is positive by construction and is not to be described.
+- My expectation that the lever's step is "within 0.15" of the as-built step cannot be checked: the difference of
+  the two means has a standard error near 0.19.
+- The guard is as intended: if 11.244's driver stops after its runs, the step is not judged until 11.244 is.
+
+**A slip in the review, recorded.** While testing, the reviewer had synthetic files named with seeds 1301 to 1308
+under `foundation-runs` for a few minutes, and removed them itself. The chain had stopped by then, so 11.244's
+driver could not have seen them. Both drivers' `check` modes passed at 06:55 with the folder as it now is.
+
+**Cost.** One Opus reviewer, about 261 thousand tokens. Told to Michael at launch and here.
