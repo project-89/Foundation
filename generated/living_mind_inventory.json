@@ -109254,14 +109254,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 2391511,
+      "bytes": 2394979,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "518498a9596967ace3e0431d83bbc96963aeff73",
+      "git_blob_oid": "1262cbdddafbd1758b93ea5f4fd3f8a89d3aa04e",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/nursery_gate_v0/v15/DESIGN.md",
-      "sha256": "75015fe0a4a983e38cb9f55610704c4c4ae94ccd6dadc3b0bde6da4274ca88b2",
+      "sha256": "594cfac63dd1aa8a700942d8ef801509290d5aa10ea76b1849d57f780b6e2100",
       "tracked_at_head": true
     },
     {
@@ -112862,14 +112862,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 307180,
+      "bytes": 307654,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "24b5730baca3c0fd1e75e13d4dcf365a34312216",
+      "git_blob_oid": "77aa32b119bf6ff5fb8a5326425d1c8efac3ff02",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/organism/organism.py",
-      "sha256": "0420bd257d5ac2c5c39d11caeb8116d0b062d53f537fa647855f99549fe4f1ce",
+      "sha256": "be3a1de4a9383432a1b7549ca72e3e5c70074ba4513a8a45273233092f66698c",
       "tracked_at_head": true
     },
     {
@@ -114105,14 +114105,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 13211,
+      "bytes": 12655,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "408d0396fac96f86da5acafc3132634390192f46",
+      "git_blob_oid": "caab3e3e6d34dac5d01c4bb79d3c1164368c3869",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/organism/studies/d1215_homeostasis/read_cert.py",
-      "sha256": "15c027fa77513410a52b1398204539c682319e0646076955a4909f1fafd42a52",
+      "sha256": "0dea87f36a046f8468c2e3c71e3c3d9fd99a056469e9f910846da8a149928eb5",
       "tracked_at_head": true
     },
     {
@@ -117941,6 +117941,72 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/organism/studies/d1251_certfix/run_128.stopped.log",
       "sha256": "10193bd4669c744ef3ec068820e56e4d5fb9e10c9d9819d4819814272248e31c",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 1263,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "5d7f8c0a7e382b1a7dcb580f3b34d799fcd7076d",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d1251_certfix/second/C_exact.remeasured_cert.json",
+      "sha256": "70cb4b1a223f3f4dabc2fe6137a7a18f66267195f3f6648cec8c9e3da2e721d9",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 1263,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "5ee3dbb277b6968a62d99f7b215b23657eb44a99",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d1251_certfix/second/C_new.remeasured_cert.json",
+      "sha256": "1b39903a3a8734a038c714b8459544b9fc82a3f81b60dd63d29fb71dd9ed069b",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 1262,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "b178b1876bc43f41108cf416c8b5ada896369f1e",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d1251_certfix/second/S128.cert.json",
+      "sha256": "b89056595a15e9b52dc30c59535706aa8f43944d58eec638733a7c628713a908",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 156,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "48b1031fcc6c6e1f0fab406e6bccaba5553202ad",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d1251_certfix/second/check_1244.refused.log",
+      "sha256": "710e053833714a535e5525da1035cb897d98a0d7f90981c21f64f865aa739c85",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 113,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "09268bb8d5040c6bc9096d0ca66ffc13a06c6567",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d1251_certfix/second/check_128.refused.log",
+      "sha256": "c05b4d20ba0247139e1758f38b6d1d42661488f74cdbccb5d1b52264123a3260",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 283,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "8f45304e350b16f6937065b59b310fff57ed7ccb",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d1251_certfix/second/check_wiring.log",
+      "sha256": "9d8cf9cf87f04ce841a045ab2d9c55f9657ed85bf107ec201e5cb9eb66748573",
       "tracked_at_head": true
     },
     {
