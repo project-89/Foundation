@@ -27617,3 +27617,87 @@ stage-2 world at K = 32 and the Gate. Nothing of that is launched by this entry.
 next, as approved, on the arm as built. It does not use the lever.
 
 **Who has read this.** I worked alone. No one else has read the judge's output, the driver's log or this entry.
+
+## 11.238 The self-writing ring: a one-way ring whose bonds write themselves (mathematics and expectations, written 17:10, 2026-11-11, before any number is computed)
+
+**Why.** Michael's picture of life (11-11) has three ingredients in my mapping: a drive, a handed current, and bonds
+that write themselves. They asked for the smallest system that holds all three, and whether its stored order and the
+work it draws rise together. Michael approved starting here ("yes start there"). This entry is a toy model in
+mathematics. It is not the organism and it is not a claim about life. I searched the Lean canon first: `ChiralRing`
+holds the one-way ring with one fixed gain; `JointCoherenceAscent` holds self-writing bonds on a reciprocal
+(gradient) network; `CLRCouplingFieldDynamics` holds reciprocal writes as an operator split. No file holds a one-way
+ring with its own bond on each link and a write law. No literature was searched and no novelty is claimed.
+
+**The model.** `n` phase units on a ring. Unit `i` is driven by its predecessor alone, through its own bond `K_i`.
+Write `u_i = phi_{i-1} - phi_i` (`ChiralRing.diff`) and `f_i = K_i sin u_i` (the pull on unit `i`).
+
+    d phi_i / dt = omega + K_i sin u_i                 (ChiralRing.directed, with a gain on each bond)
+    d K_i / dt   = eta (cos u_i - K_i / r)             (the Hebbian write of joint ascent, cost K^2 / (2r))
+
+So `d u_i / dt = f_{i-1} - f_i`. The sum of the `u_i` is fixed: the winding is conserved while no unit slips.
+
+**Derived (by hand, to be checked in numbers and then in Lean).**
+
+1. *Capital still rises.* With `C = sum_i (K_i cos u_i - K_i^2 / (2r))`, along every solution
+
+       dC/dt = eta sum_i (cos u_i - K_i / r)^2 + (1/2) sum_i (f_i - f_{i-1})^2  >= 0.
+
+   The phase flow is not a gradient flow (`NonreciprocalFlow`), yet free capital is a Lyapunov function of the joint
+   flow. With one fixed gain this is `directed_lyapunov`. Capital stops rising exactly when every bond is settled
+   (`K_i = r cos u_i`) and every unit feels the same pull (the ring turns rigidly).
+2. *The flowing states.* For winding `q`, lag `psi = 2 pi q / n`: all `u_i = psi`, all `K_i = r cos psi`, and every
+   unit turns at `Omega = omega + (r/2) sin 2 psi`.
+3. *Power drawn.* In the frame turning at `omega`, the one-way pulls do work on the units at the rate
+   `P = sum_i f_i^2`, all of it dissipated. Exactly, `P = (1/2) sum (f_i - f_{i-1})^2 + sum f_i f_{i-1}`: the first
+   part is the phase part of the capital's rise (relaxation), the second is what remains when the ring has settled
+   (the price of the flow). A ring driven both ways has `P = 0` in every twisted state.
+4. *At a flowing state.* `C* = (n r / 2) cos^2 psi`, `P* = (n r^2 / 4) sin^2 2 psi`, so `P* = 2 r C* sin^2 psi`.
+5. *One budget.* `(2 f / r)^2 + cos^2 2 psi = 1` with `f = (r/2) sin 2 psi`. The pull and the stability margin
+   (item 6) lie on one circle, the self-writing form of `circulation_stability_circle`, at twice the angle.
+6. *Stability.* The second-order form of `C` at a flowing state is, on each bond,
+   `-(r cos^2 psi) x^2 - 2 (sin psi) x y - y^2 / r` in `(du_i, dK_i)`, negative definite exactly when
+   `cos 2 psi > 0`. Since `C` rises along the flow, a flowing state is stable when `cos 2 psi > 0` and unstable when
+   `cos 2 psi < 0` (for `n >= 2`). In windings: stable iff `8 |q| < n` (on the branch of positive bonds). With a
+   fixed gain the line is `4 |q| < n` (`twist_stable_of_small_winding`). The cause, with slow bonds: a bond that
+   grows pulls its pair into step, which makes it grow more, at the rate `-eta cos 2 psi / (r cos^2 psi)`.
+7. *Consequences.* The power drawn is largest at `psi = pi/4`, which is exactly the edge of stability. The untwisted
+   ring (the crystal) has the most capital and draws no power. With every bond positive, the smallest ring with a
+   stable flowing state has nine units. Across windings, order and flow trade against each other. Within one winding, with bonds growing
+   from zero, `C` and `P` rise together (`P = n K^2 sin^2 psi`, `C` rising while `K < r cos psi`).
+
+8. *Signed bonds: half steps.* The write lets a bond go negative. Turning one unit by half a turn and changing the
+   sign of its two bonds changes nothing (`f_i` and both laws are unchanged), so an even number of negative bonds
+   can be removed. An odd number cannot. The settled uniform states are then `psi = pi j / n` for whole `j`
+   (even `j` is the winding `q = j/2`; odd `j` carries one sign that cannot be removed), with a negative bond
+   standing half a turn off. Items 4 to 6 hold as written in `psi`: stable iff `4 |j| < n`. In the odd class a ring
+   of five holds a stable flowing state (`j = 1`, `psi = 36` degrees).
+
+**A correction to my own working.** Before deriving item 6 I had taken every winding to be stable, because the
+settled gain `r cos^2 psi` is never negative. That holds only for bonds held still. Letting the bonds move halves
+the stable range.
+
+**What the model does not hold.** The write is passive: the power drawn does not feed the bonds. So the third
+ingredient of the mapping (stored order raising the intake, the intake raising the order) is not in this model. The
+write here works against the flow beyond `pi/4`. No noise, no amplitudes, equal natural frequencies.
+
+**The check in numbers (a toy script, one thread, niced; not organism work).** Script
+`/Users/parzival/workspace/foundation-runs/ring_2026-11-11/ring_check.py`. Settings, chosen here: `r = 2`,
+`eta = 0.5`, `omega = 0`, fourth-order Runge-Kutta with step 0.01. The class `j` of a state is read as
+`(1/pi) sum_i v_i`, with `v_i` the difference `u_i` brought into `(-pi/2, pi/2]` by half turns.
+
+| check | what runs | expectation, written before any value is read |
+| --- | --- | --- |
+| R1 | `n = 16`, five random starts (phases uniform, bonds uniform in `[-1, 2]`), to `t = 50` | the formula of item 1 matches the measured slope of `C` to 1 part in 1,000 at every step where the slope exceeds 1e-6, and `C` never falls by more than 1e-9 |
+| R2 | `n = 16`, the flowing states `q = 1, 2, 3` started exactly | each stays; every unit turns at `sin 2 psi` (0.7071, 1, 0.7071); `C*` and `P*` match item 4 to 1e-9 |
+| R3 | `n = 16`, `q = 1` and `q = 3`, perturbed by 1e-6 in every `u_i` and `K_i`; and `q = 3` with bonds held still (the control) | `q = 1` decays; `q = 3` grows; `q = 3` with bonds held still decays. The growth rate of `q = 3` matches the largest real part among the eigenvalues of the linearisation (computed in the script from the 2 by 2 blocks of each ring mode) within 5 percent |
+| R4 | `n = 16`, `q = 2` (the edge), same perturbation | no expectation: the linear rate is zero and I have not worked out the next order |
+| R5 | `n = 16`, `q = 1`, bonds started at zero with the phases exact | `C` and `P` both rise at every step and reach `C*` and `P*` |
+| R6 | rings of 5, 7, 8, 9 units with every bond positive at `q = 1`, perturbed by 1e-6, to `t = 2000` | 9 stays (`j = 2`); 7 and 5 leave; 8 no expectation |
+| R7 | the same rings of 5 and 7, where they end | a guess, low confidence: one bond turns negative and the ring settles at `j = 1` (for 5: `psi = 36` degrees; for 7: `psi = 25.7` degrees), still flowing |
+| R8 | `n = 16`, 200 random starts (phases uniform, bonds zero), to `t = 2000` | every run settles to a uniform state of some class `j` with `|j| <= 3` (the stable ones); the most common class is `j = 0`; described: the share of runs that end flowing (`j != 0`) |
+| R9 | the fate of `n = 16`, `q = 3`, ten perturbation seeds | a guess, low confidence: it sheds half steps and ends at `|j| = 3` |
+
+A miss on R1, R2, R3, R5 or the stated parts of R6 and R8 means a derivation above is wrong and is reported as
+such. R7 and R9 are guesses and are scored as guesses.
+
+**Who has read this.** I worked alone. No one else has checked the derivations.
