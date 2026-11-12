@@ -27816,3 +27816,103 @@ write that the current feeds is the next model; it is not started and it will ge
 before any number.
 
 **Who has read this.** I worked alone. No one else has checked the file or this entry.
+
+## 11.241 Lean: `FiniteNudge`, the learning write as the exact slope of one capital at any size of nudge, and its ledger (18:25, 2026-11-11)
+
+Michael asked two things on 2026-11-11. How does the founding law, I = dC/dt >= 0, sit in the learning rule? And does
+the law count entropy and free energy? I answered both in prose and offered to state the answers in Lean; they said
+yes. This entry is that Lean. It adds no measurement and nothing here is measured on the organism. No reviewer other
+than me has read the file. I believe a close form of the main statement (the free energy difference between the two
+nudged phases, used as the objective at a finite nudge) is known in the equilibrium-propagation literature. That is
+from memory. The literature was not searched and no novelty is claimed.
+
+**The file.** `Foundation/Rung0_Substrate/FiniteNudge.lean` (Lean commit b87cb5696), 23 nodes, all flagged
+`mathematics` as the neighbouring Gibbs files are; the registry now holds 1,671 Lean nodes. Standard axioms only.
+It builds on `gibbsFree_hasDerivAt` (HellmannFeynman), `gibbsLossGrad_hasDerivAt` and `gibbsCov` (FiniteTempEP),
+`gibbsEntropy` and `gibbsVar_nonneg` (GibbsEntropy), and `centeredEPContrast` (EngineRuntimeBridge).
+
+**The setting.** A finite set of states. Bonds b with strengths K_b and agreements a_b(state). A reward R(state).
+The world's pull lam on the reward. Utility u = sum_b K_b a_b + lam R. The settled state is the Gibbs state at
+inverse temperature beta, and
+
+    Phi(K, lam) = (1/beta) log sum_states exp(beta u)
+
+is its free capital (minus the Helmholtz free energy, with energy = -u and temperature = 1/beta).
+
+**The law.** Let the world pull by +n (toward the reward) and by -n (away). Define
+
+    C_n(K)  = [Phi(K, +n) - Phi(K, -n)] / (2n) - sum_b K_b^2 / (2r)
+    write_b = (<a_b>_(+n) - <a_b>_(-n)) / (2n) - K_b / r.
+
+| statement | what it says |
+|---|---|
+| `Phi_path_hasDerivAt`, `Phi_nudge_hasDerivAt` | along any path of bonds and pull, dPhi/dt = sum_b K'_b <a_b> + lam' <R> |
+| `nudgeCapital_path_hasDerivAt` | along any path of bonds, dC_n/dt = sum_b K'_b write_b. The write is the exact slope of C_n. No smallness of n is used |
+| `finite_nudge_ascent`, `finite_nudge_rate_nonneg` | if dK_b/dt = eta write_b then dC_n/dt = eta sum_b write_b^2, never negative for eta >= 0 |
+| `finite_nudge_ascent_gains` | the same with a gain on each bond: dC_n/dt = sum_b g_b write_b^2 |
+| `write_eq_centeredEPContrast` | the write's first term is the canon's centred contrast, read on exact settled averages |
+| `bracket_eq_average_reward` | [Phi(K, n) - Phi(K, -n)]/(2n) = (1/2n) times the integral of <R>_l over l from -n to n |
+| `bracket_tendsto_reward`, `write_tendsto`, `nudgeCapital_tendsto` | as n -> 0: the bracket -> <R> with the world silent, the write -> beta Cov(a_b, R) - K_b/r, C_n -> <R> - cost |
+| `rewardCapital_path_hasDerivAt` | the limit of the write is the exact slope of the limit capital |
+
+**What the capital is.** `bracket_eq_average_reward` gives C_n a plain meaning: the expected reward, averaged over
+every pull between "away" and "toward", less the cost of holding the bonds. The difference Phi(K, n) - Phi(K, -n)
+is the free capital that one slow swing of the world's pull from -n to +n delivers to the settled state. So the
+write at a finite nudge climbs the reward the system would earn across the whole swing, where the vanishing-nudge
+write climbs the reward at the centre of it.
+
+**Relation to the canon.** `finiteTempEP` proves the vanishing-nudge identity. `centeredFiniteEP_decomposition`
+books a finite nudge as an error against the zero-nudge gradient (exact gradient + nudge error + settle error) and
+asserts no smallness. Both remain true. This file adds a second reading of the same contrast: for exact settled
+averages it has no nudge error at all as the gradient of C_n. The settle error (finite windows) is untouched.
+
+**One function.** The file then adds the Hebbian term and states the two writes as one:
+
+    C(K)     = Phi(K, 0) + mu [Phi(K, +n) - Phi(K, -n)] / (2n) - sum_b K_b^2 / (2r)
+    dK_b/dt  = eta dC/dK_b = eta ( <a_b>_0 + mu (<a_b>_(+n) - <a_b>_(-n)) / (2n) - K_b / r )
+    I = dC/dt = eta sum_b (dC/dK_b)^2 >= 0.
+
+| statement | what it says |
+|---|---|
+| `oneCapital_path_hasDerivAt` | the write in the second line is the exact slope of C, at any nudge n and any weight mu |
+| `one_ascent` | along that write, dC/dt = eta sum_b write_b^2 |
+| `oneWrite_silent`, `oneCapital_silent` | at mu = 0 the write is the Hebbian write and C is free capital with the world silent, less cost |
+
+mu weighs the world's reward against the system's own agreement. This is the founding law's form, I = dC/dt >= 0,
+as a theorem for one stated C in this idealised setting. It is not the product C = I_phase x rho of the canon paper,
+whose ascent stays unproved (`positive_capital_does_not_force_nonnegative_derivative`).
+
+**The ledger.**
+
+| statement | what it says |
+|---|---|
+| `Phi_eq_held_add_entropy` | Phi = <u> + S/beta: free capital is what is held plus temperature times entropy |
+| `held_path_hasDerivAt` | along any slow path of the utility, d<u>/dt = <u'> + heatOut, heatOut = beta Cov(u, u') |
+| `entropy_path_hasDerivAt` | dS/dt = -beta heatOut |
+| `entropy_bonds_hasDerivAt` | under any write at a fixed pull, dS/dt = -beta^2 sum_b K'_b Cov(u, a_b) |
+| `entropy_scaling_hasDerivAt`, `entropy_scaling_nonpos` | with the world silent, growing every bond in proportion (K'_b = c K_b, c >= 0) changes the entropy at -c beta^2 Var(u) <= 0 |
+
+<u'> is the rate of the free capital (the first row of the first table). So the ledger reads: what the settled
+state holds rises by the free capital gained plus the heat sent out, and the state's entropy falls by beta times
+that heat. When the bonds grow in proportion the state orders and the entropy it loses goes out as heat. This is the
+exact form of the page's "Entropy's arrow" arithmetic.
+
+**What this does for the one equation.** In this setting the first of the three lines I gave Michael (ascent) is
+now a theorem for the reward-driven write at any nudge, and the second (the ledger) is stated for any slow path.
+Both of the program's kinds of write climb one function of the bonds (`one_ascent`): the Hebbian term climbs Phi with
+the world silent, the reward term climbs Phi's response to the world's swing, and one cost holds both. The canon's
+Hebbian ascent on phase densities (`thermal_joint_coherence_ascent`) is a separate theorem in a richer setting and is
+not derived from this file. The reading "the world enters as one more bond of strength lam" stays a proposal of
+mine. The third line (stored order raises captured work) is not touched here; 11.239 and the entry above show that a
+passive write on a one-way ring does not close it.
+
+**What is not shown.** Exact Gibbs averages of a finite state set, the state settled at every instant, a fixed
+rule, and a cost K^2/(2r) that is a choice. The organism reads averages over finite windows of a driven system
+with amplitudes, takes finite steps, and has acceptance bars, births, races, bells and avoidance. `heatOut` is a
+name under the reading energy = -u; no bath is modelled. The sign of the entropy rate along the learning write
+itself is not fixed by any statement in the file. The free capital here is a relaxation quantity: its ascent is not
+a claim that the system does work or survives. The distance-from-equilibrium capital (Michael's counter-arrow) is
+a different quantity and is not in this file. Whether C_n helps explain the organism's measured learning is
+untested.
+
+**Who has read this.** I worked alone. No one else has checked the file or this entry.
