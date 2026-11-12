@@ -514,6 +514,15 @@ bottlenecks on exactly its missing clause):
 > criterion) over all non-antipodal, $\mathbb{R}^3$-spanning, equal-length bond sets
 > $\{z{=}3\ \text{octant},\ z{=}4\ \text{simplex},\ \text{non-antipodal}\ z{=}5\ \text{cone},\ z{=}6\ \text{antiprism},\ \text{hyperhoneycomb}\}$.
 
+*(Note, 2026-11-12. The product capital $C = I_\varphi\cdot\rho$ named in this section was
+retired as the capital of record on 2026-11-11 (v15 DESIGN 11.242). A neighbouring test has
+been run since this section was written: across whole lattices, $z=4$ as the maximum of that
+product was refuted on 2026-07-06 (`docs/living_mind_paper/10_validation_ledger.md`, row N1:
+the product rises with $z$ at every step, and bcc with $z=8$ tops both panels). That row
+leaves the structural $z=4$ untouched and names the constrained form as the live hypothesis.
+Whether it settles the experiment above, which restricts to non-antipodal bond sets, has not
+been checked. Nothing else in this section is reworded.)*
+
 If the simplex wins on the substrate's *own* observable, $z=4$ becomes a theorem and
 Conjecture S has its first concrete instance. If a $z=3$ or $z=5$ competitor ties or beats
 it, $z=4$ is confirmed soft and S needs a different mechanism. Either way it is decisive,
