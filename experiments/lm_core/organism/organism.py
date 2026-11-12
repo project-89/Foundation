@@ -2764,10 +2764,11 @@ class Organism:
             self._family_keys = np.array([bool(self.filing.in_use[m]) and k[m] >= self.filing.acceptance_bar(m)
                                           for m in range(self.body.registers)])
         self.substrate.mouth_coupling = self._mouth_avoidance(winner)
+        self._window_clock = "recall"                                # `_clamped_window` below (11.236, 11.252)
         try:
-            final_state, samples = self._clamped_window(np.atleast_2d(cue), np.atleast_2d(mask), rng=rng,
-                                                        clock="recall")
+            final_state, samples = self._clamped_window(np.atleast_2d(cue), np.atleast_2d(mask), rng=rng)
         finally:
+            self._window_clock = None
             self.substrate.mouth_temperature_scale = 1.0
             self.substrate.mouth_coupling = None
 
@@ -3819,15 +3820,18 @@ class Organism:
         pacemaker = getattr(self, "_pacemaker", None)
         return None if pacemaker is None else pacemaker.window(name)
 
-    def _clamped_window(self, cue, mask, target=None, nudge=0.0, rng=None, clock=None):
+    def _clamped_window(self, cue, mask, target=None, nudge=0.0, rng=None):
         """One more window of the trajectory with the cue clamped (and, for learning, the mouth nudged toward or away
         from `target`), under the last search's quench, with the mouth connected. Returns (the state at the end, the
-        recorded samples). The recall window, the learning runs and read_on_register are all such windows. `clock`
-        ("recall" or "learn"; `pacemaker` above, 11.236): the item's own window of that name, which the pacemaker
-        times when the organism has one. Without it the window keeps its as-built length."""
+        recorded samples). The recall window, the learning runs and read_on_register are all such windows.
+        `self._window_clock` ("recall" or "learn"; `pacemaker` above, 11.236): set by the caller around the item's own
+        window of that name, which the pacemaker times when the organism has one. Without it the window keeps its
+        as-built length. It is an attribute and not an argument (11.252) so that this method keeps the signature the
+        read certificate's wrapper was written for (studies/d1215_homeostasis/read_cert.py, 11.215)."""
         quench = self.search_quench.copy()
         t = self.timing
         window = t.learn if target is not None else t.recall
+        clock = getattr(self, "_window_clock", None)
         head, recorded = (self._clocked(clock) if clock else None) or (window - t.record, t.record)
         self.substrate.run(head, cue, mask, target, nudge, excitability_offset=quench, rng=rng)
         samples = self.substrate.run(recorded, cue, mask, target, nudge, excitability_offset=quench, rng=rng,
@@ -3998,11 +4002,13 @@ class Organism:
         hold = float(getattr(self, "context_weight", 0.0)) > 0.0
         if hold:
             substrate.bank_hold = True                           # the context held as a fixed field (11.97)
+        self._window_clock = "learn"                             # `_clamped_window` above (11.236, 11.252)
         try:
             nudge = float(getattr(self, "nudge", NUDGE))         # the teaching signal's size (11.83)
-            _, samples_toward = self._clamped_window(cue, mask, target_code, +nudge, clock="learn")
-            _, samples_away = self._clamped_window(cue, mask, target_code, -nudge, clock="learn")
+            _, samples_toward = self._clamped_window(cue, mask, target_code, +nudge)
+            _, samples_away = self._clamped_window(cue, mask, target_code, -nudge)
         finally:
+            self._window_clock = None
             if hold:
                 substrate.bank_hold = False
             substrate.frozen_inhibition = None

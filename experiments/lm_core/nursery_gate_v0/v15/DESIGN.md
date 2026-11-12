@@ -29032,3 +29032,49 @@ The stop cost about fifteen minutes of smokes and the idle time until the restar
 **The lesson, as a rule.** A change to the signature of an organism method is checked against every tool that wraps
 that method before it is committed: `read_cert.py`'s traced window, the replay tool's three hooks and the key-step
 tool's two. 11.236's wiring check did not do this.
+
+## 11.252 THE REPAIR MOVED TO THE ORGANISM'S SIDE (06:55, 2026-11-12): both drivers refused 11.251's snapshot, rightly; the certificate tool is the ladder's again, byte for byte, and the organism keeps the signature that tool was written for
+
+**What happened to 11.251's repair.** I took snapshot run-91ea04fdd and ran both drivers' `check` modes on it, as
+11.251 said. Both stopped at 06:49:06:
+- the rung: "d1215_homeostasis/read_cert.py differs from the ladder's snapshot (R-C1c): stops";
+- 11.244: "d1215_homeostasis/read_cert.py differs from the snapshot that ran C64f (L-C1D does not reach the
+  checkpoints or the certificate): stops".
+
+Those controls are static and preregistered. They ask that the code which measures checkpoints and certificates is
+the ladder's own, byte for byte, because the dynamic twins do not reach it. 11.251 changed that file. The controls
+did what they were written to do, and my repair was on the wrong side. Nothing was launched from run-91ea04fdd.
+
+**The repair now.** `read_cert.py` is restored to the ladder's bytes (identical to commit 4023d24bb's). The change
+is made where the fault was introduced, in `organism.py`, and it is confined to 11.236's plumbing:
+- `_clamped_window` has its old signature again (no `clock` argument).
+- The two callers that named a window (the recall and the learning runs) now set `self._window_clock` around their
+  calls and clear it afterwards; `_clamped_window` reads it. With no pacemaker `_clocked` returns None, as before,
+  and the window keeps its as-built length.
+
+**Checks** (`studies/d1251_certfix/second`; the same three short replays as in 11.251, now with the ladder's
+`read_cert.py` and the changed `organism.py`):
+
+| check | found |
+|---|---|
+| a: the bridge's as-built smoke C_new against its stored certificate | 24 of 24 fields equal; replay identical |
+| b: the bridge's exact-cycle smoke C_exact against its stored certificate | 24 of 24 fields equal; replay identical |
+| c: the certificate on the failed smoke S128 | completes; equal in 24 of 24 fields to the certificate 11.251's repair measured |
+| 11.236's wiring check (`check_wiring.py`, static) | W-A to W-F hold |
+
+The drivers' own controls are the real test and run again at the restart: R-C1c (static), R-C1 (the 4-back twin
+against the ladder's code, bit for bit), R-C2 (the 128-back smoke with its certificate), and 11.244's L-C0 to L-C1L.
+
+**What is not checked.** No organism with a pacemaker has ever been run (11.236 was code and static checks only), so
+the new plumbing is untested with a pacemaker switched on, as the old plumbing was. And `read_cert.py` as it stands
+times its traced recall at the as-built length: a certificate for an organism with a pacemaker needs its own tool.
+Both belong to the preregistration of step 3 (the pacemaker test), which must include a twin run and a certificate
+check before any line is read.
+
+**Corrections to 11.251.** Its section "The repair" describes a change that is withdrawn, and its checks a to c
+measured that withdrawn change (their files stay in `studies/d1251_certfix`). Its rule stands and is sharper now:
+the instruments of a preregistered ladder are not edited; new code adapts to them, or the instrument's change is
+preregistered with its own control.
+
+**Restart.** A new snapshot is taken from the commit that holds this entry. Both drivers' `check` modes must pass on
+it before the chain is started. The entry that reads either run gives the times.
