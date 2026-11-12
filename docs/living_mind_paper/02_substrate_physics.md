@@ -1,5 +1,7 @@
 # Part 2 — The Substrate: An Oscillator Lattice as a Physical Medium
 
+> **Retired 2026-11-11 (v15 DESIGN 11.242).** The product $C = I_\varphi\cdot\rho$ is not the program's capital of record, and no new claim rests on it. The capital of record is free capital (`JointCoherenceAscent.freeCapital`; on the spine `SpineCoherenceAscent.freeCapital_eq_spine`; thermal form `thermalCapital`), whose ascent is proved (`joint_coherence_ascent`, `coherence_ascent_on_spine`, `thermal_joint_coherence_ascent`). This draft predates the retirement; the paper pass will reword it.
+
 *Living Mind paper, Part 2. Companion to Part 3 (`03_theorem_stack.md`), which certifies rung-by-rung
 the mathematics this part narrates. Every claim carries a rigor tier and a provenance (Lean node,
 cert, or frozen commit). The negatives are load-bearing: this part earns its credibility from what the

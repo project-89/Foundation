@@ -326,7 +326,7 @@ Effort tags: S = hours, M = days, L = weeks.
   predicate; every rooting lemma is at unit amplitude and K >= 0; `SpineEP` covers one scalar coupling-strength parameter along a
   fixed pattern on a finite grid, not per-bond EP.
 - Evidence: `Spine.lean:39-44,176-195`; `SpineEP.lean:17-21`; `SpineDrive.lean:17-22` (h >= 0, references held by the controller).
-- Action: (M) define r_i from the field (it also unlocks the canon capital C = I_phi * rho); (S) state A_bound as an invariant a flow
+- Action: (M) define r_i from the field (the canon product C = I_phi * rho it would also unlock is retired, 2026-11-11); (S) state A_bound as an invariant a flow
   must satisfy and prove the SL quintic keeps it; (M) per-bond EP on the spine.
 
 ### 17. [MODERATE] The rooting gate is one-directional and permissive; the classification is not reproducible

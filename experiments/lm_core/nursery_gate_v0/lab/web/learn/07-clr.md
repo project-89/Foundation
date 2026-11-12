@@ -56,7 +56,7 @@ v03/canon_metrics.py computes, on the read state:
 - N_active = Σ σ(a), and K̄ = Σ K σσ / N_active²;
 - B_fb = 1 − |μ₂|, the spectral gap of the random walk D⁻¹K, with |μ₂| its second-largest eigenvalue magnitude;
 - ρ = N_active · K̄ · B_fb · (1 + 0.1·NPD), where 0.1 is a named free postulate;
-- the capital C = I_phase · ρ.
+- the canon's product C = I_phase · ρ (retired as the capital of record on 2026-11-11; the program's capital is free capital, Σ K cos Δθ − Σ U(K)).
 
 Capital.lean is careful about that last line. C = I_φ · ρ is a definition. What follows from the product form is proven: C is zero whenever either factor is, and dC/dt = I′ρ + Iρ′. The ascent law dC/dt ≥ 0 is not proven.
 

@@ -72,7 +72,7 @@ lakefile.toml            mathlib-only spine
 lake-manifest.json       the drift-proof pin (exact mathlib rev) — COMMITTED
 Foundation/              the nodes, by escalation rung:
   Meta.lean                NodeMeta / node taxonomy
-  Rung0_Substrate/         oscillator, coupling, capital C, CLR, coherence ascent
+  Rung0_Substrate/         oscillator, coupling, free capital (product C retired), CLR, coherence ascent
   Rung1_EM_2D/             BKT (K=2/π), photon, Maxwell, Coulomb — the α-root
   Rung2_Matter_3D/         vortex-line persistence, Dirac, z=4, α, g=2
   Rung3_Strong_Frame/      S¹→SO(3), Yang-Mills, Skyrmion, Koide

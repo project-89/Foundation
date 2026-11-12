@@ -87,7 +87,7 @@ export const EX = {
 <li><strong>N_active</strong> = Σ σ(a). <strong>K̄</strong> = Σ K σσ / N_active².</li>
 <li><strong>B_fb</strong>: the spectral gap 1 − |λ₂| of the random walk D⁻¹K.</li>
 <li><strong>NPD</strong>: nested phase depth, the depth of coherence-gated clusters within clusters (τ_PLM = 0.3032 = R₀(K_BKT); <code>NestedDepth.lean</code>).</li>
-<li><strong>ρ</strong> = N_active · K̄ · B_fb · (1 + 0.1·NPD), and <strong>capital C = I_phase · ρ</strong> (the product rule is proven; β = 0.1 is a postulate).</li>
+<li><strong>ρ</strong> = N_active · K̄ · B_fb · (1 + 0.1·NPD), and the canon's product <strong>C = I_phase · ρ</strong> (retired as the capital of record on 2026-11-11; the product rule is proven; β = 0.1 is a postulate).</li>
 </ul>
 <p><strong>Honest note.</strong> At birth the organism's coupling graph P–H–L is <em>bipartite</em>: the random walk has an eigenvalue −1, and B_fb, ρ and C are exactly 0. Learning writes bonds inside each register, which close odd cycles, so after learning B_fb is small but nonzero (about 0.003 in a trained life), and ρ and C stay near 0. This is the known QC-1 blind spot. Meter v2 found that Q_C does not track learning in this organism. The meters are shown as the canon computes them. The informative ones here are I_phase, NPD, the CLR share, the effective rank and I_E (energy alignment).</p>` },
 

@@ -55,7 +55,7 @@ See `docs/CANON_LOCK_2026-07-05.md` for the full Edge-Law / free-energy-EP / edg
 
 | LT | mig | tri | registry label | Summary (title) |
 |---|---|---|---|---|
-| LT-01 | ◐ | MIG | PROVED | **Coherence Capital Product Theorem (master chain)** |
+| LT-01 | ◐ | MIG | PROVED | **Coherence Capital Product Theorem (master chain)** — product retired as capital of record 2026-11-11; Thm 7.1 ascent circular |
 | LT-02 | ◐ | MIG | PROVED | **Coherence-Energy-Matter Pure Math Foundation** |
 | LT-03 | ◐ | MIG | PROVED | **Spectral Constants Derivation** — band-edge migrated; R_crit DISSOLVED, τ_PLM decalibrated (not back-annotated) |
 | LT-04 | ◐ | MIG | PROVED | **NPD Spectral Theorem** — NPD structural nodes migrated; growth-law open |

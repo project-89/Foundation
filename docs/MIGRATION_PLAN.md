@@ -29,8 +29,8 @@ numeric/empirical; honest **labels** for imported/refuted/frontier.
 | N-CAP-BOTHREQ — `I_φ=0 ∨ ρ=0 ⇒ C=0` | 0 | lean | **proven** | ✅ **DONE** (`capital_both_required`, axioms ⊆ allowlist) |
 | N-CAP-PRODRULE — `dC/dt = I_φ'·ρ + I_φ·ρ'` | 0 | lean | **proven** | ✅ **DONE** (`capital_deriv`, `deriv_mul`) |
 | N-CAP-SAT — `C ≤ I_max·ρ_max` (Thm 5.3) | 0 | lean | **proven** | ✅ **DONE** (`capital_le_of_le`) |
-| N-THM-L — Theorem L: `dC/dt≥0 → PLMs` | 2 | frontier | proven-on-paper | ⏳ (Lean-gated on LaSalle→mathlib) |
-| N-LT01-ASCENT — Thm 7.1 composite ascent | 2 | frontier | **proven-CONDITIONAL** on A1–A10 | ⏳ (budgeted ascent, not pointwise) |
+| N-THM-L — Theorem L: `dC/dt≥0 → PLMs` | 2 | frontier | proven-on-paper | RETIRED 2026-11-11 for the product (Thm 7.1 circular); free-capital form PROVEN: `joint_coherence_ascent` |
+| N-LT01-ASCENT — Thm 7.1 composite ascent | 2 | frontier | **proven-CONDITIONAL** on A1–A10 | RETIRED 2026-11-11 for the product (Thm 7.1 circular); free-capital form PROVEN: `joint_coherence_ascent` |
 | N-DIAMOND-SIMPLEX — static tetrahedral simplex | 2 | lean | proven | ✅ DONE (`Rung2_Matter_3D/Diamond.lean`) |
 | N-LT82-ZBOUND — `z ≥ 4` (3D bipartite spanning) | 2 | lean | proven (lower bound) | ⏳ (gives z≥4, NOT z=4; energy favors FCC) |
 | N-LADDER — "matter doesn't persist in 2D" → 3D | 2 | empirical | empirical/physical-argument | ⏳ (not a closed theorem) |

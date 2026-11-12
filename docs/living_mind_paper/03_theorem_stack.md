@@ -1,5 +1,7 @@
 # Part 3 — The Certified Theorem Stack
 
+> **Retired 2026-11-11 (v15 DESIGN 11.242).** The product $C = I_\varphi\cdot\rho$ is not the program's capital of record, and no new claim rests on it. The capital of record is free capital (`JointCoherenceAscent.freeCapital`; on the spine `SpineCoherenceAscent.freeCapital_eq_spine`; thermal form `thermalCapital`), whose ascent is proved (`joint_coherence_ascent`, `coherence_ascent_on_spine`, `thermal_joint_coherence_ascent`). This draft predates the retirement; the paper pass will reword it.
+
 *Living Mind paper, Part 3. Part 2 (`02_substrate_physics.md`) narrates the medium; this part certifies
 it. The Foundation is a machine-checked derivation DAG — at the time of writing, **95 nodes**
 (`generated/registry.yaml`, `node_count: 95`): 94 `proven` theorems and 1 `assumed` axiom

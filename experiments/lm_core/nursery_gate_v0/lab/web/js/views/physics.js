@@ -225,7 +225,7 @@ export class PhysicsView {
       ["I_phase", c.full_I_phase, "phase alignment of the active units"], ["N_active", c.full_N_active, "soft count of active units"],
       ["K̄", c.full_K_bar, "mean active coupling"], ["B_fb", c.full_B_fb, "spectral gap of the walk (≈0: nearly bipartite)"],
       ["NPD", c.full_NPD, "nested phase depth (canon)"], ["ρ", c.full_rho, "N_active · K̄ · B_fb · (1 + 0.1 NPD)"],
-      ["C = I_phase · ρ", c.full_C, "coherence capital"], ["Q_I_phase", c.Q_I_phase, "on the quotient (one oscillator per register)"],
+      ["C = I_phase · ρ", c.full_C, "canon product (retired as capital of record)"], ["Q_I_phase", c.Q_I_phase, "on the quotient (one oscillator per register)"],
       ["Q_NPD", c.Q_NPD, "nested depth on the quotient"], ["I_E", c.I_E, "energy alignment −H/H_max (bonds)"],
       ["register lock", c.hidden_block_lock, "mean |Σ e^{iθ}| within registers"], ["registers locked", c.hidden_blocks_locked, "lock ≥ τ_PLM = 0.303"],
     ];

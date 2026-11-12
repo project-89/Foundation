@@ -201,6 +201,8 @@ disconnected system has $C=0$; a richly connected but incoherent one has $C=0$.
 descent, noise bound), $\dfrac{dC}{dt} \geq 0$, and legal trajectories converge to
 **phase-locked modes (PLMs)** — the attractors.
 
+**Retired 2026-11-11 (v15 DESIGN 11.242).** The product $C = I_\varphi\cdot\rho$ is not the program's capital of record, and no new claim rests on it. The capital of record is free capital (`JointCoherenceAscent.freeCapital`; on the spine `SpineCoherenceAscent.freeCapital_eq_spine`; thermal form `thermalCapital`), whose ascent is proved (`joint_coherence_ascent`, `coherence_ascent_on_spine`, `thermal_joint_coherence_ascent`). The Definition and Theorem L above are kept as the canon states them; the status bullets below say what is proved.
+
 *Status (corrected 2026-09-28; the earlier line here read "PROVEN (2024 Thm 4.1/4.2)"):* the law has
 three different forms, with three different statuses.
 - **Energy form: PROVEN.** The Kuramoto flow descends $H$ and converges to PLMs unconditionally
@@ -401,9 +403,9 @@ crystallized. That is not a weakness to hide — it is the precise location of t
 | **The law** | Energy descent + PLM convergence (L, energy form) | **PROVEN** |
 | **The law** | Free-capital ascent under A_φ + bulk A_K (joint, `JointCoherenceAscent.lean`) | **PROVEN (Lean; LMHYP-0044 Decision 73082ce6, grant at ceiling; scope in §4)** |
 | **The law** | Extensions: finite-grid noise, positivity invariance, matched structural term (conditional Fiedler), convergence to the equilibrium set | **PROVEN (Lean; LMHYP-0045 Decision c6165b9f, grant at ceiling; scope in §4)** |
-| **The law** | $dC/dt\geq 0$ for the canon composite $C=I_\varphi\rho$ | **OPEN** — the 2024 proof is circular (A10.2) |
+| **The law** | $dC/dt\geq 0$ for the canon composite $C=I_\varphi\rho$ | **RETIRED 2026-11-11** (not the capital of record; not pursued; the 2024 proof is circular, A10.2) |
 | **Substrate** | A_H, A_φ, A_a, A_bound | **AXIOMS** (honest modeling choices) |
-| **Plasticity** | A_K (the CLR) | **AXIOM**; the bulk channel is now **DERIVED** as the natural gradient (mobility $\eta R_0$) of the joint free-capital functional (`clrDrift_eq_mobility_form`); the Fiedler channel and a gradient of the canon composite remain **open** |
+| **Plasticity** | A_K (the CLR) | **AXIOM**; the bulk channel is now **DERIVED** as the natural gradient (mobility $\eta R_0$) of the joint free-capital functional (`clrDrift_eq_mobility_form`); the Fiedler channel remains **open**; a gradient of the retired canon composite is not pursued |
 | **Generator** | G (self-interference → multiplicity) | **AXIOM** |
 | **Rung sectors** | EM (1), Dirac/α (2), strong (3), gravity (4) | **EMPIRICALLY SUPPORTED / partially derived** (200 LT) |
 | **Keystone** | S (structure = attractor of the ascent) | **OPEN — the whole game** |

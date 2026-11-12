@@ -82,7 +82,7 @@ learner (registers, keys, slow store, identity tests, evidence gate).
 3. For the open stage-2 problem go to (c); for experiments the Lean already predicts go to (d); for things to fix in
    the library go to (e); for Lean worth writing next go to (f).
 4. Names that mean different things in different files: **share** (three definitions: `BankReadingHorizon`,
-   `CenteredReading`, `BoundedPhaseBank`); **capital** (`Capital`: C = I_φ·ρ; `JointCoherence*` and
+   `CenteredReading`, `BoundedPhaseBank`); **capital** (`Capital`: C = I_φ·ρ, retired as capital of record 2026-11-11; `JointCoherence*` and
    `AmplitudeJointCoherenceAscent`: free capital, a relaxation Lyapunov function; `ThermalJointCoherenceAscent`: thermal
    free capital; `CoherenceCapitalThermodynamics`: negentropy-calibrated capital); **Gate** (the Gate rungs R1 to R6;
    the evidence gate; the write gate of `GateEcho` and `GatedWriteReading`; the failure_home gate); **marked**
@@ -385,7 +385,7 @@ a large CLR coupling-learning side line (45 files) that does not touch bells or 
 
 | file | what it proves | organism link | scope |
 |---|---|---|---|
-| `Capital` | `capital_eq_zero_iff`; `capital_deriv` (product rule); `capital_le_of_le` | C = I_φ·ρ | a definition; header dated 2026-07-02 |
+| `Capital` | `capital_eq_zero_iff`; `capital_deriv` (product rule); `capital_le_of_le` | C = I_φ·ρ | a definition; retired as capital of record 2026-11-11 (DESIGN 11.242) |
 | `Ascent` | `gradientFlow_hasDerivAt`; `gradientFlow_descent` | generic Lyapunov descent | header calls PLM convergence unconditional (see (e)) |
 | `UniversalCoherenceProduction` | `capital_deriv_eq_production`; `capital_deriv_nonneg_of_legal`, `capital_deriv_nonneg_of_structural_compensation`; `positive_capital_does_not_force_nonnegative_derivative`; `pasCapital_monotone_of_kuramotoFlow`, `clrPotential_along_drift_hasDerivAt`, `fiedler_structural_production_nonneg` | capital canon | conditional; refutes the canon's inference from positive capital |
 | `AmplitudeJointCoherenceAscent` | `driven_joint_balance`; `sl_driven_dissipation`; `sl_joint_coherence_ascent`; `sl_driven_capital_balance` | Stuart-Landau units with drive | amplitude-weighted CLR is a proposed law, not the organism's EP |

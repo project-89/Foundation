@@ -28869,3 +28869,111 @@ having seen this batch cannot tune them; the pooled estimate is then described.
 **Who has read this.** I wrote the entry, the judge and its tests (14 of 14 expectations met on synthetic law files;
 `test_judge_step.out`). No one else has read them yet. An independent review is asked for next and will be recorded
 with whatever it finds, before 11.244's first run starts.
+
+## 11.250 THE WORKERS' READINGS OF 11 AND 12 NOVEMBER, RECORDED (06:41, 2026-11-12): the early corpus re-read, composite C's worklists, and the research Michael asked for on alpha, the electron vortex and NPD; what I checked myself; the rule on cost
+
+**What this is.** Michael asked on 2026-11-11 for workers to re-read the early corpus, and on 2026-11-12 for deeper
+research across this repository and its parent (coherence_lattice) on NPD, the alpha derivation and the electron
+phase vortex ("We were very close I believe. And CLR was holding the vortex as a topological knot. We need deeper
+research there."). The reports are committed with this entry in `studies/d1250_readings` (21 files, with a README).
+**Everything below is a worker's reading unless it says "checked by me".** The law panel's three reports are in
+`studies/d1247_rung128/sources` and were used in 11.247; the three reviews of my own work are in 11.243. Neither is
+repeated here. No organism run was made for any of this. The briefs were neutral: each researcher was asked what the
+record shows, one was asked to make the strongest case for the alpha derivation, and one to design a clean test.
+
+**1. The early corpus, re-read (four reports, `corpus_*.md`).**
+- *Molecular fingerprint flows.* The winding law, the reaction pendulum and the 0.76 attractor do not survive
+  random-triple controls, or are artifacts (one geometry lacks its hydrogens; one feature diverges).
+- *Vortex and vacuum work* (LT-105, LT-174, D9). No run has the coupling rule holding a vortex. The dead cores, and
+  the graph that the Shannon/Fiedler term "repairs", come from seams in how the starting fields were built.
+- *Energy and thermodynamics.* "Two coupled oscillators use less energy" is not in the corpus in those words. As
+  physics: coupling lowers a pair's energy once, as heat given out; it does not lower the running cost. Locking cuts
+  dissipation only by a term in the spread of the natural frequencies.
+- *Transformers.* The "fiber bundle" is a naming (a ratio of two entropy orders). The torus reading was falsified.
+  One causal result survives: making antisymmetric attention heads symmetric costs perplexity in two small models.
+- *The thread that survives.* Order and context live in a directed current that only time-ordered readings see
+  (Lean `Cancellation`, `StationaryCirculation`; DESIGN 11.221).
+
+**2. Composite C (the product I_phase × ρ), retired by Michael on 2026-11-11 (11.242).** Two worklists
+(`compositeC_foundation.md`, `compositeC_papers.md`). The advice is to mark and not delete: 119 Lean files import
+`Capital.lean`. Lean does prove the product's ascent, but only under added conditions (11.243's qualification
+stands). The places to mark in this repository are listed in the first report; the papers' list (64 items) is for
+the paper pass.
+
+With this entry the documents are marked (`mark_c.py`, 18 replacements in 14 files): the spine document's two ledger
+rows and a retirement note under Theorem L; `OPEN_DERIVATIONS.md`, whose old line was wrong (it called the product's
+ascent proven conditionally and gated on a LaSalle theorem that is now built); the LT map; the migration plan; the
+atlas; the rooting status; the outstanding list; the tops of two paper drafts; README; ARCHITECTURE; and three labels
+in the Lab. Not done, on purpose:
+- The spine document's Definition and Theorem L are not reworded. That restates the headline law and waits for
+  Michael.
+- The Lean header comments (items L1 to L17 of the worklist). `Capital.lean` is imported by 119 files, so they wait
+  for the next Lean integration.
+- The note on §9 (item D5), whose cited refutation I have not checked.
+
+Open for Michael: whether C stays as a historical meter with no new use (my recommendation) or goes entirely.
+
+**3. Alpha (four reports, `alpha_*.md`, and the synthesis).**
+- The formula R₀(2/π)⁴·(π/4)^(e^(-1/2) + α/2π) has the fixed point 1/α = 137.0320512, which is 28.8 parts per
+  million below the measured value. **Checked by me** with my own script.
+- Only the skeleton 1/(R₀(2/π)⁴) = 118.323 is derived (Lean `R0Interval.lean`). It is 13.7% off. Thirteen further
+  inputs are not derived.
+- The step the papers label proven, that the base is π/z = π/4, is wrong by a factor of two according to four
+  scripts in the record. With the base π/2 the same formula gives 89.9. **The arithmetic is checked by me; the
+  factor-of-two claim is the workers'.**
+- Three factors were chosen to fit, by the journals' own account. The parts-per-billion layer was solved backwards
+  from the measured value.
+- A lattice check goes the wrong way: the four-leg vertex measures 1.13 ± 0.01 times its tree value where the
+  formula assumes 0.863.
+- The look-elsewhere estimate: about 1 in 7 that a search of the family actually searched lands this close by chance.
+- **Reading:** a close number, not a derivation. The strongest-case report agrees on the skeleton and could not
+  repair the base. The most useful missing piece is the model's own definition of alpha as something measurable,
+  evaluated once without the formula. The papers hold two definitions that do not agree.
+
+**4. The electron vortex and the coupling rule (four reports, `vortex_*.md`).**
+- No run shows the CLR holding a vortex that fixed uniform couplings, or a frozen hole, would not hold.
+- EXP-LT-195 E2 (free phases, adapting couplings): the stored file's verdict is VORTEX_DISSIPATED, with the winding
+  going from 1 to 0. **Checked by me** in the stored file. The journal is reported to say stable.
+- What the rule does: K = 0 is a fixed point, so the rule cuts the vortex core into dead bonds. The hole then pins
+  the vortex and travels with it. In a new two-dimensional test (207 short toy simulations, not the organism): fast
+  adaptation speeds annihilation; slow adaptation delays it 1.6 to 6.2 times; a frozen dead core holds 16 of 16;
+  plain Hebbian writing behaves as the CLR does in every cell.
+- "Knot" was never computed: there is no Hopf or linking number anywhere in the record. The "skyrmion" numbers are
+  not topological charges. Almost every "electron" run froze or drove the phases.
+- **Live routes, none tested at the standard this document uses:** a winding round a hole the rule itself cuts
+  (`SelfWritingRing` proves the ring case); winding stored as bond twists (one seed); a driven-lattice scratch run
+  of 2026-09-29 in which the CLR kept vortices after the drive stopped (one seed, no same-holes control); knotted
+  or linked loops in three dimensions (never run; a preregistration draft is in `vortex_test.md`, section 8).
+
+**5. NPD (four reports, `npd_*.md`).**
+- Twenty-eight definitions go under the one name. The canon's Definition 1.7 always returns 0. The earlier "deep
+  NPD verified" result reproduces with plasticity switched off. No Lean theorem says depth rises under learning.
+- A measure that works: D_tree, the depth of the tree of reproducible, separated, branching clusters in the
+  home-to-home coupling. It passes planted tests and shuffle nulls. On 20 saved organisms (1 to 64 back): 0 at birth
+  in 20 of 20, at least 1 after training in 20 of 20, and 0 on 598 of 600 nulls.
+- **Reading:** learning makes one level of modules. A second level is weak. Depth does not grow with context
+  depth. These are development organisms, read after the fact. A census with lines fixed first is drafted
+  (`npd_plan.md`, section 7). The advice: no depth factor in the one-function law yet.
+
+**6. My misreading, corrected.** Michael's earlier "slpah work" meant the alpha work. I read it as "splash" and sent
+a worker to look for that word. Nothing was found, because nothing was there. The research in sections 3 and 4 is
+the answer to what Michael actually asked.
+
+**7. Cost, and the rule on it.** The three workflows and one reviewer of that night used about 11.2 million tokens
+(12 Opus workers 3.79 M; 5 Opus 1.52 M; 14 Opus 5.68 M; one Opus reviewer 0.24 M). Michael on 2026-11-12: "I am not
+sure if the researchers need to be opus or not. I leave that up to you but we should be mindful of token cost". The
+rule since then: Opus only for adjudication, synthesis, hard mathematics, a steelman, and the review of anything a
+long run or a recorded claim depends on; a smaller model for mapping, literature, enumeration and builds from
+templates; fewer agents; none launched while another fan-out runs; the count and models told to Michael at launch
+and the tokens at return.
+
+**8. What waits for Michael.**
+- Which follow-ups to pursue: the NPD census on all saved organisms (passive; my recommendation); the
+  three-dimensional vortex-loop test; the one alpha measurement; or none for now.
+- Composite C as a meter (section 2).
+- How the alpha and vortex findings enter the paper pass.
+
+**Limits.** I read the summaries and the synthesis in full and the reports in part. I checked three things myself,
+named above. The two-dimensional vortex test is a toy written by a worker in one night; its code is in the scratch
+folder under `foundation-runs/research_2026-11-12` and has had no review. One researcher used web search for
+published physics; no literature claim here has been checked by me, and no novelty is claimed anywhere.

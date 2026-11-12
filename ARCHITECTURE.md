@@ -150,7 +150,7 @@ the *file layout itself* encodes the derivation order:
 foundation/
   ARCHITECTURE.md            ← this file
   Foundation/
-    Rung0_Substrate/         oscillator, coupling, capital C, CLR (A_K), Coherence Theorem (L)
+    Rung0_Substrate/         oscillator, coupling, free capital (product C retired), CLR (A_K), Coherence Theorem (L)
     Rung1_EM_2D/             BKT K=2/π, R_0=0.3032, U(1) photon, Maxwell, Coulomb   (α-root)
     Rung2_Matter_3D/         vortex-line persistence, Dirac, z=4, α readout, g=2
     Rung3_Strong_Frame/      S¹→SO(3), SU(2) links, Yang-Mills, Skyrmion, Koide

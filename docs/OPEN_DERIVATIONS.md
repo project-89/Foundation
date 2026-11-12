@@ -85,9 +85,10 @@ problems; some attempts were refuted.**
 
 ## Conditional, not unconditional (proven only under stated assumptions)
 
-- **The ascent law `dC/dt ≥ 0`** (Theorem L / LT-01 Thm 7.1) — PROVEN-CONDITIONAL on A1–A10 + S1 +
-  near-synchrony, and Lean-gated on **LaSalle** (not yet in mathlib). The unconditional version is a
-  frontier. *This is why `Capital.lean` proves only the algebra and leaves the ascent law frontier.*
+- **The ascent law `dC/dt ≥ 0`.** For the canon product (LT-01 Thm 7.1) the 2024 proof is CIRCULAR
+  (A10.2 assumes it), and the product is RETIRED as capital of record (2026-11-11, v15 DESIGN 11.242).
+  For free capital it is PROVEN in Lean (`joint_coherence_ascent`, `coherence_ascent_on_spine`,
+  `thermal_joint_coherence_ascent`); LaSalle is built in-tree (`LaSalle.lean`).
 - The **LT-1–20 conditional band** — 11 registry `PROVED` tags overclaim vs conditional/empirical
   reality (`LT_1_20_REVIEW.md` drift flags).
 
