@@ -374,4 +374,5 @@ import Foundation.Rung0_Substrate.SpineCirculation
 import Foundation.Rung0_Substrate.KeyWear
 import Foundation.Rung0_Substrate.SelfWritingRing
 import Foundation.Rung0_Substrate.FiniteNudge
+import Foundation.Rung0_Substrate.OneCapitalTrade
 import Foundation.FrozenRootFlags
