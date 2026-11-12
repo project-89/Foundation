@@ -27916,3 +27916,65 @@ a different quantity and is not in this file. Whether C_n helps explain the orga
 untested.
 
 **Who has read this.** I worked alone. No one else has checked the file or this entry.
+
+## 11.242 MICHAEL'S RULINGS OF THE EVENING: the lever gets its confirmation, the push, the curvature merge, stage 2's wording, composite C is retired (22:49, 2026-11-11)
+
+**Michael, in reply to the six open items of my report (verbatim):** "Lever.  yes on confirmation run.  Push yes.
+Merge curvature correction.  We will do a full paper pass anyways once this is all wrapped up after continuous
+operation. yes to your worklding for stage 2, though I really want to be able to claim a law here.  Retirn compose
+C.  And sure, maybe send out some workers to do that.  We can always maximize workflow usage with opus subagents
+being directed by you. And we are back now."
+
+**1. The key-write lever: a confirmation run, yes.** It is the run 11.237 recommended: fresh seeds at 32 back, one
+other depth, the stage-2 world at K = 32, and the Gate. Its lines are fixed in its own entry before anything
+runs. It waits for the bridge (11.235) to free the workers. The lever stays off by default. Whether it counts as
+physics under 11.102 is not ruled.
+
+**2. The push: made at 22:43.** `origin/main` moved from 75803bd2a to bbc80ba55, which carries 34 commits
+through 11.241. That approval is used. This entry and anything after it are local until a new approval.
+
+**3. The curvature correction is merged.** In the wayfaring repository `main` moved from c87e616d3 to 149e089a3 as
+a fast-forward. The three working files there already matched the branch byte for byte, so the branch name was
+moved under a guard on its old value and the index was refreshed for those three paths only. No other file,
+branch or worktree was touched. The wayfaring repository is two commits ahead of its remote and is not pushed: no
+approval covers a push there. Michael plans a full pass over the papers after continuous operation.
+
+**4. Stage 2's wording, accepted.** "Stage 2 is granted narrowed: deep context is learned to 64 back, measured
+(fourteen of fourteen runs, 11.231). The law is not claimed. The law fitted on 16 and 32 back was too pessimistic
+at 64 back on the development seeds." The original H-LINK2, H-LINK4 and H-LINK5 stay failed.
+- Michael adds: "I really want to be able to claim a law here." So a law that can be claimed stays a goal of the
+  program. 11.222 says what a certificate of the scaling needs. A program to earn the claim will be proposed in its
+  own entry, with the form of the law and every line fixed before any run.
+
+**5. Composite C is retired.** Composite C is the canon's product, alignment times richness (C = I_phase × ρ),
+with the law I = dC/dt ≥ 0 stated for it.
+- From now on it is not the program's capital of record, and no new claim rests on it.
+- The capital of record is free capital, for which the ascent is proved (`joint_coherence_ascent`,
+  `coherence_ascent_on_spine`, `thermal_joint_coherence_ascent`), and, in the idealised reward setting of the
+  entry above, `nudgeCapital` and `oneCapital`.
+- Reasons, all already on record: the ascent is nowhere proved for the product; Lean holds a counterexample to the
+  form with no conditions (`positive_capital_does_not_force_nonnegative_derivative`); the canon's own proof assumes
+  the ascent; nested depth, one factor of ρ, measured zero in the organisms.
+- Nothing is deleted. The meters built on the product (QC-1, meter v2) and their registered Works and Decisions
+  stay as the historical record they are. Marking the retirement in the Foundation's documents follows a worklist
+  that is being drawn up; the papers change in the paper pass.
+
+**6. A correction to my own list.** I listed "the rooting decisions" (noise, amplitude, non-abelian, gauge twist)
+as waiting for a ruling. They were taken on 2026-10-15, when Michael asked for all four to be added to the spine.
+The item was stale and the error was mine.
+
+**7. Workers.** On Michael's word, twelve independent workers (Opus) were sent out at 22:47 as one workflow. They
+may only read: no edits in any repository, no commits, no organism runs, and the bridge's folder is closed to
+them. Their reports go to `/Users/parzival/workspace/foundation-runs/workers_2026-11-11`.
+- Four re-read the early corpus: resonance fingerprints of atoms and molecules, transformers as coupled
+  oscillators, the vortex and vacuum work, and the old claim that coupled oscillators use less energy together.
+- Two draw up the worklist for retiring composite C, one in the Foundation and one in the papers.
+- Three review work that only I had read: `FiniteNudge` (11.241), the self-writing ring (11.238 to 11.240) and the
+  lever's read (11.237).
+- Three look, from the data, from the mechanisms and as a hostile referee, at what law could honestly be claimed
+  for stage 2 and what test would earn it.
+- A worker's finding is recorded as a worker's reading until I have checked it against the files.
+
+**The bridge** (11.235) is still running. Nothing of it has been read.
+
+I worked alone on this entry.
