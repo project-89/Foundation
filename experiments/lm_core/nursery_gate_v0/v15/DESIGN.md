@@ -27750,3 +27750,69 @@ shedding. That is a memory held in the topology, not a loop that feeds itself. T
 write that the current feeds, and this model has none.
 
 **Who has read this.** I worked alone. No one else has checked the scripts or the scoring.
+
+
+## 11.240 Lean: `SelfWritingRing`, the ring of 11.238 as kernel-checked statements; one new line, the trade p = 2c(r - 2c) (17:59, 2026-11-11)
+
+11.238 derived the self-writing ring by hand and said "to be checked in numbers and then in Lean". The entry above
+is the numbers. This entry is the Lean. It adds no measurement. The ring is a toy model in mathematics. It is not
+the organism and it is not a claim about life. No reviewer other than me has read the file. No literature was
+searched and no novelty is claimed.
+
+**The file.** `Foundation/Rung0_Substrate/SelfWritingRing.lean` (Lean commit ce6d4af61), 26 nodes; the registry now
+holds 1,648 Lean nodes. Every statement uses the standard axioms only (propext, Classical.choice, Quot.sound). It
+imports `ChiralRing` and uses its `diff`, `lag`, `twist`, `twist_pred`, `sum_shift` and `cyclic_sum_by_parts`.
+
+**What is proven, against 11.238's items.**
+
+| item of 11.238 | statement | what it says |
+|---|---|---|
+| 1 | `capital_ascent` | along any trajectory, dC/dt = eta sum (cos u_i - K_i/r)^2 + (1/2) sum (f_i - f_(i-1))^2 |
+| 2 | `flowing_state`, `flowing_solution` | with bonds sigma_i r cos psi the write is at rest and every unit turns at omega + (r/2) sin 2 psi; the twisted state turning at that rate solves the phase flow exactly |
+| 3 | `power_split` | P = (1/2) sum (f_i - f_(i-1))^2 + sum f_i f_(i-1), for any state |
+| 4 | `settled_capital`, `settled_power`, `settled_power_capital` | C = (n r/2) cos^2 psi, P = (n r^2/4) sin^2 2 psi, P = 2 r C sin^2 psi |
+| 5 | `flow_stability_budget` | (2f/r)^2 + cos^2 2 psi = 1 with f = (r/2) sin 2 psi |
+| 6 | `bondCapital_line_slope`, `first_order_cancels`, `bondCapital_line_deriv2`, `bondForm_eq`, `bondForm_neg_iff` | along any line through a settled bond the capital's slope is -f x (zero in sum over deviations that keep the winding) and its second derivative is the bond form, which equals -(1/r)(y + r sin psi x)^2 - r cos 2 psi x^2 and is negative for every nonzero deviation iff cos 2 psi > 0 (r > 0) |
+| 6 | `self_written_stable_of_small_winding` | 8 abs(q) < n gives cos 2 psi > 0 |
+| 7 | `power_edge`, `crystal`, `capital_le_crystal`, `corise` | f^2 is at most (r/2)^2 with equality iff cos 2 psi = 0; the state with no lag has C = n r/2 and P = 0; no state has more capital; within one lag, bonds growing from zero to r cos psi raise capital and power together |
+| 7 | `nine_units_flow`, `eight_units_edge`, `five_units_shed` | nine units hold one winding, eight sit on the edge, five shed it |
+| 8 | `halfTwist_uniform`, `half_step_stable`, `five_units_half_step` | half-step states are uniform up to a sign on each bond; 4 abs(j) < n gives cos 2 psi > 0; five units hold a stable flowing half step |
+
+To carry item 8 the file states everything at a settled state for a state that is *uniform up to signs*
+(`UniformAt`: sin u_i = sigma_i sin psi, cos u_i = sigma_i cos psi, sigma_i^2 = 1). Twisted states have every sign
++1 (`twist_uniform`).
+
+**New in the Lean, beyond 11.238.**
+
+1. *The trade, in one line* (`settled_trade`, `stable_iff_capital_above_quarter`, `trade_antitone`). Per bond at a
+   settled state, write c = (r/2) cos^2 psi for the capital and p = (r cos psi sin psi)^2 for the power. Then
+
+       p = 2 c (r - 2 c).
+
+   A parabola in c: zero at the crystal (c = r/2), largest at c = r/4, which is the edge of stability. The stable
+   branch is exactly c > r/4, and on it p falls as c rises. So across the settled states this ring can hold, more
+   stored order always goes with less flow. 11.238 item 7 said this in words; this is its exact form.
+2. *The linearised flow climbs the second-order capital* (`second_capital_ascent`). With dx_i/dt = df_(i-1) - df_i,
+   df_i = r cos^2 psi x_i + sin psi y_i, and dy_i/dt = -eta (sin psi x_i + y_i/r),
+
+       d/dt (1/2) sum Q(x_i, y_i) = eta sum (sin psi x_i + y_i/r)^2 + (1/2) sum (df_i - df_(i-1))^2,
+
+   Q the bond form. This is `capital_ascent` one order down, proved on its own.
+3. *A witness on the unstable side* (`unstable_witness`). When cos 2 psi < 0 and the ring has at least two units,
+   the deviation x = e_0 - e_1, y = -r sin psi x keeps the winding and has positive second-order capital.
+
+**What 11.238 says that the file does not prove.** Item 1's "stops rising exactly when" clause. Item 3's reading of
+P as work dissipated, and the statement that a ring driven both ways has P = 0. Item 6's words "stable" and
+"unstable" as statements about trajectories: the file has the form's sign, the linearised ascent and the witness,
+and no theorem that a trajectory stays near or leaves. Item 6's rate. Item 7's word "smallest" for nine (three cases
+are proved, 9, 8 and 5 at one winding). Item 8's claim that an odd number of negative bonds cannot be removed.
+Basins, where a shedding ring stops, noise, amplitudes and unequal frequencies are outside the file.
+
+**What this does and does not say about Michael's question.** The question (11.238): do stored order and captured
+work rise together? In this ring the write is passive: the flow does not feed it. Within one lag both rise while
+the bonds grow (`corise`). Across settled states they trade by the parabola above. So the loop "stored order raises
+captured work" is not closed by a passive Hebbian write on a one-way ring, and the file says so in its scope. A
+write that the current feeds is the next model; it is not started and it will get its own entry with expectations
+before any number.
+
+**Who has read this.** I worked alone. No one else has checked the file or this entry.
