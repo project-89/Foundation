@@ -1,0 +1,15 @@
+ok   1. no 'done' line: exit 1, nothing judged
+ok   2. step 0.236 on every seed: exit 0 and C64f's table reproduced
+ok   2. Delta within 0.002 of +0.236
+ok   2. S-VALID, S-SHAPE, S-F1, S-BOUND, S-COST all hold
+ok   2. the lever arm (same files) gives the same Delta
+ok   3. noisy steps: Delta and se equal the injected ones within 0.003
+ok   3. S-F1, S-BOUND, S-COST agree with a hand computation
+ok   4. step 0.9: S-F1 fails (larger), S-BOUND fails, S-COST holds
+ok   5. step -0.3: S-F1 fails (smaller), S-BOUND holds, S-COST fails
+ok   6. one seed with an invalid checkpoint: dropped, n 7, S-VALID holds
+ok   7. two seeds invalid: S-VALID fails and no step line is read
+ok   8. a broken shape (0.50 at 160 on every run): S-SHAPE fails and the step lines are not read
+ok   9. a missing run file: exit 2
+ok   10. lever step 0.100 against as-built 0.236: the difference by seed is -0.136
+14 of 14 expectations met

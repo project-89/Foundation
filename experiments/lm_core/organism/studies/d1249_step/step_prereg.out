@@ -1,0 +1,60 @@
+A. development seeds, two-point shifts on checkpoints 48 and 96 (as built)
+   seed 105: 32 back [5.913, 5.899, 5.734, 5.711, 5.389] (points [2, 2, 2, 2, 2]) mean 5.729 sd 0.211
+             64 back [5.821, 6.211, 5.491] (points [2, 2, 2]) mean 5.841 sd 0.360
+             step 32 -> 64: +0.112
+   seed 106: 32 back [5.955, 6.35, 6.415, 6.295, 5.938] (points [2, 2, 2, 2, 2]) mean 6.190 sd 0.227
+             64 back [5.957, 6.413, 6.299] (points [2, 2, 2]) mean 6.223 sd 0.238
+             step 32 -> 64: +0.032
+   pooled within-seed sd of one run's shift: 32 back 0.219 (8 dof), 64 back 0.305 (4 dof)
+   so one seed's paired step (one run a depth) has path sd about 0.376; mean of 8 seeds: se 0.133
+   development step, mean of the two seeds: +0.072
+B. fresh seeds at 64 back (C64f, judged in 11.231): two-point shifts and accuracies
+   seed 1301: c 6.031 (points 2); accuracy at 48 0.414, at 96 0.875
+   seed 1302: c 6.354 (points 2); accuracy at 48 0.323, at 96 0.742
+   seed 1303: c 6.418 (points 2); accuracy at 48 0.294, at 96 0.721
+   seed 1304: c 6.404 (points 2); accuracy at 48 0.279, at 96 0.737
+   seed 1305: c 6.146 (points 2); accuracy at 48 0.385, at 96 0.823
+   seed 1306: c 6.688 (points 2); accuracy at 48 0.302, at 96 0.583
+   seed 1307: c 5.933 (points 2); accuracy at 48 0.500, at 96 0.839
+   seed 1308: c 6.699 (points 2); accuracy at 48 0.331, at 96 0.570
+   mean 6.334, sd 0.283
+C. each form's step from 32 to 64 back, and what it predicts for the fresh as-built cell at 32 back
+   (per seed: c(32) = that seed's C64f shift minus the step; the cell mean of the curve at 48 and 96)
+   OLD (11.215, b 0.439)      step +0.439: mean c(32) 5.895; accuracy at 48 0.508, at 96 0.857
+   F1 power (b 0.236)         step +0.236: mean c(32) 6.098; accuracy at 48 0.441, at 96 0.801
+   F2 log (b 0.205)           step +0.227: mean c(32) 6.107; accuracy at 48 0.439, at 96 0.798
+   F3 linear (b 0.116)        step +0.272: mean c(32) 6.061; accuracy at 48 0.453, at 96 0.812
+   F4 saturating (b 0.681)    step +0.170: mean c(32) 6.164; accuracy at 48 0.422, at 96 0.780
+   F0 no cost                 step +0.000: mean c(32) 6.334; accuracy at 48 0.379, at 96 0.721
+   C64f itself (64 back): accuracy at 48 0.354, at 96 0.736
+D. what the test can tell apart: Monte Carlo; per-seed step = truth + noise; k noise paths a seed and depth
+   8 seeds, 1 path(s), seed-by-depth spread 0.0: per-seed sd 0.376, se 0.133, 90% half-width 0.252
+      true step +0.000: S-F1 holds 0.54; S-BOUND holds 0.91; S-COST holds 0.05
+      true step +0.047: S-F1 holds 0.66; S-BOUND holds 0.84; S-COST holds 0.09
+      true step +0.236: S-F1 holds 0.92; S-BOUND holds 0.40; S-COST holds 0.49
+      true step +0.439: S-F1 holds 0.63; S-BOUND holds 0.05; S-COST holds 0.91
+   8 seeds, 1 path(s), seed-by-depth spread 0.15: per-seed sd 0.405, se 0.143, 90% half-width 0.271
+      true step +0.000: S-F1 holds 0.58; S-BOUND holds 0.87; S-COST holds 0.05
+      true step +0.047: S-F1 holds 0.69; S-BOUND holds 0.79; S-COST holds 0.09
+      true step +0.236: S-F1 holds 0.91; S-BOUND holds 0.36; S-COST holds 0.44
+      true step +0.439: S-F1 holds 0.66; S-BOUND holds 0.05; S-COST holds 0.87
+   8 seeds, 3 path(s), seed-by-depth spread 0.0: per-seed sd 0.217, se 0.077, 90% half-width 0.145
+      true step +0.000: S-F1 holds 0.17; S-BOUND holds 1.00; S-COST holds 0.05
+      true step +0.047: S-F1 holds 0.34; S-BOUND holds 1.00; S-COST holds 0.14
+      true step +0.236: S-F1 holds 0.94; S-BOUND holds 0.77; S-COST holds 0.87
+      true step +0.439: S-F1 holds 0.28; S-BOUND holds 0.05; S-COST holds 1.00
+   8 seeds, 4 path(s), seed-by-depth spread 0.0: per-seed sd 0.188, se 0.066, 90% half-width 0.126
+      true step +0.000: S-F1 holds 0.09; S-BOUND holds 1.00; S-COST holds 0.05
+      true step +0.047: S-F1 holds 0.24; S-BOUND holds 1.00; S-COST holds 0.16
+      true step +0.236: S-F1 holds 0.95; S-BOUND holds 0.86; S-COST holds 0.94
+      true step +0.439: S-F1 holds 0.19; S-BOUND holds 0.05; S-COST holds 1.00
+   8 seeds, 3 path(s), seed-by-depth spread 0.15: per-seed sd 0.264, se 0.093, 90% half-width 0.177
+      true step +0.000: S-F1 holds 0.30; S-BOUND holds 0.99; S-COST holds 0.05
+      true step +0.047: S-F1 holds 0.48; S-BOUND holds 0.98; S-COST holds 0.12
+      true step +0.236: S-F1 holds 0.93; S-BOUND holds 0.63; S-COST holds 0.74
+      true step +0.439: S-F1 holds 0.42; S-BOUND holds 0.05; S-COST holds 0.99
+   16 seeds, 1 path(s), seed-by-depth spread 0.0: per-seed sd 0.376, se 0.094, 90% half-width 0.165
+      true step +0.000: S-F1 holds 0.26; S-BOUND holds 1.00; S-COST holds 0.05
+      true step +0.047: S-F1 holds 0.44; S-BOUND holds 0.99; S-COST holds 0.12
+      true step +0.236: S-F1 holds 0.92; S-BOUND holds 0.66; S-COST holds 0.77
+      true step +0.439: S-F1 holds 0.38; S-BOUND holds 0.05; S-COST holds 1.00

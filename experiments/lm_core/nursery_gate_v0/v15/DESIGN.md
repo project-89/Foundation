@@ -28728,3 +28728,144 @@ changes neither.
 **Next.** The pacemaker test gets its own preregistration before anything of it runs. When it runs is Michael's to
 say; the machine is taken by the rung and then the confirmation in any case. The chain started the rung's driver at
 06:20:24; its static controls (R-C0, R-C1c) held and its smokes are running as this is written.
+
+## 11.249 THE FRESH-SEED DEPTH STEP (preregistered 06:31, 2026-11-12, before any run of 11.244 exists): what the step from 32 back to 64 back on seeds 1301 to 1308 is asked, and how little one noise path a seed can settle
+
+**Why this entry.** 11.244 said of its own runs: "These runs are also the first data for the stage-2 law on fresh
+seeds at two depths. This entry sets no law line. The law's form and its lines will be fixed in their own entry
+before any run of this batch is read." This is that entry. As it is written, no run of 11.244 exists: its driver has
+not been started and the folder `foundation-runs/d1244` does not exist. The launch chain starts that driver only
+after the 128-back rung's eight runs are launched, and at 06:31 the rung is still on its 128-back smoke control.
+
+**The data.** 11.244's part A runs the arm as built at 32 back on seeds 1301 to 1308 (`A32b_s`, noise path 0, to 256
+per combination, checkpoints 24, 48, 96, 160). The same eight seeds were run as built at 64 back in the 64-back
+confirmation (`C64f_s`, path 0, to 120, checkpoints 48 and 96; judged in 11.231). So each fresh seed gets the arm as
+built at two depths. The lever arm gets the same pair inside 11.244 (`A32l_s`, `B64l_s`).
+
+**What is asked.** How much does the octave from 32 to 64 back cost on fresh seeds? On the development seeds it cost
+little: +0.047 log2 units (se 0.132) by the cell fits [law_data_first.md, 2.2], after +0.439 for the octave from 16
+to 32. Every smooth form fitted through 16 to 64 back spreads that fall over both octaves and so puts a middling cost
+on this one:
+
+| form (fitted on the development seeds, 16 to 64 back; none is refitted here) | step from 32 to 64 back, log2 units |
+|---|---|
+| OLD, 11.215's law (exponent 0.439) | +0.439 |
+| F3 linear | +0.272 |
+| **F1 power (exponent 0.236), the law 11.247 tests at 128 back** | **+0.236** |
+| F2 log | +0.227 |
+| F4 saturating | +0.170 |
+| F0 no cost | 0 |
+| measured on the development seeds (this entry's statistic: +0.112 on seed 105, +0.032 on seed 106) | +0.072 |
+
+So the step asks one thing of the fresh seeds: is this octave cheap, as on the development seeds, or does it cost
+what the smooth forms say?
+
+**The statistic** (fixed in `studies/d1249_step/judge_step.py`). For each seed s, c_s(D) is the shift of the soft
+ladder's shared curve (A 1.000, k 3.252; accuracy = 0.25 + 0.75 / (1 + 2^(-k (log2 P - c)))), fitted by unweighted
+least squares to that run's accuracy at 48 and at 96 per combination. These are the two checkpoints both depths
+have. d_s = c_s(64) - c_s(32). Δ is the mean of the d_s, se their standard deviation over √n, and [L, U] = Δ ∓ t·se
+with Student's t at 95% one-sided (1.895 for eight seeds, 1.943 for seven). A seed is dropped if either checkpoint
+is not valid by the ladder's rule on either run.
+
+**Inputs fixed now.** C64f's two-point shifts, computed today from the judged files: 6.031, 6.354, 6.418, 6.404,
+6.146, 6.688, 5.933, 6.699 for seeds 1301 to 1308 (mean 6.334). The judge recomputes them and says if they differ.
+
+**The lines.** Nothing is judged before "11.244 done"; the judge refuses otherwise.
+
+| line | asked |
+|---|---|
+| S-VALID | at least 7 of the 8 seeds have both checkpoints valid on `A32b_s` and `C64f_s`, and C64f's shifts equal the table above |
+| S-SHAPE | the as-built 32-back cell (means at 24, 48, 96, 160; the ladder's weights) fits the shared curve with one free shift: χ² at most 7.81 (3 degrees of freedom, 95%) |
+| S-F1 | \|Δ - 0.236\| ≤ t·√(se² + 0.034²), where 0.034 is the fit error of F1's exponent |
+| S-BOUND | U ≤ 0.439: the octave costs less than the first law's exponent, at 95% one-sided |
+| S-COST | L > 0: a cost of depth is detected in this octave, at 95% one-sided |
+
+S-F1, S-BOUND and S-COST are read only if S-VALID and S-SHAPE hold. On judged cells the shape statistic is small:
+0.99 on the ten development runs at 32 back, 0.60 on C64d, 0.43 on C64f (`shape_check.out`).
+
+**What these lines can and cannot tell apart. This is the main thing to know before reading them.** On the
+development seeds one run's two-point shift varies between noise paths by 0.219 at 32 back (8 degrees of freedom)
+and 0.305 at 64 back (4). One seed's step, with one path at each depth, therefore carries a path spread of about
+0.376, and the mean of eight carries about 0.133: a 90% interval of about ±0.25 around a predicted step of 0.236.
+By Monte Carlo on that spread (`step_prereg.out`, part D):
+
+| true step | S-F1 holds | S-BOUND holds | S-COST holds |
+|---|---|---|---|
+| 0 (no cost) | 54% | 91% | 5% |
+| +0.047 (as on the development seeds) | 66% | 84% | 9% |
+| +0.236 (F1) | 92% | 40% | 49% |
+| +0.439 (the first law) | 63% | 5% | 91% |
+
+- **S-F1 holding is not a confirmation.** It would hold more often than not with no cost at all, and with the first
+  law's cost.
+- Only the two one-sided lines are proper tests here: each fails 95% of the time when its statement is false at the
+  boundary.
+- Other statistics do no better (`noise_alt.out`): every checkpoint below 0.97 gives se 0.123; one checkpoint alone
+  0.147 to 0.156; accuracy differences at 48 and 96 separate F1 from no cost by about two standard errors at best.
+- If seeds truly differ in what this octave costs them, the spread is larger still (second block of part D).
+
+**What may be said, fixed now.**
+
+| outcome | sentence |
+|---|---|
+| always, if S-VALID and S-SHAPE hold | "On eight fresh seeds, doubling the depth from 32 to 64 back multiplies the budget by 2^Δ, 90% interval [2^L, 2^U]." This is an estimate and claims no form. |
+| S-BOUND holds | "On fresh seeds this octave costs less than the first law said (exponent 0.439), at 95%." |
+| S-COST holds | "A cost of depth is detected in this octave on fresh seeds." If it fails: "no cost is detected; the interval is [L, U]." |
+| S-F1 holds | "The fresh-seed step does not refute the power law fitted on the development seeds. One noise path a seed could not have refuted no cost either." Not: "confirmed on fresh seeds." |
+| S-F1 fails, step smaller | "On fresh seeds, as on the development seeds, this octave costs less than the smooth forms fitted to 16 to 64 back say. One exponent does not describe the cost of depth." |
+| S-F1 fails, step larger | "The power law fitted on the development seeds under-states this octave on fresh seeds." |
+| S-SHAPE fails | "The shared curve does not describe the fresh 32-back cell." The step lines are not read; accuracies are reported as they are. |
+
+**No outcome here makes "the law holds" claimable.** If 11.247's rung earns its development leg and S-F1 holds, what
+exists is a law that predicted 128 back on two development seeds and was not refuted by a weak fresh-seed step.
+Whether that is enough for stage 2 is Michael's ruling. My reading, given in advance: it is short of 11.213's
+fresh-seed leg, because this step cannot refute the nearest rivals.
+
+**What would make the step decisive (an offer; no run of it is part of this entry).** The same statistic with more
+noise paths a seed (part D):
+
+| design | se | true step +0.047: S-F1 refuted | true step 0.236: S-COST holds | true step 0.236: S-BOUND holds |
+|---|---|---|---|---|
+| this batch: 8 seeds, 1 path | 0.133 | 34% | 49% | 40% |
+| 8 seeds, 3 paths | 0.077 | 66% | 87% | 77% |
+| 8 seeds, 4 paths | 0.066 | 76% | 94% | 86% |
+| 16 seeds, 1 path | 0.094 | 56% | 77% | 66% |
+
+Three paths means two more as-built runs a seed at each depth, each only to 96 per combination: sixteen at 32 back
+and sixteen at 64 back, about 190 worker-hours by my rough estimate (a day of the machine). It needs Michael's word.
+If it is run, its lines are fixed in their own entry before it starts and are judged on the new runs alone, so that
+having seen this batch cannot tune them; the pooled estimate is then described.
+
+**Described, with no line.**
+- Each form's step against [L, U].
+- The same step from every checkpoint below 0.97 (24, 48, 96, 160 at 32 back; 48, 96, 120 at 64 back).
+- Accuracy at 48 and 96 on the 32-back cell against what the forms predict from C64f's shifts: OLD 0.508 and 0.857,
+  F1 0.441 and 0.801, no cost 0.379 and 0.721. C64f itself reads 0.354 and 0.736.
+- The step against the filler items each seed gains in this octave: 5, 0, 2, 3, 3, 1, 0, 2 for seeds 1301 to 1308
+  (a worker's count from `fillerseq.out`; I have not checked it). The development seeds gain 0 and 1. If the cost of
+  depth is the vocabulary filling, as the mechanism report reads it, seeds that gain more should step more. Eight
+  noisy points can only hint at that.
+- The lever arm's step (`B64l_s` against `A32l_s`), and lever step less as-built step by seed.
+
+**My expectations, written before any run.**
+- S-VALID holds. S-SHAPE holds, with χ² under 4.
+- Δ between 0 and +0.30; my single guess is +0.15. I lean above the development seeds' +0.07 because the fresh seeds
+  gain two filler items on average in this octave and the development seeds gain almost none.
+- S-F1 holds (about 3 in 4), which by the table above would tell us little. S-BOUND holds (about 2 in 3). S-COST
+  fails (about 2 in 3).
+- The slope against items gained is positive. I hold this very loosely.
+- The lever arm's step is within 0.15 of the arm's as built.
+
+**Limits.**
+- One noise path a seed at each depth. The two depths were run in different batches from different snapshots
+  (11.244's control L-C1D ties the code at 64 back).
+- I chose the two-point statistic today, after computing path spreads on judged development runs. No fresh 32-back
+  run existed. The 64-back side (C64f) was already seen: its values are inputs, not outcomes.
+- The spread figures rest on 8 and 4 degrees of freedom from two seeds. The intervals at judging use the fresh
+  seeds' own spread, not these figures.
+- The shared curve's A and k are the soft ladder's, fitted on the development seeds.
+- The t interval treats the eight steps as roughly normal.
+
+**Who has read this.** I wrote the entry, the judge and its tests (14 of 14 expectations met on synthetic law files;
+`test_judge_step.out`). No one else has read them yet. An independent review is asked for next and will be recorded
+with whatever it finds, before 11.244's first run starts.
