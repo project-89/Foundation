@@ -29027,7 +29027,7 @@ three Lab labels and this document).
 **Restart.** The stopped run folder is moved out of `foundation-runs` and kept. A new snapshot is taken from the
 commit that holds this entry, both drivers' `check` modes are run on it, and the chain is started again: the rung
 first, then 11.244 once the rung's eight runs are launched. The times are in the next entry that reads either run.
-The stop cost about fifteen minutes of smokes and about three quarters of an hour of an idle machine.
+The stop cost about fifteen minutes of smokes and the idle time until the restart, which that entry will give.
 
 **The lesson, as a rule.** A change to the signature of an organism method is checked against every tool that wraps
 that method before it is committed: `read_cert.py`'s traced window, the replay tool's three hooks and the key-step
