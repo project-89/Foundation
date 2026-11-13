@@ -29876,3 +29876,86 @@ nothing of it: the records within a run are correlated and no line was set.
 **What is not done.** The corpus is not corrected: its registry, journals and paper still carry the March claims.
 Other sessions work in that repository, and correcting it waits for Michael's word. The reruns with the script's
 bond energies made consistent (the adjudication's second item) were not run.
+
+## 11.261 THE ELECTRON WORK OF THE COHERENCE-LATTICE PROGRAM, READ FROM ITS REGISTRY AND ITS PAPER (11:59, 2026-11-13): further along as a body of work, not a derivation of the electron; the exact parts are named for Lean; the registry's full map was already in this repository
+
+**Michael, 2026-11-13:** "So skyrmions are one thing, we also had electrons though. The electron work was I believe
+further along and developed. It is detailed in our alpha paper … where we walk through each part with scripts. We
+also have our research_registry … theorem registry which details the full progression we took from 2D lattice to 3D
+bipartite diamond lattice." And then: "It wuold be interesting to see all the LT numbers and their respective
+titles. I had originally envisioned this repo, foundation, as a mogration of all that work into proper lean."
+
+**A lapse of mine first.** The entry-by-entry triage of all 189 registry entries already existed in this repository
+(`docs/LT_MAP.md`, `docs/REGISTER_TRIAGE_2026-07-08.md`, `docs/MIGRATION_STRATEGY.md`, from the re-audit of 8 July).
+I found it only after sending readers out. Their work was not wasted (it adds inputs against outputs, later
+corrections, the paper's use of each entry and a run of the paper's scripts), but a second pass over the other 124
+entries, which I had sketched, would have repeated July's and is dropped.
+
+**The map.** 189 entries, LT-01 to LT-221. By the registry's own labels: 48 proved, 111 empirically supported, 19
+hypotheses, 6 derived, 2 refuted or falsified. By the July triage: 25 in Lean (3 fully proven, 20 partly, 2
+refutations recorded), 16 ready to migrate, 34 needing new mathematics first, 85 in physics sectors not started in
+Lean (54 of them mass and QED, the electron work), 22 open hypotheses, 7 stale. 29 LT numbers are cited in the Lean
+sources today. The page "LT Registry Map" (https://claude.ai/artifact/DKdUu7tmSGRuhoAkXg96fd; sources in
+`studies/d1261_electron/page/`) shows all 189 with titles, labels and standing.
+
+**What was done for the electron** (`studies/d1261_electron/`).
+- Three readers (Sonnet; 0.96 million tokens) went through the 65 registry lines that bear on the electron or its
+  coupling to light, in registry order, with no verdict given. One reproducer (Sonnet; 0.34 million) built a table of
+  116 claims of the alpha paper and ran its light scripts from copies: 25 claims reproduce, 21 differ, 33 name no
+  script.
+- One adjudicator (Opus; 0.39 million) judged the electron property by property, with the July audit as earlier
+  evidence, and made the strongest case for Michael's view before judging it (`ELECTRON_ADJUDICATION.md`).
+- I checked nine load-bearing statements against the primary files; all held. The paper's line 574 (the trilinear
+  vertex "structurally impossible at all orders"); its appendix A10 (it decomposes L²(SO(3)) into j = 0, 1/2, 1, …,
+  where SO(3) has integer j only); its appendix A-vD; LT-72's Proposition 7.2 (labelled HYPOTHESIS: "the composite
+  bound-state calculation has not been performed"); LT-70's Remark 3.4 (a scalar electron, not a Dirac spinor); the
+  typed inputs of `g_factor_from_lattice.py`; the muon section of `casimir_mass_spectrum.py`; the 1-byte primary
+  document of LT-122 and LT-147 to LT-151; LT-107's stored result (5 of 8 tests). I also re-derived the identity
+  |∇f|² = 4Σ|w|² − |f|² for the integer bond vectors by hand.
+
+**The adjudication's answer** (its labels are in its report; "mine" marks what I checked).
+
+| property | comes out of the model? | standing |
+|---|---|---|
+| charge quantization | yes, as a winding | standard in 2D; a line or ring in 3D, not a point; the unit is matched |
+| the Dirac equation | yes, two-component, for a particle hopping on the diamond lattice | a correct nodal-line Dirac cone; parts in Lean |
+| spin 1/2 | no | chosen (an SU(2) frame and a coupling that lets it move); the paper's proof is wrong as written (mine) |
+| statistics | no | assumed |
+| g = 2 | yes, for the hopping particle's sublattice pseudospin | standard; not shown for the vortex or the frame |
+| the anomalous moment | no | the paper's 12-digit g is the standard QED series at the measured α (mine: the script's inputs); the lattice attempts ended in their own refutation |
+| mass | no | the electron mass is the input that sets the lattice spacing |
+| generations, Koide | no | a formula whose discrete choices were made against the measured ratios; the lattice test gave equal masses |
+| photon | an identification | the phase wave; one polarisation in 3D |
+| electron-photon vertex | forbidden by the model's own coupling (mine: paper line 574) | inserted by hand wherever it is used |
+
+- No single object in the model carries these properties together: charge sits on a phase winding, spin and mass on
+  a separate frame rotor, the Dirac equation and g = 2 on a band particle. The composite was never computed.
+- "v_D² = 1/3" holds in one choice of length unit (cubic edge 1); the appendix states another, in which the same
+  quantity is 16/27. It is the same at every point of the nodal line.
+
+**What is real achievement, at its true size** (the adjudicator's list, which I share): a correct statement of the
+diamond lattice's band structure (chiral symmetry, a nodal line, a two-component Dirac cone, g = 2 for its
+pseudospin); exact algebra about the model's couplings (no linear term; spin-1/2 frame modes cannot hop under the
+natural coupling; the Peierls velocity exclusion; the sum-of-squares no-go), two of them negative results about the
+model; a body of honest negatives recorded with stored outputs, including the program's own discovery in February
+that about 26 of its g − 2 scripts used an invalid propagator; and the two-dimensional vortex-as-charge picture,
+which is standard and correct. On this record the electron work is broader and more self-critical than the skyrmion
+work. It is not a derivation of the electron.
+
+**Named for Lean** (the adjudication's section 5, each with its exact statement): the nodal-gradient identity; the
+rank-2 velocity of the valley-paired Hamiltonian; the contraction lemma; the corrected squaring identity behind
+g = 2; spectral evenness in the field (the real content of "a₁,frozen = 0"); the no-linear-term parity lemma; the
+centre obstruction; the X-point expansion. As numeric certificates with their inputs named: the QED g at a given α,
+the lepton formula, the proton number, the lattice spacing. As recorded negatives: the g − 2 chain, the Koide test,
+the Casimir tower. As named hypotheses: the composite electron, the SU(2) frame, statistics, the vertex formula.
+
+**Corrections to this repository's own documents, noted and not yet made.** `docs/LT_MAP.md` marks LT-80 and LT-89
+as fully migrated where the Lean holds only the algebraic kernel, and still shows LT-97 and LT-101 as not in Lean
+although `DiracVelocity.lean` holds their cores. My brief called `docs/G2_SECTOR_G_2026-07-05.md` a review of the
+g − 2 sector; it is not about g − 2.
+
+**Not done.** Nothing in the parent corpus is corrected (its paper, registry and journals); that waits for Michael's
+word. No Lean was written. The order of work (the Living Mind line first, with this in the gaps) is my
+recommendation and waits for Michael's answer.
+
+**Cost.** Sonnet 1.31 million tokens (three readers and the reproducer); Opus 0.39 million. Told to Michael.

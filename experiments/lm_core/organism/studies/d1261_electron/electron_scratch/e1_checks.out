@@ -1,0 +1,37 @@
+1. |grad f|^2 at nodal zeros
+  cubic a=1 (|d|^2=3/16): |d|^2=0.1875  |grad f|^2 at 12 zeros: min 1.000000000000 max 1.000000000000  formula s(d+1)^2/d = 1.000000  -> v_D^2 := |grad f|^2/3 = 0.333333
+  Cartan/A_d (|d|^2=3/4): |d|^2=0.7500  |grad f|^2 at 12 zeros: min 4.000000000000 max 4.000000000000  formula s(d+1)^2/d = 4.000000  -> v_D^2 := |grad f|^2/3 = 1.333333
+  paper A-vD |d|=1/sqrt3 (|d|^2=1/3): |d|^2=0.3333  |grad f|^2 at 12 zeros: min 1.777777777778 max 1.777777777778  formula s(d+1)^2/d = 1.777778  -> v_D^2 := |grad f|^2/3 = 0.592593
+  symmetric zero (Cartan): f=2.00e+00, |v_R|^2=1.000000, |v_I|^2=2.000000, v_R.v_I=2.03e-16
+
+2. Valley-paired 4x4 Bloch Hamiltonian at a generic nodal point (cubic a=1)
+  velocity metric tr(V_i V_j)/4 eigenvalues: [0.         0.08701658 0.91298342]  (rank 2)
+  principal dir 0: |V|^2=0.000000
+  principal dir 1: |V|^2=0.087017
+  principal dir 2: |V|^2=0.912983
+  ||{V1,V2}|| = 2.58e-26; sum of nonzero eigen = |grad f|^2 = 1.000000
+  overlap of G0=I(x)sz with the three velocity matrices: [0. 0. 0.]
+  overlap of G1=tz(x)sx with the three velocity matrices: [0.       0.       0.955502]
+  overlap of G2=I(x)sy with the three velocity matrices: [0.       0.294986 0.      ]
+  overlap of G3=tx(x)sx with the three velocity matrices: [0. 0. 0.]
+  hand-built Gammas close Cliff(4,0): max error 0.0e+00
+
+3. Spectral evenness E(B) = E(-B) for random K, random Peierls fluxes, random SU(2) links
+  SU(2) links=False: max |E_n(B) - E_n(-B)| = 0.00e+00
+  SU(2) links=True: max |E_n(B) - E_n(-B)| = 6.22e-15
+  spinless lowest level: dE/dB at 0 ~ 0.00e+00, d2E/dB2 ~ -1.777e-01
+
+4. Lepton and proton formula
+  R0=0.3032024617 eps=R0^2=0.091932 zV=0.033806
+  mu/e=206.7210 (-229 ppm)  tau/e=3477.772 (+156 ppm)  Q=0.666697 (meas 0.666661)
+  leading term only (exponent 0): mu/e=195.77; continuum eta=1/4: 292.75
+  tau with j=4.5 (no shared-bond factor): 2988.6
+  tau with j=5 (no shared-bond factor): 3503.2
+  tau with j=5.5 (no shared-bond factor): 4000.1
+  exponent needed for muon: 0.033948 vs zV 0.033806;  j(j+1) needed for tau: 29.7183 vs 30(1-eps/10)=29.7242
+  formula at j=2: 262.4 MeV
+  formula at j=3: 721.9 MeV
+  formula at j=4: 1257.8 MeV
+  formula at j=6: 2287.4 MeV
+  formula at j=7: 2740.2 MeV
+  proton: jj=15+zV(1+K_BKT eps) -> 1836.1616 (meas 1836.152673, +4.86 ppm); jj=15 -> 1831.35; 15+zV -> 1835.90
