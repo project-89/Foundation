@@ -29442,3 +29442,123 @@ noise model the standard error of Δ would fall from about 0.147 to about 0.085.
 - About 21 h a run.
 
 **Cost.** Eight runs of about 21 h on eight workers: about 21.5 h of the machine.
+
+## 11.256 CONTINUOUS OPERATION, STEP 3: LEARNING UNDER THE PACEMAKER (preregistered 09:51, 2026-11-13, before any organism has run with a pacemaker): the stage-2 organism with its windows timed by a noisy cluster of 64 oscillators, against itself on the exact cycle
+
+**Michael's word.** 2026-11-10: "Yeah go ahead with these" (the bridge, then the pacemaker if the bridge holds; 64
+units with 128 named as the fallback; the substrate's own temperature). 2026-11-13: "Maybe do pacemaker first if it
+will be fast. We should get that closed out." The bridge held on every control and line (11.248). This entry fixes
+the test before any of its runs exists. Its driver and judge are committed in a later entry, also before any run.
+
+**The arm.** PM64 = FCXP0KSE (the bridge's arm: FCXP0KS on cycle "exact") with one more key, `"pacemaker": 64`.
+The pacemaker (11.236, `organism/pacemaker.py`) is a cluster of 64 Stuart-Landau units at the substrate's own
+temperature, coupled to nothing. It times the six windows of a presentation (gap, race, tune, recall and two learning
+windows) by the first passage of its mean phase through ten thresholds, where the organism as built counts steps.
+The twin arm is PM64 with `"pacemaker_noise": false`: the cluster runs without noise.
+
+**What the pacemaker does not do yet, said plainly.** The computer still says when each presentation begins. A
+further window in one presentation (a second race, a sibling or refile search, a further gap, tuning or learning
+run) keeps its as-built length while the pacemaker stands still (counted as "held"). A presentation in which no
+learning runs cuts the cycle short (counted as "cut"). So this test is about windows timed by a physical clock. It
+is not yet an organism that is never stopped and started from outside.
+
+**The known cost, measured here for the first time.** With 64 units the stretch before a learning window's recorded
+end has a coefficient of variation of 0.090, so about 2.0% of learning windows start recording before step 495
+(11.236). What that does to learning has never been measured. P-LEARN below is that measurement.
+
+**What is run.** Worlds, configuration and probes as in the bridge (11.235). Everything runs from one new snapshot
+of the commit that carries the driver and judge. Outputs go to `foundation-runs/d1256` (`smoke`, `runs`, `runs_k32`,
+`gate_p`). At most eight workers, under the power guard. The driver prints no accuracy.
+
+| name | arm | world | seeds | paths | per combination | checkpoints |
+|---|---|---|---|---|---|---|
+| A_old, A_new | as built (the ladder's snapshot `run-4d4a32cce`; this snapshot) | 4 back | 105 | 0 | 6 | none |
+| E_old, E_new | exact (the bridge's snapshot `run-48957fc51`; this snapshot) | 4 back | 105 | 0 | 6 | none |
+| S_twin, S_pm | PM64 with noise off; PM64 | 4 back | 105 | 0 | 6 | none |
+| S32_pm | PM64, through the rung's smoke probe, with the trained organism and the certificate | 32 back | 105 | 0 | 2 | 1 |
+| KS_exact, KS_pm | exact, PM64, traced | K = 8 | 105 | 0 | 8 | none |
+| PM32_s_t0, _t1, _t2 | PM64, with the trained organism and the certificate | 32 back | 105, 106 | 0, 1, 2 | 256 | 24, 48, 96, 160 |
+| the Gate | PM64 | life and controls | 101 to 104 | | | |
+| PM_K32_s | PM64, traced | K = 32 | 1401 to 1404 | 0 | 512 | none |
+
+The reference side is not run again: the bridge's six exact runs at 32 back (BE32, means 0.869 at 96, 0.987 at 160,
+0.993 at 256), its four K = 32 runs (targets 1.000, 0.996, 0.998, 0.999 on seeds 1401 to 1404) and its Gate, all
+judged in 11.248.
+
+**The certificate.** `read_cert.py` is the ladder's, byte for byte, and stays so (11.252). On an organism with a
+pacemaker it times its traced recall at the as-built length, which is the noiseless cycle's. So the certificate here
+describes the stored memories at the reference timing. It certifies nothing about the pacemaker's own timing, and
+no claim about that is made.
+
+**Controls** (the driver stops at the first that fails; the lines are not read if one fails).
+- **P-C0, configurations.** The configuration is the ladder's byte for byte; the exact arm is it plus exactly
+  `cycle` "exact"; PM64 is the exact arm plus exactly `pacemaker` 64; the twin is PM64 plus exactly
+  `pacemaker_noise` false; the same for the Gate.
+- **P-C1, the defaults are unchanged.** A_old and A_new are the same run bit for bit, and so are E_old and E_new
+  (`same_run.py`: the trained organisms, every trace array and the law files, clock times removed). The probe and
+  certificate code is the ladder snapshot's byte for byte.
+- **P-C2, the twin.** S_twin and E_new are the same run bit for bit: with its noise off the pacemaker reproduces the
+  exact cycle. The pacemaker's own state is the one thing left out of the comparison of the trained organisms, and
+  the judge names what it left out.
+- **P-C2b, the pacemaker does something.** S_pm differs from E_new in the organism's couplings.
+- **P-C3, the counts** (from the pacemaker's own report in each trained organism: S_twin, S_pm, S32_pm, and later
+  every PM run). The number of gap windows it timed equals cycles completed plus cycles cut, plus one if a cycle is
+  open at the end. With the noise off every realized window length equals its as-built length. On S_twin, held and
+  cut are reported beside the run's own counts of extra windows, so that a wrongly held window can be seen.
+- **P-C4, the instruments carry over** (`smoke` mode of the judge). S32_pm completed with its checkpoint, its
+  trained organism and its certificate, and recorded 32 back; the physics audit (`judge_c6s.py`) passes on E_new,
+  S_pm, KS_exact and KS_pm; the traced probe saw one response per presentation on KS_pm and `race_k32.py` measured
+  it; S_pm's largest answer column is at most 2.
+- **In the judge:** every PM run and every Gate life records cycle "exact" and pacemaker 64 with noise on.
+
+**Lines** (the bridge's, with the exact arm as the reference).
+
+| line | asked |
+|---|---|
+| VALID | every PM 32-back run valid at 256 by the ladder's rule (slots ≤ 120, nulls ≤ 0.35, contexts and fillers ≥ 0.95) |
+| H-BOUND | on every PM 32-back run the largest answer column ≤ 2 at every checkpoint and in the certificate, and the bound acted |
+| **P-LEARN** | the six PM runs' mean accuracy is not below the six exact runs' mean by more than 0.08 at 96, 0.03 at 160 and 0.03 at 256 (11.233's tolerances, as B-LEARN) |
+| P-HOLD | on each PM run, accuracy at 256 is at least its accuracy at 160 minus 0.03 |
+| P-GATE | the Gate's rungs R1 to R5 pass on each of seeds 101 to 104 (20 of 20) |
+| P-K32 | the physics gate's judge (`judge_pg.py`, 11.215's lines) holds on the four PM runs, and each run's target accuracy is at least the larger of 0.90 and the exact arm's on that seed minus 0.05 |
+| PHYSICS | the audit passes on the six 32-back runs, the four K = 32 runs and the four Gate lives |
+
+**The test holds** if every control and every line holds. Then: "with its windows timed by a noisy physical clock of
+64 oscillators, the stage-2 organism learns 32 back, holds 32 contexts and passes the Gate as it does on the exact
+cycle, on the development seeds." No gain is claimed whatever the differences are.
+
+**The fallback, fixed now.** If P-LEARN or P-HOLD fails while every control holds, the test is run once more with
+128 units (PM128) and nothing else changed, and both are reported. No other variant is run without a new entry.
+
+**How often P-LEARN would miss by chance.** From the bridge's runs, the difference of two six-run means has an sd
+near 0.037 at 96, 0.009 at 160 and 0.015 at 256. So a miss with nothing changed is about 1 in 65 at 96 and about 1
+in 45 at 256. The other side: the line cannot see a loss smaller than its tolerance.
+
+**Described, no line.** Every curve beside the exact arm's; the pacemaker's report on every run (cycles, cut, held
+by window, floored, and each window's realized mean and coefficient of variation beside the as-built length and the
+formula of 11.236); the share of learning windows whose stretch before the recorded end was under 495 steps, if the
+report allows it; hours; slots; memories per target; certified share; the physics gate's table.
+
+**What each outcome means.**
+- It holds: step 3 of continuous operation is done on the development seeds. The next step, an organism whose
+  presentations are not started from outside, gets its own entry.
+- P-LEARN or P-HOLD fails at 64 units and holds at 128: clock noise at 64 units costs learning, and the pacemaker
+  is 128 units from then on.
+- They fail at both sizes: a clock this noisy does not carry the cycle, and the cycle's margins are revisited
+  before anything else is built on it.
+- P-GATE or P-K32 fails: said as it is, and the pacemaker is not adopted for that world.
+- A control, VALID, H-BOUND or PHYSICS fails: a fault in the set-up or the instruments, not a result.
+
+**What this is not.** A development test on development seeds (105, 106; 1401 to 1404; 101 to 104). It tests no
+other depth, no horizon past 256, no fresh seed, and one cluster size. It re-grants nothing in stage 2: every
+stage-2 result was earned as built.
+
+**My expectations, written before any run.**
+- Every control holds. The twin is bit for bit (the static checks of 11.236 held; no dynamics has tested it).
+- P-LEARN holds: the PM mean within 0.04 of the exact mean at 96, within 0.02 at 160 and at 256, leaning lower.
+- P-HOLD holds. P-GATE: 20 of 20. P-K32 holds, each target at least 0.98. VALID, H-BOUND and PHYSICS hold.
+- The realized coefficients of variation sit 0 to 3% above the formula, as they did for the pacemaker alone.
+- Hours: 1.02 to 1.10 times the exact arm's (12.5 to 12.7 h a run at 32 back).
+
+**Cost.** About 14 hours of the machine on eight workers, as the bridge. No independent reviewer has read
+`pacemaker.py`; the review of this test's tools reads it too.
