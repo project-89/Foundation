@@ -29838,3 +29838,41 @@ nothing written).
 
 **Launch.** After 11.244's "done" line, before the fresh-seed leg (Michael: "Maybe do pacemaker first if it will be
 fast"); from a snapshot of the commit that carries this entry. About 14 hours.
+
+## 11.260 THE FLOOR CONTROL READ (10:58, 2026-11-13): with no texture injected at all, the gauge-skyrmion run's "mass" reads 332; the March record's "survives 20,000 sweeps at 330" was the background
+
+**What was run.** 11.257's control as preregistered: a byte copy of the corpus's `gauge_skyrmion.py`, protocol G2
+(L = 12, β = 5, β_g = 2, r_F = 6, 2,000 + 20,000 sweeps), with the default kick and with no kick, on seeds 42, 1 and
+2; six runs, one at a time, 10:18 to 10:57. All ended with return code 0. Read once, after the last
+(`studies/d1257_trace/g2_floor/read_floor.py`, output `read_floor.out`; the result files are in
+`foundation-runs/research_2026-11-13/g2_floor/`).
+
+**A check on the copy.** My kicked run on seed 42 reproduces the corpus's final M exactly (330.315194 in both).
+
+**The statistic** (mean of M_skyrmion over the recorded sweeps 1,000 to 20,000; 191 records a run; sd within a run
+5.1 to 5.8).
+
+| seed | no kick | kicked | kicked minus no kick |
+|---|---|---|---|
+| 42 | 332.13 | 330.77 | −1.36 |
+| 1 | 332.42 | 330.72 | −1.70 |
+| 2 | 332.11 | 331.06 | −1.05 |
+
+**The prediction holds.** No kick on seed 42 reads 332.13 (asked 330 ± 15), and every kicked run is within 20 of its
+no-kick twin (within 2). The refuting outcome, a no-kick mean below 300, did not occur.
+
+**What the histories show.** With no kick, M is 330 to 337 at sweep 100 and stays there, with no dead bond at any
+time. With the kick, M starts at 489 to 515 with 33 to 41 dead bonds and is down to the same level by sweep 500 to
+700 on all three seeds.
+
+**Reading.** In this run the injected texture lasts 500 to 700 sweeps. What then "survives all 20,000 sweeps with
+M_sky = 330 ± 6" (EXP-LT-197's record) is the level the measure has with nothing injected. So the record that most
+plausibly stands behind "the coupling rule was holding the vortex as a topological knot" did not show a held object.
+As 11.257 says, this control cannot speak about topology: no integer is defined for these fields.
+
+**Described, not tested.** The kicked runs read 1.1 to 1.7 lower than their no-kick twins on all three seeds. I make
+nothing of it: the records within a run are correlated and no line was set.
+
+**What is not done.** The corpus is not corrected: its registry, journals and paper still carry the March claims.
+Other sessions work in that repository, and correcting it waits for Michael's word. The reruns with the script's
+bond energies made consistent (the adjudication's second item) were not run.
