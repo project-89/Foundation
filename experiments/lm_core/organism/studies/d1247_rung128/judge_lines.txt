@@ -1,0 +1,103 @@
+11.247: THE 128-BACK RUNG
+CONTROLS
+   R-C0 (the configuration is the ladder's; the lever's is it + write_keys none): holds
+   R-C1c (run_probe.py and read_cert.py are the ladder snapshot's, byte for byte): holds
+   R-C1 (as built, this snapshot is the ladder's code, bit for bit, at 4 back): holds
+   R-C2 (the 128-back smoke completed and recorded 128 back): holds
+   R-C3 (every output records its arm, 128 back, 120 per combination, its noise tag, checkpoints 48/96/120): holds
+V128 (valid at 48, 96 and 120 on every run: slots <= 120, nulls <= 0.35, contexts and fillers >= 0.95)
+   C128d_105_t0: P48 slots 52 nulls 0.245 contexts 1.000 fillers 1.000 ok; P96 slots 65 nulls 0.227 contexts 1.000 fillers 1.000 ok; P120 slots 68 nulls 0.242 contexts 1.000 fillers 1.000 ok
+   C128d_105_t1: P48 slots 53 nulls 0.255 contexts 1.000 fillers 1.000 ok; P96 slots 68 nulls 0.268 contexts 1.000 fillers 1.000 ok; P120 slots 70 nulls 0.242 contexts 1.000 fillers 1.000 ok
+   C128d_105_t2: P48 slots 54 nulls 0.224 contexts 1.000 fillers 1.000 ok; P96 slots 69 nulls 0.260 contexts 1.000 fillers 1.000 ok; P120 slots 73 nulls 0.224 contexts 1.000 fillers 1.000 ok
+   C128d_106_t0: P48 slots 53 nulls 0.242 contexts 1.000 fillers 1.000 ok; P96 slots 69 nulls 0.250 contexts 1.000 fillers 1.000 ok; P120 slots 74 nulls 0.266 contexts 1.000 fillers 1.000 ok
+   C128d_106_t1: P48 slots 56 nulls 0.260 contexts 1.000 fillers 1.000 ok; P96 slots 74 nulls 0.247 contexts 1.000 fillers 1.000 ok; P120 slots 74 nulls 0.247 contexts 1.000 fillers 1.000 ok
+   C128d_106_t2: P48 slots 58 nulls 0.242 contexts 1.000 fillers 1.000 ok; P96 slots 74 nulls 0.250 contexts 1.000 fillers 1.000 ok; P120 slots 78 nulls 0.268 contexts 1.000 fillers 1.000 ok
+   V128 HOLDS
+H-BOUND128 (largest answer column <= 2 at every checkpoint and in the certificate; the bound acted): HOLDS
+PHYSICS128 (judge_c6s.py on the six): PASSES
+SHAPE128 (A 1.0, k 3.252 fixed; one free shift on the cell means at 48, 96, 120): shift 6.396, chi^2 2.50 on 2 dof (asked at most 5.99): HOLDS
+   fitted against measured: P48 0.354 / 0.331, P96 0.704 / 0.684, P120 0.820 / 0.849
+M120 = 0.849 (the six: 0.823, 0.794, 0.839, 0.792, 0.924, 0.919; sd 0.060); M96 = 0.684; M48 = 0.331
+C128-OLD (11.215's fit, beta 0.439: 0.647 [0.493, 0.802]): M120 ABOVE (a high miss): MISSES
+C128-F1 (the power law refitted on 16-64, beta 0.236: 0.840 [0.749, 0.916]; at least 0.7; every run valid): M120 inside: HOLDS
+C128-BOUND (M120 at least 0.749; every run valid): HOLDS
+C128-BAND (the hand-off model: 0.861 [0.77, 0.94], and band 5 above band 4 at 96)
+   BAND-ACC: M120 inside: holds
+   BAND-SIG: cell mean between-context share at 96, band 4 0.0127, band 5 0.0443; band 5 above band 4: holds (runs with band 5 above band 4: 6 of 6)
+   C128-BAND HOLDS: the hand-off model holds one rung out of sample
+   BAND-LEVELS (reported): band 3 0.0002 (at most 0.002: hit); band 4 0.0127 (0.013 to 0.026: miss); band 5 0.0443 (0.030 to 0.045: hit); s^2 0.0575 (0.048 to 0.061: hit)
+TIER: LAW (development leg)
+DESCRIBED, NO LINE
+   the curves (target accuracy at 48 / 96 / 120), paired with C64d on the same seed and noise path:
+      seed 105 path 0: 128 back 0.346 0.643 0.823 | 64 back 0.492 0.951 0.927 | difference -0.146 -0.307 -0.104
+      seed 105 path 1: 128 back 0.312 0.682 0.794 | 64 back 0.440 0.742 0.898 | difference -0.128 -0.060 -0.104
+      seed 105 path 2: 128 back 0.260 0.667 0.839 | 64 back 0.682 0.880 0.932 | difference -0.422 -0.214 -0.094
+      seed 105 mean, 128 back: 0.306 0.664 0.819
+      seed 106 path 0: 128 back 0.302 0.586 0.792 | 64 back 0.505 0.815 0.966 | difference -0.203 -0.229 -0.174
+      seed 106 path 1: 128 back 0.305 0.727 0.924 | 64 back 0.370 0.688 0.927 | difference -0.065 +0.039 -0.003
+      seed 106 path 2: 128 back 0.461 0.797 0.919 | 64 back 0.307 0.784 0.844 | difference +0.154 +0.013 +0.076
+      seed 106 mean, 128 back: 0.356 0.703 0.878
+   the shift: c(128) 6.396, c(64) 6.022 (C64d, the same fit; law_data_first.md:141 has 6.022); step +0.374 per doubling; predicted OLD +0.439, F1 +0.236, BAND +0.218, F4 +0.085, F0 +0.000 (paired se about 0.115, law_data_first/analysis2.out section 2)
+      seed 105: c(128) 6.468, c(64) 5.928, step +0.540
+      seed 106: c(128) 6.310, c(64) 6.182, step +0.128
+      per (seed, path), run shifts 128 minus 64: +0.650, +0.293, +0.973, +0.679, +0.003, -0.248; mean +0.392
+   P*(128; 0.80) from the cell's shift 115 per combination (predicted: old fit 158 [123, 203], F1 110, band model 104 [91, 117]; C64d's 89)
+   M96 against each prediction at 96: OLD 0.515 [0.371, 0.659] ABOVE (a high miss); F1 0.731 [0.635, 0.820] inside; BAND 0.760 [0.650, 0.870] inside
+   the rivals at 120 (law_data_first.md:275): F2 log 0.850 [0.758, 0.929] inside; F4 saturating 0.883 [0.799, 0.939] inside; F0 flat after 64 0.942; F3 linear 0.779 [0.687, 0.862] inside
+   slots in use / homes used / memories per target at 120:
+      C128d_105_t0: 68 / 68 / {'8': 11, '9': 9}
+      C128d_105_t1: 70 / 70 / {'8': 13, '9': 22}
+      C128d_105_t2: 73 / 73 / {'8': 8, '9': 9}
+      C128d_106_t0: 74 / 74 / {'8': 12, '9': 8}
+      C128d_106_t1: 74 / 74 / {'8': 12, '9': 9}
+      C128d_106_t2: 78 / 75 / {'8': 9, '9': 13}
+      C128L_105_t0: 66 / 66 / {'8': 9, '9': 10}
+      C128L_106_t0: 67 / 66 / {'8': 13, '9': 11}
+      C64d at 120: slots 69.2 (mean)
+   the certificate (owner recalls with no filler lit; certified unit by unit; owners right):
+      C128d_105_t0: 1.0, 0.7707317073170732, 0.9951219512195122
+      C128d_105_t1: 0.976878612716763, 0.7167630057803468, 0.9364161849710982
+      C128d_105_t2: 1.0, 0.9259259259259259, 0.9953703703703703
+      C128d_106_t0: 0.992, 0.82, 0.852
+      C128d_106_t1: 1.0, 0.8756218905472637, 0.9950248756218906
+      C128d_106_t2: 1.0, 0.8407079646017699, 0.9823008849557522
+      cell means: no filler lit 0.995, certified 0.825; C64d: 1.000, 0.902
+   searches that accept nothing, 0-48 / 48-96 / 96-120 (as built: the wear forecast, wear128.out; each run forecast in [0.12, 0.45] over 96-120; the lever: 0):
+      C128d_105_t0: 0.0044 / 0.0608 / 0.1513  (forecast 0.0025 / 0.0835 / 0.2303)
+      C128d_105_t1: 0.0038 / 0.0662 / 0.1745  (forecast 0.0025 / 0.0835 / 0.2303)
+      C128d_105_t2: 0.0033 / 0.0444 / 0.1477  (forecast 0.0025 / 0.0835 / 0.2303)
+      C128d_106_t0: 0.0049 / 0.0890 / 0.1760  (forecast 0.0041 / 0.1076 / 0.2666)
+      C128d_106_t1: 0.0075 / 0.0725 / 0.1651  (forecast 0.0041 / 0.1076 / 0.2666)
+      C128d_106_t2: 0.0050 / 0.0580 / 0.2104  (forecast 0.0041 / 0.1076 / 0.2666)
+      C128L_105_t0: 0.0001 / 0.0002 / 0.0001  (forecast 0.0000 / 0.0000 / 0.0000)
+      C128L_106_t0: 0.0003 / 0.0002 / 0.0003  (forecast 0.0000 / 0.0000 / 0.0000)
+   the lever pair (path 0; one path per seed, so a gross effect only; 11.177): lever minus as built at 48 / 96 / 120
+      seed 105: +0.047 +0.047 +0.094; lever valid at 120 True; bound held True
+      seed 106: +0.076 +0.146 +0.076; lever valid at 120 True; bound held True
+      mean: +0.061 +0.096 +0.085 (the mechanism report expects |mean at 120| <= 0.05: outside; described only)
+      the physics audit on the lever pair: passes (reported)
+   between-context share by band (b2 b3 b4 b5 | s^2), at 48 and 96; C64d's cell for comparison:
+      C128d_105_t0 P48: 0.0001 0.0001 0.0117 0.0503 | 0.0625
+      C128d_105_t0 P96: 0.0001 0.0002 0.0121 0.0408 | 0.0533
+      C128d_105_t1 P48: 0.0004 0.0004 0.0103 0.0503 | 0.0617
+      C128d_105_t1 P96: 0.0003 0.0007 0.0102 0.0411 | 0.0526
+      C128d_105_t2 P48: 0.0001 0.0001 0.0128 0.0612 | 0.0743
+      C128d_105_t2 P96: 0.0001 0.0001 0.0131 0.0437 | 0.0572
+      C128d_106_t0 P48: 0.0001 0.0001 0.0143 0.0633 | 0.0781
+      C128d_106_t0 P96: 0.0001 0.0001 0.0134 0.0499 | 0.0639
+      C128d_106_t1 P48: 0.0001 0.0001 0.0131 0.0608 | 0.0744
+      C128d_106_t1 P96: 0.0001 0.0001 0.0131 0.0457 | 0.0592
+      C128d_106_t2 P48: 0.0001 0.0002 0.0166 0.0561 | 0.0733
+      C128d_106_t2 P96: 0.0001 0.0002 0.0142 0.0443 | 0.0590
+      cell P48: 128 back 0.0001 0.0002 0.0131 0.0570 | 0.0707;  C64d 0.0002 0.0004 0.0489 0.0307 | 0.0805
+      cell P96: 128 back 0.0001 0.0002 0.0127 0.0443 | 0.0575;  C64d 0.0002 0.0005 0.0426 0.0239 | 0.0674
+   hours (run + certificate):
+      C128d_105_t0: 20.73
+      C128d_105_t1: 20.84
+      C128d_105_t2: 20.93
+      C128d_106_t0: 20.92
+      C128d_106_t1: 20.82
+      C128d_106_t2: 20.99
+      C128L_105_t0: 20.85
+      C128L_106_t0: 20.90
+SUMMARY: V128 holds, H-BOUND128 holds, PHYSICS128 holds, SHAPE128 holds, C128-OLD FAILS, C128-F1 holds, C128-BOUND holds, BAND-ACC holds, BAND-SIG holds, C128-BAND holds, TIER LAW (development leg)

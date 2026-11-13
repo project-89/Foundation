@@ -29189,3 +29189,131 @@ under `foundation-runs` for a few minutes, and removed them itself. The chain ha
 driver could not have seen them. Both drivers' `check` modes passed at 06:55 with the folder as it now is.
 
 **Cost.** One Opus reviewer, about 261 thousand tokens. Told to Michael at launch and here.
+
+## 11.254 THE 128-BACK RUNG READ (04:19, 2026-11-13): the power law fitted on 16 to 64 back predicted 128 back on the development seeds; the hand-off model held too; the first law is refuted high; the tier is LAW (development leg), and the fresh-seed leg is still owed
+
+**What was run.** 11.247 as preregistered, from snapshot `run-e26a50dc3` (11.252): six as-built runs at 128 back
+(seeds 105 and 106, noise paths 0, 1, 2) to 120 per combination with checkpoints 48 and 96, and the lever pair (path 0
+on each seed). All eight ended with return code 0. The driver wrote "11.247 done" at 04:14:59 on 2026-11-13. I ran the
+judge once, at 04:15:43, on the complete folder (`judge_128.py lines`; its output is `studies/d1247_rung128/judge_lines.txt`).
+Before that I had read only checkpoint numbers and timings from the run logs, with the accuracies masked.
+
+**The times that 11.251 and 11.252 left to this entry.** The bridge ended at 06:19:30 on 2026-11-12. The first start
+(06:20:24) stopped at its 128-back smoke at 06:35:53. The restart began at 06:56:08, its controls held at 07:13:16 and
+the eight were launched by 07:17:18. The six therefore started about 37 minutes later than a clean chain would have
+started them, which is about 5 worker-hours of an idle machine. No real run was lost.
+
+**Controls.** R-C0, R-C1c, R-C1, R-C2 and R-C3 all hold.
+
+**The lines.**
+
+| line | asked | measured | result |
+|---|---|---|---|
+| V128 | every run valid at 48, 96 and 120 (slots ≤ 120, nulls ≤ 0.35, contexts and fillers ≥ 0.95) | slots 52 to 78, nulls 0.224 to 0.268, contexts and fillers 1.000 | HOLDS |
+| H-BOUND128 | largest answer column ≤ 2 at every checkpoint and in the certificate; the bound acted | as asked | HOLDS |
+| PHYSICS128 | the physics audit on the six | passes | PASSES |
+| SHAPE128 | one shared curve (A 1.0, k 3.252) with one free shift; χ² ≤ 5.99 on 2 dof | shift 6.396; χ² 2.50. Fitted against measured: 0.354 / 0.331 at 48, 0.704 / 0.684 at 96, 0.820 / 0.849 at 120 | HOLDS |
+| C128-OLD | the first law (11.215, β 0.439): 0.647 [0.493, 0.802] | M120 = 0.849, above | MISSES, high |
+| C128-F1 | the power law refitted on 16 to 64 back (β 0.236): 0.840 [0.749, 0.916] | M120 = 0.849, inside | HOLDS |
+| C128-BOUND | M120 at least 0.749 | 0.849 | HOLDS |
+| C128-BAND | the hand-off model: 0.861 [0.77, 0.94], and band 5 above band 4 at 96 | M120 inside; band 4 0.0127, band 5 0.0443, on 6 of 6 runs | HOLDS |
+
+M120 is the mean of the six runs at 120 per combination: 0.823, 0.794, 0.839 (seed 105) and 0.792, 0.924, 0.919 (seed
+106); sd 0.060. M96 = 0.684 and M48 = 0.331. I recomputed the three means from the run files with my own lines; they
+agree with the judge.
+
+**Tier: LAW (development leg).** The sentence 11.247 allows, as it was written before the run:
+
+> "On the development seeds, the power law fitted on 16-64 back (β 0.236) predicted accuracy at 128 back: one curve
+> shape, and the measured mean inside the interval committed before the run. A cell with no cost at all over 64 back
+> would also land here: the 64-back cell's own 0.916 is inside the interval."
+
+This is the development leg of 11.213's "holds" only. Still owed: the fresh-seed leg, the certificate tier and the
+physics ruling on the soft gain. The outcome row is 11.247's "0.802 to 0.916": the first law refuted high, F1 not
+refuted, the band model not refuted, and BAND-SIG deciding the mechanism. The band model's own reading of this
+outcome is "the hand-off model holds one rung out of sample".
+
+**The law is not claimed.** What changed is that one of its legs is now met.
+
+**My expectations against the outcome.**
+
+| expectation (11.247) | outcome | |
+|---|---|---|
+| every control holds; V128, H-BOUND128, PHYSICS128 hold | they do | hit |
+| M120 between 0.80 and 0.90; the first law refuted high; F1 not refuted; tier LAW (development leg) | 0.849; as said | hit |
+| SHAPE128 holds | χ² 2.50 on 2 dof | hit |
+| band 5's share above band 4's (a weak call) | 0.0443 against 0.0127, on 6 of 6 runs | hit |
+| as built, searches that accept nothing over 96 to 120 between 0.10 and 0.35 on every run | 0.148 to 0.210 | hit |
+| the lever less as built at 120 between −0.03 and +0.08 on each seed | +0.094 (seed 105), +0.076 (seed 106) | miss on seed 105 |
+| the step from 64 back between +0.05 and +0.30 log2 units, pooled | +0.374 | miss, high |
+| about 22.4 h a run (22.3 to 22.7) | 20.7 to 21.0 h | miss, fast |
+
+Other forecasts that were not mine alone:
+- BAND-LEVELS (reported, no line): band 3 0.0002 (at most 0.002: hit); band 4 0.0127 (0.013 to 0.026: miss, by
+  0.0003); band 5 0.0443 (0.030 to 0.045: hit); s² 0.0575 (0.048 to 0.061: hit).
+- The wear forecast for searches that accept nothing: inside its band [0.12, 0.45] on every run over 96 to 120, and
+  below its central value on every run (measured mean 0.171 against 0.230 and 0.267 forecast). Over 48 to 96 it is
+  also below (0.044 to 0.089 against 0.084 and 0.108). The forecast over-states wear at this depth by about a third.
+- The mechanism report expected the lever's mean difference at 120 within 0.05: it is +0.085 (outside).
+- law_test_design's linear timing model (20.4 h before the certificate) was closer than my scaling of C64d's times.
+
+**Described, no line.**
+- *The step from 64 back.* The cell's shift is 6.396 against C64d's 6.022: +0.374 per doubling. By seed it is +0.540
+  (105) and +0.128 (106). By run pair (same seed and noise path) the six steps are +0.650, +0.293, +0.973, +0.679,
+  +0.003, −0.248: mean +0.392, sd 0.460, standard error 0.188 (my computation after the read; the judge's "about
+  0.115" is law_data_first's figure for six independent seeds, not this cell's). So the step is about two standard
+  errors above zero, and it separates neither F1's +0.236 nor the first law's +0.439.
+- *Accuracy against C64d at 120, by run pair:* −0.104, −0.104, −0.094, −0.174, −0.003, +0.076; mean −0.067
+  (standard error 0.036). Five of six pairs are lower at 128 back.
+- *The octaves on these two seeds, set side by side (post hoc).* 16 to 32 back +0.439 (the first law's fit); 32 to
+  64 back +0.047 to +0.072 (11.249); 64 to 128 back +0.374. Their mean is about +0.29, against F1's +0.236. The
+  64-back cell sits low on that line, which is what H-CONFIRM-dev's high miss said in 11.231. Whether the cost per doubling is one
+  number with a noisy middle rung, or truly uneven, this cell cannot say.
+- *Other marks.* M96 = 0.684 against F1's 0.731 [0.635, 0.820] (inside), the band model's 0.760 [0.650, 0.870]
+  (inside) and the first law's 0.515 [0.371, 0.659] (above). Training needed for 0.80 from the cell's shift: 115
+  per combination (F1 110; the band model 104 [91, 117]; the first law 158 [123, 203]; C64d 89).
+- *The rivals at 120.* F2 (log) 0.850 [0.758, 0.929], F4 (saturating) 0.883 [0.799, 0.939] and F3 (linear) 0.779
+  [0.687, 0.862] all contain 0.849. F0 (flat after 64 back) says 0.942, which is 0.093 above the measured mean; no
+  line was set on it.
+- *The bands.* At 96, the between-context share by band is 0.0127 in band 4 and 0.0443 in band 5 (s² 0.0575). In
+  C64d it was 0.0426 and 0.0239 (s² 0.0674). The context's signal moved from band 4 to band 5 as the depth doubled,
+  on every run, and the total fell by about 15%.
+- *The lever pair* (path 0 on each seed; one path a seed shows a gross effect only, 11.177). Lever less as built
+  at 48 / 96 / 120: +0.047 / +0.047 / +0.094 on seed 105 and +0.076 / +0.146 / +0.076 on seed 106. Against each
+  seed's three as-built paths: on seed 105 the lever run (0.917) is above all three (0.794 to 0.839); on seed 106
+  (0.868) it is below two of three (0.792, 0.924, 0.919). Both lever runs are valid, the bound held and the physics
+  audit passes. The lever does remove the wear, as forecast: searches that accept nothing fall from 0.15 to 0.21 as
+  built to 0.0001 to 0.0003. Whether that buys accuracy at this depth is not shown. 11.244 judges the lever.
+- *The certificate.* Owner recalls with no filler lit: cell mean 0.995 (C64d 1.000). Certified unit by unit: 0.825
+  (C64d 0.902); by run 0.717 to 0.926. Owners right: 0.852 to 0.995. The certified share fell with depth. The
+  certificate tier is not judged here.
+- *Slots in use at 120:* 68 to 78 as built (C64d's mean 69.2), 66 and 67 with the lever.
+
+**What this does not show** (11.247's limits, with the numbers now in).
+1. *The form of the law.* A weak power law, a logarithm, a saturation, a line and the band model all contain the
+   measured mean. The rung excludes the first law (too pessimistic) and sits below "no further cost".
+2. *That depth costs more past 64 back.* That is described above (about two standard errors on the shift), not lined.
+3. *Anything about fresh seeds.* Two development seeds, which differ from each other by about as much as depth costs.
+4. *The law.* 11.213 asks for the same prediction confirmed on fresh seeds, the certificate tier and the physics
+   ruling on the soft gain. None of the three is met by this entry.
+5. *Anything past 120 per combination, or past 128 back.*
+
+**What the fresh-seed leg would be** (a sketch for Michael's decision; not a preregistration). 128 back on seeds
+1301 to 1308, as built, path 0, to 120 per combination: eight runs of about 21 h, one day of the machine. Each seed
+already has its 64-back run (C64f), so the law predicts each seed's 128-back curve from its own 64-back shift plus
+F1's step. Roughly (each seed's C64f shift plus the step, on the shared curve), F1 puts the fresh cell's mean at 120 near 0.75,
+no cost near 0.83, this entry's measured step near 0.70 and the first law's near 0.68. Those are close together: with
+one noise path a seed the leg would ask, as this rung did, whether the mean lands inside the interval F1 commits to; it
+would not separate the forms. The intervals and the lines would be fixed, and reviewed, before any run. 11.253 found that the 32-to-64
+step could not be this leg because it lies inside the fitted range. 128 back lies beyond it.
+
+**Housekeeping.**
+- The spine's section 9 now carries a dated note for composite C's worklist item D5 (commit 4b5ff4f42), which 11.250
+  had left out because its cited refutation was unchecked. I checked it: the validation ledger's row N1 records z = 4
+  as the maximum of the product capital as refuted on 2026-07-06. The note says that whether row N1 settles section
+  9's own experiment has not been checked. It is gated with this entry.
+- Free disk had fallen to 9.6 GB during the run. On Michael's word (00:40, 2026-11-13) I deleted Blender's GPU shader
+  caches from the system cache folder (39 GB; rebuilt by Blender when it next runs). Free disk is about 71 GB at
+  this entry. The runs were not touched.
+- 11.244's driver took the freed slots from 03:56:57, when the first of the eight ended (its checks and smokes). It
+  is read when it is done, and the fresh-seed step of 11.249 after it.
