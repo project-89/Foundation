@@ -29562,3 +29562,90 @@ stage-2 result was earned as built.
 
 **Cost.** About 14 hours of the machine on eight workers, as the bridge. No independent reviewer has read
 `pacemaker.py`; the review of this test's tools reads it too.
+
+## 11.257 THE FULL TRACE OF THE ALPHA, BKT AND VORTEX WORK, ITS ADJUDICATION, AND ONE CONTROL PREREGISTERED (10:14, 2026-11-13): the earlier reading covered about a fifth of the files; the full reading does not find a derivation or a held knot; what "held for 20,000 sweeps" in the gauge-skyrmion run is read as a thermal floor, and a no-kick run will test that
+
+**Michael, 2026-11-13:** "for research I still am skeptical of our analysis of the entire alpha chain and CLR work
+analysis with the BKT threshold and the topological knots. Did we actually trace all that work through the parent
+repo on coherence_latttice looking at the journals, the many many experiments we looked at, our paper, and the
+various results?" Earlier (2026-11-12): "We were very close I believe. And CLR was hokding the vortex as a topological
+knot."
+
+**The answer to the question was no.** By files cited by name (`studies/d1257_trace/coverage.py`, a keyword count; a
+rough measure): the eight reports of 11.250 cite 19 of 123 relevant journal entries, 32 of 106 theory notes, 31 of 143
+experiment scripts, 50 of 202 theorem ids and 7 of 236 experiment ids. The unread journal entries were mostly from
+February to April 2026.
+
+**What was done.**
+- Six readers (Sonnet; 1.97 million tokens) read every relevant file of the parent corpus that the earlier reports
+  had not cited, and all 123 journal entries in date order: 341 files. They were given no verdict. Each wrote a
+  ledger: what the file claims, what was run, the numbers, its own status, and whether the result file exists and
+  agrees. The ledgers are in `studies/d1257_trace/` with the brief.
+- I checked five of their statements against primary files before going on (the two `brentq` back-solves, the two
+  living-vacuum result files, the gauge-skyrmion histories). All five held.
+- One adjudicator (Opus; 611 thousand tokens) read the ledgers and the eight earlier reports, verified load-bearing
+  lines against primary files, analysed the saved state of the gauge-skyrmion run, and wrote the strongest case for
+  "very close" before judging it: `studies/d1257_trace/ADJUDICATION.md`. Its scripts are in
+  `foundation-runs/research_2026-11-13/adjudication_scratch/`.
+
+**What the adjudication finds** (its labels kept; "mine" marks what I checked myself from the primary files).
+1. *Alpha.* The one quantity with nothing adjustable is 1/R₀(2/π)⁴ = 118.32, 13.7% from 1/α. Six links carry it to
+   137.0320512 (−28.8 ppm); nine links in all are choices made among alternatives while comparing with α, one constant
+   is imported (2/π), and the last coefficient is solved from the measured value (`alpha_crossover_scale.py:166`,
+   `plaquette_linked_cluster.py:99`: mine). The step the paper calls proved, base = π/z, drops a factor of 2; done
+   consistently it gives 89.9. With the measured K_cross (0.806) in place of 8/π² the formula gives 136.56. Monte Carlo
+   on the 3D diamond lattice at K = 2/π is disordered and does not return the formula's inputs. Verdict: close as a
+   number, not as a derivation.
+2. *The BKT threshold.* No run tunes the lattice to 2/π: free-phase runs settle near 2.0 (final K 2.017 on the seeds
+   shown: mine); the one run ending near 2/π does so at one chosen noise level in a hot, disordered state (mine).
+   K_bulk ≈ 16/π² appears only with frozen imposed phases and a chosen r, drifts across the target with size (1.60,
+   1.63, 1.66 at L = 8, 10, 12), and is reproduced by the static geometry alone. K_cross ≈ 8/π² holds at one size and
+   moves away at the next.
+3. *Vortices under the coupling rule.* Two runs hold vortices longer than fixed couplings do (the driven lattice of
+   2026-09-29, 5.3 against 0 on one seed; slow-rule runs in 11.250's reproductions). In both, bonds the rule has cut
+   pin the vortex, and fixed couplings with the same holes hold as well or better. The corpus's clean free-phase test
+   (EXP-LT-195 E2) lost its vortex by sweep 2,800, although its journal and the registry say it survived 20,000.
+4. *The "knot".* The record it most plausibly comes from is LT-195 / EXP-LT-197 (3 and 4 March 2026): "Skyrmion
+   survives ALL 20,000 sweeps with M_sky = 330 ± 6". The adjudicator's reading of the files, checked by me:
+   - M_skyrmion is a lattice-wide sum of capital deficits against a reference taken from the same run
+     (`gauge_skyrmion.py:328-345`: mine), so it has a floor proportional to the number of bonds.
+   - In G2 (gauge links on) M falls 508, 409, 348, 332 by sweep 600 while the dead bonds go 41 to 0, and stays between
+     about 320 and 340 to the end. The file's own `dissipation_sweep` is 600 (mine).
+   - The same protocol at L = 4, where the kick was gone by sweep 100, ends at 11.23 on 256 bonds: 0.0438 a bond,
+     against 0.0478 a bond at L = 12 (mine).
+   - In G1 (no links) the injected defect lasts to sweep 16,300 (M 335 to 237 with 63 to 40 dead bonds), then drops
+     to a floor of 60 (mine).
+   - From the saved state, the kick region holds no excess (6.6 against a random-centre 7.0 ± 1.1) and the far field
+     accounts for 99% of M (the adjudicator's computation; not repeated by me).
+   - `gauge_skyrmion.py:785` computes tr(R_i V R_j), not the documented tr(R_iᵀ V R_j) (mine, on random matrices);
+     the adjudicator finds three inconsistent bond energies in the script and the same pattern in the D9 frame
+     update. No integer topological number is defined for frames with dynamical SU(2) links on this lattice.
+
+**A wrong reading of mine, told to Michael and corrected here.** Before the adjudication I read the two histories at
+sweeps 2,600, 10,100 and 20,000 (326, 327, 330 with links; 258, 259, 60 without) and told Michael that the lump
+"held steady for 20,000 sweeps with the gauge field switched on" and "faded" without it. That had it backwards. With
+links the injected texture was gone by sweep 600 and what stayed flat was the floor; without links the defect lasted
+16,300 sweeps. My two cautions (the number is a capital deficit; no topological number was computed) were right and
+were not enough.
+
+**What stays open after the full reading.** One thing only could move the vortex verdict: whether a hole the rule
+has cut carries a winding longer than a frozen hole of the same shape does. It has never been measured. Nothing in
+the unread remainder (listed in the adjudication, section 7) is likely to change the four answers.
+
+**THE FLOOR CONTROL, preregistered before it runs.** If M ≈ 330 is a floor, the same run with no texture injected
+must read the same.
+- *Run.* A byte copy of `gauge_skyrmion.py` (corpus commit b4877e5ae; the copy and its hash are stored with the
+  outputs), protocol G2, L = 12, β = 5, β_g = 2, r_F = 6, 2,000 + 20,000 sweeps, with `--kick_strength 0` and, as its twin, with the default kick, on seeds 42, 1 and 2. Six
+  runs of about six to ten minutes, one at a time, niced, single-threaded. The corpus holds the kicked run on seed
+  42; whether my copy reproduces its final M (330.32) is reported. Outputs in `foundation-runs/research_2026-11-13/g2_floor/`. Nothing is
+  written into the corpus. This is not the organism.
+- *Statistic.* For each run, the mean of M_skyrmion over the recorded sweeps from 1,000 to 20,000.
+- *Prediction* (the adjudicator's, adopted): with no kick, seed 42 reads 330 ± 15; every no-kick run reads within
+  20 of the kicked run on the same seed.
+- *What would refute the floor reading.* A no-kick mean below 300 on seed 42, or a kicked run more than 20 above its
+  no-kick twin on any seed: then something of the injected texture remains in M.
+- *What it cannot show.* Whether anything topological was present: no such number exists for these fields. It tests
+  only whether the persistence that the March record reported was the texture or the background.
+
+**Cost of this entry's research.** Six Sonnet readers, 1.97 million tokens; one Opus adjudicator, 611 thousand.
+Told to Michael at launch and here.
