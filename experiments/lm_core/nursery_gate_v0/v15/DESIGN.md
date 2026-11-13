@@ -29317,3 +29317,128 @@ step could not be this leg because it lies inside the fitted range. 128 back lie
   this entry. The runs were not touched.
 - 11.244's driver took the freed slots from 03:56:57, when the first of the eight ended (its checks and smokes). It
   is read when it is done, and the fresh-seed step of 11.249 after it.
+
+## 11.255 THE FRESH-SEED LEG AT 128 BACK (preregistered 09:39, 2026-11-13, before any of its runs exists): the law's prediction beyond its fitted range, on seeds 1301 to 1308, each from its own 64-back run; with one noise path a seed the leg can fail, and can hold for a wrong law about two times in three
+
+**Michael, 2026-11-13, after 11.254:** "Yes push. And the fresh 128 seed leg next after the current run. Maybe do
+pacemaker first if it will be fast. We should get that closed out." The push was made at 09:30 (origin/main =
+617997af7); that approval is used. This entry fixes the leg before any of its runs exists. Its driver and judge are
+committed in a later entry, also before any run.
+
+**What is run.** Eight runs, `C128f_s` for s = 1301 to 1308: as built (the ladder's configuration,
+`d1247_rung128/fcxp0ks_r128.json`), K 8, T 2, 128 back, to 120 per combination, checkpoints 48 and 96, noise path 0,
+with the read certificate. They run from the rung's snapshot, `run-e26a50dc3`, under the rung's controls (R-C0 to
+R-C3). About 21 h a run on eight workers, so about one day of the machine.
+
+**When.** After 11.244's "done" line. 11.244's driver stops if it finds files named with these seeds under the runs
+folder, so nothing of this leg is created there before then. If the pacemaker test is ready and reviewed first, it
+runs first (Michael's word above); otherwise this leg does.
+
+**Why this is the leg 11.213 asks for.** 11.213: the law "predicts the budget for a depth beyond the ladder, and that
+prediction is confirmed on development seeds, then on fresh seeds". F1 was fitted on 16 to 64 back on seeds 105 and
+106. 128 back lies beyond it. The development leg held in 11.254. Seeds 1301 to 1308 took no part in any fit. Each
+has one judged 64-back run (C64f, 11.231), which gives the law a starting point for that seed.
+
+**Fixed inputs** (`studies/d1255_fresh128/leg_prereg.py`, output `leg_prereg.out`; stored, judged runs only).
+- The shared curve: accuracy = 0.25 + 0.75 / (1 + 2^(−k (log2 P − c))), A 1.000, k 3.252.
+- F1's step: +0.236 log2 units per doubling of depth, standard error 0.034.
+- Each seed's 64-back shift, fitted by unweighted least squares to its accuracy at 48, 96 and 120 (all valid):
+  1301 5.991, 1302 6.524, 1303 6.353, 1304 6.408, 1305 6.093, 1306 6.567, 1307 5.908, 1308 6.666 (mean 6.314). The
+  two-point table frozen in 11.249 is reproduced exactly by the same code.
+- Three checkpoints are used here, not 11.249's two, because both depths have 48, 96 and 120.
+
+**The statistic.** For each seed, c_s(128) is the same three-point fit on the new run's valid checkpoints, and
+d_s = c_s(128) − c_s(64). Δ is the mean of the d_s over usable seeds, se = sd/√n, and [L, U] = Δ ∓ t·se with
+t = 1.895 for eight seeds and 1.943 for seven. M120 is the mean accuracy at 120 over usable seeds.
+
+**The predictions**, each seed's 64-back shift plus the step, on the shared curve; cell means.
+
+| form | step | at 48 | at 96 | at 120 |
+|---|---|---|---|---|
+| no cost past 64 back | 0 | 0.384 | 0.727 | 0.832 |
+| F4, saturating | +0.085 | 0.365 | 0.696 | 0.807 |
+| the hand-off model | +0.218 | 0.340 | 0.645 | 0.764 |
+| **F1, the power law** | **+0.236** | **0.337** | **0.638** | **0.758** |
+| the step measured on the development seeds (11.254) | +0.374 | 0.316 | 0.584 | 0.708 |
+| the first law | +0.439 | 0.308 | 0.560 | 0.684 |
+
+**F1's interval for M120: [0.655, 0.824]** (90%). It is a bootstrap: each seed's step error is drawn from the six
+development run pairs' residuals about their seed means (64 to 128 back, same seed and noise path; scaled by √(3/2)),
+and F1's step from N(0.236, 0.034); 200,000 draws, generator seed 11255. The bootstrap's mean is 0.742, below the
+point 0.758, because the curve bends. With normal noise of the same sd (0.415) the interval is [0.661, 0.818]. The
+sd rests on 4 degrees of freedom; at the ends of its own 90% range the interval would be [0.692, 0.805] or
+[0.566, 0.841]. At 96 the interval is [0.549, 0.726] (described, no line).
+
+**Controls.** The rung's: R-C0 (configuration), R-C1c (probe and certificate code byte for byte the ladder's), R-C1
+(bit identity at 4 back), R-C2 (128-back smoke with certificate), R-C3 (every output records its arm, depth, budget,
+noise tag and checkpoints). And F-C0: no file named with these seeds at 128 back exists before the start, and
+11.244's log ends with "11.244 done".
+
+**The lines.**
+
+| line | asked |
+|---|---|
+| V128f | at least seven of the eight runs valid at 48, 96 and 120 (slots ≤ 120, nulls ≤ 0.35, contexts and fillers ≥ 0.95); the judge reproduces the 64-back shifts above within 0.0006. An invalid run is dropped from every statistic and named. |
+| H-BOUND128f | on every run, the largest answer column ≤ 2 at every checkpoint and in the certificate, and the bound acted |
+| PHYSICS128f | the physics audit (`judge_c6s.py`) passes on the eight |
+| SHAPE128f | one shared curve with one free shift on the cell means at 48, 96 and 120: χ² ≤ 5.99 on 2 degrees of freedom |
+| **C128f-F1** | M120 inside [0.655, 0.824], both ends included. If one run is dropped, the judge recomputes the interval for the seven seeds by the same procedure and generator seed, and says so. |
+| S128-F1 | \|Δ − 0.236\| ≤ t·√(se² + 0.034²) |
+| S128-COST | L > 0 |
+| S128-BOUND | U ≤ 0.439 |
+
+**Tiers.**
+
+| tier | requires | what may then be said |
+|---|---|---|
+| **LAW (fresh-seed leg)** | V128f, H-BOUND128f, PHYSICS128f, SHAPE128f, C128f-F1 | "On fresh seeds, the power law fitted on 16-64 back on the development seeds (β 0.236) predicted accuracy at 128 back from each seed's own 64-back run: the measured mean lies inside the interval committed before the run. With one noise path a seed that interval is wide: a cell with no cost past 64 back would land inside it about six times in ten, and a cell at the first law's cost about two times in three." With 11.254 this meets 11.213's "confirmed on development seeds, then on fresh seeds". Still owed for the law: the certificate tier, the physics ruling on the soft gain, and the Lean law of 11.213's "Proven". |
+| **BOUND (fresh seeds)** | the same, with M120 above 0.824 in place of C128f-F1 | "On fresh seeds, accuracy at 128 back was above what the power law predicts, so the budget was no larger than that law allows." |
+| none | anything else | M120 below 0.655: "on fresh seeds the power law under-states the cost of this octave", and the fresh-seed leg fails. Otherwise a measured point with no law. |
+
+The step lines add sentences and change no tier (11.253's table, for this octave):
+- S128-COST holds: "a cost of depth is detected from 64 to 128 back on fresh seeds (L > 0)". Fails: "no cost is
+  detected; the interval is [L, U]".
+- S128-BOUND holds: "this octave costs less than the first law's exponent, at 95% one-sided". Fails: "the fresh seeds
+  cannot exclude a cost as large as the first law's".
+- S128-F1 holds: "the fresh-seed step does not refute the power law". It is not support by itself. Fails low or
+  high: "this octave costs less (or more) on fresh seeds than the power law says".
+
+**How much the leg can settle** (`leg_prereg.out`, sections 5 and 6; the same noise model as the interval).
+
+| if the true step were | C128f-F1 holds | S128-F1 holds | S128-COST holds | S128-BOUND holds |
+|---|---|---|---|---|
+| 0 (no cost) | 62% | 62% | 4% | 82% |
+| +0.085 (F4) | 78% | 78% | 9% | 66% |
+| +0.236 (F1) | 91% | 91% | 35% | 33% |
+| +0.374 (the development seeds' measured step) | 79% | 84% | 76% | 12% |
+| +0.439 (the first law) | 67% | 74% | 91% | 7% |
+
+- The standard error of Δ is about 0.147. F1's step and no cost are 1.6 standard errors apart.
+- So the leg is a test that can fail (a cell mean below 0.655 or above 0.824), and a hold is weak evidence for F1
+  against its neighbours. That is the same character as the development leg, and the tier's sentence says it.
+- The noise is not reduced by pairing: on the development seeds the paired step's spread within a seed (0.415) is
+  not below what independent runs would give (0.345, from 0.285 at 64 back and 0.193 at 128 back).
+
+**What this leg cannot conclude.**
+1. *The form of the law.* As in 11.247 and 11.254.
+2. *Batch.* C64f ran from an older snapshot in an older environment (11.253, point 8). R-C1 ties the code at 4 back.
+   Nothing ties the environment C64f ran in. A step can be a cost of depth or a difference between batches.
+3. *Anything from one noise path beyond a gross effect* (11.177).
+4. *The certificate tier, the physics ruling on the soft gain, the Lean law.* None is part of this leg.
+5. *Anything past 120 per combination, or past 128 back.*
+
+**The extension, fixed now so that it cannot be shaped by the result.** If Michael orders it later, noise paths 1
+and 2 are added for every seed at both depths (sixteen 64-back runs of about 11 h and sixteen 128-back runs of about
+21 h: about 2.7 days of the machine). The same lines are then judged once more on seed means over three paths, with
+the interval recomputed by the same procedure for three-path means. Both readings are reported. In this entry's
+noise model the standard error of Δ would fall from about 0.147 to about 0.085.
+
+**My expectations, written before any run.**
+- Every control holds. At least seven runs are valid; H-BOUND128f and PHYSICS128f hold.
+- M120 lands between 0.68 and 0.80, so C128f-F1 holds and the tier is LAW (fresh-seed leg).
+- SHAPE128f holds.
+- Δ lies between +0.10 and +0.45. S128-F1 holds. S128-COST fails more likely than not (a weak call). S128-BOUND
+  fails.
+- About 21 h a run.
+
+**Cost.** Eight runs of about 21 h on eight workers: about 21.5 h of the machine.

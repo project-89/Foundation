@@ -1,0 +1,46 @@
+1. C64f's shifts by seed (as built, path 0, judged in 11.231)
+   1301: two-point 6.031 (frozen table 6.031); three-point 5.991; accuracy at 48/96/120 0.414 0.875 0.969; valid [True, True, True]
+   1302: two-point 6.354 (frozen table 6.354); three-point 6.524; accuracy at 48/96/120 0.323 0.742 0.672; valid [True, True, True]
+   1303: two-point 6.418 (frozen table 6.418); three-point 6.353; accuracy at 48/96/120 0.294 0.721 0.883; valid [True, True, True]
+   1304: two-point 6.404 (frozen table 6.404); three-point 6.408; accuracy at 48/96/120 0.279 0.737 0.812; valid [True, True, True]
+   1305: two-point 6.146 (frozen table 6.146); three-point 6.093; accuracy at 48/96/120 0.385 0.823 0.953; valid [True, True, True]
+   1306: two-point 6.688 (frozen table 6.688); three-point 6.567; accuracy at 48/96/120 0.302 0.583 0.828; valid [True, True, True]
+   1307: two-point 5.933 (frozen table 5.933); three-point 5.908; accuracy at 48/96/120 0.500 0.839 0.961; valid [True, True, True]
+   1308: two-point 6.699 (frozen table 6.699); three-point 6.666; accuracy at 48/96/120 0.331 0.570 0.740; valid [True, True, True]
+   means: two-point 6.334, three-point 6.314, accuracy at 120 0.852
+2. The development seeds' steps from 64 to 128 back, by run pair (same seed and noise path)
+   three-point: steps +0.650, +0.293, +0.973, +0.679, +0.003, -0.248; mean +0.392
+      by seed: 105 +0.639, 106 +0.145
+      within-seed sd (4 dof): paired step 0.415; run shift at 64 back 0.285, at 128 back 0.193; as if independent 0.345
+   two-point: steps +0.706, +0.265, +1.054, +0.726, -0.014, -0.227; mean +0.418
+      by seed: 105 +0.675, 106 +0.162
+      within-seed sd (4 dof): paired step 0.451; run shift at 64 back 0.305, at 128 back 0.218; as if independent 0.375
+3. Each seed's predicted accuracy at 120 (its three-point C64f shift plus the step, on the shared curve)
+   F0 no cost             step +0.000: 0.916 0.777 0.833 0.816 0.897 0.762 0.929 0.724 | mean at 48/96/120: 0.384 0.727 0.832
+   F4 saturating          step +0.085: 0.900 0.746 0.807 0.788 0.878 0.730 0.915 0.690 | mean at 48/96/120: 0.365 0.696 0.807
+   BAND hand-off          step +0.218: 0.871 0.694 0.761 0.740 0.845 0.676 0.890 0.635 | mean at 48/96/120: 0.340 0.645 0.764
+   F1 power               step +0.236: 0.867 0.687 0.754 0.733 0.840 0.669 0.886 0.627 | mean at 48/96/120: 0.337 0.638 0.758
+   dev measured (11.254)  step +0.374: 0.829 0.629 0.700 0.677 0.797 0.611 0.853 0.569 | mean at 48/96/120: 0.316 0.584 0.708
+   OLD first law          step +0.439: 0.809 0.601 0.673 0.650 0.775 0.583 0.835 0.543 | mean at 48/96/120: 0.308 0.560 0.684
+4. The interval for the cell mean at 120 under F1 (bootstrap of the development seeds' paired-step residuals,
+   scaled by sqrt(3/2); F1's exponent drawn from N(0.236, 0.034); 200,000 draws, seed 11255)
+   F1: point 0.758; bootstrap mean 0.742, sd 0.051; 90% interval [0.655, 0.824]
+   F1 at 96: point 0.638; 90% interval [0.549, 0.726]
+   the same with normal noise of sd 0.415: 90% interval [0.661, 0.818]
+      with sd x 0.66 (the low end of the paired sd's 90% range): [0.692, 0.805]
+      with sd x 2.37 (the high end): [0.566, 0.841]
+5. How often the level line (cell mean at 120 inside F1's interval) would hold if another step were true
+   F0 no cost            : mean 0.809; inside [0.655, 0.824] 0.62
+   F4 saturating         : mean 0.786; inside [0.655, 0.824] 0.78
+   BAND hand-off         : mean 0.747; inside [0.655, 0.824] 0.91
+   F1 power              : mean 0.742; inside [0.655, 0.824] 0.91
+   dev measured (11.254) : mean 0.699; inside [0.655, 0.824] 0.79
+   OLD first law         : mean 0.678; inside [0.655, 0.824] 0.67
+6. The step lines (11.249's, on this octave), under the same noise: Delta = mean of the eight steps, se = sd/sqrt(8),
+   t 1.895; S-F1: |Delta - 0.236| <= t sqrt(se^2 + 0.034^2); S-COST: L > 0; S-BOUND: U <= 0.439
+   F0 no cost            : se median 0.147; S-F1 holds 0.62; S-COST 0.04; S-BOUND 0.82
+   F4 saturating         : se median 0.147; S-F1 holds 0.78; S-COST 0.09; S-BOUND 0.66
+   BAND hand-off         : se median 0.147; S-F1 holds 0.90; S-COST 0.31; S-BOUND 0.36
+   F1 power              : se median 0.147; S-F1 holds 0.91; S-COST 0.35; S-BOUND 0.33
+   dev measured (11.254) : se median 0.147; S-F1 holds 0.84; S-COST 0.76; S-BOUND 0.12
+   OLD first law         : se median 0.147; S-F1 holds 0.74; S-COST 0.91; S-BOUND 0.07
