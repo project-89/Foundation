@@ -58,16 +58,28 @@ for f in "$ST/d1213_law/run_probe.py" "$ST/d1213_law/judge_c6k.py" "$ST/d1215_ho
   "$OLD/d1213_law/run_probe.py" "$OLD/d1215_homeostasis/read_cert.py"; do
   [ -s "$f" ] || stops "$f is missing"
 done
-for s in $SEEDS; do for e in .json .json.law.json; do
+for s in $SEEDS; do for e in .json .json.law.json .json.cert.json; do
   [ -s "$W/d1215/runs64_ks/C64f_$s$e" ] || stops "C64f_$s$e (the 64-back run the judge pairs with) is missing"
+done; done
+# the development runs the judge's interval is recomputed from (review of 11.255)
+for s in 105 106; do for t in 0 1 2; do
+  [ -s "$W/d1215/runs64_ks/C64d_${s}_t$t.json.law.json" ] || stops "C64d_${s}_t$t.json.law.json (the judge needs it) is missing"
+  [ -s "$W/d1247/runs/C128d_${s}_t$t.json.law.json" ] || stops "C128d_${s}_t$t.json.law.json (the judge needs it) is missing"
 done; done
 # F-C0: 11.244 is done, no organism worker is running (two drivers are never side by side), and no 128-back file
 # named with these seeds exists outside this run's folder
 grep -q "11.244 done" "$W/d1244/run_1244.log" 2>/dev/null || stops "11.244 is not done (F-C0)"
 [ $CHECK = 1 ] || [ "$(mine)" -eq 0 ] || stops "organism workers are running ($(mine)): this driver starts on an empty machine (F-C0)"
-for f in "$W"/*/runs*/C128f_* "$W"/*/C128f_*; do
-  [ -e "$f" ] || continue
-  case "$f" in "$OUT"/*) ;; *) stops "$f exists outside d1255/runs (F-C0)";; esac
+F=$(find "$W" -maxdepth 6 -path "$W/run-*" -prune -o -name 'C128f_*' -not -path "$OUT/*" -print 2>/dev/null | head -1)
+[ -z "$F" ] || stops "$F exists outside d1255/runs (F-C0)"
+# a first start finds no run of this leg; a restart (snapshot.txt present) may find finished ones, which are skipped
+[ -s "$D/snapshot.txt" ] || [ -z "$(ls "$OUT"/C128f_* 2>/dev/null | head -1)" ] \
+  || stops "d1255/runs holds C128f files but d1255 has no snapshot.txt: not this driver's outputs (F-C0)"
+# no other driver alive, whether or not it has a worker running at this moment (review of 11.255)
+for o in d1244 d1247 d1256; do
+  op=$(cat "$W/$o/driver.pid" 2>/dev/null)
+  [ -n "$op" ] && kill -0 "$op" 2>/dev/null && ps -p "$op" -o command= | grep -q 'run_[0-9a-z]*\.sh' \
+    && { [ $CHECK = 1 ] && echo "note: the driver of $o (PID $op) is alive" || stops "the driver of $o (PID $op) is alive: two drivers are never side by side (F-C0)"; }
 done
 # outputs of one snapshot only, and no earlier start still alive (a restart would launch its runs twice)
 if [ -s "$D/snapshot.txt" ] && [ "$(cat "$D/snapshot.txt")" != "$SNAP" ]; then
@@ -95,6 +107,7 @@ note rc0.txt "R-C0 HOLDS"
 if [ $CHECK = 1 ]; then echo "AS BUILT {$X}"; echo "RUNS $MAIN"; echo "workers now $(mine)"; echo "R-C1c, R-C0 and F-C0 hold"; exit 0; fi
 [ -s "$D/snapshot.txt" ] || echo "$SNAP" > "$D/snapshot.txt"
 say "R-C1c, R-C0 and F-C0 hold; 11.255 starts from $SNAP"
+say "driver $0"                 # ties the judged run to the reviewed file (review of 11.255)
 # stage 2: the short runs and the smoke, then R-C1 and R-C2
 for n in S_old S_new; do
   [ -e "$SM/$n.json" ] && { [ -s "$SM/$n.json.law.json" ] && [ -s "$SM/$n.json.trace.npz" ] && [ -s "$SM/$n.final.pkl" ] \

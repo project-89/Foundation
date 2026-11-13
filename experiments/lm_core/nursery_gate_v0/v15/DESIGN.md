@@ -29649,3 +29649,91 @@ must read the same.
 
 **Cost of this entry's research.** Six Sonnet readers, 1.97 million tokens; one Opus adjudicator, 611 thousand.
 Told to Michael at launch and here.
+
+## 11.258 THE REVIEW OF 11.255, AND WHAT IT CHANGES (10:24, 2026-11-13, before any run of the leg exists): the level line is read on the fitted mean; the tier needs the step line too; the sentences claim less; the extension rule is 11.249's; the judge and the driver are committed
+
+**The review.** One independent reviewer read 11.255, the driver and the judge (Opus; 314 thousand tokens; report in
+`studies/d1255_fresh128/REVIEW.md`, its scratch in `foundation-runs/d1255_build/review_scratch`). It recomputed every
+frozen number of 11.255 with its own code and all agree. It found five faults that had to be fixed and nine that
+should be. The judge was built, and then revised for the review, by one builder (Sonnet; 205 thousand tokens
+in all). I re-ran the tests after each step.
+
+**What stands.** The eight runs, the three-point statistic, the fixed inputs, the prediction table, the interval
+[0.655, 0.824], the thresholds of the step lines, and V128f, H-BOUND128f, PHYSICS128f and SHAPE128f.
+
+**1. The level line is read on the fitted mean.** 11.255's interval was built for the mean, over seeds, of the shared
+curve at each seed's fitted shift. C128f-F1 as written read the measured mean at 120 instead. On every stored cell
+the measured accuracy at 120 sits above the run's own fitted curve: +0.035 on C128d (6 of 6 runs), +0.015 on C64d,
++0.021 on C64f. So the line as written would have held about 31% of the time for no cost, 83% for F1 and 87% for the
+first law, not the 62%, 91% and 67% of 11.255's table, and a cell that follows F1 exactly would have been given the
+BOUND tier 17% of the time (the reviewer's figures). **C128f-F1 now reads F120, the mean over usable seeds of the
+shared curve at each seed's three-point 128-back shift, at 120.** The interval and the power table then stand as
+committed. The measured mean and its gap from F120 are described.
+
+**2. The tier needs the step line too.** As written, the judge could print the LAW sentence beside "this octave costs
+more on fresh seeds than the power law says". **LAW (fresh-seed leg) now requires V128f, H-BOUND128f, PHYSICS128f,
+SHAPE128f, C128f-F1 and S128-F1.** If C128f-F1 holds and S128-F1 fails, no leg is claimed and the judge says the two
+lines disagree. BOUND (fresh seeds) is as before, read on F120.
+
+**3. The sentences. These replace 11.255's.**
+- LAW: "On fresh seeds, the power law fitted on 16-64 back on the development seeds (β 0.236) predicted the 128-back
+  curve from each seed's own 64-back run: the fitted mean at 120 lies inside the interval committed before the run,
+  and the seeds' own step does not refute the law's. With one noise path a seed this is weak: a cell with no cost
+  past 64 back would pass about six times in ten, and a cell at the first law's cost about two times in three. The
+  prediction was made beforehand and was not refuted on fresh seeds; whether that is 11.213's 'confirmed' is
+  Michael's ruling." Then: "Still owed for the law: the certificate tier, the physics ruling on the soft gain, and
+  the Lean law of 11.213's 'Proven'."
+- 11.255 said a hold "meets 11.213's confirmed on development seeds, then on fresh seeds". By 11.249's own standard
+  that claimed too much: a leg that cannot refute the nearest rivals is short of a confirmation. The reviewer also
+  found that 11.253's objection to the 32-to-64 step does not apply here: 128 back is beyond the fit, and seeds 1301
+  to 1308 entered no fit.
+- The step sentences are 11.253's in full. "A cost of depth is detected" carries its caveat: the 64-back runs are
+  from an earlier batch and snapshot, so a difference between batches cannot be told from a cost of depth. "The power
+  law under-states this octave" is printed only when S128-F1 fails high.
+
+**4. The extension rule is replaced by 11.249's.** The first reading's tier stands. An extension by further noise
+paths gets its own entry before it runs and is judged on the new paths alone; the pooled reading is described only.
+11.255's rule left five things open (which reading sets the tier, extending only after a failure, how seed means are
+formed, the snapshot of the new 64-back paths, and the precision). Its precision figure was also too good: 0.085
+assumes that the true step is the same on every seed. With the development seeds' spread (their steps are +0.64 and
++0.15; an estimate near 0.25) three paths a seed give about 0.12.
+
+**5. The judge** (`studies/d1255_fresh128/judge_128f.py`; the version before the review is kept beside it).
+- A largest answer column that is missing or not finite fails H-BOUND128f. It used to pass.
+- A valid run that did not leave chance no longer blocks the verdict: the judge prints the accuracies, reads no cell
+  statistic and gives tier none ("the law's prediction for that seed failed").
+- The eight-seed interval check asks each recomputed end within 0.0006 of the committed end (the upper end,
+  0.8236, sat on a rounding edge). The "done" test reads the log's last line. A missing `filler` field is malformed.
+- The tests are 84 of 84 (`test_judge_128f.out`), with the reviewer's cases added.
+
+**6. The driver** (`run_128f.sh`). F-C0 now searches the runs folder to depth six for files of this leg; a first start
+must find none in its own folder; no other driver may be alive, whether or not it has a worker at that moment; the
+development runs the judge needs are checked at the start; the log records the driver's own path. Its check mode
+still stops on F-C0 while 11.244 runs, so the new guards were exercised on their own against the live machine.
+
+**7. What the interval does not carry.** It takes the noise sd as known (it rests on 4 degrees of freedom) and the
+step as the same on every seed. Allowing for either, a cell that follows F1 fails the level line about 13% of the
+time, not 9%.
+
+**8. Limits added to "What this leg cannot conclude".**
+- The result is for a world whose 16 filler items recur (11.247's limit 5).
+- A hold does not separate F1 from the development seeds' own measured step (+0.374; it would hold 79%).
+- The batch boundary is shared with the development leg: C64d and C64f ran from one snapshot.
+- SHAPE128f is lenient (its weights use the spread between seeds), so a hold is weak support for one curve shape.
+- The fresh cell may be noisier than the development cell: C64f fits the shared curve less well than C64d and C128d
+  do (the reviewer's comparison), and one path a seed cannot measure its own spread.
+- Vocabulary is not a difference between the two legs: this octave adds at most one filler item on either.
+
+**9. What the reviewer found sound.** The √(3/2) scaling and the pooling of the two seeds' residuals; the pairing
+(same noise tag and the same training order at both depths); the three-point fit at 128 back (the 48 mark carries
+about 6% of its weight); no dropped run enters a statistic; every path the driver uses is in `run-e26a50dc3`; nothing
+this leg creates disturbs 11.244's driver or judge.
+
+**10. An earlier forecast, recorded.** `law_data_first.md` (2026-11-11, before any 128-back run) forecast this cell
+at F1 0.762 [0.666, 0.850] and no cost 0.839. It was built differently, from the curve at the cell's shift.
+
+**My expectation, restated for the changed line, before any run.** F120 lands between 0.68 and 0.80, C128f-F1 and
+S128-F1 hold, and the tier is LAW (fresh-seed leg). The measured mean at 120 sits 0.01 to 0.04 above F120.
+
+**Launch.** After 11.244's "done" line, and after the pacemaker test if that is ready first; from a snapshot of the
+commit that carries this entry, with `run-e26a50dc3` as the driver's argument.

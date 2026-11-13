@@ -1,0 +1,86 @@
+ok   1. no 'done' line: exit 1, nothing judged
+ok   2. a missing file: exit 1, nothing judged
+ok   2b. a missing smoke verdict file: exit 1
+ok   3. every cell placed at F1's step: exit 0
+ok   3. controls all hold
+ok   3. V128f, H-BOUND128f, PHYSICS128f, SHAPE128f hold
+ok   3. C128f-F1, S128-F1 hold; tier LAW
+ok   3. the LAW sentence is printed (its words are tested in 24)
+ok   3. F120 is the mean of the eight F1 predictions (0.758 on C64f's shifts)
+ok   3. Delta within 0.001 of +0.236
+ok   3. the C64f shifts reproduce the table
+ok   3. the interval used is the committed one, the recomputed equal
+ok   4. a cell below the interval: C128f-F1 fails (below), tier none, the 'under-states' sentence
+ok   5. a cell above the interval: C128f-F1 fails (above), tier BOUND, its sentence
+ok   6. one invalid run: dropped and named, n 7, V128f holds on 7 of 8
+ok   6. t is 1.943 (the interval half-width is 1.943 se)
+ok   6. the seven-seed interval is recomputed and used (and is not the committed one)
+ok   6. M120 is the mean over the seven
+ok   7. two invalid runs: V128f fails and nothing after it is read
+ok   8. a broken shape: SHAPE128f fails, C128f-F1 and the step lines not read, tier none
+ok   9. a failed control file: exit 0, the lines are not read
+ok   10. F-C0: a different snapshot fails the control
+ok   10b. F-C0: no 'starts from' line fails the control
+ok   11. R-C3: a trace recording 64 back fails the control
+ok   11b. R-C3: a certificate recording 64 back fails the control
+ok   12. wrong recorded seed (law file): exit 2 and no verdict
+ok   12. wrong recorded depth (law file): exit 2 and no verdict
+ok   12. wrong recorded budget (law file): exit 2 and no verdict
+ok   12. wrong recorded noise tag (law file): exit 2 and no verdict
+ok   12. wrong K: exit 2 and no verdict
+ok   12. wrong recorded seed (JSON): exit 2 and no verdict
+ok   12. wrong recorded depth (JSON): exit 2 and no verdict
+ok   12. wrong recorded budget (JSON): exit 2 and no verdict
+ok   12. wrong recorded noise tag (JSON): exit 2 and no verdict
+ok   12. write_keys recorded: exit 2 and no verdict
+ok   12. write_keys 'none' recorded: exit 2 and no verdict
+ok   12. cycle recorded: exit 2 and no verdict
+ok   12. pacemaker recorded: exit 2 and no verdict
+ok   12. non-finite accuracy: exit 2 and no verdict
+ok   12. a checkpoint missing: exit 2 and no verdict
+ok   12. a checkpoint without its frozen null: exit 2
+ok   12. a trace without ck96_reading: exit 2
+ok   13. H-BOUND128f: a certificate whose bound did not hold fails it; later lines not read, tier none
+ok   13b. H-BOUND128f: a bound that never acted fails it
+ok   14. PHYSICS128f: a failing audit fails it; later lines not read
+ok   15. a 64-back shift that is not the table's: V128f fails and nothing after it is read
+ok   16. S128-COST and S128-BOUND and S128-F1 agree with a hand computation
+ok   16. Delta, se, L, U equal the hand computation (within 0.002)
+ok   17. step 0.9 (far above): the three step lines agree with a hand computation
+ok   17. step -0.3 (below zero): the three step lines agree with a hand computation
+ok   17. step 0.0 (no cost): the three step lines agree with a hand computation
+ok   18. the eight-seed recomputed interval equals [0.655, 0.824] to three decimals
+ok   18. F1's interval at 96 recomputes to [0.549, 0.726] and the bootstrap mean is 0.742
+ok   18. the six development steps are leg_prereg's (mean +0.392)
+ok   19. the sign-flip p values equal a direct count
+ok   19. the pooled step with the six development pairs is described (14 steps)
+ok   20. the described block is complete
+ok   20. each form's prediction is printed beside 11.255's table
+ok   20. the judge prints no path of the test folder
+ok   23. a cell whose measured above fitted straddles an end of the interval was found
+ok   23. C128f-F1 reads F120 (0.819), not M120 (0.850): measured above fitted
+ok   23. the described line gives measured minus fitted
+ok   23. a cell whose measured below fitted straddles an end of the interval was found
+ok   23. C128f-F1 reads F120 (0.677), not M120 (0.653): measured below fitted
+ok   23. the described line gives measured minus fitted
+ok   24. level line holds, S128-F1 fails: tier none, the stated line, no LAW sentence
+ok   24. the new LAW sentence, word for word, and the owed line
+ok   24. step sentences with the batch caveat and S128-F1 additions
+ok   24. S128-F1 holds with COST failing: 'does not separate that law from no cost'
+ok   25. (setup) a cell with F120 below the interval and S128-F1 holding was reached
+ok   25. level line below while S128-F1 holds: the disagreement sentence, no 'under-states'
+ok   26. H-BOUND128f: a NaN largest answer column fails the line (exit 0)
+ok   26. H-BOUND128f: a missing largest answer column fails the line (exit 0)
+ok   27. a valid run at chance: exit 0, accuracies printed, no step or level line, tier none, the stated line
+ok   28. an edge shift on a C64f file is malformed: exit 2
+ok   29. committed ends 0.0004 and 0.0000 from the recomputed ones: accepted
+ok   29. an end 0.0013 off the recomputed one: malformed, exit 2
+ok   30. a log whose 'done' line is not the last: exit 1
+ok   30. trailing blank lines after 'done' are ignored
+ok   31. seven usable seeds and a cell above the recomputed interval: BOUND tier
+ok   32. an extra checkpoint at 24: R-C3 fails, lines not read, exit 0
+ok   33. a checkpoint without its filler field: exit 2
+ok   21. the real physics audit (judge_c6s.py) on the eight synthetic runs: exit 0 and PHYSICS128f reported
+PHYSICS128f (judge_c6s.py on the eight): PASSES
+ok   22. a TMPDIR under foundation-runs is refused
+84 of 84 expectations met
