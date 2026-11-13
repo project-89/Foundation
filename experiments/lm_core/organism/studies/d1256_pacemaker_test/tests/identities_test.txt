@@ -1,0 +1,16 @@
+consistent report (KS_exact-like numbers)               -> HOLDS
+BROKEN gap identity broken (gap_timed 255)              -> FAILS   [gap windows timed 255; cycles completed 256 + cut 0 + open 0 = 256: FAIL]
+BROKEN (a) trials 257                                   -> FAILS   [(a) begins = cycles + cut + open = trials = the trace's training presentations: 256 + 0 + ]
+BROKEN (a) trace presentations 255                      -> FAILS   [(a) begins = cycles + cut + open = trials = the trace's training presentations: 256 + 0 + ]
+BROKEN (a) trace presentations missing                  -> FAILS   [(a) begins = cycles + cut + open = trials = the trace's training presentations: 256 + 0 + ]
+BROKEN (b) cut 1                                        -> FAILS   [(a) begins = cycles + cut + open = trials = the trace's training presentations: 256 + 1 + ]
+BROKEN (c) held.gap 22 != held.race 23                  -> FAILS   [(c) held.gap = held.race; held.recall = held.learn = 0: gap 22, race 23, recall 0, learn 0]
+BROKEN (c) held.recall 1                                -> FAILS   [(c) held.gap = held.race; held.recall = held.learn = 0: gap 23, race 23, recall 1, learn 0]
+BROKEN (c) held.learn 2                                 -> FAILS   [(c) held.gap = held.race; held.recall = held.learn = 0: gap 23, race 23, recall 0, learn 2]
+BROKEN (d) held.race below range (9; range 10..23)      -> FAILS   [(d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.rac]
+BROKEN (d) held.race above range (24)                   -> FAILS   [(d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.rac]
+BROKEN (e) held.tune 9 (8 expected)                     -> FAILS   [(e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 9  vs  263 + 1 - 256 = 8:]
+BROKEN (e) tune_runs counter changed                    -> FAILS   [(e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 8  vs  270 + 1 - 256 = 15]
+BROKEN units 128 in a 64 test                           -> FAILS   [the pacemaker has 128 units, noise True (asked 64, True): FAIL]
+BROKEN noise off in a noisy run                         -> FAILS   [the pacemaker has 64 units, noise False (asked 64, True): FAIL]
+ALL AS EXPECTED

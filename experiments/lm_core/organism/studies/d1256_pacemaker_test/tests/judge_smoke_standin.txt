@@ -1,0 +1,56 @@
+P-C3 (the pacemaker's counts and the five identities (a) to (e), from its own report in each trained organism)
+   S_twin: gap windows timed 480; cycles completed 480 + cut 0 + open 0 = 480: ok
+   S_twin: the pacemaker has 64 units, noise False (asked 64, False): ok
+   S_twin: (a) begins = cycles + cut + open = trials = the trace's training presentations: 480 + 0 + 0 = 480  vs  trials 480, trace presentations 480: ok
+   S_twin: (b) cut = 0: cut 0  vs  0: ok
+   S_twin: (c) held.gap = held.race; held.recall = held.learn = 0: gap 20, race 20, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   S_twin: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 20  vs  [4, 20] (searches 484, trials 480, novelty_races 16, resets 0): ok
+   S_twin: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 4  vs  479 + 5 - 480 = 4: ok
+   S_twin: with the noise off every realized window length equals its as-built length: gap =, race =, race, recorded end =, tune =, recall =, recall, recorded end =, learn =, learn, recorded end =, cycle =: ok
+   S_twin: held {'gap': 20, 'race': 20, 'tune': 4}, cut 0, floored 0, beside the run's own counts: trials 480, trace presentations 480, begins 480, searches 484, novelty_races 16, resets 0, tune_runs 479, cycle_idle_tunes 5, cycle_idle_learns 110
+   S_pm: gap windows timed 480; cycles completed 480 + cut 0 + open 0 = 480: ok
+   S_pm: the pacemaker has 64 units, noise True (asked 64, True): ok
+   S_pm: (a) begins = cycles + cut + open = trials = the trace's training presentations: 480 + 0 + 0 = 480  vs  trials 480, trace presentations 480: ok
+   S_pm: (b) cut = 0: cut 0  vs  0: ok
+   S_pm: (c) held.gap = held.race; held.recall = held.learn = 0: gap 20, race 20, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   S_pm: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 20  vs  [4, 20] (searches 484, trials 480, novelty_races 16, resets 0): ok
+   S_pm: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 4  vs  479 + 5 - 480 = 4: ok
+   S32_pm: gap windows timed 256; cycles completed 256 + cut 0 + open 0 = 256: ok
+   S32_pm: the pacemaker has 64 units, noise True (asked 64, True): ok
+   S32_pm: (a) begins = cycles + cut + open = trials = the trace's training presentations: 256 + 0 + 0 = 256  vs  trials 256, trace presentations 256: ok
+   S32_pm: (b) cut = 0: cut 0  vs  0: ok
+   S32_pm: (c) held.gap = held.race; held.recall = held.learn = 0: gap 23, race 23, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   S32_pm: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 23  vs  [10, 23] (searches 266, trials 256, novelty_races 13, resets 0): ok
+   S32_pm: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 8  vs  263 + 1 - 256 = 8: ok
+   KS_pm: gap windows timed 256; cycles completed 256 + cut 0 + open 0 = 256: ok
+   KS_pm: the pacemaker has 64 units, noise True (asked 64, True): ok
+   KS_pm: (a) begins = cycles + cut + open = trials = the trace's training presentations: 256 + 0 + 0 = 256  vs  trials 256, trace presentations 256: ok
+   KS_pm: (b) cut = 0: cut 0  vs  0: ok
+   KS_pm: (c) held.gap = held.race; held.recall = held.learn = 0: gap 23, race 23, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   KS_pm: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 23  vs  [10, 23] (searches 266, trials 256, novelty_races 13, resets 0): ok
+   KS_pm: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 8  vs  263 + 1 - 256 = 8: ok
+P-C3 HOLDS
+P-C4 (the instruments carry over to the pacemaker; no accuracy is read)
+   A_old: recorded configuration is the expected one (cycle None, pacemaker None, noise key absent): ok
+   A_new: recorded configuration is the expected one (cycle None, pacemaker None, noise key absent): ok
+   E_old: recorded configuration is the expected one (cycle exact, pacemaker None, noise key absent): ok
+   E_new: recorded configuration is the expected one (cycle exact, pacemaker None, noise key absent): ok
+   S_twin: recorded configuration is the expected one (cycle exact, pacemaker None, noise key absent): FAIL
+   S_pm: recorded configuration is the expected one (cycle exact, pacemaker None, noise key absent): FAIL
+   S32_pm: recorded configuration is the expected one (cycle exact, pacemaker None, noise key absent): FAIL
+   KS_exact: recorded cycle exact, pacemaker None (expected exact, None): ok
+   KS_pm: recorded cycle exact, pacemaker None (expected exact, 64): FAIL
+   S32_pm completed with its checkpoint, and its trained organism (missing: none): ok
+   the run's JSON records depth 32 (asked 32); the law file 32: ok
+   the trace's meta [105, 8, 32, 256, 0] (seed, K, depth, per combination, noise tag; asked [105, 8, 32, 2, 0]): FAIL
+   fillers 31 (asked 31); per combination 256 (asked 2): FAIL
+   the law file's checkpoints [24, 48, 96, 160, 256] (asked [1, 2]): FAIL
+   training presentations 135168: 33 in each of 4096 trials: ok
+   checkpoint 1: readings None, rows None (asked 16 x 768, 16 x 6: one evaluation trial per combination): FAIL
+   S32_pm: largest answer column at each checkpoint ['1.997', '2.000', '2.000', '2.000', '2.000'] (at most 2): ok
+   the Gate smoke (seed 101, --per-cue 4 --eval-reps 2, arm PM64): life file True, controls file True, exit status 'run 0 score 0' (asked 'run 0 score 0'); no rung is read: ok
+   the physics audit (judge_c6s.py) on E_new, S_pm, KS_exact, KS_pm: ok
+   KS_pm: one respond per presentation True; measured by race_k32.py True: ok
+   KS_exact: one respond per presentation True; measured by race_k32.py True (information: KS_exact is no part of P-C4's clause): ok
+   S_pm: largest answer column 1.157 (bound 2): ok
+P-C4 FAILS

@@ -1,0 +1,11 @@
+REFERENCE (the bridge's six exact runs): means at 96 0.869 (asked 0.869), at 160 0.987 (asked 0.987), at 256 0.993 (asked 0.993); K = 32 targets 1401 1.000 (asked 1.000), 1402 0.996 (asked 0.996), 1403 0.998 (asked 0.998), 1404 0.999 (asked 0.999): reproduced
+P-C0 (the configurations: ladder byte for byte; exact, PM64 and the twin each + exactly one key): holds
+P-C1 (A_old = A_new, E_old = E_new bit for bit; the probe and certificate code is the ladder's byte for byte): holds
+P-C2 (S_twin = E_new bit for bit; left out: the pacemaker object, named in smoke/pc2.txt): holds
+P-C2b (S_pm differs from E_new in the organism's couplings): holds
+P-C3 on the short runs (S_twin, S_pm, S32_pm: the pacemaker's counts): holds
+P-C4 (the audit and the K-world measures carry over to the pacemaker): holds
+every PM run and every Gate life is the bridge's run plus exactly the pacemaker key 64 (noise on, noise tag = t in the JSON and the law file): holds
+P-C3 on every PM run (gap windows timed = cycles + cut + open): FAILS
+   PM32_106_t0: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 9  vs  263 + 1 - 256 = 8: FAIL
+A control fails: the lines are not read.

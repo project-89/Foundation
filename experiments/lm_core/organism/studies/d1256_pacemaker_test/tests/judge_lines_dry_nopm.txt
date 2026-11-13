@@ -1,0 +1,132 @@
+REFERENCE (the bridge's six exact runs): means at 96 0.869 (asked 0.869), at 160 0.987 (asked 0.987), at 256 0.993 (asked 0.993); K = 32 targets 1401 1.000 (asked 1.000), 1402 0.996 (asked 0.996), 1403 0.998 (asked 0.998), 1404 0.999 (asked 0.999): reproduced
+P-C0 (the configurations: ladder byte for byte; exact, PM64 and the twin each + exactly one key): holds
+P-C1 (A_old = A_new, E_old = E_new bit for bit; the probe and certificate code is the ladder's byte for byte): holds
+P-C2 (S_twin = E_new bit for bit; left out: the pacemaker object, named in smoke/pc2.txt): holds
+P-C2b (S_pm differs from E_new in the organism's couplings): holds
+P-C3 on the short runs (S_twin, S_pm, S32_pm: the pacemaker's counts): holds
+P-C4 (the audit and the K-world measures carry over to the pacemaker): holds
+every PM run and every Gate life is the bridge's run plus exactly the pacemaker key 64 (noise on, noise tag = t in the JSON and the law file): FAILS on PM32_105_t0 extra; PM32_105_t1 extra; PM32_105_t2 extra; PM32_106_t0 extra; PM32_106_t1 extra; PM32_106_t2 extra; PM_K32_1401 extra; PM_K32_1402 extra; PM_K32_1403 extra; PM_K32_1404 extra; Gate life 101 config; Gate life 102 config; Gate life 103 config; Gate life 104 config (dry: stand-ins, not stopped)
+P-C3 on every PM run (gap windows timed = cycles + cut + open): FAILS (dry: stand-ins, not stopped)
+   PM32_105_t0: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM32_105_t1: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM32_105_t2: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM32_106_t0: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM32_106_t1: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM32_106_t2: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM_K32_1401: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM_K32_1402: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM_K32_1403: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM_K32_1404: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+P-C3 run by run (the gap identity, the units, the noise, and the identities (a) to (e); both sides printed):
+   PM32_105_t0: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM32_105_t1: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM32_105_t2: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM32_106_t0: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM32_106_t1: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM32_106_t2: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM_K32_1401: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM_K32_1402: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM_K32_1403: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+   PM_K32_1404: the organism has no pacemaker (cycle exact, pacemaker None): FAIL
+VALID at 256: PM32_105_t0 ok (slots 62, nulls 0.247), PM32_105_t1 ok (slots 83, nulls 0.242), PM32_105_t2 ok (slots 75, nulls 0.245), PM32_106_t0 ok (slots 69, nulls 0.260), PM32_106_t1 ok (slots 64, nulls 0.260), PM32_106_t2 ok (slots 72, nulls 0.268): HOLDS
+H-BOUND: HOLDS
+P-LEARN (accuracy by checkpoint; the pacemaker's six against the exact cycle's six)
+   PM32_105_t0: 24 0.263  48 0.552  96 0.982  160 0.990  256 0.995
+   PM32_105_t1: 24 0.266  48 0.500  96 0.763  160 0.969  256 0.995
+   PM32_105_t2: 24 0.344  48 0.414  96 0.831  160 0.992  256 0.992
+   PM32_106_t0: 24 0.263  48 0.607  96 0.878  160 0.990  256 0.995
+   PM32_106_t1: 24 0.229  48 0.706  96 0.888  160 0.997  256 0.987
+   PM32_106_t2: 24 0.266  48 0.503  96 0.872  160 0.984  256 0.992
+   BE32_105_t0: 24 0.263  48 0.552  96 0.982  160 0.990  256 0.995
+   BE32_105_t1: 24 0.266  48 0.500  96 0.763  160 0.969  256 0.995
+   BE32_105_t2: 24 0.344  48 0.414  96 0.831  160 0.992  256 0.992
+   BE32_106_t0: 24 0.263  48 0.607  96 0.878  160 0.990  256 0.995
+   BE32_106_t1: 24 0.229  48 0.706  96 0.888  160 0.997  256 0.987
+   BE32_106_t2: 24 0.266  48 0.503  96 0.872  160 0.984  256 0.992
+   at 96: pacemaker 0.869, exact 0.869, difference +0.000 (asked at least -0.08): ok
+   at 160: pacemaker 0.987, exact 0.987, difference +0.000 (asked at least -0.03): ok
+   at 256: pacemaker 0.993, exact 0.993, difference +0.000 (asked at least -0.03): ok
+   P-LEARN HOLDS
+P-HOLD (accuracy at 256 minus at 160, asked at least -0.03 on each run): PM32_105_t0 +0.005, PM32_105_t1 +0.026, PM32_105_t2 +0.000, PM32_106_t0 +0.005, PM32_106_t1 -0.010, PM32_106_t2 +0.008: HOLDS
+P-GATE: 20 of 20 rung lines pass (R1-R5 on seeds 101-104): HOLDS
+   R1: 1/1 seeds pass -> PASSES (all seeds)
+   R2: 1/1 seeds pass -> PASSES (all seeds)
+   R3: 1/1 seeds pass -> PASSES (all seeds)
+   R4: 1/1 seeds pass -> PASSES (all seeds)
+   R5: 1/1 seeds pass -> PASSES (all seeds)
+   R1: 1/1 seeds pass -> PASSES (all seeds)
+   R2: 1/1 seeds pass -> PASSES (all seeds)
+   R3: 1/1 seeds pass -> PASSES (all seeds)
+   R4: 1/1 seeds pass -> PASSES (all seeds)
+   R5: 1/1 seeds pass -> PASSES (all seeds)
+   R1: 1/1 seeds pass -> PASSES (all seeds)
+   R2: 1/1 seeds pass -> PASSES (all seeds)
+   R3: 1/1 seeds pass -> PASSES (all seeds)
+   R4: 1/1 seeds pass -> PASSES (all seeds)
+   R5: 1/1 seeds pass -> PASSES (all seeds)
+   R1: 1/1 seeds pass -> PASSES (all seeds)
+   R2: 1/1 seeds pass -> PASSES (all seeds)
+   R3: 1/1 seeds pass -> PASSES (all seeds)
+   R4: 1/1 seeds pass -> PASSES (all seeds)
+   R5: 1/1 seeds pass -> PASSES (all seeds)
+P-K32 (the K = 32 world under the pacemaker; judge_pg.py's table, then each run against the exact arm)
+   | run | valid | target | nulls | contexts | PG-OUT | max in use (of R) | PG-CAP | q | n_W | P(lead>=3/20) | bound | PG-RACE | family price | memories per target | homes per unit |
+   |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+   | BE_K32_1401.json | True | 1.000 | 0.242, 0.246 | 0.999 | True | 81 (128) | True | 1.000 | 16.9 | 1.000 | 0.997 | True | 0.0034 | {'32': 20, '33': 12} | [7, 6, 4, 4, 4, 3, 2, 2] |
+   | BE_K32_1402.json | True | 0.996 | 0.257, 0.250 | 0.999 | True | 84 (128) | True | 0.996 | 16.5 | 1.000 | 0.993 | True | 0.0033 | {'32': 18, '33': 16} | [6, 6, 5, 4, 4, 3, 3, 3] |
+   | BE_K32_1403.json | True | 0.998 | 0.252, 0.254 | 1.000 | True | 79 (128) | True | 0.998 | 16.1 | 1.000 | 0.995 | True | 0.0033 | {'32': 19, '33': 15} | [7, 6, 5, 4, 4, 3, 3, 2] |
+   | BE_K32_1404.json | True | 0.999 | 0.262, 0.240 | 0.999 | True | 81 (128) | True | 0.999 | 14.2 | 1.000 | 0.996 | True | 0.0029 | {'32': 18, '33': 14} | [7, 6, 5, 5, 3, 3, 2, 1] |
+   PG-RACE on 4 of 4; THE PHYSICS GATE HOLDS
+   seed 1401: pacemaker 1.000, exact 1.000, asked at least 0.950: ok
+   seed 1402: pacemaker 0.996, exact 0.996, asked at least 0.946: ok
+   seed 1403: pacemaker 0.998, exact 0.998, asked at least 0.948: ok
+   seed 1404: pacemaker 0.999, exact 0.999, asked at least 0.949: ok
+   P-K32 HOLDS
+PHYSICS (judge_c6s.py on the six 32-back runs and the four K = 32 runs; the Gate's lives by the same audit)
+   Gate life 101: forms ok; in use: 1930 checks, no mismatch
+   Gate life 102: forms ok; in use: 1930 checks, no mismatch
+   Gate life 103: forms ok; in use: 1930 checks, no mismatch
+   Gate life 104: forms ok; in use: 1930 checks, no mismatch
+   32-back runs pass, K = 32 runs pass, Gate lives pass: PASSES
+SUMMARY: VALID holds, H-BOUND holds, P-LEARN holds, P-HOLD holds, P-GATE holds, P-K32 holds, PHYSICS holds
+DRY RUN on stand-ins: the verdict above is of the stand-ins and means nothing
+Described, no line
+   paired by seed and noise path against the exact cycle's runs (the paths' noise is not the same noise once the cycle's timing differs): pacemaker minus exact
+   seed 105 path 0: 24 +0.000  48 +0.000  96 +0.000  160 +0.000  256 +0.000
+   seed 105 path 1: 24 +0.000  48 +0.000  96 +0.000  160 +0.000  256 +0.000
+   seed 105 path 2: 24 +0.000  48 +0.000  96 +0.000  160 +0.000  256 +0.000
+   seed 106 path 0: 24 +0.000  48 +0.000  96 +0.000  160 +0.000  256 +0.000
+   seed 106 path 1: 24 +0.000  48 +0.000  96 +0.000  160 +0.000  256 +0.000
+   seed 106 path 2: 24 +0.000  48 +0.000  96 +0.000  160 +0.000  256 +0.000
+   the difference of the six-run means (pacemaker minus exact) with the standard error of that difference from the two six-run spreads (sample sd / sqrt 6 each), and the difference in units of it:
+   at 24: difference +0.0000, standard error 0.0219, difference / standard error +0.00; the exact six lie 0.229 to 0.344, the pacemaker six 0.229 to 0.344
+   at 48: difference +0.0000, standard error 0.0581, difference / standard error +0.00; the exact six lie 0.414 to 0.706, the pacemaker six 0.414 to 0.706
+   at 96: difference +0.0000, standard error 0.0415, difference / standard error +0.00; the exact six lie 0.763 to 0.982, the pacemaker six 0.763 to 0.982
+   at 160: difference +0.0000, standard error 0.0057, difference / standard error +0.00; the exact six lie 0.969 to 0.997, the pacemaker six 0.969 to 0.997
+   at 256: difference +0.0000, standard error 0.0018, difference / standard error +0.00; the exact six lie 0.987 to 0.995, the pacemaker six 0.987 to 0.995
+   no certificate is measured on pacemaker organisms in this test (the frozen certificate cannot replay a pacemaker's evaluation); the exact arm's certified shares are in the bridge's own judge_lines.txt
+   PM32_105_t0: slots in use 62, memories per target {'8': 12, '9': 7}, hours to 256 12.51
+   PM32_105_t1: slots in use 83, memories per target {'8': 14, '9': 11}, hours to 256 12.70
+   PM32_105_t2: slots in use 75, memories per target {'8': 15, '9': 13}, hours to 256 12.68
+   PM32_106_t0: slots in use 69, memories per target {'8': 10, '9': 13}, hours to 256 12.61
+   PM32_106_t1: slots in use 64, memories per target {'8': 11, '9': 15}, hours to 256 12.53
+   PM32_106_t2: slots in use 72, memories per target {'8': 14, '9': 15}, hours to 256 12.59
+   BE32_105_t0: slots in use 62, memories per target {'8': 12, '9': 7}, hours to 256 12.51
+   BE32_105_t1: slots in use 83, memories per target {'8': 14, '9': 11}, hours to 256 12.70
+   BE32_105_t2: slots in use 75, memories per target {'8': 15, '9': 13}, hours to 256 12.68
+   BE32_106_t0: slots in use 69, memories per target {'8': 10, '9': 13}, hours to 256 12.61
+   BE32_106_t1: slots in use 64, memories per target {'8': 11, '9': 15}, hours to 256 12.53
+   BE32_106_t2: slots in use 72, memories per target {'8': 14, '9': 15}, hours to 256 12.59
+   hours to 256, mean of six: pacemaker 12.60, exact 12.60, ratio 1.000 (11.256 expected 1.02 to 1.10; wall time, not a clean measure)
+   the pacemaker's own report on every run (steps; the formula is 11.236's, sqrt(2 D / (omega^2 tau)), D = TEMP / N):
+   PM32_105_t0: the organism has no pacemaker (nothing to report)
+   PM32_105_t1: the organism has no pacemaker (nothing to report)
+   PM32_105_t2: the organism has no pacemaker (nothing to report)
+   PM32_106_t0: the organism has no pacemaker (nothing to report)
+   PM32_106_t1: the organism has no pacemaker (nothing to report)
+   PM32_106_t2: the organism has no pacemaker (nothing to report)
+   PM_K32_1401: the organism has no pacemaker (nothing to report)
+   PM_K32_1402: the organism has no pacemaker (nothing to report)
+   PM_K32_1403: the organism has no pacemaker (nothing to report)
+   PM_K32_1404: the organism has no pacemaker (nothing to report)
+   (the physics gate's table is printed under P-K32; the Gate's own scores under P-GATE)

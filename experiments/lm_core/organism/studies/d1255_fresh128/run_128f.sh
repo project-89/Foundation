@@ -76,7 +76,7 @@ F=$(find "$W" -maxdepth 6 -path "$W/run-*" -prune -o -name 'C128f_*' -not -path 
 [ -s "$D/snapshot.txt" ] || [ -z "$(ls "$OUT"/C128f_* 2>/dev/null | head -1)" ] \
   || stops "d1255/runs holds C128f files but d1255 has no snapshot.txt: not this driver's outputs (F-C0)"
 # no other driver alive, whether or not it has a worker running at this moment (review of 11.255)
-for o in d1244 d1247 d1256; do
+for o in d1244 d1247 d1256 d1256_128; do
   op=$(cat "$W/$o/driver.pid" 2>/dev/null)
   [ -n "$op" ] && kill -0 "$op" 2>/dev/null && ps -p "$op" -o command= | grep -q 'run_[0-9a-z]*\.sh' \
     && { [ $CHECK = 1 ] && echo "note: the driver of $o (PID $op) is alive" || stops "the driver of $o (PID $op) is alive: two drivers are never side by side (F-C0)"; }

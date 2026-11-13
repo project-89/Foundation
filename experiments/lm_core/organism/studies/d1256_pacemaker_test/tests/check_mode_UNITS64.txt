@@ -1,0 +1,13 @@
+note: another driver is alive (/Users/parzival/workspace/foundation-runs/d1244/driver.pid (PID 12972)); a real start refuses that
+check mode: writes nothing; 11.244's line and the worker count at a real start are not tested here; HERE=/Users/parzival/workspace/foundation-runs/d1256_build
+note: this script is not inside the snapshot's d1256_pacemaker_test (a real start refuses that)
+P-C1c HOLDS
+P-C0 HOLDS
+AS BUILT {"context_learning": "eligibility", "context_depression": 0.5, "evidence_address": "lit", "split_recency": "unit", "split_records": false, "split_inherit": false, "merge": false, "context_mod
+EXACT {"context_learning": "eligibility", "context_depression": 0.5, "evidence_address": "lit", "split_recency": "unit", "split_records": false, "split_inherit": false, "merge": false, "context_mode":
+PM64 {"context_learning": "eligibility", "context_depression": 0.5, "evidence_address": "lit", "split_recency": "unit", "split_records": false, "split_inherit": false, "merge": false, "context_mode": 
+TWIN {"context_learning": "eligibility", "context_depression": 0.5, "evidence_address": "lit", "split_recency": "unit", "split_records": false, "split_inherit": false, "merge": false, "context_mode": 
+GATE (PM64) {"PM64": {"selection": "physical", "registers": 64, "width": 64, "gap": "decoupled", "gap_every_competition": true, "encoding_feedback": 0.0, "tuning": "hebbian", "familiarity": "race", "m
+output folder /Users/parzival/workspace/foundation-runs/d1256
+workers now 8
+P-C1c and P-C0 hold

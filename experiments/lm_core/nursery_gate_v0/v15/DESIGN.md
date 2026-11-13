@@ -29737,3 +29737,104 @@ S128-F1 hold, and the tier is LAW (fresh-seed leg). The measured mean at 120 sit
 
 **Launch.** After 11.244's "done" line, and after the pacemaker test if that is ready first; from a snapshot of the
 commit that carries this entry, with `run-e26a50dc3` as the driver's argument.
+
+## 11.259 THE PACEMAKER TEST AMENDED AFTER ITS BUILD AND ITS REVIEW (10:46, 2026-11-13, before any organism has run with a pacemaker): the certificate is left out, the count control is replaced by one that can fail, a Gate smoke is added, and the tools are committed
+
+**Two faults in 11.256 were found before any run.** Both were in my preregistration, not in the pacemaker.
+
+**1. The certificate cannot run on an organism with a pacemaker** (the builder's finding, on the pacemaker alone).
+11.256 said `read_cert.py` "times its traced recall at the as-built length". It does not get that far: its traced
+recall replaces the recall window, so the pacemaker is never asked for it, and the next window (the idle learning
+window of the exact cycle) is refused with "a window was skipped". A wrapper could consume the skipped window, but the
+tool's own replay check could not then hold, because the run's evaluation timed its recalls by the pacemaker and the
+replay would not. A frozen instrument is not run under a patch. **No certificate is measured in this test.**
+- S32_pm and the six 32-back runs save the trained organism without the certificate.
+- H-BOUND reads: on every PM 32-back run the largest answer column is at most 2 at every checkpoint (24, 48, 96, 160,
+  256), and the bound acted.
+- P-C4 reads: S32_pm completed with its checkpoint and its trained organism and recorded 32 back (and the rest as
+  written, with the Gate smoke of point 3).
+- A certificate that follows the pacemaker's own timing is a new instrument and is left to the next step.
+
+**2. P-C3 as written could not see what it was for** (the reviewer's finding). "Gap windows timed = cycles + cut +
+open" is true whichever windows were held, so a window wrongly held, which the twin cannot see either, would have
+passed. **P-C3 is replaced by five identities**, exact for this configuration, between the pacemaker's report and
+counters the organism already keeps (derived by the reviewer from every call that runs a window):
+- (a) begins = cycles + cut + open = the organism's trials = the trace's training presentations (open: the pointer
+  is between 1 and 5);
+- (b) cut = 0 (the probes close every cycle with the idle learning windows);
+- (c) held gaps = held races, and no recall or learning window is held;
+- (d) searches − trials ≤ held races ≤ searches − trials + novelty races + resets;
+- (e) held tunes = tune runs + idle tunes − trials.
+
+They are required on S_twin, S_pm, S32_pm and KS_pm before the batch starts, and on every PM run in the judge. With
+the noise off every timed window must also keep its as-built length. From the bridge's exact-cycle runs these
+counters predict about 20 held gaps, 20 held races and 4 held tunes on the 4-back smoke, so the check has something
+to catch.
+
+**3. A Gate smoke is added to P-C4.** No short run went through the Gate with a pacemaker, and a Gate crash would
+have surfaced about 13 hours in. Added: the Gate's life and controls on seed 101 with 4 presentations a cue and 2
+evaluation presentations, required to complete and to score; no rung is read. The driver now stops if the real Gate
+returns an error, and a restart no longer skips an unfinished Gate.
+
+**4. The judge.** Each PM run's configuration must equal the bridge's matching run's plus exactly the pacemaker key,
+on its own noise path; each Gate life's configuration likewise; each 32-back law file must hold exactly the five
+checkpoints. On stand-ins the earlier judge printed "the test holds" for a run with an extra changed setting, a Gate
+life with a changed setting, a run on the wrong noise path, and a law file missing a checkpoint. Each now fails a
+control or stops as not complete.
+
+**5. The driver.** At every start it compares `pacemaker.py` and `organism.py` with the reviewed bytes (those of
+`run-e26a50dc3`) and the Gate's code with the bridge snapshot's. It refuses to start while another driver is alive
+(by the pid files of 11.244, the rung and the fresh-seed leg), as well as needing "11.244 done" and no worker
+running. A finished run whose pacemaker report alone is missing gets the report again.
+
+**6. The sentence a hold allows. This replaces 11.256's.** "With the six windows of each presentation's cycle timed
+by a noisy physical clock of 64 oscillators, the stage-2 organism's accuracy at 32 back stays within 11.233's
+tolerances of the exact cycle's at 96, 160 and 256, it holds 32 contexts, and it passes the Gate, on the development
+seeds." The lines test non-inferiority of six-run means, nothing at 24 or 48, and nothing seed by seed.
+
+**7. What the clock does not time, completed.** Besides the start of each presentation, held windows and cut cycles
+(11.256): the time between presentations, the Gate's 2,000-step delay, and kill-and-restart, where the clock's state
+is kept while the substrate's is redrawn.
+
+**8. The fallback, made tight.** If P-LEARN or P-HOLD fails at 64 units while every control, VALID, H-BOUND and
+PHYSICS hold (whatever P-GATE and P-K32 did), the whole battery is run once more with 128 units and nothing else
+changed (`UNITS=128`, arm PM128, folder `d1256_128`, the same controls and lines, the same reference). Both are
+reported. If PM128 holds everything, the pacemaker is 128 units from then on. If it restores P-LEARN and P-HOLD but
+fails P-GATE or P-K32, the pacemaker is not adopted for that world and that is said as it is.
+
+**9. P-LEARN's chance figures, corrected.** 11.256 gave a false miss of 1 in 65 at 96 and 1 in 45 at 256, from the
+as-built spread. From the six exact runs' own spread the reviewer finds about 1 in 37 at 96, and at 256 a tolerance
+about 17 standard deviations wide: **a real loss of 0.02 at 256 would pass.** The tolerances stay 11.233's, as in the
+bridge. The judge prints, for each checkpoint, the difference of the two means with its standard error, so the
+looseness is visible.
+
+**10. Three things the review adds to the picture.**
+- Evaluation in place (the Gate's life, each probe's final evaluation) draws the pacemaker's own noise stream.
+  Checkpoint evaluations run on copies and replay exactly the noise training draws next. Neither disturbs training's
+  timing or noise.
+- The pacemaker ignores the organism's `temperature` key (its noise is at scale 1). No configuration here sets it.
+- The race's recorded end varies in length too, 109 to 387 steps at 64 units, and the winner is read from it.
+  P-LEARN measures the combined effect of that and the learning windows' variation.
+
+**What the review verified** (one Opus reviewer, 420 thousand tokens; `studies/d1256_pacemaker_test/REVIEW.md`).
+- *By computation, the pacemaker alone:* with the noise off, 200,000 cycles at 64 units and 20,000 at 128 gave no
+  wrong window length; the drift would reach half a step after about 1.7 × 10¹¹ cycles; the same noise drawn in
+  different batch sizes gives identical lengths; a pointer stress test against an independent model found no
+  mismatch. With the noise on it reproduced 11.236's figures (2.0% of learning windows record early; the variation
+  sits 1 to 2.5% above the formula).
+- *By reading:* training, evaluation, the Gate's observe, restart and delay, and the checkpoint copies all ask the
+  clock in order and hold only true extra windows; the paths that never ask it (`read_on_register`, the replay
+  window, the beat) are switched off in this configuration; the Gate receives the `pacemaker` key (it also built the
+  Gate's organisms, without running a window).
+- *Not verifiable without dynamics:* the twin on a running organism, the order of requests under real traffic, the
+  identities of point 2 on real files, and the effect on learning. The driver's controls test the first three before
+  the long runs start; if one fails the driver stops and nothing is concluded about the pacemaker.
+
+**The tools** (`studies/d1256_pacemaker_test/`): `run_1256.sh`, `judge_1256.py`, `pm_report.py`, `twin_run.py`, the
+configuration (the ladder's, byte for byte), the builder's report and static tests, and the review. Derived from the
+bridge's by one builder (Sonnet; 346 thousand tokens). The builder's static tests pass: each identity fails when
+broken alone, and the four wrong-holds cases stop. I re-ran the driver's check mode myself (P-C1c and P-C0 hold,
+nothing written).
+
+**Launch.** After 11.244's "done" line, before the fresh-seed leg (Michael: "Maybe do pacemaker first if it will be
+fast"); from a snapshot of the commit that carries this entry. About 14 hours.

@@ -1,0 +1,119 @@
+{
+ "file": "/Users/parzival/workspace/foundation-scratch/d1256_test/noisy.final.pkl",
+ "has_pacemaker": true,
+ "cycle": "exact",
+ "pacemaker": 64,
+ "pacemaker_noise": true,
+ "counters": {
+  "trials": 0,
+  "stats": {
+   "no_accept": 0,
+   "searches": 0
+  }
+ },
+ "report": {
+  "units": 64,
+  "noise": true,
+  "cycles": 3,
+  "cut": 0,
+  "floored": 0,
+  "held": {},
+  "lengths": {
+   "gap": {
+    "n": 4,
+    "mean": 82.25,
+    "cv": 0.15907433566114923
+   },
+   "race": {
+    "n": 4,
+    "mean": 801.25,
+    "cv": 0.06733327645641074
+   },
+   "race, recorded end": {
+    "n": 4,
+    "mean": 187.0,
+    "cv": 0.08988094285546315
+   },
+   "tune": {
+    "n": 4,
+    "mean": 218.0,
+    "cv": 0.09928835239409799
+   },
+   "recall": {
+    "n": 3,
+    "mean": 847.6666666666666,
+    "cv": 0.059160835077711804
+   },
+   "recall, recorded end": {
+    "n": 3,
+    "mean": 198.66666666666666,
+    "cv": 0.06554370800209726
+   },
+   "learn": {
+    "n": 6,
+    "mean": 776.1666666666666,
+    "cv": 0.02437073078344298
+   },
+   "learn, recorded end": {
+    "n": 6,
+    "mean": 201.66666666666666,
+    "cv": 0.142014158836434
+   },
+   "cycle": {
+    "n": 3,
+    "mean": 3507.6666666666665,
+    "cv": 0.016565219553820714
+   }
+  }
+ },
+ "position": 3,
+ "open": true,
+ "begins": 4,
+ "gap_timed": 4,
+ "untimed_open": false,
+ "p_c3": {
+  "gap_timed": 4,
+  "cycles": 3,
+  "cut": 0,
+  "open": 1,
+  "expected": 4,
+  "holds": true
+ },
+ "as_built": {
+  "lengths": {
+   "gap": 100,
+   "race": 800,
+   "race, recorded end": 200,
+   "tune": 200,
+   "recall": 800,
+   "recall, recorded end": 200,
+   "learn": 800,
+   "learn, recorded end": 200,
+   "cycle": 3500
+  },
+  "equal_to_as_built": {
+   "gap": false,
+   "race": false,
+   "race, recorded end": false,
+   "tune": false,
+   "recall": false,
+   "recall, recorded end": false,
+   "learn": false,
+   "learn, recorded end": false,
+   "cycle": false
+  },
+  "all_equal": false
+ },
+ "formula_cv": {
+  "gap": 0.22019042122608318,
+  "race": 0.07784907000064285,
+  "race, recorded end": 0.1556981400012857,
+  "tune": 0.1556981400012857,
+  "recall": 0.07784907000064285,
+  "recall, recorded end": 0.1556981400012857,
+  "learn": 0.07784907000064285,
+  "learn, recorded end": 0.1556981400012857,
+  "cycle": 0.03721897426993769,
+  "learn, before recording": 0.08989236304206634
+ }
+}

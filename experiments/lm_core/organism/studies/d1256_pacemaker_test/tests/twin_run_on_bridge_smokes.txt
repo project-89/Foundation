@@ -1,0 +1,18 @@
+== S_old vs S_new
+checkpoints (1): same
+K-C1 HOLDS
+left out of this comparison: the pacemaker object (units, phase, pointer, counts, realized lengths, noise stream); the run's JSON (the configuration, which diff
+compared: couplings, state, in-use flags, presentation counts, filing event counts, elapsed time, bank state, key trace; every trace array; every checkpoint's l
+P-C2 HOLDS
+== S_new vs S_exact
+checkpoints (1): DIFFERENT
+K-C1 FAILS
+left out of this comparison: the pacemaker object (units, phase, pointer, counts, realized lengths, noise stream); the run's JSON (the configuration, which diff
+compared: couplings, state, in-use flags, presentation counts, filing event counts, elapsed time, bank state, key trace; every trace array; every checkpoint's l
+P-C2 FAILS
+== S_new vs S_new
+checkpoints (1): same
+K-C1 HOLDS
+left out of this comparison: the pacemaker object (units, phase, pointer, counts, realized lengths, noise stream); the run's JSON (the configuration, which diff
+compared: couplings, state, in-use flags, presentation counts, filing event counts, elapsed time, bank state, key trace; every trace array; every checkpoint's l
+P-C2 HOLDS
