@@ -1,0 +1,286 @@
+CONTROLS
+   the seeds: 1701-1704 and 1801-1808 unused, 1301-1308 only in C64f's files: holds
+   L-C0 (configurations: lever = as built + write_keys none; the ladder's file byte for byte): holds
+   L-C2 (static: one write under none leaves the key rows; one tuning call the same under both): holds
+   L-C1 (as built, this snapshot is the ladder's code, bit for bit): holds
+   L-C1D (the same at 64 back, against the snapshot that ran C64f): holds
+   L-C1L (the lever is 11.233's lever, bit for bit): holds
+   L-C1b (the switch does something: the lever's short run differs in its couplings): holds
+   the smoke check (records, audit, K-world probe and measures, answer bound on the short runs): holds
+   the launch guard (the lever on the Gate, 101-104: R1-R5 on 20 of 20): holds
+   L-C3 A32l_1301: key changes at a tuning window 8448, at a learning write 0, outside both 0: holds
+   L-C3 B64l_1301: key changes at a tuning window 16719, at a learning write 0, outside both 0: holds
+   L-C3 A32l_1301: the hooks only read (replay.py compare): holds
+   L-C3 (the switch is live in two trained lever organisms; a switch check, not evidence about wear): holds
+   L-C5 (every lever output records write_keys none; no as-built output records write_keys, the reused C64f included): holds
+LINE L-C4: HOLDS
+   asked: as built in part A: median wear rate >= 0.5 of the law's on >= 7 of 8, and share accepting nothing over 160-256 >= 0.01 on >= 7 of 8
+   found: rate >= 0.5 on 8 of 8 (+0.919, +0.929, +0.911, +0.989, +0.894, +0.936, +0.836, +0.975); share >= 0.01 on 8 of 8 (0.0636, 0.0542, 0.0541, 0.0719, 0.0505, 0.0317, 0.0159, 0.0369)
+LINE A-WEAR: HOLDS
+   asked: lever: median (r - 1.01/n)/n over filler homes with >= 2,000 hearings <= 0.25 x 2.572e-5, on >= 7 of 8
+   found: <= 0.25 of the law's on 8 of 8 (+0.0000, +0.0002, +0.0001, +0.0001, +0.0001, +0.0001, +0.0001, +0.0002)
+LINE A-ACCEPT: HOLDS
+   asked: lever: share of searches accepting nothing over 160-256 <= 0.005 on >= 7 of 8
+   found: <= 0.005 on 8 of 8 (0.0000, 0.0000, 0.0002, 0.0000, 0.0001, 0.0002, 0.0001, 0.0001)
+LINE A-LEARN: HOLDS
+   asked: mean over the eight seeds of (lever - as built) >= -0.08 at 96, >= -0.025 at 160, >= -0.025 at 256
+   found: at 96: -0.0055 (asked >= -0.080: ok; lever 0.8415, as built 0.8470); at 160: -0.0016 (asked >= -0.025: ok; lever 0.9652, as built 0.9668); at 256: +0.0160 (asked >= -0.025: ok; lever 0.9867, as built 0.9707)
+LINE A-VALID: HOLDS
+   asked: every lever run valid at 256 (judge_1214.valid: slots <= 120, nulls <= 0.35, contexts and fillers >= 0.95)
+   found: A32l_1301 ok (slots 56, nulls 0.255), A32l_1302 ok (slots 70, nulls 0.229), A32l_1303 ok (slots 64, nulls 0.240), A32l_1304 ok (slots 58, nulls 0.255), A32l_1305 ok (slots 73, nulls 0.273), A32l_1306 ok (slots 81, nulls 0.260), A32l_1307 ok (slots 74, nulls 0.263), A32l_1308 ok (slots 62, nulls 0.266)
+LINE A-H-BOUND: HOLDS
+   asked: on every lever run the largest answer column <= 2 at every checkpoint and in the certificate, and the bound acted (answer_gain_cut > 0 at 256)
+   found: every run
+LINE A-PHYSICS: HOLDS
+   asked: judge_c6s.py passes on the eight lever runs of A
+   found: passes
+LINE B-WEAR: HOLDS
+   asked: as A-WEAR on the eight B64l runs, on >= 7 of 8
+   found: <= 0.25 of the law's on 8 of 8 (+0.0001, +0.0001, +0.0002, +0.0001, +0.0001, +0.0003, +0.0001, +0.0002)
+LINE B-ACCEPT: HOLDS
+   asked: lever: share over 96-120 <= 0.005 on >= 7 of 8
+   found: <= 0.005 on 8 of 8 (0.0002, 0.0005, 0.0004, 0.0001, 0.0002, 0.0004, 0.0000, 0.0007); as built (C64f) 0.0508, 0.0369, 0.0335, 0.0336, 0.0261, 0.0317, 0.0325, 0.0362
+LINE B-LEARN: HOLDS
+   asked: mean over 1301-1308 of (lever - C64f) >= -0.06 at 120 and >= -0.10 at 96
+   found: at 120: +0.0127 (asked >= -0.06: ok; lever 0.8649, as built 0.8522); at 96: -0.0059 (asked >= -0.10: ok; lever 0.7305, as built 0.7363)
+LINE B-VALID: HOLDS
+   asked: every lever run valid at 120 (judge_1214.valid)
+   found: B64l_1301 ok (slots 74, nulls 0.247), B64l_1302 ok (slots 68, nulls 0.263), B64l_1303 ok (slots 64, nulls 0.263), B64l_1304 ok (slots 69, nulls 0.266), B64l_1305 ok (slots 71, nulls 0.253), B64l_1306 ok (slots 74, nulls 0.271), B64l_1307 ok (slots 62, nulls 0.232), B64l_1308 ok (slots 76, nulls 0.245)
+LINE B-H-BOUND: HOLDS
+   asked: as A-H-BOUND, at 120, on every lever run
+   found: every run
+LINE B-PHYSICS: HOLDS
+   asked: judge_c6s.py passes on the eight B64l runs
+   found: passes
+LINE C-PG: HOLDS
+   asked: judge_pg.py unchanged holds on the lever's four (VALID, PG-OUT, PG-CAP on 4 of 4, PG-RACE on >= 3 of 4)
+   found: PG-RACE on 3 of 4; THE PHYSICS GATE HOLDS (judge_c6s status 0)
+   | run | valid | target | nulls | contexts | PG-OUT | max in use (of R) | PG-CAP | q | n_W | P(lead>=3/20) | bound | PG-RACE | family price | memories per target | homes per unit |
+   |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+   | CKl_1701.json | True | 1.000 | 0.244, 0.240 | 1.000 | True | 84 (128) | True | 1.000 | 16.9 | 1.000 | 0.997 | True | 0.0034 | {'32': 15, '33': 15} | [5, 5, 5, 4, 4, 3, 2, 2] |
+   | CKl_1702.json | True | 1.000 | 0.279, 0.259 | 1.000 | True | 82 (128) | True | 1.000 | 15.8 | 1.000 | 0.997 | True | 0.0032 | {'32': 12, '33': 14} | [5, 5, 4, 3, 3, 2, 2, 2] |
+   | CKl_1703.json | True | 1.000 | 0.230, 0.253 | 1.000 | True | 74 (128) | True | 1.000 | 14.2 | 0.625 | 0.622 | False | 0.0029 | {'32': 12, '33': 11} | [6, 4, 3, 3, 2, 2, 2, 1] |
+   | CKl_1704.json | True | 1.000 | 0.253, 0.251 | 1.000 | True | 75 (128) | True | 1.000 | 13.9 | 1.000 | 0.997 | True | 0.0028 | {'32': 11, '33': 16} | [5, 5, 4, 4, 3, 3, 2, 1] |
+   PG-RACE on 3 of 4; THE PHYSICS GATE HOLDS
+LINE C-OUT: HOLDS
+   asked: every lever run's target accuracy >= 0.95, and the lever's mean >= as built's mean - 0.02
+   found: lever 1.000, 1.000, 1.000, 1.000 (each >= 0.95: True); means lever 1.0000, as built 1.0000 (difference +0.0000, asked >= -0.02)
+LINE D-GATE-DEV: HOLDS
+   asked: the launch guard: the lever passes R1-R5 on 20 of 20 on 101-104
+   found: 20 of 20
+LINE D-GATE-FRESH: HOLDS
+   asked: on 1801-1808 the lever passes R1-R5 on >= (as built's total - 2) of 40 rung-seeds, and R5 on >= (as built's R5 count - 1) seeds
+   found: lever 40 of 40 (asked >= 38; as built 40); R5 lever 8 of 8 (asked >= 7; as built 8)
+LINE PHYSICS-ALL: HOLDS
+   asked: the forms audit passes on every lever run of A, B and C and on the lever's Gate lives (101-104 and 1801-1808)
+   found: A pass, B pass, C pass, Gate lives pass
+   Gate life gate_l 101: forms ok; in use: 1930 checks, no mismatch
+   Gate life gate_l 102: forms ok; in use: 1930 checks, no mismatch
+   Gate life gate_l 103: forms ok; in use: 1930 checks, no mismatch
+   Gate life gate_l 104: forms ok; in use: 1930 checks, no mismatch
+   Gate life gate_lf 1801: forms ok; in use: 1930 checks, no mismatch
+   Gate life gate_lf 1802: forms ok; in use: 1930 checks, no mismatch
+   Gate life gate_lf 1803: forms ok; in use: 1930 checks, no mismatch
+   Gate life gate_lf 1804: forms ok; in use: 1930 checks, no mismatch
+   Gate life gate_lf 1805: forms ok; in use: 1930 checks, no mismatch
+   Gate life gate_lf 1806: forms ok; in use: 1930 checks, no mismatch
+   Gate life gate_lf 1807: forms ok; in use: 1930 checks, no mismatch
+   Gate life gate_lf 1808: forms ok; in use: 1930 checks, no mismatch
+DESCRIBED, NO LINE
+   curves (accuracy by checkpoint), 32 back:
+      A32b_1301: 24 0.273  48 0.497  96 0.924  160 0.971  256 0.977
+      A32b_1302: 24 0.320  48 0.388  96 0.750  160 0.953  256 0.971
+      A32b_1303: 24 0.284  48 0.404  96 0.862  160 0.919  256 0.872
+      A32b_1304: 24 0.312  48 0.706  96 0.927  160 0.979  256 0.979
+      A32b_1305: 24 0.391  48 0.560  96 0.971  160 0.984  256 0.995
+      A32b_1306: 24 0.247  48 0.331  96 0.768  160 0.984  256 0.984
+      A32b_1307: 24 0.253  48 0.419  96 0.747  160 0.948  256 0.995
+      A32b_1308: 24 0.388  48 0.565  96 0.826  160 0.995  256 0.992
+      A32l_1301: 24 0.401  48 0.617  96 0.961  160 0.990  256 0.990
+      A32l_1302: 24 0.315  48 0.367  96 0.846  160 0.974  256 0.987
+      A32l_1303: 24 0.341  48 0.513  96 0.760  160 0.953  256 0.982
+      A32l_1304: 24 0.440  48 0.422  96 0.982  160 0.997  256 0.979
+      A32l_1305: 24 0.299  48 0.518  96 0.953  160 0.982  256 0.987
+      A32l_1306: 24 0.320  48 0.432  96 0.643  160 0.885  256 0.990
+      A32l_1307: 24 0.258  48 0.471  96 0.727  160 0.971  256 0.979
+      A32l_1308: 24 0.336  48 0.500  96 0.859  160 0.969  256 1.000
+   curves, 64 back (B64l: lever; C64f: as built, reused):
+      B64l_1301: 48 0.391  96 0.836  120 0.846
+      B64l_1302: 48 0.357  96 0.734  120 0.844
+      B64l_1303: 48 0.349  96 0.586  120 0.872
+      B64l_1304: 48 0.404  96 0.724  120 0.891
+      B64l_1305: 48 0.385  96 0.724  120 0.846
+      B64l_1306: 48 0.299  96 0.701  120 0.875
+      B64l_1307: 48 0.521  96 0.930  120 0.974
+      B64l_1308: 48 0.279  96 0.609  120 0.771
+      C64f_1301: 48 0.414  96 0.875  120 0.969
+      C64f_1302: 48 0.323  96 0.742  120 0.672
+      C64f_1303: 48 0.294  96 0.721  120 0.883
+      C64f_1304: 48 0.279  96 0.737  120 0.812
+      C64f_1305: 48 0.385  96 0.823  120 0.953
+      C64f_1306: 48 0.302  96 0.583  120 0.828
+      C64f_1307: 48 0.500  96 0.839  120 0.961
+      C64f_1308: 48 0.331  96 0.570  120 0.740
+   paired differences, lever - as built, by seed (32 back), with their mean and sd:
+      1301: 24 +0.128  48 +0.120  96 +0.036  160 +0.018  256 +0.013
+      1302: 24 -0.005  48 -0.021  96 +0.096  160 +0.021  256 +0.016
+      1303: 24 +0.057  48 +0.109  96 -0.102  160 +0.034  256 +0.109
+      1304: 24 +0.128  48 -0.284  96 +0.055  160 +0.018  256 +0.000
+      1305: 24 -0.091  48 -0.042  96 -0.018  160 -0.003  256 -0.008
+      1306: 24 +0.073  48 +0.102  96 -0.125  160 -0.099  256 +0.005
+      1307: 24 +0.005  48 +0.052  96 -0.021  160 +0.023  256 -0.016
+      1308: 24 -0.052  48 -0.065  96 +0.034  160 -0.026  256 +0.008
+      mean: 24 +0.0303  48 -0.0036  96 -0.0055  160 -0.0016  256 +0.0160
+      sd:   24 0.0801  48 0.1343  96 0.0767  160 0.0435  256 0.0392
+   paired differences, B64l - C64f, by seed (64 back):
+      1301: 48 -0.023  96 -0.039  120 -0.122
+      1302: 48 +0.034  96 -0.008  120 +0.172
+      1303: 48 +0.055  96 -0.135  120 -0.010
+      1304: 48 +0.125  96 -0.013  120 +0.078
+      1305: 48 +0.000  96 -0.099  120 -0.107
+      1306: 48 -0.003  96 +0.117  120 +0.047
+      1307: 48 +0.021  96 +0.091  120 +0.013
+      1308: 48 -0.052  96 +0.039  120 +0.031
+      mean: 48 +0.0195  96 -0.0059  120 +0.0127
+      sd:   48 0.0540  96 0.0872  120 0.0958
+   the spread late in a run: each run's last checkpoint less the one before it, and each arm's sd over the eight seeds:
+      32 back as built: 256 - 160: +0.005, +0.018, -0.047, +0.000, +0.010, +0.000, +0.047, -0.003; sd over seeds at 160 0.0250, at 256 0.0407
+      32 back lever: 256 - 160: +0.000, +0.013, +0.029, -0.018, +0.005, +0.104, +0.008, +0.031; sd over seeds at 160 0.0349, at 256 0.0069
+      64 back lever: 120 - 96: +0.010, +0.109, +0.286, +0.167, +0.122, +0.174, +0.044, +0.161; sd over seeds at 96 0.1117, at 120 0.0569
+      64 back as built (C64f): 120 - 96: +0.094, -0.070, +0.161, +0.076, +0.130, +0.245, +0.122, +0.169; sd over seeds at 96 0.1124, at 120 0.1095
+   share of searches that accept nothing, by stretch:
+      A32b_1301: 0-24 0.0006  24-48 0.0009  48-96 0.0020  96-160 0.0184  160-256 0.0636
+      A32b_1302: 0-24 0.0006  24-48 0.0008  48-96 0.0026  96-160 0.0151  160-256 0.0542
+      A32b_1303: 0-24 0.0008  24-48 0.0012  48-96 0.0053  96-160 0.0175  160-256 0.0541
+      A32b_1304: 0-24 0.0009  24-48 0.0008  48-96 0.0029  96-160 0.0171  160-256 0.0719
+      A32b_1305: 0-24 0.0014  24-48 0.0007  48-96 0.0020  96-160 0.0095  160-256 0.0505
+      A32b_1306: 0-24 0.0009  24-48 0.0008  48-96 0.0014  96-160 0.0064  160-256 0.0317
+      A32b_1307: 0-24 0.0008  24-48 0.0008  48-96 0.0019  96-160 0.0035  160-256 0.0159
+      A32b_1308: 0-24 0.0011  24-48 0.0008  48-96 0.0017  96-160 0.0058  160-256 0.0369
+      A32l_1301: 0-24 0.0007  24-48 0.0004  48-96 0.0002  96-160 0.0000  160-256 0.0000
+      A32l_1302: 0-24 0.0006  24-48 0.0010  48-96 0.0006  96-160 0.0002  160-256 0.0000
+      A32l_1303: 0-24 0.0009  24-48 0.0002  48-96 0.0003  96-160 0.0000  160-256 0.0002
+      A32l_1304: 0-24 0.0006  24-48 0.0001  48-96 0.0002  96-160 0.0001  160-256 0.0000
+      A32l_1305: 0-24 0.0007  24-48 0.0004  48-96 0.0003  96-160 0.0001  160-256 0.0001
+      A32l_1306: 0-24 0.0011  24-48 0.0005  48-96 0.0005  96-160 0.0006  160-256 0.0002
+      A32l_1307: 0-24 0.0012  24-48 0.0006  48-96 0.0007  96-160 0.0006  160-256 0.0001
+      A32l_1308: 0-24 0.0011  24-48 0.0010  48-96 0.0007  96-160 0.0001  160-256 0.0001
+      B64l_1301: 0-48 0.0003  48-96 0.0003  96-120 0.0002
+      B64l_1302: 0-48 0.0003  48-96 0.0004  96-120 0.0005
+      B64l_1303: 0-48 0.0003  48-96 0.0002  96-120 0.0004
+      B64l_1304: 0-48 0.0006  48-96 0.0002  96-120 0.0001
+      B64l_1305: 0-48 0.0005  48-96 0.0004  96-120 0.0002
+      B64l_1306: 0-48 0.0004  48-96 0.0003  96-120 0.0004
+      B64l_1307: 0-48 0.0005  48-96 0.0001  96-120 0.0000
+      B64l_1308: 0-48 0.0004  48-96 0.0004  96-120 0.0007
+      C64f_1301: 0-48 0.0009  48-96 0.0110  96-120 0.0508
+      C64f_1302: 0-48 0.0009  48-96 0.0137  96-120 0.0369
+      C64f_1303: 0-48 0.0007  48-96 0.0114  96-120 0.0335
+      C64f_1304: 0-48 0.0008  48-96 0.0100  96-120 0.0336
+      C64f_1305: 0-48 0.0008  48-96 0.0084  96-120 0.0261
+      C64f_1306: 0-48 0.0009  48-96 0.0129  96-120 0.0317
+      C64f_1307: 0-48 0.0009  48-96 0.0094  96-120 0.0325
+      C64f_1308: 0-48 0.0008  48-96 0.0077  96-120 0.0362
+   slots, births, certificate (at the end of each run: 256 at 32 back, 120 at 64 back). Births = carved_events (= born_race + born_novelty + born_recruit); judge_1233's sum, which adds born_open too, is given beside it:
+      A32b_1301: slots 64, births 64 (judge_1233's sum 128), certified share 0.834, no filler lit 1.000, owners right 1.000, searches 135275, tuning runs 131359, writes to lit homes 131159, memories per target {'8': 18, '9': 14}
+      A32b_1302: slots 71, births 69 (judge_1233's sum 138), certified share 0.978, no filler lit 1.000, owners right 1.000, searches 135363, tuning runs 132021, writes to lit homes 131674, memories per target {'8': 13, '9': 9}
+      A32b_1303: slots 89, births 84 (judge_1233's sum 168), certified share 0.280, no filler lit 0.995, owners right 0.989, searches 135395, tuning runs 131895, writes to lit homes 131498, memories per target {'8': 14, '9': 18}
+      A32b_1304: slots 65, births 63 (judge_1233's sum 126), certified share 0.980, no filler lit 1.000, owners right 1.000, searches 135284, tuning runs 130964, writes to lit homes 130750, memories per target {'8': 10, '9': 12}
+      A32b_1305: slots 65, births 62 (judge_1233's sum 124), certified share 0.988, no filler lit 1.000, owners right 1.000, searches 135309, tuning runs 132348, writes to lit homes 132095, memories per target {'8': 11, '9': 11}
+      A32b_1306: slots 87, births 82 (judge_1233's sum 164), certified share 0.942, no filler lit 1.000, owners right 1.000, searches 135335, tuning runs 133455, writes to lit homes 133156, memories per target {'8': 11, '9': 11}
+      A32b_1307: slots 80, births 77 (judge_1233's sum 154), certified share 0.861, no filler lit 1.000, owners right 1.000, searches 135349, tuning runs 134358, writes to lit homes 134029, memories per target {'8': 11, '9': 11}
+      A32b_1308: slots 78, births 77 (judge_1233's sum 154), certified share 0.975, no filler lit 1.000, owners right 1.000, searches 135300, tuning runs 133164, writes to lit homes 132917, memories per target {'8': 11, '9': 8}
+      A32l_1301: slots 56, births 56 (judge_1233's sum 112), certified share 0.972, no filler lit 1.000, owners right 1.000, searches 135280, tuning runs 135261, writes to lit homes 135043, memories per target {'8': 9, '9': 11}
+      A32l_1302: slots 70, births 70 (judge_1233's sum 140), certified share 0.978, no filler lit 1.000, owners right 1.000, searches 135326, tuning runs 135280, writes to lit homes 134995, memories per target {'8': 10, '9': 9}
+      A32l_1303: slots 64, births 64 (judge_1233's sum 128), certified share 0.955, no filler lit 1.000, owners right 1.000, searches 135329, tuning runs 135298, writes to lit homes 134989, memories per target {'8': 13, '9': 10}
+      A32l_1304: slots 58, births 58 (judge_1233's sum 116), certified share 0.995, no filler lit 1.000, owners right 1.000, searches 135246, tuning runs 135226, writes to lit homes 135077, memories per target {'8': 11, '9': 10}
+      A32l_1305: slots 73, births 73 (judge_1233's sum 146), certified share 0.994, no filler lit 1.000, owners right 1.000, searches 135294, tuning runs 135266, writes to lit homes 135028, memories per target {'8': 13, '9': 9}
+      A32l_1306: slots 81, births 81 (judge_1233's sum 162), certified share 0.798, no filler lit 0.995, owners right 1.000, searches 135328, tuning runs 135268, writes to lit homes 134980, memories per target {'8': 16, '9': 9}
+      A32l_1307: slots 74, births 73 (judge_1233's sum 146), certified share 0.951, no filler lit 1.000, owners right 1.000, searches 135339, tuning runs 135273, writes to lit homes 134966, memories per target {'8': 14, '9': 7}
+      A32l_1308: slots 62, births 62 (judge_1233's sum 124), certified share 0.983, no filler lit 1.000, owners right 1.000, searches 135310, tuning runs 135259, writes to lit homes 135006, memories per target {'8': 12, '9': 15}
+      B64l_1301: slots 74, births 75 (judge_1233's sum 150), certified share 0.964, no filler lit 1.000, owners right 0.900, searches 124917, tuning runs 124885, writes to lit homes 124668, memories per target {'8': 10, '9': 9}
+      B64l_1302: slots 68, births 68 (judge_1233's sum 136), certified share 0.829, no filler lit 1.000, owners right 0.972, searches 124933, tuning runs 124887, writes to lit homes 124647, memories per target {'8': 9, '9': 10}
+      B64l_1303: slots 64, births 64 (judge_1233's sum 128), certified share 1.000, no filler lit 1.000, owners right 1.000, searches 124927, tuning runs 124891, writes to lit homes 124652, memories per target {'8': 9, '9': 9}
+      B64l_1304: slots 69, births 69 (judge_1233's sum 138), certified share 0.966, no filler lit 1.000, owners right 1.000, searches 124934, tuning runs 124893, writes to lit homes 124644, memories per target {'8': 8, '9': 12}
+      B64l_1305: slots 71, births 71 (judge_1233's sum 142), certified share 0.871, no filler lit 1.000, owners right 0.994, searches 124916, tuning runs 124870, writes to lit homes 124658, memories per target {'8': 13, '9': 8}
+      B64l_1306: slots 74, births 74 (judge_1233's sum 148), certified share 0.732, no filler lit 0.991, owners right 0.978, searches 124951, tuning runs 124907, writes to lit homes 124638, memories per target {'8': 12, '9': 17}
+      B64l_1307: slots 62, births 62 (judge_1233's sum 124), certified share 0.971, no filler lit 1.000, owners right 1.000, searches 124914, tuning runs 124883, writes to lit homes 124667, memories per target {'8': 9, '9': 8}
+      B64l_1308: slots 76, births 75 (judge_1233's sum 150), certified share 0.717, no filler lit 1.000, owners right 0.810, searches 124931, tuning runs 124874, writes to lit homes 124638, memories per target {'8': 9, '9': 8}
+      C64f_1301: slots 66, births 66 (judge_1233's sum 132), certified share 0.974, no filler lit 1.000, owners right 1.000, searches 124926, tuning runs 123060, writes to lit homes 122822, memories per target {'8': 9, '9': 6}
+      C64f_1302: slots 74, births 71 (judge_1233's sum 142), certified share 0.812, no filler lit 0.992, owners right 0.985, searches 124929, tuning runs 123274, writes to lit homes 123040, memories per target {'8': 11, '9': 16}
+      C64f_1303: slots 69, births 69 (judge_1233's sum 138), certified share 0.933, no filler lit 1.000, owners right 0.994, searches 124931, tuning runs 123492, writes to lit homes 123247, memories per target {'8': 12, '9': 14}
+      C64f_1304: slots 83, births 82 (judge_1233's sum 164), certified share 0.667, no filler lit 0.994, owners right 0.938, searches 124943, tuning runs 123568, writes to lit homes 123307, memories per target {'8': 13, '9': 11}
+      C64f_1305: slots 73, births 73 (judge_1233's sum 146), certified share 0.893, no filler lit 1.000, owners right 1.000, searches 124921, tuning runs 123808, writes to lit homes 123590, memories per target {'8': 10, '9': 10}
+      C64f_1306: slots 78, births 77 (judge_1233's sum 154), certified share 0.687, no filler lit 0.996, owners right 0.982, searches 124943, tuning runs 123459, writes to lit homes 123211, memories per target {'8': 8, '9': 13}
+      C64f_1307: slots 65, births 64 (judge_1233's sum 128), certified share 0.957, no filler lit 1.000, owners right 1.000, searches 124908, tuning runs 123581, writes to lit homes 123383, memories per target {'8': 10, '9': 10}
+      C64f_1308: slots 71, births 71 (judge_1233's sum 142), certified share 0.813, no filler lit 1.000, owners right 0.795, searches 124912, tuning runs 123583, writes to lit homes 123375, memories per target {'8': 11, '9': 9}
+   keys (filler homes with at least 2,000 hearings): homes, hearings, clean median (least), wear rate median of the law's, r*n median:
+      A32b_1301: homes 11, hearings 4014-14922, clean 0.8894 (0.8394), rate +0.9186, r*n 3016.912
+      A32b_1302: homes 15, hearings 3991-17941, clean 0.9385 (0.8506), rate +0.9289, r*n 542.117
+      A32b_1303: homes 15, hearings 3545-21054, clean 0.9428 (0.8684), rate +0.9114, r*n 873.556
+      A32b_1304: homes 13, hearings 4010-14476, clean 0.9045 (0.8429), rate +0.9887, r*n 1749.458
+      A32b_1305: homes 13, hearings 4016-15081, clean 0.8984 (0.8579), rate +0.8937, r*n 2772.080
+      A32b_1306: homes 15, hearings 3999-14553, clean 0.9234 (0.8605), rate +0.9359, r*n 1447.140
+      A32b_1307: homes 16, hearings 4003-15381, clean 0.9252 (0.8862), rate +0.8357, r*n 1321.845
+      A32b_1308: homes 14, hearings 4013-14810, clean 0.9117 (0.8809), rate +0.9751, r*n 1707.873
+      A32l_1301: homes 11, hearings 4143-16735, clean 1.0000 (0.9998), rate +0.0000, r*n 1.167
+      A32l_1302: homes 15, hearings 4129-20948, clean 0.9999 (0.9998), rate +0.0002, r*n 1.260
+      A32l_1303: homes 15, hearings 2333-25301, clean 0.9999 (0.9997), rate +0.0001, r*n 1.271
+      A32l_1304: homes 13, hearings 4130-16747, clean 0.9999 (0.9998), rate +0.0001, r*n 1.181
+      A32l_1305: homes 13, hearings 4135-16729, clean 0.9999 (0.9998), rate +0.0001, r*n 1.249
+      A32l_1306: homes 15, hearings 4130-16725, clean 0.9999 (0.9999), rate +0.0001, r*n 1.225
+      A32l_1307: homes 16, hearings 4111-16661, clean 0.9999 (0.9998), rate +0.0001, r*n 1.192
+      A32l_1308: homes 15, hearings 4134-16710, clean 0.9999 (0.9998), rate +0.0002, r*n 1.203
+      B64l_1301: homes 12, hearings 3882-15665, clean 0.9999 (0.9998), rate +0.0001, r*n 1.286
+      B64l_1302: homes 12, hearings 3880-17649, clean 0.9999 (0.9999), rate +0.0001, r*n 1.153
+      B64l_1303: homes 15, hearings 3878-15697, clean 0.9999 (0.9998), rate +0.0002, r*n 1.312
+      B64l_1304: homes 15, hearings 3871-11719, clean 0.9999 (0.9998), rate +0.0001, r*n 1.216
+      B64l_1305: homes 16, hearings 3869-11721, clean 0.9999 (0.9998), rate +0.0001, r*n 1.216
+      B64l_1306: homes 16, hearings 4780-17650, clean 0.9999 (0.9998), rate +0.0003, r*n 1.355
+      B64l_1307: homes 14, hearings 3873-15686, clean 0.9999 (0.9998), rate +0.0001, r*n 1.236
+      B64l_1308: homes 16, hearings 3881-11682, clean 0.9999 (0.9998), rate +0.0002, r*n 1.281
+      C64f_1301: homes 12, hearings 3771-14634, clean 0.9192 (0.8632), rate +0.9347, r*n 1410.508
+      C64f_1302: homes 12, hearings 3788-15538, clean 0.9132 (0.8717), rate +0.8617, r*n 1574.434
+      C64f_1303: homes 15, hearings 3762-14208, clean 0.9369 (0.8804), rate +0.8475, r*n 1026.777
+      C64f_1304: homes 15, hearings 3776-10704, clean 0.9216 (0.8754), rate +0.8761, r*n 1414.396
+      C64f_1305: homes 16, hearings 3766-10982, clean 0.9225 (0.8834), rate +0.9037, r*n 1025.071
+      C64f_1306: homes 16, hearings 4631-15434, clean 0.9380 (0.8802), rate +0.8495, r*n 767.696
+      C64f_1307: homes 14, hearings 3764-14075, clean 0.9140 (0.8703), rate +0.9564, r*n 1591.089
+      C64f_1308: homes 16, hearings 3758-10572, clean 0.9279 (0.8667), rate +0.9683, r*n 1180.898
+   part C (K = 32, 512 per combination; race_k32.py's measures):
+      CKb_1701: target 1.000, race bound 0.997, family price 0.0028, memories per target {'32': 10, '33': 12}, largest in use 80 of 128
+      CKb_1702: target 1.000, race bound 0.997, family price 0.0029, memories per target {'32': 13, '33': 14}, largest in use 77 of 128
+      CKb_1703: target 1.000, race bound 0.621, family price 0.0035, memories per target {'32': 16, '33': 14}, largest in use 83 of 128
+      CKb_1704: target 1.000, race bound 0.997, family price 0.0029, memories per target {'32': 15, '33': 11}, largest in use 80 of 128
+      CKl_1701: target 1.000, race bound 0.997, family price 0.0034, memories per target {'32': 15, '33': 15}, largest in use 84 of 128
+      CKl_1702: target 1.000, race bound 0.997, family price 0.0032, memories per target {'32': 12, '33': 14}, largest in use 82 of 128
+      CKl_1703: target 1.000, race bound 0.622, family price 0.0029, memories per target {'32': 12, '33': 11}, largest in use 74 of 128
+      CKl_1704: target 1.000, race bound 0.997, family price 0.0028, memories per target {'32': 11, '33': 16}, largest in use 75 of 128
+      training curves (the share of training targets rewarded, by quarter of training; the JSON's train_curve):
+         CKb_1701: 0.885  1.000  1.000  1.000
+         CKb_1702: 0.873  1.000  1.000  1.000
+         CKb_1703: 0.886  0.992  0.989  0.997
+         CKb_1704: 0.895  1.000  1.000  1.000
+         CKl_1701: 0.891  1.000  1.000  1.000
+         CKl_1702: 0.906  0.998  0.999  1.000
+         CKl_1703: 0.895  1.000  1.000  1.000
+         CKl_1704: 0.892  1.000  1.000  1.000
+      judge_pg.py on the as-built four (described; for the clause 'both arms fail PG-RACE'):
+         | run | valid | target | nulls | contexts | PG-OUT | max in use (of R) | PG-CAP | q | n_W | P(lead>=3/20) | bound | PG-RACE | family price | memories per target | homes per unit |
+         |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+         | CKb_1701.json | True | 1.000 | 0.244, 0.249 | 1.000 | True | 80 (128) | True | 1.000 | 13.9 | 1.000 | 0.997 | True | 0.0028 | {'32': 10, '33': 12} | [5, 3, 3, 3, 2, 2, 2, 2] |
+         | CKb_1702.json | True | 1.000 | 0.279, 0.262 | 1.000 | True | 77 (128) | True | 1.000 | 14.2 | 1.000 | 0.997 | True | 0.0029 | {'32': 13, '33': 14} | [5, 4, 4, 4, 3, 3, 2, 2] |
+         | CKb_1703.json | True | 1.000 | 0.230, 0.249 | 1.000 | True | 83 (128) | True | 1.000 | 17.2 | 0.625 | 0.621 | False | 0.0035 | {'32': 16, '33': 14} | [5, 5, 4, 4, 4, 4, 3, 1] |
+         | CKb_1704.json | True | 1.000 | 0.253, 0.251 | 0.999 | True | 80 (128) | True | 1.000 | 14.2 | 1.000 | 0.997 | True | 0.0029 | {'32': 15, '33': 11} | [7, 4, 3, 3, 3, 2, 2, 2] |
+         PG-RACE on 3 of 4; THE PHYSICS GATE HOLDS
+   the Gate's rungs by seed (1 = pass):
+      lever 101-104: 101 11111; 102 11111; 103 11111; 104 11111
+      as built 1801-1808: 1801 11111; 1802 11111; 1803 11111; 1804 11111; 1805 11111; 1806 11111; 1807 11111; 1808 11111
+      lever 1801-1808: 1801 11111; 1802 11111; 1803 11111; 1804 11111; 1805 11111; 1806 11111; 1807 11111; 1808 11111
+   the Gate's similar part: not run
+   the step in depth: accuracy at 64 back less accuracy at 32 back, by seed, at 48 and 96 per combination:
+      as built at 48: 1301 -0.083, 1302 -0.065, 1303 -0.109, 1304 -0.427, 1305 -0.174, 1306 -0.029, 1307 +0.081, 1308 -0.234; mean -0.1302, sd 0.1524
+      as built at 96: 1301 -0.049, 1302 -0.008, 1303 -0.141, 1304 -0.190, 1305 -0.148, 1306 -0.185, 1307 +0.091, 1308 -0.255; mean -0.1107, sd 0.1134
+      lever at 48: 1301 -0.227, 1302 -0.010, 1303 -0.164, 1304 -0.018, 1305 -0.133, 1306 -0.133, 1307 +0.049, 1308 -0.221; mean -0.1071, sd 0.1026
+      lever at 96: 1301 -0.125, 1302 -0.112, 1303 -0.174, 1304 -0.258, 1305 -0.229, 1306 +0.057, 1307 +0.203, 1308 -0.250; mean -0.1110, sd 0.1630
+SUMMARY: controls hold; L-C4 HOLDS, A-WEAR HOLDS, A-ACCEPT HOLDS, A-LEARN HOLDS, A-VALID HOLDS, A-H-BOUND HOLDS, A-PHYSICS HOLDS, B-WEAR HOLDS, B-ACCEPT HOLDS, B-LEARN HOLDS, B-VALID HOLDS, B-H-BOUND HOLDS, B-PHYSICS HOLDS, C-PG HOLDS, C-OUT HOLDS, D-GATE-DEV HOLDS, D-GATE-FRESH HOLDS, PHYSICS-ALL HOLDS

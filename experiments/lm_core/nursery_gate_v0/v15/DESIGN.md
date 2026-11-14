@@ -30015,3 +30015,131 @@ fall.
 **Not done.** A per-recall table (power, mouth norm, margin, target, context position) needs a new passive reader of
 the final organisms, about an hour a run on one thread. It would need its own entry and a free machine; it is not
 started. `read_cert.py` stays as it is.
+
+## 11.263 THE LEVER'S CONFIRMATION READ (15:15, 2026-11-14): every control and every line of 11.244 holds, on fresh seeds at 32 back and 64 back, in the stage-2 world at K = 32 and on the Gate; no gain in accuracy is shown; adoption and the physics ruling are Michael's
+
+**What was run.** 11.244 as preregistered and as fixed in 11.245, from snapshot `run-e26a50dc3`: part A (16 runs,
+32 back to 256 per combination, both arms, seeds 1301 to 1308), part B (8 lever runs at 64 back to 120, against the
+reused C64f), part C (8 runs of the stage-2 world at K = 32 to 512, seeds 1701 to 1704), and the Gate (the lever on
+101 to 104; both arms on 1801 to 1808). The controls started at 03:57 on 13 November, when the rung had freed the
+machine. The batch ran from 05:11 on the 13th to the final line at 15:12:37 on the 14th: 34 hours against a forecast
+of 35. There is no stop line, every run ended with code 0 and none was dropped. It was judged once, after the final
+line, by the committed judge run from the snapshot (`judge_1244.py lines`, code 0, nothing on the error stream).
+Its output is `studies/d1244_confirm/judge_lines.txt`.
+
+**Controls: all hold.** The seeds were unused; L-C0, L-C1, L-C1D, L-C1L, L-C1b, L-C2, the smoke check and L-C5 hold.
+L-C3: in the two trained lever organisms the key rows changed at tuning windows (8,448 and 16,719 changes), never at
+a learning write and never outside both, and the replay hooks only read. L-C4 holds, so the wear lines had teeth: as
+built the median wear rate is 0.84 to 0.99 of the law's on 8 of 8, and the share of searches that accept nothing over
+160 to 256 is 0.016 to 0.072 on 8 of 8.
+
+**Lines.**
+
+| line | asked | found | |
+|---|---|---|---|
+| A-WEAR | lever's wear at most a quarter of the law's, on 7 of 8 | 0.0000 to 0.0002 of the law's, 8 of 8 | HOLDS |
+| A-ACCEPT | share accepting nothing over 160 to 256 at most 0.005, on 7 of 8 | 0.0000 to 0.0002, 8 of 8 | HOLDS |
+| A-LEARN | mean (lever − as built) at least −0.08 at 96, −0.025 at 160 and at 256 | −0.0055, −0.0016, +0.0160 | HOLDS |
+| A-VALID, A-H-BOUND, A-PHYSICS | on every lever run at 256 | every run | HOLD |
+| B-WEAR | as A-WEAR at 64 back | 0.0001 to 0.0003, 8 of 8 | HOLDS |
+| B-ACCEPT | share over 96 to 120 at most 0.005, on 7 of 8 | 0.0000 to 0.0007, 8 of 8 (as built 0.026 to 0.051) | HOLDS |
+| B-LEARN | mean (lever − C64f) at least −0.06 at 120 and −0.10 at 96 | +0.0127 and −0.0059 | HOLDS |
+| B-VALID, B-H-BOUND, B-PHYSICS | on every lever run at 120 | every run | HOLD |
+| C-PG | the physics gate's judge on the lever's four | VALID, PG-OUT, PG-CAP 4 of 4; PG-RACE 3 of 4 | HOLDS |
+| C-OUT | targets at least 0.95; lever's mean within 0.02 of as built | 1.000 on all four; both means 1.000 | HOLDS |
+| D-GATE-DEV | 20 of 20 on 101 to 104 | 20 of 20 | HOLDS |
+| D-GATE-FRESH | at least as built's total − 2 of 40; R5 at least as built's − 1 | lever 40 of 40 and R5 8 of 8; as built the same | HOLDS |
+| PHYSICS-ALL | the forms audit on every lever run and Gate life | passes | HOLDS |
+
+**Against my expectations (11.244).**
+- Met: every control holds, L-C4 included. The four wear and accept lines hold on 8 of 8. A-LEARN's differences are
+  inside ±0.05 at 96 and ±0.02 at 160 and 256. B-LEARN's difference at 120 (+0.013) is inside −0.03 to +0.05. C-PG
+  holds with targets at 1.000. The guard gives 20 of 20 and D-GATE-FRESH holds; no rung failed anywhere, R5 included.
+- "No gain at 32 back": the difference at 256 is +0.016 with standard error 0.014 over seeds, and +0.109 of it comes
+  from seed 1303. No gain is shown.
+- Missed: I expected the as-built step in depth to be small on these seeds, a mean within ±0.05 at 96 per
+  combination. It is −0.111 (sd 0.113 over seeds, standard error 0.040). 11.264 reads that step by its own lines.
+
+**Described, no line.**
+- *Accuracy.* 32 back at 256: lever 0.987, as built 0.971. 64 back at 120: lever 0.865, as built 0.852; paired sd
+  0.096.
+- *Spread over seeds at the end.* 32 back: lever 0.007, as built 0.041 (as built, seed 1303 fell from 0.919 at 160 to
+  0.872). 64 back: lever 0.057, as built 0.110. Two cells; I draw nothing from it.
+- *Keys.* Lever: clean share 0.9999 to 1.0000, r·n 1.15 to 1.36. As built: clean 0.889 to 0.943, r·n 540 to 3,020.
+- *Tuning.* Under the lever nearly every search ends in a tuning run (about 135,270 of 135,300 at 32 back); as built
+  1,000 to 4,300 fewer.
+- *Certified share at the end.* 32 back: lever mean 0.953, as built 0.855 (seed 1303 as built 0.280). 64 back: lever
+  0.881, as built 0.842.
+- *Part C.* PG-RACE fails on seed 1703 in both arms (bound 0.62); the other three give 0.997 in both.
+- *The Gate's similar part* was not run (11.245).
+
+**What may be said (11.244's table, last row).** The lever has earned the standing lines on fresh seeds, at 64 back,
+in the stage-2 world and on the Gate. Every stage-2 claim made so far stays "earned as built".
+
+**What this does not show.** A gain in accuracy. Anything about a life longer than these budgets, the lever on cycle
+"exact", a world whose cues drift, or arms that copy keys at a split. One noise path a seed.
+
+**Open, for Michael.** Adoption of the lever as the default, and whether a write that leaves the key rows alone
+counts as physics under 11.102. The pacemaker test (11.256) and the fresh-seed leg (11.255) run as built whatever
+is ruled.
+
+## 11.264 THE FRESH-SEED DEPTH STEP READ (15:16, 2026-11-14): on eight fresh seeds the octave from 32 back to 64 back costs a factor 1.31 in training, 90% interval 1.07 to 1.59; a cost is detected, the power law is not refuted, and the first law's cost is not excluded
+
+**What was judged.** 11.249's five lines, with the sentences of 11.253, on the as-built runs A32b (11.244, read in
+11.263) and C64f (11.231) for seeds 1301 to 1308. Judged once, after 11.244 was judged, by the committed
+`judge_step.py lines` (code 0, nothing on the error stream). Output: `studies/d1249_step/judge_step_lines.txt`.
+
+**Lines.**
+
+| line | asked | found | |
+|---|---|---|---|
+| S-VALID | at least 7 of 8 seeds usable; C64f's shifts are the preregistered ones | 8 of 8; they are | HOLDS |
+| S-SHAPE | χ² at most 7.81 on 3 degrees of freedom | 1.71 | HOLDS |
+| S-F1 | \|Δ − 0.236\| at most 0.288 | 0.148 | HOLDS |
+| S-BOUND | upper end U at most 0.439 | U = +0.664 | FAILS |
+| S-COST | lower end L above 0 | L = +0.103 | HOLDS |
+
+Δ = +0.384, standard error 0.148 (sd of the eight steps 0.418), 90% interval [+0.103, +0.664]. By seed: +0.194,
++0.087, +0.355, +0.998, +0.463, +0.388, −0.298, +0.887.
+
+**The sentences these outcomes allow (11.253's table).**
+- "On 8 fresh seeds, doubling the depth from 32 to 64 back multiplies the training needed to reach a given accuracy
+  on the shared curve by 1.305, 90% interval [1.074, 1.585]. The 64-back runs are C64f, from an earlier batch and
+  snapshot; L-C1D ties the code." An estimate; it claims no form.
+- "A cost of depth is detected in this octave on fresh seeds (L > 0)." With 11.253's caveat: this line cannot tell
+  a cost of depth from a difference between the two batches.
+- "The fresh seeds cannot exclude a cost as large as the first law's exponent in this octave."
+- "The fresh-seed step does not refute the power law fitted on the development seeds. Nor does it separate that law
+  from the first law's cost: 0.439 is inside [L, U]." Not: "confirmed on fresh seeds".
+
+**Against my expectations (11.249).**
+- Met: S-VALID; S-SHAPE with χ² under 4; S-F1 holds; the slope against filler items gained is positive (+0.104 an
+  item, r = +0.42); the lever arm's step (+0.331) is within 0.15 of the arm's as built.
+- Missed: I put Δ between 0 and +0.30 with a single guess of +0.15; it is +0.384. I expected S-BOUND to hold and
+  S-COST to fail, each at about 2 in 3; S-BOUND fails and S-COST holds. I under-stated the cost of this octave on
+  fresh seeds.
+
+**Described, no line.**
+- Forms against [L, U], without F1's fit error: the first law (+0.439), linear (+0.272), power (+0.236), log (+0.227)
+  and saturating (+0.170) are inside; no cost (0) is outside.
+- Exact sign-flip tests over the eight steps: "mean step ≤ 0" p = 0.020; "mean step ≥ 0.439" p = 0.352.
+- Every valid checkpoint below 0.97: Δ = +0.366, [+0.088, +0.643].
+- Accuracy at 32 back: 0.484 at 48 and 0.847 at 96. The first law predicted 0.508 and 0.857 on these seeds, the
+  power law 0.441 and 0.801, no cost 0.379 and 0.720. At fixed training 64 back sits 0.130 (se 0.054) and 0.111 (se
+  0.040) below 32 back.
+- c(32) against the distinct fillers at 32 back: +0.156 an item, r = +0.68.
+- The lever arm, with both depths in one batch: Δ = +0.331, [+0.076, +0.585]. Its interval is above zero too. That
+  speaks against a batch difference as the whole of the as-built step, on a different arm and with no line.
+
+**What this means for the law.**
+- This step is not the fresh-seed leg of 11.213: the octave lies inside the range the power law was fitted on
+  (11.253, point 8). That leg is the 128-back cell of 11.255 as amended by 11.258, fixed before this reading and
+  unchanged by it.
+- The fresh seeds' estimate of an octave's cost (+0.384) is above the power law's (+0.236) and above the
+  development seeds' (+0.072 in this statistic), though only one standard error from the power law's. If the next octave costs
+  these seeds as much, 11.255's fitted mean would sit low in its interval [0.655, 0.824] or below it. 11.255's own
+  power table, written before this reading, gives the level line 91% at the power law's step and 67% at the first
+  law's. I change no line and no interval.
+
+**Limits.** One noise path a seed at each depth. The as-built step crosses two batches and two snapshots. Eight
+seeds with a spread of 0.418: two seeds (1304 and 1308) carry steps near +0.9 and one (1307) is negative.

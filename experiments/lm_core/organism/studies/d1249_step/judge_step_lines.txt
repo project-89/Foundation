@@ -1,0 +1,19 @@
+C64f's shifts equal the preregistered table: yes
+per seed (as built): 1301: c32 5.837 c64 6.031 step +0.194, 1302: c32 6.268 c64 6.354 step +0.087, 1303: c32 6.063 c64 6.418 step +0.355, 1304: c32 5.406 c64 6.404 step +0.998, 1305: c32 5.683 c64 6.146 step +0.463, 1306: c32 6.301 c64 6.688 step +0.388, 1307: c32 6.231 c64 5.933 step -0.298, 1308: c32 5.812 c64 6.699 step +0.887
+S-VALID (8 of 8 seeds usable): HOLDS
+S-SHAPE (cell shift 5.934, chi^2 1.71 on 3 dof, asked at most 7.81): HOLDS
+Delta +0.384, se 0.148 (sd of the steps 0.418, n 8), 90% interval [+0.103, +0.664]
+the octave's budget factor 2^Delta: 1.305, 90% interval [1.074, 1.585]
+S-F1 (|Delta - 0.236| = 0.148, asked at most 0.288): HOLDS
+S-BOUND (U +0.664, asked at most 0.439): FAILS
+S-COST (L +0.103, asked above 0): HOLDS
+Described, no line
+   forms inside [L, U] (no fit error; S-F1 adds 0.034): OLD (+0.439) in, F3 linear (+0.272) in, F1 power (+0.236) in, F2 log (+0.227) in, F4 saturating (+0.170) in, F0 no cost (+0.000) OUT
+   exact sign-flip tests over the 8 steps: mean step <= 0, p 0.020; mean step >= 0.439, p 0.352
+   every valid checkpoint below 0.97, all seeds with one (8): Delta +0.366, se 0.147, [+0.088, +0.643]
+   accuracy at 48: 32 back 0.484 (predicted on these seeds: OLD 0.508, F1 power 0.441, F0 no cost 0.379); 64 back less 32 back -0.130 (se 0.054)
+   accuracy at 96: 32 back 0.847 (predicted on these seeds: OLD 0.857, F1 power 0.801, F0 no cost 0.720); 64 back less 32 back -0.111 (se 0.040)
+   step against filler items gained (0 to 5): slope +0.104 per item, r +0.42
+   c(32) against distinct fillers at 32 back (11 to 15): slope +0.156 per item, r +0.68
+   the lever arm (A32l, B64l; 8 seeds; both depths in one batch): Delta +0.331, se 0.134, [+0.076, +0.585]
+   lever step less as-built step, by seed (the as-built step crosses two batches): mean -0.053 (se 0.114)
