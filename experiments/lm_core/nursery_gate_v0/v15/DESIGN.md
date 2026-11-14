@@ -29959,3 +29959,59 @@ word. No Lean was written. The order of work (the Living Mind line first, with t
 recommendation and waits for Michael's answer.
 
 **Cost.** Sonnet 1.31 million tokens (three readers and the reproducer); Opus 0.39 million. Told to Michael.
+
+## 11.262 A POST HOC LOOK AT THE CERTIFICATE TIER (09:35, 2026-11-14): the certified share fell from 64 back to 128 back because the weakest winners were weaker; the interference side of the certificate did not grow
+
+**What this is.** A passive look at stored summaries of two judged development cells, made while the lever
+confirmation 11.244 holds the machine. It is post hoc. I registered no expectation before reading the values, so it
+is a description and tests nothing. No organism was run and no instrument was touched. Script and output:
+`studies/d1262_cert_look/cert_look.py`, `cert_look.out`.
+
+**The question.** 11.254 recorded that the share of owner recalls certified unit by unit fell from 0.902 (C64d) to
+0.825 (C128d) and left the certificate tier unjudged. The frozen `read_cert.py` certifies an owner recall when every
+filler unit k has H_k + κ_k M ≤ r_th · 8 · (P − LIT): the filler's key current plus its answer column times the
+mouth's norm, against a budget set by the winner's smallest power P. Which side moved?
+
+**The values** (six runs a cell: seeds 105 and 106, three noise paths each; C64d from `d1215/runs64_ks`, C128d from
+`d1247/runs`):
+
+| Cell mean (sd) | 64 back | 128 back | Change |
+|---|---|---|---|
+| certified share | 0.902 (0.064) | 0.825 (0.074) | −0.077 |
+| winner's power, 5th percentile | 6.25 (0.58) | 5.79 (0.37) | −0.46 |
+| winner's power, median | 7.92 (0.13) | 7.73 (0.11) | −0.19 |
+| largest filler key current H | 4.36 (0.59) | 4.63 (0.75) | +0.27 |
+| mouth norm, 95th percentile | 10.92 (0.12) | 10.87 (0.07) | −0.05 |
+| largest filler column κ | 2.00 | 2.00 | 0 (the answer bound) |
+| power a winner needs (largest H, κ, 95th-percentile M) | 6.78 (0.19) | 6.82 (0.17) | +0.04 |
+| accuracy on replay | 0.916 | 0.849 | −0.067 |
+
+Over the twelve runs the certified share goes with the winner's power (5th percentile r = +0.77, median +0.71) and
+with accuracy (+0.66), and not with the filler key current (−0.18), the mouth norm (+0.03) or the power needed
+(−0.16).
+
+**Reading.**
+- The demand side barely moved with depth: the power a winner needs rose by 0.04. The supply side moved: the lower
+  tail of the winner's power fell by 0.46. On these summaries the loss of certified share at depth is weak winners,
+  not more interference from fillers.
+- The demand is nearly a constant of the build. κ · M is 83% of the left side, κ sits at the answer bound of 2 in
+  every run, and the mouth norm is 10.9 at both depths. A winner must hold about 6.8 where the median winner holds
+  7.7 to 7.9, so the certificate is in effect a floor on the winner's power.
+- More filler units sit at the bound at 128 back (32 to 34 against 26 to 30), but the certificate takes the largest
+  column, which the bound fixes.
+
+**What this does not show.**
+- The per-recall values are not stored: the tail is known only through its 5th percentile and its median, and which
+  recalls are the weak ones (which contexts, which homes, how often practised) is unknown.
+- Twelve runs on two seeds: r = 0.77 on twelve points is wide, and depth is confounded with everything else that
+  differs between the two cells.
+- It says nothing about whether the certificate tier of 11.213 is met. That tier is still unjudged and still owed.
+
+**What it suggests, as a hypothesis only.** A certificate that keeps its share at depth has to bound the lower tail
+of the winner's power as depth grows, which is a statement about the weakest homes and belongs with the depth law's
+Lean side. Tightening the fixed term (κ · M) would raise the share at every depth alike and would not address the
+fall.
+
+**Not done.** A per-recall table (power, mouth norm, margin, target, context position) needs a new passive reader of
+the final organisms, about an hour a run on one thread. It would need its own entry and a free machine; it is not
+started. `read_cert.py` stays as it is.
