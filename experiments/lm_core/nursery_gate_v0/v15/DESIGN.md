@@ -30143,3 +30143,102 @@ is ruled.
 
 **Limits.** One noise path a seed at each depth. The as-built step crosses two batches and two snapshots. Eight
 seeds with a spread of 0.418: two seeds (1304 and 1308) carry steps near +0.9 and one (1307) is negative.
+
+## 11.265 THE WEAK WINNERS ARE THE WINNERS BELOW THE LIFT (17:16, 2026-11-14): a post hoc look with its expectations written first, and WinnerPower.lean, which derives the winner's power from its drive and joins the read certificate to the depth law
+
+**What this is.** Waiting-time work while the pacemaker test 11.256 holds the machine. It has two parts.
+- A passive look at the stored traces and certificates of the twelve runs of 11.262. I wrote three expectations and
+  a guess before reading any value (`studies/d1265_winner_look/EXPECT.md`, 16:46). It is post hoc all the same: no
+  line was preregistered and nothing is judged. No organism was run and no instrument was touched. Script and
+  output: `studies/d1265_winner_look/winner_look.py`, `winner_look.out`.
+- A Lean module, `Foundation/Rung0_Substrate/WinnerPower.lean` (b7c1df00f; 10 nodes; standard axioms only).
+
+**The question.** 11.262 found that the certified share falls with depth because the weakest winners are weaker.
+Which winners are weak? A hidden unit's drive is its key current times its slot's input gain, and the gain is the
+bar gain of the slot's row match: 3/5 on the floor, 17/20 at neutral, 7/5 on the lift plateau (match at least 0.30).
+Each run's trace stores every slot's row match at every evaluation target onset, so each right winner's gain is
+known without running anything.
+
+**Expectations and outcome.**
+
+| | expectation, written first | value | |
+|---|---|---|---|
+| E1 | over the 12 runs, r(5th percentile of the right winners' gain, 5th percentile of the winner's power) ≥ +0.5 | +0.83 | holds |
+| E2 | the share of right winners below the lift plateau (gain under 1.39) is larger at 128 back than at 64 back by 0.02 to 0.15 | 0.145 → 0.268, +0.124 | holds |
+| E3 | over the 12 runs, r(uncertified share, share below the lift) ≥ +0.5 | +0.89 (within the cells +0.89 and +0.84) | holds |
+| guess | most right winners sit on the lift at 120 per combination | 0.855 at 64 back, 0.732 at 128 back | right |
+
+E1 is weaker than its number: the gain's 5th percentile is exactly the neutral gain 0.850 in ten of the twelve runs,
+so two runs carry the correlation. With the match's 5th percentile in its place r = +0.78.
+
+**The values** (cell means, sd over the six runs; right recalls of each run's own evaluation at 120 per combination).
+
+| | on the lift (gain 7/5) | between neutral and lift | at neutral | below neutral | match, median | match, 5th percentile | certified share | winner power, 5th percentile |
+|---|---|---|---|---|---|---|---|---|
+| 64 back (C64d) | 0.855 (0.065) | 0.073 (0.028) | 0.064 (0.041) | 0.008 (0.010) | +0.641 (0.071) | +0.103 (0.133) | 0.902 (0.064) | 6.25 (0.58) |
+| 128 back (C128d) | 0.732 (0.084) | 0.112 (0.029) | 0.136 (0.050) | 0.020 (0.014) | +0.507 (0.113) | −0.071 (0.056) | 0.825 (0.074) | 5.79 (0.37) |
+
+**Added after the first read (exploratory; no expectation written).** Over the twelve runs the uncertified share is
+0.024 + 0.99 × (the share of right winners at neutral gain or below), r = +0.87. In the cell means: 0.098 against
+0.072 at 64 back, 0.175 against 0.157 at 128 back. In nine of the twelve runs the uncertified share lies between the
+share at neutral or below and the share below the lift; in three 128-back runs it is 0.02 to 0.03 under the former.
+
+**Reading.** At these constants the read certificate says, in effect, that the winner sits on the lift. The power a
+winner needs is 6.5 to 7.0 (run by run, at the 95th percentile of the mouth's norm). The median winner holds 7.6 to
+8.0. In the ten runs whose 5th-percentile gain is the neutral gain, the 5th-percentile power is 5.4 to 6.4; in the
+other two (gains 1.02 and 1.25) it is 6.4 and 7.3. (The two percentiles need not be the same recalls.) So the fall
+of the certificate with depth is the depth law's own quantity: the share of right homes whose row match has not
+reached the lift edge at the training given. If that is right, more training per combination at 128 back raises the
+lift share and the certified share together. That is a prediction; it has not been tested.
+
+**The Lean module.** MouthCapture's certificate took the winner's power as a measured input (its own scope note).
+WinnerPower derives it from the steady state of DrivenLighting's unit, h = r (1/5 + I − r² + r⁴).
+- `phi_lit_strictMono`, `steady_ge_of_drive`: at every extra decay I ≥ 0 the lit branch (r² ≥ 3/5) rises with the
+  drive. DrivenLighting had this for I > 1/4 only; a winner lit alone has no lateral inhibition.
+- `winner_power_ge`, `winner_power_le`: two lit units each driven at least φ_I(ρ) hold power at least 2ρ²; driven at
+  most φ_I(ρ), at most 2ρ².
+- `amplitude_of_cut_drive_linear`, `amplitude_of_cut_drive`: cutting the drive cuts the power by at most the square
+  of the cut at every inhibition, and by at most its 2/5 power where the inhibition is small against the amplitude
+  (ρ² ≥ 2 (1/5 + I)). A drop from the lift gain to the neutral gain is a cut to 17/28 of the drive: the power keeps
+  at least 0.37 of its value in the first regime and at least 0.82 in the second.
+- `drive_at_lift`: a slot whose row match is at least 0.30 drives its units at 7/5 of their key currents.
+- `read_certified_of_drive`: if the winner's two units are driven at least φ_I(ρ), every filler unit with
+  H + κ M ≤ r_th · 8 · (2ρ² − LIT) is held out. `not_certified_of_weak_drive`: a winner driven at most φ_I(ρ) is
+  outside the certificate when that supply is below the demand (the certificate does not apply; the recall is not
+  judged).
+- `read_certificate_depth`: with the per-recall links as inequalities on given probabilities, the certified share is
+  at least 1 − ε_R − ε_M at every depth whose budget meets DepthLaw's `writesNeeded (3/2) (θ_R + 1/2) x(D) ≤ 8 P(D)`.
+  DepthLaw's `certified_budget` bounds that budget by a constant times (D/D₀)^β plus 1.
+- `read_certified_as_built`: at the worst constants of the twelve runs (key currents at most 5.7, columns at most 2,
+  mouth norm at most 12) a winner whose units are driven at least φ_I(1.96), power at least 7.68, holds every filler
+  unit out, at every winner inhibition I ≥ 0.
+
+**A correction to what I told Michael earlier today.** In the waiting-time plan I said Lean held "a lower bound on accuracy, not the power-law form
+that predicted 128 back". Reading DepthLaw.lean again: the budget's power-law form is there, as a conditional
+(`budget_scaling`, `certified_budget`, `rate_power_law`: if the slow rate falls no faster than (D/D₀)^(−β), the least
+budget is at most a constant times (D/D₀)^β plus 1, and power laws for the share and the efficiency give
+β = 2 (a + a_ε)). What Lean does not hold is where the rate's exponent comes from. The context share s²(D) is a
+hypothesis there (H1); `band_reach` shows only that the slowest band still reads the strike. The hand-off model that
+predicted 0.86 at 128 back is a script, not a theorem. That is the open piece of the law's Lean side.
+
+**What this means for 11.213.** The closure rule asks for a law, a certificate, a ladder and a confirmed prediction.
+The read certificate and the depth law were separate objects until now. With this module the certificate's share is
+a consequence of the depth law's lift tail plus a tail of the fillers' demand: one budget law would carry both. The
+tier is not judged by this. It is still unjudged and still owed.
+
+**What this does not show.**
+- Shares over runs, not recalls: the look shows that the uncertified share moves with the share of winners below the
+  lift, not that each uncertified recall has such a winner. The two shares are also over different sets: the gain
+  classes are over the right recalls of the run's evaluation, the certificate's share over the owner recalls of the
+  replay.
+- Twelve runs on two seeds; depth is confounded with everything else that differs between the two cells.
+- The steady law has not been measured. `read_cert.py`'s power is the winner's smallest in the recall window, which
+  is below its steady power. The winner's inhibition and key currents are not recorded, so `read_certified_as_built`
+  is stated in the drive the winner needs and is not checked against the organism's drives.
+- The lift tail's sub-Gaussian bound (DepthLaw's H3) stays a hypothesis. The measured shares below the lift, 0.145
+  and 0.268, are the direct quantity.
+
+**Owed, and not started.** The per-recall reader of 11.262, extended to record the winner's unit drives, its
+inhibition and its power. It would test `winner_power_ge` recall by recall and whether the uncertified recalls are
+the ones whose winner is below the lift. It needs its own entry with tolerances written first, and a free machine.
+`read_cert.py` stays as it is.
