@@ -377,4 +377,9 @@ import Foundation.Rung0_Substrate.FiniteNudge
 import Foundation.Rung0_Substrate.OneCapitalTrade
 import Foundation.Rung0_Substrate.WinnerPower
 import Foundation.Rung0_Substrate.BandHandoff
+import Foundation.Rung0_Substrate.RaceLowKey
+import Foundation.Rung0_Substrate.WearHorizon
+import Foundation.Rung0_Substrate.MaskedWrite
+import Foundation.Rung0_Substrate.DressedDrag
+import Foundation.Rung0_Substrate.BandWindow
 import Foundation.FrozenRootFlags
