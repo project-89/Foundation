@@ -31068,3 +31068,60 @@ weight at lags of 67 or more (band 4 at 256 back sits at 1.57) and that a band a
 at least 3/8 (band 5 at 0.525, band 6 at 0.175). BAND-6 and BAND-7 test what is now a theorem of the model.
 
 **Unchanged.** The arms, the seeds, the budget, the checkpoint, the nine lines and every threshold.
+
+## 11.276 THE HOLE TEST IN TWO DIMENSIONS, READ (09:59, 2026-11-15): on eight fresh seeds the learning lattice does not hold its pair as long as the same field frozen (0 of 8, as expected); the other five lines hold: the vortex leaves its cut bonds, carries a dip of the live couplings with it, and the pair's lifetime is τ₀ + c/η with c = 259 steps, the two rates left out of the fit within 1.4%
+
+**What was run.** 11.273 as preregistered: 96 runs (`hole2d.py` at commit baac35d6d, one niced core, 09:17 to 09:58),
+judged once at 09:58 with `judge_hole.py lines` (code 0, nothing on the error stream). The output is
+`studies/d1271_hole2d/read/judge_lines.txt`. A slip in two labels, with no effect on any number: the runner's final
+log line and the judge's heading say "11.272" where the entry is 11.273.
+
+**Control.** H-C1 holds: on seeds 1 to 3 the script gives the 12 November reproduction's stored annihilation steps
+exactly (14 of 14). Every run records its arm, rate, seed, size and horizon.
+
+**Lines** (L = 32, T = 0.1, 60,000 steps, seeds 11 to 18; the size line also uses L = 48).
+
+| line | asked | found | |
+|---|---|---|---|
+| **HOLD** | the living arm at η = 0.01 keeps its pair at least as long as the frozen field, on 6 of 8 seeds | 0 of 8. The living arm loses its pair at step 26,150 to 27,350; the frozen field keeps it to the horizon on all 8 | FAILS |
+| STATIC | `holes` and `frozen` to the horizon on 7 of 8 each; `uniform` gone before 3,000 on 8 of 8 | 8 of 8, 8 of 8, 8 of 8 | holds |
+| **LEAVES** | in 43 of the 48 living runs the pair is gone, and at the halving at most 3 dead bonds are near the cores and all but at most 3 are behind | 48 of 48 | holds |
+| **DRESS** | in 43 of 48, at the halving, the live bonds near the cores are at most 0.92 of the median coupling and those behind at least 0.03 higher | 48 of 48: 0.847 to 0.874 of the median near the cores; behind higher by 0.054 to 0.102 | holds |
+| **DRAG** | medians rise as η falls; the fit τ₀ + c/η on four rates has c between 215 and 305; the two rates left out are within 12% of it | medians 1,500, 3,325, 9,800, 26,575 at η = 0.3, 0.1, 0.03, 0.01; τ₀ 816, c 258.7; left out: 6,075 against 5,989 at 0.05 (1.4% off) and 13,850 against 13,749 at 0.02 (0.7% off) | holds |
+| **SCALE** | (c_48/c_32)/(U_48/U_32) between 0.75 and 1.35 | c 277.5 and 1,022.1, a factor 3.68; the uniform lattice's median lifetime 1,225 and 4,825, a factor 3.94; ratio 0.94 | holds |
+
+**Against my expectations (11.273).** All right. HOLD fails on 0 of 8. STATIC holds. LEAVES and DRESS on 48 of 48
+(I said at least 46). DRAG: c 258.7 (I said 245 to 275), the left-out rates within 1.4% (I said 6%). SCALE: 0.94
+(I said 0.9 to 1.25, at 70%).
+
+**Described, no line.** Seed by seed c is 255 to 267 steps (eight seeds) and τ₀ 558 to 1,000: the learning term is
+sharp and the bare term is not. In time units c is 12.9: at this size the pair needs about thirteen learning times
+1/η to close, on top of its bare time. The size line's c_32 (277.5) comes from two rates and differs from the
+four-rate fit (258.7) by 7%.
+
+**Reading, by 11.273's own sentences.**
+- On holding, a lattice that learns does no better than the same couplings frozen. The frozen field keeps the pair;
+  the learning one loses it. The rule gives a vortex no protection beyond pinning. For the core hypothesis (a vacuum
+  that learns differs from a static one) this is a no on holding, in this model. It agrees with the adjudication of
+  13 November (11.257) and is now measured on fresh seeds with the strict control: the living arm's own starting
+  field, frozen.
+- In a lattice that learns, a vortex is a different object from a vortex in either static lattice. It leaves the
+  bonds the rule cut. It carries a dip of the live couplings with it (about 14% under the lattice's median, within
+  three units of the core). And the pair's lifetime is τ₀ + c/η: the learning rate sets a drag. Two rates that had
+  never been run fell on the law fitted without them.
+- The drag acts as a friction against the pair's attraction, as `DressedDrag` says: from L = 32 to 48 the learning
+  term and the uniform lattice's lifetime grow by nearly the same factor (3.68 and 3.94).
+So the measured difference between living and static is in how a defect moves, not in whether it is protected.
+
+**What this does not show** (11.273's limits, unchanged). Two dimensions, one temperature, the plain rule, first-order
+phase dynamics, a pair started with its core already cut by the rule's statics. "Drag" is not mass: nothing here has
+inertia. No particle, charge or number of the March program is touched. The model's constants (the well's stiffness
+and the bare drag) are not derived from the coupling rule, and why a pair's time grows by 3.7 to 3.9 for a size
+ratio of 1.5 is not explained. Healing of the cut bonds was dropped (11.273). The three-dimensional question of
+11.257 is open.
+
+**Open, for Michael** (nothing below is started).
+1. Derive c from the coupling rule (the well's stiffness over the rule's rate), on paper and in Lean, so the law
+   has no fitted constant.
+2. Measure the mobility directly: one vortex under an imposed current, at several temperatures and rates.
+3. The three-dimensional hold test of 11.257 (a carved tube, linked loops), with a frozen-field arm.

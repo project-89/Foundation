@@ -1,0 +1,12 @@
+11.272, the hole test in two dimensions on fresh seeds: the judge
+CONTROLS: H-C1 HOLDS; every run records its arm, rate, seed, size, horizon: yes
+HOLD: the living arm at 0.01 outlasts or matches the frozen field on 0 of 8 seeds (asked 6): FAILS
+   lifetimes, living at 0.01: 26400, 26600, 26550, 27350, 27350, 26450, 26150, 27250; frozen: None, None, None, None, None, None, None, None
+STATIC: to the horizon, holes 8 of 8 and frozen 8 of 8 (asked 7 each); uniform gone before 3000 on 8 of 8 (asked 8): HOLDS
+LEAVES: 48 of 48 living runs (asked 43): HOLDS
+DRESS: 48 of 48 living runs (asked 43): HOLDS; live coupling near the cores 0.847 to 0.874 of the median, behind higher by 0.054 to 0.102
+DRAG: median lifetimes eta 0.3: 1500, eta 0.1: 3325, eta 0.05: 6075, eta 0.03: 9800, eta 0.02: 13850, eta 0.01: 26575; fit on (0.3, 0.1, 0.03, 0.01): tau0 816, c 258.7 (asked 215 to 305); rising as eta falls: yes; left out of the fit: eta 0.05: 6075 against 5989 (1.4% off, asked 12%), eta 0.02: 13850 against 13749 (0.7% off, asked 12%): HOLDS
+   seed by seed (no line): c 257, 258, 257, 267, 264, 258, 255, 267; tau0 883, 815, 913, 843, 1000, 558, 704, 616
+SCALE: c_32 277.5, c_48 1022.1, ratio 3.68; the uniform lattice's median lifetime 1225 and 4825, ratio 3.94; ratio of the two ratios 0.94 (asked 0.75 to 1.35): HOLDS
+
+SUMMARY: HOLD fails, STATIC holds, LEAVES holds, DRESS holds, DRAG holds, SCALE holds
