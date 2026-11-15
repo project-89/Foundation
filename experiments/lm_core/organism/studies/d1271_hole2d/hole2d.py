@@ -160,6 +160,12 @@ def main():
                            live_share_now=float(deficit[live & now].sum() / tot_live) if tot_live > 0 else None,
                            live_share_start=float(deficit[live & near0].sum() / tot_live) if tot_live > 0 else None,
                            mean_K_now=float(K[now].mean()), mean_K_start=float(K[near0].mean()),
+                           # added after the first development table (11.271): the live bonds alone, against the
+                           # lattice's median coupling; "behind" = near a start and no longer near a core
+                           K_median=float(np.median(K)),
+                           live_K_now=float(K[live & now].mean()) if (live & now).any() else None,
+                           live_K_behind=float(K[live & near0 & ~now].mean()) if (live & near0 & ~now).any() else None,
+                           dead_behind=int(np.sum(~live & near0 & ~now)), bonds_behind=int((near0 & ~now).sum()),
                            bonds_now=int(now.sum()), bonds_start=int(near0.sum()),
                            overlap=int((now & near0).sum()))
                 if half_at is None and sep <= sep0 / 2.0:
