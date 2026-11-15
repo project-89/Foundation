@@ -1,0 +1,22 @@
+1. the lever anchors at 64 back (d1244/runs64/B64l_s; accuracies at 96 and 120; curve k 3.252, top 1)
+   1301: at 96 0.8359, at 120 0.8464; shift c 6.116
+   1302: at 96 0.7344, at 120 0.8438; shift c 6.317
+   1303: at 96 0.5859, at 120 0.8724; shift c 6.505
+   1304: at 96 0.7240, at 120 0.8906; shift c 6.278
+   mean shift 6.304
+
+2. cell means at 256 back, each seed's anchor plus the step (log2 of the budget)
+   form | step | at 96 | at 120
+   no cost past 64 back | +0.000 | 0.738 | 0.843
+   F1, the power law (either arm: it has no band term) | +0.472 | 0.547 | 0.679
+   the hand-off, six bands, low | +0.896 | 0.403 | 0.508
+   the hand-off, six bands, high | +0.984 | 0.381 | 0.476
+   the hand-off, seven bands | +0.316 | 0.611 | 0.740
+   the hand-off's arm difference at 120 (seven less six): +0.232 to +0.264
+   the hand-off's arm difference at 96 (seven less six): +0.207 to +0.230
+
+3. the share s2 and the sum of the band weights, run by run, at 96 per combination (stored cells)
+   C64f (64 back, as built): 8 runs; s2 mean 0.0633, sd over runs 0.0042, range 0.0572 to 0.0692; sum of weights mean 0.431, sd 0.030
+   B64l (64 back, lever): 8 runs; s2 mean 0.0653, sd over runs 0.0053, range 0.0557 to 0.0717; sum of weights mean 0.445, sd 0.038
+   C128d (128 back, as built): 6 runs; s2 mean 0.0575, sd over runs 0.0042, range 0.0526 to 0.0639; sum of weights mean 0.400, sd 0.027
+   C128L (128 back, lever): 2 runs; s2 mean 0.0602, sd over runs 0.0013, range 0.0593 to 0.0611; sum of weights mean 0.421, sd 0.014

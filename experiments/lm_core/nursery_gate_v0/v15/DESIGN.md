@@ -30632,3 +30632,108 @@ match and margin; the number of context homes inside a target's 11.215 family, b
 outside charge is a measurement on 1,536 onsets a run, so it cannot certify a rate below about 0.002. The low-key
 condition rests on the right home standing at neutral gain or above, which is measured here and not derived. No
 certificate is measured on pacemaker organisms. The lever is not in this test.
+
+## 11.270 THE 256-BACK RUNG (preregistered 08:51, 2026-11-15, before any of its runs exists): six bands against seven on the lever organism, seeds 1301 to 1304; the hand-off says the six-band reading loses its share at this octave and a seventh band gives it back; the lines are on the share, band by band, and on the paired difference in accuracy
+
+**Michael, 2026-11-15:** "Yes let's run 256 as well." 11.266 wrote down what the hand-off says about 256 back
+before any such run and called for a rung with two arms. This entry fixes it. Its driver and judge are committed in
+a later entry, also before any run.
+
+**Why two arms.** Between 16 and 128 back the two forms of the depth law agree (11.266). The power law
+(`DepthLaw.budget_scaling`, exponent 0.236) is a law in depth alone. The hand-off (`BandHandoff.band_budget`) says
+the cost follows the number of bands: with six bands the band inside the window at 256 back is the last one and the
+band before it has left, so the share falls; with a seventh band the share comes back. Two organisms at one depth
+that differ only in the number of bands separate the two forms without any anchor.
+
+**Why the lever organism.** 11.268: the lever is the default configuration, and as built the filler keys wear with
+depth (0.15 to 0.21 of searches accepted nothing over 96 to 120 at 128 back). At 256 back that would be a second
+cost of depth, mixed into the one under test.
+
+**What is run.** Eight runs at 256 back (K 8, T 2, the 16-filler vocabulary, 128 registers, noise path 0), to 120
+per combination with a checkpoint at 96, with the trained organism and the read certificate:
+- `S6_256_s`: the ladder's configuration plus `write_keys: "none"` (six bands, 768 bank units);
+- `S7_256_s`: the same plus `bank_bells: 7, bank: 896` (a seventh band at a third of the sixth's rate, 128 units).
+Seeds 1301 to 1304: the first four of the fresh-seed leg, fixed here before that leg is read. They run from the
+rung's snapshot, `run-e26a50dc3`, which ran every 128-back organism and the lever's confirmation. There is no
+checkpoint at 48: at this depth an evaluation costs about six hours and the accuracy at 48 is near the floor. A
+128-back run took 19.7 hours with three evaluations, so I forecast 34 to 38 hours for the eight.
+
+**Fixed inputs** (`studies/d1270_rung256/prereg_256.py`, output `prereg_256.out`; stored, judged runs only).
+- The shared curve: accuracy = 0.25 + 0.75 / (1 + 2^(−k (log2 P − c))), k 3.252.
+- Each seed's lever anchor at 64 back (`B64l_s`, 11.244), fitted to its accuracies at 96 and 120: shifts 6.116,
+  6.317, 6.505, 6.278 (mean 6.304).
+- The share over runs in stored cells at 96: standard deviation 0.004 to 0.005 (64 back as built 0.0633, lever
+  0.0653; 128 back as built 0.0575, lever 0.0602 on two runs).
+
+**What each form says** (cell means over the four seeds, each seed's anchor plus the step from 64 back).
+
+| form | step, log2 of the budget | at 96 | at 120 |
+|---|---|---|---|
+| no cost past 64 back | 0 | 0.738 | 0.843 |
+| the power law, either arm | +0.472 | 0.547 | 0.679 |
+| the hand-off, six bands | +0.90 to +0.98 | 0.38 to 0.40 | 0.48 to 0.51 |
+| the hand-off, seven bands | +0.316 | 0.611 | 0.740 |
+
+The hand-off's difference between the arms: +0.21 to +0.23 at 96 and +0.23 to +0.26 at 120. For the share (11.266,
+from the measured curve): six bands 0.035, with band 5 at z = 0.525 carrying a weight near 0.22 and band 4 at
+z = 1.57 near zero; seven bands 0.054, with the new band at z = 0.175 carrying a weight near 0.20. The seven-band
+anchor is the six-band one: the model puts a seventh band's cost at 64 back at about 5% of the share.
+
+**Controls** (the driver stops at the first that fails; the lines are then not read).
+- R-C0: the arms are the ladder's configuration plus exactly the stated keys. R-C1c: the probe and certificate
+  code are the ladder's, byte for byte. R-C1: bit identity at 4 back, as built, against the ladder's snapshot.
+- L-C2: the static check of the lever on this snapshot (one write under "none" leaves the key rows alone).
+- R-C2: a 256-back smoke of each arm with the certificate completes and records its arm and depth.
+- B-C0: in the seven-band smoke the bank has 896 units in seven bands of 128; the first six rates are the six-band
+  organism's and the seventh is a third of the sixth; the reading has 896 values.
+- SH-C1: the share reader (`share.py`) reproduces 11.266's stored numbers for C64f and C128d.
+- F-C0: no file of this rung exists outside its folder, no other driver is alive, the machine is empty.
+
+**Lines** (the judge, run once after the final line; s² and the band weights are read at 96 from the checkpoint's
+evaluation, as 11.266 read them; means are over an arm's valid runs).
+
+| line | asked | the hand-off's value |
+|---|---|---|
+| V256 | at least 3 of the 4 runs of each arm valid at 96 and 120 (slots ≤ 120, nulls ≤ 0.35, contexts and fillers ≥ 0.95). An invalid run is dropped from every statistic and named; a seed counts in a paired line only if valid in both arms. | |
+| H-BOUND, PHYSICS | on every run: the largest answer column ≤ 2 at 96, at 120 and in the certificate, and the bound acted; `judge_c6s.py` passes | |
+| WEAR | on every run, at most 0.01 of the searches accept nothing over 96 to 120 | under 0.001 |
+| **SHARE-6** | the six-band arm's mean s² is between 0.026 and 0.044 | 0.035 |
+| **SHARE-7** | the seven-band arm's mean s² is between 0.045 and 0.066 | 0.054 |
+| **BAND-6** | six-band arm: band 5's mean weight between 0.15 and 0.30; the weights of bands 0 to 4 sum to at most 0.03 | 0.22; 0.01 |
+| **BAND-7** | seven-band arm: band 6's mean weight at least 0.12 and its share of the reading's power between 0.10 and 0.19; s²(seven) above s²(six) on every paired seed; the ratio of the arms' mean s² at least 1.25 | 0.20; 0.14; 1.54 |
+| **ARM-ACC** | the paired difference in accuracy at 120, seven bands less six, has a mean whose one-sided 95% lower limit is above 0 (t = 2.353 for four pairs, 2.920 for three) | +0.23 to +0.26 |
+
+**Described, no line.** Each run's shift and the arms' levels against the table (the anchor is two octaves away:
+with four seeds its noise is about 0.1 in accuracy, too wide to tell the power law's 0.679 from the hand-off's 0.49
+by a line). The same levels against each seed's as-built 128-back run of the fresh-seed leg. The certified share.
+Slots in use. The share at 120.
+
+**My expectations, before any run.**
+- Every control holds. V256, H-BOUND, PHYSICS and WEAR hold.
+- SHARE-6 holds, toward its upper half (0.034 to 0.042): the lever's share ran 3% to 5% above as built.
+- SHARE-7 and BAND-7 hold, but this is where I am least sure (60%): no organism has run with seven bands. Equal band
+  power for the new band is an assumption, and its slow average takes thousands of presentations to settle.
+- BAND-6 holds.
+- ARM-ACC holds if BAND-7 does; I expect a difference of +0.10 to +0.25.
+- The six-band arm's mean at 120 between 0.45 and 0.62.
+
+**What each outcome allows.**
+- All five bold lines hold (with the controls and the first three): "One octave past the range where the two forms
+  agree, the reading's share fell as the band hand-off says and a seventh band restored it, on four fresh seeds." The
+  depth law's form is then the band law: the budget follows the number of bands, one band a factor of 3. The power
+  law remains a fit on 16 to 128 back.
+- SHARE-6 fails high (above 0.044): the share did not fall as the hand-off says; the window is wider than measured.
+  The hand-off's prediction is refuted at this octave and the power law stands for six bands.
+- SHARE-6 holds and BAND-7 fails: the cost at the bank's edge is real but a new band does not carry context as
+  built (unequal power, or a slow average that never settles). The law's "add a band" clause is not earned.
+- The share lines hold and ARM-ACC fails: the share is not what limits learning at this depth. H1 of DepthLaw (the
+  rate follows the share) fails here.
+- Any of the first four lines fails: nothing is concluded about the forms.
+
+**What this cannot show.** Four seeds, one noise path a seed, development of a prediction written two days before.
+A second difference between the arms cannot be removed: the seven-band bank has 128 more units. BAND-7 asks that
+the gain sit in the new band's own between-context share; a bank of 896 units at six rates would be the matched
+null and needs new code. Whether the lever changes the share is measured on two runs at 128 back only. The levels
+rest on anchors two octaves away. The physics audit does not look at the number of bands.
+
+**When.** After the fresh-seed leg's read and the K = 32 retest (11.269).
