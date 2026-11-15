@@ -1,0 +1,292 @@
+REFERENCE (the bridge's six exact runs): means at 96 0.869 (asked 0.869), at 160 0.987 (asked 0.987), at 256 0.993 (asked 0.993); K = 32 targets 1401 1.000 (asked 1.000), 1402 0.996 (asked 0.996), 1403 0.998 (asked 0.998), 1404 0.999 (asked 0.999): reproduced
+P-C0 (the configurations: ladder byte for byte; exact, PM64 and the twin each + exactly one key): holds
+P-C1 (A_old = A_new, E_old = E_new bit for bit; the probe and certificate code is the ladder's byte for byte): holds
+P-C2 (S_twin = E_new bit for bit; left out: the pacemaker object, named in smoke/pc2.txt): holds
+P-C2b (S_pm differs from E_new in the organism's couplings): holds
+P-C3 on the short runs (S_twin, S_pm, S32_pm: the pacemaker's counts): holds
+P-C4 (the audit and the K-world measures carry over to the pacemaker): holds
+every PM run and every Gate life is the bridge's run plus exactly the pacemaker key 64 (noise on, noise tag = t in the JSON and the law file): holds
+P-C3 on every PM run (gap windows timed = cycles + cut + open): holds
+P-C3 run by run (the gap identity, the units, the noise, and the identities (a) to (e); both sides printed):
+   PM32_105_t0: gap windows timed 135168; cycles completed 135168 + cut 0 + open 0 = 135168: ok
+   PM32_105_t0: the pacemaker has 64 units, noise True (asked 64, True): ok
+   PM32_105_t0: (a) begins = cycles + cut + open = trials = the trace's training presentations: 135168 + 0 + 0 = 135168  vs  trials 135168, trace presentations 135168: ok
+   PM32_105_t0: (b) cut = 0: cut 0  vs  0: ok
+   PM32_105_t0: (c) held.gap = held.race; held.recall = held.learn = 0: gap 2302, race 2302, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   PM32_105_t0: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 2302  vs  [177, 2302] (searches 135345, trials 135168, novelty_races 2125, resets 0): ok
+   PM32_105_t0: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 143  vs  133287 + 2024 - 135168 = 143: ok
+   PM32_105_t1: gap windows timed 135168; cycles completed 135168 + cut 0 + open 0 = 135168: ok
+   PM32_105_t1: the pacemaker has 64 units, noise True (asked 64, True): ok
+   PM32_105_t1: (a) begins = cycles + cut + open = trials = the trace's training presentations: 135168 + 0 + 0 = 135168  vs  trials 135168, trace presentations 135168: ok
+   PM32_105_t1: (b) cut = 0: cut 0  vs  0: ok
+   PM32_105_t1: (c) held.gap = held.race; held.recall = held.learn = 0: gap 4222, race 4222, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   PM32_105_t1: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 4222  vs  [119, 4222] (searches 135287, trials 135168, novelty_races 4103, resets 0): ok
+   PM32_105_t1: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 103  vs  131242 + 4029 - 135168 = 103: ok
+   PM32_105_t2: gap windows timed 135168; cycles completed 135168 + cut 0 + open 0 = 135168: ok
+   PM32_105_t2: the pacemaker has 64 units, noise True (asked 64, True): ok
+   PM32_105_t2: (a) begins = cycles + cut + open = trials = the trace's training presentations: 135168 + 0 + 0 = 135168  vs  trials 135168, trace presentations 135168: ok
+   PM32_105_t2: (b) cut = 0: cut 0  vs  0: ok
+   PM32_105_t2: (c) held.gap = held.race; held.recall = held.learn = 0: gap 2484, race 2484, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   PM32_105_t2: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 2484  vs  [104, 2484] (searches 135272, trials 135168, novelty_races 2380, resets 0): ok
+   PM32_105_t2: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 93  vs  132953 + 2308 - 135168 = 93: ok
+   PM32_106_t0: gap windows timed 135168; cycles completed 135168 + cut 0 + open 0 = 135168: ok
+   PM32_106_t0: the pacemaker has 64 units, noise True (asked 64, True): ok
+   PM32_106_t0: (a) begins = cycles + cut + open = trials = the trace's training presentations: 135168 + 0 + 0 = 135168  vs  trials 135168, trace presentations 135168: ok
+   PM32_106_t0: (b) cut = 0: cut 0  vs  0: ok
+   PM32_106_t0: (c) held.gap = held.race; held.recall = held.learn = 0: gap 2823, race 2823, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   PM32_106_t0: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 2823  vs  [129, 2823] (searches 135297, trials 135168, novelty_races 2694, resets 0): ok
+   PM32_106_t0: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 117  vs  132660 + 2625 - 135168 = 117: ok
+   PM32_106_t1: gap windows timed 135168; cycles completed 135168 + cut 0 + open 0 = 135168: ok
+   PM32_106_t1: the pacemaker has 64 units, noise True (asked 64, True): ok
+   PM32_106_t1: (a) begins = cycles + cut + open = trials = the trace's training presentations: 135168 + 0 + 0 = 135168  vs  trials 135168, trace presentations 135168: ok
+   PM32_106_t1: (b) cut = 0: cut 0  vs  0: ok
+   PM32_106_t1: (c) held.gap = held.race; held.recall = held.learn = 0: gap 2354, race 2354, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   PM32_106_t1: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 2354  vs  [139, 2354] (searches 135307, trials 135168, novelty_races 2215, resets 0): ok
+   PM32_106_t1: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 112  vs  133154 + 2126 - 135168 = 112: ok
+   PM32_106_t2: gap windows timed 135168; cycles completed 135168 + cut 0 + open 0 = 135168: ok
+   PM32_106_t2: the pacemaker has 64 units, noise True (asked 64, True): ok
+   PM32_106_t2: (a) begins = cycles + cut + open = trials = the trace's training presentations: 135168 + 0 + 0 = 135168  vs  trials 135168, trace presentations 135168: ok
+   PM32_106_t2: (b) cut = 0: cut 0  vs  0: ok
+   PM32_106_t2: (c) held.gap = held.race; held.recall = held.learn = 0: gap 2949, race 2949, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   PM32_106_t2: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 2949  vs  [173, 2949] (searches 135341, trials 135168, novelty_races 2776, resets 0): ok
+   PM32_106_t2: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 147  vs  132638 + 2677 - 135168 = 147: ok
+   PM_K32_1401: gap windows timed 65536; cycles completed 65536 + cut 0 + open 0 = 65536: ok
+   PM_K32_1401: the pacemaker has 64 units, noise True (asked 64, True): ok
+   PM_K32_1401: (a) begins = cycles + cut + open = trials = the trace's training presentations: 65536 + 0 + 0 = 65536  vs  trials 65536, trace presentations 65536: ok
+   PM_K32_1401: (b) cut = 0: cut 0  vs  0: ok
+   PM_K32_1401: (c) held.gap = held.race; held.recall = held.learn = 0: gap 300, race 300, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   PM_K32_1401: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 300  vs  [163, 300] (searches 65699, trials 65536, novelty_races 137, resets 0): ok
+   PM_K32_1401: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 125  vs  65630 + 31 - 65536 = 125: ok
+   PM_K32_1402: gap windows timed 65536; cycles completed 65536 + cut 0 + open 0 = 65536: ok
+   PM_K32_1402: the pacemaker has 64 units, noise True (asked 64, True): ok
+   PM_K32_1402: (a) begins = cycles + cut + open = trials = the trace's training presentations: 65536 + 0 + 0 = 65536  vs  trials 65536, trace presentations 65536: ok
+   PM_K32_1402: (b) cut = 0: cut 0  vs  0: ok
+   PM_K32_1402: (c) held.gap = held.race; held.recall = held.learn = 0: gap 300, race 300, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   PM_K32_1402: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 300  vs  [175, 300] (searches 65711, trials 65536, novelty_races 125, resets 0): ok
+   PM_K32_1402: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 140  vs  65651 + 25 - 65536 = 140: ok
+   PM_K32_1403: gap windows timed 65536; cycles completed 65536 + cut 0 + open 0 = 65536: ok
+   PM_K32_1403: the pacemaker has 64 units, noise True (asked 64, True): ok
+   PM_K32_1403: (a) begins = cycles + cut + open = trials = the trace's training presentations: 65536 + 0 + 0 = 65536  vs  trials 65536, trace presentations 65536: ok
+   PM_K32_1403: (b) cut = 0: cut 0  vs  0: ok
+   PM_K32_1403: (c) held.gap = held.race; held.recall = held.learn = 0: gap 296, race 296, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   PM_K32_1403: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 296  vs  [174, 296] (searches 65710, trials 65536, novelty_races 122, resets 0): ok
+   PM_K32_1403: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 141  vs  65657 + 20 - 65536 = 141: ok
+   PM_K32_1404: gap windows timed 65536; cycles completed 65536 + cut 0 + open 0 = 65536: ok
+   PM_K32_1404: the pacemaker has 64 units, noise True (asked 64, True): ok
+   PM_K32_1404: (a) begins = cycles + cut + open = trials = the trace's training presentations: 65536 + 0 + 0 = 65536  vs  trials 65536, trace presentations 65536: ok
+   PM_K32_1404: (b) cut = 0: cut 0  vs  0: ok
+   PM_K32_1404: (c) held.gap = held.race; held.recall = held.learn = 0: gap 310, race 310, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   PM_K32_1404: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 310  vs  [175, 310] (searches 65711, trials 65536, novelty_races 135, resets 0): ok
+   PM_K32_1404: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 124  vs  65641 + 19 - 65536 = 124: ok
+VALID at 256: PM32_105_t0 ok (slots 83, nulls 0.245), PM32_105_t1 ok (slots 71, nulls 0.279), PM32_105_t2 ok (slots 73, nulls 0.258), PM32_106_t0 ok (slots 68, nulls 0.245), PM32_106_t1 ok (slots 74, nulls 0.255), PM32_106_t2 ok (slots 85, nulls 0.250): HOLDS
+H-BOUND: HOLDS
+P-LEARN (accuracy by checkpoint; the pacemaker's six against the exact cycle's six)
+   PM32_105_t0: 24 0.331  48 0.419  96 0.760  160 0.943  256 0.990
+   PM32_105_t1: 24 0.271  48 0.521  96 0.888  160 0.987  256 0.997
+   PM32_105_t2: 24 0.372  48 0.440  96 0.893  160 0.992  256 0.992
+   PM32_106_t0: 24 0.276  48 0.352  96 0.867  160 0.956  256 0.990
+   PM32_106_t1: 24 0.383  48 0.391  96 0.846  160 0.995  256 0.995
+   PM32_106_t2: 24 0.268  48 0.302  96 0.617  160 0.898  256 0.974
+   BE32_105_t0: 24 0.263  48 0.552  96 0.982  160 0.990  256 0.995
+   BE32_105_t1: 24 0.266  48 0.500  96 0.763  160 0.969  256 0.995
+   BE32_105_t2: 24 0.344  48 0.414  96 0.831  160 0.992  256 0.992
+   BE32_106_t0: 24 0.263  48 0.607  96 0.878  160 0.990  256 0.995
+   BE32_106_t1: 24 0.229  48 0.706  96 0.888  160 0.997  256 0.987
+   BE32_106_t2: 24 0.266  48 0.503  96 0.872  160 0.984  256 0.992
+   at 96: pacemaker 0.812, exact 0.869, difference -0.057 (asked at least -0.08): ok
+   at 160: pacemaker 0.962, exact 0.987, difference -0.025 (asked at least -0.03): ok
+   at 256: pacemaker 0.990, exact 0.993, difference -0.003 (asked at least -0.03): ok
+   P-LEARN HOLDS
+P-HOLD (accuracy at 256 minus at 160, asked at least -0.03 on each run): PM32_105_t0 +0.047, PM32_105_t1 +0.010, PM32_105_t2 +0.000, PM32_106_t0 +0.034, PM32_106_t1 +0.000, PM32_106_t2 +0.076: HOLDS
+P-GATE: 20 of 20 rung lines pass (R1-R5 on seeds 101-104): HOLDS
+   R1: 1/1 seeds pass -> PASSES (all seeds)
+   R2: 1/1 seeds pass -> PASSES (all seeds)
+   R3: 1/1 seeds pass -> PASSES (all seeds)
+   R4: 1/1 seeds pass -> PASSES (all seeds)
+   R5: 1/1 seeds pass -> PASSES (all seeds)
+   R1: 1/1 seeds pass -> PASSES (all seeds)
+   R2: 1/1 seeds pass -> PASSES (all seeds)
+   R3: 1/1 seeds pass -> PASSES (all seeds)
+   R4: 1/1 seeds pass -> PASSES (all seeds)
+   R5: 1/1 seeds pass -> PASSES (all seeds)
+   R1: 1/1 seeds pass -> PASSES (all seeds)
+   R2: 1/1 seeds pass -> PASSES (all seeds)
+   R3: 1/1 seeds pass -> PASSES (all seeds)
+   R4: 1/1 seeds pass -> PASSES (all seeds)
+   R5: 1/1 seeds pass -> PASSES (all seeds)
+   R1: 1/1 seeds pass -> PASSES (all seeds)
+   R2: 1/1 seeds pass -> PASSES (all seeds)
+   R3: 1/1 seeds pass -> PASSES (all seeds)
+   R4: 1/1 seeds pass -> PASSES (all seeds)
+   R5: 1/1 seeds pass -> PASSES (all seeds)
+P-K32 (the K = 32 world under the pacemaker; judge_pg.py's table, then each run against the exact arm)
+   | run | valid | target | nulls | contexts | PG-OUT | max in use (of R) | PG-CAP | q | n_W | P(lead>=3/20) | bound | PG-RACE | family price | memories per target | homes per unit |
+   |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+   | PM_K32_1401.json | True | 1.000 | 0.242, 0.251 | 0.995 | True | 83 (128) | True | 1.000 | 17.6 | 0.625 | 0.621 | False | 0.0036 | {'32': 15, '33': 20} | [9, 6, 4, 4, 4, 3, 3, 2] |
+   | PM_K32_1402.json | True | 1.000 | 0.257, 0.250 | 0.999 | True | 82 (128) | True | 1.000 | 16.9 | 0.625 | 0.622 | False | 0.0034 | {'32': 17, '33': 16} | [8, 7, 4, 3, 3, 3, 3, 2] |
+   | PM_K32_1403.json | True | 1.000 | 0.253, 0.251 | 0.999 | True | 85 (128) | True | 1.000 | 16.9 | 1.000 | 0.997 | True | 0.0034 | {'32': 14, '33': 15} | [5, 4, 4, 4, 4, 3, 3, 2] |
+   | PM_K32_1404.json | True | 1.000 | 0.261, 0.241 | 1.000 | True | 85 (128) | True | 1.000 | 16.9 | 0.625 | 0.622 | False | 0.0034 | {'32': 18, '33': 12} | [5, 5, 5, 4, 4, 3, 3, 1] |
+   PG-RACE on 1 of 4; THE PHYSICS GATE FAILS
+   seed 1401: pacemaker 1.000, exact 1.000, asked at least 0.950: ok
+   seed 1402: pacemaker 1.000, exact 0.996, asked at least 0.946: ok
+   seed 1403: pacemaker 1.000, exact 0.998, asked at least 0.948: ok
+   seed 1404: pacemaker 1.000, exact 0.999, asked at least 0.949: ok
+   P-K32 FAILS
+PHYSICS (judge_c6s.py on the six 32-back runs and the four K = 32 runs; the Gate's lives by the same audit)
+   Gate life 101: forms ok; in use: 1930 checks, no mismatch
+   Gate life 102: forms ok; in use: 1930 checks, no mismatch
+   Gate life 103: forms ok; in use: 1930 checks, no mismatch
+   Gate life 104: forms ok; in use: 1930 checks, no mismatch
+   32-back runs pass, K = 32 runs pass, Gate lives pass: PASSES
+SUMMARY: VALID holds, H-BOUND holds, P-LEARN holds, P-HOLD holds, P-GATE holds, P-K32 FAILS, PHYSICS holds
+THE TEST DOES NOT HOLD: P-K32 fail
+Described, no line
+   paired by seed and noise path against the exact cycle's runs (the paths' noise is not the same noise once the cycle's timing differs): pacemaker minus exact
+   seed 105 path 0: 24 +0.068  48 -0.133  96 -0.221  160 -0.047  256 -0.005
+   seed 105 path 1: 24 +0.005  48 +0.021  96 +0.125  160 +0.018  256 +0.003
+   seed 105 path 2: 24 +0.029  48 +0.026  96 +0.062  160 +0.000  256 +0.000
+   seed 106 path 0: 24 +0.013  48 -0.255  96 -0.010  160 -0.034  256 -0.005
+   seed 106 path 1: 24 +0.154  48 -0.315  96 -0.042  160 -0.003  256 +0.008
+   seed 106 path 2: 24 +0.003  48 -0.201  96 -0.255  160 -0.086  256 -0.018
+   the difference of the six-run means (pacemaker minus exact) with the standard error of that difference from the two six-run spreads (sample sd / sqrt 6 each), and the difference in units of it:
+   at 24: difference +0.0451, standard error 0.0265, difference / standard error +1.71; the exact six lie 0.229 to 0.344, the pacemaker six 0.268 to 0.383
+   at 48: difference -0.1428, standard error 0.0514, difference / standard error -2.78; the exact six lie 0.414 to 0.706, the pacemaker six 0.302 to 0.521
+   at 96: difference -0.0569, standard error 0.0526, difference / standard error -1.08; the exact six lie 0.763 to 0.982, the pacemaker six 0.617 to 0.893
+   at 160: difference -0.0252, standard error 0.0159, difference / standard error -1.59; the exact six lie 0.969 to 0.997, the pacemaker six 0.898 to 0.995
+   at 256: difference -0.0030, standard error 0.0036, difference / standard error -0.85; the exact six lie 0.987 to 0.995, the pacemaker six 0.974 to 0.997
+   no certificate is measured on pacemaker organisms in this test (the frozen certificate cannot replay a pacemaker's evaluation); the exact arm's certified shares are in the bridge's own judge_lines.txt
+   PM32_105_t0: slots in use 83, memories per target {'8': 16, '9': 14}, hours to 256 12.90
+   PM32_105_t1: slots in use 71, memories per target {'8': 9, '9': 15}, hours to 256 12.79
+   PM32_105_t2: slots in use 73, memories per target {'8': 12, '9': 12}, hours to 256 12.69
+   PM32_106_t0: slots in use 68, memories per target {'8': 11, '9': 14}, hours to 256 12.75
+   PM32_106_t1: slots in use 74, memories per target {'8': 12, '9': 10}, hours to 256 12.77
+   PM32_106_t2: slots in use 85, memories per target {'8': 11, '9': 15}, hours to 256 12.86
+   BE32_105_t0: slots in use 62, memories per target {'8': 12, '9': 7}, hours to 256 12.51
+   BE32_105_t1: slots in use 83, memories per target {'8': 14, '9': 11}, hours to 256 12.70
+   BE32_105_t2: slots in use 75, memories per target {'8': 15, '9': 13}, hours to 256 12.68
+   BE32_106_t0: slots in use 69, memories per target {'8': 10, '9': 13}, hours to 256 12.61
+   BE32_106_t1: slots in use 64, memories per target {'8': 11, '9': 15}, hours to 256 12.53
+   BE32_106_t2: slots in use 72, memories per target {'8': 14, '9': 15}, hours to 256 12.59
+   hours to 256, mean of six: pacemaker 12.79, exact 12.60, ratio 1.015 (11.256 expected 1.02 to 1.10; wall time, not a clean measure)
+   the pacemaker's own report on every run (steps; the formula is 11.236's, sqrt(2 D / (omega^2 tau)), D = TEMP / N):
+   PM32_105_t0: units 64, noise True, cycles 135168, cut 0, open False, floored 0, held {'gap': 2302, 'race': 2302, 'tune': 143}; trials 135168, trace presentations 135168, begins 135168
+      gap                    n 135168  mean    100.0 (as built   100, +0.03%)  cv 0.2237 (formula 0.2202, +1.6%)
+      race                   n 135168  mean    800.0 (as built   800, -0.00%)  cv 0.0794 (formula 0.0778, +1.9%)
+      race, recorded end     n 135168  mean    200.0 (as built   200, -0.01%)  cv 0.1589 (formula 0.1557, +2.1%)
+      tune                   n 135168  mean    200.0 (as built   200, -0.02%)  cv 0.1591 (formula 0.1557, +2.2%)
+      recall                 n 135168  mean    800.1 (as built   800, +0.01%)  cv 0.0793 (formula 0.0778, +1.8%)
+      recall, recorded end   n 135168  mean    199.9 (as built   200, -0.03%)  cv 0.1586 (formula 0.1557, +1.8%)
+      learn                  n 270336  mean    800.0 (as built   800, -0.00%)  cv 0.0792 (formula 0.0778, +1.7%)
+      learn, recorded end    n 270336  mean    200.1 (as built   200, +0.06%)  cv 0.1583 (formula 0.1557, +1.7%)
+      cycle                  n 135168  mean   3500.0 (as built  3500, +0.00%)  cv 0.0379 (formula 0.0372, +1.9%)
+      held share (held windows over windows asked, by window): gap 2302/137470 (1.7%), race 2302/137470 (1.7%), tune 143/135311 (0.1%), recall 0/135168 (0.0%), learn 0/270336 (0.0%)
+      the learning run's stretch before its recorded end: mean 599.9 steps (derived); the share of learning windows whose stretch was under 495 steps is not available: the report keeps n, mean and cv per window label, not the lengths
+   PM32_105_t1: units 64, noise True, cycles 135168, cut 0, open False, floored 0, held {'gap': 4222, 'race': 4222, 'tune': 103}; trials 135168, trace presentations 135168, begins 135168
+      gap                    n 135168  mean    100.1 (as built   100, +0.09%)  cv 0.2240 (formula 0.2202, +1.7%)
+      race                   n 135168  mean    800.2 (as built   800, +0.03%)  cv 0.0793 (formula 0.0778, +1.9%)
+      race, recorded end     n 135168  mean    200.2 (as built   200, +0.09%)  cv 0.1583 (formula 0.1557, +1.7%)
+      tune                   n 135168  mean    200.0 (as built   200, -0.01%)  cv 0.1582 (formula 0.1557, +1.6%)
+      recall                 n 135168  mean    799.9 (as built   800, -0.01%)  cv 0.0792 (formula 0.0778, +1.7%)
+      recall, recorded end   n 135168  mean    199.9 (as built   200, -0.03%)  cv 0.1583 (formula 0.1557, +1.6%)
+      learn                  n 270336  mean    800.1 (as built   800, +0.01%)  cv 0.0791 (formula 0.0778, +1.6%)
+      learn, recorded end    n 270336  mean    200.0 (as built   200, +0.02%)  cv 0.1585 (formula 0.1557, +1.8%)
+      cycle                  n 135168  mean   3500.4 (as built  3500, +0.01%)  cv 0.0379 (formula 0.0372, +1.7%)
+      held share (held windows over windows asked, by window): gap 4222/139390 (3.0%), race 4222/139390 (3.0%), tune 103/135271 (0.1%), recall 0/135168 (0.0%), learn 0/270336 (0.0%)
+      the learning run's stretch before its recorded end: mean 600.0 steps (derived); the share of learning windows whose stretch was under 495 steps is not available: the report keeps n, mean and cv per window label, not the lengths
+   PM32_105_t2: units 64, noise True, cycles 135168, cut 0, open False, floored 0, held {'gap': 2484, 'race': 2484, 'tune': 93}; trials 135168, trace presentations 135168, begins 135168
+      gap                    n 135168  mean    100.0 (as built   100, -0.02%)  cv 0.2233 (formula 0.2202, +1.4%)
+      race                   n 135168  mean    800.1 (as built   800, +0.01%)  cv 0.0790 (formula 0.0778, +1.5%)
+      race, recorded end     n 135168  mean    200.0 (as built   200, +0.00%)  cv 0.1582 (formula 0.1557, +1.6%)
+      tune                   n 135168  mean    200.1 (as built   200, +0.05%)  cv 0.1585 (formula 0.1557, +1.8%)
+      recall                 n 135168  mean    800.3 (as built   800, +0.03%)  cv 0.0793 (formula 0.0778, +1.9%)
+      recall, recorded end   n 135168  mean    200.0 (as built   200, +0.00%)  cv 0.1582 (formula 0.1557, +1.6%)
+      learn                  n 270336  mean    800.0 (as built   800, -0.01%)  cv 0.0792 (formula 0.0778, +1.8%)
+      learn, recorded end    n 270336  mean    200.1 (as built   200, +0.05%)  cv 0.1585 (formula 0.1557, +1.8%)
+      cycle                  n 135168  mean   3500.3 (as built  3500, +0.01%)  cv 0.0379 (formula 0.0372, +1.7%)
+      held share (held windows over windows asked, by window): gap 2484/137652 (1.8%), race 2484/137652 (1.8%), tune 93/135261 (0.1%), recall 0/135168 (0.0%), learn 0/270336 (0.0%)
+      the learning run's stretch before its recorded end: mean 599.9 steps (derived); the share of learning windows whose stretch was under 495 steps is not available: the report keeps n, mean and cv per window label, not the lengths
+   PM32_106_t0: units 64, noise True, cycles 135168, cut 0, open False, floored 0, held {'gap': 2823, 'race': 2823, 'tune': 117}; trials 135168, trace presentations 135168, begins 135168
+      gap                    n 135168  mean     99.9 (as built   100, -0.06%)  cv 0.2236 (formula 0.2202, +1.5%)
+      race                   n 135168  mean    799.8 (as built   800, -0.02%)  cv 0.0794 (formula 0.0778, +2.0%)
+      race, recorded end     n 135168  mean    199.9 (as built   200, -0.03%)  cv 0.1578 (formula 0.1557, +1.4%)
+      tune                   n 135168  mean    199.9 (as built   200, -0.06%)  cv 0.1581 (formula 0.1557, +1.5%)
+      recall                 n 135168  mean    799.8 (as built   800, -0.03%)  cv 0.0794 (formula 0.0778, +2.0%)
+      recall, recorded end   n 135168  mean    199.9 (as built   200, -0.05%)  cv 0.1584 (formula 0.1557, +1.7%)
+      learn                  n 270336  mean    800.1 (as built   800, +0.01%)  cv 0.0793 (formula 0.0778, +1.9%)
+      learn, recorded end    n 270336  mean    200.0 (as built   200, -0.02%)  cv 0.1584 (formula 0.1557, +1.7%)
+      cycle                  n 135168  mean   3499.6 (as built  3500, -0.01%)  cv 0.0379 (formula 0.0372, +1.9%)
+      held share (held windows over windows asked, by window): gap 2823/137991 (2.0%), race 2823/137991 (2.0%), tune 117/135285 (0.1%), recall 0/135168 (0.0%), learn 0/270336 (0.0%)
+      the learning run's stretch before its recorded end: mean 600.1 steps (derived); the share of learning windows whose stretch was under 495 steps is not available: the report keeps n, mean and cv per window label, not the lengths
+   PM32_106_t1: units 64, noise True, cycles 135168, cut 0, open False, floored 0, held {'gap': 2354, 'race': 2354, 'tune': 112}; trials 135168, trace presentations 135168, begins 135168
+      gap                    n 135168  mean    100.0 (as built   100, -0.05%)  cv 0.2241 (formula 0.2202, +1.8%)
+      race                   n 135168  mean    799.9 (as built   800, -0.01%)  cv 0.0790 (formula 0.0778, +1.4%)
+      race, recorded end     n 135168  mean    200.0 (as built   200, +0.00%)  cv 0.1579 (formula 0.1557, +1.4%)
+      tune                   n 135168  mean    200.0 (as built   200, -0.01%)  cv 0.1583 (formula 0.1557, +1.7%)
+      recall                 n 135168  mean    800.0 (as built   800, +0.01%)  cv 0.0790 (formula 0.0778, +1.4%)
+      recall, recorded end   n 135168  mean    199.9 (as built   200, -0.05%)  cv 0.1578 (formula 0.1557, +1.3%)
+      learn                  n 270336  mean    800.0 (as built   800, +0.00%)  cv 0.0791 (formula 0.0778, +1.6%)
+      learn, recorded end    n 270336  mean    200.0 (as built   200, -0.02%)  cv 0.1583 (formula 0.1557, +1.7%)
+      cycle                  n 135168  mean   3499.9 (as built  3500, -0.00%)  cv 0.0379 (formula 0.0372, +1.7%)
+      held share (held windows over windows asked, by window): gap 2354/137522 (1.7%), race 2354/137522 (1.7%), tune 112/135280 (0.1%), recall 0/135168 (0.0%), learn 0/270336 (0.0%)
+      the learning run's stretch before its recorded end: mean 600.0 steps (derived); the share of learning windows whose stretch was under 495 steps is not available: the report keeps n, mean and cv per window label, not the lengths
+   PM32_106_t2: units 64, noise True, cycles 135168, cut 0, open False, floored 0, held {'gap': 2949, 'race': 2949, 'tune': 147}; trials 135168, trace presentations 135168, begins 135168
+      gap                    n 135168  mean    100.1 (as built   100, +0.08%)  cv 0.2246 (formula 0.2202, +2.0%)
+      race                   n 135168  mean    800.2 (as built   800, +0.02%)  cv 0.0794 (formula 0.0778, +2.0%)
+      race, recorded end     n 135168  mean    200.0 (as built   200, +0.02%)  cv 0.1585 (formula 0.1557, +1.8%)
+      tune                   n 135168  mean    200.1 (as built   200, +0.04%)  cv 0.1578 (formula 0.1557, +1.3%)
+      recall                 n 135168  mean    799.5 (as built   800, -0.06%)  cv 0.0791 (formula 0.0778, +1.6%)
+      recall, recorded end   n 135168  mean    199.9 (as built   200, -0.07%)  cv 0.1581 (formula 0.1557, +1.6%)
+      learn                  n 270336  mean    799.9 (as built   800, -0.01%)  cv 0.0791 (formula 0.0778, +1.6%)
+      learn, recorded end    n 270336  mean    200.0 (as built   200, -0.02%)  cv 0.1584 (formula 0.1557, +1.8%)
+      cycle                  n 135168  mean   3499.6 (as built  3500, -0.01%)  cv 0.0378 (formula 0.0372, +1.6%)
+      held share (held windows over windows asked, by window): gap 2949/138117 (2.1%), race 2949/138117 (2.1%), tune 147/135315 (0.1%), recall 0/135168 (0.0%), learn 0/270336 (0.0%)
+      the learning run's stretch before its recorded end: mean 599.9 steps (derived); the share of learning windows whose stretch was under 495 steps is not available: the report keeps n, mean and cv per window label, not the lengths
+   PM_K32_1401: units 64, noise True, cycles 65536, cut 0, open False, floored 0, held {'gap': 300, 'race': 300, 'tune': 125}; trials 65536, trace presentations 65536, begins 65536
+      gap                    n  65536  mean    100.1 (as built   100, +0.15%)  cv 0.2244 (formula 0.2202, +1.9%)
+      race                   n  65536  mean    800.1 (as built   800, +0.01%)  cv 0.0791 (formula 0.0778, +1.6%)
+      race, recorded end     n  65536  mean    200.1 (as built   200, +0.06%)  cv 0.1580 (formula 0.1557, +1.5%)
+      tune                   n  65536  mean    200.2 (as built   200, +0.09%)  cv 0.1581 (formula 0.1557, +1.5%)
+      recall                 n  65536  mean    800.2 (as built   800, +0.02%)  cv 0.0788 (formula 0.0778, +1.2%)
+      recall, recorded end   n  65536  mean    200.0 (as built   200, +0.02%)  cv 0.1576 (formula 0.1557, +1.2%)
+      learn                  n 131072  mean    800.2 (as built   800, +0.02%)  cv 0.0794 (formula 0.0778, +1.9%)
+      learn, recorded end    n 131072  mean    200.1 (as built   200, +0.07%)  cv 0.1587 (formula 0.1557, +1.9%)
+      cycle                  n  65536  mean   3501.0 (as built  3500, +0.03%)  cv 0.0375 (formula 0.0372, +0.9%)
+      held share (held windows over windows asked, by window): gap 300/65836 (0.5%), race 300/65836 (0.5%), tune 125/65661 (0.2%), recall 0/65536 (0.0%), learn 0/131072 (0.0%)
+      the learning run's stretch before its recorded end: mean 600.0 steps (derived); the share of learning windows whose stretch was under 495 steps is not available: the report keeps n, mean and cv per window label, not the lengths
+   PM_K32_1402: units 64, noise True, cycles 65536, cut 0, open False, floored 0, held {'gap': 300, 'race': 300, 'tune': 140}; trials 65536, trace presentations 65536, begins 65536
+      gap                    n  65536  mean    100.1 (as built   100, +0.08%)  cv 0.2230 (formula 0.2202, +1.3%)
+      race                   n  65536  mean    800.0 (as built   800, -0.00%)  cv 0.0791 (formula 0.0778, +1.6%)
+      race, recorded end     n  65536  mean    200.1 (as built   200, +0.05%)  cv 0.1578 (formula 0.1557, +1.3%)
+      tune                   n  65536  mean    199.8 (as built   200, -0.09%)  cv 0.1588 (formula 0.1557, +2.0%)
+      recall                 n  65536  mean    799.8 (as built   800, -0.03%)  cv 0.0789 (formula 0.0778, +1.4%)
+      recall, recorded end   n  65536  mean    200.1 (as built   200, +0.03%)  cv 0.1587 (formula 0.1557, +1.9%)
+      learn                  n 131072  mean    799.9 (as built   800, -0.02%)  cv 0.0792 (formula 0.0778, +1.7%)
+      learn, recorded end    n 131072  mean    199.9 (as built   200, -0.04%)  cv 0.1581 (formula 0.1557, +1.6%)
+      cycle                  n  65536  mean   3499.4 (as built  3500, -0.02%)  cv 0.0378 (formula 0.0372, +1.5%)
+      held share (held windows over windows asked, by window): gap 300/65836 (0.5%), race 300/65836 (0.5%), tune 140/65676 (0.2%), recall 0/65536 (0.0%), learn 0/131072 (0.0%)
+      the learning run's stretch before its recorded end: mean 600.0 steps (derived); the share of learning windows whose stretch was under 495 steps is not available: the report keeps n, mean and cv per window label, not the lengths
+   PM_K32_1403: units 64, noise True, cycles 65536, cut 0, open False, floored 0, held {'gap': 296, 'race': 296, 'tune': 141}; trials 65536, trace presentations 65536, begins 65536
+      gap                    n  65536  mean    100.1 (as built   100, +0.12%)  cv 0.2242 (formula 0.2202, +1.8%)
+      race                   n  65536  mean    800.6 (as built   800, +0.08%)  cv 0.0791 (formula 0.0778, +1.6%)
+      race, recorded end     n  65536  mean    200.1 (as built   200, +0.04%)  cv 0.1584 (formula 0.1557, +1.7%)
+      tune                   n  65536  mean    199.9 (as built   200, -0.07%)  cv 0.1586 (formula 0.1557, +1.9%)
+      recall                 n  65536  mean    799.6 (as built   800, -0.04%)  cv 0.0790 (formula 0.0778, +1.5%)
+      recall, recorded end   n  65536  mean    199.8 (as built   200, -0.08%)  cv 0.1586 (formula 0.1557, +1.9%)
+      learn                  n 131072  mean    800.1 (as built   800, +0.01%)  cv 0.0794 (formula 0.0778, +2.0%)
+      learn, recorded end    n 131072  mean    200.0 (as built   200, +0.00%)  cv 0.1587 (formula 0.1557, +1.9%)
+      cycle                  n  65536  mean   3500.4 (as built  3500, +0.01%)  cv 0.0378 (formula 0.0372, +1.6%)
+      held share (held windows over windows asked, by window): gap 296/65832 (0.4%), race 296/65832 (0.4%), tune 141/65677 (0.2%), recall 0/65536 (0.0%), learn 0/131072 (0.0%)
+      the learning run's stretch before its recorded end: mean 600.1 steps (derived); the share of learning windows whose stretch was under 495 steps is not available: the report keeps n, mean and cv per window label, not the lengths
+   PM_K32_1404: units 64, noise True, cycles 65536, cut 0, open False, floored 0, held {'gap': 310, 'race': 310, 'tune': 124}; trials 65536, trace presentations 65536, begins 65536
+      gap                    n  65536  mean    100.0 (as built   100, -0.05%)  cv 0.2242 (formula 0.2202, +1.8%)
+      race                   n  65536  mean    799.6 (as built   800, -0.06%)  cv 0.0794 (formula 0.0778, +2.0%)
+      race, recorded end     n  65536  mean    199.9 (as built   200, -0.06%)  cv 0.1585 (formula 0.1557, +1.8%)
+      tune                   n  65536  mean    200.0 (as built   200, -0.01%)  cv 0.1586 (formula 0.1557, +1.9%)
+      recall                 n  65536  mean    799.9 (as built   800, -0.01%)  cv 0.0792 (formula 0.0778, +1.7%)
+      recall, recorded end   n  65536  mean    199.9 (as built   200, -0.07%)  cv 0.1582 (formula 0.1557, +1.6%)
+      learn                  n 131072  mean    800.2 (as built   800, +0.03%)  cv 0.0793 (formula 0.0778, +1.9%)
+      learn, recorded end    n 131072  mean    200.1 (as built   200, +0.05%)  cv 0.1586 (formula 0.1557, +1.8%)
+      cycle                  n  65536  mean   3499.9 (as built  3500, -0.00%)  cv 0.0379 (formula 0.0372, +1.8%)
+      held share (held windows over windows asked, by window): gap 310/65846 (0.5%), race 310/65846 (0.5%), tune 124/65660 (0.2%), recall 0/65536 (0.0%), learn 0/131072 (0.0%)
+      the learning run's stretch before its recorded end: mean 600.1 steps (derived); the share of learning windows whose stretch was under 495 steps is not available: the report keeps n, mean and cv per window label, not the lengths
+   (the physics gate's table is printed under P-K32; the Gate's own scores under P-GATE)

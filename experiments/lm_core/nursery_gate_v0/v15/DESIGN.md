@@ -30349,3 +30349,123 @@ only in its own entry).
 **Open, for Michael.** A 256-back rung with two arms, six bands against seven, would separate the two forms of the
 law and would be the first test of adding a band. It needs its own preregistration and machine time after the
 fresh-seed leg; it is not prepared.
+
+## 11.267 THE PACEMAKER TEST READ (04:30, 2026-11-15): every control holds and six of the seven lines hold; the test does not hold, because the K = 32 line fails on the physics gate's race clause (1 run of 4 where 3 were asked) while every K = 32 run answers at 1.000; a post hoc look traces the failed clause to one context's home a run, which the measure counts into a target's family
+
+**What this is.** The read of 11.256 as amended by 11.259. The driver ran from snapshot run-2573cde09, from 15:13 on
+14 November to 04:22 on 15 November, and wrote "11.256 done" with every return code 0. It was judged once, with the
+preregistered judge (`judge_1256.py lines`, 04:24). The output is `foundation-runs/d1256/judge_lines.txt`, copied to
+`studies/d1256_pacemaker_test/read/`. The reference reproduced first (0.869, 0.987, 0.993 at 96, 160, 256; K = 32
+targets 1.000, 0.996, 0.998, 0.999).
+
+**One departure from the plan, in wall time only.** On 14 November I paused two K = 32 workers (seeds 1401 and
+1402) by PID from 17:33:31 to 17:42:11 (`d1256/paused_by_lead.log`). A Lean registry job on top of the eight workers
+had saturated the machine (load 207). A paused process computes nothing and continues where it stopped, so no
+measured value depends on it. Two registry jobs and two merge gates ran beside the test that afternoon and slowed
+every worker, so the hours below are less clean than usual.
+
+**Controls.** P-C0, P-C1, P-C2, P-C2b, P-C3 and P-C4 hold. Every PM run and every Gate life is the bridge's run plus
+exactly the pacemaker key (64 units, noise on). P-C3's count identities (a) to (e) hold on all ten runs: no cycle
+was cut; held gaps equal held races (2,302 to 4,222 in 135,168 cycles at 32 back; 296 to 310 in 65,536 at K = 32);
+no recall or learning window was held.
+
+**Lines.**
+
+| line | asked | found | |
+|---|---|---|---|
+| VALID | every PM 32-back run valid at 256 | slots 68 to 85, nulls 0.245 to 0.279 | holds |
+| H-BOUND | largest answer column at most 2 at every checkpoint, and the bound acted | | holds |
+| P-LEARN | the PM mean not below the exact mean by more than 0.08, 0.03, 0.03 at 96, 160, 256 | 0.812 against 0.869 (−0.057); 0.962 against 0.987 (−0.025); 0.990 against 0.993 (−0.003) | holds |
+| P-HOLD | on each run, accuracy at 256 at least accuracy at 160 minus 0.03 | +0.000 to +0.076 | holds |
+| P-GATE | R1 to R5 on seeds 101 to 104 | 20 of 20 | holds |
+| P-K32 | `judge_pg.py` holds on the four runs; each target at least the larger of 0.90 and the exact arm's minus 0.05 | targets 1.000 on all four (exact arm 1.000, 0.996, 0.998, 0.999). VALID, PG-OUT and PG-CAP on 4 of 4. PG-RACE on 1 of 4 where at least 3 are asked: the bound is 0.621, 0.622, 0.997, 0.622 against 0.80 | FAILS |
+| PHYSICS | the audit passes on the six 32-back runs, the four K = 32 runs and the four Gate lives | passes | holds |
+
+**The test does not hold.** 11.256 fixed what this outcome means: "P-GATE or P-K32 fails: said as it is, and the
+pacemaker is not adopted for that world." So the pacemaker is not adopted for the K = 32 world on this test, and the
+sentence 11.256 allowed for a hold is not earned. The fallback at 128 units is not triggered: its condition is a
+failure of P-LEARN or P-HOLD, and both hold.
+
+**My expectations of 11.256 against the outcome.**
+- Every control holds: right.
+- P-LEARN holds: right. I expected the PM mean within 0.04 at 96 and within 0.02 at 160: wrong both times (0.057
+  and 0.025). Within 0.02 at 256: right (0.003). Leaning lower: right.
+- P-HOLD, P-GATE (20 of 20), VALID, H-BOUND, PHYSICS: right.
+- P-K32 holds with each target at least 0.98: the targets are right (all 1.000); the line is wrong. I did not
+  foresee the race clause.
+- The realized coefficients of variation 0 to 3% above the formula: right (0.9% to 2.2% over 90 window rows; the
+  realized means are within −0.09% to +0.15% of the as-built lengths).
+- Hours 1.02 to 1.10 times the exact arm's: 1.015 (12.79 h against 12.60 h), just under. Not a clean measure.
+
+**Described, no line.** Under the pacemaker learning is slower in mid-training and arrives. The difference of the
+six-run means is +0.045 at 24, −0.143 at 48 (2.8 standard errors of the difference), −0.057 at 96, −0.025 at 160 and
+−0.003 at 256. P-LEARN's margin at 160 was 0.005. The slowest run (PM32_106_t2) reads 0.617 at 96, 0.898 at 160 and
+0.974 at 256. Slots in use: 68 to 85 against 62 to 83.
+
+**A post hoc look at the failed clause** (made after the judge was read; descriptive; it changes no verdict).
+Scripts and outputs: `studies/d1256_pacemaker_test/read/k32_lead_look.py`, `k32_context_homes.py`, on the sixteen
+K = 32 runs on disk (this test's four, the bridge's four, and the eight of the lever's confirmation 11.244).
+- What the clause measures (`race_k32.py`, 11.215): P(lead) is the share of evaluation onsets where the best
+  right-class home's bar gain leads every wrong-class home of the target's family by 3/20; the bound is
+  q (P(lead) − n_W Φ(−ρ)). A target's family is every slot that won at least two of its training presentations; a
+  slot has a class only if it answered right at least once.
+- In the three failing runs P(lead) is 0.625 at leads of 0.10, 0.15 and 0.25 alike. It is 5/8: of the eight
+  (class, target) units, three have no lead at any onset and five have a full lead at every onset.
+- In each failing run the three units belong to one target, and the wrong-class home with full gain (1.40) is one
+  slot: 74 (seed 1401), 107 (1402), 49 (1404). Each is the home of a context item. It won all 1,024 presentations
+  of that context in training and is that context's home in the evaluation. It won exactly two of the target's
+  presentations, between trials 363 and 2,732 of 32,768, and answered right once, which gives it a class. It won
+  no target presentation in the second half of training and none of the 1,536 evaluation onsets.
+- Against every other wrong-class home the right home's gain is 1.40 against 0.60, in every unit of every run.
+  A right-class home wins every onset, and q is 1.
+- The same kind of slot exists without a pacemaker:
+
+| arm, seeds | context homes inside a target's family, four runs | of them with a class | PG-RACE |
+|---|---|---|---|
+| pacemaker, 1401 to 1404 | 7 (2, 2, 1, 2) | 3 | 1 of 4 |
+| exact cycle (the bridge), 1401 to 1404 | 1 | 0 | 4 of 4 |
+| as built (11.244's base), 1701 to 1704 | 3 | 1 | 3 of 4 |
+| the lever (11.244), 1701 to 1704 | 3 | 1 | 3 of 4 |
+
+  Over the sixteen runs, 15 of 128 units have no lead and 113 have a full one; all 15 trace to such a slot. The one
+  run that failed PG-RACE in each arm of the lever's confirmation (seed 1703; 11.263 recorded "3 of 4" and looked no
+  further) has the same cause: slot 87, the home of context 30.
+- A context's home has a match of +0.5 to +1.2 at every target onset, whichever context came before, so its bar
+  gain is the full 1.40 there. I have not looked at why.
+
+**Reading.**
+- The line's verdict stands: by 11.215's measure the certificate's bound is under 0.80 on three of the four
+  pacemaker runs.
+- The look says where the lead is lost. It is not lost among the target's own homes. It is lost against a context's
+  home that took two of the target's races early in training, which happens in every arm. The measure then needs a
+  coin to fall one way: one of the two stray answers has to be right. The three-of-four allowance of 11.215 absorbed
+  this as built. It did not under the pacemaker, where there were seven such slots in four runs.
+- Whether the pacemaker makes the early stray wins more common is suggested, not shown: 7 against 1 on the same
+  seeds. If the two arms had one rate, a split of eight this uneven or more has a chance near 0.035 (one-sided),
+  and nothing was predicted. One possible cause, untested: a short gap window (the gap's coefficient of variation
+  is 0.22) leaves the context's home lit at the target's onset.
+- Whether a context's home can take a target's race late is the physical question under the clause. Among these
+  slots the last stray win under the pacemaker is at trial 2,732 of 32,768. As built, one came at trial 14,914
+  (CKb_1703). Single stray wins are not counted here.
+- A race measure whose family leaves out context homes would be a new measure. `race_k32.py` is a frozen
+  instrument and is not edited. A new measure cannot be read off these runs as a confirmation: it needs its own
+  entry, written before its runs, and fresh seeds.
+
+**What this allows and does not allow.**
+- Not allowed: "the pacemaker test holds"; "the pacemaker is adopted for the K = 32 world"; "step 3 of continuous
+  operation is done".
+- Allowed, as measured: with its windows timed by a noisy clock of 64 oscillators, the stage-2 organism learned 32
+  back on the development seeds to 0.990 against 0.993 (slower in mid-training), held it, passed the Gate (20 of
+  20) and answered 32 contexts at 1.000 on four seeds; the physics audit passed on all fourteen organisms; the
+  physics gate's race clause failed on three of four runs.
+- Development seeds, one cluster size, one depth. No certificate is measured on pacemaker organisms.
+
+**Open, for Michael.**
+1. Whether the K = 32 line is retested: a new entry with a race measure that leaves context homes out of a target's
+   family, written before any run, on four fresh K = 32 seeds, pacemaker beside exact cycle. Eight runs, about four
+   hours of the machine. My recommendation is yes, after the fresh-seed leg.
+2. Whether the next step of continuous operation (an organism whose presentations are not started from outside)
+   waits for that retest. By 11.256 it does: step 3 is not done.
+
+**Next.** The fresh-seed leg at 128 back (11.255 as amended by 11.258) starts once this entry is merged, as
+Michael ordered on 13 November.
