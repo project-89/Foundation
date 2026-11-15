@@ -30787,3 +30787,72 @@ this script gives the stored annihilation steps exactly on seeds 1 to 3 (same ge
 **What this is not.** A test: nothing is claimed from three seeds whose lifetimes I had read. It fixes the measures
 and the lines for fresh seeds, which get their own entry before they run. Two dimensions, one temperature, one
 lattice size, overdamped phases.
+
+## 11.272 LEAN IN THE WAITING TIME (09:09, 2026-11-15): five files, about 2,050 lines in four from two workers and one from the lead; the band window's two hypotheses are derived for the bank as built, the lever's write keeps the ascent laws but not the entropy law, a low-key rival is priced by its key, the wear horizon is stated with and without the lever, and a dressed defect's two-term lifetime is stated as a model
+
+**What this is.** Michael, 15 November: "we should use the wait time for advancing lean." Two workers (the more
+capable model, for the mathematics) wrote four files into `foundation-runs/lean_2026-11-15`; I wrote the fifth. Each
+compiles alone against this tree with exit code 0, and I recompiled every one myself. The workers' `#print axioms`
+logs show only the three standard axioms on all 102 of their theorems. The files are committed (a1e371ed4). The
+registry and the views are not rendered yet: that job takes the machine for a quarter of an hour and waits for the
+fresh-seed leg to end. Until then the node count stands at 1,725.
+
+**`BandWindow` (a worker; 810 lines; 11.266 and 11.270).** BandHandoff took its window function as a hypothesis.
+This file derives it for the bank as built.
+- `dev_closed`: the deviation of a strike n onsets later, in closed form. The mechanism report's formula is right.
+- `crowd_mean`, `crowd_variance`, `crowd_moments`: the summed response of earlier trials' strikes, from Mathlib's
+  probability (pairwise independence, variance derived and not assumed).
+- `between_share_block`: the block's between-context share is (1 − 1/K) G/(Γ + G + V + F), with Γ any part shared by
+  all contexts.
+- `slow_edge`, `asBuiltWindow_eq_zero`: at a lag of 67 or more the weight is zero for every z above 11/10. This is
+  BandHandoff's slow-edge hypothesis, now derived. `six_band_slow_edge`: with six bands every weight is zero from
+  536 back on.
+- `window_floor`, `asBuiltWindow_ge`, `six_band_window_sum_ge`: on z in [5/24, 5/8] the deviation is at least 3/8 of
+  the strike, so the weight is at least (3/8)²/((3/8)² + Q) given a bound Q on the crowding and the fillers' power;
+  with six bands the weights sum to at least that from 16 to 304 back.
+- Not done: Q stays a hypothesis, and the derived floor is loose (about 0.08 at the fitted constants against the
+  measured 0.21 to 0.30). `band_budget` and `log_law` are not re-instantiated on the derived window.
+- The worker found three faults in the mechanism report's model, none in the canon: the crowd should enter through
+  the strike's deviation and not its excess (a rough 0.7 of the report's value for band 5 at 64 back, by hand); the
+  crowd's variance should count K homes and not K − 1; and the report sets the shared part Γ to zero without saying
+  so. These are a worker's reading and are not yet checked against the traces.
+- For 11.270: at 256 back band 4 sits at z = 1.57, past the derived edge, and band 5 at 0.525, inside the derived
+  floor's range. The rung's per-band lines test what is now a theorem of the model.
+
+**`WearHorizon` (a worker; 423 lines; 11.268).** As built the wear of a filler's key at the budget is at least a line
+in the depth (`wear_at_budget`), so every wear level is passed beyond an explicit depth, and a larger budget lowers
+that depth (`depth_cap`, `depthCap_strictAnti`). With the lever the wear is a/N, it falls with depth and budget, and
+there is no cap (`lever_no_cap`, `lever_changes_domain`). The report's "about 85 back" for a 5% share is inside the
+proved range of 81 to 90 at 16 fillers. Not proved, because the budget term is not modelled: that the lever leaves
+the budget itself unchanged.
+
+**`MaskedWrite` (a worker; 546 lines; 11.268's physics note).** The contrast write restricted to a fixed class S of
+couplings.
+- It is the gradient step of the same objective with the other couplings held fixed (`restricted_partial`), and
+  ⟨g, P_S g⟩ is the sum of g² over S (`inner_mask`).
+- FiniteNudge's ascent laws hold with the sums taken over S (`masked_nudge_ascent`, `masked_one_ascent`,
+  `masked_reward_ascent`, `masked_write_tendsto`); the masked write never climbs faster than the full one
+  (`masked_rate_le_full`), and it rests where the write vanishes on S even if it does not vanish elsewhere
+  (`masked_rate_eq_zero_iff`).
+- One law does not carry over: FiniteNudge's `entropy_scaling_nonpos`. Under a masked growth the entropy rate is
+  −cβ² Cov(u, u_S), and `masked_scaling_raises_entropy` proves a two-state case where it is positive.
+- So 11.268's sentence stands in this form: the lever's write is the same rule on a part of the couplings and keeps
+  the ascent laws. It does not keep every statement proved for the full write.
+
+**`RaceLowKey` (a worker; 275 lines; 11.269).** `drive_lead_of_low_key`: a right home with key at least k_lo and
+gain at least g_lo leads a rival with key at most k_cap, at any gain up to 7/5, by at least D₀ (k_lo g_lo − k_cap 7/5).
+`low_key_cap_iff`: that lead is at least D₀ k_lo γ exactly when k_cap ≤ (5/7) k_lo (g_lo − γ), so this is the largest
+cap: 0.355 at the neutral gain, 0.228 on the floor, 0.634 on the lift (k_lo 0.71, γ 3/20). `low_key_as_built` reuses
+the canon's flip bound of 1/2500. `order_certificate_excluded`: accuracy ≥ q (P(lead) − n_W φ − u) when the slots
+left out win with probability at most u; this is the bound `race_own.py` uses. The worker notes that the canon's
+count n_W never saw full-gain, low-key slots, and that the margin at a cap of 7/20 is thin (0.355 against 0.35).
+The retest's condition uses each run's measured keys, not the cap.
+
+**`DressedDrag` (the lead; 11.271).** A model, not a derivation from the coupling rule. A particle with bare drag γ₀
+that carries a well relaxing toward it at rate η moves under a force F at speed F/(γ₀ + κ/η) (`steady_speed`); the
+lag relaxes to its steady value at rate κ/γ₀ + η (`lag_closed`). Under drag γ a motion is the unit-drag motion run
+γ times slower for any force law (`drag_rescales_time`), so a lifetime is τ₀ + c/η with c/τ₀ = κ/γ₀ for every
+geometry (`lifetime_two_term`, `ratio_geometry_free`, `size_ratio`). 11.271's development found the two-term form
+on three seeds; whether a lattice vortex obeys the model is what the fresh-seed test asks.
+
+**Cost.** The two Lean workers used about 362,000 and 272,000 tokens.
