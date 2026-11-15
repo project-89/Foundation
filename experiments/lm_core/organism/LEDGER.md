@@ -40,6 +40,7 @@ computed primaries into the physics is that stage's own work, not a later stage'
 | the learning rule's two measurement runs (mouth nudged toward / away from the answer) | `organism._equilibrium_propagation` | inhibition held fixed during them; the write is a noisy estimate of the gradient (finite nudge, 50 samples per run) |
 | the answer: the mouth's phase pattern at the end of the recall | `organism.respond` | read by `body.read_mouth` (nearest action, any common rotation allowed) |
 | the beat's re-entry: the mouth's pattern minus the action, driven back onto the senses | `organism._routed_beat` | a drive on the senses, not a new coupling |
+| the learning write leaves the key rows alone (`write_keys: "none"`; the default configuration from DESIGN 11.268): a home's couplings with the senses change only in the tuning window, its couplings with the mouth and inside itself only in the learning write | `organism._write` | one rule for each class of coupling; the class is the bond's type, the same for every home; no record, no count, no address beyond the write's own (11.233, 11.263, 11.268). In the code it is a mask in the controller's write; the code's own default stays `"all"` so stored runs reproduce. Not a primary mechanism of any stage-2 claim so far (every line holds with and without it) |
 
 
 ## Broadcast

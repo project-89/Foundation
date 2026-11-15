@@ -30469,3 +30469,166 @@ K = 32 runs on disk (this test's four, the bridge's four, and the eight of the l
 
 **Next.** The fresh-seed leg at 128 back (11.255 as amended by 11.258) starts once this entry is merged, as
 Michael ordered on 13 November.
+
+## 11.268 MICHAEL'S RULINGS OF 15 NOVEMBER, AND THE LEVER (08:44, 2026-11-15): the push is made; the K = 32 retest, the 256-back rung and the hole test are approved; the lever becomes the default configuration; by 11.102 it is on the physics side, and it is not a primary mechanism of any stage-2 claim made so far
+
+**Michael, 2026-11-15, after 11.267** (verbatim): "Sure. Retest the failed line. Yes push. Yes let's run 256 as well.
+The level should be default I think, though I leave it for you to determine if it's physics. And yes to the hole
+test. And we should use the wait time for advancing lean." ("level": the key-write lever of 11.233.)
+
+**What follows from it.**
+- The push was made at 08:23 (origin/main = cba287772). That approval is used.
+- The pacemaker's K = 32 line is retested: 11.269.
+- The 256-back rung and the hole test each get their own entry, written before any of their runs.
+- Lean in the waiting time: started today while the fresh-seed leg (11.255) holds the machine. Nothing of it is cited
+  here before it compiles and is merged.
+
+**The lever as the default.** From this entry on the stage-2 organism for new work is FCXP0KS with
+`write_keys: "none"`. Three things stay as they are.
+- The code's default stays `"all"`. Every stored run then reproduces bit for bit and every driver's identity control
+  keeps its meaning. The default is a configuration, as "exact" is for the cycle.
+- "As built" keeps its meaning in every record: the ladder's organism, whose learning write changes all of a home's
+  couplings.
+- A test that is already preregistered, or that repeats one, keeps its organism. The retest of 11.269 runs the
+  organism of 11.256.
+
+Where the lever has not run: on cycle "exact", under the pacemaker, with seven bands, and past 128 back (at 128 back
+two runs, 11.254). Each first use carries a control or says that it has none.
+
+**Is it physics (11.102)? My determination, as Michael delegated it: yes, as a local law.**
+- *What the rule is.* Under the lever a home's couplings fall into two classes by the kind of unit they join. Its
+  couplings with the senses (the key rows) change only in the tuning window, by the trace. Its couplings with the
+  mouth and inside itself change only in the learning write, by the contrast rule. As built the key rows had two
+  writers (keys.py says so in its own comment). Under the lever every coupling has one.
+- *The ledger's test.* A mechanism is computed when the computer makes "a decision about a particular memory". The
+  lever decides nothing about a memory. It is the same for every home at every write. It is fixed by the bond's type,
+  as `allowed_bonds` is. It reads no record and keeps no count. The write's address, the lit home, is as built.
+- *Measured.* L-C3 of 11.263: in the two trained lever organisms the key rows changed at tuning windows (8,448 and
+  16,719 changes), never at a learning write and never outside both.
+- *The contrast rule on a part of the couplings* is the same rule with the other couplings held fixed. A Lean
+  statement of this is in work and is not cited as proved here.
+- *What I do not claim.* (1) In the code the lever is a mask in the controller's write, and the controller carries
+  out the write in both arms; no hardware form is claimed. (2) It is a second class of plasticity, one step away from
+  "one rule writes everything". (3) The class of the tuning rule is unchanged: its switch is a broadcast and the trace
+  is the ledger's.
+- *Is it primary?* No, for every stage-2 claim made so far. 11.102 calls a mechanism primary when a claim fails
+  without it. Every line of the stage-2 record holds as built, and 11.263 shows that every standing line holds with
+  the lever too. So the lever's class does not bear on stage 2's closure as it stands.
+- *What it does change* is the domain of the depth law. As built a filler's key wears with every hearing, and the
+  hearings by a given budget grow with the depth. At 128 back, over 96 to 120 per combination, 0.15 to 0.21 of the
+  searches accepted nothing as built, against 0.0001 to 0.0003 with the lever (11.254). The mechanism report put the
+  as-built cap near 85 back for a 5% share (`studies/d1247_rung128/sources/law_mechanism_first.md`, section 3; a
+  worker's arithmetic). This is why the 256-back rung runs on the lever organism.
+
+LEDGER.md carries the row.
+
+**What this does not settle.** Whether the lever buys accuracy at depth: at 128 back the lever pair was above as
+built by 0.094 and 0.076 at 120, on one noise path a seed, which shows nothing by 11.177. Whether the lever changes
+anything on the exact cycle or under the pacemaker.
+
+**Order on the machine, after the fresh-seed leg.** The leg's read; the K = 32 retest (about four hours); then the
+256-back rung and the hole test by their own entries.
+
+## 11.269 THE PACEMAKER'S K = 32 LINE RETESTED (preregistered 08:44, 2026-11-15, before any of its runs exists): four fresh seeds, the pacemaker beside the exact cycle, the organism of 11.256 unchanged; the race clause counts the target's own homes, charges every other slot by measurement, and asks that a slot it leaves out be far behind in drive
+
+**Why.** In 11.267 the pacemaker test did not hold: the K = 32 line failed on the physics gate's race clause (1 run
+of 4 where 3 were asked) while every run answered at 1.000. A post hoc look traced the failed clause to one kind of
+slot: a context's home that took two of a target's races early in training and was then counted into that target's
+family by 11.215's rule. Michael, 15 November: "Retest the failed line." 11.215's instruments (`race_k32.py`,
+`judge_pg.py`) are frozen and stay untouched. A changed measure is a new measure, so it gets this entry, fresh seeds
+and both arms.
+
+**What is run.** Eight runs of the stage-2 world at K = 32 (T 2, 512 per combination, traced), on seeds 1901 to
+1904, which no run has used: `RE_K32_s` on the exact cycle (the ladder's configuration plus `cycle: "exact"`) and
+`RP_K32_s` under the pacemaker (the same plus `pacemaker: 64`). No lever: this is the organism of 11.256. Every run
+executes from the pacemaker test's own snapshot, `run-2573cde09`, so the organism's code is 11.256's by construction.
+The driver, the new measure and the judge come from the snapshot of the commit that carries this entry
+(`studies/d1269_pm_retest`: `run_1269.sh`, `race_own.py`, `same_k.py`, `judge_1269.py`). Stored runs took 3.0 to 3.7
+hours each, so about four hours on eight workers. It starts after the fresh-seed leg's read.
+
+**The new measure** (`race_own.py`). It imports 11.215's bar gain, flip price and constants from `race_k32.py`
+unchanged. It differs in three places and nowhere else.
+1. *The family.* 11.215: every slot that won at least two of the target's training presentations. Here: of those,
+   only the slots that are not a context's home. A slot is a context's home when it won more context presentations
+   than target presentations in training.
+2. *The outside charge.* The certificate counts the classed homes of the family. Every other slot is charged by
+   measurement: x is the number of evaluation onsets (those with a right-class home) won by a slot that is neither a
+   right-class nor a wrong-class home of the family, and u is the one-sided 95% upper limit (Clopper-Pearson) of x
+   over those onsets. With x = 0 of 1,536, u = 0.0019.
+3. *The bound.* max(0, q (P(lead) − n_W Φ(−ρ) − u)), where 11.215 has q (P(lead) − n_W Φ(−ρ)).
+
+And one condition on what is left out, read from the trained organism's couplings (static): **LOW KEY** holds on a
+run when, for every slot x excluded from a target's family, k_own × 17/20 − k_x × 7/5 ≥ 0.71 × 3/20. Here k_x is x's
+key match with the target's cue and k_own the smallest key match among that target's counted homes (the mean over 32
+noisy presentations, generator [seed, 11269]). In words: even at the full bar gain, x is behind every counted home
+that stands at neutral gain or above by at least the drive lead the certificate asks of a 3/20 gain lead (3.35475 at
+D₀ = 31.5, `RaceOrderCertificate.order_race_as_built`). A Lean statement of both steps (`RaceLowKey`) is in work and
+is not cited as proved here; the arithmetic above is all the judge uses.
+
+Against what I told Michael ("the race measure would leave context homes out"): the measure does that. The outside
+charge and LOW KEY are added, and both can only make the clause harder to pass.
+
+**What has been read already, said plainly.** Every number of the stored, judged K-world runs, under both measures.
+- The static look (`studies/d1269_pm_retest/look/`): in the sixteen stored runs, 61 slots have wins of both kinds and
+  the smaller count is 1 to 4 against about 1,024, so "a context's home" is unambiguous there. The 14 context homes
+  inside a family match the target's cue at 0.11 to 0.23. A target's own homes match it at 0.59 to 0.72 (medians 0.69
+  to 0.71). In 15 of 32 (run, target) cells some slot outside the family has a full key on the target (up to 0.72)
+  with fewer than two wins on it; 11.215's family never counted such slots, and here the outside charge covers them.
+- The new measure on the stored runs (a trial of the tool, not a confirmation): bounds 0.989 to 0.995 on seventeen
+  runs, no outside win in 1,536 onsets on any, LOW KEY on all (margins 0.26 to 0.45 against 0.1065), and the best
+  right-class home at neutral gain or above at every counted onset. This includes the run that failed 11.215's
+  clause in its own first test (PG_K32_1402, bound 0.618 then, 0.989 here, two excluded slots).
+- The judge on stand-ins (the stored runs under this test's names, outside the runs folder): it holds; with three
+  pacemaker bounds set to 0.5 by hand it fails with "RACE-OWN on 1 of 4".
+
+**Controls** (the driver stops at the first that fails; the lines are then not read).
+- **T-C0.** The arms are the ladder's configuration plus exactly the stated keys; `run_probe.py`, `race_k32.py`,
+  `judge_pg.py` and `judge_c6s.py` are byte for byte the pacemaker test's.
+- **T-C1.** The two K-world smokes of 11.256 (seed 105, K 8, 8 per combination, exact and pacemaker), run again, are
+  11.256's bit for bit: every trace array, the trained couplings, the slots in use and every result but the clock
+  time (`same_k.py`).
+- **T-C2.** With 11.215's family rule and no charge the new tool gives the stored race blocks exactly, on twenty
+  stored runs (`stored_runs.txt`). Held when this entry was written.
+- **T-C3.** No file named with seeds 1901 to 1904 exists outside this test's folder.
+- **T-C4, teeth.** On the two smokes the new bound is under 0.80. (Stored smokes: 0.000, 0.217, 0.111. On one of
+  them 179 of 336 onsets are won by an outside slot, so the charge can bite.)
+
+**The gate under the new measure**, on one arm's four runs: 11.215's gate with the one clause replaced. VALID,
+PG-OUT and PG-CAP on every run, by `judge_pg.py`'s expressions. RACE-OWN on a run: the new bound at a gain lead of
+3/20 is at least 0.80 and LOW KEY holds. RACE-OWN on at least 3 of 4, as 11.215 asks of its own clause.
+
+**Lines** (`judge_1269.py lines`, run once after "11.269 done").
+
+| line | asked |
+|---|---|
+| T-EXACT (a control line) | the gate under the new measure holds on the exact arm. If it fails, the measure is at fault and the retest says nothing about the pacemaker. |
+| **T-K32** | the gate under the new measure holds on the pacemaker arm, and each pacemaker run's target accuracy is at least the larger of 0.90 and the exact arm's on the same seed minus 0.05 (11.256's clause) |
+| PHYSICS | `judge_c6s.py` passes on the eight runs, and P-C3's count identities (11.256) hold on the four pacemaker runs |
+
+Reported without a line: 11.215's own table (`judge_pg.py`, unedited) on both arms; each excluded slot with its key
+match and margin; the number of context homes inside a target's 11.215 family, by arm.
+
+**My expectations, before any run.**
+- Every control holds.
+- Targets at least 0.99 on all eight runs. The new bound at least 0.98 on all eight, with no outside win on any.
+  LOW KEY on all eight, with excluded keys between 0.08 and 0.25.
+- T-EXACT, T-K32 and PHYSICS hold. I put T-K32 near 85%. What could fail it: a pacemaker run whose race is poor
+  among the target's own homes; a seed where a target falls below 0.95; an excluded slot with a high key.
+- 11.215's own clause fails on one to three of the four pacemaker runs and on none or one of the four exact runs.
+- Context homes inside a 11.215 family: more under the pacemaker (four to nine in four runs) than on the exact cycle
+  (none to three). If the pacemaker's count is not the larger, the 7 against 1 of 11.267 was chance.
+
+**What each outcome allows.**
+- T-EXACT fails: nothing about the pacemaker; the measure is reworked in its own entry.
+- T-K32 holds (with T-EXACT and PHYSICS): "On four fresh seeds, by the measure of 11.269, the K = 32 world's gate
+  holds under the pacemaker." With 11.267 every line of the pacemaker test has then held once, the K = 32 line on a
+  second attempt, on other seeds and under a changed measure; that history is said with it. I read Michael's approval
+  of this retest as: then the pacemaker is adopted for the K = 32 world and step 3 of continuous operation is done.
+  If they meant otherwise they will say.
+- T-K32 fails: the pacemaker is not adopted for that world. The next work is the cause (11.267 named the short gap
+  window as one untested possibility), not another measure.
+
+**What this cannot show.** 11.256's first verdict stands as recorded. Four seeds, one cluster size, one world. The
+outside charge is a measurement on 1,536 onsets a run, so it cannot certify a rate below about 0.002. The low-key
+condition rests on the right home standing at neutral gain or above, which is measured here and not derived. No
+certificate is measured on pacemaker organisms. The lever is not in this test.

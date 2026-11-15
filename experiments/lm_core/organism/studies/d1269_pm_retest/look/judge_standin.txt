@@ -1,0 +1,88 @@
+11.269, the pacemaker's K = 32 line retested: the judge
+CONTROLS
+   T-C0: T-C0 HOLDS
+   T-C3: T-C3 HOLDS
+   T-C2: T-C2 HOLDS
+   T-C1: T-C1 HOLDS
+   T-C4: T-C4 HOLDS
+   every run records its arm, seed, K 32 and 512 per combination
+
+THE EXACT CYCLE ARM. Physics audit (judge_c6s.py) return code 0.
+11.215's own table (judge_pg.py, unedited; reported, no line here):
+   | run | valid | target | nulls | contexts | PG-OUT | max in use (of R) | PG-CAP | q | n_W | P(lead>=3/20) | bound | PG-RACE | family price | memories per target | homes per unit |
+   |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+   | BE_K32_1401.json | True | 1.000 | 0.242, 0.246 | 0.999 | True | 81 (128) | True | 1.000 | 16.9 | 1.000 | 0.997 | True | 0.0034 | {'32': 20, '33': 12} | [7, 6, 4, 4, 4, 3, 2, 2] |
+   | BE_K32_1402.json | True | 0.996 | 0.257, 0.250 | 0.999 | True | 84 (128) | True | 0.996 | 16.5 | 1.000 | 0.993 | True | 0.0033 | {'32': 18, '33': 16} | [6, 6, 5, 4, 4, 3, 3, 3] |
+   | BE_K32_1403.json | True | 0.998 | 0.252, 0.254 | 1.000 | True | 79 (128) | True | 0.998 | 16.1 | 1.000 | 0.995 | True | 0.0033 | {'32': 19, '33': 15} | [7, 6, 5, 4, 4, 3, 3, 2] |
+   | BE_K32_1404.json | True | 0.999 | 0.262, 0.240 | 0.999 | True | 81 (128) | True | 0.999 | 14.2 | 1.000 | 0.996 | True | 0.0029 | {'32': 18, '33': 14} | [7, 6, 5, 5, 3, 3, 2, 1] |
+   PG-RACE on 4 of 4; THE PHYSICS GATE HOLDS
+The gate under the new measure (race_own.py):
+| run | valid | target | nulls | contexts | PG-OUT | max in use | PG-CAP | q | n_W | P(lead>=3/20) | outside wins | charge | bound | excluded slots (key match) | LOW KEY | RACE-OWN |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RE_K32_1901.json | True | 1.000 | 0.242, 0.246 | 0.999 | True | 81 (128) | True | 1.000 | 16.9 | 1.000 | 0 of 1536 | 0.0019 | 0.995 | none | True | True |
+| RE_K32_1902.json | True | 0.996 | 0.257, 0.250 | 0.999 | True | 84 (128) | True | 0.996 | 16.5 | 1.000 | 0 of 1536 | 0.0019 | 0.991 | 124 of 33 (0.213) | True | True |
+| RE_K32_1903.json | True | 0.998 | 0.252, 0.254 | 1.000 | True | 79 (128) | True | 0.998 | 16.1 | 1.000 | 0 of 1536 | 0.0019 | 0.993 | none | True | True |
+| RE_K32_1904.json | True | 0.999 | 0.262, 0.240 | 0.999 | True | 81 (128) | True | 0.999 | 14.2 | 1.000 | 0 of 1536 | 0.0019 | 0.995 | none | True | True |
+RACE-OWN on 4 of 4; the gate under the new measure HOLDS
+
+THE PACEMAKER ARM. Physics audit (judge_c6s.py) return code 0.
+11.215's own table (judge_pg.py, unedited; reported, no line here):
+   | run | valid | target | nulls | contexts | PG-OUT | max in use (of R) | PG-CAP | q | n_W | P(lead>=3/20) | bound | PG-RACE | family price | memories per target | homes per unit |
+   |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+   | PM_K32_1401.json | True | 1.000 | 0.242, 0.251 | 0.995 | True | 83 (128) | True | 1.000 | 17.6 | 0.625 | 0.621 | False | 0.0036 | {'32': 15, '33': 20} | [9, 6, 4, 4, 4, 3, 3, 2] |
+   | PM_K32_1402.json | True | 1.000 | 0.257, 0.250 | 0.999 | True | 82 (128) | True | 1.000 | 16.9 | 0.625 | 0.622 | False | 0.0034 | {'32': 17, '33': 16} | [8, 7, 4, 3, 3, 3, 3, 2] |
+   | PM_K32_1403.json | True | 1.000 | 0.253, 0.251 | 0.999 | True | 85 (128) | True | 1.000 | 16.9 | 1.000 | 0.997 | True | 0.0034 | {'32': 14, '33': 15} | [5, 4, 4, 4, 4, 3, 3, 2] |
+   | PM_K32_1404.json | True | 1.000 | 0.261, 0.241 | 1.000 | True | 85 (128) | True | 1.000 | 16.9 | 0.625 | 0.622 | False | 0.0034 | {'32': 18, '33': 12} | [5, 5, 5, 4, 4, 3, 3, 1] |
+   PG-RACE on 1 of 4; THE PHYSICS GATE FAILS
+The gate under the new measure (race_own.py):
+| run | valid | target | nulls | contexts | PG-OUT | max in use | PG-CAP | q | n_W | P(lead>=3/20) | outside wins | charge | bound | excluded slots (key match) | LOW KEY | RACE-OWN |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RP_K32_1901.json | True | 1.000 | 0.242, 0.251 | 0.995 | True | 83 (128) | True | 1.000 | 17.2 | 1.000 | 0 of 1536 | 0.0019 | 0.995 | 25 of 33 (0.191), 74 of 33 (0.144) | True | True |
+| RP_K32_1902.json | True | 1.000 | 0.257, 0.250 | 0.999 | True | 82 (128) | True | 1.000 | 16.5 | 1.000 | 0 of 1536 | 0.0019 | 0.995 | 82 of 32 (0.098), 107 of 33 (0.192) | True | True |
+| RP_K32_1903.json | True | 1.000 | 0.253, 0.251 | 0.999 | True | 85 (128) | True | 1.000 | 16.9 | 1.000 | 0 of 1536 | 0.0019 | 0.995 | 74 of 32 (0.186) | True | True |
+| RP_K32_1904.json | True | 1.000 | 0.261, 0.241 | 1.000 | True | 85 (128) | True | 1.000 | 16.5 | 1.000 | 0 of 1536 | 0.0019 | 0.995 | 44 of 32 (0.163), 49 of 32 (0.162) | True | True |
+RACE-OWN on 4 of 4; the gate under the new measure HOLDS
+
+P-C3's count identities on the four pacemaker runs:
+   RP_K32_1901: gap windows timed 65536; cycles completed 65536 + cut 0 + open 0 = 65536: ok
+   RP_K32_1901: the pacemaker has 64 units, noise True (asked 64, True): ok
+   RP_K32_1901: (a) begins = cycles + cut + open = trials = the trace's training presentations: 65536 + 0 + 0 = 65536  vs  trials 65536, trace presentations 65536: ok
+   RP_K32_1901: (b) cut = 0: cut 0  vs  0: ok
+   RP_K32_1901: (c) held.gap = held.race; held.recall = held.learn = 0: gap 300, race 300, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   RP_K32_1901: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 300  vs  [163, 300] (searches 65699, trials 65536, novelty_races 137, resets 0): ok
+   RP_K32_1901: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 125  vs  65630 + 31 - 65536 = 125: ok
+   RP_K32_1902: gap windows timed 65536; cycles completed 65536 + cut 0 + open 0 = 65536: ok
+   RP_K32_1902: the pacemaker has 64 units, noise True (asked 64, True): ok
+   RP_K32_1902: (a) begins = cycles + cut + open = trials = the trace's training presentations: 65536 + 0 + 0 = 65536  vs  trials 65536, trace presentations 65536: ok
+   RP_K32_1902: (b) cut = 0: cut 0  vs  0: ok
+   RP_K32_1902: (c) held.gap = held.race; held.recall = held.learn = 0: gap 300, race 300, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   RP_K32_1902: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 300  vs  [175, 300] (searches 65711, trials 65536, novelty_races 125, resets 0): ok
+   RP_K32_1902: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 140  vs  65651 + 25 - 65536 = 140: ok
+   RP_K32_1903: gap windows timed 65536; cycles completed 65536 + cut 0 + open 0 = 65536: ok
+   RP_K32_1903: the pacemaker has 64 units, noise True (asked 64, True): ok
+   RP_K32_1903: (a) begins = cycles + cut + open = trials = the trace's training presentations: 65536 + 0 + 0 = 65536  vs  trials 65536, trace presentations 65536: ok
+   RP_K32_1903: (b) cut = 0: cut 0  vs  0: ok
+   RP_K32_1903: (c) held.gap = held.race; held.recall = held.learn = 0: gap 296, race 296, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   RP_K32_1903: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 296  vs  [174, 296] (searches 65710, trials 65536, novelty_races 122, resets 0): ok
+   RP_K32_1903: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 141  vs  65657 + 20 - 65536 = 141: ok
+   RP_K32_1904: gap windows timed 65536; cycles completed 65536 + cut 0 + open 0 = 65536: ok
+   RP_K32_1904: the pacemaker has 64 units, noise True (asked 64, True): ok
+   RP_K32_1904: (a) begins = cycles + cut + open = trials = the trace's training presentations: 65536 + 0 + 0 = 65536  vs  trials 65536, trace presentations 65536: ok
+   RP_K32_1904: (b) cut = 0: cut 0  vs  0: ok
+   RP_K32_1904: (c) held.gap = held.race; held.recall = held.learn = 0: gap 310, race 310, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   RP_K32_1904: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 310  vs  [175, 310] (searches 65711, trials 65536, novelty_races 135, resets 0): ok
+   RP_K32_1904: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 124  vs  65641 + 19 - 65536 = 124: ok
+
+Each pacemaker run against the exact arm on the same seed:
+   seed 1901: pacemaker 1.000, exact 1.000, asked at least 0.950: ok
+   seed 1902: pacemaker 1.000, exact 0.996, asked at least 0.946: ok
+   seed 1903: pacemaker 1.000, exact 0.998, asked at least 0.948: ok
+   seed 1904: pacemaker 1.000, exact 0.999, asked at least 0.949: ok
+
+LINES
+   T-EXACT (control line) HOLDS
+   T-K32 HOLDS
+   PHYSICS HOLDS
+
+Reported, no line: context homes inside a target's 11.215 family, four runs an arm: exact 1, pacemaker 7 (11.267: 1 and 7 on seeds 1401 to 1404).
+THE K = 32 LINE HOLDS under the pacemaker on fresh seeds, by the measure of 11.269
