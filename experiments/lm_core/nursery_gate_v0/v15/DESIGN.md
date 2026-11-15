@@ -30930,3 +30930,141 @@ stays at zero), first-order phase dynamics, a pair started with its core bonds a
 "Drag" is not mass: nothing here has inertia. No particle, charge or number of the March program is touched. The
 three-dimensional question (11.257: whether a carved tube keeps linked loops from reconnecting) is not asked here.
 The model in `DressedDrag` is not derived from the coupling rule.
+
+## 11.274 THE REVIEW OF 11.269, AND WHAT IT CHANGES (09:23, 2026-11-15, before any run of the retest exists): the new family rule could have dropped a real rival and is narrowed to strays; a stray is priced by its key on every presentation; the lead needs the right home at neutral gain; LOW KEY is asked of all four runs; a hold is said with its history, and adoption stays Michael's ruling
+
+**The review.** An independent reviewer (the more capable model; about 233,000 tokens) read 11.269, its instruments,
+the frozen ones, the new Lean file and the stored runs. Its verdict: launch after fixes. It recomputed both measures
+on the twenty stored trained K = 32 runs: 11.215's clause fails six of them and the measure of 11.269 fails none. So
+on trained organisms my first measure reduced to the answer share and LOW KEY, and that had to be said and repaired.
+
+**Blocker 1, accepted: the family rule dropped too much.** 11.269 left out every context's home, however many of
+the target's races it had won and whenever. The reviewer's case: a context's home that takes about 300 of a target's
+training races keeps a key near 0.29, passes LOW KEY, wins a third of 24 evaluation onsets, and the bound still
+reads 0.98, where 11.215's clause fails that organism. That is the very failure 11.267 suspected of the pacemaker.
+The rule is now narrow. A slot of 11.215's family is a **stray** of a target only when all four hold: it is a
+context's home; it won at most 4 of the target's training presentations; none of them in the second half of
+training; and it wins none of the target's evaluation onsets. Only strays leave the family. Every other slot is
+counted exactly as 11.215 counts it.
+
+**Blocker 2, accepted: what a hold allows.** 11.269 wrote my reading of Michael's approval into the entry
+("then the pacemaker is adopted ... and step 3 ... is done"). That is withdrawn. If T-K32 holds, the sentence is:
+"On four fresh seeds, under a race measure written after 11.256's K = 32 line failed and after its cause was seen on
+stored runs (it fails none of twenty stored trained organisms where 11.215's fails six), the K = 32 gate holds
+under the pacemaker. 11.256 as preregistered did not hold. Every line of the pacemaker test has then held once.
+Whether that adopts the pacemaker and closes step 3 is Michael's ruling." Also corrected: 11.269 said the added
+charge and condition "can only make the clause harder to pass". That is true against simply leaving context homes
+out. Against 11.215's clause the new one is easier to pass.
+
+**The other changes.**
+- *The lead needs the right home at neutral gain.* The strays' pricing assumes the best right-class home stands at
+  a gain of 17/20 or more. An onset now counts as led only if it does (`RaceLowKey.order_certificate_mixed`).
+- *Strays are priced on every presentation.* The key matches are read on 200 noisy presentations a target. A stray
+  is behind on a presentation when k_own × 17/20 − k_x × 7/5 ≥ 0.71 × 3/20, with k_own the smallest counted key on
+  that presentation. The share of presentations on which it is not behind is charged in full, as onsets without a
+  lead (v). The strays at an onset (n_X) join n_W at the flip price.
+- *The bound*: max(0, q (P(lead and neutral) − (n_W + n_X) Φ(−ρ) − v − u)). No single Lean theorem states the
+  joined form; it adds the three ways a counted onset can be lost.
+- *LOW KEY* (every stray behind on the mean of its 200 margins) is asked of 4 runs of 4. The 3-of-4 allowance
+  stays for the bound alone, as 11.215 has it. *COUNT*, new, on 4 of 4: the onsets without a right-class home are
+  as many as under 11.215's family, so no onset leaves the count unseen.
+- *Reported*: the outside charge of the worst (class, target) unit; each stray's wins, last win, key and margins;
+  context homes kept as rivals; target races won by the slot that had just won the context (the direct sign of the
+  cause 11.267 named).
+- *Controls.* T-C5, new: on a stored, trained run with strays (PM_K32_1402), three changes made in memory must each
+  break the clause. F-C0, new: the fresh-seed leg is read, no other driver is alive, the machine is empty. T-C0
+  also compares the judges the new judge imports. T-C3 looks for any file named with the seeds. T-C2 runs on
+  twenty-three stored runs (11.215's other three added). A missing new-measure file is recomputed (static) instead
+  of stopping the driver. The judge no longer fails on a stray without a counted home, checks the log's last line,
+  and checks each run's T and measure.
+
+**Static checks with the final code** (`studies/d1269_pm_retest/look/`; stored runs only).
+- T-C2: twenty-three of twenty-three stored race blocks reproduced exactly under 11.215's rule.
+- T-C5 on PM_K32_1402 (bound 0.992 as stored): a stray's key set to 0.40, LOW KEY fails and the bound is 0.492;
+  three late wins given to it, it is kept as a rival and the bound is 0.617; every fifth evaluation onset won by an
+  outside slot, the charge is 0.218 and the bound 0.776.
+- The twenty stored trained runs under the final measure (a trial of the tool, not a confirmation): bounds 0.967 to
+  0.995; LOW KEY on twenty; no outside win; twenty strays with 2 to 4 wins, the last at trial 14,914 of 32,768 at
+  the latest, keys 0.10 to 0.23, mean margins 0.25 to 0.43, not behind on at most 5.5% of presentations (the largest
+  charge 0.0275); no context's home kept as a rival. The three smokes still fail (0.000, 0.217, 0.111).
+- The judge on stand-ins holds, with 11.215's own table failing the pacemaker stand-ins as in 11.267.
+
+**What the comparison of the arms may say.** Context homes inside a target's 11.215 family are counted by arm and
+reported. With 11.267's 7 against 1 the count is descriptive. A larger count under the pacemaker on these four
+seeds too would make "the pacemaker makes early stray wins more common" a hypothesis worth its own test. It is no
+line here, and the same-slot count above is the more direct sign.
+
+**My expectations, added.** T-C5 and F-C0 hold. One to three strays a pacemaker run, none to two an exact run; no
+context's home kept as a rival; the not-behind charge under 0.03 on every run; target races won by the slot that
+had just won the context: none to two a run in training, none in the evaluation.
+
+**Unchanged.** Seeds 1901 to 1904, the two arms, the budget, the snapshot the runs execute from, the per-seed
+floor, T-EXACT and PHYSICS.
+
+**What the review could not verify,** and neither can I before the runs: that the race under the pacemaker starts
+fair and is driven as the certificate assumes; that the machine reproduces the smokes bit for bit today (T-C1 will
+show it).
+
+## 11.275 THE REVIEW OF 11.270, ITS DRIVER AND ITS JUDGE (09:23, 2026-11-15, before any run of the rung exists): no blocker; three sentences about outcomes claimed too much and are replaced; one rerun of a failed run is fixed in advance; the lever's check also runs on the seven-band arm; what the rung cannot show is said more fully
+
+**The instruments.** A worker (the mid model, for a build from templates; about 446,000 tokens over two passes)
+derived `run_256.sh`, `judge_256.py` and `share.py` from the fresh-seed leg's driver and judges, and dry-checked them
+on stand-ins outside the runs folder: every line of the judge holds and fails as its input is changed, with no
+threshold touched (`studies/d1270_rung256/build/BUILD_REPORT.md`). They are committed with this entry. The share
+reader's control SH-C1 holds on the stored runs (largest difference from 11.266's printed numbers 0.0004).
+
+**The review.** An independent reviewer (the more capable model; about 292,000 tokens) read 11.270, the instruments,
+their templates, the probe and the organism code. Verdict: launch after fixes, with no blocker and no defect found
+that would waste the hours. What it checked and found sound: band b is columns 128b to 128b + 127 of the recorded
+reading and band 6 is the slowest; nothing on this configuration's path is sized for six bands; the organism's code
+is the same in this tree and in `run-e26a50dc3`; the 7/8 factor; every threshold, the t values and the pairing in
+the judge; every path of the driver; the certificate code does not depend on the band count; the seventh band needs
+no warm-up beyond 2% of the run.
+
+**Replaced: what each outcome allows.**
+- All five bold lines hold (with the controls and the first three): "One octave past the range where the two forms
+  agree, the reading's share fell with six bands as the band hand-off says, a seventh band restored it, and the
+  seven-band organism learned more, on four fresh seeds." Two organisms at one depth then differ by their bands, in
+  share and in learning; a law in depth alone does not say that. Not shown by this rung: a budget (no line measures
+  one) and that the bands must step by 3.
+- SHARE-6 fails high: the share did not fall as the hand-off says. This says nothing for the power law, which
+  predicts a budget and not a share.
+- SHARE-6 fails low: the share fell further than the measured curve says; the window is narrower at this depth.
+- BAND-6 fails while SHARE-6 holds: the share is as predicted but band 5 does not carry it as predicted.
+- BAND-7 fails on the new band's power share alone: an added band does not take its seventh of the power.
+- The share lines hold and ARM-ACC fails: no difference as large as the hand-off's was found. With four pairs and
+  a paired spread near 0.09 to 0.12 the line detects about 0.11 or more (0.16 with three pairs). It is not a
+  refutation of H1.
+- Fewer than three valid pairs: ARM-ACC is not judged and nothing is concluded from it.
+
+**Added: what the rung cannot show.**
+- That a *slower* band is what helps. Band 5 is still inside the window at 256 back. By the measured curve a
+  seventh band at band 5's own rate would give as much share (about 0.059). What the rung tests is band 4 leaving
+  the window and the curve's value at a new place on a new band.
+- The arms pair by world, order and evaluation set, not by noise: the bank's noise is drawn with the bank's size
+  in its shape. The reading is normalised over seven bands in one arm and six in the other.
+- 256 back is the deepest this world allows (255 positions). Seeds 1301 to 1304 helped shape the weight curve
+  through their 64-back runs.
+
+**Other changes.**
+- One rerun. A run that ends without all its outputs is moved aside and run once more with the same inputs. If it
+  fails again it is listed, counted as invalid, and V256 decides.
+- The lever's check L-C2 also runs on the seven-band configuration. It is not static: it uses a few seconds of
+  dynamics, on the driver's own stage.
+- WEAR's "under 0.001" is the lever's measured value at 128 back, not a prediction of the hand-off.
+- The forecast is 38 to 40 hours: the 19.7 hours of a 128-back run left out its certificate.
+- The judge runs with the run snapshot's studies folder. The comparison with each seed's as-built 128-back run is
+  not in the judge and is dropped from the described list; it may be looked at afterwards, as a post hoc look.
+
+**Kept, with its reason: the six-band level stays described.** The reviewer put the noise of a four-seed mean
+against its anchors near 0.05 and asked for a line. That figure counts run-to-run noise at one depth. The anchors
+here are two octaves away, and 11.255's interval for one octave on eight seeds (half-width 0.085 at 90%) puts a
+seed's step noise near 0.15 in accuracy. For four seeds over two octaves that is about 0.10, against a difference
+of 0.19 between the two forms. I add no line. The reviewer's recomputation of the steps from the lever's own
+64-back share (0.90 and 0.27, against the table's 0.90 to 0.98 and 0.316) moves the levels by at most 0.02.
+
+**Since 11.270: Lean.** `BandWindow` (11.272) derives, for the bank as built, that a band at z above 11/10 has no
+weight at lags of 67 or more (band 4 at 256 back sits at 1.57) and that a band at z up to 5/8 keeps a deviation of
+at least 3/8 (band 5 at 0.525, band 6 at 0.175). BAND-6 and BAND-7 test what is now a theorem of the model.
+
+**Unchanged.** The arms, the seeds, the budget, the checkpoint, the nine lines and every threshold.

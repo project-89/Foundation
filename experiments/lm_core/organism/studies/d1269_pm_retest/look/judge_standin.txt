@@ -1,11 +1,12 @@
-11.269, the pacemaker's K = 32 line retested: the judge
+11.269 as amended by 11.274, the pacemaker's K = 32 line retested: the judge
 CONTROLS
    T-C0: T-C0 HOLDS
    T-C3: T-C3 HOLDS
    T-C2: T-C2 HOLDS
+   T-C5: T-C5 HOLDS
    T-C1: T-C1 HOLDS
    T-C4: T-C4 HOLDS
-   every run records its arm, seed, K 32 and 512 per combination
+   every run records its arm, seed, K 32, T 2, 512 per combination and the new measure with its keys read
 
 THE EXACT CYCLE ARM. Physics audit (judge_c6s.py) return code 0.
 11.215's own table (judge_pg.py, unedited; reported, no line here):
@@ -17,13 +18,13 @@ THE EXACT CYCLE ARM. Physics audit (judge_c6s.py) return code 0.
    | BE_K32_1404.json | True | 0.999 | 0.262, 0.240 | 0.999 | True | 81 (128) | True | 0.999 | 14.2 | 1.000 | 0.996 | True | 0.0029 | {'32': 18, '33': 14} | [7, 6, 5, 5, 3, 3, 2, 1] |
    PG-RACE on 4 of 4; THE PHYSICS GATE HOLDS
 The gate under the new measure (race_own.py):
-| run | valid | target | nulls | contexts | PG-OUT | max in use | PG-CAP | q | n_W | P(lead>=3/20) | outside wins | charge | bound | excluded slots (key match) | LOW KEY | RACE-OWN |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| RE_K32_1901.json | True | 1.000 | 0.242, 0.246 | 0.999 | True | 81 (128) | True | 1.000 | 16.9 | 1.000 | 0 of 1536 | 0.0019 | 0.995 | none | True | True |
-| RE_K32_1902.json | True | 0.996 | 0.257, 0.250 | 0.999 | True | 84 (128) | True | 0.996 | 16.5 | 1.000 | 0 of 1536 | 0.0019 | 0.991 | 124 of 33 (0.213) | True | True |
-| RE_K32_1903.json | True | 0.998 | 0.252, 0.254 | 1.000 | True | 79 (128) | True | 0.998 | 16.1 | 1.000 | 0 of 1536 | 0.0019 | 0.993 | none | True | True |
-| RE_K32_1904.json | True | 0.999 | 0.262, 0.240 | 0.999 | True | 81 (128) | True | 0.999 | 14.2 | 1.000 | 0 of 1536 | 0.0019 | 0.995 | none | True | True |
-RACE-OWN on 4 of 4; the gate under the new measure HOLDS
+| run | valid | target | nulls | contexts | PG-OUT | max in use | PG-CAP | q | n_W | n_X | P(lead and neutral) | outside wins | charge u (worst unit) | not-behind charge | bound | RACE-OWN | strays: slot of target (wins, last win; key, mean margin; asked 0.1065) | LOW KEY | COUNT |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RE_K32_1901.json | True | 1.000 | 0.242, 0.246 | 0.999 | True | 81 (128) | True | 1.000 | 16.9 | 0.00 | 1.000 | 0 of 1536 | 0.0019 (0.0155) | 0.0000 | 0.995 | True | none | True | True |
+| RE_K32_1902.json | True | 0.996 | 0.257, 0.250 | 0.999 | True | 84 (128) | True | 0.996 | 16.5 | 0.50 | 1.000 | 0 of 1536 | 0.0019 (0.0155) | 0.0025 | 0.988 | True | 124 of 33 (3, 1831; 0.211, 0.294) | True | True |
+| RE_K32_1903.json | True | 0.998 | 0.252, 0.254 | 1.000 | True | 79 (128) | True | 0.998 | 16.1 | 0.00 | 1.000 | 0 of 1536 | 0.0019 (0.0155) | 0.0000 | 0.993 | True | none | True | True |
+| RE_K32_1904.json | True | 0.999 | 0.262, 0.240 | 0.999 | True | 81 (128) | True | 0.999 | 14.2 | 0.00 | 1.000 | 0 of 1536 | 0.0019 (0.0155) | 0.0000 | 0.995 | True | none | True | True |
+RACE-OWN on 4 of 4 (asked 3); LOW KEY on 4 of 4 and COUNT on 4 of 4 (asked all); the gate under the new measure HOLDS
 
 THE PACEMAKER ARM. Physics audit (judge_c6s.py) return code 0.
 11.215's own table (judge_pg.py, unedited; reported, no line here):
@@ -35,13 +36,13 @@ THE PACEMAKER ARM. Physics audit (judge_c6s.py) return code 0.
    | PM_K32_1404.json | True | 1.000 | 0.261, 0.241 | 1.000 | True | 85 (128) | True | 1.000 | 16.9 | 0.625 | 0.622 | False | 0.0034 | {'32': 18, '33': 12} | [5, 5, 5, 4, 4, 3, 3, 1] |
    PG-RACE on 1 of 4; THE PHYSICS GATE FAILS
 The gate under the new measure (race_own.py):
-| run | valid | target | nulls | contexts | PG-OUT | max in use | PG-CAP | q | n_W | P(lead>=3/20) | outside wins | charge | bound | excluded slots (key match) | LOW KEY | RACE-OWN |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| RP_K32_1901.json | True | 1.000 | 0.242, 0.251 | 0.995 | True | 83 (128) | True | 1.000 | 17.2 | 1.000 | 0 of 1536 | 0.0019 | 0.995 | 25 of 33 (0.191), 74 of 33 (0.144) | True | True |
-| RP_K32_1902.json | True | 1.000 | 0.257, 0.250 | 0.999 | True | 82 (128) | True | 1.000 | 16.5 | 1.000 | 0 of 1536 | 0.0019 | 0.995 | 82 of 32 (0.098), 107 of 33 (0.192) | True | True |
-| RP_K32_1903.json | True | 1.000 | 0.253, 0.251 | 0.999 | True | 85 (128) | True | 1.000 | 16.9 | 1.000 | 0 of 1536 | 0.0019 | 0.995 | 74 of 32 (0.186) | True | True |
-| RP_K32_1904.json | True | 1.000 | 0.261, 0.241 | 1.000 | True | 85 (128) | True | 1.000 | 16.5 | 1.000 | 0 of 1536 | 0.0019 | 0.995 | 44 of 32 (0.163), 49 of 32 (0.162) | True | True |
-RACE-OWN on 4 of 4; the gate under the new measure HOLDS
+| run | valid | target | nulls | contexts | PG-OUT | max in use | PG-CAP | q | n_W | n_X | P(lead and neutral) | outside wins | charge u (worst unit) | not-behind charge | bound | RACE-OWN | strays: slot of target (wins, last win; key, mean margin; asked 0.1065) | LOW KEY | COUNT |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RP_K32_1901.json | True | 1.000 | 0.242, 0.251 | 0.995 | True | 83 (128) | True | 1.000 | 17.2 | 1.00 | 1.000 | 0 of 1536 | 0.0019 (0.0155) | 0.0025 | 0.992 | True | 25 of 33 (2, 2429; 0.185, 0.310); 74 of 33 (2, 560; 0.148, 0.361) | True | True |
+| RP_K32_1902.json | True | 1.000 | 0.257, 0.250 | 0.999 | True | 82 (128) | True | 1.000 | 16.5 | 1.00 | 1.000 | 0 of 1536 | 0.0019 (0.0155) | 0.0025 | 0.992 | True | 82 of 32 (2, 1021; 0.103, 0.428); 107 of 33 (2, 869; 0.187, 0.302) | True | True |
+| RP_K32_1903.json | True | 1.000 | 0.253, 0.251 | 0.999 | True | 85 (128) | True | 1.000 | 16.9 | 0.50 | 1.000 | 0 of 1536 | 0.0019 (0.0155) | 0.0025 | 0.992 | True | 74 of 32 (3, 1622; 0.181, 0.282) | True | True |
+| RP_K32_1904.json | True | 1.000 | 0.261, 0.241 | 1.000 | True | 85 (128) | True | 1.000 | 16.5 | 1.00 | 1.000 | 0 of 1536 | 0.0019 (0.0155) | 0.0075 | 0.987 | True | 44 of 32 (2, 2475; 0.177, 0.339); 49 of 32 (2, 2732; 0.173, 0.345) | True | True |
+RACE-OWN on 4 of 4 (asked 3); LOW KEY on 4 of 4 and COUNT on 4 of 4 (asked all); the gate under the new measure HOLDS
 
 P-C3's count identities on the four pacemaker runs:
    RP_K32_1901: gap windows timed 65536; cycles completed 65536 + cut 0 + open 0 = 65536: ok
@@ -84,5 +85,7 @@ LINES
    T-K32 HOLDS
    PHYSICS HOLDS
 
-Reported, no line: context homes inside a target's 11.215 family, four runs an arm: exact 1, pacemaker 7 (11.267: 1 and 7 on seeds 1401 to 1404).
-THE K = 32 LINE HOLDS under the pacemaker on fresh seeds, by the measure of 11.269
+Reported, no line (four runs an arm; exact, then pacemaker):
+   context homes inside a target's 11.215 family: 1, 7 (11.267: 1 and 7 on seeds 1401 to 1404); of them kept as rivals by the new rule: 0, 0
+   target races won by the slot that had just won the context, training: 0, 1; evaluation: 0, 0
+THE K = 32 LINE HOLDS under the pacemaker on fresh seeds, by the measure of 11.269 as amended by 11.274

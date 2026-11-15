@@ -1,0 +1,232 @@
+(1) share.py --check on the real stored runs
+C64f P96: 8 runs (printed 8); weights 0.0007 0.0013 0.0017 0.0031 0.2533 0.1709 | printed 0.001 0.001 0.002 0.003 0.253 0.171 | s2 0.06334 (printed 0.0633); largest difference 0.00030 (asked at most 0.0005): ok
+C128d P96: 6 runs (printed 6); weights 0.0006 0.0008 0.0009 0.0016 0.0934 0.3029 | printed 0.001 0.001 0.001 0.002 0.093 0.303 | s2 0.05754 (printed 0.0575); largest difference 0.00042 (asked at most 0.0005): ok
+C128d P120: 6 runs (printed 6); weights 0.0006 0.0007 0.0008 0.0016 0.0942 0.2861 | printed 0.001 0.001 0.001 0.002 0.094 0.286 | s2 0.05540 (printed 0.0554); largest difference 0.00040 (asked at most 0.0005): ok
+SH-C1 HOLDS
+
+=== BASE: exit 0; expected: every line holds
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 4 runs (0.0534, 0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1303: +0.0203, 1304: +0.0203 (ok); ratio 1.615 (ok); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.196: HOLDS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: THE FIVE LINES HOLD: the share fell with six bands as the hand-off says, a seventh band restored it, and the seven-band arm learned more
+=== V256_two_invalid: exit 3; expected: V256 FAILS (2 of 4 valid)
+    V256 (six-band 2 of 4 valid, seven-band 4 of 4; dropped: ['S6_256_1301', 'S6_256_1302']; valid pairs 2): FAILS
+    H-BOUND, PHYSICS, WEAR, SHARE-6, SHARE-7, BAND-6, BAND-7, ARM-ACC: not read (V256 fails)
+    last line: NOT HELD: V256 (nothing is concluded about the forms)
+=== V256_one_invalid: exit 0; expected: V256 holds, S7_256_1304 dropped, pairs 3, t 2.920
+    V256 (six-band 4 of 4 valid, seven-band 3 of 4; dropped: ['S7_256_1304']; valid pairs 3): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 3 runs (0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (3 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1302: +0.0203, 1303: +0.0203 (ok); ratio 1.615 (ok); weights 0.001 0.001 0.001 0.001 0.005 0.232 0.197: HOLDS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.92 for 3 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: THE FIVE LINES HOLD: the share fell with six bands as the hand-off says, a seventh band restored it, and the seven-band arm learned more
+=== HBOUND: exit 3; expected: H-BOUND FAILS on S6_256_1302
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): FAILS on S6_256_1302
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 4 runs (0.0534, 0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1303: +0.0203, 1304: +0.0203 (ok); ratio 1.615 (ok); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.196: HOLDS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: H-BOUND; one of the first four fails: nothing is concluded about the forms
+=== HBOUND_cert: exit 3; expected: H-BOUND FAILS on S7_256_1303
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): FAILS on S7_256_1303
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 4 runs (0.0534, 0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1303: +0.0203, 1304: +0.0203 (ok); ratio 1.615 (ok); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.196: HOLDS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: H-BOUND; one of the first four fails: nothing is concluded about the forms
+=== PHYSICS: exit 3; expected: PHYSICS FAILS (no in-use checks)
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): FAILS
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 4 runs (0.0534, 0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1303: +0.0203, 1304: +0.0203 (ok); ratio 1.615 (ok); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.196: HOLDS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: PHYSICS; one of the first four fails: nothing is concluded about the forms
+=== WEAR: exit 3; expected: WEAR FAILS on S6_256_1303
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.000 ... 4 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: FAILS on S6_256_1303
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 4 runs (0.0534, 0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1303: +0.0203, 1304: +0.0203 (ok); ratio 1.615 (ok); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.196: HOLDS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: WEAR; one of the first four fails: nothing is concluded about the forms
+=== SHARE6_low: exit 3; expected: SHARE-6 FAILS (below)
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0165 over 4 runs (0.0165, 0.0165, 0.0165, 0.0165): FAILS (below)
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 4 runs (0.0534, 0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.130, bands 0-4 sum 0.0035; weights 0.000 0.000 0.000 0.000 0.002 0.130: FAILS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1303: +0.0369, 1304: +0.0369 (ok); ratio 3.230 (ok); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.196: HOLDS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: SHARE-6, BAND-6
+=== SHARE6_high: exit 3; expected: SHARE-6 FAILS (above)
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0595 over 4 runs (0.0595, 0.0595, 0.0595, 0.0595): FAILS (above)
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 4 runs (0.0534, 0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.371, bands 0-4 sum 0.0132; weights 0.001 0.001 0.001 0.001 0.008 0.371: FAILS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ... 3: -0.0061, 1304: -0.0061 (FAIL); ratio 0.897 (FAIL); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.196: FAILS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: SHARE-6, BAND-6, BAND-7
+=== SHARE7_low: exit 3; expected: SHARE-7 FAILS (below), BAND-7 may fail with it
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0320 over 4 runs (0.0320, 0.0320, 0.0320, 0.0320): FAILS (below)
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ... 3: -0.0010, 1304: -0.0010 (FAIL); ratio 0.969 (FAIL); weights 0.000 0.000 0.000 0.000 0.003 0.148 0.124: FAILS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: SHARE-7, BAND-7
+=== SHARE7_high: exit 3; expected: SHARE-7 FAILS (above)
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0854 over 4 runs (0.0854, 0.0854, 0.0854, 0.0854): FAILS (above)
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1303: +0.0524, 1304: +0.0524 (ok); ratio 2.584 (ok); weights 0.001 0.001 0.001 0.001 0.008 0.338 0.291: HOLDS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: SHARE-7
+=== BAND6_band5_weak: exit 3; expected: BAND-6 FAILS (band 5 weight)
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0097 over 4 runs (0.0097, 0.0097, 0.0097, 0.0097): FAILS (below)
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 4 runs (0.0534, 0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.074, bands 0-4 sum 0.0070; weights 0.001 0.001 0.001 0.001 0.004 0.074: FAILS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1303: +0.0437, 1304: +0.0437 (ok); ratio 5.486 (ok); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.196: HOLDS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: SHARE-6, BAND-6
+=== BAND6_band4_heavy: exit 3; expected: BAND-6 FAILS (bands 0-4 sum)
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0500 over 4 runs (0.0500, 0.0500, 0.0500, 0.0500): FAILS (above)
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 4 runs (0.0534, 0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.239, bands 0-4 sum 0.1269; weights 0.001 0.001 0.001 0.001 0.124 0.239: FAILS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ... 303: +0.0034, 1304: +0.0034 (ok); ratio 1.068 (FAIL); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.196: FAILS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: SHARE-6, BAND-6, BAND-7
+=== BAND7_band6_weak: exit 3; expected: BAND-7 FAILS (band 6 weight)
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0346 over 4 runs (0.0346, 0.0347, 0.0347, 0.0346): FAILS (below)
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ... 303: +0.0016, 1304: +0.0016 (ok); ratio 1.048 (FAIL); weights 0.001 0.001 0.001 0.001 0.004 0.228 0.055: FAILS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: SHARE-7, BAND-7
+=== BAND7_one_pair_not_above: exit 3; expected: BAND-7 FAILS (s2(seven) not above on seed 1302)
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0447 over 4 runs (0.0534, 0.0187, 0.0534, 0.0534): FAILS (below)
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ... 303: +0.0203, 1304: +0.0203 (FAIL); ratio 1.352 (ok); weights 0.001 0.001 0.001 0.001 0.004 0.196 0.165: FAILS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: SHARE-7, BAND-7
+=== BAND7_ratio_or_power: exit 3; expected: BAND-7 FAILS or holds (s2 ratio near 1.25)
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0334 over 4 runs (0.0334, 0.0334, 0.0334, 0.0334): FAILS (below)
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ... 303: +0.0003, 1304: +0.0003 (ok); ratio 1.010 (FAIL); weights 0.001 0.001 0.001 0.001 0.004 0.137 0.142: FAILS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1303: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: NOT HELD: SHARE-7, BAND-7
+=== ARMACC_no_gain: exit 3; expected: ARM-ACC FAILS (difference about 0)
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 4 runs (0.0534, 0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1303: +0.0203, 1304: +0.0203 (ok); ratio 1.615 (ok); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.196: HOLDS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: -0.050, 1302: -0.050, 1303: -0.050, 1304: -0.050; mean -0.050, se 0.000, lower limit -0.050: FAILS
+    last line: NOT HELD: ARM-ACC
+=== ARMACC_noisy: exit 3; expected: ARM-ACC FAILS (mean positive, lower limit below 0)
+    V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 4 runs (0.0534, 0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1303: +0.0203, 1304: +0.0203 (ok); ratio 1.615 (ok); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.196: HOLDS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.020, 1302: +0.480, 1303: +0.030, 1304: -0.030; mean +0.125, se 0.119, lower limit -0.155: FAILS
+    last line: NOT HELD: ARM-ACC
+=== ARMACC_two_pairs: exit 3; expected: ARM-ACC not judged (2 pairs); V256 holds with 3 and 3
+    V256 (six-band 3 of 4 valid, seven-band 3 of 4; dropped: ['S6_256_1301', 'S7_256_1302']; valid pairs 2): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1303 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 3 runs (0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 3 runs (0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.234, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.234: HOLDS
+    BAND-7 (2 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1303: +0.0203, 1304: +0.0203 (ok); ratio 1.615 (ok); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.196: HOLDS
+    ARM-ACC: not judged (fewer than 3 valid pairs): nothing is concluded from it
+    last line: NOT HELD: ARM-ACC: not judged (fewer than 3 valid pairs): nothing is concluded from it
+=== FAILED_RUN_listed_files_absent: exit 0; expected: run named, V256 holds with 3 valid of 4 in that arm, final line reached
+    V256 (six-band 4 of 4 valid, seven-band 3 of 4; dropped: ['S7_256_1303']; valid pairs 3): HOLDS
+    H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+    PHYSICS (judge_c6s.py on the eight): PASSES
+    WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0005, S6_256_1302 0.0005, S6_256_1303 0.0005, S6_256_1304 0.0005, S7_256_1301 0.0005, S7_256_1302 0.0005, S7_256_1304 0.0005: HOLDS
+    SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0331 over 4 runs (0.0331, 0.0331, 0.0331, 0.0331): HOLDS
+    SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0534 over 3 runs (0.0534, 0.0534, 0.0534): HOLDS
+    BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.236, bands 0-4 sum 0.0072; weights 0.001 0.001 0.001 0.001 0.005 0.236: HOLDS
+    BAND-7 (3 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) abo ...  1302: +0.0203, 1304: +0.0203 (ok); ratio 1.615 (ok); weights 0.001 0.001 0.001 0.001 0.005 0.231 0.195: HOLDS
+    ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.92 for 3 pairs; the hand-off +0.23 to +0.26): pairs 1301: +0.240, 1302: +0.240, 1304: +0.240; mean +0.240, se 0.000, lower limit +0.240: HOLDS
+    last line: THE FIVE LINES HOLD: the share fell with six bands as the hand-off says, a seventh band restored it, and the seven-band arm learned more
+=== FAILED_RUNS_two_in_one_arm: exit 3; expected: V256 FAILS (2 valid of 4)
+    V256 (six-band 2 of 4 valid, seven-band 4 of 4; dropped: ['S6_256_1302', 'S6_256_1303']; valid pairs 2): FAILS
+    H-BOUND, PHYSICS, WEAR, SHARE-6, SHARE-7, BAND-6, BAND-7, ARM-ACC: not read (V256 fails)
+    last line: NOT HELD: V256 (nothing is concluded about the forms)
+=== BAND7_no_valid_pair: exit 3; expected: V256 fails (2 valid per arm): not reached
+    V256 (six-band 2 of 4 valid, seven-band 2 of 4; dropped: ['S6_256_1301', 'S6_256_1302', 'S7_256_1303', 'S7_256_1304']; valid pairs 0): FAILS
+    H-BOUND, PHYSICS, WEAR, SHARE-6, SHARE-7, BAND-6, BAND-7, ARM-ACC: not read (V256 fails)
+    last line: NOT HELD: V256 (nothing is concluded about the forms)
+=== CTRL_lc2_fails: exit 3; expected: a control fails: lines not read
+    last line: A control fails: the lines are not read.
+=== CTRL_records_depth: exit 3; expected: R-C3 FAILS: lines not read
+    last line: A control fails: the lines are not read.
+=== refusal without '11.270 done': exit 1: 11.270 is not done (or its log has no start line): nothing is judged on a part

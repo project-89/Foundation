@@ -1,0 +1,41 @@
+=== BASE: exit 0; expected: R-C2 and B-C0 HOLD
+    R-C2 and B-C0 HOLD
+    last line: R-C2 and B-C0 HOLD
+=== WRONG_DEPTH: exit 0; expected: FAILS: R-C2 (the judge asked 256 back, the stand-in is 128)
+       S256_6: the run's JSON records depth 128 (asked 256): FAIL
+       S256_6: the law file records depth 128: FAIL
+       S256_6: the certificate records depth 128: FAIL
+       S256_6: the trace's meta [105, 8, 128, 2, 0] (seed, K, depth, per combination, noise tag; asked [105, 8, 256, 2, 0]): FAIL
+       S256_6: fillers in the JSON 127 (asked 255): FAIL
+       S256_6: training presentations 4128: 257 in each of 32 trials, positions 0-256: FAIL
+       S256_7: the run's JSON records depth 128 (asked 256): FAIL
+       S256_7: the law file records depth 128: FAIL
+       S256_7: the certificate records depth 128: FAIL
+       S256_7: the trace's meta [105, 8, 128, 2, 0] (seed, K, depth, per combination, noise tag; asked [105, 8, 256, 2, 0]): FAIL
+       S256_7: fillers in the JSON 127 (asked 255): FAIL
+       S256_7: training presentations 4128: 257 in each of 32 trials, positions 0-256: FAIL
+    FAILS: R-C2
+    last line: FAILS: R-C2
+=== NARROW_READING: exit 0; expected: FAILS: R-C2 and B-C0 (seven-band reading has 768 values)
+       S256_7: checkpoint 1: readings (16, 768), rows (16, 6) (asked 16 x 896 with no gap, 16 x 6): FAIL
+       S256_7: checkpoint 2: readings (16, 768), rows (16, 6) (asked 16 x 896 with no gap, 16 x 6): FAIL
+       the seven-band smoke's recorded reading has 768 values (asked 896): FAIL
+    FAILS: R-C2 and B-C0
+    last line: FAILS: R-C2 and B-C0
+=== RATES_NOT_THIRD: exit 0; expected: FAILS: B-C0 (seventh rate is not a third of the sixth)
+       the seventh rate 0.00205761316872428 is a third of the sixth 0.00411522633744856: FAIL
+    FAILS: B-C0
+    last line: FAILS: B-C0
+=== BANK_768: exit 0; expected: FAILS: B-C0 (bank 768 with seven rates)
+       the seven-band organism: bank 768 units (asked 896), 7 bank_rates (asked 7), 109.7 units a band (asked 128): FAIL
+    FAILS: B-C0
+    last line: FAILS: B-C0
+=== SIX_RATES: exit 0; expected: FAILS: B-C0 (six rates in the seven-band organism)
+       the seven-band organism: bank 896 units (asked 896), 6 bank_rates (asked 7), 149.3 units a band (asked 128): FAIL
+       the seventh rate None is a third of the sixth 0.00411522633744856: FAIL
+    FAILS: B-C0
+    last line: FAILS: B-C0
+=== WRONG_ARM_CONFIG: exit 0; expected: FAILS: R-C2 (the seven-band smoke records no bank_bells)
+       S256_7: the recorded configuration is its arm's (X7: the ladder's + write_keys none, bank_bells 7, bank 896): FAIL
+    FAILS: R-C2
+    last line: FAILS: R-C2
