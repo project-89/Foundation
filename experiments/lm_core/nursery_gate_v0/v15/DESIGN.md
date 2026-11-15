@@ -30242,3 +30242,110 @@ tier is not judged by this. It is still unjudged and still owed.
 inhibition and its power. It would test `winner_power_ge` recall by recall and whether the uncertified recalls are
 the ones whose winner is below the lift. It needs its own entry with tolerances written first, and a free machine.
 `read_cert.py` stays as it is.
+
+## 11.266 THE BAND HAND-OFF, MEASURED AND IN LEAN (17:39, 2026-11-14): one band is always inside the window and its weight does not fall with depth; the share falls because fewer bands sit near the window; BandHandoff.lean turns that into a budget that grows as the number of bands, logarithmically in the depth
+
+**What this is.** Waiting-time work while the pacemaker test 11.256 holds the machine. It has two parts.
+- A passive look at stored traces of judged cells (the soft ladder at 16, 24 and 32 back, C64d, C64f, C128d).
+  I wrote three expectations and a guess first (`studies/d1266_handoff/EXPECT.md`, 17:05). It is post hoc and it is
+  not blind: I had seen the worker's table of band shares for 16 to 64 back and 11.254's band 4 and band 5 at 128
+  back. Nothing is judged. No organism was run. Script and output: `studies/d1266_handoff/handoff_look.py`,
+  `handoff_look.out`.
+- A Lean module, `Foundation/Rung0_Substrate/BandHandoff.lean` (35d09d319; 10 nodes; standard axioms only).
+
+**The question.** DepthLaw takes the reading's between-context share s²(D) as a hypothesis and assumes a power law
+for the rate. The hand-off model of 11.247 (a worker's report, `d1247_rung128/sources/law_mechanism_first.md`) says
+the share is not a power law: each of the six bands (rate r_b = 1/(2·3^b)) holds about 1/6 of the reading's power,
+and inside band b the between-context share is (7/8) w(z_b), where z_b = (D − 1) r_b and w is a window. Is that
+what the traces show, and can Lean carry it to a budget?
+
+**Expectations and outcome.** The window is z in [5/24, 5/8]: ratio 3, with DepthLaw's reach of the slowest band as
+its upper edge. The weight is w_b = (band's between-context share / band's power share) / (7/8).
+
+| | expectation, written first | outcome | |
+|---|---|---|---|
+| H1 | at every depth the cell-mean weight of the band inside the window is at least 0.17 | 0.284, 0.268, 0.213, 0.297 (C64d), 0.253 (C64f), 0.303 at 16, 24, 32, 64, 64, 128 back | holds; the smallest single run is 0.160 (32 back) |
+| H2 | the band inside the window carries the largest share, or is within 15% of it | the largest at 16, 24, 64 and 128 back; 0.90 of the largest at 32 back | holds |
+| H3 | every band's power share is between 0.12 and 0.20 | 0.143 to 0.184 | holds |
+| guess | the six weights sum to 0.35 to 0.75, lowest at 128 back | 0.592, 0.505, 0.518, 0.460, 0.431, 0.400 | right |
+
+Values at 96 per combination. At 120 per combination the 64-back and 128-back cells give 0.294 and 0.286 inside the
+window and sums of 0.457 and 0.384. The script reproduces the worker's band shares to four decimals (the 64-back
+total differs by 0.0002).
+
+**Added after the first read (exploratory): one curve.** The weights of all bands and cells against z:
+
+| z | 0.031 | 0.047 | 0.064 | 0.093 | 0.130 | 0.142 | 0.191 | 0.261 | 0.278 | 0.389 | 0.426 | 0.574 | 0.784 | 0.833 | past 1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| w | 0.039 | 0.059 | 0.079 | 0.113 | 0.156, 0.171 | 0.170 | 0.217 | 0.303 | 0.284 | 0.297, 0.253 | 0.268 | 0.213 | 0.093 | 0.153 | at most 0.005 (20 points) |
+| depth, band | 16, 5 | 24, 5 | 32, 5 | 16, 4 | 64, 5 | 24, 4 | 32, 4 | 128, 5 | 16, 3 | 64, 4 | 24, 3 | 32, 3 | 128, 4 | 16, 2 | |
+
+Points from five depths and four bands interleave on one curve: a rise close to 1.2 z up to z about 0.2, a top near
+0.3 between z = 0.26 and 0.39, a fall to 0.21 at 0.57, and nothing past z = 1. The two points near z = 0.8 differ
+(0.093 and 0.153). No statistic tests the collapse.
+
+**Reading.**
+- The weight inside the window does not fall with depth: 0.28, 0.27, 0.21, 0.30 (0.25 on fresh seeds), 0.30 from 16
+  to 128 back. The hand-off is what the traces show: band 3 carries the context at 16 to 32 back, band 4 at 64, band
+  5 at 128.
+- The share falls all the same, from 0.087 at 16 back to 0.058 at 128 back, because the sum of the weights falls
+  from 0.59 to 0.40. At 16 back the neighbouring bands add 0.15 (the faster one) and 0.11 and 0.04 (the two slower
+  ones). At 128 back the faster neighbour adds 0.09, the band inside the window is the last band, and nothing slower
+  exists. So between 16 and 128 back the reading's cost of depth is the bank's slow
+  edge coming closer. It is not a cost of depth as such.
+- The worker's model, fitted on 16 to 32 back, gave sums of 0.47 at 64 back and 0.38 at 128 back. Measured: 0.46
+  and 0.40.
+
+**The Lean module.**
+- `exists_rung_in_window`, `window_sum_ge` (the hand-off): bands whose rates step by 3 always have one band inside
+  a window of ratio 3, between the fastest band's entry and the slowest band's exit; so the weights sum to at least
+  the window's floor w_min. `window_sum_eq_zero` (the slow edge): if the window function vanishes above a cap, every
+  weight is zero once the slowest band is past it.
+- `schedule_sum_ge`: at DepthLaw's schedule (six bands to 304 back, then one more per factor 3) the slowest band
+  stays under 5/8, so the bound holds at every depth.
+- `budget_of_rate`: the least budget at a rate between x_lo and x_hi lies between L (1 − x_hi)/(8 x_hi) and
+  L/(8 x_lo) + 1.
+- `band_budget`, `band_budget_ge`: with the share at least (7/8) w_min/B(D) the least budget is at most
+  L B(D)/(ε₀ η w_min) + 1; with the share at most (7/8) S_max/B(D) it is at least L (1 − x_hi) B(D)/(ε₁ η S_max).
+  The budget grows as the number of bands, in both directions.
+- `log_law`: B(D) ≤ 2 + log₃((D − 1)/(5/4)), so the least budget is at most
+  L (2 + log₃((D − 1)/(5/4)))/(ε₀ η w_min) + 1: logarithmic in the depth.
+- `as_built_window`, `six_band_edge`: which band is inside the window at the five measured depths, and that with
+  six bands the guarantee ends at 304 back.
+
+The window function, its floor, the equal band powers, the efficiency bounds and DepthLaw's H2 are hypotheses of
+these theorems. The budget is DepthLaw's certificate budget, an upper model of the organism's.
+
+**What this means for the law.** Two forms now stand side by side, both conditional in Lean.
+- The power law (`budget_scaling`): fitted exponent 0.236 on 16 to 64 back; it predicted 128 back on the development
+  seeds (11.254).
+- The hand-off (`band_budget`, `log_law`): the budget follows the number of bands. With the bank fixed at six bands
+  the cost rises as the slow edge nears and the reading fails past it; with one band added per factor 3 the cost of
+  depth is logarithmic.
+
+Between 16 and 128 back the two agree, which is why both held at 128 back. They part at the next octave.
+
+**What the hand-off says about 256 back, written before any such run** (not a preregistered line; it becomes one
+only in its own entry).
+- Six bands: band 5 sits at z = 0.525, inside the window, and band 4 at z = 1.57, past 1. From the measured curve
+  the weights sum to about 0.24, so the share is about (7/8)/6 × 0.24 = 0.035, against 0.058 at 128 back. The
+  reading's part of the budget rises by a factor of about 1.6 to 1.7 for this octave. The power law says 1.18. The
+  worker's model gives a sum of 0.21.
+- Seven bands (`bank_bells` 7, an existing setting; the stage-2 organism has run with six only): the new band sits at
+  z = 0.175 with a weight near 0.20, the sum is about 0.43, and with equal band powers the share is about
+  (7/8)/7 × 0.43 = 0.054: almost no cost for the octave (a factor of about 1.07).
+- The share is a property of the reading, so a trace at 48 or 96 per combination shows it without training to 120.
+
+**What this does not show.**
+- Post hoc and not blind. Two seeds a cell (eight in C64f), one family of worlds, one organism arm.
+- The window function is measured, not derived: the report's decay and crowding terms are not in Lean, and the
+  interference constant F is fitted and grows with training.
+- Equal band powers are measured with six bands only. Whether a seventh band takes its seventh of the power, and
+  whether its weight follows the curve, is untested.
+- The share is one factor of the rate. The efficiency and the transfer ratio enter as hypotheses, and the measured
+  budget also carries the race and the answer.
+- A world with ever-new interfering items is outside the domain.
+
+**Open, for Michael.** A 256-back rung with two arms, six bands against seven, would separate the two forms of the
+law and would be the first test of adding a band. It needs its own preregistration and machine time after the
+fresh-seed leg; it is not prepared.
