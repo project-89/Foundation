@@ -30737,3 +30737,53 @@ null and needs new code. Whether the lever changes the share is measured on two 
 rest on anchors two octaves away. The physics audit does not look at the number of bands.
 
 **When.** After the fresh-seed leg's read and the K = 32 retest (11.269).
+
+## 11.271 THE HOLE TEST IN TWO DIMENSIONS, DEVELOPMENT (08:54, 2026-11-15, before any of its runs): a vortex pair on a lattice whose couplings learn, against the same couplings frozen; the measures are built on the three seeds already read, and the lines for fresh seeds are fixed only after this
+
+**Michael, 2026-11-15:** "And yes to the hole test." The adjudication of 13 November (11.257; `studies/d1257_trace/ADJUDICATION.md`, section 3) named it as
+the one test that could move its answer on vortices: a winding at a hole the coupling rule cut, against the same
+cuts frozen. It is also the plainest form of the core hypothesis (a vacuum that learns differs from a static one),
+which the November verdicts did not test.
+
+**What is already known, and from where.** The 12 November reproduction (`research_2026-11-12/vortex_map`, a
+worker's script and outputs, opened on 13 November): on a 32 × 32 periodic lattice at T = 0.1, seeds 1 to 3, a
+vortex pair annihilates at step 1,050 to 1,300 with uniform fixed couplings; at 700 to 800, 3,200 to 3,900 and 25,850
+to 27,650 with the plain rule at η = 1, 0.1 and 0.01; and not within 30,000 steps at η = 0.001 or with uniform
+couplings whose core bonds are cut for ever (3 of 3). So on holding alone the answer is already against the rule: a
+static lattice with the same cuts holds at least as long.
+
+**What that leaves open.** The pair's lifetime under the rule goes roughly as 1/η. That suggests the vortex in a
+learning lattice is a different object from both static cases: not pinned for ever (cuts frozen) and not bare
+(uniform), but moving at a speed the learning rate sets. Nobody has looked at where the vortex is, or where the
+weakened couplings are, while it moves. This entry builds those measures.
+
+**What is run** (`studies/d1271_hole2d/hole2d.py`; numpy only; the dynamics, the rule and the start are the
+reproduction's, copied unchanged; a run takes seconds, so this runs niced on one core beside the fresh-seed leg).
+L = 32, T = 0.1, r = 6, 60,000 steps, seeds 1, 2, 3 (development: their lifetimes are known). Arms:
+- `uniform`: static, every bond at the uniform fixed point.
+- `holes`: static, uniform with the start's dead core bonds cut for ever.
+- `frozen`: static, the rule's whole fixed-point field at the start, never changed. This is "the same cuts, frozen"
+  in the strict sense: the field the living arm starts from.
+- `living` at η = 0.3, 0.1, 0.03, 0.01: the plain rule (a bond at zero stays at zero).
+- `floor` at η = 0.1: the rule with couplings held at or above 1e-12, so a cut bond can grow back.
+
+New measures, at every 50th step while exactly one pair exists: each core's position, the pair's separation, each
+core's travel from its start; the dead bonds within 3 lattice units of the cores now and of the cores' starts; and
+the same split for the deficit K_b − K on live bonds (the "dress").
+
+**Control.** H-C1: for the arms the reproduction also ran (uniform, holes, living at 0.1 and 0.01, floor at 0.1)
+this script gives the stored annihilation steps exactly on seeds 1 to 3 (same generator, same order of draws).
+
+**My expectations, before any run of this script.**
+1. H-C1 holds.
+2. `frozen` holds to 60,000 steps on 3 of 3, as `holes` does (85%).
+3. Lifetimes at η = 0.3 between 1,300 and 2,200, and at η = 0.03 between 8,000 and 12,000.
+4. Under the plain rule the dead bonds do not move: at the moment the separation has halved, 9 to 10 dead bonds are
+   still near the cores' starts and at most 2 are near the cores. The vortex leaves its hole behind.
+5. A live dress moves with the core: at that moment at least 0.3 of the live deficit lies within 3 units of the
+   cores, more than lies near their starts. I am not sure of this one (60%).
+6. With the floor at η = 0.1, 0 to 2 dead bonds are left at step 60,000.
+
+**What this is not.** A test: nothing is claimed from three seeds whose lifetimes I had read. It fixes the measures
+and the lines for fresh seeds, which get their own entry before they run. Two dimensions, one temperature, one
+lattice size, overdamped phases.
