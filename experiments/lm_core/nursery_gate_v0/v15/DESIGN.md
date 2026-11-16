@@ -31245,3 +31245,78 @@ stated in the leg's read.
 **Open, for Michael.** (1) Fresh seeds and a preregistration for readings 1 and 3, if they are to be claimed.
 (2) The r scan: is there an r that puts the collapse on the Kosterlitz-Thouless edge, and can r be derived rather
 than chosen. (3) Noise on a self-formed wound hole (a hold test from a quench). The three follow-ups of 11.276 stand.
+
+## 11.278 THE SCRIPT CENSUS ON VORTICES FORMING AND HOLDING (20:29, 2026-11-15): 253 scripts read, about forty with free phases; no stored run has vortices forming and staying on a lattice whose phase couplings learn under honest noise; the corpus's own July bench already found the collapse of 11.277; the genesis run's standing disorder is most likely its time step
+
+**Why.** Michael, after 11.277: "Look for more scripts than that on this kind of work. We had a ton." I had opened one
+script. They are right.
+
+**Scale (mine).** 5,170 own scripts in the parent corpus; 731 mention vortex, winding or plaquette; 340 in the core
+folders; 280 of those carry the coupling rule; 253 after exact copies and older canon versions are dropped (218,980
+lines). The 13 November script ledgers named 29 of the 96 that also have noise and a random or self-forming start.
+
+**Readers.** Four Sonnet readers, one slice each, neutral brief (what the script does, what its stored output says, no
+verdict): 232,428 + 302,326 + 233,522 + 256,500 = 1,024,776 tokens. Ledgers, slice lists and my replica script:
+`foundation-runs/research_2026-11-15/script_census/`. They are readers' readings except where marked "mine".
+**A fault in three ledgers, found by me:** `CL/out` is a link to the archive drive and the readers' file searches did
+not follow it, so several "no stored output" statements are wrong (living_vacuum_*.json, virtual_bench_s1b_joint_curves.json,
+lt75, lt79, lt81, lt155, lt157, lt161 to lt165 all exist). I read those files myself; rows below marked "mine".
+
+**What the stored files say, by family** (CL = the parent corpus).
+1. *February canon, one global coupling grown by the rule's formula from a hot start* (`80_bkt_clr_interplay` test 5,
+   `83_3d_loop_gas` test 7). Mine, from `out/lt75_bkt_clr_interplay.json` and `out/lt79_3d_loop_gas.json`: vortex
+   density 0.307 to 0 (2D) and 0.233 to 0 (3D) as K grows to 4.38. The rule's growth removes them.
+2. *Living vacuum, 7 March: 3D diamond L = 6, per-bond rule, random phases* (four scripts). Mine: Shannon form, 8
+   seeds, final K 2.0169 and vortex share 0 on all 8. `_v2`: at the step where the growing K passes 2/pi (step 483 to
+   497 of 3,000) the alpha formula reads 135.3 to 136.6; that is a waypoint. `_thermal` (noise that grows with K, dead
+   bonds re-born): the landing K follows the chosen knob, 0.05, 0.12, 0.26, 0.62 for K_th 0.2, 0.3, 0.5, 1.0; the last is
+   near 2/pi with 26% to 27% of loops wound and bond cosine 0.25 to 0.26 (hot disorder). The loop counter closes
+   four-site loops that are not loops of the diamond lattice (reader).
+3. *The LT-214 scripts, 3 April.* 2D: 11.277. Diamond: K 2.104 with 0.71 to 0.94 of bonds dead from weak starts, no
+   vortex count; `fiedler_proof` verdict OPEN, "Fiedler concentration NOT confirmed"; `fiedler_drain_analysis` ends in
+   a traceback (readers).
+4. *Spontaneous matter creation, EXP-LT-198: hot chaos cooled, frames and gauge links.* Verdicts are set by dead-bond
+   counts, not by an invariant (reader). Mine, verdict census of 32 files: S1 one NUCLEATED (L 6, 10 x 10 sweeps) and
+   one NO_TOPOLOGY (L 8); S2 to S4 NUCLEATED (L 8: 888 to 973 of 2,048 bonds dead, one cluster of 774 to 877); S5 and S6
+   LOCALIZED at L 8 (89 and 67 dead bonds), PERCOLATING at L 6; S7, the only set with several seeds: 12 NO_TOPOLOGY,
+   8 DEAD_BONDS_ONLY, none nucleated.
+5. *Oscillator matter creation, EXP-LT-199: real-time frame dynamics, noise cycle.* Frames: TOPOLOGY_TRANSIENT
+   throughout, and the fixed-coupling arms fall in the same class. D3 with phases: 311 of 864 loops wound at the end from
+   a random start and 284 to 357 from a placed line (mine for three files), net winding changing sign between files.
+   D5 quench: the same residue (2.131) for every quench time from 0.1 to 100 (reader).
+6. *Drive, then release* (LT-196, D9, Koide, Rust hydrogen and proton). A circulating frequency drive plants a winding
+   by step 70 to 90. Where a stored log follows it (`d9_frame_gfactor_v2_L8.log`): winding 0 from growth sweep 200 on,
+   dead bonds 779 to 0. Every stored D9 file: NO_NUCLEATION (readers).
+7. *Genesis, LT-219 and LT-220, 6 April* (`lattice_engine/src/bin/genesis.rs`; mine). The phase couplings are fixed at
+   4 and do not learn (line 105). Noise D = pi K max(0, (I - R0)/(1 - R0)) with I the mean bond cosine (lines 37 to 40).
+   Frame coupling is the product K0 max(cos cos_dr, 0). No phase vortex is counted; "matter" is the float charge sum.
+   One seed. The run log the registry cites is not in the corpus nor on the archive drive where I looked. The
+   journal's own table has D = 0.00 from step 10 to step 10,000 with I between 0.248 and 0.291: the noise is off and the
+   phases stay disordered, which continuous dynamics at K = 4 cannot do. The step is explicit Euler with
+   dt K 2z = 0.1 x 4 x 8 = 3.2, past the stability limit 2. **My numpy replica of the phase step**
+   (`phase_step_replica.py`, L 12): with no noise at all, a field 1e-6 from order falls to I = 0.09 by step 50 and
+   -0.014 after at dt 0.1, and stays at 1.000 for 10,000 steps at dt 0.02. With the feedback noise the replica sits at
+   I 0.59 to 0.61 (dt 0.1) and 0.54 to 0.56 (dt 0.02) with the noise standing on at D 4.3 to 5.6. It does not reproduce
+   the journal's 0.25, and the Rust program itself was not run.
+8. *The July virtual bench, S1b* (`out/virtual_bench_s1b_joint_curves.json`, 8 July; 6 to 8 seeds, real six-bond loop
+   windings, bootstraps; mine). A learning diamond lattice heated from order at K 2.103: L 8, noise 0.00231, 0.00314,
+   0.00427, 0.00581: K 1.967, 1.898, 1.404, 0.036; live share 1, 0.9997, 0.921, 0.081; wound loops 0, 0.0003, 0.053,
+   0.444. Windings appear as bonds begin to die. The susceptibility peak sits at K 0.92 to 1.09. The file's note:
+   "bond death is ABSORBING". **This is the collapse of 11.277, found in July in three dimensions; 11.277 repeats it in two.**
+9. *Moving vortex, LT-157 to LT-165.* The motion is imposed. Mine, `out/lt162_...json` test 5: PASS False, drag fit
+   R^2 -408, WAKE_CONFIRMED False. The free-motion drag law of 11.276 is not in the corpus.
+
+**Reading.** In every stored run with free phases and honest noise, the windings of the start go as the rule
+strengthens the bonds, or the lattice is so hot that what is counted is disorder. What stays are windings on dead
+bonds from weak starts and windings held by a standing drive. A number near the Kosterlitz-Thouless one appears three
+ways: as a waypoint the growing coupling passes, as a landing set by a chosen knob (K_th = 1.0; r near 5.9), and as
+the set point written into genesis's noise formula. In none is it a state the learning lattice reaches by itself.
+Repeated across the corpus and tonight: the wall below which a lattice dies, the collapse under heat, and windings
+appearing with the first dead bonds. Layer: these are the formation and number claims as run; the core hypothesis is
+not judged by them.
+
+**Never run.** Noise that depends on the lattice's state (the idea of LT-219) on a lattice whose phase couplings
+learn, with a stable time step, real loop counts, several seeds and a fixed-coupling control.
+
+**Open, for Michael.** (1) That thermostat test in the 2D instrument of 11.277. (2) Genesis rerun from a copy with a
+smaller time step, when the machine is free. (3) The corpus is not corrected by any of this without their word.
