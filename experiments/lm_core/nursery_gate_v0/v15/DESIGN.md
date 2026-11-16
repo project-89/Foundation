@@ -31320,3 +31320,104 @@ learn, with a stable time step, real loop counts, several seeds and a fixed-coup
 
 **Open, for Michael.** (1) That thermostat test in the 2D instrument of 11.277. (2) Genesis rerun from a copy with a
 smaller time step, when the machine is free. (3) The corpus is not corrected by any of this without their word.
+
+## 11.279 THE FRESH-SEED LEG AT 128 BACK READ (01:59, 2026-11-16): on eight fresh seeds every control and every line of the tier holds, so the tier is LAW (fresh-seed leg); the octave from 64 to 128 back costs a factor 1.10 in training, 90% interval 0.96 to 1.25; no cost is detected, the first law's cost is excluded, and the leg does not separate the power law from no cost
+
+**What was run.** 11.255 as amended by 11.258: eight as-built runs at 128 back, seeds 1301 to 1308, noise path 0, to
+120 per combination with checkpoints 48 and 96 and the certificate, from snapshot `run-e26a50dc3` (the driver from
+`run-2573cde09`). The driver started at 04:32:47 on 2026-11-15; its smokes ended and R-C1 and R-C2 held at 04:49:29;
+the eight were launched by 04:53:30. All eight ended with return code 0 between 01:36:01 and 01:56:47 on 2026-11-16,
+and the driver wrote "11.255 done" at 01:56:47. I ran the judge once, at 01:57, on the complete folder
+(`judge_128f.py lines`, unchanged since its commit in 11.258; code 0, nothing on the error stream). Its output is
+`studies/d1255_fresh128/judge_lines.txt`. Before that I had read only the driver's log (starts and ends) and
+process lists.
+
+**Departures, wall time only.** Twice I stopped and resumed two workers by PID (seeds 1307 and 1308) while other
+programs held the machine: 09:06:59 to 09:11:00 (load 245.56, mostly a browser) and 19:26:52 to 19:29:52 (load
+257.38, a video call) on 2026-11-15. A stopped process continues from the same state. Beside the leg ran niced
+single-thread work of mine: the hole test's toy runs and Lean compiles in the morning (11.271 to 11.276), the
+formation look's toy runs and corpus reading in the evening (11.277, 11.278). The runs took 20.75 to 21.12 h each
+(11.255 said about 21).
+
+**Controls.** R-C0, R-C1c, R-C1, R-C2, R-C3 and F-C0 all hold.
+
+**The lines.**
+
+| line | asked | measured | result |
+|---|---|---|---|
+| V128f | at least seven of eight runs valid at 48, 96 and 120; the 64-back shifts reproduce 11.255's table | 8 of 8; slots 50 to 79, nulls 0.232 to 0.315, contexts and fillers 1.000; the table is reproduced | HOLDS |
+| H-BOUND128f | largest answer column at most 2 at every checkpoint and in the certificate; the bound acted | as asked on all eight | HOLDS |
+| PHYSICS128f | the physics audit on the eight | passes | PASSES |
+| SHAPE128f | one shared curve (A 1.0, k 3.252), one free shift; chi-square at most 5.99 on 2 dof | shift 6.470; chi-square 0.48. Fitted against measured: 0.340 / 0.334 at 48, 0.674 / 0.692 at 96, 0.796 / 0.792 at 120 | HOLDS |
+| **C128f-F1** | F120 inside [0.655, 0.824] | F120 = 0.801 (interval recomputed for these seeds: the same) | HOLDS |
+| S128-F1 | \|Delta - 0.236\| at most 0.198 | 0.104 | HOLDS |
+| S128-COST | lower end L above 0 | L = -0.055 | FAILS |
+| S128-BOUND | upper end U at most 0.439 | U = +0.319 | HOLDS |
+
+Delta = +0.132, standard error 0.099 (sd of the eight steps 0.279), 90% interval [-0.055, +0.319]. By seed: +0.398,
++0.031, -0.038, -0.074, +0.363, +0.230, +0.475, -0.330.
+
+**Tier: LAW (fresh-seed leg).** The sentence 11.258 fixed for it, in full: "On fresh seeds, the power law fitted on
+16-64 back on the development seeds (beta 0.236) predicted the 128-back curve from each seed's own 64-back run: the
+fitted mean at 120 lies inside the interval committed before the run, and the seeds' own step does not refute the
+law's. With one noise path a seed this is weak: a cell with no cost past 64 back would pass about six times in ten,
+and a cell at the first law's cost about two times in three. The prediction was made beforehand and was not refuted
+on fresh seeds; whether that is 11.213's 'confirmed' is Michael's ruling." Still owed for the law: the certificate
+tier, the physics ruling on the soft gain, and the Lean law of 11.213's "Proven".
+
+**The step sentences (they change no tier).**
+- "On 8 fresh seeds, doubling the depth from 64 to 128 back multiplies the training needed to reach a given accuracy
+  on the shared curve by 1.096, 90% interval [0.962, 1.247]. The 64-back runs are C64f, from an earlier batch and
+  snapshot; R-C1 ties the code." An estimate; it claims no form.
+- "No cost is detected; the interval is [-0.055, +0.319]."
+- "On fresh seeds this octave costs less than the first law's exponent (0.439, taken as stated, without its fit
+  error), at 95% one-sided."
+- "The fresh-seed step does not refute the power law fitted on the development seeds. It does not separate that law
+  from no cost: 0 is inside [L, U]."
+
+**Against my expectations (11.255, and 11.258's restatement).**
+- Met: every control; eight valid runs; H-BOUND128f and PHYSICS128f; SHAPE128f; C128f-F1, S128-F1 and the tier;
+  Delta between +0.10 and +0.45 (it is +0.132, near the bottom of that range); S128-COST fails (my weak call); about
+  21 h a run. 11.255's range for the measured mean at 120 (0.68 to 0.80) holds: 0.792.
+- Missed: I expected S128-BOUND to fail; it holds. 11.258 put F120 between 0.68 and 0.80; it is 0.801. 11.258 said
+  the measured mean would sit 0.01 to 0.04 above F120; it sits 0.009 below. All three misses lie on the side of a
+  smaller cost than I expected.
+
+**Described, no line.**
+- Measured cell means at 48 / 96 / 120: 0.334, 0.692, 0.792. Against each form on these seeds: no cost 0.384, 0.727,
+  0.832; saturating (F4) 0.365, 0.696, 0.807; hand-off 0.340, 0.645, 0.764; power law (F1) 0.337, 0.638, 0.758; the
+  development seeds' measured step 0.316, 0.584, 0.708; the first law 0.308, 0.560, 0.684.
+- Steps inside [L, U], without F1's fit error: no cost, F4 (+0.085), the hand-off (+0.218) and F1 (+0.236). Outside:
+  the step measured on the development seeds (+0.374) and the first law (+0.439).
+- Exact sign-flip tests over the eight steps: "mean step at most 0" p = 0.121; "mean step at least 0.439" p = 0.008.
+- Pooled with the development seeds' six run pairs (14 steps, described only): mean +0.243, standard error 0.100, 90%
+  interval [+0.065, +0.421]. The six alone: +0.392.
+- The certificate, cell means at 128 back beside C64f: owner recalls with no filler lit 0.999 and 0.998; certified
+  unit by unit 0.820 and 0.842; owners right 0.940 and 0.962.
+- Slots in use at 120: 60 to 79 (C64f's mean 72.4). Searches that accept nothing rise through every run: 0.002 to
+  0.006 up to 48, 0.036 to 0.058 from 48 to 96, 0.103 to 0.157 from 96 to 120.
+- Between-context share at 96: band 4 0.0096, band 5 0.0425; band 5 above band 4 on 8 of 8 runs.
+- F1's interval at 96, [0.549, 0.726] (no line): the fitted mean 0.683 and the measured mean 0.692 are inside.
+
+**Post hoc, from the judge's per-seed table (a description, nothing claimed).** The seeds' steps follow their own
+64-back shifts: r = -0.83 over the eight. The seeds with the slowest 64-back runs (1308, 1304, 1303) have steps
+below zero, and the fastest (1307, 1301, 1305) have the largest. The 128-back shifts are tighter across seeds (sd
+0.162) than the 64-back shifts (sd 0.283), and they follow the 64-back shifts only weakly (r = +0.31). So with one
+noise path a seed, most of a seed's step here is the luck of its two runs, as 11.255 said it would be (point 3 of
+what the leg cannot conclude). The mean step is not touched by this: it is the difference of the two cell means,
+6.446 - 6.314.
+
+**Where the two legs stand.** The development leg held in 11.254 (step +0.392 on six run pairs of two seeds) and
+the fresh-seed leg holds here (step +0.132 on eight seeds, one path each). The two measured steps differ: the
+development seeds' step lies outside the fresh seeds' 90% interval. The power law's step (+0.236) lies between
+them and inside both. The fresh seeds' cell means sit nearest the saturating form at 96 and 120. No form is
+claimed from that; this leg was built to test F1's prediction, and it cannot separate F1 from its neighbours on
+the low side.
+
+**What is and is not said.** Said: the prediction made before the run was not refuted on fresh seeds, on every
+line the tier asks. Not said: that the law holds, that its form is known, or that 11.213's "confirmed" is met.
+That ruling is Michael's. The depth law in Lean stays as it was: two forms, both conditional.
+
+**Next.** The gate and the merge of the local commits (the five Lean files of 11.272 need their build and views
+first); then the pacemaker retest (11.269, 11.274) and after it the 256-back rung (11.270, 11.275), both ordered by
+Michael on 2026-11-15, each from a snapshot of the gated commit.

@@ -1,0 +1,66 @@
+11.255: THE FRESH-SEED LEG AT 128 BACK
+CONTROLS
+   R-C0 (the configuration is the ladder's): holds
+   R-C1c (run_probe.py and read_cert.py are the ladder snapshot's, byte for byte): holds
+   R-C1 (as built, this snapshot is the ladder's code, bit for bit, at 4 back): holds
+   R-C2 (the 128-back smoke completed and recorded 128 back): holds
+   R-C3 (every output records its arm, 128 back, 120 per combination, noise tag 0, checkpoints 48/96/120): holds
+   F-C0 (snapshot.txt holds run-e26a50dc3: yes; the log records "R-C1c, R-C0 and F-C0 hold; 11.255 starts from run-e26a50dc3": yes): holds
+V128f (valid at 48, 96 and 120: slots <= 120, nulls <= 0.35, contexts and fillers >= 0.95; at least seven of eight; the three-point 64-back shifts reproduce 11.255's table within 0.0006)
+   C128f_1301: P48 slots 59 nulls 0.263 contexts 1.000 fillers 1.000 ok; P96 slots 76 nulls 0.253 contexts 1.000 fillers 1.000 ok; P120 slots 77 nulls 0.315 contexts 1.000 fillers 1.000 ok
+   C128f_1302: P48 slots 52 nulls 0.255 contexts 1.000 fillers 1.000 ok; P96 slots 62 nulls 0.253 contexts 1.000 fillers 1.000 ok; P120 slots 66 nulls 0.242 contexts 1.000 fillers 1.000 ok
+   C128f_1303: P48 slots 58 nulls 0.284 contexts 1.000 fillers 1.000 ok; P96 slots 73 nulls 0.253 contexts 1.000 fillers 1.000 ok; P120 slots 77 nulls 0.255 contexts 1.000 fillers 1.000 ok
+   C128f_1304: P48 slots 50 nulls 0.266 contexts 1.000 fillers 1.000 ok; P96 slots 59 nulls 0.250 contexts 1.000 fillers 1.000 ok; P120 slots 60 nulls 0.232 contexts 1.000 fillers 1.000 ok
+   C128f_1305: P48 slots 54 nulls 0.255 contexts 1.000 fillers 1.000 ok; P96 slots 68 nulls 0.258 contexts 1.000 fillers 1.000 ok; P120 slots 71 nulls 0.237 contexts 1.000 fillers 1.000 ok
+   C128f_1306: P48 slots 53 nulls 0.242 contexts 1.000 fillers 1.000 ok; P96 slots 72 nulls 0.253 contexts 1.000 fillers 1.000 ok; P120 slots 79 nulls 0.260 contexts 1.000 fillers 1.000 ok
+   C128f_1307: P48 slots 61 nulls 0.247 contexts 1.000 fillers 1.000 ok; P96 slots 71 nulls 0.258 contexts 1.000 fillers 1.000 ok; P120 slots 76 nulls 0.266 contexts 1.000 fillers 1.000 ok
+   C128f_1308: P48 slots 55 nulls 0.260 contexts 1.000 fillers 1.000 ok; P96 slots 69 nulls 0.247 contexts 1.000 fillers 1.000 ok; P120 slots 71 nulls 0.253 contexts 1.000 fillers 1.000 ok
+   C64f's three-point shifts equal the preregistered table: yes
+V128f (8 of 8 runs usable; dropped: none): HOLDS
+H-BOUND128f (largest answer column <= 2 at every checkpoint and in the certificate, and the bound acted, on every run of the eight): HOLDS
+PHYSICS128f (judge_c6s.py on the eight): PASSES
+SHAPE128f (A 1.0, k 3.252 fixed; one free shift on the cell means at 48, 96, 120): shift 6.470, chi^2 0.48 on 2 dof (asked at most 5.99): HOLDS
+   fitted against measured: P48 0.340 / 0.334, P96 0.674 / 0.692, P120 0.796 / 0.792
+F1's interval for F120: committed [0.655, 0.824] (eight seeds); recomputed from the stored development runs for these 8 seeds [0.655, 0.824] (bootstrap mean 0.742); used: the committed interval; the recomputed ends are within 0.0006 of it
+F120 = 0.801, the mean over 8 usable seeds of the shared curve at each seed's three-point shift, at 120
+C128f-F1 (F120 0.801 inside [0.655, 0.824], both ends included): HOLDS
+Delta +0.132, se 0.099 (sd of the steps 0.279, n 8, t 1.895), 90% interval [-0.055, +0.319]; the octave's budget factor 2^Delta 1.096, 90% interval [0.962, 1.247]
+S128-F1 (|Delta - 0.236| = 0.104, asked at most 0.198): HOLDS
+S128-COST (L -0.055, asked above 0): FAILS
+S128-BOUND (U +0.319, asked at most 0.439): HOLDS
+TIER
+   LAW (fresh-seed leg)
+   "On fresh seeds, the power law fitted on 16-64 back on the development seeds (beta 0.236) predicted the 128-back curve from each seed's own 64-back run: the fitted mean at 120 lies inside the interval committed before the run, and the seeds' own step does not refute the law's. With one noise path a seed this is weak: a cell with no cost past 64 back would pass about six times in ten, and a cell at the first law's cost about two times in three. The prediction was made beforehand and was not refuted on fresh seeds; whether that is 11.213's 'confirmed' is Michael's ruling."
+   Still owed for the law: the certificate tier, the physics ruling on the soft gain, and the Lean law of 11.213's 'Proven'.
+The step lines add sentences and change no tier:
+   always: "On 8 fresh seeds, doubling the depth from 64 to 128 back multiplies the training needed to reach a given accuracy on the shared curve by 2^Delta, 90% interval [0.962, 1.247]. The 64-back runs are C64f, from an earlier batch and snapshot; R-C1 ties the code." An estimate; it claims no form.
+   S128-COST: "No cost is detected; the interval is [-0.055, +0.319]."
+   S128-BOUND: "On fresh seeds this octave costs less than the first law's exponent (0.439, taken as stated, without its fit error), at 95% one-sided."
+   S128-F1: "The fresh-seed step does not refute the power law fitted on the development seeds." "It does not separate that law from no cost: 0 is inside [L, U]."
+DESCRIBED, NO LINE
+   measured mean at 120, no line: M120 0.792 (1301: 0.784, 1302: 0.740, 1303: 0.818, 1304: 0.807, 1305: 0.773, 1306: 0.729, 1307: 0.867, 1308: 0.818); F120 0.801; measured minus fitted -0.009. At 96: measured 0.692, fitted 0.683; at 48: measured 0.334, fitted 0.348
+   per seed: 64-back shift (three-point), 128-back shift, step; accuracy at 48 / 96 / 120 | F1's prediction | no cost's prediction
+      1301: c64 5.991, c128 6.388, step +0.398; 0.349 0.740 0.784 | 0.393 0.769 0.867 | 0.465 0.844 0.916
+      1302: c64 6.524, c128 6.555, step +0.031; 0.253 0.688 0.740 | 0.300 0.552 0.687 | 0.331 0.651 0.777
+      1303: c64 6.353, c128 6.316, step -0.038; 0.339 0.773 0.818 | 0.321 0.623 0.754 | 0.363 0.721 0.833
+      1304: c64 6.408, c128 6.335, step -0.074; 0.396 0.734 0.807 | 0.313 0.600 0.733 | 0.351 0.699 0.816
+      1305: c64 6.093, c128 6.456, step +0.363; 0.344 0.701 0.773 | 0.368 0.730 0.840 | 0.431 0.814 0.897
+      1306: c64 6.567, c128 6.796, step +0.230; 0.289 0.479 0.729 | 0.295 0.535 0.669 | 0.324 0.633 0.762
+      1307: c64 5.908, c128 6.383, step +0.475; 0.263 0.724 0.867 | 0.416 0.797 0.886 | 0.494 0.866 0.929
+      1308: c64 6.666, c128 6.336, step -0.330; 0.440 0.701 0.818 | 0.287 0.496 0.627 | 0.310 0.591 0.724
+   cell means at 48 / 96 / 120 measured: 0.334 0.692 0.792; each form's prediction on these 8 seeds (11.255's table, for eight, beside):
+      no cost past 64 back (step +0.000): 0.384 0.727 0.832   (table 0.384 0.727 0.832)
+      F4, saturating (step +0.085): 0.365 0.696 0.807   (table 0.365 0.696 0.807)
+      the hand-off model (step +0.218): 0.340 0.645 0.764   (table 0.340 0.645 0.764)
+      F1, the power law (step +0.236): 0.337 0.638 0.758   (table 0.337 0.638 0.758)
+      the step measured on the development seeds (11.254) (step +0.374): 0.316 0.584 0.708   (table 0.316 0.584 0.708)
+      the first law (step +0.439): 0.308 0.560 0.684   (table 0.308 0.560 0.684)
+   F1's interval at 96: committed [0.549, 0.726], recomputed for these seeds [0.549, 0.726]; the fitted mean at 96 0.683 is inside the recomputed one (measured 0.692: inside)
+   forms whose step lies inside [L, U] (without F1's fit error; S128-F1 adds 0.034): no cost past 64 back (+0.000) in, F4, saturating (+0.085) in, the hand-off model (+0.218) in, F1, the power law (+0.236) in, the step measured on the development seeds (11.254) (+0.374) OUT, the first law (+0.439) OUT
+   exact sign-flip tests over the 8 steps: mean step <= 0, p 0.121; mean step >= 0.439, p 0.008
+   the step pooled with the development seeds' six run pairs (14 steps; described only): mean +0.243, se 0.100, 90% interval [+0.065, +0.421] (t 1.771); the six alone: mean +0.392; sign-flip p, mean <= 0 0.015, mean >= 0.439 0.038
+   between-context share at 96: band 4 0.0096, band 5 0.0425 (cell mean over the 8); band 5 above band 4 on 8 of 8 runs
+   the certificate, cell means (128 back | C64f): owner recalls with no filler lit 0.999 | 0.998; certified unit by unit 0.820 | 0.842; owners right 0.940 | 0.962
+   slots in use at 120: 1301: 77, 1302: 66, 1303: 77, 1304: 60, 1305: 71, 1306: 79, 1307: 76, 1308: 71; C64f's mean 72.4
+   searches that accept nothing, 0-48 / 48-96 / 96-120: 1301: 0.0028 / 0.0441 / 0.1026; 1302: 0.0027 / 0.0507 / 0.1485; 1303: 0.0024 / 0.0467 / 0.1129; 1304: 0.0030 / 0.0460 / 0.1180; 1305: 0.0028 / 0.0429 / 0.1031; 1306: 0.0064 / 0.0580 / 0.1448; 1307: 0.0060 / 0.0578 / 0.1571; 1308: 0.0031 / 0.0355 / 0.1074
+   hours per run (run + certificate): 1301: 21.12, 1302: 20.84, 1303: 20.93, 1304: 20.75, 1305: 20.95, 1306: 20.99, 1307: 21.01, 1308: 21.05
