@@ -31421,3 +31421,80 @@ That ruling is Michael's. The depth law in Lean stays as it was: two forms, both
 **Next.** The gate and the merge of the local commits (the five Lean files of 11.272 need their build and views
 first); then the pacemaker retest (11.269, 11.274) and after it the 256-back rung (11.270, 11.275), both ordered by
 Michael on 2026-11-15, each from a snapshot of the gated commit.
+
+## 11.280 THE PACEMAKER'S K = 32 LINE, RETEST READ (05:52, 2026-11-16): on four fresh seeds every control and all three lines hold; the K = 32 gate holds under the pacemaker by the measure of 11.269 as amended by 11.274, and on these seeds 11.215's own unedited table holds too (3 runs of 4); 11.256 as preregistered did not hold, and adoption is Michael's ruling
+
+**What was run.** 11.269 as amended by 11.274: the stage-2 world at K = 32 (T 2, 512 per combination, traced) on
+seeds 1901 to 1904, the exact cycle (`RE_K32_s`) beside the pacemaker with 64 units (`RP_K32_s`). The organism
+ran from the pacemaker test's own snapshot `run-2573cde09`; the driver, the new measure and the judge came from
+`run-3df05a039`, the gated commit that carries 11.279. The driver started at 02:15:11 on 2026-11-16, after the
+fresh-seed leg had been read (F-C0) and with no other organism work on the machine. Its two smokes ended by
+02:19:20 and T-C1 and T-C4 held. The eight runs were launched between 02:19:20 and 02:22:51 and ended with return
+code 0 between 05:40:56 and 05:50:13 (3 h 21 min to 3 h 28 min each). The driver wrote "11.269 done" at 05:50:13. No
+worker was paused. I ran the judge once, at 05:51 (`judge_1269.py lines`, the snapshot's copy, identical to the
+committed one; code 0, nothing on the error stream). Its output and the driver's log are in
+`studies/d1269_pm_retest/read/`. Before that I had read only the driver's log lines, the process list and file sizes.
+
+**Controls.** T-C0, T-C3, T-C2, T-C5, T-C1 and T-C4 hold, and every run records its arm, seed, K, T, budget and the
+new measure. F-C0 held at the start.
+
+**The lines.**
+
+| line | asked | found | result |
+|---|---|---|---|
+| T-EXACT (control) | the gate under the new measure holds on the exact arm | valid, PG-OUT and PG-CAP on 4 of 4; RACE-OWN on 4 of 4 (asked 3); LOW KEY and COUNT on 4 of 4 | HOLDS |
+| **T-K32** | the same gate on the pacemaker arm; each pacemaker run's target accuracy at least the larger of 0.90 and the exact arm's minus 0.05 | the gate holds (RACE-OWN 4 of 4, LOW KEY 4 of 4, COUNT 4 of 4); targets 0.980, 1.000, 1.000, 1.000 against 1.000, 1.000, 0.999, 1.000 | HOLDS |
+| PHYSICS | the physics audit on the eight runs; P-C3's count identities on the four pacemaker runs | passes on both arms; every identity holds (65,536 gap windows timed and 65,536 cycles completed on each run, none cut) | HOLDS |
+
+By run, the new bound at a gain lead of 3/20 (asked at least 0.80): exact 0.963, 0.995, 0.994, 0.994; pacemaker
+0.967, 0.995, 0.995, 0.994. No evaluation onset was won by a slot outside the family on any run (0 of 1,536).
+
+**The strays, each priced by its key** (a stray is behind when its mean margin is at least 0.1065).
+- Exact, seed 1901: slot 79 of target 32; 3 wins, the last at trial 1,552; key 0.218, mean margin 0.234; not behind
+  on 3.25% of presentations, charged in full.
+- Pacemaker, seed 1901: slot 1 of target 33; 3 wins, the last at trial 776; key 0.140, mean margin 0.396.
+- Pacemaker, seed 1904: slot 43 of target 33; 2 wins, the last at trial 1,506; key 0.119, mean margin 0.393.
+- The other five runs have none.
+
+**The sentence this outcome allows (11.274's, in full).** "On four fresh seeds, under a race measure written after
+11.256's K = 32 line failed and after its cause was seen on stored runs (it fails none of twenty stored trained
+organisms where 11.215's fails six), the K = 32 gate holds under the pacemaker. 11.256 as preregistered did not
+hold. Every line of the pacemaker test has then held once. Whether that adopts the pacemaker and closes step 3 is
+Michael's ruling."
+
+**Reported, no line.**
+- *11.215's own table, unedited.* Exact arm: its race clause holds on 4 of 4 (bounds 0.997, 0.997, 0.996, 0.996).
+  Pacemaker arm: on 3 of 4 (0.969, 0.996, 0.997, and 0.621 on seed 1904). 11.215 asks 3 of 4, so on these seeds the
+  old gate holds under the pacemaker as well. In 11.267, on seeds 1401 to 1404, it held on 1 of 4. Seed 1904's run
+  is the case the new measure was written for: one context's home with two early wins inside a target's family
+  brings the old lead share to 0.625, and priced by its key the same run reads 0.994.
+- *Context homes inside a target's 11.215 family:* 1 on the exact arm and 4 under the pacemaker (11.267: 1 and 7).
+  Of them the new rule keeps none and 2 as rivals. So two context homes under the pacemaker won too often or too
+  late to be strays, and they are counted in full.
+- *Target races won by the slot that had just won the context:* 1 and 2 in training, none in the evaluation.
+- The lowest target accuracy is the pacemaker's on seed 1901, 0.980, with a lead share of 0.977.
+
+**Against my expectations (11.269 and 11.274).**
+- Met: every control; T-EXACT, T-K32 and PHYSICS; no outside win; LOW KEY on all eight with stray keys between 0.08
+  and 0.25 (0.119 to 0.218); 11.215's own clause fails one pacemaker run and no exact run; more context homes inside
+  a family under the pacemaker (4, in my range of four to nine) than on the exact cycle (1); at most two target
+  races a run won by the context's last winner, none in the evaluation.
+- Missed: I said every target would be at least 0.99; the pacemaker's seed 1901 is 0.980. I said every new bound
+  would be at least 0.98; two are 0.963 and 0.967 (seed 1901 on both arms). I said one to three strays on each
+  pacemaker run; two of the four have none. I said no context's home would be kept as a rival; two are, under the
+  pacemaker. I said the not-behind charge would stay under 0.03; it is 0.0325 on the exact arm's seed 1901.
+
+**What this does and does not show.** The line that failed in 11.267 holds here on other seeds under a changed
+measure, and the exact arm passes the same measure, so the measure is not what lets the pacemaker through. That
+11.215's own gate also holds on these seeds says the failure of 11.267 was not repeated; with four seeds a cell
+it does not say why. The count of context homes inside a family is again larger under the pacemaker (4 against 1,
+after 7 against 1). That makes "the pacemaker makes early stray wins more common" a hypothesis worth its own
+test; it is not shown, and nothing here measures a cause. As 11.269 said: four seeds, one cluster size, one world;
+the outside charge cannot certify a rate below about 0.002; no certificate is measured on pacemaker organisms; the
+lever is not in this test. 11.256's first verdict stands as recorded.
+
+**Open, for Michael.** Whether this adopts the pacemaker for the K = 32 world and closes step 3 of continuous
+operation.
+
+**Next.** The 256-back rung (11.270, 11.275), ordered by Michael on 2026-11-15, starts from this snapshot's driver
+once this entry is gated.
