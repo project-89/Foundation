@@ -31125,3 +31125,123 @@ ratio of 1.5 is not explained. Healing of the cut bonds was dropped (11.273). Th
    has no fitted constant.
 2. Measure the mobility directly: one vortex under an imposed current, at several temperatures and rates.
 3. The three-dimensional hold test of 11.257 (a carved tube, linked loops), with a frozen-field arm.
+
+## 11.277 DO VORTICES FORM ON A LATTICE THAT LEARNS, AND WHAT SITS AT ITS EDGE: A DEVELOPMENT LOOK (19:36, 2026-11-15): from random phases the windings leave unless the rule cuts holes round them, which it does only from a weak start at almost no noise; heated, the living lattice dies whole at about twice the stiffness of a Kosterlitz-Thouless edge; nothing is claimed
+
+**Why.** Michael, after the hole test's read (11.276), spelling tidied: "On a living lattice with random phases and
+noise do vortices form though? And our prior work was that under the Shannon form of the CLR they form and at that
+edge we find a number related to BKT." The hole test placed its pair by hand at T = 0.1, where a fixed lattice at K_b
+is about twenty times stiffer than its edge. It could answer neither half.
+
+**What the stored March files say (read before any run; mine).**
+- The test of LT-214 is `papers/publication/coherence_lattice_alpha/scripts/clr_bkt_convergence.py`: 2D square
+  lattice, L = 16, random phases, uniform start K, r = 6. Its rule is `dK = eta (R0(K) cos - 2 K / r)`, the plain
+  rule of the hole test. The structural (Fiedler) term of LT-174 is not in it. Its rate is eta = 0.01 per unit time
+  in today's units; its noise (0.3, added as dt sigma xi) is T = dt sigma^2 / 2 = 0.0045.
+- Its stored output `data/clr_bkt_convergence.json`: start 0.01 ends with 2 plaquette windings, 12.9% of bonds dead
+  and K 2.154; starts 0.05, 0.1, 0.5 and 1.0 end with 0 windings, no dead bond and K 2.168. None ends near 2/pi (the
+  file's own gap: 238% to 241%).
+- The registry's LT-214, in its own note of 2026-06-20: the strong form ("the rule tunes itself to exactly 2/pi") is
+  refuted; kept are a one-sided wall below the edge and K_bulk near 16/pi^2 as a conditional operating point. 11.257
+  found 16/pi^2 only with phases frozen into an imposed pattern.
+
+**Runs (development; seeds 1 and 2; expectations committed first, 29399e6aa).** `studies/d1277_form2d/form2d.py`:
+hole2d's dynamics and rule with np.roll sums, R0 from a table of the same continued fraction (largest difference
+8.6e-11), the same uniform fixed point (2.17248) and the same winding counter (the pair field reads +1 and -1 on the
+same plaquettes). 73 runs, none failed. Outputs `foundation-runs/d1277/dev`; tables `studies/d1277_form2d/dev/tables.txt`.
+- *A, the quench.* L 32, dt 0.05, random phases. Static K_b; living from K 0.01, 0.1 and K_b at eta 0.01, 0.1 and
+  1.0; T 0.0045 (March's) and 0.1 (the hole test's); 60,000 steps (200,000 for the weak starts at eta 0.01).
+- *B, heating.* L 24, dt 0.02, 300,000 steps, averages over the second half. Living from order at K_b, eta 0.1, T
+  0.3 to 1.0 on two seeds; eta 0.02 at three T; a random start at three T; static K = 1 and K = K_b as the instrument
+  (helicity modulus Y against the universal Y / T = 2/pi).
+- *The census (post hoc: written after the first A rows were seen).* A plaquette winding across a dead bond means
+  nothing, since the two phases are not coupled. A hole is a connected set of plaquettes that touch a dead bond; its
+  rim is live, and the sum of the plaquette windings inside equals the rim's winding. Where the dead bonds percolate
+  (one hole over more than three quarters of the lattice) the census is forced to zero and says nothing.
+
+**A, the quench** (seed 1 / seed 2; "gone" = the step at which no winding is left).
+
+| T | start K | eta | result |
+|---|---|---|---|
+| 0.0045 | static K_b | - | gone at 5,200 / 1,800 |
+| 0.0045 | K_b | 0.01, 0.1, 1.0 | gone at 50,000 / 1,600; 9,000 / 3,200; 7,000 / 1,800; dead bonds at most 0.030 |
+| 0.0045 | 0.1 | 0.01 | dead 0.021 / 0.000; 4 / 0 holes, **2 / 0 wound** (seed 2 gone at 26,500) |
+| 0.0045 | 0.1 | 0.1 | dead 0.088 / 0.053; 7 / 6 holes, **2 / 2 wound** |
+| 0.0045 | 0.1 | 1.0 | dead 0.436 / 0.433, percolating |
+| 0.0045 | 0.01 | 0.01 | dead 0.128 / 0.144 (still moving); 8 / 9 holes, 0 / 0 wound; about 10 / 9 plaquette windings, all on dead bonds |
+| 0.0045 | 0.01 | 0.1, 1.0 | dead 0.456 / 0.462; 0.604 / 0.612, percolating |
+| 0.1 | static K_b | - | gone at 2,000 / 1,000 |
+| 0.1 | K_b | 0.01, 0.1, 1.0 | gone at 2,800 / 1,200; 9,600 / 3,600; 3,000 / 800; dead at most 0.035 |
+| 0.1 | 0.1 | 0.01, 0.1, 1.0 | dead 0.993 / 0.993; 0.920 / 0.881; 0.676 / 0.662 |
+| 0.1 | 0.01 | 0.01, 0.1, 1.0 | dead 1.000 / 1.000; 1.000 / 1.000; 0.995 / 0.989 |
+
+No run ends with a winding on a fully live plaquette. Of 36 living runs 27 end alive (dead share under 0.9), with
+live coupling 2.04 to 2.17; none within 10% of 2/pi or of 16/pi^2.
+
+**B, heating a living lattice from order** (eta 0.1; the two seeds agree to 0.004 in K).
+
+| T | K live | bond cosine | K / T | Y / T | windings per live plaquette |
+|---|---|---|---|---|---|
+| 0.30 | 2.013 | 0.959 | 6.71 | 6.43 | 0 |
+| 0.50 | 1.879 | 0.925 | 3.76 | 3.47 | 0 |
+| 0.60 | 1.798 | 0.906 | 3.00 | 2.70 | 0 |
+| 0.70 | 1.699 | 0.883 | 2.43 | 2.13 | 0 |
+| 0.75 | 1.638 | 0.869 | 2.18 | 1.88 | 0 |
+| 0.80 | 1.562 | 0.852 | 1.95 | 1.64 | 0 |
+| 0.85 | 1.450 / 1.454 | 0.828 | 1.71 | 1.39 | 0.0002 / 0.0001 |
+| 0.90 | dead: more than half the bonds dead by step 78,750 / 81,000, all dead after | | | | |
+| 1.00 | dead | | | | |
+
+- The living rows sit on the rule's fixed point, cos = 2K / (r R0(K)) (K 1.450 gives 0.829; measured 0.828).
+- A random start ends in the same state as the ordered one at T 0.3, 0.6 and 0.8 (K to 0.001).
+- eta 0.02 agrees at 0.7 and 0.8 (1.700 against 1.699; 1.566 against 1.562). At 0.9 it has not settled in 300,000
+  steps: K live 1.609, 1.458, 1.332, 1.234, 1.049 at steps 37,500, 75,000, 150,000, 225,000, 300,000, still sliding.
+- Instrument. Static K = 1: Y/T 0.884, 0.657, 0.558, 0.407, 0.101 at T 0.8, 0.9, 0.95, 1.0, 1.1, crossing 2/pi near
+  T 0.91 (K/T 1.10, cosine 0.70, windings on 1.2% of plaquettes). Static K_b: 0.897, 0.709, 0.461, 0.138 at T 1.7,
+  1.9, 2.1, 2.3, crossing near 1.96 (K/T 1.11, cosine 0.69, 1.2%). The infinite lattice's edge is K/T = 1.12; the
+  corpus's own crossing of 2026-07-05 is 1.08 at L = 32.
+
+**Expectations against results.** A1 held. A2 held. A3: held at eta 0.01 and 0.1 for T 0.0045; MISS, eta 1.0 does not
+kill the lattice there (0.60 to 0.61 dead, the rest alive at K 2.17); MISS, I wrote A3 without separating the two
+temperatures, and at T 0.1 the weak start dies at every rate, for the opposite reason to mine (noise, not speed: the
+fast rule is the one that saves islands, 0.5% to 1.1% of bonds). A4 held. B1 held (between 0.85 and 0.90; my guess
+0.85). B2 held (K 1.45, Y/T 1.39). B3 held. B4 held for both static lattices. B5 held at 0.7 and 0.8, undecided at 0.9.
+
+**Readings (development, two seeds; nothing is claimed).**
+1. *Do vortices form?* A random start holds windings from its first step; the question is which stay. With fixed
+   couplings none stay. With the rule started at its own strength none stay either, and at most a few per cent of
+   bonds are cut. The rule keeps a winding only by cutting a hole round it. That needs a weak start (phases still
+   disordered while the rule acts) and almost no noise: 3 of the 4 runs from K 0.1 at eta 0.01 and 0.1 end with a +1
+   and a -1, each round a hole, with 2% to 9% of bonds dead. March's own start (K 0.01) cuts more (13% to 14%) and
+   traps none on these two seeds; the ten or so "vortices" a plaquette count shows there sit on dead bonds. The March
+   file's "2" was counted that way; its state was not saved, so whether it held a wound hole is not known.
+2. *With real noise.* At T 0.1 the weak start is on the dead side of the wall: 0.88 to 1.00 of the bonds die at eta
+   0.01 and 0.1.
+3. *The edge of a living lattice (r = 6) is a collapse, not a Kosterlitz-Thouless edge.* Heated from order it follows
+   its fixed point down to K 1.45 at T 0.85 and is dead at 0.90. At its last living temperature Y/T = 1.39, which is
+   2.2 times 2/pi, with windings on 0.02% of plaquettes against 1.2% at a fixed lattice's edge. A fixed lattice of the
+   same starting strength keeps its order to T near 1.96: the living one lets go at less than half that.
+4. *So noise does not make vortices on a living lattice in steady state:* it dies before it is hot enough.
+5. *Where a number near the Kosterlitz-Thouless one does sit* (an inference from the rule and today's static rows, not
+   a measured line). A weak coupling grows only where cos > 4/r = 2/3. A fixed lattice has cosine 2/3 near K/T 1.03
+   (0.681 at 1.05, 0.650 at 1.00), about 7% from its edge at this size (1.10, cosine 0.70). With r = 6 the wall for a
+   weak lattice lies beside the edge. It lies there because r = 6: the wall is at cos = 4/r, and r = 4/0.70 = 5.7
+   would put it on the edge. The script's comment ("must be > ~4.2 for BKT window") and the corpus's calibrated
+   r = 5.885 show r was chosen with this in view. The registry's "one-sided wall" survives in this form.
+
+**Not shown.** Other values of r (the mean-field argument says the collapse moves with r; not run). The structural
+(Fiedler) term: not in these runs and not in the March 2D script. Three dimensions. Sizes other than 24 and 32.
+Whether a self-formed wound hole survives noise (11.276 says a living vortex walks out of its hole; not run from a
+quench). The edge at eta 0.02. The census where dead bonds percolate. Which layer: this touches the numbers (2/pi and
+16/pi^2 as outputs of the rule). On the core hypothesis it adds, at development grade, one measured difference
+between living and static (the collapse under heat) and one way a winding forms unplaced (a wound hole from a weak
+start).
+
+**Machine.** A Zoom call raised the load to 295 at 19:17 (56 of its threads runnable). I paused my three lists at
+19:17:34 and resumed them one at a time. At 257 with my lists idle I paused two workers of the running leg 11.255
+(71583, 71744) from 19:26:52 to 19:29:52 under the safety resumer (`d1255/paused_by_lead.log`): wall time only, to be
+stated in the leg's read.
+
+**Open, for Michael.** (1) Fresh seeds and a preregistration for readings 1 and 3, if they are to be claimed.
+(2) The r scan: is there an r that puts the collapse on the Kosterlitz-Thouless edge, and can r be derived rather
+than chosen. (3) Noise on a self-formed wound hole (a hold test from a quench). The three follow-ups of 11.276 stand.
