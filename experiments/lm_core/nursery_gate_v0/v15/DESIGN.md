@@ -32154,3 +32154,28 @@ on what it was about: the coupling to 0.2%, the bracket of the fold in a 6,000-u
 the time to pass the fold within 12%. One registered line failed on one run, and 11.293 shows why: near the fold
 the living state is mortal. The broader statements (the diagram above r*, "cannot live hot") are the equation's,
 supported by 11.292's contrast but not resolved by a run under the plain rule.
+
+**Addendum to 11.294, Lean (05:01, 2026-11-17): the plain rule's cost elasticity is below one, now a theorem.**
+11.281 and 11.288 used one fact about the plain rule that `SettledLattice.lean` carried only as a hypothesis
+(`hrule` of `stable_elasticity_lt_one`): the elasticity of its cost slope, k U''/U', is below one. It is now
+proved in the same file (section E), from two lemmas in the tree since October (`Bessel.hasDerivAt_R0`,
+`Bessel.R0_deriv_pos`):
+- `clrCostSlope_hasDerivAt`: the slope of 2k/(r R0(k)) is 2 (R0 - k R0') / (r R0^2), with R0' = 1 - R0^2 - R0/k.
+- `clrCostSlope_elasticity_eq`, `clrCostSlope_elasticity_eq'`: the cost elasticity is 1 - k R0'/R0, which is
+  2 + k R0 - k/R0. It does not depend on r.
+- `clrCostSlope_elasticity_lt_one`: it is below one at every k > 0 (because R0' > 0).
+- `clr_stable_elasticity_lt_one`: at a root u(k/T) = 2k/(r R0(k)) through which the bracket falls, (k/T) u'/u < 1.
+Single-file compile against W2: exit 0, no sorry, axioms propext, Classical.choice, Quot.sound. Two node records
+added (flagged rooted, to be checked at the next render). Not built by lake and not in the registry yet: that waits
+for a free machine, with the rest of the file.
+What this does NOT say. Nothing in it is about a lattice: `u` is any function and `u'` any number. That the fixed
+lattice's alignment answers the coupling less than in proportion only above K/T 1.00 is the table's reading
+(L 24, measured, 11.281), and taking the couplings as uniform is still a closure. So "no resting living lattice
+below K/T 1.00 under the plain rule" is now: one proved half (the rule's side), one measured half (the lattice's
+side), one assumption (uniform couplings). No run resolved it (11.294, point on table-only claims).
+Values of the cost elasticity, computed outside Lean (scipy): 0.0025 at k 0.1, 0.059 at 0.5, 0.31 at 1.30, 0.55 at
+2.085, 0.78 at 3.49, 0.86 at 4.83, 0.93 at 8, 0.990 at 50. At a fold the lattice's alignment elasticity equals
+these, so the folds of 11.281 sit at lattice elasticities 0.16 (r 5), 0.31 (r 6), 0.55 (r 8), 0.78 (r 12) and
+0.86 (r 16), rising toward one as r grows; that is the same statement as the fold's K/T falling toward 1.00.
+Cost to the 256-back rung (wall time only, in d1270/paused_by_lead.log): one worker of seed 1301 paused for each
+of three compiles, 47784 for 33 s and 18 s and 47921 for 18 s, between 04:58:19 and 05:00:49.

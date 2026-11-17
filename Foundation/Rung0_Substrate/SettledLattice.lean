@@ -51,8 +51,12 @@ WHAT IS PROVEN HERE.
     equal elasticities + `k ≠ 0` + `u(k/T) ≠ 0` ⇒ `f′(k) = 0`).
 (E) Stability (17 November). `stable_iff_elasticity_lt`: at a root `u(k/T) = s(k)` with `s(k) > 0`, the bracket
     `u(x/T) − s(x)` falls through the root iff `(k/T)·u′/u < k·s′/s`. `stable_elasticity_lt_one`: if the rule's cost
-    elasticity is below one, a stable resting coupling needs the lattice's alignment elasticity below one. That the
-    bulk CLR's cost elasticity is below one is not proved here.
+    elasticity is below one, a stable resting coupling needs the lattice's alignment elasticity below one.
+    `clrCostSlope_hasDerivAt`, `clrCostSlope_elasticity_eq`, `clrCostSlope_elasticity_lt_one`: the bulk CLR's cost
+    elasticity is `1 − k·R₀′(k)/R₀(k) = 2 + k·R₀(k) − k/R₀(k)`, below one at every `k > 0` (from `R0_deriv_pos`).
+    `clr_stable_elasticity_lt_one`: so a stable resting coupling of the bulk CLR needs the lattice's alignment
+    elasticity below one. What the lattice's alignment `u` is, and where its elasticity is below one, is NOT in Lean
+    (it is measured: the fixed-lattice table of DESIGN 11.281).
 
 HONEST SCOPE (do not round up).
 - FINITE ALPHABET. (C) lives on a finite phase-configuration set with complete-support rates
@@ -85,6 +89,7 @@ import Foundation.Rung0_Substrate.JointCoherenceConvergence
 import Foundation.Rung0_Substrate.JointCoherenceConvergenceUC
 import Foundation.Rung0_Substrate.WeylDenominator
 import Foundation.Rung0_Substrate.BesselTuran
+import Foundation.Rung0_Substrate.R0Monotone
 import Foundation.Rung0_Substrate.FiniteMarkovThermodynamics
 import Foundation.Rung0_Substrate.ThermalJointCoherenceAscent
 
@@ -600,12 +605,88 @@ theorem stable_iff_elasticity_lt (u s : ℝ → ℝ) (u' s' T k : ℝ) (hk : 0 <
     linarith
 
 /-- (E2) "A lattice that learns cannot rest where it cooperates too strongly." If the rule's cost elasticity is
-below one at `k`, a stable resting coupling needs the lattice's alignment elasticity below one there. (That the
-bulk CLR's cost elasticity is below one at every `k > 0` is NOT proved in this file.) -/
+below one at `k`, a stable resting coupling needs the lattice's alignment elasticity below one there. (For the
+bulk CLR the hypothesis `hrule` is `clrCostSlope_elasticity_lt_one` below.) -/
 theorem stable_elasticity_lt_one (u s : ℝ → ℝ) (u' s' T k : ℝ) (hk : 0 < k)
     (hroot : u (k / T) = s k) (hpos : 0 < s k) (hstable : u' / T - s' < 0) (hrule : k * s' / s k < 1) :
     k / T * u' / u (k / T) < 1 :=
   lt_trans ((stable_iff_elasticity_lt u s u' s' T k hk hroot hpos).mp hstable) hrule
+
+/-- (E3) The slope of the CLR cost slope. For `r ≠ 0` and `k > 0`,
+`d/dk [2k/(r·R₀(k))] = 2(R₀(k) − k·R₀′(k)) / (r·R₀(k)²)` with `R₀′(k) = 1 − R₀(k)² − R₀(k)/k`
+(`Bessel.hasDerivAt_R0`). -/
+theorem clrCostSlope_hasDerivAt {r k : ℝ} (hr : r ≠ 0) (hk : 0 < k) :
+    HasDerivAt (clrCostSlope r)
+      (2 * (Bessel.R0 k - k * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k)) / (r * Bessel.R0 k ^ 2)) k := by
+  have hR0 : Bessel.R0 k ≠ 0 := (JointCoherenceConvergence.R0_pos_of_pos k hk).ne'
+  have hnum : HasDerivAt (fun x : ℝ => 2 * x) (2 * 1) k := (hasDerivAt_id' k).const_mul (2 : ℝ)
+  have hden : HasDerivAt (fun x : ℝ => r * Bessel.R0 x) (r * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k)) k :=
+    (Bessel.hasDerivAt_R0 k hk.ne').const_mul r
+  have hne : r * Bessel.R0 k ≠ 0 := mul_ne_zero hr hR0
+  have h : HasDerivAt (fun x : ℝ => 2 * x / (r * Bessel.R0 x))
+      ((2 * 1 * (r * Bessel.R0 k) - 2 * k * (r * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k)))
+        / (r * Bessel.R0 k) ^ 2) k :=
+    hnum.div hden hne
+  have hfun : clrCostSlope r = fun x : ℝ => 2 * x / (r * Bessel.R0 x) := by
+    funext x
+    rfl
+  have hval : 2 * (Bessel.R0 k - k * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k)) / (r * Bessel.R0 k ^ 2)
+      = (2 * 1 * (r * Bessel.R0 k) - 2 * k * (r * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k)))
+        / (r * Bessel.R0 k) ^ 2 := by
+    rw [div_eq_div_iff (mul_ne_zero hr (pow_ne_zero 2 hR0)) (pow_ne_zero 2 hne)]
+    ring
+  rw [hfun, hval]
+  exact h
+
+/-- Plain algebra behind (E4), with `ρ` standing for `R₀(k)` and `d` for `R₀′(k)`. -/
+theorem elasticity_algebra {r k ρ d : ℝ} (hr : r ≠ 0) (hk : k ≠ 0) (hρ : ρ ≠ 0) :
+    k * (2 * (ρ - k * d) / (r * ρ ^ 2)) / (2 * k / (r * ρ)) = 1 - k * d / ρ := by
+  have h1 : 2 * k / (r * ρ) ≠ 0 := div_ne_zero (mul_ne_zero two_ne_zero hk) (mul_ne_zero hr hρ)
+  rw [div_eq_iff h1]
+  field_simp
+
+/-- (E4) The cost elasticity of the bulk CLR: `k·s′(k)/s(k) = 1 − k·R₀′(k)/R₀(k)` for `s = clrCostSlope r`,
+`r ≠ 0`, `k > 0` (`s'` is the slope of `s` at `k`). It does not depend on `r`. -/
+theorem clrCostSlope_elasticity_eq {r k s' : ℝ} (hr : r ≠ 0) (hk : 0 < k)
+    (hs : HasDerivAt (clrCostSlope r) s' k) :
+    k * s' / clrCostSlope r k = 1 - k * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k) / Bessel.R0 k := by
+  have hR0 : Bessel.R0 k ≠ 0 := (JointCoherenceConvergence.R0_pos_of_pos k hk).ne'
+  have hs' : s' = 2 * (Bessel.R0 k - k * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k)) / (r * Bessel.R0 k ^ 2) :=
+    hs.unique (clrCostSlope_hasDerivAt hr hk)
+  rw [hs']
+  exact elasticity_algebra hr hk.ne' hR0
+
+/-- (E4') The same elasticity in closed form, `2 + k·R₀(k) − k/R₀(k)`. -/
+theorem clrCostSlope_elasticity_eq' {r k s' : ℝ} (hr : r ≠ 0) (hk : 0 < k)
+    (hs : HasDerivAt (clrCostSlope r) s' k) :
+    k * s' / clrCostSlope r k = 2 + k * Bessel.R0 k - k / Bessel.R0 k := by
+  have hR0 : Bessel.R0 k ≠ 0 := (JointCoherenceConvergence.R0_pos_of_pos k hk).ne'
+  have hk0 : k ≠ 0 := hk.ne'
+  rw [clrCostSlope_elasticity_eq hr hk hs]
+  field_simp
+  ring
+
+/-- **(E5) The bulk CLR's cost elasticity is below one at every positive coupling** (`r ≠ 0`): it is
+`1 − k·R₀′(k)/R₀(k)` and `R₀′(k) > 0` (`Bessel.R0_deriv_pos`). -/
+theorem clrCostSlope_elasticity_lt_one {r k s' : ℝ} (hr : r ≠ 0) (hk : 0 < k)
+    (hs : HasDerivAt (clrCostSlope r) s' k) : k * s' / clrCostSlope r k < 1 := by
+  have hR := JointCoherenceConvergence.R0_pos_of_pos k hk
+  have hd := Bessel.R0_deriv_pos k hk
+  rw [clrCostSlope_elasticity_eq hr hk hs]
+  have hpos : 0 < k * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k) / Bessel.R0 k := div_pos (mul_pos hk hd) hR
+  linarith
+
+/-- **(E6) A lattice that learns by the bulk CLR cannot rest where its alignment answers the coupling more than
+in proportion.** At a root `u (k / T) = clrCostSlope r k` (`r > 0`, `k > 0`) through which the bracket
+`u (x / T) - clrCostSlope r x` falls (`u' / T - s' < 0`, `s'` the slope of the cost slope at `k`), the elasticity of
+the alignment, `(k / T)·u' / u (k / T)`, is below one. `u` is any function and `u'` any number: that `u` is a
+lattice's alignment and `u'` its slope is the reading, not a hypothesis (the homogeneous closure is NOT derived). -/
+theorem clr_stable_elasticity_lt_one (u : ℝ → ℝ) (u' s' T r k : ℝ) (hr : 0 < r) (hk : 0 < k)
+    (hroot : u (k / T) = clrCostSlope r k) (hs : HasDerivAt (clrCostSlope r) s' k)
+    (hstable : u' / T - s' < 0) : k / T * u' / u (k / T) < 1 := by
+  have h4 : (0 : ℝ) < 4 / r := by positivity
+  exact stable_elasticity_lt_one u (clrCostSlope r) u' s' T k hk hroot
+    (lt_trans h4 (four_div_lt_clrCostSlope hr hk)) hstable (clrCostSlope_elasticity_lt_one hr.ne' hk hs)
 
 def node_bondEnergy_lt_of_ne : NodeMeta :=
   { decl := ``bondEnergy_lt_of_ne, rung := 0, kind := .proven, root := .mathematics,
@@ -661,6 +742,16 @@ def node_stable_iff_elasticity_lt : NodeMeta :=
   { decl := ``stable_iff_elasticity_lt, rung := 0, kind := .proven, root := .mathematics,
     title := "STABLE REST ⇔ ELASTICITIES: at a root u(k/T) = s(k) with s(k) > 0, the bracket falls through the root iff (k/T)u′/u < k s′/s (homogeneous closure NOT derived)",
     paper := "this file (SettledLattice.lean); plain algebra; DESIGN 11.288, 11.292" }
+
+def node_clrCostSlope_elasticity_lt_one : NodeMeta :=
+  { decl := ``clrCostSlope_elasticity_lt_one, rung := 0, kind := .proven, root := .rooted,
+    title := "The bulk CLR's cost elasticity k·U″/U′ = 1 − k·R₀′/R₀ = 2 + k·R₀ − k/R₀ is below one at every k > 0 (r ≠ 0; independent of r)",
+    paper := "this file (SettledLattice.lean); rides Bessel.hasDerivAt_R0 + Bessel.R0_deriv_pos" }
+
+def node_clr_stable_elasticity_lt_one : NodeMeta :=
+  { decl := ``clr_stable_elasticity_lt_one, rung := 0, kind := .proven, root := .rooted,
+    title := "STABLE REST UNDER THE BULK CLR: at a root u(k/T) = 2k/(r R₀(k)) through which the bracket falls, (k/T)u′/u < 1 (u is any function; homogeneous closure NOT derived; where a lattice's alignment elasticity is below one is measured, not proved)",
+    paper := "this file (SettledLattice.lean); DESIGN 11.281, 11.288, 11.294 (addendum)" }
 
 end
 
