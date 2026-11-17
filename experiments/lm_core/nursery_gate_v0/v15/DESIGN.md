@@ -31498,3 +31498,62 @@ operation.
 
 **Next.** The 256-back rung (11.270, 11.275), ordered by Michael on 2026-11-15, starts from this snapshot's driver
 once this entry is gated.
+
+## 11.281 A SETTLED LIVING LATTICE IS A FIXED LATTICE: THE ARGUMENT AND THE FIXED-LATTICE TABLE, REGISTERED BEFORE THE RUN (00:42, 2026-11-17): the phase diagram of the heated living lattice is to be predicted from fixed-lattice runs alone, for values of r never run, before any living run
+
+**Why.** Michael, 16 November, asked what could transform the project; my answer named "rates, not rest" first and
+proposed testing it by predicting the heat collapse at other r before running. Michael, 17 November 00:3x: "Run with
+this where your intuition and curiosity lead you. As much as you need through the night." This entry is that first
+test, part one. It is on the vacuum line; the 256-back rung (11.270) keeps running and nothing here touches it
+(numpy only, at most two niced single-threaded processes).
+
+**What the tree already has (checked before writing; I had told Michael the descent structure was "not in Lean",
+which was wrong).** `JointCoherenceAscent.lean` and `ThermalJointCoherenceAscent.lean` (September) prove that phases
+and the bulk rule descend one function: the rule `dK/dt = eta (R0(K) c - 2K/r)` is `-m(K) (U'(K) - c)` with mobility
+`m = eta R0(K)` and cost slope `U'(K) = 2K / (r R0(K))`, and with noisy phases the couplings are driven by the
+ensemble alignment `<c>`. 11.277 measured that the heated living lattice follows `cos = 2K / (r R0(K))` and dies
+between T 0.85 and 0.90 at r = 6. Not in the tree or the corpus, by a scan of 4,064 and 19,981 files: the
+consequence below and the diagram it predicts. A literature worker (Sonnet, four searches, the rest from memory;
+a worker's reading) found no published phase diagram of a thermal 2D lattice with such a rule.
+
+**The argument (mine, 16 and 17 November; the Lean statement is with a worker).**
+1. The rule is linear in the alignment, so a slow coupling sees exactly the time average of cos on its bond; no
+   closure is assumed. A settled live bond has `<cos> = g(K)`, `g(K) = 2K / (r R0(K))`, rising from 4/r at K = 0.
+2. If the settled couplings are uniform, the phases are an ordinary fixed XY lattice at coupling K and temperature
+   T, whose alignment is a function u of beta = K/T alone (in continuous time). So the living lattice sits where
+   `u(K/T) = g(K)`. The drift has the sign of `u(K/T) - g(K)`: the larger root is stable, the smaller root is the
+   wall below which a coupling dies, and they meet at a fold as T rises. Above the fold nothing lives.
+3. At the fold the two curves are tangent, so the elasticities agree: `d ln u / d ln beta = d ln g / d ln K`. The
+   right side does not contain r. So the folds for all r lie on one curve in the (beta, K) plane, and r only says
+   where on it: `r = 2K / (R0(K) u(beta))`.
+4. Hence one number r*: below it the fold comes at a beta above the fixed lattice's Kosterlitz-Thouless edge (the
+   lattice dies stiff, as at r = 6); above it the fold comes below the edge, so the living lattice should pass a true
+   KT edge alive and die later, with a window of temperature in which it lives with free vortices; at r* it dies on
+   the edge. Every observable of the settled state (alignment, stiffness, windings) should equal the fixed
+   lattice's at the same K, T and time step.
+5. What this cannot say: when and how fast the lattice dies near the fold (dead bonds never return: R0(0) = 0), what
+   a finite rate adds, or what happens once bonds differ (holes). Those are the kinetic part.
+
+**The time step.** The Euler scheme of `form2d.py` on a fixed uniform lattice depends only on beta = K/T and
+x = K dt: K dt multiplies the force and sqrt(2 T dt) = sqrt(2 x / beta) the noise. So the fixed-lattice table is a
+function of (beta, x), run once at K = 1, and living runs at any K and dt are read against it at x = K dt.
+
+**Run now (fixed lattices only; no rule).** `studies/d1281_living_diagram`: `formr.py` (form2d.py imported
+unchanged, r as an argument), `run_list.sh`, `make_static_jobs.py`. 150 table runs: L 24, ordered start, 300,000
+steps, beta in {0.4 ... 10} (30 values), x in {0.01, 0.02, 0.04, 0.08} at seed 1 and x = 0.04 again at seed 2. Two
+control runs at K = 2, T = 2/beta, dt = x/2, seed 1.
+
+**Controls.** S-C1: each control run's alignment, stiffness over T and winding count equal its table twin's
+(beta 1.1 at x 0.04; beta 2.0 at x 0.02) to every printed digit. S-C2: at beta >= 5 the alignment extrapolated
+linearly to x = 0 is within 0.003 of the spin-wave value 1 - 1/(4 beta) - 1/(32 beta^2). S-C3: the two seeds at
+x = 0.04 differ by less than 0.004 in alignment at every beta. S-C4: at x = 0.01 the stiffness over T crosses 2/pi
+between beta 1.05 and 1.13. If a control fails, no prediction is made from the table until the cause is found.
+
+**My expectations, before the table exists.** (a) the controls hold; (b) the time step acts roughly as a hotter
+lattice, alignment at (beta, x) near alignment at (beta (1 - 2x), 0); (c) from 11.277's few fixed points, the fold at
+r = 6 should come out between T 0.85 and 0.90 with K between 1.25 and 1.45 (a check on stored runs, post hoc, not a
+prediction), and r* between 8.5 and 11.
+
+**Next, in order.** 11.282: the predicted diagram computed from this table (K against T, the fold, r*, the window)
+for r = 6 and for values of r never run, written and committed before any living run at those r; then the living
+runs on fresh seeds, judged once. Nothing is claimed here.
