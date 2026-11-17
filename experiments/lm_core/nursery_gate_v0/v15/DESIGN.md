@@ -32179,3 +32179,79 @@ these, so the folds of 11.281 sit at lattice elasticities 0.16 (r 5), 0.31 (r 6)
 0.86 (r 16), rising toward one as r grows; that is the same statement as the fold's K/T falling toward 1.00.
 Cost to the 256-back rung (wall time only, in d1270/paused_by_lead.log): one worker of seed 1301 paused for each
 of three compiles, 47784 for 33 s and 18 s and 47921 for 18 s, between 04:58:19 and 05:00:49.
+
+## 11.295 THE PRICE OF COUPLING AS A STATE, NOT A CONSTANT (10:39, 2026-11-17): registration of a development look. A lattice that learns under a fixed budget, heated through the Kosterlitz-Thouless edge
+
+**Why.** Michael, 17 November, on r: "I do like the idea of letting r respond to the lattices state.  It seems the
+most... physically motivated?  Generally we aim for zero free parameters so r is a big sore thumb on that", and
+then: "Yes. This is an open problem I think we have simply ignored for a long time, and likely has impacts on the
+living mind 2 as the cost of coupling effects everything we do."
+
+**What r is, and what is on record.** In the plain rule dK/dt = eta (R0(K) cos - 2K/r), 1/r is the price of
+coupling: the rule is downhill on -cos log I0(K) + K^2 / r (CLR.lean). r has never been derived. The September
+audit lists eleven ways it was chosen (4.2 to 6.9), each to hit a target number; the July notes call it "the
+emergent budget r* = 6.92". The July living loop left r fixed and steered the NOISE with a homeostat; its own audit
+(docs/L2_ATTRACTOR_THEOREM_2026-07-07.md) found 2/pi was that homeostat's set-point, not something that emerged. A
+homeostat with no target was registered on 7 July (docs/ATTRACTOR_2PI_PREREG_2026-07-07.md); this tree holds a smoke
+result for it and no verdict. The lesson kept: a feedback toward a target moves the free number into the target.
+
+**The idea tested (the lead's).** Make 1/r the price that holds a conserved amount, as temperature holds energy:
+    dK/dt = eta (R0(K) cos - 2 lam(t) K),   lam(t) = sum R0(K) cos K / (2 sum K^2),   so that sum K^2 never changes.
+The r the lattice reads off its own state is 1/lam. Choice made here: the conserved amount is sum K^2, the cost in
+CLR.lean's potential. Holding instead the cost of the mobility form (sum U(K), 11.281) gives a different price once
+the couplings are not uniform; that variant is not run.
+On paper: (1) a uniform lattice has zero drift, so it is a fixed lattice at every temperature and should reach the
+true edge alive; (2) the sign of the feedback is right: under the plain rule the price is fixed, so heat lowers
+alignment, weakens bonds, lowers alignment further (the collapse of 11.277 and 11.286), while here the price falls
+as alignment falls; (3) whether it STAYS uniform is not settled on paper. One bond's deviation grows at the rate
+eta (R0 chi + c (R0' - R0/K)), chi = Var(cos)/T its own response; my rough numbers put that below zero up to about
+1.4 times the edge temperature and above zero beyond. This estimate ignores every collective mode.
+
+**Instrument.** studies/d1295_budget/form_budget.py: form2d's loop (11.277) with only the rule lines changed; arms
+static, plain (form2d's rule line as written, r = 6) and budget. After each Euler step the couplings are rescaled
+by one factor to hold sum K^2 exactly; the largest correction is stored. Inherited and to be remembered when
+reading: a bond counts as dead below 1e-6 and R0 is zero below 1e-12 (11.294: a single bond's death is one-way only
+by that cutoff); R0's table ends at K = 8, so a run whose couplings pass 8 is outside the instrument's range.
+
+**Design.** L 24, eta 0.1, dt 0.02, 6,000 time units, ordered start at the plain rule's cold coupling K_b = 2.1725
+(so the budget is that lattice's), seeds 31 and 32. Temperatures at 0.25, 0.46, 0.60, 0.75, 0.85, 0.92, 0.96, 1.00,
+1.04, 1.08, 1.15, 1.30, 1.50 of T_KT = 1.9679, the temperature at which a FIXED lattice at K_b has stiffness / T =
+2/pi (table of 11.281 at this time step: K/T = 1.104). Arms: budget and static at every temperature (the static
+arm is the twin), plain at 0.25, 0.60, 1.00. 58 runs (make_jobs.py, pred.json, jobs_a to jobs_h). The plain rule's
+own death temperature at this time step is 0.8823 (11.282), 0.45 of T_KT.
+
+**Lines (judge_budget.py; a development look: the lines are there to count hits and misses, nothing is claimed).**
+- B-C0 every run has an output. B-C1, B-C2 (controls.sh): the plain and static arms equal form2d bit for bit.
+- B-C3 in every budget run sum K^2 stays within 1e-9 of its start at every record.
+- B-C4 the plain rule is alive at 0.25 T_KT and dead at 0.60 and 1.00.
+- B-ALIVE every budget run at or below T_KT ends with at most 0.01 of its bonds dead (18 runs).
+- B-TWIN for those runs, alignment within 0.006 and stiffness / T within the larger of 0.05 and 5% of the static
+  arm's two-seed mean at the same temperature.
+- B-PRICE for those runs, the r read off the state is within 2% of 2 K_b / (u R0(K_b)), u the static arm's alignment.
+- B-EDGE stiffness / T (two-seed mean, linear between ladder points) crosses 2/pi at temperatures within 2% of each
+  other in the budget and static arms, with at most 0.01 dead bonds in the budget arm on both sides of its crossing.
+Lines that could really fail: B-ALIVE and B-EDGE (bonds die, or the budget gathers into strong and dead regions
+and moves the crossing), and B-PRICE (if strong bonds are also the better aligned ones, the price shifts).
+B-TWIN is close to automatic once B-ALIVE holds and the spread is small (the lesson of 11.294).
+
+**The table's numbers, written before any run (pred.json).** r read off the state: 6.41 at 0.25 T_KT, 6.83, 7.16,
+7.59, 7.94, 8.24, 8.44, then 8.67 at T_KT; above it 8.93, 9.26, 9.99, 11.9, 14.6 if the lattice stays uniform.
+Alignment 0.936 down to 0.692 at T_KT; stiffness / T 4.13 down to 0.637 at T_KT, 0.545 at 1.04, 0.415 at 1.08.
+
+**My expectations, written before any run.** Every line holds. Spread of the couplings (standard deviation over
+mean) under 2% up to 0.60 T_KT and 3% to 8% at T_KT. Above the edge: alive with a growing spread at 1.04 to 1.15;
+at 1.50 the budget gathers (spread over 20%, more than 1% of bonds dead) and may leave the instrument's range. What
+would count against the idea: bonds dying below the edge, or a crossing moved by more than 2%.
+
+**What this can and cannot show.** One size, one rate, two seeds, two dimensions: a look. If the lines hold, a
+lattice whose couplings still learn sits at a true Kosterlitz-Thouless edge with no r chosen. It would not give r a
+value: the budget and the temperature remain, as states of the lattice instead of constants in its law, and the
+rule's Bessel term still assumes a temperature of one. It is not the organism: how the organism prices its
+couplings (its decays, its write law) has not been mapped onto this, and that map is owed before any claim there.
+
+**Seen before this registration.** A smoke run of the instrument (L 8, 60 time units, seed 5, one worker of the
+256-back rung paused 10:37:33 to 10:37:35): at T 1.5 the budget arm sat with the static arm (alignment 0.789 both)
+and read r 7.6; at T 3.5 it was alive at 60 units with a spread of 8.6%. Too short and too small to bear on a line.
+
+**When.** After the 256-back rung (11.270) ends; the rung is not paused for these runs. The rung's read, which
+earlier notes call 11.295, takes the next free number after this entry.

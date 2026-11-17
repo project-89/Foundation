@@ -1,0 +1,156 @@
+{
+ "K_b": 2.1724761528790584,
+ "R0_at_K_b": 0.7241587176263529,
+ "dt": 0.02,
+ "x": 0.043449523057581166,
+ "beta_edge": 1.1039636958136791,
+ "T_KT": 1.967887314698179,
+ "L": 24,
+ "eta": 0.1,
+ "units": 6000,
+ "seeds": [
+  31,
+  32
+ ],
+ "fractions": [
+  0.25,
+  0.46,
+  0.6,
+  0.75,
+  0.85,
+  0.92,
+  0.96,
+  1.0,
+  1.04,
+  1.08,
+  1.15,
+  1.3,
+  1.5
+ ],
+ "plain_fractions": [
+  0.25,
+  0.6,
+  1.0
+ ],
+ "rows": [
+  {
+   "fraction": 0.25,
+   "T": 0.492,
+   "beta": 4.415601936746054,
+   "table_alignment": 0.9360590986770937,
+   "table_stiffness_over_T": 4.127640843296769,
+   "table_windings_per_plaquette": 0.0,
+   "r_read_predicted": 6.409851694705636
+  },
+  {
+   "fraction": 0.46,
+   "T": 0.9052,
+   "beta": 2.399995749976865,
+   "table_alignment": 0.8790088435169179,
+   "table_stiffness_over_T": 2.094215049865704,
+   "table_windings_per_plaquette": 1.2388062852684357e-06,
+   "r_read_predicted": 6.825869892268632
+  },
+  {
+   "fraction": 0.6,
+   "T": 1.1807,
+   "beta": 1.83998996601936,
+   "table_alignment": 0.8383103262898798,
+   "table_stiffness_over_T": 1.5198816886523532,
+   "table_windings_per_plaquette": 6.635125613205133e-05,
+   "r_read_predicted": 7.157254076249152
+  },
+  {
+   "fraction": 0.75,
+   "T": 1.4759,
+   "beta": 1.4719670390128452,
+   "table_alignment": 0.7910240913162991,
+   "table_stiffness_over_T": 1.1275801851065401,
+   "table_windings_per_plaquette": 0.0007951102148580357,
+   "r_read_predicted": 7.58510400108767
+  },
+  {
+   "fraction": 0.85,
+   "T": 1.6727,
+   "beta": 1.298784093309654,
+   "table_alignment": 0.7560194102954633,
+   "table_stiffness_over_T": 0.9277906514460693,
+   "table_windings_per_plaquette": 0.0026912637745715715,
+   "r_read_predicted": 7.936304171945947
+  },
+  {
+   "fraction": 0.92,
+   "T": 1.8105,
+   "beta": 1.1999315950726641,
+   "table_alignment": 0.7284170020407955,
+   "table_stiffness_over_T": 0.7956223154440172,
+   "table_windings_per_plaquette": 0.005638153555163353,
+   "r_read_predicted": 8.23704002403827
+  },
+  {
+   "fraction": 0.96,
+   "T": 1.8892,
+   "beta": 1.149945031166133,
+   "table_alignment": 0.7111180014900612,
+   "table_stiffness_over_T": 0.7176769846952304,
+   "table_windings_per_plaquette": 0.00826382548829415,
+   "r_read_predicted": 8.437418244831
+  },
+  {
+   "fraction": 1.0,
+   "T": 1.9679,
+   "beta": 1.103956579541165,
+   "table_alignment": 0.6924169651990616,
+   "table_stiffness_over_T": 0.6366058870154521,
+   "table_windings_per_plaquette": 0.011806211564366101,
+   "r_read_predicted": 8.665298947831342
+  },
+  {
+   "fraction": 1.04,
+   "T": 2.0466,
+   "beta": 1.0615050097132113,
+   "table_alignment": 0.6717320463800628,
+   "table_stiffness_over_T": 0.5452518397656513,
+   "table_windings_per_plaquette": 0.016629138768801014,
+   "r_read_predicted": 8.932133031814933
+  },
+  {
+   "fraction": 1.08,
+   "T": 2.1253,
+   "beta": 1.0221974087794938,
+   "table_alignment": 0.6481296405611433,
+   "table_stiffness_over_T": 0.4147527391999538,
+   "table_windings_per_plaquette": 0.023242030756484216,
+   "r_read_predicted": 9.257407198358136
+  },
+  {
+   "fraction": 1.15,
+   "T": 2.2631,
+   "beta": 0.9599558803760586,
+   "table_alignment": 0.6006270731514936,
+   "table_stiffness_over_T": 0.19616849242003684,
+   "table_windings_per_plaquette": 0.039387585767887624,
+   "r_read_predicted": 9.989559692202961
+  },
+  {
+   "fraction": 1.3,
+   "T": 2.5583,
+   "beta": 0.8491874107333223,
+   "table_alignment": 0.5029628999226898,
+   "table_stiffness_over_T": 0.0019797865958693,
+   "table_windings_per_plaquette": 0.07951161751532235,
+   "r_read_predicted": 11.929309300789892
+  },
+  {
+   "fraction": 1.5,
+   "T": 2.9518,
+   "beta": 0.7359835195064226,
+   "table_alignment": 0.4116831769207556,
+   "table_stiffness_over_T": -0.012886592639740579,
+   "table_windings_per_plaquette": 0.12233247398574436,
+   "r_read_predicted": 14.574314269720407
+  }
+ ],
+ "n_jobs": 58,
+ "plain_rule_fold_T_at_this_dt": 0.8823
+}
