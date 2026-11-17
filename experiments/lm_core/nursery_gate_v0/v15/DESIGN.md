@@ -31983,3 +31983,46 @@ Once a bond has died the lattice dies whole; I expect no run that ends alive wit
 for the lifetime; this look is to see whether there is one to find.
 
 **Not claimed.** Development; one r, one size, one rate; no line.
+
+## 11.291 BONDS THAT LEARN THEIR PHASE LAG, READ (02:38, 2026-11-17; development): from a random start the lattice keeps 3% to 88% of its windings, the faster the lag learns the more, each as a whole number of remembered circulation at full coupling, and every one of them is still there after 500 units of heat; one expectation fails
+
+**What was run.** The 30 runs of 11.285 as registered (`foundation-runs/d1281/lag`, snapshot 4c8f562b4), 02:31 to
+02:37, in place of the paused workers of seed 1304. None failed. Lines:
+`studies/d1281_living_diagram/read/lag_lines.txt`.
+
+**Result.** L 32, random phases (322 to 356 windings at the start), T 0.0045 for 1,500 units, then T 0.5 for 500,
+then T 0.0045 for 300. Remembered windings by seed, after forming and after the heat and cooling:
+
+| lag rate | couplings fixed | living (plain rule) | share of the start kept |
+|---|---|---|---|
+| 0 | 0, 0, 0 | 0, 0, 0 | 0 |
+| 0.01 | 10, 6, 12; after heat the same | 10, 6, 11; after heat 10, 6, 10 | 0.03 |
+| 0.1 | 40, 34, 42; the same | 38, 38, 40; the same | 0.11 |
+| 1 | 174, 188, 154; the same | 172, 190, 154; the same | 0.50 |
+| 10 | 312, 300, 294; the same | 312, 300, 294; the same | 0.88 |
+
+- Every remembered winding is +1 or -1 and the net sum is zero (one stage of one run reads net 1, on a lattice with
+  dead bonds, below). Where no bond died, each plaquette's lag circulation is within 0.00001 of a whole number and
+  the lagged phase field has no winding left: the lattice rests at alignment 0.999 to 1.000 with its windings held
+  entirely in the lags.
+- Living arm: at lag rates 0.1 and above no bond dies and K returns to 2.17 after the heat (1.96 during it). At
+  lag rate 0.01 the rule cuts a few holes before the lags have learned (0.5% to 0.9% of bonds dead), and there the
+  circulation round plaquettes that touch a dead bond is not a whole number.
+- Through the heat (T 0.5, a quarter of the fixed lattice's edge temperature at this coupling) the count is
+  unchanged in 29 of 30 runs and falls by one in the run with the most dead bonds. No winding was created by heat.
+
+**Expectations.** (a) met. (b) met, with the one net-1 reading noted. (c) met at lag rates 0.1 and above; MISSED
+at 0.01 in the living arm, where bonds die. (d) met at rates 0.01 and 0.1; at rate 10 I expected the count to RISE
+under heat and it did not move: FAILS. Rate 1, where I had no expectation: unchanged. (e) met; at rates 1 and 10
+the two arms give the same counts seed by seed.
+
+**What this says.** A lattice whose bonds learn their lag keeps the windings of a random start as whole numbers of
+remembered circulation, at full coupling, with no holes, and keeps them through heat. For this lattice the answer
+to Michael's question of 15 November is yes in this sense: the windings do not form out of the noise, they are what
+is left of the starting disorder, and how many are left is set by a rate (how fast the lag learns against how fast
+pairs find each other). As 11.285 said, this is not yet matter: with no cost on circulation these windings have no
+energy and I have not seen them move or act on each other. It is the first arrangement in this program in which a
+learning lattice holds windings through heat without cutting itself.
+
+**Not claimed.** Development; three seeds; one size; one heat; two dimensions. That the windings are whole numbers
+is the algebra of rest (dtheta - A = 2 pi n), not a discovery. No claim about the corpus's gauge sectors.
