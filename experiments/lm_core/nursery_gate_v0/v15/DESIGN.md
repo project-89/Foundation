@@ -32283,3 +32283,47 @@ couplings, so nothing from 11.295 carries over by substitution. Its nearest rela
 are already budgeted, and the cap and the failure cut, which are chosen numbers standing where a price would stand.
 The question for the Living Mind is whether a budget over a register's couplings can replace that cap and that cut.
 Not designed and not run.
+
+**Third addendum to 11.295 (14:20, 2026-11-17): the exact part of the budget rule in Lean, and what it found before
+any run.** Michael asked whether there was Lean to do while the rung runs. New file
+`Foundation/Rung0_Substrate/BudgetRule.lean` (compiles alone, exit 0, 15 s, no `sorry`; axioms propext,
+Classical.choice, Quot.sound; NOT yet lake-built, not in the registry; import added to `Foundation.lean` before
+`FrozenRootFlags`). Three compiles, each in place of one paused rung worker (see `d1270/paused_by_lead.log`,
+14:17:17 to 14:18:56; wall time only).
+
+Proved for the rule registered above (price `lam = sum g K / (2 sum K^2)`, `g = R0(K) cos`):
+- `sum_mul_sqDrift`, `sqPrice_unique`, `sq_budget_conserved`: this price holds `sum K^2`, and no other common price
+  does. Line B-C3 measures the Euler step and the rescale, not the rule.
+- `sq_rest_iff_plain_rest`: the rule is at rest exactly when every bond is at rest under the plain rule with ONE
+  common `r = 1 / lam`. The budget rule has the plain rule's rest states and no others; the budget picks which. This is
+  the exact form of "it does not give r a value".
+- `sqPrice_uniform`, `sqDrift_uniform`: at uniform coupling `k`, `lam = R0(k) u / (2k)` (`u` the mean alignment) and a
+  bond drifts by `R0(k) (cos - u)`. The first is line B-PRICE's formula; the second is "a uniform lattice has no
+  drift as a whole".
+- `sq_budget_ascent`: at FROZEN alignments the rule climbs `sum cos * log I0(K)` at the rate `eta * sum drift^2`.
+
+Found while proving (this is the part that matters for the look). The plain rule has a joint theorem: phases and
+couplings together lower one function, with the alignment moving (`JointCoherenceAscent.joint_coherence_ascent`). I
+tried to prove the same for the registered budget rule and could not, because it is not true: with phases held, the
+rule can RAISE the energy `H = - sum K cos`. Numbers (a pencil check, no lattice run,
+`foundation-scratch/budget_lean/two_bond_check.py`): two bonds, `K = (0.05, 1)`, `cos = (0.5, 1)`: the coupling
+part of `dH/dt` is +0.0044; in 200,000 random draws of two to five bonds it is positive in 2,402. The reason is
+plain: a weak bond holds almost none of `sum K^2`, so the rule can take its coupling away and give almost nothing back.
+
+The rule that does have the joint theorem conserves a different total, the plain rule's own cost:
+`sum W(K)`, `W'(K) = 2K / R0(K)` (`W = clrCost 1`; near zero `W` is 4K, far out it is K^2 + K). Same form of rule,
+`dK/dt = eta (R0(K) cos - 2 mu K)`, with `mu = sum K cos / (2 sum K^2 / R0(K))`. Proved:
+- `joint_dissipation_conserved` (any mobility and cost) and `cost_budget_joint_descent` (the bulk CLR): `sum W` has
+  derivative zero and `dH/dt = - sum (dH/dphi)^2 - eta sum R0(K) (mu W'(K) - cos)^2 <= 0`, phases moving, no
+  separation of time scales. In the random draws above its coupling part is never positive (largest -2.8e-12).
+- `costPrice_uniform_eq`: at uniform coupling the two prices are the same number. The two rules differ only through
+  the spread of the couplings.
+
+NOT proved, and not claimed: that either rule keeps a uniform lattice uniform (whether the coupling gathers); anything
+with noise; that the couplings stay positive. Neither rule gives `r` a value: the budget stays a free number, and
+there is now a second choice in view, WHICH total is held. The cost total is the one the plain rule's own geometry
+singles out (it is the cost the plain rule already charges, with the price taken off).
+
+What follows for tonight. The registered look is run and judged exactly as registered: no file of
+`studies/d1295_budget` is changed. A second development look, the same ladder under the cost budget, is registered
+separately as 11.296 before any run of either. The rung's read is therefore the next free number after that.
