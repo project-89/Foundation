@@ -32091,3 +32091,66 @@ the first would tell whether death starts everywhere at once or from one place.
 axiom, with one rung worker (47921) paused for each of two compiles, wall time only.
 
 **Not claimed.** Development; one r, one size, one rate, eight seeds; no rate law is fitted.
+
+## 11.294 REVIEW OF 11.281 TO 11.293 AND CORRECTIONS (03:22, 2026-11-17): an independent reviewer finds the computation clean and the wording too strong in four places; three of the six lines carry the evidence, not five; "the fold is where the lifetime goes to zero" is wrong and is replaced; single-bond death is one-way only by the instrument's cutoff
+
+**The review.** One Opus worker (150k tokens, read-only, no runs), briefed to find what is wrong or overstated in
+11.281, 11.282 and 11.286; its findings are a worker's reading except where I say I checked. It recomputed the
+numbers of 11.286 from the stored runs and they reproduce (largest K difference 0.211%, mean 0.084%; the per-r
+ranges; the wall gaps; the failing run's course). It confirmed from the code and the commit times that nothing
+from a living run enters `pred.json` and that the predictions were committed before the first living output
+(01:43:05 against 01:45:09; the death times 01:49:54 against the first dead run's output 01:50:53). The only
+calibration from living runs is the stored r = 6 comparison, which 11.282 states.
+
+**Corrections (mine, after checking).**
+1. **Three lines carry the evidence, not five.** A settled run has alignment equal to 2K / (r R0(K)) by the rule
+   itself (checked: within 0.0003 on six runs), so V-TWIN's alignment clause repeats V-K. Its stiffness clause
+   allowed 0.10 where the part of the stiffness that is not alignment is at most 0.098, so it could hardly fail.
+   V-STIFF's margins were 1.7 to 3.7 times 2/pi. V-ALIVE at 0.50 to 0.90 of the fold could not fail. The lines
+   that could have failed are V-K near the fold (away from it the band is wider than any reasonable theory's
+   error), V-ALIVE at 0.95 and 0.98, and V-DEAD at 1.03. Of these, V-K and V-DEAD held and V-ALIVE failed on one
+   run. The agreement of the stiffness within 0.004 is real, but it is a reported number, not a line. "Five of six
+   lines hold" should not be said without this.
+2. **A wrong sentence in 11.286.** "The fold computed from the table is where that lifetime goes to zero" is wrong:
+   passage past a fold is slowest at the fold, and the deaths at 1.03 took 1,400 to 2,600 units, comparable with the
+   waits at 0.99 (11.293). In its place: the table's fold is the end of the living state's existence (a spinodal);
+   below it the living state is there but can be left for good, more easily the nearer the fold; above it there is
+   no living state and dying takes a time set by slow passage. The temperature below which a lattice lasts
+   indefinitely is lower than the fold, depends on how long one waits, and was not measured. The alive/dead bracket
+   of 11.286 holds for a 6,000-unit window.
+3. **The qualifiers belong in the sentence.** For "a settled living lattice under the plain rule is a fixed
+   lattice at the coupling that solves ..." read: at L = 24 and rate 0.1, by this time-stepping scheme, the
+   settled living lattice's mean coupling was the one the fixed-lattice equation gives, within 0.2% away from the
+   fold and 0.3% to 0.9% low near it at r 5, 6 and 8. The spread of K across bonds (checked on saved states) is 0.3%
+   to 0.6% of the mean at half the fold and 2% to 3.6% at 0.95 to 0.98, which is where the low readings appear.
+   Neither the size nor the rate was varied, and the cells at 0.50 to 0.90 have one seed.
+4. **The table-only statements, and the title of 11.282.** r* (9.47 in the limit, 9.71 at the run time steps; the
+   edge is located to about 1%, which is about 0.4 in r*: say "about 9.5"), "no uniform living lattice at K/T below
+   1.00" and "dies within a percent of its edge above r*" are consequences of the uniform equation and a numerical
+   derivative of the table. No run resolved them; the nearest living run sat at K/T 1.165. Where vortices are
+   free, 11.292 shows the uniform equation 2.2% off in K and wrong about survival, more than the sliver in question.
+   What the runs do show: at r 12 and 16 the lattice was alive at 0.98 of the equation's fold and dead at 1.03.
+5. **Time to die.** The comparison in 11.286 set 99% of bonds under 1e-6 against the equation's mean K under
+   1e-6, which favours "later", and for r of 8 and more about a third of each predicted time is a decay tail whose
+   length is set by that threshold and not by the table. A measure without the tail, chosen after the review (post
+   hoc): the time at which the mean live coupling first falls below the fold's K. Living over equation, twenty
+   runs: 0.88 to 1.06, mean 0.99 (records every 15 units).
+6. **"Dead bonds never return."** In `form2d.py` a coupling under 1e-12 has R0 set to zero and cannot regrow; in
+   the rule as written (and in Lean, `clr_coupling_pos`) a coupling never reaches zero, and a bond whose alignment
+   is above 4/r regrows, slowly (about 28 e-foldings from 1e-12). So the one-way death of a SINGLE bond in these
+   runs is the instrument's cutoff; an empty hole (11.289) might heal under the rule without it, which is not
+   tested. The death of the whole lattice is one-way in the rule itself, because with every bond weak the alignment
+   is near zero. 11.281's "dead bonds never return: R0(0) = 0" should be read so, and the same cutoff is in
+   11.276 and 11.277.
+7. **Smaller points.** 11.281's "no closure is assumed" is true of the time average only; taking the couplings as
+   uniform is a closure. `Table.get` has a step of up to 0.0013 in alignment at x = 0.02 (two rules for x meet
+   there); the r = 5 runs lie on both sides of it and still agree to 0.19%. The stiffness compared is the
+   frozen-coupling one; how the living lattice answers a slow twist, with its couplings re-learning, was not
+   measured. No cheaper theory (spin waves with a time-step shift) was set beside the table to show what the table
+   adds near the fold. V-EDGE had no cases and should not have printed "HOLDS".
+
+**What stands after the review.** The prediction was made from fixed-lattice runs alone and was not seen to fail
+on what it was about: the coupling to 0.2%, the bracket of the fold in a 6,000-unit window at four r never run, and
+the time to pass the fold within 12%. One registered line failed on one run, and 11.293 shows why: near the fold
+the living state is mortal. The broader statements (the diagram above r*, "cannot live hot") are the equation's,
+supported by 11.292's contrast but not resolved by a run under the plain rule.
