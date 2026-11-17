@@ -31650,3 +31650,30 @@ at self-consistent couplings.
 **Not claimed.** One lattice size, one rate, the plain rule, two dimensions, two seeds a cell. The finite-size
 edge of an L = 24 lattice (beta 1.088) is not the infinite lattice's (1.120); r* and the bound "1.00" are L = 24
 numbers. Nothing here concerns formation of windings, kinetics, or the organism.
+
+## 11.283 DOES A LATTICE THAT LEARNS FAST KEEP ITS WINDINGS? A DEVELOPMENT LOOK, REGISTERED BEFORE THE RUN (01:45, 2026-11-17): a quench from random phases at the rule's own strength across learning rates from 0.3 to 100; nothing is claimed
+
+**Why (written while the living runs of 11.282 are running; none has been read).** 11.277 found that from random
+phases the windings leave unless the rule cuts holes round them, which happened only from a weak start; started at
+its own strength K_b the rule lost every winding at rates up to 1. If 11.282's argument is right, a settled lattice
+holds nothing a fixed lattice does not, except its dead bonds. Then whether matter-like objects (windings held
+round holes) form is a question of rates alone: a bond at a still vortex's core has alignment near zero and decays
+as exp(-2 eta t / r), reaching the dead line (1e-6) from K_b in about 44 / eta time units at r = 6; a pair in a
+strong lattice annihilates in a few to a few tens of units. At rates near 1 the pair is gone first; at rates of
+10 and more the core should die first and hold the winding. At very fast rates the other limit applies: a bond
+that settles at once dies wherever its twist exceeds arccos(4/r) = 48 degrees, which for random phases is 73% of
+bonds, more than the half a square lattice can lose and stay connected.
+
+**Runs (development; seeds 1 to 3; `jobs_quench_a.txt`, `jobs_quench_b.txt`).** `formr.py`, r = 6, L 32, random
+phases, T = 0.0045 (the March script's noise), start at K_b, 1,500 time units; rates 0.3, 1, 3 (dt 0.02), 10
+(dt 0.01), 30 (dt 0.005), 100 (dt 0.002), so eta dt <= 0.2; and the same lattice with couplings fixed at K_b.
+21 runs. Read with 11.277's census (winding of each hole's live rim) on the final states.
+
+**Expectations.** (a) fixed couplings: every winding leaves (as 11.277). (b) rates 0.3 and 1: no winding kept, no
+dead bond, on all three seeds. (c) rate 3: at most a few dead bonds; I do not expect a wound hole. (d) rates 10
+and 30: wound holes on at least two of three seeds, dead share under 0.3, the rest of the lattice alive near K_b.
+(e) rate 100: the lattice shatters (dead share above 0.5) on all three seeds. (f) the number of wound holes rises
+with the rate between 3 and 30. If (d) fails and nothing is kept at any rate short of shattering, then fast
+learning does not make matter either, and the plain rule keeps windings only from a weak start.
+
+**Not claimed.** Development, three seeds, one size, one noise level, two dimensions; no line, no tier.
