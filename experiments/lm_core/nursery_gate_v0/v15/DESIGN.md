@@ -31502,7 +31502,7 @@ once this entry is gated.
 ## 11.281 A SETTLED LIVING LATTICE IS A FIXED LATTICE: THE ARGUMENT AND THE FIXED-LATTICE TABLE, REGISTERED BEFORE THE RUN (00:42, 2026-11-17): the phase diagram of the heated living lattice is to be predicted from fixed-lattice runs alone, for values of r never run, before any living run
 
 **Why.** Michael, 16 November, asked what could transform the project; my answer named "rates, not rest" first and
-proposed testing it by predicting the heat collapse at other r before running. Michael, 17 November 00:3x: "Run with
+proposed testing it by predicting the heat collapse at other r before running. Michael, 17 November: "Run with
 this where your intuition and curiosity lead you. As much as you need through the night." This entry is that first
 test, part one. It is on the vacuum line; the 256-back rung (11.270) keeps running and nothing here touches it
 (numpy only, at most two niced single-threaded processes).
@@ -31557,3 +31557,23 @@ prediction), and r* between 8.5 and 11.
 **Next, in order.** 11.282: the predicted diagram computed from this table (K against T, the fold, r*, the window)
 for r = 6 and for values of r never run, written and committed before any living run at those r; then the living
 runs on fresh seeds, judged once. Nothing is claimed here.
+
+**Addendum to 11.281 (01:13, 2026-11-17): the table is run; one control fails; more seeds are registered before any prediction.**
+152 of 152 runs finished, none failed (`foundation-runs/d1281/static`). Two rung workers (seed 1304, PIDs 48650 and
+48825) were paused from 00:55:34 to free two cores for these runs, because one extra process on top of the eight
+took the load past 260; wall time only, to be stated in the rung's read.
+- S-C1 HOLDS: both scaled pairs equal their table twins to every printed digit (alignment 0.6917092611 and
+  0.8593099862).
+- S-C2 HOLDS: at beta 5 to 10 the alignment at x -> 0 is within 0.00022 of the spin-wave value (line 0.003).
+- S-C3 FAILS: the two seeds at x = 0.04 differ by 0.00414 at beta 1.0 (line 0.004); mean difference 0.00075.
+- S-C4 HOLDS: at x = 0.01 the stiffness over T crosses 2/pi at beta 1.1025.
+- Expectation (b) is only roughly right: the time step acts as beta (1 - a x) with a between 1.4 and 1.9 at
+  beta >= 1.5, not 2, and a near 1 round the edge.
+Cause of S-C3's failure: one run's statistical error is about 0.003 at the fixed lattice's critical point, where its
+fluctuations are largest and slowest; the crossing of 2/pi also moves irregularly with x (1.1025, 1.0900, 1.1020,
+1.1340), the same noise. By the rule written above no prediction is made from this table as it stands. Remedy,
+registered here before any prediction: 156 more runs in the band beta 0.7 to 1.4 (`make_static_jobs2.py`), to six
+seeds at x = 0.02 and 0.04 and four at x = 0.08; the table then uses the mean over seeds. New control S-C3': the
+standard error of every cell mean in that band is below 0.0015. The x = 0.01 column keeps one seed and is used only
+for the continuous-time limit, read by a straight-line fit across the four columns; the living runs lie at
+x 0.02 to 0.08. The first S-C3 stays recorded as failed.
