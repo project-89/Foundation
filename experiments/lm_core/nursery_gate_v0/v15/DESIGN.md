@@ -31884,3 +31884,48 @@ So "drag, not mass" for the plain rule is not a figure of speech, and if a learn
 that keep moving, its couplings need a law that conserves, or learning so fast that the lag is negligible on the
 times of interest. One dimension, no noise, one cost, one kink width; the inertial arm's energy is not kept well
 enough for more than this.
+
+## 11.288 A RULE WHOSE UPKEEP STIFFENS: CAN A LATTICE THAT LEARNS LIVE HOT? A DEVELOPMENT LOOK, REGISTERED BEFORE THE RUN (02:27, 2026-11-17): the same fixed-lattice table predicts that a rule with a steeper cost keeps its lattice alive well past the Kosterlitz-Thouless edge, with free vortices; the numbers are written before any run of that rule
+
+**Why.** 11.282 and 11.286: under the plain rule a living lattice cannot rest where free vortices make the fixed
+lattice's alignment fall faster than K/T. The condition is general (scratch Lean `stable_iff_elasticity_lt`, to be
+compiled and added to `SettledLattice.lean`): a resting coupling is stable exactly when the fixed lattice's
+alignment elasticity, d ln u / d ln beta, is below the elasticity of the rule's cost slope, d ln s / d ln K. The
+plain rule's is below one at every K; the fixed lattice's reaches 1.53. So a rule whose cost slope rises steeply
+enough should hold a lattice alive where the plain rule cannot. Nothing in the fixed-lattice table depends on the
+rule, so the table predicts this rule too, though no lattice has been run under it.
+
+**The rule.** `dK/dt = eta R0(K) (cos dtheta - S0 - A K^4)`, with S0 = 0.125 and A = (1 - S0) / 2^4, so a fully
+aligned bond rests at K = 2. The mobility R0(K) is the plain rule's (a dead bond stays dead) and there is a death
+line at alignment S0. The cost slope s(K) = S0 + A K^4 has elasticity 4 (1 - S0 / s): above 3 while alignment is
+above 0.5, and 2.06 at alignment 0.26. This is a rule chosen to test the condition, not one from the corpus.
+
+**Runs (development; `form_cost.py` = form2d.py's loop with only the rule lines and arguments changed, built by a
+generator recorded in this study; `jobs_stiff_a.txt`, `jobs_stiff_b.txt`, `run_cost.sh`).** L 24, dt 0.02,
+eta 0.1, ordered start at K = 2, 6,000 units; T = 0.8, 1.2, 1.5 (seed 11) and 1.75, 1.9, 2.2, 2.5 (seeds 11 and
+12): 11 runs.
+
+**Predictions from the table (`predict_stiff.py`, `pred_stiff.json`).** The living branch passes its edge at
+T 1.645 (K 1.794) and goes on at least to T 2.70 (the table's limit, K/T 0.40), with no fold between.
+
+| T | K | K/T | alignment | stiffness / T | windings per plaquette |
+|---|---|---|---|---|---|
+| 0.80 | 1.928 | 2.41 | 0.881 | 2.11 | 0.0000 |
+| 1.20 | 1.880 | 1.57 | 0.808 | 1.24 | 0.0004 |
+| 1.50 | 1.830 | 1.22 | 0.738 | 0.83 | 0.0046 |
+| 1.75 | 1.752 | 1.00 | 0.640 | 0.35 | 0.027 |
+| 1.90 | 1.647 | 0.87 | 0.527 | 0.02 | 0.070 |
+| 2.20 | 1.443 | 0.66 | 0.362 | 0.00 | 0.149 |
+| 2.50 | 1.249 | 0.50 | 0.258 | 0.00 | 0.204 |
+
+**Expectations.** At every temperature the lattice is alive (at most 1% of bonds dead) and its K is within 1% of
+the table's; alignment, stiffness and windings are the fixed lattice's at the run's own K, T and time step. So at
+T 1.9 and above there is a living lattice with no stiffness and windings on 7% to 20% of plaquettes: a lattice that
+learns, hot. My doubt is at T 2.5: the mean alignment (0.26) is only twice the death line, bonds differ, and a
+bond whose own alignment stays under 0.125 dies for good; I give even odds that more than 1% of bonds are dead
+there at the end, and one in five at T 2.2.
+
+**What would count against the condition.** The lattice dying, or K off by several percent, at T 1.75 to 2.2,
+where the rule's elasticity (2.6 to 3.2) is far above the fixed lattice's.
+
+**Not claimed.** Development; a designed rule; one size; two seeds; no line, no tier.
