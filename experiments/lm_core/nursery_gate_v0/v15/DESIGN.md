@@ -31677,3 +31677,43 @@ with the rate between 3 and 30. If (d) fails and nothing is kept at any rate sho
 learning does not make matter either, and the plain rule keeps windings only from a weak start.
 
 **Not claimed.** Development, three seeds, one size, one noise level, two dimensions; no line, no tier.
+
+## 11.284 DRAG OR MASS? A KINK COASTING ON A RING THAT LEARNS: A DEVELOPMENT LOOK, REGISTERED BEFORE THE RUN (01:48, 2026-11-17): one dimension, phases with inertia and no friction, couplings fixed, learning by the rule, or learning with inertia; nothing is claimed
+
+**Why (written while the living runs of 11.282 are running; one of their output lines was seen, the rest not).**
+11.276 found that a vortex on the living lattice carries a coupling dip and that its lifetime grows as c / eta: I
+have had to say "drag", not "mass", because that lattice is overdamped. The question here: if the phases have
+inertia and no friction, does the rule leave a moving object coasting, heavier, or does it stop it? The rule is a
+first-order (downhill) law, so every time a bond re-learns behind a moving object, energy is lost; a second-order
+law with the same cost would lose none. If that is right, a learning law that dissipates gives drag and an arrow of
+time, and only a learning law that conserves could give inertia.
+
+**The toy (`kink1d.py`, `jobs_kink.txt`, `run_kink.sh`).** A ring of 800 phases with inertia, each held to a common
+rhythm (a pinning -h sin theta in the rotating frame), carrying one 2 pi twist: with fixed couplings this is the
+sine-Gordon chain, whose kink has width sqrt(K/h), rest energy 8 sqrt(K h), and coasts below the wave speed sqrt(K).
+Couplings: fixed at K_b; the rule (r = 6, rate eta); or the rule's cost with inertia, M K'' = c - U'(K). A still kink
+is relaxed with its couplings settled round it, kicked to v0, and followed for 1,500 units with no friction anywhere.
+25 runs: h = 0.05, v0 = 0.4 and 0.1, eta from 0.003 to 10, M from 0.3 to 10; and h = 0.2 (a narrow kink) fixed and
+at eta 0.1. Smoke run seen (fixed, h 0.2, 400 sites, 100 units): width 3.16, rest energy 5.209 (formula 5.27),
+speed 0.381 constant, energy 5.4090 kept.
+
+**Expectations.**
+(a) Fixed: the speed changes by less than 0.5% and the energy by less than 0.1% over the run.
+(b) Rule, at rest: the settled kink is narrower and has less rest energy than the fixed one (Lean
+    `learning_twist_cost_le_frozen`), with a coupling dip of about 8% at h = 0.05.
+(c) Rule, moving: the total energy falls at every rate, and the kink slows at every rate. The loss is not monotone
+    in the rate: least at the two ends (at eta 10 the couplings follow at once and the kink loses under 10% of its
+    speed; at eta 0.003 they barely move during a passage), largest between eta 0.03 and 0.3, where I expect the
+    kink to lose more than half its speed or stop.
+(d) Rule, slow kick (v0 = 0.1) at the slowest rates: the kink does not leave the dip it settled in; it stays within
+    a few widths of its start (self-trapping).
+(e) Inertial: total energy (with the couplings' kinetic part) changes by less than 0.1%. For M = 0.3 and 1 the
+    speed stays within 2% after the first 50 units: no drag, only weight. For M = 10 the bonds ring too slowly to
+    follow (their frequency sqrt(U''/M) = 0.16 is near the passage rate), so the kink leaves ringing bonds behind
+    and slows although nothing is dissipated.
+(f) Narrow kink (h = 0.2) under the rule: its core twist is near the 48 degree line; I expect its central bond to
+    die (K_min at 0), after which the ring is cut and the object is no longer a kink.
+If (c) fails (the rule lets the kink coast without loss at all rates) the reading "first-order learning gives
+drag" is wrong for this toy.
+
+**Not claimed.** A toy in one dimension without noise; development; no line.
