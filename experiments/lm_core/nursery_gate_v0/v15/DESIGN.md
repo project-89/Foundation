@@ -31729,3 +31729,44 @@ The open run (r 5 at 0.98) does not die within 20,000 by this equation. Stored c
 r 6, T 0.9 (2% above the fold) passed K 1.255 at 750 units and was dead between 1,500 and 1,875.
 Expectation: each dead run's time to 0.99 dead (records every 15 units) is within 25% of these numbers; I expect
 the lattice to die somewhat EARLIER than the equation, because bonds differ and the weakest go first. No line.
+
+## 11.285 BONDS THAT LEARN THEIR PHASE LAG: DO THEY KEEP THE WINDINGS OF A RANDOM START, AND THROUGH HEAT? A DEVELOPMENT LOOK, REGISTERED BEFORE THE RUN (01:52, 2026-11-17): the 11.277 lattice with one more learned number per bond; nothing is claimed
+
+**Why.** Michael's question of 15 November was whether vortices form on a living lattice from random phases and
+noise. 11.277: under the plain rule they leave, unless holes are cut. The census (11.278) found that the March
+formation script kept its phase couplings fixed. My answer of 16 November named a bond that learns its lag as the
+third direction; this is its first look. The organism already allows such couplings (the Hermitian couplings of
+the September canon); the corpus speaks of gauge sectors at length, but no stored run has lags that learn.
+
+**The lattice (`form_lag.py`).** 11.277's lattice with a lag A on every bond: the phases feel
+K sin(dtheta - A), the lag moves toward the phase difference it sees, dA/dt = eta_A K sin(dtheta - A), and the
+plain rule (arm living, eta 0.1, r 6) acts on the lagged alignment cos(dtheta - A). All three descend one function.
+No cost on the lag, no decay. At rest every bond has dtheta - A = 2 pi n, so the lag's circulation round a plaquette
+is 2 pi times an integer, a "remembered winding"; to change one, a bond must pass dtheta - A = pi, a barrier of 2K.
+
+**Runs (development; seeds 1 to 3; `jobs_lag_a.txt`, `jobs_lag_b.txt`, `run_lag.sh`).** L 32, random phases, start
+at K_b, T = 0.0045 for 1,500 units; then T = 0.5 for 500 units; then T = 0.0045 for 300 units. Arms: couplings fixed
+at K_b, and living. Lag rates 0 (the 11.277 lattice), 0.01, 0.1, 1 (dt 0.02) and 10 (dt 0.005). 30 runs. Counted
+after each stage: remembered windings and their net sum, windings of the bare phase field, the lagged alignment,
+dead bonds. Smoke run seen (L 16, living, lag rate 1, 20 + 5 + 5 units at T_hot 0.3): of 80 starting windings 32
+were remembered, net 0, lagged alignment 1.000, no dead bond, and the count was 32 after the heat.
+
+**Expectations.**
+(a) Lag rate 0: nothing is remembered and the phase windings leave, in both arms (11.277).
+(b) Lag rate above 0: windings are remembered, more the faster the lag learns: under 30 at rate 0.01, over 100 at
+    rates 1 and 10 (a random start has about 340 on 1,024 plaquettes); the net sum is 0 in every run.
+(c) At rest the lagged alignment is above 0.999 and, in the living arm, no bond is dead and K is at K_b: the lattice
+    is whole and holds its windings in its lags, not in holes.
+(d) Through the heat: at lag rates 0.01 and 0.1 the count after cooling is within 5% of the count before (the
+    lattice is rigid on the time scale of its noise, and a remembered winding cannot move without a slip). At lag
+    rate 10 the lags follow the noise, slips are learned away instead of healed, and I expect the count to RISE
+    under heat. Rate 1: I do not know.
+(e) The two arms agree within the scatter of seeds.
+
+**What this would and would not be.** If (b) to (d) hold, a lattice whose bonds learn their lags does keep windings
+from a random start and through heat, as whole numbers of remembered circulation. That answers the letter of
+Michael's question for this lattice. It would not yet be matter: with no cost on circulation these windings have no
+energy, do not move and do not interact; they are a memory of the starting disorder. A cost on circulation (which
+makes this a lattice superconductor's equations) is the step after, not run here.
+
+**Not claimed.** Development; three seeds; one size; two dimensions; no line, no tier.
