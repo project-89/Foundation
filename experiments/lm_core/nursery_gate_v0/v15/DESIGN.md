@@ -32026,3 +32026,35 @@ learning lattice holds windings through heat without cutting itself.
 
 **Not claimed.** Development; three seeds; one size; one heat; two dimensions. That the windings are whole numbers
 is the algebra of rest (dtheta - A = 2 pi n), not a discovery. No claim about the corpus's gauge sectors.
+
+## 11.292 THE RULE WHOSE UPKEEP STIFFENS, READ (02:45, 2026-11-17; development): the lattice passes its Kosterlitz-Thouless edge alive and rests with no stiffness and windings on 7% and 15% of plaquettes, with no dead bond, as the table said; its coupling is within 0.7% of the table to T 1.9 and 2.2% low at T 2.2; at T 2.5 it is dying, where the table's uniform equation said alive
+
+**What was run.** The 11 runs of 11.288 as registered (`foundation-runs/d1281/stiff`, snapshot 099c38f4f), 02:37 to
+02:44, in place of the paused workers of seed 1303. None failed. Table: `read/stiff_table.txt`.
+
+| T | dead share (end) | K live | table | difference | alignment (fixed lattice at the run's K) | stiffness / T | windings per plaquette (same) |
+|---|---|---|---|---|---|---|---|
+| 0.80 | 0.000 | 1.928 | 1.928 | 0.00% | 0.881 (0.881) | 2.11 | 0.0000 |
+| 1.20 | 0.000 | 1.880 | 1.880 | -0.02% | 0.808 (0.808) | 1.24 | 0.0004 (0.0004) |
+| 1.50 | 0.000 | 1.828 | 1.830 | -0.11% | 0.737 (0.738) | 0.83 | 0.0050 (0.0047) |
+| 1.75 | 0.000, 0.000 | 1.743, 1.748 | 1.752 | -0.50%, -0.21% | 0.634, 0.639 (0.636, 0.638) | 0.34, 0.39 | 0.029, 0.027 (0.028, 0.027) |
+| 1.90 | 0.000, 0.000 | 1.635, 1.635 | 1.647 | -0.68%, -0.74% | 0.524, 0.523 (0.522, 0.521) | 0.05, 0.04 | 0.072, 0.072 (0.072, 0.073) |
+| 2.20 | 0.000, 0.000 | 1.410, 1.411 | 1.443 | -2.25%, -2.20% | 0.351, 0.352 (0.351, 0.352) | 0.00, 0.00 | 0.154, 0.154 (0.154, 0.154) |
+| 2.50 | 0.22, 0.31 and rising | 0.78, 0.69 | 1.249 | dying | 0.15, 0.13 | 0.00 | 0.20, 0.18 |
+
+**Expectations.** Met: alive with K within 1% and the fixed lattice's alignment, stiffness and windings at T 0.8 to
+1.9; a living lattice with no stiffness and free windings at 1.9 and 2.2, with no dead bond in 6,000 units. Missed:
+at T 2.2 the coupling is 2.2% under the table (I wrote within 1% everywhere), though the lattice is still the fixed
+lattice at its own K; at T 2.5 the lattice is dying on both seeds, which I had put at even odds for "more than 1%
+dead" and the table's uniform equation had put as alive (it followed the branch to T 2.70).
+
+**What this says.** The condition of 11.288 is borne out on a rule never run before: where the rule's cost
+elasticity (2.6 to 3.2) is above the fixed lattice's (at most 1.53), the lattice that learns stays alive through its
+Kosterlitz-Thouless edge and beyond, and the fixed-lattice table gave its coupling, alignment, stiffness and winding
+count beforehand. Under the plain rule this cannot happen (11.282, 11.286). The uniform equation is not the whole
+story once the lattice is hot: bonds then differ, the mean coupling falls below the equation's (2% at T 2.2), and
+the lattice dies sooner than the equation says (between T 2.2 and 2.5 here), again by the one-way death of single
+bonds. That part is not in the table.
+
+**Not claimed.** Development; a rule designed for the test; two seeds; one size. That this rule has any standing in
+the corpus or the organism. That anything forms in the hot lattice that stays when it is cooled: not run.
