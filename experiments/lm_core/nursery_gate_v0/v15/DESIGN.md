@@ -32327,3 +32327,65 @@ singles out (it is the cost the plain rule already charges, with the price taken
 What follows for tonight. The registered look is run and judged exactly as registered: no file of
 `studies/d1295_budget` is changed. A second development look, the same ladder under the cost budget, is registered
 separately as 11.296 before any run of either. The rung's read is therefore the next free number after that.
+
+## 11.296 THE COST BUDGET (14:24, 2026-11-17): registration of a second development look, before any run of 11.295 or of this. The ladder of 11.295 under the rule that holds the plain rule's own cost, sum W(K). Nothing is claimed.
+
+**Why.** The Lean work of this afternoon (third addendum to 11.295, `BudgetRule.lean`) found that the rule
+registered in 11.295 (it holds sum K^2) has no joint theorem: with phases held it can raise the energy. The rule of
+the same form that holds sum W(K), W'(K) = 2K / R0(K), has one (`cost_budget_joint_descent`): the energy
+- sum K cos falls with phases and couplings moving together. Which total is held is therefore a second choice
+inside "let the price be a state", and the lattice should be asked whether the choice matters.
+
+**The rule.** dK/dt = eta (R0(K) cos - 2 mu(t) K), mu(t) = sum K cos / (2 sum K^2 / R0(K)), so that sum W(K) never
+changes. W is the plain rule's cost with the price taken off (`clrCost 1`): 4K near zero, K^2 + K far out. The r
+read off the state is 1 / mu.
+
+**Instrument.** studies/d1296_cost_budget/form_cost.py, written by make_form_cost.py from the registered
+form_budget.py by exact replacements (form_budget.py is not changed): one more arm, cost. W is tabulated on
+form2d's grid from form2d's own R0 table; after each Euler step one common factor (one Newton step) holds sum W.
+Stored in addition: sum K^2 over its start. Inherited as in 11.295: dead below 1e-6, R0 zero below 1e-12, table to
+K = 8.
+
+**Design.** The cost arm on 11.295's ladder, seeds, size, rate, time step and length (its pred.json, unchanged):
+26 runs (make_jobs_cost.py, jobs_a to jobs_h). Read against 11.295's own static and budget runs, so it runs AFTER
+11.295 has run and been judged once (d1296/launch.sh refuses otherwise). 11.295 is not re-read or re-judged here.
+
+**Lines (judge_cost.py; a development look).**
+- K-C0 every cost run has an output, and so has every static and budget run of 11.295 it is read against.
+- K-C1, K-C2 (controls.sh): form_cost.py's budget and static arms equal form_budget.py's bit for bit.
+- K-C3 in every cost run sum W stays within 1e-9 of its start at every record.
+- K-ALIVE, K-TWIN, K-PRICE, K-EDGE: the lines B-ALIVE, B-TWIN, B-PRICE, B-EDGE of 11.295 with the same tolerances,
+  for the cost arm (16 runs at or below T_KT; the same formula for the price, since at uniform coupling the two
+  prices are one number, `costPrice_uniform_eq`).
+- K-SAME at every ladder point at or below T_KT where both arms are alive, the two-seed means of the cost arm and
+  of 11.295's budget arm agree: alignment within 0.006, stiffness / T within the larger of 0.05 and 5%, r read
+  within 2%.
+Lines that could really fail: K-ALIVE and K-EDGE, as in 11.295. K-SAME is expected to hold wherever the spread is
+small, because the two rules differ only through the spread; it is the line that would show the choice of total
+mattering below the edge.
+
+**My expectations, written before any run of either look.** Every line holds. At and below T_KT the two arms are
+the same lattice to within their seed scatter: r read within 0.5% of each other, spread within a tenth of itself.
+The cost arm's sum K^2 stays within 0.5% of its start there. Above the edge: the first ladder point with more than
+1% dead bonds is the same in both arms (pencil, not Lean: at uniform coupling the two rules have the same form and
+the same price, so a small deviation grows at the same rate). Where 11.295's arm gathers, the cost arm ends with
+FEWER dead bonds (low confidence): a dead bond frees more of the cost total than of the square total, so the
+survivors grow more, about (1 - f)^(-0.8) against (1 - f)^(-0.5) for a dead fraction f, and the price falls faster.
+What would count against the cost rule: bonds dying below the edge where 11.295's arm lives, or K-SAME failing.
+
+**What this can and cannot show.** If the lines hold in both looks, the reading of 11.295 does not depend on which
+total is held, at this size, and the form with the joint theorem is available. If they differ, "the price as a
+state" contains a second choice that matters, and it has to be made by an argument, not by taste. Either way: one
+size, one rate, two seeds, two dimensions; no value for r; the budget and the temperature remain as states; not the
+organism.
+
+**Seen before this registration.** Smoke only, L 8, 60 time units, each in place of one paused rung worker (logged
+in d1270/paused_by_lead.log), not read as results: (1) three cost runs and the two bit-for-bit pairs: sum W held to
+7e-14, the pairs equal; (2) the judge's smoke set (26 cost runs against the 58 smoke runs of 11.295's judge): at and
+below T_KT the two arms agree to the fourth digit (same seeds, same noise, 60 units); from 1.15 T_KT up they differ
+in the second digit (alignment 0.621 against 0.617 at 1.15; r read 11.28 against 11.48 at 1.30); no dead bond in
+either arm at any temperature in 60 units; sum K^2 of the cost arm within 0.5% of its start. The pencil check of the
+third addendum to 11.295 (two to five bonds, phases held) is also seen.
+
+**Order tonight.** The rung's read (judge once; its entry is the next free number), then 11.295 (run, judge once),
+then 11.296 (run, judge once), then the Lean build and gate. No file of either study is changed after this commit.
