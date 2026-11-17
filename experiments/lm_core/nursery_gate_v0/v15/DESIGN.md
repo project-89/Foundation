@@ -31963,3 +31963,23 @@ the starting twist is large, the holes that result are empty of winding, and the
 lattice it cuts away; the windings pair off and leave, as the pair of 11.276 left its holes. Together with 11.277
 (slow rates lose every winding from this start) the plain rule keeps a winding only from a weak start at almost
 no noise. Development: three seeds, one size, one noise level, one start; nothing claimed beyond these runs.
+
+## 11.290 HOW LONG DOES A LIVING LATTICE LAST NEAR ITS FOLD? A DEVELOPMENT LOOK, REGISTERED BEFORE THE RUN (02:32, 2026-11-17): eight fresh seeds at 0.97, 0.98 and 0.99 of the predicted fold at r = 8, 12,000 units each
+
+**Why.** In 11.286 one of two runs at 0.98 of the fold (r 8) sat at its predicted coupling for 4,500 units and
+then died. I wrote that the question of measuring the lifetime was Michael's; their word of 17 November was to
+follow where this leads, the look is small, and the lifetime is the one thing found so far that a fixed lattice
+does not have. So it is run as a development look, and whether to do it properly stays theirs.
+
+**Runs (`jobs_life_a.txt`, `jobs_life_b.txt`, `run_list.sh`).** r 8, L 24, dt 0.02, eta 0.1, ordered start at K_b,
+12,000 time units (twice 11.282's), seeds 21 to 28, at T = 1.6742, 1.6914 and 1.7087 (0.97, 0.98 and 0.99 of the
+table's fold, 1.7260): 24 runs. Read: whether and when the first bond dies, the dead share at the end, the
+coupling before the fall.
+
+**Expectations.** The count of lattices that have begun to die by 12,000 units (any dead bond) rises toward the
+fold: 0 or 1 of 8 at 0.97, between 2 and 6 of 8 at 0.98, at least 6 of 8 at 0.99. Until it falls, each lattice sits
+within 1% of the table's K (2.253, 2.211, 2.155 by `predict.py`).
+Once a bond has died the lattice dies whole; I expect no run that ends alive with dead bonds. I have no equation
+for the lifetime; this look is to see whether there is one to find.
+
+**Not claimed.** Development; one r, one size, one rate; no line.
