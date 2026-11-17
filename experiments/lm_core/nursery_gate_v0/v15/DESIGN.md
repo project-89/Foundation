@@ -31717,3 +31717,15 @@ If (c) fails (the rule lets the kink coast without loss at all rates) the readin
 drag" is wrong for this toy.
 
 **Not claimed.** A toy in one dimension without noise; development; no line.
+
+**Addendum to 11.282 (01:49, 2026-11-17), written while the living runs are running: the time to die, predicted from the table.**
+Seen so far of the living runs: one output line, by accident while checking that they had started (r = 12 at 0.50
+of the fold: K 4.823, table 4.821); nothing else. If slow couplings see the fixed lattice's alignment at their own
+K, a uniform lattice follows `dK/dt = eta R0(K) [u(K/T, K dt) - g(K)]` from K_b, so the table also says how long a
+lattice above its fold takes to die (`predict_deaths.py`, `pred_deaths.json`; the high-temperature series
+beta/2 + 3 beta^3/16 below the table's range). Time until K < 1e-6, in time units, at 1.03 and 1.08 of the fold:
+r 5: 2,275 and 1,400. r 6: 1,537 and 1,025. r 8: 1,367 and 1,021. r 12: 1,786 and 1,429. r 16: 2,380 and 1,933.
+The open run (r 5 at 0.98) does not die within 20,000 by this equation. Stored check, post hoc: the 11.277 run at
+r 6, T 0.9 (2% above the fold) passed K 1.255 at 750 units and was dead between 1,500 and 1,875.
+Expectation: each dead run's time to 0.99 dead (records every 15 units) is within 25% of these numbers; I expect
+the lattice to die somewhat EARLIER than the equation, because bonds differ and the weakest go first. No line.
