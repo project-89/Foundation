@@ -32058,3 +32058,36 @@ bonds. That part is not in the table.
 
 **Not claimed.** Development; a rule designed for the test; two seeds; one size. That this rule has any standing in
 the corpus or the organism. That anything forms in the hot lattice that stays when it is cooled: not run.
+
+## 11.293 HOW LONG A LIVING LATTICE LASTS NEAR ITS FOLD, READ (03:10, 2026-11-17; development): within 12,000 units none of eight lattices begins to die at 0.97 of the fold, one of eight at 0.98, and all eight at 0.99, after waits from 2,190 to 10,860 units at the predicted coupling
+
+**What was run.** The 24 runs of 11.290 as registered (`foundation-runs/d1281/life`, snapshot 1791f3926), 02:44 to
+03:07, in place of the paused workers of seed 1302. None failed. Table: `read/life_table.txt`.
+
+| share of the table's fold (r 8) | began to die of 8 | first dead bond at (time units) | coupling before the fall (table) |
+|---|---|---|---|
+| 0.97 (T 1.6742) | 0 | none | 2.246 (2.253) |
+| 0.98 (T 1.6914) | 1 | 9,570 | 2.199 (2.211) |
+| 0.99 (T 1.7087) | 8 | 2,190; 2,760; 3,360; 4,290; 5,760; 7,320; 7,740; 10,860 | 2.134 (2.155) |
+
+Every lattice that lost a bond went on to die whole: eight of the nine were fully dead by 12,000 units, about
+1,200 to 2,000 units after the first bond, and the ninth (first bond at 10,860) was 54% dead when the run ended.
+With 11.286's two runs, two of ten lattices at 0.98 have died, at about 5,250 and 9,570 units.
+
+**Expectations.** Met at 0.97 (0 of 8; I wrote 0 or 1) and at 0.99 (8 of 8; at least 6). Missed at 0.98 (1 of 8; I
+wrote 2 to 6). The coupling before the fall is within 1% of the table at all three (0.3%, 0.5% and 1.0% under it).
+No run rests alive with dead bonds; one was caught mid-death.
+
+**What this says.** There is a lifetime to find, and it is steep: one percent in temperature takes a lattice from
+dying within a few thousand units on every seed to dying on one seed in eight in twelve thousand, and another
+percent to none. The waits at 0.99 are spread from 2,000 to 11,000 units, as an escape at a steady rate would be;
+at 0.99 the lattice does sit at its predicted state first, so the fold itself is not below 0.99 of the table's.
+The table's fold is then the end of a band, a few percent wide at this size, in which the living state is there
+but mortal. Whether a larger lattice lasts longer or shorter in that band, and how the rate enters, is not known;
+the first would tell whether death starts everywhere at once or from one place.
+
+**Lean, same commit.** `SettledLattice.lean` gains section (E), `stable_iff_elasticity_lt` and
+`stable_elasticity_lt_one` (the condition used in 11.288); the whole file compiled again, exit 0, no sorry, no
+axiom, with one rung worker (47921) paused for each of two compiles, wall time only.
+
+**Not claimed.** Development; one r, one size, one rate, eight seeds; no rate law is fitted.

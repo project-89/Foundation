@@ -49,6 +49,10 @@ WHAT IS PROVEN HERE.
     `(k/T)·u′(k/T)/u(k/T) = k·s′(k)/s(k)` (meaningful when `T ≠ 0` and `u(k/T) ≠ 0`; Lean's `x/0 = 0` makes the
     identity hold without those hypotheses, so they are not taken). `fold_of_elasticity_eq`: the converse (root +
     equal elasticities + `k ≠ 0` + `u(k/T) ≠ 0` ⇒ `f′(k) = 0`).
+(E) Stability (17 November). `stable_iff_elasticity_lt`: at a root `u(k/T) = s(k)` with `s(k) > 0`, the bracket
+    `u(x/T) − s(x)` falls through the root iff `(k/T)·u′/u < k·s′/s`. `stable_elasticity_lt_one`: if the rule's cost
+    elasticity is below one, a stable resting coupling needs the lattice's alignment elasticity below one. That the
+    bulk CLR's cost elasticity is below one is not proved here.
 
 HONEST SCOPE (do not round up).
 - FINITE ALPHABET. (C) lives on a finite phase-configuration set with complete-support rates
@@ -572,6 +576,37 @@ theorem fold_of_elasticity_eq (u s : ℝ → ℝ) (u' s' T k : ℝ) (hk : k ≠ 
 
 /-! ## Node records -/
 
+/-! ### (E) Stability of a resting point: the rule's elasticity against the lattice's (17 November, the lead) -/
+
+/-- (E1) At a root `u (k / T) = s k` with positive cost slope, the bracket `u (x / T) - s x` that drives the coupling
+has a negative slope (`u' / T - s' < 0`: a stable resting coupling) if and only if the elasticity of the lattice's
+alignment, `(k / T) u' / u (k / T)`, is below the elasticity of the rule's cost slope, `k s' / s k`. -/
+theorem stable_iff_elasticity_lt (u s : ℝ → ℝ) (u' s' T k : ℝ) (hk : 0 < k)
+    (hroot : u (k / T) = s k) (hpos : 0 < s k) :
+    u' / T - s' < 0 ↔ k / T * u' / u (k / T) < k * s' / s k := by
+  rw [hroot, div_eq_mul_inv (k / T * u') (s k), div_eq_mul_inv (k * s') (s k)]
+  have hinv : 0 < (s k)⁻¹ := inv_pos.mpr hpos
+  have h2 : k / T * u' = k * (u' / T) := by ring
+  constructor
+  · intro h
+    have h1 : u' / T < s' := by linarith
+    have h3 : k * (u' / T) < k * s' := mul_lt_mul_of_pos_left h1 hk
+    rw [h2]
+    exact mul_lt_mul_of_pos_right h3 hinv
+  · intro h
+    have h3 : k / T * u' < k * s' := lt_of_mul_lt_mul_right h hinv.le
+    rw [h2] at h3
+    have h1 : u' / T < s' := lt_of_mul_lt_mul_left h3 hk.le
+    linarith
+
+/-- (E2) "A lattice that learns cannot rest where it cooperates too strongly." If the rule's cost elasticity is
+below one at `k`, a stable resting coupling needs the lattice's alignment elasticity below one there. (That the
+bulk CLR's cost elasticity is below one at every `k > 0` is NOT proved in this file.) -/
+theorem stable_elasticity_lt_one (u s : ℝ → ℝ) (u' s' T k : ℝ) (hk : 0 < k)
+    (hroot : u (k / T) = s k) (hpos : 0 < s k) (hstable : u' / T - s' < 0) (hrule : k * s' / s k < 1) :
+    k / T * u' / u (k / T) < 1 :=
+  lt_trans ((stable_iff_elasticity_lt u s u' s' T k hk hroot hpos).mp hstable) hrule
+
 def node_bondEnergy_lt_of_ne : NodeMeta :=
   { decl := ``bondEnergy_lt_of_ne, rung := 0, kind := .proven, root := .mathematics,
     title := "A2: with U′ = s strictly increasing on (0,∞), a resting coupling s k₀ = c is the unique minimiser of the bond energy −k·c + U(k) on (0,∞)",
@@ -621,6 +656,11 @@ def node_fold_elasticity_eq : NodeMeta :=
   { decl := ``fold_elasticity_eq, rung := 0, kind := .proven, root := .mathematics,
     title := "FOLD: a double root of u(k/T) − s(k) with u(k/T) ≠ 0 has equal elasticities (k/T)u′/u = k s′/s (homogeneous closure s(k) = u(k/T) NOT derived)",
     paper := "this file (SettledLattice.lean); plain calculus" }
+
+def node_stable_iff_elasticity_lt : NodeMeta :=
+  { decl := ``stable_iff_elasticity_lt, rung := 0, kind := .proven, root := .mathematics,
+    title := "STABLE REST ⇔ ELASTICITIES: at a root u(k/T) = s(k) with s(k) > 0, the bracket falls through the root iff (k/T)u′/u < k s′/s (homogeneous closure NOT derived)",
+    paper := "this file (SettledLattice.lean); plain algebra; DESIGN 11.288, 11.292" }
 
 end
 
