@@ -32261,3 +32261,25 @@ B-PRICE cover 16 runs (the eight temperatures at or below T_KT, two seeds), not 
 registration the judge was exercised once on a smoke set (the 58 jobs at L 8 and 60 time units, one worker of the
 256-back rung paused 10:39 for under a minute): it runs to the end. Its lines at that size mean nothing (the plain
 rule cannot die in 60 units) and are not results; I saw them.
+
+**Second addendum to 11.295 (10:45, 2026-11-17): where the organism pays for coupling (the map owed above).** One
+Sonnet worker, read-only, organism.py and dynamics.py only, 203,105 tokens; its text is kept unedited at
+foundation-runs/research_2026-11-17/organism_prices_worker.md. It is a worker's reading, except these points, which
+I checked in the code myself:
+1. The learning write adds its change to the couplings with no decay term (organism.py lines 4034 to 4036). The
+   couplings are then made Hermitian and each entry is capped at ENTRY_CAP = 6.0 (body.py lines 157 and 297). So the
+   organism's learned couplings pay no continuous price; a cap bounds them.
+2. Each key row is held at a fixed length while its direction learns (dynamics.py lines 673 to 684; keys.py line
+   140, key = KEY_LENGTH trace / |trace|). In the sense of this entry that is already a budget: a conserved total
+   and no price constant. The length is the number that remains.
+Worker's reading, not checked by me: the only prices on the answer couplings are cuts made on a failure (0.5,
+chosen) and an optional bound on a unit's column to the mouth; the continuous leaks sit on memory traces, not on
+couplings: the six bell rates of the bank (spaced by a factor of 3, "log-spaced" the only reason stated), confidence
+and surprise (chosen, with their consequences proved in ConfidenceGate.lean), the context rows (0.7 kept per
+rewarded write, no reason stated) and several slow averages. Not read by the worker: body.py, keys.py, filing.py,
+substrate.py.
+What this means for the budget look (mine): the organism does not contain the lattice's 2K/r on its learned
+couplings, so nothing from 11.295 carries over by substitution. Its nearest relatives there are the key rows, which
+are already budgeted, and the cap and the failure cut, which are chosen numbers standing where a price would stand.
+The question for the Living Mind is whether a budget over a register's couplings can replace that cap and that cut.
+Not designed and not run.
