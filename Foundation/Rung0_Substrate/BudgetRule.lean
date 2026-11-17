@@ -22,21 +22,46 @@ B. THE COST BUDGET `Σ W(K_e)`, `W′(k) = 2k/R₀(k)` (`W = clrCost 1`, the pla
    `cost_budget_joint_descent`   the instance for the bulk CLR's mobility `η R₀(k)`.
    `costPrice_uniform_eq`   at uniform coupling the two prices are the same number.
 
+C. WRITE, THEN RESCALE TO A FIXED LENGTH (the organism's key rule: keys.py, the Hebbian trace; dynamics.py).
+   `write_then_rescale_sq`   a row that takes a write `ε·g` and is rescaled to length `L` holds `Σ K² = L²` exactly.
+   `write_then_rescale_hasDerivAt`   to first order in `ε` its entries move by `sqDrift g K`: write-then-rescale IS
+       the square-budget rule, with the write in the place of the gain. (For `g = y·x` this is the classical
+       derivation of Oja's rule from normalised Hebbian learning, Oja 1982; no novelty is claimed.) Real entries; a
+       complex row of `n` entries is a real row of `2n` with the same sum of squares and the same rule.
+   `hebbian_sq_budget_joint_descent`   THE MATCHING: with a plain Hebbian gain (`cos Δφ`, constant mobility) the
+       square budget is the total under which the energy falls jointly. Which total a price must hold is fixed by
+       the gain's mobility: constant ↔ `Σ K²`, the CLR's `η R₀(K)` ↔ `Σ W(K)`.
+D. THE COST BUDGET WITH NOISE (ensemble form; rides `ThermalJointCoherenceAscent.thermal_joint_dissipation`).
+   `thermal_dissipation_conserved`, `thermal_cost_budget_ascent`   a finite phase alphabet whose law follows rates in
+       detailed balance with the Gibbs law of the current couplings at temperature `T`, couplings driven by the
+       ensemble alignment under the cost budget: `Σ W` is conserved and `⟨A⟩ + T·S` never falls (rate
+       `T·σ + Σ η R₀(k)(μW′(k) − ⟨c⟩)²`). Reading (not a theorem here): a rest state has the Gibbs law and
+       `⟨c_e⟩ = μ W′(k_e)` on every bond, which is the stationarity of `T·log Z_T(k)` on the surface of fixed total
+       cost; that it is the maximum there is NOT proved.
+The priced (fixed `r`) counterparts already in the library: `JointCoherenceAscent.joint_coherence_ascent` (CLR gain,
+cost `clrCost r`), `ThermalJointCoherenceAscent.thermal_joint_coherence_ascent` and `thermal_joint_ascent_hebbian`
+(Hebbian gain, cost `k²/r`).
+
 HONEST SCOPE (do not round up).
+- Part C's energy statement is for the Kuramoto bond model of `JointCoherenceAscent`. That the organism's key write
+  is the coupling-gradient of the organism's own energy (complex amplitudes, Hermitian couplings) is NOT proved here.
 - Neither rule gives `r` a value. The total (and the temperature) remain as states: the free number has moved from
   the price to the budget. The rest states are the plain rule's, one for each `r`; the budget picks which.
 - For the SQUARE budget the joint statement of part B is NOT proved, and it is not true in general: at frozen phases
   the square-budget rule can RAISE `H` (two bonds, `k = (0.05, 1)`, `c = (0.5, 1)`: the coupling part of `dH/dt` is
   `+0.0044`; a numerical check, not Lean, foundation-scratch/budget_lean/two_bond_check.py). What it climbs at frozen
   alignments is `Σ c_e log I₀(K_e)`, which the phase flow does not descend.
-- Deterministic flow only (no noise); positivity of the couplings and `Σ K² ≠ 0` are hypotheses; the lattice run of
-  11.295 adds noise, a clip at zero and an Euler step, none of which is here.
+- Parts A to C are deterministic. Part D has noise only in the ENSEMBLE form: a finite phase alphabet, and couplings
+  driven by the ensemble alignment `⟨c⟩_q`, not by one noisy trajectory's `cos`. The lattice runs of 11.295 and 11.296
+  are single trajectories on continuous phases with Langevin noise, a clip at zero and an Euler step; none of that is
+  here. Positivity of the couplings and `Σ K² ≠ 0` are hypotheses.
 - Nothing here says a uniform lattice is STABLE under either rule (whether the coupling gathers onto a few bonds).
 -/
 import Mathlib
 import Foundation.Meta
 import Foundation.Rung0_Substrate.CLR
 import Foundation.Rung0_Substrate.JointCoherenceAscent
+import Foundation.Rung0_Substrate.ThermalJointCoherenceAscent
 
 namespace Foundation.Rung0
 open Foundation.Meta
@@ -302,6 +327,208 @@ theorem costPrice_uniform_eq [Nonempty ι] (c : ι → ℝ) (k : ℝ) (hk : 0 < 
     ← Finset.mul_sum]
   field_simp
 
+/-! ### C. Write, then rescale to a fixed length (the organism's key rule) is the square budget -/
+
+/-- **A write followed by a rescale to the fixed length `L` holds `Σ K²` exactly**, at every write size `ε`. -/
+theorem write_then_rescale_sq (g K : ι → ℝ) (L ε : ℝ) (hS : ∑ i, (K i + ε * g i) ^ 2 ≠ 0) :
+    ∑ e, (L * (K e + ε * g e) / Real.sqrt (∑ i, (K i + ε * g i) ^ 2)) ^ 2 = L ^ 2 := by
+  have hS0 : 0 ≤ ∑ i, (K i + ε * g i) ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+  have h : ∀ e, (L * (K e + ε * g e) / Real.sqrt (∑ i, (K i + ε * g i) ^ 2)) ^ 2 =
+      L ^ 2 / (∑ i, (K i + ε * g i) ^ 2) * (K e + ε * g e) ^ 2 := by
+    intro e
+    rw [div_pow, Real.sq_sqrt hS0, mul_pow]
+    ring
+  rw [Finset.sum_congr rfl fun e _ => h e, ← Finset.mul_sum]
+  field_simp
+
+/-- **To first order in the write size, write-then-rescale IS the square-budget rule.** A row `K` of length `L`
+(`Σ K² = L²`, `L > 0`) receives the write `ε·g` and is rescaled to length `L`: the derivative of entry `e` in `ε` at
+`ε = 0` is `sqDrift g K e = g_e − 2λK_e`, `λ = Σ g K / (2 Σ K²)`. So every statement of part A holds for such a row
+with the write in the place of the gain: its price is forced, and (`sqDrift_eq_zero_iff`) it is at rest exactly when
+what is written is a multiple of the row itself. -/
+theorem write_then_rescale_hasDerivAt (g K : ι → ℝ) (L : ℝ) (hL : 0 < L) (hK : ∑ i, K i ^ 2 = L ^ 2) (e : ι) :
+    HasDerivAt (fun ε : ℝ => L * (K e + ε * g e) / Real.sqrt (∑ i, (K i + ε * g i) ^ 2))
+      (sqDrift g K e) 0 := by
+  have hlin : ∀ i, HasDerivAt (fun ε : ℝ => K i + ε * g i) (g i) 0 := by
+    intro i
+    have h := ((hasDerivAt_id' (0 : ℝ)).mul_const (g i)).const_add (K i)
+    exact h.congr_deriv (one_mul _)
+  have hsq : ∀ i, HasDerivAt (fun ε : ℝ => (K i + ε * g i) ^ 2) (2 * K i * g i) 0 := by
+    intro i
+    have h := (hlin i).mul (hlin i)
+    convert h using 1
+    · funext ε
+      simp [pow_two]
+    · ring
+  have hS : HasDerivAt (fun ε : ℝ => ∑ i, (K i + ε * g i) ^ 2) (∑ i, 2 * K i * g i) 0 := by
+    have := HasDerivAt.sum (u := Finset.univ) (fun i _ => hsq i)
+    convert this using 1
+    funext ε
+    simp
+  have hsum : ∑ i, 2 * K i * g i = 2 * ∑ i, g i * K i := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have hne : ∑ i, (K i + (0 : ℝ) * g i) ^ 2 ≠ 0 := by
+    simp only [zero_mul, add_zero]
+    rw [hK]
+    exact pow_ne_zero 2 hL.ne'
+  have hne' : Real.sqrt (∑ i, (K i + (0 : ℝ) * g i) ^ 2) ≠ 0 := by
+    simp only [zero_mul, add_zero]
+    rw [hK, Real.sqrt_sq hL.le]
+    exact hL.ne'
+  have hd : HasDerivAt (fun ε : ℝ => Real.sqrt (∑ i, (K i + ε * g i) ^ 2)) ((∑ i, g i * K i) / L) 0 := by
+    have h := hS.sqrt hne
+    refine h.congr_deriv ?_
+    simp only [zero_mul, add_zero]
+    rw [hK, Real.sqrt_sq hL.le, hsum]
+    exact mul_div_mul_left _ _ two_ne_zero
+  have hn : HasDerivAt (fun ε : ℝ => L * (K e + ε * g e)) (L * g e) 0 := (hlin e).const_mul L
+  have hq := hn.div hd hne'
+  refine hq.congr_deriv ?_
+  simp only [zero_mul, add_zero]
+  rw [hK, Real.sqrt_sq hL.le]
+  unfold sqDrift sqPrice
+  rw [hK]
+  field_simp
+
+/-- **A plain Hebbian gain is MATCHED by the square budget.** Phases follow the Kuramoto flow; every coupling follows
+`k̇_e = η[cos Δφ_e − 2μ k_e]` (the gain is the alignment itself, with no Bessel factor: constant mobility) with one
+price `μ` satisfying `Σ k_e cos Δφ_e = 2μ Σ k_e²`. Then `Σ k_e²` has derivative zero and the Kuramoto energy has
+derivative `−Σ_i (∂H/∂φ_i)² − Σ_e η(2μ k_e − cos Δφ_e)² ≤ 0` (`η ≥ 0`). The total that a price must hold for the energy
+to fall is fixed by the gain's mobility: constant mobility ↔ `Σ K²`; the CLR's `η R₀(K)` ↔ `Σ W(K)` (part B). -/
+theorem hebbian_sq_budget_joint_descent (g : BondGraph n m) (η μ : ℝ) (hη : 0 ≤ η)
+    (φ : ℝ → Fin n → ℝ) (k : ℝ → Fin m → ℝ) (t : ℝ)
+    (hφ : ∀ i, HasDerivAt (fun s => φ s i) (-phaseGrad g (φ t) (k t) i) t)
+    (hk : ∀ e, HasDerivAt (fun s => k s e)
+      (η * (Real.cos (bondDiff g (φ t) e) - 2 * μ * k t e)) t)
+    (hμ : ∑ e, k t e * Real.cos (bondDiff g (φ t) e) = 2 * μ * ∑ e, k t e ^ 2) :
+    HasDerivAt (fun s => ∑ e, k s e ^ 2) 0 t ∧
+      HasDerivAt (fun s => energy g (φ s) (k s))
+        (-(∑ i, phaseGrad g (φ t) (k t) i ^ 2) -
+          ∑ e, η * (μ * (2 * k t e) - Real.cos (bondDiff g (φ t) e)) ^ 2) t ∧
+      deriv (fun s => energy g (φ s) (k s)) t ≤ 0 := by
+  have hk' : ∀ e, HasDerivAt (fun s => k s e)
+      (-η * (μ * (2 * k t e) - Real.cos (bondDiff g (φ t) e))) t :=
+    fun e => (hk e).congr_deriv (by ring)
+  have hW : ∀ e, HasDerivAt (fun x : ℝ => x ^ 2) (2 * k t e) (k t e) := by
+    intro e
+    simpa using hasDerivAt_pow 2 (k t e)
+  have hterm : ∀ e, 2 * k t e * (-η * (μ * (2 * k t e) - Real.cos (bondDiff g (φ t) e))) =
+      2 * η * (k t e * Real.cos (bondDiff g (φ t) e)) - 4 * η * μ * k t e ^ 2 := fun e => by ring
+  have hsum : ∑ e, 2 * k t e * (-η * (μ * (2 * k t e) - Real.cos (bondDiff g (φ t) e))) = 0 := by
+    rw [Finset.sum_congr rfl fun e _ => hterm e, Finset.sum_sub_distrib, ← Finset.mul_sum,
+      ← Finset.mul_sum, hμ]
+    ring
+  obtain ⟨hW0, hE⟩ : HasDerivAt (fun s => ∑ e, k s e ^ 2) 0 t ∧
+      HasDerivAt (fun s => energy g (φ s) (k s))
+        (-(∑ i, phaseGrad g (φ t) (k t) i ^ 2) -
+          ∑ e, η * (μ * (2 * k t e) - Real.cos (bondDiff g (φ t) e)) ^ 2) t :=
+    joint_dissipation_conserved g φ k (fun x => x ^ 2) (fun x => 2 * x) (fun _ => η) μ t hφ hk' hW hsum
+  refine ⟨hW0, hE, ?_⟩
+  rw [hE.deriv]
+  have h1 : 0 ≤ ∑ i, phaseGrad g (φ t) (k t) i ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+  have h2 : 0 ≤ ∑ e, η * (μ * (2 * k t e) - Real.cos (bondDiff g (φ t) e)) ^ 2 :=
+    Finset.sum_nonneg fun e _ => mul_nonneg hη (sq_nonneg _)
+  linarith
+
+/-! ### D. The cost budget with noise (ensemble form) -/
+
+section Thermal
+
+open ThermalJointCoherenceAscent FiniteMarkovThermodynamics
+
+variable {Ω : Type*} [Fintype Ω] [Nonempty Ω] [DecidableEq Ω]
+
+/-- **Thermal joint dissipation under a conserved total cost (general mobility).** Noisy phases: a finite phase
+alphabet whose law follows the master equation of rates in detailed balance with the Gibbs law of the CURRENT
+couplings, temperature `T`. Couplings: `k̇_e = −m_e (μ·w(k_e) − ⟨c_e⟩_q)` with one price `μ` that keeps `Σ W(k_e)`
+(`W′ = w`) from changing. Then `Σ W` has derivative zero and `⟨A_k⟩_q + T·S[q]` (the thermal capital with no cost
+term) has derivative `T·σ(q) + Σ_e m_e (μ·w(k_e) − ⟨c_e⟩_q)²`. -/
+theorem thermal_dissipation_conserved (T : ℝ) (hT : T ≠ 0) (c : Ω → Fin m → ℝ) (W w mob : ℝ → ℝ) (μ : ℝ)
+    (q : ℝ → Ω → ℝ) (k : ℝ → Fin m → ℝ) (t : ℝ)
+    (rates : StrictFiniteMarkovRates Ω) (p : StrictProbabilityDistribution Ω)
+    (hbal : rates.DetailedBalance (gibbs T c (k t)))
+    (hvalue : ∀ ω, q t ω = p.probability ω)
+    (hq : ∀ ω, HasDerivAt (fun s => q s ω) (rates.probabilityVelocity p ω) t)
+    (hk : ∀ e, HasDerivAt (fun s => k s e)
+      (-(mob (k t e)) * (μ * w (k t e) - meanAlign c p.probability e)) t)
+    (hW : ∀ e, HasDerivAt W (w (k t e)) (k t e))
+    (hμ : ∑ e, w (k t e) * (-(mob (k t e)) * (μ * w (k t e) - meanAlign c p.probability e)) = 0) :
+    HasDerivAt (fun s => ∑ e, W (k s e)) 0 t ∧
+      HasDerivAt (fun s => thermalCapital T (fun _ => 0) c (q s) (k s))
+        (T * rates.entropyProduction p +
+          ∑ e, mob (k t e) * (μ * w (k t e) - meanAlign c p.probability e) ^ 2) t := by
+  have hW0 : HasDerivAt (fun s => ∑ e, W (k s e)) 0 t := by
+    have := HasDerivAt.sum (u := Finset.univ) (fun e _ => (hW e).comp t (hk e))
+    rw [hμ] at this
+    convert this using 1
+    funext s
+    simp
+  have hD : HasDerivAt (fun s => thermalCapital T (fun x => μ * W x) c (q s) (k s))
+      (T * rates.entropyProduction p +
+        ∑ e, mob (k t e) * (μ * w (k t e) - meanAlign c p.probability e) ^ 2) t :=
+    thermal_joint_dissipation T hT c (fun x => μ * W x) (fun x => μ * w x) mob q k t rates p hbal hvalue hq hk
+      (fun e => (hW e).const_mul μ)
+  refine ⟨hW0, ?_⟩
+  have h := hD.add (hW0.const_mul μ)
+  convert h using 1
+  · funext s
+    unfold thermalCapital
+    simp [Finset.mul_sum]
+  · ring
+
+/-- **THE COST-BUDGET CLR WITH NOISE: ALIGNMENT PLUS `T`·ENTROPY NEVER FALLS.** Noisy phases as above, `T > 0`; every
+coupling follows `k̇_e = η[R₀(k_e)⟨c_e⟩_q − 2μ k_e]`, driven by the ENSEMBLE alignment, with one price `μ` satisfying
+`Σ k_e ⟨c_e⟩_q = 2μ Σ k_e²/R₀(k_e)`. With positive couplings and `η ≥ 0`: `Σ clrCost 1 (k_e)` has derivative zero and
+`⟨A_k⟩_q + T·S[q]` has derivative `T·σ(q) + Σ_e η R₀(k_e)(μ·W′(k_e) − ⟨c_e⟩_q)² ≥ 0`. -/
+theorem thermal_cost_budget_ascent (η μ T : ℝ) (hη : 0 ≤ η) (hT : 0 < T)
+    (c : Ω → Fin m → ℝ) (q : ℝ → Ω → ℝ) (k : ℝ → Fin m → ℝ) (t : ℝ)
+    (rates : StrictFiniteMarkovRates Ω) (p : StrictProbabilityDistribution Ω)
+    (hbal : rates.DetailedBalance (gibbs T c (k t)))
+    (hvalue : ∀ ω, q t ω = p.probability ω)
+    (hq : ∀ ω, HasDerivAt (fun s => q s ω) (rates.probabilityVelocity p ω) t)
+    (hpos : ∀ e, 0 < k t e)
+    (hk : ∀ e, HasDerivAt (fun s => k s e)
+      (η * (Bessel.R0 (k t e) * meanAlign c p.probability e - 2 * μ * k t e)) t)
+    (hμ : ∑ e, k t e * meanAlign c p.probability e = 2 * μ * ∑ e, k t e ^ 2 / Bessel.R0 (k t e)) :
+    HasDerivAt (fun s => ∑ e, clrCost 1 (k s e)) 0 t ∧
+      HasDerivAt (fun s => thermalCapital T (fun _ => 0) c (q s) (k s))
+        (T * rates.entropyProduction p +
+          ∑ e, clrMobility η (k t e) *
+            (μ * clrCostSlope 1 (k t e) - meanAlign c p.probability e) ^ 2) t ∧
+      0 ≤ deriv (fun s => thermalCapital T (fun _ => 0) c (q s) (k s)) t := by
+  have hk' : ∀ e, HasDerivAt (fun s => k s e)
+      (-(clrMobility η (k t e)) * (μ * clrCostSlope 1 (k t e) - meanAlign c p.probability e)) t := by
+    intro e
+    rw [← priced_rule_eq_mobility_form η μ _ _ (hpos e)]
+    exact hk e
+  have hterm : ∀ e, clrCostSlope 1 (k t e) *
+      (-(clrMobility η (k t e)) * (μ * clrCostSlope 1 (k t e) - meanAlign c p.probability e)) =
+      2 * η * (k t e * meanAlign c p.probability e) -
+        4 * η * μ * (k t e ^ 2 / Bessel.R0 (k t e)) := by
+    intro e
+    have hR : Bessel.R0 (k t e) ≠ 0 :=
+      (div_pos (Bessel.I1_pos (k t e) (hpos e)) (Bessel.I0_pos (k t e))).ne'
+    unfold clrMobility clrCostSlope
+    field_simp
+    ring
+  have hsum : ∑ e, clrCostSlope 1 (k t e) *
+      (-(clrMobility η (k t e)) * (μ * clrCostSlope 1 (k t e) - meanAlign c p.probability e)) = 0 := by
+    rw [Finset.sum_congr rfl fun e _ => hterm e, Finset.sum_sub_distrib, ← Finset.mul_sum,
+      ← Finset.mul_sum, hμ]
+    ring
+  obtain ⟨hW0, hE⟩ := thermal_dissipation_conserved T hT.ne' c (clrCost 1) (clrCostSlope 1) (clrMobility η) μ
+    q k t rates p hbal hvalue hq hk' (fun e => clrCost_hasDerivAt 1 (k t e) (hpos e)) hsum
+  refine ⟨hW0, hE, ?_⟩
+  rw [hE.deriv]
+  have h1 : 0 ≤ T * rates.entropyProduction p := mul_nonneg hT.le (rates.entropyProduction_nonnegative p)
+  have h2 : 0 ≤ ∑ e, clrMobility η (k t e) *
+      (μ * clrCostSlope 1 (k t e) - meanAlign c p.probability e) ^ 2 :=
+    Finset.sum_nonneg fun e _ => mul_nonneg (clrMobility_nonneg η _ hη (hpos e)) (sq_nonneg _)
+  linarith
+
+end Thermal
+
 def node_sq_rest_iff_plain_rest : NodeMeta :=
   { decl := ``sq_rest_iff_plain_rest, rung := 0, kind := .proven, root := .rooted,
     title := "SQUARE-BUDGET CLR (price λ = Σ R₀cK / 2ΣK², holds ΣK²): rests exactly where every bond rests under the plain bulk CLR with ONE common r = 1/λ (the budget picks which plain rest state; r is not given a value)",
@@ -327,8 +554,24 @@ def node_cost_budget_joint_descent : NodeMeta :=
     title := "COST-BUDGET CLR: k̇ = η[R₀(k)c − 2μk] with μ = Σkc / 2Σ(k²/R₀) conserves Σ clrCost 1 (k) and lowers H = −Σ k cos Δφ jointly with the phases (deterministic; positive couplings; the budget stays a free number)",
     paper := "this file (BudgetRule.lean); DESIGN 11.295" }
 
+def node_write_then_rescale_hasDerivAt : NodeMeta :=
+  { decl := ``write_then_rescale_hasDerivAt, rung := 0, kind := .proven, root := .rooted,
+    title := "WRITE-THEN-RESCALE = SQUARE BUDGET: a row of fixed length L that takes a write ε·g and is rescaled moves, to first order in ε, by g − 2λK with λ = Σ gK / 2ΣK² (the organism's key rule, real entries; holds ΣK² exactly at every ε: write_then_rescale_sq)",
+    paper := "this file (BudgetRule.lean); organism keys.py (the Hebbian trace) + dynamics.py; DESIGN 11.295" }
+
+def node_hebbian_sq_budget_joint_descent : NodeMeta :=
+  { decl := ``hebbian_sq_budget_joint_descent, rung := 0, kind := .proven, root := .rooted,
+    title := "MATCHED PAIRS: a plain Hebbian gain (constant mobility) under the square budget ΣK² lowers the Kuramoto energy jointly with the phases; the CLR's Bessel mobility needs the cost budget ΣW instead (the total a price must hold is fixed by the gain's mobility)",
+    paper := "this file (BudgetRule.lean); rides joint_dissipation_conserved; DESIGN 11.295, 11.296" }
+
+def node_thermal_cost_budget_ascent : NodeMeta :=
+  { decl := ``thermal_cost_budget_ascent, rung := 0, kind := .proven, root := .rooted,
+    title := "COST-BUDGET CLR WITH NOISE (ensemble form, finite phase alphabet, detailed balance): Σ clrCost 1 (k) conserved and ⟨A⟩ + T·S non-decreasing, rate T·σ + Σ ηR₀(μW′ − ⟨c⟩)²; rest states are stationary points of T·log Z on the fixed-cost surface (reading; maximum not proved)",
+    paper := "this file (BudgetRule.lean); rides ThermalJointCoherenceAscent.thermal_joint_dissipation; DESIGN 11.296" }
+
 end
 
 end BudgetRule
 
 end Foundation.Rung0
+

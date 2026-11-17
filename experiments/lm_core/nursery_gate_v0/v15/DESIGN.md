@@ -32389,3 +32389,37 @@ third addendum to 11.295 (two to five bonds, phases held) is also seen.
 
 **Order tonight.** The rung's read (judge once; its entry is the next free number), then 11.295 (run, judge once),
 then 11.296 (run, judge once), then the Lean build and gate. No file of either study is changed after this commit.
+
+**Addendum to 11.296 (14:57, 2026-11-17): which total matches which rule; the version with noise; the organism's
+keys. Lean only, no run.** `BudgetRule.lean` now has four parts (577 lines, 20 theorems, 8 node records; the
+installed file compiles alone, exit 0, 17 s; axioms propext, Classical.choice, Quot.sound; NOT lake-built). Six more
+compiles, each in place of one paused rung worker (d1270/paused_by_lead.log, 14:51:53 to 14:56:36; wall time only).
+
+- **Write, then rescale, is the square budget (part C).** A row of fixed length L that takes a write eps * g and is
+  rescaled to L holds sum K^2 exactly at every eps (`write_then_rescale_sq`), and to first order in eps its entries
+  move by g - 2 lam K with lam = sum g K / (2 sum K^2) (`write_then_rescale_hasDerivAt`). That is the organism's key
+  rule (keys.py, THE HEBBIAN TRACE; dynamics.py: key = KEY_LENGTH * trace / |trace|), so "the keys are already under a
+  budget" (second addendum to 11.295) is now exact: a key is at rest exactly when what it hears is a multiple of
+  itself, and its budget is the key length, sqrt(width) * INIT_PH (keys.py:113), a chosen number. For a write
+  y * x this is the classical derivation of Oja's rule (Oja 1982); nothing new is claimed.
+- **The matching (part C).** `hebbian_sq_budget_joint_descent`: with a plain Hebbian gain (the alignment itself, no
+  Bessel factor) the square budget is the total under which the energy falls, phases moving. So the total a price
+  must hold is fixed by the gain's mobility: constant mobility goes with sum K^2; the CLR's eta R0(K) goes with
+  sum W(K). Read against tonight: 11.295 is the mismatched pair (Bessel gain, square total), 11.296 the matched one.
+  No file and no expectation of either look is changed.
+- **A correction of mine.** Before proving this I told Michael that the afternoon's finding (a square budget can
+  starve a weak bond and raise the energy) "would then apply inside the organism". It does not follow. The starving
+  comes from the Bessel factor in the lattice's gain; a key's write has none, and for it the square budget is the
+  matched total. NOT checked: that the organism's key write is the coupling-gradient of the organism's own energy
+  (complex amplitudes, Hermitian couplings); the theorem is for the Kuramoto bond model.
+- **Noise (part D).** `thermal_cost_budget_ascent`, riding `ThermalJointCoherenceAscent.thermal_joint_dissipation`:
+  noisy phases in the library's finite form (a finite phase alphabet, rates in detailed balance with the Gibbs law
+  of the current couplings, temperature T), couplings driven by the ENSEMBLE alignment under the cost budget. Then
+  sum W is conserved and alignment plus T times entropy never falls. Reading, not a theorem: a rest state has
+  cos_e = mu W'(K_e) on every bond under the Gibbs law, which is the stationarity of T log Z on the surface of
+  fixed total cost. Whether the uniform lattice is the MAXIMUM of log Z there, or a gathered lattice lies higher
+  above some temperature, is not proved either way; 11.296 can only show which one a 24 by 24 lattice goes to. The
+  runs are single trajectories with Langevin noise, not the ensemble form.
+- **From the library, worth keeping beside this** (`ThermalJointCoherenceAscent`, header): under a fixed price
+  "ascent is not survival": the capital can rise while the couplings decay to zero (annealed limit: no living rest
+  state for r below 8.2023). Under a budget the total cannot vanish; what remains open is gathering.
