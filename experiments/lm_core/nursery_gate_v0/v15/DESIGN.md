@@ -31834,3 +31834,53 @@ not measured.
 
 **Next.** The three looks registered as 11.283 to 11.285 are running. For Michael: whether to measure the lifetime
 near the fold (many seeds at 0.96 to 0.99 of a fold, one r), and whether the diagram goes to the paper pass.
+
+## 11.287 DRAG OR MASS, READ (02:22, 2026-11-17; development): under the plain rule a coasting kink is stopped at every learning rate from 0.003 to 10; with the same cost made second-order and light it coasts and is 7% to 11% heavier; two of my expectations miss
+
+**What was run.** The 25 runs of 11.284 as registered (`foundation-runs/d1281/kink`, snapshot 4c8f562b4), 02:17 to
+02:21, in place of the paused workers of seed 1301. One run failed: the narrow kink under the rule (h 0.2) divided
+by zero when a coupling reached exactly zero during the relaxation. Summary lines:
+`studies/d1281_living_diagram/read/kink_lines.txt`. Everything below is at h = 0.05.
+
+**Fixed couplings.** The kink coasts: speed 0.383 to 0.386 over 1,500 units (578 sites), energy 2.7267 unchanged to
+four decimals; kicked to 0.1 it keeps 0.0996.
+
+**The rule, at rest.** The settled kink is narrower (width 6.01 against 6.53), its couplings dip by 9.8% (K 1.959
+at the centre) and its rest energy is lower (2.5892 against 2.6290), as `learning_twist_cost_le_frozen` says.
+
+**The rule, kicked to 0.4 (kick energy 0.103).** It is stopped at every rate. Distance travelled before it stops,
+by rate: 0.003: 69 sites. 0.01: 37. 0.03: 26. 0.1: 23. 0.3: 25. 1: 47. 3: 121. At rate 10 it is still moving at
+1,500 units (speed 0.37 down to 0.10, 303 sites). The total energy falls in every run, to the rest energy where the
+kink has stopped (2.5916 at rate 0.1).
+- Fast rates: the distance grows about in proportion to the rate (47, 121, 303 for 1, 3, 10): the couplings follow
+  the kink and the lag behind it costs a force that falls as one over the rate, the same law as the vortex of
+  11.276 (lifetime tau0 + c / eta).
+- Slow rates: the kink first spends 0.07 of its 0.10 climbing out of the dip it had settled in (kinetic energy 0.103
+  at the kick, 0.030 fifty units later, while the total has hardly changed), leaves that dip behind as stored
+  energy, and is then slowed further by the dip it keeps starting to dig.
+- Kicked to 0.1 (energy 0.0064) it does not leave its dip at rates up to 0.1 (it moves less than 1.2 sites, and at
+  rate 0.003 it swings to and fro within 2.7); at rates 1, 3, 10 it travels 11, 32, 82 sites and stops.
+
+**The same cost, second order (couplings with inertia M).** M = 0.3 and 1: the kink coasts 588 and 555 sites;
+speed 0.379 to 0.391 and 0.376 to 0.367. Energy above rest over half the speed squared, from the first 50 units:
+1.41 and 1.47, against 1.32 for the fixed kink: 7% and 11% heavier, though lighter at rest. M = 3 and 10: the bonds
+ring too slowly to follow; the kink slows (0.36 to 0.24; 0.32 to 0.13) while the total energy is kept, the energy
+going into bonds left ringing behind it.
+
+**Expectations.** (a) nearly: energy exact, speed within 0.55% between the first and last window (I wrote 0.5%).
+(b) met. (c) met in its main statement (the kink slows and the energy falls at every rate; the loss is largest
+between rates 0.03 and 0.3) and MISSED at both ends: at rate 10 I expected under 10% of the speed lost and it lost
+74%; at rate 0.003 I expected little loss because the couplings barely move, and it stopped after 69 sites, for
+the reason above, which I had only put under (d). (d) met. (e) MISSED on its own line: my integration does not keep
+the energy to 0.1% in the inertial arm (it gains 0.5% at M 0.3 and 1, 0.3% at M 3, 0.1% at M 10), so "no drag" at
+M 0.3 and 1 rests on speeds that hold within 3% while the energy is slightly pumped by the scheme; the slowing at
+M 10 is as expected, and M 3 slows too, which I had not said. (f) not readable: the run failed; a coupling
+reaching zero is what (f) expected, but the failed run shows nothing after it.
+
+**What this says, for this toy.** A learning law that runs downhill does not give a moving object inertia; it
+stops it, quickly at middling rates and slowly at fast ones, and at slow rates it also binds a resting object to
+the place where it rested. The same cost with a law that conserves lets the object coast and makes it heavier.
+So "drag, not mass" for the plain rule is not a figure of speech, and if a learning lattice is to carry objects
+that keep moving, its couplings need a law that conserves, or learning so fast that the lag is negligible on the
+times of interest. One dimension, no noise, one cost, one kink width; the inertial arm's energy is not kept well
+enough for more than this.
