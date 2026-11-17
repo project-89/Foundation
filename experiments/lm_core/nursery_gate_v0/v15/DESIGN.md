@@ -31770,3 +31770,67 @@ energy, do not move and do not interact; they are a memory of the starting disor
 makes this a lattice superconductor's equations) is the step after, not run here.
 
 **Not claimed.** Development; three seeds; one size; two dimensions; no line, no tier.
+
+## 11.286 THE LIVING RUNS READ (02:18, 2026-11-17): on fresh seeds, at four values of r never run, a settled living lattice has the coupling, alignment, stiffness and windings the fixed-lattice table gave (K within 0.21% away from the fold), and every lattice called dead died within 13% of the predicted time; the line V-ALIVE fails on one run of 33, which sat at its predicted coupling for 4,500 units and then tipped
+
+**What was run.** The 55 runs of 11.282 exactly as registered (`foundation-runs/d1281/living`; code snapshot
+48631ee18; `pred.json` in the snapshot identical to the committed one); none failed. Two rung workers (seed 1302,
+PIDs 48047 and 48195) were paused from 01:43:15 until the lists ended at 02:15:47, wall time only. Judged once,
+02:16, by the committed `judge_living.py` (`studies/d1281_living_diagram/read/judge_living.txt`). Seen before the
+judging: one output line (r 12 at 0.50), as the addendum to 11.282 says.
+
+**Lines.**
+
+| line | verdict | count |
+|---|---|---|
+| V-C0 every run has an output | HOLDS | 55 of 55 |
+| V-DEAD called dead, ends dead | HOLDS | 20 of 20 |
+| V-ALIVE called alive, at most 0.01 dead | **FAILS** | 32 of 33 (r 8 at 0.98 of the fold, seed 11) |
+| V-K coupling inside its band | HOLDS | 27 of 27 settled alive runs |
+| V-TWIN alignment and stiffness equal the fixed lattice's | HOLDS | 27 of 27 |
+| V-STIFF r 5, 6, 8 above 2/pi at 0.95 of the fold | HOLDS | 6 of 6 |
+
+**Numbers.**
+- Coupling against the table, runs at 0.50 to 0.95 of the fold (25 runs): largest difference 0.21%, mean 0.08%.
+  By r: 5: -0.19% to +0.03%; 6: -0.21% to +0.02%; 8: -0.16% to +0.09%; 12: -0.15% to +0.09%; 16: 0.00% to +0.18%.
+  At 0.98 of the fold: -0.86% to +0.27%.
+- Against the fixed lattice at the run's own K, T and time step: alignment within 0.0008, stiffness over T within
+  0.004 (largest, all alive runs but the dying one). Winding counts agree (r 16 at 0.98: 0.0076 and 0.0081 per
+  plaquette, table 0.0079).
+- Time to 0.99 dead over the time predicted in the addendum to 11.282, by r: 5: 1.03 to 1.10; 6: 1.03 to 1.11;
+  8: 1.03 to 1.12; 12: 1.07 to 1.13; 16: 1.07 to 1.09. All twenty died LATER than the equation.
+- The open run (r 5 at 0.98): both seeds alive and settled, K 0.943 and 0.939 (table 0.947).
+- No dead bond in any alive run except the failing one, including r 12 and 16 with windings on 0.6% to 0.8% of
+  plaquettes.
+- Not settled by the 11.277 rule at the end: six runs, all at 0.95 or 0.98 of a fold.
+
+**The failing run (described after the judging).** r 8, T 1.6914, seed 11: K fell from K_b to 2.22 by 1,000 units
+and stayed between 2.18 and 2.22 (table 2.211) until about 4,500; it then fell, the first bond died at 5,250, and
+at 6,000 units 13% of bonds were dead and K was 1.41. Its seed-12 twin stayed between 2.18 and 2.22 to the end.
+The table puts the wall (the unstable root) at 1.81 there, 18% below the living root; the same gap is 16% to 21%
+at the 0.98 points of the other r, so the gap does not single out r = 8. With two seeds a cell nothing can be said
+about how often this happens.
+
+**Expectations.** Met: V-C0, V-DEAD, V-K, V-TWIN, V-STIFF hold; runs nearest the fold unsettled; times to die
+within 25%. Missed: (1) I expected trouble for V-ALIVE only at r 12 and 16, where vortices are commonest; all four
+of those runs held with no dead bond, and the failure came at r 8. (2) I expected lattices to die somewhat earlier
+than the equation; all twenty died later, by 3% to 13%. (3) "The living K sits slightly low near every fold" is
+true at r 5, 6 and 8 (-0.4% to -0.9% at 0.98) and not at r 12 and 16.
+
+**What this says.** A settled living lattice under the plain rule is a fixed lattice at the coupling that solves
+u(K/T) = 2K / (r R0(K)): its coupling was predicted to two parts in a thousand, and its alignment, stiffness and
+windings are the fixed lattice's, at r = 5, 8, 12 and 16, which had never been run, and at r = 6 on fresh seeds.
+The temperature above which it dies and the time it takes to die were predicted from the same table. The line
+V-ALIVE as written did not hold: within 2% of its fold a living lattice can sit at its predicted state for
+thousands of units and then die. That is the part the argument said it could not give (11.281, point 5): dying is
+one-way, so near the fold the living state has a lifetime, and the fold computed from the table is where that
+lifetime goes to zero, not a line below which the lattice is safe for ever. Everything measured at rest came from
+the fixed lattice; what remains to the living lattice is when it dies and that it cannot come back.
+
+**Not said.** That the diagram's sliver above r* was seen (it is narrower than the table's resolution). That r* is
+9.47 beyond L = 24. That the tier of any ladder is met: this was a test with its own lines, one of which failed.
+That the same holds for the Fiedler form, for three dimensions, or for the organism. The lifetime near the fold is
+not measured.
+
+**Next.** The three looks registered as 11.283 to 11.285 are running. For Michael: whether to measure the lifetime
+near the fold (many seeds at 0.96 to 0.99 of a fold, one r), and whether the diagram goes to the paper pass.
