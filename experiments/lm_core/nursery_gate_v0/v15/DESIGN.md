@@ -31929,3 +31929,37 @@ there at the end, and one in five at T 2.2.
 where the rule's elasticity (2.6 to 3.2) is far above the fixed lattice's.
 
 **Not claimed.** Development; a designed rule; one size; two seeds; no line, no tier.
+
+## 11.289 THE QUENCH ACROSS LEARNING RATES, READ (02:31, 2026-11-17; development): fast learning cuts holes but holds no winding in any of 18 runs; the holes grow with the rate until they take most of the lattice; my main expectation fails
+
+**What was run.** The 21 runs of 11.283 as registered (`foundation-runs/d1281/quench`, snapshot 4c8f562b4), 02:21
+to 02:30, in place of the paused workers of seed 1301 (paused 02:17:43 for the kink and quench looks). None failed.
+Census: `studies/d1281_living_diagram/read/quench_census.txt`.
+
+**Result.** From random phases at the rule's own strength, T 0.0045, L 32, 1,500 units, three seeds a rate:
+
+| rate | dead share | holes | wound holes | largest hole, share of plaquettes |
+|---|---|---|---|---|
+| 0.3 | 0.000 to 0.010 | 0 to 2 | 0 | under 0.02 |
+| 1 | 0.010 to 0.041 | 3 to 4 | 0 | 0.01 to 0.05 |
+| 3 | 0.10 to 0.13 | 3 to 11 | 0 | 0.10 to 0.22 |
+| 10 | 0.29 to 0.31 | 1 to 3 | 0 | 0.53 to 0.59 |
+| 30 | 0.47 to 0.49 | 1 | 0 | 0.80 to 0.82 |
+| 100 | 0.58 to 0.59 | 1 | 0 | 0.90 to 0.93 |
+
+No hole carries a winding in any run, and no free winding is left on the live lattice; the live bonds end at K
+2.17 with alignment 0.999. With couplings fixed, two seeds lose every winding and the third still has one pair at
+1,500 units.
+
+**Expectations.** (a) nearly: one fixed-coupling seed had not finished. (b) MISSED in part: no winding kept, as
+expected, but two of three seeds have a few dead bonds at rate 0.3 and all three at rate 1. (c) the dead bonds I
+allowed at rate 3 are 10% to 13% of the lattice; no wound hole, as expected. (d) FAILS: no wound hole at rates 10
+and 30 on any seed; the dead share is 0.3 to 0.5, not under 0.3, and one hole already takes over half the
+plaquettes at rate 10. (e) met at rate 100 (dead share 0.58 to 0.59); the lattice is in fact broken up from rate 10.
+(f) FAILS: there are no wound holes to count at any rate.
+
+**What this says.** By the clause written in 11.283: fast learning does not make matter either. A bond dies where
+the starting twist is large, the holes that result are empty of winding, and the faster the rule the more of the
+lattice it cuts away; the windings pair off and leave, as the pair of 11.276 left its holes. Together with 11.277
+(slow rates lose every winding from this start) the plain rule keeps a winding only from a weak start at almost
+no noise. Development: three seeds, one size, one noise level, one start; nothing claimed beyond these runs.
