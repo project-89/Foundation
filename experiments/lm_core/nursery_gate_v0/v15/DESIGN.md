@@ -32255,3 +32255,9 @@ and read r 7.6; at T 3.5 it was alive at 60 units with a spread of 8.6%. Too sho
 
 **When.** After the 256-back rung (11.270) ends; the rung is not paused for these runs. The rung's read, which
 earlier notes call 11.295, takes the next free number after this entry.
+
+**Addendum to 11.295 (10:40, 2026-11-17), before any run of the study.** A count was wrong: B-ALIVE, B-TWIN and
+B-PRICE cover 16 runs (the eight temperatures at or below T_KT, two seeds), not 18. No line is changed. After the
+registration the judge was exercised once on a smoke set (the 58 jobs at L 8 and 60 time units, one worker of the
+256-back rung paused 10:39 for under a minute): it runs to the end. Its lines at that size mean nothing (the plain
+rule cannot die in 60 units) and are not results; I saw them.
