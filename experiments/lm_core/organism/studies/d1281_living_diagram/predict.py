@@ -8,7 +8,7 @@ meeting the fold. usage:
   predict.py TABLE_DIR diagram R DT [R DT ...]  branch, wall, fold and KT edge for each r at time step dt (0 = limit)
   predict.py TABLE_DIR rstar DT                 the r at which the fold meets stiffness / T = 2/pi
   predict.py TABLE_DIR point R DT T             the settled state at one temperature
-Options (environment): TABLE_SEED=1|2|mean picks the x = 0.04 column (default mean); TABLE_INTERP=pchip|linear."""
+Every table cell is the mean over the seeds run for it (11.281 addendum). Option (environment): TABLE_INTERP=pchip|linear."""
 import glob
 import json
 import os
@@ -41,17 +41,17 @@ def load(table_dir):
 
 
 class Table:
-    def __init__(self, cells, seed04=os.environ.get("TABLE_SEED", "mean"), interp=os.environ.get("TABLE_INTERP", "pchip")):
+    def __init__(self, cells, interp=os.environ.get("TABLE_INTERP", "pchip")):
         self.betas = sorted({b for b, _, _ in cells})
-        self.f = {}
+        self.f, self.sem, self.n = {}, {}, {}
         for k in FIELDS:
             for x in XS:
                 vals = []
                 for b in self.betas:
-                    if x == 0.04 and seed04 == "mean":
-                        vals.append(0.5 * (cells[(b, x, 1)][k] + cells[(b, x, 2)][k]))
-                    else:
-                        vals.append(cells[(b, x, int(seed04) if x == 0.04 else 1)][k])
+                    q = np.array([row[k] for (bb, xx, _), row in cells.items() if bb == b and xx == x])
+                    vals.append(float(q.mean()))
+                    self.n[(b, x)] = len(q)
+                    self.sem[(k, b, x)] = float(q.std(ddof=1) / np.sqrt(len(q))) if len(q) > 1 else float("nan")
                 lb = np.log(self.betas)
                 if interp == "pchip":
                     self.f[(k, x)] = PchipInterpolator(lb, vals)
@@ -59,12 +59,13 @@ class Table:
                     self.f[(k, x)] = (lambda q, lb=lb, vals=vals: np.interp(q, lb, vals))
 
     def get(self, k, beta, x):
-        """Value at (beta, x): shape-preserving in log beta, linear in x between the table's columns; x below 0.01
-        (and x = 0, the continuous-time limit) by the straight line through the x = 0.01 and 0.02 columns."""
+        """Value at (beta, x): shape-preserving in log beta, linear in x between the table's columns; x below 0.02
+        (and x = 0, the continuous-time limit) by the least-squares straight line through the four columns."""
         lb = np.log(np.clip(beta, self.betas[0], self.betas[-1]))
-        if x <= XS[0]:
-            a, b = float(self.f[(k, XS[0])](lb)), float(self.f[(k, XS[1])](lb))
-            return a + (a - b) * (XS[0] - x) / (XS[1] - XS[0])
+        if x < XS[1]:
+            ys = [float(self.f[(k, q)](lb)) for q in XS]
+            slope, icpt = np.polyfit(XS, ys, 1)
+            return float(icpt + slope * x)
         x = min(x, XS[-1])
         j = max(i for i in range(len(XS) - 1) if XS[i] <= x)
         a, b = float(self.f[(k, XS[j])](lb)), float(self.f[(k, XS[j + 1])](lb))
@@ -175,7 +176,7 @@ def main():
     elif mode == "rstar":
         dt = float(sys.argv[3])
         f = lambda r: fold(tab, r, dt)["yT"] - TWO_PI  # noqa: E731
-        rs = brentq(f, 6.0, 30.0, xtol=1e-5)
+        rs = brentq(f, 6.0, 14.0, xtol=1e-5)
         fd = fold(tab, rs, dt)
         print(f"dt {dt:g}: r* = {rs:.3f}  (fold at T {fd['T']:.4f}, K {fd['K']:.4f}, K/T {fd['beta']:.4f}, alignment {fd['u']:.4f})")
     elif mode == "point":

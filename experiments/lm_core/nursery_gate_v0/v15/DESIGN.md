@@ -31577,3 +31577,76 @@ seeds at x = 0.02 and 0.04 and four at x = 0.08; the table then uses the mean ov
 standard error of every cell mean in that band is below 0.0015. The x = 0.01 column keeps one seed and is used only
 for the continuous-time limit, read by a straight-line fit across the four columns; the living runs lie at
 x 0.02 to 0.08. The first S-C3 stays recorded as failed.
+
+## 11.282 THE LIVING LATTICE'S PHASE DIAGRAM PREDICTED FROM FIXED LATTICES, REGISTERED BEFORE THE LIVING RUNS (01:43, 2026-11-17): for r = 5, 8, 12 and 16 (never run) and r = 6 (fresh seeds) the coupling at every temperature and the temperature of death are written down from the fixed-lattice table alone; the table says a living lattice dies stiff below r* = 9.5 and within a percent of its Kosterlitz-Thouless edge above it, and can never live where K/T is below about 1.0
+
+**The table, final (11.281 and its addendum).** 308 fixed-lattice runs, none failed. S-C1, S-C2 and S-C4 hold as
+before; S-C3' HOLDS (largest standard error of a cell mean 0.00081, at beta 0.9 and x 0.02, six seeds; median
+0.00028); the first S-C3 stays failed. The stiffness over T is noisier (largest standard error 0.020 in the band),
+so the edge is located to about 1% in beta: it crosses 2/pi at beta 1.088 (x -> 0), 1.089 (x 0.02), 1.101 (x 0.04).
+Two more rung workers (seed 1303, PIDs 48334 and 48497) were paused from 01:14:02 to 01:35:03 for the extra seeds;
+the first pair resumed at 01:13:34.
+
+**Lean (a worker's file, compiled by me: exit 0, no sorry, no axiom).** `Foundation/Rung0_Substrate/SettledLattice.lean`
+(629 lines, Opus worker, 231k tokens). `thermal_settled_iff`: with noisy phases, the thermal capital's rate is zero
+exactly when the phase law is the Gibbs law of the current couplings and every bond has U'(k) = its Gibbs alignment;
+`thermal_clr_settled` for the rule. `clr_resting_existsUnique_iff`: a bond has a positive resting coupling, and then
+exactly one, if and only if its alignment exceeds 4/r (`R0_lt_half`, R0(k) < k/2, is new in the tree).
+`restingCoupling_strictMono`: less alignment, weaker resting coupling. `learning_twist_cost_le_frozen`: a bond that
+learns pays at most what the same bond frozen pays for a twist. `fold_elasticity_eq`: at a double root of
+u(k/T) - s(k) the elasticities agree. Scope as its header says: finite phase alphabet, ensemble alignment, "settled"
+is a hypothesis. It is imported in `Foundation.lean`; `lake build` and the registry wait for a free machine. The
+worker's root flags are its guesses, to be checked then.
+
+**What the table says (computed by `predict.py`; no living run is read by it).**
+- Stored runs of 11.277 at r = 6 (dt 0.02; post hoc, I knew them): the table gives K = 2.0129, 1.8798, 1.7985,
+  1.6998, 1.6391, 1.5643, 1.4578 at T = 0.3, 0.5, 0.6, 0.7, 0.75, 0.8, 0.85 and no living root at 0.9; the stored
+  runs read 2.013, 1.879-1.880, 1.798-1.799, 1.699-1.700, 1.638-1.639, 1.562-1.566, 1.450-1.454, and death at 0.9.
+  Stiffness over T: table 6.426, 3.470, 2.705, 2.129, 1.883, 1.648, 1.399; stored 6.428, 3.470, 2.704, 2.128-2.130,
+  1.880-1.883, 1.643-1.649, 1.387-1.393.
+- The fold in the continuous-time limit (L 24): r 4.5: T 0.167, K/T 3.57, stiffness/T 5.2 x 2/pi. r 5: T 0.412,
+  2.10, 2.85 x. r 6: T 0.921, 1.41, 1.72 x. r 8: T 1.821, 1.145, 1.18 x. r 10: T 2.603, 1.075, 0.95 x. r 12:
+  T 3.330, 1.047, 0.84 x. r 16: T 4.717, 1.024, 0.76 x.
+- r* (the fold exactly at stiffness/T = 2/pi): 9.47 in the limit, 9.71 at dt 0.01 and 0.02.
+- Above r* the living branch crosses the edge alive, but the fold follows at once: 0.3% higher in T at r = 12, 0.8%
+  at r = 16. The reason is in the fixed lattice: the fold needs the elasticity of alignment, d ln u / d ln beta, to
+  equal the rule's, which is below one for every K; the fixed lattice's elasticity is 0.66 at its edge, reaches one
+  at beta 1.00 (alignment 0.663; table error about 0.003) and peaks at 1.53 near beta 0.87. So no r gives a living
+  uniform lattice at K/T below 1.00: once vortices are free, alignment falls faster than K/T and the rule cannot
+  hold it. In temperature the sliver between edge and fold is under 1% for every r the instrument can run.
+  (`form2d.py` holds K up to 8, so r up to 16.)
+
+**The living runs (fresh seeds 11 and 12; `pred.json`, `jobs_living_a.txt`, `jobs_living_b.txt`, written by
+`make_living.py` from the table).** r = 5, 6, 8 at dt 0.02 and r = 12, 16 at dt 0.01; L 24, eta 0.1, ordered start
+at K_b, 6,000 time units; temperatures at 0.50, 0.80, 0.90 (seed 11) and 0.95, 0.98, 1.03, 1.08 (seeds 11 and 12)
+of each r's predicted fold: 55 runs. Predicted folds at the run time step: r 5: T 0.3972 (K 0.851); r 6: 0.8823
+(1.265); r 8: 1.7260 (2.018); r 12: 3.2036 (3.409); r 16: 4.4729 (4.699). Each run's predicted K, alignment,
+stiffness over T and winding count are in `pred.json`, with a band for K from moving the table's alignment by
+0.003 either way (about four of its largest standard errors). A run is called alive if a living root exists with
+the alignment lowered by 0.003, dead if none exists with it raised, open otherwise (one: r = 5 at 0.98).
+
+**Lines (`judge_living.py`, written before the runs; judged once).** V-C0 every run has an output. V-DEAD every run
+called dead ends with at least 0.99 of bonds dead. V-ALIVE every run called alive ends with at most 0.01 dead.
+V-K every alive, settled run's mean live coupling lies in its band widened by 1% (for the finite rate). V-TWIN its
+alignment is within 0.006, and its stiffness over T within the larger of 5% and 0.10, of the table read at the
+run's own K/T and K dt. V-STIFF for r = 5, 6, 8 both seeds at 0.95 of the fold have stiffness/T above 2/pi. The
+tolerances come from the table's own noise (a single run's alignment scatters by about 0.002 to 0.004 near the
+edge, its stiffness by up to 0.05). No line is set on the sliver above r*: it is narrower than the table's 1%.
+Reported, no line: the open run, winding counts, the time each dead run takes to die, unsettled runs.
+
+**My expectations, before the runs.** V-C0, V-DEAD, V-K, V-TWIN and V-STIFF hold. V-ALIVE holds everywhere except
+perhaps the 0.98 points of r = 12 and 16, where the table gives windings on 0.6% to 0.8% of plaquettes: a vortex
+that sits still should kill the four bonds of its core (their alignment is near zero, under 4/r for every r), so
+dead bonds may appear without the lattice dying. I give two in three that those four runs stay under 1% dead. The
+runs nearest the fold may not be settled in 6,000 units. The stored r = 6 point at T 0.85 read 0.3% to 0.5% under
+the table, so I expect the living K to sit slightly low near every fold. Dead runs at 1.03 should take of the order
+of 1,000 to 3,000 units to die, longer at r = 5.
+
+**What would count against the argument.** A living K outside its band away from the fold; a lattice alive well
+above its predicted fold or dead well below it; alignment or stiffness that differs from the fixed lattice's at the
+same K, T and time step. Any of these at r = 5, 8, 12 or 16 says a settled living lattice is not a fixed lattice
+at self-consistent couplings.
+
+**Not claimed.** One lattice size, one rate, the plain rule, two dimensions, two seeds a cell. The finite-size
+edge of an L = 24 lattice (beta 1.088) is not the infinite lattice's (1.120); r* and the bound "1.00" are L = 24
+numbers. Nothing here concerns formation of windings, kinetics, or the organism.

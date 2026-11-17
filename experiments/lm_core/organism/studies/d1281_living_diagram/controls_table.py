@@ -26,9 +26,17 @@ def run(cells, ctrl, tab):
     print("   S-C2", "HOLDS" if c2 else "FAILS", f"(largest {worst:.5f}, line 0.003)")
     # S-C3: two seeds at x = 0.04
     d = [abs(cells[(b, 0.04, 1)]["u"] - cells[(b, 0.04, 2)]["u"]) for b in tab.betas]
-    c3 = max(d) < 0.004
-    print(f"S-C3  two seeds at x = 0.04: largest difference in alignment {max(d):.5f} at beta "
-          f"{tab.betas[int(np.argmax(d))]}, mean {np.mean(d):.5f}", "HOLDS" if c3 else "FAILS")
+    print(f"S-C3  (first form, seeds 1 and 2 at x = 0.04) largest difference in alignment {max(d):.5f} at beta "
+          f"{tab.betas[int(np.argmax(d))]}, mean {np.mean(d):.5f}", "HOLDS" if max(d) < 0.004 else "FAILS")
+    band = [(b, x) for b in tab.betas if 0.7 <= b <= 1.4 for x in (0.02, 0.04, 0.08)]
+    sems = {q: tab.sem[("u",) + q] for q in band}
+    worst = max(sems, key=lambda q: sems[q] if sems[q] == sems[q] else 9.0)
+    c3 = all(v == v and v < 0.0015 for v in sems.values())
+    print(f"S-C3' standard error of the cell means, beta 0.7 to 1.4, x 0.02 to 0.08: largest {sems[worst]:.5f} at "
+          f"beta {worst[0]} x {worst[1]} (seeds {tab.n[worst]}), median {np.median(list(sems.values())):.5f}",
+          "HOLDS" if c3 else "FAILS")
+    ysem = max(tab.sem[("yT",) + q] for q in band)
+    print(f"      largest standard error of stiffness/T in that band: {ysem:.4f}")
     # S-C4: where stiffness / T crosses 2/pi at x = 0.01
     bs = np.linspace(0.8, 1.6, 1601)
     for x in (0.0, 0.01, 0.02, 0.04, 0.08):
