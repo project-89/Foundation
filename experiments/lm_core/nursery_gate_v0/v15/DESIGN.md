@@ -32638,3 +32638,103 @@ the cost arm ends with fewer dead bonds. Knowing 11.295's result, what I now exp
 - If instead the cost arm lives to the edge (one chance in three), the loss in 11.295 is a property of the
   mismatched total and not of holding a total.
 - On how many bonds die where both gather I have no confident view; the registered "fewer" stays as a guess.
+
+## 11.299 THE COST-BUDGET LOOK READ (19:21, 2026-11-17; development, nothing claimed): the matched rule loses its bonds at the same ladder point as the mismatched one. Up to 0.85 of the edge temperature the two arms are one lattice to the fourth digit; at 0.92 the cost arm has lost 33% of its bonds (the square arm 43%) and its stiffness crosses 2/pi at 0.916 of the fixed lattice's edge. K-ALIVE and K-EDGE fail; K-SAME holds. Losing bonds below the edge is not a property of the mismatched total
+
+**What was run.** 11.296 exactly as registered, from commit 778f08a79 (`d1296/launch.sh`): 26 runs of the cost arm
+on 11.295's ladder (L 24, eta 0.1, dt 0.02, 6,000 time units, seeds 31 and 32), read against 11.295's static and
+budget runs. The driver started at 19:06:01, after 11.295 had been judged; its controls K-C1 and K-C2 held
+(form_cost.py's budget and static arms equal form_budget.py's bit for bit); it wrote "11.296 done: 26 of 26
+outputs, 0 failed" at 19:15:59. I ran the judge once, at 19:16:05 (`judge_cost.py`, unchanged; exit 0, nothing on
+the error stream). Its output is `studies/d1296_cost_budget/read/judge_cost.txt`. Before the judging, 11.298 and its
+note (my expectation after 11.295's read) were committed.
+
+**The lines.**
+
+| line | asked | measured | result |
+|---|---|---|---|
+| K-C0 | every cost run, and every static and budget run of 11.295 it is read against, has an output | 78 of 78 | HOLDS |
+| K-C1, K-C2 | budget and static arms of form_cost.py equal form_budget.py bit for bit | equal | HOLD |
+| K-C3 | sum W within 1e-9 of its start at every record | 26 of 26 runs; largest deviation 2.9e-14 | HOLDS |
+| **K-ALIVE** | cost runs at or below T_KT end with at most 0.01 dead | 10 of 16: alive at 0.25 to 0.85; dead 0.33, 0.33 at 0.92; 0.34, 0.38 at 0.96; 0.39, 0.40 at 1.00 | FAILS |
+| K-TWIN | the runs that live: alignment within 0.006, stiffness / T within 5% of the fixed twin | 10 of 10 | HOLDS |
+| K-PRICE | the runs that live: r read within 2% of 2 K_b / (u R0(K_b)) | 10 of 10 | HOLDS |
+| **K-EDGE** | crossing of 2/pi within 2% of the fixed arm's, alive on both sides | fixed arm 1.005 T_KT, cost arm 0.916 T_KT, not alive | FAILS |
+| K-SAME | where both arms live: the two arms' means agree (alignment 0.006, stiffness / T 5%, r read 2%) | 5 of 5 (0.25 to 0.85) | HOLDS |
+
+**The two arms side by side** (two-seed means; "sq" is 11.295's arm that holds sum K^2).
+
+| T / T_KT | dead, sq | dead, cost | stiffness / T, sq | cost | fixed twin | r read, sq | cost | spread, sq | cost |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.25 | 0 | 0 | 4.127 | 4.127 | 4.127 | 6.409 | 6.409 | 0.6% | 0.6% |
+| 0.46 | 0 | 0 | 2.095 | 2.095 | 2.096 | 6.824 | 6.824 | 1.3% | 1.3% |
+| 0.60 | 0 | 0 | 1.520 | 1.520 | 1.521 | 7.155 | 7.155 | 1.9% | 1.9% |
+| 0.75 | 0 | 0 | 1.127 | 1.127 | 1.129 | 7.584 | 7.584 | 2.9% | 2.9% |
+| 0.85 | 0 | 0 | 0.926 | 0.926 | 0.930 | 7.941 | 7.942 | 4.0% | 4.0% |
+| 0.92 | 0.43 | 0.33 | 0.480 | 0.618 | 0.797 | 9.07 | 9.10 | 17% | 14% |
+| 0.96 | 0.48 | 0.38 | 0.416 | 0.568 | 0.729 | 9.38 | 9.38 | 16% | 12% |
+| 1.00 | 0.53 | 0.40 | 0.353 | 0.532 | 0.650 | 9.76 | 9.66 | 17% | 12% |
+| 1.04 | 0.58 | 0.44 | 0.255 | 0.440 | 0.548 | 10.14 | 10.10 | 16% | 13% |
+| 1.08 | 0.59 | 0.48 | 0.218 | 0.375 | 0.451 | 10.38 | 10.38 | 17% | 12% |
+| 1.15 | 0.64 | 0.51 | 0.081 | 0.311 | 0.206 | 10.99 | 10.92 | 16% | 11% |
+| 1.30 | 0.70 | 0.59 | 0.045 | 0.018 | 0.002 | 12.15 | 12.27 | 17% | 13% |
+| 1.50 | 0.76 | 0.67 | -0.006 | 0.007 | -0.014 | 13.81 | 14.06 | 15% | 12% |
+
+The dead columns are the larger of the two seeds' fractions, as the judge prints them. The cost arm's sum K^2
+stays within 0.07% of its start up to 0.85 T_KT and is 22% to 55% above it where bonds are lost. No coupling
+passed 8 (largest 5.18).
+
+**How the bonds are lost (post hoc, from the stored records).** As in 11.298. At 0.92 T_KT the first bond is
+counted dead at t = 1,500 (seed 31) and 1,305 (seed 32), half of the final loss is reached near 2,200, nine tenths
+near 3,700, and the fraction still crept from 0.32 to 0.33 over the last quarter. The final states hold 62 and 58
+windings round plaquettes with a dead bond and none round live ones; the live bonds are aligned at 0.82 with
+couplings near 2.92. At 0.85 T_KT the spread is flat in time (4.2%, 3.9%, 3.9%, 4.0% and 3.8%, 3.8%, 4.5%, 4.0% at
+the quarters). The weakest coupling seen in a run at 0.85 was 1.25.
+
+**Against my expectations.**
+- 11.296, written before either run. Met: the controls and K-C3; K-TWIN, K-PRICE, K-SAME; up to 0.85 T_KT the arms
+  are one lattice (r read equal to the fourth digit, spreads equal, the cost arm's sum K^2 within 0.5% of its
+  start); the first ladder point with more than 1% dead is the same in both arms; where the square arm gathers the
+  cost arm ends with fewer dead bonds, at all eight such points (my low-confidence call). Missed: "every line holds"
+  (K-ALIVE and K-EDGE fail); that first ladder point is 0.92, below the edge, where I had placed it above; at 0.92
+  to 1.00 the arms are not "the same lattice" (spreads 17% against 14%; r read 1.0% apart at T_KT).
+- The note to 11.298, written after 11.295's read. Met: the cost arm loses bonds between 0.85 and 0.92 (I gave it
+  two chances in three); K-ALIVE and K-EDGE fail; K-SAME holds on five points.
+- What I wrote would count against the cost rule in particular (bonds dying where the square arm lives, or K-SAME
+  failing) did not happen. What I wrote in 11.295 would count against the idea (bonds dying below the edge, a
+  crossing moved by more than 2%) happened to this rule as well.
+
+**What the two looks say together (development; one size, one rate, two seeds, two dimensions).**
+- With either total held, the price is a state and the lattice is its fixed twin up to 0.85 of the edge
+  temperature. The plain rule at r = 6 dies at 0.45. So holding a total nearly doubles the range of temperature in
+  which this lattice lives whole, with no r chosen.
+- With either total held, the lattice does not reach its edge whole. Between 0.85 and 0.92 it gives up a third or
+  more of its bonds, the lost bonds hold the windings, and the rest grows stronger.
+- The choice of total changes how much is lost (33% against 43% at 0.92) and not where the loss begins on this
+  ladder. The joint descent theorem of the matched rule does not protect the uniform lattice. Read through the
+  ensemble theorem of the addendum to 11.296 (a reading, the theorem is not for one noisy run): above the onset a
+  gathered lattice lies higher in T log Z at fixed total cost than the uniform one.
+
+**A pencil reading of where it begins (post hoc; not a prediction of these runs; not Lean).** Write g for
+d ln u / d ln K of the fixed lattice at fixed temperature, how fast alignment answers the coupling, and
+s(K) = 1 - K R0'(K) / R0(K), the elasticity of the plain rule's cost slope. Linearised about a uniform lattice,
+with the phases at their fixed-lattice statistics, both budget rules give a long-wavelength pattern in the
+couplings the rate eta R0 (u/K) (g - s): it shrinks while g < s and grows once g > s. The plain rule's fold is the
+same condition for the uniform mode (11.282, 11.288, `stable_iff_elasticity_lt`). On this reading a held total
+takes the uniform collapse away and leaves the same instability to the longest pattern that keeps the total, which
+is a gathering.
+- Numbers, from the table of 11.281 with its own interpolation
+  (`foundation-scratch/budget_lean/onset_pencil.py`): s(K_b) = 0.573; g = 0.39 at 0.85 T_KT, 0.49 at 0.92, 0.57 at
+  0.96, 0.67 at the edge, 1.00 at 1.08. The condition g = s puts the onset at 0.96 T_KT.
+- The runs lose their bonds at 0.92 and keep them at 0.85. At 0.92 the pencil condition says the uniform lattice is
+  still stable (g / s = 0.86, restoring time about 500 time units). So the loss begins at least 4% below the pencil
+  onset. A reason that fits and is not shown: the condition is for the average over the noise and for slow
+  learning. At eta 0.1 the couplings follow single events. A bound pair of windings holds the alignment of the
+  bonds between it low for its lifetime, those bonds weaken, a weak bond holds the pair longer (the hole test,
+  11.276), and a bond that reaches zero does not come back. All the windings of the final states sit on dead bonds.
+- The two readings can be told apart. If the pencil condition is right for slow learning, the onset moves up
+  toward 0.96 as eta falls, and it moves with the budget through s(K) alone: 0.84 of its own edge at K 1.5 (s
+  0.378), 1.02 at K 3 (s 0.726), 1.04 at K 4. Since g reaches 1 at 1.08 of the edge and s stays below 1, no budget
+  would keep a uniform lattice whole beyond about 1.08 of its edge. The budget at which the onset meets the edge is
+  where s(K) = 0.67, K near 2.6, which is the coupling the plain rule's r* lattice has at its edge (11.282, pencil).
+  This is registered as the next look before any of it is run.
