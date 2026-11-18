@@ -57,6 +57,13 @@ F. THE PLAIN HEBBIAN GAIN UNDER THE SQUARE BUDGET (DESIGN 11.302: the rule `K̇_
    `sqPrice_smul`, `sqDrift_smul`, `phaseGrad_smul`, `hebbian_budget_no_scale`   a common factor on the couplings
        leaves the Hebbian budget drift unchanged and multiplies the Kuramoto force: the lattice has no scale.
    `sqDrift_of_coupling_zero`   a coupling at zero moves at its gain (not at rest under the Hebbian gain).
+G. THE HEBBIAN SQUARE BUDGET WITH NOISE, AND THE COMMON TANGENT (DESIGN 11.302 item 3, 11.303).
+   `thermal_hebbian_sq_budget_ascent`   part D's ensemble statement for the Hebbian gain under the square budget:
+       `Σ k²` is conserved and `⟨A⟩ + T·S` never falls. Reading: slow learning climbs `T·log Z` on the sphere.
+   `two_phase_ge_uniform`   the common tangent in one line: a lattice divided into a part at budget `x_m` per bond and
+       a part at zero is at least as high as the uniform lattice of the same total whenever `f/x` is no smaller at
+       `x_m`. With the fixed lattice's table this puts the whole lattice highest only below about 0.85 of its edge
+       (the table and the number are not Lean; the boundary between the parts is not counted).
 The priced (fixed `r`) counterparts already in the library: `JointCoherenceAscent.joint_coherence_ascent` (CLR gain,
 cost `clrCost r`), `ThermalJointCoherenceAscent.thermal_joint_coherence_ascent` and `thermal_joint_ascent_hebbian`
 (Hebbian gain, cost `k²/r`).
@@ -578,6 +585,49 @@ theorem thermal_cost_budget_ascent (η μ T : ℝ) (hη : 0 ≤ η) (hT : 0 < T)
     Finset.sum_nonneg fun e _ => mul_nonneg (clrMobility_nonneg η _ hη (hpos e)) (sq_nonneg _)
   linarith
 
+/-- **THE HEBBIAN SQUARE-BUDGET RULE WITH NOISE: ALIGNMENT PLUS `T`·ENTROPY NEVER FALLS** (ensemble form). Noisy
+phases: a finite phase alphabet whose law follows rates in detailed balance with the Gibbs law of the current
+couplings at temperature `T > 0`. Every coupling follows `k̇_e = η[⟨c_e⟩ − 2μ k_e]` (the gain is the ensemble
+alignment itself, no Bessel factor) with one price `μ` satisfying `Σ k_e ⟨c_e⟩ = 2μ Σ k_e²`. Then `Σ k_e²` has
+derivative zero and `⟨A⟩ + T·S` has derivative `T·σ + Σ η(2μ k_e − ⟨c_e⟩)² ≥ 0`. No positivity of the couplings is
+needed. Reading (not a theorem here): with the phases at the Gibbs law, `⟨A⟩ + T·S = T·log Z_T(k)`, so slow learning
+under this rule climbs `T·log Z` on the sphere `Σ k² = const`; its rest states are the stationary points of `T·log Z`
+there, and the uniform lattice is one of them at every temperature. Which of them is the highest is NOT decided here
+(DESIGN 11.302, item 3: by the common tangent the whole lattice is highest only below about 0.85 of its edge). -/
+theorem thermal_hebbian_sq_budget_ascent (η μ T : ℝ) (hη : 0 ≤ η) (hT : 0 < T)
+    (c : Ω → Fin m → ℝ) (q : ℝ → Ω → ℝ) (k : ℝ → Fin m → ℝ) (t : ℝ)
+    (rates : StrictFiniteMarkovRates Ω) (p : StrictProbabilityDistribution Ω)
+    (hbal : rates.DetailedBalance (gibbs T c (k t)))
+    (hvalue : ∀ ω, q t ω = p.probability ω)
+    (hq : ∀ ω, HasDerivAt (fun s => q s ω) (rates.probabilityVelocity p ω) t)
+    (hk : ∀ e, HasDerivAt (fun s => k s e) (η * (meanAlign c p.probability e - 2 * μ * k t e)) t)
+    (hμ : ∑ e, k t e * meanAlign c p.probability e = 2 * μ * ∑ e, k t e ^ 2) :
+    HasDerivAt (fun s => ∑ e, k s e ^ 2) 0 t ∧
+      HasDerivAt (fun s => thermalCapital T (fun _ => 0) c (q s) (k s))
+        (T * rates.entropyProduction p +
+          ∑ e, η * (μ * (2 * k t e) - meanAlign c p.probability e) ^ 2) t ∧
+      0 ≤ deriv (fun s => thermalCapital T (fun _ => 0) c (q s) (k s)) t := by
+  have hk' : ∀ e, HasDerivAt (fun s => k s e)
+      (-η * (μ * (2 * k t e) - meanAlign c p.probability e)) t :=
+    fun e => (hk e).congr_deriv (by ring)
+  have hW : ∀ e, HasDerivAt (fun x : ℝ => x ^ 2) (2 * k t e) (k t e) := by
+    intro e
+    simpa using hasDerivAt_pow 2 (k t e)
+  have hterm : ∀ e, 2 * k t e * (-η * (μ * (2 * k t e) - meanAlign c p.probability e)) =
+      2 * η * (k t e * meanAlign c p.probability e) - 4 * η * μ * k t e ^ 2 := fun e => by ring
+  have hsum : ∑ e, 2 * k t e * (-η * (μ * (2 * k t e) - meanAlign c p.probability e)) = 0 := by
+    rw [Finset.sum_congr rfl fun e _ => hterm e, Finset.sum_sub_distrib, ← Finset.mul_sum,
+      ← Finset.mul_sum, hμ]
+    ring
+  obtain ⟨hW0, hE⟩ := thermal_dissipation_conserved T hT.ne' c (fun x => x ^ 2) (fun x => 2 * x) (fun _ => η) μ
+    q k t rates p hbal hvalue hq hk' hW hsum
+  refine ⟨hW0, hE, ?_⟩
+  rw [hE.deriv]
+  have h1 : 0 ≤ T * rates.entropyProduction p := mul_nonneg hT.le (rates.entropyProduction_nonnegative p)
+  have h2 : 0 ≤ ∑ e, η * (μ * (2 * k t e) - meanAlign c p.probability e) ^ 2 :=
+    Finset.sum_nonneg fun e _ => mul_nonneg hη (sq_nonneg _)
+  linarith
+
 end Thermal
 
 /-! ### E. A pattern in the couplings of a uniform budget lattice: its first-order rate -/
@@ -907,6 +957,21 @@ theorem hebbian_budget_no_scale (g : BondGraph n m) (φ : Fin n → ℝ) (k : Fi
         = sqDrift (fun e => Real.cos (bondDiff g φ e)) k e :=
   ⟨fun i => phaseGrad_smul g φ k a i, fun e => sqDrift_smul _ k a ha e⟩
 
+/-- **THE COMMON TANGENT, IN ONE LINE.** `f` is a quantity per bond as a function of the bond's budget `x` (for the
+Hebbian budget lattice `x = K²` and `f = T·log Z` per bond of a uniform lattice, with `f 0 = 0`). A lattice in which a
+share `θ` of the bonds carries the budget `x_m` each and the rest carry none has the same total budget as a uniform
+lattice at `x = θ·x_m`, and its total is `θ·f(x_m)` (the boundary between the two parts is not counted). If `f/x` is
+at least as large at `x_m` as at `x`, the divided lattice is at least as high: `f(x) ≤ θ·f(x_m)`. So a uniform lattice
+is the highest of these only where `f(x)/x` has its maximum at or below its own `x`. -/
+theorem two_phase_ge_uniform (f : ℝ → ℝ) (x xm θ : ℝ) (hx : 0 < x) (hxm : 0 < xm) (hθ : θ * xm = x)
+    (h : f x / x ≤ f xm / xm) : f x ≤ θ * f xm := by
+  have h1 : f x * xm ≤ f xm * x := (div_le_div_iff₀ hx hxm).mp h
+  have hθ' : θ = x / xm := by
+    field_simp
+    exact hθ
+  rw [hθ', div_mul_eq_mul_div, le_div_iff₀ hxm]
+  linarith
+
 def node_sq_rest_iff_plain_rest : NodeMeta :=
   { decl := ``sq_rest_iff_plain_rest, rung := 0, kind := .proven, root := .rooted,
     title := "SQUARE-BUDGET CLR (price λ = Σ R₀cK / 2ΣK², holds ΣK²): rests exactly where every bond rests under the plain bulk CLR with ONE common r = 1/λ (the budget picks which plain rest state; r is not given a value)",
@@ -986,6 +1051,16 @@ def node_sqDrift_of_coupling_zero : NodeMeta :=
   { decl := ``sqDrift_of_coupling_zero, rung := 0, kind := .proven, root := .mathematics,
     title := "A COUPLING AT ZERO MOVES AT ITS GAIN under the square budget: with the Hebbian gain a bond at zero between aligned neighbours grows back; with the CLR's gain c·R₀(K) it is at rest (R₀(0) = 0)",
     paper := "this file (BudgetRule.lean); DESIGN 11.302" }
+
+def node_thermal_hebbian_sq_budget_ascent : NodeMeta :=
+  { decl := ``thermal_hebbian_sq_budget_ascent, rung := 0, kind := .proven, root := .unrooted,
+    title := "HEBBIAN SQUARE-BUDGET RULE WITH NOISE (ensemble form, finite phase alphabet, detailed balance): Σk² conserved and ⟨A⟩ + T·S non-decreasing, rate T·σ + Σ η(2μk − ⟨c⟩)²; slow learning climbs T·log Z on the sphere (reading); which stationary point is highest is not decided here",
+    paper := "this file (BudgetRule.lean); rides thermal_dissipation_conserved; DESIGN 11.302, 11.303" }
+
+def node_two_phase_ge_uniform : NodeMeta :=
+  { decl := ``two_phase_ge_uniform, rung := 0, kind := .proven, root := .mathematics,
+    title := "THE COMMON TANGENT IN ONE LINE: a lattice with a share θ of its bonds at budget x_m each and the rest at zero has the uniform lattice's total budget x = θ·x_m and is at least as high, f(x) ≤ θ·f(x_m), whenever f/x is no smaller at x_m (boundary not counted)",
+    paper := "this file (BudgetRule.lean); DESIGN 11.302 item 3" }
 
 end
 
