@@ -33586,3 +33586,164 @@ and the column's ratio: its part along b over its part along u.
 *What it suggests, and is not run.* The arm that would be the keys' rule proper on the answers: a trace per answer
 column, the column its direction at the fixed length. Then an answer would keep its age, and length would be free
 of it. Whether to build it is Michael's ruling, after this test is read.
+
+## 11.306 THE HEBBIAN BUDGET LATTICE AT OTHER SIZES, LENGTHS, SEEDS AND STARTS, READ (04:23, 2026-11-18; development, nothing claimed): three lines fail, and by the criterion I wrote they count against 11.303's reading above the edge. At the edge itself every run is whole; above it wholeness is a matter of the small lattice and the short run
+
+Step 2 of the three Michael approved. 246 runs, none failed (`d1304/driver.log`: started 00:47:02, done 04:16:03).
+The snapshot's judge, predictions and instrument are byte for byte the registered ones (`cmp`). I ran the judge
+once (04:17:44), then the reading tool prepared before the read, then one tool written after it (labelled post
+hoc below). "The edge" is as registered: T_KT = 1.3702 for K 1.5, where the FIXED lattice of side 24 has stiffness
+/ T = 2 / pi. The published edge of the infinite lattice (T / K about 0.893, from memory, not looked up tonight) is
+about 0.98 of it. On wording: 11.302 and 11.303 called this rule "the organism's key rule". It is the keys' rule
+without its trace (addendum to 11.305).
+
+**The lines.**
+
+| line | asked | found | verdict | my expectation |
+|---|---|---|---|---|
+| S-C0 | every run has an output | 246 of 246 | HOLDS | hold: hit |
+| S-C1, S-C2 | bit for bit against `form_hebb.py`; a stored start keeps its state | all hold (run by the driver first) | HOLD | hold: hit |
+| S-C3 | sum K^2 within 1e-9 at every record | 208 of 208 | HOLDS | hold: hit |
+| **S-SIZE** | whole at 0.92, 1.00, 1.04 for sides 16 to 48; at 1.00, 1.04 for side 64 | 12 of 14: side 48 at 1.04 mixed (2 of 4 gather), side 64 at 1.04 not whole (4 of 4) | **FAILS** | 3 in 4, "the doubt is 1.04 at sides 48 and 64": miss, at the place I doubted |
+| S-TWIN | at 1.00 each side's stiffness / T within 0.05 of its fixed twin | 5 of 5 (0.651 / 0.646, 0.635 / 0.629, 0.617 / 0.635, 0.600 / 0.627, 0.597 / 0.606 for sides 16 to 64) | HOLDS | 4 in 5: hit |
+| **S-ABOVE** | not whole at 1.12 for sides 16 to 48 | 3 of 4: side 16 is mixed (3 of 4 seeds stay whole) | **FAILS** | 4 in 5: miss |
+| **S-LONG** | side 24 at 8 x and side 48 at 4 x the base length: whole at 1.00 and 1.04 | 3 of 4: side 48 at 1.04 mixed (2 of 4 gather, at 49,800 and 147,000 time units) | **FAILS** | 3 in 4: miss |
+| S-BAND | band parent, floor arm: not whole at 1.20, 1.08, 1.04, 1.00; whole at 0.60 | 5 of 5 | HOLDS | 3 in 5: hit |
+| S-HOLES | holes parent, floor arm: not whole at 1.20; whole at 0.92, 0.84, 0.74, 0.60 | 5 of 5 | HOLDS | 3 in 5: hit |
+| S-RAND | random start: whole at 0.74 for sides 24 and 48 | 2 of 2 | HOLDS | 4 in 5: hit |
+
+Six hits and three misses on the lines. In 11.304 I wrote what would count against 11.303's reading: "a lattice
+from an ordered start that is not whole at 0.92, 1.00 or 1.04, at any side or length (S-SIZE or S-LONG failing):
+then 'whole at the edge' was a matter of the small lattice or the short run." Both failed, at 1.04. So 11.303's
+sentence "whole at its edge and to 1.08 of it" does not stand as written: above the edge it was a matter of side
+24 and 600 learning times.
+
+**Every cell from a whole start** (runs whole at the end, of 4; a run is whole with at most 0.01 of its bonds weak).
+
+| start, length | side | 0.74 | 0.92 | 1.00 | 1.04 | 1.08 | 1.12 |
+|---|---|---|---|---|---|---|---|
+| ordered, base (60,000 time units) | 16 | | 4 | 4 | 4 | 4 | 3 |
+| | 24 | | 4 | 4 | 4 | 2 | 0 |
+| | 32 | | 4 | 4 | 4 | 0 | 0 |
+| | 48 | | 4 | 4 | 2 | 0 | 0 |
+| | 64 | | | 4 | 0 | 0 | |
+| ordered, 8 x base | 24 | | | 4 | 4 | 0 | |
+| ordered, 4 x base | 48 | | | 4 | 2 | | |
+| random, base | 24 | 4 | 4 | 4 | 4 | | |
+| random, base | 48 | 4 | 4 | 4 | 3 | | |
+
+- At 1.00: 36 runs, 36 whole. Sides 16 to 64, up to 4,800 learning times at side 24 and 2,400 at side 48, random
+  starts among them. At 0.92: 24 of 24.
+- At 1.04: 36 runs, 27 whole. All nine that gathered are at sides 48 and 64 (9 of 16 there); none of the 20 at
+  sides 16 to 32 did, and those include four runs of side 24 at 480,000 time units. The first weak bond came at
+  4,650 to 54,750 time units at side 64 and at 5,400 to 147,000 at side 48.
+- At 1.08: side 16 whole (4 of 4); side 24 gathers in 2 of 4 fresh seeds at 11.303's own length (11.303 had it whole
+  in its runs) and in 4 of 4 at eight times that length (first weak bond at 115,200 to 247,200); sides 32 to 64
+  gather in every run, sooner the larger the side (about 5,000, 3,500 and 2,000 time units).
+- At 1.12 only side 16 holds (3 of 4).
+
+So the temperature at which a whole lattice gathers falls with the side and with the time allowed: above 1.12 at
+side 16, between 1.04 and 1.08 at sides 24 and 32, between 1.00 and 1.04 at sides 48 and 64. That is what a
+long-lived state that is not the lasting one does. These runs do not show whether the fall stops above 1.00.
+
+**The cooled parents** (side 24, 600 learning times, seeds 71 and 72; weak share at the end; the parents start at
+0.378 and 0.425).
+
+| fraction of the edge | holes parent, floor arm | band parent, floor arm |
+|---|---|---|
+| 0.60, 0.74, 0.84 | whole | whole |
+| 0.92 | whole (by three quarters of the run) | band, 0.146 and 0.109 (the second still shrinking at the end) |
+| 1.00 | holes, 0.161 and 0.160 (level over the second half) | band, 0.271 and 0.271 |
+| 1.04 | holes, 0.216 and 0.214 | band, 0.342 and 0.312 |
+| 1.08 | holes, 0.269 and 0.260 | band, 0.354 and 0.354 |
+| 1.20 | holes, 0.372 and 0.378 | band, 0.436 and 0.427 |
+
+The arm without a floor gives the same table in the sign-free numbers (share of bonds with |K| below half the
+budget's coupling): whole at the same cells, 0.17 and 0.16 for the holes parent at 1.00, 0.13 and 0.15 for the band
+parent at 0.92. Below those cells its negative bonds are an even number round every plaquette, which is a whole
+lattice in other coordinates, as 11.304 foresaw; the judge's signed count calls those cells "not whole" and the
+sign-free count is the one to read.
+
+So at 1.00 of the edge (and at 0.92 when the weak bonds are a band) a lattice of side 24 is whole if it began
+whole and gathered if it began gathered, for as long as these runs go: its past decides. At 0.84 and below both
+parents become whole.
+
+**Expectations without a line** (11.304): the holes parent whole at 1.00 and 1.04 (three in five): MISS, it keeps
+its holes at both. Not whole at 1.08 (even odds): yes. The arm without a floor gives the same picture in the
+sign-free numbers: hit. Random start, side 24 whole at 0.92 and 1.00: hit. Side 48 whole at 0.92 and "not always at
+1.00 and 1.04": whole 4 of 4 at 1.00, 3 of 4 at 1.04, so half right. At 1.08 the larger sides gather more often
+than side 16: hit. In the long run of side 24 at 1.08 at least one seed gathers: hit (all four).
+
+**The pencil and the Lean against these runs.**
+- *"Holes heal, bands stay"* (11.304) gave the right lines for the wrong reason. The estimate said a band is frozen
+  until its body is very cold and would keep a weak share near 0.34 at 0.84 and 0.15 at 0.74. It kept none at
+  either. And at 1.00 to 1.08 the band was not frozen: it narrowed from 0.425 to between 0.27 and 0.35 while its
+  body's coupling fell from 2.04 to between 1.78 and 1.90. A band's edge moves freely both ways.
+- *My reading of `BudgetRule` part I* (addendum to 11.304) was wrong in one sentence. I wrote that the Lean "covers
+  S-BAND's cells at 1.00 and above (a flat edge cannot advance there)". The theorem is about one bond to a site with
+  no other bond, and it stands. The edge advanced all the same in all eight floor runs at 1.00 to 1.08: a row of sea
+  sites beside the body is not a set of sites with one bond each, since two neighbours that both touch the ordered
+  body are aligned with each other through it. The addendum said the theorem "says nothing about corners"; the
+  sentence about a flat edge claimed more than that and should not have been written.
+- *The common-tangent construction* (addendum to 11.302) did better. Mine put the temperature above which a gathered
+  lattice is the better state at 0.83 to 0.84 of the edge, the worker's at 0.863 to 0.875. The band parent
+  dissolves at 0.84 and stays at 0.92, and the body beside a band sits at 0.82 to 0.86 of its own edge at every
+  cell from 0.92 to 1.08 (0.88 at 1.20): between the two estimates.
+- *The worker's boundary estimate* (same addendum: on side 24 the whole lattice may be the best state up to about
+  1.06, and only sides above about 43 would have a better gathered state near the edge) fits what the sizes did:
+  at 1.04 no run of sides 16 to 32 gathered and more than half of those at sides 48 and 64 did. It said "at the
+  edge", and at 1.00 no side gathered.
+
+**After the read (post hoc; `read/posthoc_lever.py`, no line, nothing claimed).**
+- *The weak share is what the held total leaves.* If every strong bond stood at the body's interior coupling k and
+  every weak bond at zero, the held total would fix the weak share at 1 - (K / k)^2. Over the 76 runs that are not
+  whole the measured share is below that by 0.01 to 0.05 in every cell's mean (bonds at the boundary are in
+  between). So a gathered
+  lattice has one free number, the body's coupling, and the temperature as a fraction of the body's own edge is
+  f sqrt(1 - w) for a weak share w at the fraction f.
+- *The body sets itself a little inside its own edge whatever the temperature.* Beside a band: 0.82 to 0.885 of
+  its own edge over 21 runs (median 0.848). Round holes: 0.88 to 0.95 over 54 runs (median 0.901), and 0.987 in one
+  run whose first weak bond came just before its end. From 0.92 to 1.20 of the lattice's edge the body stays there
+  and the weak share takes up the difference (0.11 to 0.44). This is coexistence under a conserved total, as in any
+  separation of two phases: the amount of each phase is set by what is conserved and the state of each by the
+  temperature. Nothing new in kind; the worker predicted 0.87.
+- *Against the fixed twin above the edge.* Of 40 gathered runs from a whole or random start that have a twin, the
+  mean of the two stiffnesses is above the twin's in 20. By cell: at 1.04, 0 of 9. At 1.08: side 24, 0 of 6; side
+  32, 1 of 4; side 48, 3 of 4; side 64, 4 of 4. At 1.12: side 16, 0 of 1; sides 24, 32 and 48, 12 of 12 (twin
+  0.304, 0.241, 0.125; gathered 0.335, 0.322, 0.284). The twin's stiffness falls with the side above the edge, as
+  a fixed lattice's does there, and the gathered lattice's falls much less. One of the twelve is a band, stiff one
+  way only. 11.303 saw the same on 12 runs after its read; this is a second sight of it, again without a line.
+- *The earlier rule.* The budget rule with the Bessel factor (11.298) cut away its bonds from 0.85 of the edge.
+  This rule's band dissolves at 0.84 and stays at 0.92. The two may share the boundary and differ only in that
+  here the whole state lives on above it. I have not tested that.
+
+**What it shows.** Under the keys' rule without its trace, K 1.5, eta 0.01, two dimensions:
+- At the edge of the fixed lattice of side 24, a lattice that begins whole is whole at the end of every run tried,
+  and is its fixed twin in stiffness at every side.
+- Above that edge its wholeness does not last: the temperature at which it gathers falls with the side and with
+  the time, to between 1.00 and 1.04 at sides 48 and 64.
+- A gathered lattice does not become whole again at 1.00 within 600 learning times (a band not at 0.92 either),
+  and both parents do at 0.84 and below. Between about 0.84 to 0.92 and the temperature where the whole state
+  gives way, both states last and the past decides.
+
+**What it does not show.** That the whole lattice at the edge is the lasting state: no run at 1.00 gathered, and
+the band and the holes that stay at 1.00, the trend at 1.04 and both pencil constructions all say it is the
+longer-lived of two and not the better one. Nor the reverse: nothing here gathered at 1.00. One budget and one
+rate; sides to 64; the cooled parents are side 24, two seeds, 600 learning times, and the band at 0.92 was still
+narrowing in one of them. It is not the organism.
+
+**The wording now** (replaces 11.303's). "Under the keys' rule without its trace the lattice that learns slowly was
+whole at its edge in every run (36 runs, sides 16 to 64, up to 4,800 learning times); above the edge its wholeness
+is a matter of size and time, and a gathered lattice does not become whole again at the edge (a band not at 0.92
+of it either)."
+NOT "whole to 1.08". NOT "stable at the edge". NOT "metastable at the edge" as a finding. "The budget is not a
+parameter of this rule" stays as 11.303 left it (one budget here; not retested). No novelty is claimed for the rule
+(Oja 1982) or for coexistence under a conserved total.
+
+**What would settle the edge** (not run; beyond the three steps, so Michael's word). Plant a hole of a chosen size
+in a whole lattice at 1.00 and at 0.92 and see whether it grows or closes: the usual way to find which of two
+long-lived states is the lasting one, cheap at side 48. And one larger side (96 or 128) at 1.00.
+
+**Files.** `studies/d1304_hebb_sizes/read/`: `judge_sizes.txt`, `judge_time.txt`, `driver.log`, `controls.txt`,
+`snapshot.txt`, `posthoc_sizes.py` and `.txt` (prepared before the read), `posthoc_lever.py` and `.txt` (after it).
+The runs are in `foundation-runs/d1304/runs`.
