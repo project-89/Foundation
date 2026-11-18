@@ -384,4 +384,5 @@ import Foundation.Rung0_Substrate.DressedDrag
 import Foundation.Rung0_Substrate.BandWindow
 import Foundation.Rung0_Substrate.SettledLattice
 import Foundation.Rung0_Substrate.BudgetRule
+import Foundation.Rung0_Substrate.AnswerStiffness
 import Foundation.FrozenRootFlags
