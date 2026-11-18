@@ -33761,3 +33761,100 @@ It assumes two values of coupling only (the runs sit 0.01 to 0.05 below it, the 
 It does not say at which b a body stands: that is the lattice's thermodynamics, and the runs put it at 0.82 to 0.95.
 Flagged as mathematics. The heading of part C in that file said "the organism's key rule"; it now says "the keys'
 rule without its trace".
+
+**Addendum to 11.306 (04:43, 2026-11-18): two reviewers read the entry, and it is narrowed in several places.** One Sonnet
+checker took every number to the output files; one Opus reviewer was asked to refute the reading (292 thousand
+tokens, 12 minutes; reports in `foundation-runs/research_2026-11-18/hebb_sizes_review/`). What follows is what I
+checked and accept. The entry above stays as written; where the two differ, this addendum is the record.
+
+*Errors of count and fact.*
+- "Six hits and three misses": of the judge's nine lines six hold and three fail; with the driver's controls as a
+  row, seven rows hold.
+- "All eight floor runs at 1.00 to 1.08": six runs (three temperatures, two seeds). At 1.20 the band did not narrow.
+- "11.298 cut away its bonds from 0.85": 11.298 lost them between 0.85 and 0.92.
+- One expectation of 11.304 was not graded: the band parent keeping a weak share near 0.34 at 0.84 and 0.15 at
+  0.74. It kept none at either. MISS.
+- About 125 other statements were checked against the files and found correct.
+
+*Where the entry said too much.*
+- **The criterion.** 11.304 said that S-SIZE or S-LONG failing would mean "'whole at the edge' was a matter of the
+  small lattice or the short run". They failed, at 1.04. The entry applied that to "above the edge" only. By what I
+  wrote beforehand, "whole at the edge" itself may not stand as a reading; what stands is the count below.
+- **"At the edge itself every run is whole"** is true only of runs that began whole. Eight runs that began
+  gathered end gathered at 1.00.
+- **S-ABOVE** failed the other way (side 16 more whole than I said): it is a miss of mine, not evidence against
+  11.303.
+- **"Falls with the time allowed"** rests on one cell (side 24 at 1.08: 2 of 4 gather at base length, 4 of 4 at
+  eight times). At side 48 and 1.04 the longer runs gave 2 of 4, as the base length did.
+- **36 of 36 at 1.00 carries little.** The 20 runs at sides 16 to 32 could not have gathered at 1.00: there even
+  1.04 never did. For the rest the reviewer's estimate, which I checked: the rate at which a whole lattice converts
+  falls 11 times (side 64) to 56 times (side 48) from 1.08 to 1.04; if it fell as much again to 1.00, these runs
+  would have seen 0.2 to 1 conversions at side 64 and 0.1 to 0.6 at side 48. Seeing none is what one would expect
+  whether or not the whole lattice at 1.00 is the lasting state.
+- **"All say it is the longer-lived of two and not the better one"** is wrong: the worker's boundary estimate says
+  the whole lattice IS the better state at side 24 up to about 1.06.
+- **"A band's edge moves freely both ways"** is wrong. Counted from the stored couplings (`read/posthoc_rows.py`,
+  written after the review): 14 of the 16 band runs at 0.92 to 1.08 end with a whole number of rows of weak bonds
+  (13 or 15 rows at 1.00; 17 rows in six of the eight runs at 1.04 and 1.08). The band is flat and moves a row at a
+  time. Between 1.04 and 1.08 its width stayed and the body's fraction of its own edge moved (0.82 to 0.85). So
+  "the body beside a band sits at 0.82 to 0.86" is where the narrowing stopped, known to within a row or two.
+- **"Coexistence under a conserved total"** was written as fact. It is a reading. The relation between weak share
+  and body coupling is an identity for any pattern with two values, frozen or not, and is no evidence for it. The
+  body's place is not one number: it depends on shape (0.84 beside a band, 0.90 with holes) and on side (with
+  holes: 0.90 to 0.94 at side 24, 0.88 to 0.89 at side 64). 20 of the 21 band runs descend from one parent. At side 24 and
+  1.00 three states last together: whole, holes (0.16 weak) and a band (0.27).
+- **"Round holes"** meant bodies with holes; no shape was measured.
+- **"Does not become whole again"**: did not within 600 learning times, side 24, one parent per shape, two seeds;
+  five of the eight floor runs at 1.04 and 1.08 were still narrowing over the last quarter (by 0.005 or more; the
+  reviewer counted three).
+
+*Where the entry said too little.*
+- **One-way conversion is a finding.** At side 24 and 1.08, and at sides 48 and 64 at 1.04, whole lattices became
+  gathered after long waits and none came back. And at side 24 and 1.08 a whole start and a gathered start end in
+  the same state: weak share 0.257 to 0.260 and body coupling 1.777 to 1.783 from the whole start (four long runs),
+  0.260 and 0.269 with 1.782 and 1.794 from the holes parent. That state is not a frozen accident of its start, and
+  the whole lattice was not the lasting state there.
+- **At 1.00 the learning lattice is a little below its fixed twin at the larger sides** (0.617 against 0.635,
+  0.600 against 0.627, 0.597 against 0.606): inside S-TWIN's tolerance, the same sign three times.
+
+*Other explanations of the fall with size, and what these runs exclude.* Excluded: a threshold in the fixed
+lattice's stiffness (side 16 at 1.12 and side 32 at 1.08 have the same twin stiffness, 0.396 and 0.397, and gather
+in 1 of 4 and 4 of 4 runs); the time step (the same in every run); fluctuation of the price in a small lattice
+(largest at side 16, the most whole); the clip at zero (the ordered and random starts have none). NOT excluded:
+- *A whole lattice can be the true resting state of a small box.* Under a conserved total a droplet of the other
+  phase cannot form below an excess that shrinks with the side (the published result for a conserved quantity in
+  two dimensions: the excess per site falls as side^(-2/3); Biskup, Chayes and Kotecky 2002). This gives the fall
+  of the onset with the side, and holes that close at 0.92 while a flat band stays, with no long-lived state
+  needed. It is excluded only where a whole lattice converted after a long wait.
+- *The label.* 1.00 here is T / K = 0.913, which is 1.023 of the infinite lattice's edge (0.8929, Hasenbusch 2005;
+  the reviewer looked it up). The onset at large sides may tend to that edge or below it.
+- *The rate.* One eta. Lifetimes will depend on it.
+
+**The Lean, after the review** (`BudgetRule.lean`; single-file compile clean).
+- The theorem first named `sea_absorbing` is now `dangling_bond_shrinks_beside_body`, and part I's heading no longer
+  says "the sea is absorbing". The reviewer checked the hypothesis in the run: at 1.00 the measured price is 0.212
+  and 1 / (4T) is 0.182, so the theorem applied, and the sea shrank all the same. The mathematics is unchanged and
+  true; the name carried the reading that failed. The addendum to 11.304 used the old name and its "silent at 0.84
+  and below" was part of the same reading.
+- Part J: `weak_share_pos_iff`'s comment said a lattice warmer than the body's setting "must hold some" bonds at
+  zero; most whole runs here are such lattices and hold none. Corrected. `body_fraction` now says it assumes the
+  body's edge scales as an unperforated lattice's does.
+
+**The wording now** (replaces the one above). "Under the keys' rule without its trace (K 1.5, eta 0.01), every
+lattice that began whole ended whole at T / K = 0.913, the edge of the fixed lattice of side 24 (36 runs, sides 16
+to 64); these runs could not have told a lasting whole state from a long-lived one there. At 1.04 of that
+temperature (sides 48 and 64) and at 1.08 (side 24 and above) whole lattices became gathered and none came back. A
+gathered lattice of side 24 did not become whole within 600 learning times at 1.00, and did at 0.84 and below."
+NOT "whole at its edge" without the count and the caveat. NOT "coexistence" as a finding.
+
+**What would settle it** (replaces the proposal above; not run, Michael's word). The reviewer's point, which I
+accept: a planted hole is not decisive under a held total, because below the box's threshold a hole closes even
+where a band would stay, which is what happened at 0.92. Better:
+- Flat bands of chosen width in the floor arm, with phases settled first: widths on both sides of the width the
+  held total would give (at side 48 and 1.00: 2, 6, 13 and 20 rows), at sides 48 and 96. If every width goes to
+  one width, the gathered state is the lasting one there; if every band closes, the whole lattice is; if each
+  stays where it was put, the interface is pinned and the test says nothing.
+- Cheaper, no learning runs: with slow learning the rule climbs T log Z on the sphere (`BudgetRule` part G), so
+  compare T log Z of the whole lattice and of the banded one on FIXED lattices by integrating the energy over
+  temperature, sides 24 to 128, 0.92 to 1.00; calibrate on side 24 at 1.04 and 1.08, where the answer is known.
+- A larger side at 1.00 needs at least eight seeds and four times the base length, and 0.96 and 0.98 beside it.

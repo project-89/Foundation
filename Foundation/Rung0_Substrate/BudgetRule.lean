@@ -96,8 +96,11 @@ HONEST SCOPE (do not round up).
   three theorems of part E are stated over this file's own `sqDrift`, explicit rule expressions and `patternRate`;
   `sqDrift_eq_clrDrift` is the rooting lemma, but the registry's gate follows definitions and its list of spine
   objects, and adding `sqDrift` to that list is not mine to do.
-- Part I (the sea is absorbing): `dangling_bond_shrinks`, `sqDrift_dangling_neg`, `body_price_ge_iff`,
-  `sea_absorbing`. A bond to a site with no other bond has thermal gain `R₀(k/T)` (the free site integrates out;
+- Part I (a dangling bond dies): `dangling_bond_shrinks`, `sqDrift_dangling_neg`, `body_price_ge_iff`,
+  `dangling_bond_shrinks_beside_body`. NOT "the sea is absorbing": that was this part's first heading and its
+  theorem's first name, and the runs of DESIGN 11.306 refuted that reading (a band of weak bonds beside a body that
+  met this hypothesis narrowed all the same, row by row: two neighbouring sea sites that both touch the ordered body
+  are aligned through it, and neither is a site with one bond). A bond to a site with no other bond has thermal gain `R₀(k/T)` (the free site integrates out;
   that reading is the model and is not proved). Under the Hebbian square budget it shrinks at ANY size while the
   price is at least `1/(4T)`, which a uniform body sets exactly when `kb/T ≤ 2ū`. This is one direction only: it
   does not say a dangling bond grows back when the body is colder, it is about the thermal average (slow
@@ -107,8 +110,9 @@ HONEST SCOPE (do not round up).
   zero and the rest at one coupling, the held total fixes that coupling at `K/√(1 − w)`, so the body stands at
   `√(1 − w)` times the lattice's fraction of its edge, and a body at the fraction `b` of its own edge needs the share
   `1 − (b/f)²`. It assumes two values only (bonds at the boundary are in between: the runs of 11.306 sit 0.01 to 0.05
-  below it) and that the edge scales with the coupling. It does NOT say at which `b` a body stands; that is the
-  lattice's thermodynamics (0.82 to 0.95 in the runs of 11.306), not this algebra.
+  below it) and that the edge scales with the coupling, for the body as for the whole lattice. It holds for any
+  two-valued pattern, frozen or not, so it is not evidence of coexistence. It does NOT say at which `b` a body
+  stands (0.82 to 0.95 in the runs of 11.306, by shape and side), nor that a lattice with `b < f` is gathered.
 - Part F has part E's limits (first order, one factor `χ`, slow learning). It does NOT say the uniform lattice is
   the best state where the pattern shrinks: by the common-tangent construction on the fixed lattice's table (pencil,
   DESIGN 11.302) the whole lattice has the largest `T·log Z` on the sphere only below about 0.84 of its
@@ -1049,7 +1053,8 @@ theorem clr_every_pattern_shrinks (M : ι → ι → ℝ) (ρ χ k ū : ℝ) (v 
     lt_of_le_of_lt (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hχ hk.le) hū.le) hg
   exact (patternRate_neg_iff k ū χ hk hū).mpr h
 
-/-! ### I. The sea is absorbing: a bond to a site with no other bond dies while the price is at least `1 / (4T)` -/
+/-! ### I. A bond to a site with no other bond dies while the price is at least `1 / (4T)` (this does not make a
+sea of weak bonds absorbing: DESIGN 11.306) -/
 
 /-- **A DANGLING BOND SHRINKS, AT ANY SIZE, WHILE THE PRICE IS AT LEAST `1 / (4T)`.** A bond of coupling `k > 0` to a
 site that has no other bond has thermal gain `R₀(k / T)`: the free site's phase integrates out. (That reading of the
@@ -1076,10 +1081,12 @@ theorem body_price_ge_iff {kb ū T : ℝ} (hkb : 0 < kb) (hT : 0 < T) : 1 / (4 *
   rw [div_le_div_iff₀ (by positivity) (by positivity), div_le_iff₀ hT]
   constructor <;> intro h <;> nlinarith
 
-/-- **THE SEA IS ABSORBING BESIDE A BODY WITH `kb / T ≤ 2ū`.** At the price a uniform body sets, every dangling bond
-shrinks, whatever its size: a site that hangs by one bond loses it. Near its Kosterlitz-Thouless edge a body has
+/-- **A DANGLING BOND SHRINKS BESIDE A BODY WITH `kb / T ≤ 2ū`.** At the price a uniform body sets, every dangling bond
+shrinks, whatever its size: a site that hangs by ONE bond loses it. This is not a statement about a sea of weak
+bonds beside the body: its sites touch each other and are aligned through the body (DESIGN 11.306, where such a sea
+shrank while this hypothesis held). Near its Kosterlitz-Thouless edge a body has
 `kb / T` near 1.1 and `ū` near 0.7, so the condition holds there; it fails for a cold body (`kb / T > 2`). -/
-theorem sea_absorbing {k kb ū T : ℝ} (hk : 0 < k) (hkb : 0 < kb) (hT : 0 < T) (h : kb / T ≤ 2 * ū) :
+theorem dangling_bond_shrinks_beside_body {k kb ū T : ℝ} (hk : 0 < k) (hkb : 0 < kb) (hT : 0 < T) (h : kb / T ≤ 2 * ū) :
     Bessel.R0 (k / T) - 2 * (ū / (2 * kb)) * k < 0 :=
   dangling_bond_shrinks hk hT ((body_price_ge_iff hkb hT).mpr h)
 
@@ -1113,7 +1120,9 @@ theorem gathered_card (K : ι → ℝ) (k K₀ : ℝ) (S : Finset ι) (hS : ∀ 
 
 /-- **THE BODY'S TEMPERATURE AS A FRACTION OF ITS OWN EDGE.** The edge of a lattice of uniform coupling `c` is at
 `T = a·c` for one number `a > 0` (only `c / T` matters). A lattice at the fraction `T / (a·K)` of its edge that
-holds a share `w` of its bonds at zero has a body at that fraction times `√(1 − w)` of the body's own edge. -/
+holds a share `w` of its bonds at zero has a body at that fraction times `√(1 − w)` of the body's own edge, IF the
+body's edge is `a·k` too (a body without holes; a perforated body's edge is not known to be). The relation holds
+for any pattern with two values of coupling, frozen or not: it is not evidence of what kind of state a lattice is in. -/
 theorem body_fraction {K k w T a : ℝ} (hK : 0 < K) (hk : 0 < k) (ha : 0 < a) (hw : w < 1)
     (h : (1 - w) * k ^ 2 = K ^ 2) : T / (a * k) = T / (a * K) * Real.sqrt (1 - w) := by
   have h1 : 0 < 1 - w := by linarith
@@ -1145,7 +1154,7 @@ theorem weak_share_of_fractions {f b w : ℝ} (hf : 0 < f) (hw : w < 1) (h : b =
   ring
 
 /-- That share is positive exactly when `b < f`: a lattice colder than the body's own setting has no room for a
-bond at zero, and one warmer than it must hold some. -/
+bond at zero. (A lattice warmer than it need not be gathered at all: most whole runs of DESIGN 11.306 are.) -/
 theorem weak_share_pos_iff {f b : ℝ} (hf : 0 < f) (hb : 0 < b) : 0 < 1 - (b / f) ^ 2 ↔ b < f := by
   have hq : 0 < b / f := div_pos hb hf
   constructor
@@ -1266,9 +1275,9 @@ def node_dangling_bond_shrinks : NodeMeta :=
     title := "HEBBIAN SQUARE BUDGET: a bond to a site with no other bond (thermal gain R₀(k/T), the model's reading) shrinks at any size while the price is at least 1/(4T)",
     paper := "this file (BudgetRule.lean); SettledLattice.R0_lt_half; DESIGN 11.303, 11.304 (holes heal, bands stay)" }
 
-def node_sea_absorbing : NodeMeta :=
-  { decl := ``sea_absorbing, rung := 0, kind := .proven, root := .unrooted,
-    title := "THE SEA IS ABSORBING beside a uniform body with kb/T ≤ 2ū: at the body's price every dangling bond shrinks (one direction; thermal averages)",
+def node_dangling_bond_shrinks_beside_body : NodeMeta :=
+  { decl := ``dangling_bond_shrinks_beside_body, rung := 0, kind := .proven, root := .unrooted,
+    title := "HEBBIAN SQUARE BUDGET: beside a uniform body with kb/T ≤ 2ū every bond to a site with no other bond shrinks (one bond, thermal averages; NOT a statement about a sea of weak bonds, DESIGN 11.306)",
     paper := "this file (BudgetRule.lean); body_price_ge_iff; DESIGN 11.304" }
 
 def node_body_fraction : NodeMeta :=
