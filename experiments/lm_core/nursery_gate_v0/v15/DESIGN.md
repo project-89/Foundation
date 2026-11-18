@@ -32955,3 +32955,167 @@ proof changed:
   `sqDrift` or `clrCostSlope` join that list is Michael's ruling, as it was for the entries admitted before.
 `BudgetRule.lean` now has 31 theorems and 12 node records (5 rooted, 2 mathematics, 5 unrooted). The generation was
 run again after the correction; its result and the gate's are in the commit that follows this one.
+
+## 11.302 THE HEBBIAN BUDGET LATTICE (00:07, 2026-11-18): registration of a development look, before any of its runs. The budget rule with the Bessel factor taken off the write, which is Oja's rule on the bonds and the rule the organism's keys follow. By the pencil condition of 11.299 its cost side is 1 at every budget, so no budget threshold should remain and every budget should be whole to about 8% above its edge
+
+**Why.** 11.301 left two numbers to choose: the budget had to exceed about 2.6 and the learning had to be slow. The
+first comes from the Bessel factor R0(K) in the write: the lattice is stable while g < s(K), and s depends on the
+budget (0.378 at K 1.5, 0.573 at K_b, 0.726 at K 3). Without that factor the same argument gives g < 1 for every
+budget. On 17 November I proposed three steps to Michael (this look; then other sizes, longer runs and fresh seeds
+for whichever rule stands; then a fixed-length budget in place of the organism's cap and failure cut) and they
+answered "Okay push. And then then 1 2 and 3". This is step 1.
+
+**The rule** (`studies/d1302_hebb_budget/form_hebb.py`, written from 11.295's `form_budget.py` by
+`make_form_hebb.py` through exact replacements; arm `hebb`):
+
+    dK/dt = eta (cos dtheta - 2 lam(t) K),    lam(t) = sum K cos dtheta / (2 sum K^2),
+
+then one common rescale to hold sum K^2, as in 11.295. No floor and no cap: a coupling may pass through zero. Arm
+`hebbfloor` clips the couplings to [0, 100] as the budget arm does. Lean has the energy statement for this pair
+(`BudgetRule.hebbian_sq_budget_joint_descent`: with Kuramoto phases, the square budget is the constraint under
+which a plain Hebbian write lowers the energy) and that a write followed by a rescale is this rule to first order
+(`write_then_rescale_hasDerivAt`). The stability step below is pencil; I write it in Lean while the runs go.
+
+**What the pencil says.**
+1. *No budget threshold.* A zero-sum pattern in the couplings of a uniform lattice that learns slowly has rate
+   eta (u / K)(g - 1), with u the alignment and g = d ln u / d ln K of the fixed lattice at fixed T (part E of
+   `BudgetRule.lean` with R0 replaced by one). From the table of 11.281, g = 1 at 1.078, 1.081 and 1.085 of the
+   edge for K 1.5, K_b and K 3. Below that the uniform lattice should be stable at every budget.
+2. *No scale.* The run (K, T, eta, dt) and the run (aK, aT, a^2 eta, dt / a) have the same phases and a-fold
+   couplings, step for step. So the budget is not a number of its own: only K / T, eta / K^2 and K dt count.
+   Control H-C2 shows it bit for bit for a = 2, and shows that the Bessel-gain budget arm fails the same
+   comparison. In this look eta and dt are held and the budget varies, so the three budgets differ in eta / K^2
+   (0.0044, 0.0021, 0.0011 at eta 0.01) and in K dt (0.03, 0.043, 0.06).
+3. *The whole lattice is the best state only below about 0.84 of its edge.* When learning is slow this rule is
+   the gradient flow, on the sphere sum K^2 = const, of T log Z of the fixed lattice at the current couplings (the
+   write is its K-derivative, the alignment). For a lattice divided into a body at one coupling and bonds at zero,
+   T log Z per unit of budget is phi(K) / K^2, phi(K) = integral of u from 0 to K. That is largest where
+   u K = 2 phi, at K / T = 1.30, 1.32, 1.34 for the three budgets (from the table, with the series
+   u = b/2 + 3 b^3/16 below its lowest K / T of 0.4; about 0.01 uncertain), which is 0.84, 0.84 and 0.83 of the
+   edge. So above about 0.84 a body that has given up some bonds has a higher T log Z than the whole lattice
+   (by 2% at the edge), and the whole lattice is metastable from there to the pencil onset at 1.08, where it
+   becomes unstable. This is the common-tangent construction of an annealed, constrained magnet (the
+   compressible-magnet family: Larkin and Pikin 1969; no divergence is needed in two dimensions, the finite peak
+   of the response above T_KT sets the 1.08). It says nothing about how long the metastable lattice lasts. For
+   comparison only: under the Bessel-gain rule slow learners were whole for their 60,000 time units wherever
+   g / s was 0.91 or below (11.301).
+   If the lattice gathers, the body should sit near 0.84 of its own edge at every temperature, and the weak share
+   should be near 1 - (0.84 / x)^2 at x times the edge: 0.40 at 1.08, 0.44 at 1.12, 0.51 at 1.20.
+4. *A coupling at zero is not at rest*: there dK/dt = eta cos dtheta. Under the Bessel-gain rule it was.
+
+**What is run** (`make_jobs_hebb.py`, `pred_hebb.json`, `jobs_a` to `jobs_h`, `run_list_hebb.sh`,
+`controls_hebb.sh`, `judge_hebb.py`). L 24, dt 0.02, ordered start at the budget's coupling, seeds 31 and 32 (the
+seeds of 11.295 to 11.301, so that cells can be set beside theirs; fresh seeds are step 2). A run lasts 600 / eta
+time units. Temperatures are fractions of each budget's own T_KT (1.3702, 1.9679, 2.6843). 70 runs, 129 million
+steps.
+
+| cell | fractions of its T_KT (g from the table) |
+|---|---|
+| K 1.5, eta 0.01 | 0.74 (0.28), 0.90 (0.47), 1.00 (0.67), 1.04 (0.81), 1.08 (1.01), 1.12 (1.21), 1.20 (1.36) |
+| K_b, eta 0.01 | 0.92 (0.49), 1.00 (0.67), 1.04 (0.80), 1.08 (1.00), 1.12 (1.19), 1.20 (1.36) |
+| K 3, eta 0.01 | 1.00 (0.66), 1.04 (0.79), 1.08 (0.97), 1.12 (1.15), 1.20 (1.35) |
+| K 1.5, eta 0.1 | 0.74, 0.90, 1.00, 1.04 |
+| K_b, eta 0.1 | 0.92, 1.00, 1.04 |
+| K 3, eta 0.1 | 1.02 (0.72), 1.06 (0.87) |
+| K_b, eta 0.01, floor arm | 1.12, 1.20 |
+| fixed twins, K 1.5, K_b, K 3 | 1.00, 1.04 |
+
+For comparison, the Bessel-gain budget rule on the same seeds (11.298, 11.301): K 1.5 lost 55% to 58% of its bonds
+at 0.90 with eta 0.01 and was mixed at 0.74 with eta 0.1; K_b lost 43% at 0.92 with eta 0.1 and was not whole at
+0.96 with eta 0.01; K 3 was whole to 1.02 with eta 0.01 and lost over 40% at 1.06.
+
+**The measure.** A bond is WEAK when its coupling is below half the budget's coupling. A cell is WHOLE when both
+seeds end with at most 0.01 of their bonds weak (last record and last-quarter mean), NOT WHOLE when both end with
+more, MIXED otherwise; a mixed cell fails a line that names it. 11.300 counted dead bonds (K below 1e-6). That
+measure does not fit this rule, under which a coupling at zero is not at rest and the write's noise does not
+vanish with the coupling; the dead share is stored as before.
+
+**Lines** (a development look: they are there to count hits and misses; nothing is claimed).
+- H-C0 every run has an output. H-C3 sum K^2 within 1e-9 of its start at every record.
+- Controls run by the driver before the lists, each bit for bit: H-C1 the static, plain and budget arms against
+  `form_budget.py`; H-C2 the scale control and its contrast; H-C4 `hebb` against `hebbfloor` where no coupling
+  comes near zero.
+- H-LOW15, K 1.5 at eta 0.01: whole at 0.74, 0.90 and 1.00.
+- H-EDGE, eta 0.01: K_b whole at 0.92 and 1.00, K 3 whole at 1.00; at 1.00 each budget's stiffness / T within the
+  larger of 0.05 and 5% of its fixed twin's.
+- H-PAST, eta 0.01: all three budgets whole at 1.04.
+- H-ABOVE, eta 0.01: all three budgets not whole at 1.20.
+- H-SAME, eta 0.01: each budget has an onset (the lowest of 1.00, 1.04, 1.08, 1.12, 1.20 that is not whole) and
+  no two budgets' onsets are more than one ladder step apart.
+- H-FAST, eta 0.1: K 1.5 whole at 0.74 and 0.90; K_b whole at 0.92.
+- H-PRICE: in every whole cell the r read off the state (1 / mean lam) is within 1% of 2 K / u from the table.
+No line: the cells at 1.08 and 1.12, the fast cells from 1.00 up, the floor arm, spreads, negative couplings, the
+time of the first weak bond, and for cells that are not whole the body (share, coupling, and the temperature as a
+fraction of the body's own edge).
+
+**My expectations, written before any run.**
+- The controls hold (I have seen them hold on the working copy; see below).
+- H-LOW15 holds (four chances in five). It is the sharpest line: g is 0.28 to 0.67 there, far from one, and the
+  Bessel-gain rule lost over half its bonds at 0.90. The doubt is the write's noise at this budget, whose
+  eta / K^2 is the largest of the three.
+- H-EDGE holds (four in five). H-PRICE holds (nine in ten).
+- H-PAST holds (three in five): g is 0.79 to 0.81; under the Bessel-gain rule slow learners were whole up to
+  g / s = 0.91 and split at 0.99.
+- H-ABOVE holds (three in four). The doubt: the lattice may leave the uniform state without any coupling falling
+  below half the budget's.
+- H-SAME holds (three in five).
+- H-FAST holds (three in four). Fast learners under the Bessel-gain rule were lost where g / s was 0.66 to 0.99;
+  here that would be g between 0.66 and 0.99, so I expect the fast cells at 1.00 and 1.02 (g 0.67 to 0.72) to be
+  whole more often than not, and those at 1.04 and 1.06 (0.80 to 0.87) to be mixed or not whole.
+- No line: at 1.08 (g within 0.03 of one) I expect at least one budget not whole or mixed; at 1.12 all three not
+  whole (two in three). Where a cell is not whole at 1.20 its weak share is between 0.35 and 0.6 (0.51 by the
+  construction above), a third or more of the weak bonds are negative in the `hebb` arm, and the body sits
+  between 0.75 and 0.92 of its own edge (0.84 by the construction).
+- Where whole, the spread of the couplings at K 3, 1.00, eta 0.01 is below the Bessel-gain rule's 1.5%
+  (11.301), because this rule is further from its threshold there; I expect 0.7% to 1.4%.
+
+**What would count against the pencil reading.** K 1.5 not whole at 0.90 or 1.00 with eta 0.01 (a budget
+threshold remains). The onsets of the three budgets more than one ladder step apart (the budget still matters
+beyond the rate). All three budgets whole at 1.20 with no change in their spread (g < 1 is not the condition).
+
+**What this can and cannot show.** One size, two seeds already used in this line of work, two dimensions, three
+budgets, two rates, runs of 600 learning times. If the lines hold: under the organism's own key rule the lattice
+stays whole at and just past its Kosterlitz-Thouless edge for 600 learning times at every budget tried, and the
+budget is not a free number (by the scale control it is not one even in principle). By item 3 that would be a
+long-lived state and not the best one: a run cannot tell "stable" from "metastable for longer than the run", and
+step 2 (longer runs, other sizes) is where that is looked at. It would not show that the whole lattice lives
+above its edge: the pencil says it gathers from about 1.08. It would leave the learning rate, in the form eta / K^2, and the
+temperature in units of the coupling, which is the fixed XY model's one number. It would not be the organism, and
+"the energy falls" (Lean) is not "the lattice stays whole". The windings are not counted correctly once couplings
+are negative.
+
+**Earlier work** (three Sonnet workers searched the Foundation repository, the parent corpus and the published
+literature; their readings, not checked by me beyond the files I already knew).
+- No stored run, script or theorem has this rule: a plain Hebbian write under a held sum K^2 on a lattice at a
+  temperature.
+- The budget idea is older than 11.295, which did not cite it: `docs/UNIFIED_FUNCTIONAL_CONSTRAINED_2026-07-02.md`
+  reads the cost K^2 / r as the soft form of a hard budget on sum K^2 with 1 / r as its multiplier (a proposal
+  marked as design; no run followed).
+- Nearest runs. The vortex test of 12 November had a Hebbian arm (constant gain, plain decay, no held total): it
+  kept its couplings at r 4.5, T 0.2 where the Bessel-gain rule went extinct (`research_2026-11-12/vortex_test.md`,
+  section 5.6). The July probe `docs/DYNK_MULTISTABILITY_2026-07-17.md` ran a bounded Hebbian write on a ring with
+  a medium and found it homogenised; its referee note says the cap confounds that. The parent corpus has Hebbian
+  growth under a per-node cap by rescaling (protein-folding experiment 12). None is at a temperature scan.
+- Published: adaptive Kuramoto networks with Hebbian rules break into clusters (Berner, Schoell and Yanchuk 2019
+  and later; all-to-all graphs, rules without a held total); Oja-type rules appear on spiking and FitzHugh-Nagumo
+  networks. The worker found no study of a held-total Hebbian rule on an XY lattice, of a Kosterlitz-Thouless
+  transition with annealed couplings under a constraint, or of vortices pinned in weak regions the dynamics
+  makes. The nearest standard theory is the constrained or compressible magnet (Fisher 1968; Larkin and Pikin 1969;
+  Bergman and Halperin 1976), cited from search summaries; the sources were not opened. The rule is Oja's (1982);
+  no novelty is claimed for it.
+
+**Seen before this registration.** 11.295 to 11.301 in full. The six controls on the working copy: their verdict
+lines (all hold), the last three lines of the control log cut to 80 characters (no dead bond in three short
+runs), "smallest coupling seen 1.044" for K 1.5 at 0.74 of its edge with eta 0.1 over 400 time units, and the
+largest move of a coupling in the scale control, 0.13. A smoke of the 70 jobs at L 8 and 60 time units, to see
+that the judge runs to its end (scratch `hebb/smoke/judge_smoke.txt`): every cell is whole at that size and
+length, its lines mean nothing, and I saw them; and a pass on altered copies of two smoke outputs to exercise the
+judge's branch for cells that are not whole. The fixed-lattice table (g, and the construction of item 3). A fourth
+worker (Opus) was asked for an independent derivation of the stability condition and for every way this
+expectation could fail; it had not returned when this entry was committed, and what it says is recorded in an
+addendum when it does.
+
+**When.** Now: the machine is free. Launch from this entry's commit with `d1302/launch.sh`. While the runs go I
+put part F into `BudgetRule.lean` (the pattern rate under the Hebbian gain, the scale statement, and that a
+coupling at zero moves at its gain; it compiles as a scratch file, three standard axioms to be confirmed in the
+library build).
