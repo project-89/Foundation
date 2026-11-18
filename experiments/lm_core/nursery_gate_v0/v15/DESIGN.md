@@ -33385,3 +33385,139 @@ time units: weak share as stored).
 **When.** Now: the machine is free after 11.302 and the registry generation of this night. Launch from this
 entry's commit with `d1304/launch.sh`. Step 3 (the organism's answer couplings under a fixed length, on the Gate)
 is designed while these runs go; its runs wait for this driver to end.
+
+## 11.305 THE ANSWER COUPLINGS AT A FIXED LENGTH, ON THE GATE (01:19, 2026-11-18): registration of a development test, before any of its runs. Step 3 of the three Michael approved: the lattice's budget rule brought back to the organism
+
+**Why.** 11.303: on the lattice, a plain Hebbian write under a held total is whole at its edge with no price and
+no budget threshold, and that rule is the one the organism's keys already follow (write, then rescale to a fixed
+length). The organism's answer couplings do not follow it. They are bounded by two devices with chosen numbers: a
+cap on each hidden unit's column to the mouth (`answer_bound` 2.0, in a soft form with an exponent of 2), and a cut
+on failure (a fraction 0.5). On 17 November I proposed to Michael, as step 3, "a fixed-length budget in place of the
+organism's cap and failure cut on its answer couplings, judged on the Gate", and they approved it.
+
+**What I found on reading the code and the notebook** (three Sonnet readers mapped the answer couplings, the Gate
+and the history; their reports are in `foundation-runs/research_2026-11-18/answer_budget/`; I read the code paths
+named below myself).
+- The cap and the cut do different jobs. The cap (11.214, 11.215) stops filler slots at depth from growing until
+  they capture the mouth; on the Gate's life it never acts (11.215: every life number equal to the uncapped
+  arm's). The cut frees a wrong answer; in the standing arm it reaches only registers the confidence does not
+  protect, and an established answer is not cut but cleared, when the evidence gate opens.
+- So a budget can stand in for the cap. It cannot by itself do what the gate's clearing does, which is an event and
+  not a price. What a budget can replace of the failure rule is its chosen fraction, and that is tested as its
+  own arms below. I say this plainly because my one-line proposal claimed more than the design can hold.
+- 11.215 left open whether a rescale after the write is physics: Lean showed the one-sided rescale is a projection
+  and no time slice of a flow (`SoftAnswerBound.lean`), and the soft form with an exponent was adopted in its
+  place. The two-sided rescale is different: `BudgetRule.write_then_rescale_hasDerivAt` shows it is, to first
+  order in the write, a step of the flow g - 2 lam K with the price lam read off the column and the write (Oja
+  1982), and `write_then_rescale_sq` that it holds the column's length exactly. Whether that settles the standing
+  of the rule is Michael's ruling, not this test's.
+- Nobody had tried a fixed total on the answers (the d1215 prior-art note lists it as unmeasured), and no test
+  compares bounding the answers with the failure cut.
+
+**The change** (`organism.py`, three options, all off by default; `studies/d1305_answer_length`).
+- `answer_bound_form` "length": after every learning write, each written unit whose mouth column is not zero
+  scales that column and its mirror row to exactly `answer_bound`, up as well as down. There is no separate trace:
+  the column is its own trace, so a write of size w turns a column by about w / 2 whatever its age. A column at
+  zero stays at zero until a write reaches it and then stands at full length in that one write's direction. The
+  failure cuts are untouched: they shorten a column, which stays short until its next rewarded write. The length
+  is 2.0, the column `MouthCapture.lean` certifies against capture; no new number.
+- `failure_cut` (None as built): the fraction of the physical failure rule as an option, so that it can be 0: an
+  answer is then never cut by a fraction.
+- `clear_form` (None as built) "whole": at the gate's opening the opened slot's whole column is set to zero.
+  As built, the "clearing" is the failure write at cut 1, and with the directional failure write of the standing
+  arm that removes only the produced action's component. Under a fixed length whatever is left would be raised to
+  full length by the next write. The Opus reviewer found this (below); the option is my answer to it.
+
+**The arms.** On the Gate (64 registers, width 64, parts life and controls, built as 11.235 built FCXP0KSE):
+
+| arm | answers | graded failure cut | the gate's opening |
+|---|---|---|---|
+| FCXP0KSE (the standing arm; reference) | cap 2.0, soft form, exponent 2 | 0.5 | removes the produced action's part |
+| FCXP0KSE_C0 | the same | 0 | the same |
+| FCXP0KOE | fixed length 2.0 | 0.5 | the same |
+| FCXP0KOE_C0 | fixed length 2.0 | 0 | the same |
+| FCXP0KOEW | fixed length 2.0 | 0.5 | clears the whole column |
+| FCXP0KOEW_C0 | fixed length 2.0 | 0 | clears the whole column |
+
+FCXP0KOEW_C0 is the arm in which a fixed length stands in place of both the cap and the cut's fraction: its
+answers are held by the length and by the gate's clearing alone. On the depth-16 probe where the cap was first
+seen to matter (11.215's smoke 3: seed 105, K 8, 48 per combination, 128 registers, certified): KS (smoke 3's own
+arm again), KO (the form "length") and KOW (that with the whole clear). Stored on that path: 0.435 without a cap,
+0.638 with the one-sided rescale, 0.664 with the soft form.
+
+**Stages** (`run_1305.sh`; it starts only after 11.304's driver has ended).
+- Stage 0: the reference arm's configuration must equal the stored one of 11.235; the static check
+  (`check_length.py`) must hold.
+- Stage A: the Gate for the six arms on the development seeds 101 to 104 (five workers), and the three depth
+  probes (one worker each). The driver then runs `judge_1305.py A` once.
+- Stage B: the Gate on the fresh seeds 2101 to 2108 (not used before; I searched the notebook) for the reference
+  arm and every arm that passed R1 to R5 on all four development seeds. I run `judge_1305.py B` once.
+
+**Lines** (a development test: they are there to count hits and misses; nothing is claimed; R1 to R5 are the Gate's
+own frozen criteria).
+- Y-C0 every output exists. Y-C1 INERT WHEN OFF: the reference arm gives 11.235's stored lives and controls on 101
+  to 104, every number. Y-C2 the same at depth: KS gives smoke 3's stored numbers. Y-C3 the whole clears counted
+  equal the gate's openings in the two arms that have them, and there are none elsewhere. If Y-C1 fails the
+  driver stops.
+- Y-LEN, Y-LENW: FCXP0KOE and FCXP0KOEW each pass R1 to R5 on 4 of 4 seeds. Y-KEEP, Y-KEEPW: that arm's means of A
+  after A, B after B, A after B, the new rule and the new rule after restart are each at least the reference's
+  minus 0.05.
+- Y-CUT0, Y-CUTW0, Y-REF0: FCXP0KOE_C0, FCXP0KOEW_C0 and FCXP0KSE_C0 each pass R1 to R5 on 4 of 4 seeds.
+- Y-DEPTH, Y-DEPTHW: KO's and KOW's evaluation is at least 0.578 (the line smoke 3 was read against), no filler
+  lit in any owner recall, the replay identical.
+- Stage B. Z-LEN, Z-LENW, Z-CUT0, Z-CUTW0, Z-REF0: the arm was carried and on each of R1 to R5 passes at least as
+  many of the eight fresh seeds as the reference arm (or "not carried"). Z-KEEP, Z-KEEPW as above.
+
+**The review** (one Opus reviewer on the change and the design, one Sonnet reviewer on the driver and the judge,
+before this registration; 294 thousand tokens; reports in `research_2026-11-18/answer_budget/`).
+- Inert when off: the Opus reviewer traced every path and found none that changes an existing arm.
+- It found that the gate's clearing does not zero a column in these arms (the option `clear_form` and its two arms
+  are the result), that `failure_cut` 0 missed the fallback cut taken when no cut was set (fixed), that two
+  settings were silently ignored (they now raise), that a counter overcounted (it now reads the column before the
+  write), and that my static check asserted less than it said (rewritten, with three probes applied by hand: the
+  graded cut, the fallback cut, a forced opening).
+- Its warnings, which stand: under a fixed length strength no longer says how often an answer was rewarded, and
+  one write gives as much drive as a hundred; a mature answer is no longer nearly frozen (under the soft cap a
+  column at 1.8 takes a fifth of each write; here every write turns it by w / 2), which is a risk for A after B;
+  every lit register that shares a rewarded write, spares and fillers among them, is raised to full length at
+  once (counter `answer_length_born`), which matters most at depth; a cut is undone at the unit's next write, so
+  only its turn lasts; an opening in one slot can be overwritten by the next slot's smaller cut when several
+  slots fail together (as built; the whole clear is not subject to it).
+- The Sonnet reviewer's findings on the driver are applied (guards for the folders the probe imports, the
+  snapshot's name kept, stage B skipped when nothing is carried).
+
+**My expectations, written before any run.**
+- Y-C1 holds (nine chances in ten). Y-C2 holds (four in five). Y-C3 holds (nine in ten).
+- Y-LENW holds (three in five) and Y-LEN holds (even odds). The standing arm is at the ceiling on these seeds
+  (every kept number 1.000), so the Gate can show harm here and not gain. The risks are the reviewer's: revision
+  after an opening that leaves a residue (Y-LEN), and A after B.
+- Y-KEEP, Y-KEEPW: as their arms.
+- Y-REF0, Y-CUT0, Y-CUTW0: even odds each. In the short lives I looked at, the cut almost always fell on columns
+  that were still zero, and an established answer was protected, so the fraction may do little that the Gate
+  can see.
+- Y-DEPTH and Y-DEPTHW hold (even odds each): the one-sided rescale reached 0.638 on this path, and the fixed
+  length differs from it by raising short columns, which helps the targets against the fillers and also raises
+  every lit bystander. One path, as smoke 3 was.
+- Stage B, for an arm that is carried: its line holds (three in five).
+
+**What would count against the idea.** Y-LEN failing: holding the answers at a fixed length as built harms the
+life the Gate measures. Y-DEPTH failing with the certificate intact: the fixed length does not do the cap's job
+at depth.
+
+**What this can and cannot show.** A development test on four seeds seen many times and eight fresh ones, one
+depth path. The Gate is at its ceiling for the standing arm, so a pass shows no harm, not an improvement; the
+depth probe is one path. It tests one way of holding a total (each unit's own column, as the keys and the cap do),
+not a total shared across units or the whole block. It does not run the depth ladder (the 32-back and 64-back
+probes take half a day each), so it cannot say the fixed length could replace the cap in the standing arm. It
+does not touch the evidence gate. Adoption of anything here is Michael's ruling.
+
+**Seen before this registration.** Short lives on the working copy, all on the development seed 101 with 8
+presentations per cue of set A and then 8 or 16 presentations of one cue with its rule changed (`check_length.py`
+in three versions, and one debug run): every arm holds its rule; the rewarded share over the 48 training trials
+was 0.854 for the fixed-length arms and 0.812 for the two with the cap; the largest column 2.000 against 0.750;
+after the change the fixed-length arms were rewarded on 7 of 16 and 2 of 8 trials, the cap arms on 9 of 16 and 1 of
+8; no opening of the gate occurred in any of them (the changed rule was met by a new register); the cuts of the
+training trials fell on columns still at zero. The twin tests of the default build in short form (cases a, d, e),
+run after each of the two patches: no difference. The judge on copies of 11.235's stored
+results under every arm's name, to see that it runs. 11.235's stored Gate (the reference: every kept number 1.000
+on 101 to 104) and smoke 3's numbers.

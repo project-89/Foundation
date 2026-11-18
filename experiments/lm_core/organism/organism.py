@@ -944,6 +944,31 @@ BOOST_SCOPES = ("lit", "own")
 #   is a projection, which merges states (no time slice of a flow). The gain slows every unit below the bound, by
 #   (||C[mouth, k]|| / kappa)^p, where the rescale leaves it untouched. Counters: answer_gain_stops (unit-writes made
 #   at gain 0) and answer_gain_cut (the summed 1 - g over unit-writes).
+#   "length" (11.305): WRITE, THEN RESCALE TO A FIXED LENGTH. After every learning write each written unit whose mouth
+#   column is not zero scales that column, and its mirror row, to exactly kappa: up as well as down. It is the keys'
+#   rule (key = KEY_LENGTH trace / |trace|) on the answers, without a separate trace: the column is its own trace, so
+#   a write of size w turns a column by about w / kappa whatever its age. BudgetRule.lean: write_then_rescale_sq (the
+#   step holds sum |C[mouth, k]|^2 = kappa^2 exactly) and write_then_rescale_hasDerivAt (for a column already at
+#   kappa it is, to first order in the write, the flow g - 2 lam K with lam = sum g K / 2 sum K^2, the price read off
+#   the column and the write; Oja 1982). Both are stated for real entries (a complex column of n entries is a real one
+#   of 2n). A write onto a column that is at zero or was cut is a jump to the sphere, not a step of that flow. The
+#   one-sided "rescale" is a projection (SoftAnswerBound.lean). A column at zero (never written, merged, freed) stays
+#   at zero until a write reaches it, and then stands at full length in that one write's direction: every lit
+#   register that takes any share of a rewarded write is raised at once (counter answer_length_born). The failure
+#   cuts are untouched: they shorten a column, which stays short until its next write and is then full again, so a
+#   cut's lasting effect is the turn it gives. The gate's clearing is the failure write at cut 1: with `failure_write`
+#   "directional" it removes the produced action's component and leaves the rest, which the next write then raises
+#   (see `clear_form`). Nothing is done to units that were not written. Counters: answer_lengths (unit-writes
+#   rescaled), answer_length_raised (those whose column was below kappa before the write), answer_length_born
+#   (those whose column was zero before it).
+# `clear_form` (11.305; None as built, `evidence` "physical"): what the gate's opening does to the slot it opens.
+#   None: nothing of its own (the failure write follows at cut 1). "whole": the slot's whole column to the mouth, and
+#   its mirror row, are set to zero at the opening, so that under the form "length" the first rewarded write after
+#   a changed rule stands alone. Counter: answers_cleared_whole.
+# `failure_cut` (11.305; None as built): the fraction FAILURE_CUT of the physical failure rule (`evidence` "physical":
+#   the cut of a register the confidence does not protect) as an option, so that it can be set to 0 (no graded cut:
+#   an answer is only ever cleared, when the gate opens) or to 1 (the directional cut removes the whole of the produced
+#   action's component). None keeps FAILURE_CUT. The clearing at the gate's opening does not use it.
 # `write_keys` (11.233; "all" as built): which of a home's couplings the learning write changes. "all": its couplings
 #   with the senses (its key rows), with the mouth (its answers) and inside itself. "none": the write's sensory part
 #   is dropped, so a key is changed only by the tuning window's trace. 11.230 measured the write's key part: a walk of
@@ -1360,6 +1385,8 @@ class Organism:
     write_keys = "all"
     pacemaker = None
     pacemaker_noise = True
+    failure_cut = None
+    clear_form = None
     _pacemaker = None
     _item_tuned = False
     _item_ep = False
@@ -1403,7 +1430,7 @@ class Organism:
                  phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False,
                  phase_bells=None, bias_line=None, line_race=None, cycle=None, answer_bound=None,
                  answer_bound_form="rescale", answer_bound_power=2, write_keys="all", pacemaker=None,
-                 pacemaker_noise=True):
+                 pacemaker_noise=True, failure_cut=None, clear_form=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1741,8 +1768,18 @@ class Organism:
         if answer_bound is not None and not float(answer_bound) > 0.0:
             raise ValueError("answer_bound must be None or a positive number (11.215)")
         self.answer_bound = None if answer_bound is None else float(answer_bound)   # `answer_bound` above (11.215)
-        if answer_bound_form not in ("rescale", "gain"):
-            raise ValueError("answer_bound_form must be 'rescale' or 'gain' (11.215)")
+        if answer_bound_form not in ("rescale", "gain", "length"):
+            raise ValueError("answer_bound_form must be 'rescale' or 'gain' (11.215) or 'length' (11.305)")
+        if answer_bound_form == "length" and answer_bound is None:
+            raise ValueError("answer_bound_form 'length' needs answer_bound, the length (11.305)")
+        if failure_cut is not None and not 0.0 <= float(failure_cut) <= 1.0:
+            raise ValueError("failure_cut must be None or a fraction between 0 and 1 (11.305)")
+        if clear_form not in (None, "whole"):
+            raise ValueError("clear_form must be None or 'whole' (11.305)")
+        if (failure_cut is not None or clear_form is not None) and evidence != "physical":
+            raise ValueError("failure_cut and clear_form act on the physical failure rule: evidence 'physical' (11.305)")
+        self.failure_cut = None if failure_cut is None else float(failure_cut)     # `failure_cut` above (11.305)
+        self.clear_form = clear_form                                                # `clear_form` above (11.305)
         if int(answer_bound_power) != answer_bound_power or int(answer_bound_power) < 1:
             raise ValueError("answer_bound_power must be a positive integer (11.215)")
         self.answer_bound_form = answer_bound_form                          # `answer_bound_form` above (11.215)
@@ -2406,10 +2443,12 @@ class Organism:
             getattr(self, "_hot", set()).discard(m)
         else:
             c_new, s_new = (1.0 - CONF_RATE * h) * c, SURPRISE_LEAK * s + c * (hp if self.place_judge == "all" else 1.0)
+            fraction = getattr(self, "failure_cut", None)                    # `failure_cut` above (11.305)
+            fraction = FAILURE_CUT if fraction is None else fraction
             if getattr(self, "protect", "graded") == "chance":
-                self._phys_cut = (0.0 if c >= PROTECT_ABOVE else FAILURE_CUT) * h
+                self._phys_cut = (0.0 if c >= PROTECT_ABOVE else fraction) * h
             else:
-                self._phys_cut = FAILURE_CUT * (1.0 - c) * h
+                self._phys_cut = fraction * (1.0 - c) * h
             if (self.context_weight > 0.0 and getattr(self, "context_mode", "drive") == "gain"
                     and getattr(self, "gain_split", "recruit") == "recruit"
                     and self._gain_match is not None and self._gain_mismatch(m) >= self.mismatch_bar):
@@ -2444,6 +2483,11 @@ class Organism:
                 self._phys_cut = 1.0
                 c_new, s_new = 0.0, 0.0
                 self.filing.count_event("phys_gate_opened")
+                if getattr(self, "clear_form", None) == "whole":     # `clear_form` above (11.305): the whole column
+                    opened, mouth = self.body.register_units(m), self._mouth_units
+                    self.body.C[np.ix_(opened, mouth)] = 0.0
+                    self.body.C[np.ix_(mouth, opened)] = 0.0
+                    self.filing.count_event("answers_cleared_whole")
                 if self._answer_young is not None:          # `avoid_scope` above (11.144): a changed rule
                     self._answer_young[m], self._held_action[m] = True, -1
                 if getattr(self, "explore_heat", 0.0) > 0.0:
@@ -2508,6 +2552,8 @@ class Organism:
         if getattr(self, "failure_credit", None) is not None:      # `failure_credit` above (11.160): the winner only
             targets = [self.current_register]
         cut = ANSWER_WEAKENING
+        if getattr(self, "failure_cut", None) is not None:   # `failure_cut` above (11.305): also where no cut was set
+            cut = self.failure_cut
         if getattr(self, "evidence", "cusum") == "physical" and getattr(self, "_phys_cut", None) is not None:
             cut = self._phys_cut
         elif self.failure_rule == "clear_when_open" and getattr(self, "_gate_opened", False):
@@ -4031,12 +4077,15 @@ class Organism:
             change = self._gain_answers(units, own, change)                # at each unit's own gain
         if getattr(self, "write_keys", "all") == "none":   # `write_keys` above (11.233): the sensory part is dropped
             visible = self._mouth_units
+        before = None
+        if bound is not None and getattr(self, "answer_bound_form", "rescale") == "length":   # 11.305: for the counters
+            before = np.linalg.norm(C[np.ix_(self._mouth_units, units)], axis=0)
         C[np.ix_(units, visible)] += change[np.ix_(own, visible)]
         C[np.ix_(visible, units)] += change[np.ix_(visible, own)]
         C[np.ix_(units, units)] += change[np.ix_(own, own)]
         enforce_coupling_rules_on(C, units, self.body.allowed_bonds)
         if bound is not None and not soft:
-            self._bound_answers(units)
+            self._bound_answers(units, before)
 
     def _gain_answers(self, units, own, change):
         """`answer_bound_form` "gain" above (11.215): a copy of `change` whose mouth part for each of `units` (its column
@@ -4054,13 +4103,28 @@ class Organism:
         stats["answer_gain_cut"] = stats.get("answer_gain_cut", 0.0) + float(np.sum(1.0 - g))
         return change
 
-    def _bound_answers(self, units):
+    def _bound_answers(self, units, before=None):
         """`answer_bound` above (11.215): each of `units` whose coupling column to the mouth is above the bound scales
         that column, and its mirror row, down to the bound (C stays Hermitian; the column's direction is kept)."""
         kappa = self.answer_bound
         C, mouth = self.body.C, self._mouth_units
         A = C[np.ix_(mouth, units)]                                   # (mouth, units): one column per unit
         norms = np.linalg.norm(A, axis=0)
+        if getattr(self, "answer_bound_form", "rescale") == "length":  # `answer_bound_form` "length" above (11.305)
+            held = norms > 0.0
+            if not np.any(held):
+                return
+            A = A * np.where(held, kappa / np.maximum(norms, 1e-300), 1.0)[None, :]
+            C[np.ix_(mouth, units)] = A
+            C[np.ix_(units, mouth)] = A.conj().T
+            stats = self.filing.stats
+            stats["answer_lengths"] = stats.get("answer_lengths", 0) + int(np.count_nonzero(held))
+            if before is not None:
+                stats["answer_length_raised"] = (stats.get("answer_length_raised", 0)
+                                                 + int(np.count_nonzero(held & (before < kappa * (1.0 - 1e-9)))))
+                stats["answer_length_born"] = (stats.get("answer_length_born", 0)
+                                               + int(np.count_nonzero(held & (before == 0.0))))
+            return
         over = norms > kappa
         if not np.any(over):
             return
