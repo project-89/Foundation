@@ -34523,3 +34523,70 @@ decisive). Two seeds. 2,400 learning times: "lasts" means lasts that long. Nothi
 
 **Workers.** One Opus reviewer (the registration and what its lines can mean) and one Sonnet checker (the
 instrument's code) read this while the jobs run. What I accept is written as an addendum before the judge is run.
+
+**Addendum to 11.312 (15:01, 2026-11-18): two reviewers' reports, read and answered before any run of this study started.**
+One Opus reviewer of the method and one Sonnet checker of the code (2 agents, 238,872 tokens, 11 minutes; reports
+in `foundation-runs/research_2026-11-18/planted_review/`). The checker: the band's geometry, the totals, the job
+lists (regenerated, byte for byte) and the settling are right; four problems in the judge and the runner, none
+turning a control, one turning a line (below). The registered files are not changed. A second script,
+`judge_planted_add.py`, gives the amended verdicts; it was tried on the toy outputs and on four stored runs of
+11.304 whose outcome is known. Both judges are run once. Where they differ I read by the amended one and report
+both.
+
+1. *The likeliest outcome had no line* (the reviewer's main point; accepted).
+   - I re-read 11.304's stored band runs after the report (side 24, floor arm, band parent of 20.4 rows, six
+     temperatures, two seeds). From 0.84 to 1.08 every band narrowed and then stopped (at 0.84 it closed); at 1.20,
+     where the parent was made, it stayed. None widened by more than half a row. At the end the rule's decay rate
+     2 lam, in units of 1 / 2T, was 1.136 to 1.172 in all twelve runs, whatever the temperature. At 1.00 both
+     seeds stopped at exactly 13 rows (a weak share of 0.271).
+   - The reviewer's reading: a row of sea at the band's edge joins the body as long as the rule's decay is below
+     that row's own response, about 1.16 / 2T. Narrowing raises the decay until the two meet. Nothing in this
+     makes an edge move outward.
+   - Its prediction: bands planted above a share of about 0.27 narrow to it and stop; bands planted below sit.
+     Side 48: 9, 15 and 23 stay, 33 and 41 end at 25 to 27. Side 96: 25 and 49 stay, 73 ends at 51 to 53. Side 24:
+     5 and 9 stay, 17 ends at 13. Every P-ONE line then prints FAILS, the word it also prints for closed bands.
+   - My note: this stop is the "body at 0.85 of its own edge" of 11.303 (share 0.271 at 1.00 is a body at K / T
+     1.282, 0.854 of the edge). It lies within half a percent of the time-stepped lattice's own best point in
+     11.310 (0.859). So a band that ends at the stop share does not tell a stall from a best width. Whether bands
+     planted below it move does.
+   - Added lines, with what I expect:
+
+| line | asks | I expect |
+|---|---|---|
+| P-WIDEN | some band planted at 9 rows or more at side 48 or 96 widens by 4 rows or more | 1 in 4 |
+| P-SIT | every band planted below a share of 0.26 at sides 48 and 96 (9, 15, 23; 25, 49 rows) stays within 2 rows of its plant throughout | 3 in 5 |
+| P-STALL | every band planted above a share of 0.30 (17; 33, 41; 73 rows) narrows and stops with a share of 0.25 to 0.29 and 2 lam x 2T of 1.12 to 1.19 | 1 in 2 |
+
+   - A failure of a P-ONE line is now named: closed, pinned (every band within 2 rows of its plant), one-way (no
+     band widened, some narrowed and stopped, the rest sat), or mixed.
+2. *NOT FINISHED.* One band creeping by a row would have set it. Amended: only if the spread of the widths fell
+   by 2 rows or more between three quarters of the run and its end. Widths are means over ten records, not single
+   records. The checker's point on the order of FAILS and NOT FINISHED is settled by this rule.
+3. *11.310's numbers.* "P-MAP96 and P-ONE24 say which of 11.310's three maps, if any, gives the width the rule
+   chooses" is withdrawn: it contradicts the first paragraph, and the stop share scaled to sides 48 and 96 (26
+   and 52 rows) lies inside both windows, so a hit chooses nothing. P-WIDTH48 and P-MAP96 are printed and read as
+   windows only. The judge's P-MAP96 window runs from 47 up to but not including 53; nothing from 53 to 55 is in
+   any window.
+4. *P-NARROW48.* The reviewer's toy estimate: the one-row band answers with about 0.42 against the rule's 0.46 at
+   side 48, so it is stable while its bonds are small; 1 in 4. My registered 3 in 5 stays on the record; having
+   read the estimate I would now say 2 in 5. "A wider band has no such site" was wrong: a wide band's edge row
+   gets nearly the same help from its own row.
+5. *The seed is the unit.* Every width of one seed, and its whole start, share one stream of noise. The ten bands
+   of side 48 are two replicates of five widths. Final widths are printed by seed.
+6. *Smaller amendments.* Closed: fewer than one row of weak bonds at the end (0.02 is nearly four rows at side
+   96). One band: rows a quarter weak or more count as the band's (a rough edge is not a broken band). Whole
+   starts are judged on the last quarter, with the largest share seen printed beside it (a patch that forms and
+   heals is not "gathered"). If a restart is ever needed, an output with a json and no npz is removed first.
+
+**How it will be read, amended** (replaces the list above).
+- Bands reach one share from both sides (a P-ONE line holds and P-WIDEN holds): the band has a share the rule
+  goes to. The gathered state lasted, with that share, at that side.
+- One-way (P-STALL and P-SIT hold, P-WIDEN fails): edges move inward only. A wide band narrows to the stop share;
+  any narrower band stays as planted. Then at the edge there is a whole range of states that last 2,400 learning
+  times, with the whole lattice at one end of it, and the lattice's state records how it was made. "Which is
+  higher" (11.310) would then not decide what the lattice does at this rate.
+- Bands of 9 rows and more close: the whole lattice is the lasting state there.
+- Whole starts gather (judged on the last quarter): the gathered state is the lasting one at that side.
+- In every case the sentence is about two streams of noise over 2,400 learning times: both starts persisted, or
+  did not. Which lasts longer is not decided. "A width of its own" is a share unless the rows agree at sides 48
+  and 96. "Keeps a band" does not include the 3-row plant.
