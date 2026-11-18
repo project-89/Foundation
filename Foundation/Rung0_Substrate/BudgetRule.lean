@@ -38,6 +38,17 @@ D. THE COST BUDGET WITH NOISE (ensemble form; rides `ThermalJointCoherenceAscent
        `T·σ + Σ η R₀(k)(μW′(k) − ⟨c⟩)²`). Reading (not a theorem here): a rest state has the Gibbs law and
        `⟨c_e⟩ = μ W′(k_e)` on every bond, which is the stationarity of `T·log Z_T(k)` on the surface of fixed total
        cost; that it is the maximum there is NOT proved.
+E. A PATTERN IN THE COUPLINGS OF A UNIFORM LATTICE (added after the looks of DESIGN 11.298 and 11.299, in which
+   both budget lattices lost bonds below their edge).
+   `sq_budget_pattern_rate`, `cost_budget_pattern_rate`   uniform lattice at coupling `k`, alignment `ū`; a pattern
+       `v` with `Σ v = 0` that the alignments answer with one factor `χ`. Under EITHER budget rule every bond's
+       drift moves, to first order, by `patternRate k ū χ · v_e`, `patternRate = R₀(k)(χ − ū(1/k − R₀′(k)/R₀(k)))`.
+       The common price does not move to first order (`sqPrice_line_hasDerivAt`, `costPriceLine_hasDerivAt`), so the
+       two rules have the same linear part about a uniform lattice.
+   `patternRate_neg_iff`   the pattern shrinks exactly when `k·χ/ū < 1 − k·R₀′(k)/R₀(k)`: the alignment's elasticity
+       below the elasticity of the plain rule's cost slope, the number that decides the plain rule's fold
+       (`SettledLattice.stable_iff_elasticity_lt`, `clrCostSlope_elasticity_eq`). Holding a total removes the uniform
+       mode and leaves the same condition to the patterns that keep the total.
 The priced (fixed `r`) counterparts already in the library: `JointCoherenceAscent.joint_coherence_ascent` (CLR gain,
 cost `clrCost r`), `ThermalJointCoherenceAscent.thermal_joint_coherence_ascent` and `thermal_joint_ascent_hebbian`
 (Hebbian gain, cost `k²/r`).
@@ -55,13 +66,20 @@ HONEST SCOPE (do not round up).
   driven by the ensemble alignment `⟨c⟩_q`, not by one noisy trajectory's `cos`. The lattice runs of 11.295 and 11.296
   are single trajectories on continuous phases with Langevin noise, a clip at zero and an Euler step; none of that is
   here. Positivity of the couplings and `Σ K² ≠ 0` are hypotheses.
-- Nothing here says a uniform lattice is STABLE under either rule (whether the coupling gathers onto a few bonds).
+- Part E is first order, about the uniform lattice, with the alignments given as differentiable functions of the
+  pattern's size that answer it with ONE factor `χ` (an eigen-pattern of the alignment's response; for a lattice,
+  the phases at their fixed-lattice statistics, i.e. slow learning). It is not a statement about a noisy run, about
+  which `χ` a lattice has, or about what happens once the pattern is large. In DESIGN 11.298 and 11.299 the lattices
+  lost bonds at 0.92 of the edge temperature, where this condition with the long-wavelength `χ` of the fixed-lattice
+  table still gives a shrinking pattern (`k·χ/ū = 0.49` against `0.57`).
 -/
 import Mathlib
 import Foundation.Meta
 import Foundation.Rung0_Substrate.CLR
 import Foundation.Rung0_Substrate.JointCoherenceAscent
 import Foundation.Rung0_Substrate.ThermalJointCoherenceAscent
+import Foundation.Rung0_Substrate.BesselDeriv
+import Foundation.Rung0_Substrate.JointCoherenceConvergence
 
 namespace Foundation.Rung0
 open Foundation.Meta
@@ -529,6 +547,206 @@ theorem thermal_cost_budget_ascent (η μ T : ℝ) (hη : 0 ≤ η) (hT : 0 < T)
 
 end Thermal
 
+/-! ### E. A pattern in the couplings of a uniform budget lattice: its first-order rate -/
+
+/-- The first-order rate of a zero-sum pattern in the couplings of a uniform lattice at coupling `k`, mean alignment
+`ū`, when the alignment answers the pattern with the factor `χ`: `R₀(k)·(χ − ū·(1/k − R₀′(k)/R₀(k)))`. -/
+noncomputable def patternRate (k ū χ : ℝ) : ℝ :=
+  Bessel.R0 k * (χ - ū * (1 / k - (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k) / Bessel.R0 k))
+
+theorem line_hasDerivAt (k ve : ℝ) : HasDerivAt (fun ε : ℝ => k + ε * ve) ve 0 := by
+  have h := ((hasDerivAt_id' (0 : ℝ)).mul_const ve).const_add k
+  exact h.congr_deriv (one_mul _)
+
+theorem R0_line_hasDerivAt (k ve : ℝ) (hk : 0 < k) :
+    HasDerivAt (fun ε : ℝ => Bessel.R0 (k + ε * ve))
+      ((1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k) * ve) 0 := by
+  have h' : HasDerivAt Bessel.R0 (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k) (k + (0 : ℝ) * ve) := by
+    have hk0 : k + (0 : ℝ) * ve = k := by simp
+    rw [hk0]
+    exact Bessel.hasDerivAt_R0 k hk.ne'
+  exact h'.comp (0 : ℝ) (line_hasDerivAt k ve)
+
+/-- One bond of a priced rule on the line `K(ε) = k + ε·v`: if the common price does not move to first order and
+sits at the uniform lattice's value, the bond's drift moves by `patternRate · v_e`. -/
+theorem priced_line_hasDerivAt (k ū χ ve : ℝ) (hk : 0 < k) (c p : ℝ → ℝ)
+    (hc : HasDerivAt c (χ * ve) 0) (hc0 : c 0 = ū)
+    (hp : HasDerivAt p 0 0) (hp0 : p 0 = Bessel.R0 k * ū / (2 * k)) :
+    HasDerivAt (fun ε : ℝ => c ε * Bessel.R0 (k + ε * ve) - 2 * p ε * (k + ε * ve))
+      (patternRate k ū χ * ve) 0 := by
+  have hR0 : Bessel.R0 k ≠ 0 := (JointCoherenceConvergence.R0_pos_of_pos k hk).ne'
+  have h := (hc.mul (R0_line_hasDerivAt k ve hk)).sub ((hp.const_mul (2 : ℝ)).mul (line_hasDerivAt k ve))
+  convert h using 1
+  simp only [hc0, hp0, zero_mul, add_zero, mul_zero]
+  unfold patternRate
+  field_simp
+  ring
+
+/-- The square budget's price does not move to first order along a zero-sum pattern. -/
+theorem sqPrice_line_hasDerivAt [Nonempty ι] (k ū χ : ℝ) (hk : 0 < k) (v : ι → ℝ) (hv : ∑ i, v i = 0)
+    (c : ι → ℝ → ℝ) (hc : ∀ i, HasDerivAt (c i) (χ * v i) 0) (hc0 : ∀ i, c i 0 = ū) :
+    HasDerivAt (fun ε : ℝ => sqPrice (fun i => c i ε * Bessel.R0 (k + ε * v i)) (fun i => k + ε * v i)) 0 0 := by
+  have hnum_i : ∀ i, HasDerivAt (fun ε : ℝ => c i ε * Bessel.R0 (k + ε * v i) * (k + ε * v i))
+      (v i * (χ * Bessel.R0 k * k + ū * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k) * k + ū * Bessel.R0 k)) 0 := by
+    intro i
+    have h := ((hc i).mul (R0_line_hasDerivAt k (v i) hk)).mul (line_hasDerivAt k (v i))
+    convert h using 1
+    simp only [Pi.mul_apply, hc0 i, zero_mul, add_zero]
+    ring
+  have hnum : HasDerivAt (fun ε : ℝ => ∑ i, c i ε * Bessel.R0 (k + ε * v i) * (k + ε * v i))
+      (∑ i, v i * (χ * Bessel.R0 k * k + ū * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k) * k + ū * Bessel.R0 k)) 0 := by
+    have := HasDerivAt.sum (u := Finset.univ) (fun i _ => hnum_i i)
+    convert this using 1
+    funext ε
+    simp
+  have hnum0 : ∑ i, v i * (χ * Bessel.R0 k * k + ū * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k) * k + ū * Bessel.R0 k) = 0 := by
+    rw [← Finset.sum_mul, hv, zero_mul]
+  have hsq_i : ∀ i, HasDerivAt (fun ε : ℝ => (k + ε * v i) ^ 2) (v i * (2 * k)) 0 := by
+    intro i
+    have h := (line_hasDerivAt k (v i)).mul (line_hasDerivAt k (v i))
+    convert h using 1
+    · funext ε
+      simp [pow_two]
+    · simp only [zero_mul, add_zero]
+      ring
+  have hden : HasDerivAt (fun ε : ℝ => 2 * ∑ i, (k + ε * v i) ^ 2) (2 * ∑ i, v i * (2 * k)) 0 := by
+    have := HasDerivAt.sum (u := Finset.univ) (fun i _ => hsq_i i)
+    have h2 := this.const_mul (2 : ℝ)
+    convert h2 using 1
+    funext ε
+    simp
+  have hden0 : 2 * ∑ i, v i * (2 * k) = 0 := by
+    rw [← Finset.sum_mul, hv, zero_mul, mul_zero]
+  have hne : 2 * ∑ i, (k + (0 : ℝ) * v i) ^ 2 ≠ 0 := by
+    simp only [zero_mul, add_zero]
+    have hpos : 0 < ∑ _i : ι, k ^ 2 := Finset.sum_pos (fun _ _ => by positivity) Finset.univ_nonempty
+    exact (mul_pos two_pos hpos).ne'
+  have h := hnum.div hden hne
+  rw [hnum0, hden0] at h
+  simp only [zero_mul, mul_zero, sub_zero, zero_div] at h
+  exact h
+
+/-- On the uniform lattice the square budget's price is `R₀(k)·ū / 2k`. -/
+theorem sqPrice_line_zero [Nonempty ι] (k ū : ℝ) (hk : 0 < k) (v : ι → ℝ) (c : ι → ℝ → ℝ) (hc0 : ∀ i, c i 0 = ū) :
+    sqPrice (fun i => c i 0 * Bessel.R0 (k + (0 : ℝ) * v i)) (fun i => k + (0 : ℝ) * v i)
+      = Bessel.R0 k * ū / (2 * k) := by
+  have hN : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  unfold sqPrice
+  simp only [hc0, zero_mul, add_zero, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  field_simp
+
+/-- **A PATTERN UNDER THE SQUARE BUDGET.** Uniform lattice at coupling `k > 0` with alignment `ū` on every bond; a
+pattern `v` with `Σ v = 0`; the alignments answer the pattern with one factor `χ` (`v` is an eigen-pattern of the
+alignment's response). Then every bond's drift under the square-budget rule moves, to first order, by
+`patternRate k ū χ · v_e`. -/
+theorem sq_budget_pattern_rate [Nonempty ι] (k ū χ : ℝ) (hk : 0 < k) (v : ι → ℝ) (hv : ∑ i, v i = 0)
+    (c : ι → ℝ → ℝ) (hc : ∀ i, HasDerivAt (c i) (χ * v i) 0) (hc0 : ∀ i, c i 0 = ū) (e : ι) :
+    HasDerivAt (fun ε : ℝ => sqDrift (fun i => c i ε * Bessel.R0 (k + ε * v i)) (fun i => k + ε * v i) e)
+      (patternRate k ū χ * v e) 0 :=
+  priced_line_hasDerivAt k ū χ (v e) hk (c e)
+    (fun ε => sqPrice (fun i => c i ε * Bessel.R0 (k + ε * v i)) (fun i => k + ε * v i))
+    (hc e) (hc0 e) (sqPrice_line_hasDerivAt k ū χ hk v hv c hc hc0) (sqPrice_line_zero k ū hk v c hc0)
+
+/-- The cost budget's price along the line `K(ε) = k + ε·v`. -/
+noncomputable def costPriceLine (k : ℝ) (v : ι → ℝ) (c : ι → ℝ → ℝ) (ε : ℝ) : ℝ :=
+  (∑ i, (k + ε * v i) * c i ε) / (2 * ∑ i, (k + ε * v i) ^ 2 / Bessel.R0 (k + ε * v i))
+
+/-- The cost budget's price does not move to first order along a zero-sum pattern. -/
+theorem costPriceLine_hasDerivAt [Nonempty ι] (k ū χ : ℝ) (hk : 0 < k) (v : ι → ℝ) (hv : ∑ i, v i = 0)
+    (c : ι → ℝ → ℝ) (hc : ∀ i, HasDerivAt (c i) (χ * v i) 0) (hc0 : ∀ i, c i 0 = ū) :
+    HasDerivAt (costPriceLine k v c) 0 0 := by
+  have hR0pos : 0 < Bessel.R0 k := JointCoherenceConvergence.R0_pos_of_pos k hk
+  have hnum_i : ∀ i, HasDerivAt (fun ε : ℝ => (k + ε * v i) * c i ε) (v i * (ū + k * χ)) 0 := by
+    intro i
+    have h := (line_hasDerivAt k (v i)).mul (hc i)
+    convert h using 1
+    simp only [hc0 i, zero_mul, add_zero]
+    ring
+  have hnum : HasDerivAt (fun ε : ℝ => ∑ i, (k + ε * v i) * c i ε) (∑ i, v i * (ū + k * χ)) 0 := by
+    have := HasDerivAt.sum (u := Finset.univ) (fun i _ => hnum_i i)
+    convert this using 1
+    funext ε
+    simp
+  have hnum0 : ∑ i, v i * (ū + k * χ) = 0 := by rw [← Finset.sum_mul, hv, zero_mul]
+  have hden_i : ∀ i, HasDerivAt (fun ε : ℝ => (k + ε * v i) ^ 2 / Bessel.R0 (k + ε * v i))
+      (v i * ((2 * k * Bessel.R0 k - k ^ 2 * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k)) / Bessel.R0 k ^ 2)) 0 := by
+    intro i
+    have hsq : HasDerivAt (fun ε : ℝ => (k + ε * v i) ^ 2) (v i * (2 * k)) 0 := by
+      have h := (line_hasDerivAt k (v i)).mul (line_hasDerivAt k (v i))
+      convert h using 1
+      · funext ε
+        simp [pow_two]
+      · simp only [zero_mul, add_zero]
+        ring
+    have hne : Bessel.R0 (k + (0 : ℝ) * v i) ≠ 0 := by
+      simp only [zero_mul, add_zero]
+      exact hR0pos.ne'
+    have h := hsq.div (R0_line_hasDerivAt k (v i) hk) hne
+    convert h using 1
+    simp only [zero_mul, add_zero]
+    field_simp
+  have hden : HasDerivAt (fun ε : ℝ => 2 * ∑ i, (k + ε * v i) ^ 2 / Bessel.R0 (k + ε * v i))
+      (2 * ∑ i, v i * ((2 * k * Bessel.R0 k - k ^ 2 * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k)) / Bessel.R0 k ^ 2)) 0 := by
+    have := HasDerivAt.sum (u := Finset.univ) (fun i _ => hden_i i)
+    have h2 := this.const_mul (2 : ℝ)
+    convert h2 using 1
+    funext ε
+    simp
+  have hden0 : 2 * ∑ i, v i * ((2 * k * Bessel.R0 k - k ^ 2 * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k)) / Bessel.R0 k ^ 2) = 0 := by
+    rw [← Finset.sum_mul, hv, zero_mul, mul_zero]
+  have hne : 2 * ∑ i, (k + (0 : ℝ) * v i) ^ 2 / Bessel.R0 (k + (0 : ℝ) * v i) ≠ 0 := by
+    simp only [zero_mul, add_zero]
+    have hpos : 0 < ∑ _i : ι, k ^ 2 / Bessel.R0 k :=
+      Finset.sum_pos (fun _ _ => div_pos (by positivity) hR0pos) Finset.univ_nonempty
+    exact (mul_pos two_pos hpos).ne'
+  have h := hnum.div hden hne
+  rw [hnum0, hden0] at h
+  simp only [zero_mul, mul_zero, sub_zero, zero_div] at h
+  exact h
+
+/-- On the uniform lattice the cost budget's price is the same number, `R₀(k)·ū / 2k`. -/
+theorem costPriceLine_zero [Nonempty ι] (k ū : ℝ) (hk : 0 < k) (v : ι → ℝ) (c : ι → ℝ → ℝ) (hc0 : ∀ i, c i 0 = ū) :
+    costPriceLine k v c 0 = Bessel.R0 k * ū / (2 * k) := by
+  have hN : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  have hR0 : Bessel.R0 k ≠ 0 := (JointCoherenceConvergence.R0_pos_of_pos k hk).ne'
+  unfold costPriceLine
+  simp only [hc0, zero_mul, add_zero, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  field_simp
+
+/-- **A PATTERN UNDER THE COST BUDGET: THE SAME RATE.** Same setting as `sq_budget_pattern_rate`, for the rule that
+holds `Σ W(k_e)`: every bond's drift moves, to first order, by the same `patternRate k ū χ · v_e`. So the two budget
+rules have the same linear part about a uniform lattice. -/
+theorem cost_budget_pattern_rate [Nonempty ι] (k ū χ : ℝ) (hk : 0 < k) (v : ι → ℝ) (hv : ∑ i, v i = 0)
+    (c : ι → ℝ → ℝ) (hc : ∀ i, HasDerivAt (c i) (χ * v i) 0) (hc0 : ∀ i, c i 0 = ū) (e : ι) :
+    HasDerivAt (fun ε : ℝ => c e ε * Bessel.R0 (k + ε * v e) - 2 * costPriceLine k v c ε * (k + ε * v e))
+      (patternRate k ū χ * v e) 0 :=
+  priced_line_hasDerivAt k ū χ (v e) hk (c e) (costPriceLine k v c)
+    (hc e) (hc0 e) (costPriceLine_hasDerivAt k ū χ hk v hv c hc hc0) (costPriceLine_zero k ū hk v c hc0)
+
+/-- **THE PATTERN SHRINKS EXACTLY WHEN THE ALIGNMENT'S ELASTICITY IS BELOW THE COST SLOPE'S.** With `ū > 0`:
+`patternRate < 0 ⟺ k·χ/ū < 1 − k·R₀′(k)/R₀(k)`. The right side is the elasticity of the plain rule's cost slope
+(`SettledLattice.clrCostSlope_elasticity_eq`), the same number that decides the plain rule's fold
+(`SettledLattice.stable_iff_elasticity_lt`), there for the uniform mode, here for a pattern that keeps the total. -/
+theorem patternRate_neg_iff (k ū χ : ℝ) (hk : 0 < k) (hū : 0 < ū) :
+    patternRate k ū χ < 0 ↔
+      k * χ / ū < 1 - k * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k) / Bessel.R0 k := by
+  have hR0pos : 0 < Bessel.R0 k := JointCoherenceConvergence.R0_pos_of_pos k hk
+  have hR0 : Bessel.R0 k ≠ 0 := hR0pos.ne'
+  have key : patternRate k ū χ = Bessel.R0 k * ū / k *
+      (k * χ / ū - (1 - k * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k) / Bessel.R0 k)) := by
+    unfold patternRate
+    field_simp
+  have hpos : 0 < Bessel.R0 k * ū / k := div_pos (mul_pos hR0pos hū) hk
+  rw [key]
+  constructor
+  · intro h
+    by_contra hcon
+    rw [not_lt] at hcon
+    have := mul_nonneg hpos.le (sub_nonneg.mpr hcon)
+    linarith
+  · intro h
+    exact mul_neg_of_pos_of_neg hpos (sub_neg.mpr h)
+
 def node_sq_rest_iff_plain_rest : NodeMeta :=
   { decl := ``sq_rest_iff_plain_rest, rung := 0, kind := .proven, root := .rooted,
     title := "SQUARE-BUDGET CLR (price λ = Σ R₀cK / 2ΣK², holds ΣK²): rests exactly where every bond rests under the plain bulk CLR with ONE common r = 1/λ (the budget picks which plain rest state; r is not given a value)",
@@ -569,9 +787,23 @@ def node_thermal_cost_budget_ascent : NodeMeta :=
     title := "COST-BUDGET CLR WITH NOISE (ensemble form, finite phase alphabet, detailed balance): Σ clrCost 1 (k) conserved and ⟨A⟩ + T·S non-decreasing, rate T·σ + Σ ηR₀(μW′ − ⟨c⟩)²; rest states are stationary points of T·log Z on the fixed-cost surface (reading; maximum not proved)",
     paper := "this file (BudgetRule.lean); rides ThermalJointCoherenceAscent.thermal_joint_dissipation; DESIGN 11.296" }
 
+def node_sq_budget_pattern_rate : NodeMeta :=
+  { decl := ``sq_budget_pattern_rate, rung := 0, kind := .proven, root := .rooted,
+    title := "A PATTERN UNDER THE SQUARE BUDGET: about a uniform lattice (coupling k, alignment ū), a zero-sum pattern v that the alignments answer with one factor χ moves every bond's drift, to first order, by R₀(k)(χ − ū(1/k − R₀′/R₀))·v_e; the price does not move to first order",
+    paper := "this file (BudgetRule.lean); DESIGN 11.299, 11.300" }
+
+def node_cost_budget_pattern_rate : NodeMeta :=
+  { decl := ``cost_budget_pattern_rate, rung := 0, kind := .proven, root := .rooted,
+    title := "A PATTERN UNDER THE COST BUDGET: THE SAME RATE as under the square budget; the two budget rules have the same linear part about a uniform lattice",
+    paper := "this file (BudgetRule.lean); DESIGN 11.299, 11.300" }
+
+def node_patternRate_neg_iff : NodeMeta :=
+  { decl := ``patternRate_neg_iff, rung := 0, kind := .proven, root := .rooted,
+    title := "THE PATTERN SHRINKS IFF THE ALIGNMENT'S ELASTICITY k·χ/ū IS BELOW THE COST SLOPE'S 1 − k·R₀′/R₀: the plain rule's fold condition, applied to a pattern that keeps the total (first order, slow learning; not a statement about a noisy run)",
+    paper := "this file (BudgetRule.lean); SettledLattice.stable_iff_elasticity_lt; DESIGN 11.299, 11.300" }
+
 end
 
 end BudgetRule
 
 end Foundation.Rung0
-

@@ -32819,3 +32819,26 @@ end: nothing dies at that size and length, its lines mean nothing, and I saw the
 
 **When.** Now: the machine is free after 11.296, the library build of this evening has finished, and the gate of
 tonight's commits comes after this look is read. Launch from this entry's commit with `d1300/launch.sh`.
+
+**Addendum to 11.299 (19:32, 2026-11-17): the linear step of the pencil condition is now Lean (part E of
+`BudgetRule.lean`), written while 11.300 runs and before any of its outputs was read.** Compiled alone against the
+built library (exit 0, no `sorry`; axioms propext, Classical.choice, Quot.sound), one thread, niced, beside the
+look's eight workers on a machine otherwise free.
+- `sq_budget_pattern_rate`, `cost_budget_pattern_rate`: uniform lattice at coupling k with alignment u on every
+  bond; a pattern v in the couplings with sum v = 0; the alignments answer the pattern with one factor chi. Under
+  EITHER budget rule every bond's drift moves, to first order, by R0(k) (chi - u (1/k - R0'(k)/R0(k))) v_e. The
+  common price does not move to first order under either rule (`sqPrice_line_hasDerivAt`,
+  `costPriceLine_hasDerivAt`) and has the same value on the uniform lattice. So "the two rules have the same linear
+  part about a uniform lattice", which 11.296 and the note to 11.298 used as pencil, is a theorem.
+- `patternRate_neg_iff`: with u > 0 the pattern shrinks exactly when k chi / u < 1 - k R0'(k)/R0(k). The right side
+  is the elasticity of the plain rule's cost slope (`SettledLattice.clrCostSlope_elasticity_eq`), the number that
+  decides the plain rule's fold (`stable_iff_elasticity_lt`). Holding a total removes the uniform mode and leaves
+  the same condition to the patterns that keep the total.
+- NOT in Lean, and not claimed: which chi a lattice has (the look uses the long-wavelength value from the
+  fixed-lattice table, and that the longest pattern has the largest chi is an argument from positive correlations,
+  not a theorem here); anything about a noisy run or a fast learner; what happens once the pattern is large. The
+  theorem is first order and takes the alignments as given differentiable functions of the pattern's size. In 11.298
+  and 11.299 the lattices lost bonds at 0.92 of the edge, where this condition with the table's chi still gives a
+  shrinking pattern (0.49 against 0.57). 11.300 asks whether slow learning closes that gap.
+- The file's header and scope notes are updated; three node records added (11 in the file). This evening's library
+  build predates part E; the file is built again with the rest before tonight's gate.
