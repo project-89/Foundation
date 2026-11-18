@@ -32842,3 +32842,98 @@ look's eight workers on a machine otherwise free.
   shrinking pattern (0.49 against 0.57). 11.300 asks whether slow learning closes that gap.
 - The file's header and scope notes are updated; three node records added (11 in the file). This evening's library
   build predates part E; the file is built again with the rest before tonight's gate.
+
+## 11.301 WHERE A BUDGET LATTICE BEGINS TO GATHER, READ (20:02, 2026-11-17; development, nothing claimed): every line holds. The onset moves with the budget in the order the pencil condition gives and moves up when the lattice learns more slowly. With a budget of 3 and a learning rate of 0.01 the lattice is whole at its own Kosterlitz-Thouless edge, with the fixed twin's stiffness, and has lost over 40% of its bonds at 1.06 of it
+
+**What was run.** 11.300 exactly as registered, from commit 2d3c4da1d (`d1300/launch.sh`): 64 runs of 11.295's
+`form_budget.py`, unchanged (the driver compared the file with the one 11.295 ran and repeated its two bit-for-bit
+controls, which held). The driver started at 19:25:32 and wrote "11.300 done: 64 of 64 outputs, 0 failed" at
+20:00:53. I ran the judge once, at 20:01:12 (`judge_onset.py`, unchanged since its registration; exit 0, nothing on
+the error stream). Its output is `studies/d1300_budget_onset/read/judge_onset.txt`. While the look ran I wrote and
+compiled part E of `BudgetRule.lean` (addendum to 11.299; five single-thread compiles beside the eight workers on a
+machine otherwise free); no output of the look was read before the judging.
+
+**The lines.**
+
+| line | asked | measured | result |
+|---|---|---|---|
+| O-C0, O-C3 | every run has an output; sum K^2 within 1e-9 at every record | 64 of 64; 58 of 58 | HOLD |
+| O-LOW | K 1.5, eta 0.1: whole at 0.60; not whole at 0.86, 0.92 | as asked (dead 0.56 to 0.62 at the two) | HOLDS |
+| O-HIGH | K 3, eta 0.1: whole at 0.85, 0.90; not whole at 1.02, 1.06 | as asked (dead 0.40 to 0.46 at the two) | HOLDS |
+| O-ORDER | eta 0.1: onset lower for K 1.5 than K_b, lower for K_b than K 3 | 0.74, 0.90, 1.02 of their own edges | HOLDS |
+| O-RATE | K_b, eta 0.01: whole at 0.88, 0.92; not whole at 1.00 | as asked (dead 0.49, 0.51 at 1.00) | HOLDS |
+| O-EDGE | K 3, eta 0.01: whole at 0.94, 0.98, 1.00; stiffness / T at 1.00 within 5% of the fixed twin's; not whole at 1.06 | whole at all three; 0.642 against 0.641; dead 0.43, 0.45 at 1.06 | HOLDS |
+| O-LOWSLOW | K 1.5, eta 0.01: whole at 0.74; not whole at 0.90 | as asked (dead 0.55, 0.58 at 0.90) | HOLDS |
+
+**Every cell** (W whole, N not whole, M mixed: one seed whole and one not; g / s by the pencil condition in brackets).
+
+| budget | eta 0.1 (6,000 units) | eta 0.03 (20,000) | eta 0.01 (60,000) | pencil onset |
+|---|---|---|---|---|
+| K 1.5 | 0.60 W (0.53), 0.68 W (0.66), 0.74 M (0.75), 0.80 N (0.91), 0.86 N (1.08), 0.92 N (1.33) | | 0.74 W (0.75), 0.80 W (0.91), 0.90 N (1.23) | 0.837 |
+| K_b 2.17 | 0.85 W (0.67), 0.88 W (0.75), 0.90 M (0.80), 0.92 N (0.86) | 0.88 W, 0.92 W, 0.96 N (0.99) | 0.88 W (0.75), 0.92 W (0.86), 0.96 N (0.99), 1.00 N (1.16) | 0.962 |
+| K 3 | 0.85 W (0.53), 0.90 W (0.62), 0.94 W (0.71), 0.98 W (0.84), 1.02 N (0.99), 1.06 N (1.20) | | 0.94 W (0.71), 0.98 W (0.84), 1.00 W (0.91), 1.02 W (0.99), 1.06 N (1.20) | 1.022 |
+
+K_b's cells at 0.85 and 0.92 with eta 0.1 are 11.295's runs. In the mixed cells one seed lost 40% of its bonds and
+the other none.
+
+**The lattice at its edge** (K 3, eta 0.01, two seeds, second-half means over 30,000 time units).
+
+| T / T_KT | dead | spread of K | alignment | stiffness / T | fixed twin | r read | 2K / (u R0) from the table |
+|---|---|---|---|---|---|---|---|
+| 0.94 | 0 | 1.1% | 0.716 | 0.764 | | 10.350 | 10.360 |
+| 0.98 | 0 | 1.3% | 0.698 | 0.682 | 0.691 | 10.618 | 10.627 |
+| 1.00 | 0 | 1.5% | 0.688 | 0.642 | 0.641 | 10.765 | 10.776 |
+| 1.02 | 0 | 1.8% | 0.678 | 0.594 | 0.601 | 10.925 | 10.937 |
+| 1.06 | 0.43, 0.45 | 25% | 0.694 | 0.353 | | 12.40 | 11.30 |
+
+2 / pi is 0.637. At 1.00 and 1.02 the lattice that learns is at and past the fixed lattice's edge, whole, with the
+fixed lattice's stiffness and alignment and with the price read off its own state within 0.1% of the table's.
+
+**What else the records show.**
+- Rate. At K_b and 0.88 of the edge, where all three rates are whole, the spread of the couplings is 4.6%, 2.4%
+  and 1.4% at eta 0.1, 0.03 and 0.01: ratios 0.53 and 0.30 to the fastest, against 0.55 and 0.32 for the square
+  root of the rate.
+- Where slow learners are lost, it is late. K_b at 0.96 with eta 0.01 (g / s = 0.99): the first bond is counted
+  dead at t = 45,600 in one seed and 21,750 in the other, of 60,000. K 3 at 1.06: 23,850 and 19,200.
+- Slow learning, all three budgets: whole wherever g / s is 0.91 or below (seven cells) and at one cell of 0.99
+  (K 3 at 1.02); not whole at the other cell of 0.99 (K_b at 0.96) and wherever g / s is 1.16 or above (four cells).
+  The ladder does not resolve the onset more finely than that: it lies between g / s = 0.91 and 1.16, with the two
+  cells at 0.99 split.
+- Fast learning (eta 0.1): the onset comes at g / s between 0.66 and 0.99 (K 1.5: mixed at 0.75; K_b: mixed at
+  0.80; K 3: whole at 0.84, lost at 0.99).
+- No coupling passed 8 (largest 4.46).
+
+**Against my expectations (11.300).**
+- Met: the controls; O-LOW, O-ORDER, O-HIGH; the onsets at eta 0.1 (K 1.5 first not whole at 0.74 or 0.80: 0.74;
+  K_b at 0.90 or 0.92 and whole at 0.88: 0.90; K 3 at 0.98 or 1.02: 1.02); O-RATE (I gave it two chances in three);
+  O-LOWSLOW; O-EDGE (even odds); K_b at 0.96 with eta 0.01 is not whole; K 1.5 at 0.80 with eta 0.01 is whole; the
+  spread at eta 0.01 is about a third of that at 0.1; the price within 1% (it is within 0.1%).
+- Missed: K 3 at 1.02 with eta 0.01 is whole (I said not whole, three chances in five). K_b at 0.92 with eta 0.03
+  is whole (I gave even odds to not whole). My sentence that at eta 0.1 the onsets fall "where g / s is 0.7 to 0.9"
+  is too narrow for K 3, whose lattice was whole at 0.84 and lost at 0.99.
+- Neither thing that would count against the pencil reading happened: the onset moved with the budget in the order
+  s(K) gives, and it moved up when the lattice learned ten times more slowly.
+
+**What this shows and what it does not** (development: one size, L 24; two seeds; two dimensions; one total, sum
+K^2; three budgets; runs of 600 learning times).
+- Shown at this size: a lattice whose couplings still learn, under a held total with a budget of 3, learning at
+  0.01, is whole for 60,000 time units at the fixed lattice's Kosterlitz-Thouless edge and 2% above it, with the
+  fixed lattice's stiffness, and reads its price off its own state. For comparison, with their limits. Under the
+  plain rule the uniform equation gives a living lattice at the edge only for r above about 9.5, and then within
+  1% of its death; no run was fine enough to show it (11.282, 11.294). The rule whose upkeep stiffens passed its
+  edge alive (11.292), with a cost function chosen for the purpose. Here the rule keeps the plain form and the
+  price is not chosen.
+- Shown at this size: tonight's failure (11.298, 11.299) had two parts. One is the budget: at K_b = 2.17 the
+  condition g < s fails at 0.96 of the edge, before the edge. The other is the rate: at eta 0.1 the lattice lost
+  bonds 4% to 10% below where slow learners do.
+- Not shown: that the lattice stays whole for longer than 60,000 units at 1.00 or 1.02 (g / s = 0.91 and 0.99).
+  Where g / s is near one the loss came late in the run.
+- Not shown: life above the edge. At 1.06 the lattice has given up over 40% of its bonds, and the pencil condition
+  says no budget keeps a uniform lattice whole beyond about 1.08 of its edge.
+- Not removed: a free number. The budget must exceed about 2.6 (pencil; where s(K) meets g at the edge), in units
+  where the rule's Bessel term takes its temperature as one, and the learning must be slow. r is no longer chosen;
+  the budget and the rate are.
+- Not shown: the cost total at these budgets and rates (not run; part E of `BudgetRule.lean` says the linear part
+  is the same), other sizes, three dimensions, the organism.
+- The pencil condition's linear step is Lean (part E). That the table's long-wavelength response is the right chi,
+  and the whole of the noisy, fast-learning side, are not.
