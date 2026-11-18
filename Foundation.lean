@@ -385,4 +385,5 @@ import Foundation.Rung0_Substrate.BandWindow
 import Foundation.Rung0_Substrate.SettledLattice
 import Foundation.Rung0_Substrate.BudgetRule
 import Foundation.Rung0_Substrate.AnswerStiffness
+import Foundation.Rung0_Substrate.DropletThreshold
 import Foundation.FrozenRootFlags

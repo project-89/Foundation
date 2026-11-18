@@ -33858,3 +33858,31 @@ where a band would stay, which is what happened at 0.92. Better:
   compare T log Z of the whole lattice and of the banded one on FIXED lattices by integrating the energy over
   temperature, sides 24 to 128, 0.92 to 1.00; calibrate on side 24 at 1.04 and 1.08, where the answer is known.
 - A larger side at 1.00 needs at least eight seeds and four times the base length, and 0.96 and 0.98 beside it.
+
+**Addendum to 11.306 (04:49, 2026-11-18): the size law of the explanation that was not excluded, as Lean and pencil.**
+`Foundation/Rung0_Substrate/DropletThreshold.lean` (new; nine theorems and a definition, standard axioms, no sorry,
+single-file compile clean; library build and registry owed). Published mathematics (Biskup, Chayes and Kotecky
+2002), the algebra only, flagged as mathematics.
+- `no_droplet`, `droplet_pays`: an excess of a conserved quantity can be spread out (cost Delta (1 - s)^2 for the
+  share s that is gathered) or put into one droplet (cost of its boundary, sqrt(s)). Below Delta (4/3) sqrt(2/3) = 1
+  no droplet of any share is cheaper than spreading; above it a droplet holding two thirds of the excess is.
+- `uniform_cheapest`, `droplet_cheaper`, `threshold_scaling`: in a box of side L the threshold is at
+  8 kappa^2 delta^3 L^2 = 27 tau^2 (delta the excess per site, tau the boundary's cost, kappa the stiffness of the
+  spread-out state), so the excess per site a box holds before a droplet pays falls as L^(-2/3).
+- `resting_droplet_needs`, `cheaper_in_larger_box`: a droplet can rest at all (the cost is level in its share) only
+  from Delta (8/3) sqrt(1/3) = 1, which is Delta = 0.65 against 0.92 for the cheaper state. Delta grows in
+  proportion to the side at a fixed excess per site. So where a droplet can rest in one box, it is the cheaper
+  state in any box more than sqrt(2) times larger.
+
+It is NOT shown that the learning lattice is such a system. That needs a function the rule climbs (part G has one
+in ensemble form, for slow learning), a boundary that costs the same in every direction (the bands above move in
+whole rows, so not at these sides), and the two numbers tau and kappa.
+
+*Pencil, a use of it and not a result.* At side 24 and 1.00 the holes parent kept its holes, level over the second
+half of the run (0.161 and 0.160 weak). If those holes are a resting droplet of this kind, `cheaper_in_larger_box`
+says that at 1.00 every side above 34 has a gathered state cheaper than the whole one, whatever the infinite
+lattice's boundary is: the whole lattices of sides 48 and 64 at 1.00 would then be long-lived and not lasting. The
+"if" carries the weight: it needs the three things listed above, and holes of side 24 are a few sites across,
+where a leading-order boundary cost is a rough thing. In the other direction the holes closed at 0.92, so at side
+24 a droplet cannot rest there; that says nothing about larger sides. This is the reason to run the banded test or
+the T log Z comparison at side 48, not a substitute for either.
