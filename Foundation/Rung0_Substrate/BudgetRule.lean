@@ -49,6 +49,14 @@ E. A PATTERN IN THE COUPLINGS OF A UNIFORM LATTICE (added after the looks of DES
        below the elasticity of the plain rule's cost slope, the number that decides the plain rule's fold
        (`SettledLattice.stable_iff_elasticity_lt`, `clrCostSlope_elasticity_eq`). Holding a total removes the uniform
        mode and leaves the same condition to the patterns that keep the total.
+F. THE PLAIN HEBBIAN GAIN UNDER THE SQUARE BUDGET (DESIGN 11.302: the rule `K̇_e = η[cos Δφ_e − 2λK_e]`, Oja's rule on
+   the bonds; part C has its energy statement).
+   `hebb_budget_pattern_rate`, `hebb_pattern_neg_iff`   part E's argument with `R₀` replaced by one: the pattern's
+       rate is `(χ − ū/k)·v_e`, and it shrinks exactly when `k·χ/ū < 1`. The bound does not depend on the coupling,
+       so no budget is singled out (under the Bessel gain the bound `1 − k·R₀′/R₀` is 0.38 at `k = 1.5`, 0.73 at 3).
+   `sqPrice_smul`, `sqDrift_smul`, `phaseGrad_smul`, `hebbian_budget_no_scale`   a common factor on the couplings
+       leaves the Hebbian budget drift unchanged and multiplies the Kuramoto force: the lattice has no scale.
+   `sqDrift_of_coupling_zero`   a coupling at zero moves at its gain (not at rest under the Hebbian gain).
 The priced (fixed `r`) counterparts already in the library: `JointCoherenceAscent.joint_coherence_ascent` (CLR gain,
 cost `clrCost r`), `ThermalJointCoherenceAscent.thermal_joint_coherence_ascent` and `thermal_joint_ascent_hebbian`
 (Hebbian gain, cost `k²/r`).
@@ -73,6 +81,13 @@ HONEST SCOPE (do not round up).
   three theorems of part E are stated over this file's own `sqDrift`, explicit rule expressions and `patternRate`;
   `sqDrift_eq_clrDrift` is the rooting lemma, but the registry's gate follows definitions and its list of spine
   objects, and adding `sqDrift` to that list is not mine to do.
+- Part F has part E's limits (first order, one factor `χ`, slow learning). It does NOT say the uniform lattice is
+  the best state where the pattern shrinks: by the common-tangent construction on the fixed lattice's table (pencil,
+  DESIGN 11.302) the whole lattice has the largest `T·log Z` on the sphere only below about 0.84 of its
+  Kosterlitz-Thouless temperature and is metastable from there to where `k·χ/ū` reaches one (about 1.08). The scale
+  statement is for the deterministic drift and force; noise and the Euler step are in the run's control, not here.
+  Root flags of part F: `hebbian_budget_no_scale` is rooted (`JointCoherenceAscent.phaseGrad`); the two pattern
+  theorems are unrooted like part E's; `sqDrift_of_coupling_zero` is mathematics.
 - Part E is first order, about the uniform lattice, with the alignments given as differentiable functions of the
   pattern's size that answer it with ONE factor `χ` (an eigen-pattern of the alignment's response; for a lattice,
   the phases at their fixed-lattice statistics, i.e. slow learning). It is not a statement about a noisy run, about
@@ -765,6 +780,133 @@ theorem patternRate_neg_iff (k ū χ : ℝ) (hk : 0 < k) (hū : 0 < ū) :
   · intro h
     exact mul_neg_of_pos_of_neg hpos (sub_neg.mpr h)
 
+/-! ### F. The plain Hebbian gain under the square budget: its pattern rate, no scale, no rest at zero -/
+
+/-- The Hebbian price does not move to first order along a zero-sum pattern. -/
+theorem hebbPrice_line_hasDerivAt [Nonempty ι] (k ū χ : ℝ) (hk : 0 < k) (v : ι → ℝ) (hv : ∑ i, v i = 0)
+    (c : ι → ℝ → ℝ) (hc : ∀ i, HasDerivAt (c i) (χ * v i) 0) (hc0 : ∀ i, c i 0 = ū) :
+    HasDerivAt (fun ε : ℝ => sqPrice (fun i => c i ε) (fun i => k + ε * v i)) 0 0 := by
+  have hnum_i : ∀ i, HasDerivAt (fun ε : ℝ => c i ε * (k + ε * v i)) (v i * (χ * k + ū)) 0 := by
+    intro i
+    have h := (hc i).mul (line_hasDerivAt k (v i))
+    convert h using 1
+    simp only [hc0 i, zero_mul, add_zero]
+    ring
+  have hnum : HasDerivAt (fun ε : ℝ => ∑ i, c i ε * (k + ε * v i)) (∑ i, v i * (χ * k + ū)) 0 := by
+    have := HasDerivAt.sum (u := Finset.univ) (fun i _ => hnum_i i)
+    convert this using 1
+    funext ε
+    simp
+  have hnum0 : ∑ i, v i * (χ * k + ū) = 0 := by
+    rw [← Finset.sum_mul, hv, zero_mul]
+  have hsq_i : ∀ i, HasDerivAt (fun ε : ℝ => (k + ε * v i) ^ 2) (v i * (2 * k)) 0 := by
+    intro i
+    have h := (line_hasDerivAt k (v i)).mul (line_hasDerivAt k (v i))
+    convert h using 1
+    · funext ε
+      simp [pow_two]
+    · simp only [zero_mul, add_zero]
+      ring
+  have hden : HasDerivAt (fun ε : ℝ => 2 * ∑ i, (k + ε * v i) ^ 2) (2 * ∑ i, v i * (2 * k)) 0 := by
+    have := HasDerivAt.sum (u := Finset.univ) (fun i _ => hsq_i i)
+    have h2 := this.const_mul (2 : ℝ)
+    convert h2 using 1
+    funext ε
+    simp
+  have hden0 : 2 * ∑ i, v i * (2 * k) = 0 := by
+    rw [← Finset.sum_mul, hv, zero_mul, mul_zero]
+  have hne : 2 * ∑ i, (k + (0 : ℝ) * v i) ^ 2 ≠ 0 := by
+    simp only [zero_mul, add_zero]
+    have hpos : 0 < ∑ _i : ι, k ^ 2 := Finset.sum_pos (fun _ _ => by positivity) Finset.univ_nonempty
+    exact (mul_pos two_pos hpos).ne'
+  have h := hnum.div hden hne
+  rw [hnum0, hden0] at h
+  simp only [zero_mul, mul_zero, sub_zero, zero_div] at h
+  exact h
+
+/-- On the uniform lattice the Hebbian price is `ū / 2k`. -/
+theorem hebbPrice_line_zero [Nonempty ι] (k ū : ℝ) (hk : 0 < k) (v : ι → ℝ) (c : ι → ℝ → ℝ) (hc0 : ∀ i, c i 0 = ū) :
+    sqPrice (fun i => c i 0) (fun i => k + (0 : ℝ) * v i) = ū / (2 * k) := by
+  have hN : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  unfold sqPrice
+  simp only [hc0, zero_mul, add_zero, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  field_simp
+
+/-- **A PATTERN UNDER THE HEBBIAN SQUARE BUDGET.** Uniform lattice at coupling `k > 0` with alignment `ū` on every
+bond; a pattern `v` with `Σ v = 0`; the alignments answer the pattern with one factor `χ`. Under the rule
+`K̇_e = c_e − 2λK_e` (the gain is the alignment itself, no Bessel factor) every bond's drift moves, to first order, by
+`(χ − ū/k) · v_e`. It is `patternRate` (part E) with `R₀` replaced by one. -/
+theorem hebb_budget_pattern_rate [Nonempty ι] (k ū χ : ℝ) (hk : 0 < k) (v : ι → ℝ) (hv : ∑ i, v i = 0)
+    (c : ι → ℝ → ℝ) (hc : ∀ i, HasDerivAt (c i) (χ * v i) 0) (hc0 : ∀ i, c i 0 = ū) (e : ι) :
+    HasDerivAt (fun ε : ℝ => sqDrift (fun i => c i ε) (fun i => k + ε * v i) e) ((χ - ū / k) * v e) 0 := by
+  have hp := hebbPrice_line_hasDerivAt k ū χ hk v hv c hc hc0
+  have hp0 : sqPrice (fun i => c i 0) (fun _ : ι => k) = ū / (2 * k) := by
+    have := hebbPrice_line_zero k ū hk v c hc0
+    simpa using this
+  have h := (hc e).sub ((hp.const_mul (2 : ℝ)).mul (line_hasDerivAt k (v e)))
+  convert h using 1
+  simp only [zero_mul, add_zero, mul_zero]
+  rw [hp0]
+  field_simp
+  ring
+
+/-- **UNDER THE HEBBIAN GAIN THE PATTERN SHRINKS EXACTLY WHEN THE ALIGNMENT'S ELASTICITY IS BELOW ONE**, at every
+coupling: `χ − ū/k < 0 ↔ k·χ/ū < 1`. Under the CLR's Bessel gain the bound is the cost slope's elasticity, which
+depends on `k` (`patternRate_neg_iff`); here no coupling is singled out. -/
+theorem hebb_pattern_neg_iff (k ū χ : ℝ) (hk : 0 < k) (hū : 0 < ū) :
+    χ - ū / k < 0 ↔ k * χ / ū < 1 := by
+  rw [div_lt_one hū, sub_neg, lt_div_iff₀ hk, mul_comm]
+
+/-- A common factor on the couplings divides the price by it. -/
+theorem sqPrice_smul (g K : ι → ℝ) (a : ℝ) (ha : a ≠ 0) :
+    sqPrice g (fun i => a * K i) = sqPrice g K / a := by
+  unfold sqPrice
+  have h1 : ∑ e, g e * (a * K e) = a * ∑ e, g e * K e := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun e _ => by ring
+  have h2 : ∑ e, (a * K e) ^ 2 = a ^ 2 * ∑ e, K e ^ 2 := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun e _ => by ring
+  rw [h1, h2]
+  by_cases hS : ∑ e, K e ^ 2 = 0
+  · simp [hS]
+  · field_simp
+
+/-- **THE SQUARE-BUDGET DRIFT AT FIXED GAINS HAS NO SCALE**: a common factor `a ≠ 0` on every coupling leaves every
+bond's drift unchanged. With the Hebbian gain (the alignments, which depend on the phases alone) this is the whole
+rule, so `(K, T, η)` and `(aK, aT, a²η)` are one lattice on a clock `a` times faster (the Kuramoto force is linear in
+the couplings, `phaseGrad_smul`). With the CLR's gain `c_e R₀(K_e)` the gains themselves change with `a`. -/
+theorem sqDrift_smul (g K : ι → ℝ) (a : ℝ) (ha : a ≠ 0) (e : ι) :
+    sqDrift g (fun i => a * K i) e = sqDrift g K e := by
+  unfold sqDrift
+  rw [sqPrice_smul g K a ha]
+  field_simp
+
+/-- **A coupling at zero moves at its gain**: under the Hebbian gain a dead bond between aligned neighbours grows
+back (`c_e > 0`); under the CLR's gain `c_e R₀(K_e)` it is at rest, since `R₀(0) = 0`. -/
+theorem sqDrift_of_coupling_zero (g K : ι → ℝ) (e : ι) (h : K e = 0) : sqDrift g K e = g e := by
+  unfold sqDrift
+  rw [h]
+  ring
+
+/-- The Kuramoto force is linear in the couplings. -/
+theorem phaseGrad_smul (g : BondGraph n m) (φ : Fin n → ℝ) (k : Fin m → ℝ) (a : ℝ) (i : Fin n) :
+    phaseGrad g φ (fun e => a * k e) i = a * phaseGrad g φ k i := by
+  unfold phaseGrad
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun e _ => by ring
+
+/-- **THE HEBBIAN BUDGET LATTICE HAS NO SCALE OF ITS OWN.** On a bond graph, a common factor `a ≠ 0` on every
+coupling multiplies the Kuramoto force on every phase by `a` and leaves every bond's drift under the Hebbian
+square-budget rule (gain `cos Δφ_e`) unchanged. So `(K, T, η)` and `(aK, aT, a²η)` are the same lattice on a clock
+`a` times faster, and the budget is not a parameter beside `K/T` and `η/K²`. (The noise and the time step are not in
+this statement; the lattice run of DESIGN 11.302, control H-C2, shows the full step bit for bit for `a = 2`.) -/
+theorem hebbian_budget_no_scale (g : BondGraph n m) (φ : Fin n → ℝ) (k : Fin m → ℝ) (a : ℝ) (ha : a ≠ 0) :
+    (∀ i, phaseGrad g φ (fun e => a * k e) i = a * phaseGrad g φ k i) ∧
+      ∀ e, sqDrift (fun e => Real.cos (bondDiff g φ e)) (fun e => a * k e) e
+        = sqDrift (fun e => Real.cos (bondDiff g φ e)) k e :=
+  ⟨fun i => phaseGrad_smul g φ k a i, fun e => sqDrift_smul _ k a ha e⟩
+
 def node_sq_rest_iff_plain_rest : NodeMeta :=
   { decl := ``sq_rest_iff_plain_rest, rung := 0, kind := .proven, root := .rooted,
     title := "SQUARE-BUDGET CLR (price λ = Σ R₀cK / 2ΣK², holds ΣK²): rests exactly where every bond rests under the plain bulk CLR with ONE common r = 1/λ (the budget picks which plain rest state; r is not given a value)",
@@ -824,6 +966,26 @@ def node_patternRate_neg_iff : NodeMeta :=
   { decl := ``patternRate_neg_iff, rung := 0, kind := .proven, root := .unrooted,
     title := "THE PATTERN SHRINKS IFF THE ALIGNMENT'S ELASTICITY k·χ/ū IS BELOW THE COST SLOPE'S 1 − k·R₀′/R₀: the plain rule's fold condition, applied to a pattern that keeps the total (first order, slow learning; not a statement about a noisy run)",
     paper := "this file (BudgetRule.lean); SettledLattice.stable_iff_elasticity_lt; DESIGN 11.299, 11.300" }
+
+def node_hebb_budget_pattern_rate : NodeMeta :=
+  { decl := ``hebb_budget_pattern_rate, rung := 0, kind := .proven, root := .unrooted,
+    title := "A PATTERN UNDER THE HEBBIAN SQUARE BUDGET (gain = the alignment, no Bessel factor): about a uniform lattice a zero-sum pattern v that the alignments answer with one factor χ moves every bond's drift, to first order, by (χ − ū/k)·v_e; the price does not move to first order",
+    paper := "this file (BudgetRule.lean); DESIGN 11.302" }
+
+def node_hebb_pattern_neg_iff : NodeMeta :=
+  { decl := ``hebb_pattern_neg_iff, rung := 0, kind := .proven, root := .unrooted,
+    title := "UNDER THE HEBBIAN GAIN THE PATTERN SHRINKS IFF THE ALIGNMENT'S ELASTICITY k·χ/ū IS BELOW ONE, at every coupling: no budget is singled out (the CLR's bound 1 − k·R₀′/R₀ depends on k); first order, slow learning, not a statement about a noisy run or about metastability",
+    paper := "this file (BudgetRule.lean); patternRate_neg_iff; DESIGN 11.302" }
+
+def node_hebbian_budget_no_scale : NodeMeta :=
+  { decl := ``hebbian_budget_no_scale, rung := 0, kind := .proven, root := .rooted,
+    title := "THE HEBBIAN BUDGET LATTICE HAS NO SCALE: a common factor a on the couplings multiplies the Kuramoto force by a and leaves every bond's Hebbian square-budget drift unchanged, so (K, T, η) and (aK, aT, a²η) are one lattice on a faster clock (deterministic part; the full noisy step is shown bit for bit in DESIGN 11.302, a = 2)",
+    paper := "this file (BudgetRule.lean); DESIGN 11.302 control H-C2" }
+
+def node_sqDrift_of_coupling_zero : NodeMeta :=
+  { decl := ``sqDrift_of_coupling_zero, rung := 0, kind := .proven, root := .mathematics,
+    title := "A COUPLING AT ZERO MOVES AT ITS GAIN under the square budget: with the Hebbian gain a bond at zero between aligned neighbours grows back; with the CLR's gain c·R₀(K) it is at rest (R₀(0) = 0)",
+    paper := "this file (BudgetRule.lean); DESIGN 11.302" }
 
 end
 

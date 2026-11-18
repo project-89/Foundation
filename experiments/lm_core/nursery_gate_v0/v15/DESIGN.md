@@ -33151,3 +33151,124 @@ It is a worker's reading; I have checked only what is marked.
   cells' stiffness is printed, no line); dependence on the start; and an error of one or two percent on 1.08
   from the table's derivative.
 The four workers used 617 thousand tokens in all (three Sonnet, one Opus), in 26 minutes.
+
+## 11.303 THE HEBBIAN BUDGET LATTICE, READ (00:31, 2026-11-18; development, nothing claimed): every line holds. Under the organism's key rule the lattice that learns slowly is whole at its Kosterlitz-Thouless edge and up to 1.08 of it at all three budgets, with one onset for all three; above it the lattice gathers into a body of strong bonds and a sea of weak ones
+
+**What was run.** 11.302 exactly as registered, from commit a6bab253d (`d1302/launch.sh`). The driver started at
+00:07:52 on 18 November; the six bit-for-bit controls held on the snapshot; it wrote "11.302 done: 70 of 70
+outputs, 0 failed" at 00:28:34. I ran the judge once, at 00:28:50 (`judge_hebb.py` and `pred_hebb.json`, compared
+with the registered files first and equal; exit 0, nothing on the error stream). Its output is
+`studies/d1302_hebb_budget/read/judge_hebb.txt`. No output of the look was read before the judging. While the runs
+went I put part F into `BudgetRule.lean`, recorded the fourth worker's derivation (addendum to 11.302) and had three
+Sonnet readers map the organism's answer couplings for step 3.
+
+**The lines.**
+
+| line | asked | measured | result |
+|---|---|---|---|
+| H-C0, H-C3 | every run has an output; sum K^2 within 1e-9 at every record | 70 of 70; 58 of 58 | HOLD |
+| H-C1, H-C2, H-C4 | the six bit-for-bit controls, among them the scale control and its contrast | all six | HOLD |
+| H-LOW15 | K 1.5, eta 0.01: whole at 0.74, 0.90, 1.00 | whole at all three | HOLDS |
+| H-EDGE | K_b whole at 0.92 and 1.00, K 3 at 1.00; stiffness / T at 1.00 within 5% of the twin's | whole; 0.635 against 0.643, 0.637 against 0.650, 0.640 against 0.641 | HOLDS |
+| H-PAST | all three budgets whole at 1.04 | whole | HOLDS |
+| H-ABOVE | all three budgets not whole at 1.20 | weak 0.36 to 0.43 | HOLDS |
+| H-SAME | the three onsets at most one ladder step apart | 1.12, 1.12, 1.12 | HOLDS |
+| H-FAST | eta 0.1: K 1.5 whole at 0.74 and 0.90, K_b at 0.92 | whole | HOLDS |
+| H-PRICE | in every whole cell r read within 1% of 2 K / u | 17 of 17, the largest gap 0.22% | HOLDS |
+
+**Every cell** (W whole, N not whole, M mixed; g from the table in brackets).
+
+| budget | eta 0.01 (60,000 units) | eta 0.1 (6,000 units) |
+|---|---|---|
+| K 1.5 | 0.74 W (0.28), 0.90 W (0.47), 1.00 W (0.67), 1.04 W (0.81), 1.08 W (1.01), 1.12 N (1.21), 1.20 N (1.36) | 0.74 W, 0.90 W, 1.00 N (0.67), 1.04 N (0.81) |
+| K_b 2.17 | 0.92 W (0.49), 1.00 W (0.67), 1.04 W (0.80), 1.08 W (1.00), 1.12 N (1.19), 1.20 N (1.36) | 0.92 W, 1.00 W, 1.04 N (0.80) |
+| K 3 | 1.00 W (0.66), 1.04 W (0.79), 1.08 W (0.97), 1.12 N (1.15), 1.20 N (1.35) | 1.02 W (0.72), 1.06 M (0.87) |
+
+The Bessel-gain budget rule on the same seeds (11.298, 11.301): K 1.5 not whole at 0.90 (eta 0.01) and mixed at
+0.74 (eta 0.1); K_b not whole at 0.96 (eta 0.01) and at 0.92 (eta 0.1); K 3 not whole at 1.06 (eta 0.01).
+
+**The lattice at and past its edge** (eta 0.01, two-seed means over the second half; the twin's stiffness at 1.08
+is the table's, the others are this look's fixed twins).
+
+| budget | T / T_KT | weak | spread of K | alignment | stiffness / T | fixed lattice | r read | 2 K / u |
+|---|---|---|---|---|---|---|---|---|
+| K 1.5 | 1.00 | 0 | 2.4% | 0.696 | 0.635 | 0.643 | 4.308 | 4.307 |
+| K 1.5 | 1.04 | 0 | 2.9% | 0.675 | 0.539 | 0.536 | 4.441 | 4.437 |
+| K 1.5 | 1.08 | 0 | 3.9% | 0.651 | 0.420 | 0.415 | 4.602 | 4.599 |
+| K_b | 1.00 | 0 | 1.6% | 0.692 | 0.637 | 0.650 | 6.274 | 6.275 |
+| K_b | 1.04 | 0 | 2.0% | 0.671 | 0.533 | 0.548 | 6.470 | 6.468 |
+| K_b | 1.08 | 0 | 2.7% | 0.648 | 0.421 | 0.415 | 6.703 | 6.704 |
+| K 3 | 1.00 | 0 | 1.2% | 0.688 | 0.640 | 0.641 | 8.719 | 8.728 |
+| K 3 | 1.04 | 0 | 1.4% | 0.667 | 0.542 | 0.552 | 8.990 | 9.000 |
+| K 3 | 1.08 | 0 | 1.9% | 0.644 | 0.435 | 0.430 | 9.309 | 9.325 |
+
+2 / pi is 0.637. Up to 1.08 the lattice that learns is the fixed lattice: no weak bond, the fixed lattice's
+stiffness and alignment, and the price read off its own state within 0.2% of the table's.
+
+**Above the onset** (eta 0.01; weak share at the end, by seed). At 1.12: 0.30, 0.30 (K 1.5); 0.29, 0.29 (K_b);
+0.26, 0.27 (K 3). At 1.20: 0.38, 0.43; 0.42, 0.38; 0.41, 0.36. About half of the weak bonds are negative (0.12 to
+0.15 of all bonds at 1.12, 0.18 to 0.21 at 1.20). The floor arm (K_b) has the same weak shares (0.29, 0.29; 0.42,
+0.38) with no negative coupling, so the sign freedom does not make the gathering.
+
+**Post hoc** (`read/posthoc_hebb.py`, written after I had read the judge's output; no line; output
+`read/posthoc_hebb.txt`).
+- *The weak share settles.* At 1.20 it is within 0.03 of its final value by the half-way mark in all six runs. At
+  1.12 the gathering starts later the larger the budget (first weak bond at t = 2,250 and 3,300 for K 1.5; 10,200
+  and 7,950 for K_b; 24,600 and 15,900 for K 3, of 60,000) and is within 0.02 of its final value by three quarters.
+- *A body that wraps the lattice.* The largest set of sites joined by strong bonds holds 72% to 77% of the sites at
+  1.12 and wraps the torus both ways in all six runs. At 1.20 it holds 60% to 67%; in three of the six runs it wraps
+  one way only (a band), with stiffness / T of 0.39 to 0.41 along the band and zero across it (-0.009 to 0.003).
+- *Stiffer than the fixed lattice above the edge.* The fixed lattice at the same budget, size and temperature has
+  stiffness / T of 0.28 to 0.29 at 1.12 and 0.09 at 1.20 (the table). The gathered lattice has 0.33 to 0.34 at 1.12
+  and 0.21 to 0.22 at 1.20 (means over both directions and seeds); the floor arm, with no negative coupling, 0.33
+  and 0.22. An observation on twelve runs of one size, not a line and not "life above the edge": the whole lattice
+  is gone there and a third or more of the bonds carry nothing.
+- *Where the body sits.* The strong bonds whose neighbouring bonds are all strong have a mean coupling that puts
+  the body at 0.91 to 0.94 of its own edge at 1.12 and at 0.88 to 0.93 at 1.20. The construction of 11.302 said
+  0.84 (mine) or 0.87 (the worker's), and weak shares of 0.44 and 0.51 where 0.26 to 0.30 and 0.36 to 0.43 were
+  measured. The body gives up fewer bonds and stays hotter than the construction without a boundary says.
+- *Frustration.* In the slow cells of the `hebb` arm that gathered, 12% to 22% of the plaquettes have an odd
+  number of negative bonds (2% to 10% in the fast cells that gathered); none in any whole lattice.
+- *Weak bonds heal below the onset.* In fast cells that end whole, weak bonds appeared and went: K 1.5 at 0.90 (at
+  most 0.4% of the bonds, first at t = 165 and 285, none from the quarter mark on) and K_b at 1.00 (0.1% to 0.2%).
+- *Fast learners are lost late.* K 1.5 at 1.00, seed 32: 0.3% weak through the first half, 17% at three quarters.
+  K 3 at 1.06, seed 32: none until t = 4,995 of 6,000. That is what a long-lived state that is not the best one
+  looks like (item 3 of 11.302).
+- *One rate axis.* By the scale control the six (budget, eta) pairs are six values of eta / K^2. At 0.0011, 0.0021
+  and 0.0044 the onset is between 1.08 and 1.12; at 0.011 the lattice is whole at 1.02 and mixed at 1.06; at 0.021
+  the onset is between 1.00 and 1.04; at 0.044 between 0.90 and 1.00. The faster the learning, the lower the
+  onset, in one order. (K dt differs across these too, 0.03 to 0.06.)
+
+**Against my expectations (11.302).**
+- Met: the controls; all seven lines that could fail (I had given them between three chances in five and nine in
+  ten); at 1.12 all three budgets not whole; the fast cells at 1.04 and 1.06 mixed or not whole; the weak share at
+  1.20 between 0.35 and 0.6; a third or more of the weak bonds negative; the spread at K 3, 1.00 between 0.7% and
+  1.4% (it is 1.2%; the Bessel-gain rule had 1.5%).
+- Missed: at 1.08 all three budgets are whole (I expected at least one not whole or mixed). The body's place: by
+  the judge's measure (all strong bonds) it is at 0.94 to 0.97 of its own edge in every slow cell that gathered,
+  outside my 0.75 to 0.92. K 1.5 at 1.00 with eta 0.1 is not whole; of the three fast cells at 1.00 and 1.02 that
+  I expected "whole more often than not", two are.
+- The worker's predictions: whole up to 1.08, as found; about 36% weak at the onset, where 26% to 30% was found
+  at 1.12; the body near 0.87 of its own edge, where it is hotter.
+- Nothing that would count against the pencil reading happened: K 1.5 is whole at 0.90 and 1.00, the three
+  onsets are the same ladder point, and all three budgets gather at 1.20.
+
+**What this shows and what it does not** (development: one size, L 24; two seeds, the ones 11.295 to 11.301
+used; two dimensions; three budgets; two rates; runs of 600 learning times).
+- Shown at this size: with a plain Hebbian write under a held sum K^2, which is the rule the organism's keys
+  follow, a lattice that learns at eta 0.01 is whole for 60,000 time units at its Kosterlitz-Thouless edge and at
+  1.04 and 1.08 of it, at budgets a factor of two apart, with the fixed lattice's stiffness. The Bessel-gain rule
+  at the smallest of these budgets lost over half its bonds at 0.90.
+- Shown: the budget is not a parameter of this rule. The scale control holds bit for bit, and the three budgets
+  have their onset at the same ladder point, between 1.08 and 1.12, where the pencil put it (1.078 to 1.085).
+- What is left to choose: the learning rate, as eta / K^2, and the temperature in units of the coupling, which
+  is the fixed XY model's own number. There is no price and no budget threshold. This is not "zero free
+  parameters": the rate decides how long the whole lattice lasts between about 0.85 and 1.08 of the edge.
+- Not shown: that the whole lattice between about 0.85 and 1.08 is stable and not only long-lived (item 3 of
+  11.302; the late losses of the fast cells). Step 2 looks at that with longer runs, larger lattices and other
+  starts.
+- Not shown: a whole lattice above 1.08. There it gathers.
+- Not run: other sizes, fresh seeds, three dimensions, the cost total, the organism.
+- Lean: the linear step for this rule, the scale statement and "a coupling at zero moves at its gain" are part F of
+  `BudgetRule.lean` (three standard axioms, no sorry; in the library build of this night). The response of a
+  lattice, the noise and the construction of item 3 are not Lean.
