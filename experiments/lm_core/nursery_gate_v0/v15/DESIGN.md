@@ -33386,6 +33386,30 @@ time units: weak share as stored).
 entry's commit with `d1304/launch.sh`. Step 3 (the organism's answer couplings under a fixed length, on the Gate)
 is designed while these runs go; its runs wait for this driver to end.
 
+**Addendum to 11.304 (02:39, 2026-11-18; written while its runs go; I have counted its output files and read none of them):
+why a band should stay, as an exact statement in one direction.**
+
+11.304 split the cooling line in two (S-BAND, S-HOLES) on a pencil estimate: a weak bond beside a flat edge of the
+body grows back only if the body is cold enough, and a hole inside the body heals. The first half is now Lean, in
+the direction that can be proved (`BudgetRule.lean` part I, commit 122abbdcf; single-file compile clean, standard axioms;
+library build and registry owed).
+- `dangling_bond_shrinks`: a bond of coupling k to a site that has no other bond has thermal gain R0(k / T) (the free
+  site's phase integrates out; that reading is the model and is not proved). Under the Hebbian budget its drift is
+  R0(k / T) - 2 lam k, and since R0(x) < x / 2 (`SettledLattice.R0_lt_half`) it is negative at every size of the
+  bond while the price lam is at least 1 / (4T).
+- `body_price_ge_iff`, `sea_absorbing`: a uniform body of coupling kb and mean alignment u sets the price u / (2 kb),
+  which is at least 1 / (4T) exactly when kb / T <= 2u. Beside such a body a site that hangs by one bond loses it.
+  A site of the sea next to a flat edge of the body is such a site when its other bonds are at zero.
+
+*What it says for the cooling cells, before they are read.* On the fixed lattice u crosses x / 2 near x = 1.6 (u
+about 0.81 there, from the energies I remember for this lattice; the table of 11.281 was not opened for this). A
+body that holds the whole total with a weak share w has kb = K / sqrt(1 - w), so kb / T = 1.095 / (f sqrt(1 - w))
+at the fraction f of the edge. With w between 0.3 and 0.4 the condition holds for f above about 0.82 to 0.88. So
+the Lean covers S-BAND's cells at 1.00 and above (a flat edge cannot advance there) and is silent at 0.84 and
+below, where the body is cold enough that the bound no longer forbids growth. It is one direction only: it does
+not say the band dissolves at 0.74 or 0.60. It says nothing about corners (a sea site touching the body by two
+bonds), which is how a hole closes. No line and no expectation of 11.304 is changed.
+
 ## 11.305 THE ANSWER COUPLINGS AT A FIXED LENGTH, ON THE GATE (01:19, 2026-11-18): registration of a development test, before any of its runs. Step 3 of the three Michael approved: the lattice's budget rule brought back to the organism
 
 **Why.** 11.303: on the lattice, a plain Hebbian write under a held total is whole at its edge with no price and
