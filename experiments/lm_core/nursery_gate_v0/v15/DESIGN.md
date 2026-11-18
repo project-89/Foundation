@@ -34171,3 +34171,63 @@ same total, has a higher log Z than the uniform lattice at side 96 (by X +- Y). 
 is not the highest point of the function that slow learning under the keys' rule without its trace climbs, in its
 ensemble form. This does not say which state the learning lattice at eta 0.01 and dt 0.02 rests in, or how long
 either state lasts." That last question is the planted-band test's.
+
+## 11.309 THE WHOLE CLEAR BY ITSELF IN THE STANDING ARM, ON THE GATE (12:38, 2026-11-18): registration of a development test, before any of its runs
+
+Michael, 12:30 today: "yeah lets run whole clear first." This is the second of the three follow-ups 11.307 offered:
+the part of 11.305 that removed the relapses, tested without the fixed length.
+
+**The question.** In 11.307, seen only after the read, the old answer came back during practice on 6 of 12 seeds in
+the standing arm and on 1 of 12 in the arm with a fixed length and the whole clear. Does the whole clear do that by
+itself, in the standing arm, on seeds it has not seen?
+
+**The arms** (`studies/d1309_whole_clear/make_configs_wc.py`; organism code unchanged since 11.305's run, checked
+with `git diff`).
+- FCXP0KSE: the standing arm, key for key 11.305's registered one.
+- FCXP0KSEW: the same with `clear_form` "whole". When the evidence gate opens on a slot, its whole column to the
+  mouth is set to zero, where the standing arm removes only the produced action's part.
+- FCXP0KSEW_C0: that with the graded failure cut at 0. If nothing changes, the cut's fraction (0.5, a chosen number)
+  is not needed once the opening clears the whole column.
+
+**The measure, registered here.** The Gate changes one cue's rule and gives ten practice trials. A relapse is an
+unrewarded practice trial after the first rewarded one (11.307's definition). Seeds 2201 to 2232, never used; 32
+seeds, the same in every arm, so every comparison is seed against seed.
+
+**Controls.** W-C0 every output exists. W-C1 the standing arm on 2101 to 2104 gives 11.305's stored lives and
+controls, every number (run first; the driver stops if it fails). W-C2 whole clears counted equal the gate's
+openings where the option is on, and there are none in the standing arm.
+
+**Lines, with what I expect.**
+
+| line | asks | I expect |
+|---|---|---|
+| W-POWER | the standing arm relapses on at least 6 of 32 seeds (else W-RELAPSE cannot be read) | 9 in 10 |
+| W-RELAPSE | of the seeds on which exactly one of the two arms relapses, the standing arm is the one (one-sided exact sign test, 0.05) | even |
+| W-NET | rewarded practice trials of ten, whole clear minus standing, mean at least -0.5 | 9 in 10 |
+| W-GAIN | that mean above zero by 1.70 standard errors | 1 in 5 |
+| W-FIRST | the first reward comes at most 0.75 trial later on average | 4 in 5 |
+| W-RUNGS | on each of R1 to R5 at least as many of 32 seeds as the standing arm | 4 in 5 |
+| W-KEEP | the five kept numbers each within 0.05 of the standing arm's mean | 9 in 10 |
+| W0-RUNGS, W0-KEEP | the same for the arm without the graded cut | 3 in 4 |
+| W0-RELAPSE | that arm relapses on at most two seeds more than FCXP0KSEW | 3 in 4 |
+
+Why only even on W-RELAPSE: the arm that lost its relapses in 11.307 had the fixed length as well, under which the
+first rewarded write after the clear stands at full length at once. Under the soft cap the first write is small,
+and the standing arm's relapse may have another cause than the residue the whole clear removes.
+
+**How it will be read.**
+- W-RELAPSE holding with W-RUNGS, W-KEEP and W-NET: the whole clear makes revision cleaner on the Gate at no cost
+  seen there. That is a small real gain for the standing organism and does not need the fixed length.
+- W-RELAPSE failing with W-POWER holding: the lead of 11.307 was the fixed length's doing or chance.
+- W-RUNGS or W-KEEP failing: harm, and the option stays off.
+- Whatever holds, nothing is adopted: the option stays off by default and adoption is Michael's ruling. Depth is
+  not tested here (in 11.305's depth-16 probe no gate opened, so the whole clear was inert there).
+
+**The judge** (`judge_1309.py`, run once after the driver's last line). Its code paths were tried on 11.305's stored
+lives under stand-in names (known numbers, nothing new). From that trial: the seed-against-seed spread of
+"rewarded of ten" was 0.54 at eight seeds, so about 0.27 at 32; W-NET's bound (-0.5) and W-FIRST's (0.75) were set
+two standard errors wide for that reason, before any run.
+
+**Cost and order.** 4 + 96 lives with their controls, eight workers, about an hour and a half
+(`run_1309.sh`). It starts by itself when 11.308's second stage has ended (`d1309/chain.sh`): two drivers are never
+side by side.
