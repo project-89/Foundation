@@ -33860,7 +33860,7 @@ where a band would stay, which is what happened at 0.92. Better:
 - A larger side at 1.00 needs at least eight seeds and four times the base length, and 0.96 and 0.98 beside it.
 
 **Addendum to 11.306 (04:49, 2026-11-18): the size law of the explanation that was not excluded, as Lean and pencil.**
-`Foundation/Rung0_Substrate/DropletThreshold.lean` (new; nine theorems and a definition, standard axioms, no sorry,
+`Foundation/Rung0_Substrate/DropletThreshold.lean` (new; ten theorems and a definition, standard axioms, no sorry,
 single-file compile clean; library build and registry owed). Published mathematics (Biskup, Chayes and Kotecky
 2002), the algebra only, flagged as mathematics.
 - `no_droplet`, `droplet_pays`: an excess of a conserved quantity can be spread out (cost Delta (1 - s)^2 for the
