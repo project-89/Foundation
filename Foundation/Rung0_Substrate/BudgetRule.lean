@@ -1165,6 +1165,41 @@ theorem weak_share_pos_iff {f b : ℝ} (hf : 0 < f) (hb : 0 < b) : 0 < 1 - (b / 
     have h1 : b / f < 1 := (div_lt_one hf).mpr h
     nlinarith
 
+/-! ### K. Where a divided lattice begins to pay, and where the whole one stops being stable (DESIGN 11.308) -/
+
+/-- **THE YIELD OF THE BUDGET AND WHERE IT TURNS.** `A` is `T·log Z` per bond of the uniform lattice as a function of
+`x = K/T`, and `u` its derivative there (the alignment per bond). The yield per unit of budget, `A(x) / x²`, has the
+derivative `(x·u − 2·A(x)) / x³`. -/
+theorem yield_hasDerivAt (A : ℝ → ℝ) (u x : ℝ) (hx : x ≠ 0) (hA : HasDerivAt A u x) :
+    HasDerivAt (fun y => A y / y ^ 2) ((x * u - 2 * A x) / x ^ 3) x := by
+  have h2 : HasDerivAt (fun y : ℝ => y ^ 2) (2 * x) x := by simpa using hasDerivAt_pow 2 x
+  have h := hA.div h2 (pow_ne_zero 2 hx)
+  convert h using 1
+  field_simp
+
+/-- For `x > 0` the yield rises exactly where `2·A(x) < x·u`. -/
+theorem yield_deriv_pos_iff {A u x : ℝ} (hx : 0 < x) : 0 < (x * u - 2 * A) / x ^ 3 ↔ 2 * A < x * u := by
+  rw [div_pos_iff_of_pos_right (pow_pos hx 3), sub_pos]
+
+/-- **THE PRICE AND WHERE IT TURNS.** The price the whole lattice reads is the alignment over twice the coupling. With
+`u'` the derivative of the alignment, `u(x) / x` has the derivative `(x·u' − u(x)) / x²`. -/
+theorem price_hasDerivAt (u : ℝ → ℝ) (u' x : ℝ) (hx : x ≠ 0) (hu : HasDerivAt u u' x) :
+    HasDerivAt (fun y => u y / y) ((x * u' - u x) / x ^ 2) x := by
+  have h := hu.div (hasDerivAt_id x) hx
+  convert h using 1
+  simp only [id_eq]
+  field_simp
+
+/-- **A BAND IN A BOX.** A banded lattice of side `L` gains `δ` per bond over `2L²` bonds and pays `c` per unit length
+on two boundaries of length `L`. It is the higher state exactly when the side exceeds `c / δ`. -/
+theorem band_pays_iff {L δ c : ℝ} (hL : 0 < L) (hδ : 0 < δ) : 0 < 2 * L ^ 2 * δ - 2 * L * c ↔ c / δ < L := by
+  rw [div_lt_iff₀ hδ]
+  constructor
+  · intro h
+    nlinarith
+  · intro h
+    nlinarith
+
 def node_sq_rest_iff_plain_rest : NodeMeta :=
   { decl := ``sq_rest_iff_plain_rest, rung := 0, kind := .proven, root := .rooted,
     title := "SQUARE-BUDGET CLR (price λ = Σ R₀cK / 2ΣK², holds ΣK²): rests exactly where every bond rests under the plain bulk CLR with ONE common r = 1/λ (the budget picks which plain rest state; r is not given a value)",
@@ -1289,6 +1324,16 @@ def node_weak_share_of_fractions : NodeMeta :=
   { decl := ``weak_share_of_fractions, rung := 0, kind := .proven, root := .mathematics,
     title := "HELD TOTAL: a body at the fraction b of its own edge in a lattice at the fraction f holds the share 1 − (b/f)² at zero, positive exactly when b < f (algebra)",
     paper := "this file (BudgetRule.lean); weak_share_pos_iff, gathering_cools; DESIGN 11.306" }
+
+def node_yield_hasDerivAt : NodeMeta :=
+  { decl := ``yield_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
+    title := "THE BUDGET'S YIELD: with A = T log Z per bond of the uniform lattice and u its derivative (the alignment), A(x)/x² has derivative (x·u − 2A)/x³; a divided lattice begins to pay where x·u = 2A (calculus; the reading rides two_phase_ge_uniform)",
+    paper := "this file (BudgetRule.lean); yield_deriv_pos_iff, price_hasDerivAt, two_phase_ge_uniform; DESIGN 11.303, 11.308" }
+
+def node_band_pays_iff : NodeMeta :=
+  { decl := ``band_pays_iff, rung := 0, kind := .proven, root := .mathematics,
+    title := "A BAND IN A BOX: a gain δ per bond over 2L² bonds against a cost c per unit length on two boundaries of length L pays exactly when L > c/δ (algebra)",
+    paper := "this file (BudgetRule.lean); DESIGN 11.308" }
 
 end
 
