@@ -32534,3 +32534,94 @@ hand-off said. The line's result stands as judged: FAILS.
   refit is a new fit; it would need its own registration and fresh seeds.
 - What stays as 11.275 said: four seeds, one noise path a seed; the seven-band bank has 128 more units; 256 back is
   the deepest this world allows.
+
+## 11.298 THE BUDGET LOOK READ (19:07, 2026-11-17; development, nothing claimed): under a held sum K^2 the learning lattice is its fixed twin up to 0.85 of the edge temperature, price and all; between 0.85 and 0.92 it cuts away 43% of its bonds, and its stiffness crosses 2/pi at 0.895 of the fixed lattice's edge. B-ALIVE and B-EDGE fail. Both things I wrote would count against the idea happened
+
+**What was run.** 11.295 exactly as registered, from commit 778f08a79 (`d1295/launch.sh`), on a free machine after
+the 256-back rung: 58 runs, L 24, eta 0.1, dt 0.02, 6,000 time units, seeds 31 and 32. The driver started at
+19:00:44; its controls B-C1 and B-C2 held (plain and static arms equal form2d bit for bit); it wrote "11.295 done:
+58 of 58 outputs, 0 failed" at 19:05:19. I ran the judge once, at 19:05:32 (`judge_budget.py`, unchanged; exit 0,
+nothing on the error stream). Its output is `studies/d1295_budget/read/judge_budget.txt`. The second look (11.296)
+was started at 19:06:01, after this judging; nothing of it was read before this entry was committed.
+
+**The lines.**
+
+| line | asked | measured | result |
+|---|---|---|---|
+| B-C0 | every run has an output | 58 of 58 | HOLDS |
+| B-C1, B-C2 | plain and static arms equal form2d bit for bit | equal | HOLD |
+| B-C3 | sum K^2 within 1e-9 of its start at every record | 26 of 26 runs (largest rescale 9e-8 a step) | HOLDS |
+| B-C4 | plain rule alive at 0.25 T_KT, dead at 0.60 and 1.00 | 6 of 6 | HOLDS |
+| **B-ALIVE** | budget runs at or below T_KT end with at most 0.01 dead | 10 of 16: alive at 0.25 to 0.85; dead fraction 0.43, 0.43 at 0.92; 0.47, 0.48 at 0.96; 0.52, 0.53 at 1.00 | FAILS |
+| B-TWIN | the runs that live: alignment within 0.006, stiffness / T within 5% of the fixed twin | 10 of 10 | HOLDS |
+| B-PRICE | the runs that live: r read off the state within 2% of 2 K_b / (u R0(K_b)) | 10 of 10; largest difference 0.16% | HOLDS |
+| **B-EDGE** | crossing of 2/pi within 2% of the fixed arm's, alive on both sides | fixed arm 1.005 T_KT, budget arm 0.895 T_KT, not alive on the far side | FAILS |
+
+**Where it lives (0.25 to 0.85 of T_KT).** Two seeds each; the fixed twin in brackets.
+
+| T / T_KT | alignment | stiffness / T | r read (table's value) | spread of K | K seen |
+|---|---|---|---|---|---|
+| 0.25 | 0.936 (0.936) | 4.127 (4.127) | 6.408, 6.409 (6.408) | 0.6% | 2.09 to 2.23 |
+| 0.46 | 0.879 (0.879) | 2.095 (2.096) | 6.823, 6.825 (6.823) | 1.3% | 1.99 to 2.29 |
+| 0.60 | 0.839 (0.839) | 1.520 (1.521) | 7.154, 7.156 (7.153) | 1.9% | 1.87 to 2.34 |
+| 0.75 | 0.791 (0.792) | 1.127 (1.129) | 7.582, 7.586 (7.580) | 2.9% | 1.69 to 2.41 |
+| 0.85 | 0.755 (0.757) | 0.926 (0.930) | 7.938, 7.944 (7.931) | 4.0% | 1.42 to 2.48 |
+
+Here the price does what the registration said: no r is chosen, the lattice reads 6.41 to 7.94 off its own state,
+and those are the table's numbers to within 0.16%. The plain rule at r = 6 is dead from 0.60 on (B-C4).
+
+**Where it fails (0.92 of T_KT and above).**
+
+| T / T_KT | dead bonds | live K | alignment of live bonds | stiffness / T (fixed twin) | r read |
+|---|---|---|---|---|---|
+| 0.92 | 0.43, 0.43 | 2.77 | 0.766 | 0.48 (0.80) | 9.07 |
+| 0.96 | 0.47, 0.48 | 2.90 | 0.766 | 0.42 (0.73) | 9.38 |
+| 1.00 | 0.52, 0.53 | 3.05 | 0.764 | 0.35 (0.65) | 9.76 |
+| 1.04 | 0.58, 0.56 | 3.21 | 0.765 | 0.26 (0.55) | 10.14 |
+| 1.08 | 0.58, 0.59 | 3.26 | 0.755 | 0.22 (0.45) | 10.38 |
+| 1.15 | 0.64, 0.64 | 3.51 | 0.756 | 0.08 (0.21) | 10.99 |
+| 1.30 | 0.69, 0.70 | 3.84 | 0.735 | 0.04 (0.00) | 12.15 |
+| 1.50 | 0.75, 0.76 | 4.35 | 0.718 | -0.01 (-0.01) | 13.81 |
+
+No coupling passed 8 (largest seen 5.01), so every run is inside the instrument's range.
+
+**How the bonds are lost (post hoc, from the stored records; I looked after the judging).**
+- It is slow and it is not finished. At 0.92 T_KT the lattice stays whole for about 1,300 time units while its
+  spread grows; the first bond is counted dead at t = 1,365 (seed 31) and 1,320 (seed 32); half of the final loss is
+  reached near t = 2,200 and nine tenths near 3,800; the dead fraction still rose from 0.41 to 0.43 over the last
+  quarter. The numbers above are a late state, not a rest state.
+- At 0.85 T_KT the spread is flat in time (4.2%, 3.9%, 3.9%, 4.0% at the quarters) and the weakest bond ends at
+  1.81: no sign of the same loss within 6,000 units. The onset lies between 0.85 and 0.92 of T_KT at this size,
+  rate and length of run. I do not know that 0.85 survives a longer run.
+- The lost bonds hold the windings. Final state at 0.92 T_KT: 84 windings round plaquettes with a dead bond and
+  none round live plaquettes (seed 31), 83 and 1 (seed 32); live bonds aligned at 0.82 and 0.80 with couplings
+  2.88 and 2.86 on average. This is the picture of 11.277 (the rule cuts holes and the windings sit in them), now
+  with the survivors made STRONGER by what the dead gave up, because the total is held.
+- A dead bond here has a coupling near 1e-51, not zero; it counts as dead below 1e-6 and R0 is cut to zero below
+  1e-12 (the instrument's inherited cutoffs). Whether a bond could come back without the cutoff was not looked at.
+
+**Against my expectations (11.295).**
+- Met: the controls; B-C3, B-C4, B-TWIN, B-PRICE; spread under 2% up to 0.60 T_KT (0.6%, 1.3%, 1.9%); at 1.50 more
+  than 1% of the bonds are dead.
+- Missed: "every line holds" (B-ALIVE and B-EDGE fail). The spread at T_KT (I said 3% to 8% on a whole lattice; half
+  the bonds are dead). "Alive with a growing spread at 1.04 to 1.15" (56% to 64% dead). "At 1.50 it may leave the
+  instrument's range" (it does not). The pencil estimate in the registration, that one bond's deviation shrinks up to
+  about 1.4 times the edge temperature, is refuted as a guide: the loss starts below 0.92. That estimate ignored
+  collective modes and windings, and said so.
+- What I wrote would count against the idea: "bonds dying below the edge, or a crossing moved by more than 2%".
+  Both happened. For the rule that holds sum K^2 this look counts against it.
+
+**What the afternoon's Lean said beforehand, and what it did not.** The third addendum found, before any run, that
+this rule has no joint descent theorem: with phases held it can raise the energy, by taking a weak bond's coupling
+away and giving almost nothing back. The failure seen here has that shape (weak bonds emptied, strong ones fed).
+But my expectations in 11.296, written after that finding, still said both rules would live up to the edge. The
+theorem named the direction; it did not give a temperature, and I did not predict the loss below the edge.
+
+**What this does and does not show.** One size, one rate, two seeds, two dimensions, one length of run.
+- Shown at this size: where the lattice stays whole, a held total gives it the fixed lattice's state with the price
+  read off the state, and the plain rule's death at 0.45 T_KT is gone. That part of Michael's idea, r as a state,
+  works up to 0.85 T_KT here.
+- Shown at this size: the same rule does not carry the lattice to its edge. It gives up 43% of its bonds first.
+- Not shown: that no budget can. The matched total (sum W, 11.296) is the next look and is judged after this entry.
+- Not shown: anything about the organism. Its keys hold sum K^2 under a plain Hebbian write, which is the matched
+  pair there (addendum to 11.296); this look used the lattice rule's Bessel-weighted write, the mismatched pair.
