@@ -1200,6 +1200,80 @@ theorem band_pays_iff {L δ c : ℝ} (hL : 0 < L) (hδ : 0 < δ) : 0 < 2 * L ^ 2
   · intro h
     nlinarith
 
+/-! ### L. A weak bond helped by its neighbours, and the price as a band narrows (DESIGN 11.312; in twelve stored
+runs of DESIGN 11.304 a band stopped narrowing where the price times `4T` was 1.14 to 1.17, at six temperatures) -/
+
+/-- **A HELPED WEAK BOND AND THE PRICE.** Model: a weak bond of coupling `k > 0` whose mean alignment answers in
+proportion to it, `c·k / (2T)`. A dangling bond has `c = 1` to first order (`R₀(x) ≈ x / 2`;
+`dangling_bond_shrinks` is the exact statement for it); a bond whose ends are also joined through other bonds has
+`c > 1`. That the answer is linear, and the value of `c`, are the model; they are not proved here. Under the
+Hebbian square budget the bond's drift is `c·k/(2T) − 2λk`, and it is negative exactly when the price `λ` is above
+`c / (4T)`. -/
+theorem helped_bond_shrinks_iff {k T lam c : ℝ} (hk : 0 < k) (hT : 0 < T) :
+    c * k / (2 * T) - 2 * lam * k < 0 ↔ c / (4 * T) < lam := by
+  rw [sub_neg, div_lt_iff₀ (by positivity), div_lt_iff₀ (by positivity)]
+  constructor
+  · intro h
+    by_contra hc
+    have hc' : lam * (4 * T) ≤ c := not_lt.mp hc
+    nlinarith [mul_le_mul_of_nonneg_right hc' hk.le]
+  · intro h
+    nlinarith [mul_lt_mul_of_pos_right h hk]
+
+/-- A uniform body of coupling `kb` and mean alignment `ū` sets the price `ū / (2 kb)` (`sqPrice_uniform`). It is
+above `c / (4T)` exactly when `c·(kb / T) < 2ū`: in the body's own variable `x = kb / T`, when `c < 2u(x)/x`. -/
+theorem body_price_gt_iff {kb ū T c : ℝ} (hkb : 0 < kb) (hT : 0 < T) :
+    c / (4 * T) < ū / (2 * kb) ↔ c * (kb / T) < 2 * ū := by
+  rw [div_lt_div_iff₀ (by positivity) (by positivity), mul_div_assoc', div_lt_iff₀ hT]
+  constructor <;> intro h <;> nlinarith
+
+/-- **A NARROWER BAND, A WARMER BODY.** Under a held total a body beside a share `w` of bonds at zero stands at
+`x / √(1 − w)` (`gathered_coupling`, with `x = K / T` the whole lattice's value). A smaller share gives a smaller
+value. -/
+theorem body_point_lt {x w₁ w₂ : ℝ} (hx : 0 < x) (h12 : w₁ < w₂) (h2 : w₂ < 1) :
+    x / Real.sqrt (1 - w₁) < x / Real.sqrt (1 - w₂) := by
+  have hs1 : 0 < Real.sqrt (1 - w₁) := Real.sqrt_pos.mpr (by linarith)
+  have hs2 : 0 < Real.sqrt (1 - w₂) := Real.sqrt_pos.mpr (by linarith)
+  have hlt : Real.sqrt (1 - w₂) < Real.sqrt (1 - w₁) := Real.sqrt_lt_sqrt (by linarith) (by linarith)
+  exact (div_lt_div_iff₀ hs1 hs2).mpr (mul_lt_mul_of_pos_left hlt hx)
+
+/-- **WHERE THE ALIGNMENT PER UNIT COUPLING FALLS.** On an interval of positive `x` on which `x·u′(x) < u(x)`
+(beyond the whole lattice's own onset, where `u(x)/x` is largest: `price_hasDerivAt`), `u(x)/x` falls strictly. -/
+theorem price_strictAntiOn {u u' : ℝ → ℝ} {a b : ℝ} (ha : 0 < a)
+    (hu : ∀ x ∈ Set.Icc a b, HasDerivAt u (u' x) x) (h : ∀ x ∈ Set.Ioo a b, x * u' x < u x) :
+    StrictAntiOn (fun y => u y / y) (Set.Icc a b) := by
+  have hd : ∀ x ∈ Set.Icc a b, HasDerivAt (fun y => u y / y) ((x * u' x - u x) / x ^ 2) x := fun x hx =>
+    price_hasDerivAt u (u' x) x (lt_of_lt_of_le ha hx.1).ne' (hu x hx)
+  refine strictAntiOn_of_deriv_neg (convex_Icc a b) (fun x hx => (hd x hx).continuousAt.continuousWithinAt) ?_
+  intro x hx
+  rw [interior_Icc] at hx
+  have hx0 : 0 < x := lt_trans ha hx.1
+  rw [(hd x (Set.Ioo_subset_Icc_self hx)).deriv]
+  exact div_neg_of_neg_of_pos (by linarith [h x hx]) (by positivity)
+
+/-- **NARROWING A BAND RAISES THE PRICE.** Where `u(x)/x` falls with `x`, the narrower of two bands has the body
+with the larger `u/x`: the price `u(x_b) / (2 x_b T)` is higher. So a band that narrows because the price is below
+a threshold raises the price as it goes. -/
+theorem narrowing_raises_price {u : ℝ → ℝ} {s : Set ℝ} (hanti : StrictAntiOn (fun y => u y / y) s) {x w₁ w₂ : ℝ}
+    (hx : 0 < x) (h12 : w₁ < w₂) (h2 : w₂ < 1) (m₁ : x / Real.sqrt (1 - w₁) ∈ s) (m₂ : x / Real.sqrt (1 - w₂) ∈ s) :
+    u (x / Real.sqrt (1 - w₂)) / (x / Real.sqrt (1 - w₂)) < u (x / Real.sqrt (1 - w₁)) / (x / Real.sqrt (1 - w₁)) :=
+  hanti m₁ m₂ (body_point_lt hx h12 h2)
+
+/-- **AT MOST ONE SHARE AT WHICH THE PRICE MEETS A GIVEN THRESHOLD.** With `u(x)/x` falling, two shares whose bodies
+have the same `u/x` are the same share. -/
+theorem stop_share_unique {u : ℝ → ℝ} {s : Set ℝ} (hanti : StrictAntiOn (fun y => u y / y) s) {x w₁ w₂ c : ℝ}
+    (hx : 0 < x) (h1 : w₁ < 1) (h2 : w₂ < 1) (m₁ : x / Real.sqrt (1 - w₁) ∈ s) (m₂ : x / Real.sqrt (1 - w₂) ∈ s)
+    (e₁ : u (x / Real.sqrt (1 - w₁)) / (x / Real.sqrt (1 - w₁)) = c)
+    (e₂ : u (x / Real.sqrt (1 - w₂)) / (x / Real.sqrt (1 - w₂)) = c) : w₁ = w₂ := by
+  rcases lt_trichotomy w₁ w₂ with h | h | h
+  · have := narrowing_raises_price hanti hx h h2 m₁ m₂
+    rw [e₁, e₂] at this
+    exact absurd this (lt_irrefl c)
+  · exact h
+  · have := narrowing_raises_price hanti hx h h1 m₂ m₁
+    rw [e₁, e₂] at this
+    exact absurd this (lt_irrefl c)
+
 def node_sq_rest_iff_plain_rest : NodeMeta :=
   { decl := ``sq_rest_iff_plain_rest, rung := 0, kind := .proven, root := .rooted,
     title := "SQUARE-BUDGET CLR (price λ = Σ R₀cK / 2ΣK², holds ΣK²): rests exactly where every bond rests under the plain bulk CLR with ONE common r = 1/λ (the budget picks which plain rest state; r is not given a value)",
@@ -1334,6 +1408,16 @@ def node_band_pays_iff : NodeMeta :=
   { decl := ``band_pays_iff, rung := 0, kind := .proven, root := .mathematics,
     title := "A BAND IN A BOX: a gain δ per bond over 2L² bonds against a cost c per unit length on two boundaries of length L pays exactly when L > c/δ (algebra)",
     paper := "this file (BudgetRule.lean); DESIGN 11.308" }
+
+def node_helped_bond_shrinks_iff : NodeMeta :=
+  { decl := ``helped_bond_shrinks_iff, rung := 0, kind := .proven, root := .mathematics,
+    title := "A HELPED WEAK BOND: a bond whose alignment answers with c·k/(2T) shrinks under the Hebbian square budget exactly when the price is above c/(4T); at a uniform body's price, exactly when c·(kb/T) < 2ū (algebra; the linear answer and c are the model)",
+    paper := "this file (BudgetRule.lean); body_price_gt_iff, dangling_bond_shrinks (c = 1, exact); DESIGN 11.312" }
+
+def node_narrowing_raises_price : NodeMeta :=
+  { decl := ``narrowing_raises_price, rung := 0, kind := .proven, root := .mathematics,
+    title := "A BAND THAT NARROWS RAISES THE PRICE: under a held total a narrower band has a body at smaller x, and where u(x)/x falls (x·u′ < u) its u/x is larger; at most one share meets a given threshold (calculus and order)",
+    paper := "this file (BudgetRule.lean); body_point_lt, price_strictAntiOn, stop_share_unique, price_hasDerivAt; DESIGN 11.312" }
 
 end
 
