@@ -33521,3 +33521,44 @@ training trials fell on columns still at zero. The twin tests of the default bui
 run after each of the two patches: no difference. The judge on copies of 11.235's stored
 results under every arm's name, to see that it runs. 11.235's stored Gate (the reference: every kept number 1.000
 on 101 to 104) and smoke 3's numbers.
+
+**Addendum to 11.305 (02:34, 2026-11-18; written while 11.304 runs, before any run of 11.305: the chain still waits and its
+folders are empty): a wording of mine corrected, and what a fixed length does to an old answer, in Lean.**
+
+*The correction.* 11.303 and 11.305 call the write-then-rescale rule "the organism's key rule". That is right about
+the fixed total and wrong about the rest. A key is the direction of a trace that grows with every hearing
+(`keys.py`, THE HEBBIAN TRACE; `HebbianTrace.lean`), so a key moves less the older it is: after n hearings a new one
+enters at weight 1 / (n + 1). The lattice's rule of 11.302 and the form "length" of this entry hold the same fixed
+total at a constant rate, with no trace. They are the keys' rule with its memory of age taken out. On the lattice
+that is the natural form (a trace that grew for ever would freeze the bonds, and the lattice would stop learning).
+For an answer it is a real difference, and it is the Opus reviewer's second warning said exactly.
+
+*The Lean* (`Foundation/Rung0_Substrate/AnswerStiffness.lean`, commit 86355cb82; single-file compile clean, standard
+axioms, no sorry; library build and registry owed). One column, its old direction u, a unit direction b across it,
+and the column's ratio: its part along b over its part along u.
+- `lengthStep_ratio`, `lengthStep_ratio_ge`: a write of size s along b, then the rescale to kappa, raises the ratio
+  by exactly s over the part along u, which for a column at length kappa is at least s / kappa, whatever its
+  history.
+- `length_forgets`: after n such writes the column's overlap with its old direction is at most
+  kappa / sqrt(1 + (n s / kappa)^2). The horizon is kappa / s writes and does not grow with the answer's age.
+- `trace_ratio`: a trace of N hearings and n contrary ones has ratio exactly n / N. The keys' horizon is their age.
+  A fixed-length column forgets at least as fast as a trace that never holds more than kappa / s hearings.
+- `softGain_le_mul`: the soft cap's gain is at most p (1 - r / kappa); a column at the cap is not turned by writes.
+- `soft_looser_iff`: with the standing exponent 2, a soft-capped column of length r is turned more by a write than
+  a fixed-length one exactly while r / kappa < (sqrt 5 - 1) / 2 = 0.618. Shorter columns are made stiffer by the
+  fixed length, longer ones looser.
+
+*What this says for the test, written before its runs.* It changes no line and no expectation of 11.305.
+- In the short lives seen before registration the standing arm's longest column was 0.750, which is 0.375 of the
+  cap. At that length the fixed length makes a column 2.29 times stiffer to a write ((1 - 0.375^2) / 0.375) and
+  2.67 times stronger in its drive on the mouth. So if the fixed-length arms revise worse on the Gate, the Lean
+  says to look at stiffness and drive, not at looseness. I do not know the column lengths of a full Gate life; the
+  depth probes store their final states, and I shall read the lengths from those after the judge.
+- A after B: with the write near 0.094 per rewarded presentation (0.750 over 8), the horizon is about 21 contrary
+  rewarded writes into the same column. Set B is learnt on other registers, so this bites only where B's writes
+  reach A's columns, which the counter `answer_length_born` and the lit bystanders make possible.
+- The Lean is about writes along one direction. It says nothing about the cut, the gate or the race.
+
+*What it suggests, and is not run.* The arm that would be the keys' rule proper on the answers: a trace per answer
+column, the column its direction at the fixed length. Then an answer would keep its age, and length would be free
+of it. Whether to build it is Michael's ruling, after this test is read.
