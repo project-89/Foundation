@@ -33747,3 +33747,17 @@ long-lived states is the lasting one, cheap at side 48. And one larger side (96 
 **Files.** `studies/d1304_hebb_sizes/read/`: `judge_sizes.txt`, `judge_time.txt`, `driver.log`, `controls.txt`,
 `snapshot.txt`, `posthoc_sizes.py` and `.txt` (prepared before the read), `posthoc_lever.py` and `.txt` (after it).
 The runs are in `foundation-runs/d1304/runs`.
+
+**Addendum to 11.306 (04:27, 2026-11-18; Lean written after the read): what the held total leaves, as algebra.**
+`BudgetRule.lean` part J (six theorems, standard axioms, no sorry; single-file compile clean; library build and
+registry owed with parts G to I). It makes the first post hoc reading above exact and adds nothing to it.
+- `gathered_coupling`, `gathered_card`: bonds that hold a total of N K^2, a share w of them at zero and the rest at
+  one coupling k, have k = K / sqrt(1 - w).
+- `body_fraction`, `gathering_cools`: if a lattice's edge scales with its coupling, the body then stands at
+  sqrt(1 - w) times the lattice's own fraction of its edge, strictly inside it for any w above zero.
+- `weak_share_of_fractions`, `weak_share_pos_iff`: a body at the fraction b of its own edge in a lattice at the
+  fraction f holds the share 1 - (b / f)^2 at zero, which is positive exactly when b < f.
+It assumes two values of coupling only (the runs sit 0.01 to 0.05 below it, the boundary's bonds being in between).
+It does not say at which b a body stands: that is the lattice's thermodynamics, and the runs put it at 0.82 to 0.95.
+Flagged as mathematics. The heading of part C in that file said "the organism's key rule"; it now says "the keys'
+rule without its trace".

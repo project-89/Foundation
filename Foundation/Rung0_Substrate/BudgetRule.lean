@@ -22,7 +22,8 @@ B. THE COST BUDGET `Σ W(K_e)`, `W′(k) = 2k/R₀(k)` (`W = clrCost 1`, the pla
    `cost_budget_joint_descent`   the instance for the bulk CLR's mobility `η R₀(k)`.
    `costPrice_uniform_eq`   at uniform coupling the two prices are the same number.
 
-C. WRITE, THEN RESCALE TO A FIXED LENGTH (the organism's key rule: keys.py, the Hebbian trace; dynamics.py).
+C. WRITE, THEN RESCALE TO A FIXED LENGTH (the keys' rule WITHOUT its trace: a key in keys.py is the direction of a
+   growing trace and moves less with age; this part has no trace. DESIGN, addendum to 11.305).
    `write_then_rescale_sq`   a row that takes a write `ε·g` and is rescaled to length `L` holds `Σ K² = L²` exactly.
    `write_then_rescale_hasDerivAt`   to first order in `ε` its entries move by `sqDrift g K`: write-then-rescale IS
        the square-budget rule, with the write in the place of the gain. (For `g = y·x` this is the classical
@@ -101,6 +102,13 @@ HONEST SCOPE (do not round up).
   price is at least `1/(4T)`, which a uniform body sets exactly when `kb/T ≤ 2ū`. This is one direction only: it
   does not say a dangling bond grows back when the body is colder, it is about the thermal average (slow
   learning) and not a noisy run, and it says nothing about a sea site that touches the body by two bonds.
+- Part J (what the held total leaves, DESIGN 11.306): `gathered_coupling`, `gathered_card`, `body_fraction`,
+  `gathering_cools`, `weak_share_of_fractions`, `weak_share_pos_iff`. Algebra only: with a share `w` of the bonds at
+  zero and the rest at one coupling, the held total fixes that coupling at `K/√(1 − w)`, so the body stands at
+  `√(1 − w)` times the lattice's fraction of its edge, and a body at the fraction `b` of its own edge needs the share
+  `1 − (b/f)²`. It assumes two values only (bonds at the boundary are in between: the runs of 11.306 sit 0.01 to 0.05
+  below it) and that the edge scales with the coupling. It does NOT say at which `b` a body stands; that is the
+  lattice's thermodynamics (0.82 to 0.95 in the runs of 11.306), not this algebra.
 - Part F has part E's limits (first order, one factor `χ`, slow learning). It does NOT say the uniform lattice is
   the best state where the pattern shrinks: by the common-tangent construction on the fixed lattice's table (pencil,
   DESIGN 11.302) the whole lattice has the largest `T·log Z` on the sphere only below about 0.84 of its
@@ -399,7 +407,7 @@ theorem costPrice_uniform_eq [Nonempty ι] (c : ι → ℝ) (k : ℝ) (hk : 0 < 
     ← Finset.mul_sum]
   field_simp
 
-/-! ### C. Write, then rescale to a fixed length (the organism's key rule) is the square budget -/
+/-! ### C. Write, then rescale to a fixed length (the keys' rule without its trace) is the square budget -/
 
 /-- **A write followed by a rescale to the fixed length `L` holds `Σ K²` exactly**, at every write size `ε`. -/
 theorem write_then_rescale_sq (g K : ι → ℝ) (L ε : ℝ) (hS : ∑ i, (K i + ε * g i) ^ 2 ≠ 0) :
@@ -1075,6 +1083,79 @@ theorem sea_absorbing {k kb ū T : ℝ} (hk : 0 < k) (hkb : 0 < kb) (hT : 0 < T)
     Bessel.R0 (k / T) - 2 * (ū / (2 * kb)) * k < 0 :=
   dangling_bond_shrinks hk hT ((body_price_ge_iff hkb hT).mpr h)
 
+/-! ### J. What the held total leaves: a gathered lattice has one free number (DESIGN 11.306) -/
+
+/-- **THE BODY'S COUPLING UNDER A HELD TOTAL.** The bonds hold `Σ K² = N·K²`. If a share `w < 1` of them stands at
+zero and the rest at one coupling `k`, then `(1 − w)·k² = K²`, and so `k = K / √(1 − w)`. -/
+theorem gathered_coupling {K k w : ℝ} (hK : 0 ≤ K) (hk : 0 ≤ k) (hw : w < 1) (h : (1 - w) * k ^ 2 = K ^ 2) :
+    k = K / Real.sqrt (1 - w) := by
+  have h1 : 0 < 1 - w := by linarith
+  have hs : 0 < Real.sqrt (1 - w) := Real.sqrt_pos.mpr h1
+  rw [eq_div_iff hs.ne']
+  have e : (k * Real.sqrt (1 - w)) ^ 2 = K ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt h1.le]
+    linarith
+  calc k * Real.sqrt (1 - w) = Real.sqrt ((k * Real.sqrt (1 - w)) ^ 2) :=
+        (Real.sqrt_sq (mul_nonneg hk hs.le)).symm
+    _ = Real.sqrt (K ^ 2) := by rw [e]
+    _ = K := Real.sqrt_sq hK
+
+/-- **THE FINITE FORM.** Couplings over finitely many bonds whose squares sum to `N·K₀²` (`N` the number of bonds),
+each bond either at `k` (the set `S`) or at zero: the number of bonds at `k`, times `k²`, is `N·K₀²`. With
+`w = 1 − |S| / N` this is the hypothesis `(1 − w)·k² = K₀²` of `gathered_coupling`. -/
+theorem gathered_card (K : ι → ℝ) (k K₀ : ℝ) (S : Finset ι) (hS : ∀ e ∈ S, K e = k) (hSc : ∀ e, e ∉ S → K e = 0)
+    (h : ∑ e, K e ^ 2 = Fintype.card ι * K₀ ^ 2) : (S.card : ℝ) * k ^ 2 = Fintype.card ι * K₀ ^ 2 := by
+  have e1 : ∑ e ∈ S, K e ^ 2 = ∑ e, K e ^ 2 :=
+    Finset.sum_subset (Finset.subset_univ S) (fun e _ he => by rw [hSc e he]; norm_num)
+  have e2 : ∑ e ∈ S, K e ^ 2 = S.card * k ^ 2 := by
+    rw [Finset.sum_congr rfl (fun e he => by rw [hS e he]), Finset.sum_const, nsmul_eq_mul]
+  rw [← e2, e1, h]
+
+/-- **THE BODY'S TEMPERATURE AS A FRACTION OF ITS OWN EDGE.** The edge of a lattice of uniform coupling `c` is at
+`T = a·c` for one number `a > 0` (only `c / T` matters). A lattice at the fraction `T / (a·K)` of its edge that
+holds a share `w` of its bonds at zero has a body at that fraction times `√(1 − w)` of the body's own edge. -/
+theorem body_fraction {K k w T a : ℝ} (hK : 0 < K) (hk : 0 < k) (ha : 0 < a) (hw : w < 1)
+    (h : (1 - w) * k ^ 2 = K ^ 2) : T / (a * k) = T / (a * K) * Real.sqrt (1 - w) := by
+  have h1 : 0 < 1 - w := by linarith
+  have hs : 0 < Real.sqrt (1 - w) := Real.sqrt_pos.mpr h1
+  rw [gathered_coupling hK.le hk.le hw h]
+  field_simp
+
+/-- **GATHERING COOLS THE BODY.** With a share `0 < w < 1` of the bonds at zero, the body stands strictly inside the
+fraction of the edge the whole lattice stood at. -/
+theorem gathering_cools {K k w T a : ℝ} (hK : 0 < K) (hk : 0 < k) (ha : 0 < a) (hT : 0 < T) (hw0 : 0 < w)
+    (hw : w < 1) (h : (1 - w) * k ^ 2 = K ^ 2) : T / (a * k) < T / (a * K) := by
+  rw [body_fraction hK hk ha hw h]
+  have one_sq : (1 : ℝ) ^ 2 = 1 := one_pow 2
+  have h1 : Real.sqrt (1 - w) < 1 := by
+    rw [Real.sqrt_lt' one_pos, one_sq]
+    linarith
+  have hpos : 0 < T / (a * K) := by positivity
+  nlinarith
+
+/-- **THE WEAK SHARE A BODY NEEDS.** A body that stands at the fraction `b` of its own edge, in a lattice at the
+fraction `f` of its edge, holds the share `1 − (b / f)²` of the bonds at zero. -/
+theorem weak_share_of_fractions {f b w : ℝ} (hf : 0 < f) (hw : w < 1) (h : b = f * Real.sqrt (1 - w)) :
+    w = 1 - (b / f) ^ 2 := by
+  have h1 : 0 ≤ 1 - w := by linarith
+  have e : b / f = Real.sqrt (1 - w) := by
+    rw [h]
+    field_simp
+  rw [e, Real.sq_sqrt h1]
+  ring
+
+/-- That share is positive exactly when `b < f`: a lattice colder than the body's own setting has no room for a
+bond at zero, and one warmer than it must hold some. -/
+theorem weak_share_pos_iff {f b : ℝ} (hf : 0 < f) (hb : 0 < b) : 0 < 1 - (b / f) ^ 2 ↔ b < f := by
+  have hq : 0 < b / f := div_pos hb hf
+  constructor
+  · intro h
+    have h1 : b / f < 1 := by nlinarith
+    rwa [div_lt_one hf] at h1
+  · intro h
+    have h1 : b / f < 1 := (div_lt_one hf).mpr h
+    nlinarith
+
 def node_sq_rest_iff_plain_rest : NodeMeta :=
   { decl := ``sq_rest_iff_plain_rest, rung := 0, kind := .proven, root := .rooted,
     title := "SQUARE-BUDGET CLR (price λ = Σ R₀cK / 2ΣK², holds ΣK²): rests exactly where every bond rests under the plain bulk CLR with ONE common r = 1/λ (the budget picks which plain rest state; r is not given a value)",
@@ -1189,6 +1270,16 @@ def node_sea_absorbing : NodeMeta :=
   { decl := ``sea_absorbing, rung := 0, kind := .proven, root := .unrooted,
     title := "THE SEA IS ABSORBING beside a uniform body with kb/T ≤ 2ū: at the body's price every dangling bond shrinks (one direction; thermal averages)",
     paper := "this file (BudgetRule.lean); body_price_ge_iff; DESIGN 11.304" }
+
+def node_body_fraction : NodeMeta :=
+  { decl := ``body_fraction, rung := 0, kind := .proven, root := .mathematics,
+    title := "HELD TOTAL, GATHERED LATTICE: with a share w of the bonds at zero the body stands at the lattice's fraction of its edge times √(1 − w) of its own edge (algebra; one free number)",
+    paper := "this file (BudgetRule.lean); gathered_coupling, gathered_card; DESIGN 11.306 (post hoc reading)" }
+
+def node_weak_share_of_fractions : NodeMeta :=
+  { decl := ``weak_share_of_fractions, rung := 0, kind := .proven, root := .mathematics,
+    title := "HELD TOTAL: a body at the fraction b of its own edge in a lattice at the fraction f holds the share 1 − (b/f)² at zero, positive exactly when b < f (algebra)",
+    paper := "this file (BudgetRule.lean); weak_share_pos_iff, gathering_cools; DESIGN 11.306" }
 
 end
 
