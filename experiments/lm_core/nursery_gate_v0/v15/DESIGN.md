@@ -34009,3 +34009,85 @@ full length by a single write. A mature answer is no longer nearly frozen. None 
 `chain.log`, `carry.txt`, `configs.txt`, `check_length.txt`, `snapshot.txt`; `read_columns.py` and
 `read_columns_1305.txt`; `read_revision.py` with `read_revision_a.txt` and `read_revision_b.txt`;
 `posthoc_relapse.py` and `.txt`. The runs are in `foundation-runs/d1305`.
+
+## 11.308 WHICH STATE LASTS AT THE EDGE: T log Z OF THE WHOLE LATTICE AND OF THE GATHERED ONE, ON FIXED LATTICES (11:52, 2026-11-18): registration of a development look, before any run of a real pattern. No learning runs
+
+Michael, this morning: "Push yes. Settle the lattices edges (and explain to me what that mean)". The push is made
+(origin/main = 1db303ec6). This is the first of the two tests 11.306 proposed, the one that needs no learning runs.
+
+**The question.** Under the keys' rule without its trace a lattice at its edge was seen in two states that both
+lasted for as long as we watched: whole, and gathered (a body beside bonds at zero). Which one would it rest in,
+given time and room? 11.306 could not say.
+
+**The idea** (11.303 point 3, `BudgetRule` part G and `two_phase_ge_uniform`; nothing new here). When learning is
+slow the rule climbs T log Z of the fixed lattice at the current couplings, on the sphere of the held total. So of
+two patterns with the same total the one with the larger T log Z is the one the rule prefers. T log Z of a fixed
+pattern can be measured without any learning: d log Z / ds = <sum K cos> / T along a common scale s on the
+couplings, and log Z at s = 0 is known. For a lattice in two parts (a body at one coupling, the rest at zero) the
+bulk answer is one number of the fixed uniform lattice: with u(x) the alignment per bond at x = K / T and
+A(x) its integral, the divided lattice is higher wherever x lies below the point x* at which u x = 2 A. In a box
+the boundary between body and sea costs something, and that is what can keep a small lattice whole.
+
+**Pencil numbers already on record.** x* at 0.83 to 0.84 of the edge (mine, 11.303) or 0.863 to 0.875 (a worker's);
+the whole lattice loses its own stability at about 1.08; at the edge on side 24 a band gains about 5 and its two
+boundaries cost about 9, so the whole lattice may be the higher state there and a band the higher one only above a
+side of about 43 (a worker's crude estimate). The bands of 11.304 sat at 0.844 to 0.868 of their own edge.
+
+**Instrument** (`studies/d1308_edge/`; new files, no earlier instrument is touched).
+- `fe_mc.py`: the alignment <sum K cos> of a fixed pattern on a grid of the scale. Two samplers: exact equilibrium
+  (Metropolis with over-relaxation), and the time-stepped lattice of the learning runs (`form_hebb2.py`'s static
+  arm, written again in numba; dt 0.02).
+- Patterns: uniform lattices (sides 32, 64, 128 for the bulk; 24, 48, 96 as boxes); banded lattices (2m + 1 rows
+  of bonds at zero, which is the shape the stored bands have: 7, 13, 15, 17 rows; every m at sides 24 and 48, 27
+  widths at side 96); open chains (exact answer known); and 52 stored end states of 11.304 (their final couplings,
+  read only) as fixed patterns.
+- `judge_edge.py` (with `edge_lib.py`, `judge_edge_part2.py`, `pred_edge.json`): integrates by spline from the
+  origin, errors by resampling each point 200 times. Run once. Its code paths were tried on synthetic numbers only
+  (`foundation-scratch/edge/fake_outputs.py`).
+- 155 jobs, about two hours on eight workers. 1.00 means T / K = 0.913, the edge of the fixed lattice of side 24;
+  the table also has 0.9775, the infinite lattice's edge.
+
+**Controls** (if one fails the comparison says nothing).
+- E-C0 every output exists. E-C1 the uniform lattice agrees with the high-temperature series at x 0.1 and 0.2.
+- E-C1b the exact sampler agrees with the time-stepped one taken to zero step (side 24 at the edge).
+- E-C2 the time-stepped sampler gives the stored static twins of 11.304 (sides 24 and 48).
+- E-C3 open chains: the alignment and its integral agree with the exact Bessel forms.
+- E-C4 the bulk number at side 64 is within 0.01 of side 128. E-C5 two seeds of every side-24 pattern agree.
+
+**Lines, with what I expect** (written before any real pattern was run; the smoke runs were open chains only).
+
+| line | asks | I expect |
+|---|---|---|
+| E-BULK | x* (exact, side 128) lies in 0.83 to 0.875 of the edge | a little better than even; if outside, above |
+| E-SPIN | the whole lattice's own onset lies in 1.06 to 1.10 | 3 in 4 |
+| E-EDGE24 | side 24 at 1.00: the whole lattice is higher than every band | 3 in 5 |
+| E-EDGE96 | side 96 at 1.00: some band is higher than the whole lattice | 4 in 5 |
+| E-CROSS | the smallest side at which a band is higher at 1.00 lies in 30 to 60 | even |
+| E-CAL-IDEAL | side 24: a band is higher at 1.08, the whole lattice at 0.84 | 7 in 10 |
+| E-CAL1 | side 24 at 1.08: the stored gathered end states are higher than the stored whole ones | 7 in 10 |
+| E-CAL2 | side 48 at 1.04: the same | 7 in 10 |
+| E-WIDTH | side 24: the best band at 0.92, 1.00, 1.04, 1.08 is within one row of sites of the stored bands (5 to 7, 13 to 15, 15 to 17, 17 rows of bonds) | 3 in 5 |
+| E-THREE | side 24 at 1.00: of the three kinds of stored end state the whole one is highest | 2 in 5 |
+| E-DT | the time-stepped lattice's own x* gives a body at 0.83 to 0.88 of its edge at 0.92, 1.00 and 1.08 | 3 in 5 |
+
+A line holds only if separated by three standard errors where it compares two states; "not separated" is not a hold.
+
+**How it will be read.**
+- E-CAL1 and E-CAL-IDEAL are the calibration: at side 24 and 1.08 whole lattices became gathered one way and a
+  gathered start ended in the same state, so there the answer is known. If T log Z does not rank the states that
+  way, the premise fails for this lattice and nothing is said about the edge.
+- If they hold and E-EDGE96 holds: on fixed lattices, in the limit of slow learning and small step, the gathered
+  state is the higher one at the edge in a large enough lattice, and "whole at its edge" (11.303) was the state of
+  a small or young lattice. E-EDGE24 and E-CROSS then say from which side on.
+- Against that reading: x* at or above 1.00, or the whole lattice higher at side 96. Then the whole lattice is the
+  lasting state at the edge and my expectation is refuted.
+
+**What this cannot show.** It is fixed lattices: the rule itself is not run. The finite learning rate (weak bonds
+that hover, a body whose couplings jitter) is in the stored end states and not in the ideal bands. A band is one
+shape; bodies with holes are compared only as stored states. The main lines are exact equilibrium; the learning
+runs take a finite step, which E-DT measures in the bulk only. So a clear answer here is a prediction for the
+rule, to be tested by planting bands of chosen widths at a side well above E-CROSS (the second test of 11.306). That
+test gets its own registration, with widths from these numbers, after this read.
+
+**Workers.** One Opus reviewer reads this registration and the instrument while the jobs run. Whatever I accept is
+written as an addendum before the judge is run.
