@@ -1,0 +1,29 @@
+arm              R1    R2    R3    R4    R5  A after A B after B A after B  new rule new rule  learnt A learnt B  others openings cleared   born
+FCXP0KSE      4/4   4/4   4/4   4/4   4/4        1.000     1.000     1.000     1.000     1.000    0.981    0.977   0.001     1.00    0.00    0.0
+FCXP0KSE_C0   4/4   4/4   4/4   4/4   4/4        1.000     1.000     1.000     1.000     1.000    0.981    0.977   0.001     1.00    0.00    0.0
+FCXP0KOE      4/4   4/4   4/4   4/4   4/4        1.000     1.000     1.000     1.000     0.979    0.983    0.979   0.000     1.00    0.00   42.5
+FCXP0KOE_C0   4/4   4/4   4/4   4/4   4/4        1.000     1.000     1.000     0.969     0.948    0.983    0.979   0.000     1.00    0.00   42.5
+FCXP0KOEW     4/4   4/4   4/4   4/4   4/4        1.000     1.000     1.000     1.000     1.000    0.983    0.979   0.000     1.00    1.00   43.5
+FCXP0KOEW_C0  4/4   4/4   4/4   4/4   4/4        1.000     1.000     1.000     1.000     1.000    0.983    0.979   0.000     1.00    1.00   43.5
+
+depth 16, seed 105   evaluation  shuffled  frozen trained target no filler lit certified largest filler column  replay
+KS                       0.6641    0.2682  0.2760         0.3919         1.000     0.967              1.999806    True
+KO                       0.7240    0.2370  0.2370         0.3633         1.000     0.807              2.000000    True
+KOW                      0.7240    0.2370  0.2370         0.3633         1.000     0.807              2.000000    True
+
+carried to the fresh seeds: FCXP0KSE, FCXP0KSE_C0, FCXP0KOE, FCXP0KOE_C0, FCXP0KOEW, FCXP0KOEW_C0
+
+LINES
+Y-C0 HOLDS  (0 missing)
+Y-C1 HOLDS  (8 of 8 records equal 11.235's)
+Y-C2 HOLDS  (KS evaluation 0.6640625 against smoke 3's 0.6640625)
+Y-C3 HOLDS
+Y-LEN HOLDS  (R1 4/4, R2 4/4, R3 4/4, R4 4/4, R5 4/4)
+Y-KEEP HOLDS
+Y-LENW HOLDS  (R1 4/4, R2 4/4, R3 4/4, R4 4/4, R5 4/4)
+Y-KEEPW HOLDS
+Y-CUT0 HOLDS  (R1 4/4, R2 4/4, R3 4/4, R4 4/4, R5 4/4)
+Y-CUTW0 HOLDS  (R1 4/4, R2 4/4, R3 4/4, R4 4/4, R5 4/4)
+Y-REF0 HOLDS  (R1 4/4, R2 4/4, R3 4/4, R4 4/4, R5 4/4)
+Y-DEPTH HOLDS  (evaluation 0.7240, no filler lit 1.000, largest filler column 2.000000, replay identical True)
+Y-DEPTHW HOLDS  (evaluation 0.7240, no filler lit 1.000, largest filler column 2.000000, replay identical True)

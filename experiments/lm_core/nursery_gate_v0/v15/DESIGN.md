@@ -33886,3 +33886,126 @@ lattice's boundary is: the whole lattices of sides 48 and 64 at 1.00 would then 
 where a leading-order boundary cost is a rough thing. In the other direction the holes closed at 0.92, so at side
 24 a droplet cannot rest there; that says nothing about larger sides. This is the reason to run the banded test or
 the T log Z comparison at side 48, not a substitute for either.
+
+## 11.307 THE ANSWER COUPLINGS AT A FIXED LENGTH, ON THE GATE, READ (06:04, 2026-11-18; development, nothing claimed): every line holds, on the development seeds and on eight fresh ones. No harm is seen from holding the answers at a fixed length, provided the gate's opening clears the whole column
+
+Step 3 of the three Michael approved. The driver ran from 04:16:51 to 05:49:48 with no stop line
+(`d1305/run_1305.log`); it ran judge A once (05:06:48) and I ran judge B once (05:50:06). The snapshot's judge,
+driver, configurations, static check and `organism.py` are byte for byte the registered ones (`cmp`). On wording:
+the form "length" is the keys' rule without its trace (addendum to 11.305).
+
+**The lines.**
+
+| line | asked | found | verdict | my expectation |
+|---|---|---|---|---|
+| Y-C0, Z-C0 | every output exists | none missing (48 and 96 Gate files, three probes) | HOLD | |
+| Y-C1 | the reference arm gives 11.235's stored lives and controls on 101 to 104 | 8 of 8 records equal | HOLDS | 9 in 10: hit |
+| Y-C2 | KS gives smoke 3's stored numbers | evaluation 0.6640625 against 0.6640625 | HOLDS | 4 in 5: hit |
+| Y-C3 | whole clears counted equal the gate's openings where the option is on, none elsewhere | so in all 24 lives of stage A | HOLDS | 9 in 10: hit |
+| Y-LEN, Y-KEEP | fixed length: R1 to R5 on 4 of 4; kept numbers within 0.05 of the reference | 4 of 4 on every rung; kept numbers 1.000, 1.000, 1.000, 1.000, 0.979 | HOLD | even odds: hit |
+| Y-LENW, Y-KEEPW | the same with the whole clear | 4 of 4; every kept number 1.000 | HOLD | 3 in 5: hit |
+| Y-CUT0, Y-CUTW0, Y-REF0 | the three arms with the graded cut at 0: R1 to R5 on 4 of 4 | 4 of 4 each | HOLD | even odds each: three hits |
+| Y-DEPTH, Y-DEPTHW | depth 16: evaluation at least 0.578, no filler lit in any owner recall, replay identical | 0.7240 each, 1.000, identical | HOLD | even odds each: two hits |
+| Z-LEN, Z-LENW, Z-CUT0, Z-CUTW0, Z-REF0 | fresh seeds: on each rung at least as many of eight as the reference | 8 of 8 against 8 of 8, every rung, every arm | HOLD | 3 in 5 each: five hits |
+| Z-KEEP, Z-KEEPW | kept numbers within 0.05 of the reference's | hold | HOLD | |
+
+No line fails and none of my expectations missed. Neither thing that would have counted against the idea
+happened (Y-LEN failing; Y-DEPTH failing with the certificate intact).
+
+**The Gate** (means over the seeds; R1 to R5 are passed by every arm on every seed, 4 of 4 and 8 of 8).
+
+| arm | answers, graded cut, opening | new rule (dev, fresh) | new rule after restart (dev, fresh) | gate openings per life | whole clears | units raised at birth |
+|---|---|---|---|---|---|---|
+| FCXP0KSE (standing) | soft cap, 0.5, part | 1.000, 1.000 | 1.000, 1.000 | 1.00 | 0 | 0 |
+| FCXP0KSE_C0 | soft cap, 0, part | 1.000, 1.000 | 1.000, 1.000 | 1.00 | 0 | 0 |
+| FCXP0KOE | length, 0.5, part | 1.000, 1.000 | 0.979, 0.995 | 1.00 | 0 | 42.5, 41.8 |
+| FCXP0KOE_C0 | length, 0, part | 0.969, 0.969 | 0.948, 0.964 | 1.00 | 0 | 42.5, 41.8 |
+| FCXP0KOEW | length, 0.5, whole | 1.000, 1.000 | 1.000, 1.000 | 1.00 | 1.00 | 43.5, 44.0 |
+| FCXP0KOEW_C0 | length, 0, whole | 1.000, 1.000 | 1.000, 1.000 | 1.00 | 1.00 | 43.5, 44.0 |
+
+A after A, B after B and A after B are 1.000 in every arm on both sets of seeds; the other cues move by at most
+0.001 at the revision.
+
+**Depth 16** (seed 105, K 8, 48 per combination, 128 registers, one path).
+
+| arm | evaluation | shuffled | frozen | target in training | no filler lit | certified share | replay |
+|---|---|---|---|---|---|---|---|
+| KS (soft cap; smoke 3 again) | 0.6641 | 0.2682 | 0.2760 | 0.3919 | 1.000 | 0.967 | identical |
+| KO (length) | 0.7240 | 0.2370 | 0.2370 | 0.3633 | 1.000 | 0.807 | identical |
+| KOW (length, whole clear) | 0.7240 | 0.2370 | 0.2370 | 0.3633 | 1.000 | 0.807 | identical |
+
+Stored on this path: 0.435 without a cap, 0.638 with the one-sided rescale, 0.664 with the soft form. The fixed
+length reads 0.060 above the soft form, which is one path's worth of noise at this depth and no finding. KO and
+KOW are one run: no gate opens in this probe. The share of owner recalls that the capture certificate covers falls
+from 0.967 to 0.807 while no filler is lit in any of them: the certificate has less room when every lit bystander
+stands at full length, which is the reviewer's warning of 11.305 in a number.
+
+**The answers' lengths** (`read/read_columns.py`, prepared before the runs; read after judge A, as the addendum to
+11.305 said).
+
+| final state | held columns | median length | below 0.618 of the cap | at 0.95 of the cap or more | registers holding an answer |
+|---|---|---|---|---|---|
+| KS (soft cap) | 88 | 0.692 (0.35 of the cap) | 79.5% | 20.5% | 44 |
+| KO, KOW (length) | 90 | 2.000 | none | all, exactly | 45 |
+
+So the two arms hold the same number of answers and differ as built: under the soft cap a typical answer stands at
+a third of the cap and a fifth are at it; under the fixed length every held answer is at it. By `AnswerStiffness`
+that makes a typical answer about 2.5 times stiffer to one write and 2.9 times stronger in drive (at 0.346 of the
+cap), and every contrary write turns it by the same amount whatever its age.
+
+**The revision, trial by trial** (`read/read_revision.py`, prepared before judge B; `read/posthoc_relapse.py`,
+written after it; no line, nothing claimed). The Gate changes one cue's rule and gives ten practice trials. A
+relapse is an unrewarded trial after the first rewarded one.
+
+| arm | seeds with a relapse (dev, fresh, all) | relapses in all | first reward at trial (dev, fresh) | rewarded of ten (dev, fresh) |
+|---|---|---|---|---|
+| FCXP0KSE (standing) | 3 of 4, 3 of 8, 6 of 12 | 6 | 3.50, 3.75 | 6.75, 6.88 |
+| FCXP0KSE_C0 | 3 of 4, 3 of 8, 6 of 12 | 7 | 3.50, 3.75 | 6.75, 6.75 |
+| FCXP0KOE | 3 of 4, 3 of 8, 6 of 12 | 12 | 3.50, 4.38 | 6.00, 5.88 |
+| FCXP0KOE_C0 | 3 of 4, 4 of 8, 7 of 12 | 16 | 3.50, 4.38 | 5.75, 5.50 |
+| FCXP0KOEW | 0 of 4, 1 of 8, 1 of 12 | 1 | 4.00, 4.00 | 7.00, 6.88 |
+| FCXP0KOEW_C0 | 0 of 4, 1 of 8, 1 of 12 | 1 | 4.00, 4.00 | 7.00, 6.88 |
+
+- Without the whole clear, the fixed length revises less cleanly than the standing arm: twice as many relapses, and
+  with the graded cut off the worst seed (2103) holds its new rule at 0.792 after the ten trials and 0.708 after
+  restart. Twenty more trials bring every arm and seed to 1.000. This is what the Opus reviewer of 11.305 foresaw:
+  the gate's opening removes only the produced action's part of the column, and the fixed length raises what is
+  left to full length at the next write.
+- With the whole clear the fixed length relapses in 1 seed of 12 where the standing arm relapses in 6 of 12, and its
+  first reward comes a quarter to half a trial later. Seen after the read, on a measure I did not register, twelve seeds:
+  a lead and not a finding.
+- The graded cut's fraction is invisible wherever the opening does its work. Setting it to 0 changes one practice
+  trial of one seed in the standing arm and nothing at all in the arm with the whole clear. It matters only in the
+  arm where a residue is left (FCXP0KOE against FCXP0KOE_C0).
+
+**What it shows.** On the Gate, at 64 registers, on four development seeds and eight fresh ones, an organism whose
+answer couplings are held at a fixed length passes every rung the standing arm passes, with every kept number at
+1.000 when the gate's opening clears the whole column. In that arm (FCXP0KOEW_C0) two chosen numbers of the
+standing arm are gone: the exponent of the soft cap, and the fraction of the graded failure cut. What remains is
+the length itself (2.0, the column `MouthCapture.lean` certifies) and the gate's clearing. On the one depth-16
+path the fixed length does the cap's job: no filler is lit in any owner recall.
+
+**What it does not show.** An improvement: the standing arm is at the Gate's ceiling, so these lines can show harm
+and found none. That the fixed length can replace the cap in the standing arm: the depth ladder was not run (32
+and 64 back take half a day each), the one depth path is one path, and the certificate's cover fell on it. That a
+budget can replace the gate's clearing: it cannot, and the arm that does without a whole clear is the one that
+relapses. Nothing here is the lattice's finding of 11.303 carried over: a unit's column is a handful of couplings
+with no neighbours, and 11.306 has since narrowed that finding.
+
+**What a fixed length costs, as designed** (unchanged from 11.305 and now with numbers). Strength no longer says
+how often an answer was rewarded (every held column is exactly 2.0). About 42 to 44 units per life are raised to
+full length by a single write. A mature answer is no longer nearly frozen. None of this cost a rung here.
+
+**For Michael's ruling** (nothing is adopted; the three options stay off by default).
+- Whether FCXP0KOEW_C0 is worth a full test as a replacement for the cap and the cut's fraction: that would be the
+  depth ladder at 32 and 64 back on three paths, and the 128-register rungs, preregistered.
+- Whether the whole clear should be tested in the standing arm by itself. It is the part that removed the
+  relapses, and it is independent of the length.
+- Whether to build the trace arm for the answers (the keys' rule with its trace: an answer that moves less with
+  age), which is what "the organism's key rule on its answers" would properly be. Suggested in the addendum to
+  11.305, not built.
+
+**Files.** `studies/d1305_answer_length/read/`: `judge_a.txt`, `judge_b.txt`, `judge_b_time.txt`, `run_1305.log`,
+`chain.log`, `carry.txt`, `configs.txt`, `check_length.txt`, `snapshot.txt`; `read_columns.py` and
+`read_columns_1305.txt`; `read_revision.py` with `read_revision_a.txt` and `read_revision_b.txt`;
+`posthoc_relapse.py` and `.txt`. The runs are in `foundation-runs/d1305`.
