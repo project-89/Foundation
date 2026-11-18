@@ -1,0 +1,55 @@
+32 seeds complete in all three arms
+
+arm              R1    R2    R3    R4    R5  A after A B after B A after B  new rule new rule   relapse seeds  relapses  first  of 10  restart min  openings  cleared
+FCXP0KSE      32/32 32/32 32/32 32/32 32/32      1.000     1.000     1.000     1.000     1.000       3 of 32         3   4.06   6.84        1.000      1.00     0.00
+FCXP0KSEW     32/32 32/32 32/32 32/32 32/32      1.000     1.000     1.000     0.999     0.999       4 of 32         4   4.09   6.78        0.958      1.00     1.00
+FCXP0KSEW_C0  32/32 32/32 32/32 32/32 32/32      1.000     1.000     1.000     0.999     0.999       4 of 32         4   4.09   6.78        0.958      1.00     1.00
+
+seed  FCXP0KSE      FCXP0KSEW     FCXP0KSEW_C0
+2201  0000111111    0001111111    0001111111  
+2202  0011111111    0011111111    0011111111  
+2203  0001111111    0001111111    0001111111  
+2204  0001111111    0000111111    0000111111  
+2205  0011111111    0011111111    0011111111  
+2206  0000111111    0000111111    0000111111  
+2207  0000101111    0000111111    0000111111  
+2208  0000111111    0000111111    0000111111  
+2209  0011111111    0011111111    0011111111  
+2210  0011111111    0001011111    0001011111  
+2211  0001111111    0001111111    0001111111  
+2212  0001111111    0001011111    0001011111  
+2213  0011111111    0010111111    0010111111  
+2214  0001111111    0001111111    0001111111  
+2215  0000111111    0011111111    0011111111  
+2216  0001111111    0001111111    0001111111  
+2217  0011111111    0000111111    0000111111  
+2218  0011111111    0011111111    0011111111  
+2219  0000011111    0000111111    0000111111  
+2220  0000111111    0000111111    0000111111  
+2221  0000111111    0011111111    0011111111  
+2222  0011111111    0001111111    0001111111  
+2223  0010111111    0010111111    0010111111  
+2224  0000111111    0000111111    0000111111  
+2225  0001011111    0011111111    0011111111  
+2226  0000111111    0000111111    0000111111  
+2227  0011111111    0000111111    0000111111  
+2228  0000111111    0000111111    0000111111  
+2229  0011111111    0011111111    0011111111  
+2230  0011111111    0001111111    0001111111  
+2231  0000111111    0000111111    0000111111  
+2232  0000111111    0000111111    0000111111  
+
+LINES
+W-C0 HOLDS  (0 missing)
+W-C1 HOLDS  (8 of 8 records equal 11.305's)
+W-C2 HOLDS  (whole clears equal openings where the option is on, none elsewhere)
+W-POWER FAILS  (the standing arm relapses on 3 of 32 seeds)
+W-RELAPSE FAILS  (seeds with a relapse: standing 3, whole clear 4; only the standing arm relapses on 2, only the whole clear on 3; one-sided p 0.8125)
+W-NET HOLDS  (rewarded of ten, whole clear minus standing: -0.062 (standard error 0.179))
+W-GAIN FAILS  (-0.062 over 0.179)
+W-FIRST HOLDS  (first rewarded trial, whole clear minus standing: +0.031)
+W-RUNGS HOLDS  (no rung below the standing arm)
+W-KEEP HOLDS  (every kept number within 0.05)
+W0-RUNGS HOLDS  (no rung below the standing arm)
+W0-KEEP HOLDS  (every kept number within 0.05)
+W0-RELAPSE HOLDS  (seeds with a relapse: no graded cut 4, whole clear 4)

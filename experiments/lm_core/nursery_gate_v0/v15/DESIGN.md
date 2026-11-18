@@ -34590,3 +34590,59 @@ both.
 - In every case the sentence is about two streams of noise over 2,400 learning times: both starts persisted, or
   did not. Which lasts longer is not decided. "A width of its own" is a share unless the rows agree at sides 48
   and 96. "Keeps a band" does not include the 3-row plant.
+
+## 11.311 THE WHOLE CLEAR BY ITSELF IN THE STANDING ARM, ON THE GATE, READ (16:09, 2026-11-18; development, nothing claimed): no harm and no gain on 32 fresh seeds. The relapses it was meant to remove were rare there (3 of 32), so the question about them cannot be read
+
+Read of 11.309. 4 + 96 lives with their controls, none failed (14:17 to 16:07). The judge was run once
+(`studies/d1309_whole_clear/read/judge.txt`). My expectations were written in 11.309 before any run.
+
+**Controls.** W-C0 every output exists. W-C1 the standing arm on 2101 to 2104 gives 11.305's stored lives and
+controls number for number (8 of 8 records). W-C2 the whole clears counted equal the gate's openings where the
+option is on, and there is none in the standing arm. All three hold.
+
+**The table** (32 fresh seeds, 2201 to 2232).
+
+| arm | R1 to R5 | A after A, B after B, A after B | new rule, after restart | seeds with a relapse | first rewarded trial | rewarded of ten | lowest after restart |
+|---|---|---|---|---|---|---|---|
+| FCXP0KSE (standing) | 32 of 32 each | 1.000, 1.000, 1.000 | 1.000, 1.000 | 3 | 4.06 | 6.84 | 1.000 |
+| FCXP0KSEW (whole clear) | 32 of 32 each | 1.000, 1.000, 1.000 | 0.999, 0.999 | 4 | 4.09 | 6.78 | 0.958 |
+| FCXP0KSEW_C0 (whole clear, no graded cut) | 32 of 32 each | 1.000, 1.000, 1.000 | 0.999, 0.999 | 4 | 4.09 | 6.78 | 0.958 |
+
+**The lines, against what I expected.**
+
+| line | I expected | verdict | measured |
+|---|---|---|---|
+| W-POWER | 9 in 10 | **FAILS** | the standing arm relapses on 3 of 32 seeds; 6 were needed for W-RELAPSE to be read |
+| W-RELAPSE | even | FAILS (cannot be read) | seeds with a relapse: standing 3, whole clear 4; only the standing arm on 2, only the whole clear on 3 |
+| W-NET | 9 in 10 | HOLDS | rewarded of ten, whole clear minus standing: -0.062 (standard error 0.179); the limit was -0.5 |
+| W-GAIN | 1 in 5 | FAILS | no gain: -0.062 over 0.179 |
+| W-FIRST | 4 in 5 | HOLDS | first rewarded trial +0.031 later |
+| W-RUNGS | 4 in 5 | HOLDS | every rung 32 of 32 in both arms |
+| W-KEEP | 9 in 10 | HOLDS | every kept number within 0.05 (the largest difference is 0.001) |
+| W0-RUNGS, W0-KEEP | 3 in 4 | HOLD | the same |
+| W0-RELAPSE | 3 in 4 | HOLDS | 4 seeds against 4 |
+
+**My miss, and what it teaches.** I gave W-POWER nine in ten. Last night the standing arm had relapsed on 6 of 12
+seeds (11.307, post hoc): 3 of the 4 development seeds and 3 of 8 fresh ones. On 32 new seeds it is 3. Over all
+40 fresh seeds that is 6, about one in seven. The pattern that set this test going was found by looking, in a
+table that held the seeds the organism was developed on, and it shrank when registered. The rate of relapses in
+the standing arm is low, and the whole clear has nothing much to remove.
+
+**What the test does say.**
+- The whole clear by itself does no harm on the Gate: every rung on every seed, every kept number, the count of
+  rewarded practice trials and the first rewarded trial are the standing arm's within the limits written
+  beforehand. One seed's score after restart is 0.958 where the standing arm has 1.000.
+- It gives no gain. The two arms differ on 14 of 32 practice curves, in both directions.
+- With the whole clear on, taking away the graded failure cut changes nothing: the practice curves of the two
+  arms are the same mark for mark on all 32 seeds, and so is every printed number. On the Gate, with the whole
+  clear, the graded failure cut does no work. (That is one task and one setting; nothing is removed on it.)
+- The standing arm passes R1 to R5 on 32 of 32 fresh seeds.
+
+**Wording.** A development test. "No harm seen, no gain, and the relapse question could not be read because
+relapses were rare" (3 of 32). NOT "the whole clear removes relapses" and NOT "it does not": neither was tested
+with power. Nothing is adopted; `clear_form` stays "slot" by default.
+
+**For the decision Michael asked for** ("then we should decide where we are at with the organism learning"). Two
+development tests in a row (11.307, 11.311) changed how the answer couplings are held or cleared and found no
+harm and no gain on the Gate. On the Gate the standing arm leaves little to gain. What is open in the learning is
+depth past 128 back (11.297) and running without the computer's clock.
