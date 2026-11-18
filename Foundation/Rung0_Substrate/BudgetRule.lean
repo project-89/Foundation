@@ -66,6 +66,13 @@ HONEST SCOPE (do not round up).
   driven by the ensemble alignment `⟨c⟩_q`, not by one noisy trajectory's `cos`. The lattice runs of 11.295 and 11.296
   are single trajectories on continuous phases with Langevin noise, a clip at zero and an Euler step; none of that is
   here. Positivity of the couplings and `Σ K² ≠ 0` are hypotheses.
+- ROOT FLAGS. Rooted (their statements contain a spine object): `sq_rest_iff_plain_rest` and `sqDrift_eq_clrDrift`
+  (`clrDrift`), `joint_dissipation_conserved`, `cost_budget_joint_descent`, `hebbian_sq_budget_joint_descent`
+  (`JointCoherenceAscent.energy`). Mathematics (any gain, any vectors): `sq_budget_conserved`,
+  `write_then_rescale_hasDerivAt`. UNROOTED, rooting owed: `sq_budget_ascent`, `thermal_cost_budget_ascent` and the
+  three theorems of part E are stated over this file's own `sqDrift`, explicit rule expressions and `patternRate`;
+  `sqDrift_eq_clrDrift` is the rooting lemma, but the registry's gate follows definitions and its list of spine
+  objects, and adding `sqDrift` to that list is not mine to do.
 - Part E is first order, about the uniform lattice, with the alignments given as differentiable functions of the
   pattern's size that answer it with ONE factor `χ` (an eigen-pattern of the alignment's response; for a lattice,
   the phases at their fixed-lattice statistics, i.e. slow learning). It is not a statement about a noisy run, about
@@ -169,6 +176,17 @@ theorem sq_rest_iff_plain_rest (c K : ι → ℝ) (hK : ∑ e, K e ^ 2 ≠ 0) :
   constructor
   · intro h; rw [h]; ring
   · intro h; linarith
+
+
+/-- **ROOTING LEMMA: the square-budget rule is the spine's bulk CLR at the price read off the state.** With the CLR's
+gain `c_e·R₀(K_e)`, a bond's drift under the square budget is `clrDrift` at unit rate with `r = 1/λ`, `λ` the price
+`sqPrice` of the current couplings and alignments. (Real division: at `λ = 0` both sides are `c·R₀(K)`.) -/
+theorem sqDrift_eq_clrDrift (c K : ι → ℝ) (e : ι) :
+    sqDrift (fun e => c e * Bessel.R0 (K e)) K e
+      = clrDrift 1 (1 / sqPrice (fun e => c e * Bessel.R0 (K e)) K) (c e) (K e) := by
+  rw [clrDrift_one_div]
+  unfold sqDrift
+  ring
 
 /-- **The price at uniform coupling**: with every `K_e = k ≠ 0` and gains `ρ·c_e`, `λ = ρ·ū / (2k)`, `ū` the mean of
 the `c_e`. (For the CLR `ρ = R₀(k)`, so the `r` read off the state is `1/λ = 2k / (R₀(k)·ū)`.) -/
@@ -752,13 +770,18 @@ def node_sq_rest_iff_plain_rest : NodeMeta :=
     title := "SQUARE-BUDGET CLR (price λ = Σ R₀cK / 2ΣK², holds ΣK²): rests exactly where every bond rests under the plain bulk CLR with ONE common r = 1/λ (the budget picks which plain rest state; r is not given a value)",
     paper := "this file (BudgetRule.lean); DESIGN 11.295" }
 
+def node_sqDrift_eq_clrDrift : NodeMeta :=
+  { decl := ``sqDrift_eq_clrDrift, rung := 0, kind := .proven, root := .rooted,
+    title := "ROOTING LEMMA: with the CLR's gain c·R₀(K), a bond's drift under the square budget is the spine's clrDrift at unit rate with r = 1/λ, λ the price read off the current couplings and alignments",
+    paper := "this file (BudgetRule.lean); CLR.lean clrDrift; DESIGN 11.295" }
+
 def node_sq_budget_conserved : NodeMeta :=
-  { decl := ``sq_budget_conserved, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``sq_budget_conserved, rung := 0, kind := .proven, root := .mathematics,
     title := "Square-budget CLR: ΣK² has derivative zero along the flow (the price is forced: sqPrice_unique); at uniform coupling λ = R₀(k)ū/(2k) and a bond drifts by R₀(k)(c − ū)",
     paper := "this file (BudgetRule.lean); DESIGN 11.295" }
 
 def node_sq_budget_ascent : NodeMeta :=
-  { decl := ``sq_budget_ascent, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``sq_budget_ascent, rung := 0, kind := .proven, root := .unrooted,
     title := "Square-budget CLR at FROZEN alignments climbs Σ c·log I₀(K) at rate η Σ drift² (not a Lyapunov function of the joint flow: with moving phases the energy can rise under this rule — numerical, not Lean)",
     paper := "this file (BudgetRule.lean); DESIGN 11.295" }
 
@@ -773,7 +796,7 @@ def node_cost_budget_joint_descent : NodeMeta :=
     paper := "this file (BudgetRule.lean); DESIGN 11.295" }
 
 def node_write_then_rescale_hasDerivAt : NodeMeta :=
-  { decl := ``write_then_rescale_hasDerivAt, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``write_then_rescale_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "WRITE-THEN-RESCALE = SQUARE BUDGET: a row of fixed length L that takes a write ε·g and is rescaled moves, to first order in ε, by g − 2λK with λ = Σ gK / 2ΣK² (the organism's key rule, real entries; holds ΣK² exactly at every ε: write_then_rescale_sq)",
     paper := "this file (BudgetRule.lean); organism keys.py (the Hebbian trace) + dynamics.py; DESIGN 11.295" }
 
@@ -783,22 +806,22 @@ def node_hebbian_sq_budget_joint_descent : NodeMeta :=
     paper := "this file (BudgetRule.lean); rides joint_dissipation_conserved; DESIGN 11.295, 11.296" }
 
 def node_thermal_cost_budget_ascent : NodeMeta :=
-  { decl := ``thermal_cost_budget_ascent, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``thermal_cost_budget_ascent, rung := 0, kind := .proven, root := .unrooted,
     title := "COST-BUDGET CLR WITH NOISE (ensemble form, finite phase alphabet, detailed balance): Σ clrCost 1 (k) conserved and ⟨A⟩ + T·S non-decreasing, rate T·σ + Σ ηR₀(μW′ − ⟨c⟩)²; rest states are stationary points of T·log Z on the fixed-cost surface (reading; maximum not proved)",
     paper := "this file (BudgetRule.lean); rides ThermalJointCoherenceAscent.thermal_joint_dissipation; DESIGN 11.296" }
 
 def node_sq_budget_pattern_rate : NodeMeta :=
-  { decl := ``sq_budget_pattern_rate, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``sq_budget_pattern_rate, rung := 0, kind := .proven, root := .unrooted,
     title := "A PATTERN UNDER THE SQUARE BUDGET: about a uniform lattice (coupling k, alignment ū), a zero-sum pattern v that the alignments answer with one factor χ moves every bond's drift, to first order, by R₀(k)(χ − ū(1/k − R₀′/R₀))·v_e; the price does not move to first order",
     paper := "this file (BudgetRule.lean); DESIGN 11.299, 11.300" }
 
 def node_cost_budget_pattern_rate : NodeMeta :=
-  { decl := ``cost_budget_pattern_rate, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``cost_budget_pattern_rate, rung := 0, kind := .proven, root := .unrooted,
     title := "A PATTERN UNDER THE COST BUDGET: THE SAME RATE as under the square budget; the two budget rules have the same linear part about a uniform lattice",
     paper := "this file (BudgetRule.lean); DESIGN 11.299, 11.300" }
 
 def node_patternRate_neg_iff : NodeMeta :=
-  { decl := ``patternRate_neg_iff, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``patternRate_neg_iff, rung := 0, kind := .proven, root := .unrooted,
     title := "THE PATTERN SHRINKS IFF THE ALIGNMENT'S ELASTICITY k·χ/ū IS BELOW THE COST SLOPE'S 1 − k·R₀′/R₀: the plain rule's fold condition, applied to a pattern that keeps the total (first order, slow learning; not a statement about a noisy run)",
     paper := "this file (BudgetRule.lean); SettledLattice.stable_iff_elasticity_lt; DESIGN 11.299, 11.300" }
 

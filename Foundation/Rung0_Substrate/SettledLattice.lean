@@ -744,12 +744,12 @@ def node_stable_iff_elasticity_lt : NodeMeta :=
     paper := "this file (SettledLattice.lean); plain algebra; DESIGN 11.288, 11.292" }
 
 def node_clrCostSlope_elasticity_lt_one : NodeMeta :=
-  { decl := ``clrCostSlope_elasticity_lt_one, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``clrCostSlope_elasticity_lt_one, rung := 0, kind := .proven, root := .unrooted,
     title := "The bulk CLR's cost elasticity k·U″/U′ = 1 − k·R₀′/R₀ = 2 + k·R₀ − k/R₀ is below one at every k > 0 (r ≠ 0; independent of r)",
     paper := "this file (SettledLattice.lean); rides Bessel.hasDerivAt_R0 + Bessel.R0_deriv_pos" }
 
 def node_clr_stable_elasticity_lt_one : NodeMeta :=
-  { decl := ``clr_stable_elasticity_lt_one, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``clr_stable_elasticity_lt_one, rung := 0, kind := .proven, root := .unrooted,
     title := "STABLE REST UNDER THE BULK CLR: at a root u(k/T) = 2k/(r R₀(k)) through which the bracket falls, (k/T)u′/u < 1 (u is any function; homogeneous closure NOT derived; where a lattice's alignment elasticity is below one is measured, not proved)",
     paper := "this file (SettledLattice.lean); DESIGN 11.281, 11.288, 11.294 (addendum)" }
 
