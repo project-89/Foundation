@@ -32738,3 +32738,84 @@ is a gathering.
   would keep a uniform lattice whole beyond about 1.08 of its edge. The budget at which the onset meets the edge is
   where s(K) = 0.67, K near 2.6, which is the coupling the plain rule's r* lattice has at its edge (11.282, pencil).
   This is registered as the next look before any of it is run.
+
+## 11.300 WHERE A BUDGET LATTICE BEGINS TO GATHER: THE BUDGET AND THE LEARNING RATE (19:25, 2026-11-17): registration of a development look, before any of its runs. The pencil condition of 11.299, read there after the fact, is used here as a prediction for budgets and rates not yet run
+
+**Why.** 11.298 and 11.299: with a total held the lattice lives as its fixed twin up to 0.85 of the edge
+temperature and gives up a third or more of its bonds at 0.92. 11.299's pencil condition (a uniform budget lattice
+that learns slowly is stable while g < s) puts the onset at 0.96 for that budget, 4% above where the runs lost
+their bonds, and says two things that can be checked: the onset moves with the budget through s(K) alone, and the
+4% is a matter of the learning rate. If both hold, a lattice with a budget of about 2.6 or more that learns slowly
+would be whole at its own edge. Nobody asked for this look; it follows from tonight's reads and I register it on my
+own judgment as part of the budget question Michael approved on 17 November. It can be set aside.
+
+**What is run** (`studies/d1300_budget_onset`: `make_jobs_onset.py`, `pred_onset.json`, `jobs_a` to `jobs_h`,
+`judge_onset.py`). The instrument is 11.295's `form_budget.py`, unchanged, run by 11.295's `run_list.sh`; the driver
+first checks that the file is the one 11.295 ran and repeats its two bit-for-bit controls. Arm `budget` (sum K^2
+held). 11.299 found the same onset ladder point under either total and the pencil condition is the same for both;
+the cost arm is several times slower and is not run here. L 24, dt 0.02, ordered start at the budget's
+coupling K, seeds 31 and 32. A run lasts 600 / eta time units, so every rate gets the same amount of learning:
+6,000 units at eta 0.1 (as 11.295), 20,000 at 0.03, 60,000 at 0.01. Temperatures are fractions of each budget's own
+T_KT, the temperature at which a fixed lattice at K has stiffness / T = 2 / pi, from the table of 11.281 at
+x = K dt: 1.3702 for K 1.5, 1.9679 for K_b = 2.1725, 2.6843 for K 3. 64 runs, 88.2 million steps.
+
+| cell | fractions of its T_KT (g / s by the pencil condition) |
+|---|---|
+| K 1.5, eta 0.1 | 0.60 (0.53), 0.68 (0.66), 0.74 (0.75), 0.80 (0.91), 0.86 (1.08), 0.92 (1.33) |
+| K_b, eta 0.1 | 0.88 (0.75), 0.90 (0.80); 0.85 (0.67) and 0.92 (0.86) are 11.295's runs |
+| K 3, eta 0.1 | 0.85 (0.53), 0.90 (0.62), 0.94 (0.71), 0.98 (0.84), 1.02 (0.99), 1.06 (1.20) |
+| K_b, eta 0.03 | 0.88, 0.92, 0.96 |
+| K_b, eta 0.01 | 0.88 (0.75), 0.92 (0.86), 0.96 (0.99), 1.00 (1.16) |
+| K 3, eta 0.01 | 0.94 (0.71), 0.98 (0.84), 1.00 (0.91), 1.02 (0.99), 1.06 (1.20) |
+| K 1.5, eta 0.01 | 0.74 (0.75), 0.80 (0.91), 0.90 (1.23) |
+| K 3, fixed twin | 0.98, 1.00, 1.02 |
+
+Pencil onsets (g = s): 0.837 of its edge for K 1.5 (s 0.378), 0.962 for K_b (s 0.573), 1.022 for K 3 (s 0.726).
+
+**Lines** (a development look: they are there to count hits and misses; nothing is claimed). A cell is WHOLE when
+both seeds end with at most 0.01 of their bonds dead, NOT WHOLE when both end with more, MIXED otherwise; a mixed
+cell fails a line that names it.
+- O-C0 every run has an output. O-C3 sum K^2 within 1e-9 of its start at every record of every budget run.
+- O-LOW, K 1.5 at eta 0.1: whole at 0.60; not whole at 0.86 and 0.92.
+- O-HIGH, K 3 at eta 0.1: whole at 0.85 and 0.90; not whole at 1.02 and 1.06.
+- O-ORDER, eta 0.1: the lowest ladder fraction that is not whole is lower for K 1.5 than for K_b, and lower for K_b
+  than for K 3 (a K 3 ladder with no onset counts as later).
+- O-RATE, K_b at eta 0.01: whole at 0.88 and 0.92; not whole at 1.00.
+- O-EDGE, K 3 at eta 0.01: whole at 0.94, 0.98 and 1.00; at 1.00 its stiffness / T within the larger of 0.05 and 5%
+  of the fixed twin's; not whole at 1.06.
+- O-LOWSLOW, K 1.5 at eta 0.01: whole at 0.74; not whole at 0.90.
+No line: the cells with g / s within 0.1 of one, the cells at eta 0.03, spreads, the price, the time of first death.
+
+**My expectations, written before any run.**
+- The controls hold. O-LOW holds (four chances in five). O-ORDER holds (five in six). O-HIGH holds (two in three;
+  the doubt is 1.02 staying whole at this rate).
+- At eta 0.1 the onsets fall where g / s is 0.7 to 0.9, as for K_b in 11.298: K 1.5 first not whole at 0.74 or
+  0.80; K_b at 0.90 or 0.92, whole at 0.88; K 3 at 0.98 or 1.02.
+- O-RATE holds (two in three). The doubt is 0.92 at eta 0.01. If it is not whole there, the 4% is not a matter of
+  the rate and the reading I gave in 11.299 (single events at fast learning) is wrong.
+- O-LOWSLOW holds (three in four).
+- O-EDGE holds: even odds. Its weak point is the cell at the edge itself, g / s = 0.91.
+- No line: K_b at 0.96 and K 3 at 1.02 with eta 0.01 are not whole (three in five each); K 1.5 at 0.80 with eta
+  0.01 is whole (even odds); K_b at 0.92 with eta 0.03 is not whole (even odds).
+- Where a lattice is whole its spread at eta 0.01 is about a third of the spread at eta 0.1 (noise in a coupling
+  goes as the square root of the rate), and the price read off the state is within 1% of 2 K / (u R0(K)).
+
+**What would count against the pencil reading.** The onset not moving with the budget in the order s(K) gives
+(O-ORDER, O-LOW or O-HIGH failing), or not moving up when the lattice learns ten times more slowly (K_b at 0.92
+not whole at eta 0.01).
+
+**What this can and cannot show.** One size, two seeds, two dimensions, three budgets, a factor of ten in rate,
+one total (sum K^2). If O-EDGE holds: a lattice whose couplings still learn, under a held total with a budget of 3,
+is whole at its Kosterlitz-Thouless edge with the fixed lattice's stiffness when it learns slowly, and is no longer
+whole 6% above it. That would still leave a number to choose, since the budget must exceed about 2.6, in units
+where the rule's Bessel term takes its temperature as one. It would not be the organism. The pencil condition is
+not Lean; its long-wavelength step assumes the response of alignment to coupling is largest for the longest
+pattern, which holds for positive correlations between bond energies and is not checked here.
+
+**Seen before this registration.** 11.298 and 11.299 in full, and the post hoc numbers of 11.299's last section.
+A smoke of the 64 jobs at L 8 and 60 time units (just before this entry, on a free machine), to see that the judge runs to its
+end: nothing dies at that size and length, its lines mean nothing, and I saw them
+(scratchpad `onset_smoke/judge_smoke.txt`).
+
+**When.** Now: the machine is free after 11.296, the library build of this evening has finished, and the gate of
+tonight's commits comes after this look is read. Launch from this entry's commit with `d1300/launch.sh`.
