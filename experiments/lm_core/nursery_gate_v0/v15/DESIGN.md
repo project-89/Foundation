@@ -32937,3 +32937,21 @@ K^2; three budgets; runs of 600 learning times).
   is the same), other sizes, three dimensions, the organism.
 - The pencil condition's linear step is Lean (part E). That the table's long-wavelength response is the right chi,
   and the whole of the noisy, fast-learning side, are not.
+
+**Addendum to 11.301 (20:31, 2026-11-17): the registry's root-flag gate refused nine of my flags, and it was right.**
+With the machine free I built the library and ran the registry generation (`Tools/GenViews.lean`). It failed on its
+root-flag gate, with no axiom violation and no cross-rung leak: nine nodes I had flagged "rooted" have statements
+that reach no spine object through definitions. Seven are in `BudgetRule.lean` (`sq_budget_conserved`,
+`sq_budget_ascent`, `write_then_rescale_hasDerivAt`, `thermal_cost_budget_ascent` and the three of part E) and two
+in `SettledLattice.lean` (`clrCostSlope_elasticity_lt_one`, `clr_stable_elasticity_lt_one`, from the night of 17
+November). I had not checked the flags when I wrote them. Corrected in bd9b58528, with no theorem's statement or
+proof changed:
+- `sq_budget_conserved` and `write_then_rescale_hasDerivAt` hold for any gain and any vectors: flagged mathematics.
+- The other seven are stated over a representation of their own (`sqDrift`, explicit rule expressions,
+  `patternRate`, `clrCostSlope`): flagged unrooted, rooting owed.
+- New rooted lemma `sqDrift_eq_clrDrift`: with the CLR's gain, a bond's drift under the square budget is the
+  spine's `clrDrift` at unit rate with r = 1 / price, the price read off the current couplings and alignments. It is
+  the rooting lemma for `sqDrift`. The gate follows definitions and its own list of spine objects, and whether
+  `sqDrift` or `clrCostSlope` join that list is Michael's ruling, as it was for the entries admitted before.
+`BudgetRule.lean` now has 31 theorems and 12 node records (5 rooted, 2 mathematics, 5 unrooted). The generation was
+run again after the correction; its result and the gate's are in the commit that follows this one.
