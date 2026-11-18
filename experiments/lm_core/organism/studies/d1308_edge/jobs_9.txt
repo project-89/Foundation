@@ -1,0 +1,16 @@
+U128_t metro uniform 128 0.9:1.2:0.05 20000 20000 3
+W96_s2 metro uniform 96 0.025:2.0:0.025 3000 16000 2
+B96_R70_s2 metro strip:70 96 0.025:1.9:0.025 3000 16000 2
+B96_R68_s2 metro strip:68 96 0.025:1.9:0.025 3000 16000 2
+W96_t metro uniform 96 0.9:1.2:0.05 15000 16000 3
+B96_R72_t metro strip:72 96 0.9:1.6:0.1 15000 16000 3
+W48_t metro uniform 48 0.9:1.2:0.05 15000 20000 3
+B48_R36_t metro strip:36 48 0.9:1.6:0.1 15000 20000 3
+RA_S_L24_coolfloor_p32_f0.92_s71 metro file:@RUNS@/RA_S_L24_coolfloor_p32_f0.92_s71.npz@1.2606 24 0.025:1.0:0.025 3000 40000 1
+RA_S_L24_coolfloor_p32_f0.92_s72 metro file:@RUNS@/RA_S_L24_coolfloor_p32_f0.92_s72.npz@1.2606 24 0.025:1.0:0.025 3000 40000 1
+RA_S_L24_coolfloor_p32_f1.00_s71 metro file:@RUNS@/RA_S_L24_coolfloor_p32_f1.00_s71.npz@1.3702 24 0.025:1.0:0.025 3000 40000 1
+RA_S_L24_coolfloor_p32_f1.00_s72 metro file:@RUNS@/RA_S_L24_coolfloor_p32_f1.00_s72.npz@1.3702 24 0.025:1.0:0.025 3000 40000 1
+RA_S_L24_coolfloor_p32_f1.04_s71 metro file:@RUNS@/RA_S_L24_coolfloor_p32_f1.04_s71.npz@1.425 24 0.025:1.0:0.025 3000 40000 1
+RA_S_L24_coolfloor_p32_f1.04_s72 metro file:@RUNS@/RA_S_L24_coolfloor_p32_f1.04_s72.npz@1.425 24 0.025:1.0:0.025 3000 40000 1
+RA_S_L24_coolfloor_p32_f1.08_s71 metro file:@RUNS@/RA_S_L24_coolfloor_p32_f1.08_s71.npz@1.4798 24 0.025:1.0:0.025 3000 40000 1
+RA_S_L24_coolfloor_p32_f1.08_s72 metro file:@RUNS@/RA_S_L24_coolfloor_p32_f1.08_s72.npz@1.4798 24 0.025:1.0:0.025 3000 40000 1

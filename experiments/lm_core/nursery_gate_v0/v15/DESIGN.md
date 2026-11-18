@@ -34091,3 +34091,83 @@ test gets its own registration, with widths from these numbers, after this read.
 
 **Workers.** One Opus reviewer reads this registration and the instrument while the jobs run. Whatever I accept is
 written as an addendum before the judge is run.
+
+**Addendum to 11.308 (12:18, 2026-11-18; written while the jobs run, before any output was read): two reviewers read the
+registration and the instrument, and the reading rules are amended.** One Opus reviewer was asked to refute the
+method; one Sonnet checker read the code line by line and tested the kernels on exact systems only (299 thousand
+tokens, 17 minutes; reports in `foundation-runs/research_2026-11-18/edge_review/`). They are workers' readings;
+what follows is what I accept. The registered judge and its ranges are not changed and are run as registered. A
+second script, `judge_edge_add.py` (with `judge_edge_add2.py`; tried on synthetic numbers only), gives the amended
+verdicts. Where the two differ I read by the amended one, for the reasons written here beforehand, and report both.
+
+*The code.* No bug found that would turn a control or a line. The checker's own tests: a comb tree with distinct
+couplings against the exact Bessel values (9.4419 +- 0.0094 against 9.4418); the series at side 16; the
+time-stepped kernel is `form_hebb2.py`'s static arm, and on one bond its alignment is low by about 0.008 at dt
+0.02, linear in dt.
+
+*What the comparison can mean* (accepted; this replaces "the rule prefers" above).
+- The Lean statement (`thermal_hebbian_sq_budget_ascent`) drives the couplings by the ensemble's alignment. In that
+  form every local maximum of T log Z lasts for ever and the height decides nothing. The runs write one sample's
+  cosine: which state they leave is set by that noise, which is not a Gibbs law in the couplings and is larger on
+  loose bonds than in the body. So "higher in T log Z" means "higher in the function that slow learning climbs",
+  and does not by itself mean "lasts".
+- The comparison is one-sided. "Some ideal band is higher than the whole lattice" is robust: an ideal band is a
+  lower bound on the gathered state it would climb to, so the whole lattice is then not the highest point. "The
+  whole lattice is higher than every ideal band" excludes flat bands with unrelaxed edges only. The crossing side
+  of E-CROSS is therefore an upper estimate.
+- The calibration at 1.08 lies near the whole lattice's own onset, where any climb leaves it. Only side 48 at 1.04
+  (E-CAL2) is inside the window in which 1.00 lies. E-CAL2 joins the gate.
+
+*The label.* 1.3702 is the edge of the time-stepped lattice of side 24 (K dt 0.03). The reviewer extrapolates the
+three registered edges to zero step and gets T / K 0.926 to 0.931, so a learning run at nominal fraction f behaves
+like the exact lattice at about 1.014 to 1.019 f. I do not take that number from the reviewer: the script measures
+the map here, as the exact K / T at which the exact side-24 lattice has the alignment of the time-stepped one at
+nominal 1.00 (jobs already in the lists), and uses it only if it lies in 1.00 to 1.04. I expect 1.01 to 1.02.
+- E-CAL-IDEAL and E-WIDTH compare with learning runs, so their amended forms (E-CAL-IDEALa, E-WIDTHa) are read at
+  the mapped fractions. The reviewer's bound for the first: at 1.08 on side 24 the ideal band's gain and its two
+  boundaries are both about 9, so it is near a tie, and both things the ideal leaves out lean against the band.
+- The edge lines are read at exact 1.00 (T / K 0.913) as registered, and reported at the map of nominal 1.00 and
+  at 0.9775 as well. E-WIDTH stays scored whatever the box's state, as registered; the best band of two free rows
+  or more is printed beside it.
+
+*Decision rules, amended.*
+- A line that asks for a range (E-BULK, E-SPIN, E-CROSS, E-DT) HOLDS only if its whole three-standard-error interval
+  (for E-CROSS the range over 40 resamplings) is inside, FAILS only if it is wholly outside, and is NOT SEPARATED
+  otherwise.
+- The best of 13 to 27 widths must stand four standard errors above the whole lattice to count as "gathered".
+- Groups of stored states take the pooled spread of one state within its cell, per side, when that is larger. A
+  stored state counts as gathered when its weak share is 0.02 or more (the script's threshold, now registered).
+  No stand-in group is used in the amended lines: a missing group is "not assessable".
+
+*Controls added.*
+- E-C6: every curve's error bars against its own smoothness (each point against the cubic through its four
+  neighbours). A side whose mean z^2 exceeds 1.5 has its errors widened by the root of it.
+- E-C7: settling. Each point starts ordered and the blocks are not stored, so a slow drift could not be seen.
+  Five curves are run again with five times the settling at K / T 0.9 to 1.6 (sides 48, 96, 128) and must agree.
+  The kernel has no second start; this is the lever there is.
+- E-C5b: second seeds at side 96 for the whole lattice and two bands near the expected best width.
+- The model behind E-CROSS is compared with the direct boxes, and the periodic lattice's own finite-size term is
+  printed.
+
+*One measurement added: the stored bands without their jitter.* The eight stored band states of side 24 (0.92 to
+1.08) are averaged along the band, rescaled to their own total, and run as fixed patterns (`make_rowavg.py`,
+`jobs_9.txt`, 16 jobs with the controls above). Checked beforehand from the stored couplings: the bands are free
+rows of sites (m rows of bonds along the band and m + 1 across it at zero), which is the ideal's shape. This gives
+the band as the rule made it, edges relaxed, without the snapshot's noise. The reviewer's pencil: jitter costs
+about 0.1 (whole) to 0.3 (gathered) in log Z at side 24 and four to seven times that at sides 48 and 64; relaxed
+edges gain 0.5 to 1.5 at side 24. I expect the row-averaged bands to lie above the ideal bands of the same width
+by 0.5 to 3, and I have no expectation better than even on whether they lie above the whole lattice at 1.00.
+
+*The gate, amended.* Something is said about 1.00 only if every registered control holds, E-C7 and E-C5b hold, and
+E-CAL-IDEALa, E-CAL1a and E-CAL2a hold. If only E-CAL2a is missing, the calibration covers the climb near the
+onset and nothing more.
+
+*Not done.* Relaxing a band by the ensemble form of the rule itself (the clean upper comparison). A second start.
+Second seeds for every width at sides 48 and 96.
+
+*Wording allowed if everything holds* (the reviewer's, accepted): "On fixed lattices at T / K = 0.913 in exact
+equilibrium, a lattice with one flat band of n rows of bonds at zero and the rest at one coupling, holding the
+same total, has a higher log Z than the uniform lattice at side 96 (by X +- Y). So at side 96 the uniform lattice
+is not the highest point of the function that slow learning under the keys' rule without its trace climbs, in its
+ensemble form. This does not say which state the learning lattice at eta 0.01 and dt 0.02 rests in, or how long
+either state lasts." That last question is the planted-band test's.
