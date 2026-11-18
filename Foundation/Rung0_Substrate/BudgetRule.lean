@@ -64,6 +64,13 @@ G. THE HEBBIAN SQUARE BUDGET WITH NOISE, AND THE COMMON TANGENT (DESIGN 11.302 i
        a part at zero is at least as high as the uniform lattice of the same total whenever `f/x` is no smaller at
        `x_m`. With the fixed lattice's table this puts the whole lattice highest only below about 0.85 of its edge
        (the table and the number are not Lean; the boundary between the parts is not counted).
+H. WHICH PATTERN IS THE MOST DANGEROUS (the step DESIGN 11.300 left as an assumption).
+   `eigen_abs_le_rowSum`   a response matrix with no negative entry and equal row sums `ρ` answers no pattern more
+       strongly than the uniform change: `|χ| ≤ ρ`.
+   `hebb_every_pattern_shrinks`, `clr_every_pattern_shrinks`   so every pattern shrinks while the UNIFORM elasticity
+       `k·ρ/ū` (the `g` of the fixed lattice's table) is below one (Hebbian gain) or below the cost slope's (Bessel
+       gain). That a ferromagnetic rotator lattice's response has no negative entry is Ginibre's inequality (1970);
+       it is a hypothesis of these theorems, not proved here, and holds for phases in exact equilibrium.
 The priced (fixed `r`) counterparts already in the library: `JointCoherenceAscent.joint_coherence_ascent` (CLR gain,
 cost `clrCost r`), `ThermalJointCoherenceAscent.thermal_joint_coherence_ascent` and `thermal_joint_ascent_hebbian`
 (Hebbian gain, cost `k²/r`).
@@ -972,6 +979,61 @@ theorem two_phase_ge_uniform (f : ℝ → ℝ) (x xm θ : ℝ) (hx : 0 < x) (hxm
   rw [hθ', div_mul_eq_mul_div, le_div_iff₀ hxm]
   linarith
 
+/-! ### H. Which pattern is the most dangerous: none answers more strongly than the uniform change -/
+
+/-- **NO PATTERN ANSWERS MORE STRONGLY THAN THE UNIFORM CHANGE** (the row-sum bound). `M e f` is the response of bond
+`e`'s alignment to bond `f`'s coupling. If no entry is negative and every row has the same sum `ρ` (the response of
+one bond's alignment to a change of all couplings together), then a pattern `v ≠ 0` that the alignments answer with
+one factor `χ` (`M v = χ v`) has `|χ| ≤ ρ`. -/
+theorem eigen_abs_le_rowSum (M : ι → ι → ℝ) (ρ χ : ℝ) (v : ι → ℝ)
+    (hM : ∀ e f, 0 ≤ M e f) (hrow : ∀ e, ∑ f, M e f = ρ)
+    (hv : ∀ e, ∑ f, M e f * v f = χ * v e) (hne : ∃ e, v e ≠ 0) : |χ| ≤ ρ := by
+  classical
+  obtain ⟨e0, he0⟩ := hne
+  haveI : Nonempty ι := ⟨e0⟩
+  obtain ⟨e, -, he⟩ := Finset.exists_max_image Finset.univ (fun e => |v e|) Finset.univ_nonempty
+  have hpos : 0 < |v e| := lt_of_lt_of_le (abs_pos.mpr he0) (he e0 (Finset.mem_univ e0))
+  have h1 : |χ| * |v e| = |∑ f, M e f * v f| := by rw [hv e, abs_mul]
+  have h2 : |∑ f, M e f * v f| ≤ ∑ f, M e f * |v f| := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (le_of_eq ?_)
+    exact Finset.sum_congr rfl fun f _ => by rw [abs_mul, abs_of_nonneg (hM e f)]
+  have h3 : ∑ f, M e f * |v f| ≤ ∑ f, M e f * |v e| :=
+    Finset.sum_le_sum fun f _ => mul_le_mul_of_nonneg_left (he f (Finset.mem_univ f)) (hM e f)
+  have h4 : ∑ f, M e f * |v e| = ρ * |v e| := by rw [← Finset.sum_mul, hrow e]
+  have h5 : |χ| * |v e| ≤ ρ * |v e| := by
+    rw [h1]
+    exact (h2.trans h3).trans (le_of_eq h4)
+  exact le_of_mul_le_mul_right h5 hpos
+
+/-- **UNDER THE HEBBIAN SQUARE BUDGET EVERY PATTERN SHRINKS WHILE THE UNIFORM ELASTICITY IS BELOW ONE**, given a
+response with no negative entry. With `ρ` the response of a bond's alignment to a change of all couplings together
+(so `k·ρ/ū` is `g = d ln ū / d ln k` of the fixed lattice): if `g < 1`, every pattern the alignments answer with one
+factor has a negative first-order rate `χ − ū/k`. The long wavelength, whose `χ` comes nearest `ρ`, is the most
+dangerous, and no pattern is more dangerous than it. That the response of a ferromagnetic lattice of plane rotators
+has no negative entry is Ginibre's inequality (1970); it is a HYPOTHESIS here, not proved, and it is a statement about
+phases in exact equilibrium. -/
+theorem hebb_every_pattern_shrinks (M : ι → ι → ℝ) (ρ χ k ū : ℝ) (v : ι → ℝ)
+    (hM : ∀ e f, 0 ≤ M e f) (hrow : ∀ e, ∑ f, M e f = ρ)
+    (hv : ∀ e, ∑ f, M e f * v f = χ * v e) (hne : ∃ e, v e ≠ 0)
+    (hk : 0 < k) (hū : 0 < ū) (hg : k * ρ / ū < 1) : χ - ū / k < 0 := by
+  have hχ : χ ≤ ρ := (le_abs_self χ).trans (eigen_abs_le_rowSum M ρ χ v hM hrow hv hne)
+  have h : k * χ / ū < 1 :=
+    lt_of_le_of_lt (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hχ hk.le) hū.le) hg
+  exact (hebb_pattern_neg_iff k ū χ hk hū).mpr h
+
+/-- **THE SAME FOR THE CLR'S BESSEL GAIN**: every pattern shrinks while the uniform elasticity is below the cost
+slope's, `k·ρ/ū < 1 − k·R₀′(k)/R₀(k)` (same hypothesis on the response). -/
+theorem clr_every_pattern_shrinks (M : ι → ι → ℝ) (ρ χ k ū : ℝ) (v : ι → ℝ)
+    (hM : ∀ e f, 0 ≤ M e f) (hrow : ∀ e, ∑ f, M e f = ρ)
+    (hv : ∀ e, ∑ f, M e f * v f = χ * v e) (hne : ∃ e, v e ≠ 0)
+    (hk : 0 < k) (hū : 0 < ū)
+    (hg : k * ρ / ū < 1 - k * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k) / Bessel.R0 k) :
+    patternRate k ū χ < 0 := by
+  have hχ : χ ≤ ρ := (le_abs_self χ).trans (eigen_abs_le_rowSum M ρ χ v hM hrow hv hne)
+  have h : k * χ / ū < 1 - k * (1 - Bessel.R0 k ^ 2 - Bessel.R0 k / k) / Bessel.R0 k :=
+    lt_of_le_of_lt (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hχ hk.le) hū.le) hg
+  exact (patternRate_neg_iff k ū χ hk hū).mpr h
+
 def node_sq_rest_iff_plain_rest : NodeMeta :=
   { decl := ``sq_rest_iff_plain_rest, rung := 0, kind := .proven, root := .rooted,
     title := "SQUARE-BUDGET CLR (price λ = Σ R₀cK / 2ΣK², holds ΣK²): rests exactly where every bond rests under the plain bulk CLR with ONE common r = 1/λ (the budget picks which plain rest state; r is not given a value)",
@@ -1061,6 +1123,21 @@ def node_two_phase_ge_uniform : NodeMeta :=
   { decl := ``two_phase_ge_uniform, rung := 0, kind := .proven, root := .mathematics,
     title := "THE COMMON TANGENT IN ONE LINE: a lattice with a share θ of its bonds at budget x_m each and the rest at zero has the uniform lattice's total budget x = θ·x_m and is at least as high, f(x) ≤ θ·f(x_m), whenever f/x is no smaller at x_m (boundary not counted)",
     paper := "this file (BudgetRule.lean); DESIGN 11.302 item 3" }
+
+def node_eigen_abs_le_rowSum : NodeMeta :=
+  { decl := ``eigen_abs_le_rowSum, rung := 0, kind := .proven, root := .mathematics,
+    title := "ROW-SUM BOUND: a matrix with no negative entry and every row sum ρ has |χ| ≤ ρ for every eigen-pattern (no pattern in the couplings is answered more strongly than the uniform change)",
+    paper := "this file (BudgetRule.lean); DESIGN 11.302 addendum (the step 11.300 left open)" }
+
+def node_hebb_every_pattern_shrinks : NodeMeta :=
+  { decl := ``hebb_every_pattern_shrinks, rung := 0, kind := .proven, root := .unrooted,
+    title := "HEBBIAN SQUARE BUDGET: every eigen-pattern shrinks to first order while the uniform elasticity k·ρ/ū is below one, GIVEN a response with no negative entry (Ginibre 1970, a hypothesis here; exact-equilibrium phases); the long wavelength is the most dangerous pattern",
+    paper := "this file (BudgetRule.lean); hebb_pattern_neg_iff; DESIGN 11.302, 11.303" }
+
+def node_clr_every_pattern_shrinks : NodeMeta :=
+  { decl := ``clr_every_pattern_shrinks, rung := 0, kind := .proven, root := .unrooted,
+    title := "BESSEL-GAIN BUDGET RULES: every eigen-pattern shrinks to first order while the uniform elasticity is below the cost slope's 1 − k·R₀′/R₀, given a response with no negative entry (the same hypothesis)",
+    paper := "this file (BudgetRule.lean); patternRate_neg_iff; DESIGN 11.300, 11.301" }
 
 end
 
