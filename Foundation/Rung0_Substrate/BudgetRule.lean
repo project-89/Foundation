@@ -95,6 +95,12 @@ HONEST SCOPE (do not round up).
   three theorems of part E are stated over this file's own `sqDrift`, explicit rule expressions and `patternRate`;
   `sqDrift_eq_clrDrift` is the rooting lemma, but the registry's gate follows definitions and its list of spine
   objects, and adding `sqDrift` to that list is not mine to do.
+- Part I (the sea is absorbing): `dangling_bond_shrinks`, `sqDrift_dangling_neg`, `body_price_ge_iff`,
+  `sea_absorbing`. A bond to a site with no other bond has thermal gain `R₀(k/T)` (the free site integrates out;
+  that reading is the model and is not proved). Under the Hebbian square budget it shrinks at ANY size while the
+  price is at least `1/(4T)`, which a uniform body sets exactly when `kb/T ≤ 2ū`. This is one direction only: it
+  does not say a dangling bond grows back when the body is colder, it is about the thermal average (slow
+  learning) and not a noisy run, and it says nothing about a sea site that touches the body by two bonds.
 - Part F has part E's limits (first order, one factor `χ`, slow learning). It does NOT say the uniform lattice is
   the best state where the pattern shrinks: by the common-tangent construction on the fixed lattice's table (pencil,
   DESIGN 11.302) the whole lattice has the largest `T·log Z` on the sphere only below about 0.84 of its
@@ -116,6 +122,7 @@ import Foundation.Rung0_Substrate.JointCoherenceAscent
 import Foundation.Rung0_Substrate.ThermalJointCoherenceAscent
 import Foundation.Rung0_Substrate.BesselDeriv
 import Foundation.Rung0_Substrate.JointCoherenceConvergence
+import Foundation.Rung0_Substrate.SettledLattice
 
 namespace Foundation.Rung0
 open Foundation.Meta
@@ -1034,6 +1041,40 @@ theorem clr_every_pattern_shrinks (M : ι → ι → ℝ) (ρ χ k ū : ℝ) (v 
     lt_of_le_of_lt (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hχ hk.le) hū.le) hg
   exact (patternRate_neg_iff k ū χ hk hū).mpr h
 
+/-! ### I. The sea is absorbing: a bond to a site with no other bond dies while the price is at least `1 / (4T)` -/
+
+/-- **A DANGLING BOND SHRINKS, AT ANY SIZE, WHILE THE PRICE IS AT LEAST `1 / (4T)`.** A bond of coupling `k > 0` to a
+site that has no other bond has thermal gain `R₀(k / T)`: the free site's phase integrates out. (That reading of the
+gain is the model; it is not proved here.) Under the Hebbian square budget the bond's drift is `R₀(k / T) − 2λk`,
+and that is negative whenever `λ ≥ 1 / (4T)`, because `R₀(x) < x / 2`. -/
+theorem dangling_bond_shrinks {k T lam : ℝ} (hk : 0 < k) (hT : 0 < T) (hlam : 1 / (4 * T) ≤ lam) :
+    Bessel.R0 (k / T) - 2 * lam * k < 0 := by
+  have h := SettledLattice.R0_lt_half (div_pos hk hT)
+  have e : k / T / 2 = 2 * (1 / (4 * T)) * k := by field_simp; ring
+  have h2 : 2 * (1 / (4 * T)) * k ≤ 2 * lam * k := mul_le_mul_of_nonneg_right (by linarith) hk.le
+  linarith
+
+/-- The same as a statement about the square-budget drift: a bond whose gain is `R₀(K_e / T)` has negative drift
+while the price read off the whole lattice is at least `1 / (4T)`. -/
+theorem sqDrift_dangling_neg (g K : ι → ℝ) {T : ℝ} (hT : 0 < T) (e : ι) (hK : 0 < K e)
+    (hg : g e = Bessel.R0 (K e / T)) (hlam : 1 / (4 * T) ≤ sqPrice g K) : sqDrift g K e < 0 := by
+  unfold sqDrift
+  rw [hg]
+  exact dangling_bond_shrinks hK hT hlam
+
+/-- A uniform body of coupling `kb` and mean gain `ū` sets the price `ū / (2 kb)` (`sqPrice_uniform`). It is at least
+`1 / (4T)` exactly when `kb / T ≤ 2ū`. -/
+theorem body_price_ge_iff {kb ū T : ℝ} (hkb : 0 < kb) (hT : 0 < T) : 1 / (4 * T) ≤ ū / (2 * kb) ↔ kb / T ≤ 2 * ū := by
+  rw [div_le_div_iff₀ (by positivity) (by positivity), div_le_iff₀ hT]
+  constructor <;> intro h <;> nlinarith
+
+/-- **THE SEA IS ABSORBING BESIDE A BODY WITH `kb / T ≤ 2ū`.** At the price a uniform body sets, every dangling bond
+shrinks, whatever its size: a site that hangs by one bond loses it. Near its Kosterlitz-Thouless edge a body has
+`kb / T` near 1.1 and `ū` near 0.7, so the condition holds there; it fails for a cold body (`kb / T > 2`). -/
+theorem sea_absorbing {k kb ū T : ℝ} (hk : 0 < k) (hkb : 0 < kb) (hT : 0 < T) (h : kb / T ≤ 2 * ū) :
+    Bessel.R0 (k / T) - 2 * (ū / (2 * kb)) * k < 0 :=
+  dangling_bond_shrinks hk hT ((body_price_ge_iff hkb hT).mpr h)
+
 def node_sq_rest_iff_plain_rest : NodeMeta :=
   { decl := ``sq_rest_iff_plain_rest, rung := 0, kind := .proven, root := .rooted,
     title := "SQUARE-BUDGET CLR (price λ = Σ R₀cK / 2ΣK², holds ΣK²): rests exactly where every bond rests under the plain bulk CLR with ONE common r = 1/λ (the budget picks which plain rest state; r is not given a value)",
@@ -1138,6 +1179,16 @@ def node_clr_every_pattern_shrinks : NodeMeta :=
   { decl := ``clr_every_pattern_shrinks, rung := 0, kind := .proven, root := .unrooted,
     title := "BESSEL-GAIN BUDGET RULES: every eigen-pattern shrinks to first order while the uniform elasticity is below the cost slope's 1 − k·R₀′/R₀, given a response with no negative entry (the same hypothesis)",
     paper := "this file (BudgetRule.lean); patternRate_neg_iff; DESIGN 11.300, 11.301" }
+
+def node_dangling_bond_shrinks : NodeMeta :=
+  { decl := ``dangling_bond_shrinks, rung := 0, kind := .proven, root := .unrooted,
+    title := "HEBBIAN SQUARE BUDGET: a bond to a site with no other bond (thermal gain R₀(k/T), the model's reading) shrinks at any size while the price is at least 1/(4T)",
+    paper := "this file (BudgetRule.lean); SettledLattice.R0_lt_half; DESIGN 11.303, 11.304 (holes heal, bands stay)" }
+
+def node_sea_absorbing : NodeMeta :=
+  { decl := ``sea_absorbing, rung := 0, kind := .proven, root := .unrooted,
+    title := "THE SEA IS ABSORBING beside a uniform body with kb/T ≤ 2ū: at the body's price every dangling bond shrinks (one direction; thermal averages)",
+    paper := "this file (BudgetRule.lean); body_price_ge_iff; DESIGN 11.304" }
 
 end
 
