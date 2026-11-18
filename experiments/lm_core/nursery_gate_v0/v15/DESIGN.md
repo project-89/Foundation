@@ -33119,3 +33119,35 @@ addendum when it does.
 put part F into `BudgetRule.lean` (the pattern rate under the Hebbian gain, the scale statement, and that a
 coupling at zero moves at its gain; it compiles as a scratch file, three standard axioms to be confirmed in the
 library build).
+
+**Addendum to 11.302 (00:12, 2026-11-18; written while the runs go, before any of their outputs was read): the fourth
+worker's derivation.** An Opus worker, asked for the stability condition by pencil without being given mine, and
+for every way the expectation could fail. Its report is `foundation-runs/research_2026-11-17/hebb/derive_stability.md`.
+It is a worker's reading; I have checked only what is marked.
+- It agrees on the condition g < 1 and where it falls (1.078, 1.081, 1.085 of the edge; 1.090 as dt goes to
+  zero), on the scale symmetry (it proposed the control this look already runs), on a coupling at zero not being
+  at rest, and on the common-tangent construction.
+- It adds the step 11.300 left open. For phases in exact equilibrium the response of one bond's alignment to
+  another bond's coupling is a covariance that is never negative (Ginibre 1970), and every row of that matrix has
+  the same sum, so its largest value on patterns that keep the total is reached at the longest wavelength
+  (Perron and Frobenius). Not checked by me, not Lean, and the time-stepped lattice is not in exact equilibrium.
+- It differs on a number. Its construction puts the point above which a gathered lattice has the larger T log Z at
+  0.863 to 0.875 of the edge; mine gave 0.83 to 0.84. The difference is how the alignment is continued below the
+  table's lowest K / T (the worker uses the table's limit of small time step with the series; I fitted one more
+  term at each time step). My "about 0.01 uncertain" was too narrow: the two estimates span 0.83 to 0.875.
+- It adds an estimate of the boundary's cost (a harmonic estimate it calls crude): at the edge on L 24 the bulk
+  gain of a gathered band is about 5 T and its two boundaries cost about 9 T, so on this size the whole lattice
+  may be the best state up to about 1.06, and only lattices of side above about 43 would have a better gathered
+  state at the edge. This bears on step 2 (a size above 43; a random start; a gathered start that is cooled).
+- Its predictions for this look: whole up to 1.08 or 1.09 in runs of this length; where a lattice gathers, about
+  36% of the bonds weak at the onset and the body near 0.87 of its own edge; weak bonds hover about zero with a
+  spread near the square root of 2.8 eta, they do not sit at zero. Without the clip the rule has a sign symmetry
+  (turn a set of phases by half a turn and flip the couplings on its boundary): a sign pattern with an even
+  number of negative bonds round every plaquette is a ferromagnet in other coordinates, and a plaquette with an
+  odd number carries a half-turn of frustration, which lowers T log Z.
+- Ways to fail that it lists: a measure that cannot see gathering (met by the weak share); budgets that differ
+  only in rate at fixed eta and dt (stated in the registration); stiffness lost at fast rates to vortices dressed
+  by weakened bonds without any weak bond in the count (this look's stiffness line is at eta 0.01 only; the fast
+  cells' stiffness is printed, no line); dependence on the start; and an error of one or two percent on 1.08
+  from the table's derivative.
+The four workers used 617 thousand tokens in all (three Sonnet, one Opus), in 26 minutes.
