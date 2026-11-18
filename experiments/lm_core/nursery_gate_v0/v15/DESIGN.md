@@ -34231,3 +34231,205 @@ two standard errors wide for that reason, before any run.
 **Cost and order.** 4 + 96 lives with their controls, eight workers, about an hour and a half
 (`run_1309.sh`). It starts by itself when 11.308's second stage has ended (`d1309/chain.sh`): two drivers are never
 side by side.
+
+## 11.310 WHICH STATE IS HIGHER AT THE EDGE, ON FIXED LATTICES, READ (14:22, 2026-11-18; development, nothing claimed): the gate as amended does NOT hold. One settling control fails on one clause, so by the rule written beforehand nothing is said about the edge as a result. The numbers are reported as measured, not as findings (title changed after review, see the addendum)
+
+Read of 11.308 and its addendum. 155 + 16 jobs, none failed (11:53 to 14:17). Both judges were run once, by
+`stage2.sh` (14:17:04, 14:17:08); their outputs are in `studies/d1308_edge/read/` as they came. I wrote my
+expectations in 11.308 before any real pattern was run.
+
+**The controls.**
+- Registered, seven of seven hold. E-C0 155 of 155. E-C1 the series at x 0.1 and 0.2 (0.05023 against 0.05019;
+  0.10151 against 0.10147). E-C1b exact sampler 0.71386 +- 0.00009 against the time-stepped one taken to zero step,
+  0.71370 +- 0.00040. E-C2 the stored static twins of 11.304 are given back (0.69655 against 0.69664; 0.65287
+  against 0.65332; 0.69593 against 0.69613). E-C3 open chains, mean z^2 0.94, integral to 1.9 416.808 +- 0.025
+  against 416.793. E-C4 the bulk number at sides 32, 64, 128: 0.8713, 0.8706, 0.8703. E-C5 two seeds of every
+  side-24 pattern, mean z^2 1.09.
+- Added: E-C6 HOLDS (each curve's errors against its own smoothness: mean z^2 0.95 to 1.24 by side, nothing
+  widened). E-C5b HOLDS (second seeds at side 96: 1.32, 1.25, 0.90).
+- **E-C7 FAILS.** Five curves run again with five times the settling, 37 points at K / T 0.9 to 1.6: mean z^2 1.38
+  (2.0 allowed), mean z +0.12 (within its limit), largest |z| 3.97 where 3.5 was allowed.
+
+**The gate.** The addendum: "Something is said about 1.00 only if every registered control holds, E-C7 and E-C5b
+hold, and E-CAL-IDEALa, E-CAL1a and E-CAL2a hold." E-C7 does not hold. So this read says nothing about the edge as
+a result, and I do not use the sentence the addendum allowed. What follows is what was measured, on a control that
+did not pass. The control was there to catch a curve that had not settled, and it caught one.
+
+**The lines, both judges, against what I expected.**
+
+| line | I expected | registered | amended | measured |
+|---|---|---|---|---|
+| E-BULK | a little better than even | HOLDS | HOLDS | a divided lattice is higher above 0.8703 +- 0.0001 of the edge (K / T 1.2579) |
+| E-SPIN | 3 in 4 | HOLDS | HOLDS | the whole lattice's own onset at 1.0810 +- 0.0029 (sides 32, 64: 1.0962, 1.0752); see the post hoc note: the error is too small |
+| E-EDGE24 | 3 in 5 | HOLDS | HOLDS | side 24 at exact 1.00: whole; the best band (9 rows) is lower by 1.85 +- 0.06 |
+| E-EDGE96 | 4 in 5 | HOLDS | HOLDS | side 96 at exact 1.00: a band of 45 rows is higher by 51.96 +- 0.55; at 0.9775 by 31.17 |
+| E-CROSS | even | HOLDS | HOLDS | smallest side with a band higher at 1.00: 32 (31 to 33 over 40 resamplings); an upper estimate |
+| E-CAL-IDEAL | 7 in 10 | HOLDS | HOLDS | side 24: a band higher at 1.08 (+3.18; at its mapped fraction +5.38 +- 0.05), whole at 0.84 |
+| E-CAL1 | 7 in 10 | HOLDS | HOLDS | side 24 at 1.08, stored gathered states minus stored whole ones: +3.63 +- 0.11 |
+| E-CAL2 | 7 in 10 | HOLDS | HOLDS | side 48 at 1.04, the same: +17.26 +- 0.13 |
+| E-WIDTH | 3 in 5 | FAILS | HOLDS | best band at exact 0.92, 1.00, 1.04, 1.08: 3, 9, 13, 15 rows against the stored 5 to 7, 13 to 15, 15 to 17, 17. At the mapped fractions: 5, 13, 15, 17 |
+| E-THREE | 2 in 5 | FAILS | NOT SEPARATED | side 24 at 1.00: whole minus the state with holes +0.12 +- 0.10; whole minus the band state +2.00 +- 0.10 |
+| E-DT | 3 in 5 | HOLDS | (not amended) | the time-stepped lattice's own body at 0.8599, 0.8590, 0.8581 of its edge at 0.92, 1.00, 1.08 |
+
+Registered judge: 9 of 11 lines hold. Amended judge: nine hold and one is not separated (E-DT has no amended form).
+
+**My misses.**
+- *My own pencil number for the bulk.* I had 0.83 to 0.84 (11.303); the worker had 0.863 to 0.875. The measured
+  0.8703 is the worker's. The registered window covered both.
+- *The map.* I expected the time-stepped lattice at nominal fraction f to behave like the exact one at 1.01 to
+  1.02 f. Measured by matching the alignment at side 24: 1.0352 f (from nominal 1.00; 1.0311 from 1.08). About
+  twice my number, and the reviewer's 1.014 to 1.019. The reviewer's came from where the edge sits; this one is from
+  the alignment, which is the thing the rule writes with. They are two different maps and I had not seen that.
+- *E-WIDTH as registered.* At the exact fractions the best ideal band is two to four rows narrower than the stored
+  bands in every cell. I gave it 3 in 5.
+- *The relaxed profile.* I expected the row-averaged stored bands to lie 0.5 to 3 above the ideal bands of the same
+  width. Measured: 0.23 to 0.48 (eight states). Below my range; the gain from relaxed edges is small.
+
+**What was measured** (fixed lattices, exact equilibrium unless said; all of it under the failed control).
+- *Bulk.* A divided lattice is higher in log Z than the whole one at every fraction above 0.8703 of the edge. At
+  the edge it is higher by 1.16%, with a weak share of 0.243.
+- *Boxes at exact 1.00* (T / K 0.913). Side 24: whole (best band lower by 1.85 +- 0.06). Side 48: a band of 21
+  rows higher by 6.31 +- 0.21. Side 96: a band of 45 rows higher by 51.96 +- 0.55.
+- *Smallest side at which some band is higher:* 168 at 0.92, 59 at 0.96, 44 at 0.9775, 32 at 1.00, 21 at 1.04, 16 at
+  1.08; none up to side 400 at 0.88 and 0.84. The model behind these numbers gives the same state as the direct boxes in
+  24 of 24 separated cells. The boundary costs 0.122, 0.141, 0.157 per unit length at K / T 1.2, 1.3, 1.4.
+- *At the map of nominal 1.00* (exact 1.0352, where a learning run at dt 0.02 labelled 1.00 sits by its
+  alignment). Side 24: a band of 13 rows is higher by 0.37 +- 0.06. Side 48: 27 rows, +14.70. Side 96: 57 rows,
+  +85.78.
+- *Stored end states of 11.304 as fixed patterns.* Stored whole states lie 0.2 to 0.3 below the ideal whole
+  lattice at side 24, 0.8 to 1.0 at side 48, 1.5 at side 64: the cost of their jitter. Stored gathered states at
+  side 24 and 1.08: +3.31 and +3.36; at side 48 and 1.04: +16.09 and +16.36.
+- *The stored bands without their jitter.* Row-averaged, at exact 1.00 they lie 1.9 below the whole lattice; at
+  the mapped temperature 0.8 above it. So on side 24 the two states are within two units of log Z of each other
+  either way.
+
+**Post hoc: what E-C7's failure amounts to** (`read/posthoc_c7.py`, written after both judges were read; it changes
+no verdict).
+- The point is in the bulk curve, side 128, at K / T 1.00: the long-settled alignment is lower by 0.12% (z -3.97),
+  and at 1.05 by z -1.52. That is just on the disordered side of the transition, where settling is slowest, and the
+  sign is the one an ordered start leaves behind. So the standard run was most likely not settled at that point.
+- In the four box curves that were run again (whole and banded, sides 48 and 96) the largest |z| is 2.06.
+- With the long-settled points put in place of the standard ones: side 96, band of 49 rows, at 1.00: +50.71
+  becomes +50.21. Side 48, band of 25 rows: +5.21 becomes +5.27. The bulk number: 0.87027 becomes 0.87018.
+- The whole lattice's own onset moves from 1.0810 to 1.0699, four of its quoted errors. It is read off the bulk
+  curve exactly where the unsettled point lies. Its error of 0.0029 was too small: read it as 1.07 to 1.08.
+- This does not turn the control into a pass. Only five curves were run again, and only one start exists. Whether
+  the other curves are settled near the transition is not shown.
+
+**Post hoc: the dip between the two states** (`read/posthoc_profile.py`; stored means, no errors, no verdict).
+- One row of bonds at zero lowers log Z by 4.4, 8.3 and 15.1 at sides 24, 48 and 96 at 1.00: in proportion to
+  the side, as a boundary cost should be.
+- A band along the whole lattice is lower than the whole lattice until it is about 9 rows wide (7 at the map),
+  at side 48 and side 96 alike. From there it is higher, up to its best width.
+- So the whole lattice and the best band are two heights with a dip between them. That is the shape in which a
+  state can last without being the higher one. The dip of a full-length band is not the dip a real lattice has to
+  cross: a patch that gathers in one place first would cost less. This run did not measure that.
+
+**A fact from 11.304's stored runs that this table changes the meaning of** (post hoc). The whole lattices of side
+48 and side 64 at nominal 1.00 stayed whole to the end of their runs (four of four each). By the table a band is
+higher at side 48, by 6 at exact 1.00 and by 15 at its mapped fraction, and side 64 lies above the crossing side.
+If the table stands, those lattices were whole without being at the highest point.
+
+**What the widths say** (amended line, at fractions fixed before the read; the registered line failed). Read at
+the mapped fractions, the best ideal band is 5, 13, 15 and 17 rows wide, and the bands the rule made in 11.304
+were 5 to 7, 13 to 15, 15 to 17 and 17. Four of four. I read this as support for two things at once: the rule's
+bands sit at the width that is highest in log Z, and the alignment is the right thing to match between the
+time-stepped lattice and the exact one. One map was fitted at one point (nominal 1.00) and used at four.
+
+**Wording.**
+- Not to be said from this read: that the edge is settled; that the gathered state lasts; the addendum's allowed
+  sentence as a result. The gate did not hold.
+- May be said: "As measured on fixed lattices, with one of the settling controls not passed: at T / K 0.913 a
+  lattice of side 96 with one band of 45 rows of bonds at zero, holding the same total, has a higher log Z than
+  the uniform lattice by about 52. The failed control's own points move that number by about 0.5."
+- "Higher" is higher in the function that slow learning climbs, in its ensemble form. It does not say which state
+  the learning lattice rests in, or for how long. 11.303's "whole at its edge" keeps the wording of 11.306's review
+  (whole from a whole start, 36 runs, lasting not told from long-lived).
+
+**What I would do next** (nothing of it run; each needs its own registration).
+1. *The settling control again, with a better instrument.* A new sampler file with a second, disordered start and
+   stored blocks, for the bulk curve near the transition and for the curves the side-96 sentence uses. The measure
+   written before the run. It is a new test: 11.308's gate stays failed on the record.
+2. *The planted-band test* (the second test of 11.306), under the rule itself, with widths from the profile: at a
+   side above the crossing, bands narrower than the dip's far side (3, 5 rows) and wider (13 rows, the best width,
+   one over-wide), and a whole start. The prediction this read gives, to be registered before any run: narrow bands
+   heal, wide ones move to the best width, the whole start stays whole for as long as nothing gathers by chance.
+
+**Workers.** One Opus reviewer (does the read say more than the numbers and the failed gate allow) and one Sonnet
+checker (every number here against the judges' outputs) read this entry. What I accept is written below it.
+
+**Addendum to 11.310 (14:34, 2026-11-18): two reviewers' reports, read before anything is built on this entry.** One Opus
+adversary and one Sonnet number checker (2 agents, 230,093 tokens, 8 minutes; reports in
+`foundation-runs/research_2026-11-18/edge_read_review/`). The checker: 110 numbers against their sources, one
+mismatch (point 6); four values recomputed with its own script agree. The adversary's points below I accept. Each
+replaces the text above it names. I checked its numbers for point 2 on the stored curves; those of point 3 are the
+reviewer's.
+
+1. *The title.* As first written it ended "The numbers as measured: in a large enough lattice a banded lattice is
+   higher than the whole one from 0.870 of the edge upward". That states a result the failed gate forbids, and it
+   misleads: at 0.88 no side up to 400 has a band higher. Changed in place.
+2. *The map: there is not one.* The alignment matched at one point gives 1.0352. The time-stepped lattice's own
+   bulk number (E-DT: 0.8599, 0.8590, 0.8581 against the exact 0.8703) gives 1.013, and where its edge sits gives
+   1.014 to 1.019 (the first reviewer). I had read past my own E-DT line.
+   - "What the widths say" is withdrawn. The judge's tolerance is two rows either side, and under it every map
+     from 1.01 to 1.05 gives four of four, and the exact fractions give three of four. So the widths choose no map. The best
+     width is also barely fixed: its lead over the next width is 0.01 to 0.19 in log Z against an error near 0.06.
+     It does not show that the rule's bands sit at the highest width.
+   - Every number "at the map" above is at the alignment's map only. At 1.013 to 1.019: side 24 at nominal 1.00 is
+     whole (best band 11 rows, lower by 1.03 to 0.65), where the alignment's map said a band was higher by 0.37.
+     Side 48: a band of 21 to 23 rows higher by 9.2 to 10.5 (14.70 above). Side 96: 49 rows, higher by 64 to 70
+     (85.78 above). So which state is higher on side 24 at the learning runs' nominal 1.00 depends on the map and
+     is not known. At sides 48 and 96 a band is higher under every map from 1.00 to 1.035.
+3. *What E-C7's failure amounts to* (replaces the post hoc account).
+   - The control found a disagreement of four standard errors at one point. Whether that is a curve not settled or
+     errors that are too small near the transition is not shown: in the whole lattice of side 96 the long-settled
+     points lie the other way at 0.90, 0.95 and 1.05 (+1.13, +1.50, +2.06). "It caught one that had not settled" and
+     "most likely not settled" are withdrawn.
+   - My substitution understates the possible effect. The curves were run again at every second point (whole
+     lattices) or every fourth (bands), and I used a band of 49 rows where the sentence is about 45. The reviewer:
+     spreading the differences over all points moves side 96 by -0.86 and side 48 by +0.31. A bound: every point
+     of both curves at K / T 0.9 to 1.6 off by four standard errors against the band takes side 96 from 52.0 to
+     45.2 and side 48 from 6.3 to 3.5. The signs stand; the sizes carry about one unit. Side 24 was not run again.
+   - The onset's move to 1.0699 is partly made by putting in every second point. Filling in gives 1.0747, leaving
+     the point out 1.0761, side 64 gives 1.0752.
+4. *E-SPIN.* Both judges print HOLDS. With an error as large as the spread of its readings (0.005 to 0.011) its
+   interval leaves the window, so I read it as not separated: the whole lattice's own onset is 1.07 to 1.08, from
+   readings that disagree by more than their quoted errors.
+5. *The stored whole lattices of sides 48 and 64* (replaces "A fact from 11.304"). If the table stands they were
+   whole without being at the highest point of the ensemble function on fixed lattices. For side 48 that holds
+   under every map from 1.00 to 1.035 and under the bound of point 3; for side 64 it is the model's word only.
+   Staying whole is what a local maximum does: in the ensemble form for ever, in the sampled form for a time this
+   run did not measure. The dip is along full-length flat bands; the whole lattice's own stability is E-SPIN's
+   matter, not this profile's. "In proportion to the side" is roughly so (ratios 1.9 and 1.8).
+6. *Smaller corrections.*
+   - "Two to four rows narrower in every cell" is two to six: in the 1.00 cell it is 9 rows against 13 to 15 (the
+     checker's mismatch). The registered line failed on that one cell of four.
+   - The bulk statement holds per bond in the large-lattice limit with boundaries left out.
+   - The crossing sides (168, 59, 44, 32, 21, 16) are the model's. Its boundary term was fitted on the side-96
+     boxes, so 8 of the "24 of 24" cells are partly circular, and it leaves out the periodic lattice's own term
+     (+1.2 at sides 24 and 48), which is as large as the margins near the crossing.
+   - That the stored whole states lie low because of their jitter is my attribution; it was not tested.
+7. *My own correction to the next step.* I wrote that narrow planted bands would heal. The profile does not say
+   that: it rises with every row from the first, so by the profile a narrow band would widen. A band could close
+   only by bridges forming across it, which a profile of flat bands does not describe. Withdrawn as a prediction.
+
+**The wording now** (replaces "Wording" above).
+- Reported as measured under a failed settling control, not as a finding: on fixed lattices at T / K 0.913 in
+  exact equilibrium, side 96, a band of 45 rows of bonds at zero, same total: log Z higher than the uniform
+  lattice's by 51.96 +- 0.55 (45 under the reviewer's bound). Side 48: 6.31 +- 0.21 (3.5 under the bound).
+- Not to be said: that the edge is settled; that the gathered state lasts; the addendum's allowed sentence; any
+  number "at the map" as a statement about the learning lattice; that the widths support a map.
+- Unchanged: "higher" is higher in the function that slow learning climbs in its ensemble form, and does not say
+  which state the learning lattice rests in or for how long.
+
+**Next** (replaces "What I would do next"; nothing run).
+- *The planted-band test comes first.* The reviewer: the settling control is not needed again for the sign at
+  sides 48 and 96; it is needed if a test is run near the whole lattice's onset. The planted test asks the
+  question this look could not: what the rule itself does.
+- Its registration must have: the floor arm with phases settled first (11.306); widths that tell the maps apart
+  (side 48: best width 21 rows exact, 21 to 23 at 1.013 to 1.019, 27 at 1.035); a length and a weak-share
+  criterion for every outcome, "stays whole" included; and an expectation for narrow bands that does not lean on
+  the profile.
+- If the settling control is run again: a new sampler with ordered and random starts and stored blocks; errors
+  from the autocorrelation time; the curves, the grid (every point), the limit per point and the agreement of the
+  downstream numbers all fixed beforehand; the judge run once; no rerun on failure.

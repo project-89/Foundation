@@ -1,0 +1,21 @@
+1. z of each long-settled point against the standard one (long minus standard), with the relative difference
+  U128_t: 0.90: +0.31; 0.95: -0.69; 1.00: -3.97; 1.05: -1.52; 1.10: -0.35; 1.15: +0.22; 1.20: +0.90
+     largest at K/T 1.00: z -3.97, relative difference -1.19e-03; mean relative difference -2.24e-04
+  W96_t: 0.90: +1.13; 0.95: +1.50; 1.00: -0.78; 1.05: +2.06; 1.10: -0.08; 1.15: +0.42; 1.20: -1.74
+     largest at K/T 1.05: z +2.06, relative difference +7.84e-04; mean relative difference +2.27e-04
+  B96_R72_t: 0.90: -0.59; 1.00: -0.76; 1.10: +1.12; 1.20: +1.56; 1.30: +0.09; 1.40: +0.34; 1.50: +1.23; 1.60: -0.16
+     largest at K/T 1.20: z +1.56, relative difference +2.81e-04; mean relative difference +2.21e-05
+  W48_t: 0.90: -0.77; 0.95: +1.11; 1.00: +0.46; 1.05: +0.02; 1.10: +0.13; 1.15: -0.04; 1.20: -1.60
+     largest at K/T 1.20: z -1.60, relative difference -4.66e-04; mean relative difference +7.80e-05
+  B48_R36_t: 0.90: +1.84; 1.00: +0.43; 1.10: +1.71; 1.20: -0.53; 1.30: +0.00; 1.40: -0.13; 1.50: +1.50; 1.60: +0.24
+     largest at K/T 0.90: z +1.84, relative difference +1.72e-03; mean relative difference +3.77e-04
+
+2. the same quantities with the long-settled points in place of the standard ones
+  side 96, band of 49 rows, at 0.9775: log Z difference +25.514 standard, +25.022 long-settled, shift -0.492
+  side 96, band of 49 rows, at 1.0: log Z difference +50.706 standard, +50.209 long-settled, shift -0.497
+  side 96, band of 49 rows, at 1.04: log Z difference +87.708 standard, +87.307 long-settled, shift -0.401
+  side 48, band of 25 rows, at 0.9775: log Z difference -1.498 standard, -1.437 long-settled, shift +0.062
+  side 48, band of 25 rows, at 1.0: log Z difference +5.205 standard, +5.271 long-settled, shift +0.066
+  side 48, band of 25 rows, at 1.04: log Z difference +15.290 standard, +15.357 long-settled, shift +0.068
+  bulk, side 128, standard: gathered higher above 0.87027 of the edge; whole lattice's own onset 1.0810; gain at the edge 1.162%
+  bulk, side 128, long-settled: gathered higher above 0.87018 of the edge; whole lattice's own onset 1.0699; gain at the edge 1.165%

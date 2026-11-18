@@ -1,0 +1,35 @@
+E-C6: HOLDS (mean z^2 of each point against its neighbours' cubic, by side: 128: 1.00 (1 curves); 24: 1.04 (28 curves); 32: 1.23 (1 curves); 48: 1.08 (26 curves); 64: 1.14 (1 curves); 96: 0.95 (31 curves); F24: 1.24 (32 curves); F48: 1.05 (12 curves); F64: 1.22 (8 curves); errors widened by nothing)
+E-C7: FAILS (five times the settling, K/T 0.9 to 1.6: mean z^2 1.38, largest |z| 3.97, mean z +0.12 over 37 points; U128_t: -0.73; W96_t: +0.36; B96_R72_t: +0.36; W48_t: -0.10; B48_R36_t: +0.63)
+E-C5b: HOLDS (second seeds at side 96: mean z^2 W96: 1.32; B96_R70: 1.25; B96_R68: 0.90)
+
+map: the time-stepped lattice at nominal fraction f has the alignment of the exact lattice at 1.0352 f (from nominal 1.00; from nominal 1.08: 1.0311); used below: yes
+
+boxes as amended (state, rows of the best band, log Z difference; in brackets the best band of two free rows or more)
+  side 24: 0.84: whole, 1 rows, -7.60 +- 0.06 [5 rows, -10.08]; 0.8696: whole, 1 rows, -6.97 +- 0.06 [5 rows, -8.37]; 0.88: whole, 1 rows, -6.76 +- 0.06 [5 rows, -7.82]; 0.92: whole, 3 rows, -5.74 +- 0.06 [5 rows, -5.83]; 0.9524: whole, 5 rows, -4.43 +- 0.06 [5 rows, -4.43]; 0.96: whole, 7 rows, -4.04 +- 0.05 [7 rows, -4.04]; 0.9775: whole, 9 rows, -3.15 +- 0.06 [9 rows, -3.15]; 1.0: whole, 9 rows, -1.85 +- 0.06 [9 rows, -1.85]; 1.0352: gathered, 13 rows, +0.37 +- 0.06 [13 rows, +0.37]; 1.04: gathered, 13 rows, +0.69 +- 0.06 [13 rows, +0.69]; 1.0766: gathered, 15 rows, +2.98 +- 0.05 [15 rows, +2.98]; 1.08: gathered, 15 rows, +3.18 +- 0.05 [15 rows, +3.18]; 1.118: gathered, 17 rows, +5.38 +- 0.05 [17 rows, +5.38]
+  side 48: 0.84: whole, 1 rows, -14.83 +- 0.26 [5 rows, -18.45]; 0.8696: whole, 1 rows, -13.48 +- 0.26 [5 rows, -15.05]; 0.88: whole, 1 rows, -13.05 +- 0.26 [5 rows, -13.95]; 0.92: whole, 9 rows, -9.43 +- 0.24 [9 rows, -9.43]; 0.9524: whole, 15 rows, -4.37 +- 0.20 [15 rows, -4.37]; 0.96: whole, 15 rows, -2.85 +- 0.20 [15 rows, -2.85]; 0.9775: gathered, 19 rows, +1.12 +- 0.22 [19 rows, +1.12]; 1.0: gathered, 21 rows, +6.31 +- 0.21 [21 rows, +6.31]; 1.0352: gathered, 27 rows, +14.70 +- 0.22 [27 rows, +14.70]; 1.04: gathered, 27 rows, +15.90 +- 0.22 [27 rows, +15.90]; 1.0766: gathered, 31 rows, +25.01 +- 0.20 [31 rows, +25.01]; 1.08: gathered, 31 rows, +25.77 +- 0.20 [31 rows, +25.77]; 1.118: gathered, 35 rows, +33.68 +- 0.19 [35 rows, +33.68]
+  side 96: 0.84: whole, 1 rows, -28.10 +- 0.62 [5 rows, -33.61]; 0.8696: whole, 1 rows, -25.54 +- 0.61 [5 rows, -27.01]; 0.88: whole, 1 rows, -24.66 +- 0.60 [5 rows, -24.84]; 0.92: whole, 17 rows, -10.48 +- 0.56 [17 rows, -10.48]; 0.9524: gathered, 29 rows, +10.56 +- 0.58 [29 rows, +10.56]; 0.96: gathered, 33 rows, +16.57 +- 0.57 [33 rows, +16.57]; 0.9775: gathered, 37 rows, +31.17 +- 0.56 [37 rows, +31.17]; 1.0: gathered, 45 rows, +51.96 +- 0.55 [45 rows, +51.96]; 1.0352: gathered, 57 rows, +85.78 +- 0.55 [57 rows, +85.78]; 1.04: gathered, 57 rows, +90.63 +- 0.55 [57 rows, +90.63]; 1.0766: gathered, 65 rows, +125.61 +- 0.50 [65 rows, +125.61]; 1.08: gathered, 65 rows, +128.71 +- 0.50 [65 rows, +128.71]; 1.118: gathered, 73 rows, +160.77 +- 0.48 [73 rows, +160.77]
+E-EDGE24a: HOLDS (side 24 at exact 1.00: whole; at the map of nominal 1.00 (1.0352): gathered)
+E-EDGE96a: HOLDS (side 96 at exact 1.00: gathered, 45 rows, +51.96 +- 0.55; at 0.9775: gathered; at the map of nominal 1.00 (1.0352): gathered, +85.78 +- 0.55)
+E-CAL-IDEALa: HOLDS (side 24 at the map of nominal 1.08 (1.118): gathered, +5.38 +- 0.05; of 0.84 (0.8696): whole)
+E-WIDTHa: HOLDS (at the mapped fractions, scored whatever the box's state; 0.92: 5 rows (two free rows or more: 5) against the stored 5 to 7; 1.0: 13 rows (two free rows or more: 13) against the stored 13 to 15; 1.04: 15 rows (two free rows or more: 15) against the stored 15 to 17; 1.08: 17 rows (two free rows or more: 17) against the stored 17 to 17)
+E-BULKa: HOLDS (0.8703 +- 0.0001 against [0.83, 0.875])
+E-SPINa: HOLDS (1.0810 +- 0.0029 against [1.06, 1.1])
+E-CROSSa: HOLDS (model value 32, over 40 resamplings 31 to 32, against [30, 60] (an upper estimate: ideal bands with unrelaxed edges))
+model against the direct boxes: the same state in 24 of 24 separated cells; the periodic lattice's own term side 24: +1.18; side 48: +1.15; side 96: -0.20 (log Z of the whole lattice at the edge minus the bulk value)
+
+stored end states: pooled spread of one state within its cell, sides 24, 48, 64: 0.13, 0.19, 6.02
+E-CAL1a: HOLDS (side 24 at 1.08, gathered minus whole end states: +3.63 +- 0.11)
+E-CAL2a: HOLDS (side 48 at 1.04, gathered minus whole end states: +17.26 +- 0.13)
+E-THREEa: NOT SEPARATED (side 24 at 1.00: whole minus the holes state +0.12 +- 0.10; whole minus the band state +2.00 +- 0.10)
+row-averaged stored bands (the band the rule made, without its jitter), log Z minus the ideal whole lattice's:
+  S_L24_coolfloor_p32_f0.92_s71: 7.00 rows; stored state -6.01; row-averaged -5.90 +- 0.07 (at the mapped temperature -3.97); ideal band of 7 rows -6.29; jitter costs +0.11, the relaxed profile gains +0.39
+  S_L24_coolfloor_p32_f0.92_s72: 5.21 rows; stored state -5.61; row-averaged -5.40 +- 0.06 (at the mapped temperature -3.80); ideal band of 5 rows -5.83; jitter costs +0.21, the relaxed profile gains +0.43
+  S_L24_coolfloor_p32_f1.00_s71: 13.00 rows; stored state -2.24; row-averaged -1.90 +- 0.05 (at the mapped temperature +0.81); ideal band of 13 rows -2.22; jitter costs +0.34, the relaxed profile gains +0.33
+  S_L24_coolfloor_p32_f1.00_s72: 13.00 rows; stored state -2.18; row-averaged -1.88 +- 0.05 (at the mapped temperature +0.82); ideal band of 13 rows -2.22; jitter costs +0.31, the relaxed profile gains +0.35
+  S_L24_coolfloor_p32_f1.04_s71: 16.42 rows; stored state -0.03; row-averaged -0.02 +- 0.05 (at the mapped temperature +3.03); ideal band of 17 rows -0.25; jitter costs +0.01, the relaxed profile gains +0.23
+  S_L24_coolfloor_p32_f1.04_s72: 15.00 rows; stored state +0.62; row-averaged +0.77 +- 0.05 (at the mapped temperature +3.43); ideal band of 15 rows +0.44; jitter costs +0.16, the relaxed profile gains +0.33
+  S_L24_coolfloor_p32_f1.08_s71: 17.00 rows; stored state +3.13; row-averaged +3.35 +- 0.04 (at the mapped temperature +5.84); ideal band of 17 rows +3.00; jitter costs +0.22, the relaxed profile gains +0.35
+  S_L24_coolfloor_p32_f1.08_s72: 17.00 rows; stored state +3.22; row-averaged +3.47 +- 0.05 (at the mapped temperature +5.96); ideal band of 17 rows +3.00; jitter costs +0.25, the relaxed profile gains +0.48
+
+amended verdicts: E-C6 HOLDS; E-C7 FAILS; E-C5b HOLDS; E-EDGE24a HOLDS; E-EDGE96a HOLDS; E-CAL-IDEALa HOLDS; E-WIDTHa HOLDS; E-BULKa HOLDS; E-SPINa HOLDS; E-CROSSa HOLDS; E-CAL1a HOLDS; E-CAL2a HOLDS; E-THREEa NOT SEPARATED
+calibration as amended (E-C7, E-C5b, E-CAL-IDEALa, E-CAL1a, E-CAL2a all hold): NO

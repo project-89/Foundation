@@ -1,0 +1,54 @@
+E-C0: HOLDS (155 of 155 outputs)
+E-C1: HOLDS (x 0.1: 0.05023 against the series 0.05019, error 0.00002; x 0.2: 0.10151 against the series 0.10147, error 0.00003)
+E-C1b: HOLDS (side 24 at the edge: exact sampler 0.71386 +- 0.00009; time-stepped 0.69712, 0.70576, 0.70973 at dt 0.02, 0.01, 0.005, to zero step 0.71370 +- 0.00040)
+E-C2: HOLDS (L 24 at 1.00: 0.69655 (4 seeds) against the stored twins 0.69664 (2), allowed 0.00246; L 24 at 1.08: 0.65287 (4 seeds) against the stored twins 0.65332 (2), allowed 0.00383; L 48 at 1.00: 0.69593 (2 seeds) against the stored twins 0.69613 (2), allowed 0.00160)
+E-C3: HOLDS (open chains: mean z^2 0.94, largest |z| 2.31; integral to 1.0 130.225 +- 0.016 against 130.225; to 1.9 416.808 +- 0.025 against 416.793)
+E-C4: HOLDS (the bulk number at sides 32, 64, 128: 0.8713 +- 0.0003, 0.8706 +- 0.0002, 0.8703 +- 0.0001)
+E-C5: HOLDS (two seeds of every side-24 pattern: mean z^2 1.09, largest 1.58)
+
+bulk (exact sampler, side 128): gathered is the higher state above 0.8703 +- 0.0001 of the edge (K/T 1.2579); the whole lattice loses its own stability at 1.0810 +- 0.0029 (sides 32, 64: 1.0962, 1.0752); at the edge the divided lattice is higher by 1.16% +- 0.00%; weak share there 1 - b^2 = 0.243
+E-BULK: HOLDS (0.8703 against [0.83, 0.875])
+E-SPIN: HOLDS (1.0810 against [1.06, 1.1])
+
+boxes: the best banded lattice against the whole one (rows of bonds at zero; log Z difference)
+  side 24: 0.84: whole, 1 rows, -7.60 +- 0.06; 0.88: whole, 1 rows, -6.76 +- 0.06; 0.92: whole, 3 rows, -5.74 +- 0.05; 0.96: whole, 7 rows, -4.04 +- 0.05; 0.9775: whole, 9 rows, -3.15 +- 0.06; 1.0: whole, 9 rows, -1.85 +- 0.06; 1.04: gathered, 13 rows, +0.69 +- 0.05; 1.08: gathered, 15 rows, +3.18 +- 0.05
+  side 48: 0.84: whole, 1 rows, -14.83 +- 0.26; 0.88: whole, 1 rows, -13.05 +- 0.26; 0.92: whole, 9 rows, -9.43 +- 0.24; 0.96: whole, 15 rows, -2.85 +- 0.23; 0.9775: gathered, 19 rows, +1.12 +- 0.22; 1.0: gathered, 21 rows, +6.31 +- 0.23; 1.04: gathered, 27 rows, +15.90 +- 0.22; 1.08: gathered, 31 rows, +25.77 +- 0.21
+  side 96: 0.84: whole, 1 rows, -28.10 +- 0.63; 0.88: whole, 1 rows, -24.66 +- 0.62; 0.92: whole, 17 rows, -10.48 +- 0.59; 0.96: gathered, 33 rows, +16.57 +- 0.58; 0.9775: gathered, 37 rows, +31.17 +- 0.58; 1.0: gathered, 45 rows, +51.96 +- 0.54; 1.04: gathered, 57 rows, +90.63 +- 0.55; 1.08: gathered, 65 rows, +128.71 +- 0.47
+E-EDGE24: HOLDS (side 24 at 1.00: whole)
+E-EDGE96: HOLDS (side 96 at 1.00: gathered)
+E-CAL-IDEAL: HOLDS (side 24 at 1.08: gathered; at 0.84: whole)
+E-WIDTH: FAILS (0.92: 3 rows against the stored 5 to 7; 1.0: 9 rows against the stored 13 to 15; 1.04: 13 rows against the stored 15 to 17; 1.08: 15 rows against the stored 17 to 17)
+
+boundary term per unit length of one boundary at K/T 1.2, 1.3, 1.4: -0.122, -0.141, -0.157 (spread between widths 0.002)
+smallest side with a banded lattice higher than the whole one: 0.84: inf; 0.88: inf; 0.92: 168; 0.96: 59; 0.9775: 44; 1.0: 32; 1.04: 21; 1.08: 16; at 1.00 over 40 resamplings 31 to 33
+E-CROSS: HOLDS (32 against [30, 60])
+
+stored end states as fixed patterns: log Z minus the ideal whole lattice's, same side and temperature (total held as registered in 52 of 52)
+  S_L24_coolfloor_p31_f0.92 whole: -0.22 +- 0.07 (2 states, weak share 0.000)
+  S_L24_coolfloor_p31_f1.00 gathered: -0.32 +- 0.06 (2 states, weak share 0.161)
+  S_L24_coolfloor_p31_f1.04 gathered: +1.40 +- 0.05 (2 states, weak share 0.215)
+  S_L24_coolfloor_p31_f1.08 gathered: +3.36 +- 0.05 (2 states, weak share 0.265)
+  S_L24_coolfloor_p32_f0.92 gathered: -5.81 +- 0.20 (2 states, weak share 0.127)
+  S_L24_coolfloor_p32_f1.00 gathered: -2.21 +- 0.06 (2 states, weak share 0.271)
+  S_L24_coolfloor_p32_f1.04 gathered: +0.29 +- 0.33 (2 states, weak share 0.327)
+  S_L24_coolfloor_p32_f1.08 gathered: +3.18 +- 0.05 (2 states, weak share 0.354)
+  S_L24_f1.00 whole: -0.19 +- 0.04 (4 states, weak share 0.000)
+  S_L24_f1.08 whole: -0.29 +- 0.05 (2 states, weak share 0.000)
+  S_L24_f1.08 gathered: +3.31 +- 0.06 (2 states, weak share 0.228)
+  S_L24_long8_f1.00 whole: -0.22 +- 0.04 (4 states, weak share 0.000)
+  S_L24_long8_f1.08 gathered: +3.36 +- 0.04 (4 states, weak share 0.266)
+  S_L48_f1.00 whole: -0.79 +- 0.10 (4 states, weak share 0.000)
+  S_L48_f1.04 whole: -1.03 +- 0.15 (2 states, weak share 0.000)
+  S_L48_f1.04 gathered: +16.09 +- 0.11 (2 states, weak share 0.237)
+  S_L48_long4_f1.04 whole: -1.04 +- 0.18 (2 states, weak share 0.000)
+  S_L48_long4_f1.04 gathered: +16.36 +- 0.11 (2 states, weak share 0.266)
+  S_L64_f1.00 whole: -1.54 +- 0.11 (4 states, weak share 0.000)
+  S_L64_f1.04 gathered: +29.68 +- 4.25 (4 states, weak share 0.219)
+E-CAL1: HOLDS (side 24 at 1.08, gathered end states minus whole ones: +3.63 +- 0.06)
+E-CAL2: HOLDS (side 48 at 1.04, gathered end states minus whole ones: +17.26 +- 0.13)
+  (not a line) side 64: gathered end states at 1.04 against the ideal whole lattice, minus the same for whole end states at 1.00: +31.22 +- 4.25
+E-THREE: FAILS (side 24 at 1.00, three kinds of end state: whole: -0.21 +- 0.03 (weak 0.000); p31: -0.32 +- 0.06 (weak 0.161); p32: -2.21 +- 0.06 (weak 0.271))
+E-DT: HOLDS (at 0.92: body at 0.8599 of its own edge (+- 0.0003); the whole lattice at coupling 1.5 loses stability when 1.5 < 1.279 +- 0.022; at 1.00: body at 0.8590 of its own edge (+- 0.0003); the whole lattice at coupling 1.5 loses stability when 1.5 < 1.362 +- 0.035; at 1.08: body at 0.8581 of its own edge (+- 0.0002); the whole lattice at coupling 1.5 loses stability when 1.5 < 1.539 +- 0.014; allowed [0.83, 0.88])
+
+controls: 7 of 7 hold. lines: 9 of 11 hold; failing: ['E-WIDTH', 'E-THREE']
+At the edge (1.00): side 24 whole, side 48 gathered, side 96 gathered; in the bulk the gathered state is the higher one above 0.870 of the edge.
