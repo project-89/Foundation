@@ -34433,3 +34433,93 @@ reviewer's.
 - If the settling control is run again: a new sampler with ordered and random starts and stored blocks; errors
   from the autocorrelation time; the curves, the grid (every point), the limit per point and the agreement of the
   downstream numbers all fixed beforehand; the judge run once; no rerun on failure.
+
+## 11.312 PLANTED BANDS AT THE EDGE: WHAT THE RULE ITSELF DOES WITH A BAND OF CHOSEN WIDTH (14:40, 2026-11-18): registration of a development test, before any of its runs
+
+Michael, this morning: "Settle the lattices edges". This is the second of the two tests 11.306 proposed, and the
+first that runs the rule itself. (The number 11.311 is kept for the read of 11.309.) The look on fixed lattices
+(11.308, read in 11.310) did not pass its gate. Its numbers are used here for one thing only: to choose the
+planted widths and the windows. No line below is read as confirming them.
+
+**The question.** At the fixed lattice's edge (nominal 1.00, T / K 0.913) a lattice that begins whole has stayed
+whole (36 runs, 11.306), and a gathered lattice of side 24 has stayed gathered. Which of the two lasts when the
+lattice is large enough, and does a band have a width of its own? 11.306 put it so: plant flat bands of several
+widths. "If every width goes to one width, the gathered state is the lasting one there; if every band closes, the
+whole lattice is; if each stays where it was put, the interface is pinned and the test says nothing."
+
+**Instrument** (`studies/d1312_planted/`; new files; `form_hebb2.py` of 11.304 is used as it is).
+- The lattice and the rule are 11.304's: K 1.5, eta 0.01, dt 0.02, T 1.3702, the floor arm (couplings clipped at
+  zero; 11.304 gives the reason: without a floor a coupling can come back with the other sign and be miscounted).
+- A planted band is m free rows of sites: 2m + 1 rows of bonds at zero, every other bond at K / sqrt(1 - w), so
+  that the total is the whole lattice's. The phases are settled on the fixed planted lattice first (6,000 time
+  units), then the rule is turned on for 2,400 learning times (four times 11.304's base length).
+- `make_planted.py` (cells, parents, job lists), `run_list_planted.sh`, `judge_planted.py`, `pred_planted.json`.
+  The whole chain was tried on toy lattices (sides 8 to 16, 8 learning times, in which nothing can move).
+
+| cell | side | planted rows of bonds | seeds | what 11.310's numbers give as the best width |
+|---|---|---|---|---|
+| planted bands | 48 | 3, 9, 15, 23, 33, 41 | 81, 82 | 21 exact; 21 to 23 at the bulk number's or the edge's map; 27 at the alignment's |
+| planted bands | 96 | 25, 49, 73 | 81, 82 | 45; 49; 57 |
+| planted bands | 24 | 5, 9, 17 | 81, 82 | 9; 11; 13 (the stored bands, which came from wider ones, ended at 13) |
+| whole start | 48, 96 | none | 81, 82 | |
+| stored run of 11.304 again | 24 | (the band parent at 1.00, seed 71, base length) | 71 | |
+
+29 runs, 53 jobs with the settling jobs.
+
+**What is measured.** Width: the share of bonds below half the starting coupling, times twice the side (rows of
+weak bonds). Final width: its mean over the last quarter. Closed: the weak share of the final state is below 0.02.
+One band: the weak rows of the final state form one unbroken band holding nine in ten of the weak bonds. Still
+moving: the width at the end differs from the width at three quarters of the run by more than one row.
+
+**Controls.** P-C0 every output exists. P-C1 the total is held to 1e-9 in every record. P-C2 every plant is as
+meant: the first record's width is the planted one, and the settled couplings are the parent's bit for bit. P-C3
+the stored run is given back number for number (the instrument and the machine are 11.304's).
+
+**Lines, with what I expect** (written before any run).
+
+| line | asks | I expect |
+|---|---|---|
+| P-ONE48 | side 48: the ten bands planted at 9 to 41 rows end within 6 rows of each other; none closes; each is one band | even. If it fails, I expect bands planted narrow to end narrower than bands planted wide |
+| P-WIDTH48 | if so, their mean final width lies in 19 to 29 rows | 7 in 10 |
+| P-NARROW48 | side 48: both bands of 3 rows close | 3 in 5 |
+| P-ONE96 | side 96: the six bands planted at 25, 49 and 73 rows end within 8 rows of each other; none closes | 2 in 5 |
+| P-MAP96 | if so, their mean final width lies in 47 to 53 rows | 1 in 2; in 55 to 59 (the alignment's map) 1 in 5; in 43 to 47 (exact) 1 in 5 |
+| P-ONE24 | side 24: the six bands planted at 5, 9 and 17 rows end within 4 rows of each other; none closes | 2 in 5 |
+| P-WHOLE48 | both whole starts of side 48 stay whole (weak share below 0.02 in every record) | 4 in 5 |
+| P-WHOLE96 | both whole starts of side 96 stay whole | 3 in 5 |
+
+A line that asks for one width HOLDS if no band closed, each is one band and the widths lie within the limit. It
+is NOT FINISHED if they do not and a band is still moving. Otherwise it FAILS.
+
+*Why I expect these.*
+- The band of 3 rows is one free row of sites. Each of its sites touches the body on both sides, and the two
+  faces are the same body, so a bond that begins to grow on one side is helped from the other. A wider band has
+  no such site. Pencil only: a weak bond with one free end answers with about K / 2T = 0.36 K and decays against
+  the rule's 0.47 K; with help from the far face it can exceed it.
+- A wide band narrowed in 11.304 by about 7 rows in 300 learning times at this temperature (stored records, read
+  for this design). I have never seen a band widen at 1.00: every stored band came from a wider one. That is why
+  P-ONE48 is no better than even. 11.310's profile says a band gains with every row up to its best width, but a
+  profile on fixed lattices does not say an edge can move outward.
+- Whole starts: none of 36 gathered at 1.00 (sides 16 to 64, the arm without a floor; most ran 600 learning
+  times, four of side 48 ran 2,400). Side 96 has four times the area of side 48, and the floor arm is new here.
+
+**How it will be read.**
+- P-ONE48 or P-ONE96 holds and the whole starts stay whole: at that side both states lasted 2,400 learning times.
+  A lattice that begins whole stays whole, a lattice with a band keeps a band, and the band has a width of its
+  own. Which state a lattice is in is then a matter of how it began.
+- Bands of 9 rows and more close: the whole lattice is the lasting state there, whatever 11.310's table says.
+- Whole starts gather: the gathered state is the lasting one at that side, and "whole from a whole start" was a
+  matter of size and time.
+- Each band stays where it was put (final width against planted width with a slope near one, nothing moving):
+  the edges are pinned at this rate, and the test says only that.
+- P-MAP96 and P-ONE24 say which of 11.310's three maps, if any, gives the width the rule chooses.
+
+**What this cannot show.** One temperature. The floor arm only: the rule without a floor is not run. Flat bands
+only: a patch that gathers in one place is not planted (11.306: under a held total a planted hole is not
+decisive). Two seeds. 2,400 learning times: "lasts" means lasts that long. Nothing about rates.
+
+**Cost and order.** About three hours on eight workers. It starts by itself when 11.309's run has ended
+(`d1312/chain.sh`): two drivers are never side by side. The judge is run once, by me, after the review below.
+
+**Workers.** One Opus reviewer (the registration and what its lines can mean) and one Sonnet checker (the
+instrument's code) read this while the jobs run. What I accept is written as an addendum before the judge is run.
