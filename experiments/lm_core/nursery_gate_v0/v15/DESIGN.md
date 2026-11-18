@@ -32625,3 +32625,16 @@ theorem named the direction; it did not give a temperature, and I did not predic
 - Not shown: that no budget can. The matched total (sum W, 11.296) is the next look and is judged after this entry.
 - Not shown: anything about the organism. Its keys hold sum K^2 under a plain Hebbian write, which is the matched
   pair there (addendum to 11.296); this look used the lattice rule's Bessel-weighted write, the mismatched pair.
+
+**Note to 11.298, written at 19:08:25 after this read and before anything of 11.296 is read (its driver is still
+running; I have seen only its two control lines, which hold).** 11.296's registered expectations stand and will be
+scored as written: every line holds, the two arms agree at and below T_KT, and where the square-budget arm gathers
+the cost arm ends with fewer dead bonds. Knowing 11.295's result, what I now expect, to be scored beside them:
+- The cost arm also loses bonds between 0.85 and 0.92 of T_KT (about two chances in three). Reason: the two rules
+  have the same linear part about a uniform lattice (pencil, not Lean), and at 0.92 the square-budget arm's spread
+  grew for 1,300 time units before the first bond died, which looks like a slow instability of the uniform lattice
+  and not like a rare event. If so, K-ALIVE and K-EDGE fail as B-ALIVE and B-EDGE did, and K-SAME holds on the five
+  ladder points where both arms live.
+- If instead the cost arm lives to the edge (one chance in three), the loss in 11.295 is a property of the
+  mismatched total and not of holding a total.
+- On how many bonds die where both gather I have no confident view; the registered "fewer" stays as a guess.
