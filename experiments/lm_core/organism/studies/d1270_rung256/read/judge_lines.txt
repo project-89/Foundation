@@ -1,0 +1,49 @@
+11.270: THE 256-BACK RUNG (six bands against seven, seeds 1301 to 1304)
+CONTROLS
+   R-C0 (the arms are the ladder's configuration plus exactly the stated keys): holds
+   R-C1c (run_probe.py and read_cert.py are the ladder snapshot's, byte for byte): holds
+   SH-C1 (share.py reproduces 11.266's stored numbers for C64f and C128d): holds
+   R-C1 (as built, this snapshot is the ladder's code, bit for bit, at 4 back): holds
+   L-C2 (one write under write_keys none leaves the key rows alone): holds
+   R-C2 and B-C0 (the 256-back smokes completed; the seven-band bank is 896 units in seven bands of 128): holds
+   R-C3 (every output records its arm, 256 back, 120 per combination, noise tag 0, checkpoints 96/120): holds
+   F-C0 (snapshot.txt holds run-e26a50dc3: yes; the log records "R-C1c, R-C0, SH-C1 and F-C0 hold; 11.270 starts from run-e26a50dc3": yes): holds
+V256 (at least 3 of the 4 runs of each arm valid at 96 and 120: slots <= 120, nulls <= 0.35, contexts and fillers >= 0.95)
+   S6_256_1301: P96 slots 66 nulls 0.279 contexts 1.000 fillers 1.000 ok; P120 slots 71 nulls 0.255 contexts 1.000 fillers 1.000 ok
+   S6_256_1302: P96 slots 64 nulls 0.263 contexts 1.000 fillers 1.000 ok; P120 slots 67 nulls 0.247 contexts 1.000 fillers 1.000 ok
+   S6_256_1303: P96 slots 64 nulls 0.260 contexts 1.000 fillers 1.000 ok; P120 slots 66 nulls 0.240 contexts 1.000 fillers 0.999 ok
+   S6_256_1304: P96 slots 64 nulls 0.255 contexts 1.000 fillers 1.000 ok; P120 slots 70 nulls 0.247 contexts 1.000 fillers 1.000 ok
+   S7_256_1301: P96 slots 64 nulls 0.289 contexts 1.000 fillers 1.000 ok; P120 slots 69 nulls 0.279 contexts 1.000 fillers 1.000 ok
+   S7_256_1302: P96 slots 65 nulls 0.247 contexts 1.000 fillers 1.000 ok; P120 slots 71 nulls 0.242 contexts 1.000 fillers 1.000 ok
+   S7_256_1303: P96 slots 62 nulls 0.232 contexts 1.000 fillers 1.000 ok; P120 slots 62 nulls 0.258 contexts 1.000 fillers 0.999 ok
+   S7_256_1304: P96 slots 66 nulls 0.242 contexts 1.000 fillers 1.000 ok; P120 slots 69 nulls 0.237 contexts 1.000 fillers 1.000 ok
+V256 (six-band 4 of 4 valid, seven-band 4 of 4; dropped: none; valid pairs 4): HOLDS
+H-BOUND (largest answer column <= 2 at 96, at 120 and in the certificate, and the bound acted, on every run of the eight): HOLDS
+PHYSICS (judge_c6s.py on the eight): PASSES
+WEAR (the share of searches that accept nothing over 96 to 120, on every run; asked at most 0.01; the hand-off's value under 0.001): S6_256_1301 0.0001, S6_256_1302 0.0003, S6_256_1303 0.0005, S6_256_1304 0.0003, S7_256_1301 0.0002, S7_256_1302 0.0002, S7_256_1303 0.0003, S7_256_1304 0.0001: HOLDS
+SHARE-6 (the six-band arm's mean s2 at 96 in [0.026, 0.044]; the hand-off 0.035): mean 0.0464 over 4 runs (0.0503, 0.0454, 0.0453, 0.0444): FAILS (above)
+SHARE-7 (the seven-band arm's mean s2 at 96 in [0.045, 0.066]; the hand-off 0.054): mean 0.0646 over 4 runs (0.0692, 0.0617, 0.0618, 0.0657): HOLDS
+BAND-6 (six-band arm: band 5's mean weight in [0.15, 0.3] and the weights of bands 0 to 4 sum to at most 0.03; the hand-off 0.22, 0.01): band 5 0.345, bands 0-4 sum 0.0035; weights 0.000 0.001 0.001 0.001 0.001 0.345: FAILS
+BAND-7 (4 valid pairs used for the paired clause; seven-band arm: band 6's mean weight at least 0.12 and its power share in [0.1, 0.19]; s2(seven) above s2(six) on every paired seed, the ratio of the arms' mean s2 at least 1.25; the hand-off 0.20, 0.14, 1.54): band 6 weight 0.224 (ok), power share 0.146 (ok); s2(seven) less s2(six) by seed 1301: +0.0189, 1302: +0.0163, 1303: +0.0165, 1304: +0.0213 (ok); ratio 1.393 (ok); weights 0.000 0.001 0.001 0.001 0.001 0.310 0.224: HOLDS
+ARM-ACC (the paired difference in accuracy at 120, seven bands less six, one-sided 95% lower limit above 0; t 2.353 for 4 pairs; the hand-off +0.23 to +0.26): pairs 1301: -0.078, 1302: +0.279, 1303: +0.211, 1304: +0.219; mean +0.158, se 0.080, lower limit -0.031: FAILS
+   with 4 pairs and a paired sd near 0.09 to 0.12 this line detects a difference of about 0.11 or more; a failure excludes a difference as large as the hand-off's (+0.23 to +0.26), not a smaller one
+DESCRIBED, NO LINE
+   per run: accuracy at 96 / 120, shift fitted to those two points (prereg_256.py's fit), s2 at 120, slots in use at 120, certified share
+      S6_256_1301: 0.516 / 0.945; shift 6.517; s2(120) 0.0429; slots 71; certified share 0.881
+      S6_256_1302: 0.406 / 0.445; shift 7.305; s2(120) 0.0430; slots 67; certified share 0.763
+      S6_256_1303: 0.490 / 0.768; shift 6.737; s2(120) 0.0449; slots 66; certified share 0.785
+      S6_256_1304: 0.573 / 0.734; shift 6.677; s2(120) 0.0426; slots 70; certified share 0.711
+      S7_256_1301: 0.695 / 0.867; shift 6.353; s2(120) 0.0648; slots 69; certified share 0.968
+      S7_256_1302: 0.747 / 0.724; shift 6.445; s2(120) 0.0627; slots 71; certified share 0.916
+      S7_256_1303: 0.909 / 0.979; shift 5.643; s2(120) 0.0578; slots 62; certified share 0.899
+      S7_256_1304: 0.891 / 0.953; shift 5.779; s2(120) 0.0649; slots 69; certified share 0.826
+   six bands: mean accuracy at 96 / 120 0.496 / 0.723 over 4 valid runs; mean shift 6.809; mean s2 at 120 0.0434; mean certified share 0.785
+   seven bands: mean accuracy at 96 / 120 0.811 / 0.881 over 4 valid runs; mean shift 6.055; mean s2 at 120 0.0625; mean certified share 0.902
+   the preregistered table (prereg_256.out, cell means over the four seeds): at 96 / at 120
+      no cost past 64 back: 0.738 / 0.843
+      the power law, either arm: 0.547 / 0.679
+      the hand-off, six bands, low: 0.403 / 0.508
+      the hand-off, six bands, high: 0.381 / 0.476
+      the hand-off, seven bands: 0.611 / 0.740
+   measured: six bands 0.496 / 0.723; seven bands 0.811 / 0.881; difference at 120 (paired valid seeds) +0.158
+NOT HELD: SHARE-6, BAND-6, ARM-ACC

@@ -32423,3 +32423,114 @@ compiles, each in place of one paused rung worker (d1270/paused_by_lead.log, 14:
 - **From the library, worth keeping beside this** (`ThermalJointCoherenceAscent`, header): under a fixed price
   "ascent is not survival": the capital can rise while the couplings decay to zero (annealed limit: no living rest
   state for r below 8.2023). Under a budget the total cannot vanish; what remains open is gathering.
+
+## 11.297 THE 256-BACK RUNG READ (19:02, 2026-11-17): every control and the first four lines hold on eight valid runs; the seven-band lines hold; three bold lines fail: the six-band share is 0.0464, above the hand-off's band; band 5 carries 0.345, above its band; the accuracy difference is +0.158 with a lower limit of -0.031. The sentence fixed for the rung is not earned
+
+**What was run.** 11.270 as amended by 11.275: eight runs at 256 back on the lever organism, six bands against
+seven, seeds 1301 to 1304, noise path 0, to 120 per combination with a checkpoint at 96 and the certificate, from
+snapshot `run-e26a50dc3` (the driver from `run-3df05a039`). The driver started at 05:54:25 on 2026-11-16; its smokes
+ended and R-C1, L-C2, R-C2 and B-C0 held at 06:28:50; the eight were launched by 06:32:51. All eight ended with
+return code 0 between 17:18:55 and 18:59:09 on 2026-11-17, and the driver wrote "11.270 done" at 18:59:09. No run
+failed, so the one rerun of 11.275 was not used. I ran the judge once, at 18:59:50, on the complete folder
+(`judge_256.py lines`, unchanged since its commit in 11.275, with the run snapshot's studies folder as 11.275
+fixed; nothing on the error stream; exit code 3, the judge's code for "a line is not held"). Its output is
+`studies/d1270_rung256/read/judge_lines.txt`. Before that I had read only the driver's log (starts and ends), the
+pause logs and process lists.
+
+**Departures, wall time only.** A stopped process continues from the same state.
+- By me (`read/paused_by_lead.log`, 70 lines): on 2026-11-17 between 00:55:34 and 14:56:36 I stopped and resumed
+  workers by PID so that a numpy batch (11.281 to 11.290, the smokes of 11.295 and 11.296) or one Lean compile ran
+  in place of a worker and not on top of the eight. Per seed, both arms' workers alike: 1301 16 minutes in 9 and 10
+  pauses (longest 13 minutes); 1302 56 minutes in 2 pauses; 1303 27 minutes in 2; 1304 24 minutes in 2. In all 4.1
+  worker-hours.
+- By the power guard (`read/power_guard.log`): the machine was on battery from 17:59:49 to 18:32:33 on 2026-11-17
+  and the guard stopped the three runs still going (the seven-band runs of 1302, 1303 and 1304), then resumed them.
+- The runs took 34.8 to 36.5 hours each (11.275 said 38 to 40).
+
+**Controls.** R-C0, R-C1c, SH-C1, R-C1, L-C2, R-C2 and B-C0, R-C3 and F-C0 all hold.
+
+**The lines.**
+
+| line | asked | measured | result |
+|---|---|---|---|
+| V256 | at least 3 of 4 runs of each arm valid at 96 and 120 | 4 of 4 in each arm, 4 valid pairs; slots 62 to 71, nulls 0.232 to 0.289, contexts 1.000, fillers 0.999 to 1.000 | HOLDS |
+| H-BOUND | largest answer column at most 2 at 96, at 120 and in the certificate; the bound acted | as asked on all eight | HOLDS |
+| PHYSICS | `judge_c6s.py` on the eight | passes | PASSES |
+| WEAR | at most 0.01 of the searches accept nothing over 96 to 120 | 0.0001 to 0.0005 | HOLDS |
+| **SHARE-6** | six-band mean s² in [0.026, 0.044] (hand-off 0.035) | 0.0464 (0.0503, 0.0454, 0.0453, 0.0444) | FAILS, above |
+| **SHARE-7** | seven-band mean s² in [0.045, 0.066] (hand-off 0.054) | 0.0646 (0.0692, 0.0617, 0.0618, 0.0657) | HOLDS |
+| **BAND-6** | band 5's mean weight in [0.15, 0.30]; bands 0 to 4 sum to at most 0.03 (hand-off 0.22; 0.01) | band 5 0.345; bands 0 to 4 sum 0.0035 | FAILS, on band 5's weight |
+| **BAND-7** | band 6's weight at least 0.12, its power share in [0.10, 0.19]; s² up on every paired seed; ratio of the arms' s² at least 1.25 (hand-off 0.20; 0.14; 1.54) | 0.224; 0.146; up by 0.0189, 0.0163, 0.0165, 0.0213; ratio 1.393 | HOLDS |
+| **ARM-ACC** | paired difference at 120, seven less six: one-sided 95% lower limit above 0 (hand-off +0.23 to +0.26) | -0.078, +0.279, +0.211, +0.219; mean +0.158, se 0.080; lower limit -0.031 | FAILS |
+
+Band weights, six bands: 0.000 0.001 0.001 0.001 0.001 0.345. Seven bands: 0.000 0.001 0.001 0.001 0.001 0.310 0.224.
+
+**What the outcome allows (11.275's sentences, nothing added).**
+- The rung's sentence ("... the reading's share fell with six bands as the band hand-off says, a seventh band
+  restored it, and the seven-band organism learned more, on four fresh seeds") is NOT earned: three of the five
+  bold lines fail.
+- SHARE-6 fails high: "the share did not fall as the hand-off says. This says nothing for the power law, which
+  predicts a budget and not a share."
+- BAND-6 fails together with SHARE-6. 11.275 wrote a sentence only for BAND-6 failing while SHARE-6 holds, so none
+  is taken from it. The two failures are one fact in two readings: band 5 at 256 back carries more weight (0.345;
+  0.310 in the seven-band arm) than the measured curve gave it at z = 0.525 (0.22). The other clause of BAND-6
+  holds: bands 0 to 4 carry 0.0035 together. Band 4 has left the window, as `BandWindow` derives for the model.
+- SHARE-7 and BAND-7 hold: the added band took its seventh of the reading's power (0.146), carried a weight of
+  0.224 and raised the share on each of the four seeds, by a factor 1.39 in the arms' means.
+- ARM-ACC fails: "no difference as large as the hand-off's was found ... It is not a refutation of H1." Nothing is
+  claimed about which organism learns more.
+
+**A caution on ARM-ACC, post hoc.** 11.275 and the judge's printed remark put the line's power at "about 0.11 or
+more" from a paired spread near 0.09 to 0.12. The measured paired standard deviation is 0.160. One pair is negative
+(1301: the six-band run went from 0.516 at 96 to 0.945 at 120). At the measured spread the two-sided 95% interval
+of the mean difference is -0.10 to +0.41. It holds zero and it holds the hand-off's +0.23 to +0.26. So the judge's
+printed remark, "a failure excludes a difference as large as the hand-off's", does not hold at the measured spread:
+this rung neither shows that the seven-band organism learns more nor excludes that it does by as much as the
+hand-off said. The line's result stands as judged: FAILS.
+
+**Described, no line.**
+
+| run | accuracy at 96 / 120 | shift | s² at 120 | slots | certified share |
+|---|---|---|---|---|---|
+| S6_256_1301 | 0.516 / 0.945 | 6.517 | 0.0429 | 71 | 0.881 |
+| S6_256_1302 | 0.406 / 0.445 | 7.305 | 0.0430 | 67 | 0.763 |
+| S6_256_1303 | 0.490 / 0.768 | 6.737 | 0.0449 | 66 | 0.785 |
+| S6_256_1304 | 0.573 / 0.734 | 6.677 | 0.0426 | 70 | 0.711 |
+| S7_256_1301 | 0.695 / 0.867 | 6.353 | 0.0648 | 69 | 0.968 |
+| S7_256_1302 | 0.747 / 0.724 | 6.445 | 0.0627 | 71 | 0.916 |
+| S7_256_1303 | 0.909 / 0.979 | 5.643 | 0.0578 | 62 | 0.899 |
+| S7_256_1304 | 0.891 / 0.953 | 5.779 | 0.0649 | 69 | 0.826 |
+
+- Six bands: mean accuracy 0.496 / 0.723, mean shift 6.809, mean s² at 120 0.0434, mean certified share 0.785.
+- Seven bands: 0.811 / 0.881, mean shift 6.055, mean s² at 120 0.0625, mean certified share 0.902.
+- Against the table of 11.270 (at 96 / at 120): no cost past 64 back 0.738 / 0.843; the power law 0.547 / 0.679;
+  the hand-off with six bands 0.38 to 0.40 / 0.48 to 0.51; the hand-off with seven bands 0.611 / 0.740. The six-band
+  arm sits between the hand-off and the power law at 96 and above the power law at 120. The seven-band arm sits
+  above "no cost" at both. 11.275 put the noise of these levels near 0.10, so they decide nothing by a line. The
+  six-band level at 120 is 0.21 to 0.25 above the hand-off's.
+- For scale, from 11.270's fixed inputs: the lever's share at 96 was 0.0653 at 64 back and 0.0602 at 128 back (two
+  runs). Against the 128-back value the six-band share fell by 23% this octave; the hand-off said 42%.
+- The six-band share at 120 (0.0434) lies inside SHARE-6's band. The line is read at 96, as registered, and is not
+  re-read at 120.
+- Seed 1302 is the slow seed in both arms (0.445 and 0.724 at 120); its seven-band run fell between 96 and 120.
+
+**Against my expectations (11.270).**
+- Met: every control; V256, H-BOUND, PHYSICS and WEAR; SHARE-7 and BAND-7, the pair I was least sure of (60%).
+- Missed: SHARE-6 (I said it holds, toward 0.034 to 0.042; it is 0.0464, outside the band). BAND-6 (I said it
+  holds; band 5 is at 0.345). ARM-ACC (I said it holds if BAND-7 does, with a difference of +0.10 to +0.25; the mean
+  is inside that range and the line fails). The six-band mean at 120 (I said 0.45 to 0.62; it is 0.723).
+- The misses lie on one side: with six bands the organism kept more of its reading and learned more at 256 back
+  than the hand-off, read from the weight curve measured up to 128 back, said it would.
+
+**What this does and does not say about the depth law (no ruling here; stage 2's closure is Michael's).**
+- The hand-off's quantitative prediction for six bands is refuted at this octave. What failed is the weight curve's
+  value at the bank's edge (band 5 at z = 0.525: 0.31 to 0.35 measured against 0.22), not the statement that band 4
+  has left the window.
+- Held: a seventh band carries context as built and raises the share on every seed.
+- Not shown: that the seven-band organism learns more (the line fails), and equally not excluded.
+- Not separated: the power law from the band law. No line measures a budget, and the levels carry about 0.10 of
+  noise. The six-band level, as described, is nearer the power law's than the hand-off's.
+- Not to be done with these runs: refit the weight curve through the 256-back point and call the refit the law. A
+  refit is a new fit; it would need its own registration and fresh seeds.
+- What stays as 11.275 said: four seeds, one noise path a seed; the seven-band bank has 128 more units; 256 back is
+  the deepest this world allows.
