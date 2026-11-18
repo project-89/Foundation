@@ -33272,3 +33272,116 @@ used; two dimensions; three budgets; two rates; runs of 600 learning times).
 - Lean: the linear step for this rule, the scale statement and "a coupling at zero moves at its gain" are part F of
   `BudgetRule.lean` (three standard axioms, no sorry; in the library build of this night). The response of a
   lattice, the noise and the construction of item 3 are not Lean.
+
+## 11.304 THE HEBBIAN BUDGET LATTICE AT OTHER SIZES, FOR LONGER, ON FRESH SEEDS AND FROM OTHER STARTS (00:45, 2026-11-18): registration of a development look, before any of its runs. Step 2 of the three Michael approved
+
+**Why.** 11.303: under the Hebbian budget rule the lattice was whole at its edge and up to 1.08 of it. That is one
+size (L 24), two seeds already used in this line of work, 600 learning times, and an ordered start. Item 3 of
+11.302 says the whole lattice between about 0.85 and 1.08 of the edge is not the best state, and the fast cells of
+11.303 lost their bonds late. Michael approved (17 November) taking the rule that stands "to other lattice sizes,
+longer runs and fresh seeds". The rule that stands is this one. The two other starts (a random start; a gathered
+lattice set to a lower temperature) are my addition, because the derivation says the state between 0.85 and 1.08
+can depend on where the lattice starts.
+
+**What is run** (`studies/d1304_hebb_sizes`: `make_form_hebb2.py`, `form_hebb2.py`, `make_jobs_sizes.py`,
+`pred_sizes.json`, `jobs_a` to `jobs_h`, `run_list_sizes.sh`, `controls_sizes.sh`, `judge_sizes.py`,
+`parents/`). The instrument is 11.302's `form_hebb.py` with one more kind of start, a stored state; it is written
+by exact replacements and every earlier arm is checked against `form_hebb.py` bit for bit before the lists run.
+One budget, K 1.5: by 11.302's scale control the budget is not a parameter of this rule, and of 11.302's slow cells
+this one has the largest eta / K^2 (0.0044), the least favourable. dt 0.02, eta 0.01. Temperatures are fractions
+of T_KT = 1.3702 (the fixed lattice of side 24 from the table of 11.281); the same temperatures at every size. The
+base length is 60,000 time units (600 learning times). 246 runs, in work 608 base runs of side 24; about four and a
+half hours on eight workers.
+
+| kind | side | length | fractions of T_KT | seeds |
+|---|---|---|---|---|
+| ordered start | 16, 24, 32, 48 | base | 0.92, 1.00, 1.04, 1.08, 1.12 | 41 to 44 |
+| ordered start | 64 | base | 1.00, 1.04, 1.08 | 41 to 44 |
+| ordered start, long | 24 | 8 x base | 1.00, 1.04, 1.08 | 51 to 54 |
+| ordered start, long | 48 | 4 x base | 1.00, 1.04 | 51 to 54 |
+| random start (phases random, couplings uniform) | 24, 48 | base | 0.74, 0.92, 1.00, 1.04 | 61 to 64 |
+| gathered parent with holes (11.302: K 1.5, 1.20, seed 31), floor arm and no-floor arm | 24 | base | 0.60, 0.74, 0.84, 0.92, 1.00, 1.04, 1.08, 1.20 | 71, 72 |
+| gathered parent with a band (same cell, seed 32), both arms | 24 | base | the same eight | 71, 72 |
+| fixed twins | 16 to 64 | 6,000 units | 1.00, 1.04, 1.08, 1.12 (64: to 1.08) | 41, 42 |
+
+The two parents are the final states of 11.302's runs at 1.20 (`parents/gathered_s31.npz`, `gathered_s32.npz`).
+In the first the body of strong bonds wraps the torus both ways, so the weak bonds are closed holes (weak share
+0.38); in the second the body wraps one way only, so the weak bonds form a band that wraps too (0.43). The floor
+arm clips couplings at zero. I use it for the lines because without a floor a coupling can come back with the
+other sign, and a lattice whose negative bonds are an even number round every plaquette is a ferromagnet in other
+coordinates that the weak share would miscount. The judge prints two sign-free numbers for every cell: the share
+of bonds with |K| below half the budget's coupling, and the share of plaquettes with an odd number of negative
+bonds.
+
+**Pencil for the new parts.**
+- *Size.* The condition g < 1 has no size in it. A larger lattice holds longer patterns, which are the most
+  dangerous ones, so if the onset moves with size it moves down toward 1.078. The worker's boundary estimate
+  (addendum to 11.302) says a gathered state beats the whole one at the edge only for sides above about 43. A
+  better state elsewhere does not move the lattice there: a void has to form, and below the onset the voids seen
+  in 11.303 healed.
+- *Holes heal, bands stay* (the worker's two criteria, which I have checked in outline, not in numbers). A weak
+  bond that touches the body at one end only grows back when the body's K / T is above about 1.6, where
+  u(b) = b / 2. A site of the sea that touches the body through two bonds is pulled by both, and grows back at any
+  K / T in the range of these runs. A closed hole always has such corner sites; a straight boundary has none.
+  So: a body with closed holes should become whole once it is below the onset (1.08), and a band should stay until
+  its body is at K / T of 1.6. The band parent's body has an interior coupling of 2.04, so K / T is 1.49 at 1.00
+  and 1.62 at 0.92: it should stay at 1.00 and above, begin to grow back near 0.92, and by this estimate keep a
+  weak share near 0.34 at 0.84, 0.15 at 0.74 and none at 0.60 (it is whole below about 0.68). If both hold there
+  are two long-lived states at one temperature between about 0.7 and 1.08 of the edge, and which one a lattice is
+  in depends on whether its weak bonds wrap.
+- *Random start.* The vortices of the quench sit for a while, and the four bonds round a core have no alignment and
+  weaken with a time constant K / (eta u), about 215 time units here, which is the order of the time the last pairs
+  take to meet at these sizes. Below about 0.85 a void is not favoured and should heal. Above it I have no number.
+
+**Lines** (a development look: they are there to count hits and misses; nothing is claimed). With four seeds a
+cell is WHOLE when every seed ends with at most 0.01 of its bonds weak (last record and last-quarter mean), NOT
+WHOLE when every seed ends with more, MIXED otherwise; a mixed cell fails a line that names it.
+- S-C0 every run has an output. S-C3 sum K^2 within 1e-9 of its start at every record. Run by the driver first,
+  bit for bit: S-C1 six arm-and-start pairs against `form_hebb.py`; S-C2 a run started from a stored state keeps
+  the stored couplings and total and counts the stored state's weak share at its first record.
+- S-SIZE, ordered start, base length: whole at 0.92, 1.00 and 1.04 for sides 16, 24, 32 and 48; whole at 1.00 and
+  1.04 for side 64.
+- S-TWIN: at 1.00 each side's stiffness / T within the larger of 0.05 and 5% of its fixed twin's.
+- S-ABOVE, ordered start: not whole at 1.12 for sides 16, 24, 32 and 48.
+- S-LONG: side 24 at eight times the base length and side 48 at four times: whole at 1.00 and 1.04.
+- S-BAND, the band parent, floor arm: not whole at 1.20, 1.08, 1.04 and 1.00; whole at 0.60.
+- S-HOLES, the holes parent, floor arm: not whole at 1.20; whole at 0.92, 0.84, 0.74 and 0.60.
+- S-RAND, random start: whole at 0.74 for sides 24 and 48.
+No line: 1.08 everywhere; the random starts at 0.92, 1.00 and 1.04; the band parent at 0.74, 0.84 and 0.92; the
+holes parent at 1.00, 1.04 and 1.08; both parents without a floor; spreads, prices, the body.
+
+**My expectations, written before any run.**
+- The controls hold (I have seen them hold on the staging copy; see below).
+- S-SIZE holds (three chances in four; the doubt is 1.04 at sides 48 and 64). S-TWIN holds (four in five).
+  S-ABOVE holds (four in five). S-LONG holds (three in four). S-RAND holds (four in five).
+- S-BAND holds (three in five). The doubts: the band's edges are rough, and a rough edge has corner sites, so the
+  band may be eaten from its edges at 1.00 to 1.08; and whether it is fully whole at 0.60 within the run.
+- S-HOLES holds (three in five). The doubt is the other way: holes large enough to behave as bands.
+- No line: the holes parent is whole at 1.00 and 1.04 (three in five) and not at 1.08 (even odds). The band parent
+  ends between its starting weak share and the estimates above at 0.92, 0.84 and 0.74. The arm without a floor
+  gives the same picture in the sign-free numbers. From a random start side 24 is whole at 0.92 and 1.00 (three
+  in five) and side 48 is whole at 0.92 and not always at 1.00 and 1.04 (even odds). At 1.08 the larger sides
+  (48, 64) are not whole more often than side 16; in the long run of side 24 at 1.08 at least one seed of four
+  gathers.
+
+**What would count against 11.303's reading.** A lattice from an ordered start that is not whole at 0.92, 1.00 or
+1.04, at any side or length (S-SIZE or S-LONG failing): then "whole at the edge" was a matter of the small
+lattice or the short run. Against the picture of two long-lived states: the band parent whole again at 1.00.
+
+**What this can and cannot show.** One budget and rate, two dimensions, runs of at most 4,800 learning times,
+sides up to 64. It cannot show that the whole lattice at the edge is stable for good, only that it lasts this
+long at these sizes. If S-BAND and S-HOLES hold it shows that what a lattice between about 0.7 and 1.08 of its
+edge is depends on its past, which a rule with a chosen price never showed. It is not the organism.
+
+**Seen before this registration.** 11.302 and 11.303 in full, among them the two parent states' numbers (weak
+shares, wrapping, stiffness, interior couplings). The seven controls on the staging copy: their verdict lines.
+My first version of S-C2 compared the child's first record with the parent's last and failed; the stored state is
+one update past its run's last record, by the instrument's loop, so I changed the control to compare with the
+stored state itself (it holds). A smoke of the 246 jobs at 40 time units (side 8, or side 24 for the stored
+starts), to see that the judge runs to its end (scratch `hebb/smoke_sizes/judge_smoke.txt`): nothing changes in
+that time, its lines mean nothing, and I saw them, with a few rows of its table (the cooled parents' first 40
+time units: weak share as stored).
+
+**When.** Now: the machine is free after 11.302 and the registry generation of this night. Launch from this
+entry's commit with `d1304/launch.sh`. Step 3 (the organism's answer couplings under a fixed length, on the Gate)
+is designed while these runs go; its runs wait for this driver to end.
