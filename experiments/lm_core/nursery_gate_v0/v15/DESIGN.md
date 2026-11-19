@@ -35683,3 +35683,33 @@ stands until Michael rules. S-SAME fails: there is a difference to find, and the
 
 **My expectations.** S-SAME holds, 3 in 4. I expect at least one of the sixteen side-48 bands to end off 21 rows
 (2 in 3), which would say the lower stop at nominal 1.00 is not sharp either.
+
+## 11.326 EIGHT STREAMS FROM EACH INSTRUMENT, READ (06:28, 2026-11-19): no difference between the kernel and the Python instrument in six comparisons; all thirty-two bands ended on their cell's width
+
+**What was run.** The 32 runs of 11.325 from the snapshot of b5d9b266e, 05:23 to 06:27, eight workers, none
+failed; the judge once at 06:27 (`foundation-runs/d1325/judge_streams.txt`, copied to
+`studies/d1325_kernel_streams/read/`). S-C0 and S-C1 hold.
+
+| cell | measure | Python, 8 streams (mean, sd) | kernel, 8 streams (mean, sd) | difference, its standard error |
+|---|---|---|---|---|
+| side 48, planted at 15 rows | end width | 21.0000, 0.0000 | 21.0003, 0.0007 | +0.0003, 0.0003 |
+| | body point | 1.2617, 0.0007 | 1.2615, 0.0012 | -0.0002, 0.0005 |
+| | price | 1.1892, 0.0011 | 1.1897, 0.0012 | +0.0005, 0.0006 |
+| side 24, planted at 9 rows | end width | 9.0000, 0.0000 | 9.0005, 0.0015 | +0.0005, 0.0005 |
+| | body point | 1.2592, 0.0025 | 1.2579, 0.0035 | -0.0013, 0.0015 |
+| | price | 1.1926, 0.0025 | 1.1917, 0.0020 | -0.0009, 0.0011 |
+
+**S-SAME HOLDS** (six of six within three standard errors; the largest is one standard error).
+
+**Against my expectations.** S-SAME holds (3 in 4). I expected at least one of the sixteen side-48 bands to end
+off 21 rows (2 in 3): none did. A miss, and it corrects 11.324's last paragraph and 11.323's last sentence:
+counting 11.312, 11.324 and this test, twenty streams have been run in that cell and nineteen ended at 21.00 rows;
+the band at 22.2 was the one exception. At nominal 1.00 and side 48 the lower stop is sharp. The scatter 11.323
+found is off nominal 1.00 and at side 24.
+
+**What this does and does not change.** 11.324's verdict stands: by the letter of its test the kernel is not
+qualified. What is added: the two lines that failed there fail no longer when each instrument has eight streams;
+the price at side 24 scatters by 0.002 to 0.0025 between streams, more than half the tolerance 11.324 drew round
+four runs. With the step-for-step check (1e-12) this is my case for using the kernel in development looks, each
+with one Python run beside it. The ruling is Michael's. The kernel ran its sixteen runs in eight minutes; the
+Python instrument's sixteen took fifty-six.

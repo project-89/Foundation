@@ -1,0 +1,17 @@
+S-C0: HOLDS (64 of 64 outputs)
+S-C1: HOLDS (largest departure of the total: 1.8e-14)
+
+cell L48_w15: end widths, Python: 21.00, 21.00, 21.00, 21.00, 21.00, 21.00, 21.00, 21.00 | kernel: 21.00, 21.00, 21.00, 21.00, 21.00, 21.00, 21.00, 21.00
+  moving at the end (more than a row from the value at three quarters): Python 0, kernel 0
+  end: Python 21.0000 (sd 0.0000), kernel 21.0003 (sd 0.0007); difference +0.0003, standard error 0.0003
+  x: Python 1.2617 (sd 0.0007), kernel 1.2615 (sd 0.0012); difference -0.0002, standard error 0.0005
+  price: Python 1.1892 (sd 0.0011), kernel 1.1897 (sd 0.0012); difference +0.0005, standard error 0.0006
+
+cell L24_w09: end widths, Python: 9.00, 9.00, 9.00, 9.00, 9.00, 9.00, 9.00, 9.00 | kernel: 9.00, 9.00, 9.00, 9.00, 9.00, 9.00, 9.00, 9.00
+  moving at the end (more than a row from the value at three quarters): Python 0, kernel 0
+  end: Python 9.0000 (sd 0.0000), kernel 9.0005 (sd 0.0015); difference +0.0005, standard error 0.0005
+  x: Python 1.2592 (sd 0.0025), kernel 1.2579 (sd 0.0035); difference -0.0013, standard error 0.0015
+  price: Python 1.1926 (sd 0.0025), kernel 1.1917 (sd 0.0020); difference -0.0009, standard error 0.0011
+S-SAME: HOLDS (6 of 6 comparisons within three standard errors)
+
+verdicts: S-C0 HOLDS; S-C1 HOLDS; S-SAME HOLDS
