@@ -35383,3 +35383,48 @@ comparison, and a miss by a row in a cell that 11.312 itself split (27 and 29) i
 
 **My expectations.** Q-STEP holds, 19 in 20. Q-WIDTH 13 in 20 (the plant of 15 rows paused 800 learning times at
 19 rows on one seed of 11.312). Q-BODY 4 in 5. Q-PRICE 7 in 10. Q-WHOLE 19 in 20.
+
+## 11.320 THE FINER STEP AND THE TOP SPEED AT NEW PINNINGS, READ (02:55, 2026-11-19; development): at a step nearly seven times finer the energy control holds and the kink's place is the same to a hundredth of a site; the closed-form top speed holds at three pinnings never run, within 0.4%
+
+**What was run.** The 18 runs of 11.317 from the snapshot of 8dae48ca4, 02:06 to 02:54, one worker; the judge once
+at 02:54 (`foundation-runs/d1317/judge_step.txt`, copied to `studies/d1317_conserve_step/read/`).
+
+| line | verdict | what the judge printed |
+|---|---|---|
+| R-C0 | HOLDS | 18 of 18 |
+| R-C1 | HOLDS | largest movement of the total energy 1.6e-10 (limit 1e-8; at step 0.02 it was 2.2e-6) |
+| R-PLACE | HOLDS | the kink's place differs from 11.315's by 0.0001 to 0.0086 site at every common time, twelve pushes |
+| R-SPEED | FAILS (4 of 12) | late speeds differ by at most 0.00001 in all twelve; the smallest coupling differs by up to 0.016 in the eight learning arms (limit 0.002) |
+| M-AFTER | HOLDS | inertia after the ramp over the table: 0.99953 to 0.99992 in all twelve |
+| S-TOP | HOLDS (3 of 3) | SPACE0's steady speed 0.8086, 0.6734, 0.3906 against sqrt(1 - sqrt(12 h)) = 0.8084, 0.6725, 0.3892 |
+| S-FREE | HOLDS (3 of 3) | COV0 at twice SPACE0's top momentum: 0.9447, 0.8929, 0.6920 against the relativistic law 0.9545, 0.9056, 0.7096 |
+
+**My expectations against this.** R-C1 (4 in 5), R-PLACE (3 in 5), M-AFTER (9 in 10) hold. R-SPEED fails where I
+gave 9 in 10: a miss, and a fault of my judge (below). S-TOP holds at all three pinnings where I gave 2 in 5, and
+S-FREE where I gave 2 in 5: I under-rated both.
+
+**R-SPEED's failed clause (post hoc, `read/posthoc_kmin.py`).** The clause compared the smallest coupling at the
+coarse run's instants with the fine run's records interpolated to them. That coupling flickers by 0.003 to 0.021
+as the kink crosses sites, and the two runs' records fall at different instants (the fine run stores every 0.999
+time units). Over the last 300 common units its MEAN agrees between the two steps to 0.00001 to 0.00003 and its
+lowest value to 0.0001, in all eight learning arms. The line stays failed as registered.
+
+**What may now be said (R-C1 and R-PLACE hold; the caveat of 11.316's failed energy control is lifted for
+everything read from the kink's place: speeds, inertia, where it stops gaining speed).**
+- "In a one-dimensional chain, a kink under couplings that learn from the alignment in space alone has a top
+  speed, sqrt(1 - sqrt(12 h)) in units of the wave speed (harmonic alignment, pinning h): at three pinnings where
+  it had not been run it held steady within 0.4% of that, while the push went on." A development test, one
+  dimension, no noise.
+- "Under a law in which a bond also learns from its neighbours' motion and lends them its coupling as inertia,
+  the kink passed that speed and stayed within 0.02 c of the relativistic law." The law is a known field theory
+  (11.315); on the lattice it runs 0.010 to 0.018 c below the continuum law at these widths.
+- "Inertia read after the ramp agrees with the rest-state prediction to 0.05% in every arm" (M-AFTER; the three M
+  lines of 11.315 stay failed as registered).
+- NOT: "tears"; "confirmed"; anything about two dimensions, noise, matter or the organism.
+
+**What this says for the core hypothesis, as a conditional and no more.** In this toy, a medium whose couplings
+learn the way every rule of ours does, from agreement in space alone, gives its defects a speed limit that
+depends on the defect's width and lies below the speed of the medium's own waves; a medium whose couplings also
+learn from motion and carry the inertia does not. If a learning medium is to carry objects that obey one speed
+limit, its learning rule cannot be the one we have been running. Whether anything like this survives two
+dimensions, vortices and noise is not known.
