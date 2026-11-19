@@ -35713,3 +35713,59 @@ the price at side 24 scatters by 0.002 to 0.0025 between streams, more than half
 four runs. With the step-for-step check (1e-12) this is my case for using the kernel in development looks, each
 with one Python run beside it. The ruling is Michael's. The kernel ran its sixteen runs in eight minutes; the
 Python instrument's sixteen took fifty-six.
+
+
+## 11.327 DECISIONS TAKEN UNDER MICHAEL'S DELEGATION OF 19 NOVEMBER, AND WHY THE CHAIN STOPS HERE (14:21, 2026-11-19): the push is made; the kernel is for development looks only; the 128-back prediction is recorded as confirmed and the pacemaker as adopted, each in its exact scope; continuous operation stays first; the drag sum is not carried to the two-dimensional vortex
+
+**Michael's word.** 2026-11-19, in reply to the morning report and its four questions (a push; the kernel for
+development looks; what follows the chain; the older open items "128 back confirmed", "pacemaker adopted", and
+continuous operation or speed first): "yes rti push and do the rest at what you think is best". The push was made
+at 14:15 (origin/main = 3338ba32a, a fast-forward of 32 commits). That approval is used.
+
+**How the rest is marked.** Questions 2 to 4 were left to my judgment. Every decision below is mine under that
+delegation. None is Michael's own ruling, and each can be struck by a word from them. Where a decision would be hard
+to undo I have taken the narrower form.
+
+**1. The fast kernel.** It may be used for development looks, each with at least one run of the Python instrument in
+the same cell beside it. It is not an instrument of any registered test. 11.324's verdict (not qualified by its
+letter) stands; the grounds are the step-for-step check and 11.326.
+
+**2. 128 back.** Item (3) of the closure rule of 11.213, "a prediction beyond the ladder confirmed on development
+then fresh seeds", is recorded as met: the power law fitted on 16 to 64 back predicted 128 back on the development
+seeds (11.254) and on eight fresh seeds (11.279), on the clock as built. This does not close stage 2. Still owed
+there and not decided here: the certificate tier and the physics ruling on the soft form. Not covered: 256 back
+(11.297), which of the two forms of the depth law is right, and any clock but the one as built.
+
+**3. The pacemaker.** Adopted as the clock that continuous-operation work builds on, in the scope in which it was
+tested: 32 back, K = 32 and the Gate, windows timed by a cluster of 64 units (11.256 did not hold on one line;
+11.280, on fresh seeds and under the reviewed measure, held on every line). Step 3 of 11.205 is closed in that
+scope, which is windows timed by a physical clock; the computer still says when a presentation begins. With its
+noise off the pacemaker is the exact cycle bit for bit, so the adoption is undone by one key. The gap stays named:
+it has never been run at 64 or 128 back. A registered test at 64 back, the pacemaker beside the exact cycle on fresh
+seeds, comes before anything is built on it at depth; it gets its own entry before any run.
+
+**4. Continuous operation or speed first.** Continuous operation first, as I recommended on 18 November: it changes
+the inner loop, so a port made before it would be made twice. What speed work is worth is to be measured before it
+is argued: a profile of the pacemaker arm (its own entry).
+
+**5. The chain stops here.** In the report I offered to test the drag sum on the two-dimensional vortex, or to stop.
+On a closer look, which is argument and not a run, I stop:
+- Under the plain rule the rest state round a vortex has dead bonds at the core (K = 0, where the rule's own rate
+  R0(K) is zero and a bond does not return). The sum that predicted the kink's drag assumes every bond follows the
+  moving defect. Here the bonds that matter most cannot, and in 11.276 the vortex left them behind. The kink of
+  11.287 had no dead bond.
+- 11.276's law, lifetime = tau0 + c/eta, does not test the sum. The frozen field pinned the pair (8 of 8). If the
+  phases settle much faster than the couplings learn, every time in the motion of a pinned defect goes as 1/eta,
+  whatever sets the constant. So two left-out rates within 1.4% show the separation of the two times; they do not
+  single out one mechanism for c.
+- A clean test would need a rule in which no bond dies (the budget rule of 11.302 on), a force well under the one
+  that frees the vortex from its own dress, and a way to carry a vortex from one plaquette to the next on a lattice
+  where its core is one plaquette wide. That is a new study with its own registration. Nothing of it is started.
+So the one-dimensional results stand as 11.316 to 11.322 and their review left them, and nothing is claimed in two
+dimensions.
+
+**6. The edge.** One development look with the kernel at a side never run, where the two readings of the nominal
+1.00 widths part (rows = side/2 - 3 against the body point). Its own entry, with expectations, before the run.
+
+**7. Not decided, not started.** The transfer test for the mind's laws (the depth law is not settled enough to carry
+outside). An outside physicist (Michael's to do).
