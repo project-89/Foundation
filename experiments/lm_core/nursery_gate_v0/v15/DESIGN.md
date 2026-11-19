@@ -36119,3 +36119,14 @@ acceptable. Nothing here is built or run. Under 11.327 I would build step 1 as c
 judge it by its twin, unless they say otherwise; I have not started.
 
 **Agents today.** Nine in four workflows (5 Sonnet, 4 Opus), 2,023,265 tokens.
+
+**Addendum to 11.333 (15:26, 2026-11-19): the look at stored runs, made at once; post hoc, development seeds, it
+changes no verdict.** `studies/d1256_pacemaker_test/read/posthoc_novelty_11333.py` and its output, on the six
+pacemaker runs of 11.256 and the six exact-cycle runs of 11.235 at 32 back. The extra competitions are not the
+pacemaker's: the exact arm runs as many. By 96 per combination the pacemaker's runs had made 116 of them on average
+and the exact cycle's 109, in 50,688 presentations each, about two in a thousand; by 256 they had made 2,716 and
+3,165. Nearly all of them come after 96, when the organism already answers well. So the held windows cannot carry
+the pacemaker's slowing in mid-training (-0.143 at 48, -0.057 at 96): at that time there are almost none. Step 2
+of 11.333 is therefore not motivated by the slowing. What does slow the pacemaker's arm in mid-training is not
+known; the windows whose lengths jitter most are the gap (coefficient of variation 0.22) and the tune and the
+recorded ends (0.16). The counts by 256, about 2% of presentations, are what a stream would have to place.
