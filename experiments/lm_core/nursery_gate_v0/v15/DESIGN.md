@@ -35345,3 +35345,41 @@ a drag that falls with the rate; the couplings' spread rises with the rate and t
 not depend on it; and wear sets a floor no schedule of gains goes below. Two were checked on stored records with
 nothing fitted." NOT: "one law"; that the organism obeys B or C beyond the key's arithmetic; that the drag
 constant of the lattice vortex is derived; "confirmed".
+
+## 11.319 A FAST KERNEL FOR THE LATTICE: DOES IT GIVE 11.313'S END STATES? A QUALIFICATION TEST, REGISTERED BEFORE THE RUN (02:12, 2026-11-19): the same rule and update order in Rust, about five times faster on one core; it is no instrument of any test until this one is read
+
+**Why.** One of the enablers Michael approved for the night ("work on the rest"): a claim about the lattice needs
+about ten times the sizes and seeds the Python instrument affords. `form_hebb2.py` spends 81 ns per site per step
+(side 96, 11.312's stored timing).
+
+**The kernel (`experiments/lm_core/organism/fast_lattice`).** `lattice_kernel.rs`: the arms static, hebb and
+hebbfloor of `form_hebb2.py` with the same update order in double precision; no outside crates; sin, cos, log and
+square root from Apple's vector maths; its own noise (xoshiro256++ and Box-Muller). `fast_hebb.py` gives it
+`form_hebb2.py`'s command line and outputs of the same shape (the fields the judges of 11.312 to 11.314 read).
+`check_kernel.py` feeds the kernel the Python instrument's own noise and compares step for step.
+Seen in development (scratch; toy side 16; not a registered run): after 4,000 steps the final phases differ by
+1.3e-12 and the couplings by 5.7e-13; 15.5 ns per site per step at sides 48 and 96 with seven other workers
+running, 5.2 times the Python instrument.
+What differs by construction: the stream of noise (a run is a new replicate, never a copy), the last digit of the
+vector maths, and the fields it does not compute (windings, dead bonds, half-run averages, stiffness).
+
+**Runs (`studies/d1319_kernel_qual`; 20 runs, eight workers, about 20 minutes).** 11.312's cells at sides 24 and
+48 (planted at 5, 9, 17 rows; 3, 9, 15, 23, 33, 41 rows) and the whole start of side 48, 2,400 learning times, two
+streams of the kernel's noise (91, 92). The planted band and its settling are 11.312's.
+
+**Lines (`judge_qual.py`, run once; measures are 11.314's judge's).**
+- Q-C0 outputs; Q-C1 the total held (1e-9).
+- Q-STEP: step for step with the Python instrument's noise, final phases and couplings within 1e-9 (4,000 steps).
+- Q-WIDTH: every band ends within one row of an end width 11.312 gave in its cell (27 to 29 for the two wide
+  plants of side 48); NOT FINISHED if a band is still moving.
+- Q-BODY, Q-PRICE: body point, and 2 lam x 2T over the last quarter, within 0.004 of 11.312's bands of the same
+  side that ended at the same width.
+- Q-WHOLE: whole starts keep fewer than one row of weak bonds; their price within 0.004 of 11.312's.
+
+**What each outcome will be taken to say.** All hold: the kernel may be used as an instrument for the Hebbian
+budget lattice, each use registered as usual, its outputs marked as the kernel's. Q-STEP fails: it is not the same
+rule; not used. Q-STEP holds and a statistical line fails: read which; two streams against two is a thin
+comparison, and a miss by a row in a cell that 11.312 itself split (27 and 29) is not a fault of the kernel.
+
+**My expectations.** Q-STEP holds, 19 in 20. Q-WIDTH 13 in 20 (the plant of 15 rows paused 800 learning times at
+19 rows on one seed of 11.312). Q-BODY 4 in 5. Q-PRICE 7 in 10. Q-WHOLE 19 in 20.
