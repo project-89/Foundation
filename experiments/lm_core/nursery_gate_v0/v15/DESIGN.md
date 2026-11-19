@@ -35868,3 +35868,77 @@ time), and a faster normal generator would change every noise stream and so ever
 
 **What this costs the depth tests.** A 64-back run to 120 per combination takes about ten hours and a 128-back run
 twenty-one (11.263, 11.279). That stays so. Depth tests are a night each.
+
+
+## 11.331 THE PACEMAKER AT 64 BACK (preregistered 14:40, 2026-11-19, before any of its runs exists): four fresh seeds, the pacemaker beside the exact cycle, the organism of 11.256 unchanged, 64 back to 256 per combination; the gap named in 11.327 is tested before anything is built on the pacemaker at depth
+
+**Why.** 11.327 item 3 adopted the pacemaker in the scope in which it was tested (32 back, K = 32, the Gate) and
+named the gap: it has never been run at 64 or 128 back. Step 4 of 11.205 (the phase bells by rotation) will be
+judged at 64 back under the pacemaker, so it needs these runs as its reference in any case.
+
+**What is known, and why the test is this long.** At 32 back the pacemaker's six runs trailed the exact cycle's six
+in mid-training and arrived: -0.143 at 48 per combination (described), -0.057 at 96, -0.025 at 160, -0.003 at 256
+(11.267). At 64 back the organism as built is in mid-climb at 120 (0.865 on eight fresh seeds, 11.263). A
+difference read at 120 would measure the slowing in mid-climb, which is known, and not whether the pacemaker
+arrives at depth, which is the question. So the runs go to 256 per combination, where at 32 back the difference had
+closed. By the cost of an octave (a factor 1.31 in training, 11.264), 256 at 64 back stands where about 195 stood
+at 32 back.
+
+**The arms.** RE64 = FCXP0KS on cycle "exact" (the bridge's arm). RP64 = RE64 with `"pacemaker": 64` (11.256's
+PM64). Every organism run executes the code of the pacemaker test's own snapshot (`run-2573cde09`), as the retest
+did, so the organism is 11.256's by construction. From the snapshot of this entry's commit come only the driver
+and the judge (`studies/d1331_pm_depth64`: `run_1331.sh`, `judge_1331.py`; the judge imports 11.256's own
+helpers unchanged).
+
+**What is run.** The vocabulary world, 64 back, seeds 2301 to 2304 (never used), noise path 0, 256 per combination,
+checkpoints 120 and 192, the trained organism kept, no certificate (it cannot run on a pacemaker organism). Eight
+runs of about twenty-one hours each, at most eight workers on the machine counting the lattice workers of 11.329.
+Outputs: `foundation-runs/d1331`. The driver prints no accuracy and I read none before the judge.
+
+**Controls** (the driver stops at the first that fails).
+- **D-C0.** The configuration is the ladder's byte for byte; RE64 is it plus exactly `cycle` "exact"; RP64 is RE64
+  plus exactly `pacemaker` 64.
+- **D-C1.** 11.256's smoke S_pm (seed 105, 4 back, 6 per combination, the pacemaker) run again today is the stored
+  run bit for bit (`same_run.py`): the snapshot still computes what it computed.
+- **D-C2.** No file named with one of the four seeds exists outside this test's folder.
+- **D-C3.** S64_pm (the pacemaker at 64 back, 2 per combination, the rung's smoke probe) completes with its trained
+  organism and the pacemaker's report, records depth 64, and the pacemaker's counts and identities hold on it.
+- **In the judge, D-C4.** Every run holds exactly the checkpoints 120, 192, 256 and records depth 64, 256 per
+  combination, its seed, cycle "exact", and pacemaker 64 or none; the pacemaker's counts and the identities (a) to
+  (e) of 11.256 hold on every pacemaker run.
+
+**Lines.**
+
+| line | asked |
+|---|---|
+| VALID | each of the eight runs valid at 256 by the ladder's rule (slots at most 120, nulls at most 0.35, contexts and fillers at least 0.95) |
+| H-BOUND | on each run the largest answer column at most 2 at every checkpoint, and the bound acted |
+| **D-LEARN** | the four pacemaker runs' mean accuracy at 256 is not below the four exact runs' mean by more than 0.05 |
+| D-HOLD | on each pacemaker run, accuracy at 256 is at least its accuracy at 192 minus 0.03 |
+
+Printed, no line: accuracy by checkpoint run by run; the difference of the means at 120 and 192; the four paired
+differences at 256 with their mean and standard error; slots and nulls.
+
+**The tolerance.** 0.05 where 11.256 used 0.03 at 256: four runs in place of six, and one octave deeper, where
+neither arm is sure to stand at the ceiling. With four seeds this is a test that the pacemaker arrives at depth to
+within five points. It is not a test of equality, and a true cost of two or three points would pass it.
+
+**What each outcome says.**
+- Every control and line holds: on four fresh seeds the stage-2 organism under the pacemaker learns 64 back to
+  within 0.05 of the exact cycle by 256 per combination. The scope of 11.327 item 3 then reads "32 and 64 back,
+  K = 32 and the Gate", and step 4 may be built on it. 128 back stays untested.
+- D-LEARN fails: the pacemaker costs more at depth than at 32 back. The adoption stays at its 32-back scope, step 4
+  waits, and the next question is whether the cost is the clock's jitter (the named fallback of 128 units) or the
+  held windows.
+- VALID, H-BOUND or D-HOLD fails with D-LEARN holding: said as found; nothing is built on the pacemaker at depth
+  until it is understood.
+- A control fails: nothing is concluded.
+
+**What I expect.** D-LEARN holds: 4 in 5. The exact arm's mean at 256 at least 0.95: 3 in 4. The pacemaker's at
+least 0.93: 2 in 3. The difference of the means at 120 between -0.20 and -0.03: 2 in 3. VALID on all eight: 9 in
+10. H-BOUND: 9 in 10. D-HOLD: 4 in 5. D-C1 holds: 19 in 20.
+
+**Schedule, and one postponement.** The Python run beside the kernel in 11.329 (twenty hours on one core) was
+stopped by its process number after eight minutes and is postponed until this test has ended, so that all eight
+organism runs start today (`foundation-runs/d1329/departures.log`). 11.329's four kernel runs are untouched and
+its reading stays "kernel only" until the Python run has been made.
