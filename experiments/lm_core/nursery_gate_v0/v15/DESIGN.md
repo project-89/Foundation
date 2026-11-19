@@ -35521,3 +35521,29 @@ time, except (i); "tears"; the withdrawn paragraph; anything about two dimension
 For 11.318: "three statements under five laws; the drag was checked on stored runs at a gentle kick with nothing
 fitted (1.4%); the spread goes as the square root of the rate; the product of lag and spread rises with the rate
 in the stored runs." NOT "the product does not depend on the rate".
+
+## 11.321 IS THE SPEED WHERE THE KINK STOPS GAINING A LIMIT, OR A BALANCE AT ONE PUSH? A DEVELOPMENT TEST, REGISTERED BEFORE THE RUN (03:24, 2026-11-19): the same kink under pushes a factor of eight apart, and one push carried to five times the boundary momentum
+
+**Why.** The adversary's second point on 11.320: every cell had one torque, so the speed at which the kink stopped
+gaining could be a balance between that push and the waves it sheds, which a stronger push would move.
+
+**Runs (`studies/d1321_torque`; five runs, one worker, about a quarter of an hour; the instrument is 11.317's
+`chain1d_fine.py`, unchanged).** Harmonic alignment, SPACE0. Pinning 0.025: torques 2e-4, 8e-4 and 1.6e-3 beside
+the stored 4e-4 of 11.317, each pushed to about three times the boundary momentum (1.34); and 4e-4 pushed to five
+times it. Pinning 1/64: torque 6.4e-4 beside the stored 3.2e-4.
+
+**Lines (`judge_torque.py`, run once).** T-C0 outputs. T-C1 energy to 1e-8.
+- T-SAME: at pinning 0.025 the four steady speeds (the stored one is 0.6734; the computed boundary 0.6725) lie
+  within 1% of one another, each steady; at pinning 1/64 the new speed within 1% of the stored 0.7545.
+- T-LONG: at five times the boundary momentum no bond is torn, the smallest coupling has stayed above 0.5, and
+  the steady speed is within 0.003 of the stored run's.
+
+**What each outcome will be taken to say.** T-SAME holds: over a factor of eight in the push the speed at which
+this chain's kink stops gaining does not move by more than 1%: it is a property of the chain, and "a limit at
+the computed boundary" may be said for this chain, one dimension, harmonic alignment. T-SAME fails: it is a
+balance that moves with the push; the spread will say by how much, and "limit" stays withdrawn. T-LONG fails with
+a torn bond: my first prediction was right after all, only later.
+
+**My expectations.** T-SAME holds, 11 in 20 (I expect the speed to rise a little with the push; whether by less
+than 1% over a factor of eight I do not know). T-LONG holds, 4 in 5. T-C1 holds, 7 in 10 (the strongest push is
+four times any run so far).
