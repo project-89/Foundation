@@ -122,6 +122,24 @@ theorem translated_dress_power (B : Finset ι) (m g : ι → ℝ) (η v : ℝ) :
   refine Finset.sum_congr rfl fun e _ => ?_
   ring
 
+/-- **ONE SUM, TWO LAWS (the drag half).** A dress of gradient `g` carried at speed `v` under a first-order rule of
+rate `η` (mobility one) dissipates `Σ (v g)²/η`; the drag coefficient, that power over `v²`, times the rate is `Σ g²`. -/
+theorem drag_rate_eq_sum (B : Finset ι) (g : ι → ℝ) {η v : ℝ} (hη : η ≠ 0) (hv : v ≠ 0) :
+    η * ((∑ e ∈ B, (v * g e) ^ 2 / η) / v ^ 2) = ∑ e ∈ B, g e ^ 2 := by
+  have h : ∑ e ∈ B, (v * g e) ^ 2 / η = v ^ 2 / η * ∑ e ∈ B, g e ^ 2 := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun e _ => by ring
+  rw [h]; field_simp
+
+/-- **ONE SUM, TWO LAWS (the inertia half).** If the couplings have inertia `μ`, the same dress carried at speed `v`
+holds the kinetic energy `Σ (μ/2)(v g)²`; the inertia it adds, twice that over `v²`, per unit `μ` is the same `Σ g²`.
+So the first-order rule's drag times its rate and the second-order rule's added inertia per unit of coupling
+inertia are one number, read off the dress at rest (DESIGN 11.316: 0.002303 and 0.002255 against 0.002286). -/
+theorem added_inertia_eq_sum (B : Finset ι) (g : ι → ℝ) {μ v : ℝ} (hμ : μ ≠ 0) (hv : v ≠ 0) :
+    2 * (∑ e ∈ B, μ / 2 * (v * g e) ^ 2) / (μ * v ^ 2) = ∑ e ∈ B, g e ^ 2 := by
+  have h : ∑ e ∈ B, μ / 2 * (v * g e) ^ 2 = μ / 2 * v ^ 2 * ∑ e ∈ B, g e ^ 2 := by
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun e _ => by ring
+  rw [h]; field_simp
+
 end Dissipation
 
 /-- **THE TWO-TERM LOWER BOUND ON A LIFETIME.** A move of a defect by `X` in time `τ` whose phase part dissipates at
@@ -586,6 +604,12 @@ def node_dissipation_ge_distSq : NodeMeta :=
   { decl := ``dissipation_ge_distSq, rung := 0, kind := .proven, root := .mathematics,
     title := "DISTANCE SQUARED OVER MOBILITY TIMES DURATION: a path of n writes that moves the couplings by ΔK dissipates at least ‖ΔK‖²/(η n dt) in the metric 1/m, with equality for equal steps; a dress carried at speed v dissipates (Σ g²/m)/η · v², a drag κ/η (finite sums; no lattice is derived)",
     paper := "this file (RateLaw.lean); dissipation_ge_length, dissipation_eq_of_const, translated_dress_power, lifetime_ge_two_term; DESIGN 11.318" }
+
+def node_added_inertia_eq_sum : NodeMeta :=
+  { decl := ``added_inertia_eq_sum, rung := 0, kind := .proven, root := .mathematics,
+    imports := ["the model: a dress of fixed shape carried at a steady speed; couplings with mobility one (first-order rule) or with their own inertia (second-order rule)"],
+    title := "ONE SUM, TWO LAWS: the first-order rule's drag times its rate, and the inertia a second-order rule adds per unit of coupling inertia, are both the sum of the squared gradient of the dress at rest",
+    paper := "this file (RateLaw.lean); drag_rate_eq_sum, translated_dress_power; DESIGN 11.315 (line LINK), 11.316" }
 
 def node_coast_tendsto : NodeMeta :=
   { decl := ``coast_tendsto, rung := 0, kind := .proven, root := .mathematics,
