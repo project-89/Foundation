@@ -1,0 +1,51 @@
+E-C0: HOLDS (57 of 57 outputs)
+E-C1: HOLDS (largest departure of the total from its start: 5.6e-16)
+E-C2: HOLDS (every plant as meant, every run let run on starts where 11.312 ended)
+E-C3: HOLDS (the stored run of 11.304 is given back, every number)
+
+planted bands: plant; width at three quarters and at the end; body point; excess rows; 2 lam x 2T at the end
+  P_L32_w05_s83:  5; 13.00, 13.00; 1.2602; +2.70; 1.187
+  P_L32_w05_s84:  5; 13.00, 13.00; 1.2621; +2.85; 1.189
+  P_L32_w09_s83:  9; 13.00, 13.00; 1.2608; +2.75; 1.186
+  P_L32_w09_s84:  9; 13.00, 13.00; 1.2619; +2.83; 1.189
+  P_L64_w13_s83: 13; 29.00, 29.00; 1.2628; +2.81; 1.188
+  P_L64_w13_s84: 13; 29.00, 29.00; 1.2619; +2.67; 1.187
+  P_L64_w21_s83: 21; 29.00, 29.00; 1.2635; +2.92; 1.186
+  P_L64_w21_s84: 21; 27.90, 28.98, MOVING; 1.2622; +2.73; 1.186
+  Q_L24_f096_w03_s83:  3; 5.00, 5.00; 1.2498; +3.04; 1.209
+  Q_L24_f096_w03_s84:  3; 0.00, 0.00; 1.1414; +0.09; 1.247
+  Q_L24_f104_w05_s83:  5; 11.00, 11.00; 1.2551; +3.24; 1.208
+  Q_L24_f104_w05_s84:  5; 13.00, 13.00; 1.2782; +2.44; 1.179
+  Q_L24_f104_w09_s83:  9; 11.00, 11.00; 1.2562; +3.30; 1.203
+  Q_L24_f104_w09_s84:  9; 13.00, 13.00; 1.2752; +2.30; 1.178
+  Q_L48_f096_w05_s83:  5; 13.02, 13.91; 1.2582; +3.23; 1.193
+  Q_L48_f096_w05_s84:  5; 13.01, 13.00; 1.2505; +3.17; 1.199
+  Q_L48_f096_w09_s83:  9; 15.02, 15.74; 1.2705; +2.93; 1.183
+  Q_L48_f096_w09_s84:  9; 16.33, 16.36; 1.2749; +2.83; 1.188
+  Q_L48_f104_w09_s83:  9; 26.12, 26.63; 1.2646; +2.86; 1.188
+  Q_L48_f104_w09_s84:  9; 25.00, 25.00; 1.2505; +2.98; 1.195
+  Q_L48_f104_w15_s83: 15; 27.00, 27.00; 1.2668; +2.72; 1.182
+  Q_L48_f104_w15_s84: 15; 27.00, 27.00; 1.2664; +2.68; 1.183
+
+E-ROWS32: HOLDS (predicted 13 rows; ends 5 to 13.0, 5 to 13.0, 9 to 13.0, 9 to 13.0)
+E-ROWS64: NOT FINISHED (predicted 29 rows; ends 13 to 29.0, 13 to 29.0, 21 to 29.0, 21 to 29.0 (moving))
+E-BODY: FAILS (window 1.2545 to 1.2625; body points at the stops: side 32 1.2608, side 32 1.2619, side 32 1.2602, side 32 1.2621, side 64 1.2628, side 64 1.2619, side 64 1.2635)
+E-T096-48: FAILS (predicted 15 rows; ends 5 to 13.9, 5 to 13.0, 9 to 15.7, 9 to 16.4)
+E-T096-24: FAILS (predicted 7 rows; ends 3 to 5.0, 3 to 0.0)
+E-T104-48: FAILS (predicted 27 rows; ends 9 to 26.6, 9 to 25.0, 15 to 27.0, 15 to 27.0)
+E-T104-24: FAILS (predicted 13 rows; ends 5 to 11.0, 5 to 13.0, 9 to 11.0, 9 to 13.0)
+E-THRESH: FAILS (11.313 alone (10 bands): threshold between 1.2536 and 1.2572; with 20 new bands: between 1.2586 (Q_L48_f096_w09_s84) and 1.2498 (Q_L24_f096_w03_s83))
+E-WHOLE32: HOLDS (rows of weak bonds over the last quarter: 0.000, 0.000; largest weak share seen: 0.0000, 0.0000)
+E-WHOLE64: HOLDS (rows of weak bonds over the last quarter: 0.000, 0.000; largest weak share seen: 0.0000, 0.0000)
+
+runs let run on: start; three quarters; end; range over the last half; body point; 2 lam x 2T; class
+  N_L24_w17_s81: 13.00; 12.99; 13.00; 0.08; 1.3123; 1.168; stopped
+  N_L24_w17_s82: 13.00; 13.00; 13.00; 0.04; 1.3132; 1.162; stopped
+  N_L48_w33_s81: 29.00; 27.58; 27.00; 1.92; 1.3081; 1.164; moving
+  N_L48_w33_s82: 29.00; 29.00; 29.00; 0.06; 1.3264; 1.159; stopped
+  N_L48_w41_s81: 29.00; 27.00; 27.00; 0.19; 1.3089; 1.167; stopped
+  N_L48_w41_s82: 27.00; 27.00; 27.00; 0.02; 1.3088; 1.163; stopped
+  N_L96_w73_s81: 57.04; 55.00; 55.00; 0.17; 1.3045; 1.168; stopped
+  N_L96_w73_s82: 56.68; 55.15; 55.00; 0.64; 1.3040; 1.166; stopped
+
+verdicts: E-C0 HOLDS; E-C1 HOLDS; E-C2 HOLDS; E-C3 HOLDS; E-ROWS32 HOLDS; E-ROWS64 NOT FINISHED; E-BODY FAILS; E-T096-48 FAILS; E-T096-24 FAILS; E-T104-48 FAILS; E-T104-24 FAILS; E-THRESH FAILS; E-WHOLE32 HOLDS; E-WHOLE64 HOLDS

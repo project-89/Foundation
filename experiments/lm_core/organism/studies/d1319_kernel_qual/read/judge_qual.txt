@@ -1,0 +1,20 @@
+Q-C0: HOLDS (38 of 38 outputs)
+Q-C1: HOLDS (largest departure of the total from its start: 6.2e-14)
+Q-STEP: HOLDS (L 16, 4000 steps: largest difference in the final phases 1.26e-12, couplings 5.69e-13)
+
+cell: 11.312's two runs (end width, body point, price) | the fast kernel's two runs
+  P_L24_w05: 9.00, 1.2604, 1.1960; 9.00, 1.2572, 1.1949 | 9.00, 1.2533, 1.1888; 9.00, 1.2592, 1.1912
+  P_L24_w09: 9.00, 1.2570, 1.1964; 9.00, 1.2551, 1.1927 | 9.00, 1.2520, 1.1883; 9.00, 1.2615, 1.1932
+  P_L24_w17: 13.00, 1.3137, 1.1688; 13.00, 1.3131, 1.1622 | 13.00, 1.3120, 1.1588; 13.00, 1.3160, 1.1591
+  P_L48_w03: 21.00, 1.2612, 1.1879; 21.00, 1.2610, 1.1920 | 21.00, 1.2601, 1.1894; 21.00, 1.2614, 1.1891
+  P_L48_w09: 21.00, 1.2602, 1.1881; 21.00, 1.2609, 1.1905 | 21.00, 1.2603, 1.1892; 21.00, 1.2602, 1.1895
+  P_L48_w15: 21.00, 1.2621, 1.1890; 21.00, 1.2616, 1.1913 | 22.19, 1.2708, 1.1843; 21.00, 1.2605, 1.1904
+  P_L48_w23: 23.00, 1.2762, 1.1808; 23.00, 1.2761, 1.1828 | 23.00, 1.2787, 1.1816; 23.00, 1.2749, 1.1830
+  P_L48_w33: 29.00, 1.3273, 1.1536; 29.00, 1.3271, 1.1542 | 29.00, 1.3271, 1.1544; 27.00, 1.3097, 1.1636
+  P_L48_w41: 29.00, 1.3264, 1.1525; 27.00, 1.3101, 1.1646 | 27.00, 1.3095, 1.1642; 27.00, 1.3092, 1.1641
+Q-WIDTH: FAILS (17 of 18 bands end within one row of 11.312's end widths)
+Q-BODY: HOLDS (17 of 17 body points within 0.004 of 11.312's bands of the same side and width)
+Q-PRICE: FAILS (16 of 17 prices within 0.004 of 11.312's bands of the same side and width)
+Q-WHOLE: HOLDS (weak rows over the last quarter 0.000, 0.000; price 1.2697, 1.2703 (11.312: 1.2687, 1.2740))
+
+verdicts: Q-C0 HOLDS; Q-C1 HOLDS; Q-STEP HOLDS; Q-WIDTH FAILS; Q-BODY HOLDS; Q-PRICE FAILS; Q-WHOLE HOLDS

@@ -35576,3 +35576,86 @@ settled on the alignment in space make the chain's bonds soften under strain. A 
 stops gaining speed and sheds the push as waves, at a speed within 3% of the boundary computed beforehand for
 pushes a factor of eight apart; that speed rises slowly with the push; no bond tore, in any run or at five times
 the momentum."
+
+## 11.323 THE EDGE PREDICTION TEST, READ (05:19, 2026-11-19; development): at nominal 1.00 the predicted rows held at two new sizes; cooler and hotter the bands stopped near the predicted widths, not at them, one narrow cut closed, and no single threshold serves all; the bands let run on stepped down or held
+
+**What was run.** The 35 runs of 11.314 from the snapshot of 7462c56c0, 01:27 to 05:10, seven workers, none
+failed; the judge once at 05:11 (`foundation-runs/d1314/judge_edge.txt`, copied to
+`studies/d1314_edge_predict/read/`). Controls E-C0 to E-C3 hold.
+
+| line | verdict | what the judge printed |
+|---|---|---|
+| E-ROWS32 | HOLDS | predicted 13: ends 13.00, 13.00, 13.00, 13.00 (from 5 and 9 rows, two streams) |
+| E-ROWS64 | NOT FINISHED | predicted 29: ends 29.00, 29.00, 29.00, and 28.98 still moving (27.90 at three quarters) |
+| E-BODY | FAILS | window 1.2545 to 1.2625: side 32 1.2602 to 1.2621 (in); side 64 1.2619 (in), 1.2628, 1.2635 (out) |
+| E-T096-48 | FAILS | predicted 15: ends 13.9, 13.0 (from 5 rows), 15.7, 16.4 (from 9) |
+| E-T096-24 | FAILS | predicted 7: ends 5.0 and 0.0: of two cuts 3 rows wide one widened to 5, one closed |
+| E-T104-48 | FAILS | predicted 27: ends 26.6, 25.0 (from 9 rows), 27.0, 27.0 (from 15) |
+| E-T104-24 | FAILS | predicted 13: ends 11.0, 13.0 (from 5), 11.0, 13.0 (from 9): 11 on stream 83, 13 on stream 84 |
+| E-THRESH | FAILS | the largest body point two rows short of a stop is 1.2586; the smallest at a stop is 1.2498 |
+| E-WHOLE32, E-WHOLE64 | HOLD | no weak bond in any whole start |
+
+Runs let run on (questions, not lines): side 24 at 13 rows: both unchanged for 4,800 more learning times. Side 48:
+of the three bands at 29 rows two stepped to 27 and one stayed; the band at 27 stayed. Side 96: both stepped from
+57 to 55 and held there over the last 1,200 learning times.
+
+**Against my expectations.** Hits: E-ROWS32 (3 in 4); whole starts; side 96 stopped above 49 (3 in 5); a band at
+29 stepped to 27 (1 in 2: two did); side 24 unchanged. E-ROWS64 came out not finished (I gave 1 in 4) with all
+four bands at 29 within 0.02 row. Misses or even odds lost: E-BODY (1 in 2), the four heat lines (about 1 in 2
+each), E-THRESH (1 in 3).
+
+**By the sentences written beforehand.**
+- The shorthand "rows = side / 2 - 3" is refuted off nominal 1.00: it says 21 at side 48 at any temperature, and
+  the bands ended at 13 to 16.4 (cooler) and 25 to 27 (hotter).
+- The threshold rule gave the right neighbourhood and not the width: mean end 14.8 where 15 was predicted, 26.4
+  where 27 was. The stops scatter by a row or two with the stream of noise and with the plant (from 5 rows: 13 and
+  13.9; from 9 rows: 15.7 and 16.4). Body points at the stops run from 1.2498 to 1.2782; a band widened on past
+  1.2586. There is no one sharp threshold: E-THRESH fails, as written ("the threshold moves with temperature or
+  the graded edge does"): the graded edge takes 2.3 to 3.3 rows here against 2.5 to 2.8 in 11.313.
+- "A narrow cut at 0.96 closes": one of two did. The lower end depends on temperature in a way the rule does not
+  hold, and on the stream of noise.
+
+**What may be said.** "At nominal 1.00, bands planted narrow at two sizes never run widened to the predicted
+widths: 13 rows at side 32 (four of four) and 29 at side 64 (three, with a fourth at 28.98 as the run ended).
+Four per cent cooler and hotter they stopped within a row or two of the predicted 15 and 27 at side 48, not at one
+width, and at side 24 the outcome turned on the stream of noise (11 or 13 rows; a cut of 3 rows widened or
+closed). The body's coupling over temperature at a stop lay between 1.250 and 1.278 in every case: a
+neighbourhood of about one per cent either side of 1.26, not a constant. Whole lattices stayed whole. Bands
+planted wide in 11.312 and let run on stepped down by two rows (four of eight) or held." NOT: "a number nobody
+chose"; one threshold; that the lattice tunes itself to this point; "confirmed". The kernel's runs of 11.319 add
+one more band between widths at nominal 1.00 (22.2 rows from a plant of 15), which fits "not sharp".
+
+## 11.324 THE FAST KERNEL'S QUALIFICATION, READ (05:19, 2026-11-19): the same rule step for step and 5.4 times faster; two of its statistical lines miss narrowly, so by its letter it is not qualified
+
+**What was run.** The 20 runs of 11.319 from the snapshot of 9e63f7ba7, with ONE worker in place of eight (the
+registered lists run one after another by `driver_seq.sh`, kept in `studies/d1319_kernel_qual/read/`; the machine
+had seven other workers), 02:57 to 04:54, paused by me from 03:45 to 03:57 for the runs of 11.321. None failed.
+The judge once at 04:56 (`foundation-runs/d1319/judge_qual.txt`).
+
+| line | verdict | what the judge printed |
+|---|---|---|
+| Q-C0, Q-C1 | HOLD | 38 of 38 outputs; the total held to 6e-14 |
+| Q-STEP | HOLDS | with the Python instrument's own noise, after 4,000 steps: phases within 1.3e-12, couplings 5.7e-13 |
+| Q-WIDTH | FAILS (17 of 18) | seventeen bands end on widths 11.312 gave (9 and 13 at side 24; 21, 23, and 27 or 29 at side 48); the plant of 15 rows on stream 91 ends at 22.19, between 21 and 23 (limit 22.0) |
+| Q-BODY | HOLDS (17 of 17) | body points within 0.004 of 11.312's bands of the same side and width |
+| Q-PRICE | FAILS (16 of 17) | one price at side 24, 1.1883, is 0.0004 below the tolerance round 11.312's four values (1.1927 to 1.1964) |
+| Q-WHOLE | HOLDS | no weak bond; price 1.2697, 1.2703 (11.312: 1.2687, 1.2740) |
+
+Speed: a run of side 48 took 366 to 431 seconds (mean 416) against about 2,250 for the Python instrument.
+
+**Against my expectations.** Q-STEP holds (19 in 20). Q-WIDTH fails where I gave 13 in 20; I had named this cell
+as the risk, for a band that pauses, and it failed the other way, by going past 21. Q-BODY holds (4 in 5).
+Q-PRICE fails (7 in 10). Q-WHOLE holds.
+
+**By the sentence written beforehand** ("Q-STEP holds and a statistical line fails: read which; two streams
+against two is a thin comparison"). The kernel computes the same rule: step for step to 1e-12. The two misses are
+a band caught between two widths at the end of its run and a price four parts in ten thousand outside a
+tolerance drawn round four Python runs. Neither points at the kernel; both say that two streams of the Python
+instrument did not span what a third and fourth stream do. But "all hold" was the condition, and it is not met:
+**the kernel is not qualified as a registered instrument by this test.** Whether it may be used for development
+looks, with a Python run beside it in each study, is Michael's ruling; a fuller qualification would compare many
+streams of each (cheap for the kernel, about 38 minutes a run of side 48 for Python).
+
+**One thing seen that bears on 11.323.** On a fresh stream a band planted at 15 rows at nominal 1.00 went past 21
+rows to 22.2 (body point 1.2708), where 11.312's two streams both stopped at 21. The lower stop is not sharp at
+nominal 1.00 either.
