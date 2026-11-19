@@ -35827,3 +35827,44 @@ on sides 24 to 96, gave the width at twice the largest side it was fixed on, and
 four rows; a registered test at this side with the Python instrument would then be worth its twenty hours a run.
 93: the shorthand holds at nominal 1.00 and the rule's edge term is wrong at this size. Anything else: neither, said
 as seen. A band still moving at the end is let run on before it is read as a stop.
+
+
+## 11.330 THE PROFILE READ (14:35, 2026-11-19; development): 53% of the time is the compiled kernel, 35% is drawing noise, 12% is everything else; a port of the kernel alone could give about a factor two, so continuous operation stays first
+
+**What was run.** 11.328 as written, 14:22:33 to 14:33:31, return code 0 (`foundation-runs/d1328_profile`:
+`pm64_d64.prof`, `.log`, `.time`). Beside it on the machine: four kernel runs and one Python lattice run of
+11.329 from 14:25. The profiler saw 657.7 s for 5,200 presentations: 0.126 s a presentation with the profiler on.
+
+| where | seconds | share |
+|---|---|---|
+| the compiled integration kernel (`dynamics._steps`, 71,946 calls) | 347.6 | 52.9% |
+| drawing the Gaussian noise (`dynamics._draw_noise`) | 229.7 | 34.9% |
+| Python round the kernel (`dynamics.run` and `_run`, own time) | 21.3 | 3.2% |
+| the pacemaker (`pacemaker._advance` and its callers) | 18.1 | 2.7% |
+| compiling the kernels, once a run | 8.4 | 1.3% |
+| everything else (the organism's own Python, measurements, the world) | 32.6 | 5.0% |
+
+The dynamics as a whole (`substrate.run`, cumulative) are 94.4%. The split by purpose is not production's and is
+not read: with 2 training trials per combination this run is 60% evaluation.
+
+**Against my expectations (11.328).** All five held: the dynamics 94.4% (I said at least 85%), noise 34.9% (25% to
+40%), the kernel 52.9% (40% to 60%), the pacemaker 2.7% (under 3%), Python outside the kernels and the pacemaker
+9.5% (under 12%). The numbers are 11.194's within two points (94%, 54%, 35%), after the pacemaker and everything
+since: nothing built in two weeks has moved where the time goes.
+
+**What it says about speed.** A call of the kernel costs 4.8 ms and its noise 3.2 ms. If a port made the kernel
+twice as fast and the noise twice as fast, a run would be 1.8 times faster; three times and twice, 2.1 times. The
+kernel is compiled already, so more than that is not to be had from a port of the same computation. A factor of
+five or more needs a different computation: many lives in one batch on the graphics processor
+(`scale/kernel_mps.py` is a start, from 11.51 on), or fewer noisy units simulated. In production the noise is
+drawn ahead on a helper thread, which hides its cost only while cores are spare; with eight workers on ten cores
+they are not.
+
+**Decision (mine, under 11.327 item 4).** Continuous operation first stands, now on a measurement. A port now would
+buy at most a factor two and would be made again once the pacemaker and the stream move into the inner loop. The
+speed work worth doing later is the batched kernel, designed after steps 4 to 6 of 11.205 have fixed what the
+inner loop is. Two small things are noted and not done: the pacemaker's `_advance` is plain Python (2.3% own
+time), and a faster normal generator would change every noise stream and so every twin control.
+
+**What this costs the depth tests.** A 64-back run to 120 per combination takes about ten hours and a 128-back run
+twenty-one (11.263, 11.279). That stays so. Depth tests are a night each.
