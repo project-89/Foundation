@@ -1,0 +1,14 @@
+T-C0: HOLDS (5 of 5 outputs)
+T-C1: HOLDS (movement of the total energy by run: 4e-10, 8e-11, 9e-11, 8e-10, 8e-11)
+
+run: torque; steady speed (its two halves); momentum fed in at the end; steepest bond and smallest coupling at the end; torn
+  stored, h 0.025: 0.0004; 0.6734 (0.6735, 0.6734); 2.940; 0.6237, 0.8055; None
+  T_h025_F2e-4: 0.0002; 0.6686 (0.6685, 0.6687); 4.021; 0.6075, 0.8155; None
+  T_h025_F8e-4: 0.0008; 0.6799 (0.6799, 0.6799); 4.016; 0.6526, 0.7870; None
+  T_h025_F16e-4: 0.0016; 0.6906 (0.6906, 0.6906); 5.522; 0.6907, 0.7615; None
+  stored, h 1/64: 0.00032; 0.7545 (0.7545, 0.7545)
+  T_hb_F64e-5: 0.00064; 0.7603 (0.7603, 0.7603); torn None
+T-SAME: FAILS (pinning 0.025: speeds 0.6734, 0.6686, 0.6799, 0.6906 at torques 4e-4 (stored), 2e-4, 8e-4, 1.6e-3: spread 3.29%, steady 4 of 4; pinning 1/64: 0.7603 against 0.7545 (+0.77%))
+T-LONG: HOLDS (pushed to P = 6.78: steady speed 0.6734 (0.6736, 0.6733) against 0.6734; smallest coupling seen 0.7983; steepest bond at the end 0.6238; torn None)
+
+verdicts: T-C0 HOLDS; T-C1 HOLDS; T-SAME FAILS; T-LONG HOLDS

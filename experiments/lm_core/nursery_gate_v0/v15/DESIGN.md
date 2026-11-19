@@ -35547,3 +35547,32 @@ a torn bond: my first prediction was right after all, only later.
 **My expectations.** T-SAME holds, 11 in 20 (I expect the speed to rise a little with the push; whether by less
 than 1% over a factor of eight I do not know). T-LONG holds, 4 in 5. T-C1 holds, 7 in 10 (the strongest push is
 four times any run so far).
+
+## 11.322 THE TORQUE TEST, READ (03:57, 2026-11-19; development): the speed where the kink stops gaining rises with the push, by 3.3% over a factor of eight; it is a balance between push and waves near the computed boundary, not a limit; a push five times as long tears nothing
+
+**What was run.** The five runs of 11.321 from the snapshot of 9b45b1c48, 03:48 to 03:56, one worker (the kernel
+qualification of 11.319 was paused for it and resumed after); the judge once at 03:56
+(`foundation-runs/d1321/judge_torque.txt`, copied to `studies/d1321_torque/read/`).
+
+| line | verdict | what the judge printed |
+|---|---|---|
+| T-C0, T-C1 | HOLD | five outputs; energy kept to 8e-10 or better |
+| T-SAME | FAILS | pinning 0.025, steady speed at torques 2e-4, 4e-4 (stored), 8e-4, 1.6e-3: 0.6686, 0.6734, 0.6799, 0.6906 (spread 3.29%, limit 1%; each steady); pinning 1/64: 0.7603 at 6.4e-4 against 0.7545 at 3.2e-4 (+0.77%) |
+| T-LONG | HOLDS | pushed to 6.78, five times the boundary momentum: steady 0.6734 against 0.6734, smallest coupling seen 0.798, no bond torn |
+
+**Against my expectations.** T-SAME: I gave 11 in 20 and wrote that I expected a small rise; it rose three times
+my limit. A miss on the line. T-LONG and T-C1 as expected.
+
+**What it says, by the sentence written beforehand.** It is a balance that moves with the push. Each doubling of
+the push raised the speed by 0.7%, 1.0% and 1.6% at pinning 0.025 and by 0.8% at pinning 1/64; the steepest bond
+went from 0.608 to 0.691 and the smallest coupling from 0.816 down to 0.762. The computed boundary, 0.6725, lies
+between the two weakest pushes: the weakest stops 0.6% below it, the strongest 2.7% above. So the boundary of the
+smooth kink sets the scale of the speed at which the push turns into waves, to within 3% over a factor of eight
+in push, and is not a limit. "Top speed" and "speed limit" stay withdrawn. The adversary's reading was right. And
+my first prediction, a torn bond, is not rescued by time: five times the momentum tore nothing.
+
+**What may be said (replaces sentence (ii) of the addendum to 11.316, 11.318 and 11.320).** "(ii) Couplings
+settled on the alignment in space make the chain's bonds soften under strain. A kink pushed along such a chain
+stops gaining speed and sheds the push as waves, at a speed within 3% of the boundary computed beforehand for
+pushes a factor of eight apart; that speed rises slowly with the push; no bond tore, in any run or at five times
+the momentum."
