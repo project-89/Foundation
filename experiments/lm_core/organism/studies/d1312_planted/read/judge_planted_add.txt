@@ -1,0 +1,44 @@
+planted bands with the amended measures: plant; width at three quarters and at the end; class; 2 lam x 2T at the end
+  P_L24_w05_s81:  5; 9.00, 9.00; widened; 1.197
+  P_L24_w05_s82:  5; 9.00, 9.00; widened; 1.193
+  P_L24_w09_s81:  9; 9.00, 9.00; sat; 1.195
+  P_L24_w09_s82:  9; 9.00, 9.00; sat; 1.189
+  P_L24_w17_s81: 17; 13.00, 13.00; narrowed and stopped; 1.169
+  P_L24_w17_s82: 17; 13.00, 13.00; narrowed and stopped; 1.163
+  P_L48_w03_s81:  3; 21.00, 21.00; widened; 1.179
+  P_L48_w03_s82:  3; 21.00, 21.00; widened; 1.196
+  P_L48_w09_s81:  9; 21.00, 21.00; widened; 1.181
+  P_L48_w09_s82:  9; 21.00, 21.00; widened; 1.192
+  P_L48_w15_s81: 15; 20.54, 21.00; widened; 1.183
+  P_L48_w15_s82: 15; 21.00, 21.00; widened; 1.191
+  P_L48_w23_s81: 23; 23.00, 23.00; sat; 1.172
+  P_L48_w23_s82: 23; 23.00, 23.00; sat; 1.184
+  P_L48_w33_s81: 33; 29.00, 29.00; narrowed and stopped; 1.147
+  P_L48_w33_s82: 33; 28.99, 29.00; narrowed and stopped; 1.156
+  P_L48_w41_s81: 41; 29.00, 29.00; narrowed and stopped; 1.148
+  P_L48_w41_s82: 41; 27.00, 27.00; narrowed and stopped; 1.166
+  P_L96_w25_s81: 25; 44.36, 44.72; widened; 1.192
+  P_L96_w25_s82: 25; 45.00, 45.00; widened; 1.189
+  P_L96_w49_s81: 49; 49.00, 49.00; sat; 1.183
+  P_L96_w49_s82: 49; 49.00, 49.00; sat; 1.179
+  P_L96_w73_s81: 73; 58.85, 57.12; still moving; 1.164
+  P_L96_w73_s82: 73; 58.38, 56.75; still moving; 1.161
+final widths by seed (plant: end)
+  side 24, seed 81: 5: 9.0, 9: 9.0, 17: 13.0
+  side 24, seed 82: 5: 9.0, 9: 9.0, 17: 13.0
+  side 48, seed 81: 3: 21.0, 9: 21.0, 15: 21.0, 23: 23.0, 33: 29.0, 41: 29.0
+  side 48, seed 82: 3: 21.0, 9: 21.0, 15: 21.0, 23: 23.0, 33: 29.0, 41: 27.0
+  side 96, seed 81: 25: 44.7, 49: 49.0, 73: 57.1
+  side 96, seed 82: 25: 45.0, 49: 49.0, 73: 56.7
+
+P-ONE48a: FAILS (side 48: spread of the widths 8.5 at three quarters, 8.0 at the end, limit 6; classes: narrowed and stopped 4, sat 2, widened 4; kind of failure: mixed)
+P-ONE96a: NOT FINISHED (side 96: spread of the widths 14.5 at three quarters, 12.4 at the end, limit 8; classes: sat 2, still moving 2, widened 2)
+P-ONE24a: HOLDS (side 24: spread of the widths 4.0 at three quarters, 4.0 at the end, limit 4; classes: narrowed and stopped 2, sat 2, widened 2)
+P-WIDEN: HOLDS (6 of 16 bands widened by 4 rows or more: P_L96_w25_s81 25 to 44.7, P_L96_w25_s82 25 to 45.0, P_L48_w09_s81 9 to 21.0, P_L48_w09_s82 9 to 21.0, P_L48_w15_s81 15 to 21.0, P_L48_w15_s82 15 to 21.0; largest gain +20.0 rows)
+P-SIT: FAILS (4 of 10 bands planted below a share of 0.26 sat; the others: P_L96_w25_s81 widened (44.7), P_L96_w25_s82 widened (45.0), P_L48_w09_s81 widened (21.0), P_L48_w09_s82 widened (21.0), P_L48_w15_s81 widened (21.0), P_L48_w15_s82 widened (21.0))
+P-STALL: NOT FINISHED (3 of 8 bands planted above a share of 0.30 narrowed and stopped inside both windows; each: side 24 from 17: narrowed and stopped, share 0.271, 2 lam x 2T 1.169; side 24 from 17: narrowed and stopped, share 0.271, 2 lam x 2T 1.163; side 48 from 33: narrowed and stopped, share 0.302, 2 lam x 2T 1.147; side 48 from 33: narrowed and stopped, share 0.302, 2 lam x 2T 1.156; side 48 from 41: narrowed and stopped, share 0.302, 2 lam x 2T 1.148; side 48 from 41: narrowed and stopped, share 0.281, 2 lam x 2T 1.166; side 96 from 73: still moving, share 0.297, 2 lam x 2T 1.164; side 96 from 73: still moving, share 0.296, 2 lam x 2T 1.161)
+P-NARROW48a: FAILS (bands of 3 rows: widened, 21.00 rows at the end; widened, 21.00 rows at the end)
+P-WHOLE48a: HOLDS (rows of weak bonds over the last quarter: 0.000, 0.000; largest weak share seen: 0.0000, 0.0000)
+P-WHOLE96a: HOLDS (rows of weak bonds over the last quarter: 0.000, 0.000; largest weak share seen: 0.0000, 0.0000)
+
+amended verdicts: P-ONE48a FAILS; P-ONE96a NOT FINISHED; P-ONE24a HOLDS; P-WIDEN HOLDS; P-SIT FAILS; P-STALL NOT FINISHED; P-NARROW48a FAILS; P-WHOLE48a HOLDS; P-WHOLE96a HOLDS

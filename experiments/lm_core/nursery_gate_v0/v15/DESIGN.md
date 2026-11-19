@@ -34646,3 +34646,137 @@ with power. Nothing is adopted; `clear_form` stays "slot" by default.
 development tests in a row (11.307, 11.311) changed how the answer couplings are held or cleared and found no
 harm and no gain on the Gate. On the Gate the standing arm leaves little to gain. What is open in the learning is
 depth past 128 back (11.297) and running without the computer's clock.
+
+## 11.313 PLANTED BANDS UNDER THE RULE ITSELF, READ (20:18, 2026-11-18; development): at the nominal edge the whole lattice stayed whole and every planted band stayed a band, for 2,400 learning times on two streams of noise. Bands moved both ways and stopped at two different widths; between the two a band stayed as it was made
+
+Read of 11.312 and its addendum. 53 of 53 outputs, none failed (16:08 to 20:12). Each judge was run once, from
+snapshots of the commits that registered them (`studies/d1312_planted/read/judge_planted.txt`,
+`judge_planted_add.txt`). My expectations were written in 11.312 and its addendum before any run.
+
+**Controls.** P-C0 53 of 53 outputs. P-C1 the total of the squared couplings held to 4.4e-16. P-C2 every plant as
+meant (the first record's width is the planted one; the settled couplings are the parent's bit for bit). P-C3 the
+stored run of 11.304 (side 24, band parent of 20.4 rows, seed 71) is given back number for number. All four hold.
+
+**The table.** The keys' rule without its trace, floor arm, K 1.5, T 1.3702 (nominal 1.00), eta 0.01, dt 0.02,
+2,400 learning times. Widths in rows of weak bonds, means of the last ten records (the addendum's measure).
+
+| side | planted | end, seed 81 | end, seed 82 | class (addendum judge) | 2 lam x 2T at the end |
+|---|---|---|---|---|---|
+| 24 | 5 | 9.0 | 9.0 | widened | 1.197, 1.193 |
+| 24 | 9 | 9.0 | 9.0 | sat | 1.195, 1.189 |
+| 24 | 17 | 13.0 | 13.0 | narrowed and stopped | 1.169, 1.163 |
+| 48 | 3 | 21.0 | 21.0 | widened | 1.179, 1.196 |
+| 48 | 9 | 21.0 | 21.0 | widened | 1.181, 1.192 |
+| 48 | 15 | 21.0 | 21.0 | widened | 1.183, 1.191 |
+| 48 | 23 | 23.0 | 23.0 | sat | 1.172, 1.184 |
+| 48 | 33 | 29.0 | 29.0 | narrowed and stopped | 1.147, 1.156 |
+| 48 | 41 | 29.0 | 27.0 | narrowed and stopped | 1.148, 1.166 |
+| 96 | 25 | 44.7 | 45.0 | widened | 1.192, 1.189 |
+| 96 | 49 | 49.0 | 49.0 | sat | 1.183, 1.179 |
+| 96 | 73 | 57.1 | 56.7 | still moving | 1.164, 1.161 |
+| 48, whole start | none | 0 | 0 | never a weak bond in any record | |
+| 96, whole start | none | 0 | 0 | never a weak bond in any record | |
+
+All 24 planted bands are one band at the end by both judges' measures. None closed.
+
+**The lines, against what I expected.**
+
+| line | I expected | registered judge | addendum judge | measured |
+|---|---|---|---|---|
+| P-ONE48 | even | FAILS | FAILS, kind "mixed" | side 48, plants of 9 to 41 rows: 21 to 29 rows at the end, limit 6; 4 widened, 2 sat, 4 narrowed and stopped |
+| P-ONE96 | 2 in 5 | NOT FINISHED | NOT FINISHED | 44.7 to 57.1 rows, limit 8; the spread fell from 14.5 to 12.4 rows over the last quarter; the two widest still narrow |
+| P-ONE24 | 2 in 5 | HOLDS | HOLDS | 9, 9 and 13 rows on both seeds: a spread of 4.0 at a limit of 4 (see below) |
+| P-WIDTH48 | 7 in 10 | NOT ASSESSABLE | | mean 24.4 inside [19, 29]; not a width, since P-ONE48 fails |
+| P-MAP96 | 1 in 2 | NOT ASSESSABLE | | mean 50.5; the three pairs end in three different windows (44.7 and 45.0; 49 and 49; 57.1 and 56.7) |
+| P-NARROW48 | 3 in 5 (2 in 5 after the review) | FAILS | FAILS | both bands of 3 rows OPENED, to 21 rows |
+| P-WHOLE48 | 4 in 5 | HOLDS | HOLDS | largest weak share seen 0.0000, both seeds |
+| P-WHOLE96 | 3 in 5 | HOLDS | HOLDS | largest weak share seen 0.0000, both seeds |
+| P-WIDEN | 1 in 4 | | HOLDS | 6 of 16 bands at sides 48 and 96 widened by 4 rows or more (9 and 15 to 21; 25 to 45); so did the plants of 3 rows (to 21) and of 5 rows at side 24 (to 9) |
+| P-SIT | 3 in 5 | | FAILS | 4 of 10 sat (23 and 49 rows); the other six widened |
+| P-STALL | 1 in 2 | | NOT FINISHED | 3 of 8 inside both windows; side 48 from 33: share 0.302 twice (window 0.25 to 0.29); side 96 still moving at 0.297, 0.296; every 2 lam x 2T inside 1.12 to 1.19 (1.147 to 1.169) |
+
+**My misses, and the reviewer's.**
+- P-WIDEN I gave one in four. Ten of the 24 bands widened. I had read 11.304's twelve stored runs, in which no
+  band ever widened, as a property of the rule. They were all planted wide (one parent of 20.4 rows at side 24).
+- P-SIT, three in five: fails. Every band planted below the lower stop moved up to it.
+- P-NARROW48: I wrote that a band of 3 rows would close; the reviewer that it would sit. It did neither. A cut one
+  row of sites wide opened into a band of 21 rows within 800 learning times, on both seeds.
+- The reviewer's reading, "nothing in this makes an edge move outward", is refuted by those ten bands. Its stop
+  for bands planted wide was right at side 24 (13 rows, both seeds) and low at side 48 (29, 29, 29 and 27 rows
+  against 25 to 27).
+- The outcome is none of the four I wrote down in the amended reading. The addendum judge's word is "mixed".
+- What held: the whole starts (P-WHOLE48, P-WHOLE96), and the sentence registered for a failed P-ONE48 ("bands
+  planted narrow end narrower than those planted wide": slope +0.27).
+
+**P-ONE24 holds by its letter and I do not take its sentence.** The widths at side 24 are 9, 9 and 13 rows on
+both seeds: two stops four rows apart, with a limit of 4. The amended reading allowed "the band has a share the
+rule goes to" for a held P-ONE line with P-WIDEN. The same two stops fail the line at side 48 and leave it open
+at side 96. The limit at side 24 was as wide as the window. I read side 24 as the other two sides.
+
+**What the test says** (two streams of noise, 2,400 learning times, nominal 1.00, full-length bands).
+- Both starts persisted. A whole lattice of side 48 or 96 never had a weak bond (4 of 4 runs). A lattice with a
+  band kept one (24 of 24). Which lasts longer is not decided.
+- A band moved in both directions. Planted narrow it widened and stopped at a lower width: 9 rows at side 24, 21
+  at side 48, 45 at side 96 (one seed at 44.7 and still creeping). Planted wide it narrowed and stopped at an upper
+  width: 13 rows at side 24, 29 (once 27) at side 48; at side 96 it is at 57 and still narrowing by 1.7 to 1.8
+  rows in 600 learning times.
+- Between the two stops a band did not move: the plants of 9 (side 24), 23 (side 48) and 49 rows (side 96) were
+  never a row from their plant in any record, on either seed.
+- No band narrower than the lower stop lasted, and the whole lattice did. So the states seen to last are the
+  whole lattice, and a band anywhere in a window: 9 to 13 rows at side 24 (weak share 0.188 to 0.271), 21 to 29
+  at side 48 (0.219 to 0.302), 45 to at most 57 at side 96 (0.234 to at most 0.297). Within the window the width
+  is the one the band was left with: it records how the lattice was made.
+- The window is not one share across sides at its lower end (0.188, 0.219, 0.234), and not one count of rows.
+  "A width of its own" is not earned at either end.
+- A cut along the whole lattice, one row of sites wide, was enough to take the whole lattice to the banded state
+  (2 of 2 at side 48). No band, of any width tried, went back to the whole lattice.
+
+**Post hoc** (`read/posthoc_window.py`, written after both judges were run; none of this is a registered line).
+- *The price sorts the three classes.* 2 lam x 2T at the end: bands that widened and stopped 1.179 to 1.197;
+  bands that sat 1.172 to 1.195; bands that narrowed and stopped 1.147 to 1.169; the two still narrowing 1.161
+  and 1.164; the whole starts 1.258 to 1.283. Within one seed the price falls with the width at every side (side
+  48, seed 82: 21 rows 1.191 to 1.196, 23 rows 1.184, 27 rows 1.166, 29 rows 1.156), as part L's
+  `narrowing_raises_price` has it. The two seeds differ by about 0.01 at the same width (one stream of noise is
+  shared by every run of a seed), so the thresholds are known no better than that.
+- *A reading of it.* A band sits while the price is between about 1.16 and 1.19. Above, the body's row beside the
+  band gives way and the band widens, which lowers the price. Below, the sea's row beside the body joins it and
+  the band narrows, which raises the price (the reviewer's mechanism, 11.312's addendum). The whole lattice stands
+  at 1.26 to 1.28, well above the upper threshold, and does not open: it has no row beside a band. This is a
+  reading of 24 end states, not a tested law. The upper threshold has no lemma yet; the lower one is part L's
+  `helped_bond_shrinks_iff` with a measured constant.
+- *Times.* The cuts of 3 rows were at their end width by 680 to 790 learning times; side 96 from 25 rows by 1,150
+  to 1,300. The bands of 17 rows at side 24 stopped at 13 by 258 learning times on both seeds.
+- *11.310's widths.* The lower stops (9, 21, 45 rows) are the best widths of 11.310's exact table at the three
+  sides. The upper stops (13; 27 and 29; 57 and moving) are those of its alignment map (13, 27, 57), and the
+  bulk-number map's (11; 21 to 23; 49) lie between. So the three maps span the window, and a width inside the
+  window chooses none of them, as the addendum said beforehand. 11.310's settling control failed and its best
+  width is barely fixed (its lead over the next width was 0.01 to 0.19 in log Z against an error near 0.06). I
+  record the coincidence at the lower stop (three of three) as something to test, not as a finding.
+- *The slope where the lattice stands, not which height is the greater.* 11.310's profile (post hoc there, as
+  measured there) has one row of bonds at zero as its low point and rises with every row from it to the best
+  width. A cut of 3 rows stands on the rising side, and under the rule it opened. The whole lattice stands behind
+  the low point, and under the rule it never opened. At side 24, where 11.310's exact number has the whole lattice
+  higher than any band, a cut of 5 rows still opened to 9 and stayed. Item 7 of 11.310's addendum said that by the
+  profile a narrow band would widen. I then gave P-WIDEN one in four on the strength of the twelve stored runs.
+  The profile was the better guide to the direction. It does not settle the upper stop: a wide band stopped 4 to
+  12 rows above the exact table's best width (at side 96 still moving), which is at the alignment map's.
+
+**What it does not say.**
+- Which state lasts longer under noise alone. A whole lattice may open after a longer wait, and a band may close.
+- Anything at another temperature, another rate of learning, or for a cut that does not go all the way round.
+- That the stops are widths of the rule: the upper stop at side 96 was not reached, two streams of noise are two
+  replicates, and the stop in rows is quantised (one row of sites is two rows of bonds).
+- That 11.310's sentence is now earned. Its gate failed and this test does not repair it.
+
+**Wording.** A development test. "At the nominal edge, at sides 48 and 96, a whole lattice stayed whole and a
+banded lattice stayed banded for 2,400 learning times on two streams of noise; planted bands moved toward a window
+of widths from both sides and stopped at its two ends." NOT "coexistence" as a finding, NOT "the lasting state",
+NOT "the band's own width", and no novelty claimed: an interface held by the rows of a lattice over a range of
+driving is ordinary physics, and what is ours is only that this rule shows it. "Records how it was made" is said
+of the width inside the window over 2,400 learning times and of nothing longer.
+
+**For Michael's "settle the lattice's edge".** Under the rule itself, at this temperature, the edge is not one
+state. What the lattice does there depends on what it was given: left whole it stays whole, cut once it opens and
+stays open, and the width it keeps is set by where it came from. What would take it further, none approved:
+whether a whole lattice opens by itself given a patch or a longer wait; whether the window narrows as learning
+slows (eta); planted bands at temperatures either side; and the upper threshold as a lemma.
