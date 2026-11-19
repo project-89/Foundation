@@ -35659,3 +35659,27 @@ streams of each (cheap for the kernel, about 38 minutes a run of side 48 for Pyt
 **One thing seen that bears on 11.323.** On a fresh stream a band planted at 15 rows at nominal 1.00 went past 21
 rows to 22.2 (body point 1.2708), where 11.312's two streams both stopped at 21. The lower stop is not sharp at
 nominal 1.00 either.
+
+## 11.325 EIGHT STREAMS FROM EACH INSTRUMENT IN THE TWO CELLS THAT MISSED: A BETTER-POWERED COMPARISON OF THE KERNEL, REGISTERED BEFORE THE RUN (05:23, 2026-11-19): this does not overturn 11.324, whose verdict stands; it asks what two streams could not
+
+**Why.** 11.324's two failed lines compared the kernel's two streams with tolerances drawn round two Python
+streams. That cannot tell a fault of the kernel from the scatter between streams. Here both instruments get eight
+fresh streams in the two cells that missed. The same runs also show how sharp the lower stop is at nominal 1.00
+(11.323 found it is not sharp off 1.00, and the kernel's band at 22.2 rows hinted the same at 1.00).
+
+**Runs (`studies/d1325_kernel_streams`; 32 runs; eight workers; about 50 minutes: the kernel's 16 first, then the
+Python instrument's 16).** 11.312's planted band, nominal 1.00, 2,400 learning times: side 48 planted at 15 rows
+and side 24 planted at 9 rows; Python streams 101 to 108 (`form_hebb2.py` through 11.312's runner), kernel streams
+201 to 208 (`fast_hebb.py` through 11.319's runner).
+
+**Lines (`judge_streams.py`, run once).** S-C0 outputs; S-C1 the total held. S-SAME: in each of six comparisons
+(two cells; end width, body point, price over the last quarter) the two instruments' means differ by at most
+three standard errors of their difference. Printed and not judged: the end widths of all 32 streams.
+
+**What each outcome will be taken to say.** S-SAME holds: with eight streams each, no difference between the
+instruments is detected in the cells where two streams had suggested one; together with the step-for-step check
+this is my case to Michael for using the kernel in development looks; 11.324's "not qualified by its letter"
+stands until Michael rules. S-SAME fails: there is a difference to find, and the kernel is not used.
+
+**My expectations.** S-SAME holds, 3 in 4. I expect at least one of the sixteen side-48 bands to end off 21 rows
+(2 in 3), which would say the lower stop at nominal 1.00 is not sharp either.
