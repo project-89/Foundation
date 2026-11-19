@@ -386,4 +386,6 @@ import Foundation.Rung0_Substrate.SettledLattice
 import Foundation.Rung0_Substrate.BudgetRule
 import Foundation.Rung0_Substrate.AnswerStiffness
 import Foundation.Rung0_Substrate.DropletThreshold
+import Foundation.Rung0_Substrate.ConservingLearning
+import Foundation.Rung0_Substrate.RateLaw
 import Foundation.FrozenRootFlags
