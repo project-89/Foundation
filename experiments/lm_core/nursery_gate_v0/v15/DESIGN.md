@@ -35267,3 +35267,81 @@ much.
 **My expectations.** R-C1 holds, 4 in 5. R-PLACE 3 in 5 (a kink that sheds waves may be sensitive). R-SPEED 9 in
 10. M-AFTER 9 in 10. S-TOP: h = 0.025, 4 in 5; h = 0.01, 7 in 10; h = 0.06, 1 in 2; all three 2 in 5. S-FREE all
 three 2 in 5 (in 11.315 har COV0 at cell a ran 0.04 below the law by the end of its push).
+
+## 11.318 THE PRICE OF LEARNING FAST: IS THERE ONE LAW UNDER THE FIVE RATE LAWS? A READING OF STORED NUMBERS AND THREE THEOREMS (02:09, 2026-11-19; nothing run; post hoc throughout): no single inequality covers them; one root has three consequences, and two of them were checked on stored records with nothing fitted
+
+**Why.** The second of the three moves Michael approved on 2026-11-19: the mind and the lattice share little that
+is new at rest, but both keep producing laws about the rate of learning. If one statement stood under all of them
+it would be the first bridge between the two lines. An Opus worker read the sources and the stored numbers
+(`foundation-runs/research_2026-11-19/ratelaw/ratelaw_opus.md`, 555 lines, with a Lean draft). What follows is its
+reading; I say where I checked.
+
+**The five laws.** (a) A vortex pair in a learning lattice lives tau0 + c / eta (11.276). (b) The couplings of a
+settled budget lattice spread as the square root of the rate, and the onset of bond loss moves with eta / K^2
+(11.301, 11.303). (c) The learning write wears the organism's keys: r = 1.01 / n + 2.572e-5 n (11.230). (d) A
+reading needs about 1 / (eta s^2) writes (11.191, `ReadingBudget`). (e) A coasting kink is stopped by a first-order
+rule, the farther the faster the rule (11.287).
+
+**The answer: no.** The five share a root and not an inequality. The root is a first-order learner,
+K' = eta m(K) x (signal), in which the rate multiplies the drift and the signal's noise alike. It has three
+separate consequences.
+- *A. Dissipation.* Moving couplings costs power |K'|^2 / (eta m). A path of n writes that moves the couplings a
+  distance l dissipates at least l^2 / (eta n dt); a dressing carried at speed v costs a drag kappa / eta with
+  kappa = sum (dK/dX)^2 / m. This is (a) and (e).
+- *B. Fluctuation.* The resting variance is proportional to eta and the relaxation time to 1 / eta, so their
+  product does not depend on the rate. This is (b), and the lag half of (d).
+- *C. Information.* With a drift or wear q between readings of noise sigma^2, no schedule of gains tracks below
+  P* = (sqrt(q^2 + 4 q sigma^2) - q) / 2. Law (c) is one schedule of this, the running mean.
+- The prices have opposite signs: in (a) and (e) learning SLOWLY costs (drag as 1 / eta); in (b) and (c) learning
+  FAST costs (spread as eta, wear). Only B's product, with the floors C and D below, holds both sides in one
+  statement. That is why there is no single "price of learning fast".
+
+**Checked on stored records, nothing fitted.**
+1. *A on the kink of 11.287 (found by the worker with an approximate profile; redone by me on the exact lattice
+   rest state, `studies/d1315_conserve1d/read/posthoc_kink_drag_11287.py`).* kappa = sum (dK/dX)^2 / R0(K) =
+   0.01194, inertia 1.290. Kicked to 0.1, the kink travelled 10.9, 32.2 and 82.1 sites (by 1,500 units) at rates
+   1, 3 and 10; predicted 10.8, 32.4 and 81.0. Kicked to 0.4: 46.7 and 120.9 against 43.2 and 129.6. Power lost
+   over speed squared, times the rate: 0.0115 to 0.0134 against 0.0119. Below rate 0.3 the couplings cannot follow
+   and the law does not apply. The registered runs of 11.315 then gave the same for the Hebbian rule (11.316:
+   terminal speeds within 2%).
+2. *B on the budget lattices (the worker's reader, `lagspread.py`, re-run by me).* The spread goes as the rate to
+   the power 0.504 to 0.526 (nine pairs of cells). The half-rise time of the spread from an ordered start, times
+   the rate: 4.51, 4.47, 5.05 at rates 0.01, 0.03, 0.1 (Bessel gain, 0.88 of the edge); spread squared times that
+   time: 0.0870, 0.0880, 0.1051. Rate-free within 1% between the two slow rates and 20% high at the fast one,
+   which sits near a fast learner's own onset. The Hebbian cells agree less well (19% to 84%) and their records
+   are coarser than the half-rise time.
+3. *The scale symmetry in the spread (worker's numbers, not redone).* Under the Hebbian rule at rate 0.01 the
+   absolute spread at the edge is 0.0358, 0.0354, 0.0352 at budgets 1.5, 2.17 and 3.
+4. *The vortex pair (worker's numbers, not redone).* At fixed fractions of its lifetime the pair's separation is
+   one curve at all six rates, as `DressedDrag.drag_rescales_time` needs. The constant c cannot be derived from
+   stored numbers: the drag is carried by the bonds next to the core, and no stored output holds the moving dress.
+
+**The keys and the floor (arithmetic on the stored law, proved in Lean as `floors_as_measured`).** With the wear
+law's two numbers the running mean's best off-cue power is 0.01016, at 198 hearings, and rises after. The floor
+for ANY schedule of gains with that wear and noise is 0.00879: the running mean is within 16% of it (the ratio
+tends to 2 / sqrt 3). A constant gain of 0.0087 per hearing would rest at the floor at every age. With the lever of
+11.233 the wear is removed, and with no wear the theorem says the running mean is itself the best schedule.
+
+**What does not fit any of the three.** The onset moving with eta / K^2 (an escape from a long-lived state: it
+would need a barrier). The wear law's bend above 14,000 hearings. The size of the vortex's bare time and its growth
+with the lattice. The slow-rate branch of the kink (it is held in the dip it settled in). And (d) as measured in
+the organism varied the share, not the rate: there is no rate data for it.
+
+**One prediction that joins the two lines, untested.** For the same couplings, drag times resting variance,
+(kappa / eta) x (eta D / 2h), does not depend on the rate. The drag was measured in one lattice and the spread in
+another; no stored number tests the product. The measurement: in the hole-test lattice, record the bulk spread and
+the bonds' correlation time at rates 0.01 to 0.3, away from the pair. Not registered, not run.
+
+**Lean.** `Foundation/Rung0_Substrate/RateLaw.lean`, 35 theorems, from the worker's draft; I read the statements,
+renamed one whose name carried a reading (`rate_free_products`), added the node records and compiled it in the
+library. Headlines: `dissipation_ge_distSq`, `translated_dress_power`, `lifetime_ge_two_term`, `coast_tendsto`
+(the stopping distance M eta v0 / kappa), `lag_times_spread_bounds`, `track_floor`, `wearPower_ge_pstar`,
+`every_schedule_ge_mean`, `spread_lag_bound` (for any nonnegative averager, spread times lag is at least about
+4/9 of the noise; a first-order learner sits at 9/8 of that). Finite sums and second-moment recursions; no
+probability space; no lattice or organism is derived.
+
+**What may be said.** "The five rate laws are three statements about one kind of learner: moving couplings costs
+a drag that falls with the rate; the couplings' spread rises with the rate and their product with the lag does
+not depend on it; and wear sets a floor no schedule of gains goes below. Two were checked on stored records with
+nothing fitted." NOT: "one law"; that the organism obeys B or C beyond the key's arithmetic; that the drag
+constant of the lattice vortex is derived; "confirmed".
