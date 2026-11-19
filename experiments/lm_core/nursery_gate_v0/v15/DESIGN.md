@@ -35428,3 +35428,96 @@ depends on the defect's width and lies below the speed of the medium's own waves
 learn from motion and carry the inertia does not. If a learning medium is to carry objects that obey one speed
 limit, its learning rule cannot be the one we have been running. Whether anything like this survives two
 dimensions, vortices and noise is not known.
+
+**Addendum to 11.316, 11.318 and 11.320 (03:23, 2026-11-19): two reviewers' reports, read and checked. The reading is narrowed.**
+One Sonnet number checker and one Opus adversary (2 agents, 417,900 tokens, 21 minutes; reports in
+`foundation-runs/research_2026-11-19/review/`). The checker: about 210 items, every verdict word matches the
+judges, nine slips of wording or bookkeeping (item 8). The adversary: the numbers are honest and reproducible, and
+three readings say more than the runs show. I took its main points to the files with my own reader
+(`studies/d1317_conserve_step/read/posthoc_cov_law.py`); they stand.
+
+1. *The paragraph "What this says for the core hypothesis" (11.320) is withdrawn.* It rested on two things the
+   runs do not show. (a) SPACE0 is not a learning rule that was run: it is the settled limit of our cost, which is
+   a fixed bond potential, a chain whose bonds soften under strain (the derivation's caution F1, which I had
+   recorded and then wrote past). No first-order run came near these speeds (0.011 to 0.055). (b) The covariant
+   law is not free of a limit on a lattice (item 3).
+2. *"Top speed" as a law is withdrawn; what was seen is one torque per pinning.* The speed stopped rising within
+   0.8% of the computed boundary in seven cells, nothing else was creeping, and the whole push went into waves
+   (the chain's energy rose at 0.999 to 1.002 of the input power: adversary). But one torque cannot tell a limit
+   that holds for any push from a balance between push and radiation that a stronger push would move. And the
+   object at that speed is not the smooth boundary kink: in five of seven cells its steepest bond is 4% to 6%
+   beyond the continuum's critical slope, and at h = 0.06 it peaks at 0.8077, 1.1% short of the bond's point of
+   greatest pull (0.8165). The right name for the account is sonic choking of a strain-softening chain: where the
+   core's local wave speed falls to the kink's speed, no smooth kink is left and further push is shed as waves.
+   S-TOP was also likelier than my 2 in 5: saturation at that boundary had been seen four times in 11.316 and was
+   one of the derivation's two named outcomes. A test with other torques is registered next (11.321).
+3. *The covariant law, over the whole push* (my reader; speed minus the relativistic law with the arm's lattice
+   inertia):
+
+| pinning | arm | at P / M = 1.0 | 1.5 | 2.0 | at the end of the run (P / M) |
+|---|---|---|---|---|---|
+| 0.04 | FIX | -0.0019 | -0.0044 | | -0.0069 (1.76) |
+| 0.04 | COV0 | -0.0027 | -0.0166 | | -0.0394 (1.79) |
+| 1/64 | FIX | -0.0007 | -0.0018 | -0.0032 | -0.0128 (3.22) |
+| 1/64 | COV0 | -0.0008 | -0.0021 | -0.0040 | -0.0201 (3.24) |
+| 0.01 | COV0 | -0.0008 | -0.0017 | -0.0035 | -0.0103 (3.35) |
+| 0.025 | COV0 | -0.0015 | -0.0035 | -0.0095 | -0.0177 (2.30) |
+| 0.06 | COV0 | -0.0170 | | | -0.0768 (1.43; speed 0.742) |
+
+   S-FREE judged one momentum, where the gap was 0.010 to 0.018 (it held by 0.0024 at h = 0.06). Past it the
+   covariant kink falls behind the law faster than the fixed chain's, the more so the narrower the kink; at
+   h = 0.06 its gain in speed is dying away near 0.75 (adversary's extrapolation). With cosine alignment it stops
+   BELOW the fixed chain (0.686 against 0.759; 0.851 against 0.862). So: "passed SPACE0's speed by 0.14 to 0.30 at
+   the judged momentum" stands; "stayed within 0.02 c of the relativistic law" is true at that momentum only;
+   "does not have such a limit" is withdrawn. Post hoc: at P / M = 1 the covariant kink is within 0.001 of the
+   fixed chain's shortfall for kinks five sites wide or more.
+4. *"One sum, two laws": the wording.* Drag and added inertia are each within 1.4% of the rest-state sum (+0.7%,
+   -1.4%) and 2.1% from each other, not "within 2%"; the approach times are within 3.7%. Over reasonable choices of
+   estimator the adversary finds drag over inertia 1.004 to 1.08, and 1.008 with two known biases removed (an
+   unfinished approach at eta = 1; the finite frequency at mu = 160). The judge cannot force it (different runs; a
+   free fit of the approach time lands in the same place). But it is a leading-order identity, derived before the
+   run, checked at a torque chosen well inside its range of validity: it checks the expansion and the code more
+   than it tests anything about learning, and the dressing at stake is 0.13% of the inertia.
+5. *The M lines.* The registered measure was not valid inside the ramp: while the torque rises the background
+   tilts and carries momentum 2 pi F'(t) / h through the kink's slope, which the stored momentum does not subtract,
+   and the speed estimate is biased while the acceleration changes. With both corrected the ratios are 1.0004 to
+   1.0008 (cell a) and 1.0021 to 1.0032 (cell b) at every window; the two cells that "held" did so because two
+   errors of about 2% cancelled (adversary; its derivation, checked against the scalar records only). M-AFTER is a
+   post hoc measure and depends on its window: 0.99953 to 0.99992 for speeds 0.12 to 0.30, 0.99725 to 0.99985 for
+   0.30 to 0.45. As a line at the finer step it could not fail.
+6. *R-SPEED.* The adversary confirms the cause and more: at the instants the two runs share exactly (t = 0 and
+   999) the smallest coupling agrees to 3e-10 and the place to 9e-9 site in all eight learning arms.
+7. *11.318 narrowed.*
+   - B, "their product does not depend on the rate", is first order only. In the stored cells the product RISES
+     with the rate in seven of seven cells (1.01 to 1.84 at the half-rise; my re-run), and at three rise fractions
+     alike (adversary). The cell I quoted is the best; its "within 1%" is 1.1%, its two seeds' half-rise times
+     differ by 14%. What stands: the spread goes as the rate to the power 0.50 to 0.53; the product is not
+     rate-free in these runs.
+   - A, the stored kink runs, all of the fast ones (travelled by 1,500 units against the rest-state value at
+     1,500 units): gentle kick 10.9, 32.2, 82.1 against 10.8, 32.1, 81.1; hard kick 46.7, 120.9, 302.9 against
+     43.2, 128.4, 324.3. Within 1.4% for the gentle kick, 6% to 8% for the hard one. What separates agreement from
+     failure is kick speed over rate, not the rate (rate 0.3 agrees at the gentle kick, 3.5 against 3.2, and
+     fails by 1.94 at the hard one). The worker's approximate profile gives a sum 7.8% lower than the exact rest
+     state (0.01143 against 0.01194), so its 46.6 against 46.7 was two errors meeting. One stored run (h 0.2) had
+     failed and is dropped by the reader's filter.
+   - "Spread" is relative (over the mean) in the exponents and products, absolute in the scale-symmetry numbers
+     (0.0358, 0.0354, 0.0352; redone by me from the stored runs after the entry). The exponents are the worker's
+     (`stored_numbers.py`), not from `lagspread.py`. The keys' 0.01016 uses the closed form's offset (wear per write
+     three times the law's rho); from the law's two numbers alone it is 0.0102.
+8. *Slips corrected (checker).* 11.316: "81.0" beside "10.8, 32.4" mixed a value at 1,500 units with two
+   asymptotes (item 7 has all three at 1,500 units). "0.83 c and 0.94 c" for the covariant law should be 0.83 and
+   0.93 (0.94 is the fixed chain). 11.320: "stayed within 0.02 c" (item 3).
+
+**What may be said (replaces the "What may be said" of 11.316 and 11.320 and the last paragraph of 11.320).**
+"In a one-dimensional chain: (i) a first-order learning rule drags a kink, and couplings given inertia make it
+heavier, each by the sum computed beforehand from the chain at rest, to about 1.4%, in the slow regime where that
+was expected. (ii) Couplings settled on the alignment in space make the chain's bonds soften under strain, and a
+kink pushed along such a chain stopped gaining speed within 0.8% of the computed speed in seven cells, at one
+torque each, shedding the push as waves; no bond tore. (iii) A bond that also takes its neighbours' motion into
+account and lends its coupling as inertia (a known covariant field theory) carried its kink past that speed; on
+the lattice it falls behind the relativistic law at higher momentum, faster than the fixed chain." NOT: "top
+speed" or "speed limit" as a law; that the covariant law has no limit; that any of this is about learning in
+time, except (i); "tears"; the withdrawn paragraph; anything about two dimensions, noise, matter or the organism.
+For 11.318: "three statements under five laws; the drag was checked on stored runs at a gentle kick with nothing
+fitted (1.4%); the spread goes as the square root of the rate; the product of lag and spread rises with the rate
+in the stored runs." NOT "the product does not depend on the rate".
