@@ -1,0 +1,28 @@
+run: speed in four late windows of 100 units (last one last); momentum fed in at the end over the momentum at the predicted end;
+     steepest bond and smallest coupling at the end; energy above rest at the end, and the predicted kink's at the end speed
+  PUSH_cos_a_fix: 0.7565 0.7584 0.7590 0.7591; P/P_end 1.22; steepest 0.810, K_min 1.0000; energy gained 1.5841, a kink at that speed 1.0025; predicted end 0.780
+  PUSH_cos_b_fix: 0.8616 0.8617 0.8617 0.8617; P/P_end 1.78; steepest 0.684, K_min 1.0000; energy gained 2.4109, a kink at that speed 1.1323; predicted end 0.868
+  PUSH_cos_a_space0: 0.4844 0.4844 0.4841 0.4848; P/P_end 2.78; steepest 0.682, K_min 0.7761; energy gained 1.1632, a kink at that speed 0.2760; predicted end 0.487
+  PUSH_cos_b_space0: 0.7198 0.7198 0.7198 0.7198; P/P_end 3.16; steepest 0.549, K_min 0.8532; energy gained 2.2126, a kink at that speed 0.4777; predicted end 0.717
+  PUSH_cos_a_cov0: 0.6860 0.6861 0.6861 0.6861; P/P_end 1.58; steepest 0.744, K_min 0.8614; energy gained 1.5121, a kink at that speed 0.6530; predicted end 0.729
+  PUSH_cos_b_cov0: 0.8512 0.8513 0.8513 0.8513; P/P_end 1.75; steepest 0.658, K_min 0.9447; energy gained 2.4104, a kink at that speed 1.0694; predicted end 0.860
+  PUSH_har_a_fix: 0.8149 0.8322 0.8470 0.8595; P/P_end nan; steepest 0.850, K_min 1.0000; energy gained 1.6704, a kink at that speed 1.5311; no end predicted
+  PUSH_har_b_fix: 0.9258 0.9330 0.9381 0.9416; P/P_end nan; steepest 0.853, K_min 1.0000; energy gained 2.4118, a kink at that speed 1.9811; no end predicted
+  PUSH_har_a_space0: 0.5498 0.5498 0.5498 0.5498; P/P_end 2.43; steepest 0.681, K_min 0.7682; energy gained 1.2852, a kink at that speed 0.3613; predicted end 0.554
+  PUSH_har_b_space0: 0.7545 0.7545 0.7545 0.7545; P/P_end 2.83; steepest 0.566, K_min 0.8397; energy gained 2.2975, a kink at that speed 0.5787; predicted end 0.753
+  PUSH_har_a_cov0: 0.8091 0.8202 0.8276 0.8322; P/P_end nan; steepest 0.850, K_min 0.8814; energy gained 1.6670, a kink at that speed 1.2702; no end predicted
+  PUSH_har_b_cov0: 0.9235 0.9292 0.9328 0.9350; P/P_end nan; steepest 0.829, K_min 0.9480; energy gained 2.4106, a kink at that speed 1.8258; no end predicted
+
+slow inertia a second way: P on the predicted curve at the measured speed, over the P fed in (1 = the curve), by speed window
+  PUSH_cos_a_fix: 0.02-0.06: 1.0057 (t 134-201); 0.06-0.10: 1.0018 (t 202-248); 0.12-0.20: 1.0000 (t 271-353); 0.20-0.30: 0.9997 (t 354-464)
+  PUSH_cos_b_fix: 0.02-0.06: 0.9982 (t 106-155); 0.06-0.10: 0.9994 (t 156-188); 0.12-0.20: 0.9998 (t 203-251); 0.20-0.30: 1.0000 (t 252-307)
+  PUSH_cos_a_space0: 0.02-0.06: 1.0054 (t 137-205); 0.06-0.10: 1.0016 (t 206-254); 0.12-0.20: 0.9998 (t 277-365); 0.20-0.30: 0.9993 (t 366-486)
+  PUSH_cos_b_space0: 0.02-0.06: 0.9982 (t 106-156); 0.06-0.10: 0.9994 (t 157-189); 0.12-0.20: 0.9998 (t 204-253); 0.20-0.30: 1.0000 (t 254-310)
+  PUSH_cos_a_cov0: 0.02-0.06: 1.0060 (t 133-200); 0.06-0.10: 1.0019 (t 201-247); 0.12-0.20: 0.9999 (t 269-351); 0.20-0.30: 0.9995 (t 352-460)
+  PUSH_cos_b_cov0: 0.02-0.06: 0.9985 (t 106-155); 0.06-0.10: 0.9995 (t 156-188); 0.12-0.20: 0.9999 (t 203-250); 0.20-0.30: 1.0000 (t 251-306)
+  PUSH_har_a_fix: 0.02-0.06: 1.0058 (t 133-200); 0.06-0.10: 1.0019 (t 201-247); 0.12-0.20: 1.0000 (t 269-350); 0.20-0.30: 0.9997 (t 351-458)
+  PUSH_har_b_fix: 0.02-0.06: 0.9982 (t 106-155); 0.06-0.10: 0.9994 (t 156-188); 0.12-0.20: 0.9998 (t 203-250); 0.20-0.30: 1.0000 (t 251-306)
+  PUSH_har_a_space0: 0.02-0.06: 1.0055 (t 136-204); 0.06-0.10: 1.0017 (t 205-252); 0.12-0.20: 0.9999 (t 275-361); 0.20-0.30: 0.9995 (t 362-478)
+  PUSH_har_b_space0: 0.02-0.06: 0.9982 (t 106-156); 0.06-0.10: 0.9994 (t 157-189); 0.12-0.20: 0.9998 (t 204-252); 0.20-0.30: 1.0000 (t 253-309)
+  PUSH_har_a_cov0: 0.02-0.06: 1.0060 (t 133-199); 0.06-0.10: 1.0020 (t 200-245); 0.12-0.20: 1.0000 (t 267-347); 0.20-0.30: 0.9996 (t 348-454)
+  PUSH_har_b_cov0: 0.02-0.06: 0.9984 (t 105-154); 0.06-0.10: 0.9995 (t 155-187); 0.12-0.20: 0.9999 (t 202-249); 0.20-0.30: 1.0000 (t 250-305)

@@ -1,0 +1,67 @@
+C-C0: HOLDS (19 of 19 outputs)
+C-C1: FAILS (largest movement of the total energy in a conserving run: 2.2e-06)
+C-C2: HOLDS (every run starts from the predicted rest energy)
+
+slow inertia (push runs, speeds 0.02 to 0.10): predicted; measured; ratio; and M c^2 / E0 measured
+  PUSH_cos_a_cov0: 1.60583; 1.59446; 0.99292; 1.01703  (115 records)
+  PUSH_cos_a_fix: 1.62536; 1.61434; 0.99322; 1.01414  (115 records)
+  PUSH_cos_a_space0: 1.71340; 1.70248; 0.99362; 1.08593  (118 records)
+  PUSH_cos_b_cov0: 1.00087; 1.00269; 1.00182; 1.01016  (83 records)
+  PUSH_cos_b_fix: 1.00598; 1.00815; 1.00216; 1.01014  (83 records)
+  PUSH_cos_b_space0: 1.02337; 1.02558; 1.00216; 1.03323  (84 records)
+  PUSH_har_a_cov0: 1.58026; 1.56896; 0.99285; 0.99562  (113 records)
+  PUSH_har_a_fix: 1.60268; 1.59163; 0.99311; 0.99532  (115 records)
+  PUSH_har_a_space0: 1.68209; 1.67115; 0.99349; 1.06047  (117 records)
+  PUSH_har_b_cov0: 0.99534; 0.99719; 1.00185; 1.00279  (83 records)
+  PUSH_har_b_fix: 1.00065; 1.00280; 1.00215; 1.00302  (83 records)
+  PUSH_har_b_space0: 1.01748; 1.01967; 1.00215; 1.02540  (84 records)
+M-FIX: FAILS (2 of 4 cells within 0.3%)
+M-SP0: FAILS (2 of 4 cells within 0.3%)
+M-COV: FAILS (2 of 4 cells within 0.3%)
+
+speed against momentum: largest departure from the predicted curve, the speed where it happens, the range judged
+  PUSH_cos_a_cov0: 0.0174 at speed 0.673; judged to P = 1.630 (speed 0.673); predicted tear at 0.729: NO TEAR, fastest speed 0.686
+  PUSH_cos_a_fix: 0.0109 at speed 0.750; judged to P = 2.113 (speed 0.750); predicted tear at 0.780: NO TEAR, fastest speed 0.759
+  PUSH_cos_a_space0: 0.0018 at speed 0.449; judged to P = 0.927 (speed 0.449); predicted tear at 0.487: NO TEAR, fastest speed 0.486
+  PUSH_cos_b_cov0: 0.0056 at speed 0.835; judged to P = 1.746 (speed 0.840); predicted tear at 0.860: NO TEAR, fastest speed 0.852
+  PUSH_cos_b_fix: 0.0036 at speed 0.836; judged to P = 1.713 (speed 0.840); predicted tear at 0.868: NO TEAR, fastest speed 0.863
+  PUSH_cos_b_space0: 0.0013 at speed 0.659; judged to P = 1.003 (speed 0.671); predicted tear at 0.717: NO TEAR, fastest speed 0.721
+  PUSH_har_a_cov0: 0.0047 at speed 0.763; judged to P = 1.896 (speed 0.763); no tear predicted: none
+  PUSH_har_a_fix: 0.0026 at speed 0.758; judged to P = 1.923 (speed 0.765); no tear predicted: none
+  PUSH_har_a_space0: 0.0018 at speed 0.507; judged to P = 1.062 (speed 0.507); predicted tear at 0.554: NO TEAR, fastest speed 0.550
+  PUSH_har_b_cov0: 0.0013 at speed 0.759; judged to P = 1.194 (speed 0.767); no tear predicted: none
+  PUSH_har_b_fix: 0.0012 at speed 0.759; judged to P = 1.201 (speed 0.767); no tear predicted: none
+  PUSH_har_b_space0: 0.0015 at speed 0.699; judged to P = 1.122 (speed 0.713); predicted tear at 0.753: NO TEAR, fastest speed 0.756
+V-FIX: HOLDS (4 of 4 cells within the limit over the whole range)
+V-COV: FAILS (3 of 4 cells within the limit over the whole range)
+V-SP0: HOLDS (4 of 4 cells within the limit over the whole range)
+T-TEAR: FAILS (0 of 8 predicted tears happened within 0.05 of the predicted speed)
+T-NONE: HOLDS (4 of 4 arms with no predicted tear kept their kink to P/M = 1.5)
+
+the dip of the coupling at the kink's centre against speed (measured, predicted)
+  PUSH_cos_a_cov0: dip at speed 0.10: 0.0961 (predicted 0.0971); at speed 0.67: 0.1323 (0.1137); largest departure 17.0% at speed 0.67
+  PUSH_cos_a_space0: dip at speed 0.10: 0.0987 (predicted 0.0986); at speed 0.45: 0.1628 (0.1559); largest departure 4.4% at speed 0.45
+  PUSH_cos_b_cov0: dip at speed 0.10: 0.0332 (predicted 0.0333); at speed 0.84: 0.0496 (0.0411); largest departure 20.8% at speed 0.84
+  PUSH_cos_b_space0: dip at speed 0.10: 0.0336 (predicted 0.0337); at speed 0.67: 0.0780 (0.0777); largest departure 2.0% at speed 0.66
+  PUSH_har_a_cov0: dip at speed 0.10: 0.0925 (predicted 0.0930); at speed 0.76: 0.1053 (0.0930); largest departure 13.4% at speed 0.76
+  PUSH_har_a_space0: dip at speed 0.10: 0.0942 (predicted 0.0943); at speed 0.51: 0.1586 (0.1585); largest departure 4.1% at speed 0.51
+  PUSH_har_b_cov0: dip at speed 0.10: 0.0328 (predicted 0.0329); at speed 0.77: 0.0336 (0.0329); largest departure 2.7% at speed 0.77
+  PUSH_har_b_space0: dip at speed 0.10: 0.0332 (predicted 0.0332); at speed 0.71: 0.0875 (0.0866); largest departure 2.5% at speed 0.70
+K-DIP: FAILS (5 of 8 runs within 8% of the predicted dip plus 0.001)
+
+couplings with inertia (slow pushes, speeds 0.01 to 0.05): mu; inertia; increase per unit mu; over S_K
+  0: 1.71342 (predicted 1.71340)
+  40: 1.80483; 0.002285; 1.000
+  80: 1.89575; 0.002279; 0.997
+  160: 2.07438; 0.002256; 0.987
+MU: HOLDS (S_K 0.002286; ratios 1.000, 0.997, 0.987)
+
+the first-order rule under a steady push: eta; terminal speed measured and predicted; approach time measured and predicted
+  0.2: 0.01099, 0.01100 (1.000); 153.3, 149.9 (1.022)
+  0.5: 0.02741, 0.02749 (0.997); 375.9, 374.8 (1.003)
+  1: 0.05392, 0.05498 (0.981); 721.9, 749.6 (0.963)
+D-TERM: HOLDS (3 of 3 rates within 3%)
+D-TIME: HOLDS (3 of 3 rates within 10%)
+LINK: HOLDS (S_K from the rest state 0.002286; from the drag 0.002303; from the inertia 0.002255; drag over inertia 1.021)
+
+verdicts: C-C0 HOLDS; C-C1 FAILS; C-C2 HOLDS; M-FIX FAILS; M-SP0 FAILS; M-COV FAILS; V-FIX HOLDS; V-COV FAILS; V-SP0 HOLDS; T-TEAR FAILS; T-NONE HOLDS; K-DIP FAILS; MU HOLDS; D-TERM HOLDS; D-TIME HOLDS; LINK HOLDS

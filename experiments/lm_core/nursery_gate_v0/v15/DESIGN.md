@@ -35140,3 +35140,87 @@ two Sonnet and two Opus, used 854,659 tokens in 32 minutes).
    harmonic ones). The instrument already stores the smallest coupling. Line: for SPACE0 and COV0 the measured dip
    follows the predicted dip at the measured speed within 8% of it plus 0.001, from speed 0.1 up over the range
    judged for the V lines. My expectation: holds for COV0 4 in 5, for SPACE0 7 in 10, all eight runs 11 in 20.
+
+## 11.316 THE CONSERVING LAW IN ONE DIMENSION, READ (02:03, 2026-11-19; development): the first-order rule's drag and the second-order rule's added inertia are one sum, read off the rest state, within 2%; no kink tore; where a smooth kink was predicted to end, the kink stopped gaining speed instead; an energy control and the absolute inertia fail by their letter
+
+**What was run.** The 19 runs of 11.315 from the snapshot of 4fd46f8a0, 01:52 to 02:00, one worker; the judge
+once at 02:01 (`foundation-runs/d1315/judge_conserve.txt`). Then one post hoc reader, labelled below
+(`studies/d1315_conserve1d/read/posthoc_limit.py`, `.txt`).
+
+**Controls.** C-C0 holds (19 of 19). C-C2 holds. **C-C1 FAILS by its letter**: I asked that the total energy of
+every conserving run move by less than 1e-8 after the ramp, a limit taken from a smoke run of 120 units. Over
+1,900 units the twelve pushes moved by 7e-10 to 2.2e-6 (largest: cos, cell b, SPACE0); the four slow runs by 9e-15.
+By the rule written for a failed control, everything below is reported as measured, not as a finding, and the
+test is repeated at a quarter of the step (11.317).
+
+**Lines.**
+
+| line | verdict | what the judge printed |
+|---|---|---|
+| M-FIX, M-SP0, M-COV | FAIL (2 of 4 cells each) | cell a: every arm 0.64% to 0.72% below the table, the fixed chain too; cell b: 0.18% to 0.22% above (limit 0.3%) |
+| V-FIX | HOLDS | largest departure from the curve 0.0109 c (cos, a), else 0.004 or less |
+| V-COV | FAILS (3 of 4) | cos, a: 0.0174 c at speed 0.67 (limit 0.015); the others 0.001 to 0.006 |
+| V-SP0 | HOLDS | 0.0013 to 0.0018 c in all four cells |
+| T-TEAR | FAILS (0 of 8) | no bond tore in any run |
+| T-NONE | HOLDS (4 of 4) | har FIX and har COV0 kept their kink to P / M = 1.5 |
+| K-DIP | FAILS (5 of 8) | SPACE0 4 of 4 (2.0% to 4.4% from the predicted dip); COV0 1 of 4 (2.7%; 13%, 17%, 21%) |
+| MU | HOLDS | inertia added per unit mu over S_K: 1.000, 0.997, 0.987 at mu 40, 80, 160 |
+| D-TERM | HOLDS | terminal speed over prediction 1.000, 0.997, 0.981 at eta 0.2, 0.5, 1 |
+| D-TIME | HOLDS | approach time over prediction 1.022, 1.003, 0.963 |
+| LINK | HOLDS | S_K from the rest state 0.002286, from the drag 0.002303, from the added inertia 0.002255 |
+
+**My expectations against this.** Misses: C-C1 (I wrote "holds"); the three M lines (9 in 10, 17 in 20, 3 in 4);
+SPACE0's tears (3 in 5: none tore); COV0's dip (4 in 5: one of four). Hits or even odds met: V-FIX, V-SP0, T-NONE,
+MU, D-TERM, D-TIME, LINK hold; V-COV fails (I gave 1 in 2); SPACE0's dip 4 of 4 (7 in 10).
+
+**As measured, in the judge's own numbers.**
+- *Inertia relative to the fixed chain of the same cell* (the common offset drops out). SPACE0 over FIX: 1.0546,
+  1.0173, 1.0500, 1.0168 measured against 1.0542, 1.0173, 1.0495, 1.0168 predicted (cos a, cos b, har a, har b).
+  COV0 over FIX: 0.9877, 0.9946, 0.9858, 0.9944 against 0.9880, 0.9949, 0.9860, 0.9947. The slow push of SPACE0
+  (cos, a) gives 1.71342 against 1.71340.
+- *The centre's coupling.* Under SPACE0 the dip deepened with speed as predicted: har, a: 0.094 at speed 0.10 to
+  0.1586 at 0.51 (predicted 0.1585). Under COV0 it deepened less, and not as predicted: har, a: 0.0925 to 0.105 at
+  speed 0.76 (predicted 0.093: no change); har, b: 0.0328 to 0.0336 at 0.77 (predicted 0.0329).
+
+**Post hoc (not registered lines).**
+1. *Where the smooth kink was predicted to end, the kink stopped gaining speed.* Speed over the last four windows
+   of 100 units, against the predicted end, while the push went on:
+
+| run | speed in the last four windows | predicted end | momentum fed in over momentum at the end |
+|---|---|---|---|
+| cos a SPACE0 | 0.4844, 0.4844, 0.4841, 0.4848 | 0.487 | 2.8 |
+| cos b SPACE0 | 0.7198, 0.7198, 0.7198, 0.7198 | 0.717 | 3.2 |
+| har a SPACE0 | 0.5498 four times | 0.554 | 2.4 |
+| har b SPACE0 | 0.7545 four times | 0.753 | 2.8 |
+| cos a FIX | 0.7565, 0.7584, 0.7590, 0.7591 | 0.780 | 1.2 |
+| cos b FIX | 0.8616, 0.8617, 0.8617, 0.8617 | 0.868 | 1.8 |
+| cos a COV0 | 0.6860, 0.6861, 0.6861, 0.6861 | 0.729 | 1.6 |
+| cos b COV0 | 0.8512, 0.8513, 0.8513, 0.8513 | 0.860 | 1.8 |
+| har a FIX, har a COV0 (no end predicted) | 0.815 to 0.860; 0.809 to 0.832, still rising | none | |
+| har b FIX, har b COV0 (no end predicted) | 0.926 to 0.942; 0.924 to 0.935, still rising | none | |
+
+   The four SPACE0 runs sit within 0.8% of the predicted speed, with couplings at the centre of 0.77 to 0.85 and
+   no bond near zero. The energy the chain holds beyond what a kink at that speed carries is large (cos a SPACE0:
+   1.163 gained, 0.276 in a kink at that speed): the push goes on into waves. So the predicted speed is where the
+   kink stops gaining, and my "tears the bond it sits on" was wrong. With cosine bonds COV0 stops 6% and 1% below
+   its predicted end; with harmonic bonds neither FIX nor COV0 stops.
+2. *The common 0.7% of the M lines is the judge's first window, which lies inside the ramp.* Momentum on the
+   predicted curve at the measured speed, over the momentum fed in, by speed window (all twelve runs alike): cell
+   a 1.0054 to 1.0060 (speeds 0.02 to 0.06), 1.0016 to 1.0020 (0.06 to 0.10), 0.9998 to 1.0000 (0.12 to 0.20),
+   0.9993 to 0.9997 (0.20 to 0.30); cell b 0.9982 to 0.9985, 0.9994, 0.9998, 1.0000. After the ramp every arm is
+   on its curve to 0.07%.
+3. *The same sum in last week's stored runs* (my own script on 11.287's files; plain rule, so the sum carries the
+   rule's mobility, kappa = sum (dK/dX)^2 / R0(K) = 0.01194 from the lattice rest state). A kink kicked to 0.1
+   travelled 10.9, 32.2 and 82.1 sites at rates 1, 3, 10; the rest state gives 10.8, 32.4 and 81.0, nothing fitted.
+   Kicked to 0.4: 46.7 and 120.9 against 43.2 and 129.6. Below rate 0.3 the couplings cannot follow and the
+   formula does not apply. (The rate-law worker found this first, with an approximate profile.)
+
+**What may be said, as measured under a failed step control.** "In a one-dimensional chain, a first-order
+learning rule dragged a kink, and couplings with inertia made it heavier, by one and the same sum over the rest
+state, within 2% (three rates, three inertias)." "Couplings that learn from the alignment in space alone held the
+kink to a top speed below the wave speed, within 1% of the speed computed beforehand; no bond tore; a law in which
+the bond also learns from motion and lends its coupling as inertia (harmonic alignment) showed no such speed up to
+0.83 c and 0.94 c in the two cells." NOT: that the lines on absolute inertia held; "tears"; that the dip under the covariant law does not
+depend on speed (it left the predicted dip by 3% to 21%); anything about two dimensions, noise, matter or the organism; that the
+covariant law is new (it is a known field theory read as a learning rule, and the independent derivation's first
+caution stands: the pushes compare two bond Lagrangians).
