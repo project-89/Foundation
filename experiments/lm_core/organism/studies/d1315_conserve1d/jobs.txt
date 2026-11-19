@@ -1,0 +1,20 @@
+# 11.315 jobs: NAME FAMILY ARM PARAM H F TRAMP TIME
+PUSH_cos_a_fix cos fix 0 0.04 0.00026 300 1900
+PUSH_cos_b_fix cos fix 0 0.015625 0.00032 300 1900
+PUSH_cos_a_space0 cos space0 0 0.04 0.00026 300 1900
+PUSH_cos_b_space0 cos space0 0 0.015625 0.00032 300 1900
+PUSH_cos_a_cov0 cos cov0 0 0.04 0.00026 300 1900
+PUSH_cos_b_cov0 cos cov0 0 0.015625 0.00032 300 1900
+PUSH_har_a_fix har fix 0 0.04 0.00026 300 1900
+PUSH_har_b_fix har fix 0 0.015625 0.00032 300 1900
+PUSH_har_a_space0 har space0 0 0.04 0.00026 300 1900
+PUSH_har_b_space0 har space0 0 0.015625 0.00032 300 1900
+PUSH_har_a_cov0 har cov0 0 0.04 0.00026 300 1900
+PUSH_har_b_cov0 har cov0 0 0.015625 0.00032 300 1900
+SLOW_cos_a_mu000 cos space0 0 0.04 0.00001 300 1650
+SLOW_cos_a_mu040 cos spacemu 40 0.04 0.00001 300 1650
+SLOW_cos_a_mu080 cos spacemu 80 0.04 0.00001 300 1650
+SLOW_cos_a_mu160 cos spacemu 160 0.04 0.00001 300 1650
+DRAG_cos_a_eta0.2 cos drag 0.2 0.04 0.00002 300 4000
+DRAG_cos_a_eta0.5 cos drag 0.5 0.04 0.00002 300 4000
+DRAG_cos_a_eta1.0 cos drag 1.0 0.04 0.00002 300 4000

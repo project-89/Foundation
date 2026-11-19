@@ -34976,3 +34976,128 @@ change, 17 in 20.
 
 **Not to be said whatever happens.** That the lattice tunes itself to this point: only cut lattices are tested.
 "Confirmed". Any statement about the organism.
+
+## 11.315 A LEARNING LAW THAT CONSERVES, IN ONE DIMENSION: DOES A DEFECT DRESSED BY LEARNED COUPLINGS OBEY THE WAVES' SPEED LIMIT? A DEVELOPMENT TEST, REGISTERED BEFORE THE RUN (01:43, 2026-11-19): every number below comes from the rest state and from quadrature; no equation of motion had been integrated at these cells when it was written
+
+**Why.** Michael, 2026-11-19, to "what would move our program towards a fundamental discovery": "Yes do that." The
+first move was this. Every learning rule we have run goes downhill, and 11.287 showed in a toy what that means: a
+coasting kink is stopped at every learning rate; with the same cost made second-order it coasts and is 7% to 11%
+heavier, though lighter at rest. A defect that is heavier while its energy is lower does not move the way the
+waves round it require. So the question is which conserving law, if any, lets a dressed defect keep that relation.
+
+**What the corpus and the literature already hold (two Sonnet scans tonight; I read the passages named).**
+- Corpus: phases with inertia on a FIXED graph, and from them a wave speed and a Lorentz-symmetric wave equation
+  for the phase field (LT-35 `inertial_kuramoto_extension.md`; LT-39 `lorentz_covariance_bridge.md`, registry
+  status EMPIRICALLY_SUPPORTED, its audit says keep HYPOTHESIS). A second-order law for the couplings with an
+  inertia and a wave speed of its OWN, `I_K K'' + gamma_K K' = ...`, `c_gw = sqrt(lambda / I_K)` (LT-38
+  `gravity_bridge_theorem.md` section 8.1; its verifier runs a linear wave on the couplings with no phases).
+  The scan found no stored run with couplings that learn under a conserving law except the kink toy of 11.284
+  and 11.287, and no corpus document that puts the couplings into the kinetic term.
+- Literature: field theories whose Lagrangian is a function P(X) of X = (theta_t^2/c^2 - theta_x^2)/2 are Lorentz
+  covariant, their kinks ("k-defects", Babichev 2006) boost like any other, and P(X) is the Legendre dual of
+  K X - W(K) with K an auxiliary field. That is standard. Adaptive Kuramoto work has first-order couplings. Not
+  found in the search: a Hamiltonian law for the couplings of an oscillator network, the inertia of a defect
+  dressed by adaptive couplings, or a critical speed at which a softening chain tears.
+- So the covariance of arm COV0 below is a theorem of the continuum, not a discovery. What is tested is its
+  reading as a learning rule, what the space-only rule does instead, and whether a lattice keeps either.
+
+**The chain (`studies/d1315_conserve1d`).** Phases theta_i with spacing 1; bond i joins i and i+1, D_i its phase
+difference; every site pinned by h (1 - cos theta); one 2 pi kink. A bond's alignment is a(D): family cos,
+a = cos D (the lattice's own); family har, a = 1 - D^2/2 (where the continuum statements are exact). The cost is
+the Hebbian one with a fixed price, -K a + K^2 / (2 K0), K0 = 1: a bond rests at K = K0 max(a, 0). In a long chain
+the budget's common price is a constant to one part in the chain's length, so the fixed price stands in for it.
+- FIX: couplings K0; phases with inertia 1. The textbook chain.
+- SPACE0: couplings always at rest for the alignment IN SPACE; phases with inertia 1. This is every rule we have
+  run, made conserving and infinitely fast: L = sum thetadot^2 / 2 - sum (K0/2)(1 - max(a, 0)^2) - pin.
+- SPACEmu: the same with couplings that have inertia mu: mu K'' = a(D) - K / K0 (11.284's inertial arm, Hebbian).
+- COV0: a bond learns from A = a(D) + (thetadot_i^2 + thetadot_{i+1}^2) / 4, alignment in space PLUS agitation in
+  time, and lends its coupling to its two sites as inertia; the phases have no inertia of their own:
+  L = sum (K0/2) max(A, 0)^2 - pin. In the continuum, family har, this is P(X) = K0 (1 + X)^2 / 2 exactly.
+- DRAG: the first-order rule K' = eta (a(D) - K / K0); phases with inertia 1 and no friction.
+- A steady uniform torque F, switched on slowly, gives the kink momentum 2 pi F per unit time.
+
+**The derivation (pencil; mine; an Opus worker derives the same independently and is compared below before the run).**
+1. One rest state for every learning arm. With q the slope and U(q) the settled bond energy, the rest kink has the
+   first integral q U'(q) - U(q) = h (1 - cos theta), so its energy is E0 = int q U'(q) dx = int K(q) q^2 dx,
+   K(q) = U'(q) / q the coupling the bond rests at.
+2. A slow kink's inertia is the kinetic energy of the sliding rest state. With bare inertia (FIX, SPACE0):
+   M = int q^2 dx, hence M c^2 - E0 = int (K0 - K(q)) q^2 dx >= 0. A medium whose couplings soften where it is
+   bent carries a kink HEAVIER than its energy, by the dip weighted with the slope squared. With inertia borrowed
+   from the couplings (COV0): M = int K(q) q^2 dx / c^2 = E0 / c^2. Mass is energy exactly when a site's inertia
+   is its coupling: the wave speed sqrt(coupling / inertia) is then the same inside the dip as outside.
+3. Moving. For L = P(X) a boosted rest kink is a solution, E = gamma E0, and the coupling at the centre does not
+   depend on the speed. For SPACE0 a kink at speed v obeys q U' - U - v^2 q^2 / 2 = h (1 - cos theta); the left
+   side has a largest value, which falls with v, and when it drops below 2h no smooth kink is left: the central
+   bond passes its point of greatest pull. The space-only law has a speed limit of its own BELOW the wave speed,
+   at which the defect tears the bond it sits on. In family har it has a closed form, v = sqrt(1 - sqrt(12 h)):
+   0.554 and 0.753 in the two cells, as the quadrature gives. The cosine does a little of this by itself, so in
+   family cos even FIX and COV0 have such a speed, nearer c.
+4. One sum, two laws. Sliding the dressing at speed v, a first-order rule loses power v^2 S_K / eta and a rule
+   with inertia stores energy mu v^2 S_K / 2, S_K = sum over bonds of (dK_i / dX)^2. So the drag coefficient
+   times eta and the mass a coupling's inertia adds per unit mu are the same number, read off the rest state.
+   (The lattice vortex of 11.276, lifetime tau0 + c / eta, is the two-dimensional case of the first.)
+
+**Predictions (`predict_static.py`, stored as `pred.json`; rest states on the lattice by Newton, d/dX from two
+rest states half a site apart; moving kinks by quadrature with the bond difference read as a slope).** Cell a:
+h = 0.04 (a fixed kink 5 sites wide). Cell b: h = 1/64 (8 sites).
+
+| family, cell | arm | rest energy E0 | slow inertia M | M c^2 / E0 | speed at which it tears |
+|---|---|---|---|---|---|
+| cos, a | FIX | 1.591828 | 1.625362 | 1.0211 | 0.780 |
+| cos, a | SPACE0 | 1.567760 | 1.713403 | 1.0929 | 0.487 |
+| cos, a | COV0 | 1.567760 | 1.605829 | 1.0243 | 0.729 |
+| cos, b | FIX | 0.998031 | 1.005983 | 1.0080 | 0.868 |
+| cos, b | SPACE0 | 0.992599 | 1.023372 | 1.0310 | 0.717 |
+| cos, b | COV0 | 0.992599 | 1.000870 | 1.0083 | 0.860 |
+| har, a | FIX | 1.599109 | 1.602675 | 1.0022 | none |
+| har, a | SPACE0 | 1.575852 | 1.682093 | 1.0674 | 0.554 |
+| har, a | COV0 | 1.575852 | 1.580260 | 1.0028 | none |
+| har, b | FIX | 0.999783 | 1.000652 | 1.0009 | none |
+| har, b | SPACE0 | 0.994412 | 1.017480 | 1.0232 | 0.753 |
+| har, b | COV0 | 0.994412 | 0.995345 | 1.0009 | none |
+
+In words, cell a, family cos: learning lowers the kink's rest energy by 1.5%. Under the space-only law its inertia
+goes UP by 5.4%; under the covariant law it goes DOWN by 1.2%, with the energy. The coupling at the centre dips to
+0.9025 at rest; in family har under COV0 it stays 0.907 at every speed (quadrature). S_K = 0.002286 (cos, a): a
+first-order rule at rate eta should hold the kink to a terminal speed 2 pi F eta / S_K, reached in a time
+S_theta eta / S_K, and couplings with inertia mu should add mu S_K to the inertia (5%, 11%, 21% at mu 40, 80, 160).
+
+**Runs (19, one at a time, a few minutes; `jobs.txt`, `chain1d.py`, fourth-order Runge-Kutta, step 0.02, 1,800
+sites, open ends).** Twelve pushes (two families, two cells, FIX, SPACE0, COV0; the three arms of a cell get the
+same torque: 2.6e-4 in cell a, 3.2e-4 in cell b). Four slow pushes at cos, a (SPACE0 and mu = 40, 80, 160; torque
+1e-5). Three first-order runs at cos, a (eta = 0.2, 0.5, 1; torque 2e-5; 4,000 units).
+
+**Lines (`judge_conserve.py`, run once).** Controls: C-C0 outputs; C-C1 total energy of every conserving run kept
+to 1e-8 after the ramp; C-C2 every run starts at the predicted rest energy.
+- M-FIX, M-SP0, M-COV: slow inertia (momentum over speed at zero speed) within 0.3% of the table, four cells each.
+- V-FIX, V-COV, V-SP0: speed against momentum follows the predicted curve within 0.010 (har) or 0.015 (cos) of c,
+  to P / M = 1.2 where no tear is predicted, to nine tenths of the momentum at the predicted tear where one is.
+  For har FIX and har COV0 the predicted curve is the relativistic law.
+- T-TEAR: every arm with a predicted tear tears within 0.05 c of the table (eight arms). T-NONE: har FIX and har
+  COV0 keep their kink to P / M = 1.5 (speed 0.83).
+- MU: the inertia added per unit mu is within 10% of S_K at mu = 40, 80, 160.
+- D-TERM, D-TIME: terminal speed within 3% and approach time within 10% of the predictions, three rates.
+- LINK: S_K read from the drag and S_K read from the added inertia agree within 10%.
+
+**What each outcome will be taken to say, written now.**
+- M-SP0 and M-COV hold: in this chain a defect dressed by couplings that learn from space alone is heavier than
+  its energy by the predicted amount, and one whose couplings also learn from time and lend their inertia is not.
+- T-TEAR holds for SPACE0 and T-NONE holds: the space-only law has its own speed limit, where the defect tears a
+  bond; the covariant law (family har) has none below the lattice's.
+- M-lines hold and V or T lines fail: the rest-state part of the derivation stands, the moving part does not on a
+  lattice of this width; the measured curves will be printed and read post hoc.
+- M-COV fails: my lattice form of the covariant law is not what the continuum says; nothing about the principle.
+- LINK holds: the drag of the first-order rule and the inertia of the second-order rule are one sum.
+- None of this is a statement about the two-dimensional lattice, about noise, or about matter.
+
+**My expectations.** C-C1 holds (smoke: 3e-13). M-FIX 9 in 10, M-SP0 17 in 20, M-COV 3 in 4 (my lattice kinetic
+term is the least checked piece). V-FIX 3 in 5 (a kink 3 sites wide after contraction radiates), V-COV 1 in 2,
+V-SP0 3 in 5. T-TEAR all eight 3 in 10; SPACE0's four 3 in 5 (the other way out is to radiate and stall below the
+predicted speed). T-NONE 7 in 10. MU 7 in 10. D-TERM 4 in 5, D-TIME 7 in 10. LINK 7 in 10.
+
+**Smoke, disclosed.** Before this entry the instrument was run for 120 time units at h = 0.03 (not a cell) to
+check the energy: it is kept to 7e-15 (FIX, SPACE0), 3e-13 (COV0), 5e-15 (SPACEmu). I saw the kink's place at the
+end of those runs: 304.10 (har FIX), 304.14 (har COV0), 303.78 (cos, mu 50). No run at a registered cell.
+
+**Not to be said whatever happens.** "Mass" for anything in the two-dimensional lattice. That the covariant law is
+new physics: it is a known field theory read as a learning rule. That the organism or the vacuum line uses it.

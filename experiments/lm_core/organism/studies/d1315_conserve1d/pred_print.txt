@@ -1,0 +1,28 @@
+family cos, h = 0.040000:
+  rest, fixed:   E0 1.591828  S_theta 1.625362  (site/bond gaps 2e-15, 3e-15)
+  rest, learned: E0 1.567760  S_theta 1.713403  S_K 0.002286  M_cov 1.605829  K_min 0.9025  (gaps 1e-11, 1e-09)
+  M c^2 / E0:  FIX 1.02107   SPACE0 1.09290   COV0 1.02428
+  fix    continuum: E0 1.592742  P/v at rest 1.622457  v_tear 0.7804619447245962  at the fastest listed speed 0.78: P 2.3437 E 2.7932 K at the centre 1.0000
+  space0 continuum: E0 1.568767  P/v at rest 1.709335  v_tear 0.4873943541340272  at the fastest listed speed 0.48: P 1.0271 E 1.8448 K at the centre 0.8149
+  cov0   continuum: E0 1.568767  P/v at rest 1.601982  v_tear 0.729234037930663  at the fastest listed speed 0.72: P 1.8068 E 2.3675 K at the centre 0.8675
+family cos, h = 0.015625:
+  rest, fixed:   E0 0.998031  S_theta 1.005983  (site/bond gaps 9e-16, 0e+00)
+  rest, learned: E0 0.992599  S_theta 1.023372  S_K 0.000154  M_cov 1.000870  K_min 0.9667  (gaps 9e-16, 0e+00)
+  M c^2 / E0:  FIX 1.00797   SPACE0 1.03100   COV0 1.00833
+  fix    continuum: E0 0.998250  P/v at rest 1.005310  v_tear 0.8680595798565719  at the fastest listed speed 0.86: P 1.9023 E 2.1306 K at the centre 1.0000
+  space0 continuum: E0 0.992825  P/v at rest 1.022627  v_tear 0.717181955263858  at the fastest listed speed 0.70: P 1.1132 E 1.4705 K at the centre 0.9058
+  cov0   continuum: E0 0.992825  P/v at rest 1.000136  v_tear 0.8601493164490541  at the fastest listed speed 0.86: P 1.9388 E 2.1582 K at the centre 0.9465
+family har, h = 0.040000:
+  rest, fixed:   E0 1.599109  S_theta 1.602675  (site/bond gaps 9e-16, 4e-16)
+  rest, learned: E0 1.575852  S_theta 1.682093  S_K 0.002034  M_cov 1.580260  K_min 0.9066  (gaps 8e-13, 6e-11)
+  M c^2 / E0:  FIX 1.00223   SPACE0 1.06742   COV0 1.00280
+  fix    continuum: E0 1.600000  P/v at rest 1.600000  v_tear 0.9583148474999097  at the fastest listed speed 0.94: P 4.4083 E 4.6897 K at the centre 1.0000
+  space0 continuum: E0 1.576825  P/v at rest 1.678484  v_tear 0.554237923668864  at the fastest listed speed 0.54: P 1.1770 E 1.9382 K at the centre 0.8131
+  cov0   continuum: E0 1.576825  P/v at rest 1.576825  v_tear 0.9513882186303184  at the fastest listed speed 0.94: P 4.3445 E 4.6218 K at the centre 0.9070
+family har, h = 0.015625:
+  rest, fixed:   E0 0.999783  S_theta 1.000652  (site/bond gaps 0e+00, 2e-16)
+  rest, learned: E0 0.994412  S_theta 1.017480  S_K 0.000149  M_cov 0.995345  K_min 0.9671  (gaps 1e-15, 0e+00)
+  M c^2 / E0:  FIX 1.00087   SPACE0 1.02320   COV0 1.00094
+  fix    continuum: E0 1.000000  P/v at rest 1.000000  v_tear 0.9839269509969292  at the fastest listed speed 0.96: P 3.4286 E 3.5714 K at the centre 1.0000
+  space0 continuum: E0 0.994635  P/v at rest 1.016760  v_tear 0.7529855891248702  at the fastest listed speed 0.74: P 1.2453 E 1.5733 K at the centre 0.8929
+  cov0   continuum: E0 0.994635  P/v at rest 0.994635  v_tear 0.9830861822809387  at the fastest listed speed 0.96: P 3.4102 E 3.5523 K at the centre 0.9671
