@@ -35769,3 +35769,61 @@ dimensions.
 
 **7. Not decided, not started.** The transfer test for the mind's laws (the depth law is not settled enough to carry
 outside). An outside physicist (Michael's to do).
+
+
+## 11.328 WHERE THE PACEMAKER ARM'S TIME GOES AT 64 BACK: A PROFILE, WRITTEN WHILE IT RUNS AND BEFORE IT IS READ (14:24, 2026-11-19): one short run of the adopted arm under the profiler, to say what speed work would buy before any is argued
+
+**Why.** 11.327 item 4. Michael, 18 November: "we could either move onto continuous, or start working on high
+performance in something like rust", and that 256 back needs faster iteration. The last profile is 11.194
+(4 November, 32 back, before the fast path of 11.196 and before the pacemaker): 0.13 s a presentation, 94% in the
+dynamics, of which the integration kernel 54% and drawing the noise 35%.
+
+**What is run.** One run from the snapshot of 34fa339d1 (`foundation-runs/run-34fa339d1`): the arm adopted in
+11.327 (FCXP0KS on cycle "exact" with `"pacemaker": 64`, the configuration of 11.256 byte for byte), 64 back,
+seed 105, 2 per combination, through the rung's smoke probe (one evaluation trial per combination), under
+`cProfile`, one worker. The production environment, with one change so that the profiler can see it: the noise is
+drawn on the main thread (`ORGANISM_NOISE_THREAD=0`; production draws it ahead on a helper thread). Outputs:
+`foundation-runs/d1328_profile`. Development only: its accuracies mean nothing and are not read.
+
+**What is read.** Seconds per presentation; the share of the time in the compiled integration kernel, in drawing
+noise, in the pacemaker, and in Python outside all three; the same split by purpose where the profile gives it
+(the race, the learning windows, the evaluation).
+
+**What I expect.** The dynamics at least 85% of the time. Noise 25% to 40%. The integration kernel 40% to 60%.
+The pacemaker under 3%. Python outside the kernels under 12%. If that is what is found, a port of the kernel alone
+cannot give more than about a factor two (the kernel is compiled already), and the factor is in running many lives
+in one batch and in cheaper noise; if Python outside the kernels is above 25%, the first speed work is in Python.
+
+
+## 11.329 THE LOWER STOP AT SIDE 192: A DEVELOPMENT LOOK WITH THE FAST KERNEL, REGISTERED BEFORE THE RUN (14:24, 2026-11-19): at nominal 1.00 every stop seen so far fits both the threshold rule and "rows = side/2 - 3"; at side 192 the rule says 89 or 91 rows and the shorthand 93
+
+**Why.** 11.327 items 1 and 6. At nominal 1.00 narrow planted bands stopped at 9, 13, 21, 29 and 45 rows at sides
+24, 32, 48, 64 and 96 (11.313, 11.323). Two readings fit all five: the threshold rule of 11.313's addendum (a band
+widens while its far body stands below a body point between 1.2539 and 1.2580, with graded edges worth 2.65 rows),
+and the shorthand rows = side/2 - 3. 11.323 refuted the shorthand off nominal 1.00; at nominal 1.00 nothing has
+separated them. Side 192 is the smallest side at which they part: `make_192.py pred` gives 89 or 91 rows by the
+rule (the body reaches the window's two ends at 88.65 and 90.56 rows) and 93 by the shorthand. At side 128 they
+still agree (59 or 61 against 61).
+
+**What is run** (`studies/d1329_edge192`: `make_192.py`, `read_192.py`; the planted band and the lattice's
+numbers are 11.312's, imported unchanged). Side 192, nominal 1.00, the floor arm, 4,800 learning times after
+11.312's settling. Planted at 77 and at 85 rows. Four runs of the fast kernel (streams 301 and 302 in each cell)
+and, by 11.327 item 1, one run of the Python instrument beside them (stream 401, planted at 85). The kernel runs
+take about four hours; the Python run about twenty. Five single-threaded workers. This is a development look: the
+kernel is not an instrument of a registered test, and nothing here is a verdict.
+
+**What is read.** For each run the width at each eighth, the end width (mean of the last ten records), whether it
+was still moving (the end more than a row from the value at three quarters), the body point and the price, as
+11.324's judge measures them. The kernel runs are read when they end; the Python run when it ends, and until then
+every number is marked "kernel only".
+
+**What I expect.** The two 85-row bands end between 89 and 91 rows: 3 in 5. They end at 93: 1 in 5. Somewhere
+else, or still moving at 4,800 learning times: 1 in 5. The 77-row bands end where the 85-row bands do, if they
+arrive: 1 in 2 that they arrive in the time. The body point at a stop between 1.250 and 1.265: 4 in 5. The Python
+run, when it ends, within a row of the kernel's 85-row bands: 9 in 10.
+
+**What each outcome would say, in a development look's words.** 89 or 91 at both plants: the threshold rule, fixed
+on sides 24 to 96, gave the width at twice the largest side it was fixed on, and the shorthand is off by two to
+four rows; a registered test at this side with the Python instrument would then be worth its twenty hours a run.
+93: the shorthand holds at nominal 1.00 and the rule's edge term is wrong at this size. Anything else: neither, said
+as seen. A band still moving at the end is let run on before it is read as a stop.
