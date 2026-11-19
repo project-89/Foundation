@@ -34647,7 +34647,7 @@ development tests in a row (11.307, 11.311) changed how the answer couplings are
 harm and no gain on the Gate. On the Gate the standing arm leaves little to gain. What is open in the learning is
 depth past 128 back (11.297) and running without the computer's clock.
 
-## 11.313 PLANTED BANDS UNDER THE RULE ITSELF, READ (20:18, 2026-11-18; development): at the nominal edge the whole lattice stayed whole and every planted band stayed a band, for 2,400 learning times on two streams of noise. Bands moved both ways and stopped at two different widths; between the two a band stayed as it was made
+## 11.313 PLANTED BANDS UNDER THE RULE ITSELF, READ (20:18, 2026-11-18; development; title amended after the review, see the addendum): at the nominal edge the whole lattice stayed whole and no planted band closed, for 2,400 learning times on two streams of noise. Bands planted narrow widened to one width at each side. Bands planted wide narrowed, stopped above that width at sides 24 and 48, and were still narrowing at side 96
 
 Read of 11.312 and its addendum. 53 of 53 outputs, none failed (16:08 to 20:12). Each judge was run once, from
 snapshots of the commits that registered them (`studies/d1312_planted/read/judge_planted.txt`,
@@ -34780,3 +34780,126 @@ state. What the lattice does there depends on what it was given: left whole it s
 stays open, and the width it keeps is set by where it came from. What would take it further, none approved:
 whether a whole lattice opens by itself given a patch or a longer wait; whether the window narrows as learning
 slows (eta); planted bands at temperatures either side; and the upper threshold as a lemma.
+
+**Addendum to 11.313 (20:36, 2026-11-18): two reviewers' reports, read and checked. The reading is narrowed.** One Opus
+adversary and one Sonnet number checker (2 agents, 272,231 tokens, 11 minutes; reports in
+`foundation-runs/research_2026-11-18/planted_read_review/`). The checker: about 125 items, no wrong number and no
+wrong verdict word, three mixtures of measure (item 9). The adversary: nine findings. I took its numbers to the
+stored records with `read/posthoc_stops.py` and they stand. The title above is changed in place; it said "stopped
+at two different widths; between the two a band stayed as it was made".
+
+1. *"A window", "records how it was made" and "set by where it came from" are withdrawn as results.* The outcome
+   is the one the addendum judge calls "mixed", and no sentence was written for it beforehand. Mine borrowed the
+   words of the one-way reading, whose conditions failed. "Anywhere in a window" rested on one planted width per
+   side (23 rows at side 48, 49 at side 96; at side 24 the plant of 9 rows is at the lower stop itself). For bands
+   planted below the lower stop the plant was erased: 3, 9 and 15 rows all ended at 21.
+2. *The upper end is not shown to be a stop.*
+   - Side 96 from 73 rows is still narrowing. Its changes over the four quarters of the run (registered judge's
+     marks) are -7.1, -3.2, -3.9, -1.8 rows on seed 81 and -8.6, -4.2, -1.8, -1.7 on seed 82. The adversary's
+     extrapolation ends near 54 to 56 rows; one of its two fits is unconstrained.
+   - One band moved inside what I called the window: at side 48, seed 82, the band planted at 41 rows went through
+     29 rows, where three others stopped, and on to 27 (31.0 at 600 learning times, 28.7 at 1,200, 27.0 from
+     1,500).
+   - So: narrowing stopped at 13 rows at side 24 (both seeds), at 29, 29, 29 and 27 rows at side 48, and had not
+     stopped at side 96. "Stopped at its two ends" is withdrawn for side 96.
+3. *The price paragraphs are replaced.* I had averaged the last ten records. Over each band's whole stopped period
+   (from when its width stays within a quarter row of its end value; block errors 0.0004 to 0.0017):
+
+| end state | 2 lam x 2T over the stopped period |
+|---|---|
+| widened and stopped: 9 rows (side 24), 21 (side 48), 45 (side 96) | 1.191, 1.194; 1.188 to 1.190 (five bands); 1.188 |
+| planted at 9 rows, side 24 (sat) | 1.190, 1.193 |
+| planted at 23 rows, side 48 (sat) | 1.1815, 1.1817 |
+| planted at 49 rows, side 96 (sat) | 1.1798, 1.1802 |
+| narrowed and stopped at 13 rows, side 24 | 1.161, 1.163 |
+| narrowed and stopped at 29 rows, side 48 (three bands) | 1.153 to 1.154 |
+| narrowed and stopped at 27 rows, side 48 | 1.165 |
+
+   - "The price sorts the three classes" is withdrawn. The price follows the end width, whatever the history: at
+     side 24 the bands that widened to 9 rows and the bands planted at 9 are one end state with one price.
+   - "The two seeds differ by about 0.01" was an artefact of ten records. Over the stopped period they agree to
+     0.003.
+   - What stands: widening ended at one level, 1.19, on three sides and two seeds. While widening, speed fell with
+     the price (the adversary's numbers: +4.6 rows per 100 learning times at 1.224, +0.15 at 1.192, none near
+     1.188). It is not a transient of the plant: it lasted more than 1,000 learning times.
+   - What does not: one lower level. Three bands sat at 1.153 to 1.154 for 1,500 to 2,000 learning times while
+     another narrowed at 1.149 to 1.159 and the bands of side 96 are narrowing at 1.153 to 1.160 (means over 300
+     learning times). "A band sits while the price is between about 1.16 and 1.19" is withdrawn.
+   - Movement went by rows with long pauses: 400 learning times at 31 rows before going on (side 48 from 41, seed
+     82), and 800 at 19 rows before the last step to 21 (side 48 from 15, seed 81).
+   - "The lower threshold is part L's `helped_bond_shrinks_iff` with a measured constant" is withdrawn: the stops
+     give no one constant. And part L's uniform body gives one share for one price (`stop_share_unique`), where
+     the widening stop has one price at three shares (0.188, 0.219, 0.234). The model lacks a term that depends
+     on the side.
+   - The band is not at zero inside. The median coupling of its weak bonds is 0.09 to 0.12, and the body's edge is
+     graded over about three rows (row means beside the band 1.24, 1.56, 1.66, 1.70 against 1.72 far inside;
+     side 48, the cut of 3 rows, seed 81). The weak rows are one band with sharp
+     edges all the same: 1 to 12 bonds per lattice lie between 0.5 and 0.75, so the width does not hang on the
+     threshold of 0.75.
+   - *Post hoc, mine, after the review: the missing term* (`read/posthoc_body.py`). The share in part L's model is
+     the budget's, not the count of weak rows. Take the median coupling k_b of the body's bonds six rows or more
+     from the band; the budget share is 1 - (K0 / k_b)^2. At the lower stop the body point k_b / T is 1.255 to
+     1.262 on all three sides and both seeds (twelve bands). The budget share there is 0.239 to 0.248, which in
+     rows is 2.5 to 2.8 more than the weak rows at every side: the graded edges. So one price at three shares of
+     weak rows is one price at one body point, and `stop_share_unique` is not contradicted once the share is the
+     budget's. The bands that sat at 23 and 49 rows have one body point too, 1.276 to 1.279. Those that narrowed
+     and stopped stand at 1.310 to 1.314 (13 rows at side 24, 27 at side 48) and 1.326 to 1.327 (the three at 29
+     rows); the bands of side 96, still moving, are passing 1.313.
+   - *A coincidence to test.* 11.310's exact best body point, above which dividing pays in the bulk, is K / T
+     1.2579 (as measured there; its gate failed; that number moved from 0.87027 to 0.87018 of the edge under the
+     long-settled points). The body at the lower stop stands within 0.4% of it. The cautions of item 6 apply.
+     It predicts, for a narrow plant at side 32, a stop at 13 rows and at side 64 at 29, with the far body at
+     K / T 1.255 to 1.262. Nothing here tests that.
+4. *Counts.* "A lattice with a band kept one (24 of 24)" becomes 22 of 22 for bands planted at 5 rows or more. The
+   two cuts of 3 rows, which the registration keeps out of "keeps a band", opened to 21 rows.
+5. *P-STALL.* Three bands of side 48 stopped at a share of 0.302, not two: from 33 rows on both seeds and from 41
+   on seed 81. The judge prints NOT FINISHED because a band still moving takes precedence. With three of six
+   stopped bands outside the window of 0.25 to 0.29 the line cannot hold, whatever side 96 does. A miss of mine
+   (one in two) that the list of misses left out, and of the reviewer's 0.27.
+6. *11.310's widths.* "The upper stops are those of its alignment map" is withdrawn: at side 48 three of four are
+   at 29, not 27, and 57 at side 96 is a width in transit. The agreement of the lower stops with the exact table
+   stays as a coincidence to test, with four cautions. Widths come in steps of two rows. Three maps were compared
+   at two ends. The plant of 9 rows at side 24 was taken from that table (the plants of 5 rows did go to 9).
+   And 11.310's own addendum says the learning lattice does not stand at the exact fraction.
+7. *"The slope where the lattice stands"* is restricted to bands below the profile's best width. Above it the
+   profile says narrow, and the bands planted at 23 rows (side 48) and 49 (side 96) changed by at most one bond in
+   401 records. The learned band is also not the profile's band (item 3: its inside is near 0.1, its edge graded).
+8. *Times, at a stated tolerance.* To within a quarter row the cuts of 3 rows reached 21 at 1,182 and 1,422
+   learning times; "within 800" was to within one row. Side 48 from 15 rows, seed 81, took its last step near
+   1,900. Side 96 from 25 rows, seed 81, is at 44.7 and still creeping (+0.40 rows in 600 learning times).
+9. *Measures mixed* (the checker). P-ONE96's "44.7 to 57.1" and P-MAP96's pairs are the addendum's measure; the
+   registered judge prints 44.6 to 57.9 and a mean of 50.5 (50.3 by the addendum's measure). Its remark on
+   P-MAP96, which I left out: "it lies in the window of: the map of the bulk number or of the edge (49 rows)";
+   the line is not assessable either way. The lower share at side 96 is 0.233 to 0.234.
+10. *Checked and standing.*
+   - The whole starts are steady, not drifting toward opening: quarter means of the lowest coupling 1.25 to
+     1.32, of the price 1.268 to 1.274; the lowest coupling in any record is 0.96 against a weak threshold of
+     0.75.
+   - Seeds 81 and 82 are two replicates. Within a seed every run of one side draws the same noise step for step,
+     the whole start included, so widths within a seed are paired.
+   - The bands that sat never moved more than 0.08 row.
+11. *The strongest other account* (the adversary's). Only one end is a stop. Widening ends at a common price;
+    narrowing is a slow advance by rows with long pauses, which 2,400 learning times cannot tell from a stop.
+    Against it: the bands of 13 rows at side 24 have not changed for 2,100 learning times, and the bands that sat
+    never moved. Not decided here.
+
+**What may be said (replaces "Wording").** A development test. "At nominal 1.00, for 2,400 learning times on two
+streams of noise, whole lattices of sides 48 and 96 never had a weak bond. No planted band closed. Bands planted
+narrower than 9, 21 and 45 rows (sides 24, 48, 96) widened to those widths (one at 44.7 and still creeping), where
+2 lam x 2T stood at 1.19 on every side. Bands planted at 23 and 49 rows changed by at most one bond. Bands
+planted wide narrowed, stopping at 13 rows (side 24) and at 27 to 29 rows (side 48), and were still narrowing at
+side 96."
+NOT to be said: "a window" or "two stops" as a result; "records how it was made"; "stopped at both ends" at side
+96; that the price sorts the classes; 1.16 and 1.19 as a rule or as constants of a lemma; that the stops match
+11.310's maps; "the profile was the better guide" without its restriction; "24 of 24"; coexistence; a lasting
+state; a width of the band's own.
+
+**For Michael's "settle the lattice's edge" (replaces the last paragraph of the entry).** Under the rule itself, at
+this temperature and for this long: a whole lattice stayed whole, and a lattice cut along its whole length opened
+and stayed open. So at least two states last 2,400 learning times there, and which one a lattice is in depends on
+whether it was ever cut. A band planted narrow widened until the body of the lattice stood at one coupling, the same on
+three sides (post hoc). Whether a wide band comes down to that same state in time is open: side 96 was still
+moving, and side 48 stood 6 to 8 rows above it for 1,500 to 2,000 learning times. What would take it further, none
+approved: letting the bands of side 96 and the bands at 29 rows run on; narrow plants at sides 32 and 64 against
+the prediction of item 3 (13 and 29 rows, body at K / T 1.255 to 1.262); a patch in place of a full-length cut;
+the same at a slower rate of learning.

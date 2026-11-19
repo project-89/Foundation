@@ -1274,6 +1274,93 @@ theorem stop_share_unique {u : ℝ → ℝ} {s : Set ℝ} (hanti : StrictAntiOn 
     rw [e₁, e₂] at this
     exact absurd this (lt_irrefl c)
 
+/-! ### M. If a band widens above one price and narrows below another (DESIGN 11.313 and its addendum: bands planted
+narrow widened until the price times `4T` stood at one level, 1.19, at three sides; narrowing showed no one level in
+2,400 learning times, so the lower level below is a hypothesis those runs do not support) -/
+
+/-- **A ROW WITH NO REST BUT ZERO.** Model: the bonds of one row move together at coupling `k`, their mean alignment
+is `u k`, and under the Hebbian square budget their drift is `u k − 2λk`. That a row moves as one coordinate is the
+model. If the alignment per unit coupling is at most `M` at `k` and twice the price is above `M`, the drift there is
+negative. With that bound at every positive coupling the row falls all the way. -/
+theorem row_falls_above {u : ℝ → ℝ} {M lam k : ℝ} (hk : 0 < k) (hM : u k / k ≤ M) (hlam : M < 2 * lam) :
+    u k - 2 * lam * k < 0 := by
+  have h1 : u k ≤ M * k := (div_le_iff₀ hk).mp hM
+  nlinarith
+
+/-- A row whose alignment per unit coupling at `k` is above twice the price grows there. -/
+theorem row_held_below {u : ℝ → ℝ} {lam k : ℝ} (hk : 0 < k) (h : 2 * lam < u k / k) : 0 < u k - 2 * lam * k := by
+  have h1 : 2 * lam * k < u k := (lt_div_iff₀ hk).mp h
+  linarith
+
+/-- **A STRONG REST BESIDE THE WEAK ONE.** If the drift `u k − 2λk` is positive at `k₁` and negative at `k₂ ≥ k₁`, with
+`u` continuous between, it vanishes strictly between them. Together with `helped_bond_shrinks_iff` (the weak state
+holds while the price is above `c / (4T)`): for a price between the weak answer's slope and the largest alignment per
+unit coupling, the row has a weak rest and a strong one. -/
+theorem strong_rest_exists {u : ℝ → ℝ} {lam k₁ k₂ : ℝ} (h12 : k₁ ≤ k₂) (hu : ContinuousOn u (Set.Icc k₁ k₂))
+    (h1 : 0 < u k₁ - 2 * lam * k₁) (h2 : u k₂ - 2 * lam * k₂ < 0) : ∃ k ∈ Set.Ioo k₁ k₂, u k - 2 * lam * k = 0 := by
+  have hc : ContinuousOn (fun k => u k - 2 * lam * k) (Set.Icc k₁ k₂) := hu.sub (by fun_prop)
+  obtain ⟨k, hk, hk0⟩ := intermediate_value_Ioo' h12 hc ⟨h2, h1⟩
+  exact ⟨k, hk, hk0⟩
+
+/-- **THE PRICE AS A FUNCTION OF THE WEAK SHARE FALLS.** `narrowing_raises_price`, said of the function: where
+`u(x)/x` falls, the body's alignment per unit coupling falls strictly with the weak share `w`. -/
+theorem share_price_strictAntiOn {u : ℝ → ℝ} {s : Set ℝ} (hanti : StrictAntiOn (fun y => u y / y) s) {x : ℝ}
+    (hx : 0 < x) :
+    StrictAntiOn (fun w => u (x / Real.sqrt (1 - w)) / (x / Real.sqrt (1 - w)))
+      {w | w < 1 ∧ x / Real.sqrt (1 - w) ∈ s} := by
+  intro w₁ h₁ w₂ h₂ h12
+  exact narrowing_raises_price hanti hx h12 h₂.1 h₁.2 h₂.2
+
+/-- On a set where `p` falls strictly, `p v < p w` exactly when `w < v`, and the same with `≤`. -/
+theorem strictAnti_lt_iff {p : ℝ → ℝ} {s : Set ℝ} (hp : StrictAntiOn p s) {v w : ℝ} (hv : v ∈ s) (hw : w ∈ s) :
+    p v < p w ↔ w < v := by
+  constructor
+  · intro h
+    by_contra hn
+    exact absurd h (not_lt.mpr (hp.antitoneOn hv hw (not_lt.mp hn)))
+  · intro h
+    exact hp hw hv h
+
+theorem strictAnti_le_iff {p : ℝ → ℝ} {s : Set ℝ} (hp : StrictAntiOn p s) {v w : ℝ} (hv : v ∈ s) (hw : w ∈ s) :
+    p v ≤ p w ↔ w ≤ v :=
+  ⟨fun h => not_lt.mp fun h' => absurd ((strictAnti_lt_iff hp hw hv).mpr h') (not_lt.mpr h), fun h => hp.antitoneOn hw hv h⟩
+
+/-- **TWO THRESHOLDS, TWO SHARES.** Let `p` fall strictly with the weak share on `s`. If the price equals a lower
+threshold `a` at the share `wa` and a higher one `b` at the share `wb`, then `wb < wa`: the share at the higher price
+is the smaller. -/
+theorem threshold_shares_lt {p : ℝ → ℝ} {s : Set ℝ} (hp : StrictAntiOn p s) {a b wa wb : ℝ}
+    (hwa : wa ∈ s) (hwb : wb ∈ s) (ea : p wa = a) (eb : p wb = b) (hab : a < b) : wb < wa := by
+  subst ea eb
+  exact (strictAnti_lt_iff hp hwa hwb).mp hab
+
+/-- **IF THERE ARE TWO LEVELS.** Hypothesis: a band widens while the price is above `b` and narrows while it is below
+`a`. Neither level is derived. In DESIGN 11.313 widening did end at one level on three sides, with the share taken
+as the budget's `1 − (K₀ / k_b)²`; one lower level was not found. With `p` falling strictly in the share, the price
+lies between the two levels exactly at the shares between `wb` and `wa`; it is above `b` exactly below `wb`
+(`above_threshold_iff`), and below `a` exactly above `wa` (`below_threshold_iff`). -/
+theorem between_thresholds_iff {p : ℝ → ℝ} {s : Set ℝ} (hp : StrictAntiOn p s) {a b wa wb w : ℝ}
+    (hwa : wa ∈ s) (hwb : wb ∈ s) (hw : w ∈ s) (ea : p wa = a) (eb : p wb = b) :
+    (a ≤ p w ∧ p w ≤ b) ↔ (wb ≤ w ∧ w ≤ wa) := by
+  subst ea eb
+  rw [strictAnti_le_iff hp hwa hw, strictAnti_le_iff hp hw hwb]
+  exact and_comm
+
+theorem above_threshold_iff {p : ℝ → ℝ} {s : Set ℝ} (hp : StrictAntiOn p s) {b wb w : ℝ}
+    (hwb : wb ∈ s) (hw : w ∈ s) (eb : p wb = b) : b < p w ↔ w < wb := by
+  subst eb
+  exact strictAnti_lt_iff hp hwb hw
+
+theorem below_threshold_iff {p : ℝ → ℝ} {s : Set ℝ} (hp : StrictAntiOn p s) {a wa w : ℝ}
+    (hwa : wa ∈ s) (hw : w ∈ s) (ea : p wa = a) : p w < a ↔ wa < w := by
+  subst ea
+  exact strictAnti_lt_iff hp hw hwa
+
+/-- **ONE WIDTH EXACTLY WHEN THE TWO THRESHOLDS ARE ONE.** The two shares coincide exactly when the two levels do. -/
+theorem threshold_shares_eq_iff {p : ℝ → ℝ} {s : Set ℝ} (hp : StrictAntiOn p s) {a b wa wb : ℝ}
+    (hwa : wa ∈ s) (hwb : wb ∈ s) (ea : p wa = a) (eb : p wb = b) : wa = wb ↔ a = b := by
+  subst ea eb
+  exact ⟨fun h => by rw [h], fun h => StrictAntiOn.injOn hp hwa hwb h⟩
+
 def node_sq_rest_iff_plain_rest : NodeMeta :=
   { decl := ``sq_rest_iff_plain_rest, rung := 0, kind := .proven, root := .rooted,
     title := "SQUARE-BUDGET CLR (price λ = Σ R₀cK / 2ΣK², holds ΣK²): rests exactly where every bond rests under the plain bulk CLR with ONE common r = 1/λ (the budget picks which plain rest state; r is not given a value)",
@@ -1418,6 +1505,16 @@ def node_narrowing_raises_price : NodeMeta :=
   { decl := ``narrowing_raises_price, rung := 0, kind := .proven, root := .mathematics,
     title := "A BAND THAT NARROWS RAISES THE PRICE: under a held total a narrower band has a body at smaller x, and where u(x)/x falls (x·u′ < u) its u/x is larger; at most one share meets a given threshold (calculus and order)",
     paper := "this file (BudgetRule.lean); body_point_lt, price_strictAntiOn, stop_share_unique, price_hasDerivAt; DESIGN 11.312" }
+
+def node_between_thresholds_iff : NodeMeta :=
+  { decl := ``between_thresholds_iff, rung := 0, kind := .proven, root := .mathematics,
+    title := "IF A BAND WIDENS ABOVE ONE PRICE AND NARROWS BELOW ANOTHER: where the price falls strictly with the weak share, it lies between the two levels exactly at the shares between the two shares at which it equals them, above the higher level exactly below the smaller share, below the lower level exactly above the larger; the two shares are one exactly when the two levels are (order arithmetic; the hypothesis is not derived, and DESIGN 11.313 supports the upper level only)",
+    paper := "this file (BudgetRule.lean); threshold_shares_lt, above_threshold_iff, below_threshold_iff, threshold_shares_eq_iff, share_price_strictAntiOn; DESIGN 11.313" }
+
+def node_strong_rest_exists : NodeMeta :=
+  { decl := ``strong_rest_exists, rung := 0, kind := .proven, root := .mathematics,
+    title := "A ROW WITH A STRONG REST: if the drift u(k) − 2λk of one coordinate is positive at one coupling and negative at a larger one, with u continuous between, it vanishes strictly between; above the largest alignment per unit coupling there is no rest but zero (intermediate value; that a row moves as one coordinate is a model)",
+    paper := "this file (BudgetRule.lean); row_falls_above, row_held_below, helped_bond_shrinks_iff; DESIGN 11.313" }
 
 end
 
