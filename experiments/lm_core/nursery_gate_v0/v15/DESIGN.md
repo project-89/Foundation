@@ -35144,7 +35144,7 @@ two Sonnet and two Opus, used 854,659 tokens in 32 minutes).
 ## 11.316 THE CONSERVING LAW IN ONE DIMENSION, READ (02:03, 2026-11-19; development): the first-order rule's drag and the second-order rule's added inertia are one sum, read off the rest state, within 2%; no kink tore; where a smooth kink was predicted to end, the kink stopped gaining speed instead; an energy control and the absolute inertia fail by their letter
 
 **What was run.** The 19 runs of 11.315 from the snapshot of 4fd46f8a0, 01:52 to 02:00, one worker; the judge
-once at 02:01 (`foundation-runs/d1315/judge_conserve.txt`). Then one post hoc reader, labelled below
+once at 02:00 (`foundation-runs/d1315/judge_conserve.txt`). Then one post hoc reader, labelled below
 (`studies/d1315_conserve1d/read/posthoc_limit.py`, `.txt`).
 
 **Controls.** C-C0 holds (19 of 19). C-C2 holds. **C-C1 FAILS by its letter**: I asked that the total energy of
@@ -35224,3 +35224,46 @@ the bond also learns from motion and lends its coupling as inertia (harmonic ali
 depend on speed (it left the predicted dip by 3% to 21%); anything about two dimensions, noise, matter or the organism; that the
 covariant law is new (it is a known field theory read as a learning rule, and the independent derivation's first
 caution stands: the pushes compare two bond Lagrangians).
+
+## 11.317 THE ONE-DIMENSIONAL TEST AT A FINER STEP, AND THE TOP SPEED AT THREE PINNINGS NEVER RUN: A DEVELOPMENT TEST, REGISTERED BEFORE THE RUN (02:06, 2026-11-19): the control that failed in 11.316 is met or not at step 0.003; a closed form says where a kink under the space-only law stops gaining speed
+
+**Why.** 11.316 failed its energy control by its letter (2.2e-6 against 1e-8 at step 0.02), so its numbers stand as
+measured only. And its most striking observation was post hoc: a kink under the space-only law stopped gaining
+speed within 1% of the speed where I had predicted a torn bond. Both need a registered test.
+
+**Instrument (`studies/d1317_conserve_step`).** `chain1d_fine.py` is written by `make_fine.py` from 11.315's
+`chain1d.py` with two lines altered: step 0.003, and the number of sites from the environment. Fourth-order
+Runge-Kutta loses energy as the fourth power of the step, so 2.2e-6 should fall to about 1e-9.
+
+**Runs (18, one worker, about an hour and a quarter; `jobs_fine.txt`).**
+- The twelve pushes of 11.315, same cells, torques and lengths.
+- New: harmonic alignment, pinnings h = 0.01, 0.025 and 0.06 (kinks 10, 6.3 and 4.1 sites wide), SPACE0 and COV0
+  under one torque each (2e-4, 4e-4, 6e-4), pushed until the momentum fed in is at least twice the momentum SPACE0
+  is predicted to hold at its top speed.
+
+**Predictions for the new cells (`pred_new.json`, statics and quadrature).** Under SPACE0 with harmonic alignment
+the travelling kink's first integral never exceeds (1 - v^2)^2 / 6 (Lean, scratch: `space_no_kink_above`), so the
+top speed is sqrt(1 - sqrt(12 h)): **0.8084, 0.6725, 0.3892**. Momentum there: 1.2766, 1.3404, 0.9681. Under COV0
+the same bound is 1/6 at every speed: no top speed below the wave speed.
+
+**Lines (`judge_step.py`, run once).** R-C0 outputs. R-C1 total energy of every run kept to 1e-8.
+- R-PLACE: at step 0.003 the kink's place differs from 11.315's by at most half a site at every common time.
+- R-SPEED: the speed over the last 300 common units differs by at most 0.001, the smallest coupling by 0.002.
+- M-AFTER: inertia read after the ramp (speeds 0.12 to 0.30) within 0.3% of the table of 11.315, twelve runs.
+  This measure was seen to hold at step 0.02 (11.316, post hoc); here it tests only that the step does not matter.
+- S-TOP: at each new pinning SPACE0's speed over the last 200 units is steady (halves within 0.003) and within 2%
+  of the closed form.
+- S-FREE: at each new pinning, when the momentum fed in is twice SPACE0's at its top, COV0 is at least 0.05
+  faster than that top speed and within 0.02 of the relativistic law with its own lattice inertia.
+
+**What each outcome will be taken to say.** R-C1, R-PLACE, R-SPEED hold: 11.316's numbers did not depend on the
+step, and its lines may be read without the caveat of the failed control (M-FIX, M-SP0, M-COV stay failed as
+registered; M-AFTER is the measure that replaces them, declared here). S-TOP holds: "a kink under couplings that
+learn from space alone has a top speed sqrt(1 - sqrt(12 h)) in units of the wave speed, at pinnings where it had
+not been run". S-TOP fails at h = 0.06 only: the closed form is the continuum's and a kink four sites wide is not.
+S-FREE fails: on a lattice the covariant law's kink is also held back at these widths; the speeds will say by how
+much.
+
+**My expectations.** R-C1 holds, 4 in 5. R-PLACE 3 in 5 (a kink that sheds waves may be sensitive). R-SPEED 9 in
+10. M-AFTER 9 in 10. S-TOP: h = 0.025, 4 in 5; h = 0.01, 7 in 10; h = 0.06, 1 in 2; all three 2 in 5. S-FREE all
+three 2 in 5 (in 11.315 har COV0 at cell a ran 0.04 below the law by the end of its push).
