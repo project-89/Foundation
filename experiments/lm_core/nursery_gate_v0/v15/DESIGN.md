@@ -35942,3 +35942,109 @@ least 0.93: 2 in 3. The difference of the means at 120 between -0.20 and -0.03: 
 stopped by its process number after eight minutes and is postponed until this test has ended, so that all eight
 organism runs start today (`foundation-runs/d1329/departures.log`). 11.329's four kernel runs are untouched and
 its reading stays "kernel only" until the Python run has been made.
+
+
+## 11.332 REVIEW OF 11.327 TO 11.331, AND WHAT IT CHANGES (15:06, 2026-11-19, before the judge of 11.331 exists and before any run of 11.329 has ended): two of my decisions were worded wider than their evidence, the side-192 look does not separate what I said it separates, one number came from the wrong arm, and the 64-back test gets stricter reading rules
+
+**Who read.** One adversary (Opus) and one checker (Sonnet), read-only, 538,662 tokens, 22 minutes
+(`foundation-runs/research_2026-11-19/review331/`). Neither read the folders of the running tests. I checked what
+I accept below against the entries, the code and the stored judge files. The checker found the driver and the judge
+of 11.331 to do what the entry says, the profile table right to a rounding, and one latent fault (below).
+
+**A. 11.327, the decisions. Each is the lead's, taken under Michael's delegation of 19 November; wherever a later
+entry cites one it carries that mark.** 11.279 and 11.280 say these rulings are Michael's. They are: what 11.327
+records is a decision taken for them, which they can strike.
+- **Item 2, narrowed.** The word "confirmed" is withdrawn. What is recorded: the "Holds" bullet of 11.213 is met in
+  its weak form. The prediction made on 16 to 64 back was not refuted at 128 back, on the development seeds (11.254)
+  or on eight fresh seeds (11.279). Neither leg separates the power law from no cost past 64 back; 11.279 says a
+  cell with no cost would pass about six times in ten. Still owed before stage 2 closes: the certificate tier, the
+  physics ruling on the soft gain, and the Lean law of 11.213's "Proven", which item 2 left out. The numbered
+  "item (3)" was my memory note's wording, not 11.213's.
+- **Item 3, the scope written out.** The organism of 11.256: FCXP0KS without the lever, on cycle "exact", windows
+  timed by 64 units. Tested at 32 back and on the Gate on development seeds only (11.267). Tested at K = 32 on four
+  fresh seeds under the measure of 11.274, which was written after the first failure and after its cause was seen;
+  11.215's own measure held on 1 of 4 runs in 11.267 and 3 of 4 in 11.280. 11.280 had three lines, all about
+  K = 32. No certificate was measured on a pacemaker organism. Never run with the lever, which is the default
+  configuration since 11.268: that is a second gap, beside depth. Known and unexplained: slower in mid-training
+  (-0.143 at 48); more context homes inside a target's family under the pacemaker (7 against 1 in 11.267, 4
+  against 1 in 11.280; post hoc counts of slots). The noise-off twin was shown bit for bit on a 4-back run.
+- **Item 5, corrected.** It should read: nothing about the drag sum is claimed in two dimensions; 11.276's lines
+  stand as read. My reasons, as the adversary sorted them:
+  - The first stands and is stronger than I wrote. Near the edge of the dead zone the rule's fixed point goes as
+    3.46 sqrt(c - 2/3), so a term of the sum grows as (c - 2/3)^(-3/2): the rest-state sum is not defined round a
+    vortex. "A bond does not return" is exact only at K = 0; below 1e-12 it is the code's cutoff.
+  - The second is narrowed. Separation of the two times holds only at the slow end: a bulk bond relaxes in about
+    105/eta steps, 350 at eta 0.3, against a bare time of 800 to 1,200. The additive form across the crossover is
+    the series-drag content of `DressedDrag`, not a consequence of separation, and it is the least supported part
+    of the law (at eta 0.3 the fit gives 1,678 and the median was 1,500). The two left-out rates were interior; they
+    show the law is smooth, and the pinning is shown by the frozen and cuts-only arms. SCALE says more than
+    separation: the learning term grows with size like a friction acting against the pair's attraction (0.94, where
+    a local escape would give about 0.25). So 11.276's "drag" stands; what is untested is the value of the sum.
+  - Cheaper routes than the one I listed, recorded and not started: a floor above the rule's own cutoff; the
+    dissipation of the moving dress measured against the energy the pair releases; the mobility under an imposed
+    current (11.276's open item 2). Stopping is my priority call. The argument does not show a test is impossible.
+  - Notes owed to earlier entries: 11.276's "two rates that had never been run fell on the law" were interpolations;
+    11.287's "the same law as the vortex" and 11.318's reading of (a) rest on a sum never evaluated for the vortex.
+    `RateLaw.translated_dress_power` has no hypothesis that the rule's rate is positive, so a dead bond adds zero
+    silently: to be fixed at the next Lean integration.
+
+**B. 11.328 and 11.330, the profile.** "Now on a measurement" overstated it. The profile shows where the time goes.
+That a port gives at most a factor two is my estimate, not a measurement, and the reason for the order (a port
+would be made twice) does not come from the profile. Levers I did not consider, recorded: the checkpoint
+evaluations are about a quarter of a 64-back run and their two null passes two thirds of that; the noise helper
+thread has never been timed with eight workers on ten cores; noise as steps of fixed size. Slips: the pacemaker's
+row is 2.8%; the profile ran the code of today's snapshot (new options at their defaults since 11.256), with
+11.256's configuration.
+
+**C. 11.329, the side-192 look: the framing was wrong, and it is corrected before any run has ended.** The
+shorthand rows = side/2 - 3 is the same relation as the "rule" with the body point at 1.2641 and an edge term of
+3. The 89 or 91 rows come only from the window 1.2539 to 1.2580, frozen on sides 24, 48 and 96, and 11.323 had
+already found body points outside it (1.2602 to 1.2635 at sides 32 and 64; E-BODY and E-THRESH failed). With side
+64's body points the relation gives 93 at side 192. So the look does not set a rule against a shorthand. It asks
+whether the frozen window extrapolates, and where the body point and the edge term sit at this side. My 3 in 5 for
+89 to 91 was too confident; it stays as written. Slip: the two readings first part at side 168, not 192.
+Reading rules (`read_192_add.py`, committed with this entry):
+- a band is stopped only if its end is within 0.3 row of its values at three quarters and at seven eighths;
+  otherwise it runs on before anything is read; a stopped band within a row of its plant "did not move";
+- each end width is read with its own body point and the edge term that implies;
+- a cell is read only if its two streams agree; the four runs are two realizations of the noise;
+- on 93: "the frozen window does not extrapolate; the body point says whether it drifts with side or the edge
+  grows"; on 89 or 91: "the frozen window's width extrapolated (kernel only)"; neither sentence says "one threshold";
+- until the postponed Python run exists every reading is outside 11.327 item 1's own condition and says so.
+
+**D. 11.331, the pacemaker at 64 back: slips corrected and reading rules added before the judge.**
+- Slips. 0.865 at 120 was the lever arm; the organism as built stood at 0.852 (sd 0.109). A run takes 15 to 16
+  hours; twenty-one is the batch from launch. No certificate "is measured" (11.256 planned one at the as-built
+  timing). D-C2 searches `foundation-runs` by file name. This organism has no phase bells, so step 4 of 11.205
+  does not apply to it: the runs are the depth reference for steps 5 and 6.
+- What the test can show. With a per-run spread of 0.04, D-LEARN fails 4 times in 100 at no cost, 24 at a cost of
+  0.03, 50 at 0.05 and 86 at 0.08 (the adversary's table). It detects a cost of about a tenth. "Arrives to within
+  five points" is withdrawn. The mapping of 256 to about 195 is a reason for the run length only (11.264's interval
+  puts it anywhere from 162 to 238), and no sentence leans on it.
+- `judge_1331_add.py` (committed with this entry; run once, right after the judge). R-DRIVER: the driver's own
+  verdict files and its last line. R-ACTIVE: on every pacemaker run each window's mean length within 1% of as
+  built and its coefficient of variation between 0.95 and 1.08 of 11.236's formula. R-FLOOR: the exact arm's mean at
+  256 at least 0.95 and no exact run rising by more than 0.03 from 192 to 256. It prints the paired differences,
+  their mean and standard error, and the cost not excluded (one-sided 95%, three degrees of freedom).
+- The sentences, which replace 11.331's "what each outcome says":
+
+| key | when | what may be written |
+|---|---|---|
+| NOTHING | a control, R-DRIVER or R-ACTIVE fails | nothing is concluded |
+| REFERENCE | R-FLOOR fails, or VALID or H-BOUND fails on an exact run | the reference did not arrive or is unsound; speeds are compared, not arrival; the scope is not extended |
+| HOLDS | every line holds, at most one paired difference below -0.05 | on four fresh seeds the organism of 11.256 under the pacemaker stood at [the observed difference] from the exact cycle at 64 back and 256 per combination; a cost up to [the bound] is not excluded. The scope of the lead's adoption then adds "64 back on four fresh seeds". Not the lever organism; 128 back untested |
+| AHEAD | as HOLDS, the pacemaker ahead by more than 0.05 | as HOLDS; no gain is claimed |
+| SPLIT | the means pass, two or more paired differences below -0.05 | said as found; the scope is not extended |
+| BELOW | D-LEARN fails, D-HOLD holds | the pacemaker's four runs stand more than 0.05 below the exact cycle's on four fresh seeds; if one pair carries it, that is said; the scope stays; next: the clock's jitter (128 units) or the held windows |
+| BELOW-AND-FALLING | D-LEARN and D-HOLD fail | as BELOW, and at least one pacemaker run fell between 192 and 256 |
+| AS-FOUND | D-LEARN holds; D-HOLD, VALID or H-BOUND fails on a pacemaker run | said as found; nothing is built on the pacemaker at depth until it is understood |
+
+- For whoever runs it: the driver has no guard against a second start while its runs live (the earlier drivers
+  had three). It must not be started twice. Named and not tested: the lever organism under the pacemaker; the
+  excess of context homes, which deserves its own registered look before depth work builds on the pacemaker.
+
+**Not taken.** Forward pointers written into 11.279 and 11.280: old entries are not edited; this entry is the
+pointer. The adversary's band for R-ACTIVE (0 to 3% above the formula) is 11.267's finding at 32 back; I set 0.95
+to 1.08 so that a new depth is not failed on a third decimal.
+
+**Agents today.** Eight in three workflows (4 Sonnet, 4 Opus), 1,811,221 tokens.
