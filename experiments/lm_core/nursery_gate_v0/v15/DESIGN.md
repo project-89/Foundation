@@ -34903,3 +34903,76 @@ moving, and side 48 stood 6 to 8 rows above it for 1,500 to 2,000 learning times
 approved: letting the bands of side 96 and the bands at 29 rows run on; narrow plants at sides 32 and 64 against
 the prediction of item 3 (13 and 29 rows, body at K / T 1.255 to 1.262); a patch in place of a full-length cut;
 the same at a slower rate of learning.
+
+## 11.314 THE LOWER STOP PREDICTED AT SIZES AND TEMPERATURES NEVER RUN, AND THE UNFINISHED BANDS LET RUN ON: A DEVELOPMENT TEST, REGISTERED BEFORE THE RUN (01:26, 2026-11-19): if a planted band widens until its far body reaches one coupling over temperature, the stop is 13 rows at side 32, 29 at side 64, 15 and 27 rows at side 48 when the lattice is 4% cooler and 4% hotter
+
+**Why.** Michael, 2026-11-19, to my three moves toward a discovery (a law that conserves; one rate law; a number
+nobody chose): "Yes do that. And work on the rest throughout the night." This is the third. 11.313's addendum,
+item 3, wrote a prediction and left it untested: a narrow plant stops at 13 rows at side 32 and at 29 at side 64,
+with the far body at K / T 1.255 to 1.262. It also left the upper end open: side 96 was still narrowing.
+
+**The rule behind the prediction, stated so that it can fail.** A band widens while its far body stands below one
+value x* of coupling over temperature, and stops at the first width where the body is at or above it. The body
+point follows from the width by the budget: (K0 / T) / sqrt(1 - (rows + e) / (2 x side)), e the rows the graded
+edges take (2.5 to 2.8 measured in 11.313; 2.65 used). The ten bands of 11.313 that widened and stopped put x*
+between 1.2536 (two rows short of side 96's stop) and 1.2572 (the lowest body at a stop); with e fixed at 2.65 the
+window is 1.2539 to 1.2580. 11.310's exact best body point, 1.2579, lies at its top. In these units the rule's
+price is 2 u(x) / x, a function of the body point alone, so "one price, 1.19" and "one body point" are one
+statement. Widths are odd, so each side and temperature gives one predicted width (`make_predict.py pred`):
+
+| side | nominal | rows where the body reaches the window's ends | predicted stop |
+|---|---|---|---|
+| 32 | 1.00 | 12.57, 12.88 | 13 |
+| 64 | 1.00 | 27.78, 28.42 | 29 |
+| 48 | 0.96 | 13.95, 14.47 | 15 |
+| 24 | 0.96 | 5.65, 5.91 | 7 |
+| 48 | 1.04 | 25.70, 26.14 | 27 |
+| 24 | 1.04 | 11.52, 11.74 | 13 |
+
+The shorthand "rows = side / 2 - 3" says 21 at side 48 whatever the temperature. The two cooler and hotter cells
+are where the rule and the shorthand part: they are the test's teeth.
+
+**Runs (`studies/d1314_edge_predict`; the lattice, rule, planted band and runner are 11.312's, unchanged and
+imported; 35 runs, 57 jobs, seven workers, about three and a half hours).** K 1.5, eta 0.01, dt 0.02, floor arm,
+T = nominal x 1.3702, two fresh streams of noise (83, 84).
+- *Size, nominal 1.00.* Side 32 planted at 5 and 9 rows; side 64 at 13 and 21 (3,600 learning times at side 64,
+  2,400 elsewhere). Whole starts at sides 32 and 64.
+- *Heat.* Nominal 0.96: side 48 at 5 and 9 rows, side 24 at 3. Nominal 1.04: side 48 at 9 and 15, side 24 at 5, 9.
+- *Run on.* 11.312's final states with fresh noise (old seed + 100): side 96 from 73 rows and side 48 from 33 and
+  41, 2,400 learning times more; side 24 from 17, 4,800 more.
+- *Control.* The stored run of 11.304, given back number for number.
+
+**Lines (`judge_edge.py`, run once; limits in `pred_edge.json`; measures are 11.312's addendum judge's and 11.313's
+body reader's).** Controls E-C0 to E-C3 (outputs, total held, plants and starts as meant, stored run given back).
+- E-ROWS32, E-ROWS64: every band one band, stopped, within one row of 13 / 29. (11.313's written prediction.)
+- E-BODY: at those stops the body point is inside 1.2545 to 1.2625. (11.313's written prediction, at its rounding.)
+- E-T096-48, E-T096-24, E-T104-48, E-T104-24: stopped within one row of 15, 7, 27, 13.
+- E-THRESH: over every band of 11.313 and of this test that widened by two rows or more and stopped, the largest
+  body point two rows short of a stop is below the smallest body point at a stop: one threshold serves all.
+- E-WHOLE32, E-WHOLE64: whole starts keep fewer than one row of weak bonds.
+- A line of rows is NOT FINISHED if a band of it is still moving and none has closed.
+- The runs let run on are questions, not lines. Classes: came down (side 96 to 49.5 rows or fewer; side 48 to
+  23.5; side 24 to 9.5), stopped (range over the last half at most one row), moving.
+
+**What each outcome will be taken to say, written now.**
+- The four heat lines and the two size lines hold, and E-THRESH holds: "at three temperatures and five sizes a
+  band planted narrow stopped where its far body reached one coupling over temperature". Still a development
+  test, two streams of noise, one rule, two dimensions. Not: a constant of nature; not: the state a lattice
+  reaches by itself (a whole lattice stayed whole).
+- The size lines hold and the heat lines fail at 21 rows (side 48): the shorthand was the better guide and the
+  body point was a coincidence of one temperature.
+- The heat lines fail elsewhere: the threshold moves with temperature or the graded edge does; the measured body
+  points will say which, post hoc.
+- A narrow cut at 0.96 closes: the lower end depends on temperature in a way the rule does not hold.
+- Bands let run on: all stopped where they were: two ends, for 4,800 learning times. Came down: one end only.
+  Moving: still not decided.
+
+**My expectations.** E-ROWS32 holds, 3 in 4. E-ROWS64 holds 3 in 5, not finished 1 in 4. E-BODY 1 in 2 (side 64's
+arithmetic body point, 1.2618, sits at the window's top). E-T096-48 1 in 2; E-T096-24 1 in 2 (7 against 5 turns on
+0.1 row); E-T104-48 9 in 20 (a lattice of side 48 at 1.04 can open elsewhere by itself); E-T104-24 9 in 20.
+E-THRESH 1 in 3. Whole starts hold, 9 in 10. Side 96 let run on: stopped above 49 rows 3 in 5, moving 3 in 10, came
+down 1 in 10. Side 48: at least one of the three bands at 29 rows steps to 27, 1 in 2. Side 24 at 13 rows: no
+change, 17 in 20.
+
+**Not to be said whatever happens.** That the lattice tunes itself to this point: only cut lattices are tested.
+"Confirmed". Any statement about the organism.
