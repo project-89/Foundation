@@ -35101,3 +35101,42 @@ end of those runs: 304.10 (har FIX), 304.14 (har COV0), 303.78 (cos, mu 50). No 
 
 **Not to be said whatever happens.** "Mass" for anything in the two-dimensional lattice. That the covariant law is
 new physics: it is a known field theory read as a learning rule. That the organism or the vacuum line uses it.
+
+**Addendum to 11.315 (01:52, 2026-11-19), BEFORE any run: the independent derivation compared, its cautions taken, one line
+added.** One Opus worker derived the models from their definitions alone, statics and quadrature only, without
+seeing my files (`foundation-runs/research_2026-11-19/conserve/derivation_opus.md`; the workflow of four agents,
+two Sonnet and two Opus, used 854,659 tokens in 32 minutes).
+1. *The numbers agree.* Rest energies 1.567760 and 0.992599 (learned), 1.591828 and 0.998031 (fixed). M c^2 / E0:
+   FIX 1.02107 and 1.00797, SPACE0 1.09291 and 1.03100, COV0 1.02429 and 1.00833 (mine: 1.02107, 1.09290, 1.02428;
+   1.00797, 1.03100, 1.00833). S_K 2.2871e-3 (mine 2.286e-3). Speeds where the smooth kink ends: 0.487, 0.729,
+   0.780 and 0.717, 0.860, 0.868, and for harmonic bonds under SPACE0 the closed form 1 - v^2 = sqrt(12 h), which
+   I had also found. The terminal speed 2 pi F eta / S_K, the approach time 750 eta, and "drag times eta = inertia
+   added per unit mu" are derived there the same way. The canon scan's returned text confirms that it found no
+   stored run with couplings learning under a conserving law but the kink toy, and no corpus document deriving a
+   covariant learning rule.
+2. *"The answer is built in" (its first caution; accepted).* SPACE0 is FIX plus sum (1 - cos D)^2 / 2, COV0 is FIX
+   plus sum Y^2 / 2 with Y = cos D - 1 + (thetadot_i^2 + thetadot_{i+1}^2) / 4. The two have identical statics
+   and differ only by terms that vanish at rest. Whether the kink keeps the waves' relation is decided by whether
+   that square is a scalar, which it is by construction for COV0 with harmonic bonds and is not for SPACE0. Both
+   are the settled limit of a learning law, so the twelve pushes test two bond Lagrangians and what a lattice
+   keeps of them; they do not test learning in time. Learning in time is in the seven runs of SPACEmu and DRAG,
+   where the effect is small because the dip is shallow (S_K is 0.13% of the inertia).
+3. *The dressed kink is fragile (accepted; changes how a failure is read).* A 2 pi kink can unwind by one bond
+   slipping. Holding the central bond and relaxing the rest, the worker bounds the barrier at 0.051 (3% of E0) for
+   the learned kink of cell a against 0.97 for the fixed one; cell a sits at 56% of the pinning beyond which no
+   learned kink exists (h < 0.0713). The predicted tear IS this slip, reached when the barrier has fallen to
+   zero. So: a kink that disappears well before the predicted speed fails T-TEAR, and will be read as fragility
+   of this cell, not as a speed limit.
+4. *Other cautions, noted.* The fixed chain is not exactly relativistic either (cosine bonds and discreteness:
+   2.1% and 0.8%), which is why the lines are judged against each arm's own curve and why family har is run. No
+   arm exceeds c; the test is of v against momentum, not of v < c. SPACEmu is not floored and DRAG is; at these
+   slow cells the couplings stay above 0.9. With couplings of inertia mu a fast kink also leaves ringing bonds
+   behind (a wake); at speeds below 0.05 and mu up to 160 the worker's formula puts it far below the push. The
+   first-order arm has no terminal speed if the torque exceeds 5.7e-4 and is adiabatic below 3.1e-4; the runs use
+   2e-5. My chain's end sites borrow K0 / 2 from a bond that is not there, so they have no half inertia.
+5. *One line added: K-DIP (`judge_conserve.py` changed before any run).* The worker's sharpest separator is the
+   coupling on the kink's central bond against speed: under SPACE0 its dip deepens roughly as gamma squared (cell
+   a: 0.098 at rest, 0.149 at speed 0.44); under COV0 it stays (0.097 to 0.100 with cosine bonds, constant with
+   harmonic ones). The instrument already stores the smallest coupling. Line: for SPACE0 and COV0 the measured dip
+   follows the predicted dip at the measured speed within 8% of it plus 0.001, from speed 0.1 up over the range
+   judged for the V lines. My expectation: holds for COV0 4 in 5, for SPACE0 7 in 10, all eight runs 11 in 20.
