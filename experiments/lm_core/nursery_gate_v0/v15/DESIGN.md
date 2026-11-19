@@ -36048,3 +36048,74 @@ pointer. The adversary's band for R-ACTIVE (0 to 3% above the formula) is 11.267
 to 1.08 so that a new depth is not failed on a third decimal.
 
 **Agents today.** Eight in three workflows (4 Sonnet, 4 Opus), 1,811,221 tokens.
+
+
+## 11.333 CONTINUOUS OPERATION AFTER THE PACEMAKER: WHERE IT STANDS, AND THREE CANDIDATE NEXT STEPS (a proposal for Michael; no run; 15:21, 2026-11-19): under the exact cycle every presentation is already one whole turn of the clock; what the outside still decides is when an item arrives, that reward comes at once, and the 2% to 3% of items that take an extra race while the clock stands still
+
+**Why now.** 11.327 item 4 (the lead's, under delegation): continuous operation first. 11.332: the standing
+configuration has no phase bells, so 11.205's step 4 does not apply to it, and the next step has to be chosen among
+what is left. A reader (one Sonnet agent, read-only, 212,044 tokens) mapped what the pacemaker organism still takes
+from the harness, with file and line, on the frozen snapshot the tests run
+(`foundation-runs/research_2026-11-19/continuous/map_sonnet.md`). I checked its counts against the ten stored
+pacemaker reports. It is a map; the choices below are mine to propose and Michael's to make.
+
+**What is already continuous, more than 11.256 said.**
+- The pacemaker is one object for the whole life. Its phase is carried from one presentation to the next, and
+  through evaluations.
+- Under cycle "exact" every presentation, rewarded, failed or evaluated, runs all six windows; idle tuning and idle
+  learning windows fill in. In all ten stored pacemaker runs no cycle was cut and no window was floored, and
+  11.256's own identity (b) asks exactly that. 11.256's sentence "a presentation in which no learning runs cuts the
+  cycle short" describes a path in the pacemaker's code that the exact cycle never takes in these harnesses. A cut
+  is reachable only through the Gate's `observe`; the Gate's counts were not read for this.
+- So a life is already an unbroken train of cycles, one item to a cycle, with nothing between them. The harness
+  calling "the next presentation" and a free-running clock that samples its input at each onset are the same
+  computation, except for the rows below.
+
+**What the outside still decides** (the map's table; counts per 1,000 training presentations, over the six stored
+32-back runs and the four at K = 32).
+
+| what | how often | kind |
+|---|---|---|
+| an extra competition, mostly a novelty race: a second gap and race at their as-built length while the clock stands still | 17 to 31 at 32 back; 3.5 to 8.1 at K = 32 | held window |
+| of those, a search for a new home after the outcome (gap, race, and a tune if accepted) | 0.9 to 1.3; 2.1 to 5.1 | held window |
+| that the reward arrives at once after the recall, on every item, and never unasked | every item | reward timing |
+| tags written at onset or at the race's end and used once at the outcome | every item | once-used tag |
+| familiar-or-new, the acceptance bar, own-cue hearing and family credit, computed from the symbolic cue | every learning item | computed decision |
+| two learning windows after the answer, inhibition frozen and the bank held, on reward only | rewarded items | learning protocol |
+| slow variables counted in events (the bells' slow mean per onset, confidence per outcome, the filing clock) | every item | counter |
+| the Gate's delay (2,000 steps outside any cycle) and kill-and-restart (only the fast state is redrawn) | per Gate life | call boundary |
+| evaluation on a deep copy, with the nulls written into the bank from outside | every checkpoint | evaluation fork |
+
+**Three candidate next steps.**
+1. **The stream interface: no change of behaviour, judged by a twin.** One method takes a cycle's input signal and
+   reward signal. `respond` and `learn_from_reward` become a thin wrapper round it. With the same items in the same
+   order and the reward at once it must reproduce today's runs bit for bit (`same_run.py`), which costs minutes.
+   What it buys: the organism stops knowing about presentations, and every later relaxation (a late reward, an
+   input that changes within a cycle, an empty cycle) becomes a change of the stream, not of the call structure.
+   Two parts are not twins and need the Gate's rungs again, about an hour: the Gate's delay run as whole idle
+   cycles of the clock, and kill-and-restart at any phase.
+2. **No clock standing still: the extra race gets a slot of its own.** Two ways. (a) Every cycle carries a second
+   gap-and-race slot, idle when unused. One item stays one cycle; the cycle grows from 3,500 to 4,400 steps, 26%
+   more compute, and the per-cycle constants are derived again as 11.209 did. (b) An item that needs a second race
+   takes a second cycle. The others pay nothing, but 2% to 3% of items then sit two cycles, and the bells count
+   depth in cycles, so the far context would be misread at exactly the items that are new. (a) is the safe one.
+   11.208 to 11.212 is the precedent that a change of the cycle has to be judged at depth (the uniform cycle
+   failed there and the exact one held), and a depth test is a night (11.330).
+3. **Reward as a pulse.** The reward arrives as a signal at a later phase or a later cycle, a missing pulse differs
+   from a failure, and the once-used tags become traces that decay in cycles (11.205's step 5; `StreamAddress` is
+   its Lean). This is the first step that adds a mechanism, and the first that lets the organism live in a world
+   it does not pace. It needs its derivation first: how long a trace must last against how many items are in
+   flight.
+
+**What I recommend.** Step 1 first: it is a twin, it is cheap, and it turns "continuous operation" from a
+description of the schedule into a property of the interface. Then step 3 with its derivation in Lean before any
+run; a trace's lifetime against the stream's rate is a rate law of the kind 11.318 collected, so it is where
+something new may be found. Step 2 (a) only if the held windows are shown to matter, and a look at stored runs can
+ask that for nothing: whether the items with a held race are the ones that carry the pacemaker's slowing in
+mid-training, or its extra context homes (11.332).
+
+**For Michael.** Which of the three comes first; and, for step 2, whether a longer cycle for every item is
+acceptable. Nothing here is built or run. Under 11.327 I would build step 1 as code that is off by default and
+judge it by its twin, unless they say otherwise; I have not started.
+
+**Agents today.** Nine in four workflows (5 Sonnet, 4 Opus), 2,023,265 tokens.
