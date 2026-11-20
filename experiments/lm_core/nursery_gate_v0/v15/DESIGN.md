@@ -36130,3 +36130,87 @@ the pacemaker's slowing in mid-training (-0.143 at 48, -0.057 at 96): at that ti
 of 11.333 is therefore not motivated by the slowing. What does slow the pacemaker's arm in mid-training is not
 known; the windows whose lengths jitter most are the gap (coefficient of variation 0.22) and the tune and the
 recorded ends (0.16). The counts by 256, about 2% of presentations, are what a stream would have to place.
+
+## 11.334 THE SIDE-192 LOOK AFTER 4,800 LEARNING TIMES, AND THE BANDS LET RUN ON (18:54, 2026-11-19; development, kernel only; the continuation is registered here before it runs): one band stopped at 89.15 rows, three were still widening at 90.38, 92.01 and 93.14; no cell is read
+
+**The read.** The four kernel runs of 11.329 ended at 18:49 (15,700 s each, 4 h 22 min; none failed; the total
+held to 3e-13). `read_192.py` and `read_192_add.py` were each run once, from the snapshot of 0f26e5716; their
+outputs are kept in `studies/d1329_edge192/read/`. Kernel only: the Python run is postponed (departures log), so
+every number here is outside 11.327 item 1's own condition, as 11.332 said it would be.
+
+| run | width at each eighth | end | 11.332's rule | body point | implied edge term |
+|---|---|---|---|---|---|
+| planted 77, stream 301 | 85.09, 87.22, 88.22, 88.87, 89.00, 89.01, 89.00 | 89.15 | stopped | 1.2556 | 2.94 |
+| planted 77, stream 302 | 85.67, 87.83, 89.19, 90.10, 90.86, 91.35, 91.74 | 92.01 | not stopped | 1.2608 | 2.51 |
+| planted 85, stream 301 | 86.62, 88.09, 89.04, 89.47, 89.73, 89.93, 90.15 | 90.38 | not stopped | 1.2579 | 2.77 |
+| planted 85, stream 302 | 86.02, 88.05, 89.52, 90.64, 91.56, 92.23, 92.74 | 93.14 | not stopped | 1.2635 | 2.60 |
+
+Both cells are undecided. By 11.332's rules nothing is read as a stop for the three bands still widening, no cell
+is read, and neither of 11.332's two sentences applies. One band stopped: planted at 77, stream 301, at 89.15 rows
+after moving twelve rows, with its body point at 1.2556 (inside the window frozen on sides 24, 48 and 96) and an
+implied edge term of 2.94. 11.329's own looser test (the end more than a row from the value at three quarters)
+calls none of the four "still moving"; 11.332's rule, written before any run ended, is the one I read by.
+
+**Against what I expected (11.329).**
+- "The two 85-row bands end between 89 and 91 rows: 3 in 5." Not met as written. Neither had stopped: one stood at
+  90.38 and one at 93.14, both still widening. What happened is the branch I gave 1 in 5 (still moving at 4,800
+  learning times).
+- "The 77-row bands end where the 85-row bands do, if they arrive: 1 in 2 that they arrive in the time." One stopped
+  (89.15); the other stood at 92.01, not stopped. In each stream the 77-row band ended 1.1 to 1.2 rows below the
+  85-row band of the same stream.
+- "The body point at a stop between 1.250 and 1.265: 4 in 5." The one stop: 1.2556. Met, on one band.
+- "The Python run within a row of the kernel's 85-row bands: 9 in 10." Not run yet. As written it can no longer
+  hold for both: the kernel's two 85-row bands are 2.76 rows apart at this length. I had assumed the two streams
+  would agree; at this side and length they do not.
+
+**Seen, not read (post hoc; nothing is concluded from it).** The four runs order by their stream of noise, not by
+their plant: stream 301 gave 89.15 and 90.38, stream 302 gave 92.01 and 93.14 (2.9 and 2.8 rows apart; the two
+plants of a stream are 1.2 and 1.1 apart). Each stream has its own settled start (seeds 1301, 1302) as well as its
+own noise, so "stream" here means both. The gain per eighth shrank in stream 302 (from 85: 0.92, 0.67, 0.51, 0.40;
+from 77: 0.76, 0.49, 0.39, 0.27) and stayed near 0.2 in the 85-row band of stream 301 (0.26, 0.20, 0.22, 0.23).
+The body points run from 1.2556 to 1.2635, that is from inside the frozen window to side 64's highest value, and
+rise with the width, as the conserved total requires. The stops read at sides 24 to 96 were odd whole numbers of
+rows (9, 13, 21, 29, 45); here three ends lie between such numbers, which is what a band in the middle of a step
+looks like and is one more reason not to read them.
+
+**The continuation** (`studies/d1334_edge192_on`: `make_on.py`, `read_on.py`, `driver_on.sh`, four lists;
+written before any of its runs).
+- What is run. 11.329's rule: "a band still moving at the end is let run on before it is read as a stop". All four
+  kernel runs continue from their own final states for 4,800 more learning times (24,000,000 steps; 9,600 in all):
+  the three still widening, and the stopped one as a check that "stopped" holds under fresh noise. Same lattice
+  numbers, same kernel binary (checked by its checksum). The final state (phases and couplings) is the kernel's
+  whole state: the price is recomputed at every step and the total is taken from the starting file. Noise: old
+  stream + 200, so the two plants of a stream again share one stream (501, 502): two realizations, not four.
+- When. The machine is at its cap of eight workers (the eight organism runs of 11.331). The driver makes its
+  checks now and then waits for a file trigger: the organism test's log showing its first four runs ended, about
+  06:00 to 07:00 on 20 November. Four single-threaded workers, about four and a half hours.
+- Checks. N-C0: four outputs, the total held to 1e-10. N-C1: each second leg starts within 0.2 row of the last
+  record of its first leg (the state was carried over).
+- What is read (`read_on.py`, run once; the measures are `read_192_add.py`'s, applied to the second leg alone).
+  A band is stopped if its end is within 0.3 row of its values at three quarters and at seven eighths of the second
+  leg; otherwise it is "still moving", with its drift over the last quarter. A cell is READ only if both streams
+  are stopped and end within half a row of each other; both stopped but farther apart is "two stops"; otherwise
+  "undecided". There is no third leg in this look.
+
+**What I expect.** (1) The stopped band stays: stopped again, within 0.3 row of 89.15: 3 in 5. (2) Planted 77,
+stream 302 (at 92.01): stopped by the end, between 92.3 and 93.5 rows: 1 in 2. (3) Planted 85, stream 302 (at
+93.14): ends above 93.5 rows: 3 in 5; stopped by the rule: 2 in 5. (4) Planted 85, stream 301 (at 90.38): ends
+between 90.5 and 92.5 rows: 7 in 10; still moving by the rule: 1 in 2. (5) Either cell is READ: 1 in 6. (6) All
+four body points end between 1.250 and 1.265: 7 in 10. (7) N-C0 and N-C1 hold: 19 in 20.
+
+**What each outcome would say, in a development look's words (kernel only).**
+- Both cells READ at 89 or 91 rows: 11.332's sentence, "the frozen window's width extrapolated".
+- Both cells READ near 93: 11.332's sentence, "the frozen window does not extrapolate; the body point says whether
+  it drifts with side or the edge grows".
+- Two stops in a cell: "at side 192 the two realizations stopped at different widths, A and B rows". Whether the
+  stop is then a range at this size, or the time was still too short, two realizations cannot say.
+- Bands still moving: "still widening after 9,600 learning times, at D rows per 1,000". No stop is read. The
+  4,800 learning times without change that counted as a stop at sides 24 to 96 are then not reached here in twice
+  the time, and a width past 93.5 would put the band beyond the shorthand's 93 as well.
+- The stopped band leaves 89.15: "the stop of the first leg did not hold under fresh noise". A stop seen on one
+  stream is then not yet a stop at this side, and 11.332's rule was too weak here.
+- Never: "one threshold"; never a width quoted without "kernel only" while no Python run of the cell exists.
+
+**Not done.** The Python run (stream 401, planted 85, 4,800 learning times, about twenty hours) stays postponed
+until 11.331's batch has ended. It can then be set beside the kernel's first leg only; a Python continuation would
+be twenty hours more and is not planned. No third kernel leg without a new entry. Nothing here is a verdict.
