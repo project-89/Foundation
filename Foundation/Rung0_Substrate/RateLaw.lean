@@ -115,7 +115,12 @@ theorem dissipation_ge_length (s : Finset κ) (B : Finset ι) (m : ι → ℝ) {
     _ = (∑ e ∈ B, ∑ j ∈ s, Δ j e ^ 2 / m e) * (η * (s.card * dt)) := by ring
 
 /-- **A TRANSLATED DRESS COSTS A DRAG κ/η.** Bonds that change at `−v g_e` (a dress of gradient `g` carried at speed
-`v`) dissipate `(Σ g²/m)/η · v²` under the mobility `η m`. -/
+`v`) dissipate `(Σ g²/m)/η · v²` under the mobility `η m`.
+
+No hypothesis asks that a mobility `m e` or the rate `η` is positive. Where `m e = 0` (a dead bond) Lean's division
+gives zero on both sides, so the identity holds and says nothing about that bond: it adds no drag here, although a
+bond of zero mobility cannot change at the rate `−v g e` at all. The sum is a drag only over bonds with `m e > 0`
+(DESIGN 11.332). -/
 theorem translated_dress_power (B : Finset ι) (m g : ι → ℝ) (η v : ℝ) :
     ∑ e ∈ B, (v * g e) ^ 2 / (η * m e) = (∑ e ∈ B, g e ^ 2 / m e) / η * v ^ 2 := by
   rw [Finset.sum_div, Finset.sum_mul]

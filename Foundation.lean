@@ -388,4 +388,6 @@ import Foundation.Rung0_Substrate.AnswerStiffness
 import Foundation.Rung0_Substrate.DropletThreshold
 import Foundation.Rung0_Substrate.ConservingLearning
 import Foundation.Rung0_Substrate.RateLaw
+import Foundation.Rung0_Substrate.SlavedTimes
+import Foundation.Rung0_Substrate.TraceInFlight
 import Foundation.FrozenRootFlags
