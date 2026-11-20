@@ -36376,3 +36376,72 @@ when it exists. Until that review nothing more is drawn from these runs than the
 **Also done.** The Python run postponed in 11.331 (the side-192 band of 11.329, stream 401, planted 85) was started
 again at 15:59 from its settled state, its list unchanged (`foundation-runs/d1329/departures.log`). It takes about
 twenty hours on one core and is comparable with the kernel's first leg only.
+
+
+## 11.337 THE SIDE-192 BANDS AFTER 9,600 LEARNING TIMES, READ (16:27, 2026-11-20; development, kernel only; the continuation registered in 11.334, read once): three bands stand at whole widths, 91, 91 and 93 rows, and one is still widening at 95.79; the band that had stopped at 89.15 left it; the cell planted at 77 has two stops and the cell planted at 85 is undecided; no cell is read
+
+**What ran.** The four kernel runs of 11.334, each from the final state of its first leg, 24,000,000 more steps,
+streams 501 and 502. They started at 12:45 on 20 November, when the first four organism runs of 11.331 had ended,
+and ended at 16:23 (3 h 38 min; none failed). `read_on.py` was run once, from the snapshot the runs used; its output
+is in `studies/d1334_edge192_on/read/`. Kernel only: the Python run of this lattice was started again at 15:59 and
+has not ended, so every number here is outside 11.327 item 1's own condition.
+
+**Checks.** N-C0 holds: four outputs, the total held to 3e-14. N-C1 holds: each second leg starts within 0.07 row of
+where its first leg ended.
+
+| run | first leg ended | width at each eighth of the second leg | end | 11.334's rule | body point | implied edge term |
+|---|---|---|---|---|---|---|
+| planted 77, stream 301 then 501 | 89.15 (stopped) | 89.60, 90.17, 90.65, 90.80, 91.00, 91.00, 91.00 | 91.00 | stopped | 1.2593 | 2.79 |
+| planted 77, stream 302 then 502 | 92.01 | 92.44, 92.70, 93.00, 93.00, 93.00, 93.00, 93.00 | 93.00 | stopped | 1.2630 | 2.50 |
+| planted 85, stream 301 then 501 | 90.38 | 90.73, 90.91, 91.00, 91.00, 91.00, 91.00, 91.00 | 91.00 | stopped | 1.2590 | 2.64 |
+| planted 85, stream 302 then 502 | 93.14 | 93.72, 94.17, 94.64, 95.01, 95.31, 95.46, 95.76 | 95.79 | still moving, +0.27 rows per 1,000 | 1.2689 | 2.37 |
+
+**The sentences of 11.334 that apply (kernel only).**
+- The cell planted at 77, two stops: at side 192 the two realizations stopped at different widths, 91.00 and 93.00
+  rows. Whether the stop is then a range at this size, or the time was still too short, two realizations cannot
+  say.
+- The cell planted at 85 is undecided. One band stopped at 91.00 rows. The other is still widening after 9,600
+  learning times, at 0.27 rows per 1,000; no stop is read for it. The 4,800 learning times without change that
+  counted as a stop at sides 24 to 96 are not reached here in twice the time, and at 95.79 rows the band is beyond
+  the shorthand's 93 as well.
+- The stopped band left 89.15: the stop of the first leg did not hold under fresh noise. A stop seen on one stream
+  is then not yet a stop at this side, and 11.332's rule was too weak here.
+- No cell is READ, so neither of 11.332's sentences about the frozen window applies. Nothing here says "one
+  threshold".
+
+**What the third sentence does to the first two.** The three bands called stopped were called so by the same kind
+of rule that has just failed once. They have been flat for 1,800 learning times (planted 77, stream 501) and for
+3,000 (the other two), not for the 4,800 that counted at sides 24 to 96. So "stopped" in the table means stopped by
+11.334's rule and no more than that.
+
+**Against what I expected (11.334): four met, two missed, one half each way.**
+1. "The stopped band stays within 0.3 row of 89.15: 3 in 5." Missed. It widened to 91.00 and stopped there.
+2. "Planted 77, stream 302: stopped between 92.3 and 93.5 rows: 1 in 2." Met (93.00).
+3. "Planted 85, stream 302: ends above 93.5: 3 in 5; stopped: 2 in 5." Met (95.79, still moving).
+4. "Planted 85, stream 301: ends between 90.5 and 92.5: 7 in 10; still moving: 1 in 2." The width is met (91.00);
+   it stopped, which is the other half of an even call.
+5. "Either cell is READ: 1 in 6." None was, as the five in six said.
+6. "All four body points between 1.250 and 1.265: 7 in 10." Missed: the band still moving stands at 1.2689.
+7. "N-C0 and N-C1 hold: 19 in 20." Met.
+
+**Seen, not read (post hoc; nothing is concluded from it).**
+- The three flat bands stand on odd whole numbers of rows, as the stops at sides 24 to 96 did (9, 13, 21, 29, 45).
+  The first leg's 89.15 was such a stand too: that band read 89.00, 89.01, 89.00 at three eighths in a row (at
+  least 1,200 learning times), then moved, and came to rest two rows on. So at this side a band can wait at a whole
+  width for more than a thousand learning times and then take another step. Whether the bands now at 91 and 93 are waiting or have stopped, this look cannot say.
+- The runs again sort by their stream and not by their plant: both bands of stream 301 then 501 stand at 91.00;
+  those of 302 then 502 stand at 93.00 and 95.79. A stream here is one settled start and one sequence of noise.
+- The body points of the three flat bands are 1.2590, 1.2593 and 1.2630. The window frozen on sides 24, 48 and 96
+  ends at 1.2580, so all three lie above it, the two at 91 rows by about 0.001. The implied edge terms run from
+  2.37 to 2.79 where the frozen value was 2.65.
+
+**What this look has and has not shown.** It asked whether the window frozen on smaller sides extrapolates to side
+192. No cell was read, so by its own rules it gives no answer. What it leaves is narrower than an answer and worth
+keeping: on two realizations, after 9,600 learning times, no band stands below 91 rows, and one has passed 95. The
+89 rows that the frozen window allowed did not hold on the one band that paused there.
+
+**Next (the lead's, under Michael's delegation of 19 November; nothing here is a verdict).** No third leg is run
+under this entry. One more leg with the stop defined as at sides 24 to 96, no change over the whole 4,800 learning
+times, would say whether 91 and 93 are stops or waits; it costs four cores for under four hours and would be
+registered in an entry of its own before it runs. The Python run (stream 401, planted 85) ends at about midday on
+21 November and is set beside the kernel's first leg only.
