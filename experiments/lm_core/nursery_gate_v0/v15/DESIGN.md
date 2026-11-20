@@ -36445,3 +36445,87 @@ under this entry. One more leg with the stop defined as at sides 24 to 96, no ch
 times, would say whether 91 and 93 are stops or waits; it costs four cores for under four hours and would be
 registered in an entry of its own before it runs. The Python run (stream 401, planted 85) ends at about midday on
 21 November and is set beside the kernel's first leg only.
+
+
+## 11.338 THE STREAM, STEP 1 OF 11.333 (preregistered 16:29, 2026-11-20, before any of its runs exists; code that nothing as built calls): the organism asks the world for each turn of its clock, where a harness called it once per item; judged by a twin, which is all that is built here
+
+**Whose decision.** The lead's, under Michael's delegation of 19 November. 11.333 asked which of three steps comes
+first and said "I would build step 1 as code that is off by default and judge it by its twin, unless they say
+otherwise". No word has come since, and the pacemaker has in the meantime held at 64 back (11.336). Only the twin
+part of step 1 is built. They can strike it: nothing as built calls the new method.
+
+**What is built** (`organism.py`: 32 lines added, none changed or removed).
+- `Turn`: what the world puts before the organism for one turn of its clock. A cue and its mask; an outcome, which
+  is the world's answer as a function of the action, asked once after the recall; or no outcome, and then nothing
+  is written (today's evaluation, with its own noise stream).
+- `Organism.live(stream)`: the organism asks. `stream` is a generator that yields one Turn each time it is asked
+  and is sent that turn's result. A Turn with an outcome is `learn_from_reward`; one without is
+  `respond(learn=False)`.
+- `studies/d1338_stream/run_stream.py`: the depth ladder's probe (`d1213_law/run_probe.py`, imported and not
+  edited) with its training loop written as such a generator. The loop's body is the probe's line for line, each
+  call of `learn_from_reward` turned into a yield. The hooks, the checkpoint copies, the evaluation with its nulls
+  and the outputs are the probe's own functions; the fifty-two lines that write the outputs were copied by a
+  script, not retyped.
+
+**What this is, plainly.** It changes nothing the organism computes; by construction it could hardly differ. It
+changes who holds the loop. The reason to do it first is what comes after: a late outcome, a turn with no input,
+an input that changes inside a turn each become a change of the stream, and the organism's entry point no longer
+assumes "one call, one item". What the stream does not decide yet is everything a presentation fixes: one item to a
+turn, the outcome at once after the recall, an input on every turn.
+
+**One departure from 11.333.** There I wrote that `respond` and `learn_from_reward` would become thin wrappers
+round the new method. It is built the other way round: `live` calls the two. The ladder's probe attaches its
+read-only hooks to those two methods; had their body moved, the hooks would not fire inside a stream and the
+traces could not be compared. The body moves when a later step changes what a turn is, and that step is not a twin
+in any case.
+
+**Runs.** Seed 105 (a development seed), the vocabulary world, 4 back, 6 per combination, one checkpoint at 3, so
+that a checkpoint's copy and evaluation happen inside the generator; 576 turns each, about ten minutes, six
+workers. `run_1338.sh` refuses a second start and prints no accuracy.
+
+| run | code | who holds the loop | configuration |
+|---|---|---|---|
+| O_pm | the snapshot before the change (bff43216f) | the harness (`run_probe.py`) | FCXP0KS, cycle "exact", pacemaker 64 |
+| A_pm | this entry's snapshot | the harness | the same |
+| B_pm | this entry's snapshot | the organism (`run_stream.py`) | the same |
+| C_pm | this entry's snapshot | the organism, the world's answer on turn 40 inverted | the same |
+| A_ab | this entry's snapshot | the harness | FCXP0KS as built (no cycle option, no pacemaker) |
+| B_ab | this entry's snapshot | the organism | the same |
+
+**Controls and lines.** "The same" means `twin_stream.py` says so: 11.233's `same_run.py` unchanged (the trained
+organisms' digests, every array of the training trace, the evaluations at every checkpoint), the run's own JSON
+without its wall seconds, and the pacemaker's report, which `same_run.py` does not read.
+
+| line | asked |
+|---|---|
+| S-C0 | each snapshot loads its own organism; the old one has no `live`, the new one has; `run_probe.py` and the configuration file are byte for byte the same in both |
+| S-C1 | O_pm and A_pm are the same: the added lines change nothing under the calling harness |
+| **S-TWIN-PM** | A_pm and B_pm are the same |
+| **S-TWIN-AB** | A_ab and B_ab are the same |
+| S-C3 | B_pm and C_pm are NOT the same: the tool sees one inverted answer in 576 turns |
+
+The harness itself stops if the number of turns lived is not 576.
+
+**What each outcome says.**
+- All five as registered: a life fed as a stream is, bit for bit, the life the harness makes by calling the
+  organism once per item, with and without the pacemaker, on one short development run with a checkpoint (4 back,
+  576 turns). Nothing about learning, depth or speed is tested or claimed. `live` is then the entry point that
+  later steps change.
+- S-C1 fails: the added lines changed the organism. They are taken out; nothing is concluded.
+- A twin fails: the generator is not the loop. The difference is found before anything is built on `live`.
+- S-C3 fails (the tool says the two are the same): the tool is blind, and no twin is read.
+- S-C0 fails: nothing is run.
+
+**What I expect.** All five as registered: 19 in 20. The risk is a slip in the harness or the driver, not in the
+organism.
+
+**Not covered, by name.** The evaluations (checkpoints and the run's own) are still calls from outside: the
+evaluation fork of 11.333's table. The Gate still calls `learn_from_reward` and `respond` itself, and so does the
+K = 32 world. The supervised path (`respond`, then `learn_toward`) is not a Turn. No long run, no depth, no fresh
+seed: a twin does not need them, and none is claimed.
+
+**After it, not started; each needs its own entry.** The two parts of step 1 that are not twins: a turn with no
+input, so that the Gate's delay becomes whole idle turns of the clock; and restart at any phase. Step 3 (the
+outcome as a pulse, with 11.335's derivation and its prediction ready to register) stays Michael's to order.
+
+Cost: no agents.

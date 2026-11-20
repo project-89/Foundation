@@ -1235,6 +1235,15 @@ class Response(NamedTuple):
     register: int           # the register the cue was routed to (the search's winner)
 
 
+class Turn(NamedTuple):
+    """What the world puts before the organism for one turn of its clock (Organism.live; DESIGN 11.333 step 1)."""
+    cue: np.ndarray         # what is on the senses for this turn
+    mask: np.ndarray
+    outcome: object = None  # the world's answer, a function action -> True or False that live asks once, after the recall
+    #                         (as learn_from_reward does); None: no outcome is given and nothing is written (an evaluation)
+    rng: object = None      # with no outcome: the noise stream of that evaluation (respond's `rng`)
+
+
 class Organism:
     """A living organism: a body, its continuously running substrate, its filing records.
 
@@ -2074,6 +2083,29 @@ class Organism:
         if not learn and getattr(self, "claim_bells", 0.0) > 0.0:
             self._claim_strike()                          # `claim_bells` (11.123): the end of an evaluation presentation
         return Response(final_state, int(read_mouth(final_state[:, self.body.mouth], self.action_codes)[0]), register)
+
+    def live(self, stream):
+        """THE STREAM (DESIGN 11.333 step 1; nothing as built calls this). The organism asks the world, where a harness
+        calls the organism once per item. `stream` is a generator that yields one Turn each time it is asked and is
+        sent that turn's result, (action, rewarded, register), `rewarded` None when no outcome was given. Each turn is
+        today's presentation and nothing else: a Turn with an outcome is learn_from_reward, one without is
+        respond(learn=False). So a life fed through here is, bit for bit, the life a harness makes by calling those
+        two in the same order (the twin: studies/d1338_stream). What the stream does not yet decide is what the
+        presentation fixes: one item to a turn, the outcome at once after the recall, an input on every turn.
+        Returns the number of turns lived."""
+        result, turns = None, 0
+        while True:
+            try:
+                turn = stream.send(result)
+            except StopIteration:
+                return turns
+            if turn.outcome is None:
+                r = self.respond(turn.cue, turn.mask, learn=False, rng=turn.rng)
+                result = (r.action, None, r.register)
+            else:
+                action, rewarded = self.learn_from_reward(turn.cue, turn.mask, turn.outcome)
+                result = (action, rewarded, self.current_register)
+            turns += 1
 
     def _set_write_gate(self):
         """write_gate "bells" (11.155): the expectation from the fast bells' recent strikes through the learned coupling
