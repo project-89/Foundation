@@ -36290,4 +36290,4 @@ m^m/(m+1)^(m+1). If the organism learns a one-cycle-late reward at more than a q
 decaying trace, the model is wrong for it, and the first place to look is the pulses' independence.
 
 **Owed.** Integration with `SlavedTimes` when the machine is free (a build, the views, the gate); an atlas row.
-Cost: no agents; four single-file compiles on one thread.
+Cost: no agents; five single-file compiles on one thread.
