@@ -36529,3 +36529,92 @@ input, so that the Gate's delay becomes whole idle turns of the clock; and resta
 outcome as a pulse, with 11.335's derivation and its prediction ready to register) stays Michael's to order.
 
 Cost: no agents.
+
+
+## 11.339 THE STREAM TWIN AS REGISTERED FAILED ON TWO LINES, FOR A FAULT IN ITS OWN TOOL THAT A REVIEWER FOUND BEFORE THE RUNS ENDED; A CORRECTED COMPARISON IS REGISTERED HERE BEFORE IT IS RUN (16:58, 2026-11-20; nothing below the first section has been looked at yet)
+
+**What happened, in order.**
+- 16:31. The six runs of 11.338 started. S-C0 held.
+- 16:32. One adversary (Opus) and one checker (Sonnet) were given 11.334 to 11.338 to read, with the folder of the
+  running twin closed to them.
+- 16:53. The adversary's report was written (`foundation-scratch/review336/adversary_opus.md`, file time 16:53:18).
+  Its first finding, from the code alone: `twin_stream.py` compares two pacemaker reports as whole records, and
+  `pm_report.py` (line 52) writes the path of the pickle it read into each report. The path holds the run's name.
+  So the third comparison says DIFFERENT for any two pacemaker runs, whatever the organisms did.
+- 16:56. The runs ended and the driver printed its verdicts. I saw those four lines before I had read the report.
+  I have not opened the tool's detailed outputs or any run.
+
+**The verdicts as registered. They stand as written.**
+
+| line | asked | as registered |
+|---|---|---|
+| S-C0 | each snapshot loads its own organism, with and without `live` | holds |
+| S-C1 | O_pm and A_pm the same | **FAILS** |
+| S-TWIN-PM | A_pm and B_pm the same | **FAILS** |
+| S-TWIN-AB | A_ab and B_ab the same | holds |
+| S-C3 | B_pm and C_pm not the same | "FAILS", as asked |
+
+By 11.338's own sentences a failed S-C1 says "the added lines changed the organism; they are taken out", and a
+failed twin says "the generator is not the loop". I checked the reviewer's finding in the code and in a stored
+report (`d1331/runs/RP64_2301.pm.json` has the field). It is right. So three of these five verdicts carry no
+information: S-C1 and S-TWIN-PM would fail for identical organisms, and S-C3 would "fail as asked" for a blind
+tool. I do not act on 11.338's sentences for them. The one twin without a pacemaker report, S-TWIN-AB, was
+unaffected, and it holds.
+
+**This is a change of measure after a failure, and I say so.** The rule here is never to re-metric a failing test.
+What makes this case different is narrow: the fault is in the tool and not in a threshold, it was found by someone
+who had not seen the runs, before they ended, and it makes the comparison fail for every pair. The registered
+verdicts are not replaced. The corrected ones are set beside them, and the sentence that may be written says that
+they are corrected ones.
+
+**The corrected comparison** (`studies/d1338_stream/twin_stream_add.py`, committed with this entry, run once; no new
+organism run).
+- **S-C1 add, S-TWIN-PM add.** Comparisons 1 and 2 exactly as the registered tool already printed them (11.233's
+  `same_run.py`; the run's JSON), and the pacemaker reports compared again with the one field `file` left out, as
+  the wall seconds are left out of the run's JSON. All three must say "same".
+- **S-TWIN-AB.** As registered.
+- **S-C3 add.** The registered tool's comparisons 1 and 2 on B_pm against C_pm. The tool sees the inverted answer
+  only if at least one of them says DIFFERENT. The third comparison is not used.
+- **S-LINK, described, with no line** (the reviewer's suggestion; it costs nothing). O_pm is the code before the
+  change at 11.256's configuration. Its trained organism's digest and its five training arrays are set against
+  the stored smoke of the pacemaker test's own snapshot (`d1331/smoke/S_pm`, which 11.331's D-C1 showed bit for bit
+  11.256's). O_pm has a checkpoint at 3 and S_pm has none, so the checkpoint arrays and the law file are not
+  compared. It asks whether today's code at its defaults is still, bit for bit, the organism that the adoption's
+  scope names. Whichever way it comes out is said as found.
+
+**Four slips in 11.338, corrected here before the read** (both reviewers).
+- **480 turns, not 576.** At 4 back a sequence is a context, three fillers and a target: 96 sequences of 5 items.
+  The harness asserts the formula, which gives 480; my sentence "stops if the number of turns lived is not 576"
+  was false. I first saw 480 in a run's log at 16:43.
+- **"A life" is too wide.** Only the training presentations go through `live`. The evaluations at the checkpoint
+  and at the end stay calls from outside. So no line exercises the branch of `live` without an outcome, or uses the
+  third element of a turn's result.
+- **"Each turn of its clock" is too wide.** `live` is a loop over presentations. The pacemaker has no part in when
+  it asks, and in A_ab and B_ab there is no cycle at all. Read "each presentation".
+- **The departure from 11.333 costs more than I said.** `Turn` carries the outcome as a function answered at once
+  inside `learn_from_reward`, so the reward's timing is still fixed by construction. Because `live` only forwards
+  calls, the twin can fail only on the rewrite of the harness, never on anything inside the organism. And what
+  11.333 said step 1 buys, "the organism stops knowing about presentations", is not bought: `learn_from_reward` is
+  still the presentation.
+
+**What each outcome of the corrected read says.**
+- Every corrected line as asked: the training presentations of a life fed through `live` are, bit for bit, those
+  the harness makes by calling the organism once per item, with and without the pacemaker, on one short development
+  run with a checkpoint (4 back, 480 presentations); by a comparison corrected after its registered form failed for
+  a fault of the tool. Nothing about learning, depth or speed. It shows that the rewritten harness is faithful and
+  that the added lines are inert. It does not show that the organism has become a stream.
+- S-C1 add fails: the added lines changed the organism; they are taken out.
+- S-TWIN-PM add fails: the generator is not the loop under the pacemaker; the difference is found before anything
+  is built on `live`.
+- S-C3 add says the tool is blind: no twin is read, corrected or not.
+
+**What I expect.** Every corrected line as asked: 9 in 10. S-LINK the same: 3 in 4; several options were added to
+the organism since 11.256, each said to be inert at its default, and this would be the first check of all of them
+together.
+
+**Whose decision.** Starting step 1 was the lead's, under Michael's delegation of 19 November. In plain words: 11.333
+asked Michael which step comes first, no answer came in a day, and I took the default I had announced. That is an
+answer from silence, and they can strike it.
+
+Agents: two in one workflow (1 Opus, 1 Sonnet), 420,105 tokens, 20 minutes; their reading of 11.334 to 11.337 is
+taken up in the next entry.
