@@ -1,0 +1,57 @@
+   RE64_2301: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2301, cycle exact, pacemaker none: ok
+   RE64_2302: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2302, cycle exact, pacemaker none: ok
+   RE64_2303: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2303, cycle exact, pacemaker none: ok
+   RE64_2304: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2304, cycle exact, pacemaker none: ok
+   RP64_2301: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2301, cycle exact, pacemaker 64: ok
+   RP64_2302: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2302, cycle exact, pacemaker 64: ok
+   RP64_2303: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2303, cycle exact, pacemaker 64: ok
+   RP64_2304: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2304, cycle exact, pacemaker 64: ok
+D-C4 (the pacemaker's counts and the identities (a) to (e) on each pacemaker run):
+   RP64_2301: gap windows timed 266240; cycles completed 266240 + cut 0 + open 0 = 266240: ok
+   RP64_2301: the pacemaker has 64 units, noise True (asked 64, True): ok
+   RP64_2301: (a) begins = cycles + cut + open = trials = the trace's training presentations: 266240 + 0 + 0 = 266240  vs  trials 266240, trace presentations 266240: ok
+   RP64_2301: (b) cut = 0: cut 0  vs  0: ok
+   RP64_2301: (c) held.gap = held.race; held.recall = held.learn = 0: gap 21564, race 21564, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   RP64_2301: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 21564  vs  [140, 21564] (searches 266380, trials 266240, novelty_races 21424, resets 0): ok
+   RP64_2301: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 111  vs  245019 + 21332 - 266240 = 111: ok
+   RP64_2302: gap windows timed 266240; cycles completed 266240 + cut 0 + open 0 = 266240: ok
+   RP64_2302: the pacemaker has 64 units, noise True (asked 64, True): ok
+   RP64_2302: (a) begins = cycles + cut + open = trials = the trace's training presentations: 266240 + 0 + 0 = 266240  vs  trials 266240, trace presentations 266240: ok
+   RP64_2302: (b) cut = 0: cut 0  vs  0: ok
+   RP64_2302: (c) held.gap = held.race; held.recall = held.learn = 0: gap 17047, race 17047, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   RP64_2302: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 17047  vs  [209, 17047] (searches 266449, trials 266240, novelty_races 16838, resets 0): ok
+   RP64_2302: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 172  vs  249683 + 16729 - 266240 = 172: ok
+   RP64_2303: gap windows timed 266240; cycles completed 266240 + cut 0 + open 0 = 266240: ok
+   RP64_2303: the pacemaker has 64 units, noise True (asked 64, True): ok
+   RP64_2303: (a) begins = cycles + cut + open = trials = the trace's training presentations: 266240 + 0 + 0 = 266240  vs  trials 266240, trace presentations 266240: ok
+   RP64_2303: (b) cut = 0: cut 0  vs  0: ok
+   RP64_2303: (c) held.gap = held.race; held.recall = held.learn = 0: gap 29732, race 29732, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   RP64_2303: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 29732  vs  [154, 29732] (searches 266394, trials 266240, novelty_races 29578, resets 0): ok
+   RP64_2303: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 138  vs  236875 + 29503 - 266240 = 138: ok
+   RP64_2304: gap windows timed 266240; cycles completed 266240 + cut 0 + open 0 = 266240: ok
+   RP64_2304: the pacemaker has 64 units, noise True (asked 64, True): ok
+   RP64_2304: (a) begins = cycles + cut + open = trials = the trace's training presentations: 266240 + 0 + 0 = 266240  vs  trials 266240, trace presentations 266240: ok
+   RP64_2304: (b) cut = 0: cut 0  vs  0: ok
+   RP64_2304: (c) held.gap = held.race; held.recall = held.learn = 0: gap 27524, race 27524, recall 0, learn 0  vs  gap = race; recall 0; learn 0: ok
+   RP64_2304: (d) searches - trials <= held.race <= searches - trials + novelty_races + resets: held.race 27524  vs  [156, 27524] (searches 266396, trials 266240, novelty_races 27368, resets 0): ok
+   RP64_2304: (e) held.tune = tune_runs + cycle_idle_tunes - trials: held.tune 126  vs  239096 + 27270 - 266240 = 126: ok
+controls: HOLD
+VALID at 256: RE64_2301 ok (slots 67, nulls 0.245), RE64_2302 ok (slots 78, nulls 0.260), RE64_2303 ok (slots 80, nulls 0.237), RE64_2304 ok (slots 78, nulls 0.281), RP64_2301 ok (slots 74, nulls 0.258), RP64_2302 ok (slots 85, nulls 0.255), RP64_2303 ok (slots 72, nulls 0.245), RP64_2304 ok (slots 82, nulls 0.242): HOLDS
+H-BOUND: HOLDS
+accuracy by checkpoint:
+   RE64_2301: 120 0.953  192 0.982  256 0.977
+   RE64_2302: 120 0.906  192 0.971  256 0.977
+   RE64_2303: 120 0.818  192 0.971  256 0.974
+   RE64_2304: 120 0.956  192 0.979  256 0.964
+   RP64_2301: 120 0.948  192 0.984  256 0.984
+   RP64_2302: 120 0.898  192 0.966  256 0.977
+   RP64_2303: 120 0.961  192 0.966  256 0.971
+   RP64_2304: 120 0.951  192 0.977  256 0.987
+   at 120: pacemaker 0.939, exact 0.908, difference +0.031 (no line)
+   at 192: pacemaker 0.973, exact 0.976, difference -0.003 (no line)
+   at 256: pacemaker 0.980, exact 0.973, difference +0.007 (asked at least -0.05)
+   D-LEARN HOLDS
+D-HOLD (accuracy at 256 minus at 192, asked at least -0.03 on each pacemaker run): RP64_2301 +0.000, RP64_2302 +0.010, RP64_2303 +0.005, RP64_2304 +0.010: HOLDS
+paired differences at 256, pacemaker minus exact, seed by seed (no line): 2301 +0.008, 2302 +0.000, 2303 -0.003, 2304 +0.023; mean +0.007, standard error 0.006
+verdicts: VALID HOLDS; H-BOUND HOLDS; D-LEARN HOLDS; D-HOLD HOLDS
+The test HOLDS: every line holds.

@@ -36291,3 +36291,88 @@ decaying trace, the model is wrong for it, and the first place to look is the pu
 
 **Owed.** Integration with `SlavedTimes` when the machine is free (a build, the views, the gate); an atlas row.
 Cost: no agents; five single-file compiles on one thread.
+
+
+## 11.336 THE PACEMAKER AT 64 BACK, READ (16:00, 2026-11-20; the registered test of 11.331 under the reading rules of 11.332; judged once): every control and line holds and the sentence keyed HOLDS applies: on four fresh seeds the pacemaker stood at +0.007 from the exact cycle at 256 per combination, a cost up to 0.007 not excluded; no gain is claimed
+
+**What ran.** Eight runs: seeds 2301 to 2304, the arms RE64 (the exact cycle) and RP64 (the pacemaker, 64 units),
+64 back, 256 per combination, checkpoints at 120 and 192. The driver's last line, "11.331 done", came at 15:55 on
+20 November. Each run took 20.4 to 21.8 hours, not the 15 to 16 that 11.332 gave: eight organism workers at once
+leave the machine no idle core (each uses about 1.1). The judge was run once (`judge_1331.py lines`, snapshot
+cdf4336e9) and then the added judge once (`judge_1331_add.py`, snapshot 0f26e5716). Their outputs are in
+`studies/d1331_pm_depth64/read/`. I read no accuracy before the judge.
+
+**Controls.** D-C0 to D-C3 (the driver's verdict files) and D-C4 (in the judge) hold. R-DRIVER holds. R-ACTIVE
+holds: on every pacemaker run each window's mean length is within 0.06% of as built (asked: 1%) and its coefficient
+of variation is 1.014 to 1.020 of 11.236's formula (asked: 0.95 to 1.08). R-FLOOR holds: the exact arm's mean at
+256 is 0.973 (asked: at least 0.95) and no exact run rose by more than 0.005 from 192 to 256 (asked: at most 0.03).
+
+**Lines.**
+
+| line | asked | found | verdict |
+|---|---|---|---|
+| VALID | each run valid at 256 (slots at most 120, nulls at most 0.35) | slots 67 to 85, nulls 0.237 to 0.281 | HOLDS |
+| H-BOUND | the largest answer column at most 2 at every checkpoint, and the bound acted | the judge prints the verdict only | HOLDS |
+| **D-LEARN** | the pacemaker's mean at 256 not below the exact cycle's by more than 0.05 | 0.980 against 0.973: +0.007 | HOLDS |
+| D-HOLD | each pacemaker run at 256 at least its value at 192 minus 0.03 | +0.000, +0.010, +0.005, +0.010 | HOLDS |
+
+**Accuracy by checkpoint** (printed by the judge; only the last column carries a line).
+
+| run | 120 | 192 | 256 |
+|---|---|---|---|
+| RE64 2301 | 0.953 | 0.982 | 0.977 |
+| RE64 2302 | 0.906 | 0.971 | 0.977 |
+| RE64 2303 | 0.818 | 0.971 | 0.974 |
+| RE64 2304 | 0.956 | 0.979 | 0.964 |
+| RP64 2301 | 0.948 | 0.984 | 0.984 |
+| RP64 2302 | 0.898 | 0.966 | 0.977 |
+| RP64 2303 | 0.961 | 0.966 | 0.971 |
+| RP64 2304 | 0.951 | 0.977 | 0.987 |
+| pacemaker minus exact, means | +0.031 | -0.003 | +0.007 |
+
+Paired differences at 256, pacemaker minus exact, seed by seed: +0.008, +0.000, -0.003, +0.023; mean +0.007,
+standard error 0.006; none of the four below -0.05. One-sided at 95% with three degrees of freedom, a cost up to
+0.007 is not excluded.
+
+**The sentence (key HOLDS in 11.332's table; the added judge names the key).** On four fresh seeds the organism of
+11.256 under the pacemaker stood at +0.007 from the exact cycle at 64 back and 256 per combination; a cost up to
+0.007 is not excluded. The scope of the lead's adoption then adds "64 back on four fresh seeds". Not the lever
+organism; 128 back untested.
+
+The pacemaker's mean is the higher one by 0.007, about one standard error. No gain is claimed: the key AHEAD would
+need more than 0.05, and even AHEAD claims none.
+
+**What I expected in 11.331: seven hits, one miss.**
+- Hits: D-LEARN holds (4 in 5); the exact arm's mean at 256 at least 0.95 (3 in 4; 0.973); the pacemaker's at least
+  0.93 (2 in 3; 0.980); VALID on all eight (9 in 10); H-BOUND (9 in 10); D-HOLD (4 in 5); D-C1 (19 in 20).
+- **Miss: the difference of the means at 120.** I gave 2 in 3 to a value between -0.20 and -0.03, from the slowing
+  seen in mid-training at 32 back (-0.143 at 48, -0.057 at 96; 11.267). It came out at +0.031. Seed by seed at 120
+  the differences (from the printed values) are -0.005, -0.008, +0.143 and -0.005: three pairs stand together and
+  one pair carries the mean,
+  seed 2303, whose exact run stood at 0.818. This is described, not judged (no line at 120). The test has no
+  checkpoint before 120, so it does not say whether the slowing of 11.267 exists at 64 back; it says that at 120
+  the two arms stood within a hundredth of each other on three seeds of four.
+
+**What this read does not say** (11.332's limits, and what the numbers add).
+- Both arms stand near the ceiling at 256 (0.964 to 0.987). The line compares arrival. A ceiling presses
+  differences together, so "a cost up to 0.007" is a statement about where the runs stood at 256 and not about how
+  fast they got there. The bound also rests on four paired differences being treated as normal.
+- The organism is 11.256's: without the key lever, which is the default configuration since 11.268. The lever
+  organism has never been run under the pacemaker.
+- No certificate was measured on a pacemaker organism. 128 back is untested under the pacemaker.
+- The excess of context homes inside a target's family (11.267, 11.280; post hoc counts) was not looked at here.
+  The judge prints slots only: 67, 78, 80, 78 on the exact runs and 74, 85, 72, 82 on the pacemaker's, all valid.
+  That look is still owed its own registration before depth work builds on the pacemaker.
+
+**The scope of the adoption after this read.** The decision is the lead's, taken under Michael's delegation of 19
+November, and they can strike it. The pacemaker (64 units, noise on) is the clock for continuous-operation work on
+FCXP0KS without the lever, cycle "exact": tested at 32 back and on the Gate on development seeds (11.267); at
+K = 32 on four fresh seeds under 11.274's after-the-fact measure (11.280); and now at 64 back on four fresh seeds
+to 256 per combination. These eight runs are also the depth reference for steps 5 and 6 of 11.205 (11.332 D).
+
+**Owed.** One adversary reads this entry together with 11.334, 11.335 and the read of the side-192 continuation
+when it exists. Until that review nothing more is drawn from these runs than the sentence above.
+
+**Also done.** The Python run postponed in 11.331 (the side-192 band of 11.329, stream 401, planted 85) was started
+again at 15:59 from its settled state, its list unchanged (`foundation-runs/d1329/departures.log`). It takes about
+twenty hours on one core and is comparable with the kernel's first leg only.

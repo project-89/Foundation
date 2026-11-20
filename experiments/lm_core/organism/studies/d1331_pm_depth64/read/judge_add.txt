@@ -1,0 +1,11 @@
+R-DRIVER: dc0.txt ok, dc2.txt ok, dc1.txt ok, dc3.txt ok, run_1331.log ok: HOLDS
+   RP64_2301: realized coefficient of variation over the formula's (mean length off as-built): gap 1.019 (-0.0002); race 1.019 (+0.0002); race, recorded end 1.015 (-0.0000); tune 1.014 (-0.0002); recall 1.017 (+0.0001); recall, recorded end 1.016 (+0.0000); learn 1.016 (-0.0001); learn, recorded end 1.017 (-0.0002); cycle 1.016 (-0.0000)
+   RP64_2302: realized coefficient of variation over the formula's (mean length off as-built): gap 1.017 (+0.0001); race 1.016 (+0.0001); race, recorded end 1.017 (-0.0000); tune 1.017 (-0.0002); recall 1.015 (-0.0002); recall, recorded end 1.018 (-0.0003); learn 1.018 (-0.0000); learn, recorded end 1.016 (+0.0004); cycle 1.016 (-0.0000)
+   RP64_2303: realized coefficient of variation over the formula's (mean length off as-built): gap 1.016 (+0.0006); race 1.018 (+0.0002); race, recorded end 1.016 (+0.0003); tune 1.015 (+0.0004); recall 1.017 (-0.0000); recall, recorded end 1.017 (+0.0001); learn 1.016 (-0.0000); learn, recorded end 1.016 (-0.0004); cycle 1.017 (+0.0001)
+   RP64_2304: realized coefficient of variation over the formula's (mean length off as-built): gap 1.019 (-0.0002); race 1.016 (-0.0001); race, recorded end 1.018 (+0.0001); tune 1.016 (-0.0005); recall 1.018 (-0.0000); recall, recorded end 1.020 (+0.0002); learn 1.017 (+0.0000); learn, recorded end 1.019 (+0.0001); cycle 1.018 (-0.0000)
+R-ACTIVE: HOLDS
+R-FLOOR: exact mean at 256 0.973 (asked at least 0.95); exact runs' change from 192 to 256: RE64_2301 -0.005, RE64_2302 +0.005, RE64_2303 +0.003, RE64_2304 -0.016 (asked at most +0.03): HOLDS
+pacemaker runs' change from 192 to 256: RP64_2301 +0.000, RP64_2302 +0.010, RP64_2303 +0.005, RP64_2304 +0.010
+paired differences at 256: 2301 +0.008, 2302 +0.000, 2303 -0.003, 2304 +0.023; mean +0.007, standard error 0.006; a cost up to 0.007 is not excluded (one-sided 95%, three degrees of freedom); paired differences below -0.05: 0 of 4
+difference of the means at 256: +0.007; D-LEARN holds; D-HOLD holds; VALID and H-BOUND on the exact runs hold, on the pacemaker runs hold
+the sentence of 11.332 that applies: HOLDS
