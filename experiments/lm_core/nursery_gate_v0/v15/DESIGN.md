@@ -36214,3 +36214,80 @@ four body points end between 1.250 and 1.265: 7 in 10. (7) N-C0 and N-C1 hold: 1
 **Not done.** The Python run (stream 401, planted 85, 4,800 learning times, about twenty hours) stays postponed
 until 11.331's batch has ended. It can then be set beside the kernel's first leg only; a Python continuation would
 be twenty hours more and is not planned. No third kernel leg without a new entry. Nothing here is a verdict.
+
+## 11.335 THE TRACE AGAINST THE ITEMS IN FLIGHT: THE DERIVATION THAT STEP 3 OF 11.333 ASKS FOR (19:09, 2026-11-19; Lean, compiled, not yet integrated; a numpy toy; nothing of the organism is run): a trace that only decays cannot address a late reward on one pulse; over many pulses the share that lands on the rewarded slot is at most m^m/(m+1)^(m+1), reached only when the trace lasts 2T/log((m+1)/m), about twice the delay
+
+**Why.** 11.333's step 3 (reward as a pulse that may come a later cycle) "needs its derivation first: how long a
+trace must last against how many items are in flight". The machine is at its cap, so this is the piece of
+continuous-operation work that could be done tonight: mathematics, checked by the Lean kernel on one thread. It is
+groundwork for a step Michael has not yet chosen; nothing is built.
+
+**What existed.** `StreamAddress` (11.205 step 5) treats a pulse that arrives while its own item is the newest
+one. Every other lit slot is then older, and a threshold, or a short trace, keeps them out: an exact address
+exists while the delay's jitter is under one cycle. It does not cover a pulse that arrives after further items
+have been lit. Their slots are younger than the rewarded one.
+
+**The model.** Items come one per cycle. A lit slot's trace falls by the factor q from one item to the next
+(q = e^(-T/tau) for StreamAddress's exponential trace). The pulse for an item arrives when m further items have
+been lit: m items are in flight. The slot lit j items before the newest then has weight q^j, and the rewarded slot
+sits at j = m.
+
+**What is proven** (`TraceInFlight.lean`, 343 lines, namespace `Foundation.Rung0.TraceInFlight`; it compiles
+against the integration tree with no warning; its theorems rest on the three standard axioms only; kept at
+`foundation-runs/research_2026-11-19/lean_pending/` until the machine is free for a build).
+- One pulse, by threshold (`younger_addressed`): if the rewarded slot is above the threshold, so is every newer
+  slot. A threshold cannot skip the items in flight.
+- One pulse, by share (`targetShare_le`): with credit in proportion to the traces, the rewarded slot gets at most
+  1/(m+1), whatever the trace's lifetime. A longer trace only evens the shares out.
+- Many pulses (`power_hasSum`, `powerShare_eq`): the squared weight of the rewarded slot's own pulse over the
+  summed squared weights of all the pulses that slot receives is x^m (1 - x), with x = q^2.
+- The bound (`gain_le_best`, `gain_best`, `gain_lt_best`): for x >= 0, x^m (1 - x) <= m^m/(m+1)^(m+1), with
+  equality at x = m/(m+1) and nowhere else.
+- The lifetime (`best_ratio_iff`, `best_lifetime_bounds`): for m >= 1 that point is tau = 2T/log((m+1)/m), and
+  it lies between 2m and 2(m+1) cycles.
+- The price (`best_bounds`): the best share lies between 1/(e(m+1)) and 1/(m+1). `best_one` = 1/4,
+  `best_two` = 4/27.
+
+**The step that is not in the Lean.** That the share of squared weights is what sets the speed of learning is a
+modelling step: one pulse per item, written into every slot in proportion to its weight; pulses that, once their
+mean is taken off, are uncorrelated from item to item and of one variance. Then the slot's own pulse is the signal
+and the others are noise whose variances add. A numpy toy (`studies/d1335_inflight/toy_inflight.py`, 400,000
+items, one seed) measures the squared correlation of what a slot receives with its own pulse: it agrees with
+q^(2m)(1 - q^2) to 0.003 over the grid, with its largest value at the grid point next to the law's q for m = 1, 2,
+3 and 5. The toy checks the bookkeeping. It is the same model, so it is not evidence about the organism.
+
+**In the organism's units** (a cycle is 3,500 steps).
+
+| items in flight | best decay per cycle | best lifetime | best share | occurrences needed, against a reward at once |
+|---|---|---|---|---|
+| 0 (StreamAddress's case) | as short as the address allows | under one cycle | 1 | 1 |
+| 1 | 0.707 | 2.89 cycles, about 10,100 steps | 1/4 | 4 times |
+| 2 | 0.816 | 4.93 cycles, about 17,300 steps | 4/27 | 6.75 times |
+| 3 | 0.866 | 6.95 cycles, about 24,300 steps | 27/256 | 9.5 times |
+
+The last column is the reading, and it holds only under the modelling step: learning from a reward that comes m
+cycles late, by a trace that only decays, should need about e(m+1) times as many rewarded occurrences at large m.
+
+**What it says for step 3, and what it does not.**
+- A reward inside its own cycle costs nothing and needs no new mechanism: StreamAddress's exact address. A world
+  that answers up to about a third of a cycle late is covered by 11.205's numbers.
+- A reward one cycle late, carried by a decaying trace alone, costs a factor of four in the model, and the trace
+  has one best lifetime with no free number in it: 2T/log 2. The lifetime is set by the delay. This is the kind
+  of statement Michael asks for: a mechanism with no dial.
+- The bound is for a trace that only decays and is not used up. Three mechanisms are outside it and could do
+  better, and each would have to be named and tested as a mechanism: the world shows the cue again with the reward
+  (the recall relights the slot and the case is m = 0 again); tags that their pulses use up in order (the oldest
+  unused tag is then the address); a trace that first rises and then falls, with its peak at the delay.
+- Not shown: that the organism's write is trace times pulse (it is not: learning windows, once-used tags, family
+  credit); slots relit before their pulse; pulses correlated between neighbouring items, which a context task has.
+- No novelty is claimed. Credit for a late reward by a decaying trace is textbook reinforcement learning (the
+  distal reward problem), and the maximum of x^m (1 - x) is elementary. What is new here is only that it is
+  stated and checked in this stream's own units, before the step is built.
+
+**A prediction to register when step 3 exists, not now.** With a reward m cycles late and a trace that only
+decays, learning speed against the trace's lifetime has its peak near 2T/log((m+1)/m), and the peak falls with m as
+m^m/(m+1)^(m+1). If the organism learns a one-cycle-late reward at more than a quarter of its speed with a
+decaying trace, the model is wrong for it, and the first place to look is the pulses' independence.
+
+**Owed.** Integration with `SlavedTimes` when the machine is free (a build, the views, the gate); an atlas row.
+Cost: no agents; four single-file compiles on one thread.
