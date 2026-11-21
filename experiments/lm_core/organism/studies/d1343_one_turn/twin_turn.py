@@ -22,7 +22,10 @@ Lines (the same-run comparisons are studies/d1233_keylever/same_run.py, run as a
            turn_extra = the further windows the pacemaker timed (gap, race, tune, learn ", extra"); turn_over = the
            windows it held; turn_fills = the "fill" windows; further gaps (timed + held) = further races (timed + held)
            and they lie in [searches - trials, searches - trials + novelty_races + resets]; further tuning windows
-           (timed + held) = tune_runs + cycle_idle_tunes - trials."""
+           (timed + held) = tune_runs + cycle_idle_tunes - trials; the races, tuning windows and recalls the
+           pacemaker timed are one per item, and the whole learning runs two per item whose turn was not ended by a
+           fill; the trajectory's age in steps = the steps the pacemaker timed + the held windows at their as-built
+           lengths (11.345)."""
 import json
 import os
 import subprocess
@@ -116,7 +119,11 @@ checks = [("cycles = trials = items", rep["cycles"] == trials == len(I["T"]["ela
           ("turn_over = held windows", tn["turn_over"] == sum(rep["held"].values())),
           ("turn_fills = fill windows", tn["turn_fills"] == ln("fill")),
           ("further gaps = further races, in the searches' bounds", gaps == races and lo <= races <= hi),
-          ("further tuning windows", tunes == st["tune_runs"] + st["cycle_idle_tunes"] - trials)]
+          ("further tuning windows", tunes == st["tune_runs"] + st["cycle_idle_tunes"] - trials),
+          ("races, tuning windows, recalls: one per item", ln("race") == ln("tune") == ln("recall") == trials),
+          ("whole learning runs: two per item not ended by a fill", ln("learn") == 2 * (trials - tn["turn_fills"])),
+          ("age in steps = timed + held", abs(j["elapsed"] / j["dt"] - (j["timed_steps"] + sum(
+              v * j["as_built"][k.split(",")[0]] for k, v in rep["held"].items()))) < 0.5)]
 say("T-COUNT", all(c[1] for c in checks), f"trials {trials}, cycles {rep['cycles']}, cut {rep['cut']}, turn {tn}, held {rep['held']}, "
     f"further gaps {gaps}, races {races} in [{lo}, {hi}], tuning windows {tunes}; "
     + "; ".join(f"{k} {'ok' if v else 'FAIL'}" for k, v in checks))

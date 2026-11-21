@@ -8,8 +8,10 @@ smoke   O-C3: S64_t (the arm at 64 back, 2 per combination) completed with its t
 lines   Controls. Every output of the four RT64 runs exists with exactly the checkpoints 120, 192, 256; each records
         depth 64, 256 per combination, its seed, cycle "exact", pacemaker 64 with its noise, one_turn, noise tag 0.
         Each stored reference run records the same without one_turn. O-C4: the turn's counts hold on every RT64 run
-        (turn_counts below). O-C5: each RT64 run and its stored reference are the same life until the first further
-        window: the items before it went to the same homes. If a control fails no line is read.
+        (turn_counts below; 11.345 adds: races, tuning windows and recalls timed once per item, whole learning runs
+        twice per item not ended by a fill, and the trajectory's age in steps = the steps the pacemaker timed + the
+        held windows at their as-built lengths). O-C5: on the items before the first further window (a handful) each
+        RT64 run went to the same homes as its stored reference. If a control fails no line is read.
         VALID    every RT64 run valid at 256 by the ladder's rule.
         H-BOUND  on every RT64 run the largest answer column is at most 2 at every checkpoint, and the bound acted.
         O-LEARN  the four RT64 runs' mean accuracy at 256 is not below the four stored runs' mean by more than 0.05.
@@ -19,7 +21,8 @@ lines   Controls. Every output of the four RT64 runs exists with exactly the che
         Printed, no line: accuracy by checkpoint, run by run, both arms; the difference of the means at 120 and 192;
         the four paired differences at 256 (same seed), their mean, their standard error and the one-sided 95% bound
         (3 degrees of freedom); the stored runs' held windows per 1,000 items; items with a further window; the
-        turn's counters; slots in use and nulls; wall time."""
+        turn's counters; the held windows by stretch of the life and the held time as a share of all steps (11.345);
+        slots in use and nulls; wall time."""
 import json
 import os
 import sys
@@ -64,11 +67,19 @@ def turn_counts(path, items, out):
               ("turn_over = windows held", tn["turn_over"] == sum(rep["held"].values())),
               ("turn_fills = fill windows", tn["turn_fills"] == ln("fill")),
               ("further gaps = further races, within the searches' bounds", gaps == races and lo <= races <= hi),
-              ("further tuning windows = tune_runs + idle tunes - trials", tunes == st["tune_runs"] + st["cycle_idle_tunes"] - trials)]
+              ("further tuning windows = tune_runs + idle tunes - trials", tunes == st["tune_runs"] + st["cycle_idle_tunes"] - trials),
+              ("races, tuning windows, recalls: one per item", ln("race") == ln("tune") == ln("recall") == trials),
+              ("whole learning runs: two per item not ended by a fill", ln("learn") == 2 * (trials - tn["turn_fills"])),
+              ("age in steps = timed + held", abs(j["elapsed"] / j["dt"] - (j["timed_steps"] + held_steps(j))) < 0.5)]
     out.append(f"   {name}: trials {trials}, cycles {rep['cycles']}, cut {rep['cut']}, floored {rep['floored']}, turn {tn}, held {rep['held']}, "
                f"further gaps {gaps}, races {races} in [{lo}, {hi}], tuning windows {tunes}: "
                + "; ".join(f"{k} {'ok' if v else 'FAIL'}" for k, v in checks))
     return all(v for _, v in checks)
+
+
+def held_steps(j):
+    """The as-built steps of the windows during which the clock stood still, from a turn report."""
+    return sum(v * j["as_built"][k.split(",")[0]] for k, v in j["report"]["held"].items())
 
 
 def settings(path, law_path, seed, per, one_turn):
@@ -173,6 +184,18 @@ def lines(d):
           + ", ".join(f"{s} {v[0]:.3f} (stored run {v[1]:.1f})" for s, v in rate.items()) + f": {'HOLDS' if res['O-CLOCK'] else 'FAILS'}")
     print("the turn's counters, and the share of items with a further window (no line): "
           + "; ".join(f"{s} {v[2]}, share {v[3]:.4f}" for s, v in rate.items()))
+    per_item = DEPTH + 1
+    edges = [0, 2080] + [16 * p * per_item for p in CKS]      # the smoke's length, then each checkpoint, in items
+    names = ["first 2,080 items", "from there to 120", "120 to 192", "192 to 256"]
+    print("windows during which the clock stood still, per 1,000 items, by stretch of the life (no line):")
+    for s in SEEDS:
+        ov = np.concatenate([[0], items[f"RT64_{s}"]["over"]])
+        print(f"   {s}: " + "; ".join(f"{nm} {1000.0 * (ov[min(b, len(ov) - 1)] - ov[a]) / (b - a):.3f}" for nm, a, b in zip(names, edges, edges[1:])))
+    print("held time as a share of all steps (no line): " + ", ".join(
+        "%d %.4f%% (stored run %.2f%%)" % (s, 100.0 * hs / (tj["timed_steps"] + hs), 100.0 * ps / (pc + ps))
+        for s, tj, hs, ps, pc in ((s, tj, held_steps(tj), sum(pj["report"]["held"].get(k, 0) * w for k, w in (("gap", 100), ("race", 800), ("tune", 200), ("learn", 800))),
+                                   pj["report"]["lengths"]["cycle"]["n"] * pj["report"]["lengths"]["cycle"]["mean"])
+                                  for s, tj, pj in ((s, json.load(open(f"{runs}/RT64_{s}.turn.json")), json.load(open(f"{REF}/RP64_{s}.pm.json"))) for s in SEEDS))))
     pd = np.array([j56.acc(L[f"RT64_{s}"][PER]) - j56.acc(L[f"RP64_{s}"][PER]) for s in SEEDS])
     se = pd.std(ddof=1) / np.sqrt(len(pd))
     print(f"paired differences at {PER}, one turn minus stored pacemaker, seed by seed (no line): " + ", ".join(f"{s} {v:+.3f}" for s, v in zip(SEEDS, pd))

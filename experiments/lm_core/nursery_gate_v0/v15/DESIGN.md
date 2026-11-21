@@ -37006,3 +37006,97 @@ machine-days (the proposer's figure, not checked).
 
 **Agents today, so far.** Three in this workflow (1 Sonnet, 2 Opus), 1,076,282 tokens; two more are reviewing
 11.343 before its launch.
+
+## 11.345 THE REVIEW OF 11.343 BEFORE ITS LAUNCH, AND WHAT IT CHANGES (12:14, 2026-11-21; no run of the test exists; the runs are made from the snapshot of the commit that carries this entry): no fault found in the code or the tools; the title and the keyed sentence said more than the option does; one control was weaker than I wrote, and a stronger one is added
+
+**Who.** Two agents in one workflow, before anything was launched: an Opus adversary on the code, the judge, the
+driver and the design, and a Sonnet checker on every number and on the static facts (474,647 tokens; their files
+are kept in `foundation-runs/research_2026-11-21/review343/`). I read both reports and checked what I take from
+them. 11.343 is not edited; this entry says what replaces which part of it.
+
+**What they found right.** The code with the option off is the code before the change, by reading all 83 changed
+lines and by the twin. `timed` gives the same thresholds, floors and order as `window` for the cycle's own windows.
+The accounting is complete for this configuration: on the development runs the trajectory's age in steps equals the
+steps the pacemaker timed plus the held windows at their as-built lengths, exactly. The checker found 31 numbers of
+11.343 right and none wrong, and its passive re-run of the twin tool gave my output line for line.
+
+**1. The title and the keyed sentence (the adversary's first must-fix; it is right).** "Every item one turn of the
+clock" is already true of the stored arm in the sense the pacemaker counts: one cycle per item on all four runs
+(11.331's D-C4), as 11.333's own title says. What the option changes is that the further windows are timed inside
+the item's turn, so the clock runs through them and the item lasts one turn of time. And where a window does not fit
+the item is not one turn either: a home born through a novelty race and rewarded on that item now lasts 2,800 +
+1,600 held + 700 of fill = 5,100 steps, where as built it lasted 4,400. The first keyed sentence of 11.343 is
+replaced by: "On the four seeds of 11.331, with the further windows timed inside each item's turn (`one_turn`), the
+organism of 11.256 stood at D from the stored pacemaker runs at 64 back and 256 per combination; a cost up to B is
+not excluded. The clock stood still during X to Y windows per 1,000 items (U of all steps), where as built it stood
+still during 129 to 224 (1.6% to 2.8% of the steps)." With it always, beside what 11.343 lists: the reference arm
+ran on the code of snapshot 2573cde09, eight runs at once, and not beside this arm; the tie between the two codes
+is item 2 below; O-LEARN's tolerance of 0.05 is about eight times the paired standard error 11.336 measured, so it
+can hardly fail at the ceiling and the bound B is the number that carries information (in errors, 0.05 would let
+2.0% become 7.0%).
+
+**2. O-C5 is a weak tie, and O-C6 is added (the second must-fix).** In the 64-back development smoke of this arm
+the first further window falls on item 6. So O-C5 compares the homes of a handful of items of 266,240, and homes,
+not states. It stays, said as that. The bit-for-bit tie between the stored arm's code and this code was one
+480-item run at 4 back (T-C1). Added, O-C6: 11.331's own stored 64-back smoke (`d1331/smoke/S64_pm`: seed 105, 64
+back, 2 per combination, the pacemaker arm as adopted, the rung's smoke probe) is run again from this snapshot at
+its defaults and must be the stored run bit for bit (`same_run.py`): 2,080 items at 64 back under the pacemaker.
+
+**3. O-C4 and T-COUNT gain three identities.** Under one_turn the pacemaker's own check that no window was skipped
+cannot fire, and the fill would absorb a missing window silently. Added: the races, tuning windows and recalls the
+pacemaker timed are one per item; the whole learning runs are two per item whose turn was not ended by a fill; the
+trajectory's age in steps equals the steps the pacemaker timed plus the held windows at their as-built lengths.
+`turn_report.py` now writes the age, the step and the timed steps for it.
+
+**4. The driver.** It clears `TURN_EVAL_PER_COMBO` and `PROBE_FINAL_PKL` at its start. On a restart it writes a
+finished run's missing report where 11.343's driver would have asked for the run to be moved away, and it refuses
+to start while a run of an earlier start is alive. Its count of workers is 11.331's whole pattern again, with the
+new runners added. A run that crashes is run again from scratch with its own seed; the runs are deterministic, so
+this is not a re-seed.
+
+**5. The judge prints more, with no line.** The windows during which the clock stood still by stretch of the life
+(the first 2,080 items, from there to 120, 120 to 192, 192 to 256) and the held time as a share of all steps
+(stored runs: 2.04%, 1.62%, 2.79%, 2.59%).
+
+**6. Wordings of 11.343 that were wider than the code or the record.**
+- Michael's message is of 21 November, and in full: "Let's do 1. And I feel like that open law is still taunting at
+  us to close it." "1" was the first item of the list in my report to them (the extra race's slot, then the late
+  reward), not 11.333's numbering. The second sentence is taken up in 11.344.
+- "These are the two cases this configuration has": they are the cases the stored lives' counters show. A third
+  route gives the same sum (the checker's): a home born through a novelty race that fails on its item and searches
+  after the outcome. A split search, never taken in the stored lives (`context_splits` 0 on all four), would add
+  others. The rule covers any window that asks the clock; the beat, a replay, `read_on_register` and the Gate's
+  delay never ask it and stay outside.
+- "An item on which no register is accepted writes nothing": it writes no coupling and no confidence. The filing's
+  use records and the cue-heard times are still stamped, with the trajectory's age.
+- "Nothing else changes ... what is written": the rules of writing do not change. The values do, since every time
+  stamp and leak now sees 35 time units in place of 44 on these items. The bells ring 28 time units on a novelty
+  item in both organisms; the premise of the per-turn constants (19 of 35) is off on these items either way.
+- "Always a home already filed" (the last tenth of RP64_2301): 47 homes, all in use before; one presentation went
+  to a register that is not in the run's final list of memories.
+- "The judge was run on stand-ins": the stand-ins I had left gave "not read" (my loop had overwritten them with its
+  last variant). The adversary's own stand-ins took the judge to "HOLDS"; mine are now kept, with the amended
+  judge's output, in `foundation-scratch/turn_dev/dry2` (same against same: every line holds, difference 0.000;
+  three held windows per 1,000: O-CLOCK fails).
+
+**7. O-CLOCK's expectation, sharpened before any run, and what the limit rests on.** From the stored counts the
+windows that do not fit are bounded: searches after the outcome that went to a novelty race (73, 90, 56, 78: the
+novelty races less the items with nothing accepted and the homes born) plus two learning runs for each home born
+through a novelty race (38, 38, 38, 40): at most 0.42, 0.48, 0.35 and 0.44 per 1,000 items, and at most 0.08 more
+for the third route. I now expect 0.2 to 0.6 on every run: 3 in 4. The limit of 2 per 1,000 was set after seeing
+these seeds' stored counts, and stands four to six times above that bound. Early in a life the rate is far higher,
+because homes are being born: 27 per 1,000 in the development twin (13 windows in 480 items at 4 back), 21 without
+a pacemaker, and 4.3 in the 64-back smoke, where 7 of the 9 fell in the first 64 items (the adversary wrote 8 in
+the first 63; I counted). The whole-life average dilutes this about a hundredfold, which is why the judge now
+prints the stretches.
+
+**8. Added to "what it cannot show".** The Gate is not exercised: under `gate.observe` an item with nothing
+accepted leaves its turn unfinished and the next item counts a cut, as built. Carrying one_turn forward needs the
+Gate's rungs. And the runs' own logs print the checkpoints' accuracies; "the driver prints no accuracy" rests on my
+not opening the RT64 logs before the judge has run, and I will not.
+
+**Seen after these changes, on the development outputs (passive tools only).** The twin tool with the added
+identities ends "T-TWINS HOLD"; the smoke's check ends "O-C3 HOLDS"; the amended judge on the stand-ins behaves as
+above. The registered driver makes all of these again from the snapshot.
+
+**Agents today.** Five in three workflows (2 Sonnet, 3 Opus), 1,550,929 tokens.

@@ -984,7 +984,9 @@ BOOST_SCOPES = ("lit", "own")
 #   cycle. `pacemaker_noise` False: the cluster runs without noise, every window keeps its as-built length, and the
 #   organism equals cycle "exact" bit for bit (the twin). The counts and the realized lengths are in
 #   organism._pacemaker.report().
-# `one_turn` (11.343; False as built; needs cycle "exact"): EVERY ITEM IS ONE TURN OF THE CLOCK. As built an item
+# `one_turn` (11.343, 11.345; False as built; needs cycle "exact"): THE FURTHER WINDOWS ARE TIMED INSIDE THE ITEM'S
+#   TURN. (As built every item is already one cycle of the clock; what differs is the time the item lasts and whether
+#   the clock stands still.) As built an item
 #   that needs a further window (the novelty race and its gap; a search after the outcome, and its tuning window) runs
 #   it on top of the cycle: the item lasts longer than the cycle its constants are derived from, and with a pacemaker
 #   the clock stands still meanwhile. Almost every such item is one on which nothing is learned (no register accepted,
@@ -2832,6 +2834,9 @@ class Organism:
         (winner, the state at the read, the read's recorded samples)."""
         self._item_tuned = False                            # `cycle` above (11.208): did this item's tuning window run?
         if getattr(self, "one_turn", False):                # `one_turn` above (11.343): this item's turn starts
+            if not self._turn_steps:                        # an organism pickled before the option existed
+                tm = self.timing
+                self._turn_steps = tm.gap + tm.race + tm.tune + tm.recall + 2 * tm.learn
             if 0 < self._turn_used < self._turn_steps:
                 self.filing.count_event("turn_cut")
             self._turn_used, self._turn_seen = 0, {}
