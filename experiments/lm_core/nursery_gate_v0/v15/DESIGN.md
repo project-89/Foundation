@@ -36924,3 +36924,85 @@ cycle; the stored runs as the reference in place of running both arms on fresh s
 four lanes free; the price is that these seeds are no longer fresh); four seeds; the tolerances 0.05 and 0.03,
 copied from 11.331; the limit of 2 per 1,000. If the test holds I would propose that later steps of continuous
 operation build on one_turn; whether it joins the standing configuration is Michael's to say.
+
+## 11.344 THE OPEN DEPTH LAW: WHERE IT STANDS ON THE RECORD, AND A TEST THAT COULD EARN A NARROWER ONE (a proposal for Michael; no run; 11:47, 2026-11-21): the law as first written cannot be closed; a revised law could be tested on fresh seeds in about three machine-days, and three rulings stand before it
+
+**Why.** Michael, 21 November: "I feel like that open law is still taunting at us to close it." I read it as a
+wish, not an order to run anything, and had the record read while step 2 of 11.333 was being built. Three agents
+in one workflow (a Sonnet reader, an Opus proposer, an Opus adversary; 1,076,282 tokens; read-only, no run). Their
+files are kept in `foundation-runs/research_2026-11-21/law/`: `ledger.md` (every registered line about depth, its
+prediction and its outcome), `proposal.md`, `review.md`. They are workers' readings. What I checked myself against
+the stored judge files and this record is marked "checked".
+
+**Where the law stands.**
+- The first law (exponent 0.439 per octave of depth, fitted on 16 to 32 back) is refuted: it was too pessimistic
+  at 64 back on the development seeds (0.916 against 0.730 to 0.899) and at 128 back. Checked.
+- The refit of 12 November (the power law with exponent 0.236, fixed on 16 to 64 back before any 128-back run) has
+  three registered lines that held and none that failed: the octave 32 to 64 on fresh seeds, 128 back on the
+  development seeds, 128 back on fresh seeds. Each is weak. The first lies inside the range the refit was fitted on;
+  at 128 back a cell with no extra cost would also have passed about half the time, and six times in ten on the
+  fresh seeds. 11.332 withdrew the word "confirmed" for this reason. No registered line tests it past 128 back.
+- The cost itself, on fresh seeds (checked in `d1244/judge_step.txt` and `d1255/judge_lines.txt`): from 32 to 64
+  back the training needed grows by a factor 1.31 (1.07 to 1.59); from 64 to 128 back by 1.10 (0.96 to 1.25), where
+  no cost is not excluded.
+- The band hand-off's prediction for six bands at 256 back is refuted (11.297). The two forms were not told apart.
+- Lean. `DepthLaw`'s composed bound at the measured constants is 0.007 to 0.046 over all right homes, and 0.81 to
+  0.92 at the designated right home, where the organism scores 0.99 (11.215's judge; checked). The link lines 2, 4
+  and 5, which tie the theorem's quantities to the organism's, failed and are frozen (11.226).
+- Michael's narrowed grant of 10 November owes "the law's revision, on the organism that is published (the one
+  continuous operation builds), not on this arm". Checked.
+
+**What follows from that, in my words.** The law 11.213 asked for, with 11.215's registered conditions, cannot be
+closed: its mechanism chain failed its own lines, and no run changes that. What can still be earned is a revised
+law, registered anew and tested on fresh seeds, with a Lean statement whose hypotheses are quantities the runs
+measure. Whether that would meet 11.213 is Michael's ruling. Two things no test in this world can give at the
+present speed (the workers' estimates, not checked): a power law told apart from a logarithm (60 to 100 seeds),
+and anything past 256 back, which is the vocabulary world's limit.
+
+**The test the workers arrived at** (the proposer's design as the adversary corrected it; nothing is registered).
+Eight seeds never used (2501 to 2508), the lever organism, one path each. Per seed five runs: 32 back and 64 back,
+each with six bands and with the slowest band removed (`bank_bells` 5, an existing setting never run in stage 2),
+and 256 back with six bands. Forty runs, about 520 lane-hours, about 68 hours on eight lanes with nothing else
+running. Run times checked: 9.5 hours at 64 back and 33 hours at 256 back, at 120 per combination.
+- The span: the step in training from 64 to 256 back, two octaves past the refit's range. Lines: it is above zero,
+  and below the first law's two octaves. The refit says a factor 1.39.
+- The band, crossed with depth: removing the slowest band should cost about a factor 1.4 at 64 back and almost
+  nothing at 32 back, where that band carries little of the context, if the training needed follows the reading's
+  share. A cost of losing a band or its 128 units that is the same at both depths predicts no difference.
+- Power at the spread the stored fresh-seed steps show (two independent simulations agree): each of the two tiers
+  holds about 7 times in 10 if the law is right, so both together about 1 time in 2. A saturating law passes the
+  span 1 time in 5; no cost and the first law almost never.
+- The sentence it could earn: "On eight fresh seeds the six-band lever organism needed 2^TAIL times the training
+  per combination at 256 back as at 64 back: more than no cost past 64 back allows and less than the first law's
+  cost, as the power law fixed on 12 November predicted and as a logarithm or the share law would also give.
+  Removing its slowest band cost 2^INT more at 64 back than at 32 back, where that band carries little of the
+  context: the difference the fall of the reading's share predicts, and one a cost of bands or units alike at both
+  depths does not allow."
+- What the adversary struck from the proposal, and I agree: reading the stored seven-band runs by their shift as
+  evidence for the share law (it re-reads ARM-ACC, a registered line that failed); calling the constancy of
+  "budget times share" over the stored cells evidence (the power law gives the same constancy on six-band cells);
+  a line on the refit's own value that never binds at this spread; a claim that the Lean bound is empty (it is not
+  at the designated home).
+- Lean that would go with it: a file stating the budget from the reading's share with the efficiency in a measured
+  range, not as one number (the frozen rate line failed at 64 back). The adversary's point stands: the measured
+  range of the efficiency, 0.82 to 0.96, is worth about as much as one octave's cost, so within six bands such a
+  certificate says "the budget is bounded" and not what an octave costs.
+
+**What stands before it, and is Michael's.**
+1. Whether to spend about three machine-days on it, and when. 11.327 (the lead's) put continuous operation first;
+   the test needs all eight lanes, so it cannot start before 11.343 has ended.
+2. On which organism. The stored predictions come from the lever organism on the as-built clock. The narrowed
+   grant owes the law on the organism continuous operation builds, and that organism has never run with the lever,
+   past 64 back, or with five bands.
+3. Whether a revised law of this kind (a registered refit, a fresh-seed test beyond its range, a Lean statement on
+   measured hypotheses) would count for 11.213's "proven" and "holds"; and the ruling on the soft gain's physics,
+   which is still owed and which no run can settle.
+
+**What I recommend.** Read 11.343 first. Then run this test on the lever organism with the clock as built, where
+its predictions were made, and say so in its sentence; the organism of continuous operation gets a smaller check
+of the span afterwards. I would register it only on Michael's word. Odds of about one in two for the whole
+sentence are what eight seeds buy; twelve seeds raise the span's tier to about nine in ten at about four
+machine-days (the proposer's figure, not checked).
+
+**Agents today, so far.** Three in this workflow (1 Sonnet, 2 Opus), 1,076,282 tokens; two more are reviewing
+11.343 before its launch.
