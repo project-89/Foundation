@@ -36762,3 +36762,34 @@ nothing of 11.333's steps 2 or 3 started. Starting step 1 was an answer from sil
 **What I told Michael and must correct.** "About twice the delay" (above); that one band had stopped at 89 rows
 and then left it under new noise (B1); and that held windows are 2% to 3% of items, which is true at 32 back only
 (A1).
+
+## 11.342 THE PYTHON RUN BESIDE THE SIDE-192 LOOK, READ (10:42, 2026-11-21; development; the run registered in 11.329, read once with 11.329's reader): its band stood at 90.99 rows after 4,800 learning times, inside the range the kernel's two bands span at that time, and it was still widening
+
+**What ran.** 11.329's one run of the Python instrument (stream 401, planted at 85 rows, side 192, nominal 1.00,
+the floor arm, 4,800 learning times). It was postponed on 19 November and started again on 20 November from its
+settled state, the list unchanged (`foundation-runs/d1329/departures.log`). It ended at 04:36 on 21 November after
+45,451 s, not the twenty hours I had estimated. Read once with the frozen `read_192.py`; the output is
+`studies/d1329_edge192/read/read_192_Y.txt`.
+
+**What was seen.** Start 85.00 rows; at each eighth 86.92, 88.62, 88.87, 89.22, 89.80, 90.20, 90.67; end 90.99
+rows (mean of the last ten records); body point 1.2591; price 1.1919; the total held to 4.4e-16. By 11.332's
+rule it is not stopped: the end is 0.79 row above the value at three quarters. I looked at the raw last records
+before writing this (the lesson of 11.341): they rise from 90.59 to 91.01 over the last sixty records, with no
+flat stretch. Between 1,200 and 2,400 learning times the band rose only from 88.68 to 89.12.
+
+**What this says, and it is all 11.341 allowed it to say.** At the same time in their own runs the kernel's two
+bands planted at 85 stood at 90.38 and 93.14 rows. The Python band, 90.99, lies between them. So a third
+realization, from the Python instrument, lands in the range the kernel's realizations span; one run cannot say
+more than that, and it is comparable with the kernel's first leg only. Every number of the continuation (11.337)
+stays "kernel only". No cell is read and no stop is claimed.
+
+**Expectation.** 11.329: "the Python run, when it ends, within a row of the kernel's 85-row bands: 9 in 10". It
+is within a row of one (0.61 from 90.38) and not of the other (2.15 from 93.14). The expectation supposed the
+kernel's two bands would agree, and they did not; as written it is not met.
+
+**Seen, not read.** The body point 1.2591 and the last records at 91.0 are close to what the two kernel bands
+showed that later stood flat at 91 rows (1.2590 and 1.2593, at 9,600 learning times). The Python band is at half
+that time and still moving, so nothing follows from the likeness.
+
+**What is not done.** No continuation of the Python run and no third kernel leg (11.337, 11.341). A design that
+could answer the question at this side is in 11.341; it is Michael's to order.
