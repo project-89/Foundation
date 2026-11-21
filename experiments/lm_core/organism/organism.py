@@ -984,6 +984,19 @@ BOOST_SCOPES = ("lit", "own")
 #   cycle. `pacemaker_noise` False: the cluster runs without noise, every window keeps its as-built length, and the
 #   organism equals cycle "exact" bit for bit (the twin). The counts and the realized lengths are in
 #   organism._pacemaker.report().
+# `one_turn` (11.343; False as built; needs cycle "exact"): EVERY ITEM IS ONE TURN OF THE CLOCK. As built an item
+#   that needs a further window (the novelty race and its gap; a search after the outcome, and its tuning window) runs
+#   it on top of the cycle: the item lasts longer than the cycle its constants are derived from, and with a pacemaker
+#   the clock stands still meanwhile. Almost every such item is one on which nothing is learned (no register accepted,
+#   or a failure), so its two learning runs are idle. With one_turn the organism counts the as-built steps its windows
+#   have used in this turn. A further window is timed like any other, from where the turn stands (with a pacemaker: by
+#   first passages of the phase at those places), and the idle learning runs then fill only what is left of the turn.
+#   A window that does not fit in what is left keeps its as-built length while the clock stands still, as today, and
+#   is counted. The order of the windows, what is written, and every item with no further window are as built.
+#   Counters (filing): turn_extra (further windows that fitted), turn_over (windows that did not fit: the clock
+#   stood still), turn_fills (turns ended by a shortened idle run), turn_cut (an item began before the last turn was
+#   complete). With a pacemaker its report lists the further windows as "gap, extra", "race, extra", "tune, extra" and
+#   "fill", and a window that did not fit under `held`.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -1396,6 +1409,10 @@ class Organism:
     pacemaker_noise = True
     failure_cut = None
     clear_form = None
+    one_turn = False
+    _turn_used = 0
+    _turn_steps = 0
+    _turn_seen = None
     _pacemaker = None
     _item_tuned = False
     _item_ep = False
@@ -1439,7 +1456,7 @@ class Organism:
                  phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False,
                  phase_bells=None, bias_line=None, line_race=None, cycle=None, answer_bound=None,
                  answer_bound_form="rescale", answer_bound_power=2, write_keys="all", pacemaker=None,
-                 pacemaker_noise=True, failure_cut=None, clear_form=None):
+                 pacemaker_noise=True, failure_cut=None, clear_form=None, one_turn=False):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1802,6 +1819,12 @@ class Organism:
         self.pacemaker_noise = bool(pacemaker_noise)
         self._pacemaker = (None if pacemaker is None else
                            Pacemaker(self.timing, seed, tag, units=self.pacemaker, noise=self.pacemaker_noise))
+        if one_turn and cycle != "exact":
+            raise ValueError("one_turn needs cycle 'exact' (11.343)")
+        self.one_turn = bool(one_turn)                                      # `one_turn` above (11.343)
+        tm = self.timing
+        self._turn_steps = tm.gap + tm.race + tm.tune + tm.recall + 2 * tm.learn
+        self._turn_used, self._turn_seen = 0, {}
         if self._complex_rows and (getattr(self, "read_pool", None) is None or getattr(self, "row_tie", None) is not None
                                 or (self.row_center > 0.0 and self.bias_line is None)
                                 or getattr(self, "claim_bells", 0.0) > 0.0 or getattr(self, "class_chord", 0.0) > 0.0
@@ -2056,6 +2079,9 @@ class Organism:
             self._idle_learn(cue, mask)                     # `cycle` above (11.208): the learning runs, nothing written
         elif getattr(self, "cycle", None) == "clock" and not self._item_ep:
             self.substrate.elapsed += 2 * self.timing.learn * DT     # `cycle` "clock" (11.211): their time, no dynamics
+        if getattr(self, "one_turn", False) and self._item_ep and self._turn_used < self._turn_steps:
+            self._idle_learn(cue, mask)                     # `one_turn` above (11.343): learning runs that did not fit
+            #                                                 were held; idle windows fill what is left of the turn
         if getattr(self, "claim_bells", 0.0) > 0.0:
             self._claim_strike()                          # `claim_bells` (11.123): the end of a presentation
         return action, rewarded
@@ -2805,6 +2831,10 @@ class Organism:
         """Steps 1-4 of a presentation: (filing housekeeping,) the search, the recall, (the beat). Returns
         (winner, the state at the read, the read's recorded samples)."""
         self._item_tuned = False                            # `cycle` above (11.208): did this item's tuning window run?
+        if getattr(self, "one_turn", False):                # `one_turn` above (11.343): this item's turn starts
+            if 0 < self._turn_used < self._turn_steps:
+                self.filing.count_event("turn_cut")
+            self._turn_used, self._turn_seen = 0, {}
         if getattr(self, "_pacemaker", None) is not None:
             self._pacemaker.begin()                         # `pacemaker` above (11.236): this item's cycle starts
         if learn:
@@ -3839,7 +3869,9 @@ class Organism:
         t0 = float(substrate.elapsed)                       # `cycle` "held" (11.211): restored below
         cue, mask, t = np.atleast_2d(cue), np.atleast_2d(mask), self.timing
         try:
-            for _ in range(2):                                   # as the two runs of _ep_measure (_clamped_window)
+            if getattr(self, "one_turn", False):                 # `one_turn` above (11.343): what is left of the turn
+                self._idle_fill(cue, mask, rng)
+            for _ in range(0 if getattr(self, "one_turn", False) else 2):   # as the two runs of _ep_measure
                 quench = self.search_quench.copy()
                 head, recorded = self._clocked("learn") or (t.learn - t.record, t.record)   # `pacemaker` above
                 substrate.run(head, cue, mask, None, 0.0, excitability_offset=quench, rng=rng)
@@ -3896,7 +3928,52 @@ class Organism:
         (before the recorded end, the recorded end). None when the organism has no pacemaker, and for a window the
         item's cycle no longer has (pacemaker.py): the caller then runs the window at its as-built length."""
         pacemaker = getattr(self, "_pacemaker", None)
-        return None if pacemaker is None else pacemaker.window(name)
+        if not getattr(self, "one_turn", False):
+            return None if pacemaker is None else pacemaker.window(name)
+        # `one_turn` above (11.343): the window is timed from where the item's turn stands and counted against the turn.
+        # It returns the window's lengths (with no pacemaker, its as-built lengths), or None if the window does not fit
+        # in what is left of the turn: the caller then runs it at its as-built length, the clock standing still.
+        t = self.timing
+        nominal = {"gap": t.gap, "race": t.race, "tune": t.tune, "recall": t.recall, "learn": t.learn}[name]
+        record = t.record if name in ("race", "recall", "learn") else 0
+        seen = self._turn_seen.get(name, 0)
+        self._turn_seen[name] = seen + 1
+        extra = seen >= (2 if name == "learn" else 1)       # a window the cycle as built does not have
+        return self._turn_window(name + (", extra" if extra else ""), nominal, record, extra)
+
+    def _turn_window(self, label, nominal, record, extra=False):
+        """`one_turn` above (11.343): one window of `nominal` as-built steps, the last `record` of them its recorded end,
+        from where the turn stands. Returns (before the recorded end, the recorded end), or None if it does not fit."""
+        pacemaker = getattr(self, "_pacemaker", None)
+        if self._turn_used + nominal > self._turn_steps:
+            self.filing.count_event("turn_over")
+            if pacemaker is not None:
+                pacemaker.held[label] = pacemaker.held.get(label, 0) + 1
+            return None
+        start, self._turn_used = self._turn_used, self._turn_used + nominal
+        if extra:
+            self.filing.count_event("turn_extra")
+        if pacemaker is None:
+            return (nominal - record, record)
+        return pacemaker.timed(label, start, nominal, record)
+
+    def _idle_fill(self, cue, mask, rng):
+        """`one_turn` above (11.343): the idle learning runs fill what is left of the turn; called by _idle_learn inside
+        its frozen inhibition and held bank. With both runs left (an item with no further window) these are _idle_learn's
+        two runs exactly. Otherwise: whole runs while they fit, then one shortened run to the turn's end."""
+        substrate, t = self.substrate, self.timing
+        while self._turn_used < self._turn_steps:
+            left = self._turn_steps - self._turn_used
+            if left >= t.learn:
+                head, recorded = self._clocked("learn")
+            else:
+                head, recorded = self._turn_window("fill", left, t.record if left > t.record else 0)
+                self.filing.count_event("turn_fills")
+            quench = self.search_quench.copy()
+            substrate.run(head, cue, mask, None, 0.0, excitability_offset=quench, rng=rng)
+            if recorded:
+                substrate.run(recorded, cue, mask, None, 0.0, excitability_offset=quench, rng=rng,
+                              record_every=t.record_every)
 
     def _clamped_window(self, cue, mask, target=None, nudge=0.0, rng=None):
         """One more window of the trajectory with the cue clamped (and, for learning, the mouth nudged toward or away

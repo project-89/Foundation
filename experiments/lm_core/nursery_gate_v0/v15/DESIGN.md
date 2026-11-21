@@ -36793,3 +36793,134 @@ that time and still moving, so nothing follows from the likeness.
 
 **What is not done.** No continuation of the Python run and no third kernel leg (11.337, 11.341). A design that
 could answer the question at this side is in 11.341; it is Michael's to order.
+
+## 11.343 EVERY ITEM ONE TURN OF THE CLOCK: STEP 2 OF 11.333, BUILT ANOTHER WAY THAN PROPOSED (preregistered 11:22, 2026-11-21, before any of its runs exists; code that is off by default): the extra race takes the place of the learning runs its item does not have; judged at 64 back beside the stored pacemaker runs of 11.331
+
+**Why.** Michael, 20 November, to my list of next steps: "Let's do 1", the first being "give the extra race a slot of
+its own first, since it is what still stops the clock". 11.341 had found that at 64 back the clock stands still on
+about one item in ten. 11.333 offered two ways: a second gap-and-race slot in every cycle (3,500 steps to 4,400, 26%
+more compute, the per-cycle constants derived again), or a second cycle for the item. Reading the code and the stored
+counts for this entry showed a third way that costs nothing, and I build that one. The choice is mine and Michael can
+strike it; the two ways of 11.333 stay open.
+
+**What the stored runs and the code say (post hoc counts on the four pacemaker runs of 11.331, 266,240 training items
+each; nothing here is a verdict).**
+- The extra windows are of two kinds. A NOVELTY RACE: the item's first race is won by a home in use that falls short
+  of its own acceptance bar, the novelty broadcast takes excitability from every home in use, and a second gap and
+  race run among the spares (`_race_decided_search`). A SEARCH AFTER THE OUTCOME: after a failure in a foreign context
+  another gap and race look for a sibling, with a tuning window if one is accepted (`_recruit`).
+- Novelty races: 21,424, 16,838, 29,578 and 27,368 in the four runs. Searches after the outcome: 140, 209, 154, 156.
+  The pacemaker stood still during 43,239, 34,266, 59,602 and 55,174 windows: 129 to 224 per 1,000 items.
+- Nearly every novelty race ends with nothing accepted: the item's search accepted nothing on 21,332, 16,729, 29,503
+  and 27,270 items, and 19, 19, 19 and 20 homes were born through a novelty race in a whole life. On one run I looked
+  at who was returned (RP64_2301, the last tenth of training): always a home already filed, though 54 of the 128
+  registers were spare. So in those races no spare outshone the quenched homes. Why the home falls short of its bar
+  on one item in ten was not looked at.
+- By the organism's own rules an item on which no register is accepted writes nothing, and its two learning runs are
+  idle (`_idle_learn`: the cue clamped, the inhibition frozen, the bells held, nothing measured). The same holds for an
+  item that failed. So almost every extra window sits in an item that then idles for 1,600 steps.
+
+**What is built** (`organism.py`, 80 lines added and 3 removed: 77 are new and three are changed, the constructor's
+signature, `_clocked`'s last line moved under an `if`, and the header of `_idle_learn`'s loop; `pacemaker.py`, 25
+lines added, the method `timed`).
+The option `one_turn` (False as built; needs cycle "exact"). With it the organism counts the as-built steps its
+windows have used in the item's turn. A further window is timed like any other, from where the turn stands; with a
+pacemaker its end is a first passage of the phase at that place, so the clock runs through it. The idle learning
+runs then fill only what is left of the turn. Sums, in steps of the 3,500-step turn: a novelty item uses 100 + 800 +
+100 + 800 + 200 + 800 = 2,800 and idles 700; a search after a failed outcome brings its item to 2,800, or 3,000 with
+a tuning window, and the item idles 700 or 500. Two cases do not fit and keep today's behaviour, the window at its
+as-built length while the clock stands still, counted: the learning runs of a home that was born through a novelty
+race and is rewarded on the same item (2,800 + 1,600), and the second race of a search after the outcome that itself
+goes to a novelty race (2,900 + 800). These are the two cases this configuration has; another configuration may
+have others, and the rule is the same for any window. After such a window the turn is still filled to its end.
+Nothing else changes: the order of the windows, what is written, the constants, and every item with no further
+window. With no further window the thresholds `timed` computes are the ones `window` holds, so the two organisms are
+the same life until the first further window, with the pacemaker's noise on or off.
+
+**What it is not.** It is not the slot 11.333 described: no window is added to the cycle and no constant is derived
+again. It does not make the clock run through every item: the two cases above remain. It adds no mechanism, and the
+organism is still called once per item with its reward at once.
+
+**Seen in development, before this entry** (one seed, 105; 4 back, 6 per combination, 480 items; six runs in a
+scratch copy of the working tree, and the twin tool below; not a result). Every twin line came out as asked: the
+code at its defaults is 11.256's stored smoke bit for bit; the item record is passive; with the option on and no
+pacemaker noise the organism with a pacemaker is the organism without one, bit for bit; the as-built and the
+one-turn organisms are equal on the nine items before the first further window and differ from it on; without a
+pacemaker 472 of 480 items advance the clock by exactly 35 time units and 8 by more (windows that did not fit),
+where the as-built organism has 17 items of 44, 46 or 55 time units. Early in a life, when homes are being born, the
+windows that do not fit are a larger share than the stored 64-back counts suggest for a whole life. The judge was run
+on stand-ins made from the stored runs (same against same: difference 0.000 and every line holds; a stand-in with
+three held windows per 1,000: O-CLOCK fails; a stand-in whose first item has a further window: not read).
+A 64-back smoke of the arm (2 per combination, 2,080 items) completed with its counts in order: 64 further windows
+timed, 9 held (8 learning runs of homes born through a novelty race and rewarded, 1 second race), 31 turns ended by
+a shortened idle run.
+
+**What is registered** (`studies/d1343_one_turn`: `run_turn.py`, `turn_report.py`, `twin_turn.py`, `run_1343.sh`,
+`judge_1343.py`; everything runs from one snapshot of the commit that carries this entry).
+- The arm RT64: the standing configuration of 11.256 (`fcxp0ks_r128.json`, cycle "exact", pacemaker 64) with
+  `one_turn`, 64 back, 256 per combination, checkpoints at 120 and 192, on seeds 2301 to 2304, through `run_turn.py`
+  (the law's probe, imported and run unchanged, with a passive record of every training item).
+- The reference arm is NOT run again: it is the four stored pacemaker runs of 11.331 (`foundation-runs/d1331/runs`,
+  RP64_2301 to RP64_2304: 0.984, 0.977, 0.971, 0.987 at 256). The driver writes down their SHA-256 at the start and
+  checks it at the end.
+- Four workers; about sixteen hours by my estimate. The driver prints no accuracy. The judge is run once, after
+  "11.343 done".
+
+**Controls** (if one fails, no line is read and the key says so).
+- The instruments borrowed from the pacemaker test are its own byte for byte (the probe, its judge's helpers, the
+  pacemaker's report, `same_run.py`, the replay's digest, the configuration); O-C0: the arm is the ladder's
+  configuration plus exactly cycle "exact", pacemaker 64 and one_turn.
+- The twins, on six short runs made by the driver (`twin_turn.py`; seed 105, 4 back, 6 per combination): T-C0 the
+  tools say "same" of a run against itself and "different" of the as-built run against the one-turn run; T-C1 the
+  new code at its defaults is 11.256's stored smoke bit for bit; T-C2 the item record is passive; T-TWIN the
+  pacemaker's twin under one_turn; T-PREFIX nothing differs before the first further window; T-TURN without a
+  pacemaker every item is exactly one turn except those with a window that did not fit; T-COUNT the turn's counts
+  agree with the pacemaker's report and the filing's counts.
+- O-C3: the arm completes a 64-back smoke with its reports and its item record, and the turn's counts hold on it.
+- On the four runs: every output with exactly the checkpoints 120, 192, 256 and the recorded settings; the stored
+  runs record the same settings without one_turn. O-C4: the turn's counts on each run (cycles = trials = items
+  recorded; no cut; no cycle open; the counters equal the pacemaker's own counts of further windows timed, held and
+  filled; the further gaps and races lie within the bounds the searches give). O-C5: each run and its stored
+  reference are the same life until the first further window (the items before it went to the same homes).
+
+**Lines.**
+- VALID: every RT64 run valid at 256 by the ladder's rule.
+- H-BOUND: on every RT64 run the largest answer column is at most 2 at every checkpoint, and the bound acted.
+- O-LEARN: the four RT64 runs' mean accuracy at 256 is not below the stored runs' mean (0.980) by more than 0.05.
+- O-HOLD: on each RT64 run, accuracy at 256 is at least its accuracy at 192 minus 0.03.
+- O-CLOCK: on every RT64 run the windows during which the clock stood still are fewer than 2 per 1,000 training
+  items (the stored runs: 129 to 224).
+Printed, no line: accuracy by checkpoint and run; the differences of the means at 120 and 192; the paired
+differences at 256 with their standard error and one-sided 95% bound; the share of items with a further window; the
+turn's counters; wall time.
+
+**Key and sentences.**
+- Every control and line holds: "On the four seeds of 11.331, with every item one turn of the pacemaker's clock, the
+  organism of 11.256 stood at D from the stored pacemaker runs at 64 back and 256 per combination; a cost up to B is
+  not excluded. The clock stood still during X to Y windows per 1,000 items, where it stood still during 129 to 224."
+  With it always: the seeds were already read for the reference arm; the reference was not run again, and the tie
+  between the two codes is a bit-for-bit twin on a short run; both arms are at the ceiling, so this is about
+  arrival; not the lever organism; 128 back untested.
+- O-CLOCK alone fails: the organism learns as before, and the windows that do not fit are more frequent than the
+  stored counts suggested; the count is reported and one_turn is not called "the clock running through".
+- VALID, H-BOUND, O-LEARN or O-HOLD fails: one_turn as built is not carried forward; said as seen.
+- A control fails: nothing is read. If the cause is a fault of a tool, the registered verdict stands and a
+  corrected comparison is registered before it is run (the lesson of 11.339).
+
+**What I expect.** The controls all hold: 9 in 10 (the tenth is a fault of my own tools). O-LEARN holds: 19 in 20.
+The mean paired difference at 256 within 0.010 of zero: 4 in 5; I have no expectation of its sign. O-HOLD holds: 9 in
+10. VALID and H-BOUND hold: 19 in 20. The windows during which the clock stood still: between 0.1 and 1.0 per 1,000
+items on every run, 3 in 4; under 2 on every run, 9 in 10. The difference of the means at 120 within 0.04 of zero: 2
+in 3 (the stored runs spread from 0.898 to 0.961 there). The share of items with a further window between 6% and 12%
+on every run, as in the stored runs: 3 in 4.
+
+**What it cannot show.** That the organism learns faster or slower (both arms end at the ceiling). Anything about a
+stream: one item is still one call and the reward comes at once. That the remaining held windows are harmless. Why
+one item in ten is not recognized by its own home, which is the larger question these counts raise and is not asked
+here.
+
+**Choices that are mine** (under Michael's "Let's do 1"; each can be struck): the third way in place of a longer
+cycle; the stored runs as the reference in place of running both arms on fresh seeds (it halves the cost and leaves
+four lanes free; the price is that these seeds are no longer fresh); four seeds; the tolerances 0.05 and 0.03,
+copied from 11.331; the limit of 2 per 1,000. If the test holds I would propose that later steps of continuous
+operation build on one_turn; whether it joins the standing configuration is Michael's to say.

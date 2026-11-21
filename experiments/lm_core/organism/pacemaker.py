@@ -154,6 +154,7 @@ class Pacemaker:
         turn = 2.0 * math.pi / self.cycle_steps             # the phase one as-built step is worth
         self._levels = [tuple((s - 0.5) * turn for s in window) for window in ends]
         self._floors = floors
+        self._record_every = timing.record_every            # `timed` below (11.343)
         # OMEGA. One Euler step multiplies a locked, noiseless cluster by 1 + DT (MU - r^2) + i omega DT. At the radius
         # where that factor has size 1 the step turns the phase by asin(omega DT). So omega = sin(turn) / DT makes one
         # step exactly one cycle_steps-th of a turn, and r0 below is that radius. (omega = turn / DT would run each
@@ -206,6 +207,30 @@ class Pacemaker:
             self.cycles += 1
             self._note("cycle", self._cycle_length)
         return (parts[0], parts[1]) if name in RECORDED else (parts[0], 0)
+
+    def timed(self, label, start, nominal, record):
+        """THE TURN'S OWN COUNT (organism.py, `one_turn`; DESIGN 11.343). A window of `nominal` as-built steps, the last
+        `record` of them its recorded end, that begins `start` as-built steps into the turn. Its thresholds sit where
+        the as-built schedule would put them: at start + nominal - record and at start + nominal, less one half. For
+        the cycle's own windows in their own order these are the thresholds of `window`. Returns (before the recorded
+        end, the recorded end). A window that ends at the turn's end completes the cycle."""
+        turn = 2.0 * math.pi / self.cycle_steps
+        end = start + nominal
+        if record:
+            parts = [self._to_threshold((end - record - 0.5) * turn, 1),
+                     self._to_threshold((end - 0.5) * turn, self._record_every)]
+        else:
+            parts = [self._to_threshold((end - 0.5) * turn, 1)]
+        self._note(label, sum(parts))
+        if record:
+            self._note(label + ", recorded end", parts[1])
+        self._cycle_length += sum(parts)
+        if end >= self.cycle_steps:                         # the turn is complete: the next cycle's phase starts here
+            self.position = len(WINDOWS)
+            self.phase -= 2.0 * math.pi
+            self.cycles += 1
+            self._note("cycle", self._cycle_length)
+        return (parts[0], parts[1]) if record else (parts[0], 0)
 
     def _to_threshold(self, level, floor):
         """Run the cluster to its first passage of `level`, for at least `floor` steps. Returns the steps taken."""
