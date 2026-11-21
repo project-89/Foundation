@@ -7368,7 +7368,7 @@ nodes:
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "DISTANCE SQUARED OVER MOBILITY TIMES DURATION: a path of n writes that moves the couplings by ΔK dissipates at least ‖ΔK‖²/(η n dt) in the metric 1/m, with equality for equal steps; a dress carried at speed v dissipates (Σ g²/m)/η · v², a drag κ/η (finite sums; no lattice is derived)"
+    title: "DISTANCE SQUARED OVER MOBILITY TIMES DURATION: a path of n writes that moves the couplings by ΔK dissipates at least ‖ΔK‖²/(η n dt) in the metric 1/m, with equality for equal steps, for positive mobilities m (the metric diverges as a mobility goes to zero); a dress carried at speed v dissipates (Σ g²/m)/η · v², a drag κ/η over the bonds of positive mobility (finite sums; no lattice is derived)"
     root: mathematics
     imports: []
   - decl: Foundation.Rung0.RateLaw.lag_times_spread_bounds
