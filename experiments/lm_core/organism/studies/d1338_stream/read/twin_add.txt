@@ -1,0 +1,6 @@
+S-C1 add (O_pm, A_pm): as registered "S-TWIN FAILS"; 1. same_run.py: K-C1 HOLDS (22 comparisons, 0 different); 2. the run's JSON: same; 3 corrected (the report without "file"): same: HOLDS
+S-TWIN-PM add (A_pm, B_pm): as registered "S-TWIN FAILS"; 1. same_run.py: K-C1 HOLDS (22 comparisons, 0 different); 2. the run's JSON: same; 3 corrected (the report without "file"): same: HOLDS
+S-TWIN-AB (A_ab, B_ab): as registered "S-TWIN HOLDS" (no report; nothing corrected)
+S-C3 add (B_pm, C_pm): 1. same_run.py: K-C1 FAILS (22 comparisons, 20 different); 2. the run's JSON: DIFFERENT: the tool SEES the inverted answer (the corrected third comparison, not used: DIFFERENT in counters, report)
+corrected read: EVERY LINE AS ASKED
+S-LINK (described): O_pm against 11.256's smoke S_pm: organism digest same (8 parts); training arrays same (5 arrays)

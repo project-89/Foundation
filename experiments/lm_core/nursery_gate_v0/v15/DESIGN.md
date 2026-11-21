@@ -36618,3 +36618,147 @@ answer from silence, and they can strike it.
 
 Agents: two in one workflow (1 Opus, 1 Sonnet), 420,105 tokens, 20 minutes; their reading of 11.334 to 11.337 is
 taken up in the next entry.
+
+
+## 11.340 THE STREAM TWIN, CORRECTED READ (17:00, 2026-11-20; 11.339's comparison, run once; development, one short run): every corrected line as asked; the registered verdicts of 11.339 stand beside it; and today's code at its defaults is, on this run, bit for bit 11.256's organism
+
+`twin_stream_add.py` was run once at 16:58, from the commit of 11.339, on the six stored runs
+(`foundation-runs/d1338/twin_add.txt`; copies of every comparison in `studies/d1338_stream/read/`).
+
+| line | as registered (11.338's tool) | corrected (11.339) |
+|---|---|---|
+| S-C1: the code before and after, the calling harness, pacemaker | FAILS | `same_run.py` holds on 22 comparisons of 22; the run's JSON the same; the pacemaker's report without `file` the same: **holds** |
+| S-TWIN-PM: the harness and the stream, pacemaker | FAILS | the same three: **holds** |
+| S-TWIN-AB: the harness and the stream, as built | holds | nothing corrected: **holds** |
+| S-C3: one answer inverted on presentation 40 | "FAILS", as asked, but uninformative | `same_run.py` fails on 20 comparisons of 22 and the run's JSON differs: **the tool sees it** |
+
+So the registered failures of S-C1 and S-TWIN-PM came from the third comparison alone, the one that set a file
+name against another file name.
+
+**The sentence 11.339 wrote for this outcome.** The training presentations of a life fed through `live` are, bit
+for bit, those the harness makes by calling the organism once per item, with and without the pacemaker, on one
+short development run with a checkpoint (4 back, 480 presentations); by a comparison corrected after its
+registered form failed for a fault of the tool. Nothing about learning, depth or speed. It shows that the rewritten
+harness is faithful and that the added lines are inert. It does not show that the organism has become a stream.
+
+**S-LINK, described.** O_pm (the code of bff43216f, 11.256's configuration) against the stored smoke of the
+pacemaker test's own snapshot: the trained organisms' digests are the same in all 8 parts and the five training
+arrays are the same. So on this run (seed 105, 4 back, 480 presentations) the options added to the organism since
+11.256 are inert at their defaults, all of them together, and the organism that the adoption's scope names is the
+one today's code runs. One short run; a longer one could still differ where an option's path is first taken late.
+
+**Against what I expected (11.339).** Every corrected line as asked: 9 in 10, met. S-LINK the same: 3 in 4, met.
+11.338's own expectation, all five as registered at 19 in 20, was missed: I had not read what the report writes.
+
+**What is and is not there now.** `Organism.live` and `Turn` are in the code and nothing as built calls them. The
+branch of `live` without an outcome and the third element of a turn's result have never been exercised. The Gate,
+the K = 32 world, the evaluations and the supervised path do not go through it. What step 1 was meant to buy in
+11.333, an organism that does not know about presentations, is not bought (11.339). The next piece that would buy
+something is not a twin: a turn with no input, or an outcome that arrives late. Neither is started.
+
+**A lesson for the tools.** A comparison of two records must be shown to say "same" on a pair known to be the same
+before it is trusted to say "different". S-C3 tested that the tool can see; nothing tested that it can fail to
+see. The check would have been one line: the tool run on a run against itself.
+
+
+## 11.341 REVIEW OF 11.334 TO 11.337, AND WHAT IT CHANGES (17:01, 2026-11-20; an addendum to four entries, none of which is edited): the pacemaker's key and sentence stand, with five stored facts added; "one band stopped at 89.15" is withdrawn, and with it the sentence that the stop did not hold under fresh noise; no third leg at side 192; four wordings of 11.335 are narrowed
+
+**Who read.** One adversary (Opus) and one checker (Sonnet), read-only, 420,105 tokens, 20 minutes
+(`foundation-scratch/review336/`). Neither read a running folder. The checker took more than fifty figures of 11.334
+to 11.338 to the stored files: all agree but two, the 576 of 11.338 (corrected in 11.339) and a commit message that
+says 15 theorems where the file has 16. What I accept below I checked myself against the stored records.
+
+**A. 11.336, the pacemaker at 64 back. The key (HOLDS) and its sentence stand.** The adversary traced the key
+through the added judge's code and recomputed the bound (0.00663, printed 0.007). Added here, from the stored runs;
+all of it post hoc, none of it read by a line:
+1. **The clock stands still on one item in ten at this depth.** An extra competition (a second gap and race at
+   their as-built length) ran on 8.1%, 6.4%, 11.2% and 10.3% of training presentations in the pacemaker's runs and
+   on 9.4%, 9.8%, 11.0% and 8.0% in the exact cycle's; after the checkpoint at 120, on 11% to 20% in both arms (the
+   counts at 120 come from the evaluated copy, so this is approximate). 11.333 used 2% to 3%, which is the 32-back
+   figure. The arms do not differ in it. It bears on 11.333: step 2 (a slot of its own for the extra race) weighs
+   more at depth than I said, and "one item to a turn" is not one turn of the clock for a tenth of the items.
+2. **The +0.007 rests on one run, and the evaluation sets the scale.** RE64_2304 fell from 376 to 370 of 384
+   between 192 and 256; without that seed the mean paired difference is +0.002. One evaluation trial is 0.0026.
+   Evaluation sampling alone gives a paired spread near 0.011, and the observed one is 0.0117: the spread across
+   seeds is all sampling. In errors, the exact arm misses 2.7% and the bound allows the pacemaker 3.4%, about 1.24
+   times as many. 11.332's table assumed a spread of 0.04 per run; the realized one was 0.006 to 0.007, because
+   both arms sat at the ceiling. The test was sharper than designed, and for the same reason it speaks of arrival
+   only.
+3. **Family slots skipped as "not yet sure"** (`family_unsure`): 37,028, 32,428, 38,613 and 28,233 under the
+   pacemaker; 17,772, 18,890, 16,625 and 64,273 on the exact cycle. About twice as many under the pacemaker on
+   three seeds and the reverse on the fourth. It is the nearest stored count to the owed look at context homes;
+   nothing is concluded.
+4. **The table's two thin rows.** VALID: contexts 1.000 and fillers at least 0.9998 on all eight. H-BOUND: the
+   largest answer column is 2.0000 at every checkpoint of every run, so the bound binds throughout.
+5. **The miss at 120 has a plainer cause than I gave.** On the three seeds that stood together the pacemaker was
+   behind by 2 or 3 trials of 384, and at 192 it was behind on three seeds of four (+0.003, -0.005, -0.005,
+   -0.003): too small to read either way. The exact arm stood at 0.908 at 120, against 0.852 for the organism as
+   built in 11.263: on these seeds 120 was not mid-climb, so the premise of my expectation failed. Nothing about
+   the pacemaker follows from it.
+Slips. The title should carry "not the lever organism; 128 back untested". "I read no accuracy before the judge"
+covers this much: the driver's log prints none and I opened no run's log or output; the runs' own logs do print
+each checkpoint's evaluation, so the statement rests on my not opening them and cannot be checked from files. I
+blamed the long runs on eight organism workers at once; until 18:49 on the 19th the eight were four organism runs
+and four kernel runs, and the cause is not established. Two faults in the added judge, neither realized: R-ACTIVE
+skips a window the report does not name, and its key does not look at D-C4 (which held).
+
+**B. 11.334 and 11.337, the side-192 bands (kernel only, every width below).**
+1. **Withdrawn: "one band stopped at 89.15 rows" (11.334), and "the stop of the first leg did not hold under fresh
+   noise" (11.337).** The stored records of that band read within 0.02 of 89.00 from about 2,690 to 4,480 learning
+   times and then rise through 89.05, 89.10 and 89.19 over the last 300. The band was already leaving 89 inside the
+   first leg, under its own noise; 89.15 is the mean of the last ten records of a band in motion. The rule could
+   not see it: an end taken as that mean, set against smoothed values at three quarters and seven eighths, misses
+   any step that starts in the last tenth of a leg. So no band had stopped after the first leg, the sentence about
+   fresh noise has a false premise, and expectation 1 of 11.334 was a prediction about a stop that was not one.
+   What stands: that band stood at 89.00 for about 1,800 learning times, then widened, and has stood at 91.00 for
+   the last 2,100.
+2. **The band "still moving" was flat too.** It read 95.74 to 95.80 over its last 600 learning times. The rule
+   calls it moving by 0.03 row, and the "0.27 rows per 1,000" comes from a step earlier in the last quarter. 95.77
+   is not an odd whole width, so within this look it is a counterexample to the pattern I described under "Seen,
+   not read", and I left it out.
+3. **"Seen, not read" drew a conclusion and then used it.** "A band can wait at a whole width and then take another
+   step" came from one band, and I leaned on it to shape a next leg. Withdrawn as a basis for anything. "Came to
+   rest" should read "stands flat".
+4. **"What this look has and has not shown" was selective.** I gave the 89 that failed and left out that two bands
+   stand at 91, the frozen window's other allowed width. In its place: two bands flat at 91 rows, with body points
+   just above the window (1.2590 and 1.2593 against 1.2580); one flat at 93; one at 95.8, flat for its last 600
+   learning times; ordered by stream and not by plant; two realizations. Flat for 2,100, 3,100 and 3,500 learning
+   times within 0.05 row (the checker's count; my 1,800 and 3,000 were by eighths).
+5. **"Kernel only" will not be lifted.** No Python run exists or is planned for the cell planted at 77 or for any
+   second leg. The one Python run, restarted today, is a third realization with its own settled start, in a cell
+   whose two kernel streams stood 2.76 rows apart at its length. It can say whether a Python band lands in the
+   range the kernel's streams span, and it cannot detect a kernel fault smaller than a few rows.
+6. **No third leg** (the lead's, under the delegation; I had leaned towards one). Two realizations whose outcome is
+   set by the stream cannot say whether the window extrapolates; "run on until stopped" is optional stopping; a
+   flat leg only bounds a wait from below; and it is off the line chosen in 11.327. A design that could answer:
+   at least four independent settled starts per plant, a fixed horizon, the times of the steps read as a rate, and
+   Python runs of the length that is read. That is a registered test of its own and Michael's to order; "what
+   follows at the lattice's edge" is already on their list.
+
+**C. 11.335 and the Lean.** Every theorem's statement was read against the notebook and its registry title; the
+nine titles say no more than the statements. Narrowed:
+- "About twice the delay" holds only for long delays. For a reward one cycle late the best lifetime is 2.9 times
+  the delay, for two cycles 2.5 times, for three 2.3 times.
+- "A longer trace only evens the shares out" is struck: it is not in the Lean and not true in general.
+- "No free number" should read "none once the delay is given". The best lifetime depends on the delay, which the
+  organism would have to be given or learn, and nothing derived covers a spread of delays. My appeal there to what
+  Michael asks for is struck: a preference is not evidence.
+- "Cannot address its item on one pulse" is proven for a trace that decays exponentially, read by a threshold or
+  in proportion. The general non-increasing trace is not in the file.
+- The atlas row said of the step from the share to learning speed "a toy checks it". The toy has no learner; it
+  checks the variance bookkeeping. The row is corrected with this entry. The toy's own first line has the same
+  slip and is left as run. Inside the model the factor of four does follow in one line (the variance of the
+  estimate goes as one over the share times the count); it is still not the organism's write, and untested.
+- **Recorded here because no entry did:** the two Lean files were integrated today (906664caa at 16:03, registry
+  4d98a0bb7 at 16:18; the lead's routine step): `SlavedTimes` (4 theorems, 2 records) and `TraceInFlight` (16
+  theorems, 9 records; the first commit's message says 15), a build, the views at 1,864 nodes, the gate. 11.332's
+  item on `RateLaw.translated_dress_power` was met by a note in its docstring, not by a hypothesis. The file's
+  header, one registry title and the atlas row still state the drag with no condition, and the note leaves out
+  that the sum's terms diverge as a bond's mobility goes to zero. Owed at the next Lean integration.
+
+**D. The delegation.** The adversary found no place where a decision of mine is presented as Michael's ruling, and
+nothing of 11.333's steps 2 or 3 started. Starting step 1 was an answer from silence (11.339 says so).
+
+**What I told Michael and must correct.** "About twice the delay" (above); that one band had stopped at 89 rows
+and then left it under new noise (B1); and that held windows are 2% to 3% of items, which is true at 32 back only
+(A1).
