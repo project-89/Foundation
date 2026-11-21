@@ -4,13 +4,17 @@ Rung 0 (substrate) — THE PRICE OF LEARNING FAST: THREE STATEMENTS UNDER FIVE M
 A first-order learner moves its couplings by `K̇ = η m(K) · (signal)`: the rate `η` multiplies the drift and the
 signal's noise alike. Three consequences, each stated here over finite sums:
 
-A. DISSIPATION (thermodynamic length). A learning path of `n` writes of duration `dt` that moves the couplings by
-   `ΔK` in the metric `1/m` dissipates at least `‖ΔK‖²/(η n dt)` (`dissipation_ge_distSq`), and at least
+A. DISSIPATION (thermodynamic length), FOR POSITIVE MOBILITIES `m e > 0`. A learning path of `n` writes of duration
+   `dt` that moves the couplings by `ΔK` in the metric `1/m` dissipates at least `‖ΔK‖²/(η n dt)`
+   (`dissipation_ge_distSq`), and at least
    `ℓ²/(η n dt)` for its path length `ℓ` (`dissipation_ge_length`); equality for equal steps
    (`dissipation_eq_of_const`). A dress translated at speed `v` dissipates `(Σ g²/m)/η · v²`
    (`translated_dress_power`): a drag `κ/η`. With energy balance this gives a two-term lower bound on a lifetime,
    `τ ≥ (γ₀ + κ/η) X²/ΔE` (`lifetime_ge_two_term`), and for a coasting body of mass `M` under that drag the
    distance `M η v₀/κ`, linear in the rate (`coast_hasDerivAt`, `coast_speed_law`, `coast_le`, `coast_tendsto`).
+   The metric `1/m` grows without bound as a mobility goes to zero: moving a bond that is nearly dead costs without
+   limit. At `m e = 0` Lean's division makes the term zero, so the sums are a dissipation and a drag only over bonds
+   with `m e > 0`; the inequalities ask for it, `translated_dress_power` does not and says so (DESIGN 11.332).
 B. FLUCTUATION (Lyapunov balance). A constant-gain learner `V ↦ (1 − w)² V + Q` rests at `Q/(w(2 − w))`
    (`lyapFixed_fixed`, `lyap_iterate`); when the noise enters through the gain (`Q = w² σ²`) this is `w σ²/(2 − w)`
    (`noise_through_gain`, = `RowAveraging.varFixed`), and lag times spread is `σ²(1 − w)/(2 − w)`, between
@@ -607,7 +611,7 @@ theorem spread_lag_bound {L : ℕ} (hL : 1 ≤ L) (s : Finset ℕ) (g : ℕ → 
 
 def node_dissipation_ge_distSq : NodeMeta :=
   { decl := ``dissipation_ge_distSq, rung := 0, kind := .proven, root := .mathematics,
-    title := "DISTANCE SQUARED OVER MOBILITY TIMES DURATION: a path of n writes that moves the couplings by ΔK dissipates at least ‖ΔK‖²/(η n dt) in the metric 1/m, with equality for equal steps; a dress carried at speed v dissipates (Σ g²/m)/η · v², a drag κ/η (finite sums; no lattice is derived)",
+    title := "DISTANCE SQUARED OVER MOBILITY TIMES DURATION: a path of n writes that moves the couplings by ΔK dissipates at least ‖ΔK‖²/(η n dt) in the metric 1/m, with equality for equal steps, for positive mobilities m (the metric diverges as a mobility goes to zero); a dress carried at speed v dissipates (Σ g²/m)/η · v², a drag κ/η over the bonds of positive mobility (finite sums; no lattice is derived)",
     paper := "this file (RateLaw.lean); dissipation_ge_length, dissipation_eq_of_const, translated_dress_power, lifetime_ge_two_term; DESIGN 11.318" }
 
 def node_added_inertia_eq_sum : NodeMeta :=
