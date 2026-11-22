@@ -37658,3 +37658,83 @@ would not make room for a newborn's learning runs; the proposal names its limits
 again myself (`read/posthoc_349.py`) before using them.
 
 **Agents on 22 November.** Six in three workflows (3 Sonnet, 3 Opus), 1,031,293 tokens.
+
+## 11.350 THE LATE REWARD: WHAT IT TAKES IN THIS ORGANISM, AND A FIRST STEP THAT IS A TWIN (a proposal for Michael; no run; nothing built; 04:34, 2026-11-22): the learning runs do not need the outcome, only the write does; everything else the outcome does today reads the cue or the live state; and the search after a failure, which bears more than half of the homes at 64 back, cannot be late as built
+
+**Why now.** Michael, 21 November: "Let's do 1", whose second half was "then test the late reward". 11.346 and
+11.349 read the first half. 11.335 holds the derivation and a prediction to register "when step 3 exists". This
+entry says what step 3 has to change in the organism as it stands, in what order, and where it can fail. It rests
+on 11.333's map of the outcome path (`foundation-runs/research_2026-11-19/continuous/map_sonnet.md`, sections 3 to
+6), which I checked again against the code at 1d0f23287 for the parts used here. Nothing is built.
+
+**What an outcome does today, in order** (`learn_from_reward`, the standing configuration). The action is read at
+the end of the recall. The world answers at once, with the cue still on. Then:
+1. The organism hears its own cue (a key match of the symbolic cue against every home in use; the recency clock).
+2. It finds whom the outcome reaches: the homes lit now, read from the live state.
+3. Family credit, from the symbolic cue and the match set at the item's onset.
+4. The evidence gate: each reached home's confidence and surprise take one step. If a home that is sure of its
+   answer fails in a context its row has not proven, the failure is not counted as its own and THE SEARCH AFTER
+   THE OUTCOME runs: another gap and race, with the cue, under the context offsets held since the onset. It may
+   bear a home.
+5. The row writes (the context rows, by the tags set at the onset; a failure writes with the other sign), the
+   recency clip, the note for avoidance, the reward trace's stamp.
+6. Rewarded: the two learning runs, the cue clamped, the mouth nudged toward the action just produced and then
+   away, and the write. Failed: the answer couplings are cut along the produced action, and the two runs idle.
+The tags used once and then overwritten: the onset's row and context tags, the state at the race's end, the onset
+match, the homes the outcome reaches, the cue, the action.
+
+**Three observations that shape the design.**
+- (a) The learning runs do not need the outcome. Their nudge is toward the action the organism produced, which it
+  has. Only the write needs the outcome. So the measurement could be made in every turn and kept as a pending
+  change, and a reward would release it. On a rewarded item nothing should differ, provided no step of the
+  outcome's bookkeeping (1 to 5) reaches into the learning runs. That is checkable exactly: a life in which every
+  answer is rewarded must come out bit for bit.
+- (b) On a failed item the two runs would be nudged toward the wrong action, where today they idle. What is
+  written does not change; those items' trajectory does. Whether that costs anything has to be measured. It is not
+  rare: in RT64_2301 the training targets were answered right 81% of the time over the life.
+- (c) The search after a failure cannot be late as built: it needs the cue, and the context held at that item's
+  onset. It is not a detail. In the eight 64-back runs of 11.331 and 11.343 it bore 35 to 53 of the 68 to 86 homes
+  of a life, more than half, in 126 to 251 searches. A late failure needs another way to split a target's family.
+
+**The steps I propose, each judged before the next.**
+- L0. The measurement before the outcome. An option, off by default: the learning runs always run nudged toward
+  the produced action; the write waits for the outcome, which still comes at once. Twin: an always-rewarded life,
+  bit for bit, which tests (a). Then a registered test of (b) on the pattern of the bridge and the pacemaker: 32
+  back on the development seeds with their noise paths, the Gate, 64 back. About two nights.
+- L1. The turn completes by itself (11.349's requirement). With L0 every turn has its two learning runs, so the
+  fill is needed only after further windows; `observe` then ends its turn like any item. Judged on the Gate (the
+  cuts 11.349 counted must go) and by a twin where no further window occurs.
+- L2. The outcome acts from kept tags, still at once. Everything steps 1 to 5 read from the live state or from the
+  cue is read from a tag written during the turn: the lit homes, the onset's tags, the cue's key matches, the
+  action, the pending change. Twin: the same life as L1, bit for bit. After L2 the outcome no longer needs the item
+  to be present.
+- L3. The search after a failure, moved. The plainest way: a failure marks the home, and the search runs when that
+  cue next arrives in that context, the marked home sitting the race out. This is a new mechanism, the riskiest
+  step, and the one that touches how context homes are made. Registered tests at K = 32 and at 32 and 64 back.
+- L4. The pulse m turns late. Tags decay by a factor q each turn, a pulse acts on every live tag by its weight, and
+  a missing pulse leaves the tags to decay: no pulse is then different from a failure. Here 11.335's prediction is
+  registered and tested: speed against lifetime peaks near 2T/log((m+1)/m), 2.9 turns at one turn late, and at one
+  turn late the organism learns at no more than a quarter of its speed. It has to be measured where speed can be
+  measured, below the ceiling.
+
+**What is not in this plan.** A world that shows the cue again with its reward, and tags used up in order: 11.335
+named both as ways round its bound. They are other mechanisms; the plan above is the trace that only decays, the
+case the Lean covers. A reward inside its own turn needs none of this (StreamAddress).
+
+**What is Michael's to say.**
+- Whether (b), rehearsing an answer that then fails, is acceptable physics. My view: yes. It is the organism's own
+  efference, and a reward that comes as a pulse can only gate what was already measured.
+- How a family is split when the failure comes late (L3): the mark and the search at the next presentation, or
+  one of the two other mechanisms above.
+- On which organism: the standing one of 11.256, on which the pacemaker and `one_turn` were tested, or the lever
+  organism, the default since 15 November. The law test of 11.344 asks the same question.
+- Whether to see 11.335's law early, by building L4 first on a plain stage-1 organism with no context machinery,
+  before L1 to L3 exist. It would be quick and would test the law where the write is nearest to trace times pulse;
+  it would say nothing about the standing organism.
+
+**What I would do next, unless they say otherwise.** L0 as code that is off by default, and its twin, which costs
+minutes; then a development look at (b) on one seed; then its registration. Every later step stands on L0, and it
+is the first place the idea can fail cheaply. The registered test of L0 waits for Michael's word on the organism.
+
+**Not reviewed.** No second reader has gone through this entry. Its readings of the code are mine and the map's;
+the counts are from the stored reports of 11.331 and 11.343.
