@@ -1,0 +1,24 @@
+1. Novelty races, homes born through one, items with nothing accepted, fills and cuts (turn and pacemaker reports)
+   one turn 101: novelty races 13, homes born through one 11, searches with nothing accepted 2, recruit searches 0; cuts 6, fills 7, held {'learn': 14} = 11200 steps; novelty races = fills + cuts: 13 = 7 + 6: True; cuts less nothing-accepted items at least 4
+   one turn 102: novelty races 15, homes born through one 14, searches with nothing accepted 1, recruit searches 0; cuts 5, fills 10, held {'learn': 14} = 11200 steps; novelty races = fills + cuts: 15 = 10 + 5: True; cuts less nothing-accepted items at least 4
+   one turn 103: novelty races 17, homes born through one 17, searches with nothing accepted 0, recruit searches 0; cuts 5, fills 12, held {'learn': 18} = 14400 steps; novelty races = fills + cuts: 17 = 12 + 5: True; cuts less nothing-accepted items at least 5
+   one turn 104: novelty races 14, homes born through one 13, searches with nothing accepted 1, recruit searches 0; cuts 2, fills 12, held {'learn': 8} = 6400 steps; novelty races = fills + cuts: 14 = 12 + 2: True; cuts less nothing-accepted items at least 1
+   as built 101: novelty races 15, homes born through one 11, searches with nothing accepted 4, recruit searches 0; cuts 4, fills 0, held {'gap': 15, 'race': 15} = 13500 steps
+   as built 102: novelty races 17, homes born through one 12, searches with nothing accepted 5, recruit searches 1; cuts 0, fills 0, held {'gap': 18, 'race': 18} = 16200 steps
+   as built 103: novelty races 18, homes born through one 15, searches with nothing accepted 3, recruit searches 1; cuts 1, fills 0, held {'gap': 19, 'race': 19} = 17100 steps
+   as built 104: novelty races 13, homes born through one 13, searches with nothing accepted 0, recruit searches 0; cuts 0, fills 0, held {'gap': 13, 'race': 13} = 11700 steps
+   with the option, cuts that must follow an observed item whose race bore a home: at least 14 of the cuts in the four lives
+2. Held steps and their fall, without and with the life's two delays (4,000 steps)
+   101: held steps 11200 with the option, 13500 as built: falls 17.0%; with the delays 15200 and 17500: falls 13.1%
+   102: held steps 11200 with the option, 16200 as built: falls 30.9%; with the delays 15200 and 20200: falls 24.8%
+   103: held steps 14400 with the option, 17100 as built: falls 15.8%; with the delays 18400 and 21100: falls 12.8%
+   104: held steps 6400 with the option, 11700 as built: falls 45.3%; with the delays 10400 and 15700: falls 33.8%
+3. The controls (frozen A, B; shuffled A, B) and the margins of R2 and R4 (asked at least 0.20)
+   101 one turn: frozen 0.181, 0.208; shuffled 0.181, 0.215; R2 margin 0.819, R4 margin 0.785; others' mean change at the revision 0.0000, worst drop 0.0000
+   101 as built: frozen 0.181, 0.208; shuffled 0.271, 0.111; R2 margin 0.729, R4 margin 0.792; others' mean change at the revision 0.0000, worst drop 0.0000
+   102 one turn: frozen 0.271, 0.201; shuffled 0.312, 0.507; R2 margin 0.688, R4 margin 0.493; others' mean change at the revision 0.0000, worst drop 0.0000
+   102 as built: frozen 0.271, 0.201; shuffled 0.222, 0.201; R2 margin 0.729, R4 margin 0.799; others' mean change at the revision 0.0000, worst drop 0.0000
+   103 one turn: frozen 0.215, 0.278; shuffled 0.312, 0.361; R2 margin 0.688, R4 margin 0.639; others' mean change at the revision 0.0000, worst drop 0.0000
+   103 as built: frozen 0.215, 0.278; shuffled 0.076, 0.146; R2 margin 0.785, R4 margin 0.722; others' mean change at the revision 0.0000, worst drop 0.0000
+   104 one turn: frozen 0.208, 0.257; shuffled 0.194, 0.167; R2 margin 0.792, R4 margin 0.743; others' mean change at the revision 0.0038, worst drop 0.0417
+   104 as built: frozen 0.208, 0.257; shuffled 0.243, 0.292; R2 margin 0.757, R4 margin 0.708; others' mean change at the revision 0.0000, worst drop 0.0000

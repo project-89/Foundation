@@ -37483,3 +37483,178 @@ under a life's name (G-C4, the new identity), and a log without its last line (G
 is run from the new snapshot before the launch, and the driver makes the same checks again when it starts.
 
 **Agents on 22 November.** Four in two workflows (2 Sonnet, 2 Opus), 726,001 tokens.
+
+## 11.349 THE GATE'S RUNGS WITH THE FURTHER WINDOWS TIMED INSIDE THE TURN, READ (04:28, 2026-11-22; the registered test of 11.347 as amended by 11.348; judged once): every control and the three lines hold and the sentence keyed for that applies: on the Gate's development seeds 101 to 104 the organism with `one_turn` passes R1 to R5 on every seed (20 of 20) and the audit of its lives, and reads back what the chain's teaching phase wrote as the reference does; the clock stood still during 4.1 to 9.3 windows per 1,000 learning presentations where as built 13.5 to 19.7 (the time held 16% to 45% less), and 2 to 6 cycles a life were cut where as built 0 to 4
+
+**What ran.** The registered driver (`run_1347.sh`, from the snapshot of commit 812f76102, which carries 11.348),
+started 04:04:53 on 22 November and ended "11.347 done" at 04:13:39. Its check mode was run from that snapshot just
+before the launch and passed; it writes nothing, and the driver made the same checks again at its start (the Gate's
+code is the bridge's, every module of the organism is the bytes 11.343 ran). The stored smoke made again and the
+arm's smoke took under half a minute; the eight lives ran eight at once and took 298 to 308 seconds each, the eight
+controls a little over two minutes each. Every job ended with return code 0; none crashed and none was run again.
+The power guard never paused the run and no lock folder was left. The judge (`judge_1347.py lines`) was run once,
+at 04:13:51. Its output, the driver's log, the score files, the sixteen records, the eight lives' reports, the
+smoke's check files and the post hoc counts used below are in `studies/d1347_one_turn_gate/read/`.
+
+**The controls all hold.**
+- G-C0: every arm record carries the stored configuration plus exactly `one_turn` true, every reference record the
+  stored configuration, with the Gate's own counts and seeds.
+- G-C1: the reference made again is the stored record of 11.267 field for field, on the four lives and the four
+  controls. So today's code at its defaults still makes the pacemaker's Gate lives of 14 November, and the runner
+  is passive. The driver had first shown it on the stored smoke.
+- G-C2: the comparison says "same" of a stored life against itself and "different" of the three pairs known to
+  differ (another arm's life; one nested number moved by its last digit; one nested key removed).
+- G-C3: the arm's short Gate on seed 105 completed and its counts hold.
+- G-C4: on each of the eight lives the report is that life's and the turn's counts hold.
+- G-END: the log ends "11.347 done" and the twelve stored files the test leans on are unchanged (the eight
+  records, their score file, the two smoke records and the exact cycle's life used by G-C2).
+
+**The three lines hold.**
+- G-RUNGS: 20 of 20 rung lines pass on the arm, R1 to R5 on seeds 101 to 104 (the reference made again: 20 of 20,
+  as its stored records).
+- G-PHYSICS: the audit of the arm's four lives passes (the forms, and 1,930 in-use checks a life with no mismatch).
+- G-OBSERVE: `chain_in_life_hop` is 1.000 in the arm and 1.000 in the reference on every seed.
+
+**The keyed sentence.** "On the Gate's development seeds 101 to 104, with the further windows timed inside each
+item's turn (`one_turn`), the organism of 11.256 passes the rungs R1 to R5 on every seed (20 of 20) and the Gate's
+audit of its lives (the stored forms and the in-use clause; the audit does not judge the option), and what the
+chain's teaching phase wrote is read back as in the reference (hop 1.000 against 1.000), beside the pacemaker
+organism made again from the same code, whose life and control records are the stored records of 11.267 field for
+field, the wall time left out. The clock stood still during 4.1 to 9.3 windows per 1,000 learning presentations
+where as built 13.5 to 19.7, and 2 to 6 cycles a life were cut where as built 0 to 4." With it always (11.347,
+11.348): these are development seeds, read many times, and the pacemaker's own lives on them were already in the
+record; the rungs are thresholds and this organism sits far above them, so the sentence says no rung was lost and
+nothing finer; every rung asked is read before the chain's teaching phase, where all the cuts the option adds
+fall, and G-OBSERVE is the only line that reads that phase, by one number at its ceiling; G-PHYSICS can hardly
+fail, its forms being fixed by G-C0; R3's reset clause cannot fail in this organism (the reset control equals the
+untrained organism exactly in all eight stored lives of the pacemaker and the exact cycle); the arm's controls run
+with the option too (the frozen one only evaluates, the shuffled one trains); R6, the chain read directly, is not
+asked, as in 11.256; the cuts after observed items whose novelty race bore a home are new with the option and are
+not repaired here; the delay and the restart stay outside the clock, as built; the two delays, 4,000 steps a life,
+also pass with the clock standing still and are not in the held windows' share; this is not the lever organism.
+
+**The lives, as the judge prints them (no line).** In both arms on every seed: A after training 1.000, after the
+restart 1.000; B 1.000; A after B 1.000; the revised rule 1.000 and 1.000 after the restart; the hop 1.000; the o
+cues 1.000. The reset control is the same number in both arms (0.264, 0.278, 0.229, 0.271).
+
+| seed | arm | others' worst drop at the revision | chain read directly | training success, A and B | homes |
+|---|---|---|---|---|---|
+| 101 | one turn | 0.000 | 0.094 | 0.974, 0.976 | 23 |
+| 101 | as built | 0.000 | 0.104 | 0.974, 0.965 | 22 |
+| 102 | one turn | 0.000 | 0.115 | 0.981, 0.977 | 22 |
+| 102 | as built | 0.000 | 0.083 | 0.979, 0.976 | 20 |
+| 103 | one turn | 0.000 | 0.042 | 0.983, 0.983 | 21 |
+| 103 | as built | 0.000 | 0.052 | 0.981, 0.986 | 22 |
+| 104 | one turn | 0.042 | 0.604 | 0.979, 0.981 | 22 |
+| 104 | as built | 0.000 | 0.333 | 0.977, 0.979 | 22 |
+
+On seed 104 one other rule lost one evaluation presentation of 24 after the revision with the option (worst drop
+0.042; the record's mean change of the other eleven rules, 0.0038, is that one presentation and no other), and none
+as built. R5 asks a mean change under 0.10 and passes on both. The chain read directly (R6's number) is not asked.
+From the first further window on the two arms are different lives of the same seed, so the differences in numbers
+no line asks (the chain read directly, the homes, the training success, that worst drop) are single draws, and
+nothing is read from them.
+
+The controls (post hoc, `read/posthoc_349.txt`; no line). The frozen control only evaluates and is the same number
+in both arms. The shuffled control trains with the option, and it moved:
+
+| seed | shuffled A, one turn | as built | shuffled B, one turn | as built | R2's margin, one turn | as built | R4's margin, one turn | as built |
+|---|---|---|---|---|---|---|---|---|
+| 101 | 0.181 | 0.271 | 0.215 | 0.111 | 0.819 | 0.729 | 0.785 | 0.792 |
+| 102 | 0.312 | 0.222 | 0.507 | 0.201 | 0.688 | 0.729 | 0.493 | 0.799 |
+| 103 | 0.312 | 0.076 | 0.361 | 0.146 | 0.688 | 0.785 | 0.639 | 0.722 |
+| 104 | 0.194 | 0.243 | 0.167 | 0.292 | 0.792 | 0.757 | 0.743 | 0.708 |
+
+R2 and R4 ask a margin of at least 0.20 over the higher of the two controls. The largest change is the shuffled
+control's B on seed 102, 0.507 with the option against 0.201, which leaves R4 a margin of 0.49. A shuffled control
+is one organism rewarded at random, and these too are single draws; nothing fails, and nothing is read from them.
+
+**The clock on the Gate (the judge's printed counts; no line).** Each life's organism lives 3,802 presentations,
+1,930 of them learning ones.
+
+| seed | arm | cycles cut | held windows | per 1,000 learning presentations | held windows' share of all steps | further windows timed | fills |
+|---|---|---|---|---|---|---|---|
+| 101 | one turn | 6 | 14 learning runs | 7.25 | 0.084% | 26 | 7 |
+| 101 | as built | 4 | 15 gaps, 15 races | 15.54 | 0.101% | | |
+| 102 | one turn | 5 | 14 learning runs | 7.25 | 0.084% | 30 | 10 |
+| 102 | as built | 0 | 18 gaps, 18 races | 18.65 | 0.122% | | |
+| 103 | one turn | 5 | 18 learning runs | 9.33 | 0.108% | 34 | 12 |
+| 103 | as built | 1 | 19 gaps, 19 races | 19.69 | 0.128% | | |
+| 104 | one turn | 2 | 8 learning runs | 4.15 | 0.048% | 28 | 12 |
+| 104 | as built | 0 | 13 gaps, 13 races | 13.47 | 0.088% | | |
+
+Per 1,000 presentations of all kinds the same counts are 3.68, 3.68, 4.73 and 2.10 with the option and 7.89, 9.47,
+9.99 and 6.84 as built.
+
+Read plainly (the falls and the per-item counts are post hoc, `read/posthoc_349.txt`): on the Gate the option does
+less for the clock than at 64 back, and it adds cuts.
+- The held windows fall to between three tenths and a half of their number (14 of 30, 14 of 36, 18 of 38, 8 of
+  26). The time held falls less: by 17%, 31%, 16% and 45%, and by 13%, 25%, 13% and 34% when the two delays, during
+  which the clock also stands still, are counted. At 64 back the same option took the held time from 1.6% to 2.8%
+  of the steps to under 0.01% (11.346). The two tests' shares do not have the same base (the Gate's steps include
+  its evaluations and its delays), so the comparison is by the fall within each.
+- Why. Every held window left is a learning run. By the code a learning run is held only when its home was born
+  through a novelty race on that item and then learns: in a reward phase when it is rewarded, in `observe` always.
+  Such a home now holds the clock 1,600 steps where as built its extra gap and race held 900, and if rewarded its
+  item lasts 5,100 steps, not 4,400 (11.345). An item whose race accepts nothing, or whose newborn fails, now holds
+  nothing where as built 900. On the Gate nearly every novelty race bears a home (11 of 13, 14 of 15, 17 of 17 and
+  13 of 14 with the option; 11 of 15, 12 of 17, 15 of 18 and 13 of 13 as built), where at 64 back about twenty
+  did, of seventeen to thirty thousand such races in a life. So here the option has little to remove. And as built
+  the Gate's clock already stood still about a tenth as often as at 64 back (13.5 to 19.7 per 1,000 learning
+  presentations against 129 to 224 per 1,000 items).
+- The cuts: 18 in the four lives where as built there are 5. In a reward phase the turn of such a home is filled
+  after its held runs (the case 11.343 left as it was; no cut). In `observe` it is not filled, and the next onset
+  counts a cut: the case 11.348 called new with the option. On each life with the option the novelty races equal
+  the fills plus the cuts (13 = 7 + 6, 15 = 10 + 5, 17 = 12 + 5, 14 = 12 + 2), so every cut follows a novelty item
+  in `observe`. With 2, 1, 0 and 1 searches that accepted nothing, at least 14 of the 18 cuts follow observed items
+  whose race bore a home; between 28 and 36 of the 54 held learning runs then fall in `observe`, and at least 18 in
+  the reward phases. The judge does not print the phase.
+
+**What I expected (11.347 as amended by 11.348), and what came: seven hits, one miss.**
+- The controls all hold (9 in 10): they do, G-C1 on the whole lives among them.
+- G-RUNGS, 20 of 20 (9 in 10): yes.
+- G-PHYSICS passes (19 in 20): yes.
+- G-OBSERVE holds (9 in 10): yes.
+- Cuts with the option, 2 to 8 a life on every seed (3 in 4): 6, 5, 5 and 2, inside.
+- No cut as built on every seed (3 in 4): MISS. The reference has 4 cuts on seed 101 and 1 on seed 103. By the
+  code a cut as built can follow only an observed item on which nothing was accepted (11.345); the reference lives'
+  searches that accepted nothing, 4, 5, 3 and 0, are at least their cuts, as that requires (post hoc). In which
+  phase each fell is not recorded.
+- Held windows with the option between 2 and 10 per 1,000 learning presentations on every seed (2 in 3): 7.25,
+  7.25, 9.33 and 4.15, inside.
+- Fewer held windows with the option than as built on every seed (9 in 10): yes.
+One expectation of 11.347 had been withdrawn in 11.348 before the run, the as-built rate, which G-C1 fixes.
+Not an expectation with odds: I wrote about ten minutes; the driver took under nine.
+
+**What it cannot show** (11.347, unchanged). Anything on fresh seeds. Anything finer than the rungs' thresholds,
+such as how fast a rule is revised. R6. That the cut cycles are harmless. A restart in the middle of a turn. The
+lever organism. A stream.
+
+**What follows, and whose it is.** All three lines hold, so the condition 11.345 set is met: no rung was lost and
+what `observe` taught is read back at the ceiling. On the Gate the option saves 16% to 45% of the held time and
+adds cut cycles after observed items whose race bore a home, which are not repaired. With those limits I propose
+that the later steps of continuous operation build on `one_turn`. Nothing is adopted by this entry: whether the
+option joins the standing configuration is Michael's to say. The requirement 11.347 named for the next step
+stands, now with its count on the Gate: a turn must complete by itself, whoever calls the learning write and
+whether or not an outcome has come. Today the fill sits where the outcome is handled, and in these four lives at
+least 14 observed items were left unfinished for that reason. Completing the turn would remove those cuts. It
+would not give a newborn home's learning runs room in the turn (2,800 + 1,600 steps); that needs one of 11.333's
+two ways, a longer cycle or a second one. The late reward (step 3 of 11.333, with the derivation of 11.335) needs
+a turn that ends before its outcome is known, so it meets the same requirement. It needs its own registration, and
+its design is not started.
+
+**The review of this entry before it was recorded.** Two agents in one workflow read the draft against the
+registration, the judge's output and the stored files: a Sonnet checker on every number and an Opus adversary on
+the wording (305,292 tokens; their reports and scripts are kept in `foundation-runs/research_2026-11-22/review349/`).
+The checker found about 150 items right and one wrong: "4.2" in the title and the keyed sentence was a double
+rounding of 8 windows in 1,930 presentations, which is 4.1. The adversary found no fault in the running or the
+scoring, and ten points in my wording, all taken. Three were must-fix: that number; three clauses of the registered
+list that goes with the sentence, which I had shortened, among them the size of the delays; and my explanation of
+the cuts, which credited them to the case 11.343 left, where a turn is filled and nothing is cut. The others: "a
+third" was wrong for one seed; the plain reading now gives the per-item cost and says what the option had to
+remove on the Gate; the controls are shown, since the shuffled one trains with the option and moved; the remark on
+seed 104 cites the record; the requirement for the next step is 11.347's, not this test's, and completing the turn
+would not make room for a newborn's learning runs; the proposal names its limits. I made the adversary's counts
+again myself (`read/posthoc_349.py`) before using them.
+
+**Agents on 22 November.** Six in three workflows (3 Sonnet, 3 Opus), 1,031,293 tokens.

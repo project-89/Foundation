@@ -1,0 +1,116 @@
+{
+ "one_turn": true,
+ "cycle": "exact",
+ "pacemaker": 64,
+ "pacemaker_noise": true,
+ "trials": 1546,
+ "turn_steps": 3500,
+ "turn": {
+  "turn_extra": 26,
+  "turn_over": 14,
+  "turn_fills": 7,
+  "turn_cut": 6
+ },
+ "stats": {
+  "searches": 1930,
+  "novelty_races": 13,
+  "resets": 0,
+  "tune_runs": 1928,
+  "cycle_idle_tunes": 1874,
+  "cycle_idle_learns": 1913,
+  "no_accept": 2
+ },
+ "elapsed": 133093.87000000005,
+ "dt": 0.01,
+ "as_built": {
+  "gap": 100,
+  "race": 800,
+  "tune": 200,
+  "recall": 800,
+  "learn": 800
+ },
+ "timed_steps": 13276852,
+ "report": {
+  "units": 64,
+  "noise": true,
+  "cycles": 3796,
+  "cut": 6,
+  "floored": 0,
+  "held": {
+   "learn": 14
+  },
+  "lengths": {
+   "gap": {
+    "n": 3802,
+    "mean": 99.5744345081536,
+    "cv": 0.22035231014923792
+   },
+   "race": {
+    "n": 3802,
+    "mean": 799.693582325092,
+    "cv": 0.07916453065807649
+   },
+   "race, recorded end": {
+    "n": 3802,
+    "mean": 199.2911625460284,
+    "cv": 0.1585726556899978
+   },
+   "tune": {
+    "n": 3802,
+    "mean": 199.71173066806944,
+    "cv": 0.15847382656297218
+   },
+   "recall": {
+    "n": 3802,
+    "mean": 800.6664913203577,
+    "cv": 0.0782490349883101
+   },
+   "recall, recorded end": {
+    "n": 3802,
+    "mean": 200.22593371909522,
+    "cv": 0.15610366324174785
+   },
+   "learn": {
+    "n": 7578,
+    "mean": 799.0691475323305,
+    "cv": 0.07986056597826247
+   },
+   "learn, recorded end": {
+    "n": 7578,
+    "mean": 200.0193982581156,
+    "cv": 0.16077559859659296
+   },
+   "cycle": {
+    "n": 3796,
+    "mean": 3497.5900948366702,
+    "cv": 0.03857939341907336
+   },
+   "gap, extra": {
+    "n": 13,
+    "mean": 94.53846153846153,
+    "cv": 0.16629942660140626
+   },
+   "race, extra": {
+    "n": 13,
+    "mean": 797.6923076923077,
+    "cv": 0.07651939668693375
+   },
+   "race, extra, recorded end": {
+    "n": 13,
+    "mean": 198.0,
+    "cv": 0.13618365629897705
+   },
+   "fill": {
+    "n": 7,
+    "mean": 683.8571428571429,
+    "cv": 0.05724826428836948
+   },
+   "fill, recorded end": {
+    "n": 7,
+    "mean": 181.42857142857142,
+    "cv": 0.1882070956255951
+   }
+  }
+ },
+ "position": 6
+}

@@ -1,0 +1,92 @@
+{
+ "one_turn": false,
+ "cycle": "exact",
+ "pacemaker": 64,
+ "pacemaker_noise": true,
+ "trials": 1546,
+ "turn_steps": 3500,
+ "turn": {
+  "turn_extra": 0,
+  "turn_over": 0,
+  "turn_fills": 0,
+  "turn_cut": 0
+ },
+ "stats": {
+  "searches": 1931,
+  "novelty_races": 18,
+  "resets": 0,
+  "tune_runs": 1928,
+  "cycle_idle_tunes": 1874,
+  "cycle_idle_learns": 1900,
+  "no_accept": 3
+ },
+ "elapsed": 133331.79999999868,
+ "dt": 0.01,
+ "as_built": {
+  "gap": 100,
+  "race": 800,
+  "tune": 200,
+  "recall": 800,
+  "learn": 800
+ },
+ "timed_steps": 13310054,
+ "report": {
+  "units": 64,
+  "noise": true,
+  "cycles": 3801,
+  "cut": 1,
+  "floored": 0,
+  "held": {
+   "gap": 19,
+   "race": 19
+  },
+  "lengths": {
+   "gap": {
+    "n": 3802,
+    "mean": 100.09521304576539,
+    "cv": 0.22816058797264901
+   },
+   "race": {
+    "n": 3802,
+    "mean": 799.9329300368228,
+    "cv": 0.07907639416047103
+   },
+   "race, recorded end": {
+    "n": 3802,
+    "mean": 199.541820094687,
+    "cv": 0.15682966689262004
+   },
+   "tune": {
+    "n": 3802,
+    "mean": 201.48921620199894,
+    "cv": 0.15900509321697034
+   },
+   "recall": {
+    "n": 3802,
+    "mean": 799.479747501315,
+    "cv": 0.07801875753885372
+   },
+   "recall, recorded end": {
+    "n": 3802,
+    "mean": 199.71199368753287,
+    "cv": 0.15770507886833682
+   },
+   "learn": {
+    "n": 7602,
+    "mean": 800.3800315706393,
+    "cv": 0.07807758129860738
+   },
+   "learn, recorded end": {
+    "n": 7602,
+    "mean": 200.4835569586951,
+    "cv": 0.16049467746801707
+   },
+   "cycle": {
+    "n": 3801,
+    "mean": 3501.7242830833993,
+    "cv": 0.03768544751371511
+   }
+  }
+ },
+ "position": 6
+}

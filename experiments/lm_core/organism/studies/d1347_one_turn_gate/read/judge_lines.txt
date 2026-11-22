@@ -1,0 +1,57 @@
+G-C0 (the arm is the stored configuration plus exactly one_turn true; the reference is the stored configuration; 96 presentations a cue, 24 evaluation presentations, seeds 101 to 104): holds
+G-C1 (the reference made again is the stored record of 11.267, field for field):
+   life 101: same
+   controls 101: same
+   life 102: same
+   controls 102: same
+   life 103: same
+   controls 103: same
+   life 104: same
+   controls 104: same
+   G-C1 holds
+G-C2 (the comparison: a stored life against itself same; the pacemaker's stored life against the exact cycle's different; against itself with one nested number moved by its last digit different; against itself with one nested key removed different): holds
+G-C3 (the arm's short Gate on seed 105): holds
+G-C4 (the turn's counts on every life):
+   PT64 101: presentations 3802, cycles 3796, cut 6, floored 0, turn {'turn_extra': 26, 'turn_over': 14, 'turn_fills': 7, 'turn_cut': 6}, held {'learn': 14}: the report is this life's (presentations, the filing's counts, the turn's counters) ok; one_turn True, cycle exact, pacemaker 64 with noise ok; cycles + cuts = presentations (own gaps timed) ok; no cycle open at the end ok; turn_cut = the pacemaker's cuts ok; turn_extra = further windows timed ok; turn_over = windows held ok; turn_fills = fill windows ok; further gaps = further races ok; age in steps = windows timed + held + the two delays ok
+   PT64 102: presentations 3802, cycles 3797, cut 5, floored 0, turn {'turn_extra': 30, 'turn_over': 14, 'turn_fills': 10, 'turn_cut': 5}, held {'learn': 14}: the report is this life's (presentations, the filing's counts, the turn's counters) ok; one_turn True, cycle exact, pacemaker 64 with noise ok; cycles + cuts = presentations (own gaps timed) ok; no cycle open at the end ok; turn_cut = the pacemaker's cuts ok; turn_extra = further windows timed ok; turn_over = windows held ok; turn_fills = fill windows ok; further gaps = further races ok; age in steps = windows timed + held + the two delays ok
+   PT64 103: presentations 3802, cycles 3797, cut 5, floored 0, turn {'turn_extra': 34, 'turn_over': 18, 'turn_fills': 12, 'turn_cut': 5}, held {'learn': 18}: the report is this life's (presentations, the filing's counts, the turn's counters) ok; one_turn True, cycle exact, pacemaker 64 with noise ok; cycles + cuts = presentations (own gaps timed) ok; no cycle open at the end ok; turn_cut = the pacemaker's cuts ok; turn_extra = further windows timed ok; turn_over = windows held ok; turn_fills = fill windows ok; further gaps = further races ok; age in steps = windows timed + held + the two delays ok
+   PT64 104: presentations 3802, cycles 3800, cut 2, floored 0, turn {'turn_extra': 28, 'turn_over': 8, 'turn_fills': 12, 'turn_cut': 2}, held {'learn': 8}: the report is this life's (presentations, the filing's counts, the turn's counters) ok; one_turn True, cycle exact, pacemaker 64 with noise ok; cycles + cuts = presentations (own gaps timed) ok; no cycle open at the end ok; turn_cut = the pacemaker's cuts ok; turn_extra = further windows timed ok; turn_over = windows held ok; turn_fills = fill windows ok; further gaps = further races ok; age in steps = windows timed + held + the two delays ok
+   PM64 101: presentations 3802, cycles 3798, cut 4, floored 0, turn {'turn_extra': 0, 'turn_over': 0, 'turn_fills': 0, 'turn_cut': 0}, held {'gap': 15, 'race': 15}: the report is this life's (presentations, the filing's counts, the turn's counters) ok; one_turn False, cycle exact, pacemaker 64 with noise ok; cycles + cuts = presentations (own gaps timed) ok; no cycle open at the end ok; turn_cut 0 ok; turn_extra = further windows timed ok; turn_over 0 ok; turn_fills = fill windows ok; further gaps = further races ok; age in steps = windows timed + held + the two delays ok
+   PM64 102: presentations 3802, cycles 3802, cut 0, floored 0, turn {'turn_extra': 0, 'turn_over': 0, 'turn_fills': 0, 'turn_cut': 0}, held {'gap': 18, 'race': 18}: the report is this life's (presentations, the filing's counts, the turn's counters) ok; one_turn False, cycle exact, pacemaker 64 with noise ok; cycles + cuts = presentations (own gaps timed) ok; no cycle open at the end ok; turn_cut 0 ok; turn_extra = further windows timed ok; turn_over 0 ok; turn_fills = fill windows ok; further gaps = further races ok; age in steps = windows timed + held + the two delays ok
+   PM64 103: presentations 3802, cycles 3801, cut 1, floored 0, turn {'turn_extra': 0, 'turn_over': 0, 'turn_fills': 0, 'turn_cut': 0}, held {'gap': 19, 'race': 19}: the report is this life's (presentations, the filing's counts, the turn's counters) ok; one_turn False, cycle exact, pacemaker 64 with noise ok; cycles + cuts = presentations (own gaps timed) ok; no cycle open at the end ok; turn_cut 0 ok; turn_extra = further windows timed ok; turn_over 0 ok; turn_fills = fill windows ok; further gaps = further races ok; age in steps = windows timed + held + the two delays ok
+   PM64 104: presentations 3802, cycles 3802, cut 0, floored 0, turn {'turn_extra': 0, 'turn_over': 0, 'turn_fills': 0, 'turn_cut': 0}, held {'gap': 13, 'race': 13}: the report is this life's (presentations, the filing's counts, the turn's counters) ok; one_turn False, cycle exact, pacemaker 64 with noise ok; cycles + cuts = presentations (own gaps timed) ok; no cycle open at the end ok; turn_cut 0 ok; turn_extra = further windows timed ok; turn_over 0 ok; turn_fills = fill windows ok; further gaps = further races ok; age in steps = windows timed + held + the two delays ok
+G-END (the driver's log ends '11.347 done'; the 12 stored reference files unchanged): holds
+controls: HOLD
+G-RUNGS: 20 of 20 rung lines pass on the arm (R1 to R5 on seeds 101 to 104): HOLDS
+   rungs as the Gate scores them (no line beyond R1 to R5):
+   101: PT64 R1 pass R2 pass R3 pass R4 pass R5 pass   |   PM64 R1 pass R2 pass R3 pass R4 pass R5 pass
+   102: PT64 R1 pass R2 pass R3 pass R4 pass R5 pass   |   PM64 R1 pass R2 pass R3 pass R4 pass R5 pass
+   103: PT64 R1 pass R2 pass R3 pass R4 pass R5 pass   |   PM64 R1 pass R2 pass R3 pass R4 pass R5 pass
+   104: PT64 R1 pass R2 pass R3 pass R4 pass R5 pass   |   PM64 R1 pass R2 pass R3 pass R4 pass R5 pass
+G-PHYSICS (11.256's audit of the Gate's lives, on the arm):
+   PT64 life 101: forms ok; in use: 1930 checks, no mismatch
+   PT64 life 102: forms ok; in use: 1930 checks, no mismatch
+   PT64 life 103: forms ok; in use: 1930 checks, no mismatch
+   PT64 life 104: forms ok; in use: 1930 checks, no mismatch
+   PASSES
+G-OBSERVE (chain_in_life_hop, the arm's and the reference's; asked: the arm's at least the reference's less 0.05): 101 1.000 and 1.000, 102 1.000 and 1.000, 103 1.000 and 1.000, 104 1.000 and 1.000: HOLDS
+the lives' numbers (no line): A after A, after restart, reset control; B after B; A after B; the revised rule, the others' worst drop, the revised rule after restart; chain in life, direct, by the hop, and o; training success A, B
+   PT64 101: A 1.000, restart 1.000, reset 0.264; B 1.000; A after B 1.000; revised 1.000, worst drop 0.000, after restart 1.000; chain 0.094, hop 1.000, o 1.000; training 0.974, 0.976; homes 23; 298 s
+   PT64 102: A 1.000, restart 1.000, reset 0.278; B 1.000; A after B 1.000; revised 1.000, worst drop 0.000, after restart 1.000; chain 0.115, hop 1.000, o 1.000; training 0.981, 0.977; homes 22; 302 s
+   PT64 103: A 1.000, restart 1.000, reset 0.229; B 1.000; A after B 1.000; revised 1.000, worst drop 0.000, after restart 1.000; chain 0.042, hop 1.000, o 1.000; training 0.983, 0.983; homes 21; 306 s
+   PT64 104: A 1.000, restart 1.000, reset 0.271; B 1.000; A after B 1.000; revised 1.000, worst drop 0.042, after restart 1.000; chain 0.604, hop 1.000, o 1.000; training 0.979, 0.981; homes 22; 308 s
+   PM64 101: A 1.000, restart 1.000, reset 0.264; B 1.000; A after B 1.000; revised 1.000, worst drop 0.000, after restart 1.000; chain 0.104, hop 1.000, o 1.000; training 0.974, 0.965; homes 22; 301 s
+   PM64 102: A 1.000, restart 1.000, reset 0.278; B 1.000; A after B 1.000; revised 1.000, worst drop 0.000, after restart 1.000; chain 0.083, hop 1.000, o 1.000; training 0.979, 0.976; homes 20; 303 s
+   PM64 103: A 1.000, restart 1.000, reset 0.229; B 1.000; A after B 1.000; revised 1.000, worst drop 0.000, after restart 1.000; chain 0.052, hop 1.000, o 1.000; training 0.981, 0.986; homes 22; 308 s
+   PM64 104: A 1.000, restart 1.000, reset 0.271; B 1.000; A after B 1.000; revised 1.000, worst drop 0.000, after restart 1.000; chain 0.333, hop 1.000, o 1.000; training 0.977, 0.979; homes 22; 306 s
+the clock (no line): presentations, cycles, cuts; windows during which the clock stood still, in all, by label, per 1,000 presentations and per 1,000 learning presentations; the held windows' share of all steps; the turn's counters
+   PT64 101: presentations 3802 (1930 learning), cycles 3796, cuts 6; held 14 {'learn': 14}, 3.68 per 1,000 presentations, 7.25 per 1,000 learning presentations, 0.084% of the steps; turn {'turn_extra': 26, 'turn_over': 14, 'turn_fills': 7, 'turn_cut': 6}
+   PT64 102: presentations 3802 (1930 learning), cycles 3797, cuts 5; held 14 {'learn': 14}, 3.68 per 1,000 presentations, 7.25 per 1,000 learning presentations, 0.084% of the steps; turn {'turn_extra': 30, 'turn_over': 14, 'turn_fills': 10, 'turn_cut': 5}
+   PT64 103: presentations 3802 (1930 learning), cycles 3797, cuts 5; held 18 {'learn': 18}, 4.73 per 1,000 presentations, 9.33 per 1,000 learning presentations, 0.108% of the steps; turn {'turn_extra': 34, 'turn_over': 18, 'turn_fills': 12, 'turn_cut': 5}
+   PT64 104: presentations 3802 (1930 learning), cycles 3800, cuts 2; held 8 {'learn': 8}, 2.10 per 1,000 presentations, 4.15 per 1,000 learning presentations, 0.048% of the steps; turn {'turn_extra': 28, 'turn_over': 8, 'turn_fills': 12, 'turn_cut': 2}
+   PM64 101: presentations 3802 (1930 learning), cycles 3798, cuts 4; held 30 {'gap': 15, 'race': 15}, 7.89 per 1,000 presentations, 15.54 per 1,000 learning presentations, 0.101% of the steps; turn {'turn_extra': 0, 'turn_over': 0, 'turn_fills': 0, 'turn_cut': 0}
+   PM64 102: presentations 3802 (1930 learning), cycles 3802, cuts 0; held 36 {'gap': 18, 'race': 18}, 9.47 per 1,000 presentations, 18.65 per 1,000 learning presentations, 0.122% of the steps; turn {'turn_extra': 0, 'turn_over': 0, 'turn_fills': 0, 'turn_cut': 0}
+   PM64 103: presentations 3802 (1930 learning), cycles 3801, cuts 1; held 38 {'gap': 19, 'race': 19}, 9.99 per 1,000 presentations, 19.69 per 1,000 learning presentations, 0.128% of the steps; turn {'turn_extra': 0, 'turn_over': 0, 'turn_fills': 0, 'turn_cut': 0}
+   PM64 104: presentations 3802 (1930 learning), cycles 3802, cuts 0; held 26 {'gap': 13, 'race': 13}, 6.84 per 1,000 presentations, 13.47 per 1,000 learning presentations, 0.088% of the steps; turn {'turn_extra': 0, 'turn_over': 0, 'turn_fills': 0, 'turn_cut': 0}
+verdicts: G-RUNGS HOLDS; G-PHYSICS HOLDS; G-OBSERVE HOLDS
+The test HOLDS: every control and the three lines hold.
