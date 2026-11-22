@@ -37738,3 +37738,42 @@ is the first place the idea can fail cheaply. The registered test of L0 waits fo
 
 **Not reviewed.** No second reader has gone through this entry. Its readings of the code are mine and the map's;
 the counts are from the stored reports of 11.331 and 11.343.
+
+## 11.351 THE MEASUREMENT BEFORE THE OUTCOME, BUILT AND TWINNED IN DEVELOPMENT (step L0 of 11.350; code that is off by default; one seed, short runs, not a result; 04:50, 2026-11-22): with every answer rewarded the organism that measures before the outcome is the organism as built, bit for bit; and with `one_turn` it takes away the idle time that option used
+
+**What is built** (`organism.py`, 70 lines added and 2 changed, by `scratchpad/late/patch_measure_first.py`; nothing
+as built calls it). The option `measure_first` (False as built; needs cycle "exact"). With it the two learning runs
+of an item are made before its outcome is known, nudged toward the action just produced, and what they measured is
+kept (`_measure_toward`). The world then answers, at once as before, and the outcome's bookkeeping runs unchanged.
+A reward writes the kept measurement at the rate and with the boost `learn_toward` would have used
+(`_write_measured`, its lines in its order); a failure cuts the answer as before and the measurement is dropped.
+`learn_toward` itself is not touched, so with the option off no line of the old path changes.
+
+**Seen in development** (seed 105, 4 back, 6 per combination, 480 items; a scratch copy of the tree; the wrapper
+`studies/d1351_measure_first/run_first.py` is the law's probe with a passive record of each item and, on request,
+the world's answer replaced by "rewarded"; outputs of the comparison in `studies/d1351_measure_first/dev/`).
+- The code at its defaults is 11.256's stored smoke bit for bit (`same_run.py`).
+- The twin of 11.350's observation (a): in a life where every answer is rewarded, the organism with the option is
+  the organism as built, bit for bit: the same state after each of the 480 items, the same age, the same outputs
+  (`same_run.py`). So on a rewarded item no step of the outcome's bookkeeping reaches into the learning runs, in
+  this configuration and on this life.
+- In the ordinary life the two differ from the first failed item on, as they must; here that is the first item.
+  The run is far too short to learn (evaluation 0.263 and 0.266, chance 0.25; 102 and 99 failed items of 480), so
+  it says nothing about observation (b), the cost of rehearsing an answer that then fails.
+- With the option an item has idle learning runs only when nothing was accepted (1 item of 480, where as built 104
+  have them).
+
+**An interaction with `one_turn`, seen in the same development runs.** `one_turn` works by giving a further window
+the time of the learning runs its item does not have (11.343). With the measurement before the outcome every
+accepted item has its learning runs, and the turn is full when the outcome comes. So a search after the outcome
+finds no room, and neither does a novelty race that bears a home. In the short run with both options the clock
+stood still during 40 windows (14 learning runs, 10 gaps, 10 races and 6 tuning windows), where `one_turn` alone had
+13 (11.343's development run T) and the organism as built 57. A novelty race that accepts nothing still fits, and
+at 64 back that is nearly all of them; but the searches after a failure, 126 to 251 a life there, would each hold
+the clock again. Step L3 of 11.350 removes that cause, since it takes the search out of the item. Until then L0 and
+`one_turn` pull against each other, and a test of L0 should say which of the two it is run with.
+
+**What is not shown.** Anything about learning with the option: observation (b) needs the registered test of
+11.350's L0, which waits for Michael's word on the organism. The twin is one life of 480 items at 4 back; a longer
+twin and one at depth belong to that registration. No second reader has gone through this code; the review comes
+with the registration, before any registered run.

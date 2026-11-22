@@ -1,0 +1,17 @@
+1. the code at its defaults against the stored smoke of 11.256 (same_run.py): K-C1 HOLDS
+2. every answer rewarded: as built against measure_first (same_run.py): K-C1 HOLDS
+      trace pres: same
+      trace train_match: same
+      trace train_reading: same
+      trace train_roles: same
+      trace train_tgt: same
+      checkpoints (1): same
+   items 480 ; rewarded in A0 480 , in M0 480 ; first item whose state differs: None ; ages equal: True
+3. the ordinary life: as built against measure_first: first item whose state differs: 0; first failed item as built: 0; failed items as built 102 of 480, with the option 99
+   D: evaluation 0.263, training targets 0.333, homes 22; idle learning items None, searches None, novelty races 17, sibling failures 8
+   A0: evaluation 0.250, training targets 1.000, homes 14; idle learning items None, searches None, novelty races 9, sibling failures None
+   M0: evaluation 0.250, training targets 1.000, homes 14; idle learning items None, searches None, novelty races 9, sibling failures None
+   A1: evaluation 0.263, training targets 0.333, homes 22; idle learning items None, searches None, novelty races 17, sibling failures 8
+   M1: evaluation 0.266, training targets 0.344, homes 24; idle learning items None, searches None, novelty races 15, sibling failures 11
+   T1: evaluation 0.302, training targets 0.188, homes 20; idle learning items None, searches None, novelty races 13, sibling failures 6
+   (4 back, 6 per combination, one seed: the accuracies are not a result)

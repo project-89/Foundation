@@ -1412,6 +1412,7 @@ class Organism:
     failure_cut = None
     clear_form = None
     one_turn = False
+    measure_first = False
     _turn_used = 0
     _turn_steps = 0
     _turn_seen = None
@@ -1458,7 +1459,7 @@ class Organism:
                  phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False,
                  phase_bells=None, bias_line=None, line_race=None, cycle=None, answer_bound=None,
                  answer_bound_form="rescale", answer_bound_power=2, write_keys="all", pacemaker=None,
-                 pacemaker_noise=True, failure_cut=None, clear_form=None, one_turn=False):
+                 pacemaker_noise=True, failure_cut=None, clear_form=None, one_turn=False, measure_first=False):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1824,6 +1825,12 @@ class Organism:
         if one_turn and cycle != "exact":
             raise ValueError("one_turn needs cycle 'exact' (11.343)")
         self.one_turn = bool(one_turn)                                      # `one_turn` above (11.343)
+        if measure_first and cycle != "exact":
+            raise ValueError("measure_first needs cycle 'exact' (11.350)")
+        # `measure_first` (11.350, step L0; off as built): the two learning runs of an item are made before its outcome
+        # is known, nudged toward the action just produced, and what they measured is kept. A reward then writes it; a
+        # failure cuts the answer as before and the kept measurement is dropped. The outcome still comes at once.
+        self.measure_first = bool(measure_first)
         tm = self.timing
         self._turn_steps = tm.gap + tm.race + tm.tune + tm.recall + 2 * tm.learn
         self._turn_used, self._turn_seen = 0, {}
@@ -1992,6 +1999,9 @@ class Organism:
         _, action, register = self.respond(cue, mask)
         self._produced_action = int(action)
         self._trial_cue = (np.atleast_2d(cue), np.atleast_2d(mask))
+        measured = None
+        if getattr(self, "measure_first", False):           # `measure_first` above (11.350): before the outcome
+            measured = self._measure_toward(cue, mask, self.action_codes[action])
         rewarded = bool(is_rewarded(action))
         self._trials += 1
         if self.recency_period is not None:                 # `recency_period` above: before any reading of the trace
@@ -2072,7 +2082,10 @@ class Organism:
                     if self.split_recency == "unit":  # the reward trace's strike (11.103)
                         self.body.reward_trace[m], self.body.reward_trace_t[m] = 1.0, self.substrate.elapsed
             # Make the action just taken more likely: write toward it.
-            self.learn_toward(cue, mask, self.action_codes[action], after_success=True)
+            if getattr(self, "measure_first", False):       # `measure_first` above (11.350): the kept measurement
+                self._write_measured(measured, after_success=True)
+            else:
+                self.learn_toward(cue, mask, self.action_codes[action], after_success=True)
         elif corrected == register:
             # Make it less likely: weaken the answer. (Not when the evidence gate refiled the cue to another
             # register: that register gave no answer to weaken.)
@@ -2599,6 +2612,61 @@ class Organism:
                 self._write(m, block)
             return
         change = self._equilibrium_propagation(cue, mask, target_code, self.current_register)
+        self._write(self.current_register, change * rate)
+
+    def _measure_toward(self, cue, mask, target_code):
+        """`measure_first` (11.350): the measuring half of learn_toward. The two learning runs with the cue on and the
+        mouth nudged toward and away from `target_code`; nothing is written. Returns None if the last search accepted
+        nothing, else (the registers lit now, or None when the write goes to the routed register; the measured change,
+        or None when no register is lit and no run was made)."""
+        if not self.last_search_accepted:
+            return None
+        cue, mask, target_code = np.atleast_2d(cue), np.atleast_2d(mask), np.atleast_2d(target_code)
+        if self.write_target == "lit":
+            targets = self._lit_registers()
+            if not targets:
+                return targets, None
+            visible = np.arange(self.body.first_hidden)
+            units = np.concatenate([visible] + [self.body.register_units(m) for m in targets])
+            return targets, self._ep_measure(cue, mask, target_code, units)
+        return None, self._equilibrium_propagation(cue, mask, target_code, self.current_register)
+
+    def _write_measured(self, measured, after_success):
+        """`measure_first` (11.350): the writing half of learn_toward, on what _measure_toward kept. The rate, the boost
+        and the per-register writes are learn_toward's own, line for line, in its order."""
+        if measured is None:
+            return
+        targets, change = measured
+        rate = self.learning_rate * (1.0 if after_success else RATE_AFTER_FAILURE)
+        own = getattr(self, "boost_scope", "lit") == "own" and self.write_target == "lit"   # `boost_scope` above
+        boosted = False
+        if self.surprise_boost != 1.0 and getattr(self, "boost_rule", "count") == "confidence":
+            c = 0.0 if self.filing.confidence is None else float(self.filing.confidence[int(self.current_register)])
+            rate *= 1.0 + (self.surprise_boost - 1.0) * (1.0 - c)
+            self.filing.count_event("graded_writes")
+        elif (not own and self.surprise_boost != 1.0
+              and getattr(self, "_boost_left", {}).get(int(self.current_register), 0) > 0):
+            rate *= self.surprise_boost
+            self._boost_left[int(self.current_register)] -= 1
+            self.filing.count_event("boosted_writes")
+            boosted = True
+        if self.write_target == "lit":
+            if not targets:
+                return
+            visible = np.arange(self.body.first_hidden)
+            per = len(self.body.register_units(0))
+            change = change * rate
+            for i, m in enumerate(targets):
+                rows = np.concatenate([np.arange(len(visible)), len(visible) + i * per + np.arange(per)])
+                block = change[np.ix_(rows, rows)]
+                if own and self.surprise_boost != 1.0 and self._boost_left.get(int(m), 0) > 0:
+                    block = block * self.surprise_boost          # this register's own opened state
+                    self._boost_left[int(m)] -= 1
+                    self.filing.count_event("boosted_writes")
+                elif boosted and int(m) != int(self.current_register):
+                    self.filing.count_event("boost_spill")       # boost_scope "lit": the routed register's boost
+                self._write(m, block)
+            return
         self._write(self.current_register, change * rate)
 
     def weaken_answer(self):
