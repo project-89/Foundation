@@ -37100,3 +37100,166 @@ identities ends "T-TWINS HOLD"; the smoke's check ends "O-C3 HOLDS"; the amended
 above. The registered driver makes all of these again from the snapshot.
 
 **Agents today.** Five in three workflows (2 Sonnet, 3 Opus), 1,550,929 tokens.
+
+## 11.346 THE FURTHER WINDOWS TIMED INSIDE THE TURN, READ (03:22, 2026-11-22; the registered test of 11.343 as amended by 11.345; judged once): every control and every line holds and the sentence keyed for that applies: on the four seeds of 11.331 (already read), with `one_turn` the organism stood at -0.007 from the stored pacemaker runs at 64 back and 256 per combination, a cost up to 0.012 not excluded; the clock stood still during 0.199 to 0.391 windows per 1,000 items (0.005% to 0.009% of the steps), where as built 129 to 224 (1.6% to 2.8%)
+
+**What ran.** The registered driver (`run_1343.sh`, from the snapshot of commit bd0b9c0ff), started 12:14:58 on 21
+November. The four runs RT64_2301 to RT64_2304 started between 12:40 and 12:42, four at once, and ended between
+02:34 and 03:02 on 22 November, each with return code 0, after 13.9 to 14.3 hours. No run crashed and none was run
+again. The judge (`judge_1343.py lines`) was run once, at 03:03, after the log's last line "11.343 done". I did not
+open the RT64 logs before it; during the wait I listed the run folder (names, sizes, times) to see the runs alive.
+The judge's output, the driver's log, the start controls' outputs and the post hoc counts used below are in
+`studies/d1343_one_turn/read/`.
+
+**The controls all hold.**
+- At the start, on the driver's own runs: the borrowed instruments are the pacemaker test's byte for byte and O-C0
+  holds; the twin tool ends "T-TWINS HOLD" (T-C0, T-C1, T-C2, T-TWIN, T-PREFIX, T-TURN, T-COUNT each as asked); "O-C6
+  holds": 11.331's stored 64-back smoke, made again from this snapshot at its defaults, is the stored run bit for
+  bit; "O-C3 HOLDS".
+- On the four runs: all eight outputs carry the checkpoints 120, 192, 256 and the registered settings, the stored
+  ones without one_turn. O-C4 holds on each run with every identity of 11.343 and 11.345 (cycles = trials = items
+  recorded = 266,240; nothing cut; no cycle open; the turn's counters equal the pacemaker's own counts; one race,
+  one tuning window and one recall per item; two whole learning runs per item not ended by a fill; the trajectory's
+  age in steps = the steps timed + the held windows at their as-built lengths). O-C5 holds: the first further window
+  fell on items 8, 5, 7 and 2, and the items before it went to the same homes as in the stored run. It is a weak
+  tie, as 11.345 said: homes, not states, of two to eight items.
+- The 20 stored reference files and the stored smoke's 4 have at the end the SHA-256 written down at the start.
+
+**The lines all hold.**
+- VALID: every RT64 run valid at 256 (homes in use 68, 81, 85, 73; nulls 0.273, 0.253, 0.263, 0.253 as the judge
+  prints them).
+- H-BOUND: holds.
+- O-LEARN: the one-turn runs' mean at 256 is 0.973, the stored runs' 0.980: -0.007, asked at least -0.05.
+- O-HOLD: accuracy at 256 less accuracy at 192 is +0.010, +0.016, -0.018 and -0.003, asked at least -0.03 on each.
+- O-CLOCK: the clock stood still during 0.199, 0.334, 0.391 and 0.218 windows per 1,000 training items (53, 89, 104
+  and 58 windows in a life of 266,240 items), asked fewer than 2 on each; the stored runs: 162.4, 128.7, 223.9,
+  207.2.
+
+**The keyed sentence.** "On the four seeds of 11.331, with the further windows timed inside each item's turn
+(`one_turn`), the organism of 11.256 stood at -0.007 from the stored pacemaker runs at 64 back and 256 per
+combination; a cost up to 0.012 is not excluded. The clock stood still during 0.199 to 0.391 windows per 1,000
+items (0.005% to 0.009% of all steps), where as built it stood still during 129 to 224 (1.6% to 2.8% of the
+steps)." With it always: the seeds were already read for the reference arm; the reference arm was not run again: it
+ran on the code of snapshot 2573cde09, eight runs at once, and not beside this arm; the tie between the two codes
+is O-C6 (2,080 items at 64 back, bit for bit) and T-C1 (480 items at 4 back); O-C5 is a weak tie, the homes and not
+the states of the 8, 5, 7 and 2 items before the first further window; O-LEARN's tolerance of 0.05 is about eight
+times the paired standard error 11.336 measured, so it can hardly fail at the ceiling and the bound is the number
+that carries information (in errors, 0.05 would let 2.0% become 7.0%); both arms are at the ceiling, so this is
+about arrival; this is not the lever organism; 128 back is untested; the Gate is not exercised.
+
+**Accuracy by checkpoint, as the judge prints it.**
+
+| seed | stored, 120 | 192 | 256 | one turn, 120 | 192 | 256 |
+|---|---|---|---|---|---|---|
+| 2301 | 0.948 | 0.984 | 0.984 | 0.974 | 0.974 | 0.984 |
+| 2302 | 0.898 | 0.966 | 0.977 | 0.867 | 0.956 | 0.971 |
+| 2303 | 0.961 | 0.966 | 0.971 | 0.938 | 0.979 | 0.961 |
+| 2304 | 0.951 | 0.977 | 0.987 | 0.969 | 0.979 | 0.977 |
+| mean | 0.939 | 0.973 | 0.980 | 0.937 | 0.972 | 0.973 |
+
+Differences of the means, one turn less stored: -0.003 at 120, -0.001 at 192, -0.007 at 256. Paired differences at
+256, seed by seed: +0.000, -0.005, -0.010, -0.010; mean -0.0065, standard error 0.0025; one-sided at 95% with three
+degrees of freedom, a cost up to 0.012 is not excluded.
+
+**The difference at 256, read with care (post hoc; `read/posthoc_346.txt`).** All four paired differences are zero
+or on the cost side. An evaluation is 384 items a run (16 combinations of 24), and in items the one-turn runs
+answered 0, 2, 4 and 4 more wrong at 256: 41 wrong of 1,536 against 31, an error of 2.7% where the stored runs have
+2.0%, about a third more. With this test's own paired standard error the mean stands 2.6 standard errors below
+zero, and zero lies just outside the two-sided 90% interval (-0.012 to -0.001). That standard error rests on four
+differences treated as normal, as the bound does. At 192, where the error level is the same (43 wrong against 41),
+the same pairs differ by +4, +4, -5 and -1 wrong items, a paired standard error of 0.006, which is also what 11.336
+measured on these seeds between two other arms; by that the mean at 256 is about one standard error. The difference
+arose after 192 (-0.001 there): from 192 to 256 two one-turn runs fell (seed 2303 from 8 wrong to 15, the largest
+fall of the eight runs and inside O-HOLD's limit; seed 2304 from 8 to 9) and no stored run did. Three differences
+of one sign among three that are not zero happen one time in eight by chance, and 41 or more of 72 errors on one
+side about one time in seven. I registered no expectation of the sign and no line for a cost below 0.05. So a cost
+of about 0.007 is neither shown nor excluded by this test. What it gives is the bound, 0.012, which in errors would
+let 2.0% become about 3.3%. Settling a cost of that size needs fresh seeds with both arms run side by side, about
+twenty pairs at 11.336's spread.
+
+**The clock (the judge's printed counts; what is marked post hoc is from `read/posthoc_346.txt`).**
+- Held windows in a whole life: 53, 89, 104 and 58, where the stored runs had 43,239, 34,266, 59,602 and 55,174. By
+  the pacemaker's labels they are 49, 73, 92 and 52 held races and 4, 16, 12 and 6 held learning runs, on 51, 81, 98
+  and 55 items of 266,240 (post hoc). The label "race, extra" would also carry 11.345's third route. Post hoc, the
+  held races equal, run by run, the novelty races less the items with nothing accepted and the homes born through a
+  novelty race (21,852 - 21,782 - 21 = 49, and likewise 73, 92 and 52). That is 11.345's count of searches after the
+  outcome that went to a novelty race, so by these counts the third route was not taken. The held learning runs sit
+  on 2, 8, 6 and 3 items, and those are exactly the held items whose home serves there for the first time.
+- Held time as a share of all steps: 0.0045%, 0.0076%, 0.0089% and 0.0050%, against 2.04%, 1.62%, 2.79% and 2.59%.
+  The mean item lasts 3,500.0 to 3,500.6 steps, where in the stored runs it lasted about 3,558 to 3,601 (post hoc,
+  from their held windows): the one-turn life is 1.6% to 2.8% shorter in steps, all of it taken from idle learning
+  runs.
+- The rate falls through the life. Per 1,000 items: the first 2,080 items 2.4, 8.2, 4.8 and 3.8 (5, 17, 10 and 8
+  windows), above the limit of 2 on all four runs; from there to 120 per combination 0.35, 0.46, 0.70 and 0.35,
+  where 70% to 86% of the items with a held window fall (post hoc: 43, 57, 84 and 43 of them); from 120 to 192: 0.04,
+  0.17, 0.07, 0.05; from 192 to 256: 0.030, 0.030, 0.045, 0.045 (two or three windows in 66,560 items). O-CLOCK is a
+  whole-life average and says nothing against that. Post hoc, the first half of the life is also when the registers
+  first serve as homes (all but 1, 7, 2 and 3 of the 68, 80, 84 and 73 had done so by 120). But except for the
+  learning runs of the 2 to 8 newborn homes, the held windows are not on the items where homes are born: 82% to 92%
+  of them are second races of searches after a failure.
+- Further windows timed inside the turn: 44,022, 42,666, 51,268 and 48,361, on 8.2%, 8.0%, 9.6% and 9.1% of the
+  items; 21,930, 21,228, 25,520 and 24,101 turns were ended by a shortened idle run.
+
+**What the option leaves as it was (post hoc counts; no line).** By the code the rule that calls the extra race is
+untouched, and the race is about as frequent on the means: novelty races 21,852, 21,137, 25,431 and 24,032, where
+the stored runs had 21,424, 16,838, 29,578 and 27,368 (means 23,113 and 23,802, one item in eleven or twelve; seed
+by seed the two arms differ by +2%, +26%, -14% and -12%, and single runs range from one item in 9.0 to one in
+15.8). Nearly every one still ends with nothing accepted: the item's search accepted nothing on 21,782, 21,043,
+25,313 and 23,958 items, where the stored runs had 21,332, 16,729, 29,503 and 27,270. The option gives the extra
+race a place in the turn; it does not touch what calls it. Why a home falls short of its own bar that often is as
+open as 11.343 left it.
+The two arms are different lives of the same seed: of 266,240 items, 78,982, 88,240, 145,026 and 70,879 went to the
+same home as in the stored run. Homes in use at the end: 68, 81, 85 and 73, against 74, 85, 72 and 82.
+
+**What I expected (11.343, 11.345), and what came: nine hits, one miss.**
+- The controls all hold (9 in 10): they do.
+- O-LEARN holds (19 in 20): it does.
+- The mean paired difference at 256 within 0.010 of zero (4 in 5), no sign expected: -0.0065, inside; the sign came
+  out the same on three seeds and zero on the fourth, which I did not foresee and read above.
+- O-HOLD holds (9 in 10): it does.
+- VALID and H-BOUND hold (19 in 20): they do.
+- Held windows between 0.1 and 1.0 per 1,000 on every run (3 in 4): yes.
+- Under 2 on every run (9 in 10): yes.
+- 11.345's sharper expectation, 0.2 to 0.6 on every run (3 in 4): MISS. Seed 2301 stood at 0.199, below the range,
+  on the side of fewer held windows (53 windows; 54 would have been inside); the other three are inside. What I
+  called a bound there was computed from the stored lives' counters and does not bind another life: on seed 2303
+  the second races held were 92 where the stored life's counters gave 56, so the run's 0.391 stands above the 0.35
+  I computed for the two kinds. With the 0.08 I allowed for the third route the figure was 0.43, but this run took
+  no third route (the identity above), so the excess over 0.35 is real. The learning runs I counted at two for
+  every home born through a novelty race (38 to 40 a life) were 4 to 16: of the 21 to 26 homes born that way, 2 to
+  8 were rewarded on the item that bore them.
+- The difference of the means at 120 within 0.04 of zero (2 in 3): -0.003, inside.
+- The share of items with a further window between 6% and 12% on every run (3 in 4): 8.0% to 9.6%, inside.
+Not an expectation with odds: I wrote about sixteen hours of wall time; the runs took 13.9 to 14.3. The stored runs
+took 20.7 to 21.8 hours with eight at once, so the two are not comparable and nothing is claimed about speed.
+
+**What it cannot show.** As registered (11.343, 11.345): that the organism learns faster or slower (both arms end
+at the ceiling); anything about a stream (one item is still one call and the reward comes at once); that the
+remaining held windows are harmless; why one item in ten is not recognized by its own home; anything about the Gate
+(under `gate.observe` an item with nothing accepted leaves its turn unfinished and the next item counts a cut, as
+built). Two of these figures are sharper now than when they were written: "one item in ten" is one in eleven or
+twelve on the means of both arms, and the remaining held windows fall mostly in the first half of the life, on
+searches after a failure.
+
+**What follows, and whose it is.** Nothing is adopted by this entry. As registered, I would propose that later
+steps of continuous operation build on `one_turn`. 11.345 makes carrying it forward wait for the Gate's rungs, so
+those come first, under their own registration. The late reward (step 3 of 11.333, with the derivation of 11.335)
+would follow and needs its own registration. Whether `one_turn` joins the standing configuration is Michael's to
+say. The choices of 11.343 that were mine (the third way in place of a longer cycle, the stored runs as the
+reference, four seeds, the tolerances, the limit) stay strikable.
+
+**The review of this entry before it was recorded.** Two agents in one workflow read the draft against the
+registration, the judge's code and output, and the stored files: a Sonnet checker on every number and an Opus
+adversary on wording and method (280,811 tokens; their reports and scripts are kept in
+`foundation-runs/research_2026-11-22/review346/`). The checker found about 175 numbers and quotations right and one
+rounding to mend ("3.2%" is now "about 3.3%"). The adversary found no fault in the judge and none in the numbers,
+and ten points in my wording, all taken. Two were must-fix: the list that goes with the keyed sentence had lost
+O-C5's weakness and half of 11.345's clause on the tolerance; and my last paragraph named the late reward as the
+next step, where 11.345 puts the Gate's rungs first. The others: the title now names the seeds; the paragraph on
+the difference at 256 compares with 192 and gives the cost seen in errors, where my draft compared with 120 and
+gave only the bound; "they sit where homes are born" was wrong for most held windows and is replaced by the counts;
+the attribution of the held windows rests on an identity of the counters, not on the labels; "nothing accepted" is
+counted in items; the miss is called a miss. I made the adversary's counts again myself (`posthoc_346.py`, parts 5
+and 6) before using them.
+
+**Agents on 22 November.** Two in one workflow (1 Sonnet, 1 Opus), 280,811 tokens.

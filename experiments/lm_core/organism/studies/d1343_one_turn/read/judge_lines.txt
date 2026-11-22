@@ -1,0 +1,47 @@
+   RT64_2301: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2301, cycle exact, pacemaker 64, one_turn True: ok
+   RT64_2302: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2302, cycle exact, pacemaker 64, one_turn True: ok
+   RT64_2303: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2303, cycle exact, pacemaker 64, one_turn True: ok
+   RT64_2304: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2304, cycle exact, pacemaker 64, one_turn True: ok
+   RP64_2301: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2301, cycle exact, pacemaker 64, one_turn absent: ok
+   RP64_2302: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2302, cycle exact, pacemaker 64, one_turn absent: ok
+   RP64_2303: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2303, cycle exact, pacemaker 64, one_turn absent: ok
+   RP64_2304: checkpoints [120, 192, 256], depth 64, per combination 256, seed 2304, cycle exact, pacemaker 64, one_turn absent: ok
+O-C4 (the turn's counts on each RT64 run):
+   RT64_2301: trials 266240, cycles 266240, cut 0, floored 0, turn {'turn_extra': 44022, 'turn_over': 53, 'turn_fills': 21930, 'turn_cut': 0}, held {'learn': 4, 'race, extra': 49}, further gaps 21979, races 21979 in [127, 21979], tuning windows 113: one_turn, pacemaker 64 with noise ok; cycles = trials = items recorded ok; cut 0 ok; turn_cut 0 ok; no cycle open ok; own gaps timed = trials ok; turn_extra = further windows timed ok; turn_over = windows held ok; turn_fills = fill windows ok; further gaps = further races, within the searches' bounds ok; further tuning windows = tune_runs + idle tunes - trials ok; races, tuning windows, recalls: one per item ok; whole learning runs: two per item not ended by a fill ok; age in steps = timed + held ok
+   RT64_2302: trials 266240, cycles 266240, cut 0, floored 0, turn {'turn_extra': 42666, 'turn_over': 89, 'turn_fills': 21228, 'turn_cut': 0}, held {'learn': 16, 'race, extra': 73}, further gaps 21301, races 21301 in [164, 21301], tuning windows 137: one_turn, pacemaker 64 with noise ok; cycles = trials = items recorded ok; cut 0 ok; turn_cut 0 ok; no cycle open ok; own gaps timed = trials ok; turn_extra = further windows timed ok; turn_over = windows held ok; turn_fills = fill windows ok; further gaps = further races, within the searches' bounds ok; further tuning windows = tune_runs + idle tunes - trials ok; races, tuning windows, recalls: one per item ok; whole learning runs: two per item not ended by a fill ok; age in steps = timed + held ok
+   RT64_2303: trials 266240, cycles 266240, cut 0, floored 0, turn {'turn_extra': 51268, 'turn_over': 104, 'turn_fills': 25520, 'turn_cut': 0}, held {'learn': 12, 'race, extra': 92}, further gaps 25612, races 25612 in [181, 25612], tuning windows 136: one_turn, pacemaker 64 with noise ok; cycles = trials = items recorded ok; cut 0 ok; turn_cut 0 ok; no cycle open ok; own gaps timed = trials ok; turn_extra = further windows timed ok; turn_over = windows held ok; turn_fills = fill windows ok; further gaps = further races, within the searches' bounds ok; further tuning windows = tune_runs + idle tunes - trials ok; races, tuning windows, recalls: one per item ok; whole learning runs: two per item not ended by a fill ok; age in steps = timed + held ok
+   RT64_2304: trials 266240, cycles 266240, cut 0, floored 0, turn {'turn_extra': 48361, 'turn_over': 58, 'turn_fills': 24101, 'turn_cut': 0}, held {'race, extra': 52, 'learn': 6}, further gaps 24153, races 24153 in [121, 24153], tuning windows 107: one_turn, pacemaker 64 with noise ok; cycles = trials = items recorded ok; cut 0 ok; turn_cut 0 ok; no cycle open ok; own gaps timed = trials ok; turn_extra = further windows timed ok; turn_over = windows held ok; turn_fills = fill windows ok; further gaps = further races, within the searches' bounds ok; further tuning windows = tune_runs + idle tunes - trials ok; races, tuning windows, recalls: one per item ok; whole learning runs: two per item not ended by a fill ok; age in steps = timed + held ok
+O-C5 (the same life as the stored run until the first further window):
+   seed 2301: first further window on item 8; the 8 items before it went to the same homes as in the stored run: ok (of all 266240 items, 78982 went to the same home)
+   seed 2302: first further window on item 5; the 5 items before it went to the same homes as in the stored run: ok (of all 266240 items, 88240 went to the same home)
+   seed 2303: first further window on item 7; the 7 items before it went to the same homes as in the stored run: ok (of all 266240 items, 145026 went to the same home)
+   seed 2304: first further window on item 2; the 2 items before it went to the same homes as in the stored run: ok (of all 266240 items, 70879 went to the same home)
+controls: HOLD
+VALID at 256: RT64_2301 ok (slots 68, nulls 0.273), RT64_2302 ok (slots 81, nulls 0.253), RT64_2303 ok (slots 85, nulls 0.263), RT64_2304 ok (slots 73, nulls 0.253): HOLDS
+H-BOUND: HOLDS
+accuracy by checkpoint:
+   RP64_2301 (stored): 120 0.948  192 0.984  256 0.984
+   RP64_2302 (stored): 120 0.898  192 0.966  256 0.977
+   RP64_2303 (stored): 120 0.961  192 0.966  256 0.971
+   RP64_2304 (stored): 120 0.951  192 0.977  256 0.987
+   RT64_2301: 120 0.974  192 0.974  256 0.984
+   RT64_2302: 120 0.867  192 0.956  256 0.971
+   RT64_2303: 120 0.938  192 0.979  256 0.961
+   RT64_2304: 120 0.969  192 0.979  256 0.977
+   at 120: one turn 0.937, stored pacemaker 0.939, difference -0.003 (no line)
+   at 192: one turn 0.972, stored pacemaker 0.973, difference -0.001 (no line)
+   at 256: one turn 0.973, stored pacemaker 0.980, difference -0.007 (asked at least -0.05)
+   O-LEARN HOLDS
+O-HOLD (accuracy at 256 minus at 192, asked at least -0.03 on each RT64 run): RT64_2301 +0.010, RT64_2302 +0.016, RT64_2303 -0.018, RT64_2304 -0.003: HOLDS
+O-CLOCK (windows during which the clock stood still, per 1,000 training items; asked fewer than 2 on each RT64 run): 2301 0.199 (stored run 162.4), 2302 0.334 (stored run 128.7), 2303 0.391 (stored run 223.9), 2304 0.218 (stored run 207.2): HOLDS
+the turn's counters, and the share of items with a further window (no line): 2301 {'turn_extra': 44022, 'turn_over': 53, 'turn_fills': 21930, 'turn_cut': 0}, share 0.0824; 2302 {'turn_extra': 42666, 'turn_over': 89, 'turn_fills': 21228, 'turn_cut': 0}, share 0.0797; 2303 {'turn_extra': 51268, 'turn_over': 104, 'turn_fills': 25520, 'turn_cut': 0}, share 0.0959; 2304 {'turn_extra': 48361, 'turn_over': 58, 'turn_fills': 24101, 'turn_cut': 0}, share 0.0905
+windows during which the clock stood still, per 1,000 items, by stretch of the life (no line):
+   2301: first 2,080 items 2.404; from there to 120 0.350; 120 to 192 0.040; 192 to 256 0.030
+   2302: first 2,080 items 8.173; from there to 120 0.464; 120 to 192 0.174; 192 to 256 0.030
+   2303: first 2,080 items 4.808; from there to 120 0.701; 120 to 192 0.067; 192 to 256 0.045
+   2304: first 2,080 items 3.846; from there to 120 0.350; 120 to 192 0.053; 192 to 256 0.045
+held time as a share of all steps (no line): 2301 0.0045% (stored run 2.04%), 2302 0.0076% (stored run 1.62%), 2303 0.0089% (stored run 2.79%), 2304 0.0050% (stored run 2.59%)
+paired differences at 256, one turn minus stored pacemaker, seed by seed (no line): 2301 +0.000, 2302 -0.005, 2303 -0.010, 2304 -0.010; mean -0.0065, standard error 0.0025; one-sided 95% bound: a cost up to 0.012 is not excluded
+wall time, hours (no line; the stored runs ran eight at once): RT64_2301 13.9, RT64_2302 14.2, RT64_2303 14.3, RT64_2304 14.0; RP64_2301 21.4, RP64_2302 21.8, RP64_2303 20.7, RP64_2304 21.1
+verdicts: VALID HOLDS; H-BOUND HOLDS; O-LEARN HOLDS; O-HOLD HOLDS; O-CLOCK HOLDS
+The test HOLDS: every control and every line holds.

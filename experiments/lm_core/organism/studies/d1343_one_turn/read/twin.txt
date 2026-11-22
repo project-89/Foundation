@@ -1,0 +1,9 @@
+T-C0: B against B: same (0 of 19 parts differ); B against T: different (17 of 19 parts differ): as asked
+T-C1: A against the stored S_pm: 0 of 19 parts differ: as asked
+T-C2: B against A: 0 of 19 parts differ: as asked
+T-TWIN: Z against N: 0 of 19 parts differ; item records equal; Z's held windows 10, its windows that did not fit 10: as asked
+T-PREFIX: B and T: first further window on item 9 and 9 (first timed or held in T: 9); the 9 items before it equal; clock after it 364.64 against 371.64; E and N: first further window on item 9 and 9 (first timed or held in N: 9); the 9 items before it equal; clock after it 359.00 against 350.00: as asked
+T-TURN: the turn is 35 time units; N: 472 of 480 items advance the clock by exactly the turn, 8 items had a window that did not fit (each longer: True); E (as built): 17 items with a further window, each longer than the turn (44, 46, 55), the other 463 exactly the turn: as asked
+T-COUNT: trials 480, cycles 480, cut 0, turn {'turn_extra': 60, 'turn_over': 13, 'turn_fills': 21, 'turn_cut': 0}, held {'learn': 6, 'race, extra': 7}, further gaps 28, races 28 in [12, 28], tuning windows 11; cycles = trials = items ok; cut 0 ok; turn_cut 0 ok; no cycle open ok; one_turn recorded ok; turn_extra = timed further windows ok; turn_over = held windows ok; turn_fills = fill windows ok; further gaps = further races, in the searches' bounds ok; further tuning windows ok; races, tuning windows, recalls: one per item ok; whole learning runs: two per item not ended by a fill ok; age in steps = timed + held ok: as asked
+verdicts: T-C0 as asked; T-C1 as asked; T-C2 as asked; T-TWIN as asked; T-PREFIX as asked; T-TURN as asked; T-COUNT as asked
+T-TWINS HOLD

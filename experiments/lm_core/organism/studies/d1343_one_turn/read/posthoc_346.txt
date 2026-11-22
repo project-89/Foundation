@@ -1,0 +1,61 @@
+1. Evaluation errors at each checkpoint (16 combinations x 24 = 384 evaluation items a run)
+   2301: 120: stored 20 wrong, one turn 10 wrong (-10); 192: stored 6 wrong, one turn 10 wrong (+4); 256: stored 6 wrong, one turn 6 wrong (+0)
+   2302: 120: stored 39 wrong, one turn 51 wrong (+12); 192: stored 13 wrong, one turn 17 wrong (+4); 256: stored 9 wrong, one turn 11 wrong (+2)
+   2303: 120: stored 15 wrong, one turn 24 wrong (+9); 192: stored 13 wrong, one turn 8 wrong (-5); 256: stored 11 wrong, one turn 15 wrong (+4)
+   2304: 120: stored 19 wrong, one turn 12 wrong (-7); 192: stored 9 wrong, one turn 8 wrong (-1); 256: stored 5 wrong, one turn 9 wrong (+4)
+   all four at 120: stored 93 wrong of 1536 (6.05%), one turn 97 wrong of 1536 (6.32%)
+   all four at 192: stored 41 wrong of 1536 (2.67%), one turn 43 wrong of 1536 (2.80%)
+   all four at 256: stored 31 wrong of 1536 (2.02%), one turn 41 wrong of 1536 (2.67%)
+2. Counters, stored pacemaker run -> one-turn run
+   novelty_races        21424 -> 21852   16838 -> 21137   29578 -> 25431   27368 -> 24032
+   no_accept            21361 -> 21796   16766 -> 21070   29519 -> 25358   27300 -> 23972
+   cycle_idle_tunes     21332 -> 21782   16729 -> 21043   29503 -> 25313   27270 -> 23958
+   cycle_idle_learns    22259 -> 22620   18004 -> 22302   30599 -> 26358   28223 -> 24871
+   born_open            74 -> 68   86 -> 79   72 -> 83   80 -> 73
+   born_race            11 -> 12   14 -> 12   13 -> 10   12 -> 12
+   born_novelty         19 -> 21   19 -> 21   19 -> 26   20 -> 22
+   born_recruit         44 -> 35   53 -> 46   40 -> 47   48 -> 39
+   recruits_new         44 -> 35   53 -> 46   40 -> 47   48 -> 39
+   recruits_existing    67 -> 78   119 -> 91   98 -> 89   78 -> 68
+   recruit_none         29 -> 14   37 -> 27   16 -> 45   30 -> 14
+   sibling_failures     154 -> 127   251 -> 220   162 -> 244   234 -> 126
+   family_fail          1226 -> 996   1789 -> 2165   1354 -> 1298   1329 -> 1171
+   searches             266380 -> 266367   266449 -> 266404   266394 -> 266421   266396 -> 266361
+   tune_runs            245019 -> 244571   249683 -> 245334   236875 -> 241063   239096 -> 242389
+   in_use at the end    74 -> 68   85 -> 81   72 -> 85   82 -> 73
+3. Items with a held window on the one-turn runs (items record)
+   2301: items 266240; items with a held window 51 (0.0192%), windows 53; first on item 23, last on item 260259; cumulative by item 64, 2080, 26624, 124800, 199680, end: [1, 3, 21, 46, 49, 51]; items with a further window 21930 (8.24%); items with a novelty race 21852
+   2302: items 266240; items with a held window 81 (0.0304%), windows 89; first on item 5, last on item 231009; cumulative by item 64, 2080, 26624, 124800, 199680, end: [4, 9, 24, 66, 79, 81]; items with a further window 21228 (7.97%); items with a novelty race 21137
+   2303: items 266240; items with a held window 98 (0.0368%), windows 104; first on item 390, last on item 254994; cumulative by item 64, 2080, 26624, 124800, 199680, end: [0, 6, 25, 90, 95, 98]; items with a further window 25520 (9.59%); items with a novelty race 25431
+   2304: items 266240; items with a held window 55 (0.0207%), windows 58; first on item 16, last on item 260714; cumulative by item 64, 2080, 26624, 124800, 199680, end: [1, 5, 22, 48, 52, 55]; items with a further window 24101 (9.05%); items with a novelty race 24032
+4. Elapsed and steps
+   2301: steps 931880288, timed 931837888, held windows {'learn': 4, 'race, extra': 49} = 42400 steps (timed + held = 931880288; share 0.0045%); steps per item 3500.15; cycle mean 3499.99 cv 0.0378
+   2302: steps 931878100, timed 931806900, held windows {'learn': 16, 'race, extra': 73} = 71200 steps (timed + held = 931878100; share 0.0076%); steps per item 3500.14; cycle mean 3499.88 cv 0.0378
+   2303: steps 931993202, timed 931910002, held windows {'learn': 12, 'race, extra': 92} = 83200 steps (timed + held = 931993202; share 0.0089%); steps per item 3500.58; cycle mean 3500.26 cv 0.0378
+   2304: steps 931846934, timed 931800534, held windows {'race, extra': 52, 'learn': 6} = 46400 steps (timed + held = 931846934; share 0.0050%); steps per item 3500.03; cycle mean 3499.85 cv 0.0379
+   stored 2301: held {'gap': 21564, 'race': 21564, 'tune': 111}; cycles 266240; lengths keys ['cycle', 'gap', 'learn', 'learn, recorded end', 'race', 'race, recorded end', 'recall', 'recall, recorded end', 'tune']
+   stored 2302: held {'gap': 17047, 'race': 17047, 'tune': 172}; cycles 266240; lengths keys ['cycle', 'gap', 'learn', 'learn, recorded end', 'race', 'race, recorded end', 'recall', 'recall, recorded end', 'tune']
+   stored 2303: held {'gap': 29732, 'race': 29732, 'tune': 138}; cycles 266240; lengths keys ['cycle', 'gap', 'learn', 'learn, recorded end', 'race', 'race, recorded end', 'recall', 'recall, recorded end', 'tune']
+   stored 2304: held {'gap': 27524, 'race': 27524, 'tune': 126}; cycles 266240; lengths keys ['cycle', 'gap', 'learn', 'learn, recorded end', 'race', 'race, recorded end', 'recall', 'recall, recorded end', 'tune']
+5. Added after the review of the draft (the reviewer's counts, made again here)
+   2301: novelty races - items with nothing accepted - homes born through a novelty race = 21852 - 21782 - 21 = 49; held 'race, extra' 49; held 'learn' 4
+      items with a held window by stretch (first 2,080; to 120; 120 to 192; 192 to 256): [3, 43, 3, 2] of 51; items with one held window 49, with two 2; held items whose home register appears there for the first time: 2 (of them with two held windows: 2)
+      registers that serve as a home at least once: 68; first appearances by stretch: [29, 38, 1, 0]
+   2302: novelty races - items with nothing accepted - homes born through a novelty race = 21137 - 21043 - 21 = 73; held 'race, extra' 73; held 'learn' 16
+      items with a held window by stretch (first 2,080; to 120; 120 to 192; 192 to 256): [9, 57, 13, 2] of 81; items with one held window 73, with two 8; held items whose home register appears there for the first time: 8 (of them with two held windows: 8)
+      registers that serve as a home at least once: 80; first appearances by stretch: [33, 40, 5, 2]
+   2303: novelty races - items with nothing accepted - homes born through a novelty race = 25431 - 25313 - 26 = 92; held 'race, extra' 92; held 'learn' 12
+      items with a held window by stretch (first 2,080; to 120; 120 to 192; 192 to 256): [6, 84, 5, 3] of 98; items with one held window 92, with two 6; held items whose home register appears there for the first time: 6 (of them with two held windows: 6)
+      registers that serve as a home at least once: 84; first appearances by stretch: [35, 47, 1, 1]
+   2304: novelty races - items with nothing accepted - homes born through a novelty race = 24032 - 23958 - 22 = 52; held 'race, extra' 52; held 'learn' 6
+      items with a held window by stretch (first 2,080; to 120; 120 to 192; 192 to 256): [5, 43, 4, 3] of 55; items with one held window 52, with two 3; held items whose home register appears there for the first time: 3 (of them with two held windows: 3)
+      registers that serve as a home at least once: 73; first appearances by stretch: [34, 36, 2, 1]
+   stored 2301: held windows {'gap': 21564, 'race': 21564, 'tune': 111} = 19429800 steps at their as-built lengths (73.0 per item)
+   stored 2302: held windows {'gap': 17047, 'race': 17047, 'tune': 172} = 15376700 steps at their as-built lengths (57.8 per item)
+   stored 2303: held windows {'gap': 29732, 'race': 29732, 'tune': 138} = 26786400 steps at their as-built lengths (100.6 per item)
+   stored 2304: held windows {'gap': 27524, 'race': 27524, 'tune': 126} = 24796800 steps at their as-built lengths (93.1 per item)
+6. The paired differences at 192 and 256, in items of 384, and their statistics
+   at 192: differences in items [-4, -4, 5, 1]; mean -0.00130, standard error 0.00568; mean/se -0.23; mean + 2.3534 se +0.01205; mean - 2.3534 se -0.01466
+   at 256: differences in items [0, -2, -4, -4]; mean -0.00651, standard error 0.00249; mean/se -2.61; mean + 2.3534 se -0.00064; mean - 2.3534 se -0.01238
+   the mean at 256 over the standard error at 192: -1.15
+   41 or more of 72 errors on one side by chance: 0.144
