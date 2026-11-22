@@ -37263,3 +37263,121 @@ counted in items; the miss is called a miss. I made the adversary's counts again
 and 6) before using them.
 
 **Agents on 22 November.** Two in one workflow (1 Sonnet, 1 Opus), 280,811 tokens.
+
+## 11.347 THE GATE'S RUNGS WITH THE FURTHER WINDOWS TIMED INSIDE THE TURN (preregistered 03:41, 2026-11-22, before any run of the option on the Gate's seeds exists; the organism's code is unchanged since 11.345): the condition 11.345 set before `one_turn` is carried forward; on seeds 101 to 104 the organism with the option is asked to pass R1 to R5 and the Gate's physics audit, beside the pacemaker organism made again from the same code
+
+**Why.** 11.345 item 8: "Carrying one_turn forward needs the Gate's rungs." 11.346 read the 64-back test and left
+this as the next step, under its own registration. Nothing else is asked here.
+
+**What the Gate does with the option (by reading the code; nothing in it is changed).**
+- The Gate hands its configuration to the organism key by key (`gate.make_organism`), so `one_turn` passes through.
+  `gate.py`, `run_experiments.py` and `worlds.py` are the bridge snapshot's bytes, as 11.256 pinned them.
+- Three of the Gate's operations lie outside the turn, as built. The delay runs 2,000 steps on the substrate and
+  the clock does not move. Kill-and-restart keeps the couplings, the filing and the clock (they are pickled) and
+  draws the fast state again. And `observe`, the teaching phase of the chain, shows a cue and then calls the
+  learning write directly (`respond`, then `learn_toward`), not through `learn_from_reward`.
+- So in `observe` the organism never reaches the place where the option fills what is left of a turn. Two things
+  follow. An observed item on which nothing is accepted leaves its turn unfinished and the next onset counts a cut,
+  as built (11.345). And, new with the option: an observed item with a further window has used 2,800 steps and has
+  no room for its two learning runs; they are held at their as-built length, the turn is not filled, and the next
+  onset counts a cut. The as-built organism has no cut there: its extra gap and race are held and the learning runs
+  complete the cycle. At a cut the pacemaker starts the new cycle from where it stands (`begin`: the phase is set
+  to zero and the cut is counted).
+- The Gate's evaluations are made on the living organism, not on a copy, and each is a whole turn with the option
+  too (the idle learning runs fill it).
+
+**Seen in development, before this entry** (seed 105, which is not one of the Gate's seeds; a scratch copy of the
+tree at commit 71caea401 with the new study folder; not a result).
+- The stored Gate smoke of 11.256 (PM64 on seed 101, 4 presentations a cue, 2 evaluation presentations; life and
+  controls), made again through the new runner at the code's defaults, is the stored record field for field.
+- A short life with the option (seed 105, the same short counts) completes: 246 presentations, 244 cycles, 2 cuts,
+  20 further windows timed, 6 learning runs held, 8 turns ended by a shortened idle run.
+- A whole life and its controls on seed 105, both arms. Both pass R1 to R5 on that seed. As built: 3,802
+  presentations on the life's organism, no cut, 40 held windows (20 gaps and 20 races), 10.5 per 1,000
+  presentations and 0.135% of the steps. With the option: 3,802 presentations, 4 cuts, 28 further windows timed, 10
+  learning runs held (2.6 per 1,000 presentations, 0.060% of the steps), 10 fills. A second run of that life with
+  passive wrappers (`foundation-scratch/gate_dev/dev_where.py`, not an instrument) showed where they fall: all four
+  cuts are observed items with a further window, 2,800 steps used; eight of the ten held learning runs are theirs
+  and two belong to one trained item, whose turn was then filled.
+- Nine identities of the turn's counts hold on all four development lives; they are G-C4 below.
+- The judge on stand-ins (the stored pacemaker records renamed, with one_turn added to their configuration, and
+  the development reports of seed 105 under each seed's name): same against same, every control and both lines
+  hold; one number changed in a reference record, G-C1 fails and no line is read; one rung made to fail, G-RUNGS
+  fails at 19 of 20; one configuration key changed, G-C0 fails; one counter off by one, G-C4 fails.
+
+**What is registered** (`studies/d1347_one_turn_gate`: `gate_turn.py`, `same_gate.py`, `run_1347.sh`,
+`judge_1347.py`; everything runs from one snapshot of the commit that carries this entry or its amendment).
+- The arm PT64: the pacemaker's Gate configuration, read from the stored lives of 11.267
+  (`foundation-runs/d1256/gate_p`; all eight records hold one configuration of 72 keys), plus exactly `one_turn`:
+  true. The reference PM64: that configuration, made again beside the arm from the same snapshot.
+- Seeds 101 to 104, the Gate's life and controls, the Gate's own counts (96 presentations a cue, 24 evaluation
+  presentations). Sixteen jobs, at most eight at once, about ten minutes by the development runs.
+- Each job is the one `run_experiments.py` makes, run by its own `run_job` in one process (`gate_turn.py`); the
+  only addition is that the life's organism is pickled after the record is written, for the pacemaker's report and
+  the turn's report (`pm_report.py`, `turn_report.py`, unchanged). The rungs are scored by the Gate's own `--score`,
+  one block a seed, as 11.256 scored them.
+- The driver checks that `organism.py` and `pacemaker.py` are the bytes 11.343 ran (`run-bd0b9c0ff`). It prints no
+  rung and no accuracy. The judge is run once, after "11.347 done".
+
+**Controls** (if one fails, no line is read).
+- G-C0: every arm record carries the stored configuration plus exactly `one_turn` true, every reference record the
+  stored configuration; all with the Gate's own counts and seeds.
+- G-C1: the reference made again is the stored record of 11.267 field for field, on the four lives and the four
+  controls (`same_gate.py`; only the wall time is left out). It ties today's code at its defaults to the code that
+  made the stored lives, and shows the runner passive. The driver checks it first on the stored smoke.
+- G-C2: the comparison says "same" of a stored life against itself and "different" of the pacemaker's stored life
+  against the exact cycle's stored life of the same seed.
+- G-C3: the arm's short Gate on seed 105 completes with its records, its organism, its reports and its score, and
+  the turn's counts hold on it. No rung is read.
+- G-C4, on each of the eight lives: the life records its arm's setting, cycle "exact" and the pacemaker of 64 with
+  its noise; cycles + cuts = presentations; no cycle is open at the end; the option's count of cuts is the
+  pacemaker's (as built: none counted by the option); the further windows the option counts are the ones the
+  pacemaker timed; the windows the option counts as not fitting are the pacemaker's held windows; the fills are the
+  pacemaker's fill windows; as many further gaps as further races; and the trajectory's age in steps = the windows
+  the pacemaker timed + the held windows at their as-built lengths + the life's two delays (4,000 steps).
+- The stored records' SHA-256 is written down at the start and checked at the end.
+
+**Lines.**
+- G-RUNGS: the arm passes the rungs R1 to R5 on each of seeds 101 to 104: 20 of 20 rung lines, as P-GATE of
+  11.256 asked of the pacemaker.
+- G-PHYSICS: 11.256's audit of the Gate's lives (the required forms, context_consistency 0.0, the in-use clause)
+  passes on the arm's four lives.
+Printed, no line: the rungs and each life's numbers in both arms; presentations, cycles and cuts; the windows
+during which the clock stood still, in all, by label, per 1,000 presentations and as a share of all steps; the
+turn's counters; wall time.
+
+**Key and sentences.**
+- Every control and both lines hold: "On the Gate's development seeds 101 to 104, with the further windows timed
+  inside each item's turn (`one_turn`), the organism of 11.256 passes the rungs R1 to R5 on every seed (20 of 20)
+  and the Gate's physics audit, beside the pacemaker organism made again from the same code, whose lives are the
+  stored lives of 11.267 field for field. The clock stood still during X to Y windows per 1,000 presentations where
+  as built A to B, and C to D cycles a life were cut where as built E to F." With it always: these are development
+  seeds, read many times, and the pacemaker's own lives on them were already in the record; the rungs are
+  thresholds and this organism sits far above them, so the sentence says no rung was lost and nothing finer; R6,
+  the chain, is not asked, as in 11.256; the cut cycles of `observe` are new with the option and are not repaired
+  here; the delay and the restart stay outside the clock, as built; this is not the lever organism. With this the
+  condition of 11.345 is met, and I would propose that later steps build on `one_turn`; whether it joins the
+  standing configuration stays Michael's to say.
+- G-RUNGS fails: `one_turn` as built is not carried forward; the rung and the seed are said as seen.
+- G-PHYSICS fails: said as seen; not carried forward until it is understood.
+- A control fails: nothing is read. If G-C1 fails, today's code at its defaults no longer makes the Gate lives of
+  14 November, and that is traced before anything else. If the cause is a fault of a tool, the registered verdict
+  stands and a corrected comparison is registered before it is run (the lesson of 11.339).
+
+**What I expect.** The controls all hold: 9 in 10 (G-C1 on whole lives is the one that can surprise; only the
+smoke has been made again). G-RUNGS, 20 of 20: 9 in 10. G-PHYSICS passes: 19 in 20. Cuts with the option: 2 to 8 a
+life on every seed, 3 in 4; none as built on every seed, 3 in 4. Held windows per 1,000 presentations: fewer with
+the option than as built on every seed, 9 in 10; between 1 and 5 with the option on every seed, 2 in 3; between 5
+and 15 as built on every seed, 3 in 4. For the as-built side I am not blind: the stored life of seed 101 records
+15 novelty races, which is about 30 held windows in some 3,800 presentations.
+
+**What it cannot show.** Anything on fresh seeds: there is no fresh-seed Gate for the pacemaker organism either.
+Anything finer than the rungs' thresholds, such as how fast a rule is revised. R6. That the cut cycles are
+harmless. A restart in the middle of a turn (the Gate restarts between items). The lever organism. A stream.
+
+**Choices that are mine** (each can be struck). The reference is made again beside the arm, sixteen jobs where
+eight would do: it buys G-C1. The development seeds and the rungs R1 to R5, as P-GATE had them. No line on the
+clock's counts: the life is short and full of births, where the option helps least. And `observe` is not repaired
+before the test. The repair is that a turn completes by itself whoever calls the learning write; it belongs to the
+late reward's design, where a turn must end without knowing its outcome, and it would change the code 11.343
+tested.
