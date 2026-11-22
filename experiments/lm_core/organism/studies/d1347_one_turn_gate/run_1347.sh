@@ -12,20 +12,26 @@
 #      SHA-256 is written down); no worker is running; G-C0 at the source (the eight stored records hold one
 #      configuration, without one_turn; the two configuration files are written from it). With "check" the driver
 #      prints the arm's added key and the worker count and stops here.
-#   1  G-C2 (the comparison tool on stored records). The stored Gate smoke of 11.256 (PM64, seed 101, 4 presentations
+#   1  G-C2 (the comparison tool on stored records, and on a stored life against copies of itself with one nested
+#      number moved by its last digit and with one nested key removed: 11.348). The stored Gate smoke of 11.256 (PM64, seed 101, 4 presentations
 #      a cue, 2 evaluation presentations) made again through gate_turn.py: it must be the stored record field for field
 #      (an early G-C1, on the smoke). The arm's smoke: PT64 on seed 105, the same short counts, life and controls, its
 #      score and its reports; judge_1347.py smoke must end "G-C3 HOLDS". No rung is read.
 #   2  the sixteen jobs (two arms, life and controls, seeds 101 to 104), at most eight at once; the reports of each
 #      life; each arm's score by the Gate's own --score, one block a seed.
 # Final line "11.347 done". Any line ending in "stops" means a control failed and nothing is concluded.
+# Amended by 11.348 before any run: every module of the organism is pinned, not only organism.py and pacemaker.py; the
+# kernel and noise switches are unset; one driver at a time (a lock folder); a life's reports are removed before they
+# are written again and a failing report tool stops the driver; G-C2 has two more comparisons; the SHA list holds
+# G-C2's file. A job that crashes before its record exists is run again from scratch on a restart (the runs are
+# deterministic, so this is not a re-seed); a record without a clean end stops the driver.
 # The driver prints no rung and no accuracy.
 # Launch (from foundation-runs):
 #   mkdir -p d1347; nohup bash run-<commit>/experiments/lm_core/organism/studies/d1347_one_turn_gate/run_1347.sh run-<commit> >> d1347/run_1347.log 2>&1 &
 #   echo $! > d1347/driver.pid      and beside it: power_guard.sh <this PID>
 # Judge once, after "11.347 done":
 #   $PY -B <snapshot studies>/d1347_one_turn_gate/judge_1347.py lines /Users/parzival/workspace/foundation-runs/d1347 > d1347/judge_lines.txt
-unset PROBE_CERT TURN_EVAL_PER_COMBO PROBE_FINAL_PKL
+unset PROBE_CERT TURN_EVAL_PER_COMBO PROBE_FINAL_PKL ORGANISM_KERNEL ORGANISM_NOISE
 export ORGANISM_SPARSE=0 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 ORGANISM_NOISE_THREAD=1 HISTORY_VOCAB=16 PYTHONDONTWRITEBYTECODE=1
 PY=/Users/parzival/.pyenv/versions/3.11.2/bin/python3
 SNAP=${1:?usage: run_1347.sh run-<commit> [check]}
@@ -65,8 +71,9 @@ reports() {   # FOLDER NAME SEED: the pacemaker's report and the turn's report o
   local f; f=$(file_of "$1" "$2" life "$3")
   [ -s "$f.final.pkl" ] || return 1
   mkdir -p "$1/reports"
-  quiet $PY -B "$S/d1256_pacemaker_test/pm_report.py" "$S" "$f.final.pkl" "$1/reports/$2_life_$3.pm.json" >> "$1/reports/$2_life_$3.log" 2>&1
-  quiet $PY -B "$S/d1343_one_turn/turn_report.py" "$S" "$f.final.pkl" "$1/reports/$2_life_$3.turn.json" >> "$1/reports/$2_life_$3.log" 2>&1
+  rm -f "$1/reports/$2_life_$3.pm.json" "$1/reports/$2_life_$3.turn.json"      # never an earlier life's report (11.348)
+  quiet $PY -B "$S/d1256_pacemaker_test/pm_report.py" "$S" "$f.final.pkl" "$1/reports/$2_life_$3.pm.json" >> "$1/reports/$2_life_$3.log" 2>&1 || return 1
+  quiet $PY -B "$S/d1343_one_turn/turn_report.py" "$S" "$f.final.pkl" "$1/reports/$2_life_$3.turn.json" >> "$1/reports/$2_life_$3.log" 2>&1 || return 1
   [ -s "$1/reports/$2_life_$3.pm.json" ] && [ -s "$1/reports/$2_life_$3.turn.json" ]
 }
 score() {   # FOLDER NAME CONFIG OUT_FILE SEEDS [PER_CUE EVAL_REPS]: the Gate's own scores, one block a seed (as 11.256's gate_score)
@@ -78,7 +85,9 @@ score() {   # FOLDER NAME CONFIG OUT_FILE SEEDS [PER_CUE EVAL_REPS]: the Gate's 
 [ "$HERE" = "$S/d1347_one_turn_gate" ] || stops "this driver is not the snapshot's own ($HERE)"
 for d in d385_fcx_claims d1213_law d1215_homeostasis d1256_pacemaker_test d1343_one_turn d1347_one_turn_gate; do [ -d "$S/$d" ] || stops "$S/$d is missing"; done
 for f in gate.py run_experiments.py worlds.py; do cmp -s "$SO/$f" "$BRO/$f" || stops "organism/$f is not the bridge snapshot's (the Gate's code is pinned)"; done
-for f in organism.py pacemaker.py studies/d1256_pacemaker_test/pm_report.py studies/d1343_one_turn/turn_report.py studies/d1215_homeostasis/judge_c6s.py studies/d1213_law/judge_c6k.py studies/d1213_law/run_probe.py; do
+for f in "$SO"/*.py; do cmp -s "$f" "$T43/$(basename "$f")" || stops "organism/$(basename "$f") is not the one 11.343 ran (run-bd0b9c0ff)"; done
+[ "$(ls "$SO"/*.py | wc -l)" -eq "$(ls "$T43"/*.py | wc -l)" ] || stops "the organism's modules are not the set 11.343 ran"
+for f in organism.py pacemaker.py studies/d385_fcx_claims/decision_d385.json studies/d1256_pacemaker_test/pm_report.py studies/d1343_one_turn/turn_report.py studies/d1215_homeostasis/judge_c6s.py studies/d1213_law/judge_c6k.py studies/d1213_law/run_probe.py; do
   cmp -s "$SO/$f" "$T43/$f" || stops "organism/$f is not the one 11.343 ran (run-bd0b9c0ff)"
 done
 for f in gate_turn.py same_gate.py judge_1347.py; do [ -s "$S/d1347_one_turn_gate/$f" ] || stops "$f is missing"; done
@@ -86,6 +95,10 @@ for s in $SEEDS; do for p in life controls; do [ -s "$(file_of "$STORED" $REF $p
 for p in life controls; do [ -s "$(file_of "$STSM" $REF $p 101)" ] || stops "the stored smoke $(file_of "$STSM" $REF $p 101) is missing"; done
 [ -s "$(file_of "$EXACT" FCXP0KSE life 101)" ] || stops "the exact cycle's stored life (for G-C2) is missing"
 [ $CHECK = 1 ] || mkdir -p "$SM" "$GT" "$GR" "$SM/gate_smoke" "$SM/gate_ref_smoke"
+if [ $CHECK = 0 ]; then
+  mkdir "$D/lock" 2>/dev/null || stops "another driver holds $D/lock (if none is alive, remove the folder by hand)"
+  trap 'rmdir "$D/lock" 2>/dev/null' EXIT
+fi
 if [ $CHECK = 0 ] && [ ! -e "$SM/started.txt" ]; then [ "$(mine)" -eq 0 ] || stops "a worker is running at the start"; fi
 if [ $CHECK = 0 ]; then [ -z "$(pgrep -f "^$PY .*$D/" | head -1)" ] || stops "a run of an earlier start of this test is still alive: wait for it to end, then start again"; fi
 # G-C0 at the source: one stored configuration, without one_turn; the two configuration files
@@ -113,12 +126,24 @@ if [ $CHECK = 1 ]; then
   echo "workers now: organism $(orgs), lattice $(lattice)"; echo "check ends (nothing written in $D)"; exit 0
 fi
 [ -e "$SM/started.txt" ] || date '+%F %T' > "$SM/started.txt"
-[ -e "$SM/ref_sha256.txt" ] || ( cd "$W/d1256" && shasum -a 256 gate_p/PM64_R64_W64_*.json gate_p_score.txt smoke/gate_smoke/PM64_R64_W64_*.json ) > "$SM/ref_sha256.txt"
+[ -e "$SM/ref_sha256.txt" ] || ( cd "$W/d1256" && shasum -a 256 gate_p/PM64_R64_W64_*.json gate_p_score.txt smoke/gate_smoke/PM64_R64_W64_*.json ../d1235/gate_e/FCXP0KSE_R64_W64_life_101.json ) > "$SM/ref_sha256.txt"
 say "G-C0 holds at the source; the Gate's code is the bridge's and the organism is the one 11.343 ran; 11.347 starts from $SNAP"
 # stage 1: G-C2, the stored smoke made again, the arm's smoke
 { quiet $PY -B "$HERE/same_gate.py" "$(file_of "$STORED" $REF life 101)" "$(file_of "$STORED" $REF life 101)" | head -1
-  quiet $PY -B "$HERE/same_gate.py" "$(file_of "$STORED" $REF life 101)" "$(file_of "$EXACT" FCXP0KSE life 101)" | head -1; } > "$SM/gc2.txt" 2>&1
-[ "$(tr '\n' ' ' < "$SM/gc2.txt")" = "same different " ] || stops "the comparison tool does not say same of a record against itself and different of two known to differ (G-C2; see $SM/gc2.txt)"
+  quiet $PY -B "$HERE/same_gate.py" "$(file_of "$STORED" $REF life 101)" "$(file_of "$EXACT" FCXP0KSE life 101)" | head -1
+  quiet $PY -B -c "
+import json, math, sys
+x = json.load(open(sys.argv[1]))
+v = x['routing']['leak']['train']['own_mean']
+x['routing']['leak']['train']['own_mean'] = math.nextafter(v, math.inf)
+json.dump(x, open(sys.argv[2] + '/gc2_last_digit.json', 'w'), indent=1)
+x = json.load(open(sys.argv[1]))
+del x['routing']['address']['avoid_writes']
+json.dump(x, open(sys.argv[2] + '/gc2_key_removed.json', 'w'), indent=1)
+" "$(file_of "$STORED" $REF life 101)" "$SM"
+  quiet $PY -B "$HERE/same_gate.py" "$(file_of "$STORED" $REF life 101)" "$SM/gc2_last_digit.json" | head -1
+  quiet $PY -B "$HERE/same_gate.py" "$(file_of "$STORED" $REF life 101)" "$SM/gc2_key_removed.json" | head -1; } > "$SM/gc2.txt" 2>&1
+[ "$(tr '\n' ' ' < "$SM/gc2.txt")" = "same different different different " ] || stops "the comparison tool does not say same of a record against itself and different of the three pairs known to differ (G-C2; see $SM/gc2.txt)"
 say "G-C2 holds"
 for p in life controls; do job 8 "$SM/gate_ref_smoke" $REF "$D/pm64.json" $p 101 4 2; done
 for p in life controls; do job 8 "$SM/gate_smoke" $ARM "$D/pt64.json" $p 105 4 2; done

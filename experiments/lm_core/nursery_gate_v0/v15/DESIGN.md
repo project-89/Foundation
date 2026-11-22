@@ -37381,3 +37381,105 @@ clock's counts: the life is short and full of births, where the option helps lea
 before the test. The repair is that a turn completes by itself whoever calls the learning write; it belongs to the
 late reward's design, where a turn must end without knowing its outcome, and it would change the code 11.343
 tested.
+
+## 11.348 THE REVIEW OF 11.347 BEFORE ITS LAUNCH, AND WHAT IT CHANGES (04:04, 2026-11-22; no run of the test exists; the runs are made from the snapshot of the commit that carries this entry): no fault found that would let a line or a control hold wrongly; but every rung asked is read before the phase where the option's new cuts fall, so a third line is added that reads that phase; each report is tied to its own life; the keyed sentence says less
+
+**Who.** Two agents in one workflow, before anything was launched: an Opus adversary on the runner, the driver, the
+judge and the design, and a Sonnet checker on every number and static fact (445,190 tokens; their files are kept in
+`foundation-runs/research_2026-11-22/review347/`). I read both reports and checked what I take from them. 11.347 is
+not edited; this entry says what replaces which part of it.
+
+**What they found right.** The runner builds exactly the job `run_experiments.py` would and runs its `run_job`
+unchanged; the wrapper is passive and the pickle is the life's last organism. The comparison is exact and strict on
+types. The driver's pins compare the right pairs, at most four jobs run in its first stage and eight in its second,
+and no path reaches "11.347 done" past a registered step. The judge's parser matches the Gate's real score format,
+and G-RUNGS needs twenty real passes read from the arm's own file. The age identity's 4,000 steps are right. Every
+number of 11.347's development paragraph is in the files (the checker: about 60 items, none wrong, four imprecise).
+No run of the arm exists on seeds 101 to 104.
+
+**1. A third line, G-OBSERVE (the adversary's must-fix; it is right).** Every input of R1 to R5 is computed before
+the life's first `observe` (`gate.py`, lines 296 to 342; `observe` is at 346, in the chain that follows the
+revision). The cuts the option adds all fall in `observe`. So G-RUNGS cannot fail because of them, and `observe` is
+the very thing 11.345 named when it asked for the rungs. One number of a life reads what `observe` wrote:
+`chain_in_life_hop`. A cue x is shown, the pattern it leaves on the mouth (what `observe` taught) is shown back as
+a cue, and the action is scored: four cues, 96 presentations. It is 1.000 in the four stored pacemaker lives and
+in both development arms on seed 105. Added line:
+- G-OBSERVE: on each of seeds 101 to 104 the arm's `chain_in_life_hop` is at least the reference's less 0.05.
+The tolerance is mine and was set knowing those values; 0.05 is four presentations of 96. The judge also prints
+`chain_in_life_o`. If G-OBSERVE fails while the other two lines hold: the rungs P-GATE asked pass, what `observe`
+taught is read back worse with the option, and `one_turn` is not carried forward to anything taught through
+`observe` until `observe` completes its turn.
+
+**2. Each report is tied to its own life.** The development stand-ins had one life's reports under every seed's
+name and G-C4 held on all of them. G-C4 gains one identity: the report is this life's (the presentations the
+pacemaker timed are the record's learning and evaluation reads; the report's filing counts and the turn's counters
+are the record's). The driver now removes a life's reports before it writes them, and a report tool that fails
+stops it.
+
+**3. The denominator.** A life's organism lives 3,802 presentations, 1,930 learning ones and 1,872 evaluations,
+and an evaluation never has a further window. The judge prints the held windows per 1,000 presentations and per
+1,000 learning presentations; the keyed sentence uses learning presentations, the unit nearest to 11.346's training
+items. In development on seed 105 that is 20.7 as built and 5.2 with the option.
+
+**4. Wordings of 11.347 that were wider than the code or the record.**
+- "The Gate's evaluations are made on the living organism, not on a copy": the evaluations of the life are. The
+  reset control, which feeds R3, and the longer revision practice are made on copies, and after a restart the
+  organism is the restarted copy.
+- "An observed item with a further window ... has no room for its two learning runs": only an observed item whose
+  novelty race bore a home has learning runs. One on which nothing is accepted is cut in both arms. What is new
+  with the option is the cut after an observed item whose novelty race bore a home.
+- "Draws the fast state again": the oscillators' state only. The bells' state, the quench and the turn's count are
+  pickled and kept, as built.
+- "Two belong to one trained item, whose turn was then filled": the record gives two held learning runs in the
+  training phase; that they are one item, and the fill, follow from the code's arithmetic and not from a record.
+- "Nine identities": they are not nine independent checks. On the reference four are 0 = 0, and the bullet should
+  have said that as built the option counts no window as not fitting, as it says of the cuts. On the arm three
+  equate counters written in the same lines. "No cycle open at the end" is guaranteed by a life's last
+  presentation. The ones with content: cycles + cuts = presentations; the option's cuts are the pacemaker's (two
+  code paths); as many further gaps as further races; the age; and now the tie to the record.
+- "About ten minutes by the development runs": an estimate. Sixteen jobs at eight at once were never run.
+
+**5. The keyed sentence, replaced.** "On the Gate's development seeds 101 to 104, with the further windows timed
+inside each item's turn (`one_turn`), the organism of 11.256 passes the rungs R1 to R5 on every seed (20 of 20) and
+the Gate's audit of its lives (the stored forms and the in-use clause; the audit does not judge the option), and
+what the chain's teaching phase wrote is read back as in the reference (hop H against h), beside the pacemaker
+organism made again from the same code, whose life and control records are the stored records of 11.267 field for
+field, the wall time left out. The clock stood still during X to Y windows per 1,000 learning presentations where
+as built A to B, and C to D cycles a life were cut where as built E to F." With it always, beside 11.347's list:
+every rung asked is read before the chain's teaching phase, where all the cuts the option adds fall, and G-OBSERVE
+is the only line that reads that phase, by one number at its ceiling; G-PHYSICS can hardly fail, its forms being
+fixed by G-C0; R3's reset clause cannot fail in this organism (the reset control equals the untrained organism
+exactly in all eight stored lives of the pacemaker and the exact cycle); the arm's controls run with the option too
+(the frozen one only evaluates, the shuffled one trains); the two delays, 4,000 steps a life, also pass with the
+clock standing still and are not in the held windows' share. The sentence that follows it in 11.347, "With this
+the condition of 11.345 is met", stands only if all three lines hold.
+
+**6. G-C2 sharpened.** Its "different" half could not fail: the two stored lives differ in their name. Added, in
+the driver and in the judge: the stored life against a copy of itself with one nested number moved by its last
+digit, and against a copy with one nested key removed; both must say "different".
+
+**7. The driver.** Every module of the organism is pinned to the bytes 11.343 ran, not only `organism.py` and
+`pacemaker.py` (the others were equal today; the reviewer compared them). The kernel and noise switches of the
+environment are unset. One driver at a time, by a lock folder. The SHA list holds G-C2's file. The judge has one
+more control, G-END: the log ends "11.347 done" and all twelve stored reference files are unchanged. A job that
+crashes before its record exists is run again from scratch on a restart; the runs are deterministic, so this is not
+a re-seed. A record without a clean end stops the driver.
+
+**8. Expectations, amended before any run.** The as-built side was not a forecast: G-C1 makes the reference the
+stored lives, whose counters give 30, 36, 38 and 26 held windows a life (15.5, 18.7, 19.7 and 13.5 per 1,000
+learning presentations). "Between 5 and 15 as built on every seed: 3 in 4" is withdrawn. For the arm, in the new
+unit: between 2 and 10 per 1,000 learning presentations on every seed, 2 in 3 (the same range as before); fewer
+than as built on every seed, 9 in 10. Cuts: 2 to 8 a life with the option on every seed, 3 in 4; none as built on
+every seed, 3 in 4 (the stored records do not hold the pacemaker's cuts). G-OBSERVE holds: 9 in 10. G-RUNGS 9 in
+10, G-PHYSICS 19 in 20 and the controls 9 in 10, as before.
+
+**Seen after these changes (passive tools only; development files of seed 105 and the stored records).** The
+amended judge on new stand-ins (the arm: the development life and controls of seed 105 under each seed's name with
+their own reports; the reference: the stored records, with the development report carrying each record's counts):
+same against same, every control and the three lines hold. Seven stand-ins fail where they should: one nested
+number of a reference record moved by 1e-9 (G-C1), one rung made to fail (G-RUNGS, 19 of 20), one configuration key
+changed (G-C0), one counter off by one (G-C4), the hop set to 0.90 on one seed (G-OBSERVE), another life's report
+under a life's name (G-C4, the new identity), and a log without its last line (G-END). The driver's check mode
+is run from the new snapshot before the launch, and the driver makes the same checks again when it starts.
+
+**Agents on 22 November.** Four in two workflows (2 Sonnet, 2 Opus), 726,001 tokens.
