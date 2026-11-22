@@ -37777,3 +37777,38 @@ the clock again. Step L3 of 11.350 removes that cause, since it takes the search
 11.350's L0, which waits for Michael's word on the organism. The twin is one life of 480 items at 4 back; a longer
 twin and one at depth belong to that registration. No second reader has gone through this code; the review comes
 with the registration, before any registered run.
+
+## 11.352 A DEVELOPMENT LOOK AT THE MEASUREMENT BEFORE THE OUTCOME, AT 32 BACK (registered with its expectations 04:55, 2026-11-22, before any of its runs exists; a look, not a test: one seed, no line): does rehearsing an answer that then fails cost anything a short look can see
+
+**Why.** 11.350's observation (b): with `measure_first` the two learning runs of an item that then fails are nudged
+toward the wrong action, where today they idle. 11.351's twin says nothing about it. Before a registered test is
+designed I want to know whether the idea fails grossly. The registered test of L0 still waits for Michael's word
+on the organism; this look is on the standing organism of 11.256 and decides nothing.
+
+**What runs** (`studies/d1352_first_look`: `run_1352.sh`, `read_1352.py`; from one snapshot of the commit that
+carries this entry). Six runs of the law's probe, unchanged: seed 107, 32 back, 256 per combination, checkpoints
+24, 48, 96, 160, noise paths 0, 1 and 2. Arm B: the standing configuration with cycle "exact" and pacemaker 64, as
+the pacemaker test ran it. Arm F: the same plus `measure_first`. Seed 107 is a development seed that neither the
+pacemaker's 32-back runs (105, 106) nor the 64-back tests used, so those stay unread for a registered test. Without
+`one_turn`: 11.351 found the two options pull against each other, and this look asks about learning, not the clock.
+Six workers, on mains power under the guard; about nine to thirteen hours. The reader is run once, after "11.352
+done". It prints accuracy by checkpoint, the arms' means and differences, validity and counts. There is no line.
+
+**How large a difference means nothing.** The reader was tried on stand-ins made from the six stored pacemaker
+runs of 11.267, three paths of seed 105 against three of seed 106: the same arm twice. Their means differ by
+-0.112 at 48, -0.070 at 96, -0.024 at 160 and -0.007 at 256. A difference of that size between B and F says
+nothing. And few items are touched: as built the learning runs idled on 3,080 to 4,872 of 135,168 items in those
+runs, 2% to 4%.
+
+**What I expect.** All six runs complete and are valid at 256: 9 in 10. F less B at 256 within 0.02 of zero: 3 in
+4. At 160 within 0.05: 3 in 4. At 96 within 0.10: 3 in 4. I have no expectation of the sign. With the option the
+learning runs idle on fewer than 300 items of a life on every path (only items on which nothing was accepted): 9 in
+10.
+
+**What I would take from it.** F lower than B at 256 by more than 0.05: rehearsing failed answers costs, and the
+registered test of L0 must be built to measure that cost. Lower by more than 0.15: L0 as built fails its cheap
+screen, and the plan of 11.350 changes before anything else is built. Inside 0.02: nothing gross; the registered
+test is still needed for a bound. In no case is anything adopted or claimed.
+
+**What it cannot show.** One seed and three paths. 32 back only. Development. Not the lever organism. Nothing
+about a reward that comes late: the outcome still comes at once.
