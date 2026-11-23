@@ -38417,3 +38417,96 @@ runs, not inside them. Nothing about other seeds.
 
 **Not reviewed.** The probe changes nothing of the organism and costs minutes; no second reader has gone through
 its code or this entry.
+
+## 11.358 THE REPLAY READ: A HOME CAN BE LIT AND MUTE (a development probe; read once at 09:41:57, 2026-11-23; one start, no line; recorded 09:45; not reviewed by a second reader): home 120 is lit alone, at full power, with its gate open, and its phase does not stay, so its strikes are an eighth of the other context homes' in every band; seven expectations hit and one missed; in the stored organisms its two units hear the cue in opposite phase, and over 208 contexts a context is faint in the reading exactly when its home's two units are within a hair of opposition
+
+**What ran.** 11.357's three replays, from the snapshot `run-acc58d48b`, 09:21:37 to 09:41:33 on 23 November, each
+stopped after 384 sequences (12,672 items). No pause. The reader was run once, at 09:41:57; its output is
+`studies/d1357_path2_start/read/read_1357.txt`.
+
+**The control.** All three hold: each replay has the stored life's sequence, position, cue and home at every item,
+and every target answer, over the 384 sequences. The items with more than one home lit at the recall's end number
+1 (B), 14 (PK) and 17 (FK), the stored counters exactly. The organism was asked to respond once in every item.
+
+**The expectations of 11.357, scored.** Seven hits, one miss.
+- "All three controls hold: 9 in 10." HIT.
+- "the mean change of home 120's two slowest bells across the item is less than half the mean over the other seven
+  context homes: 3 in 4." HIT: 0.51 and 0.46 in PK, where the other seven have 3.5 to 4.0 and 2.7 to 3.2. "The
+  gate's mean value for home 120 is above 0.7: 4 in 5." HIT: 0.95.
+- "Home 120's power at the recall's end is at least 0.7 of the other context homes' mean: 2 in 3." HIT: 10.90,
+  theirs 10.74 to 11.02. "Its phase turns by more than one radian between the recall's end and the item's end on at
+  least half of its presentations, where the other context homes' median turn is below 0.5: 1 in 2." HIT: its
+  median turn is 1.55; theirs are 0.02 to 0.22.
+- "Home 22 lights beside home 120 at the recall's end on 8 to 20 of the cue's presentations in PK: 1 in 2." MISS:
+  on none. "In B, home 120 lights beside home 22 on at most 2: 3 in 4." HIT: on none.
+- "FK says what PK says, the same way round on each of the statements above: 3 in 4." HIT, the miss included
+  (strikes 0.47 and 0.37; gate 0.95; power 10.97; median turn 1.65; home 22 beside it on none).
+
+**What the record shows.**
+- In PK and in FK the cue of context 6 is answered by home 120 from its third presentation on. Home 120 is lit
+  alone at every one of the 39 presentations read, at the power of any context home, and its gate is as open as any
+  other's. What differs is its phase. At the recall's end it lies anywhere on the circle from one presentation to
+  the next; it turns by a median 1.5 to 1.6 radians from each run of the item to the next, at every run and not at
+  one. The other context homes turn by 0.02 to 0.05 (one, home 5, by 0.2 to 0.3). Its strikes are 0.50, 0.51 and
+  0.46 in the fastest and the two slowest bands in PK (0.55, 0.47, 0.37 in FK), against 3.6 to 3.8, 3.5 to 4.0 and
+  2.7 to 3.2: an eighth, in every band. From one presentation to the next its slowest bell's strikes agree in
+  direction at 0.66 and 0.60 where every other context home's agree at 0.98 or 0.99.
+- As built (B) the same cue is answered by home 22: steady (turn 0.04), strikes 3.8, 4.0, 3.3. Home 120 took the cue
+  once, at sequence 4, and there too its phase did not stay (+1.39 to -1.98) and its strike was small.
+- As built there is a milder case in the same life: home 63, which holds context 4, turns by 1.3 and 1.0, and its
+  strikes are 1.52, 1.56 and 1.24, four tenths of the others'. Its context is the latest but one of that life to be
+  learned (block 10), and 11.356 found home 63 the faintest of the ordinary ones in the reading.
+- The miss corrects a guess of 11.356. The early outcomes with more than one home lit, which set path 2 apart, are
+  not the context cue's. In PK and FK every one of them is one filler cue shown three times a sequence, answered
+  by home 94 with home 28 lit beside it, from sequence 187 on in PK and 295 in FK; in B the one is another filler.
+  A filler cue with two homes that light together is a separate thing, and it comes after the three lives part.
+
+**Why the phase does not stay** (post hoc, after the read; stored organisms only; `read/units_358.py`,
+`units_scan_358.py`). A home has two units. For each home, take the alignment of its two units' keys: the real part
+of the inner product of their couplings from the 64 senses, over the product of their sizes; +1 when the two units
+hear a cue in the same phase, -1 when in opposite phase. Home 120's is -1.000 in F107_t2, -0.9999 in PK107_t2 and
+-0.9998 in FK107_t2; the coupling between its two units has an angle of about pi, as two units held in opposition
+would write it. Home 63's is -0.9993 in B107_t2 and -0.9998 in FK107_t4. By the code (`dynamics.py`) a home's bells
+follow the direction of the SUM of its units, at a fixed amplitude whatever the sum's size. Two units in opposition
+have full power and a sum near nothing, whose direction is the noise's: the home is lit, and its bells hear no
+steady phase. I did not measure the size of the sum; the record kept its phase and the power.
+- Over the 208 contexts of the 26 stored lives, by the alignment of the context home's two units:
+
+| alignment | context homes | share of the reading on the home | first block at 0.90 |
+|---|---|---|---|
+| -0.9995 or below | 4 | 0.003 to 0.035 | 13, 14, never, never |
+| -0.9995 to -0.998 | 3 | 0.047 to 0.080 | median 10 |
+| -0.998 to -0.99 | 6 | 0.061 to 0.085 | median 10; one at 12 or later |
+| -0.99 to -0.9 | 15 | 0.076 to 0.122 | median 7 |
+| above -0.9 | 180 | 0.083 to 0.117 | median 8 |
+
+  The four of the first row are the four faint homes of 11.356 and no others. The fall is steep: at -0.9935 a home
+  still strikes at nine tenths (home 5 in PK107_t2), at -0.9993 at four tenths, at -0.9998 at an eighth. In the
+  sum's size that is about 6, 2 and 1 hundredths of the units' size. (The alignments are the stored organisms', at
+  the end of a life; the strikes are the replay's, from its first 384 sequences.)
+- Over all 1,156 homes with at least 64 presentations in those lives, 20 are below -0.998 and 48 below -0.99. The
+  alignments pile up at both ends (243 of them below -0.8, 256 above +0.8), so opposition is not a rare corner. The
+  same registers come back on a seed (on 107: 4, 113 and 120 in three lives each, 5 and 63 in two), and others on
+  the other seeds; register 63 is below -0.998 on seed 106 too.
+
+**What I take from it.**
+- The unlearned context of path 2 is a home that is lit and mute. Nothing of the outcome's order is in that
+  mechanism, and it is in the organism as built: home 63 in B107_t2 is the same thing at four tenths. What the
+  order could still have a part in is which of the cue's two homes won one race, at sequence 17: one event.
+- So 11.355's caution about the changed order loses its main example. What is left of the later arrival in FK and
+  PK is the shared cue of path 4 and three late contexts with ordinary bells, against two in one life as built.
+- The validity rule does not see a mute context home, and a deeper world leans harder on the slow bells. About one
+  context home in thirty here is in the range where the reading falls off (7 of 208 below -0.998), and one in fifty
+  is silent.
+- What collapsed F107_t2 is still not known. It was a life with a mute context home and the fault.
+
+**What it cannot show.** One start, 384 sequences. That the sum of the two units is small was not measured. Why some
+homes come to hold their units in opposition, and whether learning drives them there or their first write does.
+Whether a mute home matters at 64 back and beyond as it does here. Nothing about the lever organism, whose keys the
+learning write leaves alone.
+
+**What follows, for Michael.** Two things could be changed, and each is a change to the organism that needs its own
+entry and their word: what the bell hears of a home (its summed units' direction today), or what keeps a home's two
+units from opposition. Before either, a passive count on the stored ladders would say how common mute context homes
+are at 16 to 256 back and whether they go with the lives that fall short. A Lean statement is small and exact here:
+a channel that reads the sum of a home's units is blind to the mode in which they oppose. None of this is started.
