@@ -1,0 +1,98 @@
+settings as recorded:
+   KT107_t2: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'keep_recall': True}, noise path 2, checkpoints [24, 48, 96, 160, 256]: ok
+   B107_t0: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options none, noise path 0, checkpoints [24, 48, 96, 160, 256]: ok
+   B107_t1: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options none, noise path 1, checkpoints [24, 48, 96, 160, 256]: ok
+   B107_t2: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options none, noise path 2, checkpoints [24, 48, 96, 160, 256]: ok
+   B107_t3: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options none, noise path 3, checkpoints [256]: ok
+   B107_t4: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options none, noise path 4, checkpoints [256]: ok
+   F107_t0: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': True}, noise path 0, checkpoints [24, 48, 96, 160, 256]: ok
+   F107_t1: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': True}, noise path 1, checkpoints [24, 48, 96, 160, 256]: ok
+   F107_t2: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': True}, noise path 2, checkpoints [24, 48, 96, 160, 256]: ok
+   FK107_t0: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': True, 'keep_recall': True}, noise path 0, checkpoints [256]: ok
+   FK107_t1: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': True, 'keep_recall': True}, noise path 1, checkpoints [256]: ok
+   FK107_t2: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': True, 'keep_recall': True}, noise path 2, checkpoints [256]: ok
+   FK107_t3: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': True, 'keep_recall': True}, noise path 3, checkpoints [256]: ok
+   FK107_t4: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': True, 'keep_recall': True}, noise path 4, checkpoints [256]: ok
+   FK107_t5: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': True, 'keep_recall': True}, noise path 5, checkpoints [256]: ok
+   PK107_t0: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': 'peek', 'keep_recall': True}, noise path 0, checkpoints [256]: ok
+   PK107_t1: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': 'peek', 'keep_recall': True}, noise path 1, checkpoints [256]: ok
+   PK107_t2: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': 'peek', 'keep_recall': True}, noise path 2, checkpoints [256]: ok
+   PK107_t3: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': 'peek', 'keep_recall': True}, noise path 3, checkpoints [256]: ok
+   PK107_t4: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': 'peek', 'keep_recall': True}, noise path 4, checkpoints [256]: ok
+   PK107_t5: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, options {'measure_first': 'peek', 'keep_recall': True}, noise path 5, checkpoints [256]: ok
+the twin of a whole life: KT107_t2 (keep_recall alone) against 11.352's stored B107_t2:
+   same_run.py: K-C1 HOLDS ; lines that say DIFFERENT: none
+   slow_same.py: slow: same ; different: nothing; counters that differ: none
+each life at 256 per combination: evaluation targets right of 384; valid by the ladder's rule (homes, the higher null); training targets; searches after a failure; exemptions of lit homes; outcomes with no home lit, more than one, another one (of the outcomes read); the lit set moved across the learning runs (to none, to more than one, otherwise); failure row writes; context splits; gate openings; nothing accepted; idle learning items; held windows; cycles cut; hours
+  B: as built
+   B107_t0: 381 (0.992); valid (homes 73, nulls 0.266); training 0.734; searches 160; exemptions 203; none lit 1, more than one 249, another 2 (of 133748); moved 0 (0, 0, 0); row writes 413; splits 0; gate 0; nothing accepted 1438; idle 2539; held 3458; cut 0; 11.1 h
+   B107_t1: 382 (0.995); valid (homes 74, nulls 0.266); training 0.743; searches 166; exemptions 184; none lit 0, more than one 104, another 5 (of 133130); moved 0 (0, 0, 0); row writes 375; splits 0; gate 0; nothing accepted 2059; idle 3116; held 4709; cut 0; 11.0 h
+   B107_t2: 378 (0.984); valid (homes 77, nulls 0.276); training 0.717; searches 172; exemptions 184; none lit 0, more than one 88, another 8 (of 132887); moved 0 (0, 0, 0); row writes 408; splits 0; gate 0; nothing accepted 2308; idle 3469; held 5233; cut 0; 11.0 h
+   B107_t3: 381 (0.992); valid (homes 68, nulls 0.271); training 0.765; searches 137; exemptions 137; none lit 0, more than one 60, another 4 (of 132229); moved 0 (0, 0, 0); row writes 340; splits 0; gate 0; nothing accepted 2958; idle 3940; held 6418; cut 0; 7.2 h
+   B107_t4: 378 (0.984); valid (homes 73, nulls 0.268); training 0.741; searches 158; exemptions 183; none lit 0, more than one 289, another 3 (of 132909); moved 0 (0, 0, 0); row writes 413; splits 0; gate 0; nothing accepted 2281; idle 3355; held 5134; cut 0; 6.8 h
+  F: measure_first alone (11.352, the fault in it)
+   F107_t0: 377 (0.982); valid (homes 80, nulls 0.266); training 0.733; searches 146; exemptions 278; none lit 96, more than one 677, another 5 (of 133756); moved 0 (0, 0, 0); row writes 944; splits 0; gate 0; nothing accepted 1434; idle 1437; held 3412; cut 0; 11.1 h
+   F107_t1: 382 (0.995); valid (homes 68, nulls 0.271); training 0.774; searches 129; exemptions 136; none lit 2, more than one 65, another 3 (of 132912); moved 0 (0, 0, 0); row writes 358; splits 0; gate 0; nothing accepted 2273; idle 2256; held 5026; cut 0; 10.9 h
+   F107_t2: 102 (0.266); NOT VALID (homes 114, nulls 0.271); training 0.553; searches 392; exemptions 8938; none lit 3282, more than one 2326, another 140 (of 134422); moved 0 (0, 0, 0); row writes 24806; splits 33; gate 8; nothing accepted 852; idle 2099; held 3007; cut 0; 11.4 h
+  FK: measure_first with keep_recall
+   FK107_t0: 382 (0.995); valid (homes 75, nulls 0.271); training 0.711; searches 163; exemptions 233; none lit 1, more than one 660, another 8 (of 133750); moved 444 (80, 273, 91); row writes 509; splits 0; gate 0; nothing accepted 1455; idle 1419; held 3486; cut 0; 7.2 h
+   FK107_t1: 380 (0.990); valid (homes 72, nulls 0.266); training 0.772; searches 120; exemptions 127; none lit 0, more than one 122, another 3 (of 132998); moved 209 (2, 124, 83); row writes 342; splits 0; gate 0; nothing accepted 2185; idle 2170; held 4831; cut 0; 7.2 h
+   FK107_t2: 378 (0.984); valid (homes 83, nulls 0.279); training 0.715; searches 222; exemptions 328; none lit 6, more than one 345, another 78 (of 133823); moved 455 (24, 279, 152); row writes 583; splits 0; gate 0; nothing accepted 1400; idle 1351; held 3553; cut 0; 7.3 h
+   FK107_t3: 379 (0.987); valid (homes 80, nulls 0.268); training 0.740; searches 184; exemptions 188; none lit 1, more than one 188, another 8 (of 133254); moved 341 (4, 221, 116); row writes 420; splits 0; gate 0; nothing accepted 1955; idle 1915; held 4555; cut 0; 6.9 h
+   FK107_t4: 376 (0.979); valid (homes 79, nulls 0.273); training 0.691; searches 193; exemptions 245; none lit 1, more than one 340, another 7 (of 133754); moved 309 (8, 178, 123); row writes 542; splits 0; gate 0; nothing accepted 1437; idle 1415; held 3560; cut 0; 6.8 h
+   FK107_t5: 375 (0.977); valid (homes 81, nulls 0.276); training 0.774; searches 175; exemptions 218; none lit 2, more than one 525, another 11 (of 133282); moved 380 (55, 232, 93); row writes 439; splits 0; gate 0; nothing accepted 1921; idle 1888; held 4466; cut 0; 6.8 h
+  PK: the control (peek) with keep_recall
+   PK107_t0: 380 (0.990); valid (homes 77, nulls 0.268); training 0.711; searches 174; exemptions 236; none lit 0, more than one 331, another 2 (of 133445); moved 324 (13, 222, 89); row writes 478; splits 0; gate 0; nothing accepted 1753; idle 2942; held 4124; cut 0; 7.2 h
+   PK107_t1: 374 (0.974); valid (homes 79, nulls 0.266); training 0.743; searches 141; exemptions 163; none lit 0, more than one 315, another 7 (of 132657); moved 332 (61, 199, 72); row writes 379; splits 0; gate 0; nothing accepted 2529; idle 3587; held 5587; cut 0; 7.2 h
+   PK107_t2: 363 (0.945); valid (homes 83, nulls 0.284); training 0.677; searches 213; exemptions 267; none lit 1, more than one 199, another 14 (of 133328); moved 306 (11, 161, 134); row writes 542; splits 0; gate 0; nothing accepted 1878; idle 3186; held 4497; cut 0; 7.3 h
+   PK107_t3: 377 (0.982); valid (homes 78, nulls 0.263); training 0.720; searches 193; exemptions 225; none lit 0, more than one 168, another 4 (of 133473); moved 266 (10, 156, 100); row writes 454; splits 0; gate 0; nothing accepted 1719; idle 2877; held 4121; cut 0; 6.8 h
+   PK107_t4: 381 (0.992); valid (homes 78, nulls 0.263); training 0.733; searches 174; exemptions 191; none lit 2, more than one 335, another 4 (of 133338); moved 291 (4, 198, 89); row writes 411; splits 0; gate 0; nothing accepted 1859; idle 2961; held 4339; cut 0; 6.8 h
+   PK107_t5: 381 (0.992); valid (homes 82, nulls 0.271); training 0.741; searches 161; exemptions 228; none lit 1, more than one 293, another 10 (of 133131); moved 405 (12, 237, 156); row writes 442; splits 0; gate 0; nothing accepted 2062; idle 3138; held 4718; cut 0; 6.8 h
+training targets right by blocks of 256 sequences (16 blocks):
+   B107_t0 (B): 0.21 0.29 0.36 0.39 0.48 0.65 0.78 0.82 0.89 0.97 0.97 0.98 0.99 0.99 0.99 1.00
+   B107_t1 (B): 0.25 0.35 0.29 0.36 0.52 0.69 0.80 0.84 0.92 0.96 0.98 0.96 1.00 0.99 0.98 0.99
+   B107_t2 (B): 0.23 0.22 0.33 0.41 0.44 0.61 0.71 0.82 0.88 0.95 0.98 0.99 0.98 0.97 0.96 0.98
+   B107_t3 (B): 0.22 0.29 0.24 0.45 0.58 0.73 0.90 0.96 0.96 0.97 0.98 0.99 0.98 1.00 0.98 1.00
+   B107_t4 (B): 0.25 0.30 0.39 0.39 0.48 0.65 0.80 0.84 0.89 0.97 0.96 0.98 0.99 1.00 0.98 0.98
+   F107_t0 (F): 0.20 0.28 0.30 0.38 0.50 0.65 0.77 0.92 0.95 0.96 0.97 0.97 0.98 0.97 0.97 0.97
+   F107_t1 (F): 0.25 0.32 0.30 0.45 0.61 0.73 0.93 0.96 0.95 0.98 0.99 0.98 0.98 0.98 0.99 1.00
+   F107_t2 (F): 0.27 0.29 0.39 0.41 0.55 0.64 0.66 0.70 0.85 0.77 0.80 0.81 0.77 0.38 0.28 0.30
+   FK107_t0 (FK): 0.20 0.28 0.30 0.36 0.44 0.61 0.65 0.80 0.89 0.95 0.97 0.98 0.98 1.00 0.99 0.99
+   FK107_t1 (FK): 0.25 0.32 0.30 0.45 0.61 0.72 0.93 0.96 0.95 0.98 0.98 0.98 0.97 0.98 0.96 1.00
+   FK107_t2 (FK): 0.27 0.29 0.39 0.42 0.51 0.67 0.68 0.79 0.82 0.93 0.92 0.89 0.95 0.97 0.96 0.98
+   FK107_t3 (FK): 0.22 0.32 0.34 0.42 0.56 0.65 0.71 0.85 0.92 0.96 0.96 0.97 0.98 0.98 0.98 1.00
+   FK107_t4 (FK): 0.25 0.29 0.30 0.41 0.51 0.54 0.69 0.71 0.79 0.86 0.91 0.94 0.97 0.97 0.95 0.96
+   FK107_t5 (FK): 0.29 0.34 0.35 0.52 0.69 0.83 0.86 0.85 0.89 0.88 0.95 0.98 0.99 0.98 0.98 0.99
+   PK107_t0 (PK): 0.19 0.30 0.27 0.32 0.48 0.62 0.70 0.79 0.86 0.95 0.96 0.98 0.99 0.99 0.98 0.99
+   PK107_t1 (PK): 0.19 0.27 0.37 0.43 0.48 0.68 0.79 0.91 0.95 0.97 0.96 0.96 0.98 0.99 0.97 0.99
+   PK107_t2 (PK): 0.28 0.25 0.33 0.36 0.49 0.59 0.67 0.79 0.83 0.87 0.86 0.84 0.88 0.93 0.91 0.96
+   PK107_t3 (PK): 0.23 0.28 0.24 0.41 0.49 0.64 0.71 0.89 0.88 0.91 0.95 0.96 0.97 0.99 0.96 0.99
+   PK107_t4 (PK): 0.23 0.25 0.31 0.36 0.55 0.69 0.80 0.86 0.89 0.93 0.93 0.98 0.98 0.98 0.98 0.99
+   PK107_t5 (PK): 0.28 0.29 0.37 0.45 0.57 0.68 0.73 0.80 0.84 0.94 0.96 0.98 0.99 0.99 0.98 1.00
+counters after 384, 768, 1,536 and 2,560 sequences (24, 48, 96, 160 per combination): homes; outcomes with no home lit; more than one; the lit set moved; searches after a failure; failure row writes
+   B107_t0 (B): [41; 0; 1; 0; 22; 67]  [49; 0; 1; 0; 44; 144]  [65; 0; 12; 0; 104; 301]  [73; 1; 47; 0; 150; 399]
+   B107_t1 (B): [44; 0; 0; 0; 18; 80]  [56; 0; 0; 0; 41; 151]  [69; 0; 2; 0; 114; 286]  [74; 0; 22; 0; 156; 358]
+   B107_t2 (B): [43; 0; 1; 0; 21; 75]  [54; 0; 3; 0; 48; 148]  [65; 0; 8; 0; 108; 302]  [76; 0; 24; 0; 153; 378]
+   B107_t3 (B): [45; 0; 0; 0; 26; 87]  [55; 0; 0; 0; 47; 158]  [68; 0; 1; 0; 99; 280]  [68; 0; 12; 0; 130; 325]
+   B107_t4 (B): [45; 0; 2; 0; 25; 87]  [59; 0; 2; 0; 55; 167]  [71; 0; 6; 0; 102; 312]  [73; 0; 53; 0; 144; 386]
+   F107_t0 (F): [44; 0; 2; 0; 26; 80]  [55; 0; 4; 0; 48; 158]  [70; 0; 42; 0; 91; 352]  [77; 5; 250; 0; 127; 503]
+   F107_t1 (F): [48; 0; 0; 0; 21; 92]  [56; 0; 0; 0; 48; 174]  [65; 1; 1; 0; 97; 316]  [68; 2; 12; 0; 120; 346]
+   F107_t2 (F): [48; 0; 18; 0; 26; 85]  [58; 0; 27; 0; 57; 157]  [79; 9; 45; 0; 116; 524]  [99; 92; 315; 0; 173; 1423]
+   FK107_t0 (FK): [44; 0; 2; 4; 26; 80]  [55; 0; 4; 8; 48; 158]  [69; 1; 40; 36; 97; 338]  [75; 1; 237; 128; 157; 477]
+   FK107_t1 (FK): [48; 0; 0; 0; 21; 92]  [56; 0; 0; 0; 48; 174]  [70; 0; 3; 3; 98; 305]  [71; 0; 16; 38; 111; 328]
+   FK107_t2 (FK): [48; 0; 17; 29; 26; 85]  [58; 0; 23; 44; 57; 157]  [72; 1; 45; 69; 121; 327]  [81; 6; 133; 160; 187; 511]
+   FK107_t3 (FK): [45; 0; 0; 1; 27; 84]  [58; 0; 1; 4; 65; 175]  [71; 1; 8; 14; 125; 325]  [78; 1; 38; 77; 171; 401]
+   FK107_t4 (FK): [42; 0; 2; 4; 21; 92]  [51; 0; 2; 4; 42; 169]  [62; 0; 3; 5; 93; 316]  [75; 0; 32; 67; 157; 458]
+   FK107_t5 (FK): [50; 0; 0; 0; 36; 91]  [56; 0; 0; 0; 62; 158]  [69; 0; 4; 6; 120; 268]  [81; 0; 63; 66; 161; 348]
+   PK107_t0 (PK): [41; 0; 0; 1; 19; 70]  [51; 0; 1; 3; 46; 154]  [67; 0; 3; 16; 108; 297]  [75; 0; 44; 64; 162; 418]
+   PK107_t1 (PK): [45; 0; 0; 0; 17; 72]  [56; 0; 0; 0; 39; 148]  [68; 0; 9; 10; 103; 299]  [74; 0; 55; 41; 126; 359]
+   PK107_t2 (PK): [48; 0; 14; 19; 28; 83]  [59; 0; 16; 23; 55; 173]  [66; 0; 24; 35; 109; 319]  [74; 0; 42; 68; 163; 454]
+   PK107_t3 (PK): [46; 0; 0; 0; 25; 88]  [55; 0; 0; 3; 48; 157]  [70; 0; 12; 18; 114; 340]  [77; 0; 30; 64; 170; 422]
+   PK107_t4 (PK): [44; 0; 2; 6; 18; 78]  [53; 0; 2; 7; 48; 157]  [67; 0; 12; 20; 118; 313]  [76; 1; 74; 64; 161; 392]
+   PK107_t5 (PK): [47; 0; 0; 0; 25; 85]  [55; 0; 0; 0; 43; 153]  [69; 0; 5; 4; 102; 282]  [82; 1; 73; 94; 148; 422]
+the arms at 256: lives, valid, mean of the evaluation, lowest and highest life:
+   B (as built): 5 lives, 5 valid, mean 0.990, 0.984 to 0.995
+   F (measure_first alone (11.352, the fault in it)): 3 lives, 2 valid, mean 0.747, 0.266 to 0.995
+   FK (measure_first with keep_recall): 6 lives, 6 valid, mean 0.985, 0.977 to 0.995
+   PK (the control (peek) with keep_recall): 6 lives, 6 valid, mean 0.979, 0.945 to 0.992
+   differences of the means: FK less B -0.004; PK less B -0.010; FK less PK +0.006; F less B -0.242 (11.352 printed -0.243 with three B lives)

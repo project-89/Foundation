@@ -1,0 +1,99 @@
+(6) contexts below 0.90 over the last 512 training sequences: context, mean, its last six blocks of 256
+   B107_t0: none
+   B107_t1: none
+   B107_t2: none
+   B107_t3: none
+   B107_t4: none
+   PM32_105_t0: context 1: 0.75 [0.62 0.83 0.81 0.71 0.73 0.78]
+   PM32_105_t1: none
+   PM32_105_t2: none
+   PM32_106_t0: none
+   PM32_106_t1: none
+   PM32_106_t2: context 6: 0.88 [1.00 1.00 0.96 1.00 0.94 0.82]
+   F107_t0: context 7: 0.88 [1.00 1.00 0.97 0.91 0.89 0.88]
+   F107_t1: none
+   F107_t2: context 0: 0.38 [0.92 0.98 0.89 0.78 0.55 0.22]; context 1: 0.13 [0.88 1.00 0.68 0.38 0.11 0.14]; context 2: 0.35 [0.66 0.73 0.57 0.49 0.30 0.38]; context 3: 0.35 [0.81 0.94 0.94 0.06 0.24 0.48]; context 4: 0.28 [0.94 0.97 0.97 0.38 0.24 0.31]; context 5: 0.12 [0.93 0.92 1.00 0.39 0.13 0.12]; context 6: 0.50 [0.28 0.21 0.32 0.52 0.47 0.55]; context 7: 0.24 [0.93 0.90 0.79 0.12 0.19 0.29]
+   FK107_t0: none
+   FK107_t1: none
+   FK107_t2: none
+   FK107_t3: none
+   FK107_t4: context 4: 0.81 [0.83 0.83 0.93 0.92 0.79 0.83]
+   FK107_t5: none
+   PK107_t0: none
+   PK107_t1: none
+   PK107_t2: context 6: 0.61 [0.38 0.33 0.29 0.55 0.56 0.70]
+   PK107_t3: none
+   PK107_t4: none
+   PK107_t5: none
+(7) FK: cycle_idle_learns; cycle_idle_tunes; outcome_lit_none; no_accept; sibling_none
+   B107_t0: 0; 0; 1; 1438; 18; idle == tunes + none lit: False
+   B107_t1: 0; 0; 0; 2059; 21; idle == tunes + none lit: True
+   B107_t2: 0; 0; 0; 2308; 27; idle == tunes + none lit: True
+   B107_t3: 0; 0; 0; 2958; 19; idle == tunes + none lit: True
+   B107_t4: 0; 0; 0; 2281; 22; idle == tunes + none lit: True
+   FK107_t0: 0; 0; 1; 1455; 37; idle == tunes + none lit: False
+   FK107_t1: 0; 0; 0; 2185; 15; idle == tunes + none lit: True
+   FK107_t2: 0; 0; 6; 1400; 55; idle == tunes + none lit: False
+   FK107_t3: 0; 0; 1; 1955; 41; idle == tunes + none lit: False
+   FK107_t4: 0; 0; 1; 1437; 23; idle == tunes + none lit: False
+   FK107_t5: 0; 0; 2; 1921; 35; idle == tunes + none lit: False
+   PK107_t0: 0; 0; 0; 1753; 30; idle == tunes + none lit: True
+   PK107_t1: 0; 0; 0; 2529; 18; idle == tunes + none lit: True
+   PK107_t2: 0; 0; 1; 1878; 38; idle == tunes + none lit: False
+   PK107_t3: 0; 0; 0; 1719; 24; idle == tunes + none lit: True
+   PK107_t4: 0; 0; 2; 1859; 29; idle == tunes + none lit: False
+   PK107_t5: 0; 0; 1; 2062; 25; idle == tunes + none lit: False
+(8) homes; more than one lit; failure row writes; exemptions
+   B107_t0: 73; 249; 413; 203
+   B107_t1: 74; 104; 375; 184
+   B107_t2: 77; 88; 408; 184
+   B107_t3: 68; 60; 340; 137
+   B107_t4: 73; 289; 413; 183
+   PM32_105_t0: 83; 384; 494; 292
+   PM32_105_t1: 71; 65; 281; 130
+   PM32_105_t2: 73; 51; 238; 104
+   PM32_106_t0: 68; 79; 339; 137
+   PM32_106_t1: 74; 114; 331; 166
+   PM32_106_t2: 85; 488; 617; 319
+   F107_t0: 80; 677; 944; 278
+   F107_t1: 68; 65; 358; 136
+   F107_t2: 114; 2326; 24806; 8938
+   FK107_t0: 75; 660; 509; 233
+   FK107_t1: 72; 122; 342; 127
+   FK107_t2: 83; 345; 583; 328
+   FK107_t3: 80; 188; 420; 188
+   FK107_t4: 79; 340; 542; 245
+   FK107_t5: 81; 525; 439; 218
+   PK107_t0: 77; 331; 478; 236
+   PK107_t1: 79; 315; 379; 163
+   PK107_t2: 83; 199; 542; 267
+   PK107_t3: 78; 168; 454; 225
+   PK107_t4: 78; 335; 411; 191
+   PK107_t5: 82; 293; 442; 228
+(9) law checkpoints: per combination -> outcomes to one home other than the routed one
+   B107_t0: 24: 0, 48: 0, 96: 2, 160: 2, 256: 2   (keys of a checkpoint: ['P', 'elapsed_run', 'eval', 'frozen', 'homes_used', 'in_use', 'max_answer_column', 'memories_per_target'])
+   B107_t1: 24: 0, 48: 1, 96: 3, 160: 4, 256: 5
+   B107_t2: 24: 0, 48: 0, 96: 2, 160: 4, 256: 8
+   B107_t3: 256: 4
+   B107_t4: 256: 3
+   PM32_105_t0: 24: 0, 48: 0, 96: 2, 160: 2, 256: 21
+   PM32_105_t1: 24: 0, 48: 0, 96: 4, 160: 4, 256: 4
+   PM32_105_t2: 24: 0, 48: 0, 96: 0, 160: 1, 256: 1
+   PM32_106_t0: 24: 0, 48: 0, 96: 2, 160: 4, 256: 5
+   PM32_106_t1: 24: 0, 48: 0, 96: 1, 160: 2, 256: 11
+   PM32_106_t2: 24: 0, 48: 0, 96: 1, 160: 4, 256: 11
+   F107_t0: 24: 0, 48: 0, 96: 1, 160: 1, 256: 5
+   F107_t1: 24: 0, 48: 0, 96: 2, 160: 2, 256: 3
+   F107_t2: 24: 0, 48: 0, 96: 1, 160: 11, 256: 140
+   FK107_t0: 256: 8
+   FK107_t1: 256: 3
+   FK107_t2: 256: 78
+   FK107_t3: 256: 8
+   FK107_t4: 256: 7
+   FK107_t5: 256: 11
+   PK107_t0: 256: 2
+   PK107_t1: 256: 7
+   PK107_t2: 256: 14
+   PK107_t3: 256: 4
+   PK107_t4: 256: 4
+   PK107_t5: 256: 10

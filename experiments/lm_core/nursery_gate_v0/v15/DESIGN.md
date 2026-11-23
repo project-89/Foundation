@@ -38097,3 +38097,181 @@ listed limits, which I record and do not change tonight, so that the code launch
   age, which cycle "held" would fool (it cannot be reached with `measure_first`).
 - `slow_same.py` still leaves out a few slow fields (the body's `sup`, the pacemaker's own state).
 These are to be closed when the option is next touched.
+
+## 11.355 THE SECOND LOOK READ (a look, not a test: one seed, no line; read once at 08:35:48 on 2026-11-23; reviewed before it was recorded; recorded 09:00): with what the outcome reads kept from the recall's end, the twelve lives with the changed order are all valid and both arms' means end within 0.02 of the organism as built; every expectation of 11.354 is a hit, and by its table the repaired option passes its cheap screen; the screen does not see the loss of one context, which one of the twelve has at its end and another had for most of its life; what collapsed F107_t2 stays unknown
+
+**What ran.** 11.354's fifteen runs, from the snapshot `run-4f76e7088`, launched from 18:24:59 on 22 November, eight
+at once. All fifteen end "done rc 0"; the driver's last line, "11.354 done", is at 08:33:49 on 23 November. The power
+guard's log holds no pause. Nothing was restarted. The fourteen runs without checkpoints took 6.8 to 7.3 hours
+each; the twin, with its evaluations at the four checkpoints before the end, 13.2 hours by the driver's log. The
+reader (`read_1354.py`, from the snapshot) was run once, at 08:35:48, after the driver's last line and before any
+run file was opened. Its output is `studies/d1354_first_apart/read/read_1354.txt`. Every run records what was
+asked: seed 107, 32 back, 256 per combination, cycle "exact", pacemaker 64, its arm's options, its noise path.
+
+**The twin of a whole life.** KT107_t2 (`keep_recall` alone, path 2, run as 11.352 ran B107_t2) against the stored
+B107_t2: `same_run.py` holds and no line of it says DIFFERENT; `slow_same.py` says "slow: same", with no counter
+that differs. A reviewer compared the two stored organisms attribute by attribute, the fields `slow_same.py`
+leaves out among them (the body's `sup`, the pacemaker's state, the random states), and found one difference: the
+option's own two attributes. So `keep_recall` by itself changed nothing in a whole life of 4,096 sequences, on this
+one path.
+
+**The table.** Evaluation targets right of 384, at 256 per combination. A life is valid by the ladder's rule.
+
+| arm | lives | targets right of 384 | mean | lowest to highest | valid |
+|---|---|---|---|---|---|
+| B, as built (11.352's paths 0 to 2; new paths 3, 4) | 5 | 381, 382, 378; 381, 378 | 0.990 | 0.984 to 0.995 | 5 |
+| FK, `measure_first` with `keep_recall` (paths 0 to 5) | 6 | 382, 380, 378, 379, 376, 375 | 0.985 | 0.977 to 0.995 | 6 |
+| PK, the control with `keep_recall` (paths 0 to 5) | 6 | 380, 374, 363, 377, 381, 381 | 0.979 | 0.945 to 0.992 | 6 |
+| F, `measure_first` alone, the fault in it (11.352) | 3 | 377, 382, 102 | 0.747 | 0.266 to 0.995 | 2 |
+
+Differences of the means: FK less B -0.004; PK less B -0.010; FK less PK +0.006. In each of the twelve lives of FK
+and PK the context cues' own answers are 1.000 in the evaluation, the fillers 0.9996 or more, the homes 72 to 83
+(the rule allows 120) and the higher null 0.263 to 0.284 (the rule allows 0.35).
+
+**The expectations of 11.354, scored.** Nine statements, nine hits.
+- "The twin KT107_t2 is B107_t2 by `same_run.py` and in the slow variables: 9 in 10." HIT.
+- "All fifteen runs complete: 19 in 20." HIT. "Both new B lives are valid: 19 in 20." HIT (0.992, 0.984).
+- "All six FK lives are valid at 256: 2 in 3." HIT. "All six PK lives: 2 in 3." HIT.
+- "FK's mean less B's (five lives) at 256 within 0.02 of zero: 1 in 2." HIT (-0.004). "PK's less B's within 0.02:
+  1 in 2." HIT (-0.010).
+- "The lit set moves across the learning runs on 100 to 3,000 items of a life in every FK life: 2 in 3." HIT (444,
+  209, 455, 341, 309, 380).
+- "With `keep_recall` the outcome finds no home lit on at most 6 items of a life, the range as built, in at least
+  five of the six FK lives: 2 in 3." HIT (1, 0, 6, 1, 1, 2: all six; one of them at the bound).
+Nine of nine is not what these odds describe: taken as independent they give it about one time in twenty-five. The
+statements are not independent, and the caution came from one collapse in three lives the day before. Either the
+odds were too low or this seed was kind; one seed cannot say which.
+
+**The reading registered in 11.354, applied in full.** A "bad" arm was "a life that is not valid, or the arm's mean
+lower than B's by more than 0.05". Neither arm is bad: no life of either is invalid, and the means are lower than
+B's by 0.004 and 0.010. That is the table's first row: "the repaired option passes its cheap screen. The collapse of
+11.352 is then laid to the fault or to chance, and this look cannot say which. The registered test of L0 is
+designed on `measure_first` with `keep_recall`." I take the row as written and depart from nothing in it. Both
+differences from B are inside the 0.02 of which 11.354 said that it "says nothing". In the means at the end of a
+life, at 32 back on this seed, the look detects no cost of the rehearsal (FK against PK) and none of the changed
+order (PK against B). It excludes neither: the one life of the twelve that ends with a context not learned is the
+control's (below). Nothing is adopted. Nothing is claimed.
+
+**What the counters say** (the reader's figures; the arm means are sums over its lines, made after the read, in
+`read/arm_means.txt`).
+- The lit set moved across the learning runs on 209 to 455 items a life under FK (to none 2 to 80; to more than
+  one home lit 124 to 279; otherwise 83 to 152) and on 266 to 405 under PK: one outcome in 294 to 636, and in 329
+  to 502. As built, and in the F lives, the reader prints 0: there the count is not made.
+- With the reads kept, the outcome finds no home lit on 0 to 6 items a life under FK and 0 to 2 under PK; the five
+  B lives have 0 or 1, and the nine lives as built of 11.353 had 0 to 6. These counts are of the items whose search
+  accepted a home. In FK107_t0 the lit set moved to none on 80 items; 11.353 counted 71 lost addresses in F107_t0,
+  the same path with the fault. FK107_t0 has 660 outcomes with more than one home lit, read at the recall's end,
+  and F107_t0 had 677, read after the learning runs: most of that count belongs to the life, wherever it is read.
+- 11.354 said two counters mean different things in different arms. The idle count in fact means three, by the
+  code: as built (2,539 to 3,940) it takes in the items whose search accepted nothing and the failed items; under
+  PK (2,877 to 3,587) the same, the failed items' two runs now coming before the outcome; under FK (1,351 to 2,170)
+  it is the items whose search accepted nothing and the accepted items with no home lit at the recall's end, an
+  identity that holds exactly in all six lives. What the reader prints as "nothing accepted" (1,400 to 2,185
+  under FK) counts searches, those after a failure among them, so it is somewhat larger. The reader prints nothing
+  from the write's own count of the lit set, which FK makes twice on a failed item.
+
+**What the read shows besides** (found after the read, most of it by the adversary reviewer and recounted by me
+from the stored files; no line; nothing here was registered; `read/posthoc_355.py`, `posthoc_355b.py`,
+`posthoc_355c.py`, `posthoc_355d.py` and their outputs).
+- One life ends with a context not learned, and the screen does not see it. PK107_t2 ends at 0.945 (363 of 384),
+  valid, below each of the eleven lives as built with these settings (0.974 to 0.997). Its loss is one context of
+  the eight: the targets after context 6 are right 13 and 15 of 24 in the evaluation, and every other combination
+  23 or 24; 20 of its 21 wrong answers are there. In training those targets stayed near chance (0.16 to 0.38) for
+  thirteen blocks of 256 sequences and reached 0.55, 0.56 and 0.70 in the last three. No other valid life stored
+  with these settings (the five B, the six of 11.267, two F, six FK, the other five PK) has a combination below 21
+  of 24. One context of eight at chance costs the evaluation about 0.09; the ladder's rule and an arm's mean pass it.
+- Path 2: one early event, seen three times, and what followed it. On this seed the context cue of the first
+  sequence, context 6, is given a second home at its second presentation (sequence 4) on five of the six paths. On
+  path 2 the homes are 22 and 120. From the cue's third presentation (sequence 17) the life as built answers it from
+  home 22 (511 of its 512 presentations), and the three lives with the changed order answer it from home 120 (507
+  to 511); B107_t2 had parted from them at sequence 1. The three have the same record of training answers for their
+  first 71 sequences (F and FK for their first 990). In all three the targets after context 6 then stay near chance
+  for most of the life: in F107_t2 throughout (0.21 to 0.57 in every block; it never learned them, before its
+  collapse as after), in PK107_t2 to the end, in FK107_t2 until block 14 (0.76 in block 13, then 0.93), which is the
+  block in which F107_t2 collapsed. B107_t2 has them at 0.90 by block 6. The early outcomes with more than one home
+  lit that set path 2 apart, 18 (F, read after the learning runs), 17 (FK) and 14 (PK) by 384 sequences against 0
+  to 2 in every other life, fall in this shared start. Why the targets stay unlearned when that cue is answered
+  from home 120 I do not know. A second home taking the cue is not enough: on paths 1 and 5 it does so in every
+  arm, and the targets are at 0.90 by block 7.
+- Path 4, and the slowest context of each life. On path 4 the homes are 79 and 87. The life as built answers the
+  cue from 87 (510 of 512); FK107_t4 and PK107_t4 answer it from both (87 on 378 and 360 presentations, 79 on 134
+  and 152), and their targets after context 6 reach 0.90 in block 12, against block 7 as built. Over all lives, the
+  block in which a life's slowest context first reaches 0.90 in training is 11, 11, 11, 8, 10 in B; 9, 8, 8, 10, 9,
+  13 in the six lives of 11.267; 11, 8, 14, 10, 13, 12 in FK; 11, 9, never, 12, 12, 12 in PK. It is block 12 or
+  later in seven of the twelve lives with the changed order and in one of the eleven as built. I chose that
+  threshold after seeing the figures, and the twelve are nearer to six samples than to twelve: FK and PK on one
+  path have the same record for their first 30 to 201 sequences.
+- The arrival of the whole life, from the exact training record. The first block at 0.95 or more is 10, 10, 11, 8,
+  10 in B; 12, 8, 8, 10, 9, 13 in the six of 11.267; 10, 8, 14, 10, 13, 11 in FK; 10, 9, 16, 11, 12, 11 in PK. Over
+  sequences 2,304 to 2,559, which end at 160 per combination, the arms' means are 0.964 (B), 0.953 (the six), 0.930
+  (FK) and 0.930 (PK); over the last block 0.992, 0.981, 0.987 and 0.987. Much of the gap is context 6 on paths 2
+  and 4: by a reviewer's count the means over those sequences without context 6 are 0.963, 0.941 and 0.945.
+- The counters of the two arms with the changed order. On this seed the FK and PK lives have more homes than the
+  five B lives (72 to 83, means 78.3 and 79.5, against 68 to 77, 73.0), more outcomes with more than one home lit
+  (122 to 660, mean 363, and 168 to 335, 273.5, against 60 to 289, 158), more failure row writes (342 to 583, 472.5,
+  and 379 to 542, 451, against 340 to 413, 390) and more exemptions. These counts move together and are one sign,
+  as 11.353 said of the same counters, and the ranges overlap. Two of the six lives as built of 11.267 reach the
+  same values (83 homes, 384 and 494; 85 homes, 488 and 617), and F107_t1, which has the changed order and the
+  rehearsal and lost its address twice, is like B (68 homes, 65 and 358). If the sign is real it is common to FK and
+  PK and so is not the rehearsal. It is not shown to be the order.
+- Signs at the end of a life. FK107_t2's outcomes that reach one home other than the routed one number 7, 17 and
+  78 after 1,536, 2,560 and 4,096 sequences; the other eleven lives with the changed order end with 2 to 14, the
+  eleven as built with 1 to 21, and F107_t2 on the same path had 1, 11 and 140. FK107_t2 also has the six outcomes
+  with no home lit. FK107_t4's targets after context 4 fall in its last two blocks (0.93 and 0.92, then 0.79 and
+  0.83), and its combination 4_9 is 21 of 24 in the evaluation. Lives as built show a late dip of one context too
+  (in the six of 11.267, one life's context 1 at 0.62 to 0.83 over its last six blocks and another's context 6 at
+  0.82 in its last). Nothing shows whether a longer or a deeper life would turn any of this into a collapse.
+- F against FK, which 11.354 called a weak comparison. On each of paths 0, 1 and 2 the two lives have the same
+  record of training answers for their first 936, 1,289 and 990 sequences of 4,096; other pairs of arms agree for at
+  most their first 201. They end at 0.982 against 0.995, 0.995 against 0.990, and 0.266 against 0.984. On path 2
+  three lives carried the unlearned context: the one with the fault collapsed; the one with the reads kept learned
+  that context late; the control, which has neither the fault nor the rehearsal, ended without it. One collapse
+  among three such lives falls on the one with the fault one time in three by chance. The stored lives do not
+  separate the fault from the start those three shared, and the registered sentence stands: this look cannot say
+  which.
+
+**What it cannot show.** What 11.354 listed. One seed. Six paths an arm: a collapse that comes once in six lives
+passes unseen one time in three; over the twelve lives that share the changed order, one that comes once in twelve
+lives passes unseen about one time in three. 32 back only. Development. The standing organism, not the lever
+organism. An outcome that still comes at once. The control is not physics. Nothing about the course of the
+evaluation before the end. Not what collapsed F107_t2. And, by its registered rule alone, not the loss of one
+context: validity and a mean.
+
+**What follows, and what waits.**
+- By the registered reading, a registered test of L0 is to be designed on `measure_first` with `keep_recall`. It
+  waits, as before, for Michael's word on the organism (11.350's third question). On 22 November I recommended to
+  them a joining test first, the lever with the pacemaker, since the two have never run together; no answer yet at
+  this hour.
+- For Michael to decide, not decided here: that any registered test of L0 report each combination at its end, with
+  a floor stated beforehand, beside validity and the mean. The screen just passed could not see what PK107_t2 lost.
+- Open, and to my mind the first thing to understand before that test: why the targets after one context can stay
+  unlearned for most of a life. Here it is the first context cue, answered from its second home, on path 2 in every
+  life with the changed order; one life as built, on another seed, has a context unlearned until block 13. Whether
+  the changed order makes it more likely is not shown. The start of path 2 is stored.
+- Before any registered run the limits listed in 11.354 are to be closed (the control's two calls to the world, the
+  three reads not routed, what is kept when an item ends in an error, the slow fields the comparison leaves out)
+  and the twins made again.
+- The later arrival, if it is real, matters to that design. The pattern of the bridge and the pacemaker has lines
+  at 96 and 160 per combination as well as at 256, a tolerance of 0.03 at 160, and a hold from 160 to 256 for each
+  run. Here the arrival is seen in the training record only, and the three lives as built that have an evaluation
+  at 160 show it (0.979 to 0.987) well ahead of their training over the block that ends there (0.945 to 0.969), so
+  a gap in training is not a gap in the evaluation. The expectation for that line is to be written with this look
+  in view, and the tolerance is not to be chosen by it.
+- `measure_first` and `keep_recall` stay off as built.
+
+**Reviewed before recording.** Two readers, one Sonnet and one Opus, 440,338 tokens; their reports and scripts are
+in `foundation-runs/research_2026-11-23/review355/`. The number checker recomputed the table, each life's validity,
+the counters, the twin and the quoted registration from the raw files. No figure of the table or of the
+expectations was wrong. Five statements were: three figures of the training record that I had taken from the
+reader's two decimals, "within the first 201" (misstated, and false of F against FK), and the idle count's three
+meanings laid to 11.354, which named two counters. The adversary found three things wrong in my draft. It turned
+"says nothing" into "shows no cost". It gave PK107_t2 as "the lowest life" and did not say that its loss is one
+context never learned, which the screen cannot see. And it said of path 2 that the early sign "did not foretell
+the collapse" and that a count over twenty-six lives "leans toward the fault", where the shared start can be named,
+was followed in all three lives by a context unlearned for most of the life, and is not separated from the fault;
+the twenty-six are not alike, and that count is dropped. It also showed that the "four things" in which my draft
+set the two arms apart from B are one sign, reached by lives as built on other seeds. I recounted from the stored
+files the evaluation by combination, the training by context and block, the homes that took the first context cue
+on every path, the exact training blocks, the course of FK107_t2's counters and the idle identity, and they agree
+with the reviewers'. I did not recount the means without context 6, which stand above as a reviewer's, nor the
+attribute-by-attribute comparison of the twin.

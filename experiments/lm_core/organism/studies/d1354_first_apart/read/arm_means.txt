@@ -1,0 +1,109 @@
+lives parsed: 20
+B: 5 lives
+   right       mean   380.000  min 378  max 382
+   homes       mean    73.000  min 68  max 77
+   training    mean     0.740  min 0.717  max 0.765
+   searches    mean   158.600  min 137  max 172
+   exemptions  mean   178.200  min 137  max 203
+   none        mean     0.200  min 0  max 1
+   multi       mean   158.000  min 60  max 289
+   other       mean     4.400  min 2  max 8
+   moved       mean     0.000  min 0  max 0
+   m_none      mean     0.000  min 0  max 0
+   m_multi     mean     0.000  min 0  max 0
+   m_other     mean     0.000  min 0  max 0
+   rowwrites   mean   389.800  min 340  max 413
+   noaccept    mean  2208.800  min 1438  max 2958
+   idle        mean  3283.800  min 2539  max 3940
+   held        mean  4990.400  min 3458  max 6418
+   hours       mean     9.420  min 6.8  max 11.1
+F: 3 lives
+   right       mean   287.000  min 102  max 382
+   homes       mean    87.333  min 68  max 114
+   training    mean     0.687  min 0.553  max 0.774
+   searches    mean   222.333  min 129  max 392
+   exemptions  mean  3117.333  min 136  max 8938
+   none        mean  1126.667  min 2  max 3282
+   multi       mean  1022.667  min 65  max 2326
+   other       mean    49.333  min 3  max 140
+   moved       mean     0.000  min 0  max 0
+   m_none      mean     0.000  min 0  max 0
+   m_multi     mean     0.000  min 0  max 0
+   m_other     mean     0.000  min 0  max 0
+   rowwrites   mean  8702.667  min 358  max 24806
+   noaccept    mean  1519.667  min 852  max 2273
+   idle        mean  1930.667  min 1437  max 2256
+   held        mean  3815.000  min 3007  max 5026
+   hours       mean    11.133  min 10.9  max 11.4
+FK: 6 lives
+   right       mean   378.333  min 375  max 382
+   homes       mean    78.333  min 72  max 83
+   training    mean     0.734  min 0.691  max 0.774
+   searches    mean   176.167  min 120  max 222
+   exemptions  mean   223.167  min 127  max 328
+   none        mean     1.833  min 0  max 6
+   multi       mean   363.333  min 122  max 660
+   other       mean    19.167  min 3  max 78
+   moved       mean   356.333  min 209  max 455
+   m_none      mean    28.833  min 2  max 80
+   m_multi     mean   217.833  min 124  max 279
+   m_other     mean   109.667  min 83  max 152
+   rowwrites   mean   472.500  min 342  max 583
+   noaccept    mean  1725.500  min 1400  max 2185
+   idle        mean  1693.000  min 1351  max 2170
+   held        mean  4075.167  min 3486  max 4831
+   hours       mean     7.033  min 6.8  max 7.3
+   moved share of outcomes read: 0.00157 to 0.00340  (one in 294 to one in 636)
+PK: 6 lives
+   right       mean   376.000  min 363  max 381
+   homes       mean    79.500  min 77  max 83
+   training    mean     0.721  min 0.677  max 0.743
+   searches    mean   176.000  min 141  max 213
+   exemptions  mean   218.333  min 163  max 267
+   none        mean     0.667  min 0  max 2
+   multi       mean   273.500  min 168  max 335
+   other       mean     6.833  min 2  max 14
+   moved       mean   320.667  min 266  max 405
+   m_none      mean    18.500  min 4  max 61
+   m_multi     mean   195.500  min 156  max 237
+   m_other     mean   106.667  min 72  max 156
+   rowwrites   mean   451.000  min 379  max 542
+   noaccept    mean  1966.667  min 1719  max 2529
+   idle        mean  3115.167  min 2877  max 3587
+   held        mean  4564.333  min 4121  max 5587
+   hours       mean     7.017  min 6.8  max 7.3
+   moved share of outcomes read: 0.00199 to 0.00304  (one in 329 to one in 502)
+training blocks, arm means (16 blocks of 256 sequences):
+   B : 0.232 0.290 0.322 0.400 0.500 0.666 0.798 0.856 0.908 0.964 0.974 0.980 0.988 0.990 0.978 0.990
+   B  lowest: 0.21 0.22 0.24 0.36 0.44 0.61 0.71 0.82 0.88 0.95 0.96 0.96 0.98 0.97 0.96 0.98
+   F : 0.240 0.297 0.330 0.413 0.553 0.673 0.787 0.860 0.917 0.903 0.920 0.920 0.910 0.777 0.747 0.757
+   F  lowest: 0.20 0.28 0.30 0.38 0.50 0.64 0.66 0.70 0.85 0.77 0.80 0.81 0.77 0.38 0.28 0.30
+   FK: 0.247 0.307 0.330 0.430 0.553 0.670 0.753 0.827 0.877 0.927 0.948 0.957 0.973 0.980 0.970 0.987
+   FK lowest: 0.20 0.28 0.30 0.36 0.44 0.54 0.65 0.71 0.79 0.86 0.91 0.89 0.95 0.97 0.95 0.96
+   PK: 0.233 0.273 0.315 0.388 0.510 0.650 0.733 0.840 0.875 0.928 0.937 0.950 0.965 0.978 0.963 0.987
+   PK lowest: 0.19 0.25 0.24 0.32 0.48 0.59 0.67 0.79 0.83 0.87 0.86 0.84 0.88 0.93 0.91 0.96
+   B107_t0: first block at 0.95 or more: 10
+   B107_t1: first block at 0.95 or more: 10
+   B107_t2: first block at 0.95 or more: 10
+   B107_t3: first block at 0.95 or more: 8
+   B107_t4: first block at 0.95 or more: 10
+   F107_t0: first block at 0.95 or more: 9
+   F107_t1: first block at 0.95 or more: 8
+   F107_t2: first block at 0.95 or more: None
+   FK107_t0: first block at 0.95 or more: 10
+   FK107_t1: first block at 0.95 or more: 8
+   FK107_t2: first block at 0.95 or more: 13
+   FK107_t3: first block at 0.95 or more: 10
+   FK107_t4: first block at 0.95 or more: 13
+   FK107_t5: first block at 0.95 or more: 11
+   PK107_t0: first block at 0.95 or more: 10
+   PK107_t1: first block at 0.95 or more: 9
+   PK107_t2: first block at 0.95 or more: 16
+   PK107_t3: first block at 0.95 or more: 11
+   PK107_t4: first block at 0.95 or more: 12
+   PK107_t5: first block at 0.95 or more: 11
+B: 1900 of 1920 = 0.98958
+F: 861 of 1152 = 0.74740
+FK: 2270 of 2304 = 0.98524
+PK: 2256 of 2304 = 0.97917
+FK-B -0.00434  PK-B -0.01042  FK-PK +0.00608
