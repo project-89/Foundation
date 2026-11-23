@@ -1,0 +1,100 @@
+PK107_t2 ; bank_rates [1.      0.33333 0.11111 0.03704 0.01235 0.00412] ; bank_strike relax ; bank_source slots ; bank_copies None
+   substrate.bank_in: ((768, 256), dtype('complex128'))
+   substrate.bank_scale: 16.0
+   substrate.bank_cap: inf
+   substrate.bank_resource: ((128,), dtype('float64'))
+   substrate.bank_channel: 0.0022
+   substrate.bank_slot: ((768,), dtype('int64'))
+   substrate.bank_rate: ((768,), dtype('float64'))
+   substrate.bank_reads_hidden: True
+   context: home; slow average bands 5 and 6; key size |C[home units, senses]|; own |C[home, home]|; column to the mouth; key_weight; confidence; cue_period
+   context 0: home 6; 2.08 4.21; key 3.401; own 0.062; mouth 2.509; key_weight 2.400; confidence 1.00; cue_period 10275.0
+   context 1: home 37; 1.82 5.29; key 3.396; own 0.064; mouth 2.524; key_weight 1134245.495; confidence 1.00; cue_period 9767.1
+   context 2: home 5; 2.43 4.55; key 3.392; own 0.066; mouth 2.518; key_weight 2.400; confidence 1.00; cue_period 9905.8
+   context 3: home 62; 2.76 4.53; key 3.394; own 0.077; mouth 2.561; key_weight 2.400; confidence 1.00; cue_period 10820.7
+   context 4: home 127; 1.65 5.06; key 3.396; own 0.062; mouth 2.520; key_weight 2.400; confidence 1.00; cue_period 7150.9
+   context 5: home 78; 2.59 5.92; key 3.391; own 0.053; mouth 2.479; key_weight 2.400; confidence 1.00; cue_period 8028.8
+   context 6: home 120; 0.66 1.01; key 3.394; own 0.072; mouth 2.547; key_weight 760.750; confidence 1.00; cue_period 10636.8
+   context 7: home 57; 3.16 6.29; key 3.397; own 0.069; mouth 2.562; key_weight 858839.145; confidence 1.00; cue_period 6349.2
+   homes with at least 256 presentations and a slowest-band slow average below 2.0 (home, average, presentations): [(120, 1.01, 511)]
+   slowest-band slow average over homes with at least 256 presentations: n 24 min 1.01 median 12.035 max 14.71
+FK107_t2 ; bank_rates [1.      0.33333 0.11111 0.03704 0.01235 0.00412] ; bank_strike relax ; bank_source slots ; bank_copies None
+   substrate.bank_in: ((768, 256), dtype('complex128'))
+   substrate.bank_scale: 16.0
+   substrate.bank_cap: inf
+   substrate.bank_resource: ((128,), dtype('float64'))
+   substrate.bank_channel: 0.0022
+   substrate.bank_slot: ((768,), dtype('int64'))
+   substrate.bank_rate: ((768,), dtype('float64'))
+   substrate.bank_reads_hidden: True
+   context: home; slow average bands 5 and 6; key size |C[home units, senses]|; own |C[home, home]|; column to the mouth; key_weight; confidence; cue_period
+   context 0: home 6; 1.84 4.06; key 3.395; own 0.059; mouth 2.499; key_weight 2.400; confidence 1.00; cue_period 10271.9
+   context 1: home 37; 1.66 5.26; key 3.392; own 0.062; mouth 2.536; key_weight 1149687.615; confidence 1.00; cue_period 9771.4
+   context 2: home 5; 2.01 4.24; key 3.388; own 0.063; mouth 2.529; key_weight 16470.524; confidence 1.00; cue_period 9910.0
+   context 3: home 62; 2.56 4.61; key 3.392; own 0.061; mouth 2.549; key_weight 2.400; confidence 1.00; cue_period 10821.7
+   context 4: home 127; 1.32 5.06; key 3.393; own 0.066; mouth 2.522; key_weight 1605.689; confidence 1.00; cue_period 7143.4
+   context 5: home 78; 2.53 6.02; key 3.394; own 0.052; mouth 2.498; key_weight 2.400; confidence 1.00; cue_period 8029.2
+   context 6: home 120; 1.04 2.19; key 3.392; own 0.058; mouth 2.525; key_weight 8935.957; confidence 1.00; cue_period 10632.2
+   context 7: home 57; 3.02 6.10; key 3.394; own 0.065; mouth 2.554; key_weight 903921.189; confidence 1.00; cue_period 6348.5
+   homes with at least 256 presentations and a slowest-band slow average below 2.0 (home, average, presentations): []
+   slowest-band slow average over homes with at least 256 presentations: n 25 min 2.19 median 11.75 max 14.64
+F107_t2 ; bank_rates [1.      0.33333 0.11111 0.03704 0.01235 0.00412] ; bank_strike relax ; bank_source slots ; bank_copies None
+   substrate.bank_in: ((768, 256), dtype('complex128'))
+   substrate.bank_scale: 16.0
+   substrate.bank_cap: inf
+   substrate.bank_resource: ((128,), dtype('float64'))
+   substrate.bank_channel: 0.0022
+   substrate.bank_slot: ((768,), dtype('int64'))
+   substrate.bank_rate: ((768,), dtype('float64'))
+   substrate.bank_reads_hidden: True
+   context: home; slow average bands 5 and 6; key size |C[home units, senses]|; own |C[home, home]|; column to the mouth; key_weight; confidence; cue_period
+   context 0: home 6; 1.52 3.62; key 3.394; own 0.076; mouth 2.509; key_weight 3732.780; confidence 0.53; cue_period 10220.9
+   context 1: home 37; 1.02 3.56; key 3.394; own 0.069; mouth 1.778; key_weight 1151765.808; confidence 0.85; cue_period 9718.6
+   context 2: home 5; 1.62 2.99; key 3.394; own 0.064; mouth 2.470; key_weight 2.400; confidence 0.91; cue_period 9892.9
+   context 3: home 62; 0.81 2.01; key 3.397; own 0.088; mouth 2.565; key_weight 2.400; confidence 0.48; cue_period 10770.6
+   context 4: home 127; 1.29 4.70; key 3.395; own 0.076; mouth 2.531; key_weight 7816.365; confidence 0.75; cue_period 7116.1
+   context 5: home 78; 2.30 5.45; key 3.394; own 0.057; mouth 1.784; key_weight 1984.483; confidence 0.79; cue_period 7985.7
+   context 6: home 120; 0.30 0.55; key 3.396; own 0.061; mouth 2.500; key_weight 19232.550; confidence 0.96; cue_period 10586.2
+   context 7: home 57; 1.78 2.76; key 3.391; own 0.076; mouth 2.522; key_weight 915943.870; confidence 0.63; cue_period 6315.4
+   homes with at least 256 presentations and a slowest-band slow average below 2.0 (home, average, presentations): [(12, 1.04, 271), (120, 0.55, 507)]
+   slowest-band slow average over homes with at least 256 presentations: n 25 min 0.55 median 11.98 max 14.17
+B107_t2 ; bank_rates [1.      0.33333 0.11111 0.03704 0.01235 0.00412] ; bank_strike relax ; bank_source slots ; bank_copies None
+   substrate.bank_in: ((768, 256), dtype('complex128'))
+   substrate.bank_scale: 16.0
+   substrate.bank_cap: inf
+   substrate.bank_resource: ((128,), dtype('float64'))
+   substrate.bank_channel: 0.0022
+   substrate.bank_slot: ((768,), dtype('int64'))
+   substrate.bank_rate: ((768,), dtype('float64'))
+   substrate.bank_reads_hidden: True
+   context: home; slow average bands 5 and 6; key size |C[home units, senses]|; own |C[home, home]|; column to the mouth; key_weight; confidence; cue_period
+   context 0: home 51; 1.99 4.25; key 3.395; own 0.067; mouth 2.557; key_weight 2493.060; confidence 1.00; cue_period 10352.5
+   context 1: home 124; 1.86 5.34; key 3.392; own 0.056; mouth 2.537; key_weight 582021.889; confidence 1.00; cue_period 9847.7
+   context 2: home 29; 2.32 4.66; key 3.395; own 0.070; mouth 2.522; key_weight 2.400; confidence 1.00; cue_period 10025.8
+   context 3: home 30; 2.84 4.86; key 3.392; own 0.059; mouth 2.524; key_weight 500.838; confidence 1.00; cue_period 10908.0
+   context 4: home 63; 1.16 3.57; key 3.395; own 0.068; mouth 2.565; key_weight 2.400; confidence 1.00; cue_period 7202.2
+   context 5: home 27; 2.60 5.98; key 3.396; own 0.060; mouth 2.508; key_weight 19944.887; confidence 1.00; cue_period 8094.2
+   context 6: home 22; 1.97 4.85; key 3.395; own 0.061; mouth 2.520; key_weight 2.400; confidence 1.00; cue_period 10720.1
+   context 7: home 110; 2.88 6.03; key 3.392; own 0.059; mouth 2.538; key_weight 2.400; confidence 1.00; cue_period 6402.0
+   homes with at least 256 presentations and a slowest-band slow average below 2.0 (home, average, presentations): []
+   slowest-band slow average over homes with at least 256 presentations: n 25 min 3.57 median 11.71 max 14.65
+FK107_t4 ; bank_rates [1.      0.33333 0.11111 0.03704 0.01235 0.00412] ; bank_strike relax ; bank_source slots ; bank_copies None
+   substrate.bank_in: ((768, 256), dtype('complex128'))
+   substrate.bank_scale: 16.0
+   substrate.bank_cap: inf
+   substrate.bank_resource: ((128,), dtype('float64'))
+   substrate.bank_channel: 0.0022
+   substrate.bank_slot: ((768,), dtype('int64'))
+   substrate.bank_rate: ((768,), dtype('float64'))
+   substrate.bank_reads_hidden: True
+   context: home; slow average bands 5 and 6; key size |C[home units, senses]|; own |C[home, home]|; column to the mouth; key_weight; confidence; cue_period
+   context 0: home 9; 1.83 4.10; key 3.394; own 0.055; mouth 2.509; key_weight 2.400; confidence 1.00; cue_period 10281.8
+   context 1: home 53; 1.85 5.51; key 3.397; own 0.067; mouth 2.535; key_weight 585222.620; confidence 1.00; cue_period 9761.3
+   context 2: home 68; 2.25 4.88; key 3.394; own 0.054; mouth 2.508; key_weight 2.400; confidence 1.00; cue_period 9906.3
+   context 3: home 62; 2.79 4.90; key 3.394; own 0.066; mouth 2.557; key_weight 22886.082; confidence 1.00; cue_period 10824.2
+   context 4: home 63; 0.74 2.24; key 3.396; own 0.072; mouth 2.537; key_weight 22880.933; confidence 1.00; cue_period 7143.9
+   context 5: home 5; 2.61 6.15; key 3.394; own 0.063; mouth 2.492; key_weight 2.400; confidence 1.00; cue_period 8024.4
+   context 6: home 87; 0.80 2.17; key 3.395; own 0.046; mouth 2.337; key_weight 3900.184; confidence 1.00; cue_period 10642.0
+   context 7: home 32; 2.95 6.36; key 3.399; own 0.068; mouth 2.557; key_weight 2.400; confidence 1.00; cue_period 6343.7
+   homes with at least 256 presentations and a slowest-band slow average below 2.0 (home, average, presentations): []
+   slowest-band slow average over homes with at least 256 presentations: n 26 min 2.17 median 11.56 max 14.63

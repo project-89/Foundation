@@ -38275,3 +38275,86 @@ files the evaluation by combination, the training by context and block, the home
 on every path, the exact training blocks, the course of FK107_t2's counters and the idle identity, and they agree
 with the reviewers'. I did not recount the means without context 6, which stand above as a reviewer's, nor the
 attribute-by-attribute comparison of the twin.
+
+## 11.356 THE UNLEARNED CONTEXT OF 11.355, IN THE STORED RECORDS (post hoc; stored files only; no run; nothing registered; not reviewed by a second reader; 09:14, 2026-11-23): on path 2 the home that answers the first context cue barely rings its slow bells, so nothing of that context is in the reading 32 items later; every context whose home is that faint in the reading is learned late or never; why the home rings faintly is not in the records
+
+**Why.** 11.355 left open why the targets after one context can stay unlearned for most of a life. The stored
+traces and organisms hold more than the reader used: the home of every presentation, the bells' reading at the
+target's onset for every fourth sequence, and the final organism. This entry is what they show. Twenty-six lives
+with these settings: the five B, the six of 11.267, three F, six FK, six PK; 208 contexts. Scripts and outputs are
+in `studies/d1354_first_apart/read/` (`homes_355`, `searches_355`, `reading_355`, `bell_355`, `bell_355b`,
+`sup_355`, `bell_scan_355`).
+
+**A second home for a context cue is common, and harmless as built.** A context cue has more than one home over a
+life in 28 of the 88 contexts of the eleven lives as built, and the later home is the one that keeps the cue in 19
+of them. Their targets reach 0.90 in training no later than the others' (mean block 7.5 against 8.0 for the 60
+contexts with one home). With the changed order and the reads kept (FK, PK), 21 of the 25 such contexts are learned
+before block 12; the four that are not are the two starts 11.355 described, each seen in both arms.
+
+**A cue shared between two homes is rare, and goes with trouble in either order.** The main home takes less than
+0.95 of a cue's presentations in three contexts of the 208: one as built (a life of 11.267, share 0.69: learned by
+block 7, then 0.62 to 0.83 over its last six blocks) and the two of path 4 (0.74 and 0.70: at 0.90 only in block
+12). So path 4's lateness has a plain reading that does not need the order: the targets meet two context states.
+
+**Path 2 is neither: one home takes the cue, and that home is faint.** In F107_t2, FK107_t2 and PK107_t2 home 120
+takes 507 to 511 of the cue's 512 presentations. At the end of the life the slow average of its slowest bell is
+0.55, 2.19 and 1.01. The median over the 208 context homes is 5.0 and the 5th percentile 3.6; home 22, which takes
+the same cue in B107_t2, has 4.85. The few other low ones are the shared cue of path 4 (1.5 and 2.2, on 360 and 378
+presentations), home 63 below (2.2), and homes of the collapsed F107_t2 (2.0 to 3.6). The faintness is in the slow
+bands: in PK107_t2 home 120's fast bells average what every home's do, the thermal floor, and its two slowest 0.66
+and 1.01 where the other seven context homes have 1.65 to 3.16 and 4.2 to 6.3. At the
+targets' onset, 32 items later, the reading as the rows hear it (unit norm, six bands by 128 homes) carries 0.005,
+0.013 and 0.003 of its energy on home 120, against 0.08 to 0.12 on the context's home in nearly every other context
+(median 0.092; 5th percentile 0.077). So after context 6 the reading holds nothing of context 6. It can still be
+told apart from the others about half the time, by what is missing (nearest to its own context's mean in 0.53 to
+0.63 of the readings in the first 1,024 sequences, where the other contexts have 0.84 to 0.97). In FK107_t2 the
+share rises to 0.02 over the last 1,024 sequences, the stretch in which that life at last learns the context.
+- Home 120 is ordinary in everything else the organism stores: the size of its key (3.39, as every context home),
+  its own couplings, its column to the mouth, its confidence (1.00 in FK and PK), its cue's period. The gate's learned
+  expectation of it is not high (its column of `body.sup` sums to 3.6 and 5.0 where the other context homes have 5
+  to 7.5), so the write gate is not what closes its slow bells. One entry is odd: its own diagonal entry there is
+  -0.13 in FK and PK, where other context homes have about -0.005. By the delta rule that entry goes negative when
+  the home is among the recent strikers at an onset without drowning the others, which fits a home whose fast bell,
+  too, strikes softer than a home's usually does.
+
+**Over all 208 contexts.** A context's home has less than 0.04 of the reading's energy in four: the three of path
+2, and FK107_t4's context 4 (home 63: slowest bell 2.24, share 0.035), which is the context 11.355 reported falling
+at that life's end. All four are learned in block 13 or later, or never. Of the twelve contexts first at 0.90 in
+block 12 or later, four are these, two are the shared cue of path 4, one is F107_t2's second lost context (lost in
+its collapse), and five have ordinary bells and one home (two in one life as built of 11.267; three in FK and PK).
+All four faint homes are in lives with the changed order. Home 63 also holds context 4 in three other lives (two
+as built), with shares of 0.05 to 0.07, the lowest among the ordinary ones, and its targets learned by block 10.
+
+**What the code says a faint bell means** (`dynamics.py`, the lit-gated channel; my reading). While a home is lit,
+each of its bells relaxes toward the home's phase at a fixed amplitude, at a rate set by how far the home's power
+is above the lit threshold. A slow bell keeps most of what earlier strikes left, so over many presentations it adds
+strikes as arrows: strikes of one phase build it up, and strikes whose phase differs from one presentation to the
+next, or turns while the home is lit, largely cancel. A fast bell forgets between presentations and shows nothing
+of this in its slow average. So a home can be faint in its slow bells for two reasons the records do not separate:
+it is lit with little power or for little of its windows, or its phase is not the same from strike to strike.
+Either could come from another home lighting with it. On path 2 the cue's first home, 22, is never routed again in
+these three lives (confidence 0), and their early counts of outcomes with more than one home lit (18, 17 and 14 by
+384 sequences, against 0 to 2 elsewhere) say that something lit beside the routed home in that start. The records
+hold neither the lit set nor any phase by item, so this is a guess to be tested, not a finding.
+
+**The searches after a failure** differ little by arm: 159 a life in B, 176 in FK and in PK, ending in a new home
+40, 46 and 45 times, in an existing home 97, 96 and 104 times, in nothing 21, 34 and 27 times. The five more new
+homes are the five more homes of 11.355.
+
+**What this changes in 11.355's picture.**
+- The unlearned context of path 2 has a physical reading that is the organism's and not the outcome's order: a
+  context whose home does not ring its slow bells cannot be read at 32 back, and nothing in the organism notices
+  it or moves the cue. In B107_t2 the same cue went to its other home, which rings.
+- Whether the changed order makes a faint context home more likely is still not shown. All four faint homes are in
+  lives with the changed order, but three are one start, and that start parted from the life as built at sequence
+  1. That is two events against none in eleven lives as built.
+- It can now be asked cheaply. The start of path 2 replays in minutes, and a passive record of the lit homes and
+  their phases at each presentation of that cue would say which of the two reasons holds and whether home 22 lights
+  beside home 120. That is a run, and it gets its own entry and expectations first.
+- It bears on depth beyond the late reward. The slow bells are what carries a context across a long gap; a home that
+  cannot ring them is a hole in that memory which the validity rule does not see, and which a deeper world would
+  feel more.
+
+**Not shown.** Why home 120 rings faintly. That another home lights beside it after the start. That the changed
+order has any part in it. Anything about lives on other seeds beyond the six of 11.267. Nothing here is a claim; no
+figure was checked by a second reader.
