@@ -1413,6 +1413,8 @@ class Organism:
     clear_form = None
     one_turn = False
     measure_first = False
+    keep_recall = False
+    _kept = None
     _turn_used = 0
     _turn_steps = 0
     _turn_seen = None
@@ -1459,7 +1461,8 @@ class Organism:
                  phase_tick=None, read_phase=False, sparse_gram=False, sparse_recheck_max=0, sparse_mouth_push=False,
                  phase_bells=None, bias_line=None, line_race=None, cycle=None, answer_bound=None,
                  answer_bound_form="rescale", answer_bound_power=2, write_keys="all", pacemaker=None,
-                 pacemaker_noise=True, failure_cut=None, clear_form=None, one_turn=False, measure_first=False):
+                 pacemaker_noise=True, failure_cut=None, clear_form=None, one_turn=False, measure_first=False,
+                 keep_recall=False):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1830,7 +1833,19 @@ class Organism:
         # `measure_first` (11.350, step L0; off as built): the two learning runs of an item are made before its outcome
         # is known, nudged toward the action just produced, and what they measured is kept. A reward then writes it; a
         # failure cuts the answer as before and the kept measurement is dropped. The outcome still comes at once.
-        self.measure_first = bool(measure_first)
+        # `measure_first` "peek" (11.353): a CONTROL, NOT PHYSICS. The world's answer is looked at before the learning
+        # runs: an item that will be rewarded is measured as with `measure_first`, an item that will fail gets its two
+        # runs without the nudge (the idle runs as built), before the outcome. It shows what the changed order does
+        # without the rehearsal of a wrong answer. It asks the world twice, so the world's answer must be a pure function.
+        self.measure_first = "peek" if measure_first == "peek" else bool(measure_first)
+        # `keep_recall` (11.353, step K0; off as built): at the recall's end the organism keeps each home's power and the
+        # time. Until something other than the learning runs of `measure_first` moves the state (a search, an idle run),
+        # the outcome's bookkeeping reads which homes are lit from what was kept (_home_power), and it reads the time as
+        # the recall's end plus whatever has run since those learning runs (_outcome_now). As built nothing runs between
+        # the action and the outcome, so alone the option changes nothing; with `measure_first` the outcome no longer
+        # reads the state and the time that the learning runs leave.
+        self.keep_recall = bool(keep_recall)
+        self._kept = None
         tm = self.timing
         self._turn_steps = tm.gap + tm.race + tm.tune + tm.recall + 2 * tm.learn
         self._turn_used, self._turn_seen = 0, {}
@@ -1999,9 +2014,30 @@ class Organism:
         _, action, register = self.respond(cue, mask)
         self._produced_action = int(action)
         self._trial_cue = (np.atleast_2d(cue), np.atleast_2d(mask))
+        self._kept = None
+        if getattr(self, "keep_recall", False):             # `keep_recall` above (11.353): the recall's end
+            t_recall = float(self.substrate.elapsed)
+            self._kept = (self._home_power().copy(), t_recall, t_recall)
         measured = None
-        if getattr(self, "measure_first", False):           # `measure_first` above (11.350): before the outcome
-            measured = self._measure_toward(cue, mask, self.action_codes[action])
+        first = getattr(self, "measure_first", False)
+        if first:                                           # `measure_first` above (11.350): before the outcome
+            if first == "peek" and not bool(is_rewarded(action)):      # the control (11.353): not physics
+                if self.last_search_accepted and (self.write_target != "lit" or self._lit_now()):
+                    self._idle_learn(cue, mask)             # where _measure_toward would have made its runs
+                    self._item_ep = True
+            else:
+                measured = self._measure_toward(cue, mask, self.action_codes[action])
+            if self._kept is not None and self._item_ep:
+                # the runs do not end what was kept; a passive count of how often the lit set moved across them
+                power, t_recall, _ = self._kept
+                before = [int(m) for m in np.flatnonzero(power > self.substrate.lit_threshold)]
+                self._kept = None
+                after = self._lit_now()                     # the state now
+                self._kept = (power, t_recall, float(self.substrate.elapsed))
+                if after != before:
+                    self.filing.count_event("address_moved")
+                    self.filing.count_event("address_moved_none" if not after else
+                                            "address_moved_multi" if len(after) > 1 else "address_moved_other")
         rewarded = bool(is_rewarded(action))
         self._trials += 1
         if self.recency_period is not None:                 # `recency_period` above: before any reading of the trace
@@ -2013,8 +2049,7 @@ class Organism:
         if getattr(self, "failure_credit", None) is not None and accepted and not rewarded:   # (11.160)
             losers = [m for m in slots if m != int(register)]
             if self.failure_credit == "race" and losers:
-                first, per = self.body.first_hidden, len(self.body.register_units(0))
-                power = (np.abs(self.substrate.state[0, first:]) ** 2).reshape(-1, per).sum(axis=1)
+                power = self._home_power()
                 total = float(sum(power[m] for m in slots)) or 1.0
                 shares = {m: float(power[m]) / total for m in losers}
             slots = [int(register)]
@@ -2080,7 +2115,7 @@ class Organism:
                     self._context_write(m)            # its context record: where its answer works (11.98)
                     self._last_rewarded[m] = self._trials
                     if self.split_recency == "unit":  # the reward trace's strike (11.103)
-                        self.body.reward_trace[m], self.body.reward_trace_t[m] = 1.0, self.substrate.elapsed
+                        self.body.reward_trace[m], self.body.reward_trace_t[m] = 1.0, self._outcome_now()
             # Make the action just taken more likely: write toward it.
             if getattr(self, "measure_first", False):       # `measure_first` above (11.350): the kept measurement
                 self._write_measured(measured, after_success=True)
@@ -2099,6 +2134,7 @@ class Organism:
             #                                                 were held; idle windows fill what is left of the turn
         if getattr(self, "claim_bells", 0.0) > 0.0:
             self._claim_strike()                          # `claim_bells` (11.123): the end of a presentation
+        self._kept = None                                   # `keep_recall` above (11.353): kept for this item only
         return action, rewarded
 
     def respond(self, cue, mask, learn=True, rng=None):
@@ -2448,7 +2484,7 @@ class Organism:
 
     def _reward_recent(self, m):
         """Slot m's reward trace (split_recency "unit", 11.103), leaking in the trajectory's time, is above e^-1."""
-        age = self.substrate.elapsed - float(self.body.reward_trace_t[m])
+        age = self._outcome_now() - float(self.body.reward_trace_t[m])
         return float(self.body.reward_trace[m]) * math.exp(-age / self._recency_tau_of(m)) > RECENCY_BAR
 
     def _recency_tau_of(self, m):
@@ -2461,7 +2497,7 @@ class Organism:
     def _hear_own_cue(self, cue, mask):
         """recency_period: every slot in use that hears the presented cue as its own (its key match at or above its
         acceptance bar) updates its usual gap: the time since its cue's last presentation, averaged at rate 1 / N."""
-        f, body, now = self.filing, self.body, float(self.substrate.elapsed)
+        f, body, now = self.filing, self.body, float(self._outcome_now())
         k = keys.all_key_matches(body.C, body, keys.cue_pattern(np.ravel(cue), np.ravel(mask).astype(bool)))
         rate = 1.0 / self.recency_period
         for m in np.flatnonzero(f.in_use):
@@ -2497,10 +2533,10 @@ class Organism:
         c, s = float(f.confidence[m]), float(f.surprise[m])
         if getattr(self, "surprise_tau", None) is not None:      # `surprise_tau` above (d366): the unit leaks in time
             if getattr(self, "_surprise_t", None) is None:
-                self._surprise_t = np.full(self.body.registers, float(self.substrate.elapsed))
-            dt = float(self.substrate.elapsed) - float(self._surprise_t[m])
+                self._surprise_t = np.full(self.body.registers, float(self._outcome_now()))
+            dt = float(self._outcome_now()) - float(self._surprise_t[m])
             s *= math.exp(-max(dt, 0.0) / (self.surprise_tau * getattr(self, "_p_tu", PRESENTATION_TU)))
-            self._surprise_t[m] = float(self.substrate.elapsed)
+            self._surprise_t[m] = float(self._outcome_now())
         h = self._home(m)
         hp = self._place_h(m, rewarded, cue, mask) if getattr(self, "place_judge", None) is not None else 1.0
         if rewarded and getattr(self, "place_judge", None) is None and getattr(self, "row_fail", "all") in ("sure_place", "place"):
@@ -2509,7 +2545,7 @@ class Organism:
         if rewarded:
             rate = CONF_RATE
             if getattr(self, "first_sure", False):          # `first_sure` above (d362): the reward's surprise
-                age = self.substrate.elapsed - float(self.body.reward_trace_t[m])
+                age = self._outcome_now() - float(self.body.reward_trace_t[m])
                 rho = min(1.0, float(self.body.reward_trace[m]) * math.exp(-age / self._recency_tau_of(m)))
                 rate = CONF_RATE + (self.sure_line - CONF_RATE) * (1.0 - rho)
             c_new, s_new = (1.0 - rate) * c + rate, 0.0
@@ -2833,10 +2869,28 @@ class Organism:
         sub.bank_state = np.zeros((1, n_units), dtype=np.complex128)
         sub.bank_rng = np.random.default_rng([0 if seed is None else int(seed), 506, int(tag)])
 
+    def _home_power(self):
+        """Each home's power. `keep_recall` (11.353): what was kept at the recall's end, for as long as the substrate's
+        age is the age at which it was kept or re-stamped (every run of the dynamics advances the age, so a search or
+        an idle run ends it; the learning runs of `measure_first` re-stamp it). Otherwise the state's now."""
+        kept = getattr(self, "_kept", None)
+        if kept is not None and kept[2] == float(self.substrate.elapsed):
+            return kept[0]
+        first, per = self.body.first_hidden, len(self.body.register_units(0))
+        return (np.abs(self.substrate.state[0, first:]) ** 2).reshape(-1, per).sum(axis=1)
+
+    def _outcome_now(self):
+        """The time the outcome's bookkeeping reads. `keep_recall` (11.353) with learning runs made before the outcome:
+        the recall's end plus whatever has run since those runs (nothing on a rewarded item, a search after a failure).
+        Otherwise the substrate's age now."""
+        kept = getattr(self, "_kept", None)
+        if kept is None or kept[2] == kept[1]:
+            return self.substrate.elapsed
+        return kept[1] + (float(self.substrate.elapsed) - kept[2])
+
     def _lit_now(self):
         """The slots lit right now (power above LIT_THRESHOLD), read without counting."""
-        first, per = self.body.first_hidden, len(self.body.register_units(0))
-        power = (np.abs(self.substrate.state[0, first:]) ** 2).reshape(-1, per).sum(axis=1)
+        power = self._home_power()
         return [int(m) for m in np.flatnonzero(power > self.substrate.lit_threshold)]
 
     def _lit_at_race(self):
@@ -2868,8 +2922,7 @@ class Organism:
 
     def _lit_registers(self):
         """The registers lit right now (power above LIT_THRESHOLD), counted in the filing counters (write_target="lit")."""
-        first, per = self.body.first_hidden, len(self.body.register_units(0))
-        power = (np.abs(self.substrate.state[0, first:]) ** 2).reshape(-1, per).sum(axis=1)
+        power = self._home_power()
         lit = [int(m) for m in np.flatnonzero(power > self.substrate.lit_threshold)]
         self.filing.count_event("lit_writes")
         if len(lit) != 1:

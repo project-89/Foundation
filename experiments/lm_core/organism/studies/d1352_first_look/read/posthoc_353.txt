@@ -1,0 +1,212 @@
+PART 1. evaluation targets right, of 384, at each checkpoint (24, 48, 96, 160, 256)
+   B107_t0: 108 (0.2812)  146 (0.3802)  285 (0.7422)  376 (0.9792)  381 (0.9922)
+   B107_t1: 134 (0.3490)  198 (0.5156)  317 (0.8255)  378 (0.9844)  382 (0.9948)
+   B107_t2: 126 (0.3281)  163 (0.4245)  257 (0.6693)  379 (0.9870)  378 (0.9844)
+   F107_t0: 109 (0.2839)  183 (0.4766)  314 (0.8177)  382 (0.9948)  377 (0.9818)
+   F107_t1: 117 (0.3047)  214 (0.5573)  347 (0.9036)  381 (0.9922)  382 (0.9948)
+   F107_t2:  94 (0.2448)  159 (0.4141)  267 (0.6953)  313 (0.8151)  102 (0.2656)
+   as built: of 1152:  368 (0.3194)   507 (0.4401)   859 (0.7457)  1133 (0.9835)  1141 (0.9905)
+   measure first: of 1152:  320 (0.2778)   556 (0.4826)   928 (0.8056)  1076 (0.9340)   861 (0.7474)
+   measure first less as built: -0.0417  +0.0425  +0.0599  -0.0495  -0.2431
+   the same over paths 0 and 1 only: -0.0208  +0.0690  +0.0768  +0.0117  -0.0052
+   final evaluation, by kind of item:
+      B107_t0: context 1.0000, target 0.9922, filler 1.0000; training: context 0.9973, target 0.7344, filler 0.9998
+      B107_t1: context 1.0000, target 0.9948, filler 1.0000; training: context 0.9966, target 0.7434, filler 0.9998
+      B107_t2: context 1.0000, target 0.9844, filler 1.0000; training: context 0.9961, target 0.7166, filler 0.9998
+      F107_t0: context 1.0000, target 0.9818, filler 0.9995; training: context 0.9944, target 0.7329, filler 0.9996
+      F107_t1: context 1.0000, target 0.9948, filler 1.0000; training: context 0.9966, target 0.7739, filler 0.9998
+      F107_t2: context 0.6901, target 0.2656, filler 0.9556; training: context 0.9714, target 0.5532, filler 0.9882
+PART 2. stored settings that decide where the outcome's address and the failure's shares are read
+   evidence: absent (the class default)
+   evidence_address: lit
+   failure_credit: absent (the class default)
+   write_target: absent (the class default)
+   failure_write: absent (the class default)
+   protect: absent (the class default)
+   failure_cut: absent (the class default)
+   gain_split: sibling
+   context_mode: gain
+   cycle: exact
+   pacemaker: 64
+   measure_first: True
+   one_turn: absent (the class default)
+   selection: absent (the class default)
+   failure_home: gate
+   keys in F's settings and not in B's: ['measure_first'] ; in B's and not in F's: [] ; differing values: []
+PART 3. the life's counters (pm report), six runs
+   counter             B107_t0  B107_t1  B107_t2  F107_t0  F107_t1  F107_t2
+   born_open                73       70       74       80       68      114
+   born_novelty             16       18       23       20       19       29
+   born_race                13       13       10       14       13       11
+   born_recruit             44       39       41       46       36       70
+   born_split                0        0        0        0        0        4
+   context_splits            0        0        0        0        0       33
+   no_accept              1438     2059     2308     1434     2273      852
+   novelty_races          1498     2116     2372     1498     2328      919
+   sibling_failures        203      184      184      278      136     8938
+   sibling_new              44       39       41       46       36       70
+   sibling_existing         98      106      104       78       76      245
+   sibling_none             18       21       27       22       17       77
+   family_fail            1715     1127     1912     2176     1335     5538
+   cycle_idle_learns      2539     3116     3469     1437     2256     2099
+   cycle_idle_tunes       1420     2038     2281     1412     2256      746
+   tune_multi              160       28       46      537       13     1186
+   searches             135328   135334   135340   135314   135297   135593
+   trials               135168   135168   135168   135168   135168   135168
+   held windows           3458     4709     5233     3412     5026     3007
+PART 4. cumulative counters at each checkpoint (24, 48, 96, 160, 256)
+   in_use
+      B107_t0       41       49       65       73       73
+      B107_t1       44       56       69       74       74
+      B107_t2       43       54       65       76       77
+      F107_t0       44       55       70       77       80
+      F107_t1       48       56       65       68       68
+      F107_t2       48       58       79       99      114
+   outcome_lit
+      B107_t0    12666    25333    50647    84212   133748
+      B107_t1    12663    25331    50641    84189   133130
+      B107_t2    12660    25328    50646    84226   132887
+      F107_t0    12664    25331    50648    84260   133756
+      F107_t1    12665    25330    50647    84246   132912
+      F107_t2    12669    25335    50652    84282   134422
+   outcome_lit_none
+      B107_t0        0        0        0        1        1
+      B107_t1        0        0        0        0        0
+      B107_t2        0        0        0        0        0
+      F107_t0        0        0        0        5       96
+      F107_t1        0        0        1        2        2
+      F107_t2        0        0        9       92     3282
+   outcome_lit_multi
+      B107_t0        1        1       12       47      249
+      B107_t1        0        0        2       22      104
+      B107_t2        1        3        8       24       88
+      F107_t0        2        4       42      250      677
+      F107_t1        0        0        1       12       65
+      F107_t2       18       27       45      315     2326
+   outcome_lit_other
+      B107_t0        0        0        2        2        2
+      B107_t1        0        1        3        4        5
+      B107_t2        0        0        2        4        8
+      F107_t0        0        0        1        1        5
+      F107_t1        0        0        2        2        3
+      F107_t2        0        0        1       11      140
+   sibling_failures
+      B107_t0       22       44      131      193      203
+      B107_t1       18       41      119      171      184
+      B107_t2       21       48      111      163      184
+      F107_t0       26       48       97      188      278
+      F107_t1       21       48      103      127      136
+      F107_t2       26       57      240      570     8938
+   sibling_new
+      B107_t0       12       20       36       44       44
+      B107_t1       13       25       34       39       39
+      B107_t2       11       22       33       40       41
+      F107_t0       14       25       40       44       46
+      F107_t1       16       24       33       36       36
+      F107_t2       16       26       42       56       70
+   context_splits
+      B107_t0        0        0        0        0        0
+      B107_t1        0        0        0        0        0
+      B107_t2        0        0        0        0        0
+      F107_t0        0        0        0        0        0
+      F107_t1        0        0        0        0        0
+      F107_t2        0        0        0        1       33
+   phys_gate_opened
+      B107_t0        0        0        0        0        0
+      B107_t1        0        0        0        0        0
+      B107_t2        0        0        0        0        0
+      F107_t0        0        0        0        0        0
+      F107_t1        0        0        0        0        0
+      F107_t2        0        0        0        8        8
+   context_depressions
+      B107_t0       67      144      301      399      413
+      B107_t1       80      151      286      358      375
+      B107_t2       75      148      302      378      408
+      F107_t0       80      158      352      503      944
+      F107_t1       92      174      316      346      358
+      F107_t2       85      157      524     1423    24806
+   family_fail
+      B107_t0      167      581     1303     1669     1715
+      B107_t1      129      406      867     1092     1127
+      B107_t2      176      592     1424     1834     1912
+      F107_t0      169      641     1697     2057     2176
+      F107_t1      152      601     1199     1295     1335
+      F107_t2      270      819     1720     2518     5538
+   no_accept
+      B107_t0        8       15       50      284     1438
+      B107_t1       11       20       60      310     2059
+      B107_t2       18       24       59      276     2308
+      F107_t0       16       29       61      242     1434
+      F107_t1       10       21       55      250     2273
+      F107_t2        8       17       50      218      852
+   training accuracy up to each checkpoint (context, target, filler):
+      B107_t0  (0.971 0.234 0.9975)  (0.986 0.284 0.9987)  (0.993 0.396 0.9994)  (0.996 0.583 0.9996)  (0.997 0.734 0.9998)
+      B107_t1  (0.964 0.281 0.9977)  (0.982 0.296 0.9989)  (0.991 0.410 0.9994)  (0.995 0.598 0.9997)  (0.997 0.743 0.9998)
+      B107_t2  (0.958 0.227 0.9979)  (0.979 0.263 0.9989)  (0.990 0.374 0.9995)  (0.994 0.559 0.9997)  (0.996 0.717 0.9998)
+      F107_t0  (0.964 0.237 0.9975)  (0.982 0.257 0.9987)  (0.991 0.383 0.9994)  (0.995 0.589 0.9996)  (0.994 0.733 0.9996)
+      F107_t1  (0.964 0.273 0.9977)  (0.982 0.293 0.9989)  (0.991 0.443 0.9994)  (0.995 0.646 0.9997)  (0.997 0.774 0.9998)
+      F107_t2  (0.948 0.281 0.9984)  (0.974 0.312 0.9992)  (0.987 0.424 0.9996)  (0.991 0.552 0.9990)  (0.971 0.553 0.9882)
+PART 5. training targets right by blocks of 256 sequences (16 blocks); homes first winning, by block
+   B107_t0  0.21 0.29 0.36 0.39 0.48 0.65 0.78 0.82 0.89 0.97 0.97 0.98 0.99 0.99 0.99 1.00
+   B107_t1  0.25 0.35 0.29 0.36 0.52 0.69 0.80 0.84 0.92 0.96 0.98 0.96 1.00 0.99 0.98 0.99
+   B107_t2  0.23 0.22 0.33 0.41 0.44 0.61 0.71 0.82 0.88 0.95 0.98 0.99 0.98 0.97 0.96 0.98
+   F107_t0  0.20 0.28 0.30 0.38 0.50 0.65 0.77 0.92 0.95 0.96 0.97 0.97 0.98 0.97 0.97 0.97
+   F107_t1  0.25 0.32 0.30 0.45 0.61 0.73 0.93 0.96 0.95 0.98 0.99 0.98 0.98 0.98 0.99 1.00
+   F107_t2  0.27 0.29 0.39 0.41 0.55 0.64 0.66 0.70 0.85 0.77 0.80 0.81 0.77 0.38 0.28 0.30
+   B107_t0  homes first winning: 37 8 4 5 6 3 6 4 0 0 0 0 0 0 0 0  (in all 73)
+   B107_t1  homes first winning: 40 10 6 6 2 3 3 1 1 1 0 0 0 0 0 0  (in all 73)
+   B107_t2  homes first winning: 39 7 8 5 4 2 5 2 1 0 0 0 0 0 1 0  (in all 74)
+   F107_t0  homes first winning: 38 12 5 3 8 4 4 2 1 0 0 1 0 0 1 0  (in all 79)
+   F107_t1  homes first winning: 42 10 4 5 3 1 2 0 0 1 0 0 0 0 0 0  (in all 68)
+   F107_t2  homes first winning: 44 9 5 7 9 4 10 4 2 4 3 0 1 4 3 4  (in all 113)
+   split_trials recorded: {'B107_t0': [], 'B107_t1': [], 'B107_t2': [], 'F107_t0': [], 'F107_t1': [], 'F107_t2': [3394, 3979]}
+PART 6. every stored 32-back run with a law file under foundation-runs (snapshots, this look, stand-ins, dry runs and smokes left out)
+   left out: {'d1235/smoke': 5, 'd1256/smoke': 7, 'd1233/smoke': 3, 'd1244/smoke': 6, 'd1331/smoke': 2, 'd1343/smoke': 8, 'd1255/smoke': 3, 'd1270/smoke': 4, 'd1215/smoke': 1, 'd1215/smoke2': 1, 'd1215/smoke3': 1, 'd1247/smoke': 3, 'build_1244/standin_fix': 1720, 'build_1244/standin_review': 1432, 'build_1244/standin': 27}
+   50 files, 50 distinct runs; by folder: {'d1235': 6, 'd1256': 6, 'd1233': 8, 'd1244': 16, 'd1215': 8, 'd1213': 6}
+   256 per combination: 40 runs; with a context split 2; evaluation under 0.5: 0; lowest evaluation 0.602; failures set aside 78 to 424; homes 56 to 89; outcomes that found no home lit 0 to 81; more than one lit 22 to 6271; seeds [105, 106, 1301, 1302, 1303, 1304, 1305, 1306, 1307, 1308]
+   512 per combination: 10 runs; with a context split 0; evaluation under 0.5: 0; lowest evaluation 0.990; failures set aside 120 to 354; homes 63 to 97; outcomes that found no home lit 0 to 3; more than one lit 268 to 2165; seeds [105, 106]
+   with cycle exact and pacemaker 64 (arm B's settings):
+      d1256/runs/PM32_105_t0.json: 256 per combination, evaluation 0.990, homes 83, splits 0, set aside 292, none lit 4, more than one lit 384, of 133144
+      d1256/runs/PM32_105_t1.json: 256 per combination, evaluation 0.997, homes 71, splits 0, set aside 130, none lit 0, more than one lit 65, of 131139
+      d1256/runs/PM32_105_t2.json: 256 per combination, evaluation 0.992, homes 73, splits 0, set aside 104, none lit 0, more than one lit 51, of 132860
+      d1256/runs/PM32_106_t0.json: 256 per combination, evaluation 0.990, homes 68, splits 0, set aside 137, none lit 0, more than one lit 79, of 132543
+      d1256/runs/PM32_106_t1.json: 256 per combination, evaluation 0.995, homes 74, splits 0, set aside 166, none lit 1, more than one lit 114, of 133042
+      d1256/runs/PM32_106_t2.json: 256 per combination, evaluation 0.974, homes 85, splits 0, set aside 319, none lit 6, more than one lit 488, of 132491
+   runs with a context split:
+      d1213/runs/L32_106_t0.json: evaluation 0.818, homes 63, splits 1, set aside 233, cycle None
+      d1213/runs/L32_105_t1.json: evaluation 0.805, homes 63, splits 1, set aside 198, cycle None
+PART 7. the nine lives with arm B's settings: outcomes that found no home lit, and more than one, up to each checkpoint
+      PM32_105_t0.json  none lit:     0     0     0     4     4   more than one:     0     0    16    68   384   of:   12662   25327   50625   84040  133144
+      PM32_105_t1.json  none lit:     0     0     0     0     0   more than one:     0     0     3    23    65   of:   12667   25330   50631   84121  131139
+      PM32_105_t2.json  none lit:     0     0     0     0     0   more than one:     0     0     0     4    51   of:   12665   25333   50659   84269  132860
+      PM32_106_t0.json  none lit:     0     0     0     0     0   more than one:     0     1     6    15    79   of:   12662   25329   50639   84059  132543
+      PM32_106_t1.json  none lit:     0     0     0     1     1   more than one:     0     0     7    35   114   of:   12665   25335   50652   84227  133042
+      PM32_106_t2.json  none lit:     0     0     0     3     6   more than one:     0     0    10    78   488   of:   12669   25334   50632   84001  132491
+      B107_t0  none lit:     0     0     0     1     1   more than one:     1     1    12    47   249   of:   12666   25333   50647   84212  133748
+      B107_t1  none lit:     0     0     0     0     0   more than one:     0     0     2    22   104   of:   12663   25331   50641   84189  133130
+      B107_t2  none lit:     0     0     0     0     0   more than one:     1     3     8    24    88   of:   12660   25328   50646   84226  132887
+      F107_t0  none lit:     0     0     0     5    96   more than one:     2     4    42   250   677   of:   12664   25331   50648   84260  133756
+      F107_t1  none lit:     0     0     1     2     2   more than one:     0     0     1    12    65   of:   12665   25330   50647   84246  132912
+      F107_t2  none lit:     0     0     9    92  3282   more than one:    18    27    45   315  2326   of:   12669   25335   50652   84282  134422
+PART 8. effective settings (the first organism's, B107_t0; the six agree) and the final counters of the six organisms
+   evidence: 'physical'
+   evidence_address: 'lit'
+   write_target: 'lit'
+   failure_credit: None
+   failure_write: 'directional'
+   protect: 'chance'
+   failure_cut: None
+   failure_rule: 'halve'
+   gain_split: 'sibling'
+   context_mode: 'gain'
+   selection: 'physical'
+   cycle: 'exact'
+   nudge: 4.0
+   learning_rate: 0.05
+   registers: 128
+   B107_t0: measure_first False; lit set read for the write 133588 times, none lit 1, more than one 247, routed home not among them 6; outcome's address read 133748 times, none lit 1, more than one 249; homes with confidence at least 0.9: 52, 0.5 to 0.9: 12
+   B107_t1: measure_first False; lit set read for the write 132964 times, none lit 0, more than one 104, routed home not among them 7; outcome's address read 133130 times, none lit 0, more than one 104; homes with confidence at least 0.9: 41, 0.5 to 0.9: 14
+   B107_t2: measure_first False; lit set read for the write 132715 times, none lit 0, more than one 88, routed home not among them 11; outcome's address read 132887 times, none lit 0, more than one 88; homes with confidence at least 0.9: 48, 0.5 to 0.9: 14
+   F107_t0: measure_first True; lit set read for the write 134771 times, none lit 57, more than one 745, routed home not among them 74; outcome's address read 133756 times, none lit 96, more than one 677; homes with confidence at least 0.9: 42, 0.5 to 0.9: 62
+   F107_t1: measure_first True; lit set read for the write 133740 times, none lit 0, more than one 53, routed home not among them 3; outcome's address read 132912 times, none lit 2, more than one 65; homes with confidence at least 0.9: 43, 0.5 to 0.9: 8
+   F107_t2: measure_first True; lit set read for the write 137414 times, none lit 2564, more than one 4663, routed home not among them 3429; outcome's address read 134422 times, none lit 3282, more than one 2326; homes with confidence at least 0.9: 17, 0.5 to 0.9: 90

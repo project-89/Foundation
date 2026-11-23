@@ -37812,3 +37812,288 @@ test is still needed for a bound. In no case is anything adopted or claimed.
 
 **What it cannot show.** One seed and three paths. 32 back only. Development. Not the lever organism. Nothing
 about a reward that comes late: the outcome still comes at once.
+
+## 11.353 THE DEVELOPMENT LOOK OF 11.352, READ (read once at 16:23:49, 2026-11-22; reviewed before it was recorded; recorded 18:22; a look, not a test: one seed, no line; nothing adopted or claimed): with the measurement before the outcome two of three paths end level with the organism as built and the third collapses to chance; by the registered reading L0 as built fails its cheap screen; post hoc a fault of my build is found, small in what can be counted; what collapsed the path is not known
+
+**What ran.** The six runs of 11.352 from the snapshot of d7c904a06, launched 04:55:22 to 04:57:52. Every run
+ended with return code 0; the log's last line "11.352 done" is at 16:22:15. Wall time 10.9 to 11.4 hours a run. The
+machine went onto battery at 12:46:27 and the power guard paused the driver's 13 processes until 12:58:05 (11 min
+38 s); nothing was restarted. The reader was run once, at 16:23:49, before any run log was opened. Its output is
+`studies/d1352_first_look/read/read_1352.txt`. All six runs record the settings asked for.
+
+**What the reader printed.** Evaluation targets right, of 384, at 24, 48, 96, 160 and 256 per combination:
+
+| run | 24 | 48 | 96 | 160 | 256 |
+|---|---|---|---|---|---|
+| B107_t0 (as built) | 108 (0.281) | 146 (0.380) | 285 (0.742) | 376 (0.979) | 381 (0.992) |
+| B107_t1 | 134 (0.349) | 198 (0.516) | 317 (0.826) | 378 (0.984) | 382 (0.995) |
+| B107_t2 | 126 (0.328) | 163 (0.424) | 257 (0.669) | 379 (0.987) | 378 (0.984) |
+| F107_t0 (measurement first) | 109 (0.284) | 183 (0.477) | 314 (0.818) | 382 (0.995) | 377 (0.982) |
+| F107_t1 | 117 (0.305) | 214 (0.557) | 347 (0.904) | 381 (0.992) | 382 (0.995) |
+| F107_t2 | 94 (0.245) | 159 (0.414) | 267 (0.695) | 313 (0.815) | 102 (0.266) |
+| as built, three paths | 0.319 | 0.440 | 0.746 | 0.984 | 0.990 |
+| measurement first, three paths | 0.278 | 0.483 | 0.806 | 0.934 | 0.747 |
+| measurement first less as built | -0.042 | +0.043 | +0.060 | -0.049 | -0.243 |
+
+Five runs are valid by the ladder's rule. F107_t2 is NOT VALID: its context cues' own answers stand at 0.690 in the
+final evaluation (the rule asks 0.95), its targets at 0.266 beside nulls of 0.271 and 0.258, its fillers at 0.956.
+It ends with 114 homes in use where the others have 68 to 80. No cycle was cut in any run. Two of the reader's
+labels need a caution. It prints the differences "path by path" (-0.010, 0.000, -0.719), but after the first failed
+item the two arms no longer share their noise, so a path of one arm is not the partner of the same path of the
+other. And it prints the counter `sibling_failures` as "searches after a failure": that counter rises once for
+every lit home that a failed item exempts, and only an exempted home that gave the answer brings a search. The
+searches themselves number 392 in F107_t2 and 129 to 172 in the other five; the exemptions 8,938 and 136 to 278.
+The reader is not changed.
+
+**The expectations of 11.352, scored.**
+- All six complete and are valid at 256 (9 in 10): MISS. All complete; F107_t2 is not valid.
+- F less B at 256 within 0.02 of zero (3 in 4): MISS, -0.243.
+- At 160 within 0.05 (3 in 4): a hit by the letter, -0.0495, and it is the same path's fall that nearly breaks it
+  (0.815 at 160).
+- At 96 within 0.10 (3 in 4): hit, +0.060.
+- With the option the learning runs idle on fewer than 300 items of a life on every path (9 in 10): MISS on every
+  path: 1,437, 2,256 and 2,099. The items on which nothing is accepted number 1,434 to 2,308 a life in five runs,
+  most of them after 160 per combination, and I had not looked at that counter in the stored runs before I wrote
+  the figure. F107_t2 has 852 such items, and 1,353 more on which a home was accepted but none was lit when the
+  recall ended, so that no learning run was made: that part is the organism's trouble, not my figure.
+Two hits, three misses.
+
+**The registered reading, and where I depart from it.** By the letter 11.352 says two things of a loss of 0.243:
+more than 0.05, "rehearsing failed answers costs, and the registered test of L0 must be built to measure that
+cost"; more than 0.15, "L0 as built fails its cheap screen, and the plan of 11.350 changes before anything else is
+built." I keep the second as written. I do not take the first, and this is a departure from the registration made
+after reading: post hoc (below) I found that arm F differs from arm B in more than the rehearsal, so the look does
+not measure what rehearsing costs. A reader may hold me to the letter; the letter says rehearsing costs.
+
+**The shape of the loss.** All of it is one path. The other two paths with the option, taken against paths 0 and
+1 as built, differ by -0.021, +0.069, +0.077, +0.012 and -0.005 at the five checkpoints. 11.352's figures for two
+sets of runs of the same arm are -0.112 at 48, -0.070 at 96, -0.024 at 160 and -0.007 at 256 (three paths against
+three; none at 24): inside them at 48, 160 and 256, slightly outside at 96, and noisier, being two paths against
+two.
+
+**Post hoc: everything below was looked at after the reader's output, from the stored records only; no run was
+made.** The scripts are `read/posthoc_353.py` and `read/posthoc_353_pkl.py`, their output `read/posthoc_353.txt`;
+the reviewers' recounts are in `foundation-runs/research_2026-11-22/review353/`.
+
+*The course of the collapse.* Training targets answered right, by blocks of 256 sequences, in F107_t2: 0.27, 0.29,
+0.39, 0.41, 0.55, 0.64, 0.66, 0.70, 0.85, 0.77, 0.80, 0.81, 0.77, 0.38, 0.28, 0.30. The other five runs are at 0.95
+to 0.98 by the tenth block and stay at 0.96 to 1.00. The path learns with the others for six blocks, lags from the
+seventh, sits near 0.8 for four blocks and falls in the fourteenth (sequences 3,328 to 3,583). It was the lowest of
+the six from the first checkpoint (0.245 at 24). Its homes in use at the five checkpoints: 48, 58, 79, 99, 114 (the
+others 41 to 48, 49 to 56, 65 to 70, 68 to 77, 68 to 80). A home's surprise crossed its threshold and cleared its
+answer 8 times between 96 and 160, and a context was split once by 160 and 33 times by the end; neither happens in
+the other five runs. Its fillers fail 19 times up to 96, 59 times between 96 and 160 and 1,416 times after (the
+others' fillers are right 0.9996 to 0.9998 of the time over the life). Failures push a home's context row away:
+524 such writes by 96 against 286 to 352 in the other five, 24,806 by the end against 358 to 944.
+
+*Has the organism as built done this.* One of three lives with the option collapsed. None of the nine lives with
+arm B's settings did (the six stored ones of 11.267 on seeds 105 and 106, and today's three on this seed), nor did
+44 stored 32-back lives of other configurations and seeds (50 stored runs with a law file in all, stand-ins, dry
+runs and smokes left out; two of them may be one life recorded twice). If the risk were the same in both arms, one
+collapse among the twelve comparable lives would fall among the three with the option one time in four. This does
+not show that the option raised the risk.
+
+*A fault of my build, found post hoc.* With the standing settings the outcome finds whom it reaches by reading
+which homes are lit at that moment (`_outcome_address`, `_lit_now`), and a failure's cut reads the same
+(`weaken_answer`). As built that moment is the end of the recall: nothing moves the state between the action and
+the outcome. With `measure_first` the two learning runs come in between. They are one continuing trajectory, the
+second with the mouth pushed away from the action just produced, and the outcome reads the state where it ends. I
+moved the measurement and did not keep what the outcome reads. How often the reading moved can be counted exactly,
+because with the option an item gets idle learning runs exactly when no learning run was made before the outcome
+(nothing accepted, or accepted with no home lit at the recall's end). Up to each checkpoint (24, 48, 96, 160, 256):
+
+| life | accepted, no home lit when the recall ended | a home lit when the recall ended, none when the outcome looked |
+|---|---|---|
+| nine lives as built (one moment, one count) | 0, 0, 0, 0 to 4, 0 to 6 | never: the two are one |
+| F107_t0 | 0, 0, 0, 0, 25 | 0, 0, 0, 5, 71 |
+| F107_t1 | 0, 0, 0, 0, 0 | 0, 0, 1, 2, 2 |
+| F107_t2 | 0, 0, 1, 36, 1,353 | 0, 0, 8, 56, 1,929 |
+
+The accounting was checked on arm B, where it closes at every one of the fifteen checkpoints. So the outcome lost
+its address on 71, 2 and 1,929 items of a life of 135,168; in F107_t2 on 8 items by 96, where its lag begins.
+This counts one kind of move, to no home. Moves to another home or to more than one cannot be counted from the
+stored records; 11.354 counts them in development and finds them the more common.
+
+*What a lost address does, by the code.* No home takes its step of confidence or surprise and no reward is
+stamped. A rewarded item still writes its answer, to the homes lit when the recall ended. A failed item cuts
+nothing and can bring no search. Context rows are still written for the sure homes of the cue's family, the one
+that answered among them, by the family's own rule (`_family_credit`, which leaves out exactly the homes the
+address names and here leaves out none).
+
+*The collapsing life was already unwell when its recalls ended.* The second column of the table is not the
+option's reading: it is the organism's own state. By 160 F107_t2 had 36 accepted items with no home lit at the
+recall's end, where nine lives as built have 0 to 4. Items with more than one home lit at the recall's end number
+at least 11, 94 and 2,337 by 96, 160 and the end (as built 0 to 16, 4 to 78, 51 to 488), and the 2,326 such
+outcomes it counts at the end are no more than that: the learning runs did not make them. With more than one home
+lit every lit home takes the outcome; a sure home whose row has not proven the context is exempted, which is what
+the 8,938 exemptions are, 8,546 of them homes that had not given the answer. These counts grow together and are
+one sign, not several. Whether the lost addresses came first and the unwell state followed, or the other way, the
+checkpoints cannot say: at the start of the lag all the counts are a handful.
+
+*Why the twin of 11.351 did not see it, and what that twin was.* It was 480 items at 4 back with every answer
+rewarded, and `same_run.py` called it the same. In so easy a life the lit set does not change across the learning
+runs. And the tool's digest is narrower than my words "bit for bit": it covers the couplings, the fast state, the
+homes in use, the counters, the trajectory's age and the bells, and not confidence, surprise, the context rows,
+the reward's stamp or the cue's clock. With the option those stamps are taken after the learning runs, two windows
+later than as built. Measured now on that twin's two stored organisms: the stamps sit 16.9 time units apart, the
+cue's usual gap differs by up to 0.52 on 14 homes and confidence by up to 8e-6 on 12, and the tool saw none of it.
+11.350 itself lists "the homes lit now, read from the live state" among what the outcome uses and puts the tags in
+step L2, after L0; I took the twin for the proviso of its observation (a). The lesson: when a step is moved in time, list every read that now comes
+after it and everything those reads write, and compare all of that; a twin in an easy life, read by a tool that
+looks at part of the organism, does not stand in for the list.
+
+**What is not shown.**
+- What collapsed F107_t2. The lost addresses are few before the lag (8 by 96, 56 by 160). The option changes more
+  than the address on a failed item: the two runs are nudged toward the wrong action where as built they idle; they
+  come before the cut and before any search, so a search after a failure starts from the state the runs leave; the
+  item ends with no run after the cut; the noise is drawn in another order; and the stamps of time are taken two
+  windows later on every item. The stored records separate none of these from each other, nor from a rare event of
+  the organism. Only more paths, and arms that change one thing at a time, could.
+- Whether rehearsing an answer that then fails costs anything by itself: observation (b) of 11.350, which this look
+  was made for, is not answered (and by the letter of the registration it is answered "yes": see the departure
+  above).
+- That the fault did anything on the two paths that did not collapse. F107_t0 lost its address 71 times; its homes
+  (80), its exemptions (278) and its evaluation (0.982) are inside the nine lives as built.
+- Anything beyond one seed and three paths, 32 back, development, the standing organism of 11.256, an outcome that
+  still comes at once.
+
+**A correction to 11.350 and 11.351.** Both give "126 to 251 searches" after a failure a life at 64 back. That is
+the same counter read the same wrong way: 126 to 251 is the number of exemptions in the eight runs. The searches
+number 121 to 209. What 11.350 says of the homes they bear (35 to 53 of a life's 68 to 86) is unaffected.
+
+**What follows (mine; a proposal, and my choice of how the plan changes; nothing adopted).** The registration says
+the plan changes; it does not say how. I propose to repair the build and then take the option apart:
+- K0. `keep_recall`, off by default: at the recall's end the organism keeps which homes are lit, their power and
+  the time, and the outcome's bookkeeping reads those. Alone it must be the organism as built through an ordinary
+  life with failures, and with `measure_first` on top a rewarded item must be as built in everything the outcome
+  writes, the slow variables included; the comparison is widened to them. A passive counter records how often the
+  lit set moved across the learning runs.
+- A control that is not physics: the world's answer is looked at early, and an item that will fail gets its two
+  runs without the nudge, before the outcome. Against the organism as built it shows what the changed order does;
+  against the repaired option it shows what the rehearsal does.
+- The look again on seed 107 with these arms and more paths of each, the stored B runs kept.
+Even repaired, the option differs from the organism as built on a failed item by the rehearsal, by where a search
+after the failure starts, by the missing runs after the cut and by the order of the noise. The four questions of
+11.350 for Michael stand unchanged, and the registered test of L0 still waits for the organism question.
+
+**Reviewed before recording.** Three readers (two Sonnet, one Opus; 607,894 tokens): a recount of every number, an
+adversary on the reading, and a map of every read of the live state in the outcome's path. The draft I gave them
+called the moved address the cause of the collapse, counted it by loose lower bounds (39, 2 and 718), offered the
+"more than one lit" counts as its evidence, applied only the second half of the registered reading, compared the
+collapse with 53 lives as if they were alike, and misread three points of the code. All of that is corrected above
+after I rechecked their counts; their reports are kept beside the scripts.
+
+## 11.354 THE REPAIRED BUILD (`keep_recall`), A CONTROL THAT IS NOT PHYSICS, AND THE MEASUREMENT BEFORE THE OUTCOME TAKEN APART (built and twinned in development; the look registered with its expectations 18:22, 2026-11-22, before any of its runs exists; a look, not a test: one seed, no line): what the outcome reads is kept from the recall's end; one arm rehearses a failed answer, one does not
+
+**Why.** 11.353: the option of 11.350 let the outcome read the state and the time that the learning runs leave, and
+it changes several things at once on a failed item. This entry repairs the first and separates the others.
+
+**What was built** (`organism.py`, 14 edits by `studies/d1354_first_apart/dev/patch_keep_recall.py`; all off as
+built; `measure_first` alone is left as it was, so the runs of 11.352 can be made again).
+- `keep_recall`. At the recall's end the organism keeps each home's power and the time. The outcome's bookkeeping
+  reads which homes are lit from what was kept (`_home_power`), for as long as nothing but the learning runs of
+  `measure_first` has moved the state: every run of the dynamics advances the substrate's age, the learning runs
+  re-stamp the age, and at any other age the state itself is read again, as after a search. It reads the time as
+  the recall's end plus whatever has run since those learning runs (`_outcome_now`): the cue's clock, the reward's
+  stamp and its age, the surprise's clock.
+- `measure_first` "peek": a control, not physics. The world's answer is looked at before the learning runs. An
+  item that will be rewarded is measured as with `measure_first`; an item that will fail gets its two runs without
+  the nudge, the idle runs as built, before the outcome. The order is the option's; the rehearsal is absent.
+- A passive count of the items on which the lit set moved across the learning runs (to none, to more than one,
+  otherwise).
+
+**The twins, in development** (`studies/d1354_first_apart/dev/`; nothing here is a result about learning). The
+comparison is `same_run.py` and, beside it, the slow variables its digest leaves out: confidence, surprise, the
+context rows, the reward trace and its stamp, the cue's clock and usual gap, the surprise's clock.
+- Short lives (seed 105, 4 back, 480 items, 102 of them failed as built). The patched code at its defaults is the
+  stored smoke of 11.256. `keep_recall` alone is the organism as built. With every answer rewarded,
+  `measure_first` with `keep_recall` is the organism as built, and so is the control. `measure_first` alone is what
+  it was before the patch. Every one holds in the slow variables too.
+- The grown organism. 11.352's stored B107_t0 (73 homes) continued for 256 sequences, 8,448 items, the same
+  presentations in every arm. `keep_recall` alone against as built, the ordinary world (4 failed targets, two
+  searches after a failure, 43 outcomes with more than one home lit): the same in everything. Every answer rewarded,
+  `measure_first` with `keep_recall` against as built: the same in everything, the slow variables included, while
+  the lit set moved across the learning runs on 41 of the 7,890 measured items (28 to more than one home, 13
+  otherwise). The control: the same. This is the twin 11.351 lacked: it runs where the old build went wrong.
+- A first version kept the lit homes and not the time. Its always-rewarded twin passed `same_run.py` and failed
+  in the stamps, as 11.351's does; that is why the time is kept. Its files are beside the others.
+
+**What the continuations showed besides** (one continuation each, development, no twin; they bear on 11.353).
+- In the healthy grown organism the lit set moved on 39 of 7,991 measured items in the ordinary world: 25 to more
+  than one home, 14 otherwise, none to none. So the 71, 2 and 1,929 lost addresses that 11.353 could count from the
+  stored records are one kind of move, and not the common one: the stored records cannot count the others.
+- F107_t0, which was grown with the faulty option and stored as a valid life at 0.982, continued with the fault:
+  targets right 0.914, its context cues' own answers 0.977, 43 outcomes with no home lit, 129 failure row writes.
+  The same organism and presentations with the outcome's reads kept: 0.953, 1.000, none, 30. The organism as built,
+  continued from B107_t0: 0.984, 1.000, none, 2.
+- F107_t2, the collapsed one: with the fault 0.285, 0.699 and fillers 0.941; with the lit homes kept 0.285, 0.887
+  and 0.972. It does not recover in 256 sequences.
+These suggest that the fault hurts a grown organism. They do not show what collapsed F107_t2.
+
+**The look** (`studies/d1354_first_apart`: `run_1354.sh`, `run_look.py`, `read_1354.py`, `slow_same.py`; from one
+snapshot of the commit that carries this entry). Seed 107, 32 back, 256 per combination, the standing organism of
+11.256 with cycle "exact" and pacemaker 64, without `one_turn`. Fifteen runs, eight at once, twelve hours or
+somewhat more:
+- FK, six noise paths (0 to 5): `measure_first` with `keep_recall`.
+- PK, six paths: the control with `keep_recall`.
+- B, two more paths as built (3 and 4), beside 11.352's stored three.
+- KT, the twin of a whole life: `keep_recall` alone on path 2, run exactly as 11.352 ran B107_t2, to be compared
+  with it by `same_run.py` and in the slow variables.
+The fourteen runs other than the twin make no evaluation before their end. The probe's checkpoints each cost about
+75 minutes and evaluate a copy; in their place `run_look.py` copies the counters after 384, 768, 1,536 and 2,560
+sequences, and the training answers give the course by blocks. A short life run with and without checkpoints is
+the same life in the trained organism, its slow variables, the training record and the final evaluation (`dev/`: D
+against Dc), so the stored lives and the new ones are one kind of life. The reader was tried on stand-ins made from
+11.352's runs: it had read several counters from a file that does not hold them, which is fixed, and its two
+comparisons say "same" for B107_t2 against itself and "DIFFERENT" against B107_t1. It is run once, after "11.354
+done". Two counters mean different things in different arms and the read must say so: under the control the idle
+count takes in the failed items' runs before the outcome, and under FK the write's reading of the lit set is counted
+twice on a failed item.
+
+**What each comparison can say.** FK against PK: the rehearsal of an answer that then fails, the nudge alone. PK
+against B: the changed order (the two runs before the outcome, a search after a failure starting where they end, no
+run after the cut, the noise drawn in another order). The stored F against FK: the fault, weakly, three lives
+against six. Paths of different arms are not partners after the first failed item; arms are compared as groups.
+
+**How large a difference means nothing.** Two sets of three runs of the same arm differed by -0.007 at 256
+(11.352). The nine lives as built with these settings end between 0.974 and 0.997. A collapse is not subtle; a
+difference of means inside 0.02 says nothing.
+
+**What I expect.**
+- The twin KT107_t2 is B107_t2 by `same_run.py` and in the slow variables: 9 in 10.
+- All fifteen runs complete: 19 in 20. Both new B lives are valid: 19 in 20.
+- All six FK lives are valid at 256: 2 in 3. All six PK lives: 2 in 3.
+- FK's mean less B's (five lives) at 256 within 0.02 of zero: 1 in 2. PK's less B's within 0.02: 1 in 2.
+- The lit set moves across the learning runs on 100 to 3,000 items of a life in every FK life: 2 in 3.
+- With `keep_recall` the outcome finds no home lit on at most 6 items of a life, the range as built, in at least
+  five of the six FK lives: 2 in 3.
+
+**What I would take from it.** A "bad" arm below means a life that is not valid, or the arm's mean lower than B's
+by more than 0.05.
+- FK and PK both not bad: the repaired option passes its cheap screen. The collapse of 11.352 is then laid to the
+  fault or to chance, and this look cannot say which. The registered test of L0 is designed on `measure_first`
+  with `keep_recall`.
+- FK bad, PK not: rehearsing an answer that then fails costs. L0 as the measurement toward the produced action
+  fails, and the plan of 11.350 changes at observation (b).
+- Both bad: the changed order costs, whatever the nudge. The learning runs cannot simply be put before the outcome,
+  and the plan changes at its root; which part of the order does it would need arms of its own.
+- PK bad, FK not: not understood; more paths before anything else.
+In no case is anything adopted or claimed.
+
+**What it cannot show.** One seed. Six paths an arm: a collapse that comes once in six lives passes unseen one
+time in three. 32 back only. Development. The standing organism, not the lever organism. An outcome that still
+comes at once. The control is not physics and shows nothing about what an organism could do. If PK is bad, not
+which part of the order is at fault. Not what collapsed F107_t2.
+
+**Reviewed before the launch.** One reader (Opus, 303,103 tokens) went through the patch, the driver, the wrapper and
+the reader against the code and found no fault that touches these runs; every path of an item was traced. It
+listed limits, which I record and do not change tonight, so that the code launched is the code that was twinned:
+- The control asks the world for its answer twice. In the probe the answer is a pure function of the action; a
+  world that draws its answer, as the Gate's shuffled control does, would give two different ones.
+- `keep_recall` routes the reads that are live with the standing settings. Three others are not routed and would
+  move under `measure_first` with other settings: the context write outside "gain" mode, the recruit guard's clock,
+  and the reafferent cut's replay.
+- What is kept is not cleared if an item ends in an error, and "nothing has run since" is told by the substrate's
+  age, which cycle "held" would fool (it cannot be reached with `measure_first`).
+- `slow_same.py` still leaves out a few slow fields (the body's `sup`, the pacemaker's own state).
+These are to be closed when the option is next touched.

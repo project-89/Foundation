@@ -1,0 +1,5 @@
+D (no checkpoints) against Dc (checkpoints after 2 and 4 per combination), seed 105, 4 back, 6 per combination:
+equal: body.C, substrate.state, substrate.elapsed, substrate.bank_state, filing.in_use, filing.confidence, filing.surprise, filing.last_used, body.ctx_w, body.ctx_usual, body.reward_trace, body.reward_trace_t, body.cue_period, body.cue_heard_t, body.key_weight, _surprise_t, _last_rewarded, _boost_left, _avoid, _trials
+DIFFERENT: nothing
+counters that differ: none
+the two JSONs: training, eval, shuffled, frozen, in_use, train_curve, stats, registers, memories_per_target: equal; final checkpoint stats equal

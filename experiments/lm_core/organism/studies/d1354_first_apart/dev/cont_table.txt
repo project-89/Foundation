@@ -1,0 +1,31 @@
+256 more sequences (8,448 items) from the stored grown organisms of 11.352; counters are the change over the continuation
+                         B0_asbuilt      B0_keep  B0A_asbuilt     B0A_both     B0A_peek      B0_both      B0_peek      F0_both
+options                        none    keep=True         none meas=True,ke meas=peek,ke meas=True,ke meas=peek,ke    keep=True
+right: context               1.0000       1.0000       1.0000       1.0000       1.0000       1.0000       1.0000       1.0000
+right: target                0.9844       0.9844       1.0000       1.0000       1.0000       0.9844       0.9844       0.9531
+right: filler                1.0000       1.0000       1.0000       1.0000       1.0000       1.0000       1.0000       0.9997
+homes before/after            73/74        73/74        73/73        73/73        73/73        73/74        73/74        80/82
+outcome_lit                    7981         7981         7890         7890         7890         7991         7991         8077
+outcome_lit_none                  0            0            0            0            0            0            0            0
+outcome_lit_multi                43           43           49           49           49           42           42           85
+outcome_lit_other                 0            0            0            0            0            0            0            0
+address_moved                     0            0            0           41           41           39           39           61
+address_moved_none                0            0            0            0            0            0            0           13
+address_moved_multi               0            0            0           28           28           25           25           34
+address_moved_other               0            0            0           13           13           14           14           14
+lit_writes                     7979         7979         7890         7890         7890         7993         7989         8088
+lit_writes_none                   0            0            0            0            0            0            0            0
+lit_writes_multi                 43           43           49           49           49           42           42           87
+no_accept                       467          467          558          558          558          457          457          371
+cycle_idle_learns               471          471          558          558          558          457          461          371
+sibling_failures                  2            2            0            0            0            2            2            4
+sibling_new                       1            1            0            0            0            1            1            0
+sibling_existing                  1            1            0            0            0            1            1            3
+sibling_none                      0            0            0            0            0            0            0            0
+context_depressions               2            2            0            0            0            2            2           30
+context_splits                    0            0            0            0            0            0            0            0
+phys_gate_opened                  0            0            0            0            0            0            0            0
+born_open                         1            1            0            0            0            1            1            2
+TWIN 1. ordinary world: as built against keep_recall alone: curve equal True, right equal True | DIFFERENT: nothing | counters that differ: none
+TWIN 2. every answer rewarded: as built against measure_first with keep_recall: curve equal True, right equal True | DIFFERENT: nothing | counters that differ: {'address_moved': (0, 41), 'address_moved_multi': (0, 28), 'address_moved_other': (0, 13)}
+TWIN 3. every answer rewarded: as built against the control with keep_recall: curve equal True, right equal True | DIFFERENT: nothing | counters that differ: {'address_moved': (0, 41), 'address_moved_multi': (0, 28), 'address_moved_other': (0, 13)}

@@ -1,0 +1,24 @@
+   B107_t0: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, measure_first absent, noise path 0, checkpoints [24, 48, 96, 160, 256]: ok
+   B107_t1: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, measure_first absent, noise path 1, checkpoints [24, 48, 96, 160, 256]: ok
+   B107_t2: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, measure_first absent, noise path 2, checkpoints [24, 48, 96, 160, 256]: ok
+   F107_t0: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, measure_first True, noise path 0, checkpoints [24, 48, 96, 160, 256]: ok
+   F107_t1: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, measure_first True, noise path 1, checkpoints [24, 48, 96, 160, 256]: ok
+   F107_t2: depth 32, per combination 256, seed 107, cycle exact, pacemaker 64, measure_first True, noise path 2, checkpoints [24, 48, 96, 160, 256]: ok
+accuracy by checkpoint (24, 48, 96, 160, 256):
+   B107_t0: 0.281  0.380  0.742  0.979  0.992
+   B107_t1: 0.349  0.516  0.826  0.984  0.995
+   B107_t2: 0.328  0.424  0.669  0.987  0.984
+   as built, mean of three paths: 0.319  0.440  0.746  0.984  0.990   (lowest and highest path: 0.281 to 0.349, 0.380 to 0.516, 0.669 to 0.826, 0.979 to 0.987, 0.984 to 0.995)
+   F107_t0: 0.284  0.477  0.818  0.995  0.982
+   F107_t1: 0.305  0.557  0.904  0.992  0.995
+   F107_t2: 0.245  0.414  0.695  0.815  0.266
+   measure first, mean of three paths: 0.278  0.483  0.806  0.934  0.747   (lowest and highest path: 0.245 to 0.305, 0.414 to 0.557, 0.695 to 0.904, 0.815 to 0.995, 0.266 to 0.995)
+   measure first less as built: -0.042  +0.043  +0.060  -0.049  -0.243
+   path by path at 256: t0 -0.010, t1 +0.000, t2 -0.719
+at 256, by run: valid by the ladder's rule (homes in use, the higher null), training targets right, wall time:
+   B107_t0: valid (homes 73, nulls 0.266); training targets 0.734; items whose learning runs idled 2539 of 135168; held windows 3458 {'gap': 1658, 'race': 1658, 'tune': 142}; cycles cut 0; searches after a failure 203; 11.1 h
+   B107_t1: valid (homes 74, nulls 0.266); training targets 0.743; items whose learning runs idled 3116 of 135168; held windows 4709 {'gap': 2282, 'race': 2282, 'tune': 145}; cycles cut 0; searches after a failure 184; 11.0 h
+   B107_t2: valid (homes 77, nulls 0.276); training targets 0.717; items whose learning runs idled 3469 of 135168; held windows 5233 {'gap': 2544, 'race': 2544, 'tune': 145}; cycles cut 0; searches after a failure 184; 11.0 h
+   F107_t0: valid (homes 80, nulls 0.266); training targets 0.733; items whose learning runs idled 1437 of 135168; held windows 3412 {'gap': 1644, 'race': 1644, 'tune': 124}; cycles cut 0; searches after a failure 278; 11.1 h
+   F107_t1: valid (homes 68, nulls 0.271); training targets 0.774; items whose learning runs idled 2256 of 135168; held windows 5026 {'gap': 2457, 'race': 2457, 'tune': 112}; cycles cut 0; searches after a failure 136; 10.9 h
+   F107_t2: NOT VALID (homes 114, nulls 0.271); training targets 0.553; items whose learning runs idled 2099 of 135168; held windows 3007 {'gap': 1344, 'race': 1344, 'tune': 319}; cycles cut 0; searches after a failure 8938; 11.4 h
