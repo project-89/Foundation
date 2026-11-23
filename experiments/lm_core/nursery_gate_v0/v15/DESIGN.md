@@ -38358,3 +38358,62 @@ homes are the five more homes of 11.355.
 **Not shown.** Why home 120 rings faintly. That another home lights beside it after the start. That the changed
 order has any part in it. Anything about lives on other seeds beyond the six of 11.267. Nothing here is a claim; no
 figure was checked by a second reader.
+
+## 11.357 THE START OF PATH 2 REPLAYED (a development probe, registered with its expectations at 09:21, 2026-11-23, before its runs exist; one seed, one noise path, no line; three replays stopped after 384 sequences; nothing is trained to an end): what makes home 120's bells faint, asked of the dynamics with a passive record
+
+**Why.** 11.356: on path 2 the home that takes the first context cue in the lives with the changed order barely
+rings its slow bells, and the stored records hold neither the lit set nor any phase by item. A replay does. The
+question is which of 11.356's reasons holds: little power, a phase that does not stay, a closed gate, or none of
+them; and whether the cue's other home lights beside it.
+
+**What is built** (`studies/d1357_path2_start`; no line of the organism is changed).
+- `run_start.py` runs the depth law's probe unchanged, as `run_look.py` does, stops it after 384 training sequences
+  (the probe's order of presentations depends on the life's length, so the life is started whole and stopped), and
+  keeps a passive record of every item: sequence, position, cue, the routed home, the answer's reward, how often
+  the organism was asked to respond, the write gate's value for the routed home, the homes lit at the recall's end
+  and at the item's end with their power and the phase of their summed units, the routed home's six bells at the
+  item's onset and at its end. For the context items it also keeps, after every run of the dynamics inside the item,
+  the power and phase of the routed home and of homes 22 and 120. It reads and copies arrays and draws no random
+  number.
+- `read_1357.py`, the reader; `run_1357.sh`, the driver: B (as built), PK (the control with `keep_recall`) and FK
+  (`measure_first` with `keep_recall`), all on seed 107, path 2, 32 back, the settings of 11.354, three at once.
+
+**The control.** A replay is the start of a stored life: the same seed, path, settings and code (the driver
+compares `organism.py` and `dynamics.py` with the snapshot 11.354 ran from). The reader compares each replay with
+its stored life (11.352's B107_t2, 11.354's PK107_t2 and FK107_t2), item for item, in sequence, position, cue and
+home and in every target answer, over the 384 sequences, and reads a replay only if all agree. That agreement is
+also the check that the record is passive. A second check: the stored counters at 384 sequences have 1 (B), 14 (PK)
+and 17 (FK) outcomes with more than one home lit, counted on accepted items; the replay's count over all items
+should be those or a little more.
+
+**Tried in development first** (six sequences of B, 198 items, 17 seconds; nothing of it is a result). The reader
+says "same" against B107_t2 and "DIFFERENT" against B107_t1. What I saw there has shaped the expectations below, so
+it is said here: at sequence 4 home 120 was lit at a power of 8.8, as high as home 22's 8.75 at sequence 0; its
+phase went from +1.39 at the recall's end to -1.98 at the item's end, where home 22's went from +0.82 to +0.93; and
+after its one strike home 120's slowest bell stood at 0.19 where home 22's stood at 3.36 after its own. Both
+answers had failed. One presentation each.
+
+**What I expect.**
+- All three controls hold: 9 in 10.
+- The strike is small and the gate is open. In PK, over the presentations of context 6 from the third on, the mean
+  change of home 120's two slowest bells across the item is less than half the mean over the other seven context
+  homes: 3 in 4. The gate's mean value for home 120 is above 0.7: 4 in 5.
+- The reason is a phase that does not stay, with ordinary power. Home 120's power at the recall's end is at least
+  0.7 of the other context homes' mean: 2 in 3. Its phase turns by more than one radian between the recall's end
+  and the item's end on at least half of its presentations, where the other context homes' median turn is below
+  0.5: 1 in 2.
+- Home 22 lights beside home 120 at the recall's end on 8 to 20 of the cue's presentations in PK: 1 in 2. In B,
+  home 120 lights beside home 22 on at most 2: 3 in 4.
+- FK says what PK says, the same way round on each of the statements above: 3 in 4.
+
+**What I would take from it.** A description of which reason holds on this one start, and whether the cue's other
+home lights beside it. If the phase turns, the run-by-run record says at which run of the item: after the outcome
+as built, after the two runs without a nudge in PK, after the nudged ones in FK; what turns it would be the next
+question. Nothing here can say whether the changed order makes a faint home more likely. Nothing is claimed or
+adopted.
+
+**What it cannot show.** One start, and three lives that share it. 384 sequences of 4,096. Phases at the ends of
+runs, not inside them. Nothing about other seeds.
+
+**Not reviewed.** The probe changes nothing of the organism and costs minutes; no second reader has gone through
+its code or this entry.
