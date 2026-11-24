@@ -234,13 +234,18 @@ DAG remains the index.
 
 ## 7. Status
 
+*Original May 2026 design checklist preserved below; as of 2026-11-24 (`DESIGN 11.360`),
+the Lean 4 project (`Foundation/`, 414 files, 1,884 registered nodes, zero `sorry`),
+generated registry (`generated/registry.yaml`), rung-leak & root-flag gates
+(`Tools/GenViews.lean`), standalone `certs/`, and `program/` control graph are all live.
+See [`README.md`](README.md) and [`generated/program_status.md`](generated/program_status.md)
+for live status.*
+
 - [x] Architecture defined (this doc)
-- [ ] Grounding: PhysLean current state, exact mathlib frontier, CI anti-drift design,
-      kernel node Lean statements (grounding workflow in flight)
-- [ ] Lean project scaffold
-- [ ] Kernel nodes proven
-- [ ] Full ledger declared
-- [ ] Generated views wired
-- [ ] Paper map
+- [x] Grounding: mathlib-only spine pinned, CI anti-drift design, kernel node Lean statements
+- [x] Lean project scaffold (`Foundation/`, `lakefile.toml`, `lake-manifest.json`)
+- [x] Kernel nodes proven (`1,883` proven, `1` assumed `K_BKT`, zero `sorry`)
+- [x] Generated views wired (`Tools/GenViews.lean`, `./foundationctl render`)
+- [ ] Full legacy LT paper map & consolidation of ~78 remaining standalone Lean islands
 
 *The durability guarantee, in one line: **if it drifts, it doesn't compile.***

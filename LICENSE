@@ -1,0 +1,69 @@
+# Licensing — Coherence-First Foundation
+
+Copyright (c) 2026 Michael Sharpe / Project 89 and contributors.
+See [`CITATION.cff`](CITATION.cff) for attribution metadata.
+
+This repository uses a three-part license chosen to keep formal mathematics
+compatible with Lean 4 / Mathlib, keep networked derivatives of the organism
+codebase transparent under AGPL-3.0 §13, and encourage open scientific sharing
+of prose and records with attribution.
+
+## Precedence Rule (Applies to Every File in This Repository)
+
+When a file could match more than one directory or extension rule, the **first**
+matching rule below wins:
+
+1. **Explicit per-file SPDX header** (`SPDX-License-Identifier:` in the file),
+   if present.
+2. **Lean 4 formal proofs, build manifests, and axiom configuration — `Apache-2.0`**
+   ([`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt)):
+   - All `*.lean` files anywhere in the repository (`Foundation/`, `Foundation.lean`,
+     `Tools/`, and any Lean proofs inside `docs/` or `experiments/`), plus
+     `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, and `AXIOM_ALLOWLIST.txt`.
+3. **Documentation, lab records, papers, schemas, and machine-generated views — `CC-BY-4.0`**
+   ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)):
+   - All `*.md`, `*.txt`, `*.cff` documentation files anywhere in the repository
+     (including `README.md`, `VISION.md`, `STEWARDSHIP.md`, `OPEN_PROBLEMS.md`,
+     `LIVING_MIND.md`, `ARCHITECTURE.md`, `STATE.md`, `DESIGN.md`, `RESULTS.md`,
+     `LEDGER.md`, and `RESONANT_ORGANISM.md` inside `experiments/`), plus
+     `docs/` prose/data, `program/` JSON/YAML records, and `generated/` views.
+     *(Executable scripts inside `docs/` or future `papers/` directories follow Rule 4.)*
+4. **Executable code, simulations, certificates, tests, and tooling — `AGPL-3.0-only`**
+   ([`LICENSES/AGPL-3.0-only.txt`](LICENSES/AGPL-3.0-only.txt)):
+   - All executable source code and scripts (`*.py`, `*.rs`, `*.sh`, `*.js`,
+     `requirements-certs.txt`, `foundationctl`, `researchctl`, `governancectl`,
+     `foundation-hermes-adapter`) across `experiments/`, `certs/`, `ci/`,
+     `tests/`, `.claude/`, `.github/`, and any scripts under `docs/` or `papers/`.
+
+## Summary Table
+
+| Scope (per Precedence Rule above) | License | SPDX Identifier | Full Text |
+|---|---|---|---|
+| Lean 4 proofs & build pins (`*.lean`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`) | Apache License 2.0 | `Apache-2.0` | [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt) |
+| Documentation, lab records, schemas & generated views (`*.md`, `program/`, `generated/`, `docs/` prose) | Creative Commons Attribution 4.0 International | `CC-BY-4.0` | [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt) |
+| Executable code, organism, simulations, certificates & CI (`*.py`, `*.rs`, `*.sh`, `*ctl`) | GNU Affero General Public License v3.0 only | `AGPL-3.0-only` | [`LICENSES/AGPL-3.0-only.txt`](LICENSES/AGPL-3.0-only.txt) |
+
+## Scope & Limits of the AGPL-3.0-only Transparency Norm
+
+- Under **AGPL-3.0-only §13**, anyone who modifies covered code and makes a
+  modified version available for users to interact with remotely over a computer
+  network must provide those users an opportunity to receive the Corresponding
+  Source of the modified version.
+- **Plain limits:** AGPL-3.0-only does *not* impose a source-disclosure
+  obligation on purely private/internal runs, nor does copyright cover
+  mathematical equations or independent clean-room reimplementations of
+  equations published under `Apache-2.0` or `CC-BY-4.0`. It governs derivative
+  software built on this codebase. *(This summary is explanatory, not legal
+  advice; the full license texts in `LICENSES/` control.)*
+
+## Contributions
+
+By submitting a pull request, patch, or issue attachment to this repository, you
+agree that your contribution is licensed under the license governing each
+modified or added file per the Precedence Rule above (inbound = outbound), and
+that you have the right to contribute it.
+
+## Third-Party Dependencies
+
+External dependencies (Lean 4 and Mathlib pinned in `lake-manifest.json`,
+Python packages in `requirements-certs.txt`) remain under their own licenses.

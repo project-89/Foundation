@@ -1,9 +1,14 @@
-# STATE — compact live synthesis
+# STATE — Historical Synthesis Snapshot (July 2026)
 
-> **Living Mind status does not live here.** Start at
-> [`LIVING_MIND.md`](LIVING_MIND.md), then read its linked machine records and
-> generated views. The Living Mind prose below is retained as historical
-> synthesis and may not be used to override those records.
+> **Historical archive note (2026-11-24):** This file preserves the July 2026
+> synthesis snapshot (189 Lean nodes, early `LM-HELLO` and `N2` steering runs)
+> for historical traceability. For current status (1,884 Lean nodes,
+> `MotherSpine`, Resonant Organism results through `DESIGN 11.360`), start at
+> [`README.md`](README.md), [`VISION.md`](VISION.md),
+> [`experiments/lm_core/organism/RESULTS.md`](experiments/lm_core/organism/RESULTS.md),
+> [`LIVING_MIND.md`](LIVING_MIND.md), and the auto-generated views in
+> [`generated/`](generated/). The prose below is retained as historical record
+> and never overrides machine records.
 
 Last reconciled: 2026-07-17. This is navigational memory, not machine truth.
 When prose disagrees, trust exact `git HEAD`, `generated/registry.yaml`,
