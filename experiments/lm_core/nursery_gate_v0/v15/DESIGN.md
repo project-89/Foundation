@@ -38510,3 +38510,113 @@ entry and their word: what the bell hears of a home (its summed units' direction
 units from opposition. Before either, a passive count on the stored ladders would say how common mute context homes
 are at 16 to 256 back and whether they go with the lives that fall short. A Lean statement is small and exact here:
 a channel that reads the sum of a home's units is blind to the mode in which they oppose. None of this is started.
+
+## 11.359 AN OUTSIDE REVIEW CHECKED, AND THE MUTE HOME EXPLAINED BY AN ANGLE (post hoc; stored organisms and the record only; no run; expectations written before the one script; four Sonnet checkers on the review's claims, recounted where marked; not reviewed by a second reader; 11:50, 2026-11-24): a home's two units hold their keys at one relative angle, the angle is spread evenly round the circle, and a home is mute when it falls within about two degrees of opposition, about one home in a hundred; section 8.9 had already seen both the angle and the cancelling mean; 11.358's "not a rare corner" is corrected
+
+**Why.** On 24 November Michael passed on a review of the whole program by an outside model (Gemini), which had read
+the corpus, the record, the code and the Lean, and had changed and run nothing. Its text is in the lead session's
+transcript. Four checkers took its numbers and citations (their reports are in
+`foundation-runs/research_2026-11-24/outside_review/`); I read the code behind its claims about the mute home. One
+checker found section 8.9, and that led to the read below.
+
+**What the review said of the mute home, and what the code says.** The review calls it a hidden "dipole sector": a
+register's two units "can lock either in phase or in anti-phase", the bond between them "starts at zero and learns
+freely", and the bell reads their sum. The code agrees on the parts. The bonds inside a register start at exactly
+zero (`body.py`, `grow`). The learning write adds its change inside the register, with the lever as without it
+(`organism.py`, `_write`: the lever drops only the sensory part). The bell's target is the direction of the sum of
+the home's units (`dynamics.py`, the lit-gated channel). The read below does not agree on "lock" or on two sectors.
+
+**What the record already held.** Section 8.9 (lines 1524 to 1533), written in October about the nudge's reference
+and not about the bells:
+- "A register's two hidden units keep a fixed relative phase across cues, because their keys are carved from the
+  same samples (capacity 103, register 10: δ = −2.90 / −2.91 / −2.93 / −2.91 over four cues)."
+- "Referencing the mean of the two units fails when δ is near π: the mean cancels."
+- "A register carries one key": the two key rows are proportional, because the first carving sets both rows along
+  the conjugate of the cue, each at its own unit's phase, and proportionality is a fixed point of the running
+  average. "The second unit of a register adds output drive, not addressing."
+
+The nudge was therefore referenced to the register's first unit. The bell channel, built later, reads the sum.
+Neither 11.356 nor 11.358 found this section: I read the code and the stored runs and did not search the record for
+the pair's angle. That is the lesson of "search the canon before inventing", missed once more.
+
+**The read** (`studies/d1357_path2_start/read/angle_359.py` and `.txt`; expectations in `expect_359.txt`, written at
+11:48 before the script ran). The 26 stored lives of 11.358's scan; every home with 64 or more presentations: 1,156.
+For each: c = ⟨k1, k2⟩/(|k1||k2|) over the 64 senses, δ = arg c, and the bond between the two units.
+- **E1 (my odds 0.80): the keys are proportional, |c| at least 0.99 in 95% of the homes. HIT.** |c| is at least
+  0.9997 in all 1,156. So 11.358's alignment is cos δ, to 0.0003.
+- **E2 (0.70): δ covers the whole circle, no bin of twelve above twice or below half the mean. HIT.** 104, 81, 90,
+  89, 119, 108, 104, 81, 97, 98, 89, 96 (mean 96.3). Lives of one path share their start, so I also took one angle
+  for each (seed, path, register): 677 angles, bins 62, 53, 49, 56, 57, 61, 61, 51, 50, 57, 63, 57 (mean 56.4).
+- Near opposition, against what an evenly spread angle gives. Within 0.0316 rad (alignment −0.9995 or below): 9 of
+  1,156, where an even angle gives 11.6. Within 0.0633 (−0.998): 20, and 23.3. Within 0.1415 (−0.99): 48, and 52.1.
+  Within 0.451 (−0.9): 167, and 166.0. Of the 677: 5 (6.8), 13 (13.6), 28 (30.5), 104 (97.2).
+- **E3 (0.50): on seed 107 a register has the same δ on every noise path. MISS.** Of the 80 registers that are homes
+  on three or more paths, the circular resultant of δ across paths is 0.9 or more in 18 and below 0.5 in 20 (median
+  0.69). Register 120: +1.38, +1.75, +3.136, +2.10, +1.24 on paths 0 to 4. Register 63: +2.67, +2.91, −3.10, −2.69,
+  +3.09. So the seed's birth keys do not fix the angle by themselves, though some registers lean: 63 is within 0.5
+  rad of opposition on all five paths.
+- **E4 (0.65): the bond between the two units points along the angle. HIT**, with the sign a Hebbian write gives
+  (arg C[u0,u1] = −δ): within 0.3 rad in 749 of the 1,040 homes above the 10th percentile of bond size (median
+  0.083). The bond is small: median 0.039, where a key row has length 2.40 (5th percentile 0.0024, 95th 1.35).
+- Not asked beforehand: among the arms on one path, the same register's δ differs by a median 0.037 rad (90th
+  percentile 1.52: a register carved after the lives parted, or carved for another cue).
+
+**What it means.**
+- **There are not two sectors, and nothing locks.** The angle is spread evenly. The pile-up of the alignment at both
+  ends in 11.358 is the shape the cosine of an evenly spread angle has: 20.5% below −0.8 and as much above +0.8,
+  which is 237 of 1,156 where 11.358 counted 243 and 256. **11.358's sentence "so opposition is not a rare corner"
+  is corrected.** Being near opposition is common because a cosine is flat at its ends. Being close enough to mute a
+  home is a corner of known size: the four mute context homes of 11.358 are all within 0.0316 rad, which an even
+  angle gives 1.0% of homes (2.1 of 208 context homes expected; 4 seen, three of them one start).
+- **11.358's open question, whether the first write or the learning sets the opposition, has most of its answer.**
+  The angle is there from the carving (8.9), and arms that share a start agree to a median 0.037 rad. But the mute
+  window is 0.03 rad on each side, the size of that drift. So later writes can carry a home that starts near
+  opposition into the window or out of it. Home 63 on path 4 is at −0.998 as built (learned by block 10), −1.000 in
+  FK (block 13) and −0.997 in PK (block 10). This is the one way the order of an outcome could matter here, and at
+  this size it cannot be told from the key's ordinary walk.
+- **The bond between the units follows the keys' angle and is weak** (my reading). Giving it a sign, as the review
+  suggests, would set a weak bond against the keys. Reading the pair through the bond's angle, its other
+  suggestion, would be right in about seven homes of ten; the keys' own angle is the surer reference.
+
+**For a count on the stored ladders (written before any count; the count waits for Michael's word).** At every depth:
+(i) the keys are proportional and δ is evenly spread (0.85); (ii) the share of context homes within 0.0316 rad of
+opposition is between 0.3% and 2.5% (0.75); (iii) the same on the lever organisms, since the lever leaves the
+carving alone (0.75). (iv) I do not know whether the window is wider at depth, where slower bells must carry the
+context. The reading share of the homes just outside 0.0316 would tell.
+
+**Options this opens.** None is adopted. Each is a change to the organism and needs Michael's word, its own entry and
+a twin.
+- (a) The bell hears one unit of its home, as the nudge's reference did in 8.9.
+- (b) The bell hears the pair turned by the keys' own angle, w0 + e^{−iδ} w1: a quantity of the home's own couplings.
+- (c) The carving sets both rows at one phase, so that δ is 0 from the start.
+- (d) One unit a register. The review asks why there are two. The code's only stated reason is the earlier body it
+  reproduces bit for bit, and 8.9 says the second unit "adds output drive, not addressing". No run with one unit a
+  register was found.
+- For any of them the Lean statement is small: a reader of the sum of two units is blind to the mode in which they
+  oppose.
+
+**The rest of the review, in short** (workers' readings; the ones I recounted are marked *).
+- Right, and worth weighing. No outside learner has been run on the Gate or the N-back worlds (known since the
+  review of 9 November)*. The Lean files of the organism's mechanisms do not import the spine, and the unrooted
+  share has grown (1,025 mathematics and 307 unrooted of 1,864 nodes). `organism.py` is 4,370 lines with 144
+  keyword options (the review said about 139)*. Registers do not couple to each other*, and composition (G2) is
+  below chance. Of `RESONANT_ORGANISM.md`'s tests, the four-step self-unfolding sequence and the cycle current have
+  not been run. The body's units do not ring by themselves: real drift, Hermitian couplings, one energy*.
+- Wrong or overstated. "No one has yet asked" whether a rotated pull can sit beside equilibrium learning: 11.221
+  asked, proved that the resting points and the thermal density are kept, and said it "is not in the organism, and
+  I do not propose putting it there on this evidence"*. Couplings with inertia were run on the one-dimensional kink
+  (11.287, 11.316). Neither has been tried on the organism, which is true. The Lean files it cites for ringing are
+  first-order only*. "The same exact laws on both sides": 11.318 found that the five rate laws "share a root and not
+  an inequality" and forbids "one law"*, and the budget carried to the organism's answers gave no gain (11.307,
+  11.311). Test 1 of `RESONANT_ORGANISM.md` was run before the bank (11.56)*. "Flat on every tree", "ℝ × ℍ²", the
+  distance ½ log 3 and the cusp are numbers and words of 11.219, not Lean theorems (`GibbsMetric`: "No curvature is
+  in this file"; `TriangleSeed`: "The hyperbolic plane is named, not built")*. "Inertial mass" and "publishable
+  physics in its own right" go past the wording left by the review of 19 November (one dimension; "a known field
+  theory read as a learning rule"). It joins the September toy learner, which called no model, to the separate Qwen
+  pilot. It reads R5, R6 and the pacemaker without their scope (R5 15 of 16; R6 8 of 8 and 7 of 8; the pacemaker
+  with no gain claimed and without the lever).
+
+**Not shown.** That δ is evenly spread on independent bodies: there are three seeds here, and one of them is 20 of
+the 26 lives. Why some registers lean toward opposition across paths. The window's width at other depths. Anything
+on the lever organism. That any option above works. No figure here was checked by a second reader. Agents: four
+(Sonnet), 499,374 tokens.

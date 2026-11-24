@@ -1,0 +1,12 @@
+Expectations for angle_359.py, written at 2026-11-24 11:48 before it was run (post hoc read of the 26 stored organisms of 11.358's
+scan; no dynamics). The question: is a home's key alignment simply the cosine of a relative phase between its two
+units' keys that is set when the key is first carved (DESIGN 8.9, lines 1524-1531), so that 11.358's pile-up at both
+ends is only the shape a random angle gives?
+E1 (my odds 0.80). The two key rows are proportional: coherence |<k1,k2>|/(|k1||k2|) is at least 0.99 in at least 95%
+   of the homes with 64 or more presentations. If so, alignment = cos(delta) with delta = arg<k1,k2>.
+E2 (0.70). delta spreads over the whole circle: in twelve bins of 30 degrees no bin holds more than twice or less
+   than half the mean count. (The homes are not independent: lives of one path share their start.)
+E3 (0.50). On seed 107, a register that is a home on three or more noise paths has the same delta on each (circular
+   resultant 0.9 or more in most such registers): the angle would then be a property of the seed's birth keys.
+E4 (0.65). The bond between the two units points along that angle: |arg(C[u0,u1]) -/+ delta| below 0.3 rad in most
+   homes whose bond is not tiny.

@@ -1,0 +1,24 @@
+homes with at least 64 presentations: 1156
+E1 coherence |c|: min 0.9997, 1st percentile 0.9998, 5th 0.9999, median 1.0000; at least 0.99: 1156 (1.000); at least 0.999: 1156
+   largest |Re c - cos(delta)| where |c| >= 0.99: 0.0003
+E2 delta in twelve bins of 30 degrees from -180: [104, 81, 90, 89, 119, 108, 104, 81, 97, 98, 89, 96]; mean 96.3; largest/mean 1.24, smallest/mean 0.84
+   within 0.0316 rad of opposition: 9 of 1156 (a uniform angle gives 11.6)
+   within 0.0633 rad of opposition: 20 of 1156 (a uniform angle gives 23.3)
+   within 0.1415 rad of opposition: 48 of 1156 (a uniform angle gives 52.1)
+   within 0.4510 rad of opposition: 167 of 1156 (a uniform angle gives 166.0)
+same path, same register, different arms: 251 registers; largest difference of delta among the arms: median 0.037 rad, 90th percentile 1.518, max 3.021
+   one angle per (seed, path, register): 677; twelve bins: [62, 53, 49, 56, 57, 61, 61, 51, 50, 57, 63, 57]; mean 56.4; largest/mean 1.12, smallest/mean 0.87
+   within 0.0316 rad of opposition: 5 of 677 (a uniform angle gives 6.8)
+   within 0.0633 rad of opposition: 13 of 677 (a uniform angle gives 13.6)
+   within 0.1415 rad of opposition: 28 of 677 (a uniform angle gives 30.5)
+   within 0.4510 rad of opposition: 104 of 677 (a uniform angle gives 97.2)
+E3 seed 107, registers that are homes on three or more paths: 80; circular resultant of delta across paths: median 0.689, at least 0.9 in 18, below 0.5 in 20
+   register 120: path 0: +1.381  path 1: +1.751  path 2: +3.136  path 3: +2.101  path 4: +1.244
+   register 63: path 0: +2.674  path 1: +2.908  path 2: -3.104  path 3: -2.693  path 4: +3.090
+   register 22: path 2: +2.516  path 3: +2.675
+   register 4: path 1: -0.756  path 2: -0.813  path 3: +3.088  path 4: +1.623
+   register 113: path 0: -1.958  path 1: -3.084  path 2: +2.895  path 5: +1.656
+   register 5: path 0: -0.231  path 1: -0.401  path 2: +3.056  path 3: -3.078  path 4: -0.939  path 5: +1.926
+E4 bond between the two units, size: median 0.0390, 5th percentile 0.0024, 95th 1.3480
+   homes above the 10th percentile of bond size: 1040; |arg bond - delta| below 0.3: 114; |arg bond + delta| below 0.3: 749; medians 1.570, 0.083
+key sizes: unit 0 median 2.400, unit 1 median 2.400; ratio median 1.000
