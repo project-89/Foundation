@@ -391,5 +391,6 @@ import Foundation.Rung0_Substrate.RateLaw
 import Foundation.Rung0_Substrate.SlavedTimes
 import Foundation.Rung0_Substrate.TraceInFlight
 import Foundation.Rung0_Substrate.MotherSpine
+import Foundation.Rung0_Substrate.MotherSpineSU2SL
 import Foundation.Rung0_Substrate.SpineOrganismBridge
 import Foundation.FrozenRootFlags
