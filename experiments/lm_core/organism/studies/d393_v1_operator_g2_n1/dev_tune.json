@@ -1,0 +1,179 @@
+{
+  "dev_seeds": [101, 102, 103, 104, 105],
+  "fresh_seeds_untouched_during_tuning": true,
+  "selection_rule": "Maximize pooled real-v1 dev (101-105) held-out accuracy across G2 and G2_perm under strictly S_4-equivariant (zero output-order prior) learned readout phases with verified EP gradcheck (ideal >= 0.9999, actual >= 0.999).",
+  "dev_baseline_fixed_v2": {
+    "description": "v2 frozen config (fixed c_a = exp(i a pi/2), carries Opus N1 output-order prior)",
+    "G2_dev_mean": 0.873611,
+    "G2_dev_per_seed": [0.458333, 1.0, 0.909722, 1.0, 1.0],
+    "G2_perm_dev_mean": 0.163889,
+    "G2_perm_dev_per_seed": [0.333333, 0.0, 0.236111, 0.083333, 0.166667],
+    "note": "Confirms Opus 5.5 N1 on dev 101-105: non-affine relabeling pi=[0,2,1,3] collapses fixed-readout G2 from 0.874 to 0.164."
+  },
+  "candidates_evaluated_on_real_v1": [
+    {
+      "name": "S1_ch1_g07_lrc50_lrop35",
+      "selected": true,
+      "config": {
+        "op_n_ch": 1,
+        "op_n_out": 1,
+        "op_readout_mode": "circle",
+        "op_readout_loss": "boltzmann",
+        "op_boltz_gamma": 0.7,
+        "op_lr_c": 0.50,
+        "op_lr_op": 0.35,
+        "op_lr_W": 0.06,
+        "op_wd_W": 0.08,
+        "op_neg_scale": 0.3333333333333333,
+        "op_J_mouth": 1.6
+      },
+      "G2_dev_mean": 0.625,
+      "G2_dev_per_seed": [1.0, 0.542, 0.333, 0.25, 1.0],
+      "G2_perm_dev_mean": 0.266667,
+      "G2_perm_dev_per_seed": [0.236, 0.0, 0.167, 0.431, 0.5],
+      "pooled_G2_and_G2_perm_mean": 0.445833,
+      "pooled_op_only_mean": 0.5,
+      "gradcheck_ideal_cos": 1.0,
+      "gradcheck_actual_cos": 0.9999181344,
+      "gradcheck_actual_c_cos": 0.9999680506
+    },
+    {
+      "name": "S1_ch1_g10_lrc40_lrop45",
+      "selected": false,
+      "config": {
+        "op_n_ch": 1,
+        "op_readout_mode": "circle",
+        "op_readout_loss": "boltzmann",
+        "op_boltz_gamma": 1.0,
+        "op_lr_c": 0.40,
+        "op_lr_op": 0.45,
+        "op_J_mouth": 1.6
+      },
+      "G2_dev_mean": 0.361111,
+      "G2_dev_per_seed": [0.333, 0.472, 1.0, 0.0, 0.0],
+      "G2_perm_dev_mean": 0.458333,
+      "G2_perm_dev_per_seed": [1.0, 0.0, 0.222, 0.069, 1.0],
+      "pooled_G2_and_G2_perm_mean": 0.409722,
+      "pooled_op_only_mean": 0.45
+    },
+    {
+      "name": "cd1_ns08_wd05_ic05_J18",
+      "selected": false,
+      "config": {
+        "op_n_ch": 1,
+        "op_readout_mode": "complex_disk",
+        "op_readout_loss": "boltzmann",
+        "op_boltz_gamma": 2.5,
+        "op_lr_c": 0.15,
+        "op_wd_c": 0.05,
+        "op_init_c_scale": 0.05,
+        "op_lr_op": 0.45,
+        "op_neg_scale": 0.8,
+        "op_J_mouth": 1.8
+      },
+      "G2_dev_mean": 0.3,
+      "G2_dev_per_seed": [0.0, 0.0, 1.0, 0.333, 0.167],
+      "G2_perm_dev_mean": 0.347222,
+      "G2_perm_dev_per_seed": [0.139, 0.0, 1.0, 0.403, 0.194],
+      "pooled_G2_and_G2_perm_mean": 0.323611
+    },
+    {
+      "name": "boltz_ch1_g30_lrc25_lrop50",
+      "selected": false,
+      "config": {
+        "op_n_ch": 1,
+        "op_readout_mode": "circle",
+        "op_readout_loss": "boltzmann",
+        "op_boltz_gamma": 3.0,
+        "op_lr_c": 0.25,
+        "op_lr_op": 0.50,
+        "op_J_mouth": 1.6
+      },
+      "G2_dev_mean": 0.377778,
+      "G2_dev_per_seed": [1.0, 0.076, 0.333, 0.111, 0.368],
+      "G2_perm_dev_mean": 0.215278,
+      "G2_perm_dev_per_seed": [0.208, 0.028, 0.361, 0.271, 0.208],
+      "XOR_dev_mean": 0.351389,
+      "pooled_G2_and_G2_perm_mean": 0.296528
+    },
+    {
+      "name": "boltz_ch2_g25_lrc50_lrop50",
+      "selected": false,
+      "config": {
+        "op_n_ch": 2,
+        "op_readout_mode": "circle",
+        "op_readout_loss": "boltzmann",
+        "op_boltz_gamma": 2.5,
+        "op_lr_c": 0.50,
+        "op_lr_op": 0.50,
+        "op_J_mouth": 1.6
+      },
+      "G2_dev_mean": 0.155556,
+      "G2_dev_per_seed": [0.167, 0.0, 0.0, 0.306, 0.306],
+      "G2_perm_dev_mean": 0.380556,
+      "G2_perm_dev_per_seed": [0.167, 1.0, 0.285, 0.215, 0.236],
+      "XOR_dev_mean": 0.420833,
+      "pooled_G2_and_G2_perm_mean": 0.268056
+    },
+    {
+      "name": "S1_ch2_g10_lrc40_lrop35",
+      "selected": false,
+      "config": {
+        "op_n_ch": 2,
+        "op_readout_mode": "circle",
+        "op_readout_loss": "boltzmann",
+        "op_boltz_gamma": 1.0,
+        "op_lr_c": 0.40,
+        "op_lr_op": 0.35,
+        "op_J_mouth": 1.6
+      },
+      "G2_dev_mean": 0.161111,
+      "G2_dev_per_seed": [0.167, 0.111, 0.361, 0.0, 0.167],
+      "G2_perm_dev_mean": 0.352778,
+      "G2_perm_dev_per_seed": [0.167, 1.0, 0.0, 0.431, 0.167],
+      "pooled_G2_and_G2_perm_mean": 0.256944
+    },
+    {
+      "name": "cd1_ns05_wd05_ic05_J18_Jd10",
+      "selected": false,
+      "config": {
+        "op_n_ch": 1,
+        "op_readout_mode": "complex_disk",
+        "op_readout_loss": "boltzmann",
+        "op_boltz_gamma": 2.5,
+        "op_lr_c": 0.20,
+        "op_wd_c": 0.05,
+        "op_init_c_scale": 0.05,
+        "op_neg_scale": 0.5,
+        "op_J_mouth": 1.8,
+        "op_J_damp": 1.0
+      },
+      "G2_dev_mean": 0.191667,
+      "G2_perm_dev_mean": 0.138889,
+      "pooled_G2_and_G2_perm_mean": 0.165278
+    },
+    {
+      "name": "cd2_g25_wd08_ic05_J16",
+      "selected": false,
+      "config": {
+        "op_n_ch": 2,
+        "op_readout_mode": "complex_disk",
+        "op_readout_loss": "boltzmann",
+        "op_boltz_gamma": 2.5,
+        "op_lr_c": 0.20,
+        "op_wd_c": 0.08,
+        "op_init_c_scale": 0.05,
+        "op_J_mouth": 1.6
+      },
+      "G2_dev_mean": 0.083333,
+      "G2_perm_dev_mean": 0.244444,
+      "pooled_G2_and_G2_perm_mean": 0.163889
+    }
+  ],
+  "mechanistic_findings_on_dev": [
+    "Unmodified real v1 alone learns only 8-9 of the 10 training cues reliably (min per-cue wins out of 96 presentations across dev seeds 101-105: [5, 0, 15, 0, 2]).",
+    "Order-free rank-1 Z_4 identifiability audit on canonical 10/6 splits: 4/5 dev (19/20 v2-fresh) are uniquely identifiable under unrestricted g, h, and 5/5 dev (20/20 v2-fresh) under bijective g, h. Seed 102 has a spurious 10/10 exact rank-1 non-bijective completion under pi=[0,2,1,3] that scores 0/6 on held-out cells.",
+    "Pure MSE readout loss collapses all 4 learned c_a onto a single ~18-degree arc because c_0=c_1=c_2=c_3 is a zero-loss fixed point of 0.5|o-c_a|^2; replacing L_+ with the S_4-equivariant local Boltzmann readout free energy eliminates collapse with exact two-phase symmetric EP (gradcheck ideal cos=1.0000000000, actual cos=0.999918).",
+    "Lowering Boltzmann inverse temperature from gamma=3.0 to gamma=0.7 softens the S^1 topological ordering barrier, yielding the strongest pooled dev performance (0.446 coupled, 0.500 op-only) with 14 real transport parameters (4 U + 4 R + 2 W + 4 unit-circle angles c_a)."
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "generated_utc": "2026-11-25T22:43:04Z",
+  "p1_provenance": {
+    "hashed_commits": [
+      "ea49c9566",
+      "9a811025e",
+      "2be72ef75",
+      "66c58db62",
+      "416f92198",
+      "24190250c"
+    ],
+    "lm_core_tree_hashes": {
+      "ea49c9566": {
+        "n_entries": 14,
+        "sha256": "3e7b7ef57143efec266ff5b6dfb3a4ad95b69c3b467c68c4183a94e16f16db52"
+      },
+      "9a811025e": {
+        "n_entries": 14,
+        "sha256": "3e7b7ef57143efec266ff5b6dfb3a4ad95b69c3b467c68c4183a94e16f16db52"
+      },
+      "2be72ef75": {
+        "n_entries": 14,
+        "sha256": "3e7b7ef57143efec266ff5b6dfb3a4ad95b69c3b467c68c4183a94e16f16db52"
+      },
+      "66c58db62": {
+        "n_entries": 14,
+        "sha256": "3e7b7ef57143efec266ff5b6dfb3a4ad95b69c3b467c68c4183a94e16f16db52"
+      },
+      "416f92198": {
+        "n_entries": 14,
+        "sha256": "3e7b7ef57143efec266ff5b6dfb3a4ad95b69c3b467c68c4183a94e16f16db52"
+      },
+      "24190250c": {
+        "n_entries": 14,
+        "sha256": "3e7b7ef57143efec266ff5b6dfb3a4ad95b69c3b467c68c4183a94e16f16db52"
+      }
+    },
+    "all_commits_identical_v1_tree": true,
+    "pinned_lm_core_tree_sha256": "3e7b7ef57143efec266ff5b6dfb3a4ad95b69c3b467c68c4183a94e16f16db52",
+    "git_log_ea49c9566_to_24190250c": [
+      "24190250c 2026-11-25T14:14:28-07:00 views: render after DESIGN 11.362 (d391, d392, MotherSpineSU2SL)",
+      "416f92198 2026-11-25T14:13:47-07:00 DESIGN 11.362: MotherSpineSU2SL atlas, d391 SU(2) pattern separation v2.3, and d392 Q8/D4/SO(4) centerpiece (all Opus 5.5 PASS)",
+      "66c58db62 2026-11-25T13:47:41-07:00 views: update formal declaration map after MotherSpineSU2SL (1897 nodes)",
+      "2be72ef75 2026-11-25T12:40:31-07:00 views: render after MotherSpineSU2SL (13 nodes, 1897 total)",
+      "9a811025e 2026-11-25T12:39:53-07:00 lean: add MotherSpineSU2SL quaternion EP & body energy (13 nodes, 1897 total)"
+    ],
+    "diff_stat_v1_core_py_and_fast_lattice": "",
+    "v1_core_zero_lines_changed": true,
+    "diff_name_status_lm_core": [
+      "M\texperiments/lm_core/nursery_gate_v0/v15/DESIGN.md",
+      "A\texperiments/lm_core/organism/studies/d391_su2_pattern_sep_v23/PREREG_LOCK.json",
+      "A\texperiments/lm_core/organism/studies/d391_su2_pattern_sep_v23/PREREG_LOCK_orig_184034Z.json",
+      "A\texperiments/lm_core/organism/studies/d391_su2_pattern_sep_v23/REPORT.md",
+      "A\texperiments/lm_core/organism/studies/d391_su2_pattern_sep_v23/fresh_run.log",
+      "A\texperiments/lm_core/organism/studies/d391_su2_pattern_sep_v23/fresh_run_orig_184034Z.log",
+      "A\texperiments/lm_core/organism/studies/d391_su2_pattern_sep_v23/generate_report.py",
+      "A\texperiments/lm_core/organism/studies/d391_su2_pattern_sep_v23/results.json",
+      "A\texperiments/lm_core/organism/studies/d391_su2_pattern_sep_v23/reviews/opus55_packet3_v23.md",
+      "A\texperiments/lm_core/organism/studies/d391_su2_pattern_sep_v23/reviews/opus55_packet3_v23_v2.md",
+      "A\texperiments/lm_core/organism/studies/d391_su2_pattern_sep_v23/run_v23_confirmatory.py",
+      "A\texperiments/lm_core/organism/studies/d391_su2_pattern_sep_v23/su2_organism_v23.py",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/PREREG_LOCK.json",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/REPORT.md",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/dev_sweep.json",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/dev_sweep.py",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/diag_calib_dev101.py",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/ep_centerpiece.py",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/generate_report.py",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/group_tasks.py",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/provenance_check.log",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/results.json",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/reviews/opus55_packet4c_so4.md",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/reviews/opus55_packet4c_so4_v2.md",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/reviews/opus55_packet4c_so4_v3.md",
+      "A\texperiments/lm_core/organism/studies/d392_nonabelian_so4_centerpiece/run_centerpiece.py",
+      "M\texperiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+      "M\texperiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+      "M\texperiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv"
+    ],
+    "modified_py_under_lm_core": [],
+    "zero_py_modified_under_lm_core": true,
+    "diff_stat_all_organism_dir_summary": "25 files changed, 227184 insertions(+)",
+    "v1_core_file_mtimes_utc": {
+      "organism/__init__.py": "2026-11-07T13:27:29Z",
+      "organism/body.py": "2026-11-07T13:27:29Z",
+      "organism/dynamics.py": "2026-11-07T13:27:29Z",
+      "organism/fast_lattice/build.sh": "2026-11-19T09:10:24Z",
+      "organism/fast_lattice/check_kernel.py": "2026-11-19T09:10:24Z",
+      "organism/fast_lattice/fast_hebb.py": "2026-11-19T09:10:24Z",
+      "organism/fast_lattice/lattice_kernel.rs": "2026-11-19T09:10:24Z",
+      "organism/filing.py": "2026-11-07T13:27:29Z",
+      "organism/gate.py": "2026-11-07T13:27:29Z",
+      "organism/keys.py": "2026-11-07T13:27:29Z",
+      "organism/measurements.py": "2026-11-07T13:27:29Z",
+      "organism/organism.py": "2026-11-23T00:56:37Z",
+      "organism/pacemaker.py": "2026-11-21T17:52:56Z",
+      "organism/run_experiments.py": "2026-11-07T13:27:29Z",
+      "organism/substrate.py": "2026-11-07T13:27:31Z",
+      "organism/v15_adapter.py": "2026-11-07T13:27:31Z",
+      "organism/worlds.py": "2026-11-07T13:27:31Z"
+    },
+    "v1_core_max_mtime_utc": "2026-11-23T00:56:37Z",
+    "all_v1_core_mtimes_predate_cohort_start_203245Z": true,
+    "reflog_w2": [
+      "24190250c HEAD@{2026-11-25 14:14:28 -0700}: commit: views: render after DESIGN 11.362 (d391, d392, MotherSpineSU2SL)",
+      "416f92198 HEAD@{2026-11-25 14:13:47 -0700}: commit: DESIGN 11.362: MotherSpineSU2SL atlas, d391 SU(2) pattern separation v2.3, and d392 Q8/D4/SO(4) centerpiece (all Opus 5.5 PASS)",
+      "66c58db62 HEAD@{2026-11-25 13:47:41 -0700}: commit: views: update formal declaration map after MotherSpineSU2SL (1897 nodes)",
+      "2be72ef75 HEAD@{2026-11-25 12:40:31 -0700}: commit: views: render after MotherSpineSU2SL (13 nodes, 1897 total)",
+      "9a811025e HEAD@{2026-11-25 12:39:53 -0700}: commit: lean: add MotherSpineSU2SL quaternion EP & body energy (13 nodes, 1897 total)",
+      "ea49c9566 HEAD@{2026-11-24 13:22:50 -0700}: commit: views: render after v0.1 entry-doc cleanup (DESIGN 11.361)",
+      "64f49e2d2 HEAD@{2026-11-24 13:19:01 -0700}: commit: docs: v0.1 open-research entry docs, split license, stewardship, and Opus 5.5 audit (DESIGN 11.361)",
+      "0ae7239bc HEAD@{2026-11-24 12:32:10 -0700}: commit: views: render after MotherSpine and SpineOrganismBridge (11.360)"
+    ],
+    "reflog_foundation_organism": [
+      "24190250c HEAD@{2026-11-25 14:16:29 -0700}: merge 24190250ca2abf3eeff6972b801d89bff32ef7e0: Fast-forward",
+      "66c58db62 HEAD@{2026-11-25 13:51:37 -0700}: merge 66c58db62: Fast-forward",
+      "ea49c9566 HEAD@{2026-11-24 13:23:48 -0700}: merge ea49c95666032e12426553804e1980a127d834f3: Fast-forward",
+      "64f49e2d2 HEAD@{2026-11-24 13:19:54 -0700}: merge 64f49e2d205a8d432432a0f8151952893d4f4fc1: Fast-forward",
+      "0ae7239bc HEAD@{2026-11-24 12:33:49 -0700}: merge 0ae7239bc815a6fb66fc8726765214e33b14892a: Fast-forward",
+      "e3d58ba32 HEAD@{2026-11-24 11:52:59 -0700}: merge e3d58ba320459b8b1d8bee394d675da2a202fc1d: Fast-forward"
+    ]
+  },
+  "action_codes_gram_audit": {
+    "fresh_221_240": {
+      "n_seeds": 20,
+      "canonical_world_action_codes_equal_all_rules": true,
+      "rules_checked": [
+        "G2",
+        "G2_perm",
+        "xor",
+        "random_table"
+      ],
+      "constructor": "lm_core/organism/worlds.py:61-75,127-129 \u2014 fourier_codes(rng.uniform(-pi, pi, width), _quarter_of_site(width)): quarter-wise Z_4 DFT characters A_a[k] = base[k] + a * q(k) * pi/2 (mod 2pi), q(k) in {0,1,2,3}",
+      "exact_z4_character_structure_all_seeds": true,
+      "adj_superposition_unique_amplitudes": [
+        [
+          0.0,
+          1.414214,
+          2.0
+        ]
+      ],
+      "opp_superposition_unique_amplitudes": [
+        [
+          0.0,
+          2.0
+        ]
+      ],
+      "pi_0213_undoable_by_site_perm_and_phase_shift": false,
+      "exchangeability_proof": "Sitewise superposition amplitude multiset |exp(i A_a[k]) + exp(i A_b[k])| is invariant under site permutations and per-site phase shifts; adjacent pairs take {0, sqrt(2), 2} (quarter counts 16, 32, 16) whereas opposite pairs take {0, 2} (quarter counts 32, 32). Relabeling by pi=[0,2,1,3] swaps adjacent (0,1) with opposite (0,2) and therefore cannot be undone by any site permutation plus per-site phase shift.",
+      "mean_abs_gram_4x4": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mean_real_gram_4x4": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "offdiag_abs_mean": 0.0,
+      "offdiag_abs_max": 0.0,
+      "offdiag_abs_max_raw": 2.2215299868541707e-16,
+      "offdiag_abs_sd": 0.0,
+      "adjacent_abs_mean": 0.0,
+      "opposite_abs_mean": 0.0,
+      "adj_minus_opp_abs_mean": 0.0,
+      "adj_minus_opp_abs_max_abs": 0.0,
+      "adj_vs_opp_abs_paired_t_p": 0.016367,
+      "adjacent_re_mean": -0.0,
+      "opposite_re_mean": 0.0,
+      "adj_minus_opp_re_mean": -0.0,
+      "adj_vs_opp_re_paired_t_p": 0.008119,
+      "exact_orthogonal_all_seeds": true
+    },
+    "dev_101_105": {
+      "n_seeds": 5,
+      "canonical_world_action_codes_equal_all_rules": true,
+      "rules_checked": [
+        "G2",
+        "G2_perm",
+        "xor",
+        "random_table"
+      ],
+      "constructor": "lm_core/organism/worlds.py:61-75,127-129 \u2014 fourier_codes(rng.uniform(-pi, pi, width), _quarter_of_site(width)): quarter-wise Z_4 DFT characters A_a[k] = base[k] + a * q(k) * pi/2 (mod 2pi), q(k) in {0,1,2,3}",
+      "exact_z4_character_structure_all_seeds": true,
+      "adj_superposition_unique_amplitudes": [
+        [
+          0.0,
+          1.414214,
+          2.0
+        ]
+      ],
+      "opp_superposition_unique_amplitudes": [
+        [
+          0.0,
+          2.0
+        ]
+      ],
+      "pi_0213_undoable_by_site_perm_and_phase_shift": false,
+      "exchangeability_proof": "Sitewise superposition amplitude multiset |exp(i A_a[k]) + exp(i A_b[k])| is invariant under site permutations and per-site phase shifts; adjacent pairs take {0, sqrt(2), 2} (quarter counts 16, 32, 16) whereas opposite pairs take {0, 2} (quarter counts 32, 32). Relabeling by pi=[0,2,1,3] swaps adjacent (0,1) with opposite (0,2) and therefore cannot be undone by any site permutation plus per-site phase shift.",
+      "mean_abs_gram_4x4": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mean_real_gram_4x4": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.0,
+          1.0
+        ]
+      ],
+      "offdiag_abs_mean": 0.0,
+      "offdiag_abs_max": 0.0,
+      "offdiag_abs_max_raw": 1.9006110469902326e-16,
+      "offdiag_abs_sd": 0.0,
+      "adjacent_abs_mean": 0.0,
+      "opposite_abs_mean": 0.0,
+      "adj_minus_opp_abs_mean": 0.0,
+      "adj_minus_opp_abs_max_abs": 0.0,
+      "adj_vs_opp_abs_paired_t_p": 0.189195,
+      "adjacent_re_mean": 0.0,
+      "opposite_re_mean": 0.0,
+      "adj_minus_opp_re_mean": 0.0,
+      "adj_vs_opp_re_paired_t_p": 0.24538,
+      "exact_orthogonal_all_seeds": true
+    }
+  },
+  "counterfactual_hygiene_audit": {
+    "seed": 101,
+    "J_mouth": 1.6,
+    "coupling_block_max_abs": {
+      "C_mouth_sensory": 0.0,
+      "C_mouth_mouth": 0.0,
+      "C_mouth_hidden": 0.213417,
+      "note": "In body.C, sensory<->mouth and mouth<->mouth are identically 0.0 (body.py:92-96). Only transient substrate.mouth_coupling (mouth_avoid, active when answering register has recorded failures) acts on mouth<->mouth during recall."
+    },
+    "digest_changed_during_learn_false_eval": [
+      "amp_mean",
+      "bank_resource",
+      "bank_state",
+      "elapsed",
+      "state"
+    ],
+    "digest_unchanged_during_learn_false_eval": [
+      "C",
+      "ctx_w",
+      "in_use",
+      "key_weight",
+      "presentations",
+      "stats"
+    ],
+    "non_restored_digest_fields_changed": [
+      "amp_mean"
+    ],
+    "s1_4array_restore": {
+      "coupled": {
+        "train_acc": 1.0,
+        "test_acc": 0.458333
+      },
+      "op_off_true_v1": {
+        "train_acc": 0.9,
+        "test_acc": 0.0
+      },
+      "v1_zeroed_true_op": {
+        "train_acc": 1.0,
+        "test_acc": 0.5
+      }
+    },
+    "s1_clean_pickle_copy": {
+      "coupled": {
+        "train_acc": 1.0,
+        "test_acc": 0.458333
+      },
+      "op_off_true_v1": {
+        "train_acc": 0.9,
+        "test_acc": 0.0
+      },
+      "v1_zeroed_true_op": {
+        "train_acc": 1.0,
+        "test_acc": 0.5
+      }
+    },
+    "s1_max_abs_diff_4array_vs_pickle": 0.0,
+    "s1_exact_match": true,
+    "s9_paired_flip_4array_vs_pickle_matches": "5/5",
+    "s9_exact_match": true
+  },
+  "unmodified_v1_dev_101_105": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "train_acc_mean": 0.870833,
+    "train_acc_sd": 0.078782,
+    "test_acc_mean": 0.0,
+    "per_seed": [
+      {
+        "seed": 101,
+        "trial_reward_rate": 0.778125,
+        "train_acc": 0.9,
+        "test_acc": 0.0
+      },
+      {
+        "seed": 102,
+        "trial_reward_rate": 0.85,
+        "train_acc": 0.820833,
+        "test_acc": 0.0
+      },
+      {
+        "seed": 103,
+        "trial_reward_rate": 0.796875,
+        "train_acc": 0.970833,
+        "test_acc": 0.0
+      },
+      {
+        "seed": 104,
+        "trial_reward_rate": 0.736458,
+        "train_acc": 0.766667,
+        "test_acc": 0.0
+      },
+      {
+        "seed": 105,
+        "trial_reward_rate": 0.739583,
+        "train_acc": 0.895833,
+        "test_acc": 0.0
+      }
+    ]
+  },
+  "seconds": 0.24
+}
