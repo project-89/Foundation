@@ -1,0 +1,227 @@
+{
+  "description": "Read-only auxiliary audit checks for Opus 5.5 v2.1 review (N4, S1, S4, S11, S12). Does not modify locked code or results.json.",
+  "n4_full_5500_step_iti_check": {
+    "steps_simulated": 5500,
+    "duration_tu": 55.0,
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "unforced_any_ignition_any_seed": true,
+    "unforced_max_reg_power_across_seeds": 2.826082,
+    "suppressed_any_ignition_any_seed": false,
+    "suppressed_max_reg_power_across_seeds": 0.217189,
+    "suppressed_max_abs_diff_fast_vs_analytic": 2.35e-06,
+    "suppressed_max_abs_diff_slow_vs_analytic": 2.342e-05,
+    "per_seed": [
+      {
+        "seed": 101,
+        "lit_threshold": 0.553352,
+        "unforced_max_reg_power": 2.826082,
+        "unforced_any_ignition": true,
+        "unforced_ignition_samples_of_550": 526,
+        "unforced_max_fast_after_55tu": 0.759165,
+        "unforced_max_slow_after_55tu": 0.899888,
+        "suppressed_max_reg_power": 0.150776,
+        "suppressed_any_ignition": false,
+        "suppressed_ignition_samples_of_550": 0,
+        "suppressed_max_abs_diff_fast_vs_analytic": 2.34e-06,
+        "suppressed_max_abs_diff_slow_vs_analytic": 2.342e-05
+      },
+      {
+        "seed": 102,
+        "lit_threshold": 0.553352,
+        "unforced_max_reg_power": 2.629879,
+        "unforced_any_ignition": true,
+        "unforced_ignition_samples_of_550": 541,
+        "unforced_max_fast_after_55tu": 0.567279,
+        "unforced_max_slow_after_55tu": 0.698404,
+        "suppressed_max_reg_power": 0.190031,
+        "suppressed_any_ignition": false,
+        "suppressed_ignition_samples_of_550": 0,
+        "suppressed_max_abs_diff_fast_vs_analytic": 2.35e-06,
+        "suppressed_max_abs_diff_slow_vs_analytic": 2.341e-05
+      },
+      {
+        "seed": 103,
+        "lit_threshold": 0.553352,
+        "unforced_max_reg_power": 2.589144,
+        "unforced_any_ignition": true,
+        "unforced_ignition_samples_of_550": 537,
+        "unforced_max_fast_after_55tu": 0.655072,
+        "unforced_max_slow_after_55tu": 0.932547,
+        "suppressed_max_reg_power": 0.153537,
+        "suppressed_any_ignition": false,
+        "suppressed_ignition_samples_of_550": 0,
+        "suppressed_max_abs_diff_fast_vs_analytic": 2.35e-06,
+        "suppressed_max_abs_diff_slow_vs_analytic": 2.341e-05
+      },
+      {
+        "seed": 104,
+        "lit_threshold": 0.553352,
+        "unforced_max_reg_power": 2.406805,
+        "unforced_any_ignition": true,
+        "unforced_ignition_samples_of_550": 539,
+        "unforced_max_fast_after_55tu": 0.731056,
+        "unforced_max_slow_after_55tu": 0.879733,
+        "suppressed_max_reg_power": 0.171135,
+        "suppressed_any_ignition": false,
+        "suppressed_ignition_samples_of_550": 0,
+        "suppressed_max_abs_diff_fast_vs_analytic": 2.34e-06,
+        "suppressed_max_abs_diff_slow_vs_analytic": 2.34e-05
+      },
+      {
+        "seed": 105,
+        "lit_threshold": 0.553352,
+        "unforced_max_reg_power": 2.750402,
+        "unforced_any_ignition": true,
+        "unforced_ignition_samples_of_550": 532,
+        "unforced_max_fast_after_55tu": 0.727983,
+        "unforced_max_slow_after_55tu": 0.828075,
+        "suppressed_max_reg_power": 0.217189,
+        "suppressed_any_ignition": false,
+        "suppressed_ignition_samples_of_550": 0,
+        "suppressed_max_abs_diff_fast_vs_analytic": 2.34e-06,
+        "suppressed_max_abs_diff_slow_vs_analytic": 2.342e-05
+      }
+    ]
+  },
+  "s1_target_to_trace_cosine_check": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "mean_abs_cos_w_tune_vs_f_at_B_tune": 0.997872,
+    "min_abs_cos_w_tune_vs_f_at_B_tune": 0.995626,
+    "mean_abs_cos_w_tune_vs_f_recall": 0.99834,
+    "per_seed": [
+      {
+        "seed": 101,
+        "winner_A": 12,
+        "abs_cos_w_tune_vs_f_recall": 0.999428,
+        "abs_cos_w_tune_vs_f_end_ep_minus": 0.999681,
+        "abs_cos_w_tune_vs_f_at_B_tune": 0.999954,
+        "abs_cos_f_tune_vs_f_at_B_tune": 0.999784,
+        "f_norm_at_B_tune": 0.667362
+      },
+      {
+        "seed": 102,
+        "winner_A": 4,
+        "abs_cos_w_tune_vs_f_recall": 0.994905,
+        "abs_cos_w_tune_vs_f_end_ep_minus": 0.996302,
+        "abs_cos_w_tune_vs_f_at_B_tune": 0.995626,
+        "abs_cos_f_tune_vs_f_at_B_tune": 0.998998,
+        "f_norm_at_B_tune": 0.667105
+      },
+      {
+        "seed": 103,
+        "winner_A": 1,
+        "abs_cos_w_tune_vs_f_recall": 0.999163,
+        "abs_cos_w_tune_vs_f_end_ep_minus": 0.996798,
+        "abs_cos_w_tune_vs_f_at_B_tune": 0.998393,
+        "abs_cos_f_tune_vs_f_at_B_tune": 0.999027,
+        "f_norm_at_B_tune": 0.667425
+      },
+      {
+        "seed": 104,
+        "winner_A": 15,
+        "abs_cos_w_tune_vs_f_recall": 0.998455,
+        "abs_cos_w_tune_vs_f_end_ep_minus": 0.997149,
+        "abs_cos_w_tune_vs_f_at_B_tune": 0.99579,
+        "abs_cos_f_tune_vs_f_at_B_tune": 0.99852,
+        "f_norm_at_B_tune": 0.66742
+      },
+      {
+        "seed": 105,
+        "winner_A": 1,
+        "abs_cos_w_tune_vs_f_recall": 0.999751,
+        "abs_cos_w_tune_vs_f_end_ep_minus": 0.99979,
+        "abs_cos_w_tune_vs_f_at_B_tune": 0.999593,
+        "abs_cos_f_tune_vs_f_at_B_tune": 0.999825,
+        "f_norm_at_B_tune": 0.667166
+      }
+    ]
+  },
+  "s4_seed208_leaky01_diagnosis": {
+    "seed": 208,
+    "final_max_abs_C_diff": 0.073082,
+    "final_max_abs_C_magnitude_diff": 0.072225,
+    "first_winner_mismatch": null,
+    "total_winner_mismatches": 0,
+    "peak_ep_c_diff": 0.187511,
+    "carving_stats_zero": {
+      "carved_new_count": 4,
+      "rerace_match_retry_count": 0,
+      "rerace_unused_search_count": 3,
+      "max_gate_during_carving_rerace": 0.0,
+      "max_gate_across_all_present_cue_windows": 0.0
+    },
+    "carving_stats_leaky_0.01": {
+      "carved_new_count": 4,
+      "rerace_match_retry_count": 0,
+      "rerace_unused_search_count": 3,
+      "max_gate_during_carving_rerace": 0.0,
+      "max_gate_across_all_present_cue_windows": 0.01
+    }
+  },
+  "s11_terminal_power_lit_vs_dark_at_12tu": {
+    "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210
+    ],
+    "directed_p4_rollouts": 92,
+    "directed_no_further_transition": 62,
+    "directed_still_lit_at_12tu": 59,
+    "directed_went_dark_at_12tu": 3,
+    "directed_still_lit_frac_given_p4": 0.6413,
+    "zero_total_rollouts": 100,
+    "zero_no_further_transition": 51,
+    "zero_still_lit_at_12tu": 51,
+    "zero_went_dark_at_12tu": 0,
+    "zero_still_lit_frac": 0.51
+  },
+  "s12_t3_directed_ctx_low_push_hop_breakdown": {
+    "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210
+    ],
+    "total_hops_by_position": {
+      "hop1": 197,
+      "hop2": 185,
+      "hop3_plus": 34
+    },
+    "low_push_lt_0_05_by_position": {
+      "hop1": 6,
+      "hop2": 5,
+      "hop3_plus": 32
+    },
+    "low_push_frac_by_position": {
+      "hop1": 0.0305,
+      "hop2": 0.027,
+      "hop3_plus": 0.9412
+    }
+  },
+  "runtime_seconds": 16.33
+}

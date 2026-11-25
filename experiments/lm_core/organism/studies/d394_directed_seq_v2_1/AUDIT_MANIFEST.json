@@ -1,0 +1,55 @@
+{
+  "version": "track1_wseq_v2_1_d394_promotion_ready",
+  "prereg_lock_present": false,
+  "evaluation_provenance": "HELD_OUT_SEEDS_201_210_FROZEN_CODE_SELF_ATTESTED",
+  "results_reconciliation_checks": 667,
+  "aux_cross_checks": 10,
+  "reconciliation_checks_passed": 677,
+  "markdown_tables_linted": 12,
+  "markdown_table_lint_errors": 0,
+  "corrected_physical_time_bands": {
+    "fast_decay_lo": 0.1159,
+    "fast_decay_hi": 0.6807,
+    "slow_decay_hi": 0.164,
+    "gamma_f_margin_above_cliff_pct": 12.1
+  },
+  "fresh_distinct_home_subgroups": {
+    "t2_n": 9,
+    "t2_colliding_seeds": [
+      204
+    ],
+    "t2_joint_7_5tu": 0.8888888888888888,
+    "t2_joint_12tu": 0.6888888888888889,
+    "t2_mean_D_hold_tu": 6.386969135802469,
+    "t3_n": 9,
+    "t3_colliding_seeds": [
+      208
+    ],
+    "t3_joint_both": 0.8944444444444445,
+    "t3_hub_exit_distinct": 1.0,
+    "t3_hub_exits_correct": 183,
+    "t3_hub_exits_total": 190,
+    "t4_n": 9,
+    "t4_colliding_seeds": [
+      209
+    ],
+    "t4_joint_2rev": 1.0,
+    "t4_mean_fwd_hops": 13.866666666666667,
+    "t4_seed207_shuf_rev2": 1.0
+  },
+  "sha256": {
+    "seq_organism_v2_1.py": "07456e531e6e092383d2d890194b81822fb14c6de14f4fa67b100c8cf6431591",
+    "run_v2_1.py": "3650d837714ba32126ede96aec67c96c90557e45de5f2291b5253bba8ae47be0",
+    "step_a_verify_opus.py": "7421045fb46ab3ee3f874d0c7976b6bf3c5839d54061271b503016b25a4f5d83",
+    "dev_tune_step_b.py": "1d4cb21496f2a43e34b29c11574ef34cf09b3d8ba4c01fe7b844cf9ca0db7c51",
+    "dev_diag_t2_hold.py": "4a4fe8f8baa410dca2b1dd39e2292f45cb238ee94dffa6a2f8ebfc655c5d60dd",
+    "dev_diag_controls.py": "4f3417c9b12daf7358fb45bd9731ca4d4f5ca08518e3755553d74005165f9c4a",
+    "results.json": "4e68d6d22bb1e18c10d82468f86de208bcf93e20543eb61fa5aecb36d695c845",
+    "step_a_verify_opus.json": "3cc9115a55eac5f9121748b2377009f9f12a77924e7f245c77d73e25ba914a1b",
+    "step_b_dev_tune.json": "cc05cfb37c74466a9501e2a44d9b6c072284eb87231dda2c745c093bf8548946",
+    "aux_audit_checks.py": "d3d09e536eb4e26ed96a505f2d4914e03d4f7f87ccfec57be93c9b568bc94cde",
+    "aux_audit_checks.json": "cb86f9674e2b6b0a23e3c51de8068d131b668c1ec8de45799f3c17429786c133",
+    "generate_report.py": "200bf81fdf89b1f573e067c22679e2af4815f9d8fba4ea8072803fcd0fc739ce",
+    "REPORT.md": "a7dc749cab00afd7f0f8a42c86e0f40f76ad0730fe43b5014c0431a722fb7f30"
+  }
+}
