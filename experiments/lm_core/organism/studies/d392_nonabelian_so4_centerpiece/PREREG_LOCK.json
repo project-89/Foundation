@@ -1,0 +1,236 @@
+{
+  "schema_version": "nonabelian_so4_centerpiece_prereg_v1",
+  "locked_at_utc": "2026-11-25T18:51:54Z",
+  "library_versions": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.64.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "code_and_dev_sha256": {
+    "group_tasks.py": "d5f0cab7963b58bb0981fb2f51f40a037e0baaf95e084508fb04a020886cb0a1",
+    "ep_centerpiece.py": "a4f9224d7583a0a979a5db18b6c42ece9aff4859fcd1eb5410496338fae48eff",
+    "dev_sweep.py": "ab863663c0cce59c93ab73c71bc49efbb97f28ef73e006f897644dd4e2688a2f",
+    "run_centerpiece.py": "c6e41f74f7a64e42a2460cea73f359f6ba5ca59a27e2e2e09c340f4a9fcbf5df",
+    "dev_sweep.json": "4533435f4fd2a1adc804f565527dee5c7613ea600ab3d687d5f89f2a22af5763"
+  },
+  "dev_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "fresh_seeds": [
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325
+  ],
+  "n_fresh_seeds": 15,
+  "cells": [
+    "SU2__H_lin",
+    "SU2__R_lin",
+    "SO4__H_lin",
+    "SO4__R_lin",
+    "U2__H_lin",
+    "U2__R_lin",
+    "R4__H_lin",
+    "R4__R_lin",
+    "U1_ch8"
+  ],
+  "relaxation_protocol": {
+    "prod_beta": 0.01,
+    "prod_tol": 1e-06,
+    "prod_free_steps": 2500,
+    "prod_nudge_steps": 2500,
+    "eval_tol": 1e-06,
+    "eval_max_steps": 3000,
+    "gram_normalization": {
+      "R": {
+        "SU2": 4.0,
+        "U2": 2.0,
+        "SO4": 1.0,
+        "R4": 1.0,
+        "U1": 1.0
+      },
+      "W": {
+        "H_lin": 4.0,
+        "R_lin": 1.0,
+        "U1_lin": 1.0
+      },
+      "U": "1.0 identically (direct R^4 / S^3 coordinates)"
+    }
+  },
+  "split_design": {
+    "Q8": "4 splits/seed = EXACTLY 2 balanced 8-pair (rev_nc=8, center_x_center=2) + 2 balanced 12-pair (rev_nc=12, center_x_center=4)",
+    "D4": "4 splits/seed = EXACTLY 2 balanced 8-pair (rev_nc=8, center_x_center=2) + 2 balanced 12-pair (rev_nc=12, center_x_center=4)",
+    "Z4xZ2": "2 balanced 48/16 splits/seed (Abelian control, rev_nc=0)",
+    "random_table": "1 balanced 48/16 split/seed (leak detector, chance=0.125)"
+  },
+  "frozen_cells": {
+    "SU2__H_lin": {
+      "transport": "SU2",
+      "readout": "H_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.45,
+      "lr_op": 1.0,
+      "wd_W": 0.015,
+      "wd_op": 0.0,
+      "temp": 0.1,
+      "neg_scale": 0.35
+    },
+    "SU2__R_lin": {
+      "transport": "SU2",
+      "readout": "R_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.16,
+      "lr_op": 2.2,
+      "wd_W": 0.05,
+      "wd_op": 0.0,
+      "temp": 0.12,
+      "neg_scale": 0.35
+    },
+    "SO4__H_lin": {
+      "transport": "SO4",
+      "readout": "H_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.4,
+      "lr_op": 3.0,
+      "wd_W": 0.02,
+      "wd_op": 0.0,
+      "temp": 0.1,
+      "neg_scale": 0.35
+    },
+    "SO4__R_lin": {
+      "transport": "SO4",
+      "readout": "R_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.08,
+      "lr_op": 5.2,
+      "wd_W": 0.1,
+      "wd_op": 0.0,
+      "temp": 0.1,
+      "neg_scale": 0.35
+    },
+    "U2__H_lin": {
+      "transport": "U2",
+      "readout": "H_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.55,
+      "lr_op": 2.4,
+      "wd_W": 0.01,
+      "wd_op": 0.0,
+      "temp": 0.12,
+      "neg_scale": 0.35
+    },
+    "U2__R_lin": {
+      "transport": "U2",
+      "readout": "R_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.16,
+      "lr_op": 2.2,
+      "wd_W": 0.05,
+      "wd_op": 0.0,
+      "temp": 0.12,
+      "neg_scale": 0.35
+    },
+    "R4__H_lin": {
+      "transport": "R4",
+      "readout": "H_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.45,
+      "lr_op": 0.7,
+      "wd_W": 0.02,
+      "wd_op": 0.04,
+      "temp": 0.1,
+      "neg_scale": 0.35
+    },
+    "R4__R_lin": {
+      "transport": "R4",
+      "readout": "R_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.14,
+      "lr_op": 1.2,
+      "wd_W": 0.06,
+      "wd_op": 0.03,
+      "temp": 0.12,
+      "neg_scale": 0.35
+    },
+    "U1_ch8": {
+      "transport": "U1",
+      "readout": "U1_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.1,
+      "lr_op": 1.8,
+      "wd_W": 0.1,
+      "wd_op": 0.0,
+      "temp": 0.1,
+      "neg_scale": 0.35
+    }
+  },
+  "primary_inference": {
+    "unit_of_analysis": "n=15 independent fresh seed means (seeds 311-325); ZERO pseudo-replicated item-level CIs",
+    "confidence_intervals": "Seed-level Student-t 95% CI (df=14) ONLY in primary reporting (median and IQR also logged)",
+    "primary_test": "Exact TWO-SIDED paired Wilcoxon signed-rank test on n=15 independent fresh seeds",
+    "multiplicity_control": "Holm-Bonferroni across the 4 pre-declared primary contrasts (P1-P4) at family-wise alpha=0.05 (strictly two-sided)",
+    "primary_hypotheses": [
+      {
+        "id": "P1",
+        "name": "Clean Q8 12-pair accuracy at fixed R_lin (gradient-matched SU2 vs R4)",
+        "formula": "(SU2__R_lin - R4__R_lin) on 12-pair Q8",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "P2",
+        "name": "Clean Q8 12-pair accuracy at fixed H_lin (gradient-matched SU2 vs R4)",
+        "formula": "(SU2__H_lin - R4__H_lin) on 12-pair Q8",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "P3",
+        "name": "Lie-Group vs Compactness on Q8 12-pair at fixed R_lin (SU2 vs SO4)",
+        "formula": "(SU2__R_lin - SO4__R_lin) on 12-pair Q8",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "P4",
+        "name": "Compact Transport x Group Crossover at fixed R_lin (SU2 vs SO4, Q8 vs D4)",
+        "formula": "[(SU2__R_lin - SO4__R_lin)_Q8] - [(SU2__R_lin - SO4__R_lin)_D4] (overall balanced)",
+        "primary_sidedness": "two-sided"
+      }
+    ]
+  },
+  "secondary_prespecified_analyses": [
+    "Arm decompositions of P4 (SU2 vs SO4 on Q8 overall, D4 overall, 8-pair, 12-pair) at both R_lin and H_lin",
+    "Compactness isolation (SO4 vs R4) on Q8 and D4 at both R_lin and H_lin",
+    "SU2 vs U2 and SO4 vs U2 on Q8 and D4",
+    "Crossover [(SU2 - SO4)_Q8] - [(SU2 - SO4)_D4] at H_lin, marginal {H_lin, R_lin}, and stratified 8-pair / 12-pair",
+    "Crossover [(SU2 - R4)_Q8] - [(SU2 - R4)_D4] at R_lin and H_lin",
+    "Swapped-order prediction rate (rev_nc_comm_pred_rate) on 12-pair Q8 across all 9 cells",
+    "Mechanism diagnostics: gauge-invariant homomorphism residuals, commutator norms, center traces, and 8x8 / 4x4 held-out confusion matrices",
+    "Abelian Z4xZ2 control and Random 8x8 table leak detector across all 9 cells",
+    "Init AND real-training-batch trained EP gradchecks (sw200 & sw600 on 12-pair Q8, sw600 on 12-pair D4) across ALL 9 cells"
+  ]
+}

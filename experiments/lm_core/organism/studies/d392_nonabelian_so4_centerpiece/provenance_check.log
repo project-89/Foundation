@@ -1,0 +1,31 @@
+=== Promotion Packet 4c Provenance & Reconciliation Log ===
+OUT_ROOT: /Users/parzival/workspace/foundation-scratch/nonabelian_so4_centerpiece
+PREREG_LOCK locked_at_utc: 2026-11-25T18:51:54Z
+results.json started_at_utc: 2026-11-25T18:52:03Z
+results.json finished_at_utc: 2026-11-25T19:29:11Z
+
+--- Verbatim shasum -a 256 (Locked Files + Pre-Run Lock + Uncompacted Data + Report Verifier) ---
+d5f0cab7963b58bb0981fb2f51f40a037e0baaf95e084508fb04a020886cb0a1  /Users/parzival/workspace/foundation-scratch/nonabelian_so4_centerpiece/group_tasks.py
+a4f9224d7583a0a979a5db18b6c42ece9aff4859fcd1eb5410496338fae48eff  /Users/parzival/workspace/foundation-scratch/nonabelian_so4_centerpiece/ep_centerpiece.py
+ab863663c0cce59c93ab73c71bc49efbb97f28ef73e006f897644dd4e2688a2f  /Users/parzival/workspace/foundation-scratch/nonabelian_so4_centerpiece/dev_sweep.py
+c6e41f74f7a64e42a2460cea73f359f6ba5ca59a27e2e2e09c340f4a9fcbf5df  /Users/parzival/workspace/foundation-scratch/nonabelian_so4_centerpiece/run_centerpiece.py
+4533435f4fd2a1adc804f565527dee5c7613ea600ab3d687d5f89f2a22af5763  /Users/parzival/workspace/foundation-scratch/nonabelian_so4_centerpiece/dev_sweep.json
+476db806aad984bec688937413b15ef7580ffb835e753019dc38bf23440eb5ed  /Users/parzival/workspace/foundation-scratch/nonabelian_so4_centerpiece/PREREG_LOCK.json
+7c802e82aa1970fb62321dda2e7b20cca14f2a91314b4c530e08a29ccf10a933  /Users/parzival/workspace/foundation-scratch/nonabelian_so4_centerpiece/results.json
+3f22fda4c30fb133e30e055601a8f60995170a8fd1f0d19101b54140921fd88e  /Users/parzival/workspace/foundation-scratch/nonabelian_so4_centerpiece/generate_report.py
+
+--- Post-Write REPORT.md SHA-256 (Python hashlib.sha256) ---
+99f071757c1a1a70d03442903364387f0ad8155658ab89b89853949f9d6ddfe8  /Users/parzival/workspace/foundation-scratch/nonabelian_so4_centerpiece/REPORT.md
+
+--- Automated Reconciliation Assertions (Verified on On-Disk REPORT.md) ---
+PASS [independent_primary_recompute]: P1-P4 seed_diffs, mean, SD, median, IQR, t95-CI, W, exact p, and Holm p independently re-derived from summary vectors (< 1e-12)
+PASS [hashes]: all 8 shasum -a 256 digests verified verbatim in on-disk REPORT.md
+PASS [headline_reconcile]: all 21 interpolated headline claim numbers verified against disk data
+PASS [latin_baselines]: all 120 Q8/D4 fresh split fingerprints cross-checked vs raw_runs metadata; 100% Latin coset determination and transpose-pair 12-pair masks ([2] per seed) asserted on both Q8 and D4
+PASS [primary_table]: P1-P4 mean, SD, median, IQR, t95-CI, +/-/0, W, exact p, Holm p all match results.json (< 5.5e-5)
+PASS [decomp_tables]: all 54 cell×group×stratum rows match results.json & confusion_matrices
+PASS [gradcheck_table]: all 9 cells sw200, Q8 sw600, and D4 sw600 min_cos & max_rel_err match results.json
+PASS [so4_dev_tables]: all 12 Q8 dev rows + all 6 D4 dev rows match dev_sweep.json
+PASS [claim_hygiene_and_format]: clean on-disk markdown (56,223 chars) and all 7 retracted/incorrect phrases absent
+
+ALL CHECKS PASSED (EXIT=0)

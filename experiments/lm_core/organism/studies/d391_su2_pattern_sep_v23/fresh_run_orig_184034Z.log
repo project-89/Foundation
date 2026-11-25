@@ -1,0 +1,89 @@
+[PREREG_LOCK VERIFIED AT START] locked_at=2026-11-25T18:40:34Z checked_at=2026-11-25T18:40:45Z lock_sha256=391168f9dfcccfbf...
+
+[Test 6 — M3 State-Level Parity] Comparing raw (Q, key_weight, q, bells) vs frozen v2.1 (seeds 201, 231, + child proc)...
+  [Test 6] seed201_vs_v21=True (max_diff=0.000e+00) | seed231_vs_v21=True (max_diff=0.000e+00) | child_vs_v21=True | child_vs_main_full=True (main_pid=4163, child_pid=4547)
+
+[Test 1 — Pruning & sensory_mu] Running 7 arms at R=24 ov=0.80 (n=10 seeds)...
+  [Test1 ov=0.80 full_v2_2             ] A2=0.998±0.003 B2=0.967±0.058 ndCol=0.40/8 uniq=23.6/24
+  [Test1 ov=0.80 prune_dfg             ] A2=0.990±0.024 B2=0.976±0.039 ndCol=0.30/8 uniq=23.7/24 | ΔA2=-0.008 (perm_p=0.5, holm=1)
+  [Test1 ov=0.80 prune_df              ] A2=0.990±0.024 B2=0.976±0.039 ndCol=0.30/8 uniq=23.7/24 | ΔA2=-0.008 (perm_p=0.5, holm=1)
+  [Test1 ov=0.80 prune_dg              ] A2=0.990±0.026 B2=0.976±0.039 ndCol=0.30/8 uniq=23.7/24 | ΔA2=-0.008 (perm_p=0.5, holm=1)
+  [Test1 ov=0.80 prune_fg              ] A2=0.998±0.003 B2=0.984±0.034 ndCol=0.20/8 uniq=23.8/24 | ΔA2=+0.000 (perm_p=1, holm=1)
+  [Test1 ov=0.80 full_minus_sensory_mu ] A2=0.998±0.003 B2=0.967±0.058 ndCol=0.40/8 uniq=23.6/24 | ΔA2=+0.000 (perm_p=1, holm=1)
+  [Test1 ov=0.80 freeze_theta          ] A2=0.969±0.035 B2=0.975±0.040 ndCol=0.50/8 uniq=23.5/24 | ΔA2=-0.029 (perm_p=0.003906, holm=0.02344)
+
+[Test 1 — Pruning & sensory_mu] Running 7 arms at R=24 ov=0.90 (n=10 seeds)...
+  [Test1 ov=0.90 full_v2_2             ] A2=0.978±0.026 B2=0.974±0.039 ndCol=0.20/8 uniq=23.8/24
+  [Test1 ov=0.90 prune_dfg             ] A2=0.927±0.059 B2=0.969±0.042 ndCol=0.50/8 uniq=23.5/24 | ΔA2=-0.051 (perm_p=0.02344, holm=0.09375)
+  [Test1 ov=0.90 prune_df              ] A2=0.913±0.063 B2=0.967±0.040 ndCol=0.60/8 uniq=23.3/24 | ΔA2=-0.065 (perm_p=0.01562, holm=0.07812)
+  [Test1 ov=0.90 prune_dg              ] A2=0.975±0.030 B2=0.977±0.033 ndCol=0.20/8 uniq=23.8/24 | ΔA2=-0.003 (perm_p=0.8125, holm=0.8125)
+  [Test1 ov=0.90 prune_fg              ] A2=0.948±0.057 B2=0.989±0.026 ndCol=0.40/8 uniq=23.6/24 | ΔA2=-0.031 (perm_p=0.0625, holm=0.1875)
+  [Test1 ov=0.90 full_minus_sensory_mu ] A2=0.992±0.005 B2=0.974±0.040 ndCol=0.30/8 uniq=23.7/24 | ΔA2=+0.013 (perm_p=0.1562, holm=0.3125)
+  [Test1 ov=0.90 freeze_theta          ] A2=0.595±0.047 B2=0.842±0.026 ndCol=7.00/8 uniq=17.0/24 | ΔA2=-0.383 (perm_p=0.001953, holm=0.01172)
+
+[Test 2 & 3b — Open #4 R24_ov080] Running full_v2_2 + comparators + yoked-reward control (n=10 seeds)...
+  [Open4 R24_ov080 full_v2_2         ] A2=1.000 B2=1.000 ov=1.000 uniq=20.5/24 diff_sh=0.00/4 same_sh=3.50/4 sel_idx=+0.875
+  [Open4 R24_ov080 full_yoked_reward ] A2=0.908 B2=0.958 ov=0.933 uniq=20.0/24 diff_sh=1.50/4 same_sh=2.50/4 sel_idx=+0.250
+  [Open4 R24_ov080 prune_dfg         ] A2=0.998 B2=1.000 ov=0.999 uniq=20.4/24 diff_sh=0.00/4 same_sh=3.60/4 sel_idx=+0.900
+  [Open4 R24_ov080 fixed_085_poskey  ] A2=0.999 B2=1.000 ov=1.000 uniq=23.4/24 diff_sh=0.10/4 same_sh=0.50/4 sel_idx=+0.100
+  [Open4 R24_ov080 v2_1_baseline     ] A2=0.751 B2=0.917 ov=0.834 uniq=16.5/24 diff_sh=3.60/4 same_sh=3.90/4 sel_idx=+0.075
+
+[Test 2 & 3b — Open #4 R20_ov080] Running full_v2_2 + comparators + yoked-reward control (n=10 seeds)...
+  [Open4 R20_ov080 full_v2_2         ] A2=1.000 B2=0.960 ov=0.980 uniq=19.7/20 diff_sh=0.30/4 same_sh=3.80/4 sel_idx=+0.875
+  [Open4 R20_ov080 full_yoked_reward ] A2=0.881 B2=0.917 ov=0.899 uniq=19.2/20 diff_sh=2.30/4 same_sh=2.20/4 sel_idx=-0.025
+  [Open4 R20_ov080 prune_dfg         ] A2=0.998 B2=0.957 ov=0.977 uniq=19.8/20 diff_sh=0.40/4 same_sh=3.70/4 sel_idx=+0.825
+  [Open4 R20_ov080 fixed_085_poskey  ] A2=0.992 B2=0.797 ov=0.894 uniq=19.5/20 diff_sh=1.50/4 same_sh=1.70/4 sel_idx=+0.050
+
+[Test 2 — TRUE In-Conflict Shared Same-Action Pair Revision (Open #4 R=24, ov=0.80)]:
+  [Test2 full_v2_2     ] shared=10/10 split=5/10 rev_new=1.000 partner_after=0.300 partner_drop=0.700±0.483 theta_tight=0.50 worst_drop=0.708 worst_excl_partner=0.025
+  [Test2 prune_dfg     ] shared=10/10 split=5/10 rev_new=1.000 partner_after=0.300 partner_drop=0.700±0.483 theta_tight=0.50 worst_drop=0.717 worst_excl_partner=0.033
+  [Test2 v2_1_baseline ] shared=10/10 split=0/10 rev_new=1.000 partner_after=0.000 partner_drop=1.000±0.000 theta_tight=0.00 worst_drop=1.000 worst_excl_partner=0.150
+
+[Test 3a — Steelmanned Fixed-Threshold Sweep (pos_key_lr=0.22 ON)] R=24 ov=0.80 (n=10 seeds)...
+  [Test3a ov=0.80 fixed_085_poskey  ] A2=1.000 B2=0.967 ov=0.983 ndCol=0.30/8 carvA=12.4 frag=0.3/24 purA=0.997 | Δfull_A2=+0.002 (p=0.25)
+  [Test3a ov=0.80 fixed_090_poskey  ] A2=0.995 B2=0.718 ov=0.857 ndCol=2.10/8 carvA=20.3 frag=5.4/24 purA=0.950 | Δfull_A2=-0.003 (p=0.5)
+  [Test3a ov=0.80 fixed_093_poskey  ] A2=0.998 B2=0.182 ov=0.590 ndCol=3.40/8 carvA=24.0 frag=18.9/24 purA=0.769 | Δfull_A2=+0.000 (p=1)
+  [Test3a ov=0.80 fixed_096_poskey  ] A2=0.911 B2=0.191 ov=0.551 ndCol=3.50/8 carvA=24.0 frag=19.5/24 purA=0.755 | Δfull_A2=-0.087 (p=0.01562)
+
+[Test 3a — Steelmanned Fixed-Threshold Sweep (pos_key_lr=0.22 ON)] R=24 ov=0.90 (n=10 seeds)...
+  [Test3a ov=0.90 fixed_085_poskey  ] A2=0.804 B2=0.960 ov=0.882 ndCol=1.90/8 carvA=12.4 frag=2.8/24 purA=0.963 | Δfull_A2=-0.174 (p=0.001953)
+  [Test3a ov=0.90 fixed_090_poskey  ] A2=0.953 B2=0.753 ov=0.853 ndCol=2.20/8 carvA=20.4 frag=5.5/24 purA=0.945 | Δfull_A2=-0.025 (p=0.1133)
+  [Test3a ov=0.90 fixed_093_poskey  ] A2=0.991 B2=0.212 ov=0.602 ndCol=3.20/8 carvA=24.0 frag=19.7/24 purA=0.754 | Δfull_A2=+0.013 (p=0.2344)
+  [Test3a ov=0.90 fixed_096_poskey  ] A2=0.928 B2=0.201 ov=0.565 ndCol=3.70/8 carvA=24.0 frag=20.4/24 purA=0.738 | Δfull_A2=-0.050 (p=0.04688)
+
+[Test 4 — SF1 Stress: nominal_1x] Running 3 arms at R=24 ov=0.80 (n=10 seeds)...
+  [SF1 nominal_1x       full_v2_2_explicit_mask ] A2=0.998 B2=0.967 site_agr=1.0000 vec_agr=1.0000 step_agr=1.0000 ramp=0.0 minD=1.730 maxU=0.937
+  [SF1 nominal_1x       j_local_amp_no_mask     ] A2=0.998 B2=0.984 site_agr=1.0000 vec_agr=1.0000 step_agr=0.9400 ramp=6.0 minD=1.711 maxU=0.902
+  [SF1 nominal_1x       j_rel_amp_045_secondary ] A2=0.998 B2=0.967 site_agr=0.9996 vec_agr=0.9976 step_agr=0.9700 ramp=3.0 minD=1.730 maxU=0.930
+
+[Test 4 — SF1 Stress: graded_u025_100] Running 3 arms at R=24 ov=0.80 (n=10 seeds)...
+  [SF1 graded_u025_100  full_v2_2_explicit_mask ] A2=0.988 B2=0.934 site_agr=1.0000 vec_agr=1.0000 step_agr=1.0000 ramp=0.0 minD=0.924 maxU=0.925
+  [SF1 graded_u025_100  j_local_amp_no_mask     ] A2=0.974 B2=0.951 site_agr=0.9917 vec_agr=0.8858 step_agr=0.8749 ramp=31.8 minD=0.954 maxU=0.904
+  [SF1 graded_u025_100  j_rel_amp_045_secondary ] A2=0.989 B2=0.916 site_agr=0.9993 vec_agr=0.9945 step_agr=0.9487 ramp=11.6 minD=0.953 maxU=0.943
+
+[Test 4 — SF1 Stress: masked_noise_035] Running 3 arms at R=24 ov=0.80 (n=10 seeds)...
+  [SF1 masked_noise_035 full_v2_2_explicit_mask ] A2=0.998 B2=0.967 site_agr=1.0000 vec_agr=1.0000 step_agr=1.0000 ramp=0.0 minD=1.732 maxU=1.226
+  [SF1 masked_noise_035 j_local_amp_no_mask     ] A2=0.998 B2=0.984 site_agr=1.0000 vec_agr=0.9994 step_agr=0.9400 ramp=6.0 minD=1.731 maxU=1.226
+  [SF1 masked_noise_035 j_rel_amp_045_secondary ] A2=0.992 B2=0.958 site_agr=0.8891 vec_agr=0.1054 step_agr=0.9181 ramp=3.0 minD=1.730 maxU=1.228
+
+[Test 4 — SF1 Stress: gain_05x] Running 3 arms at R=24 ov=0.80 (n=10 seeds)...
+  [SF1 gain_05x         full_v2_2_explicit_mask ] A2=0.988 B2=0.958 site_agr=1.0000 vec_agr=1.0000 step_agr=1.0000 ramp=0.0 minD=1.287 maxU=0.908
+  [SF1 gain_05x         j_local_amp_no_mask     ] A2=0.980 B2=0.966 site_agr=1.0000 vec_agr=1.0000 step_agr=0.8855 ramp=12.0 minD=1.287 maxU=0.907
+  [SF1 gain_05x         j_rel_amp_045_secondary ] A2=0.986 B2=0.963 site_agr=0.9435 vec_agr=0.6662 step_agr=0.9500 ramp=5.0 minD=1.295 maxU=0.940
+
+[Test 4 — SF1 Stress: gain_20x] Running 3 arms at R=24 ov=0.80 (n=10 seeds)...
+  [SF1 gain_20x         full_v2_2_explicit_mask ] A2=0.998 B2=0.967 site_agr=1.0000 vec_agr=1.0000 step_agr=1.0000 ramp=0.0 minD=2.224 maxU=0.966
+  [SF1 gain_20x         j_local_amp_no_mask     ] A2=0.998 B2=0.967 site_agr=1.0000 vec_agr=1.0000 step_agr=0.9700 ramp=3.0 minD=2.224 maxU=0.983
+  [SF1 gain_20x         j_rel_amp_045_secondary ] A2=0.998 B2=0.967 site_agr=1.0000 vec_agr=1.0000 step_agr=0.9800 ramp=2.0 minD=2.224 maxU=0.983
+
+[Test 5 — R=28 Room Test & Reversed B->A Phase Order] full_v2_2 ov=0.80 (n=10 seeds)...
+  [Test5 R24_AB (Test1)    ] ph1_end=0.998 ph2_end=0.967 (A=0.998, B=0.967) wA_col=0.00/2 wB_col=0.30/2 xAB_col=0.10/4 orphans=0.40
+  [Test5 R28_AB (4 spare)  ] ph1_end=0.999 ph2_end=1.000 (A=0.999, B=1.000) wA_col=0.00/2 wB_col=0.00/2 xAB_col=0.00/4 orphans=0.50
+  [Test5 R24_BA (reversed) ] ph1_end=0.992 ph2_end=0.985 (A=0.985, B=0.992) wA_col=0.10/2 wB_col=0.00/2 xAB_col=0.20/4 orphans=0.30
+Traceback (most recent call last):
+  File "/Users/parzival/workspace/foundation-scratch/su2_pattern_sep_v2_3/run_v23_confirmatory.py", line 1979, in <module>
+    main()
+  File "/Users/parzival/workspace/foundation-scratch/su2_pattern_sep_v2_3/run_v23_confirmatory.py", line 1936, in main
+    assert ro_before == ro_after, "READ-ONLY REPO OR SCRATCH FILE CHANGED DURING RUN!"
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: READ-ONLY REPO OR SCRATCH FILE CHANGED DURING RUN!
