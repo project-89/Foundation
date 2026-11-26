@@ -1,0 +1,90 @@
+{
+  "eval_target_new": 0.6640625,
+  "eval_target_d1233": 0.6640625,
+  "eval_target_equal": true,
+  "by_combo_equal": true,
+  "train_curve_equal": true,
+  "training_dict_equal": true,
+  "in_use_equal": true,
+  "pres_array_equal": true,
+  "ck48_rows_eq_eval_rows": true,
+  "ck48_reading_eq_eval_reading": true,
+  "train_reading_equal": true,
+  "final_pkl_all_equal": true,
+  "final_pkl_fields": {
+    "body.C": {
+      "equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        384,
+        384
+      ]
+    },
+    "substrate.state": {
+      "equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        1,
+        384
+      ]
+    },
+    "substrate.bank_state": {
+      "equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        1,
+        768
+      ]
+    },
+    "substrate.amp_mean": {
+      "equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        768
+      ]
+    },
+    "substrate.bank_resource": {
+      "equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        128
+      ]
+    },
+    "body.ctx_w": {
+      "equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        128,
+        768
+      ]
+    },
+    "body.key_weight": {
+      "equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        256
+      ]
+    },
+    "filing.in_use": {
+      "equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        128
+      ]
+    },
+    "filing.presentations": {
+      "equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        128
+      ]
+    },
+    "filing.stats": {
+      "equal": true
+    },
+    "substrate.elapsed": {
+      "equal": true
+    }
+  },
+  "context_metrics_equal": true
+}

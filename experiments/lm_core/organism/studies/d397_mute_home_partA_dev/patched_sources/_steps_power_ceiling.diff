@@ -1,0 +1,17 @@
+--- dynamics.py::_steps (orig)
++++ _steps_power_ceiling.py
+@@ -1,4 +1,4 @@
+-def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth, within_register,
++def _steps_power_ceiling(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth, within_register,
+            excitability, cubic, quintic, drive, lateral_rate, lit_threshold, frozen_field, field_is_frozen, dt,
+            noise, noise_size, amp_max, steps_before, record_every, records, n_recorded, feedforward_gain,
+            feedforward_floor, key_row_norms, plasticity, key_length, key_weight, feedback_scale, tuned,
+@@ -153,7 +153,7 @@
+                             bank_resource[m] = bank_resource[m] * math.exp(-dt * resource_use
+                                                                            * (power - lit_threshold))
+                     slot_g[m] = g
+-                    slot_target[m] = bank_scale * target / max(abs(target), 1e-300)   # the slot's phase, at the ceiling
++                    slot_target[m] = complex(bank_scale, 0.0)   # (b1) power_ceiling
+                 for q in range(n_bank):
+                     m = bank_reg[q]
+                     g = 0.0

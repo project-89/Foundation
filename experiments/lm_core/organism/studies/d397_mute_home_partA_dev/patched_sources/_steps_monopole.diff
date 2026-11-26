@@ -1,0 +1,8 @@
+--- dynamics.py::_steps (orig)
++++ _steps_monopole.py
+@@ -1,4 +1,4 @@
+-def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth, within_register,
++def _steps_monopole(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth, within_register,
+            excitability, cubic, quintic, drive, lateral_rate, lit_threshold, frozen_field, field_is_frozen, dt,
+            noise, noise_size, amp_max, steps_before, record_every, records, n_recorded, feedforward_gain,
+            feedforward_floor, key_row_norms, plasticity, key_length, key_weight, feedback_scale, tuned,

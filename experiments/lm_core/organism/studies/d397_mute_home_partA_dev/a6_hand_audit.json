@@ -1,0 +1,194 @@
+{
+  "audit_method": "Full hand-verified audit of all 75 regex-matched lines in lm_core/organism/*.py (dynamics.py, organism.py, substrate.py), plus alias-following (z = sub.bank_state[0], all_bells = bank_state) and out-of-core consumer inspection in studies/d1213_law/run_probe.py, studies/d1215_k32/run_probe.py, studies/d1215_homeostasis/read_cert.py, and studies/ grep.",
+  "standing_partB_flags": {
+    "context_mode": "gain",
+    "bank_source": "slots",
+    "write_gate": "bells",
+    "bank_strike": "relax",
+    "read_phase": false,
+    "phase_bells": null,
+    "phase_tick": null,
+    "gate_phase": false,
+    "bell_omega": null,
+    "awaken": 0.0,
+    "claim_bells": 0.0,
+    "sparse": false,
+    "kernel": "exact"
+  },
+  "heuristic_vs_hand_reconciliation": {
+    "total_core_lines": 75,
+    "heuristic_misclassification_fixed": "dynamics.py:425 (slot_target[m] = bank_scale * target / max(abs(target), 1e-300)) was misclassified as 'amplitude-only (|z|)' by the Round-1 regex heuristic because of the 'abs(' substring; hand audit reclassifies it as complex bell-target computation (phase-carrying target written into bank_state). Four alias lines (organism.py:2206, 3300, 3319, 3534) previously labeled 'inspect/other' are resolved via alias-following to their exact phase-reading or phase-preserving consumers."
+  },
+  "core_consumer_groups": [
+    {
+      "group": "Active downstream onset read (_gain_onset -> _read_bells)",
+      "files_lines": ["organism.py:3368"],
+      "line_count": 1,
+      "aliases_followed": "amp = np.abs(sub.bank_state[0]) passed into _read_bells(amp); with read_phase=False and phase_bells=None, _read_bells never touches sub.bank_state.",
+      "classification": "AMPLITUDE-ONLY (|z|)",
+      "gating_flag": "context_mode='gain'",
+      "active_in_standing_partB": true
+    },
+    {
+      "group": "Active write-gate fast-bell read (_fast_strikes)",
+      "files_lines": ["organism.py:2231"],
+      "line_count": 1,
+      "aliases_followed": "amp = np.abs(sub.bank_state[0]); nb halved only if phase_bells is not None.",
+      "classification": "AMPLITUDE-ONLY (|z|)",
+      "gating_flag": "write_gate='bells'",
+      "active_in_standing_partB": true
+    },
+    {
+      "group": "Active lit-gated channel target & complex bank update (_steps)",
+      "files_lines": [
+        "dynamics.py:390", "dynamics.py:425", "dynamics.py:435", "dynamics.py:436", "dynamics.py:453"
+      ],
+      "line_count": 5,
+      "aliases_followed": "target = slot_target[m]; zq = bank_state[b, q]; zq = zq + dt*(g*(target - zq) - rate*zq) + sd*noise. Phase is written into complex zq; intra-strike growth of |zq| depends on alignment between zq and target across consecutive steps.",
+      "classification": "COMPLEX BELL-TARGET / STATE UPDATE",
+      "gating_flag": "bank_channel > 0.0 (bank_source='slots')",
+      "active_in_standing_partB": true
+    },
+    {
+      "group": "Active plumbing, signatures, shape checks, initialization & storage",
+      "files_lines": [
+        "dynamics.py:276", "dynamics.py:376", "dynamics.py:1143", "dynamics.py:1233",
+        "dynamics.py:1432", "dynamics.py:1434", "dynamics.py:1446", "dynamics.py:1509",
+        "dynamics.py:1558", "dynamics.py:1580", "dynamics.py:1608",
+        "organism.py:2197", "organism.py:2869", "substrate.py:84"
+      ],
+      "line_count": 14,
+      "aliases_followed": "Array passing, shape inspection, zero initialization, and writing updated bank_state back to substrate.",
+      "classification": "PLUMBING / STATE-STORAGE (NO PHASE READ)",
+      "gating_flag": "bank > 0",
+      "active_in_standing_partB": true
+    },
+    {
+      "group": "Inactive linear-drive bank_in path (_steps elif)",
+      "files_lines": ["dynamics.py:463", "dynamics.py:471"],
+      "line_count": 2,
+      "aliases_followed": "Additive linear drive acc from bank_in; unreachable when bank_channel > 0.0 (bank_source='slots').",
+      "classification": "COMPLEX BANK UPDATE (INACTIVE)",
+      "gating_flag": "bank_channel == 0.0 (bank_source != 'slots')",
+      "active_in_standing_partB": false
+    },
+    {
+      "group": "Inactive Stage-2 linear drive context_in & bank_mean adaptation",
+      "files_lines": [
+        "dynamics.py:278", "dynamics.py:585", "dynamics.py:707", "dynamics.py:763",
+        "dynamics.py:1099", "dynamics.py:1507", "dynamics.py:1508", "dynamics.py:1583",
+        "organism.py:1909", "organism.py:3241"
+      ],
+      "line_count": 10,
+      "aliases_followed": "context_length forced to 0.0 in context_mode='gain' (organism.py:1917) -> use_context=False in dynamics.py:1482; _context_now_vector (3241) called only when not gain.",
+      "classification": "PHASE-SENSITIVE (STAGE-2 LINEAR DRIVE; OFF)",
+      "gating_flag": "context_mode='drive' (context_length > 0)",
+      "active_in_standing_partB": false
+    },
+    {
+      "group": "Inactive reduced-sparse closed-form quiet bells",
+      "files_lines": [
+        "dynamics.py:1518", "dynamics.py:1519", "dynamics.py:1594", "dynamics.py:1607"
+      ],
+      "line_count": 4,
+      "aliases_followed": "all_bells = bank_state alias; shrinks quiet bells by a^n (with bank_rot if bell_omega set) and adds isotropic noise.",
+      "classification": "CLOSED-FORM BANK DECAY / STORAGE (OFF)",
+      "gating_flag": "sparse=True and sparse_noise='reduced'",
+      "active_in_standing_partB": false
+    },
+    {
+      "group": "Inactive phase-reading consumers (read_phase, phase_bells, gate_phase) — alias-followed",
+      "files_lines": [
+        "organism.py:2206", "organism.py:3300", "organism.py:3319"
+      ],
+      "line_count": 3,
+      "aliases_followed": "L2206 z=sub.bank_state[0] -> L2208 np.angle(z[:R])-np.angle(z[R:2R]) (gate_phase); L3300 z=sub.bank_state[0] -> L3302 z/mag (read_phase); L3319 z=sub.bank_state[0].reshape(...)[:,1,:] -> L3323 z/mag (phase_bells).",
+      "classification": "PHASE-SENSITIVE (OPT-IN PHASE FEATURE; OFF)",
+      "gating_flag": "gate_phase=True / read_phase=True / phase_bells is not None",
+      "active_in_standing_partB": false
+    },
+    {
+      "group": "Inactive onset phase rotations (phase_tick, phase_bells)",
+      "files_lines": ["organism.py:3362", "organism.py:3367"],
+      "line_count": 2,
+      "aliases_followed": "Multiplies sub.bank_state by complex unit phase turn exp(i * tick/pb) at cue onset.",
+      "classification": "COMPLEX PHASE ROTATION (OPT-IN; OFF)",
+      "gating_flag": "phase_tick is not None / phase_bells is not None",
+      "active_in_standing_partB": false
+    },
+    {
+      "group": "Inactive phase-bell & additive-strike config/validation/flag lines",
+      "files_lines": [
+        "dynamics.py:282", "dynamics.py:310", "dynamics.py:437", "dynamics.py:441",
+        "dynamics.py:1462", "dynamics.py:1588",
+        "organism.py:1373", "organism.py:1374", "organism.py:1461", "organism.py:1462",
+        "organism.py:1566", "organism.py:1567", "organism.py:1568", "organism.py:1569",
+        "organism.py:1570", "organism.py:1572", "organism.py:1573", "organism.py:1574",
+        "organism.py:1858", "organism.py:2233", "organism.py:2841", "organism.py:2865",
+        "organism.py:3290", "organism.py:3299", "organism.py:3306", "organism.py:3332",
+        "organism.py:3333", "organism.py:3363", "organism.py:3364"
+      ],
+      "line_count": 29,
+      "aliases_followed": "Flags, docstrings, __init__ validation, and branch guards for bank_add, read_phase, phase_bells.",
+      "classification": "OPT-IN FLAG / GUARD / DOC (OFF)",
+      "gating_flag": "bank_strike='add' / read_phase / phase_bells",
+      "active_in_standing_partB": false
+    },
+    {
+      "group": "Inactive optional scaffolds (claim_bells, awaken)",
+      "files_lines": [
+        "organism.py:3503", "organism.py:3525", "organism.py:3534", "organism.py:3536"
+      ],
+      "line_count": 4,
+      "aliases_followed": "L3503 _claim_strike reads np.abs(sub.bank_state[0]) (amplitude-only; claim_bells=0.0). L3525/3534/3536 _awaken_owners reads np.abs and updates z preserving z/|z| (awaken=0.0).",
+      "classification": "AMPLITUDE-ONLY / PHASE-PRESERVING SCAFFOLD (OFF)",
+      "gating_flag": "claim_bells > 0.0 / awaken > 0.0",
+      "active_in_standing_partB": false
+    }
+  ],
+  "out_of_core_consumers": [
+    {
+      "file": "studies/d1213_law/run_probe.py",
+      "lines": [50, 52],
+      "function": "onset_reading(org)",
+      "classification": "AMPLITUDE-ONLY (|z|)",
+      "detail": "Calls org._read_bells(np.abs(sub.bank_state[0])) and casts to float32 for trace logging (read-only)."
+    },
+    {
+      "file": "studies/d1213_law/run_probe.py",
+      "lines": [151, 156, 180],
+      "function": "evaluate_copy (normal & shuffled)",
+      "classification": "PHASE-PRESERVING COPY / SWAP",
+      "detail": "Saves full complex ev.substrate.bank_state.copy() before each target onset and swaps it verbatim in the shuffled null."
+    },
+    {
+      "file": "studies/d1213_law/run_probe.py",
+      "lines": [182, 184],
+      "function": "evaluate_copy (frozen null)",
+      "classification": "PHASE-SENSITIVE COMPLEX MEAN (NULL HARNESS)",
+      "detail": "mean_state = np.mean(np.array(before), axis=0) computes the COMPLEX mean across eval trials before _gain_onset takes np.abs(mean_state). Phase-constant arms (power_ceiling, arg=0) retain larger |mean_state| than phase-varying arms (monopole, unit0_phasor), though frozen injects the same constant state on every trial (chance accuracy)."
+    },
+    {
+      "file": "studies/d1215_k32/run_probe.py",
+      "lines": [115, 120, 142, 144],
+      "function": "main -> evaluate (K=32 guard harness)",
+      "classification": "PHASE-PRESERVING COPY/SWAP + COMPLEX-MEAN FROZEN NULL",
+      "detail": "Identical save/shuffle/complex-mean frozen pattern to d1213_law/run_probe.py."
+    },
+    {
+      "file": "studies/d1215_homeostasis/read_cert.py",
+      "lines": [135, 137, 141, 143],
+      "function": "certify",
+      "classification": "NO DIRECT bank_state READ (INDIRECT AMPLITUDE-ONLY)",
+      "detail": "Never touches bank_state directly; invokes rp.onset_reading(ev) (L141) and ev.respond(...) (L135, 137, 143)."
+    },
+    {
+      "file": "studies/ (other historical study scripts)",
+      "lines": [],
+      "function": "d315/d317/d318/d337/d348/d378/d1225 scripts",
+      "classification": "HISTORICAL DIAGNOSTIC / ABLATION HARNESSES (NOT IN PART B)",
+      "detail": "Diagnostic scripts saving bank_state snapshots, testing d348_transfer amplitude-reset preserving z/|z| (trace_ablate.py:64-65), hashing bank_state (d1225_replay/replay.py:54), and d378_long phase-bank prototypes. None are invoked by the Part B runner."
+    }
+  ],
+  "core_line_count_check": 75
+}

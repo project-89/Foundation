@@ -1,0 +1,739 @@
+{
+  "generated_utc": "2026-11-26T01:40:15Z",
+  "total_seconds": 13.2,
+  "epistemic_inventory": {
+    "part_a_dev_rescue_present": true,
+    "part_a_repairs_1_to_6_complete": true,
+    "part_a_round2_cleanups_1_to_8_complete": true,
+    "passive_census_present": true,
+    "part_b_fresh_seeds_present": false,
+    "prereg_lock_json_present": false,
+    "pacemaker_join_empirical_runs_present": false,
+    "read_cert_dev_dryrun_present": true,
+    "read_cert_confirmatory_runs_present": false,
+    "converged_32back_rescue_present": false,
+    "promotion_blocker": "Part B fresh-seed paired runs, PREREG_LOCK.json, and empirical Pacemaker join runs DO NOT EXIST on disk. Only Part A dev archive (Repairs 1-6 + Round-2 Cleanups 1-8 + C1-C6 + pre-lock dev diagnostics) and passive post-hoc census exist."
+  },
+  "git_repos": {
+    "foundation-lean-integrate2": {
+      "repo": "/Users/parzival/workspace/foundation-lean-integrate2",
+      "head": "bf889d76d5149e9a8af50721e881bdcf5df4b41f",
+      "head_short": "bf889d76d",
+      "head_subject": "organism: promote d396 SU(2) shared-twin v2.4-sym & Option 4(b) (DESIGN 11.366, Opus 5.5 PASS)",
+      "status_short": [],
+      "tracked_clean": true
+    },
+    "foundation-organism": {
+      "repo": "/Users/parzival/workspace/foundation-organism",
+      "head": "bf889d76d5149e9a8af50721e881bdcf5df4b41f",
+      "head_short": "bf889d76d",
+      "head_subject": "organism: promote d396 SU(2) shared-twin v2.4-sym & Option 4(b) (DESIGN 11.366, Opus 5.5 PASS)",
+      "status_short": [
+        "?? experiments/lm_core/organism/studies/d334_k16/probe/inuse.pid"
+      ],
+      "tracked_clean": true
+    }
+  },
+  "archived_bit_identity_np_array_equal": {
+    "unmodified_vs_monopole_pkl_sha_equal": true,
+    "unmodified_vs_monopole_trace_sha_equal": true,
+    "unmodified_vs_monopole_pkl": {
+      "all_equal": true,
+      "fields": {
+        "body.C": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            384,
+            384
+          ]
+        },
+        "substrate.state": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            1,
+            384
+          ]
+        },
+        "substrate.bank_state": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            1,
+            768
+          ]
+        },
+        "substrate.amp_mean": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            768
+          ]
+        },
+        "substrate.bank_resource": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            128
+          ]
+        },
+        "body.ctx_w": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            128,
+            768
+          ]
+        },
+        "body.key_weight": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            256
+          ]
+        },
+        "filing.in_use": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            128
+          ]
+        },
+        "filing.presentations": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            128
+          ]
+        },
+        "filing.stats": {
+          "equal": true
+        },
+        "substrate.elapsed": {
+          "equal": true
+        }
+      }
+    },
+    "unmodified_vs_monopole_trace_all_equal": true,
+    "unmodified_vs_monopole_trace_fields": {
+      "eval_match": true,
+      "eval_reading": true,
+      "eval_rows": true,
+      "pres": true,
+      "train_match": true,
+      "train_reading": true,
+      "train_roles": true,
+      "train_tgt": true
+    },
+    "power_ceiling_live_bank_diff": 21.98156146124593,
+    "unit0_phasor_live_bank_diff": 18.016081751387144,
+    "power_ceiling_all_equal_to_unmodified": false,
+    "unit0_phasor_all_equal_to_unmodified": false
+  },
+  "live_v1_head_parity_fcxp0ksl": {
+    "config_tag": "FCXP0KSL_standing_11_263",
+    "seed": 105,
+    "n_trials": 6,
+    "seconds": 12.98,
+    "unmodified_vs_monopole_all_equal": true,
+    "unmodified_vs_monopole_outcomes_equal": true,
+    "unmodified_vs_monopole_pickle_sha_equal": true,
+    "unmodified_vs_monopole_fields": {
+      "body.C": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "substrate.state": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          1,
+          256
+        ]
+      },
+      "substrate.bank_state": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          1,
+          384
+        ]
+      },
+      "substrate.amp_mean": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          384
+        ]
+      },
+      "substrate.bank_resource": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          64
+        ]
+      },
+      "body.ctx_w": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          64,
+          384
+        ]
+      },
+      "body.key_weight": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          128
+        ]
+      },
+      "filing.in_use": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          64
+        ]
+      },
+      "filing.presentations": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          64
+        ]
+      },
+      "filing.stats": {
+        "equal": true
+      },
+      "substrate.elapsed": {
+        "equal": true
+      }
+    },
+    "unit0_phasor_live_bank_diff": 4.979676559574605,
+    "power_ceiling_live_bank_diff": 6.867889364686441
+  },
+  "a2_real_pacemaker_smoke_72_trials": {
+    "n_trials": 72,
+    "seed": 105,
+    "config_keys": {
+      "pacemaker": 64,
+      "cycle": "exact",
+      "one_turn": true,
+      "write_keys": "none"
+    },
+    "seconds": 32.95,
+    "pacemaker_telemetry": {
+      "units": 64,
+      "noise": true,
+      "cycle_steps_nominal": 3500,
+      "cycles_completed": 72,
+      "cut": 0,
+      "floored": 0,
+      "held": {},
+      "phase_final": 0.0007363976113046178,
+      "zr_norm_mean": 0.9307393767596189,
+      "window_counts": {
+        "gap": 72,
+        "race": 72,
+        "race, recorded end": 72,
+        "tune": 72,
+        "recall": 72,
+        "recall, recorded end": 72,
+        "learn": 140,
+        "learn, recorded end": 140,
+        "cycle": 72,
+        "gap, extra": 2,
+        "race, extra": 2,
+        "race, extra, recorded end": 2,
+        "fill": 2,
+        "fill, recorded end": 2
+      },
+      "window_mean_steps": {
+        "gap": 94.74,
+        "race": 793.74,
+        "race, recorded end": 199.01,
+        "tune": 198.32,
+        "recall": 806.33,
+        "recall, recorded end": 203.93,
+        "learn": 806.56,
+        "learn, recorded end": 200.41,
+        "cycle": 3506.47,
+        "gap, extra": 109.0,
+        "race, extra": 854.0,
+        "race, extra, recorded end": 183.0,
+        "fill": 658.0,
+        "fill, recorded end": 185.0
+      }
+    },
+    "unmodified_vs_monopole_all_equal": true,
+    "unmodified_vs_monopole_outcomes_equal": true,
+    "unmodified_vs_monopole_pickle_sha_equal": true,
+    "unmodified_pickle_sha256": "2ed8a388d64caa9182d585cec3263367d5f5715db86db73d4849106c5e6deca7",
+    "monopole_pickle_sha256": "2ed8a388d64caa9182d585cec3263367d5f5715db86db73d4849106c5e6deca7",
+    "unmodified_vs_monopole_fields": {
+      "body.C": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          256,
+          256
+        ]
+      },
+      "substrate.state": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          1,
+          256
+        ]
+      },
+      "substrate.bank_state": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          1,
+          384
+        ]
+      },
+      "substrate.amp_mean": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          384
+        ]
+      },
+      "substrate.bank_resource": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          64
+        ]
+      },
+      "body.ctx_w": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          64,
+          384
+        ]
+      },
+      "body.key_weight": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          128
+        ]
+      },
+      "filing.in_use": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          64
+        ]
+      },
+      "filing.presentations": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          64
+        ]
+      },
+      "filing.stats": {
+        "equal": true
+      },
+      "substrate.elapsed": {
+        "equal": true
+      },
+      "pacemaker.zr": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          64
+        ]
+      },
+      "pacemaker.zi": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "shape": [
+          64
+        ]
+      },
+      "pacemaker.phase": {
+        "equal": true,
+        "a": 0.0007363976113046178,
+        "b": 0.0007363976113046178
+      },
+      "pacemaker.position": {
+        "equal": true,
+        "a": 6,
+        "b": 6
+      },
+      "pacemaker.cycles": {
+        "equal": true,
+        "a": 72,
+        "b": 72
+      },
+      "pacemaker.cut": {
+        "equal": true,
+        "a": 0,
+        "b": 0
+      },
+      "pacemaker.floored": {
+        "equal": true,
+        "a": 0,
+        "b": 0
+      },
+      "pacemaker.held": {
+        "equal": true,
+        "a": {},
+        "b": {}
+      },
+      "pacemaker._lengths": {
+        "equal": true
+      },
+      "pacemaker._row": {
+        "equal": true,
+        "a": 50,
+        "b": 50
+      }
+    },
+    "unit0_phasor_live_bank_diff": 11.74977860502783,
+    "power_ceiling_live_bank_diff": 22.89245793334919,
+    "unit0_phasor_pacemaker_zr_equal": true,
+    "unit0_phasor_pacemaker_cycles": 72
+  },
+  "gate_reconciliation": {
+    "inventory": {
+      "monopole": [
+        "controls_101.json",
+        "controls_102.json",
+        "controls_103.json",
+        "controls_104.json",
+        "life_101.json",
+        "life_102.json",
+        "life_103.json",
+        "life_104.json"
+      ],
+      "power_ceiling": [
+        "controls_101.json",
+        "controls_102.json",
+        "controls_103.json",
+        "controls_104.json",
+        "life_101.json",
+        "life_102.json",
+        "life_103.json",
+        "life_104.json"
+      ],
+      "unit0_phasor": [
+        "controls_101.json",
+        "controls_102.json",
+        "controls_103.json",
+        "controls_104.json",
+        "life_101.json",
+        "life_102.json",
+        "life_103.json",
+        "life_104.json"
+      ]
+    },
+    "monopole_live_seeds": [
+      101,
+      102,
+      103,
+      104
+    ],
+    "monopole_missing_live_seeds_using_d1244_ref": [],
+    "d1244_all4_match": {
+      "controls_101": {
+        "exact_field_match": true,
+        "config_equal": true,
+        "cues_per_cue_eval_reps_match": true,
+        "diffs": []
+      },
+      "life_101": {
+        "exact_field_match": true,
+        "config_equal": true,
+        "cues_per_cue_eval_reps_match": true,
+        "diffs": []
+      },
+      "controls_102": {
+        "exact_field_match": true,
+        "config_equal": true,
+        "cues_per_cue_eval_reps_match": true,
+        "diffs": []
+      },
+      "life_102": {
+        "exact_field_match": true,
+        "config_equal": true,
+        "cues_per_cue_eval_reps_match": true,
+        "diffs": []
+      },
+      "controls_103": {
+        "exact_field_match": true,
+        "config_equal": true,
+        "cues_per_cue_eval_reps_match": true,
+        "diffs": []
+      },
+      "life_103": {
+        "exact_field_match": true,
+        "config_equal": true,
+        "cues_per_cue_eval_reps_match": true,
+        "diffs": []
+      },
+      "controls_104": {
+        "exact_field_match": true,
+        "config_equal": true,
+        "cues_per_cue_eval_reps_match": true,
+        "diffs": []
+      },
+      "life_104": {
+        "exact_field_match": true,
+        "config_equal": true,
+        "cues_per_cue_eval_reps_match": true,
+        "diffs": []
+      }
+    },
+    "all_d1244_seeds_exact_match": true,
+    "d1244_ref_files": {
+      "d1244/gate_l/FCXP0KSL_R64_W64_controls_101.json": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_controls_101.json",
+        "bytes": 2057,
+        "mtime_utc": "2026-11-13T12:05:29Z",
+        "sha256": "71633fdba8baf08fc8514d403af01ce262a86fc248e163973952343c49011808"
+      },
+      "d1244/gate_l/FCXP0KSL_R64_W64_life_101.json": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_life_101.json",
+        "bytes": 3821,
+        "mtime_utc": "2026-11-13T12:08:51Z",
+        "sha256": "d65970e1c51a814769e51cd240094d34ee5e425d858756dd704c5455556dfcba"
+      },
+      "d1244/gate_l/FCXP0KSL_R64_W64_controls_102.json": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_controls_102.json",
+        "bytes": 2073,
+        "mtime_utc": "2026-11-13T12:05:31Z",
+        "sha256": "2ace4c2d4d37f123adb831d569843d9af80efd966be4c5f04f4eb6e4a37681cf"
+      },
+      "d1244/gate_l/FCXP0KSL_R64_W64_life_102.json": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_life_102.json",
+        "bytes": 3709,
+        "mtime_utc": "2026-11-13T12:08:52Z",
+        "sha256": "ec6e70069f50182c11a364bb037b56c6e91c242a7238174b95b3f49c2f36d7e6"
+      },
+      "d1244/gate_l/FCXP0KSL_R64_W64_controls_103.json": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_controls_103.json",
+        "bytes": 2074,
+        "mtime_utc": "2026-11-13T12:06:28Z",
+        "sha256": "34e4d6bebf6a19c50e890f806573c262cc1d56da9d0bb9948b5ceab0c9fd0fb9"
+      },
+      "d1244/gate_l/FCXP0KSL_R64_W64_life_103.json": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_life_103.json",
+        "bytes": 3670,
+        "mtime_utc": "2026-11-13T12:11:13Z",
+        "sha256": "8190429757cb1e9eb61e7b3f5f60a495a627f70d3d8fd419e64f85f7d4f3f985"
+      },
+      "d1244/gate_l/FCXP0KSL_R64_W64_controls_104.json": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_controls_104.json",
+        "bytes": 2073,
+        "mtime_utc": "2026-11-13T12:06:29Z",
+        "sha256": "4a210ede2488ef1f65c2523f78f724275cf2b5f753e785360325d61cfba65bae"
+      },
+      "d1244/gate_l/FCXP0KSL_R64_W64_life_104.json": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_life_104.json",
+        "bytes": 3678,
+        "mtime_utc": "2026-11-13T12:11:15Z",
+        "sha256": "a35c5290b9de9519a8b8431f70d473b6645eb02752204d783d1b0d8473252aaa"
+      }
+    },
+    "all_configs_match_fcxp0ksl_ref": true,
+    "config_mismatches": [],
+    "all_mode_fields_match_dir": true,
+    "arm_identity_note": "Arm identity is recorded in top-level JSON field 'mode' and filename/directory path; 'config' holds the shared FCXP0KSL dict (no 'bank_target' key yet in Part A).",
+    "pacemaker_enabled_in_gate_runs": false,
+    "write_keys_setting": "none"
+  },
+  "kg16_reconciliation": {
+    "live_runs": {
+      "monopole": {
+        "json_eval_target": 0.6640625,
+        "trace_rows_eval_target": 0.6640625,
+        "eval_rows_match_json": true,
+        "by_combo_match_rows": true,
+        "saved_metrics_match_recomputed": true,
+        "write_keys": "none",
+        "pacemaker": null,
+        "n_eval_rows": 384
+      },
+      "power_ceiling": {
+        "json_eval_target": 0.6666666666666666,
+        "trace_rows_eval_target": 0.6666666666666666,
+        "eval_rows_match_json": true,
+        "by_combo_match_rows": true,
+        "saved_metrics_match_recomputed": true,
+        "write_keys": "none",
+        "pacemaker": null,
+        "n_eval_rows": 384
+      },
+      "unit0_phasor": {
+        "json_eval_target": 0.703125,
+        "trace_rows_eval_target": 0.703125,
+        "eval_rows_match_json": true,
+        "by_combo_match_rows": true,
+        "saved_metrics_match_recomputed": true,
+        "write_keys": "none",
+        "pacemaker": null,
+        "n_eval_rows": 384
+      }
+    },
+    "a3_monopole_vs_d1233": {
+      "eval_target_new": 0.6640625,
+      "eval_target_d1233": 0.6640625,
+      "eval_target_equal": true,
+      "by_combo_equal": true,
+      "train_curve_equal": true,
+      "training_dict_equal": true,
+      "in_use_equal": true,
+      "pres_array_equal": true,
+      "ck48_rows_eq_eval_rows": true,
+      "ck48_reading_eq_eval_reading": true,
+      "train_reading_equal": true,
+      "final_pkl_all_equal": true,
+      "final_pkl_fields": {
+        "body.C": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            384,
+            384
+          ]
+        },
+        "substrate.state": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            1,
+            384
+          ]
+        },
+        "substrate.bank_state": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            1,
+            768
+          ]
+        },
+        "substrate.amp_mean": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            768
+          ]
+        },
+        "substrate.bank_resource": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            128
+          ]
+        },
+        "body.ctx_w": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            128,
+            768
+          ]
+        },
+        "body.key_weight": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            256
+          ]
+        },
+        "filing.in_use": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            128
+          ]
+        },
+        "filing.presentations": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "shape": [
+            128
+          ]
+        },
+        "filing.stats": {
+          "equal": true
+        },
+        "substrate.elapsed": {
+          "equal": true
+        }
+      },
+      "context_metrics_equal": true
+    },
+    "d1233_ref_files": {
+      "d1233/runs/KG16_106_t0.json": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KG16_106_t0.json",
+        "bytes": 5881,
+        "mtime_utc": "2026-11-11T06:32:18Z",
+        "sha256": "b3b4ec05779a09f707a8e5a949799f6f4ceb965913bcb9fdc372a11f8868c93e"
+      },
+      "d1233/runs/KG16_106_t0.final.pkl": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KG16_106_t0.final.pkl",
+        "bytes": 18029381,
+        "mtime_utc": "2026-11-11T06:17:39Z",
+        "sha256": "9c4bb16046ce014bd76b579cae5ce8a1153967292696af9d7d96c20b7d461f93"
+      },
+      "d1233/runs/KG16_106_t0.json.trace.npz": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KG16_106_t0.json.trace.npz",
+        "bytes": 413838,
+        "mtime_utc": "2026-11-11T06:32:18Z",
+        "sha256": "a946d77adde994c1fe03f1a554741323b3b22e7ee82151d5a5c8cb398b3cb53b"
+      },
+      "d1233/runs/KG16_106_t0.json.law.json": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KG16_106_t0.json.law.json",
+        "bytes": 4767,
+        "mtime_utc": "2026-11-11T06:32:18Z",
+        "sha256": "121b9bf26c39e2ea5f9119cfa4850f7baafdf32f76ae3e52060865581bc23d18"
+      },
+      "d1233/runs/KG16_106_t0.log": {
+        "path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KG16_106_t0.log",
+        "bytes": 358,
+        "mtime_utc": "2026-11-11T06:32:18Z",
+        "sha256": "6129f76a84dcf67cd9a8bcbb35649fdbcc0b6954f8f992a1ab156176c2c85530"
+      }
+    }
+  },
+  "r2_cleanups_summary": {
+    "kg16_192B_diff_count": 13,
+    "kg16_192B_byte_delta": 192,
+    "a12_own_controls_dead_bell_r15": 5,
+    "a12_own_controls_scrambled_r15": 5,
+    "r6_cues_per_cue_eval_reps_match": true,
+    "a6_hand_core_lines_checked": 75,
+    "s4_d32_ctx_band_rate": 0.02885
+  },
+  "freshness_audit_v2_summary": {
+    "text_files_scanned": 791472,
+    "json_files_with_seed_key_parsed": 13902,
+    "json_parse_errors": 0,
+    "nonhex_external_name_hits": 0,
+    "recursive_json_seed_hits_total": 16,
+    "range_sweep_hits_total": 71,
+    "blocks_audited": [
+      "2501-2516",
+      "2601-2616",
+      "2701-2708",
+      "2801-2824"
+    ],
+    "freshness_audit_v2_json_sha256": "6fc56ebf53c48b67d9bdf9af8b5f0ad6794fbd80649b5c4897ee460d13ed32a2",
+    "freshness_audit_v2_log_sha256": "319674a38d411f4d04eba498e88fd528d779b464f60d6e0d831131e9392f2608"
+  }
+}

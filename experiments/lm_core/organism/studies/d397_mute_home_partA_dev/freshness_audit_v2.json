@@ -1,0 +1,1560 @@
+{
+  "generated_utc": "2026-11-26T01:22:08Z",
+  "elapsed_seconds": 637.81,
+  "roots": [
+    "/Users/parzival/workspace/foundation-runs",
+    "/Users/parzival/workspace/foundation-scratch",
+    "/Users/parzival/workspace/foundation-lean-integrate2",
+    "/Users/parzival/workspace/foundation-organism"
+  ],
+  "blocks_searched": {
+    "2501-2516": [
+      2501,
+      2516
+    ],
+    "2601-2616": [
+      2601,
+      2616
+    ],
+    "2701-2708": [
+      2701,
+      2708
+    ],
+    "2801-2824": [
+      2801,
+      2824
+    ]
+  },
+  "skipped_dirs": [
+    ".git",
+    ".lake",
+    ".numba_cache",
+    "__pycache__",
+    "node_modules",
+    "numba_cache"
+  ],
+  "skipped_exts": [
+    ".dylib",
+    ".gz",
+    ".ilean",
+    ".jpg",
+    ".nbc",
+    ".nbi",
+    ".npy",
+    ".npz",
+    ".o",
+    ".olean",
+    ".pdf",
+    ".pkl",
+    ".png",
+    ".pyc",
+    ".so",
+    ".tar",
+    ".zip"
+  ],
+  "text_files_scanned": 791472,
+  "json_files_with_seed_key_parsed": 13902,
+  "json_parse_errors": 0,
+  "name_hits_total": 223,
+  "name_hits_by_category": {
+    "hex_hash_file": 222,
+    "hex_hash_dir": 1
+  },
+  "nonhex_external_name_hits": [],
+  "content_hits_total": 22816,
+  "content_hits_by_category": {
+    "other_external_text_numeric": 2603,
+    "json_non_seed_numeric_or_hex": 7009,
+    "hex_hash_only": 5874,
+    "float_decimal_only": 7194,
+    "historical_program_receipt_or_hash": 106,
+    "design_md_or_law_review_unregistered_draft": 9,
+    "own_partA_or_opus_doc": 21
+  },
+  "content_hits_by_block_and_category": {
+    "2501-2516": {
+      "json_non_seed_numeric_or_hex": 3563,
+      "other_external_text_numeric": 963,
+      "hex_hash_only": 1708,
+      "float_decimal_only": 2140,
+      "historical_program_receipt_or_hash": 51,
+      "design_md_or_law_review_unregistered_draft": 9,
+      "own_partA_or_opus_doc": 17
+    },
+    "2601-2616": {
+      "json_non_seed_numeric_or_hex": 1647,
+      "other_external_text_numeric": 734,
+      "hex_hash_only": 1505,
+      "float_decimal_only": 3257,
+      "historical_program_receipt_or_hash": 72,
+      "own_partA_or_opus_doc": 13,
+      "design_md_or_law_review_unregistered_draft": 8
+    },
+    "2701-2708": {
+      "json_non_seed_numeric_or_hex": 1002,
+      "other_external_text_numeric": 573,
+      "hex_hash_only": 1112,
+      "float_decimal_only": 2711,
+      "own_partA_or_opus_doc": 13,
+      "design_md_or_law_review_unregistered_draft": 8
+    },
+    "2801-2824": {
+      "other_external_text_numeric": 1073,
+      "json_non_seed_numeric_or_hex": 3148,
+      "hex_hash_only": 2791,
+      "float_decimal_only": 3887,
+      "historical_program_receipt_or_hash": 17,
+      "own_partA_or_opus_doc": 12,
+      "design_md_or_law_review_unregistered_draft": 8
+    }
+  },
+  "recursive_json_seed_hits_count": 16,
+  "recursive_json_seed_hits": [
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-ff1cde644/experiments/ep_vehicle/basin_credit_results_full.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.T0_converged_floor.settle_steps[3]",
+          "value": 2609,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 1
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-ff1cde644/experiments/ep_vehicle/basin_credit_results_smoke.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.T0_converged_floor.settle_steps[3]",
+          "value": 2609,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 1
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-ff1cde644/experiments/ep_vehicle/bridge_test_results.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.settle_steps[3]",
+          "value": 2609,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 1
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-ff1cde644/experiments/ep_vehicle/critical_carry_smoke.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.ep.recert.n_star_recert",
+          "value": 2608,
+          "block": "2601-2616"
+        },
+        {
+          "key_path": "per_seed.42.ep.recert.raised_depth_to",
+          "value": 2608,
+          "block": "2601-2616"
+        },
+        {
+          "key_path": "per_seed.42.ep.n_star_final",
+          "value": 2608,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 3
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/trace-d319/experiments/ep_vehicle/basin_credit_results_full.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.T0_converged_floor.settle_steps[3]",
+          "value": 2609,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 1
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/trace-d319/experiments/ep_vehicle/basin_credit_results_smoke.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.T0_converged_floor.settle_steps[3]",
+          "value": 2609,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 1
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/trace-d319/experiments/ep_vehicle/bridge_test_results.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.settle_steps[3]",
+          "value": 2609,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 1
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/trace-d319/experiments/ep_vehicle/critical_carry_smoke.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.ep.recert.n_star_recert",
+          "value": 2608,
+          "block": "2601-2616"
+        },
+        {
+          "key_path": "per_seed.42.ep.recert.raised_depth_to",
+          "value": 2608,
+          "block": "2601-2616"
+        },
+        {
+          "key_path": "per_seed.42.ep.n_star_final",
+          "value": 2608,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 3
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/ep_vehicle/basin_credit_results_full.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.T0_converged_floor.settle_steps[3]",
+          "value": 2609,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 1
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/ep_vehicle/basin_credit_results_smoke.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.T0_converged_floor.settle_steps[3]",
+          "value": 2609,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 1
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/ep_vehicle/bridge_test_results.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.settle_steps[3]",
+          "value": 2609,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 1
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/ep_vehicle/critical_carry_smoke.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.ep.recert.n_star_recert",
+          "value": 2608,
+          "block": "2601-2616"
+        },
+        {
+          "key_path": "per_seed.42.ep.recert.raised_depth_to",
+          "value": 2608,
+          "block": "2601-2616"
+        },
+        {
+          "key_path": "per_seed.42.ep.n_star_final",
+          "value": 2608,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 3
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-organism/experiments/ep_vehicle/basin_credit_results_full.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.T0_converged_floor.settle_steps[3]",
+          "value": 2609,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 1
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-organism/experiments/ep_vehicle/basin_credit_results_smoke.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.T0_converged_floor.settle_steps[3]",
+          "value": 2609,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 1
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-organism/experiments/ep_vehicle/bridge_test_results.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.settle_steps[3]",
+          "value": 2609,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 1
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-organism/experiments/ep_vehicle/critical_carry_smoke.json",
+      "hits": [
+        {
+          "key_path": "per_seed.42.ep.recert.n_star_recert",
+          "value": 2608,
+          "block": "2601-2616"
+        },
+        {
+          "key_path": "per_seed.42.ep.recert.raised_depth_to",
+          "value": 2608,
+          "block": "2601-2616"
+        },
+        {
+          "key_path": "per_seed.42.ep.n_star_final",
+          "value": 2608,
+          "block": "2601-2616"
+        }
+      ],
+      "n_hits": 3
+    }
+  ],
+  "range_sweep_hits_count": 71,
+  "range_sweep_hits": [
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/research_2026-11-12/npd_lean/s2_learning_and_depth.py",
+      "line": 69,
+      "expr": "range(0, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "for step in range(0, 20001):"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/research_2026-11-12/vortex_literature/clr_bond_threshold.py",
+      "line": 48,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "Kgrid = [i * 0.001 for i in range(1, 20001)]"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/research_2026-11-22/review353/posthoc_353.py",
+      "line": 89,
+      "expr": "range(0, 4096, 256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "print(\"   %s  %s\" % (n, \" \".join(\"%.2f\" % c[i:i + 256].mean() for i in range(0, 4096, 256))))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/research_2026-11-23/review355/scratch/recompute2.py",
+      "line": 33,
+      "expr": "range(0,4096,256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "return [sum(c[i:i+256])/256 for i in range(0,4096,256)]"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/research_2026-11-23/review355/scratch/s5_arrival.py",
+      "line": 17,
+      "expr": "range(0,4096,256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "b=np.array([tc[i:i+256].mean() for i in range(0,4096,256)])"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/research_2026-11-23/review355/scratch/s5_arrival.py",
+      "line": 19,
+      "expr": "range(0,4096,256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "b6=np.array([tc[i:i+256][keep[i:i+256]].mean() for i in range(0,4096,256)])"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-0b91bec49/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-2573cde09/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-34fa339d1/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-3be1b12bb/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-3df05a039/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-4023d24bb/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-45654cdfa/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-45f8723b3/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-48957fc51/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-49002eb17/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-4d4a32cce/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-4f76e7088/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-4f76e7088/experiments/lm_core/organism/studies/d1352_first_look/read/posthoc_353.py",
+      "line": 89,
+      "expr": "range(0, 4096, 256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "print(\"   %s  %s\" % (n, \" \".join(\"%.2f\" % c[i:i + 256].mean() for i in range(0, 4096, 256))))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-4f76e7088/experiments/lm_core/organism/studies/d1354_first_apart/read_1354.py",
+      "line": 112,
+      "expr": "range(0, 4096, 256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "print(f\"   {n} ({a}): \" + \" \".join(f\"{sum(c[i:i + 256]) / 256:.2f}\" for i in range(0, 4096, 256)))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-513706dae/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-5b55b83a2/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-5b9d63d6e/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-5bc943a39/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-6e77ef8ea/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-71b45d85c/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-812f76102/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-835de3246/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-87508495b/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-8dc5534ca/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-90de1d67e/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-91ea04fdd/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-969bc19d3/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-a45831b78-base/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-acc58d48b/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-acc58d48b/experiments/lm_core/organism/studies/d1352_first_look/read/posthoc_353.py",
+      "line": 89,
+      "expr": "range(0, 4096, 256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "print(\"   %s  %s\" % (n, \" \".join(\"%.2f\" % c[i:i + 256].mean() for i in range(0, 4096, 256))))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-acc58d48b/experiments/lm_core/organism/studies/d1354_first_apart/read_1354.py",
+      "line": 112,
+      "expr": "range(0, 4096, 256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "print(f\"   {n} ({a}): \" + \" \".join(f\"{sum(c[i:i + 256]) / 256:.2f}\" for i in range(0, 4096, 256)))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-acc58d48b/experiments/lm_core/organism/studies/d1354_first_apart/read/posthoc_355b.py",
+      "line": 56,
+      "expr": "range(0, 4096, 256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "bl = {n: [float(np.mean(J[n][\"train_curve\"][i:i + 256])) for i in range(0, 4096, 256)] for n in order}"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-b23d552e7/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-b5ebe9c57/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-bd0b9c0ff/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-bff43216f/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-ca88a1aa8/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-d1a9a6d4b/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-d2811dae3/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-d4bb3fbb1/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-d7c904a06/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-d8bfa76f1/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-e26a50dc3/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-e937b5083/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-eb351f6d3/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-f58603522/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-ff1cde644/certs/lt03_decalibration/decalibration_cert.py",
+      "line": 155,
+      "expr": "range(4, 4097)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "violations = [N for N in range(4, 4097) if not c_of_N(N) > N / (N - 1)]"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/run-ff1cde644/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/trace-d319/certs/lt03_decalibration/decalibration_cert.py",
+      "line": 155,
+      "expr": "range(4, 4097)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "violations = [N for N in range(4, 4097) if not c_of_N(N) > N / (N - 1)]"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/trace-d319/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-scratch/review355/scratch/recompute2.py",
+      "line": 33,
+      "expr": "range(0,4096,256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "return [sum(c[i:i+256])/256 for i in range(0,4096,256)]"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-scratch/review355/scratch/s5_arrival.py",
+      "line": 17,
+      "expr": "range(0,4096,256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "b=np.array([tc[i:i+256].mean() for i in range(0,4096,256)])"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-scratch/review355/scratch/s5_arrival.py",
+      "line": 19,
+      "expr": "range(0,4096,256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "b6=np.array([tc[i:i+256][keep[i:i+256]].mean() for i in range(0,4096,256)])"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-scratch/turn_dev/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-lean-integrate2/certs/lt03_decalibration/decalibration_cert.py",
+      "line": 155,
+      "expr": "range(4, 4097)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "violations = [N for N in range(4, 4097) if not c_of_N(N) > N / (N - 1)]"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/studies/d1352_first_look/read/posthoc_353.py",
+      "line": 89,
+      "expr": "range(0, 4096, 256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "print(\"   %s  %s\" % (n, \" \".join(\"%.2f\" % c[i:i + 256].mean() for i in range(0, 4096, 256))))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/studies/d1354_first_apart/read_1354.py",
+      "line": 112,
+      "expr": "range(0, 4096, 256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "print(f\"   {n} ({a}): \" + \" \".join(f\"{sum(c[i:i + 256]) / 256:.2f}\" for i in range(0, 4096, 256)))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/studies/d1354_first_apart/read/posthoc_355b.py",
+      "line": 56,
+      "expr": "range(0, 4096, 256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "bl = {n: [float(np.mean(J[n][\"train_curve\"][i:i + 256])) for i in range(0, 4096, 256)] for n in order}"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-organism/certs/lt03_decalibration/decalibration_cert.py",
+      "line": 155,
+      "expr": "range(4, 4097)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "violations = [N for N in range(4, 4097) if not c_of_N(N) > N / (N - 1)]"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-organism/experiments/lm_core/nursery_gate_v0/lean_correspondence/G2_statistics/test_PrototypeCentroidLaw.py",
+      "line": 302,
+      "expr": "range(1, 20001)",
+      "overlap_blocks": [
+        "2501-2516",
+        "2601-2616",
+        "2701-2708",
+        "2801-2824"
+      ],
+      "n_overlap": 64,
+      "text": "ns = list(range(1, 20001))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-organism/experiments/lm_core/organism/studies/d1352_first_look/read/posthoc_353.py",
+      "line": 89,
+      "expr": "range(0, 4096, 256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "print(\"   %s  %s\" % (n, \" \".join(\"%.2f\" % c[i:i + 256].mean() for i in range(0, 4096, 256))))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-organism/experiments/lm_core/organism/studies/d1354_first_apart/read_1354.py",
+      "line": 112,
+      "expr": "range(0, 4096, 256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "print(f\"   {n} ({a}): \" + \" \".join(f\"{sum(c[i:i + 256]) / 256:.2f}\" for i in range(0, 4096, 256)))"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-organism/experiments/lm_core/organism/studies/d1354_first_apart/read/posthoc_355b.py",
+      "line": 56,
+      "expr": "range(0, 4096, 256)",
+      "overlap_blocks": [
+        "2801-2824"
+      ],
+      "n_overlap": 1,
+      "text": "bl = {n: [float(np.mean(J[n][\"train_curve\"][i:i + 256])) for i in range(0, 4096, 256)] for n in order}"
+    }
+  ],
+  "design_draft_unique_hits": {
+    "review.md": {
+      "example_path": "/Users/parzival/workspace/foundation-runs/research_2026-11-21/law/review.md",
+      "lines": [
+        {
+          "line": 50,
+          "matches": [
+            "2501",
+            "2508"
+          ],
+          "text": "| 22 | Seeds 2501-2508 unused | grep of DESIGN through 11.343: none | RIGHT for DESIGN. The d134x folders were not checked (forbidden). 11.3"
+        },
+        {
+          "line": 279,
+          "matches": [
+            "2501",
+            "2508"
+          ],
+          "text": "- **Seeds.** 2501-2508, after a re-check against the d134x registrations. Lever organism, noise path 0, snapshot named"
+        }
+      ]
+    },
+    "DESIGN.md": {
+      "example_path": "/Users/parzival/workspace/foundation-runs/run-4f76e7088/experiments/lm_core/nursery_gate_v0/v15/DESIGN.md",
+      "lines": [
+        {
+          "line": 36963,
+          "matches": [
+            "2501",
+            "2508"
+          ],
+          "text": "Eight seeds never used (2501 to 2508), the lever organism, one path each. Per seed five runs: 32 back and 64 back,"
+        }
+      ]
+    }
+  },
+  "other_external_samples": [
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/d284_driver.log",
+      "line": 45,
+      "matches": [
+        "2816"
+      ],
+      "text": "physical-decoupled-every-fb0-hebb-t50.200.400.400.200.4.200-lr0.1_A96_101: done 9216 trials in 2816s, success 0.391, acc 0.2725694444444445"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/audit/allref-index-objects.tsv",
+      "line": 17,
+      "matches": [
+        "2817"
+      ],
+      "text": "d079f116fba08b1ca6057ad50738219bb9b2c646\td002590072524db9f05639f318db92cd37a7604a\t2817\tCLAIM\tLIVE\toff-main\tprogram/claims/PHY-LEAN-FIRST-MIG"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/formalization/il01_learning_liveness/reviews/EXACT_SOURCE_REVIEW_2026-09-05.md",
+      "line": 54,
+      "matches": [
+        "2803"
+      ],
+      "text": "At line 2803, `export Meta (MetaM)` adds the alias `Lean.MetaM`; it does not"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/formalization/iv04_iv05_bundle/dev-03-iv04-controls.log",
+      "line": 1,
+      "matches": [
+        "2802"
+      ],
+      "text": "\u26a0 [2728/2802] Replayed Foundation.Rung0_Substrate.FinitePushedRateJumpProcess"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/formalization/phase51_infinite_volume/EXACT_SOURCE_REVIEW.md",
+      "line": 356,
+      "matches": [
+        "2601"
+      ],
+      "text": "is explicit again at 2601, not merely inferred from an event's name."
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/formalization/phase51_infinite_volume/invocations/058/raw.log",
+      "line": 610,
+      "matches": [
+        "2701"
+      ],
+      "text": "error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2701:6: Tactic `rewrite` failed: motive is not type correct:"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/formalization/phase51_infinite_volume/invocations/060/raw.log",
+      "line": 621,
+      "matches": [
+        "2801"
+      ],
+      "text": "error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2801:79: Application type mismatch: The argument"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/formalization/phase51_infinite_volume/invocations/061/raw.log",
+      "line": 621,
+      "matches": [
+        "2824"
+      ],
+      "text": "warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2824:0: automatically included section variable(s) unused in theorem `Fo"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/formalization/phase51_infinite_volume/invocations/062/raw.log",
+      "line": 621,
+      "matches": [
+        "2824"
+      ],
+      "text": "warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2824:0: automatically included section variable(s) unused in theorem `Fo"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/formalization/phase51_infinite_volume/invocations/063/raw.log",
+      "line": 620,
+      "matches": [
+        "2824"
+      ],
+      "text": "warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2824:0: automatically included section variable(s) unused in theorem `Fo"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/formalization/phase51_infinite_volume/invocations/064/raw.log",
+      "line": 558,
+      "matches": [
+        "2824"
+      ],
+      "text": "warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2824:0: automatically included section variable(s) unused in theorem `Fo"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/formalization/phase51_infinite_volume/invocations/065/raw.log",
+      "line": 621,
+      "matches": [
+        "2824"
+      ],
+      "text": "warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2824:0: automatically included section variable(s) unused in theorem `Fo"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/formalization/phase51_infinite_volume/invocations/068/raw.log",
+      "line": 1023,
+      "matches": [
+        "2502"
+      ],
+      "text": "error: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:2502:18: Application type mismatch: The argument"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/formalization/phase51_infinite_volume/invocations/070/raw.log",
+      "line": 870,
+      "matches": [
+        "2505"
+      ],
+      "text": "error: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:2505:84: unsolved goals"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/NEGENTROPY_LOOP_DESIGN_DRAFT.md",
+      "line": 271,
+      "matches": [
+        "2604"
+      ],
+      "text": "- Wang, Wanjura & Marquardt 2024 (EP on oscillator networks); Ahmadi 2026 (arXiv:2604.10272);"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/test_output_with_baselines.txt",
+      "line": 99,
+      "matches": [
+        "2704"
+      ],
+      "text": "T1 D_backprop         n_params=  338 memory_bytes=  2704 |hp|= 48 observe 0.1 ms/sample, predict 40 items 0.00s, val bits after 50: -0.362 |"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/test_output_with_baselines_rerun.txt",
+      "line": 99,
+      "matches": [
+        "2704"
+      ],
+      "text": "T1 D_backprop         n_params=  338 memory_bytes=  2704 |hp|= 48 observe 0.1 ms/sample, predict 40 items 0.00s, val bits after 50: -0.362 |"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/analysis/continual_combine_stdout.txt",
+      "line": 15,
+      "matches": [
+        "2504"
+      ],
+      "text": "A1_onebody           2541 1492 2504 0.594\u00b10.050 [0.644, 0.595, 0.544] | 916 3072 0.295\u00b10.071 | 0.987\u00b10.015 | B|A / A'|AB 1.738 | Wp B|A 168."
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/analysis/continual_combine_t2_stdout.txt",
+      "line": 15,
+      "matches": [
+        "2504"
+      ],
+      "text": "A1_onebody           2541 1492 2504 0.594\u00b10.050 [0.644, 0.595, 0.544] | 916 3072 0.295\u00b10.071 | 0.987\u00b10.015 | B|A / A'|AB 1.738 | Wp B|A 168."
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/analysis/continual_diag_t2.log",
+      "line": 44,
+      "matches": [
+        "2818"
+      ],
+      "text": "469.4s A1_onebody         s0 withA     err=None Q=2818.191396446387 {'trained_A': 0.1289, 'trained_B': -1.9676} (20.0s)"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/analysis/continual_extra_t2_stdout.txt",
+      "line": 4,
+      "matches": [
+        "2504"
+      ],
+      "text": "Q_bath   A 2541 | B|A 1492 B|scr 2504 | A'|AB 916 A'|scr 3072"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/analysis/review_continual_heat_summary_stdout.txt",
+      "line": 26,
+      "matches": [
+        "2506"
+      ],
+      "text": "AB      Q_B per seed [2506.0, 1540.0, 1706.0] mean 1918 | ratio to scratch [0.677, 0.606, 0.614] mean 0.632 sd 0.039 | Wclamp 5132 Wparam -3"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/analysis/review/review_recompute_output.txt",
+      "line": 36,
+      "matches": [
+        "2815"
+      ],
+      "text": "SEG C_gaussian_twin  Q_A [8353, 6725, 4141] Q_B [4284, 3104, 3119] Q_A' [3237, 2815, 2873] B/A [0.513, 0.462, 0.753] A'/B [0.756, 0.907, 0.9"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/explore_baselines/t1_F_D.txt",
+      "line": 9,
+      "matches": [
+        "2704"
+      ],
+      "text": "D_backprop T1 seed0 cfg={} n_params=338 mem=2704 wall=0.4s"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/explore_baselines/t1_lr.txt",
+      "line": 1,
+      "matches": [
+        "2704"
+      ],
+      "text": "D_backprop T1 seed0 cfg={'lr': 0.03} n_params=338 mem=2704 wall=0.4s"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/integration/test_suite_final.txt",
+      "line": 99,
+      "matches": [
+        "2704"
+      ],
+      "text": "T1 D_backprop         n_params=  338 memory_bytes=  2704 |hp|= 48 observe 0.1 ms/sample, predict 40 items 0.00s, val bits after 50: -0.362 |"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/integration/test_suite_initial.txt",
+      "line": 99,
+      "matches": [
+        "2704"
+      ],
+      "text": "T1 D_backprop         n_params=  338 memory_bytes=  2704 |hp|= 48 observe 0.1 ms/sample, predict 40 items 0.00s, val bits after 50: -0.362 |"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/osc_baselines/full_suite_output.txt",
+      "line": 99,
+      "matches": [
+        "2704"
+      ],
+      "text": "T1 D_backprop         n_params=  338 memory_bytes=  2704 |hp|= 48 observe 0.2 ms/sample, predict 40 items 0.00s, val bits after 50: -0.362 |"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/negentropy_loop_stage1/results/stage1_main/run.log",
+      "line": 13,
+      "matches": [
+        "2805"
+      ],
+      "text": "[  767.8s] T3 select E_reservoir_pos      cand  50 val +0.2805 (54.6s)"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/nursery_gate_v0/lab/web/vendor/three/build/three.core.js",
+      "line": 1172,
+      "matches": [
+        "2501"
+      ],
+      "text": "const AdditiveAnimationBlendMode = 2501;"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/nursery_gate_v0/thesis_capital/artifacts/qc1_registered/replay_v05.log",
+      "line": 47,
+      "matches": [
+        "2610"
+      ],
+      "text": "\"wall_seconds\": 2610.1"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/nursery_gate_v0/two_system/artifacts/dev/pilot1_seeds101_102.log",
+      "line": 1,
+      "matches": [
+        "2505"
+      ],
+      "text": "{\"done\": \"v07-no-replay/native/101\", \"secs\": 2505.7}"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/nursery_gate_v0/v09/artifacts/v014_dev_d95.log",
+      "line": 5,
+      "matches": [
+        "2818"
+      ],
+      "text": "{\"done\": \"V014g_similar14_104.json\", \"secs\": 2818.3}"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/nursery_gate_v0/v09/artifacts/dev/probe_d67_v012c.log",
+      "line": 8,
+      "matches": [
+        "2706"
+      ],
+      "text": "{\"done\": \"V012c/61\", \"secs\": 2706.8}"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/nursery_gate_v0/v09/artifacts/dev/probe_d76_r3x_multidraw.log",
+      "line": 1,
+      "matches": [
+        "2804"
+      ],
+      "text": "{\"done\": \"V013b/73\", \"kept_min\": 0.996, \"kept_mean\": 1.0, \"secs\": 2804.4}"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/nursery_gate_v0/v09/artifacts/v012_registered/gate.log",
+      "line": 24,
+      "matches": [
+        "2507"
+      ],
+      "text": "{\"done\": \"v012-no-identity-check/native/71:bandit+r3x\", \"secs\": 2507.2}"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/nursery_gate_v0/v09/artifacts/v013_registered/gate.log",
+      "line": 13,
+      "matches": [
+        "2604"
+      ],
+      "text": "{\"done\": \"v013-candidate/native/81:carrier13+similar\", \"secs\": 2604.1}"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/nursery_gate_v0/v09/artifacts/v014_dev/d265_scale.log",
+      "line": 7,
+      "matches": [
+        "2822"
+      ],
+      "text": "done G_R64_ladder96_102.json (2822.0s)"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/organism/studies/d334_k16/trace/F2_K8_109.log",
+      "line": 2,
+      "matches": [
+        "2824"
+      ],
+      "text": "splits: [(526, 7, 8, [6]), (779, 4, 9, [14]), (871, 0, 8, [43]), (895, 1, 9, [5]), (1125, 6, 9, [38]), (1232, 7, 9, [7]), (1346, 1, 9, [20])"
+    },
+    {
+      "path": "/Users/parzival/workspace/foundation-runs/bitid-d346/new/experiments/lm_core/organism/studies/d345_fold/results_d345b/FGM_R128_K32_108.log",
+      "line": 1,
+      "matches": [
+        "2601"
+      ],
+      "text": "trained {'context': 0.994171142578125, 'target': 0.26336669921875} (2601s)"
+    }
+  ]
+}
