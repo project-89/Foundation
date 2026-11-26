@@ -393,4 +393,5 @@ import Foundation.Rung0_Substrate.TraceInFlight
 import Foundation.Rung0_Substrate.MotherSpine
 import Foundation.Rung0_Substrate.MotherSpineSU2SL
 import Foundation.Rung0_Substrate.SpineOrganismBridge
+import Foundation.Rung0_Substrate.HopfBellObstruction
 import Foundation.FrozenRootFlags
