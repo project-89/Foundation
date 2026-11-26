@@ -398,4 +398,6 @@ import Foundation.Rung0_Substrate.OrthogonalHubFactorization
 import Foundation.Rung0_Substrate.PlatonicProcrustes
 import Foundation.Rung0_Substrate.PlatonicSubspaceGeometry
 import Foundation.Rung0_Substrate.PlatonicOscillatorBridge
+import Foundation.Rung0_Substrate.CouplingLaplacianPlatonic
+import Foundation.Rung0_Substrate.UniversalCouplingManifold
 import Foundation.FrozenRootFlags
