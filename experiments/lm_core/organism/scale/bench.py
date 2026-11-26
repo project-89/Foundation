@@ -145,8 +145,11 @@ def time_torch(R, device, dtype, ctx_fanin, budget):
 # =====================================================================================================================
 # numba: dynamics._steps itself, with the blocks it reads, built directly
 # =====================================================================================================================
-def numba_args(R, ctx_dense=False, memories=64, seed=0):
+def numba_args(R, ctx_dense=False, memories=64, seed=0, bank_target="monopole"):
     from lm_core.organism import dynamics
+    bt_code = dynamics.resolve_bank_target(bank_target)
+    if bt_code != dynamics.BANK_TARGET_MONOPOLE:
+        raise ValueError(f"scale/bench.py supports only bank_target='monopole', got {bank_target!r}")
     rng = np.random.default_rng(seed)
     H, Q, n = R * P, BELLS * R, 2 * W + R * P
     f64 = np.float64
@@ -201,7 +204,8 @@ def numba_args(R, ctx_dense=False, memories=64, seed=0):
              sensory_from_hidden_t=fb_t, mouth_from_hidden_t=mh_t, hidden_from_sensory_t=keys_t,
              hidden_from_mouth_t=hm_t, mouth_from_mouth_t=np.zeros((2, 1, 1)),
              answer_columns=mem_units.astype(np.int64), answer_rows=mem_units.astype(np.int64),
-             sensory_from_sensory_t=np.zeros((2, 1, 1)), use_sensory_from_sensory=False)
+             sensory_from_sensory_t=np.zeros((2, 1, 1)), use_sensory_from_sensory=False,
+             bank_target=bt_code)
     if ctx_dense:
         hfb = 0.02 * (rng.standard_normal((H, Q)) + 1j * rng.standard_normal((H, Q)))
         a.update(use_context=True, hidden_from_bank=hfb, context_read=np.full(Q, 0.1),

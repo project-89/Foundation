@@ -1,0 +1,164 @@
+{
+  "status": "LOCKED_FOR_CONFIRMATORY_PARTB_EXECUTION",
+  "prereg_id": "mute_home_partB_unit0_phasor_v4_locked",
+  "parent_commit": "7f5b28658",
+  "parent_commit_note": "Committed cleanly onto origin/main HEAD 7f5b28658. R14 verified ZERO diffs between f7b67e93c and 7f5b28658 across experiments/lm_core/organism/*.py, scale/, and ALL imported dependency studies (d1213_law, d1215_homeostasis, d369_history, d378_long, d388_vocab). N1 verified `grep -c 'def __post_init__' substrate.py == 1`.",
+  "in_repo_study_dir": "experiments/lm_core/organism/studies/d402_mute_home_partB",
+  "prelock_reviews": [
+    "experiments/lm_core/organism/studies/d402_mute_home_partB/reviews/opus55_mute_home_partb_prelock.md",
+    "experiments/lm_core/organism/studies/d402_mute_home_partB/reviews/opus55_mute_home_partb_prelock_v2.md",
+    "experiments/lm_core/organism/studies/d402_mute_home_partB/reviews/opus55_mute_home_partb_prelock_v3.md"
+  ],
+  "frozen_in_repo_files": {
+    "analyzer": "experiments/lm_core/organism/studies/d402_mute_home_partB/analyze_partb.py",
+    "launcher": "experiments/lm_core/organism/studies/d402_mute_home_partB/run_partb_launcher.py",
+    "oc_script": "experiments/lm_core/organism/studies/d402_mute_home_partB/run_joint_oc.py",
+    "oc_json": "experiments/lm_core/organism/studies/d402_mute_home_partB/joint_oc_decide.json",
+    "synthetic_tests": "experiments/lm_core/organism/studies/d402_mute_home_partB/test_analyze_partb.py"
+  },
+  "external_paths_outside_repo_R6_N5": {
+    "run_outputs_root": "/Users/parzival/workspace/foundation-scratch/mute_home_partb_runs",
+    "cohort2_gate_dir": "/Users/parzival/workspace/foundation-scratch/mute_home_partb_runs/cohort2_gate",
+    "cohort1_seq_dir": "/Users/parzival/workspace/foundation-scratch/mute_home_partb_runs/cohort1_d32",
+    "numba_cache_dir_exact_only": "/Users/parzival/workspace/foundation-scratch/mute_home_partb_runs/.numba_cache_exact",
+    "append_only_manifests": [
+      "/Users/parzival/workspace/foundation-scratch/mute_home_partb_runs/cohort2_gate/manifest.jsonl",
+      "/Users/parzival/workspace/foundation-scratch/mute_home_partb_runs/cohort1_d32/manifest.jsonl"
+    ],
+    "killed_job_rerun_policy_R11": "Deterministic reruns of externally killed jobs are permitted with --allow-rerun-killed; every launch, failure, and rerun is logged in manifest.jsonl and cross-checked by analyze_partb.py (R8)."
+  },
+  "locked_runtime_env_both_cohorts_R9_R10": {
+    "cleared_inherited_prefixes": ["ORGANISM_*", "PROBE_*", "HISTORY_*", "NUMBA_*", "PYTHONOPTIMIZE"],
+    "sys_dont_write_bytecode": true,
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "ORGANISM_KERNEL": "exact",
+    "ORGANISM_SPARSE": "0",
+    "ORGANISM_NOISE_THREAD": "0",
+    "PROBE_REQUIRE_EXACT_KERNEL": "1",
+    "ORGANISM_REQUIRE_EXACT_KERNEL": "1",
+    "HISTORY_VOCAB": "16",
+    "PROBE_CERT": "1",
+    "PROBE_LOG_R0": "1",
+    "PROBE_LAW_TRACE": "1",
+    "PROBE_QUIET": "1",
+    "PROBE_FINAL_PKL_TEMPLATE": "<out_dir>/C1_d32_<seed>_<arm>.final.pkl"
+  },
+  "git_lock_descendant_rule_R6_M4": {
+    "exact_allowlist": [
+      "experiments/lm_core/organism/LEDGER.md",
+      "experiments/lm_core/organism/studies/d402_mute_home_partB/exposure_only.json"
+    ],
+    "rule": "Confirmatory analyzer & launcher accept HEAD iff: (1) working tree has zero modified/untracked files (`git status --porcelain` empty), (2) `lock_commit` is an ancestor of `HEAD`, (3) `git diff --name-only <lock> HEAD` touches ONLY `exact_allowlist` (no extra_allowlist override), and (4) `git diff --quiet <lock> HEAD -- <locked code, analyzer, launcher, oc_script, prereg>` exits 0. Every run JSON's `runtime_record.git_head` (C1) and `partb_env.git_commit` (C2) must also satisfy this descendant check.",
+    "dev_mode_stamp": "All verdicts produced with --dev-dryrun are prefixed `DEV_`."
+  },
+  "staging_and_exact_invocations_N7": {
+    "pre_lock_optional_stage": "Optional pre-lock dev check BEFORE committing PREREG_LOCK.json: 1 full-scale P=256 unit0_phasor dev life on seed 1303 (~10.3 CPU-h) AFTER recording frozen OC SHA in experiments/lm_core/organism/LEDGER.md.",
+    "lock_commit": "Stage 0: Commit code, analyzer, launcher, run_joint_oc.py, joint_oc_decide.json, and PREREG_LOCK.json in ONE clean commit -> record LOCK_COMMIT.",
+    "stage_2_gate_first": {
+      "description": "Run Cohort 2 Fresh Gate (n = 16 primary seeds 2601-2616, ~4.2 CPU-h across 3 arms) FIRST.",
+      "invocation": "python3 experiments/lm_core/organism/studies/d402_mute_home_partB/analyze_partb.py --gate-only --cohort2-dir /Users/parzival/workspace/foundation-scratch/mute_home_partb_runs/cohort2_gate --lock-commit <LOCK_COMMIT> --out /Users/parzival/workspace/foundation-scratch/mute_home_partb_runs/stage2_gate_verdict.json",
+      "stop_rule_R7": "STOP before Cohort 1 if Gate verdict is FAIL_DEFECT, FAIL_INFERIOR, OR INCONCLUSIVE! Proceed ONLY on GATE_PASS_PROCEED_TO_COHORT1."
+    },
+    "stage_3_cohort1_primary_and_blinded_exposure": {
+      "description": "Run Cohort 1 Primary (n = 8 seeds 2801-2808, plus contiguous replacements 2817-2824 only if monopole fails S2).",
+      "invocation": "python3 experiments/lm_core/organism/studies/d402_mute_home_partB/analyze_partb.py --cohort1-dir /Users/parzival/workspace/foundation-scratch/mute_home_partb_runs/cohort1_d32 --exposure-only --lock-commit <LOCK_COMMIT> --out experiments/lm_core/organism/studies/d402_mute_home_partB/exposure_only.json",
+      "commit_step": "Commit experiments/lm_core/organism/studies/d402_mute_home_partB/exposure_only.json + record its SHA-256 in experiments/lm_core/organism/LEDGER.md BEFORE unblinding."
+    },
+    "stage_4_extension_if_needed_and_unblind": {
+      "extension_trigger_N6": "Run Cohort 1 Extension (2809-2816) ONLY if committed exposure_only.json at HEAD reports exposure_met == False and target_n == 8 (monopole-side counts ONLY: <4 OL band homes, <3 OL lives, or <2 collapsed monopole homes). If extension runs, re-run --exposure-only --extension-active, commit updated exposure_only.json + SHA in experiments/lm_core/organism/LEDGER.md, and ALL 16 valid pairs enter all endpoints.",
+      "full_invocation": "python3 experiments/lm_core/organism/studies/d402_mute_home_partB/analyze_partb.py --cohort1-dir /Users/parzival/workspace/foundation-scratch/mute_home_partb_runs/cohort1_d32 --cohort2-dir /Users/parzival/workspace/foundation-scratch/mute_home_partb_runs/cohort2_gate --exposure-json experiments/lm_core/organism/studies/d402_mute_home_partB/exposure_only.json --exposure-sha256 <EXPOSURE_SHA256> --lock-commit <LOCK_COMMIT> --out /Users/parzival/workspace/foundation-scratch/mute_home_partb_runs/final_confirmatory_verdict.json"
+    }
+  },
+  "claim_scope_and_permitted_claims_T1_to_T4": {
+    "included": [
+      "Standing Resonant Organism configuration: write_keys='none', context_mode='gain', bank_source='slots', write_gate='bells', read_phase=False, phase_bells=None, phase_tick=None, gate_phase=False, bell_omega=None, bank_strike='relax', KERNEL='exact', SPARSE=0, NOISE_THREAD=0, NO pacemaker",
+      "Cohort 1: 32-back vocabulary sequence world (K=8, T=2, depth=32, HISTORY_VOCAB=16, P=256, fixed n = 8 or n = 16 valid pairs)",
+      "Cohort 2: Fresh Gate FCXP0KSL (R=64, W=64, write_keys='none', per_cue=96, eval_reps=24, fixed n = 16 valid seeds)"
+    ],
+    "explicitly_excluded": [
+      "write_keys='all'",
+      "read_phase=True / phase_bells / phase_tick / gate_phase / bell_omega",
+      "Pacemaker (deferred to separate 2x2 preregistration on seeds 2701-2708)",
+      "fastmath / sparse kernels (E7 hard-aborts on both cohorts)"
+    ],
+    "permitted_claim_if_PASS": {
+      "physical_rescue": "In the standing configuration, unit0_phasor removes slow-bell collapse open-loop on monopole-trained bodies (k homes) and in isolated probes of candidate-trained bodies (k' homes, B1(i-CL-all)), reported with Clopper-Pearson upper bounds; live closed-loop rescue on pos==0 band context homes (B1(i-CL-ctx)) is claimed ONLY if m >= 3 (always reporting m).",
+      "non_inferiority": "Sequence recall (B2, m=0.02), filler isolation (B3 share_no_filler_lit, m=0.02), and Gate behaviour (B4 train_success_B & -leak_eval, m=0.02) are non-inferior.",
+      "read_hygiene_T1_exact": "Read hygiene: inferiority beyond 10 pp was not detected. This is a safety test at alpha=0.05/6, which at n=8 catches a 20 pp deterioration only about half the time. Non-inferiority is not established. Point estimates and 95% CIs are reported.",
+      "not_supported": "Does NOT support superiority, separating unit0_phasor phase from power_ceiling, configurations outside locked scope, or claiming mute homes affect behaviour."
+    },
+    "candidate_body_null_assumption_T4": "In the pre-lock joint OC simulation, candidate-body null rates for CL-all, CL-ctx, and S8 are assumed from archived monopole-trained bodies unless the optional pre-lock full-scale dev life R13(b) (seed 1303 at P=256) is run."
+  },
+  "seed_blocks_freshness_verified": {
+    "cohort1_primary_N8": [2801, 2802, 2803, 2804, 2805, 2806, 2807, 2808],
+    "cohort1_extension_to_N16": [2809, 2810, 2811, 2812, 2813, 2814, 2815, 2816],
+    "cohort1_baseline_replacement_S2_contiguous": [2817, 2818, 2819, 2820, 2821, 2822, 2823, 2824],
+    "cohort2_gate_primary_N16": [2601, 2602, 2603, 2604, 2605, 2606, 2607, 2608, 2609, 2610, 2611, 2612, 2613, 2614, 2615, 2616],
+    "cohort2_gate_replacement_S2_contiguous": [2617, 2618, 2619, 2620, 2621, 2622, 2623, 2624],
+    "deferred_pacemaker_2x2_reserved": [2701, 2702, 2703, 2704, 2705, 2706, 2707, 2708],
+    "freshness_adjudication": "0 JSON seed hits and 0 filename hits across all roots for 2801-2824, 2601-2624, 2701-2708 (5 raw code hits on 2617-2624 adjudicated as non-seed literals; all_clean=True)."
+  },
+  "confirmatory_rules_v4": {
+    "error_blame_R11_T3": {
+      "HARNESS_ERROR_exit_2": "Config, provenance, env, git-lock, manifest, non-contiguous replacement, or duplicate/extraneous seed mismatch (and monopole law-trace mismatch).",
+      "BASELINE_INVALID_replace_seed": "Monopole missing, artifact/cert failure, eval < 0.85, null > 0.35, non-finite non-band context slow median, or Gate R1-R5 failure -> mark BASELINE_INVALID and draw next contiguous replacement seed.",
+      "FAIL_DEFECT": "Candidate missing/crash where monopole is valid, NaN/inf, candidate wrong law_trace_codes (R11a), candidate probe exception (R11c), E9 identical arms (R11d/T3), B1(i-OL)/B1(i-CL-all)/B1(i-CL-ctx)/S8 failure, missing/empty .r0.npz, S3 candidate null > 0.35, Cohort 1 discordant convergence (<0.85), candidate cert hard failure, or Cohort 2 discordant R1-R5 failure."
+    },
+    "standard_three_way_NI_and_safety_rule_R1_R2_R3": {
+      "k_family_endpoints": 6,
+      "alpha_ni_for_PASS": 0.05,
+      "alpha_inf_for_FAIL_INFERIOR_bonferroni": 0.008333,
+      "PASS_NI_endpoints_4": [
+        {"name": "B2_eval_target", "margin": 0.020, "sigma_delta_archived": 0.00831},
+        {"name": "B3_share_no_filler_lit", "margin": 0.020, "sigma_delta_archived": 0.00259},
+        {"name": "B4_gate_train_success_B", "margin": 0.020, "mono20_sd": 0.00741, "paired101_104_sd_delta": 0.00608},
+        {"name": "B4_gate_neg_leak_eval", "margin": 0.020, "mono20_sd": 0.00920, "paired101_104_sd_delta": 0.00259}
+      ],
+      "SAFETY_ONLY_endpoints_2_R3": [
+        {"name": "B3_neg_share_other_end", "margin": 0.100, "sigma_delta_archived": 0.08878},
+        {"name": "B3_share_certified", "margin": 0.100, "sigma_delta_archived": 0.09166}
+      ],
+      "verdict_precedence": "FAIL_DEFECT > FAIL_INFERIOR > INCONCLUSIVE > PASS"
+    },
+    "B1_physical_and_descriptive_T2": {
+      "B1_i_OL": "Isolated open-loop probe (write_gate=None, bank_resource=None, bank_open=None, zeroed bank_state & amp_mean) normalized against SAME home's power_ceiling probe: 0 unit0 homes < 0.65.",
+      "B1_i_CL_all": "Pre-specified isolated probe on ALL carved band homes (all roles) of candidate-trained bodies normalized against same-home power_ceiling: 0 homes < 0.65.",
+      "B1_i_CL_ctx": "On candidate pos==0 band CONTEXT homes (>=16 pos==0 wins, using modal pos==0 cue per R12): 0 homes with live slow_rel < 0.65 or read_rel < 0.65.",
+      "B1_ii_hopf_r0_descriptive_T2": "Descriptive diagnostic (implied by B1(i-CL-all) on the same band homes); non-empty .r0.npz is required on every candidate life and life/band r0_p05, r0_min, frac<0.25 are reported.",
+      "B1_iii_S8": "Pooled non-band pos==0 context median slow_mean(unit0) within +/-10% of monopole AND at most 1 individual life exceeding +/-20% (with n_valid == 0 returning INCONCLUSIVE per R11b)."
+    },
+    "B4_fresh_gate_N16_M2_Option_A": {
+      "locked_discordance_mode": "zero_tolerance",
+      "m2_justification": "M2 Option A satisfied across all 24 reference Gate lives (20 monopole + 4 unit0_phasor): 9 of 12 R1-R5 sub-conditions sit at exact ceiling with sd=0.0000 (margin=inf SD), and all 3 random-control sub-conditions clear thresholds by >= 4.23 pooled SDs (R2_A-ctrlA: 5.07 SD; R4_B-ctrlB: 6.87 SD; R5_frozen_new_rule: 4.23 SD). Full 12-row table embedded in joint_oc_decide.json."
+    }
+  },
+  "m1_rehearsal_r13a_adjudication": {
+    "stage2_gate_only_DEV_INCONCLUSIVE": "defect_reasons=[], inferior_reasons=[], inconclusive_reasons=['B4_train_success_B_NI_unmet', 'B4_leak_eval_NI_unmet'] -> 100% caused by dev n=1 Gate seed (min_achievable_p_1s=0.5 > 0.05).",
+    "stage4_full_DEV_FAIL_DEFECT": "defect_reasons=['B1_s8_scale_guard_fail'] -> 100% caused by reduced P=16 dev run (each context receives only 32 pos==0 presentations < MIN_PRES=64, yielding 0 carved context homes and s8_pooled_rel_diff=None; zero r0/cert/null/probe errors; R11b also ensures any monopole life lacking non-band context median at P=256 is marked BASELINE_INVALID)."
+  },
+  "m3_joint_oc_verification_summary": {
+    "n_mc": 4000,
+    "rng_seed": 20261126,
+    "oc_json_sha256": "87c4ff7eb80a3e0eb98dbf98276d9055cfac300fefa462afe16854295fc84fb0",
+    "oc_script_sha256": "31bb085bb6ea7592e290bdb676fe160c845f1be0392cb68ca8208388682a0e8d",
+    "analyzer_sha256": "ceced036e22ee166f33cfee8bf988017f53f2638563c3d0888a83d9c8aa1c71a",
+    "launcher_sha256": "7665f883cd4cf88b591320a8d43c1a1b3344c1027f1349c492ee437f9702eebc",
+    "synthetic_tests_sha256": "3ea9162f001ba6d273e667728d1ec1857ce7796e0d8ba32d4482abcbac0ad5ea",
+    "equivalent_Delta_0": {"P_PASS": 0.9708, "P_FAIL_total": 0.0293, "P_FAIL_DEFECT": 0.0293, "P_FAIL_INFERIOR": 0.0, "P_INCONCLUSIVE": 0.0, "P_exp_met_n8": 0.9715},
+    "boundary_P_PASS_at_Delta_minus_m": {
+      "B2_eval_target_m002": 0.0367,
+      "B3_share_no_filler_lit_m002": 0.0010,
+      "B4_gate_train_success_B_m002": 0.0500,
+      "B4_gate_neg_leak_eval_m002": 0.0395
+    },
+    "safety_only_P_FAIL_at_Delta_minus_20pp": {
+      "B3_neg_share_other_end": {"P_FAIL_total": 0.5358, "P_FAIL_INFERIOR": 0.5038},
+      "B3_share_certified": {"P_FAIL_total": 0.5650, "P_FAIL_INFERIOR": 0.5302}
+    }
+  }
+}

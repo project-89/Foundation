@@ -34,7 +34,8 @@ sys.path[:0] = [os.path.join(HERE, "..", "d388_vocab"), os.path.join(HERE, "..",
                 os.path.join(HERE, "..", "d378_long")]
 import history_world_vocab  # noqa: E402,F401  (installs the vocabulary world in history_world)
 import history_world as hw  # noqa: E402
-from lm_core.organism import gate  # noqa: E402
+from lm_core.organism import dynamics, gate  # noqa: E402
+from lm_core.organism.organism import validate_organism_config  # noqa: E402
 
 HOOKS = ("respond", "learn_from_reward")
 
@@ -54,10 +55,15 @@ def onset_reading(org):
     return (reading / n if n > 0 else reading).astype(np.float32)
 
 
-def attach_hooks(org, world, depth, n_train, rec):
-    """probe_trace2's read-only hooks, for the trained organism's training presentations only."""
+def attach_hooks(org, world, depth, n_train, rec, *, log_r0=False):
+    """probe_trace2's read-only hooks, for the trained organism's training presentations only.
+    When log_r0=True (E6), also records (trial, pos, home, |w0|^2, |w1|^2) on lit winners
+    purely from substrate.state[0] after respond() without touching any RNG or organism state."""
     codes = np.asarray(world.cue_codes)
     R = org.body.registers
+    first_hidden = org.body.first_hidden
+    per_reg = (org.body.n_units - first_hidden) // R
+    lit_thr = float(org.substrate.lit_threshold)
     L = depth + 1
     state = {"n": 0, "ctx_home": -1, "ctx": -1, "fill_homes": set(), "row": None}
     _respond, _learn = org.respond, org.learn_from_reward
@@ -73,6 +79,13 @@ def attach_hooks(org, world, depth, n_train, rec):
         r = _respond(cue, mask, *a, **kw)
         home = int(r.register)
         rec["pres"].append((trial, pos, q, home, 1))
+        if log_r0:
+            w0 = org.substrate.state[0, first_hidden + home * per_reg]
+            w1 = org.substrate.state[0, first_hidden + home * per_reg + 1] if per_reg >= 2 else 0j
+            p0 = float(w0.real * w0.real + w0.imag * w0.imag)
+            p1 = float(w1.real * w1.real + w1.imag * w1.imag)
+            if p0 + p1 > lit_thr:
+                rec["r0_rows"].append((trial, pos, home, p0, p1))
         if pos == 0:
             state["ctx_home"], state["ctx"], state["fill_homes"] = home, q, set()
         elif pos < depth:
@@ -195,7 +208,36 @@ def main():
         raise ValueError("every checkpoint must be above 0 and below PER_COMBO")
     T = 2
     t0 = time.time()
-    rec = {"pres": [], "train_tgt": [], "train_match": [], "train_roles": [], "train_reading": []}
+    log_r0 = dynamics.env_bool("PROBE_LOG_R0", False)
+    quiet = dynamics.env_bool("PROBE_QUIET", False)
+    require_exact = dynamics.env_bool("PROBE_REQUIRE_EXACT_KERNEL", False)
+    run_cert = dynamics.env_bool("PROBE_CERT", False)
+    cert_strict = dynamics.env_bool("PROBE_CERT_STRICT", False)
+    law_trace = dynamics.env_bool("PROBE_LAW_TRACE", False)
+    final_pkl = os.environ.get("PROBE_FINAL_PKL")
+    if final_pkl and final_pkl.strip().lower() in ("0", "1", "true", "false", "yes", "no", "on", "off"):
+        raise ValueError(
+            f"PROBE_FINAL_PKL must be a destination file path (e.g. OUT.final.pkl), not boolean flag {final_pkl!r}"
+        )
+    expected_pkl_path = out_path[:-len(".json")] + ".final.pkl" if out_path.endswith(".json") else out_path + ".final.pkl"
+    if run_cert:
+        if not final_pkl:
+            final_pkl = expected_pkl_path
+        elif os.path.abspath(final_pkl) != os.path.abspath(expected_pkl_path):
+            raise ValueError(
+                f"N3: PROBE_CERT=1 requires PROBE_FINAL_PKL ({final_pkl!r}) == expected cert pickle path ({expected_pkl_path!r})"
+            )
+    if require_exact:
+        dynamics.enforce_exact_kernel_if_required()
+    law_trace_counts: dict[str, int] = {}
+    _orig_dyn_run = dynamics._run
+    if law_trace:
+        def _traced_dyn_run(substrate, *a, **kw):
+            c = str(dynamics.substrate_bank_target(substrate))
+            law_trace_counts[c] = law_trace_counts.get(c, 0) + 1
+            return _orig_dyn_run(substrate, *a, **kw)
+        dynamics._run = _traced_dyn_run
+    rec = {"pres": [], "train_tgt": [], "train_match": [], "train_roles": [], "train_reading": [], "r0_rows": []}
     law = {"seed": seed, "K": K, "T": T, "depth": depth, "per_combo": per_combo, "checkpoints": []}
     ck_trace = {}
     contexts, targets = list(range(K)), list(range(K, K + T))
@@ -208,7 +250,9 @@ def main():
 
     def make(config, world, s, tag):
         org = _make(config, world, s, tag)
-        attach_hooks(org, world, depth, n_train, rec)
+        if require_exact:
+            dynamics.enforce_exact_kernel_if_required(org.substrate)
+        attach_hooks(org, world, depth, n_train, rec, log_r0=log_r0)
         holder["org"], holder["world"] = org, world
         return org
 
@@ -217,8 +261,12 @@ def main():
     # line for line, so the organism, its random streams and the run's JSON are main's.
     world, fillers = hw.make_history_world(seed, K, depth, T, width=64)
     extra = dict(extra_in)
+    validate_organism_config(extra, allow_extra_keys=("noise_tag",))
+    expected_bt = extra.get("bank_target", "monopole")
     noise_tag = int(extra.pop("noise_tag", 0))
     org = gate.make_organism(dict(hw.CORE, **extra), world, seed, noise_tag)
+    if not (org.bank_target == org.substrate.bank_target == expected_bt):
+        raise RuntimeError(f"E2 bank_target mismatch: {org.bank_target!r} vs {expected_bt!r}")
     rng = np.random.default_rng([seed, 326])
     order = [combo for combo in combos for _ in range(per_combo)]
     rng.shuffle(order)
@@ -260,24 +308,30 @@ def main():
                 "stats": dict(ev.filing.stats), "max_answer_column": max_answer_column(ev),
                 "seconds": time.time() - tc, "elapsed_run": time.time() - t0})
             ck_trace[p] = tr
-            print(f"checkpoint P {p}: eval {normal['target']:.4f} shuffled {shuffled['target']:.4f} frozen "
-                  f"{frozen['target']:.4f} in_use {law['checkpoints'][-1]['in_use']} ({time.time() - tc:.0f}s)",
-                  flush=True)
+            if not quiet:
+                print(f"checkpoint P {p}: eval {normal['target']:.4f} shuffled {shuffled['target']:.4f} frozen "
+                      f"{frozen['target']:.4f} in_use {law['checkpoints'][-1]['in_use']} ({time.time() - tc:.0f}s)",
+                      flush=True)
             del ev
     training = {k: v / len(order) for k, v in wins.items()}
     if fillers:
         training["filler"] = filler_wins / (len(order) * len(fillers))
-    print(f"trained {training} ({time.time() - t0:.0f}s)", flush=True)
+    if not quiet:
+        print(f"trained {training} ({time.time() - t0:.0f}s)", flush=True)
     stats_after_training = dict(org.filing.stats)
-    final_pkl = os.environ.get("PROBE_FINAL_PKL")         # optional (11.215): the trained organism, hooks off, pickled
     if final_pkl:                                         # before its evaluation (a deep copy: org is not touched)
         import pickle
+        fc = fresh_copy(org)
+        if not (fc.bank_target == fc.substrate.bank_target == expected_bt):
+            raise RuntimeError(f"E2 bank_target mismatch before pickle: {fc.bank_target!r} vs {expected_bt!r}")
         with open(final_pkl, "wb") as f:
-            pickle.dump(fresh_copy(org), f, protocol=pickle.HIGHEST_PROTOCOL)
+            pickle.dump(fc, f, protocol=pickle.HIGHEST_PROTOCOL)
     # the run's own evaluation: main's, on the trained organism itself (as main does), traced like a checkpoint
     tr = {"match": [], "reading": [], "rows": []}
     for k in HOOKS:                                         # main's evaluation calls the class's methods (no hooks)
         org.__dict__.pop(k, None)
+    if not (org.bank_target == org.substrate.bank_target == expected_bt):
+        raise RuntimeError(f"E2 bank_target mismatch before eval: {org.bank_target!r} vs {expected_bt!r}")
     normal, shuffled, frozen, registers = evaluate_copy(org, world, fillers, seed, combos, contexts, targets, codes, tr)
     ck_trace[per_combo] = tr
     keep = ("context_splits", "context_mismatches", "recruits_new", "recruits_existing", "recruit_none",
@@ -295,9 +349,40 @@ def main():
            "train_curve": curve, "split_trials": split_trials,
            "seconds": time.time() - t0, "depth": depth, "fillers": fillers,
            "filler_actions": [int(world.rule[f]) for f in fillers]}
-    print("eval", normal["target"], "shuffled", shuffled["target"], "frozen", frozen["target"], flush=True)
+    if not quiet:
+        print("eval", normal["target"], "shuffled", shuffled["target"], "frozen", frozen["target"], flush=True)
     if noise_tag:
         out["noise_tag"] = noise_tag
+    if law_trace or require_exact:
+        import platform
+        import subprocess as _sp
+        try:
+            import numba as _nb
+            nb_ver = _nb.__version__
+        except Exception:
+            nb_ver = None
+        try:
+            import llvmlite as _ll
+            ll_ver = _ll.__version__
+        except Exception:
+            ll_ver = None
+        try:
+            git_head = _sp.check_output(["git", "-C", HERE, "rev-parse", "HEAD"], text=True, stderr=_sp.DEVNULL).strip()
+        except Exception:
+            git_head = None
+        out["runtime_record"] = {
+            "resolved_kernel": dynamics.KERNEL,
+            "sparse": bool(dynamics.SPARSE),
+            "noise_thread": bool(dynamics.NOISE_THREAD),
+            "history_vocab": os.environ.get("HISTORY_VOCAB"),
+            "optimize": int(sys.flags.optimize),
+            "numpy_version": np.__version__,
+            "numba_version": nb_ver,
+            "llvmlite_version": ll_ver,
+            "machine": platform.machine(),
+            "git_head": git_head,
+            "law_trace_codes": dict(law_trace_counts) if law_trace else None,
+        }
     with open(out_path, "w") as f:
         json.dump(out, f)
     homes = sorted({int(x[3]) for x in rec["pres"]})
@@ -331,17 +416,35 @@ def main():
         arrays[f"ck{p}_reading"] = stack(tr["reading"])
         arrays[f"ck{p}_rows"] = np.array(tr["rows"], np.int32)     # (context, target, context home, winner, action, ok)
     np.savez_compressed(out_path + ".trace.npz", **arrays)
-    print("law", out_path + ".law.json", "checkpoints", [c["P"] for c in law["checkpoints"]], flush=True)
-    if final_pkl and os.environ.get("PROBE_CERT"):   # optional (11.215): the read certificate measured in this process,
+    if log_r0:
+        r0_arr = np.array(rec["r0_rows"], dtype=np.float64) if rec["r0_rows"] else np.zeros((0, 5), dtype=np.float64)
+        np.savez_compressed(out_path + ".r0.npz", r0_rows=r0_arr)
+    if not quiet:
+        print("law", out_path + ".law.json", "checkpoints", [c["P"] for c in law["checkpoints"]], flush=True)
+    if final_pkl and run_cert:                       # optional (11.215): the read certificate measured in this process,
         try:                                         # after every output above is written (nothing above can change)
             sys.path.insert(0, os.path.join(HERE, "..", "d1215_homeostasis"))
             import read_cert
             c = read_cert.certify(out_path, rp=sys.modules[__name__])
-            print(f"cert: replay identical {c['replay_identical']}, bound holds {c['bound']['holds']} (max column "
-                  f"{c['bound']['max_column']:.4f}), no filler lit {c['share_no_filler_lit']}, certified "
-                  f"{c['share_certified']} ({c['seconds']:.0f}s)", flush=True)
-        except Exception as e:                       # the run's outputs stand; the certificate is reported missing
+            if law_trace and "runtime_record" in out:
+                out["runtime_record"]["law_trace_codes_incl_cert"] = dict(law_trace_counts)
+                with open(out_path + ".tmp", "w") as f:
+                    json.dump(out, f)
+                os.replace(out_path + ".tmp", out_path)
+            if not quiet:
+                print(f"cert: replay identical {c['replay_identical']}, bound holds {c['bound']['holds']} (max column "
+                      f"{c['bound']['max_column']:.4f}), no filler lit {c['share_no_filler_lit']}, certified "
+                      f"{c['share_certified']} ({c['seconds']:.0f}s)", flush=True)
+        except Exception as e:                       # record cert_error explicitly (R11); raise if strict
+            out["cert_error"] = repr(e)
+            with open(out_path + ".tmp", "w") as f:
+                json.dump(out, f)
+            os.replace(out_path + ".tmp", out_path)
             print(f"cert not measured: {e!r}", flush=True)
+            if cert_strict:
+                raise
+    if law_trace:
+        dynamics._run = _orig_dyn_run
 
 
 if __name__ == "__main__":

@@ -136,6 +136,10 @@ class Substrate:
     #                                            or "live" (THE LIVE MOUTH LOOP: E_mm at every step; 11.196 (d))
     drift_step: str = "euler"                  # THE RATE STEP (dynamics.py; 11.145): "rate" applies the hidden units'
     #                                            own drift as a factor exp(dt g); "euler" = the explicit step (as before)
+    bank_target: str = "monopole"              # bell slot_target law ("monopole" | "unit0_phasor" | "power_ceiling")
+
+    def __post_init__(self):
+        dynamics.resolve_bank_target(self.bank_target)
 
     @property
     def key_length(self) -> float:

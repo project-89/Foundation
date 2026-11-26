@@ -1,0 +1,934 @@
+{
+  "generated_utc": "2026-11-26T09:31:41Z",
+  "provenance_M3": {
+    "oc_script_path": "experiments/lm_core/organism/studies/d402_mute_home_partB/run_joint_oc.py",
+    "oc_script_sha256": "31bb085bb6ea7592e290bdb676fe160c845f1be0392cb68ca8208388682a0e8d",
+    "analyzer_path": "experiments/lm_core/organism/studies/d402_mute_home_partB/analyze_partb.py",
+    "analyzer_sha256": "ceced036e22ee166f33cfee8bf988017f53f2638563c3d0888a83d9c8aa1c71a",
+    "rng_seed": 20261126,
+    "numpy_version": "2.3.5",
+    "model_description": "Joint whole-life resampling calling analyze_partb.decide() verbatim. Conservative UNPAIRED arm draws from archived monopole baselines (ignoring positive pairing correlation, which in dev seeds 101-104 reduced Gate leak SD by 3.5x). Cohort 2 Gate (n=16) draws (train_success_B, leak_eval) jointly from the 20 unique monopole Gate lives (20/20 R1-R5 pass; M2 Option A verified: min continuous rung margin = 4.23 pooled SDs >= 4.0 SD -> zero-tolerance discordance locked with rung failure rate = 0 under null); Stage 2 stops early before Cohort 1 on FAIL or INCONCLUSIVE. Cohort 1 draws n=8 monopole band-home counts from the 14 deduplicated exact d=32 pickles, applies the empirical d=32 monopole collapse rate (8/15 from S6) to the 3rd exposure criterion (>=2 collapsed), and triggers monopole-only extension to n=16 if unmet. Whole-life tuples (share_no_filler_lit, share_other_lit_at_end, share_certified) are resampled jointly from the 8 exact d1244 A32l_1301..1308 certs; eval_target and S8 non-band context slow medians from the 14 deduplicated exact d=32 lives; B1(i-CL-ctx) false-FAIL rate drawn from Binomial(n_cl_ctx, 2/110=0.01818). Boundary inferiority (-m) or safety harm (-2m) is injected additively into each target endpoint's paired delta vector."
+  },
+  "m2_gate_rung_calibration": {
+    "n_reference_lives": 24,
+    "n_monopole": 20,
+    "n_unit0": 4,
+    "min_finite_margin_in_pooled_sds": 4.23,
+    "option_a_ge_4sd_met": true,
+    "locked_rule": "zero_tolerance (M2 Option A satisfied: every rung clears threshold by >= 4.23 pooled SDs)",
+    "continuous_margin_table": {
+      "R1_decode_minus_null_ge_030": {
+        "n_lives": 24,
+        "min_margin": 0.36667,
+        "mean_margin": 0.36667,
+        "pooled_sd": 0.0,
+        "margin_in_pooled_sds": "inf (sd=0)"
+      },
+      "R2_A_after_A_ge_070": {
+        "n_lives": 24,
+        "min_margin": 0.3,
+        "mean_margin": 0.3,
+        "pooled_sd": 0.0,
+        "margin_in_pooled_sds": "inf (sd=0)"
+      },
+      "R2_A_minus_ctrlA_ge_020": {
+        "n_lives": 24,
+        "min_margin": 0.16111,
+        "mean_margin": 0.48432,
+        "pooled_sd": 0.09555,
+        "margin_in_pooled_sds": 5.07
+      },
+      "R3_retention_ratio_ge_090": {
+        "n_lives": 24,
+        "min_margin": 0.1,
+        "mean_margin": 0.1,
+        "pooled_sd": 0.0,
+        "margin_in_pooled_sds": "inf (sd=0)"
+      },
+      "R3_reset_ctrl_le_Apre_plus_010": {
+        "n_lives": 24,
+        "min_margin": 0.1,
+        "mean_margin": 0.1,
+        "pooled_sd": 0.0,
+        "margin_in_pooled_sds": "inf (sd=0)"
+      },
+      "R4_B_after_B_ge_070": {
+        "n_lives": 24,
+        "min_margin": 0.3,
+        "mean_margin": 0.3,
+        "pooled_sd": 0.0,
+        "margin_in_pooled_sds": "inf (sd=0)"
+      },
+      "R4_B_minus_ctrlB_ge_020": {
+        "n_lives": 24,
+        "min_margin": 0.27222,
+        "mean_margin": 0.4875,
+        "pooled_sd": 0.07097,
+        "margin_in_pooled_sds": 6.87
+      },
+      "R4_A_after_B_retention_ge_080": {
+        "n_lives": 24,
+        "min_margin": 0.2,
+        "mean_margin": 0.2,
+        "pooled_sd": 0.0,
+        "margin_in_pooled_sds": "inf (sd=0)"
+      },
+      "R5_new_rule_ge_070": {
+        "n_lives": 24,
+        "min_margin": 0.3,
+        "mean_margin": 0.3,
+        "pooled_sd": 0.0,
+        "margin_in_pooled_sds": "inf (sd=0)"
+      },
+      "R5_others_abs_change_lt_010": {
+        "n_lives": 24,
+        "min_margin": 0.1,
+        "mean_margin": 0.1,
+        "pooled_sd": 0.0,
+        "margin_in_pooled_sds": "inf (sd=0)"
+      },
+      "R5_new_rule_after_restart_ge_070": {
+        "n_lives": 24,
+        "min_margin": 0.3,
+        "mean_margin": 0.3,
+        "pooled_sd": 0.0,
+        "margin_in_pooled_sds": "inf (sd=0)"
+      },
+      "R5_frozen_new_rule_lt_070": {
+        "n_lives": 24,
+        "min_margin": 0.2,
+        "mean_margin": 0.43437,
+        "pooled_sd": 0.10266,
+        "margin_in_pooled_sds": 4.23
+      }
+    }
+  },
+  "joint_oc_results": {
+    "gate_monopole_20life_r15_pass": "20/20",
+    "gate_unit0_4life_r15_pass": "4/4",
+    "gate_20life_monopole_sd_tb": 0.00741,
+    "gate_20life_monopole_sd_leak": 0.0092,
+    "gate_paired_101_104_sd_delta_tb": 0.00608,
+    "gate_paired_101_104_sd_delta_leak": 0.00259,
+    "b1_cl_ctx_null_rate_on_archived_nonband_pos0": {
+      "n_nonband_pos0_ctx_homes": 110,
+      "n_lt065_slow_or_read": 2,
+      "empirical_null_rate": 0.01818
+    },
+    "joint_oc_scenarios": [
+      {
+        "scenario": "equivalent_Delta_0",
+        "n_mc": 4000,
+        "P_PASS": 0.9708,
+        "P_FAIL_total": 0.0293,
+        "P_FAIL_DEFECT": 0.0293,
+        "P_FAIL_INFERIOR": 0.0,
+        "P_INCONCLUSIVE": 0.0,
+        "P_exposure_met_at_n8_incl_collapse": 0.9715,
+        "P_exposure_met_after_ext_n16_incl_collapse": 1.0,
+        "P_gate_stopped_early": 0.0
+      },
+      {
+        "scenario": "B2_eval_target_Delta=-0.02",
+        "n_mc": 4000,
+        "P_PASS": 0.0367,
+        "P_FAIL_total": 0.0353,
+        "P_FAIL_DEFECT": 0.0315,
+        "P_FAIL_INFERIOR": 0.0037,
+        "P_INCONCLUSIVE": 0.928,
+        "P_exposure_met_at_n8_incl_collapse": 0.9695,
+        "P_exposure_met_after_ext_n16_incl_collapse": 0.9998,
+        "P_gate_stopped_early": 0.0
+      },
+      {
+        "scenario": "B3_share_no_filler_lit_Delta=-0.02",
+        "n_mc": 4000,
+        "P_PASS": 0.001,
+        "P_FAIL_total": 0.0305,
+        "P_FAIL_DEFECT": 0.0305,
+        "P_FAIL_INFERIOR": 0.0,
+        "P_INCONCLUSIVE": 0.9685,
+        "P_exposure_met_at_n8_incl_collapse": 0.9737,
+        "P_exposure_met_after_ext_n16_incl_collapse": 0.9997,
+        "P_gate_stopped_early": 0.0003
+      },
+      {
+        "scenario": "B4_gate_train_success_B_Delta=-0.02",
+        "n_mc": 4000,
+        "P_PASS": 0.05,
+        "P_FAIL_total": 0.0095,
+        "P_FAIL_DEFECT": 0.001,
+        "P_FAIL_INFERIOR": 0.0085,
+        "P_INCONCLUSIVE": 0.9405,
+        "P_exposure_met_at_n8_incl_collapse": 0.9755,
+        "P_exposure_met_after_ext_n16_incl_collapse": 1.0,
+        "P_gate_stopped_early": 0.949
+      },
+      {
+        "scenario": "B4_gate_neg_leak_eval_Delta=-0.02",
+        "n_mc": 4000,
+        "P_PASS": 0.0395,
+        "P_FAIL_total": 0.0092,
+        "P_FAIL_DEFECT": 0.0015,
+        "P_FAIL_INFERIOR": 0.0077,
+        "P_INCONCLUSIVE": 0.9513,
+        "P_exposure_met_at_n8_incl_collapse": 0.9634,
+        "P_exposure_met_after_ext_n16_incl_collapse": 1.0,
+        "P_gate_stopped_early": 0.959
+      },
+      {
+        "scenario": "B3_neg_share_other_end_Delta=-0.2",
+        "n_mc": 4000,
+        "P_PASS": 0.4642,
+        "P_FAIL_total": 0.5358,
+        "P_FAIL_DEFECT": 0.032,
+        "P_FAIL_INFERIOR": 0.5038,
+        "P_INCONCLUSIVE": 0.0,
+        "P_exposure_met_at_n8_incl_collapse": 0.9758,
+        "P_exposure_met_after_ext_n16_incl_collapse": 0.9998,
+        "P_gate_stopped_early": 0.0
+      },
+      {
+        "scenario": "B3_share_certified_Delta=-0.2",
+        "n_mc": 4000,
+        "P_PASS": 0.4348,
+        "P_FAIL_total": 0.565,
+        "P_FAIL_DEFECT": 0.0348,
+        "P_FAIL_INFERIOR": 0.5302,
+        "P_INCONCLUSIVE": 0.0003,
+        "P_exposure_met_at_n8_incl_collapse": 0.9717,
+        "P_exposure_met_after_ext_n16_incl_collapse": 0.9997,
+        "P_gate_stopped_early": 0.0003
+      }
+    ]
+  },
+  "pinned_dedup_calibration_inputs": {
+    "a32l_8_lives": [
+      {
+        "seed": 1301,
+        "json_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1301.json",
+        "json_sha256": "f1aa3c79cf3c1a687738997991dcdb03192b2e7a42ac9ed7586c45553647d48d",
+        "cert_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1301.json.cert.json",
+        "cert_sha256": "5fd725e1a112eb0caed4b9a66477c1a11ebc064df3a76f9e91e6c362c151a87d",
+        "matches_LOCKED_COHORT1_EXTRA": true,
+        "eval_target": 0.9895833333333334,
+        "shuffled_target": 0.21875,
+        "frozen_target": 0.2552083333333333,
+        "owner_recalls": 214,
+        "share_no_filler_lit": 1.0,
+        "share_other_lit_at_end": 0.009345794392523364,
+        "share_certified": 0.9719626168224299
+      },
+      {
+        "seed": 1302,
+        "json_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1302.json",
+        "json_sha256": "1d2aea88b8810e336d914656771bd4f011818ffd5c20b0252d35de2a30c90f63",
+        "cert_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1302.json.cert.json",
+        "cert_sha256": "c84f361b2a45a05aa1924bb74536a800554e6f07a42624e0bdc1e5a993f696a5",
+        "matches_LOCKED_COHORT1_EXTRA": true,
+        "eval_target": 0.9869791666666666,
+        "shuffled_target": 0.2265625,
+        "frozen_target": 0.22916666666666666,
+        "owner_recalls": 186,
+        "share_no_filler_lit": 1.0,
+        "share_other_lit_at_end": 0.12365591397849462,
+        "share_certified": 0.978494623655914
+      },
+      {
+        "seed": 1303,
+        "json_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1303.json",
+        "json_sha256": "1445b59dbe137e5de688899586a7a25565e814abe1d0fea3b2c6e2d90100cffa",
+        "cert_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1303.json.cert.json",
+        "cert_sha256": "5a3efd619644b3f73e62a28d426aabe88bc9ec8d67dc53be20b50996a4c2ba77",
+        "matches_LOCKED_COHORT1_EXTRA": true,
+        "eval_target": 0.9817708333333334,
+        "shuffled_target": 0.21875,
+        "frozen_target": 0.23958333333333334,
+        "owner_recalls": 199,
+        "share_no_filler_lit": 1.0,
+        "share_other_lit_at_end": 0.01507537688442211,
+        "share_certified": 0.9547738693467337
+      },
+      {
+        "seed": 1304,
+        "json_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1304.json",
+        "json_sha256": "9bd35b15b8f08c7f5c583a5b4ed24b708af1475b7d7c2bd44f01bf1bff8f27fa",
+        "cert_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1304.json.cert.json",
+        "cert_sha256": "58a3301e0db2c2d90d1a1ae97fdabd15997bb71909d4bec3a446cbbca319b197",
+        "matches_LOCKED_COHORT1_EXTRA": true,
+        "eval_target": 0.9791666666666666,
+        "shuffled_target": 0.23697916666666666,
+        "frozen_target": 0.2552083333333333,
+        "owner_recalls": 199,
+        "share_no_filler_lit": 1.0,
+        "share_other_lit_at_end": 0.01507537688442211,
+        "share_certified": 0.9949748743718593
+      },
+      {
+        "seed": 1305,
+        "json_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1305.json",
+        "json_sha256": "33467015159dbdfff8d55780ac354066a6b1f15857b1472d5c88e45d7ee8c1da",
+        "cert_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1305.json.cert.json",
+        "cert_sha256": "93544368f85d18979f4d880e380fdb9fd65952fa2b4ba385ea6957393ddeb8fa",
+        "matches_LOCKED_COHORT1_EXTRA": true,
+        "eval_target": 0.9869791666666666,
+        "shuffled_target": 0.25,
+        "frozen_target": 0.2734375,
+        "owner_recalls": 174,
+        "share_no_filler_lit": 1.0,
+        "share_other_lit_at_end": 0.08620689655172414,
+        "share_certified": 0.9942528735632183
+      },
+      {
+        "seed": 1306,
+        "json_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1306.json",
+        "json_sha256": "7fb85e5ce538008cce3dee1ea5579563dfc33796a252b6ab0166297983d47694",
+        "cert_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1306.json.cert.json",
+        "cert_sha256": "2467a7ad39dbd55b3d86aebbee7574ab267269dab2f3d80cb115c57423e4c344",
+        "matches_LOCKED_COHORT1_EXTRA": true,
+        "eval_target": 0.9895833333333334,
+        "shuffled_target": 0.20572916666666666,
+        "frozen_target": 0.2604166666666667,
+        "owner_recalls": 193,
+        "share_no_filler_lit": 0.9948186528497409,
+        "share_other_lit_at_end": 0.17616580310880828,
+        "share_certified": 0.7979274611398963
+      },
+      {
+        "seed": 1307,
+        "json_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1307.json",
+        "json_sha256": "37dd2676b4b69955feaae2f1cbc93ffa1932d9172961c905cbf4532e2b019fc8",
+        "cert_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1307.json.cert.json",
+        "cert_sha256": "3adbf584259f26eda7ca2484fcd36cd09586ed33351e6efe42dd6838cbb321ed",
+        "matches_LOCKED_COHORT1_EXTRA": true,
+        "eval_target": 0.9791666666666666,
+        "shuffled_target": 0.22135416666666666,
+        "frozen_target": 0.2630208333333333,
+        "owner_recalls": 223,
+        "share_no_filler_lit": 1.0,
+        "share_other_lit_at_end": 0.02242152466367713,
+        "share_certified": 0.9506726457399103
+      },
+      {
+        "seed": 1308,
+        "json_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1308.json",
+        "json_sha256": "77cb32d2858aa543e64312a47e37c4418cf2c92d1afdb3cf0752a55de5175b92",
+        "cert_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1308.json.cert.json",
+        "cert_sha256": "096e270cf6d72cff5a498d11a5ee734a982536f1d73b0223cf9a0787b11802d8",
+        "matches_LOCKED_COHORT1_EXTRA": true,
+        "eval_target": 1.0,
+        "shuffled_target": 0.2421875,
+        "frozen_target": 0.265625,
+        "owner_recalls": 172,
+        "share_no_filler_lit": 1.0,
+        "share_other_lit_at_end": 0.023255813953488372,
+        "share_certified": 0.9825581395348837
+      }
+    ],
+    "d32_exact_dedup_lives": [
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KL32_105_t3.json",
+        "sha256": "bf3d3e5d40b237039ee816573efa5c89018ff016960d919249e75db063406562",
+        "seed": 105,
+        "noise_tag": 3,
+        "per_combo": 512,
+        "eval_target": 1.0,
+        "shuffled_target": 0.21614583333333334,
+        "frozen_target": 0.23958333333333334,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KL32_105_t3.final.pkl",
+        "pkl_sha256": "9330ef3264aa2bff9b5f5998a828ff198706d82c1b7f21f8a97cba58148626e6",
+        "n_band_all": 1,
+        "nonband_ctx_slow_med": 5.1265852511032595,
+        "n_nb_ctx_homes": 8,
+        "n_nb_ctx_lt065_slow_or_read": 0
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KL32_105_t4.json",
+        "sha256": "e020c057d6039ab97320f0e990b56592c1704387dfb76d4696d0fdac70955de3",
+        "seed": 105,
+        "noise_tag": 4,
+        "per_combo": 512,
+        "eval_target": 0.9973958333333334,
+        "shuffled_target": 0.21354166666666666,
+        "frozen_target": 0.2630208333333333,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KL32_105_t4.final.pkl",
+        "pkl_sha256": "3e8967bffb2b52b518c19a5a854d855aa13b5785fe25fc0c7b75e405d9afc65c",
+        "n_band_all": 1,
+        "nonband_ctx_slow_med": 5.015206147124929,
+        "n_nb_ctx_homes": 7,
+        "n_nb_ctx_lt065_slow_or_read": 0
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KL32_105_t5.json",
+        "sha256": "2b1f72f467bedd669f279f80270a9b3a44453b2ba0c1718ce2540a15f2bda077",
+        "seed": 105,
+        "noise_tag": 5,
+        "per_combo": 512,
+        "eval_target": 0.9973958333333334,
+        "shuffled_target": 0.21875,
+        "frozen_target": 0.24739583333333334,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KL32_105_t5.final.pkl",
+        "pkl_sha256": "9f4fa3e0482d274ad07b610df9e257f09c8d97aa45514644c61a74be92b53089",
+        "n_band_all": 2,
+        "nonband_ctx_slow_med": 4.860013124102951,
+        "n_nb_ctx_homes": 9,
+        "n_nb_ctx_lt065_slow_or_read": 1
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KL32_106_t3.json",
+        "sha256": "5971347f96d70cbbed3638dd091556d54e3a0ded57c892b65045742cad4935a9",
+        "seed": 106,
+        "noise_tag": 3,
+        "per_combo": 512,
+        "eval_target": 0.9973958333333334,
+        "shuffled_target": 0.2552083333333333,
+        "frozen_target": 0.2552083333333333,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KL32_106_t3.final.pkl",
+        "pkl_sha256": "daf19a106427b639ca039063552c20c89d0e6da6c5bcd8e6209a8fc587398cc6",
+        "n_band_all": 2,
+        "nonband_ctx_slow_med": 5.261977742708984,
+        "n_nb_ctx_homes": 7,
+        "n_nb_ctx_lt065_slow_or_read": 0
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KL32_106_t4.json",
+        "sha256": "a0ee25a3971aca01455fb6544b31e89b9a85daa1f35e6d69583431ca022ce74f",
+        "seed": 106,
+        "noise_tag": 4,
+        "per_combo": 512,
+        "eval_target": 0.9921875,
+        "shuffled_target": 0.25,
+        "frozen_target": 0.24479166666666666,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KL32_106_t4.final.pkl",
+        "pkl_sha256": "4e939018b647399e0b8aee0235c97c5917f368b8c39f672274ef8576531fc82c",
+        "n_band_all": 1,
+        "nonband_ctx_slow_med": 5.198335661782128,
+        "n_nb_ctx_homes": 8,
+        "n_nb_ctx_lt065_slow_or_read": 0
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KL32_106_t5.json",
+        "sha256": "5d735eb0bf973d8b7e845bbea49eda0727fa8680853272921757b14afa95ea0b",
+        "seed": 106,
+        "noise_tag": 5,
+        "per_combo": 512,
+        "eval_target": 0.9973958333333334,
+        "shuffled_target": 0.2526041666666667,
+        "frozen_target": 0.2552083333333333,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1233/runs/KL32_106_t5.final.pkl",
+        "pkl_sha256": "69ca3abb511c111be1cd215d036e67768b61142fff5e0ee1dbdbdba77624059c",
+        "n_band_all": 1,
+        "nonband_ctx_slow_med": 5.118502587706594,
+        "n_nb_ctx_homes": 8,
+        "n_nb_ctx_lt065_slow_or_read": 0
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1301.json",
+        "sha256": "f1aa3c79cf3c1a687738997991dcdb03192b2e7a42ac9ed7586c45553647d48d",
+        "seed": 1301,
+        "noise_tag": 0,
+        "per_combo": 256,
+        "eval_target": 0.9895833333333334,
+        "shuffled_target": 0.21875,
+        "frozen_target": 0.2552083333333333,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1301.final.pkl",
+        "pkl_sha256": "2f199cf61d3c54a6c72860941ad67e8940c6cfe208cfe06c7d06b7a2f61c71d7",
+        "n_band_all": 0,
+        "nonband_ctx_slow_med": 4.9151486508261115,
+        "n_nb_ctx_homes": 8,
+        "n_nb_ctx_lt065_slow_or_read": 0
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1302.json",
+        "sha256": "1d2aea88b8810e336d914656771bd4f011818ffd5c20b0252d35de2a30c90f63",
+        "seed": 1302,
+        "noise_tag": 0,
+        "per_combo": 256,
+        "eval_target": 0.9869791666666666,
+        "shuffled_target": 0.2265625,
+        "frozen_target": 0.22916666666666666,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1302.final.pkl",
+        "pkl_sha256": "e131a040b22304bbbcfabde23956fb98d67990daa618907b1ce0eb2645578fb4",
+        "n_band_all": 1,
+        "nonband_ctx_slow_med": 4.93814808153369,
+        "n_nb_ctx_homes": 8,
+        "n_nb_ctx_lt065_slow_or_read": 0
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1303.json",
+        "sha256": "1445b59dbe137e5de688899586a7a25565e814abe1d0fea3b2c6e2d90100cffa",
+        "seed": 1303,
+        "noise_tag": 0,
+        "per_combo": 256,
+        "eval_target": 0.9817708333333334,
+        "shuffled_target": 0.21875,
+        "frozen_target": 0.23958333333333334,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1303.final.pkl",
+        "pkl_sha256": "a01f3deed8304f8452ede02e04d1e505dce8b26aee7ed81f2734a05ea9550529",
+        "n_band_all": 1,
+        "nonband_ctx_slow_med": 5.552821435599429,
+        "n_nb_ctx_homes": 7,
+        "n_nb_ctx_lt065_slow_or_read": 0
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1304.json",
+        "sha256": "9bd35b15b8f08c7f5c583a5b4ed24b708af1475b7d7c2bd44f01bf1bff8f27fa",
+        "seed": 1304,
+        "noise_tag": 0,
+        "per_combo": 256,
+        "eval_target": 0.9791666666666666,
+        "shuffled_target": 0.23697916666666666,
+        "frozen_target": 0.2552083333333333,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1304.final.pkl",
+        "pkl_sha256": "8051e2fd0f6a5232b559dfa4cd9954b0464946af296d5671da3778ac18963a18",
+        "n_band_all": 0,
+        "nonband_ctx_slow_med": 4.699988454626433,
+        "n_nb_ctx_homes": 8,
+        "n_nb_ctx_lt065_slow_or_read": 0
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1305.json",
+        "sha256": "33467015159dbdfff8d55780ac354066a6b1f15857b1472d5c88e45d7ee8c1da",
+        "seed": 1305,
+        "noise_tag": 0,
+        "per_combo": 256,
+        "eval_target": 0.9869791666666666,
+        "shuffled_target": 0.25,
+        "frozen_target": 0.2734375,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1305.final.pkl",
+        "pkl_sha256": "0c11351ce7c01bd37c13cda39bc90a179a48abcf6d2287515f6981fd7f6dfea3",
+        "n_band_all": 2,
+        "nonband_ctx_slow_med": 5.155814962544604,
+        "n_nb_ctx_homes": 8,
+        "n_nb_ctx_lt065_slow_or_read": 0
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1306.json",
+        "sha256": "7fb85e5ce538008cce3dee1ea5579563dfc33796a252b6ab0166297983d47694",
+        "seed": 1306,
+        "noise_tag": 0,
+        "per_combo": 256,
+        "eval_target": 0.9895833333333334,
+        "shuffled_target": 0.20572916666666666,
+        "frozen_target": 0.2604166666666667,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1306.final.pkl",
+        "pkl_sha256": "1aafae37ac285ccba2943844f8f5e006ba67a102e827c2ec9a76178fbf8fe2f1",
+        "n_band_all": 1,
+        "nonband_ctx_slow_med": 4.626419835929537,
+        "n_nb_ctx_homes": 8,
+        "n_nb_ctx_lt065_slow_or_read": 1
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1307.json",
+        "sha256": "37dd2676b4b69955feaae2f1cbc93ffa1932d9172961c905cbf4532e2b019fc8",
+        "seed": 1307,
+        "noise_tag": 0,
+        "per_combo": 256,
+        "eval_target": 0.9791666666666666,
+        "shuffled_target": 0.22135416666666666,
+        "frozen_target": 0.2630208333333333,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1307.final.pkl",
+        "pkl_sha256": "0ba48e4a8292230d7defaccfd2707126bc1169b0ae8c83670b3ec3de36b4f0d2",
+        "n_band_all": 1,
+        "nonband_ctx_slow_med": 5.144099512404779,
+        "n_nb_ctx_homes": 8,
+        "n_nb_ctx_lt065_slow_or_read": 0
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1308.json",
+        "sha256": "77cb32d2858aa543e64312a47e37c4418cf2c92d1afdb3cf0752a55de5175b92",
+        "seed": 1308,
+        "noise_tag": 0,
+        "per_combo": 256,
+        "eval_target": 1.0,
+        "shuffled_target": 0.2421875,
+        "frozen_target": 0.265625,
+        "has_pkl": true,
+        "pkl_path": "/Users/parzival/workspace/foundation-runs/d1244/runs32/A32l_1308.final.pkl",
+        "pkl_sha256": "40038043b0020699c93a1dff23893c02f1071fcf4cb8334a4f2b5eaa34e0aade",
+        "n_band_all": 1,
+        "nonband_ctx_slow_med": 5.050044395982637,
+        "n_nb_ctx_homes": 8,
+        "n_nb_ctx_lt065_slow_or_read": 0
+      }
+    ],
+    "gate_monopole_lives": [
+      {
+        "seed": 101,
+        "life_path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_life_101.json",
+        "life_sha256": "d65970e1c51a814769e51cd240094d34ee5e425d858756dd704c5455556dfcba",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9739583333333334,
+        "leak_eval": 0.11444052601830644
+      },
+      {
+        "seed": 102,
+        "life_path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_life_102.json",
+        "life_sha256": "ec6e70069f50182c11a364bb037b56c6e91c242a7238174b95b3f49c2f36d7e6",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9774305555555556,
+        "leak_eval": 0.10255707734095545
+      },
+      {
+        "seed": 103,
+        "life_path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_life_103.json",
+        "life_sha256": "8190429757cb1e9eb61e7b3f5f60a495a627f70d3d8fd419e64f85f7d4f3f985",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9791666666666666,
+        "leak_eval": 0.09874416285721198
+      },
+      {
+        "seed": 104,
+        "life_path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_life_104.json",
+        "life_sha256": "a35c5290b9de9519a8b8431f70d473b6645eb02752204d783d1b0d8473252aaa",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9861111111111112,
+        "leak_eval": 0.1043231412256473
+      },
+      {
+        "seed": 105,
+        "life_path": "/Users/parzival/workspace/foundation-scratch/mute_home_partb/r4_gate_cal/monopole/FCXP0KSL_bt-monopole_R64_W64_life_105.json",
+        "life_sha256": "1d778e5ae15088a5e73722043e62f87180f95e83281b43bd95fe3c7884a6aa0e",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9739583333333334,
+        "leak_eval": 0.10241275974050869
+      },
+      {
+        "seed": 106,
+        "life_path": "/Users/parzival/workspace/foundation-scratch/mute_home_partb/r4_gate_cal/monopole/FCXP0KSL_bt-monopole_R64_W64_life_106.json",
+        "life_sha256": "54f83b92bdc6d27fded5dd03422e27aca53f226e833781458fa06fe8cf4abc24",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9861111111111112,
+        "leak_eval": 0.09894578762951751
+      },
+      {
+        "seed": 107,
+        "life_path": "/Users/parzival/workspace/foundation-scratch/mute_home_partb/r4_gate_cal/monopole/FCXP0KSL_bt-monopole_R64_W64_life_107.json",
+        "life_sha256": "172ab5cf3ddcf60b313b17f11c792b9ccddf95ad13dab7b83af00864809a6280",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9809027777777778,
+        "leak_eval": 0.09794843633917792
+      },
+      {
+        "seed": 108,
+        "life_path": "/Users/parzival/workspace/foundation-scratch/mute_home_partb/r4_gate_cal/monopole/FCXP0KSL_bt-monopole_R64_W64_life_108.json",
+        "life_sha256": "73f2b4161e9335789cef5e6940fbe535c0bf2b229af5f065dc5f7e36d40e6e05",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9826388888888888,
+        "leak_eval": 0.10129595512857428
+      },
+      {
+        "seed": 109,
+        "life_path": "/Users/parzival/workspace/foundation-scratch/mute_home_partb/r4_gate_cal/monopole/FCXP0KSL_bt-monopole_R64_W64_life_109.json",
+        "life_sha256": "78b1ee18028e16925238b3cde3c6b8ced92f0d2d68e174264c53e00975332464",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.96875,
+        "leak_eval": 0.09821172114092463
+      },
+      {
+        "seed": 110,
+        "life_path": "/Users/parzival/workspace/foundation-scratch/mute_home_partb/r4_gate_cal/monopole/FCXP0KSL_bt-monopole_R64_W64_life_110.json",
+        "life_sha256": "5c770c6f703a2e5cc39d379cb3f68e2ff0e00115c08d3735a058e4614d767929",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9809027777777778,
+        "leak_eval": 0.10111161544071598
+      },
+      {
+        "seed": 111,
+        "life_path": "/Users/parzival/workspace/foundation-scratch/mute_home_partb/r4_gate_cal/monopole/FCXP0KSL_bt-monopole_R64_W64_life_111.json",
+        "life_sha256": "a8c6ae8ad94230f184e367e8417d17d103be868810265434fb1ec3c1bfe4a7b0",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9774305555555556,
+        "leak_eval": 0.1038662067557524
+      },
+      {
+        "seed": 112,
+        "life_path": "/Users/parzival/workspace/foundation-scratch/mute_home_partb/r4_gate_cal/monopole/FCXP0KSL_bt-monopole_R64_W64_life_112.json",
+        "life_sha256": "2ee6f73ba87a44f9872beee802486847c646733305a4efa41bed5fb827a53228",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.96875,
+        "leak_eval": 0.10364486945016113
+      },
+      {
+        "seed": 1801,
+        "life_path": "/Users/parzival/workspace/foundation-runs/d1244/gate_lf/FCXP0KSL_R64_W64_life_1801.json",
+        "life_sha256": "2fdb621daa8e9a9b0f3f9071b31dcf97f25157c9a0e869a64c47f58458b57568",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9878472222222222,
+        "leak_eval": 0.12450317236872155
+      },
+      {
+        "seed": 1802,
+        "life_path": "/Users/parzival/workspace/foundation-runs/d1244/gate_lf/FCXP0KSL_R64_W64_life_1802.json",
+        "life_sha256": "a3b28cb87684aa5bb15b6945056bcdbed6b23924651c1bccf73933bc68adfc06",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9895833333333334,
+        "leak_eval": 0.10129333834220092
+      },
+      {
+        "seed": 1803,
+        "life_path": "/Users/parzival/workspace/foundation-runs/d1244/gate_lf/FCXP0KSL_R64_W64_life_1803.json",
+        "life_sha256": "4f91c0149eba2db1355853aabfb95c9cf46088383dcde2ae221f09f114438731",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9930555555555556,
+        "leak_eval": 0.09329066911406679
+      },
+      {
+        "seed": 1804,
+        "life_path": "/Users/parzival/workspace/foundation-runs/d1244/gate_lf/FCXP0KSL_R64_W64_life_1804.json",
+        "life_sha256": "f940b9490fcbb2a0fcb0ff4aeea52a22a299da162578ab7c09f81776a921c2a7",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9791666666666666,
+        "leak_eval": 0.1006756359659079
+      },
+      {
+        "seed": 1805,
+        "life_path": "/Users/parzival/workspace/foundation-runs/d1244/gate_lf/FCXP0KSL_R64_W64_life_1805.json",
+        "life_sha256": "f42c02127d9bd992a7cbf11cd9aacc8bff1f18f5db9a9ed0b0aacb5ce9027508",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9670138888888888,
+        "leak_eval": 0.11171579275635603
+      },
+      {
+        "seed": 1806,
+        "life_path": "/Users/parzival/workspace/foundation-runs/d1244/gate_lf/FCXP0KSL_R64_W64_life_1806.json",
+        "life_sha256": "e67a3c6c0aa5635de73c42eb16c2d74c05a587630a76a5c515e1e166759acc75",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9826388888888888,
+        "leak_eval": 0.09169487899415338
+      },
+      {
+        "seed": 1807,
+        "life_path": "/Users/parzival/workspace/foundation-runs/d1244/gate_lf/FCXP0KSL_R64_W64_life_1807.json",
+        "life_sha256": "214c87960b8fa333b49b5e01e6ae0d3eda649f46512dd165a3145f2276842b98",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9878472222222222,
+        "leak_eval": 0.12833455012885228
+      },
+      {
+        "seed": 1808,
+        "life_path": "/Users/parzival/workspace/foundation-runs/d1244/gate_lf/FCXP0KSL_R64_W64_life_1808.json",
+        "life_sha256": "8941a870a1248b9e976aa73fc57e5e6463ac46dba702b36aa0101f74f19c7b47",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9722222222222222,
+        "leak_eval": 0.10436505705134229
+      }
+    ],
+    "gate_unit0_lives": [
+      {
+        "seed": 101,
+        "life_path": "/Users/parzival/workspace/foundation-scratch/mute_home_partb/d3_gate101_unit0/FCXP0KSL_bt-unit0_phasor_R64_W64_life_101.json",
+        "life_sha256": "c0b65884f27e1d4a394dbb900b99b7e69a524cfde05eed20dbef71d9999ed7be",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9739583333333334,
+        "leak_eval": 0.10887651961786236
+      },
+      {
+        "seed": 102,
+        "life_path": "/Users/parzival/workspace/foundation-scratch/mute_home_partb/r4_gate_cal/unit0_phasor/FCXP0KSL_bt-unit0_phasor_R64_W64_life_102.json",
+        "life_sha256": "a150a11f1d1fa68d1c2a8c60ab55498cf9982f1e8abc2837fa3c87f54fd1aae8",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9652777777777778,
+        "leak_eval": 0.10131165225708488
+      },
+      {
+        "seed": 103,
+        "life_path": "/Users/parzival/workspace/foundation-scratch/mute_home_partb/r4_gate_cal/unit0_phasor/FCXP0KSL_bt-unit0_phasor_R64_W64_life_103.json",
+        "life_sha256": "b05f3d22ff0abac5c654a916a1a042478b62ebe74438a304da34ae479855a889",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9791666666666666,
+        "leak_eval": 0.09853497274739301
+      },
+      {
+        "seed": 104,
+        "life_path": "/Users/parzival/workspace/foundation-scratch/mute_home_partb/r4_gate_cal/unit0_phasor/FCXP0KSL_bt-unit0_phasor_R64_W64_life_104.json",
+        "life_sha256": "560b84b2339de672bd41cb58635b8c6d9334812332f197f196b6f01e9d59c2f8",
+        "all_r15_pass": true,
+        "rungs": {
+          "R1": true,
+          "R2": true,
+          "R3": true,
+          "R4": true,
+          "R5": true
+        },
+        "train_success_B": 0.9861111111111112,
+        "leak_eval": 0.10427846449535637
+      }
+    ]
+  },
+  "total_seconds": 225.11
+}
