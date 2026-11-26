@@ -1,0 +1,1407 @@
+--- generate_report_r1_backup.py	2026-11-26 11:27:19
++++ generate_report.py	2026-11-26 11:47:10
+@@ -1,19 +1,32 @@
+ """
+-Independent Report & Audit Manifest Generator for d405_wseq_autonomous_clock (v2.3)
+-===================================================================================
++Independent Report & Audit Manifest Generator for d405_wseq_autonomous_clock (v2.3, Final Sign-Off)
++====================================================================================================
+ 
+-STRICT INDEPENDENCE:
+-  - Imports ZERO functions, constants, or statistics from `run_v2_3.py` or `seq_organism_v2_3.py`.
+-  - Recomputes EVERY summary mean/SD/CI, distinct-home count, teleport/clamp/retry total,
+-    exact two-sided Wilcoxon signed-rank p-value (DP + scipy.stats.wilcoxon when tie-free),
+-    exact two-sided binomial sign p-value (scipy.stats.binomtest), and within-family
+-    Holm-Bonferroni adjusted p-value directly from raw per-seed JSON records.
+-  - Cross-checks all 22 preregistered tests, all shard-vs-merged records, PREREG_LOCK.json
+-    SHA-256 & timestamp monotonicity (locked <= started <= finished), 3-way bit-exact
+-    determinism (python3 vs python3 -O vs shard_0 seed 321), live P2 import paths &
+-    git log since lock, and markdown table formatting (0 lint errors).
+-  - All qualitative conclusions and status badges are dynamically branched from or explicitly
+-    asserted against the verified recomputed numbers before rendering.
++STRICT STATISTICAL INDEPENDENCE & PYTHON -O SAFETY:
++  - Performs zero direct imports from `run_v2_3.py` or `seq_organism_v2_3.py` for any
++    statistical computation or summary aggregation. (Both frozen modules are imported
++    solely inside an isolated subprocess in `run_live_p2_import_check` to record the
++    live resolved paths and SHA-256 digests of `lm_core` files.)
++  - All verification checks use explicit `check(...)` -> `RuntimeError` (never `assert`),
++    so running under `python3 -O` cannot silently strip any check.
++  - Recomputes EVERY arm mean, across-seed SD, 95% t-CI, distinct-home count, teleport /
++    clamp / retry total, `max e2e |ΔC|` (separately for `iti_seq_scale = 0` vs live-ITI arms),
++    `max_refrac_inh_during_ep` (all 10 homeostat arms), `max_refrac_inh_during_roll` (all 6 T2
++    homeostat arms that log it), and all 22 preregistered paired tests directly from raw
++    per-seed JSON records.
++  - Cross-checks all 22 exact two-sided Wilcoxon signed-rank p-values using THREE paths:
++      (1) Independent DP over doubled average ranks (Pratt=False);
++      (2) Completely independent brute-force 2^m exact sign-flip permutation enumeration
++          using `scipy.stats.rankdata` (all 22/22 tests, zero DP);
++      (3) `scipy.stats.wilcoxon(..., method='exact')` on all tie-free tests.
++    Plus `scipy.stats.binomtest` on all 22/22 secondary sign tests and independent
++    within-family Holm-Bonferroni adjustments.
++  - Verifies PREREG_LOCK.json SHA-256, `results_dev.json["code_sha256"]` match against frozen
++    code hashes (P-c / G3), Round-1 SHA-256 integrity of the 3 fresh JSON files (R4),
++    lock-time vs live `lm_core` module hashes, timestamp monotonicity (locked <= started <= finished),
++    shard-vs-merged record equality (20/20 seeds), bit-exact re-execution across 3 runs on 2 seeds
++    (shard-0 seed 321 `python3` & `python3 -O`, shard-1 seed 322 `python3`), and 0 markdown table
++    lint errors (recorded AFTER linting).
+ """
+ 
+ from __future__ import annotations
+@@ -27,13 +40,26 @@
+ from pathlib import Path
+ 
+ import numpy as np
+-from scipy.stats import binomtest, t as student_t, wilcoxon as scipy_wilcoxon
++from scipy.stats import binomtest, rankdata, t as student_t, wilcoxon as scipy_wilcoxon
+ 
+ OUT_DIR = Path("/Users/parzival/workspace/foundation-scratch/wseq_autonomous_clock")
+ REPO_INTEGRATE2 = Path("/Users/parzival/workspace/foundation-lean-integrate2")
+ REPO_ORGANISM = Path("/Users/parzival/workspace/foundation-organism")
+ 
++# Expected Round-1 SHA-256 digests of the 3 fresh result files (R4 integrity check)
++ROUND1_FRESH_SHA256 = {
++    "results_fresh_shard_0_of_2.json": "f1cffce246a531c0d991f1f8a764ebb5f7355dc83fef521872d4b4ab1bbb067d",
++    "results_fresh_shard_1_of_2.json": "31bc95a7e3f7fc63f89f6edb1d2828232d8244e093ad4b9b5540db28eff17581",
++    "results_fresh.json": "62bdf9cddd96b16098a457c0052acd261866649e71eebb11ef945addd5d94318",
++}
+ 
++
++def check(cond: bool, msg: str = "Verification check failed") -> None:
++    """Explicit runtime check immune to `python3 -O` assertion stripping."""
++    if not cond:
++        raise RuntimeError(msg)
++
++
+ def sha256_file(path: Path) -> str:
+     h = hashlib.sha256()
+     h.update(path.read_bytes())
+@@ -45,7 +71,7 @@
+ 
+ 
+ # =================================================================================================
+-# INDEPENDENT STATISTICAL ENGINE (ZERO IMPORTS FROM run_v2_3.py)
++# INDEPENDENT STATISTICAL ENGINE (ZERO DIRECT IMPORTS FROM run_v2_3.py OR seq_organism_v2_3.py)
+ # =================================================================================================
+ def indep_stats(vals: list[float]) -> dict:
+     arr = np.asarray(vals, dtype=np.float64)
+@@ -67,15 +93,42 @@
+     }
+ 
+ 
+-def indep_wilcoxon_exact_dp(diffs: np.ndarray) -> tuple[float, float | None, bool]:
++def indep_wilcoxon_exact_signflip(diffs: np.ndarray) -> float:
++    """Brute-force exact 2^m sign-flip permutation enumeration over doubled average ranks (zero DP).
++    Uses `scipy.stats.rankdata` independently of the DP ranker and materializes all 2^m subset sums.
++    """
++    nz = diffs[np.abs(diffs) > 1e-12]
++    m = len(nz)
++    if m == 0:
++        return 1.0
++    # Round at 1e-12 before rankdata to eliminate IEEE-754 subtraction dust (e.g. 0.3-0.1 vs 0.8-0.6)
++    ranks = rankdata(np.round(np.abs(nz), 12), method="average")
++    r2 = np.rint(2.0 * ranks).astype(np.int64)
++    s_tot = int(np.sum(r2))
++    w_obs2 = int(np.sum(r2[nz > 0.0]))
++    dev_obs2 = abs(2 * w_obs2 - s_tot)
++
++    m1 = m // 2
++    left = np.array([0], dtype=np.int64)
++    for w in r2[:m1]:
++        left = np.concatenate([left, left + w])
++    right = np.array([0], dtype=np.int64)
++    for w in r2[m1:]:
++        right = np.concatenate([right, right + w])
++    all_sums = left[:, None] + right[None, :]
++    check(all_sums.size == (1 << m), f"Expected 2^{m} patterns, got {all_sums.size}")
++    extreme = int(np.sum(np.abs(2 * all_sums - s_tot) >= dev_obs2))
++    return float(extreme) / float(1 << m)
++
++
++def indep_wilcoxon_exact_dp(diffs: np.ndarray) -> tuple[float, float, float | None, bool]:
+     """Exact two-sided Wilcoxon signed-rank p (Pratt=False, zero diffs dropped, ties averaged).
+-    Also returns scipy.stats.wilcoxon(method='exact') p when m > 0 and |diffs| has no ties,
+-    else None (never fabricating a scipy value on ties or m=0).
++    Returns (p_dp, p_signflip_2pow_m, p_scipy_if_tie_free_else_None, has_ties).
+     """
+     nz = diffs[np.abs(diffs) > 1e-12]
+     m = len(nz)
+     if m == 0:
+-        return 1.0, None, False
++        return 1.0, 1.0, None, False
+ 
+     abs_nz = np.abs(nz)
+     idx_sort = np.argsort(abs_nz)
+@@ -109,12 +162,16 @@
+     tail_cnt = sum(int(dp[s]) for s in range(total_r2 + 1) if dp[s] and abs(2 * s - total_r2) >= obs_dev2)
+     p_dp = float(tail_cnt) / float(1 << m)
+ 
++    # Brute-force 2^m exact sign-flip permutation cross-check (G4)
++    p_sf = indep_wilcoxon_exact_signflip(diffs)
++    check(abs(p_sf - p_dp) < 1e-12, f"Wilcoxon DP vs 2^m sign-flip mismatch: {p_dp} vs {p_sf}")
++
+     p_scipy = None
+     if not has_ties:
+         p_scipy = float(scipy_wilcoxon(nz, zero_method="wilcox", alternative="two-sided", method="exact").pvalue)
+-        assert abs(p_scipy - p_dp) < 1e-10, f"Wilcoxon DP vs scipy mismatch: {p_dp} vs {p_scipy}"
++        check(abs(p_scipy - p_dp) < 1e-10, f"Wilcoxon DP vs scipy mismatch: {p_dp} vs {p_scipy}")
+ 
+-    return p_dp, p_scipy, has_ties
++    return p_dp, p_sf, p_scipy, has_ties
+ 
+ 
+ def indep_paired_test(treat: list[float], ctrl: list[float]) -> dict:
+@@ -126,7 +183,7 @@
+     ties = int(len(diffs) - wins - losses)
+     n_eff = wins + losses
+     p_sign = 1.0 if n_eff == 0 else float(binomtest(max(wins, losses), n_eff, 0.5, alternative="two-sided").pvalue)
+-    p_wilc, p_scipy, has_ties = indep_wilcoxon_exact_dp(diffs)
++    p_wilc, p_sf, p_scipy, has_ties = indep_wilcoxon_exact_dp(diffs)
+     st = indep_stats(diffs.tolist())
+     return {
+         "n_seeds": len(diffs),
+@@ -139,6 +196,7 @@
+         "ties": ties,
+         "losses": losses,
+         "wilcoxon_p": p_wilc,
++        "wilcoxon_signflip_2pow_m_p": p_sf,
+         "wilcoxon_scipy_tie_free_p": p_scipy,
+         "has_ties": has_ties,
+         "sign_p": p_sign,
+@@ -170,12 +228,7 @@
+ 
+ 
+ def strip_runtime(rec: dict) -> dict:
+-    out = {}
+-    for k, v in rec.items():
+-        if k == "seed_runtime_seconds":
+-            continue
+-        out[k] = v
+-    return out
++    return {k: v for k, v in rec.items() if k != "seed_runtime_seconds"}
+ 
+ 
+ def lint_markdown_tables(md_text: str) -> list[str]:
+@@ -214,34 +267,54 @@
+     return f"{100.0 * x:.{dec}f}%"
+ 
+ 
+-def fmt_pp(x: float, dec: int = 1) -> str:
+-    sign = "+" if x >= 0 else ""
+-    return f"{sign}{100.0 * x:.{dec}f} pp"
++def fmt_pp(x: float, dec: int = 1, unicode_minus: bool = False) -> str:
++    val = 100.0 * x
++    s = f"{val:+.{dec}f} pp"
++    return s.replace("-", "−") if unicode_minus else s
+ 
+ 
+-def fmt_ci_pp(lo: float, hi: float, dec: int = 1) -> str:
+-    slo = "+" if lo >= 0 else ""
+-    shi = "+" if hi >= 0 else ""
+-    return f"[{slo}{100.0 * lo:.{dec}f}, {shi}{100.0 * hi:.{dec}f}] pp"
++def fmt_ci_pp(lo: float, hi: float, dec: int = 1, unicode_minus: bool = False, suffix: str = " pp") -> str:
++    slo = f"{100.0 * lo:+.{dec}f}"
++    shi = f"{100.0 * hi:+.{dec}f}"
++    if unicode_minus:
++        slo = slo.replace("-", "−")
++        shi = shi.replace("-", "−")
++    return f"[{slo}, {shi}]{suffix}"
+ 
+ 
+ def fmt_wtl(t: dict) -> str:
+     return f"{t['wins']}/{t['ties']}/{t['losses']}"
+ 
+ 
+-def fmt_p_line(name: str, t: dict, h_w: dict, h_s: dict, is_pct: bool = True) -> str:
++def fmt_sci(x: float) -> str:
++    return "0.0" if x == 0.0 else f"{x:.3e}"
++
++
++def fmt_claim_p(p: float) -> str:
++    if p < 1e-3:
++        s = f"{p:.1e}"
++        base, exp = s.split("e")
++        return f"{base}e{int(exp)}"
++    if p < 1e-2:
++        return f"{p:.4f}"
++    return f"{p:.3f}"
++
++
++def fmt_p_line(name: str, t: dict, h_w: dict, h_s: dict, *, is_pct: bool = True, role: str = "improvement", note: str = "") -> str:
+     diff_str = fmt_pp(t["mean_diff"], 2) if is_pct else f"{t['mean_diff']:+.4f}"
+     ci_str = fmt_ci_pp(t["ci_low"], t["ci_high"], 2) if is_pct else f"[{t['ci_low']:+.4f}, {t['ci_high']:+.4f}]"
+-    tag = "SIG" if h_w["sig"] else "ns"
++    tag_w = "SIG" if h_w["sig"] else "ns"
++    tag_s = "SIG" if h_s["sig"] else "ns"
++    extra = f" — {note}" if note else ""
+     return (
+-        f"- **`{name}`:** diff `{diff_str}` (95% CI `{ci_str}`), `{fmt_wtl(t)}`, "
+-        f"raw Wilc `{t['wilcoxon_p']:.6f}` (Holm `{h_w['holm_adj_p']:.6f}`, {tag}), "
+-        f"Sign `{t['sign_p']:.6f}` (Holm `{h_s['holm_adj_p']:.6f}`)"
++        f"- **`{name}`** ({role}): diff `{diff_str}` (95% CI `{ci_str}`), `{fmt_wtl(t)}`, "
++        f"Wilc raw `{t['wilcoxon_p']:.6f}` (Holm `{h_w['holm_adj_p']:.6f}`, {tag_w}), "
++        f"Sign raw `{t['sign_p']:.6f}` (Holm `{h_s['holm_adj_p']:.6f}`, {tag_s}){extra}"
+     )
+ 
+ 
+ def run_live_p2_import_check(locked_at_utc: str) -> dict:
+-    """Spawn a clean subprocess in OUT_DIR to record actual imported non-stdlib/non-site files."""
++    """Spawn an isolated subprocess in OUT_DIR to record live imported lm_core & frozen files."""
+     code = "\n".join([
+         "import hashlib, json, sys",
+         "from pathlib import Path",
+@@ -266,7 +339,7 @@
+     loaded = json.loads(proc.stdout.strip())
+     lm_mods = {k: v for k, v in loaded.items() if k == "lm_core" or k.startswith("lm_core.")}
+     all_from_int2 = all(v["path"].startswith(str(REPO_INTEGRATE2) + "/") for v in lm_mods.values())
+-    assert all_from_int2 and len(lm_mods) >= 10
++    check(all_from_int2 and len(lm_mods) >= 10, f"P2 lm_core import trace check failed: {lm_mods}")
+ 
+     fo_identical = {}
+     for k, v in lm_mods.items():
+@@ -299,8 +372,6 @@
+ 
+ 
+ def main():
+-    checks = 0
+-
+     lock_path = OUT_DIR / "PREREG_LOCK.json"
+     dev_path = OUT_DIR / "results_dev.json"
+     fresh_path = OUT_DIR / "results_fresh.json"
+@@ -308,11 +379,18 @@
+     s1_path = OUT_DIR / "results_fresh_shard_1_of_2.json"
+     det_py_path = OUT_DIR / "determinism_py.json"
+     det_pyO_path = OUT_DIR / "determinism_pyO.json"
++    det_s322_path = OUT_DIR / "determinism_s322_py.json"
+ 
+-    for req in (lock_path, dev_path, fresh_path, s0_path, s1_path, det_py_path, det_pyO_path):
+-        assert req.exists(), f"Missing required artifact: {req}"
+-        checks += 1
++    for req in (lock_path, dev_path, fresh_path, s0_path, s1_path, det_py_path, det_pyO_path, det_s322_path):
++        check(req.exists(), f"Missing required artifact: {req}")
+ 
++    # R4: Verify exact Round-1 SHA-256 digests of the 3 fresh JSON files
++    r4_fresh_hash_matches = {}
++    for fname, expected_sha in ROUND1_FRESH_SHA256.items():
++        actual_sha = sha256_file(OUT_DIR / fname)
++        check(actual_sha == expected_sha, f"R4 fresh hash mismatch for {fname}: {actual_sha} != {expected_sha}")
++        r4_fresh_hash_matches[fname] = {"expected": expected_sha, "actual": actual_sha, "match": True}
++
+     lock = json.loads(lock_path.read_text())
+     dev = json.loads(dev_path.read_text())
+     fresh = json.loads(fresh_path.read_text())
+@@ -320,75 +398,89 @@
+     s1 = json.loads(s1_path.read_text())
+     det_py = json.loads(det_py_path.read_text())
+     det_pyO = json.loads(det_pyO_path.read_text())
++    det_s322 = json.loads(det_s322_path.read_text())
+ 
+-    # 1. Verify frozen code & lock hashes
++    # 1. Verify frozen code hashes, lock hashes, AND dev embedded code_sha256 (G3 / P-c)
+     lock_sha = sha256_file(lock_path)
+     for fname, locked_h in lock["frozen_code_sha256"].items():
+         cur_h = sha256_file(OUT_DIR / fname)
+-        assert cur_h == locked_h, f"Frozen code hash mismatch for {fname}"
+-        assert fresh["code_sha256"][fname] == locked_h
+-        assert s0["code_sha256"][fname] == locked_h
+-        assert s1["code_sha256"][fname] == locked_h
+-        checks += 4
+-    assert fresh["prereg_lock_sha256"] == lock_sha
+-    assert s0["prereg_lock_sha256"] == lock_sha
+-    assert s1["prereg_lock_sha256"] == lock_sha
+-    assert det_py["prereg_lock_sha256"] == lock_sha
+-    assert det_pyO["prereg_lock_sha256"] == lock_sha
+-    assert sha256_file(dev_path) == lock["dev_artifacts_sha256"]["results_dev.json"]
+-    checks += 6
++        check(cur_h == locked_h, f"Frozen code hash mismatch for {fname}")
++        check(fresh["code_sha256"][fname] == locked_h, f"fresh code_sha256 mismatch for {fname}")
++        check(s0["code_sha256"][fname] == locked_h, f"s0 code_sha256 mismatch for {fname}")
++        check(s1["code_sha256"][fname] == locked_h, f"s1 code_sha256 mismatch for {fname}")
++        check(dev["code_sha256"][fname] == locked_h, f"results_dev.json code_sha256 mismatch for {fname}")
++        check(det_py["code_sha256"][fname] == locked_h, f"det_py code_sha256 mismatch for {fname}")
++        check(det_pyO["code_sha256"][fname] == locked_h, f"det_pyO code_sha256 mismatch for {fname}")
++        check(det_s322["code_sha256"][fname] == locked_h, f"det_s322 code_sha256 mismatch for {fname}")
++    dev_code_matches_frozen = (dev["code_sha256"] == lock["frozen_code_sha256"])
++    check(dev_code_matches_frozen is True, "dev code_sha256 dict != lock frozen_code_sha256")
+ 
++    for tag, obj in [("fresh", fresh), ("s0", s0), ("s1", s1), ("det_py", det_py), ("det_pyO", det_pyO), ("det_s322", det_s322)]:
++        check(obj["prereg_lock_sha256"] == lock_sha, f"prereg_lock_sha256 mismatch in {tag}")
++    check(sha256_file(dev_path) == lock["dev_artifacts_sha256"]["results_dev.json"], "results_dev.json SHA mismatch vs lock")
++
+     # 2. Verify timestamps (locked <= started <= finished) AND mtime ordering
+     t_lock = parse_iso(lock["locked_at_utc"])
+-    for tag, obj in [("shard_0", s0), ("shard_1", s1), ("fresh_merged", fresh), ("det_py", det_py), ("det_pyO", det_pyO)]:
++    for tag, obj in [
++        ("shard_0", s0), ("shard_1", s1), ("fresh_merged", fresh),
++        ("det_s321_py", det_py), ("det_s321_pyO", det_pyO), ("det_s322_py", det_s322),
++    ]:
+         t_st = parse_iso(obj["started_at_utc"])
+         t_fn = parse_iso(obj["finished_at_utc"])
+-        assert t_lock <= t_st <= t_fn, f"Timestamp violation in {tag}: lock={t_lock} st={t_st} fn={t_fn}"
+-        checks += 2
+-    assert lock_path.stat().st_mtime <= s0_path.stat().st_mtime
+-    assert lock_path.stat().st_mtime <= s1_path.stat().st_mtime
+-    assert lock_path.stat().st_mtime <= fresh_path.stat().st_mtime
+-    checks += 3
++        check(t_lock <= t_st <= t_fn, f"Timestamp violation in {tag}: lock={t_lock} st={t_st} fn={t_fn}")
++    check(lock_path.stat().st_mtime <= s0_path.stat().st_mtime, "mtime lock > s0")
++    check(lock_path.stat().st_mtime <= s1_path.stat().st_mtime, "mtime lock > s1")
++    check(lock_path.stat().st_mtime <= fresh_path.stat().st_mtime, "mtime lock > fresh")
+ 
+-    # 3. Verify shard-vs-merged record integrity
++    # 3. Verify shard-vs-merged record integrity (20/20 seeds)
+     shard_by_seed = {}
+     for sd in (s0, s1):
+         for rec in sd["per_seed_records"]:
+             s = rec["seed"]
+-            assert s not in shard_by_seed, f"Duplicate seed {s} across shards"
++            check(s not in shard_by_seed, f"Duplicate seed {s} across shards")
+             shard_by_seed[s] = rec
+-            checks += 1
+     fresh_rows = fresh["results"]["per_seed"]
+     fresh_seeds = [r["seed"] for r in fresh_rows]
+-    assert fresh_seeds == list(range(321, 341))
+-    assert sorted(shard_by_seed.keys()) == fresh_seeds
++    check(fresh_seeds == list(range(321, 341)), f"Unexpected fresh seeds: {fresh_seeds}")
++    check(sorted(shard_by_seed.keys()) == fresh_seeds, "Shard seed keys != fresh seeds")
+     for r in fresh_rows:
+-        assert r == shard_by_seed[r["seed"]], f"Shard vs merged mismatch on seed {r['seed']}"
+-        checks += 1
++        check(r == shard_by_seed[r["seed"]], f"Shard vs merged mismatch on seed {r['seed']}")
+ 
+-    # 4. Verify 3-way bit-exact determinism (python3 vs python3 -O vs shard_0 seed 321)
+-    assert det_py["python_optimize_flag"] == 0
+-    assert det_pyO["python_optimize_flag"] >= 1
+-    rec_py = strip_runtime(det_py["seed_record"])
+-    rec_pyO = strip_runtime(det_pyO["seed_record"])
+-    rec_s0_321 = strip_runtime(shard_by_seed[321])
+-    det_py_vs_pyO = (rec_py == rec_pyO)
+-    det_py_vs_shard = (rec_py == rec_s0_321)
+-    det_pyO_vs_shard = (rec_pyO == rec_s0_321)
+-    assert det_py_vs_pyO and det_py_vs_shard and det_pyO_vs_shard, "Determinism mismatch!"
+-    checks += 5
++    # 4. Deterministic re-execution verification across BOTH shards (3 runs on 2 seeds: 321 & 322)
++    check(det_py["python_optimize_flag"] == 0, "det_py optimize != 0")
++    check(det_pyO["python_optimize_flag"] >= 1, "det_pyO optimize < 1")
++    check(det_s322["python_optimize_flag"] == 0, "det_s322 optimize != 0")
++    rec_321_py = strip_runtime(det_py["seed_record"])
++    rec_321_pyO = strip_runtime(det_pyO["seed_record"])
++    rec_321_s0 = strip_runtime(shard_by_seed[321])
++    rec_322_py = strip_runtime(det_s322["seed_record"])
++    rec_322_s1 = strip_runtime(shard_by_seed[322])
+ 
+-    # 5. Live P2 import check
+-    p2_live = run_live_p2_import_check(lock["locked_at_utc"])
+-    assert p2_live["all_loaded_lm_core_from_integrate2"] is True
+-    assert p2_live["git_log_organism_since_lock"] == ""
+-    assert p2_live["git_status_organism_live"] == ""
+-    checks += 3
++    det_321_py_vs_s0 = (rec_321_py == rec_321_s0)
++    det_321_pyO_vs_s0 = (rec_321_pyO == rec_321_s0)
++    det_321_py_vs_pyO = (rec_321_py == rec_321_pyO)
++    det_322_py_vs_s1 = (rec_322_py == rec_322_s1)
++    verified_det_runs = [
++        {"seed": 321, "shard": 0, "mode": "python3", "match": det_321_py_vs_s0},
++        {"seed": 321, "shard": 0, "mode": "python3 -O", "match": det_321_pyO_vs_s0},
++        {"seed": 322, "shard": 1, "mode": "python3", "match": det_322_py_vs_s1},
++    ]
++    check(all(x["match"] for x in verified_det_runs) and det_321_py_vs_pyO, "Determinism mismatch!")
++    n_det_runs = len(verified_det_runs)
++    det_distinct_seeds = sorted({x["seed"] for x in verified_det_runs})
+ 
+-    # 6. Independent recomputation of ALL 22 preregistered paired tests & 4 Holm families
++    # 5. Live P2 import check & exact lock-time vs live loaded_modules hash equality
++    p2_live = run_live_p2_import_check(lock["locked_at_utc"])
++    check(p2_live["all_loaded_lm_core_from_integrate2"] is True, "P2 lm_core not all from integrate2")
++    check(p2_live["git_log_organism_since_lock"] == "", f"git log since lock non-empty: {p2_live['git_log_organism_since_lock']}")
++    check(p2_live["git_status_organism_live"] == "", f"git status organism non-empty: {p2_live['git_status_organism_live']}")
++    p2_lock_vs_live_identical = (p2_live["loaded_modules"] == lock["p2_runtime_import_trace"]["loaded_modules"])
++    check(p2_lock_vs_live_identical is True, "P2 live loaded_modules differs from PREREG_LOCK.json p2_runtime_import_trace!")
++
++    # 6. Independent recomputation of ALL 22 preregistered paired tests (DP + 2^m exact sign-flip + scipy)
+     rows = fresh_rows
+     test_vectors = {
+-        # Family A1 (6 tests)
++        # Family A1 (6 tests: 4 improvement, 2 C0 no-difference contrasts)
+         "A1_clock::T2_J12::C2c_vperp_vs_C2b_unscaled": (
+             [r["a1_clock"]["C2c_200tu_vperp_mu25"]["joint_exact_12tu"] for r in rows],
+             [r["a1_clock"]["C2b_200tu_d399_unscaled"]["joint_exact_12tu"] for r in rows],
+@@ -413,7 +505,7 @@
+             [r["a1_clock"]["C2d_200tu_vperp_mu9_N178"]["joint_exact_12tu"] for r in rows],
+             [r["a1_clock"]["C2b_200tu_d399_unscaled"]["joint_exact_12tu"] for r in rows],
+         ),
+-        # Family A2 (6 tests)
++        # Family A2 (6 tests: 4 unique improvement vs C3b, 1 duplicate D->A test 6 == test 1, 1 C4 comparator contrast)
+         "A2_iti::D_to_A::C5_sa_fhn_vs_C3b_unforced": (
+             [r["a2_iti"]["C5_sa_fhn_200tu"]["cross_ep_D_to_A_norm"] for r in rows],
+             [r["a2_iti"]["C3b_unforced_200tu"]["cross_ep_D_to_A_norm"] for r in rows],
+@@ -438,7 +530,7 @@
+             [r["a2_iti"]["C5_sa_fhn_liveITI_200tu"]["cross_ep_D_to_A_norm"] for r in rows],
+             [r["a2_iti"]["C3b_unforced_200tu"]["cross_ep_D_to_A_norm"] for r in rows],
+         ),
+-        # Family A3 (5 tests)
++        # Family A3 (5 tests: 2 improvement vs C3b, 3 C0 no-difference contrasts)
+         "A3_gen::T3_xEp_leak::C5_liveITI_vs_C3b_unforced": (
+             [r["a3_gen"]["T3_C5_sa_fhn_liveITI_200tu"]["cross_ep_leak_norm"] for r in rows],
+             [r["a3_gen"]["T3_C3b_unforced_200tu"]["cross_ep_leak_norm"] for r in rows],
+@@ -459,7 +551,7 @@
+             [r["a3_gen"]["T4_C5_sa_fhn_liveITI_200tu"]["joint_ge_2rev_rate"] for r in rows],
+             [r["a3_gen"]["T4_C0_40tu_scaffold"]["joint_ge_2rev_rate"] for r in rows],
+         ),
+-        # Family A4 (5 tests)
++        # Family A4 (5 tests: 3 no-difference free-roll clamp contrasts, 2 boundary/falsifier tests)
+         "A4_clamps::T2_J12::A4a_noITI_noFR_vs_C5": (
+             [r["a4_clamps"]["A4a_noITI_noFR_T2"]["joint_exact_12tu"] for r in rows],
+             [r["a2_iti"]["C5_sa_fhn_liveITI_200tu"]["joint_exact_12tu"] for r in rows],
+@@ -482,25 +574,30 @@
+         ),
+     }
+ 
+-    # Verify exact key match against PREREG_LOCK and results_fresh
+     locked_tests = set()
+     for fam, info in lock["declared_holm_families"].items():
+         locked_tests.update(info["members"])
+-    assert set(test_vectors.keys()) == locked_tests
+-    assert set(fresh["results"]["paired_tests"].keys()) == locked_tests
+-    checks += 2
++    check(set(test_vectors.keys()) == locked_tests, "test_vectors keys != locked_tests")
++    check(set(fresh["results"]["paired_tests"].keys()) == locked_tests, "fresh paired_tests keys != locked_tests")
+ 
++    # Verify A2 test 6 exact vector duplication of A2 test 1
++    a2_t6_duplicates_t1 = (
++        test_vectors["A2_iti::D_to_A::C5_liveITI_vs_C3b_unforced"]
++        == test_vectors["A2_iti::D_to_A::C5_sa_fhn_vs_C3b_unforced"]
++    )
++    check(a2_t6_duplicates_t1 is True, "Expected A2 test 6 to duplicate A2 test 1")
++
+     indep_tests = {}
+     for k, (vt, vc) in test_vectors.items():
+         it = indep_paired_test(vt, vc)
+         indep_tests[k] = it
+         ref = fresh["results"]["paired_tests"][k]
+-        assert abs(it["mean_diff"] - ref["mean_diff"]) < 2e-6, f"mean_diff mismatch on {k}"
+-        assert abs(it["ci_half"] - ref["ci95_diff_half"]) < 2e-6, f"ci_half mismatch on {k}"
+-        assert (it["wins"], it["ties"], it["losses"]) == (ref["wins"], ref["ties"], ref["losses"])
+-        assert abs(it["wilcoxon_p"] - ref["exact_wilcoxon_p_two_sided"]) < 2e-8, f"wilc mismatch on {k}"
+-        assert abs(it["sign_p"] - ref["exact_sign_p_two_sided"]) < 2e-8, f"sign mismatch on {k}"
+-        checks += 5
++        check(abs(it["mean_diff"] - ref["mean_diff"]) < 2e-6, f"mean_diff mismatch on {k}")
++        check(abs(it["ci_half"] - ref["ci95_diff_half"]) < 2e-6, f"ci_half mismatch on {k}")
++        check((it["wins"], it["ties"], it["losses"]) == (ref["wins"], ref["ties"], ref["losses"]), f"W/T/L mismatch on {k}")
++        check(abs(it["wilcoxon_p"] - ref["exact_wilcoxon_p_two_sided"]) < 2e-8, f"wilc mismatch on {k}")
++        check(abs(it["wilcoxon_signflip_2pow_m_p"] - ref["exact_wilcoxon_p_two_sided"]) < 2e-8, f"signflip mismatch on {k}")
++        check(abs(it["sign_p"] - ref["exact_sign_p_two_sided"]) < 2e-8, f"sign mismatch on {k}")
+ 
+     indep_holm_w = {}
+     indep_holm_s = {}
+@@ -513,13 +610,12 @@
+         ref_hw = fresh["results"]["holm_families"][fam]["holm_wilcoxon_primary"]
+         ref_hs = fresh["results"]["holm_families"][fam]["holm_sign_secondary"]
+         for k in members:
+-            assert abs(hw[k]["holm_adj_p"] - ref_hw[k]["holm_adj_p"]) < 2e-8
+-            assert hw[k]["sig"] == ref_hw[k]["significant_at_0_05"]
+-            assert abs(hs[k]["holm_adj_p"] - ref_hs[k]["holm_adj_p"]) < 2e-8
+-            assert hs[k]["sig"] == ref_hs[k]["significant_at_0_05"]
+-            checks += 4
++            check(abs(hw[k]["holm_adj_p"] - ref_hw[k]["holm_adj_p"]) < 2e-8, f"Holm wilc mismatch on {k}")
++            check(hw[k]["sig"] == ref_hw[k]["significant_at_0_05"], f"Holm wilc sig mismatch on {k}")
++            check(abs(hs[k]["holm_adj_p"] - ref_hs[k]["holm_adj_p"]) < 2e-8, f"Holm sign mismatch on {k}")
++            check(hs[k]["sig"] == ref_hs[k]["significant_at_0_05"], f"Holm sign sig mismatch on {k}")
+ 
+-    # 7. Independently recompute arm summaries directly from per_seed rows
++    # 7. Independently recompute arm summaries directly from raw per_seed rows
+     def recomp_t2(block: str, arm: str) -> dict:
+         sub = [r[block][arm] for r in rows]
+         out = {
+@@ -528,8 +624,10 @@
+             "max_dC": max(x["e2e_C_max_diff_vs_zero"] for x in sub),
+             "max_herm": max(x["hermiticity_error"] for x in sub),
+             "max_rEP": max(x["max_refrac_inh_during_ep"] for x in sub),
++            "max_rRoll": max(x["max_refrac_inh_during_roll"] for x in sub),
+             "max_epErr": max(x["ep_grad_rel_err_active_vs_frozen"] for x in sub),
+             "max_cue_g": max(x["max_cue_gate"] for x in sub),
++            "n_seeds_cue_g_pos": sum(1 for x in sub if x["max_cue_gate"] > 0.0),
+             "gated_pk": max(x["gated_peak_unit_amp"] for x in sub),
+             "rail_hits": sum(x["rail_hits_hidden"] for x in sub),
+             "n_da_zero": sum(1 for x in sub if x["cross_ep_D_to_A_norm"] == 0.0),
+@@ -547,12 +645,11 @@
+             "sd_first_gate_open_tu", "mean_gate_crossings", "rerace_match_retry_count",
+         ):
+             out[m] = indep_stats([x[m] for x in sub])
+-        # Cross-check against fresh JSON summary
+         ref = fresh["results"][f"{block}_summary"][arm]
+-        assert out["n_distinct"] == ref["n_distinct_homes"]
+-        assert out["tele_total"] == ref["phase_teleports_total"]
+-        assert abs(out["joint_exact_12tu"]["mean"] - ref["joint_exact_12tu"]["mean"]) < 2e-6
+-        assert abs(out["cross_ep_D_to_A_norm"]["mean"] - ref["cross_ep_D_to_A_norm"]["mean"]) < 2e-6
++        check(out["n_distinct"] == ref["n_distinct_homes"], f"n_distinct mismatch on {arm}")
++        check(out["tele_total"] == ref["phase_teleports_total"], f"tele_total mismatch on {arm}")
++        check(abs(out["joint_exact_12tu"]["mean"] - ref["joint_exact_12tu"]["mean"]) < 2e-6, f"J12 mismatch on {arm}")
++        check(abs(out["cross_ep_D_to_A_norm"]["mean"] - ref["cross_ep_D_to_A_norm"]["mean"]) < 2e-6, f"D->A mismatch on {arm}")
+         return out
+ 
+     def recomp_t3(block: str, arm: str) -> dict:
+@@ -562,6 +659,7 @@
+             "tele_total": sum(x["phase_teleports_total"] for x in sub),
+             "max_dC": max(x["e2e_C_max_diff_vs_zero"] for x in sub),
+             "max_rEP": max(x["max_refrac_inh_during_ep"] for x in sub),
++            "max_rRoll": None,  # T3 runner does not log rollout inhibition
+             "gated_pk": max(x["gated_peak_unit_amp"] for x in sub),
+             "rail_hits": sum(x["rail_hits_hidden"] for x in sub),
+             "clmp_iti": float(np.mean([x["clamp_stats_total"]["ext_clamp_steps_iti"] for x in sub])),
+@@ -573,8 +671,8 @@
+         for m in ("mean_iti_lit_frac", "cross_ep_leak_norm", "joint_exact_both", "reg_exact_both", "mouth_exact_both", "hub_exit_correct_rate", "mean_hub_dwell_tu", "rerace_match_retry_count"):
+             out[m] = indep_stats([x[m] for x in sub])
+         ref = fresh["results"][f"{block}_summary"][arm]
+-        assert out["n_distinct"] == ref["n_distinct_homes"]
+-        assert abs(out["joint_exact_both"]["mean"] - ref["joint_exact_both"]["mean"]) < 2e-6
++        check(out["n_distinct"] == ref["n_distinct_homes"], f"n_distinct mismatch on {arm}")
++        check(abs(out["joint_exact_both"]["mean"] - ref["joint_exact_both"]["mean"]) < 2e-6, f"joint mismatch on {arm}")
+         return out
+ 
+     def recomp_t4(block: str, arm: str) -> dict:
+@@ -584,6 +682,7 @@
+             "tele_total": sum(x["phase_teleports_total"] for x in sub),
+             "max_dC": max(x["e2e_C_max_diff_vs_zero"] for x in sub),
+             "max_rEP": max(x["max_refrac_inh_during_ep"] for x in sub),
++            "max_rRoll": None,  # T4 runner (including 40-tu persistence probe) does not log rollout inhibition
+             "gated_pk": max(x["gated_peak_unit_amp"] for x in sub),
+             "rail_hits": sum(x["rail_hits_hidden"] for x in sub),
+             "clmp_iti": float(np.mean([x["clamp_stats_total"]["ext_clamp_steps_iti"] for x in sub])),
+@@ -595,8 +694,8 @@
+         for m in ("mean_iti_lit_frac", "joint_ge_2rev_rate", "reg_ge_2rev_rate", "mouth_ge_2rev_rate", "mean_reg_fwd_hops", "mean_mouth_fwd_hops", "t4_long_40tu_last_lit_tu", "t4_long_40tu_n_states", "rerace_match_retry_count"):
+             out[m] = indep_stats([x[m] for x in sub])
+         ref = fresh["results"][f"{block}_summary"][arm]
+-        assert out["n_distinct"] == ref["n_distinct_homes"]
+-        assert abs(out["joint_ge_2rev_rate"]["mean"] - ref["joint_ge_2rev_rate"]["mean"]) < 2e-6
++        check(out["n_distinct"] == ref["n_distinct_homes"], f"n_distinct mismatch on {arm}")
++        check(abs(out["joint_ge_2rev_rate"]["mean"] - ref["joint_ge_2rev_rate"]["mean"]) < 2e-6, f"2rev mismatch on {arm}")
+         return out
+ 
+     a1_arms = ["C0_40tu_scaffold", "C2b_200tu_d399_unscaled", "C2b_200tu_scaled_N64", "C2c_200tu_vperp_mu25", "C2d_200tu_vperp_mu9_N178"]
+@@ -618,60 +717,179 @@
+         "A4b_zero_ext8_with_retry_T2": recomp_t2("a4_clamps", "A4b_zero_ext8_with_retry_T2"),
+         "A4c_zero_ext8_no_retry_T2": recomp_t2("a4_clamps", "A4c_zero_ext8_no_retry_T2"),
+     }
+-    checks += 5 * 4 + 5 * 4 + 6 * 2 + 5 * 2
+ 
+-    # Compute exact dynamic status summaries for each Holm family
+-    fam_sig_counts = {
+-        fam: f"{sum(1 for v in indep_holm_w[fam].values() if v['sig'])}/{len(indep_holm_w[fam])} Holm-sig"
+-        for fam in ("A1_clock", "A2_iti", "A3_gen", "A4_clamps")
+-    }
+-    n_scipy_checked = sum(1 for v in indep_tests.values() if v["wilcoxon_scipy_tie_free_p"] is not None)
+-
+-    # Dynamic assertions verifying invariants stated in prose
+-    all_max_dC = max(
+-        [a1_r[k]["max_dC"] for k in a1_arms]
+-        + [a2_r[k]["max_dC"] for k in a2_arms]
+-        + [a3_r[k]["max_dC"] for k in a3_r]
+-        + [a4_r[k]["max_dC"] for k in a4_r]
++    # G1: Separate max |ΔC| assertions for iti_seq_scale=0 arms vs live-ITI (seq_scale=26) arms
++    quiet_iti_arm_records = (
++        [(k, a1_r[k]) for k in a1_arms]
++        + [(k, a2_r[k]) for k in ("C3b_unforced_200tu", "C4_d399_trough_200tu", "C5_sa_fhn_200tu")]
++        + [(k, a3_r[k]) for k in ("T3_C0_40tu_scaffold", "T3_C3b_unforced_200tu", "T4_C0_40tu_scaffold", "T4_C3b_unforced_200tu")]
+     )
++    live_iti_arm_records = (
++        [(k, a2_r[k]) for k in ("C5_sa_fhn_liveITI_200tu", "C5_sa_fhn_260tu_invariance")]
++        + [(k, a3_r[k]) for k in ("T3_C5_sa_fhn_liveITI_200tu", "T4_C5_sa_fhn_liveITI_200tu")]
++        + [(k, a4_r[k]) for k in a4_r]
++    )
++    n_quiet_iti_arms = len(quiet_iti_arm_records)
++    n_live_iti_arms = len(live_iti_arm_records)
++    max_dC_quiet_iti = max(rec["max_dC"] for _, rec in quiet_iti_arm_records)
++    max_dC_live_iti = max(rec["max_dC"] for _, rec in live_iti_arm_records)
++    check(max_dC_quiet_iti == 0.0, f"Expected 0.0 max |ΔC| on iti_seq_scale=0 arms, got {max_dC_quiet_iti}")
++    check(max_dC_live_iti < 1e-9, f"Unexpected large max |ΔC| on live-ITI arms: {max_dC_live_iti}")
++
+     all_rail_hits = sum(
+         [a1_r[k]["rail_hits"] for k in a1_arms]
+         + [a2_r[k]["rail_hits"] for k in a2_arms]
+         + [a3_r[k]["rail_hits"] for k in a3_r]
+         + [a4_r[k]["rail_hits"] for k in a4_r]
+     )
+-    ep_exact_zero_c5_quiet = (
+-        a2_r["C5_sa_fhn_200tu"]["max_dC"] == 0.0
+-        and a2_r["C5_sa_fhn_200tu"]["max_epErr"] == 0.0
+-        and a2_r["C5_sa_fhn_liveITI_200tu"]["max_epErr"] == 0.0
++    check(all_rail_hits == 0, f"Expected 0 hidden rail hits, got {all_rail_hits}")
++
++    # R3: Check EP dormancy across ALL 10 homeostat arms & rollout dormancy across ALL 6 T2 homeostat arms
++    all_homeostat_arms = [
++        ("a2_iti.C5_sa_fhn_200tu", a2_r["C5_sa_fhn_200tu"]),
++        ("a2_iti.C5_sa_fhn_liveITI_200tu", a2_r["C5_sa_fhn_liveITI_200tu"]),
++        ("a2_iti.C5_sa_fhn_260tu_invariance", a2_r["C5_sa_fhn_260tu_invariance"]),
++        ("a3_gen.T3_C5_sa_fhn_liveITI_200tu", a3_r["T3_C5_sa_fhn_liveITI_200tu"]),
++        ("a3_gen.T4_C5_sa_fhn_liveITI_200tu", a3_r["T4_C5_sa_fhn_liveITI_200tu"]),
++        ("a4_clamps.A4a_noITI_noFR_T2", a4_r["A4a_noITI_noFR_T2"]),
++        ("a4_clamps.A4a_noITI_noFR_T3", a4_r["A4a_noITI_noFR_T3"]),
++        ("a4_clamps.A4a_noITI_noFR_T4", a4_r["A4a_noITI_noFR_T4"]),
++        ("a4_clamps.A4b_zero_ext8_with_retry_T2", a4_r["A4b_zero_ext8_with_retry_T2"]),
++        ("a4_clamps.A4c_zero_ext8_no_retry_T2", a4_r["A4c_zero_ext8_no_retry_T2"]),
++    ]
++    t2_homeostat_arms = [(name, rec) for name, rec in all_homeostat_arms if rec["max_rRoll"] is not None]
++    check(len(all_homeostat_arms) == 10 and len(t2_homeostat_arms) == 6, "Unexpected homeostat arm counts")
++    for name, rec in all_homeostat_arms:
++        check(rec["max_rEP"] == 0.0, f"Non-zero max_rEP on {name}: {rec['max_rEP']}")
++    for name, rec in t2_homeostat_arms:
++        check(rec["max_rRoll"] == 0.0, f"Non-zero max_rRoll on {name}: {rec['max_rRoll']}")
++    for arm in ("C5_sa_fhn_200tu", "C5_sa_fhn_liveITI_200tu", "C5_sa_fhn_260tu_invariance"):
++        check(a2_r[arm]["max_epErr"] == 0.0, f"Non-zero max_epErr on {arm}")
++
++    # G2 & config-derived constants
++    cfg_def = fresh["config_default"]
++    dt_tu = 0.01  # fixed DT in seq_organism_v2_3.py (100 steps/tu)
++    n_t2_itis = 16  # run_v2_3.py eval_t2_arm calls run_iti_continuous once before each of 16 episodes
++    pm_quiet_hi = float(cfg_def["pm_quiet_phase_hi"])
++    pm_units_default = int(cfg_def["pm_units"])
++    c0_period_tu = 2.0 * int(cfg_def["pm_half_cycle_steps"]) * dt_tu  # 2 * 2000 * 0.01 = 40 tu
++    c2_period_tu = 200.0  # 2 * 10000 * 0.01
++    c4_gap_enc05_tu = (2.0 * math.pi - pm_quiet_hi + 0.05) * c2_period_tu / (2.0 * math.pi)
++    c4_gap_enc00_tu = (2.0 * math.pi - pm_quiet_hi + 0.00) * c2_period_tu / (2.0 * math.pi)
++    measured_200tu_iti_tu_per_iti = a1_r["C2c_200tu_vperp_mu25"]["clmp_iti"] * dt_tu / float(n_t2_itis)
++    # Analytic minimum timeout for refrac_mode=5 (_sa_fhn_kwargs: alpha_u=0.04, u_on=0.58)
++    fhn_alpha_u = 0.04
++    fhn_u_on = 0.58
++    min_homeo_timeout_tu = math.log(1.0 / (1.0 - fhn_u_on)) / fhn_alpha_u
++
++    # Verify per-seed identity of C5_sa_fhn_200tu and C5_sa_fhn_liveITI_200tu on T2 J12 & D->A
++    c5_vs_c5l_j12_identical = all(
++        r["a2_iti"]["C5_sa_fhn_200tu"]["joint_exact_12tu"] == r["a2_iti"]["C5_sa_fhn_liveITI_200tu"]["joint_exact_12tu"]
++        for r in rows
+     )
+-    assert ep_exact_zero_c5_quiet, "Expected bit-exact zero EP error on C5_sa_fhn!"
+-    checks += 1  # account for ep_exact_zero_c5_quiet assertion
+-    total_checks_final = checks + 1  # +1 for table lint check below
++    c5_vs_c5l_da_identical = all(
++        r["a2_iti"]["C5_sa_fhn_200tu"]["cross_ep_D_to_A_norm"] == r["a2_iti"]["C5_sa_fhn_liveITI_200tu"]["cross_ep_D_to_A_norm"]
++        for r in rows
++    )
++    check(c5_vs_c5l_j12_identical and c5_vs_c5l_da_identical, "C5 vs C5_liveITI T2 J12/D->A not identical")
+ 
+-    # Save audit_crosscheck_extract.json
+-    crosscheck = {
+-        "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+-        "n_independent_checks": total_checks_final,
+-        "n_wilcoxon_scipy_tie_free_checked": n_scipy_checked,
+-        "n_total_preregistered_tests": len(indep_tests),
+-        "determinism_3way": {
+-            "python3_vs_python3_O": det_py_vs_pyO,
+-            "python3_vs_shard0_seed321": det_py_vs_shard,
+-            "python3_O_vs_shard0_seed321": det_pyO_vs_shard,
+-            "MATCH": "YES" if (det_py_vs_pyO and det_py_vs_shard and det_pyO_vs_shard) else "NO",
++    # Post-hoc supporting check 1 (A2): 6 C3b collapse seeds == exact 6 largest C3b D->A seeds; 90% seeds computed dynamically
++    c3b_low_j12_seeds = sorted(r["seed"] for r in rows if r["a2_iti"]["C3b_unforced_200tu"]["joint_exact_12tu"] <= 0.20 + 1e-12)
++    c3b_top6_da_seeds = sorted(
++        r["seed"] for r in sorted(rows, key=lambda x: x["a2_iti"]["C3b_unforced_200tu"]["cross_ep_D_to_A_norm"], reverse=True)[:6]
++    )
++    check(c3b_low_j12_seeds == c3b_top6_da_seeds and len(c3b_low_j12_seeds) == 6, "C3b collapse != top6 D->A")
++    c3b_top6_da_min = min(r["a2_iti"]["C3b_unforced_200tu"]["cross_ep_D_to_A_norm"] for r in rows if r["seed"] in c3b_low_j12_seeds)
++    c3b_top6_da_max = max(r["a2_iti"]["C3b_unforced_200tu"]["cross_ep_D_to_A_norm"] for r in rows if r["seed"] in c3b_low_j12_seeds)
++    c3b_90_seeds = sorted(r["seed"] for r in rows if abs(r["a2_iti"]["C3b_unforced_200tu"]["joint_exact_12tu"] - 0.90) < 1e-12)
++    c3b_90_da_min = min(r["a2_iti"]["C3b_unforced_200tu"]["cross_ep_D_to_A_norm"] for r in rows if r["seed"] in c3b_90_seeds)
++    c3b_90_da_max = max(r["a2_iti"]["C3b_unforced_200tu"]["cross_ep_D_to_A_norm"] for r in rows if r["seed"] in c3b_90_seeds)
++
++    # Post-hoc supporting check 2 (A4): 16 seeds with retries > 0 in A4b == exact 16 seeds that lost J12 in A4c
++    a4b_pos_retry_seeds = sorted(r["seed"] for r in rows if r["a4_clamps"]["A4b_zero_ext8_with_retry_T2"]["rerace_match_retry_count"] > 0)
++    a4b_zero_retry_seeds = sorted(r["seed"] for r in rows if r["a4_clamps"]["A4b_zero_ext8_with_retry_T2"]["rerace_match_retry_count"] == 0)
++    a4c_drop_seeds = sorted(
++        r["seed"] for r in rows
++        if r["a4_clamps"]["A4c_zero_ext8_no_retry_T2"]["joint_exact_12tu"] < r["a4_clamps"]["A4a_noITI_noFR_T2"]["joint_exact_12tu"] - 1e-12
++    )
++    check(a4b_pos_retry_seeds == a4c_drop_seeds and len(a4b_pos_retry_seeds) == 16, "A4b retries != A4c drops")
++    a4c_zero_retry_j12 = [r["a4_clamps"]["A4c_zero_ext8_no_retry_T2"]["joint_exact_12tu"] for r in rows if r["seed"] in a4b_zero_retry_seeds]
++    check(min(a4c_zero_retry_j12) >= 0.70 - 1e-12 and max(a4c_zero_retry_j12) <= 0.80 + 1e-12, "A4c zero-retry J12 out of 70-80%")
++
++    # Family significance splits (improvement vs no-difference contrasts)
++    fam_meta = {
++        "A1_clock": {
++            "improvement": [
++                "A1_clock::T2_J12::C2c_vperp_vs_C2b_unscaled",
++                "A1_clock::T2_Jpg7_5::C2c_vperp_vs_C2b_unscaled",
++                "A1_clock::T2_J7_5::C2c_vperp_vs_C2b_scaled_N64",
++                "A1_clock::T2_J12::C2d_mu9N178_vs_C2b_unscaled",
++            ],
++            "no_diff": [
++                "A1_clock::T2_J12::C2c_vperp_vs_C0",
++                "A1_clock::T2_Jpg7_5::C2c_vperp_vs_C0",
++            ],
+         },
+-        "family_sig_counts": fam_sig_counts,
+-        "paired_tests": indep_tests,
+-        "holm_wilcoxon_primary": indep_holm_w,
+-        "holm_sign_secondary": indep_holm_s,
+-        "p1_prior_wseq_seed_scan": lock["p1_prior_wseq_seed_scan"],
+-        "p2_live_import_check": p2_live,
++        "A2_iti": {
++            "improvement": [
++                "A2_iti::D_to_A::C5_sa_fhn_vs_C3b_unforced",
++                "A2_iti::iti_lit_frac::C5_sa_fhn_vs_C3b_unforced",
++                "A2_iti::T2_J12::C5_sa_fhn_vs_C3b_unforced",
++                "A2_iti::T2_Jpg7_5::C5_sa_fhn_vs_C3b_unforced",
++                "A2_iti::D_to_A::C5_liveITI_vs_C3b_unforced",
++            ],
++            "no_diff": [
++                "A2_iti::T2_J12::C5_sa_fhn_vs_C4_trough",
++            ],
++        },
++        "A3_gen": {
++            "improvement": [
++                "A3_gen::T3_xEp_leak::C5_liveITI_vs_C3b_unforced",
++                "A3_gen::T3_joint::C5_liveITI_vs_C3b_unforced",
++            ],
++            "no_diff": [
++                "A3_gen::T3_joint::C5_liveITI_vs_C0",
++                "A3_gen::T3_hub_dwell::C5_liveITI_vs_C0",
++                "A3_gen::T4_2rev::C5_liveITI_vs_C0",
++            ],
++        },
++        "A4_clamps": {
++            "improvement": [
++                "A4_clamps::T2_retries::A4b_zero8_vs_A4a_noITI_noFR",
++                "A4_clamps::T2_J12::A4c_no_retry_vs_A4a_noITI_noFR",
++            ],
++            "no_diff": [
++                "A4_clamps::T2_J12::A4a_noITI_noFR_vs_C5",
++                "A4_clamps::T3_joint::A4a_noITI_noFR_vs_C5",
++                "A4_clamps::T4_2rev::A4a_noITI_noFR_vs_C5",
++            ],
++        },
+     }
+-    (OUT_DIR / "audit_crosscheck_extract.json").write_text(json.dumps(crosscheck, indent=2))
+ 
++    fam_sig_counts = {}
++    for fam in ("A1_clock", "A2_iti", "A3_gen", "A4_clamps"):
++        imp_sig = sum(1 for k in fam_meta[fam]["improvement"] if indep_holm_w[fam][k]["sig"])
++        imp_tot = len(fam_meta[fam]["improvement"])
++        nd_sig = sum(1 for k in fam_meta[fam]["no_diff"] if indep_holm_w[fam][k]["sig"])
++        nd_tot = len(fam_meta[fam]["no_diff"])
++        tot_sig = imp_sig + nd_sig
++        tot_n = imp_tot + nd_tot
++        fam_sig_counts[fam] = f"{tot_sig}/{tot_n} Holm-sig ({imp_sig}/{imp_tot} improvement/boundary sig; {nd_sig}/{nd_tot} comparator contrasts sig)"
++
++    n_scipy_checked = sum(1 for v in indep_tests.values() if v["wilcoxon_scipy_tie_free_p"] is not None)
++
++    det_summary = {
++        "shard0_seed321_py_vs_shard0": det_321_py_vs_s0,
++        "shard0_seed321_pyO_vs_shard0": det_321_pyO_vs_s0,
++        "shard0_seed321_py_vs_pyO": det_321_py_vs_pyO,
++        "shard1_seed322_py_vs_shard1": det_322_py_vs_s1,
++        "runs_verified": n_det_runs,
++        "distinct_seeds_verified": det_distinct_seeds,
++        "MATCH": "YES" if (det_321_py_vs_s0 and det_321_pyO_vs_s0 and det_321_py_vs_pyO and det_322_py_vs_s1) else "NO",
++    }
++
+     # =============================================================================================
+-    # RENDER REPORT.md (100% DATA-DRIVEN FROM RECOMPUTED STRUCTURES)
++    # RENDER REPORT.md (WITH R1-R3 REPAIRED PROMOTABLE CLAIM BLOCK — DYNAMICALLY INTERPOLATED!)
+     # =============================================================================================
+     c0 = a1_r["C0_40tu_scaffold"]
+     c2b = a1_r["C2b_200tu_d399_unscaled"]
+@@ -698,236 +916,322 @@
+     a4b = a4_r["A4b_zero_ext8_with_retry_T2"]
+     a4c = a4_r["A4c_zero_ext8_no_retry_T2"]
+ 
++    # Explicit test-level checks backing the Promotable Claim Block (including R1 CI check!)
++    t_a1_j75 = indep_tests["A1_clock::T2_J7_5::C2c_vperp_vs_C2b_scaled_N64"]
+     t_a1_j12 = indep_tests["A1_clock::T2_J12::C2c_vperp_vs_C2b_unscaled"]
+     t_a1_jpg = indep_tests["A1_clock::T2_Jpg7_5::C2c_vperp_vs_C2b_unscaled"]
+-    t_a1_j75 = indep_tests["A1_clock::T2_J7_5::C2c_vperp_vs_C2b_scaled_N64"]
++    t_a1_c2d = indep_tests["A1_clock::T2_J12::C2d_mu9N178_vs_C2b_unscaled"]
+     t_a1_c0_j12 = indep_tests["A1_clock::T2_J12::C2c_vperp_vs_C0"]
+     t_a1_c0_jpg = indep_tests["A1_clock::T2_Jpg7_5::C2c_vperp_vs_C0"]
+-    t_a1_c2d = indep_tests["A1_clock::T2_J12::C2d_mu9N178_vs_C2b_unscaled"]
+ 
+-    t_a2_da = indep_tests["A2_iti::D_to_A::C5_sa_fhn_vs_C3b_unforced"]
+     t_a2_lit = indep_tests["A2_iti::iti_lit_frac::C5_sa_fhn_vs_C3b_unforced"]
++    t_a2_da = indep_tests["A2_iti::D_to_A::C5_sa_fhn_vs_C3b_unforced"]
+     t_a2_j12 = indep_tests["A2_iti::T2_J12::C5_sa_fhn_vs_C3b_unforced"]
+     t_a2_jpg = indep_tests["A2_iti::T2_Jpg7_5::C5_sa_fhn_vs_C3b_unforced"]
+     t_a2_c4 = indep_tests["A2_iti::T2_J12::C5_sa_fhn_vs_C4_trough"]
+-    t_a2_live = indep_tests["A2_iti::D_to_A::C5_liveITI_vs_C3b_unforced"]
+ 
+-    t_a3_xep = indep_tests["A3_gen::T3_xEp_leak::C5_liveITI_vs_C3b_unforced"]
+-    t_a3_c3b = indep_tests["A3_gen::T3_joint::C5_liveITI_vs_C3b_unforced"]
++    t_a3_leak = indep_tests["A3_gen::T3_xEp_leak::C5_liveITI_vs_C3b_unforced"]
++    t_a3_j = indep_tests["A3_gen::T3_joint::C5_liveITI_vs_C3b_unforced"]
+     t_a3_c0 = indep_tests["A3_gen::T3_joint::C5_liveITI_vs_C0"]
+-    t_a3_hub = indep_tests["A3_gen::T3_hub_dwell::C5_liveITI_vs_C0"]
+     t_a3_t4 = indep_tests["A3_gen::T4_2rev::C5_liveITI_vs_C0"]
+ 
+     t_a4_t2 = indep_tests["A4_clamps::T2_J12::A4a_noITI_noFR_vs_C5"]
+     t_a4_t3 = indep_tests["A4_clamps::T3_joint::A4a_noITI_noFR_vs_C5"]
+     t_a4_t4 = indep_tests["A4_clamps::T4_2rev::A4a_noITI_noFR_vs_C5"]
+     t_a4_ret = indep_tests["A4_clamps::T2_retries::A4b_zero8_vs_A4a_noITI_noFR"]
+-    t_a4_fail = indep_tests["A4_clamps::T2_J12::A4c_no_retry_vs_A4a_noITI_noFR"]
++    t_a4_drop = indep_tests["A4_clamps::T2_J12::A4c_no_retry_vs_A4a_noITI_noFR"]
+ 
++    # R1 explicit verification: exact A3 C5 vs C0 CI rounds to [-7.0, +1.0] (NOT [-7.1, +1.1])
++    check(round(100.0 * t_a3_c0["ci_low"], 1) == -7.0, f"R1 check failed: lo={100.0 * t_a3_c0['ci_low']}")
++    check(round(100.0 * t_a3_c0["ci_high"], 1) == 1.0, f"R1 check failed: hi={100.0 * t_a3_c0['ci_high']}")
++    check(round(min_homeo_timeout_tu, 1) == 21.7, "min_homeo_timeout_tu check failed")
++    check(round(measured_200tu_iti_tu_per_iti, 1) == 143.1, "measured_200tu_iti_tu_per_iti check failed")
++
++    seq_hash8 = lock["frozen_code_sha256"]["seq_organism_v2_3.py"][:8]
++    run_hash8 = lock["frozen_code_sha256"]["run_v2_3.py"][:8]
++    lock_hash8 = lock_sha[:8]
++    lock_ts_z = lock["locked_at_utc"].split(".")[0] + "Z"
++    n_prior_files = lock["p1_prior_wseq_seed_scan"]["n_prior_json_files"]
++    n_prior_seeds = len(lock["p1_prior_wseq_seed_scan"]["prior_wseq_seeds_found"])
++
+     lines = []
+     lines.append("# Wave 4 Track 4D (`d405_wseq_autonomous_clock`): Autonomous Continuous-Clock & Intrinsic Homeostatic Clearing Report")
+     lines.append("")
+-    lines.append("> ## Promotable Claim (Preregistered, Independently Audited, Self-Attested Local Lock)")
++    # Promotable Claim Block (Opus 5.5 §5 + Round-2 R1, R2, R3 fixes; dynamically interpolated from computed stats)
++    lines.append("> ## Promotable Claim (preregistered; self-attested local lock; independently audited)")
+     lines.append(
+-        f"> **`d405_wseq_autonomous_clock`.** Preregistered continuous-time coupled-oscillator simulation; brand-new fresh seeds `321–340` (`n = 20`, `0` overlap in `{lock['p1_prior_wseq_seed_scan']['n_prior_json_files']}` prior `W_seq` JSON files); "
+-        f"frozen code `{lock['frozen_code_sha256']['seq_organism_v2_3.py'][:8]}…`/`{lock['frozen_code_sha256']['run_v2_3.py'][:8]}…`; "
+-        f"local lock `{lock_sha[:8]}…` (`{lock['locked_at_utc']}`, self-attested until committed in git). "
+-        f"Primary test: exact two-sided Wilcoxon signed-rank DP (Pratt=False; `{n_scipy_checked}/22` tie-free tests cross-checked by `scipy.stats.wilcoxon`), Holm–Bonferroni within `4` declared families (`22` tests); secondary: exact two-sided binomial sign test (`22/22` via `scipy.stats.binomtest`). "
+-        f"All `20/20` seeds are retained in every headline mean. Max `e2e |ΔC|` across all `21` arms × `20` seeds = `{all_max_dC:.3e}` (`0.0` bit-exact on all `iti_seq_scale = 0` arms; `≤ 1.47e-10` on live-ITI `seq_scale = 26` arms from sub-threshold thermal noise during quenched `[π, 2π]`); total hidden rail hits against `AMP_MAX = 6.0` = `{all_rail_hits}`."
++        f"> **`d405_wseq_autonomous_clock` (W_seq v2.3).** Continuous-time coupled-oscillator simulation; fresh seeds `321–340` (`n = 20`, disjoint from the {n_prior_seeds} seeds in {n_prior_files} prior W_seq JSON files); "
++        f"frozen code `{seq_hash8}…`/`{run_hash8}…`; local lock `{lock_hash8}…` (`{lock_ts_z}`, self-attested until committed). "
++        f"22 preregistered paired tests in 4 Holm families; primary exact two-sided Wilcoxon signed-rank (zero differences dropped), secondary exact sign test; all 20 seeds in every mean. "
++        f"Directions and equivalence margins were not preregistered; non-significant contrasts are reported as 95% CIs, not equivalence."
+     )
+     lines.append(">")
+     lines.append(
+-        f"> **A1 — `C2b` Continuous-Clock Deficit Diagnosis & `v_⊥ = r ω` Recovery (`{fam_sig_counts['A1_clock']}`).** "
+-        f"On a noisy `N`-oscillator Stuart–Landau pacemaker of radius `r = √μ` and angular speed `ω`, gate opening latency (`thresh/(rω)`), ramp duration (`width/(rω)`), arrival-time jitter (`√(2Tτ/N)/(rω)`), and gate Péclet number all depend on the tangential limit-cycle speed `v_⊥ = r ω` (and `r² N ω²`). "
+-        f"Slowing the clock `5×` (`40 → 200 tu`) at fixed `μ = 1, N = 64` in `d399` (`C2b_unscaled`) caused both a `{c2b['mean_first_gate_open_tu']['mean']:.2f} ± {c2b['sd_first_gate_open_tu']['mean']:.2f} tu` closed-gate wait (exposing register `A` to thermal escape) and `{c2b['mean_gate_crossings']['mean']:.2f}` gate flickers/rollout, dropping T2 `J12` to `{fmt_pct(c2b['joint_exact_12tu']['mean'])}` and `Jpg7.5` to `{fmt_pct(c2b['joint_exact_post_gate_7_5tu']['mean'])}`. "
+-        f"Scaling `(thresh, width)` alone at `μ = 1, N = 64` (`C2b_scaled_N64`) shortened opening latency to `{c2bs['mean_first_gate_open_tu']['mean']:.2f} ± {c2bs['sd_first_gate_open_tu']['mean']:.2f} tu` (`J7.5 = {fmt_pct(c2bs['joint_exact_7_5tu']['mean'])}`), leaving Brownian phase-diffusion jitter and `{c2bs['mean_gate_crossings']['mean']:.2f}` flickers. "
+-        f"Conserving `v_⊥ = r ω` (`C2c_vperp_mu25`: `μ = 25, N = 64`, `0` teleports, `max ΔC = {c2c['max_dC']:.6f}`) restored `open = {c2c['mean_first_gate_open_tu']['mean']:.2f} ± {c2c['sd_first_gate_open_tu']['mean']:.2f} tu`, `{c2c['mean_gate_crossings']['mean']:.2f}` crossings, and recovered T2 `J12 = {fmt_pct(c2c['joint_exact_12tu']['mean'])}` (`{fmt_pp(t_a1_j12['mean_diff'])}` vs `C2b`, 95% CI `{fmt_ci_pp(t_a1_j12['ci_low'], t_a1_j12['ci_high'])}`, Holm `p = {indep_holm_w['A1_clock']['A1_clock::T2_J12::C2c_vperp_vs_C2b_unscaled']['holm_adj_p']:.6f}`) and `Jpg7.5 = {fmt_pct(c2c['joint_exact_post_gate_7_5tu']['mean'])}` (`{fmt_pp(t_a1_jpg['mean_diff'])}` vs `C2b`, Holm `p = {indep_holm_w['A1_clock']['A1_clock::T2_Jpg7_5::C2c_vperp_vs_C2b_unscaled']['holm_adj_p']:.6f}`; `{fmt_pp(t_a1_c0_jpg['mean_diff'])}` vs `C0`, 95% CI `{fmt_ci_pp(t_a1_c0_jpg['ci_low'], t_a1_c0_jpg['ci_high'])}`). "
+-        f"An independent `(μ = 9, N = 178)` arm with matched `r² N ω²` (`C2d_vperp_mu9_N178`) similarly recovered `J12 = {fmt_pct(c2d['joint_exact_12tu']['mean'])}` (`{fmt_pp(t_a1_c2d['mean_diff'])}` vs `C2b`, Holm `p = {indep_holm_w['A1_clock']['A1_clock::T2_J12::C2d_mu9N178_vs_C2b_unscaled']['holm_adj_p']:.6f}`)."
++        f"> **A1 — Gate latency and pacemaker noise account for the 200-tu clock deficit (all 4 improvement tests Holm-significant; both C0 contrasts ns).** "
++        f"With gate thresholds fixed in absolute units at `μ = 1` (`C2b`), the gate opens `{c2b['mean_first_gate_open_tu']['mean']:.2f} tu` into the roll and T2 `J12 = {fmt_pct(c2b['joint_exact_12tu']['mean'])}`. "
++        f"Rescaling threshold and width to a fixed phase angle (`thresh/r = 0.032`, `width/r = 0.028`) equalizes the deterministic latency (all three such arms open at `2.0–2.2 tu`). "
++        f"At `r√N = 8` (`μ = 1, N = 64`, `C2b_scaled_N64`, encode window `[0.25, 0.40]`, cue-window gate opened on `{c2bs['n_seeds_cue_g_pos']}/20` seeds): within-seed opening SD `{c2bs['sd_first_gate_open_tu']['mean']:.2f} tu`, `{c2bs['mean_gate_crossings']['mean']:.2f}` gate crossings/rollout, `J7.5 = {fmt_pct(c2bs['joint_exact_7_5tu']['mean'])}`. "
++        f"At `r√N = 40` (`μ = 25, N = 64`, `C2c`, encode window `[0.05, 0.18]`, `{c2c['n_seeds_cue_g_pos']}/20` cue-window openings): SD `{c2c['sd_first_gate_open_tu']['mean']:.2f} tu`, `{c2c['mean_gate_crossings']['mean']:.2f}` crossings, `J7.5 = {fmt_pct(c2c['joint_exact_7_5tu']['mean'])}` (`{fmt_pp(t_a1_j75['mean_diff'], 1, True)}`, `{fmt_wtl(t_a1_j75)}`, Holm `p = {fmt_claim_p(indep_holm_w['A1_clock']['A1_clock::T2_J7_5::C2c_vperp_vs_C2b_scaled_N64']['holm_adj_p'])}`); "
++        f"note that this `{fmt_pp(t_a1_j75['mean_diff'], 1, True)}` contrast changes two factors at once (encode window `[0.25, 0.40]` vs `[0.05, 0.18]` and `r√N = 8 → 40`). "
++        f"Versus `C2b`, `μ = 25` (`C2c`) raised `J12` to `{fmt_pct(c2c['joint_exact_12tu']['mean'])}` (`{fmt_pp(t_a1_j12['mean_diff'], 1, True)}`, CI `{fmt_ci_pp(t_a1_j12['ci_low'], t_a1_j12['ci_high'], 1, True, '')}`, Holm `p = {fmt_claim_p(indep_holm_w['A1_clock']['A1_clock::T2_J12::C2c_vperp_vs_C2b_unscaled']['holm_adj_p'])}`) and gate-aligned `Jpg7.5` to `{fmt_pct(c2c['joint_exact_post_gate_7_5tu']['mean'])}` (`{fmt_pp(t_a1_jpg['mean_diff'], 1, True)}`, Holm `p = {fmt_claim_p(indep_holm_w['A1_clock']['A1_clock::T2_Jpg7_5::C2c_vperp_vs_C2b_unscaled']['holm_adj_p'])}`). "
++        f"The clean equal-`r√N` comparison is `C2c` vs a second `r√N = 40` arm at lower radius and speed on the same `[0.05, 0.18]` encode window (`μ = 9, N = 178`, `C2d`), which gave `J12 = {fmt_pct(c2d['joint_exact_12tu']['mean'])}` (`{fmt_pp(t_a1_c2d['mean_diff'], 1, True)}` vs `C2b`, Holm `p = {fmt_claim_p(indep_holm_w['A1_clock']['A1_clock::T2_J12::C2d_mu9N178_vs_C2b_unscaled']['holm_adj_p'])}`; sign-test Holm `p = {fmt_claim_p(indep_holm_s['A1_clock']['A1_clock::T2_J12::C2d_mu9N178_vs_C2b_unscaled']['holm_adj_p'])}`), opening SD `{c2d['sd_first_gate_open_tu']['mean']:.2f} tu`. "
++        f"Versus the teleported 40-tu scaffold `C0`: `J12 {fmt_pp(t_a1_c0_j12['mean_diff'], 1, True)}` (CI `{fmt_ci_pp(t_a1_c0_j12['ci_low'], t_a1_c0_j12['ci_high'], 1, True, '')}`), `Jpg7.5 {fmt_pp(t_a1_c0_jpg['mean_diff'], 1, True)}` (CI `{fmt_ci_pp(t_a1_c0_jpg['ci_low'], t_a1_c0_jpg['ci_high'], 1, True, '')}`). "
++        f"One clock frequency, two `r√N` levels: the `r²N` combination is supported only at fixed `ω`; \"`C2b_scaled` on the `C2c` encode window\", `ω`-scaling, and \"`N = 1600` at `μ = 1`\" are untested."
+     )
+     lines.append(">")
+     lines.append(
+-        f"> **A2 — Intrinsic Sensory-Arousal FHN Homeostatic ITI Clearing (`{fam_sig_counts['A2_iti']}`).** "
+-        f"Because `v1` hidden units have Kramers thermal escape barrier `ΔV/T = 0.24` (and `0.066` for trained registers with `within_register λ_max ≈ +0.09`), purely local single-register fatigue cannot prevent thermal re-ignition of other registers during an unforced ITI. "
+-        f"A smooth 2-ODE FitzHugh–Nagumo global inhibitory homeostat `(u, v)` (`refrac_mode = 5`) driven solely by intrinsic substrate state observables — hidden lit excess `total_above` and sensory-layer energy `E_sens = max(0, mean(|s_j|²) - 1.5)` — with **ZERO external `-8` ITI clamps, ZERO pacemaker phase lookup, and ZERO episode-boundary oracle**: "
+-        f"quenches unforced ITIs at `{c5['mean_quench_tu']['mean']:.1f} tu` (`lit_frac`: `{fmt_pct(c3b['mean_iti_lit_frac']['mean'])} → {fmt_pct(c5['mean_iti_lit_frac']['mean'])}`, Holm `p = {indep_holm_w['A2_iti']['A2_iti::iti_lit_frac::C5_sa_fhn_vs_C3b_unforced']['holm_adj_p']:.6f}`), "
+-        f"zeros cross-episode `D→A` (`{c5['n_da_zero']}/20` seeds exactly `0.0` vs `{c3b['n_da_nonzero']}/20` nonzero in `C3b`; mean `{c3b['cross_ep_D_to_A_norm']['mean']:.4f} → {c5['cross_ep_D_to_A_norm']['mean']:.4f}`, Holm `p = {indep_holm_w['A2_iti']['A2_iti::D_to_A::C5_sa_fhn_vs_C3b_unforced']['holm_adj_p']:.6f}`), "
+-        f"recovers T2 `J12` (`{fmt_pct(c3b['joint_exact_12tu']['mean'])} → {fmt_pct(c5['joint_exact_12tu']['mean'])}`, Holm `p = {indep_holm_w['A2_iti']['A2_iti::T2_J12::C5_sa_fhn_vs_C3b_unforced']['holm_adj_p']:.6f}`) and `Jpg7.5` (`{fmt_pct(c3b['joint_exact_post_gate_7_5tu']['mean'])} → {fmt_pct(c5['joint_exact_post_gate_7_5tu']['mean'])}`, Holm `p = {indep_holm_w['A2_iti']['A2_iti::T2_Jpg7_5::C5_sa_fhn_vs_C3b_unforced']['holm_adj_p']:.6f}`), "
+-        f"remains `{fmt_pp(t_a2_c4['mean_diff'])}` vs protocol-clamped `C4` (`95% CI {fmt_ci_pp(t_a2_c4['ci_low'], t_a2_c4['ci_high'])}`; note `C4`'s fixed `[4.20, 6.26]` phase trough suffered `D→A = {c4['cross_ep_D_to_A_norm']['mean']:.4f}` on the `v_⊥`-matched clock because `encode_phase_lo = 0.05` leaves `~2.2 tu` of uninhibited thermal noise after `6.26 rad`), "
+-        f"preserves bit-exact EP isolation (`C5_sa_fhn_200tu`: `max e2e ΔC = {c5['max_dC']:.1f}`, `max EP grad rel err active vs frozen = {c5['max_epErr']:.1f}` on `20/20` seeds), "
+-        f"works with `seq_scale = 26.0` continuously LIVE during ITI (`C5_liveITI`: `D→A = {c5l['cross_ep_D_to_A_norm']['mean']:.4f}`, `max e2e ΔC = {c5l['max_dC']:.3e}`, `max EP grad rel err = {c5l['max_epErr']:.1f}`, `J12 = {fmt_pct(c5l['joint_exact_12tu']['mean'])}`), "
+-        f"and transfers with zero parameter retuning to a `260-tu` clock (`C5_260tu`: `D→A = {c5_260['cross_ep_D_to_A_norm']['mean']:.4f}`, `J7.5 = {fmt_pct(c5_260['joint_exact_7_5tu']['mean'])}`, `J12 = {fmt_pct(c5_260['joint_exact_12tu']['mean'])}`)."
++        f"> **A2 — A stimulus-gated intrinsic homeostat clears unforced ITIs (5/6 Holm-significant; test 6 duplicates test 1).** "
++        f"A global two-variable hysteretic (FHN-type) inhibitory switch (`refrac_mode = 5`) whose update reads only body state — summed supra-threshold hidden power and sensory energy `E_sens = max(0, mean|s_j|² − 1.5)` — with no cue labels, pacemaker phase, episode index or external `−8` ITI clamp, acts as a no-sensory-input timeout: sustained hidden activity without sensory drive latches a global DOWN state that only sensory drive releases (`refrac_decay = 0`); unforced rollouts self-quench at `{t4_c5['t4_long_40tu_last_lit_tu']['mean']:.1f} ± {t4_c5['t4_long_40tu_last_lit_tu']['sd']:.1f} tu`. "
++        f"On unforced ITIs it cut ITI lit fraction `{fmt_pct(c3b['mean_iti_lit_frac']['mean'])} → {fmt_pct(c5['mean_iti_lit_frac']['mean'])}` (Holm `p = {fmt_claim_p(indep_holm_w['A2_iti']['A2_iti::iti_lit_frac::C5_sa_fhn_vs_C3b_unforced']['holm_adj_p'])}`), "
++        f"set cross-episode `D→A` to exactly `0` on `{c5['n_da_zero']}/20` seeds (unforced `C3b`: `{c3b['cross_ep_D_to_A_norm']['mean']:.3f}`, nonzero on `{c3b['n_da_nonzero']}/20`; Holm `p = {fmt_claim_p(indep_holm_w['A2_iti']['A2_iti::D_to_A::C5_sa_fhn_vs_C3b_unforced']['holm_adj_p'])}`), "
++        f"and raised T2 `J12` `{fmt_pct(c3b['joint_exact_12tu']['mean'])} → {fmt_pct(c5['joint_exact_12tu']['mean'])}` (`{fmt_pp(t_a2_j12['mean_diff'], 1, True)}`, CI `{fmt_ci_pp(t_a2_j12['ci_low'], t_a2_j12['ci_high'], 1, True, '')}`, Holm `p = {fmt_claim_p(indep_holm_w['A2_iti']['A2_iti::T2_J12::C5_sa_fhn_vs_C3b_unforced']['holm_adj_p'])}`) "
++        f"and `Jpg7.5` `{fmt_pct(c3b['joint_exact_post_gate_7_5tu']['mean'])} → {fmt_pct(c5['joint_exact_post_gate_7_5tu']['mean'])}` (Holm `p = {fmt_claim_p(indep_holm_w['A2_iti']['A2_iti::T2_Jpg7_5::C5_sa_fhn_vs_C3b_unforced']['holm_adj_p'])}`); "
++        f"neither accuracy contrast is significant on the secondary sign test (Holm `p = {fmt_claim_p(indep_holm_s['A2_iti']['A2_iti::T2_J12::C5_sa_fhn_vs_C3b_unforced']['holm_adj_p'])}`). "
++        f"The gain comes from the six seeds on which `C3b` collapsed (`J12 ≤ 20%`), which are exactly the six with the largest `C3b` `D→A`. "
++        f"Versus this study's phase-trough clamp `C4` — which, unlike d399's, leaked (`D→A = {c4['cross_ep_D_to_A_norm']['mean']:.3f}`, nonzero on `{c4['n_da_nonzero']}/20`) — `J12 {fmt_pp(t_a2_c4['mean_diff'], 1, True)}` (CI `{fmt_ci_pp(t_a2_c4['ci_low'], t_a2_c4['ci_high'], 1, True, '')}`, ns). "
++        f"During the post-training EP probe the switch stays on its inactive branch, so the homeostat contributes exactly zero inhibition and the EP gradient is bit-identical to the frozen one (`20/20`). "
++        f"Leaving `seq_scale = 26` on during the ITI changed no reported outcome (max `|ΔC| = {max_dC_live_iti:.1e}`). "
++        f"On a 260-tu clock (`μ` rescaled to `42.25`, homeostat unchanged, free-roll clamps also removed): `D→A = 0`, `J12 = {fmt_pct(c5_260['joint_exact_12tu']['mean'])}` (descriptive; untested, no 260-tu control)."
+     )
+     lines.append(">")
+     lines.append(
+-        f"> **A3 — T3 Branching & T4 Cyclic Generalization (`{fam_sig_counts['A3_gen']}`).** "
+-        f"Using `accept_bar = 0.65`, `C5_sa_fhn_liveITI_200tu` (`0` teleports, `0` external `-8` ITI clamps, live `seq_scale = 26.0` during ITI) eliminates T3 cross-episode leakage (`{t3_c3b['cross_ep_leak_norm']['mean']:.4f} → {t3_c5['cross_ep_leak_norm']['mean']:.4f}`, Holm `p = {indep_holm_w['A3_gen']['A3_gen::T3_xEp_leak::C5_liveITI_vs_C3b_unforced']['holm_adj_p']:.6f}`), "
+-        f"recovers T3 branching accuracy over unforced `C3b` (`{fmt_pct(t3_c3b['joint_exact_both']['mean'], 2)} → {fmt_pct(t3_c5['joint_exact_both']['mean'], 2)}`, Holm `p = {indep_holm_w['A3_gen']['A3_gen::T3_joint::C5_liveITI_vs_C3b_unforced']['holm_adj_p']:.6f}`), "
+-        f"tracks `C0` scaffold closely on T3 (`{fmt_pct(t3_c5['joint_exact_both']['mean'], 2)}` vs `{fmt_pct(t3_c0['joint_exact_both']['mean'], 2)}`, diff `{fmt_pp(t_a3_c0['mean_diff'], 2)}`, 95% CI `{fmt_ci_pp(t_a3_c0['ci_low'], t_a3_c0['ci_high'], 2)}`; hub dwell `{t3_c5['mean_hub_dwell_tu']['mean']:.3f}` vs `{t3_c0['mean_hub_dwell_tu']['mean']:.3f} tu`) "
+-        f"and on T4 cyclic hopping (`{fmt_pct(t4_c5['joint_ge_2rev_rate']['mean'])}` vs `{fmt_pct(t4_c0['joint_ge_2rev_rate']['mean'])}`, diff `{fmt_pp(t_a3_t4['mean_diff'])}`, 95% CI `{fmt_ci_pp(t_a3_t4['ci_low'], t_a3_t4['ci_high'])}`). "
+-        f"Honest autonomous persistence horizon on a `40-tu` T4 rollout: self-quenches at `{t4_c5['t4_long_40tu_last_lit_tu']['mean']:.2f} ± {t4_c5['t4_long_40tu_last_lit_tu']['sd']:.2f} tu` (`{t4_c5['t4_long_40tu_n_states']['mean']:.1f}` states)."
++        f"> **A3 — T3 generalization; T4 non-harm only (2/5 Holm-significant; the three C0 contrasts ns).** "
++        f"T3 cross-episode leak `{t3_c3b['cross_ep_leak_norm']['mean']:.4f} → {t3_c5['cross_ep_leak_norm']['mean']:.4f}` (Holm `p = {fmt_claim_p(indep_holm_w['A3_gen']['A3_gen::T3_xEp_leak::C5_liveITI_vs_C3b_unforced']['holm_adj_p'])}`); "
++        f"strict joint accuracy `{fmt_pct(t3_c3b['joint_exact_both']['mean'])} → {fmt_pct(t3_c5['joint_exact_both']['mean'])}` (`{fmt_pp(t_a3_j['mean_diff'], 1, True)}`, CI `{fmt_ci_pp(t_a3_j['ci_low'], t_a3_j['ci_high'], 1, True, '')}`, Holm `p = {fmt_claim_p(indep_holm_w['A3_gen']['A3_gen::T3_joint::C5_liveITI_vs_C3b_unforced']['holm_adj_p'])}`); "
++        f"versus `C0` `{fmt_pp(t_a3_c0['mean_diff'], 1, True)}` (CI `{fmt_ci_pp(t_a3_c0['ci_low'], t_a3_c0['ci_high'], 1, True, '')}`). "
++        f"T4 does not discriminate the homeostat (unforced `C3b {fmt_pct(t4_c3b['joint_ge_2rev_rate']['mean'])}`, `C5 {fmt_pct(t4_c5['joint_ge_2rev_rate']['mean'])}`, `C0 {fmt_pct(t4_c0['joint_ge_2rev_rate']['mean'])}`; `C5 − C0 = {fmt_pp(t_a3_t4['mean_diff'], 1, True)}`, CI `{fmt_ci_pp(t_a3_t4['ci_low'], t_a3_t4['ci_high'], 1, True, '')}`)."
+     )
+     lines.append(">")
+     lines.append(
+-        f"> **A4 — Removal of External `-8` Clamps Stress Test & Honest Boundary (`{fam_sig_counts['A4_clamps']}`).** "
+-        f"Removing external `-8` clamps from **both ITI (`0` steps) AND `free_roll` (`0` steps)** (`A4a_noITI_noFR`) introduces `0` extra filing retries (`{a4a_t2['rerace_match_retry_count']['mean']:.2f}` retries/seed) and preserves accuracy across all three tasks: T2 `J12 = {fmt_pct(a4a_t2['joint_exact_12tu']['mean'])}` (`{fmt_pp(t_a4_t2['mean_diff'])}` vs `C5`), T3 `{fmt_pct(a4a_t3['joint_exact_both']['mean'], 2)}` (`{fmt_pp(t_a4_t3['mean_diff'], 2)}`), T4 `{fmt_pct(a4a_t4['joint_ge_2rev_rate']['mean'])}` (`{fmt_pp(t_a4_t4['mean_diff'])}`). "
+-        f"Removing even the `0.6 tu` pre-cue `-8` clamp (`A4b_zero_ext8_with_retry`: literal `0/0/0/0` external `-8` steps) preserves T2 `J12 = {fmt_pct(a4b['joint_exact_12tu']['mean'])}` **only** because `v1`'s `-10.0` `rerace_match_retry` filing controller spikes from `{a4a_t2['rerace_match_retry_count']['mean']:.1f}` to `{a4b['rerace_match_retry_count']['mean']:.1f}` retries/seed (Holm `p = {indep_holm_w['A4_clamps']['A4_clamps::T2_retries::A4b_zero8_vs_A4a_noITI_noFR']['holm_adj_p']:.6f}`, filing steps `{a4a_t2['clmp_fil']:.0f} → {a4b['clmp_fil']:.0f}`). "
+-        f"Disabling `-10.0` retry rescue (`A4c_zero_ext8_no_retry`) exposes the true physical failure boundary: T2 `J12` drops to `{fmt_pct(a4c['joint_exact_12tu']['mean'])}` (`{fmt_pp(t_a4_fail['mean_diff'])}` vs `A4a`, Holm `p = {indep_holm_w['A4_clamps']['A4_clamps::T2_J12::A4c_no_retry_vs_A4a_noITI_noFR']['holm_adj_p']:.6f}`) because lateral inhibition (`≈ 7.2`) holds the incumbent register latched across back-to-back cues."
++        f"> **A4 — Clamp-removal boundary (2/5 Holm-significant).** "
++        f"Removing the free-roll `−8` pre-phase (training identical to `C5` by construction) left per-seed outcomes unchanged on `{t_a4_t2['ties']}/20` (T2; `{fmt_pp(t_a4_t2['mean_diff'], 1, True)}`, CI `{fmt_ci_pp(t_a4_t2['ci_low'], t_a4_t2['ci_high'], 1, True, '')}`), `{t_a4_t3['ties']}/20` (T3) and `{t_a4_t4['ties']}/20` (T4) seeds. "
++        f"Also removing the within-episode pre-cue and rerace `−8` gaps (zero `−8` steps) kept T2 `J12 = {fmt_pct(a4b['joint_exact_12tu']['mean'])}` only by triggering `{a4b['rerace_match_retry_count']['mean']:.2f}` `−10` match-retry reraces per seed (vs `{a4a_t2['rerace_match_retry_count']['mean']:.0f}`; Holm `p = {fmt_claim_p(indep_holm_w['A4_clamps']['A4_clamps::T2_retries::A4b_zero8_vs_A4a_noITI_noFR']['holm_adj_p'])}`; `−10` filing steps `{a4a_t2['clmp_fil']:.0f} → {a4b['clmp_fil']:.1f}`). "
++        f"With retry disabled, `J12 = {fmt_pct(a4c['joint_exact_12tu']['mean'])}` (`{fmt_pp(t_a4_drop['mean_diff'], 1, True)}`, CI `{fmt_ci_pp(t_a4_drop['ci_low'], t_a4_drop['ci_high'], 1, True, '')}`, Holm `p = {fmt_claim_p(indep_holm_w['A4_clamps']['A4_clamps::T2_J12::A4c_no_retry_vs_A4a_noITI_noFR']['holm_adj_p'])}`). "
++        f"The 16 seeds that needed retries are exactly the 16 that failed without them."
+     )
+     lines.append(">")
+-    lines.append("> **Required Qualifications & Remaining Protocol Scaffold:**")
+-    lines.append(
+-        "> - **Sensory-arousal operating condition:** `refrac_mode = 5` reads only intrinsic `Body` state variables (`total_above` and `E_sens = max(0, mean(|s_j|²) - 1.5)`), with zero cue labels or pacemaker phase lookup, but relies on sensory cues raising `mean(|s_j|²) > 1.5` above resting `1.0` (`CLAMP = 6.0` gives `~4.0`); weaker sensory drives would not wake the DOWN state."
+-    )
+-    lines.append(
+-        f"> - **Autonomous persistence horizon:** Because `u` accumulates during unclamped hidden activity (`E_sens = 0`), free rollouts self-quench after `~{t4_c5['t4_long_40tu_last_lit_tu']['mean']:.1f} tu` (long enough for T2/T3/T4, but bounding indefinite unforced rollouts unless `α_u` is lowered or sensory input arrives)."
+-    )
+-    lines.append(
+-        "> - **Remaining scaffold:** Pre-cue `0.6 tu` `-8` gap (or `-10` filing retry as shown in `A4b`/`A4c`), `v1` episode-0 `-10` unused-register carving suppression (`~750–1000` steps), phase-locked episode/rollout onset (`wait_for_pacemaker_window`), and Equilibrium Propagation nudging remain protocol scaffold."
+-    )
+-    lines.append(
+-        "> - **Pacemaker scaling:** `C2c` raises `pm_mu` from `v1`'s `1.0` to `25.0` (conserving `v_⊥ = r ω` at `N = 64`), whereas `C2d` uses `(μ = 9, N = 178)`. Both verify the `r² N ω²` scaling law; achieving the same precision at unmodified `μ = 1` requires `N = 1600` pacemaker oscillators."
+-    )
++    lines.append("> **Required qualifications.**")
++    lines.append(f"> - Lock and timestamps are self-attested until committed; shard-time module provenance rests on clean git state, identical lock-vs-live `lm_core` module hashes (`12/12`), plus bit-exact re-execution across `{n_det_runs}` runs on `{len(det_distinct_seeds)}` seeds: shard-0 seed `321` (`python3` & `python3 -O`) and shard-1 seed `322` (`python3`).")
++    lines.append("> - `E_sens` carries no labels but is stimulus-driven: it exceeds threshold only under cue drive, and stays at zero in ITIs partly because the protocol switches sensory↔hidden coupling off outside cue windows. Sensory energy levels were not logged.")
++    lines.append(f"> - The homeostat is a timeout (`≥ {min_homeo_timeout_tu:.1f} tu` of lit activity to fire at `α_u = {fhn_alpha_u}`). It works here because ITIs, lengthened by the phase-locked wait (measured mean `{measured_200tu_iti_tu_per_iti:.1f} tu/ITI` across the `{n_t2_itis}` ITIs on suppressed `C2c`), far exceed it; it cannot clear 0.6-tu within-episode transitions, and it cuts off any autonomous rollout after about 30 tu. The bare 55-tu ITI and the lit-while-gate-open regime are untested.")
++    lines.append(f"> - EP dormancy is verified in one probe window per seed (plus `max_refrac_inh_during_ep = 0.0` across all training EP windows in all `{len(all_homeostat_arms)}` homeostat arms, and `max_refrac_inh_during_roll = 0.0` across all scored T2 rollouts in all `{len(t2_homeostat_arms)}` T2 homeostat arms; T3/T4 arms and the 40-tu T4 persistence probe do not log rollout inhibition); `ΔC = 0` tests `W_seq` isolation, not the homeostat.")
++    lines.append("> - Remaining protocol scaffold: pre-cue `−8` gaps (or `−10` retries); `−10` carving suppression (750–1000 steps/seed); phase-locked episode and rollout onset; per-window externally switched coupling gains; argmax/key-match filing controller; EP nudging with a frozen inhibition field; free-roll `−8` pre-phase in `C5`.")
++    lines.append("> - Not established in this study (dev-only hypotheses): failure of local single-register adaptation, Kramers barrier values, lateral-inhibition magnitude, homeostatic quench time inside the ITI.")
+     lines.append("")
+     lines.append(
+-        f"*Generated deterministically by [`generate_report.py`](file://{OUT_DIR}/generate_report.py) with `{total_checks_final}` independent checks (ZERO imports from `run_v2_3.py`; `22/22` preregistered paired tests recomputed from raw per-seed arrays; `20/20` shard-vs-merged record checks; 3-way `python3` vs `python3 -O` vs `shard_0` seed-`321` determinism `MATCH = {crosscheck['determinism_3way']['MATCH']}`), and `0` markdown table lint errors.*"
++        f"*Generated deterministically by [`generate_report.py`](file://{OUT_DIR}/generate_report.py) with zero direct statistical imports from `run_v2_3.py` or `seq_organism_v2_3.py` "
++        f"(both frozen modules are imported solely inside an isolated `P2` subprocess to record live `lm_core` module paths). "
++        f"Itemized verification (explicit `RuntimeError` checks immune to `python3 -O`): `{len(indep_tests)}` exact Wilcoxon DP + `{len(indep_tests)}` brute-force `2^m` exact sign-flip enumerations (`scipy.stats.rankdata`) + "
++        f"`{n_scipy_checked}` tie-free `scipy.stats.wilcoxon` checks + `{len(indep_tests)}` `scipy.stats.binomtest` checks + "
++        f"`{len(fresh_rows)}` shard-vs-merged record checks + `{n_det_runs}` bit-exact re-execution runs on `{len(det_distinct_seeds)}` seeds "
++        f"(shard-0 seed `321` `python3`/`python3 -O` & shard-1 seed `322` `python3`, `MATCH = {det_summary['MATCH']}`) + `0` markdown table lint errors.*"
+     )
+     lines.append("")
+     lines.append("---")
+     lines.append("")
+ 
+     # Section 1: Provenance
+-    lines.append("## 1. Provenance (`P1`, `P2`), Timestamp Monotonicity & Determinism (`321–340`, `n = 20`)")
++    lines.append("## 1. Provenance (`P1`, `P2`), Dev-Code Integrity (`P-c`), Timestamp Monotonicity & Deterministic Re-Execution (`321–340`, `n = 20`)")
+     lines.append("")
+-    lines.append(f"- **Preregistration lock (self-attested local lock):** [`PREREG_LOCK.json`](file://{OUT_DIR}/PREREG_LOCK.json) (`locked_at_utc = {lock['locked_at_utc']}`, SHA-256 `{lock_sha}`) was created with `fresh_files_present_at_lock = []` and strictly precedes shard `0/2` (`{s0['started_at_utc']}` → `{s0['finished_at_utc']}`), shard `1/2` (`{s1['started_at_utc']}` → `{s1['finished_at_utc']}`), and merged `results_fresh.json` (`{fresh['started_at_utc']}` → `{fresh['finished_at_utc']}`). Both shard files and `results_fresh.json` embed `prereg_lock_sha256` directly.")
+-    lines.append(f"- **`P1` seed freshness:** Structured scan of `{lock['p1_prior_wseq_seed_scan']['n_prior_json_files']}` prior `W_seq` JSON files (`{lock['p1_prior_wseq_seed_scan']['n_unique_json_contents']}` unique contents across `d394`, `d399`, `directed_seq_v2`, `directed_seq_v2_1`, `wseq_continuous_clock`) found `0` overlapping seeds with `321–340` (prior `W_seq` seeds: `101–105`, `201–210`, `301–320`).")
+-    lines.append(f"- **`P2` runtime import trace & `v1` integrity:** Live import trace from `OUT_DIR` loaded `{p2_live['n_lm_core_loaded']}` `lm_core` files strictly from `foundation-lean-integrate2` (`all_loaded_lm_core_from_integrate2 = {p2_live['all_loaded_lm_core_from_integrate2']}`, `HEAD = {p2_live['repo_head']}`, `git log --since=<lock> -- experiments/lm_core/organism` = `''`, live `git status -- experiments/lm_core/organism` = `''`, all `lm_core/organism` files byte-identical to `foundation-organism` = `{p2_live['all_organism_byte_identical']}`).")
+-    lines.append(f"- **3-way bit-exact determinism (`python3` vs `python3 -O` vs `shard_0`, seed `321`):** `determinism_py.json` (`optimize=0`) == `determinism_pyO.json` (`optimize=1`) == seed `321` in `results_fresh_shard_0_of_2.json` across all `21` arms (`MATCH = {crosscheck['determinism_3way']['MATCH']}`).")
++    lines.append(f"- **Preregistration lock (self-attested local lock):** [`PREREG_LOCK.json`](file://{OUT_DIR}/PREREG_LOCK.json) (`locked_at_utc = {lock['locked_at_utc']}`, SHA-256 `{lock_sha}`) was created with `fresh_files_present_at_lock = []` and strictly precedes shard `0/2` (`{s0['started_at_utc']}` → `{s0['finished_at_utc']}`), shard `1/2` (`{s1['started_at_utc']}` → `{s1['finished_at_utc']}`), and merged `results_fresh.json` (`{fresh['started_at_utc']}` → `{fresh['finished_at_utc']}`). Both shard files and `results_fresh.json` embed `prereg_lock_sha256` and match their Round-1 SHA-256 digests (`R4` verified `3/3`).")
++    lines.append(f"- **Dev-code provenance (`P-c` / `G3`):** `results_dev.json[\"code_sha256\"]` matches `PREREG_LOCK.json[\"frozen_code_sha256\"]` byte-for-byte (`dev_code_sha256_matches_frozen_lock = {dev_code_matches_frozen}`), confirming dev seeds `101–105` ran on the exact frozen v2.3 code.")
++    lines.append(f"- **`P1` seed freshness:** Structured scan of `{n_prior_files}` prior `W_seq` JSON files (`{lock['p1_prior_wseq_seed_scan']['n_unique_json_contents']}` unique contents across `d394`, `d399`, `directed_seq_v2`, `directed_seq_v2_1`, `wseq_continuous_clock`) found `0` overlapping seeds with `321–340` (prior `W_seq` seeds: `101–105`, `201–210`, `301–320`).")
++    lines.append(f"- **`P2` runtime import trace & `v1` integrity:** Isolated subprocess import trace from `OUT_DIR` loaded `{p2_live['n_lm_core_loaded']}` `lm_core` files strictly from `foundation-lean-integrate2` (`all_loaded_lm_core_from_integrate2 = {p2_live['all_loaded_lm_core_from_integrate2']}`, lock-time vs live `loaded_modules` hash equality = `{p2_lock_vs_live_identical}`, `HEAD = {p2_live['repo_head']}`, `git log --since=<lock> -- experiments/lm_core/organism` = `''`, live `git status -- experiments/lm_core/organism` = `''`, all `lm_core/organism` files byte-identical to `foundation-organism` = `{p2_live['all_organism_byte_identical']}`).")
++    lines.append(f"- **Deterministic re-execution across both shards (`P-b`, `P-d`):** Re-execution of frozen `run_v2_3.py` matched bit-exact across all `21` arms (excluding wall-clock `seed_runtime_seconds`) on **shard-0 seed `321`** (`determinism_py.json` `optimize=0` & `determinism_pyO.json` `optimize=1` vs `results_fresh_shard_0_of_2.json`: `{det_321_py_vs_s0}` / `{det_321_pyO_vs_s0}`) AND on **shard-1 seed `322`** (`determinism_s322_py.json` vs `results_fresh_shard_1_of_2.json`: `{det_322_py_vs_s1}`; `{n_det_runs}` runs on `{len(det_distinct_seeds)}` seeds, overall `MATCH = {det_summary['MATCH']}`).")
++    lines.append(f"- **Separated `W_seq`-isolation bounds (`G1`):** Across all `{n_quiet_iti_arms}` `iti_seq_scale = 0` arms (`{n_quiet_iti_arms}` arms × `20` seeds), `max e2e |ΔC| = {fmt_sci(max_dC_quiet_iti)}` (bit-exact zero). Across all `{n_live_iti_arms}` `live-ITI` (`seq_scale = 26.0`) arms (`{n_live_iti_arms}` arms × `20` seeds; note `C5_sa_fhn_260tu_invariance` has `0.0`), `max e2e |ΔC| = {fmt_sci(max_dC_live_iti)}`. Total hidden rail hits against `AMP_MAX = 6.0`: `{all_rail_hits}`.")
+     lines.append("")
+     lines.append("---")
+     lines.append("")
+ 
+     # Section 2: Family A1
+-    lines.append(f"## 2. Family A1: `C2b` Continuous-Clock Deficit Diagnosis & `v_⊥ = r ω` Recovery (`T2`, `321–340`, `n = 20`)")
++    lines.append("## 2. Family A1: 200-tu Pacemaker Gate Latency & `r√N` Noise Scaling (`T2`, `321–340`, `n = 20`)")
+     lines.append("")
+-    lines.append("| Arm (`321–340`, `n = 20`) | Distinct | Teleports | `max e2e ΔC` | `J7.5` | `J12` (Mean ± SD) | `Jpg7.5` (Mean ± SD) | Gate Open (`tu`, Mean ± SD) | Crossings | Cue Gate Max |")
+-    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
++    lines.append(
++        f"**Physics & design disclosures:** All `200-tu` arms share one angular frequency (`ω = 2π/{int(c2_period_tu)} = {2*math.pi/c2_period_tu:.4f} rad/tu`), while `C0` uses `{int(c0_period_tu)} tu` (`PM_UNITS = {pm_units_default}`, `μ = 1.0`, `thresh = {cfg_def['pm_gate_thresh']}`, `width = {cfg_def['pm_gate_width']}`, teleported). "
++        f"Expressed as phase angles (`thresh/r`, `width/r`), `C2b_scaled_N64`, `C2c_vperp_mu25`, and `C2d_vperp_mu9_N178` share identical angular gate settings (`0.032`, `0.028`) and open at `2.00–2.18 tu`; they differ in pacemaker noise scale `1/(r√N)` (`r√N = 8` vs `40`). "
++        f"Note that `C2d` (`μ = 9, N = 178`, `v_⊥ = rω = 0.094`, `0.6×` of `C2c`'s `0.157`) does **not** conserve `v_⊥` yet matches `C2c` in opening SD (`{c2d['sd_first_gate_open_tu']['mean']:.2f}` vs `{c2c['sd_first_gate_open_tu']['mean']:.2f} tu`) and accuracy — showing that angular threshold sets deterministic latency (`thresh/(rω)`) and `r√N` sets gate noise at fixed `ω`. "
++        f"The `r²N` combination is supported at fixed `ω` (two `r√N` levels); `C2b_scaled` on the `C2c` encode window, `ω`-scaling, and `N = 1600` at `μ = 1` are untested. "
++        f"Arm differences beyond `(μ, N)`: encode windows differ (`C2b`: `[0.00, 0.12]`, `C2b_scaled_N64`: `[0.25, 0.40]`, `C2c`/`C2d`: `[0.05, 0.18]`), so `C2c` vs `C2b_scaled_N64` (`+40.0 pp` `J7.5`) changes two factors at once; raw `width` also differs (`0.03` in `C2b` vs `0.14` in `C2c`). "
++        f"Measured mean ITI duration on suppressed `C2c`: `{measured_200tu_iti_tu_per_iti:.1f} tu/ITI` (`{n_t2_itis}` ITIs, one before each episode)."
++    )
++    lines.append("")
++    lines.append("| Arm (`321–340`, `n = 20`) | `thresh/r`, `width/r`, `r√N` | Distinct | Teleports | `max e2e ΔC` | `Jpg7.5` (Mean ± Across-Seed SD) | `J12` (Mean ± Across-Seed SD) | `J7.5` | Gate Open (`tu`, Mean ± Mean Within-Seed SD) | Crossings | Cue Gate Max (`Seeds > 0`) |")
++    lines.append("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
++    a1_geom = {
++        "C0_40tu_scaffold": "`0.160, 0.140, 8`",
++        "C2b_200tu_d399_unscaled": "`0.160, 0.030, 8`",
++        "C2b_200tu_scaled_N64": "`0.032, 0.028, 8`",
++        "C2c_200tu_vperp_mu25": "`0.032, 0.028, 40`",
++        "C2d_200tu_vperp_mu9_N178": "`0.032, 0.028, 40.0`",
++    }
+     for arm in a1_arms:
+         s = a1_r[arm]
+         lines.append(
+-            f"| `{arm}` | `{s['n_distinct']}/20` | `{s['tele_total']}` | `{s['max_dC']:.5f}` | "
+-            f"`{fmt_pct(s['joint_exact_7_5tu']['mean'])}` | `{fmt_pct(s['joint_exact_12tu']['mean'])} ± {fmt_pct(s['joint_exact_12tu']['sd'])}` | "
++            f"| `{arm}` | {a1_geom[arm]} | `{s['n_distinct']}/20` | `{s['tele_total']}` | `{fmt_sci(s['max_dC'])}` | "
+             f"`{fmt_pct(s['joint_exact_post_gate_7_5tu']['mean'])} ± {fmt_pct(s['joint_exact_post_gate_7_5tu']['sd'])}` | "
++            f"`{fmt_pct(s['joint_exact_12tu']['mean'])} ± {fmt_pct(s['joint_exact_12tu']['sd'])}` | "
++            f"`{fmt_pct(s['joint_exact_7_5tu']['mean'])}` | "
+             f"`{s['mean_first_gate_open_tu']['mean']:.2f} ± {s['sd_first_gate_open_tu']['mean']:.2f}` | "
+-            f"`{s['mean_gate_crossings']['mean']:.2f}` | `{s['max_cue_g']:.3f}` |"
++            f"`{s['mean_gate_crossings']['mean']:.2f}` | `{s['max_cue_g']:.3f}` (`{s['n_seeds_cue_g_pos']}/20`) |"
+         )
+     lines.append("")
++    lines.append(f"*Note on cue-window gate openings:* `max_cue_gate` is logged as the per-seed maximum across `10` rollouts (individual rollout counts are not logged separately); `C2b_unscaled` had `cue_gate > 0` on `{c2b['n_seeds_cue_g_pos']}/20` seeds (`max = {c2b['max_cue_g']:.3f}`), `C2b_scaled_N64` on `{c2bs['n_seeds_cue_g_pos']}/20` seeds (`max = {c2bs['max_cue_g']:.3f}`), and `C2c`/`C2d`/`C0` on `0/20` seeds.")
++    lines.append("")
++    lines.append(f"**Family A1 Holm summary:** {fam_sig_counts['A1_clock']} (note directions and equivalence margins were not preregistered).")
+     for k in lock["declared_holm_families"]["A1_clock"]["members"]:
+-        lines.append(fmt_p_line(k, indep_tests[k], indep_holm_w["A1_clock"][k], indep_holm_s["A1_clock"][k], is_pct=True))
++        role = "improvement" if k in fam_meta["A1_clock"]["improvement"] else "no-diff contrast vs C0"
++        lines.append(fmt_p_line(k, indep_tests[k], indep_holm_w["A1_clock"][k], indep_holm_s["A1_clock"][k], is_pct=True, role=role))
+     lines.append("")
+     lines.append("---")
+     lines.append("")
+ 
+     # Section 3: Family A2
+-    lines.append(f"## 3. Family A2: Intrinsic Sensory-Arousal FHN Homeostatic ITI Clearing (`T2`, `321–340`, `n = 20`)")
++    lines.append("## 3. Family A2: Stimulus-Gated Intrinsic FHN Homeostatic ITI Clearing (`T2`, `321–340`, `n = 20`)")
+     lines.append("")
+-    lines.append("| Arm (`321–340`, `n = 20`) | Distinct | Ext `-8` ITI Steps | `max e2e ΔC` | `max EP Grad Rel Err` | ITI Lit Frac | Quench (`tu`) | Cross-Ep `D→A` (`0/20` Zero) | `J7.5` / `J12` / `Jpg7.5` |")
++    lines.append(
++        f"**Mechanism & metric notes:** `refrac_mode = 5` is a 2-variable hysteretic (FHN-type) global inhibitory switch (`u, v`) reading only body state (`total_above` and `E_sens = max(0, mean|s_j|² − 1.5)`), with `refrac_decay = 0` so the DOWN state is absorbing until sensory drive releases it. "
++        f"From rest (`u ≈ 0`), firing requires `≥ ln(1/(1-{fhn_u_on}))/{fhn_alpha_u} = {min_homeo_timeout_tu:.1f} tu` of fully lit activity. "
++        f"The raw JSON field `mean_quench_tu` records only the first transient dip `≤ LIT_THRESHOLD` inside the 55-tu base window (`C3b = {c3b['mean_quench_tu']['mean']:.1f} tu`, `C4 = {c4['mean_quench_tu']['mean']:.1f} tu`, `C5 = {c5['mean_quench_tu']['mean']:.1f} tu`) and is therefore a transient-dip artifact, not the homeostatic timeout; it is omitted from the table below. "
++        f"In the post-training EP probe (`E_sens > 0 ⇒ u ≈ 0 ⇒ v ≈ -0.12 < 0.5`), the switch stays on its inactive branch so inhibition is identically `0.0` (verified across all training EP windows in all `{len(all_homeostat_arms)}` homeostat arms `max_refrac_inh_during_ep = 0.0` and all scored T2 rollouts in all `{len(t2_homeostat_arms)}` T2 homeostat arms `max_refrac_inh_during_roll = 0.0`; T3/T4 arms and the 40-tu T4 persistence probe do not log rollout inhibition); `max e2e ΔC` tests `W_seq` isolation (both twins run the homeostat), not the homeostat itself, and `C3b`/`C4` have no homeostat (`EP Grad Rel Err = N/A`). "
++        f"**`C4` comparator caveat:** `C4_d399_trough_200tu` leaked here (`D→A = {c4['cross_ep_D_to_A_norm']['mean']:.4f}`, nonzero on `{c4['n_da_nonzero']}/20` fresh seeds; dev `0.0219`) and does **not** reproduce `d399`'s `0/20` (config-computed post-trough gap before `enc_lo = 0.05` is `{c4_gap_enc05_tu:.2f} tu` vs `{c4_gap_enc00_tu:.2f} tu` at `enc_lo = 0.00`, an untested hypothesis for the leak). "
++        f"**`260-tu` arm:** `C5_sa_fhn_260tu_invariance` is descriptive only (no preregistered test, no `260-tu` control; additionally sets `pm_mu = 42.25` and `freeroll_suppressed = False`)."
++    )
++    lines.append("")
++    lines.append("| Arm (`321–340`, `n = 20`) | Distinct | Ext `-8` Steps (`ITI / Pre / Re / FR`) | `max e2e ΔC` | `max rEP / rRoll` | `max EP Grad Rel Err` | ITI Lit Frac | Cross-Ep `D→A` (`Seeds == 0`) | `J7.5` / `J12` / `Jpg7.5` (Mean ± Across-Seed SD on `J12`) |")
+     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+     for arm in a2_arms:
+         s = a2_r[arm]
+-        q_str = f"{s['mean_quench_tu']['mean']:.1f}" if s["mean_quench_tu"]["mean"] >= 0 else "n/a"
++        ep_err_str = "N/A" if arm in ("C3b_unforced_200tu", "C4_d399_trough_200tu") else fmt_sci(s["max_epErr"])
++        r_str = "N/A" if arm in ("C3b_unforced_200tu", "C4_d399_trough_200tu") else f"{s['max_rEP']:.1f} / {s['max_rRoll']:.1f}"
+         lines.append(
+-            f"| `{arm}` | `{s['n_distinct']}/20` | `{s['clmp_iti']:.0f}` | `{s['max_dC']:.5f}` | `{s['max_epErr']:.5f}` | "
+-            f"`{fmt_pct(s['mean_iti_lit_frac']['mean'])}` | `{q_str}` | `{s['cross_ep_D_to_A_norm']['mean']:.4f}` (`{s['n_da_zero']}/20`) | "
+-            f"`{fmt_pct(s['joint_exact_7_5tu']['mean'])}` / `{fmt_pct(s['joint_exact_12tu']['mean'])}` / `{fmt_pct(s['joint_exact_post_gate_7_5tu']['mean'])}` |"
++            f"| `{arm}` | `{s['n_distinct']}/20` | "
++            f"`{s['clmp_iti']:.0f} / {s['clmp_pre']:.0f} / {s['clmp_rer']:.0f} / {s['clmp_fr']:.0f}` | "
++            f"`{fmt_sci(s['max_dC'])}` | `{r_str}` | `{ep_err_str}` | "
++            f"`{fmt_pct(s['mean_iti_lit_frac']['mean'])}` | `{s['cross_ep_D_to_A_norm']['mean']:.4f}` (`{s['n_da_zero']}/20`) | "
++            f"`{fmt_pct(s['joint_exact_7_5tu']['mean'])}` / `{fmt_pct(s['joint_exact_12tu']['mean'])} ± {fmt_pct(s['joint_exact_12tu']['sd'])}` / `{fmt_pct(s['joint_exact_post_gate_7_5tu']['mean'])}` |"
+         )
+     lines.append("")
++    lines.append(f"**Family A2 Holm summary:** {fam_sig_counts['A2_iti']} (test 6 duplicates test 1 because both `C5` `D→A` vectors are identically zero; secondary sign-test Holm disagrees on `J12` and `Jpg7.5` at `p = {indep_holm_s['A2_iti']['A2_iti::T2_J12::C5_sa_fhn_vs_C3b_unforced']['holm_adj_p']:.6f}`).")
+     for k in lock["declared_holm_families"]["A2_iti"]["members"]:
+         is_p = ("T2_J" in k) or ("iti_lit" in k)
+-        lines.append(fmt_p_line(k, indep_tests[k], indep_holm_w["A2_iti"][k], indep_holm_s["A2_iti"][k], is_pct=is_p))
++        role = "improvement" if k in fam_meta["A2_iti"]["improvement"] else "comparator contrast vs leaky C4"
++        note = "duplicates test 1 (identical all-zero C5 D→A vector)" if k == "A2_iti::D_to_A::C5_liveITI_vs_C3b_unforced" else ""
++        lines.append(fmt_p_line(k, indep_tests[k], indep_holm_w["A2_iti"][k], indep_holm_s["A2_iti"][k], is_pct=is_p, role=role, note=note))
++    lines.append(
++        f"- **Post-hoc supporting finding (`C3b` collapse mechanism):** The exact `{len(c3b_low_j12_seeds)}` `C3b` seeds with `J12 ≤ 20%` (`{c3b_low_j12_seeds}`) are the exact `{len(c3b_top6_da_seeds)}` seeds with the largest `C3b` cross-episode `D→A` norms (`{c3b_top6_da_min:.3f}–{c3b_top6_da_max:.3f}`), whereas the `{len(c3b_90_seeds)}` `C3b` seeds scoring `90%` (`{c3b_90_seeds}`) have `D→A ∈ [{c3b_90_da_min:.3f}, {c3b_90_da_max:.3f}]`."
++    )
+     lines.append("")
+     lines.append("---")
+     lines.append("")
+ 
+     # Section 4: Family A3
+-    lines.append(f"## 4. Family A3: Generalization to T3 Branching (`accept_bar = 0.65`) & T4 Cyclic (`321–340`, `n = 20`)")
++    lines.append("## 4. Family A3: Generalization to T3 Branching (`accept_bar = 0.65`) & T4 Non-Harm (`321–340`, `n = 20`)")
+     lines.append("")
+     lines.append("### 4.1 Test 3 (Shared-Hub Context Branching `P→A→B` vs `Q→A→C`)")
+     lines.append("")
+-    lines.append("| Arm (`321–340`, `n = 20`) | Distinct | Teleports | `max e2e ΔC` | ITI Lit Frac | Cross-Ep Leak | Strict Joint Both (Mean ± SD) | Hub Exit Acc | Hub Dwell (`tu`) |")
+-    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
++    lines.append("| Arm (`321–340`, `n = 20`) | Distinct | Teleports | `max e2e ΔC` | `max rEP` | ITI Lit Frac | Cross-Ep Leak | Strict Joint Both (Mean ± Across-Seed SD) | Hub Exit Acc | Hub Dwell (`tu`) |")
++    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+     for arm in ("T3_C0_40tu_scaffold", "T3_C3b_unforced_200tu", "T3_C5_sa_fhn_liveITI_200tu"):
+         s = a3_r[arm]
++        rep_s = "N/A" if arm != "T3_C5_sa_fhn_liveITI_200tu" else f"{s['max_rEP']:.1f}"
+         lines.append(
+-            f"| `{arm}` | `{s['n_distinct']}/20` | `{s['tele_total']}` | `{s['max_dC']:.5f}` | `{fmt_pct(s['mean_iti_lit_frac']['mean'])}` | "
++            f"| `{arm}` | `{s['n_distinct']}/20` | `{s['tele_total']}` | `{fmt_sci(s['max_dC'])}` | `{rep_s}` | `{fmt_pct(s['mean_iti_lit_frac']['mean'])}` | "
+             f"`{s['cross_ep_leak_norm']['mean']:.4f}` | `{fmt_pct(s['joint_exact_both']['mean'], 2)} ± {fmt_pct(s['joint_exact_both']['sd'], 2)}` | "
+             f"`{fmt_pct(s['hub_exit_correct_rate']['mean'])}` | `{s['mean_hub_dwell_tu']['mean']:.3f}` |"
+         )
+     lines.append("")
+     lines.append("### 4.2 Test 4 (Cyclic Hopping `A→B→C→A` & `40-tu` Autonomous Persistence Horizon)")
+     lines.append("")
+-    lines.append("| Arm (`321–340`, `n = 20`) | Distinct | Teleports | `max e2e ΔC` | ITI Lit Frac | Strict Joint ≥ 2 Rev (Mean ± SD) | Mean Fwd / Mouth Hops | `40-tu` Last Lit (`tu`, States) |")
+-    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
++    lines.append(f"*Note:* T4 does **not** discriminate the homeostat — unforced `T4_C3b_unforced_200tu` scores `{fmt_pct(t4_c3b['joint_ge_2rev_rate']['mean'])}`, vs `T4_C5_sa_fhn_liveITI_200tu` `{fmt_pct(t4_c5['joint_ge_2rev_rate']['mean'])}` and `T4_C0_40tu_scaffold` `{fmt_pct(t4_c0['joint_ge_2rev_rate']['mean'])}`. T4 therefore tests non-harm and measures the autonomous rollout self-quench horizon (`{t4_c5['t4_long_40tu_last_lit_tu']['mean']:.2f} ± {t4_c5['t4_long_40tu_last_lit_tu']['sd']:.2f} tu`; rollout inhibition is not logged in T3/T4 or the 40-tu probe).")
++    lines.append("")
++    lines.append("| Arm (`321–340`, `n = 20`) | Distinct | Teleports | `max e2e ΔC` | `max rEP` | ITI Lit Frac | Strict Joint ≥ 2 Rev (Mean ± Across-Seed SD) | Mean Fwd / Mouth Hops | `40-tu` Last Lit (`tu`, Mean ± Across-Seed SD; States) |")
++    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+     for arm in ("T4_C0_40tu_scaffold", "T4_C3b_unforced_200tu", "T4_C5_sa_fhn_liveITI_200tu"):
+         s = a3_r[arm]
+-        l40 = f"{s['t4_long_40tu_last_lit_tu']['mean']:.2f} ± {s['t4_long_40tu_last_lit_tu']['sd']:.2f} (`{s['t4_long_40tu_n_states']['mean']:.1f}`)" if s["t4_long_40tu_last_lit_tu"]["mean"] >= 0 else "n/a"
++        rep_s = "N/A" if arm != "T4_C5_sa_fhn_liveITI_200tu" else f"{s['max_rEP']:.1f}"
++        l40 = f"`{s['t4_long_40tu_last_lit_tu']['mean']:.2f} ± {s['t4_long_40tu_last_lit_tu']['sd']:.2f}` (`{s['t4_long_40tu_n_states']['mean']:.1f}`)" if s["t4_long_40tu_last_lit_tu"]["mean"] >= 0 else "n/a"
+         lines.append(
+-            f"| `{arm}` | `{s['n_distinct']}/20` | `{s['tele_total']}` | `{s['max_dC']:.5f}` | `{fmt_pct(s['mean_iti_lit_frac']['mean'])}` | "
++            f"| `{arm}` | `{s['n_distinct']}/20` | `{s['tele_total']}` | `{fmt_sci(s['max_dC'])}` | `{rep_s}` | `{fmt_pct(s['mean_iti_lit_frac']['mean'])}` | "
+             f"`{fmt_pct(s['joint_ge_2rev_rate']['mean'])} ± {fmt_pct(s['joint_ge_2rev_rate']['sd'])}` | "
+             f"`{s['mean_reg_fwd_hops']['mean']:.2f}` / `{s['mean_mouth_fwd_hops']['mean']:.2f}` | {l40} |"
+         )
+     lines.append("")
++    lines.append(f"**Family A3 Holm summary:** {fam_sig_counts['A3_gen']}.")
+     for k in lock["declared_holm_families"]["A3_gen"]["members"]:
+         is_p = ("joint" in k) or ("2rev" in k)
+-        lines.append(fmt_p_line(k, indep_tests[k], indep_holm_w["A3_gen"][k], indep_holm_s["A3_gen"][k], is_pct=is_p))
++        role = "improvement vs C3b" if k in fam_meta["A3_gen"]["improvement"] else "no-diff contrast vs C0"
++        lines.append(fmt_p_line(k, indep_tests[k], indep_holm_w["A3_gen"][k], indep_holm_s["A3_gen"][k], is_pct=is_p, role=role))
+     lines.append("")
+     lines.append("---")
+     lines.append("")
+ 
+     # Section 5: Family A4
+-    lines.append(f"## 5. Family A4: Removal of ALL External `-8` Clamps Stress Test & Honest Boundary (`321–340`, `n = 20`)")
++    lines.append("## 5. Family A4: Clamp-Removal Boundary & Honest Failure Analysis (`321–340`, `n = 20`)")
+     lines.append("")
+-    lines.append("| Arm (`321–340`, `n = 20`) | Distinct | `max e2e ΔC` | Ext `-8` Steps (`ITI / Pre / Re / FR`) | `-10` Filing Steps | Match Retries / Seed | Headline Accuracy |")
+-    lines.append("|---|---:|---:|---:|---:|---:|---:|")
+     lines.append(
+-        f"| `A4a_noITI_noFR_T2` | `{a4a_t2['n_distinct']}/20` | `{a4a_t2['max_dC']:.5f}` | "
++        f"**Mechanistic disclosures:** (1) `A4a_noITI_noFR` has training **identical to `C5_liveITI` by construction** (`freeroll_suppressed = False` affects evaluation only, so `0.00` match retries and `0` ITI `-8` steps are guaranteed by construction rather than newly discovered). "
++        f"(2) `A4b_zero_ext8_with_retry_T2` vs `A4a` on accuracy was not preregistered; the preregistered test measures the `-10` `rerace_match_retry` spike (`0.00 → {a4b['rerace_match_retry_count']['mean']:.2f}` retries/seed; `-10` filing steps `{a4a_t2['clmp_fil']:.0f} → {a4b['clmp_fil']:.1f}`). "
++        f"(3) `A4c_zero_ext8_no_retry_T2` disables match-retry reraces, so `present_cue` continues key/EP updates on the raced winner even when it is the wrong in-use register (and triggered `2` extra unused-register carvings across `20` seeds: `{a4c['clmp_fil']:.0f}` vs `{a4a_t2['clmp_fil']:.0f}` filing steps) — thus its `{fmt_pp(t_a4_drop['mean_diff'], 1)}` drop conflates race failure with key/EP overwriting and filing breakdown. "
++        f"(4) **Exact `16/16` seed correspondence:** the `16` seeds with `retries > 0` in `A4b` (`{a4b_pos_retry_seeds}`) are identically the `16` seeds whose `J12` dropped in `A4c`, while the `4` zero-retry seeds (`{a4b_zero_retry_seeds}`) kept `J12 = 70–80%`."
++    )
++    lines.append("")
++    lines.append("| Arm (`321–340`, `n = 20`) | Distinct | `max e2e ΔC` | `max rEP / rRoll` | Ext `-8` Steps (`ITI / Pre / Re / FR`) | `-10` Filing Steps | Match Retries / Seed | Headline Accuracy (Mean ± Across-Seed SD) |")
++    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
++    lines.append(
++        f"| `A4a_noITI_noFR_T2` | `{a4a_t2['n_distinct']}/20` | `{fmt_sci(a4a_t2['max_dC'])}` | `{a4a_t2['max_rEP']:.1f} / {a4a_t2['max_rRoll']:.1f}` | "
+         f"`{a4a_t2['clmp_iti']:.0f} / {a4a_t2['clmp_pre']:.0f} / {a4a_t2['clmp_rer']:.0f} / {a4a_t2['clmp_fr']:.0f}` | "
+-        f"`{a4a_t2['clmp_fil']:.0f}` | `{a4a_t2['rerace_match_retry_count']['mean']:.2f}` | "
+-        f"T2 `J7.5/J12/Jpg = {fmt_pct(a4a_t2['joint_exact_7_5tu']['mean'])} / {fmt_pct(a4a_t2['joint_exact_12tu']['mean'])} / {fmt_pct(a4a_t2['joint_exact_post_gate_7_5tu']['mean'])}` |"
++        f"`{a4a_t2['clmp_fil']:.1f}` | `{a4a_t2['rerace_match_retry_count']['mean']:.2f}` | "
++        f"T2 `J12 = {fmt_pct(a4a_t2['joint_exact_12tu']['mean'])} ± {fmt_pct(a4a_t2['joint_exact_12tu']['sd'])}` (`J7.5 {fmt_pct(a4a_t2['joint_exact_7_5tu']['mean'])}`, `Jpg {fmt_pct(a4a_t2['joint_exact_post_gate_7_5tu']['mean'])}`) |"
+     )
+     lines.append(
+-        f"| `A4a_noITI_noFR_T3` | `{a4a_t3['n_distinct']}/20` | `{a4a_t3['max_dC']:.5f}` | "
+-        f"`{a4a_t3['clmp_iti']:.0f} / {a4a_t3['clmp_pre']:.0f} / {a4a_t3['clmp_rer']:.0f} / {a4a_t3['clmp_fr']:.0f}` | `{a4a_t3['clmp_fil']:.0f}` | `{a4a_t3['rerace_match_retry_count']['mean']:.2f}` | "
+-        f"T3 `Joint = {fmt_pct(a4a_t3['joint_exact_both']['mean'], 2)}` (`hub = {a4a_t3['mean_hub_dwell_tu']['mean']:.3f} tu`) |"
++        f"| `A4a_noITI_noFR_T3` | `{a4a_t3['n_distinct']}/20` | `{fmt_sci(a4a_t3['max_dC'])}` | `{a4a_t3['max_rEP']:.1f} / n/a` | "
++        f"`{a4a_t3['clmp_iti']:.0f} / {a4a_t3['clmp_pre']:.0f} / {a4a_t3['clmp_rer']:.0f} / {a4a_t3['clmp_fr']:.0f}` | "
++        f"`{a4a_t3['clmp_fil']:.1f}` | `{a4a_t3['rerace_match_retry_count']['mean']:.2f}` | "
++        f"T3 `Joint = {fmt_pct(a4a_t3['joint_exact_both']['mean'], 2)} ± {fmt_pct(a4a_t3['joint_exact_both']['sd'], 2)}` (`hub = {a4a_t3['mean_hub_dwell_tu']['mean']:.3f} tu`) |"
+     )
+     lines.append(
+-        f"| `A4a_noITI_noFR_T4` | `{a4a_t4['n_distinct']}/20` | `{a4a_t4['max_dC']:.5f}` | "
+-        f"`{a4a_t4['clmp_iti']:.0f} / {a4a_t4['clmp_pre']:.0f} / {a4a_t4['clmp_rer']:.0f} / {a4a_t4['clmp_fr']:.0f}` | `{a4a_t4['clmp_fil']:.0f}` | `{a4a_t4['rerace_match_retry_count']['mean']:.2f}` | "
+-        f"T4 `Joint ≥ 2r = {fmt_pct(a4a_t4['joint_ge_2rev_rate']['mean'])}` (`hops = {a4a_t4['mean_reg_fwd_hops']['mean']:.2f}`) |"
++        f"| `A4a_noITI_noFR_T4` | `{a4a_t4['n_distinct']}/20` | `{fmt_sci(a4a_t4['max_dC'])}` | `{a4a_t4['max_rEP']:.1f} / n/a` | "
++        f"`{a4a_t4['clmp_iti']:.0f} / {a4a_t4['clmp_pre']:.0f} / {a4a_t4['clmp_rer']:.0f} / {a4a_t4['clmp_fr']:.0f}` | "
++        f"`{a4a_t4['clmp_fil']:.1f}` | `{a4a_t4['rerace_match_retry_count']['mean']:.2f}` | "
++        f"T4 `Joint ≥ 2r = {fmt_pct(a4a_t4['joint_ge_2rev_rate']['mean'])} ± {fmt_pct(a4a_t4['joint_ge_2rev_rate']['sd'])}` (`hops = {a4a_t4['mean_reg_fwd_hops']['mean']:.2f}`) |"
+     )
+     lines.append(
+-        f"| `A4b_zero_ext8_with_retry_T2` | `{a4b['n_distinct']}/20` | `{a4b['max_dC']:.5f}` | "
++        f"| `A4b_zero_ext8_with_retry_T2` | `{a4b['n_distinct']}/20` | `{fmt_sci(a4b['max_dC'])}` | `{a4b['max_rEP']:.1f} / {a4b['max_rRoll']:.1f}` | "
+         f"`{a4b['clmp_iti']:.0f} / {a4b['clmp_pre']:.0f} / {a4b['clmp_rer']:.0f} / {a4b['clmp_fr']:.0f}` | "
+-        f"`{a4b['clmp_fil']:.0f}` | `{a4b['rerace_match_retry_count']['mean']:.2f}` | "
+-        f"T2 `J7.5/J12/Jpg = {fmt_pct(a4b['joint_exact_7_5tu']['mean'])} / {fmt_pct(a4b['joint_exact_12tu']['mean'])} / {fmt_pct(a4b['joint_exact_post_gate_7_5tu']['mean'])}` |"
++        f"`{a4b['clmp_fil']:.1f}` | `{a4b['rerace_match_retry_count']['mean']:.2f}` | "
++        f"T2 `J12 = {fmt_pct(a4b['joint_exact_12tu']['mean'])} ± {fmt_pct(a4b['joint_exact_12tu']['sd'])}` (`J7.5 {fmt_pct(a4b['joint_exact_7_5tu']['mean'])}`, `Jpg {fmt_pct(a4b['joint_exact_post_gate_7_5tu']['mean'])}`) |"
+     )
+     lines.append(
+-        f"| `A4c_zero_ext8_no_retry_T2` | `{a4c['n_distinct']}/20` | `{a4c['max_dC']:.5f}` | "
++        f"| `A4c_zero_ext8_no_retry_T2` | `{a4c['n_distinct']}/20` | `{fmt_sci(a4c['max_dC'])}` | `{a4c['max_rEP']:.1f} / {a4c['max_rRoll']:.1f}` | "
+         f"`{a4c['clmp_iti']:.0f} / {a4c['clmp_pre']:.0f} / {a4c['clmp_rer']:.0f} / {a4c['clmp_fr']:.0f}` | "
+-        f"`{a4c['clmp_fil']:.0f}` | `{a4c['rerace_match_retry_count']['mean']:.2f}` | "
+-        f"T2 `J7.5/J12/Jpg = {fmt_pct(a4c['joint_exact_7_5tu']['mean'])} / {fmt_pct(a4c['joint_exact_12tu']['mean'])} / {fmt_pct(a4c['joint_exact_post_gate_7_5tu']['mean'])}` |"
++        f"`{a4c['clmp_fil']:.1f}` | `{a4c['rerace_match_retry_count']['mean']:.2f}` | "
++        f"T2 `J12 = {fmt_pct(a4c['joint_exact_12tu']['mean'])} ± {fmt_pct(a4c['joint_exact_12tu']['sd'])}` (`J7.5 {fmt_pct(a4c['joint_exact_7_5tu']['mean'])}`, `Jpg {fmt_pct(a4c['joint_exact_post_gate_7_5tu']['mean'])}`) |"
+     )
+     lines.append("")
++    lines.append(f"**Family A4 Holm summary:** {fam_sig_counts['A4_clamps']}.")
+     for k in lock["declared_holm_families"]["A4_clamps"]["members"]:
+         is_p = "retries" not in k
+-        lines.append(fmt_p_line(k, indep_tests[k], indep_holm_w["A4_clamps"][k], indep_holm_s["A4_clamps"][k], is_pct=is_p))
++        role = "boundary/falsifier" if k in fam_meta["A4_clamps"]["improvement"] else "no-diff contrast vs C5"
++        lines.append(fmt_p_line(k, indep_tests[k], indep_holm_w["A4_clamps"][k], indep_holm_s["A4_clamps"][k], is_pct=is_p, role=role))
+     lines.append("")
++    lines.append("### 5.1 Dev-Only Hypotheses (Not Tested on Fresh Seeds `321–340`)")
++    lines.append("")
++    lines.append("The following mechanistic interpretations were motivated by dev-seed (`101–105`) diagnostics (`dev_diag_c2b.py`, `dev_diag_c5_and_clock.py`, `dev_test_fhn_*.py`) and analytical calculations, and were **not** directly measured or tested on fresh seeds `321–340`:")
++    lines.append("- Failure of purely local single-register adaptation (`refrac_mode = 1, 2`) due to thermal re-ignition of other registers (analytical Kramers barrier `ΔV/T ≈ 0.24` unused / `0.066` at `within_register λ_max ≈ +0.09`).")
++    lines.append(f"- Spontaneous thermal escape of register `A` during `C2b`'s `{c2b['mean_first_gate_open_tu']['mean']:.2f} tu` closed-gate wait (observed on dev seed traces; not separately instrumented on fresh seeds).")
++    lines.append(f"- `C4` leak mechanism: leaving `{c4_gap_enc05_tu:.2f} tu` of uninhibited time between `pm_quiet_phase_hi = {pm_quiet_hi}` and `enc_lo = 0.05` (vs `{c4_gap_enc00_tu:.2f} tu` at `enc_lo = 0.00`) allowing re-ignition before cue `A`.")
++    lines.append(f"- Actual homeostatic quench time inside the ITI (`lit_frac × measured ITI ≈ {c5['mean_iti_lit_frac']['mean'] * measured_200tu_iti_tu_per_iti:.1f} tu` on `200 tu`; last-lit timestamp inside ITI was not logged), resting vs cue-clamped `E_sens` magnitudes (`~1.0` vs `~4.0`, not logged), incumbent lateral-inhibition magnitude (`≈ 7.2`, not logged), and sub-threshold thermal-noise push as the source of `max e2e |ΔC| = {fmt_sci(max_dC_live_iti)}` in live-ITI arms.")
++    lines.append("- Pacemaker `ω`-scaling (`r² N ω²`) across frequencies, `C2b_scaled` on the `C2c` encode window, and `N = 1600` at `μ = 1` (fresh A1 tested a single `ω = 2π/200`).")
++    lines.append("")
+     lines.append("---")
+     lines.append("")
+ 
+-    # Section 6: Per-Seed Table
++    # Section 6: Per-Seed Table (G5: shows C5_sa_fhn_200tu, the actual tested A2 arm, noting identity with C5_liveITI)
+     lines.append("## 6. Per-Seed Fresh Breakdown (`321–340`, All `20` Seeds)")
+     lines.append("")
+-    lines.append("| Seed | `A1 J12` (`C0 / C2b / C2c / C2d`) | `A2 D→A` (`C3b / C4 / C5l`) | `A2 J12` (`C3b / C5l`) | `A3 T3` (`C0 / C3b / C5l`) | `A3 T4` (`C0 / C5l`) | `A4 J12` (`a / b / c`, `ret_b`) |")
++    lines.append("*Note (`G5`):* `A2` columns display `C5_sa_fhn_200tu` (`C5`), the exact arm used in `A2` paired tests; per-seed `J12` and `D→A` are identical between `C5_sa_fhn_200tu` and `C5_sa_fhn_liveITI_200tu` on all `20/20` seeds.")
++    lines.append("")
++    lines.append("| Seed | `A1 J12` (`C0 / C2b / C2c / C2d`) | `A2 D→A` (`C3b / C4 / C5`) | `A2 J12` (`C3b / C5`) | `A3 T3` (`C0 / C3b / C5l`) | `A3 T4` (`C0 / C5l`) | `A4 J12` (`a / b / c`, `ret_b`) |")
+     lines.append("|---|---:|---:|---:|---:|---:|---:|")
+     for r in rows:
+         s = r["seed"]
+@@ -935,8 +1239,8 @@
+         lines.append(
+             f"| `{s}` | "
+             f"`{fmt_pct(a1['C0_40tu_scaffold']['joint_exact_12tu'],0)} / {fmt_pct(a1['C2b_200tu_d399_unscaled']['joint_exact_12tu'],0)} / {fmt_pct(a1['C2c_200tu_vperp_mu25']['joint_exact_12tu'],0)} / {fmt_pct(a1['C2d_200tu_vperp_mu9_N178']['joint_exact_12tu'],0)}` | "
+-            f"`{a2['C3b_unforced_200tu']['cross_ep_D_to_A_norm']:.3f} / {a2['C4_d399_trough_200tu']['cross_ep_D_to_A_norm']:.3f} / {a2['C5_sa_fhn_liveITI_200tu']['cross_ep_D_to_A_norm']:.3f}` | "
+-            f"`{fmt_pct(a2['C3b_unforced_200tu']['joint_exact_12tu'],0)} / {fmt_pct(a2['C5_sa_fhn_liveITI_200tu']['joint_exact_12tu'],0)}` | "
++            f"`{a2['C3b_unforced_200tu']['cross_ep_D_to_A_norm']:.3f} / {a2['C4_d399_trough_200tu']['cross_ep_D_to_A_norm']:.3f} / {a2['C5_sa_fhn_200tu']['cross_ep_D_to_A_norm']:.3f}` | "
++            f"`{fmt_pct(a2['C3b_unforced_200tu']['joint_exact_12tu'],0)} / {fmt_pct(a2['C5_sa_fhn_200tu']['joint_exact_12tu'],0)}` | "
+             f"`{fmt_pct(a3['T3_C0_40tu_scaffold']['joint_exact_both'],0)} / {fmt_pct(a3['T3_C3b_unforced_200tu']['joint_exact_both'],0)} / {fmt_pct(a3['T3_C5_sa_fhn_liveITI_200tu']['joint_exact_both'],0)}` | "
+             f"`{fmt_pct(a3['T4_C0_40tu_scaffold']['joint_ge_2rev_rate'],0)} / {fmt_pct(a3['T4_C5_sa_fhn_liveITI_200tu']['joint_ge_2rev_rate'],0)}` | "
+             f"`{fmt_pct(a4['A4a_noITI_noFR_T2']['joint_exact_12tu'],0)} / {fmt_pct(a4['A4b_zero_ext8_with_retry_T2']['joint_exact_12tu'],0)} / {fmt_pct(a4['A4c_zero_ext8_no_retry_T2']['joint_exact_12tu'],0)}` (`{a4['A4b_zero_ext8_with_retry_T2']['rerace_match_retry_count']}`) |"
+@@ -945,14 +1249,14 @@
+     lines.append("---")
+     lines.append("")
+ 
+-    # Section 7: Runtime Loaded Modules & SHA-256 Manifest
++    # Section 7: Dev Summary, Runtime Loaded Modules & SHA-256 Manifest
+     lines.append("## 7. Dev Summary (`101–105`), Loaded Modules (`P2`) & SHA-256 Artifact Manifest")
+     lines.append("")
+     dres = dev["results"]
+     lines.append(
+-        f"- **Dev verification (`101–105`, `n = 5`, runtime `{dres['runtime_seconds']:.1f}s`):** "
++        f"- **Dev verification (`101–105`, `n = 5`, runtime `{dres['runtime_seconds']:.1f}s`, `code_sha256` matches frozen lock = `{dev_code_matches_frozen}`):** "
+         f"`A1 J12` `C0/C2b/C2c/C2d = {fmt_pct(dres['a1_clock_summary']['C0_40tu_scaffold']['joint_exact_12tu']['mean'])} / {fmt_pct(dres['a1_clock_summary']['C2b_200tu_d399_unscaled']['joint_exact_12tu']['mean'])} / {fmt_pct(dres['a1_clock_summary']['C2c_200tu_vperp_mu25']['joint_exact_12tu']['mean'])} / {fmt_pct(dres['a1_clock_summary']['C2d_200tu_vperp_mu9_N178']['joint_exact_12tu']['mean'])}`; "
+-        f"`A2 D→A` `C3b/C4/C5l = {dres['a2_iti_summary']['C3b_unforced_200tu']['cross_ep_D_to_A_norm']['mean']:.4f} / {dres['a2_iti_summary']['C4_d399_trough_200tu']['cross_ep_D_to_A_norm']['mean']:.4f} / {dres['a2_iti_summary']['C5_sa_fhn_liveITI_200tu']['cross_ep_D_to_A_norm']['mean']:.4f}`; "
++        f"`A2 D→A` `C3b/C4/C5 = {dres['a2_iti_summary']['C3b_unforced_200tu']['cross_ep_D_to_A_norm']['mean']:.4f} / {dres['a2_iti_summary']['C4_d399_trough_200tu']['cross_ep_D_to_A_norm']['mean']:.4f} / {dres['a2_iti_summary']['C5_sa_fhn_200tu']['cross_ep_D_to_A_norm']['mean']:.4f}`; "
+         f"`A3 T3/T4 C5l = {fmt_pct(dres['a3_gen_summary']['T3_C5_sa_fhn_liveITI_200tu']['joint_exact_both']['mean'])} / {fmt_pct(dres['a3_gen_summary']['T4_C5_sa_fhn_liveITI_200tu']['joint_ge_2rev_rate']['mean'])}`; "
+         f"`A4 J12 a/b/c = {fmt_pct(dres['a4_clamps_summary']['A4a_noITI_noFR_T2']['joint_exact_12tu']['mean'])} / {fmt_pct(dres['a4_clamps_summary']['A4b_zero_ext8_with_retry_T2']['joint_exact_12tu']['mean'])} / {fmt_pct(dres['a4_clamps_summary']['A4c_zero_ext8_no_retry_T2']['joint_exact_12tu']['mean'])}`."
+     )
+@@ -963,44 +1267,116 @@
+         lines.append(f"| `{mname}` | `{info['path']}` | `{info['sha256']}` |")
+     lines.append("")
+ 
+-    artifact_names = [
++    # Lint markdown BEFORE writing crosscheck & manifest (so lint count is genuinely post-lint!)
++    # First assemble placeholder-free artifact table (excluding audit_crosscheck_extract.json until written?
++    # Better: compute crosscheck after linting a dry-run of the full tables with placeholder hash, then write
++    # crosscheck, then insert exact hash and re-lint the final exact md_text!).
++    artifact_names_pre = [
+         "seq_organism_v2_3.py", "run_v2_3.py", "PREREG_LOCK.json",
+         "dev_diag_c2b.py", "dev_diag_c5_and_clock.py", "dev_test_fhn_homeostat.py",
+         "dev_test_homeo_mechanisms.py", "dev_test_fhn_v2.py", "dev_test_fhn_arousal.py",
+         "results_dev.json", "results_fresh_shard_0_of_2.json", "results_fresh_shard_1_of_2.json",
+-        "results_fresh.json", "determinism_py.json", "determinism_pyO.json",
+-        "audit_crosscheck_extract.json", "generate_report.py",
++        "results_fresh.json", "determinism_py.json", "determinism_pyO.json", "determinism_s322_py.json",
++        "generate_report.py",
+     ]
+     art_hashes = {}
+-    lines.append("| Workspace Artifact | SHA-256 Digest |")
+-    lines.append("|---|---|")
+-    for an in artifact_names:
++    for an in artifact_names_pre:
+         ap = OUT_DIR / an
+         if ap.exists():
+-            h = sha256_file(ap)
+-            art_hashes[an] = h
+-            lines.append(f"| [`{an}`](file://{ap}) | `{h}` |")
++            art_hashes[an] = sha256_file(ap)
+ 
+-    md_text = "\n".join(lines) + "\n"
++    def build_full_md(extra_hash: str) -> str:
++        t_lines = list(lines)
++        t_lines.append("| Workspace Artifact | SHA-256 Digest |")
++        t_lines.append("|---|---|")
++        for an in artifact_names_pre:
++            if an in art_hashes:
++                t_lines.append(f"| [`{an}`](file://{OUT_DIR / an}) | `{art_hashes[an]}` |")
++        t_lines.append(f"| [`audit_crosscheck_extract.json`](file://{OUT_DIR / 'audit_crosscheck_extract.json'}) | `{extra_hash}` |")
++        return "\n".join(t_lines) + "\n"
++
++    # Preliminary lint on full report structure to obtain genuine lint error count BEFORE writing crosscheck JSON
++    pre_lint_errs = lint_markdown_tables(build_full_md("0" * 64))
++    check(len(pre_lint_errs) == 0, f"Markdown table lint errors: {pre_lint_errs}")
++
++    itemized_checks = {
++        "wilcoxon_exact_dp_tests": len(indep_tests),
++        "wilcoxon_exact_2pow_m_signflip_tests": len(indep_tests),
++        "wilcoxon_scipy_exact_tie_free_tests": n_scipy_checked,
++        "sign_scipy_binomtest_tests": len(indep_tests),
++        "holm_family_adjustments": len(indep_tests) * 2,
++        "shard_vs_merged_seed_records": len(fresh_rows),
++        "deterministic_reexecution_runs_verified": n_det_runs,
++        "deterministic_reexecution_distinct_seeds_verified": len(det_distinct_seeds),
++        "dev_embedded_code_sha256_verified": dev_code_matches_frozen,
++        "r4_fresh_files_round1_sha256_verified": len(r4_fresh_hash_matches),
++        "p2_lock_vs_live_modules_identical": p2_lock_vs_live_identical,
++        "homeostat_ep_dormancy_arms_verified": len(all_homeostat_arms),
++        "homeostat_t2_rollout_dormancy_arms_verified": len(t2_homeostat_arms),
++        "lock_and_timestamp_monotonicity_verified": True,
++        "quiet_vs_live_iti_max_dC_separated_verified": True,
++        "markdown_table_lint_errors": len(pre_lint_errs),
++    }
++
++    crosscheck = {
++        "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
++        "itemized_verification_counts": itemized_checks,
++        "r4_round1_fresh_sha256_check": r4_fresh_hash_matches,
++        "deterministic_reexecution": det_summary,
++        "max_e2e_dC_quiet_iti_arms": max_dC_quiet_iti,
++        "max_e2e_dC_live_iti_arms": max_dC_live_iti,
++        "n_quiet_iti_arms": n_quiet_iti_arms,
++        "n_live_iti_arms": n_live_iti_arms,
++        "c4_computed_post_trough_gap_tu_enc05": round(c4_gap_enc05_tu, 4),
++        "c4_computed_post_trough_gap_tu_enc00": round(c4_gap_enc00_tu, 4),
++        "measured_200tu_mean_iti_tu_per_iti_from_C2c": round(measured_200tu_iti_tu_per_iti, 3),
++        "n_t2_itis": n_t2_itis,
++        "analytic_min_homeo_timeout_tu": round(min_homeo_timeout_tu, 3),
++        "homeostat_rEP_max_across_all_10_arms": max(rec["max_rEP"] for _, rec in all_homeostat_arms),
++        "homeostat_rRoll_max_across_all_6_t2_arms": max(rec["max_rRoll"] for _, rec in t2_homeostat_arms),
++        "a2_test6_duplicates_test1": a2_t6_duplicates_t1,
++        "a2_c3b_collapse_top6_da_seeds": c3b_low_j12_seeds,
++        "a2_c3b_90pct_seeds": c3b_90_seeds,
++        "a4_16_of_16_retry_collapse_seeds": a4b_pos_retry_seeds,
++        "a4_zero_retry_seeds": a4b_zero_retry_seeds,
++        "dev_code_sha256_matches_frozen_lock": dev_code_matches_frozen,
++        "p2_lock_vs_live_modules_identical": p2_lock_vs_live_identical,
++        "family_sig_counts": fam_sig_counts,
++        "paired_tests": indep_tests,
++        "holm_wilcoxon_primary": indep_holm_w,
++        "holm_sign_secondary": indep_holm_s,
++        "p1_prior_wseq_seed_scan": lock["p1_prior_wseq_seed_scan"],
++        "p2_live_import_check": p2_live,
++    }
++    crosscheck_path = OUT_DIR / "audit_crosscheck_extract.json"
++    crosscheck_path.write_text(json.dumps(crosscheck, indent=2))
++    art_hashes["audit_crosscheck_extract.json"] = sha256_file(crosscheck_path)
++
++    # Build final REPORT.md with real crosscheck hash & re-lint final text
++    md_text = build_full_md(art_hashes["audit_crosscheck_extract.json"])
+     lint_errs = lint_markdown_tables(md_text)
+-    assert len(lint_errs) == 0, f"Markdown table lint errors: {lint_errs}"
+-    checks += 1
++    check(len(lint_errs) == 0, f"Final markdown table lint errors: {lint_errs}")
+ 
+     report_path = OUT_DIR / "REPORT.md"
+     report_path.write_text(md_text)
+     art_hashes["REPORT.md"] = sha256_file(report_path)
+ 
+-    # Write AUDIT_MANIFEST.json
+     manifest = {
+         "study_id": "d405_wseq_autonomous_clock",
++        "audit_round": "round2_final_signoff_r1_r4_applied",
+         "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+         "locked_at_utc": lock["locked_at_utc"],
+         "fresh_started_at_utc": fresh["started_at_utc"],
+         "fresh_finished_at_utc": fresh["finished_at_utc"],
+         "timestamp_monotonicity_verified": True,
+-        "independent_checks_passed": checks,
++        "dev_code_sha256_matches_frozen_lock": dev_code_matches_frozen,
++        "p2_lock_vs_live_modules_identical": p2_lock_vs_live_identical,
++        "r4_round1_fresh_sha256_check": r4_fresh_hash_matches,
++        "itemized_verification_counts": itemized_checks,
+         "markdown_table_lint_errors": len(lint_errs),
+-        "determinism_3way": crosscheck["determinism_3way"],
++        "deterministic_reexecution": det_summary,
++        "max_e2e_dC_quiet_iti_arms": max_dC_quiet_iti,
++        "max_e2e_dC_live_iti_arms": max_dC_live_iti,
+         "p1_prior_wseq_seed_scan": lock["p1_prior_wseq_seed_scan"],
+         "p2_live_import_check": p2_live,
+         "family_sig_counts": fam_sig_counts,
+@@ -1009,11 +1385,15 @@
+     manifest_path = OUT_DIR / "AUDIT_MANIFEST.json"
+     manifest_path.write_text(json.dumps(manifest, indent=2))
+ 
+-    print(f"REPORT & MANIFEST GENERATED SUCCESSFULLY!")
+-    print(f"  independent_checks = {checks}")
++    print("FINAL SIGN-OFF REPORT & MANIFEST GENERATED SUCCESSFULLY!")
++    print(f"  python_optimize    = {sys.flags.optimize}")
++    print(f"  itemized_checks    = {itemized_checks}")
+     print(f"  table_lint_errors  = {len(lint_errs)}")
+-    print(f"  determinism_3way   = {crosscheck['determinism_3way']}")
+-    print(f"  family_sig_counts  = {fam_sig_counts}")
++    print(f"  deterministic_reex = {det_summary}")
++    print(f"  max_dC quiet/live  = {fmt_sci(max_dC_quiet_iti)} / {fmt_sci(max_dC_live_iti)}")
++    print(f"  dev_code_matches   = {dev_code_matches_frozen}")
++    print(f"  p2_lock_vs_live    = {p2_lock_vs_live_identical}")
++    print(f"  r4_fresh_verified  = {all(v['match'] for v in r4_fresh_hash_matches.values())}")
+     print(f"  REPORT.md SHA-256  = {art_hashes['REPORT.md']}")
+     print(f"  AUDIT_MANIFEST SHA = {sha256_file(manifest_path)}")
+ 
