@@ -397,4 +397,5 @@ import Foundation.Rung0_Substrate.HopfBellObstruction
 import Foundation.Rung0_Substrate.OrthogonalHubFactorization
 import Foundation.Rung0_Substrate.PlatonicProcrustes
 import Foundation.Rung0_Substrate.PlatonicSubspaceGeometry
+import Foundation.Rung0_Substrate.PlatonicOscillatorBridge
 import Foundation.FrozenRootFlags
