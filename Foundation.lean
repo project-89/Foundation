@@ -203,6 +203,7 @@ import Foundation.Rung0_Substrate.SubstrateHybridLearningRegistry
 import Foundation.Rung1_EM_2D.Critical
 import Foundation.Rung2_Matter_3D.Diamond
 import Foundation.Rung2_Matter_3D.Dirac
+import Foundation.Rung2_Matter_3D.ValleyDiracFrobeniusSchur
 import Foundation.Rung2_Matter_3D.DiracVelocity
 import Foundation.Rung2_Matter_3D.BravaisBound
 import Foundation.Rung2_Matter_3D.CodimTwo
@@ -394,4 +395,7 @@ import Foundation.Rung0_Substrate.MotherSpine
 import Foundation.Rung0_Substrate.MotherSpineSU2SL
 import Foundation.Rung0_Substrate.SpineOrganismBridge
 import Foundation.Rung0_Substrate.HopfBellObstruction
+import Foundation.Rung0_Substrate.DicyclicDihedralObstruction
+import Foundation.Rung0_Substrate.FrobeniusSchurObstruction
+import Foundation.Rung0_Substrate.BinaryTetrahedralObstruction
 import Foundation.FrozenRootFlags
