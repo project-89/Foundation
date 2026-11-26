@@ -1,0 +1,52 @@
+[PREREG_LOCK VERIFIED AT START] locked_at=2026-11-25T23:58:26Z lock_sha256=c292f524bbce5136...
+
+[Part 0 — Bit-Exact M3 State Parity] seeds 201, 241 (vs frozen v2.1 & frozen v2.3-dg + child proc)...
+  [Part 0] s201_vs_v21=True | s241_vs_v21=True | child_vs_v21=True | s241_vs_v23dg=True | child_vs_main_v24sym=True (pids 65018/65413)
+
+[Part A & B2 — Open #4 R24_ov080] Running v2_3_dg + v2_4_sym + comparators + UNCONFOUNDED v2.3-dg yoked control (n=10 seeds)...
+  [Open4 R24_ov080 v2_3_dg             ] A2=0.994 B2=1.000 ov=0.997 uniq=20.4/24 diff_sh=0.00/4 same_sh=3.60/4 sel_idx=+0.900 ep_damp=0.0
+  [Open4 R24_ov080 v2_3_dg_yoked_reward] A2=0.883 B2=0.958 ov=0.921 uniq=20.2/24 diff_sh=1.80/4 same_sh=2.00/4 sel_idx=+0.050 ep_damp=0.0
+  [Open4 R24_ov080 v2_4_sym            ] A2=1.000 B2=1.000 ov=1.000 uniq=20.8/24 diff_sh=0.00/4 same_sh=3.20/4 sel_idx=+0.800 ep_damp=0.0
+  [Open4 R24_ov080 fixed_085_poskey    ] A2=1.000 B2=1.000 ov=1.000 uniq=23.7/24 diff_sh=0.00/4 same_sh=0.30/4 sel_idx=+0.075 ep_damp=0.0
+  [Open4 R24_ov080 v2_1_baseline       ] A2=0.753 B2=0.917 ov=0.835 uniq=16.3/24 diff_sh=3.70/4 same_sh=3.80/4 sel_idx=+0.025 ep_damp=0.0
+
+[Part A & B2 — Open #4 R20_ov080] Running v2_3_dg + v2_4_sym + comparators + UNCONFOUNDED v2.3-dg yoked control (n=10 seeds)...
+  [Open4 R20_ov080 v2_3_dg             ] A2=0.990 B2=0.967 ov=0.979 uniq=19.8/20 diff_sh=0.50/4 same_sh=3.70/4 sel_idx=+0.800 ep_damp=0.0
+  [Open4 R20_ov080 v2_3_dg_yoked_reward] A2=0.886 B2=0.953 ov=0.920 uniq=19.1/20 diff_sh=1.70/4 same_sh=2.80/4 sel_idx=+0.275 ep_damp=0.0
+  [Open4 R20_ov080 v2_4_sym            ] A2=0.999 B2=0.967 ov=0.983 uniq=19.9/20 diff_sh=0.40/4 same_sh=3.70/4 sel_idx=+0.825 ep_damp=0.0
+  [Open4 R20_ov080 fixed_085_poskey    ] A2=0.992 B2=0.782 ov=0.887 uniq=19.8/20 diff_sh=1.60/4 same_sh=1.50/4 sel_idx=-0.025 ep_damp=0.0
+
+[Part A — Bidirectional Shared-Twin Revision (Open #4 R=24, ov=0.80)]:
+  [PartA v2_1_baseline ] sh=10/10 | A-old: 0C/1H/9O (pdrop=1.000, rev=1.000) | B-rec: 0C/1H/9O (pdrop=1.000, rev=1.000) | B-A_asym=+0.000(p=1) | ind_stay=10/10
+  [PartA v2_3_dg       ] sh=10/10 | A-old: 10C/0H/0O (pdrop=0.000, rev=1.000) | B-rec: 0C/4H/6O (pdrop=0.983, rev=1.000) | B-A_asym=+0.983(p=0.001953) | ind_stay=10/10
+  [PartA v2_4_sym      ] sh=10/10 | A-old: 7C/2H/1O (pdrop=0.133, rev=1.000) | B-rec: 9C/0H/1O (pdrop=0.100, rev=0.992) | B-A_asym=-0.033(p=0.5) | ind_stay=9/10
+
+[Part B1 — Q2-Stress Confirmation] R=24 ov=0.80 (['full_v2_2', 'v2_3_dg', 'v2_4_sym'], n=10 seeds)...
+  [B1 ov=0.80 full_v2_2   ] A2=0.9910±0.0262 B2=0.9750 ov=0.9830 ndCol=0.30/8 sym_ev=0.00
+  [B1 ov=0.80 v2_3_dg     ] A2=0.9993±0.0022 B2=0.9833 ov=0.9913 ndCol=0.20/8 sym_ev=0.00
+  [B1 ov=0.80 v2_4_sym    ] A2=0.9993±0.0022 B2=0.9833 ov=0.9913 ndCol=0.20/8 sym_ev=0.20
+
+[Part B1 — Q2-Stress Confirmation] R=24 ov=0.90 (['full_v2_2', 'v2_3_dg', 'v2_4_sym'], n=10 seeds)...
+  [B1 ov=0.90 full_v2_2   ] A2=0.9660±0.0767 B2=0.9646 ov=0.9653 ndCol=0.70/8 sym_ev=0.00
+  [B1 ov=0.90 v2_3_dg     ] A2=0.9583±0.0559 B2=0.9812 ov=0.9698 ndCol=0.40/8 sym_ev=0.00
+  [B1 ov=0.90 v2_4_sym    ] A2=0.9597±0.0485 B2=0.9806 ov=0.9701 ndCol=0.60/8 sym_ev=0.00
+
+[Part B3 — SF1 v2.3-dg + Exact Censoring + sensory_mu=+1.0: nominal_1x] R=24 ov=0.80 (n=10 seeds)...
+  [B3 nominal_1x      v2_3_dg_explicit_mask         ] A2=0.999 B2=0.983 site=1.0000 (FN=0, FP=0) vec=1.0000 f_c=0.0000 unc_med=0.0 minD=1.741 maxU=0.891
+  [B3 nominal_1x      v2_3_dg_j_local_115           ] A2=0.999 B2=0.992 site=1.0000 (FN=0, FP=0) vec=1.0000 f_c=0.0000 unc_med=6.0 minD=1.742 maxU=0.820
+  [B3 nominal_1x      v2_3_dg_explicit_mask_mu_pos1 ] A2=0.998 B2=0.992 site=1.0000 (FN=0, FP=0) vec=1.0000 f_c=0.0000 unc_med=0.0 minD=1.992 maxU=1.267
+  [B3 nominal_1x      v2_3_dg_j_local_115_mu_pos1   ] A2=0.999 B2=0.983 site=0.7998 (FN=0, FP=69054) vec=0.0653 f_c=0.0000 unc_med=5.0 minD=1.989 maxU=1.300
+
+[Part B3 — SF1 v2.3-dg + Exact Censoring + sensory_mu=+1.0: graded_u025_100] R=24 ov=0.80 (n=10 seeds)...
+  [B3 graded_u025_100 v2_3_dg_explicit_mask         ] A2=0.981 B2=0.949 site=1.0000 (FN=0, FP=0) vec=1.0000 f_c=0.0000 unc_med=0.0 minD=1.024 maxU=0.965
+  [B3 graded_u025_100 v2_3_dg_j_local_115           ] A2=0.981 B2=0.974 site=0.9907 (FN=3184, FP=0) vec=0.8728 f_c=0.1137 unc_med=25.0 minD=0.964 maxU=0.985
+  [B3 graded_u025_100 v2_3_dg_explicit_mask_mu_pos1 ] A2=0.983 B2=0.944 site=1.0000 (FN=0, FP=0) vec=1.0000 f_c=0.0000 unc_med=0.0 minD=1.430 maxU=1.358
+  [B3 graded_u025_100 v2_3_dg_j_local_115_mu_pos1   ] A2=0.992 B2=0.984 site=0.8141 (FN=0, FP=64131) vec=0.1014 f_c=0.0000 unc_med=14.0 minD=1.448 maxU=1.332
+
+[Part B4 — R=28 vs R=24 Room Test] ['v2_3_dg', 'v2_4_sym'] ov=0.80 (n=10 seeds)...
+  [B4 v2_3_dg   ] R24: A2=0.999 B2=0.983 ndCol=0.20/8 orph=0.20 -> R28: A2=0.999 B2=0.999 ndCol=0.00/8 orph=0.60
+  [B4 v2_4_sym  ] R24: A2=0.999 B2=0.983 ndCol=0.20/8 orph=0.20 -> R28: A2=0.999 B2=0.999 ndCol=0.00/8 orph=0.50
+
+[PREREG_LOCK + READ-ONLY AUDIT VERIFIED AT END] scratch_unchanged=True git_unchanged=True
+
+[DONE] Wrote /Users/parzival/workspace/foundation-scratch/su2_shared_twin_revision/results.json in 1661.1s
