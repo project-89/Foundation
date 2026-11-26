@@ -1,0 +1,1623 @@
+{
+  "version": "track_e_wseq_v2_2_round2_final_crosscheck_extract",
+  "locked_files_sha256_invariance": {
+    "seq_organism_v2_2.py": "c91132ed09789c8265702eb8f9149e8c78a28745ff285af252558a988aa8ef6c",
+    "run_v2_2.py": "50256859841e475deeb77a96874b65927d351afe4eaf05b0dc65441c21f5423c",
+    "PREREG_LOCK.json": "d61f4217562f44f77ec353112216b78cd2b2f0559bb3a704edaf65113f35c583",
+    "results_dev.json": "ecbe9c177ec54575b491946d930fbf377c89b7c125ff8c14ffbe2330a0a23930",
+    "results_fresh_shard_0_of_2.json": "97073fddb848620c2e556d5664ab637e7a2cd08e809d1d10f9e569d1cd922211",
+    "results_fresh_shard_1_of_2.json": "bc4fc379245514c65e01c808baae166a5426829d723f64b004fbbb24a7a48805",
+    "results_fresh.json": "5bfb7373197a7bc039ad542ed68ec54c07885dac1c568b0f6aaeb59b28563063",
+    "determinism_check.json": "b985bafd50bc5f0790f548c132abb31abb03e19d7beea6df9b719b32fa22cc99",
+    "dev_explore_v2_2.py": "8b19a64b70ec15c58c251c68ab2017eb046f55bced9591ab7383ae8f262d77ef",
+    "dev_diag_c2_c4_s10.py": "200c6888dc106661d0d9188cc01a4dfae253a22d2abc10db8ef9f96a48c226fb"
+  },
+  "independent_verification_summary": {
+    "imports_from_run_v2_2": false,
+    "total_independent_checks_passed": 1004,
+    "preregistered_paired_tests_verified": 35,
+    "total_paired_tests_verified": 37,
+    "shard_block_comparisons_passed": 140
+  },
+  "schedule_band_derived_from_config": {
+    "dt_adj_tu": 3.1,
+    "dt_item_tu": 15.1,
+    "dt_skip_tu": 18.2,
+    "fast_floor": 0.12,
+    "gamma_f_lower_wall_per_tu": 0.116498,
+    "gamma_f_upper_wall_per_tu": 0.683956
+  },
+  "p1_seed_freshness": {
+    "target_fresh_seeds": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320
+    ],
+    "prior_study_dirs_scanned": [
+      "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/studies/d394_directed_seq_v2_1",
+      "/Users/parzival/workspace/foundation-scratch/directed_seq_v2_1",
+      "/Users/parzival/workspace/foundation-scratch/directed_seq_v2"
+    ],
+    "files_scanned_count": 9,
+    "unique_files_scanned_count": 5,
+    "all_evaluated_seeds_found": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210
+    ],
+    "any_overlap_with_301_320": false,
+    "plaintext_nonfloat_integer_json_hits_count": 0,
+    "plaintext_nonfloat_integer_json_hits": [],
+    "plaintext_prose_code_hits_count": 6,
+    "plaintext_prose_code_hits": [
+      {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/studies/d394_directed_seq_v2_1/REPORT.md",
+        "hit_count": 4,
+        "samples": [
+          {
+            "line": 53,
+            "text": "| **N2 / R2 (Preregistration)** | Relabeled honestly as **`held-out seeds (201\u2013210, n = 10), frozen code (self-attested)`** (including chang"
+          },
+          {
+            "line": 222,
+            "text": "## 5. Open Items & Pre-Declared Next Falsifiers (Seeds `301+`, `n \u2265 20`)"
+          },
+          {
+            "line": 224,
+            "text": "For any subsequent held-out evaluation (`seeds 301\u2013320`, `n = 20`) or Stage-2 Foundation integration:"
+          }
+        ]
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/studies/d394_directed_seq_v2_1/generate_report.py",
+        "hit_count": 4,
+        "samples": [
+          {
+            "line": 784,
+            "text": "| **N2 / R2 (Preregistration)** | Relabeled honestly as **`held-out seeds (201\u2013210, n = 10), frozen code (self-attested)`** (including chang"
+          },
+          {
+            "line": 915,
+            "text": "## 5. Open Items & Pre-Declared Next Falsifiers (Seeds `301+`, `n \u2265 20`)"
+          },
+          {
+            "line": 917,
+            "text": "For any subsequent held-out evaluation (`seeds 301\u2013320`, `n = 20`) or Stage-2 Foundation integration:"
+          }
+        ]
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/studies/d394_directed_seq_v2_1/reviews/opus55_d394_wseq_v2.md",
+        "hit_count": 1,
+        "samples": [
+          {
+            "line": 102,
+            "text": "**Recommended before seeds 301+:** commit `REPORT.md` and `AUDIT_MANIFEST.json` so they carry a date. That turns the \u00a75 endpoint declaration"
+          }
+        ]
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/studies/d394_directed_seq_v2_1/reviews/opus55_track1_v2_1.md",
+        "hit_count": 1,
+        "samples": [
+          {
+            "line": 250,
+            "text": "- **New seeds:** fix N1\u2013N4, then run on seeds 301 and up (n \u2265 20) with endpoints declared in advance."
+          }
+        ]
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-scratch/directed_seq_v2_1/REPORT.md",
+        "hit_count": 4,
+        "samples": [
+          {
+            "line": 53,
+            "text": "| **N2 / R2 (Preregistration)** | Relabeled honestly as **`held-out seeds (201\u2013210, n = 10), frozen code (self-attested)`** (including chang"
+          },
+          {
+            "line": 222,
+            "text": "## 5. Open Items & Pre-Declared Next Falsifiers (Seeds `301+`, `n \u2265 20`)"
+          },
+          {
+            "line": 224,
+            "text": "For any subsequent held-out evaluation (`seeds 301\u2013320`, `n = 20`) or Stage-2 Foundation integration:"
+          }
+        ]
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-scratch/directed_seq_v2_1/generate_report.py",
+        "hit_count": 4,
+        "samples": [
+          {
+            "line": 784,
+            "text": "| **N2 / R2 (Preregistration)** | Relabeled honestly as **`held-out seeds (201\u2013210, n = 10), frozen code (self-attested)`** (including chang"
+          },
+          {
+            "line": 915,
+            "text": "## 5. Open Items & Pre-Declared Next Falsifiers (Seeds `301+`, `n \u2265 20`)"
+          },
+          {
+            "line": 917,
+            "text": "For any subsequent held-out evaluation (`seeds 301\u2013320`, `n = 20`) or Stage-2 Foundation integration:"
+          }
+        ]
+      }
+    ],
+    "verified_no_structured_or_json_plaintext_overlap": true,
+    "scanned_files": [
+      {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/studies/d394_directed_seq_v2_1/aux_audit_checks.json",
+        "sha256": "cb86f9674e2b6b0a23e3c51de8068d131b668c1ec8de45799f3c17429786c133",
+        "unique_evaluated_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210
+        ],
+        "overlap_with_301_320": []
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/studies/d394_directed_seq_v2_1/results.json",
+        "sha256": "4e68d6d22bb1e18c10d82468f86de208bcf93e20543eb61fa5aecb36d695c845",
+        "unique_evaluated_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210
+        ],
+        "overlap_with_301_320": []
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/studies/d394_directed_seq_v2_1/step_a_verify_opus.json",
+        "sha256": "3cc9115a55eac5f9121748b2377009f9f12a77924e7f245c77d73e25ba914a1b",
+        "unique_evaluated_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "overlap_with_301_320": []
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/studies/d394_directed_seq_v2_1/step_b_dev_tune.json",
+        "sha256": "cc05cfb37c74466a9501e2a44d9b6c072284eb87231dda2c745c093bf8548946",
+        "unique_evaluated_seeds": [],
+        "overlap_with_301_320": []
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-scratch/directed_seq_v2_1/aux_audit_checks.json",
+        "sha256": "cb86f9674e2b6b0a23e3c51de8068d131b668c1ec8de45799f3c17429786c133",
+        "unique_evaluated_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210
+        ],
+        "overlap_with_301_320": []
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-scratch/directed_seq_v2_1/results.json",
+        "sha256": "4e68d6d22bb1e18c10d82468f86de208bcf93e20543eb61fa5aecb36d695c845",
+        "unique_evaluated_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210
+        ],
+        "overlap_with_301_320": []
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-scratch/directed_seq_v2_1/step_a_verify_opus.json",
+        "sha256": "3cc9115a55eac5f9121748b2377009f9f12a77924e7f245c77d73e25ba914a1b",
+        "unique_evaluated_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "overlap_with_301_320": []
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-scratch/directed_seq_v2_1/step_b_dev_tune.json",
+        "sha256": "cc05cfb37c74466a9501e2a44d9b6c072284eb87231dda2c745c093bf8548946",
+        "unique_evaluated_seeds": [],
+        "overlap_with_301_320": []
+      },
+      {
+        "path": "/Users/parzival/workspace/foundation-scratch/directed_seq_v2/results.json",
+        "sha256": "eb713c973fa084eb684bba7a8449099cd58e2e89fc16cf990b545ba36f5c597d",
+        "unique_evaluated_seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "overlap_with_301_320": []
+      }
+    ]
+  },
+  "p2_dependency_provenance": {
+    "upstream_repo": "/Users/parzival/workspace/foundation-lean-integrate2",
+    "upstream_head_commit_at_report_time": "c91c85c65855000638697026ee1039bf62d28346",
+    "git_log_since_lock_on_organism": "",
+    "environment_versions": {
+      "python": "3.11.2",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "numba": "0.64.0"
+    },
+    "actual_loaded_non_stdlib_modules": [
+      {
+        "module": "lm_core",
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/__init__.py",
+        "sha256": "a49d7db2037ef85a9304be338b00d2ea3ea0d6861b461770570ecbcd1fa48a34"
+      },
+      {
+        "module": "lm_core.organism",
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/__init__.py",
+        "sha256": "2f69dabe7c9bd47f19b273667b4a65e0520ffd73b7f513fc0ff192a2b65ed794"
+      },
+      {
+        "module": "lm_core.organism.body",
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/body.py",
+        "sha256": "ae0541455bec6f3d2e8f958760b6172baf2c6e7a2b60be1868539ffaeb90ef0e"
+      },
+      {
+        "module": "lm_core.organism.dynamics",
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/dynamics.py",
+        "sha256": "5edc8a3de05d569437f6c52d6c94ee46c67c84efe8dfa323be502481be0502fa"
+      },
+      {
+        "module": "lm_core.organism.filing",
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/filing.py",
+        "sha256": "9db799b959fb8c740eca87969b3a60055779ed48ddfe5e87dfd02804abea0f09"
+      },
+      {
+        "module": "lm_core.organism.keys",
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/keys.py",
+        "sha256": "d0793fd3ac1e5d033279e0b7fc4c05459afeb642e2b088540649bb863a8b2b12"
+      },
+      {
+        "module": "lm_core.organism.measurements",
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/measurements.py",
+        "sha256": "bc9861d364c931fc12120ef2aadb2447f90eb517b36d654558ae752e9ed20743"
+      },
+      {
+        "module": "lm_core.organism.organism",
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/organism.py",
+        "sha256": "27456fb2abe0aca51cc6bb64e2ae96e1b509f670d5557faefb72997c5ac94c67"
+      },
+      {
+        "module": "lm_core.organism.pacemaker",
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/pacemaker.py",
+        "sha256": "b19ed768ba7790518b9ce939e60580764911289fb05c7c923eed0d014426421f"
+      },
+      {
+        "module": "lm_core.organism.substrate",
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/substrate.py",
+        "sha256": "de665b400c43e62ed43ba288c5c76696426224909ac53c65e7b2305a728a8ba4"
+      },
+      {
+        "module": "run_v2_2",
+        "path": "/Users/parzival/workspace/foundation-scratch/wseq_continuous_clock/run_v2_2.py",
+        "sha256": "50256859841e475deeb77a96874b65927d351afe4eaf05b0dc65441c21f5423c"
+      },
+      {
+        "module": "seq_organism_v2_2",
+        "path": "/Users/parzival/workspace/foundation-scratch/wseq_continuous_clock/seq_organism_v2_2.py",
+        "sha256": "c91132ed09789c8265702eb8f9149e8c78a28745ff285af252558a988aa8ef6c"
+      }
+    ],
+    "all_loaded_lm_core_from_integrate2": true,
+    "foundation_organism_byte_identity": {
+      "__init__.py": {
+        "integrate2_sha256": "2f69dabe7c9bd47f19b273667b4a65e0520ffd73b7f513fc0ff192a2b65ed794",
+        "foundation_organism_sha256": "2f69dabe7c9bd47f19b273667b4a65e0520ffd73b7f513fc0ff192a2b65ed794",
+        "byte_identical": true
+      },
+      "body.py": {
+        "integrate2_sha256": "ae0541455bec6f3d2e8f958760b6172baf2c6e7a2b60be1868539ffaeb90ef0e",
+        "foundation_organism_sha256": "ae0541455bec6f3d2e8f958760b6172baf2c6e7a2b60be1868539ffaeb90ef0e",
+        "byte_identical": true
+      },
+      "dynamics.py": {
+        "integrate2_sha256": "5edc8a3de05d569437f6c52d6c94ee46c67c84efe8dfa323be502481be0502fa",
+        "foundation_organism_sha256": "5edc8a3de05d569437f6c52d6c94ee46c67c84efe8dfa323be502481be0502fa",
+        "byte_identical": true
+      },
+      "filing.py": {
+        "integrate2_sha256": "9db799b959fb8c740eca87969b3a60055779ed48ddfe5e87dfd02804abea0f09",
+        "foundation_organism_sha256": "9db799b959fb8c740eca87969b3a60055779ed48ddfe5e87dfd02804abea0f09",
+        "byte_identical": true
+      },
+      "keys.py": {
+        "integrate2_sha256": "d0793fd3ac1e5d033279e0b7fc4c05459afeb642e2b088540649bb863a8b2b12",
+        "foundation_organism_sha256": "d0793fd3ac1e5d033279e0b7fc4c05459afeb642e2b088540649bb863a8b2b12",
+        "byte_identical": true
+      },
+      "measurements.py": {
+        "integrate2_sha256": "bc9861d364c931fc12120ef2aadb2447f90eb517b36d654558ae752e9ed20743",
+        "foundation_organism_sha256": "bc9861d364c931fc12120ef2aadb2447f90eb517b36d654558ae752e9ed20743",
+        "byte_identical": true
+      },
+      "organism.py": {
+        "integrate2_sha256": "27456fb2abe0aca51cc6bb64e2ae96e1b509f670d5557faefb72997c5ac94c67",
+        "foundation_organism_sha256": "27456fb2abe0aca51cc6bb64e2ae96e1b509f670d5557faefb72997c5ac94c67",
+        "byte_identical": true
+      },
+      "pacemaker.py": {
+        "integrate2_sha256": "b19ed768ba7790518b9ce939e60580764911289fb05c7c923eed0d014426421f",
+        "foundation_organism_sha256": "b19ed768ba7790518b9ce939e60580764911289fb05c7c923eed0d014426421f",
+        "byte_identical": true
+      },
+      "substrate.py": {
+        "integrate2_sha256": "de665b400c43e62ed43ba288c5c76696426224909ac53c65e7b2305a728a8ba4",
+        "foundation_organism_sha256": "de665b400c43e62ed43ba288c5c76696426224909ac53c65e7b2305a728a8ba4",
+        "byte_identical": true
+      }
+    },
+    "all_loaded_organism_modules_byte_identical_to_foundation_organism": true,
+    "runtime_git_status_foundation_lean_integrate2": "M Foundation.lean\n?? Foundation/Rung0_Substrate/HopfBellObstruction.lean",
+    "runtime_git_status_foundation_organism": "?? experiments/lm_core/organism/studies/d334_k16/probe/inuse.pid",
+    "live_scoped_git_status_at_report_time": {
+      "foundation_lean_integrate2_organism": {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2",
+        "scope": "experiments/lm_core/organism",
+        "returncode": 0,
+        "git_status_short": ""
+      },
+      "foundation_organism": {
+        "path": "/Users/parzival/workspace/foundation-organism",
+        "scope": "experiments/lm_core/organism",
+        "returncode": 0,
+        "git_status_short": "?? experiments/lm_core/organism/studies/d334_k16/probe/inuse.pid"
+      },
+      "wayfaring_coherence_lattice": {
+        "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring",
+        "scope": "06_intelligence/coherence_lattice/foundation",
+        "returncode": 0,
+        "git_status_short": ""
+      }
+    },
+    "honest_note": "Loaded module paths, hashes, upstream HEAD, git log since lock (empty), and dev-script hashes were recorded at report time rather than at lock/run time. All loaded lm_core modules resolve strictly to foundation-lean-integrate2 and are byte-identical to foundation-organism; the run-time git status in results_fresh.json showed uncommitted Lean files strictly outside experiments/lm_core/organism/, and the independent bit-exact seed-301 rerun plus empty git log since lock confirm dependency stability."
+  },
+  "f1_scalar_eq_95ci_pp": {
+    "F1_scalar_eq::T2_7_5tu::directed_vs_spp": {
+      "mean_diff_pp": 0.5,
+      "ci95_low_pp": -1.8888,
+      "ci95_high_pp": 2.8888,
+      "raw_wilc_p": 1.0,
+      "holm_wilc_p": 1.0,
+      "raw_sign_p": 1.0
+    },
+    "F1_scalar_eq::T2_12tu::directed_vs_spp": {
+      "mean_diff_pp": 3.5,
+      "ci95_low_pp": -1.1244,
+      "ci95_high_pp": 8.1244,
+      "raw_wilc_p": 0.21313477,
+      "holm_wilc_p": 0.63940431,
+      "raw_sign_p": 0.2668457
+    },
+    "F1_scalar_eq::T3_joint::directed_vs_spp": {
+      "mean_diff_pp": -2.25,
+      "ci95_low_pp": -4.3257,
+      "ci95_high_pp": -0.1743,
+      "raw_wilc_p": 0.0625,
+      "holm_wilc_p": 0.25,
+      "raw_sign_p": 0.125
+    },
+    "F1_scalar_eq::T4_2rev::directed_vs_spp": {
+      "mean_diff_pp": 1.5,
+      "ci95_low_pp": -1.6395,
+      "ci95_high_pp": 4.6395,
+      "raw_wilc_p": 1.0,
+      "holm_wilc_p": 1.0,
+      "raw_sign_p": 1.0
+    }
+  },
+  "s10_audit_extract": {
+    "total_retry_triggers_in_180_variant_task_draws": 0,
+    "variant_task_draws_denominator": 180,
+    "block0_retry_triggers_across_20_seeds": 0,
+    "t3_carved_new_distributions": {
+      "baseline_v21": {
+        "4": 2,
+        "5": 18
+      },
+      "fix_logic_only_bar50": {
+        "4": 2,
+        "5": 18
+      },
+      "fix_logic_plus_bar65": {
+        "5": 20
+      }
+    },
+    "t3_under_carved_seeds_eq_collisions": true,
+    "t3_differing_seeds": [
+      {
+        "seed": 308,
+        "baseline_t3_distinct": false,
+        "baseline_j": 0.5,
+        "bar65_j": 1.0
+      },
+      {
+        "seed": 310,
+        "baseline_t3_distinct": true,
+        "baseline_j": 0.5,
+        "bar65_j": 0.9
+      },
+      {
+        "seed": 315,
+        "baseline_t3_distinct": false,
+        "baseline_j": 0.5,
+        "bar65_j": 0.95
+      }
+    ],
+    "t3_baseline_colliding_seeds": [
+      308,
+      315
+    ],
+    "t2_baseline_colliding_seeds": [
+      303
+    ],
+    "t4_baseline_colliding_seeds": [],
+    "t3_non_colliding_seeds_tied": 17,
+    "t3_non_colliding_seeds_total": 18
+  },
+  "f2_gamma_f_distinct_homes_and_skips": {
+    "0.10": {
+      "n_distinct": 19,
+      "n_seeds": 20,
+      "skip_ac_distinct_mean": 0.264721
+    },
+    "0.11": {
+      "n_distinct": 19,
+      "n_seeds": 20,
+      "skip_ac_distinct_mean": 0.053416
+    },
+    "0.13": {
+      "n_distinct": 19,
+      "n_seeds": 20,
+      "skip_ac_distinct_mean": 0.001524
+    },
+    "0.30": {
+      "n_distinct": 19,
+      "n_seeds": 20,
+      "skip_ac_distinct_mean": 0.0008
+    },
+    "0.50": {
+      "n_distinct": 19,
+      "n_seeds": 20,
+      "skip_ac_distinct_mean": 0.000127
+    },
+    "0.75": {
+      "n_distinct": 19,
+      "n_seeds": 20,
+      "skip_ac_distinct_mean": 0.0
+    }
+  },
+  "independent_paired_tests_all_37": {
+    "F1_core::T2_7_5tu::directed_vs_scalar_real_naive": {
+      "n_seeds": 20,
+      "mean_diff": 0.64,
+      "sd_diff_ddof1": 0.272223,
+      "ci95_diff_half": 0.127404,
+      "ci95_diff_low": 0.512596,
+      "ci95_diff_high": 0.767404,
+      "wins": 19,
+      "ties": 1,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 3.81e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 3.81e-06
+    },
+    "F1_core::T2_7_5tu::directed_vs_sym_edge": {
+      "n_seeds": 20,
+      "mean_diff": 0.905,
+      "sd_diff_ddof1": 0.228208,
+      "ci95_diff_half": 0.106805,
+      "ci95_diff_low": 0.798195,
+      "ci95_diff_high": 1.011805,
+      "wins": 19,
+      "ties": 1,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 3.81e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 3.81e-06
+    },
+    "F1_core::T2_7_5tu::directed_vs_zero": {
+      "n_seeds": 20,
+      "mean_diff": 0.91,
+      "sd_diff_ddof1": 0.229186,
+      "ci95_diff_half": 0.107262,
+      "ci95_diff_low": 0.802738,
+      "ci95_diff_high": 1.017262,
+      "wins": 19,
+      "ties": 1,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 3.81e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 3.81e-06
+    },
+    "F1_core::T2_7_5tu::directed_vs_shuffled": {
+      "n_seeds": 20,
+      "mean_diff": 0.89,
+      "sd_diff_ddof1": 0.229186,
+      "ci95_diff_half": 0.107262,
+      "ci95_diff_low": 0.782738,
+      "ci95_diff_high": 0.997262,
+      "wins": 19,
+      "ties": 1,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 3.81e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 3.81e-06
+    },
+    "F1_core::T3_joint::directed_ctx_vs_scalar_real_naive_ctx": {
+      "n_seeds": 20,
+      "mean_diff": 0.345,
+      "sd_diff_ddof1": 0.193241,
+      "ci95_diff_half": 0.09044,
+      "ci95_diff_low": 0.25456,
+      "ci95_diff_high": 0.43544,
+      "wins": 19,
+      "ties": 1,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 3.81e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 3.81e-06
+    },
+    "F1_core::T3_joint::directed_ctx_vs_ctx_off": {
+      "n_seeds": 20,
+      "mean_diff": 0.3925,
+      "sd_diff_ddof1": 0.180113,
+      "ci95_diff_half": 0.084296,
+      "ci95_diff_low": 0.308204,
+      "ci95_diff_high": 0.476796,
+      "wins": 18,
+      "ties": 2,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 7.63e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 7.63e-06
+    },
+    "F1_core::T3_joint::directed_ctx_vs_sym_both_edge": {
+      "n_seeds": 20,
+      "mean_diff": 0.8475,
+      "sd_diff_ddof1": 0.164217,
+      "ci95_diff_half": 0.076856,
+      "ci95_diff_low": 0.770644,
+      "ci95_diff_high": 0.924356,
+      "wins": 20,
+      "ties": 0,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 1.91e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 1.91e-06
+    },
+    "F1_core::T3_joint::directed_ctx_vs_zero": {
+      "n_seeds": 20,
+      "mean_diff": 0.8575,
+      "sd_diff_ddof1": 0.159996,
+      "ci95_diff_half": 0.07488,
+      "ci95_diff_low": 0.78262,
+      "ci95_diff_high": 0.93238,
+      "wins": 20,
+      "ties": 0,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 1.91e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 1.91e-06
+    },
+    "F1_core::T3_joint::directed_ctx_vs_shuffled": {
+      "n_seeds": 20,
+      "mean_diff": 0.8425,
+      "sd_diff_ddof1": 0.203441,
+      "ci95_diff_half": 0.095213,
+      "ci95_diff_low": 0.747287,
+      "ci95_diff_high": 0.937713,
+      "wins": 20,
+      "ties": 0,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 1.91e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 1.91e-06
+    },
+    "F1_core::T4_2rev::directed_cycle_vs_scalar_real_naive_cycle": {
+      "n_seeds": 20,
+      "mean_diff": 0.605,
+      "sd_diff_ddof1": 0.364872,
+      "ci95_diff_half": 0.170765,
+      "ci95_diff_low": 0.434235,
+      "ci95_diff_high": 0.775765,
+      "wins": 19,
+      "ties": 1,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 3.81e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 3.81e-06
+    },
+    "F1_core::T4_2rev::directed_cycle_vs_sym_edge": {
+      "n_seeds": 20,
+      "mean_diff": 0.955,
+      "sd_diff_ddof1": 0.094451,
+      "ci95_diff_half": 0.044205,
+      "ci95_diff_low": 0.910795,
+      "ci95_diff_high": 0.999205,
+      "wins": 20,
+      "ties": 0,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 1.91e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 1.91e-06
+    },
+    "F1_core::T4_2rev::directed_cycle_vs_zero": {
+      "n_seeds": 20,
+      "mean_diff": 0.96,
+      "sd_diff_ddof1": 0.094032,
+      "ci95_diff_half": 0.044009,
+      "ci95_diff_low": 0.915991,
+      "ci95_diff_high": 1.004009,
+      "wins": 20,
+      "ties": 0,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 1.91e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 1.91e-06
+    },
+    "F1_core::T4_2rev::directed_cycle_vs_shuffled": {
+      "n_seeds": 20,
+      "mean_diff": 0.85,
+      "sd_diff_ddof1": 0.272416,
+      "ci95_diff_half": 0.127495,
+      "ci95_diff_low": 0.722505,
+      "ci95_diff_high": 0.977495,
+      "wins": 20,
+      "ties": 0,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 1.91e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 1.91e-06
+    },
+    "F1_scalar_eq::T2_7_5tu::directed_vs_spp": {
+      "n_seeds": 20,
+      "mean_diff": 0.005,
+      "sd_diff_ddof1": 0.051042,
+      "ci95_diff_half": 0.023888,
+      "ci95_diff_low": -0.018888,
+      "ci95_diff_high": 0.028888,
+      "wins": 3,
+      "ties": 15,
+      "losses": 2,
+      "exact_wilcoxon_p_two_sided": 1.0,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 1.0
+    },
+    "F1_scalar_eq::T2_12tu::directed_vs_spp": {
+      "n_seeds": 20,
+      "mean_diff": 0.035,
+      "sd_diff_ddof1": 0.098809,
+      "ci95_diff_half": 0.046244,
+      "ci95_diff_low": -0.011244,
+      "ci95_diff_high": 0.081244,
+      "wins": 9,
+      "ties": 7,
+      "losses": 4,
+      "exact_wilcoxon_p_two_sided": 0.21313477,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 0.2668457
+    },
+    "F1_scalar_eq::T3_joint::directed_vs_spp": {
+      "n_seeds": 20,
+      "mean_diff": -0.0225,
+      "sd_diff_ddof1": 0.044352,
+      "ci95_diff_half": 0.020757,
+      "ci95_diff_low": -0.043257,
+      "ci95_diff_high": -0.001743,
+      "wins": 1,
+      "ties": 13,
+      "losses": 6,
+      "exact_wilcoxon_p_two_sided": 0.0625,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 0.125
+    },
+    "F1_scalar_eq::T4_2rev::directed_vs_spp": {
+      "n_seeds": 20,
+      "mean_diff": 0.015,
+      "sd_diff_ddof1": 0.067082,
+      "ci95_diff_half": 0.031395,
+      "ci95_diff_low": -0.016395,
+      "ci95_diff_high": 0.046395,
+      "wins": 1,
+      "ties": 19,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 1.0,
+      "scipy_exact_wilcoxon_if_untied": 1.0,
+      "exact_sign_p_two_sided": 1.0
+    },
+    "F1_spp_vs_naive::T2_7_5tu::spp_vs_naive": {
+      "n_seeds": 20,
+      "mean_diff": 0.635,
+      "sd_diff_ddof1": 0.275824,
+      "ci95_diff_half": 0.12909,
+      "ci95_diff_low": 0.50591,
+      "ci95_diff_high": 0.76409,
+      "wins": 19,
+      "ties": 1,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 3.81e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 3.81e-06
+    },
+    "F1_spp_vs_naive::T3_joint::spp_vs_naive": {
+      "n_seeds": 20,
+      "mean_diff": 0.3675,
+      "sd_diff_ddof1": 0.207285,
+      "ci95_diff_half": 0.097012,
+      "ci95_diff_low": 0.270488,
+      "ci95_diff_high": 0.464512,
+      "wins": 19,
+      "ties": 1,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 3.81e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 3.81e-06
+    },
+    "F1_spp_vs_naive::T4_2rev::spp_vs_naive": {
+      "n_seeds": 20,
+      "mean_diff": 0.59,
+      "sd_diff_ddof1": 0.379612,
+      "ci95_diff_half": 0.177664,
+      "ci95_diff_low": 0.412336,
+      "ci95_diff_high": 0.767664,
+      "wins": 19,
+      "ties": 1,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 3.81e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 3.81e-06
+    },
+    "F2_band::skip_AC::gf0.10_vs_gf0.13": {
+      "n_seeds": 20,
+      "mean_diff": 0.245003,
+      "sd_diff_ddof1": 0.081807,
+      "ci95_diff_half": 0.038287,
+      "ci95_diff_low": 0.206716,
+      "ci95_diff_high": 0.28329,
+      "wins": 19,
+      "ties": 0,
+      "losses": 1,
+      "exact_wilcoxon_p_two_sided": 3.81e-06,
+      "scipy_exact_wilcoxon_if_untied": 3.81e-06,
+      "exact_sign_p_two_sided": 4.005e-05
+    },
+    "F2_band::skip_AC::gf0.11_vs_gf0.13": {
+      "n_seeds": 20,
+      "mean_diff": 0.048961,
+      "sd_diff_ddof1": 0.016918,
+      "ci95_diff_half": 0.007918,
+      "ci95_diff_low": 0.041043,
+      "ci95_diff_high": 0.056879,
+      "wins": 19,
+      "ties": 0,
+      "losses": 1,
+      "exact_wilcoxon_p_two_sided": 5.72e-06,
+      "scipy_exact_wilcoxon_if_untied": 5.72e-06,
+      "exact_sign_p_two_sided": 4.005e-05
+    },
+    "F2_band::T2_7_5tu::gf0.13_vs_gf0.75": {
+      "n_seeds": 20,
+      "mean_diff": 0.91,
+      "sd_diff_ddof1": 0.229186,
+      "ci95_diff_half": 0.107262,
+      "ci95_diff_low": 0.802738,
+      "ci95_diff_high": 1.017262,
+      "wins": 19,
+      "ties": 1,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 3.81e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 3.81e-06
+    },
+    "F2_band::T3_joint::directed_ctx_vs_nofat_8": {
+      "n_seeds": 20,
+      "mean_diff": 0.61,
+      "sd_diff_ddof1": 0.13917,
+      "ci95_diff_half": 0.065134,
+      "ci95_diff_low": 0.544866,
+      "ci95_diff_high": 0.675134,
+      "wins": 20,
+      "ties": 0,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 1.91e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 1.91e-06
+    },
+    "F2_band::T3_joint::directed_ctx_vs_nofat_26": {
+      "n_seeds": 20,
+      "mean_diff": 0.8575,
+      "sd_diff_ddof1": 0.159996,
+      "ci95_diff_half": 0.07488,
+      "ci95_diff_low": 0.78262,
+      "ci95_diff_high": 0.93238,
+      "wins": 20,
+      "ties": 0,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 1.91e-06,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 1.91e-06
+    },
+    "F3_clock::e2e_dC::C2a_40tu_vs_C0": {
+      "n_seeds": 20,
+      "mean_diff": 0.127852,
+      "sd_diff_ddof1": 0.030878,
+      "ci95_diff_half": 0.014451,
+      "ci95_diff_low": 0.113401,
+      "ci95_diff_high": 0.142303,
+      "wins": 20,
+      "ties": 0,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 1.91e-06,
+      "scipy_exact_wilcoxon_if_untied": 1.91e-06,
+      "exact_sign_p_two_sided": 1.91e-06
+    },
+    "F3_clock::e2e_dC::C2a_40tu_vs_C2b_200tu": {
+      "n_seeds": 20,
+      "mean_diff": 0.127852,
+      "sd_diff_ddof1": 0.030878,
+      "ci95_diff_half": 0.014451,
+      "ci95_diff_low": 0.113401,
+      "ci95_diff_high": 0.142303,
+      "wins": 20,
+      "ties": 0,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 1.91e-06,
+      "scipy_exact_wilcoxon_if_untied": 1.91e-06,
+      "exact_sign_p_two_sided": 1.91e-06
+    },
+    "F3_clock::D_to_A::C3a_unf40_vs_C2a_sup40": {
+      "n_seeds": 20,
+      "mean_diff": 0.222455,
+      "sd_diff_ddof1": 0.19694,
+      "ci95_diff_half": 0.092171,
+      "ci95_diff_low": 0.130284,
+      "ci95_diff_high": 0.314626,
+      "wins": 19,
+      "ties": 1,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 3.81e-06,
+      "scipy_exact_wilcoxon_if_untied": 3.81e-06,
+      "exact_sign_p_two_sided": 3.81e-06
+    },
+    "F3_clock::D_to_A::C3b_unf200_vs_C2b_sup200": {
+      "n_seeds": 20,
+      "mean_diff": 0.160485,
+      "sd_diff_ddof1": 0.172609,
+      "ci95_diff_half": 0.080784,
+      "ci95_diff_low": 0.079701,
+      "ci95_diff_high": 0.241268,
+      "wins": 16,
+      "ties": 3,
+      "losses": 1,
+      "exact_wilcoxon_p_two_sided": 3.052e-05,
+      "scipy_exact_wilcoxon_if_untied": 3.052e-05,
+      "exact_sign_p_two_sided": 0.00027466
+    },
+    "F3_clock::D_to_A::C3b_unf200_vs_C4_trough200": {
+      "n_seeds": 20,
+      "mean_diff": 0.160518,
+      "sd_diff_ddof1": 0.172577,
+      "ci95_diff_half": 0.080768,
+      "ci95_diff_low": 0.079749,
+      "ci95_diff_high": 0.241286,
+      "wins": 16,
+      "ties": 4,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 3.052e-05,
+      "scipy_exact_wilcoxon_if_untied": 3.052e-05,
+      "exact_sign_p_two_sided": 3.052e-05
+    },
+    "F3_clock::T2_7_5tu::C0_vs_C1_no_clear": {
+      "n_seeds": 20,
+      "mean_diff": 0.0,
+      "sd_diff_ddof1": 0.0,
+      "ci95_diff_half": 0.0,
+      "ci95_diff_low": 0.0,
+      "ci95_diff_high": 0.0,
+      "wins": 0,
+      "ties": 20,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 1.0,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 1.0
+    },
+    "F4_s2_s10::S2_T2_7_5tu::clear_mouth_true_vs_false": {
+      "n_seeds": 20,
+      "mean_diff": -0.01,
+      "sd_diff_ddof1": 0.044721,
+      "ci95_diff_half": 0.02093,
+      "ci95_diff_low": -0.03093,
+      "ci95_diff_high": 0.01093,
+      "wins": 0,
+      "ties": 19,
+      "losses": 1,
+      "exact_wilcoxon_p_two_sided": 1.0,
+      "scipy_exact_wilcoxon_if_untied": 1.0,
+      "exact_sign_p_two_sided": 1.0
+    },
+    "F4_s2_s10::S2_T3_joint::clear_mouth_true_vs_false": {
+      "n_seeds": 20,
+      "mean_diff": -0.02,
+      "sd_diff_ddof1": 0.041039,
+      "ci95_diff_half": 0.019207,
+      "ci95_diff_low": -0.039207,
+      "ci95_diff_high": -0.000793,
+      "wins": 1,
+      "ties": 12,
+      "losses": 7,
+      "exact_wilcoxon_p_two_sided": 0.0625,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 0.0703125
+    },
+    "F4_s2_s10::S2_T4_2rev::clear_mouth_true_vs_false": {
+      "n_seeds": 20,
+      "mean_diff": -0.005,
+      "sd_diff_ddof1": 0.022361,
+      "ci95_diff_half": 0.010465,
+      "ci95_diff_low": -0.015465,
+      "ci95_diff_high": 0.005465,
+      "wins": 0,
+      "ties": 19,
+      "losses": 1,
+      "exact_wilcoxon_p_two_sided": 1.0,
+      "scipy_exact_wilcoxon_if_untied": 1.0,
+      "exact_sign_p_two_sided": 1.0
+    },
+    "F4_s2_s10::S10_T3_joint::bar65_fix_vs_baseline": {
+      "n_seeds": 20,
+      "mean_diff": 0.0675,
+      "sd_diff_ddof1": 0.165653,
+      "ci95_diff_half": 0.077528,
+      "ci95_diff_low": -0.010028,
+      "ci95_diff_high": 0.145028,
+      "wins": 3,
+      "ties": 17,
+      "losses": 0,
+      "exact_wilcoxon_p_two_sided": 0.25,
+      "scipy_exact_wilcoxon_if_untied": 0.25,
+      "exact_sign_p_two_sided": 0.25
+    },
+    "secondary::C1_T3_joint::C0_clear_vs_C1_chained": {
+      "n_seeds": 20,
+      "mean_diff": 0.0175,
+      "sd_diff_ddof1": 0.056835,
+      "ci95_diff_half": 0.0266,
+      "ci95_diff_low": -0.0091,
+      "ci95_diff_high": 0.0441,
+      "wins": 7,
+      "ties": 10,
+      "losses": 3,
+      "exact_wilcoxon_p_two_sided": 0.25390625,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 0.34375
+    },
+    "secondary::C1_T3_joint::C0_clear_vs_C1_with_iti": {
+      "n_seeds": 20,
+      "mean_diff": 0.01,
+      "sd_diff_ddof1": 0.096791,
+      "ci95_diff_half": 0.045299,
+      "ci95_diff_low": -0.035299,
+      "ci95_diff_high": 0.055299,
+      "wins": 7,
+      "ties": 6,
+      "losses": 7,
+      "exact_wilcoxon_p_two_sided": 0.8482666,
+      "scipy_exact_wilcoxon_if_untied": null,
+      "exact_sign_p_two_sided": 1.0
+    }
+  },
+  "independent_holm_families_all_6": {
+    "F1_core": {
+      "wilcoxon_primary": {
+        "F1_core::T3_joint::directed_ctx_vs_shuffled": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 2.483e-05,
+          "step_rank": 1,
+          "step_alpha_thresh": 0.00384615,
+          "significant_at_0_05": true
+        },
+        "F1_core::T3_joint::directed_ctx_vs_sym_both_edge": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 2.483e-05,
+          "step_rank": 2,
+          "step_alpha_thresh": 0.00416667,
+          "significant_at_0_05": true
+        },
+        "F1_core::T3_joint::directed_ctx_vs_zero": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 2.483e-05,
+          "step_rank": 3,
+          "step_alpha_thresh": 0.00454545,
+          "significant_at_0_05": true
+        },
+        "F1_core::T4_2rev::directed_cycle_vs_shuffled": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 2.483e-05,
+          "step_rank": 4,
+          "step_alpha_thresh": 0.005,
+          "significant_at_0_05": true
+        },
+        "F1_core::T4_2rev::directed_cycle_vs_sym_edge": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 2.483e-05,
+          "step_rank": 5,
+          "step_alpha_thresh": 0.00555556,
+          "significant_at_0_05": true
+        },
+        "F1_core::T4_2rev::directed_cycle_vs_zero": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 2.483e-05,
+          "step_rank": 6,
+          "step_alpha_thresh": 0.00625,
+          "significant_at_0_05": true
+        },
+        "F1_core::T2_7_5tu::directed_vs_scalar_real_naive": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 7,
+          "step_alpha_thresh": 0.00714286,
+          "significant_at_0_05": true
+        },
+        "F1_core::T2_7_5tu::directed_vs_shuffled": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 8,
+          "step_alpha_thresh": 0.00833333,
+          "significant_at_0_05": true
+        },
+        "F1_core::T2_7_5tu::directed_vs_sym_edge": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 9,
+          "step_alpha_thresh": 0.01,
+          "significant_at_0_05": true
+        },
+        "F1_core::T2_7_5tu::directed_vs_zero": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 10,
+          "step_alpha_thresh": 0.0125,
+          "significant_at_0_05": true
+        },
+        "F1_core::T3_joint::directed_ctx_vs_scalar_real_naive_ctx": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 11,
+          "step_alpha_thresh": 0.01666667,
+          "significant_at_0_05": true
+        },
+        "F1_core::T4_2rev::directed_cycle_vs_scalar_real_naive_cycle": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 12,
+          "step_alpha_thresh": 0.025,
+          "significant_at_0_05": true
+        },
+        "F1_core::T3_joint::directed_ctx_vs_ctx_off": {
+          "raw_p": 7.63e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 13,
+          "step_alpha_thresh": 0.05,
+          "significant_at_0_05": true
+        }
+      },
+      "sign_secondary": {
+        "F1_core::T3_joint::directed_ctx_vs_shuffled": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 2.483e-05,
+          "step_rank": 1,
+          "step_alpha_thresh": 0.00384615,
+          "significant_at_0_05": true
+        },
+        "F1_core::T3_joint::directed_ctx_vs_sym_both_edge": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 2.483e-05,
+          "step_rank": 2,
+          "step_alpha_thresh": 0.00416667,
+          "significant_at_0_05": true
+        },
+        "F1_core::T3_joint::directed_ctx_vs_zero": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 2.483e-05,
+          "step_rank": 3,
+          "step_alpha_thresh": 0.00454545,
+          "significant_at_0_05": true
+        },
+        "F1_core::T4_2rev::directed_cycle_vs_shuffled": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 2.483e-05,
+          "step_rank": 4,
+          "step_alpha_thresh": 0.005,
+          "significant_at_0_05": true
+        },
+        "F1_core::T4_2rev::directed_cycle_vs_sym_edge": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 2.483e-05,
+          "step_rank": 5,
+          "step_alpha_thresh": 0.00555556,
+          "significant_at_0_05": true
+        },
+        "F1_core::T4_2rev::directed_cycle_vs_zero": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 2.483e-05,
+          "step_rank": 6,
+          "step_alpha_thresh": 0.00625,
+          "significant_at_0_05": true
+        },
+        "F1_core::T2_7_5tu::directed_vs_scalar_real_naive": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 7,
+          "step_alpha_thresh": 0.00714286,
+          "significant_at_0_05": true
+        },
+        "F1_core::T2_7_5tu::directed_vs_shuffled": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 8,
+          "step_alpha_thresh": 0.00833333,
+          "significant_at_0_05": true
+        },
+        "F1_core::T2_7_5tu::directed_vs_sym_edge": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 9,
+          "step_alpha_thresh": 0.01,
+          "significant_at_0_05": true
+        },
+        "F1_core::T2_7_5tu::directed_vs_zero": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 10,
+          "step_alpha_thresh": 0.0125,
+          "significant_at_0_05": true
+        },
+        "F1_core::T3_joint::directed_ctx_vs_scalar_real_naive_ctx": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 11,
+          "step_alpha_thresh": 0.01666667,
+          "significant_at_0_05": true
+        },
+        "F1_core::T4_2rev::directed_cycle_vs_scalar_real_naive_cycle": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 12,
+          "step_alpha_thresh": 0.025,
+          "significant_at_0_05": true
+        },
+        "F1_core::T3_joint::directed_ctx_vs_ctx_off": {
+          "raw_p": 7.63e-06,
+          "holm_adj_p": 2.667e-05,
+          "step_rank": 13,
+          "step_alpha_thresh": 0.05,
+          "significant_at_0_05": true
+        }
+      }
+    },
+    "F1_scalar_eq": {
+      "wilcoxon_primary": {
+        "F1_scalar_eq::T3_joint::directed_vs_spp": {
+          "raw_p": 0.0625,
+          "holm_adj_p": 0.25,
+          "step_rank": 1,
+          "step_alpha_thresh": 0.0125,
+          "significant_at_0_05": false
+        },
+        "F1_scalar_eq::T2_12tu::directed_vs_spp": {
+          "raw_p": 0.21313477,
+          "holm_adj_p": 0.63940431,
+          "step_rank": 2,
+          "step_alpha_thresh": 0.01666667,
+          "significant_at_0_05": false
+        },
+        "F1_scalar_eq::T2_7_5tu::directed_vs_spp": {
+          "raw_p": 1.0,
+          "holm_adj_p": 1.0,
+          "step_rank": 3,
+          "step_alpha_thresh": 0.025,
+          "significant_at_0_05": false
+        },
+        "F1_scalar_eq::T4_2rev::directed_vs_spp": {
+          "raw_p": 1.0,
+          "holm_adj_p": 1.0,
+          "step_rank": 4,
+          "step_alpha_thresh": 0.05,
+          "significant_at_0_05": false
+        }
+      },
+      "sign_secondary": {
+        "F1_scalar_eq::T3_joint::directed_vs_spp": {
+          "raw_p": 0.125,
+          "holm_adj_p": 0.5,
+          "step_rank": 1,
+          "step_alpha_thresh": 0.0125,
+          "significant_at_0_05": false
+        },
+        "F1_scalar_eq::T2_12tu::directed_vs_spp": {
+          "raw_p": 0.2668457,
+          "holm_adj_p": 0.8005371,
+          "step_rank": 2,
+          "step_alpha_thresh": 0.01666667,
+          "significant_at_0_05": false
+        },
+        "F1_scalar_eq::T2_7_5tu::directed_vs_spp": {
+          "raw_p": 1.0,
+          "holm_adj_p": 1.0,
+          "step_rank": 3,
+          "step_alpha_thresh": 0.025,
+          "significant_at_0_05": false
+        },
+        "F1_scalar_eq::T4_2rev::directed_vs_spp": {
+          "raw_p": 1.0,
+          "holm_adj_p": 1.0,
+          "step_rank": 4,
+          "step_alpha_thresh": 0.05,
+          "significant_at_0_05": false
+        }
+      }
+    },
+    "F1_spp_vs_naive": {
+      "wilcoxon_primary": {
+        "F1_spp_vs_naive::T2_7_5tu::spp_vs_naive": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 1.143e-05,
+          "step_rank": 1,
+          "step_alpha_thresh": 0.01666667,
+          "significant_at_0_05": true
+        },
+        "F1_spp_vs_naive::T3_joint::spp_vs_naive": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 1.143e-05,
+          "step_rank": 2,
+          "step_alpha_thresh": 0.025,
+          "significant_at_0_05": true
+        },
+        "F1_spp_vs_naive::T4_2rev::spp_vs_naive": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 1.143e-05,
+          "step_rank": 3,
+          "step_alpha_thresh": 0.05,
+          "significant_at_0_05": true
+        }
+      },
+      "sign_secondary": {
+        "F1_spp_vs_naive::T2_7_5tu::spp_vs_naive": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 1.143e-05,
+          "step_rank": 1,
+          "step_alpha_thresh": 0.01666667,
+          "significant_at_0_05": true
+        },
+        "F1_spp_vs_naive::T3_joint::spp_vs_naive": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 1.143e-05,
+          "step_rank": 2,
+          "step_alpha_thresh": 0.025,
+          "significant_at_0_05": true
+        },
+        "F1_spp_vs_naive::T4_2rev::spp_vs_naive": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 1.143e-05,
+          "step_rank": 3,
+          "step_alpha_thresh": 0.05,
+          "significant_at_0_05": true
+        }
+      }
+    },
+    "F2_band": {
+      "wilcoxon_primary": {
+        "F2_band::T3_joint::directed_ctx_vs_nofat_26": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 9.55e-06,
+          "step_rank": 1,
+          "step_alpha_thresh": 0.01,
+          "significant_at_0_05": true
+        },
+        "F2_band::T3_joint::directed_ctx_vs_nofat_8": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 9.55e-06,
+          "step_rank": 2,
+          "step_alpha_thresh": 0.0125,
+          "significant_at_0_05": true
+        },
+        "F2_band::T2_7_5tu::gf0.13_vs_gf0.75": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 1.143e-05,
+          "step_rank": 3,
+          "step_alpha_thresh": 0.01666667,
+          "significant_at_0_05": true
+        },
+        "F2_band::skip_AC::gf0.10_vs_gf0.13": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 1.143e-05,
+          "step_rank": 4,
+          "step_alpha_thresh": 0.025,
+          "significant_at_0_05": true
+        },
+        "F2_band::skip_AC::gf0.11_vs_gf0.13": {
+          "raw_p": 5.72e-06,
+          "holm_adj_p": 1.143e-05,
+          "step_rank": 5,
+          "step_alpha_thresh": 0.05,
+          "significant_at_0_05": true
+        }
+      },
+      "sign_secondary": {
+        "F2_band::T3_joint::directed_ctx_vs_nofat_26": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 9.55e-06,
+          "step_rank": 1,
+          "step_alpha_thresh": 0.01,
+          "significant_at_0_05": true
+        },
+        "F2_band::T3_joint::directed_ctx_vs_nofat_8": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 9.55e-06,
+          "step_rank": 2,
+          "step_alpha_thresh": 0.0125,
+          "significant_at_0_05": true
+        },
+        "F2_band::T2_7_5tu::gf0.13_vs_gf0.75": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 1.143e-05,
+          "step_rank": 3,
+          "step_alpha_thresh": 0.01666667,
+          "significant_at_0_05": true
+        },
+        "F2_band::skip_AC::gf0.10_vs_gf0.13": {
+          "raw_p": 4.005e-05,
+          "holm_adj_p": 8.01e-05,
+          "step_rank": 4,
+          "step_alpha_thresh": 0.025,
+          "significant_at_0_05": true
+        },
+        "F2_band::skip_AC::gf0.11_vs_gf0.13": {
+          "raw_p": 4.005e-05,
+          "holm_adj_p": 8.01e-05,
+          "step_rank": 5,
+          "step_alpha_thresh": 0.05,
+          "significant_at_0_05": true
+        }
+      }
+    },
+    "F3_clock": {
+      "wilcoxon_primary": {
+        "F3_clock::e2e_dC::C2a_40tu_vs_C0": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 1.146e-05,
+          "step_rank": 1,
+          "step_alpha_thresh": 0.00833333,
+          "significant_at_0_05": true
+        },
+        "F3_clock::e2e_dC::C2a_40tu_vs_C2b_200tu": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 1.146e-05,
+          "step_rank": 2,
+          "step_alpha_thresh": 0.01,
+          "significant_at_0_05": true
+        },
+        "F3_clock::D_to_A::C3a_unf40_vs_C2a_sup40": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 1.524e-05,
+          "step_rank": 3,
+          "step_alpha_thresh": 0.0125,
+          "significant_at_0_05": true
+        },
+        "F3_clock::D_to_A::C3b_unf200_vs_C2b_sup200": {
+          "raw_p": 3.052e-05,
+          "holm_adj_p": 9.156e-05,
+          "step_rank": 4,
+          "step_alpha_thresh": 0.01666667,
+          "significant_at_0_05": true
+        },
+        "F3_clock::D_to_A::C3b_unf200_vs_C4_trough200": {
+          "raw_p": 3.052e-05,
+          "holm_adj_p": 9.156e-05,
+          "step_rank": 5,
+          "step_alpha_thresh": 0.025,
+          "significant_at_0_05": true
+        },
+        "F3_clock::T2_7_5tu::C0_vs_C1_no_clear": {
+          "raw_p": 1.0,
+          "holm_adj_p": 1.0,
+          "step_rank": 6,
+          "step_alpha_thresh": 0.05,
+          "significant_at_0_05": false
+        }
+      },
+      "sign_secondary": {
+        "F3_clock::e2e_dC::C2a_40tu_vs_C0": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 1.146e-05,
+          "step_rank": 1,
+          "step_alpha_thresh": 0.00833333,
+          "significant_at_0_05": true
+        },
+        "F3_clock::e2e_dC::C2a_40tu_vs_C2b_200tu": {
+          "raw_p": 1.91e-06,
+          "holm_adj_p": 1.146e-05,
+          "step_rank": 2,
+          "step_alpha_thresh": 0.01,
+          "significant_at_0_05": true
+        },
+        "F3_clock::D_to_A::C3a_unf40_vs_C2a_sup40": {
+          "raw_p": 3.81e-06,
+          "holm_adj_p": 1.524e-05,
+          "step_rank": 3,
+          "step_alpha_thresh": 0.0125,
+          "significant_at_0_05": true
+        },
+        "F3_clock::D_to_A::C3b_unf200_vs_C4_trough200": {
+          "raw_p": 3.052e-05,
+          "holm_adj_p": 9.156e-05,
+          "step_rank": 4,
+          "step_alpha_thresh": 0.01666667,
+          "significant_at_0_05": true
+        },
+        "F3_clock::D_to_A::C3b_unf200_vs_C2b_sup200": {
+          "raw_p": 0.00027466,
+          "holm_adj_p": 0.00054932,
+          "step_rank": 5,
+          "step_alpha_thresh": 0.025,
+          "significant_at_0_05": true
+        },
+        "F3_clock::T2_7_5tu::C0_vs_C1_no_clear": {
+          "raw_p": 1.0,
+          "holm_adj_p": 1.0,
+          "step_rank": 6,
+          "step_alpha_thresh": 0.05,
+          "significant_at_0_05": false
+        }
+      }
+    },
+    "F4_s2_s10": {
+      "wilcoxon_primary": {
+        "F4_s2_s10::S2_T3_joint::clear_mouth_true_vs_false": {
+          "raw_p": 0.0625,
+          "holm_adj_p": 0.25,
+          "step_rank": 1,
+          "step_alpha_thresh": 0.0125,
+          "significant_at_0_05": false
+        },
+        "F4_s2_s10::S10_T3_joint::bar65_fix_vs_baseline": {
+          "raw_p": 0.25,
+          "holm_adj_p": 0.75,
+          "step_rank": 2,
+          "step_alpha_thresh": 0.01666667,
+          "significant_at_0_05": false
+        },
+        "F4_s2_s10::S2_T2_7_5tu::clear_mouth_true_vs_false": {
+          "raw_p": 1.0,
+          "holm_adj_p": 1.0,
+          "step_rank": 3,
+          "step_alpha_thresh": 0.025,
+          "significant_at_0_05": false
+        },
+        "F4_s2_s10::S2_T4_2rev::clear_mouth_true_vs_false": {
+          "raw_p": 1.0,
+          "holm_adj_p": 1.0,
+          "step_rank": 4,
+          "step_alpha_thresh": 0.05,
+          "significant_at_0_05": false
+        }
+      },
+      "sign_secondary": {
+        "F4_s2_s10::S2_T3_joint::clear_mouth_true_vs_false": {
+          "raw_p": 0.0703125,
+          "holm_adj_p": 0.28125,
+          "step_rank": 1,
+          "step_alpha_thresh": 0.0125,
+          "significant_at_0_05": false
+        },
+        "F4_s2_s10::S10_T3_joint::bar65_fix_vs_baseline": {
+          "raw_p": 0.25,
+          "holm_adj_p": 0.75,
+          "step_rank": 2,
+          "step_alpha_thresh": 0.01666667,
+          "significant_at_0_05": false
+        },
+        "F4_s2_s10::S2_T2_7_5tu::clear_mouth_true_vs_false": {
+          "raw_p": 1.0,
+          "holm_adj_p": 1.0,
+          "step_rank": 3,
+          "step_alpha_thresh": 0.025,
+          "significant_at_0_05": false
+        },
+        "F4_s2_s10::S2_T4_2rev::clear_mouth_true_vs_false": {
+          "raw_p": 1.0,
+          "holm_adj_p": 1.0,
+          "step_rank": 4,
+          "step_alpha_thresh": 0.05,
+          "significant_at_0_05": false
+        }
+      }
+    }
+  }
+}

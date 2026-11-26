@@ -1,0 +1,256 @@
+{
+  "version": "track_e_wseq_v2_2_prereg_lock",
+  "locked_at_utc": "2026-11-26T04:09:02.909807+00:00",
+  "philosophy": "No AI, No Neural Networks, All Physics/Math/Geometry.",
+  "dev_seeds_used_for_design": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "fresh_seeds_preregistered": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320
+  ],
+  "n_fresh_seeds": 20,
+  "frozen_code_sha256": {
+    "seq_organism_v2_2.py": "c91132ed09789c8265702eb8f9149e8c78a28745ff285af252558a988aa8ef6c",
+    "run_v2_2.py": "50256859841e475deeb77a96874b65927d351afe4eaf05b0dc65441c21f5423c"
+  },
+  "dev_results_sha256_at_lock": "ecbe9c177ec54575b491946d930fbf377c89b7c125ff8c14ffbe2330a0a23930",
+  "frozen_config": {
+    "width": 16,
+    "registers": 16,
+    "feedforward_gain": 0.6,
+    "feedforward_floor": 0.2,
+    "clear_depth": 8.0,
+    "accept_bar": 0.5,
+    "key_plasticity": 2.0,
+    "gap_steps": 60,
+    "race_steps": 250,
+    "tune_steps": 150,
+    "recall_steps": 250,
+    "ep_steps": 400,
+    "record_tail": 160,
+    "record_every": 4,
+    "iti_tu": 55.0,
+    "ep_nudge": 4.0,
+    "ep_lr": 0.9,
+    "bell_hold": false,
+    "fast_charge": 3.0,
+    "fast_decay": 0.13,
+    "slow_charge": 1.5,
+    "slow_decay": 0.075,
+    "seq_plasticity": 0.35,
+    "ctx_plasticity": 0.45,
+    "fast_floor": 0.12,
+    "slow_floor": 0.05,
+    "decay_seq": 0.08,
+    "decay_ctx": 0.08,
+    "w_seq_max": 1.0,
+    "w_ctx_max": 1.0,
+    "fat_charge": 1.5,
+    "fat_decay": 0.55,
+    "fat_inh": 0.0,
+    "fat_rel_thresh": 0.42,
+    "adapt_charge": 0.0,
+    "adapt_decay": 0.0,
+    "adapt_strength": 0.0,
+    "adapt_thresh": 0.5,
+    "pm_quiet_inh_strength": 0.0,
+    "pm_quiet_phase_lo": 3.6,
+    "pm_quiet_phase_hi": 5.9,
+    "seq_scale": 26.0,
+    "mouth_free_gain": 2.4,
+    "ctx_gain": 0.9,
+    "ctx_baseline": 0.9,
+    "ctx_min": 0.45,
+    "ctx_max": 1.45,
+    "pm_units": 64,
+    "pm_noise": true,
+    "pm_half_cycle_steps": 2000,
+    "pm_gate_thresh": 0.16,
+    "pm_gate_width": 0.14,
+    "pm_gate_floor": 0.0,
+    "clear_mouth_in_gap": false,
+    "fix_rerace_match_retry": false
+  },
+  "mouth_coherence_thresh": 0.68,
+  "gamma_f_sweep_grid": [
+    0.1,
+    0.11,
+    0.13,
+    0.3,
+    0.5,
+    0.75
+  ],
+  "statistical_protocol": {
+    "primary_population": "All n=20 fresh seeds (301-320), all collision seeds retained in headline averages.",
+    "secondary_population": "Distinct-home seeds subgroup per task.",
+    "primary_test": "Exact two-sided Wilcoxon signed-rank test (exact DP over doubled average ranks, zero diffs dropped).",
+    "secondary_test": "Exact two-sided binomial sign test.",
+    "alpha": 0.05,
+    "multiple_testing": "Holm-Bonferroni step-down within each pre-declared family below."
+  },
+  "primary_endpoints": {
+    "Block0_EP_invariance": "bit_exact_grad_max_diff == 0.0, bit_exact_C_max_diff == 0.0, max_e2e_C_diff_pm_vs_zero == 0.0, max_pm_gate_during_encode_ep == 0.0",
+    "Falsifier1_scalar_vs_complex": {
+      "T2": [
+        "joint_exact_7_5tu",
+        "joint_exact_12tu",
+        "mouth_exact_12tu",
+        "reg_exact_12tu"
+      ],
+      "T3": [
+        "joint_exact_both",
+        "mouth_exact_both",
+        "reg_exact_both"
+      ],
+      "T4": [
+        "joint_ge_2rev_rate",
+        "mouth_ge_2rev_rate",
+        "reg_ge_2rev_rate"
+      ],
+      "mouth_gain_sweep": [
+        1.0,
+        1.6,
+        2.4,
+        3.2,
+        4.0
+      ]
+    },
+    "Falsifier2_gamma_cliff_and_S9_nofat": {
+      "gamma_f_grid": [
+        0.1,
+        0.11,
+        0.13,
+        0.3,
+        0.5,
+        0.75
+      ],
+      "gamma_metrics": [
+        "fwd_mean",
+        "skip_ac",
+        "joint_exact_7_5tu",
+        "joint_exact_12tu"
+      ],
+      "S9_T3_nofat": [
+        "directed_ctx (ss=26)",
+        "directed_ctx_nofat_8 (ss=8 matched drive)",
+        "directed_ctx_nofat_26 (ss=26)"
+      ]
+    },
+    "Falsifier3_continuous_clock": {
+      "conditions": [
+        "C0_d394_scaffold",
+        "C1_no_free_roll_clear",
+        "C2a_cont_iti_suppressed_40tu",
+        "C2b_cont_iti_suppressed_200tu",
+        "C3a_cont_iti_unforced_40tu",
+        "C3b_cont_iti_unforced_200tu",
+        "C4_pm_rest_trough_200tu"
+      ],
+      "metrics": [
+        "phase_teleports_total",
+        "max_gate_during_encode_ep",
+        "e2e_C_max_diff_vs_zero",
+        "mean_iti_lit_frac",
+        "cross_ep_D_to_A_norm",
+        "joint_exact_7_5tu",
+        "joint_exact_12tu",
+        "joint_exact_post_gate_7_5tu"
+      ],
+      "dev_honest_note_C4_local_adapt": "Purely local homeostatic adaptation without pacemaker inhibition failed on dev 101-105 (iti_lit=0.957, D->A=0.387) and was excluded from fresh lock; pacemaker-gated rest-trough inhibition (C4_pm_rest_trough_200tu) succeeded cleanly on dev 101-105 (tele=0, max_g=0.0000, e2e_dC=0.000000, D->A=0.0000) and is locked for fresh evaluation."
+    },
+    "Falsifier4_S2_and_S10": {
+      "S2": "clear_mouth_in_gap=True vs False on T2/T3/T4 + max reverse edge norm",
+      "S10": "baseline_v21 vs fix_logic_only_bar50 vs fix_logic_plus_bar65 on distinct-home counts (60 task draws = 20x3), rerace_match_retry counts, and T3 joint_exact_both"
+    }
+  },
+  "pre_declared_holm_families": {
+    "F1_core": {
+      "n_tests": 13,
+      "members": [
+        "F1_core::T2_7_5tu::directed_vs_scalar_real_naive",
+        "F1_core::T2_7_5tu::directed_vs_sym_edge",
+        "F1_core::T2_7_5tu::directed_vs_zero",
+        "F1_core::T2_7_5tu::directed_vs_shuffled",
+        "F1_core::T3_joint::directed_ctx_vs_scalar_real_naive_ctx",
+        "F1_core::T3_joint::directed_ctx_vs_ctx_off",
+        "F1_core::T3_joint::directed_ctx_vs_sym_both_edge",
+        "F1_core::T3_joint::directed_ctx_vs_zero",
+        "F1_core::T3_joint::directed_ctx_vs_shuffled",
+        "F1_core::T4_2rev::directed_cycle_vs_scalar_real_naive_cycle",
+        "F1_core::T4_2rev::directed_cycle_vs_sym_edge",
+        "F1_core::T4_2rev::directed_cycle_vs_zero",
+        "F1_core::T4_2rev::directed_cycle_vs_shuffled"
+      ]
+    },
+    "F1_scalar_eq": {
+      "n_tests": 4,
+      "members": [
+        "F1_scalar_eq::T2_7_5tu::directed_vs_spp",
+        "F1_scalar_eq::T2_12tu::directed_vs_spp",
+        "F1_scalar_eq::T3_joint::directed_vs_spp",
+        "F1_scalar_eq::T4_2rev::directed_vs_spp"
+      ]
+    },
+    "F1_spp_vs_naive": {
+      "n_tests": 3,
+      "members": [
+        "F1_spp_vs_naive::T2_7_5tu::spp_vs_naive",
+        "F1_spp_vs_naive::T3_joint::spp_vs_naive",
+        "F1_spp_vs_naive::T4_2rev::spp_vs_naive"
+      ]
+    },
+    "F2_band": {
+      "n_tests": 5,
+      "members": [
+        "F2_band::skip_AC::gf0.10_vs_gf0.13",
+        "F2_band::skip_AC::gf0.11_vs_gf0.13",
+        "F2_band::T2_7_5tu::gf0.13_vs_gf0.75",
+        "F2_band::T3_joint::directed_ctx_vs_nofat_8",
+        "F2_band::T3_joint::directed_ctx_vs_nofat_26"
+      ]
+    },
+    "F3_clock": {
+      "n_tests": 6,
+      "members": [
+        "F3_clock::e2e_dC::C2a_40tu_vs_C0",
+        "F3_clock::e2e_dC::C2a_40tu_vs_C2b_200tu",
+        "F3_clock::D_to_A::C3a_unf40_vs_C2a_sup40",
+        "F3_clock::D_to_A::C3b_unf200_vs_C2b_sup200",
+        "F3_clock::D_to_A::C3b_unf200_vs_C4_trough200",
+        "F3_clock::T2_7_5tu::C0_vs_C1_no_clear"
+      ]
+    },
+    "F4_s2_s10": {
+      "n_tests": 4,
+      "members": [
+        "F4_s2_s10::S2_T2_7_5tu::clear_mouth_true_vs_false",
+        "F4_s2_s10::S2_T3_joint::clear_mouth_true_vs_false",
+        "F4_s2_s10::S2_T4_2rev::clear_mouth_true_vs_false",
+        "F4_s2_s10::S10_T3_joint::bar65_fix_vs_baseline"
+      ]
+    }
+  }
+}
