@@ -1,0 +1,15 @@
+PASS [lock_verification]: full PREREG_LOCK.json dict equals results_oct24['prereg_lock'] (incl. locked_at_utc) and all 5 locked code/dev files match bit-for-bit via external shasum -a 256
+PASS [round1_pinned_digests]: PREREG_LOCK.json and results_oct24.json match their pinned Round-1 SHA-256 digests bit-for-bit
+PASS [timestamp_order]: verified locked_at_utc (2026-11-26T21:00:52Z) <= started_at_utc (2026-11-26T21:00:56Z) <= finished_at_utc (2026-11-26T21:35:53Z)
+PASS [algebra_reverify]: 2T (order 24, Z=[0, 12], nc=204, intercalates=144) and S_4 (order 24, Z=[0], nc=228, intercalates=1296) verified via explicit _require checks (note: oct24_group_tasks internal asserts only run without -O)
+PASS [primary_reconcile]: all 4 primary hypotheses (OC1-OC4) rebuilt from raw_runs and matched to results_oct24.json bit-for-bit (exact tie-perm round(12) + Holm)
+PASS [markdown_table_lint]: 0 errors across all tables in REPORT.md
+PASS [primary_disk_reconcile]: all 4/4 primary OC1-OC4 rows verified on disk
+PASS [extract_reconcile]: verified on disk 2 §4B rows, 16 §6 joint per-channel rows, and 20 §8B cap/eval rows
+PASS [secondary_bh_reconcile]: all 25 secondary BH rows verified on disk
+PASS [gradcheck_reconcile]: all 24 gradcheck rows verified on disk
+PASS [sha256_reconcile]: all 9 external shasum -a 256 digests present in REPORT.md
+PASS [extract_disk_hash]: audit_extract.json sha256 = 8c39b3a9538eec6388a68afa3dcb38c47d8d579c27bb4490b9e4867447fb170a (144641 bytes)
+PASS [report_disk_hash]: REPORT.md sha256 = 1a4d3c9947b61fefd3229433f246e4cd9224ccffd88a8dcab46334f89f63916b (43425 chars)
+PASS [determinism]: generate_report.py python3 vs python3 -O (report generator only): REPORT.md (python3=1a4d3c9947b61fefd3229433f246e4cd9224ccffd88a8dcab46334f89f63916b, python3-O=1a4d3c9947b61fefd3229433f246e4cd9224ccffd88a8dcab46334f89f63916b), audit_extract.json (python3=8c39b3a9538eec6388a68afa3dcb38c47d8d579c27bb4490b9e4867447fb170a, python3-O=8c39b3a9538eec6388a68afa3dcb38c47d8d579c27bb4490b9e4867447fb170a) -> MATCH=YES
+ALL CHECKS PASSED (EXIT=0)

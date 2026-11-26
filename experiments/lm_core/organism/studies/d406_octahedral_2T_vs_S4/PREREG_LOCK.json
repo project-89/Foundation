@@ -1,0 +1,169 @@
+{
+  "schema_version": "octahedral_2T_vs_S4_prereg_v1",
+  "locked_at_utc": "2026-11-26T21:00:52Z",
+  "library_versions": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.64.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "code_and_dev_sha256": {
+    "oct24_group_tasks.py": "a56d456a623209ea426c44e9301115bc1f7f481cf0df32befee8158643000d18",
+    "ep_oct24_engine.py": "54391b2f9903e1b2c7b1485be89291ff04c7495dae49605173683b82baea37dd",
+    "dev_sweep_oct24.py": "c13fe21486272652c10189639839cb5a6328aa99d433220367d4499532938e98",
+    "run_oct24_falsifier.py": "68f573a2374026f58b24a9b774ddd3fbcc4f16a5983d1f681ca4096091886692",
+    "dev_sweep_oct24.json": "4469f22063dd8039f42882a5431959e2c302d4a2e79680a45437a4a8d8546a8f"
+  },
+  "dev_seeds": [
+    101,
+    102
+  ],
+  "fresh_seeds": [
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395
+  ],
+  "n_fresh_seeds": 15,
+  "arms": [
+    "SU2_ch4",
+    "SO3_ch4",
+    "SO4_ch4",
+    "U1_ch8"
+  ],
+  "ep_protocol": "pure_two_phase_symmetric_target_ep",
+  "gradcheck_thresholds": {
+    "min_cosine": 0.9999,
+    "max_rel_err": 0.015
+  },
+  "relaxation_protocol": {
+    "prod_beta": 0.004,
+    "prod_tol": 5e-07,
+    "prod_free_steps": 4000,
+    "prod_nudge_steps": 4000,
+    "eval_tol": 5e-07,
+    "eval_max_steps": 4000,
+    "gram_normalization": {
+      "R": {
+        "SU2": 4.0,
+        "SO3": 1.0,
+        "SO4": 1.0,
+        "U1": 2.0
+      },
+      "W": 1.0,
+      "U": 1.0
+    }
+  },
+  "split_design": {
+    "2T_and_S4": "Matched order-24 universal-cover pair (`2T ~= SL(2,3)` vs `S_4 ~= O`): 1 witnessed split per seed (k=9, 216 held-out = 37.50% / 360 train = 62.50%; 2T: 136/204 NC held out in 1 orientation, cxc=2/4; S_4: 152/228 NC held out in 1 orientation) + 1 secondary-stratum 1-orient split per seed (k=12, 288 held-out = 50.00% / 288 train = 50.00%; 2T: ALL 204/204 NC held out in 1 orientation, cxc=2/4; S_4: ALL 228/228 NC held out in 1 orientation; 0 two-orientation NC witnesses).",
+    "random_24": "1 balanced k=9 (216 held-out / 360 train) non-Latin random 24x24 table per seed (leak detector, chance = 1/24 = 0.041667)."
+  },
+  "frozen_arms": {
+    "SU2_ch4": {
+      "arm": "SU2_ch4",
+      "order": 24,
+      "transport": "SU2",
+      "n_ch": 4,
+      "sweeps": 600,
+      "beta": 0.004,
+      "lr_W": 0.32,
+      "lr_op": 13.0,
+      "wd_W": 0.014
+    },
+    "SO3_ch4": {
+      "arm": "SO3_ch4",
+      "order": 24,
+      "transport": "SO3",
+      "n_ch": 4,
+      "sweeps": 600,
+      "beta": 0.004,
+      "lr_W": 0.55,
+      "lr_op": 14.0,
+      "wd_W": 0.016
+    },
+    "SO4_ch4": {
+      "arm": "SO4_ch4",
+      "order": 24,
+      "transport": "SO4",
+      "n_ch": 4,
+      "sweeps": 600,
+      "beta": 0.004,
+      "lr_W": 0.32,
+      "lr_op": 13.0,
+      "wd_W": 0.014
+    },
+    "U1_ch8": {
+      "arm": "U1_ch8",
+      "order": 24,
+      "transport": "U1",
+      "n_ch": 8,
+      "sweeps": 600,
+      "beta": 0.004,
+      "lr_W": 0.45,
+      "lr_op": 17.0,
+      "wd_W": 0.018
+    }
+  },
+  "primary_inference": {
+    "unit_of_analysis": "n=15 independent fresh seeds (381-395); ZERO pseudo-replicated item-level CIs",
+    "confidence_intervals": "Seed-level Student-t 95% CI (df=14) plus median and IQR",
+    "primary_test": "Exact TWO-SIDED tie-corrected signed-rank permutation test with round(12) rational tie-rounding (primary p); scipy exact Wilcoxon also logged",
+    "multiplicity_control": "Holm-Bonferroni across the 4 pre-declared primary contrasts (OC1-OC4) at family-wise alpha=0.05 (strictly two-sided)",
+    "preregistered_verdict_rule": "UNIVERSAL-COVER DOUBLE DISSOCIATION CONFIRMED if OC1, OC2, OC3, and OC4 ALL reject at Holm alpha=0.05 in the predicted positive direction (SU2_ch4 vs SO3_ch4 crossover on 2T vs S_4, SU2_ch4 > SO3_ch4 on 2T spinor sign-given-coset testing LT-116 Center Symmetry Obstruction, SO3_ch4 > SU2_ch4 on S_4 bosonic held-out accuracy establishing a full crossover, AND positive control SO4_ch4 > abelian U1_ch8 across both 2T and S_4); PARTIAL SUPPORT if a proper subset of OC1-OC4 rejects in the predicted direction; FALSIFIED if zero of OC1-OC4 reject in the predicted direction (or if any rejects significantly in the opposite direction).",
+    "primary_hypotheses": [
+      {
+        "id": "OC1",
+        "name": "Exact Universal-Cover (su(2) ~= so(3), Lie dim=12, rank=4) SU2_ch4 vs SO3_ch4 Witnessed Element-Accuracy Crossover",
+        "formula": "[(ho_acc(SU2_ch4) - ho_acc(SO3_ch4))_{2T}] - [(ho_acc(SU2_ch4) - ho_acc(SO3_ch4))_{S_4}] on witnessed",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "OC2",
+        "name": "2T Spinor Sign-Given-Coset (LT-116 Center Symmetry Obstruction: SO(3) kills z -> +I)",
+        "formula": "sgc(SU2_ch4, 2T) - sgc(SO3_ch4, 2T) on witnessed",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "OC3",
+        "name": "S_4 Bosonic Arm (SO3_ch4 > SU2_ch4 Witnessed Held-Out Accuracy \u2014 Proving Full Double Dissociation)",
+        "formula": "ho_acc(SO3_ch4, S_4) - ho_acc(SU2_ch4, S_4) on witnessed",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "OC4",
+        "name": "Positive vs Abelian Width-Matched Control: SO4_ch4 vs U1_ch8 Mean Witnessed Accuracy Across Both 2T & S_4",
+        "formula": "0.5*(ho_acc(SO4_ch4, 2T) + ho_acc(SO4_ch4, S_4)) - 0.5*(ho_acc(U1_ch8, 2T) + ho_acc(U1_ch8, S_4)) on witnessed",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      }
+    ]
+  },
+  "secondary_prespecified_analyses": [
+    "1-orient secondary-stratum (k=12, ZERO two-orientation NC witnesses) replications of OC1, OC2, OC3, and OC4",
+    "2T element-accuracy arm contrast SU2_ch4 - SO3_ch4 (witnessed & 1-orient) complementing OC3 for full element-accuracy crossover",
+    "2T central-quotient A_4 coset accuracy and z-partner error rate contrasts (SU2_ch4 vs SO3_ch4, witnessed & 1-orient)",
+    "Positive control SO4_ch4 vs obstructed arms (SO3_ch4 on 2T; SU2_ch4 on S_4) and vs U1_ch8 on each group separately",
+    "Obstructed-arm vs abelian comparisons (SU2_ch4 vs U1_ch8 on S_4; SO3_ch4 vs U1_ch8 on 2T)",
+    "Training-accuracy and generalization-gap (train_acc - ho_acc) crossovers for OC1 on witnessed & 1-orient",
+    "Joint same-channel faithful homomorphism lift crossover (2T: opt<0.25 & z_trace<-0.5; S_4: opt<0.25 & v4_dev>0.5) and 2T A_4 quotient homomorphism detection (SO3_ch4 vs SU2_ch4)",
+    "1-orient commutation collapse (rev_z_anti on 2T; rev_nc on S_4) and C1 feedforward antipodality diagnostics",
+    "Full arm x group x stratum cap-hit (per 100 sweeps) and evaluation-residual breakdown vs EVAL_TOL",
+    "Separately reported random_24 non-Latin leak detectors vs 1/24 = 0.041667 (explicitly split OUT of substantive BH-FDR)",
+    "Init and adapted real-batch EP gradchecks (BOTH ideal and finite_beta_prod) on BOTH 2T and S_4 across all 4 arms"
+  ]
+}
