@@ -1,0 +1,272 @@
+{
+  "schema_version": "frobenius_schur_control_prereg_v1",
+  "locked_at_utc": "2026-11-26T04:34:51Z",
+  "library_versions": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.64.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "code_and_dev_sha256": {
+    "fs_group_tasks.py": "613e68ef7ad4cda88d3c8dd4dec443e77b0852e328749940428f5b269e09d08d",
+    "ep_fs_engine.py": "ccaec026585ba6c11c249ea265ed57630ff0a54d38468a1417400945093d3d6a",
+    "dev_sweep_fs.py": "92f62f8d2b66e85f73c026daee7bcd42f04c4b6e30fb6fb0a74269bb16379e91",
+    "run_fs_falsifier.py": "af1d4e6d8d40de3b49f1881ca977554fc6f8fe1abcae129e627b71820c103dec",
+    "dev_sweep_fs.json": "e3404f44ef7e0c322461cdb05242a0705138e2736a5771b3b7efd56b481c5e32"
+  },
+  "dev_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "fresh_seeds": [
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355
+  ],
+  "n_fresh_seeds": 15,
+  "arms": [
+    "SU2_ch4__R_lin",
+    "SO4_ch2__R_lin",
+    "U1_ch4",
+    "SU2_ch8__R_lin",
+    "SO4_ch4__R_lin"
+  ],
+  "relaxation_protocol": {
+    "prod_beta": 0.01,
+    "prod_tol": 1e-06,
+    "prod_free_steps": 2500,
+    "prod_nudge_steps": 2500,
+    "eval_tol": 1e-06,
+    "eval_max_steps": 3000,
+    "gram_normalization": {
+      "R": {
+        "SU2": 4.0,
+        "SO4": 1.0,
+        "U1": 1.0
+      },
+      "W": {
+        "R_lin": 1.0,
+        "U1_lin": 1.0
+      },
+      "U": "1.0 identically"
+    }
+  },
+  "split_design": {
+    "Dic3_and_D6": "Order 12 (Z={0,3}, G/Z ~= D3, [G,G]={0,2,4}, 0 z-anti pairs; even k required by Hall-Paige theorem for Dic3): 1 witnessed split (k=4, 48 held-out / 96 train, 24/36 NC held out, 12 NC pairs witnessed in both orientations, cxc=2) + 1 1-orient split (k=6, 72 held-out / 72 train, ALL 36/36 NC held out in 1 orientation, cxc=4) per seed.",
+    "Q16_and_D8": "Order 16 (Z={0,4}, G/Z ~= D4, [G,G]={0,2,4,6}, 24 unordered z-anti pairs gh=z(hg)): 1 witnessed split (k=4, 64 held-out / 192 train, 40/72 NC = 12 z-anti + 28 non-z NC held out, cxc=2) + 1 1-orient split (k=7, 112 held-out / 144 train, ALL 72/72 NC = 24 z-anti + 48 non-z NC held out in 1 orientation, cxc=4) per seed.",
+    "random_12": "1 balanced k=4 (48 held-out / 96 train) random 12x12 table per seed (leak detector, chance = 1/12 = 0.08333).",
+    "random_16": "1 balanced k=4 (64 held-out / 192 train) random 16x16 table per seed (leak detector, chance = 1/16 = 0.06250)."
+  },
+  "frozen_arms_by_order": {
+    "12": {
+      "SU2_ch4__R_lin": {
+        "arm": "SU2_ch4__R_lin",
+        "order": 12,
+        "transport": "SU2",
+        "n_ch": 4,
+        "readout": "R_lin",
+        "sweeps": 700,
+        "beta": 0.01,
+        "neg_scale": 0.22,
+        "lr_W": 0.22,
+        "lr_op": 6.5,
+        "wd_W": 0.035,
+        "temp": 0.1
+      },
+      "SO4_ch2__R_lin": {
+        "arm": "SO4_ch2__R_lin",
+        "order": 12,
+        "transport": "SO4",
+        "n_ch": 2,
+        "readout": "R_lin",
+        "sweeps": 700,
+        "beta": 0.01,
+        "neg_scale": 0.22,
+        "lr_W": 0.35,
+        "lr_op": 7.5,
+        "wd_W": 0.02,
+        "temp": 0.1
+      },
+      "U1_ch4": {
+        "arm": "U1_ch4",
+        "order": 12,
+        "transport": "U1",
+        "n_ch": 4,
+        "readout": "U1_lin",
+        "sweeps": 700,
+        "beta": 0.01,
+        "neg_scale": 0.22,
+        "lr_W": 0.18,
+        "lr_op": 5.0,
+        "wd_W": 0.05,
+        "temp": 0.1
+      },
+      "SU2_ch8__R_lin": {
+        "arm": "SU2_ch8__R_lin",
+        "order": 12,
+        "transport": "SU2",
+        "n_ch": 8,
+        "readout": "R_lin",
+        "sweeps": 700,
+        "beta": 0.01,
+        "neg_scale": 0.22,
+        "lr_W": 0.35,
+        "lr_op": 7.5,
+        "wd_W": 0.02,
+        "temp": 0.1
+      },
+      "SO4_ch4__R_lin": {
+        "arm": "SO4_ch4__R_lin",
+        "order": 12,
+        "transport": "SO4",
+        "n_ch": 4,
+        "readout": "R_lin",
+        "sweeps": 700,
+        "beta": 0.01,
+        "neg_scale": 0.22,
+        "lr_W": 0.22,
+        "lr_op": 6.5,
+        "wd_W": 0.035,
+        "temp": 0.1
+      }
+    },
+    "16": {
+      "SU2_ch4__R_lin": {
+        "arm": "SU2_ch4__R_lin",
+        "order": 16,
+        "transport": "SU2",
+        "n_ch": 4,
+        "readout": "R_lin",
+        "sweeps": 850,
+        "beta": 0.01,
+        "neg_scale": 0.16,
+        "lr_W": 0.12,
+        "lr_op": 8.5,
+        "wd_W": 0.065,
+        "temp": 0.1
+      },
+      "SO4_ch2__R_lin": {
+        "arm": "SO4_ch2__R_lin",
+        "order": 16,
+        "transport": "SO4",
+        "n_ch": 2,
+        "readout": "R_lin",
+        "sweeps": 850,
+        "beta": 0.01,
+        "neg_scale": 0.16,
+        "lr_W": 0.12,
+        "lr_op": 8.5,
+        "wd_W": 0.065,
+        "temp": 0.1
+      },
+      "U1_ch4": {
+        "arm": "U1_ch4",
+        "order": 16,
+        "transport": "U1",
+        "n_ch": 4,
+        "readout": "U1_lin",
+        "sweeps": 850,
+        "beta": 0.01,
+        "neg_scale": 0.16,
+        "lr_W": 0.35,
+        "lr_op": 2.0,
+        "wd_W": 0.015,
+        "temp": 0.1
+      },
+      "SU2_ch8__R_lin": {
+        "arm": "SU2_ch8__R_lin",
+        "order": 16,
+        "transport": "SU2",
+        "n_ch": 8,
+        "readout": "R_lin",
+        "sweeps": 850,
+        "beta": 0.01,
+        "neg_scale": 0.16,
+        "lr_W": 0.35,
+        "lr_op": 7.5,
+        "wd_W": 0.02,
+        "temp": 0.1
+      },
+      "SO4_ch4__R_lin": {
+        "arm": "SO4_ch4__R_lin",
+        "order": 16,
+        "transport": "SO4",
+        "n_ch": 4,
+        "readout": "R_lin",
+        "sweeps": 850,
+        "beta": 0.01,
+        "neg_scale": 0.16,
+        "lr_W": 0.35,
+        "lr_op": 7.5,
+        "wd_W": 0.02,
+        "temp": 0.1
+      }
+    }
+  },
+  "primary_inference": {
+    "unit_of_analysis": "n=15 independent fresh seeds (341-355); ZERO pseudo-replicated item-level CIs",
+    "confidence_intervals": "Seed-level Student-t 95% CI (df=14) plus median and IQR",
+    "primary_test": "Exact TWO-SIDED tie-corrected signed-rank permutation test with round(12) rational tie-rounding (primary p); scipy exact Wilcoxon also logged",
+    "multiplicity_control": "Holm-Bonferroni across the 4 pre-declared primary contrasts (FS1-FS4) at family-wise alpha=0.05 (strictly two-sided)",
+    "preregistered_verdict_rule": "Frobenius-Schur hypothesis CONFIRMED AT BOTH ORDERS if FS1, FS2, FS3, and FS4 ALL reject at Holm alpha=0.05 in the predicted positive direction (SU2 > SO4 on FS=-1 groups Dic3/Q16 relative to FS=+1 groups D6/D8, and SO4 > SU2 on Q16 1-orient z-anti comm_rate); PARTIAL SUPPORT if a proper subset of FS1-FS4 rejects in the predicted direction; FALSIFIED if zero of FS1-FS4 reject in the predicted direction (or if any rejects significantly in the opposite direction).",
+    "primary_hypotheses": [
+      {
+        "id": "FS1",
+        "name": "Order-12 (Dic3 vs D6) Rank-4 Element-Accuracy Crossover (witnessed split, 0 z-anti pairs)",
+        "formula": "[(ho_acc(SU2_ch4) - ho_acc(SO4_ch2))_Dic3] - [(ho_acc(SU2_ch4) - ho_acc(SO4_ch2))_D6] on witnessed",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "FS2",
+        "name": "Order-16 (Q16 vs D8) Rank-4 Element-Accuracy Crossover (witnessed split)",
+        "formula": "[(ho_acc(SU2_ch4) - ho_acc(SO4_ch2))_Q16] - [(ho_acc(SU2_ch4) - ho_acc(SO4_ch2))_D8] on witnessed",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "FS3",
+        "name": "Order-16 (Q16 vs D8) Rank-4 sign|coset Crossover (witnessed split, exact d395 R3 generalization)",
+        "formula": "[(sgc(SU2_ch4) - sgc(SO4_ch2))_Q16] - [(sgc(SU2_ch4) - sgc(SO4_ch2))_D8] on witnessed",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "FS4",
+        "name": "Order-16 Q16 1-Orient z-Anti-Commuting Swapped-Order Collapse (SO4_ch2 - SU2_ch4)",
+        "formula": "z_anti_comm_pred_rate(SO4_ch2) - z_anti_comm_pred_rate(SU2_ch4) on 1-orient Q16",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      }
+    ]
+  },
+  "secondary_prespecified_analyses": [
+    "Rank-8 matched (SU2_ch8 vs SO4_ch4) replications of FS1-FS4 (both arms have D_T2 >= 16, eliminating N=16 linear readout bottleneck)",
+    "Width-matched (SU2_ch4 vs SO4_ch4, identical D_T2=16, W=512) replications of FS1-FS4",
+    "Order-12 (Dic3 vs D6) witnessed sign|coset crossovers at Rank-4, Rank-8, and Width-matched",
+    "FS4 swapped-label companion (z_anti_swapped_label_rate) and all-NC comm_pred_rate on Q16 1-orient and Dic3 1-orient",
+    "Abelian U1_ch4 vs SU2_ch4 crossovers (Order 12, Order 16, Q16 1-orient z-anti collapse)",
+    "Individual group arm contrasts (Dic3, D6, Q16, D8 separately) and center x center block flips on 1-orient splits",
+    "C1 feedforward M(R(h))U(g) and clamped-output (o==0) b_{o=0} antipodality across all 5 arms and 4 groups",
+    "Exact z-partner exclusion counts and confusion matrices across all 5 arms x 4 groups x 2 strata",
+    "Gauge-invariant homomorphism residuals and center traces Tr(R_hat(z))/4",
+    "Separately reported leak detectors (random_12, random_16; explicitly split OUT of substantive BH-FDR family)",
+    "Init and trained real-train-batch EP gradchecks across all 5 arms and both orders (N=12, N=16)"
+  ]
+}

@@ -1,0 +1,14 @@
+PASS [lock_verification]: all 5 locked code/dev files match PREREG_LOCK.json and results_fs.json bit-for-bit via external shasum -a 256
+PASS [timestamp_order]: asserted locked_at_utc (2026-11-26T04:34:51Z) <= started_at_utc (2026-11-26T04:34:59Z) <= finished_at_utc (2026-11-26T05:30:49Z)
+PASS [part1_bit_repro]: d395 replay exact_matches = 240/240 (max_abs_diff = 0.0e+00)
+PASS [primary_reconcile]: all 4 primary hypotheses (FS1-FS4) rebuilt from raw_runs and matched to results_fs.json bit-for-bit (exact tie-perm round(12) + Holm)
+PASS [markdown_table_lint]: 0 errors across all tables in REPORT.md
+PASS [overclaim_guard]: 0 of 13 retired/overclaimed phrases present outside the single attributed lock quote
+PASS [primary_disk_reconcile]: all 4/4 primary FS1-FS4 rows verified on disk
+PASS [round2_extract_reconcile]: verified on disk all 3 post-hoc FS4-D8 rows, 6 train/gen-gap value rows, 40 per-channel homomorphism rows, and 50 cap/eval rows
+PASS [secondary_bh_reconcile]: all 28 substantive secondary BH rows verified on disk
+PASS [gradcheck_reconcile]: all 50 gradcheck rows verified against post-hoc threshold (cos>=0.999, rel<=0.05)
+PASS [sha256_reconcile]: all 13 external shasum -a 256 digests present in REPORT.md
+PASS [extract_disk_hash]: audit_round2_extract.json sha256 = 1bdb8f8bdfef76f10916e18ae7f7e6a13fa886719cc0bc017c4f728421cff3eb (66586 bytes)
+PASS [report_disk_hash]: REPORT.md sha256 = 52a1c020d97f6ab3470e476b5faec71d50ea20a343b3a7c252a632e234740ae9 (68649 chars)
+ALL CHECKS PASSED (EXIT=0)
