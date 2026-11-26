@@ -1,0 +1,201 @@
+{
+  "schema_version": "nonabelian_rank_control_prereg_v1",
+  "locked_at_utc": "2026-11-25T23:31:39Z",
+  "library_versions": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.64.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "code_and_dev_sha256": {
+    "group_tasks.py": "20f31183fa27f5dfcc64448ad10907edb6009f41198b73a9f46bf59ad52f758c",
+    "ep_rank_control.py": "8914c00390d6bf3da578d60e0c1461d807b07415c98fdca2c6f0a2ead6e5f0cf",
+    "dev_sweep.py": "f6c1ed9632606ef5540636433e9c94f200d71a9a907a30950a7fc57435b042d5",
+    "run_rank_control.py": "f508f533562254fc2a19b5393ebb41af94700fbf761f6b6ce4b67b400c0274c7",
+    "dev_sweep.json": "b2a0fd6e17e5cd5529cc23e24dc53e04651453300d77fe46352f4feb433dfafd"
+  },
+  "dev_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "fresh_seeds": [
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340
+  ],
+  "n_fresh_seeds": 15,
+  "arms": [
+    "SU2_ch4__R_lin",
+    "SO4_ch2__R_lin",
+    "U1_ch4",
+    "SU2_ch8__R_lin",
+    "SO4_ch4__R_lin",
+    "U1_ch8"
+  ],
+  "relaxation_protocol": {
+    "prod_beta": 0.01,
+    "prod_tol": 1e-06,
+    "prod_free_steps": 2500,
+    "prod_nudge_steps": 2500,
+    "eval_tol": 1e-06,
+    "eval_max_steps": 3000,
+    "gram_normalization": {
+      "R": {
+        "SU2": 4.0,
+        "SO4": 1.0,
+        "U1": 1.0
+      },
+      "W": {
+        "R_lin": 1.0,
+        "U1_lin": 1.0
+      },
+      "U": "1.0 identically (direct R^4 / S^3 coordinates)"
+    }
+  },
+  "split_design": {
+    "Q8": "4 splits/seed = EXACTLY 2 balanced 8-pair (rev_nc=8, center_x_center=2) + 2 balanced 12-pair (rev_nc=12, center_x_center=4)",
+    "D4": "4 splits/seed = EXACTLY 2 balanced 8-pair (rev_nc=8, center_x_center=2) + 2 balanced 12-pair (rev_nc=12, center_x_center=4)",
+    "Z4xZ2": "2 balanced 48/16 splits/seed (Abelian control, rev_nc=0)",
+    "random_table": "2 independent balanced 48/16 splits/seed (leak detector, chance=0.125)"
+  },
+  "frozen_arms": {
+    "SU2_ch4__R_lin": {
+      "arm": "SU2_ch4__R_lin",
+      "transport": "SU2",
+      "n_ch": 4,
+      "readout": "R_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.12,
+      "lr_op": 3.2,
+      "wd_W": 0.075,
+      "temp": 0.1,
+      "neg_scale": 0.35
+    },
+    "SO4_ch2__R_lin": {
+      "arm": "SO4_ch2__R_lin",
+      "transport": "SO4",
+      "n_ch": 2,
+      "readout": "R_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.18,
+      "lr_op": 1.2,
+      "wd_W": 0.04,
+      "temp": 0.1,
+      "neg_scale": 0.35
+    },
+    "U1_ch4": {
+      "arm": "U1_ch4",
+      "transport": "U1",
+      "n_ch": 4,
+      "readout": "U1_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.07,
+      "lr_op": 2.6,
+      "wd_W": 0.135,
+      "temp": 0.1,
+      "neg_scale": 0.35
+    },
+    "SU2_ch8__R_lin": {
+      "arm": "SU2_ch8__R_lin",
+      "transport": "SU2",
+      "n_ch": 8,
+      "readout": "R_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.15,
+      "lr_op": 2.2,
+      "wd_W": 0.055,
+      "temp": 0.12,
+      "neg_scale": 0.35
+    },
+    "SO4_ch4__R_lin": {
+      "arm": "SO4_ch4__R_lin",
+      "transport": "SO4",
+      "n_ch": 4,
+      "readout": "R_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.06,
+      "lr_op": 6.4,
+      "wd_W": 0.12,
+      "temp": 0.1,
+      "neg_scale": 0.35
+    },
+    "U1_ch8": {
+      "arm": "U1_ch8",
+      "transport": "U1",
+      "n_ch": 8,
+      "readout": "U1_lin",
+      "sweeps": 600,
+      "beta": 0.01,
+      "lr_W": 0.09,
+      "lr_op": 2.1,
+      "wd_W": 0.11,
+      "temp": 0.1,
+      "neg_scale": 0.35
+    }
+  },
+  "primary_inference": {
+    "unit_of_analysis": "n=15 independent fresh seed means (seeds 326-340); ZERO pseudo-replicated item-level CIs",
+    "confidence_intervals": "Seed-level Student-t 95% CI (df=14) ONLY in primary reporting (median and IQR also logged)",
+    "primary_test": "Exact TWO-SIDED paired Wilcoxon signed-rank test + exact tie-corrected permutation test on n=15 independent fresh seeds",
+    "multiplicity_control": "Holm-Bonferroni across the 4 pre-declared primary contrasts (R1-R4) at family-wise alpha=0.05 (strictly two-sided)",
+    "r3_seed_metric_definition": "For each fresh seed s, seed-level 8-pair sign|coset = (sum ho_correct over the two 8-pair splits) / (sum ho_coset_correct over the two 8-pair splits), evaluated over all seeds with positive coset denominator in both arms (expected n=15/15).",
+    "primary_hypotheses": [
+      {
+        "id": "R1",
+        "name": "Rank-4 Geometry Contrast on 12-pair Q8 swapped-order collapse (SO4_ch2 vs SU2_ch4, matched rank=4 & R-dim=12)",
+        "formula": "comm_rate(SO4_ch2__R_lin) - comm_rate(SU2_ch4__R_lin) on 12-pair Q8",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "R2",
+        "name": "Rank-8 Geometry Contrast on 12-pair Q8 swapped-order collapse (SO4_ch4 vs SU2_ch8, matched rank=8 & R-dim=24)",
+        "formula": "comm_rate(SO4_ch4__R_lin) - comm_rate(SU2_ch8__R_lin) on 12-pair Q8",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "R3",
+        "name": "Rank-4 Geometry Crossover on 8-pair sign|coset, Q8 vs D4 (SU2_ch4 vs SO4_ch2, matched rank=4 & R-dim=12)",
+        "formula": "[(SU2_ch4__R_lin - SO4_ch2__R_lin)_Q8] - [(SU2_ch4__R_lin - SO4_ch2__R_lin)_D4] on 8-pair sign|coset",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "R4",
+        "name": "Pure Rank Effect within SU(2) on 12-pair Q8 swapped-order collapse (SU2_ch8 vs SU2_ch4)",
+        "formula": "comm_rate(SU2_ch8__R_lin) - comm_rate(SU2_ch4__R_lin) on 12-pair Q8",
+        "primary_sidedness": "two-sided"
+      }
+    ]
+  },
+  "secondary_prespecified_analyses": [
+    "Pure rank effect within SO(4) (SO4_ch4 vs SO4_ch2) and within U(1) (U1_ch8 vs U1_ch4) on 12-pair Q8 comm_rate, element acc, coset acc, and 8-pair sign|coset",
+    "Rank-8 Geometry Crossover on 8-pair sign|coset (SU2_ch8 vs SO4_ch4, Q8 vs D4)",
+    "Arm decompositions of R3 (8-pair sign|coset on Q8 and D4 separately) and overall element-accuracy crossovers (matching d392 P4 form)",
+    "Full element / coset / sign|coset / center-block flip decomposition across all 6 arms x 3 strata x 2 groups",
+    "Opus antipodality diagnostic: hidden-state b(g,h) vs b(h,g) and mouth-state o(g,h) vs o(h,g) cosines across all 6 arms",
+    "Gauge-invariant homomorphism residuals, commutator norms, and center traces across all 6 arms",
+    "Deterministic Latin-square and row/col memorizer baselines verified against exact stored 64-bit split masks",
+    "Abelian Z4xZ2 control and Random 8x8 leak detector (2 splits/seed) across all 6 arms",
+    "Init AND real-48-pair-batch trained EP gradchecks (sw200 & sw600 on 12-pair Q8, sw600 on 12-pair D4) across ALL 6 arms reporting both cos and rel_err"
+  ]
+}

@@ -1,0 +1,13 @@
+PASS [lock_verification]: all 5 locked files match PREREG_LOCK.json and results.json bit-for-bit via external shasum -a 256
+PASS [primary_reconciliation]: R1-R4 reconciled from raw_runs -> summary -> seed_diffs -> mean, SD, median, IQR, t95-CI, exact Wilcoxon W/p, round(12) tie-corrected perm p, both Holm step-downs, and R2==1-R4 identity (< 1e-12)
+PASS [markdown_table_lint]: 15 markdown tables linted with 0 column-count or separator errors
+PASS [primary_table_reconcile]: R1-R4 rows (mean, SD, median, IQR, t95-CI, signs, tie-perm) verified against results.json
+PASS [decomp_36_reconcile]: all 36/36 element/coset/sign-given-coset/NC-partition/center-flip rows reconciled against disk REPORT.md
+PASS [z_partner_36_reconcile]: all 36/36 z-partner exclusion rows reconciled against confusion_matrices
+PASS [state_cosine_24_reconcile]: all 24/24 b(g,h)/o(g,h) readout-coupled rows reconciled against disk REPORT.md
+PASS [substantive_bh28_reconcile]: all 28/28 substantive secondary contrasts (leak detectors split out) reconciled
+PASS [gradcheck_reconcile]: all 36 gradcheck rows (cos + rel_err) verified on disk
+PASS [overclaim_guard]: zero retracted/banned headline, lock, gradcheck, or antipodality phrases in REPORT.md
+PASS [sha256_reconcile]: 8 external shasum -a 256 digests present in REPORT.md; the 5 locked code/dev digests match PREREG_LOCK.json
+PASS [report_disk_hash]: REPORT.md sha256 (hashlib) = c7e0685cadd283ed7951f6e76fb5057c170ad7a5b118f16ad6f64908eb6207bc (57061 chars)
+ALL CHECKS PASSED (EXIT=0)
