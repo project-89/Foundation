@@ -1,0 +1,193 @@
+{
+  "experiment": "d403_v1_pair_consistency",
+  "track": "Wave 4 Track 4B: Pair-Level Plaquette-Flatness Compositional Consistency (M1) + Local Cluster-Routed Multi-Readout (M2)",
+  "locked_utc": "2026-11-26T17:50:19Z",
+  "fresh_seeds": [
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285
+  ],
+  "n_fresh_seeds": 15,
+  "disjoint_from_prior_studies": {
+    "d393_fresh_seeds": "221-240",
+    "d398_fresh_seeds": "241-260",
+    "d401_fresh_seeds": "261-270",
+    "d403_fresh_seeds": "271-285"
+  },
+  "fresh_peeking_hits_at_lock_time": 0,
+  "runs_dir_listing_at_lock_time": [
+    "d403_dev_s101.json",
+    "n4_v1.json"
+  ],
+  "pre_stream_max_slots": 32,
+  "uncapped_max_slots": 4096,
+  "v1_core_tree_sha256": "792dbbc88011c6610f98845a5b84db19cf8f5f0cc830240247aa04f354156d7d",
+  "v1_core_max_mtime_utc": "2026-11-26T15:52:39Z",
+  "foundation_lean_integrate2_head": "12e1fb544f565b57dac39b457bf78bc2e23fc0e2",
+  "foundation_lean_integrate2_status_short": "",
+  "v1_organism_status_short": "",
+  "d1244_config_provenance": {
+    "path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_life_101.json",
+    "sha256": "d65970e1c51a814769e51cd240094d34ee5e425d858756dd704c5455556dfcba",
+    "mtime_utc": "2026-11-13T12:08:51Z"
+  },
+  "n4_v1_sha256": "a7fe3a0bb0c7a0334eef2efdce1d34c4b49c7f4ad3c6972214b199af1441f186",
+  "env_overrides": {
+    "ORGANISM_SPARSE": "0",
+    "ORGANISM_NOISE_THREAD": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  },
+  "script_sha256": {
+    "pair_consistency_organ.py": "261e31de21a9163d4a13cbd9c5ed7bee674a28287c85161ec664004387c143a1",
+    "run_d403.py": "5dd334b65c445af37ebd7c328109bb3829b3545aba90cad21bc5645b7f5e925c",
+    "lock_prereg.py": "96b9991fe5e293ac113d2fcdf8cc989e91a90a48628996e2bde475f12340439d",
+    "generate_report.py": "b56d5a9e45e1db29696f74f13dc6f62c5edf1766e1eada9265b873cec1a026e6"
+  },
+  "arm_configs": {
+    "baseline_single": {
+      "op_n_ch": 1,
+      "op_n_out": 1,
+      "op_max_slots": 32,
+      "op_half_bar": 0.52,
+      "op_min_overlap": 10,
+      "op_min_partner_count": 8,
+      "op_lr_op": 0.35,
+      "op_lr_W": 0.06,
+      "op_wd_W": 0.16,
+      "op_neg_scale": 0.0,
+      "op_beta": 0.05,
+      "op_key_rate": 0.02,
+      "op_dt": 0.11,
+      "op_relax_steps": 250,
+      "op_ep_steps": 250,
+      "op_relax_tol": 1e-06,
+      "op_J_mouth": 1.6,
+      "op_J_floor": 0.0,
+      "op_arb_mode": "full_local",
+      "op_tau_v1": 0.56,
+      "op_s_v1": 0.035,
+      "op_tau_op": 0.15,
+      "op_s_op": 0.05,
+      "op_mat_target": 40.0,
+      "op_tau_sep": 0.0,
+      "op_s_sep": 0.12,
+      "op_mouth_beta": 6.0,
+      "op_boltz_gamma": 0.5,
+      "op_lr_c": 0.5,
+      "op_freeze_weights": false,
+      "op_freeze_Wc": false,
+      "op_pair_ema_alpha": 0.15,
+      "op_pair_mat_target": 10.0,
+      "op_tau_comp": 0.65,
+      "op_s_comp": 0.08,
+      "op_router_mode": "per_slot",
+      "op_comp_gate_mode": "none",
+      "op_plasticity_gate_mode": "none",
+      "op_readout_mode": "single"
+    },
+    "pair_consistency_multi": {
+      "op_n_ch": 1,
+      "op_n_out": 1,
+      "op_max_slots": 32,
+      "op_half_bar": 0.52,
+      "op_min_overlap": 10,
+      "op_min_partner_count": 8,
+      "op_lr_op": 0.35,
+      "op_lr_W": 0.06,
+      "op_wd_W": 0.16,
+      "op_neg_scale": 0.0,
+      "op_beta": 0.05,
+      "op_key_rate": 0.02,
+      "op_dt": 0.11,
+      "op_relax_steps": 250,
+      "op_ep_steps": 250,
+      "op_relax_tol": 1e-06,
+      "op_J_mouth": 1.6,
+      "op_J_floor": 0.0,
+      "op_arb_mode": "full_local",
+      "op_tau_v1": 0.56,
+      "op_s_v1": 0.035,
+      "op_tau_op": 0.15,
+      "op_s_op": 0.05,
+      "op_mat_target": 40.0,
+      "op_tau_sep": 0.0,
+      "op_s_sep": 0.12,
+      "op_mouth_beta": 6.0,
+      "op_boltz_gamma": 0.5,
+      "op_lr_c": 0.5,
+      "op_freeze_weights": false,
+      "op_freeze_Wc": false,
+      "op_pair_ema_alpha": 0.15,
+      "op_pair_mat_target": 10.0,
+      "op_tau_comp": 0.65,
+      "op_s_comp": 0.08,
+      "op_router_mode": "plaquette_core",
+      "op_comp_gate_mode": "plaquette_flatness",
+      "op_plasticity_gate_mode": "none",
+      "op_readout_mode": "cluster_multi"
+    }
+  },
+  "holm_family": {
+    "m": 5,
+    "alpha_fwer": 0.05,
+    "members": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+    ],
+    "conjunction_rule": "Intersection-Union Test (IUT): for multi-component endpoints, endpoint p = max(component p-values), which is level-alpha valid without inflating FWER."
+  },
+  "preregistered_endpoints": {
+    "P1_Wc_freeze_causal_proof": {
+      "description": "Common-base forked on Base A (baseline_single post-G2, n=15 fresh seeds 271-285): freezing (W, c_a) during Set-A-Hard training (Fork A2) yields strictly higher post-Set-A-Hard G2 test accuracy than unfrozen (W, c_a) (Fork A1) (1-sided exact-integer x144 paired Wilcoxon, p_holm < 0.05) AND preserves |mean(G2_post - G2_pre)| <= 0.05.",
+      "integer_scale": 144,
+      "max_abs_frozen_g2_delta": 0.05,
+      "alpha_holm": 0.05
+    },
+    "P2_multi_readout_coexistence": {
+      "description": "Local cluster-routed multi-readout (M2, zero task IDs) on n=15 fresh seeds 271-285: (P2a) Fork B1 (pair_consistency_multi) achieves strictly better G2 retention (G2_post_SetA - G2_pre) than baseline_single Fork A1 (1-sided x144 Wilcoxon) AND mean delta >= -0.05; AND (P2b) Fork B2 achieves strictly better G2 retention after training a second distinct compositional Z4-permuted block G2_B_perm (G2_post_G2B - G2_pre) than baseline_single Fork A3 (1-sided x144 Wilcoxon), while G2_B_perm generalizes above chance (mean >= 0.40) in its own locally allocated bank. IUT p_P2 = max(p_P2a, p_P2b), requiring p_holm < 0.05.",
+      "integer_scale": 144,
+      "min_g2_delta_after_setA": -0.05,
+      "min_g2b_perm_mean": 0.4,
+      "alpha_holm": 0.05
+    },
+    "P3_64rep_exposure_invariant_s9_protection": {
+      "description": "Uncapped (max_slots=4096, 0 saturation hits) 256-cue x 64-rep S9 stream on n=15 fresh seeds 271-285: (P3a) pair_consistency_multi (Fork B3) produces strictly fewer 64-rep std false triggers than baseline_single (Fork A4) (1-sided exact-integer Wilcoxon) AND pooled 64-rep trigger rate < 0.002; AND (P3b) Fork B3 achieves strictly better 64-rep adversarial G2 retention (G2_post_64adv - G2_pre) than Fork A4 (1-sided x144 Wilcoxon) AND |mean(G2_post_64adv - G2_pre)| <= 0.05. IUT p_P3 = max(p_P3a, p_P3b), requiring p_holm < 0.05.",
+      "trigger_rate_ceiling_64": 0.002,
+      "max_abs_64adv_g2_delta": 0.05,
+      "alpha_holm": 0.05
+    },
+    "P4_U5_and_U5b_non_compositional_rejection_vs_G2": {
+      "description": "On n=15 fresh seeds 271-285 at 64 reps/cue: (P4a) pair_consistency_multi (Fork B4) achieves strictly fewer U5 (3x3 6-cycle) held-out flips than baseline_single (Fork A5) (1-sided exact-integer Wilcoxon) AND pooled U5 flip rate < 0.05; (P4b) Fork B4 achieves strictly fewer U5b (7-edge frustrated-plaquette 3x3) held-out flips than Fork A5 (1-sided exact-integer Wilcoxon) AND pooled U5b flip rate < 0.10; AND (P4c) pair_consistency_multi simultaneously passes G2 held-out generalization strictly above 0.25 chance (1-sided x144 Wilcoxon vs 0.25) with mean G2_pre >= 0.55. IUT p_P4 = max(p_P4a, p_P4b, p_P4c), requiring p_holm < 0.05.",
+      "max_u5_pooled_flip_rate": 0.05,
+      "max_u5b_pooled_flip_rate": 0.1,
+      "min_g2_pre_mean": 0.55,
+      "alpha_holm": 0.05
+    },
+    "P5_non_vacuous_live_v1_setA_hard_retention": {
+      "description": "Common-base forked on Base B post-Set-A-Hard under live_v1_adv (512 real v1 learn_from_reward trials, n=15 fresh seeds 271-285): non-vacuity verified (v1 digest changed 15/15 AND Set-A-Hard eval triggers > 0 on 15/15 seeds), pair_consistency_multi achieves strictly higher Set-A-Hard coupled accuracy than the common-base fixed_J16_no_comp fork (1-sided x144 Wilcoxon, p_holm < 0.05) AND maintains zero degradation relative to v1 alone (mean(coupled - op_off) >= -0.01).",
+      "integer_scale": 144,
+      "min_coupled_minus_off_gap": -0.01,
+      "alpha_holm": 0.05
+    }
+  },
+  "note_on_scientific_honesty": "All 4 scripts, configs, d1244 hash, v1-core tree hash, N4 bit-identity, Bank-0/1 gradchecks, and P1-P5 endpoints with exact Holm-Bonferroni FWER control are SHA-256 locked BEFORE executing any fresh seed 271-285. Every number and verdict is computed mechanically from disk."
+}
