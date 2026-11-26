@@ -402,4 +402,6 @@ import Foundation.Rung0_Substrate.CoherenceLandscapeCurvature
 import Foundation.Rung0_Substrate.GramWarpedMetric
 import Foundation.Rung0_Substrate.FiberBundleBaseRouting
 import Foundation.Rung0_Substrate.UnifiedManifoldChain
+import Foundation.Rung0_Substrate.CouplingLaplacianPlatonic
+import Foundation.Rung0_Substrate.UniversalCouplingManifold
 import Foundation.FrozenRootFlags
