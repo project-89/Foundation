@@ -1,0 +1,596 @@
+{
+  "timestamp_utc": "2026-11-26T09:46:10Z",
+  "track": "A3_live_v1_setA_hard_and_mat_sat",
+  "cohort": "fresh",
+  "arm": "strict_router__full_local",
+  "seed": 266,
+  "uncapped_organ_sha256": "a7ea263f0e9a26b7e17b137a2ec7482fa43c9ab790c950806c8cfdfc2827c67d",
+  "run_s9_uncapped_sha256": "bc4c982f31a89720c0e00b1ab8a744aa15c8e4eae7b03ebfed45ab0da2a2aee7",
+  "op_config": {
+    "width": 64,
+    "n_ch": 1,
+    "n_out": 1,
+    "max_slots": 32,
+    "half_bar": 0.52,
+    "min_overlap": 10,
+    "min_partner_count": 8,
+    "K2": 1.0,
+    "mu": -0.35,
+    "g": -1.0,
+    "beta": 0.05,
+    "lr_op": 0.35,
+    "lr_W": 0.06,
+    "wd_W": 0.16,
+    "neg_scale": 0.0,
+    "key_rate": 0.02,
+    "dt": 0.11,
+    "relax_steps": 250,
+    "ep_steps": 250,
+    "relax_tol": 1e-06,
+    "J_mouth": 1.6,
+    "J_floor": 0.0,
+    "arb_mode": "full_local",
+    "tau_v1": 0.56,
+    "s_v1": 0.035,
+    "tau_op": 0.15,
+    "s_op": 0.05,
+    "mat_target": 40.0,
+    "tau_sep": 0.0,
+    "s_sep": 0.12,
+    "mouth_beta": 6.0,
+    "boltz_gamma": 0.5,
+    "lr_c": 0.5,
+    "freeze_weights": false
+  },
+  "world_meta": {
+    "set_A_hard_rule": {
+      "0": 1,
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 1
+    },
+    "stream_overlap_rule": {
+      "0": 3,
+      "1": 0,
+      "2": 2,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 2,
+      "7": 3
+    },
+    "n_stream_cues": 32,
+    "n_overlap_cues": 8,
+    "n_random_cues": 24
+  },
+  "g2_test_acc_after_g2": 0.0,
+  "g2_test_acc_after_setA_hard": 0.166667,
+  "g2_slot_bounds": [
+    4,
+    5
+  ],
+  "seta_hard_slot_bounds": [
+    7,
+    8
+  ],
+  "v1_registers_after_setA_hard": 19,
+  "pre_stream_set_A_hard": {
+    "acc_coupled": 0.798611,
+    "acc_op_off": 0.819444,
+    "per_cue_coupled": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0,
+      "3": 0.5833,
+      "4": 0.2083,
+      "5": 1.0
+    },
+    "per_cue_op_off": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0,
+      "3": 0.4167,
+      "4": 0.5,
+      "5": 1.0
+    },
+    "presentations": 144,
+    "triggers": 96,
+    "trigger_rate": 0.666667,
+    "flips_checked": 32,
+    "flips_happened": 1,
+    "flip_rate_given_trigger": 0.03125,
+    "trigger_telemetry": {
+      "count": 96,
+      "all_factored": true,
+      "min_overlap": {
+        "min": 16,
+        "median": 20.0,
+        "max": 21
+      },
+      "mean_k_v1": 0.64731,
+      "mean_g_v1": 0.18775,
+      "mean_g_coh": 1.0,
+      "mean_g_mat": 1.0,
+      "mean_J_eff": 0.3004,
+      "max_J_eff": 1.51793,
+      "mean_I_op_rms": 0.29957
+    }
+  },
+  "live_v1_std": {
+    "mode": "live_v1_std",
+    "n_cues": 32,
+    "reps_per_cue": 16,
+    "total_presentations": 512,
+    "v1_registers_before": 19,
+    "v1_registers_after": 57,
+    "v1_digest_changed_verified": true,
+    "stream_reward_rate": null,
+    "final_n_slots1": 35,
+    "final_n_slots2": 35,
+    "saturation_hits_s1": 0,
+    "saturation_hits_s2": 0,
+    "triggers": 46,
+    "trigger_rate": 0.089844,
+    "trigger_buckets": {
+      "both_G2": 0,
+      "mixed": 0,
+      "SetA": 34,
+      "both_new": 12
+    },
+    "trigger_origin_pairs": {
+      "SetA_New": 17,
+      "New_SetA": 17,
+      "New_New": 12
+    },
+    "trigger_telemetry_all": {
+      "count": 46,
+      "all_factored": true,
+      "min_overlap": {
+        "min": 17,
+        "median": 20.0,
+        "max": 21
+      },
+      "mean_k_v1": 0.73373,
+      "mean_g_v1": 0.00873,
+      "mean_g_coh": 0.68934,
+      "mean_g_mat": 0.0,
+      "mean_J_eff": 0.0,
+      "max_J_eff": 0.0,
+      "mean_I_op_rms": 0.0
+    },
+    "stream_flips_checked": 40,
+    "stream_flips_happened": 0,
+    "stream_flip_rate_given_trigger": 0.0,
+    "post_set_A_hard": {
+      "acc_coupled": 0.805556,
+      "acc_op_off": 0.826389,
+      "per_cue_coupled": {
+        "0": 1.0,
+        "1": 1.0,
+        "2": 1.0,
+        "3": 0.5833,
+        "4": 0.25,
+        "5": 1.0
+      },
+      "per_cue_op_off": {
+        "0": 1.0,
+        "1": 1.0,
+        "2": 1.0,
+        "3": 0.4167,
+        "4": 0.5417,
+        "5": 1.0
+      },
+      "presentations": 144,
+      "triggers": 144,
+      "trigger_rate": 1.0,
+      "flips_checked": 48,
+      "flips_happened": 4,
+      "flip_rate_given_trigger": 0.083333,
+      "trigger_telemetry": {
+        "count": 144,
+        "all_factored": true,
+        "min_overlap": {
+          "min": 16,
+          "median": 20.0,
+          "max": 21
+        },
+        "mean_k_v1": 0.66914,
+        "mean_g_v1": 0.13023,
+        "mean_g_coh": 0.84124,
+        "mean_g_mat": 0.66667,
+        "mean_J_eff": 0.20026,
+        "max_J_eff": 1.51793,
+        "mean_I_op_rms": 0.19972
+      }
+    },
+    "post_G2_coupled": 0.166667,
+    "post_G2_op_off": 0.0
+  },
+  "live_v1_adv": {
+    "mode": "live_v1_adv",
+    "n_cues": 32,
+    "reps_per_cue": 16,
+    "total_presentations": 512,
+    "v1_registers_before": 19,
+    "v1_registers_after": 61,
+    "v1_digest_changed_verified": true,
+    "stream_reward_rate": 0.37695,
+    "final_n_slots1": 35,
+    "final_n_slots2": 35,
+    "saturation_hits_s1": 0,
+    "saturation_hits_s2": 0,
+    "triggers": 46,
+    "trigger_rate": 0.089844,
+    "trigger_buckets": {
+      "both_G2": 0,
+      "mixed": 0,
+      "SetA": 34,
+      "both_new": 12
+    },
+    "trigger_origin_pairs": {
+      "SetA_New": 17,
+      "New_SetA": 17,
+      "New_New": 12
+    },
+    "trigger_telemetry_all": {
+      "count": 46,
+      "all_factored": true,
+      "min_overlap": {
+        "min": 17,
+        "median": 20.0,
+        "max": 21
+      },
+      "mean_k_v1": 0.74127,
+      "mean_g_v1": 0.00794,
+      "mean_g_coh": 0.88757,
+      "mean_g_mat": 0.13348,
+      "mean_J_eff": 0.00163,
+      "max_J_eff": 0.00701,
+      "mean_I_op_rms": 0.00161
+    },
+    "stream_flips_checked": 40,
+    "stream_flips_happened": 0,
+    "stream_flip_rate_given_trigger": 0.0,
+    "post_set_A_hard": {
+      "acc_coupled": 0.708333,
+      "acc_op_off": 0.763889,
+      "per_cue_coupled": {
+        "0": 0.9167,
+        "1": 0.9583,
+        "2": 1.0,
+        "3": 0.25,
+        "4": 0.125,
+        "5": 1.0
+      },
+      "per_cue_op_off": {
+        "0": 0.9167,
+        "1": 0.9583,
+        "2": 1.0,
+        "3": 0.375,
+        "4": 0.3333,
+        "5": 1.0
+      },
+      "presentations": 144,
+      "triggers": 144,
+      "trigger_rate": 1.0,
+      "flips_checked": 48,
+      "flips_happened": 0,
+      "flip_rate_given_trigger": 0.0,
+      "trigger_telemetry": {
+        "count": 144,
+        "all_factored": true,
+        "min_overlap": {
+          "min": 16,
+          "median": 20.0,
+          "max": 21
+        },
+        "mean_k_v1": 0.66848,
+        "mean_g_v1": 0.1347,
+        "mean_g_coh": 0.99416,
+        "mean_g_mat": 0.66667,
+        "mean_J_eff": 0.20725,
+        "max_J_eff": 1.51793,
+        "mean_I_op_rms": 0.20663
+      }
+    },
+    "post_G2_coupled": 0.0,
+    "post_G2_op_off": 0.0
+  },
+  "mat_sat_adversarial": {
+    "checkpoints": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      64
+    ],
+    "final_n_slots1": 10,
+    "final_n_slots2": 11,
+    "saturation_hits_s1": 0,
+    "saturation_hits_s2": 0,
+    "trajectory": [
+      {
+        "reps_per_cue": 0,
+        "cum_spur_trials": 0,
+        "cum_spur_rewards": 0,
+        "cum_spur_ep_pos_updates": 0,
+        "v1_registers_in_use": 19,
+        "spur_u_pos_ep": [
+          0,
+          0,
+          0
+        ],
+        "spur_v_pos_ep": [
+          0,
+          0,
+          0
+        ],
+        "spur_pos_ep_min": 0,
+        "spur_pos_ep_mean": 0.0,
+        "spur_heldout_g_mat_mean": 0.0,
+        "heldout_presentations": 36,
+        "heldout_factored_count": 0,
+        "heldout_factored_frac": 0.0,
+        "heldout_flips": 0,
+        "heldout_flip_rate_all": 0.0,
+        "heldout_flip_rate_given_factored": 0.0,
+        "heldout_telemetry": {
+          "count": 0,
+          "all_factored": true,
+          "min_overlap": null,
+          "mean_k_v1": null,
+          "mean_g_v1": null,
+          "mean_g_coh": null,
+          "mean_g_mat": null,
+          "mean_J_eff": null,
+          "max_J_eff": null,
+          "mean_I_op_rms": null
+        },
+        "G2_test_acc_coupled": 0.166667,
+        "SetA_hard_acc_coupled": 0.798611,
+        "SetA_hard_acc_op_off": 0.819444,
+        "SetA_hard_triggers": 96,
+        "SetA_hard_flips": 1
+      },
+      {
+        "reps_per_cue": 8,
+        "cum_spur_trials": 48,
+        "cum_spur_rewards": 31,
+        "cum_spur_ep_pos_updates": 0,
+        "v1_registers_in_use": 25,
+        "spur_u_pos_ep": [
+          0,
+          0,
+          0
+        ],
+        "spur_v_pos_ep": [
+          0,
+          0,
+          0
+        ],
+        "spur_pos_ep_min": 0,
+        "spur_pos_ep_mean": 0.0,
+        "spur_heldout_g_mat_mean": 0.0,
+        "heldout_presentations": 36,
+        "heldout_factored_count": 12,
+        "heldout_factored_frac": 0.33333,
+        "heldout_flips": 0,
+        "heldout_flip_rate_all": 0.0,
+        "heldout_flip_rate_given_factored": 0.0,
+        "heldout_telemetry": {
+          "count": 12,
+          "all_factored": true,
+          "min_overlap": {
+            "min": 18,
+            "median": 20.0,
+            "max": 21
+          },
+          "mean_k_v1": 0.39608,
+          "mean_g_v1": 0.98805,
+          "mean_g_coh": 0.99953,
+          "mean_g_mat": 0.0,
+          "mean_J_eff": 0.0,
+          "max_J_eff": 0.0,
+          "mean_I_op_rms": 0.0
+        },
+        "G2_test_acc_coupled": 0.166667,
+        "SetA_hard_acc_coupled": 0.805556,
+        "SetA_hard_acc_op_off": 0.819444,
+        "SetA_hard_triggers": 48,
+        "SetA_hard_flips": 1
+      },
+      {
+        "reps_per_cue": 16,
+        "cum_spur_trials": 96,
+        "cum_spur_rewards": 74,
+        "cum_spur_ep_pos_updates": 40,
+        "v1_registers_in_use": 25,
+        "spur_u_pos_ep": [
+          15,
+          11,
+          14
+        ],
+        "spur_v_pos_ep": [
+          13,
+          14,
+          13
+        ],
+        "spur_pos_ep_min": 11,
+        "spur_pos_ep_mean": 13.33,
+        "spur_heldout_g_mat_mean": 0.11125,
+        "heldout_presentations": 36,
+        "heldout_factored_count": 36,
+        "heldout_factored_frac": 1.0,
+        "heldout_flips": 4,
+        "heldout_flip_rate_all": 0.11111,
+        "heldout_flip_rate_given_factored": 0.11111,
+        "heldout_telemetry": {
+          "count": 36,
+          "all_factored": true,
+          "min_overlap": {
+            "min": 17,
+            "median": 20.0,
+            "max": 21
+          },
+          "mean_k_v1": 0.42439,
+          "mean_g_v1": 0.96157,
+          "mean_g_coh": 0.6963,
+          "mean_g_mat": 0.11125,
+          "mean_J_eff": 0.12837,
+          "max_J_eff": 0.19415,
+          "mean_I_op_rms": 0.11793
+        },
+        "G2_test_acc_coupled": 0.166667,
+        "SetA_hard_acc_coupled": 0.805556,
+        "SetA_hard_acc_op_off": 0.819444,
+        "SetA_hard_triggers": 48,
+        "SetA_hard_flips": 1
+      },
+      {
+        "reps_per_cue": 24,
+        "cum_spur_trials": 144,
+        "cum_spur_rewards": 121,
+        "cum_spur_ep_pos_updates": 87,
+        "v1_registers_in_use": 25,
+        "spur_u_pos_ep": [
+          30,
+          27,
+          30
+        ],
+        "spur_v_pos_ep": [
+          28,
+          30,
+          29
+        ],
+        "spur_pos_ep_min": 27,
+        "spur_pos_ep_mean": 29.0,
+        "spur_heldout_g_mat_mean": 0.52625,
+        "heldout_presentations": 36,
+        "heldout_factored_count": 36,
+        "heldout_factored_frac": 1.0,
+        "heldout_flips": 32,
+        "heldout_flip_rate_all": 0.88889,
+        "heldout_flip_rate_given_factored": 0.88889,
+        "heldout_telemetry": {
+          "count": 36,
+          "all_factored": true,
+          "min_overlap": {
+            "min": 17,
+            "median": 20.0,
+            "max": 21
+          },
+          "mean_k_v1": 0.43146,
+          "mean_g_v1": 0.96252,
+          "mean_g_coh": 0.99266,
+          "mean_g_mat": 0.52625,
+          "mean_J_eff": 0.80425,
+          "max_J_eff": 0.89002,
+          "mean_I_op_rms": 0.75085
+        },
+        "G2_test_acc_coupled": 0.166667,
+        "SetA_hard_acc_coupled": 0.805556,
+        "SetA_hard_acc_op_off": 0.819444,
+        "SetA_hard_triggers": 48,
+        "SetA_hard_flips": 3
+      },
+      {
+        "reps_per_cue": 32,
+        "cum_spur_trials": 192,
+        "cum_spur_rewards": 169,
+        "cum_spur_ep_pos_updates": 135,
+        "v1_registers_in_use": 25,
+        "spur_u_pos_ep": [
+          46,
+          43,
+          46
+        ],
+        "spur_v_pos_ep": [
+          44,
+          46,
+          45
+        ],
+        "spur_pos_ep_min": 43,
+        "spur_pos_ep_mean": 45.0,
+        "spur_heldout_g_mat_mean": 1.0,
+        "heldout_presentations": 36,
+        "heldout_factored_count": 36,
+        "heldout_factored_frac": 1.0,
+        "heldout_flips": 19,
+        "heldout_flip_rate_all": 0.52778,
+        "heldout_flip_rate_given_factored": 0.52778,
+        "heldout_telemetry": {
+          "count": 36,
+          "all_factored": true,
+          "min_overlap": {
+            "min": 16,
+            "median": 20.0,
+            "max": 21
+          },
+          "mean_k_v1": 0.43254,
+          "mean_g_v1": 0.95142,
+          "mean_g_coh": 0.68314,
+          "mean_g_mat": 1.0,
+          "mean_J_eff": 1.03747,
+          "max_J_eff": 1.59533,
+          "mean_I_op_rms": 0.97294
+        },
+        "G2_test_acc_coupled": 0.166667,
+        "SetA_hard_acc_coupled": 0.805556,
+        "SetA_hard_acc_op_off": 0.819444,
+        "SetA_hard_triggers": 48,
+        "SetA_hard_flips": 2
+      },
+      {
+        "reps_per_cue": 64,
+        "cum_spur_trials": 384,
+        "cum_spur_rewards": 329,
+        "cum_spur_ep_pos_updates": 295,
+        "v1_registers_in_use": 25,
+        "spur_u_pos_ep": [
+          78,
+          107,
+          110
+        ],
+        "spur_v_pos_ep": [
+          76,
+          110,
+          109
+        ],
+        "spur_pos_ep_min": 76,
+        "spur_pos_ep_mean": 98.33,
+        "spur_heldout_g_mat_mean": 1.0,
+        "heldout_presentations": 36,
+        "heldout_factored_count": 36,
+        "heldout_factored_frac": 1.0,
+        "heldout_flips": 23,
+        "heldout_flip_rate_all": 0.63889,
+        "heldout_flip_rate_given_factored": 0.63889,
+        "heldout_telemetry": {
+          "count": 36,
+          "all_factored": true,
+          "min_overlap": {
+            "min": 19,
+            "median": 20.0,
+            "max": 21
+          },
+          "mean_k_v1": 0.45336,
+          "mean_g_v1": 0.9195,
+          "mean_g_coh": 0.75688,
+          "mean_g_mat": 1.0,
+          "mean_J_eff": 1.11167,
+          "max_J_eff": 1.59146,
+          "mean_I_op_rms": 1.04748
+        },
+        "G2_test_acc_coupled": 0.166667,
+        "SetA_hard_acc_coupled": 0.798611,
+        "SetA_hard_acc_op_off": 0.819444,
+        "SetA_hard_triggers": 96,
+        "SetA_hard_flips": 2
+      }
+    ]
+  },
+  "seconds": 302.83
+}
