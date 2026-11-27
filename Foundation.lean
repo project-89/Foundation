@@ -398,4 +398,6 @@ import Foundation.Rung0_Substrate.HopfBellObstruction
 import Foundation.Rung0_Substrate.DicyclicDihedralObstruction
 import Foundation.Rung0_Substrate.FrobeniusSchurObstruction
 import Foundation.Rung0_Substrate.BinaryTetrahedralObstruction
+import Foundation.Rung0_Substrate.MultiHopCompositionObstruction
+import Foundation.Rung0_Substrate.WorkingContextDelayedCredit
 import Foundation.FrozenRootFlags
