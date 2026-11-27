@@ -1,0 +1,14 @@
+PASS [lock_verification]: full PREREG_LOCK.json dict equals results_jcontrols['prereg_lock'] and all 5 locked code/dev files match bit-for-bit via hashlib.sha256
+PASS [round1_pinned_digests]: PREREG_LOCK.json (3146b33fe0c3d4c22d50db6e6c222ec06441b7698e07659249e923c03c39f79e) and results_jcontrols.json (1020ad2e91aa66cf249b25cb69b876fde2950db7c25025eff17365a20ab9e3e6) verified bit-identical
+PASS [timestamp_order]: locked_at_utc (2026-11-27T04:03:47Z) <= start_utc (2026-11-27T04:03:50Z) <= finish_utc (2026-11-27T05:23:19Z); sys.flags.optimize=0
+PASS [algebra_reverify]: E_+, E_-, 2T, S_4, and non-group quasigroup_24 (table_sha256=480f5f99d4fda479... matched stored, nonid_assoc=0.0485, quad_fail=0.9515) verified via explicit _require checks
+PASS [primary_reconcile]: all 4 primary hypotheses (J1-J4) rebuilt from raw_runs and matched to results_jcontrols.json bit-for-bit (exact tie-perm decimal rounding to 12 places + Holm)
+PASS [markdown_table_lint]: 0 errors across all tables in REPORT.md
+PASS [primary_disk_reconcile]: all 4/4 primary J1-J4 rows verified on disk
+PASS [secondary_bh_by_reconcile]: all 29 secondary BH + BY rows verified on disk
+PASS [gradcheck_reconcile]: all 48 gradcheck rows verified on disk
+PASS [sha256_reconcile]: all 9 hashlib SHA-256 digests present in REPORT.md
+PASS [extract_disk_hash]: audit_extract.json sha256 = f04d991a1a49b1d0853f7ac5dd9e64e5790560f97160c2a777fb03488fc25ed6 (272065 bytes)
+PASS [report_disk_hash]: REPORT.md sha256 = 1bdeb85347cc42b26159e782ec88ad68f0fec58267ca8ac7218aeaca3cf24102 (46740 chars)
+PASS [determinism]: generate_report.py python3 vs python3 -O: REPORT.md (python3=1bdeb85347cc42b26159e782ec88ad68f0fec58267ca8ac7218aeaca3cf24102, python3-O=1bdeb85347cc42b26159e782ec88ad68f0fec58267ca8ac7218aeaca3cf24102), audit_extract.json (python3=f04d991a1a49b1d0853f7ac5dd9e64e5790560f97160c2a777fb03488fc25ed6, python3-O=f04d991a1a49b1d0853f7ac5dd9e64e5790560f97160c2a777fb03488fc25ed6) -> MATCH=YES
+ALL CHECKS PASSED (EXIT=0)

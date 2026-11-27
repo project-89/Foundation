@@ -1,0 +1,272 @@
+{
+  "schema_version": "d408_journal_controls_prereg_v1",
+  "locked_at_utc": "2026-11-27T04:03:47Z",
+  "sys_flags_optimize": 0,
+  "library_versions": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.64.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "code_and_dev_sha256": {
+    "jcontrols_tasks.py": "e6bb7d326f9fe57e7575d2f21d697052061c201af7991bdcbc7723fc046e67bb",
+    "jcontrols_engine.py": "4ebfaced7ede011ed94875340fcd9d1f81e01ebce743b250be47b9708840f9a1",
+    "dev_sweep_jcontrols.py": "1293b4b31601d8c774343e0a983f666c86fcd8a6c5b29d7e08a7d1c592f2164b",
+    "run_jcontrols.py": "eb30c2f8df7f121f589a6996559248cf9094d6721a38b96359b012ba125ed025",
+    "dev_sweep_jcontrols.json": "73ab1e481021f1b6d0dae1937070353dea9ad438aeb5d01afc3f7d3c1b43564e"
+  },
+  "dev_seeds": [
+    101,
+    102
+  ],
+  "fresh_seeds": [
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415
+  ],
+  "n_fresh_seeds": 15,
+  "es32_arms": [
+    "SU2_ch4",
+    "U2_ch4",
+    "SO4_ch4"
+  ],
+  "oct24_arms": [
+    "SU2_ch4",
+    "SO3pad1_ch4",
+    "SO4_ch4"
+  ],
+  "gradcheck_thresholds": {
+    "min_cosine": 0.9999,
+    "max_rel_err": 0.015
+  },
+  "relaxation_protocol": {
+    "prod_beta": 0.004,
+    "prod_tol": 5e-07,
+    "prod_free_steps": 4000,
+    "prod_nudge_steps": 4000,
+    "eval_tol": 5e-07,
+    "eval_max_steps": 4000,
+    "gram_normalization": {
+      "R": {
+        "SU2": 4.0,
+        "U2": 2.0,
+        "SO3pad1": 1.0,
+        "SO4": 1.0
+      },
+      "W": 1.0,
+      "U": 1.0
+    }
+  },
+  "frozen_hyperparams": {
+    "es32_ep": {
+      "SU2_ch4": {
+        "arm": "SU2_ch4",
+        "mode": "ep",
+        "order": 32,
+        "transport": "SU2",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 0.38,
+        "lr_op": 16.0,
+        "wd_W": 0.018
+      },
+      "U2_ch4": {
+        "arm": "U2_ch4",
+        "mode": "ep",
+        "order": 32,
+        "transport": "U2",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 0.32,
+        "lr_op": 12.0,
+        "wd_W": 0.014
+      },
+      "SO4_ch4": {
+        "arm": "SO4_ch4",
+        "mode": "ep",
+        "order": 32,
+        "transport": "SO4",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 0.38,
+        "lr_op": 16.0,
+        "wd_W": 0.018
+      }
+    },
+    "oct24_ep": {
+      "SU2_ch4": {
+        "arm": "SU2_ch4",
+        "mode": "ep",
+        "order": 24,
+        "transport": "SU2",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 0.38,
+        "lr_op": 16.0,
+        "wd_W": 0.018
+      },
+      "SO3pad1_ch4": {
+        "arm": "SO3pad1_ch4",
+        "mode": "ep",
+        "order": 24,
+        "transport": "SO3pad1",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 0.5,
+        "lr_op": 14.0,
+        "wd_W": 0.016
+      },
+      "SO4_ch4": {
+        "arm": "SO4_ch4",
+        "mode": "ep",
+        "order": 24,
+        "transport": "SO4",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 0.32,
+        "lr_op": 12.0,
+        "wd_W": 0.014
+      }
+    },
+    "es32_ff": {
+      "SU2_ch4": {
+        "arm": "SU2_ch4",
+        "mode": "ff",
+        "order": 32,
+        "transport": "SU2",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 1.2,
+        "lr_op": 24.0,
+        "wd_W": 0.045
+      },
+      "U2_ch4": {
+        "arm": "U2_ch4",
+        "mode": "ff",
+        "order": 32,
+        "transport": "U2",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 1.2,
+        "lr_op": 24.0,
+        "wd_W": 0.045
+      },
+      "SO4_ch4": {
+        "arm": "SO4_ch4",
+        "mode": "ff",
+        "order": 32,
+        "transport": "SO4",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 1.8,
+        "lr_op": 36.0,
+        "wd_W": 0.065
+      }
+    },
+    "oct24_ff": {
+      "SU2_ch4": {
+        "arm": "SU2_ch4",
+        "mode": "ff",
+        "order": 24,
+        "transport": "SU2",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 1.8,
+        "lr_op": 36.0,
+        "wd_W": 0.065
+      },
+      "SO3pad1_ch4": {
+        "arm": "SO3pad1_ch4",
+        "mode": "ff",
+        "order": 24,
+        "transport": "SO3pad1",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 1.2,
+        "lr_op": 24.0,
+        "wd_W": 0.045
+      },
+      "SO4_ch4": {
+        "arm": "SO4_ch4",
+        "mode": "ff",
+        "order": 24,
+        "transport": "SO4",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 1.2,
+        "lr_op": 24.0,
+        "wd_W": 0.045
+      }
+    }
+  },
+  "primary_inference": {
+    "unit_of_analysis": "n=15 independent fresh seeds (401-415); ZERO pseudo-replicated item-level CIs",
+    "confidence_intervals": "Seed-level Student-t 95% CI (df=14) AND paired bootstrap 95% percentile CI (10,000 resamples, fixed seed) plus median and IQR",
+    "primary_test": "Exact TWO-SIDED tie-corrected signed-rank permutation test with round(12) rational tie-rounding (primary p); scipy exact Wilcoxon also logged",
+    "multiplicity_control": "Holm-Bonferroni across the 4 pre-declared primary journal-control contrasts (J1-J4) at family-wise alpha=0.05 (strictly two-sided)",
+    "preregistered_verdict_rule": "Evaluates four independent PRR referee controls (J1-J4) under Holm-Bonferroni alpha=0.05 (two-sided): J1 tests whether H-type SU(2) shifts more strongly toward E_- (relative to E_+) than C-type U(2) at matched non-embeddability (nested SU(2) subset U(2)); J2 tests whether the covering-group SU(2) vs SO(3)+1 crossover on 2T vs S_4 holds at EXACT matched state width (D=16, W=384, 960 params); J3 tests whether group structure (SO4 on 2T/S_4) strongly outperforms a verified non-group order-24 Latin loop (quasigroup_24); J4 tests whether exact feedforward bilinear Riemannian-GD (zero iterative EP relaxation) reproduces the width-matched SU(2) vs SO(3)+1 2T/S_4 crossover. Report exact Holm rejection status of each control individually (J1, J2, J3, J4) without pooling distinct scientific questions.",
+    "primary_hypotheses": [
+      {
+        "id": "J1",
+        "name": "Prospective Dyson Commutant Test at Matched Non-Embeddability: SU2_ch4 (H) vs U2_ch4 (C) on E_- vs E_+ (EP)",
+        "formula": "[(ho(SU2_ch4) - ho(U2_ch4))_{E_-}] - [(ho(SU2_ch4) - ho(U2_ch4))_{E_+}] on EP witnessed",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "J2",
+        "name": "Exact Width- & Param-Matched (D=16, W=384, 960 params) SU2_ch4 vs SO3pad1_ch4 Crossover on 2T vs S_4 (EP)",
+        "formula": "[(ho(SU2_ch4) - ho(SO3pad1_ch4))_{2T}] - [(ho(SU2_ch4) - ho(SO3pad1_ch4))_{S_4}] on EP witnessed",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "J3",
+        "name": "Group Structure vs Verified Non-Group Order-24 Latin Loop (quasigroup_24): SO4_ch4 on mean(2T, S_4) - quasigroup_24 (EP)",
+        "formula": "0.5*(ho(SO4_ch4, 2T) + ho(SO4_ch4, S_4)) - ho(SO4_ch4, quasigroup_24) on EP k=9",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "J4",
+        "name": "Feedforward Bilinear Riemannian-GD Ablation (Zero EP Relaxation): SU2_ch4 vs SO3pad1_ch4 Crossover on 2T vs S_4 (FF)",
+        "formula": "[(ho(SU2_ch4) - ho(SO3pad1_ch4))_{2T}] - [(ho(SU2_ch4) - ho(SO3pad1_ch4))_{S_4}] on FF witnessed",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      }
+    ]
+  },
+  "secondary_prespecified_analyses": [
+    "J1 nested chain contrasts: EP SU2 vs SO4 and U2 vs SO4 on E_- vs E_+, plus within-arm E_- - E_+ for SU2, U2, SO4",
+    "M7 cell-level pair-type stratification (Q8_nc, D4_nc, comm) on E_+ and E_- (testing H_loc vs H_type within & across groups) + per-channel dist(R_hat(g), +-I) on non-central involutions vs order-4 elements",
+    "J2 within-group arms (2T ho, S_4 ho, 2T sgc, 2T held-out & train z-partner rates, 2T A_4 coset accuracy)",
+    "J3 native-arm vs quasigroup_24 contrasts (SU2 on 2T vs Q24; SO3pad1 on S_4 vs Q24) and SO4/Q24 vs chance 1/24",
+    "J4 FF replications of J1 (SU2 vs U2, SU2 vs SO4) and J3 (SO4 group vs Q24), plus direct paired EP - FF comparisons",
+    "Init and adapted real-batch gradchecks (EP ideal + finite_beta_prod; FF ff_exact) across all arms"
+  ]
+}
