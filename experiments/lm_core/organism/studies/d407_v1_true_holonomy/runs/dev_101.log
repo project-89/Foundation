@@ -1,0 +1,10 @@
+[GRADCHECK] bank0 pass=True cos=0.99999570 rel=0.00521 | bank1_shared pass=True cos=0.99999960 zero_leak=True
+=== DEV s=101 (744s) ===
+  G2(M1'+M2'): acc=1.000 H=0.873 g_hol=0.933 settled=[True] ex=True
+  G2+G2B_disj: G2=1.000 G2B=0.000
+  H3 SHARED  : M2' G2 1.000->1.000 SH=0.500 (sh_bks=[1]) | d403 M2 G2 1.000->0.500 SH=0.583
+  U5         : {'flips': '0/36', 'fact': '0/36', 'gc': 0.0, 'H': 0.0, 'can': 0.0, 'phol': 0.0, 'gsep': 0.0, 'G2': 1.0}
+  U5_add6(FN): {'flips': '0/36', 'fact': '0/36', 'gc': 0.0, 'H': 0.0, 'can': 0.0, 'phol': 0.0, 'gsep': 0.0, 'G2': 1.0}
+  U5b (M1')  : {'flips': '0/24', 'fact': '24/24', 'gc': 0.0, 'H': 0.0, 'can': 0.0, 'phol': 0.0, 'gsep': 0.001, 'G2': 1.0} | d403: {'flips': '0/24', 'fact': '24/24', 'gc': 0.008, 'H': 0.0, 'can': 0.0, 'phol': 0.0, 'gsep': 0.001, 'G2': 1.0}
+  U5c (M1')  : {'flips': '0/24', 'fact': '24/24', 'gc': 0.0, 'H': 0.0, 'can': 1.0, 'phol': 0.997, 'gsep': 0.002, 'G2': 1.0} | d403: {'flips': '0/24', 'fact': '24/24', 'gc': 0.087, 'H': 0.0, 'can': 1.0, 'phol': 0.997, 'gsep': 0.002, 'G2': 1.0}
+Done in 745.4s

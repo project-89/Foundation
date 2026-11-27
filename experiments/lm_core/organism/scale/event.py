@@ -130,6 +130,7 @@ class EventOrganism:
     backend: str = "cpu"
     _keys_dev: object = None
     stats: dict = field(default_factory=dict)
+    bank_target: str | None = None
 
     @property
     def H(self):
@@ -186,6 +187,9 @@ def from_organism(org):
         ptr.append(len(cols))
     Q = sub.bank_state.shape[1]
     assert np.array_equal(np.asarray(sub.bank_slot), np.tile(np.arange(R), Q // R)), "tiled bank layout expected"
+    bt = dynamics.BANK_TARGET_NAMES[dynamics.substrate_bank_target(sub)]
+    if bt != "monopole":
+        raise ValueError(f"scale/event.py supports only bank_target='monopole', got {bt!r}")
     eo = EventOrganism(W=W, R=R, P=P, keys=C[f:, :W].copy(), key_weight=np.asarray(body.key_weight, float).copy(),
                        ans_units=ans_units, answers=answers[:, ans_units].copy(), within=within.copy(),
                        ctx_ptr=np.asarray(ptr), ctx_cols=np.asarray(cols, dtype=np.int64),
@@ -194,7 +198,7 @@ def from_organism(org):
                        amp_mean=np.asarray(sub.amp_mean, float).copy(),
                        context_read=np.asarray(sub.context_read, float).copy(), state=sub.state[0].copy(),
                        action_codes=np.asarray(org.action_codes), rng=np.random.default_rng(0),
-                       bank_rng=np.random.default_rng(1))
+                       bank_rng=np.random.default_rng(1), bank_target=bt)
     eo.refresh_gram()
     return eo
 
@@ -228,7 +232,8 @@ def from_organ(organ: K.Organ, ctx_fanin=16, seed=0):
                        ctx_vals=np.asarray(vals, float), bells=organ.bells.copy(),
                        bell_clock=np.zeros(Q, dtype=np.int64), bank_rate=organ.bank_rate.copy(),
                        amp_mean=np.abs(organ.bells) * 0.9, context_read=read, state=state, action_codes=codes,
-                       rng=np.random.default_rng(seed), bank_rng=np.random.default_rng(seed + 1))
+                       rng=np.random.default_rng(seed), bank_rng=np.random.default_rng(seed + 1),
+                       bank_target="monopole")
     eo.refresh_gram()
     return eo
 
@@ -372,6 +377,12 @@ def run(eo, regs, steps, ph: Phase, gains, cue=None, mask=None, target=None, E=N
     n_rec = (steps_before + steps) // record_every - steps_before // record_every if record_every else 0
     records = np.empty((max(n_rec, 1), 1, n_s), dtype=np.complex128)
     tuned = np.zeros(Hs, dtype=np.bool_)
+    if getattr(eo, "bank_target", None) is None:
+        raise AttributeError("scale/event.py requires explicit eo.bank_target (N2: no silent monopole fallback)")
+    bt_name = eo.bank_target
+    bt_code = dynamics.resolve_bank_target(bt_name)
+    if bt_code != dynamics.BANK_TARGET_MONOPOLE:
+        raise ValueError(f"scale/event.py supports only bank_target='monopole', got {bt_name!r}")
     key_weight = eo.key_weight[units].copy() if ph.plasticity > 0.0 else np.ones(1)
     split = dynamics._split_transposed
     a = dict(state=np.ascontiguousarray(eo.state[sim][None, :]), sensory_from_hidden=np.ascontiguousarray(sfh),
@@ -406,7 +417,8 @@ def run(eo, regs, steps, ph: Phase, gains, cue=None, mask=None, target=None, E=N
              mouth_from_mouth_t=np.zeros((2, 1, 1)), answer_columns=ans_cols.astype(np.int64),
              answer_rows=ans_cols.astype(np.int64),
              sensory_from_sensory_t=split(E) if E is not None else np.zeros((2, 1, 1)),
-             use_sensory_from_sensory=E is not None)
+             use_sensory_from_sensory=E is not None,
+             bank_target=bt_code)
     a = {k: v for k, v in a.items() if k in STEPS_PARAMS}
     done, n_recorded = 0, 0
     Qs = bell_ids.size

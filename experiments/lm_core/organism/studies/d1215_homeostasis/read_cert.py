@@ -35,9 +35,11 @@ RT = float(np.sqrt((1.0 - np.sqrt(1.0 - 0.8)) / 2.0))      # the switching ampli
 EVERY = 8
 
 
-def certify(run_json, studies=None, rp=None):
+def certify(run_json, studies=None, rp=None, *, allow_legacy_pickle=False, check_bank_target=True):
     """rp: the depth law's probe module (run_probe.py's own module when called from inside it); otherwise imported
-    from STUDIES/d1213_law (its imports install the vocabulary world)."""
+    from STUDIES/d1213_law (its imports install the vocabulary world).
+    allow_legacy_pickle: False by default (E5); set True ONLY when certifying pre-Part-B archived pickles.
+    check_bank_target: True by default (E2/E5); asserts pickle substrate.bank_target matches run JSON extra."""
     t0 = time.time()
     if rp is None:
         if studies is not None:
@@ -47,12 +49,26 @@ def certify(run_json, studies=None, rp=None):
     r = json.load(open(run_json))
     seed, K, depth, per_combo = int(r["seed"]), int(r["K"]), int(r["depth"]), int(r["per_combo"])
     kappa_rule = (r.get("extra") or {}).get("answer_bound")
+    expected_bt = (r.get("extra") or {}).get("bank_target", "monopole")
     pkl = run_json[:-len(".json")] + ".final.pkl" if run_json.endswith(".json") else run_json + ".final.pkl"
     tz = np.load(run_json + ".trace.npz", allow_pickle=True)
     world, fillers = hw.make_history_world(seed, K, depth, 2, width=64)
     contexts, targets = list(range(K)), list(range(K, K + 2))
     combos = [(c, t) for c in contexts for t in targets]
     ev = pickle.load(open(pkl, "rb"))
+    if "bank_target" not in getattr(ev.substrate, "__dict__", {}):
+        if allow_legacy_pickle:
+            ev.substrate._allow_legacy_bank_target = True
+        else:
+            raise ValueError(
+                f"Pickle {pkl} is missing explicit substrate.bank_target (E5); "
+                "pass allow_legacy_pickle=True only for pre-Part-B archived pickles"
+            )
+    actual_bt = ev.substrate.__dict__.get("bank_target", "monopole")
+    if check_bank_target and actual_bt != expected_bt:
+        raise ValueError(
+            f"bank_target mismatch in read_cert (E2/E5): pickle has {actual_bt!r}, run JSON expects {expected_bt!r}"
+        )
     body = ev.body
     first, R, W = body.first_hidden, body.registers, body.width
     per = (body.n_units - first) // R
@@ -183,11 +199,13 @@ def certify(run_json, studies=None, rp=None):
     P5 = float(np.percentile(P_rec, 5)) if len(P_rec) else float("nan")
     M95 = float(np.percentile(M_rec, 95)) if len(M_rec) else float("nan")
     out = {"run": os.path.basename(run_json), "seed": seed, "depth": depth, "per_combo": per_combo,
+           "bank_target": actual_bt,
            "replay_identical": identical, "target_accuracy_replay": float(np.mean([x[4] for x in rows])),
            "bound": bound, "kappa_filler_max": kappa, "H_filler_key_max": H, "lit_threshold": thr, "r_th": RT,
            "owner_recalls": int(len(P_rec)), "owner_right": float(np.mean(ok_own)) if ok_own else None,
            "share_no_filler_lit": float(1.0 - np.mean(lit_any)) if lit_any else None,
            "share_other_lit_at_end": float(np.mean(other_end)) if other_end else None,
+           "c6_other_lit_at_end_count": int(sum(other_end)),
            "share_certified": float(np.mean(certified)) if len(certified) else None,
            "share_certified_loose": float(np.mean(certified_loose)) if len(certified_loose) else None,
            "min_margin": float(np.min(budget - lhs)) if len(lhs) else None,

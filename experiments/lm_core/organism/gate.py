@@ -96,6 +96,7 @@ from dataclasses import replace
 
 import numpy as np
 
+from . import dynamics
 from .body import random_start_state
 from .organism import Organism
 from .worlds import World1, make_bandit_world, make_chain_world, make_factor_world, similar_world
@@ -123,7 +124,15 @@ def make_organism(config: dict, world: World1, seed: int, tag: int = 0) -> Organ
     """A fresh organism for `world`: the config's Organism arguments, the world's action codes, grown from `seed`.
     `tag` picks the organism's noise stream (Organism: noise from [seed, 202, tag]) so that the several organisms of
     one seed (a native one, a frozen control, a shuffled control) are different individuals with the same couplings."""
-    return Organism(world.action_codes, seed=seed, tag=tag, **{"width": world.width, **config})
+    expected_bt = config.get("bank_target", "monopole")
+    dynamics.enforce_exact_kernel_if_required()
+    org = Organism(world.action_codes, seed=seed, tag=tag, **{"width": world.width, **config})
+    dynamics.enforce_exact_kernel_if_required(org.substrate)
+    if not (org.bank_target == org.substrate.bank_target == expected_bt):
+        raise RuntimeError(
+            f"bank_target mismatch on construction: {org.bank_target!r} vs {org.substrate.bank_target!r} vs {expected_bt!r}"
+        )
+    return org
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -248,6 +257,12 @@ def restart(org: Organism, seed_key) -> Organism:
     it with a fresh dynamical state drawn from `seed_key` (the trajectory is not memory). Returns the new organism;
     the old one is untouched."""
     reborn = pickle.loads(pickle.dumps(org))
+    if "bank_target" not in reborn.substrate.__dict__:
+        raise RuntimeError("restarted substrate missing explicit bank_target (E2/E5)")
+    if not (reborn.bank_target == reborn.substrate.bank_target == org.substrate.bank_target):
+        raise RuntimeError(
+            f"bank_target changed across restart: {reborn.substrate.bank_target!r} vs {org.substrate.bank_target!r}"
+        )
     reborn.substrate.state = random_start_state(np.random.default_rng(seed_key), 1, reborn.body.n_units)
     return reborn
 

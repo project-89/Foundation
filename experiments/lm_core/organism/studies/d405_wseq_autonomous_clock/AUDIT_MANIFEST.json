@@ -1,0 +1,199 @@
+{
+  "study_id": "d405_wseq_autonomous_clock",
+  "audit_round": "round2_final_signoff_r1_r4_applied",
+  "generated_at_utc": "2026-11-26T18:47:21.191472+00:00",
+  "locked_at_utc": "2026-11-26T17:16:33.139549+00:00",
+  "fresh_started_at_utc": "2026-11-26T17:16:48.694312+00:00",
+  "fresh_finished_at_utc": "2026-11-26T18:02:18.034669+00:00",
+  "timestamp_monotonicity_verified": true,
+  "dev_code_sha256_matches_frozen_lock": true,
+  "p2_lock_vs_live_modules_identical": true,
+  "r4_round1_fresh_sha256_check": {
+    "results_fresh_shard_0_of_2.json": {
+      "expected": "f1cffce246a531c0d991f1f8a764ebb5f7355dc83fef521872d4b4ab1bbb067d",
+      "actual": "f1cffce246a531c0d991f1f8a764ebb5f7355dc83fef521872d4b4ab1bbb067d",
+      "match": true
+    },
+    "results_fresh_shard_1_of_2.json": {
+      "expected": "31bc95a7e3f7fc63f89f6edb1d2828232d8244e093ad4b9b5540db28eff17581",
+      "actual": "31bc95a7e3f7fc63f89f6edb1d2828232d8244e093ad4b9b5540db28eff17581",
+      "match": true
+    },
+    "results_fresh.json": {
+      "expected": "62bdf9cddd96b16098a457c0052acd261866649e71eebb11ef945addd5d94318",
+      "actual": "62bdf9cddd96b16098a457c0052acd261866649e71eebb11ef945addd5d94318",
+      "match": true
+    }
+  },
+  "itemized_verification_counts": {
+    "wilcoxon_exact_dp_tests": 22,
+    "wilcoxon_exact_2pow_m_signflip_tests": 22,
+    "wilcoxon_scipy_exact_tie_free_tests": 4,
+    "sign_scipy_binomtest_tests": 22,
+    "holm_family_adjustments": 44,
+    "shard_vs_merged_seed_records": 20,
+    "deterministic_reexecution_runs_verified": 3,
+    "deterministic_reexecution_distinct_seeds_verified": 2,
+    "dev_embedded_code_sha256_verified": true,
+    "r4_fresh_files_round1_sha256_verified": 3,
+    "p2_lock_vs_live_modules_identical": true,
+    "homeostat_ep_dormancy_arms_verified": 10,
+    "homeostat_t2_rollout_dormancy_arms_verified": 6,
+    "lock_and_timestamp_monotonicity_verified": true,
+    "quiet_vs_live_iti_max_dC_separated_verified": true,
+    "markdown_table_lint_errors": 0
+  },
+  "markdown_table_lint_errors": 0,
+  "deterministic_reexecution": {
+    "shard0_seed321_py_vs_shard0": true,
+    "shard0_seed321_pyO_vs_shard0": true,
+    "shard0_seed321_py_vs_pyO": true,
+    "shard1_seed322_py_vs_shard1": true,
+    "runs_verified": 3,
+    "distinct_seeds_verified": [
+      321,
+      322
+    ],
+    "MATCH": "YES"
+  },
+  "max_e2e_dC_quiet_iti_arms": 0.0,
+  "max_e2e_dC_live_iti_arms": 1.4655673491850378e-10,
+  "p1_prior_wseq_seed_scan": {
+    "n_prior_json_files": 27,
+    "n_unique_json_contents": 14,
+    "prior_wseq_seeds_found": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320
+    ],
+    "overlap_with_321_340": []
+  },
+  "p2_live_import_check": {
+    "n_lm_core_loaded": 10,
+    "all_loaded_lm_core_from_integrate2": true,
+    "foundation_organism_byte_identical_map": {
+      "lm_core.organism": true,
+      "lm_core.organism.body": true,
+      "lm_core.organism.dynamics": true,
+      "lm_core.organism.filing": true,
+      "lm_core.organism.keys": true,
+      "lm_core.organism.measurements": true,
+      "lm_core.organism.organism": true,
+      "lm_core.organism.pacemaker": true,
+      "lm_core.organism.substrate": true
+    },
+    "all_organism_byte_identical": true,
+    "repo_head": "12e1fb544f565b57dac39b457bf78bc2e23fc0e2",
+    "git_log_organism_since_lock": "",
+    "git_status_organism_live": "",
+    "loaded_modules": {
+      "lm_core": {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/__init__.py",
+        "sha256": "a49d7db2037ef85a9304be338b00d2ea3ea0d6861b461770570ecbcd1fa48a34"
+      },
+      "lm_core.organism": {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/__init__.py",
+        "sha256": "2f69dabe7c9bd47f19b273667b4a65e0520ffd73b7f513fc0ff192a2b65ed794"
+      },
+      "lm_core.organism.body": {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/body.py",
+        "sha256": "ae0541455bec6f3d2e8f958760b6172baf2c6e7a2b60be1868539ffaeb90ef0e"
+      },
+      "lm_core.organism.dynamics": {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/dynamics.py",
+        "sha256": "dd8b211624f1e8e4b63679350319ffdeb2063e153fb505b2ffa942bdd96485ca"
+      },
+      "lm_core.organism.filing": {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/filing.py",
+        "sha256": "9db799b959fb8c740eca87969b3a60055779ed48ddfe5e87dfd02804abea0f09"
+      },
+      "lm_core.organism.keys": {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/keys.py",
+        "sha256": "d0793fd3ac1e5d033279e0b7fc4c05459afeb642e2b088540649bb863a8b2b12"
+      },
+      "lm_core.organism.measurements": {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/measurements.py",
+        "sha256": "bc9861d364c931fc12120ef2aadb2447f90eb517b36d654558ae752e9ed20743"
+      },
+      "lm_core.organism.organism": {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/organism.py",
+        "sha256": "eb5c0dfbb11e8895d9afb8e4653e29ae79abcfe87bac6d06132282d9f8216b59"
+      },
+      "lm_core.organism.pacemaker": {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/pacemaker.py",
+        "sha256": "b19ed768ba7790518b9ce939e60580764911289fb05c7c923eed0d014426421f"
+      },
+      "lm_core.organism.substrate": {
+        "path": "/Users/parzival/workspace/foundation-lean-integrate2/experiments/lm_core/organism/substrate.py",
+        "sha256": "da5b5746e8f50d43bb70c08dc1795b7c18f0c12dd6258357a1257418e715a8f2"
+      },
+      "run_v2_3": {
+        "path": "/Users/parzival/workspace/foundation-scratch/wseq_autonomous_clock/run_v2_3.py",
+        "sha256": "7d3b2944a456329dd012fd6b69da6b7d8a80897b9001de510127b3a78196f7fa"
+      },
+      "seq_organism_v2_3": {
+        "path": "/Users/parzival/workspace/foundation-scratch/wseq_autonomous_clock/seq_organism_v2_3.py",
+        "sha256": "1b073127a687fbd228ba6c57635979e0dd30d47d6ff6c7a8c256f2571ca2287a"
+      }
+    }
+  },
+  "family_sig_counts": {
+    "A1_clock": "4/6 Holm-sig (4/4 improvement/boundary sig; 0/2 comparator contrasts sig)",
+    "A2_iti": "5/6 Holm-sig (5/5 improvement/boundary sig; 0/1 comparator contrasts sig)",
+    "A3_gen": "2/5 Holm-sig (2/2 improvement/boundary sig; 0/3 comparator contrasts sig)",
+    "A4_clamps": "2/5 Holm-sig (2/2 improvement/boundary sig; 0/3 comparator contrasts sig)"
+  },
+  "artifact_sha256": {
+    "seq_organism_v2_3.py": "1b073127a687fbd228ba6c57635979e0dd30d47d6ff6c7a8c256f2571ca2287a",
+    "run_v2_3.py": "7d3b2944a456329dd012fd6b69da6b7d8a80897b9001de510127b3a78196f7fa",
+    "PREREG_LOCK.json": "a1dcc46fa95658ba481b8028a6b737f2f497a5536a7c1c9eec30883534a7447c",
+    "dev_diag_c2b.py": "7db3b973bd76fb51cbc92eb02a8a222e31d8ab7afc060bdaaed496f1e6613633",
+    "dev_diag_c5_and_clock.py": "0a30b76934ea53d29d73fb6f2891b2e10d76313d584c6964e6e5a7cfc6be9b0f",
+    "dev_test_fhn_homeostat.py": "5bd29ccc65874c384d86e0a62e029f11a29799be9510c59873fed4c60087ff35",
+    "dev_test_homeo_mechanisms.py": "d814577b41295c26b6266c2ec39eed8bf34b8c1ac1ba3316a5064521e1a0bc4f",
+    "dev_test_fhn_v2.py": "d143ac70c6af34e3c133ad546fba7f4feddbd9af48b0626b6c661e7d84c0533a",
+    "dev_test_fhn_arousal.py": "2734be6d1324c3de9cec9fcd455537e8f8a05c8e3c1caaffbf38104c511e0c2b",
+    "results_dev.json": "93b192c1ade81d1f82acd5a57e3d94a291dcd687107a4c8997b252fc39879b26",
+    "results_fresh_shard_0_of_2.json": "f1cffce246a531c0d991f1f8a764ebb5f7355dc83fef521872d4b4ab1bbb067d",
+    "results_fresh_shard_1_of_2.json": "31bc95a7e3f7fc63f89f6edb1d2828232d8244e093ad4b9b5540db28eff17581",
+    "results_fresh.json": "62bdf9cddd96b16098a457c0052acd261866649e71eebb11ef945addd5d94318",
+    "determinism_py.json": "591628f99cc3b702172d356065b4429ee4afcb7d38d85b9bbb8af2b98eb60539",
+    "determinism_pyO.json": "9befe3d292d6b6e59c226ef41cae52c92f405e22a2689be63eae77ab7754d256",
+    "determinism_s322_py.json": "1b587f61caf8352f5dc2166a9a69f0084ce9880435b330b7890fa28d8a8d65c7",
+    "generate_report.py": "6676f59e160cae8b7b7347eaec4b2c1d7a60d75792eab73f0ab6da74124f0c65",
+    "audit_crosscheck_extract.json": "b4f1cca495901789103cb5448622c0046ad68e02d622228e03c9f4a00e10cd7f",
+    "REPORT.md": "d88bdbc34369466bce0dd6a9e8a6dff76e0fc3a70de409f449235400ac86249d"
+  }
+}

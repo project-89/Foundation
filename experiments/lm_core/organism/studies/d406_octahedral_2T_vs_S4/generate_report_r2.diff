@@ -1,0 +1,1003 @@
+--- generate_report_r1_backup.py	2026-11-26 14:50:22
++++ generate_report.py	2026-11-26 15:02:24
+@@ -1,18 +1,18 @@
+ """
+-Programmatic Report Generator, Audit Extractor, & Provenance Reconciliation Auditor
++Programmatic Report Generator, Round-2 Audit Extractor, & Provenance Reconciliation Auditor
+ for Wave 4 Track 4F (`d406_octahedral_2T_vs_S4`):
+-  Matched-Order-24 3-Diamond Double-Group Universal-Cover Falsifier:
+-    `2T ~= SL(2, 3)` (Binary Tetrahedral spinor group, order 24, unique central involution z = -1)
+-    vs `S_4 ~= O` (Octahedral bosonic group, order 24, trivial center, 9 involutions)
+-  across n = 15 brand-new fresh seeds (381-395) and 4 compact Lie-group arms:
++  Matched-Order-24 Double-Cover Universal-Cover Falsifier:
++    `2T ~= SL(2, 3)` (Binary Tetrahedral spinor double cover of A_4, order 24, unique central involution z = -1)
++    vs `S_4 ~= O` (Octahedral rotation group, order 24, trivial center, 9 involutions)
++  across n = 15 fresh seeds (381-395) and 4 compact Lie-group arms:
+     SU2_ch4, SO3_ch4, SO4_ch4, U1_ch8,
+-  plus random_24 non-Latin balanced leak detectors.
++  plus random_24 non-Latin balanced label-leakage detectors.
+ 
+ All numeric tables, statistics, p-values, CIs, sensitivity checks, and reconciliation checks are
+-computed 100% programmatically from the locked artifacts (`dev_sweep_oct24.json`,
++computed programmatically from the locked Round-1 artifacts (`dev_sweep_oct24.json`,
+ `PREREG_LOCK.json`, `results_oct24.json`) and algebraic verification helpers in `oct24_group_tasks.py`.
+-Uses explicit `_require(...)` checks so `python3` and `python3 -O` execute identically and produce
+-byte-identical `REPORT.md`, `audit_extract.json`, and `provenance_check.log`.
++Uses explicit `_require(...)` checks (zero bare `assert` statements) so `python3` and `python3 -O`
++execute identically and produce byte-identical `REPORT.md`, `audit_extract.json`, and `provenance_check.log`.
+ """
+ from __future__ import annotations
+ 
+@@ -44,9 +44,6 @@
+ REPORT_PATH = os.path.join(OUT_ROOT, "REPORT.md")
+ EXTRACT_PATH = os.path.join(OUT_ROOT, "audit_extract.json")
+ PROV_LOG_PATH = os.path.join(OUT_ROOT, "provenance_check.log")
+-
+-GRADCHECK_COS_THRESHOLD = 0.9999
+-GRADCHECK_REL_THRESHOLD = 0.015
+ 
+ 
+ def _require(cond: bool, msg: str) -> None:
+@@ -138,6 +135,9 @@
+     nz = d[d != 0.0]
+     n_pos = int(np.sum(nz > 0))
+     n_neg = int(np.sum(nz < 0))
++    has_abs_ties = bool(len(np.unique(np.abs(d))) < len(d))
++    has_zeros = bool(np.any(d == 0.0))
++    pratt_method = "norm-approx" if (has_abs_ties or has_zeros) else "exact"
+     sign_p = float(stats.binomtest(min(n_pos, n_neg), len(nz), 0.5, alternative="two-sided").pvalue) if len(nz) > 0 else 1.0
+     pratt_p = float(stats.wilcoxon(d, zero_method="pratt", alternative="two-sided").pvalue) if len(nz) > 0 else 1.0
+     if len(d) > 1 and np.std(d, ddof=1) > 0:
+@@ -162,8 +162,8 @@
+     else:
+         seed_desc = ",".join(str(s) for s in worst_seeds)
+     return {
+-        "sign_p": sign_p, "pratt_p": pratt_p, "paired_t_p": t_p,
+-        "loo_worst_p": worst_p, "loo_worst_seeds": seed_desc,
++        "sign_p": sign_p, "pratt_p": pratt_p, "pratt_method": pratt_method,
++        "paired_t_p": t_p, "loo_worst_p": worst_p, "loo_worst_seeds": seed_desc,
+     }
+ 
+ 
+@@ -177,6 +177,17 @@
+     return f"[{ci[0]:.{dec}f}, {ci[1]:.{dec}f}]"
+ 
+ 
++def fmt_prop_ci(ci: list[float] | None, dec: int = 3) -> str:
++    """Format a [0, 1]-bounded proportion Student-t CI; clip to [0, 1] and flag with `*` if unbounded CI overshoots."""
++    if ci is None:
++        return "n/a"
++    lo, hi = float(ci[0]), float(ci[1])
++    clipped = (lo < 0.0) or (hi > 1.0)
++    lo_c = max(0.0, lo)
++    hi_c = min(1.0, hi)
++    return f"[{lo_c:.{dec}f}, {hi_c:.{dec}f}]*" if clipped else f"[{lo:.{dec}f}, {hi:.{dec}f}]"
++
++
+ def fmt_eval_res(x: float, eval_tol: float) -> str:
+     if x < eval_tol:
+         return f"<{eval_tol:.0e}".replace("e-0", "e-")
+@@ -316,7 +327,26 @@
+             "gengap_interaction": gx_st,
+         }
+ 
+-    # 5. JOINT same-channel homomorphism table (16 rows = 2 groups x 2 strata x 4 arms)
++    # 4B. Post-hoc exploratory 1-orient 2T contrasts: SU2_ch4 vs SO4_ch4 (explicitly outside BH-FDR!)
++    posthoc_exploratory = {
++        "posthoc_1or_2T_SU2_vs_SO4_ho": paired_stats_full(
++            vec("2T", "SU2_ch4", "1-orient", lambda r: r["ho_acc"])
++            - vec("2T", "SO4_ch4", "1-orient", lambda r: r["ho_acc"]),
++            seeds,
++        ),
++        "posthoc_1or_2T_SU2_vs_SO4_sgc": paired_stats_full(
++            vec("2T", "SU2_ch4", "1-orient", lambda r: r["ho_sign_given_coset"])
++            - vec("2T", "SO4_ch4", "1-orient", lambda r: r["ho_sign_given_coset"]),
++            seeds,
++        ),
++        "posthoc_1or_2T_SO4_vs_SO3_zpr": paired_stats_full(
++            vec("2T", "SO4_ch4", "1-orient", lambda r: r["ho_z_partner_rate"])
++            - vec("2T", "SO3_ch4", "1-orient", lambda r: r["ho_z_partner_rate"]),
++            seeds,
++        ),
++    }
++
++    # 5. JOINT same-channel homomorphism table (16 rows) INCLUDING qualifying-channel statistics!
+     joint_per_channel_hom = []
+     for g in ("2T", "S_4"):
+         for st in ("witnessed", "1-orient"):
+@@ -328,6 +358,29 @@
+                 n_faithful = sum(1 for r in sub if r["homomorphism"]["has_faithful_lift"])
+                 n_quotient = sum(1 for r in sub if r["homomorphism"]["has_quotient_hom"])
+                 n_nonab_q = sum(1 for r in sub if r["homomorphism"]["has_nonab_quotient_hom"])
++
++                # Qualifying-channel stats (best residual AMONG channels passing each criterion, per qualifying seed)
++                f_opt, f_wit, f_comm = [], [], []
++                q_opt, q_wit, q_comm = [], [], []
++                near_ab_best_seeds = []
++                for r in sub:
++                    chs = r["homomorphism"]["per_channel"]
++                    bch = min(chs, key=lambda c: c["opt_gauge_rel_anti_res"])
++                    if bch["commutator_norm"] < 0.25:
++                        near_ab_best_seeds.append(int(r["seed"]))
++                    fchs = [c for c in chs if c["is_faithful_lift"]]
++                    if fchs:
++                        bf = min(fchs, key=lambda c: c["opt_gauge_rel_anti_res"])
++                        f_opt.append(float(bf["opt_gauge_rel_anti_res"]))
++                        f_wit.append(float(bf["center_trace"] if g == "2T" else bf["v4_dev_norm"]))
++                        f_comm.append(float(bf["commutator_norm"]))
++                    qchs = [c for c in chs if c["is_nonab_quotient_hom"]]
++                    if qchs:
++                        bq = min(qchs, key=lambda c: c["opt_gauge_rel_anti_res"])
++                        q_opt.append(float(bq["opt_gauge_rel_anti_res"]))
++                        q_wit.append(float(bq["center_trace"] if g == "2T" else bq["v4_dev_norm"]))
++                        q_comm.append(float(bq["commutator_norm"]))
++
+                 if g == "2T":
+                     best_wit = float(np.mean([r["homomorphism"]["best_channel_center_trace"] for r in sub]))
+                     all_wit = float(np.mean([r["homomorphism"]["center_trace_mean"] for r in sub]))
+@@ -336,9 +389,11 @@
+                     best_wit = float(np.mean([r["homomorphism"]["best_channel_v4_dev_norm"] for r in sub]))
+                     all_wit = float(np.mean([r["homomorphism"]["v4_dev_norm_max"] for r in sub]))
+                     wit_label = "v4_dev_norm"
++
+                 joint_per_channel_hom.append({
+                     "group": g, "stratum": st, "arm": arm,
+                     "n_seeds": len(sub),
++                    "faithful_structurally_impossible": bool(g == "2T" and arm == "SO3_ch4"),
+                     "opt_res_mean": float(np.mean(opt_m)),
+                     "opt_res_best_ch_mean": float(np.mean(opt_min)),
+                     "opt_res_best_ch_min": float(np.min(opt_min)),
+@@ -346,19 +401,27 @@
+                     "best_ch_same_witness_mean": best_wit,
+                     "all_ch_witness_summary": all_wit,
+                     "best_ch_same_comm_mean": float(np.mean(best_comm)),
++                    "best_ch_near_abelian_seeds": near_ab_best_seeds,
+                     "n_seeds_faithful_lift": int(n_faithful),
+                     "n_seeds_quotient_hom": int(n_quotient),
+                     "n_seeds_nonab_quotient_hom": int(n_nonab_q),
++                    "qual_faithful_opt_res_mean": float(np.mean(f_opt)) if f_opt else None,
++                    "qual_faithful_witness_mean": float(np.mean(f_wit)) if f_wit else None,
++                    "qual_faithful_comm_mean": float(np.mean(f_comm)) if f_comm else None,
++                    "qual_nonab_quot_opt_res_mean": float(np.mean(q_opt)) if q_opt else None,
++                    "qual_nonab_quot_witness_mean": float(np.mean(q_wit)) if q_wit else None,
++                    "qual_nonab_quot_comm_mean": float(np.mean(q_comm)) if q_comm else None,
+                 })
+ 
+-    # 6. Per-seed breakdown of obstructed cells: SO3_ch4 on 2T & SU2_ch4 on S_4 (witnessed & 1-orient)
+-    obstructed_per_seed = {"SO3_ch4_on_2T": {}, "SU2_ch4_on_S4": {}}
++    # 6. Per-seed breakdown of obstructed cells & SO4_ch4 on 1-orient 2T
++    obstructed_per_seed = {"SO3_ch4_on_2T": {}, "SU2_ch4_on_S4": {}, "SO4_ch4_on_2T": {}}
+     for st in ("witnessed", "1-orient"):
+-        rows_so3 = []
+-        rows_su2 = []
++        rows_so3, rows_su2, rows_so4 = [], [], []
+         for s in seeds:
+             r3 = [x for x in raw["2T"]["SO3_ch4"] if x["seed"] == s and x["split_type"] == st][0]
+             hm3 = r3["homomorphism"]
++            qchs3 = [c for c in hm3["per_channel"] if c["is_nonab_quotient_hom"]]
++            bq3 = min(qchs3, key=lambda c: c["opt_gauge_rel_anti_res"]) if qchs3 else None
+             rows_so3.append({
+                 "seed": int(s), "train_acc": float(r3["train_acc"]), "ho_acc": float(r3["ho_acc"]),
+                 "coset_acc": float(r3["ho_axis_acc"]), "sign_given_coset": float(r3["ho_sign_given_coset"]),
+@@ -366,6 +429,9 @@
+                 "best_ch_opt_res": float(hm3["opt_gauge_rel_anti_res_min"]),
+                 "best_ch_z_trace": float(hm3["best_channel_center_trace"]),
+                 "best_ch_comm_norm": float(hm3["best_channel_commutator_norm"]),
++                "qual_nonab_quot_opt_res": float(bq3["opt_gauge_rel_anti_res"]) if bq3 else None,
++                "qual_nonab_quot_z_trace": float(bq3["center_trace"]) if bq3 else None,
++                "qual_nonab_quot_comm_norm": float(bq3["commutator_norm"]) if bq3 else None,
+                 "has_nonab_quotient_hom": bool(hm3["has_nonab_quotient_hom"]),
+             })
+             r2 = [x for x in raw["S_4"]["SU2_ch4"] if x["seed"] == s and x["split_type"] == st][0]
+@@ -377,8 +443,20 @@
+                 "best_ch_comm_norm": float(hm2["best_channel_commutator_norm"]),
+                 "has_quotient_hom": bool(hm2["has_quotient_hom"]),
+             })
++            r4 = [x for x in raw["2T"]["SO4_ch4"] if x["seed"] == s and x["split_type"] == st][0]
++            hm4 = r4["homomorphism"]
++            rows_so4.append({
++                "seed": int(s), "train_acc": float(r4["train_acc"]), "ho_acc": float(r4["ho_acc"]),
++                "coset_acc": float(r4["ho_axis_acc"]), "sign_given_coset": float(r4["ho_sign_given_coset"]),
++                "z_partner_rate": float(r4["ho_z_partner_rate"]),
++                "ho_coset_correct": int(r4["ho_coset_correct"]),
++                "ho_correct": int(r4["ho_correct"]),
++                "has_faithful_lift": bool(hm4["has_faithful_lift"]),
++                "has_nonab_quotient_hom": bool(hm4["has_nonab_quotient_hom"]),
++            })
+         obstructed_per_seed["SO3_ch4_on_2T"][st] = rows_so3
+         obstructed_per_seed["SU2_ch4_on_S4"][st] = rows_su2
++        obstructed_per_seed["SO4_ch4_on_2T"][st] = rows_so4
+ 
+     # 7. Dev stage-1 per-configuration tables + Dev-vs-Fresh table + Grid-edge flags (incl. wd_W!)
+     dev_stage1_tables = {}
+@@ -474,6 +552,7 @@
+ 
+     all_manifold_and_c1 = {
+         "n_total_episodes": len(all_orth),
++        "total_sweeps_all_episodes": int(sum(x["total_sweeps"] for x in cap_eval_breakdown)),
+         "max_orth_err": float(max(all_orth)),
+         "max_u_norm_err": float(max(all_u)),
+         "max_det_err": float(max(all_det_err)),
+@@ -490,6 +569,7 @@
+         "per_seed_cells": per_seed_cells,
+         "per_seed_random_24": per_seed_random_24,
+         "train_and_gengap": train_and_gengap,
++        "posthoc_exploratory": posthoc_exploratory,
+         "joint_per_channel_hom": joint_per_channel_hom,
+         "obstructed_per_seed": obstructed_per_seed,
+         "dev_stage1_tables": dev_stage1_tables,
+@@ -561,11 +641,30 @@
+     lines: list[str] = []
+     add = lines.append
+ 
++    gc_cos_thr = float(L["gradcheck_thresholds"]["min_cosine"])
++    gc_rel_thr = float(L["gradcheck_thresholds"]["max_rel_err"])
++    eval_tol = float(L["relaxation_protocol"]["eval_tol"])
++    prod_beta = float(L["relaxation_protocol"]["prod_beta"])
++    inv_2beta = 1.0 / (2.0 * prod_beta)
++    n_locked_files = len(L["code_and_dev_sha256"])
++    n_fresh = int(L["n_fresh_seeds"])
++    f_lo, f_hi = int(L["fresh_seeds"][0]), int(L["fresh_seeds"][-1])
++    d_lo, d_hi = int(D["dev_seeds"][0]), int(D["dev_seeds"][-1])
++
++    pc_su2 = R["param_counts"]["SU2_ch4"]
++    pc_so3 = R["param_counts"]["SO3_ch4"]
++    pc_so4 = R["param_counts"]["SO4_ch4"]
++    pc_u1  = R["param_counts"]["U1_ch8"]
++    su2_lie_tot = int(pc_su2["r_lie_dim_per_sym"])
++    su2_lie_ch = su2_lie_tot // int(pc_su2["n_ch"])
++    su2_rk_tot = int(pc_su2["max_torus_rank"])
++    su2_rk_ch = su2_rk_tot // int(pc_su2["n_ch"])
++
+     prim_keys = [
+-        ("OC1", "OC1_UniversalCover_SU2_vs_SO3_wit_ho_crossover", "Universal-cover (`su(2) ≅ so(3)`, 4-channel total Lie dim `12`, rank `4`) witnessed elem acc crossover: `(SU2_ch4 - SO3_ch4)_{2T} - (SU2_ch4 - SO3_ch4)_{S_4}`"),
+-        ("OC2", "OC2_2T_Spinor_SU2_vs_SO3_wit_sgc",               "2T spinor `sign-given-coset` (LT-116 Center Symmetry Obstruction): `sgc(SU2_ch4, 2T) - sgc(SO3_ch4, 2T)` on witnessed"),
+-        ("OC3", "OC3_S4_Bosonic_SO3_vs_SU2_wit_ho",               "S_4 bosonic arm witnessed elem acc: `ho_acc(SO3_ch4, S_4) - ho_acc(SU2_ch4, S_4)`"),
+-        ("OC4", "OC4_PositiveControl_SO4_vs_U1_wit_mean_ho",      "Positive vs Abelian width-matched control (`D_T2=16`) mean witnessed acc across BOTH groups: `0.5*(2T + S_4)(SO4_ch4) - 0.5*(2T + S_4)(U1_ch8)`"),
++        ("OC1", "OC1_UniversalCover_SU2_vs_SO3_wit_ho_crossover", f"Covering-pair (`su(2) ≅ so(3)`, `{pc_su2['n_ch']}`-channel total Lie dim `{su2_lie_tot}`, rank `{su2_rk_tot}`) witnessed elem acc crossover: `(SU2_ch4 - SO3_ch4)_{{2T}} - (SU2_ch4 - SO3_ch4)_{{S_4}}`"),
++        ("OC2", "OC2_2T_Spinor_SU2_vs_SO3_wit_sgc",               "`2T` central-sign `sign-given-coset` (behavioral signature predicted by LT-116): `sgc(SU2_ch4, 2T) - sgc(SO3_ch4, 2T)` on witnessed"),
++        ("OC3", "OC3_S4_Bosonic_SO3_vs_SU2_wit_ho",               "`S_4` octahedral-rotation arm witnessed elem acc: `ho_acc(SO3_ch4, S_4) - ho_acc(SU2_ch4, S_4)`"),
++        ("OC4", "OC4_PositiveControl_SO4_vs_U1_wit_mean_ho",      f"Non-capacity-matched pipeline sanity check (positive `SO4_ch4`, `{pc_so4['total_params']}` params, vs abelian `U1_ch8`, `{pc_u1['total_params']}` params; both `D_T2={pc_so4['t2_real_dim']}`): `0.5*(2T + S_4)(SO4_ch4) - 0.5*(2T + S_4)(U1_ch8)`"),
+     ]
+     pos_rej = [pid for pid, k, _ in prim_keys if R["primary_tests"][k]["holm_tie_perm_reject_005"] and R["primary_tests"][k]["mean_diff"] > 0]
+     neg_rej = [pid for pid, k, _ in prim_keys if R["primary_tests"][k]["holm_tie_perm_reject_005"] and R["primary_tests"][k]["mean_diff"] < 0]
+@@ -576,57 +675,101 @@
+     oc4 = R["primary_tests"]["OC4_PositiveControl_SO4_vs_U1_wit_mean_ho"]
+     sec = R["secondary_tests"]
+     arm_2t_ho = sec["arm_2T_wit_SU2_vs_SO3_ho"]
+-    is_full_crossover = bool(arm_2t_ho["mean_diff"] > 0 and arm_2t_ho["tie_perm_p_two_sided"] < 0.05 and oc3["mean_diff"] > 0 and oc3["holm_tie_perm_reject_005"])
++    wit_2t_coset = sec["wit_2T_coset_SU2_vs_SO3"]
++    wit_2t_zpr = sec["wit_2T_z_partner_SO3_vs_SU2"]
++    wit_su2_u1_s4 = sec["wit_SU2_vs_U1_S4_ho"]
+ 
+-    if len(pos_rej) == 4 and len(neg_rej) == 0:
+-        cross_str = (
+-            f"A true full double-dissociation crossover occurs on element accuracy: `SU2_ch4 > SO3_ch4` on `2T` "
+-            f"(`{arm_2t_ho['mean_diff']:+.3f}`, exact `p = {fmt_p(arm_2t_ho['tie_perm_p_two_sided'])}`) AND "
+-            f"`SO3_ch4 > SU2_ch4` on `S_4` (`{oc3['mean_diff']:+.3f}`, Holm `p = {fmt_p(oc3['holm_tie_perm_p_two_sided'])}`)."
+-            if is_full_crossover else
+-            f"Interaction driven asymmetrically (`2T`: `{arm_2t_ho['mean_diff']:+.3f}`, `p = {fmt_p(arm_2t_ho['tie_perm_p_two_sided'])}`; `S_4`: `{oc3['mean_diff']:+.3f}`)."
+-        )
+-        verdict_title = f"Preregistered criterion met (4/4 Holm). Universal-cover `SU(2)` vs `SO(3)` topological double dissociation on `2T` vs `S_4`. {cross_str}"
+-    elif len(pos_rej) > 0 and len(neg_rej) == 0:
+-        verdict_title = f"Preregistered criterion partially met ({len(pos_rej)}/4 Holm: {', '.join(pos_rej)})."
+-    else:
+-        verdict_title = f"Preregistered criterion not met ({len(pos_rej)}/4 positive, {len(neg_rej)}/4 reverse)."
++    # Gate secondary crossover check on BH-adjusted q (NOT raw p!)
++    is_full_crossover = bool(
++        arm_2t_ho["mean_diff"] > 0
++        and arm_2t_ho["bh_fdr_q_tie_perm"] < 0.05
++        and oc3["mean_diff"] > 0
++        and oc3["holm_tie_perm_reject_005"]
++    )
+ 
+-    pc_su2 = R["param_counts"]["SU2_ch4"]
+-    pc_so3 = R["param_counts"]["SO3_ch4"]
+-    pc_so4 = R["param_counts"]["SO4_ch4"]
+-    pc_u1  = R["param_counts"]["U1_ch8"]
++    if len(pos_rej) == len(prim_keys) and len(neg_rej) == 0:
++        sec_cross_str = (
++            f"Primary family confirms the `SU2_ch4` vs `SO3_ch4` interaction (`OC1`), the `S_4` arm (`OC3`), and the `2T` sign-given-coset deficit (`OC2`), "
++            f"plus the `SO4_ch4` vs `U1_ch8` pipeline sanity check (`OC4`). "
++            f"A pre-specified secondary test (`arm_2T_wit_SU2_vs_SO3_ho`) confirms the `2T` element-accuracy half (`{arm_2t_ho['mean_diff']:+.3f}`, `{arm_2t_ho['n_pos']}/{arm_2t_ho['n_seeds']}` seeds, BH `q = {fmt_p(arm_2t_ho['bh_fdr_q_tie_perm'])}`), "
++            f"decomposing into near-zero `A_4` coset difference (`{wit_2t_coset['mean_diff']:+.3f}`, `t95 {fmt_ci(wit_2t_coset['t95_ci'], 3)}`) plus an unconditional `z`-partner error gap (`{wit_2t_zpr['mean_diff']:+.3f}`, BH `q = {fmt_p(wit_2t_zpr['bh_fdr_q_tie_perm'])}`)."
++            if is_full_crossover else
++            f"Interaction driven asymmetrically (`2T` secondary `arm_2T_wit`: `{arm_2t_ho['mean_diff']:+.3f}`, BH `q = {fmt_p(arm_2t_ho['bh_fdr_q_tie_perm'])}`; `S_4` primary `OC3`: `{oc3['mean_diff']:+.3f}`)."
++        )
++        verdict_title = f"Preregistered criterion met ({len(pos_rej)}/{len(prim_keys)} Holm). Double dissociation aligned with the `SU(2) → SO(3)` covering obstructions on `2T` vs `S_4`. {sec_cross_str}"
++    elif len(pos_rej) > 0 and len(neg_rej) == 0:
++        verdict_title = f"Preregistered criterion partially met ({len(pos_rej)}/{len(prim_keys)} Holm: {', '.join(pos_rej)})."
++    else:
++        verdict_title = f"Preregistered criterion not met ({len(pos_rej)}/{len(prim_keys)} positive, {len(neg_rej)}/{len(prim_keys)} reverse)."
++
+     matching_sentence = (
+-        f"`SU2_ch4` and `SO3_ch4` match the Lie algebra (`su(2) ≅ so(3)`), Lie dimension (`{pc_su2['r_lie_dim_per_sym']}` total; `3` per channel), "
+-        f"and maximal torus rank (`{pc_su2['max_torus_rank']}` total; `1` per channel) **identically**, differing in global topology (`π1(SO(3)) = Z_2`) "
+-        f"AND minimal faithful real representation dimension (`SU2_ch4` acts on `ℝ^{pc_su2['t2_real_dim']}`, `W = {pc_su2['w_params']}`, `{pc_su2['total_params']}` params; "
+-        f"`SO3_ch4` acts on `ℝ^{pc_so3['t2_real_dim']}`, `W = {pc_so3['w_params']}`, `{pc_so3['total_params']}` params). "
+-        f"Note that `SO3_ch4` has *fewer* readout parameters (`288` vs `384`) yet still dominates `SU2_ch4` on `S_4`, ruling out a simple readout-capacity explanation. "
+-        f"`SO4_ch4` (`D_T2 = {pc_so4['t2_real_dim']}`, `W = {pc_so4['w_params']}`) and `U1_ch8` (`D_T2 = {pc_u1['t2_real_dim']}`, `W = {pc_u1['w_params']}`) "
+-        f"match `SU2_ch4` on state width `D_T2 = 16`."
++        f"`SU2_ch4` and `SO3_ch4` match the Lie algebra (`su(2) ≅ so(3)`), total Lie dimension (`{su2_lie_tot}`; `{su2_lie_ch}` per channel), "
++        f"and maximal torus rank (`{su2_rk_tot}`; `{su2_rk_ch}` per channel) identically, while differing in global covering obstructions (`ker(SU(2) → SO(3)) = {{±1}}`, unique involution in `SU(2)`) "
++        f"AND in their minimal faithful real representations: `SU2_ch4` uses `{pc_su2['d_ch']}D` quaternionic channels on `ℝ^{pc_su2['t2_real_dim']}` "
++        f"(`U` DOF `{pc_su2['u_dof_per_sym']}`/symbol, `W = {pc_su2['w_params']}`, `{pc_su2['total_params']}` total params), whereas `SO3_ch4` uses `{pc_so3['d_ch']}D` vector channels on `ℝ^{pc_so3['t2_real_dim']}` "
++        f"(`U` DOF `{pc_so3['u_dof_per_sym']}`/symbol, `W = {pc_so3['w_params']}`, `{pc_so3['total_params']}` total params). "
++        f"On `S_4`, `SO3_ch4` beats `SU2_ch4` despite fewer readout/total parameters (`{pc_so3['w_params']}` vs `{pc_su2['w_params']}` `W`; `{pc_so3['total_params']}` vs `{pc_su2['total_params']}` total), "
++        f"ruling out a simple readout-capacity explanation for the `S_4` half; on `2T`, `SU2_ch4` has the larger state width and parameter count, which the crossover design and the sign-only error decomposition mitigate rather than completely remove. "
++        f"`SO4_ch4` (`D_T2 = {pc_so4['t2_real_dim']}`, `W = {pc_so4['w_params']}`, `{pc_so4['total_params']}` params, Lie dim `{pc_so4['r_lie_dim_per_sym']}`) and `U1_ch8` (`D_T2 = {pc_u1['t2_real_dim']}`, `W = {pc_u1['w_params']}`, `{pc_u1['total_params']}` params, Lie dim `{pc_u1['r_lie_dim_per_sym']}`) "
++        f"match `SU2_ch4` on state width `D_T2 = {pc_su2['t2_real_dim']}` only (so `OC4` is a non-capacity-matched positive-vs-negative pipeline sanity check)."
+     )
+ 
+     t_lock_dt = datetime.datetime.strptime(L["locked_at_utc"], "%Y-%m-%dT%H:%M:%SZ")
+     t_start_dt = datetime.datetime.strptime(R["started_at_utc"], "%Y-%m-%dT%H:%M:%SZ")
+     lock_to_start_sec = int((t_start_dt - t_lock_dt).total_seconds())
+-    eval_tol = float(L["relaxation_protocol"]["eval_tol"])
+ 
+     r24_means = [R["leak_detector_tests"]["random_24"][a]["ho_ci"]["mean"] for a in R["arms"]]
+     r24_min_p = min(R["leak_detector_tests"]["random_24"][a]["tie_perm_p_two_sided"] for a in R["arms"])
++    r24_chance = float(R["leak_detector_tests"]["random_24"][R["arms"][0]]["chance"])
+ 
++    # Programmatic gradcheck summaries (ZERO hardcoded numbers!)
+     n_gc_total = len(R["gradchecks"])
+     min_gc_cos = min(min(v["cosine"] for v in g["blocks"].values()) for g in R["gradchecks"])
+     max_gc_rel = max(max(v["rel_err"] for v in g["blocks"].values()) for g in R["gradchecks"])
+     n_gc_pass = sum(
+         1 for g in R["gradchecks"]
+-        if min(v["cosine"] for v in g["blocks"].values()) >= GRADCHECK_COS_THRESHOLD
+-        and max(v["rel_err"] for v in g["blocks"].values()) <= GRADCHECK_REL_THRESHOLD
++        if min(v["cosine"] for v in g["blocks"].values()) >= gc_cos_thr
++        and max(v["rel_err"] for v in g["blocks"].values()) <= gc_rel_thr
+     )
++    ideal_gcs = [g for g in R["gradchecks"] if g["regime"] == "ideal"]
++    n_ideal_tot = len(ideal_gcs)
++    n_ideal_pass = sum(
++        1 for g in ideal_gcs
++        if min(v["cosine"] for v in g["blocks"].values()) >= gc_cos_thr
++        and max(v["rel_err"] for v in g["blocks"].values()) <= gc_rel_thr
++    )
++    nonab_arms = [a for a in R["arms"] if a != "U1_ch8"]
++    nonab_gcs = [g for g in R["gradchecks"] if g["arm"] in nonab_arms]
++    n_nonab_tot = len(nonab_gcs)
++    n_nonab_pass = sum(
++        1 for g in nonab_gcs
++        if min(v["cosine"] for v in g["blocks"].values()) >= gc_cos_thr
++        and max(v["rel_err"] for v in g["blocks"].values()) <= gc_rel_thr
++    )
++    nonab_min_cos = min(min(v["cosine"] for v in g["blocks"].values()) for g in nonab_gcs)
++    nonab_max_rel = max(max(v["rel_err"] for v in g["blocks"].values()) for g in nonab_gcs)
++    gc_fails = [
++        g for g in R["gradchecks"]
++        if min(v["cosine"] for v in g["blocks"].values()) < gc_cos_thr
++        or max(v["rel_err"] for v in g["blocks"].values()) > gc_rel_thr
++    ]
++    gc_fail_paired_ideals = []
++    for gf in gc_fails:
++        matches = [g for g in ideal_gcs if g["arm"] == gf["arm"] and g["checkpoint"] == gf["checkpoint"]]
++        if matches:
++            pi = matches[0]
++            gc_fail_paired_ideals.append((
++                gf,
++                min(v["cosine"] for v in pi["blocks"].values()),
++                max(v["rel_err"] for v in pi["blocks"].values()),
++            ))
++
+     m_all = ext["all_manifold_and_c1_residuals"]
+     dev_max_rel = max(D["arms"][a]["selected_dev101_max_rel"] for a in R["arms"])
+ 
+     tot_unconv_eval = sum(x["unconv_eval_episodes"] for x in ext["cap_eval_breakdown"])
+     tot_episodes = sum(x["n_episodes"] for x in ext["cap_eval_breakdown"])
++    tot_sweeps_all = int(m_all["total_sweeps_all_episodes"])
+     tot_caps_all = sum(x["free_cap_hits"] + x["nudge_cap_hits"] for x in ext["cap_eval_breakdown"])
+     cap_per100_by_arm = {}
+     for arm in R["arms"]:
+@@ -648,33 +791,94 @@
+     _exp10 = int(math.floor(math.log10(max(one_or_max_q, 1e-15)))) - 1
+     one_or_max_q_ceil = math.ceil(one_or_max_q / (10.0 ** _exp10)) * (10.0 ** _exp10)
+ 
++    # All cell statistics computed programmatically (consistent seed-mean vs pooled labels!)
+     su2_2t_w = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SU2_ch4"]["ho_acc"]))
+     so3_2t_w = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SO3_ch4"]["ho_acc"]))
++    so4_2t_w = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SO4_ch4"]["ho_acc"]))
++    u1_2t_w  = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["U1_ch8"]["ho_acc"]))
+     su2_s4_w = float(np.mean(ext["per_seed_cells"]["S_4"]["witnessed"]["SU2_ch4"]["ho_acc"]))
+     so3_s4_w = float(np.mean(ext["per_seed_cells"]["S_4"]["witnessed"]["SO3_ch4"]["ho_acc"]))
+-    so3_2t_coset = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SO3_ch4"]["coset_acc"]))
+-    so3_2t_sgc = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SO3_ch4"]["sign_given_coset"]))
+-    su2_2t_sgc = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SU2_ch4"]["sign_given_coset"]))
+-    so3_2t_zpr = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SO3_ch4"]["z_partner_rate"]))
+-    su2_2t_zpr = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SU2_ch4"]["z_partner_rate"]))
++    so4_s4_w = float(np.mean(ext["per_seed_cells"]["S_4"]["witnessed"]["SO4_ch4"]["ho_acc"]))
++    su2_s4_1 = float(np.mean(ext["per_seed_cells"]["S_4"]["1-orient"]["SU2_ch4"]["ho_acc"]))
++    su2_2t_1 = float(np.mean(ext["per_seed_cells"]["2T"]["1-orient"]["SU2_ch4"]["ho_acc"]))
++    so4_2t_1 = float(np.mean(ext["per_seed_cells"]["2T"]["1-orient"]["SO4_ch4"]["ho_acc"]))
+ 
++    so3_2t_coset_w = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SO3_ch4"]["coset_acc"]))
++    su2_2t_coset_w = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SU2_ch4"]["coset_acc"]))
++    so3_2t_sgc_w_sm = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SO3_ch4"]["sign_given_coset"]))
++    su2_2t_sgc_w_sm = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SU2_ch4"]["sign_given_coset"]))
++    so4_2t_sgc_w_sm = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SO4_ch4"]["sign_given_coset"]))
++    u1_2t_sgc_w_sm  = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["U1_ch8"]["sign_given_coset"]))
++    su2_2t_sgc_1_sm = float(np.mean(ext["per_seed_cells"]["2T"]["1-orient"]["SU2_ch4"]["sign_given_coset"]))
++    so4_2t_sgc_1_sm = float(np.mean(ext["per_seed_cells"]["2T"]["1-orient"]["SO4_ch4"]["sign_given_coset"]))
++
++    su2_2t_zpr_w = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SU2_ch4"]["z_partner_rate"]))
++    so3_2t_zpr_w = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SO3_ch4"]["z_partner_rate"]))
++    so4_2t_zpr_w = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["SO4_ch4"]["z_partner_rate"]))
++    u1_2t_zpr_w  = float(np.mean(ext["per_seed_cells"]["2T"]["witnessed"]["U1_ch8"]["z_partner_rate"]))
++    so3_2t_zpr_1 = float(np.mean(ext["per_seed_cells"]["2T"]["1-orient"]["SO3_ch4"]["z_partner_rate"]))
++    so4_2t_zpr_1 = float(np.mean(ext["per_seed_cells"]["2T"]["1-orient"]["SO4_ch4"]["z_partner_rate"]))
++
+     hm_su2_2t = hom_map[("2T", "witnessed", "SU2_ch4")]
+     hm_so3_2t = hom_map[("2T", "witnessed", "SO3_ch4")]
+     hm_so3_s4 = hom_map[("S_4", "witnessed", "SO3_ch4")]
+     hm_su2_s4 = hom_map[("S_4", "witnessed", "SU2_ch4")]
+     hm_so4_2t = hom_map[("2T", "witnessed", "SO4_ch4")]
+     hm_so4_s4 = hom_map[("S_4", "witnessed", "SO4_ch4")]
++    hm_su2_2t_1 = hom_map[("2T", "1-orient", "SU2_ch4")]
++    hm_so4_2t_1 = hom_map[("2T", "1-orient", "SO4_ch4")]
++    hm_su2_s4_1 = hom_map[("S_4", "1-orient", "SU2_ch4")]
+ 
+-    add("# Wave 4 Track 4F (`d406_octahedral_2T_vs_S4`): Matched-Order-24 3-Diamond Double-Group Universal-Cover Falsifier (`2T ≅ SL(2,3)` vs `S_4 ≅ O`)")
++    # Per-seed checks for §6B (all computed programmatically!)
++    so3_2t_wit_sub05 = [
++        r for r in ext["obstructed_per_seed"]["SO3_ch4_on_2T"]["witnessed"]
++        if r["sign_given_coset"] < 0.50
++    ]
++    so4_2t_1or_worst = min(
++        ext["obstructed_per_seed"]["SO4_ch4_on_2T"]["1-orient"],
++        key=lambda r: r["sign_given_coset"],
++    )
++    so4_worst_z = (
++        (so4_2t_1or_worst["sign_given_coset"] - 0.5)
++        / math.sqrt(0.25 / max(so4_2t_1or_worst["ho_coset_correct"], 1))
++    )
++    ph_ho = ext["posthoc_exploratory"]["posthoc_1or_2T_SU2_vs_SO4_ho"]
++    ph_sgc = ext["posthoc_exploratory"]["posthoc_1or_2T_SU2_vs_SO4_sgc"]
++    ph_zpr = ext["posthoc_exploratory"]["posthoc_1or_2T_SO4_vs_SO3_zpr"]
++    s4_1or_latin_unif = float(R["latin_baselines"]["S_4"]["1-orient"]["latin_uniform_mean"])
++
++    # Explicit guards for F4 (fail loudly if gradcheck failures or cap-hit totals ever change)
++    _require(
++        len(gc_fails) == 1 and gc_fails[0]["arm"] == "U1_ch8" and gc_fails[0]["regime"] == "finite_beta_prod",
++        f"Unexpected gradcheck failure set: {[(g['arm'], g['checkpoint'], g['regime']) for g in gc_fails]}",
++    )
++    _require(tot_caps_all == 0, f"Expected 0 total cap hits across all sweeps, got {tot_caps_all}")
++
++    all_dev_deltas = [x["delta_2T"] for x in ext["dev_vs_fresh_table"]] + [x["delta_S4"] for x in ext["dev_vs_fresh_table"]]
++    n_neg_deltas = sum(1 for x in all_dev_deltas if x < 0.0)
++    min_delta, max_delta = min(all_dev_deltas), max(all_dev_deltas)
++
++    m_2t, m_s4 = alg_meta["2T"], alg_meta["S_4"]
++    inv_2t, inv_s4 = int(m_2t["element_orders"][2]), int(m_s4["element_orders"][2])
++    int_2t, int_s4 = int(m_2t["intercalates"]), int(m_s4["intercalates"])
++    nc_2t, nc_s4 = int(m_2t["nc_unord"]), int(m_s4["nc_unord"])
++    tr_w_n = int(R["raw_runs"]["2T"]["SU2_ch4"][0]["train_total"])
++    ho_w_n = int(R["raw_runs"]["2T"]["SU2_ch4"][0]["ho_total"])
++    tr_1_n = int([r for r in R["raw_runs"]["2T"]["SU2_ch4"] if r["split_type"] == "1-orient"][0]["train_total"])
++    ho_1_n = int([r for r in R["raw_runs"]["2T"]["SU2_ch4"] if r["split_type"] == "1-orient"][0]["ho_total"])
++
++    add("# Wave 4 Track 4F (`d406_octahedral_2T_vs_S4`): Matched-Order-24 Universal-Cover Double Dissociation (`2T ≅ SL(2,3)` vs `S_4 ≅ O`)")
+     add("")
+     add(
+         f"> **Provenance & Scope:** All analyses study a classical energy-based coupled-oscillator dynamical system whose compact Lie-group transport couplings "
+         f"(`SU(2)`, `SO(3)`, `SO(4)`, `U(1)`) are adapted by **pure supervised target-nudged two-phase symmetric Equilibrium Propagation (EP)** "
+         f"(`{D['sweeps']}` full-batch sweeps; zero unused dead code). "
+-        f"Every table, statistic, p-value, CI, and reconciliation check below is generated programmatically by unlocked `generate_report.py` from the locked artifacts "
+-        f"(`dev_sweep_oct24.json`, `PREREG_LOCK.json`, `results_oct24.json`) and algebraic verifications in `oct24_group_tasks.py`. "
+-        f"`PREREG_LOCK.json` was created locally (`{lock_to_start_sec}s` before fresh run start, externally anchored from commit time forward) "
+-        f"and verified bit-for-bit at both start and end of `--run-fresh`."
++        f"**Definitions:** `LT-45` (Universal Cover Selection) refers to the double cover `SU(2) → SO(3)` (kernel `{{±1}}`, inducing `su(2) ≅ so(3)`); "
++        f"`LT-116` (Center Symmetry Obstruction) states that because the unique central involution `z = -1 ∈ 2T` lies in `(2T)'' = [Q_8, Q_8]` while any involution in `SO(3)` has centralizer `O(2)` (abelian derived subgroup), "
++        f"every homomorphism `2T → SO(3)` forces `z ↦ +I_3`, so every such homomorphism factors through `2T/Z ≅ A_4`. "
++        f"All tables, statistics, p-values, CIs, and reconciliation checks below are computed programmatically by unlocked `generate_report.py` from the `{n_locked_files}` locked code/dev artifacts, "
++        f"`PREREG_LOCK.json`, `results_oct24.json`, and algebraic verification routines in `oct24_group_tasks.py`. "
++        f"`PREREG_LOCK.json` was created locally (`{lock_to_start_sec}s` before fresh run start, externally anchored only at commit time) and verified bit-for-bit at both start and end of `--run-fresh`."
+     )
+     add("")
+ 
+@@ -687,15 +891,16 @@
+     add(f"*Comparator matching scope:* {matching_sentence}")
+     add("")
+     add(
+-        f"Across `n = {L['n_fresh_seeds']}` brand-new fresh seeds (`{L['fresh_seeds'][0]}–{L['fresh_seeds'][-1]}`, disjoint from `326–375`), comparing the universal-cover pair "
+-        f"`SU(2)` vs `SO(3)` (identical Lie algebra `su(2) ≅ so(3)`, Lie dim `12`, rank `4`, differing ONLY by `π1(SO(3)) = Z_2`) on the matched-order-24 pair `2T` vs `S_4`: "
+-        f"(1) **Universal-cover element-accuracy crossover (`OC1`)**: `mean = {oc1['mean_diff']:+.4f}` (`t95 {fmt_ci(oc1['t95_ci'], 4)}`, signs `{oc1['n_pos']}/{oc1['n_neg']}/{oc1['n_zero']}`, exact tie-perm `p = {fmt_p(oc1['tie_perm_p_two_sided'])}`, Holm `p = {fmt_p(oc1['holm_tie_perm_p_two_sided'])}`); "
+-        f"(2) **`2T` spinor `sign-given-coset` (`OC2`, LT-116 Center Symmetry Obstruction)**: `mean = {oc2['mean_diff']:+.4f}` (`t95 {fmt_ci(oc2['t95_ci'], 4)}`, signs `{oc2['n_pos']}/{oc2['n_neg']}/{oc2['n_zero']}`, exact `p = {fmt_p(oc2['tie_perm_p_two_sided'])}`, Holm `p = {fmt_p(oc2['holm_tie_perm_p_two_sided'])}`); "
+-        f"(3) **`S_4` bosonic arm (`OC3`, `SO3_ch4 - SU2_ch4`)**: `mean = {oc3['mean_diff']:+.4f}` (`t95 {fmt_ci(oc3['t95_ci'], 4)}`, signs `{oc3['n_pos']}/{oc3['n_neg']}/{oc3['n_zero']}`, exact `p = {fmt_p(oc3['tie_perm_p_two_sided'])}`, Holm `p = {fmt_p(oc3['holm_tie_perm_p_two_sided'])}`); "
+-        f"(4) **Positive vs Abelian width-matched control (`OC4`, `SO4_ch4` vs `U1_ch8`)**: `mean = {oc4['mean_diff']:+.4f}` (`t95 {fmt_ci(oc4['t95_ci'], 4)}`, signs `{oc4['n_pos']}/{oc4['n_neg']}/{oc4['n_zero']}`, exact `p = {fmt_p(oc4['tie_perm_p_two_sided'])}`, Holm `p = {fmt_p(oc4['holm_tie_perm_p_two_sided'])}`). "
+-        f"The same directions hold on `1-orient` — a secondary stratum of the same 15-seed cohort (k = 12: 288 held-out / 288 train; not an independent replication; stratum differences confound orientation-witnessing with training-set size) "
+-        f"(`OC1_1or = {sec['1or_UniversalCover_SU2_vs_SO3_ho_crossover']['mean_diff']:+.4f}`, `OC2_1or = {sec['1or_2T_Spinor_SU2_vs_SO3_sgc']['mean_diff']:+.4f}`, `OC3_1or = {sec['1or_S4_Bosonic_SO3_vs_SU2_ho']['mean_diff']:+.4f}`, `OC4_1or = {sec['1or_PositiveControl_SO4_vs_U1_mean_ho']['mean_diff']:+.4f}`, all BH `q <= {one_or_max_q_ceil:.1e}`). "
+-        f"Non-Latin `random_24` leak detectors sit at chance (`{min(r24_means):.4f}–{max(r24_means):.4f}` vs `0.04167`, min `p = {fmt_p(r24_min_p)}`)."
++        f"Across `n = {n_fresh}` fresh seeds (`{f_lo}–{f_hi}`, disjoint from dev seeds `{d_lo}–{d_hi}`), comparing the covering-group pair "
++        f"`SU(2)` vs `SO(3)` (identical Lie algebra `su(2) ≅ so(3)`, total Lie dim `{su2_lie_tot}`, rank `{su2_rk_tot}`; distinct representations and parameter counts as disclosed above) on the matched-order-`{m_2t['order']}` pair `2T` vs `S_4`: "
++        f"(1) **Covering-pair element-accuracy crossover (`OC1`)**: `mean = {oc1['mean_diff']:+.4f}` (`t95 {fmt_ci(oc1['t95_ci'], 4)}`, signs `{oc1['n_pos']}/{oc1['n_neg']}/{oc1['n_zero']}`, exact tie-perm `p = {fmt_p(oc1['tie_perm_p_two_sided'])}`, Holm `p = {fmt_p(oc1['holm_tie_perm_p_two_sided'])}`); "
++        f"(2) **`2T` central-sign `sign-given-coset` (`OC2`, behavioral signature predicted by `LT-116`)**: `mean = {oc2['mean_diff']:+.4f}` (`t95 {fmt_ci(oc2['t95_ci'], 4)}`, signs `{oc2['n_pos']}/{oc2['n_neg']}/{oc2['n_zero']}`, exact `p = {fmt_p(oc2['tie_perm_p_two_sided'])}`, Holm `p = {fmt_p(oc2['holm_tie_perm_p_two_sided'])}`); "
++        f"(3) **`S_4` octahedral-rotation arm (`OC3`, `SO3_ch4 - SU2_ch4`)**: `mean = {oc3['mean_diff']:+.4f}` (`t95 {fmt_ci(oc3['t95_ci'], 4)}`, signs `{oc3['n_pos']}/{oc3['n_neg']}/{oc3['n_zero']}`, exact `p = {fmt_p(oc3['tie_perm_p_two_sided'])}`, Holm `p = {fmt_p(oc3['holm_tie_perm_p_two_sided'])}`); "
++        f"(4) **Non-capacity-matched positive-vs-abelian pipeline sanity check (`OC4`, `SO4_ch4` vs `U1_ch8`)**: `mean = {oc4['mean_diff']:+.4f}` (`t95 {fmt_ci(oc4['t95_ci'], 4)}`, signs `{oc4['n_pos']}/{oc4['n_neg']}/{oc4['n_zero']}`, exact `p = {fmt_p(oc4['tie_perm_p_two_sided'])}`, Holm `p = {fmt_p(oc4['holm_tie_perm_p_two_sided'])}`). "
++        f"The `2T` advantage of `SU2_ch4` over `SO3_ch4` is purely a central-sign effect: on `witnessed` `2T`, the `A_4` coset difference (`wit_2T_coset_SU2_vs_SO3`) is `{wit_2t_coset['mean_diff']:+.3f}` (`t95 {fmt_ci(wit_2t_coset['t95_ci'], 3)}`), whereas the unconditional `z`-partner error rate is `{100.0*su2_2t_zpr_w:.1f}%` (`SU2_ch4`) vs `{100.0*so3_2t_zpr_w:.1f}%` (`SO3_ch4`; `SO4_ch4` `{100.0*so4_2t_zpr_w:.1f}%`, `U1_ch8` `{100.0*u1_2t_zpr_w:.1f}%`; `SO3 - SU2` diff `{wit_2t_zpr['mean_diff']:+.4f}`, BH `q = {fmt_p(wit_2t_zpr['bh_fdr_q_tie_perm'])}`). "
++        f"The same directions hold on `1-orient` — a secondary stratum of the same `{n_fresh}`-seed cohort (`k = 12`: `{ho_1_n}` held-out / `{tr_1_n}` train; not an independent replication; stratum differences confound orientation-witnessing with training-set size): "
++        f"`OC1_1or = {sec['1or_UniversalCover_SU2_vs_SO3_ho_crossover']['mean_diff']:+.4f}`, `OC2_1or = {sec['1or_2T_Spinor_SU2_vs_SO3_sgc']['mean_diff']:+.4f}`, `OC3_1or = {sec['1or_S4_Bosonic_SO3_vs_SU2_ho']['mean_diff']:+.4f}`, `OC4_1or = {sec['1or_PositiveControl_SO4_vs_U1_mean_ho']['mean_diff']:+.4f}` (all BH `q <= {one_or_max_q_ceil:.1e}`). "
++        f"Non-Latin `random_24` label-leakage detectors sit at chance (`{min(r24_means):.4f}–{max(r24_means):.4f}` vs `{r24_chance:.5f}`, min `p = {fmt_p(r24_min_p)}`)."
+     )
+     add("")
+ 
+@@ -703,83 +908,100 @@
+     add("")
+     add(
+         f"> A classical coupled-oscillator dynamical system with compact Lie-group transports, adapted by pure supervised target-nudged two-phase symmetric Equilibrium Propagation (`{D['sweeps']}` full-batch sweeps), "
+-        f"was tested on held-out Cayley-table cells of the matched-order-24 pair `2T ≅ SL(2,3)` (binary tetrahedral spinor group, unique central involution `z = -1`, embeds faithfully in `SU(2)` but NOT `SO(3)`) "
+-        f"and `S_4 ≅ O` (octahedral bosonic group, trivial center, `9` involutions, embeds faithfully in `SO(3)` but admits ZERO non-abelian `SU(2)` homomorphism). "
+-        f"Across `n = {L['n_fresh_seeds']}` fresh seeds (`{L['fresh_seeds'][0]}–{L['fresh_seeds'][-1]}`, local self-attested lock), `{len(pos_rej)}/4` preregistered Holm contrasts rejected in the predicted direction:"
++        f"was tested on held-out Cayley-table cells of the matched-order-`{m_2t['order']}` pair `2T ≅ SL(2,3)` (binary tetrahedral double cover of `A_4`, unique central involution `z = -1`; embeds faithfully in `SU(2)` and `SO(4)` by construction, no faithful `SO(3)` embedding by theorem `LT-116`) "
++        f"and `S_4 ≅ O` (octahedral rotation group, trivial center, `{inv_s4}` involutions; embeds faithfully in `SO(3)` and `SO(4)` by construction, zero non-abelian `SU(2)` homomorphism by theorem). "
++        f"Across `n = {n_fresh}` fresh seeds (`{f_lo}–{f_hi}`, local self-attested lock), `{len(pos_rej)}/{len(prim_keys)}` preregistered Holm contrasts rejected in the predicted direction:"
+     )
+-    add(f"> - **OC1** (Universal-cover `SU2_ch4` vs `SO3_ch4` crossover on `2T` vs `S_4`): `{oc1['mean_diff']:+.3f}` `{fmt_ci(oc1['t95_ci'], 3)}`, `{oc1['n_pos']}/{oc1['n_seeds']}` seeds (`Holm p = {fmt_p(oc1['holm_tie_perm_p_two_sided'])}`); a full crossover (`SU2 > SO3` on `2T`: `{su2_2t_w:.3f}` vs `{so3_2t_w:.3f}`, `{arm_2t_ho['mean_diff']:+.3f}`, `{arm_2t_ho['n_pos']}/{arm_2t_ho['n_seeds']}`; `SO3 > SU2` on `S_4`: `{so3_s4_w:.3f}` vs `{su2_s4_w:.3f}`, `{oc3['mean_diff']:+.3f}`, `{oc3['n_pos']}/{oc3['n_seeds']}`).")
+-    add(f"> - **OC2** (`2T` spinor `sign-given-coset`, LT-116 Center Symmetry Obstruction): `{oc2['mean_diff']:+.3f}` `{fmt_ci(oc2['t95_ci'], 3)}`, `{oc2['n_pos']}/{oc2['n_seeds']}` seeds (`Holm p = {fmt_p(oc2['holm_tie_perm_p_two_sided'])}`). `SO3_ch4` recovers the `2T/Z ≅ A_4` coset at `{so3_2t_coset:.3f}` yet loses the central spinor sign (`sgc = {so3_2t_sgc:.3f}` vs `SU2_ch4` `{su2_2t_sgc:.3f}`; `z`-partner errors `{100.0*so3_2t_zpr:.1f}%` vs `{100.0*su2_2t_zpr:.1f}%`).")
+-    add(f"> - **OC3** (`S_4` bosonic arm `SO3_ch4 - SU2_ch4`): `{oc3['mean_diff']:+.3f}` `{fmt_ci(oc3['t95_ci'], 3)}`, `{oc3['n_pos']}/{oc3['n_seeds']}` seeds (`Holm p = {fmt_p(oc3['holm_tie_perm_p_two_sided'])}`).")
+-    add(f"> - **OC4** (Width-matched positive `SO4_ch4` vs abelian `U1_ch8` control): `{oc4['mean_diff']:+.3f}` `{fmt_ci(oc4['t95_ci'], 3)}`, `{oc4['n_pos']}/{oc4['n_seeds']}` seeds (`Holm p = {fmt_p(oc4['holm_tie_perm_p_two_sided'])}`).")
+     add(
+-        f"> Joint same-channel homomorphism diagnostics confirm exact geometric mechanism: `SU2_ch4` discovers a faithful `2T` spinor lift (`opt < 0.25 & z_trace < -0.50`) in `{hm_su2_2t['n_seeds_faithful_lift']}/{hm_su2_2t['n_seeds']}` seeds (`0/15` on `S_4`), "
+-        f"`SO3_ch4` discovers a faithful `S_4` octahedral lift (`opt < 0.25 & v4_dev > 0.50`) in `{hm_so3_s4['n_seeds_faithful_lift']}/{hm_so3_s4['n_seeds']}` seeds (`0/15` faithful on `2T`, instead landing on a non-abelian `A_4` quotient homomorphism `z -> +I` in `{hm_so3_2t['n_seeds_nonab_quotient_hom']}/{hm_so3_2t['n_seeds']}` seeds!), "
+-        f"and width-matched positive control `SO4_ch4` discovers faithful lifts on BOTH `2T` (`{hm_so4_2t['n_seeds_faithful_lift']}/{hm_so4_2t['n_seeds']}`) and `S_4` (`{hm_so4_s4['n_seeds_faithful_lift']}/{hm_so4_s4['n_seeds']}`)."
++        f"> - **OC1** (Covering-pair `SU2_ch4` vs `SO3_ch4` crossover on `2T` vs `S_4`): `{oc1['mean_diff']:+.3f}` `{fmt_ci(oc1['t95_ci'], 3)}`, `{oc1['n_pos']}/{oc1['n_seeds']}` seeds (`Holm p = {fmt_p(oc1['holm_tie_perm_p_two_sided'])}`). "
++        f"The `S_4` arm is a preregistered primary (`OC3`: `{so3_s4_w:.3f}` vs `{su2_s4_w:.3f}`, `{oc3['mean_diff']:+.3f}`, `{oc3['n_pos']}/{oc3['n_seeds']}`); the `2T` element-accuracy arm is a pre-specified secondary (`arm_2T_wit_SU2_vs_SO3_ho`: `{su2_2t_w:.3f}` vs `{so3_2t_w:.3f}`, `{arm_2t_ho['mean_diff']:+.3f}`, `{arm_2t_ho['n_pos']}/{arm_2t_ho['n_seeds']}`, BH `q = {fmt_p(arm_2t_ho['bh_fdr_q_tie_perm'])}`)."
+     )
++    add(
++        f"> - **OC2** (`2T` central-sign `sign-given-coset`, behavioral signature predicted by `LT-116`): `{oc2['mean_diff']:+.3f}` `{fmt_ci(oc2['t95_ci'], 3)}`, `{oc2['n_pos']}/{oc2['n_seeds']}` seeds (`Holm p = {fmt_p(oc2['holm_tie_perm_p_two_sided'])}`). "
++        f"Unconditionally, `z`-partner error rates are `{100.0*su2_2t_zpr_w:.1f}%` (`SU2_ch4`), `{100.0*so3_2t_zpr_w:.1f}%` (`SO3_ch4`), `{100.0*so4_2t_zpr_w:.1f}%` (`SO4_ch4`), and `{100.0*u1_2t_zpr_w:.1f}%` (`U1_ch8`); "
++        f"`SO3_ch4` matches `SU2_ch4` on `2T/Z ≅ A_4` coset accuracy (`{so3_2t_coset_w:.3f}` vs `{su2_2t_coset_w:.3f}`, diff `{wit_2t_coset['mean_diff']:+.3f}`, `t95 {fmt_ci(wit_2t_coset['t95_ci'], 3)}`), losing only the central sign (seed-mean `sgc = {so3_2t_sgc_w_sm:.3f}` vs `{su2_2t_sgc_w_sm:.3f}`)."
++    )
++    add(f"> - **OC3** (`S_4` octahedral-rotation arm `SO3_ch4 - SU2_ch4`): `{oc3['mean_diff']:+.3f}` `{fmt_ci(oc3['t95_ci'], 3)}`, `{oc3['n_pos']}/{oc3['n_seeds']}` seeds (`Holm p = {fmt_p(oc3['holm_tie_perm_p_two_sided'])}`).")
++    add(f"> - **OC4** (Non-capacity-matched positive `SO4_ch4` vs abelian `U1_ch8` pipeline sanity check): `{oc4['mean_diff']:+.3f}` `{fmt_ci(oc4['t95_ci'], 3)}`, `{oc4['n_pos']}/{oc4['n_seeds']}` seeds (`Holm p = {fmt_p(oc4['holm_tie_perm_p_two_sided'])}`).")
++    add(
++        f"> Joint same-channel approximate homomorphism diagnostics (`opt_res < 0.25`, uncalibrated against a Haar-random or `random_24` null) are consistent with the covering obstructions: "
++        f"`SU2_ch4` finds an approximate faithful `2T` lift (`opt < 0.25 & z_trace < -0.50`) in `{hm_su2_2t['n_seeds_faithful_lift']}/{hm_su2_2t['n_seeds']}` witnessed seeds (`{hm_su2_s4['n_seeds_faithful_lift']}/{hm_su2_s4['n_seeds']}` on `S_4`), "
++        f"`SO3_ch4` finds an approximate faithful `S_4` lift (`opt < 0.25 & v4_dev > 0.50`) in `{hm_so3_s4['n_seeds_faithful_lift']}/{hm_so3_s4['n_seeds']}` witnessed seeds (on `2T`, `{hm_so3_2t['n_seeds_faithful_lift']}/{hm_so3_2t['n_seeds']}` faithful lifts is **structurally zero by construction** because `Tr(R)/3 >= -1/3 > -0.50` for all `R ∈ SO(3)`, while `SO3_ch4` lands on an approximate non-abelian `A_4` quotient channel `z -> +I` in `{hm_so3_2t['n_seeds_nonab_quotient_hom']}/{hm_so3_2t['n_seeds']}` seeds), "
++        f"and `SO4_ch4` finds approximate faithful lifts on both `2T` (`{hm_so4_2t['n_seeds_faithful_lift']}/{hm_so4_2t['n_seeds']}`) and `S_4` (`{hm_so4_s4['n_seeds_faithful_lift']}/{hm_so4_s4['n_seeds']}`)."
++    )
+     add("")
+ 
+     add("### Required Qualifications")
+     add("")
+-    add(f"1. **Comparator geometry:** {matching_sentence}")
+-    add(f"2. **Group-level structural differences beyond `π1`:** `2T` and `S_4` have matched order `24`, but are non-isomorphic groups with distinct element-order distributions (`1` vs `9` involutions; `144` vs `1296` intercalates; `204` vs `228` unordered NC pairs; `2T` has non-trivial center `Z = Z_2` while `S_4` is centerless). The falsification rests on the **double-dissociation crossover** (each arm excels on the group that faithfully embeds in it and degrades on the obstructed group), NOT a single-group main effect.")
+-    add(f"3. **Dev calibration & grid edges:** Hyperparameters were selected symmetrically on dev seeds `101–102` (`{n_edge_arms}/{len(R['arms'])}` arms sit on a grid edge across `lr_W, lr_op, wd_W`).")
+-    add(f"4. **Self-attested provenance:** `PREREG_LOCK.json` is local (`{lock_to_start_sec}s` before fresh start) and externally anchored only at commit time; `generate_report.py` is unlocked.")
+-    add(f"5. **Secondary `1-orient` stratum & scope:** `1-orient` (`k = 12`: `288` held-out / `288` train) is a secondary stratum of the same 15-seed cohort (confounding orientation-witnessing with training-set size). Scope is one coupled-oscillator architecture, pure target-nudged EP, order `24`, `{D['sweeps']}` sweeps.")
+-    n_ideal_tot = sum(1 for g in R["gradchecks"] if g["regime"] == "ideal")
+-    n_ideal_pass = sum(
+-        1 for g in R["gradchecks"]
+-        if g["regime"] == "ideal"
+-        and min(v["cosine"] for v in g["blocks"].values()) >= GRADCHECK_COS_THRESHOLD
+-        and max(v["rel_err"] for v in g["blocks"].values()) <= GRADCHECK_REL_THRESHOLD
+-    )
+-    gc_fails = [
+-        g for g in R["gradchecks"]
+-        if min(v["cosine"] for v in g["blocks"].values()) < GRADCHECK_COS_THRESHOLD
+-        or max(v["rel_err"] for v in g["blocks"].values()) > GRADCHECK_REL_THRESHOLD
+-    ]
++    add(f"1. **Comparator geometry & capacity:** {matching_sentence}")
++    add(f"2. **Group-level structural differences beyond covering obstructions:** `2T` and `S_4` share order `{m_2t['order']}`, but are non-isomorphic groups with distinct element-order distributions (`{inv_2t}` vs `{inv_s4}` involutions; `{int_2t}` vs `{int_s4}` intercalates; `{nc_2t}` vs `{nc_s4}` unordered NC pairs; `2T` has center `Z = Z_2` while `S_4` is centerless). The falsification rests on the **double-dissociation crossover**, not a single-group main effect.")
++    add(f"3. **Dev calibration, winner's-curse shrinkage, & grid edges:** Hyperparameters were selected symmetrically on dev seeds `{d_lo}–{d_hi}` (`{n_edge_arms}/{len(R['arms'])}` arms sit on a grid edge across `lr_W, lr_op, wd_W`). All `{n_neg_deltas}/{len(all_dev_deltas)}` `Fresh - Dev` deltas are negative (`{min_delta:+.3f}` to `{max_delta:+.3f}`), consistent with non-differential winner's-curse shrinkage after 2-seed dev selection.")
++    add(f"4. **Self-attested provenance & `-O` scope:** `PREREG_LOCK.json` is local (`{lock_to_start_sec}s` before fresh start) and externally anchored only at commit time; `generate_report.py` is unlocked. The `python3` vs `python3 -O` determinism check verifies `generate_report.py` only (locked experiment modules use bare `assert`s, which are stripped under `-O`; the fresh run's `sys.flags.optimize` was not recorded in `results_oct24.json` (operator-attested: run without `-O`)).")
++    add(f"5. **Secondary `1-orient` stratum & scope:** `1-orient` (`k = 12`: `{ho_1_n}` held-out / `{tr_1_n}` train) is a secondary stratum of the same `{n_fresh}`-seed cohort (confounding orientation-witnessing with training-set size). Scope is one coupled-oscillator architecture, pure target-nudged EP, order `{m_2t['order']}`, `{D['sweeps']}` sweeps; `random_24` checks label leakage only (not non-group Latin quasigroup shortcuts).")
+     if gc_fails:
+         f_desc = ", ".join(
+-            f"`{g['arm']}` `{g['checkpoint']}` `{g['regime']}` (`min_cos={min(v['cosine'] for v in g['blocks'].values()):.6f}`, `max_rel={max(v['rel_err'] for v in g['blocks'].values()):.5f}`)"
++            f"`{g['arm']}` `{g['checkpoint']}` `{g['regime']}` (`min_cos = {min(v['cosine'] for v in g['blocks'].values()):.6f}`, `max_rel = {max(v['rel_err'] for v in g['blocks'].values()):.5f}`)"
+             for g in gc_fails
+         )
+-        add(f"6. **Single finite-`beta` gradcheck excursion on abelian control:** `{n_ideal_pass}/{n_ideal_tot}` `ideal` gradchecks and `18/18` rows across all three non-abelian arms (`SU2_ch4`, `SO3_ch4`, `SO4_ch4`) pass cleanly (`cos >= 0.999995`, `rel_err <= 0.00331`). One `finite_beta_prod` row on the abelian negative control exceeds the `0.015` threshold ({f_desc}), while its paired `ideal` check passes (`cos = 1.000000`, `rel_err <= 0.00038`), confirming exact EP gradients with modest finite-`beta`/tolerance curvature on the frustrated abelian control.")
++        pi_desc = ", ".join(
++            f"`{gf['arm']}` `{gf['checkpoint']}` `ideal` (`min_cos = {pc:.6f}`, `max_rel = {pr:.5f}`)"
++            for gf, pc, pr in gc_fail_paired_ideals
++        )
++        add(
++            f"6. **Post-hoc gradcheck disclosure (`{n_gc_pass}/{n_gc_total}` pass):** `PREREG_LOCK.json` specifies no preregistered decision rule for fresh-run gradcheck failures, so handling here is post-hoc. "
++            f"Adapted gradchecks cover 1 seed (`{f_lo}`), `witnessed` stratum only (no `1-orient` or `random_24` checkpoints). "
++            f"`{n_ideal_pass}/{n_ideal_tot}` `ideal` rows and `{n_nonab_pass}/{n_nonab_tot}` rows across the non-abelian arms ({', '.join(f'`{a}`' for a in nonab_arms)}) pass (`min_cos = {nonab_min_cos:.6f}`, `max_rel = {nonab_max_rel:.5f}`). "
++            f"`{len(gc_fails)}` `finite_beta_prod` row on the abelian negative control exceeds the `{gc_cos_thr}` / `{gc_rel_thr}` bounds ({f_desc}), while its paired `ideal` check passes ({pi_desc}). "
++            f"A candidate numerical mechanism (untested here) is relaxation-tolerance state error `~tol/λ_min` amplified by `1/(2β) = {inv_2beta:.0f}` on soft modes of the frustrated abelian control; testing it requires re-checking that checkpoint at tighter `prod_tol`."
++        )
+     add("")
+ 
+     # Section 1: Group Algebra & Splits
+-    add("## 1. Group Algebra (`2T` vs `S_4`), Topological Obstructions (`LT-45` / `LT-116`), & Balanced MILP Splits")
++    add("## 1. Group Algebra (`2T` vs `S_4`), Covering Obstructions (`LT-45` / `LT-116`), & Balanced MILP Splits")
+     add("")
+-    add("| Group | Order | Center `Z` | `ord(G')` | Conj. Classes | Irrep Degrees | Element Orders (`1/2/3/4/6`) | Unord NC (`z`-Anti) | Intercalates | Faithful Embeddings (`SU2 / SO3 / SO4 / U1`) |")
++    add(
++        "*Verification note:* Positive embeddings (`2T → SU(2), SO(4)`; `S_4 → SO(3), SO(4)`; and quotient `2T → A_4 ⊂ SO(3)`) are verified numerically by explicit matrix construction; "
++        "non-embeddings (`no (thm)`) and `irrep_degrees` rest on standard representation-theoretic theorems (`LT-116` for `2T → SO(3)` and the `V_4`/transposition involution argument for `S_4 → SU(2)`). "
++        "HiGHS MILP splits (`mip_rel_gap = 0.80`) return solver-extreme balanced masks rather than uniform draws from the balanced design (valid for paired arm contrasts; replay archived `mask_hex` strings in `results_oct24.json` for exact replication)."
++    )
++    add("")
++    add("| Group | Order | Center `Z` | `ord(G')` | Conj. Classes | Irrep Degrees (Thm) | Element Orders (`1/2/3/4/6`) | Unord NC (`z`-Anti) | Intercalates | Faithful Embeddings (`SU2 / SO3 / SO4 / U1`; `no` by Thm) |")
+     add("|---|---:|---|---:|---:|---|---|---:|---:|---|")
+     for gname in ("2T", "S_4"):
+         m = alg_meta[gname]
+         e = m["faithful_embeddings"]
+         eo = m["element_orders"]
+         ord_s = f"{eo.get(1,0)}/{eo.get(2,0)}/{eo.get(3,0)}/{eo.get(4,0)}/{eo.get(6,0)}"
+-        emb_s = " / ".join("YES" if e[k] else "no" for k in ("SU2", "SO3", "SO4", "U1"))
++        emb_s = " / ".join("YES (constr)" if e[k] else "no (thm)" for k in ("SU2", "SO3", "SO4", "U1"))
+         add(
+             f"| `{gname}` | {m['order']} | `{m['center']}` | {m['commutator_subgroup_order']} | {m['n_conjugacy_classes']} | "
+             f"`{m['irrep_degrees']}` | `{ord_s}` | `{m['nc_unord']} ({m['z_anti_unord']})` | {m['intercalates']} | `{emb_s}` |"
+         )
+     add("")
+-    add("**Latin-Square Baselines & Split Mask Diversity (Exact Balanced HiGHS MILP Splits, Seeds `381–395`):** *Replication note:* replay archived `mask_hex` strings in `results_oct24.json` rather than re-solving MILPs.")
++    add("**Weak Naked-Singles Latin-Propagation Reference & Split Mask Diversity (Exact Balanced HiGHS MILP Splits, Seeds `" + f"{f_lo}–{f_hi}" + "`):** *Note:* `Latin Uniform Cand Acc` uses naked-singles propagation only (no hidden singles or completion counting) and is a weak Latin-constraint reference, not a chance floor (true uniform chance is `" + f"1/{m_2t['order']} = {r24_chance:.4f}" + "`).")
+     add("")
+     add("| Group | Stratum | Unique Masks | Train / Held-Out | `rev_nc` Held Out | Latin Forced Acc | Latin Uniform Cand Acc |")
+     add("|---|---|---:|---|---:|---:|---:|")
+     for gname in ("2T", "S_4"):
+-        nc_w = "136/204" if gname == "2T" else "152/228"
+-        nc_1 = "204/204" if gname == "2T" else "228/228"
+-        for st, tr_ho, nc_s in [("witnessed", "360 / 216 (k=9)", nc_w), ("1-orient", "288 / 288 (k=12)", nc_1)]:
++        w_ex = [r for r in R["raw_runs"][gname][R["arms"][0]] if r["split_type"] == "witnessed"][0]
++        o_ex = [r for r in R["raw_runs"][gname][R["arms"][0]] if r["split_type"] == "1-orient"][0]
++        nc_tot = alg_meta[gname]["nc_unord"]
++        for st, ex in [("witnessed", w_ex), ("1-orient", o_ex)]:
+             lb = R["latin_baselines"][gname][st]
++            k_val = int(ex["ho_total"]) // int(alg_meta[gname]["order"])
++            tr_ho = f"{ex['train_total']} / {ex['ho_total']} (k={k_val})"
++            nc_s = f"{ex['rev_nc']['n']}/{nc_tot}"
+             add(f"| `{gname}` | `{st}` | {lb['unique_masks']}/{lb['n_splits']} | {tr_ho} | {nc_s} | {lb['latin_forced_mean']:.4f} | {lb['latin_uniform_mean']:.4f} |")
+     add("")
+ 
+     # Section 2: Arm Architecture & Dev Sweep
+-    add("## 2. Lie-Group Arm Geometry, Parameter Counts, & Symmetric Dev Sweep (`101–102`)")
++    add(f"## 2. Lie-Group Arm Geometry, Parameter Counts, & Symmetric Dev Sweep (`{d_lo}–{d_hi}`)")
+     add("")
+     add(
+-        f"**Dev Selection Disclosure:** All `{len(R['arms'])}` arms were calibrated symmetrically on dev seeds `101–102` using the 8-config bracketed grid "
++        f"**Dev Selection Disclosure:** All `{len(R['arms'])}` arms were calibrated symmetrically on dev seeds `{d_lo}–{d_hi}` using the `{len(D['grid'])}`-config bracketed grid "
+         f"(tie-break: `{D['tie_break_rule']}`; gradcheck gate `min_cos >= {D['min_gradcheck_cos_filter']}`, `max_rel <= {D['max_gradcheck_rel_filter']}` — identical in code, docstrings, and metadata). "
+-        f"Grid-edge audit (checking `lr_W`, `lr_op`, AND `wd_W`): **`{n_edge_arms}/{len(R['arms'])}` arms sit on a grid edge**."
++        f"Grid-edge audit (checking `lr_W`, `lr_op`, AND `wd_W`): **`{n_edge_arms}/{len(R['arms'])}` arms sit on a grid edge**. "
++        f"*Engine embedding note:* `ep_oct24_engine.py` embeds unit quaternions in `SO(4)` via `S·L(q)·S` with `S = diag(1, 1, -1, 1)` (conjugate to left multiplication `L(q)`, forming an isomorphic faithful `SU(2) → SO(4)` homomorphism)."
+     )
+     add("")
+     add("| Arm | Transport | `n_ch` | `d_ch` | State `D_T2` | Lie Dim (`R`) | Torus Rank | `gram_R` | `W` Params | Total Params | Dev Selected Config (`lr_W, lr_op, wd_W`) | Grid Edge (incl. `wd_W`) | Dev `2T` / `S_4` `ho_acc` | Dev101 `min_cos` (`max_rel`) |")
+@@ -796,20 +1018,26 @@
+             f"{dv['selected_dev_ho_2T']:.3f} / {dv['selected_dev_ho_S4']:.3f} | {dv['selected_dev101_min_cos']:.5f} ({dv['selected_dev101_max_rel']:.4f}) |"
+         )
+     add("")
+-    add("### 2B. Dev (`101–102`) vs Fresh (`381–395`) Witnessed Calibration Check")
++    add(f"### 2B. Dev (`{d_lo}–{d_hi}`) vs Fresh (`{f_lo}–{f_hi}`) Witnessed Calibration Check")
+     add("")
++    add(
++        f"*Winner's-curse & CI-bound note:* All `{n_neg_deltas}/{len(all_dev_deltas)}` `Fresh - Dev` deltas are negative (`{min_delta:+.3f}` to `{max_delta:+.3f}`), "
++        f"consistent with non-differential winner's-curse shrinkage from 2-seed dev selection. "
++        f"Proportion `t95` CIs marked with `*` have symmetric unbounded Student-`t` endpoints exceeding `[0, 1]` and are displayed clipped to `[0, 1]` (exact unclipped bounds archived in `audit_extract.json`)."
++    )
++    add("")
+     add("| Arm | Selected Cfg | Dev `2T` `ho` | Fresh `2T` `ho` `[t95]` | `Fresh - Dev (2T)` | Dev `S_4` `ho` | Fresh `S_4` `ho` `[t95]` | `Fresh - Dev (S_4)` |")
+     add("|---|---:|---:|---|---:|---:|---|---:|")
+     for row in ext["dev_vs_fresh_table"]:
+         add(
+             f"| `{row['arm']}` | {row['selected_cfg_idx']} | {row['dev_2T_ho']:.3f} | "
+-            f"{row['fresh_2T_ho']:.3f} {fmt_ci(row['fresh_2T_t95'], 3)} | {row['delta_2T']:+.3f} | "
+-            f"{row['dev_S4_ho']:.3f} | {row['fresh_S4_ho']:.3f} {fmt_ci(row['fresh_S4_t95'], 3)} | {row['delta_S4']:+.3f} |"
++            f"{row['fresh_2T_ho']:.3f} {fmt_prop_ci(row['fresh_2T_t95'], 3)} | {row['delta_2T']:+.3f} | "
++            f"{row['dev_S4_ho']:.3f} | {row['fresh_S4_ho']:.3f} {fmt_prop_ci(row['fresh_S4_t95'], 3)} | {row['delta_S4']:+.3f} |"
+         )
+     add("")
+ 
+     # Section 3: Primary Holm-Bonferroni Family (OC1-OC4) + Sensitivity
+-    add("## 3. Pre-Registered Primary Holm-Bonferroni Family (`OC1–OC4`, `n = 15` Fresh Seeds `381–395`)")
++    add(f"## 3. Pre-Registered Primary Holm-Bonferroni Family (`OC1–OC4`, `n = {n_fresh}` Fresh Seeds `{f_lo}–{f_hi}`)")
+     add("")
+     add("| ID | Contrast (Locked Keys Unchanged) | Mean +/- SD | `t95` CI | Median `[IQR]` | Signs (`+/-/0`) | Exact Tie-Perm `p` | Holm `p` (Two-Sided) | Reject `0.05` |")
+     add("|---|---|---:|---|---|---|---:|---:|---|")
+@@ -824,14 +1052,16 @@
+     add("")
+     add("### 3B. Post-Hoc Descriptive Sensitivity & Leave-One-Seed-Out (LOO) Robustness for `OC1–OC4`")
+     add("")
+-    add("| ID | Exact Tie-Perm `p` (Primary) | SciPy Exact Wilcoxon `p` | Sign-Test `p` | Pratt Wilcoxon `p` | Paired-`t` `p` | Worst LOO Tie-Perm `p` (Dropped Seed) |")
++    add("*Method note:* Pratt Wilcoxon uses exact enumeration when no tied absolute differences or zeros exist, and normal approximation when ties occur (indicated per row).")
++    add("")
++    add("| ID | Exact Tie-Perm `p` (Primary) | SciPy Exact Wilcoxon `p` | Sign-Test `p` | Pratt Wilcoxon `p` (Method) | Paired-`t` `p` | Worst LOO Tie-Perm `p` (Dropped Seed) |")
+     add("|---|---:|---:|---:|---:|---:|---|")
+     for pid, k, _ in prim_keys:
+         t = R["primary_tests"][k]
+         sn = rebuilt[k]["sens"]
+         add(
+             f"| **{pid}** | {fmt_p(t['tie_perm_p_two_sided'])} | {fmt_p(t['wilcoxon_p_two_sided'])} | "
+-            f"{fmt_p(sn['sign_p'])} | {fmt_p(sn['pratt_p'])} | {fmt_p(sn['paired_t_p'])} | "
++            f"{fmt_p(sn['sign_p'])} | {fmt_p(sn['pratt_p'])} ({sn['pratt_method']}) | {fmt_p(sn['paired_t_p'])} | "
+             f"{fmt_p(sn['loo_worst_p'])} (`{sn['loo_worst_seeds']}`) |"
+         )
+     add("")
+@@ -840,8 +1070,10 @@
+     add("## 4. Pre-Specified Secondary Contrasts (Substantive BH-FDR; `random_24` Split Out)")
+     add("")
+     add(
+-        "*Note on dependence & `1-orient` stratum:* The locked BH-FDR family includes arithmetic identities (`gengap = train - ho`) and indicator contrasts. "
+-        "All `1-orient` rows come from a secondary stratum of the same 15-seed cohort (k = 12: 288 held-out / 288 train; not an independent replication)."
++        f"*Note on algebraic dependence, structural zeros, & `1-orient` stratum:* The locked BH-FDR family is NOT a set of independent tests: "
++        f"`ho_acc = coset_acc - z_partner_rate` (exact identity on `2T`, so `arm_2T_wit = ({wit_2t_coset['mean_diff']:+.4f}) + ({wit_2t_zpr['mean_diff']:+.4f}) = {arm_2t_ho['mean_diff']:+.4f}`), "
++        f"`sgc = 1 - z_partner_rate / coset_acc`, `gengap = train - ho`, and the `SO3_ch4` term inside `faithful_hom_lift_OC1_SU2_vs_SO3_wit_crossover` is **structurally zero on `2T`** (`Tr(R)/3 >= -1/3 > -0.50` in `SO(3)`). "
++        f"All `1-orient` rows come from a secondary stratum of the same `{n_fresh}`-seed cohort (`k = 12`: `{ho_1_n}` held-out / `{tr_1_n}` train; not an independent replication)."
+     )
+     add("")
+     add("| Secondary Contrast (Locked Key) | Mean +/- SD | `t95` CI | Signs (`+/-/0`) | Exact Tie-Perm `p` | BH-FDR `q` |")
+@@ -865,9 +1097,15 @@
+     add("")
+ 
+     # Section 5: Complete Group x Stratum x Arm Performance Breakdown
+-    add("## 5. Complete `Group x Stratum x Arm` Performance Breakdown (`n = 15` Fresh Seeds)")
++    add(f"## 5. Complete `Group x Stratum x Arm` Performance Breakdown (`n = {n_fresh}` Fresh Seeds)")
+     add("")
+-    add("| Group | Stratum | Arm | Train Acc | Held-Out Acc `[t95]` | Coset (`2T/Z ≅ A_4`) Acc `[t95]` | `sign-given-coset` (Pooled) | `z`-Partner Errs | NC `comm_rate` (`swap_rate`) | `z`-Anti `comm_rate` |")
++    add(
++        f"*Estimator & metric note:* `z`-partner error rate is the **unconditional** sign-error metric on `2T` (`{100.0*su2_2t_zpr_w:.1f}%` `SU2_ch4`, `{100.0*so3_2t_zpr_w:.1f}%` `SO3_ch4`, `{100.0*so4_2t_zpr_w:.1f}%` `SO4_ch4`, `{100.0*u1_2t_zpr_w:.1f}%` `U1_ch8` on `witnessed`). "
++        f"`sign-given-coset` (`sgc`) is conditional on coset correctness and subject to selection (e.g., abelian `U1_ch8` attains seed-mean `sgc = {u1_2t_sgc_w_sm:.3f}` despite admitting no homomorphism with `z ↦ -1`); `OC2` is interpretable specifically because `SU2_ch4` and `SO3_ch4` have matched `A_4` coset accuracy (`{su2_2t_coset_w:.3f}` vs `{so3_2t_coset_w:.3f}`). "
++        f"Both pooled (`correct/coset`) and seed-mean `sgc` are shown below. `NC comm_rate (swap_rate)` reports order-commuting / order-swapped prediction rates on held-out non-commuting pairs. Proportion `t95` CIs marked `*` are clipped to `[0, 1]`."
++    )
++    add("")
++    add("| Group | Stratum | Arm | Train Acc | Held-Out Acc `[t95]` | Coset (`2T/Z ≅ A_4`) Acc `[t95]` | `sgc` Pooled (`Seed-Mean`) | `z`-Partner Errs | NC `comm_rate` (`swap_rate`) | `z`-Anti `comm_rate` |")
+     add("|---|---|---|---:|---|---|---:|---:|---:|---:|")
+     for g in ("2T", "S_4"):
+         for st in ("witnessed", "1-orient"):
+@@ -883,30 +1121,33 @@
+                     cc = sum(r["ho_coset_correct"] for r in sub)
+                     tot = sum(r["ho_total"] for r in sub)
+                     zh = sum(r["ho_z_partner_count"] for r in sub)
+-                    ax_s = f"{ax_m:.3f} {fmt_ci(ax_ci, 3)}"
+-                    sgc_s = f"{ec/cc:.3f} ({ec}/{cc})" if cc > 0 else "n/a"
++                    sgc_sm = float(np.mean([r["ho_sign_given_coset"] for r in sub]))
++                    ax_s = f"{ax_m:.3f} {fmt_prop_ci(ax_ci, 3)}"
++                    sgc_s = f"{ec/cc:.3f} ({sgc_sm:.3f}; {ec}/{cc})" if cc > 0 else "n/a"
+                     zp_s = f"{zh}/{tot} ({zh/tot:.3f})"
+                     za_vals = [r["rev_z_anti"]["comm_rate"] for r in sub if r["rev_z_anti"]["comm_rate"] is not None]
+                     za_s = f"{float(np.mean(za_vals)):.3f}" if za_vals else "n/a"
+                 else:
+                     ax_s, sgc_s, zp_s, za_s = "n/a", "n/a", "n/a", "n/a"
+                 add(
+-                    f"| `{g}` | `{st}` | `{arm}` | {tr_m:.3f} | {ho_m:.3f} {fmt_ci(ho_ci, 3)} | {ax_s} | "
++                    f"| `{g}` | `{st}` | `{arm}` | {tr_m:.3f} | {ho_m:.3f} {fmt_prop_ci(ho_ci, 3)} | {ax_s} | "
+                     f"{sgc_s} | {zp_s} | {nc_cm:.3f} ({nc_sw:.3f}) | {za_s} |"
+                 )
+     add("")
+ 
+-    # Section 6: Joint Same-Channel Homomorphism, Faithful-Lift, Quotient Homomorphism, & C1 Antipodality
+-    add("## 6. Joint Same-Channel Homomorphism Diagnostics (Faithful Lifts & Quotients) & `C1` Antipodality")
++    # Section 6: Joint Same-Channel Approximate Homomorphism & C1 Antipodality
++    add("## 6. Joint Same-Channel Approximate Homomorphism Diagnostics & `C1` Antipodality")
+     add("")
+     add(
+-        "All faithfulness and quotient diagnostics are evaluated jointly on the **EXACT SAME channel `c`** per seed: "
+-        "on `2T`, **Faithful Lift** = `opt_res < 0.25 & z_trace < -0.50` (`z -> -I`), **Non-Abelian `A_4` Quotient Hom** = `opt_res < 0.25 & z_trace > +0.50 & comm_norm > 0.50` (`z -> +I`, LT-116 obstruction signature!); "
+-        "on `S_4`, **Faithful Lift** = `opt_res < 0.25 & v4_dev_norm > 0.50` (`ker = {e}` since `V_4` is the unique minimal normal subgroup of `S_4`), **Quotient Hom** = `opt_res < 0.25 & v4_dev_norm <= 0.50`."
++        "All faithfulness and quotient indicators are evaluated jointly on the **exact same channel `c`** per seed using an **approximate homomorphism threshold (`opt_res < 0.25`, uncalibrated against a Haar-random or `random_24` null)**: "
++        "on `2T`, **Faithful Lift** = `opt_res < 0.25 & z_trace < -0.50` (`z -> -I`), **Non-Abelian `A_4` Quotient Hom** = `opt_res < 0.25 & z_trace > +0.50 & comm_norm > 0.50` (`z -> +I`); "
++        "on `S_4`, **Faithful Lift** = `opt_res < 0.25 & v4_dev_norm > 0.50` (`ker = {e}` since `V_4` is the unique minimal normal subgroup of `S_4`), **Quotient Hom** = `opt_res < 0.25 & v4_dev_norm <= 0.50`. "
++        "**Structural-zero disclosure (`†`):** For `SO3_ch4` on `2T`, every `R ∈ SO(3)` satisfies `Tr(R)/3 >= -1/3 > -0.50`, so `0/15` faithful lifts is **guaranteed by construction** (not an empirical zero). "
++        "Because raw `Best-Ch` summaries can include near-abelian channels (`comm_norm < 0.25`), the table also reports the **qualifying-channel** residual/witness/commutator means among seeds that satisfy the respective criterion."
+     )
+     add("")
+-    add("| Group | Stratum | Arm | `z`-Anti / NC `ff_cos` | Opt-Gauge Anti Res (All-Ch / Best-Ch) | Best-Ch Witness (`z_trace` on `2T`; `v4_dev` on `S_4`) | Best-Ch `comm_norm` | Faithful Lifts (Same-Ch) | Quotient Homs (All / Non-Abelian) |")
+-    add("|---|---|---|---:|---:|---:|---:|---:|---:|")
++    add("| Group | Stratum | Arm | `z`-Anti / NC `ff_cos` | Opt-Gauge Anti Res (All-Ch / Best-Ch) | Best-Ch Witness (`z_trace` / `v4_dev`) | Best-Ch `comm_norm` | Faithful Lifts (Same-Ch) | Quotient Homs (All / Non-Abelian) | Qualifying-Ch Means (`opt`, `wit`, `comm`) |")
++    add("|---|---|---|---:|---:|---:|---:|---:|---:|---|")
+     for g in ("2T", "S_4"):
+         for st in ("witnessed", "1-orient"):
+             for arm in R["arms"]:
+@@ -917,40 +1158,72 @@
+                     ff_v = float(np.mean([r["c1_antipodality"]["rev_nc"]["ff_cos"] for r in sub if r["c1_antipodality"]["rev_nc"] is not None]))
+                 hm = hom_map[(g, st, arm)]
+                 wit_s = f"{hm['best_ch_same_witness_mean']:+.3f}" if g == "2T" else f"{hm['best_ch_same_witness_mean']:.3f}"
++                f_str = f"{hm['n_seeds_faithful_lift']}/{hm['n_seeds']}†" if hm["faithful_structurally_impossible"] else f"{hm['n_seeds_faithful_lift']}/{hm['n_seeds']}"
++                q_parts = []
++                if hm["qual_faithful_opt_res_mean"] is not None:
++                    fw = f"{hm['qual_faithful_witness_mean']:+.3f}" if g == "2T" else f"{hm['qual_faithful_witness_mean']:.3f}"
++                    q_parts.append(f"F: {hm['qual_faithful_opt_res_mean']:.3f}, {fw}, {hm['qual_faithful_comm_mean']:.2f}")
++                if hm["qual_nonab_quot_opt_res_mean"] is not None:
++                    qw = f"{hm['qual_nonab_quot_witness_mean']:+.3f}" if g == "2T" else f"{hm['qual_nonab_quot_witness_mean']:.3f}"
++                    q_parts.append(f"Q_na: {hm['qual_nonab_quot_opt_res_mean']:.3f}, {qw}, {hm['qual_nonab_quot_comm_mean']:.2f}")
++                qual_s = "; ".join(q_parts) if q_parts else "n/a"
+                 add(
+                     f"| `{g}` | `{st}` | `{arm}` | {ff_v:+.3f} | "
+                     f"{hm['opt_res_mean']:.3f} / {hm['opt_res_best_ch_mean']:.3f} | "
+                     f"{wit_s} | {hm['best_ch_same_comm_mean']:.3f} | "
+-                    f"{hm['n_seeds_faithful_lift']}/{hm['n_seeds']} | "
+-                    f"{hm['n_seeds_quotient_hom']}/{hm['n_seeds']} ({hm['n_seeds_nonab_quotient_hom']}/{hm['n_seeds']}) |"
++                    f"{f_str} | "
++                    f"{hm['n_seeds_quotient_hom']}/{hm['n_seeds']} ({hm['n_seeds_nonab_quotient_hom']}/{hm['n_seeds']}) | {qual_s} |"
+                 )
+     add("")
+-    so4_2t_1or_hm = hom_map[("2T", "1-orient", "SO4_ch4")]
+-    so4_2t_1or_sgc = float(np.mean(ext["per_seed_cells"]["2T"]["1-orient"]["SO4_ch4"]["sign_given_coset"]))
+-    add("### 6B. Mechanistic Notes on Obstruction Signatures")
++
++    add("### 6B. Mechanistic Notes, Obstruction Signatures, & Post-Hoc Exploratory Observations")
+     add("")
++    sub05_desc = ", ".join(
++        f"seed `{r['seed']}` (`coset = {r['coset_acc']:.3f}`, `sgc = {r['sign_given_coset']:.3f}`, `train = {r['train_acc']:.3f}`)"
++        for r in so3_2t_wit_sub05
++    ) or "none"
++    near_ab_desc = ", ".join(str(s) for s in hm_so3_2t["best_ch_near_abelian_seeds"]) or "none"
+     add(
+-        f"- **Why `SO3_ch4` on `2T` achieves `sgc ≈ {so3_2t_sgc:.2f}` rather than `0.50`:** `SO3_ch4` discovers the exact non-abelian `2T/Z ≅ A_4` quotient homomorphism (`z -> +I`, `opt_res = {hm_so3_2t['opt_res_best_ch_mean']:.3f}`, `z_trace = {hm_so3_2t['best_ch_same_witness_mean']:+.3f}`) in **`{hm_so3_2t['n_seeds_nonab_quotient_hom']}/15` witnessed seeds** (recovering `A_4` cosets at `{so3_2t_coset:.3f}`, statistically indistinguishable from `SU2_ch4`'s `0.890`, `p = {fmt_p(sec['wit_2T_coset_SU2_vs_SO3']['tie_perm_p_two_sided'])}`). "
+-        f"While the transport operator `R(h) ∈ SO(3)` cannot distinguish `h` from `z·h`, the unconstrained input vectors `U(g) ∈ (S^2)^4` can still encode the sign of the *left* factor `g`, lifting `sign-given-coset` above `0.50` while still producing `{100.0*so3_2t_zpr:.1f}%` `z`-partner errors (vs `0.0%` for `SU2_ch4` and `SO4_ch4`)."
++        f"- **`SO3_ch4` on `2T` (approximate `A_4` quotient & heterogeneous per-seed `sgc`):** "
++        f"`SO3_ch4` finds an approximate non-abelian `2T/Z ≅ A_4` quotient channel (`z -> +I`) in **`{hm_so3_2t['n_seeds_nonab_quotient_hom']}/{hm_so3_2t['n_seeds']}` witnessed seeds** "
++        f"(on the **qualifying non-abelian quotient channel itself**: mean `opt_res = {hm_so3_2t['qual_nonab_quot_opt_res_mean']:.3f}`, `z_trace = {hm_so3_2t['qual_nonab_quot_witness_mean']:+.3f}`, `comm_norm = {hm_so3_2t['qual_nonab_quot_comm_mean']:.3f}`; "
++        f"note that raw best-residual channels include near-abelian channels with `comm_norm < 0.25` on seeds `{near_ab_desc}`). "
++        f"Behaviorally, `SO3_ch4` matches `SU2_ch4` on `A_4` coset accuracy (`{so3_2t_coset_w:.3f}` vs `{su2_2t_coset_w:.3f}`, diff `{wit_2t_coset['mean_diff']:+.3f}`, `t95 {fmt_ci(wit_2t_coset['t95_ci'], 3)}`) while incurring `{100.0*so3_2t_zpr_w:.1f}%` unconditional `z`-partner errors (vs `{100.0*su2_2t_zpr_w:.1f}%` for `SU2_ch4` and `{100.0*so4_2t_zpr_w:.1f}%` for `SO4_ch4`). "
++        f"Although seed-mean `sgc` is `{so3_2t_sgc_w_sm:.3f}` (pooled `{sum(r['ho_correct'] for r in R['raw_runs']['2T']['SO3_ch4'] if r['split_type']=='witnessed') / sum(r['ho_coset_correct'] for r in R['raw_runs']['2T']['SO3_ch4'] if r['split_type']=='witnessed'):.3f}`), "
++        f"`R(h)` is a free per-symbol parameter (only exact homomorphism channels force `R(z·h) = R(h)`), product signs in `2T` depend on both factors via the extension cocycle, and per-seed `sgc` is heterogeneous — "
++        f"including `{len(so3_2t_wit_sub05)}` witnessed seeds below `0.50` ({sub05_desc}); we therefore do not assert a mechanistic explanation for why the cross-seed `sgc` mean sits near `~0.80`."
+     )
+     add(
+-        f"- **Why `SU2_ch4` collapses completely on `S_4`:** Because every homomorphism `S_4 -> SU(2)` kills `A_4` (and `V_4`) and factors through `sgn: S_4 -> {{+I, -I}}`, `SU2_ch4` finds `0/15` faithful lifts and `0/15` quotient homomorphisms (`best_ch_opt_res = {hm_su2_s4['opt_res_best_ch_mean']:.3f}` wit / `{hom_map[('S_4','1-orient','SU2_ch4')]['opt_res_best_ch_mean']:.3f}` 1-or), collapsing to `ho_acc = {su2_s4_w:.3f}` (`wit`) and `0.169` (`1-orient`, below the `0.174` Latin-uniform baseline!)."
++        f"- **`SU2_ch4` on `S_4`:** Because every homomorphism `S_4 → SU(2)` kills `A_4` (and `V_4`) and factors through `sgn: S_4 → {{+I, -I}}`, "
++        f"`SU2_ch4` finds `{hm_su2_s4['n_seeds_faithful_lift']}/{hm_su2_s4['n_seeds']}` approximate faithful lifts and `{hm_su2_s4['n_seeds_quotient_hom']}/{hm_su2_s4['n_seeds']}` quotient homomorphisms "
++        f"(best-channel `opt_res = {hm_su2_s4['opt_res_best_ch_mean']:.3f}` wit / `{hm_su2_s4_1['opt_res_best_ch_mean']:.3f}` 1-or). "
++        f"Held-out accuracy is `{su2_s4_w:.3f}` on `witnessed` (still `{wit_su2_u1_s4['mean_diff']:+.3f}` above abelian `U1_ch8`, BH `q = {fmt_p(wit_su2_u1_s4['bh_fdr_q_tie_perm'])}`, and well above uniform chance `{r24_chance:.4f}`) "
++        f"and drops to `{su2_s4_1:.3f}` on `1-orient` — roughly the weak naked-singles Latin-propagation reference (`{s4_1or_latin_unif:.3f}`, untested difference `{su2_s4_1 - s4_1or_latin_unif:+.3f}`)."
+     )
+     add(
+-        f"- **Multi-channel specialization in `SO4_ch4` (`1-orient` `2T`):** Because `SO(4)` contains BOTH `SU(2)` (spinor) and `SO(3)` (bosonic `A_4` quotient), on `witnessed` `2T` `SO4_ch4` discovers faithful lifts in `{hm_so4_2t['n_seeds_faithful_lift']}/15` seeds (`ho = 0.996`, `sgc = 1.000`). On the harder `1-orient` `2T` stratum (zero two-orientation NC witnesses), `SO4_ch4` finds faithful lifts in `{so4_2t_1or_hm['n_seeds_faithful_lift']}/15` seeds and `A_4` quotient channels in `{so4_2t_1or_hm['n_seeds_nonab_quotient_hom']}/15` (`sgc = {so4_2t_1or_sgc:.3f}`), whereas `SU2_ch4` — which has ONLY the spinor cover and cannot cheat via `A_4 ⊂ SO(3)` — maintains `{hom_map[('2T','1-orient','SU2_ch4')]['n_seeds_faithful_lift']}/15` faithful lifts and `sgc = 0.993`!"
++        f"- **Post-hoc exploratory observation (outside BH-FDR) — `SO4_ch4` vs `SU2_ch4` on `1-orient` `2T`:** "
++        f"On `witnessed` `2T`, `SO4_ch4` achieves `ho = {so4_2t_w:.3f}`, seed-mean `sgc = {so4_2t_sgc_w_sm:.3f}`, and `{hm_so4_2t['n_seeds_faithful_lift']}/{hm_so4_2t['n_seeds']}` approximate faithful lifts. "
++        f"On the harder `1-orient` `2T` stratum (zero two-orientation NC witnesses), however, `SO4_ch4` drops to `{hm_so4_2t_1['n_seeds_faithful_lift']}/{hm_so4_2t_1['n_seeds']}` faithful lifts and `{hm_so4_2t_1['n_seeds_nonab_quotient_hom']}/{hm_so4_2t_1['n_seeds']}` `A_4` quotient channels, "
++        f"with an unconditional `z`-partner error rate (`{100.0*so4_2t_zpr_1:.1f}%`) comparable to `SO3_ch4`'s (`{100.0*so3_2t_zpr_1:.1f}%`; post-hoc `SO4 - SO3` diff `{ph_zpr['mean_diff']:+.4f}`, signs `{ph_zpr['n_pos']}/{ph_zpr['n_neg']}/{ph_zpr['n_zero']}`, exact tie-perm `p = {fmt_p(ph_zpr['tie_perm_p_two_sided'])}`) — including seed `{so4_2t_1or_worst['seed']}`, which reaches `sgc = {so4_2t_1or_worst['sign_given_coset']:.3f}` over `{so4_2t_1or_worst['ho_coset_correct']}` coset-correct items (`{so4_worst_z:+.1f}σ` from `0.50`, systematic sign anti-generalization). "
++        f"Post-hoc `SU2_ch4 - SO4_ch4` contrasts on `1-orient` `2T` (uncorrected, outside BH-FDR): "
++        f"element accuracy shows **no distinguishable effect** (`{su2_2t_1:.3f}` vs `{so4_2t_1:.3f}`, diff `{ph_ho['mean_diff']:+.4f}`, signs `{ph_ho['n_pos']}/{ph_ho['n_neg']}/{ph_ho['n_zero']}`, exact tie-perm `p = {fmt_p(ph_ho['tie_perm_p_two_sided'])}`); "
++        f"seed-mean `sgc` favors `SU2_ch4` (`{su2_2t_sgc_1_sm:.3f}` vs `{so4_2t_sgc_1_sm:.3f}`, diff `{ph_sgc['mean_diff']:+.4f}`, signs `{ph_sgc['n_pos']}/{ph_sgc['n_neg']}/{ph_sgc['n_zero']}`, uncorrected exact `p = {fmt_p(ph_sgc['tie_perm_p_two_sided'])}`, `{hm_su2_2t_1['n_seeds_faithful_lift']}/{hm_su2_2t_1['n_seeds']}` faithful lifts). "
++        f"**Material caveat:** faithful embeddability alone (`2T ↪ SO(4)`) does not guarantee central-sign generalization when an `A_4 ⊂ SO(3) ⊂ SO(4)` quotient solution is also accessible in the transport group."
+     )
+     add("")
+ 
+     # Section 7: Separate Non-Latin Leak Detectors
+-    add("## 7. Separately Reported Non-Latin Random-Table Leak Detectors (`random_24`, Chance = `1/24 = 0.04167`)")
++    add(f"## 7. Separately Reported Non-Latin Label-Leakage Detectors (`random_24`, Chance = `1/{m_2t['order']} = {r24_chance:.5f}`)")
+     add("")
++    add("*Scope note:* `random_24` is a balanced non-Latin table that detects label leakage; it does not rule out shortcuts exploiting Latin-square structure (which the double-dissociation crossover largely cancels; a non-group Latin quasigroup control is left for follow-up).")
++    add("")
+     add("| Leak Detector | Chance | Arm | Mean Held-Out `[t95]` | `Delta` vs Chance | Exact Tie-Perm `p` |")
+     add("|---|---:|---|---:|---:|---:|")
+     for arm in R["arms"]:
+         t = R["leak_detector_tests"]["random_24"][arm]
+         ci = t["ho_ci"]
+         add(
+-            f"| `random_24` | {t['chance']:.5f} | `{arm}` | {ci['mean']:.4f} {fmt_ci(ci['t95_ci'], 4)} | "
++            f"| `random_24` | {t['chance']:.5f} | `{arm}` | {ci['mean']:.4f} {fmt_prop_ci(ci['t95_ci'], 4)} | "
+             f"{t['mean_diff']:+.4f} | {fmt_p(t['tie_perm_p_two_sided'])} |"
+         )
+     add("")
+@@ -959,13 +1232,13 @@
+     add("## 8. EP Gradient Fidelity (Init & Adapted, Both `ideal` and `finite_beta_prod` on Both `2T` & `S_4`) & Cap-Hit Breakdown")
+     add("")
+     add(
+-        f"**Gradcheck & All-{m_all['n_total_episodes']}-Episode Manifold / C1 Residual Summary:** `{n_gc_pass}/{n_gc_total}` checked rows satisfy "
+-        f"`cos >= {GRADCHECK_COS_THRESHOLD}` and `rel_err <= {GRADCHECK_REL_THRESHOLD}` (consistent across code, docstrings, dev filter, and report; "
+-        f"observed `min_cos = {min_gc_cos:.6f}`, `max_rel = {max_gc_rel:.5f}`; dev winner `max_rel = {dev_max_rel:.4f}`). "
+-        f"Across **ALL `{m_all['n_total_episodes']}` fresh episodes**: `max_orth_err = {m_all['max_orth_err']:.3e}`, `max_det_err = {m_all['max_det_err']:.3e}`, "
+-        f"`min_det_real = {m_all['min_det_real']:.15f}`, `max_u_norm_err = {m_all['max_u_norm_err']:.3e}`, total cap hits = `{tot_caps_all}`. "
+-        f"Across **ALL `{m_all['n_c1_episodes']}` C1 diagnostic episodes**: `max_clamped_o0_res = {m_all['max_c1_clamped_o0_res']:.7e}`, `max_free_res = {m_all['max_c1_free_res']:.7e}` "
+-        f"(`{m_all['c1_unconv_vs_eval_tol']}/{m_all['n_c1_episodes']}` unconverged vs `EVAL_TOL = {eval_tol:.0e}`)."
++        f"**Gradcheck & All-{m_all['n_total_episodes']}-Episode Manifold / Convergence Summary:** `{n_gc_pass}/{n_gc_total}` checked rows satisfy "
++        f"`cos >= {gc_cos_thr}` and `rel_err <= {gc_rel_thr}` (consistent across code, docstrings, dev filter, and lock; "
++        f"observed overall `min_cos = {min_gc_cos:.6f}`, `max_rel = {max_gc_rel:.5f}`; non-abelian `{n_nonab_pass}/{n_nonab_tot}` rows: `min_cos = {nonab_min_cos:.6f}`, `max_rel = {nonab_max_rel:.5f}`; `ideal` `{n_ideal_pass}/{n_ideal_tot}` pass; dev winner `max_rel = {dev_max_rel:.4f}`). "
++        f"Adapted checkpoints cover seed `{f_lo}` (`witnessed` only; no `1-orient` or `random_24` checkpoints); handling of the `{len(gc_fails)}` `{gc_fails[0]['arm']}` `{gc_fails[0]['regime']}` excursion is post-hoc (see Qualification #6). "
++        f"Across **ALL `{m_all['n_total_episodes']}` fresh episodes (`{tot_sweeps_all:,}` total sweeps)**: **`{tot_caps_all}` cap hits**, `max_orth_err = {m_all['max_orth_err']:.3e}`, `max_det_err = {m_all['max_det_err']:.3e}`, "
++        f"`min_det_real = {m_all['min_det_real']:.15f}`, `max_u_norm_err = {m_all['max_u_norm_err']:.3e}`. "
++        f"Across **ALL `{m_all['n_c1_episodes']}` C1 diagnostic episodes**: `max_clamped_o0_res = {m_all['max_c1_clamped_o0_res']:.7e}`, `max_free_res = {m_all['max_c1_free_res']:.7e}` (`{m_all['c1_unconv_vs_eval_tol']}/{m_all['n_c1_episodes']}` unconverged vs `EVAL_TOL = {eval_tol:.0e}`)."
+     )
+     add("")
+     add("| Arm | Checkpoint | Regime | `W` cos (rel_err) | `U_tan` cos (rel_err) | `R_tan` cos (rel_err) | Max Res | Check |")
+@@ -974,8 +1247,8 @@
+         bw, bu, brk = g["blocks"]["W"], g["blocks"]["U_tan"], g["blocks"]["R_tan"]
+         mres = max(g["free_res"], g["pos_res"], g["neg_res"])
+         ok = (
+-            min(bw["cosine"], bu["cosine"], brk["cosine"]) >= GRADCHECK_COS_THRESHOLD
+-            and max(bw["rel_err"], bu["rel_err"], brk["rel_err"]) <= GRADCHECK_REL_THRESHOLD
++            min(bw["cosine"], bu["cosine"], brk["cosine"]) >= gc_cos_thr
++            and max(bw["rel_err"], bu["rel_err"], brk["rel_err"]) <= gc_rel_thr
+         )
+         add(
+             f"| `{g['arm']}` | `{g['checkpoint']}` | `{g['regime']}` | "
+@@ -983,12 +1256,13 @@
+             f"{brk['cosine']:.6f} ({brk['rel_err']:.5f}) | {mres:.1e} | {'PASS' if ok else 'FAIL'} |"
+         )
+     add("")
+-    add(f"### 8B. Cap-Hit & Evaluation-Residual Breakdown by `Arm x Group x Stratum` (`{tot_unconv_eval}/{tot_episodes}` Unconverged Eval Episodes vs `EVAL_TOL = {eval_tol:.0e}`)")
++    add(f"### 8B. Cap-Hit & Evaluation-Residual Breakdown by `Arm x Group x Stratum` (`{tot_caps_all}` Cap Hits Across `{tot_sweeps_all:,}` Sweeps)")
+     add("")
+     add(
+-        f"*Metric note:* `Cap Hits / 100 Sweeps` = `100 * (free_cap_hits + nudge_cap_hits) / total_sweeps`. Per-arm totals: "
++        f"*Convergence-metric note:* The relaxation kernel terminates at the first step where the force residual drops below `EVAL_TOL = {eval_tol:.0e}`, so with **`{tot_caps_all}` cap hits** across all `{tot_sweeps_all:,}` sweeps, "
++        f"`{tot_unconv_eval}/{tot_episodes}` unconverged eval episodes (`max_eval_res = {m_all['max_eval_res_all_episodes']:.7e}`) follows by stopping-criterion construction; the informative convergence metric is **`{tot_caps_all}` cap hits** (max `{max(cap_per100_by_arm.values()):.3f}` per 100 sweeps across all arms: "
+         + ", ".join(f"`{a}` = `{cap_per100_by_arm[a]:.3f}`" for a in R["arms"])
+-        + f". Max eval residual across all `{tot_episodes}` fresh episodes = `{m_all['max_eval_res_all_episodes']:.7e}` (counted strictly vs `EVAL_TOL = {eval_tol:.0e}`)."
++        + ")."
+     )
+     add("")
+     add(f"| Arm | Group | Stratum | Sweeps | Free Cap Hits | Nudge Cap Hits | Cap Hits / 100 Sweeps | Max Free/Nudge Res | Unconv Eval (`>={eval_tol:.0e}`) | Max Eval Res |")
+@@ -1008,8 +1282,12 @@
+     add(f"- **Preregistration locked at (UTC):** `{L['locked_at_utc']}` (local and self-attested; `{lock_to_start_sec}s` before fresh run start)")
+     add(f"- **Fresh cohort started (UTC):** `{R['started_at_utc']}` | **Finished (UTC):** `{R['finished_at_utc']}` (`{R['total_elapsed_sec']:.1f}s`)")
+     add(f"- **Environment:** Python `{R['library_versions']['python']}`, NumPy `{R['library_versions']['numpy']}`, SciPy `{R['library_versions']['scipy']}`, Numba `{R['library_versions']['numba']}`")
+-    add("- **Replication note:** Independent replicators should replay the archived `mask_hex` split bitmasks in `results_oct24.json` rather than re-solving HiGHS MILPs from scratch.")
+-    add("- **Audit bundle contents:** All 7 locked artifacts (`oct24_group_tasks.py`, `ep_oct24_engine.py`, `dev_sweep_oct24.py`, `run_oct24_falsifier.py`, `dev_sweep_oct24.json`, `PREREG_LOCK.json`, `results_oct24.json`) are hashed below; `audit_extract.json` exports `OC1–OC4` `seed_diffs`, per-seed arrays for all 16 `(group × stratum × arm)` cells and `random_24`, dev stage-1 per-config tables, per-seed obstructed-cell diagnostics, and all-300 manifold/C1 residual maxima.")
++    add("- **Replication & `-O` scope note:** Independent replicators should replay the archived `mask_hex` split bitmasks in `results_oct24.json` rather than re-solving HiGHS MILPs. The `python3` vs `python3 -O` determinism check covers `generate_report.py` only (locked experiment modules use bare `assert`s; the fresh run's `sys.flags.optimize` was not recorded in `results_oct24.json` (operator-attested: run without `-O`)).")
++    locked_list_s = ", ".join(f"`{fn}`" for fn in L["code_and_dev_sha256"].keys())
++    add(
++        f"- **Audit bundle contents:** `{n_locked_files}` locked pre-run code/dev artifacts ({locked_list_s}), `PREREG_LOCK.json`, and `results_oct24.json` are verified bit-identical to their Round-1 digests via explicit `_require` checks; "
++        f"`audit_extract.json` exports `OC1–OC4` `seed_diffs`, per-seed arrays for all `16` `(group × stratum × arm)` cells and `random_24`, post-hoc `1-orient` `SU2 vs SO4` contrasts, qualifying-channel homomorphism summaries, dev stage-1 per-config tables, per-seed obstructed-cell diagnostics, and all-`{m_all['n_total_episodes']}` manifold/C1 residual maxima."
++    )
+     add("")
+     add("```text")
+     add(shasum_raw)
+@@ -1047,7 +1325,8 @@
+ 
+     for hm in ext["joint_per_channel_hom"]:
+         wit_s = f"{hm['best_ch_same_witness_mean']:+.3f}" if hm["group"] == "2T" else f"{hm['best_ch_same_witness_mean']:.3f}"
+-        needle = f"{hm['opt_res_mean']:.3f} / {hm['opt_res_best_ch_mean']:.3f} | {wit_s} | {hm['best_ch_same_comm_mean']:.3f} | {hm['n_seeds_faithful_lift']}/{hm['n_seeds']} | {hm['n_seeds_quotient_hom']}/{hm['n_seeds']} ({hm['n_seeds_nonab_quotient_hom']}/{hm['n_seeds']})"
++        f_str = f"{hm['n_seeds_faithful_lift']}/{hm['n_seeds']}†" if hm["faithful_structurally_impossible"] else f"{hm['n_seeds_faithful_lift']}/{hm['n_seeds']}"
++        needle = f"{hm['opt_res_mean']:.3f} / {hm['opt_res_best_ch_mean']:.3f} | {wit_s} | {hm['best_ch_same_comm_mean']:.3f} | {f_str} | {hm['n_seeds_quotient_hom']}/{hm['n_seeds']} ({hm['n_seeds_nonab_quotient_hom']}/{hm['n_seeds']})"
+         _require(needle in text, f"Missing §6 joint per-channel row for {hm['group']} {hm['stratum']} {hm['arm']}")
+ 
+     for row in ext["cap_eval_breakdown"]:
+@@ -1089,12 +1368,16 @@
+     T2t, meta_2t = make_2t_table()
+     Ts4, meta_s4 = make_s4_table()
+     verify_2t_quotient_homomorphism(T2t)
++    # Explicit non-assert verification checks (still active under python3 -O!)
++    _require(T2t.shape == (24, 24) and meta_2t["center"] == [0, 12] and meta_2t["intercalates"] == 144, "2T algebra check failed")
++    _require(Ts4.shape == (24, 24) and meta_s4["center"] == [0] and meta_s4["intercalates"] == 1296, "S_4 algebra check failed")
++    _require(meta_2t["nc_unord"] == 204 and meta_s4["nc_unord"] == 228, "NC count check failed")
+     alg_meta = {"2T": meta_2t, "S_4": meta_s4}
+ 
+     ext = extract_diagnostics(R, D, L)
+     extract_payload = {
+-        "schema_version": "d406_octahedral_2T_vs_S4_audit_extract_v1",
+-        "gradcheck_thresholds": {"min_cosine": GRADCHECK_COS_THRESHOLD, "max_rel_err": GRADCHECK_REL_THRESHOLD},
++        "schema_version": "d406_octahedral_2T_vs_S4_audit_extract_v2",
++        "gradcheck_thresholds": L["gradcheck_thresholds"],
+         "group_algebra_verified": alg_meta,
+         **ext,
+     }
+@@ -1125,16 +1408,24 @@
+         hashes["audit_extract.json"] = ext_dig
+         shasum_raw = "\n".join(f"{hashes[fn]}  {fn}" for fn in files_to_hash)
+ 
++    # Full-dict lock reconciliation + Round-1 pinned digests for PREREG_LOCK.json and results_oct24.json (F2)
++    ROUND1_PINNED_DIGESTS = {
++        "PREREG_LOCK.json": "0e6f2b435e7ef79a3e812d3531dc95db504e2af098d231fb02ff9952fb899211",
++        "results_oct24.json": "4af62543d7fe72ec5a2e223060ebdcbb18c77dcfdd3387a7ab6fc6ee8060cd6c",
++    }
++    _require(R["prereg_lock"] == L, "Full PREREG_LOCK dict mismatch between results_oct24.json and PREREG_LOCK.json!")
+     for fn, expected in L["code_and_dev_sha256"].items():
+         _require(hashes[fn] == expected, f"LOCK MISMATCH on {fn}: expected {expected}, got {hashes[fn]}")
+-        _require(R["prereg_lock"]["code_and_dev_sha256"][fn] == expected, f"results_oct24.prereg_lock mismatch on {fn}")
++    for fn, expected in ROUND1_PINNED_DIGESTS.items():
++        _require(hashes[fn] == expected, f"ROUND-1 PINNED DIGEST MISMATCH on {fn}: expected {expected}, got {hashes[fn]}")
+     _require(R["started_at_utc"] >= L["locked_at_utc"], "Fresh run started before PREREG_LOCK timestamp!")
+     _require(R["finished_at_utc"] >= R["started_at_utc"], "Fresh run finished before it started!")
+ 
+     prov_logs = [
+-        f"PASS [lock_verification]: all {len(L['code_and_dev_sha256'])} locked code/dev files match PREREG_LOCK.json and results_oct24.json bit-for-bit via external shasum -a 256",
++        f"PASS [lock_verification]: full PREREG_LOCK.json dict equals results_oct24['prereg_lock'] (incl. locked_at_utc) and all {len(L['code_and_dev_sha256'])} locked code/dev files match bit-for-bit via external shasum -a 256",
++        f"PASS [round1_pinned_digests]: PREREG_LOCK.json and results_oct24.json match their pinned Round-1 SHA-256 digests bit-for-bit",
+         f"PASS [timestamp_order]: verified locked_at_utc ({L['locked_at_utc']}) <= started_at_utc ({R['started_at_utc']}) <= finished_at_utc ({R['finished_at_utc']})",
+-        "PASS [algebra_reverify]: 2T (SL(2,3), order 24, z=12, 2T/Z ~= A_4) and S_4 (O, order 24, V_4 minimal normal subgroup) verified numerically",
++        f"PASS [algebra_reverify]: 2T (order {meta_2t['order']}, Z={meta_2t['center']}, nc={meta_2t['nc_unord']}, intercalates={meta_2t['intercalates']}) and S_4 (order {meta_s4['order']}, Z={meta_s4['center']}, nc={meta_s4['nc_unord']}, intercalates={meta_s4['intercalates']}) verified via explicit _require checks (note: oct24_group_tasks internal asserts only run without -O)",
+     ]
+     rec_logs, rebuilt = reconcile_primary_from_raw(R)
+     prov_logs.extend(rec_logs)
+@@ -1177,7 +1468,7 @@
+     )
+     _require(match, f"Determinism mismatch: disk=({report_sha},{extract_sha}) std={h_std} opt={h_opt}")
+     prov_logs.append(
+-        f"PASS [determinism]: python3 vs python3 -O: "
++        f"PASS [determinism]: generate_report.py python3 vs python3 -O (report generator only): "
+         f"REPORT.md (python3={h_std['report_sha256']}, python3-O={h_opt['report_sha256']}), "
+         f"audit_extract.json (python3={h_std['extract_sha256']}, python3-O={h_opt['extract_sha256']}) -> MATCH=YES"
+     )

@@ -1,0 +1,220 @@
+{
+  "timestamp_utc": "2026-11-27T02:37:47Z",
+  "provenance": {
+    "timestamp_utc": "2026-11-27T02:29:02Z",
+    "foundation_lean_integrate2_head": "c51950498ea0f59e07a378c673cf1123cb0608d9",
+    "foundation_lean_integrate2_status_short": "M Foundation/Rung0_Substrate/BinaryTetrahedralObstruction.lean\n M Foundation/Rung2_Matter_3D/ValleyDiracFrobeniusSchur.lean\n M Foundation/Upstream/QuaternionSU2.lean\n M experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md\n M experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json\n M experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv\n M generated/living_mind_inventory.json\n M generated/living_mind_status.md\n M generated/program_status.md\n M generated/registry.yaml",
+    "v1_organism_status_short": "",
+    "v1_core_tree_entries": 14,
+    "v1_core_tree_sha256": "792dbbc88011c6610f98845a5b84db19cf8f5f0cc830240247aa04f354156d7d",
+    "v1_core_tree_matches_expected": true,
+    "v1_core_max_mtime_utc": "2026-11-26T15:52:39Z",
+    "v1_core_file_count": 17,
+    "d1244_config": {
+      "path": "/Users/parzival/workspace/foundation-runs/d1244/gate_l/FCXP0KSL_R64_W64_life_101.json",
+      "sha256": "d65970e1c51a814769e51cd240094d34ee5e425d858756dd704c5455556dfcba",
+      "mtime_utc": "2026-11-13T12:08:51Z"
+    },
+    "true_holonomy_organ_sha256": "0bf120326febba22ff08b6d1fd8fd922dc645029fba7c1aa5ef3fce2fe0e044b",
+    "run_d407_sha256": "33dd7fca1ffb684f13c00ed4f3c2fcf88e650371e8ea57ea205a802f9cec3745",
+    "numpy_version": "2.3.5",
+    "scipy_version": "1.17.0",
+    "numba_version": "0.64.0",
+    "python_version": "3.11.2",
+    "sys_flags_optimize": 0
+  },
+  "gradchecks": {
+    "pos_only_bank0_g05_ns00": {
+      "gradcheck_mode": "pos_only_gradcheck",
+      "bank_id": 0,
+      "ideal_asymptotic": {
+        "gradcheck_mode": "pos_only_gradcheck",
+        "bank_id": 0,
+        "n_active_trials": 2,
+        "beta": 0.001,
+        "cos_sim": 0.9999999999993017,
+        "rel_err": 2.1329870676411827e-06,
+        "c_only_cos_sim": 0.9999999999945018,
+        "c_only_rel_err": 3.3249027989981008e-06,
+        "max_free_residual": 9.571877949023662e-13,
+        "max_pos_residual": 9.931312203126891e-13,
+        "max_neg_residual": 9.998644797104997e-13,
+        "pass": true
+      },
+      "actual_training_config": {
+        "gradcheck_mode": "pos_only_gradcheck",
+        "bank_id": 0,
+        "n_active_trials": 2,
+        "beta": 0.05,
+        "cos_sim": 0.9999956971138546,
+        "rel_err": 0.005211798083344834,
+        "c_only_cos_sim": 0.9999656598733464,
+        "c_only_rel_err": 0.008306464977997564,
+        "max_free_residual": 9.847705952266428e-07,
+        "max_pos_residual": 9.948311590240746e-07,
+        "max_neg_residual": 9.838365916870793e-07,
+        "pass": true
+      },
+      "pass": true
+    },
+    "pos_only_bank1_shared_slot_isolation": {
+      "gradcheck_mode": "pos_only_gradcheck",
+      "bank_id": 1,
+      "ideal_asymptotic": {
+        "gradcheck_mode": "pos_only_gradcheck",
+        "bank_id": 1,
+        "n_active_trials": 2,
+        "beta": 0.001,
+        "cos_sim": 0.9999999999999357,
+        "rel_err": 3.840975092717381e-07,
+        "c_only_cos_sim": 0.9999999999998092,
+        "c_only_rel_err": 6.334174892641555e-07,
+        "max_free_residual": 9.137014031705153e-13,
+        "max_pos_residual": 9.9424446873923e-13,
+        "max_neg_residual": 9.838645846889544e-13,
+        "pass": true
+      },
+      "actual_training_config": {
+        "gradcheck_mode": "pos_only_gradcheck",
+        "bank_id": 1,
+        "n_active_trials": 2,
+        "beta": 0.05,
+        "cos_sim": 0.9999996021689727,
+        "rel_err": 0.0009425482517280437,
+        "c_only_cos_sim": 0.9999988173226153,
+        "c_only_rel_err": 0.0015789790558040748,
+        "max_free_residual": 8.474429123116528e-07,
+        "max_pos_residual": 9.8459865564451e-07,
+        "max_neg_residual": 9.962553956605141e-07,
+        "pass": true
+      },
+      "pass": true,
+      "shared_slot_bank0_zero_leak_verified": true
+    }
+  },
+  "n4_seeds": {
+    "101": {
+      "seed": 101,
+      "n4_active_op_branch": {
+        "pass": true,
+        "op_clamped_branch_calls": 1251,
+        "factored_reads": 1251,
+        "total_reads": 1344,
+        "n_digest_fields": 11,
+        "digest_ref": {
+          "C": "cc81c37921b36fc69cf48757a833842d74fb627151a24788ebb49f04074e3c69",
+          "state": "3bca8b2fcc1ba1b97e2c3f04e18cd761050a0ba26e2b7a364ba7448fa5121457",
+          "in_use": "8a17f3fc6d8e4ca1c9732370da9a610c7c2e557a1b6dda30f384eeabc23df39d",
+          "presentations": "7c2b376c25af55d3807b7138b20435f4262963191463d3bac9dd07425a0fd9d3",
+          "stats": "cd3256b41662ecc2b873bf783eaec4aecdafcad84650a60d9024b0f3b122c2a9",
+          "elapsed": "38065.0",
+          "bank_state": "35a5b59d63690761fbcc2f5bfc50284b609febc031cec036b50fe6c516d5fe21",
+          "amp_mean": "bad39015c7b0e823fa9840d837d86e015363d8fcae57f9530570f6ec30789957",
+          "bank_resource": "3cfbf8df52e42ab7ce600334d17ccf35032ddb8fd4b8bbb15631b4c7f6c3a320",
+          "key_weight": "be5df22ef0192b06d06a4a78dd0c4d7d0ab60066997a4ac66ec1117ac52a0dab",
+          "ctx_w": "1e4e8f5fa58f9d0aecccc466bf2e07fa597b87b022407060914038c72e988a3e"
+        },
+        "digest_op0": {
+          "C": "cc81c37921b36fc69cf48757a833842d74fb627151a24788ebb49f04074e3c69",
+          "state": "3bca8b2fcc1ba1b97e2c3f04e18cd761050a0ba26e2b7a364ba7448fa5121457",
+          "in_use": "8a17f3fc6d8e4ca1c9732370da9a610c7c2e557a1b6dda30f384eeabc23df39d",
+          "presentations": "7c2b376c25af55d3807b7138b20435f4262963191463d3bac9dd07425a0fd9d3",
+          "stats": "cd3256b41662ecc2b873bf783eaec4aecdafcad84650a60d9024b0f3b122c2a9",
+          "elapsed": "38065.0",
+          "bank_state": "35a5b59d63690761fbcc2f5bfc50284b609febc031cec036b50fe6c516d5fe21",
+          "amp_mean": "bad39015c7b0e823fa9840d837d86e015363d8fcae57f9530570f6ec30789957",
+          "bank_resource": "3cfbf8df52e42ab7ce600334d17ccf35032ddb8fd4b8bbb15631b4c7f6c3a320",
+          "key_weight": "be5df22ef0192b06d06a4a78dd0c4d7d0ab60066997a4ac66ec1117ac52a0dab",
+          "ctx_w": "1e4e8f5fa58f9d0aecccc466bf2e07fa597b87b022407060914038c72e988a3e"
+        },
+        "digest_diffs": {}
+      },
+      "n4_force_op_off": {
+        "pass": true,
+        "op_clamped_branch_calls": 0,
+        "factored_reads": 0,
+        "n_digest_fields": 11,
+        "digest_off": {
+          "C": "cc81c37921b36fc69cf48757a833842d74fb627151a24788ebb49f04074e3c69",
+          "state": "3bca8b2fcc1ba1b97e2c3f04e18cd761050a0ba26e2b7a364ba7448fa5121457",
+          "in_use": "8a17f3fc6d8e4ca1c9732370da9a610c7c2e557a1b6dda30f384eeabc23df39d",
+          "presentations": "7c2b376c25af55d3807b7138b20435f4262963191463d3bac9dd07425a0fd9d3",
+          "stats": "cd3256b41662ecc2b873bf783eaec4aecdafcad84650a60d9024b0f3b122c2a9",
+          "elapsed": "38065.0",
+          "bank_state": "35a5b59d63690761fbcc2f5bfc50284b609febc031cec036b50fe6c516d5fe21",
+          "amp_mean": "bad39015c7b0e823fa9840d837d86e015363d8fcae57f9530570f6ec30789957",
+          "bank_resource": "3cfbf8df52e42ab7ce600334d17ccf35032ddb8fd4b8bbb15631b4c7f6c3a320",
+          "key_weight": "be5df22ef0192b06d06a4a78dd0c4d7d0ab60066997a4ac66ec1117ac52a0dab",
+          "ctx_w": "1e4e8f5fa58f9d0aecccc466bf2e07fa597b87b022407060914038c72e988a3e"
+        },
+        "digest_diffs": {}
+      }
+    },
+    "102": {
+      "seed": 102,
+      "n4_active_op_branch": {
+        "pass": true,
+        "op_clamped_branch_calls": 1227,
+        "factored_reads": 1227,
+        "total_reads": 1344,
+        "n_digest_fields": 11,
+        "digest_ref": {
+          "C": "4deb03b172dbbb09f279e7f4b008b8d6e71f27b4b1fe858da815c860fe9fffdf",
+          "state": "f1de8f2988570eb0fc15acd3c882ab48cd9303c293f9b12495e448af87124dae",
+          "in_use": "0b1dd6ae0ec1de49ab1dd878c19da728e7a3978185f4da94812d9f18a582aaf6",
+          "presentations": "b166c8a90258edbbab47e941fe72c2421ffe7e6e01fe04c22b90f32830eed7fc",
+          "stats": "0e1a7ed881227f1a5b0b5b80ce4726a2769af88547ff829b11ed322736f69bc1",
+          "elapsed": "38589.0",
+          "bank_state": "9872523fbb9bf4134c4185877c6d8e3d253969da940a0691c668f5a400819749",
+          "amp_mean": "a93519743cfee76962829a0c38bf3dbfc04487158cc1df1383ac705fc8677a53",
+          "bank_resource": "d17452861c074aa98cbe7031cae0e596b2756b2d3ad0c3a9d28a8c0241b2bb87",
+          "key_weight": "4254abf2af2cef21eb4bf4c29d91d2051e27722eff49c4e01018cc22dae07723",
+          "ctx_w": "3ba117407473a32e91a42638eb8128b0f264cc38bcd45c0c9c2c9ab068e5f3c5"
+        },
+        "digest_op0": {
+          "C": "4deb03b172dbbb09f279e7f4b008b8d6e71f27b4b1fe858da815c860fe9fffdf",
+          "state": "f1de8f2988570eb0fc15acd3c882ab48cd9303c293f9b12495e448af87124dae",
+          "in_use": "0b1dd6ae0ec1de49ab1dd878c19da728e7a3978185f4da94812d9f18a582aaf6",
+          "presentations": "b166c8a90258edbbab47e941fe72c2421ffe7e6e01fe04c22b90f32830eed7fc",
+          "stats": "0e1a7ed881227f1a5b0b5b80ce4726a2769af88547ff829b11ed322736f69bc1",
+          "elapsed": "38589.0",
+          "bank_state": "9872523fbb9bf4134c4185877c6d8e3d253969da940a0691c668f5a400819749",
+          "amp_mean": "a93519743cfee76962829a0c38bf3dbfc04487158cc1df1383ac705fc8677a53",
+          "bank_resource": "d17452861c074aa98cbe7031cae0e596b2756b2d3ad0c3a9d28a8c0241b2bb87",
+          "key_weight": "4254abf2af2cef21eb4bf4c29d91d2051e27722eff49c4e01018cc22dae07723",
+          "ctx_w": "3ba117407473a32e91a42638eb8128b0f264cc38bcd45c0c9c2c9ab068e5f3c5"
+        },
+        "digest_diffs": {}
+      },
+      "n4_force_op_off": {
+        "pass": true,
+        "op_clamped_branch_calls": 0,
+        "factored_reads": 0,
+        "n_digest_fields": 11,
+        "digest_off": {
+          "C": "4deb03b172dbbb09f279e7f4b008b8d6e71f27b4b1fe858da815c860fe9fffdf",
+          "state": "f1de8f2988570eb0fc15acd3c882ab48cd9303c293f9b12495e448af87124dae",
+          "in_use": "0b1dd6ae0ec1de49ab1dd878c19da728e7a3978185f4da94812d9f18a582aaf6",
+          "presentations": "b166c8a90258edbbab47e941fe72c2421ffe7e6e01fe04c22b90f32830eed7fc",
+          "stats": "0e1a7ed881227f1a5b0b5b80ce4726a2769af88547ff829b11ed322736f69bc1",
+          "elapsed": "38589.0",
+          "bank_state": "9872523fbb9bf4134c4185877c6d8e3d253969da940a0691c668f5a400819749",
+          "amp_mean": "a93519743cfee76962829a0c38bf3dbfc04487158cc1df1383ac705fc8677a53",
+          "bank_resource": "d17452861c074aa98cbe7031cae0e596b2756b2d3ad0c3a9d28a8c0241b2bb87",
+          "key_weight": "4254abf2af2cef21eb4bf4c29d91d2051e27722eff49c4e01018cc22dae07723",
+          "ctx_w": "3ba117407473a32e91a42638eb8128b0f264cc38bcd45c0c9c2c9ab068e5f3c5"
+        },
+        "digest_diffs": {}
+      }
+    }
+  },
+  "n4_vs_archived_d401_tree_bit_identity": {
+    "pass": true,
+    "archived_d401_v1_tree_sha256": "3e7b7ef57143efec266ff5b6dfb3a4ad95b69c3b467c68c4183a94e16f16db52",
+    "live_v1_tree_sha256": "792dbbc88011c6610f98845a5b84db19cf8f5f0cc830240247aa04f354156d7d",
+    "n_digest_fields": 11,
+    "digest_diffs": {}
+  },
+  "all_pass": true,
+  "seconds": 525.11
+}

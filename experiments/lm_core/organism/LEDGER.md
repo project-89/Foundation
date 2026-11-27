@@ -98,3 +98,20 @@ than bistable-latch competition, silent-register phase convention, and inherited
 lateral/gap constants) plus the "KEPT FROM V15" bit-identity notes remain
 documented in `DESIGN.md` (`11.11–11.57`) and in the inline comments of
 `organism.py` and `filing.py`.
+
+---
+
+## 5. Active Confirmatory Preregistration Locks
+
+### `d402_mute_home_partB` — Mute-Home `unit0_phasor` Bell-Readout Confirmatory Lock (2026-11-26)
+
+- **Parent commit:** `7f5b28658` (verified zero diffs from `f7b67e93c` across `organism/*.py`, `scale/`, and dependency studies `d1213_law`, `d1215_homeostasis`, `d369_history`, `d378_long`, `d388_vocab`).
+- **Pre-lock adversarial audits:** Opus 5.5 Rounds 1–3 archived in `studies/d402_mute_home_partB/reviews/opus55_mute_home_partb_prelock{,_v2,_v3}.md` (`APPROVE-TO-COMMIT`, `M1–M4` cleared, no Round 4 required).
+- **Static & parity checks:** `N1` verified `grep -c "def __post_init__" experiments/lm_core/organism/substrate.py == 1` (single `Substrate(` call site `organism.py:1519`); `M2` Option A met across all 24 reference Gate lives (`min_margin = 4.23` pooled SDs `>= 4.0` SD -> `zero_tolerance` discordance locked); `M3` joint `decide()` OC verified (`n_mc = 4,000`, `rng_seed = 20261126`, `P(PASS|equiv) = 0.9708`, `P(FAIL|Δ=0) = 0.0293`, all boundary `P(PASS|Δ=-m) <= 0.0500`).
+- **Frozen SHA-256 digests committed at lock:**
+  - `studies/d402_mute_home_partB/joint_oc_decide.json`: `87c4ff7eb80a3e0eb98dbf98276d9055cfac300fefa462afe16854295fc84fb0`
+  - `studies/d402_mute_home_partB/run_joint_oc.py`: `31bb085bb6ea7592e290bdb676fe160c845f1be0392cb68ca8208388682a0e8d`
+  - `studies/d402_mute_home_partB/analyze_partb.py`: `ceced036e22ee166f33cfee8bf988017f53f2638563c3d0888a83d9c8aa1c71a`
+  - `studies/d402_mute_home_partB/run_partb_launcher.py`: `7665f883cd4cf88b591320a8d43c1a1b3344c1027f1349c492ee437f9702eebc`
+  - `studies/d402_mute_home_partB/test_analyze_partb.py`: `3ea9162f001ba6d273e667728d1ec1857ce7796e0d8ba32d4482abcbac0ad5ea`
+  - `tests/test_bank_target.py`: `ef5ac934fb15b27f92a0f43e63ecab184789d201ad9d0e2a9b66572e5883bd71`

@@ -265,6 +265,82 @@ _NO_OPEN = np.zeros(1)
 # ROTATION (organism.py, bell_omega; 11.162): the step loop's default when the bells do not rotate
 _NO_ROT = np.ones(1, dtype=np.complex128)
 
+# BELL TARGET LAW (Part B mute-home readout fix; E1/E2/E3): passed as a REQUIRED positional integer
+# into both _steps and _steps_fast (no default value, no module global inside njit).
+BANK_TARGET_MONOPOLE = 0
+BANK_TARGET_UNIT0 = 1
+BANK_TARGET_POWER = 2
+BANK_TARGETS = {
+    "monopole": BANK_TARGET_MONOPOLE,
+    "unit0_phasor": BANK_TARGET_UNIT0,
+    "power_ceiling": BANK_TARGET_POWER,
+}
+BANK_TARGET_NAMES = {v: k for k, v in BANK_TARGETS.items()}
+
+
+def resolve_bank_target(name: str) -> int:
+    """Validate and resolve a bell slot_target law name to its required kernel integer code."""
+    if not isinstance(name, str) or name not in BANK_TARGETS:
+        raise ValueError(f"bank_target must be one of {tuple(BANK_TARGETS)}, not {name!r}")
+    return BANK_TARGETS[name]
+
+
+def substrate_bank_target(substrate, *, allow_legacy_default: bool = False) -> int:
+    """Read and validate substrate.bank_target (E2/E5). Rejects pickles missing explicit bank_target
+    unless allow_legacy_default=True (or substrate._allow_legacy_bank_target=True for legacy loads)."""
+    if "bank_target" not in getattr(substrate, "__dict__", {}):
+        if allow_legacy_default or getattr(substrate, "_allow_legacy_bank_target", False):
+            return BANK_TARGET_MONOPOLE
+        raise AttributeError(
+            "Substrate is missing explicit 'bank_target' attribute (E5); "
+            "pass allow_legacy_default=True only when loading pre-Part-B archived pickles"
+        )
+    return resolve_bank_target(substrate.__dict__["bank_target"])
+
+
+def compute_slot_target(w0: complex, w1: complex, bank_scale: float, bank_target_code: int) -> complex:
+    """Pure 2-unit-per-register reference implementation of the three bell slot_target laws (for unit tests).
+    Matches `_steps` when per_register == 2 (note: `_steps` sums all `per_register` units for monopole)."""
+    if bank_target_code == BANK_TARGET_MONOPOLE:
+        target = complex(w0) + complex(w1)
+        return bank_scale * target / max(abs(target), 1e-300)
+    if bank_target_code == BANK_TARGET_UNIT0:
+        w0c = complex(w0)
+        return bank_scale * w0c / max(abs(w0c), 1e-300)
+    if bank_target_code == BANK_TARGET_POWER:
+        return complex(float(bank_scale), 0.0)
+    raise ValueError(f"Unknown bank_target_code {bank_target_code!r}")
+
+
+def env_bool(name: str, default: bool = False) -> bool:
+    """Parse boolean environment flags strictly ('0'/'false'/'no'/'off'/'' -> False; '1'/'true'/'yes'/'on' -> True)."""
+    raw = os.environ.get(name)
+    if raw is None or raw.strip() == "":
+        return default
+    v = raw.strip().lower()
+    if v in ("1", "true", "yes", "on"):
+        return True
+    if v in ("0", "false", "no", "off"):
+        return False
+    raise ValueError(f"Invalid boolean env var {name}={raw!r}")
+
+
+def enforce_exact_kernel_if_required(substrate=None) -> None:
+    """E7 hard-abort when PROBE_REQUIRE_EXACT_KERNEL or ORGANISM_REQUIRE_EXACT_KERNEL is enabled."""
+    if not (env_bool("PROBE_REQUIRE_EXACT_KERNEL", False) or env_bool("ORGANISM_REQUIRE_EXACT_KERNEL", False)):
+        return
+    if KERNEL != "exact":
+        raise RuntimeError(f"E7 exact-kernel lock violated: dynamics.KERNEL={KERNEL!r}")
+    if SPARSE:
+        raise RuntimeError(f"E7 exact-kernel lock violated: dynamics.SPARSE={SPARSE!r}")
+    if NOISE_THREAD:
+        raise RuntimeError(f"E7 exact-kernel lock violated: dynamics.NOISE_THREAD={NOISE_THREAD!r}")
+    if substrate is not None:
+        if substrate.kernel not in (None, "exact"):
+            raise RuntimeError(f"E7 exact-kernel lock violated: substrate.kernel={substrate.kernel!r}")
+        if substrate.sparse:
+            raise RuntimeError(f"E7 exact-kernel lock violated: substrate.sparse={substrate.sparse!r}")
+
 
 @njit(cache=True, nogil=True)
 def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth, within_register,
@@ -277,7 +353,7 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            bank_channel, bank_reg, bank_scale, bank_heat, bank_hold, use_context, hidden_from_bank, context_read,
            context_trace, context_length, context_plastic, bank_mean,
            sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t, mouth_from_mouth_t,
-           answer_columns, answer_rows, sensory_from_sensory_t, use_sensory_from_sensory,
+           answer_columns, answer_rows, sensory_from_sensory_t, use_sensory_from_sensory, bank_target,
            bank_resource=_NO_RESOURCE, use_resource=False, resource_use=0.0, drift_rate=False,
            bank_open=_NO_OPEN, use_open=False, bank_rot=_NO_ROT, use_rot=False, bank_add=False):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
@@ -408,8 +484,11 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                 for m in range(n_registers):
                     power = 0.0
                     target = 0j
+                    w0 = 0j
                     for u in range(per_register):
                         w = state[b, first_hidden + m * per_register + u]
+                        if u == 0:
+                            w0 = w
                         power += w.real * w.real + w.imag * w.imag
                         target += w
                     g = 0.0
@@ -422,7 +501,14 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                             bank_resource[m] = bank_resource[m] * math.exp(-dt * resource_use
                                                                            * (power - lit_threshold))
                     slot_g[m] = g
-                    slot_target[m] = bank_scale * target / max(abs(target), 1e-300)   # the slot's phase, at the ceiling
+                    if bank_target == 0:
+                        slot_target[m] = bank_scale * target / max(abs(target), 1e-300)   # monopole (slot sum phase)
+                    elif bank_target == 1:
+                        slot_target[m] = bank_scale * w0 / max(abs(w0), 1e-300)           # unit0_phasor (unit-0 phase)
+                    elif bank_target == 2:
+                        slot_target[m] = complex(bank_scale, 0.0)                         # power_ceiling (phase 0)
+                    else:
+                        raise ValueError("unknown bank_target code")
                 for q in range(n_bank):
                     m = bank_reg[q]
                     g = 0.0
@@ -1457,6 +1543,7 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
     else:
         bank_reg = np.zeros(1, dtype=np.int64)
     bank_scale = float(getattr(substrate, "bank_scale", 0.0))
+    bank_target = substrate_bank_target(substrate, allow_legacy_default=not (use_bank and bank_channel > 0.0))
     bank_heat = 2.0 * bank_temperature * DT
     bank_hold = bool(getattr(substrate, "bank_hold", False))
     bank_add = bool(use_bank and getattr(substrate, "bank_add", False))   # STRIKES THAT ADD (_steps; organism 11.193)
@@ -1583,7 +1670,7 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
                                bool(getattr(substrate, "context_plastic", False)), bank_mean,
                                sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t,
                                mouth_from_mouth_t, answer_columns, answer_rows, sensory_from_sensory_t,
-                               use_sensory_from_sensory, resource_sim, use_resource, resource_use,
+                               use_sensory_from_sensory, bank_target, resource_sim, use_resource, resource_use,
                                getattr(substrate, "drift_step", "euler") == "rate", bank_open, use_open,
                                bank_rot, use_rot, bank_add)
         done += n

@@ -122,13 +122,14 @@ each mechanism's reasons and measurements are written up.
 
 from __future__ import annotations
 
+import inspect
 import math
 from collections import Counter
 from typing import NamedTuple
 
 import numpy as np
 
-from . import keys
+from . import dynamics, keys
 from .body import (DT, EXCITABILITY_HIDDEN, EXCITABILITY_IO, TEMP, Body, enforce_coupling_rules_on, pair_correlations,
                    random_start_state, read_mouth)
 from .filing import (ACCEPT_BAR_MATURE, HOLD, KEEP, MATURE_AFTER, MATURITIES, REFILE, Filing,
@@ -1462,7 +1463,7 @@ class Organism:
                  phase_bells=None, bias_line=None, line_race=None, cycle=None, answer_bound=None,
                  answer_bound_form="rescale", answer_bound_power=2, write_keys="all", pacemaker=None,
                  pacemaker_noise=True, failure_cut=None, clear_form=None, one_turn=False, measure_first=False,
-                 keep_recall=False):
+                 keep_recall=False, bank_target="monopole"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1560,6 +1561,10 @@ class Organism:
         if bank_strike not in ("relax", "add") or (bank_strike == "add" and bank_source != "slots"):
             raise ValueError("bank_strike is 'relax' or 'add' (the latter with bank_source 'slots')")
         self.bank_strike = bank_strike                                           # `bank_strike` above (11.193)
+        dynamics.resolve_bank_target(bank_target)                                # E3: strict validation
+        if bank_target != "monopole" and bank_source != "slots":
+            raise ValueError("bank_target != 'monopole' requires bank_source='slots'")
+        self.substrate.bank_target = bank_target                                 # E2: single source of truth on Substrate
         if phase_tick is not None and (bank_source != "slots" or len(phase_tick) != len(self.bank_rates)):
             raise ValueError("phase_tick needs bank_source 'slots' and one angle per rate band")
         self.phase_tick = None if phase_tick is None else tuple(float(t) for t in phase_tick)   # (11.193)
@@ -3328,6 +3333,11 @@ class Organism:
         return out.ravel() / math.sqrt(2.0)
 
     @property
+    def bank_target(self) -> str:
+        """Single source of truth for the bell slot_target law (E2): always delegates to substrate.bank_target."""
+        return self.substrate.bank_target
+
+    @property
     def _complex_rows(self):
         """The context rows are complex (and match by Re(conj(w) . a)) with read_phase (11.193) or phase_bells (11.198)."""
         return bool(getattr(self, "read_phase", False) or getattr(self, "phase_bells", None) is not None)
@@ -4368,3 +4378,34 @@ class Organism:
         C[np.ix_(units, mouth)] = A.conj().T
         stats = self.filing.stats
         stats["answer_bounds"] = stats.get("answer_bounds", 0) + int(np.count_nonzero(over))
+
+
+_ORGANISM_INIT_KWARGS = frozenset(
+    name for name, p in inspect.signature(Organism.__init__).parameters.items()
+    if p.kind in (inspect.Parameter.KEYWORD_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+    and name not in ("self", "action_codes", "seed", "tag")
+)
+
+_DEFAULT_OMITTED_TAG_VALUES = {
+    "bank_target": "monopole",
+}
+
+
+def validate_organism_config(config: dict, *, allow_extra_keys=()) -> dict:
+    """Strict config validation (E3): reject unknown keys (typos like 'bank_targt') and invalid bank_target."""
+    allowed = _ORGANISM_INIT_KWARGS | frozenset(allow_extra_keys)
+    unknown = sorted(k for k in config if k not in allowed)
+    if unknown:
+        raise ValueError(f"Unknown Organism config key(s): {unknown}")
+    if "bank_target" in config:
+        dynamics.resolve_bank_target(config["bank_target"])
+    return config
+
+
+def canonical_config_tag_dict(config: dict) -> dict:
+    """Canonical config dict for hashing/tagging (E4): omits default-valued Part B keys (bank_target='monopole')
+    so existing baseline config tags/hashes remain 100% identical to parent f7b67e93c."""
+    return {
+        k: v for k, v in config.items()
+        if not (k in _DEFAULT_OMITTED_TAG_VALUES and v == _DEFAULT_OMITTED_TAG_VALUES[k])
+    }

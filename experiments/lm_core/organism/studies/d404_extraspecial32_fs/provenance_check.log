@@ -1,0 +1,14 @@
+PASS [lock_verification]: all 5 locked code/dev files match PREREG_LOCK.json and results_es32.json bit-for-bit via external shasum -a 256
+PASS [timestamp_order]: verified locked_at_utc (2026-11-26T17:10:25Z) <= started_at_utc (2026-11-26T17:10:26Z) <= finished_at_utc (2026-11-26T19:09:43Z)
+PASS [algebra_reverify]: E_plus (2^{1+4}_+, FS=+1) and E_minus (2^{1+4}_-, FS=-1) positive embeddings checked numerically; bilinear forms and D4 witness verified
+PASS [primary_reconcile]: all 4 primary hypotheses (ES1-ES4) rebuilt from raw_runs and matched to results_es32.json bit-for-bit (exact tie-perm round(12) + Holm)
+PASS [markdown_table_lint]: 0 errors across all tables in REPORT.md
+PASS [primary_disk_reconcile]: all 4/4 primary ES1-ES4 rows verified on disk
+PASS [extract_reconcile]: verified on disk 4 §4B rows, 4 §4C rows, 15 §6B Sp2/E+ rows, 24 §6 joint per-channel rows, and 30 §8B cap/eval rows
+PASS [secondary_bh_reconcile]: all 28 secondary BH rows verified on disk
+PASS [gradcheck_reconcile]: all 36 gradcheck rows verified on disk
+PASS [sha256_reconcile]: all 9 external shasum -a 256 digests present in REPORT.md
+PASS [extract_disk_hash]: audit_extract.json sha256 = 5cb63c42bcb50435ec6127ac03a019b61480414fb06362978c9e48493622af2d (155781 bytes)
+PASS [report_disk_hash]: REPORT.md sha256 = 53c04aa75d6ad925c97009588ff3e0bb8f03e19dc2adacfb9c20fbd14e10f0b5 (48190 chars)
+PASS [determinism]: python3 vs python3 -O: REPORT.md (python3=53c04aa75d6ad925c97009588ff3e0bb8f03e19dc2adacfb9c20fbd14e10f0b5, python3-O=53c04aa75d6ad925c97009588ff3e0bb8f03e19dc2adacfb9c20fbd14e10f0b5), audit_extract.json (python3=5cb63c42bcb50435ec6127ac03a019b61480414fb06362978c9e48493622af2d, python3-O=5cb63c42bcb50435ec6127ac03a019b61480414fb06362978c9e48493622af2d) -> MATCH=YES
+ALL CHECKS PASSED (EXIT=0)

@@ -77,7 +77,8 @@ if __package__ in (None, ""):
     # `organism` belongs to an older file in the nursery folder).
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from lm_core.organism import gate  # noqa: E402
+from lm_core.organism import dynamics, gate  # noqa: E402
+from lm_core.organism.organism import canonical_config_tag_dict, validate_organism_config  # noqa: E402
 
 # The three configurations with published results (README: "The three configurations with published results").
 PRESETS = {
@@ -97,15 +98,24 @@ def _jsonable(value):
 
 def result_name(job: dict) -> str:
     cfg = job["config"]
+    tag_cfg = canonical_config_tag_dict(cfg)
+    bt_suffix = f"_bt-{tag_cfg['bank_target']}" if "bank_target" in tag_cfg else ""
     cues = job["cues"] if job["part"] in LADDER_PARTS else ""
-    return (f"{job['name']}_R{cfg.get('registers', 16)}_W{cfg.get('width', 16)}_{job['part']}{cues}_{job['seed']}.json")
+    return (
+        f"{job['name']}{bt_suffix}_R{cfg.get('registers', 16)}_W{cfg.get('width', 16)}_"
+        f"{job['part']}{cues}_{job['seed']}.json"
+    )
 
 
 def run_job(job: dict) -> tuple:
     """Run one job in this process and write its result file (atomically). Returns (file name, seconds)."""
+    validate_organism_config(job["config"])
+    dynamics.enforce_exact_kernel_if_required()
     t0 = time.time()
     record = gate.run_part(job["part"], job["seed"], job["config"], job["per_cue"], job["eval_reps"], job["cues"])
-    record.update({"name": job["name"], "config": job["config"], "part": job["part"], "cues": job["cues"],
+    record.update({"name": job["name"], "config": job["config"],
+                   "bank_target": job["config"].get("bank_target", "monopole"),
+                   "part": job["part"], "cues": job["cues"],
                    "seed": job["seed"], "per_cue": job["per_cue"], "eval_reps": job["eval_reps"],
                    "seconds": round(time.time() - t0, 1)})
     path = os.path.join(job["out"], result_name(job))
