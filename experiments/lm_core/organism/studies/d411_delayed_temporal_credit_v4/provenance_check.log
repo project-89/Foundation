@@ -1,0 +1,26 @@
+=== Wave 6 Track 6C (d411_delayed_temporal_credit_v4) Provenance & Reconciliation Log ===
+claim_id:        LM-TEMPORAL-CREDIT
+cohort_role:     CONFIRMATORY_CLOSURE_V4_PER_RUNG_VERDICTS
+locked_at_utc:   2026-11-27T19:16:39Z
+started_at_utc:  2026-11-27T19:16:50Z
+finished_at_utc: 2026-11-27T20:21:05Z
+results_sys_flags_optimize: 0
+dev_sys_flags_optimize:     0
+SHA-256 lock verification (PREREG_LOCK == results == disk == dev_sweep embedded engine SHA): PASS (all 6 locked files incl. generate_report.py + PREREG_LOCK.json)
+Seed disjointness: PASS (dev=[101, 102, 103, 104, 105], v2=601..620, v3=621..640, confirmatory_v4=641..660, n=20)
+Incremental progress JSONL check (N7): PASS (20/20 seeds logged in order)
+Determinism check (seed 641 opt=0 vs results + lock SHA): PASS (max_diff=0.0)
+Determinism check (seed 641 opt=1 vs results + lock SHA): PASS (max_diff=0.0)
+Determinism check (python3 vs python3 -O): PASS (max_diff=0.0)
+PER-RUNG VERDICTS: TEMPORAL-1=CONFIRMED (20/20 init, 20/20 trained), TEMPORAL-2=CONFIRMED, TEMPORAL-3=CONFIRMED | LOO all-5=20/20
+
+--- SHA-256 Manifest (shasum -a 256) ---
+eaf206cf7eba2ae10e68f69d2cf4960c235fc27d5b0c6085f0f874689c8009a2  temporal_credit_tasks.py
+120bfcc34a28a9dfe1bf1ee94b33b0c7b20c286a0923c82c689c2ff9f1714fa2  oscillator_credit_engine.py
+3530d96af46490eaf2d1556193d67767cefa073b4e948e54894aae7e31005fcf  dev_sweep_d411_v4.py
+311a84270a8af575d2f90c2b47f0e88b0d7b91a63915666ce19e06381fce5d96  run_d411_temporal_credit_v4.py
+96214fcc29eab9d08fe8e675d6d08eb155072838e3851915e10d3867369e529b  generate_report.py
+f94160d9c5cdfd7426382915c145cf0b00d8e33ed5274b3c12909b6c19eda2fd  dev_sweep_d411_v4.json
+60301fd3b13fc69da36b12c9049a2828dd50a5ae9f7046d0fb4e60654499deed  PREREG_LOCK.json
+d45d3321084d8fb730cee4428647dca73203bfe119c2458b4cfc6a5a3568dc9d  results_d411_v4.json
+e93e63ade0f851fd78cff54c37db0ff73740151d3ca9ab7bb219fd31ba13ec4e  results_d411_v4_progress.jsonl
