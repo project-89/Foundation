@@ -140,7 +140,7 @@ end IsometryShellHelpers
 
 section Capstone1
 
-variable {ι τ E F : Type*} [Nonempty ι] [Fintype τ]
+variable {ι τ E F : Type*} [Fintype τ]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
