@@ -412,4 +412,5 @@ import Foundation.Rung0_Substrate.UniversalCouplingManifold
 import Foundation.Rung0_Substrate.ZeroNNFrontierTheorems
 import Foundation.Rung0_Substrate.HourglassNematicWaist
 import Foundation.Rung0_Substrate.UnifiedManifoldChain
+import Foundation.Rung0_Substrate.PreludeAnchoredMiddleLoop
 import Foundation.FrozenRootFlags
