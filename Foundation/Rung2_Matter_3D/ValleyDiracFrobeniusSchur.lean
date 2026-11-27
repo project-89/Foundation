@@ -24,10 +24,15 @@ WHAT THIS MODULE PROVES (kernel-checked, zero custom axioms; Mathlib + Rung 2 `D
    * `valleyDiracGroup_no_nonabelian_real_lt_eight` (with explicit `SO(4)` and `SO(5)` corollaries):
      for every `n < 8`, every homomorphism `ValleyDiracGroup →* Mₙ(ℝ)` kills `-I₄`, has abelian
      image, and is non-injective.
-   * `valleyDiracGroup_faithful_sp2` & `valleyDiracGroup_faithful_so8`: explicit injective
-     homomorphisms `ValleyDiracGroup →* Sp2Subgroup` (`Sp(2) = USp(4) ⊂ SU(4)`) and
-     `ValleyDiracGroup →* SO(8)` (together with `valleyDiracGroup_no_nonabelian_real_lt_eight`,
-     establishing minimal faithful real dimension `8`).
+   * `valleyDiracToSp2` & `valleyDiracToSO8` (plus `valleyDiracGroup_faithful_sp2`,
+     `valleyDiracGroup_faithful_so8`, and `valleyDiracGroup_real_faithful_dim_sharp`): explicit
+     injective homomorphisms `ValleyDiracGroup →* Sp2Subgroup` (`Sp(2) = USp(4) ⊂ SU(4)`) and
+     `ValleyDiracGroup →* SO(8)` establishing sharp minimal faithful real dimension `8`.
+4. EXPLICIT ANTIUNITARY KRAMERS STRUCTURE ON `LT-101` MATRICES (`C = U_kramers K`, `C² = -I₄`):
+   * `U_kramers = Γ₀ * Γ₁ * Γ₃` is unitary (`U_kramers_mem_unitary`), satisfies
+     `U_kramers * U_kramers.map star = -1` (`U_kramers_conj_sq`), and commutes as an antiunitary
+     operator with ALL four generators `Γ₀, Γ₁, Γ₂, Γ₃`, with `Γ₅`, and with every element of
+     `ValleyDiracGroup` (`valley_kramers_antiunitary`).
 
 SCOPE (honest; do not round up):
 - Pure algebraic Clifford-group and finite-dimensional matrix representation theorems connecting
@@ -47,6 +52,10 @@ open Foundation.Rung0.FrobeniusSchurObstruction
 open scoped Matrix
 
 /-! ## Part 1: `LT-101` 4×4 Valley Dirac Matrices (`Cl(4,0)`) -/
+
+/-- Valley Pauli matrix `τ_z = diag(1, -1)`. Numerically identical to `Foundation.Rung2.chiralΓ`
+(`σ_z`), aliased here to distinguish the outer valley sector `τ` from the inner sublattice `σ`. -/
+abbrev τz : Matrix (Fin 2) (Fin 2) ℂ := Foundation.Rung2.chiralΓ
 
 /-- Explicit Kronecker product `A ⊗ B` of two `2 × 2` complex matrices on `Fin 4`
 (outer index `i / 2` for valley `τ`, inner index `i % 2` for sublattice `σ`). -/
@@ -82,7 +91,8 @@ def Γ₃ : Matrix (Fin 4) (Fin 4) ℂ :=
      0, 1, 0, 0;
      1, 0, 0, 0]
 
-/-- Chiral product matrix `Γ₅ = -τ_y ⊗ σ_x = Γ₀ Γ₁ Γ₂ Γ₃`. -/
+/-- Chiral product matrix `Γ₅ = -τ_y ⊗ σ_x = Γ₀ Γ₁ Γ₂ Γ₃`.
+Skipping index `4` follows the standard relativistic Dirac `γ₅` naming convention. -/
 def Γ₅ : Matrix (Fin 4) (Fin 4) ℂ :=
   !![0, 0, 0, Complex.I;
      0, 0, Complex.I, 0;
@@ -96,9 +106,9 @@ theorem Γ₀_eq_kron : Γ₀ = kron2 1 Foundation.Rung2.chiralΓ := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [Γ₀, kron2, Foundation.Rung2.chiralΓ, Matrix.one_apply]
 
-theorem Γ₁_eq_kron : Γ₁ = kron2 Foundation.Rung2.chiralΓ Foundation.Rung2.σx := by
+theorem Γ₁_eq_kron : Γ₁ = kron2 τz Foundation.Rung2.σx := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Γ₁, kron2, Foundation.Rung2.chiralΓ, Foundation.Rung2.σx]
+    simp [Γ₁, kron2, τz, Foundation.Rung2.chiralΓ, Foundation.Rung2.σx]
 
 theorem Γ₂_eq_kron : Γ₂ = kron2 1 Foundation.Rung2.σy := by
   ext i j; fin_cases i <;> fin_cases j <;>
@@ -662,12 +672,15 @@ theorem valleyDiracGroup_involution_count :
       rw [← map_pow, hy.2, map_one]
   rw [hcard, Extraspecial32Minus.card_involutions]
 
-/-- Bundled structural identification: `ValleyDiracGroup ≃* 2^{1+4}_-`, order `32`, `11` involutions. -/
+/-- Bundled structural identification: `ValleyDiracGroup ≃* 2^{1+4}_-` mapping `-I₄` to `zElem`,
+order `32`, `11` involutions. -/
 theorem valleyDiracGroup_iso_es32Minus :
-    Nonempty (ValleyDiracGroup ≃* Extraspecial32Minus) ∧
+    (∃ e : ValleyDiracGroup ≃* Extraspecial32Minus,
+      e negOneVD = Extraspecial32Minus.zElem) ∧
     Fintype.card ValleyDiracGroup = 32 ∧
     (Finset.univ.filter (fun g : ValleyDiracGroup => g ≠ 1 ∧ g ^ 2 = 1)).card = 11 :=
-  ⟨⟨valleyDiracEquivES32Minus⟩, valleyDiracGroup_card, valleyDiracGroup_involution_count⟩
+  ⟨⟨valleyDiracEquivES32Minus, valleyDiracEquivES32Minus_negOneVD⟩,
+    valleyDiracGroup_card, valleyDiracGroup_involution_count⟩
 
 /-! ## Part 3: Universal Representation Obstructions & Faithful Embeddings on `ValleyDiracGroup` -/
 
@@ -736,23 +749,136 @@ theorem valleyDiracGroup_no_nonabelian_so5
   refine ⟨Subtype.ext h.1, fun g h' => Subtype.ext (h.2.1 g h'), fun hinj => ?_⟩
   exact h.2.2 (fun a b hab => hinj (Subtype.ext hab))
 
+/-- Named faithful `Sp(2) = USp(4) ⊂ SU(4)` homomorphism for `ValleyDiracGroup`. -/
+def valleyDiracToSp2 : ValleyDiracGroup →* Sp2Subgroup :=
+  rhoMinusSp2.comp valleyDiracEquivES32Minus.toMonoidHom
+
+theorem valleyDiracToSp2_injective : Function.Injective valleyDiracToSp2 :=
+  rhoMinusSp2_injective.comp valleyDiracEquivES32Minus.injective
+
+/-- Named faithful `SO(8)` realification homomorphism for `ValleyDiracGroup`. -/
+def valleyDiracToSO8 : ValleyDiracGroup →* Matrix.specialOrthogonalGroup (Fin 8) ℝ :=
+  rhoMinusSO8.comp valleyDiracEquivES32Minus.toMonoidHom
+
+theorem valleyDiracToSO8_injective : Function.Injective valleyDiracToSO8 :=
+  rhoMinusSO8_injective.comp valleyDiracEquivES32Minus.injective
+
 /-- **FAITHFUL `Sp(2)` EMBEDDING OF `ValleyDiracGroup`.** -/
 theorem valleyDiracGroup_faithful_sp2 :
     ∃ ρ : ValleyDiracGroup →* Sp2Subgroup, Function.Injective ρ :=
-  ⟨rhoMinusSp2.comp valleyDiracEquivES32Minus.toMonoidHom,
-    rhoMinusSp2_injective.comp valleyDiracEquivES32Minus.injective⟩
+  ⟨valleyDiracToSp2, valleyDiracToSp2_injective⟩
 
 /-- **FAITHFUL `SO(8)` EMBEDDING OF `ValleyDiracGroup` (FAITHFUL REAL DIMENSION `8`).** -/
 theorem valleyDiracGroup_faithful_so8 :
     ∃ ρ : ValleyDiracGroup →* Matrix.specialOrthogonalGroup (Fin 8) ℝ, Function.Injective ρ :=
-  ⟨rhoMinusSO8.comp valleyDiracEquivES32Minus.toMonoidHom,
-    rhoMinusSO8_injective.comp valleyDiracEquivES32Minus.injective⟩
+  ⟨valleyDiracToSO8, valleyDiracToSO8_injective⟩
 
 /-- Combined faithful embedding package: `ValleyDiracGroup` embeds faithfully in `Sp(2)` and `SO(8)`. -/
 theorem valleyDiracGroup_faithful_sp2_and_so8 :
     (∃ ρ : ValleyDiracGroup →* Sp2Subgroup, Function.Injective ρ) ∧
     (∃ ρ : ValleyDiracGroup →* Matrix.specialOrthogonalGroup (Fin 8) ℝ, Function.Injective ρ) :=
   ⟨valleyDiracGroup_faithful_sp2, valleyDiracGroup_faithful_so8⟩
+
+/-- **SHARP MINIMAL FAITHFUL REAL DIMENSION `8` FOR `ValleyDiracGroup`.**
+Combines the universal `< 8` real obstruction (`valleyDiracGroup_no_nonabelian_real_lt_eight`)
+with the explicit faithful `SO(8)` embedding (`valleyDiracToSO8_injective`). -/
+theorem valleyDiracGroup_real_faithful_dim_sharp :
+    (∀ {n : ℕ}, n < 8 → ∀ σ : ValleyDiracGroup →* Matrix (Fin n) (Fin n) ℝ,
+      σ negOneVD = 1 ∧ (∀ g h, σ g * σ h = σ h * σ g) ∧ ¬ Function.Injective σ) ∧
+    (∃ ρ : ValleyDiracGroup →* Matrix.specialOrthogonalGroup (Fin 8) ℝ,
+      Function.Injective ρ) :=
+  ⟨fun hn σ => valleyDiracGroup_no_nonabelian_real_lt_eight hn σ, valleyDiracGroup_faithful_so8⟩
+
+/-! ## Part 4: Explicit Antiunitary Kramers Structure (`C = U_kramers K`, `C² = -I₄`) on `LT-101` -/
+
+/-- Unitary matrix `U_kramers = Γ₀ * Γ₁ * Γ₃` defining the antiunitary Kramers operator
+`C = U_kramers K` (where `K` is entrywise complex conjugation `star`) directly on the `LT-101`
+4×4 Valley Dirac Hilbert space. Because `C` commutes with every `Γ_μ` and `Γ₅`, it acts as a
+momentum-even (`PT`-type) antiunitary symmetry on real-coefficient combinations
+`∑ h_μ Γ_μ + m Γ₅` (not `k ↦ -k` time reversal). -/
+def U_kramers : Matrix (Fin 4) (Fin 4) ℂ := Γ₀ * Γ₁ * Γ₃
+
+theorem U_kramers_mem_unitary : U_kramers ∈ Matrix.unitaryGroup (Fin 4) ℂ := by
+  rw [Matrix.mem_unitaryGroup_iff']
+  change VQBᴴ * VQB = 1
+  rw [VQB_eq]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [Matrix.conjTranspose_apply, Matrix.mul_apply, Fin.sum_univ_four]
+
+/-- **KRAMERS ANTIUNITARY SQUARE `C² = U_kramers · conj(U_kramers) = -I₄`.** -/
+theorem U_kramers_conj_sq : U_kramers * U_kramers.map star = -1 := by
+  change VQB * VQB.map star = -1
+  rw [VQB_eq]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_four]
+
+/-- The antiunitary operator `C = U_kramers K` commutes with all four `LT-101` gamma matrices
+`Γ₀, Γ₁, Γ₂, Γ₃`: `U_kramers * conj(Γ_μ) = Γ_μ * U_kramers`. -/
+theorem U_kramers_comm_conj_gamma (μ : Fin 4) :
+    U_kramers * (Γ μ).map star = Γ μ * U_kramers := by
+  change VQB * (Γ μ).map star = Γ μ * VQB
+  rw [VQB_eq]
+  fin_cases μ <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Γ, Γ₀, Γ₁, Γ₂, Γ₃, Matrix.mul_apply, Fin.sum_univ_four])
+
+/-- The antiunitary operator `C = U_kramers K` also commutes with the chiral matrix `Γ₅`:
+`U_kramers * conj(Γ₅) = Γ₅ * U_kramers`. -/
+theorem U_kramers_comm_conj_Γ₅ : U_kramers * Γ₅.map star = Γ₅ * U_kramers := by
+  change VQB * Γ₅.map star = Γ₅ * VQB
+  rw [VQB_eq]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [Γ₅, Matrix.mul_apply, Fin.sum_univ_four]
+
+/-- The antiunitary operator `C = U_kramers K` commutes with EVERY element of `ValleyDiracGroup`. -/
+theorem U_kramers_comm_conj_valleyDiracGroup (g : ValleyDiracGroup) :
+    U_kramers * g.1.1.map star = g.1.1 * U_kramers := by
+  have hstar_mul : ∀ A B : Matrix (Fin 4) (Fin 4) ℂ,
+      (A * B).map star = A.map star * B.map star := fun A B => by
+    ext i j; simp [Matrix.mul_apply, map_sum, map_mul]
+  have hstar_one : (1 : Matrix (Fin 4) (Fin 4) ℂ).map star = 1 := by
+    ext i j; by_cases h : i = j <;> simp [Matrix.one_apply, h]
+  refine Subgroup.closure_induction
+    (p := fun x (_ : x ∈ ValleyDiracGroup) => U_kramers * x.1.map star = x.1 * U_kramers)
+    ?_ ?_ ?_ ?_ g.2
+  · intro x hx
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl | rfl | rfl
+    · exact U_kramers_comm_conj_gamma 0
+    · exact U_kramers_comm_conj_gamma 1
+    · exact U_kramers_comm_conj_gamma 2
+    · exact U_kramers_comm_conj_gamma 3
+  · show U_kramers * (1 : Matrix (Fin 4) (Fin 4) ℂ).map star = 1 * U_kramers
+    rw [hstar_one, Matrix.mul_one, Matrix.one_mul]
+  · intro x y _ _ hx hy
+    change U_kramers * (x.1 * y.1).map star = (x.1 * y.1) * U_kramers
+    rw [hstar_mul, ← Matrix.mul_assoc, hx, Matrix.mul_assoc, hy, Matrix.mul_assoc]
+  · intro x _ hx
+    have hmul : x⁻¹.1 * x.1 = 1 := congrArg Subtype.val (inv_mul_cancel x)
+    have hmul' : x.1 * x⁻¹.1 = 1 := congrArg Subtype.val (mul_inv_cancel x)
+    have hmul_star : x.1.map star * x⁻¹.1.map star = 1 := by
+      rw [← hstar_mul, hmul', hstar_one]
+    change U_kramers * x⁻¹.1.map star = x⁻¹.1 * U_kramers
+    calc U_kramers * x⁻¹.1.map star
+        = (x⁻¹.1 * x.1) * U_kramers * x⁻¹.1.map star := by rw [hmul, Matrix.one_mul]
+      _ = x⁻¹.1 * (x.1 * U_kramers) * x⁻¹.1.map star := by simp [Matrix.mul_assoc]
+      _ = x⁻¹.1 * (U_kramers * x.1.map star) * x⁻¹.1.map star := by rw [← hx]
+      _ = x⁻¹.1 * U_kramers * (x.1.map star * x⁻¹.1.map star) := by simp [Matrix.mul_assoc]
+      _ = x⁻¹.1 * U_kramers := by rw [hmul_star, Matrix.mul_one]
+
+/-- **BUNDLED ANTIUNITARY KRAMERS STRUCTURE ON `LT-101` MATRICES.**
+`U_kramers = Γ₀ Γ₁ Γ₃` is unitary, satisfies `U_kramers * conj(U_kramers) = -I₄` (`C² = -I₄`),
+and intertwines `Γ_μ`, `Γ₅`, and all of `ValleyDiracGroup` with their complex conjugates
+(a momentum-even `PT`-type antiunitary symmetry on real-coefficient combinations `∑ h_μ Γ_μ + m Γ₅`,
+not `k ↦ -k` time reversal). -/
+theorem valley_kramers_antiunitary :
+    U_kramers ∈ Matrix.unitaryGroup (Fin 4) ℂ ∧
+    U_kramers * U_kramers.map star = -1 ∧
+    (∀ μ : Fin 4, U_kramers * (Γ μ).map star = Γ μ * U_kramers) ∧
+    U_kramers * Γ₅.map star = Γ₅ * U_kramers ∧
+    (∀ g : ValleyDiracGroup, U_kramers * g.1.1.map star = g.1.1 * U_kramers) :=
+  ⟨U_kramers_mem_unitary, U_kramers_conj_sq, U_kramers_comm_conj_gamma,
+    U_kramers_comm_conj_Γ₅, U_kramers_comm_conj_valleyDiracGroup⟩
 
 end ValleyGroup
 
@@ -765,7 +891,7 @@ def node_valley_clifford_relations : NodeMeta :=
 
 def node_valleyDiracGroup_iso_es32Minus : NodeMeta :=
   { decl := ``valleyDiracGroup_iso_es32Minus, rung := 2, kind := .proven, root := .mathematics,
-    title := "VALLEY DIRAC GROUP ≅ 2^{1+4}_-: the SU(4) subgroup ValleyDiracGroup = ⟨Γ₀, Γ₁, Γ₂, Γ₃⟩ is isomorphic to Extraspecial32Minus (order 32, 11 involutions)",
+    title := "VALLEY DIRAC GROUP ≅ 2^{1+4}_-: the SU(4) subgroup ValleyDiracGroup = ⟨Γ₀, Γ₁, Γ₂, Γ₃⟩ is isomorphic to Extraspecial32Minus mapping -I₄ to zElem (order 32, 11 involutions)",
     paper := "ValleyDiracFrobeniusSchur.lean; LT-101; d404" }
 
 def node_valleyDiracGroup_no_nonabelian_su2 : NodeMeta :=
@@ -781,6 +907,16 @@ def node_valleyDiracGroup_no_nonabelian_real_lt_eight : NodeMeta :=
 def node_valleyDiracGroup_faithful_sp2_and_so8 : NodeMeta :=
   { decl := ``valleyDiracGroup_faithful_sp2_and_so8, rung := 2, kind := .proven, root := .mathematics,
     title := "FAITHFUL Sp(2) AND SO(8) EMBEDDINGS OF ValleyDiracGroup: ValleyDiracGroup embeds injectively into both Sp2Subgroup (Sp(2) = USp(4) ⊂ SU(4)) and SO(8) (8D real orthogonal)",
+    paper := "ValleyDiracFrobeniusSchur.lean; LT-101; d404" }
+
+def node_valleyDiracGroup_real_faithful_dim_sharp : NodeMeta :=
+  { decl := ``valleyDiracGroup_real_faithful_dim_sharp, rung := 2, kind := .proven, root := .mathematics,
+    title := "SHARP MINIMAL FAITHFUL REAL DIMENSION 8 FOR ValleyDiracGroup: every homomorphism ValleyDiracGroup →* Mₙ(ℝ) with n < 8 kills -I₄, is abelian, and is non-injective, while ValleyDiracGroup embeds injectively into SO(8)",
+    paper := "ValleyDiracFrobeniusSchur.lean; LT-101; d404" }
+
+def node_valley_kramers_antiunitary : NodeMeta :=
+  { decl := ``valley_kramers_antiunitary, rung := 2, kind := .proven, root := .mathematics,
+    title := "LT-101 ANTIUNITARY KRAMERS STRUCTURE (C² = -I₄): U_kramers = Γ₀ Γ₁ Γ₃ is unitary, satisfies U_kramers · conj(U_kramers) = -I₄, and commutes as C = U_kramers K with Γ₀, Γ₁, Γ₂, Γ₃, Γ₅, and every element of ValleyDiracGroup",
     paper := "ValleyDiracFrobeniusSchur.lean; LT-101; d404" }
 
 end Foundation.Rung2.ValleyDiracFrobeniusSchur

@@ -1,5 +1,5 @@
 /-
-# Unit quaternions ≅ SU(2) ≅ S³  — an upstream-quality (Mathlib-PR-ready) node.
+# Unit quaternions ≅ SU(2) — an upstream-quality (Mathlib-PR-ready) node.
 
 This file imports ONLY Mathlib and is written in Mathlib style / namespaces so it could be lifted
 into Mathlib unchanged. It supplies the explicit identifications that Mathlib LACKS at this pin:
@@ -11,12 +11,10 @@ into Mathlib unchanged. It supplies the explicit identifications that Mathlib LA
     `Matrix.specialUnitaryGroup (Fin 2) ℂ` (unitary AND det = 1), not merely the Frobenius-unit
     sphere (`Quaternion.toMatrixℂ_mem_specialUnitaryGroup`),
   * `det (toMatrixℂ q) = normSq q` and `(toMatrixℂ q)ᴴ * toMatrixℂ q = normSq q • 1`, and
-  * the bundled **group isomorphism** unit-quaternions ≅ SU(2) (`Quaternion.unitSphereMulEquivSU2`)
-    and the **isometric identification** unit-quaternions ≅ S³ ⊂ ℝ⁴
-    (via the Mathlib `linearIsometryEquivTuple`), i.e. the S³ side of the identification.
+  * the bundled **group isomorphism** unit-quaternions ≅ SU(2)
+    (`Quaternion.unitaryMulEquivSpecialUnitaryGroup`).
 
 What Mathlib ALREADY has (used, not rebuilt): `Quaternion ℝ` with `normSq : ℍ →*₀ ℝ`,
-`InnerProductSpace ℝ ℍ`, `linearIsometryEquivTuple : ℍ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)`,
 `Matrix.specialUnitaryGroup`/`unitaryGroup` and `mem_specialUnitaryGroup_iff`. Mathlib does NOT
 carry any SU(2) ↔ quaternion / Spin(3) identification at this pin — that is what this file builds.
 
@@ -49,10 +47,10 @@ theorem toMatrixℂFun_mul (p q : ℍ) :
   simp only [toMatrixℂFun, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
-      Matrix.cons_val_fin_one, Matrix.head_fin_const, Complex.ext_iff, Complex.add_re,
-      Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im,
+    simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+      Matrix.cons_val_fin_one, Complex.ext_iff, Complex.add_re,
+      Complex.add_im, Complex.mul_re, Complex.mul_im,
       Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul] <;>
     constructor <;> ring
 
@@ -60,7 +58,7 @@ theorem toMatrixℂFun_mul (p q : ℍ) :
 theorem toMatrixℂFun_one : toMatrixℂFun (1 : ℍ) = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [toMatrixℂFun, Matrix.one_apply, Complex.ext_iff]
+    simp [toMatrixℂFun, Complex.ext_iff]
 
 /-- **The explicit ℝ-algebra homomorphism `ℍ →ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℂ`** — the classical
 2×2 complex-matrix representation of the quaternions. -/
@@ -71,16 +69,16 @@ def toMatrixℂ : ℍ →ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℂ where
   map_zero' := by ext i j; fin_cases i <;> fin_cases j <;> simp [toMatrixℂFun, Complex.ext_iff]
   map_add' p q := by
     ext i j; fin_cases i <;> fin_cases j <;>
-      (simp only [toMatrixℂFun, Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply,
-        Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
+      (simp only [toMatrixℂFun, Fin.isValue, Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.of_apply,
+        Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
         Matrix.add_apply, Quaternion.re_add, Quaternion.imI_add, Quaternion.imJ_add,
-        Quaternion.imK_add] <;>
+        Quaternion.imK_add];
        apply Complex.ext <;>
-       simp only [Complex.add_re, Complex.add_im, Complex.neg_re, Complex.neg_im] <;> ring)
+       simp only [Complex.add_re, Complex.add_im] <;> ring)
   commutes' r := by
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [toMatrixℂFun, Algebra.algebraMap_eq_smul_one, Matrix.one_apply, Complex.ext_iff]
+      simp [toMatrixℂFun, Algebra.algebraMap_eq_smul_one, Complex.ext_iff]
 
 @[simp] theorem toMatrixℂ_apply (q : ℍ) : toMatrixℂ q = toMatrixℂFun q := rfl
 
@@ -96,32 +94,32 @@ theorem toMatrixℂ_conjTranspose_mul (q : ℍ) :
   · rw [Matrix.mul_fin_two]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      (simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
-        Matrix.cons_val_fin_one, Matrix.head_fin_const, Matrix.smul_apply, Matrix.one_apply,
-        smul_eq_mul] <;>
+      (simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+        Matrix.cons_val_fin_one, Matrix.smul_apply, Matrix.one_apply,
+        smul_eq_mul];
        apply Complex.ext <;>
-       simp only [Fin.reduceEq, if_true, if_false, ite_true, ite_false, Complex.add_re,
-         Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im,
+       simp only [Fin.reduceEq, if_true, if_false, Complex.add_re,
+         Complex.add_im, Complex.mul_re, Complex.mul_im,
          Complex.ofReal_re, Complex.ofReal_im, Complex.one_re, Complex.one_im, Complex.zero_re,
          Complex.zero_im, normSq_def'] <;> ring)
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.conjTranspose_apply, Matrix.cons_val,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply,
-        Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
-        Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im, Complex.neg_re,
-        Complex.neg_im, neg_neg, and_self, true_and, and_true]
+      simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.conjTranspose_apply,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.of_apply,
+        Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+        Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im,
+        neg_neg, and_self]
 
 /-- The determinant of `toMatrixℂ q` is `normSq q` (as a complex number). -/
 theorem toMatrixℂ_det (q : ℍ) : (toMatrixℂ q).det = ((normSq q : ℝ) : ℂ) := by
   rw [Matrix.det_fin_two]
   simp only [toMatrixℂ_apply, toMatrixℂFun, Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const, Matrix.empty_val',
+    Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one, Matrix.of_apply]
   apply Complex.ext <;>
     simp only [normSq_def', Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im,
-      Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im] <;>
+      Complex.ofReal_re, Complex.ofReal_im] <;>
     ring
 
 /-- **A unit quaternion maps into the GENUINE special unitary group** `SU(2)` — unitary AND
@@ -142,7 +140,7 @@ theorem toMatrixℂ_injective : Function.Injective toMatrixℂ := by
   have h00 := congrFun (congrFun h 0) 0
   have h01 := congrFun (congrFun h 0) 1
   simp only [toMatrixℂ_apply, toMatrixℂFun, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const, Matrix.empty_val',
+    Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one] at h00 h01
   rw [Complex.ext_iff] at h00 h01
   apply Quaternion.ext
@@ -194,23 +192,22 @@ theorem exists_quaternion_toMatrixℂ_eq {M : Matrix (Fin 2) (Fin 2) ℂ}
   -- read off the two entry equations
   have h10 : M 1 0 = -(starRingEnd ℂ) (M 0 1) := by
     have e := congrFun (congrFun key 0) 1
-    simp only [Matrix.star_apply, Fin.isValue, Matrix.of_apply, Matrix.cons_val, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, RCLike.star_def] at e
+    simp only [Matrix.star_apply, Fin.isValue, Matrix.of_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, RCLike.star_def] at e
     have := congrArg (starRingEnd ℂ) e
     simpa using this
   have h11 : M 1 1 = (starRingEnd ℂ) (M 0 0) := by
     have e := congrFun (congrFun key 1) 1
-    simp only [Matrix.star_apply, Fin.isValue, Matrix.of_apply, Matrix.cons_val, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, RCLike.star_def] at e
+    simp only [Matrix.star_apply, Fin.isValue, Matrix.of_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, RCLike.star_def] at e
     have := congrArg (starRingEnd ℂ) e
     simpa using this
   have hq : toMatrixℂ (⟨(M 0 0).re, (M 0 0).im, (M 0 1).re, (M 0 1).im⟩ : ℍ) = M := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp only [toMatrixℂ_apply, toMatrixℂFun, Fin.isValue, Fin.mk_zero, Fin.mk_one,
-        Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
-        Matrix.head_fin_const] <;>
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first
         | exact Complex.ext rfl rfl
         | (rw [h10]; apply Complex.ext <;> simp)
@@ -233,18 +230,18 @@ theorem unitaryToSpecialUnitaryGroup_surjective :
   exact ⟨⟨q, hmem⟩, Subtype.ext hqM⟩
 
 /-- **`toMatrixℂ` is a `*`-homomorphism**: `(toMatrixℂ q)ᴴ = toMatrixℂ (star q)`. Together with
-`toMatrixℂ_mul` this makes the quaternion representation intertwine quaternion conjugation with the
+`map_mul toMatrixℂ` this makes the quaternion representation intertwine quaternion conjugation with the
 matrix conjugate-transpose — so a PURE-IMAGINARY quaternion (`star q = -q`) maps to a genuine
 skew-Hermitian matrix (`(toMatrixℂ q)ᴴ = -toMatrixℂ q`), i.e. into the Lie algebra `𝔰𝔲(2)`. -/
 theorem toMatrixℂ_conjTranspose (q : ℍ) : (toMatrixℂ q)ᴴ = toMatrixℂ (star q) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [toMatrixℂ_apply, toMatrixℂFun, Matrix.conjTranspose_apply, Fin.isValue, Fin.mk_zero,
-      Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+      Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
-      Matrix.head_fin_const, Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star,
+      Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star,
       Quaternion.imK_star, Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im,
-      Complex.neg_re, Complex.neg_im, neg_neg, and_self, true_and, and_true]
+      neg_neg, and_self]
 
 /-- **The trace of `toMatrixℂ q` is `2·Re q`** (as a complex number). The diagonal entries are
 `q.re + q.imI·i` and `q.re − q.imI·i`, summing to `2·q.re`. This is the load-bearing normalization for
@@ -252,7 +249,7 @@ the Frobenius metric: it forces the metric-doubling factor `⟪toMatrixℂ p, to
 theorem toMatrixℂ_trace (q : ℍ) : (toMatrixℂ q).trace = ((2 * q.re : ℝ) : ℂ) := by
   rw [Matrix.trace_fin_two]
   simp only [toMatrixℂ_apply, toMatrixℂFun, Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const, Matrix.empty_val',
+    Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one, Matrix.of_apply]
   apply Complex.ext <;>
     simp only [Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im] <;> ring

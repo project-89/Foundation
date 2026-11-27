@@ -31,7 +31,13 @@ WHAT THIS MODULE PROVES (kernel-checked, zero custom axioms; Mathlib + `Quaterni
      pure elementary linear algebra: any nontrivial involution in `SO(3)` is orthogonally conjugate
      to `diag(1, -1, -1)`, forcing its centralizer commutators into the abelian group `SO(2)`, so
      every double commutator maps to `1`, contradicting `zElem = [[ω, qJ], [ω, qI]]`.)
-3. MATCHED-ORDER-24 CONTRAST (`d406`):
+3. EXPLICIT `2`-TO-`1` ADJOINT MAP `2T →* SO(3)` & MATCHED-ORDER-24 CONTRAST:
+   * `binaryTetrahedralAdjointSO3 : BinaryTetrahedral →* Matrix.specialOrthogonalGroup (Fin 3) ℝ`:
+     explicit adjoint rotation `v ↦ q v q̄` on pure imaginary quaternions `(i, j, k)`, proved to have
+     exact kernel `{1, zElem}`, non-abelian image (`Ad(qI)` and `Ad(ω)` do not commute), and image
+     cardinality `12 = |2T / {±1}|` (`binaryTetrahedral_universal_cover_so3`; identification of the
+     image with `T ≅ A₄` is not formalized here).
+   * `binaryTetrahedral_not_iso_s4`: `IsEmpty (BinaryTetrahedral ≃* Equiv.Perm (Fin 4))`.
    * `matched_order24_2T_vs_S4_su2_vs_so3`: `2T` and `S₄` both have order `24`; `2T` embeds
      faithfully in `SU(2)` and NEVER faithfully in `SO(3)`, whereas `S₄` embeds faithfully in
      `SO(3)` and has ONLY abelian image of cardinality `≤ 2` (never injective) in `SU(2)`.
@@ -930,6 +936,169 @@ theorem matched_order24_2T_vs_S4_su2_vs_so3 :
    ⟨s4ToSO3, s4ToSO3_injective⟩,
    fun ρ => ⟨s4_hom_su2_comm ρ, s4_hom_su2_card_range_le_two ρ, s4_no_injective_hom_su2 ρ⟩⟩
 
+/-- `2T` (`BinaryTetrahedral`) and `S₄` (`Equiv.Perm (Fin 4)`) are non-isomorphic groups of order
+`24` (immediate from `s4ToSO3_injective` and `binaryTetrahedral_no_faithful_so3`). -/
+theorem binaryTetrahedral_not_iso_s4 :
+    IsEmpty (BinaryTetrahedral ≃* Equiv.Perm (Fin 4)) :=
+  ⟨fun e => (binaryTetrahedral_no_faithful_so3 (s4ToSO3.comp e.toMonoidHom)).2
+    (s4ToSO3_injective.comp e.injective)⟩
+
+/-! ## Part 4: Explicit Adjoint Universal Cover `2T →* SO(3)` (`ker = {1, zElem}`, `|im| = 12`) -/
+
+/-- Pure imaginary basis quaternions `(i, j, k)`. -/
+private def pureBasis : Fin 3 → ℍ
+  | ⟨0, _⟩ => ⟨0, 1, 0, 0⟩
+  | ⟨1, _⟩ => ⟨0, 0, 1, 0⟩
+  | ⟨2, _⟩ => ⟨0, 0, 0, 1⟩
+
+/-- Extract the `(i, j, k)` coordinates of a quaternion. -/
+private def pureCoord : Fin 3 → ℍ → ℝ
+  | ⟨0, _⟩, q => q.imI
+  | ⟨1, _⟩, q => q.imJ
+  | ⟨2, _⟩, q => q.imK
+
+/-- The `3 × 3` real adjoint action matrix of `q ∈ ℍ` on pure imaginary quaternions
+`v ↦ q * v * star q` in the `(i, j, k)` basis. -/
+def quatAdMat (q : ℍ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  Matrix.of fun i j => pureCoord i (q * pureBasis j * star q)
+
+theorem quatAdMat_one : quatAdMat (1 : ℍ) = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [quatAdMat, pureCoord, pureBasis]
+
+theorem quatAdMat_mul (p q : ℍ) : quatAdMat (p * q) = quatAdMat p * quatAdMat q := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    (simp [quatAdMat, pureCoord, pureBasis, Matrix.mul_apply, Fin.sum_univ_three,
+      Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]; ring)
+
+theorem quatAdMat_transpose (q : ℍ) : (quatAdMat q)ᵀ = quatAdMat (star q) := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    (simp [quatAdMat, pureCoord, pureBasis,
+      Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]; try ring)
+
+theorem quatAdMat_det (q : ℍ) : (quatAdMat q).det = (Quaternion.normSq q) ^ 3 := by
+  rw [Matrix.det_fin_three, Quaternion.normSq_def']
+  simp [quatAdMat, pureCoord, pureBasis,
+    Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
+  ring
+
+theorem quatAdMat_mem_SO3 {u : ℍ} (hu : u ∈ unitary ℍ) :
+    quatAdMat u ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
+  rw [Matrix.mem_specialOrthogonalGroup_iff]
+  refine ⟨?_, ?_⟩
+  · rw [Matrix.mem_orthogonalGroup_iff', quatAdMat_transpose, ← quatAdMat_mul, hu.1, quatAdMat_one]
+  · rw [quatAdMat_det, Quaternion.normSq_eq_one_of_mem_unitary hu, one_pow]
+
+/-- **EXPLICIT ADJOINT UNIVERSAL COVER `2T →* SO(3)` (`q ↦ (v ↦ q v q̄)`).** -/
+def binaryTetrahedralAdjointSO3 :
+    BinaryTetrahedral →* Matrix.specialOrthogonalGroup (Fin 3) ℝ where
+  toFun g := ⟨quatAdMat g.1.1, quatAdMat_mem_SO3 g.1.2⟩
+  map_one' := Subtype.ext quatAdMat_one
+  map_mul' g h := Subtype.ext (quatAdMat_mul g.1.1 h.1.1)
+
+/-- The exact kernel of the adjoint cover `2T →* SO(3)` is the central subgroup `{1, zElem}`. -/
+theorem binaryTetrahedralAdjointSO3_ker_iff (g : BinaryTetrahedral) :
+    binaryTetrahedralAdjointSO3 g = 1 ↔ g = 1 ∨ g = BinaryTetrahedral.zElem := by
+  constructor
+  · intro hg
+    have hmat : quatAdMat g.1.1 = 1 := congrArg Subtype.val hg
+    have h00 := congrFun (congrFun hmat 0) 0
+    have h11 := congrFun (congrFun hmat 1) 1
+    have h22 := congrFun (congrFun hmat 2) 2
+    simp only [quatAdMat, Matrix.of_apply, pureCoord, pureBasis, Matrix.one_apply, ↓reduceIte,
+      Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul,
+      Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star, Quaternion.imK_star] at h00 h11 h22
+    have hnorm := Quaternion.normSq_eq_one_of_mem_unitary g.1.2
+    rw [Quaternion.normSq_def'] at hnorm
+    have hre2 : g.1.1.re ^ 2 = 1 := by linarith
+    have himI : g.1.1.imI = 0 := by nlinarith
+    have himJ : g.1.1.imJ = 0 := by nlinarith
+    have himK : g.1.1.imK = 0 := by nlinarith
+    rcases sq_eq_one_iff.mp hre2 with hpos | hneg
+    · left
+      apply Subtype.ext; apply Subtype.ext
+      apply Quaternion.ext <;> simp [hpos, himI, himJ, himK]
+    · right
+      apply Subtype.ext; apply Subtype.ext
+      apply Quaternion.ext <;> simp [BinaryTetrahedral.zElem, hurwitzQuat, hneg, himI, himJ, himK]
+  · rintro (rfl | rfl)
+    · exact map_one _
+    · apply Subtype.ext
+      ext i j; fin_cases i <;> fin_cases j <;>
+        simp [binaryTetrahedralAdjointSO3, quatAdMat, pureCoord, pureBasis,
+          BinaryTetrahedral.zElem, hurwitzQuat,
+          Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
+
+/-- The image of `binaryTetrahedralAdjointSO3` in `SO(3)` is non-abelian: `Ad(qI)` and `Ad(ω)` do
+not commute. -/
+theorem binaryTetrahedralAdjointSO3_nonabelian :
+    binaryTetrahedralAdjointSO3 BinaryTetrahedral.qI *
+        binaryTetrahedralAdjointSO3 BinaryTetrahedral.ω ≠
+    binaryTetrahedralAdjointSO3 BinaryTetrahedral.ω *
+        binaryTetrahedralAdjointSO3 BinaryTetrahedral.qI := by
+  intro h
+  have hm : quatAdMat BinaryTetrahedral.qI.1.1 * quatAdMat BinaryTetrahedral.ω.1.1 =
+      quatAdMat BinaryTetrahedral.ω.1.1 * quatAdMat BinaryTetrahedral.qI.1.1 :=
+    congrArg Subtype.val h
+  have h02 := congrFun (congrFun hm 0) 2
+  simp [quatAdMat, pureCoord, pureBasis, Matrix.mul_apply, Fin.sum_univ_three,
+    BinaryTetrahedral.qI, BinaryTetrahedral.ω, hurwitzQuat,
+    Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul] at h02
+  norm_num at h02
+
+/-- The image of `binaryTetrahedralAdjointSO3` in `SO(3)` has exact cardinality `12 = |2T / {±1}|`
+(the identification with `T ≅ A₄` is not formalized here). -/
+theorem binaryTetrahedralAdjointSO3_card_range :
+    Nat.card binaryTetrahedralAdjointSO3.range = 12 := by
+  have hker_card : Nat.card binaryTetrahedralAdjointSO3.ker = 2 := by
+    let e : Bool → binaryTetrahedralAdjointSO3.ker := fun b =>
+      if b then
+        ⟨BinaryTetrahedral.zElem,
+          (binaryTetrahedralAdjointSO3_ker_iff _).mpr (Or.inr rfl)⟩
+      else
+        ⟨1, (binaryTetrahedralAdjointSO3_ker_iff _).mpr (Or.inl rfl)⟩
+    have he : Function.Bijective e := by
+      constructor
+      · intro a b hab
+        cases a <;> cases b
+        · rfl
+        · exfalso
+          exact BinaryTetrahedral.zElem_ne_one (congrArg Subtype.val hab).symm
+        · exfalso
+          exact BinaryTetrahedral.zElem_ne_one (congrArg Subtype.val hab)
+        · rfl
+      · rintro ⟨g, hg⟩
+        rcases (binaryTetrahedralAdjointSO3_ker_iff g).mp hg with rfl | rfl
+        · exact ⟨false, rfl⟩
+        · exact ⟨true, rfl⟩
+    rw [← Nat.card_congr (Equiv.ofBijective e he)]
+    simp
+  have hindex_eq : binaryTetrahedralAdjointSO3.ker.index =
+      Nat.card binaryTetrahedralAdjointSO3.range := by
+    rw [Subgroup.index_eq_card]
+    exact Nat.card_congr (QuotientGroup.quotientKerEquivRange binaryTetrahedralAdjointSO3).toEquiv
+  have hlag := Subgroup.card_mul_index binaryTetrahedralAdjointSO3.ker
+  have h24 : Nat.card BinaryTetrahedral = 24 := by
+    rw [Nat.card_eq_fintype_card, binaryTetrahedral_card]
+  rw [hker_card, hindex_eq, h24] at hlag
+  omega
+
+/-- **EXPLICIT `2`-TO-`1` ADJOINT MAP `2T →* SO(3)` (`v ↦ q v q̄`, IMAGE ORDER `12`).**
+Bundles the exact kernel `{1, zElem}`, non-abelian image (`Ad(qI)` and `Ad(ω)` do not commute),
+and exact image cardinality `12 = |2T / {±1}|`; the identification with `T ≅ A₄` is not formalized
+here. -/
+theorem binaryTetrahedral_universal_cover_so3 :
+    (∀ g : BinaryTetrahedral,
+      binaryTetrahedralAdjointSO3 g = 1 ↔ g = 1 ∨ g = BinaryTetrahedral.zElem) ∧
+    (binaryTetrahedralAdjointSO3 BinaryTetrahedral.qI *
+        binaryTetrahedralAdjointSO3 BinaryTetrahedral.ω ≠
+      binaryTetrahedralAdjointSO3 BinaryTetrahedral.ω *
+        binaryTetrahedralAdjointSO3 BinaryTetrahedral.qI) ∧
+    Nat.card binaryTetrahedralAdjointSO3.range = 12 :=
+  ⟨binaryTetrahedralAdjointSO3_ker_iff,
+    binaryTetrahedralAdjointSO3_nonabelian,
+    binaryTetrahedralAdjointSO3_card_range⟩
+
 end SO3Obstruction
 
 /-! ## Registered Rung-0 nodes -/
@@ -953,6 +1122,16 @@ def node_binaryTetrahedral_no_faithful_so3 : NodeMeta :=
   { decl := ``binaryTetrahedral_no_faithful_so3, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-116 CENTER SYMMETRY OBSTRUCTION FOR 2T IN SO(3): every homomorphism BinaryTetrahedral →* SO(3) kills the central involution z = -1 and is non-injective",
     paper := "BinaryTetrahedralObstruction.lean; LT-116; d406" }
+
+def node_binaryTetrahedral_not_iso_s4 : NodeMeta :=
+  { decl := ``binaryTetrahedral_not_iso_s4, rung := 0, kind := .proven, root := .mathematics,
+    title := "2T ≇ S₄: BinaryTetrahedral and Equiv.Perm (Fin 4) are non-isomorphic groups of order 24",
+    paper := "BinaryTetrahedralObstruction.lean; LT-45; LT-116; d406" }
+
+def node_binaryTetrahedral_universal_cover_so3 : NodeMeta :=
+  { decl := ``binaryTetrahedral_universal_cover_so3, rung := 0, kind := .proven, root := .mathematics,
+    title := "EXPLICIT 2-TO-1 ADJOINT MAP 2T →* SO(3) (v ↦ q v q̄): kernel exactly {1, −1}, non-abelian image of order 12 = |2T/{±1}|; the identification with T ≅ A₄ is not formalized here",
+    paper := "BinaryTetrahedralObstruction.lean; LT-45; LT-116; d406" }
 
 def node_matched_order24_2T_vs_S4_su2_vs_so3 : NodeMeta :=
   { decl := ``matched_order24_2T_vs_S4_su2_vs_so3, rung := 0, kind := .proven, root := .mathematics,
