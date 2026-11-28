@@ -389,11 +389,11 @@ html, body {
   aspect-ratio: 1 / 1;
   width: auto;
   height: auto;
-  max-width: min(100%, 360px);
-  max-height: min(100%, 360px);
-  border-radius: 14px;
+  max-width: min(100%, 660px);
+  max-height: min(100%, 660px);
+  border-radius: 16px;
   cursor: crosshair;
-  box-shadow: 0 0 24px rgba(24, 150, 220, 0.14);
+  box-shadow: 0 0 36px rgba(24, 170, 235, 0.2), inset 0 0 24px rgba(10, 40, 80, 0.35);
 }
 
 .brain-stage-wrap {
@@ -469,6 +469,128 @@ html, body {
 
 .btn-falsifier {
   border-color: rgba(52, 245, 168, 0.34);
+}
+
+/* Live Mind & World Event Stream */
+.mind-stream-deck {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding: 4px 8px;
+  background: rgba(4, 8, 18, 0.86);
+  border: 1px solid rgba(56, 232, 255, 0.22);
+  border-radius: 8px;
+  min-height: 44px;
+  max-height: 58px;
+  overflow: hidden;
+}
+
+.mind-stream-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+  padding-right: 8px;
+  border-right: 1px solid rgba(90, 140, 220, 0.18);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.mind-stream-sub {
+  font-size: 8.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.mind-stream-list {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.32;
+}
+
+.stream-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #cfe0ff;
+}
+
+.stream-time {
+  color: rgba(143, 163, 199, 0.72);
+  font-size: 9.5px;
+  flex-shrink: 0;
+}
+
+.stream-tag {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.stream-tag.tag-goal {
+  background: rgba(255, 209, 102, 0.2);
+  color: #ffd166;
+  border: 1px solid rgba(255, 209, 102, 0.45);
+}
+
+.stream-tag.tag-nutrient {
+  background: rgba(52, 245, 168, 0.18);
+  color: #34f5a8;
+  border: 1px solid rgba(52, 245, 168, 0.45);
+}
+
+.stream-tag.tag-toxin {
+  background: rgba(255, 77, 109, 0.22);
+  color: #ff6b87;
+  border: 1px solid rgba(255, 77, 109, 0.5);
+}
+
+.stream-tag.tag-learn {
+  background: rgba(56, 232, 255, 0.16);
+  color: #5eeeff;
+  border: 1px solid rgba(56, 232, 255, 0.42);
+}
+
+.stream-tag.tag-think {
+  background: rgba(167, 139, 250, 0.18);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+}
+
+.stream-tag.tag-act {
+  background: rgba(52, 245, 168, 0.14);
+  color: #7bf7c6;
+  border: 1px solid rgba(52, 245, 168, 0.32);
+}
+
+.stream-tag.tag-cmd {
+  background: rgba(255, 179, 71, 0.2);
+  color: #ffc870;
+  border: 1px solid rgba(255, 179, 71, 0.42);
+}
+
+.stream-msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .telemetry-deck {

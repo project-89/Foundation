@@ -106,6 +106,18 @@ class ObservatoryApp {
     this.wcBtn = document.querySelector('button[data-cmd="set_wc_ablation"]');
     this.manBtn = document.querySelector('button[data-cmd="set_manifold_mode"]');
     this.eligBtn = document.querySelector('button[data-cmd="set_elig_ablation"]');
+    this.streamList = document.getElementById("mind-stream-list");
+    this.streamSub = document.getElementById("stream-status-sub");
+    this._streamEvents = [];
+    this._streamState = {
+      step: null,
+      mode: null,
+      goal: null,
+      nutrient: null,
+      toxin: null,
+      constType: null,
+      warnedDrift: false,
+    };
 
     this.telemetryDeck = new TelemetryDeck(96);
     this.petriView = new PetriView(document.getElementById("petri-canvas"), (cmdObj) =>
@@ -340,7 +352,167 @@ class ObservatoryApp {
     }
   }
 
+  _pushStreamEvent(tag, tagClass, msg, tVal) {
+    if (!this.streamList) return;
+    const tStr = Number.isFinite(tVal) ? `t=${tVal.toFixed(1)}` : "LIVE";
+    this._streamEvents.unshift({ tag, tagClass, msg, tStr });
+    if (this._streamEvents.length > 28) this._streamEvents.pop();
+    const row = document.createElement("div");
+    row.className = "stream-row";
+    const tSpan = document.createElement("span");
+    tSpan.className = "stream-time";
+    tSpan.textContent = `[${tStr}]`;
+    const tagSpan = document.createElement("span");
+    tagSpan.className = `stream-tag ${tagClass}`;
+    tagSpan.textContent = tag;
+    const msgSpan = document.createElement("span");
+    msgSpan.className = "stream-msg";
+    msgSpan.textContent = msg;
+    row.append(tSpan, tagSpan, msgSpan);
+    this.streamList.prepend(row);
+    while (this.streamList.children.length > 28) {
+      this.streamList.lastElementChild.remove();
+    }
+  }
+
+  _clearStream() {
+    this._streamEvents.length = 0;
+    this._streamState = {
+      step: null,
+      mode: null,
+      goal: null,
+      nutrient: null,
+      toxin: null,
+      constType: null,
+      warnedDrift: false,
+    };
+    if (this.streamList) this.streamList.textContent = "";
+  }
+
+  _updateMindStream(frame) {
+    if (!this.streamList) return;
+    const tel = frame.telemetry || {};
+    const step = Number(tel.step ?? 0);
+    const tVal = Number(tel.t ?? step * 0.1);
+    const mode = String(frame.world?.amoeba?.mode || tel.mode || "think");
+    const gCap = Number(tel.goal_captures ?? 0);
+    const nCap = Number(tel.nutrient_captures ?? 0);
+    const tHit = Number(tel.toxin_hits ?? 0);
+    const coh = Number(tel.coherence ?? 0);
+    const elig = Number(tel.elig_norm ?? 0);
+    const wc = Number(tel.wc_norm ?? 0);
+    const viab = Number(tel.viability ?? 1.0);
+    const planAlign = Number(tel.plan_success_rate ?? 0);
+    const cType = String(frame.constellations?.active_type || "none");
+
+    if (this.streamSub) {
+      this.streamSub.textContent = frame.source_mode === "replay"
+        ? "REPLAY LOG"
+        : mode === "act"
+        ? "GLIDING · ACT"
+        : "FEELERS · THINK";
+    }
+
+    const st = this._streamState;
+    if (st.step !== null && step < st.step) {
+      this._clearStream();
+    }
+    if (st.step === step) return;
+
+    if (st.step === null) {
+      this._pushStreamEvent(
+        "BOOT",
+        "tag-learn",
+        `Organism live (seed ${tel.seed ?? "?"}) — seeking Golden Goal (+0.40) & Green Nutrients (+0.28), avoiding Red Toxins (-0.35)`,
+        tVal
+      );
+    } else {
+      if (gCap > st.goal) {
+        this._pushStreamEvent(
+          "GOAL ★",
+          "tag-goal",
+          `+0.40 Golden Goal captured! Viability ${viab.toFixed(2)} · reinforcing local eligibility (${elig.toFixed(2)}) & w_R`,
+          tVal
+        );
+      }
+      if (nCap > st.nutrient) {
+        this._pushStreamEvent(
+          "LEARN +",
+          "tag-nutrient",
+          `+0.28 Nutrient absorbed · positive TD credit strengthening active bonds (Elig ${elig.toFixed(2)}, WC ${wc.toFixed(2)})`,
+          tVal
+        );
+      }
+      if (tHit > st.toxin) {
+        this._pushStreamEvent(
+          "TOXIN −",
+          "tag-toxin",
+          `-0.35 Toxin hit · negative TD credit suppressing trajectory & revaluing couplings (Viability ${viab.toFixed(2)})`,
+          tVal
+        );
+      }
+      if (mode !== st.mode) {
+        if (mode === "act") {
+          this._pushStreamEvent(
+            "ACT",
+            "tag-act",
+            `Resonance locked (Coh ${coh.toFixed(2)}, Align ${planAlign.toFixed(2)}) → pseudopod thrust committed`,
+            tVal
+          );
+        } else {
+          this._pushStreamEvent(
+            "THINK",
+            "tag-think",
+            `Pausing to save energy · bidirectional E_plan feelers probing dish toward Golden Goal`,
+            tVal
+          );
+        }
+      } else if (cType !== st.constType && cType !== "none" && step % 5 === 0) {
+        this._pushStreamEvent(
+          "BRAIN",
+          "tag-learn",
+          `Active constellation shifted to ${cType.toUpperCase()} (WC ${wc.toFixed(2)}, Elig ${elig.toFixed(2)})`,
+          tVal
+        );
+      }
+      if (!st.warnedDrift && step > 600 && viab <= 0.01 && elig > 4.0) {
+        st.warnedDrift = true;
+        this._pushStreamEvent(
+          "DRIFT",
+          "tag-cmd",
+          `Long-run eligibility (${elig.toFixed(1)}) saturated goal-bank W_ctx after ${step} steps — click Reset for fresh episode`,
+          tVal
+        );
+      }
+    }
+
+    st.step = step;
+    st.mode = mode;
+    st.goal = gCap;
+    st.nutrient = nCap;
+    st.toxin = tHit;
+    st.constType = cType;
+  }
+
   sendCommand(obj) {
+    if (obj && obj.cmd) {
+      const tVal = Number(this.latestFrame?.telemetry?.t ?? 0);
+      if (obj.cmd === "move_goal") {
+        this._pushStreamEvent("USER", "tag-cmd", `Moved Golden Goal to (${Number(obj.x).toFixed(2)}, ${Number(obj.y).toFixed(2)})`, tVal);
+      } else if (obj.cmd === "flip_entity") {
+        this._pushStreamEvent("USER", "tag-cmd", `Flipped Nutrient ↔ Toxin polarity — triggering SR revaluation`, tVal);
+      } else if (obj.cmd === "drop_distractor") {
+        this._pushStreamEvent("USER", "tag-cmd", `Dropped sensory distractor — testing WC latch stability`, tVal);
+      } else if (obj.cmd === "set_wc_ablation") {
+        this._pushStreamEvent("USER", "tag-cmd", `Working-context latch wc=0 ${obj.enabled ? "ENABLED (ablated)" : "RESTORED"}`, tVal);
+      } else if (obj.cmd === "set_elig_ablation") {
+        this._pushStreamEvent("USER", "tag-cmd", `Eligibility trace τ_e=0 ${obj.enabled ? "ENABLED (ablated)" : "RESTORED"}`, tVal);
+      } else if (obj.cmd === "set_manifold_mode") {
+        this._pushStreamEvent("USER", "tag-cmd", `Internal Lie geometry switched to ${obj.mode === "wrong" ? "SO(4) MISMATCH" : "Sp(2) MATCHED"}`, tVal);
+      } else if (obj.cmd === "reset") {
+        this._clearStream();
+      }
+    }
     const raw = JSON.stringify(obj);
     if (this.ws && this.ws.readyState === WebSocket.OPEN) {
       this.ws.send(raw);
@@ -530,6 +702,7 @@ class ObservatoryApp {
     this.petriView.setFrame(frame);
     this.brain3d.setFrame(frame);
     this.telemetryDeck.update(frame);
+    this._updateMindStream(frame);
   }
 
   _startRenderLoop() {

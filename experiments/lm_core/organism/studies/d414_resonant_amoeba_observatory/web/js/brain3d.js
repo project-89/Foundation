@@ -225,11 +225,13 @@ export class Brain3D {
     this.paintCount = 0;
     this._lastPhysicsStep = null;
     this._lastPhysicsTime = null;
+    this._prevCaptures = { goal: null, nutrient: null, toxin: null };
+    this._rewardPulse = { r: 0.2, g: 1.0, b: 0.65, amp: 0.0 };
 
     if (!this.isSoftwareGL) {
       this.composer = new EffectComposer(this.renderer);
       this.composer.addPass(new RenderPass(this.scene, this.camera));
-      this.bloom = new UnrealBloomPass(new THREE.Vector2(192, 128), 0.36, 0.32, 0.56);
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(192, 128), 0.44, 0.34, 0.66);
       this.composer.addPass(this.bloom);
       this.composer.addPass(new OutputPass());
     } else {
@@ -512,8 +514,24 @@ export class Brain3D {
     if (resetOccurred) {
       this._lastPhysicsStep = null;
       this._lastPhysicsTime = null;
+      this._prevCaptures = { goal: null, nutrient: null, toxin: null };
+      this._rewardPulse = { r: 0.2, g: 1.0, b: 0.65, amp: 0.0 };
       this.edgeFlow.fill(0);
     }
+    const tel = frame.telemetry || {};
+    const gCap = Number(tel.goal_captures ?? 0);
+    const nCap = Number(tel.nutrient_captures ?? 0);
+    const tHit = Number(tel.toxin_hits ?? 0);
+    if (this._prevCaptures.goal !== null && !resetOccurred) {
+      if (gCap > this._prevCaptures.goal) {
+        this._rewardPulse = { r: 1.0, g: 0.84, b: 0.28, amp: 1.0 };
+      } else if (nCap > this._prevCaptures.nutrient) {
+        this._rewardPulse = { r: 0.16, g: 1.0, b: 0.64, amp: 0.92 };
+      } else if (tHit > this._prevCaptures.toxin) {
+        this._rewardPulse = { r: 1.0, g: 0.24, b: 0.42, amp: 1.0 };
+      }
+    }
+    this._prevCaptures = { goal: gCap, nutrient: nCap, toxin: tHit };
 
     this._ensureNodeCapacity(nodes.length);
     this._ensureEdgeCapacity((frame.edges || []).length);
@@ -585,6 +603,10 @@ export class Brain3D {
     }
     if (this.stars) {
       this.stars.rotation.y = physTime * 0.015;
+    }
+    if (dtPhys > 0 && this._rewardPulse.amp > 0.005) {
+      this._rewardPulse.amp *= Math.exp(-3.0 * dtPhys);
+      if (this._rewardPulse.amp < 0.005) this._rewardPulse.amp = 0.0;
     }
 
     const constInfo = frame.constellations || {};
@@ -658,36 +680,86 @@ export class Brain3D {
       const z = this.simPos[3 * k + 2];
       const phase = Number(nd.phase ?? 0);
       const amp = Math.max(0.05, Math.min(1.5, Number(nd.amp ?? 0.5)));
+      const regLow = String(nd.region || "hidden").toLowerCase();
+      const isPm = regLow === "pacemaker";
+      const pulses = nd.pulses || {};
+      const pElig = Number(pulses.elig ?? 0);
+      const pWc = Number(pulses.wc ?? 0);
+      const pOnset = Number(pulses.onset ?? 0);
+      const pRoll = Number(pulses.rollout ?? 0);
       const inConst = Boolean(nd.in_constellation) || activeSet.has(nid);
-      const flash = Math.max(
+      const rawFlash = Math.max(
         Number(nd.flash ?? 0),
         inConst ? Math.min(1.0, 0.35 + activeIntensity) : 0.0
       );
 
+      // High-contrast activity & learning-channel coloring:
+      // Quiet nodes dim to deep cool tones so active/learning nodes flare unmistakably.
       const rgb = phaseToRGB(phase);
       const rim = regionColor(nd.region);
-      const tint = isWrongManifold ? [1.0, 0.36, 0.48] : rgb;
+      let colR = rgb[0];
+      let colG = rgb[1];
+      let colB = rgb[2];
+      let glowVal = 0.10;
+      let flashVal = 0.0;
+
+      if (isPm) {
+        // Subtle rhythmic sapphire heartbeat instead of a bright pink spotlight
+        const beat = 0.5 + 0.5 * Math.cos(phase);
+        colR = 0.12 + 0.14 * beat;
+        colG = 0.24 + 0.22 * beat;
+        colB = 0.52 + 0.30 * beat;
+        glowVal = 0.06 + 0.16 * beat;
+        flashVal = 0.0;
+      } else {
+        const ampContrast = Math.pow(Math.max(0, Math.min(1.0, (amp - 0.18) / 1.05)), 1.55);
+        // Role-specific bright learning signal channels
+        if (pElig > 0.22 && pElig >= pWc && pElig >= pOnset) {
+          colR = 0.10; colG = 1.0; colB = 0.62;
+        } else if (pWc > 0.22 && pWc >= pOnset) {
+          colR = 0.12; colG = 0.94; colB = 1.0;
+        } else if (pOnset > 0.22) {
+          colR = 1.0; colG = 0.80; colB = 0.18;
+        } else if (pRoll > 0.25 && regLow === "manifold") {
+          colR = 1.0; colG = 0.34; colB = 0.76;
+        } else {
+          // Darken quiet background nodes to deep midnight indigo for dramatic contrast
+          const dim = 0.22 + 0.78 * ampContrast;
+          colR = rgb[0] * dim;
+          colG = rgb[1] * dim;
+          colB = (0.28 + 0.72 * rgb[2]) * dim;
+        }
+        // Blend live reward/toxin plasticity pulse onto Hidden, Motor, and Manifold learning cores
+        if (this._rewardPulse.amp > 0.04 && (regLow === "hidden" || regLow === "motor" || regLow === "manifold")) {
+          const rp = this._rewardPulse;
+          const m = Math.min(0.85, rp.amp * (0.35 + 0.65 * Math.max(ampContrast, rawFlash)));
+          colR = colR * (1 - m) + rp.r * m;
+          colG = colG * (1 - m) + rp.g * m;
+          colB = colB * (1 - m) + rp.b * m;
+        }
+        if (isWrongManifold) {
+          colR = colR * 0.7 + 0.30;
+          colG = colG * 0.7 + 0.09;
+          colB = colB * 0.7 + 0.14;
+        }
+        glowVal = 0.08 + 0.88 * ampContrast + 0.45 * rawFlash;
+        flashVal = Math.min(1.0, rawFlash * 0.95 + (regLow !== "sensory" ? this._rewardPulse.amp * 0.65 : 0.0));
+      }
 
       this.nAttr.aCenter.setXYZ(k, x, y, z);
-      this.nAttr.aColor.setXYZ(
-        k,
-        rgb[0] * (1 - 0.25 * Number(isWrongManifold)) + tint[0] * 0.25 * Number(isWrongManifold),
-        rgb[1] * (1 - 0.25 * Number(isWrongManifold)) + tint[1] * 0.25 * Number(isWrongManifold),
-        rgb[2] * (1 - 0.25 * Number(isWrongManifold)) + tint[2] * 0.25 * Number(isWrongManifold)
-      );
-      const isPm = String(nd.region || "").toLowerCase() === "pacemaker";
+      this.nAttr.aColor.setXYZ(k, colR, colG, colB);
       const sizeScale = this.isSoftwareGL ? 0.85 : 1.0;
-      this.nAttr.aRim.setXYZ(k, rim[0], rim[1], rim[2]);
+      this.nAttr.aRim.setXYZ(k, isPm ? 0.22 : rim[0], isPm ? 0.42 : rim[1], isPm ? 0.78 : rim[2]);
       this.nAttr.aSize.setX(
         k,
         sizeScale *
           (isPm
-            ? 0.058 + 0.042 * amp + 0.045 * flash
-            : 0.085 + 0.065 * amp + 0.055 * flash)
+            ? 0.036 + 0.020 * amp
+            : 0.068 + 0.075 * Math.min(1.2, amp) + 0.082 * flashVal)
       );
-      this.nAttr.aGlow.setX(k, 0.25 + 0.6 * amp);
+      this.nAttr.aGlow.setX(k, glowVal);
       this.nAttr.aPhase.setX(k, phase);
-      this.nAttr.aFlash.setX(k, Math.min(1.0, flash));
+      this.nAttr.aFlash.setX(k, flashVal);
 
       const reg = String(nd.region || "hidden");
       let acc = regionCentroids.get(reg);
@@ -733,26 +805,43 @@ export class Brain3D {
 
       const w = Math.max(0.02, Math.abs(Number(ed.weight ?? 0.2)));
       const c4d = Number(ed.c4_delta ?? 0);
+      const elig = Math.max(0, Number(ed.elig ?? 0));
       const torque = Number(ed.torque ?? 0);
       const ampAvg = 0.5 * (Number(nodes[idxA].amp ?? 0.5) + Number(nodes[idxB].amp ?? 0.5));
+      const regA = String(nodes[idxA].region || "").toLowerCase();
+      const regB = String(nodes[idxB].region || "").toLowerCase();
+      const touchesPm = regA === "pacemaker" || regB === "pacemaker";
 
       let colA = regionColor(nodes[idxA].region);
       let colB = regionColor(nodes[idxB].region);
-      if (c4d > 0.002) {
-        // Growing / thickening filament -> emerald-cyan boost
-        colA = [0.22, 0.96, 0.78];
-        colB = [0.28, 0.92, 1.0];
-      } else if (c4d < -0.002) {
-        // Pruning filament -> crimson-amber warning
-        colA = [1.0, 0.3, 0.45];
-        colB = [1.0, 0.52, 0.25];
+      let activityBoost = 0.0;
+      if (c4d > 0.0012 || elig > 0.28) {
+        // Actively strengthening / eligible learning bond -> electric emerald-cyan flare
+        colA = [0.12, 1.0, 0.68];
+        colB = [0.18, 0.94, 1.0];
+        activityBoost = Math.min(1.0, Math.max(elig, Math.abs(c4d) * 90.0));
+      } else if (c4d < -0.0012) {
+        // Pruning / weakening bond -> blazing crimson-amber contrast
+        colA = [1.0, 0.24, 0.42];
+        colB = [1.0, 0.56, 0.18];
+        activityBoost = Math.min(1.0, Math.abs(c4d) * 90.0);
+      } else if (this._rewardPulse.amp > 0.12 && !touchesPm) {
+        const rp = this._rewardPulse;
+        const m = 0.65 * rp.amp;
+        colA = [colA[0] * (1 - m) + rp.r * m, colA[1] * (1 - m) + rp.g * m, colA[2] * (1 - m) + rp.b * m];
+        colB = [colB[0] * (1 - m) + rp.r * m, colB[1] * (1 - m) + rp.g * m, colB[2] * (1 - m) + rp.b * m];
+        activityBoost = rp.amp * 0.7;
       }
 
       if (dtPhys > 0) {
-        this.edgeFlow[e] = (this.edgeFlow[e] + dtPhys * torque * 2.2) % 100.0;
+        this.edgeFlow[e] = (this.edgeFlow[e] + dtPhys * torque * 2.8) % 100.0;
       }
-      const alpha = Math.min(0.85, 0.22 + 0.45 * Math.min(1.0, w) + 0.18 * ampAvg);
-      const width = (this.isSoftwareGL ? 0.72 : 1.0) * Math.min(4.5, 1.0 + 2.6 * Math.min(1.2, w));
+      // Keep dormant structural edges sleek & dim so learning/eligibility pulses jump off the screen
+      const baseAlpha = touchesPm ? 0.06 : 0.09 + 0.18 * Math.min(1.0, w) + 0.08 * ampAvg;
+      const alpha = Math.min(0.95, baseAlpha + 0.68 * activityBoost + 0.18 * Math.min(1.0, Math.abs(torque)));
+      const width =
+        (this.isSoftwareGL ? 0.72 : 1.0) *
+        Math.min(5.2, (touchesPm ? 0.75 : 0.95) + 1.8 * Math.min(1.2, w) + 2.2 * activityBoost);
 
       this.eAttr.aStart.setXYZ(e, ax, ay, az);
       this.eAttr.aEnd.setXYZ(e, bx, by, bz);
@@ -761,7 +850,7 @@ export class Brain3D {
       this.eAttr.aAlpha.setX(e, alpha);
       this.eAttr.aWidth.setX(e, width);
       this.eAttr.aFlow.setX(e, this.edgeFlow[e]);
-      this.eAttr.aFlowAmp.setX(e, Math.min(1.4, Math.abs(torque) * 1.8));
+      this.eAttr.aFlowAmp.setX(e, Math.min(2.2, Math.abs(torque) * 2.2 + activityBoost * 1.1));
     }
 
     this.edgeMesh.geometry.instanceCount = E;
