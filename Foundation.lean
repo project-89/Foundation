@@ -209,6 +209,7 @@ import Foundation.Rung2_Matter_3D.BravaisBound
 import Foundation.Rung2_Matter_3D.CodimTwo
 import Foundation.Rung2_Matter_3D.Simplex
 import Foundation.Rung2_Matter_3D.CoherenceSelection
+import Foundation.Rung2_Matter_3D.MolecularFieldGeometry
 
 -- CONNECTED 2026-10-14 (Lean↔sim audit): 28 modules that existed in Foundation/ but were unreachable from this
 -- root, so CI never checked them. Each was built individually on main (lake build, no sorry) and the set was
