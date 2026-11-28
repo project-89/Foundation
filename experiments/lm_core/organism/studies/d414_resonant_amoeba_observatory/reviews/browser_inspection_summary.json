@@ -1,0 +1,2514 @@
+{
+  "seed": 24101,
+  "status": "PASS",
+  "viewports": {
+    "1600x960": {
+      "clean_sigterm": true,
+      "gates": {
+        "live_diff_2d": 2.8692,
+        "live_diff_3d": 11.3859,
+        "live_t_delta": 1.5,
+        "paused_diff_2d": 0.0,
+        "paused_diff_3d": 0.0,
+        "paused_paint2d_delta": 0,
+        "paused_paint3d_delta": 0
+      },
+      "layout": {
+        "buttonOverlaps": 0,
+        "clippedControls": 0,
+        "headerOverflows": 0,
+        "innerHeight": 873,
+        "innerWidth": 1600,
+        "panelOverlaps": 0,
+        "scrollHeight": 873,
+        "scrollWidth": 1600,
+        "sparkOverflows": 0,
+        "visibleControls": 15
+      },
+      "rates": {
+        "elapsed_s": 1.2658,
+        "has_composer_bloom": false,
+        "is_software_gl": true,
+        "paint_2d_fps": 9.48,
+        "paint_3d_fps": 9.48,
+        "raf_hz": 41.08,
+        "renderer_str": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "sim_steps_per_s": 12.64,
+        "ws_snapshot_hz": 11.85
+      },
+      "runtime_health": {
+        "console_errors": 0,
+        "external_requests": 0,
+        "failed_requests": 0,
+        "local_responses": 22,
+        "page_exceptions": 0
+      },
+      "scenarios": {
+        "01_baseline_thinking_feelers": {
+          "amoeba_pos": [
+            0.0,
+            0.0
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.20231,
+          "canvas2d": {
+            "h": 360,
+            "mean_rgb": 23.987,
+            "non_bg_frac": 0.7448,
+            "std_rgb": 32.661,
+            "w": 360
+          },
+          "canvas3d": {
+            "h": 621,
+            "mean_rgb": 20.0,
+            "non_bg_frac": 0.1891,
+            "std_rgb": 39.548,
+            "w": 891
+          },
+          "coherence": 0.97727,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "THINK / FEELERS",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            0.1753,
+            -0.4401
+          ],
+          "elig_norm": 0.0,
+          "energy": 23.27005,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/01_baseline_thinking_feelers_1600x960.png",
+          "goal_pos": [
+            -0.3086,
+            0.5292
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "think",
+          "n_feelers": 4,
+          "n_nutrients": 4,
+          "n_toxins": 3,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 8,
+          "t": 0.8,
+          "viability": 0.98,
+          "wc_norm": 0.13185
+        },
+        "02_pseudopod_locomotion": {
+          "amoeba_pos": [
+            0.022,
+            0.1652
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.20993,
+          "canvas2d": {
+            "h": 360,
+            "mean_rgb": 23.727,
+            "non_bg_frac": 0.7446,
+            "std_rgb": 31.191,
+            "w": 360
+          },
+          "canvas3d": {
+            "h": 621,
+            "mean_rgb": 18.069,
+            "non_bg_frac": 0.1827,
+            "std_rgb": 35.836,
+            "w": 891
+          },
+          "coherence": 0.88369,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "ACT / PSEUDOPOD",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            0.1753,
+            -0.4401
+          ],
+          "elig_norm": 0.07163,
+          "energy": -28.05258,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/02_pseudopod_locomotion_1600x960.png",
+          "goal_pos": [
+            -0.3086,
+            0.5292
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "act",
+          "n_feelers": 4,
+          "n_nutrients": 4,
+          "n_toxins": 3,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 15,
+          "t": 1.5,
+          "viability": 0.9245,
+          "wc_norm": 0.19739
+        },
+        "03_move_goal": {
+          "amoeba_pos": [
+            -0.1161,
+            0.3792
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.22309,
+          "canvas2d": {
+            "h": 360,
+            "mean_rgb": 24.069,
+            "non_bg_frac": 0.746,
+            "std_rgb": 32.046,
+            "w": 360
+          },
+          "canvas3d": {
+            "h": 621,
+            "mean_rgb": 17.725,
+            "non_bg_frac": 0.1748,
+            "std_rgb": 35.125,
+            "w": 891
+          },
+          "coherence": 0.77535,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3717175558368292,
+                "step": 22,
+                "type": "working_context"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "THINK / FEELERS",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            0.1753,
+            -0.4401
+          ],
+          "elig_norm": 0.1166,
+          "energy": -55.91174,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/03_move_goal_1600x960.png",
+          "goal_pos": [
+            -0.5649,
+            0.5245
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "think",
+          "n_feelers": 4,
+          "n_nutrients": 4,
+          "n_toxins": 3,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 25,
+          "t": 2.5,
+          "viability": 1.1415,
+          "wc_norm": 0.47686
+        },
+        "04_flip_nutrient_toxin": {
+          "amoeba_pos": [
+            -0.1639,
+            0.3739
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.24087,
+          "canvas2d": {
+            "h": 360,
+            "mean_rgb": 23.994,
+            "non_bg_frac": 0.7458,
+            "std_rgb": 32.379,
+            "w": 360
+          },
+          "canvas3d": {
+            "h": 621,
+            "mean_rgb": 20.655,
+            "non_bg_frac": 0.19,
+            "std_rgb": 41.435,
+            "w": 891
+          },
+          "coherence": 0.86376,
+          "constellation": {
+            "active_type": "eligibility",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3717175558368292,
+                "step": 22,
+                "type": "working_context"
+              },
+              {
+                "intensity": 0.9,
+                "step": 28,
+                "type": "eligibility"
+              }
+            ],
+            "intensity": 0.92656,
+            "node_ids": [
+              34,
+              35
+            ]
+          },
+          "dish_badge": "ACT / PSEUDOPOD",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            0.1753,
+            -0.4401
+          ],
+          "elig_norm": 0.21449,
+          "energy": -62.98659,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/04_flip_nutrient_toxin_1600x960.png",
+          "goal_pos": [
+            -0.5649,
+            0.5245
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "act",
+          "n_feelers": 4,
+          "n_nutrients": 3,
+          "n_toxins": 4,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 37,
+          "t": 3.7,
+          "viability": 1.102,
+          "wc_norm": 0.79323
+        },
+        "05_drop_distractor": {
+          "amoeba_pos": [
+            -0.5126,
+            0.1249
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.25915,
+          "canvas2d": {
+            "h": 360,
+            "mean_rgb": 23.858,
+            "non_bg_frac": 0.7451,
+            "std_rgb": 32.096,
+            "w": 360
+          },
+          "canvas3d": {
+            "h": 621,
+            "mean_rgb": 16.367,
+            "non_bg_frac": 0.1701,
+            "std_rgb": 31.453,
+            "w": 891
+          },
+          "coherence": 0.87925,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3717175558368292,
+                "step": 22,
+                "type": "working_context"
+              },
+              {
+                "intensity": 0.9,
+                "step": 28,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 1,
+                "step": 40,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 1,
+                "step": 47,
+                "type": "projective_rollout"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "THINK / FEELERS",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            -0.25,
+            0.32
+          ],
+          "elig_norm": 0.25588,
+          "energy": -42.35556,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/05_drop_distractor_1600x960.png",
+          "goal_pos": [
+            -0.5649,
+            0.5245
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "think",
+          "n_feelers": 4,
+          "n_nutrients": 3,
+          "n_toxins": 4,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 50,
+          "t": 5.0,
+          "viability": 1.003,
+          "wc_norm": 0.93852
+        },
+        "06_wc_zero": {
+          "amoeba_pos": [
+            -0.4994,
+            0.2808
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.27186,
+          "canvas2d": {
+            "h": 360,
+            "mean_rgb": 23.774,
+            "non_bg_frac": 0.7527,
+            "std_rgb": 31.339,
+            "w": 360
+          },
+          "canvas3d": {
+            "h": 621,
+            "mean_rgb": 20.769,
+            "non_bg_frac": 0.1912,
+            "std_rgb": 41.366,
+            "w": 891
+          },
+          "coherence": 0.82989,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3717175558368292,
+                "step": 22,
+                "type": "working_context"
+              },
+              {
+                "intensity": 0.9,
+                "step": 28,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 1,
+                "step": 40,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 1,
+                "step": 47,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 1,
+                "step": 62,
+                "type": "projective_rollout"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "ACT / PSEUDOPOD",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            -0.25,
+            0.32
+          ],
+          "elig_norm": 0.24847,
+          "energy": -41.55315,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/06_wc_zero_1600x960.png",
+          "goal_pos": [
+            -0.5649,
+            0.5245
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": true
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "act",
+          "n_feelers": 4,
+          "n_nutrients": 3,
+          "n_toxins": 4,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 62,
+          "t": 6.2,
+          "viability": 0.935,
+          "wc_norm": 0.0
+        },
+        "07_wrong_manifold_swap": {
+          "amoeba_pos": [
+            -0.5085,
+            0.6002
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.29019,
+          "canvas2d": {
+            "h": 360,
+            "mean_rgb": 24.248,
+            "non_bg_frac": 0.7921,
+            "std_rgb": 32.028,
+            "w": 360
+          },
+          "canvas3d": {
+            "h": 621,
+            "mean_rgb": 21.324,
+            "non_bg_frac": 0.1871,
+            "std_rgb": 42.825,
+            "w": 891
+          },
+          "coherence": 0.5987,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3717175558368292,
+                "step": 22,
+                "type": "working_context"
+              },
+              {
+                "intensity": 0.9,
+                "step": 28,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 1,
+                "step": 40,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 1,
+                "step": 47,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 1,
+                "step": 62,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 1,
+                "step": 71,
+                "type": "projective_rollout"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "THINK / FEELERS",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            -0.25,
+            0.32
+          ],
+          "elig_norm": 0.25509,
+          "energy": -50.60013,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/07_wrong_manifold_swap_1600x960.png",
+          "goal_pos": [
+            0.644,
+            0.1089
+          ],
+          "holonomy_mismatch_rad": 0.73834,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "wrong",
+            "wc_zero": false
+          },
+          "manifold_pill": "SO(4) MISMATCH (ORG)",
+          "mode": "think",
+          "n_feelers": 4,
+          "n_nutrients": 3,
+          "n_toxins": 4,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 79,
+          "t": 7.9,
+          "viability": 1.2545,
+          "wc_norm": 0.27608
+        },
+        "08_elig_zero": {
+          "amoeba_pos": [
+            -0.075,
+            0.111
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.30528,
+          "canvas2d": {
+            "h": 360,
+            "mean_rgb": 24.226,
+            "non_bg_frac": 0.7458,
+            "std_rgb": 32.735,
+            "w": 360
+          },
+          "canvas3d": {
+            "h": 621,
+            "mean_rgb": 18.722,
+            "non_bg_frac": 0.1797,
+            "std_rgb": 37.444,
+            "w": 891
+          },
+          "coherence": 0.99364,
+          "constellation": {
+            "active_type": "working_context",
+            "flash_events": [
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3717175558368292,
+                "step": 22,
+                "type": "working_context"
+              },
+              {
+                "intensity": 0.9,
+                "step": 28,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 1,
+                "step": 40,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 1,
+                "step": 47,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 1,
+                "step": 62,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 1,
+                "step": 71,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3712376933488346,
+                "step": 85,
+                "type": "working_context"
+              },
+              {
+                "intensity": 1,
+                "step": 85,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999999998328,
+                "step": 89,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999999998328,
+                "step": 93,
+                "type": "projective_rollout"
+              }
+            ],
+            "intensity": 0.66503,
+            "node_ids": [
+              34,
+              35
+            ]
+          },
+          "dish_badge": "ACT / PSEUDOPOD",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            -0.25,
+            0.32
+          ],
+          "elig_norm": 0.0,
+          "energy": -44.51281,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/08_elig_zero_1600x960.png",
+          "goal_pos": [
+            0.644,
+            0.1089
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": true,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "act",
+          "n_feelers": 4,
+          "n_nutrients": 3,
+          "n_toxins": 4,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 96,
+          "t": 9.6,
+          "viability": 1.0695,
+          "wc_norm": 0.66648
+        },
+        "09_jsonl_replay_scrubber": {
+          "amoeba_pos": [
+            -0.1048,
+            0.3669
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.21939,
+          "canvas2d": {
+            "h": 360,
+            "mean_rgb": 24.025,
+            "non_bg_frac": 0.746,
+            "std_rgb": 31.929,
+            "w": 360
+          },
+          "canvas3d": {
+            "h": 621,
+            "mean_rgb": 17.592,
+            "non_bg_frac": 0.1711,
+            "std_rgb": 35.216,
+            "w": 891
+          },
+          "coherence": 0.73014,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3723597920592746,
+                "step": 22,
+                "type": "working_context"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "THINK / FEELERS",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            0.1753,
+            -0.4401
+          ],
+          "elig_norm": 0.11852,
+          "energy": -57.02603,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/09_jsonl_replay_scrubber_1600x960.png",
+          "goal_pos": [
+            -0.62,
+            0.54
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "think",
+          "n_feelers": 4,
+          "n_nutrients": 4,
+          "n_toxins": 3,
+          "replay_counter": "23/41",
+          "source_pill": "REPLAY \u00b7 d414_resonant_amoeba",
+          "step": 22,
+          "t": 2.2,
+          "viability": 1.149,
+          "wc_norm": 0.38092
+        }
+      },
+      "viewport": "1600x960"
+    },
+    "480x320": {
+      "clean_sigterm": true,
+      "gates": {
+        "live_diff_2d": 2.9133,
+        "live_diff_3d": 9.0723,
+        "live_t_delta": 1.3,
+        "paused_diff_2d": 0.0,
+        "paused_diff_3d": 0.0,
+        "paused_paint2d_delta": 0,
+        "paused_paint3d_delta": 0
+      },
+      "layout": {
+        "buttonOverlaps": 0,
+        "clippedControls": 0,
+        "headerOverflows": 0,
+        "innerHeight": 233,
+        "innerWidth": 500,
+        "panelOverlaps": 0,
+        "scrollHeight": 1282,
+        "scrollWidth": 500,
+        "sparkOverflows": 0,
+        "visibleControls": 15
+      },
+      "rates": {
+        "elapsed_s": 1.2656,
+        "has_composer_bloom": false,
+        "is_software_gl": true,
+        "paint_2d_fps": 11.85,
+        "paint_3d_fps": 11.85,
+        "raf_hz": 60.05,
+        "renderer_str": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "sim_steps_per_s": 11.85,
+        "ws_snapshot_hz": 11.85
+      },
+      "runtime_health": {
+        "console_errors": 0,
+        "external_requests": 0,
+        "failed_requests": 0,
+        "local_responses": 22,
+        "page_exceptions": 0
+      },
+      "scenarios": {
+        "01_baseline_thinking_feelers": {
+          "amoeba_pos": [
+            0.0,
+            0.0
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.20161,
+          "canvas2d": {
+            "h": 340,
+            "mean_rgb": 24.311,
+            "non_bg_frac": 0.7458,
+            "std_rgb": 33.324,
+            "w": 340
+          },
+          "canvas3d": {
+            "h": 230,
+            "mean_rgb": 20.847,
+            "non_bg_frac": 0.218,
+            "std_rgb": 38.451,
+            "w": 460
+          },
+          "coherence": 0.99157,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "THINK / FEELERS",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            0.1753,
+            -0.4401
+          ],
+          "elig_norm": 0.0,
+          "energy": 24.09839,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/01_baseline_thinking_feelers_480x320.png",
+          "goal_pos": [
+            -0.3086,
+            0.5292
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "think",
+          "n_feelers": 4,
+          "n_nutrients": 4,
+          "n_toxins": 3,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 7,
+          "t": 0.7,
+          "viability": 0.9825,
+          "wc_norm": 0.13777
+        },
+        "02_pseudopod_locomotion": {
+          "amoeba_pos": [
+            0.022,
+            0.1652
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.20993,
+          "canvas2d": {
+            "h": 340,
+            "mean_rgb": 24.014,
+            "non_bg_frac": 0.7455,
+            "std_rgb": 31.754,
+            "w": 340
+          },
+          "canvas3d": {
+            "h": 230,
+            "mean_rgb": 19.896,
+            "non_bg_frac": 0.2181,
+            "std_rgb": 35.954,
+            "w": 460
+          },
+          "coherence": 0.88369,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "ACT / PSEUDOPOD",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            0.1753,
+            -0.4401
+          ],
+          "elig_norm": 0.07163,
+          "energy": -28.05258,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/02_pseudopod_locomotion_480x320.png",
+          "goal_pos": [
+            -0.3086,
+            0.5292
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "act",
+          "n_feelers": 4,
+          "n_nutrients": 4,
+          "n_toxins": 3,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 15,
+          "t": 1.5,
+          "viability": 0.9245,
+          "wc_norm": 0.19739
+        },
+        "03_move_goal": {
+          "amoeba_pos": [
+            -0.1134,
+            0.377
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.22187,
+          "canvas2d": {
+            "h": 340,
+            "mean_rgb": 24.322,
+            "non_bg_frac": 0.747,
+            "std_rgb": 32.518,
+            "w": 340
+          },
+          "canvas3d": {
+            "h": 230,
+            "mean_rgb": 20.02,
+            "non_bg_frac": 0.2068,
+            "std_rgb": 36.968,
+            "w": 460
+          },
+          "coherence": 0.75082,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3719875885499599,
+                "step": 22,
+                "type": "working_context"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "THINK / FEELERS",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            0.1753,
+            -0.4401
+          ],
+          "elig_norm": 0.11717,
+          "energy": -61.60824,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/03_move_goal_480x320.png",
+          "goal_pos": [
+            -0.5647,
+            0.5258
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "think",
+          "n_feelers": 4,
+          "n_nutrients": 4,
+          "n_toxins": 3,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 24,
+          "t": 2.4,
+          "viability": 1.144,
+          "wc_norm": 0.44487
+        },
+        "04_flip_nutrient_toxin": {
+          "amoeba_pos": [
+            -0.1194,
+            0.3843
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.23345,
+          "canvas2d": {
+            "h": 340,
+            "mean_rgb": 24.308,
+            "non_bg_frac": 0.7469,
+            "std_rgb": 32.832,
+            "w": 340
+          },
+          "canvas3d": {
+            "h": 230,
+            "mean_rgb": 20.343,
+            "non_bg_frac": 0.2103,
+            "std_rgb": 37.651,
+            "w": 460
+          },
+          "coherence": 0.91294,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3719875885499599,
+                "step": 22,
+                "type": "working_context"
+              },
+              {
+                "intensity": 0.9,
+                "step": 27,
+                "type": "eligibility"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "THINK / FEELERS",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            0.1753,
+            -0.4401
+          ],
+          "elig_norm": 0.20551,
+          "energy": -59.96583,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/04_flip_nutrient_toxin_480x320.png",
+          "goal_pos": [
+            -0.5647,
+            0.5258
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "think",
+          "n_feelers": 4,
+          "n_nutrients": 3,
+          "n_toxins": 4,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 32,
+          "t": 3.2,
+          "viability": 1.124,
+          "wc_norm": 0.68592
+        },
+        "05_drop_distractor": {
+          "amoeba_pos": [
+            -0.1592,
+            0.3634
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.24563,
+          "canvas2d": {
+            "h": 340,
+            "mean_rgb": 24.224,
+            "non_bg_frac": 0.7467,
+            "std_rgb": 32.876,
+            "w": 340
+          },
+          "canvas3d": {
+            "h": 230,
+            "mean_rgb": 21.375,
+            "non_bg_frac": 0.2181,
+            "std_rgb": 39.328,
+            "w": 460
+          },
+          "coherence": 0.73071,
+          "constellation": {
+            "active_type": "eligibility",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3719875885499599,
+                "step": 22,
+                "type": "working_context"
+              },
+              {
+                "intensity": 0.9,
+                "step": 27,
+                "type": "eligibility"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              34,
+              35
+            ]
+          },
+          "dish_badge": "ACT / PSEUDOPOD",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            -0.25,
+            0.32
+          ],
+          "elig_norm": 0.27249,
+          "energy": -66.12602,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/05_drop_distractor_480x320.png",
+          "goal_pos": [
+            -0.5647,
+            0.5258
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "act",
+          "n_feelers": 4,
+          "n_nutrients": 3,
+          "n_toxins": 4,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 40,
+          "t": 4.0,
+          "viability": 1.0945,
+          "wc_norm": 0.8434
+        },
+        "06_wc_zero": {
+          "amoeba_pos": [
+            -0.4638,
+            0.2042
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.256,
+          "canvas2d": {
+            "h": 340,
+            "mean_rgb": 24.064,
+            "non_bg_frac": 0.7462,
+            "std_rgb": 32.328,
+            "w": 340
+          },
+          "canvas3d": {
+            "h": 230,
+            "mean_rgb": 19.911,
+            "non_bg_frac": 0.2124,
+            "std_rgb": 36.341,
+            "w": 460
+          },
+          "coherence": 0.85155,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3719875885499599,
+                "step": 22,
+                "type": "working_context"
+              },
+              {
+                "intensity": 0.9,
+                "step": 27,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 1,
+                "step": 43,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995684545,
+                "step": 47,
+                "type": "projective_rollout"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "THINK / FEELERS",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            -0.25,
+            0.32
+          ],
+          "elig_norm": 0.26682,
+          "energy": -50.85925,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/06_wc_zero_480x320.png",
+          "goal_pos": [
+            -0.5647,
+            0.5258
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": true
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "think",
+          "n_feelers": 4,
+          "n_nutrients": 3,
+          "n_toxins": 4,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 48,
+          "t": 4.8,
+          "viability": 1.008,
+          "wc_norm": 0.0
+        },
+        "07_wrong_manifold_swap": {
+          "amoeba_pos": [
+            -0.7052,
+            0.0683
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.27061,
+          "canvas2d": {
+            "h": 340,
+            "mean_rgb": 24.115,
+            "non_bg_frac": 0.7535,
+            "std_rgb": 31.876,
+            "w": 340
+          },
+          "canvas3d": {
+            "h": 230,
+            "mean_rgb": 21.865,
+            "non_bg_frac": 0.2101,
+            "std_rgb": 40.744,
+            "w": 460
+          },
+          "coherence": 0.6459,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3719875885499599,
+                "step": 22,
+                "type": "working_context"
+              },
+              {
+                "intensity": 0.9,
+                "step": 27,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 1,
+                "step": 43,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995684545,
+                "step": 47,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 1,
+                "step": 58,
+                "type": "projective_rollout"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "THINK / FEELERS",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            -0.25,
+            0.32
+          ],
+          "elig_norm": 0.2629,
+          "energy": -37.73365,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/07_wrong_manifold_swap_480x320.png",
+          "goal_pos": [
+            -0.5647,
+            0.5258
+          ],
+          "holonomy_mismatch_rad": 0.70555,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "wrong",
+            "wc_zero": false
+          },
+          "manifold_pill": "SO(4) MISMATCH (ORG)",
+          "mode": "think",
+          "n_feelers": 4,
+          "n_nutrients": 3,
+          "n_toxins": 4,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 60,
+          "t": 6.0,
+          "viability": 0.94,
+          "wc_norm": 0.26154
+        },
+        "08_elig_zero": {
+          "amoeba_pos": [
+            -0.6463,
+            0.3055
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.28248,
+          "canvas2d": {
+            "h": 340,
+            "mean_rgb": 24.378,
+            "non_bg_frac": 0.7535,
+            "std_rgb": 32.865,
+            "w": 340
+          },
+          "canvas3d": {
+            "h": 230,
+            "mean_rgb": 21.462,
+            "non_bg_frac": 0.2998,
+            "std_rgb": 37.76,
+            "w": 460
+          },
+          "coherence": 0.95624,
+          "constellation": {
+            "active_type": "memory",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3719875885499599,
+                "step": 22,
+                "type": "working_context"
+              },
+              {
+                "intensity": 0.9,
+                "step": 27,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 1,
+                "step": 43,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995684545,
+                "step": 47,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 1,
+                "step": 58,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.35463485525438065,
+                "step": 67,
+                "type": "working_context"
+              },
+              {
+                "intensity": 1,
+                "step": 70,
+                "type": "projective_rollout"
+              }
+            ],
+            "intensity": 0.63266,
+            "node_ids": [
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              40,
+              41,
+              42,
+              43,
+              46,
+              47,
+              48,
+              49,
+              54,
+              55,
+              62,
+              63
+            ]
+          },
+          "dish_badge": "ACT / PSEUDOPOD",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            -0.25,
+            0.32
+          ],
+          "elig_norm": 0.0,
+          "energy": -40.28314,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/08_elig_zero_480x320.png",
+          "goal_pos": [
+            -0.5647,
+            0.5258
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": true,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "act",
+          "n_feelers": 4,
+          "n_nutrients": 3,
+          "n_toxins": 4,
+          "replay_counter": "LIVE",
+          "source_pill": "LIVE \u00b7 d414_resonant_amoeba",
+          "step": 72,
+          "t": 7.2,
+          "viability": 0.853,
+          "wc_norm": 0.51355
+        },
+        "09_jsonl_replay_scrubber": {
+          "amoeba_pos": [
+            -0.1048,
+            0.3669
+          ],
+          "c4_edge_count": 240,
+          "c4_mean_weight": 0.21939,
+          "canvas2d": {
+            "h": 340,
+            "mean_rgb": 24.29,
+            "non_bg_frac": 0.747,
+            "std_rgb": 32.458,
+            "w": 340
+          },
+          "canvas3d": {
+            "h": 230,
+            "mean_rgb": 19.821,
+            "non_bg_frac": 0.204,
+            "std_rgb": 36.89,
+            "w": 460
+          },
+          "coherence": 0.73014,
+          "constellation": {
+            "active_type": "projective_rollout",
+            "flash_events": [
+              {
+                "intensity": 0.869084664214674,
+                "step": 1,
+                "type": "memory"
+              },
+              {
+                "intensity": 0.9999999995802513,
+                "step": 1,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.6449456535580651,
+                "step": 4,
+                "type": "sensory_onset"
+              },
+              {
+                "intensity": 0.37060683890619983,
+                "step": 12,
+                "type": "eligibility"
+              },
+              {
+                "intensity": 0.4815677669490843,
+                "step": 13,
+                "type": "memory"
+              },
+              {
+                "intensity": 1,
+                "step": 15,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.9999999995800763,
+                "step": 19,
+                "type": "projective_rollout"
+              },
+              {
+                "intensity": 0.3723597920592746,
+                "step": 22,
+                "type": "working_context"
+              }
+            ],
+            "intensity": 1,
+            "node_ids": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "dish_badge": "THINK / FEELERS",
+          "dish_manifold_mode": "matched",
+          "distractor_pos": [
+            0.1753,
+            -0.4401
+          ],
+          "elig_norm": 0.11852,
+          "energy": -57.02603,
+          "ep_invariant_ok": true,
+          "file": "reviews/screenshots/09_jsonl_replay_scrubber_480x320.png",
+          "goal_pos": [
+            -0.62,
+            0.54
+          ],
+          "holonomy_mismatch_rad": 0.0,
+          "interventions": {
+            "elig_zero": false,
+            "manifold_mode": "matched",
+            "wc_zero": false
+          },
+          "manifold_pill": "Sp(2) MATCHED",
+          "mode": "think",
+          "n_feelers": 4,
+          "n_nutrients": 4,
+          "n_toxins": 3,
+          "replay_counter": "23/41",
+          "source_pill": "REPLAY \u00b7 d414_resonant_amoeba",
+          "step": 22,
+          "t": 2.2,
+          "viability": 1.149,
+          "wc_norm": 0.38092
+        }
+      },
+      "viewport": "480x320"
+    }
+  }
+}

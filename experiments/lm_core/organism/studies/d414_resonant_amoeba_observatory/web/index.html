@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resonant Amoeba Observatory · Coupled-Oscillator Coherence Microscope</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050814'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2338e8ff' stroke-width='1.5' opacity='0.5'/%3E%3Cpath d='M16 7c4.5 0 8.5 3.5 8 8s-3.5 9-8 9-8.5-3.5-8-8 3.5-9 8-9z' fill='%2334f5a8' opacity='0.85'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ffd166'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/observatory.css">
+  <script>
+    try {
+      const c = document.createElement("canvas");
+      c.width = 4;
+      c.height = 4;
+      const g = c.getContext("webgl2");
+      if (g) {
+        g.clearColor(0, 0, 0, 1);
+        g.clear(g.COLOR_BUFFER_BIT);
+      }
+    } catch (_) {}
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="observatory-shell">
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <div class="brand-emblem" aria-hidden="true"></div>
+        <div class="brand-text">
+          <h1>Resonant Amoeba Observatory</h1>
+          <span class="brand-sub">Natural Coherence Physics &amp; Non-Abelian Manifold Geometry</span>
+        </div>
+        <div class="status-pills">
+          <span class="pill pill-live" id="conn-pill">CONNECTING</span>
+          <span class="pill pill-mode" id="source-pill">LIVE · d414_resonant_amoeba</span>
+          <span class="pill pill-manifold" id="manifold-pill">Sp(2) MATCHED</span>
+          <span class="pill pill-notice" id="notice-pill" role="status" aria-live="polite" hidden></span>
+        </div>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="transport-group" role="group" aria-label="Simulation transport">
+          <button type="button" class="btn btn-transport" data-cmd="pause">Pause</button>
+          <button type="button" class="btn btn-transport" data-cmd="resume">Resume</button>
+          <button type="button" class="btn btn-transport" data-cmd="step">Step</button>
+          <label class="speed-control">
+            <span class="speed-label">Rate <strong id="speed-readout">1.00x</strong></span>
+            <input type="range" min="0.25" max="8" step="0.25" value="1" data-cmd="set_speed" aria-label="Simulation speed">
+          </label>
+          <button type="button" class="btn btn-reset" data-cmd="reset">Reset</button>
+        </div>
+
+        <div class="replay-group" role="group" aria-label="Trajectory archive playback">
+          <label class="btn btn-archive file-label" title="Load .jsonl trajectory log">
+            Load .jsonl
+            <input type="file" accept=".jsonl,.ndjson" data-action="load-replay">
+          </label>
+          <button type="button" class="btn btn-archive" data-action="sample-replay" title="Load isolated sample trajectory">Sample Log</button>
+          <input type="range" class="scrub-slider" min="0" max="0" step="1" value="0" data-action="replay-scrub" aria-label="Trajectory index" disabled>
+          <span class="replay-counter" id="replay-counter">LIVE</span>
+          <button type="button" class="btn btn-archive" data-action="exit-replay">Exit Log</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dual-stage">
+      <section class="stage-panel stage-petri" aria-label="Petri Dish World">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="panel-dot dot-petri"></span>
+            <h2>Non-Abelian Petri Dish</h2>
+          </div>
+          <div class="panel-meta">
+            <span class="hud-badge" id="dish-mode-badge">THINK / FEELERS</span>
+            <span class="hud-metric">Viability <strong id="hud-viability">1.00</strong></span>
+            <span class="hud-metric">Think/Act <strong id="hud-costs">0.00 / 0.00</strong></span>
+            <span class="hud-hint">Click Dish: Move Goal (or Flip Entity within r&lt;=0.082) · Shift+Click: Flip Entity</span>
+          </div>
+        </div>
+        <div class="petri-stage-wrap" id="petri-wrap">
+          <canvas id="petri-canvas" width="360" height="360" aria-label="2D Petri Dish Simulation"></canvas>
+        </div>
+      </section>
+
+      <section class="stage-panel stage-brain" aria-label="3D Coupled-Oscillator Brain Field">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="panel-dot dot-brain"></span>
+            <h2 title="128 ODE-integrated oscillators + 16 planner readout nodes; static candidate C4 affinity edges">3D Oscillator &amp; C4 Affinity Filaments</h2>
+          </div>
+          <div class="panel-meta">
+            <span class="hud-badge hud-constellation" id="constellation-badge">CONSTELLATION: NONE</span>
+            <span class="hud-metric" title="128 ODE-integrated oscillators + 16 constructed E_plan planner readout nodes">Nodes (128 ODE + 16 Readout) <strong id="hud-node-count">144</strong></span>
+            <span class="hud-metric">C4 Edges <strong id="hud-edge-count">0</strong></span>
+            <span class="hud-hint">Drag: Orbit · Scroll: Zoom</span>
+          </div>
+        </div>
+        <div class="brain-stage-wrap" id="brain-stage"></div>
+      </section>
+    </main>
+
+    <footer class="bottom-dock">
+      <section class="falsifier-deck" aria-label="Causal Falsifiers">
+        <div class="deck-label">Causal Interventions</div>
+        <div class="falsifier-buttons">
+          <button type="button" class="btn btn-falsifier" data-cmd="move_goal">Move Goal</button>
+          <button type="button" class="btn btn-falsifier" data-cmd="flip_entity">Flip Nutrient↔Toxin</button>
+          <button type="button" class="btn btn-falsifier" data-cmd="drop_distractor">Drop Distractor</button>
+          <button type="button" class="btn btn-toggle" data-cmd="set_wc_ablation" aria-pressed="false">Zero WC (wc=0)</button>
+          <button type="button" class="btn btn-toggle" data-cmd="set_manifold_mode" aria-pressed="false" title="Swaps organism internal Lie transport (Sp(2) vs SO(4)); dish gauge field stays fixed">Swap Manifold (Sp2↔SO4)</button>
+          <button type="button" class="btn btn-toggle" data-cmd="set_elig_ablation" aria-pressed="false" title="Zeros e_ctx/elig_ep, disables EP gradients, body_C/W_ctx updates, and flip consolidation; revalue_on_polarity_flip w_r updates, M_sr/w_r learning, C2 W_ctx·wc gating, and 1+0.65·wc occlusion boost continue">Zero Elig &amp; Credit (τ_e=0)</button>
+        </div>
+      </section>
+
+      <section class="telemetry-deck" aria-label="Live Telemetry">
+        <div class="spark-grid" id="spark-grid">
+          <div class="spark-card" data-metric="coherence">
+            <div class="spark-head">
+              <span class="spark-name">Coherence</span>
+              <strong class="spark-val" id="val-coherence">0.000</strong>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 180 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <div class="spark-card" data-metric="energy">
+            <div class="spark-head">
+              <span class="spark-name">Energy (non-Lyapunov)</span>
+              <strong class="spark-val" id="val-energy">0.000</strong>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 180 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <div class="spark-card" data-metric="fhn_flux">
+            <div class="spark-head">
+              <span class="spark-name">FHN Flux</span>
+              <strong class="spark-val" id="val-fhn_flux">0.000</strong>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 180 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <div class="spark-card" data-metric="viability">
+            <div class="spark-head">
+              <span class="spark-name">Viability</span>
+              <strong class="spark-val" id="val-viability">1.000</strong>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 180 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <div class="spark-card" data-metric="plan_success_rate">
+            <div class="spark-head">
+              <span class="spark-name">Plan Alignment</span>
+              <strong class="spark-val" id="val-plan_success_rate">0.000</strong>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 180 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+        </div>
+
+        <div class="telemetry-strip" id="telemetry-strip">
+          <div class="t-item"><span>Step</span><strong id="tel-step">0</strong></div>
+          <div class="t-item"><span>Time t</span><strong id="tel-time">0.00</strong></div>
+          <div class="t-item"><span>WC Norm</span><strong id="tel-wc">0.000</strong></div>
+          <div class="t-item"><span>Elig Norm</span><strong id="tel-elig">0.000</strong></div>
+          <div class="t-item"><span>C4 Mean</span><strong id="tel-c4">0.000</strong></div>
+          <div class="t-item"><span>Holonomy</span><strong id="tel-holonomy">0.000</strong></div>
+          <div class="t-item"><span>Captures</span><strong id="tel-captures">0 / 0</strong></div>
+          <div class="t-item"><span>C1 EP</span><strong id="tel-ep">OK</strong></div>
+        </div>
+      </section>
+    </footer>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

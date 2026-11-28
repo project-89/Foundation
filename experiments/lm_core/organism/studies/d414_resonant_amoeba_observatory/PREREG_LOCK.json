@@ -1,0 +1,80 @@
+{
+  "study_id": "d414_resonant_amoeba_observatory",
+  "schema_version": "d414_stage2_prereg_v1",
+  "locked_at_utc": "2026-11-28T05:07:05Z",
+  "fresh_files_present_at_lock": [],
+  "dev_seeds": [
+    14101,
+    14102,
+    14103,
+    14104,
+    14105
+  ],
+  "fresh_seeds": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020
+  ],
+  "n_fresh_seeds": 20,
+  "locked_code_sha256": {
+    "__init__.py": "5e510b0d56bdc443c96dfdfe9fe0ef8d87ad47fe1702fe265ad5a7d4d3df8ff9",
+    "d414_amoeba_engine.py": "2d9cbf1e20a8f3290c71b9e46b4f75727c481ca29fce9ec3849c0c5ea527d26f",
+    "d414_world.py": "f8c94a6b40ac9b4bd75ba13a6dc150e8ae5b96f607522d7efbc3b2bfcd0b9602",
+    "d414_tasks.py": "c3f638144d6c643004af5debaa28c091dadedb9bbe749637dcfcc51a2002a3ec",
+    "check_seed_disjointness.py": "6089b1ef4c113d7a0b2d8ddd7722f9fc1d3efbfcf368d16ee78424851368d681",
+    "run_d414_dev.py": "1caeef653796a17552f307d44f3a48f34bde6525bc9ce931d93edb2483415402",
+    "PREREGISTRATION.md": "e56c0d8b75effba5f9cacc4cbe02783f9df1ce1603d6ec1dc5d9c01ebf452aa0"
+  },
+  "locked_dev_artifacts_sha256": {
+    "artifacts/dev_results.json": "9f30a8dbc73bcb789ad39a83522e684e013d02e79bc7da6ef239589bab90b85f",
+    "artifacts/seed_disjointness.json": "032b66ef9af68c331295115a687f4493b45c86e621405837d2b647e160b68663"
+  },
+  "primary_inference": {
+    "unit_of_analysis": "n=20 independent fresh confirmatory seeds (3001-3020)",
+    "primary_test": "exact_two_sided_dp_wilcoxon_signed_rank_round12_zero_dropped",
+    "secondary_tests": [
+      "exact_two_sided_binomial_sign_test",
+      "exact_two_sided_sign_flip_perm_2e20",
+      "student_t_ci95_df19",
+      "bootstrap_percentile_ci95_B20000_seed20261127",
+      "leave_one_seed_out_loo"
+    ],
+    "multiplicity_control": "holm_bonferroni_m10_family_wise_alpha_0_05"
+  },
+  "per_rung_verdict_rules": {
+    "WORLD-1": "CONFIRMED iff min_seed_bundle_diff >= 0.05 on 20/20 fresh seeds AND R1_W1 Holm-significant (p < 0.05, +)",
+    "WORLD-2": "CONFIRMED iff BOTH R2_W2_vs_Scripted AND R3_W2_vs_ObsReplay Holm-significant (p < 0.05, +)",
+    "THOUGHT-3": "CONFIRMED iff BOTH R4_T3_vs_bwdOFF AND R5_T3_vs_WrongManifold Holm-significant (p < 0.05, +) AND language_channel_count == 0 on 20/20 seeds",
+    "AGENCY-1": "CONFIRMED iff R6_A1_vs_RandomGate Holm-significant (p < 0.05, +) AND positive mean diff vs AlwaysAct & AlwaysWait",
+    "AGENCY-2": "CONFIRMED iff BOTH R7_A2_vs_AlwaysLearn AND R8_A2_vs_FixedReplay Holm-significant (p < 0.05, +)",
+    "AGENCY-3": "CONFIRMED iff BOTH R9_A3_vs_OpenLoop AND R10_A3_vs_ObsReplay Holm-significant (p < 0.05, +) AND positive mean diff vs WCZero & EligZero"
+  },
+  "deterministic_invariant_gates": {
+    "zero_bare_asserts": 0,
+    "py_vs_pyo_bit_exact": true,
+    "max_refrac_inh_during_ep": 0.0,
+    "max_onset_pulse_during_ep": 0.0,
+    "max_gate_during_ep": 0.0,
+    "max_c4_delta_during_ep": 0.0,
+    "max_ep_grad_rel_err": 1e-12,
+    "max_hermiticity_error": 1e-12,
+    "thought3_language_channel_count": 0
+  }
+}
