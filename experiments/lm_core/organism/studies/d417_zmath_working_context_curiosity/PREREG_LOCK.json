@@ -1,0 +1,257 @@
+{
+  "study": "d417_zmath_working_context_curiosity",
+  "locked_at_utc": "2026-11-28T21:16:15Z",
+  "sys_flags_optimize": 0,
+  "libraries": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.64.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "dev_seeds": [
+    41701,
+    41702,
+    41703
+  ],
+  "fresh_seeds": [
+    41711,
+    41712,
+    41713,
+    41714,
+    41715,
+    41716,
+    41717,
+    41718,
+    41719,
+    41720,
+    41721,
+    41722,
+    41723,
+    41724,
+    41725,
+    41726,
+    41727,
+    41728,
+    41729,
+    41730
+  ],
+  "dp_wilcoxon_unit_check": {
+    "verified": true,
+    "n_nz": 9,
+    "num": 50,
+    "den": 512,
+    "p": 0.09765625
+  },
+  "dataset_provenance": {
+    "v4_dataset_sha256": "409ad1223c8b87cb2b2fc7be76f15f8ad1d74f48f9d7ed1a3c038eebcf43da9e",
+    "v4_manifolds_npz_sha256": "ee0a543f4fea76aeec8d16d0573b1a68790dddb79d41ea12e0e24a0e19eb8030",
+    "wikidata_raw_sha256": "33647f42fe53fbafce05d6de15b7273d89803251bda321843d9776d7ff938e74",
+    "v4_fresh_wikidata_raw_sha256": "a8a35621b41968cd3e9b9eb5ad4bf4478e53c3c693ac4a94f997e530e44e618f",
+    "n_unique_wikidata_entities": 3106,
+    "v4_split_counts": {
+      "train": 785,
+      "val": 213,
+      "test": 347,
+      "fresh_test": 1761
+    },
+    "top8_countries": [
+      [
+        "Q142",
+        "France",
+        466
+      ],
+      [
+        "Q30",
+        "United States",
+        222
+      ],
+      [
+        "Q16",
+        "Canada",
+        105
+      ],
+      [
+        "Q145",
+        "United Kingdom",
+        102
+      ],
+      [
+        "Q33",
+        "Finland",
+        100
+      ],
+      [
+        "Q15180",
+        "Soviet Union",
+        93
+      ],
+      [
+        "Q17",
+        "Japan",
+        84
+      ],
+      [
+        "Q39",
+        "Switzerland",
+        74
+      ]
+    ],
+    "zm3_top8_countries": [
+      [
+        "Q142",
+        "France",
+        415
+      ],
+      [
+        "Q30",
+        "United States",
+        128
+      ],
+      [
+        "Q33",
+        "Finland",
+        87
+      ],
+      [
+        "Q15180",
+        "Soviet Union",
+        70
+      ],
+      [
+        "Q145",
+        "United Kingdom",
+        70
+      ],
+      [
+        "Q16",
+        "Canada",
+        34
+      ],
+      [
+        "Q39",
+        "Switzerland",
+        30
+      ],
+      [
+        "Q408",
+        "Australia",
+        22
+      ]
+    ],
+    "zm3_top4_langs": [
+      [
+        "Q150",
+        "French"
+      ],
+      [
+        "Q1860",
+        "English"
+      ],
+      [
+        "Q1412",
+        "Finnish"
+      ],
+      [
+        "Q7737",
+        "Russian"
+      ]
+    ]
+  },
+  "hyperparams": {
+    "pca_dim": 32,
+    "zm1": {
+      "ridge": 0.1,
+      "bridge_v2_probe_props": [
+        "P31",
+        "P106",
+        "P1412",
+        "P131",
+        "P19",
+        "P735",
+        "P69",
+        "P166",
+        "P21",
+        "P103"
+      ],
+      "no_lang_probe_props": [
+        "P31",
+        "P106",
+        "P131",
+        "P19",
+        "P735",
+        "P69",
+        "P166",
+        "P21"
+      ]
+    },
+    "zm2": {
+      "ridge": 0.1,
+      "n_trials": 200,
+      "dt": 0.05,
+      "seg_steps": [
+        80,
+        70,
+        70,
+        70,
+        180
+      ],
+      "mid_ablate_step": 60,
+      "mu_s": -0.6,
+      "kappa_fb": 0.72,
+      "noise_std": 0.08,
+      "wc_well": 3.2,
+      "wc_occ_inh": 2.2,
+      "tau_passive_fast": 2.5,
+      "tau_passive_slow": 18.0
+    },
+    "zm3": {
+      "ridge": 0.15,
+      "p_body": 96,
+      "prod_beta": 0.004,
+      "t_act": 0.4,
+      "train_tol": 1e-05,
+      "eval_tol": 1e-06,
+      "gradcheck_betas": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "phase1_epochs": 20,
+      "phase2_epochs": 25
+    }
+  },
+  "primary_family_holm_m4": {
+    "alpha": 0.05,
+    "test": "exact_two_sided_2pow20_dp_wilcoxon_signed_rank_plus_sign_test",
+    "contrasts": [
+      "ZM1_SNR_Minus_Random_AllEntities",
+      "ZM2a_Latch_Minus_Passive_Zmath",
+      "ZM2b_Latch_Minus_MidDelayWCZero_Zmath",
+      "ZM3_EPSR_Minus_EPMF_SelectiveMacro"
+    ]
+  },
+  "secondary_family_bh_by": [
+    "ZM1s_SNR_Minus_BareDeltaUnit_All",
+    "ZM1s_SNR_Minus_BareDeltaRaw_All",
+    "ZM1s_SNR_Minus_Blind_All",
+    "ZM1s_SNR_Zmath_Minus_Haar_All",
+    "ZM1s_SNR_Minus_Random_Top2",
+    "ZM1s_SNR_Minus_BareDeltaUnit_Top2",
+    "ZM1s_NoLang_SNR_Minus_Random_All",
+    "ZM1s_NoLang_SNR_Minus_BareDeltaUnit_All",
+    "ZM2s_Latch_Minus_SlowPassive_NoShield",
+    "ZM2s_Latch_Zmath_Minus_Haar",
+    "ZM3s_EPSR_Minus_PermSR_SelectiveMacro",
+    "ZM3s_EPSR_Zmath_Minus_Haar_SelectiveMacro",
+    "ZM3s_EPSR_Minus_EPMF_FlippedLangs",
+    "ZM3s_EPSR_Minus_EPMF_FullFlipMacro"
+  ],
+  "code_and_dev_sha256": {
+    "d417_data.py": "7245771947ef05a9a4dcd79f44d158e9c56f6d4e132b25da4c486f6e9eeabb37",
+    "d417_engine.py": "6edba8b438127c08f36d8e59748405d88d93c043147db4f24177c3ffd2363608",
+    "run_d417.py": "e670d9b0230252841414ab371d86162f0890d2c461f7629cff7e7a05a5d1c1cb",
+    "generate_report.py": "827d88ef65bd50984254ccf044b98aebcc3f74ca045aa3d90aad41f04b7b39f4",
+    "results_dev.json": "47f50fcea2359b52de986e9702f8d15e2691d9bb39b55bc9bc181ca86efccdac"
+  }
+}
