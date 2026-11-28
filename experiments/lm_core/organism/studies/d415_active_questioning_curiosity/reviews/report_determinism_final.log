@@ -1,0 +1,17 @@
+PROVENANCE PASS: sys.flags.optimize=0
+floats_finite=32675, total_bodies=80, caps=0, max_eval_res=9.996e-08
+polish_violations=0/2496000
+lean_horizon_errors=0/80993
+gradchecks=16/16 (stat_zero_rows=2)
+report_script_modified_posthoc=True
+replay_frames=60, schema_valid=True
+report_sha256=830a36297fb2de9c8c489d9305464b58a7af85b0bc857f9262d1ab5ea239429d
+PROVENANCE PASS: sys.flags.optimize=1
+floats_finite=32675, total_bodies=80, caps=0, max_eval_res=9.996e-08
+polish_violations=0/2496000
+lean_horizon_errors=0/80993
+gradchecks=16/16 (stat_zero_rows=2)
+report_script_modified_posthoc=True
+replay_frames=60, schema_valid=True
+report_sha256=830a36297fb2de9c8c489d9305464b58a7af85b0bc857f9262d1ab5ea239429d
+REPORT DETERMINISM PASS: byte-exact match python3 vs python3 -O (39888 bytes, sha256=830a36297fb2de9c...)
