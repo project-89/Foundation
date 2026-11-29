@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Story Darkfield Sequential Reasoning Observatory · Stage 6B (d423)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23050a14' stroke='%2348e5ff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffd166'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/observatory.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <header class="top-bar">
+      <div class="top-row-main">
+        <div class="brand-cluster">
+          <div class="brand-dot" aria-hidden="true"></div>
+          <h1>Darkfield Multi-Story Observatory</h1>
+          <div class="status-pills">
+            <span class="pill pill-live" id="conn-pill">CONNECTING</span>
+            <span class="pill pill-mode" id="source-pill">LIVE · d423</span>
+            <span class="pill pill-maze" id="maze-pill">6×6 · 25w</span>
+            <span class="pill pill-floor fl-0" id="floor-pill" title="Active dynamically carved fiber-sheet floor / max floors">F0 · 1/6 FLR</span>
+            <span class="pill pill-bytes" id="bytes-pill" title="Latest R3 multi-floor zero-pickle serialize_to_bytes() payload">R3 BYTES: —</span>
+            <span class="pill pill-starve" id="starve-pill" hidden>STARVED</span>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="btn file-label">
+            Load .jsonl
+            <input type="file" accept=".jsonl,.ndjson" data-action="load-replay">
+          </label>
+          <input type="range" class="scrub-slider" min="0" max="0" step="1" value="0" data-action="replay-scrub" disabled>
+          <span class="replay-counter" id="replay-counter">LIVE</span>
+          <button type="button" class="btn" data-action="exit-replay">Exit Log</button>
+        </div>
+      </div>
+
+      <div class="top-row-controls">
+        <div class="ctrl-group">
+          <label class="preset-ctrl">
+            <span>Preset</span>
+            <select id="preset-select" class="select-input">
+              <option value="deep3floor_chain_maze" selected>3-Floor Deep Chain (SQ2)</option>
+              <option value="starfish4_causal_hub">4-Wing Starfish Hub (SQ1)</option>
+              <option value="chasm_bridge_relocation">Hazard/Bridge + Reloc (SQ3)</option>
+              <option value="serpentine_6x6_corridor">Long Serpentine W_seq (SQ4)</option>
+              <option value="long_corridor_2stage">Cross-Regime Corridor (SQ5)</option>
+              <option value="order_lock_arena">Order-Dependent Lock α→β (SQ6)</option>
+            </select>
+          </label>
+          <button type="button" class="btn" data-cmd="new_maze" title="Generate a fresh seeded Stage 6B labyrinth">New Maze</button>
+          <button type="button" class="btn" data-cmd="resume">Play</button>
+          <button type="button" class="btn" data-cmd="pause">Pause</button>
+          <button type="button" class="btn" data-cmd="step">Step</button>
+          <label class="speed-ctrl">
+            <span>Rate <strong id="speed-readout">1.00x</strong></span>
+            <input type="range" min="0.25" max="6" step="0.25" value="1" data-cmd="set_speed">
+          </label>
+        </div>
+
+        <div class="ctrl-group">
+          <button type="button" class="btn btn-trial" data-cmd="new_trial" title="Reset world to Regime 0 while preserving carved floors, learned staircases, wall scars & W_seq">New Trial (Keep Map)</button>
+          <button type="button" class="btn btn-bytes" data-cmd="kill_restart_bytes" title="True R3 zero-pickle multi-floor serialize_to_bytes() -> destroy live instance -> from_bytes() instant rebirth!">Kill &amp; Restart (Bytes)</button>
+          <button type="button" class="btn btn-reloc" data-cmd="relocate_goal" title="Secretly relocate Golden Goal to Open Lobby / opposite wing (Wave 10 Thm 7)">Relocate Goal</button>
+          <button type="button" class="btn btn-respawn" id="btn-auto-respawn" aria-pressed="true" title="Automatically respawn at Start keeping multi-floor memory after Goal capture or starvation">Auto-Respawn</button>
+          <button type="button" class="btn btn-reset" data-cmd="reset" title="Wipe mind completely back to blank-slate Life #1">Wipe Mind</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dual-stage">
+      <section class="stage-panel" aria-label="Darkfield Particle-Life Multi-Story Labyrinth Dish">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="dot dot-petri"></span>
+            <h2>Darkfield Multi-Story Labyrinth</h2>
+          </div>
+          <div class="panel-meta">
+            <button type="button" class="btn btn-head" id="btn-head-map" aria-pressed="true" title="Toggle multi-story 'Inside Head' 56x56 floor atlas (wave psi[s], scars, staircases gamma_portal, EP maps)">Inside Head 56²</button>
+            <button type="button" class="btn btn-toggle" id="btn-starvation" aria-pressed="true" title="Toggle real metabolic starvation">Starvation</button>
+            <button type="button" class="btn" id="btn-follow-zoom" title="Zoom 3.2x and follow amoeba">Follow Amoeba</button>
+            <button type="button" class="btn" id="btn-reset-cam" title="Reset camera to 1.0x">1.0x</button>
+            <span class="hud-badge" id="dish-mode-badge">THINK / DIFFRACT</span>
+            <span class="hud-metric">Viab <strong id="hud-viability">1.70</strong></span>
+            <span class="hud-metric">Cap <strong id="hud-captures">0/0</strong></span>
+          </div>
+        </div>
+
+        <div class="floor-view-bar" aria-label="Multi-Story Floor Atlas View Selector">
+          <div class="floor-selector" role="radiogroup" aria-label="Inspect Floor Atlas">
+            <span class="floor-bar-lbl">Atlas View</span>
+            <button type="button" class="btn btn-floor active" data-floor="auto">Auto Active</button>
+            <button type="button" class="btn btn-floor" data-floor="0">Floor 0</button>
+            <button type="button" class="btn btn-floor" data-floor="1">Floor 1</button>
+            <button type="button" class="btn btn-floor" data-floor="2">Floor 2</button>
+            <button type="button" class="btn btn-floor" data-floor="3">Floor 3</button>
+          </div>
+          <div class="floor-flux-meta">
+            <span id="hud-portal-summary">Staircases: 0 · Flux γΔψ +0.000</span>
+          </div>
+        </div>
+
+        <div class="petri-stage-wrap" id="petri-wrap">
+          <canvas id="petri-canvas" aria-label="WebGL2 Darkfield Multi-Story Sequential Reasoning Microscopy"></canvas>
+          <div class="microscope-hud" id="microscope-hud">1.0x · pop=12320 · F0(1/6) · head56=ON · walls=25 · t=0</div>
+          <div class="head-legend" id="head-legend">
+            <span><i class="lg-dot lg-scar"></i>Scars</span>
+            <span><i class="lg-dot lg-portal"></i>Stair γ</span>
+            <span><i class="lg-dot lg-wave"></i>Wave ψ</span>
+            <span><i class="lg-dot lg-barrier"></i>Sealed</span>
+            <span><i class="lg-dot lg-pos"></i>Food</span>
+            <span><i class="lg-dot lg-neg"></i>Toxin</span>
+            <span><i class="lg-dot lg-ghost"></i>SLAM</span>
+          </div>
+          <div class="microscope-hint" id="microscope-hint">Tool: Move Goal · Click dish to relocate Golden Goal · Scroll: Zoom · Right-Drag: Pan</div>
+        </div>
+      </section>
+
+      <section class="stage-panel" aria-label="3D Coupled-Oscillator Brain and Stage 6B Multi-Story Physics">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="dot dot-brain"></span>
+            <h2>3D Oscillator Brain &amp; Multi-Story Ledger</h2>
+          </div>
+          <div class="panel-meta">
+            <span class="hud-badge" id="constellation-badge">CONSTELLATION: MEMORY</span>
+            <span class="hud-metric">Nodes <strong id="hud-node-count">144</strong></span>
+            <span class="hud-metric">Edges <strong id="hud-edge-count">0</strong></span>
+          </div>
+        </div>
+
+        <div class="instruments-deck" aria-label="Stage 6B Multi-Story Product-Graph & Coherence Capital Instruments">
+          <!-- Row 1: Multi-Story Floor Stack, Coherence Capital Ledger, Per-Floor W_seq Bars -->
+          <div class="inst-row inst-row-1">
+            <!-- Card 1: Multi-Story Floor Stack (n_carved / 6) + Portal Flux + regime_sig -->
+            <div class="inst-card inst-multifloor" id="card-multifloor">
+              <div class="inst-head">
+                <span class="inst-label">MULTI-STORY STACK</span>
+                <span class="mode-badge" id="mf-carved-badge">1/6 CARVED</span>
+              </div>
+              <div class="mf-body">
+                <canvas id="regime-dial" width="38" height="38" aria-label="Anonymous 8D regime_sig Phasor"></canvas>
+                <div class="mf-right">
+                  <div class="floor-chips" id="floor-chips">
+                    <span class="fl-chip active carved" id="fl-chip-0" data-floor="0">F0</span>
+                    <span class="fl-chip" id="fl-chip-1" data-floor="1">F1</span>
+                    <span class="fl-chip" id="fl-chip-2" data-floor="2">F2</span>
+                    <span class="fl-chip" id="fl-chip-3" data-floor="3">F3</span>
+                    <span class="fl-chip" id="fl-chip-4" data-floor="4">F4</span>
+                    <span class="fl-chip" id="fl-chip-5" data-floor="5">F5</span>
+                  </div>
+                  <div class="meter-line">
+                    <span class="m-lbl-xs">γΔψ</span>
+                    <div class="m-track"><div class="m-fill m-portal" id="bar-pflux"></div></div>
+                    <strong class="m-num" id="val-pflux">0.00</strong>
+                  </div>
+                  <div class="meta-sub"><span id="val-portal-cnt">0 portals</span> · <strong id="val-pmode">FULL</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Live Coherence Capital Ledger (C = I_phi * rho) + Lyapunov Verification -->
+            <div class="inst-card inst-capital" id="card-capital">
+              <div class="inst-head">
+                <span class="inst-label">CAPITAL C = I<sub>φ</sub>·ρ</span>
+                <span class="lyap-badge ok" id="lyap-badge">Δ(-E)≥0 · 0v</span>
+              </div>
+              <div class="cap-top-row">
+                <span class="cap-big" id="val-cap-c">0.00</span>
+                <span class="cap-energy">−E <strong id="val-neg-e">0.00</strong></span>
+              </div>
+              <div class="meter-pair">
+                <div class="meter-line">
+                  <span class="m-lbl-xs">I<sub>φ</sub></span>
+                  <div class="m-track"><div class="m-fill m-iphi" id="bar-iphi"></div></div>
+                  <strong class="m-num" id="val-iphi">0.00</strong>
+                </div>
+                <div class="meter-line">
+                  <span class="m-lbl-xs">ρ</span>
+                  <div class="m-track"><div class="m-fill m-rho" id="bar-rho"></div></div>
+                  <strong class="m-num" id="val-rho">1.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Per-Floor W_seq[s] Repeater Matrix Bars + Asymmetry Ratio -->
+            <div class="inst-card inst-wseq" id="card-wseq">
+              <div class="inst-head">
+                <span class="inst-label">PER-FLOOR W<sub>seq</sub>[s]</span>
+                <span class="mode-badge" id="wseq-mode-badge">DIR</span>
+              </div>
+              <div class="wseq-bars">
+                <div class="wseq-col"><div class="wseq-track"><div class="wseq-fill fl0" id="wseq-bar-0"></div></div><span>F0</span></div>
+                <div class="wseq-col"><div class="wseq-track"><div class="wseq-fill fl1" id="wseq-bar-1"></div></div><span>F1</span></div>
+                <div class="wseq-col"><div class="wseq-track"><div class="wseq-fill fl2" id="wseq-bar-2"></div></div><span>F2</span></div>
+                <div class="wseq-col"><div class="wseq-track"><div class="wseq-fill fl3" id="wseq-bar-3"></div></div><span>F3</span></div>
+              </div>
+              <div class="meter-line">
+                <span class="m-lbl">Asym</span>
+                <div class="m-track"><div class="m-fill m-asym" id="bar-wseq-asym"></div></div>
+                <strong class="m-num" id="val-wseq-asym">0.00</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Surprise Gate + Local W_seq Depression, 8-Node Chiral Ring, EP Valences + Budget -->
+          <div class="inst-row inst-row-2">
+            <!-- Card 4: Surprise Gate + Local Rank-1 W_seq Depression -->
+            <div class="inst-card inst-surprise" id="card-surprise">
+              <div class="inst-head">
+                <span class="inst-label">SURPRISE · DEP</span>
+                <span class="gate-badge" id="gate-flash-badge">ARMED · 0</span>
+              </div>
+              <div class="meter-pair">
+                <div class="meter-line">
+                  <span class="m-lbl">Surp</span>
+                  <div class="m-track"><div class="m-fill m-surp" id="bar-surp"></div></div>
+                  <strong class="m-num" id="val-surp">0.00</strong>
+                </div>
+                <div class="meter-line">
+                  <span class="m-lbl">Conf</span>
+                  <div class="m-track"><div class="m-fill m-conf" id="bar-conf"></div></div>
+                  <strong class="m-num" id="val-conf">0.00</strong>
+                </div>
+              </div>
+              <div class="meta-kv-row">
+                <span>Local W<sub>seq</sub> Dep: <strong id="val-wseq-dep">0</strong></span>
+                <span>Reloc: <strong id="val-reloc-cnt">0</strong></span>
+              </div>
+            </div>
+
+            <!-- Card 5: 8-Node Chiral Ring Pacemaker Wheel -->
+            <div class="inst-card inst-chiral">
+              <div class="inst-head">
+                <span class="inst-label">CHIRAL RING</span>
+                <span class="inst-val">I<sub>χ</sub> <strong id="val-chiral">0.00</strong></span>
+              </div>
+              <div class="chiral-body">
+                <canvas id="chiral-wheel" width="38" height="38" aria-label="8-Node Chiral Ring Phase Wheel"></canvas>
+                <div class="chiral-meta">
+                  <span class="chiral-state" id="chiral-state">TWIST q=1</span>
+                  <span class="chiral-sub">min <strong id="val-chiral-min">0.00</strong></span>
+                  <span class="chiral-sub">Trig <strong id="val-trig-act">0</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 6: EP 4-Bank Valences + Conserving Capital Budget (C_cap = 0.96) -->
+            <div class="inst-card inst-valences" id="card-budget">
+              <div class="inst-head">
+                <span class="inst-label">EP body_C · Σ|C|²</span>
+                <span class="inst-val" id="val-cap-pct">0%</span>
+              </div>
+              <div class="valence-chips">
+                <span class="val-chip val-goal">G <strong id="val-goal">+.00</strong></span>
+                <span class="val-chip val-nut">N <strong id="val-nut">+.00</strong></span>
+                <span class="val-chip val-tox">T <strong id="val-tox">+.00</strong></span>
+                <span class="val-chip val-trig">Tr <strong id="val-trig">+.00</strong></span>
+              </div>
+              <div class="meter-line">
+                <span class="m-lbl">Budg</span>
+                <div class="m-track"><div class="m-fill m-cap" id="bar-cap"></div></div>
+                <strong class="m-num" id="val-cap-num">0.00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="brain-stage-wrap" id="brain-stage"></div>
+      </section>
+    </main>
+
+    <footer class="bottom-dock">
+      <section class="falsifier-deck">
+        <div class="deck-group">
+          <span class="deck-label">Canvas Tool</span>
+          <div class="tool-buttons" role="radiogroup" aria-label="Canvas interaction tool">
+            <button type="button" class="btn btn-tool active" data-tool="move_goal">Move Goal</button>
+            <button type="button" class="btn btn-tool" data-tool="place_nutrient">+ Nutrient</button>
+            <button type="button" class="btn btn-tool" data-tool="place_toxin">+ Toxin</button>
+            <button type="button" class="btn btn-tool" data-tool="draw_wall">Draw Wall</button>
+            <button type="button" class="btn btn-tool" data-tool="erase_wall">Erase Wall</button>
+            <button type="button" class="btn btn-tool" data-tool="flip_colony">Flip Orb</button>
+          </div>
+        </div>
+
+        <div class="deck-group">
+          <span class="deck-label">Wave-10 Ablations</span>
+          <label class="ablation-ctrl">
+            <span>Portal</span>
+            <select id="portal-mode-select" class="select-input select-ablation">
+              <option value="full" selected>Full (Coupled)</option>
+              <option value="none">Myopic (Off)</option>
+              <option value="depth1_only">Depth-1</option>
+              <option value="decoupled_maxpeak">Decoupled MaxPeak</option>
+            </select>
+          </label>
+          <label class="ablation-ctrl">
+            <span>W<sub>seq</sub></span>
+            <select id="wseq-mode-select" class="select-input select-ablation">
+              <option value="directed_partitioned" selected>Directed Part.</option>
+              <option value="symmetrized">Symmetrized</option>
+              <option value="terminal_only">Terminal-Only</option>
+              <option value="off">Off</option>
+            </select>
+          </label>
+          <div class="falsifier-buttons">
+            <button type="button" class="btn btn-good-toggle" data-cmd="set_surprise_gate" aria-pressed="true" title="Toggle Continuous-ODE Surprise Gate & Local W_seq Depression">Surprise</button>
+            <button type="button" class="btn btn-good-toggle" data-cmd="set_chiral_pacemaker" aria-pressed="true" title="Toggle 8-Node Chiral Ring Pacemaker">Chiral</button>
+            <button type="button" class="btn btn-good-toggle" data-cmd="set_ep_enabled" aria-pressed="true" title="Toggle Blank-Slate +/-beta Boltzmann EP">±β EP</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="mind-stream-deck">
+        <div class="mind-stream-label">
+          <span>Mind Stream</span>
+          <span class="mind-stream-sub" id="stream-status-sub">STAGE 6B MULTI-STORY</span>
+        </div>
+        <div class="mind-stream-list" id="mind-stream-list" role="log" aria-live="polite"></div>
+      </section>
+
+      <div class="telemetry-strip">
+        <div class="t-item"><span>Life</span><strong id="tel-life">#1</strong></div>
+        <div class="t-item"><span>Floor</span><strong id="tel-floor">F0 (1/6)</strong></div>
+        <div class="t-item"><span>Step</span><strong id="tel-step">0</strong></div>
+        <div class="t-item"><span>Portals</span><strong id="tel-portals">0 · +0.00</strong></div>
+        <div class="t-item"><span>C=I<sub>φ</sub>ρ</span><strong id="tel-capital">0.00</strong></div>
+        <div class="t-item"><span>W<sub>seq</sub> F0/A</span><strong id="tel-wseq">0.00/0.00</strong></div>
+        <div class="t-item"><span>Surp/Dep</span><strong id="tel-surp">0/0</strong></div>
+        <div class="t-item"><span>I<sub>χ</sub>/Cap²</span><strong id="tel-chiral">0.00/0.00</strong></div>
+        <div class="t-item"><span>Lyap/Inv</span><strong id="tel-inv">0v/0x OK</strong></div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
