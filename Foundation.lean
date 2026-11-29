@@ -424,4 +424,5 @@ import Foundation.Rung0_Substrate.OutOfSampleSpectralTransferLaws
 import Foundation.Rung0_Substrate.ExchangeableSlotCollapseLaws
 import Foundation.Rung0_Substrate.RingBufferRoPEKVShareLaws
 import Foundation.Rung0_Substrate.IsotropySNRTradeoffLaws
+import Foundation.Rung0_Substrate.CausalBurgShermanMorrison
 import Foundation.FrozenRootFlags
