@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "2026-11-29T23:20:32Z",
+  "scan_root": "/Users/parzival/workspace/oneirocom/project89/wt-organ4-procrustes-lm",
+  "dev_seeds": [
+    42501,
+    42502,
+    42503,
+    42504
+  ],
+  "fresh_seeds": [
+    42511,
+    42512,
+    42513,
+    42514,
+    42515,
+    42516,
+    42517,
+    42518,
+    42519,
+    42520,
+    42521,
+    42522,
+    42523,
+    42524,
+    42525,
+    42526,
+    42527,
+    42528,
+    42529,
+    42530
+  ],
+  "self_disjoint": true,
+  "n_external_json_scanned": 17950,
+  "n_external_py_scanned": 2055,
+  "external_json_overlaps": [],
+  "external_py_overlaps": [],
+  "internal_dev_json_hits": [],
+  "bare_assert_files": [],
+  "pure_physics_ast_audit": {
+    "files_scanned": [
+      "__init__.py",
+      "check_seed_disjointness.py",
+      "d425_data.py",
+      "d425_engine.py",
+      "d425_tasks.py",
+      "generate_report.py",
+      "run_d425.py"
+    ],
+    "violations": [],
+    "clean": true
+  },
+  "clean": true
+}
