@@ -420,4 +420,5 @@ import Foundation.Rung0_Substrate.AnalyticalBasinMLPAndTriadEP
 import Foundation.Rung0_Substrate.LivingMindZMathBridgeLaws
 import Foundation.Rung0_Substrate.SpectralRankAndDirectedLatentGeometry
 import Foundation.Rung0_Substrate.ScaleInvariantActiveProbingLaws
+import Foundation.Rung0_Substrate.OutOfSampleSpectralTransferLaws
 import Foundation.FrozenRootFlags
