@@ -1,0 +1,440 @@
+{
+  "D1_og6_breakdown": {
+    "per_seed_diffs": [
+      0.09175,
+      0.0885,
+      0.0235,
+      0.06275,
+      0.12175,
+      0.066,
+      0.05075,
+      0.0445,
+      0.0545,
+      0.04425,
+      0.04075,
+      0.04725,
+      0.0255,
+      0.0395,
+      0.10675,
+      0.12125,
+      0.00475,
+      0.043,
+      0.05025,
+      0.1095
+    ],
+    "unweighted_20seed_mean_diff": 0.061837,
+    "query_weighted_20seed_mean_diff": 0.023659,
+    "query_weighted_20seed_wtl": "16/0/4",
+    "query_weighted_20seed_p_nb": 0.584039,
+    "canonical_unweighted_diff": -0.018,
+    "canonical_query_weighted_proc": 0.473546,
+    "canonical_query_weighted_transe": 0.556025,
+    "canonical_query_weighted_diff": -0.082479,
+    "canonical_chain_wins_losses": "5W/5L",
+    "per_chain": {
+      "P27->P150": {
+        "mean_diff": -0.051,
+        "wins": 3,
+        "ties": 0,
+        "losses": 17,
+        "mean_n_queries": 280.6,
+        "canonical_n_queries": 456,
+        "canonical_diff": -0.2275
+      },
+      "P17->P150": {
+        "mean_diff": 0.0845,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "mean_n_queries": 84.3,
+        "canonical_n_queries": 99,
+        "canonical_diff": 0.08
+      },
+      "P495->P150": {
+        "mean_diff": 0.15238,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "mean_n_queries": 69.1,
+        "canonical_n_queries": 119,
+        "canonical_diff": 0.1
+      },
+      "P495->P47": {
+        "mean_diff": 0.15387,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "mean_n_queries": 86.7,
+        "canonical_n_queries": 151,
+        "canonical_diff": 0.0375
+      },
+      "P27->P150->P47": {
+        "mean_diff": -0.10963,
+        "wins": 0,
+        "ties": 0,
+        "losses": 20,
+        "mean_n_queries": 260.1,
+        "canonical_n_queries": 415,
+        "canonical_diff": -0.2625
+      },
+      "P27->P47->P150": {
+        "mean_diff": 0.07012,
+        "wins": 17,
+        "ties": 0,
+        "losses": 3,
+        "mean_n_queries": 322.6,
+        "canonical_n_queries": 530,
+        "canonical_diff": -0.005
+      },
+      "P17->P150->P47": {
+        "mean_diff": 0.05875,
+        "wins": 19,
+        "ties": 0,
+        "losses": 1,
+        "mean_n_queries": 66.0,
+        "canonical_n_queries": 76,
+        "canonical_diff": 0.05
+      },
+      "P17->P47->P150": {
+        "mean_diff": 0.03788,
+        "wins": 19,
+        "ties": 0,
+        "losses": 1,
+        "mean_n_queries": 101.2,
+        "canonical_n_queries": 127,
+        "canonical_diff": -0.0125
+      },
+      "P495->P150->P47": {
+        "mean_diff": 0.06763,
+        "wins": 10,
+        "ties": 0,
+        "losses": 10,
+        "mean_n_queries": 51.9,
+        "canonical_n_queries": 85,
+        "canonical_diff": -0.0275
+      },
+      "P495->P47->P150": {
+        "mean_diff": 0.15387,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "mean_n_queries": 69.8,
+        "canonical_n_queries": 119,
+        "canonical_diff": 0.0875
+      }
+    }
+  },
+  "D2_haar_null_calibration": {
+    "haar_mean": 0.47905,
+    "haar_minus_0.5_mean": -0.02095,
+    "haar_sd": 0.010272,
+    "wins_above_0.5": 0,
+    "losses_below_0.5": 20,
+    "exact_wilcoxon_p": 1.9073486328125e-06,
+    "nadeau_bengio_p_nb": 0.061137,
+    "explanation": "Z_NULL_haar_random is a single frozen random unit-sphere matrix shared across all 20 splits. Because candidates are shared across queries within a split and edges in cal_set reuse the same hub countries/subdivisions, fitting Procrustes on random embeddings induces a fixed split-shared finite-sample anti-correlation with held-out swap pairs (<0.5 across 19/20 splits -> exact Wilcoxon p=3.81e-06!), confirming Fable's calibration diagnosis that naive exact Wilcoxon treats shared-pool resamples as independent."
+  },
+  "D3_canonical_bootstrap": {
+    "pair_seed_200_mean": -0.00961,
+    "pair_seed_200_ci95": [
+      -0.0245,
+      0.00626
+    ],
+    "query_boot_500_mean": -0.01036,
+    "query_boot_500_ci95": [
+      -0.038,
+      0.018
+    ]
+  },
+  "D4_og6_extra_arms": {
+    "canonical_fresh_test": {
+      "swap_acc": {
+        "procrustes": 0.51575,
+        "transe": 0.51825,
+        "identity": 0.5245,
+        "permuted_edge": 0.53725,
+        "ridge_linear": 0.58,
+        "abelian_u1": 0.534,
+        "prior": 0.5
+      },
+      "raw_auc": {
+        "procrustes": 0.70108,
+        "transe": 0.71158,
+        "identity": 0.47928,
+        "ridge_linear": 0.74063,
+        "prior": 0.62437
+      }
+    },
+    "seed_42511_oos_split": {
+      "swap_acc": {
+        "procrustes": 0.6495,
+        "transe": 0.535,
+        "identity": 0.523,
+        "permuted_edge": 0.51125,
+        "ridge_linear": 0.7085,
+        "abelian_u1": 0.557,
+        "prior": 0.5
+      },
+      "raw_auc": {
+        "procrustes": 0.70397,
+        "transe": 0.70104,
+        "identity": 0.50598,
+        "ridge_linear": 0.71746,
+        "prior": 0.62417
+      }
+    }
+  },
+  "D5_dev_og6": {
+    "dev_seeds": [
+      42501,
+      42502,
+      42503,
+      42504
+    ],
+    "dev_og6_diffs": [
+      0.0895,
+      0.0945,
+      0.0135,
+      0.06475
+    ],
+    "dev_og6_proc_swap": [
+      0.617,
+      0.62925,
+      0.546,
+      0.585
+    ],
+    "dev_og6_transe_swap": [
+      0.5275,
+      0.53475,
+      0.5325,
+      0.52025
+    ],
+    "z_l3_construction_note": "Z_L3_fc_lohe_g10 is the frozen Level-3 Wikidata feature-graph Nematic Lohe (gamma=10) embedding from Coherence Lattice v4 (built on v4_split=='train' anchors from Wikidata claims excluding country/language target properties in d417 E3, with val/test/fresh_test entities inserted inductively via frozen bath). Internal entity->entity claim edges (e.g. P17, P47, P150, P495) share the underlying Wikidata graph, so OG6 tests relational operator generalization across held-out query heads, not novel unseen entity-graph construction."
+  },
+  "D6_holm_nb_substitution": {
+    "holm_with_og6_p_nb": {
+      "OG1_NonAbelian_Procrustes_vs_Abelian_U1": {
+        "raw_p": 1.9073486328125e-06,
+        "holm_adj_p": 1.1444091796875e-05,
+        "sig": true
+      },
+      "OG2_Depth23_NPD_Folded_vs_Unfolded_Flat_Gauge": {
+        "raw_p": 1.9073486328125e-06,
+        "holm_adj_p": 1.1444091796875e-05,
+        "sig": true
+      },
+      "OG3_Bidirectional_EnergyRelax_vs_Greedy_ForwardOnly": {
+        "raw_p": 1.9073486328125e-06,
+        "holm_adj_p": 1.1444091796875e-05,
+        "sig": true
+      },
+      "OG4_OnlineFrozenBath_Procrustes_vs_Static_NoInsert": {
+        "raw_p": 1.9073486328125e-06,
+        "holm_adj_p": 1.1444091796875e-05,
+        "sig": true
+      },
+      "OG5_WikiText2_GaugeNPD_vs_StaticAtlas": {
+        "raw_p": 1.9073486328125e-06,
+        "holm_adj_p": 1.1444091796875e-05,
+        "sig": true
+      },
+      "OG6_Wikidata_Zmath_Procrustes_vs_TransE": {
+        "raw_p": 0.08884093083693223,
+        "holm_adj_p": 0.08884093083693223,
+        "sig": false
+      }
+    },
+    "og6_nb_testfrac050_ci95": [
+      -0.01033,
+      0.13401
+    ],
+    "posthoc_og6_nb_actual_ratio_0597_p": 0.033993,
+    "posthoc_og6_nb_actual_ratio_ci95": [
+      0.00519,
+      0.11848
+    ]
+  },
+  "D7_order_disamb_controls": {
+    "canonical_fresh_test": {
+      "n_pairs": 574,
+      "intact_query_acc": 0.6777,
+      "mean_query_null_acc": 0.62718,
+      "shuffled_query_null_acc": 0.57666,
+      "commutator_p150_p47_fro": 0.09553
+    },
+    "seed_42511_oos_split": {
+      "n_pairs": 378,
+      "intact_query_acc": 0.59259,
+      "mean_query_null_acc": 0.55556,
+      "shuffled_query_null_acc": 0.54233,
+      "commutator_p150_p47_fro": 0.1381
+    }
+  },
+  "D8_og3_oneshot_vs_relax": {
+    "seed": 42511,
+    "n_test": 77,
+    "oneshot_bidirectional_sum_acc": 1.0,
+    "relax_1_step_acc": 1.0,
+    "relax_full_acc": 1.0
+  },
+  "D9_og4_stronger_baselines": {
+    "seed": 42511,
+    "n_novel": 24,
+    "frozen_bath_relaxed_acc": 1.0,
+    "spawn_only_no_relax_acc": 1.0,
+    "neighbor_vote_acc": 1.0,
+    "nearest_centroid_acc": 1.0
+  },
+  "D10_og2_npd_mechanism": {
+    "r_super_returned_or_applied_in_fold_sequence": false,
+    "c0_rel_row_max_abs": 0.0,
+    "c0_rel_col_max_abs": 0.0,
+    "seed_42511_depth2": {
+      "n": 100,
+      "exact_gold_fold_rate": 0.27,
+      "acc_given_complete_fold": 0.8889,
+      "acc_given_incomplete_fold": 0.3973,
+      "gold_span_deletion_oracle_acc": 0.96
+    },
+    "seed_42511_depth3": {
+      "n": 100,
+      "exact_gold_fold_rate": 0.14,
+      "acc_given_complete_fold": 0.9286,
+      "acc_given_incomplete_fold": 0.4419,
+      "gold_span_deletion_oracle_acc": 0.94
+    }
+  },
+  "D11_og1_diagnostics": {
+    "seed": 42511,
+    "op_assign_confusion": {
+      "Noun": {
+        "3": 14,
+        "0": 18
+      },
+      "Verb": {
+        "1": 8
+      },
+      "THE": {
+        "2": 1
+      },
+      "THAT": {
+        "1": 1
+      }
+    },
+    "nonabelian_train_final_obj": 1.55271,
+    "abelian_train_final_obj": 0.84271,
+    "abelian_5restart_40sweep_objs": [
+      0.84271,
+      0.78828,
+      0.84174,
+      0.84676,
+      0.82645
+    ],
+    "nonabelian_src": {
+      "ea": 0.9833,
+      "ep": 0.5333,
+      "mp": 0.9917
+    },
+    "nonabelian_orc": {
+      "ea": 0.9917,
+      "ep": 0.8917,
+      "mp": 0.9667
+    },
+    "abelian_src": {
+      "ea": 0.0417,
+      "ep": 0.0167,
+      "mp": 0.6583
+    },
+    "abelian_orc": {
+      "ea": 0.0583,
+      "ep": 0.0583,
+      "mp": 0.3583
+    }
+  },
+  "D12_og5_val_ablations_exploratory": {
+    "eval_split": "validation_chunk_0",
+    "n_eval": 29436,
+    "static_immediate_atlas": {
+      "best_beta": 7.0,
+      "best_nll": 4.96529,
+      "best_ppl": 143.35,
+      "nll_at_6": 4.96605,
+      "nll_at_8": 5.00466
+    },
+    "intact_full_gauge_lag2_relax": {
+      "best_beta": 7.0,
+      "best_nll": 4.88609,
+      "best_ppl": 132.44,
+      "nll_at_6": 4.90701,
+      "nll_at_8": 4.89666
+    },
+    "ablation_no_relax_unrelaxed": {
+      "best_beta": 7.0,
+      "best_nll": 4.89471,
+      "best_ppl": 133.58,
+      "nll_at_6": 4.91603,
+      "nll_at_8": 4.90424
+    },
+    "ablation_no_lag2_gate": {
+      "best_beta": 7.0,
+      "best_nll": 4.88209,
+      "best_ppl": 131.91,
+      "nll_at_6": 4.90313,
+      "nll_at_8": 4.89282
+    },
+    "ablation_identity_operators_same_weights": {
+      "best_beta": 7.0,
+      "best_nll": 5.01388,
+      "best_ppl": 150.49,
+      "nll_at_6": 5.04034,
+      "nll_at_8": 5.01629
+    }
+  },
+  "D13_provenance_recheck": {
+    "pre_fresh_commit_meta": "20705df75624bff60eb7b1e046a92d1c4a495cb9 2026-11-29 16:20:39 -0700 2026-11-29 16:20:39 -0700",
+    "remote_branches_containing_commit": "(none - local only, zero git push)",
+    "all_10_locked_files_match": true,
+    "files": {
+      "__init__.py": {
+        "match": true,
+        "sha256": "5fc35cc2e13742a2a91002416e015e364c3c180e6677806b39a4fcaf00ac4846"
+      },
+      "d425_data.py": {
+        "match": true,
+        "sha256": "bda1daaec5089ee7caa82a335cae87e0fd58c1f2bf601bfc20b8881baa807246"
+      },
+      "d425_engine.py": {
+        "match": true,
+        "sha256": "616a8a8911ac5a8d3d92b4e6aa325d83b67383f4c9d804a3c020cfb045715d1c"
+      },
+      "d425_tasks.py": {
+        "match": true,
+        "sha256": "f74cac47d134178e9643d774a35655335b401cb7549170c2e3a58d20a6c34c0f"
+      },
+      "check_seed_disjointness.py": {
+        "match": true,
+        "sha256": "9ee6ab04f7dfe2ae7b145f5cedceca2ceecdb12967e127a9ad267440cf6aa2dd"
+      },
+      "run_d425.py": {
+        "match": true,
+        "sha256": "49b205a5074b5aa2cba403f329344d0c27a574b4faf947e212e2c517d759968b"
+      },
+      "generate_report.py": {
+        "match": true,
+        "sha256": "6a9f2c846e6a20dcdc2dac98d489d6f62f6898150748ea1e65a4acba2cddb501"
+      },
+      "artifacts/results_dev.json": {
+        "match": true,
+        "sha256": "ba3264b435e96fbd52458d5f0ead70d3152360cfedcb83ec45994330288a72b2"
+      },
+      "artifacts/seed_disjointness.json": {
+        "match": true,
+        "sha256": "dcdbee47834d88abffef15b5b14b152c57e5a2a4419cea5b0504fedd945e6ae0"
+      },
+      "artifacts/py_pyo_parity_dev.json": {
+        "match": true,
+        "sha256": "d166957a39e69d7a4f26045cee58e42a622fb68714a3a17640f0fe0150a1660e"
+      }
+    }
+  }
+}
