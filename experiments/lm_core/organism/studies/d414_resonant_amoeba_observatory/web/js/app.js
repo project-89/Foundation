@@ -413,9 +413,10 @@ class ObservatoryApp {
         : "FEELERS · THINK";
     }
 
-    const st = this._streamState;
+    let st = this._streamState;
     if (st.step !== null && step < st.step) {
       this._clearStream();
+      st = this._streamState;
     }
     if (st.step === step) return;
 

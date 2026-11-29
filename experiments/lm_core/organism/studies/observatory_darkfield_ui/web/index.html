@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darkfield Particle-Life Observatory · Living Resonant Amoeba</title>
+  <link rel="stylesheet" href="/css/darkfield.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <div class="brand-dot" aria-hidden="true"></div>
+        <h1>Darkfield Particle-Life Observatory</h1>
+        <div class="status-pills">
+          <span class="pill pill-live" id="conn-pill">CONNECTING</span>
+          <span class="pill pill-mode" id="source-pill">LIVE · ORGANISM</span>
+          <span class="pill pill-manifold" id="manifold-pill">Sp(2) MATCHED</span>
+          <span class="pill pill-notice" id="notice-pill" hidden></span>
+        </div>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="ctrl-group">
+          <button type="button" class="btn" data-cmd="pause">Pause</button>
+          <button type="button" class="btn" data-cmd="resume">Resume</button>
+          <button type="button" class="btn" data-cmd="step">Step</button>
+          <label class="speed-ctrl">
+            <span>Rate <strong id="speed-readout">1.00x</strong></span>
+            <input type="range" min="0.25" max="8" step="0.25" value="1" data-cmd="set_speed">
+          </label>
+          <button type="button" class="btn btn-reset" data-cmd="reset">Reset</button>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="btn file-label">
+            Load .jsonl
+            <input type="file" accept=".jsonl,.ndjson" data-action="load-replay">
+          </label>
+          <input type="range" class="scrub-slider" min="0" max="0" step="1" value="0" data-action="replay-scrub" disabled>
+          <span class="replay-counter" id="replay-counter">LIVE</span>
+          <button type="button" class="btn" data-action="exit-replay">Exit Log</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dual-stage">
+      <section class="stage-panel" aria-label="Darkfield Particle-Life Petri Dish">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="dot dot-petri"></span>
+            <h2>Darkfield Particle-Life Dish</h2>
+          </div>
+          <div class="panel-meta">
+            <button type="button" class="btn" id="btn-follow-zoom" title="Zoom 3.2x and track amoeba closely">Zoom Amoeba</button>
+            <button type="button" class="btn" id="btn-reset-cam" title="Reset microscope camera to 1.0x">1.0x</button>
+            <span class="hud-badge" id="dish-mode-badge">THINK / FEELERS</span>
+            <span class="hud-metric">Viability <strong id="hud-viability">1.00</strong></span>
+            <span class="hud-metric">Captures <strong id="hud-captures">0 / 0</strong></span>
+          </div>
+        </div>
+        <div class="petri-stage-wrap" id="petri-wrap">
+          <canvas id="petri-canvas" aria-label="WebGL2 Darkfield Particle-Life Microscopy"></canvas>
+          <div class="microscope-hud" id="microscope-hud">zoom=1.0x · pop=6800 · particle-life webgl2 · step 0</div>
+          <div class="microscope-hint">Scroll: Zoom · Drag: Pan · Click: Move Golden Colony · Shift+Click: Flip Nutrient ↔ Toxin</div>
+        </div>
+      </section>
+
+      <section class="stage-panel" aria-label="3D Coupled-Oscillator Brain Field">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="dot dot-brain"></span>
+            <h2>3D Coupled-Oscillator Brain &amp; Plasticity</h2>
+          </div>
+          <div class="panel-meta">
+            <span class="hud-badge" id="constellation-badge">CONSTELLATION: NONE</span>
+            <span class="hud-metric">Nodes <strong id="hud-node-count">144</strong></span>
+            <span class="hud-metric">Edges <strong id="hud-edge-count">0</strong></span>
+          </div>
+        </div>
+        <div class="brain-stage-wrap" id="brain-stage"></div>
+      </section>
+    </main>
+
+    <footer class="bottom-dock">
+      <section class="falsifier-deck">
+        <div class="deck-label">Causal Interventions</div>
+        <div class="falsifier-buttons">
+          <button type="button" class="btn" data-cmd="move_goal">Move Goal</button>
+          <button type="button" class="btn" data-cmd="flip_entity">Flip Nutrient↔Toxin</button>
+          <button type="button" class="btn" data-cmd="drop_distractor">Drop Distractor</button>
+          <button type="button" class="btn btn-toggle" data-cmd="set_wc_ablation" aria-pressed="false">Zero WC (wc=0)</button>
+          <button type="button" class="btn btn-toggle" data-cmd="set_manifold_mode" aria-pressed="false">Swap Manifold (Sp2↔SO4)</button>
+          <button type="button" class="btn btn-toggle" data-cmd="set_elig_ablation" aria-pressed="false">Zero Elig (τ_e=0)</button>
+        </div>
+      </section>
+
+      <section class="mind-stream-deck">
+        <div class="mind-stream-label">
+          <span>Mind Stream</span>
+          <span class="mind-stream-sub" id="stream-status-sub">DARKFIELD LIVE</span>
+        </div>
+        <div class="mind-stream-list" id="mind-stream-list" role="log" aria-live="polite"></div>
+      </section>
+
+      <div class="telemetry-strip">
+        <div class="t-item"><span>Step</span><strong id="tel-step">0</strong></div>
+        <div class="t-item"><span>Time t</span><strong id="tel-time">0.00</strong></div>
+        <div class="t-item"><span>Coherence</span><strong id="tel-coh">0.000</strong></div>
+        <div class="t-item"><span>Plan Align</span><strong id="tel-align">0.000</strong></div>
+        <div class="t-item"><span>WC Norm</span><strong id="tel-wc">0.000</strong></div>
+        <div class="t-item"><span>Elig Norm</span><strong id="tel-elig">0.000</strong></div>
+        <div class="t-item"><span>Energy</span><strong id="tel-energy">0.00</strong></div>
+        <div class="t-item"><span>C1 EP</span><strong id="tel-ep">OK</strong></div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
