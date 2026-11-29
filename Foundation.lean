@@ -419,4 +419,5 @@ import Foundation.Rung0_Substrate.PreludeAnchoredMiddleLoop
 import Foundation.Rung0_Substrate.AnalyticalBasinMLPAndTriadEP
 import Foundation.Rung0_Substrate.LivingMindZMathBridgeLaws
 import Foundation.Rung0_Substrate.SpectralRankAndDirectedLatentGeometry
+import Foundation.Rung0_Substrate.ScaleInvariantActiveProbingLaws
 import Foundation.FrozenRootFlags
