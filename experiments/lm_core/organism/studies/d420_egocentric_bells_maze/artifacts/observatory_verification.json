@@ -1,0 +1,70 @@
+{
+  "replay_path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/studies/d420_egocentric_bells_maze/artifacts/d420_slam_bells_replay.jsonl",
+  "n_frames": 120,
+  "replay_bytes": 5924248,
+  "d414_schema_valid": true,
+  "seed": 42011,
+  "server_ephemeral_port": 60788,
+  "http_ok": true,
+  "security_hardening": {
+    "bad_host_403": true,
+    "malformed_origin_http_403": true,
+    "malformed_origin_ws_1008": true,
+    "oversized_replay_413": true,
+    "non_finite_1e999_400_no_poison": true,
+    "replay_type_hijack_blocked": true,
+    "binary_ws_frame_rejected": true,
+    "wall_cap_64_enforced": true,
+    "non_loopback_cli_rejected": true
+  },
+  "full_120_replay_upload_200": true,
+  "ws_commands_verified": [
+    "new_trial",
+    "switch_room",
+    "new_maze",
+    "add_wall",
+    "erase_wall",
+    "set_landmark_slam",
+    "set_ep_enabled",
+    "set_bells_ablation",
+    "set_single_sheet",
+    "reset"
+  ],
+  "foraging_prep_step": 58,
+  "foraging_prep_life": 3,
+  "foraging_prep_goals": 2,
+  "foraging_prep_valences": {
+    "goal": 0.1167,
+    "nutrient": 0.3922,
+    "toxin": -0.0048
+  },
+  "foraging_prep_scars": 109,
+  "foraging_prep_pos_cells": 61,
+  "screenshot_foraging_path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/studies/d420_egocentric_bells_maze/artifacts/d420_observatory_foraging.png",
+  "screenshot_headmap_path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/studies/d420_egocentric_bells_maze/artifacts/d420_observatory_headmap.png",
+  "foraging_ui_diag": {
+    "ok": true,
+    "glErr": 0,
+    "paintCount": 3,
+    "step": 58,
+    "life": 3,
+    "walls": 9,
+    "landmarks": 8,
+    "nodes": 144,
+    "scrollOverflowX": 0,
+    "scrollOverflowY": 0,
+    "petriHdrHeight": 25,
+    "brainHdrHeight": 23
+  },
+  "headmap_ui_diag": {
+    "glErr": 0,
+    "headMapOn": true,
+    "smapCells": 562,
+    "nScars": 109,
+    "nPos": 61
+  },
+  "chrome_console_errors": 0,
+  "chrome_webgl_errors": 0,
+  "console_error_samples": [],
+  "webgl_error_samples": []
+}
