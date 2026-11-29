@@ -1,0 +1,214 @@
+{
+  "study": "d415_active_questioning_curiosity",
+  "locked_at_utc": "2026-11-28T08:05:28Z",
+  "sys_flags_optimize": 0,
+  "libraries": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.64.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "dev_seeds": [
+    101,
+    102
+  ],
+  "fresh_seeds": [
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709,
+    710,
+    711,
+    712,
+    713,
+    714,
+    715,
+    716,
+    717,
+    718,
+    719,
+    720
+  ],
+  "fresh_cells": [
+    {
+      "group": "E_minus",
+      "arm": "Sp2_ch2"
+    },
+    {
+      "group": "E_minus",
+      "arm": "SO4_ch4"
+    },
+    {
+      "group": "E_plus",
+      "arm": "SO4_ch4"
+    },
+    {
+      "group": "E_plus",
+      "arm": "Sp2_ch2"
+    }
+  ],
+  "selected_hyperparams": {
+    "Sp2_ch2": {
+      "cfg_id": 1,
+      "lr_u": 5.5,
+      "lr_r": 15.0,
+      "tau": 2.0,
+      "n_sweeps": 550,
+      "mean_unseen_score": 0.8736979166666667,
+      "grid_status": "strict_interior"
+    },
+    "SO4_ch4": {
+      "cfg_id": 0,
+      "lr_u": 3.5,
+      "lr_r": 10.0,
+      "tau": 2.0,
+      "n_sweeps": 550,
+      "mean_unseen_score": 0.9231770833333334,
+      "grid_status": "edge_cfg0"
+    }
+  },
+  "relaxation_protocol": {
+    "prod_beta": 0.004,
+    "prod_dt": 0.1,
+    "prod_mom": 0.9,
+    "prod_free_steps": 4000,
+    "prod_nudge_steps": 4000,
+    "prod_tol": 1e-07,
+    "eval_max_steps": 4000,
+    "eval_tol": 1e-07
+  },
+  "gradcheck_protocol": {
+    "cos_threshold": 0.9999,
+    "rel_threshold": 0.015,
+    "stat_norm_threshold": 1e-06,
+    "nonstationary_checkpoint_sweep": 50,
+    "init_tau": 2.0
+  },
+  "planner_protocol": {
+    "mode": "R1_single_trajectory_continuous_bidirectional_E_plan",
+    "lam_goal": 2.0,
+    "n_steps": 400,
+    "n_polish": 40,
+    "T_hi": 1.5,
+    "T_lo": 0.03,
+    "gamma_max": 1.0,
+    "kappa_well": 1.5,
+    "dt_x": 0.08,
+    "dt_z": 0.1,
+    "generators": {
+      "E_minus": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "E_plus": [
+        1,
+        2,
+        4,
+        8
+      ]
+    }
+  },
+  "task_protocol": {
+    "part_a": {
+      "n_episodes": 200,
+      "k_probes": 6,
+      "probe_composition": "4_uninformative_1_coset_1_antipodal_randomly_permuted",
+      "plan_depth": 2,
+      "noise_eta_unit_sphere": 0.85,
+      "high_penalty_regime": {
+        "R": 1.0,
+        "L": 3.0,
+        "c_probe": 0.4,
+        "p0": 0.5
+      },
+      "low_penalty_regime": {
+        "R": 1.0,
+        "L": 0.2,
+        "c_probe": 0.8,
+        "p0": 0.5
+      }
+    },
+    "part_b": {
+      "n_episodes": 200,
+      "k_probes": 6,
+      "probe_composition": "4_commuting_2_anticommuting_2step_order_commutator_probes",
+      "plan_depth": 2,
+      "noise_eta_unit_sphere": 0.85,
+      "regime": {
+        "R": 1.0,
+        "L": 3.0,
+        "c_probe": 0.4,
+        "p0": 0.5
+      }
+    },
+    "part_c": {
+      "depths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "eta_grid": [
+        0.0,
+        0.15,
+        0.3,
+        0.5,
+        0.7,
+        0.85,
+        0.95,
+        1.0,
+        1.05,
+        1.25,
+        1.6,
+        2.2
+      ],
+      "n_trials": 120,
+      "mid_adaptation_checkpoint_sweep": 50
+    }
+  },
+  "primary_family_holm_m4": {
+    "alpha": 0.05,
+    "test": "exact_two_sided_2pow20_dp_wilcoxon_signed_rank_plus_sign_test",
+    "contrasts": [
+      "AQ1_Curiosity_Minus_Blind_HighPenalty",
+      "AQ2_Curiosity_Minus_Random_MatchedCost",
+      "AQ3_Spinor_Minus_Quotient_PolarityViability",
+      "AQ4_ActVsProbe_PhaseBoundary_Interaction"
+    ]
+  },
+  "secondary_family_bh_by": [
+    "AQ2s_Eminus_Sp2_ID_CuriosityMinusRandom",
+    "AQ2s_Eminus_Sp2_AdvNoise_AntiMinusCoset",
+    "AQ3s_Eminus_PolarityID_Sp2MinusSO4",
+    "AQ3s_Eminus_Qgap_Sp2MinusSO4",
+    "AQ3s_Eminus_PlanAcc_Sp2MinusSO4",
+    "AQ3s_Eplus_PolarityViab_SO4MinusSp2",
+    "AQ3s_Eplus_PolarityID_SO4MinusSp2",
+    "AQ3s_Full_FS_Crossover_PolarityViab",
+    "AQ3s_Full_FS_Crossover_PolarityID",
+    "AQ4s_Eminus_GateMinusAlwaysProbe_LowPenalty",
+    "AQ4s_Eminus_GateMinusAlwaysBlind_HighPenalty",
+    "AQ4s_Eminus_GateMinusAlwaysProbe_Combined",
+    "AQ4s_Eminus_GateMinusAlwaysBlind_Combined",
+    "AQ1s_Eplus_SO4_CuriosityMinusBlind_High",
+    "AQ2s_Eplus_SO4_CuriosityMinusRandom_High",
+    "AQ4s_Eplus_SO4_PhaseBoundaryInteraction",
+    "AQ4s_Eplus_SO4_GateMinusAlwaysProbe_Low"
+  ],
+  "code_and_dev_sha256": {
+    "d415_tasks.py": "3b03ad18307c2ef19aee27c3c28c432e595c0cf3a3325990b69361938b632bfc",
+    "d415_engine.py": "9841db2cf502eaece58f4717a610514d021c46b4a3a00579869aadb6d1fbd864",
+    "dev_sweep_d415.py": "9199162711b2694b21ea9cc28e4ff59d2a309692c966369d0dbcd24678800efe",
+    "run_d415.py": "0e4125caf138cc4cc9ac8b1a85cb1b9c65baecff87c3a77088786c0b79be5062",
+    "generate_report.py": "e804f7049325df1268b2a88b2be2e593e5a4881081b2910763df886319d3703f",
+    "dev_sweep_d415.json": "72b1334deb4566befbf58e19128e99b28678332e3104e5ad2851f3f000b27279"
+  }
+}

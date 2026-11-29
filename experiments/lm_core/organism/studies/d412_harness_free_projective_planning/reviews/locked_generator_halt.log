@@ -1,0 +1,18 @@
+EXIT_CODE=1
+STDOUT:
+
+STDERR:
+Traceback (most recent call last):
+  File "/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/tmpytj8mbvd/generate_report.py", line 700, in <module>
+    main()
+  File "/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/tmpytj8mbvd/generate_report.py", line 695, in main
+    out = generate_all(Path(args.out_report), Path(args.out_extract))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/tmpytj8mbvd/generate_report.py", line 255, in generate_all
+    prov = verify_provenance(lock, dev, res)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/tmpytj8mbvd/generate_report.py", line 230, in verify_provenance
+    _require(all(g["all_passed"] for g in gcs), "One or more EP gradchecks failed!")
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/tmpytj8mbvd/d412_tasks.py", line 44, in _require
+    raise RuntimeError(msg)
+RuntimeError: One or more EP gradchecks failed!

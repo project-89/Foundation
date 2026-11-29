@@ -1,0 +1,317 @@
+{
+  "schema_version": "d412_harness_free_projective_planning_prereg_v1",
+  "locked_at_utc": "2026-11-27T20:47:34Z",
+  "sys_flags_optimize": 0,
+  "library_versions": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.64.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "code_and_dev_sha256": {
+    "d412_tasks.py": "c6e46e57a67a2382afff44072e9c9c3cd3d374a26562d2b6d3c7f38ec8ebee0b",
+    "d412_engine.py": "d53389e7e69709715a2609f2b0a92eb9e0b9fce13f1743069a9334cdb2b13bf7",
+    "dev_sweep_d412.py": "b1d633a2e7ce406a46ea5d7f41bb4cb8ad4f77c7e51e18d0c12034bbe57ab322",
+    "run_d412.py": "6c85f941a8e5ec6ae7c1e034fcbb0e608ad3eb8fb03ee69e6061f02f5e15765c",
+    "generate_report.py": "b79824ac96b224a228081270962b0b5f06570faf9c5630073257f12a881450cb",
+    "dev_sweep_d412.json": "f796ea8597905deec913ae482f64f6469ff48c19afd9d08ebec9a21cfb4dedc6"
+  },
+  "dev_seeds": [
+    101,
+    102
+  ],
+  "fresh_seeds": [
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533,
+    534,
+    535
+  ],
+  "n_fresh_seeds": 15,
+  "fresh_cells": [
+    {
+      "suite": "es32",
+      "group": "E_minus",
+      "arm_key": "Sp2_ch2_tied",
+      "do_planning": true
+    },
+    {
+      "suite": "es32",
+      "group": "E_minus",
+      "arm_key": "SO4_ch4_tied",
+      "do_planning": true
+    },
+    {
+      "suite": "es32",
+      "group": "E_minus",
+      "arm_key": "Sp2_ch2_untied",
+      "do_planning": false
+    },
+    {
+      "suite": "es32",
+      "group": "E_plus",
+      "arm_key": "Sp2_ch2_tied",
+      "do_planning": true
+    },
+    {
+      "suite": "es32",
+      "group": "E_plus",
+      "arm_key": "SO4_ch4_tied",
+      "do_planning": true
+    },
+    {
+      "suite": "oct24",
+      "group": "2T",
+      "arm_key": "SO4_ch4_tied",
+      "do_planning": true
+    },
+    {
+      "suite": "oct24",
+      "group": "2T",
+      "arm_key": "SO4_ch4_untied",
+      "do_planning": false
+    },
+    {
+      "suite": "oct24",
+      "group": "S_4",
+      "arm_key": "SO4_ch4_tied",
+      "do_planning": true
+    },
+    {
+      "suite": "oct24",
+      "group": "S_4",
+      "arm_key": "SO4_ch4_untied",
+      "do_planning": false
+    },
+    {
+      "suite": "oct24",
+      "group": "quasigroup_24",
+      "arm_key": "SO4_ch4_tied",
+      "do_planning": true
+    }
+  ],
+  "multihop_protocol": {
+    "lengths": [
+      3,
+      4,
+      6,
+      8
+    ],
+    "scramble_lengths": [
+      4,
+      6,
+      8
+    ],
+    "n_words_per_length": 500,
+    "non_identity_elements_only": true,
+    "primary_chaining": "raw_unnormalized_gauge_free_direct_b_to_u_ZERO_M_id_T_ZERO_vec_normalize_ZERO_e",
+    "readout": "tied_shared_frame_inner_product_argmax_b_dot_U",
+    "unseen_hop_stratification": true
+  },
+  "planning_protocol": {
+    "generators": {
+      "E_minus": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "E_plus": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "2T": [
+        16,
+        17
+      ],
+      "S_4": [
+        3,
+        9
+      ],
+      "quasigroup_24": [
+        2,
+        6
+      ]
+    },
+    "depths": [
+      2,
+      3,
+      4
+    ],
+    "primary_mode": "R1_single_deterministic_continuous_bidirectional_resonance_ODE_ZERO_replicas_ZERO_word_enum",
+    "causal_ablations": [
+      "R1_goalOFF (lam_goal=0)",
+      "R1_bwdOFF (bwd_on=False, lam_goal>0 on x_d)"
+    ],
+    "multi_replica_secondary": {
+      "n_rep": 4,
+      "selection_criterion": "lowest_physical_E_plan",
+      "matched_budget_control": "R4_rand_energy (4 uniform random words scored by exact physical energy)"
+    },
+    "annealing_schedule": {
+      "lam_goal": 2.0,
+      "n_steps": 400,
+      "n_polish": 40,
+      "T_hi": 1.5,
+      "T_lo": 0.03,
+      "gamma_max": 1.0,
+      "kappa_well": 1.5,
+      "dt_x": 0.08,
+      "dt_z": 0.1,
+      "x_init_scale": 0.05,
+      "z_init_scale": 0.1
+    }
+  },
+  "gradcheck_thresholds": {
+    "min_cosine": 0.9999,
+    "max_rel_err": 0.015,
+    "stationary_zero_norm": 1e-06,
+    "nonstationary_checkpoint_sweep": 50
+  },
+  "relaxation_protocol": {
+    "prod_beta": 0.004,
+    "prod_tol": 5e-07,
+    "prod_free_steps": 4000,
+    "prod_nudge_steps": 4000,
+    "eval_tol": 5e-07,
+    "eval_max_steps": 4000,
+    "gram_normalization": {
+      "R": {
+        "SO4": 1.0,
+        "Sp2": 2.0
+      },
+      "U": 1.0
+    }
+  },
+  "frozen_hyperparams": {
+    "es32": {
+      "Sp2_ch2_tied": {
+        "arm": "Sp2_ch2",
+        "arm_key": "Sp2_ch2_tied",
+        "tied": true,
+        "order": 32,
+        "transport": "Sp2",
+        "n_ch": 2,
+        "sweeps": 550,
+        "beta": 0.004,
+        "lr_u": 5.5,
+        "lr_r": 15.0,
+        "tau": 2.0
+      },
+      "SO4_ch4_tied": {
+        "arm": "SO4_ch4",
+        "arm_key": "SO4_ch4_tied",
+        "tied": true,
+        "order": 32,
+        "transport": "SO4",
+        "n_ch": 4,
+        "sweeps": 550,
+        "beta": 0.004,
+        "lr_u": 5.5,
+        "lr_r": 15.0,
+        "tau": 2.0
+      },
+      "Sp2_ch2_untied": {
+        "arm": "Sp2_ch2",
+        "arm_key": "Sp2_ch2_untied",
+        "tied": false,
+        "order": 32,
+        "transport": "Sp2",
+        "n_ch": 2,
+        "sweeps": 550,
+        "beta": 0.004,
+        "lr_u": 5.5,
+        "lr_r": 15.0,
+        "tau": 2.0
+      }
+    },
+    "oct24": {
+      "SO4_ch4_tied": {
+        "arm": "SO4_ch4",
+        "arm_key": "SO4_ch4_tied",
+        "tied": true,
+        "order": 24,
+        "transport": "SO4",
+        "n_ch": 4,
+        "sweeps": 550,
+        "beta": 0.004,
+        "lr_u": 2.2,
+        "lr_r": 6.0,
+        "tau": 2.0
+      },
+      "SO4_ch4_untied": {
+        "arm": "SO4_ch4",
+        "arm_key": "SO4_ch4_untied",
+        "tied": false,
+        "order": 24,
+        "transport": "SO4",
+        "n_ch": 4,
+        "sweeps": 550,
+        "beta": 0.004,
+        "lr_u": 5.5,
+        "lr_r": 15.0,
+        "tau": 2.0
+      }
+    }
+  },
+  "primary_inference": {
+    "unit_of_analysis": "n=15 independent fresh seeds (521-535); ZERO pseudo-replicated word-level CIs",
+    "confidence_intervals": "Seed-level Student-t 95% CI (df=14) AND paired bootstrap 95% percentile CI (10,000 resamples, fixed seed) plus median and IQR",
+    "primary_test": "Exact TWO-SIDED tie-corrected signed-rank permutation test with decimal rounding to 12 places (primary p); SciPy exact Wilcoxon also logged",
+    "multiplicity_control": "Holm-Bonferroni across the 4 pre-declared primary contrasts (HF1-HF4) at family-wise alpha=0.05 (strictly two-sided)",
+    "primary_hypotheses": [
+      {
+        "id": "HF1",
+        "key": "HF1_GaugeHarnessRemoval_SharedMinusUntied_RawMH",
+        "name": "Gauge-Harness Removal (Shared-Frame vs. Untied Raw Unnormalized Multi-Hop, L in {3,4,6,8}, ZERO M(e)^T)",
+        "formula": "mean_{c in {(E_-,Sp2),(2T,SO4),(S_4,SO4)}} [raw_mh(tied, c) - raw_mh(untied, c)]",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "HF2",
+        "key": "HF2_HarnessFree_FS_Crossover_RawMH",
+        "name": "Harness-Free Multi-Hop Frobenius-Schur Crossover (L in {3,4,6,8}, ZERO M(e)^T, Shared-Frame)",
+        "formula": "[(raw_mh(Sp2) - raw_mh(SO4))_{E_-}] - [(raw_mh(Sp2) - raw_mh(SO4))_{E_+}]",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "HF3",
+        "key": "HF3_ResonancePlanning_R1_FS_Crossover",
+        "name": "Single-Trajectory (R=1) Bidirectional Energy-Resonance Planning Frobenius-Schur Crossover (d in {2,3,4}, K=4, ZERO Word Enumeration)",
+        "formula": "[(R1_plan(Sp2) - R1_plan(SO4))_{E_-}] - [(R1_plan(Sp2) - R1_plan(SO4))_{E_+}]",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "HF4",
+        "key": "HF4_AlgebraicStructure_SO4_GroupsMinusQ24_RawMH_and_R1Plan",
+        "name": "Algebraic-Structure Negative Control on Shared-Frame SO4_ch4: Groups (2T, S_4) minus Non-Group Loop (quasigroup_24) across Raw Multi-Hop & R=1 Resonance Planning",
+        "formula": "0.5*[0.5*(raw_mh(2T)+raw_mh(S_4)) - raw_mh(Q24)] + 0.5*[0.5*(R1(2T)+R1(S_4)) - R1(Q24)]",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      }
+    ]
+  },
+  "secondary_prespecified_analyses": [
+    "HF1 per-arm raw multi-hop gains (Sp2/E_-, SO4/2T, SO4/S_4), emergent ||M(e)-I|| reduction, untied M(e)^T recovery, and raw_unnorm vs raw_norm equivalence",
+    "HF2 simple effects (E_-: Sp2-SO4; E_+: SO4-Sp2), per-length L=3,4,6,8 crossovers, L=8 unseen-hop-only crossover, and E_+/Sp2 1-hop vs multi-hop collapse",
+    "HF3 simple effects (E_-: Sp2-SO4; E_+: SO4-Sp2), R1_on vs R1_goalOFF on all 4 matched arms, R1_on vs R1_bwdOFF (backward-wave causal ablation) on all 4 matched arms + Q24, R4_on FS crossover, and R4_on minus matched-budget R4_rand_energy across all 4 matched arms",
+    "HF4 separate components (raw_mh alone, R1_on alone, R4_on alone, R1_bwd_gain alone) and causal mid-chain state-scramble drops (L in {4,6,8}) on all 4 matched arms",
+    "Complete init (all 5 arm x order x tied specs), mid-adaptation (sw100), and final adapted EP gradchecks with explicit norms"
+  ]
+}

@@ -1,0 +1,559 @@
+"""
+Stage 5B Runner, Preregistration Locker, and Determinism Auditor (`run_d421.py`).
+
+Modes:
+  1. `--dev`: Run dev seeds [42101, 42102, 42103] -> `artifacts/results_dev.json`
+     and `artifacts/seed_disjointness.json` (plus optional `--verify-py-pyo-dev`
+     checking bit-exact `python3` vs `python3 -O` parity on dev seed `42101`).
+  2. `--write-lock` (alias `--lock`): Cryptographically lock ALL execution scripts +
+     `generate_report.py` + dev artifacts into `PREREG_LOCK.json` strictly BEFORE any
+     fresh seed runs (actively scans disk for fresh files and refuses if any exist!).
+  3. Default (confirmatory): Verify `PREREG_LOCK.json` SHA-256 digests, seed
+     disjointness, zero bare `ast.Assert`s, pure-physics AST audit, CPU cap (`<= 6` workers),
+     run all 20 fresh seeds (`42111..42130`), evaluate exact `2^20` DP Wilcoxon +
+     Holm-Bonferroni (`m = 6`, unrounded exact p-values) + secondary BH-FDR (`q = 0.05`),
+     and verify bit-exact `python3` vs `python3 -O` (`--verify-py-pyo`) on fresh seed `42111`.
+  4. `--single-seed`: STRICTLY guards against running any seed in `FRESH_SEEDS`
+     (`42111..42130`) unless `PREREG_LOCK.json` exists AND passes full SHA-256 verification!
+
+Zero AI/ML libraries, zero graph-search algorithms, zero GPS, zero bare `assert` statements.
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+from concurrent.futures import ProcessPoolExecutor
+import dataclasses
+import datetime
+import hashlib
+import json
+import os
+import platform
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+sys.dont_write_bytecode = True
+
+THREAD_ENV_PIN: dict[str, str] = {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+}
+for _env_k, _env_v in THREAD_ENV_PIN.items():
+    os.environ[_env_k] = _env_v
+
+_PKG_DIR = Path(__file__).resolve().parent
+_CACHE_DIR = _PKG_DIR / ".numba_cache"
+_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+os.environ["NUMBA_CACHE_DIR"] = str(_CACHE_DIR)
+
+if str(_PKG_DIR) not in sys.path:
+    sys.path.insert(0, str(_PKG_DIR))
+
+import numba  # noqa: E402
+import numpy as np  # noqa: E402
+import scipy  # noqa: E402
+
+from check_seed_disjointness import run_disjointness_audit  # noqa: E402
+from d421_engine import (  # noqa: E402
+    D421Config,
+    verify_all_pillar_invariants,
+    verify_bessel_accuracy,
+)
+from d421_tasks import (  # noqa: E402
+    DEV_SEEDS,
+    FRESH_SEEDS,
+    PRIMARY_CONTRASTS,
+    benjamini_hochberg,
+    dp_wilcoxon_unit_check,
+    evaluate_single_seed,
+    holm_bonferroni,
+    summarize_paired_diffs,
+)
+from d421_world import D421WorldConfig, _require  # noqa: E402
+
+LOCKED_CODE_FILES: tuple[str, ...] = (
+    "__init__.py",
+    "d421_world.py",
+    "d421_engine.py",
+    "d421_tasks.py",
+    "check_seed_disjointness.py",
+    "run_d421.py",
+    "generate_report.py",
+)
+
+LOCKED_DEV_ARTIFACTS: tuple[str, ...] = (
+    "artifacts/results_dev.json",
+    "artifacts/seed_disjointness.json",
+)
+
+FRESH_RESULT_CANDIDATES: tuple[str, ...] = (
+    "results_d421.json",
+    "audit_extract.json",
+    "REPORT.md",
+    "artifacts/py_pyo_parity.json",
+)
+
+WALL_CLOCK_KEYS: frozenset[str] = frozenset({
+    "duration_s",
+    "elapsed_s",
+    "timestamp",
+    "timestamp_utc",
+    "wall_time_s",
+    "created_at",
+})
+
+
+def _utc_now_iso() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _count_bare_asserts() -> int:
+    total = 0
+    for pf in sorted(_PKG_DIR.rglob("*.py")):
+        tree = ast.parse(pf.read_text(encoding="utf-8"))
+        total += sum(1 for node in ast.walk(tree) if isinstance(node, ast.Assert))
+    return total
+
+
+def _scan_existing_fresh_files() -> list[str]:
+    """Actively scan disk for any pre-existing fresh confirmatory output files."""
+    found: list[str] = []
+    for rel in FRESH_RESULT_CANDIDATES:
+        if (_PKG_DIR / rel).exists():
+            found.append(rel)
+    return found
+
+
+def _strip_wall_clock_fields(obj: Any) -> Any:
+    if isinstance(obj, dict):
+        return {k: _strip_wall_clock_fields(v) for k, v in obj.items() if k not in WALL_CLOCK_KEYS}
+    if isinstance(obj, list):
+        return [_strip_wall_clock_fields(v) for v in obj]
+    return obj
+
+
+def _worker_eval(args_pair: tuple[int, bool]) -> dict[str, Any]:
+    seed, run_uc = args_pair
+    return evaluate_single_seed(int(seed), D421Config(), run_unit_checks=bool(run_uc))
+
+
+def _summarize_cohort(per_seed: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, Any]]:
+    primary_summary: dict[str, Any] = {}
+    secondary_summary: dict[str, Any] = {}
+    if len(per_seed) >= 2:
+        p_map: dict[str, float] = {}
+        for cname, rung, direction in PRIMARY_CONTRASTS:
+            vals = [float(r["contrasts"][cname]) for r in per_seed]
+            st = summarize_paired_diffs(vals, expected_direction=direction)
+            st["rung"] = rung
+            primary_summary[cname] = st
+            p_map[cname] = float(st["exact_wilcoxon_p_exact"])
+        holm = holm_bonferroni(p_map, alpha=0.05)
+        for cname, h_info in holm.items():
+            primary_summary[cname]["holm"] = h_info
+
+        sec_keys = list(per_seed[0]["secondary_contrasts"].keys())
+        sp_map: dict[str, float] = {}
+        for sk in sec_keys:
+            vals = [float(r["secondary_contrasts"][sk]) for r in per_seed]
+            st = summarize_paired_diffs(vals, expected_direction="positive")
+            secondary_summary[sk] = st
+            sp_map[sk] = float(st["exact_wilcoxon_p_exact"])
+        bh = benjamini_hochberg(sp_map, q=0.05)
+        for sk, b_info in bh.items():
+            secondary_summary[sk]["bh"] = b_info
+    return primary_summary, secondary_summary
+
+
+def write_prereg_lock() -> dict[str, Any]:
+    """Cryptographically lock execution scripts + generate_report.py + dev receipts BEFORE fresh run."""
+    fresh_present = _scan_existing_fresh_files()
+    _require(len(fresh_present) == 0, f"Refusing to lock: fresh files already exist: {fresh_present}")
+    lock_path = _PKG_DIR / "PREREG_LOCK.json"
+    _require(not lock_path.exists(), f"PREREG_LOCK.json already exists at {lock_path}")
+
+    n_asserts = _count_bare_asserts()
+    _require(n_asserts == 0, f"Detected {n_asserts} bare assert statements before locking")
+    dp_chk = dp_wilcoxon_unit_check()
+    bessel_chk = verify_bessel_accuracy()
+    pillar_chk = verify_all_pillar_invariants()
+
+    disjoint = run_disjointness_audit()
+    _require(bool(disjoint["clean"]), f"Seed disjointness & AST audit failed before locking: {disjoint}")
+    disjoint_path = _PKG_DIR / "artifacts" / "seed_disjointness.json"
+    disjoint_path.parent.mkdir(parents=True, exist_ok=True)
+    disjoint_path.write_text(json.dumps(disjoint, indent=2) + "\n", encoding="utf-8")
+
+    code_hashes: dict[str, str] = {}
+    for rel in LOCKED_CODE_FILES:
+        p = _PKG_DIR / rel
+        _require(p.is_file(), f"Missing required file for PREREG_LOCK: {rel}")
+        code_hashes[rel] = _sha256_file(p)
+
+    dev_hashes: dict[str, str] = {}
+    for rel in LOCKED_DEV_ARTIFACTS:
+        p = _PKG_DIR / rel
+        _require(p.is_file(), f"Missing required dev artifact for PREREG_LOCK: {rel}")
+        dev_hashes[rel] = _sha256_file(p)
+
+    lock_obj: dict[str, Any] = {
+        "study_id": "d421_complete_rat_maze_organism",
+        "schema_version": "d421_stage5b_prereg_v1",
+        "locked_at_utc": _utc_now_iso(),
+        "sys_flags_optimize": int(sys.flags.optimize),
+        "fresh_files_present_at_lock": fresh_present,
+        "libraries": {
+            "python": platform.python_version(),
+            "numpy": str(np.__version__),
+            "scipy": str(scipy.__version__),
+            "numba": str(numba.__version__),
+            "platform": platform.platform(),
+        },
+        "dev_seeds": list(DEV_SEEDS),
+        "fresh_seeds": list(FRESH_SEEDS),
+        "n_fresh_seeds": len(FRESH_SEEDS),
+        "dp_wilcoxon_unit_check": dp_chk,
+        "bessel_accuracy_check": bessel_chk,
+        "pillar_invariants_check": pillar_chk,
+        "hyperparams": {
+            "organism_cfg": dataclasses.asdict(D421Config()),
+            "world_cfg_default": dataclasses.asdict(D421WorldConfig()),
+        },
+        "primary_family_holm_m6": {
+            "alpha": 0.05,
+            "test": "exact_two_sided_2pow20_dp_wilcoxon_signed_rank_round12_zero_dropped_unrounded_to_holm",
+            "secondary_tests": [
+                "exact_two_sided_binomial_sign_test",
+                "exact_two_sided_sign_flip_perm_2pow20",
+                "student_t_ci95_df19",
+                "bootstrap_percentile_ci95_B20000_seed20261129",
+                "leave_one_seed_out_loo",
+            ],
+            "contrasts": [c[0] for c in PRIMARY_CONTRASTS],
+        },
+        "deterministic_invariant_gates": {
+            "zero_bare_asserts": 0,
+            "pure_physics_ast_clean": True,
+            "zero_gps_egocentric_obs_and_sanitized_cons_every_tick": True,
+            "wall_crossings_total": 0,
+            "diffusion_lyapunov_violations": 0,
+            "ep_unconverged_count": 0,
+            "bessel_max_abs_err": 1e-14,
+            "ep_gradcheck_min_cos_beta001": 0.9999999,
+            "ep_gradcheck_o_beta2_range": [3.6, 4.4],
+            "max_hermiticity_err": 0.0,
+            "pillar_invariants_passed": True,
+            "intact_chiral_current_min_gt_zero": True,
+            "think_and_act_both_active": True,
+            "py_vs_pyo_bit_exact": True,
+        },
+        "locked_code_sha256": code_hashes,
+        "locked_dev_artifacts_sha256": dev_hashes,
+    }
+    lock_path.write_text(json.dumps(lock_obj, indent=2) + "\n", encoding="utf-8")
+    return lock_obj
+
+
+def verify_prereg_lock() -> dict[str, Any]:
+    lock_path = _PKG_DIR / "PREREG_LOCK.json"
+    _require(lock_path.is_file(), f"Missing PREREG_LOCK.json at {lock_path}")
+    lock_sha256 = _sha256_file(lock_path)
+    lock_data = json.loads(lock_path.read_text(encoding="utf-8"))
+    for section in ("locked_code_sha256", "locked_dev_artifacts_sha256"):
+        for rel, exp_hash in lock_data[section].items():
+            p = _PKG_DIR / rel
+            _require(p.is_file(), f"Locked file missing: {rel}")
+            act_hash = _sha256_file(p)
+            _require(act_hash == exp_hash, f"SHA-256 mismatch for {rel}: expected {exp_hash}, got {act_hash}")
+    return {"lock_sha256": lock_sha256, "lock_data": lock_data}
+
+
+def run_cohort(seeds: list[int], workers: int, out_path: Path, *, cohort_name: str) -> dict[str, Any]:
+    _require(1 <= workers <= 6, f"CPU cap violated: workers must be in [1, 6], got {workers}")
+    t0 = time.perf_counter()
+
+    # Warm Numba JIT cache deterministically in main process before spawning worker pool
+    _ = verify_bessel_accuracy()
+    _ = verify_all_pillar_invariants()
+    from d421_engine import CompleteRatMazeOrganism
+    from d421_world import RatMazeWorld, sanitize_consequence
+    _warm_w = RatMazeWorld(42101, D421WorldConfig(preset="rat_labyrinth_6x6"))
+    _warm_o = CompleteRatMazeOrganism(42101, D421Config(n_sheets=1))
+    _warm_o.M_bank[0, 0, 28, 28] = 0.8
+    _warm_o.body_C[16, 32] = 0.1
+    _warm_o.body_C[32, 16] = 0.1
+    _warm_o._v_banks_dirty = True
+    for _ in range(3):
+        _wd = _warm_o.step(_warm_w.observe())
+        _warm_o.observe_consequence(sanitize_consequence(_warm_w.apply_action(_wd)))
+    del _warm_w, _warm_o
+
+    tasks = [(int(s), idx == 0) for idx, s in enumerate(seeds)]
+    if workers == 1 or len(tasks) == 1:
+        per_seed = [_worker_eval(t) for t in tasks]
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as ex:
+            per_seed = list(ex.map(_worker_eval, tasks))
+
+    per_seed.sort(key=lambda r: int(r["seed"]))
+    primary_summary, secondary_summary = _summarize_cohort(per_seed)
+
+    rung_verdicts: dict[str, str] = {}
+    all_confirmed = True
+    for cname, rung, _ in PRIMARY_CONTRASTS:
+        if cname in primary_summary:
+            st = primary_summary[cname]
+            sig = bool(st["holm"]["significant_at_0_05"]) and bool(st["direction_matched"])
+            rung_verdicts[rung] = "CONFIRMED" if sig else "NOT_CONFIRMED"
+            if not sig:
+                all_confirmed = False
+        else:
+            rung_verdicts[rung] = "NOT_EVALUATED"
+            all_confirmed = False
+
+    unique_steps_total = sum(int(r["invariants"]["unique_steps_total"]) for r in per_seed)
+    zero_gps_all_ok = all(bool(r["invariants"]["zero_gps_obs_all_ok"]) for r in per_seed)
+    obs_checks_total = sum(int(r["invariants"]["zero_gps_obs_checks_passed"]) for r in per_seed)
+    cons_checks_total = sum(int(r["invariants"]["sanitized_cons_checks_passed"]) for r in per_seed)
+    wall_cross_total = sum(int(r["invariants"]["wall_crossings_total"]) for r in per_seed)
+    ticks_ver_total = sum(int(r["invariants"]["ticks_verified_zero_crossings"]) for r in per_seed)
+    legs_ver_total = sum(int(r["invariants"]["legs_verified_zero_crossings"]) for r in per_seed)
+    lyap_total_viol = sum(int(r["invariants"]["lyapunov_violations"]) for r in per_seed)
+    lyap_total_sub = sum(int(r["invariants"]["lyapunov_substeps_checked"]) for r in per_seed)
+    max_ep_res_all = max(float(r["invariants"]["max_ep_relax_res"]) for r in per_seed)
+    ep_unconv_all = sum(int(r["invariants"]["ep_unconverged_count"]) for r in per_seed)
+    max_ep_k_all = max(float(r["invariants"]["max_ep_kappa"]) for r in per_seed)
+    max_herm_all = max(float(r["invariants"]["max_hermiticity_err"]) for r in per_seed)
+    think_act_all_ok = all(bool(r["invariants"]["think_and_act_both_active"]) for r in per_seed)
+    min_chiral_all = min(float(r["invariants"]["intact_min_chiral_current"]) for r in per_seed)
+    ep_gc0 = per_seed[0]["ep_gradcheck"]
+    bessel0 = per_seed[0]["bessel_check"]
+    pillar0 = per_seed[0]["pillar_invariants"]
+
+    overall_pass = bool(
+        all_confirmed
+        and zero_gps_all_ok
+        and wall_cross_total == 0
+        and lyap_total_viol == 0
+        and ep_unconv_all == 0
+        and max_herm_all <= 1e-12
+        and min_chiral_all > 0.0
+        and think_act_all_ok
+        and (ep_gc0 is not None and bool(ep_gc0["passed"]))
+        and (bessel0 is not None and bool(bessel0["passed"]))
+        and (pillar0 is not None and bool(pillar0["passed"]))
+    )
+
+    elapsed = round(time.perf_counter() - t0, 3)
+    out = {
+        "study_id": "d421_complete_rat_maze_organism",
+        "cohort": cohort_name,
+        "timestamp_utc": _utc_now_iso(),
+        "duration_s": elapsed,
+        "workers": int(workers),
+        "seeds": [int(s) for s in seeds],
+        "n_seeds": len(seeds),
+        "unique_steps_total": unique_steps_total,
+        "zero_gps_obs_all_ok": zero_gps_all_ok,
+        "zero_gps_obs_checks_total": obs_checks_total,
+        "sanitized_cons_checks_total": cons_checks_total,
+        "wall_crossings_total": wall_cross_total,
+        "ticks_verified_zero_crossings_total": ticks_ver_total,
+        "legs_verified_zero_crossings_total": legs_ver_total,
+        "lyapunov_total_violations": lyap_total_viol,
+        "lyapunov_total_substeps_checked": lyap_total_sub,
+        "max_ep_relax_res_all": float(f"{max_ep_res_all:.3e}"),
+        "ep_unconverged_count_total": ep_unconv_all,
+        "max_ep_kappa_all": round(float(max_ep_k_all), 5),
+        "max_hermiticity_err_all": float(f"{max_herm_all:.3e}"),
+        "intact_min_chiral_current_all": round(float(min_chiral_all), 6),
+        "think_and_act_both_active_all": think_act_all_ok,
+        "bessel_check_seed0": bessel0,
+        "ep_gradcheck_seed0": ep_gc0,
+        "pillar_invariants_seed0": pillar0,
+        "rung_verdicts": rung_verdicts,
+        "overall_pass": overall_pass,
+        "primary_summary": primary_summary,
+        "secondary_summary": secondary_summary,
+        "per_seed": per_seed,
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    return out
+
+
+def verify_py_vs_pyo(
+    seed: int,
+    pooled_seed0: dict[str, Any] | None = None,
+    *,
+    out_rel: str = "artifacts/py_pyo_parity.json",
+) -> dict[str, Any]:
+    """Verify bit-exact `python3` vs `python3 -O` parity on a given seed."""
+    script = str(Path(__file__).resolve())
+    env = dict(os.environ)
+    env.update(THREAD_ENV_PIN)
+    env["NUMBA_CACHE_DIR"] = str(_CACHE_DIR)
+
+    p_py = _PKG_DIR / "artifacts" / "_probe_py.json"
+    p_pyo = _PKG_DIR / "artifacts" / "_probe_pyo.json"
+    cmd_py = [sys.executable, script, "--single-seed", str(seed), "--out", str(p_py)]
+    cmd_pyo = [sys.executable, "-O", script, "--single-seed", str(seed), "--out", str(p_pyo)]
+
+    r1 = subprocess.run(cmd_py, env=env, capture_output=True, text=True, check=False)
+    _require(r1.returncode == 0, f"python3 parity probe failed: {r1.stderr}")
+    r2 = subprocess.run(cmd_pyo, env=env, capture_output=True, text=True, check=False)
+    _require(r2.returncode == 0, f"python3 -O parity probe failed: {r2.stderr}")
+
+    d_py = _strip_wall_clock_fields(json.loads(p_py.read_text(encoding="utf-8")))
+    d_pyo = _strip_wall_clock_fields(json.loads(p_pyo.read_text(encoding="utf-8")))
+    s_py = json.dumps(d_py, sort_keys=True, separators=(",", ":"))
+    s_pyo = json.dumps(d_pyo, sort_keys=True, separators=(",", ":"))
+    h_py = hashlib.sha256(s_py.encode("utf-8")).hexdigest()
+    h_pyo = hashlib.sha256(s_pyo.encode("utf-8")).hexdigest()
+    identical = (s_py == s_pyo)
+
+    pooled_match: bool | None = None
+    if pooled_seed0 is not None:
+        s_pool = json.dumps(_strip_wall_clock_fields(pooled_seed0), sort_keys=True, separators=(",", ":"))
+        pooled_match = (s_pool == s_py)
+
+    p_py.unlink(missing_ok=True)
+    p_pyo.unlink(missing_ok=True)
+
+    receipt = {
+        "timestamp_utc": _utc_now_iso(),
+        "seed": int(seed),
+        "identical": bool(identical),
+        "sha256_py": h_py,
+        "sha256_pyo": h_pyo,
+        "pooled_vs_parity_seed0_exact": pooled_match,
+    }
+    out_p = _PKG_DIR / out_rel
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    out_p.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    _require(identical, f"py != pyO parity failure on seed {seed}")
+    if pooled_match is not None:
+        _require(pooled_match, f"Pooled seed {seed} differed from single-seed probe!")
+    return receipt
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Stage 5B (`d421_complete_rat_maze_organism`) runner & preregistration locker.")
+    parser.add_argument("--dev", action="store_true", help="Run dev seeds [42101, 42102, 42103] + seed disjointness audit.")
+    parser.add_argument("--verify-py-pyo-dev", action="store_true", help="Run bit-exact python3 vs python3 -O parity on dev seed 42101.")
+    parser.add_argument("--write-lock", "--lock", dest="write_lock", action="store_true", help="Write cryptographic PREREG_LOCK.json before fresh run.")
+    parser.add_argument("--workers", type=int, default=6, help="Local worker count (strictly capped <= 6).")
+    parser.add_argument("--verify-py-pyo", action="store_true", help="Run bit-exact python3 vs python3 -O parity check on fresh seed 42111.")
+    parser.add_argument("--single-seed", type=int, default=None, help="Internal helper: run one seed (guards fresh seeds behind verified PREREG_LOCK!).")
+    parser.add_argument("--out", type=str, default=None, help="Output path for --single-seed.")
+    args = parser.parse_args(argv)
+
+    if args.single_seed is not None:
+        _require(args.out is not None, "--out required with --single-seed")
+        s_val = int(args.single_seed)
+        if s_val in set(FRESH_SEEDS):
+            verify_prereg_lock()
+        rec = evaluate_single_seed(s_val, D421Config(), run_unit_checks=True)
+        out_p = Path(args.out)
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+        return 0
+
+    if args.dev:
+        disjoint = run_disjointness_audit()
+        disjoint_path = _PKG_DIR / "artifacts" / "seed_disjointness.json"
+        disjoint_path.parent.mkdir(parents=True, exist_ok=True)
+        disjoint_path.write_text(json.dumps(disjoint, indent=2) + "\n", encoding="utf-8")
+        _require(bool(disjoint["clean"]), f"Disjointness/AST audit failed on --dev: {disjoint}")
+        res = run_cohort(DEV_SEEDS, min(args.workers, len(DEV_SEEDS)), _PKG_DIR / "artifacts" / "results_dev.json", cohort_name="dev")
+        parity_dev = None
+        if args.verify_py_pyo_dev:
+            parity_dev = verify_py_vs_pyo(DEV_SEEDS[0], pooled_seed0=res["per_seed"][0], out_rel="artifacts/py_pyo_parity_dev.json")
+        print(json.dumps({
+            "cohort": "dev",
+            "duration_s": res["duration_s"],
+            "unique_steps_total": res["unique_steps_total"],
+            "zero_gps_obs_all_ok": res["zero_gps_obs_all_ok"],
+            "zero_gps_obs_checks_total": res["zero_gps_obs_checks_total"],
+            "sanitized_cons_checks_total": res["sanitized_cons_checks_total"],
+            "wall_crossings_total": res["wall_crossings_total"],
+            "ticks_verified_zero_crossings_total": res["ticks_verified_zero_crossings_total"],
+            "legs_verified_zero_crossings_total": res["legs_verified_zero_crossings_total"],
+            "lyapunov_total_violations": res["lyapunov_total_violations"],
+            "lyapunov_total_substeps_checked": res["lyapunov_total_substeps_checked"],
+            "max_ep_relax_res_all": res["max_ep_relax_res_all"],
+            "ep_unconverged_count_total": res["ep_unconverged_count_total"],
+            "max_hermiticity_err_all": res["max_hermiticity_err_all"],
+            "intact_min_chiral_current_all": res["intact_min_chiral_current_all"],
+            "think_and_act_both_active_all": res["think_and_act_both_active_all"],
+            "bessel_passed": res["bessel_check_seed0"]["passed"],
+            "ep_gradcheck_passed": res["ep_gradcheck_seed0"]["passed"],
+            "pillar_invariants_passed": res["pillar_invariants_seed0"]["passed"],
+            "py_pyo_dev_identical": parity_dev["identical"] if parity_dev else None,
+            "contrasts_mean": {k: v["mean_diff"] for k, v in res["primary_summary"].items()},
+            "contrasts_wins": {k: f"{v['wins']}/{v['ties']}/{v['losses']}" for k, v in res["primary_summary"].items()},
+            "secondary_mean": {k: v["mean_diff"] for k, v in res["secondary_summary"].items()},
+        }, indent=2))
+        return 0
+
+    if args.write_lock:
+        lock_obj = write_prereg_lock()
+        lock_sha = _sha256_file(_PKG_DIR / "PREREG_LOCK.json")
+        print(json.dumps({
+            "prereg_lock_sha256": lock_sha,
+            "locked_at_utc": lock_obj["locked_at_utc"],
+            "fresh_files_present_at_lock": lock_obj["fresh_files_present_at_lock"],
+            "n_locked_code": len(lock_obj["locked_code_sha256"]),
+            "n_locked_dev": len(lock_obj["locked_dev_artifacts_sha256"]),
+            "bessel_passed": lock_obj["bessel_accuracy_check"]["passed"],
+            "pillar_invariants_passed": lock_obj["pillar_invariants_check"]["passed"],
+            "dp_wilcoxon_verified": lock_obj["dp_wilcoxon_unit_check"]["verified"],
+        }, indent=2))
+        return 0
+
+    # Confirmatory fresh run (requires verified PREREG_LOCK.json!)
+    lock_info = verify_prereg_lock()
+    n_asserts = _count_bare_asserts()
+    _require(n_asserts == 0, f"Detected {n_asserts} bare assert statements")
+    disjoint = run_disjointness_audit()
+    _require(bool(disjoint["clean"]), f"Disjointness/AST audit failed: {disjoint}")
+
+    res_path = _PKG_DIR / "results_d421.json"
+    res = run_cohort(FRESH_SEEDS, args.workers, res_path, cohort_name="fresh_confirmatory")
+    parity = None
+    if args.verify_py_pyo:
+        parity = verify_py_vs_pyo(FRESH_SEEDS[0], pooled_seed0=res["per_seed"][0], out_rel="artifacts/py_pyo_parity.json")
+        res["py_pyo_parity"] = parity
+        res["prereg_lock_sha256"] = lock_info["lock_sha256"]
+        res_path.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+
+    print(json.dumps({
+        "cohort": "fresh_confirmatory",
+        "duration_s": res["duration_s"],
+        "overall_pass": res["overall_pass"],
+        "rung_verdicts": res["rung_verdicts"],
+        "wall_crossings_total": res["wall_crossings_total"],
+        "lyapunov_total_violations": res["lyapunov_total_violations"],
+        "ep_unconverged_count_total": res["ep_unconverged_count_total"],
+        "py_pyo_identical": parity["identical"] if parity else None,
+    }, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

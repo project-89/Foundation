@@ -1,0 +1,351 @@
+{
+  "note": "Post-hoc exploratory diagnostic ONLY; does not alter preregistered PARTIAL (SG4 FAIL) verdict.",
+  "seed371_ep_probe_diagnosis": {
+    "seed": 371,
+    "last_phase1_pair": [
+      2,
+      4
+    ],
+    "probed_cue_index_in_locked_runner": 3,
+    "onset_state_before_probe": [
+      2.967002188287088,
+      1.5386800590870793e-28
+    ],
+    "refrac_before_probe": [
+      0.003228395956100983,
+      -0.11735979547440503
+    ],
+    "training_ep_max_onset_inh": 0.0,
+    "training_ep_max_refrac_inh": 0.0,
+    "mismatched_cue3_decomposition": {
+      "all_active": {
+        "max_gate": 0.0,
+        "max_refrac_inh": 0.0,
+        "max_onset_inh": 0.1878271131255709,
+        "grad_l2_norm": 5.876576852624645
+      },
+      "onset_frozen_only": {
+        "max_gate": 0.0,
+        "max_refrac_inh": 0.0,
+        "max_onset_inh": 0.0,
+        "grad_l2_norm": 5.87654926944549
+      },
+      "refrac_frozen_only": {
+        "max_gate": 0.0,
+        "max_refrac_inh": 0.0,
+        "max_onset_inh": 0.1878271131255709,
+        "grad_l2_norm": 5.876576852624645
+      },
+      "all_frozen": {
+        "max_gate": 0.0,
+        "max_refrac_inh": 0.0,
+        "max_onset_inh": 0.0,
+        "grad_l2_norm": 5.87654926944549
+      }
+    },
+    "rel_err_all_active_vs_all_frozen": 6.495473854473742e-06,
+    "rel_err_onset_frozen_vs_all_frozen": 0.0,
+    "matched_cue4_max_onset_inh": 0.0,
+    "matched_cue4_rel_err_active_vs_frozen": 0.0
+  },
+  "m7_phase1_probe_mismatch_scan": {
+    "n_seeds_total": 20,
+    "n_mismatched_last_pair_2_4": 11,
+    "mismatched_seeds": [
+      361,
+      363,
+      365,
+      367,
+      368,
+      369,
+      371,
+      375,
+      376,
+      378,
+      380
+    ],
+    "n_mismatched_that_failed_ep_zero": 1,
+    "failing_seeds": [
+      371
+    ],
+    "per_seed_last_pair": {
+      "361": [
+        2,
+        4
+      ],
+      "362": [
+        2,
+        3
+      ],
+      "363": [
+        2,
+        4
+      ],
+      "364": [
+        2,
+        3
+      ],
+      "365": [
+        2,
+        4
+      ],
+      "366": [
+        2,
+        3
+      ],
+      "367": [
+        2,
+        4
+      ],
+      "368": [
+        2,
+        4
+      ],
+      "369": [
+        2,
+        4
+      ],
+      "370": [
+        2,
+        3
+      ],
+      "371": [
+        2,
+        4
+      ],
+      "372": [
+        2,
+        3
+      ],
+      "373": [
+        2,
+        3
+      ],
+      "374": [
+        2,
+        3
+      ],
+      "375": [
+        2,
+        4
+      ],
+      "376": [
+        2,
+        4
+      ],
+      "377": [
+        2,
+        3
+      ],
+      "378": [
+        2,
+        4
+      ],
+      "379": [
+        2,
+        3
+      ],
+      "380": [
+        2,
+        4
+      ]
+    }
+  },
+  "m1_shuffled_agreement_exploratory": {
+    "mean_agree_count": 12.3,
+    "mean_agree_frac": 0.5125000000000001,
+    "pearson_r_agree_vs_shuf_acc": 0.613268,
+    "spearman_rho_agree_vs_shuf_acc": 0.638187,
+    "spearman_p_two_sided": 0.002463,
+    "per_seed": [
+      {
+        "seed": 361,
+        "agree_count_of_24": 12,
+        "agree_frac": 0.5,
+        "net_aligned_episodes": 0,
+        "shuffled_joint_acc": 0.0,
+        "selfgated_joint_acc": 0.8333333333333334
+      },
+      {
+        "seed": 362,
+        "agree_count_of_24": 14,
+        "agree_frac": 0.583333,
+        "net_aligned_episodes": 4,
+        "shuffled_joint_acc": 0.9166666666666666,
+        "selfgated_joint_acc": 0.8333333333333334
+      },
+      {
+        "seed": 363,
+        "agree_count_of_24": 12,
+        "agree_frac": 0.5,
+        "net_aligned_episodes": 0,
+        "shuffled_joint_acc": 0.5,
+        "selfgated_joint_acc": 0.5
+      },
+      {
+        "seed": 364,
+        "agree_count_of_24": 14,
+        "agree_frac": 0.583333,
+        "net_aligned_episodes": 4,
+        "shuffled_joint_acc": 0.8333333333333334,
+        "selfgated_joint_acc": 0.6666666666666666
+      },
+      {
+        "seed": 365,
+        "agree_count_of_24": 10,
+        "agree_frac": 0.416667,
+        "net_aligned_episodes": -4,
+        "shuffled_joint_acc": 0.4166666666666667,
+        "selfgated_joint_acc": 0.9166666666666666
+      },
+      {
+        "seed": 366,
+        "agree_count_of_24": 14,
+        "agree_frac": 0.583333,
+        "net_aligned_episodes": 4,
+        "shuffled_joint_acc": 0.6666666666666666,
+        "selfgated_joint_acc": 0.75
+      },
+      {
+        "seed": 367,
+        "agree_count_of_24": 12,
+        "agree_frac": 0.5,
+        "net_aligned_episodes": 0,
+        "shuffled_joint_acc": 0.5833333333333334,
+        "selfgated_joint_acc": 1.0
+      },
+      {
+        "seed": 368,
+        "agree_count_of_24": 8,
+        "agree_frac": 0.333333,
+        "net_aligned_episodes": -8,
+        "shuffled_joint_acc": 0.08333333333333333,
+        "selfgated_joint_acc": 0.8333333333333334
+      },
+      {
+        "seed": 369,
+        "agree_count_of_24": 12,
+        "agree_frac": 0.5,
+        "net_aligned_episodes": 0,
+        "shuffled_joint_acc": 0.9166666666666666,
+        "selfgated_joint_acc": 0.9166666666666666
+      },
+      {
+        "seed": 370,
+        "agree_count_of_24": 14,
+        "agree_frac": 0.583333,
+        "net_aligned_episodes": 4,
+        "shuffled_joint_acc": 0.8333333333333334,
+        "selfgated_joint_acc": 0.8333333333333334
+      },
+      {
+        "seed": 371,
+        "agree_count_of_24": 14,
+        "agree_frac": 0.583333,
+        "net_aligned_episodes": 4,
+        "shuffled_joint_acc": 0.9166666666666666,
+        "selfgated_joint_acc": 0.9166666666666666
+      },
+      {
+        "seed": 372,
+        "agree_count_of_24": 16,
+        "agree_frac": 0.666667,
+        "net_aligned_episodes": 8,
+        "shuffled_joint_acc": 0.9166666666666666,
+        "selfgated_joint_acc": 0.9166666666666666
+      },
+      {
+        "seed": 373,
+        "agree_count_of_24": 10,
+        "agree_frac": 0.416667,
+        "net_aligned_episodes": -4,
+        "shuffled_joint_acc": 0.5,
+        "selfgated_joint_acc": 0.8333333333333334
+      },
+      {
+        "seed": 374,
+        "agree_count_of_24": 12,
+        "agree_frac": 0.5,
+        "net_aligned_episodes": 0,
+        "shuffled_joint_acc": 0.0,
+        "selfgated_joint_acc": 0.6666666666666666
+      },
+      {
+        "seed": 375,
+        "agree_count_of_24": 14,
+        "agree_frac": 0.583333,
+        "net_aligned_episodes": 4,
+        "shuffled_joint_acc": 0.6666666666666666,
+        "selfgated_joint_acc": 0.6666666666666666
+      },
+      {
+        "seed": 376,
+        "agree_count_of_24": 10,
+        "agree_frac": 0.416667,
+        "net_aligned_episodes": -4,
+        "shuffled_joint_acc": 0.4166666666666667,
+        "selfgated_joint_acc": 0.8333333333333334
+      },
+      {
+        "seed": 377,
+        "agree_count_of_24": 12,
+        "agree_frac": 0.5,
+        "net_aligned_episodes": 0,
+        "shuffled_joint_acc": 0.3333333333333333,
+        "selfgated_joint_acc": 0.75
+      },
+      {
+        "seed": 378,
+        "agree_count_of_24": 10,
+        "agree_frac": 0.416667,
+        "net_aligned_episodes": -4,
+        "shuffled_joint_acc": 0.8333333333333334,
+        "selfgated_joint_acc": 0.9166666666666666
+      },
+      {
+        "seed": 379,
+        "agree_count_of_24": 16,
+        "agree_frac": 0.666667,
+        "net_aligned_episodes": 8,
+        "shuffled_joint_acc": 0.8333333333333334,
+        "selfgated_joint_acc": 0.75
+      },
+      {
+        "seed": 380,
+        "agree_count_of_24": 10,
+        "agree_frac": 0.416667,
+        "net_aligned_episodes": -4,
+        "shuffled_joint_acc": 0.3333333333333333,
+        "selfgated_joint_acc": 0.75
+      }
+    ]
+  },
+  "m2_m6_extra_diagnostics": {
+    "lit_threshold": 0.5533520000000001,
+    "onset_race_peak_t2_mean": 16.3673,
+    "onset_race_peak_t2_max": 16.7866,
+    "onset_race_peak_sg23_mean": 16.4688,
+    "onset_race_peak_sg23_max": 16.6381,
+    "max_fast_pow_at_outcome_sg": 1.7387,
+    "max_fast_pow_at_outcome_noelig": 1.7387,
+    "mid_wc_reset_eq_noelig_count": 16,
+    "mid_wc_reset_eq_noelig_seeds": [
+      361,
+      362,
+      363,
+      364,
+      366,
+      367,
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      375,
+      376,
+      379,
+      380
+    ]
+  }
+}

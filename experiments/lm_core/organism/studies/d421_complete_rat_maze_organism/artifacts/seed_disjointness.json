@@ -1,0 +1,52 @@
+{
+  "timestamp_utc": "2026-11-29T09:16:01Z",
+  "scan_root": "/Users/parzival/workspace/foundation-frontier",
+  "dev_seeds": [
+    42101,
+    42102,
+    42103
+  ],
+  "fresh_seeds": [
+    42111,
+    42112,
+    42113,
+    42114,
+    42115,
+    42116,
+    42117,
+    42118,
+    42119,
+    42120,
+    42121,
+    42122,
+    42123,
+    42124,
+    42125,
+    42126,
+    42127,
+    42128,
+    42129,
+    42130
+  ],
+  "self_disjoint": true,
+  "n_external_json_scanned": 17927,
+  "n_external_py_scanned": 2025,
+  "external_json_overlaps": [],
+  "external_py_overlaps": [],
+  "internal_dev_json_hits": [],
+  "bare_assert_files": [],
+  "pure_physics_ast_audit": {
+    "files_scanned": [
+      "__init__.py",
+      "check_seed_disjointness.py",
+      "d421_engine.py",
+      "d421_tasks.py",
+      "d421_world.py",
+      "generate_report.py",
+      "run_d421.py"
+    ],
+    "violations": [],
+    "clean": true
+  },
+  "clean": true
+}

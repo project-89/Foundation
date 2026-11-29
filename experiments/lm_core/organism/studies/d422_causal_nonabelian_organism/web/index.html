@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darkfield Strategic Grand Rat-Maze Observatory · Stage 6 (d422)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23050a14' stroke='%2348e5ff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2334f5a8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/observatory.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <header class="top-bar">
+      <div class="top-row-main">
+        <div class="brand-cluster">
+          <div class="brand-dot" aria-hidden="true"></div>
+          <h1>Darkfield Strategic Labyrinth</h1>
+          <div class="status-pills">
+            <span class="pill pill-live" id="conn-pill">CONNECTING</span>
+            <span class="pill pill-mode" id="source-pill">LIVE · d422</span>
+            <span class="pill pill-maze" id="maze-pill">7×7 · 33w</span>
+            <span class="pill pill-sheet locked" id="sheet-pill" title="Dual-sheet 56x56 Atlas regime: S0 Door Locked vs S1 Door Open">S0 LOCKED</span>
+            <span class="pill pill-bytes" id="bytes-pill" title="Latest R3 zero-pickle serialize_to_bytes() payload">R3 BYTES: —</span>
+            <span class="pill pill-starve" id="starve-pill" hidden>STARVED</span>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="btn file-label">
+            Load .jsonl
+            <input type="file" accept=".jsonl,.ndjson" data-action="load-replay">
+          </label>
+          <input type="range" class="scrub-slider" min="0" max="0" step="1" value="0" data-action="replay-scrub" disabled>
+          <span class="replay-counter" id="replay-counter">LIVE</span>
+          <button type="button" class="btn" data-action="exit-replay">Exit Log</button>
+        </div>
+      </div>
+
+      <div class="top-row-controls">
+        <div class="ctrl-group">
+          <label class="preset-ctrl">
+            <span>Maze</span>
+            <select id="preset-select" class="select-input">
+              <option value="grand_rat_maze_7x7_gauntlet" selected>7×7 Grand Rat Gauntlet</option>
+              <option value="causal_key_door_maze">6×6 Key→Door→Goal</option>
+              <option value="periodic_patch_labyrinth">6×6 Periodic Patches</option>
+              <option value="nonabelian_probe_labyrinth">SU(2) Probe Labyrinth</option>
+              <option value="proto_language_twin_maze">6×6 Proto-Language Twin</option>
+            </select>
+          </label>
+          <button type="button" class="btn" data-cmd="new_maze" title="Generate a fresh seeded strategic labyrinth">New Maze</button>
+          <button type="button" class="btn" data-cmd="resume">Play</button>
+          <button type="button" class="btn" data-cmd="pause">Pause</button>
+          <button type="button" class="btn" data-cmd="step">Step</button>
+          <label class="speed-ctrl">
+            <span>Rate <strong id="speed-readout">1.00x</strong></span>
+            <input type="range" min="0.25" max="6" step="0.25" value="1" data-cmd="set_speed">
+          </label>
+        </div>
+
+        <div class="ctrl-group">
+          <button type="button" class="btn btn-trial" data-cmd="new_trial" title="Respawn at Start keeping dual-sheet Atlas, C_causal, Time Cells, SU(2) W_pol & EP — re-locks door!">New Trial (Keep Map)</button>
+          <button type="button" class="btn btn-bytes" data-cmd="kill_restart_bytes" title="True R3 zero-pickle serialize_to_bytes() -> destroy live instance -> from_bytes() instant rebirth!">Kill &amp; Restart (Bytes)</button>
+          <button type="button" class="btn btn-reloc" data-cmd="relocate_goal" title="Secretly relocate hidden Golden Goal to opposite walled wing">Relocate Goal</button>
+          <button type="button" class="btn btn-door" data-cmd="toggle_door" id="btn-toggle-door" title="Toggle / Relock Door chamber barrier (S0 Locked <-> S1 Open)">Toggle Door</button>
+          <button type="button" class="btn btn-flip" data-cmd="flip_polarity" title="Live Green Nutrient <-> Red Toxin metabolic polarity inversion">Flip Polarity</button>
+          <button type="button" class="btn btn-mouth" data-cmd="broadcast_mouth" title="Capture live 64-byte 4-channel phase-coded MOUTH wave & inspect phasors">Broadcast MOUTH</button>
+          <button type="button" class="btn btn-respawn" id="btn-auto-respawn" aria-pressed="true" title="Automatically respawn at Start keeping memory after Goal capture or starvation">Auto-Respawn</button>
+          <button type="button" class="btn btn-reset" data-cmd="reset" title="Wipe mind completely back to blank-slate Life #1">Wipe Mind</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dual-stage">
+      <section class="stage-panel" aria-label="Darkfield Particle-Life Strategic Labyrinth Dish">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="dot dot-petri"></span>
+            <h2>Darkfield Strategic Labyrinth</h2>
+          </div>
+          <div class="panel-meta">
+            <button type="button" class="btn btn-head" id="btn-head-map" aria-pressed="true" title="Toggle dual-sheet 'Inside Head' 56x56 Atlas (S0 Locked vs S1 Open, scars, C_causal, food/toxin, surprise)">Inside Head 56²</button>
+            <button type="button" class="btn btn-toggle" id="btn-starvation" aria-pressed="true" title="Toggle real metabolic starvation">Starvation</button>
+            <button type="button" class="btn" id="btn-follow-zoom" title="Zoom 3.2x and follow amoeba">Follow Amoeba</button>
+            <button type="button" class="btn" id="btn-reset-cam" title="Reset camera to 1.0x">1.0x</button>
+            <span class="hud-badge" id="dish-mode-badge">THINK / DIFFRACT</span>
+            <span class="hud-metric">Viab <strong id="hud-viability">1.65</strong></span>
+            <span class="hud-metric">Cap <strong id="hud-captures">0/0</strong></span>
+          </div>
+        </div>
+        <div class="petri-stage-wrap" id="petri-wrap">
+          <canvas id="petri-canvas" aria-label="WebGL2 Darkfield Strategic Rat-Maze Microscopy"></canvas>
+          <div class="microscope-hud" id="microscope-hud">1.0x · pop=12240 · S0:LOCKED · head56=ON · walls=33 · t=0</div>
+          <div class="head-legend" id="head-legend">
+            <span><i class="lg-dot lg-scar"></i>Scars</span>
+            <span><i class="lg-dot lg-causal"></i>Key/C<sub>c</sub></span>
+            <span><i class="lg-dot lg-door"></i>Door</span>
+            <span><i class="lg-dot lg-pos"></i>Food</span>
+            <span><i class="lg-dot lg-neg"></i>Toxin</span>
+            <span><i class="lg-dot lg-dep"></i>Surp</span>
+            <span><i class="lg-dot lg-ghost"></i>SLAM</span>
+          </div>
+          <div class="microscope-hint" id="microscope-hint">Tool: Move Goal · Click dish to relocate Golden Goal · Scroll: Zoom · Right-Drag: Pan</div>
+        </div>
+      </section>
+
+      <section class="stage-panel" aria-label="3D Coupled-Oscillator Brain and Stage 6 Strategic Instruments">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="dot dot-brain"></span>
+            <h2>3D Oscillator Brain &amp; Stage 6 Organs</h2>
+          </div>
+          <div class="panel-meta">
+            <span class="hud-badge" id="constellation-badge">CONSTELLATION: MEMORY</span>
+            <span class="hud-metric">Nodes <strong id="hud-node-count">144</strong></span>
+            <span class="hud-metric">Edges <strong id="hud-edge-count">0</strong></span>
+          </div>
+        </div>
+
+        <div class="instruments-deck" aria-label="Stage 6 Strategic Pure-Physics Instruments">
+          <!-- Row 1: Organ 2 Time Cells, Organ 3 SU(2) Spinor & q-hat, Organ 4 MOUTH/EAR 64B -->
+          <div class="inst-row inst-row-1">
+            <!-- 8-Band BellTransport Time-Cell Equalizer (rho = 2.0) + Patch Maturity Bars -->
+            <div class="inst-card inst-timecells">
+              <div class="inst-head">
+                <span class="inst-label">TIME CELLS (ρ=2.0)</span>
+                <span class="inst-val" id="hud-tc-stat">H:0 P:0</span>
+              </div>
+              <div class="tc-bars" id="tc-bars">
+                <div class="tc-col"><div class="tc-track"><div class="tc-fill" id="tc-fill-0"></div><div class="tc-cmp" id="tc-cmp-0"></div></div><span>3</span></div>
+                <div class="tc-col"><div class="tc-track"><div class="tc-fill" id="tc-fill-1"></div><div class="tc-cmp" id="tc-cmp-1"></div></div><span>6</span></div>
+                <div class="tc-col"><div class="tc-track"><div class="tc-fill" id="tc-fill-2"></div><div class="tc-cmp" id="tc-cmp-2"></div></div><span>12</span></div>
+                <div class="tc-col"><div class="tc-track"><div class="tc-fill" id="tc-fill-3"></div><div class="tc-cmp" id="tc-cmp-3"></div></div><span>24</span></div>
+                <div class="tc-col"><div class="tc-track"><div class="tc-fill" id="tc-fill-4"></div><div class="tc-cmp" id="tc-cmp-4"></div></div><span>48</span></div>
+                <div class="tc-col"><div class="tc-track"><div class="tc-fill" id="tc-fill-5"></div><div class="tc-cmp" id="tc-cmp-5"></div></div><span>96</span></div>
+                <div class="tc-col"><div class="tc-track"><div class="tc-fill" id="tc-fill-6"></div><div class="tc-cmp" id="tc-cmp-6"></div></div><span>192</span></div>
+                <div class="tc-col"><div class="tc-track"><div class="tc-fill" id="tc-fill-7"></div><div class="tc-cmp" id="tc-cmp-7"></div></div><span>384</span></div>
+              </div>
+              <div class="patch-mini-row">
+                <div class="patch-mini">
+                  <span class="pm-lbl" id="lbl-patch-0">PA</span>
+                  <div class="m-track"><div class="m-fill m-patch" id="bar-patch-0"></div></div>
+                  <strong class="pm-val" id="val-patch-0">—</strong>
+                </div>
+                <div class="patch-mini">
+                  <span class="pm-lbl" id="lbl-patch-1">PB</span>
+                  <div class="m-track"><div class="m-fill m-patch" id="bar-patch-1"></div></div>
+                  <strong class="pm-val" id="val-patch-1">—</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live SU(2) Spinor Bloch Vector & Active-Questioning q-hat Gauge -->
+            <div class="inst-card inst-spinor" id="card-spinor">
+              <div class="inst-head">
+                <span class="inst-label">SU(2) SPINOR · q̂</span>
+                <span class="mode-badge" id="spinor-mode-badge">CLEAR</span>
+              </div>
+              <div class="dial-body">
+                <canvas id="bloch-dial" width="44" height="44" aria-label="SU(2) Bloch Vector Dial"></canvas>
+                <div class="dial-meta">
+                  <div class="meta-kv"><span>⟨W⟩</span><strong id="val-upol">+0.00</strong><span class="act-pill" id="val-q-act">IDLE</span></div>
+                  <div class="meter-line">
+                    <span class="m-lbl-xs">q̂</span>
+                    <div class="m-track m-qtrack"><div class="m-fill m-qhat" id="bar-qhat"></div><div class="q-thresh-mark" title="Active-Questioning threshold q=0.45"></div></div>
+                    <strong class="m-num-xs" id="val-qhat">0.00</strong>
+                  </div>
+                  <div class="meta-sub"><span id="val-seq-lbl">α→β</span> · <strong id="val-portal-acc">0/0</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4-Channel MOUTH / EAR Phase-Coded Proto-Language Phasor Dial (64 B) -->
+            <div class="inst-card inst-proto" id="card-proto">
+              <div class="inst-head">
+                <span class="inst-label">MOUTH/EAR · 64B</span>
+                <span class="mode-badge" id="proto-badge">SILENT</span>
+              </div>
+              <div class="dial-body">
+                <canvas id="proto-dial" width="44" height="44" aria-label="4-Channel MOUTH/EAR Phasor Dial"></canvas>
+                <div class="dial-meta">
+                  <div class="meta-kv"><span>‖M‖</span><strong id="val-mnorm">0.00</strong></div>
+                  <div class="meta-kv"><span>‖E‖</span><strong id="val-enorm">0.00</strong></div>
+                  <div class="meta-sub" id="val-psrc">64B · #0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Organ 1 Causal Bridge & Surprise Gate, 8-Node Chiral Ring, EP Valences + Capital Budget -->
+          <div class="inst-row inst-row-2">
+            <!-- Causal Subgoal Bridge S0->S1 + Surprise Gate Meter -->
+            <div class="inst-card inst-causal-surp" id="card-surprise">
+              <div class="inst-head">
+                <span class="inst-label">CAUSAL · SURPRISE</span>
+                <span class="gate-badge" id="gate-flash-badge">S0 · ARMED</span>
+              </div>
+              <div class="meter-pair">
+                <div class="meter-line">
+                  <span class="m-lbl">C<sub>c</sub></span>
+                  <div class="m-track"><div class="m-fill m-causal" id="bar-causal"></div></div>
+                  <strong class="m-num" id="val-causal">0.00</strong>
+                </div>
+                <div class="meter-line">
+                  <span class="m-lbl">Surp</span>
+                  <div class="m-track"><div class="m-fill m-surp" id="bar-surp"></div></div>
+                  <strong class="m-num" id="val-surp">0.00</strong>
+                </div>
+                <div class="meter-line">
+                  <span class="m-lbl">Conf</span>
+                  <div class="m-track"><div class="m-fill m-conf" id="bar-conf"></div></div>
+                  <strong class="m-num" id="val-conf">0.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- 8-Node Chiral Ring Pacemaker Wheel -->
+            <div class="inst-card inst-chiral">
+              <div class="inst-head">
+                <span class="inst-label">CHIRAL RING</span>
+                <span class="inst-val">I<sub>χ</sub> <strong id="val-chiral">0.00</strong></span>
+              </div>
+              <div class="chiral-body">
+                <canvas id="chiral-wheel" width="40" height="40" aria-label="8-Node Chiral Ring Phase Wheel"></canvas>
+                <div class="chiral-meta">
+                  <span class="chiral-state" id="chiral-state">TWIST q=1</span>
+                  <span class="chiral-sub">min <strong id="val-chiral-min">0.00</strong></span>
+                  <span class="chiral-sub">W<sub>seq</sub> <strong id="val-wseq">0.00</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- EP 4-Bank Valences + Conserving Capital Budget (C_cap = 0.96) -->
+            <div class="inst-card inst-valences" id="card-budget">
+              <div class="inst-head">
+                <span class="inst-label">EP body_C · Σ|C|²</span>
+                <span class="inst-val" id="val-pol-flag">STD · 0%</span>
+              </div>
+              <div class="valence-chips">
+                <span class="val-chip val-goal">G <strong id="val-goal">+.00</strong></span>
+                <span class="val-chip val-nut">N <strong id="val-nut">+.00</strong></span>
+                <span class="val-chip val-tox">T <strong id="val-tox">+.00</strong></span>
+                <span class="val-chip val-key">K <strong id="val-key">0.00</strong></span>
+              </div>
+              <div class="meter-line">
+                <span class="m-lbl">Cap</span>
+                <div class="m-track"><div class="m-fill m-cap" id="bar-cap"></div></div>
+                <strong class="m-num" id="val-cap-num">0.00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="brain-stage-wrap" id="brain-stage"></div>
+      </section>
+    </main>
+
+    <footer class="bottom-dock">
+      <section class="falsifier-deck">
+        <div class="deck-group">
+          <span class="deck-label">Canvas Tool</span>
+          <div class="tool-buttons" role="radiogroup" aria-label="Canvas interaction tool">
+            <button type="button" class="btn btn-tool active" data-tool="move_goal">Move Goal</button>
+            <button type="button" class="btn btn-tool" data-tool="place_nutrient">+ Nutrient</button>
+            <button type="button" class="btn btn-tool" data-tool="place_toxin">+ Toxin</button>
+            <button type="button" class="btn btn-tool" data-tool="draw_wall">Draw Wall</button>
+            <button type="button" class="btn btn-tool" data-tool="erase_wall">Erase Wall</button>
+            <button type="button" class="btn btn-tool" data-tool="flip_colony">Flip Orb</button>
+          </div>
+        </div>
+
+        <div class="deck-group">
+          <span class="deck-label">Organs</span>
+          <div class="falsifier-buttons">
+            <button type="button" class="btn btn-good-toggle" data-cmd="set_causal_subgoal" aria-pressed="true" title="Toggle Organ 1 Coupled S0->S1 Causal Subgoal Bridge">Causal</button>
+            <button type="button" class="btn btn-good-toggle" data-cmd="set_time_cells" aria-pressed="true" title="Toggle Organ 2 8-Band BellTransport Time Cells (rho=2.0)">TimeCells</button>
+            <button type="button" class="btn btn-good-toggle" data-cmd="set_abelian_u1_twin" id="btn-su2-twin" aria-pressed="true" title="Switch Organ 3 between Non-Abelian SU(2) Spinor and Commuting Abelian U(1) Twin">SU(2)</button>
+            <button type="button" class="btn btn-toggle" data-cmd="set_portal_masked" id="btn-portal-masked" aria-pressed="false" title="Toggle Clear vs Masked stem portals in SU(2) Probe Labyrinth">Masked</button>
+            <button type="button" class="btn btn-good-toggle" data-cmd="set_mouth_enabled" aria-pressed="true" title="Toggle Organ 4 Removable MOUTH Broadcast (0.0 severing degradation)">MOUTH</button>
+            <button type="button" class="btn btn-good-toggle" data-cmd="set_ear_enabled" aria-pressed="true" title="Toggle Organ 4 Harmonic EAR Resonators">EAR</button>
+            <button type="button" class="btn btn-good-toggle" data-cmd="set_surprise_gate" aria-pressed="true" title="Toggle Continuous-ODE Surprise Gate">Surprise</button>
+            <button type="button" class="btn btn-good-toggle" data-cmd="set_chiral_pacemaker" aria-pressed="true" title="Toggle 8-Node Chiral Ring Pacemaker">Chiral</button>
+            <button type="button" class="btn btn-good-toggle" data-cmd="set_ep_enabled" aria-pressed="true" title="Toggle Blank-Slate +/-beta Boltzmann EP">±β EP</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="mind-stream-deck">
+        <div class="mind-stream-label">
+          <span>Mind Stream</span>
+          <span class="mind-stream-sub" id="stream-status-sub">STAGE 6 STRATEGIC</span>
+        </div>
+        <div class="mind-stream-list" id="mind-stream-list" role="log" aria-live="polite"></div>
+      </section>
+
+      <div class="telemetry-strip">
+        <div class="t-item"><span>Life</span><strong id="tel-life">#1</strong></div>
+        <div class="t-item"><span>Sheet</span><strong id="tel-sheet">S0 LOCK</strong></div>
+        <div class="t-item"><span>Step</span><strong id="tel-step">0</strong></div>
+        <div class="t-item"><span>SLAM Err</span><strong id="tel-slam-err">0.000</strong></div>
+        <div class="t-item"><span>C<sub>c</sub>/Surp</span><strong id="tel-causal">0.00/0.00</strong></div>
+        <div class="t-item"><span>Patch H/P</span><strong id="tel-time">0/0</strong></div>
+        <div class="t-item"><span>SU2 q̂</span><strong id="tel-su2">0.000</strong></div>
+        <div class="t-item"><span>I<sub>χ</sub>/Cap²</span><strong id="tel-chiral">0.00/0.00</strong></div>
+        <div class="t-item"><span>Inv/EP</span><strong id="tel-inv">0/0 OK</strong></div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

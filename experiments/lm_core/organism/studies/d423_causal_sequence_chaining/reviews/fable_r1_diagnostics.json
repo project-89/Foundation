@@ -1,0 +1,77 @@
+{
+  "d422_locked_causal_subgoal_gain": 34.0,
+  "d423_locked_decoupled_portal_gain": 88.0,
+  "sq3_g34_e30": {
+    "intact_mean": 4.1335,
+    "decoupled_mean": 0.5808,
+    "none_mean": 5.8866,
+    "diff_intact_vs_decoupled": 3.5528,
+    "wtl": [
+      14,
+      6,
+      0
+    ],
+    "wilcoxon_p": 0.0001220703125,
+    "detours_mean": {
+      "intact": 0.9,
+      "decoupled": 2.7,
+      "none": 0.0
+    }
+  },
+  "sq3_g34_e50": {
+    "intact_mean": 4.3701,
+    "decoupled_mean": 3.9957,
+    "none_mean": 6.2319,
+    "diff_intact_vs_decoupled": 0.3744,
+    "wtl": [
+      14,
+      4,
+      2
+    ],
+    "wilcoxon_p": 0.0323486328125,
+    "detours_mean": {
+      "intact": 0.9,
+      "decoupled": 2.1,
+      "none": 0.0
+    }
+  },
+  "sq3_g88_e50": {
+    "intact_mean": 4.3701,
+    "decoupled_mean": 3.4794,
+    "none_mean": 6.2319,
+    "diff_intact_vs_decoupled": 0.8907,
+    "wtl": [
+      14,
+      4,
+      2
+    ],
+    "wilcoxon_p": 0.023681640625,
+    "detours_mean": {
+      "intact": 0.9,
+      "decoupled": 3.0,
+      "none": 0.0
+    }
+  },
+  "sq6_deconfounded_multifloor_noportal_symrestart": {
+    "intact_mean": 5.4825,
+    "multifloor_noportal_symrestart_mean": 1.8584,
+    "diff_mean": 3.624,
+    "diff_sd": 1.8686,
+    "wtl": [
+      20,
+      0,
+      0
+    ],
+    "wilcoxon_p": 1.9073486328125e-06,
+    "num": 2,
+    "den": 1048576,
+    "intact_correct_order": 0.9833,
+    "ctrl_correct_order": 0.4333,
+    "ord_wtl": [
+      17,
+      3,
+      0
+    ],
+    "ord_wilcoxon_p": 1.52587890625e-05
+  }
+}

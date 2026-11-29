@@ -268,10 +268,13 @@ def rootFlagViolations (env : Environment) (rows : List NodeRow) : List (Name ×
       | none => some (r.decl, "decl not found")
     else none
 
+def escapeYamlDoubleQuoted (s : String) : String :=
+  ((((s.replace "\\" "\\\\").replace "\"" "\\\"").replace "\n" "\\n").replace "\r" "\\r").replace "\t" "\\t"
+
 def renderRow (r : NodeRow) : String :=
   let axStr := String.intercalate ", " (r.axioms.map toString)
-  let impStr := String.intercalate ", " (r.imports.map fun i => s!"\"{i}\"")
-  s!"  - decl: {r.decl}\n    rung: {r.rung}\n    kind: {r.kind}\n    axiom_basis: [{axStr}]\n    sorry: {r.hasSorry}\n    title: \"{r.title}\"\n    root: {r.root}\n    imports: [{impStr}]\n"
+  let impStr := String.intercalate ", " (r.imports.map fun i => s!"\"{escapeYamlDoubleQuoted i}\"")
+  s!"  - decl: {r.decl}\n    rung: {r.rung}\n    kind: {r.kind}\n    axiom_basis: [{axStr}]\n    sorry: {r.hasSorry}\n    title: \"{escapeYamlDoubleQuoted r.title}\"\n    root: {r.root}\n    imports: [{impStr}]\n"
 
 def renderYaml (rows : List NodeRow) : String :=
   let header :=

@@ -1,0 +1,70 @@
+{
+  "study_id": "d418_living_amoeba_learning",
+  "verification_pass": "round2_final_single_pass",
+  "replay_path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/studies/d418_living_amoeba_learning/artifacts/d418_learning_replay.jsonl",
+  "n_frames": 120,
+  "replay_summary": {
+    "seed": 41816,
+    "illustrative_post_unblinding_demo": true,
+    "n_frames": 120,
+    "stride_ticks": 8,
+    "move_goal_tick": 392,
+    "flip_all_green_red_tick": 512,
+    "total_sim_ticks": 952,
+    "frame0_body_c_drift": 0.0,
+    "frame0_valences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pre_flip_frame": 64,
+    "pre_flip_valences": [
+      0.03771,
+      0.08548,
+      -0.05501,
+      0.03253
+    ],
+    "final_body_c_drift": 1.8269,
+    "final_valences": [
+      0.04389,
+      -0.06088,
+      0.08007,
+      0.04986
+    ],
+    "final_energy": -6.37565,
+    "final_body_c_norm": 4.07082
+  },
+  "d414_head_adapter_sha256": "78fac3ed559af674c3bf56cc59ec51a54faa9c4585418f33bf9401873661aa9d",
+  "d414_adapter_matches_head": true,
+  "d414_schema_valid": true,
+  "d414_head_schema_valid_120_frames": true,
+  "d414_working_tree_diff_stat": ".../studies/d414_resonant_amoeba_observatory/web/css/observatory.css   | 2 ++\n .../organism/studies/d414_resonant_amoeba_observatory/web/js/app.js    | 3 ++-\n 2 files changed, 4 insertions(+), 1 deletion(-)",
+  "smoke_port": 18418,
+  "http_ok": true,
+  "ws_ok": true,
+  "ws_cmds_tested": [
+    "step",
+    "move_goal",
+    "flip_entity",
+    "flip_all_green_red",
+    "drop_distractor",
+    "set_wc_ablation",
+    "set_elig_ablation",
+    "set_manifold_mode",
+    "set_manifold_mode",
+    "reset"
+  ],
+  "n12_hardening_ok": true,
+  "n12_status_codes": {
+    "cross_site_export": 403,
+    "deep_recursion_json": 400,
+    "oversized_seed": 400,
+    "oversized_content_length": 413
+  },
+  "server_exit_code": -15,
+  "port_released": true,
+  "n_py_files_checked": 10,
+  "all_py_bare_asserts": 0,
+  "overall_observatory_ok": true
+}

@@ -1,0 +1,143 @@
+{
+  "fresh_seeds_checked": 20,
+  "total_ticks_checked": 42806,
+  "toxin_ticks_checked": 180,
+  "parity_mismatches": [],
+  "total_wall_centreline_crossings": 0,
+  "crossings_by_preset": {},
+  "toxin_crossings_by_preset": {},
+  "mz2_crossings_per_seed": {
+    "41911": 0,
+    "41912": 0,
+    "41913": 0,
+    "41914": 0,
+    "41915": 0,
+    "41916": 0,
+    "41917": 0,
+    "41918": 0,
+    "41919": 0,
+    "41920": 0,
+    "41921": 0,
+    "41922": 0,
+    "41923": 0,
+    "41924": 0,
+    "41925": 0,
+    "41926": 0,
+    "41927": 0,
+    "41928": 0,
+    "41929": 0,
+    "41930": 0
+  },
+  "crossing_events_sample": [],
+  "idle_floor_checks": {
+    "mz1_intact_vs_idle_0_55": {
+      "n_seeds": 20,
+      "expected_direction": "positive",
+      "direction_matched": true,
+      "mean_diff": 0.45125,
+      "sd_diff_ddof1": 0.167652,
+      "student_t_ci95_low": 0.372787,
+      "student_t_ci95_high": 0.529713,
+      "bootstrap_ci95_low": 0.378849,
+      "bootstrap_ci95_high": 0.522027,
+      "median_diff": 0.48775,
+      "min_diff": 0.1815,
+      "max_diff": 0.6705,
+      "wins": 20,
+      "ties": 0,
+      "losses": 0,
+      "wilcoxon_n_nz": 20,
+      "wilcoxon_num": 2,
+      "wilcoxon_den": 1048576,
+      "exact_wilcoxon_p_exact": 1.9073486328125e-06,
+      "exact_wilcoxon_p_two_sided": 1.91e-06,
+      "exact_sign_p_two_sided": 1.91e-06,
+      "exact_sign_flip_perm_p_two_sided": 1.91e-06,
+      "loo_min_mean": 0.439711,
+      "loo_max_mean": 0.465447,
+      "loo_all_same_direction": true,
+      "min_intact_v": 0.7315
+    },
+    "mz2_intact_vs_idle_neg0_90": {
+      "n_seeds": 20,
+      "expected_direction": "positive",
+      "direction_matched": true,
+      "mean_diff": 0.339225,
+      "sd_diff_ddof1": 0.701767,
+      "student_t_ci95_low": 0.010788,
+      "student_t_ci95_high": 0.667662,
+      "bootstrap_ci95_low": 0.049299,
+      "bootstrap_ci95_high": 0.642103,
+      "median_diff": 0.33475,
+      "min_diff": -0.594,
+      "max_diff": 1.67,
+      "wins": 11,
+      "ties": 0,
+      "losses": 9,
+      "wilcoxon_n_nz": 20,
+      "wilcoxon_num": 50794,
+      "wilcoxon_den": 1048576,
+      "exact_wilcoxon_p_exact": 0.04844093322753906,
+      "exact_wilcoxon_p_two_sided": 0.04844093,
+      "exact_sign_p_two_sided": 0.82380295,
+      "exact_sign_flip_perm_p_two_sided": 0.04423904,
+      "loo_min_mean": 0.269184,
+      "loo_max_mean": 0.388342,
+      "loo_all_same_direction": true,
+      "n_intact_net_negative": 15,
+      "n_intact_zero_toxin_hits": 13,
+      "mz2_intact_goals_zero_toxin_seeds": [
+        5,
+        6,
+        5,
+        5,
+        1,
+        5,
+        5,
+        3,
+        6,
+        6,
+        5,
+        6,
+        5
+      ],
+      "mz2_intact_goals_nonzero_toxin_seeds": [
+        [
+          41912,
+          3,
+          4
+        ],
+        [
+          41916,
+          2,
+          4
+        ],
+        [
+          41919,
+          3,
+          3
+        ],
+        [
+          41922,
+          2,
+          2
+        ],
+        [
+          41923,
+          4,
+          3
+        ],
+        [
+          41925,
+          1,
+          3
+        ],
+        [
+          41928,
+          1,
+          1
+        ]
+      ]
+    }
+  }
+}

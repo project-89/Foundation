@@ -1,0 +1,57 @@
+{
+  "schema_version": "d412_n3_tol_vs_beta_isolation_v1",
+  "provenance": {
+    "purpose": "Read-only post-hoc diagnostic isolating PROD_TOL=5e-7 vs finite-beta=0.004 on the 4 failed sw=550 seed-521 U_tan gradchecks",
+    "state_reconstruction": "Deterministic re-execution of seed 521 for 550 sweeps from PREREG_LOCK frozen_hyperparams (no confirmatory file modified)",
+    "beta": 0.004,
+    "tol": 1e-12,
+    "dt": 0.08,
+    "mom": 0.9,
+    "max_steps": 12000,
+    "n_dirs": 10,
+    "direction_seed": 601,
+    "fd_eps": 1e-06
+  },
+  "cells": {
+    "E_minus/Sp2_ch2_untied": {
+      "n_dirs": 10,
+      "ep_norm": 6.224185247204646e-05,
+      "fd_norm": 6.22197343923905e-05,
+      "abs_err": 6.39723849655917e-08,
+      "cosine": 0.9999995347841192,
+      "rel_err": 0.0010281687247674198,
+      "stationary_zero": false,
+      "passed": true
+    },
+    "E_plus/Sp2_ch2_tied": {
+      "n_dirs": 10,
+      "ep_norm": 5.1453540383647684e-05,
+      "fd_norm": 5.163388033599186e-05,
+      "abs_err": 4.801024183077995e-07,
+      "cosine": 0.9999627409173477,
+      "rel_err": 0.009298205271106457,
+      "stationary_zero": false,
+      "passed": true
+    },
+    "2T/SO4_ch4_untied": {
+      "n_dirs": 10,
+      "ep_norm": 0.0001872553026971936,
+      "fd_norm": 0.0001872567016098823,
+      "abs_err": 4.688178026494523e-09,
+      "cosine": 0.999999999714499,
+      "rel_err": 2.5036102773301807e-05,
+      "stationary_zero": false,
+      "passed": true
+    },
+    "S_4/SO4_ch4_untied": {
+      "n_dirs": 10,
+      "ep_norm": 0.00011239076812991551,
+      "fd_norm": 0.00011239076982010033,
+      "abs_err": 5.01441736545939e-10,
+      "cosine": 0.9999999999900472,
+      "rel_err": 4.4615917957371226e-06,
+      "stationary_zero": false,
+      "passed": true
+    }
+  }
+}
