@@ -425,4 +425,5 @@ import Foundation.Rung0_Substrate.ExchangeableSlotCollapseLaws
 import Foundation.Rung0_Substrate.RingBufferRoPEKVShareLaws
 import Foundation.Rung0_Substrate.IsotropySNRTradeoffLaws
 import Foundation.Rung0_Substrate.CausalBurgShermanMorrison
+import Foundation.Rung0_Substrate.FoldCoreVirtualMemoryLaws
 import Foundation.FrozenRootFlags
