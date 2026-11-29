@@ -409,4 +409,5 @@ import Foundation.Rung0_Substrate.NonAbelianWorldViability
 import Foundation.Rung0_Substrate.SpatialConductanceNavigation
 import Foundation.Rung0_Substrate.HermitianLandmarkPhaseLock
 import Foundation.Rung0_Substrate.CausalSubgoalAndTimeCells
+import Foundation.Rung0_Substrate.CausalSequenceChaining
 import Foundation.FrozenRootFlags
