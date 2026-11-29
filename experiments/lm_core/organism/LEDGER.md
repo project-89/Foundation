@@ -1,6 +1,6 @@
 # The Ledger: What the Physics Does, and What Is Still Computed
 
-*Last updated: 2026-11-24 (through `DESIGN 11.360`).*
+*Last updated: 2026-11-29 (through `DESIGN 11.394` / unified `2,545`-node Foundation `main`).*
 
 The program's rule for this organism: the computer running it should handle
 only input and output, keep a clock (or let a pacemaker oscillate), and send a
@@ -37,7 +37,10 @@ owed to the physics. Design references point to
 | **2 — Context-shaped learning** (up to 32 contexts/cue + shared context transfer) | Yes (`d321`, `d330`, `d336`, `d347`, `d368`; one-shot learning and duplicate count unearned) | **Yes** (`d330` → re-closed `d336`, `d347`, `d368` with `FS4RXOST`, `C6` 0 mismatches) | None for Stage 2's added primaries (`imprint="recruited"` and `gain_split="sibling"` replaced the earlier `d321` key-copy split; see §1 and §3). |
 | **2+ — Long-range sequence memory** (16-, 32-, 64-back; 128-back leg) | **16-back** full budget (`8/8 >= 0.85`) and **32-back** quarter budget (`7/8 >= 0.65`, mean `~0.74`, `d385`); **64-back** (`8/8`, mean `0.852` vs bar `>= 0.72`, `11.231`); **128-back** leg holds `LAW` (`64→128` factor `1.10`, `90% CI [0.96, 1.25]`, does not separate power law from flat cost, `11.279`). | **Long range closed at 16- and 32-back (`d385`, `11.189`)**; 64/128-back depth law open (`11.344`) | *Open empirical walls (not computed primaries):* depth scaling law (`11.344`), 256-back 6-band failure (`11.297`), post-hoc ~1% mute-home monopole cancellation (`11.358–11.360`). |
 | **3 — Continuous timing & delayed reward** (pacemaker, `one_turn`, `L0–L4`) | Partial: pacemaker holds at `K = 32` under amended measure (`11.280`, after `11.267` failed) and at 64-back on 4 fresh seeds (`11.336`/`11.341`, with error-bound/seed caveats). *Non-fresh:* `one_turn` (`11.346`, `11.349`). *Dev only:* `L0` (`11.355`). | No | *Owed:* joining pacemaker + `write_keys="none"`; fresh-seed `one_turn` and Gate; replacing computed `keep_recall` for `L0–L4` (`11.350–11.355`). |
-| **4 — Composition & self-sustained circulation** (`G2`, multi-hop, Tests 4–5) | Not earned (`G2` `0.00–0.03`) | No | Shared factored rule organ; multi-hop autonomous circulation. |
+| **4 — Composition & self-sustained circulation** (`G2`, multi-hop, Tests 4–5) | Classic `v15` `G2` unearned (`0.00–0.03`); embodied bilinear `G2` earned in `d421 C5` (`77.9%` vs `54.2%`, `17/1/2`) and `L=8` non-abelian composition in `d412` (`15/15`) | No | Classic `organism.py` shared rule organ; Tests 4–5 autonomous circulation. |
+| **Frontier 2–4B — Embodied Amoeba, Curiosity, `Z_math`, Live Learning & 2D Mazes** (`d414–d419`) | Yes (`d414` `6/6`, `d415` `3/3` valid / `AQ4` withdrawn, `d416` `4/4` narrowed, `d417` `4/4`, `d418` `4/5` / `L2` null, `d419` `5/5`) | Side studies | `d416` Parts A/B polynomial ridge; `d419` cue-to-arm routing in `MZ4`. |
+| **Frontier 5A–6B — Zero-GPS SLAM, Rat-Maze Stack, Non-Abelian `SU(2)` / Proto-Language & Multi-Floor Chaining** (`d420–d423`) | Yes (`d420` `5/5`, `d421` `4/6` / `C3,C6` null, `d422` `5/6` / `ST1` null, `d423` `6/6` locked with Fable `N1` calibrations on `SQ3`/`SQ4` & deconfounded `SQ6` `20/0/0`) | Side studies | *Owed to physics (`d423` Fable audit):* global noise-free `regime_sig` (`N2`); `d421 C2` threshold surprise patch; uncoupled `ChiralRing` & passive capital (`N4`); `begin_new_life` / `_life_tick <= 1` episode hooks (`O2`); additive `W_seq` habit fossilization. |
+| **Frontier 7 [PLANNED] — Embodied Coherence Capital, Habit Pruning & Emergent Chiral Strategies** (`d424`, `DESIGN 11.394`) | Not yet executed | Planned | Shared-pool `BudgetRule` capital competition (`Wave 11 Thm 6`), `ψ` vs `W_seq` free-energy arbitration, active Sherman–Morrison `I_t`, whisker-coupled chiral wall-following, and noisy local regime filtering (`CC7-1..CC7-6`). |
 
 ---
 
@@ -115,3 +118,15 @@ documented in `DESIGN.md` (`11.11–11.57`) and in the inline comments of
   - `studies/d402_mute_home_partB/run_partb_launcher.py`: `7665f883cd4cf88b591320a8d43c1a1b3344c1027f1349c492ee437f9702eebc`
   - `studies/d402_mute_home_partB/test_analyze_partb.py`: `3ea9162f001ba6d273e667728d1ec1857ce7796e0d8ba32d4482abcbac0ad5ea`
   - `tests/test_bank_target.py`: `ef5ac934fb15b27f92a0f43e63ecab184789d201ad9d0e2a9b66572e5883bd71`
+
+---
+
+## 6. Embodied Frontier Mechanism Audit (`d414–d423`, `DESIGN 11.384–11.394`)
+
+| Category | Embodied Frontier Mechanisms (`studies/d414..d423`) | Notes / Lean Grounding |
+|---|---|---|
+| **PHYSICS** | Screened-Poisson spatial conductance PDE (`gx, gy`, zero-bleed gradient stencil) + coupled `(K+1)`-floor product-graph diffusion (`gamma_portal`) | Exact CFL Lyapunov descent (`0 / 5.93M` violations in `d423`; `SpatialConductanceNavigation.lean`, `CausalSequenceChaining.lean`, `EmbodiedCoherenceCapital.lean`). |
+| **PHYSICS** | Zero-`(x,y)`-GPS Oscillator SLAM (`z_hd`, `z_grid`) + Hermitian landmark phase-locking (`C_grid_lm`, `C_hd_lm`) | Continuous Stuart–Landau phase locking (`HermitianLandmarkPhaseLock.lean`, `EmbodiedCoherenceCapital.lean` Thm 2). |
+| **PHYSICS** | Centered `±β` Boltzmann Equilibrium Propagation (`body_C`), directed complex STDP sequence memory (`W_seq[s]`) + local rank-1 surprise depression, `BellTransport` `ρ = 2.0` time cells, non-abelian `SU(2)`/`Sp(2)`/`SO(8)` transport, bilinear `G2` triad, and 8-node `ChiralRing` | `15`-term A&S 9.7.1 Bessel (`2.3e-16`), `cos = 1.0000000000` EP gradchecks, `BudgetRule.lean`, `CausalSubgoalAndTimeCells.lean`, `ChiralRing.lean`. |
+| **BROADCAST** | Global scalar sanitized consequence (`outcome_shock`, `starved`), global novelty/curiosity modulation, `64 B` removable phase-coded `MOUTH → EAR` transfer (`d422 ST5`), and `R3` zero-pickle raw-byte state serialization | Zero-copy matrix isolation (`0.0` severing diff in `d422`; `0.0` byte round-trip error in `d421–d423`). |
+| **COMPUTED (Owed to Physics)** | Clean global orthonormal `regime_sig` vector (`d423 N2`); threshold-triggered surprise erasure patch (`d421 C2 N1`); uncoupled free-running `ChiralRing` & passive per-bank capital clips (`d421 C6`, `d423 N4`); harness episode hooks (`begin_new_life`, `_life_tick <= 1`, `shock >= 0.48` terminal heuristic, `d423 O2`); flat additive `W_seq` without efficiency pruning | Targeted directly by **Stage 7 (`d424`, `DESIGN 11.394`)**: shared-pool `BudgetRule`/`CLR` capital competition (`Wave 11 Thm 6`), `ψ` vs `W_seq` arbitration, active Sherman–Morrison `I_t`, whisker-coupled chiral modes, and noisy local regime filtering (`CC7-1..CC7-6`). |

@@ -1,6 +1,6 @@
 # What the Resonant Organism Has Shown
 
-*Last updated: 2026-11-24 (through `DESIGN 11.360`).*
+*Last updated: 2026-11-29 (through `DESIGN 11.394` / unified `2,545`-node Foundation `main`).*
 
 This is a **selected ledger** of the claims supported on fresh seeds under
 preregistration, registered non-fresh confirmations, preregistered tests that
@@ -62,6 +62,26 @@ Resonant Organism's claims live here and in `DESIGN.md`.
 | `11.280` (`11.269`/`11.274`) | **Pacemaker `K = 32` retest holds (amended measure):** on 4 fresh seeds, the 64-oscillator pacemaker meets every control and all three lines at `K = 32` under the amended stray-filtering race measure (`11.274`, revised after a post-hoc trace of `11.267`'s failure) and also passes `11.215`'s unedited table (`3/4`). *Caveat: `11.256` as originally preregistered did not hold; adoption remains a PI ruling.* | Fresh: `1901–1904` | `DESIGN 11.269`, `11.280` |
 | `11.336` & `11.341` | **64-oscillator pacemaker holds at 64-back (pre-lever `11.256` organism):** on 4 fresh seeds, the pacemaker stands at `+0.007` vs the exact cycle (`0.980` vs `0.973`, slots `67–85`, nulls `0.237–0.281`), holding key `HOLDS` (independent review `11.341`). **Caveats (`11.341`):** only 4 seeds; without one seed the paired mean drops to `+0.002` (1 eval trial = `0.0026`); the allowed bound permits `3.4%` errors vs exact's `2.7%` (~`1.24×`); `11.341` records a miss at checkpoint 120; lever (`write_keys="none"`) not joined; 128-back untested under pacemaker. | Fresh: `2301–2304` | `DESIGN 11.331`, `11.336`, `11.341` |
 
+### Embodied Resonant Organism Frontier Stages 1A–6B (`d411–d423`, `DESIGN 11.381–11.393`)
+
+*All studies below are self-contained pure-physics side studies (zero neural networks, zero `A*`/`BFS`/`Dijkstra`/queues, zero `pickle`, zero bare `assert`s) with pre-fresh cryptographic `PREREG_LOCK.json`, exact `2^20` DP Wilcoxon + Holm-Bonferroni correction, `python3 == python3 -O` parity, and multi-round zero-truncation independent `claude-opus-5-5` or `claude-fable-5-2` adversarial audits. They remain distinct from `program/claims/` formal promotion until separately submitted via scoped packets.*
+
+| DESIGN | Study & Embodied Frontier Result (Audit-Calibrated) | Fresh Seeds | Artifacts |
+|---|---|---|---|
+| `11.381` (`d411_v4`) | **Delayed temporal credit (`TEMPORAL-1..3`, `TC1–TC5`):** centered `±β` Boltzmann EP + predictive `(M_SR, w_R)` confirms all `5/5` Holm rungs (Opus R2 PASS). | `641–660` (`n = 20`) | `studies/d411_delayed_temporal_credit_v4` |
+| `11.382` (`d412`) | **Stage 1A harness removal (`HF1–HF4`):** shared-frame non-abelian `Sp(2)` vs `SO(4)` multi-hop composition (`15/15` exact `1.000` at `L = 8`) + bidirectional `E_plan` projective planning (Opus R2 PASS). | `521–535` (`n = 15`) | `studies/d412_harness_free_projective_planning` |
+| `11.383` (`d413`) | **Stage 1B harness removal (`SG1–SG4`, `PARTIAL`):** zero-`-8`-gap sensory-onset pulse (`SG1 +64.0 pp`, `18/2/0`) + self-gated continuous-ODE delayed eligibility across distractors + silence (`SG2 +40.4 pp`, `SG3b +37.9 pp`, `20/0/0`). *Honest fail:* `SG4` missed on `1/20` unbuffered audit probe (`seed 371`; Opus R2 PASS). | `361–380` (`n = 20`) | `studies/d413_self_gated_ode_credit_context` |
+| `11.384` (`d414`) | **Stage 2 Unified Resonant Amoeba & 3D Three.js Observatory (`6/6` rungs, `10/10` Holm contrasts):** closed-loop Petri-dish foraging (`WORLD-2`), non-abelian `E_-` planning (`THOUGHT-3`, `0` language channels), resonance-gated `Think/Wait` vs `Act` (`AGENCY-1`), continual novelty revaluation (`AGENCY-2`), closed-loop occlusion/flip (`AGENCY-3`, multi-factor caveats disclosed; `143/143` `py == pyO`, Opus R3 CLEAN SIGNOFF + Victory Audit). | `3001–3020` (`n = 20`) | `studies/d414_resonant_amoeba_observatory` |
+| `11.385` (`d415`) | **Stage 2B Geometric Active Questioning (`3/3` valid `AQ1–AQ3`, `AQ4` withdrawn):** active questioning beats blind rushing (`+1.567`, `20/0/0`), max-`Q` beats random probes (`+1.322`, `20/0/0`), `Sp2_ch2` vs `SO4_ch4` polarity commutator viability (`+1.633`, `20/0/0`, reversing on `E_+` `+2.121` crossover). *Withdrawn:* `AQ4` due to `c_probe` null shift (Opus R3 PASS). | `701–720` (`n = 20`) | `studies/d415_active_questioning_curiosity` |
+| `11.386` (`d416`) | **Stage 3A Menu-Free Continuous Curiosity & `SO(8)` Control (`CC1–CC4`, `4/4` Holm; `CC3`/`CC4` narrowed):** continuous SNR curiosity beats blind (`+0.723`, `20/0/0`) and bare-`Δ` under anisotropic noise (`+0.787`, `20/0/0`); self-calibrated gate (`CC3`, narrowed to dish Bayes ceiling) & 3-geometry `SO(8)` control (`CC4`, higher param count disclosed; Opus R3 PASS WITH MINOR). | `41611–41630` (`n = 20`) | `studies/d416_continuous_curiosity_probe` |
+| `11.387` (`d417`) | **Stage 3B Real Wikidata `Z_math` Semantic Bridge (`ZM1`, `ZM2a/b`, `ZM3`, `4/4` Holm & Nadeau–Bengio):** noise-aware questioning (`+0.102`, `20/0/0`), bistable working-context latch across 3 real distractors (`+0.382`, `96.7%` ceiling, `20/0/0`), and 96-bond `U(1)` EP + 2-hop `Entity→Country→Language` selective revaluation (`+0.170`, `20/0/0`) directly on `Z_L3_fc_lohe_g10` (Opus R3 PASS WITH MINOR). | `41711–41730` (`n = 20`) | `studies/d417_zmath_working_context_curiosity` |
+| `11.388` (`d418`) | **Stage 4 Tabula-Rasa Live-Learning Amoeba (`4/5` CONFIRMED, `L2` NOT_CONFIRMED):** online learning from `body_C = 0` (`L1a +5.40`, `20/0/0`; `L1b +4.96`, `19/0/1`, `93.4%` late precision), mid-life global polarity reversal (`L3 +6.55`, `20/0/0`), `2,000`-tick homeostasis (`L4 +6.55`, `17/0/3`; `κ > 18` Bessel defect caught by Opus R1, `0%` exposure on homeostatic arms, patched replay `+5.99` `18/0/2`). `L2` null (`-0.103`; Opus R2 PASS WITH MINOR). | `41811–41830` (`n = 20`) | `studies/d418_living_amoeba_learning` |
+| `11.389` (`d419`) | **Stage 4B Pure-Physics Continuous 2D Maze Navigation (`5/5` CONFIRMED):** U-cup escape (`MZ1` `20/20` vs `0/20`), multi-turn labyrinth (`MZ2a/b` `3.95` vs `0.00` goals), Tolman dynamic shortcut regrowth (`MZ3` `7.0×` shorter paths, `20/0/0`), delayed-match T-maze (`MZ4` `120/120` vs `60/120`); `0 / 42,806` wall crossings verified (Opus R1 + Fable 5.2 R2 PASS WITH NOTES; Darkfield Observatory `18420`). | `41911–41930` (`n = 20`) | `studies/d419_resonant_maze_navigation` |
+| `11.390` (`d420`) | **Stage 5A Zero-GPS Oscillator SLAM & Dual-Row Phase Bells (`5/5` CONFIRMED, pre-fresh git lock `e0f4ae882`):** multi-life mastery (`EG1a +4.78`, `17/0/3`), causal blank-slate EP (`EG1b +39.75`, `20/0/0`), Hermitian landmark anchoring (`EG2 +2.43`, `19/0/1`; pure in-trial drift reduction `p = 8.5e-4`), two-sheet multi-room atlas (`EG3 +1.91`, `17/1/2`), zero-GPS learned/reversed T-maze (`EG4 +0.266`, `20/0/0`, `S9` centering `+0.241` `20/0/0`; `0 / 143,423` wall crossings; Fable 5.2 PASS WITH NOTES; Observatory `18421`). | `42011–42030` (`n = 20`) | `studies/d420_egocentric_bells_maze` |
+| `11.391` (`d421`) | **Stage 5B Complete Unified Rat-Maze Organism (`PARTIAL — 4/6 CONFIRMED`, pre-fresh git lock `4f7b5a332`):** `R3` zero-pickle byte kill-and-restart in 21-wall `6×6` maze (`C1 +3.53`, `13/0/7`), hidden relocation extinction (`C2 +2.65`, `12/6/2`, threshold-triggered patch disclosed), directed `W_seq` (`C4 +1.63`, `13/2/5`; duration-matched SLAM drift `2.07×` lower `20/0/0`), zero-shot bilinear `G2` composition (`C5 +0.238`, `77.9%` vs `54.2%`, `17/1/2`). `C3` (`-0.361`) and `C6` (`-0.275`, though `14.4×` capital conservation `S8` `19/0/1`) NOT_CONFIRMED; `0 / 261,982` wall crossings (Fable 5.2 PASS WITH NOTES; Observatory `18422`). | `42111–42130` (`n = 20`) | `studies/d421_complete_rat_maze_organism` |
+| `11.392` (`d422`) | **Stage 6 Strategic Causal, Time-Cell, `SU(2)`, & Proto-Language Living Mind (`PARTIAL — 5/6 CONFIRMED`, pre-fresh git lock `e8108051a`):** endogenous `ρ=2.0` time cells (`ST2 +2.27`, `80.5%` vs `54.8%` eff `19/0/1`), `SU(2)` vs `U(1)` order-sensitive portals (`ST3a 100% vs 50%`, `20/0/0`), constant-cost spatial active questioning (`ST3b +0.215`, `20/0/0`), `7×7` 33-wall `R3` gauntlet (`ST4 +2.84`, `15/0/5`), `64 B` `MOUTH→EAR` transfer (`ST5 +8.55` vs scrambled `20/0/0`, `S8 +4.61` vs Silent `19/0/1`, `44.5×` toxin drop, `0.0` severing err). `ST1` NOT_CONFIRMED (`+1.12`, `p = 0.097`); `0 / 261,534` wall crossings (Fable 5.2 PASS WITH NOTES; Observatory `18423`). | `42211–42230` (`n = 20`) | `studies/d422_causal_nonabelian_organism` |
+| `11.393` (`d423`) | **Stage 6B Generalized Multi-Floor Product-Graph Sequential Reasoning (`PASS 6/6` locked; honest Fable 5.2 calibrations, pre-fresh git lock `3bdd5f965`):** 4-wing starfish hub (`SQ1 +3.28`, `17/2/1`, `85.0%` vs `21.7%`), 3-floor `K=2` chain (`SQ2 +1.12`, `11/8/1`), cross-regime `W_seq` credit (`SQ5 +2.24`, `16/1/3`), order-dependent lock + `R3` (`SQ6` locked `+4.45` `20/0/0`, **deconfounded `max_floors=6` + sym `R3` `+3.624`, `20/0/0`, `p = 1.91e-6`**, `98.3%` vs `43.3%`). **Fable `N1` calibrations:** `SQ4` cites neutral `S4` vs `NoWSeq` (`+1.300`, `15/3/2`, `p = 0.00557`); `SQ3` downgraded from gain `88.0` (`+4.13`) to `d422`-matched `gain = 34.0` (`+3.55`, `14/6/0`, `p = 1.22e-4` at `eval=30`; `+0.374`, `p = 0.032` at `eval=50`; Phase-2 `none` ceiling `5.89`); `0 / 201,040` wall crossings, `0 / 5.93M` Lyapunov viol (Fable 5.2 PASS WITH NOTES; Observatory `18424`). | `42311–42330` (`n = 20`) | `studies/d423_causal_sequence_chaining` |
+
 ---
 
 ## 2. Registered Non-Fresh & Development-Seed Confirmations (Not Fresh-Seed Claims)
@@ -100,6 +120,12 @@ and the registered Living Vacuum failures (`11.276`, `11.286`, `11.316–11.322`
 | `11.316`, `11.320`, `11.322` | **Living Vacuum — 1D conserving learning law** (kink drag, added inertia, top speed). | Development-only, with registered failures: `11.316` failed energy control `C-C1` (so reported as measured, not a finding) and `V-COV` (`3/4`); `11.320` passed `R-C1` (`1.6e-10`) and `M-AFTER` (`0.9995–0.9999`) but failed `R-SPEED` (`4/12`); `11.322` failed `T-SAME` (`3.29%` spread vs `1%` limit—push-radiation balance, not a Lorentz ceiling). | dev |
 | `11.339` | First stream-twin comparison (`11.338`). | Failed on two lines due to a fault in its own comparison tool caught by review before completion; corrected comparison passed in `11.340` (`11.339`'s verdicts remain on record). | dev |
 | `11.353` | First development look at `measure_first` (`L0` late reward). | 2 of 3 paths held level; 1 collapsed to chance (`F107_t2`, `0.266`), failing its cheap screen. Repaired with computed `keep_recall` (`11.354–11.355`). | `107` (dev) |
+| `11.383` (`d413`) | Stage 1B `SG4` zero-onset-interference EP audit probe. | `19/20` seeds exact `0.0`, `1/20` (`seed 371`) jumped abruptly across cues without a gap (`rel_err = 6.50e-6 > 0`); study sealed `PARTIAL`. | `361–380` (fresh) |
+| `11.385` (`d415`) | Stage 2B `AQ4` varying-cost active-questioning contrast. | **Withdrawn post-audit (`D1/C1`):** changing `c_probe` (`0.40` vs `0.80`) shifted the uninformed `q = 0.5` null to `+0.40 > 0`. | `701–720` (fresh) |
+| `11.388` (`d418`) | Stage 4 `L2` moving-goal rim/curl escape net viability. | **`NOT_CONFIRMED` (`-0.103`, `9/1/10`, Holm `0.574`):** rim escape cut wall-sticking `4.62×` but exposed the amoeba to `+1.15` more interior Red hits. | `41811–41830` (fresh) |
+| `11.391` (`d421`) | Stage 5B `C3` (noisy rat-maze SNR curiosity) & `C6` (`BudgetRule` endurance score). | Both **`NOT_CONFIRMED`** (`C3 -0.361`, `C6 -0.275`). `C6` conserved coupling capital `14.4×` (`S8 19/0/1`), but per-bank clips prevented cross-bank reallocation (proved formally in Wave 11 `EmbodiedCoherenceCapital.lean` Thm 6). | `42111–42130` (fresh) |
+| `11.392` (`d422`) | Stage 6 `ST1` decoupled max-peak `Key → Door → Goal` causal subgoal. | **`NOT_CONFIRMED` (`+1.12`, `13/0/7`, Holm `0.097`):** led directly to Wave 10 `CausalSequenceChaining.lean` and Stage 6B (`d423`) coupled multi-floor product-graph relaxation. | `42211–42230` (fresh) |
+| `11.393` (`d423`) | Stage 6B `SQ3` locked primary (`decoupled_portal_gain = 88.0`). | **Downgraded / caveated post-Fable `N1`:** `88.0` was `2.59×` higher than `d422`'s locked `34.0`. Directional advantage survives at `d422`-matched `gain = 34.0` (`+3.55` at `eval=30`, `+0.374` at `eval=50`), while a Phase-2 `none` arm (`5.89`) exposes `6/20`-seed residual coupled detours. | `42311–42330` (fresh) |
 
 ---
 
@@ -113,45 +139,32 @@ and the registered Living Vacuum failures (`11.276`, `11.286`, `11.316–11.322`
 
 ---
 
-## 5. Open Organism Problems
+## 5. Open Organism Problems & Stage 7 Frontier (`DESIGN 11.394`)
 
-- **Mute homes (`11.356–11.360`):** ~1% of 2-unit homes cancel their monopole bell channel.
-- **Joining `write_keys="none"` + pacemaker + `one_turn`:** verified separately (with `one_turn` non-fresh), not yet tested together.
-- **Late reward (`L0–L4`, `11.350`):** `L0` (with computed `keep_recall`) awaits a fresh-seed test; `L1–L4` are unrun.
-- **Depth law (`11.344`):** 32→64 cost detected (with `C64f` previously read), 64→128 indistinguishable from flat, 256-back 6-band hand-off missed.
-- **Composition (`G2`):** `0.00–0.03` (isolated registers share no factored rule structure).
-- **Capacity late in a life (`R6_life`), multi-hop unfolding & self-sustained circulation (`RESONANT_ORGANISM.md` Tests 4–5).**
-- **Matched external baselines:** head-to-head reward-only continual-learning benchmarks against standard recurrent/classical baselines are owed.
+- **Habit fossilization & missing efficiency optimization (`d423` Observatory → Stage 7 `d424 CC7-1`):** additive `W_seq` reinforces obsolete routine prefixes after goal relocation; requires shared-pool Coherence Capital competition weighted by reward/energy efficiency (`Δreward/ΔE`) + idle decay.
+- **Model-based (`ψ`) vs model-free habit (`W_seq`) arbitration & doorway blinding (`d424 CC7-2`):** active `W_seq` waypoints currently mute frontier curiosity `(1 - w_val)` past narrow doorways; requires free-energy / field-SNR arbitration.
+- **Active Sherman–Morrison novelty `I_t` & emergent chiral strategies (`d424 CC7-3..CC7-5`):** coupling whiskers and live `I_t = log(1 + z_tᵀ S_t⁻¹ z_t)` into competing chiral sensorimotor modes (`ChiralRing` `±90°` wall-glide vs open sweep) under a binding shared `BudgetRule` capital pool (`Wave 11 Thm 6`).
+- **Noisy / partial-observability regime sensing (`d423 N2` → `d424 CC7-6`):** replacing `d423`'s clean global `regime_sig` vector with local noisy regime cues filtered via phase-lock/bells.
+- **Organ 4 Compositional Language Engine (Zero-NN Procrustes Gauge Transport + Recursive `NPD` Folding):** bridging embodied non-abelian transport (`d412`/`d415`/`d422`) and `Z_math` (`d417`) onto syntax/role binding over real corpora.
+- **Classic nursery items still open:** joining `write_keys="none"` + pacemaker + `one_turn`, fresh-seed `L0–L4` late reward, depth scaling law (`11.344`), `R6_life` / Tests 4–5, and head-to-head external recurrent baselines.
 
 ---
 
 ## 6. Machine-Checked Lean 4 Proof Library
 
-As of `DESIGN 11.360` (2026-11-24), `Foundation/` contains **414 `.lean` files**
-and **1,884 registered nodes** (`1,883` kernel-proven, `1` `.assumed` definition
-`K_BKT = 2/π` in `Rung1_EM_2D/Critical.lean`; zero `sorry`; all 1,883 proven
-nodes use only Lean's standard three axioms; rung-clean; root-flag checked).
+As of `DESIGN 11.394` (2026-11-29, unified `main @ bd830b56c`), `Foundation/` contains **460 `.lean` files**
+and **2,545 registered nodes** (`2,544` kernel-proven, `1` `.assumed` definition
+`K_BKT = 2/π` in `Rung1_EM_2D/Critical.lean`; **zero `sorry`**; all `2,544` proven
+nodes use only Lean's standard three axioms `[propext, Classical.choice, Quot.sound]`;
+rung-clean; root-flag checked; `yaml.safe_load` verified clean across all `2,545` nodes).
 Authoritative machine status lives in
 [`generated/registry.yaml`](../../../generated/registry.yaml); a prose guide
 lives in [`docs/LEAN_ATLAS_2026-11-07.md`](../../../docs/LEAN_ATLAS_2026-11-07.md).
 
-Root-class breakdown: `144` `spine`, `267` `rooted`, `102` `controller`, `39`
-`scaffold`, `1,025` `mathematics`, `307` `unrooted`.
+Root-class breakdown: `144` `spine`, `350` `rooted`, `102` `controller`, `39`
+`scaffold`, `1,603` `mathematics`, `307` `unrooted`.
 
-Highlights directly backing the organism and its parent physics:
-- **`MotherSpine.lean` (9 `.rooted` nodes, `11.360`):** Proves identity and
-  specialization bridges from `MotherPrimitive.motherEnergy` to both the $d=1$
-  twisted $U(1)$ phase/organism energy and the $d=2$ curved $SU(2)$
-  frame/quaternion energy, plus the complex Hermitian Stuart–Landau +
-  inhibition gradient law.
-- **`SpineOrganismBridge.lean` (11 `.rooted` nodes, `11.360`):** Bridges
-  `DrivenLighting`, `SoftCeilingBank`, and `SettledLattice` onto `Spine*`, and
-  proves the mute-home monopole-blindness identity via `SpineGauge.cartesianEnergy`.
-- **Organism mechanism modules (in the build):** `DrivenLighting`,
-  `FeedforwardScreen`, `GapClearance`, `HebbianTrace`, `AdlerRelaxation`,
-  `RaceCrossing`, `TraceMaturity`, `RaceFamiliarity`, `ConfidenceGate`,
-  `ConfidenceSurpriseGate`, `LeakySurpriseGate`, `SoftCeilingBank`,
-  `ContextGain`, `ModeDamping`, `BellTransport`, `BandHandoff`, `BandWindow`,
-  `KeyWear`, `WinnerPower`, `AnswerHomeostasis`, `SelfWritingRing`,
-  `FiniteNudge`, `OneCapitalTrade`, `DressedDrag`, `ConservingLearning`, and
-  `PowerLawTraceBank`.
+Highlights directly backing the unified organism, embodied cognition, and Platonic Zero-NN physics:
+- **`MotherSpine.lean` & `SpineOrganismBridge.lean` (`11.360`):** Unified matrix-oscillator energy generating both twisted $U(1)$ organism dynamics and curved $SU(2)$ frames, plus the mute-home monopole-blindness identity.
+- **Embodied Living Mind Waves 7–11 (`11` new modules, `+114` nodes):** `BidirectionalPlanningLandscape`, `ActiveQuestioningAgency`, `ActiveQuestioningHorizon`, `SemanticManifoldBridge`, `SpinorPolarityDoubleCover`, `NonAbelianWorldViability`, `SpatialConductanceNavigation`, `HermitianLandmarkPhaseLock`, `CausalSubgoalAndTimeCells`, **`CausalSequenceChaining.lean`** (`8` theorems, `6` `.rooted`, proving the `(K+1)`-floor product-graph PDE, `W_seq` repeater decay law, and relocation Theorem 7), and **`EmbodiedCoherenceCapital.lean`** (`6` theorems, `4` `.rooted`, welding product-graph planning, SLAM phase-lock, portal mass conservation, Burg/Matrix-Determinant-Lemma thermodynamic ledger, and shared-pool vs isolated-bank `BudgetRule`/`CLR` competition).
+- **Platonic / Zero-NN / Compression Spine (`27` new modules, `+470` nodes):** Modules `1–22` (`PlatonicProcrustes`, `UniversalCouplingManifold`, `ZeroNNFrontierTheorems`, `SpectralLoheNystromDuality`, `LivingMindZMathBridgeLaws`, `RingBufferRoPEKVShareLaws`, `IsotropySNRTradeoffLaws`, `CausalBurgShermanMorrison`, `FoldCoreVirtualMemoryLaws`, `MolecularFieldGeometry`, `DarbouxEnsembleGeometry`) + Crown Jewel **`CoherenceCapitalPlatonicLohe.lean`** (`19` theorems, `2` `.rooted`: $C = I_\phi \cdot \sqrt{\mathrm{PR}}$ exact Nyström self-tuning fixed point at $p = 1/2$, `SU(2)` quaternion Lohe ascent, `NPD = 0` sub-Fiedler collapse, $S^{D-1}$ spawn & differentiation, and sequential Sherman–Morrison thermodynamic ledger).
