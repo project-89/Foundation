@@ -411,4 +411,5 @@ import Foundation.Rung0_Substrate.UnifiedManifoldChain
 import Foundation.Rung0_Substrate.CouplingLaplacianPlatonic
 import Foundation.Rung0_Substrate.UniversalCouplingManifold
 import Foundation.Rung0_Substrate.ZeroNNFrontierTheorems
+import Foundation.Rung0_Substrate.SpectralLoheNystromDuality
 import Foundation.FrozenRootFlags
