@@ -57,7 +57,7 @@ class DarkfieldMazeApp {
     this.hintEl = document.getElementById("microscope-hint");
     this.streamList = document.getElementById("mind-stream-list");
     this.streamSub = document.getElementById("stream-status-sub");
-    this._streamState = { step: null, mode: null, goal: null, nutrient: null, toxin: null, starved: false };
+    this._streamState = { step: null, trial: 1, mode: null, goal: null, nutrient: null, toxin: null, starved: false };
 
     this.petriView = new DarkfieldMazePetri(
       document.getElementById("petri-canvas"),
@@ -180,7 +180,7 @@ class DarkfieldMazeApp {
   }
 
   _handleCmd(cmd) {
-    if (cmd === "pause" || cmd === "resume" || cmd === "toggle_shortcut") {
+    if (cmd === "pause" || cmd === "resume" || cmd === "toggle_shortcut" || cmd === "new_trial") {
       this.sendCommand({ cmd });
     } else if (cmd === "step") {
       this.sendCommand({ cmd: "step", n: 1 });
@@ -234,13 +234,14 @@ class DarkfieldMazeApp {
   }
 
   _clearStream() {
-    this._streamState = { step: null, mode: null, goal: null, nutrient: null, toxin: null, starved: false };
+    this._streamState = { step: null, trial: 1, mode: null, goal: null, nutrient: null, toxin: null, starved: false };
     if (this.streamList) this.streamList.textContent = "";
   }
 
   _updateStream(frame) {
     const tel = frame.telemetry || {};
     const step = Number(tel.step ?? 0);
+    const trial = Number(tel.trial_number ?? 1);
     const tVal = Number(tel.t ?? step * 0.1);
     const mode = String(frame.world?.amoeba?.mode || tel.mode || "think");
     const gCap = Number(tel.goal_captures ?? 0);
@@ -248,6 +249,17 @@ class DarkfieldMazeApp {
     const tHit = Number(tel.toxin_hits ?? 0);
     const starved = Boolean(tel.starved);
     let st = this._streamState;
+    if (st.step !== null && trial > st.trial) {
+      // Keep Mind Stream history across trials so Trial 1 vs Trial 2 speedup stays visible!
+      this._pushStream(
+        `TRIAL #${trial}`,
+        "tag-learn",
+        `Returned to Start with map KEPT (cut=${Number(tel.bond_cut_l1 ?? 0).toFixed(1)}, grow=${Number(tel.bond_grow_l1 ?? 0).toFixed(1)})`,
+        tVal
+      );
+      st.step = step; st.trial = trial; st.mode = mode; st.goal = gCap; st.nutrient = nCap; st.toxin = tHit; st.starved = starved;
+      return;
+    }
     if (st.step !== null && step < st.step) {
       this._clearStream();
       st = this._streamState;
@@ -260,15 +272,22 @@ class DarkfieldMazeApp {
       this._pushStream("WAVE MAP", "tag-learn", `Pure coherence-physics maze active (preset=${tel.preset || "?"}, seed=${tel.seed ?? "?"})`, tVal);
     } else {
       if (starved && !st.starved) this._pushStream("STARVED", "tag-toxin", `Viability reached 0.00 · dissolving into darkfield dust`, tVal);
-      if (gCap > st.goal) this._pushStream("GOAL ★", "tag-goal", `+0.40 Golden Goal captured! Viability ${Number(tel.viability ?? 0).toFixed(2)}`, tVal);
+      if (gCap > st.goal) {
+        const t1 = Number(tel.trial1_capture_step || 0);
+        const firstNow = gCap === 1 && trial >= 2 && t1 > 0 && step > 0;
+        const speedNote = firstNow
+          ? ` · Trial #${trial} solved in ${step}t vs Trial #1 ${t1}t (${(t1 / step).toFixed(2)}× faster!)`
+          : (gCap === 1 ? ` · Trial #${trial} solved in ${step} ticks` : "");
+        this._pushStream("GOAL ★", "tag-goal", `+0.40 Golden Goal captured! Viability ${Number(tel.viability ?? 0).toFixed(2)}${speedNote}`, tVal);
+      }
       if (nCap > st.nutrient) this._pushStream("SPORE +", "tag-nutrient", `+0.28 Nutrient absorbed · recharging metabolic reserve`, tVal);
       if (tHit > st.toxin) this._pushStream("TOXIN −", "tag-toxin", `-0.35 Toxin cavity hit · imprinting local wave absorption`, tVal);
       if (mode !== st.mode && !starved) {
-        if (mode === "think") this._pushStream("THINK", "tag-think", `Whiskers mapped barrier (cut=${Number(tel.bond_cut_l1 ?? 0).toFixed(1)}) · diffracting standing wave`, tVal);
-        else this._pushStream("ACT", "tag-act", `Standing wave locked (coh=${Number(tel.coherence ?? 0).toFixed(2)}) · gliding around corner`, tVal);
+        if (mode === "think") this._pushStream("THINK", "tag-think", `Whiskers mapped barrier (cut=${Number(tel.bond_cut_l1 ?? 0).toFixed(1)}) · relaxing field`, tVal);
+        else this._pushStream("ACT", "tag-act", `Field locked (coh=${Number(tel.coherence ?? 0).toFixed(2)}) · gliding around corner`, tVal);
       }
     }
-    st.step = step; st.mode = mode; st.goal = gCap; st.nutrient = nCap; st.toxin = tHit; st.starved = starved;
+    st.step = step; st.trial = trial; st.mode = mode; st.goal = gCap; st.nutrient = nCap; st.toxin = tHit; st.starved = starved;
   }
 
   sendCommand(obj) {
@@ -355,6 +374,14 @@ class DarkfieldMazeApp {
     setTxt("hud-captures", `${Number(tel.goal_captures ?? 0) + Number(tel.nutrient_captures ?? 0)} / ${Number(tel.toxin_hits ?? 0)}`);
     setTxt("hud-node-count", String(frame.nodes.length));
     setTxt("hud-edge-count", String(frame.edges.length));
+    const trialNum = Number(tel.trial_number ?? 1);
+    const tCap = tel.trial_first_capture_step;
+    const t1Cap = tel.trial1_capture_step;
+    let trialTxt = `#${trialNum}`;
+    if (tCap != null && t1Cap != null && trialNum >= 2) trialTxt = `#${trialNum} (${tCap}t vs ${t1Cap}t)`;
+    else if (tCap != null) trialTxt = `#${trialNum} (${tCap}t)`;
+    else if (t1Cap != null && trialNum >= 2) trialTxt = `#${trialNum} (T1:${t1Cap}t)`;
+    setTxt("tel-trial", trialTxt);
     setTxt("tel-step", String(tel.step ?? 0));
     setTxt("tel-preset", String(tel.preset ?? "u_cup"));
     setTxt("tel-coh", Number(tel.coherence ?? 0).toFixed(3));

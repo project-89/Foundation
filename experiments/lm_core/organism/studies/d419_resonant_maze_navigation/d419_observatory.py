@@ -131,6 +131,10 @@ class D419MazeObservatoryAdapter(ObservatoryAdapter):
         self.speed = 1.0
         self._starved_cooldown = 0
         self._t_maze_arm_cursor = 0
+        self.trial_number = 1
+        self.trial_first_capture_step: int | None = None
+        self.trial1_capture_step: int | None = None
+        self.trial_history: list[dict[str, Any]] = []
         self._build_session()
 
     def _build_session(self) -> None:
@@ -146,7 +150,65 @@ class D419MazeObservatoryAdapter(ObservatoryAdapter):
         self.world = MazePetriDishWorld(self.seed, w_cfg)
         self.org = ResonantMazeOrganism(self.seed, D419Config())
         self._starved_cooldown = 0
+        self.trial_number = 1
+        self.trial_first_capture_step = None
+        self.trial1_capture_step = None
+        self.trial_history = []
         # Take one initial observation so feelers/brain populate at step 0
+        obs = self.world.observe()
+        self.org.last_feelers = self.org._build_feelers(float(obs["pos"][0]), float(obs["pos"][1]), float(obs["heading"]))
+
+    def _start_new_trial_keep_memory(self) -> None:
+        """Reset world to Start while preserving the organism's learned map (gx, gy), body_C, and custom walls."""
+        prev_record = {
+            "trial": int(self.trial_number),
+            "steps": int(self.world.step_count),
+            "first_capture_step": self.trial_first_capture_step,
+            "goals": int(self.world.goal_captures),
+            "bond_cut_l1": round(float(self.org.total_bond_cut_l1), 2),
+        }
+        self.trial_history.append(prev_record)
+        if len(self.trial_history) > 12:
+            self.trial_history = self.trial_history[-12:]
+        if self.trial_number == 1 and self.trial_first_capture_step is not None:
+            self.trial1_capture_step = int(self.trial_first_capture_step)
+
+        saved_walls = copy.deepcopy(self.world.walls)
+        saved_next_wall_id = int(self.world._next_wall_id)
+        saved_manifold = str(self.world.cfg.manifold_mode)
+        if self.preset == "memory_t_maze":
+            self._t_maze_arm_cursor += 1
+
+        w_cfg = D419WorldConfig(
+            preset=self.preset,
+            rotation_rad=0.0,
+            initial_viability=1.15 if self.preset in ("labyrinth", "shortcut_arena") else 1.0,
+            starvation_enabled=self.starvation_enabled,
+            respawn_goal_on_capture=(self.preset != "memory_t_maze"),
+            respawn_nutrients_on_goal=True,
+            t_maze_cued_arm=int(self._t_maze_arm_cursor % 2),
+            manifold_mode=saved_manifold,
+        )
+        self.world = MazePetriDishWorld(self.seed, w_cfg)
+        # Preserve any user-drawn walls or erased Tolman shortcuts on the dish
+        self.world.walls = saved_walls
+        self.world._next_wall_id = saved_next_wall_id
+        self.world._update_whiskers()
+
+        # Preserve learned conductance lattice (gx, gy), body_C, and bond history; clear only per-trial transients
+        self.org.fatigue.fill(0.0)
+        self.org.psi.fill(1e-4)
+        self.org.phi.fill(1e-4)
+        self.org.wc_arms.fill(0.0)
+        self.org.wc_reg.fill(0.0)
+        self.org.elig_ep.fill(0.0)
+        self.org.think_streak = 0
+        self.org.last_mode = "think"
+        self.org.last_wave_rel_res = 1.0
+
+        self.trial_number += 1
+        self.trial_first_capture_step = None
+        self._starved_cooldown = 0
         obs = self.world.observe()
         self.org.last_feelers = self.org._build_feelers(float(obs["pos"][0]), float(obs["pos"][1]), float(obs["heading"]))
 
@@ -193,6 +255,10 @@ class D419MazeObservatoryAdapter(ObservatoryAdapter):
             "lyapunov_violations": int(self.org.lyapunov_violations),
             "bond_cut_l1": round(float(self.org.total_bond_cut_l1), 2),
             "bond_grow_l1": round(float(self.org.total_bond_grow_l1), 2),
+            "trial_number": int(self.trial_number),
+            "trial_first_capture_step": self.trial_first_capture_step,
+            "trial1_capture_step": self.trial1_capture_step,
+            "trial_history": list(self.trial_history[-6:]),
             "ep_invariant_ok": bool(self.org.lyapunov_violations == 0 and self.org.max_hermiticity_err <= 1e-12),
             "interventions": {
                 "wc_zero": bool(self.org.wc_ablation_zero),
@@ -236,6 +302,10 @@ class D419MazeObservatoryAdapter(ObservatoryAdapter):
                 dec = self.org.step(obs)
                 cons = self.world.apply_action(dec)
                 self.org.observe_consequence(cons)
+                if self.trial_first_capture_step is None and int(self.world.goal_captures) >= 1:
+                    self.trial_first_capture_step = int(self.world.step_count)
+                    if self.trial_number == 1 and self.trial1_capture_step is None:
+                        self.trial1_capture_step = int(self.world.step_count)
             return self._build_frame()
 
     def get_observatory_frame(self) -> dict[str, Any]:
@@ -257,9 +327,15 @@ class D419MazeObservatoryAdapter(ObservatoryAdapter):
                         dec = self.org.step(obs)
                         cons = self.world.apply_action(dec)
                         self.org.observe_consequence(cons)
+                        if self.trial_first_capture_step is None and int(self.world.goal_captures) >= 1:
+                            self.trial_first_capture_step = int(self.world.step_count)
+                            if self.trial_number == 1 and self.trial1_capture_step is None:
+                                self.trial1_capture_step = int(self.world.step_count)
             elif name == "set_speed":
                 sp = _require_finite(params.get("speed", 1.0), "speed")
                 self.speed = max(0.1, min(8.0, sp))
+            elif name == "new_trial":
+                self._start_new_trial_keep_memory()
             elif name == "reset":
                 if "seed" in params and params["seed"] is not None:
                     s_val = int(params["seed"])

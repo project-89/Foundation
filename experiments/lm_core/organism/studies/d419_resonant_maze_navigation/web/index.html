@@ -49,7 +49,8 @@
             <span>Rate <strong id="speed-readout">1.00x</strong></span>
             <input type="range" min="0.25" max="6" step="0.25" value="1" data-cmd="set_speed">
           </label>
-          <button type="button" class="btn btn-reset" data-cmd="reset">Reset</button>
+          <button type="button" class="btn btn-trial" data-cmd="new_trial" title="Return same amoeba to Start while KEEPING its learned wall-scar map and custom walls">New Trial (Keep Map)</button>
+          <button type="button" class="btn btn-reset" data-cmd="reset" title="Spawn a brand-new blank-slate amoeba (wipes maze memory)">Reset (Wipe)</button>
         </div>
 
         <div class="ctrl-group">
@@ -137,6 +138,7 @@
       </section>
 
       <div class="telemetry-strip">
+        <div class="t-item"><span>Trial</span><strong id="tel-trial">#1</strong></div>
         <div class="t-item"><span>Step</span><strong id="tel-step">0</strong></div>
         <div class="t-item"><span>Preset</span><strong id="tel-preset">u_cup</strong></div>
         <div class="t-item"><span>Coherence</span><strong id="tel-coh">0.000</strong></div>
