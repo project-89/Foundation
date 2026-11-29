@@ -1,0 +1,201 @@
+{
+  "study_id": "d410_working_context_freeroll",
+  "version": "wave6_track6b_wseq_v2_4",
+  "generator_optimize_flag": 0,
+  "generator_py_vs_pyO_report_sha256": {
+    "python3_report_sha256": "6e8b808dd67b8f366c2b93d50b487098f4894924ecd4fec6c0cd5de4d30810ae",
+    "python3_O_report_sha256": "6e8b808dd67b8f366c2b93d50b487098f4894924ecd4fec6c0cd5de4d30810ae",
+    "byte_identical": true
+  },
+  "zero_bare_asserts": {
+    "seq_organism_v2_4.py": 0,
+    "run_v2_4.py": 0,
+    "generate_report.py": 0
+  },
+  "prereg_lock_sha256": "98eb9e2c47a8209323b0e9e64bfef3037798e855b915e9e38d3a52bcd7c85038",
+  "r1_comprehensive_seed_freshness": {
+    "d410_dev_scripts_hits_341_360": {
+      "dev_diag_w12.py": [],
+      "dev_proto_w1234.py": []
+    },
+    "d410_results_dev_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "prior_wseq_dirs": [
+      "d394_directed_seq_v2_1",
+      "d399_wseq_v22_falsifiers",
+      "d405_wseq_autonomous_clock"
+    ],
+    "n_prior_wseq_json_files": 23,
+    "n_prior_wseq_unique_contents": 23,
+    "n_prior_wseq_unique_seeds": 55,
+    "prior_wseq_seeds_min": 101,
+    "prior_wseq_seeds_max": 340,
+    "matches_lock_prior_wseq_seeds": true,
+    "wseq_overlap_with_341_360": [],
+    "neighbor_studies_d406_d411": {
+      "d406_octahedral_2T_vs_S4": {
+        "n_json_files": 4,
+        "overlap_341_360": []
+      },
+      "d407_v1_true_holonomy": {
+        "n_json_files": 21,
+        "overlap_341_360": []
+      },
+      "d408_journal_controls": {
+        "n_json_files": 4,
+        "overlap_341_360": []
+      },
+      "d409_multihop_algebraic_composition": {
+        "n_json_files": 0,
+        "overlap_341_360": []
+      },
+      "d411_delayed_temporal_credit": {
+        "n_json_files": 10,
+        "overlap_341_360": []
+      }
+    },
+    "all_other_studies_dirs_scanned": 180,
+    "all_other_studies_jsons_scanned": 4320,
+    "unrelated_non_wseq_study_overlaps": {
+      "d313_fresh": [
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352
+      ],
+      "d319_context_fresh": [
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360
+      ],
+      "d400_frobenius_schur_control": [
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355
+      ]
+    }
+  },
+  "p2_import_verification": {
+    "n_verified_modules": 12,
+    "n_core_git_files_checked": 10,
+    "lock_vs_run_vs_live_equal": true,
+    "all_lm_core_from_frontier": true,
+    "frontier_head": "0a9d0eb495d55a617dcb00dd7e4770d4106c9621",
+    "git_status_v1_organism_core": ""
+  },
+  "r12_d405_defaults_verification": {
+    "d405_results_sha256": "62bdf9cddd96b16098a457c0052acd261866649e71eebb11ef945addd5d94318",
+    "d405_run_v2_3_sha256": "7d3b2944a456329dd012fd6b69da6b7d8a80897b9001de510127b3a78196f7fa",
+    "verified_identical_default_params": {
+      "ctx_gain": 0.9,
+      "ctx_baseline": 0.9,
+      "ctx_min": 0.45,
+      "ctx_max": 1.45,
+      "seq_scale": 26.0,
+      "mouth_free_gain": 2.4,
+      "slow_charge": 1.5,
+      "slow_decay": 0.075,
+      "pm_units": 64
+    },
+    "verified_identical_fhn_params": {
+      "pm_mu": 25.0,
+      "pm_half_cycle_steps": 10000,
+      "refrac_charge": 0.04,
+      "refrac_decay": 0.0,
+      "refrac_strength": 6.0,
+      "refrac_thresh": 0.58,
+      "refrac_off_thresh": 0.15,
+      "refrac_tau_v": 0.05,
+      "refrac_arousal_gain": 4.0
+    }
+  },
+  "p3_timestamp_monotonicity": {
+    "locked_at_utc": "2026-11-27T09:04:02.673051+00:00",
+    "fresh_started_at_utc": "2026-11-27T09:04:03.698921+00:00",
+    "fresh_finished_at_utc": "2026-11-27T09:26:58.883466+00:00",
+    "strictly_ordered": true,
+    "dev_code_matches_frozen_lock": true
+  },
+  "p4_deterministic_reexecution": {
+    "seed_341_py_optimize0_match": true,
+    "seed_341_pyO_optimize1_match": true,
+    "seed_341_clean_numba_cache_match": true
+  },
+  "s1_statistics_verification": {
+    "n_tests_verified_dp_and_bruteforce_2m": 11,
+    "n_tie_free_scipy_wilcoxon_verified": 2,
+    "n_scipy_binomtest_verified": 11,
+    "total_opposed_seeds": 0,
+    "markdown_table_lint_errors": 0
+  },
+  "w4_invariants_verified": {
+    "W1_active_wc_max_refrac_inh_during_ep": 0.0,
+    "W1_active_wc_max_gate_during_encode_ep": 0.0,
+    "W1_active_wc_max_ep_grad_rel_err": 0.0,
+    "W1_active_wc_max_e2e_dC": 0.0,
+    "W1_active_wc_max_herm_err": 0.0,
+    "W1_active_wc_max_roll_refrac_inh": 0.0,
+    "W1_active_wc_all_cond_rail_hits": 0,
+    "W1_active_wc_all_cond_teleports": 0,
+    "W3_M6_t2_max_refrac_inh_during_ep": 0.0,
+    "W3_M6_t4_max_refrac_inh_during_ep": 0.0,
+    "W3_M6_t2_max_gate_during_encode_ep": 0.0,
+    "W3_M6_t4_max_gate_during_encode_ep": 0.0,
+    "W3_M6_t2_max_ep_grad_rel_err": 0.0,
+    "W3_M6_t4_max_ep_grad_rel_err": 0.0,
+    "W3_M6_t2_max_e2e_dC": 8.114056880022812e-10,
+    "W3_M6_t4_max_e2e_dC": 1.0963032762536134e-08,
+    "W3_M6_t2_max_herm_err": 0.0,
+    "W3_M6_t2_max_roll_refrac_inh": 0.0,
+    "W3_M6_t2_rail_hits": 0,
+    "W3_M6_t4_rail_hits": 0,
+    "W3_M6_t2_teleports": 0,
+    "W3_M6_t4_teleports": 0,
+    "all_conditions_phase_teleports_total": 0,
+    "all_conditions_rail_hits_hidden_total": 0
+  },
+  "artifact_sha256": {
+    "seq_organism_v2_4.py": "03e949777bd652b341d7fa40f68af77ba05a429c9c003c03a845acd9c33223a3",
+    "run_v2_4.py": "6eeea3a6fa7b46d68109ede75b1ffa82a7eaa6aa31988beac04ac49ff44fe10d",
+    "generate_report.py": "432501a7573b8bec68742f76e73d0e190a3dc38f669ac741dd1c03ace54daf9d",
+    "PREREG_LOCK.json": "98eb9e2c47a8209323b0e9e64bfef3037798e855b915e9e38d3a52bcd7c85038",
+    "dev_proto_w1234.py": "6c016597f6b67f40887945e4a457bdc97556e60fb465f1cf665f4292e9dfda1a",
+    "dev_diag_w12.py": "31d99c87687b7efa364cff309e7f3674e138c70ff01f55182f2642a1e4debb47",
+    "results_dev.json": "1dbb19a274032687f7afa66112b4f479c1f2a12ce64051ec9d1131b9bf298a21",
+    "results_fresh.json": "f823d713ffb567a496c4e075bffe574c5cf4d1396ccbe869bbc112933d4f7006",
+    "determinism_s341_py.json": "1b2588b6b010a95a864d4b93289eb3ca1451677b8c5af5a491f4ceb7a9762a05",
+    "determinism_s341_pyO.json": "c00fda6dffd2c79d6442e76007bbabb6f059ae64fee8329224f3c3508c00f8a3",
+    "determinism_s341_clean_cache.json": "10b65999091f88da1e8c58b480a302f22c10b201b91d7aab592520217fb270b8",
+    "REPORT.md": "6e8b808dd67b8f366c2b93d50b487098f4894924ecd4fec6c0cd5de4d30810ae"
+  }
+}

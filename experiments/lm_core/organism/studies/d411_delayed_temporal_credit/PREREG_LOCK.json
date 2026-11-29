@@ -1,0 +1,390 @@
+{
+  "schema_version": "d411_delayed_temporal_credit_prereg_v3",
+  "claim_id": "LM-TEMPORAL-CREDIT",
+  "rungs": [
+    "TEMPORAL-1",
+    "TEMPORAL-2",
+    "TEMPORAL-3"
+  ],
+  "cohort_role": "CONFIRMATORY_REPLICATION_V3_ZERO_DEVIATION",
+  "prior_cohort_disposition": "Seeds 601-620 (results_d411_v2_seeds601_620.json) archived as Exploratory Cohort v2 per AMENDMENT_v1_v2.json.",
+  "locked_at_utc": "2026-11-27T10:04:10Z",
+  "sys_flags_optimize": 0,
+  "library_versions": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.64.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "code_and_dev_sha256": {
+    "temporal_credit_tasks.py": "394ac79e6ccacd92349eb15938c46d42627adbd27df0cf77c3e01e1e2719417d",
+    "oscillator_credit_engine.py": "0e4de9acaa3c3db579e538d7f550c92746b8c70ebe06f6fc20bfde94bcc7f046",
+    "dev_sweep_d411.py": "e7cd48a3c81d7028f0201cbfffc7bf4ea913a158d52fade42107b2e402a47d4b",
+    "run_d411_temporal_credit.py": "7356ee341071f1e4de0f91d0e6e86c465a7143de8268c09445bf96cd459ebc82",
+    "generate_report.py": "2f08fb3804cf97a329593a9c95291f66d12eddcf57e945bb08f338967d3addc0",
+    "dev_sweep_d411.json": "097987365787f0971fa366169be4f21d2d0ec21104e79c464521f7e5b98b8a73",
+    "AMENDMENT_v1_v2.json": "3a82fe8e2ab46f16d30d268383940c2c539690e108c1dec12122d86fe2d4d1b9"
+  },
+  "dev_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "archived_v2_seeds": [
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620
+  ],
+  "fresh_seeds": [
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640
+  ],
+  "n_fresh_seeds": 20,
+  "arms": [
+    "EP_Elig",
+    "EP_SR",
+    "EP_NoElig",
+    "EP_ShufElig",
+    "BPTT_Ref"
+  ],
+  "diagnostic_and_ablation_arms": [
+    "EP_Elig_TraceZero",
+    "EP_NoElig_a0",
+    "EP_Elig_Ungated",
+    "EP_SR_matched_ge",
+    "EP_TD_noSR",
+    "EP_SR_ShufCritic",
+    "EP_Elig_g1",
+    "EP_Elig_g090"
+  ],
+  "arm_param_counts": {
+    "EP_Elig": {
+      "body_params": 144,
+      "temporal_organ_params": 1,
+      "total_params": 145,
+      "is_physical_organism": true,
+      "uses_reverse_traversal": false,
+      "controller_type": "commit_gated_bond_trace"
+    },
+    "EP_SR": {
+      "body_params": 144,
+      "temporal_organ_params": 156,
+      "total_params": 300,
+      "is_physical_organism": true,
+      "uses_reverse_traversal": false,
+      "controller_type": "commit_gated_bond_trace_plus_linear_SR_critic"
+    },
+    "EP_TD_noSR": {
+      "body_params": 144,
+      "temporal_organ_params": 12,
+      "total_params": 156,
+      "is_physical_organism": true,
+      "uses_reverse_traversal": false,
+      "controller_type": "commit_gated_bond_trace_plus_linear_TD_critic_M_frozen_I"
+    },
+    "EP_SR_ShufCritic": {
+      "body_params": 144,
+      "temporal_organ_params": 156,
+      "total_params": 300,
+      "is_physical_organism": true,
+      "uses_reverse_traversal": false,
+      "controller_type": "300param_matched_shuffled_critic_null"
+    },
+    "EP_NoElig": {
+      "body_params": 144,
+      "temporal_organ_params": 1,
+      "total_params": 145,
+      "is_physical_organism": true,
+      "uses_reverse_traversal": false,
+      "controller_type": "outcome_slot_1step_EP_passive_carry_argmax"
+    },
+    "EP_NoElig_a0": {
+      "body_params": 144,
+      "temporal_organ_params": 1,
+      "total_params": 145,
+      "is_physical_organism": true,
+      "uses_reverse_traversal": false,
+      "controller_type": "outcome_slot_1step_EP_passive_carry_committed_a0"
+    },
+    "EP_ShufElig": {
+      "body_params": 144,
+      "temporal_organ_params": 1,
+      "total_params": 145,
+      "is_physical_organism": true,
+      "uses_reverse_traversal": false,
+      "controller_type": "magnitude_matched_misaligned_outcome_null"
+    },
+    "EP_Elig_TraceZero": {
+      "body_params": 144,
+      "temporal_organ_params": 1,
+      "total_params": 145,
+      "is_physical_organism": true,
+      "uses_reverse_traversal": false,
+      "controller_type": "mid_delay_trace_zero_ablation_kappa0"
+    },
+    "EP_Elig_Ungated": {
+      "body_params": 144,
+      "temporal_organ_params": 1,
+      "total_params": 145,
+      "is_physical_organism": true,
+      "uses_reverse_traversal": false,
+      "controller_type": "ungated_every_settle_trace_interference_control"
+    },
+    "BPTT_Ref": {
+      "body_params": 144,
+      "temporal_organ_params": 0,
+      "total_params": 144,
+      "is_physical_organism": false,
+      "uses_reverse_traversal": true,
+      "controller_type": "non_physical_recurrent_BPTT_reference"
+    }
+  },
+  "dev101_v3_parity": {
+    "task_a_d4_EP_Elig_v3": 0.815,
+    "task_a_d4_EP_SR_v3": 0.78,
+    "task_b_EP_Elig_v3": 0.82,
+    "task_b_EP_SR_v3_once_decay": 0.485,
+    "dev_sweep_v2_body_params_verified": 144
+  },
+  "physical_body_spec": {
+    "substrate": "Reciprocal U(1) Kuramoto / XY coupled-oscillator body + digital forward three-factor controller",
+    "n_in": 6,
+    "n_hid": 12,
+    "n_out": 4,
+    "n_osc": 22,
+    "n_actions": 4,
+    "p_body_reciprocal_bonds": 144,
+    "p_bptt_matched_params": 144,
+    "p_sr_temporal_organ_params": 156,
+    "alpha_anchor": 0.95,
+    "w_init_std": 0.18,
+    "w_max": 0.95,
+    "w_decay_once_per_episode": 0.0005,
+    "branch_guard_rad": 0.25,
+    "t_act_prod": 0.5,
+    "prod_beta": 0.002,
+    "prod_tol": 1e-05,
+    "prod_max_steps": 1200,
+    "gradcheck_beta": 0.002,
+    "gradcheck_tol": 1e-11,
+    "gradcheck_cos_min": 0.9999,
+    "gradcheck_rel_max": 0.001,
+    "gradcheck_prod_cos_min": 0.99,
+    "g_commit_disclosure": "g_commit is a harness-provided decision-timing gate (living_mind.json agency_gate port); distractor interference without gating is explicitly measured by EP_Elig_Ungated.",
+    "bptt_framing": "EXPLICITLY NON-PHYSICAL RECURRENT REFERENCE (reverse-time trajectory tape + exact BPTT); NOT an organism claim and NOT a same-substrate ceiling (the same-substrate ceiling is EP_Elig at Delta=0)."
+  },
+  "task_specs": {
+    "task_a": {
+      "name": "Single-Commit Delayed Credit with Fast-Phase Erasure (TEMPORAL-2)",
+      "n_cues": 8,
+      "n_actions": 4,
+      "chance_acc": 0.25,
+      "sigma_in_rad": 0.25,
+      "n_train": 1600,
+      "n_eval_heldout": 200,
+      "primary_delta": 4,
+      "horizon_deltas_primary": [
+        2,
+        4,
+        6
+      ],
+      "passive_probe_deltas": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "trace_attenuation_boundary_deltas": [
+        16,
+        32
+      ],
+      "kappa_dose_response_grid": [
+        0.0,
+        0.25,
+        0.5,
+        1.0
+      ]
+    },
+    "task_b": {
+      "name": "Two-Hop Composed Delayed Credit Without Reverse Traversal (TEMPORAL-3)",
+      "delta1": 4,
+      "delta2": 4,
+      "outcome_step_index": 10,
+      "long_span_delta1": 8,
+      "long_span_delta2": 8,
+      "sigma_in_rad": 0.2,
+      "n_train": 3000,
+      "n_eval_heldout": 200,
+      "chance_joint_acc": 0.125,
+      "hop2_only_ceiling": 0.5,
+      "optimal_joint_acc": 1.0
+    }
+  },
+  "frozen_arms": {
+    "EP_Elig": {
+      "lr": 0.03,
+      "gamma_e": 0.75,
+      "t_act": 0.5
+    },
+    "EP_SR": {
+      "lr": 0.02,
+      "gamma_e": 0.8,
+      "t_act": 0.5,
+      "gamma_sr": 0.95,
+      "alpha_sr_m": 0.14,
+      "alpha_sr_r": 0.14
+    },
+    "EP_NoElig": {
+      "lr": 0.03,
+      "gamma_e": 0.75,
+      "t_act": 0.5
+    },
+    "EP_ShufElig": {
+      "lr": 0.03,
+      "gamma_e": 0.75,
+      "t_act": 0.5
+    },
+    "EP_Elig_TraceZero": {
+      "lr": 0.03,
+      "gamma_e": 0.75,
+      "t_act": 0.5
+    },
+    "BPTT_Ref": {
+      "lr": 0.05,
+      "val_coef": 0.5,
+      "grad_clip": 5.0
+    },
+    "EP_SR_matched_ge": {
+      "lr": 0.02,
+      "gamma_e": 0.75,
+      "t_act": 0.5,
+      "gamma_sr": 0.95,
+      "alpha_sr_m": 0.14,
+      "alpha_sr_r": 0.14
+    },
+    "EP_NoElig_a0": {
+      "lr": 0.03,
+      "gamma_e": 0.75,
+      "t_act": 0.5
+    },
+    "EP_Elig_Ungated": {
+      "lr": 0.03,
+      "gamma_e": 0.75,
+      "t_act": 0.5
+    },
+    "EP_TD_noSR": {
+      "lr": 0.02,
+      "gamma_e": 0.8,
+      "t_act": 0.5,
+      "gamma_sr": 0.95,
+      "alpha_sr_m": 0.14,
+      "alpha_sr_r": 0.14
+    },
+    "EP_SR_ShufCritic": {
+      "lr": 0.02,
+      "gamma_e": 0.8,
+      "t_act": 0.5,
+      "gamma_sr": 0.95,
+      "alpha_sr_m": 0.14,
+      "alpha_sr_r": 0.14
+    },
+    "EP_Elig_g1": {
+      "lr": 0.03,
+      "gamma_e": 1.0,
+      "t_act": 0.5
+    },
+    "EP_Elig_g090": {
+      "lr": 0.03,
+      "gamma_e": 0.9,
+      "t_act": 0.5
+    }
+  },
+  "primary_inference": {
+    "unit_of_analysis": "n=20 independent fresh confirmatory seeds (621-640); ZERO pseudo-replicated episode-level CIs",
+    "confidence_intervals": "Seed-level Student-t 95% CI (df=19) plus deterministic percentile bootstrap (B=20000) and median/IQR",
+    "primary_test": "Exact TWO-SIDED tie-corrected 2^{n_nz} DP signed-rank permutation test with round(12) rational tie-rounding; scipy Wilcoxon (exact when tie-free, approx fallback logged) and exact two-sided sign test also logged",
+    "multiplicity_control": "Holm-Bonferroni across the 4 pre-declared primary contrasts (TC1-TC4) at family-wise alpha=0.05 (strictly two-sided)",
+    "secondary_multiplicity_control": "Benjamini-Hochberg (BH) and Benjamini-Yekutieli (BY) FDR across all pre-registered secondary contrasts, plus Leave-One-Seed-Out (LOO) robustness on TC1-TC4",
+    "temporal1_gate": "Non-crashing gate across ALL 20/20 fresh seeds (621-640) on random-init W0 across all 4 actions at T_act=0.50: centered two-phase EP matches exact FD gradients (direct cost and Boltzmann score) with min_cos >= 0.9999, max_rel <= 1e-3, production-tolerance non-stationary probe cos_prod >= 0.99, and operational Lean antisymmetric sin-trace symmetric update max_abs <= 1e-15 (vs reciprocal cos-EP L2 > 1e-3). Additionally logged on trained final W of EP_Elig for every seed.",
+    "preregistered_verdict_rule": "TEMPORAL CREDIT CONFIRMED if TEMPORAL-1 exactness gate passes on 20/20 fresh seeds AND TC1, TC2, TC3, and TC4 ALL reject at Holm-Bonferroni alpha=0.05 (two-sided) in the predicted positive direction; PARTIAL SUPPORT if TEMPORAL-1 passes and a proper non-empty subset of TC1-TC4 rejects in the predicted direction with zero opposite-sign rejections; FALSIFIED if TEMPORAL-1 fails OR zero of TC1-TC4 reject in the predicted direction OR any primary contrast rejects significantly in the opposite direction.",
+    "primary_hypotheses": [
+      {
+        "id": "TC1",
+        "name": "TEMPORAL-2 Commit-Slot Eligibility vs Outcome-Slot Passive-Carry Control (Task A, Delta=4)",
+        "formula": "ho_acc(EP_Elig, TaskA_d4) - ho_acc(EP_NoElig, TaskA_d4)",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "TC2",
+        "name": "Magnitude-Matched Causal Credit Alignment Falsifier (Task A, Delta=4)",
+        "formula": "ho_acc(EP_Elig, TaskA_d4) - ho_acc(EP_ShufElig, TaskA_d4)",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "TC3",
+        "name": "Two-Hop Delayed Credit Without Reverse Traversal vs Passive-Carry Control (Task B, 4+4)",
+        "formula": "joint_acc(EP_SR, TaskB) - joint_acc(EP_NoElig, TaskB)",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "TC4",
+        "name": "Mid-Delay Causal Trace-Zeroing Intervention Across Delta in {2, 4, 6}",
+        "formula": "mean_{d in {2,4,6}} [ho_acc(EP_Elig, TaskA_d) - ho_acc(EP_Elig_TraceZero, TaskA_d)]",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      }
+    ]
+  },
+  "secondary_prespecified_analyses": [
+    "Task A (Delta=4): EP_Elig - EP_NoElig_a0 (committed-action passive carry), EP_Elig - EP_Elig_Ungated (commit-gate isolation), EP_Elig_Ungated - EP_NoElig, EP_Elig_Delta0 - EP_Elig (same-substrate delay cost), EP_SR - EP_NoElig, EP_SR - EP_ShufElig, EP_Elig - EP_SR, and BPTT_Ref - EP_Elig (non-physical reference)",
+    "Task A (Delta=4) mid-delay trace-scaling dose-response: kappa in {0.0, 0.25, 0.50, 1.0} (kappa=0.50 vs 0.0, kappa=1.0 vs 0.25)",
+    "Task B (Delta1=4, Delta2=4) TEMPORAL-3 isolation suite: EP_SR - EP_ShufElig, EP_SR - EP_SR_ShufCritic (300-param null), EP_SR - EP_TD_noSR (M_sr isolation), EP_SR - EP_Elig, EP_SR_matched_ge - EP_Elig, EP_SR - EP_Elig_g1 (zero-decay Hop-1 step control), EP_Elig - EP_NoElig, BPTT_Ref - EP_SR, Hop-1 viability & Hop-2 conditional contrasts",
+    "Task B Long-Span Dissociation (Delta1=8, Delta2=8): EP_SR - EP_Elig, EP_SR_matched_ge - EP_Elig, EP_SR - EP_TD_noSR, EP_SR - EP_Elig_g1, EP_SR - EP_NoElig, EP_Elig - EP_NoElig",
+    "Non-tautological Dayan (1993) SR Revaluation Test: Hop-1 value shift Delta V_SR(z_1) vs model-free critic Delta V_MF(z_1) and vs M=I Delta V_noSR(z_1) after Hop-2-only reward-sign flip",
+    "Delay-horizon individual contrasts at Delta=2, 4, 6 (EP_Elig vs EP_NoElig and vs TraceZero)",
+    "Trace-attenuation boundary probes at Delta=16, 32 (gamma_e=0.75) plus Delta=32 recovery at gamma_e=0.90 and gamma_e=1.00 (EP_Elig_g090 - EP_Elig_g075, EP_Elig_g100 - EP_Elig_g075)",
+    "Passive-carry erasure on trained final W (EP_Elig and EP_NoElig) across Delta in {1, 2, 4, 6}: probe(t=0) - probe(t=Delta) plus tdelta_phasor_std",
+    "High-precision settling convergence sensitivity check (max_steps=5000 vs 1200) on seeds 621-623"
+  ]
+}

@@ -2,8 +2,9 @@
 Rung 0 (substrate) — UNIFIED MANIFOLD CAPSTONES (Integrative Synthesis across Rung-0 Pillars).
 
 This module synthesizes Foundation's formalized Rung-0 geometric and analytic pillars across
-four distinct sectors (NOTE: these four capstones are independent integrative syntheses built on
-a shared library of substrate modules; later capstones do not deductively depend on earlier ones):
+five sectors (NOTE: Sectors 1–3 are independent integrative syntheses built on a shared substrate
+library; Sector 4 welds the MotherSpine `SU(2)` trunk directly to `CouplingLaplacianPlatonic`,
+`UniversalCouplingManifold`, `ZeroNNFrontierTheorems`, `HourglassNematicWaist`, and Wave 6):
 
 - `CoherenceLandscapeCurvature` (Family 5: 2D von Mises Fisher–Rao metric, Legendre–Fenchel
   duality, intrinsic Liouville/Brioschi Gaussian curvature, global negative curvature, CLR `V''`)
@@ -14,6 +15,9 @@ a shared library of substrate modules; later capstones do not deductively depend
 - `PlatonicOscillatorBridge` + `OrthogonalHubFactorization` + `PlatonicSubspaceGeometry` +
   `BridgeLohe` + `NormalizedResidualRetraction` + `GeneralizedDirectedLoheField`
 - `PlaquetteCurvature` + `GibbsMetric` + `ChannelCapacity` + `CLR` + `BesselTuran`
+- `MotherSpine` + `SpineSU2` + `CouplingLaplacianPlatonic` + `UniversalCouplingManifold` +
+  `ZeroNNFrontierTheorems` + `HourglassNematicWaist` + `MultiHopCompositionObstruction` +
+  `WorkingContextDelayedCredit` (Sector 4 trunk welds)
 
 WHAT IS PROVEN (kernel-checked; zero `sorry`, standard axioms only):
 1. **Sector 1 (`unified_base_warped_retraction_hub_law`, `.mathematics` + concrete witness):**
@@ -44,10 +48,9 @@ WHAT IS PROVEN (kernel-checked; zero `sorry`, standard axioms only):
      whereas for `A = L_{qI}, B = L_{qJ}` on `ℍ` (both intertwining `loheRHS`), `commutatorLoop A B = -id`,
      forcing antipodal defect `2 ‖v‖` for all `v`, ruling out any 4-plaquette exact hub, forcing
      worst-edge 4-plaquette `O(4)` hub error `≥ ‖v‖ / 2`, and giving defect `2` on `loheRHS 1 qI`.
-   - `imQuatToR3_bracket_eq_cross` (`.mathematics`): explicit ℝ-linear map `imQuatToR3 : ℍ → (Fin 3 → ℝ)`
-     satisfying the exact `𝔰𝔲(2) ≅ 𝔰𝔬(3)` Lie-algebra homomorphism with `1/2` normalization:
-     `imQuatToR3 ((1/2) • (p*q - q*p)) = imQuatToR3 p ⨯₃ imQuatToR3 q` for all pure-imaginary `p, q`,
-     recovering `PlaquetteCurvature.plaquette_so3` directly as a corollary.
+   - `imQuatToR3_lie_isomorphism` & `imQuatToR3_plaquette_so3` (`.mathematics`): explicit
+     bijective ℝ-linear Lie-algebra isomorphism `(Im ℍ, (1/2)[·,·]) ≅ (ℝ³, ⨯₃)` (with helper
+     `imQuatToR3_bracket_eq_cross`), recovering `PlaquetteCurvature.plaquette_so3` directly as a corollary.
 4. **Sector 3 — Supercritical CLR Equilibrium, Turán Stability, Negative Curvature & Finite-Grid Gibbs:**
    - `universal_vonMises_curvature_and_capacity_law` (`.mathematics`): cleanly isolates all
      universal `K > 0` Fisher–Rao, negative curvature (deduced from `F₁ > 0`, `F₂ > 0`), and
@@ -65,12 +68,52 @@ WHAT IS PROVEN (kernel-checked; zero `sorry`, standard axioms only):
      cosine susceptibility (`d/dK ⟨cos θ⟩_K = Var_K(cos θ) ≥ 0`) and multi-bond tree diagonalization
      as the discrete finite-grid counterpart to continuum `CoherenceLandscapeCurvature` (continuum
      `N → ∞` convergence is explicitly outside scope).
+5. **Sector 4 — Mother-Spine Trunk Unification (`.rooted` across `MotherSpine`, `SpineSU2`, `BridgeLohe`, `CouplingLaplacianPlatonic`, `UniversalCouplingManifold`, `ZeroNNFrontierTheorems`, `HourglassNematicWaist`, & Wave 6):**
+   - `quat_nematic_force_eq_loheRHS`: proves on `S³ ⊂ ℍ` (for arbitrary `N : ℕ`, `‖q i‖ = 1`) that
+     `quatNematicField q i = (1/N) ∑_j ⟪q_i, q_j⟫ q_j` equals `(nematicCov z).mulVec (z i)`, that
+     `loheRHS` evaluated at `quatNematicField q i` equals `HourglassWaist.nematicTangentialForce z i`
+     (both being `-P⊥(C_z z_i)`), exports the repulsive descent sign `⟪loheRHS, quatNematicField⟫ = -‖loheRHS‖²`,
+     and proves `O(4)` equivariance and exact `participationRatio` invariance.
+   - `motherSpine_su2_hourglass_nematic_trunk_law`: couples `MotherSpine`, `SpineSU2`,
+     `CouplingLaplacianPlatonic`, `UniversalCouplingManifold`, `ZeroNNFrontierTheorems`, and
+     `HourglassNematicWaist` through ONE unit-quaternion state `q` and its quenched Gram coupling
+     `K_gram i j = (1/n) ⟪q_i, q_j⟫` (alongside the arbitrary-`K` spine baseline on `q`): proves
+     `coupledLoheGradRHS (quatGramCoupling q) q k = loheRHS (q k) (quatNematicField q k)`,
+     `couplingLoheHamiltonian (quatGramCoupling q) q = n * ‖C_z‖_F² = n / PR(z) = 4 n E_nem(z)`,
+     the direct nonnegative-Gram `MotherSpine` / `SpineSU2` quenched snapshot
+     (`motherEnergy = su2Energy = -2 n / PR(z)`, minimized at rank-1 collapse `PR = 1`, and
+     `su2Flow = toMatrixℂ (-2 • loheRHS)` with `quatToR4` image `-2 • F_nem` and crowding-ascent
+     inner product `+2 ‖loheRHS‖² ≥ 0`, explicitly opposing repulsive nematic anti-collapse `+F_nem`),
+     the PR-fitted waist radius `r₀' = √(PR(z))` (`|K_cat(r₀', ℓ₀, ℓ₀)| = ‖C_z‖_F²`), and exact
+     general satisfiability `(∃ ℓ, PR(z) = (catenoidRadius r₀ ℓ₀ ℓ)²) ↔ r₀² ≤ PR(z)`.
+   - `motherSpine_wave6_transport_and_eligibility_bridge`: couples ONE `DihedralGroup m →* SU2`
+     homomorphism (`3 ≤ m`), a **site-local** word assignment `wd : Fin n → List (DihedralGroup m)`,
+     and ONE `MotherSpine` `SU(2)` state `s` (`tr ws i := ⟨φ (ws i).prod * (s i).frame, (s i).amp⟩`):
+     exports explicitly that every dihedral `SU(2)` hom factors through the central `ℤ/2 = {1, -I₂}`
+     subgroup (`∀ g, φ g = 1 ∨ φ g = negOneSU2`), and proves that single-site kernel edits
+     (`Function.update wd i w'` for `r 2 :: wd i`, `(wd i).reverse`, or `perturbAt (r 2) (wd i) h_idx`)
+     preserve `tr wd' = tr wd`, `SpineSU2.su2Energy`, `MotherSpine.motherEnergy`, `bondSig`, and
+     `WorkingContextDelayedCredit.forwardElig = Foundation.Rung0.eligibility`, whereas non-kernel
+     dihedral edits inside the same `DihedralGroup 3 →* SU(2)` transport family can change all three
+     (witnessed strictly in-family in Part 3 below).
+   - `capstone4_nonvacuity_witness`: concrete non-vacuity witnesses (`N = 8` antipodal quaternion basis
+     with `PR = 4, r₀ = 2, F_nem = 0, |K_cat| = 1/4`; `n = 2` nonnegative-Gram pair `(1, qI)` with
+     `MotherSpine.motherEnergy = SpineSU2.su2Energy = -2`; plus explicit in-family `DihedralGroup 3 →* SU(2)`
+     sign-character witness `φ_sgn` showing a single-site kernel edit `update wd 1 [r 2]` preserves
+     `tr wd_ker = tr wd` and `su2Energy = -8` (hence `motherEnergy = -8, bondSig 0 1 = 2` via
+     `tr wd_ker = tr wd`), while a single-site non-kernel dihedral edit `update wd 1 [sr 0]` shifts
+     `su2Energy = motherEnergy = 0` and `bondSig 0 1 = -2`).
 
 HARD BOUNDARY (do not round up):
 - Proves exact mathematical/geometric syntheses across Foundation's formalized Rung-0 substrate
   models. Does NOT claim empirical zero holonomy, exact isometric spokes, or exact von Mises
   statistics in arbitrary trained neural networks without measurement, nor continuum convergence
   of finite phase grids as `N → ∞`.
+- Every homomorphism `φ : DihedralGroup m →* SU(2)` lands in the central subgroup `{1, -I₂}`
+  (`DicyclicDihedralObstruction.dihedral_hom_su2_image_subset_pm_one`), so site-local dihedral
+  `φ`-transport in Capstone 4C acts as a site-wise `ℤ/2` sign `±1` rather than a non-abelian `SU(2)`
+  rotation; the contrast in `capstone4_nonvacuity_witness` Part 3 compares kernel vs. non-kernel
+  edits strictly inside `DihedralGroup 3 →* SU(2)`.
 -/
 import Mathlib
 import Foundation.Meta
@@ -79,15 +122,23 @@ import Foundation.Rung0_Substrate.BridgeLohe
 import Foundation.Rung0_Substrate.ChannelCapacity
 import Foundation.Rung0_Substrate.CLR
 import Foundation.Rung0_Substrate.CoherenceLandscapeCurvature
+import Foundation.Rung0_Substrate.CouplingLaplacianPlatonic
+import Foundation.Rung0_Substrate.DicyclicDihedralObstruction
 import Foundation.Rung0_Substrate.FiberBundleBaseRouting
 import Foundation.Rung0_Substrate.GeneralizedDirectedLoheField
 import Foundation.Rung0_Substrate.GibbsMetric
 import Foundation.Rung0_Substrate.GramWarpedMetric
+import Foundation.Rung0_Substrate.HourglassNematicWaist
+import Foundation.Rung0_Substrate.MotherSpine
+import Foundation.Rung0_Substrate.MultiHopCompositionObstruction
 import Foundation.Rung0_Substrate.NormalizedResidualRetraction
 import Foundation.Rung0_Substrate.OrthogonalHubFactorization
 import Foundation.Rung0_Substrate.PlaquetteCurvature
 import Foundation.Rung0_Substrate.PlatonicOscillatorBridge
 import Foundation.Rung0_Substrate.PlatonicSubspaceGeometry
+import Foundation.Rung0_Substrate.UniversalCouplingManifold
+import Foundation.Rung0_Substrate.WorkingContextDelayedCredit
+import Foundation.Rung0_Substrate.ZeroNNFrontierTheorems
 
 namespace Foundation.Rung0.UnifiedManifold
 
@@ -98,6 +149,11 @@ open Foundation.Rung0.FiberBundle
 open Foundation.Rung0.OrthogonalHub
 open Foundation.Rung0.PlatonicSubspace
 open Foundation.Rung0.PlatonicOscillatorBridge
+open Foundation.Rung0.CouplingLaplacianPlatonic
+open Foundation.Rung0.UniversalCouplingManifold
+open Foundation.Rung0.ZeroNNFrontier
+open Foundation.Rung0.HourglassWaist
+open Foundation.Rung0.MotherSpine
 open scoped BigOperators Matrix RealInnerProductSpace
 
 local notation "ℍ" => Quaternion ℝ
@@ -1103,6 +1159,745 @@ theorem finite_phaseGrid_cosine_fisher_response
 
 end Capstone3
 
+/-! ## 4. Sector 4: Mother-Spine Trunk Unification (Quenched Gram-Coupling Spine Weld, Hourglass Waist & Wave 6) -/
+
+section Capstone4
+set_option linter.unusedVariables.analyzeTactics true
+
+/-- Explicit coordinate map `ℍ → (Fin 4 → ℝ)` sending a quaternion to its four real components. -/
+def quatToR4 (q : ℍ) : Fin 4 → ℝ := ![q.re, q.imI, q.imJ, q.imK]
+
+/-- Quenched (frozen-state) real Gram coupling `K_gram(q)_{ij} := (1 / N) ⟪q_i, q_j⟫_ℝ`. -/
+noncomputable def quatGramCoupling {N : ℕ} (q : Fin N → ℍ) (i j : Fin N) : ℝ :=
+  (1 / (N : ℝ)) * inner ℝ (q i) (q j)
+
+/-- Nonnegative lift of `quatGramCoupling` into `Spine.Coupling (Fin N)` when all pairwise inner
+products are nonnegative (`∀ i j, 0 ≤ ⟪q_i, q_j⟫_ℝ`). -/
+noncomputable def quatGramCouplingNN {N : ℕ} (q : Fin N → ℍ)
+    (hnn : ∀ i j : Fin N, 0 ≤ inner ℝ (q i) (q j)) : Coupling (Fin N) :=
+  fun i j => ⟨quatGramCoupling q i j, mul_nonneg (by positivity) (hnn i j)⟩
+
+/-- Self-consistent pairwise quaternion nematic mean field `(1 / N) ∑_j ⟪q_i, q_j⟫ q_j` in `ℍ`. -/
+noncomputable def quatNematicField {N : ℕ} (q : Fin N → ℍ) (i : Fin N) : ℍ :=
+  ((1 / (N : ℝ)) : ℝ) • ∑ j : Fin N, inner ℝ (q i) (q j) • q j
+
+lemma quatNematicField_eq_gramSum {N : ℕ} (q : Fin N → ℍ) (i : Fin N) :
+    quatNematicField q i = ∑ j : Fin N, quatGramCoupling q i j • q j := by
+  unfold quatNematicField quatGramCoupling
+  rw [Finset.smul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [smul_smul]
+
+lemma inner_quat_eq_dot_quatToR4 (p q : ℍ) :
+    inner ℝ p q = ZeroNNFrontier.dot (quatToR4 p) (quatToR4 q) := by
+  rw [Quaternion.inner_def]
+  simp only [Quaternion.re_mul, Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star,
+    Quaternion.imK_star, ZeroNNFrontier.dot, Fin.sum_univ_four, quatToR4,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+  ring
+
+lemma quatToR4_zero : quatToR4 (0 : ℍ) = 0 := by
+  funext k; fin_cases k <;> rfl
+
+lemma quatToR4_add (p q : ℍ) : quatToR4 (p + q) = quatToR4 p + quatToR4 q := by
+  funext k; fin_cases k <;> simp [quatToR4]
+
+lemma quatToR4_sub (p q : ℍ) : quatToR4 (p - q) = quatToR4 p - quatToR4 q := by
+  funext k; fin_cases k <;> simp [quatToR4]
+
+lemma quatToR4_neg (p : ℍ) : quatToR4 (-p) = -quatToR4 p := by
+  funext k; fin_cases k <;> simp [quatToR4]
+
+lemma quatToR4_smul (a : ℝ) (p : ℍ) : quatToR4 (a • p) = a • quatToR4 p := by
+  funext k; fin_cases k <;> simp [quatToR4]
+
+lemma quatToR4_sum {ι : Type*} (s : Finset ι) (f : ι → ℍ) :
+    quatToR4 (∑ j ∈ s, f j) = ∑ j ∈ s, quatToR4 (f j) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [quatToR4_zero]
+  | @insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha, quatToR4_add, ih]
+
+lemma quatToR4_injective : Function.Injective quatToR4 := by
+  intro p q h
+  have h0 := congrFun h 0
+  have h1 := congrFun h 1
+  have h2 := congrFun h 2
+  have h3 := congrFun h 3
+  simp [quatToR4] at h0 h1 h2 h3
+  ext <;> assumption
+
+/-- Every linear isometry `R : ℍ ≃ₗᵢ[ℝ] ℍ` acts on `quatToR4` by an orthogonal matrix `M ∈ O(4)`. -/
+private lemma linearIsometryEquiv_quat_matrix (R : ℍ ≃ₗᵢ[ℝ] ℍ) :
+    ∃ M : Matrix (Fin 4) (Fin 4) ℝ,
+      M ∈ Matrix.orthogonalGroup (Fin 4) ℝ ∧
+      ∀ p : ℍ, quatToR4 (R p) = M.mulVec (quatToR4 p) := by
+  let b : Fin 4 → ℍ := ![⟨1, 0, 0, 0⟩, ⟨0, 1, 0, 0⟩, ⟨0, 0, 1, 0⟩, ⟨0, 0, 0, 1⟩]
+  let M : Matrix (Fin 4) (Fin 4) ℝ := fun k l => quatToR4 (R (b l)) k
+  have hdecomp : ∀ p : ℍ, p = ∑ l : Fin 4, quatToR4 p l • b l := by
+    intro p
+    ext <;> simp [Fin.sum_univ_four, b, quatToR4]
+  have hmul : ∀ p : ℍ, quatToR4 (R p) = M.mulVec (quatToR4 p) := by
+    intro p
+    conv_lhs => rw [hdecomp p]
+    rw [map_sum]
+    simp_rw [map_smul, quatToR4_sum, quatToR4_smul]
+    funext k
+    simp [Matrix.mulVec, dotProduct, M, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_comm]
+  have hb_orth : ∀ i j : Fin 4, inner ℝ (b i) (b j) = if i = j then 1 else 0 := by
+    intro i j
+    rw [inner_quat_eq_dot_quatToR4]
+    fin_cases i <;> fin_cases j <;>
+      simp [b, quatToR4, ZeroNNFrontier.dot, Fin.sum_univ_four]
+  have hM : M ∈ Matrix.orthogonalGroup (Fin 4) ℝ := by
+    rw [Matrix.mem_orthogonalGroup_iff']
+    ext i j
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, M]
+    have hdot : (∑ k : Fin 4, quatToR4 (R (b i)) k * quatToR4 (R (b j)) k) =
+        inner ℝ (R (b i)) (R (b j)) := (inner_quat_eq_dot_quatToR4 (R (b i)) (R (b j))).symm
+    rw [hdot, R.inner_map_map, hb_orth i j]
+  exact ⟨M, hM, hmul⟩
+
+/-- **CAPSTONE 4A (SPINE-ROOTED ZERO-NN NEMATIC ↔ `BridgeLohe.loheRHS` BRIDGE, `.rooted`):**
+Welds `ZeroNNFrontierTheorems` and `HourglassNematicWaist` onto Foundation's spine-rooted
+`BridgeLohe.loheRHS` on `S³ ⊂ ℍ` (for arbitrary `N : ℕ`, unified `‖q i‖ = 1` unit-sphere API):
+1. Field identity: `quatToR4 (quatNematicField q i) = (nematicCov z).mulVec (z i)`, identifying
+   the uncentered nematic tensor action `C_z z_i` with the pairwise mean field `(1/N) ∑_j ⟪q_i, q_j⟫ q_j`;
+2. Force identity: `loheRHS` evaluated at `quatNematicField q i` equals `nematicTangentialForce z i`
+   through `quatToR4` (both being `-P⊥(C_z z_i)`), and equals `coupledLoheGradRHS (quatGramCoupling q) q i`;
+3. Tangency `⟪loheRHS (q i) (quatNematicField q i), q i⟫ = 0`, repulsive descent sign
+   `⟪loheRHS (q i) (quatNematicField q i), quatNematicField q i⟫ = -‖loheRHS (q i) (quatNematicField q i)‖²`,
+   and stationarity iff `∃ lam, quatNematicField q i = lam • q i`;
+4. Full `O(4)` equivariance of `loheRHS` at the nematic field and `O(4)` invariance of `participationRatio z`. -/
+theorem quat_nematic_force_eq_loheRHS
+    {N : ℕ} (q : Fin N → ℍ) (hq : ∀ i : Fin N, ‖q i‖ = 1) :
+    let z : Fin N → Fin 4 → ℝ := fun i => quatToR4 (q i)
+    (∀ i : Fin N, ZeroNNFrontier.normSq (z i) = 1) ∧
+    (∀ i : Fin N, quatToR4 (quatNematicField q i) = Matrix.mulVec (nematicCov z) (z i)) ∧
+    (∀ i : Fin N, coupledLoheGradRHS (quatGramCoupling q) q i =
+      loheRHS (q i) (quatNematicField q i)) ∧
+    (∀ i : Fin N, quatToR4 (loheRHS (q i) (quatNematicField q i)) = nematicTangentialForce z i) ∧
+    (∀ i : Fin N, inner ℝ (loheRHS (q i) (quatNematicField q i)) (q i) = 0) ∧
+    (∀ i : Fin N, inner ℝ (loheRHS (q i) (quatNematicField q i)) (quatNematicField q i) =
+      -‖loheRHS (q i) (quatNematicField q i)‖ ^ 2) ∧
+    (∀ i : Fin N, loheRHS (q i) (quatNematicField q i) = 0 ↔
+      ∃ lam : ℝ, quatNematicField q i = lam • q i) ∧
+    (∀ (R : ℍ ≃ₗᵢ[ℝ] ℍ),
+      (∀ i : Fin N, R (loheRHS (q i) (quatNematicField q i)) =
+        loheRHS (R (q i)) (quatNematicField (fun j => R (q j)) i)) ∧
+      participationRatio (fun j => quatToR4 (R (q j))) = participationRatio z) := by
+  intro z
+  have hq_inner : ∀ i : Fin N, inner ℝ (q i) (q i) = 1 := by
+    intro i
+    rw [real_inner_self_eq_norm_sq, hq i]
+    norm_num
+  have hz_unit : ∀ i : Fin N, ZeroNNFrontier.normSq (z i) = 1 := by
+    intro i
+    change ZeroNNFrontier.dot (quatToR4 (q i)) (quatToR4 (q i)) = 1
+    rw [← inner_quat_eq_dot_quatToR4, hq_inner i]
+  have hfield : ∀ i : Fin N,
+      quatToR4 (quatNematicField q i) = Matrix.mulVec (nematicCov z) (z i) := by
+    intro i
+    unfold quatNematicField
+    rw [quatToR4_smul, quatToR4_sum]
+    funext k
+    simp only [Pi.smul_apply, smul_eq_mul, Finset.sum_apply, quatToR4_smul,
+      Matrix.mulVec, dotProduct, nematicCov, z]
+    simp_rw [inner_quat_eq_dot_quatToR4]
+    have hrhs :
+        (∑ l : Fin 4, ((∑ j : Fin N, quatToR4 (q j) k * quatToR4 (q j) l) / (N : ℝ)) *
+            quatToR4 (q i) l) =
+          (1 / (N : ℝ)) * ∑ j : Fin N,
+            ZeroNNFrontier.dot (quatToR4 (q i)) (quatToR4 (q j)) * quatToR4 (q j) k := by
+      unfold ZeroNNFrontier.dot
+      calc
+        ∑ l : Fin 4, ((∑ j : Fin N, quatToR4 (q j) k * quatToR4 (q j) l) / (N : ℝ)) *
+            quatToR4 (q i) l
+            = (1 / (N : ℝ)) * ∑ l : Fin 4, ∑ j : Fin N,
+                (quatToR4 (q i) l * quatToR4 (q j) l) * quatToR4 (q j) k := by
+                rw [Finset.mul_sum]
+                refine Finset.sum_congr rfl fun l _ => ?_
+                rw [div_eq_mul_inv, mul_assoc, ← mul_assoc _ (N : ℝ)⁻¹, mul_comm _ (N : ℝ)⁻¹,
+                  one_div, mul_assoc, Finset.sum_mul]
+                congr 1
+                refine Finset.sum_congr rfl fun j _ => by ring
+        _ = (1 / (N : ℝ)) * ∑ j : Fin N,
+              (∑ l : Fin 4, quatToR4 (q i) l * quatToR4 (q j) l) * quatToR4 (q j) k := by
+              congr 1
+              rw [Finset.sum_comm]
+              refine Finset.sum_congr rfl fun j _ => (Finset.sum_mul _ _ _).symm
+    exact hrhs.symm
+  have hgram : ∀ i : Fin N,
+      coupledLoheGradRHS (quatGramCoupling q) q i = loheRHS (q i) (quatNematicField q i) := by
+    intro i
+    unfold coupledLoheGradRHS
+    rw [quatNematicField_eq_gramSum]
+  have hlohe : ∀ i : Fin N,
+      quatToR4 (loheRHS (q i) (quatNematicField q i)) = nematicTangentialForce z i := by
+    intro i
+    rw [loheRHS_eq_loheVelocity (hq_inner i)]
+    unfold loheVelocity tangentProj nematicTangentialForce tangProj
+    rw [quatToR4_neg, quatToR4_sub, quatToR4_smul, inner_quat_eq_dot_quatToR4, hfield i]
+    funext k
+    simp [z]
+  have htan : ∀ i : Fin N, inner ℝ (loheRHS (q i) (quatNematicField q i)) (q i) = 0 := by
+    intro i
+    rw [inner_quat_eq_dot_quatToR4, hlohe i]
+    exact (nematic_tangential_force_identity_and_stationarity z i (hz_unit i)).1
+  have hdesc : ∀ i : Fin N,
+      inner ℝ (loheRHS (q i) (quatNematicField q i)) (quatNematicField q i) =
+        -‖loheRHS (q i) (quatNematicField q i)‖ ^ 2 := by
+    intro i
+    rw [inner_quat_eq_dot_quatToR4, hlohe i, hfield i,
+      (nematic_tangential_force_identity_and_stationarity z i (hz_unit i)).2.2.1,
+      ← real_inner_self_eq_norm_sq, inner_quat_eq_dot_quatToR4, hlohe i]
+    rfl
+  have hstat : ∀ i : Fin N, loheRHS (q i) (quatNematicField q i) = 0 ↔
+      ∃ lam : ℝ, quatNematicField q i = lam • q i := by
+    intro i
+    have h0 : loheRHS (q i) (quatNematicField q i) = 0 ↔ nematicTangentialForce z i = 0 := by
+      rw [← hlohe i]
+      constructor
+      · intro h; rw [h, quatToR4_zero]
+      · intro h
+        apply quatToR4_injective
+        rw [h, quatToR4_zero]
+    rw [h0, (nematic_tangential_force_identity_and_stationarity z i (hz_unit i)).2.2.2.2.1]
+    constructor
+    · rintro ⟨lam, hlam⟩
+      refine ⟨lam, quatToR4_injective ?_⟩
+      rw [hfield i, quatToR4_smul]
+      exact hlam
+    · rintro ⟨lam, hlam⟩
+      refine ⟨lam, ?_⟩
+      rw [← hfield i, hlam, quatToR4_smul]
+  have hO4 : ∀ (R : ℍ ≃ₗᵢ[ℝ] ℍ),
+      (∀ i : Fin N, R (loheRHS (q i) (quatNematicField q i)) =
+        loheRHS (R (q i)) (quatNematicField (fun j => R (q j)) i)) ∧
+      participationRatio (fun j => quatToR4 (R (q j))) = participationRatio z := by
+    intro R
+    constructor
+    · intro i
+      have hRfield : R (quatNematicField q i) = quatNematicField (fun j => R (q j)) i := by
+        unfold quatNematicField
+        rw [map_smul, map_sum]
+        congr 1
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [map_smul, R.inner_map_map]
+      rw [← hRfield]
+      exact loheRHS_equivariant_of_linearIsometryEquiv R (quatNematicField q i) (hq_inner i)
+    · obtain ⟨M, hM, hMmul⟩ := linearIsometryEquiv_quat_matrix R
+      have hfun : (fun j : Fin N => quatToR4 (R (q j))) = fun j => M.mulVec (z j) := by
+        funext j; exact hMmul (q j)
+      rw [hfun]
+      exact (participationRatio_ortho_invariant z M hM).2.2.2.2
+  exact ⟨hz_unit, hfield, hgram, hlohe, htan, hdesc, hstat, hO4⟩
+
+/-- **CAPSTONE 4B (QUENCHED GRAM-COUPLING MOTHER-SPINE ↔ NEMATIC ↔ HOURGLASS TRUNK LAW, `.rooted`):**
+Couples `MotherSpine`, `SpineSU2`, `CouplingLaplacianPlatonic`, `UniversalCouplingManifold`,
+`ZeroNNFrontierTheorems`, and `HourglassNematicWaist` through ONE unit-quaternion state
+`q : Fin n → ℍ` (`0 < n`, `∀ i, ‖q i‖ = 1`, `s := SpineSU2.ofQuat q hq 1`, `z := quatToR4 ∘ q`)
+and its quenched (frozen-state) Gram coupling `K_gram i j := (1 / n) ⟪q_i, q_j⟫`:
+1. **Baseline arbitrary symmetric `K : Coupling (Fin n)` upstream restatement on `q`:**
+   `MotherSpine.motherEnergy = SpineSU2.su2Energy K s` and
+   `SpineSU2.su2Flow K s k = toMatrixℂ ((-2) • coupledLoheGradRHS (Kr K) q k)`;
+2. **Exact quenched Gram-coupling weld (`CouplingLaplacianPlatonic` + `UniversalCouplingManifold` + `ZeroNNFrontier` + `HourglassWaist`):**
+   - `coupledLoheGradRHS (quatGramCoupling q) q k = loheRHS (q k) (quatNematicField q k)` with
+     `quatToR4` image `nematicTangentialForce z k`;
+   - `couplingLoheHamiltonian (quatGramCoupling q) q = n * ‖C_z‖_F² = n / PR(z) = 4 n E_nem(z)`;
+   - `1 ≤ PR(z) ≤ 4`, `PR(z) = 1 / ‖C_z‖_F²`, `E_nem(z) = 1 / (4 PR(z)) = uniformityEnergy 0 1 z`;
+3. **Direct nonnegative-Gram `MotherSpine` / `SpineSU2` quenched snapshot & exact sign opposition:**
+   whenever `hnn : ∀ i j, 0 ≤ ⟪q_i, q_j⟫` (lifting `quatGramCoupling` to `Kg : Coupling (Fin n)`),
+   `MotherSpine.motherEnergy (Kr Kg) 1 (su2Matrix ∘ s) = SpineSU2.su2Energy Kg s = -2 n ‖C_z‖_F² = -2 n / PR(z)`
+   (minimized at rank-1 collapse `PR = 1`), and
+   `SpineSU2.su2Flow Kg s k = toMatrixℂ ((-2) • loheRHS (q k) (quatNematicField q k))` with
+   `quatToR4 ((-2) • loheRHS ...) = (-2) • nematicTangentialForce z k` and
+   `⟪(-2) • loheRHS ..., quatNematicField q k⟫ = 2 ‖loheRHS ...‖² ≥ 0`.
+   Thus under the quenched Gram coupling, the attractive `MotherSpine` / `SpineSU2` flow is
+   **collapse-promoting (crowding-ascent)**, exactly anti-aligned (`-2 ×`) with the repulsive
+   nematic anti-collapse force `+F_nem`;
+4. **PR-fitted catenoid waist radius + exact general satisfiability iff:**
+   setting `r₀' := √(PR(z))` (a PR-fitted waist radius), `PR(z) = (catenoidRadius r₀' ℓ₀ ℓ₀)²` and
+   `|catenoidCurvature r₀' ℓ₀ ℓ₀| = ‖C_z‖_F² = 1 / PR(z)`; for any `r₀ > 0`,
+   `(∃ ℓ, PR(z) = (catenoidRadius r₀ ℓ₀ ℓ)²) ↔ r₀² ≤ PR(z)`, and at any such `ℓ`,
+   `|catenoidCurvature r₀ ℓ₀ ℓ| = r₀² ‖C_z‖_F⁴ = 4 r₀² (1 / (4 PR(z)²))`.
+*(Note: the quenched Gram snapshot freezes `K = K_gram(q)` at `q`; for `H(K_gram(q), q) = (1/n) ∑⟪q_i,q_j⟫²`,
+the self-consistent gradient `∇_{q_i} H = 4 • quatNematicField` is exactly `2×` the frozen-`K` gradient
+`2 • quatNematicField`, so the collapse-promoting direction is preserved up to a factor of 2. Under
+`hnn` (`∀ i j, 0 ≤ ⟪q_i, q_j⟫`), rank-1 collapse (`⟪q_i, q_j⟫² = 1`) forces `⟪q_i, q_j⟫ = 1`
+(all `q_i` equal), so the `PR = 1` minimum is attained inside the `hnn` regime. For the
+curvature-matched CLR root construction, see `HourglassWaist.unified_hourglass_clr_curvature_bridge`.)* -/
+theorem motherSpine_su2_hourglass_nematic_trunk_law
+    {n : ℕ} (hn : 0 < n) (K : Coupling (Fin n)) (hKsym : ∀ i j : Fin n, K i j = K j i)
+    (q : Fin n → ℍ) (hq : ∀ i : Fin n, ‖q i‖ = 1) (ℓ₀ : ℝ) :
+    let s : SpineSU2.SU2State n := SpineSU2.ofQuat q hq (fun _ => 1)
+    let z : Fin n → Fin 4 → ℝ := fun i => quatToR4 (q i)
+    (motherEnergy (Spine.Kr K) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+        (fun i => su2Matrix (s i)) = SpineSU2.su2Energy K s) ∧
+    (∀ k : Fin n, SpineSU2.su2Flow K s k =
+      Quaternion.toMatrixℂ ((-2 : ℝ) • coupledLoheGradRHS (Spine.Kr K) q k)) ∧
+    (∀ k : Fin n,
+      coupledLoheGradRHS (quatGramCoupling q) q k = loheRHS (q k) (quatNematicField q k) ∧
+      quatToR4 (coupledLoheGradRHS (quatGramCoupling q) q k) = nematicTangentialForce z k) ∧
+    (couplingLoheHamiltonian (quatGramCoupling q) q = (n : ℝ) * frobSq (nematicCov z) ∧
+      couplingLoheHamiltonian (quatGramCoupling q) q = (n : ℝ) / participationRatio z ∧
+      couplingLoheHamiltonian (quatGramCoupling q) q = 4 * (n : ℝ) * nematicCrowdingEnergy z) ∧
+    ((1 : ℝ) ≤ participationRatio z ∧ participationRatio z ≤ 4 ∧
+      participationRatio z = 1 / frobSq (nematicCov z) ∧
+      nematicCrowdingEnergy z = 1 / (4 * participationRatio z) ∧
+      nematicCrowdingEnergy z = uniformityEnergy 0 1 z) ∧
+    (∀ hnn : ∀ i j : Fin n, 0 ≤ inner ℝ (q i) (q j),
+      let Kg : Coupling (Fin n) := quatGramCouplingNN q hnn;
+      motherEnergy (Spine.Kr Kg) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+          (fun i => su2Matrix (s i)) = -(2 * (n : ℝ)) * frobSq (nematicCov z) ∧
+      SpineSU2.su2Energy Kg s = -(2 * (n : ℝ)) / participationRatio z ∧
+      (∀ k : Fin n, SpineSU2.su2Flow Kg s k =
+        Quaternion.toMatrixℂ ((-2 : ℝ) • loheRHS (q k) (quatNematicField q k))) ∧
+      (∀ k : Fin n,
+        quatToR4 ((-2 : ℝ) • loheRHS (q k) (quatNematicField q k)) =
+          (-2 : ℝ) • nematicTangentialForce z k) ∧
+      (∀ k : Fin n,
+        inner ℝ ((-2 : ℝ) • loheRHS (q k) (quatNematicField q k)) (quatNematicField q k) =
+          2 * ‖loheRHS (q k) (quatNematicField q k)‖ ^ 2)) ∧
+    (let r₀' : ℝ := Real.sqrt (participationRatio z);
+      0 < r₀' ∧
+      participationRatio z = (catenoidRadius r₀' ℓ₀ ℓ₀) ^ 2 ∧
+      |catenoidCurvature r₀' ℓ₀ ℓ₀| = frobSq (nematicCov z)) ∧
+    (∀ {r₀ : ℝ}, 0 < r₀ →
+      ((∃ ℓ : ℝ, participationRatio z = (catenoidRadius r₀ ℓ₀ ℓ) ^ 2) ↔
+        r₀ ^ 2 ≤ participationRatio z) ∧
+      (∀ ℓ : ℝ, participationRatio z = (catenoidRadius r₀ ℓ₀ ℓ) ^ 2 →
+        |catenoidCurvature r₀ ℓ₀ ℓ| = r₀ ^ 2 * (frobSq (nematicCov z)) ^ 2 ∧
+        |catenoidCurvature r₀ ℓ₀ ℓ| = 4 * r₀ ^ 2 * (1 / (4 * (participationRatio z) ^ 2)))) := by
+  intro s z
+  have h1 : motherEnergy (Spine.Kr K) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+      (fun i => su2Matrix (s i)) = SpineSU2.su2Energy K s :=
+    (motherEnergy_su2_eq_su2TwistedEnergy K (fun _ _ => (1 : SpineSU2.SU2)) s).trans
+      (su2TwistedEnergy_one_eq_su2Energy K s)
+  have h2 : ∀ k : Fin n, SpineSU2.su2Flow K s k =
+      Quaternion.toMatrixℂ ((-2 : ℝ) • coupledLoheGradRHS (Spine.Kr K) q k) :=
+    fun k => su2Flow_ofQuat_unit_eq_coupledLoheRHS K k (hKsym k) q hq
+  obtain ⟨hz_unit, _, hgram, hlohe, _, hdesc, _, _⟩ := quat_nematic_force_eq_loheRHS q hq
+  obtain ⟨_, hpr_pos, hpr_inv, hfrob_inv, hE_pr, hE_u⟩ :=
+    participationRatio_unit_eq_inv_frobSq hn z hz_unit
+  obtain ⟨hpr_ge1, hpr_le4, _, _⟩ := participationRatio_unit_bounds_and_iff hn z hz_unit
+  have hpr_le4' : participationRatio z ≤ 4 := by simpa using hpr_le4
+  have hn_ne : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hn)
+  -- Exact quenched Gram Hamiltonian identity: `H_Lohe(K_gram, q) = n * frobSq (nematicCov z)`
+  have hham_frob : couplingLoheHamiltonian (quatGramCoupling q) q = (n : ℝ) * frobSq (nematicCov z) := by
+    unfold couplingLoheHamiltonian quatGramCoupling
+    rw [frobSq_nematicCov_eq_avg_dot_sq hn z]
+    have hsum : (∑ i : Fin n, ∑ j : Fin n, (1 / (n : ℝ)) * inner ℝ (q i) (q j) * inner ℝ (q i) (q j)) =
+        (1 / (n : ℝ)) * ∑ i : Fin n, ∑ j : Fin n, (ZeroNNFrontier.dot (z i) (z j)) ^ 2 := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [inner_quat_eq_dot_quatToR4]
+      change (1 / (n : ℝ)) * ZeroNNFrontier.dot (z i) (z j) * ZeroNNFrontier.dot (z i) (z j) =
+        (1 / (n : ℝ)) * (ZeroNNFrontier.dot (z i) (z j)) ^ 2
+      ring
+    rw [hsum]
+    field_simp [hn_ne]
+  have hham_pr : couplingLoheHamiltonian (quatGramCoupling q) q = (n : ℝ) / participationRatio z := by
+    rw [hham_frob, hfrob_inv]
+    ring
+  have hham_E : couplingLoheHamiltonian (quatGramCoupling q) q = 4 * (n : ℝ) * nematicCrowdingEnergy z := by
+    rw [hham_frob]
+    unfold nematicCrowdingEnergy
+    ring
+  -- Direct nonnegative-Gram `MotherSpine` / `SpineSU2` quenched snapshot & exact sign opposition
+  have hnn_snap : ∀ hnn : ∀ i j : Fin n, 0 ≤ inner ℝ (q i) (q j),
+      let Kg : Coupling (Fin n) := quatGramCouplingNN q hnn;
+      motherEnergy (Spine.Kr Kg) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+          (fun i => su2Matrix (s i)) = -(2 * (n : ℝ)) * frobSq (nematicCov z) ∧
+      SpineSU2.su2Energy Kg s = -(2 * (n : ℝ)) / participationRatio z ∧
+      (∀ k : Fin n, SpineSU2.su2Flow Kg s k =
+        Quaternion.toMatrixℂ ((-2 : ℝ) • loheRHS (q k) (quatNematicField q k))) ∧
+      (∀ k : Fin n,
+        quatToR4 ((-2 : ℝ) • loheRHS (q k) (quatNematicField q k)) =
+          (-2 : ℝ) • nematicTangentialForce z k) ∧
+      (∀ k : Fin n,
+        inner ℝ ((-2 : ℝ) • loheRHS (q k) (quatNematicField q k)) (quatNematicField q k) =
+          2 * ‖loheRHS (q k) (quatNematicField q k)‖ ^ 2) := by
+    intro hnn Kg
+    have hKr_eq : Spine.Kr Kg = quatGramCoupling q := by
+      funext i j; rfl
+    have hKg_sym : ∀ i j : Fin n, Kg i j = Kg j i := by
+      intro i j
+      ext
+      change quatGramCoupling q i j = quatGramCoupling q j i
+      unfold quatGramCoupling
+      rw [real_inner_comm]
+    have hms_Kg : motherEnergy (Spine.Kr Kg) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+        (fun i => su2Matrix (s i)) = SpineSU2.su2Energy Kg s :=
+      (motherEnergy_su2_eq_su2TwistedEnergy Kg (fun _ _ => (1 : SpineSU2.SU2)) s).trans
+        (su2TwistedEnergy_one_eq_su2Energy Kg s)
+    have hsu2_eq : SpineSU2.su2Energy Kg s = -(2 * (n : ℝ)) * frobSq (nematicCov z) := by
+      unfold SpineSU2.su2Energy
+      have hterm : ∀ i j : Fin n,
+          Spine.Kr Kg i j * ((s i).amp : ℝ) * ((s j).amp : ℝ) *
+            (Matrix.trace ((s i).U * ((s j).U)ᴴ)).re =
+            2 * (quatGramCoupling q i j * inner ℝ (q i) (q j)) := by
+        intro i j
+        have htr : (Matrix.trace ((s i).U * ((s j).U)ᴴ)).re = 2 * inner ℝ (q i) (q j) := by
+          have hsU : ∀ a : Fin n, (s a).U = Quaternion.toMatrixℂ (q a) := fun _ => rfl
+          rw [hsU i, hsU j, Quaternion.toMatrixℂ_conjTranspose, ← map_mul,
+            Quaternion.toMatrixℂ_trace, Complex.ofReal_re, Quaternion.inner_def]
+        have hamp : ∀ a : Fin n, ((s a).amp : ℝ) = 1 := fun _ => rfl
+        rw [hKr_eq, htr, hamp i, hamp j]
+        ring
+      simp_rw [hterm, ← Finset.mul_sum]
+      change -(2 * couplingLoheHamiltonian (quatGramCoupling q) q) = _
+      rw [hham_frob]
+      ring
+    have hsu2_pr : SpineSU2.su2Energy Kg s = -(2 * (n : ℝ)) / participationRatio z := by
+      rw [hsu2_eq, hfrob_inv]
+      ring
+    have hflow : ∀ k : Fin n, SpineSU2.su2Flow Kg s k =
+        Quaternion.toMatrixℂ ((-2 : ℝ) • loheRHS (q k) (quatNematicField q k)) := by
+      intro k
+      rw [su2Flow_ofQuat_unit_eq_coupledLoheRHS Kg k (hKg_sym k) q hq, hKr_eq, hgram k]
+    have hanti_r4 : ∀ k : Fin n,
+        quatToR4 ((-2 : ℝ) • loheRHS (q k) (quatNematicField q k)) =
+          (-2 : ℝ) • nematicTangentialForce z k := by
+      intro k
+      rw [← hlohe k]
+      ext d
+      fin_cases d <;> simp [quatToR4, Pi.smul_apply, smul_eq_mul]
+    have hascent : ∀ k : Fin n,
+        inner ℝ ((-2 : ℝ) • loheRHS (q k) (quatNematicField q k)) (quatNematicField q k) =
+          2 * ‖loheRHS (q k) (quatNematicField q k)‖ ^ 2 := by
+      intro k
+      rw [real_inner_smul_left, hdesc k]
+      ring
+    exact ⟨hms_Kg.trans hsu2_eq, hsu2_pr, hflow, hanti_r4, hascent⟩
+  -- PR-fitted catenoid waist radius `r₀' = √(PR(z))`
+  have hwaist_match :
+      let r₀' : ℝ := Real.sqrt (participationRatio z);
+      0 < r₀' ∧
+      participationRatio z = (catenoidRadius r₀' ℓ₀ ℓ₀) ^ 2 ∧
+      |catenoidCurvature r₀' ℓ₀ ℓ₀| = frobSq (nematicCov z) := by
+    intro r₀'
+    have hr0'_pos : 0 < r₀' := Real.sqrt_pos.mpr hpr_pos
+    have hr0'_sq : r₀' ^ 2 = participationRatio z := Real.sq_sqrt hpr_pos.le
+    have hmatch' : participationRatio z = (catenoidRadius r₀' ℓ₀ ℓ₀) ^ 2 := by
+      unfold catenoidRadius
+      simp only [sub_self, zero_div, Real.cosh_zero, mul_one, hr0'_sq]
+    have hK' : |catenoidCurvature r₀' ℓ₀ ℓ₀| = frobSq (nematicCov z) := by
+      have hpeak := ((catenoid_minimal_surface_exact_geometry hr0'_pos ℓ₀ ℓ₀).2.2.2.2.2.2.2.2.1.2).mpr rfl
+      rw [hpeak, hr0'_sq, hfrob_inv]
+    exact ⟨hr0'_pos, hmatch', hK'⟩
+  -- General exact satisfiability iff & four-way identity for any `r₀ > 0`
+  have hgen : ∀ {r₀ : ℝ}, 0 < r₀ →
+      ((∃ ℓ : ℝ, participationRatio z = (catenoidRadius r₀ ℓ₀ ℓ) ^ 2) ↔
+        r₀ ^ 2 ≤ participationRatio z) ∧
+      (∀ ℓ : ℝ, participationRatio z = (catenoidRadius r₀ ℓ₀ ℓ) ^ 2 →
+        |catenoidCurvature r₀ ℓ₀ ℓ| = r₀ ^ 2 * (frobSq (nematicCov z)) ^ 2 ∧
+        |catenoidCurvature r₀ ℓ₀ ℓ| = 4 * r₀ ^ 2 * (1 / (4 * (participationRatio z) ^ 2))) := by
+    intro r₀ hr₀
+    have h3c := catenoid_curvature_eq_nematic_pressure_law hn z hz_unit hr₀ ℓ₀
+    exact ⟨h3c.1, fun ℓ hm => ⟨(h3c.2 ℓ hm).2.1, (h3c.2 ℓ hm).2.2.1⟩⟩
+  exact ⟨h1, h2, fun k => ⟨hgram k, by rw [hgram k]; exact hlohe k⟩,
+    ⟨hham_frob, hham_pr, hham_E⟩, ⟨hpr_ge1, hpr_le4', hpr_inv, hE_pr, hE_u⟩,
+    hnn_snap, hwaist_match, hgen⟩
+
+/-- **CAPSTONE 4C (SITE-LOCAL MOTHER-SPINE ↔ WAVE-6 DIHEDRAL `SU(2)` TRANSPORT & ELIGIBILITY BRIDGE, `.rooted`):**
+Couples ONE `DihedralGroup m →* SpineSU2.SU2` (`3 ≤ m`), a **site-local** multi-hop word
+assignment `wd : Fin n → List (DihedralGroup m)`, and ONE `MotherSpine` `SU(2)` state `s : SU2State n`
+through site-local transport `tr ws i := ⟨φ (ws i).prod * (s i).frame, (s i).amp⟩` and the `SU(2)`
+bond signal `bondSig st _ i j := (K i j : ℝ) * Re Tr((st i).U * (st j).Uᴴ)`:
+- **Central `ℤ/2` factorization disclosure:** exports `∀ g, φ g = 1 ∨ φ g = negOneSU2`
+  (`DicyclicDihedralObstruction.dihedral_hom_su2_image_subset_pm_one`), making explicit that
+  every dihedral `SU(2)` transport acts as a site-wise `±1` sign on frames.
+- **In-family non-invariance vs. kernel blindness:** a non-kernel single-site dihedral edit
+  (e.g. `update wd 1 [sr 0]` under the sign character `φ_sgn`, witnessed strictly in-family in
+  `capstone4_nonvacuity_witness` Part 3) flips a site's sign and changes `SpineSU2.su2Energy`,
+  `MotherSpine.motherEnergy`, and `bondSig`. Nevertheless, under ANY single-site Wave-6 dihedral
+  kernel edit `wd' := Function.update wd i w'` where `w'` is `r 2 :: wd i`, `(wd i).reverse`, or
+  `perturbAt (r 2) (wd i) h_idx` (`r 2 ≠ 1`), Wave-6 kernel blindness
+  (`dihedral_multihop_su2_obstruction`) forces `tr wd' = tr wd`, preserving:
+  1. `SpineSU2.su2Energy K (tr wd') = SpineSU2.su2Energy K (tr wd)`,
+  2. `MotherSpine.motherEnergy (Kr K) 1 (su2Matrix ∘ tr wd') = MotherSpine.motherEnergy (Kr K) 1 (su2Matrix ∘ tr wd)`,
+  3. `bondSig (tr wd') = bondSig (tr wd)`, and
+  4. `WorkingContextDelayedCredit.forwardElig κ (fun t => (-η) • bondSig (tr wd') t) L = Foundation.Rung0.eligibility κ η (bondSig (tr wd)) L`. -/
+theorem motherSpine_wave6_transport_and_eligibility_bridge
+    {n m : ℕ} (hm : 3 ≤ m) (K : Coupling (Fin n)) (s : SpineSU2.SU2State n)
+    (φ : DihedralGroup m →* SpineSU2.SU2)
+    (wd : Fin n → List (DihedralGroup m))
+    (κ η : ℝ) (L : ℕ) :
+    let k : DihedralGroup m := DihedralGroup.r (2 : ZMod m);
+    let tr : (Fin n → List (DihedralGroup m)) → SpineSU2.SU2State n :=
+      fun ws i => ⟨φ (ws i).prod * (s i).frame, (s i).amp⟩;
+    let bondSig : SpineSU2.SU2State n → ℕ → Fin n → Fin n → ℝ :=
+      fun st _ i j => (K i j : ℝ) * (Matrix.trace ((st i).U * ((st j).U)ᴴ)).re;
+    (∀ g : DihedralGroup m, φ g = 1 ∨ φ g = DicyclicDihedralObstruction.negOneSU2) ∧
+    k ≠ 1 ∧
+    (∀ i : Fin n, (tr wd i).frame = ((wd i).foldr (fun g acc => φ g * acc) 1) * (s i).frame) ∧
+    (∀ (i : Fin n) (w' : List (DihedralGroup m)),
+      (w' = k :: wd i ∨ w' = (wd i).reverse ∨
+        ∃ h_idx < (wd i).length, w' = MultiHopCompositionObstruction.perturbAt k (wd i) h_idx) →
+      let wd' := Function.update wd i w';
+      tr wd' = tr wd ∧
+      SpineSU2.su2Energy K (tr wd') = SpineSU2.su2Energy K (tr wd) ∧
+      motherEnergy (Spine.Kr K) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+          (fun j => su2Matrix (tr wd' j)) =
+        motherEnergy (Spine.Kr K) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+          (fun j => su2Matrix (tr wd j)) ∧
+      bondSig (tr wd') = bondSig (tr wd) ∧
+      WorkingContextDelayedCredit.forwardElig κ (fun t => (-η) • bondSig (tr wd') t) L =
+        Foundation.Rung0.eligibility κ η (bondSig (tr wd)) L) := by
+  intro k tr bondSig
+  have hpm : ∀ g : DihedralGroup m, φ g = 1 ∨ φ g = DicyclicDihedralObstruction.negOneSU2 :=
+    DicyclicDihedralObstruction.dihedral_hom_su2_image_subset_pm_one φ
+  have hk_ne : k ≠ 1 :=
+    (MultiHopCompositionObstruction.dihedral_multihop_su2_obstruction hm φ []).1
+  have hfold : ∀ i : Fin n,
+      (tr wd i).frame = ((wd i).foldr (fun g acc => φ g * acc) 1) * (s i).frame := by
+    intro i
+    dsimp only [tr]
+    rw [MultiHopCompositionObstruction.hom_foldr_leftMul φ (wd i)]
+  refine ⟨hpm, hk_ne, hfold, fun i w' hw' => ?_⟩
+  intro wd'
+  have htr_eq : tr wd' = tr wd := by
+    funext j
+    dsimp only [tr, wd']
+    by_cases hj : j = i
+    · subst hj
+      rw [Function.update_self]
+      have hφ_eq : φ w'.prod = φ (wd j).prod := by
+        obtain ⟨_, _, _, hφkw, hφrev, hpert⟩ :=
+          MultiHopCompositionObstruction.dihedral_multihop_su2_obstruction hm φ (wd j)
+        rcases hw' with rfl | rfl | ⟨h_idx, hi, rfl⟩
+        · rw [List.prod_cons, hφkw]
+        · exact hφrev.symm
+        · exact (hpert h_idx hi).2.2.2.1
+      rw [hφ_eq]
+    · rw [Function.update_of_ne hj]
+  have hsu2_eq : SpineSU2.su2Energy K (tr wd') = SpineSU2.su2Energy K (tr wd) := by
+    rw [htr_eq]
+  have hmother_eq :
+      motherEnergy (Spine.Kr K) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+          (fun j => su2Matrix (tr wd' j)) =
+        motherEnergy (Spine.Kr K) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+          (fun j => su2Matrix (tr wd j)) := by
+    rw [htr_eq]
+  have hsig_eq : bondSig (tr wd') = bondSig (tr wd) := by
+    rw [htr_eq]
+  have helig :
+      WorkingContextDelayedCredit.forwardElig κ (fun t => (-η) • bondSig (tr wd') t) L =
+        Foundation.Rung0.eligibility κ η (bondSig (tr wd)) L := by
+    rw [hsig_eq]
+    exact WorkingContextDelayedCredit.forwardElig_eq_nullBroadcast_eligibility κ η (bondSig (tr wd)) L
+  exact ⟨htr_eq, hsu2_eq, hmother_eq, hsig_eq, helig⟩
+
+/-- **Sector 4 Non-Vacuity Witness & In-Family Dihedral Non-Invariance Contrast (`.rooted`):**
+Simultaneously witnesses:
+1. Full-sphere antipodal quaternion ensemble `q : Fin 8 → ℍ` (`±1, ±qI, ±qJ, ±qK`, `‖q i‖ = 1`):
+   `PR(z) = 4`, `frobSq (nematicCov z) = 1/4`, `loheRHS (q i) (quatNematicField q i) = 0`,
+   `couplingLoheHamiltonian (quatGramCoupling q) q = 2`, `PR(z) = (catenoidRadius 2 5 5)²`, and
+   `|catenoidCurvature 2 5 5| = 1/4 = frobSq (nematicCov z)`;
+2. Nonnegative-Gram quenched `MotherSpine` snapshot `q_pos : Fin 2 → ℍ` (`1` and `qI`, `∀ i j, 0 ≤ ⟪q_pos i, q_pos j⟫`):
+   `PR = 2`, `MotherSpine.motherEnergy (Kr Kg) 1 (su2Matrix ∘ s) = SpineSU2.su2Energy Kg s = -2`;
+3. **In-family `DihedralGroup 3 →* SU(2)` site-local contrast for Capstone 4C:**
+   using the explicit sign character `φ_sgn : DihedralGroup 3 →* SU(2)` (`r _ ↦ 1`, `sr _ ↦ -I₂`),
+   `K ≡ 1`, `n = 2`, `s₀ = (1, 1)`, and `wd ≡ []`:
+   - the single-site kernel edit `wd_ker := update wd 1 [r 2]` leaves `tr wd_ker = tr wd` unchanged
+     (exporting `tr wd_ker = tr wd`, `su2Energy (tr wd_ker) = -8`, and `wd`-side `su2Energy = motherEnergy = -8`,
+     `bondSig 0 1 = 2`, so kernel-side `motherEnergy` and `bondSig` match immediately via `tr wd_ker = tr wd`);
+   - the single-site non-kernel dihedral edit `wd_nonker := update wd 1 [sr 0]` strictly inside the
+     same `φ_sgn`-transport family shifts `su2Energy` and `motherEnergy` from `-8` to `0` and
+     off-diagonal `bondSig 0 1` from `2` to `-2`, proving invariance in Capstone 4C comes from the
+     dihedral kernel rather than from the transport family itself. -/
+theorem capstone4_nonvacuity_witness :
+    (∃ (q : Fin 8 → ℍ),
+      (∀ i, ‖q i‖ = 1) ∧
+      let z := fun i => quatToR4 (q i);
+      participationRatio z = 4 ∧
+      frobSq (nematicCov z) = 1 / 4 ∧
+      (∀ i, loheRHS (q i) (quatNematicField q i) = 0) ∧
+      couplingLoheHamiltonian (quatGramCoupling q) q = 2 ∧
+      participationRatio z = (catenoidRadius 2 5 5) ^ 2 ∧
+      |catenoidCurvature 2 5 5| = frobSq (nematicCov z)) ∧
+    (∃ (q_pos : Fin 2 → ℍ) (hq : ∀ i, ‖q_pos i‖ = 1)
+       (hnn : ∀ i j, 0 ≤ inner ℝ (q_pos i) (q_pos j)),
+      let s := SpineSU2.ofQuat q_pos hq (fun _ => 1);
+      let Kg := quatGramCouplingNN q_pos hnn;
+      participationRatio (fun i => quatToR4 (q_pos i)) = 2 ∧
+      motherEnergy (Spine.Kr Kg) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+          (fun i => su2Matrix (s i)) = -2 ∧
+      SpineSU2.su2Energy Kg s = -2) ∧
+    (∃ (K : Coupling (Fin 2)) (s₀ : SpineSU2.SU2State 2)
+       (φ : DihedralGroup 3 →* SpineSU2.SU2)
+       (wd : Fin 2 → List (DihedralGroup 3)),
+      let tr : (Fin 2 → List (DihedralGroup 3)) → SpineSU2.SU2State 2 :=
+        fun ws i => ⟨φ (ws i).prod * (s₀ i).frame, (s₀ i).amp⟩;
+      let wd_ker := Function.update wd 1 [DihedralGroup.r (2 : ZMod 3)];
+      let wd_nonker := Function.update wd 1 [DihedralGroup.sr (0 : ZMod 3)];
+      tr wd_ker = tr wd ∧
+      SpineSU2.su2Energy K (tr wd) = -8 ∧
+      SpineSU2.su2Energy K (tr wd_ker) = -8 ∧
+      SpineSU2.su2Energy K (tr wd_nonker) = 0 ∧
+      motherEnergy (Spine.Kr K) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+          (fun i => su2Matrix (tr wd i)) = -8 ∧
+      motherEnergy (Spine.Kr K) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+          (fun i => su2Matrix (tr wd_nonker i)) = 0 ∧
+      (K 0 1 : ℝ) * (Matrix.trace ((tr wd 0).U * ((tr wd 1).U)ᴴ)).re = 2 ∧
+      (K 0 1 : ℝ) * (Matrix.trace ((tr wd_nonker 0).U * ((tr wd_nonker 1).U)ᴴ)).re = -2) := by
+  -- Part 1: 8-point antipodal unit quaternion basis `±1, ±qI, ±qJ, ±qK`
+  let q : Fin 8 → ℍ :=
+    ![⟨1, 0, 0, 0⟩, ⟨0, 1, 0, 0⟩, ⟨0, 0, 1, 0⟩, ⟨0, 0, 0, 1⟩,
+      ⟨-1, 0, 0, 0⟩, ⟨0, -1, 0, 0⟩, ⟨0, 0, -1, 0⟩, ⟨0, 0, 0, -1⟩]
+  have hq_in : ∀ i : Fin 8, inner ℝ (q i) (q i) = 1 := by
+    intro i
+    rw [inner_quat_eq_dot_quatToR4]
+    fin_cases i <;> simp [q, quatToR4, ZeroNNFrontier.dot, Fin.sum_univ_four]
+  have hq : ∀ i : Fin 8, ‖q i‖ = 1 := by
+    intro i
+    have h1 : ‖q i‖ ^ 2 = 1 := by rw [← real_inner_self_eq_norm_sq, hq_in i]
+    nlinarith [norm_nonneg (q i)]
+  let z : Fin 8 → Fin 4 → ℝ := fun i => quatToR4 (q i)
+  have hz_cov : nematicCov z = (1 / (4 : ℝ)) • (1 : Matrix (Fin 4) (Fin 4) ℝ) := by
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      simp [nematicCov, z, q, quatToR4, Fin.sum_univ_eight, Matrix.smul_apply] <;>
+      norm_num
+  have h4A := quat_nematic_force_eq_loheRHS q hq
+  have hz_unit : ∀ i : Fin 8, ZeroNNFrontier.normSq (z i) = 1 := h4A.1
+  have hz_frob : frobSq (nematicCov z) = 1 / 4 := by
+    have hiff := (unit_sphere_nematic_isotropy_bound (by norm_num : 0 < 8) z hz_unit).2.2.2.2
+    have := hiff.mpr (by simpa using hz_cov)
+    norm_num at this
+    exact this
+  have hz_pr : participationRatio z = 4 := by
+    have hinv := (participationRatio_unit_eq_inv_frobSq (by norm_num : 0 < 8) z hz_unit).2.2.1
+    rw [hinv, hz_frob]
+    norm_num
+  have hlohe0 : ∀ i : Fin 8, loheRHS (q i) (quatNematicField q i) = 0 := by
+    intro i
+    have hF0 : nematicTangentialForce z i = 0 :=
+      nematic_force_zero_of_isotropic_or_collinear (by norm_num : 0 < 8) z hz_unit (Or.inl hz_cov) i
+    apply quatToR4_injective
+    rw [h4A.2.2.2.1 i, hF0, quatToR4_zero]
+  have h4B := motherSpine_su2_hourglass_nematic_trunk_law (by norm_num : 0 < 8)
+    (fun _ _ => (0 : NNReal)) (fun _ _ => rfl) q hq 5
+  have hham2 : couplingLoheHamiltonian (quatGramCoupling q) q = 2 := by
+    rw [h4B.2.2.2.1.1, hz_frob]
+    norm_num
+  have hmatch2 : participationRatio z = (catenoidRadius 2 5 5) ^ 2 := by
+    unfold catenoidRadius
+    rw [hz_pr]
+    norm_num
+  have hK2 : |catenoidCurvature 2 5 5| = frobSq (nematicCov z) := by
+    have hsq4 : Real.sqrt (participationRatio z) = 2 := by
+      rw [hz_pr]
+      have h4 : (4 : ℝ) = 2 ^ 2 := by norm_num
+      rw [h4, Real.sqrt_sq (by norm_num)]
+    have hw := h4B.2.2.2.2.2.2.1.2.2
+    rw [hsq4] at hw
+    exact hw
+  -- Part 2: Nonnegative-Gram `n = 2` pair `(1, qI)`
+  let q_pos : Fin 2 → ℍ := ![⟨1, 0, 0, 0⟩, ⟨0, 1, 0, 0⟩]
+  have hqp_in : ∀ i : Fin 2, inner ℝ (q_pos i) (q_pos i) = 1 := by
+    intro i
+    rw [inner_quat_eq_dot_quatToR4]
+    fin_cases i <;> simp [q_pos, quatToR4, ZeroNNFrontier.dot, Fin.sum_univ_four]
+  have hqp : ∀ i : Fin 2, ‖q_pos i‖ = 1 := by
+    intro i
+    have h1 : ‖q_pos i‖ ^ 2 = 1 := by rw [← real_inner_self_eq_norm_sq, hqp_in i]
+    nlinarith [norm_nonneg (q_pos i)]
+  have hqp_nn : ∀ i j : Fin 2, 0 ≤ inner ℝ (q_pos i) (q_pos j) := by
+    intro i j
+    rw [inner_quat_eq_dot_quatToR4]
+    fin_cases i <;> fin_cases j <;> simp [q_pos, quatToR4, ZeroNNFrontier.dot, Fin.sum_univ_four]
+  let zp : Fin 2 → Fin 4 → ℝ := fun i => quatToR4 (q_pos i)
+  have hzp_unit : ∀ i : Fin 2, ZeroNNFrontier.normSq (zp i) = 1 :=
+    (quat_nematic_force_eq_loheRHS q_pos hqp).1
+  have hzp_frob : frobSq (nematicCov zp) = 1 / 2 := by
+    rw [frobSq_nematicCov_eq_avg_dot_sq (by norm_num : 0 < 2) zp]
+    simp [Fin.sum_univ_two, zp, q_pos, quatToR4, ZeroNNFrontier.dot, Fin.sum_univ_four]
+    norm_num
+  have hzp_pr : participationRatio zp = 2 := by
+    have hinv := (participationRatio_unit_eq_inv_frobSq (by norm_num : 0 < 2) zp hzp_unit).2.2.1
+    rw [hinv, hzp_frob]
+    norm_num
+  have h4Bp := motherSpine_su2_hourglass_nematic_trunk_law (by norm_num : 0 < 2)
+    (fun _ _ => (0 : NNReal)) (fun _ _ => rfl) q_pos hqp 5
+  have hsnap := h4Bp.2.2.2.2.2.1 hqp_nn
+  have hm_neg2 : motherEnergy (Spine.Kr (quatGramCouplingNN q_pos hqp_nn))
+      (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+      (fun i => su2Matrix (SpineSU2.ofQuat q_pos hqp (fun _ => 1) i)) = -2 := by
+    rw [hsnap.1, hzp_frob]
+    norm_num
+  have hs_neg2 : SpineSU2.su2Energy (quatGramCouplingNN q_pos hqp_nn)
+      (SpineSU2.ofQuat q_pos hqp (fun _ => 1)) = -2 := by
+    rw [hsnap.2.1, hzp_pr]
+    norm_num
+  -- Part 3: In-family `DihedralGroup 3 →* SU(2)` sign-character contrast (`[r 2]` vs `[sr 0]` under `K ≡ 1`)
+  let K_all1 : Coupling (Fin 2) := fun _ _ => (1 : NNReal)
+  let s₀ : SpineSU2.SU2State 2 := fun _ => ⟨(1 : SpineSU2.SU2), 1⟩
+  let φ_sgn : DihedralGroup 3 →* SpineSU2.SU2 :=
+    { toFun := fun g => match g with
+        | DihedralGroup.r _ => (1 : SpineSU2.SU2)
+        | DihedralGroup.sr _ => DicyclicDihedralObstruction.negOneSU2
+      map_one' := rfl
+      map_mul' := by
+        intro a b
+        cases a <;> cases b <;> ext i j <;>
+          simp [DicyclicDihedralObstruction.negOneSU2] }
+  let wd : Fin 2 → List (DihedralGroup 3) := fun _ => []
+  let tr : (Fin 2 → List (DihedralGroup 3)) → SpineSU2.SU2State 2 :=
+    fun ws i => ⟨φ_sgn (ws i).prod * (s₀ i).frame, (s₀ i).amp⟩
+  let wd_ker : Fin 2 → List (DihedralGroup 3) :=
+    Function.update wd 1 [DihedralGroup.r (2 : ZMod 3)]
+  let wd_nonker : Fin 2 → List (DihedralGroup 3) :=
+    Function.update wd 1 [DihedralGroup.sr (0 : ZMod 3)]
+  have htr_ker : tr wd_ker = tr wd := by
+    have h4C := motherSpine_wave6_transport_and_eligibility_bridge
+      (by norm_num : 3 ≤ 3) K_all1 s₀ φ_sgn wd 0 0 0
+    exact (h4C.2.2.2 1 [DihedralGroup.r (2 : ZMod 3)] (Or.inl rfl)).1
+  have htr_wd_U : ∀ a : Fin 2, (tr wd a).U = (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+    intro a; fin_cases a <;> simp [tr, wd, s₀, SpineSU2.SU2Oscillator.U]
+  have htr_nk_U0 : (tr wd_nonker 0).U = (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+    simp [tr, wd_nonker, wd, s₀, SpineSU2.SU2Oscillator.U]
+  have htr_nk_U1 : (tr wd_nonker 1).U = -(1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+    simp [tr, wd_nonker, s₀, φ_sgn, SpineSU2.SU2Oscillator.U, DicyclicDihedralObstruction.negOneSU2]
+  have htr1 : (Matrix.trace (1 : Matrix (Fin 2) (Fin 2) ℂ)).re = 2 := by
+    simp [Matrix.trace]
+  have hs_wd_E : SpineSU2.su2Energy K_all1 (tr wd) = -8 := by
+    unfold SpineSU2.su2Energy
+    have hamp : ∀ a : Fin 2, ((tr wd a).amp : ℝ) = 1 := fun _ => rfl
+    simp_rw [hamp, htr_wd_U, Matrix.conjTranspose_one, Matrix.mul_one, htr1]
+    simp [K_all1, Spine.Kr]
+    norm_num
+  have hs_ker_E : SpineSU2.su2Energy K_all1 (tr wd_ker) = -8 := by
+    rw [htr_ker, hs_wd_E]
+  have hs_nk_E : SpineSU2.su2Energy K_all1 (tr wd_nonker) = 0 := by
+    unfold SpineSU2.su2Energy
+    have hamp : ∀ a : Fin 2, ((tr wd_nonker a).amp : ℝ) = 1 := fun _ => rfl
+    simp_rw [hamp, Fin.sum_univ_two, htr_nk_U0, htr_nk_U1]
+    simp [K_all1, Spine.Kr]
+  have hm_wd_E : motherEnergy (Spine.Kr K_all1) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+      (fun i => su2Matrix (tr wd i)) = -8 :=
+    ((motherEnergy_su2_eq_su2TwistedEnergy K_all1 (fun _ _ => (1 : SpineSU2.SU2)) (tr wd)).trans
+      (su2TwistedEnergy_one_eq_su2Energy K_all1 (tr wd))).trans hs_wd_E
+  have hm_nk_E : motherEnergy (Spine.Kr K_all1) (fun _ _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+      (fun i => su2Matrix (tr wd_nonker i)) = 0 :=
+    ((motherEnergy_su2_eq_su2TwistedEnergy K_all1 (fun _ _ => (1 : SpineSU2.SU2)) (tr wd_nonker)).trans
+      (su2TwistedEnergy_one_eq_su2Energy K_all1 (tr wd_nonker))).trans hs_nk_E
+  have hsig_wd : (K_all1 0 1 : ℝ) * (Matrix.trace ((tr wd 0).U * ((tr wd 1).U)ᴴ)).re = 2 := by
+    simp [htr_wd_U, K_all1]
+  have hsig_nk : (K_all1 0 1 : ℝ) * (Matrix.trace ((tr wd_nonker 0).U * ((tr wd_nonker 1).U)ᴴ)).re = -2 := by
+    rw [htr_nk_U0, htr_nk_U1]
+    simp [K_all1]
+  exact ⟨⟨q, hq, hz_pr, hz_frob, hlohe0, hham2, hmatch2, hK2⟩,
+         ⟨q_pos, hqp, hqp_nn, hzp_pr, hm_neg2, hs_neg2⟩,
+         ⟨K_all1, s₀, φ_sgn, wd, htr_ker, hs_wd_E, hs_ker_E, hs_nk_E,
+          hm_wd_E, hm_nk_E, hsig_wd, hsig_nk⟩⟩
+
+end Capstone4
+
 /-! ## Registered Foundation Nodes (One Dedicated Decl per Claim) -/
 
 section RegisteredNodes
@@ -1180,6 +1975,34 @@ def node_finite_phaseGrid_cosine_fisher_response : NodeMeta :=
     title := "FINITE PHASE-GRID COSINE FISHER RESPONSE: on any finite phase grid θ, d/dK ⟨cos θ⟩_K = Var_K(cos θ) ≥ 0 and multi-bond tree Fisher metric diagonalizes (discrete counterpart to CoherenceLandscapeCurvature)",
     paper := "Coherence Lattice Manifold Unification (Family 5); bridges GibbsMetric to finite-grid cosine coupling" }
 
+def node_quat_nematic_force_eq_loheRHS : NodeMeta :=
+  { decl := ``quat_nematic_force_eq_loheRHS,
+    rung := 0, kind := .proven, root := .rooted,
+    imports := [],
+    title := "CAPSTONE 4A (SPINE-ROOTED ZERO-NN NEMATIC ↔ loheRHS BRIDGE): on S³ ⊂ ℍ, quatNematicField equals C_z z_i, loheRHS evaluated at quatNematicField equals nematicTangentialForce (both -P⊥(C_z z_i)) and coupledLoheGradRHS at quatGramCoupling, with descent sign -‖loheRHS‖² and O(4) equivariance/PR invariance",
+    paper := "Coherence Lattice Mother-Spine Trunk Unification (Sector 4); welds ZeroNNFrontierTheorems, HourglassNematicWaist, and UniversalCouplingManifold to BridgeLohe.loheRHS" }
+
+def node_motherSpine_su2_hourglass_nematic_trunk_law : NodeMeta :=
+  { decl := ``motherSpine_su2_hourglass_nematic_trunk_law,
+    rung := 0, kind := .proven, root := .rooted,
+    imports := [],
+    title := "CAPSTONE 4B (QUENCHED GRAM-COUPLING MOTHER-SPINE ↔ NEMATIC ↔ HOURGLASS TRUNK LAW): couples MotherSpine, SpineSU2, CouplingLaplacianPlatonic, UniversalCouplingManifold, ZeroNNFrontierTheorems & HourglassNematicWaist through K_gram (H_Lohe = n/PR; nonnegative-Gram motherEnergy = su2Energy = -2n/PR, collapse-promoting su2Flow = toMatrixℂ(-2•loheRHS) opposing F_nem with ascent +2‖loheRHS‖²), PR-fitted waist r₀'=√PR, and exact satisfiability iff",
+    paper := "Coherence Lattice Mother-Spine Trunk Unification (Sector 4); integrates MotherSpine, SpineSU2, CouplingLaplacianPlatonic, UniversalCouplingManifold, ZeroNNFrontierTheorems, HourglassNematicWaist" }
+
+def node_motherSpine_wave6_transport_and_eligibility_bridge : NodeMeta :=
+  { decl := ``motherSpine_wave6_transport_and_eligibility_bridge,
+    rung := 0, kind := .proven, root := .rooted,
+    imports := [],
+    title := "CAPSTONE 4C (SITE-LOCAL MOTHER-SPINE ↔ WAVE-6 DIHEDRAL TRANSPORT & ELIGIBILITY BRIDGE): discloses central {1,-I₂} image of φ : DihedralGroup m →* SU(2) and proves single-site Wave-6 kernel edits preserve tr(wd), su2Energy, motherEnergy, bondSig, and forwardElig = Foundation.Rung0.eligibility",
+    paper := "Coherence Lattice Mother-Spine Trunk Unification (Sector 4); welds DicyclicDihedralObstruction, MultiHopCompositionObstruction & WorkingContextDelayedCredit onto MotherSpine & SpineSU2" }
+
+def node_capstone4_nonvacuity_witness : NodeMeta :=
+  { decl := ``capstone4_nonvacuity_witness,
+    rung := 0, kind := .proven, root := .rooted,
+    imports := [],
+    title := "SECTOR 4 NON-VACUITY WITNESS & IN-FAMILY DIHEDRAL CONTRAST: 8-point antipodal S³ basis (PR=4, loheRHS=0, H_Lohe=2, r₀=2 catenoid |K|=1/4), 2-point nonnegative-Gram pair (motherEnergy=su2Energy=-2), and in-family DihedralGroup 3 →* SU(2) sign character showing [r 2] preserves tr(wd) (-8, 2) while [sr 0] shifts su2Energy/motherEnergy (-8→0) and bondSig (2→-2)",
+    paper := "Coherence Lattice Mother-Spine Trunk Unification (Sector 4); non-vacuity witness & in-family dihedral contrast for Capstones 4A–4C" }
+
 end RegisteredNodes
 
 end Foundation.Rung0.UnifiedManifold
@@ -1200,10 +2023,16 @@ end Foundation.Rung0.UnifiedManifold
 #print axioms Foundation.Rung0.UnifiedManifold.loheRHS_curvedQuatTriangle_obstruction
 #print axioms Foundation.Rung0.UnifiedManifold.commutatorLoop_eq_refl_of_commute
 #print axioms Foundation.Rung0.UnifiedManifold.nonabelian_commutator_loop_obstruction
-#print axioms Foundation.Rung0.UnifiedManifold.imQuatToR3_bracket_eq_cross
 #print axioms Foundation.Rung0.UnifiedManifold.imQuatToR3_lie_isomorphism
 #print axioms Foundation.Rung0.UnifiedManifold.imQuatToR3_plaquette_so3
 #print axioms Foundation.Rung0.UnifiedManifold.universal_vonMises_curvature_and_capacity_law
 #print axioms Foundation.Rung0.UnifiedManifold.clrDrift_pos_root_iff_supercritical
 #print axioms Foundation.Rung0.UnifiedManifold.unified_clr_equilibrium_curvature_law
 #print axioms Foundation.Rung0.UnifiedManifold.finite_phaseGrid_cosine_fisher_response
+#print axioms Foundation.Rung0.UnifiedManifold.quatToR4_injective
+#print axioms Foundation.Rung0.UnifiedManifold.inner_quat_eq_dot_quatToR4
+#print axioms Foundation.Rung0.UnifiedManifold.quatNematicField_eq_gramSum
+#print axioms Foundation.Rung0.UnifiedManifold.quat_nematic_force_eq_loheRHS
+#print axioms Foundation.Rung0.UnifiedManifold.motherSpine_su2_hourglass_nematic_trunk_law
+#print axioms Foundation.Rung0.UnifiedManifold.motherSpine_wave6_transport_and_eligibility_bridge
+#print axioms Foundation.Rung0.UnifiedManifold.capstone4_nonvacuity_witness

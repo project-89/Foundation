@@ -1,0 +1,220 @@
+{
+  "schema_version": "d409_multihop_algebraic_composition_prereg_v1",
+  "locked_at_utc": "2026-11-27T10:46:28Z",
+  "sys_flags_optimize": 0,
+  "library_versions": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.64.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "code_and_dev_sha256": {
+    "d409_tasks.py": "b186937aa1cd566c13f10c1da0272e0f21d893f88023f76d97e9a2bacb841f10",
+    "d409_engine.py": "7c55dc3a81cf4eefa18667c450a95347c2253a86de4903fa89bf947c67249272",
+    "dev_sweep_d409.py": "66424b9a864601341e8d98bf1e8a9eb28b805ff406bdde4bc3f298caefb2a9fc",
+    "run_d409.py": "18c587a16e4acd9dbb9555c3239d7f44641754a7eed55ee71e7d20f8b59d967f",
+    "dev_sweep_d409.json": "c3a7892035331eb596fa3e952e981f9f148e284603fbc712dce581ee18742689"
+  },
+  "dev_seeds": [
+    101,
+    102
+  ],
+  "fresh_seeds": [
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515
+  ],
+  "n_fresh_seeds": 15,
+  "oct24_arms": [
+    "SU2_ch4",
+    "SO3pad1_ch4",
+    "SO4_ch4"
+  ],
+  "es32_arms": [
+    "Sp2_ch2",
+    "SO4_ch4"
+  ],
+  "multihop_protocol": {
+    "lengths": [
+      3,
+      4,
+      6,
+      8
+    ],
+    "scramble_lengths": [
+      4,
+      6,
+      8
+    ],
+    "n_words_per_length": 500,
+    "non_identity_elements_only": true,
+    "intermediate_settling": "silent_clamped_o0_physical_relaxation_with_M_id_T_gauge_return",
+    "final_readout_settling": "full_coupled_a_b_o_EP_relaxation",
+    "identity_identification": "uniquely_identified_from_heldin_1hop_pairs_alone"
+  },
+  "planning_protocol": {
+    "generators": {
+      "2T": [
+        16,
+        17
+      ],
+      "S_4": [
+        3,
+        9
+      ]
+    },
+    "depths": [
+      2,
+      3,
+      4
+    ],
+    "depth_agnostic_max_len": 5,
+    "n_candidate_plans_da": 62,
+    "n_queries_per_group": 456,
+    "external_world_access_during_rollout": false
+  },
+  "gradcheck_thresholds": {
+    "min_cosine": 0.9999,
+    "max_rel_err": 0.015,
+    "stationary_zero_norm": 1e-09,
+    "nonstationary_checkpoint_sweep": 100
+  },
+  "relaxation_protocol": {
+    "prod_beta": 0.004,
+    "prod_tol": 5e-07,
+    "prod_free_steps": 4000,
+    "prod_nudge_steps": 4000,
+    "eval_tol": 5e-07,
+    "eval_max_steps": 4000,
+    "gram_normalization": {
+      "R": {
+        "SU2": 4.0,
+        "SO3pad1": 1.0,
+        "SO4": 1.0,
+        "Sp2": 2.0
+      },
+      "W": 1.0,
+      "U": 1.0
+    }
+  },
+  "frozen_hyperparams": {
+    "oct24_ep": {
+      "SU2_ch4": {
+        "arm": "SU2_ch4",
+        "order": 24,
+        "transport": "SU2",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 0.38,
+        "lr_op": 16.0,
+        "wd_W": 0.018
+      },
+      "SO3pad1_ch4": {
+        "arm": "SO3pad1_ch4",
+        "order": 24,
+        "transport": "SO3pad1",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 0.32,
+        "lr_op": 12.0,
+        "wd_W": 0.014
+      },
+      "SO4_ch4": {
+        "arm": "SO4_ch4",
+        "order": 24,
+        "transport": "SO4",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 0.38,
+        "lr_op": 16.0,
+        "wd_W": 0.018
+      }
+    },
+    "es32_ep": {
+      "Sp2_ch2": {
+        "arm": "Sp2_ch2",
+        "order": 32,
+        "transport": "Sp2",
+        "n_ch": 2,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 0.42,
+        "lr_op": 10.5,
+        "wd_W": 0.011
+      },
+      "SO4_ch4": {
+        "arm": "SO4_ch4",
+        "order": 32,
+        "transport": "SO4",
+        "n_ch": 4,
+        "sweeps": 600,
+        "beta": 0.004,
+        "lr_W": 0.38,
+        "lr_op": 16.0,
+        "wd_W": 0.018
+      }
+    }
+  },
+  "primary_inference": {
+    "unit_of_analysis": "n=15 independent fresh seeds (501-515); ZERO pseudo-replicated word-level CIs",
+    "confidence_intervals": "Seed-level Student-t 95% CI (df=14) AND paired bootstrap 95% percentile CI (10,000 resamples, fixed seed) plus median and IQR",
+    "primary_test": "Exact TWO-SIDED tie-corrected signed-rank permutation test with decimal rounding to 12 places (primary p); SciPy exact Wilcoxon also logged",
+    "multiplicity_control": "Holm-Bonferroni across the 4 pre-declared primary contrasts (M1-M4) at family-wise alpha=0.05 (strictly two-sided)",
+    "preregistered_verdict_rule": "Evaluates four distinct zero-shot multi-hop algebraic composition & counterfactual planning hypotheses (M1-M4) under Holm-Bonferroni alpha=0.05 (two-sided): M1 tests the matched-width (D=16, 960 params) covering crossover (SU2 - SO3pad1)_{2T} - (SU2 - SO3pad1)_{S_4} on unseen multi-hop words L in {3,4,6,8}; M2 tests the matched-width (D=16, W=512) Frobenius-Schur crossover (Sp2 - SO4)_{E_-} - (Sp2 - SO4)_{E_+} on unseen multi-hop words L in {3,4,6,8}; M3 tests group structure vs a verified non-group order-24 Latin loop on multi-hop chains (SO4 on 0.5*(2T+S_4) - quasigroup_24); M4 tests zero-shot depth-agnostic internal counterfactual multi-hop planning crossover (SU2 - SO3pad1)_{2T} - (SU2 - SO3pad1)_{S_4} across exact Cayley-graph depths d in {2,3,4}. Report exact Holm rejection status of each test individually (M1-M4).",
+    "primary_hypotheses": [
+      {
+        "id": "M1",
+        "name": "Zero-Shot Multi-Hop Covering Crossover (L in {3,4,6,8}): (SU2_ch4 - SO3pad1_ch4)_{2T} - (SU2_ch4 - SO3pad1_ch4)_{S_4}",
+        "formula": "[(mh(SU2_ch4) - mh(SO3pad1_ch4))_{2T}] - [(mh(SU2_ch4) - mh(SO3pad1_ch4))_{S_4}]",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "M2",
+        "name": "Zero-Shot Multi-Hop Frobenius-Schur Crossover (L in {3,4,6,8}): (Sp2_ch2 - SO4_ch4)_{E_-} - (Sp2_ch2 - SO4_ch4)_{E_+}",
+        "formula": "[(mh(Sp2_ch2) - mh(SO4_ch4))_{E_-}] - [(mh(Sp2_ch2) - mh(SO4_ch4))_{E_+}]",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "M3",
+        "name": "Algebraic-Structure Falsifier on Multi-Hop Chains (L in {3,4,6,8}): SO4_ch4 on 0.5*(2T + S_4) - quasigroup_24",
+        "formula": "0.5*(mh(SO4_ch4, 2T) + mh(SO4_ch4, S_4)) - mh(SO4_ch4, quasigroup_24)",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      },
+      {
+        "id": "M4",
+        "name": "Zero-Shot Internal Counterfactual Multi-Hop Planning Crossover (d in {2,3,4}, depth-agnostic l=1..5): (SU2 - SO3pad1)_{2T} - (SU2 - SO3pad1)_{S_4}",
+        "formula": "[(da_plan(SU2_ch4) - da_plan(SO3pad1_ch4))_{2T}] - [(da_plan(SU2_ch4) - da_plan(SO3pad1_ch4))_{S_4}]",
+        "predicted_sign": "+",
+        "primary_sidedness": "two-sided"
+      }
+    ]
+  },
+  "secondary_prespecified_analyses": [
+    "M1 simple effects (2T: SU2 - SO3pad1; S_4: SO3pad1 - SU2), 2T multi-hop sgc / z-partner / A_4 coset contrasts, and per-length L=3,4,6,8 crossovers",
+    "M2 simple effects (E_-: Sp2 - SO4; E_+: SO4 - Sp2), multi-hop sgc crossover, E_+ Sp2 1-hop vs multi-hop collapse (ho - mh), and per-length L=3,4,6,8 crossovers",
+    "M3 native-arm vs quasigroup_24 (SU2 on 2T - Q24; SO3pad1 on S_4 - Q24) and SO4 on Q24 vs 1/24",
+    "Causal mid-chain internal-state scramble drops (intact - mid_scramble on L in {4,6,8}) and gauge-connection necessity (silent - raw_no_gauge) across all matched arms",
+    "Continuous silent vs o-live vs discrete decode-reencode chaining diagnostics",
+    "M4 simple effects (2T: SU2 - SO3pad1; S_4: SO3pad1 - SU2), 2T planning z-partner rate, fixed-depth planning crossover, SO4 planning vs chance, and causal mid-rollout planning scramble drops",
+    "Init, mid-adaptation non-stationary (sweep 100), and final (sweep 600) real-batch EP gradchecks with explicit norms across all arms"
+  ]
+}

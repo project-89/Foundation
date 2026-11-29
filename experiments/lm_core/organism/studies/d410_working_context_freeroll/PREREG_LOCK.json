@@ -1,0 +1,235 @@
+{
+  "study_id": "d410_working_context_freeroll",
+  "version": "wave6_track6b_wseq_v2_4",
+  "locked_at_utc": "2026-11-27T09:04:02.673051+00:00",
+  "fresh_files_present_at_lock": [],
+  "dev_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "fresh_seeds": [
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360
+  ],
+  "n_fresh_seeds": 20,
+  "primary_test": "exact_two_sided_wilcoxon_signed_rank_dp_pratt_false",
+  "secondary_test": "exact_two_sided_binomial_sign_test",
+  "multiple_testing": "holm_bonferroni_within_each_declared_family_alpha_0_05",
+  "declared_holm_families": {
+    "W1_ctx": {
+      "n_tests": 3,
+      "members": [
+        "W1_ctx::distractor_delay_joint::ActiveWC_vs_Passive",
+        "W1_ctx::silent_delay_50tu_joint::ActiveWC_vs_Passive",
+        "W1_ctx::sweep_30_50tu_mean_joint::ActiveWC_vs_Passive"
+      ],
+      "expected_directions": {
+        "W1_ctx::distractor_delay_joint::ActiveWC_vs_Passive": "positive",
+        "W1_ctx::silent_delay_50tu_joint::ActiveWC_vs_Passive": "positive",
+        "W1_ctx::sweep_30_50tu_mean_joint::ActiveWC_vs_Passive": "positive"
+      }
+    },
+    "W2_causal": {
+      "n_tests": 3,
+      "members": [
+        "W2_causal::distractor_delay_joint::Intact_vs_MidDelayAbl",
+        "W2_causal::distractor_delay_acc_given_exit::Intact_vs_MidDelayAbl",
+        "W2_causal::silent_delay_50tu_joint::Intact_vs_MidDelayAbl"
+      ],
+      "expected_directions": {
+        "W2_causal::distractor_delay_joint::Intact_vs_MidDelayAbl": "positive",
+        "W2_causal::distractor_delay_acc_given_exit::Intact_vs_MidDelayAbl": "positive",
+        "W2_causal::silent_delay_50tu_joint::Intact_vs_MidDelayAbl": "positive"
+      }
+    },
+    "W3_freeroll_iti": {
+      "n_tests": 5,
+      "members": [
+        "W3_freeroll_iti::T4_80tu_last_lit_tu::M6_flux_vs_M5_static",
+        "W3_freeroll_iti::T4_80tu_coherent_reg_hops::M6_flux_vs_M5_static",
+        "W3_freeroll_iti::T4_80tu_coherent_mouth_hops::M6_flux_vs_M5_static",
+        "W3_freeroll_iti::T2_cross_ep_D_to_A::M6_flux_vs_C3b_unforced",
+        "W3_freeroll_iti::T2_J12::M6_flux_vs_C3b_unforced"
+      ],
+      "expected_directions": {
+        "W3_freeroll_iti::T4_80tu_last_lit_tu::M6_flux_vs_M5_static": "positive",
+        "W3_freeroll_iti::T4_80tu_coherent_reg_hops::M6_flux_vs_M5_static": "positive",
+        "W3_freeroll_iti::T4_80tu_coherent_mouth_hops::M6_flux_vs_M5_static": "positive",
+        "W3_freeroll_iti::T2_cross_ep_D_to_A::M6_flux_vs_C3b_unforced": "negative",
+        "W3_freeroll_iti::T2_J12::M6_flux_vs_C3b_unforced": "positive"
+      }
+    }
+  },
+  "total_preregistered_statistical_tests": 11,
+  "w4_deterministic_invariant_gates": {
+    "max_refrac_inh_during_ep": "== 0.0 on 20/20 seeds",
+    "max_gate_during_encode_ep": "== 0.0 on 20/20 seeds",
+    "ep_grad_rel_err_active_vs_frozen": "== 0.0 on 20/20 seeds (refrac + wc active vs frozen)",
+    "max_e2e_C_diff_vs_zero_live_iti": "<= 1e-6 on 20/20 seeds",
+    "max_hermiticity_error": "<= 1e-12 on 20/20 seeds",
+    "phase_teleports_total": "== 0 across all continuous-clock arms and seeds",
+    "hidden_rail_hits": "== 0 across all arms and seeds"
+  },
+  "frozen_code_sha256": {
+    "seq_organism_v2_4.py": "03e949777bd652b341d7fa40f68af77ba05a429c9c003c03a845acd9c33223a3",
+    "run_v2_4.py": "6eeea3a6fa7b46d68109ede75b1ffa82a7eaa6aa31988beac04ac49ff44fe10d"
+  },
+  "dev_artifacts_sha256": {
+    "dev_diag_w12.py": "31d99c87687b7efa364cff309e7f3674e138c70ff01f55182f2642a1e4debb47",
+    "dev_proto_w1234.py": "6c016597f6b67f40887945e4a457bdc97556e60fb465f1cf665f4292e9dfda1a",
+    "results_dev.json": "1dbb19a274032687f7afa66112b4f479c1f2a12ce64051ec9d1131b9bf298a21"
+  },
+  "p1_prior_wseq_seed_scan": {
+    "prior_wseq_dirs": [
+      "d394_directed_seq_v2_1",
+      "d399_wseq_v22_falsifiers",
+      "d405_wseq_autonomous_clock"
+    ],
+    "n_prior_json_files": 23,
+    "n_unique_json_contents": 23,
+    "prior_wseq_seeds_found": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340
+    ],
+    "overlap_with_341_360": []
+  },
+  "p2_runtime_import_trace": {
+    "python_version": "3.11.2",
+    "python_optimize_flag": 0,
+    "numpy_version": "2.3.5",
+    "scipy_version": "1.17.0",
+    "numba_version": "0.64.0",
+    "all_loaded_lm_core_from_frontier": true,
+    "loaded_modules": {
+      "__main__": {
+        "path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/studies/d410_working_context_freeroll/run_v2_4.py",
+        "sha256": "6eeea3a6fa7b46d68109ede75b1ffa82a7eaa6aa31988beac04ac49ff44fe10d"
+      },
+      "lm_core": {
+        "path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/__init__.py",
+        "sha256": "a49d7db2037ef85a9304be338b00d2ea3ea0d6861b461770570ecbcd1fa48a34"
+      },
+      "lm_core.organism": {
+        "path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/__init__.py",
+        "sha256": "2f69dabe7c9bd47f19b273667b4a65e0520ffd73b7f513fc0ff192a2b65ed794"
+      },
+      "lm_core.organism.body": {
+        "path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/body.py",
+        "sha256": "ae0541455bec6f3d2e8f958760b6172baf2c6e7a2b60be1868539ffaeb90ef0e"
+      },
+      "lm_core.organism.dynamics": {
+        "path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/dynamics.py",
+        "sha256": "dd8b211624f1e8e4b63679350319ffdeb2063e153fb505b2ffa942bdd96485ca"
+      },
+      "lm_core.organism.filing": {
+        "path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/filing.py",
+        "sha256": "9db799b959fb8c740eca87969b3a60055779ed48ddfe5e87dfd02804abea0f09"
+      },
+      "lm_core.organism.keys": {
+        "path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/keys.py",
+        "sha256": "d0793fd3ac1e5d033279e0b7fc4c05459afeb642e2b088540649bb863a8b2b12"
+      },
+      "lm_core.organism.measurements": {
+        "path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/measurements.py",
+        "sha256": "bc9861d364c931fc12120ef2aadb2447f90eb517b36d654558ae752e9ed20743"
+      },
+      "lm_core.organism.organism": {
+        "path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/organism.py",
+        "sha256": "eb5c0dfbb11e8895d9afb8e4653e29ae79abcfe87bac6d06132282d9f8216b59"
+      },
+      "lm_core.organism.pacemaker": {
+        "path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/pacemaker.py",
+        "sha256": "b19ed768ba7790518b9ce939e60580764911289fb05c7c923eed0d014426421f"
+      },
+      "lm_core.organism.substrate": {
+        "path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/substrate.py",
+        "sha256": "da5b5746e8f50d43bb70c08dc1795b7c18f0c12dd6258357a1257418e715a8f2"
+      },
+      "seq_organism_v2_4": {
+        "path": "/Users/parzival/workspace/foundation-frontier/experiments/lm_core/organism/studies/d410_working_context_freeroll/seq_organism_v2_4.py",
+        "sha256": "03e949777bd652b341d7fa40f68af77ba05a429c9c003c03a845acd9c33223a3"
+      }
+    }
+  },
+  "p2_git_status_at_lock": {
+    "foundation_frontier": {
+      "path": "/Users/parzival/workspace/foundation-frontier",
+      "head": "0a9d0eb495d55a617dcb00dd7e4770d4106c9621",
+      "git_status_v1_organism_core": ""
+    }
+  }
+}

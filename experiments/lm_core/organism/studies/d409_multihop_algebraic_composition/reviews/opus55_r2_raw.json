@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 513639,
+  "stop_reason": "end_turn",
+  "session_id": "bc57dc6e-5d90-4a89-a86d-a715d8d12787",
+  "total_cost_usd": 2.2803145999999996,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 148887,
+    "cache_read_input_tokens": 5253,
+    "output_tokens": 54408,
+    "output_tokens_details": {
+      "thinking_tokens": 50709
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 148887,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 54408,
+        "cache_read_input_tokens": 5253,
+        "cache_creation_input_tokens": 148887,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 148887
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 54408,
+      "cacheReadInputTokens": 5253,
+      "cacheCreationInputTokens": 148887,
+      "webSearchRequests": 0,
+      "costUSD": 2.2803145999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 50709,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 148887,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# Round-2 sign-off: Wave 6 Track 6A (`d409_multihop_algebraic_composition`)\n\n## Verdict: PASS-WITH-REPAIRS (text only; no Round 3 needed)\n\nAll four blocking repairs are in, and every number they quote matches the tables and `audit_extract.json`. No numeric table changed between R1 and R2. The diff only touches labels, prose, the \u00a72 column order, the new \u00a77B, and \u00a710. I checked that all 7 rows of the reordered \u00a72 columns moved correctly.\n\nThree things still need fixing:\n- **The M3 rationale is wrong.** One repair carries a factual error, and the error came from my own Round-1 report.\n- **Two non-blocking items are unfinished and undisclosed:** N3 is only partly done, and N6 was not done.\n\nAll three fixes are a few sentences in `generate_report.py`, and none of them touches a locked artifact. Once they land and the diff checks out, this is a PASS.\n\n## Blocking repairs\n\n| | Status | Verification |\n|---|---|---|\n| **B1** | Done | M2 is named the only disordinal crossover. M1 and M4 are relabeled ordinal in the executive summary, \u00a71 and \u00a71B. The 2T simple effects \u22120.1107, \u22120.1030 and \u22120.3671 match \u00a75 and \u00a74. The sgc, z-partner and coset figures match, and the reversal is scoped to continuous chaining. `_require` enforces the sign pattern. |\n| **B2** | Done, but the rationale is wrong | Present: one loop instance, generic random loop, 1-hop at chance, missing reverse-witness constraint, recast as a negative control. The \"matrix multiplication is associative\" reason is wrong (Finding 1). |\n| **B3** | Done | `verify_provenance` counts planning runs, requires exactly 90, and requires `max_plan_res < eval_tol`. The extract gives 4.99997556e-07, the log shows `PLAN_EPISODES=90`, and the residuals of the untracked diagnostics are disclosed. |\n| **B4** | Done | Qualification 2 covers exact linearity, the symbolically supplied e, and the protocol-inserted M(e)\u1d40. Qualification 4 covers harness-side argmin. I recomputed r(M1, M4) by hand from the \u00a79 vectors and got 0.8144, matching. |\n\n## Non-blocking repairs\n\n| | Status | Notes |\n|---|---|---|\n| N1 | Done | New title, \"Unseen\", \"rollout selection\", quartic-well wording, and the complex-linearity note. THOUGHT-3 is gone from `generate_report.py`; it remains in the locked engine, which is acceptable. Leftovers: \"ho =\" in the M3 bullet, and review tags such as \"(B3!)\" and \"(N2!)\" in code comments. |\n| N2 | Done for \u00a73 | The \u00a74 rollout scramble has the same by-construction floor and needs the same caveat. |\n| N3 | **Partial** | See required repair 3. |\n| N4 | Done | `--verify-determinism` is real, and the logged MATCH hash equals `REPORT_SHA256`. The init_N32 gap is noted. \u00a710 lists `generate_report.py` alongside the locked artifacts; mark it as post-hoc and unlocked. |\n| N5 | Done | \u00a77B can now narrow the confound (Finding 3). |\n| N6 | **Partial** | sgc now appears next to coset. The stratification by held-in vs held-out hops was not done and is not disclosed. |\n| N7 | Done | Disclosed as unchecked; the single generator pair is disclosed. |\n| N8 | Done | |\n| N9 | Done | The `is_group_isotopic` item is in locked code, so there is nothing to change. The G_anti description is correct: because R is orthogonal, the plain average is the unconstrained least-squares solution. |\n\n## New findings\n\n**1. The M3 rationale is wrong. I introduced it in R1.**\n- A left-associated chain composes right translations x \u21a6 x\u00b7g. If A(g)U(x) = U(x\u00b7g) held exactly for every hop, the chain would compute ((g\u2081g\u2082)g\u2083)\u2026 correctly for any loop. Associativity of matrix products never enters.\n- The real obstruction is at 1 hop. Exact transport needs the loop's right-multiplication group to act orthogonally on the 24 encoded points.\n- For a generic random loop that group is typically A\u2082\u2084 or S\u2082\u2084. I have not checked this for this instance; a permutation-group library can do it in one call. Neither group can act faithfully on 24 distinct points through 4-dimensional channels.\n- Note that the Latin-constraint baseline in \u00a76B reaches 0.339 on Q24, while the transport arms reach 0.042\u20130.053.\n\nSuggested replacement:\n> \"The quasigroup side is pinned near chance at 1 hop because low-width orthogonal transport cannot realize a generic loop's right translations. Multi-hop failure is inherited from that, and associativity plays no role in a left-associated chain. M3's informative half is the group side (0.858 / 0.855).\"\n\nReframe the future controls the same way: pick a non-group loop whose right-multiplication group *does* act at this width. My R1 Moufang suggestion only qualifies if it meets that test.\n\n**2. `acc = coset \u00d7 sgc` does not hold in the cell means.**\n- Examples: 0.4176 \u00d7 0.9756 = 0.407 against an accuracy of 0.413 (SU2/2T), and 0.0937 against 0.1045 (Sp2/E\u208a).\n- The product identity holds within each seed \u00d7 length word set, not \"per word\" as the note says.\n- The linear identity coset = acc + zpr does hold exactly in all 7 rows (for example 0.5235 + 0.4053 = 0.9288). The \u00a72 note should say this.\n\n**3. \u00a77B mostly removes the selection confound.**\n- Choosing configs by the embeddable group alone gives the same picks:\n  - SU2 on 2T: cfg 4 (0.725).\n  - SO3pad1 on S\u2084: cfg 1 (0.926).\n  - Sp2 on E\u208b: cfg 2, tied with cfg 3 and cfg 4 at 1.000.\n- Only es32 SO4 would change, to cfg 2 (0.849 vs 0.836 on E\u208a).\n- So the confound cannot explain the 2T reversal. Replace \"may tilt\u2026\" with this.\n\n**4. Remaining overclaims (wording only):**\n- **Header, \"data-conditional and explicitly guarded\":** only the sign pattern is guarded. Most figures in the executive summary, the \u00a71B Interaction Type column, and Qualifications 1 and 5 are hard-coded literals. I checked every one, and all match. The variable `edge_arms` is computed but never used.\n- **\"verified to < 5e-16\":** no artifact logs this. In R1 I read the self-test threshold as 1e-5. Both may be true, because from a zero start the o \u2261 0 dynamics stay in span{u} and span{Mu}. Cite the threshold or log the achieved value.\n- **\"zero drift \u2026 on 14/15 seeds\":** this collides with \u00a72's state-drift column, which reads 0.099 for that cell. Say \"no accuracy loss from 1 to 8 hops\".\n- **\"universal embedding arm\":** SO(4) does not contain E\u208b, as Qualification 1 itself states.\n- **\"SO3pad1 at least as accurate on both groups\":** true only on point estimates. Under the preregistered test, the 2T simple effects are not significant (p = 0.062 and 0.095). A defensible version: \"excludes an SU2 advantage on 2T above about +0.05\" (t95 upper bounds are \u22120.012 and +0.048).\n- **\"forcing central-sign blindness\":** this holds for homomorphic channels. The observed SO3pad1 sgc is 0.565, not 0.5.\n- **\"only under continuous chaining\":** this rests on the discrete re-encode diagnostic, whose residuals are untracked. The 1-hop and discrete comparisons are cell means with no seed-level test. Tag them as descriptive.\n\n## What I recomputed\n- **Cell means:** M1\u2013M4 reproduce from them, and so does the fixed-depth interaction (+0.269).\n- **Sp2/E\u208b 14/15 perfect seeds:** a single seed carries both deficits (1-hop 0.9896, multi-hop 0.6715). Their difference, 0.3181, equals 15 \u00d7 the drift secondary.\n- **Dev grid:** the argmax over the dev grid matches the selected config for all 5 arms, and the fresh pair means in \u00a77 match.\n- **Counts and corrections:** Holm, the m = 39 row count, and the 38 gradchecks all check out.\n- **Executive-summary literals:** every one matches its source table.\n\n## Required before sign-off\n1. Replace the M3 sentence and the future-control parenthetical (Finding 1).\n2. **N6:** state that the stratification was not done. Optionally add a bound:\n   - About 62.5% of pairs are held-in, assuming the 360- and 640-pair gradcheck batches are the full held-in sets.\n   - So all L\u22121 hops are held-in for roughly 0.625^(L\u22121) of words: 0.39 at L = 3 and 0.04 at L = 8.\n   - Most accuracy at L = 8 therefore comes from words with at least one unseen hop.\n3. **N3:**\n   - State that the depth-agnostic M4 endpoint and the predicted signs were fixed while the dev diagnostics were visible. The fixed-depth interaction is +0.269 (q_BY = 0.016), less than half of +0.625.\n   - Reword the attestation as the authors' statement that no other fresh run of seeds 501\u2013515 was executed, whether complete, partial or aborted.\n   - Record the commit hash at promotion. The git snapshot from the start of this session still shows the directory as untracked.\n\n## Optional polish\n- Add the scramble caveat to \u00a74.\n- In \u00a710, mark `generate_report.py` as post-hoc. Restore the orthogonality and determinant error figures and the clause \"Holm is valid under arbitrary dependence\"; R2 dropped both.\n- Print the residuals as 4.999997e-07 so the \"< 5e-7\" claim reads correctly, and say that the maximum sits at tol because of the stopping rule.\n- Add the prereg label to the M3 row.\n- \"4.85% \u2248 1/24\" is loose, since 1/24 = 4.17%.\n- Sp2 on E\u208a dropped from 0.779 on dev to 0.578 fresh, which is worth one sentence.\n\n**Not checked (no tools):**\n- the SHA-256 values themselves;\n- whether `max_plan_res` covers the fixed-depth and scramble rollouts (the engine was not re-pasted);\n- loop seed 20261127;\n- the bootstrap CIs;\n- the per-seed secondaries.",
+  "ttft_ms": 482764,
+  "type": "result",
+  "duration_ms": 514110,
+  "uuid": "e7fac961-0212-4171-8340-8215034e9c41",
+  "ttft_stream_ms": 4674,
+  "time_to_request_ms": 424,
+  "first_content_frame_ms": 4675,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-06T00:47:46.902Z"
+}
