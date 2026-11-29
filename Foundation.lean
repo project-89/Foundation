@@ -406,4 +406,7 @@ import Foundation.Rung0_Substrate.SemanticManifoldBridge
 import Foundation.Rung0_Substrate.SpinorPolarityDoubleCover
 import Foundation.Rung0_Substrate.ActiveQuestioningHorizon
 import Foundation.Rung0_Substrate.NonAbelianWorldViability
+import Foundation.Rung0_Substrate.SpatialConductanceNavigation
+import Foundation.Rung0_Substrate.HermitianLandmarkPhaseLock
+import Foundation.Rung0_Substrate.CausalSubgoalAndTimeCells
 import Foundation.FrozenRootFlags
