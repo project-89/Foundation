@@ -19,7 +19,8 @@ WHAT THIS MODULE PROVES (5 kernel-checked `NodeMeta` theorems; zero `sorry`, zer
    - **(a) Exact entropy–dimension identities & universal sandwich:**
      `0 < ∑ pᵢ² ≤ 1`, `dEff p = Real.exp (renyiTwoEntropy p)`,
      `fiberMultiplier p = Real.exp (shannonEntropy p - renyiTwoEntropy p)`,
-     `1 ≤ dEff p`, `dEff p ≤ dTotal p`, `dTotal p ≤ n`, and `1 ≤ fiberMultiplier p`;
+     `1 ≤ dEff p`, `dEff p ≤ dTotal p`, `dTotal p ≤ n`, `1 ≤ fiberMultiplier p`, and
+     `fiberMultiplier p ≤ n`;
    - **(b) Exact equality & strict-overhead characterization:**
      `dTotal p = dEff p ↔ ∀ i j, p i = p j`, `fiberMultiplier p = 1 ↔ ∀ i j, p i = p j`,
      `dTotal p = n ↔ ∀ i j, p i = p j`, `dEff p < dTotal p ↔ ∃ i j, p i ≠ p j`, and
@@ -77,11 +78,12 @@ WHAT THIS MODULE PROVES (5 kernel-checked `NodeMeta` theorems; zero `sorry`, zer
      under `h_{t+1} = α • (R_t *ᵥ h_t) + u_t` (`0 < α < 1`, `∀ t, IsOrthogonal (R_t)`, `∀ t, euclidNorm (u_t) ≤ M`):
      exact superposition `h_L = h_sig L + h_int L`, exact exponential outer-signal decay
      `euclidNorm (h_sig L) = α ^ L * euclidNorm h₀`, interference ceiling
-     `euclidNorm (h_int L) ≤ M * (1 - α ^ L) / (1 - α)`, exact iff horizon threshold
+     `euclidNorm (h_int L) ≤ M * (1 - α ^ L) / (1 - α)`; whenever `0 < M` and `0 < euclidNorm h₀`,
+     exact iff horizon criterion
      `α ^ L * euclidNorm h₀ < M * (1 - α ^ L) / (1 - α) ↔ α ^ L < M / (M + (1 - α) * euclidNorm h₀)`,
      guaranteed finite horizon `∃ L_max, ∀ L ≥ L_max, ...`, and exact constant-aligned attainment witness
      (`R_t = 1, u_t = M • e`) where actual interference norm strictly beats outer-signal norm for all `L ≥ L_max`;
-   - **(b) Subspace-factored block-orthogonal depth invariance & `MotherPrimitive` outer-slot energy invariance (`.rooted`):**
+   - **(b1) Subspace-factored block-orthogonal depth invariance & `MotherPrimitive` outer-slot energy invariance (`.rooted`):**
      for ANY orthogonal inner-clause family `Q_in : Tok → O(D_in)` lifted to
      `innerSlotLift (Q_in a) = blockDiagMat 1 (Q_in a) ∈ O(D_out + D_in)` and ANY word `w : List Tok`,
      letting `R_super := relChain Q_in w` and `M_w := relChain (fun a => innerSlotLift (Q_in a)) w`:
@@ -93,6 +95,15 @@ WHAT THIS MODULE PROVES (5 kernel-checked `NodeMeta` theorems; zero `sorry`, zer
        for EVERY outer probe `p_out`, `E_mother(M_w; concat p_out 0, v) = E_mother(1; concat p_out 0, v) = -⟨p_out, outerSlot v⟩`
        (zero depth attenuation at arbitrary `w.length`), paired with exact inner-probe bond energy
        `E_mother(M_w; concat 0 p_in, v) = -⟨p_in, R_super *ᵥ innerSlot v⟩`;
+   - **(b2) Like-for-like subspace-factored contractive-inner recurrence with additive interference (`factoredContractiveRecurrence`):**
+     under the EXACT same contractive (`0 < α < 1`, orthogonal `R_in t`) and bounded additive interference
+     (`‖u_in t‖ ≤ M`) dynamics as Part (a) restricted to the inner slot
+     `h_{t+1} = blockDiagMat 1 (α • R_in t) *ᵥ h_t + concatVec 0 (u_in t)`:
+     - `outerSlot (h_L) = outerSlot h₀` identically for EVERY depth `L` (ZERO outer-slot depth attenuation,
+       ZERO outer margin degradation, and exact `MotherPrimitive.motherEnergy` outer-probe bond invariance
+       `E_mother(1; concat p_out 0, h_L) = -⟨p_out, outerSlot h₀⟩`),
+     - while `innerSlot (h_L) = contractiveRecurrence α R_in u_in (innerSlot h₀) L` satisfies the exact
+       Part (a) signal-decay and interference-envelope laws quarantined inside `F_inner`;
    - **(c) Telescoping linear isometric multi-step error stability vs. exponential non-orthogonal blowup:**
      - exact Frobenius-to-operator norm bound `euclidNorm (M *ᵥ w) ≤ √(frobSq M) * euclidNorm w`;
      - for ANY two orthogonal operator sequences `Q, Qhat : ℕ → O(D)` with per-step operator error `≤ ε`
@@ -108,11 +119,13 @@ WHAT THIS MODULE PROVES (5 kernel-checked `NodeMeta` theorems; zero `sorry`, zer
      - `R_qᵀ = R_q`, `R_q * R_q = 1`, `IsOrthogonal R_q`, and `R_q.det = -1`;
      - exact bilateral squared-error identity for any pair `a, b` with `m = pairMidpoint a b`, `d = pairHalfDiff a b`:
        `‖R_q *ᵥ a - b‖² - ‖a - b‖² = 4 * ((m ⬝ᵥ q)² - (d ⬝ᵥ q)²)` (and identically for `a ↔ b`),
-       giving sharp iff improvement/degradation criteria and exact finite cross-domain ensemble sum
+       exact swap iff characterization `R_q *ᵥ a = b ↔ m ⬝ᵥ q = 0 ∧ (d ⬝ᵥ q)² = d ⬝ᵥ d`,
+       sharp iff improvement/degradation criteria, and exact finite cross-domain ensemble sum
        `∑ ‖R_q *ᵥ a_i - b_i‖² - ∑ ‖a_i - b_i‖² = 4 * (∑ (m_i ⬝ᵥ q)² - ∑ (d_i ⬝ᵥ q)²)`;
      - exact Orthogonal Multi-Domain Spectral Ceiling (Bessel): for `k` mutually orthogonal equal-norm axes
-       `d_1, ..., d_k` (`d_i ⬝ᵥ d_i = s ≥ 0`), ANY single unit axis `q` obeys `∑ (d_i ⬝ᵥ q)² ≤ s`,
-       capturing at most `1 / k` of total variance `k * s`;
+       `d_1, ..., d_k` (`d_i ⬝ᵥ d_i = s ≥ 0`), ANY single unit axis `q` obeys `∑ (d_i ⬝ᵥ q)² ≤ s`
+       (attained at `q = (1 / √s) • d_0` when `1 ≤ k, 0 < s`), capturing at most `1 / k` of total variance
+       `k * s`, AND leaving ensemble residual at least `(1 - 1 / k) * ∑ ‖a_i - b_i‖² + 4 ∑ (m_i ⬝ᵥ q)²`;
    - **(b) Affine fiber-localized midpoint-centered involution cure (`affineReflect m P`):**
      for ANY midpoint `m` and ANY orthogonal projector `P` (`IsOrthProjector P`: `Pᵀ = P ∧ P * P = P`):
      - exact global involution `affineReflect m P (affineReflect m P x) = x`,
@@ -123,38 +136,50 @@ WHAT THIS MODULE PROVES (5 kernel-checked `NodeMeta` theorems; zero `sorry`, zer
        `affineReflect m P (a + n) = b + n ∧ affineReflect m P (b + n) = a + n`) whenever `P *ᵥ n = 0`,
      - explicit multi-domain rank-`k` fiber projector `fiberProjector e = ∑ vecMulVec (e i) (e i)` for
        orthonormal axes `e : Fin k → Fin D → ℝ` satisfying `IsOrthProjector`, preserving every polarity axis,
-       and annihilating every neutral vector orthogonal to `{e i}`.
+       annihilating every neutral vector orthogonal to `{e i}`, AND achieving exact zero-error bilateral swap
+       across ALL `k` orthogonal antonym pairs when localized to each pair's midpoint `m_i` (breaking the
+       `(1 - 1 / k)` rank-1 residual floor to `0`).
 
 5. **Contrastive Dark-Knowledge Trajectory Separation (`J^+` vs `J^-`) & `MotherPrimitive` / `BridgeLohe` Rooted Basin Flip (`contrastive_trajectory_basin_separation`, `.rooted` via `MotherPrimitive.motherEnergy`, `procrustesBondCoupling : Coupling (Fin 2)`, & `BridgeLohe.loheRHS`):**
-   For unit target `z_pos` and unit error branch `z_err` with positive overlap `0 < c := z_pos ⬝ᵥ z_err < 1`:
-   - **(a) Positive-only attraction obstruction (`posOnlyEnergy z_pos z = -(1/2) (z_pos ⬝ᵥ z)²`):**
-     - `posOnlyEnergy z_pos z_err = -(1/2) c² < 0` (strictly below orthogonal states `posOnlyEnergy z_pos w = 0`);
-     - for any query `x` with `0 < z_pos ⬝ᵥ x < z_err ⬝ᵥ x`, `posOnlyEnergy z_err x < posOnlyEnergy z_pos x`;
-     - along every unit transverse geodesic `η(θ) = cos θ • z_err + sin θ • w` (`w ⊥ z_pos, z_err`),
-       first derivative at `0` is `0` and second derivative is `+c² > 0` (`z_err` is a transverse attractor);
-   - **(b) Contrastive energy `E_contrast(z) = -(1/2)(z_pos ⬝ᵥ z)² + (α/2)(z_err ⬝ᵥ z)²` basin flip & Goldilocks window:**
-     - exact energy values `E_contrast(z_pos) = -(1 - α c²)/2`, `E_contrast(z_err) = (α - c²)/2`, and
-       gap `E_contrast(z_err) - E_contrast(z_pos) = ((1 + α)/2) * (1 - c²)` (strictly amplified over
-       positive-only whenever `α > 0`);
+   For unit target `z_pos` and unit error branch `z_err` with positive overlap `0 < c := z_pos ⬝ᵥ z_err < 1`
+   and unit spherical midpoint `m_unit := sphereMidpoint z_pos z_err = (1 / √(2(1 + c))) • (z_pos + z_err)`:
+   - **(a) Positive-only transverse attraction, query cone dominance & uncurated midpoint hallucination:**
+     - under `posOnlyEnergy z_pos z = -(1/2)(z_pos ⬝ᵥ z)²` (`α = 0`): `posOnlyEnergy z_pos z_err = -(1/2) c² < 0`
+       sits strictly below orthogonal states, any query `x` with `0 < z_pos ⬝ᵥ x < z_err ⬝ᵥ x` has lower
+       unweighted energy at `z_err`, and along every unit transverse geodesic `η(θ)` (`w ⊥ z_pos, z_err`),
+       `z_err` is a **strict global transverse minimizer** (`g'(0) = 0, g''(0) = +c² > 0`, and
+       `∀ θ, sin θ ≠ 0 → E⁺(z_err) < E⁺(η θ)`); note that along the geodesic `γ` toward `z_pos`, `z_err`
+       is NOT a critical point (`f'_0(0) = -c √(1 - c²) < 0`, proved explicitly in (b));
+     - under **uncurated positive-only trace coupling** (`α = -1`, reinforcing both `z_pos` and `z_err`
+       positively), `z_pos` and `z_err` become energy-degenerate AND the spherical midpoint `m_unit`
+       strictly lowers energy below `z_pos` (`E(-1; m_unit) - E(-1; z_pos) = -(c (1 - c)) / 2 < 0`);
+   - **(b) Contrastive energy `E_contrast(z) = -(1/2)(z_pos ⬝ᵥ z)² + (α/2)(z_err ⬝ᵥ z)²` basin flip,
+     midpoint-hallucination cure, interior geodesic acceleration & Goldilocks window:**
+     - exact basin values `E_contrast(z_pos) = -(1 - α c²)/2`, `E_contrast(z_err) = (α - c²)/2`,
+       `E_contrast(m_unit) = ((α - 1)/4)(1 + c)`, amplified gap `((1 + α)/2)(1 - c²)`, and strict
+       midpoint-hallucination elimination `E_contrast(z_pos) < E_contrast(m_unit) < E_contrast(z_err)`
+       for all `α > 0`;
      - exact baseline-flip & Goldilocks iff characterizations:
-       `0 < E_contrast(z_err) ↔ c² < α`, `E_contrast(z_pos) < 0 ↔ α * c² < 1`, so for every
-       `α ∈ (c², 1/c²)` (nonempty and containing `α = 1`), `E_contrast(z_pos) < 0 < E_contrast(z_err)`;
+       `0 < E_contrast(z_err) ↔ c² < α`, `E_contrast(z_pos) < 0 ↔ α * c² < 1`, with explicit proof that
+       `α = 1` lies strictly inside the nonempty window `(c², 1/c²)` (`E_1(z_pos) < 0 < E_1(z_err)`);
      - along the unit great-circle geodesic `γ(θ)` from `z_err` (`θ = 0`) to `z_pos` (`θ = arccos c`):
-       exact first derivative `-c * √(1 - c²) < 0` (strict descent toward `z_pos`), exact second
-       derivative `2 c² - 1 - α` (strictly `< 0 ↔ 2 c² - 1 < α`, in particular whenever `c² < α`),
-       and positive tangent descent alignment `contrastiveDescentForce · v_perp = c * √(1 - c²) > 0`;
+       first-order endpoint slope `f'_α(0) = -c √(1 - c²) < 0` and tangent descent alignment `c √(1 - c²)`
+       are **identical for every `α` (including `α = 0`)**, while contrastive `α > 0` strictly accelerates
+       geodesic descent at **EVERY interior point `θ ∈ (0, arccos c)`** (`f'_α(θ) - f'_0(θ) = -α cos θ sin θ < 0`)
+       and strictly lowers endpoint curvature to `2 c² - 1 - α` (`< 0 ↔ 2 c² - 1 < α`, in particular `< 0`
+       whenever `c² < α`);
      - along every unit transverse geodesic `η(θ) = cos θ • z_err + sin θ • w`:
        exact first derivative `0`, exact second derivative `c² - α` (`< 0 ↔ c² < α`), and strict
        global transverse repulsion `∀ θ, sin θ ≠ 0 → E_contrast(η θ) < E_contrast(z_err)` iff `c² < α`;
    - **(c) Dual Spine Rooting (`MotherPrimitive.motherEnergy` & `SU(2) ≅ S³` `BridgeLohe.loheRHS`):**
-     - arbitrary-`D` exact bond identity on `procrustesBondCoupling : Coupling (Fin 2)` with signed
-       operator `J_contrast := vecMulVec z_pos z_pos - α • vecMulVec z_err z_err`:
+     - arbitrary-`D` exact bilinear polarization identity on `procrustesBondCoupling : Coupling (Fin 2)`
+       with real symmetric operator `J_contrast := vecMulVec z_pos z_pos - α • vecMulVec z_err z_err`:
        `contrastiveEnergy α z_pos z_err z = (1/2) * motherEnergy (Spine.Kr procrustesBondCoupling) (procrustesConn (N := 1) J_contrast) ![embedRectToComplex (colVec z), embedRectToComplex (colVec z)]`;
      - genuine `D = 4` (`ℍ ≅ S³ ≅ SU(2)`) constrained-gradient flow bridge: for any unit quaternions
        `q_pos, q_err, q : ℍ` and any `α : ℝ`, proves exact coordinate equivalence to `contrastiveEnergy`,
        ambient `HasGradientAt`, existence and uniqueness `∃! t, IsConstrainedGradientFor E_q q t` on
-       `S³ ⊂ ℍ`, exact identification `-t = BridgeLohe.loheRHS q (g_q q)`, and exact coordinate
-       correspondence `quatCoords (loheRHS q (g_q q)) = contrastiveDescentForce ...`.
+       `S³ ⊂ ℍ`, exact match `-t = BridgeLohe.loheRHS q (g_q q)`, and exact coordinate correspondence
+       with `contrastiveDescentForce`.
 
 SCOPE (honest; do not round up):
 - **External code boundary:** This module formalizes standalone mathematical models motivated by
@@ -166,31 +191,42 @@ SCOPE (honest; do not round up):
   routing-multiplier divergence; empirical neural-network loss deltas (e.g., `+3.89` on GPT-2) and
   specific numerical ratios (`~2.4×`) are empirical observations outside kernel scope.
 - **Theorem 2 scope:** `emaRaw` / `emaBaseCurve` formalizes causal first-order spherical EMA on
-  `Fin D → ℝ`. Part (a) requires the sharp antipodal-avoidance hypothesis `-1 < b₀ ⬝ᵥ u` (at
-  `b₀ = -u`, `emaRaw` hits `0` if `lam ^ t = 1/2`). Part (b)'s `CausalBurgSM` innovation jump models
-  a pure constant-`u₁` prefix of length `T ≥ 1` (`S_T = ε₀ I + T u₁ u₁ᵀ`), not noisy multi-concept
-  histories. Part (c) takes an abstract sector classifier `sector : (Fin D_b → ℝ) → Sector` and
-  orthogonal connection `Q : Sector → O(D_f)` as explicit inputs (no online learning of `Q` or
-  clustering into sectors is formalized).
+  `Fin D → ℝ`. Part (a) requires the sharp antipodal-avoidance hypothesis `-1 < b₀ ⬝ᵥ u` (witnessed
+  sharp at `b₀ = -u, lam = 1/2, t = 1`, where `emaRaw = 0`, in `NonVacuityExamples`). Part (b)'s
+  `CausalBurgSM` innovation jump models a pure constant-`u₁` prefix of length `T ≥ 1`
+  (`S_T = ε₀ I + T u₁ u₁ᵀ`), not noisy multi-concept histories. Part (c) takes an abstract sector
+  classifier `sector : (Fin D_b → ℝ) → Sector` and orthogonal connection `Q : Sector → O(D_f)` as
+  explicit inputs (no online learning of `Q` or clustering into sectors is formalized), and
+  `liftedBundleTraj` defines the horizontal base directly as `emaBaseCurve` independent of `Q` and
+  `f₀`, so zero vertical-to-horizontal bleed holds structurally by definition of the product lift.
 - **Theorem 3 scope:** Part (a) models a linear contractive recurrence with fixed scalar decay
   `0 < α < 1`, orthogonal step maps `R_t ∈ O(D)`, and bounded additive interference `‖u_t‖ ≤ M`.
-  Part (b) models exact block-diagonal subspace factoring `I_outer ⊕ Q_in` (`D_out + D_in` finite
-  coordinates) with zero cross-slot coupling; empirical architectures may exhibit finite cross-slot
-  leakage. Part (b)'s `.rooted` bridge uses the 2-site `procrustesBondCoupling : Coupling (Fin 2)`
-  polarization identity on `MotherPrimitive.motherEnergy` (matching Waves 12–13). Part (c)'s linear
-  bound `≤ K ε ‖v‖` requires BOTH `Q_k ∈ O(D)` and `Qhat_k ∈ O(D)` (shown sharp by the non-orthogonal
-  `(1 + ε) • 1` exponential witness).
+  Parts (b1) and (b2) model exact block-diagonal subspace factoring `I_outer ⊕ Q_in` and
+  `I_outer ⊕ (α • R_in t)` with zero cross-slot coupling and inner-only additive interference
+  `concatVec 0 (u_in t)`; empirical architectures may exhibit finite cross-slot leakage. Parts (b1)/(b2)'s
+  `.rooted` bridge uses the 2-site `procrustesBondCoupling : Coupling (Fin 2)` polarization identity
+  on `MotherPrimitive.motherEnergy` (matching Waves 12–13; Parts (a) and (c) are pure linear algebra).
+  Part (c)'s linear bound `≤ K ε ‖v‖` assumes BOTH `Q_k ∈ O(D)` and `Qhat_k ∈ O(D)`; the `(1 + ε) • 1`
+  vs `Q = 1` witness proves orthogonality of `Qhat` is necessary to prevent exponential blowup (and does
+  not claim attainment of exact `K ε` by orthogonal pairs on the unit sphere).
 - **Theorem 4 scope:** Pure finite-dimensional Euclidean algebra and orthogonal projection geometry.
   Part (b) assumes the local domain midpoint `m` and an orthogonal polarity-fiber projector `P` with
   `P *ᵥ d = d` are provided (no online midpoint estimation or unsupervised polarity-subspace discovery
   is formalized).
 - **Theorem 5 scope:** Models a single-pair quadratic nematic/contrastive potential
   `-(1/2)(z_pos ⬝ᵥ z)² + (α/2)(z_err ⬝ᵥ z)²` on unit vectors `z_pos, z_err` with `0 < z_pos ⬝ᵥ z_err < 1`
-  (not multi-branch trace ensembles or stochastic trajectory sampling). Part (c)'s `MotherPrimitive`
-  identity uses the symmetric 2-site `procrustesBondCoupling : Coupling (Fin 2)` with the real
-  symmetric (non-orthogonal) operator `J_contrast = z_pos z_posᵀ - α z_err z_errᵀ`, and the
-  `BridgeLohe.loheRHS` constrained-gradient theorem certifies the static instantaneous induced-metric
-  gradient on `ℍ ≅ S³ ≅ SU(2)` at a single unit state `q` (no global ODE convergence theorem on `S³`).
+  (not multi-branch trace ensembles or stochastic trajectory sampling). Under positive-only coupling
+  (`α = 0`), `z_err` is NOT a critical point (`f'_0(0) = -c √(1 - c²) < 0` is identical for all `α`);
+  Part (a) proves transverse attraction and negative well energy for `α = 0` plus genuine midpoint
+  hallucination for uncurated positive-only coupling `α = -1`, while Part (b) proves `α > 0` breaks
+  midpoint hallucination, strictly accelerates interior geodesic descent on `(0, arccos c)`, flips
+  `z_err` into a positive-energy global transverse repeller iff `c² < α`, and achieves
+  `E(z_pos) < 0 < E(z_err)` iff `c² < α < 1 / c²`. Part (c1)'s `MotherPrimitive` identity is an exact
+  bilinear polarization identity using the symmetric 2-site `procrustesBondCoupling : Coupling (Fin 2)`
+  with real symmetric (non-orthogonal, non-unitary) `J_contrast = z_pos z_posᵀ - α z_err z_errᵀ`
+  embedded via `procrustesConn`, whereas Part (c2)'s `BridgeLohe.loheRHS` constrained-gradient theorem
+  provides the substantive `S³ ≅ SU(2)` induced-metric gradient rooting at a single unit state `q`
+  (no global ODE convergence theorem on `S³`).
 -/
 import Mathlib
 import Foundation.Meta
@@ -640,7 +676,8 @@ theorem spectral_fiber_routing_overhead_and_truncation :
       1 ≤ dEff p ∧
       dEff p ≤ dTotal p ∧
       dTotal p ≤ (n : ℝ) ∧
-      1 ≤ fiberMultiplier p) ∧
+      1 ≤ fiberMultiplier p ∧
+      fiberMultiplier p ≤ (n : ℝ)) ∧
     -- (b) Exact equality & strict-overhead characterization
     (∀ {n : ℕ} (p : Fin n → ℝ), IsPosProbSpectrum p →
       (dTotal p = dEff p ↔ ∀ i j : Fin n, p i = p j) ∧
@@ -683,7 +720,8 @@ theorem spectral_fiber_routing_overhead_and_truncation :
       1 ≤ dEff p ∧
       dEff p ≤ dTotal p ∧
       dTotal p ≤ (n : ℝ) ∧
-      1 ≤ fiberMultiplier p := by
+      1 ≤ fiberMultiplier p ∧
+      fiberMultiplier p ≤ (n : ℝ) := by
     intro n p hp
     have hS_pos : 0 < ∑ i : Fin n, p i ^ 2 := posProb_sq_sum_pos hp
     have hS_le : ∑ i : Fin n, p i ^ 2 ≤ 1 := posProb_sq_sum_le_one hp
@@ -710,7 +748,14 @@ theorem spectral_fiber_routing_overhead_and_truncation :
     have h1_le_mult : 1 ≤ fiberMultiplier p := by
       unfold fiberMultiplier
       exact (one_le_div hdEff_pos).mpr hdEff_le_dTot
-    exact ⟨hS_pos, hS_le, hdEff_exp, hmult_exp, h1_le_dEff, hdEff_le_dTot, hdTot_le_n, h1_le_mult⟩
+    have hmult_le_n : fiberMultiplier p ≤ (n : ℝ) := by
+      unfold fiberMultiplier
+      calc dTotal p / dEff p ≤ dTotal p / 1 :=
+            div_le_div_of_nonneg_left (Real.exp_pos _).le zero_lt_one h1_le_dEff
+        _ = dTotal p := div_one _
+        _ ≤ (n : ℝ) := hdTot_le_n
+    exact ⟨hS_pos, hS_le, hdEff_exp, hmult_exp, h1_le_dEff, hdEff_le_dTot, hdTot_le_n,
+      h1_le_mult, hmult_le_n⟩
   have hpart_b : ∀ {n : ℕ} (p : Fin n → ℝ), IsPosProbSpectrum p →
       (dTotal p = dEff p ↔ ∀ i j : Fin n, p i = p j) ∧
       (fiberMultiplier p = 1 ↔ ∀ i j : Fin n, p i = p j) ∧
@@ -1733,6 +1778,18 @@ def innerSlotLift {D_out D_in : ℕ} (Q_in : Matrix (Fin D_in) (Fin D_in) ℝ) :
     Matrix (Fin (D_out + D_in)) (Fin (D_out + D_in)) ℝ :=
   blockDiagMat (1 : Matrix (Fin D_out) (Fin D_out) ℝ) Q_in
 
+/-- Like-for-like subspace-factored contractive-inner recurrence with additive inner interference:
+`h_{t+1} = (I_outer ⊕ α R_in t) *ᵥ h_t + (0 ⊕ u_in t)`. Matches Part (a)'s contractive +
+interference dynamics inside `F_inner` while factoring out `F_outer`. -/
+def factoredContractiveRecurrence {D_out D_in : ℕ} (α : ℝ)
+    (R_in : ℕ → Matrix (Fin D_in) (Fin D_in) ℝ)
+    (u_in : ℕ → Fin D_in → ℝ) (h₀ : Fin (D_out + D_in) → ℝ) : ℕ → Fin (D_out + D_in) → ℝ
+  | 0 => h₀
+  | t + 1 =>
+    blockDiagMat (1 : Matrix (Fin D_out) (Fin D_out) ℝ) (α • R_in t)
+        *ᵥ factoredContractiveRecurrence α R_in u_in h₀ t
+      + concatVec (0 : Fin D_out → ℝ) (u_in t)
+
 /-- Chronological `K`-step matrix chain `Q_{K-1} * ... * Q_0`. -/
 def matChain {D : ℕ} (Q : ℕ → Matrix (Fin D) (Fin D) ℝ) : ℕ → Matrix (Fin D) (Fin D) ℝ
   | 0 => 1
@@ -1963,6 +2020,25 @@ private lemma blockDiagMat_mulVec_concat {D_out D_in : ℕ}
     simp_rw [h1, h2]
     simp
 
+private lemma concatVec_add {D_out D_in : ℕ}
+    (a₁ a₂ : Fin D_out → ℝ) (b₁ b₂ : Fin D_in → ℝ) :
+    concatVec a₁ b₁ + concatVec a₂ b₂ = concatVec (a₁ + a₂) (b₁ + b₂) := by
+  funext i
+  unfold concatVec
+  by_cases hi : i.val < D_out <;> simp [hi]
+
+private lemma factoredContractiveRecurrence_slots {D_out D_in : ℕ} (α : ℝ)
+    (R_in : ℕ → Matrix (Fin D_in) (Fin D_in) ℝ)
+    (u_in : ℕ → Fin D_in → ℝ) (h₀ : Fin (D_out + D_in) → ℝ) (L : ℕ) :
+    factoredContractiveRecurrence α R_in u_in h₀ L
+      = concatVec (outerSlot h₀) (contractiveRecurrence α R_in u_in (innerSlot h₀) L) := by
+  induction L with
+  | zero =>
+    simp [factoredContractiveRecurrence, contractiveRecurrence, concat_outer_inner]
+  | succ L ih =>
+    simp only [factoredContractiveRecurrence, contractiveRecurrence, ih,
+      blockDiagMat_mulVec_concat, Matrix.one_mulVec, Matrix.smul_mulVec, concatVec_add, add_zero]
+
 private lemma relChain_innerSlotLift {Tok : Type*} {D_out D_in : ℕ}
     (Q_in : Tok → Matrix (Fin D_in) (Fin D_in) ℝ) (w : List Tok) :
     relChain (fun a => innerSlotLift (D_out := D_out) (Q_in a)) w
@@ -2103,6 +2179,28 @@ theorem multistep_depth_attenuation_and_subspace_factored_stability :
             ![embedRectToComplex (colVec (concatVec (0 : Fin D_out → ℝ) p_in)),
               embedRectToComplex (colVec v)]
           = -dotProduct p_in (R_super *ᵥ innerSlot v))) ∧
+    -- (b2) Like-for-like subspace-factored contractive-inner recurrence with additive interference
+    (∀ {D_out D_in : ℕ} (α M : ℝ)
+      (R_in : ℕ → Matrix (Fin D_in) (Fin D_in) ℝ)
+      (u_in : ℕ → Fin D_in → ℝ) (h₀ : Fin (D_out + D_in) → ℝ),
+      0 < α → α < 1 → (∀ t, IsOrthogonal (R_in t)) → (∀ t, euclidNorm (u_in t) ≤ M) →
+      ∀ L : ℕ,
+        let h_L := factoredContractiveRecurrence α R_in u_in h₀ L
+        outerSlot h_L = outerSlot h₀ ∧
+        innerSlot h_L = contractiveRecurrence α R_in u_in (innerSlot h₀) L ∧
+        euclidNorm (contractiveSignal α R_in (innerSlot h₀) L) = α ^ L * euclidNorm (innerSlot h₀) ∧
+        euclidNorm (contractiveInterference α R_in u_in L) ≤ M * (1 - α ^ L) / (1 - α) ∧
+        (∀ c₁ c₂ : Fin D_out → ℝ,
+          dotProduct c₁ (outerSlot h_L) - dotProduct c₂ (outerSlot h_L)
+            = dotProduct c₁ (outerSlot h₀) - dotProduct c₂ (outerSlot h₀) ∧
+          euclidNorm (outerSlot h_L - c₂) - euclidNorm (outerSlot h_L - c₁)
+            = euclidNorm (outerSlot h₀ - c₂) - euclidNorm (outerSlot h₀ - c₁)) ∧
+        (∀ p_out : Fin D_out → ℝ,
+          motherEnergy (Spine.Kr procrustesBondCoupling)
+              (procrustesConn (N := 1) (1 : Matrix (Fin (D_out + D_in)) (Fin (D_out + D_in)) ℝ))
+              ![embedRectToComplex (colVec (concatVec p_out (0 : Fin D_in → ℝ))),
+                embedRectToComplex (colVec h_L)]
+            = -dotProduct p_out (outerSlot h₀))) ∧
     -- (c1) Telescoping linear isometric K-step error stability (operator & Frobenius forms)
     (∀ {D : ℕ} (K : ℕ) (ε : ℝ) (Q Qhat : ℕ → Matrix (Fin D) (Fin D) ℝ),
       (∀ k < K, IsOrthogonal (Q k) ∧ IsOrthogonal (Qhat k)) →
@@ -2158,7 +2256,7 @@ theorem multistep_depth_attenuation_and_subspace_factored_stability :
         _ = (K : ℝ) * ε * euclidNorm v + ε * euclidNorm v := by
             rw [orth_preserves_euclidNorm hQK_orth.1]
         _ = ((K + 1 : ℕ) : ℝ) * ε * euclidNorm v := by push_cast; ring
-  refine ⟨?_, ?_, hpart_c1, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, hpart_c1, ?_, ?_⟩
   · -- (a) Contractive depth-decay obstruction
     intro D α M R u h₀ hα0 hα1 hR hu
     have h1α : 0 < 1 - α := by linarith
@@ -2259,6 +2357,39 @@ theorem multistep_depth_attenuation_and_subspace_factored_stability :
       rw [motherEnergy_colVec_eq, hMw_v, dotProduct_concat, zero_dotProduct, zero_add]
     exact ⟨hR_orth, hMw_orth, hMw_eq, houter, hinner, hinner_norm, htot_norm,
       hmargins, hmother_out, hmother_in⟩
+  · -- (b2) Like-for-like subspace-factored contractive-inner recurrence with additive interference
+    intro D_out D_in α M R_in u_in h₀ hα0 hα1 hRin huin L
+    dsimp only
+    have hslots := factoredContractiveRecurrence_slots α R_in u_in h₀ L
+    have hout : outerSlot (factoredContractiveRecurrence α R_in u_in h₀ L) = outerSlot h₀ := by
+      rw [hslots, outerSlot_concat]
+    have hin : innerSlot (factoredContractiveRecurrence α R_in u_in h₀ L)
+        = contractiveRecurrence α R_in u_in (innerSlot h₀) L := by
+      rw [hslots, innerSlot_concat]
+    have hsig : euclidNorm (contractiveSignal α R_in (innerSlot h₀) L)
+        = α ^ L * euclidNorm (innerSlot h₀) :=
+      contractiveSignal_norm (le_of_lt hα0) hRin (innerSlot h₀) L
+    have hint : euclidNorm (contractiveInterference α R_in u_in L)
+        ≤ M * (1 - α ^ L) / (1 - α) :=
+      contractiveInterference_norm_le hα0 hα1 hRin huin L
+    have hmarg : ∀ c₁ c₂ : Fin D_out → ℝ,
+        dotProduct c₁ (outerSlot (factoredContractiveRecurrence α R_in u_in h₀ L))
+          - dotProduct c₂ (outerSlot (factoredContractiveRecurrence α R_in u_in h₀ L))
+          = dotProduct c₁ (outerSlot h₀) - dotProduct c₂ (outerSlot h₀) ∧
+        euclidNorm (outerSlot (factoredContractiveRecurrence α R_in u_in h₀ L) - c₂)
+          - euclidNorm (outerSlot (factoredContractiveRecurrence α R_in u_in h₀ L) - c₁)
+          = euclidNorm (outerSlot h₀ - c₂) - euclidNorm (outerSlot h₀ - c₁) := by
+      intro c₁ c₂; rw [hout]; exact ⟨rfl, rfl⟩
+    have hmother : ∀ p_out : Fin D_out → ℝ,
+        motherEnergy (Spine.Kr procrustesBondCoupling)
+            (procrustesConn (N := 1) (1 : Matrix (Fin (D_out + D_in)) (Fin (D_out + D_in)) ℝ))
+            ![embedRectToComplex (colVec (concatVec p_out (0 : Fin D_in → ℝ))),
+              embedRectToComplex (colVec (factoredContractiveRecurrence α R_in u_in h₀ L))]
+          = -dotProduct p_out (outerSlot h₀) := by
+      intro p_out
+      rw [motherEnergy_colVec_eq, Matrix.one_mulVec, hslots, dotProduct_concat,
+        zero_dotProduct, add_zero]
+    exact ⟨hout, hin, hsig, hint, hmarg, hmother⟩
   · -- (c1-Frobenius corollary)
     intro D K ε Q Qhat hQ hfrob v
     exact hpart_c1 K ε Q Qhat hQ (fun k hk w =>
@@ -2460,6 +2591,7 @@ theorem origin_reflection_obstruction_and_affine_fiber_involution :
           = 4 * ((dotProduct m q) ^ 2 - (dotProduct d q) ^ 2) ∧
         dotProduct (R_q *ᵥ b - a) (R_q *ᵥ b - a) - dotProduct (b - a) (b - a)
           = 4 * ((dotProduct m q) ^ 2 - (dotProduct d q) ^ 2) ∧
+        (R_q *ᵥ a = b ↔ dotProduct m q = 0 ∧ (dotProduct d q) ^ 2 = dotProduct d d) ∧
         (euclidNorm (R_q *ᵥ a - b) < euclidNorm (a - b) ↔ (dotProduct m q) ^ 2 < (dotProduct d q) ^ 2) ∧
         (euclidNorm (a - b) < euclidNorm (R_q *ᵥ a - b) ↔ (dotProduct d q) ^ 2 < (dotProduct m q) ^ 2)) ∧
       -- (a2) Finite cross-domain ensemble sum degradation law
@@ -2472,7 +2604,7 @@ theorem origin_reflection_obstruction_and_affine_fiber_involution :
             < ∑ i : ι, dotProduct (R_q *ᵥ a i - b i) (R_q *ᵥ a i - b i) ↔
           ∑ i : ι, (dotProduct (pairHalfDiff (a i) (b i)) q) ^ 2
             < ∑ i : ι, (dotProduct (pairMidpoint (a i) (b i)) q) ^ 2)) ∧
-      -- (a3) Orthogonal multi-domain 1/k spectral ceiling
+      -- (a3) Orthogonal multi-domain 1/k spectral ceiling & (1 - 1/k) ensemble residual floor
       (∀ {k : ℕ} (s : ℝ) (d : Fin k → Fin D → ℝ),
         0 ≤ s →
         (∀ i j : Fin k, i ≠ j → dotProduct (d i) (d j) = 0) →
@@ -2481,7 +2613,22 @@ theorem origin_reflection_obstruction_and_affine_fiber_involution :
         (k : ℝ) * (∑ i : Fin k, (dotProduct (d i) q) ^ 2) ≤ ∑ i : Fin k, dotProduct (d i) (d i) ∧
         (1 ≤ k → 0 < s →
           (∑ i : Fin k, (dotProduct (d i) q) ^ 2) / (∑ i : Fin k, dotProduct (d i) (d i))
-            ≤ 1 / (k : ℝ)))) ∧
+            ≤ 1 / (k : ℝ)) ∧
+        (∀ a b : Fin k → Fin D → ℝ, (∀ i, pairHalfDiff (a i) (b i) = d i) →
+          1 ≤ k →
+          (1 - 1 / (k : ℝ)) * (∑ i : Fin k, dotProduct (a i - b i) (a i - b i))
+            + 4 * (∑ i : Fin k, (dotProduct (pairMidpoint (a i) (b i)) q) ^ 2)
+            ≤ ∑ i : Fin k, dotProduct (R_q *ᵥ a i - b i) (R_q *ᵥ a i - b i)))) ∧
+    -- (a4) Sharpness: the 1/k Bessel ceiling is attained at q* = (1 / √s) • d 0
+    (∀ {k D : ℕ} (hk : 1 ≤ k) (s : ℝ) (d : Fin k → Fin D → ℝ),
+      0 < s →
+      (∀ i j : Fin k, i ≠ j → dotProduct (d i) (d j) = 0) →
+      (∀ i : Fin k, dotProduct (d i) (d i) = s) →
+      let q_star := (1 / Real.sqrt s) • d ⟨0, by omega⟩
+      dotProduct q_star q_star = 1 ∧
+      ∑ i : Fin k, (dotProduct (d i) q_star) ^ 2 = s ∧
+      (∑ i : Fin k, (dotProduct (d i) q_star) ^ 2) / (∑ i : Fin k, dotProduct (d i) (d i))
+        = 1 / (k : ℝ)) ∧
     -- (b1) Affine fiber-localized midpoint-centered involution cure
     (∀ {D : ℕ} (m : Fin D → ℝ) (P : Matrix (Fin D) (Fin D) ℝ), IsOrthProjector P →
       (∀ x : Fin D → ℝ, affineReflect m P (affineReflect m P x) = x) ∧
@@ -2493,14 +2640,21 @@ theorem origin_reflection_obstruction_and_affine_fiber_involution :
         ∀ n : Fin D → ℝ, P *ᵥ n = 0 →
           affineReflect m P (a + n) = b + n ∧ affineReflect m P (b + n) = a + n) ∧
       (∀ n : Fin D → ℝ, P *ᵥ n = 0 → affineReflect m P (m + n) = m + n)) ∧
-    -- (b2) Constructive rank-k orthogonal polarity-fiber projector breaking the 1/k ceiling
+    -- (b2) Constructive rank-k orthogonal polarity-fiber projector breaking the (1 - 1/k) floor to 0
     (∀ {k D : ℕ} (e : Fin k → Fin D → ℝ),
       (∀ i j : Fin k, dotProduct (e i) (e j) = if i = j then 1 else 0) →
       let P := fiberProjector e
       IsOrthProjector P ∧
       (∀ (i : Fin k) (α : ℝ), P *ᵥ (α • e i) = α • e i) ∧
-      (∀ n : Fin D → ℝ, (∀ i : Fin k, dotProduct (e i) n = 0) → P *ᵥ n = 0)) := by
-  refine ⟨?_, ?_, ?_⟩
+      (∀ n : Fin D → ℝ, (∀ i : Fin k, dotProduct (e i) n = 0) → P *ᵥ n = 0) ∧
+      (∀ (a b : Fin k → Fin D → ℝ) (r : Fin k → ℝ),
+        (∀ i : Fin k, pairHalfDiff (a i) (b i) = r i • e i) →
+        (∀ i : Fin k,
+          affineReflect (pairMidpoint (a i) (b i)) P (a i) = b i ∧
+          affineReflect (pairMidpoint (a i) (b i)) P (b i) = a i) ∧
+        ∑ i : Fin k, dotProduct (affineReflect (pairMidpoint (a i) (b i)) P (a i) - b i)
+            (affineReflect (pairMidpoint (a i) (b i)) P (a i) - b i) = 0)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
   · -- (a) Origin-anchored Householder obstruction
     intro D q hq
     dsimp only
@@ -2542,6 +2696,29 @@ theorem origin_reflection_obstruction_and_affine_fiber_involution :
           ext i; simp [pairHalfDiff]; ring
         rw [hm_sym, hd_sym, neg_dotProduct, neg_sq] at hba
         exact hba
+      have hswap_iff : householderMat q *ᵥ a = b ↔
+          dotProduct (pairMidpoint a b) q = 0 ∧
+          (dotProduct (pairHalfDiff a b) q) ^ 2 = dotProduct (pairHalfDiff a b) (pairHalfDiff a b) := by
+        have hab_sq : dotProduct (a - b) (a - b) = 4 * dotProduct (pairHalfDiff a b) (pairHalfDiff a b) := by
+          have hd : a - b = (2 : ℝ) • pairHalfDiff a b := by
+            ext i; simp [pairHalfDiff]
+          rw [hd, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul]
+          ring
+        have hcs : (dotProduct (pairHalfDiff a b) q) ^ 2 ≤ dotProduct (pairHalfDiff a b) (pairHalfDiff a b) := by
+          have h := dotProduct_cauchy_schwarz_sq (pairHalfDiff a b) q
+          rwa [hq, mul_one] at h
+        rw [← sub_eq_zero, ← dotProduct_self_eq_zero_iff]
+        have hval : dotProduct (householderMat q *ᵥ a - b) (householderMat q *ᵥ a - b)
+            = 4 * (dotProduct (pairHalfDiff a b) (pairHalfDiff a b) - (dotProduct (pairHalfDiff a b) q) ^ 2)
+              + 4 * (dotProduct (pairMidpoint a b) q) ^ 2 := by linarith
+        rw [hval]
+        constructor
+        · intro h0
+          have hm0_sq : (dotProduct (pairMidpoint a b) q) ^ 2 = 0 := by nlinarith [sq_nonneg (dotProduct (pairMidpoint a b) q)]
+          have hd_eq : (dotProduct (pairHalfDiff a b) q) ^ 2 = dotProduct (pairHalfDiff a b) (pairHalfDiff a b) := by linarith
+          exact ⟨sq_eq_zero_iff.mp hm0_sq, hd_eq⟩
+        · rintro ⟨hm0, hd_eq⟩
+          rw [hm0, hd_eq]; ring
       have hlt1 : euclidNorm (householderMat q *ᵥ a - b) < euclidNorm (a - b) ↔
           (dotProduct (pairMidpoint a b) q) ^ 2 < (dotProduct (pairHalfDiff a b) q) ^ 2 := by
         unfold euclidNorm
@@ -2552,7 +2729,7 @@ theorem origin_reflection_obstruction_and_affine_fiber_involution :
         unfold euclidNorm
         rw [Real.sqrt_lt_sqrt_iff (dotProduct_self_nonneg _)]
         constructor <;> intro h <;> linarith
-      exact ⟨h1, h2, hlt1, hlt2⟩
+      exact ⟨h1, h2, hswap_iff, hlt1, hlt2⟩
     · intro ι _ a b
       have hsum : (∑ i : ι, dotProduct (householderMat q *ᵥ a i - b i) (householderMat q *ᵥ a i - b i))
           - (∑ i : ι, dotProduct (a i - b i) (a i - b i))
@@ -2571,11 +2748,63 @@ theorem origin_reflection_obstruction_and_affine_fiber_involution :
           ≤ ∑ i : Fin k, dotProduct (d i) (d i) := by
         rw [htot]
         exact mul_le_mul_of_nonneg_left hbess (Nat.cast_nonneg k)
-      refine ⟨hbess, hmul, fun hk1 hs_pos => ?_⟩
-      rw [htot]
+      refine ⟨hbess, hmul, fun hk1 hs_pos => ?_, fun a b hab hk1 => ?_⟩
+      · rw [htot]
+        have hk_pos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr (by omega)
+        rw [div_le_div_iff₀ (mul_pos hk_pos hs_pos) hk_pos]
+        nlinarith
+      · have hk_pos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr (by omega)
+        have hsum_ab : ∑ i : Fin k, dotProduct (a i - b i) (a i - b i) = 4 * ((k : ℝ) * s) := by
+          have hpt : ∀ i : Fin k, dotProduct (a i - b i) (a i - b i) = 4 * s := by
+            intro i
+            have h2d : a i - b i = (2 : ℝ) • d i := by
+              rw [← hab i]; ext j; simp [pairHalfDiff]
+            rw [h2d, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul, hd_norm i]
+            ring
+          simp [hpt, Finset.sum_const, nsmul_eq_mul]
+          ring
+        have hens : (∑ i : Fin k, dotProduct (householderMat q *ᵥ a i - b i) (householderMat q *ᵥ a i - b i))
+            - (∑ i : Fin k, dotProduct (a i - b i) (a i - b i))
+            = 4 * ((∑ i : Fin k, (dotProduct (pairMidpoint (a i) (b i)) q) ^ 2)
+              - (∑ i : Fin k, (dotProduct (d i) q) ^ 2)) := by
+          rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [← hab i]; exact hpair_id (a i) (b i)
+        have hfloor : (1 - 1 / (k : ℝ)) * (4 * ((k : ℝ) * s)) = 4 * ((k : ℝ) * s) - 4 * s := by
+          field_simp [hk_pos.ne']
+        rw [hsum_ab, hfloor]
+        linarith
+  · -- (a4) Sharpness: 1/k Bessel ceiling attained at q* = (1 / √s) • d 0
+    intro k D hk s d hs_pos hd_orth hd_norm
+    dsimp only
+    set i0 : Fin k := ⟨0, by omega⟩
+    set q_star := (1 / Real.sqrt s) • d i0
+    have hrt_pos : 0 < Real.sqrt s := Real.sqrt_pos.mpr hs_pos
+    have hrt_sq : Real.sqrt s ^ 2 = s := Real.sq_sqrt (le_of_lt hs_pos)
+    have hq_unit : dotProduct q_star q_star = 1 := by
+      dsimp only [q_star]
+      rw [dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul, hd_norm i0]
+      field_simp [hrt_pos.ne']
+      linarith [hrt_sq]
+    have hsum_eq : ∑ i : Fin k, (dotProduct (d i) q_star) ^ 2 = s := by
+      rw [Finset.sum_eq_single i0]
+      · dsimp only [q_star]
+        rw [dotProduct_smul, smul_eq_mul, hd_norm i0]
+        field_simp [hrt_pos.ne']
+        nlinarith [hrt_sq]
+      · intro i _ hi0
+        dsimp only [q_star]
+        rw [dotProduct_smul, smul_eq_mul, hd_orth i i0 hi0]
+        ring
+      · intro hm; exact absurd (Finset.mem_univ i0) hm
+    have htot : ∑ i : Fin k, dotProduct (d i) (d i) = (k : ℝ) * s := by
+      simp [hd_norm, Finset.sum_const, nsmul_eq_mul]
+    have hratio : (∑ i : Fin k, (dotProduct (d i) q_star) ^ 2) / (∑ i : Fin k, dotProduct (d i) (d i))
+        = 1 / (k : ℝ) := by
+      rw [hsum_eq, htot]
       have hk_pos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr (by omega)
-      rw [div_le_div_iff₀ (mul_pos hk_pos hs_pos) hk_pos]
-      nlinarith
+      field_simp [hk_pos.ne', hs_pos.ne']
+    exact ⟨hq_unit, hsum_eq, hratio⟩
   · -- (b1) Affine fiber-localized midpoint-centered involution cure
     intro D m P hP
     have hdiff_form : ∀ x : Fin D → ℝ,
@@ -2705,7 +2934,28 @@ theorem origin_reflection_obstruction_and_affine_fiber_involution :
       rw [Matrix.sum_mulVec]
       refine Finset.sum_eq_zero fun i _ => ?_
       rw [vecMulVec_mulVec_apply, hn i, zero_smul]
-    exact ⟨⟨hsym, hidem⟩, haxis, hker⟩
+    refine ⟨⟨hsym, hidem⟩, haxis, hker, ?_⟩
+    intro a b r hr
+    have hsw : ∀ i : Fin k,
+        affineReflect (pairMidpoint (a i) (b i)) P (a i) = b i ∧
+        affineReflect (pairMidpoint (a i) (b i)) P (b i) = a i := by
+      intro i
+      have hPd : P *ᵥ pairHalfDiff (a i) (b i) = pairHalfDiff (a i) (b i) := by
+        rw [hr i]; exact haxis i (r i)
+      have ham : a i - pairMidpoint (a i) (b i) = pairHalfDiff (a i) (b i) := by
+        ext j; simp [pairMidpoint, pairHalfDiff]; ring
+      have hbm : b i - pairMidpoint (a i) (b i) = -pairHalfDiff (a i) (b i) := by
+        ext j; simp [pairMidpoint, pairHalfDiff]; ring
+      constructor
+      · unfold affineReflect
+        rw [ham, hPd]
+        ext j; simp [pairMidpoint, pairHalfDiff]; ring
+      · unfold affineReflect
+        rw [hbm, Matrix.mulVec_neg, hPd]
+        ext j; simp [pairMidpoint, pairHalfDiff]; ring
+    refine ⟨hsw, ?_⟩
+    refine Finset.sum_eq_zero fun i _ => ?_
+    rw [(hsw i).1, sub_self, zero_dotProduct]
 
 end OriginReflectionAndAffineInvolution
 
@@ -2735,6 +2985,10 @@ def contrastiveDescentForce {D : ℕ} (α : ℝ) (z_pos z_err z : Fin D → ℝ)
 def contrastiveCouplingMat {D : ℕ} (α : ℝ) (z_pos z_err : Fin D → ℝ) :
     Matrix (Fin D) (Fin D) ℝ :=
   Matrix.vecMulVec z_pos z_pos - α • Matrix.vecMulVec z_err z_err
+
+/-- Unit spherical midpoint `m_unit = (1 / √(2(1 + z_pos ⬝ᵥ z_err))) • (z_pos + z_err)`. -/
+noncomputable def sphereMidpoint {D : ℕ} (z_pos z_err : Fin D → ℝ) : Fin D → ℝ :=
+  (1 / Real.sqrt (2 * (1 + dotProduct z_pos z_err))) • (z_pos + z_err)
 
 /-- Unit tangent vector at `z_err` pointing along the great-circle geodesic toward `z_pos`. -/
 noncomputable def geodesicTangent {D : ℕ} (z_pos z_err : Fin D → ℝ) : Fin D → ℝ :=
@@ -2893,52 +3147,290 @@ private lemma transverse_energy_derivs (A : ℝ) :
     simp [Real.cos_zero, Real.sin_zero]
   exact ⟨hg, hg'0, hg''0⟩
 
+private lemma unit_cos_sin_arc {D : ℕ} {u v : Fin D → ℝ}
+    (hu : dotProduct u u = 1) (hv : dotProduct v v = 1) (huv : dotProduct u v = 0) (θ : ℝ) :
+    dotProduct (Real.cos θ • u + Real.sin θ • v) (Real.cos θ • u + Real.sin θ • v) = 1 := by
+  rw [dotProduct_add, add_dotProduct, add_dotProduct,
+    dotProduct_smul, smul_dotProduct, dotProduct_smul, smul_dotProduct,
+    dotProduct_smul, smul_dotProduct, dotProduct_smul, smul_dotProduct,
+    smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
+    smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
+    hu, hv, huv, dotProduct_comm v u, huv]
+  nlinarith [Real.cos_sq_add_sin_sq θ]
+
+private lemma sphereMidpoint_props {D : ℕ} (z_pos z_err : Fin D → ℝ)
+    (hz_pos : dotProduct z_pos z_pos = 1) (hz_err : dotProduct z_err z_err = 1)
+    (hc0 : 0 < dotProduct z_pos z_err) :
+    let c := dotProduct z_pos z_err
+    let m_unit := sphereMidpoint z_pos z_err
+    dotProduct m_unit m_unit = 1 ∧
+    dotProduct z_pos m_unit = Real.sqrt ((1 + c) / 2) ∧
+    dotProduct z_err m_unit = Real.sqrt ((1 + c) / 2) ∧
+    ∀ α : ℝ, contrastiveEnergy α z_pos z_err m_unit = ((α - 1) / 4) * (1 + c) := by
+  dsimp only
+  set c := dotProduct z_pos z_err
+  set m_unit := sphereMidpoint z_pos z_err
+  have h21c_pos : 0 < 2 * (1 + c) := by linarith
+  have hrt_pos : 0 < Real.sqrt (2 * (1 + c)) := Real.sqrt_pos.mpr h21c_pos
+  have hrt_sq : Real.sqrt (2 * (1 + c)) ^ 2 = 2 * (1 + c) := Real.sq_sqrt (le_of_lt h21c_pos)
+  have hsum_sq : dotProduct (z_pos + z_err) (z_pos + z_err) = 2 * (1 + c) := by
+    rw [dotProduct_add, add_dotProduct, add_dotProduct, hz_pos, hz_err, dotProduct_comm z_err z_pos]
+    dsimp only [c]; ring
+  have hm_unit : dotProduct m_unit m_unit = 1 := by
+    unfold m_unit sphereMidpoint
+    rw [dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul, hsum_sq]
+    change (1 / Real.sqrt (2 * (1 + c))) * ((1 / Real.sqrt (2 * (1 + c))) * (2 * (1 + c))) = 1
+    field_simp [hrt_pos.ne']
+    linarith [hrt_sq]
+  have hhalf_pos : 0 < Real.sqrt ((1 + c) / 2) := Real.sqrt_pos.mpr (by linarith)
+  have hhalf_sq : Real.sqrt ((1 + c) / 2) ^ 2 = (1 + c) / 2 := Real.sq_sqrt (by linarith)
+  have hrt_eq : Real.sqrt (2 * (1 + c)) = 2 * Real.sqrt ((1 + c) / 2) := by
+    have hsq : Real.sqrt (2 * (1 + c)) ^ 2 = (2 * Real.sqrt ((1 + c) / 2)) ^ 2 := by
+      rw [hrt_sq, mul_pow, hhalf_sq]; ring
+    nlinarith
+  have hm_pos : dotProduct z_pos m_unit = Real.sqrt ((1 + c) / 2) := by
+    unfold m_unit sphereMidpoint
+    rw [dotProduct_smul, dotProduct_add, smul_eq_mul, hz_pos]
+    change (1 / Real.sqrt (2 * (1 + c))) * (1 + c) = Real.sqrt ((1 + c) / 2)
+    rw [hrt_eq]
+    field_simp [hhalf_pos.ne']
+    linarith [hhalf_sq]
+  have hm_err : dotProduct z_err m_unit = Real.sqrt ((1 + c) / 2) := by
+    unfold m_unit sphereMidpoint
+    rw [dotProduct_smul, dotProduct_add, smul_eq_mul, hz_err, dotProduct_comm z_err z_pos]
+    change (1 / Real.sqrt (2 * (1 + c))) * (c + 1) = Real.sqrt ((1 + c) / 2)
+    rw [hrt_eq]
+    field_simp [hhalf_pos.ne']
+    linarith [hhalf_sq]
+  refine ⟨hm_unit, hm_pos, hm_err, fun α => ?_⟩
+  unfold contrastiveEnergy
+  rw [hm_pos, hm_err, hhalf_sq]
+  ring
+
+private lemma contrastive_part_a {D : ℕ} (z_pos z_err : Fin D → ℝ)
+    (hz_pos : dotProduct z_pos z_pos = 1) (hz_err : dotProduct z_err z_err = 1)
+    (hc0 : 0 < dotProduct z_pos z_err) (hc1 : dotProduct z_pos z_err < 1) :
+    let c := dotProduct z_pos z_err
+    let s := Real.sqrt (1 - c ^ 2)
+    let m_unit := sphereMidpoint z_pos z_err
+    posOnlyEnergy z_pos z_err = -(1 / 2 : ℝ) * c ^ 2 ∧
+    posOnlyEnergy z_pos z_err < 0 ∧
+    (∀ w : Fin D → ℝ, dotProduct z_pos w = 0 → posOnlyEnergy z_pos z_err < posOnlyEnergy z_pos w) ∧
+    (∀ x : Fin D → ℝ, 0 < dotProduct z_pos x → dotProduct z_pos x < dotProduct z_err x →
+      posOnlyEnergy z_err x < posOnlyEnergy z_pos x) ∧
+    (∀ z : Fin D → ℝ, contrastiveEnergy 0 z_pos z_err z = posOnlyEnergy z_pos z) ∧
+    HasDerivAt (fun θ => posOnlyEnergy z_pos (geodesicArc z_pos z_err θ)) (-c * s) 0 ∧
+    dotProduct m_unit m_unit = 1 ∧
+    contrastiveEnergy (-1) z_pos z_err z_pos = contrastiveEnergy (-1) z_pos z_err z_err ∧
+    contrastiveEnergy (-1) z_pos z_err m_unit - contrastiveEnergy (-1) z_pos z_err z_pos
+      = -(c * (1 - c)) / 2 ∧
+    contrastiveEnergy (-1) z_pos z_err m_unit < contrastiveEnergy (-1) z_pos z_err z_pos ∧
+    (∀ w : Fin D → ℝ, dotProduct w w = 1 → dotProduct z_pos w = 0 → dotProduct z_err w = 0 →
+      let g : ℝ → ℝ := fun θ => posOnlyEnergy z_pos (transverseArc z_err w θ)
+      let g' : ℝ → ℝ := fun θ => c ^ 2 * Real.cos θ * Real.sin θ
+      (∀ θ, HasDerivAt g (g' θ) θ) ∧
+      g' 0 = 0 ∧
+      HasDerivAt g' (c ^ 2) 0 ∧
+      0 < c ^ 2 ∧
+      ∀ θ : ℝ, Real.sin θ ≠ 0 → g 0 < g θ) := by
+  dsimp only
+  set c := dotProduct z_pos z_err
+  have h1c2_pos : 0 < 1 - c ^ 2 := by nlinarith
+  set s := Real.sqrt (1 - c ^ 2)
+  have hs_pos : 0 < s := Real.sqrt_pos.mpr h1c2_pos
+  have hs_sq : s ^ 2 = 1 - c ^ 2 := Real.sq_sqrt (le_of_lt h1c2_pos)
+  have hE_err : posOnlyEnergy z_pos z_err = -(1 / 2 : ℝ) * c ^ 2 := rfl
+  have hc2_pos : 0 < c ^ 2 := sq_pos_of_pos hc0
+  have hE_neg : posOnlyEnergy z_pos z_err < 0 := by rw [hE_err]; nlinarith
+  have horth_lt : ∀ w : Fin D → ℝ, dotProduct z_pos w = 0 →
+      posOnlyEnergy z_pos z_err < posOnlyEnergy z_pos w := by
+    intro w hw
+    unfold posOnlyEnergy
+    rw [hw]
+    change -(1 / 2 : ℝ) * c ^ 2 < -(1 / 2 : ℝ) * (0 : ℝ) ^ 2
+    nlinarith
+  have hquery : ∀ x : Fin D → ℝ, 0 < dotProduct z_pos x →
+      dotProduct z_pos x < dotProduct z_err x →
+      posOnlyEnergy z_err x < posOnlyEnergy z_pos x := by
+    intro x hx0 hxlt
+    unfold posOnlyEnergy
+    nlinarith
+  have halpha0 : ∀ z : Fin D → ℝ, contrastiveEnergy 0 z_pos z_err z = posOnlyEnergy z_pos z := by
+    intro z; unfold contrastiveEnergy posOnlyEnergy; ring
+  have hv_dot_pos : dotProduct z_pos (geodesicTangent z_pos z_err) = s := by
+    unfold geodesicTangent
+    rw [dotProduct_smul, dotProduct_sub, dotProduct_smul, smul_eq_mul, smul_eq_mul, hz_pos]
+    change (1 / s) * (1 - c * c) = s
+    field_simp [hs_pos.ne']
+    linarith [hs_sq]
+  have hderiv0 : HasDerivAt (fun θ => posOnlyEnergy z_pos (geodesicArc z_pos z_err θ)) (-c * s) 0 := by
+    have hfn : (fun θ => posOnlyEnergy z_pos (geodesicArc z_pos z_err θ))
+        = fun θ => -(1 / 2 : ℝ) * (c * Real.cos θ + s * Real.sin θ) ^ 2 + (0 / 2 : ℝ) * (Real.cos θ) ^ 2 := by
+      funext θ
+      unfold posOnlyEnergy geodesicArc
+      rw [dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul, hv_dot_pos]
+      dsimp only [c]; ring
+    rw [hfn]
+    have hgd0 := geodesic_energy_derivs (c := c) (α := 0) hs_pos
+    simpa [hgd0.2.1] using hgd0.1 0
+  have hmid := sphereMidpoint_props z_pos z_err hz_pos hz_err hc0
+  have hE_neg1_pos : contrastiveEnergy (-1) z_pos z_err z_pos = -(1 + c ^ 2) / 2 := by
+    unfold contrastiveEnergy; rw [hz_pos, dotProduct_comm z_err z_pos]; dsimp only [c]; ring
+  have hE_neg1_err : contrastiveEnergy (-1) z_pos z_err z_err = -(1 + c ^ 2) / 2 := by
+    unfold contrastiveEnergy; rw [hz_err]; dsimp only [c]; ring
+  have hE_neg1_eq : contrastiveEnergy (-1) z_pos z_err z_pos = contrastiveEnergy (-1) z_pos z_err z_err :=
+    hE_neg1_pos.trans hE_neg1_err.symm
+  have hE_neg1_mid_diff : contrastiveEnergy (-1) z_pos z_err (sphereMidpoint z_pos z_err)
+      - contrastiveEnergy (-1) z_pos z_err z_pos = -(c * (1 - c)) / 2 := by
+    rw [hmid.2.2.2 (-1), hE_neg1_pos]; ring
+  have hE_neg1_mid_lt : contrastiveEnergy (-1) z_pos z_err (sphereMidpoint z_pos z_err)
+      < contrastiveEnergy (-1) z_pos z_err z_pos := by
+    have hneg : -(c * (1 - c)) / 2 < 0 := by nlinarith
+    linarith
+  refine ⟨hE_err, hE_neg, horth_lt, hquery, halpha0, hderiv0,
+    hmid.1, hE_neg1_eq, hE_neg1_mid_diff, hE_neg1_mid_lt, ?_⟩
+  intro w _ hw_pos _
+  have hg_eq : ∀ θ : ℝ, posOnlyEnergy z_pos (transverseArc z_err w θ)
+      = (-(c ^ 2) / 2 : ℝ) * (Real.cos θ) ^ 2 := by
+    intro θ
+    unfold posOnlyEnergy transverseArc
+    rw [dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul, hw_pos]
+    dsimp only [c]; ring
+  have hd := transverse_energy_derivs (-(c ^ 2))
+  have hg'_eq : (fun θ : ℝ => -(-(c ^ 2)) * Real.cos θ * Real.sin θ)
+      = fun θ : ℝ => c ^ 2 * Real.cos θ * Real.sin θ := by
+    funext θ; ring
+  rw [hg'_eq] at hd
+  refine ⟨by rw [show (fun θ => posOnlyEnergy z_pos (transverseArc z_err w θ))
+      = fun θ => (-(c ^ 2) / 2 : ℝ) * (Real.cos θ) ^ 2 from funext hg_eq]; exact hd.1,
+    by simp [Real.sin_zero], by simpa using hd.2.2, hc2_pos, ?_⟩
+  intro θ hsin
+  rw [hg_eq 0, hg_eq θ, Real.cos_zero]
+  have hsin2 : 0 < (Real.sin θ) ^ 2 := sq_pos_of_ne_zero hsin
+  have hcos2 : (Real.cos θ) ^ 2 < 1 := by nlinarith [Real.cos_sq_add_sin_sq θ]
+  nlinarith
+
+private lemma contrastive_part_b_transverse {D : ℕ} (α : ℝ) (z_pos z_err : Fin D → ℝ)
+    (hz_err : dotProduct z_err z_err = 1) (w : Fin D → ℝ)
+    (hw : dotProduct w w = 1) (hw_pos : dotProduct z_pos w = 0) (hw_err : dotProduct z_err w = 0) :
+    let c := dotProduct z_pos z_err
+    let η := transverseArc z_err w
+    let g : ℝ → ℝ := fun θ => contrastiveEnergy α z_pos z_err (η θ)
+    let g' : ℝ → ℝ := fun θ => -(α - c ^ 2) * Real.cos θ * Real.sin θ
+    (∀ θ : ℝ, dotProduct (η θ) (η θ) = 1) ∧
+    η 0 = z_err ∧
+    (∀ θ : ℝ, g θ = ((α - c ^ 2) / 2) * (Real.cos θ) ^ 2) ∧
+    (∀ θ : ℝ, HasDerivAt g (g' θ) θ) ∧
+    g' 0 = 0 ∧
+    HasDerivAt g' (c ^ 2 - α) 0 ∧
+    (c ^ 2 - α < 0 ↔ c ^ 2 < α) ∧
+    ((∀ θ : ℝ, Real.sin θ ≠ 0 → g θ < g 0) ↔ c ^ 2 < α) := by
+  dsimp only
+  set c := dotProduct z_pos z_err
+  set η := transverseArc z_err w
+  have hη_unit : ∀ θ : ℝ, dotProduct (η θ) (η θ) = 1 :=
+    fun θ => unit_cos_sin_arc hz_err hw hw_err θ
+  have hη_zero : η 0 = z_err := by
+    unfold η transverseArc
+    simp [Real.cos_zero, Real.sin_zero]
+  have hg_eq : ∀ θ : ℝ, contrastiveEnergy α z_pos z_err (η θ)
+      = ((α - c ^ 2) / 2) * (Real.cos θ) ^ 2 := by
+    intro θ
+    unfold contrastiveEnergy η transverseArc
+    rw [dotProduct_add, dotProduct_smul, dotProduct_smul, dotProduct_add, dotProduct_smul,
+      dotProduct_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
+      hw_pos, hz_err, hw_err]
+    dsimp only [c]; ring
+  have htd := transverse_energy_derivs (α - c ^ 2)
+  have hfn_eq : (fun θ : ℝ => contrastiveEnergy α z_pos z_err (η θ))
+      = fun θ : ℝ => ((α - c ^ 2) / 2) * (Real.cos θ) ^ 2 := funext hg_eq
+  have hglob : (∀ θ : ℝ, Real.sin θ ≠ 0 →
+      contrastiveEnergy α z_pos z_err (η θ) < contrastiveEnergy α z_pos z_err (η 0)) ↔ c ^ 2 < α := by
+    constructor
+    · intro hlt
+      have hpi := hlt (Real.pi / 2) (by rw [Real.sin_pi_div_two]; norm_num)
+      rw [hg_eq, hg_eq, Real.cos_pi_div_two, Real.cos_zero] at hpi
+      linarith
+    · intro hα θ hsin
+      rw [hg_eq, hg_eq, Real.cos_zero]
+      have hsin2 : 0 < (Real.sin θ) ^ 2 := sq_pos_of_ne_zero hsin
+      have hcos2 : (Real.cos θ) ^ 2 < 1 := by nlinarith [Real.cos_sq_add_sin_sq θ]
+      nlinarith
+  refine ⟨hη_unit, hη_zero, hg_eq, ?_, htd.2.1, ?_,
+    ⟨fun h => by linarith, fun h => by linarith⟩, hglob⟩
+  · rw [hfn_eq]; exact htd.1
+  · convert htd.2.2 using 1; ring
+
 /-- **THEOREM 5 (CONTRASTIVE DARK-KNOWLEDGE TRAJECTORY BASIN SEPARATION & DUAL
 `MotherPrimitive` / `BridgeLohe.loheRHS` SPINE ROOTING).**
-1. **(a) Positive-only attraction obstruction:** for unit `z_pos, z_err` with positive overlap
-   `0 < c := z_pos ⬝ᵥ z_err < 1`, `posOnlyEnergy z_pos z_err = -(1/2) c² < 0` sits strictly below
-   orthogonal states, any query `x` closer to `z_err` than `z_pos` has lower unweighted energy at
-   `z_err`, and along every transverse geodesic `η(θ)` (`w ⊥ z_pos, z_err`), `z_err` is a strictly
-   stable transverse attractor (`g'(0) = 0, g''(0) = +c² > 0`);
-2. **(b) Contrastive energy `J^+ - α J^-` exact gap, Goldilocks window, geodesic descent &
-   transverse repulsion flip:**
-   - exact basin values `E_contrast(z_pos) = -(1 - α c²)/2`, `E_contrast(z_err) = (α - c²)/2`, and
-     amplified gap `((1 + α)/2)(1 - c²)`;
+1. **(a) Positive-only transverse attraction, query cone dominance & uncurated midpoint hallucination:**
+   for unit `z_pos, z_err` with positive overlap `0 < c := z_pos ⬝ᵥ z_err < 1` and unit spherical
+   midpoint `m_unit := sphereMidpoint z_pos z_err`:
+   - under `posOnlyEnergy` (`α = 0`), `posOnlyEnergy z_pos z_err = -(1/2) c² < 0` sits strictly below
+     orthogonal states, any query `x` closer to `z_err` than `z_pos` has lower unweighted energy at
+     `z_err`, and along every transverse geodesic `η(θ)` (`w ⊥ z_pos, z_err`), `z_err` is a strict
+     global transverse minimizer (`g'(0) = 0, g''(0) = +c² > 0`, `∀ θ, sin θ ≠ 0 → E⁺(z_err) < E⁺(η θ)`);
+     meanwhile `z_err` is NOT a critical point along the geodesic `γ` toward `z_pos` (`f'_0(0) = -c √(1 - c²) < 0`,
+     proved explicitly);
+   - under uncurated positive-only trace coupling (`α = -1`, reinforcing both `z_pos` and `z_err`
+     positively), `z_pos` and `z_err` are energy-degenerate AND `m_unit` strictly beats `z_pos`
+     (`E(-1; m_unit) - E(-1; z_pos) = -(c (1 - c)) / 2 < 0`, a genuine midpoint hallucination basin);
+2. **(b) Contrastive energy `J^+ - α J^-` basin flip, midpoint-hallucination cure, interior geodesic
+   acceleration & Goldilocks window:**
+   - exact basin values `E_contrast(z_pos) = -(1 - α c²)/2`, `E_contrast(z_err) = (α - c²)/2`,
+     `E_contrast(m_unit) = ((α - 1)/4)(1 + c)`, amplified gap `((1 + α)/2)(1 - c²)`, and strict
+     midpoint-hallucination elimination `E_contrast(z_pos) < E_contrast(m_unit) < E_contrast(z_err)`
+     for all `α > 0`;
    - exact orthogonal-baseline flip `0 < E_contrast(z_err) ↔ c² < α`, exact target negativity
-     `E_contrast(z_pos) < 0 ↔ α * c² < 1`, and non-empty Goldilocks window `c² < α < 1 / c²`
-     (containing `α = 1`) achieving `E_contrast(z_pos) < 0 < E_contrast(z_err)`;
-   - exact great-circle geodesic `γ(θ)` from `z_err` (`0`) to `z_pos` (`arccos c`) with strict
-     first-order descent `-c √(1 - c²) < 0`, exact second derivative `2 c² - 1 - α` (`< 0 ↔ 2 c² - 1 < α`),
-     and positive tangent descent alignment `contrastiveDescentForce · v_perp = c √(1 - c²) > 0`;
+     `E_contrast(z_pos) < 0 ↔ α * c² < 1`, and explicit proof that `α = 1` lies strictly inside the
+     nonempty Goldilocks window `(c², 1 / c²)` (`E_1(z_pos) < 0 < E_1(z_err)`);
+   - along the unit great-circle geodesic `γ(θ)` from `z_err` (`0`) to `z_pos` (`arccos c`):
+     endpoint slope `-c √(1 - c²) < 0` and tangent descent alignment `c √(1 - c²)` are identical for
+     every `α` (including `α = 0`), while contrastive `α > 0` strictly accelerates geodesic descent at
+     EVERY interior point `θ ∈ (0, arccos c)` (`f'_α(θ) - f'_0(θ) = -α cos θ sin θ < 0`) and lowers
+     endpoint curvature to `2 c² - 1 - α` (`< 0 ↔ 2 c² - 1 < α`);
    - exact transverse destabilization flip: `g'(0) = 0, g''(0) = c² - α` (`< 0 ↔ c² < α`), and
      strict global transverse repulsion `∀ θ, sin θ ≠ 0 → E_contrast(η θ) < E_contrast(z_err)` iff
      `c² < α`;
 3. **(c) Dual Spine Rooting (`MotherPrimitive.motherEnergy` & `SU(2) ≅ S³` `BridgeLohe.loheRHS`):**
-   - exact arbitrary-`D` `MotherPrimitive.motherEnergy` identification on
-     `procrustesBondCoupling : Coupling (Fin 2)` with `contrastiveCouplingMat α z_pos z_err`;
+   - exact arbitrary-`D` bilinear `MotherPrimitive.motherEnergy` polarization identity on
+     `procrustesBondCoupling : Coupling (Fin 2)` with real symmetric `contrastiveCouplingMat α z_pos z_err`;
    - exact `ℍ ≅ S³ ≅ SU(2)` ambient `HasGradientAt`, unique induced-metric constrained gradient
      `∃! t, IsConstrainedGradientFor (quatContrastiveEnergy α q_pos q_err) q t`, exact match
      `-t = BridgeLohe.loheRHS q (quatContrastiveGrad α q_pos q_err q)`, and exact coordinate
      correspondence with `contrastiveDescentForce`. -/
 theorem contrastive_trajectory_basin_separation :
-    -- (a) Positive-only attraction obstruction
+    -- (a) Positive-only transverse attraction, α=0 endpoint descent & uncurated α=-1 midpoint trap
     (∀ {D : ℕ} (z_pos z_err : Fin D → ℝ),
       dotProduct z_pos z_pos = 1 → dotProduct z_err z_err = 1 →
       0 < dotProduct z_pos z_err → dotProduct z_pos z_err < 1 →
       let c := dotProduct z_pos z_err
+      let s := Real.sqrt (1 - c ^ 2)
+      let m_unit := sphereMidpoint z_pos z_err
       posOnlyEnergy z_pos z_err = -(1 / 2 : ℝ) * c ^ 2 ∧
       posOnlyEnergy z_pos z_err < 0 ∧
       (∀ w : Fin D → ℝ, dotProduct z_pos w = 0 → posOnlyEnergy z_pos z_err < posOnlyEnergy z_pos w) ∧
       (∀ x : Fin D → ℝ, 0 < dotProduct z_pos x → dotProduct z_pos x < dotProduct z_err x →
         posOnlyEnergy z_err x < posOnlyEnergy z_pos x) ∧
+      -- Explicit α = 0 identification: positive-only already has nonzero geodesic descent at z_err
+      (∀ z : Fin D → ℝ, contrastiveEnergy 0 z_pos z_err z = posOnlyEnergy z_pos z) ∧
+      HasDerivAt (fun θ => posOnlyEnergy z_pos (geodesicArc z_pos z_err θ)) (-c * s) 0 ∧
+      -- Uncurated positive-only coupling (α = -1): spherical midpoint strictly beats z_pos & z_err
+      dotProduct m_unit m_unit = 1 ∧
+      contrastiveEnergy (-1) z_pos z_err z_pos = contrastiveEnergy (-1) z_pos z_err z_err ∧
+      contrastiveEnergy (-1) z_pos z_err m_unit - contrastiveEnergy (-1) z_pos z_err z_pos
+        = -(c * (1 - c)) / 2 ∧
+      contrastiveEnergy (-1) z_pos z_err m_unit < contrastiveEnergy (-1) z_pos z_err z_pos ∧
+      -- Transverse strict global minimizer under α = 0
       (∀ w : Fin D → ℝ, dotProduct w w = 1 → dotProduct z_pos w = 0 → dotProduct z_err w = 0 →
         let g : ℝ → ℝ := fun θ => posOnlyEnergy z_pos (transverseArc z_err w θ)
         let g' : ℝ → ℝ := fun θ => c ^ 2 * Real.cos θ * Real.sin θ
         (∀ θ, HasDerivAt g (g' θ) θ) ∧
         g' 0 = 0 ∧
         HasDerivAt g' (c ^ 2) 0 ∧
-        0 < c ^ 2)) ∧
-    -- (b) Contrastive energy gap, Goldilocks window, geodesic descent & transverse repulsion flip
+        0 < c ^ 2 ∧
+        ∀ θ : ℝ, Real.sin θ ≠ 0 → g 0 < g θ)) ∧
+    -- (b) Contrastive energy gap, midpoint cure, Goldilocks window, interior geodesic acceleration & transverse flip
     (∀ {D : ℕ} (α : ℝ) (z_pos z_err : Fin D → ℝ),
       dotProduct z_pos z_pos = 1 → dotProduct z_err z_err = 1 →
       0 < dotProduct z_pos z_err → dotProduct z_pos z_err < 1 →
@@ -2946,30 +3438,43 @@ theorem contrastive_trajectory_basin_separation :
       let s := Real.sqrt (1 - c ^ 2)
       let v_perp := geodesicTangent z_pos z_err
       let γ := geodesicArc z_pos z_err
+      let m_unit := sphereMidpoint z_pos z_err
       contrastiveEnergy α z_pos z_err z_pos = -(1 - α * c ^ 2) / 2 ∧
       contrastiveEnergy α z_pos z_err z_err = (α - c ^ 2) / 2 ∧
+      contrastiveEnergy α z_pos z_err m_unit = ((α - 1) / 4) * (1 + c) ∧
       contrastiveEnergy α z_pos z_err z_err - contrastiveEnergy α z_pos z_err z_pos
         = ((1 + α) / 2) * (1 - c ^ 2) ∧
       (0 < α →
         posOnlyEnergy z_pos z_err - posOnlyEnergy z_pos z_pos
-          < contrastiveEnergy α z_pos z_err z_err - contrastiveEnergy α z_pos z_err z_pos) ∧
+          < contrastiveEnergy α z_pos z_err z_err - contrastiveEnergy α z_pos z_err z_pos ∧
+        contrastiveEnergy α z_pos z_err z_pos < contrastiveEnergy α z_pos z_err m_unit ∧
+        contrastiveEnergy α z_pos z_err m_unit < contrastiveEnergy α z_pos z_err z_err) ∧
       (0 < contrastiveEnergy α z_pos z_err z_err ↔ c ^ 2 < α) ∧
       (contrastiveEnergy α z_pos z_err z_pos < 0 ↔ α * c ^ 2 < 1) ∧
       (c ^ 2 < α → α * c ^ 2 < 1 →
         contrastiveEnergy α z_pos z_err z_pos < 0 ∧ 0 < contrastiveEnergy α z_pos z_err z_err) ∧
-      -- Geodesic arc γ from z_err to z_pos
+      -- Non-empty Goldilocks window explicitly witnessed at α = 1
+      (c ^ 2 < (1 : ℝ) ∧ (1 : ℝ) * c ^ 2 < 1 ∧
+        contrastiveEnergy 1 z_pos z_err z_pos < 0 ∧ 0 < contrastiveEnergy 1 z_pos z_err z_err) ∧
+      -- Geodesic arc γ from z_err to z_pos (α-independent endpoint slope, α-accelerated interior slope)
       ((∀ θ : ℝ, dotProduct (γ θ) (γ θ) = 1) ∧
         γ 0 = z_err ∧
         γ (Real.arccos c) = z_pos ∧
         dotProduct (contrastiveDescentForce α z_pos z_err z_err) v_perp = c * s ∧
+        dotProduct (contrastiveDescentForce α z_pos z_err z_err) v_perp
+          = dotProduct (contrastiveDescentForce 0 z_pos z_err z_err) v_perp ∧
         0 < c * s ∧
         let f : ℝ → ℝ := fun θ => contrastiveEnergy α z_pos z_err (γ θ)
         let f' : ℝ → ℝ := fun θ =>
           -(c * Real.cos θ + s * Real.sin θ) * (-c * Real.sin θ + s * Real.cos θ)
             - α * Real.cos θ * Real.sin θ
+        let f'_0 : ℝ → ℝ := fun θ =>
+          -(c * Real.cos θ + s * Real.sin θ) * (-c * Real.sin θ + s * Real.cos θ)
         (∀ θ, HasDerivAt f (f' θ) θ) ∧
         f' 0 = -c * s ∧
         f' 0 < 0 ∧
+        (0 < α → ∀ θ : ℝ, 0 < θ → θ < Real.arccos c →
+          f' θ - f'_0 θ = -α * Real.cos θ * Real.sin θ ∧ f' θ < f'_0 θ) ∧
         HasDerivAt f' (2 * c ^ 2 - 1 - α) 0 ∧
         (2 * c ^ 2 - 1 - α < 0 ↔ 2 * c ^ 2 - 1 < α)) ∧
       -- Transverse arc η orthogonal to span(z_pos, z_err)
@@ -3002,43 +3507,9 @@ theorem contrastive_trajectory_basin_separation :
         -t = loheRHS q (quatContrastiveGrad α q_pos q_err q)) ∧
       quatCoords (loheRHS q (quatContrastiveGrad α q_pos q_err q))
         = contrastiveDescentForce α (quatCoords q_pos) (quatCoords q_err) (quatCoords q)) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · -- (a) Positive-only attraction obstruction
-    intro D z_pos z_err hz_pos hz_err hc0 hc1
-    dsimp only
-    set c := dotProduct z_pos z_err
-    have hE_err : posOnlyEnergy z_pos z_err = -(1 / 2 : ℝ) * c ^ 2 := rfl
-    have hc2_pos : 0 < c ^ 2 := sq_pos_of_pos hc0
-    have hE_neg : posOnlyEnergy z_pos z_err < 0 := by rw [hE_err]; nlinarith
-    have horth_lt : ∀ w : Fin D → ℝ, dotProduct z_pos w = 0 →
-        posOnlyEnergy z_pos z_err < posOnlyEnergy z_pos w := by
-      intro w hw
-      unfold posOnlyEnergy
-      rw [hw]
-      change -(1 / 2 : ℝ) * c ^ 2 < -(1 / 2 : ℝ) * (0 : ℝ) ^ 2
-      nlinarith
-    have hquery : ∀ x : Fin D → ℝ, 0 < dotProduct z_pos x →
-        dotProduct z_pos x < dotProduct z_err x →
-        posOnlyEnergy z_err x < posOnlyEnergy z_pos x := by
-      intro x hx0 hxlt
-      unfold posOnlyEnergy
-      nlinarith
-    refine ⟨hE_err, hE_neg, horth_lt, hquery, ?_⟩
-    intro w _ hw_pos _
-    have hg_eq : (fun θ : ℝ => posOnlyEnergy z_pos (transverseArc z_err w θ))
-        = fun θ : ℝ => (-(c ^ 2) / 2 : ℝ) * (Real.cos θ) ^ 2 := by
-      funext θ
-      unfold posOnlyEnergy transverseArc
-      rw [dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul, hw_pos]
-      dsimp only [c]; ring
-    have hd := transverse_energy_derivs (-(c ^ 2))
-    rw [hg_eq]
-    have hg'_eq : (fun θ : ℝ => -(-(c ^ 2)) * Real.cos θ * Real.sin θ)
-        = fun θ : ℝ => c ^ 2 * Real.cos θ * Real.sin θ := by
-      funext θ; ring
-    rw [hg'_eq] at hd
-    exact ⟨hd.1, by simp [Real.sin_zero], by simpa using hd.2.2, hc2_pos⟩
-  · -- (b) Contrastive energy gap, Goldilocks window, geodesic descent & transverse repulsion
+  refine ⟨fun z_pos z_err hz_pos hz_err hc0 hc1 =>
+      contrastive_part_a z_pos z_err hz_pos hz_err hc0 hc1, ?_, ?_, ?_⟩
+  · -- (b) Contrastive energy gap, midpoint cure, Goldilocks window, interior acceleration & transverse flip
     intro D α z_pos z_err hz_pos hz_err hc0 hc1
     dsimp only
     set c := dotProduct z_pos z_err
@@ -3048,6 +3519,7 @@ theorem contrastive_trajectory_basin_separation :
     have hs_sq : s ^ 2 = 1 - c ^ 2 := Real.sq_sqrt (le_of_lt h1c2_pos)
     set v_perp := geodesicTangent z_pos z_err
     set γ := geodesicArc z_pos z_err
+    have hmid := sphereMidpoint_props z_pos z_err hz_pos hz_err hc0
     have hE_pos : contrastiveEnergy α z_pos z_err z_pos = -(1 - α * c ^ 2) / 2 := by
       unfold contrastiveEnergy
       rw [hz_pos, dotProduct_comm z_err z_pos]
@@ -3056,18 +3528,37 @@ theorem contrastive_trajectory_basin_separation :
       unfold contrastiveEnergy
       rw [hz_err]
       dsimp only [c]; ring
+    have hE_mid : contrastiveEnergy α z_pos z_err (sphereMidpoint z_pos z_err) = ((α - 1) / 4) * (1 + c) :=
+      hmid.2.2.2 α
     have hgap : contrastiveEnergy α z_pos z_err z_err - contrastiveEnergy α z_pos z_err z_pos
         = ((1 + α) / 2) * (1 - c ^ 2) := by
       rw [hE_err, hE_pos]; ring
     have hamp : 0 < α →
         posOnlyEnergy z_pos z_err - posOnlyEnergy z_pos z_pos
-          < contrastiveEnergy α z_pos z_err z_err - contrastiveEnergy α z_pos z_err z_pos := by
+          < contrastiveEnergy α z_pos z_err z_err - contrastiveEnergy α z_pos z_err z_pos ∧
+        contrastiveEnergy α z_pos z_err z_pos < contrastiveEnergy α z_pos z_err (sphereMidpoint z_pos z_err) ∧
+        contrastiveEnergy α z_pos z_err (sphereMidpoint z_pos z_err) < contrastiveEnergy α z_pos z_err z_err := by
       intro hα
-      rw [hgap]
-      unfold posOnlyEnergy
-      rw [hz_pos]
-      change -(1 / 2 : ℝ) * c ^ 2 - -(1 / 2 : ℝ) * 1 ^ 2 < ((1 + α) / 2) * (1 - c ^ 2)
-      nlinarith
+      refine ⟨?_, ?_, ?_⟩
+      · rw [hgap]
+        unfold posOnlyEnergy
+        rw [hz_pos]
+        change -(1 / 2 : ℝ) * c ^ 2 - -(1 / 2 : ℝ) * 1 ^ 2 < ((1 + α) / 2) * (1 - c ^ 2)
+        nlinarith
+      · rw [hE_pos, hE_mid]
+        have hdiff : ((α - 1) / 4) * (1 + c) - (-(1 - α * c ^ 2) / 2)
+            = (1 - c) * (1 + α * (1 + 2 * c)) / 4 := by ring
+        have h1 : 0 < 1 - c := by linarith
+        have h2 : 0 < 1 + α * (1 + 2 * c) := by nlinarith
+        have hpos : 0 < (1 - c) * (1 + α * (1 + 2 * c)) / 4 := by positivity
+        linarith
+      · rw [hE_mid, hE_err]
+        have hdiff : (α - c ^ 2) / 2 - ((α - 1) / 4) * (1 + c)
+            = (1 - c) * (α + 1 + 2 * c) / 4 := by ring
+        have h1 : 0 < 1 - c := by linarith
+        have h2 : 0 < α + 1 + 2 * c := by linarith
+        have hpos : 0 < (1 - c) * (α + 1 + 2 * c) / 4 := by positivity
+        linarith
     have hflip_err : 0 < contrastiveEnergy α z_pos z_err z_err ↔ c ^ 2 < α := by
       rw [hE_err]; constructor <;> intro h <;> linarith
     have hflip_pos : contrastiveEnergy α z_pos z_err z_pos < 0 ↔ α * c ^ 2 < 1 := by
@@ -3075,6 +3566,14 @@ theorem contrastive_trajectory_basin_separation :
     have hgold : c ^ 2 < α → α * c ^ 2 < 1 →
         contrastiveEnergy α z_pos z_err z_pos < 0 ∧ 0 < contrastiveEnergy α z_pos z_err z_err :=
       fun h1 h2 => ⟨hflip_pos.mpr h2, hflip_err.mpr h1⟩
+    have hgold1 : c ^ 2 < (1 : ℝ) ∧ (1 : ℝ) * c ^ 2 < 1 ∧
+        contrastiveEnergy 1 z_pos z_err z_pos < 0 ∧ 0 < contrastiveEnergy 1 z_pos z_err z_err := by
+      have hc2_lt1 : c ^ 2 < 1 := by nlinarith
+      have hp1 : contrastiveEnergy 1 z_pos z_err z_pos = -(1 - c ^ 2) / 2 := by
+        unfold contrastiveEnergy; rw [hz_pos, dotProduct_comm z_err z_pos]; dsimp only [c]; ring
+      have he1 : contrastiveEnergy 1 z_pos z_err z_err = (1 - c ^ 2) / 2 := by
+        unfold contrastiveEnergy; rw [hz_err]; dsimp only [c]; ring
+      exact ⟨hc2_lt1, by linarith, by rw [hp1]; linarith, by rw [he1]; linarith⟩
     -- Geodesic arc calculations
     have hv_dot_err : dotProduct z_err v_perp = 0 := by
       unfold v_perp geodesicTangent
@@ -3096,15 +3595,8 @@ theorem contrastive_trajectory_basin_separation :
       change (1 / s) * ((1 / s) * (1 - c * c - (c * c - c * (c * 1)))) = 1
       field_simp [hs_pos.ne']
       linarith [hs_sq]
-    have hγ_unit : ∀ θ : ℝ, dotProduct (γ θ) (γ θ) = 1 := by
-      intro θ
-      unfold γ geodesicArc
-      rw [dotProduct_add, add_dotProduct, add_dotProduct, dotProduct_smul, smul_dotProduct,
-        dotProduct_smul, smul_dotProduct, dotProduct_smul, smul_dotProduct,
-        dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
-        smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul, hz_err, hv_unit, hv_dot_err,
-        dotProduct_comm v_perp z_err, hv_dot_err]
-      nlinarith [Real.cos_sq_add_sin_sq θ]
+    have hγ_unit : ∀ θ : ℝ, dotProduct (γ θ) (γ θ) = 1 :=
+      fun θ => unit_cos_sin_arc hz_err hv_unit hv_dot_err θ
     have hγ_zero : γ 0 = z_err := by
       unfold γ geodesicArc
       simp [Real.cos_zero, Real.sin_zero]
@@ -3114,17 +3606,19 @@ theorem contrastive_trajectory_basin_separation :
       change c • z_err + s • ((1 / s) • (z_pos - c • z_err)) = z_pos
       rw [smul_smul, mul_one_div_cancel hs_pos.ne', one_smul]
       abel
-    have hforce_dot : dotProduct (contrastiveDescentForce α z_pos z_err z_err) v_perp = c * s := by
+    have hforce_dot_any : ∀ β : ℝ,
+        dotProduct (contrastiveDescentForce β z_pos z_err z_err) v_perp = c * s := by
+      intro β
       unfold contrastiveDescentForce tangProj contrastiveGrad
       have hsub : (-(fun k =>
-          ((-(dotProduct z_pos z_err)) • z_pos + (α * dotProduct z_err z_err) • z_err) k
-            - dot ((-(dotProduct z_pos z_err)) • z_pos + (α * dotProduct z_err z_err) • z_err) z_err * z_err k))
+          ((-(dotProduct z_pos z_err)) • z_pos + (β * dotProduct z_err z_err) • z_err) k
+            - dot ((-(dotProduct z_pos z_err)) • z_pos + (β * dotProduct z_err z_err) • z_err) z_err * z_err k))
           = c • (z_pos - c • z_err) := by
         funext k
-        have hdot_eq : dot ((-(dotProduct z_pos z_err)) • z_pos + (α * dotProduct z_err z_err) • z_err) z_err
-            = -c ^ 2 + α := by
+        have hdot_eq : dot ((-(dotProduct z_pos z_err)) • z_pos + (β * dotProduct z_err z_err) • z_err) z_err
+            = -c ^ 2 + β := by
           unfold dot
-          change dotProduct ((-c) • z_pos + (α * dotProduct z_err z_err) • z_err) z_err = _
+          change dotProduct ((-c) • z_pos + (β * dotProduct z_err z_err) • z_err) z_err = _
           rw [add_dotProduct, smul_dotProduct, smul_dotProduct, smul_eq_mul, smul_eq_mul, hz_err]
           dsimp only [c]; ring
         rw [hdot_eq, hz_err]
@@ -3133,6 +3627,11 @@ theorem contrastive_trajectory_basin_separation :
       rw [hsub, smul_dotProduct, sub_dotProduct, smul_dotProduct, smul_eq_mul, smul_eq_mul,
         hv_dot_pos, hv_dot_err]
       ring
+    have hforce_dot : dotProduct (contrastiveDescentForce α z_pos z_err z_err) v_perp = c * s :=
+      hforce_dot_any α
+    have hforce_indep : dotProduct (contrastiveDescentForce α z_pos z_err z_err) v_perp
+        = dotProduct (contrastiveDescentForce 0 z_pos z_err z_err) v_perp :=
+      (hforce_dot_any α).trans (hforce_dot_any 0).symm
     have hcs_pos : 0 < c * s := mul_pos hc0 hs_pos
     have hγ_energy : (fun θ : ℝ => contrastiveEnergy α z_pos z_err (γ θ))
         = fun θ : ℝ => -(1 / 2 : ℝ) * (c * Real.cos θ + s * Real.sin θ) ^ 2
@@ -3144,70 +3643,54 @@ theorem contrastive_trajectory_basin_separation :
         hv_dot_pos, hz_err, hv_dot_err]
       dsimp only [c]; ring
     have hgd := geodesic_energy_derivs (c := c) (α := α) hs_pos
+    have hinterior : 0 < α → ∀ θ : ℝ, 0 < θ → θ < Real.arccos c →
+        (-(c * Real.cos θ + s * Real.sin θ) * (-c * Real.sin θ + s * Real.cos θ)
+            - α * Real.cos θ * Real.sin θ)
+          - (-(c * Real.cos θ + s * Real.sin θ) * (-c * Real.sin θ + s * Real.cos θ))
+          = -α * Real.cos θ * Real.sin θ ∧
+        (-(c * Real.cos θ + s * Real.sin θ) * (-c * Real.sin θ + s * Real.cos θ)
+            - α * Real.cos θ * Real.sin θ)
+          < -(c * Real.cos θ + s * Real.sin θ) * (-c * Real.sin θ + s * Real.cos θ) := by
+      intro hα θ hθ0 hθ_lt
+      have harccos_lt : Real.arccos c < Real.pi / 2 := by
+        rw [← Real.arccos_zero]
+        exact Real.arccos_lt_arccos (by linarith) hc0 (le_of_lt hc1)
+      have hθ_lt_pi2 : θ < Real.pi / 2 := lt_trans hθ_lt harccos_lt
+      have hcos_pos : 0 < Real.cos θ :=
+        Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], hθ_lt_pi2⟩
+      have hsin_pos : 0 < Real.sin θ :=
+        Real.sin_pos_of_pos_of_lt_pi hθ0 (by linarith [Real.pi_pos])
+      have hprod_pos : 0 < α * Real.cos θ * Real.sin θ := mul_pos (mul_pos hα hcos_pos) hsin_pos
+      exact ⟨by ring, by linarith⟩
     have hgeod_bundle :
         (∀ θ : ℝ, dotProduct (γ θ) (γ θ) = 1) ∧
         γ 0 = z_err ∧
         γ (Real.arccos c) = z_pos ∧
         dotProduct (contrastiveDescentForce α z_pos z_err z_err) v_perp = c * s ∧
+        dotProduct (contrastiveDescentForce α z_pos z_err z_err) v_perp
+          = dotProduct (contrastiveDescentForce 0 z_pos z_err z_err) v_perp ∧
         0 < c * s ∧
         let f : ℝ → ℝ := fun θ => contrastiveEnergy α z_pos z_err (γ θ)
         let f' : ℝ → ℝ := fun θ =>
           -(c * Real.cos θ + s * Real.sin θ) * (-c * Real.sin θ + s * Real.cos θ)
             - α * Real.cos θ * Real.sin θ
+        let f'_0 : ℝ → ℝ := fun θ =>
+          -(c * Real.cos θ + s * Real.sin θ) * (-c * Real.sin θ + s * Real.cos θ)
         (∀ θ, HasDerivAt f (f' θ) θ) ∧
         f' 0 = -c * s ∧
         f' 0 < 0 ∧
+        (0 < α → ∀ θ : ℝ, 0 < θ → θ < Real.arccos c →
+          f' θ - f'_0 θ = -α * Real.cos θ * Real.sin θ ∧ f' θ < f'_0 θ) ∧
         HasDerivAt f' (2 * c ^ 2 - 1 - α) 0 ∧
         (2 * c ^ 2 - 1 - α < 0 ↔ 2 * c ^ 2 - 1 < α) := by
-      refine ⟨hγ_unit, hγ_zero, hγ_arccos, hforce_dot, hcs_pos, ?_⟩
+      refine ⟨hγ_unit, hγ_zero, hγ_arccos, hforce_dot, hforce_indep, hcs_pos, ?_⟩
       dsimp only
       rw [hγ_energy]
-      refine ⟨hgd.1, hgd.2.1, ?_, hgd.2.2, ⟨fun h => by linarith, fun h => by linarith⟩⟩
+      refine ⟨hgd.1, hgd.2.1, ?_, hinterior, hgd.2.2, ⟨fun h => by linarith, fun h => by linarith⟩⟩
       simp only [Real.cos_zero, Real.sin_zero]
       linarith
-    refine ⟨hE_pos, hE_err, hgap, hamp, hflip_err, hflip_pos, hgold, hgeod_bundle, ?_⟩
-    -- Transverse arc η
-    intro w hw hw_pos hw_err
-    set η := transverseArc z_err w
-    have hη_unit : ∀ θ : ℝ, dotProduct (η θ) (η θ) = 1 := by
-      intro θ
-      unfold η transverseArc
-      rw [dotProduct_add, add_dotProduct, add_dotProduct, dotProduct_smul, smul_dotProduct,
-        dotProduct_smul, smul_dotProduct, dotProduct_smul, smul_dotProduct,
-        dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
-        smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul, hz_err, hw, hw_err,
-        dotProduct_comm w z_err, hw_err]
-      nlinarith [Real.cos_sq_add_sin_sq θ]
-    have hη_zero : η 0 = z_err := by
-      unfold η transverseArc
-      simp [Real.cos_zero, Real.sin_zero]
-    have hg_eq : ∀ θ : ℝ, contrastiveEnergy α z_pos z_err (η θ)
-        = ((α - c ^ 2) / 2) * (Real.cos θ) ^ 2 := by
-      intro θ
-      unfold contrastiveEnergy η transverseArc
-      rw [dotProduct_add, dotProduct_smul, dotProduct_smul, dotProduct_add, dotProduct_smul,
-        dotProduct_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
-        hw_pos, hz_err, hw_err]
-      dsimp only [c]; ring
-    have htd := transverse_energy_derivs (α - c ^ 2)
-    have hfn_eq : (fun θ : ℝ => contrastiveEnergy α z_pos z_err (η θ))
-        = fun θ : ℝ => ((α - c ^ 2) / 2) * (Real.cos θ) ^ 2 := funext hg_eq
-    have hglob : (∀ θ : ℝ, Real.sin θ ≠ 0 →
-        contrastiveEnergy α z_pos z_err (η θ) < contrastiveEnergy α z_pos z_err (η 0)) ↔ c ^ 2 < α := by
-      constructor
-      · intro hlt
-        have hpi := hlt (Real.pi / 2) (by rw [Real.sin_pi_div_two]; norm_num)
-        rw [hg_eq, hg_eq, Real.cos_pi_div_two, Real.cos_zero] at hpi
-        linarith
-      · intro hα θ hsin
-        rw [hg_eq, hg_eq, Real.cos_zero]
-        have hsin2 : 0 < (Real.sin θ) ^ 2 := sq_pos_of_ne_zero hsin
-        have hcos2 : (Real.cos θ) ^ 2 < 1 := by nlinarith [Real.cos_sq_add_sin_sq θ]
-        nlinarith
-    refine ⟨hη_unit, hη_zero, hg_eq, ?_, htd.2.1, ?_,
-      ⟨fun h => by linarith, fun h => by linarith⟩, hglob⟩
-    · rw [hfn_eq]; exact htd.1
-    · convert htd.2.2 using 1; ring
+    refine ⟨hE_pos, hE_err, hE_mid, hgap, hamp, hflip_err, hflip_pos, hgold, hgold1, hgeod_bundle,
+      fun w hw hw_pos hw_err => contrastive_part_b_transverse α z_pos z_err hz_err w hw hw_pos hw_err⟩
   · -- (c1) Arbitrary-D MotherPrimitive.motherEnergy rooting
     intro D α z_pos z_err z
     rw [motherEnergy_colVec_eq]
@@ -3272,9 +3755,9 @@ section NonVacuityExamples
 
 /-- Non-vacuity witness for **Theorem 1** (`spectral_fiber_routing_overhead_and_truncation`):
 - Two-tier non-uniform spectrum (`k = 2, m = 8, ε = 1/5`, so `p_core = 2/5 > 1/40 = p_tail`):
-  verifies `IsPosProbSpectrum`, exact `dEff = 8 / 2.6 = 40 / 13` (`= (16/50 + 1/200)⁻¹ = 200 / 65`),
-  strict `dEff < dTotal`, `1 < fiberMultiplier`, `dEff < 25 / 8`, and `FiberBundle` core-truncation
-  energies `4/5` (base) vs `1/5` (discarded routing fiber);
+  verifies `IsPosProbSpectrum`, exact `dEff = 40 / 13`, `dEff < 25 / 8`, strict `dEff < dTotal`,
+  `1 < fiberMultiplier`, `fiberMultiplier ≤ 10`, and `FiberBundle` core-truncation energies
+  `4/5` (base) vs `1/5` (discarded routing fiber);
 - Uniform spectrum `p_unif = ![1/2, 1/2]`: verifies exact equality `dTotal = dEff = 2` and
   `fiberMultiplier = 1`. -/
 example :
@@ -3283,10 +3766,14 @@ example :
     let x_two : EuclideanSpace ℝ (Fin (2 + 8)) := WithLp.toLp 2 (fun i => Real.sqrt (p_two i))
     IsPosProbSpectrum p_two ∧
     dEff p_two = 40 / 13 ∧
+    dEff p_two < 25 / 8 ∧
     dEff p_two < dTotal p_two ∧
     1 < fiberMultiplier p_two ∧
+    fiberMultiplier p_two ≤ 10 ∧
     ‖baseProj (coordSubspace (coreModeSet 2 8)) x_two‖ ^ 2 = 4 / 5 ∧
     ‖fiberProj (coordSubspace (coreModeSet 2 8)) x_two‖ ^ 2 = 1 / 5 ∧
+    dEff p_unif = 2 ∧
+    dTotal p_unif = 2 ∧
     dTotal p_unif = dEff p_unif ∧
     fiberMultiplier p_unif = 1 := by
   dsimp only
@@ -3295,9 +3782,18 @@ example :
   set x_two : EuclideanSpace ℝ (Fin (2 + 8)) := WithLp.toLp 2 (fun i => Real.sqrt (p_two i))
   have hc2 := spectral_fiber_routing_overhead_and_truncation.2.2.2.1 2 8 (1 / 5)
     (by omega) (by omega) (by norm_num) (by norm_num)
+  have ha_two := spectral_fiber_routing_overhead_and_truncation.1 p_two hc2.1
   have hdEff_val : dEff p_two = 40 / 13 := by
     rw [hc2.2.1]; norm_num
+  have hdEff_cap : dEff p_two < 25 / 8 := by
+    have h := hc2.2.2.2.2.1
+    norm_num at h
+    exact h
   have hstrict := hc2.2.2.2.2.2.2.1 (by norm_num)
+  have hmult_le10 : fiberMultiplier p_two ≤ 10 := by
+    have h := ha_two.2.2.2.2.2.2.2.2
+    norm_num at h
+    exact h
   have hx_sq : ∀ i : Fin (2 + 8), (x_two i) ^ 2 = p_two i := fun i =>
     Real.sq_sqrt (le_of_lt (hc2.1.1 i))
   have htrunc := hc2.2.2.2.2.2.2.2 x_two hx_sq
@@ -3307,27 +3803,49 @@ example :
   have hunif_eq : ∀ i j : Fin 2, p_unif i = p_unif j := by
     intro i j; fin_cases i <;> fin_cases j <;> simp [p_unif]
   have hb_unif := spectral_fiber_routing_overhead_and_truncation.2.1 p_unif hunif_pos
-  exact ⟨hc2.1, hdEff_val, hstrict.1, hstrict.2, by linarith [htrunc.1], htrunc.2,
+  have hdEff_unif : dEff p_unif = 2 := by
+    unfold dEff; simp [p_unif, Fin.sum_univ_two]; norm_num
+  have hdTot_unif : dTotal p_unif = 2 := by
+    have h := hb_unif.2.2.1.mpr hunif_eq
+    norm_num at h
+    exact h
+  exact ⟨hc2.1, hdEff_val, hdEff_cap, hstrict.1, hstrict.2, hmult_le10,
+    by linarith [htrunc.1], htrunc.2, hdEff_unif, hdTot_unif,
     hb_unif.1.mpr hunif_eq, hb_unif.2.1.mpr hunif_eq⟩
 
 /-- Non-vacuity witness for **Theorem 2** (`continuous_curve_ema_geodesic_pivot_and_bundle_lift`):
-- Constant-concept arc `b₀ = ![1, 0] → u = ![3/5, 4/5]` (`lam = 1/2`): strictly increasing alignment
-  `b_0 ⬝ᵥ u < b_1 ⬝ᵥ u` and unit norm;
+- Constant-concept arc `b₀ = ![1, 0] → u = ![3/5, 4/5]` (`lam = 1/2`): unit norm at `t = 1` AND
+  strictly increasing alignment `b_0 ⬝ᵥ u < b_1 ⬝ᵥ u`;
+- Sharp antipodal-avoidance boundary witness: `emaRaw (1/2) ![1, 0] (fun _ => ![-1, 0]) 1 = 0`;
 - Sharp orthogonal pivot `u₁ = ![1, 0] → u₂ = ![0, 1]` (`lam = 1/2`, `ε₀ = 1`, `T = 4`):
-  exact raw deflection `1/2`, exact normalized deflection `1 / √2`, AND strict `CausalBurgSM`
-  Sherman–Morrison innovation jump `log (6 / 5) < log 2`;
+  exact raw deflection `1/2`, exact normalized deflection `1 / √2`, exact Sherman–Morrison scores
+  `1/5` vs `1`, AND strict `CausalBurgSM` innovation jump `log (6 / 5) < log 2`;
 - Constructive `SO(3)` non-Abelian vertical fiber lift separating swapped 2-step base streams by `√2`. -/
 example :
     let u₁ : Fin 2 → ℝ := ![1, 0]
     let u₂ : Fin 2 → ℝ := ![0, 1]
     let u_arc : Fin 2 → ℝ := ![3 / 5, 4 / 5]
     let S4 := causalGramSum 1 (fun _ => u₁) 4
+    let e0b : Fin 2 → ℝ := Pi.single (0 : Fin 2) 1
+    let e1b : Fin 2 → ℝ := Pi.single (1 : Fin 2) 1
+    let f₀ : Fin 3 → ℝ := Pi.single (0 : Fin 3) 1
+    let sector : (Fin 2 → ℝ) → Bool := fun b => decide (b 0 < b 1)
+    let Q : Bool → Matrix (Fin 3) (Fin 3) ℝ := fun s => if s then gaugeRot12 3 else gaugeRot01 3
+    let u_ab : ℕ → Fin 2 → ℝ := fun t => if t = 1 then e0b else e1b
+    let u_ba : ℕ → Fin 2 → ℝ := fun t => if t = 1 then e1b else e0b
+    euclidNorm (emaBaseCurve (1 / 2) u₁ (fun _ => u_arc) 1) = 1 ∧
     dotProduct (emaBaseCurve (1 / 2) u₁ (fun _ => u_arc) 0) u_arc
       < dotProduct (emaBaseCurve (1 / 2) u₁ (fun _ => u_arc) 1) u_arc ∧
+    emaRaw (1 / 2) u₁ (fun _ => -u₁) 1 = 0 ∧
     euclidNorm (orthDeflection u₁ ((1 / 2 : ℝ) • u₁ + (1 - 1 / 2 : ℝ) • u₂)) = 1 / 2 ∧
+    euclidNorm (orthDeflection u₁ (sphereNormalize ((1 / 2 : ℝ) • u₁ + (1 - 1 / 2 : ℝ) • u₂)))
+      = 1 / Real.sqrt 2 ∧
     Real.log (1 + dotProduct u₁ (S4⁻¹ *ᵥ u₁)) < Real.log (1 + dotProduct u₂ (S4⁻¹ *ᵥ u₂)) ∧
     dotProduct u₁ (S4⁻¹ *ᵥ u₁) = 1 / 5 ∧
-    dotProduct u₂ (S4⁻¹ *ᵥ u₂) = 1 := by
+    dotProduct u₂ (S4⁻¹ *ᵥ u₂) = 1 ∧
+    euclidNorm ((liftedBundleTraj (1 / 4) sector Q u_ab ((1 / Real.sqrt 2) • (e0b + e1b), f₀) 2).2
+        - (liftedBundleTraj (1 / 4) sector Q u_ba ((1 / Real.sqrt 2) • (e0b + e1b), f₀) 2).2)
+      = Real.sqrt 2 := by
   dsimp only
   set u₁ : Fin 2 → ℝ := ![1, 0]
   set u₂ : Fin 2 → ℝ := ![0, 1]
@@ -3343,20 +3861,40 @@ example :
   have hb := continuous_curve_ema_geodesic_pivot_and_bundle_lift.2.1 (1 / 2) u₁ u₂
     (by norm_num) (by norm_num) hu1 hu2 (by rw [hc_piv]; norm_num) (by rw [hc_piv]; norm_num)
   have hsm := hb.2.2.2.2.2.2.2.2.2.2.2 1 4 (by norm_num) (by omega)
+  have hantipodal : emaRaw (1 / 2) u₁ (fun _ => -u₁) 1 = 0 := by
+    ext i; fin_cases i <;> (simp [emaRaw, u₁]; try norm_num)
   have hdefl_eq : euclidNorm (orthDeflection u₁ ((1 / 2 : ℝ) • u₁ + (1 - 1 / 2 : ℝ) • u₂)) = 1 / 2 := by
     rw [hb.2.2.2.2.1, hc_piv]; norm_num
+  have hraw_norm_val : euclidNorm ((1 / 2 : ℝ) • u₁ + (1 - 1 / 2 : ℝ) • u₂) = 1 / Real.sqrt 2 := by
+    unfold euclidNorm
+    have hsq : dotProduct ((1 / 2 : ℝ) • u₁ + (1 - 1 / 2 : ℝ) • u₂)
+        ((1 / 2 : ℝ) • u₁ + (1 - 1 / 2 : ℝ) • u₂) = 1 / 2 := by
+      simp [u₁, u₂, dotProduct, Fin.sum_univ_two]; norm_num
+    rw [hsq, Real.sqrt_div (by norm_num), Real.sqrt_one]
+  have hdefl_norm_eq : euclidNorm (orthDeflection u₁ (sphereNormalize ((1 / 2 : ℝ) • u₁ + (1 - 1 / 2 : ℝ) • u₂)))
+      = 1 / Real.sqrt 2 := by
+    rw [hb.2.2.2.2.2.2.2.1, hc_piv, hraw_norm_val]
+    have hrt_pos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+    have hrt_sq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+    field_simp [hrt_pos.ne']
+    norm_num [hrt_sq]
   have hq1 : dotProduct u₁ ((causalGramSum 1 (fun _ => u₁) 4)⁻¹ *ᵥ u₁) = 1 / 5 := by
     rw [hsm.2.1]; norm_num
   have hq2 : dotProduct u₂ ((causalGramSum 1 (fun _ => u₁) 4)⁻¹ *ᵥ u₂) = 1 := by
     rw [hsm.2.2.1, hc_piv]; norm_num
-  exact ⟨ha.2.2.1 hne 0, hdefl_eq, hsm.2.2.2.2.2, hq1, hq2⟩
+  have hc2 := (continuous_curve_ema_geodesic_pivot_and_bundle_lift.2.2.2 2 3 (by omega) (by omega)).2
+  exact ⟨(ha.1 1).2.2.2.2.1, ha.2.2.1 hne 0, hantipodal, hdefl_eq, hdefl_norm_eq,
+    hsm.2.2.2.2.2, hq1, hq2, hc2⟩
 
 /-- Non-vacuity witness for **Theorem 3** (`multistep_depth_attenuation_and_subspace_factored_stability`):
 - Single-vector contractive recurrence (`α = 1/2, M = 1, h₀ = ![1, 0], e = ![0, 1]`): at depth `L = 2`,
   outer signal decays to `1/4` while interference rises to `3/2 > 1/4`;
-- Subspace-factored block-orthogonal fiber (`D_out = 2, D_in = 3`, word `[false, true]` with `SO(3)`
-  rotations `gaugeRot01 3, gaugeRot12 3`): outer slot and `MotherPrimitive` outer bond energy (`-1`)
-  are preserved with ZERO attenuation while inner slot evolves isometrically;
+- Subspace-factored block-orthogonal fiber (`D_out = 2, D_in = 3`, word `[true, false]` with `SO(3)`
+  rotations `gaugeRot12 3, gaugeRot01 3`): outer slot and `MotherPrimitive` outer bond energy (`-1`)
+  are preserved with ZERO attenuation while inner slot evolves isometrically (`euclidNorm = 1`);
+- Like-for-like subspace-factored contractive-inner recurrence (`factoredContractiveRecurrence` at
+  `α = 1/2, L = 2` with additive inner interference `1 • ![0, 1]`): outer slot stays `![1, 0]` with
+  `MotherPrimitive` outer bond energy `-1` while inner slot obeys `contractiveRecurrence`;
 - Multi-step error contrast at `K = 3, ε = 1/2`: linear orthogonal cap `3/2` vs non-orthogonal
   exponential blowup `((3/2)^3 - 1) = 19/8 > 3/2`. -/
 example :
@@ -3365,12 +3903,21 @@ example :
     let Q_in : Bool → Matrix (Fin 3) (Fin 3) ℝ := fun b => if b then gaugeRot12 3 else gaugeRot01 3
     let v : Fin (2 + 3) → ℝ := concatVec ![1, 0] ![1, 0, 0]
     let M_w := relChain (fun a => innerSlotLift (D_out := 2) (Q_in a)) [true, false]
+    let h_fact := factoredContractiveRecurrence (D_out := 2) (D_in := 2) (1 / 2)
+      (fun _ => 1) (fun _ => (1 : ℝ) • e) (concatVec h₀ h₀) 2
     euclidNorm (contractiveSignal (1 / 2) (fun _ => 1) h₀ 2) = 1 / 4 ∧
     euclidNorm (contractiveInterference (1 / 2) (fun _ => 1) (fun _ => (1 : ℝ) • e) 2) = 3 / 2 ∧
     outerSlot (M_w *ᵥ v) = ![1, 0] ∧
+    euclidNorm (innerSlot (M_w *ᵥ v)) = euclidNorm (innerSlot v) ∧
     motherEnergy (Spine.Kr procrustesBondCoupling) (procrustesConn (N := 1) M_w)
         ![embedRectToComplex (colVec (concatVec ![1, 0] (0 : Fin 3 → ℝ))),
           embedRectToComplex (colVec v)] = -1 ∧
+    outerSlot h_fact = h₀ ∧
+    innerSlot h_fact = contractiveRecurrence (1 / 2) (fun _ => 1) (fun _ => (1 : ℝ) • e) h₀ 2 ∧
+    motherEnergy (Spine.Kr procrustesBondCoupling)
+        (procrustesConn (N := 1) (1 : Matrix (Fin (2 + 2)) (Fin (2 + 2)) ℝ))
+        ![embedRectToComplex (colVec (concatVec h₀ (0 : Fin 2 → ℝ))),
+          embedRectToComplex (colVec h_fact)] = -1 ∧
     (3 : ℝ) * (1 / 2) * euclidNorm h₀
       < euclidNorm ((matChain (fun _ => (1 + (1 / 2 : ℝ)) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) 3
           - matChain (fun _ => (1 : Matrix (Fin 2) (Fin 2) ℝ)) 3) *ᵥ h₀) := by
@@ -3397,27 +3944,46 @@ example :
     intro b; cases b
     · exact hproc.1
     · exact hproc.2.2.1
-  have hb := multistep_depth_attenuation_and_subspace_factored_stability.2.1 (D_out := 2)
+  have hb1 := multistep_depth_attenuation_and_subspace_factored_stability.2.1 (D_out := 2)
     Q_in hQin_orth [true, false] v
   have hout : outerSlot (relChain (fun a => innerSlotLift (D_out := 2) (Q_in a)) [true, false] *ᵥ v) = ![1, 0] := by
-    rw [hb.2.2.2.1]; exact outerSlot_concat _ _
+    rw [hb1.2.2.2.1]; exact outerSlot_concat _ _
   have hmother : motherEnergy (Spine.Kr procrustesBondCoupling)
       (procrustesConn (N := 1) (relChain (fun a => innerSlotLift (D_out := 2) (Q_in a)) [true, false]))
       ![embedRectToComplex (colVec (concatVec ![1, 0] (0 : Fin 3 → ℝ))),
         embedRectToComplex (colVec v)] = -1 := by
-    rw [(hb.2.2.2.2.2.2.2.2.1 ![1, 0]).2, outerSlot_concat]
+    rw [(hb1.2.2.2.2.2.2.2.2.1 ![1, 0]).2, outerSlot_concat]
     simp [dotProduct, Fin.sum_univ_two]
-  have hc2 := multistep_depth_attenuation_and_subspace_factored_stability.2.2.2.2 (D := 2) (1 / 2) (by norm_num)
-  exact ⟨hsig2, hint2, hout, hmother, hc2.2.2.1 3 h₀ (by omega) hh0_ne⟩
+  have hb2 := multistep_depth_attenuation_and_subspace_factored_stability.2.2.1 (D_out := 2) (D_in := 2)
+    (1 / 2) 1 (fun _ => 1) (fun _ => (1 : ℝ) • e) (concatVec h₀ h₀)
+    (by norm_num) (by norm_num) (fun _ => isOrthogonal_one) (fun _ => by rw [one_smul, he_norm]) 2
+  have hfact_out : outerSlot (factoredContractiveRecurrence (1 / 2) (fun _ => 1) (fun _ => (1 : ℝ) • e)
+      (concatVec h₀ h₀) 2) = h₀ := by
+    rw [hb2.1, outerSlot_concat]
+  have hfact_in : innerSlot (factoredContractiveRecurrence (1 / 2) (fun _ => 1) (fun _ => (1 : ℝ) • e)
+      (concatVec h₀ h₀) 2) = contractiveRecurrence (1 / 2) (fun _ => 1) (fun _ => (1 : ℝ) • e) h₀ 2 := by
+    rw [hb2.2.1, innerSlot_concat]
+  have hfact_mother : motherEnergy (Spine.Kr procrustesBondCoupling)
+      (procrustesConn (N := 1) (1 : Matrix (Fin (2 + 2)) (Fin (2 + 2)) ℝ))
+      ![embedRectToComplex (colVec (concatVec h₀ (0 : Fin 2 → ℝ))),
+        embedRectToComplex (colVec (factoredContractiveRecurrence (1 / 2) (fun _ => 1)
+          (fun _ => (1 : ℝ) • e) (concatVec h₀ h₀) 2))] = -1 := by
+    rw [hb2.2.2.2.2.2 h₀, outerSlot_concat, hh0]
+  have hc2 := multistep_depth_attenuation_and_subspace_factored_stability.2.2.2.2.2 (D := 2) (1 / 2) (by norm_num)
+  exact ⟨hsig2, hint2, hout, hb1.2.2.2.2.2.1, hmother, hfact_out, hfact_in, hfact_mother,
+    hc2.2.2.1 3 h₀ (by omega) hh0_ne⟩
 
 /-- Non-vacuity witness for **Theorem 4** (`origin_reflection_obstruction_and_affine_fiber_involution`):
 Two orthogonal antonym domains in `ℝ³` sharing midpoint `m = ![1, 0, 0]` (`d₀ = ![0, 1/2, 0]`,
 `d₁ = ![0, 0, 1/2]`):
 - Origin-anchored Householder reflection along `q_mid = ![1, 0, 0]` (`det = -1`) strictly DEGRADES
-  both pairs (`+4 > 0` squared error each, `+8` ensemble degradation);
-- Any single axis `q` captures at most `1/2` of the 2-domain polarity variance (`1/4` out of `1/2`);
+  both pairs by exact squared delta `+4` each (`+8` ensemble degradation);
+- Part (a3) & (a4): ANY unit axis `q` captures at most `1/2` of the 2-domain polarity variance
+  (`≤ 1/4` out of `1/2`, attained at `e_pol 0`) and leaves ensemble squared residual `≥ 1`
+  (`(1 - 1/2) * 2 = 1`);
 - Rank-2 fiber projector `P = e₁ e₁ᵀ + e₂ e₂ᵀ` in `affineReflect m P` achieves EXACT bilateral swap
-  on BOTH domains while fixing `m` AND preserving neutral perturbations `m + c • e₀`! -/
+  on BOTH domains (total ensemble residual `0`) while fixing `m` AND preserving neutral perturbations
+  `m + 7 • q_mid`. -/
 example :
     let m : Fin 3 → ℝ := ![1, 0, 0]
     let a₀ : Fin 3 → ℝ := ![1, 1 / 2, 0]
@@ -3426,17 +3992,27 @@ example :
     let b₁ : Fin 3 → ℝ := ![1, 0, -1 / 2]
     let q_mid : Fin 3 → ℝ := ![1, 0, 0]
     let e_pol : Fin 2 → Fin 3 → ℝ := ![![0, 1, 0], ![0, 0, 1]]
+    let d_dom : Fin 2 → Fin 3 → ℝ := ![![0, 1 / 2, 0], ![0, 0, 1 / 2]]
     let P := fiberProjector e_pol
     (householderMat q_mid).det = -1 ∧
-    euclidNorm (a₀ - b₀) < euclidNorm (householderMat q_mid *ᵥ a₀ - b₀) ∧
-    (∑ i : Fin 2, dotProduct (![a₀, a₁] i - ![b₀, b₁] i) (![a₀, a₁] i - ![b₀, b₁] i))
-      < ∑ i : Fin 2, dotProduct (householderMat q_mid *ᵥ ![a₀, a₁] i - ![b₀, b₁] i)
-          (householderMat q_mid *ᵥ ![a₀, a₁] i - ![b₀, b₁] i) ∧
+    dotProduct (householderMat q_mid *ᵥ a₀ - b₀) (householderMat q_mid *ᵥ a₀ - b₀)
+      - dotProduct (a₀ - b₀) (a₀ - b₀) = 4 ∧
+    (∑ i : Fin 2, dotProduct (householderMat q_mid *ᵥ ![a₀, a₁] i - ![b₀, b₁] i)
+        (householderMat q_mid *ᵥ ![a₀, a₁] i - ![b₀, b₁] i))
+      - (∑ i : Fin 2, dotProduct (![a₀, a₁] i - ![b₀, b₁] i) (![a₀, a₁] i - ![b₀, b₁] i)) = 8 ∧
+    (∀ q : Fin 3 → ℝ, dotProduct q q = 1 →
+      (∑ i : Fin 2, (dotProduct (d_dom i) q) ^ 2) ≤ 1 / 4 ∧
+      (∑ i : Fin 2, (dotProduct (d_dom i) q) ^ 2) / (∑ i : Fin 2, dotProduct (d_dom i) (d_dom i)) ≤ 1 / 2 ∧
+      (1 : ℝ) ≤ ∑ i : Fin 2, dotProduct (householderMat q *ᵥ ![a₀, a₁] i - ![b₀, b₁] i)
+        (householderMat q *ᵥ ![a₀, a₁] i - ![b₀, b₁] i)) ∧
+    ∑ i : Fin 2, (dotProduct (d_dom i) (e_pol 0)) ^ 2 = 1 / 4 ∧
     IsOrthProjector P ∧
     affineReflect m P a₀ = b₀ ∧
     affineReflect m P b₀ = a₀ ∧
     affineReflect m P a₁ = b₁ ∧
     affineReflect m P b₁ = a₁ ∧
+    (∑ i : Fin 2, dotProduct (affineReflect (pairMidpoint (![a₀, a₁] i) (![b₀, b₁] i)) P (![a₀, a₁] i) - ![b₀, b₁] i)
+        (affineReflect (pairMidpoint (![a₀, a₁] i) (![b₀, b₁] i)) P (![a₀, a₁] i) - ![b₀, b₁] i) = 0) ∧
     affineReflect m P (m + (7 : ℝ) • q_mid) = m + (7 : ℝ) • q_mid := by
   dsimp only
   set m : Fin 3 → ℝ := ![1, 0, 0]
@@ -3446,46 +4022,93 @@ example :
   set b₁ : Fin 3 → ℝ := ![1, 0, -1 / 2]
   set q_mid : Fin 3 → ℝ := ![1, 0, 0]
   set e_pol : Fin 2 → Fin 3 → ℝ := ![![0, 1, 0], ![0, 0, 1]]
+  set d_dom : Fin 2 → Fin 3 → ℝ := ![![0, 1 / 2, 0], ![0, 0, 1 / 2]]
   have hqm : dotProduct q_mid q_mid = 1 := by simp [q_mid, dotProduct, Fin.sum_univ_three]
   have ha := origin_reflection_obstruction_and_affine_fiber_involution.1 q_mid hqm
   have hm0 : pairMidpoint a₀ b₀ = m := by
-    ext i; fin_cases i <;> simp [pairMidpoint, a₀, b₀, m] <;> norm_num
+    ext i; fin_cases i <;> (simp [pairMidpoint, a₀, b₀, m]; try norm_num)
   have hm1 : pairMidpoint a₁ b₁ = m := by
-    ext i; fin_cases i <;> simp [pairMidpoint, a₁, b₁, m] <;> norm_num
+    ext i; fin_cases i <;> (simp [pairMidpoint, a₁, b₁, m]; try norm_num)
   have hd0 : pairHalfDiff a₀ b₀ = (1 / 2 : ℝ) • e_pol 0 := by
     ext i; fin_cases i <;> (simp [pairHalfDiff, a₀, b₀, e_pol]; try norm_num)
   have hd1 : pairHalfDiff a₁ b₁ = (1 / 2 : ℝ) • e_pol 1 := by
     ext i; fin_cases i <;> (simp [pairHalfDiff, a₁, b₁, e_pol]; try norm_num)
-  have hdeg0 : euclidNorm (a₀ - b₀) < euclidNorm (householderMat q_mid *ᵥ a₀ - b₀) := by
-    rw [(ha.2.2.2.2.1 a₀ b₀).2.2.2, hm0, hd0]
+  have hddom_eq : ∀ i : Fin 2, pairHalfDiff (![a₀, a₁] i) (![b₀, b₁] i) = d_dom i := by
+    intro i; fin_cases i
+    · ext j; fin_cases j <;> (simp [pairHalfDiff, a₀, b₀, d_dom]; try norm_num)
+    · ext j; fin_cases j <;> (simp [pairHalfDiff, a₁, b₁, d_dom]; try norm_num)
+  have hdeg0_val : dotProduct (householderMat q_mid *ᵥ a₀ - b₀) (householderMat q_mid *ᵥ a₀ - b₀)
+      - dotProduct (a₀ - b₀) (a₀ - b₀) = 4 := by
+    rw [(ha.2.2.2.2.1 a₀ b₀).1, hm0, hd0]
     simp [m, q_mid, e_pol, dotProduct, Fin.sum_univ_three]
-  have hdeg_ens : (∑ i : Fin 2, dotProduct (![a₀, a₁] i - ![b₀, b₁] i) (![a₀, a₁] i - ![b₀, b₁] i))
-      < ∑ i : Fin 2, dotProduct (householderMat q_mid *ᵥ ![a₀, a₁] i - ![b₀, b₁] i)
-          (householderMat q_mid *ᵥ ![a₀, a₁] i - ![b₀, b₁] i) := by
-    rw [(ha.2.2.2.2.2.1 (![a₀, a₁]) (![b₀, b₁])).2]
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-      hm0, hm1, hd0, hd1]
-    simp [m, q_mid, e_pol, dotProduct, Fin.sum_univ_three]
+  have hdeg_ens_val : (∑ i : Fin 2, dotProduct (householderMat q_mid *ᵥ ![a₀, a₁] i - ![b₀, b₁] i)
+        (householderMat q_mid *ᵥ ![a₀, a₁] i - ![b₀, b₁] i))
+      - (∑ i : Fin 2, dotProduct (![a₀, a₁] i - ![b₀, b₁] i) (![a₀, a₁] i - ![b₀, b₁] i)) = 8 := by
+    rw [(ha.2.2.2.2.2.1 (![a₀, a₁]) (![b₀, b₁])).1]
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, hm0, hm1, hd0, hd1]
+    simp [m, q_mid, e_pol, dotProduct, Fin.sum_univ_three]; norm_num
+  have hd_orth : ∀ i j : Fin 2, i ≠ j → dotProduct (d_dom i) (d_dom j) = 0 := by
+    intro i j hij
+    fin_cases i <;> fin_cases j
+    · exact (hij rfl).elim
+    · simp [d_dom, dotProduct, Fin.sum_univ_three]
+    · simp [d_dom, dotProduct, Fin.sum_univ_three]
+    · exact (hij rfl).elim
+  have hd_norm : ∀ i : Fin 2, dotProduct (d_dom i) (d_dom i) = 1 / 4 := by
+    intro i; fin_cases i <;> (simp [d_dom, dotProduct, Fin.sum_univ_three]; norm_num)
+  have hbessel_all : ∀ q : Fin 3 → ℝ, dotProduct q q = 1 →
+      (∑ i : Fin 2, (dotProduct (d_dom i) q) ^ 2) ≤ 1 / 4 ∧
+      (∑ i : Fin 2, (dotProduct (d_dom i) q) ^ 2) / (∑ i : Fin 2, dotProduct (d_dom i) (d_dom i)) ≤ 1 / 2 ∧
+      (1 : ℝ) ≤ ∑ i : Fin 2, dotProduct (householderMat q *ᵥ ![a₀, a₁] i - ![b₀, b₁] i)
+        (householderMat q *ᵥ ![a₀, a₁] i - ![b₀, b₁] i) := by
+    intro q hq
+    have haq := (origin_reflection_obstruction_and_affine_fiber_involution.1 q hq).2.2.2.2.2.2
+      (1 / 4) d_dom (by norm_num) hd_orth hd_norm
+    have hfl := haq.2.2.2 (![a₀, a₁]) (![b₀, b₁]) hddom_eq (by omega)
+    have hsum_ab : ∑ i : Fin 2, dotProduct (![a₀, a₁] i - ![b₀, b₁] i) (![a₀, a₁] i - ![b₀, b₁] i) = 2 := by
+      simp [Fin.sum_univ_two, a₀, b₀, a₁, b₁, dotProduct, Fin.sum_univ_three]; norm_num
+    have hmid_nn : 0 ≤ ∑ i : Fin 2, (dotProduct (pairMidpoint (![a₀, a₁] i) (![b₀, b₁] i)) q) ^ 2 :=
+      Finset.sum_nonneg fun _ _ => sq_nonneg _
+    rw [hsum_ab] at hfl
+    have hcoef : (1 - 1 / ((2 : ℕ) : ℝ)) * 2 = 1 := by norm_num
+    rw [hcoef] at hfl
+    refine ⟨haq.1, by simpa using haq.2.2.1 (by omega) (by norm_num), by linarith⟩
+  have hatt : ∑ i : Fin 2, (dotProduct (d_dom i) (e_pol 0)) ^ 2 = 1 / 4 := by
+    have h4 := (origin_reflection_obstruction_and_affine_fiber_involution.2.1 (by omega)
+      (1 / 4) d_dom (by norm_num) hd_orth hd_norm).2.1
+    have hq_eq : (1 / Real.sqrt (1 / 4 : ℝ)) • d_dom ⟨0, by omega⟩ = e_pol 0 := by
+      have hrt : Real.sqrt (1 / 4 : ℝ) = 1 / 2 := by
+        rw [show (1 / 4 : ℝ) = (1 / 2 : ℝ) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+      rw [hrt]
+      ext j; fin_cases j <;> (simp [d_dom, e_pol]; try norm_num)
+    rw [hq_eq] at h4
+    exact h4
   have he_on : ∀ i j : Fin 2, dotProduct (e_pol i) (e_pol j) = if i = j then 1 else 0 := by
     intro i j; fin_cases i <;> fin_cases j <;> simp [e_pol, dotProduct, Fin.sum_univ_three]
-  have hb2 := origin_reflection_obstruction_and_affine_fiber_involution.2.2 e_pol he_on
-  have hb1 := origin_reflection_obstruction_and_affine_fiber_involution.2.1 m (fiberProjector e_pol) hb2.1
+  have hb2 := origin_reflection_obstruction_and_affine_fiber_involution.2.2.2 e_pol he_on
+  have hb1 := origin_reflection_obstruction_and_affine_fiber_involution.2.2.1 m (fiberProjector e_pol) hb2.1
   have hswap0 := hb1.2.2.2.1 a₀ b₀ hm0 (by rw [hd0]; exact hb2.2.1 0 (1 / 2))
   have hswap1 := hb1.2.2.2.1 a₁ b₁ hm1 (by rw [hd1]; exact hb2.2.1 1 (1 / 2))
+  have hzero_ens := (hb2.2.2.2 (![a₀, a₁]) (![b₀, b₁]) (fun _ => 1 / 2) (fun i => by
+    fin_cases i
+    · simpa using hd0
+    · simpa using hd1)).2
   have hker7 : fiberProjector e_pol *ᵥ ((7 : ℝ) • q_mid) = 0 :=
-    hb2.2.2 ((7 : ℝ) • q_mid) (fun i => by
+    hb2.2.2.1 ((7 : ℝ) • q_mid) (fun i => by
       fin_cases i <;> simp [e_pol, q_mid, dotProduct, Fin.sum_univ_three])
-  exact ⟨ha.2.2.2.1, hdeg0, hdeg_ens, hb2.1, hswap0.1, hswap0.2.1, hswap1.1, hswap1.2.1,
-    hb1.2.2.2.2 _ hker7⟩
+  exact ⟨ha.2.2.2.1, hdeg0_val, hdeg_ens_val, hbessel_all, hatt, hb2.1,
+    hswap0.1, hswap0.2.1, hswap1.1, hswap1.2.1, hzero_ens, hb1.2.2.2.2 _ hker7⟩
 
 /-- Non-vacuity witness for **Theorem 5** (`contrastive_trajectory_basin_separation`):
-On genuine `ℍ ≅ S³ ≅ SU(2)` with `q_pos = 1`, `q_err = (3/5) + (4/5) i` (`c = 3/5`), `w = j`,
-and balanced contrastive coupling `α = 1 ∈ (9/25, 25/9)`:
-- Positive-only energy at `z_err` is `-9/50 < 0` (attractive well);
-- Contrastive energy flips into the Goldilocks separation `E(z_pos) = -8/25 < 0 < 8/25 = E(z_err)`
-  with doubled gap `16/25 > 8/25`, negative geodesic slope `-12/25 < 0`, negative geodesic curvature
-  `-32/25 < 0`, and strictly repulsive transverse curvature `-16/25 < 0`;
-- Certifies BOTH the `MotherPrimitive.motherEnergy` bond identity AND the `BridgeLohe.loheRHS`
+On genuine `ℍ ≅ S³ ≅ SU(2)` with `q_pos = 1`, `q_err = (3/5) + (4/5) i` (`c = 3/5`, `s = 4/5`),
+`w = j`, and balanced contrastive coupling `α = 1 ∈ (9/25, 25/9)`:
+- Positive-only (`α = 0`): `E⁺(z_err) = -9/50 < 0`, endpoint slope is `-12/25` (same as `α = 1`),
+  and under uncurated `α = -1` the spherical midpoint `m_unit` strictly beats `z_pos` (`-3/25` lower);
+- Contrastive (`α = 1`): Goldilocks separation `E(z_pos) = -8/25 < 0 < 8/25 = E(z_err)`, exact
+  doubled gap `16/25 > 8/25`, exact midpoint cure `E(z_pos) < E(m_unit) < E(z_err)`, exact geodesic
+  endpoint slope `-12/25`, strict interior geodesic acceleration on `(0, arccos(3/5))`, exact
+  geodesic curvature `-32/25`, exact transverse curvature `-16/25`, and strict global transverse repulsion;
+- Certifies BOTH the `MotherPrimitive.motherEnergy` polarization identity AND the `BridgeLohe.loheRHS`
   constrained-gradient descent identification on `S³ ⊂ ℍ`. -/
 example :
     let q_pos : ℍ := ⟨1, 0, 0, 0⟩
@@ -3493,11 +4116,34 @@ example :
     let z_pos := quatCoords q_pos
     let z_err := quatCoords q_err
     let w : Fin 4 → ℝ := ![0, 0, 1, 0]
+    let m_unit := sphereMidpoint z_pos z_err
     posOnlyEnergy z_pos z_err = -(9 / 50 : ℝ) ∧
+    HasDerivAt (fun θ => posOnlyEnergy z_pos (geodesicArc z_pos z_err θ)) (-(12 / 25 : ℝ)) 0 ∧
+    contrastiveEnergy (-1) z_pos z_err m_unit - contrastiveEnergy (-1) z_pos z_err z_pos = -(3 / 25 : ℝ) ∧
+    contrastiveEnergy (-1) z_pos z_err m_unit < contrastiveEnergy (-1) z_pos z_err z_pos ∧
     contrastiveEnergy 1 z_pos z_err z_pos = -(8 / 25 : ℝ) ∧
     contrastiveEnergy 1 z_pos z_err z_err = (8 / 25 : ℝ) ∧
+    contrastiveEnergy 1 z_pos z_err z_err - contrastiveEnergy 1 z_pos z_err z_pos = 16 / 25 ∧
+    (8 / 25 : ℝ) < contrastiveEnergy 1 z_pos z_err z_err - contrastiveEnergy 1 z_pos z_err z_pos ∧
     contrastiveEnergy 1 z_pos z_err z_pos < 0 ∧
     0 < contrastiveEnergy 1 z_pos z_err z_err ∧
+    contrastiveEnergy 1 z_pos z_err z_pos < contrastiveEnergy 1 z_pos z_err m_unit ∧
+    contrastiveEnergy 1 z_pos z_err m_unit < contrastiveEnergy 1 z_pos z_err z_err ∧
+    HasDerivAt (fun θ => contrastiveEnergy 1 z_pos z_err (geodesicArc z_pos z_err θ))
+      (-(12 / 25 : ℝ)) 0 ∧
+    (∀ θ : ℝ, 0 < θ → θ < Real.arccos (3 / 5) →
+      (-((3 / 5 : ℝ) * Real.cos θ + (4 / 5 : ℝ) * Real.sin θ) *
+          (-(3 / 5 : ℝ) * Real.sin θ + (4 / 5 : ℝ) * Real.cos θ)
+        - (1 : ℝ) * Real.cos θ * Real.sin θ)
+      < -((3 / 5 : ℝ) * Real.cos θ + (4 / 5 : ℝ) * Real.sin θ) *
+          (-(3 / 5 : ℝ) * Real.sin θ + (4 / 5 : ℝ) * Real.cos θ)) ∧
+    HasDerivAt (fun θ =>
+        -((3 / 5 : ℝ) * Real.cos θ + (4 / 5 : ℝ) * Real.sin θ) *
+          (-(3 / 5 : ℝ) * Real.sin θ + (4 / 5 : ℝ) * Real.cos θ)
+        - (1 : ℝ) * Real.cos θ * Real.sin θ)
+      (-(32 / 25 : ℝ)) 0 ∧
+    HasDerivAt (fun θ => -((1 : ℝ) - (3 / 5 : ℝ) ^ 2) * Real.cos θ * Real.sin θ)
+      (-(16 / 25 : ℝ)) 0 ∧
     (∀ θ : ℝ, Real.sin θ ≠ 0 →
       contrastiveEnergy 1 z_pos z_err (transverseArc z_err w θ)
         < contrastiveEnergy 1 z_pos z_err z_err) ∧
@@ -3520,6 +4166,8 @@ example :
   have hzp : dotProduct z_pos z_pos = 1 := by rw [← inner_quat_eq_dot_quatCoords, hqp_in]
   have hze : dotProduct z_err z_err = 1 := by rw [← inner_quat_eq_dot_quatCoords, hqe_in]
   have hc : dotProduct z_pos z_err = 3 / 5 := by rw [← inner_quat_eq_dot_quatCoords, hqpe_in]
+  have hs_val : Real.sqrt (1 - (3 / 5 : ℝ) ^ 2) = 4 / 5 := by
+    rw [show (1 - (3 / 5 : ℝ) ^ 2) = (4 / 5 : ℝ) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   have hw_u : dotProduct w w = 1 := by simp [w, dotProduct, Fin.sum_univ_four]
   have hqw : w = quatCoords (⟨0, 0, 1, 0⟩ : ℍ) := by
     funext k; fin_cases k <;> simp [w, quatCoords, Quaternion.linearIsometryEquivTuple]
@@ -3534,12 +4182,55 @@ example :
   have hc1 := contrastive_trajectory_basin_separation.2.2.1 1 z_pos z_err z_err
   have hc2 := contrastive_trajectory_basin_separation.2.2.2 1 q_pos q_err q_err hqe_in
   have hpos_val : posOnlyEnergy z_pos z_err = -(9 / 50 : ℝ) := by rw [ha.1, hc]; norm_num
+  have hderiv0 : HasDerivAt (fun θ => posOnlyEnergy z_pos (geodesicArc z_pos z_err θ)) (-(12 / 25 : ℝ)) 0 := by
+    have h := ha.2.2.2.2.2.1
+    rw [hc, hs_val] at h
+    convert h using 1; norm_num
+  have hmid_diff : contrastiveEnergy (-1) z_pos z_err (sphereMidpoint z_pos z_err)
+      - contrastiveEnergy (-1) z_pos z_err z_pos = -(3 / 25 : ℝ) := by
+    rw [ha.2.2.2.2.2.2.2.2.1, hc]; norm_num
+  have hmid_trap : contrastiveEnergy (-1) z_pos z_err (sphereMidpoint z_pos z_err)
+      < contrastiveEnergy (-1) z_pos z_err z_pos := ha.2.2.2.2.2.2.2.2.2.1
   have hcp_val : contrastiveEnergy 1 z_pos z_err z_pos = -(8 / 25 : ℝ) := by rw [hb.1, hc]; norm_num
   have hce_val : contrastiveEnergy 1 z_pos z_err z_err = 8 / 25 := by rw [hb.2.1, hc]; norm_num
-  have hgold := hb.2.2.2.2.2.2.1 (by rw [hc]; norm_num) (by rw [hc]; norm_num)
-  have htr := hb.2.2.2.2.2.2.2.2 w hw_u hw_p hw_e
+  have hgap_val : contrastiveEnergy 1 z_pos z_err z_err - contrastiveEnergy 1 z_pos z_err z_pos = 16 / 25 := by
+    rw [hb.2.2.2.1, hc]; norm_num
+  have hamp := hb.2.2.2.2.1 (by norm_num)
+  have hgold := hb.2.2.2.2.2.2.2.2.1
+  have hgeod := hb.2.2.2.2.2.2.2.2.2.1
+  have hderiv1 : HasDerivAt (fun θ => contrastiveEnergy 1 z_pos z_err (geodesicArc z_pos z_err θ))
+      (-(12 / 25 : ℝ)) 0 := by
+    have h := hgeod.2.2.2.2.2.2.1 0
+    rw [hgeod.2.2.2.2.2.2.2.1, hc, hs_val] at h
+    convert h using 1; norm_num
+  have hint_accel : ∀ θ : ℝ, 0 < θ → θ < Real.arccos (3 / 5) →
+      (-((3 / 5 : ℝ) * Real.cos θ + (4 / 5 : ℝ) * Real.sin θ) *
+          (-(3 / 5 : ℝ) * Real.sin θ + (4 / 5 : ℝ) * Real.cos θ)
+        - (1 : ℝ) * Real.cos θ * Real.sin θ)
+      < -((3 / 5 : ℝ) * Real.cos θ + (4 / 5 : ℝ) * Real.sin θ) *
+          (-(3 / 5 : ℝ) * Real.sin θ + (4 / 5 : ℝ) * Real.cos θ) := by
+    intro θ hθ0 hθ_lt
+    have h := hgeod.2.2.2.2.2.2.2.2.2.1 (by norm_num) θ hθ0 (by rw [hc]; exact hθ_lt)
+    rw [hc, hs_val] at h
+    exact h.2
+  have hcurv1 : HasDerivAt (fun θ =>
+      -((3 / 5 : ℝ) * Real.cos θ + (4 / 5 : ℝ) * Real.sin θ) *
+        (-(3 / 5 : ℝ) * Real.sin θ + (4 / 5 : ℝ) * Real.cos θ)
+      - (1 : ℝ) * Real.cos θ * Real.sin θ)
+      (-(32 / 25 : ℝ)) 0 := by
+    have h := hgeod.2.2.2.2.2.2.2.2.2.2.1
+    rw [hc, hs_val] at h
+    convert h using 1; norm_num
+  have htr := hb.2.2.2.2.2.2.2.2.2.2 w hw_u hw_p hw_e
+  have htr_curv : HasDerivAt (fun θ => -((1 : ℝ) - (3 / 5 : ℝ) ^ 2) * Real.cos θ * Real.sin θ)
+      (-(16 / 25 : ℝ)) 0 := by
+    have h := htr.2.2.2.2.2.1
+    rw [hc] at h
+    convert h using 1; norm_num
   have hglob := htr.2.2.2.2.2.2.2.mpr (by rw [hc]; norm_num)
-  refine ⟨hpos_val, hcp_val, hce_val, hgold.1, hgold.2, ?_, hc1, hc2.2.2.1, hc2.2.2.2.2⟩
+  refine ⟨hpos_val, hderiv0, hmid_diff, hmid_trap, hcp_val, hce_val, hgap_val,
+    by rw [hgap_val]; norm_num, hgold.2.2.1, hgold.2.2.2,
+    hamp.2.1, hamp.2.2, hderiv1, hint_accel, hcurv1, htr_curv, ?_, hc1, hc2.2.2.1, hc2.2.2.2.2⟩
   intro θ hsin
   simpa [htr.2.1] using hglob θ hsin
 
@@ -3552,31 +4243,31 @@ end NonVacuityExamples
 def node_spectral_fiber_routing_overhead_and_truncation : NodeMeta :=
   { decl := ``spectral_fiber_routing_overhead_and_truncation, rung := 0, kind := .proven,
     root := .mathematics,
-    title := "SPECTRAL FIBER-ROUTING OVERHEAD & EFFECTIVE-COUPLING TRUNCATION: for any strictly positive finite probability spectrum p, d_eff = (sum p_i^2)^-1 = exp(H_2) and d_total = exp(H_1) obey 1 <= d_eff <= d_total <= n and 1 <= M = d_total/d_eff = exp(H_1 - H_2), with exact equality iff p is uniform (strict overhead 1 < M iff non-uniform); bridges FiberBundle.pythagorean_base_fiber_energy to exact coordinate-subspace truncation loss sum_{i notin S} p_i, and proves the two-tier core + routing-fiber tail law where d_eff < k/(1-eps)^2 is independent of tail dimension m while d_total and M diverge unboundedly as m -> infinity with exact core truncation loss eps",
+    title := "SPECTRAL FIBER-ROUTING OVERHEAD & EFFECTIVE-COUPLING TRUNCATION: for any strictly positive finite probability spectrum p, d_eff = (sum p_i^2)^-1 = exp(H_2) and d_total = exp(H_1) obey 1 <= d_eff <= d_total <= n and 1 <= M = d_total/d_eff = exp(H_1 - H_2) <= n, with exact equality iff p is uniform (strict overhead 1 < M iff non-uniform); bridges FiberBundle.pythagorean_base_fiber_energy to exact coordinate-subspace truncation loss sum_{i notin S} p_i, and proves the two-tier core + routing-fiber tail law where d_eff < k/(1-eps)^2 is independent of tail dimension m while d_total and M diverge unboundedly as m -> infinity with exact core truncation loss eps",
     paper := "ContinuousCurveFiberSymbolicTransport.lean; FiberBundleBaseRouting.lean" }
 
 def node_continuous_curve_ema_geodesic_pivot_and_bundle_lift : NodeMeta :=
   { decl := ``continuous_curve_ema_geodesic_pivot_and_bundle_lift, rung := 0, kind := .proven,
     root := .mathematics,
-    title := "CONTINUOUS-CURVE TOKEN LIFTING, GEODESIC ARCS, CURVATURE-PIVOT JUMP & BUNDLE LIFT: causal spherical EMA b_t along constant concept u (-1 < b_0.u) stays unit-norm in the 2D geodesic cone span(b_0, u) with exponential raw convergence, strictly increasing normalized alignment converging to 1, and collinear orthogonal deflections (zero out-of-plane turning curvature); transitions u_1 -> u_2 (-1 < c < 1) produce exact positive raw/normalized orthogonal deflection (1-lam)*sqrt(1-c^2) and strict CausalBurgSM rank-1 log-det Sherman-Morrison innovation jump over T >= 1 aligned prefixes; horizontal-base-guided vertical fiber lifts on BundleState D_b D_f have zero vertical-to-horizontal bleed, exact vertical norm/distance isometry, and non-Abelian commutator separation constructively realized in SO(D_f) (sqrt 2) for all D_b >= 2, D_f >= 3",
+    title := "CONTINUOUS-CURVE TOKEN LIFTING, GEODESIC ARCS, CURVATURE-PIVOT JUMP & BUNDLE LIFT: causal spherical EMA b_t along constant concept u (-1 < b_0.u) stays unit-norm in the 2D geodesic cone span(b_0, u) with exponential raw convergence, strictly increasing normalized alignment converging to 1, and collinear orthogonal deflections (zero out-of-plane turning curvature); transitions u_1 -> u_2 (-1 < c < 1) produce exact positive raw deflection (1-lam)*sqrt(1-c^2), normalized deflection (1-lam)*sqrt(1-c^2)/||b_raw||, and strict CausalBurgSM rank-1 log-det Sherman-Morrison innovation jump over T >= 1 aligned prefixes; horizontal-base-guided vertical fiber lifts on BundleState D_b D_f preserve vertical norm/distance isometrically with zero horizontal bleed by construction and non-Abelian commutator separation constructively realized in SO(D_f) (sqrt 2) for all D_b >= 2, D_f >= 3",
     paper := "ContinuousCurveFiberSymbolicTransport.lean; CausalBurgShermanMorrison.lean; FiberBundleCurvatureAndScaling.lean" }
 
 def node_multistep_depth_attenuation_and_subspace_factored_stability : NodeMeta :=
   { decl := ``multistep_depth_attenuation_and_subspace_factored_stability, rung := 0, kind := .proven,
     root := .rooted,
-    title := "MULTI-STEP DEPTH-ATTENUATION OBSTRUCTION & SUBSPACE-FACTORED ISOMETRIC MULTI-SLOT STABILITY (MOTHERPRIMITIVE ROOTING): single-vector contractive recurrences h_{t+1} = alpha*R_t*h_t + u_t decay outer signal exponentially as alpha^L*||h_0|| against interference ceiling M*(1-alpha^L)/(1-alpha) with exact finite depth horizon L_max; block-orthogonal multi-slot lifts I_outer (+) Q_in fold associatively via relChain (M_w = I_outer (+) R_super) and preserve outer-slot state, inner-product/Euclidean margins, and MotherPrimitive.motherEnergy outer bonds identically across arbitrary depth L while evolving the inner slot isometrically; orthogonal K-step chains accumulate operator/Frobenius error linearly (<= K*eps*||v||), strictly beating non-orthogonal (1+eps)*I exponential blowup ((1+eps)^K - 1)*||v|| for all K >= 2",
+    title := "MULTI-STEP DEPTH-ATTENUATION OBSTRUCTION & SUBSPACE-FACTORED ISOMETRIC MULTI-SLOT STABILITY (MOTHERPRIMITIVE ROOTING): single-vector contractive recurrences h_{t+1} = alpha*R_t*h_t + u_t decay outer signal exponentially as alpha^L*||h_0|| against interference ceiling M*(1-alpha^L)/(1-alpha) with exact iff criterion and guaranteed finite horizon L_max (for 0 < M, 0 < ||h_0||); block-orthogonal multi-slot lifts I_outer (+) Q_in fold associatively via relChain (M_w = I_outer (+) R_super) AND like-for-like factoredContractiveRecurrence I_outer (+) (alpha*R_in) with additive inner interference preserve outer-slot state, inner-product/Euclidean margins, and MotherPrimitive.motherEnergy outer bonds identically across arbitrary depth L while quarantining inner dynamics; orthogonal K-step chains accumulate operator/Frobenius error linearly (<= K*eps*||v||), strictly beating non-orthogonal (1+eps)*I exponential blowup ((1+eps)^K - 1)*||v|| for all K >= 2",
     paper := "ContinuousCurveFiberSymbolicTransport.lean; MotherPrimitive.lean; ChiralStrategyAndGaugeComposition.lean; SemanticManifoldBridge.lean" }
 
 def node_origin_reflection_obstruction_and_affine_fiber_involution : NodeMeta :=
   { decl := ``origin_reflection_obstruction_and_affine_fiber_involution, rung := 0, kind := .proven,
     root := .mathematics,
-    title := "ORIGIN-ANCHORED HOUSEHOLDER REFLECTION OBSTRUCTION & AFFINE FIBER-LOCALIZED MIDPOINT INVOLUTION CURE: any unit Householder reflection R_q = I - 2*q*q^T is orthogonal, involutive, with det = -1, and satisfies the exact bilateral identity ||R_q*a - b||^2 - ||a - b||^2 = 4*((m.q)^2 - (d.q)^2), degrading cross-domain ensembles iff sum (d_i.q)^2 < sum (m_i.q)^2 and bounded by the 1/k Bessel ceiling across k orthogonal antonym axes; affineReflect m P for any orthogonal projector P is a global isometric involution fixing m, swapping every pair (a, b) with P*d = d at exact zero error, and preserving orthogonal neutral perturbations m + n (P*n = 0), constructively realized across k orthonormal polarity axes by fiberProjector e",
+    title := "ORIGIN-ANCHORED HOUSEHOLDER REFLECTION OBSTRUCTION & AFFINE FIBER-LOCALIZED MIDPOINT INVOLUTION CURE: any unit Householder reflection R_q = I - 2*q*q^T is orthogonal, involutive, with det = -1, satisfies ||R_q*a - b||^2 - ||a - b||^2 = 4*((m.q)^2 - (d.q)^2) (exact swap iff m.q = 0 and (d.q)^2 = ||d||^2), degrades cross-domain ensembles iff sum (d_i.q)^2 < sum (m_i.q)^2, and obeys the sharp 1/k Bessel ceiling and (1 - 1/k) ensemble residual floor across k orthogonal equal-norm antonym axes; affineReflect m P for any orthogonal projector P is a global isometric involution fixing m, swapping every pair (a, b) with P*d = d at exact zero error, and preserving orthogonal neutral perturbations m + n (P*n = 0), constructively breaking the (1 - 1/k) floor to 0 across k orthonormal polarity axes via fiberProjector e",
     paper := "ContinuousCurveFiberSymbolicTransport.lean; PlatonicProcrustes.lean; SemanticManifoldBridge.lean" }
 
 def node_contrastive_trajectory_basin_separation : NodeMeta :=
   { decl := ``contrastive_trajectory_basin_separation, rung := 0, kind := .proven,
     root := .rooted,
-    title := "CONTRASTIVE DARK-KNOWLEDGE TRAJECTORY BASIN SEPARATION (MOTHERPRIMITIVE & BRIDGELOHE ROOTING): for unit target z_pos and overlapping error branch z_err (0 < c = z_pos.z_err < 1), positive-only coupling traps z_err in a negative-energy transverse attractor (-c^2/2 < 0, g''(0) = +c^2); contrastive coupling J^+ - alpha*J^- amplifies the basin gap to ((1+alpha)/2)*(1-c^2), achieves the exact Goldilocks separation E(z_pos) < 0 < E(z_err) iff c^2 < alpha < 1/c^2 (containing alpha = 1), drives strict first-order geodesic descent (-c*sqrt(1-c^2) < 0) with negative curvature 2*c^2 - 1 - alpha, and flips z_err into a strict global transverse repeller iff c^2 < alpha; rooted to BOTH MotherPrimitive.motherEnergy on procrustesBondCoupling (arbitrary D) and the unique S^3 constrained gradient -t = BridgeLohe.loheRHS on H = SU(2)",
+    title := "CONTRASTIVE DARK-KNOWLEDGE TRAJECTORY BASIN SEPARATION (MOTHERPRIMITIVE & BRIDGELOHE ROOTING): for unit target z_pos and overlapping error branch z_err (0 < c = z_pos.z_err < 1), positive-only coupling (alpha = 0) leaves z_err in a negative-energy strict global transverse attractor (-c^2/2 < 0, g''(0) = +c^2) with alpha-independent endpoint geodesic slope -c*sqrt(1-c^2), while uncurated positive-only coupling (alpha = -1) makes spherical midpoint m_unit strictly beat z_pos; contrastive coupling J^+ - alpha*J^- amplifies the basin gap to ((1+alpha)/2)*(1-c^2), breaks midpoint hallucination (E(z_pos) < E(m_unit) < E(z_err)) for all alpha > 0, strictly accelerates geodesic descent at every interior point theta in (0, arccos c) by -alpha*cos(theta)*sin(theta), lowers endpoint geodesic curvature to 2*c^2 - 1 - alpha (< 0 iff 2*c^2 - 1 < alpha), flips z_err into a positive-energy global transverse repeller iff c^2 < alpha, and achieves Goldilocks separation E(z_pos) < 0 < E(z_err) iff c^2 < alpha < 1/c^2 (witnessed at alpha = 1); rooted to BOTH MotherPrimitive.motherEnergy polarization on procrustesBondCoupling (arbitrary D) and the unique S^3 constrained gradient -t = BridgeLohe.loheRHS on H = SU(2)",
     paper := "ContinuousCurveFiberSymbolicTransport.lean; MotherPrimitive.lean; BridgeLohe.lean; ZeroNNFrontierTheorems.lean" }
 
 end Foundation.Rung0.ContinuousCurveFiberSymbolicTransport
