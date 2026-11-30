@@ -440,4 +440,5 @@ import Foundation.Rung0_Substrate.CausalSequenceChaining
 import Foundation.Rung0_Substrate.EmbodiedCoherenceCapital
 import Foundation.Rung0_Substrate.ChiralStrategyAndGaugeComposition
 import Foundation.Rung0_Substrate.FoldCoreGaugeCapitalBridge
+import Foundation.Rung0_Substrate.FiberBundleCurvatureAndScaling
 import Foundation.FrozenRootFlags
