@@ -1,6 +1,6 @@
 # The Ledger: What the Physics Does, and What Is Still Computed
 
-*Last updated: 2026-11-29 (through `DESIGN 11.394` / unified `2,545`-node Foundation `main`).*
+*Last updated: 2026-11-29 (through `DESIGN 11.397` / unified `2,551`-node Foundation `main`).*
 
 The program's rule for this organism: the computer running it should handle
 only input and output, keep a clock (or let a pacemaker oscillate), and send a
@@ -40,7 +40,8 @@ owed to the physics. Design references point to
 | **4 — Composition & self-sustained circulation** (`G2`, multi-hop, Tests 4–5) | Classic `v15` `G2` unearned (`0.00–0.03`); embodied bilinear `G2` earned in `d421 C5` (`77.9%` vs `54.2%`, `17/1/2`) and `L=8` non-abelian composition in `d412` (`15/15`) | No | Classic `organism.py` shared rule organ; Tests 4–5 autonomous circulation. |
 | **Frontier 2–4B — Embodied Amoeba, Curiosity, `Z_math`, Live Learning & 2D Mazes** (`d414–d419`) | Yes (`d414` `6/6`, `d415` `3/3` valid / `AQ4` withdrawn, `d416` `4/4` narrowed, `d417` `4/4`, `d418` `4/5` / `L2` null, `d419` `5/5`) | Side studies | `d416` Parts A/B polynomial ridge; `d419` cue-to-arm routing in `MZ4`. |
 | **Frontier 5A–6B — Zero-GPS SLAM, Rat-Maze Stack, Non-Abelian `SU(2)` / Proto-Language & Multi-Floor Chaining** (`d420–d423`) | Yes (`d420` `5/5`, `d421` `4/6` / `C3,C6` null, `d422` `5/6` / `ST1` null, `d423` `6/6` locked with Fable `N1` calibrations on `SQ3`/`SQ4` & deconfounded `SQ6` `20/0/0`) | Side studies | *Owed to physics (`d423` Fable audit):* global noise-free `regime_sig` (`N2`); `d421 C2` threshold surprise patch; uncoupled `ChiralRing` & passive capital (`N4`); `begin_new_life` / `_life_tick <= 1` episode hooks (`O2`); additive `W_seq` habit fossilization. |
-| **Frontier 7 [PLANNED] — Embodied Coherence Capital, Habit Pruning & Emergent Chiral Strategies** (`d424`, `DESIGN 11.394`) | Not yet executed | Planned | Shared-pool `BudgetRule` capital competition (`Wave 11 Thm 6`), `ψ` vs `W_seq` free-energy arbitration, active Sherman–Morrison `I_t`, whisker-coupled chiral wall-following, and noisy local regime filtering (`CC7-1..CC7-6`). |
+| **Frontier 7 — Embodied Coherence Capital, Shared-Pool Competition & Noisy Regimes** (`d424`, `DESIGN 11.396`) | Partial (`3/6`: `CC7-5` shared-pool cross-bank reallocation resolves `d421 C6`, `CC7-6` noisy local phase-resonator chaining resolves `d423 N2/N3`, `CC7-2` SNR arbitration with `~14%` confound; `CC7-1/3/4` null) | Side study | *Owed in Stage 7B (`d426`):* directional novelty gradient `∇_x I_t`, whisker-contact eligibility gate for chiral wall-following, de-confounded `CC7-2` scent blend, calibrated thermodynamic ledger, Observatory `18425`. |
+| **Frontier Organ 4 — Zero-NN Procrustes Gauge Transport & `NPD` Folding** (`d425`, `DESIGN 11.397`) | Yes (`5/6`: `OG1–OG5`, real WikiText-2 `-16.91` PPL from analytical `O(64)` `R_w` + `-1.14` PPL relaxation; `OG6` Wikidata inconclusive) | Side study | *Owed in Organ 4B (`d427`):* contractive fiber-bundle projections (`κ < 1`) for many-to-one `Z_math`, DOF-matched commuting control (`M3`), composite `R_super` folding (`M2`), continuous gauge + Organ-2 archive pairing on WikiText-2. |
 
 ---
 
