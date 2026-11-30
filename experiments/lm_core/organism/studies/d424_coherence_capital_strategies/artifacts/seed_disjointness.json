@@ -1,0 +1,54 @@
+{
+  "timestamp_utc": "2026-11-30T00:18:29Z",
+  "scan_root": "/Users/parzival/workspace/oneirocom/project89/wt-d424-stage7",
+  "dev_seeds": [
+    42401,
+    42402,
+    42403,
+    42404
+  ],
+  "fresh_seeds": [
+    42441,
+    42442,
+    42443,
+    42444,
+    42445,
+    42446,
+    42447,
+    42448,
+    42449,
+    42450,
+    42451,
+    42452,
+    42453,
+    42454,
+    42455,
+    42456,
+    42457,
+    42458,
+    42459,
+    42460
+  ],
+  "self_disjoint": true,
+  "n_external_json_scanned": 17950,
+  "n_external_py_scanned": 2055,
+  "external_json_overlaps": [],
+  "external_py_overlaps": [],
+  "internal_dev_json_hits": [],
+  "bare_assert_files": [],
+  "pure_physics_ast_audit": {
+    "files_scanned": [
+      "__init__.py",
+      "check_seed_disjointness.py",
+      "d424_engine.py",
+      "d424_tasks.py",
+      "d424_world.py",
+      "generate_report.py",
+      "run_d424.py"
+    ],
+    "violations": [],
+    "engine_semantic_hits": {},
+    "clean": true
+  },
+  "clean": true
+}
