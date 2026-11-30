@@ -109958,14 +109958,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 3424341,
+      "bytes": 3433575,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "05828c4a2ce8cd7c2c4067eaae5aec3bf5ae0161",
+      "git_blob_oid": "0b69a3330120931e866b680d3b58a951bea797a5",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/nursery_gate_v0/v15/DESIGN.md",
-      "sha256": "ad04b1c6d7ac4fb4a462c8ca38e06ad12cf5119cccf4bc768f68dd2573e70f12",
+      "sha256": "d63588868bfa1abc55722a4fc67d75a66ab78bc25bc1375d8b03192098e39e3f",
       "tracked_at_head": true
     },
     {
@@ -113456,14 +113456,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 17477,
+      "bytes": 18099,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "011dc68909a66ac06593358a512e8be7f8e78197",
+      "git_blob_oid": "e72336dd54ad5814f293d92c6e482d112e765bff",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/organism/LEDGER.md",
-      "sha256": "820e4c251aaea6ff8cce53d294e90f271419c9197e251aeb1f0c803598c2e743",
+      "sha256": "9f1d8963b4bee13be48c7982ab85a51489c8cf63a928a7da61c34f9f39dc7557",
       "tracked_at_head": true
     },
     {
@@ -113478,14 +113478,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 34413,
+      "bytes": 37213,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "7d76121426189e7011dbe83d68d1311fa93f0853",
+      "git_blob_oid": "bc15438a4ec94084b1f006ebac24c3535e1f6fdd",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/organism/RESULTS.md",
-      "sha256": "e3f5732c476093c60bd0999d15048d9d715583874a7eb04df080c1c0f50d8b66",
+      "sha256": "512203a6cdce6398269e503206050814af28c25106323265cb6f337c738425ba",
       "tracked_at_head": true
     },
     {
@@ -205589,6 +205589,501 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/organism/studies/d425_organ4_procrustes_gauge_npd/run_d425.py",
       "sha256": "49b205a5074b5aa2cba403f329344d0c27a574b4faf947e212e2c517d759968b",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 57,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "1c3d114fa8ae69d73f433c77b4a351e572e28125",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/.gitignore",
+      "sha256": "4b6ed4f34fa967d4d34d967588bd288d1afb39a94ad722168de7e45775f307d8",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 10850,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "4f51f6ec4c749044a163d83fed22e508467c9fcc",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/PREREG_LOCK.json",
+      "sha256": "1be7810a4b17867f8847fc1126c55556c67794cc0089f9469fecf2e3daa54256",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 14923,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "86b40d9b6b61da72fa947578de299af1f4d6f715",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/REPORT.md",
+      "sha256": "b2f570f7f6a2d5046099da0a6c37f24f115c17df2e73f8af79678375f7043a70",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 10781,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "fb74fc769dbd256d6efe09c48f1c974a3832b8cb",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/REPORT_ADDENDUM.md",
+      "sha256": "a49a963bb363ee26a45d50ab78dcecd4cb6bfc7b1c26c9d81cdc5e1391369c87",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 273,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "a6f32ce4a4ef034c25f490fb214d6c1f7cc9db78",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/__init__.py",
+      "sha256": "d02dbfa17bdd4020fa8525b44c9bf652ee190b1dea7a5d0b5afe7f91ce8880ba",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 7451655,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "73d8b62aff19c5c3906a5c8ba57d8d106a155e1c",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/artifacts/d426_stage7b_replay.jsonl",
+      "sha256": "cdd4607b7a145ae94b98d32e04d669699d4687525689f030886de23384ff8f6d",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 291,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "f34f9e1b56fe519dacca281dfa1415bf370607db",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/artifacts/py_pyo_parity.json",
+      "sha256": "baaf965b0244e2acb35ba074ed5a600bd7ba22884ae98c21ec7f937ad265681b",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 291,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "e370663544d8e3d09a0bd8a38b13ad066556ecd8",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/artifacts/py_pyo_parity_dev.json",
+      "sha256": "6b429be10c7a66c612e81117490c0d145c5e9d39eb97b9a197a9e9b77016b78e",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 140046,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "1b49c647b449315f20db61429a9d9a58c0ddfd67",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/artifacts/results_dev.json",
+      "sha256": "e866c9cf23f840a7a62e49fbada04f97376507200259eddaf24f2baf10e869bd",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 978,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "ba74a50d2d4d9191b39a92b94d6295ce308f3612",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/artifacts/seed_disjointness.json",
+      "sha256": "c8b0b1b6c7903a1beafcd1acdd743ad989f1c199d11c601e02ffa80315eeb874",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 48098,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "d8ec1857954cd74ee486b26aa31d244e99d0ec56",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/audit_extract.json",
+      "sha256": "264b37c415c90e807d32ec8eb4a37a0fe2cbbf1d8be35874344e57ea54abe2d8",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 11165,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "aa1408fefec99fb1cc66051efb736a622bf012ca",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/check_seed_disjointness.py",
+      "sha256": "251581b09bc25bebb041a94f065064459d56a4dede0034ef622aa29ebfe6be36",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 171047,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "7d085e7b5fde6a806def1abd65ae04ce861fdde4",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/d426_engine.py",
+      "sha256": "73c492a842b8c33a3232c72d167227ddc5fe82cfb820623412c0625900ae7e5e",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 100916,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "f26d8292bbcb23f91c710ee963781766fd4220de",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/d426_observatory.py",
+      "sha256": "a484b462a3872c323ac29ec57cd683e95c0e6285be72ae399479d6b329428ff2",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 21621,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "6ed02a11b2a0f8c608c72008c22e9d17627377b0",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/d426_server.py",
+      "sha256": "022f3f253c9addfca2ee48128e12cd1cee59734efe1ae11b2e4daf5737bfac12",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 58360,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "07807f13aa29c8a6f990dace54bd2f6c5e28b52f",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/d426_tasks.py",
+      "sha256": "25d343e70544dac95b39b2c0286542ff41a6a19bcff2f887fdf349015ccb4e26",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 77190,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "2454a4d20f58f198961be9f7a2c1a2400a8d97d4",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/d426_world.py",
+      "sha256": "8b9371a7b61fc2d84b08557d7598bea9efddcf4e1bd881b3bf3591798da87b07",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 33102,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "794d37dc6ea1c4ad6a50c3b38321a889de169989",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/generate_report.py",
+      "sha256": "c96800710c2a5d22e4d6c67fbd93155174c5185d9414bb5d644b3561aa715a23",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 622719,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "d4f4631704ea52470e3819f772b4a3f492ff85b1",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/results_d426.json",
+      "sha256": "a52673a57d9498d6ec2981f936a0f3a73ba3e156996500df7490ffa288acd13a",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 4043,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "f594cd4a1aea282fc2b245d3ff8d5d19b8392d54",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/reviews/fable_r1_diagnostics.json",
+      "sha256": "18707691a86bb49d259f0176ca9d8d2af76579b3e94177eaf8207539b9a3453e",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 14931,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "a9eb57d8cbcdd01254b0e37a1a826001605ad1b6",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/reviews/fable_r1_review.md",
+      "sha256": "e11c32183cc454f4c82d68a4a98ce9db6f6e6e6e795b2acb66af5cdc70026a2a",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 30049,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "2c8e43814d423e93c25a46fe3ceae901e05b536a",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/run_d426.py",
+      "sha256": "8a49892dc7c4ac9229de147099c3f0c673abbb09101bfcae73488629a51d1c70",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 35918,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "2cf46328454578ca227818a2ea39e12c53ee5e36",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/test_d426_server_security.py",
+      "sha256": "5fb514273c92c04d9d8fcebddbb9b2a69a69ae8645f2ce27c82d660a37d14012",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 38741,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "cf09c91c585be0da2c49665a7ba01bede3f614be",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/web/app.js",
+      "sha256": "14184497c830d55317e6d21711195e0acf84308d1cda4a71844921d0aada8a2e",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 22259,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "b9e4ff43de61d5fce544110c660d937deffbc050",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/web/index.html",
+      "sha256": "91f88fc0cd7cb02ff75082a06487f86fcf19bf7d0121e5df4549f4a0318368b0",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 24241,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "ecdd61df851261b0f147221f482112258576a732",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/web/observatory.css",
+      "sha256": "e960cbfbdf1adc9610275bb41e9719ebddafb0e6457253825cef5059017fd27d",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 65907,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "a7dd4df0019fc511376622494db182eea2351845",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d426_stage7b_directional_chiral_obs/web/petri.js",
+      "sha256": "8202c47523d3afdef563b74d12735aa8633433755f7294ff8b03753d109b6de9",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 9164,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "063683af6062e1564f2379ba42216525f0875d16",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/PREREG_LOCK.json",
+      "sha256": "163e6b14a948f27690d98e88d8c4b09741f1adeb636a245b95c38629dc51d1d8",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 23986,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "421dd936c65d3534999713caa2d3f055866e2bf4",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/REPORT.md",
+      "sha256": "dd6e0bf24afac540c70122776db92f1a1a74059619b6f09e6e72eb9cf623df73",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 18541,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "8b70958c4dc1cf66d838ca9d8dc16b11c2837fe6",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/REPORT_ADDENDUM.md",
+      "sha256": "b82feb3cf5d1d8a3008e4125b6806e5597a82b857e68106ab7b0c17520f90b63",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 316,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "c76586f1d81715a26ffb510a0f3d22681c00e98f",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/__init__.py",
+      "sha256": "c602669eea9718edaf8c337638670922404b612e812ad1afac55d5e6e0cbc942",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 285,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "366aafda8b9af7ae7d0152e725f164e8e67fa10a",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/artifacts/py_pyo_parity.json",
+      "sha256": "3bf5f90d6f0e90faf376973cb5f1b0bcefcce4d852cc9fa6ca76720c5b33daa5",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 285,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "010f8599b89941b54e3e41e242184d3866a39d6e",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/artifacts/py_pyo_parity_dev.json",
+      "sha256": "524813b3253f64f8c12d9238a37a1e02f896eb30586cd8c4c9e5cc047eeb3ab1",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 97903,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "9e45b46e5b4de1fa7bc34b4207503118dd17867a",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/artifacts/results_dev.json",
+      "sha256": "4caae4a881783335c8a687f9b84d9d4ab0fc71b06a3121640d448dff6690bef8",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 954,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "4f6b701a64a421d6b20d04a74702a34e4fedfee8",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/artifacts/seed_disjointness.json",
+      "sha256": "13bf31877df17da8215d82ec5f7d7d5d7cda4589aeab882081e73733b4411203",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 32863,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "e3dd8c259e3a5acfa2231aad2a01df9bf844eef0",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/audit_extract.json",
+      "sha256": "2be6d294e3ff02d28f2a8b4b6bc914b3e09a5fe7ed722eb58401513c8478275f",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 10182,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "0e38b661edc76881b3bade6849130680237ef157",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/check_seed_disjointness.py",
+      "sha256": "d6fc86fec6e861f9bfa8d4c95fcc7d5452d191c1d1061c5a6bbc431aedc70a2c",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 1211,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "8a8da5f7630d7a48a2f4e485046809b15624a532",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/d427_data.py",
+      "sha256": "7a2870e76037aa91527ac35bfe31e0189fe188bd63427aa3e586b094b9bd81a1",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 45704,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "5726e3ccf53124f488b86c1b6b11d3d6aabb6ffd",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/d427_engine.py",
+      "sha256": "fd62ed4c94869b3327f21188a1958ec836ba43a5cea2fc6c5596518674ca4431",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 106150,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "3a46a390c1cea3f03cc5ebf31df94db0a38552eb",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/d427_tasks.py",
+      "sha256": "f3a2c252293767c98030e56de12b992f3f6c84b7870480278e9189a80d2c984b",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 42805,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "bd8e8506db1a38e07ec47b39b6d6f5986b521b69",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/generate_report.py",
+      "sha256": "56bdbab2c11801310b0d718a1d715153dc3f3556d682222ce76e48355da957af",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 413886,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "d889b702bcfcadc98fdc65869bde3d4134df3d9f",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/results_d427.json",
+      "sha256": "77b9c072d889a6f7413a7df5cb69d6695df343db314416be93d90b49440ba48d",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 12780,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "b95bdf86dfef5f801065a1aaebff5354f3010ece",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/reviews/fable_r1_diagnostics.json",
+      "sha256": "b9a3949f999bfe0070acc1fa60dd7800978951f65c3aae4b8a702962a77b051d",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 12942,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "4eb2d09ce9e9a53a850e60432f5cdc7172a74320",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/reviews/fable_r1_review.md",
+      "sha256": "835e80e7ef08df1977342c9528a3c170d418a4dbb77849198d79eaf939ecb0be",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 28109,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "319cfb91a9ca121b73f6f974c49f64281846edb0",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/organism/studies/d427_organ4b_fiber_bundle_lm/run_d427.py",
+      "sha256": "3788942aad89dac067609375854326b2ea40c19e29766c33a7c6bce290f61109",
       "tracked_at_head": true
     },
     {
