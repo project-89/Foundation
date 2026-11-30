@@ -1,0 +1,139 @@
+{
+  "study_id": "d426_stage7b_directional_chiral_obs",
+  "read_only_guarantee": "Zero locked files modified; PREREG_LOCK.json 10/10 bit-exact intact.",
+  "timeline_and_provenance": {
+    "pre_fresh_git_commit": "07c1bcb8e4aaac04b14cca4a60739680026f8765 2026-11-29T20:11:30-07:00 d426: pre-fresh preregistration lock for Stage 7B directional novelty & contact-gated chiral study",
+    "prereg_lock_timestamp_utc": "2026-11-30T03:11:19Z",
+    "results_d426_timestamp_utc": "2026-11-30T03:16:22Z",
+    "results_d426_duration_s": 255.16,
+    "results_d426_workers": 3,
+    "py_pyo_parity_timestamp_utc": "2026-11-30T03:17:11Z",
+    "timeline_reconciled": true
+  },
+  "s7b4_open_arena_intact_vs_sym_paired": {
+    "n_seeds": 20,
+    "expected_direction": "positive",
+    "direction_matched": true,
+    "mean_diff": 0.429869,
+    "sd_diff_ddof1": 3.504695,
+    "student_t_ci95_low": -1.210379,
+    "student_t_ci95_high": 2.070117,
+    "bootstrap_ci95_low": -1.081976,
+    "bootstrap_ci95_high": 1.922551,
+    "median_diff": 0.120714,
+    "min_diff": -5.966905,
+    "max_diff": 5.97,
+    "wins": 12,
+    "ties": 1,
+    "losses": 7,
+    "wilcoxon_n_nz": 19,
+    "wilcoxon_num": 283754,
+    "wilcoxon_den": 524288,
+    "exact_wilcoxon_p_exact": 0.5412178039550781,
+    "exact_wilcoxon_p_two_sided": 0.5412178,
+    "exact_sign_p_two_sided": 0.35928345,
+    "exact_sign_flip_perm_p_two_sided": 0.59449387,
+    "loo_min_mean": 0.138283,
+    "loo_max_mean": 0.766541,
+    "loo_all_same_direction": true
+  },
+  "s4_bh_fdr_sensitivity": {
+    "preregistered_m6_bh_q": 0.0461883544921875,
+    "non_redundant_m3_bh": {
+      "S5": {
+        "raw_p": 0.001007080078125,
+        "bh_q": 0.003021240234375,
+        "significant_at_0_05": true
+      },
+      "S4": {
+        "raw_p": 0.03849029541015625,
+        "bh_q": 0.057735443115234375,
+        "significant_at_0_05": false
+      },
+      "S3": {
+        "raw_p": 0.7982521057128906,
+        "bh_q": 0.7982521057128906,
+        "significant_at_0_05": false
+      }
+    },
+    "s4_clears_m6": true,
+    "s4_clears_m3": false
+  },
+  "s7b3_corridor_contact_gating_diagnostic": {
+    "seeds_probed": [
+      42611,
+      42612,
+      42613,
+      42614,
+      42615
+    ],
+    "total_act_ticks": 540,
+    "in_wall_contact_ticks": 393,
+    "open_blend_eligible_ticks": 147,
+    "contact_fraction": 0.7278,
+    "open_blend_fraction": 0.2722,
+    "nonzero_grad_in_open_ticks": 140,
+    "nonzero_grad_in_contact_blocked_ticks": 388,
+    "mean_grad_mag_open": 0.3523,
+    "mean_grad_mag_contact_blocked": 0.2218,
+    "fable_corridor_gating_confirmed": true
+  },
+  "s7b2_snr_vs_hill_gate_decomposition": {
+    "seeds_probed": [
+      42611,
+      42612,
+      42613,
+      42614,
+      42615
+    ],
+    "phase2_ticks_with_active_wseq": 67,
+    "snr_only_gt_030": 0,
+    "hill_only_gt_030": 22,
+    "both_snr_and_hill_gt_030": 10,
+    "neither_gt_030": 35
+  },
+  "per_tick_thermo_ledger_probe_seed42611": {
+    "intact_alpha018": {
+      "ticks_run": 200,
+      "n_carved_end": 3,
+      "min_per_tick_margin_nats": 0.7529,
+      "min_margin_tick": 0,
+      "negative_margin_ticks": 0,
+      "end_margin_nats": 3.2897
+    },
+    "unfiltered_alpha100": {
+      "ticks_run": 200,
+      "n_carved_end": 6,
+      "min_per_tick_margin_nats": -0.94917,
+      "min_margin_tick": 14,
+      "negative_margin_ticks": 50,
+      "end_margin_nats": 1.42369
+    }
+  },
+  "code_hygiene_confirmations": {
+    "persisted_arrays_actual_count": 17,
+    "persisted_arrays_keys": [
+      "floor_sigs",
+      "gx",
+      "gy",
+      "gamma_portal",
+      "M_bank",
+      "mem_res",
+      "food_conf",
+      "food_surp",
+      "exposure",
+      "I_field",
+      "W_seq",
+      "C_grid_lm",
+      "C_hd_lm",
+      "body_C",
+      "S_sm",
+      "P_sm",
+      "c_modes"
+    ],
+    "report_prose_count_typo": "REPORT.md says 16 arrays; actual _persisted_arrays_dict holds 17 (including I_field)",
+    "I_field_dead_code_confirmed": true,
+    "s7b5_scent_range_override_symmetric_both_arms": true,
+    "s7b5_scent_range_override_value": 0.35
+  }
+}
