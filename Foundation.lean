@@ -442,4 +442,5 @@ import Foundation.Rung0_Substrate.ChiralStrategyAndGaugeComposition
 import Foundation.Rung0_Substrate.FoldCoreGaugeCapitalBridge
 import Foundation.Rung0_Substrate.FiberBundleCurvatureAndScaling
 import Foundation.Rung0_Substrate.NonAbelianGaugeFoldAndChannelCompetition
+import Foundation.Rung0_Substrate.MetricCompatibilityAndShrinkage
 import Foundation.FrozenRootFlags
