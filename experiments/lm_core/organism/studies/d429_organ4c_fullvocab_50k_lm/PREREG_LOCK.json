@@ -1,0 +1,354 @@
+{
+  "study_id": "d429_organ4c_fullvocab_50k_lm",
+  "schema_version": "d429_organ4c_prereg_v1",
+  "locked_at_utc": "2026-11-30T10:25:10Z",
+  "sys_flags_optimize": 0,
+  "fresh_files_present_at_lock": [],
+  "libraries": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "dev_seeds": [
+    42901,
+    42902,
+    42903,
+    42904,
+    42905,
+    42906
+  ],
+  "fresh_seeds": [
+    42911,
+    42912,
+    42913,
+    42914,
+    42915,
+    42916,
+    42917,
+    42918,
+    42919,
+    42920,
+    42921,
+    42922,
+    42923,
+    42924,
+    42925,
+    42926,
+    42927,
+    42928,
+    42929,
+    42930
+  ],
+  "n_fresh_seeds": 20,
+  "dp_wilcoxon_unit_check": {
+    "verified": true,
+    "n_nz": 9,
+    "num": 74,
+    "den": 512,
+    "p": 0.14453125
+  },
+  "pillar_invariants_check": {
+    "passed": true,
+    "max_orth_err": 6.991e-15,
+    "lifted_abelian_orth_err": 2.217e-15,
+    "nonabelian_commutator_fro": 5.81131,
+    "lifted_abelian_commutator_fro": 8.316e-16,
+    "sparse_cc_monotone_legal": true,
+    "scc_anchor_drift": 0.0,
+    "scc_inter_query_drift": 0.0,
+    "whitened_inter_query_drift": 0.0,
+    "whitened_mdl_err": 1.066e-14,
+    "fiber_bundle_orth_split_err": 5.203e-15,
+    "fiber_bundle_base_spec_norm": 0.656186,
+    "fiber_bundle_fiber_orth_err": 4.203e-15
+  },
+  "external_frozen_datasets_provenance": {
+    "wikitext2_prelock_provenance": {
+      "corpus": "wikitext-2-raw-v1",
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3",
+      "sha256": {
+        "train": "57947bc7b58df4b19662c0609cc30651bc84328dab5fd588860b752072911789",
+        "validation": "8e136ab7130c5fca602eb406ce2557967a974d901b53c4f2992f87b873e0fe5b",
+        "test": "2b8a3efac7b468cbe6432edba5f55c21e435d93873acc6727431f08d5ed328ea"
+      },
+      "min_count": 2,
+      "vocab_size_words": 38429,
+      "vocab_size_total_with_unk": 38430,
+      "n_train_raw_types": 63867,
+      "n_train_hapax_mapped_to_unk": 25438,
+      "test_parsed_at_load": false,
+      "n_articles": {
+        "train": 616,
+        "validation": 60
+      },
+      "n_tokens": {
+        "train": 1965137,
+        "validation": 205308
+      },
+      "in_vocab_coverage": {
+        "train": 0.987056,
+        "validation": 0.959709
+      },
+      "val_chunk_token_counts": [
+        6703,
+        10787,
+        10285,
+        10588,
+        10355,
+        7298,
+        12825,
+        10285,
+        9972,
+        8194,
+        12056,
+        11173,
+        11136,
+        12208,
+        1531,
+        18204,
+        10949,
+        8091,
+        12418,
+        10250
+      ],
+      "test_chunk_token_counts": null
+    },
+    "wikidata_provenance": {
+      "v4_dataset_sha256": "409ad1223c8b87cb2b2fc7be76f15f8ad1d74f48f9d7ed1a3c038eebcf43da9e",
+      "v4_manifolds_npz_sha256": "ee0a543f4fea76aeec8d16d0573b1a68790dddb79d41ea12e0e24a0e19eb8030",
+      "wikidata_raw_sha256": "33647f42fe53fbafce05d6de15b7273d89803251bda321843d9776d7ff938e74",
+      "v4_fresh_wikidata_raw_sha256": "a8a35621b41968cd3e9b9eb5ad4bf4478e53c3c693ac4a94f997e530e44e618f",
+      "n_unique_wikidata_entities": 3106,
+      "v4_split_counts": {
+        "train": 785,
+        "val": 213,
+        "test": 347,
+        "fresh_test": 1761
+      },
+      "internal_relation_edges": {
+        "P27": 968,
+        "P17": 397,
+        "P495": 216,
+        "P131": 114,
+        "P47": 618,
+        "P463": 203,
+        "P530": 1178,
+        "P150": 75,
+        "P112": 37
+      }
+    }
+  },
+  "hyperparams": {
+    "d429_cfg": {
+      "wt2_min_count": 2,
+      "wt2_dim_total": 128,
+      "wt2_cc_steps": 35,
+      "wt2_cc_inner_steps": 2,
+      "wt2_sif_a": 0.001,
+      "fv1_rho_long": 0.88,
+      "fv1_gamma_prev1": 0.55,
+      "fv1_gamma_long": 0.45,
+      "fv1_alpha_u": 0.62,
+      "fv1_alpha_c": 0.38,
+      "fv2_k_ops": 512,
+      "fv2_n_sector_bits": 2,
+      "fv2_lam_glob": 25.0,
+      "fv2_lam_stat": 35.0,
+      "fv2_lam_curv": 55.0,
+      "fv2_min_count_stat": 40,
+      "fv2_min_count_curv": 60,
+      "fv1_beta_cont": 7.0,
+      "fv1_sm_eps0": 0.02,
+      "fv1_gate_w_lo": 0.16,
+      "fv1_gate_w_hi": 0.12,
+      "fv1_gate_k_nov": 2.0,
+      "fv1_gate_k_ctx": 25.0,
+      "fv1_fixed_blend_w": 0.22,
+      "fv1_static_val_blend_w": 0.2,
+      "fv3_n_role_bits": 3,
+      "fv3_dip_pct": 30.0,
+      "fv3_sal_pct": 68.0,
+      "fv3_close_pct": 35.0,
+      "fv3_min_span": 5,
+      "fv3_max_span": 22,
+      "fv3_bridge_thresh": 0.3,
+      "fv3_gs_spans": 4000,
+      "fv3_gs_sweeps": 2,
+      "fv3_rho_flat": 0.65,
+      "fv3_buf_decay": 0.94,
+      "fv3_w_rsuper": 0.85,
+      "fv3_w_zsuper": 0.15,
+      "fv3_lr_min_dist": 5,
+      "fv3_lr_max_dist": 30,
+      "fv3_lr_pmi_thresh": 3.5,
+      "fv4_n_cats": 8,
+      "fv4_syns_per_cat": 4,
+      "fv4_dim_cat": 4,
+      "fv4_dim_total": 16,
+      "fv4_n_verbs": 4,
+      "fv4_sem_var_frac": 0.25,
+      "fv4_base_lam": 0.5,
+      "fv4_kappa_max": 0.95,
+      "fv4_n_cal_d0": 240,
+      "fv4_n_cal_rc": 320,
+      "fv4_n_test_pairs": 100,
+      "fv4_matched_sweeps": 35,
+      "fv5_dim": 64,
+      "fv5_dim_base": 48,
+      "fv5_lam_base": 2.0,
+      "fv5_kappa_max": 0.95,
+      "fv5_lam_fiber": 2.0,
+      "fv5_gamma_fiber": 0.2,
+      "fv5_n_swap_pairs": 400,
+      "fv6_n_oov_words": 64,
+      "fv6_ctx_window": 4,
+      "fv6_eps0": 0.005,
+      "fv6_scc_query_steps": 8,
+      "fv6_nematic_steps": 8,
+      "fv6_nematic_scale": 0.03
+    }
+  },
+  "primary_family_holm_m6": {
+    "alpha": 0.05,
+    "fv1_fv2_fv3_fv4_fv6_test": "exact_two_sided_2pow20_dp_wilcoxon_signed_rank_unrounded_to_holm",
+    "fv5_primary_test": "zero_dev_overlap_fresh_test_only_nadeau_bengio_paired_t_frac_0_50_to_holm_AND_canonical_fresh_test_exact_mcnemar_lt_0_05_plus_entity_boot_ci95_gt_0",
+    "contrasts": [
+      {
+        "name": "FV1_FullVocab_HybridCurvedGauge_vs_TrueInterpKN3",
+        "rung": "FV1",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "FV2_CurvedGauge_Rws_vs_StaticRw_Standalone",
+        "rung": "FV2",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "FV3_UnsupervisedNPD_RSuper_vs_BestControl",
+        "rung": "FV3",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "FV4_JointBaseFiber_vs_BestSingleFactorControl",
+        "rung": "FV4",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "FV5_Wikidata_ZeroDevOverlap_FiberBundle_vs_RigidProcrustes",
+        "rung": "FV5",
+        "direction": "positive",
+        "p_method": "nadeau_bengio"
+      },
+      {
+        "name": "FV6_FullVocab_WhitenedOnlineInsert_vs_NaiveSpawn",
+        "rung": "FV6",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      }
+    ]
+  },
+  "deterministic_algebraic_gates": {
+    "zero_bare_asserts_all_executed_files": 0,
+    "pure_physics_ast_clean_all_executed_files": true,
+    "full_vocab_size_ge": 33000,
+    "all_coherence_capital_monotone": true,
+    "fv1_max_prob_norm_err_lt": 1e-09,
+    "max_orth_err_all_lt": 1e-12,
+    "fv2_mean_word_curvature_fro_gt": 0.05,
+    "fv3_n_r_super_applied_total_gt": 0,
+    "fv4_dof_exact_match": true,
+    "fv4_comm_max_commutator_fro_lt": 1e-12,
+    "fv4_fb_min_of_max_commutator_fro_gt": 1.0,
+    "fv4_max_base_spec_norm_le": 0.9500001,
+    "fv5_orth_split_err_lt": 1e-12,
+    "fv5_max_base_spec_norm_le": 0.9500001,
+    "fv6_anchor_drift_exact": 0.0,
+    "fv6_inter_query_drift_exact": 0.0,
+    "fv6_mdl_telescoping_err_lt": 1e-12,
+    "fv6_lyapunov_violations_total": 0,
+    "py_vs_pyo_bit_exact": true
+  },
+  "runtime_performance_targets": {
+    "fv6_whitened_median_insert_ms_lt": 1.0,
+    "fv6_direct_scc_amortized_ms_lt": 1.0
+  },
+  "locked_code_sha256": {
+    "__init__.py": "e255af0cc3b746995b6458a43f3e81071ea59431b1d39376f5a884834164d0be",
+    "d429_data.py": "e8ae91ed2cddbd018320ffd81927a4fbf4f6a7b5b698f8f251c5f3253806f8e8",
+    "d429_engine.py": "1a0e22649adad46959e3efe8068bda82bb88d10ded8faefa000a6559ee7e4ed9",
+    "d429_tasks.py": "133a7906703ee6d663bfd569918712fb868a7e33fe667099db751fd6f0a9067a",
+    "check_seed_disjointness.py": "295436d94329098be6975960351a1624fe27af1ae1b0d2349f98b8928b4670df",
+    "run_d429.py": "bf4fe47843726c35b90d71b976962314ad666c7120d2840c5935bc324cfc5942",
+    "generate_report.py": "1a23e47ba32bcbe5780a98c69ee2ac6c42603f177c82dcfbe4731876becf2c8a"
+  },
+  "locked_external_code_sha256": {
+    "d425_data.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wt-d429-organ4c-fullvocab/experiments/lm_core/organism/studies/d425_organ4_procrustes_gauge_npd/d425_data.py",
+      "sha256": "bda1daaec5089ee7caa82a335cae87e0fd58c1f2bf601bfc20b8881baa807246"
+    },
+    "platonic_zero_nn/causal_nematic.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/platonic-manifolds/zero_nn/causal_nematic.py",
+      "sha256": "e5225c40fe78517ddc130e758d5209758d430361e3585c3534ed3703cdbbdc74"
+    },
+    "platonic_zero_nn/nematic_lohe.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/platonic-manifolds/zero_nn/nematic_lohe.py",
+      "sha256": "db7ff75e93f7dda13a0dedc8ea756f2c55fcca975e337def8f721bab9595762c"
+    },
+    "platonic_zero_nn/procrustes_gauge.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/platonic-manifolds/zero_nn/procrustes_gauge.py",
+      "sha256": "b1b07f4faa83782a84e5a577733be459d77df3d56e7faa29a757b692d8646640"
+    },
+    "platonic_zero_nn/sparse_coherence_capital.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/platonic-manifolds/zero_nn/sparse_coherence_capital.py",
+      "sha256": "210aae626f055710faef41086f0aacd176008e7de9debf9468c6d740cc224179"
+    }
+  },
+  "locked_frozen_datasets_sha256": {
+    "wikidata_v4/v4_fresh_value_labels.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/v4_fresh_value_labels.json",
+      "sha256": "038a14c0ef8fab190ea367d3c28ebab8ebbd898e33680d387bb22c726303ace6"
+    },
+    "wikidata_v4/v4_fresh_wikidata_raw.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/v4_fresh_wikidata_raw.json",
+      "sha256": "a8a35621b41968cd3e9b9eb5ad4bf4478e53c3c693ac4a94f997e530e44e618f"
+    },
+    "wikidata_v4/v4_unified_dataset.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/v4_unified_dataset.json",
+      "sha256": "409ad1223c8b87cb2b2fc7be76f15f8ad1d74f48f9d7ed1a3c038eebcf43da9e"
+    },
+    "wikidata_v4/wikidata_raw.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/wikidata_raw.json",
+      "sha256": "33647f42fe53fbafce05d6de15b7273d89803251bda321843d9776d7ff938e74"
+    },
+    "wikidata_v4/wikidata_value_labels.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/wikidata_value_labels.json",
+      "sha256": "2eaad26903603808a66a3526ba88f86e84b98d41968a901d024582f80aefde6c"
+    },
+    "wikidata_v4/zero_nn_manifolds_v4_frozen.npz": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/zero_nn_manifolds_v4_frozen.npz",
+      "sha256": "ee0a543f4fea76aeec8d16d0573b1a68790dddb79d41ea12e0e24a0e19eb8030"
+    },
+    "wikitext2/wikitext-test.arrow": {
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-test.arrow",
+      "sha256": "2b8a3efac7b468cbe6432edba5f55c21e435d93873acc6727431f08d5ed328ea"
+    },
+    "wikitext2/wikitext-train.arrow": {
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-train.arrow",
+      "sha256": "57947bc7b58df4b19662c0609cc30651bc84328dab5fd588860b752072911789"
+    },
+    "wikitext2/wikitext-validation.arrow": {
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-validation.arrow",
+      "sha256": "8e136ab7130c5fca602eb406ce2557967a974d901b53c4f2992f87b873e0fe5b"
+    }
+  },
+  "locked_dev_artifacts_sha256": {
+    "artifacts/results_dev.json": "f67d3ab462fa071f0299930f04e93a328a0fbb13f593e2518006c368275c6431",
+    "artifacts/seed_disjointness.json": "cafa5da9bc99e8d2753f1d0dde46e481f124c9880e2567edfc0648501ddc8e2b",
+    "artifacts/py_pyo_parity_dev.json": "e9b3d2bb2791f2ed072fde500717012c195cfca093e168348056fb3b4a5bbb32"
+  }
+}
