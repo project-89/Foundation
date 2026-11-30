@@ -1,0 +1,62 @@
+{
+  "timestamp_utc": "2026-11-30T10:25:09Z",
+  "scan_root": "/Users/parzival/workspace/oneirocom/project89/wt-d429-organ4c-fullvocab",
+  "dev_seeds": [
+    42901,
+    42902,
+    42903,
+    42904,
+    42905,
+    42906
+  ],
+  "fresh_seeds": [
+    42911,
+    42912,
+    42913,
+    42914,
+    42915,
+    42916,
+    42917,
+    42918,
+    42919,
+    42920,
+    42921,
+    42922,
+    42923,
+    42924,
+    42925,
+    42926,
+    42927,
+    42928,
+    42929,
+    42930
+  ],
+  "self_disjoint": true,
+  "n_external_json_scanned": 17982,
+  "n_external_py_scanned": 2086,
+  "external_json_overlaps": [],
+  "external_py_overlaps": [],
+  "internal_dev_json_hits": [],
+  "bare_assert_files": [],
+  "pure_physics_ast_audit": {
+    "files_scanned": [
+      "d429/__init__.py",
+      "d429/check_seed_disjointness.py",
+      "d429/d429_data.py",
+      "d429/d429_engine.py",
+      "d429/d429_tasks.py",
+      "d429/generate_report.py",
+      "d429/run_d429.py",
+      "external/d425_data.py",
+      "external/platonic_zero_nn/causal_nematic.py",
+      "external/platonic_zero_nn/nematic_lohe.py",
+      "external/platonic_zero_nn/procrustes_gauge.py",
+      "external/platonic_zero_nn/sparse_coherence_capital.py"
+    ],
+    "n_files_scanned": 12,
+    "violations": [],
+    "bare_assert_files": [],
+    "clean": true
+  },
+  "clean": true
+}
