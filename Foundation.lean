@@ -438,4 +438,5 @@ import Foundation.Rung0_Substrate.HermitianLandmarkPhaseLock
 import Foundation.Rung0_Substrate.CausalSubgoalAndTimeCells
 import Foundation.Rung0_Substrate.CausalSequenceChaining
 import Foundation.Rung0_Substrate.EmbodiedCoherenceCapital
+import Foundation.Rung0_Substrate.ChiralStrategyAndGaugeComposition
 import Foundation.FrozenRootFlags
