@@ -1,0 +1,58 @@
+{
+  "timestamp_utc": "2026-11-30T10:50:27Z",
+  "scan_root": "/Users/parzival/workspace/oneirocom/project89/wt-d428-grand-labyrinth",
+  "dev_seeds": [
+    42801,
+    42802,
+    42803,
+    42804,
+    42805,
+    42806
+  ],
+  "fresh_seeds": [
+    42811,
+    42812,
+    42813,
+    42814,
+    42815,
+    42816,
+    42817,
+    42818,
+    42819,
+    42820,
+    42821,
+    42822,
+    42823,
+    42824,
+    42825,
+    42826,
+    42827,
+    42828,
+    42829,
+    42830
+  ],
+  "self_disjoint": true,
+  "n_external_json_scanned": 17982,
+  "n_external_py_scanned": 2086,
+  "external_json_overlaps": [],
+  "external_py_overlaps": [],
+  "internal_dev_json_hits": [],
+  "bare_assert_files": [],
+  "pure_physics_ast_audit": {
+    "files_scanned": [
+      "__init__.py",
+      "check_seed_disjointness.py",
+      "d426_stress_diagnostic.py",
+      "d428_engine.py",
+      "d428_tasks.py",
+      "d428_world.py",
+      "generate_report.py",
+      "run_d428.py"
+    ],
+    "violations": [],
+    "engine_semantic_hits": {},
+    "unused_config_fields": {},
+    "clean": true
+  },
+  "clean": true
+}

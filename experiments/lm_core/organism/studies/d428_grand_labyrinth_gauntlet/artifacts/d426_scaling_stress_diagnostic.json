@@ -1,0 +1,906 @@
+{
+  "diagnostic": "step_1a_unmodified_d426_scaling_stress",
+  "d426_baseline_grid_n": 56,
+  "d426_baseline_map_half_extent": 1.68,
+  "d426_baseline_wave_kappa0": 0.028,
+  "d426_baseline_chiral_contact_gate_dist": 0.138,
+  "duration_s": 34.552,
+  "scenarios": [
+    {
+      "scenario": "rand_7x7_braided",
+      "n_cells": 7,
+      "half": 0.77,
+      "cell_w": 0.22,
+      "d426_grid_n": 56,
+      "d426_atlas_dx": 0.06,
+      "max_steps_per_life": 700,
+      "n_lives": 2,
+      "n_seeds": 5,
+      "summary": {
+        "mean_interior_walls": 34.0,
+        "overall_completion_rate": 1.0,
+        "life2_completion_rate": 1.0,
+        "mean_life2_steps": 194.4,
+        "mean_slam_err": 0.08795,
+        "max_slam_err": 0.30135,
+        "total_out_of_atlas_ticks": 0,
+        "mean_in_wall_contact_muted_pct": 95.6,
+        "mean_doorway_pinched_rate": 0.0454,
+        "mean_doorway_lt3_open_rate": 0.6713,
+        "mean_open_cells_per_doorway": 2.245,
+        "psi_washed_out_seeds": 1,
+        "median_psi_start_over_goal": 6.35e-10,
+        "total_wall_crossings": 0
+      },
+      "per_seed": [
+        {
+          "seed": 9101,
+          "interior_walls": 34,
+          "cell_w": 0.22,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.667,
+          "life_completions": [
+            true,
+            true
+          ],
+          "life_steps": [
+            626,
+            81
+          ],
+          "completion_rate": 1.0,
+          "life2_completed": true,
+          "life2_steps": 81,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.1449,
+          "slam_err_max": 0.30135,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 584,
+          "in_wall_contact_muted_ticks": 568,
+          "in_wall_contact_muted_pct": 97.26,
+          "muted_nonzero_grad_pct": 75.53,
+          "psi_start_over_goal": 4.999e-09,
+          "psi_grad_start_mag": 0.480478,
+          "psi_washed_out_at_start": false,
+          "doorway_pinching": {
+            "total_open_edges": 50,
+            "explored_doorways": 50,
+            "pinched_zero_open_count": 8,
+            "pinched_rate": 0.16,
+            "lt3_open_cells_count": 37,
+            "lt3_open_cells_rate": 0.74,
+            "mean_open_cells_per_doorway": 1.92,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9102,
+          "interior_walls": 34,
+          "cell_w": 0.22,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.667,
+          "life_completions": [
+            true,
+            true
+          ],
+          "life_steps": [
+            91,
+            151
+          ],
+          "completion_rate": 1.0,
+          "life2_completed": true,
+          "life2_steps": 151,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.08458,
+          "slam_err_max": 0.19318,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 186,
+          "in_wall_contact_muted_ticks": 178,
+          "in_wall_contact_muted_pct": 95.7,
+          "muted_nonzero_grad_pct": 71.91,
+          "psi_start_over_goal": 6.35e-10,
+          "psi_grad_start_mag": 0.774153,
+          "psi_washed_out_at_start": false,
+          "doorway_pinching": {
+            "total_open_edges": 50,
+            "explored_doorways": 45,
+            "pinched_zero_open_count": 1,
+            "pinched_rate": 0.0222,
+            "lt3_open_cells_count": 30,
+            "lt3_open_cells_rate": 0.6667,
+            "mean_open_cells_per_doorway": 2.378,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9103,
+          "interior_walls": 34,
+          "cell_w": 0.22,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.667,
+          "life_completions": [
+            true,
+            true
+          ],
+          "life_steps": [
+            112,
+            56
+          ],
+          "completion_rate": 1.0,
+          "life2_completed": true,
+          "life2_steps": 56,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.07335,
+          "slam_err_max": 0.18141,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 125,
+          "in_wall_contact_muted_ticks": 121,
+          "in_wall_contact_muted_pct": 96.8,
+          "muted_nonzero_grad_pct": 69.42,
+          "psi_start_over_goal": 2.132e-08,
+          "psi_grad_start_mag": 0.280499,
+          "psi_washed_out_at_start": false,
+          "doorway_pinching": {
+            "total_open_edges": 50,
+            "explored_doorways": 40,
+            "pinched_zero_open_count": 1,
+            "pinched_rate": 0.025,
+            "lt3_open_cells_count": 22,
+            "lt3_open_cells_rate": 0.55,
+            "mean_open_cells_per_doorway": 2.525,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9104,
+          "interior_walls": 34,
+          "cell_w": 0.22,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.667,
+          "life_completions": [
+            true,
+            true
+          ],
+          "life_steps": [
+            110,
+            335
+          ],
+          "completion_rate": 1.0,
+          "life2_completed": true,
+          "life2_steps": 335,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.07209,
+          "slam_err_max": 0.22814,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 357,
+          "in_wall_contact_muted_ticks": 340,
+          "in_wall_contact_muted_pct": 95.24,
+          "muted_nonzero_grad_pct": 86.76,
+          "psi_start_over_goal": 4.09e-10,
+          "psi_grad_start_mag": 0.605941,
+          "psi_washed_out_at_start": false,
+          "doorway_pinching": {
+            "total_open_edges": 50,
+            "explored_doorways": 50,
+            "pinched_zero_open_count": 1,
+            "pinched_rate": 0.02,
+            "lt3_open_cells_count": 34,
+            "lt3_open_cells_rate": 0.68,
+            "mean_open_cells_per_doorway": 2.22,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9105,
+          "interior_walls": 34,
+          "cell_w": 0.22,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.667,
+          "life_completions": [
+            true,
+            true
+          ],
+          "life_steps": [
+            286,
+            349
+          ],
+          "completion_rate": 1.0,
+          "life2_completed": true,
+          "life2_steps": 349,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.06484,
+          "slam_err_max": 0.14552,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 557,
+          "in_wall_contact_muted_ticks": 518,
+          "in_wall_contact_muted_pct": 93.0,
+          "muted_nonzero_grad_pct": 68.15,
+          "psi_start_over_goal": 1.268e-13,
+          "psi_grad_start_mag": 0.340382,
+          "psi_washed_out_at_start": true,
+          "doorway_pinching": {
+            "total_open_edges": 50,
+            "explored_doorways": 50,
+            "pinched_zero_open_count": 0,
+            "pinched_rate": 0.0,
+            "lt3_open_cells_count": 36,
+            "lt3_open_cells_rate": 0.72,
+            "mean_open_cells_per_doorway": 2.18,
+            "min_open_cells_per_doorway": 1
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "rand_8x8_braided",
+      "n_cells": 8,
+      "half": 0.8,
+      "cell_w": 0.2,
+      "d426_grid_n": 56,
+      "d426_atlas_dx": 0.06,
+      "max_steps_per_life": 850,
+      "n_lives": 2,
+      "n_seeds": 5,
+      "summary": {
+        "mean_interior_walls": 48.0,
+        "overall_completion_rate": 0.3,
+        "life2_completion_rate": 0.4,
+        "mean_life2_steps": 684.0,
+        "mean_slam_err": 0.49103,
+        "max_slam_err": 3.62969,
+        "total_out_of_atlas_ticks": 0,
+        "mean_in_wall_contact_muted_pct": 97.96,
+        "mean_doorway_pinched_rate": 0.19,
+        "mean_doorway_lt3_open_rate": 0.6927,
+        "mean_open_cells_per_doorway": 1.845,
+        "psi_washed_out_seeds": 3,
+        "median_psi_start_over_goal": 4.703e-16,
+        "total_wall_crossings": 0
+      },
+      "per_seed": [
+        {
+          "seed": 9101,
+          "interior_walls": 48,
+          "cell_w": 0.2,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.333,
+          "life_completions": [
+            false,
+            false
+          ],
+          "life_steps": [
+            850,
+            850
+          ],
+          "completion_rate": 0.0,
+          "life2_completed": false,
+          "life2_steps": 850,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.26557,
+          "slam_err_max": 0.86644,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1407,
+          "in_wall_contact_muted_ticks": 1389,
+          "in_wall_contact_muted_pct": 98.72,
+          "muted_nonzero_grad_pct": 73.36,
+          "psi_start_over_goal": 2.782e-18,
+          "psi_grad_start_mag": 3.7e-05,
+          "psi_washed_out_at_start": true,
+          "doorway_pinching": {
+            "total_open_edges": 64,
+            "explored_doorways": 57,
+            "pinched_zero_open_count": 14,
+            "pinched_rate": 0.2456,
+            "lt3_open_cells_count": 44,
+            "lt3_open_cells_rate": 0.7719,
+            "mean_open_cells_per_doorway": 1.579,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9102,
+          "interior_walls": 48,
+          "cell_w": 0.2,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.333,
+          "life_completions": [
+            false,
+            false
+          ],
+          "life_steps": [
+            850,
+            850
+          ],
+          "completion_rate": 0.0,
+          "life2_completed": false,
+          "life2_steps": 850,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.61196,
+          "slam_err_max": 2.62924,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1241,
+          "in_wall_contact_muted_ticks": 1216,
+          "in_wall_contact_muted_pct": 97.99,
+          "muted_nonzero_grad_pct": 67.93,
+          "psi_start_over_goal": 2.626e-26,
+          "psi_grad_start_mag": 1e-06,
+          "psi_washed_out_at_start": true,
+          "doorway_pinching": {
+            "total_open_edges": 64,
+            "explored_doorways": 64,
+            "pinched_zero_open_count": 26,
+            "pinched_rate": 0.4062,
+            "lt3_open_cells_count": 56,
+            "lt3_open_cells_rate": 0.875,
+            "mean_open_cells_per_doorway": 1.047,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9103,
+          "interior_walls": 48,
+          "cell_w": 0.2,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.333,
+          "life_completions": [
+            true,
+            true
+          ],
+          "life_steps": [
+            841,
+            126
+          ],
+          "completion_rate": 1.0,
+          "life2_completed": true,
+          "life2_steps": 126,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.09906,
+          "slam_err_max": 0.22656,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 873,
+          "in_wall_contact_muted_ticks": 855,
+          "in_wall_contact_muted_pct": 97.94,
+          "muted_nonzero_grad_pct": 60.35,
+          "psi_start_over_goal": 1.232e-07,
+          "psi_grad_start_mag": 0.621357,
+          "psi_washed_out_at_start": false,
+          "doorway_pinching": {
+            "total_open_edges": 64,
+            "explored_doorways": 60,
+            "pinched_zero_open_count": 2,
+            "pinched_rate": 0.0333,
+            "lt3_open_cells_count": 34,
+            "lt3_open_cells_rate": 0.5667,
+            "mean_open_cells_per_doorway": 2.333,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9104,
+          "interior_walls": 48,
+          "cell_w": 0.2,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.333,
+          "life_completions": [
+            false,
+            true
+          ],
+          "life_steps": [
+            850,
+            744
+          ],
+          "completion_rate": 0.5,
+          "life2_completed": true,
+          "life2_steps": 744,
+          "wall_crossings": 0,
+          "slam_err_mean": 1.15977,
+          "slam_err_max": 3.62969,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1313,
+          "in_wall_contact_muted_ticks": 1286,
+          "in_wall_contact_muted_pct": 97.94,
+          "muted_nonzero_grad_pct": 79.86,
+          "psi_start_over_goal": 3.482e-08,
+          "psi_grad_start_mag": 0.478505,
+          "psi_washed_out_at_start": false,
+          "doorway_pinching": {
+            "total_open_edges": 64,
+            "explored_doorways": 29,
+            "pinched_zero_open_count": 4,
+            "pinched_rate": 0.1379,
+            "lt3_open_cells_count": 16,
+            "lt3_open_cells_rate": 0.5517,
+            "mean_open_cells_per_doorway": 2.379,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9105,
+          "interior_walls": 48,
+          "cell_w": 0.2,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.333,
+          "life_completions": [
+            false,
+            false
+          ],
+          "life_steps": [
+            850,
+            850
+          ],
+          "completion_rate": 0.0,
+          "life2_completed": false,
+          "life2_steps": 850,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.31878,
+          "slam_err_max": 1.21785,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1432,
+          "in_wall_contact_muted_ticks": 1392,
+          "in_wall_contact_muted_pct": 97.21,
+          "muted_nonzero_grad_pct": 68.61,
+          "psi_start_over_goal": 4.703e-16,
+          "psi_grad_start_mag": 0.005515,
+          "psi_washed_out_at_start": true,
+          "doorway_pinching": {
+            "total_open_edges": 64,
+            "explored_doorways": 63,
+            "pinched_zero_open_count": 8,
+            "pinched_rate": 0.127,
+            "lt3_open_cells_count": 44,
+            "lt3_open_cells_rate": 0.6984,
+            "mean_open_cells_per_doorway": 1.889,
+            "min_open_cells_per_doorway": 0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "rand_10x10_grand_braided",
+      "n_cells": 10,
+      "half": 0.85,
+      "cell_w": 0.17,
+      "d426_grid_n": 56,
+      "d426_atlas_dx": 0.06,
+      "max_steps_per_life": 1100,
+      "n_lives": 2,
+      "n_seeds": 5,
+      "summary": {
+        "mean_interior_walls": 78.0,
+        "overall_completion_rate": 0.1,
+        "life2_completion_rate": 0.2,
+        "mean_life2_steps": 1051.8,
+        "mean_slam_err": 0.91058,
+        "max_slam_err": 3.75722,
+        "total_out_of_atlas_ticks": 0,
+        "mean_in_wall_contact_muted_pct": 99.33,
+        "mean_doorway_pinched_rate": 0.2164,
+        "mean_doorway_lt3_open_rate": 0.6633,
+        "mean_open_cells_per_doorway": 1.747,
+        "psi_washed_out_seeds": 3,
+        "median_psi_start_over_goal": 1.027e-15,
+        "total_wall_crossings": 0
+      },
+      "per_seed": [
+        {
+          "seed": 9101,
+          "interior_walls": 78,
+          "cell_w": 0.17,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 2.833,
+          "life_completions": [
+            false,
+            false
+          ],
+          "life_steps": [
+            1100,
+            1100
+          ],
+          "completion_rate": 0.0,
+          "life2_completed": false,
+          "life2_steps": 1100,
+          "wall_crossings": 0,
+          "slam_err_mean": 1.83749,
+          "slam_err_max": 3.75722,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1835,
+          "in_wall_contact_muted_ticks": 1831,
+          "in_wall_contact_muted_pct": 99.78,
+          "muted_nonzero_grad_pct": 37.19,
+          "psi_start_over_goal": 1.027e-15,
+          "psi_grad_start_mag": 0.017521,
+          "psi_washed_out_at_start": true,
+          "doorway_pinching": {
+            "total_open_edges": 102,
+            "explored_doorways": 55,
+            "pinched_zero_open_count": 16,
+            "pinched_rate": 0.2909,
+            "lt3_open_cells_count": 35,
+            "lt3_open_cells_rate": 0.6364,
+            "mean_open_cells_per_doorway": 1.727,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9102,
+          "interior_walls": 78,
+          "cell_w": 0.17,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 2.833,
+          "life_completions": [
+            false,
+            false
+          ],
+          "life_steps": [
+            1100,
+            1100
+          ],
+          "completion_rate": 0.0,
+          "life2_completed": false,
+          "life2_steps": 1100,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.59217,
+          "slam_err_max": 1.8124,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1732,
+          "in_wall_contact_muted_ticks": 1714,
+          "in_wall_contact_muted_pct": 98.96,
+          "muted_nonzero_grad_pct": 89.73,
+          "psi_start_over_goal": 2.619e-20,
+          "psi_grad_start_mag": 0.000828,
+          "psi_washed_out_at_start": true,
+          "doorway_pinching": {
+            "total_open_edges": 102,
+            "explored_doorways": 72,
+            "pinched_zero_open_count": 18,
+            "pinched_rate": 0.25,
+            "lt3_open_cells_count": 45,
+            "lt3_open_cells_rate": 0.625,
+            "mean_open_cells_per_doorway": 1.778,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9103,
+          "interior_walls": 78,
+          "cell_w": 0.17,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 2.833,
+          "life_completions": [
+            false,
+            false
+          ],
+          "life_steps": [
+            1100,
+            1100
+          ],
+          "completion_rate": 0.0,
+          "life2_completed": false,
+          "life2_steps": 1100,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.53144,
+          "slam_err_max": 1.22709,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1701,
+          "in_wall_contact_muted_ticks": 1689,
+          "in_wall_contact_muted_pct": 99.29,
+          "muted_nonzero_grad_pct": 95.03,
+          "psi_start_over_goal": 7.094e-17,
+          "psi_grad_start_mag": 0.037688,
+          "psi_washed_out_at_start": true,
+          "doorway_pinching": {
+            "total_open_edges": 102,
+            "explored_doorways": 73,
+            "pinched_zero_open_count": 10,
+            "pinched_rate": 0.137,
+            "lt3_open_cells_count": 41,
+            "lt3_open_cells_rate": 0.5616,
+            "mean_open_cells_per_doorway": 2.096,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9104,
+          "interior_walls": 78,
+          "cell_w": 0.17,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 2.833,
+          "life_completions": [
+            false,
+            true
+          ],
+          "life_steps": [
+            1100,
+            859
+          ],
+          "completion_rate": 0.5,
+          "life2_completed": true,
+          "life2_steps": 859,
+          "wall_crossings": 0,
+          "slam_err_mean": 1.25699,
+          "slam_err_max": 3.42641,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1301,
+          "in_wall_contact_muted_ticks": 1291,
+          "in_wall_contact_muted_pct": 99.23,
+          "muted_nonzero_grad_pct": 70.26,
+          "psi_start_over_goal": 8.785e-11,
+          "psi_grad_start_mag": 0.572564,
+          "psi_washed_out_at_start": false,
+          "doorway_pinching": {
+            "total_open_edges": 102,
+            "explored_doorways": 74,
+            "pinched_zero_open_count": 19,
+            "pinched_rate": 0.2568,
+            "lt3_open_cells_count": 56,
+            "lt3_open_cells_rate": 0.7568,
+            "mean_open_cells_per_doorway": 1.5,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9105,
+          "interior_walls": 78,
+          "cell_w": 0.17,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 2.833,
+          "life_completions": [
+            false,
+            false
+          ],
+          "life_steps": [
+            1100,
+            1100
+          ],
+          "completion_rate": 0.0,
+          "life2_completed": false,
+          "life2_steps": 1100,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.33482,
+          "slam_err_max": 3.09244,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1621,
+          "in_wall_contact_muted_ticks": 1611,
+          "in_wall_contact_muted_pct": 99.38,
+          "muted_nonzero_grad_pct": 74.67,
+          "psi_start_over_goal": 2.117e-10,
+          "psi_grad_start_mag": 0.523976,
+          "psi_washed_out_at_start": false,
+          "doorway_pinching": {
+            "total_open_edges": 102,
+            "explored_doorways": 95,
+            "pinched_zero_open_count": 14,
+            "pinched_rate": 0.1474,
+            "lt3_open_cells_count": 70,
+            "lt3_open_cells_rate": 0.7368,
+            "mean_open_cells_per_doorway": 1.632,
+            "min_open_cells_per_doorway": 0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "rand_8x8_multidoor_causal_quest",
+      "n_cells": 8,
+      "half": 0.8,
+      "cell_w": 0.2,
+      "d426_grid_n": 56,
+      "d426_atlas_dx": 0.06,
+      "max_steps_per_life": 1000,
+      "n_lives": 2,
+      "n_seeds": 5,
+      "summary": {
+        "mean_interior_walls": 49.0,
+        "overall_completion_rate": 0.7,
+        "life2_completion_rate": 0.8,
+        "mean_life2_steps": 638.6,
+        "mean_slam_err": 0.30409,
+        "max_slam_err": 4.0128,
+        "total_out_of_atlas_ticks": 0,
+        "mean_in_wall_contact_muted_pct": 98.31,
+        "mean_doorway_pinched_rate": 0.1375,
+        "mean_doorway_lt3_open_rate": 0.6603,
+        "mean_open_cells_per_doorway": 2.093,
+        "psi_washed_out_seeds": 2,
+        "median_psi_start_over_goal": 1.765e-09,
+        "total_wall_crossings": 0
+      },
+      "per_seed": [
+        {
+          "seed": 9101,
+          "interior_walls": 49,
+          "cell_w": 0.2,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.333,
+          "life_completions": [
+            true,
+            true
+          ],
+          "life_steps": [
+            497,
+            808
+          ],
+          "completion_rate": 1.0,
+          "life2_completed": true,
+          "life2_steps": 808,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.07074,
+          "slam_err_max": 0.17053,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1101,
+          "in_wall_contact_muted_ticks": 1072,
+          "in_wall_contact_muted_pct": 97.37,
+          "muted_nonzero_grad_pct": 87.69,
+          "psi_start_over_goal": 1.337e-07,
+          "psi_grad_start_mag": 0.478135,
+          "psi_washed_out_at_start": false,
+          "doorway_pinching": {
+            "total_open_edges": 63,
+            "explored_doorways": 36,
+            "pinched_zero_open_count": 2,
+            "pinched_rate": 0.0556,
+            "lt3_open_cells_count": 25,
+            "lt3_open_cells_rate": 0.6944,
+            "mean_open_cells_per_doorway": 2.25,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9102,
+          "interior_walls": 49,
+          "cell_w": 0.2,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.333,
+          "life_completions": [
+            false,
+            true
+          ],
+          "life_steps": [
+            1000,
+            741
+          ],
+          "completion_rate": 0.5,
+          "life2_completed": true,
+          "life2_steps": 741,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.10034,
+          "slam_err_max": 0.25954,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1509,
+          "in_wall_contact_muted_ticks": 1471,
+          "in_wall_contact_muted_pct": 97.48,
+          "muted_nonzero_grad_pct": 78.45,
+          "psi_start_over_goal": 4.179e-13,
+          "psi_grad_start_mag": 0.194346,
+          "psi_washed_out_at_start": true,
+          "doorway_pinching": {
+            "total_open_edges": 63,
+            "explored_doorways": 35,
+            "pinched_zero_open_count": 5,
+            "pinched_rate": 0.1429,
+            "lt3_open_cells_count": 24,
+            "lt3_open_cells_rate": 0.6857,
+            "mean_open_cells_per_doorway": 2.029,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9103,
+          "interior_walls": 49,
+          "cell_w": 0.2,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.333,
+          "life_completions": [
+            true,
+            true
+          ],
+          "life_steps": [
+            942,
+            124
+          ],
+          "completion_rate": 1.0,
+          "life2_completed": true,
+          "life2_steps": 124,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.14874,
+          "slam_err_max": 0.30357,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 896,
+          "in_wall_contact_muted_ticks": 884,
+          "in_wall_contact_muted_pct": 98.66,
+          "muted_nonzero_grad_pct": 65.95,
+          "psi_start_over_goal": 5.88e-06,
+          "psi_grad_start_mag": 0.558235,
+          "psi_washed_out_at_start": false,
+          "doorway_pinching": {
+            "total_open_edges": 63,
+            "explored_doorways": 35,
+            "pinched_zero_open_count": 2,
+            "pinched_rate": 0.0571,
+            "lt3_open_cells_count": 20,
+            "lt3_open_cells_rate": 0.5714,
+            "mean_open_cells_per_doorway": 2.286,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9104,
+          "interior_walls": 49,
+          "cell_w": 0.2,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.333,
+          "life_completions": [
+            false,
+            false
+          ],
+          "life_steps": [
+            1000,
+            1000
+          ],
+          "completion_rate": 0.0,
+          "life2_completed": false,
+          "life2_steps": 1000,
+          "wall_crossings": 0,
+          "slam_err_mean": 1.01335,
+          "slam_err_max": 4.0128,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1662,
+          "in_wall_contact_muted_ticks": 1651,
+          "in_wall_contact_muted_pct": 99.34,
+          "muted_nonzero_grad_pct": 58.51,
+          "psi_start_over_goal": 3.164e-12,
+          "psi_grad_start_mag": 3.154939,
+          "psi_washed_out_at_start": true,
+          "doorway_pinching": {
+            "total_open_edges": 63,
+            "explored_doorways": 16,
+            "pinched_zero_open_count": 6,
+            "pinched_rate": 0.375,
+            "lt3_open_cells_count": 12,
+            "lt3_open_cells_rate": 0.75,
+            "mean_open_cells_per_doorway": 1.5,
+            "min_open_cells_per_doorway": 0
+          }
+        },
+        {
+          "seed": 9105,
+          "interior_walls": 49,
+          "cell_w": 0.2,
+          "atlas_dx": 0.06,
+          "cells_per_corridor_raw": 3.333,
+          "life_completions": [
+            true,
+            true
+          ],
+          "life_steps": [
+            794,
+            520
+          ],
+          "completion_rate": 1.0,
+          "life2_completed": true,
+          "life2_steps": 520,
+          "wall_crossings": 0,
+          "slam_err_mean": 0.18727,
+          "slam_err_max": 1.80249,
+          "out_of_atlas_ticks": 0,
+          "act_ticks": 1085,
+          "in_wall_contact_muted_ticks": 1071,
+          "in_wall_contact_muted_pct": 98.71,
+          "muted_nonzero_grad_pct": 50.14,
+          "psi_start_over_goal": 1.765e-09,
+          "psi_grad_start_mag": 0.642286,
+          "psi_washed_out_at_start": false,
+          "doorway_pinching": {
+            "total_open_edges": 63,
+            "explored_doorways": 35,
+            "pinched_zero_open_count": 2,
+            "pinched_rate": 0.0571,
+            "lt3_open_cells_count": 21,
+            "lt3_open_cells_rate": 0.6,
+            "mean_open_cells_per_doorway": 2.4,
+            "min_open_cells_per_doorway": 0
+          }
+        }
+      ]
+    }
+  ]
+}
