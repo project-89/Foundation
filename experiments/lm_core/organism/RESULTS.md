@@ -1,6 +1,6 @@
 # What the Resonant Organism Has Shown
 
-*Last updated: 2026-11-30 (through `DESIGN 11.402` / unified `2,561`-node Foundation `main`).*
+*Last updated: 2026-11-30 (through `DESIGN 11.403` / unified `2,574`-node Foundation `main`).*
 
 This is a **selected ledger** of the claims supported on fresh seeds under
 preregistration, registered non-fresh confirmations, preregistered tests that
@@ -163,19 +163,19 @@ and the registered Living Vacuum failures (`11.276`, `11.286`, `11.316–11.322`
 
 ## 6. Machine-Checked Lean 4 Proof Library
 
-As of `DESIGN 11.402` (2026-11-30, unified `main`), `Foundation/` contains **463 `.lean` files** (`246,143` total lines)
-and **2,561 registered nodes** (`2,560` kernel-proven, `1` `.assumed` definition
-`K_BKT = 2/π` in `Rung1_EM_2D/Critical.lean`; **zero `sorry`**; all `2,560` proven
+As of `DESIGN 11.403` (2026-11-30, unified `main`), `Foundation/` contains **467 `.lean` files** (`257,881` total lines)
+and **2,574 registered nodes** (`2,573` kernel-proven, `1` `.assumed` definition
+`K_BKT = 2/π` in `Rung1_EM_2D/Critical.lean`; **zero `sorry`**; all `2,573` proven
 nodes use only Lean's standard three axioms `[propext, Classical.choice, Quot.sound]`;
-rung-clean; root-flag checked; `yaml.safe_load` verified clean across all `2,561` nodes).
+rung-clean; root-flag checked; `yaml.safe_load` verified clean across all `2,574` nodes).
 Authoritative machine status lives in
 [`generated/registry.yaml`](../../../generated/registry.yaml); a prose guide
 lives in [`docs/LEAN_ATLAS_2026-11-07.md`](../../../docs/LEAN_ATLAS_2026-11-07.md).
 
-Root-class breakdown: `144` `spine`, `358` `rooted`, `102` `controller`, `39`
-`scaffold`, `1,611` `mathematics`, `307` `unrooted`.
+Root-class breakdown: `144` `spine`, `364` `rooted`, `102` `controller`, `39`
+`scaffold`, `1,618` `mathematics`, `307` `unrooted`.
 
 Highlights directly backing the unified organism, embodied cognition, and Platonic Zero-NN physics:
 - **`MotherSpine.lean` & `SpineOrganismBridge.lean` (`11.360`):** Unified matrix-oscillator energy generating both twisted $U(1)$ organism dynamics and curved $SU(2)$ frames, plus the mute-home monopole-blindness identity.
-- **Embodied Living Mind & Organ 4 Waves 7–13 (`13` new modules, `+125` nodes):** `BidirectionalPlanningLandscape`, `ActiveQuestioningAgency`, `ActiveQuestioningHorizon`, `SemanticManifoldBridge`, `SpinorPolarityDoubleCover`, `NonAbelianWorldViability`, `SpatialConductanceNavigation`, `HermitianLandmarkPhaseLock`, `CausalSubgoalAndTimeCells`, `CausalSequenceChaining`, `EmbodiedCoherenceCapital`, Wave 12 `ChiralStrategyAndGaugeComposition` (`6` theorems, 3-round Fable 5.2 `PASS`), and Wave 13 **`FiberBundleCurvatureAndScaling.lean`** (`5` theorems [`3 .rooted`, `2 .mathematics`], 3-round Fable 5.2 **`APPROVE: 0 Blocking, 0 Substantive`**: joint `Base × Fiber` product separation, curved `R_w(s)` holonomy & spherical `O(D)` minimax floor, corridor-unblocked directional novelty `∇_x I_t` strict ascent & `corridorSafeProj`, multi-scale conductance doorway non-pinching `h ≤ (b-a)/2` raster-to-PDE bridge, and inverse-bath-covariance whitening hub suppression).
-- **Platonic / Zero-NN / Compression Spine (`28` new modules, `+475` nodes):** Modules `1–23` (including Module 23 **`FoldCoreGaugeCapitalBridge.lean`**, `5` proven nodes, Fable 5.2 R8 `0 P0 / 0 P1`) + Crown Jewel **`CoherenceCapitalPlatonicLohe.lean`** (`19` theorems, `2` `.rooted`: $C = I_\phi \cdot \sqrt{\mathrm{PR}}$ exact Nyström self-tuning fixed point at $p = 1/2$, `SU(2)` quaternion Lohe ascent, `NPD = 0` sub-Fiedler collapse, $S^{D-1}$ spawn & differentiation, and sequential Sherman–Morrison thermodynamic ledger).
+- **Embodied Living Mind & Organ 4 Waves 7–14 (`16` new modules, `+133` nodes):** Waves 7–12 (`CausalSequenceChaining`, `EmbodiedCoherenceCapital`, `ChiralStrategyAndGaugeComposition`), Wave 13 **`FiberBundleCurvatureAndScaling.lean`** (`5` thms, 3-round Fable 5.2 `APPROVE: 0B/0S`), and Wave 14 (**`10,229` lines, `+8` Rung-0 theorems [`6 .rooted`, `2 .mathematics`], all 3 modules cleared 3–4 rounds of `claude-opus-5-5[1m] --effort xhigh` to `APPROVE: 0B/0S`**): **`MetricCompatibilityAndShrinkage.lean`** (asymmetric whitening full-vocab collapse + universal symmetric Mahalanobis rescue; two-stage shrinkage illusion + finite-sample `MotherPrimitive` curvature–variance SNR threshold), **`BipartiteFiberFoldingVsEMA.lean`** (typed `SpeakingFiber`/`ListeningFiber` soundness + `R_super` vs. salient-EMA separation; non-degenerate unit-norm token `Base × Fiber` XOR separation), and **`DriftRobustNavigationAndSwitching.lean`** (drift-robust doorway aperture & universal pinching impossibility; persisted false-scar vs. `Wiped` trade-off with 4-cycle bypass counterexample & respawn chart-reset; thermodynamic ledger non-tautology iff; dynamic `ChiralRing` bidirectional switching vs. static `α₀`).
+- **Platonic / Zero-NN / Compression Spine (`29` new modules, `+480` nodes):** Modules `1–24` (including Module 23 **`FoldCoreGaugeCapitalBridge.lean`**, `+5` nodes, and Module 24 **`NonAbelianGaugeFoldAndChannelCompetition.lean`**, `+5` nodes) + Crown Jewel **`CoherenceCapitalPlatonicLohe.lean`** (`19` theorems, `2` `.rooted`).
