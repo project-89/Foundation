@@ -79,34 +79,49 @@ MAX_HTTP_BODY_BYTES = 8 * 1024 * 1024
 MAX_WS_MSG_BYTES = 1 * 1024 * 1024
 
 
-def _extract_hostname(host_header: str) -> str | None:
+def _extract_host_and_port(host_header: str) -> tuple[str | None, int | None]:
     text = host_header.strip().lower()
     if not text or any(c.isspace() for c in text) or "@" in text or "/" in text:
-        return None
+        return None, None
     if text.startswith("["):
         end = text.find("]")
         if end == -1:
-            return None
+            return None, None
         host = text[1:end]
         rest = text[end + 1 :]
-        if rest and (not rest.startswith(":") or not rest[1:].isdigit()):
-            return None
-        return host
+        if not rest:
+            return host, None
+        if not rest.startswith(":") or not rest[1:].isdigit():
+            return None, None
+        port_val = int(rest[1:])
+        if not (1 <= port_val <= 65535):
+            return None, None
+        return host, port_val
     if ":" in text:
-        host, port = text.split(":", 1)
-        if not port.isdigit():
-            return None
-        return host
-    return text
+        host, port_s = text.split(":", 1)
+        if not port_s.isdigit():
+            return None, None
+        port_val = int(port_s)
+        if not (1 <= port_val <= 65535):
+            return None, None
+        return host, port_val
+    return text, None
 
 
-def _is_valid_host_header(host_header: str | None) -> bool:
+def _is_valid_host_header(host_header: str | None, expected_port: int | None = None) -> bool:
     if not host_header:
         return False
-    return _extract_hostname(host_header) in ALLOWED_LOCAL_HOSTS
+    host, port = _extract_host_and_port(host_header)
+    if host not in ALLOWED_LOCAL_HOSTS:
+        return False
+    if expected_port is not None:
+        if port is None:
+            return int(expected_port) in (80, 443)
+        return int(port) == int(expected_port)
+    return True
 
 
-def _is_valid_origin_header(origin_header: str | None) -> bool:
+def _is_valid_origin_header(origin_header: str | None, expected_port: int | None = None) -> bool:
     if origin_header is None:
         return True
     stripped = origin_header.strip()
@@ -115,11 +130,23 @@ def _is_valid_origin_header(origin_header: str | None) -> bool:
     try:
         parsed = urllib.parse.urlparse(stripped)
         hostname = parsed.hostname
+        parsed_port = parsed.port
     except ValueError:
         return False
-    if parsed.scheme.lower() not in ("http", "https") or not hostname:
+    scheme = parsed.scheme.lower()
+    if scheme not in ("http", "https") or not hostname:
         return False
-    return hostname.lower() in ALLOWED_LOCAL_HOSTS
+    if parsed.username is not None or parsed.password is not None:
+        return False
+    if parsed.path not in ("", "/") or parsed.query or parsed.fragment:
+        return False
+    if hostname.lower() not in ALLOWED_LOCAL_HOSTS:
+        return False
+    if expected_port is not None:
+        eff_port = int(parsed_port) if parsed_port is not None else (443 if scheme == "https" else 80)
+        if eff_port != int(expected_port):
+            return False
+    return True
 
 
 def _validate_finite_json_payload(obj: Any) -> None:
@@ -145,16 +172,24 @@ async def _read_bounded_body(
 
 
 class LocalSecurityMiddleware(BaseHTTPMiddleware):
+    def __init__(self, app: Any, expected_port: int | None = None) -> None:
+        super().__init__(app)
+        self.expected_port = int(expected_port) if expected_port is not None else None
+
     async def dispatch(self, request: Request, call_next: Any) -> Response:
-        if not _is_valid_host_header(request.headers.get("host")):
-            return JSONResponse({"detail": "Forbidden Host header"}, status_code=403)
-        if not _is_valid_origin_header(request.headers.get("origin")):
-            return JSONResponse({"detail": "Forbidden Origin header"}, status_code=403)
-        response = await call_next(request)
-        path = request.url.path
-        if path == "/" or path.startswith("/api/") or path.endswith((".html", ".js", ".css")):
-            response.headers["Cache-Control"] = "no-cache"
-        return response
+        if not _is_valid_host_header(request.headers.get("host"), expected_port=self.expected_port):
+            resp = JSONResponse({"detail": "Forbidden Host header"}, status_code=403)
+        elif not _is_valid_origin_header(request.headers.get("origin"), expected_port=self.expected_port):
+            resp = JSONResponse({"detail": "Forbidden Origin header"}, status_code=403)
+        else:
+            resp = await call_next(request)
+            path = request.url.path
+            if path == "/" or path.startswith("/api/") or path.endswith((".html", ".js", ".css")):
+                resp.headers["Cache-Control"] = "no-cache"
+        resp.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
+        resp.headers["X-Frame-Options"] = "DENY"
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        return resp
 
 
 class ServerState:
@@ -263,8 +298,9 @@ def create_app(
                 state._ticker_task.cancel()
                 await asyncio.gather(state._ticker_task, return_exceptions=True)
 
+    active_port = int(port)
     app = FastAPI(title="Stage 8 Grand Labyrinth Observatory (d428)", lifespan=lifespan)
-    app.add_middleware(LocalSecurityMiddleware)
+    app.add_middleware(LocalSecurityMiddleware, expected_port=active_port)
 
     @app.get("/api/health")
     async def api_health() -> dict[str, Any]:
@@ -278,6 +314,9 @@ def create_app(
 
     @app.post("/api/kill_restart_bytes")
     async def api_kill_restart_bytes(request: Request) -> Response:
+        ctype = request.headers.get("content-type", "").split(";")[0].strip().lower()
+        if ctype != "application/json":
+            return JSONResponse({"detail": "Content-Type must be application/json"}, status_code=415)
         raw, err_resp = await _read_bounded_body(request, max_bytes=64 * 1024)
         if err_resp is not None:
             return err_resp
@@ -308,6 +347,9 @@ def create_app(
 
     @app.post("/api/relocate_goal")
     async def api_relocate_goal(request: Request) -> Response:
+        ctype = request.headers.get("content-type", "").split(";")[0].strip().lower()
+        if ctype != "application/json":
+            return JSONResponse({"detail": "Content-Type must be application/json"}, status_code=415)
         raw, err_resp = await _read_bounded_body(request, max_bytes=64 * 1024)
         if err_resp is not None:
             return err_resp
@@ -394,7 +436,10 @@ def create_app(
 
     @app.websocket("/ws")
     async def ws_endpoint(ws: WebSocket) -> None:
-        if not _is_valid_host_header(ws.headers.get("host")) or not _is_valid_origin_header(ws.headers.get("origin")):
+        if (
+            not _is_valid_host_header(ws.headers.get("host"), expected_port=active_port)
+            or not _is_valid_origin_header(ws.headers.get("origin"), expected_port=active_port)
+        ):
             await ws.close(code=1008)
             return
         await ws.accept()

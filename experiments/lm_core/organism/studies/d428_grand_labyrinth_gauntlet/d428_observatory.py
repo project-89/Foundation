@@ -1281,7 +1281,20 @@ class D428ObservatoryAdapter(ObservatoryAdapter):
     ) -> dict[str, Any]:
         K = int(self.org.n_carved)
         m = int(self.org.active_floor)
+        # Prevent pre-tick-1 read-only snapshots from prematurely locking C_0 = 0.0
+        # before Tick 1 runs `org.step(obs)` (matching `d428_tasks.py`'s Tick-1 C_0 anchor).
+        preserve_uninit_c0 = bool(int(self.org.step_count) == 0 and not bool(self.org._thermo_c0_initialized))
+        saved_c0 = float(self.org.initial_coherence_capital_nats)
+        saved_ord = float(self.org.last_coherence_order)
+        saved_cap = float(self.org.last_coherence_capital_nats)
+        saved_margin = float(self.org.last_thermo_margin_nats)
         org_tel = self.org.get_narrator_telemetry()
+        if preserve_uninit_c0:
+            self.org._thermo_c0_initialized = False
+            self.org.initial_coherence_capital_nats = saved_c0
+            self.org.last_coherence_order = saved_ord
+            self.org.last_coherence_capital_nats = saved_cap
+            self.org.last_thermo_margin_nats = saved_margin
 
         floors_info: list[dict[str, Any]] = []
         for s in range(MAX_FLOORS):
@@ -1406,6 +1419,12 @@ class D428ObservatoryAdapter(ObservatoryAdapter):
         }
 
         ledger = self.org.compute_calibrated_thermo_ledger()
+        if preserve_uninit_c0:
+            self.org._thermo_c0_initialized = False
+            self.org.initial_coherence_capital_nats = saved_c0
+            self.org.last_coherence_order = saved_ord
+            self.org.last_coherence_capital_nats = saved_cap
+            self.org.last_thermo_margin_nats = saved_margin
         e_prod = float(
             _nb_product_graph_energy(
                 self.org.psi_slow, self.org.gx, self.org.gy, self.org._eff_gamma_buf,

@@ -75,6 +75,7 @@ from websockets.exceptions import ConnectionClosed, InvalidStatus  # noqa: E402
 from d428_observatory import (  # noqa: E402
     BANK_POOL_MODES,
     CHIRAL_OMEGA_MODES,
+    D428ObservatoryAdapter,
     DEFAULT_PRESET,
     DEFAULT_SEED,
     MAX_WALLS,
@@ -164,15 +165,36 @@ def _http_post_raw(port: int, path: str, body: bytes, headers: dict[str, str] | 
         conn.close()
 
 
-def _http_get_status(port: int, path: str, headers: dict[str, str]) -> int:
+def _http_post_custom(port: int, path: str, body: bytes, headers: dict[str, str]) -> tuple[int, str]:
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=14.0)
+    try:
+        conn.request("POST", path, body=body, headers=headers)
+        resp = conn.getresponse()
+        data = resp.read().decode("utf-8", errors="replace")
+        return int(resp.status), data
+    except (BrokenPipeError, ConnectionResetError):
+        resp = conn.getresponse()
+        data = resp.read().decode("utf-8", errors="replace")
+        return int(resp.status), data
+    finally:
+        conn.close()
+
+
+def _http_get_status_and_headers(port: int, path: str, headers: dict[str, str]) -> tuple[int, dict[str, str]]:
     conn = http.client.HTTPConnection("127.0.0.1", port, timeout=6.0)
     try:
         conn.request("GET", path, headers=headers)
         resp = conn.getresponse()
         resp.read()
-        return int(resp.status)
+        hdr_map = {k.lower(): v for k, v in resp.getheaders()}
+        return int(resp.status), hdr_map
     finally:
         conn.close()
+
+
+def _http_get_status(port: int, path: str, headers: dict[str, str]) -> int:
+    status, _ = _http_get_status_and_headers(port, path, headers)
+    return status
 
 
 def _test_non_loopback_cli_rejection(port: int) -> bool:
@@ -181,25 +203,66 @@ def _test_non_loopback_cli_rejection(port: int) -> bool:
     return res.returncode != 0 and "Non-loopback host forbidden" in (res.stderr + res.stdout)
 
 
-def _test_forbidden_port_cli_rejection() -> bool:
-    for fport in (18419, 18424, 18425):
+def _test_forbidden_port_cli_rejection() -> list[int]:
+    rejected: list[int] = []
+    for fport in sorted(FORBIDDEN_PORTS):
         cmd = [sys.executable, str(_STUDY_DIR / "d428_server.py"), "--host", "127.0.0.1", "--port", str(fport)]
         res = subprocess.run(cmd, capture_output=True, text=True, timeout=12)
         if not (res.returncode != 0 and "Forbidden port" in (res.stderr + res.stdout)):
-            return False
-    return True
+            raise ValueError(f"CLI allowed forbidden port {fport}!")
+        rejected.append(int(fport))
+    _require(len(rejected) == 7 and set(rejected) == set(range(18419, 18426)), f"Expected all 7 forbidden ports tested, got {rejected}")
+    return rejected
+
+
+def _verify_web_js_zero_xss_sinks() -> dict[str, Any]:
+    web_dir = _STUDY_DIR / "web"
+    sinks = ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write")
+    hits: list[str] = []
+    files_checked: list[str] = []
+    for fp in sorted(web_dir.glob("*.js")):
+        files_checked.append(fp.name)
+        text = fp.read_text(encoding="utf-8")
+        for lineno, line in enumerate(text.splitlines(), 1):
+            for s in sinks:
+                if s in line:
+                    hits.append(f"{fp.name}:{lineno}:{s}")
+    _require(not hits, f"XSS sink(s) detected in web/*.js: {hits}")
+    return {"files_checked": files_checked, "xss_sink_hits": 0, "clean": True}
+
+
+def _verify_step0_snapshot_no_premature_c0() -> dict[str, Any]:
+    adapter = D428ObservatoryAdapter(seed=DEFAULT_SEED, preset=DEFAULT_PRESET)
+    _require(adapter.org.step_count == 0 and not adapter.org._thermo_c0_initialized, "Fresh org should have uninitialized C_0")
+    _ = adapter.get_observatory_frame()
+    _require(
+        adapter.org.step_count == 0 and not adapter.org._thermo_c0_initialized,
+        "Step-0 get_observatory_frame() prematurely locked _thermo_c0_initialized!",
+    )
+    _ = adapter.step(1)
+    _require(
+        adapter.org.step_count == 1 and bool(adapter.org._thermo_c0_initialized),
+        "Tick-1 step(1) did not initialize C_0!",
+    )
+    return {
+        "step0_c0_uninitialized": True,
+        "tick1_c0_initialized": True,
+        "tick1_c0_nats": round(float(adapter.org.initial_coherence_capital_nats), 6),
+    }
 
 
 async def _run_security_and_functional_suite(port: int, replay_path: Path) -> dict[str, Any]:
     checks: dict[str, bool] = {}
 
-    # Control 1: Loopback-only CLI guard + forbidden port guard (18419..18425) + Bad Host header -> 403
-    checks["1_loopback_cli_and_host_403"] = False
+    # Control 1: Loopback-only CLI guard + ALL 7 forbidden ports (18419..18425) + Bad/Cross-Port Host -> 403
+    checks["1_loopback_cli_7ports_and_host_403"] = False
     _require(_test_non_loopback_cli_rejection(port), "CLI allowed non-loopback 0.0.0.0 host!")
-    _require(_test_forbidden_port_cli_rejection(), "CLI allowed forbidden port in 18419..18425!")
+    forbidden_ports_tested = _test_forbidden_port_cli_rejection()
     bad_host = _http_get_status(port, "/api/health", {"Host": "evil.example.com"})
     _require(bad_host == 403, f"Expected 403 on bad Host, got {bad_host}")
-    checks["1_loopback_cli_and_host_403"] = True
+    cross_port_host = _http_get_status(port, "/api/health", {"Host": "127.0.0.1:9999"})
+    _require(cross_port_host == 403, f"Expected 403 on cross-port Host 127.0.0.1:9999, got {cross_port_host}")
+    checks["1_loopback_cli_7ports_and_host_403"] = True
 
     # Control 2: Stream-bounded HTTP body cap (> 8 MiB -> 413)
     checks["2_streaming_http_413"] = False
@@ -248,23 +311,24 @@ async def _run_security_and_functional_suite(port: int, replay_path: Path) -> di
                 break
     checks["4_safe_snapshot_framing"] = True
 
-    # Control 5: ValueError-safe urlparse Origin validation (`Origin: http://[`) -> HTTP 403 & WS 1008
-    checks["5_malformed_origin_403_and_1008"] = False
-    st_mo = _http_get_status(port, "/api/health", {"Host": f"127.0.0.1:{port}", "Origin": "http://["})
-    _require(st_mo == 403, f"Expected 403 on malformed Origin HTTP, got {st_mo}")
-    ws_origin_rejected = False
-    try:
-        async with websockets.connect(uri, additional_headers={"Origin": "http://["}, open_timeout=5.0) as ws_bad:
-            try:
-                await asyncio.wait_for(ws_bad.recv(), timeout=2.0)
-            except ConnectionClosed as cc:
-                ws_origin_rejected = (cc.code == 1008)
-    except InvalidStatus as exc:
-        ws_origin_rejected = (exc.response.status_code in (403, 1008))
-    except ConnectionClosed as cc:
-        ws_origin_rejected = (cc.code == 1008)
-    _require(ws_origin_rejected, "Malformed Origin was not rejected on WS endpoint with 1008/403")
-    checks["5_malformed_origin_403_and_1008"] = True
+    # Control 5: Malformed Origin (`http://[`) AND Cross-Port Origin (`http://127.0.0.1:9999`) -> HTTP 403 & WS 403/1008
+    checks["5_origin_malformed_and_crossport_403"] = False
+    for bad_origin in ("http://[", "http://127.0.0.1:9999", "http://localhost:9999", "http://127.0.0.1", "null"):
+        st_mo = _http_get_status(port, "/api/health", {"Host": f"127.0.0.1:{port}", "Origin": bad_origin})
+        _require(st_mo == 403, f"Expected 403 on Origin={bad_origin!r} HTTP, got {st_mo}")
+        ws_origin_rejected = False
+        try:
+            async with websockets.connect(uri, additional_headers={"Origin": bad_origin}, open_timeout=5.0) as ws_bad:
+                try:
+                    await asyncio.wait_for(ws_bad.recv(), timeout=2.0)
+                except ConnectionClosed as cc:
+                    ws_origin_rejected = (cc.code == 1008)
+        except InvalidStatus as exc:
+            ws_origin_rejected = (exc.response.status_code in (403, 1008))
+        except ConnectionClosed as cc:
+            ws_origin_rejected = (cc.code == 1008)
+        _require(ws_origin_rejected, f"Origin={bad_origin!r} was not rejected on WS endpoint with HTTP 403 / WS 1008")
+    checks["5_origin_malformed_and_crossport_403"] = True
 
     # Control 6: Explicit ws.receive() rejecting binary frames with close code 1003 + ws_max_size (1009)
     checks["6_ws_binary_1003_and_maxsize"] = False
@@ -273,15 +337,43 @@ async def _run_security_and_functional_suite(port: int, replay_path: Path) -> di
         _ = await asyncio.wait_for(ws_bin.recv(), timeout=5.0)
         await ws_bin.send(b"\x00\x01\x02\xffbinary")
         try:
-            for _ in range(4):
+            for _ in range(16):
                 msg_raw = await asyncio.wait_for(ws_bin.recv(), timeout=3.0)
                 if isinstance(msg_raw, str):
-                    ev = json.loads(msg_raw)
-                    if ev.get("type") == "error" and "Binary" in str(ev.get("detail", "")):
-                        continue
+                    _ = json.loads(msg_raw)
         except ConnectionClosed as cc:
             binary_1003_ok = (cc.code == 1003)
     _require(binary_1003_ok, "Binary WS frame did not close cleanly with RFC 6455 code 1003!")
+
+    # Control 8: Strict Content-Type: application/json required on ALL state-mutating POST endpoints (415)
+    checks["8_content_type_json_415_all_posts"] = False
+    for post_ep in ("/api/kill_restart_bytes", "/api/relocate_goal", "/api/command", "/api/replay/load"):
+        st_missing, _ = _http_post_custom(port, post_ep, b"{}", {"Host": f"127.0.0.1:{port}"})
+        _require(st_missing == 415, f"Expected 415 on {post_ep} without Content-Type, got {st_missing}")
+        st_plain, _ = _http_post_custom(
+            port, post_ep, b"{}", {"Host": f"127.0.0.1:{port}", "Content-Type": "text/plain"},
+        )
+        _require(st_plain == 415, f"Expected 415 on {post_ep} with text/plain, got {st_plain}")
+    checks["8_content_type_json_415_all_posts"] = True
+
+    # Control 9: Clickjacking CSP frame-ancestors 'none' + X-Frame-Options: DENY + zero web/*.js XSS sinks
+    checks["9_csp_frame_ancestors_xfo_and_zero_xss"] = False
+    for hdr_ep in ("/", "/api/health"):
+        st_hdr, resp_hdrs = _http_get_status_and_headers(port, hdr_ep, {"Host": f"127.0.0.1:{port}"})
+        _require(st_hdr == 200, f"Expected 200 on {hdr_ep}, got {st_hdr}")
+        csp_val = resp_hdrs.get("content-security-policy", "")
+        xfo_val = resp_hdrs.get("x-frame-options", "")
+        xcto_val = resp_hdrs.get("x-content-type-options", "")
+        _require("frame-ancestors 'none'" in csp_val, f"Missing frame-ancestors 'none' on {hdr_ep}: {csp_val!r}")
+        _require(xfo_val.upper() == "DENY", f"Missing X-Frame-Options: DENY on {hdr_ep}: {xfo_val!r}")
+        _require(xcto_val.lower() == "nosniff", f"Missing X-Content-Type-Options: nosniff on {hdr_ep}: {xcto_val!r}")
+    xss_audit = _verify_web_js_zero_xss_sinks()
+    checks["9_csp_frame_ancestors_xfo_and_zero_xss"] = True
+
+    # Control 10: Step-0 /api/snapshot does NOT prematurely lock C_0 = 0.0 before Tick 1
+    checks["10_step0_snapshot_preserves_c0"] = False
+    c0_audit = _verify_step0_snapshot_no_premature_c0()
+    checks["10_step0_snapshot_preserves_c0"] = True
 
     oversize_ws_ok = False
     try:
@@ -457,6 +549,9 @@ async def _run_security_and_functional_suite(port: int, replay_path: Path) -> di
         "security_controls": checks,
         "security_passed_count": sum(1 for v in checks.values() if v),
         "security_total_count": len(checks),
+        "forbidden_ports_tested": forbidden_ports_tested,
+        "web_js_xss_audit": xss_audit,
+        "step0_c0_audit": c0_audit,
         "preset_interior_walls": preset_walls,
         "new_maze_wall_diff": {"before": sig0, "after": sig1, "changed": sig0 != sig1},
         "r3_byte_restart_endpoint_ok": True,
@@ -749,7 +844,7 @@ def main(argv: list[str] | None = None) -> int:
 
         sec_info = asyncio.run(_run_security_and_functional_suite(args.port, replay_path))
         _require(
-            sec_info["security_passed_count"] == sec_info["security_total_count"] == 7,
+            sec_info["security_passed_count"] == sec_info["security_total_count"] == 10,
             f"Security controls failed: {sec_info['security_controls']}",
         )
 

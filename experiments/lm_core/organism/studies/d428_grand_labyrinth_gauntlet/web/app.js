@@ -339,7 +339,11 @@ class D428ObservatoryApp {
     // Card 2: Coherence Capital & Mind State
     const capNats = Number(cc.capital_c_nats ?? 0);
     const capEl = document.getElementById("val-capital");
-    if (capEl) capEl.innerHTML = `${capNats.toFixed(2)} <small>nats</small>`;
+    if (capEl) {
+      const unitEl = document.createElement("small");
+      unitEl.textContent = "nats";
+      capEl.replaceChildren(document.createTextNode(`${capNats.toFixed(2)} `), unitEl);
+    }
     const barCap = document.getElementById("bar-capital");
     if (barCap) barCap.style.width = `${Math.max(4, Math.min(100, Math.tanh(capNats / 38.0) * 100)).toFixed(1)}%`;
 

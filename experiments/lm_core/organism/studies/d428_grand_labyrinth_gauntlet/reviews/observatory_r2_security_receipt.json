@@ -1,0 +1,101 @@
+{
+  "port": 18426,
+  "prereg_lock_before": {
+    "matched": 12,
+    "total": 12,
+    "all_match": true
+  },
+  "prereg_lock_after": {
+    "matched": 12,
+    "total": 12,
+    "all_match": true
+  },
+  "ast_hygiene": {
+    "zero_bare_asserts": {
+      "__init__.py": 0,
+      "check_seed_disjointness.py": 0,
+      "d426_stress_diagnostic.py": 0,
+      "d428_engine.py": 0,
+      "d428_observatory.py": 0,
+      "d428_server.py": 0,
+      "d428_tasks.py": 0,
+      "d428_world.py": 0,
+      "generate_report.py": 0,
+      "render_report_postlock.py": 0,
+      "reviews/render_addendum_r2.py": 0,
+      "reviews/run_crossfamily_diagnostics.py": 0,
+      "reviews/run_opus46_diagnostics.py": 0,
+      "run_d428.py": 0,
+      "test_d428_server_security.py": 0
+    },
+    "forbidden_imports": 0,
+    "all_clean": true
+  },
+  "replay": {
+    "replay_path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/foundation/experiments/lm_core/organism/studies/d428_grand_labyrinth_gauntlet/artifacts/d428_stage8_replay.jsonl",
+    "n_frames": 120,
+    "file_bytes": 7121834,
+    "byte_restart_payload_bytes": 836591,
+    "d414_schema_valid": true
+  },
+  "security_controls": {
+    "1_loopback_cli_7ports_and_host_403": true,
+    "2_streaming_http_413": true,
+    "3_non_finite_preswap_blocked": true,
+    "4_safe_snapshot_framing": true,
+    "5_origin_malformed_and_crossport_403": true,
+    "6_ws_binary_1003_and_maxsize": true,
+    "8_content_type_json_415_all_posts": true,
+    "9_csp_frame_ancestors_xfo_and_zero_xss": true,
+    "10_step0_snapshot_preserves_c0": true,
+    "7_wall_cap_160_enforced": true
+  },
+  "security_passed_count": 10,
+  "security_total_count": 10,
+  "forbidden_ports_tested": [
+    18419,
+    18420,
+    18421,
+    18422,
+    18423,
+    18424,
+    18425
+  ],
+  "web_js_xss_audit": {
+    "files_checked": [
+      "app.js",
+      "petri.js"
+    ],
+    "xss_sink_hits": 0,
+    "clean": true
+  },
+  "step0_c0_audit": {
+    "step0_c0_uninitialized": true,
+    "tick1_c0_initialized": true,
+    "tick1_c0_nats": 0.438288
+  },
+  "preset_interior_walls": {
+    "rat_labyrinth_8x8": 48,
+    "grand_gauntlet_10x10": 78,
+    "causal_quest_8x8": 49,
+    "tolman_rewiring_8x8": 49,
+    "full_stack_survival_8x8": 48,
+    "branching_deadend_8x8": 49
+  },
+  "new_maze_wall_diff": {
+    "before": "d975c864744f766e",
+    "after": "e96f3e900f088aa8",
+    "changed": true
+  },
+  "r3_byte_restart_endpoint_ok": true,
+  "r3_byte_restart_payload_bytes": 784266,
+  "r3_byte_restart_sha": "6ec1b01b59f7",
+  "r3_byte_restart_roundtrip_err": 0.0,
+  "relocate_goal_endpoint_ok": true,
+  "full_120_replay_upload_200": true,
+  "preview_scene_step": 112,
+  "preview_scene_trail_len": 105,
+  "preview_scene_narrator": "Following western corridor (left-wall Hall drift) \u2014 mapping walls with whiskers.",
+  "preview_scene_scars": 340,
+  "browser_visual_check": null
+}
