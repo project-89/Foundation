@@ -443,4 +443,5 @@ import Foundation.Rung0_Substrate.FoldCoreGaugeCapitalBridge
 import Foundation.Rung0_Substrate.FiberBundleCurvatureAndScaling
 import Foundation.Rung0_Substrate.NonAbelianGaugeFoldAndChannelCompetition
 import Foundation.Rung0_Substrate.MetricCompatibilityAndShrinkage
+import Foundation.Rung0_Substrate.BipartiteFiberFoldingVsEMA
 import Foundation.FrozenRootFlags
