@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Labyrinth Observatory · Stage 8 (d428)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%23070d19' stroke='%234de2ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23ffd166'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/observatory.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="lab-shell">
+    <!-- Minimal Single-Row Top Control Bar -->
+    <header class="top-bar">
+      <div class="bar-left">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1>Grand Labyrinth</h1>
+        </div>
+        <select id="preset-select" class="select-clean" aria-label="Procedural Labyrinth Preset">
+          <option value="rat_labyrinth_8x8" selected>8×8 Rat Labyrinth</option>
+          <option value="grand_gauntlet_10x10">10×10 Grand Gauntlet</option>
+          <option value="causal_quest_8x8">8×8 Multi-Door Causal Quest</option>
+          <option value="tolman_rewiring_8x8">8×8 Shifting Tolman World</option>
+          <option value="full_stack_survival_8x8">8×8 Full-Stack Survival</option>
+          <option value="branching_deadend_8x8">8×8 Branching Dead-Ends</option>
+        </select>
+        <button type="button" class="btn btn-accent" id="btn-new-maze" data-cmd="new_maze" title="Generate a brand-new random procedural labyrinth">New Maze</button>
+      </div>
+
+      <div class="bar-center">
+        <div class="btn-group">
+          <button type="button" class="btn" id="btn-play" data-cmd="resume">Play</button>
+          <button type="button" class="btn" id="btn-pause" data-cmd="pause">Pause</button>
+          <button type="button" class="btn" id="btn-step" data-cmd="step">Step</button>
+        </div>
+        <label class="speed-box">
+          <span class="speed-lbl">Speed</span>
+          <input type="range" id="speed-slider" min="0.5" max="4" step="0.25" value="1" data-cmd="set_speed">
+          <strong id="speed-readout">1.0x</strong>
+        </label>
+      </div>
+
+      <div class="bar-right">
+        <button type="button" class="btn btn-gold" id="btn-relocate" data-cmd="relocate_goal" title="Relocate goal or trigger live world shift">Relocate Goal</button>
+        <button type="button" class="btn btn-violet" id="btn-kill-bytes" data-cmd="kill_restart_bytes" title="Kill live organism and restore strictly from zero-pickle byte snapshot">Kill &amp; Restart (Bytes)</button>
+        <button type="button" class="btn btn-inspector" id="btn-inspector-toggle" aria-expanded="false" aria-controls="physics-inspector">Physics Inspector ▸</button>
+      </div>
+    </header>
+
+    <!-- Clean 2-Column Main Lab Stage (~64% Maze / ~36% 3 Clean Cards) -->
+    <main class="lab-main">
+      <!-- Left / Primary Stage (~64% width) -->
+      <section class="maze-col" aria-label="Interactive Procedural Labyrinth Stage">
+        <!-- Plain-English Live Narrator Strip -->
+        <div class="narrator-strip" id="narrator-strip">
+          <span class="mode-pill tone-emerald" id="narrator-mode-badge">Exploring</span>
+          <p class="narrator-text" id="narrator-headline">Exploring 8×8 labyrinth — building zero-GPS spatial map.</p>
+        </div>
+
+        <!-- Large Crisp Darkfield Maze Canvas -->
+        <div class="canvas-stage" id="petri-wrap">
+          <canvas id="petri-canvas" aria-label="Darkfield Procedural Labyrinth Canvas"></canvas>
+          <div class="overlay-toggles" aria-label="Field Overlays">
+            <button type="button" class="ov-pill active" id="ov-wave" aria-pressed="true" title="Toggle 88×88 conductance wave">Wave ψ</button>
+            <button type="button" class="ov-pill active" id="ov-scars" aria-pressed="true" title="Toggle tactile wall scars">Scars</button>
+            <button type="button" class="ov-pill active" id="ov-slam" aria-pressed="true" title="Toggle zero-GPS SLAM belief ring">SLAM</button>
+            <button type="button" class="ov-pill" id="ov-reset-zoom" title="Reset camera view">1.0×</button>
+          </div>
+          <div class="canvas-legend" aria-hidden="true">
+            <span><i class="dot-gold"></i>Goal</span>
+            <span><i class="dot-cyan"></i>Switch</span>
+            <span><i class="dot-green"></i>Food</span>
+            <span><i class="dot-red"></i>Toxin</span>
+            <span><i class="dot-amber"></i>Door</span>
+          </div>
+        </div>
+
+        <!-- Simple Interactive Tool Bar -->
+        <div class="tool-bar">
+          <div class="tool-group" role="radiogroup" aria-label="Interactive Maze Tools">
+            <button type="button" class="btn btn-tool active" data-tool="move_goal">Move Goal</button>
+            <button type="button" class="btn btn-tool" data-tool="draw_wall">Draw Wall</button>
+            <button type="button" class="btn btn-tool" data-tool="erase_wall">Erase Wall</button>
+            <button type="button" class="btn btn-tool" data-tool="place_toxin">Drop Toxin</button>
+            <button type="button" class="btn btn-tool" data-tool="place_nutrient">Drop Food</button>
+          </div>
+          <div class="replay-group">
+            <label class="btn btn-replay">
+              Replay (.jsonl)
+              <input type="file" accept=".jsonl,.ndjson" id="input-replay-file" data-action="load-replay">
+            </label>
+            <input type="range" class="replay-scrub" id="replay-scrub" min="0" max="0" step="1" value="0" hidden>
+            <span class="replay-tag" id="replay-counter" hidden>0/0</span>
+            <button type="button" class="btn btn-replay-exit" id="btn-exit-replay" data-action="exit-replay" hidden>Exit Replay</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar (~36% width) — ONLY 3 Clean Human-Readable Cards -->
+      <aside class="sidebar-col" aria-label="Organism Overview">
+        <!-- Card 1: Survival & Progress -->
+        <section class="lab-card card-survival">
+          <div class="card-head">
+            <h2>Survival &amp; Progress</h2>
+            <span class="status-chip" id="conn-chip">Live</span>
+          </div>
+          <div class="energy-block">
+            <div class="energy-row">
+              <span class="label-muted">Energy</span>
+              <strong class="energy-val" id="val-energy">2.00 / 2.40</strong>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill fill-energy" id="bar-energy" style="width: 83%"></div>
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-cell">
+              <span class="kpi-lbl">Life</span>
+              <strong class="kpi-num" id="val-life">Life #1</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl">Goals Reached</span>
+              <strong class="kpi-num" id="val-goals">0</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl">Steps</span>
+              <strong class="kpi-num" id="val-steps">0</strong>
+            </div>
+          </div>
+          <div class="maze-meta-line" id="val-maze-stats">8×8 · 48 walls · seed #42811</div>
+        </section>
+
+        <!-- Card 2: Coherence Capital & Mind State -->
+        <section class="lab-card card-mind">
+          <div class="card-head">
+            <h2>Coherence Capital &amp; Mind State</h2>
+            <span class="health-pill healthy" id="thermo-health-pill">Thermodynamics: Healthy</span>
+          </div>
+          <div class="capital-block">
+            <div class="capital-row">
+              <span class="label-muted">Coherence Capital</span>
+              <strong class="capital-big" id="val-capital">0.00 <small>nats</small></strong>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill fill-capital" id="bar-capital" style="width: 8%"></div>
+            </div>
+          </div>
+          <div class="mind-mode-row">
+            <span class="label-muted">Active Mode</span>
+            <span class="mode-pill tone-emerald" id="card-mode-badge">Exploring</span>
+          </div>
+        </section>
+
+        <!-- Card 3: Active Floor & 3D Brain -->
+        <section class="lab-card card-brain">
+          <div class="card-head">
+            <div class="floor-head-left">
+              <h2>Active Floor &amp; 3D Brain</h2>
+              <span class="floor-badge" id="val-floor-badge">Floor 0 · Base</span>
+            </div>
+            <div class="floor-pills" role="radiogroup" aria-label="Floor Atlas View">
+              <button type="button" class="fl-btn active" data-floor="auto">Auto</button>
+              <button type="button" class="fl-btn" data-floor="0">F0</button>
+              <button type="button" class="fl-btn" data-floor="1">F1</button>
+              <button type="button" class="fl-btn" data-floor="2">F2</button>
+            </div>
+          </div>
+          <div class="brain-viewport" id="brain-stage" aria-label="Interactive 144-Node 3D Brain Constellation"></div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Collapsible Physics Inspector Slide-Over Drawer (COLLAPSED BY DEFAULT) -->
+    <aside class="inspector-drawer" id="physics-inspector" hidden aria-label="Wave-12/13 Physics Inspector">
+      <div class="inspector-head">
+        <div>
+          <h2>Physics Inspector</h2>
+          <span class="insp-sub">Wave-12/13 Telemetry &amp; Single-Factor Ablations</span>
+        </div>
+        <button type="button" class="btn btn-close" id="btn-inspector-close" aria-label="Close Physics Inspector">Close ✕</button>
+      </div>
+
+      <div class="inspector-body">
+        <!-- Section A: Raw Wave-12/13 Telemetry -->
+        <div class="insp-section">
+          <h3 class="insp-sec-title">Live Wave-12/13 Telemetry</h3>
+          <div class="insp-grid">
+            <div class="insp-tile">
+              <span class="tile-k">88×88 Conductance</span>
+              <div class="tile-v" id="insp-cond-open">100.0% open</div>
+              <div class="tile-sub" id="insp-cond-sub">Scars 0 · ψ 0.00 / 0.00 · Lyap 0</div>
+            </div>
+            <div class="insp-tile">
+              <span class="tile-k">52D Zero-GPS SLAM</span>
+              <div class="tile-v" id="insp-slam-drift">Drift 0.000</div>
+              <div class="tile-sub" id="insp-slam-sub">Anchors 0 · x̂ 0.00, ŷ 0.00</div>
+            </div>
+            <div class="insp-tile">
+              <span class="tile-k">116D SM Novelty</span>
+              <div class="tile-v" id="insp-sm-grad">|∇I| 0.000</div>
+              <div class="tile-sub" id="insp-sm-sub">I_t 0.00 · ΣI 0.0 · err 0.0e+0</div>
+            </div>
+            <div class="insp-tile">
+              <span class="tile-k">ChiralRing (Peierls Ω)</span>
+              <div class="tile-v" id="insp-chiral-cur">I_χ +0.000</div>
+              <div class="tile-sub" id="insp-chiral-sub">Ω +0.55 · α_hall +0.00 · Open</div>
+            </div>
+            <div class="insp-tile">
+              <span class="tile-k">2nd Law &amp; R3 Snapshot</span>
+              <div class="tile-v" id="insp-thermo-margin">+0.000 nats</div>
+              <div class="tile-sub" id="insp-r3-sub">Min +0.00 · R3 — (diff 0.0)</div>
+            </div>
+            <div class="insp-tile">
+              <span class="tile-k">Floors &amp; EP Capital</span>
+              <div class="tile-v" id="insp-ep-cap">1/6 floors · Σ² 0.00</div>
+              <div class="tile-sub" id="insp-ep-sub">Portals 0 · W_seq 0.00 · g_nov 0.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section B: Single-Factor Ablation Controls -->
+        <div class="insp-section">
+          <h3 class="insp-sec-title">Single-Factor Ablation Controls</h3>
+          <div class="ablation-grid">
+            <label class="abl-field">
+              <span>Habit Pool (W_seq)</span>
+              <select id="abl-wseq" class="select-clean">
+                <option value="shared_pool" selected>Shared Pool</option>
+                <option value="flat_additive">Flat Additive</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+            <label class="abl-field">
+              <span>∇I_t Novelty (116D)</span>
+              <select id="abl-novelty" class="select-clean">
+                <option value="directional_sm" selected>On (Directional)</option>
+                <option value="isotropic_only">Off (Isotropic)</option>
+              </select>
+            </label>
+            <label class="abl-field">
+              <span>Chiral Flux (Ω)</span>
+              <select id="abl-chiral" class="select-clean">
+                <option value="+0.55" selected>+0.55 (CCW)</option>
+                <option value="0">0 (Off)</option>
+                <option value="-0.55">-0.55 (CW)</option>
+              </select>
+            </label>
+            <label class="abl-field">
+              <span>SLAM (52D Anchors)</span>
+              <select id="abl-slam" class="select-clean">
+                <option value="on" selected>On (52D SLAM)</option>
+                <option value="dead_reckon">Dead Reckon</option>
+              </select>
+            </label>
+            <label class="abl-field">
+              <span>Resonator (α)</span>
+              <select id="abl-resonator" class="select-clean">
+                <option value="phase_lock_018" selected>0.18 (Filtered)</option>
+                <option value="unfiltered_100">1.00 (Unfiltered)</option>
+              </select>
+            </label>
+            <label class="abl-field">
+              <span>Portals (γ)</span>
+              <select id="abl-portals" class="select-clean">
+                <option value="full" selected>Coupled (Full)</option>
+                <option value="depth1_only">Depth-1 Only</option>
+                <option value="none">Off</option>
+              </select>
+            </label>
+            <label class="abl-field">
+              <span>EP Capital Pool</span>
+              <select id="abl-ep-pool" class="select-clean">
+                <option value="shared_pool" selected>Shared Pool</option>
+                <option value="isolated_matched_headroom">Isolated (Matched)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Section C: Lab Session Utilities -->
+        <div class="insp-section">
+          <h3 class="insp-sec-title">Session Controls</h3>
+          <div class="insp-actions">
+            <button type="button" class="btn" id="btn-starve-toggle" aria-pressed="true">Starvation: On</button>
+            <button type="button" class="btn" id="btn-respawn-toggle" aria-pressed="true">Auto-Respawn: On</button>
+            <button type="button" class="btn" data-cmd="new_trial">New Life</button>
+            <button type="button" class="btn btn-danger" data-cmd="reset">Wipe Mind</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

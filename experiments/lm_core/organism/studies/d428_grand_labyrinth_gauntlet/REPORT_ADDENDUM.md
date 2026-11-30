@@ -101,3 +101,23 @@ All diagnostics below were executed strictly read-only (`reviews/opus46_r1_diagn
 Locked `d428_world.py` and `d428_engine.py` expose complete, verified read-only mounting interfaces so Pillar 2 can build and serve the Clean Grand Labyrinth Observatory (`18426`) without modifying any file in `PREREG_LOCK.json`:
 - **World (`d428_world.py`):** `PRESET_METADATA` (all 6 procedural random-maze presets: `rat_labyrinth_8x8`, `causal_quest_8x8`, `grand_gauntlet_10x10`, `branching_deadend_8x8`, `tolman_rewiring_8x8`, `full_stack_survival_8x8`), `GrandLabyrinthWorld.get_narrator_state()`, `to_snapshot()`, `load_snapshot()`, `from_snapshot()`.
 - **Organism (`d428_engine.py`):** `GrandLabyrinthOrganism.get_narrator_telemetry()`, `serialize_to_bytes()` / `from_bytes()` (exact `0.0` round-trip error across all 15 active arrays), `to_snapshot()` / `from_snapshot()`, and direct read-only access to `gx`, `gy`, `psi_slow`, `psi_fast`, `psi_eff`, `psi_cur`, `M_bank`, `mem_res`, `gamma_portal`, `chiral_p`, `last_sm_ray_gains`, and `compute_calibrated_thermo_ledger()`.
+
+---
+
+## 5. Stage 8 Clean Grand Labyrinth Observatory (`127.0.0.1:18426`) Verification Receipts
+
+Built strictly **read-only** atop the locked `d428_grand_labyrinth_gauntlet` engine (`d428_observatory.py`, `d428_server.py`, `test_d428_server_security.py`, `web/{index.html, observatory.css, petri.js, app.js}`) and verified end-to-end without modifying any file in `PREREG_LOCK.json`:
+
+| Verification Gate | Verified Receipt |
+|---|---|
+| `PREREG_LOCK.json` Immutability | **`12/12 ALL MATCH`** (before & after; `git diff 2a3d6dd0e` on all 12 locked files strictly empty) |
+| Pure-Physics & Hygiene AST Audit | **`0` bare `assert`s** across all 13 `.py` files; **`0` forbidden AI/ML/pickle imports** |
+| Hardened Local Security (`127.0.0.1:18426`) | **`7/7` Fable Controls PASS** (loopback-only `--host`, forbidden ports `18419..18425` rejected, bad `Host` -> `403`, streaming `> 8 MiB` -> `413`, pre-swap `NaN`/`Infinity`/`1e999` -> `400`, safe snapshot framing `{**frame, "type": "snapshot"}`, malformed `Origin: http://[` -> `403`/WS `1008`, binary WS -> `1003` & `ws_max_size` -> `1009`, strict `160`-wall cap for `10x10` mazes) |
+| `d414` Replay Validation | `artifacts/d428_stage8_replay.jsonl` — **`120/120` frames valid** against read-only `d414` `ObservatoryAdapter` (`144` nodes), **`7,121,834` bytes (`6.79 MiB < 8 MiB`)**, live HTTP upload `200 OK` |
+| `R3` Zero-Pickle Byte Restart | `/api/kill_restart_bytes` **`784,251` bytes** (`sha=c33437271d8a`), exact **`0.0` round-trip error**, all `88×88` learned wall scars preserved across rebirth |
+| `New Maze` Wall-Geometry Diff | Live UI button verified: seed `42811` (`26251d2d3e557965`) → seed `892277` (`f4e3554a745de328`), `changed = true` |
+| Procedural Presets Verified (UI + WS) | `rat_labyrinth_8x8` (`48w`), `grand_gauntlet_10x10` (`78w`), `causal_quest_8x8` (`49w`), `tolman_rewiring_8x8` (`49w`), `full_stack_survival_8x8` (`48w`), `branching_deadend_8x8` (`49w`) — `0` wall crossings, `0` Lyapunov violations, `SM logdet err < 1e-10` |
+| Headless Chrome (`1440×900`) Clean Lab Mode | `Physics Inspector` **collapsed by default** (`aria-expanded="false"`), maze canvas **`894×712` (`62.08% ≥ 58%` viewport width)**, exactly **3 sidebar cards**, live plain-English narrator active, **`scrollOverflowX == 0`**, **`scrollOverflowY == 0`**, **`0` console / `0` page / `0` WebGL errors (`glErr == 0`)** |
+| Headless Chrome (`1440×900`) Inspector Drawer | Toggled OPEN (`496×828` slide-over, `scrollOverflowX == 0`, `scrollOverflowY == 0`, `glErr == 0`) with all Wave-12/13 telemetry & single-factor ablation controls, then toggled CLOSED cleanly |
+| Post-Test Server Cleanup | Test server terminated cleanly; `lsof -i :18426` verified **`PORT_18426_FREE`** |
+| Verification Screenshots | `d428_observatory_preview.png` (Clean Lab) and `d428_observatory_inspector.png` (Physics Inspector) |
