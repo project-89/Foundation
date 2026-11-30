@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "2026-11-30T02:28:45Z",
+  "scan_root": "/Users/parzival/workspace/oneirocom/project89/wt-d427-organ4b-fiber-lm",
+  "dev_seeds": [
+    42701,
+    42702,
+    42703,
+    42704
+  ],
+  "fresh_seeds": [
+    42711,
+    42712,
+    42713,
+    42714,
+    42715,
+    42716,
+    42717,
+    42718,
+    42719,
+    42720,
+    42721,
+    42722,
+    42723,
+    42724,
+    42725,
+    42726,
+    42727,
+    42728,
+    42729,
+    42730
+  ],
+  "self_disjoint": true,
+  "n_external_json_scanned": 17966,
+  "n_external_py_scanned": 2069,
+  "external_json_overlaps": [],
+  "external_py_overlaps": [],
+  "internal_dev_json_hits": [],
+  "bare_assert_files": [],
+  "pure_physics_ast_audit": {
+    "files_scanned": [
+      "__init__.py",
+      "check_seed_disjointness.py",
+      "d427_data.py",
+      "d427_engine.py",
+      "d427_tasks.py",
+      "generate_report.py",
+      "run_d427.py"
+    ],
+    "violations": [],
+    "clean": true
+  },
+  "clean": true
+}
