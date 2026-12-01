@@ -3,8 +3,9 @@ Rung 0 (substrate) — UNSUPERVISED CONTEXT-ROUTED LOCAL FIBER SELECTION, TWO-SU
 MAHALANOBIS GOLDILOCKS SPECTRAL BAND, AND LINEAR MIXTURE TOP-1 PRESERVATION VS.
 ADDITIVE GIBBS LOG-TILTING INVERSION
 (Wave 16-B formalization closing Weld 2 against the oracle-routing / static-midpoint wall in
-`d430 TG4` & `Platonic W4`, and formalizing the two cross-family empirical laws discovered in
-`d430 TG1` `m8` and `d430 TG6` `M10`; rooted onto `MotherPrimitive`,
+`d430 TG4` & `Platonic W4`, and formalizing the geometric laws motivated by cross-family empirical
+findings in `d430 TG1` (`m8`) and `d430 TG6` (`M10` Gibbs-tilting Top-1 regression vs. `D7`
+linear-mixture Top-1 preservation); rooted onto `MotherPrimitive`,
 `ContinuousCurveFiberSymbolicTransport`, `FoldCoreGaugeCapitalBridge`,
 `MetricCompatibilityAndShrinkage`, and `CacheBurstinessPortalAndLoopClosure`).
 
@@ -14,7 +15,8 @@ zero custom axioms):
 1. **Unsupervised Context-Routed Local Fiber Selection (`context_routed_local_fiber_selection`,
    `.rooted` via `MotherPrimitive.motherEnergy`, `procrustesBondCoupling : Coupling (Fin 2)`,
    `ContinuousCurveFiberSymbolicTransport`, & `FoldCoreGaugeCapitalBridge`):**
-   Eliminates oracle domain routing from Wave 14 Theorem 4's affine fiber-localized involution:
+   Replaces the runtime oracle domain index in Wave 14 Theorem 4's affine fiber-localized involution
+   with deterministic nearest-centroid Voronoi routing over a given codebook `(c, m, P)`:
    - **(a) Unsupervised Query-Driven `MotherPrimitive` Resonance Routing & Cold-Index Coherence Capital:**
      Defines `contextBondEnergy q c_vec := geomContextEnergy q c_vec` via `MotherPrimitive.motherEnergy`
      on `procrustesBondCoupling : Coupling (Fin 2)` with unitary identity connection
@@ -29,16 +31,17 @@ zero custom axioms):
      - Whenever `∀ j ≠ iStar, δ_sep ≤ euclidNorm (c iStar - c j)` and `euclidNorm (q - c iStar) < δ_sep / 2`,
        every rival `j ≠ iStar` satisfies the exact sharp positive routing margin
        `0 < (δ_sep / 2) * (δ_sep - 2 * euclidNorm (q - c iStar)) ≤ contextBondEnergy q (c j) - contextBondEnergy q (c iStar)`
-       and `contextRouter hk c q = iStar` uniquely with ZERO oracle labels;
+       and `contextRouter hk c q = iStar` uniquely with ZERO runtime oracle index;
      - `FoldCoreGaugeCapitalBridge` cold-index bridge: orthonormal centroids attain `δ_sep = √2`,
-       maximal cold-index coherence capital `participationRatio (gramMatrix c) = k`, exact
-       `contextBondEnergy` softmax concentration
-       `exp(-β * contextBondEnergy (c iStar) (c iStar)) / ∑ j, exp(-β * contextBondEnergy (c iStar) (c j)) = coldRadarTargetProb k β`
-       (strictly `> 1 / k` for `0 < β`, `2 ≤ k`), and zero-oracle routing on every
-       ball `euclidNorm (q - c iStar) < √2 / 2`; conversely, rank-1 centroid collapse forces
-       `participationRatio (gramMatrix c) = 1` and identically zero routing margin across all queries;
+       cold-index coherence capital `participationRatio (gramMatrix c) = k` (attaining
+       `FoldCoreGaugeCapitalBridge`'s upstream `PR ≤ k` ceiling), exact `contextBondEnergy` softmax
+       concentration at query `q = c iStar`
+       (`exp(-β * contextBondEnergy (c iStar) (c iStar)) / ∑ j, exp(-β * contextBondEnergy (c iStar) (c j)) = coldRadarTargetProb k β`,
+       strictly `> 1 / k` for `0 < β`, `2 ≤ k`), and zero-oracle routing on every ball
+       `euclidNorm (q - c iStar) < √2 / 2`; conversely, identical-centroid collapse `c_col := fun _ => u`
+       forces `participationRatio (gramMatrix c_col) = 1` and identically zero routing margin across all queries;
    - **(b) Zero-Error End-to-End Unsupervised Local Fiber & `GaugeFoldState` Recovery:**
-     - Exact `FoldCoreGaugeCapitalBridge.GaugeFoldState` isomorphism: for every `m` and orthogonal projector
+     - Exact `FoldCoreGaugeCapitalBridge.GaugeFoldState` representation: for every `m` and orthogonal projector
        `P` (`IsOrthProjector P`), `affineReflectPacket m P := ⟨1 - 2 • P, 2 • (P *ᵥ m)⟩` lies in `O(D) ⋉ ℝ^D`
        (`IsOrthogonal (affineReflectPacket m P).R`), is an exact monoid involution
        `gaugeFoldComp pkt pkt = gaugeFoldId D`, and satisfies `gaugeFoldAction pkt x = affineReflect m P x`;
@@ -50,7 +53,7 @@ zero custom axioms):
        equal-norm polarity axes `e : Fin k → Fin D → ℝ` and unlabelled perturbed queries `q i`
        (`euclidNorm (q i - c i) < δ_sep / 2`), BOTH the shared rank-`k` fiber projector `fiberProjector e`
        AND local rank-1 projectors `vecMulVec (e i) (e i)` achieve **exact zero** end-to-end swap residual
-       (`0`) with ZERO oracle routing—breaking every global origin-anchored Householder reflection's
+       (`0`) with ZERO runtime oracle index—breaking every global origin-anchored Householder reflection's
        `(1 - 1 / k) * ∑ ‖a_i - b_i‖² + 4 * ∑ (m_i ⬝ᵥ u)²` obstruction floor (strictly `> 0` for `2 ≤ k`);
    - **(c) Sharp Boundary Failure, Exact Pythagorean Misrouting Swap-Error Law & Adversarial Converse:**
      - Along the chord `chordQuery (c iStar) (c j) t := (1 - t) • c iStar + t • c j` (`δ_ij := euclidNorm (c iStar - c j)`):
@@ -93,49 +96,71 @@ zero custom axioms):
        (`unitCos ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q) < unitCos z_sub ((1 - P_dom) *ᵥ q)`), `0 < κ_max` and
        for ALL `κ > 0`, `mahalCos z_sub q < mahalCos h q ↔ κ < κ_max` and
        `mahalCos h q < mahalCos z_sub q ↔ κ_max < κ`;
-     - Whenever `κ_min < κ_max`, every `κ ∈ (κ_min, κ_max) ⊂ (1, ∞)` simultaneously beats BOTH `z_dom`
-       (where unwhitened `κ = 1` fails) AND `z_sub` (where hard PC deletion `κ = ∞` fails);
-     - Constructive universal realization for EVERY `P_dom` admitting 1 unit dominant vector and 2 orthonormal
-       sub-dominant vectors (in particular every `D ≥ 3`), exhibiting `κ_min = 10 < 16 < κ_max < 100`;
-   - **(b) Linear Probability Mixture Top-1 Preservation vs. Additive Gibbs Tilting Top-1 Inversion
-     (`d430 TG6` `M10`, welded to Wave 15 `unigram_cache_vs_geometric_context_separation`):**
-     - **(b1) Exact sharp Top-1 preservation for convex linear mixtures `linearMix p_base p_geom α`:**
+     - **Conditional band characterization & sufficient non-emptiness criterion:** every
+       `κ ∈ (κ_min, κ_max)` (conditional on `κ_min < κ_max`; empty if `κ_min ≥ κ_max`, see SCOPE)
+       simultaneously beats BOTH `z_dom` (where unwhitened `κ = 1` fails) AND `z_sub` (where hard PC
+       deletion `κ = ∞` fails); moreover, at the unique distractor-crossover scale `κ_bal := (c_dom / c_sub)²`
+       where `|mahalCos z_dom q| = mahalCos z_sub q`, whenever `1 ≤ κ_bal` and
+       `c_dom² * (a_h² + κ_bal * b_h²) < (s_dom + κ_bal * s_sub)²`, we prove `1 < κ_min < κ_bal < κ_max`
+       directly (sufficient, not necessary, for band non-emptiness);
+     - Constructive universal realization for EVERY orthogonal projector `P_dom` admitting 1 unit dominant
+       vector `u_dom` and 2 orthonormal sub-dominant vectors `e₁, e₂` (i.e., `rank(P_dom) ≥ 1` and
+       `corank(P_dom) ≥ 2`, achievable for every `D ≥ 3`), exhibiting `κ_min = 10 < 16 < κ_max < 100`;
+   - **(b) Linear Probability Mixture Uniform Top-1 Preservation vs. Additive Gibbs Tilting Non-Uniform Inversion
+     (`d430 TG6` `M10`/`D7`, welded to Wave 15 `unigram_cache_vs_geometric_context_separation`):**
+     - **(b1) Exact sharp uniform Top-1 preservation for convex linear mixtures `linearMix p_base p_geom α`:**
        For any `IsProbDist p_base` with confident Top-1 `wStar` satisfying `∀ w ≠ wStar, δ ≤ p_base wStar - p_base w`
-       (`0 < δ`), and ANY `IsProbDist p_geom`:
+       (`0 < δ`), ANY `IsProbDist p_geom`, and `0 ≤ α ≤ 1`:
+       `IsProbDist (linearMix p_base p_geom α)` and
        `δ - α * (δ + 1) ≤ linearMix p_base p_geom α wStar - linearMix p_base p_geom α w`, so `wStar` remains
-       strict global Top-1 for EVERY `p_geom` whenever `0 ≤ α < δ / (δ + 1)`. Proves runner-up gap attainment
-       when `2 ≤ V`, AND proves exact **double sharpness** whenever `p_base wStar - p_base w₂ = δ` (`w₂ ≠ wStar`):
-       both point-mass `δ_{w₂}` (exact tie at `α = δ / (δ + 1)`, strict flip for all `α ∈ (δ / (δ + 1), 1]`)
-       AND strictly positive Wave 15 `MotherPrimitive` Gibbs pullbacks `geomContextProb p_base β b u`
-       (strict flip for EVERY `α ∈ (δ / (δ + 1), 1]` at sufficiently large finite `β > 0`);
+       strict global Top-1 **uniformly over EVERY `p_geom`** whenever `0 ≤ α < δ / (δ + 1)`. Proves runner-up
+       gap attainment when `∃ w' ≠ wStar`, AND proves exact **double sharpness** whenever
+       `p_base wStar - p_base w₂ = δ` (`w₂ ≠ wStar`): both point-mass `δ_{w₂}` (exact tie at `α = δ / (δ + 1)`,
+       strict flip for all `α ∈ (δ / (δ + 1), 1]`) AND (under `IsPosProbDist p_base`) strictly positive
+       Wave 15 `MotherPrimitive` Gibbs pullbacks `geomContextProb p_base β b u` (strict flip for EVERY
+       `α ∈ (δ / (δ + 1), 1]` at sufficiently large finite `β > 0`);
      - **(b2) Wave 15 novel-token victory weld:** consuming `unigram_cache_vs_geometric_context_separation`,
        on any unseen zero-count novel token `w` (`q_cache w = 0`) with `p_base w < p_geom w`, for `0 < α < 1`
        and `0 < lam < 1`, `linearMix p_base p_geom α` strictly beats `p_base` (`> 0`) and strictly beats
        `cacheMix p_base q_cache lam` in log-likelihood by exact margin
        `(log p_mix(w) - log p_base(w)) + |log (1 - lam)| > |log (1 - lam)|`
        (simultaneously with strict global Top-1 preservation of `wStar` whenever `0 < α < δ / (δ + 1)`);
-     - **(b3) Additive Gibbs log-tilting Top-1 inversion obstruction:** for `p_tilt := geomContextProb p_base β b u`
-       rooted to `MotherPrimitive` bond energy `geomContextEnergy b (u w) = -⟨b, u w⟩`, for ANY rival `w'`
-       with higher alignment `⟨b, u wStar⟩ < ⟨b, u w'⟩`, Top-1 flips (`p_tilt wStar < p_tilt w'`) **if and only if**
+     - **(b3) Exact pairwise additive Gibbs log-tilting inversion threshold:** for
+       `p_tilt := geomContextProb p_base β b u` (`IsPosProbDist p_base`) rooted to `MotherPrimitive` bond
+       energy `geomContextEnergy b (u w) = -⟨b, u w⟩`, for ANY rival `w'` with higher alignment
+       `⟨b, u wStar⟩ < ⟨b, u w'⟩`, the **pairwise** probability ordering between `wStar` and `w'` inverts
+       (`p_tilt wStar < p_tilt w'`) **if and only if**
        `gibbsFlipBeta p_base b u wStar w' := log (p_base wStar / p_base w') / (⟨b, u w'⟩ - ⟨b, u wStar⟩) < β`
-       (exact tie at `=`, preserved iff `<`), strictly positive whenever `p_base w' < p_base wStar`; directly
-       contrasted by proving that at ANY `β > gibbsFlipBeta` where `p_tilt` strictly flips Top-1, wrapping that
-       same `p_tilt` inside `linearMix p_base p_tilt α` (`0 ≤ α < δ / (δ + 1)`) strictly restores and preserves
-       `wStar` as global Top-1.
+       (exact pairwise tie at `=`, pairwise order `p_tilt w' < p_tilt wStar` preserved iff `β < β_flip`),
+       with `0 < β_flip` whenever `p_base w' < p_base wStar`;
+     - **(b4) Uniform-vs-non-uniform Top-1 asymmetry:** whereas `linearMix` preserves global Top-1 `wStar`
+       **uniformly** over ALL `IsProbDist p_geom` for every `0 ≤ α < δ / (δ + 1)` depending ONLY on `δ`,
+       for additive Gibbs log-tilting **NO `β > 0` preserves global Top-1 uniformly** over unconstrained
+       alignments `(b, u)`: for EVERY `IsPosProbDist p_base`, EVERY rival `w' ≠ wStar`, and EVERY `β > 0`,
+       there exist 1D `(b : Fin 1 → ℝ)` and `(u : Fin V → Fin 1 → ℝ)` with `gibbsFlipBeta < β` and
+       `geomContextProb p_base β b u wStar < geomContextProb p_base β b u w'` (strictly breaking global Top-1),
+       while wrapping that exact `geomContextProb p_base β b u` inside `linearMix` at any `0 ≤ α < δ / (δ + 1)`
+       still uniformly preserves `wStar` as strict global Top-1.
 
 SCOPE (honest; do not round up):
 - **External code boundary:** This module formalizes standalone mathematical laws motivated by
-  `d430` (`TG1 m8`, `TG4`, `TG6 M10`) and `Platonic W4`. No formal equivalence between these Lean
+  `d430` (`TG1 m8`, `TG4`, `TG6 M10`/`D7`) and `Platonic W4`. No formal equivalence between these Lean
   definitions and any Python script, neural network, or empirical benchmark metric is proved here.
 - **Theorem 1 scope & rooting disclosure:** Carries `root := .rooted` via `contextBondEnergy`, which
   equals `CacheBurstinessPortalAndLoopClosure.geomContextEnergy` — the exact 2-site
   `MotherPrimitive.motherEnergy` evaluation on `procrustesBondCoupling : Coupling (Fin 2)` with the
   identity connection `procrustesConn (N := 1) 1` (which IS orthogonal/unitary and reciprocal).
-  - The unsupervised router `contextRouter` is discrete deterministic `argmin` over `Fin k` (breaking
-    exact ties by smallest index; no continuous-time Kuramoto/Lohe ODE convergence is formalized here).
-  - `contextRouter` and `routedAffineReflect` receive ZERO oracle domain label `iStar`; however, the
-    codebook `(c, m, P)` of unit centroids, domain midpoints, and orthogonal projectors is taken as
-    fixed input (no online clustering or unsupervised discovery of `c, m, P` from raw data is formalized).
+  - The router `contextRouter` is discrete deterministic `argmin` over `Fin k` (breaking exact ties by
+    smallest index; no continuous-time Kuramoto/Lohe ODE convergence is formalized here).
+  - `contextRouter` and `routedAffineReflect` receive ZERO runtime domain label `iStar`; however, the
+    index-aligned codebook `(c_i, m_i, P_i)` of unit centroids, domain midpoints, and orthogonal projectors
+    is provided as fixed (supervised) input, and correctness is proved on the disjoint Voronoi balls
+    `euclidNorm (q - c iStar) < δ_sep / 2` (which already uniquely determine `iStar`). Neither online
+    codebook discovery nor whether empirical context vectors satisfy `euclidNorm (q - c iStar) < δ_sep / 2`
+    is formalized here.
+  - Part (a4) proves `PR = 1` and identically zero routing margin specifically for identical-centroid
+    collapse `c_col := fun _ => u` (by contrast, a general rank-1 Gram matrix such as `c_i = ±u` also
+    has `PR = 1` while retaining nonzero margin `2 * ⟨q, u⟩`).
   - Part (c)'s Pythagorean swap-error law `‖err‖² = 4 (‖(1 - P_j) d‖² + ‖P_j (m_{i*} - m_j)‖²)` shows
     exact zero error can still occur upon misrouting if and only if BOTH `P_j d = d` AND
     `P_j (m_{i*} - m_j) = 0` (purely neutral midpoint shift orthogonal to `P_j`); strict positive error
@@ -145,23 +170,35 @@ SCOPE (honest; do not round up):
   `MotherPrimitive.motherEnergy` and `procrustesBondCoupling : Coupling (Fin 2)`.
   - **Honest connection disclosure:** In Part (a), `mahalBondEnergy (goldilocksBath κ P_dom) x y` evaluates
     `MotherPrimitive.motherEnergy` with connection `procrustesConn (G κ)⁻¹`, which is symmetric/reciprocal
-    and `PosDef` for all `κ > 0`, and is NOT orthogonal/unitary for `κ ≠ 1` (this is an exact bilinear
-    evaluation of `motherEnergy`, not a polarization identity). In Part (b), `geomContextEnergy` uses the
-    unitary/reciprocal identity connection `procrustesConn 1`.
+    and `PosDef` for all `κ > 0`, and is generally not orthogonal/unitary when `κ ≠ 1` and `P_dom ≠ 0`
+    (when `P_dom = 0`, `G(κ) = 1` for all `κ`; non-orthogonality is an informal remark, not proved in this
+    file, and this is an exact bilinear evaluation of `motherEnergy`, not a polarization identity). In
+    Part (b), `geomContextEnergy` uses the unitary/reciprocal identity connection `procrustesConn 1`.
   - **Part (a) scope:** Models a frozen two-eigenvalue spectral bath `κ P_dom + (1 - P_dom)` competing a
     single target `h` against a single unit dominant distractor `z_dom` and a single unit sub-dominant
     distractor `z_sub` (no multi-level continuous spectra, finite-sample covariance estimation, or
     stochastic query ensembles). When unwhitened (`κ = 1`) fails against `z_dom`, the lower threshold iff
     `|mahalCos z_dom q| < mahalCos h q ↔ κ_min < κ` holds unconditionally for all `κ ≥ 1` (and for all
     `κ > 0` whenever `s_dom ≤ |c_dom| * a_h`, since otherwise a second positive root `r₁ ∈ (0, 1]` exists
-    below `1`).
+    below `1`). Importantly, simultaneous failure of both extremes (`κ = 1` and `κ → ∞`) does **not** by
+    itself guarantee `κ_min < κ_max`: for example, in `D = 4` with `P_dom = diag(1, 1, 0, 0)`,
+    `h = (1, 0, 1, 0)`, `q = (0.1, √0.99, 0.1, √0.99)`, `z_dom = (0.1, √0.99, 0, 0)`,
+    `z_sub = (0, 0, 0.1, √0.99)`, both extremes fail yet `κ_min = 99 > κ_max ≈ 0.0101` (empty band).
+    Thus `(a2)` characterizes `(κ_min, κ_max)` conditionally on `κ_min < κ_max` plus an explicit sufficient
+    non-emptiness criterion at `κ_bal = (c_dom / c_sub)²`, while `(a3)` constructively proves non-emptiness
+    (`κ_min = 10 < 16 < κ_max < 100`) for every projector admitting unit `u_dom` and orthonormal `e₁, e₂`.
   - **Part (b) scope:** Models static finite-vocabulary (`Fin V`) distributions (`IsProbDist` /
     `IsPosProbDist`) and fixed-temperature Boltzmann–Gibbs tilts `geomContextProb` (no dynamic n-gram
     counting, token-window smoothing, or online adaptation of `b, u`). The threshold `δ / (δ + 1)` is the
     sharp worst-case universal Top-1 preservation bound over ALL `p_geom` (and even over strictly positive
     `geomContextProb` pullbacks as `β → ∞`); for a particular favorable `p_geom`, Top-1 can remain
     preserved at larger `α`. Strict novel-token log-likelihood gain requires `0 < α` (at `α = 0`,
-    `linearMix` reduces to `p_base`).
+    `linearMix` reduces to `p_base`). In Part (b3), the `β_flip` trichotomy is strictly **pairwise**
+    (`wStar` vs. `w'`, not global Top-1 when other rivals exist). In Part (b4), the non-existence of a
+    uniform Top-1-preserving `β > 0` for Gibbs tilting holds over unconstrained alignments `(b, u)`
+    (scaling `u w'` as `O(1 / β)`; if alignments are uniformly bounded by `|⟨b, u w⟩| ≤ M`, then
+    `0 ≤ β < log (p_base wStar / p_base w₂) / (2 * M)` does preserve global Top-1, whereas `linearMix`'s
+    `δ / (δ + 1)` bound requires no bound on `(b, u)` or `p_geom` beyond `IsProbDist p_geom`).
 -/
 import Mathlib
 import Foundation.Meta
@@ -545,21 +582,21 @@ and `FoldCoreGaugeCapitalBridge`:
    with exact sharp positive routing margin `(δ_sep / 2) * (δ_sep - 2 * euclidNorm (q - c iStar))` on
    every `δ_sep / 2` ball around unit centroids separated by `δ_sep` (equivalently off-diagonal cosine
    `≤ 1 - δ_sep² / 2`), welded to `FoldCoreGaugeCapitalBridge`'s orthonormal `PR = k` (with exact
-   `contextBondEnergy` softmax concentration `= coldRadarTargetProb k β > 1 / k`) vs. rank-1 `PR = 1`
-   cold-index coherence capital dichotomy;
+   `contextBondEnergy` softmax concentration at query `q = c iStar` equal to `coldRadarTargetProb k β > 1 / k`)
+   vs. identical-centroid collapse (`fun _ => u`, `PR = 1`, zero margin);
 2. **(b) Zero-Error End-to-End Unsupervised Local Fiber & `GaugeFoldState` Recovery:**
    Realizes `affineReflect m P` as an exact `O(D) ⋉ ℝ^D` involutive `GaugeFoldState` packet, proves
    exact zero bilateral swap error and neutral preservation for `routedAffineReflect` inside the
    `δ_sep / 2` basin, and breaks global Householder's `(1 - 1 / k)` multi-domain obstruction floor to
-   exact `0` with ZERO oracle domain routing (under both shared `fiberProjector e` and local rank-1
+   exact `0` with ZERO runtime oracle domain index (under both shared `fiberProjector e` and local rank-1
    projectors);
 3. **(c) Sharp Boundary Failure & Exact Pythagorean Misrouting Swap-Error Converse:**
    At exact half-separation `t = 1 / 2` along `chordQuery (c iStar) (c j) t` (and at the unit spherical
    midpoint `unitVec (c iStar + c j)`), the routing margin vanishes identically; strictly past half-separation
-   (`t > 1 / 2`), `contextRouter` strictly fails to select `iStar` (and selects `j` for every
-   `t ∈ (1 / 2, 3 / 2)` when `(iStar, j)` attains minimum separation `δ_sep`), incurring exact Pythagorean
-   squared swap error `4 * (‖(1 - P_j) d‖² + ‖P_j (m_{i*} - m_j)‖²)` — strictly positive iff
-   `P_j *ᵥ d ≠ d ∨ P_j *ᵥ (m_{i*} - m_j) ≠ 0`. -/
+   (`t > 1 / 2`, for distinct centroids `c iStar ≠ c j`), `contextRouter` strictly fails to select `iStar`
+   (and selects `j` for every `t ∈ (1 / 2, 3 / 2)` when `(iStar, j)` attains minimum separation `δ_sep`),
+   incurring exact Pythagorean squared swap error `4 * (‖(1 - P_j) d‖² + ‖P_j (m_{i*} - m_j)‖²)` — strictly
+   positive iff `P_j *ᵥ d ≠ d ∨ P_j *ᵥ (m_{i*} - m_j) ≠ 0`. -/
 theorem context_routed_local_fiber_selection :
     -- (a) Unsupervised MotherPrimitive resonance routing & FoldCore cold-index coherence capital
     ((∀ {D : ℕ} (q c_vec : Fin D → ℝ), contextBondEnergy q c_vec = -dotProduct q c_vec) ∧
@@ -814,12 +851,12 @@ theorem context_routed_local_fiber_selection :
         intro j; rw [contextBondEnergy_eq_neg_dot]; change -β * -dot (c iStar) (c j) = _; ring
       simp_rw [hrew]
       exact (hrad.2.2 iStar β).2.1
-  · -- (a4) Rank-1 centroid collapse -> PR = 1 & identically zero routing margin
+  · -- (a4) Identical-centroid collapse -> PR = 1 & identically zero routing margin
     intro k D hk u hu
     dsimp only
     have hcol := (foldCore_cold_index_coherence_capital_radar_law (D := D) hk).1 u hu
     exact ⟨hcol.1, fun q _ _ => by rw [contextBondEnergy_eq_neg_dot]; ring⟩
-  · -- (b1) Exact GaugeFoldState isomorphism
+  · -- (b1) Exact GaugeFoldState representation
     intro D m P hP
     exact affineReflectPacket_props m P hP
   · -- (b2) Zero-oracle end-to-end routed local fiber involution & swap
@@ -1057,7 +1094,10 @@ def goldilocksBath {D : ℕ} (κ : ℝ) (P_dom : Matrix (Fin D) (Fin D) ℝ) :
 
 /-- Exact closed-form lower Goldilocks threshold `κ_min` above which symmetric two-subspace
 Mahalanobis beats the dominant hub distractor `z_dom`: larger root of
-`(s_dom + κ * s_sub)² - c_dom² * (a_h² + κ * b_h²) = 0`. -/
+`(s_dom + κ * s_sub)² - c_dom² * (a_h² + κ * b_h²) = 0`.
+**Domain of validity:** equals the stated root when `0 ≤ s_dom`, `0 < s_sub`, and unwhitened
+fails/ties (`unitCos h q ≤ |unitCos z_dom q|`, guaranteeing `A = s_sub² > 0` and discriminant `≥ 0`);
+outside this guarded domain the real formula returns an unconstrained real value. -/
 noncomputable def goldilocksKappaMin (a_h b_h s_dom s_sub c_dom : ℝ) : ℝ :=
   let A := s_sub ^ 2
   let B := 2 * s_dom * s_sub - c_dom ^ 2 * b_h ^ 2
@@ -1066,7 +1106,11 @@ noncomputable def goldilocksKappaMin (a_h b_h s_dom s_sub c_dom : ℝ) : ℝ :=
 
 /-- Exact closed-form upper Goldilocks threshold `κ_max` below which symmetric two-subspace
 Mahalanobis beats the sub-dominant distractor `z_sub`: positive root of
-`(c_sub² * b_h² - s_sub²) * κ² + (c_sub² * a_h² - 2 * s_dom * s_sub) * κ - s_dom² = 0`. -/
+`(c_sub² * b_h² - s_sub²) * κ² + (c_sub² * a_h² - 2 * s_dom * s_sub) * κ - s_dom² = 0`.
+**Domain of validity:** equals the stated unique positive root when `0 < s_dom`, `0 ≤ s_sub`,
+`0 < c_sub`, and hard PC deletion fails (`s_sub / (b_h * b_q) < c_sub / b_q`, guaranteeing
+`A = c_sub² * b_h² - s_sub² > 0` and discriminant `> 0`); outside this guarded domain the real
+formula returns an unconstrained real value. -/
 noncomputable def goldilocksKappaMax (a_h b_h s_dom s_sub c_sub : ℝ) : ℝ :=
   let A := c_sub ^ 2 * b_h ^ 2 - s_sub ^ 2
   let B := c_sub ^ 2 * a_h ^ 2 - 2 * s_dom * s_sub
@@ -1079,7 +1123,12 @@ def linearMix {V : ℕ} (p_base p_geom : Fin V → ℝ) (α : ℝ) (w : Fin V) :
   (1 - α) * p_base w + α * p_geom w
 
 /-- Exact critical inverse temperature `β_flip = log (p_base wStar / p_base w') / (⟨b, u w'⟩ - ⟨b, u wStar⟩)`
-at which additive Gibbs log-tilting `geomContextProb p_base β b u` flips Top-1 from `wStar` to `w'`. -/
+at which additive Gibbs log-tilting `geomContextProb p_base β b u` inverts the **pairwise**
+probability ordering between `wStar` and `w'`.
+**Domain of validity:** equals the stated pairwise inversion threshold when `IsPosProbDist p_base`
+and `dotProduct b (u wStar) < dotProduct b (u w')` (guaranteeing positive probabilities and
+strictly positive denominator); outside this guarded domain the real formula returns an
+unconstrained real value. -/
 noncomputable def gibbsFlipBeta {V D : ℕ} (p_base : Fin V → ℝ) (b : Fin D → ℝ)
     (u : Fin V → Fin D → ℝ) (wStar w' : Fin V) : ℝ :=
   Real.log (p_base wStar / p_base w') / (dotProduct b (u w') - dotProduct b (u wStar))
@@ -1577,9 +1626,32 @@ private lemma gibbs_sharp_linearMix_flip {V : ℕ} {p_base : Fin V → ℝ}
     nlinarith
   linarith
 
-private lemma goldilocks_core_analysis {D : ℕ} {P_dom : Matrix (Fin D) (Fin D) ℝ}
+private lemma goldilocks_bal_sufficient
+    {a_h b_h a_q b_q s_dom s_sub c_dom c_sub κ_min κ_max f_hq f_dom f_sub : ℝ}
+    (haq : 0 < a_q) (hbq : 0 < b_q) (hcs : 0 < c_sub)
+    (hkmin_gt1 : 1 < κ_min)
+    (hκbal_ge1 : 1 ≤ (c_dom / c_sub) ^ 2)
+    (hbal_beats : c_dom ^ 2 * (a_h ^ 2 + (c_dom / c_sub) ^ 2 * b_h ^ 2) < (s_dom + (c_dom / c_sub) ^ 2 * s_sub) ^ 2)
+    (hdom_eq : f_dom = c_dom / Real.sqrt (a_q ^ 2 + (c_dom / c_sub) ^ 2 * b_q ^ 2))
+    (hsub_eq : f_sub = c_sub * Real.sqrt ((c_dom / c_sub) ^ 2) / Real.sqrt (a_q ^ 2 + (c_dom / c_sub) ^ 2 * b_q ^ 2))
+    (hdom_iff : |f_dom| < f_hq ↔ c_dom ^ 2 * (a_h ^ 2 + (c_dom / c_sub) ^ 2 * b_h ^ 2) < (s_dom + (c_dom / c_sub) ^ 2 * s_sub) ^ 2)
+    (hlow_iff : |f_dom| < f_hq ↔ κ_min < (c_dom / c_sub) ^ 2)
+    (hhigh_iff : f_sub < f_hq ↔ (c_dom / c_sub) ^ 2 < κ_max) :
+    |f_dom| = f_sub ∧ 1 < κ_min ∧ κ_min < (c_dom / c_sub) ^ 2 ∧ (c_dom / c_sub) ^ 2 < κ_max := by
+  have hκbal_pos : 0 < (c_dom / c_sub) ^ 2 := by linarith
+  have hq_pos : 0 < a_q ^ 2 + (c_dom / c_sub) ^ 2 * b_q ^ 2 :=
+    add_pos (sq_pos_of_pos haq) (mul_pos hκbal_pos (sq_pos_of_pos hbq))
+  have hmatch : |f_dom| = f_sub := by
+    rw [hdom_eq, hsub_eq, abs_div, abs_of_pos (Real.sqrt_pos.mpr hq_pos),
+      Real.sqrt_sq_eq_abs, abs_div, abs_of_pos hcs, mul_div_cancel₀ _ hcs.ne']
+  have hdom_beats : |f_dom| < f_hq := hdom_iff.mpr hbal_beats
+  have hkmin_lt : κ_min < (c_dom / c_sub) ^ 2 := hlow_iff.mp hdom_beats
+  have hlt_kmax : (c_dom / c_sub) ^ 2 < κ_max := hhigh_iff.mp (by rw [← hmatch]; exact hdom_beats)
+  exact ⟨hmatch, hkmin_gt1, hkmin_lt, hlt_kmax⟩
+
+private lemma goldilocks_closed_and_limits {D : ℕ} {P_dom : Matrix (Fin D) (Fin D) ℝ}
     (hP : IsOrthProj P_dom) (h q z_dom z_sub : Fin D → ℝ)
-    (hhd : P_dom *ᵥ h ≠ 0) (hhs : (1 - P_dom) *ᵥ h ≠ 0)
+    (hhs : (1 - P_dom) *ᵥ h ≠ 0)
     (hqd : P_dom *ᵥ q ≠ 0) (hqs : (1 - P_dom) *ᵥ q ≠ 0)
     (hzd_dom : P_dom *ᵥ z_dom = z_dom) (hzd_unit : dotProduct z_dom z_dom = 1)
     (hzs_sub : (1 - P_dom) *ᵥ z_sub = z_sub) (hzs_unit : dotProduct z_sub z_sub = 1) :
@@ -1591,8 +1663,6 @@ private lemma goldilocks_core_analysis {D : ℕ} {P_dom : Matrix (Fin D) (Fin D)
     let s_sub := dotProduct ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q)
     let c_dom := dotProduct z_dom q
     let c_sub := dotProduct z_sub q
-    let κ_min := goldilocksKappaMin a_h b_h s_dom s_sub c_dom
-    let κ_max := goldilocksKappaMax a_h b_h s_dom s_sub c_sub
     (∀ κ : ℝ, 0 < κ →
       mahalCos (goldilocksBath κ P_dom) h q
         = (s_dom + κ * s_sub)
@@ -1622,33 +1692,8 @@ private lemma goldilocks_core_analysis {D : ℕ} {P_dom : Matrix (Fin D) (Fin D)
       (nhds 0) ∧
     Filter.Tendsto (fun κ : ℝ => mahalCos (goldilocksBath κ P_dom) z_sub q) Filter.atTop
       (nhds (unitCos z_sub ((1 - P_dom) *ᵥ q))) ∧
-    (0 ≤ s_dom → 0 < s_sub → unitCos h q ≤ |unitCos z_dom q| →
-      1 ≤ κ_min ∧
-      (unitCos h q < |unitCos z_dom q| → 1 < κ_min) ∧
-      (∀ κ : ℝ, 1 ≤ κ →
-        (|mahalCos (goldilocksBath κ P_dom) z_dom q| < mahalCos (goldilocksBath κ P_dom) h q ↔
-          κ_min < κ)) ∧
-      (s_dom ≤ |c_dom| * a_h →
-        ∀ κ : ℝ, 0 < κ →
-          (|mahalCos (goldilocksBath κ P_dom) z_dom q| < mahalCos (goldilocksBath κ P_dom) h q ↔
-            κ_min < κ))) ∧
-    (0 < s_dom → 0 ≤ s_sub → 0 < c_sub →
-      unitCos ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q) < unitCos z_sub ((1 - P_dom) *ᵥ q) →
-      0 < κ_max ∧
-      (∀ κ : ℝ, 0 < κ →
-        (mahalCos (goldilocksBath κ P_dom) z_sub q < mahalCos (goldilocksBath κ P_dom) h q ↔
-          κ < κ_max) ∧
-        (mahalCos (goldilocksBath κ P_dom) h q < mahalCos (goldilocksBath κ P_dom) z_sub q ↔
-          κ_max < κ))) ∧
-    (0 < s_dom → 0 < s_sub → 0 < c_sub →
-      unitCos h q < |unitCos z_dom q| →
-      unitCos ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q) < unitCos z_sub ((1 - P_dom) *ᵥ q) →
-      κ_min < κ_max →
-      1 < κ_min ∧
-      (∃ κ : ℝ, κ_min < κ ∧ κ < κ_max) ∧
-      ∀ κ : ℝ, κ_min < κ → κ < κ_max →
-        |mahalCos (goldilocksBath κ P_dom) z_dom q| < mahalCos (goldilocksBath κ P_dom) h q ∧
-        mahalCos (goldilocksBath κ P_dom) z_sub q < mahalCos (goldilocksBath κ P_dom) h q) := by
+    unitCos ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q) = s_sub / (b_h * b_q) ∧
+    unitCos z_sub ((1 - P_dom) *ᵥ q) = c_sub / b_q := by
   dsimp only
   set a_h := euclidNorm (P_dom *ᵥ h)
   set b_h := euclidNorm ((1 - P_dom) *ᵥ h)
@@ -1658,9 +1703,6 @@ private lemma goldilocks_core_analysis {D : ℕ} {P_dom : Matrix (Fin D) (Fin D)
   set s_sub := dotProduct ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q)
   set c_dom := dotProduct z_dom q
   set c_sub := dotProduct z_sub q
-  set κ_min := goldilocksKappaMin a_h b_h s_dom s_sub c_dom
-  set κ_max := goldilocksKappaMax a_h b_h s_dom s_sub c_sub
-  have hah : 0 < a_h := (euclidNorm_pos_iff_w16b _).mpr hhd
   have hbh : 0 < b_h := (euclidNorm_pos_iff_w16b _).mpr hhs
   have haq : 0 < a_q := (euclidNorm_pos_iff_w16b _).mpr hqd
   have hbq : 0 < b_q := (euclidNorm_pos_iff_w16b _).mpr hqs
@@ -1797,6 +1839,104 @@ private lemma goldilocks_core_analysis {D : ℕ} {P_dom : Matrix (Fin D) (Fin D)
     refine hlim_sub.congr' ?_
     filter_upwards [Filter.eventually_gt_atTop (0 : ℝ)] with κ hκ
     exact (hclosed κ hκ).2.2.2.2.2.symm
+  exact ⟨hclosed, hmono, hlim_hq', hlim_dom', hlim_sub', hunit_hsub, hunit_zsub⟩
+
+private lemma goldilocks_core_analysis {D : ℕ} {P_dom : Matrix (Fin D) (Fin D) ℝ}
+    (hP : IsOrthProj P_dom) (h q z_dom z_sub : Fin D → ℝ)
+    (hhd : P_dom *ᵥ h ≠ 0) (hhs : (1 - P_dom) *ᵥ h ≠ 0)
+    (hqd : P_dom *ᵥ q ≠ 0) (hqs : (1 - P_dom) *ᵥ q ≠ 0)
+    (hzd_dom : P_dom *ᵥ z_dom = z_dom) (hzd_unit : dotProduct z_dom z_dom = 1)
+    (hzs_sub : (1 - P_dom) *ᵥ z_sub = z_sub) (hzs_unit : dotProduct z_sub z_sub = 1) :
+    let a_h := euclidNorm (P_dom *ᵥ h)
+    let b_h := euclidNorm ((1 - P_dom) *ᵥ h)
+    let a_q := euclidNorm (P_dom *ᵥ q)
+    let b_q := euclidNorm ((1 - P_dom) *ᵥ q)
+    let s_dom := dotProduct (P_dom *ᵥ h) (P_dom *ᵥ q)
+    let s_sub := dotProduct ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q)
+    let c_dom := dotProduct z_dom q
+    let c_sub := dotProduct z_sub q
+    let κ_min := goldilocksKappaMin a_h b_h s_dom s_sub c_dom
+    let κ_max := goldilocksKappaMax a_h b_h s_dom s_sub c_sub
+    (∀ κ : ℝ, 0 < κ →
+      mahalCos (goldilocksBath κ P_dom) h q
+        = (s_dom + κ * s_sub)
+          / (Real.sqrt (a_h ^ 2 + κ * b_h ^ 2) * Real.sqrt (a_q ^ 2 + κ * b_q ^ 2)) ∧
+      mahalCos (goldilocksBath κ P_dom) h q
+        = (s_dom / κ)
+            / (Real.sqrt (a_h ^ 2 / κ + b_h ^ 2) * Real.sqrt (a_q ^ 2 / κ + b_q ^ 2))
+          + s_sub
+            / (Real.sqrt (a_h ^ 2 / κ + b_h ^ 2) * Real.sqrt (a_q ^ 2 / κ + b_q ^ 2)) ∧
+      |(s_dom / κ)
+          / (Real.sqrt (a_h ^ 2 / κ + b_h ^ 2) * Real.sqrt (a_q ^ 2 / κ + b_q ^ 2))|
+        ≤ (|s_dom| / (b_h * b_q)) * (1 / κ) ∧
+      mahalCos (goldilocksBath κ P_dom) z_dom q = c_dom / Real.sqrt (a_q ^ 2 + κ * b_q ^ 2) ∧
+      |mahalCos (goldilocksBath κ P_dom) z_dom q| ≤ (|c_dom| / b_q) * (1 / Real.sqrt κ) ∧
+      mahalCos (goldilocksBath κ P_dom) z_sub q
+        = c_sub * Real.sqrt κ / Real.sqrt (a_q ^ 2 + κ * b_q ^ 2)) ∧
+    (∀ κ₁ κ₂ : ℝ, 0 < κ₁ → κ₁ < κ₂ →
+      (c_dom ≠ 0 →
+        |mahalCos (goldilocksBath κ₂ P_dom) z_dom q|
+          < |mahalCos (goldilocksBath κ₁ P_dom) z_dom q|) ∧
+      (0 < c_sub →
+        mahalCos (goldilocksBath κ₁ P_dom) z_sub q
+          < mahalCos (goldilocksBath κ₂ P_dom) z_sub q)) ∧
+    Filter.Tendsto (fun κ : ℝ => mahalCos (goldilocksBath κ P_dom) h q) Filter.atTop
+      (nhds (unitCos ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q))) ∧
+    Filter.Tendsto (fun κ : ℝ => mahalCos (goldilocksBath κ P_dom) z_dom q) Filter.atTop
+      (nhds 0) ∧
+    Filter.Tendsto (fun κ : ℝ => mahalCos (goldilocksBath κ P_dom) z_sub q) Filter.atTop
+      (nhds (unitCos z_sub ((1 - P_dom) *ᵥ q))) ∧
+    (0 ≤ s_dom → 0 < s_sub → unitCos h q ≤ |unitCos z_dom q| →
+      1 ≤ κ_min ∧
+      (unitCos h q < |unitCos z_dom q| → 1 < κ_min) ∧
+      (∀ κ : ℝ, 1 ≤ κ →
+        (|mahalCos (goldilocksBath κ P_dom) z_dom q| < mahalCos (goldilocksBath κ P_dom) h q ↔
+          κ_min < κ)) ∧
+      (s_dom ≤ |c_dom| * a_h →
+        ∀ κ : ℝ, 0 < κ →
+          (|mahalCos (goldilocksBath κ P_dom) z_dom q| < mahalCos (goldilocksBath κ P_dom) h q ↔
+            κ_min < κ))) ∧
+    (0 < s_dom → 0 ≤ s_sub → 0 < c_sub →
+      unitCos ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q) < unitCos z_sub ((1 - P_dom) *ᵥ q) →
+      0 < κ_max ∧
+      (∀ κ : ℝ, 0 < κ →
+        (mahalCos (goldilocksBath κ P_dom) z_sub q < mahalCos (goldilocksBath κ P_dom) h q ↔
+          κ < κ_max) ∧
+        (mahalCos (goldilocksBath κ P_dom) h q < mahalCos (goldilocksBath κ P_dom) z_sub q ↔
+          κ_max < κ))) ∧
+    (0 < s_dom → 0 < s_sub → 0 < c_sub →
+      unitCos h q < |unitCos z_dom q| →
+      unitCos ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q) < unitCos z_sub ((1 - P_dom) *ᵥ q) →
+      1 < κ_min ∧
+      ∀ κ : ℝ, κ_min < κ → κ < κ_max →
+        |mahalCos (goldilocksBath κ P_dom) z_dom q| < mahalCos (goldilocksBath κ P_dom) h q ∧
+        mahalCos (goldilocksBath κ P_dom) z_sub q < mahalCos (goldilocksBath κ P_dom) h q) ∧
+    (0 < s_dom → 0 < s_sub → 0 < c_sub →
+      unitCos h q < |unitCos z_dom q| →
+      unitCos ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q) < unitCos z_sub ((1 - P_dom) *ᵥ q) →
+      let κ_bal := (c_dom / c_sub) ^ 2
+      1 ≤ κ_bal →
+      c_dom ^ 2 * (a_h ^ 2 + κ_bal * b_h ^ 2) < (s_dom + κ_bal * s_sub) ^ 2 →
+      |mahalCos (goldilocksBath κ_bal P_dom) z_dom q|
+        = mahalCos (goldilocksBath κ_bal P_dom) z_sub q ∧
+      1 < κ_min ∧ κ_min < κ_bal ∧ κ_bal < κ_max) := by
+  dsimp only
+  obtain ⟨hclosed, hmono, hlim_hq', hlim_dom', hlim_sub', hunit_hsub, hunit_zsub⟩ :=
+    goldilocks_closed_and_limits hP h q z_dom z_sub hhs hqd hqs hzd_dom hzd_unit hzs_sub hzs_unit
+  set a_h := euclidNorm (P_dom *ᵥ h)
+  set b_h := euclidNorm ((1 - P_dom) *ᵥ h)
+  set a_q := euclidNorm (P_dom *ᵥ q)
+  set b_q := euclidNorm ((1 - P_dom) *ᵥ q)
+  set s_dom := dotProduct (P_dom *ᵥ h) (P_dom *ᵥ q)
+  set s_sub := dotProduct ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q)
+  set c_dom := dotProduct z_dom q
+  set c_sub := dotProduct z_sub q
+  set κ_min := goldilocksKappaMin a_h b_h s_dom s_sub c_dom
+  set κ_max := goldilocksKappaMax a_h b_h s_dom s_sub c_sub
+  have hah : 0 < a_h := (euclidNorm_pos_iff_w16b _).mpr hhd
+  have hbh : 0 < b_h := (euclidNorm_pos_iff_w16b _).mpr hhs
+  have haq : 0 < a_q := (euclidNorm_pos_iff_w16b _).mpr hqd
+  have hbq : 0 < b_q := (euclidNorm_pos_iff_w16b _).mpr hqs
   have hunit_hq_eq : unitCos h q = (s_dom + s_sub) / (Real.sqrt (a_h ^ 2 + b_h ^ 2) * Real.sqrt (a_q ^ 2 + b_q ^ 2)) := by
     rw [← mahalCos_one_eq_unitCos, ← goldilocksBath_one_eq_one P_dom, (hclosed 1 one_pos).1]
     simp
@@ -1894,15 +2034,23 @@ private lemma goldilocks_core_analysis {D : ℕ} {P_dom : Matrix (Fin D) (Fin D)
     refine ⟨hpos_max, fun κ hκ => ?_⟩
     obtain ⟨hi1, hi2⟩ := hsub_iff_quad κ hκ hsd hss hcs
     exact ⟨hi1.trans (hlt_iff κ hκ), hi2.trans (hgt_iff κ hκ)⟩
-  refine ⟨hclosed, hmono, hlim_hq', hlim_dom', hlim_sub', hlow_branch, hhigh_branch, ?_⟩
-  intro hsd hss hcs hfail1 hfail_inf hband
-  obtain ⟨_, h1lt, hge1, _⟩ := hlow_branch (le_of_lt hsd) hss (le_of_lt hfail1)
-  obtain ⟨_, hsub_all⟩ := hhigh_branch hsd (le_of_lt hss) hcs hfail_inf
-  have hkmin_gt1 : 1 < κ_min := h1lt hfail1
-  refine ⟨hkmin_gt1, ⟨(κ_min + κ_max) / 2, by linarith, by linarith⟩, fun κ hκ_lo hκ_hi => ?_⟩
-  have hκ_ge1 : 1 ≤ κ := by linarith
-  have hκ_pos : 0 < κ := by linarith
-  exact ⟨(hge1 κ hκ_ge1).mpr hκ_lo, (hsub_all κ hκ_pos).1.mpr hκ_hi⟩
+  refine ⟨hclosed, hmono, hlim_hq', hlim_dom', hlim_sub', hlow_branch, hhigh_branch, ?_, ?_⟩
+  · intro hsd hss hcs hfail1 hfail_inf
+    obtain ⟨_, h1lt, hge1, _⟩ := hlow_branch (le_of_lt hsd) hss (le_of_lt hfail1)
+    obtain ⟨_, hsub_all⟩ := hhigh_branch hsd (le_of_lt hss) hcs hfail_inf
+    have hkmin_gt1 : 1 < κ_min := h1lt hfail1
+    refine ⟨hkmin_gt1, fun κ hκ_lo hκ_hi => ?_⟩
+    have hκ_ge1 : 1 ≤ κ := by linarith
+    have hκ_pos : 0 < κ := by linarith
+    exact ⟨(hge1 κ hκ_ge1).mpr hκ_lo, (hsub_all κ hκ_pos).1.mpr hκ_hi⟩
+  · intro hsd hss hcs hfail1 hfail_inf hκbal_ge1 hbal_beats
+    have hκbal_pos : 0 < (c_dom / c_sub) ^ 2 := by linarith
+    obtain ⟨_, h1lt, hge1, _⟩ := hlow_branch (le_of_lt hsd) hss (le_of_lt hfail1)
+    obtain ⟨_, hsub_all⟩ := hhigh_branch hsd (le_of_lt hss) hcs hfail_inf
+    obtain ⟨_, _, _, hz_dom, _, hz_sub⟩ := hclosed ((c_dom / c_sub) ^ 2) hκbal_pos
+    exact goldilocks_bal_sufficient haq hbq hcs (h1lt hfail1) hκbal_ge1 hbal_beats
+      hz_dom hz_sub (hdom_iff_quad _ hκbal_pos (le_of_lt hsd) hss)
+      (hge1 _ hκbal_ge1) (hsub_all _ hκbal_pos).1
 
 private lemma goldilocks_constructive_witness {D : ℕ} {P_dom : Matrix (Fin D) (Fin D) ℝ}
     (hP : IsOrthProj P_dom) (u_dom e₁ e₂ : Fin D → ℝ)
@@ -1991,7 +2139,7 @@ private lemma goldilocks_constructive_witness {D : ℕ} {P_dom : Matrix (Fin D) 
   have hqd_ne : P_dom *ᵥ q ≠ 0 := (euclidNorm_pos_iff_w16b _).mp (by rw [haq_eq]; norm_num)
   have hqs_ne : (1 - P_dom) *ᵥ q ≠ 0 :=
     (euclidNorm_pos_iff_w16b _).mp (by rw [hbq_eq]; positivity)
-  obtain ⟨hclosed, _, _, _, _, _, hhigh, hband_fn⟩ :=
+  obtain ⟨hclosed, _, _, _, _, _, hhigh, hband_fn, _⟩ :=
     goldilocks_core_analysis hP h q u_dom e₂ hhd_ne hhs_ne hqd_ne hqs_ne hud_dom hud_unit he2_sub he2_unit
   have hfail_unw : unitCos h q < unitCos u_dom q := by
     rw [← mahalCos_one_eq_unitCos, ← mahalCos_one_eq_unitCos,
@@ -2056,7 +2204,7 @@ private lemma goldilocks_constructive_witness {D : ℕ} {P_dom : Matrix (Fin D) 
     (hsub_iff 100 (by norm_num)).2.mp h100_fail
   have hband_ok := (hband_fn (by rw [hsdom_eq]; norm_num) (by rw [hssub_eq]; norm_num)
     (by rw [hcsub_eq]; norm_num)
-    (lt_of_lt_of_le hfail_unw (le_abs_self _)) hfail_inf (by linarith)).2.2
+    (lt_of_lt_of_le hfail_unw (le_abs_self _)) hfail_inf).2
   exact ⟨hfail_unw, hfail_inf, hkmin_eq, h16_lt, hmax_lt100, hband_ok, h100_fail⟩
 
 /-- **THEOREM 2 (TWO-SUBSPACE MAHALANOBIS GOLDILOCKS SPECTRAL BAND & LINEAR MIXTURE TOP-1
@@ -2073,26 +2221,35 @@ Wave 15 `CacheBurstinessPortalAndLoopClosure`:
      (monotone rise to `unitCos z_sub q_sub`), plus `O(1 / κ)` dominant-signal summand decay and hard
      PC-deletion limit `unitCos h_sub q_sub` as `κ → ∞`;
    - Exact closed-form thresholds `κ_min = goldilocksKappaMin ...` and `κ_max = goldilocksKappaMax ...`
-     with sharp iff characterizations on both boundaries, yielding an open Goldilocks moderate-`κ` band
-     `(κ_min, κ_max) ⊂ (1, ∞)` beating BOTH unwhitened (`κ = 1`) and hard PC deletion (`κ = ∞`)
-     simultaneously — constructively witnessed for EVERY orthogonal projector `P_dom` admitting 1 unit
-     dominant vector and 2 orthonormal sub-dominant vectors;
-2. **(b) Linear Probability Mixture Top-1 Preservation vs. Additive Gibbs Tilting Top-1 Inversion
-   (`d430 TG6` `M10`, welded to Wave 15 `unigram_cache_vs_geometric_context_separation`):**
-   - Convex linear mixture `linearMix p_base p_geom α` strictly preserves confident Top-1 `wStar`
-     (gap `δ > 0`) for EVERY `p_geom` whenever `0 ≤ α < δ / (δ + 1)` — sharp for both point-mass
-     `δ_{w₂}` (exact tie at `α = δ / (δ + 1)`, strict flip for `α > δ / (δ + 1)`) AND strictly positive
-     Wave 15 `MotherPrimitive` Gibbs pullbacks `geomContextProb p_base β b u` for every `α ∈ (δ / (δ + 1), 1]`;
+     with sharp iff characterizations on both boundaries: conditionally on `κ_min < κ_max` (which is NOT
+     guaranteed by extreme-point failure alone; see SCOPE), every `κ ∈ (κ_min, κ_max)` beats BOTH
+     unwhitened (`κ = 1`) and hard PC deletion (`κ = ∞`) simultaneously, with an explicit sufficient
+     non-emptiness criterion at the distractor-crossover scale `κ_bal = (c_dom / c_sub)²` proving
+     `1 < κ_min < κ_bal < κ_max`, AND constructive universal non-emptiness witnessed in `(a3)` for EVERY
+     orthogonal projector `P_dom` admitting 1 unit dominant vector `u_dom` and 2 orthonormal sub-dominant
+     vectors `e₁, e₂`;
+2. **(b) Linear Probability Mixture Uniform Top-1 Preservation vs. Additive Gibbs Tilting Non-Uniform
+   Inversion (`d430 TG6` `M10`/`D7`, welded to Wave 15 `unigram_cache_vs_geometric_context_separation`):**
+   - Convex linear mixture `linearMix p_base p_geom α` strictly preserves confident global Top-1 `wStar`
+     (gap `δ > 0`) **uniformly over EVERY `IsProbDist p_geom`** whenever `0 ≤ α < δ / (δ + 1)` — sharp
+     for both point-mass `δ_{w₂}` (exact tie at `α = δ / (δ + 1)`, strict flip for `α > δ / (δ + 1)`)
+     AND (under `IsPosProbDist p_base`) strictly positive Wave 15 `MotherPrimitive` Gibbs pullbacks
+     `geomContextProb p_base β b u` for every `α ∈ (δ / (δ + 1), 1]`;
    - Consuming Wave 15 `unigram_cache_vs_geometric_context_separation`, on any zero-count novel token `w`
      (`q_cache w = 0`, `p_base w < p_geom w`), `linearMix` strictly beats `p_base` (for `0 < α < 1`) and
      beats `cacheMix` in log-likelihood by exact margin
-     `(log p_mix(w) - log p_base(w)) + |log (1 - lam)| > |log (1 - lam)|`, simultaneously with Top-1
-     preservation on `0 < α < δ / (δ + 1)`;
-   - Additive Gibbs log-tilting `geomContextProb p_base β b u` strictly flips Top-1 from `wStar` to any
-     better-aligned rival `w'` (`⟨b, u wStar⟩ < ⟨b, u w'⟩`) **if and only if**
-     `gibbsFlipBeta p_base b u wStar w' < β` — directly contrasted by showing that wrapping that same
-     flipped Gibbs distribution inside `linearMix p_base p_tilt α` (`0 ≤ α < δ / (δ + 1)`) strictly
-     restores and preserves `wStar` as global Top-1. -/
+     `(log p_mix(w) - log p_base(w)) + |log (1 - lam)| > |log (1 - lam)|`, simultaneously with global
+     Top-1 preservation on `0 < α < δ / (δ + 1)`;
+   - Additive Gibbs log-tilting `geomContextProb p_base β b u` (`IsPosProbDist p_base`) inverts the
+     **pairwise** probability order between `wStar` and any better-aligned rival `w'`
+     (`⟨b, u wStar⟩ < ⟨b, u w'⟩`) **if and only if** `gibbsFlipBeta p_base b u wStar w' < β`
+     (exact pairwise tie at `=`, pairwise order `p_tilt w' < p_tilt wStar` preserved iff `β < β_flip`);
+   - **Uniform-vs-non-uniform Top-1 asymmetry:** unlike `linearMix`'s uniform `δ / (δ + 1)` global Top-1
+     guarantee over ALL `p_geom`, for additive Gibbs log-tilting **NO `β > 0` preserves global Top-1
+     uniformly** over unconstrained alignments `(b, u)`: for every `IsPosProbDist p_base`, every rival
+     `w' ≠ wStar`, and every `β > 0`, there exist 1D `(b, u)` with `p_tilt wStar < p_tilt w'` (breaking
+     global Top-1), whereas wrapping that exact `p_tilt` in `linearMix` at any `0 ≤ α < δ / (δ + 1)`
+     uniformly preserves `wStar` as strict global Top-1. -/
 theorem mahalanobis_goldilocks_kappa_and_mixture_top1_preservation :
     -- (a) Two-subspace moderate-κ Goldilocks spectral band
     ((∀ {D : ℕ} {P_dom : Matrix (Fin D) (Fin D) ℝ}, IsOrthProj P_dom →
@@ -2178,16 +2335,24 @@ theorem mahalanobis_goldilocks_kappa_and_mixture_top1_preservation :
                 κ < κ_max) ∧
               (mahalCos (goldilocksBath κ P_dom) h q < mahalCos (goldilocksBath κ P_dom) z_sub q ↔
                 κ_max < κ))) ∧
-          -- Non-empty open Goldilocks moderate-κ band (κ_min, κ_max) ⊂ (1, ∞)
+          -- Conditional Goldilocks band (empty if κ_min ≥ κ_max; non-empty under κ_bal criterion below or in (a3))
           (0 < s_dom → 0 < s_sub → 0 < c_sub →
             unitCos h q < |unitCos z_dom q| →
             unitCos ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q) < unitCos z_sub ((1 - P_dom) *ᵥ q) →
-            κ_min < κ_max →
             1 < κ_min ∧
-            (∃ κ : ℝ, κ_min < κ ∧ κ < κ_max) ∧
             ∀ κ : ℝ, κ_min < κ → κ < κ_max →
               |mahalCos (goldilocksBath κ P_dom) z_dom q| < mahalCos (goldilocksBath κ P_dom) h q ∧
-              mahalCos (goldilocksBath κ P_dom) z_sub q < mahalCos (goldilocksBath κ P_dom) h q)) ∧
+              mahalCos (goldilocksBath κ P_dom) z_sub q < mahalCos (goldilocksBath κ P_dom) h q) ∧
+          -- Sufficient non-emptiness criterion at the distractor-crossover scale κ_bal = (c_dom / c_sub)^2
+          (0 < s_dom → 0 < s_sub → 0 < c_sub →
+            unitCos h q < |unitCos z_dom q| →
+            unitCos ((1 - P_dom) *ᵥ h) ((1 - P_dom) *ᵥ q) < unitCos z_sub ((1 - P_dom) *ᵥ q) →
+            let κ_bal := (c_dom / c_sub) ^ 2
+            1 ≤ κ_bal →
+            c_dom ^ 2 * (a_h ^ 2 + κ_bal * b_h ^ 2) < (s_dom + κ_bal * s_sub) ^ 2 →
+            |mahalCos (goldilocksBath κ_bal P_dom) z_dom q|
+              = mahalCos (goldilocksBath κ_bal P_dom) z_sub q ∧
+            1 < κ_min ∧ κ_min < κ_bal ∧ κ_bal < κ_max)) ∧
      -- Universal constructive existence of a non-empty Goldilocks band for any P_dom with unit u_dom and orthonormal e₁, e₂
      (∀ {D : ℕ} {P_dom : Matrix (Fin D) (Fin D) ℝ}, IsOrthProj P_dom →
         ∀ (u_dom e₁ e₂ : Fin D → ℝ),
@@ -2267,7 +2432,7 @@ theorem mahalanobis_goldilocks_kappa_and_mixture_top1_preservation :
           α < δ / (δ + 1) →
           ∀ v : Fin V, v ≠ wStar →
             linearMix p_base p_geom α v < linearMix p_base p_geom α wStar)) ∧
-     -- (b3) Additive Gibbs log-tilting Top-1 inversion obstruction (exact iff) & linear-mix restoration
+     -- (b3) Exact pairwise additive Gibbs log-tilting inversion threshold (wStar vs w')
      (∀ {V D : ℕ} (p_base : Fin V → ℝ) (b : Fin D → ℝ) (u : Fin V → Fin D → ℝ)
         (wStar w' : Fin V),
         IsPosProbDist p_base →
@@ -2287,12 +2452,27 @@ theorem mahalanobis_goldilocks_kappa_and_mixture_top1_preservation :
           let p_tilt := geomContextProb p_base β b u
           p_tilt wStar < p_tilt w' ∧
           ∀ w : Fin V, w ≠ wStar →
-            linearMix p_base p_tilt α w < linearMix p_base p_tilt α wStar))) := by
+            linearMix p_base p_tilt α w < linearMix p_base p_tilt α wStar)) ∧
+     -- (b4) Uniform-vs-non-uniform Top-1 asymmetry: no β > 0 preserves global Top-1 uniformly for
+     --      additive Gibbs tilting over unconstrained alignments (b, u), whereas linearMix preserves
+     --      global Top-1 uniformly over ALL p_geom (including every flipped p_tilt) for 0 ≤ α < δ / (δ + 1)
+     (∀ {V : ℕ} (p_base : Fin V → ℝ) (wStar w' : Fin V) (β : ℝ),
+        IsPosProbDist p_base → w' ≠ wStar → 0 < β →
+        ∃ (b : Fin 1 → ℝ) (u : Fin V → Fin 1 → ℝ),
+          dotProduct b (u wStar) < dotProduct b (u w') ∧
+          gibbsFlipBeta p_base b u wStar w' < β ∧
+          geomContextProb p_base β b u wStar < geomContextProb p_base β b u w' ∧
+          (∀ (δ α : ℝ), 0 < δ →
+            (∀ w : Fin V, w ≠ wStar → δ ≤ p_base wStar - p_base w) →
+            0 ≤ α → α < δ / (δ + 1) →
+            ∀ w : Fin V, w ≠ wStar →
+              linearMix p_base (geomContextProb p_base β b u) α w
+                < linearMix p_base (geomContextProb p_base β b u) α wStar))) := by
   refine ⟨⟨?_, fun hP h q zd zs hhd hhs hqd hqs hzd1 hzd2 hzs1 hzs2 =>
       goldilocks_core_analysis hP h q zd zs hhd hhs hqd hqs hzd1 hzd2 hzs1 hzs2,
     fun hP ud e1 e2 hud1 hud2 he11 he12 he21 he22 h12 =>
       goldilocks_constructive_witness hP ud e1 e2 hud1 hud2 he11 he12 he21 he22 h12⟩,
-    ⟨?_, ?_, ?_, ?_⟩⟩
+    ⟨?_, ?_, ?_, ?_, ?_⟩⟩
   · -- (a1) Scale invariance, κ = 1 reduction, and MotherPrimitive mahalBondEnergy bridge
     intro D P_dom hP
     refine ⟨fun hld hls x y => twoSubspaceBath_scale_invariance hP hld hls x y,
@@ -2476,6 +2656,56 @@ theorem mahalanobis_goldilocks_kappa_and_mixture_top1_preservation :
     have hpg_pos := ((unigram_cache_vs_geometric_context_separation.2.2.1.2 p_base b u wStar hp_pos).1 β).2.1
     have hpg : IsProbDist (geomContextProb p_base β b u) := ⟨fun w => le_of_lt (hpg_pos.1 w), hpg_pos.2⟩
     refine ⟨hflip, fun w hw => ?_⟩
+    have hα_le1 : α ≤ 1 := by
+      have hlt1 : δ / (δ + 1) < 1 := (div_lt_one (by linarith)).mpr (by linarith)
+      linarith
+    have h1 : δ ≤ p_base wStar - p_base w := hgap w hw
+    have h2 : 0 ≤ geomContextProb p_base β b u wStar := hpg.1 wStar
+    have h3 : geomContextProb p_base β b u w ≤ 1 := isProbDist_le_one hpg w
+    have h4 : α * (δ + 1) < δ := (lt_div_iff₀ (by linarith)).mp hα_lt
+    unfold linearMix
+    nlinarith
+  · -- (b4) Uniform-vs-non-uniform Top-1 asymmetry (no uniform β > 0 for Gibbs tilting)
+    intro V p_base wStar w' β hp_pos hw' hβ
+    let s : ℝ := (|Real.log (p_base wStar / p_base w')| + 1) / β
+    have hs_pos : 0 < s := div_pos (by positivity) hβ
+    let b : Fin 1 → ℝ := ![1]
+    let u : Fin V → Fin 1 → ℝ := fun v => if v = w' then ![s] else ![0]
+    have hb_wS : dotProduct b (u wStar) = 0 := by
+      simp [b, u, hw'.symm, dotProduct]
+    have hb_w' : dotProduct b (u w') = s := by
+      simp [b, u, dotProduct]
+    have halign : dotProduct b (u wStar) < dotProduct b (u w') := by
+      rw [hb_wS, hb_w']; exact hs_pos
+    have hβs : β * s = |Real.log (p_base wStar / p_base w')| + 1 := by
+      dsimp only [s]; field_simp [hβ.ne']
+    have hle_abs : Real.log (p_base wStar / p_base w') ≤ |Real.log (p_base wStar / p_base w')| :=
+      le_abs_self _
+    have hβ_gt : gibbsFlipBeta p_base b u wStar w' < β := by
+      unfold gibbsFlipBeta
+      rw [hb_wS, hb_w', sub_zero, div_lt_iff₀ hs_pos]
+      linarith
+    have hZ_pos : 0 < geomPartition p_base β b u :=
+      ((unigram_cache_vs_geometric_context_separation.2.2.1.2 p_base b u wStar hp_pos).1 β).1
+    have hen_wS := unigram_cache_vs_geometric_context_separation.2.2.1.1 b (u wStar)
+    have hen_w' := unigram_cache_vs_geometric_context_separation.2.2.1.1 b (u w')
+    have hnum_pos_S : 0 < p_base wStar * Real.exp (-β * geomContextEnergy b (u wStar)) :=
+      mul_pos (hp_pos.1 wStar) (Real.exp_pos _)
+    have hnum_pos_' : 0 < p_base w' * Real.exp (-β * geomContextEnergy b (u w')) :=
+      mul_pos (hp_pos.1 w') (Real.exp_pos _)
+    have hflip : geomContextProb p_base β b u wStar < geomContextProb p_base β b u w' := by
+      unfold geomContextProb
+      rw [div_lt_div_iff_of_pos_right hZ_pos, ← Real.log_lt_log_iff hnum_pos_S hnum_pos_',
+        hen_wS, hen_w',
+        Real.log_mul (hp_pos.1 wStar).ne' (Real.exp_pos _).ne',
+        Real.log_mul (hp_pos.1 w').ne' (Real.exp_pos _).ne',
+        Real.log_exp, Real.log_exp, hb_wS, hb_w']
+      have hlog_rat : Real.log (p_base wStar / p_base w') = Real.log (p_base wStar) - Real.log (p_base w') :=
+        Real.log_div (hp_pos.1 wStar).ne' (hp_pos.1 w').ne'
+      linarith
+    have hpg_pos := ((unigram_cache_vs_geometric_context_separation.2.2.1.2 p_base b u wStar hp_pos).1 β).2.1
+    have hpg : IsProbDist (geomContextProb p_base β b u) := ⟨fun w => le_of_lt (hpg_pos.1 w), hpg_pos.2⟩
+    refine ⟨b, u, halign, hβ_gt, hflip, fun δ α hδ hgap hα0 hα_lt w hw => ?_⟩
     have hα_le1 : α ≤ 1 := by
       have hlt1 : δ / (δ + 1) < 1 := (div_lt_one (by linarith)).mpr (by linarith)
       linarith
@@ -2722,14 +2952,18 @@ example :
 vs. Additive Gibbs Tilting Inversion): `V = 3`, `p_base = ![3/5, 1/5, 1/5]` (`w* = 0`, exact gap
 `δ = 2/5`, critical linear weight `δ / (δ + 1) = 2/7`), `b = ![1]`, `u = ![![0], ![2], ![0]]`
 (`s₀ = 0, s₁ = 2, s₂ = 0`), zero-count novel token `w' = 1` (`q_cache = ![1, 0, 0]`, `lam = 1/2`):
-- Exact Gibbs flip threshold `β_flip = (log 3) / 2 < 1`;
-- Modest additive Gibbs tilting at `β = 1` STRICTLY FLIPS Top-1 (`p_tilt 0 < p_tilt 1`);
+- Exact pairwise Gibbs flip threshold `β_flip = (log 3) / 2 < 1`;
+- Modest additive Gibbs tilting at `β = 1` strictly inverts `0` vs `1` (`p_tilt 0 < p_tilt 1`, breaking
+  global Top-1 for `w* = 0`);
 - Wrapping THAT EXACT flipped `p_tilt` inside `linearMix p_base p_tilt (1/4)` (`1/4 < 2/7`)
   SIMULTANEOUSLY restores & preserves strict global Top-1 (`w* = 0`) AND strictly beats BOTH
   `p_base` AND `cacheMix` in log-likelihood on unseen novel token `w' = 1`;
 - Double sharpness at `δ / (δ + 1) = 2/7`: point-mass `p_delta` ties at `α = 2/7` and flips at
   `α = 1/3`, AND there exists a strictly positive `MotherPrimitive` Gibbs pullback `geomContextProb`
-  flipping Top-1 inside `linearMix` at `α = 1/3 > 2/7`. -/
+  flipping Top-1 inside `linearMix` at `α = 1/3 > 2/7`;
+- Uniform-vs-non-uniform asymmetry at arbitrarily small `β = 1/100`: there exist 1D `(b'', u'')`
+  whose Gibbs tilt at `β = 1/100` strictly breaks Top-1 (`p_tilt 0 < p_tilt 1`), while wrapping that
+  exact `p_tilt` in `linearMix` at `α = 1/4 < 2/7` uniformly preserves strict global Top-1 `w* = 0`. -/
 example :
     let p_base : Fin 3 → ℝ := ![3 / 5, 1 / 5, 1 / 5]
     let q_cache : Fin 3 → ℝ := ![1, 0, 0]
@@ -2748,7 +2982,12 @@ example :
     (∃ (β : ℝ) (b' : Fin 1 → ℝ) (u' : Fin 3 → Fin 1 → ℝ),
       0 < β ∧ IsPosProbDist (geomContextProb p_base β b' u') ∧
       linearMix p_base (geomContextProb p_base β b' u') (1 / 3) 0
-        < linearMix p_base (geomContextProb p_base β b' u') (1 / 3) 1) := by
+        < linearMix p_base (geomContextProb p_base β b' u') (1 / 3) 1) ∧
+    (∃ (b'' : Fin 1 → ℝ) (u'' : Fin 3 → Fin 1 → ℝ),
+      geomContextProb p_base (1 / 100) b'' u'' 0 < geomContextProb p_base (1 / 100) b'' u'' 1 ∧
+      ∀ w : Fin 3, w ≠ 0 →
+        linearMix p_base (geomContextProb p_base (1 / 100) b'' u'') (1 / 4) w
+          < linearMix p_base (geomContextProb p_base (1 / 100) b'' u'') (1 / 4) 0) := by
   dsimp only
   set p_base : Fin 3 → ℝ := ![3 / 5, 1 / 5, 1 / 5]
   set q_cache : Fin 3 → ℝ := ![1, 0, 0]
@@ -2784,7 +3023,7 @@ example :
       have he2 : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
       nlinarith [Real.exp_pos 1]
     linarith
-  obtain ⟨_, ⟨_, hT2b1, hT2b2, hT2b3⟩⟩ := mahalanobis_goldilocks_kappa_and_mixture_top1_preservation
+  obtain ⟨_, ⟨_, hT2b1, hT2b2, hT2b3, hT2b4⟩⟩ := mahalanobis_goldilocks_kappa_and_mixture_top1_preservation
   obtain ⟨_, _, _, _, hrest⟩ := hT2b3 p_base b u 0 1 hp_pos (by rw [hdot0, hdot1]; norm_num)
   obtain ⟨hflip1, hpres14⟩ := hrest (2 / 5) 1 (1 / 4) (by norm_num) hgap hβ_lt1 (by norm_num) (by norm_num)
   have hptilt_pos : IsPosProbDist p_tilt :=
@@ -2802,9 +3041,11 @@ example :
   obtain ⟨_, htie_27, hflip_d, hflip_gibbs⟩ := hsharp 1 (by decide) (by norm_num [p_base])
   have h27 : (2 / 5 : ℝ) / (2 / 5 + 1) = 2 / 7 := by norm_num
   rw [h27] at htie_27 hflip_d hflip_gibbs
+  obtain ⟨b'', u'', _, _, hflip_tiny, hpres_tiny⟩ := hT2b4 p_base 0 1 (1 / 100) hp_pos (by decide) (by norm_num)
   exact ⟨hβ_eq, hβ_lt1, hflip1, hpres14, hcache_lt, hmix_gt, htie_27,
     hflip_d (1 / 3) (by norm_num) (by norm_num),
-    hflip_gibbs hp_pos (1 / 3) (by norm_num) (by norm_num)⟩
+    hflip_gibbs hp_pos (1 / 3) (by norm_num) (by norm_num),
+    ⟨b'', u'', hflip_tiny, hpres_tiny (2 / 5) (1 / 4) (by norm_num) hgap (by norm_num) (by norm_num)⟩⟩
 
 end NonVacuityExamples
 
@@ -2815,13 +3056,13 @@ end NonVacuityExamples
 def node_context_routed_local_fiber_selection : NodeMeta :=
   { decl := ``context_routed_local_fiber_selection, rung := 0, kind := .proven,
     root := .rooted,
-    title := "UNSUPERVISED CONTEXT-ROUTED LOCAL FIBER SELECTION (WELD 2; MOTHERPRIMITIVE + FOLDCORE ROOTING) - defining contextBondEnergy q c = -dotProduct q c via MotherPrimitive.motherEnergy on procrustesBondCoupling (unitary identity connection) and zero-oracle deterministic router contextRouter hk c q = argmin_i contextBondEnergy q (c i), on unit centroids separated by delta_sep (iff dotProduct(c_i, c_j) <= 1 - delta_sep^2/2 for delta_sep >= 0), exact Voronoi identity contextBondEnergy q (c_j) - contextBondEnergy q (c_i) = (1/2)*(||q - c_j||^2 - ||q - c_i||^2) uniquely identifies iStar on every ball ||q - c_iStar|| < delta_sep/2 with sharp positive margin (delta_sep/2)*(delta_sep - 2*||q - c_iStar||), welded to FoldCoreGaugeCapitalBridge orthonormal PR = k (with exact contextBondEnergy softmax target probability = coldRadarTargetProb k beta > 1/k for beta > 0, k >= 2) vs rank-1 PR = 1 cold-index coherence capital; realizing affineReflect m P as an exact O(D) semi-direct product involutive GaugeFoldState packet, unsupervised routedAffineReflect achieves exact zero bilateral swap error across all k orthogonal polarity axes (under both fiberProjector e and local rank-1 projectors), breaking global Householder's (1 - 1/k) obstruction floor with zero oracle labels; exact converse shows margin vanishes identically at chord midpoint t = 1/2 (||q - c_iStar|| = delta_ij/2) and unit spherical midpoint, strictly misroutes past half-separation (to j on t in (1/2, 3/2) when (iStar, j) attains delta_sep), and incurs exact Pythagorean squared swap error 4*(||(1 - P_j) d||^2 + ||P_j (m_iStar - m_j)||^2) (strictly positive iff P_j d != d or P_j (m_iStar - m_j) != 0)",
+    title := "UNSUPERVISED CONTEXT-ROUTED LOCAL FIBER SELECTION (WELD 2; MOTHERPRIMITIVE + FOLDCORE ROOTING) - defining contextBondEnergy q c = -dotProduct q c via MotherPrimitive.motherEnergy on procrustesBondCoupling (unitary identity connection) and zero-oracle deterministic router contextRouter hk c q = argmin_i contextBondEnergy q (c i) over a given codebook (c, m, P), on unit centroids separated by delta_sep (iff dotProduct(c_i, c_j) <= 1 - delta_sep^2/2 for delta_sep >= 0), exact Voronoi identity contextBondEnergy q (c_j) - contextBondEnergy q (c_i) = (1/2)*(||q - c_j||^2 - ||q - c_i||^2) uniquely identifies iStar on every ball ||q - c_iStar|| < delta_sep/2 with sharp positive margin (delta_sep/2)*(delta_sep - 2*||q - c_iStar||), welded to FoldCoreGaugeCapitalBridge orthonormal PR = k (with exact contextBondEnergy softmax target probability at query q = c iStar equal to coldRadarTargetProb k beta > 1/k for beta > 0, k >= 2) vs identical-centroid collapse (fun _ => u, PR = 1, zero routing margin); realizing affineReflect m P as an exact O(D) semi-direct product involutive GaugeFoldState packet, unsupervised routedAffineReflect achieves exact zero bilateral swap error across all k orthogonal polarity axes (under both fiberProjector e and local rank-1 projectors), breaking global Householder's (1 - 1/k) obstruction floor with zero runtime oracle labels; exact converse shows margin vanishes identically at chord midpoint t = 1/2 (||q - c_iStar|| = delta_ij/2) and unit spherical midpoint, strictly misroutes past half-separation for c iStar != c j (to j on t in (1/2, 3/2) when (iStar, j) attains delta_sep), and incurs exact Pythagorean squared swap error 4*(||(1 - P_j) d||^2 + ||P_j (m_iStar - m_j)||^2) (strictly positive iff P_j d != d or P_j (m_iStar - m_j) != 0)",
     paper := "DynamicContextRoutingAndGoldilocksMix.lean; MotherPrimitive.lean; ContinuousCurveFiberSymbolicTransport.lean; FoldCoreGaugeCapitalBridge.lean; CacheBurstinessPortalAndLoopClosure.lean" }
 
 def node_mahalanobis_goldilocks_kappa_and_mixture_top1_preservation : NodeMeta :=
   { decl := ``mahalanobis_goldilocks_kappa_and_mixture_top1_preservation, rung := 0, kind := .proven,
     root := .rooted,
-    title := "TWO-SUBSPACE MAHALANOBIS GOLDILOCKS KAPPA BAND & LINEAR MIXTURE TOP-1 PRESERVATION VS ADDITIVE GIBBS TILTING INVERSION (MOTHERPRIMITIVE + WAVE 14-A + WAVE 15 ROOTING) - on two-subspace spectral bath goldilocksBath kappa P_dom = kappa*P_dom + (1 - P_dom) (scale-invariant to twoSubspaceBath lam_dom lam_sub P_dom, reducing to unitCos at kappa = 1, and rooted via Wave 15 MotherPrimitive mahalBondEnergy), competing target h and query q with nonzero dominant and sub-dominant projections against unit dominant hub z_dom and unit sub-dominant distractor z_sub gives exact closed-form mahalCos scores, O(1/sqrt kappa) monotone hub decay to 0, explicit dominant/sub-dominant summand split with O(1/kappa) dominant-signal summand decay and hard PC-deletion limit unitCos h_sub q_sub as kappa -> inf, and sharp closed-form quadratic thresholds kappa_min = goldilocksKappaMin (unwhitened failure -> 1 < kappa_min, exact iff for kappa >= 1 and all kappa > 0 when s_dom <= |c_dom|*a_h) and kappa_max = goldilocksKappaMax (hard PC-deletion failure -> 0 < kappa_max, exact iff for all kappa > 0), certifying a non-empty Goldilocks interval (kappa_min, kappa_max) in (1, inf) beating both unwhitened and hard PC deletion simultaneously (constructively witnessed for any orthogonal projector P_dom admitting a unit dominant vector u_dom and two orthonormal sub-dominant vectors e_1, e_2); for finite-vocabulary distributions with confident Top-1 wStar (gap delta > 0), convex linearMix p_base p_geom alpha strictly preserves Top-1 for every p_geom whenever 0 <= alpha < delta/(delta + 1) (sharp for both point-mass delta_w2 and strictly positive MotherPrimitive Gibbs pullbacks geomContextProb), simultaneously beating p_base (strictly for 0 < alpha < 1) and Wave 15 cacheMix (by > |log(1 - lam)|) on unseen zero-count novel tokens (q_cache w = 0, p_base w < p_geom w), whereas additive Gibbs log-tilting geomContextProb p_base beta b u strictly flips Top-1 to any better-aligned rival w' iff gibbsFlipBeta = log(p_base wStar / p_base w') / (dot(b, u w') - dot(b, u wStar)) < beta (with linearMix restoring strict Top-1 on the exact flipped p_tilt)",
+    title := "TWO-SUBSPACE MAHALANOBIS GOLDILOCKS KAPPA BAND & LINEAR MIXTURE UNIFORM TOP-1 PRESERVATION VS ADDITIVE GIBBS TILTING NON-UNIFORM INVERSION (MOTHERPRIMITIVE + WAVE 14-A + WAVE 15 ROOTING) - on two-subspace spectral bath goldilocksBath kappa P_dom = kappa*P_dom + (1 - P_dom) (scale-invariant to twoSubspaceBath lam_dom lam_sub P_dom, reducing to unitCos at kappa = 1, and rooted via Wave 15 MotherPrimitive mahalBondEnergy), competing target h and query q with nonzero dominant and sub-dominant projections against unit dominant hub z_dom and unit sub-dominant distractor z_sub gives exact closed-form mahalCos scores, O(1/sqrt kappa) monotone hub decay to 0, explicit dominant/sub-dominant summand split with O(1/kappa) dominant-signal summand decay and hard PC-deletion limit unitCos h_sub q_sub as kappa -> inf, and sharp closed-form quadratic thresholds kappa_min = goldilocksKappaMin (unwhitened failure -> 1 < kappa_min, exact iff for kappa >= 1 and all kappa > 0 when s_dom <= |c_dom|*a_h) and kappa_max = goldilocksKappaMax (hard PC-deletion failure -> 0 < kappa_max, exact iff for all kappa > 0), characterizing every kappa in (kappa_min, kappa_max) (conditional on kappa_min < kappa_max, with an explicit distractor-balance sufficient non-emptiness criterion at kappa_bal = (c_dom/c_sub)^2) as beating both unwhitened and hard PC deletion simultaneously, plus constructive universal non-emptiness (kappa_min = 10 < 16 < kappa_max < 100) for any orthogonal projector P_dom admitting a unit dominant vector u_dom and two orthonormal sub-dominant vectors e_1, e_2; for finite-vocabulary distributions with confident Top-1 wStar (gap delta > 0), convex linearMix p_base p_geom alpha strictly preserves global Top-1 uniformly over every p_geom whenever 0 <= alpha < delta/(delta + 1) (sharp for both point-mass delta_w2 and, under IsPosProbDist p_base, strictly positive MotherPrimitive Gibbs pullbacks geomContextProb), simultaneously beating p_base (strictly for 0 < alpha < 1) and Wave 15 cacheMix (by > |log(1 - lam)|) on unseen zero-count novel tokens (q_cache w = 0, p_base w < p_geom w), whereas additive Gibbs log-tilting geomContextProb p_base beta b u inverts the pairwise order p_tilt wStar < p_tilt w' for any better-aligned rival w' iff gibbsFlipBeta = log(p_base wStar / p_base w') / (dot(b, u w') - dot(b, u wStar)) < beta, and admits NO uniform global Top-1-preserving beta > 0 over unconstrained alignments (b, u) (while linearMix at 0 <= alpha < delta/(delta + 1) still uniformly preserves global Top-1 on every flipped p_tilt)",
     paper := "DynamicContextRoutingAndGoldilocksMix.lean; MotherPrimitive.lean; MetricCompatibilityAndShrinkage.lean; CacheBurstinessPortalAndLoopClosure.lean" }
 
 end Foundation.Rung0.DynamicContextRoutingAndGoldilocksMix
