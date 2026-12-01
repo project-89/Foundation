@@ -1,19 +1,23 @@
 /-
-Rung 0 (substrate) — GAUGE-SECTOR YANG–MILLS METRIPLECTIC ASCENT, PLATONIC SELF-DUAL SU(2)_L
-GAUGE CRYSTAL, & UNIFIED SPACE ⊕ GAUGE DYNAMICAL INTELLIGENCE FLUX LAW (Module 26).
+Rung 0 (substrate) — GAUGE-SECTOR COMMUTATOR SPHERICAL-GRADIENT ASCENT, PLATONIC SU(2)_L
+GAUGE CRYSTAL, & UNIFIED SPACE ⊕ GAUGE SPHERICAL-GRADIENT INTELLIGENCE FLUX LAW (Module 26).
 
-Closes the dynamical ascent gap left open by Module 25 (`GaugeCoherenceCapitalAndMetriplecticDynamics`):
-while Module 25 proved dynamical spatial ascent (`I_S = dC_p^S/dt ≥ 0`, Theorem 1d), conditional
-unified product-rule legality (`0 ≤ dC/dt ↔ CapitalLegalAt`, Theorem 6e-i), and the exact zero-flux
-Jacobi–Noether boundary (`I = 0`, Theorem 6e-ii), Module 26 proves **exact dynamical Metriplectic
-Coherence Capital ascent (`I = dC/dt ≥ 0`, strictly `> 0` off stationary points)** directly in BOTH:
+Extends Module 25 (`GaugeCoherenceCapitalAndMetriplecticDynamics`) along spherical log-gradient
+ascent flows (`0 ≤ η`): while Module 25 proved spatial spherical log-gradient ascent
+(`I_S = dC_p^S/dt ≥ 0`, Theorem 1d), conditional unified product-rule legality
+(`0 ≤ dC/dt ↔ CapitalLegalAt`, Theorem 6e-i), and the exact zero-flux skew-transport boundary
+(`I = 0`, Theorem 6e-ii), Module 26 proves **exact spherical log-gradient ascent (`I = dC/dt ≥ 0`
+for `0 ≤ η`, strictly `> 0` off stationary points for `0 < η`) with exact zero-leakage cancellation
+of shared skew-symmetric transport `A ∈ so(D)`** directly in BOTH:
   - the pure non-Abelian Gauge Sector on positive-radius Frobenius spheres in `so(D)^M`
-    (`normalizedGaugeCapital`, unconditionally satisfying `UniversalCoherence.CapitalLegalAt`), and
+    (`normalizedGaugeCapital`, satisfying `UniversalCoherence.CapitalLegalAt` along this flow for
+    all `0 ≤ η`), and
   - the unified coupled Space ⊕ Gauge product manifold `(S^(D-1))^N × (positive-radius Frobenius spheres in so(D)^M)`
     (for `coupledSectorSumCapital`, and directly for `unifiedCoherenceCapital` where it also
-    unconditionally satisfies `UniversalCoherence.CapitalLegalAt`),
-with a SINGLE shared non-Abelian skew-symmetric transport generator `A ∈ so(D)` (`Aᵀ = -A`)
-canceling identically from every observable via the matrix Jacobi identity!
+    satisfies `UniversalCoherence.CapitalLegalAt` along this flow for all `0 ≤ η`),
+with a SINGLE shared skew-symmetric transport generator `A ∈ so(D)` (`Aᵀ = -A`) canceling
+identically from all `O(D)`-invariant observables (via skew-adjointness for spatial/Gram terms
+and the matrix Jacobi identity for commutator curvature).
 
 Imports: `Capital`, `UniversalCoherenceProduction`, `MotherSpine`, `SpineSU2`,
 `ZeroNNFrontierTheorems`, `SpectralLoheNystromDuality`, `CoherenceCapitalPlatonicLohe`, and
@@ -22,29 +26,31 @@ Imports: `Capital`, `UniversalCoherenceProduction`, `MotherSpine`, `SpineSU2`,
 WHAT IS PROVEN (2 registered headline theorems with `NodeMeta` declarations; 0 `sorry`, standard
 Lean axioms `[propext, Classical.choice, Quot.sound]` only):
 
-1. **Gauge-Sector Yang–Mills Metriplectic Ascent & Platonic Self-Dual `su(2)_L ⊂ so(4)` Crystal
+1. **Gauge-Sector Commutator Spherical-Gradient Ascent & Platonic `su(2)_L ⊂ so(4)` Crystal
    (`gaugeSector_metriplectic_ascent_and_selfDual_su2_crystal`, `root := .mathematics`):**
-   - **(1a) Lie-Algebra Closure & Frobenius-Sphere Tangency:** Defines the exact analytical
-     Yang–Mills commutator gradient `gaugeCurvGrad Ω a := 2 • ∑ b, [Ω b, [Ω a, Ω b]]`, the
-     gauge-Gram Frobenius gradient `gaugeFrobSqGrad Ω a := 2 • ∑ b, G_{ab} • Ω b`, and the
-     per-generator Frobenius-sphere spherical gradient `gaugeSphericalGrad p Ω a`. Proves that
-     for EVERY skew-symmetric family `∀ a, (Ω a)ᵀ = -(Ω a)` with `∀ a, 0 < frobSq (Ω a)`,
+   - **(1a) Lie-Algebra Closure & Frobenius-Sphere Tangency:** Defines the analytical commutator
+     curvature gradient `gaugeCurvGrad Ω a := 2 • ∑ b, [Ω b, [Ω a, Ω b]]` (valid on skew-symmetric
+     `Ω ∈ so(D)^M`), the gauge-Gram Frobenius gradient `gaugeFrobSqGrad Ω a := 2 • ∑ b, G_{ab} • Ω b`,
+     and the per-generator Frobenius-sphere spherical log-gradient `gaugeSphericalGrad p Ω a`. Proves
+     that for EVERY skew-symmetric family `∀ a, (Ω a)ᵀ = -(Ω a)` with `∀ a, 0 < frobSq (Ω a)`,
      `gaugeSphericalGrad p Ω a` is **skew-symmetric** (`∈ so(D)`) and **Frobenius-orthogonal**
      to `Ω a` (`frobInner (G a) (Ω a) = 0`).
-   - **(1b) Exact Gauge-Sector Metriplectic Split, Direct Gauge Intelligence Flux (`I_G ≥ 0`), &
-     Unconditional `CapitalLegalAt`:** Along any differentiable curve `Ω : ℝ → Fin M → Mat_D(ℝ)`
+   - **(1b) Exact Gauge-Sector Gradient+Transport Split, Direct Gauge Intelligence Flux (`I_G ≥ 0`),
+     & `CapitalLegalAt` (for `0 ≤ η`):** Along any differentiable curve `Ω : ℝ → Fin M → Mat_D(ℝ)`
      with `0 < M`, `(Ω t a)ᵀ = -(Ω t a)`, `0 < frobSq (Ω t a)`, `0 < gaugeCurvature (Ω t)`,
      `Aᵀ = -A`, and `Ω̇_a(t) = η • gaugeSphericalGrad p (Ω t) a + [A, Ω_a(t)]`:
      proves exact Frobenius norm & trace conservation (`d‖Ω_a‖_F²/dt = d(tr G_G)/dt = 0`), exact
      zero-leakage Gram derivatives (`A` cancels identically), exact log-capital rate
      `d/dt log Ĉ_p^gauge = η * ∑ a, frobSq (G a)`, strict positivity `0 < Ĉ_p^gauge(Ω t)`, exact
      direct **Gauge Intelligence Flux** `dĈ_p^gauge/dt = η * Ĉ_p^gauge(Ω t) * ∑ a, frobSq (G a)`
-     (`≥ 0` for `0 ≤ η`; for `0 < η`, strictly `> 0` iff `∃ a, G a ≠ 0`), AND unconditional
-     `UniversalCoherence.CapitalLegalAt` for all `0 ≤ η`.
+     (`≥ 0` for `0 ≤ η`; for `0 < η`, strictly `> 0` iff `∃ a, G a ≠ 0`), and
+     `UniversalCoherence.CapitalLegalAt` along this flow for all `0 ≤ η` (which packages the same
+     nonnegative product-rule production rate).
    - **(1c) Platonic Gauge Crystal Equilibrium (`selfDualSU2_4 ⊂ so(4)`):** Constructs the exact
-     integer self-dual `su(2)_L` triple `S₁ = E₀₁ + E₂₃`, `S₂ = E₀₂ - E₁₃`, `S₃ = E₀₃ + E₁₂`
-     in `so(4)` and proves: skew-symmetry, exact `su(2)` Lie brackets `[S₁, S₂] = 2 S₃`,
-     `[S₂, S₃] = 2 S₁`, `[S₃, S₁] = 2 S₂`, `gaugeGram = 2 • 1`, `PR = 3`, `gaugeCurvature = 48`,
+     integer `su(2)` triple `S₁ = E₀₁ + E₂₃`, `S₂ = E₀₂ - E₁₃`, `S₃ = E₀₃ + E₁₂` (the self-dual
+     `su(2)_L` subalgebra by inspection; Hodge duality is not formalized) in `so(4)` and proves:
+     skew-symmetry, exact `su(2)` Lie brackets `[S₁, S₂] = 2 S₃`, `[S₂, S₃] = 2 S₁`,
+     `[S₃, S₁] = 2 S₂`, `gaugeGram = 2 • 1`, `PR = 3`, `gaugeCurvature = 48`,
      `normalizedGaugeCurv = 4 / 3`, `normalizedGaugeCapital p = (4 / 3) * 3 ^ p`, AND exact
      stationary equilibrium `∀ (p : ℝ) (a : Fin 3), gaugeSphericalGrad p selfDualSU2_4 a = 0`!
    - **(1d) Concrete Non-Abelian Strict-Ascent Witness (`M = 2, D = 4, A ≠ 0`):** On the skewed
@@ -54,39 +60,40 @@ Lean axioms `[propext, Classical.choice, Quot.sound]` only):
      strictly positive Gauge Intelligence Flux `0 < dĈ_1^gauge/dt`, and `UniversalCoherence.CapitalLegalAt`
      along the first-order linear tangent curve `gaugeAscentCurve` at `t = 0`.
 
-2. **Unified Space ⊕ Gauge Metriplectic Dynamical Ascent & Unconditional Intelligence Flux Law
+2. **Unified Space ⊕ Gauge Spherical-Gradient Dynamical Ascent & Intelligence Flux Law
    (`unified_space_gauge_metriplectic_ascent_and_capital_legality`, `root := .rooted` via
-   `(2c)`'s untwisted `lam = 0` unit-quaternion bridge to `MotherSpine.su2TwistedEnergy` &
-   `SpineSU2.su2Energy`):**
-   - **(2a) Coupled Sector-Sum Dynamical Ascent (`coupledSectorSumCapital p γ`, whose zero-free-riding
-     separation is proved in Module 25 Theorem 6d):** Along simultaneous Space + Gauge metriplectic
-     flow with shared skew transport `Aᵀ = -A` (`Kᵀ = K`, `0 < N`, `0 < M`, unit sphere `z t`,
-     `0 < alignmentObservable K (z t)`, skew positive-norm `Ω t`, `0 < gaugeCurvature (Ω t)`),
-     `ż_i = η_S • g_i^space + A z_i`, `Ω̇_a = η_G • G_a^gauge + [A, Ω_a]`, proves exact zero
-     leakage of `A` and exact Coupled Intelligence Flux
-     `d(Ĉ_p^S + γ Ĉ_p^G)/dt = η_S * Ĉ_p^S * ∑ ‖g_i^S‖² + γ * η_G * Ĉ_p^G * ∑ ‖G_a^G‖_F² ≥ 0`
+   `(2c)`'s re-exported untwisted `lam = 0` unit-quaternion bridge to `MotherSpine.su2TwistedEnergy`
+   & `SpineSU2.su2Energy`):**
+   - **(2a) Coupled Sector-Sum Dynamical Ascent (`coupledSectorSumCapital p γ`):** Along simultaneous
+     Space + Gauge spherical log-gradient flows with shared skew transport `Aᵀ = -A` (`Kᵀ = K`,
+     `0 < N`, `0 < M`, unit sphere `z t`, `0 < alignmentObservable K (z t)`, skew positive-norm
+     `Ω t`, `0 < gaugeCurvature (Ω t)`), `ż_i = η_S • g_i^space + A z_i`,
+     `Ω̇_a = η_G • G_a^gauge + [A, Ω_a]`, proves exact zero leakage of `A` and exact sector-sum
+     flux `d(Ĉ_p^S + γ Ĉ_p^G)/dt = η_S * Ĉ_p^S * ∑ ‖g_i^S‖² + γ * η_G * Ĉ_p^G * ∑ ‖G_a^G‖_F² ≥ 0`
      (for `0 ≤ η_S, η_G, γ`; strictly `> 0` for `0 < η_S, η_G, γ` iff either sector is off its
      spherical stationary point).
    - **(2b) Direct Unified Density-Matrix Dynamical Ascent (`unifiedCoherenceCapital p lam`):**
-     Defines the unified spherical gradients `unifiedSpaceGrad p lam K z Ω i` and
+     Defines the unified spherical log-gradients `unifiedSpaceGrad p lam K z Ω i` and
      `unifiedGaugeGrad p lam K z Ω a` on `(S^(D-1))^N × (positive-radius Frobenius spheres in so(D)^M)`,
      and along the single unified equation `ż_i = η • g_i^uni + A z_i`,
      `Ω̇_a = η • G_a^uni + [A, Ω_a]` (under `Kᵀ = K`, `Aᵀ = -A`, `0 < N`, `0 < M`, unit sphere `z t`,
      skew positive-norm `Ω t`, `0 < unifiedInteraction`) proves:
      - skew-symmetry closure of `unifiedGaugeGrad` and exact sphere norm conservation (`d‖z_i‖²/dt = 0`, `d‖Ω_a‖_F²/dt = 0`),
-     - exact shared-`A` Jacobi–Noether cancellation,
+     - exact shared-`A` zero-leakage cancellation,
      - exact log-rate `d/dt log Ĉ_p(lam) = η * (∑ ‖g_i^uni‖² + ∑ ‖G_a^uni‖_F²)`,
      - strict positivity `0 < Ĉ_p(lam)` and direct **Unified Intelligence Flux**
        `dĈ_p(lam)/dt = η * Ĉ_p(lam) * (∑ ‖g_i^uni‖² + ∑ ‖G_a^uni‖_F²) ≥ 0`
        (`0 ≤ η`; for `0 < η`, strictly `> 0` iff `(∃ i, g_i^uni ≠ 0) ∨ (∃ a, G_a^uni ≠ 0)`),
-     - AND **unconditional `UniversalCoherence.CapitalLegalAt`** for all `0 ≤ η`!
+     - and `UniversalCoherence.CapitalLegalAt` along this spherical gradient-ascent flow for all `0 ≤ η`
+       (which packages the same nonnegative product-rule production rate).
    - **(2c) Exact `lam = 0` & `lam = 1` Gradient Reductions + `MotherSpine` / `SpineSU2` Rooting:**
      At `lam = 0` (when `Matrix.trace (gramMatrix z) ≠ 0`), `unifiedSpaceGrad` equals
      `capSphericalGrad`, `unifiedGaugeGrad = 0`, and on unit quaternions (`0 < N`),
      `unifiedCoherenceCapital p 0 (Kr K) (quatCoords ∘ q) Ω` equals
-     `(1 / N) * su2TwistedCoherenceCapital p K 1 q = (1 / N) * capital (-(1/2) * SpineSU2.su2Energy K ...) (PR^p)`;
-     at `lam = 1` (when `Matrix.trace (gaugeGram Ω) ≠ 0`), `unifiedSpaceGrad = 0` and
-     `unifiedGaugeGrad` equals `gaugeSphericalGrad`.
+     `(1 / N) * su2TwistedCoherenceCapital p K 1 q = (1 / N) * capital (-(1/2) * SpineSU2.su2Energy K ...) (PR^p)`
+     (re-exporting Module 25 Theorem 6a's untwisted slice bridge); at `lam = 1` (when
+     `Matrix.trace (gaugeGram Ω) ≠ 0`), `unifiedSpaceGrad = 0` and `unifiedGaugeGrad` equals
+     `gaugeSphericalGrad`.
    - **(2d) Concrete Coupled `D = 4` Non-Vacuity Strict-Ascent Witness (`A = skewPlane 4 0 2 ≠ 0`):**
      Instantiates BOTH `(2a)` and `(2b)` at `N = 2, M = 2, D = 4, lam = 1/2, p = γ = η = 1` with a
      single shared generator `A = skewPlane 4 0 2` acting nontrivially on BOTH sectors
@@ -96,24 +103,36 @@ Lean axioms `[propext, Classical.choice, Quot.sound]` only):
      `UniversalCoherence.CapitalLegalAt`!
 
 HARD BOUNDARY (do not round up):
+- **Chosen spherical log-gradient flow (matching Module 25's boundary):** In `(1b)`, `(2a)`, and `(2b)`,
+  the dissipative vector fields (`capSphericalGrad`, `gaugeSphericalGrad`, `unifiedSpaceGrad`,
+  `unifiedGaugeGrad`) are **by construction the Riemannian spherical log-gradients of the respective
+  coherence capitals**, NOT the spine's autonomous Kuramoto / Stuart–Landau / Lohe dynamics. Thus
+  nonnegativity `dĈ/dt ≥ 0` (and its equivalent product-rule packaging `UniversalCoherence.CapitalLegalAt`)
+  holds specifically along this chosen gradient-ascent flow for `0 ≤ η`, NOT for arbitrary dynamics.
+  The nontrivial proved content is (i) exact closed-form gradient verification + Lie-algebra skew
+  closure and sphere tangency, and (ii) exact zero-leakage cancellation of arbitrary skew-symmetric
+  transport `A` (`Aᵀ = -A`) via skew-adjointness and the matrix Jacobi identity. ("Metriplectic"
+  refers informally to this gradient-plus-skew-transport split; only one of the two classical
+  metriplectic degeneracy conditions is formalized.)
 - All continuous-time statements are pointwise `HasDerivAt` / `deriv` identities along supplied
   differentiable curves `(z, Ω)` at time `t` (and concrete witnesses `(1d)` and `(2d)` use
   first-order linear tangent curves at `t = 0`); global ODE existence/uniqueness, LaSalle
   invariance, and global convergence from arbitrary initial conditions are NOT proved here.
 - `selfDualSU2_4` in `(1c)` is proved to be an exact stationary point (`gaugeSphericalGrad = 0`)
   for all `p : ℝ`, not a global maximizer over all of `so(4)^3` (second-variation / Hessian
-  negativity is not proved here).
+  negativity is not proved here, and Hodge self-duality is not formalized in Lean).
 - In `(2b)`, `unifiedCoherenceCapital p lam` requires `0 < unifiedInteraction lam K (z t) (Ω t)`
-  (automatically satisfied when `lam ∈ [0, 1]` with `0 < alignmentObservable` and `0 < gaugeCurvature`),
-  while `directSumDensity` is a unit-trace `PosSemidef` density matrix specifically on `lam ∈ [0, 1]`
-  (proved in Module 25 Theorem 6c).
+  (informally satisfied when `lam ∈ [0, 1]` with `0 < alignmentObservable` and `0 < gaugeCurvature`,
+  not separately proved here), while `directSumDensity` is a unit-trace `PosSemidef` density matrix
+  specifically on `lam ∈ [0, 1]` (proved in Module 25 Theorem 6c).
 - In `(2c)`'s algebraic gradient reductions at `lam = 0` and `lam = 1`, zero-denominator degenerate
   inputs (such as `alignmentObservable K z = 0`, `gaugeCurvature Ω = 0`, or zero Gram Frobenius
   norm) rely on Lean's `0 / 0 = 0` division convention; on the active nondegenerate locus of `(2b)`
   all denominators are strictly positive.
-- Theorem 2's `root := .rooted` enters strictly through `(2c)`'s untwisted `lam = 0` unit-quaternion
-  bridge to `MotherSpine.su2TwistedEnergy` and `SpineSU2.su2Energy`, whereas `Capital`,
-  `UniversalCoherence`, and `(2a)`/`(2b)`/`(2d)` are finite-dimensional matrix mathematics.
+- Theorem 2's `root := .rooted` enters strictly through `(2c)`'s re-exported untwisted `lam = 0`
+  unit-quaternion bridge to `MotherSpine.su2TwistedEnergy` and `SpineSU2.su2Energy` (where `Ω`
+  drops out), whereas `Capital`, `UniversalCoherence`, and `(2a)`/`(2b)`/`(2d)` are
+  finite-dimensional matrix mathematics.
 -/
 import Mathlib
 import Foundation.Meta
@@ -151,8 +170,9 @@ section CoreDefinitions
 def matComm {D : ℕ} (A B : Matrix (Fin D) (Fin D) ℝ) : Matrix (Fin D) (Fin D) ℝ :=
   A * B - B * A
 
-/-- Analytical Yang–Mills commutator curvature gradient at generator `a`:
-  `∇_{Ω_a} F(Ω) = 2 • ∑ b, [Ω_b, [Ω_a, Ω_b]]`. -/
+/-- Analytical commutator curvature gradient at generator `a` for skew-symmetric families
+  `Ω ∈ so(D)^M` (`(Ω b)ᵀ = -(Ω b)`): `∇_{Ω_a} F(Ω) = 2 • ∑ b, [Ω_b, [Ω_a, Ω_b]]`.
+  (For general non-skew matrices, the Euclidean gradient has `Ω_bᵀ` in the outer commutator.) -/
 def gaugeCurvGrad {M D : ℕ} (Ω : Fin M → Matrix (Fin D) (Fin D) ℝ) (a : Fin M) :
     Matrix (Fin D) (Fin D) ℝ :=
   (2 : ℝ) • ∑ b : Fin M, matComm (Ω b) (matComm (Ω a) (Ω b))
@@ -1204,13 +1224,13 @@ Gauge-Sector Yang–Mills Metriplectic Ascent & Platonic Self-Dual `su(2)_L ⊂ 
 1. **(1a) Lie-Algebra Closure & Sphere Tangency:** `gaugeSphericalGrad p Ω a` is skew-symmetric
    (`∈ so(D)`) and Frobenius-orthogonal to `Ω a` whenever every `Ω a` is skew-symmetric with
    `0 < frobSq (Ω a)`.
-2. **(1b) Exact Gauge-Sector Metriplectic Split & Direct Gauge Intelligence Flux:** Along
-   `Ω̇_a(t) = η • gaugeSphericalGrad p (Ω t) a + [A, Ω_a(t)]` (`Aᵀ = -A`, `0 < M`, skew positive-norm
-   `Ω t`, `0 < gaugeCurvature (Ω t)`), proves exact Frobenius norm & trace conservation, zero leakage
-   of `A` into gauge Gram derivatives, `d/dt log Ĉ_p^gauge = η ∑ ‖G_a‖_F²`, strict positivity
-   `0 < Ĉ_p^gauge`, direct Gauge Intelligence Flux `dĈ_p^gauge/dt = η Ĉ_p^gauge ∑ ‖G_a‖_F² ≥ 0`
-   (`0 ≤ η`; for `0 < η`, strictly `> 0` iff `∃ a, G_a ≠ 0`), and unconditional
-   `UniversalCoherence.CapitalLegalAt` for `0 ≤ η`.
+2. **(1b) Exact Gauge-Sector Gradient+Transport Split & Direct Gauge Intelligence Flux:** Along
+   the spherical log-gradient flow `Ω̇_a(t) = η • gaugeSphericalGrad p (Ω t) a + [A, Ω_a(t)]`
+   (`Aᵀ = -A`, `0 < M`, skew positive-norm `Ω t`, `0 < gaugeCurvature (Ω t)`), proves exact
+   Frobenius norm & trace conservation, zero leakage of `A` into gauge Gram derivatives,
+   `d/dt log Ĉ_p^gauge = η ∑ ‖G_a‖_F²`, strict positivity `0 < Ĉ_p^gauge`, direct Gauge
+   Intelligence Flux `dĈ_p^gauge/dt = η Ĉ_p^gauge ∑ ‖G_a‖_F² ≥ 0` (`0 ≤ η`; for `0 < η`, strictly
+   `> 0` iff `∃ a, G_a ≠ 0`), and `UniversalCoherence.CapitalLegalAt` along this flow for `0 ≤ η`.
 3. **(1c) Platonic Gauge Crystal (`selfDualSU2_4 ⊂ so(4)`):** Proves skew-symmetry, exact `su(2)`
    commutation relations, `gaugeGram = 2 • 1`, `PR = 3`, `F = 48`, `F̂ = 4/3`,
    `Ĉ_p^gauge = (4/3) · 3^p`, and exact stationary equilibrium `∀ p a, gaugeSphericalGrad p _ a = 0`.
@@ -2273,25 +2293,27 @@ private lemma thm2_d :
   have hlegal := h2b.2.2.2.2.2.2.2.2 (by norm_num)
   exact ⟨hK, hA, hAne, hz_tr_ne, hΩ_tr_ne, hsz_d, hΩ_deriv, hsum_d, hsum_pos, huz_d, huΩ_d, huni_d, huni_pos, hlegal⟩
 
-/-- **THEOREM 2 (ROOTED VIA `(2c)`'s UNTWISTED SLICE TO `MotherSpine.su2TwistedEnergy` & `SpineSU2.su2Energy`):**
-Unified Space ⊕ Gauge Metriplectic Dynamical Ascent & Unconditional Intelligence Flux Law:
-1. **(2a) Coupled Sector-Sum Dynamical Ascent (`coupledSectorSumCapital p γ`):** Along simultaneous
-   `ż_i = η_S • g_i^space + A z_i` and `Ω̇_a = η_G • G_a^gauge + [A, Ω_a]` (`Kᵀ = K`, `Aᵀ = -A`,
-   `0 < N`, `0 < M`, unit sphere `z t`, `0 < alignmentObservable K (z t)`, skew positive-norm `Ω t`,
-   `0 < gaugeCurvature (Ω t)`), shared `A` cancels identically and
+/-- **THEOREM 2 (ROOTED VIA `(2c)`'s RE-EXPORTED UNTWISTED SLICE TO `MotherSpine.su2TwistedEnergy` & `SpineSU2.su2Energy`):**
+Unified Space ⊕ Gauge Spherical-Gradient Dynamical Ascent & Intelligence Flux Law:
+1. **(2a) Sector-Sum Dynamical Ascent (`coupledSectorSumCapital p γ`):** Along simultaneous
+   spherical log-gradient flows `ż_i = η_S • g_i^space + A z_i` and `Ω̇_a = η_G • G_a^gauge + [A, Ω_a]`
+   (`Kᵀ = K`, `Aᵀ = -A`, `0 < N`, `0 < M`, unit sphere `z t`, `0 < alignmentObservable K (z t)`,
+   skew positive-norm `Ω t`, `0 < gaugeCurvature (Ω t)`), shared `A` cancels identically and
    `d(Ĉ_p^S + γ Ĉ_p^G)/dt = η_S Ĉ_p^S ∑ ‖g_i^S‖² + γ η_G Ĉ_p^G ∑ ‖G_a^G‖_F² ≥ 0`
    (for `0 ≤ η_S, η_G, γ`; strictly `> 0` for `0 < η_S, η_G, γ` iff either sector is off its
    spherical stationary point).
 2. **(2b) Direct Unified Density-Matrix Dynamical Ascent (`unifiedCoherenceCapital p lam`):** Along
-   the single unified metriplectic equation `ż_i = η • g_i^uni + A z_i`, `Ω̇_a = η • G_a^uni + [A, Ω_a]`
-   (`Kᵀ = K`, `Aᵀ = -A`, `0 < N`, `0 < M`, unit sphere `z t`, skew positive-norm `Ω t`,
-   `0 < unifiedInteraction`), proves skew-symmetry closure, sphere norm conservation, exact shared-`A`
-   cancellation, `d/dt log Ĉ_p(lam) = η (∑ ‖g_i^uni‖² + ∑ ‖G_a^uni‖_F²)`, direct Unified Intelligence
-   Flux `dĈ_p(lam)/dt = η Ĉ_p(lam) (∑ ‖g_i^uni‖² + ∑ ‖G_a^uni‖_F²) ≥ 0` (`0 ≤ η`; for `0 < η`, strictly
-   `> 0` iff off stationary points), AND unconditional `UniversalCoherence.CapitalLegalAt` for `0 ≤ η`.
+   the single unified spherical log-gradient flow `ż_i = η • g_i^uni + A z_i`,
+   `Ω̇_a = η • G_a^uni + [A, Ω_a]` (`Kᵀ = K`, `Aᵀ = -A`, `0 < N`, `0 < M`, unit sphere `z t`,
+   skew positive-norm `Ω t`, `0 < unifiedInteraction`), proves skew-symmetry closure, sphere norm
+   conservation, exact shared-`A` zero-leakage cancellation,
+   `d/dt log Ĉ_p(lam) = η (∑ ‖g_i^uni‖² + ∑ ‖G_a^uni‖_F²)`, direct Unified Intelligence Flux
+   `dĈ_p(lam)/dt = η Ĉ_p(lam) (∑ ‖g_i^uni‖² + ∑ ‖G_a^uni‖_F²) ≥ 0` (`0 ≤ η`; for `0 < η`, strictly
+   `> 0` iff off stationary points), and `UniversalCoherence.CapitalLegalAt` along this flow for
+   `0 ≤ η` (which packages the same nonnegative product-rule production rate).
 3. **(2c) Exact `lam = 0 / 1` Gradient Reductions & Spine Rooting:** `lam = 0` (when
    `Matrix.trace (gramMatrix z) ≠ 0`) reduces `unifiedSpaceGrad` to `capSphericalGrad`,
-   `unifiedGaugeGrad` to `0`, and bridges unit quaternions (`0 < N`) directly to
+   `unifiedGaugeGrad` to `0`, and re-exports the untwisted unit-quaternion (`0 < N`) bridge to
    `MotherSpine.su2TwistedEnergy` and `SpineSU2.su2Energy`; `lam = 1` (when
    `Matrix.trace (gaugeGram Ω) ≠ 0`) reduces `unifiedGaugeGrad` to `gaugeSphericalGrad` and
    `unifiedSpaceGrad` to `0`.
@@ -2301,7 +2323,7 @@ Unified Space ⊕ Gauge Metriplectic Dynamical Ascent & Unconditional Intelligen
    premises, direct `HasDerivAt` for `coupledSectorSumCapital` and `unifiedCoherenceCapital` along
    linear tangent curves at `t = 0`, strictly positive fluxes, and `CapitalLegalAt`. -/
 theorem unified_space_gauge_metriplectic_ascent_and_capital_legality :
-    -- (2a) Zero-free-riding coupled sector-sum dynamical ascent with shared skew A
+    -- (2a) Sector-sum spherical-gradient dynamical ascent with shared skew A
     (∀ {N M D : ℕ} (p γ η_S η_G : ℝ) (K : Matrix (Fin N) (Fin N) ℝ), Kᵀ = K →
         ∀ (A : Matrix (Fin D) (Fin D) ℝ), Aᵀ = -A →
         ∀ (z : ℝ → Fin N → Fin D → ℝ) (Ω : ℝ → Fin M → Matrix (Fin D) (Fin D) ℝ) (t : ℝ),
@@ -2437,14 +2459,14 @@ def node_gaugeSector_metriplectic_ascent_and_selfDual_su2_crystal : NodeMeta :=
   { decl := ``gaugeSector_metriplectic_ascent_and_selfDual_su2_crystal,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "GAUGE-SECTOR YANG-MILLS METRIPLECTIC ASCENT & PLATONIC SELF-DUAL SU(2)_L CRYSTAL: defines analytical commutator gradient gaugeCurvGrad = 2 ∑ [Ω_b, [Ω_a, Ω_b]], gaugeFrobSqGrad, and Frobenius-sphere gradient gaugeSphericalGrad on positive-radius Frobenius spheres in so(D)^M; proves Lie-algebra skew closure and sphere tangency; proves along Ω̇_a = η • G_a + [A, Ω_a] (Aᵀ = -A, 0 < M, skew positive-norm Ω, 0 < F) exact norm/trace conservation, zero leakage of A into gauge Gram derivatives, d/dt log Ĉ_p^gauge = η ∑ ‖G_a‖_F², direct Gauge Intelligence Flux dĈ_p^gauge/dt = η Ĉ_p^gauge ∑ ‖G_a‖_F² ≥ 0 (0 ≤ η; for 0 < η, > 0 iff ∃ a, G_a ≠ 0), and unconditional UniversalCoherence.CapitalLegalAt (0 ≤ η); constructs integer self-dual su(2)_L ⊂ so(4) Platonic Gauge Crystal (G = 2·I₃, PR = 3, F = 48, F̂ = 4/3, Ĉ_p = (4/3)·3^p, exact stationary equilibrium G_a = 0 for all p); plus concrete D = 4, M = 2, A = skewPlane 4 0 2 ≠ 0 linear-tangent strict-ascent witness ([A, Ω₀] ≠ 0, G₀(2,1) = -9/7 ≠ 0, direct HasDerivAt, 0 < dĈ₁/dt, CapitalLegalAt)",
+    title := "GAUGE-SECTOR COMMUTATOR SPHERICAL-GRADIENT ASCENT & PLATONIC SU(2)_L CRYSTAL: defines analytical commutator gradient gaugeCurvGrad = 2 ∑ [Ω_b, [Ω_a, Ω_b]] (for skew Ω ∈ so(D)^M), gaugeFrobSqGrad, and Frobenius-sphere log-gradient gaugeSphericalGrad on positive-radius Frobenius spheres in so(D)^M; proves Lie-algebra skew closure and sphere tangency; proves along the spherical log-gradient flow Ω̇_a = η • G_a + [A, Ω_a] (Aᵀ = -A, 0 < M, skew positive-norm Ω, 0 < F) exact norm/trace conservation, zero leakage of A into gauge Gram derivatives, d/dt log Ĉ_p^gauge = η ∑ ‖G_a‖_F², direct Gauge Intelligence Flux dĈ_p^gauge/dt = η Ĉ_p^gauge ∑ ‖G_a‖_F² ≥ 0 (0 ≤ η; for 0 < η, > 0 iff ∃ a, G_a ≠ 0), and UniversalCoherence.CapitalLegalAt along this flow (0 ≤ η); constructs integer su(2) ⊂ so(4) Platonic Gauge Crystal selfDualSU2_4 (G = 2·I₃, PR = 3, F = 48, F̂ = 4/3, Ĉ_p = (4/3)·3^p, exact stationary equilibrium G_a = 0 for all p); plus concrete D = 4, M = 2, A = skewPlane 4 0 2 ≠ 0 linear-tangent strict-ascent witness ([A, Ω₀] ≠ 0, G₀(2,1) = -9/7 ≠ 0, direct HasDerivAt, 0 < dĈ₁/dt, CapitalLegalAt)",
     paper := "Foundation/Rung0_Substrate/UnifiedGaugeMetriplecticAscent.lean (Module 26, Part 1)" }
 
 def node_unified_space_gauge_metriplectic_ascent_and_capital_legality : NodeMeta :=
   { decl := ``unified_space_gauge_metriplectic_ascent_and_capital_legality,
     rung := 0, kind := .proven, root := .rooted,
     imports := [],
-    title := "UNIFIED SPACE ⊕ GAUGE METRIPLECTIC DYNAMICAL ASCENT & UNCONDITIONAL INTELLIGENCE FLUX LAW: proves (2a) coupledSectorSumCapital dynamical ascent d(Ĉ_p^S + γ Ĉ_p^G)/dt = η_S Ĉ_p^S ∑ ‖g_i^S‖² + γ η_G Ĉ_p^G ∑ ‖G_a^G‖_F² ≥ 0 with zero shared-A leakage (Kᵀ = K, Aᵀ = -A, 0 < N, 0 < M, unit sphere z, 0 < I_φ, skew positive-norm Ω, 0 < F, 0 ≤ η_S, η_G, γ; strict > 0 iff off stationary points for 0 < η_S, η_G, γ); proves (2b) direct unifiedCoherenceCapital p lam dynamical ascent along the single coupled equation ż_i = η g_i^uni + A z_i, Ω̇_a = η G_a^uni + [A, Ω_a] (Kᵀ = K, Aᵀ = -A, 0 < N, 0 < M, unit sphere z, skew positive-norm Ω, 0 < unifiedInteraction) giving skew closure, norm conservation, exact shared-A Jacobi-Noether cancellation, d/dt log Ĉ_p(lam) = η (∑ ‖g_i^uni‖² + ∑ ‖G_a^uni‖_F²), direct Unified Intelligence Flux dĈ_p(lam)/dt = η Ĉ_p(lam) (∑ ‖g_i^uni‖² + ∑ ‖G_a^uni‖_F²) ≥ 0 (0 ≤ η; for 0 < η, > 0 iff off stationary points), and unconditional UniversalCoherence.CapitalLegalAt (0 ≤ η); proves (2c) exact lam = 0 / lam = 1 gradient reductions (under tr G_S ≠ 0 / tr G_G ≠ 0) and untwisted unit-quaternion bridge (0 < N) to MotherSpine.su2TwistedEnergy and SpineSU2.su2Energy; plus (2d) concrete D = 4, lam = 1/2, A = skewPlane 4 0 2 ≠ 0 linear-tangent strict-ascent witness acting nontrivially on BOTH Space and Gauge (A z₀ ≠ 0, [A, Ω₀] ≠ 0, direct HasDerivAt, strict positive fluxes, CapitalLegalAt)",
+    title := "UNIFIED SPACE ⊕ GAUGE SPHERICAL-GRADIENT ASCENT & INTELLIGENCE FLUX LAW: proves (2a) sector-sum spherical-gradient ascent d(Ĉ_p^S + γ Ĉ_p^G)/dt = η_S Ĉ_p^S ∑ ‖g_i^S‖² + γ η_G Ĉ_p^G ∑ ‖G_a^G‖_F² ≥ 0 with zero shared-A leakage (Kᵀ = K, Aᵀ = -A, 0 < N, 0 < M, unit sphere z, 0 < I_φ, skew positive-norm Ω, 0 < F, 0 ≤ η_S, η_G, γ; strict > 0 iff off stationary points for 0 < η_S, η_G, γ); proves (2b) direct unifiedCoherenceCapital p lam ascent along its spherical log-gradient flow ż_i = η g_i^uni + A z_i, Ω̇_a = η G_a^uni + [A, Ω_a] (Kᵀ = K, Aᵀ = -A, 0 < N, 0 < M, unit sphere z, skew positive-norm Ω, 0 < unifiedInteraction) giving skew closure, norm conservation, exact shared-A zero-leakage cancellation, d/dt log Ĉ_p(lam) = η (∑ ‖g_i^uni‖² + ∑ ‖G_a^uni‖_F²), direct Unified Intelligence Flux dĈ_p(lam)/dt = η Ĉ_p(lam) (∑ ‖g_i^uni‖² + ∑ ‖G_a^uni‖_F²) ≥ 0 (0 ≤ η; for 0 < η, > 0 iff off stationary points), and UniversalCoherence.CapitalLegalAt along this flow (0 ≤ η); proves (2c) exact lam = 0 / lam = 1 gradient reductions (under tr G_S ≠ 0 / tr G_G ≠ 0) and re-exports the untwisted unit-quaternion bridge (0 < N) to MotherSpine.su2TwistedEnergy and SpineSU2.su2Energy; plus (2d) concrete D = 4, lam = 1/2, A = skewPlane 4 0 2 ≠ 0 linear-tangent strict-ascent witness acting nontrivially on BOTH Space and Gauge (A z₀ ≠ 0, [A, Ω₀] ≠ 0, direct HasDerivAt, strict positive fluxes, CapitalLegalAt)",
     paper := "Foundation/Rung0_Substrate/UnifiedGaugeMetriplecticAscent.lean (Module 26, Part 2)" }
 
 end RegisteredNodes

@@ -1,58 +1,60 @@
 /-
 Rung 0 (substrate) — RESIDUAL-VARIANCE CONTEXT LIFTING, VOCAB-INVARIANT MAX-PAIRWISE
-QUARTIC COMMUTATOR CURVATURE, & MIXED REVERSIBLE-SINGULAR SEMIGROUP FIBER RECOVERY (Module 28).
+QUARTIC COMMUTATOR CURVATURE, & MIXED REVERSIBLE-SINGULAR OPERATOR FIBER RECOVERY (Module 28).
 
-Formalizes three exact finite-dimensional algebraic laws underlying Experiments 26 and 26B:
+Formalizes three deterministic finite-dimensional algebraic laws underlying Experiments 26 and 26B:
   1. **Residual-Variance Context-Lift Law (Pythagorean Operator Variance Decomposition):**
      For any finite context distribution `(w, A)` (`∑ w_c = 1, w_c ≥ 0`) and any single
      unigram linear operator `B : Mat_D(ℝ)`, proves the exact Pythagorean identity
        `unigramResidual w A B = contextSplitEnergy w A + frobSq (unigramMean w A - B)`.
      Hence `B = unigramMean w A` is the unique global minimizer, `contextSplitEnergy w A = 0`
-     iff all positive-weight contexts share a single operator, `contextLiftedResidual w A A = 0`
-     unconditionally, and any genuine context-dependent token (`∃ c₁ c₂, w c₁ > 0 ∧ w c₂ > 0 ∧
-     A c₁ ≠ A c₂`) suffers strictly positive irreducible unigram residual
-     `0 < contextSplitEnergy w A ≤ unigramResidual w A B` for every `B`. Proves exact left-orthogonal
-     (`Uᵀ * U = 1`, hence `O(D)`) conjugation invariance, an explicit `D = 4` phrase-ambiguity
-     witness `phraseContexts4` (`0 ↦ 1`, `1 ↦ s3R12`) with `halfWeights2` whose unigram mean is
-     singular (`det = 0`) with irreducible residual `2 > 0` (`∀ B, 2 ≤ unigramResidual`) vs. lifted
-     residual `0`, and a deterministic constant-operator plus additive scalar floor `σ_sq` contrast
-     where `unigramResidual w (fun _ => A₀) A₀ + σ_sq = σ_sq` and
-     `contextLiftedResidual w (fun _ => A₀) (fun _ => A₀) + σ_sq = σ_sq`.
+     iff all positive-weight contexts share a single operator, oracle lifting achieves
+     `contextLiftedResidual w A A = 0` without requiring ambiguity, and any genuine context-dependent
+     token (`∃ c₁ c₂, w c₁ > 0 ∧ w c₂ > 0 ∧ A c₁ ≠ A c₂`) suffers strictly positive irreducible
+     unigram residual `0 < contextSplitEnergy w A ≤ unigramResidual w A B` for every `B`. Proves
+     exact left-orthogonal (`Uᵀ * U = 1`, hence `O(D)`) conjugation invariance, an explicit `D = 4`
+     phrase-ambiguity witness `phraseContexts4` (`0 ↦ 1`, `1 ↦ s3R12`, where `s3R12` is the `SO(4)`
+     signed transposition swapping coords `0, 1` and negating coord `3`) with `halfWeights2` whose
+     unigram mean is singular (`det = 0`) with irreducible residual `2 > 0` (`∀ B, 2 ≤ unigramResidual`)
+     vs. lifted residual `0`, and a deterministic constant-operator identity (`0 + σ_sq = σ_sq`)
+     where both `unigramResidual w (fun _ => A₀) A₀ + σ_sq` and
+     `contextLiftedResidual w (fun _ => A₀) (fun _ => A₀) + σ_sq` equal `σ_sq`.
   2. **Vocab-Size-Invariant `ℓ_∞` Max-Pairwise Quartic Commutator Law & `O(V)` Sum-Inflation
      Obstruction:**
      Defines `maxPairCommCurv A a = sup'_{b} frobSq (matComm (A a) (A b))` for any non-empty
      family `A : Fin (M + 1) → Mat_D(ℝ)`. Proves nonnegativity, exact `O(D)` conjugation
-     invariance, exact vanishing iff `A a` commutes with every `A b`, and the vocab-size-independent
-     quartic ceiling `maxPairCommCurv A a ≤ 4 * frobSq (A a - 1) * ε²` (for any `ε : ℝ`) whenever
-     every non-commuting partner sits within `frobSq (A b - 1) ≤ ε²`. Contrasts this with an explicit
-     `D = 2` parameterized family `decoyFillerFamily V ε` (`1` orthogonal Cartan decoy at index `0`
-     plus `V` noisy fillers at indices `1..V`) where at decoy index `0`, `marginalGroupCurv` (`sum`
-     over `V`) equals `V * (8 * ε²)` and exceeds any fixed threshold `T` for sufficiently large `V`
+     invariance, exact vanishing iff `A a` commutes with every `A b`, and the uniform quartic
+     ceiling `maxPairCommCurv A a ≤ 4 * frobSq (A a - 1) * ε²` (for any `ε : ℝ`, independent of `M`
+     for a uniform radius `ε`) whenever every non-commuting partner sits within `frobSq (A b - 1) ≤ ε²`.
+     Contrasts this with an explicit `D = 2` parameterized family `decoyFillerFamily V ε` (orthogonal
+     reflection `decoy2 = diag(-1, 1)` at index `0` plus `V` identical deterministic perturbations
+     `filler2 ε` at indices `1..V`) where at decoy index `0`, `marginalGroupCurv` (`sum` over `V`)
+     equals `V * (8 * ε²)` and exceeds any threshold `T > 8 * ε²` for sufficiently large `V`
      whenever `ε ≠ 0`, whereas at decoy index `0`, `maxPairCommCurv` stays uniformly bounded by
      `8 * ε²` (`= 8 * ε²` for all `V > 0`) for ALL `V : ℕ` (strictly `< T` whenever `8 * ε² < T`).
-  3. **Mixed Reversible-Plus-Singular Semigroup Self-Classification & Two-Sided Normalized Fiber
-     Recovery:**
+  3. **Mixed Reversible-Plus-Singular Generator Classification & Two-Sided Normalized Fiber Recovery:**
      Defines `O(D)`-invariant `orthDefect A = frobSq (Aᵀ * A - 1)` and `idempDefect A = frobSq (A * A - A)`,
-     proving nonnegativity, exact `O(D)` invariance, exact zero characterizations, and the
-     **Mutual Exclusivity Dichotomy**: any matrix satisfying both `A * A = 1` and `A * A = A`
-     equals `1`, so no non-trivial operator (`A ≠ 1`) can vanish on both `involutionDefect` and
-     `idempDefect`. Constructs the concrete `D = 4` mixed algebra `mixedSemiOps4`
-     (`s3R12, s3R23, s3R13, copy01_4, reset0_4`), proving `copy01_4, reset0_4` are singular
-     (`det = 0`), non-orthogonal (`orthDefect = 2, 1`), exact idempotents (`idempDefect = 0`),
+     proving nonnegativity, exact `O(D)` invariance, exact zero characterizations, and
+     **Involution–Idempotent Mutual Exclusivity**: any matrix satisfying both `A * A = 1` and
+     `A * A = A` equals `1`, so no non-identity operator (`A ≠ 1`) can vanish on both
+     `involutionDefect` and `idempDefect`. Constructs the concrete `D = 4` 5-generator mixed family
+     `mixedSemiOps4` (`s3R12, s3R23, s3R13, copy01_4, reset0_4`), proving `copy01_4, reset0_4` are
+     singular (`det = 0`), non-orthogonal (`orthDefect = 2, 1`), exact idempotents (`idempDefect = 0`),
      `copy01_4` is non-normal (`Aᵀ A ≠ A Aᵀ`), `s3R12` has `orthDefect = involutionDefect = 0` and
      `idempDefect = 8`, and the three cross-commutators `[copy01_4, reset0_4]`, `[copy01_4, s3R12]`,
      and `[reset0_4, s3R12]` have strictly positive Frobenius squares `1, 4, 2` respectively.
      Proves the exact two-sided activity Gram kernel theorem
      (`vᵀ (twoSidedActGram ops) v = 0 ↔ ∀ k, (ops k) *ᵥ v = v ∧ (ops k)ᵀ *ᵥ v = v`), exhibits an
-     explicit non-normal vector `vCopyKernel = ![1, 1, 0, 0]` missed by one-sided `(Eᵀ E)` (`= 0`)
-     yet detected (`= 2 > 0`) by two-sided `Eᵀ E + E Eᵀ`, proves `vS3Sum = ![1, 1, 1, 0]` (`≠ 0`,
-     `‖vS3Sum‖² = 3`) lies in the kernel of `twoSidedActGram pureS3Ops4` (`= 0`) while both
-     `twoSidedActGram mixedSemiOps4` and `normTwoSidedActGram mixedSemiOps4` are strictly positive
-     definite on all `v ≠ 0`, and proves both the exact unnormalized quadratic forms on
-     `(vS3Sum, vE3)` (`(4, 24) → (3, 3)`) and the exact norm-independent Rayleigh quotients
-     `rayleighQuot G v = (vᵀ G v) / (vᵀ v)` on `(vS3Sum, vE3)` (`(4/3, 24)` → `(1, 3)`),
-     compressing the directional Rayleigh-quotient anisotropy ratio `R(vE3) / R(vS3Sum)` by an exact
-     factor of `6×` from `18` down to `3`.
+     explicit one-sided kernel witness vector `vCopyKernel = ![1, 1, 0, 0]` for the non-normal
+     operator `copy01_4` missed by one-sided `(Eᵀ E)` (`= 0`) yet detected (`= 2 > 0`) by two-sided
+     `Eᵀ E + E Eᵀ`, proves `vS3Sum = ![1, 1, 1, 0]` (`≠ 0`, `‖vS3Sum‖² = 3`) lies in the kernel of
+     `twoSidedActGram pureS3Ops4` (`= 0`) while both `twoSidedActGram mixedSemiOps4` and
+     `normTwoSidedActGram mixedSemiOps4` are strictly positive definite on all `v ≠ 0`, and proves
+     both the exact unnormalized quadratic forms on `(vS3Sum, vE3)` (`(4, 24) → (3, 3)`) and the
+     exact norm-independent Rayleigh quotients `rayleighQuot G v = (vᵀ G v) / (vᵀ v)` along those
+     two directions `(vS3Sum, vE3)` (`(4/3, 24) → (1, 3)`), compressing the **two-direction**
+     Rayleigh-quotient ratio `R(vE3) / R(vS3Sum)` by an exact factor of `6×` from `18` down to `3`
+     (see HARD BOUNDARY for the full 4×4 matrix spectral spread).
 
 Imports: `Mathlib`, `Foundation.Meta`, `Foundation.Rung0_Substrate.ZeroNNFrontierTheorems`,
 `Foundation.Rung0_Substrate.UnifiedGaugeMetriplecticAscent`,
@@ -65,28 +67,46 @@ standard Lean axioms `[propext, Classical.choice, Quot.sound]` only; all `root :
    `root := .mathematics`)**
 2. **Vocab-Invariant Max-Pairwise Quartic Commutator & `O(V)` Sum-Inflation Obstruction
    (`max_pairwise_commutator_vocab_invariance_and_sum_inflation_obstruction`, `root := .mathematics`)**
-3. **Mixed Reversible-Singular Semigroup Self-Classification & Two-Sided Normalized Fiber Recovery
+3. **Mixed Reversible-Singular Generator Classification & Two-Sided Normalized Fiber Recovery
    (`mixed_semigroup_self_classification_and_two_sided_fiber_recovery`, `root := .mathematics`)**
 
 HARD BOUNDARY (do not round up):
 - Theorem 1 proves exact deterministic population-level Frobenius operator variance decomposition
-  (corresponding to isotropic state covariance `E[x xᵀ] = I`). In `(1c)`, `σ_sq : ℝ` is a
-  deterministic additive scalar (no probability space, random noise variables, or stochastic model).
-  Stochastic chaos (`CHAOS_TOKEN`) rejection via empirical residual-collapse ratio (`rho_lift > 0.45`),
-  finite-sample OLS/ridge estimation variance and in-sample overfitting, and non-isotropic
-  state-covariance conditioning are NOT proved here (tested empirically in Exp 26/26B).
-- Theorem 2 proves exact deterministic `maxPairCommCurv` bounds and the `O(V)` linear growth of
-  `marginalGroupCurv` at decoy index `0` on `decoyFillerFamily V ε`. Probabilistic concentration
-  bounds for random finite-sample matrix perturbations, empirical detection thresholds
-  (`ambig_thresh`, `hard_min` / `bg_p99` gap selection), and the empirical noise phase wall
-  (`σ ≈ 0.24`) are NOT proved here.
-- Theorem 3 proves exact algebraic self-classification defects, the three named cross-commutators
-  `[copy01_4, reset0_4]`, `[copy01_4, s3R12]`, `[reset0_4, s3R12]` (note that `reset0_4` commutes
-  with `s3R23`), two-sided activity Gram kernel characterization, strict positive definiteness on
-  `mixedSemiOps4`, and exact quadratic-form and Rayleigh-quotient values on `(vS3Sum, vE3)`.
-  Note that `normTwoSidedActGram` divides each term by `frobSq (ops k - 1)` (in Lean, `1 / 0 = 0`,
-  so any identity operator `ops k = 1` contributes `0`; each non-identity operator `ops k ≠ 1`
-  contributes Frobenius trace weight `tr = 2`, not per-eigenvalue subspace equalization).
+  (corresponding to isotropic state covariance `E[x xᵀ] = I`). In `(1b)`, `contextLiftedResidual w A A = 0`
+  is the exact oracle-operator identity (`B_c = A_c`), saying nothing about practical estimability.
+  In `(1c)`, `σ_sq : ℝ` is an unconstrained deterministic additive scalar (`0 + σ_sq = σ_sq`; no
+  probability space, random noise variables, or lower bound). Stochastic chaos (`CHAOS_TOKEN`)
+  rejection via empirical residual-collapse ratio (`rho_lift > 0.45`), finite-sample OLS/ridge
+  estimation variance and in-sample overfitting, and non-isotropic state-covariance conditioning
+  are NOT proved here (tested empirically in Exp 26/26B).
+- Theorem 2 proves exact deterministic `maxPairCommCurv` bounds under a uniform partner radius `ε`
+  and the `O(V)` linear growth of `marginalGroupCurv` at decoy index `0` on the deterministic
+  identical-perturbation family `decoyFillerFamily V ε`. With random finite-sample fillers, the
+  maximum perturbation radius `ε = max_b ‖A_b - 1‖_F` grows with vocabulary size `V`; probabilistic
+  concentration bounds, extreme-value scaling in `V`, empirical detection thresholds (`ambig_thresh`,
+  `hard_min` / `bg_p99` gap selection), and the empirical noise phase wall (`σ ≈ 0.24`) are NOT
+  proved here.
+- Theorem 3 proves exact algebraic classification defects (`orthDefect`, `idempDefect`, and mutual
+  exclusivity of `involutionDefect = 0` and `idempDefect = 0` for `A ≠ 1`; note `orthDefect = 0 ∧
+  idempDefect = 0 → A = 1` is not separately stated), the three named cross-commutators
+  `[copy01_4, reset0_4]`, `[copy01_4, s3R12]`, `[reset0_4, s3R12]` on the 5-generator tuple
+  `mixedSemiOps4` (informally, `reset0_4` commutes with `s3R23`, not proved in Lean), two-sided
+  activity Gram kernel characterization, one-sided-miss vs. two-sided-detection on the single
+  non-normal generator `copy01_4` (note that positive definiteness on `mixedSemiOps4` already
+  follows from its left action `ops k *ᵥ v = v`), and exact quadratic-form and Rayleigh-quotient
+  values on the two chosen directions `(vS3Sum, vE3)`.
+  **Two-direction ratio vs. full matrix condition number:** Theorem (3c) proves the two-direction
+  Rayleigh-quotient ratio `R(vE3) / R(vS3Sum)` drops `6×` from `18` (`24 / (4/3)`) to `3` (`3 / 1`);
+  it does NOT prove a `6×` reduction of the full 4×4 matrix spectral condition number. Informally
+  (not proved in Lean), `twoSidedActGram mixedSemiOps4` has eigenvalues
+  `{7 - √33 ≈ 1.255, 7 + √33 ≈ 12.745, 16, 24}` (condition number `≈ 19.12`) while
+  `normTwoSidedActGram mixedSemiOps4` has eigenvalues `≈ {0.618, 2.256, 3, 4.127}` (condition
+  number `≈ 6.68`, an `≈ 2.86×` full-spectrum spread reduction, and `vS3Sum` is not an eigenvector
+  of the normalized Gram).
+  Note also that `normTwoSidedActGram` divides each term by `frobSq (ops k - 1)` (in Lean, `1 / 0 = 0`,
+  so any identity operator `ops k = 1` contributes `0`; informally, each non-identity operator
+  `ops k ≠ 1` has `tr = 2`, not proved here, which is trace-weight rather than per-eigenvalue
+  subspace equalization).
   General spectral-gap perturbation bounds (Davis-Kahan), empirical classification/dimensioning
   heuristics (`orth_defect < 0.65`, eigenvalue-gap fiber dimensioning, polar orthogonal snapping),
   errors-in-variables (EIV) noise de-attenuation consistency, 4,000-token streaming rollouts, and
@@ -134,7 +154,7 @@ def contextLiftedResidual {C D : ℕ} (w : Fin C → ℝ)
     (A B : Fin C → Matrix (Fin D) (Fin D) ℝ) : ℝ :=
   ∑ c : Fin C, w c * ZeroNNFrontier.frobSq (A c - B c)
 
-/-- Concrete `D = 4` two-context phrase family (`0 ↦ 1` prose filler, `1 ↦ s3R12` swap). -/
+/-- Concrete `D = 4` two-context phrase family (`0 ↦ 1`, `1 ↦ s3R12`, the `SO(4)` signed transposition). -/
 def phraseContexts4 : Fin 2 → Matrix (Fin 4) (Fin 4) ℝ
   | 0 => 1
   | 1 => s3R12
@@ -144,20 +164,20 @@ def halfWeights2 : Fin 2 → ℝ
   | 0 => 1 / 2
   | 1 => 1 / 2
 
-/-- Vocab-size-invariant `ℓ_∞` max-pairwise group-commutator curvature `max_b ‖[A_a, A_b]‖_F²`. -/
+/-- `ℓ_∞` max-pairwise group-commutator curvature `max_b ‖[A_a, A_b]‖_F²`. -/
 def maxPairCommCurv {M D : ℕ} (A : Fin (M + 1) → Matrix (Fin D) (Fin D) ℝ) (a : Fin (M + 1)) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty (fun b : Fin (M + 1) =>
     ZeroNNFrontier.frobSq (matComm (A a) (A b)))
 
-/-- Explicit `D = 2` orthogonal Cartan reflection decoy `diag(-1, 1)` (`Rᵀ R = 1`, `‖R - 1‖_F² = 4`). -/
+/-- Explicit `D = 2` orthogonal reflection decoy `diag(-1, 1)` (`Rᵀ R = 1`, `det = -1`, `‖R - 1‖_F² = 4`). -/
 def decoy2 : Matrix (Fin 2) (Fin 2) ℝ :=
   ![![-1, 0], ![0, 1]]
 
-/-- Explicit `D = 2` near-identity noisy filler perturbation `I + ε J` (`‖A - 1‖_F² = 2 ε²`). -/
+/-- Explicit `D = 2` deterministic near-identity perturbation `I + ε J` (`‖A - 1‖_F² = 2 ε²`). -/
 def filler2 (ε : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   ![![1, ε], ![-ε, 1]]
 
-/-- Parameterized family with 1 decoy at index `0` and `V` identical noisy fillers at indices `1..V`. -/
+/-- Parameterized family with 1 reflection decoy at index `0` and `V` identical perturbations at `1..V`. -/
 def decoyFillerFamily (V : ℕ) (ε : ℝ) (i : Fin (V + 1)) : Matrix (Fin 2) (Fin 2) ℝ :=
   if i = 0 then decoy2 else filler2 ε
 
@@ -203,10 +223,9 @@ def twoSidedActGram {M D : ℕ} (ops : Fin M → Matrix (Fin D) (Fin D) ℝ) :
     Matrix (Fin D) (Fin D) ℝ :=
   ∑ k : Fin M, ((ops k - 1)ᵀ * (ops k - 1) + (ops k - 1) * (ops k - 1)ᵀ)
 
-/-- Frobenius-trace-normalized two-sided symmetric activity Gram: divides each operator's two-sided
-activity term by `frobSq (ops k - 1)`, assigning equal Frobenius trace weight (`tr = 2`) to every
-non-identity operator (`ops k ≠ 1`). Under Lean's real division (`1 / 0 = 0`), any identity operator
-(`ops k = 1`) contributes `0`. -/
+/-- Frobenius-normalized two-sided symmetric activity Gram: divides each operator's two-sided
+activity term by `frobSq (ops k - 1)`. Under Lean's real division (`1 / 0 = 0`), any identity
+operator (`ops k = 1`) contributes `0`. -/
 def normTwoSidedActGram {M D : ℕ} (ops : Fin M → Matrix (Fin D) (Fin D) ℝ) :
     Matrix (Fin D) (Fin D) ℝ :=
   ∑ k : Fin M, (1 / ZeroNNFrontier.frobSq (ops k - 1)) •
@@ -216,7 +235,7 @@ def normTwoSidedActGram {M D : ℕ} (ops : Fin M → Matrix (Fin D) (Fin D) ℝ)
 def rayleighQuot {D : ℕ} (G : Matrix (Fin D) (Fin D) ℝ) (v : Fin D → ℝ) : ℝ :=
   dotProduct v (G.mulVec v) / dotProduct v v
 
-/-- Non-normal one-sided kernel witness `v_inv = ![1, 1, 0, 0]`. -/
+/-- One-sided kernel witness vector `v_inv = ![1, 1, 0, 0]` for the non-normal operator `copy01_4`. -/
 def vCopyKernel : Fin 4 → ℝ := ![1, 1, 0, 0]
 
 /-- Pure-$S_3$ invariant sum line `v_sum = ![1, 1, 1, 0]`. -/
@@ -509,14 +528,15 @@ Residual-Variance Context-Lift Law (Pythagorean Operator Splitting & Ambiguity S
    context operators `A : Fin C → Mat_D(ℝ)`, and any unigram operator `B`,
      `unigramResidual w A B = contextSplitEnergy w A + frobSq (unigramMean w A - B)`.
 2. **(1b) Global Optimality & Strict Irreducible Ambiguity:** When `∀ c, 0 ≤ w c`, `contextSplitEnergy ≥ 0`,
-   `contextLiftedResidual w A A = 0` unconditionally, `B = unigramMean w A` is the unique global minimizer,
-   `contextSplitEnergy = 0` iff all positive-weight contexts share a single operator, and any two distinct
-   positive-weight contexts guarantee `0 < contextSplitEnergy ≤ unigramResidual w A B` for every `B`.
+   oracle lifting gives `contextLiftedResidual w A A = 0` without requiring ambiguity,
+   `B = unigramMean w A` is the unique global minimizer, `contextSplitEnergy = 0` iff all
+   positive-weight contexts share a single operator, and any two distinct positive-weight contexts
+   guarantee `0 < contextSplitEnergy ≤ unigramResidual w A B` for every `B`.
 3. **(1c) Left-Orthogonal (`Uᵀ * U = 1`) Conjugation Invariance, Concrete `D = 4` Phrase Witness, &
-   Deterministic Constant-Operator Plus Additive Floor `σ_sq` Contrast:**
+   Deterministic Constant-Operator Plus Additive Scalar `σ_sq` Identity:**
    Proves exact invariance under `Uᵀ * U = 1`, proves `phraseContexts4` (`0 ↦ 1`, `1 ↦ s3R12`) with
    `halfWeights2` has singular unigram mean (`det = 0`), irreducible residual `contextSplitEnergy = 2`
-   (`∀ B, 2 ≤ unigramResidual`), and lifted residual `0`, contrasted with the deterministic identity
+   (`∀ B, 2 ≤ unigramResidual`), and lifted residual `0`, alongside the deterministic identity
    `unigramResidual w (fun _ => A₀) A₀ + σ_sq = σ_sq` and
    `contextLiftedResidual w (fun _ => A₀) (fun _ => A₀) + σ_sq = σ_sq`. -/
 theorem context_lift_operator_pythagorean_residual_and_ambiguity_separation :
@@ -892,7 +912,7 @@ private lemma thm3_c_two_sided_fiber_recovery :
     -- Non-normal one-sided kernel miss vs two-sided detection on copy01_4
     (dotProduct vCopyKernel ((oneSidedActGram (fun _ : Fin 1 => copy01_4)).mulVec vCopyKernel) = 0 ∧
      dotProduct vCopyKernel ((twoSidedActGram (fun _ : Fin 1 => copy01_4)).mulVec vCopyKernel) = 2) ∧
-    -- Pure-S_3 3D invariant line vs full 4D positive definiteness & 6× Rayleigh-quotient anisotropy reduction (18× → 3×)
+    -- Pure-S_3 3D invariant line vs full 4D positive definiteness & 6× two-direction Rayleigh-quotient ratio reduction on (vE3, vS3Sum) (18 → 3)
     (vS3Sum ≠ 0 ∧
      dotProduct vS3Sum vS3Sum = 3 ∧
      dotProduct vE3 vE3 = 1 ∧
@@ -1176,27 +1196,29 @@ private lemma thm3_c_two_sided_fiber_recovery :
      hr_raw_vsum, hr_raw_e3, hr_norm_vsum, hr_norm_e3, hratio_raw, hratio_norm⟩⟩
 
 /-- **THEOREM 3 (`root := .mathematics`):**
-Mixed Reversible-Plus-Singular Semigroup Self-Classification & Two-Sided Normalized Fiber Recovery:
-1. **(3a) `O(D)`-Invariant Self-Classification Defects & Mutual Exclusivity Dichotomy:** Proves
-   `orthDefect` and `idempDefect` are `≥ 0`, identically invariant under `O(D)` conjugation, vanish
-   iff `Aᵀ A = 1` / `A² = A`, and no non-trivial matrix (`A ≠ 1`) can have both `involutionDefect A = 0`
-   and `idempDefect A = 0`.
-2. **(3b) Concrete `D = 4` Mixed Algebra Witness (`s3R12, copy01_4, reset0_4`):** Proves `copy01_4`
+Mixed Reversible-Plus-Singular Generator Classification & Two-Sided Normalized Fiber Recovery:
+1. **(3a) `O(D)`-Invariant Classification Defects & Involution–Idempotent Mutual Exclusivity:**
+   Proves `orthDefect` and `idempDefect` are `≥ 0`, identically invariant under `O(D)` conjugation,
+   vanish iff `Aᵀ A = 1` / `A² = A`, and no non-identity matrix (`A ≠ 1`) can have both
+   `involutionDefect A = 0` and `idempDefect A = 0`.
+2. **(3b) Concrete `D = 4` Mixed Generator Family (`s3R12, copy01_4, reset0_4`):** Proves `copy01_4`
    and `reset0_4` are singular (`det = 0`), exact idempotents (`idempDefect = 0`), non-orthogonal
    (`orthDefect = 2, 1`), `copy01_4` is non-normal (`Aᵀ A ≠ A Aᵀ`), `s3R12` has `orthDefect = 0`,
    `involutionDefect = 0`, `idempDefect = 8`, and the three cross-commutators `[copy01_4, reset0_4]`,
    `[copy01_4, s3R12]`, and `[reset0_4, s3R12]` have strictly positive Frobenius squares `1, 4, 2`.
-3. **(3c) Two-Sided Activity Gram Kernel Theorem, Non-Normal Witness, & Full 4D Fiber Expansion:**
-   Proves `vᵀ (twoSidedActGram ops) v ≥ 0` and `= 0 ↔ ∀ k, (ops k) *ᵥ v = v ∧ (ops k)ᵀ *ᵥ v = v`;
-   proves `vCopyKernel = ![1, 1, 0, 0]` has `0` one-sided energy yet `2` two-sided energy on `copy01_4`;
-   proves `vS3Sum = ![1, 1, 1, 0]` (`≠ 0`, `‖vS3Sum‖² = 3`) lies in the kernel of
+3. **(3c) Two-Sided Activity Gram Kernel Theorem, Single-Generator Non-Normal Witness, & Full 4D
+   Fiber Expansion:** Proves `vᵀ (twoSidedActGram ops) v ≥ 0` and
+   `= 0 ↔ ∀ k, (ops k) *ᵥ v = v ∧ (ops k)ᵀ *ᵥ v = v`; proves `vCopyKernel = ![1, 1, 0, 0]` has `0`
+   one-sided energy yet `2` two-sided energy on the single non-normal generator `copy01_4`; proves
+   `vS3Sum = ![1, 1, 1, 0]` (`≠ 0`, `‖vS3Sum‖² = 3`) lies in the kernel of
    `twoSidedActGram pureS3Ops4`, whereas both `twoSidedActGram mixedSemiOps4` and
    `normTwoSidedActGram mixedSemiOps4` are strictly positive definite on all `v ≠ 0`; proves exact
    unnormalized quadratic-form values `(4, 24) → (3, 3)` on `(vS3Sum, vE3)` (`‖vE3‖² = 1`) and exact
-   norm-independent Rayleigh quotients `(4/3, 24) → (1, 3)`, compressing the directional anisotropy
-   ratio `R(vE3) / R(vS3Sum)` by an exact factor of `6×` from `18` down to `3`. -/
+   norm-independent Rayleigh quotients `(4/3, 24) → (1, 3)`, compressing the **two-direction**
+   Rayleigh-quotient ratio `R(vE3) / R(vS3Sum)` by an exact factor of `6×` from `18` down to `3`
+   (see HARD BOUNDARY for the full 4×4 matrix eigenvalue spread `≈ 19.12 → 6.68`). -/
 theorem mixed_semigroup_self_classification_and_two_sided_fiber_recovery :
-    -- (3a) O(D)-invariant self-classification defects & mutual exclusivity dichotomy
+    -- (3a) O(D)-invariant classification defects & involution-idempotent mutual exclusivity
     ((∀ {D : ℕ} (U A : Matrix (Fin D) (Fin D) ℝ),
         Uᵀ * U = 1 → U * Uᵀ = 1 →
         0 ≤ orthDefect A ∧
@@ -1210,7 +1232,7 @@ theorem mixed_semigroup_self_classification_and_two_sided_fiber_recovery :
         involutionDefect A = 0 → idempDefect A = 0 → A = 1) ∧
      (∀ {D : ℕ} (A : Matrix (Fin D) (Fin D) ℝ),
         A ≠ 1 → ¬ (involutionDefect A = 0 ∧ idempDefect A = 0))) ∧
-    -- (3b) Concrete D = 4 mixed reversible + singular idempotent semigroup witness
+    -- (3b) Concrete D = 4 mixed reversible + singular idempotent generator witness
     (copy01_4.det = 0 ∧
      reset0_4.det = 0 ∧
      idempDefect copy01_4 = 0 ∧
@@ -1224,7 +1246,7 @@ theorem mixed_semigroup_self_classification_and_two_sided_fiber_recovery :
      ZeroNNFrontier.frobSq (matComm copy01_4 reset0_4) = 1 ∧
      ZeroNNFrontier.frobSq (matComm copy01_4 s3R12) = 4 ∧
      ZeroNNFrontier.frobSq (matComm reset0_4 s3R12) = 2) ∧
-    -- (3c) Two-sided activity Gram kernel theorem, non-normal witness, 4D fiber expansion, & Rayleigh ratio compression
+    -- (3c) Two-sided activity Gram kernel theorem, non-normal witness, 4D fiber expansion, & two-direction Rayleigh ratio
     ((∀ {M D : ℕ} (ops : Fin M → Matrix (Fin D) (Fin D) ℝ) (v : Fin D → ℝ),
         0 ≤ dotProduct v ((twoSidedActGram ops).mulVec v) ∧
         (dotProduct v ((twoSidedActGram ops).mulVec v) = 0 ↔
@@ -1259,21 +1281,21 @@ def node_context_lift_operator_pythagorean_residual_and_ambiguity_separation : N
   { decl := ``context_lift_operator_pythagorean_residual_and_ambiguity_separation,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "RESIDUAL-VARIANCE CONTEXT-LIFT LAW (PYTHAGOREAN OPERATOR SPLITTING): proves exact Pythagorean operator variance decomposition unigramResidual w A B = contextSplitEnergy w A + frobSq (unigramMean w A - B) for any weights summing to 1; proves contextLiftedResidual w A A = 0, B = unigramMean w A is the unique global minimizer, contextSplitEnergy = 0 iff all positive-weight contexts share a single operator, and any two distinct positive-weight contexts yield strictly positive irreducible residual 0 < contextSplitEnergy ≤ unigramResidual w A B for every unigram B; proves left-orthogonal (UᵀU = 1) conjugation invariance, concrete D = 4 phrase witness phraseContexts4 (0 ↦ 1, 1 ↦ s3R12) with singular unigram mean (det = 0), contextSplitEnergy = 2, and lifted residual 0, contrasted with the deterministic constant-operator plus additive scalar floor σ_sq identity",
+    title := "RESIDUAL-VARIANCE CONTEXT-LIFT LAW (PYTHAGOREAN OPERATOR SPLITTING): proves exact Pythagorean operator variance decomposition unigramResidual w A B = contextSplitEnergy w A + frobSq (unigramMean w A - B) for any weights summing to 1; proves oracle lifting gives contextLiftedResidual w A A = 0, B = unigramMean w A is the unique global minimizer, contextSplitEnergy = 0 iff all positive-weight contexts share a single operator, and any two distinct positive-weight contexts yield strictly positive irreducible residual 0 < contextSplitEnergy ≤ unigramResidual w A B for every unigram B; proves left-orthogonal (UᵀU = 1) conjugation invariance, concrete D = 4 phrase witness phraseContexts4 (0 ↦ 1, 1 ↦ s3R12) with singular unigram mean (det = 0), contextSplitEnergy = 2, and lifted residual 0, alongside the deterministic constant-operator identity 0 + σ_sq = σ_sq",
     paper := "Foundation/Rung0_Substrate/ContextLiftSemigroupCurvatureAndFiberRecovery.lean (Module 28, Part 1)" }
 
 def node_max_pairwise_commutator_vocab_invariance_and_sum_inflation_obstruction : NodeMeta :=
   { decl := ``max_pairwise_commutator_vocab_invariance_and_sum_inflation_obstruction,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "VOCAB-SIZE-INVARIANT MAX-PAIRWISE QUARTIC COMMUTATOR & O(V) SUM-INFLATION OBSTRUCTION: defines maxPairCommCurv A a = sup'_b ‖[A_a, A_b]‖_F² on non-empty matrix families; proves nonnegativity, exact O(D) conjugation invariance, exact vanishing iff A_a commutes with every A_b, and the vocab-size-independent quartic ceiling maxPairCommCurv A a ≤ 4 ‖A_a - 1‖_F² ε² (for any ε : ℝ) whenever every non-commuting partner has ‖A_b - 1‖_F² ≤ ε²; proves on the explicit D = 2 family decoyFillerFamily V ε (orthogonal Cartan decoy diag(-1,1) at index 0 plus V noisy fillers) that at decoy index 0, summed marginalGroupCurv = V · (8 ε²) exceeds any threshold T for large enough V (whenever ε ≠ 0), whereas maxPairCommCurv ≤ 8 ε² (= 8 ε² for all V > 0) stays strictly < T for every vocabulary size V when 8 ε² < T",
+    title := "MAX-PAIRWISE QUARTIC COMMUTATOR CEILING & O(V) SUM-INFLATION OBSTRUCTION: defines maxPairCommCurv A a = sup'_b ‖[A_a, A_b]‖_F² on non-empty matrix families; proves nonnegativity, exact O(D) conjugation invariance, exact vanishing iff A_a commutes with every A_b, and the uniform quartic ceiling maxPairCommCurv A a ≤ 4 ‖A_a - 1‖_F² ε² (for any ε : ℝ) whenever every non-commuting partner has ‖A_b - 1‖_F² ≤ ε²; proves on the explicit D = 2 deterministic family decoyFillerFamily V ε (orthogonal reflection diag(-1,1) at index 0 plus V identical perturbations filler2 ε) that at decoy index 0, summed marginalGroupCurv = V · (8 ε²) exceeds any threshold T > 8 ε² for large enough V (whenever ε ≠ 0), whereas maxPairCommCurv ≤ 8 ε² (= 8 ε² for all V > 0) stays strictly < T for every V : ℕ",
     paper := "Foundation/Rung0_Substrate/ContextLiftSemigroupCurvatureAndFiberRecovery.lean (Module 28, Part 2)" }
 
 def node_mixed_semigroup_self_classification_and_two_sided_fiber_recovery : NodeMeta :=
   { decl := ``mixed_semigroup_self_classification_and_two_sided_fiber_recovery,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "MIXED REVERSIBLE-SINGULAR SEMIGROUP SELF-CLASSIFICATION & TWO-SIDED NORMALIZED FIBER RECOVERY: proves nonnegativity, O(D) conjugation invariance, and zero characterizations of orthDefect ‖AᵀA - 1‖_F² and idempDefect ‖A² - A‖_F², plus mutual exclusivity dichotomy (no A ≠ 1 can have both involutionDefect = 0 and idempDefect = 0); constructs D = 4 mixed algebra mixedSemiOps4 (s3R12, s3R23, s3R13, copy01_4, reset0_4) proving copy01_4 and reset0_4 are singular (det = 0), exact idempotents (idempDefect = 0), non-orthogonal (orthDefect = 2, 1), copy01_4 is non-normal (AᵀA ≠ AAᵀ), s3R12 has orthDefect = involutionDefect = 0 and idempDefect = 8, and the three cross-commutators [copy01_4, reset0_4], [copy01_4, s3R12], [reset0_4, s3R12] have frobSq = 1, 4, 2; proves exact two-sided activity Gram kernel theorem (vᵀ (twoSidedActGram ops) v = 0 ↔ ∀ k, ops_k v = v ∧ ops_kᵀ v = v), non-normal one-sided kernel miss (0 vs 2 on vCopyKernel), pure-S_3 kernel vS3Sum ≠ 0 (‖vS3Sum‖² = 3) vs full 4D positive definiteness of both twoSidedActGram and normTwoSidedActGram on mixedSemiOps4, unnormalized quadratic forms (4, 24) → (3, 3) on (vS3Sum, vE3), and exact 6× Rayleigh-quotient anisotropy reduction from 18 (24 vs 4/3) down to 3 (3 vs 1)",
+    title := "MIXED REVERSIBLE-SINGULAR GENERATOR CLASSIFICATION & TWO-SIDED NORMALIZED FIBER RECOVERY: proves nonnegativity, O(D) conjugation invariance, and zero characterizations of orthDefect ‖AᵀA - 1‖_F² and idempDefect ‖A² - A‖_F², plus involution-idempotent mutual exclusivity (no A ≠ 1 can have both involutionDefect = 0 and idempDefect = 0); constructs D = 4 5-generator mixed family mixedSemiOps4 (s3R12, s3R23, s3R13, copy01_4, reset0_4) proving copy01_4 and reset0_4 are singular (det = 0), exact idempotents (idempDefect = 0), non-orthogonal (orthDefect = 2, 1), copy01_4 is non-normal (AᵀA ≠ AAᵀ), s3R12 has orthDefect = involutionDefect = 0 and idempDefect = 8, and the three cross-commutators [copy01_4, reset0_4], [copy01_4, s3R12], [reset0_4, s3R12] have frobSq = 1, 4, 2; proves exact two-sided activity Gram kernel theorem (vᵀ (twoSidedActGram ops) v = 0 ↔ ∀ k, ops_k v = v ∧ ops_kᵀ v = v), single-generator one-sided kernel miss vs two-sided detection (0 vs 2 on vCopyKernel for copy01_4), pure-S_3 kernel vS3Sum ≠ 0 (‖vS3Sum‖² = 3) vs full 4D positive definiteness of both twoSidedActGram and normTwoSidedActGram on mixedSemiOps4, unnormalized quadratic forms (4, 24) → (3, 3) on (vS3Sum, vE3), and exact 6× two-direction Rayleigh-quotient ratio reduction R(vE3)/R(vS3Sum) from 18 (24 vs 4/3) down to 3 (3 vs 1) (full 4×4 spectral spread ≈ 19.12 → 6.68, ≈ 2.86×)",
     paper := "Foundation/Rung0_Substrate/ContextLiftSemigroupCurvatureAndFiberRecovery.lean (Module 28, Part 3)" }
 
 end RegisteredNodes

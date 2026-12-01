@@ -1,34 +1,37 @@
 /-
-Rung 0 (substrate) — CHIRAL PLATONIC GAUGE CRYSTAL HESSIAN STABILITY, ZERO-VERIFIER
+Rung 0 (substrate) — CHIRAL PLATONIC GAUGE CRYSTAL SECOND-VARIATION STABILITY, ZERO-VERIFIER
 HOLONOMY-DEFECT PRECISION, & QUARTIC FILLER-VS-OPERATOR CURVATURE SEPARATION (Module 27).
 
-Closes three foundational gaps spanning Modules 25–26, Exp 24C, Exp 25, and EXP-NEXT-14:
-  1. Closes Module 26 Theorem 1(c)'s HARD BOUNDARY by proving the EXACT closed-form second
-     variation of `log Ĉ_p^gauge` along the radius-2 Frobenius-sphere retraction `sphereRetract V t`
-     at the integer self-dual `su(2)_L` Gauge Crystal `selfDualSU2_4`:
+Addresses the second-variation clause of Module 26 Theorem 1(c)'s HARD BOUNDARY (for `p > -1/2`)
+and proves three deterministic algebraic/analytic laws underlying Modules 25–26, Exp 24C, and Exp 25:
+  1. Proves the exact closed-form second variation of `log Ĉ_p^gauge` along the radius-2
+     Frobenius-sphere retraction `sphereRetract V t` at the integer `su(2)_L` Gauge Crystal
+     `selfDualSU2_4`:
        d²/dt²|_{t=0} log Ĉ_p^gauge(sphereRetract V t) = -(1/3) · chiralEnergy(V) - ((1 + 2p)/3) · shearEnergy(V)
      together with exact Parseval tangent energy splitting, exact `so(4)`/`su(2)_L` adjoint-orbit
-     kernel characterization, directional strict local maximality along every skew tangent
-     retraction outside that adjoint orbit for every `p > -1/2`, sharp saddle destabilization for
-     every `p < -1/2` via `shearWitnessV`, the exact right-handed twin `antiSelfDualSU2_4`, and
-     3× curvature dominance of pure chirality over the Gram-matched achiral mixture `(S₀, S₁, R₂)`.
-  2. Proves the exact `O(D)`-gauge-invariant **Zero-Verifier Holonomy Defect Law** (involution,
-     inverse-pair, triangular plaquette, and `S_3/D_3` braid relation defects): identically `0` iff
-     the exact group relation holds, strictly invariant under arbitrary orthogonal basis changes `U`,
-     and strictly positive on confident systematic misconceptions even when draw-to-draw
+     tangent-space kernel characterization, directional strict local maximality along `sphereRetract V t`
+     for every skew tangent `V` outside that adjoint-orbit tangent space when `p > -1/2`, sharp
+     destabilization for every `p < -1/2` via `shearWitnessV`, the right-handed twin
+     `antiSelfDualSU2_4`, and 3× curvature dominance of pure chirality over the Gram-matched
+     mixed-chirality triple `achiralMixTriple := (S₀, S₁, R₂)`.
+  2. Proves the `O(D)`-gauge-invariant **Zero-Verifier Holonomy Defect Law** (involution,
+     inverse-pair, triangular plaquette, and `B_3`/`S_3` braid relation defects): identically `0` iff
+     the exact algebraic group relation holds, invariant under arbitrary orthogonal basis changes `U`,
+     and strictly positive on relation-violating confident misconceptions even when draw-to-draw
      `selfConsistencyVariance = 0` (exact planar formula `involutionDefect (planarRot2 θ) = 8 sin² θ`
-     for `planarRot2 θ ∈ SO(2)`, plus concrete `D = 4` `SO(4)` misconception vs. transposition witnesses).
+     for `planarRot2 θ ∈ SO(2)`, plus concrete `D = 4` `SO(4)` quarter-turn misconception vs.
+     signed-transposition witnesses).
   3. Proves the **Involution-Safe Group-Commutator Quartic Suppression Law**: shows that naive
      skew-part extraction `(1/2)(R - Rᵀ)` vanishes identically on every symmetric matrix (`Rᵀ = R`,
      including the three `SO(4)` symmetric involutions `s3R12, s3R23, s3R13`), while
-     `frobSq (matComm s3R12 s3R23) = 6` and `groupCommCurv s3Triple4 = 18`; proves the exact
+     `frobSq (matComm s3R12 s3R23) = 6` and `groupCommCurv s3Triple4 = 18`; proves the
      non-asymptotic shift identity `matComm A B = matComm (A - 1) (B - 1)`, `O(D)` conjugation
      invariance, and universal quartic bound
        `frobSq (matComm A B) ≤ 4 * frobSq (A - 1) * frobSq (B - 1)`,
-     giving exact `4 ε⁴` filler-filler and `4 ε² Δ²` filler-operator ceilings, plus a concrete
-     `D = 4` `SO(4)` witness `s3WithDecoy4 := ![s3R12, s3R23, -1]` where commuting Cartan decoy `-1`
-     has 2× larger squared linear distance (`16 > 8`) than `s3R12, s3R23` yet exact
-     `marginalGroupCurv = 0` while both swaps score `6 > 0`.
+     giving non-asymptotic `4 ε⁴` filler-filler and `4 ε² Δ²` filler-operator upper bounds, plus a
+     concrete `D = 4` `SO(4)` witness `s3WithDecoy4 := ![s3R12, s3R23, -1]` where the central decoy
+     `-1` has 2× larger squared linear distance (`16 > 8`) than `s3R12, s3R23` yet exact
+     `marginalGroupCurv = 0` while both signed transpositions score `6 > 0`.
 
 Imports: `Mathlib`, `Foundation.Meta`, `Foundation.Rung0_Substrate.Capital`,
 `Foundation.Rung0_Substrate.ZeroNNFrontierTheorems`,
@@ -39,90 +42,99 @@ Imports: `Mathlib`, `Foundation.Meta`, `Foundation.Rung0_Substrate.Capital`,
 WHAT IS PROVEN (3 registered Rung-0 headline theorems with `NodeMeta` declarations; 0 `sorry`,
 standard Lean axioms `[propext, Classical.choice, Quot.sound]` only; all `root := .mathematics`):
 
-1. **Chiral Platonic Gauge Crystal Second-Variation Hessian & Sharp `p = -1/2` Phase Transition
+1. **Chiral Platonic Gauge Crystal Second-Variation Stability & Sharp `p = -1/2` Phase Transition
    (`selfDualSU2_second_variation_hessian_and_chiral_stability`, `root := .mathematics`):**
    - **(1a) Orthogonal `so(4) = su(2)_L ⊕ su(2)_R` Split, Parseval Energy Splitting, & Adjoint-Orbit
-     Characterization:** Constructs the right-handed chiral twin `antiSelfDualSU2_4`, proves
-     `[R_a, S_b] = 0`, `⟨R_a, S_b⟩_F = 0`, Parseval energy splitting
+     Tangent-Space Characterization:** Constructs the right-handed chiral twin `antiSelfDualSU2_4`,
+     proves `[R_a, S_b] = 0`, `⟨R_a, S_b⟩_F = 0`, Parseval energy splitting
      `∑ ‖V_a‖_F² = orbitEnergy V + shearEnergy V + chiralEnergy V` for every skew tangent triple `V`
      (`V_aᵀ = -V_a`, `⟨V_a, S_a⟩_F = 0`), exact kernel characterization
      `shearEnergy V = 0 ∧ chiralEnergy V = 0 ↔ ∃ c : Fin 3 → ℝ, ∀ a, V a = [∑ c_k S_k, S_a]`, AND
-     exact equivalence with the full `so(4)` adjoint orbit
+     exact equivalence with the full `so(4)` adjoint-orbit tangent space
      `(∃ c : Fin 3 → ℝ, ∀ a, V a = [∑ c_k S_k, S_a]) ↔ (∃ W, Wᵀ = -W ∧ ∀ a, V a = [W, S_a])`.
-   - **(1b) Exact Sphere-Retraction Second Variation:** Along the exact radius-2 Frobenius-sphere
-     retraction `sphereRetract V t a = (2 / √(4 + t²‖V_a‖_F²)) • (S_a + t V_a)`, proves skew-symmetry
-     and constant radius `frobSq = 4` for ALL `t : ℝ`, `sphereRetract V 0 a = selfDualSU2_4 a`,
-     entrywise tangency `HasDerivAt` `V a i j` at `t = 0`, vanishing first derivative of
-     `log Ĉ_p^gauge`, AND exact closed-form second derivative at `t = 0` for EVERY `p : ℝ` and EVERY
-     skew tangent triple `V`:
+   - **(1b) Exact Sphere-Retraction Second Variation:** Along the normalized-linear radius-2
+     Frobenius-sphere retraction `sphereRetract V t a = (2 / √(4 + t²‖V_a‖_F²)) • (S_a + t V_a)`,
+     proves skew-symmetry and constant radius `frobSq = 4` for ALL `t : ℝ`,
+     `sphereRetract V 0 a = selfDualSU2_4 a`, entrywise tangency `HasDerivAt` `V a i j` at `t = 0`,
+     vanishing first derivative of `log Ĉ_p^gauge`, AND exact closed-form second derivative at
+     `t = 0` for EVERY `p : ℝ` and EVERY skew tangent triple `V`:
        `HasDerivAt (deriv (fun s => Real.log (normalizedGaugeCapital p (sphereRetract V s)))) (-(1/3) * chiralEnergy V - ((1 + 2*p)/3) * shearEnergy V) 0`.
    - **(1c) Sharp `p = -1/2` Phase Boundary & Directional Strict Local Maximality Off the `so(4)`
-     Adjoint Orbit (`p > -1/2`):** For `p ≥ -1/2`, the second variation is `≤ 0` for every `V`; for
-     `p > -1/2`, it equals `0` iff `V` lies in the `su(2)_L` (= `so(4)`) adjoint orbit, and for every
-     skew tangent `V` outside that adjoint orbit there exists `δ > 0` such that
+     Adjoint-Orbit Tangent Space (`p > -1/2`):** For `p ≥ -1/2`, the quadratic expression
+     `-(1/3) * chiralEnergy V - ((1 + 2*p)/3) * shearEnergy V` is `≤ 0` for every `V` (and equals
+     the second variation at `t = 0` for skew tangent `V`); for `p > -1/2` and skew tangent `V`, it
+     equals `0` iff `V` lies in the `su(2)_L`- (equivalently `so(4)`-) adjoint-orbit tangent space,
+     and for every skew tangent `V` outside that tangent space there exists `δ > 0` such that
      `∀ t, 0 < |t| → |t| < δ → normalizedGaugeCapital p (sphereRetract V t) < normalizedGaugeCapital p selfDualSU2_4`;
      for `p < -1/2`, the explicit skew tangent witness `shearWitnessV` (`orbitEnergy = 0`,
      `chiralEnergy = 0`, `shearEnergy = 8`) gives strictly positive second variation
      `-((1 + 2*p)/3) * 8 > 0`.
-   - **(1d) Chiral Twin Equilibrium & 3× Dominance Over Achiral Mixtures:** Proves `antiSelfDualSU2_4`
-     is an identical stationary Platonic Gauge Crystal (`gaugeGram = 2 • 1`, `PR = 3`, `F = 48`,
-     `F̂ = 4/3`, `Ĉ_p = (4/3)·3^p`, `∀ p a, gaugeSphericalGrad p antiSelfDualSU2_4 a = 0`), whereas
-     the norm- and Gram-matched achiral mixture `achiralMixTriple` `(S₀, S₁, R₂)` has identical
-     `gaugeGram = 2 • 1` and `PR = 3` yet `3×` lower curvature (`F = 16`, `F̂ = 4/9`,
+   - **(1d) Chiral Twin Equilibrium & 3× Dominance Over Mixed-Chirality Triple:** Proves
+     `antiSelfDualSU2_4` is an identical stationary Platonic Gauge Crystal (`gaugeGram = 2 • 1`,
+     `PR = 3`, `F = 48`, `F̂ = 4/3`, `Ĉ_p = (4/3)·3^p`,
+     `∀ p a, gaugeSphericalGrad p antiSelfDualSU2_4 a = 0`), whereas the norm- and Gram-matched
+     mixed-chirality triple `achiralMixTriple` `(S₀, S₁, R₂)` has identical `gaugeGram = 2 • 1`
+     and `PR = 3` yet `3×` lower curvature (`F = 16`, `F̂ = 4/9`,
      `Ĉ_p = (4/9)·3^p < normalizedGaugeCapital p selfDualSU2_4` for all `p : ℝ`).
 
-2. **Zero-Verifier Holonomy Defect Invariance & Confident-Misconception Detection
+2. **Zero-Verifier Holonomy Defect Invariance & Relation-Violating Misconception Detection
    (`holonomy_defect_gauge_invariance_and_zero_verifier_misconception_detection`, `root := .mathematics`):**
    - **(2a) Exact `O(D)` Conjugation Invariance & Nonnegativity:** Proves `involutionDefect`,
      `inversePairDefect`, `plaquetteDefect`, and `braidS3Defect` are all `≥ 0` and identically
      invariant under any orthogonal change of basis `Uᵀ U = 1 ∧ U Uᵀ = 1` (`R ↦ U R Uᵀ`).
    - **(2b) Exact Zero-Defect Characterization:** Each defect equals `0` iff its exact algebraic
      group relation holds (`R * R = 1`, `R₁ * R₂ = 1`, `R₀₁ * R₁₂ * R₂₀ = 1`, `R₁ * R₂ * R₁ = R₂ * R₁ * R₂`).
-   - **(2c) Confident-Misconception Blindness vs. Zero-Verifier Detection:** Proves that any
-     constant repeated-draw sequence `fun _ => R` has `selfConsistencyVariance = 0` regardless of
-     correctness, whereas `R * R ≠ 1 → 0 < involutionDefect R`; proves `planarRot2 θ ∈ SO(2)`
+   - **(2c) Relation-Violating Confident Misconceptions vs. Zero-Verifier Detection:** Proves that
+     any constant repeated-draw sequence `fun _ => R` has `selfConsistencyVariance = 0` regardless
+     of correctness, whereas `R * R ≠ 1 → 0 < involutionDefect R`; proves `planarRot2 θ ∈ SO(2)`
      (`Rᵀ R = 1, det = 1`) and `involutionDefect (planarRot2 θ) = 8 * (Real.sin θ) ^ 2`
      (`= 0 ↔ Real.sin θ = 0`); plus a concrete `D = 4` `SO(4)` witness contrasting a 100%-consistent
      `90°` quarter-turn `brokenFlip90_4` (`Rᵀ R = 1, det = 1, R² ≠ 1, selfConsistencyVariance = 0`,
-     `involutionDefect = 8 > 0`) against distinct non-trivial `SO(4)` transposition matrices
+     `involutionDefect = 8 > 0`) against distinct non-trivial `SO(4)` signed transposition matrices
      `s3R12, s3R23` (`Rᵀ R = 1, det = 1, R ≠ 1, s3R12 ≠ s3R23`) with exact `0` involution and
-     `S_3` braid defect.
+     braid defect.
 
 3. **Involution-Safe Group-Commutator Quartic Filler Suppression & Abelian Decoy Rejection
    (`group_commutator_quartic_filler_suppression_and_abelian_blindness`, `root := .mathematics`):**
-   - **(3a) Exact Involution Trap & `SO(4)` Transposition Recovery:** Proves `skewPart R = 0` for
-     every symmetric matrix `Rᵀ = R`; proves all three matrices `s3R12, s3R23, s3R13` are symmetric
-     `SO(4)` involutions (`Rᵀ = R, Rᵀ R = 1, R² = 1, det = 1`) on which `skewPart` vanishes
-     identically, while `frobSq (matComm s3R12 s3R23) = 6` and `groupCommCurv s3Triple4 = 18`.
-   - **(3b) Exact Shift Identity, `O(D)` Invariance, & Universal Quartic Bound:** Proves for ALL
-     `A B : Mat_D(ℝ)`: `matComm A B = matComm (A - 1) (B - 1)`, exact `O(D)` conjugation invariance
-     `frobSq (matComm (U * A * Uᵀ) (U * B * Uᵀ)) = frobSq (matComm A B)`, and the exact
+   - **(3a) Exact Involution Trap & `SO(4)` Signed-Transposition Recovery:** Proves `skewPart R = 0`
+     for every symmetric matrix `Rᵀ = R`; proves all three matrices `s3R12, s3R23, s3R13` are
+     symmetric `SO(4)` involutions (`Rᵀ = R, Rᵀ R = 1, R² = 1, det = 1`) on which `skewPart`
+     vanishes identically, while `frobSq (matComm s3R12 s3R23) = 6` and `groupCommCurv s3Triple4 = 18`.
+   - **(3b) Shift Identity, `O(D)` Invariance, & Universal Non-Asymptotic Quartic Bound:** Proves
+     for ALL `A B : Mat_D(ℝ)`: `matComm A B = matComm (A - 1) (B - 1)`, exact `O(D)` conjugation
+     invariance `frobSq (matComm (U * A * Uᵀ) (U * B * Uᵀ)) = frobSq (matComm A B)`, and the
      non-asymptotic quartic bound `frobSq (matComm A B) ≤ 4 * frobSq (A - 1) * frobSq (B - 1)`
-     (giving exact `4 ε² Δ²` filler-operator and `4 ε⁴` filler-filler ceilings, plus exact `0`
-     `marginalGroupCurv` on any commuting operator).
-   - **(3c) Concrete `D = 4` `SO(4)` Abelian Decoy Knockout Witness:** With
+     (giving non-asymptotic `4 ε² Δ²` filler-operator and `4 ε⁴` filler-filler upper bounds, plus
+     exact `0` `marginalGroupCurv` on any commuting operator).
+   - **(3c) Concrete `D = 4` `SO(4)` Central-Decoy Knockout Witness:** With
      `s3WithDecoy4 := ![s3R12, s3R23, -1]` (all three proved `Rᵀ R = 1` and `det = 1`), proves the
-     commuting Cartan decoy `-1` has `2×` larger squared linear distance from identity
+     central decoy `-1` has `2×` larger squared linear distance from identity
      (`frobSq (-1 - 1) = 16 > 8 = frobSq (s3R12 - 1)`) yet exact `marginalGroupCurv s3WithDecoy4 2 = 0`,
      whereas both `s3R12` and `s3R23` score `marginalGroupCurv = 6 > 0`.
 
 HARD BOUNDARY (do not round up):
-- Theorem 1 proves exact closed-form second variation `-(1/3) chiralEnergy V - ((1 + 2*p)/3) shearEnergy V`,
-  Parseval energy splitting, exact `so(4)`/`su(2)_L` adjoint-orbit kernel characterization, and
-  directional 1D strict local maximality (`∃ δ > 0, ∀ t, 0 < |t| < δ → Ĉ_p(sphereRetract V t) < Ĉ_p(S)`)
-  along every smooth skew-tangent sphere retraction outside that adjoint orbit for `p > -1/2`.
-  Formal matrix-operator eigenspectrum multiplicities `{0^3, (-1/3)^9, (-(1+2p)/3)^3}`, `Module.finrank`
-  subspace dimensions (`3, 3, 9, 15`), uniform open-neighborhood local maximality on the quotient
-  manifold `(S^5_{r=2})^3 / SO(4)`, finite `SO(4)` conjugation-orbit equivalence, global maximality,
-  and global ODE basin-of-attraction convergence are NOT proved here.
-- Theorem 2 proves exact algebraic zero-verifier detection of group-relation violations (involutions,
-  inverses, plaquettes, `S_3` braids) and concrete `SO(4)` matrix witnesses satisfying the `S_3`
-  involution and braid relations; it does NOT construct an injective group homomorphism `S_3 ↪ SO(4)`
-  and does NOT claim to detect label-preserving automorphisms (e.g., an inner conjugation or valid
-  outer relabeling that satisfies every group relation identically).
-- Theorem 3 proves exact deterministic Frobenius-norm commutator bounds and decoy separation for
-  given matrices `R_a`; finite-sample Procrustes estimation variance under stochastic observation
-  noise is NOT proved here (verified empirically in Experiment 25).
+- Theorem 1 proves exact closed-form second variation `-(1/3) chiralEnergy V - ((1 + 2*p)/3) shearEnergy V`
+  along the specific normalized-linear retraction `sphereRetract V t`, Parseval energy splitting,
+  exact `so(4)`/`su(2)_L` adjoint-orbit tangent-space kernel characterization, and directional 1D
+  strict local maximality (`∃ δ > 0, ∀ t, 0 < |t| < δ → Ĉ_p(sphereRetract V t) < Ĉ_p(S)`) along
+  `sphereRetract V t` for every skew tangent `V` outside that adjoint-orbit tangent space when
+  `p > -1/2`. Curve independence / full Riemannian Hessian equivalence, formal matrix-operator
+  eigenspectrum multiplicities `{0^3, (-1/3)^9, (-(1+2p)/3)^3}`, `Module.finrank` subspace
+  dimensions (`3, 3, 9, 15`), uniform open-neighborhood local maximality on the quotient manifold
+  `(S^5_{r=2})^3 / SO(4)`, finite `SO(4)` conjugation-orbit equivalence, global maximality, and
+  global ODE basin-of-attraction convergence are NOT proved here.
+- Theorem 2 proves exact algebraic zero-verifier detection ONLY for representations that VIOLATE the
+  tested group relations (involutions, inverses, plaquettes, `B_3` braid relation); it does NOT
+  construct an injective group homomorphism `S_3 ↪ SO(4)` and does NOT detect representations that
+  satisfy the relations identically — including both relation-preserving automorphisms (such as
+  inner conjugation or valid generator relabelings) AND non-faithful or collapsed representations
+  (e.g., the trivial representation `R ≡ 1` vanishes on all four defects and `selfConsistencyVariance`,
+  `R = -1` vanishes on `involutionDefect`, `braidS3Defect R R = 0` holds for every `R`, and the
+  braid relation alone is the `B_3` braid relation rather than `S_3`).
+- Theorem 3 proves exact deterministic Frobenius-norm commutator bounds (the constant `4` is a valid
+  non-asymptotic upper bound; tightness is not claimed) and central-decoy separation for given
+  matrices `R_a`; finite-sample Procrustes estimation variance under stochastic observation noise
+  is NOT proved here.
 - All 3 headline theorems are finite-dimensional matrix/Lie-algebra/calculus mathematics (`root := .mathematics`).
 -/
 import Mathlib
@@ -212,7 +224,7 @@ def inversePairDefect {D : ℕ} (R₁ R₂ : Matrix (Fin D) (Fin D) ℝ) : ℝ :
 def plaquetteDefect {D : ℕ} (R₀₁ R₁₂ R₂₀ : Matrix (Fin D) (Fin D) ℝ) : ℝ :=
   ZeroNNFrontier.frobSq (R₀₁ * R₁₂ * R₂₀ - 1)
 
-/-- Zero-verifier `S_3 / D_3` braid relation holonomy defect `‖R₁ R₂ R₁ - R₂ R₁ R₂‖_F²`. -/
+/-- Zero-verifier `B_3` braid relation (one of the `S_3` Coxeter relations) holonomy defect `‖R₁ R₂ R₁ - R₂ R₁ R₂‖_F²`. -/
 def braidS3Defect {D : ℕ} (R₁ R₂ : Matrix (Fin D) (Fin D) ℝ) : ℝ :=
   ZeroNNFrontier.frobSq (R₁ * R₂ * R₁ - R₂ * R₁ * R₂)
 
@@ -613,7 +625,7 @@ private lemma tangent_energy_split (V : Fin 3 → Matrix (Fin 4) (Fin 4) ℝ)
   simp only [Fin.sum_univ_three]
   ring
 
-/-- Exact 3-dimensional `SO(3)_L` gauge-orbit characterization:
+/-- `su(2)_L` adjoint-orbit tangent-space kernel characterization:
 `shearEnergy V = 0 ∧ chiralEnergy V = 0 ↔ ∃ c, ∀ a, V a = [∑ c_k S_k, S_a]`. -/
 private lemma orbit_characterization (V : Fin 3 → Matrix (Fin 4) (Fin 4) ℝ)
     (hskew : ∀ a, (V a)ᵀ = -V a) (htang : ∀ a, frobInner (V a) (selfDualSU2_4 a) = 0) :
@@ -734,8 +746,8 @@ private lemma orbit_characterization (V : Fin 3 → Matrix (Fin 4) (Fin 4) ℝ)
         (hcoords 2).2.2.2.1, (hcoords 2).2.2.2.2.1, (hcoords 2).2.2.2.2.2]
       norm_num
 
-/-- Exact equivalence between the `su(2)_L` adjoint orbit and the full `so(4)` adjoint orbit at
-`selfDualSU2_4` (since `su(2)_R` commutes with `selfDualSU2_4`). -/
+/-- Exact equivalence between the `su(2)_L` adjoint-orbit tangent space and the full `so(4)`
+adjoint-orbit tangent space at `selfDualSU2_4` (since `su(2)_R` commutes with `selfDualSU2_4`). -/
 private lemma so4_orbit_equiv (V : Fin 3 → Matrix (Fin 4) (Fin 4) ℝ) :
     (∃ c : Fin 3 → ℝ, ∀ a : Fin 3,
       V a = matComm (c 0 • selfDualSU2_4 0 + c 1 • selfDualSU2_4 1 + c 2 • selfDualSU2_4 2)
@@ -1344,7 +1356,9 @@ private lemma thm1_b_hessian (p : ℝ) (V : Fin 3 → Matrix (Fin 4) (Fin 4) ℝ
   exact ⟨sphereRetract_skew V hskew, sphereRetract_frobSq V htang,
     sphereRetract_zero V, sphereRetract_hasDerivAt_zero V, hfirst, hsecond⟩
 
-/-- Sharp `p = -1/2` phase boundary & strict local maximality mod `SO(4)`. -/
+/-- Sharp `p = -1/2` phase boundary for the second-variation quadratic form (nonpositivity for
+`p ≥ -1/2`, adjoint-orbit tangent-space kernel for `p > -1/2`, and destabilization witness
+`shearWitnessV` for `p < -1/2`). -/
 private lemma thm1_c_phase :
     (∀ (p : ℝ) (V : Fin 3 → Matrix (Fin 4) (Fin 4) ℝ),
       -(1 / 2 : ℝ) ≤ p →
@@ -1468,7 +1482,8 @@ private lemma strict_local_max_of_second_deriv_neg {f : ℝ → ℝ} {H : ℝ}
     rcases hneg with ⟨_, h2⟩ | ⟨h1, _⟩ <;> linarith
 
 /-- Directional strict local maximality of `normalizedGaugeCapital p` at `selfDualSU2_4` along
-every skew tangent retraction `sphereRetract V` outside the `so(4)` adjoint orbit for `p > -1/2`. -/
+every skew tangent retraction `sphereRetract V` outside the `so(4)` adjoint-orbit tangent space for
+`p > -1/2`. -/
 private lemma thm1_c_directional_local_max (p : ℝ) (V : Fin 3 → Matrix (Fin 4) (Fin 4) ℝ)
     (hskew : ∀ a, (V a)ᵀ = -V a) (htang : ∀ a, frobInner (V a) (selfDualSU2_4 a) = 0)
     (hp : -(1 / 2 : ℝ) < p)
@@ -1689,30 +1704,32 @@ private lemma thm1_d_achiral :
   exact ⟨hG_mix, hPR_mix, hF_mix, hFhat_mix, hcap_mix, hdom⟩
 
 /-- **THEOREM 1 (`root := .mathematics`):**
-Chiral Platonic Gauge Crystal Second-Variation Hessian & Sharp `p = -1/2` Phase Transition:
+Chiral Platonic Gauge Crystal Second-Variation Stability & Sharp `p = -1/2` Phase Transition:
 1. **(1a) Orthogonal `so(4) = su(2)_L ⊕ su(2)_R` Split, Parseval Energy Splitting, & Adjoint-Orbit
-   Characterization:** Proves `[R_a, S_b] = 0`, `⟨R_a, S_b⟩_F = 0`, Parseval tangent energy splitting
-   `∑ ‖V_a‖_F² = orbitEnergy V + shearEnergy V + chiralEnergy V`, exact kernel characterization
-   `shearEnergy V = 0 ∧ chiralEnergy V = 0 ↔ ∃ c, ∀ a, V a = [∑ c_k S_k, S_a]`, and exact
-   equivalence with the full `so(4)` adjoint orbit `{a ↦ [W, S_a] | Wᵀ = -W}`.
+   Tangent-Space Characterization:** Proves `[R_a, S_b] = 0`, `⟨R_a, S_b⟩_F = 0`, Parseval tangent
+   energy splitting `∑ ‖V_a‖_F² = orbitEnergy V + shearEnergy V + chiralEnergy V`, exact kernel
+   characterization `shearEnergy V = 0 ∧ chiralEnergy V = 0 ↔ ∃ c, ∀ a, V a = [∑ c_k S_k, S_a]`,
+   and exact equivalence with the full `so(4)` adjoint-orbit tangent space `{a ↦ [W, S_a] | Wᵀ = -W}`.
 2. **(1b) Exact Closed-Form Second Variation:** Along `sphereRetract V t` (proved skew-symmetric
    with constant `frobSq = 4` for all `t : ℝ`), proves `sphereRetract V 0 a = selfDualSU2_4 a`,
    entrywise tangency `V a i j`, vanishing first derivative, and exact second derivative at `t = 0`
    for every `p : ℝ` and every skew tangent triple `V`:
      `d²/dt²|_{t=0} log Ĉ_p^gauge(sphereRetract V t) = -(1/3) * chiralEnergy V - ((1 + 2*p)/3) * shearEnergy V`.
 3. **(1c) Sharp `p = -1/2` Phase Boundary & Directional Strict Local Maximality Off the `so(4)`
-   Adjoint Orbit (`p > -1/2`):** Second variation `≤ 0` for all `p ≥ -1/2`; for `p > -1/2`, second
-   variation `= 0` iff `V` lies in the `su(2)_L` (= `so(4)`) adjoint orbit, and for every skew
-   tangent `V` outside that adjoint orbit there exists `δ > 0` with
+   Adjoint-Orbit Tangent Space (`p > -1/2`):** The quadratic form
+   `-(1/3) * chiralEnergy V - ((1 + 2*p)/3) * shearEnergy V` is `≤ 0` for all `p ≥ -1/2` and every `V`
+   (matching the second variation for skew tangent `V`); for `p > -1/2` and skew tangent `V`, it
+   equals `0` iff `V` lies in the `su(2)_L`- (equivalently `so(4)`-) adjoint-orbit tangent space,
+   and for every skew tangent `V` outside that tangent space there exists `δ > 0` with
    `normalizedGaugeCapital p (sphereRetract V t) < normalizedGaugeCapital p selfDualSU2_4` for all
    `0 < |t| < δ`; for `p < -1/2`, `shearWitnessV` gives strictly positive second variation
    `-((1 + 2*p)/3) * 8 > 0`.
-4. **(1d) Chiral Twin `antiSelfDualSU2_4` & 3× Dominance Over Achiral Mixtures:** Proves
+4. **(1d) Chiral Twin `antiSelfDualSU2_4` & 3× Dominance Over Mixed-Chirality Triple:** Proves
    `antiSelfDualSU2_4` is an identical stationary Platonic Gauge Crystal (`F = 48, F̂ = 4/3, PR = 3`),
-   whereas the Gram-matched achiral mixture `(S₀, S₁, R₂)` has `F = 16`, `F̂ = 4/9`,
-   `Ĉ_p = (4/9)·3^p`, and strictly lower `normalizedGaugeCapital p` for every `p : ℝ`. -/
+   whereas the Gram-matched mixed-chirality triple `achiralMixTriple := (S₀, S₁, R₂)` has `F = 16`,
+   `F̂ = 4/9`, `Ĉ_p = (4/9)·3^p`, and strictly lower `normalizedGaugeCapital p` for every `p : ℝ`. -/
 theorem selfDualSU2_second_variation_hessian_and_chiral_stability :
-    -- (1a) Orthogonal chiral split, Parseval energy splitting, and su(2)_L = so(4) adjoint-orbit characterization
+    -- (1a) Orthogonal chiral split, Parseval energy splitting, and su(2)_L / so(4) adjoint-orbit tangent-space characterization
     ((∀ a b : Fin 3, matComm (antiSelfDualSU2_4 a) (selfDualSU2_4 b) = 0) ∧
      (∀ a b : Fin 3, frobInner (antiSelfDualSU2_4 a) (selfDualSU2_4 b) = 0) ∧
      (∀ (V : Fin 3 → Matrix (Fin 4) (Fin 4) ℝ),
@@ -1741,7 +1758,7 @@ theorem selfDualSU2_second_variation_hessian_and_chiral_stability :
       HasDerivAt (fun t => Real.log (normalizedGaugeCapital p (sphereRetract V t))) 0 0 ∧
       HasDerivAt (deriv (fun t => Real.log (normalizedGaugeCapital p (sphereRetract V t))))
         (-(1 / 3 : ℝ) * chiralEnergy V - ((1 + 2 * p) / 3 : ℝ) * shearEnergy V) 0) ∧
-    -- (1c) Sharp phase transition at p = -1/2 & directional strict local maximality off the so(4) adjoint orbit
+    -- (1c) Sharp phase transition at p = -1/2 & directional strict local maximality off the so(4) adjoint-orbit tangent space
     ((∀ (p : ℝ) (V : Fin 3 → Matrix (Fin 4) (Fin 4) ℝ),
        -(1 / 2 : ℝ) ≤ p →
        -(1 / 3 : ℝ) * chiralEnergy V - ((1 + 2 * p) / 3 : ℝ) * shearEnergy V ≤ 0) ∧
@@ -1995,20 +2012,20 @@ private lemma thm2_c_confident_misconception :
       h12_inv, h23_inv, hbraid⟩
 
 /-- **THEOREM 2 (`root := .mathematics`):**
-Zero-Verifier Holonomy Defect Invariance & Confident-Misconception Detection:
+Zero-Verifier Holonomy Defect Invariance & Relation-Violating Misconception Detection:
 1. **(2a) Exact `O(D)` Conjugation Invariance & Nonnegativity:** `involutionDefect`,
    `inversePairDefect`, `plaquetteDefect`, and `braidS3Defect` are all `≥ 0` and identically
    invariant under any orthogonal change of basis `U` (`Uᵀ U = 1 ∧ U Uᵀ = 1`).
 2. **(2b) Exact Zero-Defect Characterization:** Each defect equals `0` iff its exact algebraic
    group relation holds (`R² = 1`, `R₁ R₂ = 1`, `R₀₁ R₁₂ R₂₀ = 1`, `R₁ R₂ R₁ = R₂ R₁ R₂`).
-3. **(2c) Confident-Misconception Blindness vs. Zero-Verifier Detection:** Any constant repeated-draw
-   sequence has `selfConsistencyVariance = 0` regardless of correctness, yet `R² ≠ 1` guarantees
-   `0 < involutionDefect R`; on `SO(2)` rotations `planarRot2 θ` (`Rᵀ R = 1, det = 1`),
+3. **(2c) Relation-Violating Confident Misconceptions vs. Zero-Verifier Detection:** Any constant
+   repeated-draw sequence has `selfConsistencyVariance = 0` regardless of correctness, yet `R² ≠ 1`
+   guarantees `0 < involutionDefect R`; on `SO(2)` rotations `planarRot2 θ` (`Rᵀ R = 1, det = 1`),
    `involutionDefect (planarRot2 θ) = 8 sin² θ` (`= 0 ↔ sin θ = 0`); concrete `D = 4` `SO(4)` witness
    contrasts the 100%-consistent `90°` quarter-turn `brokenFlip90_4` (`Rᵀ R = 1, det = 1, R² ≠ 1`,
    `selfConsistencyVariance = 0`, `involutionDefect = 8 > 0`) against distinct non-trivial `SO(4)`
-   transposition matrices `s3R12, s3R23` (`Rᵀ R = 1, det = 1, R ≠ 1, s3R12 ≠ s3R23`) achieving
-   exact `0` involution and `S_3` braid defect. -/
+   signed transposition matrices `s3R12, s3R23` (`Rᵀ R = 1, det = 1, R ≠ 1, s3R12 ≠ s3R23`) achieving
+   exact `0` involution and braid defect. -/
 theorem holonomy_defect_gauge_invariance_and_zero_verifier_misconception_detection :
     -- (2a) Nonnegativity & exact O(D) gauge invariance
     (∀ {D : ℕ} (U R R₁ R₂ R₀₁ R₁₂ R₂₀ : Matrix (Fin D) (Fin D) ℝ),
@@ -2251,19 +2268,19 @@ private lemma thm3_c_decoy_knockout :
 
 /-- **THEOREM 3 (`root := .mathematics`):**
 Involution-Safe Group-Commutator Quartic Filler Suppression & Abelian Decoy Rejection:
-1. **(3a) Exact Involution Trap & `SO(4)` Transposition Recovery:** Proves `skewPart R = 0` for
-   every symmetric matrix `Rᵀ = R`; proves all three matrices `s3R12, s3R23, s3R13` are symmetric
+1. **(3a) Exact Involution Trap & `SO(4)` Signed-Transposition Recovery:** Proves `skewPart R = 0`
+   for every symmetric matrix `Rᵀ = R`; proves all three matrices `s3R12, s3R23, s3R13` are symmetric
    `SO(4)` involutions (`Rᵀ = R, Rᵀ R = 1, R² = 1, det = 1`) on which `skewPart` vanishes
    identically, while `frobSq (matComm s3R12 s3R23) = 6` and `groupCommCurv s3Triple4 = 18`.
-2. **(3b) Exact Shift Identity, `O(D)` Conjugation Invariance, & Universal Quartic Bound:**
+2. **(3b) Shift Identity, `O(D)` Conjugation Invariance, & Universal Non-Asymptotic Quartic Bound:**
    For ALL `A B : Mat_D(ℝ)`, proves `matComm A B = matComm (A - 1) (B - 1)`, exact `O(D)` invariance,
-   and `frobSq (matComm A B) ≤ 4 * frobSq (A - 1) * frobSq (B - 1)` — yielding exact `4 ε² Δ²`
-   filler-operator and `4 ε⁴` filler-filler suppression plus exact `0` marginal curvature on any
-   commuting operator.
-3. **(3c) Concrete `D = 4` `SO(4)` Abelian Decoy Knockout Witness:** In `s3WithDecoy4 := ![s3R12, s3R23, -1]`
-   (all three proved `Rᵀ R = 1` and `det = 1`), the commuting Cartan decoy `-1` has `2×` larger
-   squared distance from identity (`16 > 8`) than `s3R12, s3R23` yet exact `marginalGroupCurv = 0`,
-   while both swaps score `6 > 0`. -/
+   and `frobSq (matComm A B) ≤ 4 * frobSq (A - 1) * frobSq (B - 1)` — yielding non-asymptotic
+   `4 ε² Δ²` filler-operator and `4 ε⁴` filler-filler upper bounds plus exact `0` marginal curvature
+   on any commuting operator.
+3. **(3c) Concrete `D = 4` `SO(4)` Central-Decoy Knockout Witness:** In `s3WithDecoy4 := ![s3R12, s3R23, -1]`
+   (all three proved `Rᵀ R = 1` and `det = 1`), the central decoy `-1` has `2×` larger squared
+   distance from identity (`16 > 8`) than `s3R12, s3R23` yet exact `marginalGroupCurv = 0`,
+   while both signed transpositions score `6 > 0`. -/
 theorem group_commutator_quartic_filler_suppression_and_abelian_blindness :
     -- (3a) Involution trap for skewPart vs exact SO(4) symmetric-involution group-commutator recovery
     ((∀ {D : ℕ} (R : Matrix (Fin D) (Fin D) ℝ), Rᵀ = R → skewPart R = 0) ∧
@@ -2317,21 +2334,21 @@ def node_selfDualSU2_second_variation_hessian_and_chiral_stability : NodeMeta :=
   { decl := ``selfDualSU2_second_variation_hessian_and_chiral_stability,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "CHIRAL PLATONIC GAUGE CRYSTAL SECOND-VARIATION HESSIAN & SHARP p = -1/2 PHASE TRANSITION: constructs right-handed antiSelfDualSU2_4 (su(2)_R ⊂ so(4)) commuting with and orthogonal to selfDualSU2_4 (su(2)_L); proves exact tangent energy decomposition ∑‖V_a‖_F² = orbitEnergy + shearEnergy + chiralEnergy and exact su(2)_L = so(4) adjoint-orbit kernel characterization on skew tangent triples (V_aᵀ = -V_a, ⟨V_a, S_a⟩_F = 0); proves along sphereRetract V t (skew and frobSq = 4 for all t, matching S_a at t = 0 with derivative V_a) vanishing first derivative and exact closed-form second variation d²/dt²|_{t=0} log Ĉ_p^gauge = -(1/3) chiralEnergy(V) - ((1+2p)/3) shearEnergy(V) for every p : ℝ; proves second variation ≤ 0 for p ≥ -1/2, exact so(4) adjoint-orbit kernel and directional strict local maximality along every non-orbit sphere retraction for every p > -1/2, and sharp destabilization for every p < -1/2 via shearWitnessV; proves antiSelfDualSU2_4 is an identical stationary Platonic Gauge Crystal (F = 48, F̂ = 4/3, PR = 3, Ĉ_p = (4/3)·3^p) while the Gram-matched achiral mixture achiralMixTriple (S₀, S₁, R₂) has F = 16, F̂ = 4/9, Ĉ_p = (4/9)·3^p < normalizedGaugeCapital p selfDualSU2_4 for all p",
+    title := "CHIRAL PLATONIC GAUGE CRYSTAL SECOND-VARIATION STABILITY & SHARP p = -1/2 PHASE TRANSITION: constructs right-handed antiSelfDualSU2_4 (su(2)_R ⊂ so(4)) commuting with and orthogonal to selfDualSU2_4 (su(2)_L); proves exact tangent energy decomposition ∑‖V_a‖_F² = orbitEnergy + shearEnergy + chiralEnergy and proves the su(2)_L- and so(4)-adjoint-orbit tangent spaces coincide and form the kernel on skew tangent triples (V_aᵀ = -V_a, ⟨V_a, S_a⟩_F = 0); proves along sphereRetract V t (skew and frobSq = 4 for all t, matching S_a at t = 0 with derivative V_a) vanishing first derivative and exact closed-form second variation d²/dt²|_{t=0} log Ĉ_p^gauge = -(1/3) chiralEnergy(V) - ((1+2p)/3) shearEnergy(V) for every p : ℝ; proves quadratic form ≤ 0 for p ≥ -1/2, exact so(4) adjoint-orbit tangent-space kernel and directional strict local maximality along sphereRetract V t for every skew tangent V outside that tangent space when p > -1/2, and sharp destabilization for every p < -1/2 via shearWitnessV; proves antiSelfDualSU2_4 is an identical stationary Platonic Gauge Crystal (F = 48, F̂ = 4/3, PR = 3, Ĉ_p = (4/3)·3^p) while the Gram-matched mixed-chirality triple achiralMixTriple (S₀, S₁, R₂) has F = 16, F̂ = 4/9, Ĉ_p = (4/9)·3^p < normalizedGaugeCapital p selfDualSU2_4 for all p",
     paper := "Foundation/Rung0_Substrate/ChiralGaugeCrystalStabilityAndHolonomyPrecision.lean (Module 27, Part 1)" }
 
 def node_holonomy_defect_gauge_invariance_and_zero_verifier_misconception_detection : NodeMeta :=
   { decl := ``holonomy_defect_gauge_invariance_and_zero_verifier_misconception_detection,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "ZERO-VERIFIER HOLONOMY DEFECT INVARIANCE & CONFIDENT-MISCONCEPTION DETECTION: defines involutionDefect ‖R²-I‖_F², inversePairDefect ‖R₁R₂-I‖_F², plaquetteDefect ‖R₀₁R₁₂R₂₀-I‖_F², braidS3Defect ‖R₁R₂R₁-R₂R₁R₂‖_F², and draw selfConsistencyVariance; proves nonnegativity and exact O(D) conjugation invariance (UᵀU = UUᵀ = 1) of all four holonomy defects; proves exact zero-defect iff exact group relation holds; proves any constant repeated-draw sequence has selfConsistencyVariance = 0 regardless of correctness whereas R² ≠ 1 yields 0 < involutionDefect R; proves planarRot2 θ ∈ SO(2) (RᵀR = 1, det = 1) and involutionDefect (planarRot2 θ) = 8 sin² θ (= 0 ↔ sin θ = 0); plus concrete D = 4 SO(4) witness contrasting 100%-consistent 90° quarter-turn brokenFlip90_4 (RᵀR = 1, det = 1, R² ≠ 1, selfConsistencyVariance = 0, involutionDefect = 8 > 0) against distinct non-trivial SO(4) transposition matrices s3R12, s3R23 (RᵀR = 1, det = 1, R ≠ 1, s3R12 ≠ s3R23) with exact 0 involution and S_3 braid defect",
+    title := "ZERO-VERIFIER HOLONOMY DEFECT INVARIANCE & RELATION-VIOLATING MISCONCEPTION DETECTION: defines involutionDefect ‖R²-I‖_F², inversePairDefect ‖R₁R₂-I‖_F², plaquetteDefect ‖R₀₁R₁₂R₂₀-I‖_F², braidS3Defect ‖R₁R₂R₁-R₂R₁R₂‖_F², and draw selfConsistencyVariance; proves nonnegativity and exact O(D) conjugation invariance (UᵀU = UUᵀ = 1) of all four holonomy defects; proves exact zero-defect iff exact group relation holds; proves any constant repeated-draw sequence has selfConsistencyVariance = 0 regardless of correctness whereas relation violation R² ≠ 1 yields 0 < involutionDefect R; proves planarRot2 θ ∈ SO(2) (RᵀR = 1, det = 1) and involutionDefect (planarRot2 θ) = 8 sin² θ (= 0 ↔ sin θ = 0); plus concrete D = 4 SO(4) witness contrasting 100%-consistent 90° quarter-turn brokenFlip90_4 (RᵀR = 1, det = 1, R² ≠ 1, selfConsistencyVariance = 0, involutionDefect = 8 > 0) against distinct non-trivial SO(4) signed transposition matrices s3R12, s3R23 (RᵀR = 1, det = 1, R ≠ 1, s3R12 ≠ s3R23) with exact 0 involution and braid defect",
     paper := "Foundation/Rung0_Substrate/ChiralGaugeCrystalStabilityAndHolonomyPrecision.lean (Module 27, Part 2)" }
 
 def node_group_commutator_quartic_filler_suppression_and_abelian_blindness : NodeMeta :=
   { decl := ``group_commutator_quartic_filler_suppression_and_abelian_blindness,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "INVOLUTION-SAFE GROUP-COMMUTATOR QUARTIC FILLER SUPPRESSION & ABELIAN DECOY REJECTION: proves skewPart R = (1/2)(R - Rᵀ) vanishes identically on every symmetric matrix (Rᵀ = R); proves s3R12, s3R23, s3R13 are symmetric SO(4) involutions (Rᵀ = R, RᵀR = 1, R² = 1, det = 1) with skewPart = 0, whereas group-commutator curvature recovers ‖[s3R12, s3R23]‖_F² = 6 and groupCommCurv s3Triple4 = 18; proves for all matrices A, B the exact non-asymptotic shift identity matComm A B = matComm (A - 1) (B - 1), exact O(D) conjugation invariance, and universal quartic bound ‖[A, B]‖_F² ≤ 4 ‖A - 1‖_F² ‖B - 1‖_F² (giving exact 4ε²Δ² filler-operator and 4ε⁴ filler-filler ceilings and exact 0 marginalGroupCurv on commuting operators); plus concrete D = 4 SO(4) witness s3WithDecoy4 := ![s3R12, s3R23, -1] (all RᵀR = 1, det = 1) where commuting Cartan decoy -1 has 2× larger squared linear distance (16 > 8) yet marginalGroupCurv = 0 while both swaps score 6",
+    title := "INVOLUTION-SAFE GROUP-COMMUTATOR QUARTIC FILLER SUPPRESSION & ABELIAN DECOY REJECTION: proves skewPart R = (1/2)(R - Rᵀ) vanishes identically on every symmetric matrix (Rᵀ = R); proves s3R12, s3R23, s3R13 are symmetric SO(4) involutions (Rᵀ = R, RᵀR = 1, R² = 1, det = 1) with skewPart = 0, whereas group-commutator curvature recovers ‖[s3R12, s3R23]‖_F² = 6 and groupCommCurv s3Triple4 = 18; proves for all matrices A, B the non-asymptotic shift identity matComm A B = matComm (A - 1) (B - 1), exact O(D) conjugation invariance, and universal quartic bound ‖[A, B]‖_F² ≤ 4 ‖A - 1‖_F² ‖B - 1‖_F² (giving non-asymptotic 4ε²Δ² filler-operator and 4ε⁴ filler-filler upper bounds and exact 0 marginalGroupCurv on commuting operators); plus concrete D = 4 SO(4) witness s3WithDecoy4 := ![s3R12, s3R23, -1] (all RᵀR = 1, det = 1) where central decoy -1 has 2× larger squared linear distance (16 > 8) yet marginalGroupCurv = 0 while both signed transpositions score 6",
     paper := "Foundation/Rung0_Substrate/ChiralGaugeCrystalStabilityAndHolonomyPrecision.lean (Module 27, Part 3)" }
 
 end RegisteredNodes
