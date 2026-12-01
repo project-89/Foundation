@@ -447,3 +447,4 @@ import Foundation.Rung0_Substrate.BipartiteFiberFoldingVsEMA
 import Foundation.Rung0_Substrate.DriftRobustNavigationAndSwitching
 import Foundation.FrozenRootFlags
 import Foundation.Rung0_Substrate.ContinuousCurveFiberSymbolicTransport
+import Foundation.Rung0_Substrate.CacheBurstinessPortalAndLoopClosure
