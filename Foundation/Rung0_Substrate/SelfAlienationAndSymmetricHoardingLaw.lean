@@ -50,22 +50,29 @@ WHAT THIS MODULE PROVES (2 kernel-checked `NodeMeta` theorems; both genuinely `.
        `(cos (θ_rep + θ_jit) + cos θ_jit) / 2`), the unrepelled key passes (`h_bar ≤ ⟨x_jit, x⟩`)
        while the asymmetrically repelled key misses (`⟨x_jit, k_rep⟩ < h_bar`).
    - **(b) Finite-Budget Duplicate Hub Hoarding & Rare-Pattern Starvation (`d431 D3` Law):**
-     Formalizes sequential greedy register depletion `depleteRegisters M K_hub d` alongside
-     `hubRegistersUsed`, `rareRemainingCap`, `rareAccommodated`, `rareStarved`, `rareRecallRate`,
-     and `totalPatternRecallRate`:
+     Formalizes round-robin multi-pass hub presentation `roundRobinHubAlloc M K_hub d` (sweeping all
+     `K_hub` distinct hubs via `depleteSinglePass` on pass `1`, storing `min M K_hub` distinct hubs,
+     followed by duplicate-hoarding passes `2..d`), exporting `depletePasses`,
+     `distinctHubsAccommodated`, `hubRegistersUsed`, `rareRemainingCap`, `rareAccommodated`,
+     `rareStarved`, `rareRecallRate`, and `totalPatternRecallRate`:
      - Unconditionally for all `M, K_hub, d, K_rare : ℕ`:
-       `depleteRegisters M K_hub d = M - min M (K_hub * d) = rareRemainingCap M K_hub d`,
+       `depletePasses M K_hub d = M - min M (K_hub * d) = rareRemainingCap M K_hub d`,
+       `distinctHubsAccommodated M K_hub d = min K_hub (hubRegistersUsed M K_hub d)`
+       (equal to `min M K_hub` for every `1 ≤ d`),
        `rareAccommodated + rareStarved = K_rare`, and
        `rareStarved M K_hub d K_rare = min K_rare (K_hub * d + K_rare - M)`;
      - Whenever `0 < K_rare`, `2 ≤ d_hoard`, and `K_hub + K_rare ≤ M < K_hub * d_hoard + K_rare`:
-       - **Asymmetric hoarding (`d = d_hoard`):** strictly starves
+       - **Asymmetric hoarding (`d = d_hoard`):** stores all `K_hub` distinct hubs on pass `1`
+         (`distinctHubsAccommodated M K_hub d_hoard = K_hub`), then hoards duplicates across passes
+         `2..d_hoard` and strictly starves
          `0 < rareStarved M K_hub d_hoard K_rare = min K_rare (K_hub * d_hoard + K_rare - M)` rare
          patterns (`rareAccommodated < K_rare`), forcing exact strictly positive recall deficits
          `1 - rareRecallRate = rareStarved / K_rare > 0` and
          `1 - totalPatternRecallRate = rareStarved / (K_hub + K_rare) > 0`;
-       - **Aligned/symmetric (`d = 1`):** allocates exactly `K_hub` hub registers, accommodates ALL
-         `K_rare` rare patterns (`rareStarved = 0`), and achieves `rareRecallRate = 1` and
-         `totalPatternRecallRate = 1` (strictly exceeding asymmetric recall rates).
+       - **Aligned/symmetric (`d = 1`):** allocates exactly `K_hub` hub registers
+         (`distinctHubsAccommodated M K_hub 1 = K_hub`), accommodates ALL `K_rare` rare patterns
+         (`rareStarved = 0`), and achieves `rareRecallRate = 1` and `totalPatternRecallRate = 1`
+         (strictly exceeding asymmetric recall rates).
    - **(c) Shared Symmetric SPD Metric Pullback Cure (`W = G^{-1/2}`), Two-Subspace Hub Suppression,
      & `Foundation.Rung0.loheRHS` / `MotherPrimitive` Rooting:**
      - **(c1) General `G.PosDef` symmetric self-retrieval invariance & exact `G⁻¹`-sphere jitter
@@ -97,7 +104,7 @@ WHAT THIS MODULE PROVES (2 kernel-checked `NodeMeta` theorems; both genuinely `.
          and uniqueness `∀ t, IsConstrainedGradientFor ... k t → -t = loheRHS k (-x)`;
        - Exact tangency `inner ℝ (loheRHS k (-x)) k = 0` and exact tangential restoring torque
          `‖loheRHS k (-x)‖ ^ 2 = 1 - (inner ℝ k x) ^ 2`, which is strictly positive (`loheRHS k (-x) ≠ 0`)
-         iff `|inner ℝ k x| < 1` (in particular whenever `0 < |inner ℝ k x| < 1`);
+         iff `|inner ℝ k x| < 1`;
        - Along the repelled quaternion geodesic `k_rep = cos θ_rep • x + sin θ_rep • u`
          (`‖x‖ = 1`, `‖u‖ = 1`, `inner ℝ x u = 0`): `‖k_rep‖ = 1`,
          `‖loheRHS k_rep (-x)‖ ^ 2 = (sin θ_rep) ^ 2` (`> 0` and `loheRHS k_rep (-x) ≠ 0` for all
@@ -191,10 +198,16 @@ SCOPE (honest; do not round up):
   - Part (a) analyzes planar 2D geodesic rotation `sphereArc x u θ` on unit vectors with
     opposite-arc jitter `θ_jit` (worst-case opposite-direction angular addition `θ_rep + θ_jit`;
     same-direction jitter is not claimed to lower cosine).
-  - Part (b) analyzes a deterministic sequential greedy register-allocation model in which `K_hub`
-    hubs arrive before `K_rare` distinct rare patterns and each hub consumes a uniform allocation
-    count `d` (`d = d_hoard ≥ 2` vs. `d = 1`). Stochastic arrival orders, eviction policies, and
-    non-uniform per-hub duplication counts are outside Part (b).
+  - Part (b) analyzes a deterministic **round-robin multi-pass** register-allocation model
+    (`roundRobinHubAlloc` / `depletePasses`) in which `K_hub` distinct hubs are presented across `d`
+    round-robin passes before `K_rare` distinct rare patterns arrive: pass `1` allocates `1` register
+    per distinct hub up to budget `M` (`distinctHubsAccommodated = min M K_hub`), and passes `2..d`
+    allocate duplicate hub copies up to budget `M`, leaving `M - min M (K_hub * d)` registers for
+    rares. The duplication count `d_hoard ≥ 2` is an exogenous parameter motivated by (not
+    dynamically derived via a stateful spawning loop from) Part (a)'s static familiarity-gate miss.
+    Sequential per-hub burst arrivals (where early hubs exhaust `M < K_hub * d_hoard` before later
+    distinct hubs are seen), stochastic arrival orders, eviction policies, and non-uniform per-hub
+    duplication counts are outside Part (b).
   - Part (c1) proves self-retrieval invariance `mahalCos G x x = 1` and exact `G⁻¹`-sphere jitter
     preservation for EVERY `G.PosDef`, including unwhitened `G = 1` (eliminating self-alienation is
     a property of shared symmetric metric compatibility, while `κ > 1` in Part (c2)'s
@@ -373,19 +386,40 @@ noncomputable def familiarityBondEnergy {D : ℕ} (x y : Fin D → ℝ) : ℝ :=
     (procrustesConn (N := 1) (1 : Matrix (Fin D) (Fin D) ℝ))
     ![embedRectToComplex (colVec x), embedRectToComplex (colVec y)]
 
-/-- Sequential greedy register depletion over `k` hub arrivals, each recruiting `d` registers from
-the current remaining register budget `rem`. -/
-def depleteRegisters : ℕ → ℕ → ℕ → ℕ
-  | rem, 0, _ => rem
-  | rem, k + 1, d => depleteRegisters (rem - min rem d) k d
+/-- Single round-robin sweep over `k` distinct hubs from remaining register budget `rem`:
+each hub requests `1` register while budget remains, leaving `rem - min rem k` registers. -/
+def depleteSinglePass : ℕ → ℕ → ℕ
+  | rem, 0 => rem
+  | rem, k + 1 => depleteSinglePass (rem - min rem 1) k
 
-/-- Number of registers consumed from finite budget `M` by `K_hub` hubs each recruiting `d`
-registers: `min M (K_hub * d)`. -/
+/-- Round-robin `d`-pass hub presentation over `K_hub` distinct hubs starting from budget `M`:
+pass `1` sweeps all `K_hub` hubs allocating `1` register per distinct hub while budget remains
+(recording `min M K_hub` distinct hubs); passes `2..d` sweep all `K_hub` hubs again allocating
+duplicate copies while budget remains. Returns `(remainingCap, distinctHubsAccommodated)`. -/
+def roundRobinHubAlloc (M K_hub : ℕ) : ℕ → ℕ × ℕ
+  | 0 => (M, 0)
+  | 1 => (depleteSinglePass M K_hub, M - depleteSinglePass M K_hub)
+  | p + 2 =>
+    let (rem, dist) := roundRobinHubAlloc M K_hub (p + 1)
+    (depleteSinglePass rem K_hub, dist)
+
+/-- Remaining register budget after `d` round-robin passes over `K_hub` distinct hubs starting
+from capacity `M`. -/
+def depletePasses (M K_hub d : ℕ) : ℕ :=
+  (roundRobinHubAlloc M K_hub d).1
+
+/-- Number of distinct hubs accommodated (receiving at least `1` register on pass `1`) during
+`d` round-robin passes over `K_hub` distinct hubs from budget `M`. -/
+def distinctHubsAccommodated (M K_hub d : ℕ) : ℕ :=
+  (roundRobinHubAlloc M K_hub d).2
+
+/-- Number of registers consumed from finite budget `M` by `K_hub` hubs across `d` round-robin
+passes: `min M (K_hub * d)`. -/
 def hubRegistersUsed (M K_hub d : ℕ) : ℕ :=
   min M (K_hub * d)
 
-/-- Remaining register capacity available for rare patterns after `K_hub` hubs each consume `d`
-registers from budget `M`: `M - min M (K_hub * d)`. -/
+/-- Remaining register capacity available for rare patterns after `K_hub` hubs across `d`
+round-robin passes from budget `M`: `M - min M (K_hub * d)`. -/
 def rareRemainingCap (M K_hub d : ℕ) : ℕ :=
   M - hubRegistersUsed M K_hub d
 
@@ -401,10 +435,11 @@ def rareStarved (M K_hub d K_rare : ℕ) : ℕ :=
 noncomputable def rareRecallRate (M K_hub d K_rare : ℕ) : ℝ :=
   (rareAccommodated M K_hub d K_rare : ℝ) / (K_rare : ℝ)
 
-/-- Total distinct-pattern recall fraction across all `K_hub + K_rare` patterns:
-`(min K_hub (hubRegistersUsed M K_hub d) + rareAccommodated M K_hub d K_rare) / (K_hub + K_rare)`. -/
+/-- Total distinct-pattern recall fraction across all `K_hub + K_rare` patterns under
+round-robin `d`-pass hub presentation followed by greedy rare admission:
+`(distinctHubsAccommodated M K_hub d + rareAccommodated M K_hub d K_rare) / (K_hub + K_rare)`. -/
 noncomputable def totalPatternRecallRate (M K_hub d K_rare : ℕ) : ℝ :=
-  ((min K_hub (hubRegistersUsed M K_hub d) + rareAccommodated M K_hub d K_rare : ℕ) : ℝ) /
+  ((distinctHubsAccommodated M K_hub d + rareAccommodated M K_hub d K_rare : ℕ) : ℝ) /
     ((K_hub + K_rare : ℕ) : ℝ)
 
 /-- Unit-sphere geodesic quaternion rotated from cue `x : ℍ` toward orthogonal tangent `u : ℍ`
@@ -435,17 +470,47 @@ private lemma sphereArc_zero {D : ℕ} (x u : Fin D → ℝ) :
   unfold sphereArc
   simp
 
-private lemma depleteRegisters_eq_rareRemainingCap (M K_hub d : ℕ) :
-    depleteRegisters M K_hub d = rareRemainingCap M K_hub d := by
-  induction K_hub generalizing M with
-  | zero =>
-    simp [depleteRegisters, rareRemainingCap, hubRegistersUsed]
+private lemma depleteSinglePass_eq (rem k : ℕ) :
+    depleteSinglePass rem k = rem - min rem k := by
+  induction k generalizing rem with
+  | zero => simp [depleteSinglePass]
   | succ k ih =>
-    simp only [depleteRegisters]
-    rw [ih (M - min M d)]
-    unfold rareRemainingCap hubRegistersUsed
-    have hmul : (k + 1) * d = d + k * d := by ring
-    rw [hmul]
+    simp only [depleteSinglePass]
+    rw [ih (rem - min rem 1)]
+    omega
+
+private lemma roundRobinHubAlloc_eq (M K_hub d : ℕ) :
+    depletePasses M K_hub d = M - min M (K_hub * d) ∧
+    distinctHubsAccommodated M K_hub d = if d = 0 then 0 else min M K_hub := by
+  induction d with
+  | zero =>
+    simp [depletePasses, distinctHubsAccommodated, roundRobinHubAlloc]
+  | succ p ih =>
+    cases p with
+    | zero =>
+      simp only [depletePasses, distinctHubsAccommodated, roundRobinHubAlloc,
+        depleteSinglePass_eq, Nat.succ_ne_zero, ↓reduceIte]
+      omega
+    | succ q =>
+      obtain ⟨hrem, hdist⟩ := ih
+      have hrem_eq : (roundRobinHubAlloc M K_hub (q + 1)).1 = M - min M (K_hub * (q + 1)) := hrem
+      have hdist_eq : (roundRobinHubAlloc M K_hub (q + 1)).2 = min M K_hub := by
+        simpa [distinctHubsAccommodated, Nat.succ_ne_zero] using hdist
+      simp only [depletePasses, distinctHubsAccommodated, roundRobinHubAlloc,
+        depleteSinglePass_eq, hrem_eq, hdist_eq, Nat.succ_ne_zero, ↓reduceIte]
+      have hmul : K_hub * (q + 2) = K_hub * (q + 1) + K_hub := by ring
+      rw [hmul]
+      exact ⟨by omega, trivial⟩
+
+private lemma distinctHubsAccommodated_eq_min_used (M K_hub d : ℕ) :
+    distinctHubsAccommodated M K_hub d = min K_hub (hubRegistersUsed M K_hub d) := by
+  rw [(roundRobinHubAlloc_eq M K_hub d).2]
+  unfold hubRegistersUsed
+  cases d with
+  | zero => simp
+  | succ p =>
+    simp only [Nat.succ_ne_zero, ↓reduceIte]
+    have hle : K_hub ≤ K_hub * (p + 1) := Nat.le_mul_of_pos_right K_hub (Nat.succ_pos p)
     omega
 
 private lemma rareStarved_closed_form (M K_hub d K_rare : ℕ) :
@@ -531,14 +596,15 @@ Formalizes the exact mathematical laws behind the `d431` (`D2` + `D3`) separatio
    bond-energy penalty, and strict familiarity-gate crossing across every threshold
    `h_bar ∈ (cos (θ_rep + θ_jit), cos θ_jit]`;
 2. **(b) Finite-Budget Duplicate Hub Hoarding & Rare-Pattern Starvation (`d431 D3`):**
-   Connects sequential greedy register depletion `depleteRegisters M K_hub d` to
-   `rareRemainingCap M K_hub d = M - min M (K_hub * d)` and
-   `rareStarved M K_hub d K_rare = min K_rare (K_hub * d + K_rare - M)`. Whenever `0 < K_rare`,
-   `2 ≤ d_hoard`, and `K_hub + K_rare ≤ M < K_hub * d_hoard + K_rare`, the asymmetric-repulsion
-   organism strictly starves `min K_rare (K_hub * d_hoard + K_rare - M) > 0` rare patterns with
-   strictly lower rare and total recall rates, whereas the aligned/symmetric organism (`d = 1`)
-   allocates exactly `K_hub` hub registers and accommodates all `K_rare` rare patterns (`0`
-   starvation, `100%` recall);
+   Connects round-robin `d`-pass hub allocation `roundRobinHubAlloc M K_hub d` (`depletePasses` &
+   `distinctHubsAccommodated`) to `rareRemainingCap M K_hub d = M - min M (K_hub * d)`,
+   `distinctHubsAccommodated M K_hub d = min K_hub (hubRegistersUsed M K_hub d)` (`= min M K_hub`
+   for every `1 ≤ d`), and `rareStarved M K_hub d K_rare = min K_rare (K_hub * d + K_rare - M)`.
+   Whenever `0 < K_rare`, `2 ≤ d_hoard`, and `K_hub + K_rare ≤ M < K_hub * d_hoard + K_rare`, the
+   asymmetric-repulsion organism stores all `K_hub` distinct hubs on pass `1` and strictly starves
+   `min K_rare (K_hub * d_hoard + K_rare - M) > 0` rare patterns with strictly lower rare and total
+   recall rates, whereas the aligned/symmetric organism (`d = 1`) allocates exactly `K_hub` hub
+   registers and accommodates all `K_rare` rare patterns (`0` starvation, `100%` recall);
 3. **(c) Shared Symmetric SPD Metric Pullback Cure (`W = G^{-1/2}`), Two-Subspace Hub Suppression,
    & Genuine `Foundation.Rung0.loheRHS` Spine Rooting:**
    - **(c1)** For EVERY `G.PosDef` and EVERY factor `W` with `Wᵀ * W = G⁻¹`: exact self-retrieval
@@ -577,20 +643,24 @@ theorem asymmetric_key_repulsion_self_alienation_and_hoarding :
         h_bar ≤ dotProduct x_jit x ∧ dotProduct x_jit k_rep < h_bar)) ∧
     -- (b) Finite-Budget Duplicate Hub Hoarding & Rare-Pattern Starvation (d431 D3)
     ((∀ M K_hub d K_rare : ℕ,
-        depleteRegisters M K_hub d = M - min M (K_hub * d) ∧
-        depleteRegisters M K_hub d = rareRemainingCap M K_hub d ∧
+        depletePasses M K_hub d = M - min M (K_hub * d) ∧
+        depletePasses M K_hub d = rareRemainingCap M K_hub d ∧
+        distinctHubsAccommodated M K_hub d = min K_hub (hubRegistersUsed M K_hub d) ∧
+        (1 ≤ d → distinctHubsAccommodated M K_hub d = min M K_hub) ∧
         rareAccommodated M K_hub d K_rare + rareStarved M K_hub d K_rare = K_rare ∧
         rareStarved M K_hub d K_rare = min K_rare (K_hub * d + K_rare - M)) ∧
      (∀ M K_hub K_rare d_hoard : ℕ,
         0 < K_rare → 2 ≤ d_hoard →
         K_hub + K_rare ≤ M → M < K_hub * d_hoard + K_rare →
         0 < K_hub ∧
-        -- Asymmetric hoarding (d = d_hoard): strict starvation & recall drop
+        -- Round-robin pass 1 stores all K_hub distinct hubs; passes 2..d_hoard starve rares
+        distinctHubsAccommodated M K_hub d_hoard = K_hub ∧
         rareStarved M K_hub d_hoard K_rare = min K_rare (K_hub * d_hoard + K_rare - M) ∧
         0 < rareStarved M K_hub d_hoard K_rare ∧
         rareAccommodated M K_hub d_hoard K_rare < K_rare ∧
         -- Aligned / symmetric (d = 1): exact K_hub hub registers, all K_rare rares accommodated
         hubRegistersUsed M K_hub 1 = K_hub ∧
+        distinctHubsAccommodated M K_hub 1 = K_hub ∧
         rareAccommodated M K_hub 1 K_rare = K_rare ∧
         rareStarved M K_hub 1 K_rare = 0 ∧
         rareRecallRate M K_hub 1 K_rare = 1 ∧
@@ -646,8 +716,7 @@ theorem asymmetric_key_repulsion_self_alienation_and_hoarding :
         inner ℝ (loheRHS k (-x)) k = 0 ∧
         ‖loheRHS k (-x)‖ ^ 2 = 1 - (inner ℝ k x) ^ 2 ∧
         (loheRHS k (-x) ≠ 0 ↔ |inner ℝ k x| < 1) ∧
-        (0 < |inner ℝ k x| → |inner ℝ k x| < 1 →
-          0 < ‖loheRHS k (-x)‖ ^ 2 ∧ loheRHS k (-x) ≠ 0) ∧
+        (|inner ℝ k x| < 1 → 0 < ‖loheRHS k (-x)‖ ^ 2 ∧ loheRHS k (-x) ≠ 0) ∧
         HasGradientAt (fun q : ℍ => -inner ℝ q x) (-x) k ∧
         InnerProductSpace.IsConstrainedGradientFor (fun q : ℍ => -inner ℝ q x) k (-loheRHS k (-x)) ∧
         (∀ t : ℍ, InnerProductSpace.IsConstrainedGradientFor (fun q : ℍ => -inner ℝ q x) k t →
@@ -700,18 +769,28 @@ theorem asymmetric_key_repulsion_self_alienation_and_hoarding :
       hE_x, hE_k, hE_lt, ⟨by rw [hxjit_k]; linarith, by rw [hxjit_x]; linarith⟩, ?_⟩
     intro h_bar hgt hle
     exact ⟨by rw [hxjit_x]; exact hle, by rw [hxjit_k]; exact hgt⟩
-  · -- (b1) Unconditional depletion & starvation identities
+  · -- (b1) Unconditional round-robin pass depletion & starvation identities
     intro M K_hub d K_rare
-    refine ⟨by rw [depleteRegisters_eq_rareRemainingCap]; rfl,
-      depleteRegisters_eq_rareRemainingCap M K_hub d, ?_, rareStarved_closed_form M K_hub d K_rare⟩
-    unfold rareStarved rareAccommodated rareRemainingCap hubRegistersUsed
-    omega
-  · -- (b2) Finite-budget duplicate hub hoarding vs aligned/symmetric starvation separation
+    have hrr := roundRobinHubAlloc_eq M K_hub d
+    refine ⟨hrr.1, by rw [hrr.1]; rfl, distinctHubsAccommodated_eq_min_used M K_hub d, ?_, ?_,
+      rareStarved_closed_form M K_hub d K_rare⟩
+    · intro hd1
+      have hne0 : d ≠ 0 := by omega
+      rw [hrr.2, if_neg hne0]
+    · unfold rareStarved rareAccommodated rareRemainingCap hubRegistersUsed
+      omega
+  · -- (b2) Finite-budget round-robin duplicate hub hoarding vs aligned/symmetric starvation separation
     intro M K_hub K_rare d_hoard hKr_pos hd_hoard hfit hover
     have hKh_pos : 0 < K_hub := by
       by_contra h0
       have hKh0 : K_hub = 0 := by omega
       subst hKh0
+      omega
+    have hdist_hoard : distinctHubsAccommodated M K_hub d_hoard = K_hub := by
+      rw [(roundRobinHubAlloc_eq M K_hub d_hoard).2, if_neg (by omega)]
+      omega
+    have hdist_1 : distinctHubsAccommodated M K_hub 1 = K_hub := by
+      rw [(roundRobinHubAlloc_eq M K_hub 1).2, if_neg (by omega)]
       omega
     have hstarv_eq : rareStarved M K_hub d_hoard K_rare = min K_rare (K_hub * d_hoard + K_rare - M) :=
       rareStarved_closed_form M K_hub d_hoard K_rare
@@ -736,13 +815,7 @@ theorem asymmetric_key_repulsion_self_alienation_and_hoarding :
       rw [hacc1, div_self hKr_real_pos.ne']
     have htr1 : totalPatternRecallRate M K_hub 1 K_rare = 1 := by
       unfold totalPatternRecallRate
-      rw [hhub1, min_self, hacc1, div_self htot_real_pos.ne']
-    have hhub_hoard_ge : K_hub ≤ hubRegistersUsed M K_hub d_hoard := by
-      unfold hubRegistersUsed
-      have h1 : K_hub ≤ K_hub * d_hoard := Nat.le_mul_of_pos_right K_hub (by omega)
-      omega
-    have hmin_hoard : min K_hub (hubRegistersUsed M K_hub d_hoard) = K_hub :=
-      Nat.min_eq_left hhub_hoard_ge
+      rw [hdist_1, hacc1, div_self htot_real_pos.ne']
     have hacc_add_starv : rareAccommodated M K_hub d_hoard K_rare + rareStarved M K_hub d_hoard K_rare
         = K_rare := by
       unfold rareStarved rareAccommodated rareRemainingCap hubRegistersUsed; omega
@@ -765,7 +838,7 @@ theorem asymmetric_key_repulsion_self_alienation_and_hoarding :
         = (rareStarved M K_hub d_hoard K_rare : ℝ) / ((K_hub + K_rare : ℕ) : ℝ) := by
       rw [htr1]
       unfold totalPatternRecallRate
-      rw [hmin_hoard]
+      rw [hdist_hoard]
       push_cast
       rw [hacc_cast]
       have hne : (K_hub : ℝ) + (K_rare : ℝ) ≠ 0 := by positivity
@@ -779,7 +852,7 @@ theorem asymmetric_key_repulsion_self_alienation_and_hoarding :
       have hpos : 0 < (rareStarved M K_hub d_hoard K_rare : ℝ) / ((K_hub + K_rare : ℕ) : ℝ) :=
         div_pos hstarv_real_pos htot_real_pos
       linarith
-    exact ⟨hKh_pos, hstarv_eq, hstarv_pos, hacc_lt, hhub1, hacc1, hstarv1,
+    exact ⟨hKh_pos, hdist_hoard, hstarv_eq, hstarv_pos, hacc_lt, hhub1, hdist_1, hacc1, hstarv1,
       hrr1, htr1, hrr_lt, htr_lt, hrr_diff, htr_diff⟩
   · -- (c1) General G.PosDef symmetric self-retrieval invariance & G⁻¹-sphere jitter preservation
     intro D G hG
@@ -879,7 +952,7 @@ theorem asymmetric_key_repulsion_self_alienation_and_hoarding :
     have hcg_lohe : InnerProductSpace.IsConstrainedGradientFor (fun q : ℍ => -inner ℝ q x) k
         (-loheRHS k (-x)) := hproj_eq ▸ hcg_proj
     refine ⟨loheRHS_aligned_neg_eq_zero hk, htan, hnsq, hnz_iff, ?_, hgrad, hcg_lohe, ?_⟩
-    · intro _ hlt1
+    · intro hlt1
       have hne := hnz_iff.mpr hlt1
       exact ⟨sq_pos_of_pos (norm_pos_iff.mpr hne), hne⟩
     · intro t ht
@@ -1987,60 +2060,44 @@ end SubspaceFactoredCommitSlot
 
 section NonVacuityWitnesses
 
-/-- **Concrete Non-Vacuity Witness 1 (`d431` `M = 64` Self-Alienation & Starvation vs Symmetric
-Rescue):**
-Instantiates Theorem 1 with:
-- `K_hub = 16, K_rare = 48, M = 64, d_hoard = 2`: asymmetric hoarding consumes `32` hub registers
-  and starves `16` rares (`rareRecallRate = 2/3`, `totalPatternRecallRate = 3/4`), whereas aligned
-  familiarity (`d = 1`) uses `16` hub registers and starves `0` rares (`100%` recall);
+/-- **Concrete Non-Vacuity Witness 1A (`d431` `M = 64` & Tight `M = 11` Self-Alienation and
+Round-Robin Hoarding vs. Symmetric Rescue — Theorem 1 Parts (a) & (b)):**
+Instantiates Theorem 1 Parts (a) and (b):
 - `θ_rep = π/6` (`30°`), `θ_jit = π/6` (`30°`), `h_bar = 3/4`: exact cosines
   `cos(π/3) = 1/2 < 3/4 ≤ √3/2 = cos(π/6)`, proving strict familiarity-gate miss for `k_rep` vs.
   pass for `x`;
-- Two-subspace SPD pullback `G = twoSubspaceBath 7 1 P_dom` on `q = ![3/5, 4/5]`, `z_a = ![1, 0]`:
-  exact `mahalCos G q q = 1` vs. suppressed dominant confounder `mahalCos G z_a q = 3/11 < 3/5`;
-- Concrete `S³ ⊂ ℍ` Lohe witness at `θ_rep = π/6`: `loheRHS x_q (-x_q) = 0` vs.
-  `‖loheRHS k_rep_q (-x_q)‖^2 = 1/4 > 0` (`loheRHS k_rep_q (-x_q) ≠ 0`). -/
+- `K_hub = 16, K_rare = 48, M = 64, d_hoard = 2` AND tight `M = 11, K_hub = 10, K_rare = 1,
+  d_hoard = 5` (in `K_hub + K_rare ≤ M < K_hub * d_hoard`): round-robin pass `1` stores all `K_hub`
+  distinct hubs while duplicate passes starve `16` rares (`rareRecallRate = 2/3`,
+  `totalPatternRecallRate = 3/4`) at `M = 64` and `1` rare (`totalPatternRecallRate = 10/11`) at
+  `M = 11`, whereas aligned familiarity (`d = 1`) uses `K_hub` registers and starves `0` rares. -/
 example :
     let x : Fin 2 → ℝ := ![1, 0]
     let u : Fin 2 → ℝ := ![0, 1]
     let k_rep := sphereArc x u (Real.pi / 6)
     let x_jit := sphereArc x u (-(Real.pi / 6))
-    let P_dom : Matrix (Fin 2) (Fin 2) ℝ := ![![1, 0], ![0, 0]]
-    let G := twoSubspaceBath 7 1 P_dom
-    let q : Fin 2 → ℝ := ![3 / 5, 4 / 5]
-    let z_a : Fin 2 → ℝ := ![1, 0]
-    let x_q : ℍ := ⟨1, 0, 0, 0⟩
-    let u_q : ℍ := ⟨0, 1, 0, 0⟩
-    let k_rep_q := quatSphereArc x_q u_q (Real.pi / 6)
     -- (a) Exact trig familiarity-gate crossing at θ_rep = π/6, θ_jit = π/6, h_bar = 3/4
     (dotProduct x_jit k_rep = 1 / 2 ∧
       dotProduct x_jit x = Real.sqrt 3 / 2 ∧
       (3 / 4 : ℝ) ≤ dotProduct x_jit x ∧
       dotProduct x_jit k_rep < (3 / 4 : ℝ)) ∧
-    -- (b) Exact M = 64, K_hub = 16, K_rare = 48, d_hoard = 2 starvation vs symmetric rescue
-    (depleteRegisters 64 16 2 = 32 ∧
+    -- (b) Exact round-robin hoarding starvation vs symmetric rescue (M = 64 & tight M = 11)
+    (depletePasses 64 16 2 = 32 ∧
+      distinctHubsAccommodated 64 16 2 = 16 ∧
+      distinctHubsAccommodated 64 16 1 = 16 ∧
       rareStarved 64 16 2 48 = 16 ∧
       rareStarved 64 16 1 48 = 0 ∧
       rareRecallRate 64 16 2 48 = 2 / 3 ∧
       rareRecallRate 64 16 1 48 = 1 ∧
       totalPatternRecallRate 64 16 2 48 = 3 / 4 ∧
-      totalPatternRecallRate 64 16 1 48 = 1) ∧
-    -- (c) Exact symmetric SPD self-match (1) + dominant suppression (3/11 < 3/5) + loheRHS separation
-    (mahalCos G q q = 1 ∧
-      mahalCos G z_a q = 3 / 11 ∧
-      |mahalCos G z_a q| < |dotProduct z_a q| ∧
-      loheRHS x_q (-x_q) = 0 ∧
-      ‖loheRHS k_rep_q (-x_q)‖ ^ 2 = 1 / 4 ∧
-      loheRHS k_rep_q (-x_q) ≠ 0) := by
+      totalPatternRecallRate 64 16 1 48 = 1 ∧
+      depletePasses 11 10 5 = 0 ∧
+      distinctHubsAccommodated 11 10 5 = 10 ∧
+      rareStarved 11 10 5 1 = 1 ∧
+      totalPatternRecallRate 11 10 5 1 = 10 / 11) := by
   dsimp only
   set x : Fin 2 → ℝ := ![1, 0]
   set u : Fin 2 → ℝ := ![0, 1]
-  set P_dom : Matrix (Fin 2) (Fin 2) ℝ := ![![1, 0], ![0, 0]]
-  set G := twoSubspaceBath 7 1 P_dom
-  set q : Fin 2 → ℝ := ![3 / 5, 4 / 5]
-  set z_a : Fin 2 → ℝ := ![1, 0]
-  set x_q : ℍ := ⟨1, 0, 0, 0⟩
-  set u_q : ℍ := ⟨0, 1, 0, 0⟩
   have hpi_pos : 0 < Real.pi := Real.pi_pos
   have ha := asymmetric_key_repulsion_self_alienation_and_hoarding.1 x u (Real.pi / 6) (Real.pi / 6)
     (by simp [x, dotProduct, Fin.sum_univ_two])
@@ -2066,26 +2123,74 @@ example :
   have hb1 := asymmetric_key_repulsion_self_alienation_and_hoarding.2.1.1 64 16 2 48
   have hb2 := asymmetric_key_repulsion_self_alienation_and_hoarding.2.1.2 64 16 48 2
     (by omega) (by omega) (by omega) (by omega)
-  have hpart_b :
-      depleteRegisters 64 16 2 = 32 ∧
-      rareStarved 64 16 2 48 = 16 ∧
-      rareStarved 64 16 1 48 = 0 ∧
-      rareRecallRate 64 16 2 48 = 2 / 3 ∧
-      rareRecallRate 64 16 1 48 = 1 ∧
-      totalPatternRecallRate 64 16 2 48 = 3 / 4 ∧
-      totalPatternRecallRate 64 16 1 48 = 1 := by
-    rcases hb2 with ⟨_, hst2_eq, _, _, _, _, hst1, hrr1, htr1, _, _, hrr_diff, htr_diff⟩
-    have hdep : depleteRegisters 64 16 2 = 32 := by rw [hb1.1]; norm_num
-    have hst2 : rareStarved 64 16 2 48 = 16 := by rw [hst2_eq]; norm_num
-    have hrr2 : rareRecallRate 64 16 2 48 = 2 / 3 := by
-      rw [hrr1, hst2] at hrr_diff
-      norm_num at hrr_diff
-      linarith
-    have htr2 : totalPatternRecallRate 64 16 2 48 = 3 / 4 := by
-      rw [htr1, hst2] at htr_diff
-      norm_num at htr_diff
-      linarith
-    exact ⟨hdep, hst2, hst1, hrr2, hrr1, htr2, htr1⟩
+  have hb1_11 := asymmetric_key_repulsion_self_alienation_and_hoarding.2.1.1 11 10 5 1
+  have hb2_11 := asymmetric_key_repulsion_self_alienation_and_hoarding.2.1.2 11 10 1 5
+    (by omega) (by omega) (by omega) (by omega)
+  rcases hb2 with ⟨_, hdist2, hst2_eq, _, _, _, hdist1, _, hst1, hrr1, htr1, _, _, hrr_diff, htr_diff⟩
+  rcases hb2_11 with ⟨_, hdist11, hst11_eq, _, _, _, _, _, _, _, htr11_1, _, _, _, htr11_diff⟩
+  have hdep : depletePasses 64 16 2 = 32 := by rw [hb1.1]; norm_num
+  have hst2 : rareStarved 64 16 2 48 = 16 := by rw [hst2_eq]; norm_num
+  have hrr2 : rareRecallRate 64 16 2 48 = 2 / 3 := by
+    rw [hrr1, hst2] at hrr_diff
+    norm_num at hrr_diff
+    linarith
+  have htr2 : totalPatternRecallRate 64 16 2 48 = 3 / 4 := by
+    rw [htr1, hst2] at htr_diff
+    norm_num at htr_diff
+    linarith
+  have hdep11 : depletePasses 11 10 5 = 0 := by rw [hb1_11.1]; norm_num
+  have hst11 : rareStarved 11 10 5 1 = 1 := by rw [hst11_eq]; norm_num
+  have htr11 : totalPatternRecallRate 11 10 5 1 = 10 / 11 := by
+    rw [htr11_1, hst11] at htr11_diff
+    norm_num at htr11_diff
+    linarith
+  exact ⟨hpart_a, ⟨hdep, hdist2, hdist1, hst2, hst1, hrr2, hrr1, htr2, htr1,
+    hdep11, hdist11, hst11, htr11⟩⟩
+
+/-- **Concrete Non-Vacuity Witness 1B (`d431` Shared Symmetric SPD `G⁻¹`-Sphere Jitter Rescue,
+Dominant Confounder Suppression & `S³ ⊂ ℍ` `Foundation.Rung0.loheRHS` Torque — Theorem 1 Parts
+(c1), (c2), (c4)):**
+- Part `(c1)` `mahalNorm G = 1` chordal jitter-familiarity & `MotherPrimitive` `mahalBondEnergy`
+  rescue on `G = twoSubspaceBath 7 1 P_dom` with `x_g = ![0, 1]`, `x_g_jit = ![(3/5)*√7, 4/5]`:
+  exact `mahalNormSq G (x_g_jit - x_g) = 2/5 ≤ 2*(1 - 3/4)`, certifying
+  `(3/4) ≤ mahalCos G x_g_jit x_g = 4/5` and
+  `mahalBondEnergy G x_g_jit x_g - mahalBondEnergy G x_g x_g = 1/5`;
+- Part `(c2)` two-subspace SPD pullback on `G = twoSubspaceBath 7 1 P_dom`, `q = ![3/5, 4/5]`,
+  `z_a = ![1, 0]`: exact `mahalCos G q q = 1` vs. suppressed dominant confounder
+  `mahalCos G z_a q = 3/11 < 3/5`;
+- Part `(c4)` concrete `S³ ⊂ ℍ` Lohe witness at `θ_rep = π/6`: `loheRHS x_q (-x_q) = 0` vs.
+  `‖loheRHS k_rep_q (-x_q)‖^2 = 1/4 > 0` (`loheRHS k_rep_q (-x_q) ≠ 0`). -/
+example :
+    let P_dom : Matrix (Fin 2) (Fin 2) ℝ := ![![1, 0], ![0, 0]]
+    let G := twoSubspaceBath 7 1 P_dom
+    let x_g : Fin 2 → ℝ := ![0, 1]
+    let x_g_jit : Fin 2 → ℝ := ![(3 / 5) * Real.sqrt 7, 4 / 5]
+    let q : Fin 2 → ℝ := ![3 / 5, 4 / 5]
+    let z_a : Fin 2 → ℝ := ![1, 0]
+    let x_q : ℍ := ⟨1, 0, 0, 0⟩
+    let u_q : ℍ := ⟨0, 1, 0, 0⟩
+    let k_rep_q := quatSphereArc x_q u_q (Real.pi / 6)
+    mahalNorm G x_g = 1 ∧
+    mahalNorm G x_g_jit = 1 ∧
+    mahalNormSq G (x_g_jit - x_g) = 2 / 5 ∧
+    (3 / 4 : ℝ) ≤ mahalCos G x_g_jit x_g ∧
+    mahalBondEnergy G x_g_jit x_g - mahalBondEnergy G x_g x_g = 1 / 5 ∧
+    mahalCos G q q = 1 ∧
+    mahalCos G z_a q = 3 / 11 ∧
+    |mahalCos G z_a q| < |dotProduct z_a q| ∧
+    loheRHS x_q (-x_q) = 0 ∧
+    ‖loheRHS k_rep_q (-x_q)‖ ^ 2 = 1 / 4 ∧
+    loheRHS k_rep_q (-x_q) ≠ 0 := by
+  dsimp only
+  set P_dom : Matrix (Fin 2) (Fin 2) ℝ := ![![1, 0], ![0, 0]]
+  set G := twoSubspaceBath 7 1 P_dom
+  set x_g : Fin 2 → ℝ := ![0, 1]
+  set x_g_jit : Fin 2 → ℝ := ![(3 / 5) * Real.sqrt 7, 4 / 5]
+  set q : Fin 2 → ℝ := ![3 / 5, 4 / 5]
+  set z_a : Fin 2 → ℝ := ![1, 0]
+  set x_q : ℍ := ⟨1, 0, 0, 0⟩
+  set u_q : ℍ := ⟨0, 1, 0, 0⟩
+  have hpi_pos : 0 < Real.pi := Real.pi_pos
   have hP : IsOrthProj P_dom := by
     refine ⟨?_, ?_⟩
     · ext i j; fin_cases i <;> fin_cases j <;> simp [P_dom]
@@ -2105,6 +2210,40 @@ example :
   have hza_q : dotProduct z_a q = 3 / 5 := by simp [z_a, q, dotProduct, Fin.sum_univ_two]
   have hc2 := (asymmetric_key_repulsion_self_alienation_and_hoarding.2.2.2.1 P_dom hP q
     hq_unit hq_dom_ne hq_sub_ne).1 7 (by norm_num)
+  have hGpd : G.PosDef := hc2.2.1
+  have hGinv : G⁻¹ = twoSubspaceBath (1 / 7) 1 P_dom := by
+    simpa [G] using
+      (asymmetric_whitening_metric_collapse_and_symmetric_rescue.1.2.2 hP (lam_dom := 7) (lam_sub := 1)
+        (by norm_num) one_pos).2.1
+  have hGinv_mat : G⁻¹ = ![![1 / 7, 0], ![0, 1]] := by
+    rw [hGinv]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [twoSubspaceBath, P_dom]
+  have hxg_sq : mahalNormSq G x_g = 1 := by
+    unfold mahalNormSq mahalInner
+    rw [hGinv_mat]
+    simp [x_g, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  have hxg_norm : mahalNorm G x_g = 1 := by
+    unfold mahalNorm; rw [hxg_sq, Real.sqrt_one]
+  have hxgj_sq : mahalNormSq G x_g_jit = 1 := by
+    unfold mahalNormSq mahalInner
+    rw [hGinv_mat]
+    simp [x_g_jit, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    have h7 : Real.sqrt 7 * Real.sqrt 7 = 7 := Real.mul_self_sqrt (by norm_num)
+    nlinarith
+  have hxgj_norm : mahalNorm G x_g_jit = 1 := by
+    unfold mahalNorm; rw [hxgj_sq, Real.sqrt_one]
+  have hc1 := (asymmetric_key_repulsion_self_alienation_and_hoarding.2.2.1 G hGpd).2
+    x_g x_g_jit hxg_norm hxgj_norm
+  have hxg_cos : mahalCos G x_g_jit x_g = 4 / 5 := by
+    unfold mahalCos mahalInner
+    rw [hxg_norm, hxgj_norm, mul_one, div_one, hGinv_mat]
+    simp [x_g, x_g_jit, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  have hxg_chord : mahalNormSq G (x_g_jit - x_g) = 2 / 5 := by
+    rw [hc1.1, hxg_cos]; norm_num
+  have hxg_gate : (3 / 4 : ℝ) ≤ mahalCos G x_g_jit x_g :=
+    (hc1.2.2.2.2.2 (3 / 4)).mpr (by rw [hxg_chord]; norm_num)
+  have hxg_bond : mahalBondEnergy G x_g_jit x_g - mahalBondEnergy G x_g x_g = 1 / 5 := by
+    rw [hc1.2.2.2.1, hxg_chord]; norm_num
   have hc2_za := hc2.2.2.2.2.2.2.2 z_a hza_dom hza_unit
   have ha_val : euclidNorm (P_dom *ᵥ q) = 3 / 5 := by
     rw [hq_dom_eq]; unfold euclidNorm
@@ -2121,7 +2260,8 @@ example :
     rw [hza_q, ha_val, hb_val] at h
     have hrad : (3 / 5 : ℝ) ^ 2 + 7 * (4 / 5 : ℝ) ^ 2 = (11 / 5 : ℝ) ^ 2 := by norm_num
     rw [hrad, Real.sqrt_sq (by norm_num)] at h
-    linarith
+    norm_num at h
+    exact h
   have hxq_norm : ‖x_q‖ = 1 := by rw [norm_eq_sqrt_real_inner, Quaternion.inner_def]; simp [x_q]
   have huq_norm : ‖u_q‖ = 1 := by rw [norm_eq_sqrt_real_inner, Quaternion.inner_def]; simp [u_q]
   have hxu_q : inner ℝ x_q u_q = 0 := by rw [Quaternion.inner_def]; simp [x_q, u_q]
@@ -2130,25 +2270,27 @@ example :
   have hlohe_sq : ‖loheRHS (quatSphereArc x_q u_q (Real.pi / 6)) (-x_q)‖ ^ 2 = 1 / 4 := by
     rw [hc4.2.2.2.1, Real.sin_pi_div_six]; norm_num
   have hlohe_nz := (hc4.2.2.2.2.2.2 (by linarith) (by linarith)).2
-  exact ⟨hpart_a, hpart_b,
-    ⟨hc2.2.2.2.2.2.1, hmahal_za, (hc2_za.2.2 (by norm_num)).2 (by rw [hza_q]; norm_num),
-      hc4.2.2.1, hlohe_sq, hlohe_nz⟩⟩
+  exact ⟨hxg_norm, hxgj_norm, hxg_chord, hxg_gate, hxg_bond,
+    hc2.2.2.2.2.2.1, hmahal_za, (hc2_za.2.2 (by norm_num)).2 (by rw [hza_q]; norm_num),
+    hc4.2.2.1, hlohe_sq, hlohe_nz⟩
 
 /-- **Concrete Non-Vacuity Witness 2 (`d432 Probe B` `M = 12, N_tgt = 4, L = 128` Overwrite Wall
-vs. `I_outer ⊕ Q_in` Exact Retention, Filler Transparency, Non-Abelian `SO(3)`/`SU(2)` Inner Slots
-& Active `Foundation.Rung0.loheRHS` Inner Fiber Flow):**
+vs. `I_outer ⊕ Q_in` Exact Retention, Non-Trivial Inner Motion, Filler Transparency, Non-Abelian
+`SO(3)`/`SU(2)` Inner Slots & Active `Foundation.Rung0.loheRHS` Inner Fiber Flow):**
 Instantiates Theorem 2 with:
 - Unfactored FIFO bank (`M = 12`, `targets = [0, 1, 2, 3]`, `distractors = List.range' 4 128`):
   stores `4/4` initially, suffers partial eviction (`2/4`, loss `2`) at `L = 10`, and collapses to
   exact `0/4` targets at `L = 128`;
 - Single-slot contractive EMA (`lam = 1/2`, `s₀ = ![1, 0]`, `d _ = ![0, 1]`): decays exponentially
   to `(1/2) ^ 128 < 1 / 1000` at `L = 128`;
-- Subspace-factored `I_outer ⊕ Q_in` (`d_out = 2`, `d_in = 4`, `h_out = ![3, 7]`): retains exact
-  `outerProj = ![3, 7]` (`0` outer drift, `outerProbeEnergy = -58`) after `L = 128` alternating
-  non-commuting `SU(2)` rotations, satisfies exact filler transparency (`commitBlockOp 1 *ᵥ z = z`),
-  lifts non-commuting `SO(3)` and `SU(2)` inner rotations, AND drives the exact continuous-time
-  `0_outer ⊕ loheRHS` joint ODE with active non-vanishing `loheRHS ≠ 0` on the inner `S³ ⊂ ℍ`
-  fiber (`p₀ = ![1/4, 1/4, 1/4, 1/4]`, `s = ![1, 0, 0, 0]`). -/
+- Subspace-factored `I_outer ⊕ Q_in` (`d_out = 2`, `d_in = 4`, `h_out = ![3, 7]`): over `L = 128`
+  orthogonal steps (`127` alternating non-commuting `SU(2)` rotations `qI, qJ` + `1` transparent
+  filler step `1` at `t = 127`), retains exact `outerProj = ![3, 7]` (`0` outer drift,
+  `outerProbeEnergy = -58`) while landing at a **non-identity inner state**
+  `innerQuat = -qJUnit ≠ 1` (`innerProj ≠ innerProj z₀`), satisfies exact filler transparency
+  (`commitBlockOp 1 *ᵥ z = z`), lifts non-commuting `SO(3)` and `SU(2)` inner rotations, AND drives
+  the exact continuous-time `0_outer ⊕ loheRHS` joint ODE with active non-vanishing `loheRHS ≠ 0`
+  on the inner `S³ ⊂ ℍ` fiber (`p₀ = ![1/4, 1/4, 1/4, 1/4]`, `s = ![1, 0, 0, 0]`). -/
 example :
     let targets : List ℕ := [0, 1, 2, 3]
     let dist10 : List ℕ := List.range' 4 10
@@ -2157,7 +2299,8 @@ example :
     let d_ema : ℕ → Fin 2 → ℝ := fun _ => ![0, 1]
     let h_out : Fin 2 → ℝ := ![3, 7]
     let Qs : ℕ → Matrix (Fin 4) (Fin 4) ℝ := fun t =>
-      if t % 2 = 0 then quatLeftMat SpineSU2.qI else quatLeftMat qJUnit
+      if t = 127 then 1
+      else if t % 2 = 0 then quatLeftMat SpineSU2.qI else quatLeftMat qJUnit
     let z₀ : Fin (2 + 4) → ℝ := concatVec h_out (quatVec (1 : ℍ))
     let p₀ : Fin 4 → ℝ := ![1 / 4, 1 / 4, 1 / 4, 1 / 4]
     let s_drv : Fin 4 → ℝ := ![1, 0, 0, 0]
@@ -2168,9 +2311,11 @@ example :
       survivingTargets targets (fifoWriteAll 12 [] (targets ++ dist128)) = 0 ∧
       dotProduct (emaSingleSlot (1 / 2) s₀ d_ema 128) s₀ = (1 / 2 : ℝ) ^ 128 ∧
       dotProduct (emaSingleSlot (1 / 2) s₀ d_ema 128) s₀ < 1 / 1000) ∧
-    -- (b) I_outer ⊕ Q_in exact 0-drift retention at L = 128, filler transparency, non-Abelian SO(3)/SU(2), & loheRHS ODE
+    -- (b) I_outer ⊕ Q_in exact 0-drift retention + non-identity inner state at L = 128, filler transparency, non-Abelian SO(3)/SU(2), & loheRHS ODE
     (outerProj (iterBlockOp (d_out := 2) Qs 128 z₀) = h_out ∧
       euclidNorm (outerProj (iterBlockOp (d_out := 2) Qs 128 z₀) - outerProj z₀) = 0 ∧
+      innerQuat (iterBlockOp (d_out := 2) Qs 128 z₀) = -qJUnit ∧
+      innerProj (iterBlockOp (d_out := 2) Qs 128 z₀) ≠ innerProj z₀ ∧
       outerProbeEnergy h_out (iterBlockOp (d_out := 2) Qs 128 z₀) = -(58 : ℝ) ∧
       commitBlockOp (d_out := 2) (1 : Matrix (Fin 4) (Fin 4) ℝ) *ᵥ z₀ = z₀ ∧
       commitBlockOp (d_out := 2) (gaugeRot01 3) * commitBlockOp (d_out := 2) (gaugeRot12 3)
@@ -2189,7 +2334,8 @@ example :
   set d_ema : ℕ → Fin 2 → ℝ := fun _ => ![0, 1]
   set h_out : Fin 2 → ℝ := ![3, 7]
   set Qs : ℕ → Matrix (Fin 4) (Fin 4) ℝ := fun t =>
-    if t % 2 = 0 then quatLeftMat SpineSU2.qI else quatLeftMat qJUnit
+    if t = 127 then 1
+    else if t % 2 = 0 then quatLeftMat SpineSU2.qI else quatLeftMat qJUnit
   set z₀ : Fin (2 + 4) → ℝ := concatVec h_out (quatVec (1 : ℍ))
   set p₀ : Fin 4 → ℝ := ![1 / 4, 1 / 4, 1 / 4, 1 / 4]
   set s_drv : Fin 4 → ℝ := ![1, 0, 0, 0]
@@ -2235,9 +2381,74 @@ example :
     rw [(hb1.2.2.2.2.1 h_out).2, hout_z0]
     simp [h_out, dotProduct, Fin.sum_univ_two]
     norm_num
+  have hchain4 : ∀ m : ℕ, 4 * m ≤ 124 → matChain Qs (4 * m) = quatLeftMat ((-1 : ℍ) ^ m) := by
+    intro m
+    induction m with
+    | zero => intro _; simpa [matChain] using quatLeftMat_one.symm
+    | succ k ih =>
+      intro hk
+      have hk_prev : 4 * k ≤ 124 := by omega
+      have hprev : matChain Qs (4 * k) = quatLeftMat ((-1 : ℍ) ^ k) := ih hk_prev
+      have hstep : 4 * (k + 1) = 4 * k + 1 + 1 + 1 + 1 := by omega
+      rw [hstep, matChain, matChain, matChain, matChain, hprev]
+      have hq0 : Qs (4 * k) = quatLeftMat SpineSU2.qI := by
+        have h1 : 4 * k ≠ 127 := by omega
+        have h2 : (4 * k) % 2 = 0 := by omega
+        simp [Qs, h1, h2]
+      have hq1 : Qs (4 * k + 1) = quatLeftMat qJUnit := by
+        have h1 : 4 * k + 1 ≠ 127 := by omega
+        have h2 : (4 * k + 1) % 2 ≠ 0 := by omega
+        simp [Qs, h1, h2]
+      have hq2 : Qs (4 * k + 1 + 1) = quatLeftMat SpineSU2.qI := by
+        have h1 : 4 * k + 1 + 1 ≠ 127 := by omega
+        have h2 : (4 * k + 1 + 1) % 2 = 0 := by omega
+        simp [Qs, h1, h2]
+      have hq3 : Qs (4 * k + 1 + 1 + 1) = quatLeftMat qJUnit := by
+        have h1 : 4 * k + 1 + 1 + 1 ≠ 127 := by omega
+        have h2 : (4 * k + 1 + 1 + 1) % 2 ≠ 0 := by omega
+        simp [Qs, h1, h2]
+      rw [hq0, hq1, hq2, hq3, ← quatLeftMat_mul, ← quatLeftMat_mul, ← quatLeftMat_mul,
+        ← quatLeftMat_mul]
+      have hcyc : qJUnit * (SpineSU2.qI * (qJUnit * SpineSU2.qI)) = (-1 : ℍ) := by
+        ext <;> simp [SpineSU2.qI, qJUnit]
+      rw [← mul_assoc, ← mul_assoc, ← mul_assoc, show qJUnit * SpineSU2.qI * qJUnit * SpineSU2.qI
+        = qJUnit * (SpineSU2.qI * (qJUnit * SpineSU2.qI)) by simp [mul_assoc], hcyc, pow_succ']
+  have hchain128 : matChain Qs 128 = quatLeftMat (-qJUnit) := by
+    have h124 : matChain Qs 124 = quatLeftMat (-1 : ℍ) := by
+      have h := hchain4 31 (by omega)
+      have hpow : (-1 : ℍ) ^ 31 = (-1 : ℍ) := by
+        rw [show (31 : ℕ) = 2 * 15 + 1 by norm_num, pow_succ, pow_mul]
+        norm_num
+      rwa [hpow] at h
+    change matChain Qs (124 + 1 + 1 + 1 + 1) = quatLeftMat (-qJUnit)
+    rw [matChain, matChain, matChain, matChain, h124]
+    have hq124 : Qs 124 = quatLeftMat SpineSU2.qI := by simp [Qs]
+    have hq125 : Qs 125 = quatLeftMat qJUnit := by simp [Qs]
+    have hq126 : Qs 126 = quatLeftMat SpineSU2.qI := by simp [Qs]
+    have hq127 : Qs 127 = 1 := by simp [Qs]
+    rw [hq124, hq125, hq126, hq127, Matrix.one_mul, ← quatLeftMat_mul, ← quatLeftMat_mul,
+      ← quatLeftMat_mul]
+    have hprod : SpineSU2.qI * (qJUnit * (SpineSU2.qI * (-1 : ℍ))) = -qJUnit := by
+      ext <;> simp [SpineSU2.qI, qJUnit]
+    rw [hprod]
+  have hinner_quat : innerQuat (iterBlockOp (d_out := 2) Qs 128 z₀) = -qJUnit := by
+    unfold innerQuat
+    rw [hb1.2.2.2.1, hchain128]
+    have hin_z0 : innerProj z₀ = quatVec (1 : ℍ) := innerProj_concat_local h_out _
+    rw [hin_z0, quatLeftMat_mulVec_quatVec, mul_one]
+    ext <;> rfl
+  have hinner_ne : innerProj (iterBlockOp (d_out := 2) Qs 128 z₀) ≠ innerProj z₀ := by
+    intro heq
+    have hq_eq : innerQuat (iterBlockOp (d_out := 2) Qs 128 z₀) = innerQuat z₀ := by
+      unfold innerQuat; rw [heq]
+    have hin_z0_q : innerQuat z₀ = (1 : ℍ) := by
+      unfold innerQuat; rw [innerProj_concat_local]; ext <;> rfl
+    rw [hinner_quat, hin_z0_q] at hq_eq
+    have hre := congrArg (fun q : ℍ => q.re) hq_eq
+    simp [qJUnit] at hre
   have hlohe_nz := hb3_ode.2 0 1 (by norm_num [s_drv]) 0
   exact ⟨⟨by simpa [targets] using ha1_128.2.2.1, hsurv10, hsurv128, hema_eq, hema_lt⟩,
-    ⟨by rw [hb1.2.1, hout_z0], hb1.2.2.1, hprobe_val, hb2.1,
+    ⟨by rw [hb1.2.1, hout_z0], hb1.2.2.1, hinner_quat, hinner_ne, hprobe_val, hb2.1,
       hb3_so3.2.2.2.2.2.2.2.1, hb3_su2.2.2.2.2.2.2.1,
       (hb3_ode.1 0).2.1, (hb3_ode.1 0).2.2.2.2.2.2.1, hlohe_nz⟩⟩
 
@@ -2250,13 +2461,13 @@ end NonVacuityWitnesses
 def node_asymmetric_key_repulsion_self_alienation_and_hoarding : NodeMeta :=
   { decl := ``asymmetric_key_repulsion_self_alienation_and_hoarding, rung := 0, kind := .proven,
     root := .rooted,
-    title := "ASYMMETRIC KEY-REPULSION SELF-ALIENATION, FINITE-BUDGET HUB HOARDING & SYMMETRIC SPD METRIC RESCUE (LOHERHS & MOTHERPRIMITIVE ROOTING) - proves: (a) unit-sphere geodesic repulsion by theta_rep > 0 under opposite-arc repeat-query jitter theta_jit >= 0 (theta_rep + theta_jit <= pi) drops cosine from cos(theta_jit) to cos(theta_rep + theta_jit), raises MotherPrimitive familiarityBondEnergy, and crosses every familiarity gate h_bar in (cos(theta_rep + theta_jit), cos(theta_jit)]; (b) sequential finite-budget register depletion depleteRegisters M K_hub d = M - min(M, K_hub*d) yields exact starvation min(K_rare, K_hub*d + K_rare - M), strictly starving rare patterns and lowering rare/total recall whenever K_hub + K_rare <= M < K_hub*d_hoard + K_rare (d_hoard >= 2, K_rare > 0) while aligned familiarity (d = 1) allocates K_hub hub registers with 0 starvation and 100% recall; and (c) shared symmetric SPD pullback W^T W = G^-1 restores exact self-retrieval mahalCos G x x = 1, exact G^-1-sphere jitter familiarity preservation h_bar <= mahalCos G x_jit x iff mahalNormSq G (x_jit - x) <= 2*(1 - h_bar) with MotherPrimitive mahalBondEnergy weld, two-subspace G(kappa) = I + (kappa - 1) P_dom dominant confounder suppression O(1/sqrt(kappa)), and S^3 quaternion Spine rooting loheRHS k (-k) = 0 vs nonzero restoring torque ||loheRHS k (-x)||^2 = 1 - <k,x>^2 > 0 iff |<k,x>| < 1",
+    title := "ASYMMETRIC KEY-REPULSION SELF-ALIENATION, FINITE-BUDGET HUB HOARDING & SYMMETRIC SPD METRIC RESCUE (LOHERHS & MOTHERPRIMITIVE ROOTING) - proves: (a) unit-sphere geodesic repulsion by theta_rep > 0 under opposite-arc repeat-query jitter theta_jit >= 0 (theta_rep + theta_jit <= pi) drops cosine from cos(theta_jit) to cos(theta_rep + theta_jit), raises MotherPrimitive familiarityBondEnergy, and crosses every familiarity gate h_bar in (cos(theta_rep + theta_jit), cos(theta_jit)]; (b) round-robin multi-pass hub allocation depletePasses M K_hub d = M - min(M, K_hub*d) stores distinctHubsAccommodated = min(M, K_hub) distinct hubs on pass 1 (for d >= 1) and yields exact rare starvation min(K_rare, K_hub*d + K_rare - M), strictly starving rare patterns and lowering rare/total recall whenever K_hub + K_rare <= M < K_hub*d_hoard + K_rare (d_hoard >= 2, K_rare > 0) while aligned familiarity (d = 1) allocates K_hub hub registers with 0 starvation and 100% recall; and (c) shared symmetric SPD pullback W^T W = G^-1 restores exact self-retrieval mahalCos G x x = 1, exact G^-1-sphere jitter familiarity preservation h_bar <= mahalCos G x_jit x iff mahalNormSq G (x_jit - x) <= 2*(1 - h_bar) with MotherPrimitive mahalBondEnergy weld, two-subspace G(kappa) = I + (kappa - 1) P_dom dominant confounder suppression O(1/sqrt(kappa)), and S^3 quaternion Spine rooting loheRHS k (-k) = 0 vs nonzero restoring torque ||loheRHS k (-x)||^2 = 1 - <k,x>^2 > 0 iff |<k,x>| < 1",
     paper := "SelfAlienationAndSymmetricHoardingLaw.lean; MetricCompatibilityAndShrinkage.lean; CacheBurstinessPortalAndLoopClosure.lean; BridgeLohe.lean; MotherPrimitive.lean" }
 
 def node_subspace_factored_commit_slot_retention_and_filler_invariance : NodeMeta :=
   { decl := ``subspace_factored_commit_slot_retention_and_filler_invariance, rung := 0, kind := .proven,
     root := .rooted,
-    title := "SUBSPACE-FACTORED COMMIT-SLOT RETENTION, FILLER TRANSPARENCY & CONTINUOUS-TIME LOHE FIBER FLOW (LOHERHS & MOTHERPRIMITIVE ROOTING) - proves: (a) unfactored finite-capacity FIFO bank of capacity M >= 1 storing N_tgt distinct targets followed by L disjoint distractors retains min(N_tgt, M - min(M, L)) targets (exact 0 survival for all L >= M and strict eviction loss L + N_tgt - M > 0 for M - N_tgt < L < M), while contractive single-slot EMA decays exponentially as (1 - lam)^L * ||s_0||^2 -> 0 (< eps * ||s_0||^2 for L > log(1/eps)/lam); and (b) block-diagonal commit operators commitBlockOp Q_in = I_outer (+) Q_in form an orthogonal-preserving monoid with exact 0 outer drift outerProj (iterBlockOp Q L z) = outerProj z and exact MotherPrimitive outerProbeEnergy conservation for all lags L, exact filler transparency (Q_bg = I fixes joint state and cancels across arbitrary interleaved filler blocks), simultaneous non-Abelian SO(d_in) (d_in >= 3) and SU(2) in SO(4) inner expressivity, and exact continuous-time joint ODE d/dtau (h_out (+) q(tau)) = 0_outer (+) loheRHS(q(tau), -diag(s) q(tau)) on Fin(d_out + 4) with non-vanishing inner Lohe velocity whenever s is non-constant",
+    title := "SUBSPACE-FACTORED COMMIT-SLOT RETENTION, FILLER TRANSPARENCY & CONTINUOUS-TIME LOHE FIBER FLOW (LOHERHS & MOTHERPRIMITIVE ROOTING) - proves: (a) unfactored finite-capacity FIFO bank of capacity M >= 1 storing N_tgt distinct targets followed by L disjoint distractors retains min(N_tgt, M - min(M, L)) targets (exact 0 survival for all L >= M and strict eviction loss L + N_tgt - M > 0 for M - N_tgt < L < M), while contractive single-slot EMA under orthogonal distractors decays exponentially as (1 - lam)^L * ||s_0||^2 -> 0 (and for s_0 != 0 strictly decays with horizon L > log(1/eps)/lam forcing < eps * ||s_0||^2); and (b) block-diagonal commit operators commitBlockOp Q_in = I_outer (+) Q_in form an orthogonal-preserving monoid with exact 0 outer drift outerProj (iterBlockOp Q L z) = outerProj z and exact MotherPrimitive outerProbeEnergy conservation for all lags L, exact filler transparency (Q_bg = I fixes joint state and cancels across arbitrary interleaved filler blocks), simultaneous non-Abelian SO(d_in) (d_in >= 3) and SU(2) in SO(4) inner expressivity, and exact continuous-time joint ODE d/dtau (h_out (+) q(tau)) = 0_outer (+) loheRHS(q(tau), -diag(s) q(tau)) on Fin(d_out + 4) with non-vanishing inner Lohe velocity whenever s is non-constant",
     paper := "SelfAlienationAndSymmetricHoardingLaw.lean; ContinuousCurveFiberSymbolicTransport.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; MotherPrimitive.lean; ChiralStrategyAndGaugeComposition.lean" }
 
 end Foundation.Rung0.SelfAlienationAndSymmetricHoardingLaw
