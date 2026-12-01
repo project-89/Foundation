@@ -1,0 +1,406 @@
+{
+  "study_id": "d431_stage_s0_coherence_capital_body",
+  "schema_version": "d431_stage_s0_prereg_v1",
+  "locked_at_utc": "2026-12-01T03:50:43Z",
+  "sys_flags_optimize": 0,
+  "fresh_files_present_at_lock": [],
+  "test_parsed_at_load": false,
+  "libraries": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy_imported": false,
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "dev_seeds": [
+    43101,
+    43102,
+    43103,
+    43104
+  ],
+  "fresh_seeds": [
+    43111,
+    43112,
+    43113,
+    43114,
+    43115,
+    43116,
+    43117,
+    43118,
+    43119,
+    43120,
+    43121,
+    43122,
+    43123,
+    43124,
+    43125,
+    43126,
+    43127,
+    43128,
+    43129,
+    43130
+  ],
+  "n_fresh_seeds": 20,
+  "dp_wilcoxon_unit_check": {
+    "verified": true,
+    "n_nz": 9,
+    "num": 74,
+    "den": 512,
+    "p": 0.14453125
+  },
+  "body_unit_invariants_check": {
+    "passed": true,
+    "extension_slots_clean": true,
+    "max_unit_norm_err": 2.22e-16,
+    "r3_state_max_abs_diff": 0.0,
+    "r3_post_restart_rollout_diff": 0.0,
+    "r3_byte_len": 100240,
+    "maturity_trace_norm_young": 1.0325,
+    "maturity_trace_norm_mature": 17.1168,
+    "maturity_shift_young": 0.19009,
+    "maturity_shift_mature": 0.023748,
+    "pct_single_lit_races": 1.0,
+    "cc_monotone_violations": 0,
+    "bank_pr": 14.6191
+  },
+  "wikitext2_prelock_provenance": {
+    "corpus": "wikitext-2-raw-v1",
+    "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3",
+    "sha256": {
+      "train": "57947bc7b58df4b19662c0609cc30651bc84328dab5fd588860b752072911789",
+      "validation": "8e136ab7130c5fca602eb406ce2557967a974d901b53c4f2992f87b873e0fe5b",
+      "test": "2b8a3efac7b468cbe6432edba5f55c21e435d93873acc6727431f08d5ed328ea"
+    },
+    "min_count": 2,
+    "vocab_size_words": 38429,
+    "vocab_size_total_with_unk": 38430,
+    "n_train_raw_types": 63867,
+    "n_train_hapax_mapped_to_unk": 25438,
+    "test_parsed_at_load": false,
+    "n_articles": {
+      "train": 616,
+      "validation": 60
+    },
+    "n_tokens": {
+      "train": 1965137,
+      "validation": 205308
+    },
+    "in_vocab_coverage": {
+      "train": 0.987056,
+      "validation": 0.959709
+    },
+    "val_chunk_token_counts": [
+      6703,
+      10787,
+      10285,
+      10588,
+      10355,
+      7298,
+      12825,
+      10285,
+      9972,
+      8194,
+      12056,
+      11173,
+      11136,
+      12208,
+      1531,
+      18204,
+      10949,
+      8091,
+      12418,
+      10250
+    ],
+    "test_chunk_token_counts": null
+  },
+  "hyperparams": {
+    "d431_cfg": {
+      "wt2_min_count": 2,
+      "wt2_dim_total": 128,
+      "wt2_cc_steps": 35,
+      "wt2_atlas_seed": 431000,
+      "s01_n_pairs": 96,
+      "s01_n_registers": 192,
+      "s01_train_epochs": 3,
+      "s01_probe_noise_sphere": 0.28,
+      "s01_probe_trials_per_pair": 3,
+      "s01_partition_seed": 431100,
+      "s02_ema_overwrite_alpha": 0.5,
+      "s03_n_hub_concepts": 16,
+      "s03_n_rare_concepts": 48,
+      "s03_n_registers": 96,
+      "s03_hub_repeats": 10,
+      "s03_rare_repeats": 2,
+      "s03_stream_jitter": 0.14,
+      "s03_probe_noise_sphere": 0.45,
+      "s03_probe_trials_per_pair": 4,
+      "s03_static_thresh": 0.62,
+      "s03_partition_seed": 431300,
+      "s04_n_oov_per_seed": 64,
+      "s04_ctx_window": 4,
+      "s04_r_dom": 10,
+      "s04_kappa": 1.8,
+      "s04_n_registers": 128,
+      "s04_partition_seed": 431400,
+      "s05_n_clusters": 8,
+      "s05_concepts_per_cluster": 8,
+      "s05_cluster_spread": 0.45,
+      "s05_n_registers": 128,
+      "s05_train_epochs": 3,
+      "s05_probe_noise_sphere": 0.3,
+      "s05_probe_trials_per_pair": 3,
+      "s06_cache_lam": 0.2,
+      "s06_geom_mix_lam": 0.06,
+      "s06_geom_beta_sem": 4.0,
+      "s06_geom_beta_loc": 6.0,
+      "s06_geom_beta_osc": 1.25,
+      "s06_osc_registers": 64,
+      "s06_osc_steps": 45,
+      "s06_alpha_u": 0.62,
+      "s06_alpha_c": 0.38,
+      "probeb_lags": [
+        16,
+        64,
+        128
+      ],
+      "probeb_trials_per_lag": 16,
+      "probeb_facts_per_episode": 4,
+      "probeb_ema_decay": 0.985,
+      "probeb_body_registers": 32,
+      "probec_depths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "probec_pairs_per_depth": 32
+    },
+    "body_cfg_default": {
+      "dim": 64,
+      "n_registers": 192,
+      "dt": 0.05,
+      "n_steps": 90,
+      "mu_base": -0.35,
+      "g_drive": 8.0,
+      "g_ff": 4.0,
+      "gamma_inh": 4.0,
+      "theta_lit": 0.25,
+      "sigma_noise": 0.008,
+      "init_amp": 0.04,
+      "amp_max": 4.0,
+      "eta_key": 1.0,
+      "eta_val": 1.0,
+      "birth_trace_norm": 0.05,
+      "in_use_norm_thresh": 0.2,
+      "fam_margin_alpha": 0.22,
+      "fam_bar_min": 0.68,
+      "fam_bar_max": 0.94,
+      "spare_recruit_mu": 0.65,
+      "spare_recruit_g": 2.0,
+      "cc_enabled": true,
+      "pr_bar_enabled": true,
+      "cc_p": 0.2,
+      "cc_steps": 6,
+      "cc_step_eta": 0.2,
+      "novelty_race_enabled": true,
+      "static_fam_threshold": -1.0,
+      "ema_overwrite_alpha": 0.0
+    }
+  },
+  "primary_family_holm_m6": {
+    "alpha": 0.05,
+    "all_6_rungs_test": "exact_two_sided_2pow20_dp_wilcoxon_signed_rank_to_holm_m6",
+    "contrasts": [
+      {
+        "name": "S0_1_PhysicalBodyCC_vs_NoLatInh_Top1",
+        "rung": "S0-1",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "S0_2_ContinualJointAB_AfterR3_vs_UnprotectedOverwrite_Top1",
+        "rung": "S0-2",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "S0_3_SkewedHubRecall_CC_vs_UnregulatedNoCC_Top1",
+        "rung": "S0-3",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "S0_4_ProbeA_OscillatorSymMahal_vs_OscillatorUnwhitened_Full38494_MRR",
+        "rung": "S0-4",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "S0_5_ProbeE_DetachedCore_vs_NoLatInh_Top1",
+        "rung": "S0-5",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "S0_6_ProbeD_S0LinearMix_vs_MKN3UnigramCache_Full38430_NLL",
+        "rung": "S0-6",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      }
+    ]
+  },
+  "secondary_family_directional_bh_m12": {
+    "q": 0.05,
+    "directional_rule": "confirmed_directional := (bh_q <= 0.05) AND direction_matched; wrong-direction significant hits flagged separately as SIGNIFICANT_REVERSAL",
+    "contrasts": [
+      {
+        "name": "S1_S01_PhysicalBodyCC_vs_ShuffledNull_Top1",
+        "rung": "S0-1",
+        "direction": "positive"
+      },
+      {
+        "name": "S2_S01_PhysicalBodyCC_NonInferior_ArgmaxOracle_Margin005",
+        "rung": "S0-1",
+        "direction": "positive"
+      },
+      {
+        "name": "S3_S02_SetARetention_AfterR3AndB_vs_UnprotectedOverwrite_Top1",
+        "rung": "S0-2",
+        "direction": "positive"
+      },
+      {
+        "name": "S4_S03_ActiveBankPR_CC_vs_UnregulatedNoCC",
+        "rung": "S0-3",
+        "direction": "positive"
+      },
+      {
+        "name": "S5_S03_SkewedHubRecall_CC_vs_StaticFixedThreshold_Top1",
+        "rung": "S0-3",
+        "direction": "positive"
+      },
+      {
+        "name": "S6_S04_ProbeA_OscillatorSymMahal_vs_FrozenStaticAtlas_MRR",
+        "rung": "S0-4",
+        "direction": "positive"
+      },
+      {
+        "name": "S7_S04_ProbeA_OscillatorSymMahal_vs_NaiveSpawnDirect_MRR",
+        "rung": "S0-4",
+        "direction": "positive"
+      },
+      {
+        "name": "S8_S05_ProbeE_DetachedCore_vs_ShuffledNull_Top1",
+        "rung": "S0-5",
+        "direction": "positive"
+      },
+      {
+        "name": "S9_S06_ProbeD_S0LinearMix_vs_MKN3Cache_Top1",
+        "rung": "S0-6",
+        "direction": "positive"
+      },
+      {
+        "name": "S10_S06_ProbeD_S0LinearMix_vs_MKN3Cache_MRR",
+        "rung": "S0-6",
+        "direction": "positive"
+      },
+      {
+        "name": "S11_S06_ProbeD_S0LinearMix_vs_MKN3Cache_NovelC0InVocContent_NLL",
+        "rung": "S0-6",
+        "direction": "positive"
+      },
+      {
+        "name": "S12_S06_ProbeD_S0LinearMix2Scale_vs_ValTuned2ScaleCache_NLL",
+        "rung": "S0-6",
+        "direction": "positive"
+      }
+    ]
+  },
+  "implementation_sanity_gates": {
+    "classification_note": "Deterministic algebraic, physical-law, and hygiene checks (NOT empirical hypothesis validation!)",
+    "zero_bare_asserts_all_executed_files": 0,
+    "zero_argmax_in_d431_body": 0,
+    "pure_physics_ast_clean_all_executed_files": true,
+    "live_zero_scipy_ml_autograd_pickle": true,
+    "py_vs_pyo_bit_exact": true,
+    "full_vocab_size_ge": 33000,
+    "atlas_coherence_capital_monotone": true,
+    "body_cc_monotone_violations_exact_zero": 0,
+    "r3_byte_kill_restart_max_diff_exact_zero": 0.0,
+    "s01_cross_seed_concept_overlap_exact_zero": 0.0,
+    "s04_cross_seed_oov_overlap_exact_zero": 0.0,
+    "s04_anchor_drift_exact_zero": 0.0,
+    "s04_w_inv_sqrt_identity_err_lt": 1e-11,
+    "s06_max_prob_norm_err_every_batch_lt": 1e-09,
+    "s06_r_flat_orth_err_lt": 1e-12,
+    "probec_abelian_max_commutator_lt": 1e-12
+  },
+  "locked_code_sha256": {
+    "__init__.py": "b55908ca4f3c147fd3210ceb21c46f883529d6d825ac03200094efb064f19388",
+    "d431_data.py": "0cc6af8768e93ff2b833bef6c37d2a59fcb7e1b5821cee8f57699306e13730d9",
+    "d431_body.py": "87f85e7cdeaf6768967b76acfe05576dd602a142336f69c4fc19b5607a2a3731",
+    "d431_probes.py": "baa62de327ab089b983ed845fe8254ab2b629afb0ca05cdd99288faee0e0986f",
+    "check_seed_disjointness.py": "98aef37917231cb1c02d6c32f94c74802c0cb8b98c0609c767e41ce2b72a20ef",
+    "run_d431.py": "8a8bc9874ca9981ac94b9ddab7580734793401be8181934939473f9cba9eef45",
+    "generate_report.py": "6b21dbef4070ed153d090b480ce70ef93316503691f5531a47482e977a92da05"
+  },
+  "locked_external_code_sha256": {
+    "d425_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d425_organ4_procrustes_gauge_npd/d425_data.py",
+      "sha256": "bda1daaec5089ee7caa82a335cae87e0fd58c1f2bf601bfc20b8881baa807246"
+    },
+    "d430_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d430_organ4d_theorem_guided_lm/d430_data.py",
+      "sha256": "63511f086230ab041a5643ad15307021d93bfe3833515e1ce44243edd1c8ad50"
+    },
+    "platonic_zero_nn/causal_nematic.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/platonic-manifolds/zero_nn/causal_nematic.py",
+      "sha256": "e5225c40fe78517ddc130e758d5209758d430361e3585c3534ed3703cdbbdc74"
+    },
+    "platonic_zero_nn/nematic_lohe.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/platonic-manifolds/zero_nn/nematic_lohe.py",
+      "sha256": "db7ff75e93f7dda13a0dedc8ea756f2c55fcca975e337def8f721bab9595762c"
+    }
+  },
+  "locked_frozen_datasets_sha256": {
+    "wikidata_v4/v4_fresh_value_labels.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/v4_fresh_value_labels.json",
+      "sha256": "038a14c0ef8fab190ea367d3c28ebab8ebbd898e33680d387bb22c726303ace6"
+    },
+    "wikidata_v4/v4_fresh_wikidata_raw.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/v4_fresh_wikidata_raw.json",
+      "sha256": "a8a35621b41968cd3e9b9eb5ad4bf4478e53c3c693ac4a94f997e530e44e618f"
+    },
+    "wikidata_v4/v4_unified_dataset.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/v4_unified_dataset.json",
+      "sha256": "409ad1223c8b87cb2b2fc7be76f15f8ad1d74f48f9d7ed1a3c038eebcf43da9e"
+    },
+    "wikidata_v4/wikidata_raw.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/wikidata_raw.json",
+      "sha256": "33647f42fe53fbafce05d6de15b7273d89803251bda321843d9776d7ff938e74"
+    },
+    "wikidata_v4/wikidata_value_labels.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/wikidata_value_labels.json",
+      "sha256": "2eaad26903603808a66a3526ba88f86e84b98d41968a901d024582f80aefde6c"
+    },
+    "wikidata_v4/zero_nn_manifolds_v4_frozen.npz": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/zero_nn_manifolds_v4_frozen.npz",
+      "sha256": "ee0a543f4fea76aeec8d16d0573b1a68790dddb79d41ea12e0e24a0e19eb8030"
+    },
+    "wikitext2/wikitext-test.arrow": {
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-test.arrow",
+      "sha256": "2b8a3efac7b468cbe6432edba5f55c21e435d93873acc6727431f08d5ed328ea"
+    },
+    "wikitext2/wikitext-train.arrow": {
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-train.arrow",
+      "sha256": "57947bc7b58df4b19662c0609cc30651bc84328dab5fd588860b752072911789"
+    },
+    "wikitext2/wikitext-validation.arrow": {
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-validation.arrow",
+      "sha256": "8e136ab7130c5fca602eb406ce2557967a974d901b53c4f2992f87b873e0fe5b"
+    }
+  },
+  "locked_dev_artifacts_sha256": {
+    "artifacts/results_dev.json": "62f73a932c05df021c39fa46521088be82e5acc5f66756f167391fe4c0d56267",
+    "artifacts/seed_disjointness.json": "3a28e3458cc71b13fdd16e999dbd228657d26d5925c662b511017be5df95452f",
+    "artifacts/py_pyo_parity_dev.json": "a913b2f9db51915094341014b60fc249d91bb37aa9261cccab74852659927f0f"
+  }
+}
