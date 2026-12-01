@@ -1,6 +1,6 @@
 # The Ledger: What the Physics Does, and What Is Still Computed
 
-*Last updated: 2026-11-30 (through `DESIGN 11.404` / unified `2,579`-node Foundation `main`).*
+*Last updated: 2026-11-30 (through `DESIGN 11.406` / unified `2,583`-node Foundation `main`).*
 
 The program's rule for this organism: the computer running it should handle
 only input and output, keep a clock (or let a pacemaker oscillate), and send a
