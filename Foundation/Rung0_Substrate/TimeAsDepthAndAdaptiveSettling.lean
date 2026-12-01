@@ -1,23 +1,33 @@
 /-
-Rung 0 (substrate) — TIME AS DEPTH: AUTONOMOUS LYAPUNOV CEILING VS. CLOCK-SWITCHED
-MULTI-BAND `C0 <-> C2` EXPRESSIVITY, AND ITERATIVE FOLDCORE OSCILLATOR SETTLING TIME
-(Wave 16-A formalization of `LM-ARCH-V3` Global Invariant #1 — `BODY` reciprocal energy vs.
-`WIRE` directional overlay — and Global Invariant #5 — persistent thought naming its drive,
-energy source, and stopping law; rooted onto `MotherPrimitive`, `Kuramoto`, `Ascent`,
-`BridgeLohe`, `SpineSU2`, `NormalizedResidualRetraction`, `LoheContinuousDepthLimit`,
-`Capital`, `CertifiedCoherenceGrowth`, `CoherenceCapitalPlatonicLohe`,
-`ChiralStrategyAndGaugeComposition`, `FoldCoreGaugeCapitalBridge`, and
-`ContinuousCurveFiberSymbolicTransport`).
+Rung 0 (substrate) — STRICT-LYAPUNOV DISSIPATIVE CEILING VS. ISOMETRIC-TRANSPORT ESCAPE &
+MULTI-TICK COMPOSITIONAL DEPTH, AND ITERATIVE FOLDCORE OSCILLATOR SETTLING TIME WITH
+CONTINUOUS-TIME LOHE ODE ROOTING
+(Wave 16-A formalization motivated by `LM-ARCH-V3` Global Invariants #1 and #5).
 
-WHAT THIS MODULE PROVES (2 kernel-checked `NodeMeta` theorems; both `.rooted`; zero `sorry`,
-zero custom axioms):
+UPSTREAM SPINE ROOTS VS. SUPPORTING SCAFFOLDS (honest inventory):
+- **Genuine upstream Spine-rooted objects reached by theorem types (`Tools/GenViews.lean`):**
+  - Theorem 1 (`autonomous_vs_multiband_depth_expressivity`):
+    `Kuramoto.kuramotoEnergy`, `Kuramoto.kuramotoGrad` (plus global flow
+    `KuramotoFlowGlobal.kuramotoSol` instantiated in Witness 1), and `BridgeLohe.loheRHS`.
+  - Theorem 2 (`iterative_foldcore_oscillator_settling_time`):
+    `BridgeLohe.loheRHS` (via exact stroboscopic sampling of the continuous-time sphere gradient
+    flow and exact `m = 4` `S³ ⊂ ℍ` independent Lohe ODE
+    `HasDerivAt (oscContQuat p₀ s) (loheRHS (oscContQuat p₀ s τ) (-diagQuat s (oscContQuat p₀ s τ))) τ`).
+- **Upstream `.mathematics` / `.unrooted` geometric & structural scaffolds consumed:**
+  `MotherPrimitive.motherEnergy` (flat-ambient bilinear `procrustesBondCoupling` polarization and
+  `u1MatrixState` bridge), `Ascent.gradientFlow_hasDerivAt`, `NormalizedResidualRetraction.sphereRetraction`,
+  `LoheContinuousDepthLimit`, `CoherenceCapitalPlatonicLohe.energyReserveCapital`,
+  `CertifiedCoherenceGrowth`, `ChiralStrategyAndGaugeComposition`, `FoldCoreGaugeCapitalBridge`,
+  and `ContinuousCurveFiberSymbolicTransport`.
 
-1. **Autonomous Lyapunov Ceiling vs. Multi-Band `C0 <-> C2` Depth Expressivity
-   (`autonomous_vs_multiband_depth_expressivity`, `.rooted` via `MotherPrimitive.motherEnergy`,
-   `Kuramoto.kuramotoEnergy` / `kuramotoGrad`, `loheRHS`,
-   `NormalizedResidualRetraction.sphereRetraction`, and `LoheContinuousDepthLimit`):**
+WHAT THIS MODULE PROVES (2 kernel-checked `NodeMeta` theorems; both `.rooted` onto genuine
+non-`Coupling` Spine objects; zero `sorry`, zero custom axioms):
+
+1. **Strict-Lyapunov Dissipative Ceiling vs. Non-Dissipative Isometric-Transport Escape &
+   Multi-Tick Compositional Depth (`autonomous_vs_multiband_depth_expressivity`, `.rooted` via
+   `Kuramoto.kuramotoEnergy`, `Kuramoto.kuramotoGrad`, and `BridgeLohe.loheRHS`):**
    - **(a1) Discrete autonomous strict-Lyapunov ceiling (`IsStrictLyapunovOn S E step`):**
-     For every discrete autonomous system on `S` that preserves `S` and strictly decreases `E`
+     For every discrete autonomous map on `S` that preserves `S` and strictly decreases `E`
      whenever `step x ≠ x`:
      - monotone energy descent `E (x_{t₂}) ≤ E (x_{t₁})` (`t₁ ≤ t₂`) and strict drop
        `E (x_T) < E (x₀)` whenever any step in `[0, T]` moves;
@@ -25,96 +35,114 @@ zero custom axioms):
        (and `t₁ < t₂ → x_{t₂} = x_{t₁} → ∀ t ≥ t₁, x_t = x_{t₁}`), excluding every `A → B → A`
        (`A ≠ B`) and every nontrivial periodic orbit across ALL energies `E`;
      - **strict no-barrier-crossing:** `E x₀ < E_barrier → ∀ t, E (x_t) < E_barrier`;
-     - **single-basin attractor lock:** every invariant sublevel basin `B ⊆ {x ∈ S | E x < E_barrier}`
-       with a unique fixed point `x_star ∈ B` traps all trajectories starting in `B` forever,
-       keeps `E (x_t) < E_barrier` for all `t`, preserves `x_star` stationary inside `B`,
-       forbids entry into any disjoint target stage `B_target`, restricts every return to `x_star`,
-       and strictly lowers `E` at every step away from `x_star`.
-   - **(a2) Continuous autonomous gradient-flow ceiling & `MotherPrimitive` U(1)/Kuramoto weld:**
+     - **single-basin attractor lock (given assumed basin invariance):** assuming a forward-invariant
+       sublevel basin `B ⊆ {x ∈ S | E x < E_barrier}` with a unique fixed point `x_star ∈ B`,
+       trajectories in `B` remain in `B` below `E_barrier` and outside any disjoint target
+       `B_target`, keep `x_star` stationary, can only return at `x_star`, and strictly lower `E`
+       at every step away from `x_star` (with forward invariance *derived* in concrete `(a3)`).
+   - **(a2) Continuous autonomous gradient-flow ceiling & `Kuramoto` / `MotherPrimitive` U(1) weld:**
      For every continuous gradient flow `φ̇ = -∇H` (`HasGradientAt H (g t) (φ t)`,
      `HasDerivAt φ (-g t) t`), via `Ascent.gradientFlow_hasDerivAt`:
      - `HasDerivAt (H ∘ φ) (-‖g t‖ ^ 2) t`, antitone `H ∘ φ`, strict no-barrier-crossing
        (`H (φ 0) < E_barrier → ∀ t ≥ 0, H (φ t) < E_barrier`), and strict continuous no-return
        (`φ t₂ = φ t₁ → ∀ s ∈ [t₁, t₂], φ s = φ t₁`), excluding every continuous `A → B → A` (`A ≠ B`);
-     - Instantiated directly on `MotherPrimitive.motherEnergy` with `K : Coupling (Fin n)` and
-       reciprocal untwisted U(1) connection `u1UntwistedConn` via `motherEnergy_u1_eq_kuramoto`
-       and `kuramoto_hasGradientAt` (including barrier non-crossing and no `A → B → A` cycle).
-   - **(a3) Discrete `MotherPrimitive` / `sphereRetraction` / `loheRHS` double-well lock:**
-     On any real Hilbert space `E`, unit axis `u` (`‖u‖ = 1`), and step size `0 < h ≤ 2`, the
-     reciprocal nematic energy `nematicEnergy u x = -(1/2) * ⟪u, x⟫^2` and tangent retraction-Euler
-     step `bodyRetractionStep u h x = normalizedResidualUpdate h (nematicBodyField u) x = sphereRetraction x (h • nematicBodyField u x)`
-     satisfy:
-     - exact tangency, unit-sphere preservation (`norm_normalizedResidualUpdate_of_tangent`), exact
-       one-step inner-product and energy-drop identities, and
-       `IsStrictLyapunovOn (unitSphereSet E) (nematicEnergy u) (bodyRetractionStep u h)`;
-     - disjoint invariant antipodal sublevel basins `posBasin u` and `negBasin u` inside
-       `sublevelSet (unitSphereSet E) (nematicEnergy u) 0`, separated by the equatorial energy
-       barrier `nematicEnergy u x = 0`, with unique fixed points `+u` in `posBasin u` and `-u` in
-       `negBasin u` (so every autonomous `bodyRetractionStep u h` trajectory from `posBasin u` is
-       trapped forever and cannot reach `negBasin u`);
-     - dual Spine rooting: exact `MotherPrimitive.motherEnergy` bilinear polarization on
-       `EuclideanSpace ℝ (Fin D)` via `procrustesBondCoupling : Coupling (Fin 2)`, AND on
-       `ℍ ≅ S³ ≅ SU(2)` exact ambient `HasGradientAt`, unique `IsConstrainedGradientFor`, and
-       exact identity `-t = loheRHS q (-(⟪u, q⟫) • u) = nematicBodyField u q`.
-   - **(b1) Strict escape via explicit clock-switched `C0 ↔ C2` barrier crossing & stage switching:**
-     Both in `SO(D)` (`2 ≤ D`, with kernel-certified `IsOrthogonal R ∧ R.det = 1`) and in
-     `SU(2) ≅ S³` (`ℍ`, `quatLeftIsom g` with `‖g‖ = 1`), from the SAME non-stationary initial
-     state `x₀ ∈ posBasin u` (`⟪u, x₀⟫ = 3/5`, `E = -9/50`) where every autonomous
-     `bodyRetractionStep u h` trajectory is trapped forever in `posBasin u`, an explicitly bound
-     3-tick clock-switched schedule (`Fs = fun _ => nematicBodyField u`, `C2` rotations at ticks
-     `0, 1`, pure `C0` `bodyRetractionStep u h` at tick `2`) crosses directly onto the barrier
-     (`E = 0`), injects into the forbidden opposite basin `negBasin u` (`E = -8/25`), and then
-     settles strictly deeper inside `negBasin u` (`E(x₃) < E(x₂) < 0`).
-   - **(b2) Strict escape via explicit alternating `C0 ↔ C2` periodic orbits (`A → B → A`) & active 3-band modulation:**
+     - Instantiated directly on `kuramotoEnergy` / `kuramotoGrad` (matched to
+       `MotherPrimitive.motherEnergy` on `u1UntwistedConn` via `motherEnergy_u1_eq_kuramoto` and
+       `kuramoto_hasGradientAt`), and witnessed on a real global `KuramotoFlowGlobal.kuramotoSol`
+       trajectory from `![0, π/2]` where `kuramotoGrad ≠ 0`.
+   - **(a3) Discrete `sphereRetraction` / `loheRHS` double-well lock, exact identities & `h ≤ 2` sharpness:**
+     On any real Hilbert space `E` and unit axis `u` (`‖u‖ = 1`), for the reciprocal nematic energy
+     `nematicEnergy u x = -(1/2) * ⟪u, x⟫^2` and tangent retraction-Euler step
+     `bodyRetractionStep u h x = normalizedResidualUpdate h (nematicBodyField u) x = sphereRetraction x (h • nematicBodyField u x)`:
+     - **exact tangency, unit-sphere preservation, and exact one-step inner-product & energy-drop
+       identities** exposed directly in the theorem statement for all `h : ℝ` and `‖x‖ = 1`;
+     - for `0 < h ≤ 2`, certifies `IsStrictLyapunovOn (unitSphereSet E) (nematicEnergy u) (bodyRetractionStep u h)`,
+       and **derives** forward-invariance, sublevel inclusion `< 0`, disjointness, and unique fixed
+       points `±u` for the antipodal basins `posBasin u` and `negBasin u` separated by the equator
+       `E = 0` (trapping every autonomous `bodyRetractionStep u h` trajectory from `posBasin u` forever);
+     - **exact `h ≤ 2` sharpness:** for EVERY `h > 2`, explicitly constructs `x ∈ unitSphereSet ℍ`
+       such that `nematicEnergy (1 : ℍ) x < nematicEnergy (1 : ℍ) (bodyRetractionStep (1 : ℍ) h x)`
+       (so `¬ IsStrictLyapunovOn (unitSphereSet ℍ) (nematicEnergy (1 : ℍ)) (bodyRetractionStep (1 : ℍ) h)`);
+     - dual Spine/flat-ambient connections: exact `MotherPrimitive.motherEnergy` bilinear polarization
+       on `EuclideanSpace ℝ (Fin D)` via `procrustesBondCoupling`, AND on `ℍ ≅ S³ ≅ SU(2)` exact
+       ambient `HasGradientAt`, unique `IsConstrainedGradientFor`, and exact identity
+       `-t = loheRHS q (-(⟪u, q⟫) • u) = nematicBodyField u q`.
+   - **(b1) Escape from strict-Lyapunov basin lock via explicit `SO(D)` & non-abelian `SU(2)` isometric transport + `C0` settle:**
+     - **(b1a) `SO(D)` (`2 ≤ D`):** Explicitly binds `R₁ := planarRot01Mat D (4/5) (3/5)` and
+       `R₂ := planarRot01Mat D (3/5) (4/5)` (zero existentials; both certified `IsOrthogonal` and
+       `det = 1`), moving `x₀ = (3/5) e₀ + (4/5) e₁ ∈ posBasin e₀` onto the `E = 0` barrier (`e₁`),
+       into `negBasin e₀` (`E = -8/25`), and then executing `C0` `bodyRetractionStep e₀ h` to settle
+       strictly deeper inside `negBasin e₀` (`E(x₃) < E(x₂) < 0`).
+     - **(b1b) Non-abelian `SU(2) ≅ S³` (`ℍ`):** Explicitly binds `su2EscG1 = ⟨4/5, 3/5, 0, 0⟩` and
+       `su2EscG2 = ⟨0, 4/5, 3/5, 0⟩` (zero existentials; genuinely non-commuting
+       `su2EscG1 * su2EscG2 ≠ su2EscG2 * su2EscG1`), transporting `q₀ = ⟨3/5, 4/5, 0, 0⟩` onto the
+       `E = 0` barrier (`qI`), out of abelian `span{1, i}` into `negBasin 1` with `(tr 2).imK = -(3/5)`
+       and `E = -8/25`, and settling strictly deeper inside `negBasin 1` via `bodyRetractionStep`.
+   - **(b2) Unconditional strict-Lyapunov 2-cycle impossibility vs. explicit alternating settle+isometry 2-cycles & 3-slot operator composition:**
      - Proves unconditional impossibility of `step A = B ∧ step B = A` (`A ≠ B`) for ANY
        `IsStrictLyapunovOn S E step` over ANY potential `E`;
      - Constructively builds explicit alternating `C0 ↔ C2` 2-periodic orbits `A → B → A` (`B ≠ A`,
        `E(B) < E(A)` on every even `C0` tick `tr (2k+1) = bodyRetractionStep u h (tr (2k))` and
-       exact odd `C2` isometric reset `tr (2(k+1)) = U_reset (tr (2k+1))`) BOTH on
-       `ℍ ≅ S³ ≅ SU(2)` (for every unit `u, A` with `0 < |⟪u, A⟫| < 1` and `0 < h ≤ 2`, explicitly
-       bound to `quatLeftIsom (A * star B)`) AND in `SO(D)` (`2 ≤ D`, explicitly bound to
-       `orthMatIsom R_reset` with `IsOrthogonal R_reset ∧ R_reset.det = 1`);
-     - Constructively realizes 3-band `fast / mid / slow` (`gaugeRot01 D`, `gaugeRot12 D` both
-       certified `IsOrthogonal` and `det = 1`, plus `bodyRetractionStep e₀ h` for `0 < h ≤ 2`)
-       modulation for every `3 ≤ D`, preserving the unit sphere, exhibiting non-Abelian
-       `fast`/`mid` band-order separation (`‖e₂ - e₁‖ = √2 > 0`), AND driving a concrete
-       non-stationary 4-tick 3-band trajectory `(slow, fast, mid, slow)` from
-       `x₀ = (3/5) e₀ + (4/5) e₁` in which EVERY band (`0, 1, 2`) moves the state non-trivially
-       and band `2` (`slow C0`) strictly lowers `nematicEnergy e₀` both in `posBasin e₀` and after
-       `fast`/`mid` barrier crossing inside `negBasin e₀`.
-   - **(b3) Exact `L`-layer non-autonomous schedule representation & `LoheContinuousDepthLimit` weld:**
-     For any real Hilbert space `E`, `L`-layer non-autonomous retraction + linear-isometry schedule
-     `(h, F, U)`: `clockSwitchedTraj h F U x₀ L = layerCompose L ... x₀`, preserves `‖x‖ = 1`,
-     inherits exact `(1 + h_ℓ * L_lip)` one-step Lipschitz stability via
-     `LoheContinuousDepthLimit.normalizedResidualUpdate_dist_le_of_lipschitz`, and directly feeds
-     `LoheContinuousDepthLimit.endpointError_le_inv_depth` and
-     `nonautonomous_residualDepth_terminalDist_tendsto_zero` to give BOTH the explicit quantitative
-     `O(1/N)` bound `dist (approx N N) (reference N N) ≤ (τ * Real.exp L_lip) / (N : ℝ)` (`1 ≤ N`)
-     AND `Tendsto (fun N => dist (approx N N) (reference N N)) atTop (nhds 0)`.
+       exact odd isometric reset `tr (2(k+1)) = U_reset (tr (2k+1))`, with ZERO existentials):
+       - on `ℍ ≅ S³ ≅ SU(2)` for every unit `u, A` with `0 < |⟪u, A⟫| < 1` and `0 < h ≤ 2`,
+         explicitly bound to `quatLeftIsom (A * star B)`;
+       - in `SO(D)` (`2 ≤ D`) for every unit `A = c₀ • e₀ + s₀ • e₁` in `span{e₀, e₁}` with
+         `c₀^2 + s₀^2 = 1`, `0 < |c₀| < 1`, and `0 < h ≤ 2`, explicitly bound to
+         `planarRot01Mat D (planarResetCos c₀ s₀ h) (planarResetSin c₀ s₀ h)` (`IsOrthogonal` & `det = 1`);
+     - Constructively realizes 3-slot operator composition (`threeBandTraj` composing `gaugeRot01 D`,
+       `gaugeRot12 D` — both certified `IsOrthogonal` and `det = 1` — and `bodyRetractionStep e₀ h`
+       for `3 ≤ D`, `0 < h ≤ 2`), preserving the unit sphere, exhibiting non-Abelian commutator
+       separation (`‖e₂ - e₁‖ = √2 > 0`), AND driving a concrete non-stationary 4-tick trajectory
+       `(slot 2, slot 0, slot 1, slot 2)` from `x₀ = (3/5) e₀ + (4/5) e₁` where every operator slot
+       moves the state non-trivially and slot `2` (`bodyRetractionStep`) strictly lowers
+       `nematicEnergy e₀` in both `posBasin e₀` and `negBasin e₀`.
+   - **(b3) Exact `L`-layer compositional unrolling, discrete Lipschitz stability for fixed-isometry depth stepping, & true continuous-depth `O(1/N)` ODE convergence limit:**
+     - **(b3a)** Exact `L`-layer unrolling `clockSwitchedTraj h F U x₀ L = layerCompose L ... x₀`,
+       unit-sphere invariance, and `(1 + h_ℓ * L_lip)` one-step Lipschitz stability via
+       `LoheContinuousDepthLimit.normalizedResidualUpdate_dist_le_of_lipschitz`;
+     - **(b3b)** Discrete Lipschitz trajectory stability & conditional inverse-depth tracking bound
+       for arbitrary (possibly fixed, non-shrinking) isometries `U N n : E ≃ₗᵢ[ℝ] E`:
+       `dist (approx N N) (reference N N) ≤ (τ * Real.exp L_lip) / (N : ℝ)` (`1 ≤ N`) and
+       `Tendsto ... atTop (nhds 0)` conditional on an `O(1/N²)` local reference defect;
+     - **(b3c)** Genuine **continuous-depth `O(1/N)` ODE convergence limit** (at `U = refl`,
+       pure retraction-Euler steps) against ANY exact unit-sphere integral curve `curve : ℝ → E`
+       satisfying `curve (t + h) = curve t + ∫ s in t..t+h, field s (curve s)` with uniform field
+       bound `M_bound`, uniform Lipschitz `L_lip`, and linear along-trajectory field variation
+       `K_var`, directly invoking `LoheContinuousDepthLimit.normalizedResidualUpdate_ode_localError_le`
+       to prove `dist (approx N N) (curve 1) ≤ (((1/2) * M_bound^2 + K_var / 2) * Real.exp L_lip) / N`
+       and `Tendsto (fun N => dist (approx N N) (curve 1)) atTop (nhds 0)` (witnessed non-degenerately
+       in Witness 4 with strictly positive finite-`N` error `0 < dist (approx N 1) (curve (1/N))` for all `N ≥ 1`!).
 
-2. **Iterative FoldCore Oscillator Settling Time & Outer-Slot Conservation
-   (`iterative_foldcore_oscillator_settling_time`, `.rooted` via `MotherPrimitive.motherEnergy`,
-   `NormalizedResidualRetraction.sphereRetraction`, `CoherenceCapitalPlatonicLohe`,
-   `CertifiedCoherenceGrowth`, `FoldCoreGaugeCapitalBridge`, and
-   `ContinuousCurveFiberSymbolicTransport`):**
-   - **(a) Guaranteed halting, strict `MotherPrimitive` energy descent & strict `CoherenceCapital` ascent:**
+2. **Iterative FoldCore Oscillator Settling Time, Continuous-Time Lohe ODE Rooting, & Outer-Slot Conservation
+   (`iterative_foldcore_oscillator_settling_time`, `.rooted` via `BridgeLohe.loheRHS`):**
+   - **(a) Guaranteed halting, continuous-time sphere gradient / `m = 4` `loheRHS` ODE rooting, strict energy descent & affine `CoherenceCapital` ascent:**
      Over `m` competing candidates `cand : Fin m → Fin D_in → ℝ` against inner query `q_in` with
      `MotherPrimitive` bond energies `E_j = candidateBondEnergy q_in (cand j) = -⟪q_in, cand j⟫`,
-     resonance drives `s_j = -E_j`, spectral gap `HasSpectralGap s w r Δ` (`s_w - s_r = Δ > 0`,
+     drives `s_j = -E_j`, spectral gap `HasSpectralGap s w r Δ` (`s_w - s_r = Δ > 0`,
      `∀ k ≠ w, s_k ≤ s_r`), positive prior `IsPosProb p₀`, and step size `η > 0`:
      - The iterative unit-sphere retraction-competition loop `oscAmpTraj p₀ η s` (using
        `NormalizedResidualRetraction.sphereRetraction`) stays on `‖a(t)‖ = 1` with strictly positive
        probabilities `oscProbTraj p₀ η s t j = p₀ j * exp(t η s_j) / Z_t` (`IsPosProb`), zero
        divergence, and zero oscillation;
+     - **Continuous-time sphere gradient & genuine `loheRHS` Spine rooting (`(a2)`):**
+       - For EVERY `m`, `oscAmpTraj p₀ η s t` is the **exact stroboscopic time-`(t * η / 2)` sample**
+         of the continuous-time unit-sphere curve `oscContAmp p₀ s τ` satisfying
+         `HasDerivAt (oscContAmp p₀ s) (tangentProj (oscContAmp p₀ s τ) (diagVec s (oscContAmp p₀ s τ))) τ`
+         (spherical gradient flow of `-(1/2) ⟪a, diag(s) a⟫`);
+       - At `m = 4` on `ℍ ≅ S³ ≅ SU(2)`, `oscContQuat p₀ s τ = fin4ToQuat (oscContAmp p₀ s τ)`
+         has unit norm `‖oscContQuat p₀ s τ‖ = 1`, matches `fin4ToQuat (oscAmpTraj p₀ η s t)` at
+         `τ = (t : ℝ) * η / 2`, and satisfies the **exact independent upstream Lohe ODE**
+         `HasDerivAt (oscContQuat p₀ s) (loheRHS (oscContQuat p₀ s τ) (-diagQuat s (oscContQuat p₀ s τ))) τ`!
      - Every winner-to-competitor ratio `p_w(t) / p_k(t)` (`k ≠ w`) grows strictly geometrically
        by `exp(η (s_w - s_k)) > 1` at every tick `t` (with exact runner-up factor `exp(η Δ)`);
      - `p_w(t)` strictly increases at every tick `t` and converges to `1` (`p_k(t) → 0` for `k ≠ w`),
        guaranteeing finite-tick entry and permanent retention above every `1 - ε` (`ε ∈ (0, 1)`);
-     - Mean `MotherPrimitive` energy `meanCandidateEnergy q_in cand (p(t))` strictly descends at
-       every tick `t` to `candidateBondEnergy q_in (cand w)`;
-     - `thinkingCoherenceCapital = energyReserveCapital meanCandidateEnergy E_ceil ρ` (`ρ > 0`)
-       strictly ascends at every tick `t`, certifying `CapitalLegal`, `CertifiedStep`, exact
-       telescoping `production`, and positivity whenever `∀ j, E_j < E_ceil`.
+     - Mean energy `meanCandidateEnergy q_in cand (p(t))` strictly descends at every tick `t` to
+       `candidateBondEnergy q_in (cand w)`;
+     - `thinkingCoherenceCapital = energyReserveCapital meanCandidateEnergy E_ceil ρ` (`ρ > 0`, the
+       exact affine reserve `ρ * (E_ceil - Ē)`) strictly ascends at every tick `t`, certifying
+       `CapitalLegal`, `CertifiedStep`, exact telescoping `production`, and positivity whenever
+       `∀ j, E_j < E_ceil`.
    - **(b) Sharp two-sided adaptive settling time (`T_settle = Θ(1 / Δ)`) & margin separation:**
      - Exact minimal halting tick `T_star := settlingTime p₀ η s w ε` (`∀ t ≥ T_star, 1 - ε ≤ p_w(t)`
        and `∀ t < T_star, p_w(t) < 1 - ε`) obeys BOTH:
@@ -127,66 +155,90 @@ zero custom axioms):
        universal small-`ε` strict separation (`∃ ε₀ ∈ (0, 1), ∀ ε ∈ (0, ε₀), T_easy < T_hard`),
        and unconditional monotonicity `T_easy ≤ T_hard` for matched uniform-gap competitors;
      - Proves exact `Θ(1 / Δ)` sandwich `c_lo / Δ ≤ T_star < c_hi / Δ + 1` (hence
-       `c_lo ≤ Δ * T_star < c_hi + Δ`) whenever `p₀ w / (p₀ w + p₀ r) < 1 - ε`, and exact
-       divergence `Tendsto (fun Δ => (T_star Δ : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop`.
-   - **(c) FoldCore outer-slot conservation during iterative settling:**
+       `c_lo ≤ Δ * T_star < c_hi + Δ`) whenever `p₀ w / (p₀ w + p₀ r) < 1 - ε`, AND exact
+       divergence `Tendsto (fun Δ => (T_star Δ : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) atTop` for **ANY**
+       candidate family `(q_fam Δ, cand_fam Δ)` with spectral gap `Δ > 0` (plus concrete existence
+       via `gapFamilyCand`).
+   - **(c) Structural FoldCore outer-slot conservation during iterative settling:**
      - **(c1)** Defines the block-diagonal `GaugeFoldState` lift
        `innerFoldLift g_in := ⟨innerSlotLift g_in.R, concatVec 0 g_in.z⟩`, proving exact monoid
        homomorphism compatibility with `gaugeFoldId`, `gaugeFoldComp`, and `gaugeFoldList`, exact
-       zero drift `outerSlot H_fin = h_out` on any unfolded FoldCore outer context
-       `h_out = gaugeFoldAction (gaugeFoldList fold_hist) x_ctx`, `IsOrthogonal` preservation for
-       orthogonal inner packets, and exact `MotherPrimitive.motherEnergy` outer-probe conservation
-       under `procrustesConn (gaugeFoldList (w_in.map innerFoldLift)).R`;
-     - **(c2)** Realizes the exact iterative thinking loop of Parts (a)–(b) as `jointThinkingState`
-       driven by `innerFoldLift ⟨oscStepDiag p₀ η s t, 0⟩`, proving across EVERY tick `T : ℕ`
+       zero drift `outerSlot H_fin = h_out` on any outer context
+       `h_out = gaugeFoldAction (gaugeFoldList fold_hist) x_ctx`, unconditional outer-probe
+       `MotherPrimitive.motherEnergy` conservation on BOTH `(G_T.R, H_init)` AND `(1, H_fin)`,
+       and separately `IsOrthogonal` preservation for orthogonal inner packets;
+     - **(c2)** Embeds the exact iterative thinking trajectory of Parts (a)–(b) as `jointThinkingState`
+       via `innerFoldLift ⟨oscStepDiag p₀ η s t, 0⟩`, proving across EVERY tick `T : ℕ`
        (including `T = settlingTime`): exact `outerSlot H_T = h_out` (zero drift), exact
        `innerSlot H_T = (oscAmpTraj p₀ η s T).ofLp` with `euclidNorm (innerSlot H_T) = 1`, exact
-       `MotherPrimitive.motherEnergy` conservation `-⟪p_out, h_out⟫` against every outer probe
-       `p_out`, and simultaneous inner-slot winner `MotherPrimitive.motherEnergy` descent to
+       outer-probe `MotherPrimitive.motherEnergy` conservation `-⟪p_out, h_out⟫`, and simultaneous
+       inner-slot winner `MotherPrimitive.motherEnergy` descent to
        `-(oscAmpTraj p₀ η s T w) ≤ -√(1 - ε)` for all `T ≥ settlingTime`.
 
 SCOPE (honest; do not round up):
 - **External code boundary:** This module formalizes standalone mathematical laws motivated by
   `LM-ARCH-V3` Global Invariants #1 and #5. No formal equivalence between these Lean definitions
   and any Python implementation, neural network architecture, or empirical benchmark is proved here.
-- **Theorem 1 scope:**
-  - Part (a1) characterizes discrete autonomous maps satisfying `IsStrictLyapunovOn S E step`;
-    autonomous maps that preserve `E` on non-fixed points (e.g., autonomous Hamiltonian/symplectic
-    or orthogonal rotations) are outside `IsStrictLyapunovOn` and can exhibit cycles.
-  - Part (a3) proves `IsStrictLyapunovOn (unitSphereSet E) (nematicEnergy u) (bodyRetractionStep u h)`
-    strictly for `0 < h ≤ 2` (for `h > 2`, `2 + h (1 - 2 c²)` becomes negative near `c² = 1`,
-    so large retraction-Euler steps can overshoot). On `EuclideanSpace ℝ (Fin D)`, `nematicEnergy`
-    roots to `MotherPrimitive.motherEnergy` via the 2-site `procrustesBondCoupling` +
-    `embedRectToComplex` flat-ambient polarization with rank-1 symmetric (non-unitary /
-    non-orthogonal) link matrix `Matrix.vecMulVec u.ofLp u.ofLp` and identical state `x` on both
-    sites; on `ℍ ≅ S³ ≅ SU(2)`, Part (a3) certifies the genuine single-site induced-metric
+- **Theorem 1 scope & honest separation boundary:**
+  - **Dissipative strict-Lyapunov vs. isometric escape (NOT autonomous vs. clock-switched alone):**
+    Part (a1) characterizes discrete autonomous maps satisfying `IsStrictLyapunovOn S E step`.
+    Autonomous non-dissipative isometries inside `clockSwitchedTraj` — e.g. constant `h ≡ 0,
+    U ≡ planarRot01Mat D (-1) 0` (rotation by `π`, `det = 1`), or constant `h₀ > 0, U ≡ rot(π)` —
+    are outside `IsStrictLyapunovOn` and CAN themselves cross basins and form 2-cycles
+    (`x₀ → -x₀ → x₀`) without time-varying schedules. What Theorem 1 proves is that NO autonomous
+    strict-Lyapunov dissipative map (such as `bodyRetractionStep u h` for `0 < h ≤ 2` or any
+    continuous gradient flow) can ever form a nontrivial cycle or cross an energy barrier, whereas
+    composing dissipative `C0` settling with non-dissipative `SO(D)` / `SU(2)` isometric transport
+    recovers BOTH strict intra-basin energy descent AND inter-basin barrier crossing / exact 2-cycles.
+  - **Assumed vs. derived basin invariance:** In abstract Part (a1) conjunct 8, forward invariance
+    `∀ x ∈ B, step x ∈ B`, sublevel inclusion, disjointness, and fixed-point uniqueness are assumed
+    hypotheses (from which return-to-`x_star` and strict off-`x_star` descent follow); in concrete
+    Part (a3), forward invariance, sublevel inclusion, disjointness, and unique fixed points `±u`
+    of `posBasin u` and `negBasin u` are all *derived* from `bodyRetractionStep u h` (`0 < h ≤ 2`).
+  - **Operator-composition slots (no timescale model):** `threeBandTraj` composes three distinct
+    unit-sphere operators (`gaugeRot01 D`, `gaugeRot12 D`, `bodyRetractionStep e₀ h`) indexed by
+    `Fin 3`; the slot index carries no quantitative frequency or timescale separation.
+  - **Sharpness & flat-ambient rooting in `(a3)`:** `IsStrictLyapunovOn` holds strictly for
+    `0 < h ≤ 2` and fails for EVERY `h > 2` (proved explicitly on `ℍ`). On `EuclideanSpace ℝ (Fin D)`,
+    `nematicEnergy` matches `(1/2) * MotherPrimitive.motherEnergy` via the 2-site
+    `procrustesBondCoupling` + `embedRectToComplex` flat-ambient embedding with rank-1 symmetric
+    (non-unitary / non-orthogonal) link `Matrix.vecMulVec u.ofLp u.ofLp` and identical state `x` on
+    both sites; on `ℍ ≅ S³ ≅ SU(2)`, Part (a3) certifies the genuine single-site induced-metric
     constrained gradient `-t = loheRHS q (-(⟪u, q⟫) • u)` (no coupled multi-site `SU(2)` global
     ODE convergence is claimed).
-  - Part (b3) retains `LoheContinuousDepthLimit`'s honest conditional boundary: the quantitative
-    `O(1/N)` endpoint bound `≤ (τ * Real.exp L_lip) / N` and `Tendsto ... atTop (nhds 0)` take the
-    unit-sphere `reference` trajectory and its uniform local quadratic defect `τ * (1/N)^2` as
-    explicit premises and do not construct an exact ODE solution.
+  - **Depth-limit boundary in `(b3)`:** Part (b3b) with arbitrary fixed (non-shrinking) isometries
+    `U N n` is a *discrete Lipschitz trajectory stability & conditional tracking bound* (a fixed
+    non-identity `U` produces `O(1)` per-step jumps relative to a continuous curve). Part (b3c)
+    specializes to `U = refl` (pure retraction-Euler steps) and proves the true conditional
+    continuous-depth `O(1/N)` ODE convergence limit against any supplied exact unit-sphere integral
+    curve via `LoheContinuousDepthLimit.normalizedResidualUpdate_ode_localError_le`.
+  - **Bundled mathematical conjuncts:** Parts (a1), (a2a), (b2a), and (b3) are general mathematical
+    theorems bundled alongside the Spine-rooted `Kuramoto` `(a2b)` and `loheRHS` `(a3c)` clauses.
 - **Theorem 2 scope:**
-  - Models deterministic discrete-time multiplicative-retraction competition (`oscAmpTraj` /
-    `oscProbTraj`) with fixed positive prior `IsPosProb p₀`, fixed step size `η > 0`, and static
-    `MotherPrimitive` candidate drives `s j = -candidateBondEnergy q_in (cand j)` across thinking
-    ticks (no stochastic noise injection, online plasticity of `cand` during settling, or
-    dynamic stopping-error probability). Both `candidateBondEnergy` and the `(c1)`/`(c2)` outer-
-    and inner-probe energies use the 2-site `procrustesBondCoupling` + `embedRectToComplex`
-    flat-ambient embedding (with unitary `procrustesConn 1` or orthogonal `procrustesConn G_T.R`
-    connections).
-  - Part (a)'s `CertifiedCoherenceGrowth` certificates (`CapitalLegal`, `CertifiedStep`, `production`)
-    operate on `thinkingCoherenceCapital = energyReserveCapital meanCandidateEnergy E_ceil ρ` with
-    constant positive structural richness `ρ > 0`.
-  - In Part (b), strict tick separation `T_easy < T_hard` for discrete `Nat` halting times requires
-    either the explicit gap condition `max 0 (τ_upper_easy) + 1 ≤ τ_lower_hard` or sufficiently
-    small tolerance `ε ∈ (0, ε₀)` (for arbitrary `ε`, `Nat.ceil` quantization can yield ties
-    `T_easy = T_hard`, while matched uniform-gap queries still satisfy `T_easy ≤ T_hard`).
-  - In Part (c), `innerFoldLift` preserves `IsOrthogonal` for orthogonal inner-slot packets in (c1),
-    whereas the iterative settling realization in (c2) uses the diagonal positive rescaling matrix
-    `oscStepDiag p₀ η s t` (which is NOT orthogonal when `Δ > 0`, though it preserves
-    `euclidNorm (innerSlot H_t) = 1` along `jointThinkingState`). Exact zero outer-slot drift
-    holds structurally from the block-diagonal `I_outer ⊕ M_in` coupling with zero cross-slot bleed.
+  - **Drive generality & affine capital:** `candidateDrive q_in cand j = dotProduct q_in (cand j)`
+    realizes arbitrary drive vectors `s : Fin m → ℝ` (e.g., at `D_in = 1`, `q_in = ![1]`,
+    `cand j = ![s j]`), so `MotherPrimitive` does not restrict `s`; Parts (a)–(b) apply to any
+    gapped drive vector `s`. `thinkingCoherenceCapital` is the exact affine reserve
+    `ρ * (E_ceil - meanCandidateEnergy q_in cand p)` (`ρ > 0`), from which `CapitalLegal`,
+    `CertifiedStep`, and telescoping `production` follow directly from strict descent of `Ē`.
+  - **Deterministic dynamics & `loheRHS` rooting:** Models deterministic discrete-time
+    multiplicative-retraction competition (`oscAmpTraj` / `oscProbTraj`) with fixed positive prior
+    `IsPosProb p₀`, fixed step size `η > 0`, and static drives `s` (no stochastic noise, online
+    plasticity, or dynamic error probability). The genuine Spine rooting of Theorem 2 is the exact
+    stroboscopic equivalence of `oscAmpTraj` to the continuous-time sphere gradient flow `oscContAmp`,
+    which at `m = 4` on `ℍ ≅ S³ ≅ SU(2)` solves the independent upstream Lohe ODE `loheRHS` exactly.
+  - **Discrete quantization in `(b)`:** Strict tick separation `T_easy < T_hard` for discrete `Nat`
+    halting times requires either `max 0 (τ_upper_easy) + 1 ≤ τ_lower_hard` or sufficiently small
+    `ε ∈ (0, ε₀)`.
+  - **Structural conservation & trajectory replay in `(c)`:** Both `candidateBondEnergy` and the
+    `(c1)`/`(c2)` probe energies use the 2-site `procrustesBondCoupling` + `embedRectToComplex`
+    flat-ambient embedding. Outer-slot conservation under `concatVec p_out 0` is structural from
+    the block-diagonal `I_outer ⊕ M_in` decomposition (the outer probe is orthogonal to the inner
+    block, and `h_out` can be any vector, e.g. via `fold_hist = []`). In `(c2)`, `oscStepDiag p₀ η s t`
+    is a non-orthogonal diagonal rescaling matrix (for `Δ > 0`) parameterized by the trajectory
+    partition normalization factors — it embeds/replays the `oscAmpTraj` trace inside `GaugeFoldState`
+    as a diagnostic lift rather than autonomous closed-loop state feedback, while preserving
+    `euclidNorm (innerSlot H_t) = 1` and exact zero outer-slot drift.
 -/
 import Mathlib
 import Foundation.Meta
@@ -194,6 +246,7 @@ import Foundation.Rung0_Substrate.Primitives
 import Foundation.Rung0_Substrate.Spine
 import Foundation.Rung0_Substrate.Ascent
 import Foundation.Rung0_Substrate.Kuramoto
+import Foundation.Rung0_Substrate.KuramotoFlowGlobal
 import Foundation.Rung0_Substrate.MotherPrimitive
 import Foundation.Rung0_Substrate.BridgeLohe
 import Foundation.Rung0_Substrate.SpineSU2
@@ -431,7 +484,7 @@ def planarRot01Mat (D : ℕ) (c s : ℝ) : Matrix (Fin D) (Fin D) ℝ :=
     else if i.val ≥ 2 ∧ i = j then 1
     else 0
 
-private lemma isOrthogonal_planarRot01Mat {D : ℕ} (hD : 2 ≤ D) {c s : ℝ} (hcs : c ^ 2 + s ^ 2 = 1) :
+lemma isOrthogonal_planarRot01Mat {D : ℕ} (hD : 2 ≤ D) {c s : ℝ} (hcs : c ^ 2 + s ^ 2 = 1) :
     IsOrthogonal (planarRot01Mat D c s) := by
   have hmul : ∀ a b a' b' : ℝ, a * a' - b * b' = 1 → a * b' + b * a' = 0 →
       planarRot01Mat D a b * planarRot01Mat D a' b' = 1 := by
@@ -762,7 +815,76 @@ private lemma det_gaugeRot12_local {D : ℕ} (hD : 3 ≤ D) : (gaugeRot12 D).det
     · intro hm; exact absurd (Finset.mem_univ _) hm
   rw [hsign, hprod]; norm_num
 
-/-- 3-band (`fast / mid / slow`) clock-switched step sizes: `0` on `C2` bands `0, 1`, `h` on `C0` band `2`. -/
+/-- Explicit `SO(D)` (`2 ≤ D`) planar `(0, 1)` rotation linear isometry `planarRot01Isom`. -/
+noncomputable def planarRot01Isom {D : ℕ} (hD : 2 ≤ D) (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) :
+    EuclideanSpace ℝ (Fin D) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin D) :=
+  orthMatIsom (planarRot01Mat D c s) (isOrthogonal_planarRot01Mat hD hcs)
+
+/-- Explicit unit quaternion `g₁ = 4/5 + (3/5) i ∈ SU(2)` transporting `q₀ = 3/5 + (4/5) i` to `qI`. -/
+noncomputable def su2EscG1 : ℍ := ⟨4 / 5, 3 / 5, 0, 0⟩
+
+/-- Explicit unit quaternion `g₂ = (4/5) i + (3/5) j ∈ SU(2)` (non-commuting with `su2EscG1`)
+transporting `qI` out of abelian `span{1, i}` into `negBasin 1` at `-(4/5) - (3/5) k`. -/
+noncomputable def su2EscG2 : ℍ := ⟨0, 4 / 5, 3 / 5, 0⟩
+
+lemma norm_su2EscG1 : ‖su2EscG1‖ = 1 :=
+  quat_norm_eq_one_of_normSq (by simp [su2EscG1, Quaternion.normSq_def']; norm_num)
+
+lemma norm_su2EscG2 : ‖su2EscG2‖ = 1 :=
+  quat_norm_eq_one_of_normSq (by simp [su2EscG2, Quaternion.normSq_def']; norm_num)
+
+/-- Explicit post-retraction cosine coordinate of `bodyRetractionStep e0 h (c₀ • e0 + s₀ • e1)`. -/
+noncomputable def bodyRetractCos (c₀ h : ℝ) : ℝ :=
+  c₀ * (1 + h * (1 - c₀ ^ 2)) / Real.sqrt (1 + h ^ 2 * c₀ ^ 2 * (1 - c₀ ^ 2))
+
+/-- Explicit post-retraction sine coordinate of `bodyRetractionStep e0 h (c₀ • e0 + s₀ • e1)`. -/
+noncomputable def bodyRetractSin (c₀ s₀ h : ℝ) : ℝ :=
+  s₀ * (1 - h * c₀ ^ 2) / Real.sqrt (1 + h ^ 2 * c₀ ^ 2 * (1 - c₀ ^ 2))
+
+/-- Explicit `SO(D)` planar reset rotation cosine resetting `bodyRetractionStep e0 h A` back to `A`. -/
+noncomputable def planarResetCos (c₀ s₀ h : ℝ) : ℝ :=
+  c₀ * bodyRetractCos c₀ h + s₀ * bodyRetractSin c₀ s₀ h
+
+/-- Explicit `SO(D)` planar reset rotation sine resetting `bodyRetractionStep e0 h A` back to `A`. -/
+noncomputable def planarResetSin (c₀ s₀ h : ℝ) : ℝ :=
+  s₀ * bodyRetractCos c₀ h - c₀ * bodyRetractSin c₀ s₀ h
+
+lemma planarReset_sq_add_sq {c₀ s₀ : ℝ} (hcs₀ : c₀ ^ 2 + s₀ ^ 2 = 1) (h : ℝ) :
+    (planarResetCos c₀ s₀ h) ^ 2 + (planarResetSin c₀ s₀ h) ^ 2 = 1 := by
+  have hc_sq : 1 - c₀ ^ 2 = s₀ ^ 2 := by linarith
+  have hrad_pos : 0 < 1 + h ^ 2 * c₀ ^ 2 * (1 - c₀ ^ 2) := by
+    rw [hc_sq]; positivity
+  have hB_sq : (bodyRetractCos c₀ h) ^ 2 + (bodyRetractSin c₀ s₀ h) ^ 2 = 1 := by
+    unfold bodyRetractCos bodyRetractSin
+    rw [div_pow, div_pow, Real.sq_sqrt (le_of_lt hrad_pos), ← add_div]
+    apply (div_eq_one_iff_eq hrad_pos.ne').mpr
+    have hs2 : s₀ ^ 2 = 1 - c₀ ^ 2 := by linarith
+    calc (c₀ * (1 + h * (1 - c₀ ^ 2))) ^ 2 + (s₀ * (1 - h * c₀ ^ 2)) ^ 2
+        = c₀ ^ 2 * (1 + h * (1 - c₀ ^ 2)) ^ 2 + s₀ ^ 2 * (1 - h * c₀ ^ 2) ^ 2 := by ring
+      _ = c₀ ^ 2 * (1 + h * (1 - c₀ ^ 2)) ^ 2 + (1 - c₀ ^ 2) * (1 - h * c₀ ^ 2) ^ 2 := by rw [hs2]
+      _ = 1 + h ^ 2 * c₀ ^ 2 * (1 - c₀ ^ 2) := by ring
+  unfold planarResetCos planarResetSin
+  have hfac : (c₀ * bodyRetractCos c₀ h + s₀ * bodyRetractSin c₀ s₀ h) ^ 2
+      + (s₀ * bodyRetractCos c₀ h - c₀ * bodyRetractSin c₀ s₀ h) ^ 2
+      = (c₀ ^ 2 + s₀ ^ 2) * ((bodyRetractCos c₀ h) ^ 2 + (bodyRetractSin c₀ s₀ h) ^ 2) := by ring
+  rw [hfac, hcs₀, hB_sq, mul_one]
+
+/-- Unit-sphere preservation of `bodyRetractionStep u h` for any step size `h : ℝ`. -/
+lemma norm_bodyRetractionStep {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (u : E) (h : ℝ) {x : E} (hx : ‖x‖ = 1) :
+    ‖bodyRetractionStep u h x‖ = 1 := by
+  have hx1 : inner ℝ x x = 1 := by rw [real_inner_self_eq_norm_sq, hx]; norm_num
+  have htan : inner ℝ (nematicBodyField u x) x = 0 := by
+    unfold nematicBodyField tangentProj
+    rw [inner_sub_left, real_inner_smul_left, real_inner_smul_left, hx1, mul_one, sub_self]
+  exact norm_normalizedResidualUpdate_of_tangent h (nematicBodyField u) x hx1 htan
+
+/-- Unit-norm preservation of the explicit `SU(2)` reset quaternion `A * star (bodyRetractionStep u h A)`. -/
+lemma norm_quat_reset (u : ℍ) (h : ℝ) {A : ℍ} (hA : ‖A‖ = 1) :
+    ‖A * star (bodyRetractionStep u h A)‖ = 1 := by
+  rw [norm_mul, norm_star, hA, norm_bodyRetractionStep u h hA, mul_one]
+
+/-- 3-slot operator-composition step sizes: `0` on `SO(D)` transport slots `0, 1`, `h` on `C0` slot `2`. -/
 noncomputable def threeBandH (h : ℝ) (band : ℕ → Fin 3) (t : ℕ) : ℝ :=
   if band t = 2 then h else 0
 
@@ -1366,30 +1488,86 @@ private lemma thm1_part_a3a {E : Type*} [NormedAddCommGroup E] [InnerProductSpac
     | succ t ih => rw [iterTraj_succ]; exact hpos_inv _ ih
   exact ⟨htB, Set.disjoint_left.mp hdisj htB, (hpos_sub htB).2⟩
 
+private lemma thm1_part_a3_identities {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (u x : E) (h : ℝ) (hu : ‖u‖ = 1) (hx : ‖x‖ = 1) :
+    let c := inner ℝ u x
+    inner ℝ (nematicBodyField u x) x = 0 ∧
+    ‖bodyRetractionStep u h x‖ = 1 ∧
+    inner ℝ u (bodyRetractionStep u h x)
+      = c * (1 + h * (1 - c ^ 2)) / Real.sqrt (1 + h ^ 2 * c ^ 2 * (1 - c ^ 2)) ∧
+    nematicEnergy u (bodyRetractionStep u h x) - nematicEnergy u x
+      = -((1 / 2 : ℝ) * c ^ 2 * h * (1 - c ^ 2) * (2 + h * (1 - 2 * c ^ 2)) /
+          (1 + h ^ 2 * c ^ 2 * (1 - c ^ 2))) := by
+  have hx1 : inner ℝ x x = 1 := by rw [real_inner_self_eq_norm_sq, hx]; norm_num
+  obtain ⟨hn, _, hin, hen⟩ := bodyRetractionStep_props hu hx (h := h)
+  exact ⟨nematicBodyField_tangent u x hx1, hn, hin, hen⟩
+
+private lemma thm1_part_a3_sharp (h : ℝ) (hh2 : 2 < h) :
+    (∃ x ∈ unitSphereSet ℍ,
+      nematicEnergy (1 : ℍ) x < nematicEnergy (1 : ℍ) (bodyRetractionStep (1 : ℍ) h x)) ∧
+    ¬ IsStrictLyapunovOn (unitSphereSet ℍ) (nematicEnergy (1 : ℍ)) (bodyRetractionStep (1 : ℍ) h) := by
+  set t : ℝ := (3 * h + 2) / (4 * h)
+  have hh0 : 0 < h := by linarith
+  have ht_pos : 0 < t := by unfold t; positivity
+  have ht_lt1 : t < 1 := by
+    unfold t; rw [div_lt_one (by linarith)]; linarith
+  have h1mt_pos : 0 < 1 - t := by linarith
+  set x : ℍ := ⟨Real.sqrt t, Real.sqrt (1 - t), 0, 0⟩
+  have hx_norm : ‖x‖ = 1 := by
+    apply quat_norm_eq_one_of_normSq
+    simp only [x, Quaternion.normSq_def']
+    rw [Real.sq_sqrt (le_of_lt ht_pos), Real.sq_sqrt (le_of_lt h1mt_pos)]
+    ring
+  have hx_in : inner ℝ (1 : ℍ) x = Real.sqrt t := by
+    simp [x, Quaternion.inner_def]
+  have hcsq : (inner ℝ (1 : ℍ) x) ^ 2 = t := by
+    rw [hx_in, Real.sq_sqrt (le_of_lt ht_pos)]
+  obtain ⟨_, _, _, hen⟩ := bodyRetractionStep_props (norm_one : ‖(1 : ℍ)‖ = 1) hx_norm (h := h)
+  rw [hcsq] at hen
+  have hden_pos : 0 < 1 + h ^ 2 * t * (1 - t) := by
+    have hnn : 0 ≤ h ^ 2 * t * (1 - t) := mul_nonneg (mul_nonneg (sq_nonneg h) (le_of_lt ht_pos)) (le_of_lt h1mt_pos)
+    linarith
+  have hfac_neg : 2 + h * (1 - 2 * t) < 0 := by
+    have heq : 2 + h * (1 - 2 * t) = (2 - h) / 2 := by
+      unfold t; field_simp [hh0.ne']; ring
+    rw [heq]; linarith
+  have hnum_neg : (1 / 2 : ℝ) * t * h * (1 - t) * (2 + h * (1 - 2 * t)) < 0 := by
+    have hpos : 0 < (1 / 2 : ℝ) * t * h * (1 - t) := by positivity
+    exact mul_neg_of_pos_of_neg hpos hfac_neg
+  have hdiv_neg : ((1 / 2 : ℝ) * t * h * (1 - t) * (2 + h * (1 - 2 * t))) / (1 + h ^ 2 * t * (1 - t)) < 0 :=
+    div_neg_of_neg_of_pos hnum_neg hden_pos
+  have hinc : nematicEnergy (1 : ℍ) x < nematicEnergy (1 : ℍ) (bodyRetractionStep (1 : ℍ) h x) := by
+    linarith
+  refine ⟨⟨x, hx_norm, hinc⟩, fun hL => ?_⟩
+  have hle := (hL x hx_norm).2.1
+  linarith
+
 private lemma thm1_part_b1a {D : ℕ} (hD : 2 ≤ D) (h : ℝ) (hh0 : 0 < h) (hh2 : h ≤ 2) :
     let e0 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ)
     let e1 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨1, by omega⟩ (1 : ℝ)
     let x₀ : EuclideanSpace ℝ (Fin D) := (3 / 5 : ℝ) • e0 + (4 / 5 : ℝ) • e1
+    let R₁ : Matrix (Fin D) (Fin D) ℝ := planarRot01Mat D (4 / 5) (3 / 5)
+    let R₂ : Matrix (Fin D) (Fin D) ℝ := planarRot01Mat D (3 / 5) (4 / 5)
+    let hs : ℕ → ℝ := fun t => if t = 2 then h else 0
+    let Fs : ℕ → EuclideanSpace ℝ (Fin D) → EuclideanSpace ℝ (Fin D) := fun _ => nematicBodyField e0
+    let Us : ℕ → (EuclideanSpace ℝ (Fin D) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin D)) := fun t =>
+      if t = 0 then planarRot01Isom hD (4 / 5) (3 / 5) (by norm_num)
+      else if t = 1 then planarRot01Isom hD (3 / 5) (4 / 5) (by norm_num)
+      else LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin D))
+    let tr := clockSwitchedTraj hs Fs Us x₀
     x₀ ∈ posBasin e0 ∧
     nematicEnergy e0 x₀ = -(9 / 50 : ℝ) ∧
     (∀ t, iterTraj (bodyRetractionStep e0 h) x₀ t ∈ posBasin e0 ∧
       iterTraj (bodyRetractionStep e0 h) x₀ t ∉ negBasin e0 ∧
       nematicEnergy e0 (iterTraj (bodyRetractionStep e0 h) x₀ t) ≤ -(9 / 50 : ℝ)) ∧
-    (∃ (R₁ R₂ : Matrix (Fin D) (Fin D) ℝ) (hR₁ : IsOrthogonal R₁) (hR₂ : IsOrthogonal R₂),
-      R₁.det = 1 ∧ R₂.det = 1 ∧
-      let hs : ℕ → ℝ := fun t => if t = 2 then h else 0
-      let Fs : ℕ → EuclideanSpace ℝ (Fin D) → EuclideanSpace ℝ (Fin D) := fun _ => nematicBodyField e0
-      let Us : ℕ → (EuclideanSpace ℝ (Fin D) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin D)) := fun t =>
-        if t = 0 then orthMatIsom R₁ hR₁
-        else if t = 1 then orthMatIsom R₂ hR₂
-        else LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin D))
-      let tr := clockSwitchedTraj hs Fs Us x₀
-      (∀ t, ‖tr t‖ = 1) ∧
-      tr 0 = x₀ ∧
-      tr 1 = e1 ∧ nematicEnergy e0 (tr 1) = 0 ∧ nematicEnergy e0 x₀ < nematicEnergy e0 (tr 1) ∧
-      tr 2 ∈ negBasin e0 ∧ nematicEnergy e0 (tr 2) = -(8 / 25 : ℝ) ∧
-      tr 3 = bodyRetractionStep e0 h (tr 2) ∧
-      tr 3 ∈ negBasin e0 ∧ nematicEnergy e0 (tr 3) < nematicEnergy e0 (tr 2)) := by
+    IsOrthogonal R₁ ∧ R₁.det = 1 ∧
+    IsOrthogonal R₂ ∧ R₂.det = 1 ∧
+    (∀ t, ‖tr t‖ = 1) ∧
+    tr 0 = x₀ ∧
+    tr 1 = e1 ∧ nematicEnergy e0 (tr 1) = 0 ∧ nematicEnergy e0 x₀ < nematicEnergy e0 (tr 1) ∧
+    tr 2 ∈ negBasin e0 ∧ nematicEnergy e0 (tr 2) = -(8 / 25 : ℝ) ∧
+    tr 3 = bodyRetractionStep e0 h (tr 2) ∧
+    tr 3 ∈ negBasin e0 ∧ nematicEnergy e0 (tr 3) < nematicEnergy e0 (tr 2) := by
   dsimp only
   set e0 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ)
   set e1 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨1, by omega⟩ (1 : ℝ)
@@ -1426,24 +1604,23 @@ private lemma thm1_part_b1a {D : ℕ} (hD : 2 ≤ D) (h : ℝ) (hh0 : 0 < h) (hh
       exact hant
     exact ⟨h1.1, h1.2.1, h2⟩
   let R₁ := planarRot01Mat D (4 / 5) (3 / 5)
-  let hR₁ : IsOrthogonal R₁ := isOrthogonal_planarRot01Mat hD (by norm_num)
+  have hR₁ : IsOrthogonal R₁ := isOrthogonal_planarRot01Mat hD (by norm_num)
   have hR₁_det : R₁.det = 1 := det_planarRot01Mat hD (by norm_num)
   let R₂ := planarRot01Mat D (3 / 5) (4 / 5)
-  let hR₂ : IsOrthogonal R₂ := isOrthogonal_planarRot01Mat hD (by norm_num)
+  have hR₂ : IsOrthogonal R₂ := isOrthogonal_planarRot01Mat hD (by norm_num)
   have hR₂_det : R₂.det = 1 := det_planarRot01Mat hD (by norm_num)
   let hs : ℕ → ℝ := fun t => if t = 2 then h else 0
   let Fs : ℕ → EuclideanSpace ℝ (Fin D) → EuclideanSpace ℝ (Fin D) := fun _ => nematicBodyField e0
   let Us : ℕ → (EuclideanSpace ℝ (Fin D) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin D)) := fun t =>
-    if t = 0 then orthMatIsom R₁ hR₁
-    else if t = 1 then orthMatIsom R₂ hR₂
+    if t = 0 then planarRot01Isom hD (4 / 5) (3 / 5) (by norm_num)
+    else if t = 1 then planarRot01Isom hD (3 / 5) (4 / 5) (by norm_num)
     else LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin D))
-  refine ⟨hx₀_pos, hx₀_en, haut_trap, R₁, R₂, hR₁, hR₂, hR₁_det, hR₂_det, ?_⟩
   have hnorm_tr : ∀ t, ‖clockSwitchedTraj hs Fs Us x₀ t‖ = 1 :=
     norm_clockSwitchedTraj hs Fs Us hx₀_norm (fun _ x hx1 => nematicBodyField_tangent e0 x hx1)
   have htr1 : clockSwitchedTraj hs Fs Us x₀ 1 = e1 := by
     change Us 0 (normalizedResidualUpdate (hs 0) (Fs 0) x₀) = e1
     have hhs0 : hs 0 = 0 := by simp [hs]
-    have hUs0 : Us 0 = orthMatIsom R₁ hR₁ := by simp [Us]
+    have hUs0 : Us 0 = planarRot01Isom hD (4 / 5) (3 / 5) (by norm_num) := by simp [Us]
     rw [hhs0, hUs0, normalizedResidualUpdate_zero_step _ x₀ hx₀_norm]
     change WithLp.toLp 2 (R₁ *ᵥ x₀.ofLp) = e1
     have hm := planarRot01Mat_mulVec_span hD (4 / 5) (3 / 5) (3 / 5) (4 / 5)
@@ -1458,7 +1635,7 @@ private lemma thm1_part_b1a {D : ℕ} (hD : 2 ≤ D) (h : ℝ) (hh0 : 0 < h) (hh
   have htr2 : clockSwitchedTraj hs Fs Us x₀ 2 = x₂ := by
     change Us 1 (normalizedResidualUpdate (hs 1) (Fs 1) (clockSwitchedTraj hs Fs Us x₀ 1)) = x₂
     have hhs1 : hs 1 = 0 := by simp [hs]
-    have hUs1 : Us 1 = orthMatIsom R₂ hR₂ := by simp [Us]
+    have hUs1 : Us 1 = planarRot01Isom hD (3 / 5) (4 / 5) (by norm_num) := by simp [Us]
     rw [htr1, hhs1, hUs1, normalizedResidualUpdate_zero_step _ e1 he1_norm]
     change WithLp.toLp 2 (R₂ *ᵥ e1.ofLp) = x₂
     have he1_span : e1 = (0 : ℝ) • e0 + (1 : ℝ) • e1 := by simp
@@ -1496,30 +1673,32 @@ private lemma thm1_part_b1a {D : ℕ} (hD : 2 ≤ D) (h : ℝ) (hh0 : 0 < h) (hh
     rw [htr3_eq]; exact (ha3.1 _ (hnorm_tr 2)).2.2 htr2_ne_fix
   have htr3_neg : clockSwitchedTraj hs Fs Us x₀ 3 ∈ negBasin e0 := by
     rw [htr3_eq]; exact ha3.2.2.2.2.2.2.1 _ htr2_neg
-  exact ⟨hnorm_tr, rfl, htr1, htr1_en, by rw [hx₀_en, htr1_en]; norm_num,
+  exact ⟨hx₀_pos, hx₀_en, haut_trap, hR₁, hR₁_det, hR₂, hR₂_det,
+    hnorm_tr, rfl, htr1, htr1_en, by rw [hx₀_en, htr1_en]; norm_num,
     htr2_neg, htr2_en, htr3_eq, htr3_neg, htr3_en_lt⟩
 
 private lemma thm1_part_b1b (h : ℝ) (hh0 : 0 < h) (hh2 : h ≤ 2) :
     let q₀ : ℍ := ⟨3 / 5, 4 / 5, 0, 0⟩
+    let hs : ℕ → ℝ := fun t => if t = 2 then h else 0
+    let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField (1 : ℍ)
+    let Us : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
+      if t = 0 then quatLeftIsom su2EscG1 norm_su2EscG1
+      else if t = 1 then quatLeftIsom su2EscG2 norm_su2EscG2
+      else LinearIsometryEquiv.refl ℝ ℍ
+    let tr := clockSwitchedTraj hs Fs Us q₀
     q₀ ∈ posBasin (1 : ℍ) ∧
     nematicEnergy (1 : ℍ) q₀ = -(9 / 50 : ℝ) ∧
     (∀ t, iterTraj (bodyRetractionStep (1 : ℍ) h) q₀ t ∈ posBasin (1 : ℍ) ∧
       iterTraj (bodyRetractionStep (1 : ℍ) h) q₀ t ∉ negBasin (1 : ℍ)) ∧
-    (∃ (g₁ g₂ : ℍ) (hg₁ : ‖g₁‖ = 1) (hg₂ : ‖g₂‖ = 1),
-      let hs : ℕ → ℝ := fun t => if t = 2 then h else 0
-      let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField (1 : ℍ)
-      let Us : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
-        if t = 0 then quatLeftIsom g₁ hg₁
-        else if t = 1 then quatLeftIsom g₂ hg₂
-        else LinearIsometryEquiv.refl ℝ ℍ
-      let tr := clockSwitchedTraj hs Fs Us q₀
-      (∀ t, ‖tr t‖ = 1) ∧
-      tr 0 = q₀ ∧
-      tr 1 = SpineSU2.qI ∧ nematicEnergy (1 : ℍ) (tr 1) = 0 ∧
-      nematicEnergy (1 : ℍ) q₀ < nematicEnergy (1 : ℍ) (tr 1) ∧
-      tr 2 ∈ negBasin (1 : ℍ) ∧ nematicEnergy (1 : ℍ) (tr 2) = -(8 / 25 : ℝ) ∧
-      tr 3 = bodyRetractionStep (1 : ℍ) h (tr 2) ∧
-      tr 3 ∈ negBasin (1 : ℍ) ∧ nematicEnergy (1 : ℍ) (tr 3) < nematicEnergy (1 : ℍ) (tr 2)) := by
+    su2EscG1 * su2EscG2 ≠ su2EscG2 * su2EscG1 ∧
+    (∀ t, ‖tr t‖ = 1) ∧
+    tr 0 = q₀ ∧
+    tr 1 = SpineSU2.qI ∧ nematicEnergy (1 : ℍ) (tr 1) = 0 ∧
+    nematicEnergy (1 : ℍ) q₀ < nematicEnergy (1 : ℍ) (tr 1) ∧
+    tr 2 = ⟨-(4 / 5), 0, 0, -(3 / 5)⟩ ∧ (tr 2).imK = -(3 / 5 : ℝ) ∧
+    tr 2 ∈ negBasin (1 : ℍ) ∧ nematicEnergy (1 : ℍ) (tr 2) = -(8 / 25 : ℝ) ∧
+    tr 3 = bodyRetractionStep (1 : ℍ) h (tr 2) ∧
+    tr 3 ∈ negBasin (1 : ℍ) ∧ nematicEnergy (1 : ℍ) (tr 3) < nematicEnergy (1 : ℍ) (tr 2) := by
   dsimp only
   set q₀ : ℍ := ⟨3 / 5, 4 / 5, 0, 0⟩
   have h1_norm : ‖(1 : ℍ)‖ = 1 := norm_one
@@ -1533,38 +1712,40 @@ private lemma thm1_part_b1b (h : ℝ) (hh0 : 0 < h) (hh2 : h ≤ 2) :
       iterTraj (bodyRetractionStep (1 : ℍ) h) q₀ t ∉ negBasin (1 : ℍ) := fun t =>
     let ht := ha3.2.2.2.2.2.2.2.2.2 q₀ hq₀_pos t
     ⟨ht.1, ht.2.1⟩
-  let g₁ : ℍ := ⟨4 / 5, 3 / 5, 0, 0⟩
-  have hg₁ : ‖g₁‖ = 1 := quat_norm_eq_one_of_normSq (by simp [g₁, Quaternion.normSq_def']; norm_num)
-  let g₂ : ℍ := ⟨3 / 5, 4 / 5, 0, 0⟩
-  have hg₂ : ‖g₂‖ = 1 := quat_norm_eq_one_of_normSq (by simp [g₂, Quaternion.normSq_def']; norm_num)
+  have hnoncomm : su2EscG1 * su2EscG2 ≠ su2EscG2 * su2EscG1 := by
+    intro hcomm
+    have hk := congrArg (fun q : ℍ => q.imK) hcomm
+    simp [su2EscG1, su2EscG2] at hk
+    norm_num at hk
   let hs : ℕ → ℝ := fun t => if t = 2 then h else 0
   let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField (1 : ℍ)
   let Us : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
-    if t = 0 then quatLeftIsom g₁ hg₁
-    else if t = 1 then quatLeftIsom g₂ hg₂
+    if t = 0 then quatLeftIsom su2EscG1 norm_su2EscG1
+    else if t = 1 then quatLeftIsom su2EscG2 norm_su2EscG2
     else LinearIsometryEquiv.refl ℝ ℍ
-  refine ⟨hq₀_pos, hq₀_en, haut_trap, g₁, g₂, hg₁, hg₂, ?_⟩
   have hnorm_tr : ∀ t, ‖clockSwitchedTraj hs Fs Us q₀ t‖ = 1 :=
     norm_clockSwitchedTraj hs Fs Us hq₀_norm (fun _ x hx1 => nematicBodyField_tangent (1 : ℍ) x hx1)
   have htr1 : clockSwitchedTraj hs Fs Us q₀ 1 = SpineSU2.qI := by
     change Us 0 (normalizedResidualUpdate (hs 0) (Fs 0) q₀) = SpineSU2.qI
     have hhs0 : hs 0 = 0 := by simp [hs]
-    have hUs0 : Us 0 = quatLeftIsom g₁ hg₁ := by simp [Us]
+    have hUs0 : Us 0 = quatLeftIsom su2EscG1 norm_su2EscG1 := by simp [Us]
     rw [hhs0, hUs0, normalizedResidualUpdate_zero_step _ q₀ hq₀_norm]
-    change g₁ * q₀ = SpineSU2.qI
-    ext <;> simp [g₁, q₀, SpineSU2.qI] <;> norm_num
+    change su2EscG1 * q₀ = SpineSU2.qI
+    ext <;> simp [su2EscG1, q₀, SpineSU2.qI] <;> norm_num
   have htr1_en : nematicEnergy (1 : ℍ) (clockSwitchedTraj hs Fs Us q₀ 1) = 0 := by
     rw [htr1]; unfold nematicEnergy; simp [SpineSU2.qI, Quaternion.inner_def]
-  set q₂ : ℍ := ⟨-(4 / 5), 3 / 5, 0, 0⟩
+  set q₂ : ℍ := ⟨-(4 / 5), 0, 0, -(3 / 5)⟩
   have htr2 : clockSwitchedTraj hs Fs Us q₀ 2 = q₂ := by
     change Us 1 (normalizedResidualUpdate (hs 1) (Fs 1) (clockSwitchedTraj hs Fs Us q₀ 1)) = q₂
     have hhs1 : hs 1 = 0 := by simp [hs]
-    have hUs1 : Us 1 = quatLeftIsom g₂ hg₂ := by simp [Us]
+    have hUs1 : Us 1 = quatLeftIsom su2EscG2 norm_su2EscG2 := by simp [Us]
     have hqI_norm : ‖SpineSU2.qI‖ = 1 :=
       quat_norm_eq_one_of_normSq (by simp [SpineSU2.qI, Quaternion.normSq_def'])
     rw [htr1, hhs1, hUs1, normalizedResidualUpdate_zero_step _ SpineSU2.qI hqI_norm]
-    change g₂ * SpineSU2.qI = q₂
-    ext <;> simp [g₂, q₂, SpineSU2.qI]
+    change su2EscG2 * SpineSU2.qI = q₂
+    ext <;> simp [su2EscG2, q₂, SpineSU2.qI]
+  have htr2_imK : (clockSwitchedTraj hs Fs Us q₀ 2).imK = -(3 / 5 : ℝ) := by
+    rw [htr2]
   have hq₂_inner : inner ℝ (1 : ℍ) q₂ = -(4 / 5 : ℝ) := by simp [q₂, Quaternion.inner_def]
   have htr2_neg : clockSwitchedTraj hs Fs Us q₀ 2 ∈ negBasin (1 : ℍ) :=
     ⟨hnorm_tr 2, by rw [htr2, hq₂_inner]; norm_num⟩
@@ -1589,33 +1770,32 @@ private lemma thm1_part_b1b (h : ℝ) (hh0 : 0 < h) (hh2 : h ≤ 2) :
     rw [htr3_eq]; exact (ha3.1 _ (hnorm_tr 2)).2.2 htr2_ne_fix
   have htr3_neg : clockSwitchedTraj hs Fs Us q₀ 3 ∈ negBasin (1 : ℍ) := by
     rw [htr3_eq]; exact ha3.2.2.2.2.2.2.1 _ htr2_neg
-  exact ⟨hnorm_tr, rfl, htr1, htr1_en, by rw [hq₀_en, htr1_en]; norm_num,
-    htr2_neg, htr2_en, htr3_eq, htr3_neg, htr3_en_lt⟩
+  exact ⟨hq₀_pos, hq₀_en, haut_trap, hnoncomm, hnorm_tr, rfl, htr1, htr1_en,
+    by rw [hq₀_en, htr1_en]; norm_num, htr2, htr2_imK, htr2_neg, htr2_en, htr3_eq, htr3_neg,
+    htr3_en_lt⟩
 
 private lemma thm1_part_b2b (u A : ℍ) (h : ℝ) (hu : ‖u‖ = 1) (hA : ‖A‖ = 1)
     (hc_pos : 0 < |inner ℝ u A|) (hc_lt1 : |inner ℝ u A| < 1) (hh0 : 0 < h) (hh2 : h ≤ 2) :
     let B := bodyRetractionStep u h A
     let g_reset := A * star B
-    ‖B‖ = 1 ∧ B ≠ A ∧ nematicEnergy u B < nematicEnergy u A ∧
-    ∃ (hg_reset : ‖g_reset‖ = 1),
-      let hs : ℕ → ℝ := fun t => if t % 2 = 0 then h else 0
-      let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField u
-      let Us : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
-        if t % 2 = 0 then LinearIsometryEquiv.refl ℝ ℍ
-        else quatLeftIsom g_reset hg_reset
-      let tr := clockSwitchedTraj hs Fs Us A
-      (∀ t, ‖tr t‖ = 1) ∧
-      (∀ k : ℕ, tr (2 * k) = A ∧ tr (2 * k + 1) = B ∧
-        tr (2 * k + 1) = bodyRetractionStep u h (tr (2 * k)) ∧
-        tr (2 * (k + 1)) = quatLeftIsom g_reset hg_reset (tr (2 * k + 1))) ∧
-      tr 0 = A ∧ tr 1 = B ∧ tr 2 = A := by
+    let hs : ℕ → ℝ := fun t => if t % 2 = 0 then h else 0
+    let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField u
+    let Us : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
+      if t % 2 = 0 then LinearIsometryEquiv.refl ℝ ℍ
+      else quatLeftIsom g_reset (norm_quat_reset u h hA)
+    let tr := clockSwitchedTraj hs Fs Us A
+    ‖B‖ = 1 ∧ ‖g_reset‖ = 1 ∧ B ≠ A ∧ nematicEnergy u B < nematicEnergy u A ∧
+    (∀ t, ‖tr t‖ = 1) ∧
+    (∀ k : ℕ, tr (2 * k) = A ∧ tr (2 * k + 1) = B ∧
+      tr (2 * k + 1) = bodyRetractionStep u h (tr (2 * k)) ∧
+      tr (2 * (k + 1)) = quatLeftIsom g_reset (norm_quat_reset u h hA) (tr (2 * k + 1))) ∧
+    tr 0 = A ∧ tr 1 = B ∧ tr 2 = A := by
   dsimp only
   set B := bodyRetractionStep u h A
   set g_reset := A * star B
   have hLyap := bodyRetractionStep_strictLyapunov hu hh0 hh2
   have hB_norm : ‖B‖ = 1 := (hLyap A hA).1
-  have hg_norm : ‖g_reset‖ = 1 := by
-    simp only [g_reset, norm_mul, norm_star, hA, hB_norm, mul_one]
+  have hg_norm : ‖g_reset‖ = 1 := norm_quat_reset u h hA
   have hB_ne_A : B ≠ A := by
     intro hfix
     rw [bodyRetractionStep_fixed_iff hu hA hh0] at hfix
@@ -1628,8 +1808,7 @@ private lemma thm1_part_b2b (u A : ℍ) (h : ℝ) (hu : ‖u‖ = 1) (hA : ‖A�
   let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField u
   let Us : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
     if t % 2 = 0 then LinearIsometryEquiv.refl ℝ ℍ
-    else quatLeftIsom g_reset hg_norm
-  refine ⟨hB_norm, hB_ne_A, hEB_lt, hg_norm, ?_⟩
+    else quatLeftIsom g_reset (norm_quat_reset u h hA)
   have hnorm_tr : ∀ t, ‖clockSwitchedTraj hs Fs Us A t‖ = 1 :=
     norm_clockSwitchedTraj hs Fs Us hA (fun _ x hx1 => nematicBodyField_tangent u x hx1)
   have hper : ∀ k : ℕ, clockSwitchedTraj hs Fs Us A (2 * k) = A ∧
@@ -1649,7 +1828,7 @@ private lemma thm1_part_b2b (u A : ℍ) (h : ℝ) (hu : ‖u‖ = 1) (hA : ‖A�
         change Us (2 * k + 1) (normalizedResidualUpdate (hs (2 * k + 1)) (Fs (2 * k + 1))
           (clockSwitchedTraj hs Fs Us A (2 * k + 1))) = A
         have hhs1 : hs (2 * k + 1) = 0 := by simp [hs]
-        have hUs1 : Us (2 * k + 1) = quatLeftIsom g_reset hg_norm := by simp [Us]
+        have hUs1 : Us (2 * k + 1) = quatLeftIsom g_reset (norm_quat_reset u h hA) := by simp [Us]
         rw [ih.2, hhs1, hUs1, normalizedResidualUpdate_zero_step _ B hB_norm]
         change g_reset * B = A
         simp only [g_reset, mul_assoc, quat_star_mul_self_unit hB_norm, mul_one]
@@ -1663,38 +1842,43 @@ private lemma thm1_part_b2b (u A : ℍ) (h : ℝ) (hu : ‖u‖ = 1) (hA : ‖A�
   have hper_full : ∀ k : ℕ, clockSwitchedTraj hs Fs Us A (2 * k) = A ∧
       clockSwitchedTraj hs Fs Us A (2 * k + 1) = B ∧
       clockSwitchedTraj hs Fs Us A (2 * k + 1) = bodyRetractionStep u h (clockSwitchedTraj hs Fs Us A (2 * k)) ∧
-      clockSwitchedTraj hs Fs Us A (2 * (k + 1)) = quatLeftIsom g_reset hg_norm (clockSwitchedTraj hs Fs Us A (2 * k + 1)) := by
+      clockSwitchedTraj hs Fs Us A (2 * (k + 1)) = quatLeftIsom g_reset (norm_quat_reset u h hA) (clockSwitchedTraj hs Fs Us A (2 * k + 1)) := by
     intro k
     refine ⟨(hper k).1, (hper k).2, ?_, ?_⟩
     · rw [(hper k).1, (hper k).2]
     · rw [(hper (k + 1)).1, (hper k).2]
       change A = g_reset * B
       simp only [g_reset, mul_assoc, quat_star_mul_self_unit hB_norm, mul_one]
-  exact ⟨hnorm_tr, hper_full, (hper 0).1, (hper 0).2, (hper 1).1⟩
+  exact ⟨hB_norm, hg_norm, hB_ne_A, hEB_lt, hnorm_tr, hper_full, (hper 0).1, (hper 0).2, (hper 1).1⟩
 
-private lemma thm1_part_b2c {D : ℕ} (hD : 2 ≤ D) (h : ℝ) (hh0 : 0 < h) (hh2 : h ≤ 2) :
+private lemma thm1_part_b2c {D : ℕ} (hD : 2 ≤ D) (c₀ s₀ h : ℝ)
+    (hcs₀ : c₀ ^ 2 + s₀ ^ 2 = 1) (hc_pos : 0 < |c₀|) (hc_lt1 : |c₀| < 1)
+    (hh0 : 0 < h) (hh2 : h ≤ 2) :
     let e0 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ)
     let e1 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨1, by omega⟩ (1 : ℝ)
-    let A : EuclideanSpace ℝ (Fin D) := (3 / 5 : ℝ) • e0 + (4 / 5 : ℝ) • e1
+    let A : EuclideanSpace ℝ (Fin D) := c₀ • e0 + s₀ • e1
     let B := bodyRetractionStep e0 h A
-    ‖B‖ = 1 ∧ B ≠ A ∧ nematicEnergy e0 B < nematicEnergy e0 A ∧
-    ∃ (R_reset : Matrix (Fin D) (Fin D) ℝ) (hR_orth : IsOrthogonal R_reset),
-      R_reset.det = 1 ∧
-      let hs : ℕ → ℝ := fun t => if t % 2 = 0 then h else 0
-      let Fs : ℕ → EuclideanSpace ℝ (Fin D) → EuclideanSpace ℝ (Fin D) := fun _ => nematicBodyField e0
-      let Us : ℕ → (EuclideanSpace ℝ (Fin D) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin D)) := fun t =>
-        if t % 2 = 0 then LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin D))
-        else orthMatIsom R_reset hR_orth
-      let tr := clockSwitchedTraj hs Fs Us A
-      (∀ t, ‖tr t‖ = 1) ∧
-      (∀ k : ℕ, tr (2 * k) = A ∧ tr (2 * k + 1) = B ∧
-        tr (2 * k + 1) = bodyRetractionStep e0 h (tr (2 * k)) ∧
-        tr (2 * (k + 1)) = orthMatIsom R_reset hR_orth (tr (2 * k + 1))) ∧
-      tr 0 = A ∧ tr 1 = B ∧ tr 2 = A := by
+    let R_reset : Matrix (Fin D) (Fin D) ℝ :=
+      planarRot01Mat D (planarResetCos c₀ s₀ h) (planarResetSin c₀ s₀ h)
+    let U_reset := planarRot01Isom hD (planarResetCos c₀ s₀ h) (planarResetSin c₀ s₀ h)
+      (planarReset_sq_add_sq hcs₀ h)
+    let hs : ℕ → ℝ := fun t => if t % 2 = 0 then h else 0
+    let Fs : ℕ → EuclideanSpace ℝ (Fin D) → EuclideanSpace ℝ (Fin D) := fun _ => nematicBodyField e0
+    let Us : ℕ → (EuclideanSpace ℝ (Fin D) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin D)) := fun t =>
+      if t % 2 = 0 then LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin D))
+      else U_reset
+    let tr := clockSwitchedTraj hs Fs Us A
+    ‖A‖ = 1 ∧ ‖B‖ = 1 ∧ B ≠ A ∧ nematicEnergy e0 B < nematicEnergy e0 A ∧
+    IsOrthogonal R_reset ∧ R_reset.det = 1 ∧
+    (∀ t, ‖tr t‖ = 1) ∧
+    (∀ k : ℕ, tr (2 * k) = A ∧ tr (2 * k + 1) = B ∧
+      tr (2 * k + 1) = bodyRetractionStep e0 h (tr (2 * k)) ∧
+      tr (2 * (k + 1)) = U_reset (tr (2 * k + 1))) ∧
+    tr 0 = A ∧ tr 1 = B ∧ tr 2 = A := by
   dsimp only
   set e0 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ)
   set e1 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨1, by omega⟩ (1 : ℝ)
-  set A : EuclideanSpace ℝ (Fin D) := (3 / 5 : ℝ) • e0 + (4 / 5 : ℝ) • e1
+  set A : EuclideanSpace ℝ (Fin D) := c₀ • e0 + s₀ • e1
   set B := bodyRetractionStep e0 h A
   have he0_norm : ‖e0‖ = 1 := by simp [e0]
   have he1_norm : ‖e1‖ = 1 := by simp [e1]
@@ -1708,28 +1892,27 @@ private lemma thm1_part_b2c {D : ℕ} (hD : 2 ≤ D) (h : ℝ) (hh0 : 0 < h) (hh
       rw [← real_inner_self_eq_norm_sq]
       simp only [A, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
         he00, he11, he01, he10]
-      norm_num
+      nlinarith
     nlinarith [norm_nonneg A]
-  have hA_inner : inner ℝ e0 A = 3 / 5 := by
-    simp only [A, inner_add_right, real_inner_smul_right, he00, he01]; norm_num
+  have hA_inner : inner ℝ e0 A = c₀ := by
+    simp only [A, inner_add_right, real_inner_smul_right, he00, he01]; ring
   have hLyap := bodyRetractionStep_strictLyapunov he0_norm hh0 hh2
   have hB_norm : ‖B‖ = 1 := (hLyap A hA_norm).1
   have hB_ne_A : B ≠ A := by
     intro hfix
     rw [bodyRetractionStep_fixed_iff he0_norm hA_norm hh0] at hfix
     rcases hfix with h0 | h1 | hm1
-    · rw [hA_inner] at h0; norm_num at h0
+    · rw [hA_inner] at h0; rw [h0, abs_zero] at hc_pos; linarith
     · have := congrArg (fun v => inner ℝ e0 v) h1
-      rw [hA_inner, he00] at this; norm_num at this
+      rw [hA_inner, he00] at this; rw [this] at hc_lt1; norm_num at hc_lt1
     · have := congrArg (fun v => inner ℝ e0 v) hm1
-      rw [hA_inner, inner_neg_right, he00] at this; norm_num at this
+      rw [hA_inner, inner_neg_right, he00] at this; rw [this] at hc_lt1; norm_num at hc_lt1
   have hEB_lt : nematicEnergy e0 B < nematicEnergy e0 A := (hLyap A hA_norm).2.2 hB_ne_A
   have hA1 : inner ℝ A A = 1 := by rw [real_inner_self_eq_norm_sq, hA_norm]; norm_num
-  set denom := Real.sqrt (1 + h ^ 2 * (3 / 5 : ℝ) ^ 2 * (1 - (3 / 5 : ℝ) ^ 2))
-  have hB_span : B = ((3 / 5 + h * (3 / 5) * (16 / 25)) / denom) • e0 +
-      ((4 / 5 - h * (9 / 25) * (4 / 5)) / denom) • e1 := by
+  set denom := Real.sqrt (1 + h ^ 2 * c₀ ^ 2 * (1 - c₀ ^ 2))
+  have hB_span : B = (bodyRetractCos c₀ h) • e0 + (bodyRetractSin c₀ s₀ h) • e1 := by
     have hraw_eq : A + h • nematicBodyField e0 A =
-        (3 / 5 + h * (3 / 5) * (16 / 25)) • e0 + (4 / 5 - h * (9 / 25) * (4 / 5)) • e1 := by
+        (c₀ * (1 + h * (1 - c₀ ^ 2))) • e0 + (s₀ * (1 - h * c₀ ^ 2)) • e1 := by
       rw [nematicBodyField_eq e0 A, hA_inner]
       ext i
       simp only [A, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
@@ -1739,48 +1922,53 @@ private lemma thm1_part_b2c {D : ℕ} (hD : 2 ≤ D) (h : ℝ) (hh0 : 0 < h) (hh
         (nematicBodyField_tangent e0 A hA1)
       rw [nematicBodyField_norm_sq he0_norm hA_norm, hA_inner] at hsq
       have hsq' : ‖A + h • nematicBodyField e0 A‖ ^ 2
-          = 1 + h ^ 2 * (3 / 5 : ℝ) ^ 2 * (1 - (3 / 5 : ℝ) ^ 2) := by linarith
+          = 1 + h ^ 2 * c₀ ^ 2 * (1 - c₀ ^ 2) := by linarith
       unfold denom
       rw [← hsq', Real.sqrt_sq (norm_nonneg _)]
     unfold B bodyRetractionStep normalizedResidualUpdate NormedSpace.normalize
+      bodyRetractCos bodyRetractSin
     rw [hnorm_raw, hraw_eq, smul_add, smul_smul, smul_smul]
-    simp only [div_eq_inv_mul]
-  set cB := (3 / 5 + h * (3 / 5) * (16 / 25)) / denom
-  set sB := (4 / 5 - h * (9 / 25) * (4 / 5)) / denom
-  have hcsB : cB ^ 2 + sB ^ 2 = 1 := by
-    have h1 : ‖cB • e0 + sB • e1‖ ^ 2 = 1 := by rw [← hB_span, hB_norm]; norm_num
+    simp only [denom, div_eq_inv_mul]
+  have hcsB : (bodyRetractCos c₀ h) ^ 2 + (bodyRetractSin c₀ s₀ h) ^ 2 = 1 := by
+    have h1 : ‖(bodyRetractCos c₀ h) • e0 + (bodyRetractSin c₀ s₀ h) • e1‖ ^ 2 = 1 := by
+      rw [← hB_span, hB_norm]; norm_num
     rw [← real_inner_self_eq_norm_sq] at h1
     simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
       he00, he11, he01, he10] at h1
     linarith
-  let cR := (3 / 5 : ℝ) * cB + (4 / 5 : ℝ) * sB
-  let sR := (4 / 5 : ℝ) * cB - (3 / 5 : ℝ) * sB
-  have hcsR : cR ^ 2 + sR ^ 2 = 1 := by
-    have : cR ^ 2 + sR ^ 2 = ((3 / 5 : ℝ) ^ 2 + (4 / 5 : ℝ) ^ 2) * (cB ^ 2 + sB ^ 2) := by
-      dsimp only [cR, sR]; ring
-    rw [this, hcsB]; norm_num
-  let R_reset := planarRot01Mat D cR sR
+  have hcsR : (planarResetCos c₀ s₀ h) ^ 2 + (planarResetSin c₀ s₀ h) ^ 2 = 1 :=
+    planarReset_sq_add_sq hcs₀ h
+  let R_reset := planarRot01Mat D (planarResetCos c₀ s₀ h) (planarResetSin c₀ s₀ h)
   have hR_orth : IsOrthogonal R_reset := isOrthogonal_planarRot01Mat hD hcsR
   have hR_det : R_reset.det = 1 := det_planarRot01Mat hD hcsR
+  let U_reset := planarRot01Isom hD (planarResetCos c₀ s₀ h) (planarResetSin c₀ s₀ h) hcsR
   let hs : ℕ → ℝ := fun t => if t % 2 = 0 then h else 0
   let Fs : ℕ → EuclideanSpace ℝ (Fin D) → EuclideanSpace ℝ (Fin D) := fun _ => nematicBodyField e0
   let Us : ℕ → (EuclideanSpace ℝ (Fin D) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin D)) := fun t =>
     if t % 2 = 0 then LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin D))
-    else orthMatIsom R_reset hR_orth
-  refine ⟨hB_norm, hB_ne_A, hEB_lt, R_reset, hR_orth, hR_det, ?_⟩
+    else U_reset
   have hnorm_tr : ∀ t, ‖clockSwitchedTraj hs Fs Us A t‖ = 1 :=
     norm_clockSwitchedTraj hs Fs Us hA_norm (fun _ x hx1 => nematicBodyField_tangent e0 x hx1)
-  have hreset_B : orthMatIsom R_reset hR_orth B = A := by
+  have hreset_B : U_reset B = A := by
     rw [hB_span]
-    change WithLp.toLp 2 (R_reset *ᵥ (cB • e0 + sB • e1).ofLp) = A
-    have hm := planarRot01Mat_mulVec_span hD cR sR cB sB
+    change WithLp.toLp 2 (R_reset *ᵥ ((bodyRetractCos c₀ h) • e0 + (bodyRetractSin c₀ s₀ h) • e1).ofLp) = A
+    have hm := planarRot01Mat_mulVec_span hD (planarResetCos c₀ s₀ h) (planarResetSin c₀ s₀ h)
+      (bodyRetractCos c₀ h) (bodyRetractSin c₀ s₀ h)
     dsimp only at hm
     rw [hm]
-    have hc_id : cR * cB - sR * sB = 3 / 5 := by
-      have : cR * cB - sR * sB = (3 / 5 : ℝ) * (cB ^ 2 + sB ^ 2) := by dsimp only [cR, sR]; ring
+    have hc_id : planarResetCos c₀ s₀ h * bodyRetractCos c₀ h
+        - planarResetSin c₀ s₀ h * bodyRetractSin c₀ s₀ h = c₀ := by
+      have : planarResetCos c₀ s₀ h * bodyRetractCos c₀ h
+          - planarResetSin c₀ s₀ h * bodyRetractSin c₀ s₀ h
+          = c₀ * ((bodyRetractCos c₀ h) ^ 2 + (bodyRetractSin c₀ s₀ h) ^ 2) := by
+        unfold planarResetCos planarResetSin; ring
       rw [this, hcsB, mul_one]
-    have hs_id : sR * cB + cR * sB = 4 / 5 := by
-      have : sR * cB + cR * sB = (4 / 5 : ℝ) * (cB ^ 2 + sB ^ 2) := by dsimp only [cR, sR]; ring
+    have hs_id : planarResetSin c₀ s₀ h * bodyRetractCos c₀ h
+        + planarResetCos c₀ s₀ h * bodyRetractSin c₀ s₀ h = s₀ := by
+      have : planarResetSin c₀ s₀ h * bodyRetractCos c₀ h
+          + planarResetCos c₀ s₀ h * bodyRetractSin c₀ s₀ h
+          = s₀ * ((bodyRetractCos c₀ h) ^ 2 + (bodyRetractSin c₀ s₀ h) ^ 2) := by
+        unfold planarResetCos planarResetSin; ring
       rw [this, hcsB, mul_one]
     rw [hc_id, hs_id]
   have hper : ∀ k : ℕ, clockSwitchedTraj hs Fs Us A (2 * k) = A ∧
@@ -1800,7 +1988,7 @@ private lemma thm1_part_b2c {D : ℕ} (hD : 2 ≤ D) (h : ℝ) (hh0 : 0 < h) (hh
         change Us (2 * k + 1) (normalizedResidualUpdate (hs (2 * k + 1)) (Fs (2 * k + 1))
           (clockSwitchedTraj hs Fs Us A (2 * k + 1))) = A
         have hhs1 : hs (2 * k + 1) = 0 := by simp [hs]
-        have hUs1 : Us (2 * k + 1) = orthMatIsom R_reset hR_orth := by simp [Us]
+        have hUs1 : Us (2 * k + 1) = U_reset := by simp [Us]
         rw [ih.2, hhs1, hUs1, normalizedResidualUpdate_zero_step _ B hB_norm]
         exact hreset_B
       have hstep_odd : clockSwitchedTraj hs Fs Us A (2 * (k + 1) + 1) = B := by
@@ -1814,12 +2002,13 @@ private lemma thm1_part_b2c {D : ℕ} (hD : 2 ≤ D) (h : ℝ) (hh0 : 0 < h) (hh
   have hper_full : ∀ k : ℕ, clockSwitchedTraj hs Fs Us A (2 * k) = A ∧
       clockSwitchedTraj hs Fs Us A (2 * k + 1) = B ∧
       clockSwitchedTraj hs Fs Us A (2 * k + 1) = bodyRetractionStep e0 h (clockSwitchedTraj hs Fs Us A (2 * k)) ∧
-      clockSwitchedTraj hs Fs Us A (2 * (k + 1)) = orthMatIsom R_reset hR_orth (clockSwitchedTraj hs Fs Us A (2 * k + 1)) := by
+      clockSwitchedTraj hs Fs Us A (2 * (k + 1)) = U_reset (clockSwitchedTraj hs Fs Us A (2 * k + 1)) := by
     intro k
     refine ⟨(hper k).1, (hper k).2, ?_, ?_⟩
     · rw [(hper k).1, (hper k).2]
     · rw [(hper (k + 1)).1, (hper k).2, hreset_B]
-  exact ⟨hnorm_tr, hper_full, (hper 0).1, (hper 0).2, (hper 1).1⟩
+  exact ⟨hA_norm, hB_norm, hB_ne_A, hEB_lt, hR_orth, hR_det, hnorm_tr, hper_full,
+    (hper 0).1, (hper 0).2, (hper 1).1⟩
 
 private lemma thm1_part_b2d {D : ℕ} (hD : 3 ≤ D) (h : ℝ) (hh0 : 0 < h) (hh2 : h ≤ 2) :
     let e0 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ)
@@ -2119,9 +2308,85 @@ private lemma thm1_part_b2d {D : ℕ} (hD : 3 ≤ D) (h : ℝ) (hh0 : 0 < h) (hh
       htr2_ne, htr2_neg, htr3_ne, htr3_neg, by rw [htr3_in_e2]; exact hcB_pos,
       htr4_eq, htr4_ne, htr4_neg, htr4_en, htr3_en_neg⟩
 
-/-- **Theorem 1 — Autonomous Lyapunov Ceiling vs. Multi-Band `C0 ↔ C2` Depth Expressivity
-(Rung 0, `.rooted` via `MotherPrimitive.motherEnergy`, `Kuramoto.kuramotoEnergy`/`kuramotoGrad`,
-`loheRHS`, `NormalizedResidualRetraction.sphereRetraction`, & `LoheContinuousDepthLimit`).** -/
+private lemma thm1_part_b3c {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    (field : ℝ → E → E) (curve : ℝ → E) (L_lip M_bound K_var : ℝ)
+    (hL : 0 ≤ L_lip) (hM : 0 ≤ M_bound) (hK : 0 ≤ K_var)
+    (hunit : ∀ t : ℝ, ‖curve t‖ = 1)
+    (htan : ∀ t : ℝ, ∀ x : E, inner ℝ x x = 1 → inner ℝ (field t x) x = 0)
+    (hLip : ∀ t : ℝ, ∀ x z : E, ‖x‖ = 1 → ‖z‖ = 1 → ‖field t x - field t z‖ ≤ L_lip * ‖x - z‖)
+    (hbound : ∀ t : ℝ, ‖field t (curve t)‖ ≤ M_bound)
+    (hint : ∀ t h : ℝ, 0 ≤ h →
+      IntervalIntegrable (fun s => field s (curve s)) MeasureTheory.volume t (t + h))
+    (hexact : ∀ t h : ℝ, 0 ≤ h →
+      curve (t + h) = curve t + ∫ s in t..t + h, field s (curve s))
+    (hvar : ∀ t h : ℝ, 0 ≤ h → ∀ s ∈ Set.Ioc t (t + h),
+      ‖field s (curve s) - field t (curve t)‖ ≤ K_var * (s - t)) :
+    let approx : ℕ → ℕ → E := fun N =>
+      clockSwitchedTraj (fun _ => 1 / (N : ℝ)) (fun n => field ((n : ℝ) / (N : ℝ)))
+        (fun _ => LinearIsometryEquiv.refl ℝ E) (curve 0)
+    let τ : ℝ := (1 / 2 : ℝ) * M_bound ^ 2 + K_var / 2
+    (∀ N : ℕ, 1 ≤ N → dist (approx N N) (curve 1) ≤ (τ * Real.exp L_lip) / (N : ℝ)) ∧
+    Tendsto (fun N => dist (approx N N) (curve 1)) atTop (nhds 0) := by
+  dsimp only
+  let F : ℕ → ℕ → E → E := fun N n => field ((n : ℝ) / (N : ℝ))
+  let U : ℕ → ℕ → (E ≃ₗᵢ[ℝ] E) := fun _ _ => LinearIsometryEquiv.refl ℝ E
+  let step : ℕ → ℕ → E → E := fun N => clockSwitchedStep (fun _ => 1 / (N : ℝ)) (F N) (U N)
+  let approx : ℕ → ℕ → E := fun N => clockSwitchedTraj (fun _ => 1 / (N : ℝ)) (F N) (U N) (curve 0)
+  let reference : ℕ → ℕ → E := fun N n => curve ((n : ℝ) / (N : ℝ))
+  let τ : ℝ := (1 / 2 : ℝ) * M_bound ^ 2 + K_var / 2
+  have hτ : 0 ≤ τ := by unfold τ; positivity
+  have happrox_unit : ∀ N n, ‖approx N n‖ = 1 := fun N n =>
+    norm_clockSwitchedTraj _ (F N) (U N) (hunit 0) (fun n x hx => htan _ x hx) n
+  have hbound_N : ∀ N : ℕ, 1 ≤ N → dist (approx N N) (curve 1) ≤ (τ * Real.exp L_lip) / (N : ℝ) := by
+    intro N hN
+    have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (Nat.zero_lt_of_lt hN)
+    have href_N : reference N N = curve 1 := by
+      simp only [reference, div_self hNpos.ne']
+    rw [← href_N]
+    refine endpointError_le_inv_depth (fun n => dist (approx N n) (reference N n)) L_lip τ N
+      (by simp [approx, reference, clockSwitchedTraj]) (fun n => ?_) hN hL hτ
+    have hstable : dist (step N n (approx N n)) (step N n (reference N n)) ≤
+        (1 + (1 / (N : ℝ)) * L_lip) * dist (approx N n) (reference N n) := by
+      have h1a : inner ℝ (approx N n) (approx N n) = 1 := by
+        rw [real_inner_self_eq_norm_sq, happrox_unit N n]; norm_num
+      have h1r : inner ℝ (reference N n) (reference N n) = 1 := by
+        rw [real_inner_self_eq_norm_sq, hunit _]; norm_num
+      exact dist_clockSwitchedStep_le (fun _ => 1 / (N : ℝ)) (F N) (U N) L_lip n
+        (happrox_unit N n) (hunit _) (htan _ _ h1a) (htan _ _ h1r)
+        (by positivity) (hLip _ _ _ (happrox_unit N n) (hunit _))
+    have hlocal : dist (step N n (reference N n)) (reference N (n + 1)) ≤ τ * (1 / (N : ℝ)) ^ 2 := by
+      set t : ℝ := (n : ℝ) / (N : ℝ)
+      set h : ℝ := 1 / (N : ℝ)
+      have hh : 0 ≤ h := by positivity
+      have hstep_eq : step N n (reference N n) = normalizedResidualUpdate h (field t) (curve t) := rfl
+      have href_next : reference N (n + 1) = curve (t + h) := by
+        simp only [reference, t, h, Nat.cast_add, Nat.cast_one, add_div]
+      rw [hstep_eq, href_next, dist_eq_norm]
+      have h1r : inner ℝ (curve t) (curve t) = 1 := by
+        rw [real_inner_self_eq_norm_sq, hunit t]; norm_num
+      have hode := normalizedResidualUpdate_ode_localError_le field curve t h K_var hh h1r
+        (htan t (curve t) h1r) (hint t h hh) (hexact t h hh) (hvar t h hh)
+      have hsq_le : ‖field t (curve t)‖ ^ 2 ≤ M_bound ^ 2 := by
+        have hb := hbound t
+        nlinarith [norm_nonneg (field t (curve t))]
+      calc ‖normalizedResidualUpdate h (field t) (curve t) - curve (t + h)‖
+          ≤ (1 / 2 : ℝ) * h ^ 2 * ‖field t (curve t)‖ ^ 2 + (K_var / 2) * h ^ 2 := hode
+        _ ≤ (1 / 2 : ℝ) * h ^ 2 * M_bound ^ 2 + (K_var / 2) * h ^ 2 := by
+            have : (1 / 2 : ℝ) * h ^ 2 * ‖field t (curve t)‖ ^ 2 ≤ (1 / 2 : ℝ) * h ^ 2 * M_bound ^ 2 :=
+              mul_le_mul_of_nonneg_left hsq_le (by positivity)
+            linarith
+        _ = τ * h ^ 2 := by unfold τ; ring
+    exact nonautonomous_oneStepError_le (step N) (approx N) (reference N)
+      (1 / (N : ℝ)) L_lip τ n rfl hstable hlocal
+  refine ⟨hbound_N, ?_⟩
+  refine squeeze_zero' (Eventually.of_forall fun N => dist_nonneg) ?_
+    (tendsto_const_div_atTop_nhds_zero_nat (τ * Real.exp L_lip))
+  filter_upwards [Filter.eventually_ge_atTop 1] with N hN
+  exact hbound_N N hN
+
+/-- **Theorem 1 — Strict-Lyapunov Dissipative Ceiling vs. Non-Dissipative Isometric-Transport
+Escape & Multi-Tick Compositional Depth (Rung 0, `.rooted` via `Kuramoto.kuramotoEnergy`,
+`Kuramoto.kuramotoGrad`, and `BridgeLohe.loheRHS`).** -/
 theorem autonomous_vs_multiband_depth_expressivity :
     -- (a1) General discrete autonomous strict-Lyapunov ceiling
     (∀ {X : Type*} (S : Set X) (E : X → ℝ) (step : X → X),
@@ -2151,7 +2416,7 @@ theorem autonomous_vs_multiband_depth_expressivity :
             iterTraj step x₀ t₁ = x_star) ∧
           (∀ t, iterTraj step x₀ t ≠ x_star →
             E (iterTraj step x₀ (t + 1)) < E (iterTraj step x₀ t)))) ∧
-    -- (a2) Continuous autonomous gradient-flow ceiling & MotherPrimitive U(1)/Kuramoto weld
+    -- (a2) Continuous autonomous gradient-flow ceiling & Kuramoto / MotherPrimitive U(1) weld
     ((∀ {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
         (H : F → ℝ) (φ g : ℝ → F),
         (∀ t, HasGradientAt H (g t) (φ t)) →
@@ -2175,8 +2440,18 @@ theorem autonomous_vs_multiband_depth_expressivity :
           ∀ t, 0 ≤ t → motherEnergy (Spine.Kr K) u1UntwistedConn (u1MatrixState (φ t)) < E_barrier) ∧
         (∀ t₁ t₂, t₁ ≤ t₂ → φ t₂ = φ t₁ → ∀ s ∈ Set.Icc t₁ t₂, φ s = φ t₁) ∧
         (¬ ∃ t₁ t₂ t₃ : ℝ, t₁ < t₂ ∧ t₂ < t₃ ∧ φ t₁ = φ t₃ ∧ φ t₂ ≠ φ t₁))) ∧
-    -- (a3) Discrete MotherPrimitive / sphereRetraction / loheRHS double-well basin lock
+    -- (a3) Discrete sphereRetraction / loheRHS double-well lock, exact identities, & h ≤ 2 sharpness
     ((∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+        (u x : E) (h : ℝ), ‖u‖ = 1 → ‖x‖ = 1 →
+        let c := inner ℝ u x
+        inner ℝ (nematicBodyField u x) x = 0 ∧
+        ‖bodyRetractionStep u h x‖ = 1 ∧
+        inner ℝ u (bodyRetractionStep u h x)
+          = c * (1 + h * (1 - c ^ 2)) / Real.sqrt (1 + h ^ 2 * c ^ 2 * (1 - c ^ 2)) ∧
+        nematicEnergy u (bodyRetractionStep u h x) - nematicEnergy u x
+          = -((1 / 2 : ℝ) * c ^ 2 * h * (1 - c ^ 2) * (2 + h * (1 - 2 * c ^ 2)) /
+              (1 + h ^ 2 * c ^ 2 * (1 - c ^ 2)))) ∧
+     (∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
         (u : E) (h : ℝ), ‖u‖ = 1 → 0 < h → h ≤ 2 →
         IsStrictLyapunovOn (unitSphereSet E) (nematicEnergy u) (bodyRetractionStep u h) ∧
         posBasin u ⊆ sublevelSet (unitSphereSet E) (nematicEnergy u) 0 ∧
@@ -2193,6 +2468,10 @@ theorem autonomous_vs_multiband_depth_expressivity :
           iterTraj (bodyRetractionStep u h) x₀ t ∈ posBasin u ∧
           iterTraj (bodyRetractionStep u h) x₀ t ∉ negBasin u ∧
           nematicEnergy u (iterTraj (bodyRetractionStep u h) x₀ t) < 0)) ∧
+     (∀ h : ℝ, 2 < h →
+        (∃ x ∈ unitSphereSet ℍ,
+          nematicEnergy (1 : ℍ) x < nematicEnergy (1 : ℍ) (bodyRetractionStep (1 : ℍ) h x)) ∧
+        ¬ IsStrictLyapunovOn (unitSphereSet ℍ) (nematicEnergy (1 : ℍ)) (bodyRetractionStep (1 : ℍ) h)) ∧
      (∀ {D : ℕ} (u x : EuclideanSpace ℝ (Fin D)),
         nematicEnergy u x =
           (1 / 2 : ℝ) * motherEnergy (Spine.Kr procrustesBondCoupling)
@@ -2205,91 +2484,97 @@ theorem autonomous_vs_multiband_depth_expressivity :
         (∀ t, InnerProductSpace.IsConstrainedGradientFor (nematicEnergy u) q t →
           -t = loheRHS q (-(inner ℝ u q) • u) ∧
           -t = nematicBodyField u q))) ∧
-    -- (b1) Strict escape: explicit clock-switched C0 ↔ C2 barrier crossing & stage switching (SO(D) and SU(2) ≅ S³)
+    -- (b1) Escape from dissipative basin lock via explicit SO(D) & non-abelian SU(2) isometric transport + C0 settle
     ((∀ {D : ℕ} (hD : 2 ≤ D) (h : ℝ), 0 < h → h ≤ 2 →
         let e0 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ)
         let e1 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨1, by omega⟩ (1 : ℝ)
         let x₀ : EuclideanSpace ℝ (Fin D) := (3 / 5 : ℝ) • e0 + (4 / 5 : ℝ) • e1
+        let R₁ : Matrix (Fin D) (Fin D) ℝ := planarRot01Mat D (4 / 5) (3 / 5)
+        let R₂ : Matrix (Fin D) (Fin D) ℝ := planarRot01Mat D (3 / 5) (4 / 5)
+        let hs : ℕ → ℝ := fun t => if t = 2 then h else 0
+        let Fs : ℕ → EuclideanSpace ℝ (Fin D) → EuclideanSpace ℝ (Fin D) := fun _ => nematicBodyField e0
+        let Us : ℕ → (EuclideanSpace ℝ (Fin D) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin D)) := fun t =>
+          if t = 0 then planarRot01Isom hD (4 / 5) (3 / 5) (by norm_num)
+          else if t = 1 then planarRot01Isom hD (3 / 5) (4 / 5) (by norm_num)
+          else LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin D))
+        let tr := clockSwitchedTraj hs Fs Us x₀
         x₀ ∈ posBasin e0 ∧
         nematicEnergy e0 x₀ = -(9 / 50 : ℝ) ∧
         (∀ t, iterTraj (bodyRetractionStep e0 h) x₀ t ∈ posBasin e0 ∧
           iterTraj (bodyRetractionStep e0 h) x₀ t ∉ negBasin e0 ∧
           nematicEnergy e0 (iterTraj (bodyRetractionStep e0 h) x₀ t) ≤ -(9 / 50 : ℝ)) ∧
-        (∃ (R₁ R₂ : Matrix (Fin D) (Fin D) ℝ) (hR₁ : IsOrthogonal R₁) (hR₂ : IsOrthogonal R₂),
-          R₁.det = 1 ∧ R₂.det = 1 ∧
-          let hs : ℕ → ℝ := fun t => if t = 2 then h else 0
-          let Fs : ℕ → EuclideanSpace ℝ (Fin D) → EuclideanSpace ℝ (Fin D) := fun _ => nematicBodyField e0
-          let Us : ℕ → (EuclideanSpace ℝ (Fin D) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin D)) := fun t =>
-            if t = 0 then orthMatIsom R₁ hR₁
-            else if t = 1 then orthMatIsom R₂ hR₂
-            else LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin D))
-          let tr := clockSwitchedTraj hs Fs Us x₀
-          (∀ t, ‖tr t‖ = 1) ∧
-          tr 0 = x₀ ∧
-          tr 1 = e1 ∧ nematicEnergy e0 (tr 1) = 0 ∧ nematicEnergy e0 x₀ < nematicEnergy e0 (tr 1) ∧
-          tr 2 ∈ negBasin e0 ∧ nematicEnergy e0 (tr 2) = -(8 / 25 : ℝ) ∧
-          tr 3 = bodyRetractionStep e0 h (tr 2) ∧
-          tr 3 ∈ negBasin e0 ∧ nematicEnergy e0 (tr 3) < nematicEnergy e0 (tr 2))) ∧
+        IsOrthogonal R₁ ∧ R₁.det = 1 ∧
+        IsOrthogonal R₂ ∧ R₂.det = 1 ∧
+        (∀ t, ‖tr t‖ = 1) ∧
+        tr 0 = x₀ ∧
+        tr 1 = e1 ∧ nematicEnergy e0 (tr 1) = 0 ∧ nematicEnergy e0 x₀ < nematicEnergy e0 (tr 1) ∧
+        tr 2 ∈ negBasin e0 ∧ nematicEnergy e0 (tr 2) = -(8 / 25 : ℝ) ∧
+        tr 3 = bodyRetractionStep e0 h (tr 2) ∧
+        tr 3 ∈ negBasin e0 ∧ nematicEnergy e0 (tr 3) < nematicEnergy e0 (tr 2)) ∧
      (∀ (h : ℝ), 0 < h → h ≤ 2 →
         let q₀ : ℍ := ⟨3 / 5, 4 / 5, 0, 0⟩
+        let hs : ℕ → ℝ := fun t => if t = 2 then h else 0
+        let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField (1 : ℍ)
+        let Us : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
+          if t = 0 then quatLeftIsom su2EscG1 norm_su2EscG1
+          else if t = 1 then quatLeftIsom su2EscG2 norm_su2EscG2
+          else LinearIsometryEquiv.refl ℝ ℍ
+        let tr := clockSwitchedTraj hs Fs Us q₀
         q₀ ∈ posBasin (1 : ℍ) ∧
         nematicEnergy (1 : ℍ) q₀ = -(9 / 50 : ℝ) ∧
         (∀ t, iterTraj (bodyRetractionStep (1 : ℍ) h) q₀ t ∈ posBasin (1 : ℍ) ∧
           iterTraj (bodyRetractionStep (1 : ℍ) h) q₀ t ∉ negBasin (1 : ℍ)) ∧
-        (∃ (g₁ g₂ : ℍ) (hg₁ : ‖g₁‖ = 1) (hg₂ : ‖g₂‖ = 1),
-          let hs : ℕ → ℝ := fun t => if t = 2 then h else 0
-          let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField (1 : ℍ)
-          let Us : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
-            if t = 0 then quatLeftIsom g₁ hg₁
-            else if t = 1 then quatLeftIsom g₂ hg₂
-            else LinearIsometryEquiv.refl ℝ ℍ
-          let tr := clockSwitchedTraj hs Fs Us q₀
-          (∀ t, ‖tr t‖ = 1) ∧
-          tr 0 = q₀ ∧
-          tr 1 = SpineSU2.qI ∧ nematicEnergy (1 : ℍ) (tr 1) = 0 ∧
-          nematicEnergy (1 : ℍ) q₀ < nematicEnergy (1 : ℍ) (tr 1) ∧
-          tr 2 ∈ negBasin (1 : ℍ) ∧ nematicEnergy (1 : ℍ) (tr 2) = -(8 / 25 : ℝ) ∧
-          tr 3 = bodyRetractionStep (1 : ℍ) h (tr 2) ∧
-          tr 3 ∈ negBasin (1 : ℍ) ∧ nematicEnergy (1 : ℍ) (tr 3) < nematicEnergy (1 : ℍ) (tr 2)))) ∧
-    -- (b2) Strict escape: unconditional periodic-orbit impossibility vs. explicit alternating C0 ↔ C2 orbits & active 3-band modulation
+        su2EscG1 * su2EscG2 ≠ su2EscG2 * su2EscG1 ∧
+        (∀ t, ‖tr t‖ = 1) ∧
+        tr 0 = q₀ ∧
+        tr 1 = SpineSU2.qI ∧ nematicEnergy (1 : ℍ) (tr 1) = 0 ∧
+        nematicEnergy (1 : ℍ) q₀ < nematicEnergy (1 : ℍ) (tr 1) ∧
+        tr 2 = ⟨-(4 / 5), 0, 0, -(3 / 5)⟩ ∧ (tr 2).imK = -(3 / 5 : ℝ) ∧
+        tr 2 ∈ negBasin (1 : ℍ) ∧ nematicEnergy (1 : ℍ) (tr 2) = -(8 / 25 : ℝ) ∧
+        tr 3 = bodyRetractionStep (1 : ℍ) h (tr 2) ∧
+        tr 3 ∈ negBasin (1 : ℍ) ∧ nematicEnergy (1 : ℍ) (tr 3) < nematicEnergy (1 : ℍ) (tr 2))) ∧
+    -- (b2) Strict-Lyapunov 2-cycle impossibility vs. explicit alternating C0 ↔ C2 orbits & 3-slot operator composition
     ((∀ {X : Type*} (S : Set X) (A B : X), A ∈ S → B ∈ S → A ≠ B →
         ¬ ∃ (E : X → ℝ) (step : X → X), IsStrictLyapunovOn S E step ∧ step A = B ∧ step B = A) ∧
-     (∀ (u A : ℍ) (h : ℝ), ‖u‖ = 1 → ‖A‖ = 1 →
+     (∀ (u A : ℍ) (h : ℝ), ‖u‖ = 1 → (hA : ‖A‖ = 1) →
         0 < |inner ℝ u A| → |inner ℝ u A| < 1 → 0 < h → h ≤ 2 →
         let B := bodyRetractionStep u h A
         let g_reset := A * star B
-        ‖B‖ = 1 ∧ B ≠ A ∧ nematicEnergy u B < nematicEnergy u A ∧
-        ∃ (hg_reset : ‖g_reset‖ = 1),
-          let hs : ℕ → ℝ := fun t => if t % 2 = 0 then h else 0
-          let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField u
-          let Us : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
-            if t % 2 = 0 then LinearIsometryEquiv.refl ℝ ℍ
-            else quatLeftIsom g_reset hg_reset
-          let tr := clockSwitchedTraj hs Fs Us A
-          (∀ t, ‖tr t‖ = 1) ∧
-          (∀ k : ℕ, tr (2 * k) = A ∧ tr (2 * k + 1) = B ∧
-            tr (2 * k + 1) = bodyRetractionStep u h (tr (2 * k)) ∧
-            tr (2 * (k + 1)) = quatLeftIsom g_reset hg_reset (tr (2 * k + 1))) ∧
-          tr 0 = A ∧ tr 1 = B ∧ tr 2 = A) ∧
-     (∀ {D : ℕ} (hD : 2 ≤ D) (h : ℝ), 0 < h → h ≤ 2 →
+        let hs : ℕ → ℝ := fun t => if t % 2 = 0 then h else 0
+        let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField u
+        let Us : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
+          if t % 2 = 0 then LinearIsometryEquiv.refl ℝ ℍ
+          else quatLeftIsom g_reset (norm_quat_reset u h hA)
+        let tr := clockSwitchedTraj hs Fs Us A
+        ‖B‖ = 1 ∧ ‖g_reset‖ = 1 ∧ B ≠ A ∧ nematicEnergy u B < nematicEnergy u A ∧
+        (∀ t, ‖tr t‖ = 1) ∧
+        (∀ k : ℕ, tr (2 * k) = A ∧ tr (2 * k + 1) = B ∧
+          tr (2 * k + 1) = bodyRetractionStep u h (tr (2 * k)) ∧
+          tr (2 * (k + 1)) = quatLeftIsom g_reset (norm_quat_reset u h hA) (tr (2 * k + 1))) ∧
+        tr 0 = A ∧ tr 1 = B ∧ tr 2 = A) ∧
+     (∀ {D : ℕ} (hD : 2 ≤ D) (c₀ s₀ h : ℝ) (hcs₀ : c₀ ^ 2 + s₀ ^ 2 = 1),
+        0 < |c₀| → |c₀| < 1 → 0 < h → h ≤ 2 →
         let e0 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ)
         let e1 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨1, by omega⟩ (1 : ℝ)
-        let A : EuclideanSpace ℝ (Fin D) := (3 / 5 : ℝ) • e0 + (4 / 5 : ℝ) • e1
+        let A : EuclideanSpace ℝ (Fin D) := c₀ • e0 + s₀ • e1
         let B := bodyRetractionStep e0 h A
-        ‖B‖ = 1 ∧ B ≠ A ∧ nematicEnergy e0 B < nematicEnergy e0 A ∧
-        ∃ (R_reset : Matrix (Fin D) (Fin D) ℝ) (hR_orth : IsOrthogonal R_reset),
-          R_reset.det = 1 ∧
-          let hs : ℕ → ℝ := fun t => if t % 2 = 0 then h else 0
-          let Fs : ℕ → EuclideanSpace ℝ (Fin D) → EuclideanSpace ℝ (Fin D) := fun _ => nematicBodyField e0
-          let Us : ℕ → (EuclideanSpace ℝ (Fin D) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin D)) := fun t =>
-            if t % 2 = 0 then LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin D))
-            else orthMatIsom R_reset hR_orth
-          let tr := clockSwitchedTraj hs Fs Us A
-          (∀ t, ‖tr t‖ = 1) ∧
-          (∀ k : ℕ, tr (2 * k) = A ∧ tr (2 * k + 1) = B ∧
-            tr (2 * k + 1) = bodyRetractionStep e0 h (tr (2 * k)) ∧
-            tr (2 * (k + 1)) = orthMatIsom R_reset hR_orth (tr (2 * k + 1))) ∧
-          tr 0 = A ∧ tr 1 = B ∧ tr 2 = A) ∧
+        let R_reset : Matrix (Fin D) (Fin D) ℝ :=
+          planarRot01Mat D (planarResetCos c₀ s₀ h) (planarResetSin c₀ s₀ h)
+        let U_reset := planarRot01Isom hD (planarResetCos c₀ s₀ h) (planarResetSin c₀ s₀ h)
+          (planarReset_sq_add_sq hcs₀ h)
+        let hs : ℕ → ℝ := fun t => if t % 2 = 0 then h else 0
+        let Fs : ℕ → EuclideanSpace ℝ (Fin D) → EuclideanSpace ℝ (Fin D) := fun _ => nematicBodyField e0
+        let Us : ℕ → (EuclideanSpace ℝ (Fin D) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin D)) := fun t =>
+          if t % 2 = 0 then LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin D))
+          else U_reset
+        let tr := clockSwitchedTraj hs Fs Us A
+        ‖A‖ = 1 ∧ ‖B‖ = 1 ∧ B ≠ A ∧ nematicEnergy e0 B < nematicEnergy e0 A ∧
+        IsOrthogonal R_reset ∧ R_reset.det = 1 ∧
+        (∀ t, ‖tr t‖ = 1) ∧
+        (∀ k : ℕ, tr (2 * k) = A ∧ tr (2 * k + 1) = B ∧
+          tr (2 * k + 1) = bodyRetractionStep e0 h (tr (2 * k)) ∧
+          tr (2 * (k + 1)) = U_reset (tr (2 * k + 1))) ∧
+        tr 0 = A ∧ tr 1 = B ∧ tr 2 = A) ∧
      (∀ {D : ℕ} (hD : 3 ≤ D) (h : ℝ), 0 < h → h ≤ 2 →
         let e0 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ)
         let e1 : EuclideanSpace ℝ (Fin D) := EuclideanSpace.single ⟨1, by omega⟩ (1 : ℝ)
@@ -2317,7 +2602,7 @@ theorem autonomous_vs_multiband_depth_expressivity :
          tr 3 ≠ tr 2 ∧ tr 3 ∈ negBasin e0 ∧ 0 < inner ℝ e2 (tr 3) ∧
          tr 4 = bodyRetractionStep e0 h (tr 3) ∧ tr 4 ≠ tr 3 ∧ tr 4 ∈ negBasin e0 ∧
          nematicEnergy e0 (tr 4) < nematicEnergy e0 (tr 3) ∧ nematicEnergy e0 (tr 3) < 0))) ∧
-    -- (b3) Exact L-layer non-autonomous schedule representation & LoheContinuousDepthLimit weld
+    -- (b3) L-layer compositional unrolling, fixed-isometry discrete stability, & true continuous-depth O(1/N) ODE limit
     ((∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
         (h : ℕ → ℝ) (F : ℕ → E → E) (U : ℕ → (E ≃ₗᵢ[ℝ] E)) (x₀ : E),
         (∀ L : ℕ, clockSwitchedTraj h F U x₀ L
@@ -2344,15 +2629,37 @@ theorem autonomous_vs_multiband_depth_expressivity :
         let approx : ℕ → ℕ → E := fun N =>
           clockSwitchedTraj (fun _ => 1 / (N : ℝ)) (F N) (U N) (reference N 0)
         (∀ N : ℕ, 1 ≤ N → dist (approx N N) (reference N N) ≤ (τ * Real.exp L_lip) / (N : ℝ)) ∧
-        Tendsto (fun N => dist (approx N N) (reference N N)) atTop (nhds 0))) := by
+        Tendsto (fun N => dist (approx N N) (reference N N)) atTop (nhds 0)) ∧
+     (∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+        (field : ℝ → E → E) (curve : ℝ → E) (L_lip M_bound K_var : ℝ),
+        0 ≤ L_lip → 0 ≤ M_bound → 0 ≤ K_var →
+        (∀ t : ℝ, ‖curve t‖ = 1) →
+        (∀ t : ℝ, ∀ x : E, inner ℝ x x = 1 → inner ℝ (field t x) x = 0) →
+        (∀ t : ℝ, ∀ x z : E, ‖x‖ = 1 → ‖z‖ = 1 → ‖field t x - field t z‖ ≤ L_lip * ‖x - z‖) →
+        (∀ t : ℝ, ‖field t (curve t)‖ ≤ M_bound) →
+        (∀ t h : ℝ, 0 ≤ h →
+          IntervalIntegrable (fun s => field s (curve s)) MeasureTheory.volume t (t + h)) →
+        (∀ t h : ℝ, 0 ≤ h →
+          curve (t + h) = curve t + ∫ s in t..t + h, field s (curve s)) →
+        (∀ t h : ℝ, 0 ≤ h → ∀ s ∈ Set.Ioc t (t + h),
+          ‖field s (curve s) - field t (curve t)‖ ≤ K_var * (s - t)) →
+        let approx : ℕ → ℕ → E := fun N =>
+          clockSwitchedTraj (fun _ => 1 / (N : ℝ)) (fun n => field ((n : ℝ) / (N : ℝ)))
+            (fun _ => LinearIsometryEquiv.refl ℝ E) (curve 0)
+        let τ : ℝ := (1 / 2 : ℝ) * M_bound ^ 2 + K_var / 2
+        (∀ N : ℕ, 1 ≤ N → dist (approx N N) (curve 1) ≤ (τ * Real.exp L_lip) / (N : ℝ)) ∧
+        Tendsto (fun N => dist (approx N N) (curve 1)) atTop (nhds 0))) := by
   refine ⟨fun S E step hL x₀ hx₀ => thm1_part_a1 S E step hL x₀ hx₀,
     ⟨fun H φ g hH hφ => continuous_gradientFlow_ceiling hH hφ, ?_⟩,
-    ⟨fun u h hu hh0 hh2 => thm1_part_a3a u h hu hh0 hh2, ?_, ?_⟩,
+    ⟨fun u x h hu hx => thm1_part_a3_identities u x h hu hx,
+      fun u h hu hh0 hh2 => thm1_part_a3a u h hu hh0 hh2,
+      fun h hh2 => thm1_part_a3_sharp h hh2, ?_, ?_⟩,
     ⟨fun hD h hh0 hh2 => thm1_part_b1a hD h hh0 hh2, fun h hh0 hh2 => thm1_part_b1b h hh0 hh2⟩,
     ⟨?_, fun u A h hu hA hc0 hc1 hh0 hh2 => thm1_part_b2b u A h hu hA hc0 hc1 hh0 hh2,
-      fun hD h hh0 hh2 => thm1_part_b2c hD h hh0 hh2,
+      fun hD c₀ s₀ h hcs₀ hc0 hc1 hh0 hh2 => thm1_part_b2c hD c₀ s₀ h hcs₀ hc0 hc1 hh0 hh2,
       fun hD h hh0 hh2 => thm1_part_b2d hD h hh0 hh2⟩,
-    ⟨?_, ?_⟩⟩
+    ⟨?_, ?_, fun field curve L_lip M_bound K_var hL hM hK hunit htan hLip hbound hint hexact hvar =>
+      thm1_part_b3c field curve L_lip M_bound K_var hL hM hK hunit htan hLip hbound hint hexact hvar⟩⟩
   · -- (a2b) MotherPrimitive U(1)/Kuramoto continuous gradient-flow weld
     intro n K φ hφ
     have hmeq : ∀ t, motherEnergy (Spine.Kr K) u1UntwistedConn (u1MatrixState (φ t))
@@ -2488,6 +2795,38 @@ noncomputable def oscProbTraj {m : ℕ} (p₀ : Fin m → ℝ) (η : ℝ) (s : F
 /-- Cumulative Boltzmann partition function `Z_t = ∑_k p₀ k * exp(t η s_k)`. -/
 noncomputable def oscPartition {m : ℕ} (p₀ : Fin m → ℝ) (η : ℝ) (s : Fin m → ℝ) (t : ℕ) : ℝ :=
   ∑ k : Fin m, p₀ k * Real.exp ((t : ℝ) * η * s k)
+
+/-- Continuous-time Boltzmann partition function `Z(τ) = ∑_k p₀ k * exp(2 τ s_k)`. -/
+noncomputable def oscContPartition {m : ℕ} (p₀ s : Fin m → ℝ) (τ : ℝ) : ℝ :=
+  ∑ k : Fin m, p₀ k * Real.exp (2 * τ * s k)
+
+/-- Continuous-time normalized amplitude curve `a_j(τ) = √(p₀ j) * exp(τ s_j) / √(Z(τ))`
+on the positive orthant of the unit sphere `S_+^{m-1}`. -/
+noncomputable def oscContAmp {m : ℕ} (p₀ s : Fin m → ℝ) (τ : ℝ) : EuclideanSpace ℝ (Fin m) :=
+  WithLp.toLp 2 (fun j => Real.sqrt (p₀ j) * Real.exp (τ * s j) / Real.sqrt (oscContPartition p₀ s τ))
+
+/-- Diagonal spectral drive operator `(diag(s) · a)_j = s_j * a_j` on `EuclideanSpace ℝ (Fin m)`. -/
+noncomputable def diagDriveVec {m : ℕ} (s : Fin m → ℝ)
+    (a : EuclideanSpace ℝ (Fin m)) : EuclideanSpace ℝ (Fin m) :=
+  WithLp.toLp 2 (fun j => s j * a j)
+
+/-- Quadratic drive potential `Φ_s(a) = (1/2) ⟪diag(s) · a, a⟫` on `EuclideanSpace ℝ (Fin m)`. -/
+noncomputable def diagDrivePotential {m : ℕ} (s : Fin m → ℝ)
+    (a : EuclideanSpace ℝ (Fin m)) : ℝ :=
+  (1 / 2 : ℝ) * inner ℝ (diagDriveVec s a) a
+
+/-- Isometric coordinate identification `EuclideanSpace ℝ (Fin 4) → ℍ` (`S³ ⊂ ℍ ≅ SU(2)`). -/
+def fin4ToQuat (a : EuclideanSpace ℝ (Fin 4)) : ℍ :=
+  ⟨a 0, a 1, a 2, a 3⟩
+
+/-- Continuous-time `m = 4` normalized amplitude curve lifted to `S³ ⊂ ℍ ≅ SU(2)`. -/
+noncomputable def oscContQuat (p₀ s : Fin 4 → ℝ) (τ : ℝ) : ℍ :=
+  fin4ToQuat (oscContAmp p₀ s τ)
+
+/-- Diagonal spectral drive operator on `ℍ ≅ ℝ⁴`:
+`(diag(s) · q) = ⟨s₀ q.re, s₁ q.imI, s₂ q.imJ, s₃ q.imK⟩`. -/
+def diagDriveQuat (s : Fin 4 → ℝ) (q : ℍ) : ℍ :=
+  ⟨s 0 * q.re, s 1 * q.imI, s 2 * q.imJ, s 3 * q.imK⟩
 
 /-- Expected `MotherPrimitive` candidate energy `Ē(p) = ∑_j p_j * candidateBondEnergy q_in (cand j)`. -/
 noncomputable def meanCandidateEnergy {m D_in : ℕ} (q_in : Fin D_in → ℝ)
@@ -3281,6 +3620,257 @@ private lemma jointThinkingState_eq_concat {D_out m : ℕ} (h_out : Fin D_out �
 
 /-! ### Modular Proof Lemmas for Theorem 2 -/
 
+private lemma oscContPartition_pos {m : ℕ} {p₀ : Fin m → ℝ} (hp₀ : IsPosProb p₀)
+    (s : Fin m → ℝ) (τ : ℝ) : 0 < oscContPartition p₀ s τ := by
+  obtain ⟨j₀, hj₀⟩ := isPosProb_nonempty hp₀
+  unfold oscContPartition
+  exact Finset.sum_pos (fun j _ => mul_pos (hp₀.1 j) (Real.exp_pos _)) ⟨j₀, hj₀⟩
+
+private lemma oscContAmp_sq {m : ℕ} {p₀ : Fin m → ℝ} (hp₀ : IsPosProb p₀)
+    (s : Fin m → ℝ) (τ : ℝ) (j : Fin m) :
+    (oscContAmp p₀ s τ j) ^ 2 = p₀ j * Real.exp (2 * τ * s j) / oscContPartition p₀ s τ := by
+  have hZpos : 0 < oscContPartition p₀ s τ := oscContPartition_pos hp₀ s τ
+  change (Real.sqrt (p₀ j) * Real.exp (τ * s j) / Real.sqrt (oscContPartition p₀ s τ)) ^ 2 = _
+  rw [div_pow, mul_pow, Real.sq_sqrt (le_of_lt (hp₀.1 j)), Real.sq_sqrt (le_of_lt hZpos)]
+  have hexp : (Real.exp (τ * s j)) ^ 2 = Real.exp (2 * τ * s j) := by
+    rw [sq, ← Real.exp_add]; congr 1; ring
+  rw [hexp]
+
+private lemma norm_oscContAmp {m : ℕ} {p₀ : Fin m → ℝ} (hp₀ : IsPosProb p₀)
+    (s : Fin m → ℝ) (τ : ℝ) : ‖oscContAmp p₀ s τ‖ = 1 := by
+  have hZpos : 0 < oscContPartition p₀ s τ := oscContPartition_pos hp₀ s τ
+  have hsq : ‖oscContAmp p₀ s τ‖ ^ 2 = 1 := by
+    rw [← real_inner_self_eq_norm_sq, euclideanSpace_inner_eq_dot]
+    unfold dotProduct
+    have hpt : ∀ j : Fin m, (oscContAmp p₀ s τ).ofLp j * (oscContAmp p₀ s τ).ofLp j
+        = p₀ j * Real.exp (2 * τ * s j) / oscContPartition p₀ s τ := fun j => by
+      rw [← sq]
+      exact oscContAmp_sq hp₀ s τ j
+    simp_rw [hpt, ← Finset.sum_div]
+    exact div_self hZpos.ne'
+  nlinarith [norm_nonneg (oscContAmp p₀ s τ)]
+
+private lemma oscContAmp_stroboscopic {m : ℕ} {p₀ : Fin m → ℝ} (hp₀ : IsPosProb p₀)
+    (η : ℝ) (s : Fin m → ℝ) (t : ℕ) :
+    oscContAmp p₀ s ((t : ℝ) * η / 2) = oscAmpTraj p₀ η s t := by
+  have hZeq : oscContPartition p₀ s ((t : ℝ) * η / 2) = oscPartition p₀ η s t := by
+    unfold oscContPartition oscPartition
+    refine Finset.sum_congr rfl fun k _ => ?_
+    congr 2; ring
+  ext j
+  have hcf := (oscAmpTraj_closed_form hp₀ η s t).2.1 j
+  have hLHS_nn : 0 ≤ oscContAmp p₀ s ((t : ℝ) * η / 2) j := by
+    change 0 ≤ Real.sqrt (p₀ j) * Real.exp (((t : ℝ) * η / 2) * s j) /
+      Real.sqrt (oscContPartition p₀ s ((t : ℝ) * η / 2))
+    positivity
+  have hRHS_nn : 0 ≤ oscAmpTraj p₀ η s t j := by
+    rw [hcf]; exact Real.sqrt_nonneg _
+  have hsq : (oscContAmp p₀ s ((t : ℝ) * η / 2) j) ^ 2 = (oscAmpTraj p₀ η s t j) ^ 2 := by
+    rw [oscContAmp_sq hp₀ s ((t : ℝ) * η / 2) j, hZeq]
+    have hprob := (oscAmpTraj_closed_form hp₀ η s t).2.2.1 j
+    change _ = oscProbTraj p₀ η s t j
+    rw [hprob]
+    congr 3; ring
+  nlinarith
+
+private lemma euclideanSpace_basis_sum {m : ℕ} (v : EuclideanSpace ℝ (Fin m)) :
+    v = ∑ j : Fin m, (v j) • EuclideanSpace.single j (1 : ℝ) := by
+  ext k
+  simp only [WithLp.ofLp_sum, Finset.sum_apply, WithLp.ofLp_smul, Pi.smul_apply, smul_eq_mul]
+  rw [Finset.sum_eq_single k]
+  · simp
+  · intro j _ hjk
+    simp [hjk.symm]
+  · intro h; exact absurd (Finset.mem_univ k) h
+
+private lemma diagDrivePotential_hasGradientAt {m : ℕ} (s : Fin m → ℝ)
+    (a : EuclideanSpace ℝ (Fin m)) :
+    HasGradientAt (diagDrivePotential s) (diagDriveVec s a) a := by
+  rw [hasGradientAt_iff_hasFDerivAt]
+  have he_in : ∀ (j : Fin m) (y : EuclideanSpace ℝ (Fin m)),
+      inner ℝ (EuclideanSpace.single j (1 : ℝ)) y = y j := fun j y => by
+    rw [euclideanSpace_inner_eq_dot]
+    unfold dotProduct
+    rw [Finset.sum_eq_single j]
+    · simp
+    · intro k _ hkj; simp [hkj]
+    · intro h; exact absurd (Finset.mem_univ j) h
+  have hpot_eq : diagDrivePotential s = fun y =>
+      ∑ j : Fin m, ((1 / 2 : ℝ) * s j) * (inner ℝ (EuclideanSpace.single j (1 : ℝ)) y) ^ 2 := by
+    funext y
+    unfold diagDrivePotential
+    rw [euclideanSpace_inner_eq_dot, dotProduct, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [he_in j y]
+    change (1 / 2 : ℝ) * ((s j * y j) * y j) = (1 / 2 : ℝ) * s j * (y j) ^ 2
+    ring
+  have hterm : ∀ j : Fin m, HasFDerivAt
+      (fun y : EuclideanSpace ℝ (Fin m) =>
+        ((1 / 2 : ℝ) * s j) * (inner ℝ (EuclideanSpace.single j (1 : ℝ)) y) ^ 2)
+      (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin m))
+        ((s j * a j) • EuclideanSpace.single j (1 : ℝ))) a := by
+    intro j
+    have hlin : HasFDerivAt (fun y : EuclideanSpace ℝ (Fin m) => inner ℝ (EuclideanSpace.single j (1 : ℝ)) y)
+        (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin m)) (EuclideanSpace.single j (1 : ℝ))) a :=
+      (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin m)) (EuclideanSpace.single j (1 : ℝ))).hasFDerivAt
+    have hsq := (hasDerivAt_pow 2 (inner ℝ (EuclideanSpace.single j (1 : ℝ)) a)).comp_hasFDerivAt a hlin
+    have hsm := hsq.const_smul ((1 / 2 : ℝ) * s j)
+    convert hsm using 1
+    ext y
+    simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul,
+      InnerProductSpace.toDual_apply_apply, he_in j a, he_in j y]
+    ring
+  have hsum := HasFDerivAt.fun_sum (u := (Finset.univ : Finset (Fin m))) (fun j _ => hterm j)
+  rw [hpot_eq]
+  convert hsum using 1
+  rw [← map_sum]
+  congr 1
+  exact euclideanSpace_basis_sum (diagDriveVec s a)
+
+private lemma oscContAmp_coord_hasDerivAt {m : ℕ} {p₀ : Fin m → ℝ} (hp₀ : IsPosProb p₀)
+    (s : Fin m → ℝ) (τ : ℝ) (j : Fin m) :
+    HasDerivAt (fun u => oscContAmp p₀ s u j)
+      ((tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) j) τ := by
+  have hZpos : 0 < oscContPartition p₀ s τ := oscContPartition_pos hp₀ s τ
+  have hsqZpos : 0 < Real.sqrt (oscContPartition p₀ s τ) := Real.sqrt_pos.mpr hZpos
+  have hZderiv : HasDerivAt (oscContPartition p₀ s)
+      (∑ k : Fin m, p₀ k * (Real.exp (2 * τ * s k) * (2 * s k))) τ := by
+    unfold oscContPartition
+    refine HasDerivAt.fun_sum fun k _ => ?_
+    have hlin : HasDerivAt (fun u : ℝ => 2 * u * s k) (2 * s k) τ := by
+      simpa using ((hasDerivAt_id τ).const_mul (2 : ℝ)).mul_const (s k)
+    exact ((Real.hasDerivAt_exp (2 * τ * s k)).comp τ hlin).const_mul (p₀ k)
+  have hZprime_eq : (∑ k : Fin m, p₀ k * (Real.exp (2 * τ * s k) * (2 * s k)))
+      = 2 * oscContPartition p₀ s τ * inner ℝ (diagDriveVec s (oscContAmp p₀ s τ)) (oscContAmp p₀ s τ) := by
+    rw [euclideanSpace_inner_eq_dot, dotProduct, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    have hsqk : (oscContAmp p₀ s τ).ofLp k * (oscContAmp p₀ s τ).ofLp k
+        = p₀ k * Real.exp (2 * τ * s k) / oscContPartition p₀ s τ := by
+      rw [← sq]; exact oscContAmp_sq hp₀ s τ k
+    have hterm : (diagDriveVec s (oscContAmp p₀ s τ)).ofLp k * (oscContAmp p₀ s τ).ofLp k
+        = s k * (p₀ k * Real.exp (2 * τ * s k) / oscContPartition p₀ s τ) := by
+      change (s k * (oscContAmp p₀ s τ).ofLp k) * (oscContAmp p₀ s τ).ofLp k = _
+      rw [mul_assoc, hsqk]
+    rw [hterm]
+    field_simp [hZpos.ne']
+  have hsqZderiv : HasDerivAt (fun u => Real.sqrt (oscContPartition p₀ s u))
+      (Real.sqrt (oscContPartition p₀ s τ) *
+        inner ℝ (diagDriveVec s (oscContAmp p₀ s τ)) (oscContAmp p₀ s τ)) τ := by
+    have h1 := (Real.hasDerivAt_sqrt hZpos.ne').comp τ hZderiv
+    convert h1 using 1
+    rw [hZprime_eq]
+    field_simp [hsqZpos.ne']
+    rw [Real.sq_sqrt (le_of_lt hZpos)]
+    ring
+  have hnum_deriv : HasDerivAt (fun u => Real.sqrt (p₀ j) * Real.exp (u * s j))
+      (s j * (Real.sqrt (p₀ j) * Real.exp (τ * s j))) τ := by
+    have hlin : HasDerivAt (fun u : ℝ => u * s j) (s j) τ := by
+      simpa using (hasDerivAt_id τ).mul_const (s j)
+    have h1 := ((Real.hasDerivAt_exp (τ * s j)).comp τ hlin).const_mul (Real.sqrt (p₀ j))
+    convert h1 using 1; ring
+  have hdiv := hnum_deriv.div hsqZderiv hsqZpos.ne'
+  convert hdiv using 1
+  unfold tangentProj
+  change s j * (Real.sqrt (p₀ j) * Real.exp (τ * s j) / Real.sqrt (oscContPartition p₀ s τ)) -
+      inner ℝ (diagDriveVec s (oscContAmp p₀ s τ)) (oscContAmp p₀ s τ) *
+        (Real.sqrt (p₀ j) * Real.exp (τ * s j) / Real.sqrt (oscContPartition p₀ s τ)) = _
+  field_simp [hsqZpos.ne']
+
+private lemma oscContAmp_hasDerivAt {m : ℕ} {p₀ : Fin m → ℝ} (hp₀ : IsPosProb p₀)
+    (s : Fin m → ℝ) (τ : ℝ) :
+    HasDerivAt (oscContAmp p₀ s)
+      (tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) τ := by
+  have hsum : HasDerivAt
+      (fun u => ∑ j : Fin m, (oscContAmp p₀ s u j) • EuclideanSpace.single j (1 : ℝ))
+      (∑ j : Fin m, ((tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) j) •
+        EuclideanSpace.single j (1 : ℝ)) τ :=
+    HasDerivAt.fun_sum fun j _ =>
+      (oscContAmp_coord_hasDerivAt hp₀ s τ j).smul_const (EuclideanSpace.single j (1 : ℝ))
+  have hfun : (fun u => ∑ j : Fin m, (oscContAmp p₀ s u j) • EuclideanSpace.single j (1 : ℝ))
+      = oscContAmp p₀ s := funext fun u => (euclideanSpace_basis_sum (oscContAmp p₀ s u)).symm
+  rw [hfun, ← euclideanSpace_basis_sum] at hsum
+  exact hsum
+
+private lemma norm_fin4ToQuat (a : EuclideanSpace ℝ (Fin 4)) (ha : ‖a‖ = 1) :
+    ‖fin4ToQuat a‖ = 1 := by
+  apply quat_norm_eq_one_of_normSq
+  have hsq : ‖a‖ ^ 2 = 1 := by rw [ha]; norm_num
+  rw [← real_inner_self_eq_norm_sq, euclideanSpace_inner_eq_dot] at hsq
+  simp only [fin4ToQuat, Quaternion.normSq_def']
+  simp only [dotProduct, Fin.sum_univ_four] at hsq
+  linarith
+
+private def quatE2 : ℍ := ⟨0, 0, 1, 0⟩
+private def quatE3 : ℍ := ⟨0, 0, 0, 1⟩
+
+private lemma thm2_part_a_lohe_rooting :
+    (∀ {m : ℕ} (p₀ s : Fin m → ℝ) (η : ℝ), IsPosProb p₀ →
+      (∀ τ : ℝ, ‖oscContAmp p₀ s τ‖ = 1) ∧
+      (∀ t : ℕ, oscContAmp p₀ s ((t : ℝ) * η / 2) = oscAmpTraj p₀ η s t) ∧
+      (∀ τ : ℝ, HasGradientAt (diagDrivePotential s) (diagDriveVec s (oscContAmp p₀ s τ))
+        (oscContAmp p₀ s τ)) ∧
+      (∀ τ : ℝ, InnerProductSpace.IsConstrainedGradientFor (diagDrivePotential s)
+        (oscContAmp p₀ s τ) (tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ)))) ∧
+      (∀ τ : ℝ, HasDerivAt (oscContAmp p₀ s)
+        (tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) τ)) ∧
+    (∀ (p₀ s : Fin 4 → ℝ) (η : ℝ), IsPosProb p₀ →
+      (∀ τ : ℝ, ‖oscContQuat p₀ s τ‖ = 1) ∧
+      (∀ t : ℕ, oscContQuat p₀ s ((t : ℝ) * η / 2) = fin4ToQuat (oscAmpTraj p₀ η s t)) ∧
+      (∀ τ : ℝ, HasDerivAt (oscContQuat p₀ s)
+        (loheRHS (oscContQuat p₀ s τ) (-diagDriveQuat s (oscContQuat p₀ s τ))) τ)) := by
+  refine ⟨fun p₀ s η hp₀ => ?_, fun p₀ s η hp₀ => ?_⟩
+  · refine ⟨fun τ => norm_oscContAmp hp₀ s τ,
+      fun t => oscContAmp_stroboscopic hp₀ η s t,
+      fun τ => diagDrivePotential_hasGradientAt s (oscContAmp p₀ s τ),
+      fun τ => ?_,
+      fun τ => oscContAmp_hasDerivAt hp₀ s τ⟩
+    rw [tangentProj_eq_projTangent]
+    exact InnerProductSpace.HasGradientAt.isConstrainedGradient_sphere
+      (norm_oscContAmp hp₀ s τ) (diagDrivePotential_hasGradientAt s (oscContAmp p₀ s τ))
+  · refine ⟨fun τ => norm_fin4ToQuat (oscContAmp p₀ s τ) (norm_oscContAmp hp₀ s τ),
+      fun t => by unfold oscContQuat; rw [oscContAmp_stroboscopic hp₀ η s t],
+      fun τ => ?_⟩
+    set q := oscContQuat p₀ s τ
+    have hq_norm : ‖q‖ = 1 := norm_fin4ToQuat (oscContAmp p₀ s τ) (norm_oscContAmp hp₀ s τ)
+    have hqq : inner ℝ q q = 1 := by rw [real_inner_self_eq_norm_sq, hq_norm]; norm_num
+    have hd0 := (oscContAmp_coord_hasDerivAt hp₀ s τ 0).smul_const (1 : ℍ)
+    have hd1 := (oscContAmp_coord_hasDerivAt hp₀ s τ 1).smul_const SpineSU2.qI
+    have hd2 := (oscContAmp_coord_hasDerivAt hp₀ s τ 2).smul_const quatE2
+    have hd3 := (oscContAmp_coord_hasDerivAt hp₀ s τ 3).smul_const quatE3
+    have hsum : HasDerivAt
+        (fun u =>
+          (oscContAmp p₀ s u 0) • (1 : ℍ) +
+          (oscContAmp p₀ s u 1) • SpineSU2.qI +
+          (oscContAmp p₀ s u 2) • quatE2 +
+          (oscContAmp p₀ s u 3) • quatE3)
+        (((tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) 0) • (1 : ℍ) +
+          ((tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) 1) • SpineSU2.qI +
+          ((tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) 2) • quatE2 +
+          ((tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) 3) • quatE3) τ :=
+      ((hd0.add hd1).add hd2).add hd3
+    have hfun : (fun u =>
+        (oscContAmp p₀ s u 0) • (1 : ℍ) +
+        (oscContAmp p₀ s u 1) • SpineSU2.qI +
+        (oscContAmp p₀ s u 2) • quatE2 +
+        (oscContAmp p₀ s u 3) • quatE3) = oscContQuat p₀ s := by
+      funext u; ext <;> simp [oscContQuat, fin4ToQuat, SpineSU2.qI, quatE2, quatE3]
+    rw [hfun] at hsum
+    have hin_eq : inner ℝ (diagDriveQuat s q) q
+        = inner ℝ (diagDriveVec s (oscContAmp p₀ s τ)) (oscContAmp p₀ s τ) := by
+      rw [euclideanSpace_inner_eq_dot, dotProduct, Fin.sum_univ_four]
+      simp [q, oscContQuat, fin4ToQuat, diagDriveQuat, diagDriveVec, Quaternion.inner_def]
+    have hrhs_eq :
+        ((tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) 0) • (1 : ℍ) +
+        ((tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) 1) • SpineSU2.qI +
+        ((tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) 2) • quatE2 +
+        ((tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) 3) • quatE3
+        = loheRHS q (-diagDriveQuat s q) := by
+      rw [loheRHS_eq_neg_tangentProj hqq]
+      unfold tangentProj
+      rw [inner_neg_left, neg_smul, sub_neg_eq_add, neg_add, neg_neg, ← sub_eq_add_neg, hin_eq]
+      ext <;> simp [q, oscContQuat, fin4ToQuat, diagDriveQuat, diagDriveVec, SpineSU2.qI, quatE2, quatE3]
+    rwa [hrhs_eq] at hsum
+
 private lemma thm2_part_a {m D_in : ℕ} (q_in : Fin D_in → ℝ) (cand : Fin m → Fin D_in → ℝ)
     (p₀ : Fin m → ℝ) (w r : Fin m) (Δ η : ℝ)
     (hp₀ : IsPosProb p₀) (hη : 0 < η) (hgap : HasSpectralGap (candidateDrive q_in cand) w r Δ) :
@@ -3584,9 +4174,13 @@ private lemma thm2_part_b3 {m : ℕ} (p₀ : Fin m → ℝ) (w r : Fin m) (η ε
       let T_star := settlingTime p₀ η (candidateDrive q_in cand) w ε
       c_lo / Δ ≤ (T_star : ℝ) ∧ (T_star : ℝ) < c_hi / Δ + 1 ∧
       c_lo ≤ Δ * (T_star : ℝ) ∧ Δ * (T_star : ℝ) < c_hi + Δ) ∧
-    Tendsto (fun Δ : ℝ =>
-      (settlingTime p₀ η (candidateDrive (![1] : Fin 1 → ℝ) (gapFamilyCand w Δ)) w ε : ℝ))
-      (nhdsWithin 0 (Set.Ioi 0)) atTop := by
+    (∀ {D_in : ℕ} (q_fam : ℝ → Fin D_in → ℝ) (cand_fam : ℝ → Fin m → Fin D_in → ℝ),
+      (∀ Δ : ℝ, 0 < Δ → HasSpectralGap (candidateDrive (q_fam Δ) (cand_fam Δ)) w r Δ) →
+      Tendsto (fun Δ : ℝ =>
+        (settlingTime p₀ η (candidateDrive (q_fam Δ) (cand_fam Δ)) w ε : ℝ))
+        (nhdsWithin 0 (Set.Ioi 0)) atTop) ∧
+    (∀ Δ : ℝ, 0 < Δ →
+      HasSpectralGap (candidateDrive (![1] : Fin 1 → ℝ) (gapFamilyCand w Δ)) w r Δ) := by
   dsimp only
   set c_lo := Real.log ((p₀ r / p₀ w) * ((1 - ε) / ε)) / η
   set c_hi := Real.log (((1 - p₀ w) / p₀ w) * ((1 - ε) / ε)) / η
@@ -3640,27 +4234,44 @@ private lemma thm2_part_b3 {m : ℕ} (p₀ : Fin m → ℝ) (w r : Fin m) (η ε
       have h2 : Δ * (c_hi / Δ + 1) = c_hi + Δ := by field_simp [hΔ_pos.ne']
       linarith
     exact ⟨hlo, hhi, hmul_lo, hmul_hi⟩
-  refine ⟨hclo_pos, hclo_le_chi, hsand, ?_⟩
-  have hbase : Tendsto (fun Δ : ℝ => c_lo * Δ⁻¹) (nhdsWithin 0 (Set.Ioi 0)) atTop :=
-    Filter.Tendsto.const_mul_atTop hclo_pos tendsto_inv_nhdsGT_zero
-  refine Filter.tendsto_atTop_mono' _ ?_ hbase
-  filter_upwards [self_mem_nhdsWithin] with Δ hΔ_pos
-  have hgap_fam : HasSpectralGap (candidateDrive (![1] : Fin 1 → ℝ) (gapFamilyCand w Δ)) w r Δ := by
+  refine ⟨hclo_pos, hclo_le_chi, hsand, ?_, ?_⟩
+  · intro D_in q_fam cand_fam hgap_fam
+    have hbase : Tendsto (fun Δ : ℝ => c_lo * Δ⁻¹) (nhdsWithin 0 (Set.Ioi 0)) atTop :=
+      Filter.Tendsto.const_mul_atTop hclo_pos tendsto_inv_nhdsGT_zero
+    refine Filter.tendsto_atTop_mono' _ ?_ hbase
+    filter_upwards [self_mem_nhdsWithin] with Δ hΔ_pos
+    have hlo := (hsand (q_fam Δ) (cand_fam Δ) Δ (hgap_fam Δ hΔ_pos)).1
+    rwa [div_eq_mul_inv] at hlo
+  · intro Δ hΔ_pos
     have hdrv : ∀ j : Fin m, candidateDrive (![1] : Fin 1 → ℝ) (gapFamilyCand w Δ) j
         = if j = w then Δ else 0 := fun j => by
       rw [candidateDrive_eq]; simp [gapFamilyCand, dotProduct]
     refine ⟨hwr, hΔ_pos, ?_, ?_⟩
     · rw [hdrv w, hdrv r]; simp [hwr.symm]
     · intro k hkw; rw [hdrv k, hdrv r]; simp [hkw, hwr.symm]
-  have hlo := (hsand (![1] : Fin 1 → ℝ) (gapFamilyCand w Δ) Δ hgap_fam).1
-  rwa [div_eq_mul_inv] at hlo
 
-/-- **Theorem 2 — Iterative FoldCore Oscillator Settling Time, Adaptive `Θ(1 / Δ)` Thinking
-Horizon, & Outer-Slot Conservation (Rung 0, `.rooted` via `MotherPrimitive.motherEnergy`,
+/-- **Theorem 2 — Iterative FoldCore Oscillator Settling Time, Continuous-Time `loheRHS` ODE
+Rooting, Adaptive `Θ(1 / Δ)` Thinking Horizon, & Outer-Slot Conservation (Rung 0, `.rooted`
+genuinely via `BridgeLohe.loheRHS` at `m = 4` on `S³ ⊂ ℍ ≅ SU(2)` plus `MotherPrimitive.motherEnergy`,
 `NormalizedResidualRetraction.sphereRetraction`, `CoherenceCapitalPlatonicLohe`,
 `CertifiedCoherenceGrowth`, `FoldCoreGaugeCapitalBridge`, &
 `ContinuousCurveFiberSymbolicTransport`).** -/
 theorem iterative_foldcore_oscillator_settling_time :
+    -- (a0) Exact stroboscopic sphere gradient flow & genuine `loheRHS` ODE rooting at `m = 4` on `S³ ⊂ ℍ`
+    ((∀ {m : ℕ} (p₀ s : Fin m → ℝ) (η : ℝ), IsPosProb p₀ →
+        (∀ τ : ℝ, ‖oscContAmp p₀ s τ‖ = 1) ∧
+        (∀ t : ℕ, oscContAmp p₀ s ((t : ℝ) * η / 2) = oscAmpTraj p₀ η s t) ∧
+        (∀ τ : ℝ, HasGradientAt (diagDrivePotential s) (diagDriveVec s (oscContAmp p₀ s τ))
+          (oscContAmp p₀ s τ)) ∧
+        (∀ τ : ℝ, InnerProductSpace.IsConstrainedGradientFor (diagDrivePotential s)
+          (oscContAmp p₀ s τ) (tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ)))) ∧
+        (∀ τ : ℝ, HasDerivAt (oscContAmp p₀ s)
+          (tangentProj (oscContAmp p₀ s τ) (diagDriveVec s (oscContAmp p₀ s τ))) τ)) ∧
+     (∀ (p₀ s : Fin 4 → ℝ) (η : ℝ), IsPosProb p₀ →
+        (∀ τ : ℝ, ‖oscContQuat p₀ s τ‖ = 1) ∧
+        (∀ t : ℕ, oscContQuat p₀ s ((t : ℝ) * η / 2) = fin4ToQuat (oscAmpTraj p₀ η s t)) ∧
+        (∀ τ : ℝ, HasDerivAt (oscContQuat p₀ s)
+          (loheRHS (oscContQuat p₀ s τ) (-diagDriveQuat s (oscContQuat p₀ s τ))) τ))) ∧
     -- (a) Guaranteed halting, strict MotherPrimitive energy descent & strict Coherence Capital ascent
     (∀ {m D_in : ℕ} (q_in : Fin D_in → ℝ) (cand : Fin m → Fin D_in → ℝ)
       (p₀ : Fin m → ℝ) (w r : Fin m) (Δ η : ℝ),
@@ -3748,7 +4359,7 @@ theorem iterative_foldcore_oscillator_settling_time :
         Δ_hard ≤ Δ_easy →
         settlingTime p₀ η (candidateDrive q_e cand_e) w ε
           ≤ settlingTime p₀ η (candidateDrive q_h cand_h) w ε)) ∧
-    -- (b3) Exact Θ(1 / Δ) scaling & blowup as Δ → 0⁺
+    -- (b3) Exact Θ(1 / Δ) scaling & generalized blowup as Δ → 0⁺ for ANY gap-Δ family
     (∀ {m : ℕ} (p₀ : Fin m → ℝ) (w r : Fin m) (η ε : ℝ),
       IsPosProb p₀ → w ≠ r → 0 < η → 0 < ε → ε < 1 →
       p₀ w / (p₀ w + p₀ r) < 1 - ε →
@@ -3760,10 +4371,14 @@ theorem iterative_foldcore_oscillator_settling_time :
         let T_star := settlingTime p₀ η (candidateDrive q_in cand) w ε
         c_lo / Δ ≤ (T_star : ℝ) ∧ (T_star : ℝ) < c_hi / Δ + 1 ∧
         c_lo ≤ Δ * (T_star : ℝ) ∧ Δ * (T_star : ℝ) < c_hi + Δ) ∧
-      Tendsto (fun Δ : ℝ =>
-        (settlingTime p₀ η (candidateDrive (![1] : Fin 1 → ℝ) (gapFamilyCand w Δ)) w ε : ℝ))
-        (nhdsWithin 0 (Set.Ioi 0)) atTop) ∧
-    -- (c) FoldCore outer-slot conservation during iterative settling
+      (∀ {D_in : ℕ} (q_fam : ℝ → Fin D_in → ℝ) (cand_fam : ℝ → Fin m → Fin D_in → ℝ),
+        (∀ Δ : ℝ, 0 < Δ → HasSpectralGap (candidateDrive (q_fam Δ) (cand_fam Δ)) w r Δ) →
+        Tendsto (fun Δ : ℝ =>
+          (settlingTime p₀ η (candidateDrive (q_fam Δ) (cand_fam Δ)) w ε : ℝ))
+          (nhdsWithin 0 (Set.Ioi 0)) atTop) ∧
+      (∀ Δ : ℝ, 0 < Δ →
+        HasSpectralGap (candidateDrive (![1] : Fin 1 → ℝ) (gapFamilyCand w Δ)) w r Δ)) ∧
+    -- (c) FoldCore outer-slot conservation during iterative settling (unconditional outer-probe conservation)
     ((∀ {D_out D_in : ℕ} (fold_hist : List (GaugeFoldState D_out)) (x_ctx : Fin D_out → ℝ)
         (w_in : List (GaugeFoldState D_in)) (v_in : Fin D_in → ℝ),
         let h_out := gaugeFoldAction (gaugeFoldList fold_hist) x_ctx
@@ -3777,13 +4392,17 @@ theorem iterative_foldcore_oscillator_settling_time :
         G_T = innerFoldLift (D_out := D_out) (gaugeFoldList w_in) ∧
         outerSlot H_fin = h_out ∧
         innerSlot H_fin = gaugeFoldAction (gaugeFoldList w_in) v_in ∧
-        ((∀ g ∈ w_in, IsOrthogonal g.R) →
-          IsOrthogonal G_T.R ∧
-          ∀ p_out : Fin D_out → ℝ,
-            motherEnergy (Spine.Kr procrustesBondCoupling) (procrustesConn (N := 1) G_T.R)
-                ![embedRectToComplex (colVec (concatVec p_out (0 : Fin D_in → ℝ))),
-                  embedRectToComplex (colVec H_init)]
-              = -dotProduct p_out h_out)) ∧
+        (∀ p_out : Fin D_out → ℝ,
+          motherEnergy (Spine.Kr procrustesBondCoupling) (procrustesConn (N := 1) G_T.R)
+              ![embedRectToComplex (colVec (concatVec p_out (0 : Fin D_in → ℝ))),
+                embedRectToComplex (colVec H_init)]
+            = -dotProduct p_out h_out ∧
+          motherEnergy (Spine.Kr procrustesBondCoupling)
+              (procrustesConn (N := 1) (1 : Matrix (Fin (D_out + D_in)) (Fin (D_out + D_in)) ℝ))
+              ![embedRectToComplex (colVec (concatVec p_out (0 : Fin D_in → ℝ))),
+                embedRectToComplex (colVec H_fin)]
+            = -dotProduct p_out h_out) ∧
+        ((∀ g ∈ w_in, IsOrthogonal g.R) → IsOrthogonal G_T.R)) ∧
      (∀ {D_out m D_in : ℕ} (fold_hist : List (GaugeFoldState D_out)) (x_ctx : Fin D_out → ℝ)
         (q_in : Fin D_in → ℝ) (cand : Fin m → Fin D_in → ℝ)
         (p₀ : Fin m → ℝ) (w r : Fin m) (Δ η : ℝ),
@@ -3822,7 +4441,8 @@ theorem iterative_foldcore_oscillator_settling_time :
                 ![embedRectToComplex (colVec (concatVec (0 : Fin D_out → ℝ) (Pi.single w (1 : ℝ)))),
                   embedRectToComplex (colVec H_T)]
               ≤ -Real.sqrt (1 - ε)))) := by
-  refine ⟨fun q_in cand p₀ w r Δ η hp₀ hη hgap => thm2_part_a q_in cand p₀ w r Δ η hp₀ hη hgap,
+  refine ⟨thm2_part_a_lohe_rooting,
+    fun q_in cand p₀ w r Δ η hp₀ hη hgap => thm2_part_a q_in cand p₀ w r Δ η hp₀ hη hgap,
     ⟨?_, ?_⟩,
     ⟨fun q_e cand_e p_e w_e r_e q_h cand_h p_h w_h r_h Δ_easy Δ_hard η hp_e hp_h hη hgap_e hgap_h hΔ_lt =>
         thm2_part_b2a q_e cand_e p_e w_e r_e q_h cand_h p_h w_h r_h Δ_easy Δ_hard η hp_e hp_h hη hgap_e hgap_h hΔ_lt,
@@ -3869,7 +4489,7 @@ theorem iterative_foldcore_oscillator_settling_time :
         exact div_nonpos_of_nonpos_of_nonneg (le_of_lt hlog) (le_of_lt hηΔe)
       rw [hce0]
       exact Nat.zero_le _
-  · -- (c1) General innerFoldLift monoid homomorphism & orthogonal conservation
+  · -- (c1) General innerFoldLift monoid homomorphism & unconditional outer-probe conservation
     intro D_out D_in fold_hist x_ctx w_in v_in
     dsimp only
     set h_out := gaugeFoldAction (gaugeFoldList fold_hist) x_ctx
@@ -3883,17 +4503,19 @@ theorem iterative_foldcore_oscillator_settling_time :
       rw [hlist]
       unfold innerFoldLift
       rw [innerSlotLift_mulVec_concat_local, concatVec_add_local, add_zero]
-    refine ⟨innerFoldLift_id, innerFoldLift_comp, hlist, ?_, ?_, ?_⟩
+    refine ⟨innerFoldLift_id, innerFoldLift_comp, hlist, ?_, ?_, ?_, ?_⟩
     · rw [hfin_eq, outerSlot_concat_local]
     · rw [hfin_eq, innerSlot_concat_local]
+    · intro p_out
+      refine ⟨?_, ?_⟩
+      · rw [motherEnergy_colVec_eq H_init (concatVec p_out 0) G_T.R, hlist]
+        unfold innerFoldLift H_init
+        rw [innerSlotLift_mulVec_concat_local, dotProduct_concat_local, zero_dotProduct, add_zero]
+      · rw [motherEnergy_colVec_eq H_fin (concatVec p_out 0) 1, Matrix.one_mulVec, hfin_eq,
+          dotProduct_concat_local, zero_dotProduct, add_zero]
     · intro horth
-      have hGT_orth : IsOrthogonal G_T.R := by
-        rw [hlist]
-        exact innerSlotLift_isOrthogonal_local (gaugeFoldList_isOrthogonal w_in horth)
-      refine ⟨hGT_orth, fun p_out => ?_⟩
-      rw [motherEnergy_colVec_eq H_init (concatVec p_out 0) G_T.R, hlist]
-      unfold innerFoldLift H_init
-      rw [innerSlotLift_mulVec_concat_local, dotProduct_concat_local, zero_dotProduct, add_zero]
+      rw [hlist]
+      exact innerSlotLift_isOrthogonal_local (gaugeFoldList_isOrthogonal w_in horth)
   · -- (c2) Exact zero-drift outer-slot conservation across the iterative settling loop
     intro D_out m D_in fold_hist x_ctx q_in cand p₀ w r Δ η hp₀ hη hgap T
     dsimp only
@@ -3984,100 +4606,104 @@ end IterativeFoldCoreSettling
 
 section NonVacuityExamples
 
-/-- Witness 1: Non-degenerate `MotherPrimitive` U(1)/Kuramoto gradient at `n = 2`,
-`K = procrustesBondCoupling`, `φ = ![0, π/2]` (`motherEnergy = kuramotoEnergy = 0`,
-`kuramotoGrad ≠ 0`), PLUS concrete non-stationary continuous gradient flow `φ(t) = exp(-t)`
-on `H(x) = (1/2) x^2` instantiating Theorem 1 `(a2a)` (nonzero gradient `g(0) = 1`, strict
-barrier non-crossing `H (φ t) < 1`, and no continuous `A → B → A` cycle). -/
+/-- Witness 1: Non-degenerate `MotherPrimitive` U(1)/Kuramoto global gradient-flow instantiation
+of Theorem 1 `(a2b)` at `n = 2`, `K = procrustesBondCoupling`, initial phase `φ₀ = ![0, π/2]`,
+using the genuine global Kuramoto solution `φ := kuramotoSol (Spine.Kr K) φ₀` from
+`KuramotoFlowGlobal`: certifies `φ 0 = φ₀`, `motherEnergy = kuramotoEnergy` everywhere along `φ`,
+nonzero initial gradient `kuramotoGrad (Spine.Kr K) (φ 0) ≠ 0`, strict negative initial energy
+derivative `-‖kuramotoGrad (Spine.Kr K) (φ 0)‖ ^ 2 < 0`, strict barrier non-crossing `< 1` for
+all `t ≥ 0`, and impossibility of any continuous `A → B → A` cycle. -/
 example :
     let K := procrustesBondCoupling
-    let φ : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![0, Real.pi / 2]
-    let H : ℝ → ℝ := fun x => (1 / 2 : ℝ) * x ^ 2
-    let ψ : ℝ → ℝ := fun t => Real.exp (-t)
-    motherEnergy (Spine.Kr K) u1UntwistedConn (u1MatrixState φ) = kuramotoEnergy (Spine.Kr K) φ ∧
-    kuramotoEnergy (Spine.Kr K) φ = 0 ∧
-    kuramotoGrad (Spine.Kr K) φ ≠ 0 ∧
-    HasDerivAt (fun s => H (ψ s)) (-‖ψ 0‖ ^ 2) 0 ∧
-    (∀ t : ℝ, 0 ≤ t → H (ψ t) < 1) ∧
-    (¬ ∃ t₁ t₂ t₃ : ℝ, t₁ < t₂ ∧ t₂ < t₃ ∧ ψ t₁ = ψ t₃ ∧ ψ t₂ ≠ ψ t₁) := by
+    let φ₀ : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![0, Real.pi / 2]
+    let φ : ℝ → EuclideanSpace ℝ (Fin 2) := kuramotoSol (Spine.Kr K) φ₀
+    φ 0 = φ₀ ∧
+    (∀ t, motherEnergy (Spine.Kr K) u1UntwistedConn (u1MatrixState (φ t))
+      = kuramotoEnergy (Spine.Kr K) (φ t)) ∧
+    motherEnergy (Spine.Kr K) u1UntwistedConn (u1MatrixState (φ 0)) = 0 ∧
+    kuramotoGrad (Spine.Kr K) (φ 0) ≠ 0 ∧
+    HasDerivAt (fun s => motherEnergy (Spine.Kr K) u1UntwistedConn (u1MatrixState (φ s)))
+      (-‖kuramotoGrad (Spine.Kr K) (φ 0)‖ ^ 2) 0 ∧
+    -‖kuramotoGrad (Spine.Kr K) (φ 0)‖ ^ 2 < 0 ∧
+    (∀ t : ℝ, 0 ≤ t → motherEnergy (Spine.Kr K) u1UntwistedConn (u1MatrixState (φ t)) < 1) ∧
+    (¬ ∃ t₁ t₂ t₃ : ℝ, t₁ < t₂ ∧ t₂ < t₃ ∧ φ t₁ = φ t₃ ∧ φ t₂ ≠ φ t₁) := by
   dsimp only
   set K := procrustesBondCoupling
-  set φ : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![0, Real.pi / 2]
-  set H : ℝ → ℝ := fun x => (1 / 2 : ℝ) * x ^ 2
-  set ψ : ℝ → ℝ := fun t => Real.exp (-t)
-  obtain ⟨_, ⟨hT1a2a, _⟩, _, _, _, _⟩ :=
-    autonomous_vs_multiband_depth_expressivity.{0, 0, 0, 0, 0, 0}
-  have hH : ∀ t, HasGradientAt H (ψ t) (ψ t) := by
-    intro t
-    rw [hasGradientAt_iff_hasFDerivAt]
-    have hd : HasDerivAt H (ψ t) (ψ t) := by
-      have h1 := (hasDerivAt_pow 2 (ψ t)).const_mul (1 / 2 : ℝ)
-      convert h1 using 1; ring
-    have hdual : InnerProductSpace.toDual ℝ ℝ (ψ t) = (ContinuousLinearMap.id ℝ ℝ).smulRight (ψ t) := by
-      ext
-      simp [InnerProductSpace.toDual_apply_apply]
-    rw [hdual]
-    exact hd.hasFDerivAt
-  have hψ : ∀ t, HasDerivAt ψ (-ψ t) t := fun t => by
-    have h1 := (Real.hasDerivAt_exp (-t)).comp t (hasDerivAt_neg t)
-    convert h1 using 1; ring
-  obtain ⟨hrate, _, _, hbar, _, hnocyc⟩ := hT1a2a H ψ ψ hH hψ
-  refine ⟨motherEnergy_u1_eq_kuramoto (Spine.Kr K) φ, ?_, ?_, hrate 0, ?_, hnocyc⟩
-  · unfold kuramotoEnergy
-    simp [K, procrustesBondCoupling, Spine.Kr, φ, Fin.sum_univ_two, Real.cos_pi_div_two]
-  · intro h0
+  set φ₀ : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![0, Real.pi / 2]
+  set φ : ℝ → EuclideanSpace ℝ (Fin 2) := kuramotoSol (Spine.Kr K) φ₀
+  obtain ⟨_, ⟨_, hT1a2b⟩, _, _, _, _⟩ :=
+    autonomous_vs_multiband_depth_expressivity.{0, 0, 0, 0, 0, 0, 0, 0}
+  have hφ0 : φ 0 = φ₀ := kuramotoSol_zero (Spine.Kr K) φ₀
+  have hφderiv : ∀ t, HasDerivAt φ (-(kuramotoGrad (Spine.Kr K) (φ t))) t :=
+    fun t => kuramotoSol_hasDerivAt (Spine.Kr K) φ₀ t
+  obtain ⟨hmeq, hrate, _, hbar, _, hnocyc⟩ := hT1a2b K φ hφderiv
+  have hE0 : motherEnergy (Spine.Kr K) u1UntwistedConn (u1MatrixState (φ 0)) = 0 := by
+    rw [hmeq 0, hφ0]
+    unfold kuramotoEnergy
+    simp [K, procrustesBondCoupling, Spine.Kr, φ₀, Fin.sum_univ_two, Real.cos_pi_div_two]
+  have hgrad_ne : kuramotoGrad (Spine.Kr K) (φ 0) ≠ 0 := by
+    rw [hφ0]
+    intro h0
     have hcoord := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h0
-    simp [kuramotoGrad, K, procrustesBondCoupling, Spine.Kr, φ, Fin.sum_univ_two,
+    simp [kuramotoGrad, K, procrustesBondCoupling, Spine.Kr, φ₀, Fin.sum_univ_two,
       Real.sin_pi_div_two] at hcoord
     have hval := congrArg Subtype.val hcoord
     norm_num at hval
-  · exact hbar 1 (by simp [H, ψ]; norm_num)
+  have hrate_neg : -‖kuramotoGrad (Spine.Kr K) (φ 0)‖ ^ 2 < 0 := by
+    have hpos : 0 < ‖kuramotoGrad (Spine.Kr K) (φ 0)‖ := norm_pos_iff.mpr hgrad_ne
+    nlinarith
+  exact ⟨hφ0, hmeq, hE0, hgrad_ne, hrate 0, hrate_neg,
+    hbar 1 (by rw [hE0]; norm_num), hnocyc⟩
 
 /-- Witness 2: Non-degenerate `SU(2) ≅ S³` (`ℍ`) double-well lock, constrained gradient
-`-t = loheRHS ≠ 0`, explicit `SU(2)` 3-tick `(C0, C2)` barrier crossing (`g₁, g₂ ∈ SU(2)` with
-pure `C0` settle at tick 2), and explicit alternating `C0 ↔ C2` 2-periodic orbit `A → B → A`
-driven by `bodyRetractionStep` on even ticks and `quatLeftIsom (A * star B)` on odd ticks. -/
+`-t = loheRHS ≠ 0`, exact `(a3)` one-step energy-drop identity, universal `h > 2` sharpness
+counterexample at `h = 3` (`¬ IsStrictLyapunovOn`), explicit zero-existential NON-ABELIAN `SU(2)`
+3-tick `(C0, C2)` barrier crossing (`su2EscG1 * su2EscG2 ≠ su2EscG2 * su2EscG1`, leaving
+`span{1, i}` to `(tr 2).imK = -(3/5)`), and explicit zero-existential alternating `C0 ↔ C2`
+2-periodic orbit `A → B → A` via `quatLeftIsom (A * star B)`. -/
 example :
     let A : ℍ := ⟨3 / 5, 4 / 5, 0, 0⟩
     let g_amb : ℍ := -(inner ℝ (1 : ℍ) A) • (1 : ℍ)
     let t_cg : ℍ := InnerProductSpace.projTangent A g_amb
     let B : ℍ := bodyRetractionStep (1 : ℍ) 1 A
     let g_reset : ℍ := A * star B
+    let hs_esc : ℕ → ℝ := fun t => if t = 2 then 1 else 0
+    let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField (1 : ℍ)
+    let Us_esc : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
+      if t = 0 then quatLeftIsom su2EscG1 norm_su2EscG1
+      else if t = 1 then quatLeftIsom su2EscG2 norm_su2EscG2
+      else LinearIsometryEquiv.refl ℝ ℍ
+    let tr_esc := clockSwitchedTraj hs_esc Fs Us_esc A
+    let hs_cyc : ℕ → ℝ := fun t => if t % 2 = 0 then 1 else 0
+    let Us_cyc : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
+      if t % 2 = 0 then LinearIsometryEquiv.refl ℝ ℍ
+      else quatLeftIsom g_reset
+        (norm_quat_reset (1 : ℍ) 1 (quat_norm_eq_one_of_normSq (by simp [A, Quaternion.normSq_def']; norm_num)))
+    let tr_cyc := clockSwitchedTraj hs_cyc Fs Us_cyc A
     HasGradientAt (nematicEnergy (1 : ℍ)) g_amb A ∧
     InnerProductSpace.IsConstrainedGradientFor (nematicEnergy (1 : ℍ)) A t_cg ∧
     -t_cg = loheRHS A g_amb ∧
     loheRHS A g_amb ≠ 0 ∧
+    (∃ x ∈ unitSphereSet ℍ,
+      nematicEnergy (1 : ℍ) x < nematicEnergy (1 : ℍ) (bodyRetractionStep (1 : ℍ) 3 x)) ∧
+    ¬ IsStrictLyapunovOn (unitSphereSet ℍ) (nematicEnergy (1 : ℍ)) (bodyRetractionStep (1 : ℍ) 3) ∧
     B ≠ A ∧
     nematicEnergy (1 : ℍ) B < nematicEnergy (1 : ℍ) A ∧
-    (∃ (g₁ g₂ : ℍ) (hg₁ : ‖g₁‖ = 1) (hg₂ : ‖g₂‖ = 1),
-      let hs : ℕ → ℝ := fun t => if t = 2 then 1 else 0
-      let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField (1 : ℍ)
-      let Us : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
-        if t = 0 then quatLeftIsom g₁ hg₁
-        else if t = 1 then quatLeftIsom g₂ hg₂
-        else LinearIsometryEquiv.refl ℝ ℍ
-      let tr := clockSwitchedTraj hs Fs Us A
-      tr 0 = A ∧ tr 1 = SpineSU2.qI ∧ nematicEnergy (1 : ℍ) (tr 1) = 0 ∧
-      tr 2 ∈ negBasin (1 : ℍ) ∧ tr 3 = bodyRetractionStep (1 : ℍ) 1 (tr 2) ∧
-      nematicEnergy (1 : ℍ) (tr 3) < nematicEnergy (1 : ℍ) (tr 2)) ∧
-    (∃ (hg_reset : ‖g_reset‖ = 1),
-      let hs : ℕ → ℝ := fun t => if t % 2 = 0 then 1 else 0
-      let Fs : ℕ → ℍ → ℍ := fun _ => nematicBodyField (1 : ℍ)
-      let Us : ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun t =>
-        if t % 2 = 0 then LinearIsometryEquiv.refl ℝ ℍ
-        else quatLeftIsom g_reset hg_reset
-      let tr := clockSwitchedTraj hs Fs Us A
-      tr 0 = A ∧ tr 1 = B ∧ tr 1 = bodyRetractionStep (1 : ℍ) 1 (tr 0) ∧
-      tr 2 = A ∧ tr 2 = quatLeftIsom g_reset hg_reset (tr 1)) := by
+    su2EscG1 * su2EscG2 ≠ su2EscG2 * su2EscG1 ∧
+    tr_esc 0 = A ∧ tr_esc 1 = SpineSU2.qI ∧ nematicEnergy (1 : ℍ) (tr_esc 1) = 0 ∧
+    tr_esc 2 = ⟨-(4 / 5), 0, 0, -(3 / 5)⟩ ∧ (tr_esc 2).imK = -(3 / 5 : ℝ) ∧
+    tr_esc 2 ∈ negBasin (1 : ℍ) ∧ tr_esc 3 = bodyRetractionStep (1 : ℍ) 1 (tr_esc 2) ∧
+    nematicEnergy (1 : ℍ) (tr_esc 3) < nematicEnergy (1 : ℍ) (tr_esc 2) ∧
+    tr_cyc 0 = A ∧ tr_cyc 1 = B ∧ tr_cyc 1 = bodyRetractionStep (1 : ℍ) 1 (tr_cyc 0) ∧
+    tr_cyc 2 = A := by
   dsimp only
   set A : ℍ := ⟨3 / 5, 4 / 5, 0, 0⟩
   set g_amb : ℍ := -(inner ℝ (1 : ℍ) A) • (1 : ℍ)
   set t_cg : ℍ := InnerProductSpace.projTangent A g_amb
-  set B : ℍ := bodyRetractionStep (1 : ℍ) 1 A
   have hA_norm : ‖A‖ = 1 := quat_norm_eq_one_of_normSq (by simp [A, Quaternion.normSq_def']; norm_num)
   have hA_in : inner ℝ (1 : ℍ) A = 3 / 5 := by simp [A, Quaternion.inner_def]
-  obtain ⟨_, _, ⟨_, _, hT1a3c⟩, ⟨_, hT1b1b⟩, ⟨_, hT1b2b, _, _⟩, _⟩ :=
-    autonomous_vs_multiband_depth_expressivity.{0, 0, 0, 0, 0, 0}
+  obtain ⟨_, _, ⟨_, _, hT1a3sharp, _, hT1a3c⟩, ⟨_, hT1b1b⟩, ⟨_, hT1b2b, _, _⟩, _⟩ :=
+    autonomous_vs_multiband_depth_expressivity.{0, 0, 0, 0, 0, 0, 0, 0}
   obtain ⟨hgrad, hcg, huniq⟩ := hT1a3c (1 : ℍ) A hA_norm
   obtain ⟨hlohe_eq, hfield_eq⟩ := huniq t_cg hcg
   have hlohe_ne : loheRHS A g_amb ≠ 0 := by
@@ -4086,29 +4712,50 @@ example :
     have hiff := (nematicBodyField_eq_zero_iff (norm_one : ‖(1 : ℍ)‖ = 1) hA_norm).mp h0
     rw [hA_in] at hiff
     norm_num at hiff
-  obtain ⟨_, _, _, ⟨g₁, g₂, hg₁, hg₂, _, h0, h1, h1e, _, h2n, _, h3eq, _, h3lt⟩⟩ :=
+  obtain ⟨hsharp_ex, hsharp_not⟩ := hT1a3sharp 3 (by norm_num)
+  obtain ⟨_, _, _, hnoncomm, _, h0, h1, h1e, _, h2eq, h2k, h2n, _, h3eq, _, h3lt⟩ :=
     hT1b1b 1 (by norm_num) (by norm_num)
-  obtain ⟨_, hBne, hEB, ⟨hg_reset, _, hper, hp0, hp1, hp2⟩⟩ :=
+  obtain ⟨_, _, hBne, hEB, _, hper, hp0, hp1, hp2⟩ :=
     hT1b2b (1 : ℍ) A 1 norm_one hA_norm (by rw [hA_in]; norm_num) (by rw [hA_in]; norm_num)
       (by norm_num) (by norm_num)
-  exact ⟨hgrad, hcg, hlohe_eq, hlohe_ne, hBne, hEB,
-    ⟨g₁, g₂, hg₁, hg₂, h0, h1, h1e, h2n, h3eq, h3lt⟩,
-    ⟨hg_reset, hp0, hp1, (hper 0).2.2.1, hp2, (hper 0).2.2.2⟩⟩
+  exact ⟨hgrad, hcg, hlohe_eq, hlohe_ne, hsharp_ex, hsharp_not, hBne, hEB,
+    hnoncomm, h0, h1, h1e, h2eq, h2k, h2n, h3eq, h3lt,
+    hp0, hp1, (hper 0).2.2.1, hp2⟩
 
-/-- Witness 3: Non-degenerate `SO(3)` (`det = 1`) 3-band `fast / mid / slow` modulation
-(`D = 3`, `h = 1`) exhibiting certified `IsOrthogonal` & `det = 1`, non-Abelian `fast`/`mid`
-separation (`dist = √2 > 0`), an active 4-tick 3-band `(slow, fast, mid, slow)` trajectory where
-every band moves the state and band `2` strictly lowers `nematicEnergy e0` in BOTH basins,
-explicit `SO(3)` barrier crossing `(b1a)`, AND explicit alternating `C0 ↔ C2` `SO(3)` 2-periodic
-orbit `A → B → A`. -/
+/-- Witness 3: Non-degenerate `SO(3)` (`det = 1`) 3-slot operator composition (`D = 3`, `h = 1`)
+exhibiting certified `IsOrthogonal` & `det = 1`, non-Abelian `fast`/`mid` separation
+(`dist = √2 > 0`), an active 4-tick `(2, 0, 1, 2)` trajectory where every slot moves the state
+and slot `2` strictly lowers `nematicEnergy e0` in BOTH basins, explicit zero-existential
+`SO(3)` barrier crossing `(b1a)`, AND explicit zero-existential generalized `SO(3)` 2-periodic
+orbit `A' → B' → A'` at a fresh point `(c₀, s₀) = (5/13, 12/13)` (`(b2c)`). -/
 example :
     let e0 : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ)
     let e1 : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single ⟨1, by omega⟩ (1 : ℝ)
     let e2 : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single ⟨2, by omega⟩ (1 : ℝ)
     let A : EuclideanSpace ℝ (Fin 3) := (3 / 5 : ℝ) • e0 + (4 / 5 : ℝ) • e1
+    let A' : EuclideanSpace ℝ (Fin 3) := (5 / 13 : ℝ) • e0 + (12 / 13 : ℝ) • e1
     let band_fm : ℕ → Fin 3 := fun t => if t = 0 then 0 else if t = 1 then 1 else 2
     let band_mf : ℕ → Fin 3 := fun t => if t = 0 then 1 else if t = 1 then 0 else 2
     let band_3 : ℕ → Fin 3 := fun t => if t = 0 then 2 else if t = 1 then 0 else if t = 2 then 1 else 2
+    let R₁ : Matrix (Fin 3) (Fin 3) ℝ := planarRot01Mat 3 (4 / 5) (3 / 5)
+    let R₂ : Matrix (Fin 3) (Fin 3) ℝ := planarRot01Mat 3 (3 / 5) (4 / 5)
+    let hs_esc : ℕ → ℝ := fun t => if t = 2 then 1 else 0
+    let Fs : ℕ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3) := fun _ => nematicBodyField e0
+    let Us_esc : ℕ → (EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) := fun t =>
+      if t = 0 then planarRot01Isom (by omega : 2 ≤ 3) (4 / 5) (3 / 5) (by norm_num)
+      else if t = 1 then planarRot01Isom (by omega : 2 ≤ 3) (3 / 5) (4 / 5) (by norm_num)
+      else LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3))
+    let tr_esc := clockSwitchedTraj hs_esc Fs Us_esc A
+    let R_reset : Matrix (Fin 3) (Fin 3) ℝ :=
+      planarRot01Mat 3 (planarResetCos (5 / 13) (12 / 13) 1) (planarResetSin (5 / 13) (12 / 13) 1)
+    let U_reset := planarRot01Isom (by omega : 2 ≤ 3)
+      (planarResetCos (5 / 13) (12 / 13) 1) (planarResetSin (5 / 13) (12 / 13) 1)
+      (planarReset_sq_add_sq (by norm_num : (5 / 13 : ℝ) ^ 2 + (12 / 13 : ℝ) ^ 2 = 1) 1)
+    let hs_cyc : ℕ → ℝ := fun t => if t % 2 = 0 then 1 else 0
+    let Us_cyc : ℕ → (EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) := fun t =>
+      if t % 2 = 0 then LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3))
+      else U_reset
+    let tr_cyc := clockSwitchedTraj hs_cyc Fs Us_cyc A'
     IsOrthogonal (gaugeRot01 3) ∧ (gaugeRot01 3).det = 1 ∧
     IsOrthogonal (gaugeRot12 3) ∧ (gaugeRot12 3).det = 1 ∧
     threeBandTraj (by omega : 3 ≤ 3) e0 1 band_fm e0 1 = e1 ∧
@@ -4123,151 +4770,187 @@ example :
      tr 3 ≠ tr 2 ∧ 0 < inner ℝ e2 (tr 3) ∧
      tr 4 = bodyRetractionStep e0 1 (tr 3) ∧ tr 4 ≠ tr 3 ∧
      nematicEnergy e0 (tr 4) < nematicEnergy e0 (tr 3)) ∧
-    (∃ (R₁ R₂ : Matrix (Fin 3) (Fin 3) ℝ) (hR₁ : IsOrthogonal R₁) (hR₂ : IsOrthogonal R₂),
-      R₁.det = 1 ∧ R₂.det = 1 ∧
-      let hs : ℕ → ℝ := fun t => if t = 2 then 1 else 0
-      let Fs : ℕ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3) := fun _ => nematicBodyField e0
-      let Us : ℕ → (EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) := fun t =>
-        if t = 0 then orthMatIsom R₁ hR₁
-        else if t = 1 then orthMatIsom R₂ hR₂
-        else LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3))
-      let tr := clockSwitchedTraj hs Fs Us A
-      tr 0 = A ∧ tr 1 = e1 ∧ nematicEnergy e0 (tr 1) = 0 ∧
-      tr 2 ∈ negBasin e0 ∧ tr 3 = bodyRetractionStep e0 1 (tr 2) ∧
-      nematicEnergy e0 (tr 3) < nematicEnergy e0 (tr 2)) ∧
-    (∃ (R_reset : Matrix (Fin 3) (Fin 3) ℝ) (hR_orth : IsOrthogonal R_reset),
-      R_reset.det = 1 ∧
-      let hs : ℕ → ℝ := fun t => if t % 2 = 0 then 1 else 0
-      let Fs : ℕ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3) := fun _ => nematicBodyField e0
-      let Us : ℕ → (EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) := fun t =>
-        if t % 2 = 0 then LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3))
-        else orthMatIsom R_reset hR_orth
-      let tr := clockSwitchedTraj hs Fs Us A
-      tr 0 = A ∧ tr 1 = bodyRetractionStep e0 1 A ∧ tr 1 ≠ A ∧
-      tr 2 = A ∧ tr 2 = orthMatIsom R_reset hR_orth (tr 1)) := by
+    IsOrthogonal R₁ ∧ R₁.det = 1 ∧ IsOrthogonal R₂ ∧ R₂.det = 1 ∧
+    tr_esc 0 = A ∧ tr_esc 1 = e1 ∧ nematicEnergy e0 (tr_esc 1) = 0 ∧
+    tr_esc 2 ∈ negBasin e0 ∧ tr_esc 3 = bodyRetractionStep e0 1 (tr_esc 2) ∧
+    nematicEnergy e0 (tr_esc 3) < nematicEnergy e0 (tr_esc 2) ∧
+    IsOrthogonal R_reset ∧ R_reset.det = 1 ∧
+    tr_cyc 0 = A' ∧ tr_cyc 1 = bodyRetractionStep e0 1 A' ∧ tr_cyc 1 ≠ A' ∧
+    tr_cyc 2 = A' ∧ tr_cyc 2 = U_reset (tr_cyc 1) := by
   dsimp only
   obtain ⟨_, _, _, ⟨hT1b1a, _⟩, ⟨_, _, hT1b2c, hT1b2d⟩, _⟩ :=
-    autonomous_vs_multiband_depth_expressivity.{0, 0, 0, 0, 0, 0}
+    autonomous_vs_multiband_depth_expressivity.{0, 0, 0, 0, 0, 0, 0, 0}
   obtain ⟨ho01, hd01, ho12, hd12, _, ⟨_, hfm1, hfm2, hmf2, _, hdist⟩,
       ⟨_, _, h3_1eq, h3_1ne, _, h3_1en, h3_2ne, h3_2neg, h3_3ne, _, h3_3e2,
         h3_4eq, h3_4ne, _, h3_4en, _⟩⟩ :=
     hT1b2d (by omega : 3 ≤ 3) 1 (by norm_num) (by norm_num)
-  obtain ⟨_, _, _, ⟨R₁, R₂, hR₁, hR₂, hR₁_det, hR₂_det, _, hb0, hb1, hb1e, _, hb2n, _, hb3eq, _, hb3lt⟩⟩ :=
+  obtain ⟨_, _, _, hR₁, hR₁_det, hR₂, hR₂_det, _, hb0, hb1, hb1e, _, hb2n, _, hb3eq, _, hb3lt⟩ :=
     hT1b1a (by omega : 2 ≤ 3) 1 (by norm_num) (by norm_num)
-  obtain ⟨_, hBne, _, ⟨R_reset, hR_orth, hR_det, _, hper, hp0, hp1, hp2⟩⟩ :=
-    hT1b2c (by omega : 2 ≤ 3) 1 (by norm_num) (by norm_num)
+  obtain ⟨_, _, hBne, _, hR_orth, hR_det, _, hper, hp0, hp1, hp2⟩ :=
+    hT1b2c (by omega : 2 ≤ 3) (5 / 13) (12 / 13) 1 (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨ho01, hd01, ho12, hd12, hfm1, hfm2, hmf2, hdist,
     ⟨h3_1eq, h3_1ne, h3_1en, h3_2ne, h3_2neg, h3_3ne, h3_3e2, h3_4eq, h3_4ne, h3_4en⟩,
-    ⟨R₁, R₂, hR₁, hR₂, hR₁_det, hR₂_det, hb0, hb1, hb1e, hb2n, hb3eq, hb3lt⟩,
-    ⟨R_reset, hR_orth, hR_det, hp0, hp1, hp1.symm ▸ hBne, hp2, (hper 0).2.2.2⟩⟩
+    hR₁, hR₁_det, hR₂, hR₂_det, hb0, hb1, hb1e, hb2n, hb3eq, hb3lt,
+    hR_orth, hR_det, hp0, hp1, hp1.symm ▸ hBne, hp2, (hper 0).2.2.2⟩
 
-/-- Witness 4: Non-degenerate `L`-layer non-autonomous unrolling (`(b3a)`) AND quantitative
-`O(1/N)` continuous-depth limit (`(b3b)`) on `ℍ ≅ S³` with genuinely nonzero tangent vector field
-`F N n = nematicBodyField (1 : ℍ)` (`L_lip = 4`, `τ = 1`) and non-identity `SU(2)` directional
-transport `U N n = quatLeftIsom g₁` (`g₁ = ⟨4/5, 3/5, 0, 0⟩`). -/
+/-- Witness 4: Genuinely NON-DEGENERATE `L`-layer unrolling (`(b3a)`) AND true continuous-depth
+`O(1/N)` ODE convergence (`(b3c)`) on `ℍ ≅ S³` (`U = refl`) for the exact unit-speed great-circle
+ODE `curve(t) = ⟨cos t, sin t, 0, 0⟩`, `field(t, q) = qI * q` (`L_lip = 1`, `M_bound = 1`,
+`K_var = 1`, `τ = 1`), proving BOTH strictly positive finite-`N` discretization error
+`0 < dist (approx N 1) (curve (1 / N))` for EVERY `N ≥ 1` (never `approx = reference`!) AND
+quantitative terminal convergence `dist (approx N N) (curve 1) ≤ Real.exp 1 / N → 0`. -/
 example :
-    let q₀ : ℍ := ⟨3 / 5, 4 / 5, 0, 0⟩
-    let g₁ : ℍ := ⟨4 / 5, 3 / 5, 0, 0⟩
-    ∃ (hg₁ : ‖g₁‖ = 1),
-      let F : ℕ → ℕ → ℍ → ℍ := fun _ _ => nematicBodyField (1 : ℍ)
-      let U : ℕ → ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun _ _ => quatLeftIsom g₁ hg₁
-      let reference : ℕ → ℕ → ℍ := fun N =>
-        clockSwitchedTraj (fun _ => 1 / (N : ℝ)) (F N) (U N) q₀
-      let approx : ℕ → ℕ → ℍ := fun N =>
-        clockSwitchedTraj (fun _ => 1 / (N : ℝ)) (F N) (U N) (reference N 0)
-      F 1 0 q₀ ≠ 0 ∧
-      approx 2 2 = layerCompose 2 (fun ℓ x => U 2 ℓ (sphereRetraction x ((1 / (2 : ℝ)) • F 2 ℓ x))) q₀ ∧
-      (∀ N : ℕ, 1 ≤ N → dist (approx N N) (reference N N) ≤ (1 * Real.exp 4) / (N : ℝ)) ∧
-      Tendsto (fun N => dist (approx N N) (reference N N)) atTop (nhds 0) := by
+    let field : ℝ → ℍ → ℍ := fun _ q => SpineSU2.qI * q
+    let curve : ℝ → ℍ := fun t => ⟨Real.cos t, Real.sin t, 0, 0⟩
+    let approx : ℕ → ℕ → ℍ := fun N =>
+      clockSwitchedTraj (fun _ => 1 / (N : ℝ)) (fun n => field ((n : ℝ) / (N : ℝ)))
+        (fun _ => LinearIsometryEquiv.refl ℝ ℍ) (curve 0)
+    field 0 (curve 0) ≠ 0 ∧
+    approx 2 2 = layerCompose 2 (fun _ x => sphereRetraction x ((1 / (2 : ℝ)) • (SpineSU2.qI * x)))
+      (curve 0) ∧
+    (∀ N : ℕ, 1 ≤ N → 0 < dist (approx N 1) (curve (1 / (N : ℝ)))) ∧
+    (∀ N : ℕ, 1 ≤ N → dist (approx N N) (curve 1) ≤ Real.exp 1 / (N : ℝ)) ∧
+    Tendsto (fun N => dist (approx N N) (curve 1)) atTop (nhds 0) := by
   dsimp only
-  set q₀ : ℍ := ⟨3 / 5, 4 / 5, 0, 0⟩
-  set g₁ : ℍ := ⟨4 / 5, 3 / 5, 0, 0⟩
-  have hq₀_norm : ‖q₀‖ = 1 := quat_norm_eq_one_of_normSq (by simp [q₀, Quaternion.normSq_def']; norm_num)
-  have hg₁ : ‖g₁‖ = 1 := quat_norm_eq_one_of_normSq (by simp [g₁, Quaternion.normSq_def']; norm_num)
-  refine ⟨hg₁, ?_⟩
-  set F : ℕ → ℕ → ℍ → ℍ := fun _ _ => nematicBodyField (1 : ℍ)
-  set U : ℕ → ℕ → (ℍ ≃ₗᵢ[ℝ] ℍ) := fun _ _ => quatLeftIsom g₁ hg₁
-  set reference : ℕ → ℕ → ℍ := fun N =>
-    clockSwitchedTraj (fun _ => 1 / (N : ℝ)) (F N) (U N) q₀
-  have hFtan : ∀ N n x, inner ℝ x x = 1 → inner ℝ (F N n x) x = 0 :=
-    fun _ _ x hx => nematicBodyField_tangent (1 : ℍ) x hx
-  have href_unit : ∀ N n, ‖reference N n‖ = 1 :=
-    fun N n => norm_clockSwitchedTraj _ (F N) (U N) hq₀_norm (hFtan N) n
-  have hFlip : ∀ (N : ℕ), 1 ≤ N → ∀ n (x z : ℍ), ‖x‖ = 1 → ‖z‖ = 1 →
-      ‖F N n x - F N n z‖ ≤ (4 : ℝ) * ‖x - z‖ := by
-    intro _ _ _ x z hx hz
-    change ‖nematicBodyField (1 : ℍ) x - nematicBodyField (1 : ℍ) z‖ ≤ 4 * ‖x - z‖
-    have hsplit : nematicBodyField (1 : ℍ) x - nematicBodyField (1 : ℍ) z
-        = (inner ℝ (1 : ℍ) (x - z)) • (1 : ℍ)
-          - ((inner ℝ (1 : ℍ) (x - z)) * (inner ℝ (1 : ℍ) x + inner ℝ (1 : ℍ) z)) • x
-          - ((inner ℝ (1 : ℍ) z) ^ 2) • (x - z) := by
-      rw [nematicBodyField_eq, nematicBodyField_eq, inner_sub_right]
-      simp only [smul_sub, smul_smul, sub_mul, mul_add]
-      module
-    have hc_diff : |inner ℝ (1 : ℍ) (x - z)| ≤ ‖x - z‖ := by
-      have h := abs_real_inner_le_norm (1 : ℍ) (x - z)
-      rwa [norm_one, one_mul] at h
-    have hcx : |inner ℝ (1 : ℍ) x| ≤ 1 := abs_inner_le_one_of_unit norm_one hx
-    have hcz : |inner ℝ (1 : ℍ) z| ≤ 1 := abs_inner_le_one_of_unit norm_one hz
-    have hsum_le : |inner ℝ (1 : ℍ) x + inner ℝ (1 : ℍ) z| ≤ 2 := by
-      calc |inner ℝ (1 : ℍ) x + inner ℝ (1 : ℍ) z|
-          ≤ |inner ℝ (1 : ℍ) x| + |inner ℝ (1 : ℍ) z| := abs_add_le _ _
-        _ ≤ 1 + 1 := add_le_add hcx hcz
-        _ = 2 := by norm_num
-    have hcz_sq : |(inner ℝ (1 : ℍ) z) ^ 2| ≤ 1 := by
-      rw [abs_pow]; nlinarith [abs_nonneg (inner ℝ (1 : ℍ) z)]
-    rw [hsplit]
-    calc ‖(inner ℝ (1 : ℍ) (x - z)) • (1 : ℍ)
-            - ((inner ℝ (1 : ℍ) (x - z)) * (inner ℝ (1 : ℍ) x + inner ℝ (1 : ℍ) z)) • x
-            - ((inner ℝ (1 : ℍ) z) ^ 2) • (x - z)‖
-        ≤ ‖(inner ℝ (1 : ℍ) (x - z)) • (1 : ℍ)
-            - ((inner ℝ (1 : ℍ) (x - z)) * (inner ℝ (1 : ℍ) x + inner ℝ (1 : ℍ) z)) • x‖
-          + ‖((inner ℝ (1 : ℍ) z) ^ 2) • (x - z)‖ := norm_sub_le _ _
-      _ ≤ ‖(inner ℝ (1 : ℍ) (x - z)) • (1 : ℍ)‖
-          + ‖((inner ℝ (1 : ℍ) (x - z)) * (inner ℝ (1 : ℍ) x + inner ℝ (1 : ℍ) z)) • x‖
-          + ‖((inner ℝ (1 : ℍ) z) ^ 2) • (x - z)‖ := by
-          have htri := norm_sub_le ((inner ℝ (1 : ℍ) (x - z)) • (1 : ℍ))
-            (((inner ℝ (1 : ℍ) (x - z)) * (inner ℝ (1 : ℍ) x + inner ℝ (1 : ℍ) z)) • x)
-          linarith
-      _ = |inner ℝ (1 : ℍ) (x - z)| * 1
-          + |inner ℝ (1 : ℍ) (x - z)| * |inner ℝ (1 : ℍ) x + inner ℝ (1 : ℍ) z| * 1
-          + |(inner ℝ (1 : ℍ) z) ^ 2| * ‖x - z‖ := by
-          simp only [norm_smul, Real.norm_eq_abs, norm_one, hx, abs_mul]
-      _ ≤ ‖x - z‖ * 1 + ‖x - z‖ * 2 * 1 + 1 * ‖x - z‖ := by
-          have h1 : |inner ℝ (1 : ℍ) (x - z)| * |inner ℝ (1 : ℍ) x + inner ℝ (1 : ℍ) z|
-              ≤ ‖x - z‖ * 2 :=
-            mul_le_mul hc_diff hsum_le (abs_nonneg _) (norm_nonneg _)
-          have h2 : |(inner ℝ (1 : ℍ) z) ^ 2| * ‖x - z‖ ≤ 1 * ‖x - z‖ :=
-            mul_le_mul_of_nonneg_right hcz_sq (norm_nonneg _)
-          linarith
-      _ = 4 * ‖x - z‖ := by ring
-  have hlocal : ∀ (N : ℕ), 1 ≤ N → ∀ n,
-      dist (clockSwitchedStep (fun _ => 1 / (N : ℝ)) (F N) (U N) n (reference N n))
-        (reference N (n + 1)) ≤ 1 * (1 / (N : ℝ)) ^ 2 := by
-    intro N _ n
-    change dist (reference N (n + 1)) (reference N (n + 1)) ≤ _
-    rw [dist_self]; positivity
-  obtain ⟨_, _, _, _, _, ⟨hT1b3a, hT1b3b⟩⟩ :=
-    autonomous_vs_multiband_depth_expressivity.{0, 0, 0, 0, 0, 0}
-  have hFne : F 1 0 q₀ ≠ 0 := by
+  set field : ℝ → ℍ → ℍ := fun _ q => SpineSU2.qI * q
+  set curve : ℝ → ℍ := fun t => ⟨Real.cos t, Real.sin t, 0, 0⟩
+  set approx : ℕ → ℕ → ℍ := fun N =>
+    clockSwitchedTraj (fun _ => 1 / (N : ℝ)) (fun n => field ((n : ℝ) / (N : ℝ)))
+      (fun _ => LinearIsometryEquiv.refl ℝ ℍ) (curve 0)
+  have hqI_norm : ‖SpineSU2.qI‖ = 1 :=
+    quat_norm_eq_one_of_normSq (by simp [SpineSU2.qI, Quaternion.normSq_def'])
+  have hqI_mul_norm : ∀ y : ℍ, ‖SpineSU2.qI * y‖ = ‖y‖ := fun y =>
+    (quatLeftIsom SpineSU2.qI hqI_norm).norm_map y
+  have hunit : ∀ t : ℝ, ‖curve t‖ = 1 := fun t =>
+    quat_norm_eq_one_of_normSq (by
+      simp only [curve, Quaternion.normSq_def']
+      linarith [Real.cos_sq_add_sin_sq t])
+  have htan : ∀ t : ℝ, ∀ x : ℍ, inner ℝ x x = 1 → inner ℝ (field t x) x = 0 := by
+    intro _ x _
+    simp [field, SpineSU2.qI, Quaternion.inner_def]
+    ring
+  have hLip : ∀ t : ℝ, ∀ x z : ℍ, ‖x‖ = 1 → ‖z‖ = 1 → ‖field t x - field t z‖ ≤ 1 * ‖x - z‖ := by
+    intro _ x z _ _
+    change ‖SpineSU2.qI * x - SpineSU2.qI * z‖ ≤ 1 * ‖x - z‖
+    rw [← mul_sub, hqI_mul_norm, one_mul]
+  have hbound : ∀ t : ℝ, ‖field t (curve t)‖ ≤ 1 := fun t => by
+    change ‖SpineSU2.qI * curve t‖ ≤ 1
+    rw [hqI_mul_norm, hunit t]
+  have hcurve_eq : curve = fun t =>
+      (Real.cos t) • (1 : ℍ) + (Real.sin t) • SpineSU2.qI := by
+    funext t; ext <;> simp [curve, SpineSU2.qI]
+  have hcurve_deriv : ∀ t : ℝ, HasDerivAt curve (field t (curve t)) t := by
+    intro t
+    have hd : HasDerivAt (fun u => (Real.cos u) • (1 : ℍ) + (Real.sin u) • SpineSU2.qI)
+        ((-Real.sin t) • (1 : ℍ) + (Real.cos t) • SpineSU2.qI) t :=
+      ((Real.hasDerivAt_cos t).smul_const (1 : ℍ)).add
+        ((Real.hasDerivAt_sin t).smul_const SpineSU2.qI)
+    rw [← hcurve_eq] at hd
+    convert hd using 1
+    ext <;> simp [field, SpineSU2.qI, curve]
+  have hfield_deriv : ∀ t : ℝ, HasDerivAt (fun s => field s (curve s))
+      ((-Real.cos t) • (1 : ℍ) + (-Real.sin t) • SpineSU2.qI) t := fun t => by
+    have heq : (fun s : ℝ => field s (curve s)) = fun s =>
+        (-Real.sin s) • (1 : ℍ) + (Real.cos s) • SpineSU2.qI := by
+      funext s; ext <;> simp [field, SpineSU2.qI, curve]
+    rw [heq]
+    exact ((Real.hasDerivAt_sin t).neg.smul_const (1 : ℍ)).add
+      ((Real.hasDerivAt_cos t).smul_const SpineSU2.qI)
+  have hfield_cont : Continuous (fun s : ℝ => field s (curve s)) :=
+    continuous_iff_continuousAt.mpr fun t => (hfield_deriv t).continuousAt
+  have hint : ∀ t h : ℝ, 0 ≤ h →
+      IntervalIntegrable (fun s => field s (curve s)) MeasureTheory.volume t (t + h) :=
+    fun t h _ => hfield_cont.intervalIntegrable t (t + h)
+  have hexact : ∀ t h : ℝ, 0 ≤ h →
+      curve (t + h) = curve t + ∫ s in t..t + h, field s (curve s) := by
+    intro t h hh
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (fun s _ => hcurve_deriv s) (hint t h hh)
+    rw [hftc]; abel
+  have hvar : ∀ t h : ℝ, 0 ≤ h → ∀ s ∈ Set.Ioc t (t + h),
+      ‖field s (curve s) - field t (curve t)‖ ≤ 1 * (s - t) := by
+    intro t h _ s hs
+    have hts : t ≤ s := le_of_lt hs.1
+    change ‖SpineSU2.qI * curve s - SpineSU2.qI * curve t‖ ≤ 1 * (s - t)
+    rw [← mul_sub, hqI_mul_norm]
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (fun u _ => hcurve_deriv u) (hfield_cont.intervalIntegrable t s)
+    rw [← hftc]
+    have hni := intervalIntegral.norm_integral_le_of_norm_le_const (a := t) (b := s) (C := (1 : ℝ))
+      (fun u _ => hbound u)
+    rwa [abs_of_nonneg (sub_nonneg.mpr hts)] at hni
+  obtain ⟨_, _, _, _, _, ⟨hT1b3a, _, hT1b3c⟩⟩ :=
+    autonomous_vs_multiband_depth_expressivity.{0, 0, 0, 0, 0, 0, 0, 0}
+  have hFne : field 0 (curve 0) ≠ 0 := by
     intro h0
-    have hiff := (nematicBodyField_eq_zero_iff (norm_one : ‖(1 : ℍ)‖ = 1) hq₀_norm).mp h0
-    have hin : inner ℝ (1 : ℍ) q₀ = 3 / 5 := by simp [q₀, Quaternion.inner_def]
-    rw [hin] at hiff; norm_num at hiff
-  have hunroll := (hT1b3a (fun _ => 1 / ((2 : ℕ) : ℝ)) (F 2) (U 2) q₀).1 2
-  have hlim := hT1b3b F U reference 4 1 (by norm_num) (by norm_num) href_unit hFtan hFlip hlocal
-  refine ⟨hFne, ?_, hlim.1, hlim.2⟩
-  simpa [reference, clockSwitchedTraj] using hunroll
+    have h := congrArg QuaternionAlgebra.imI h0
+    simp [field, SpineSU2.qI, curve] at h
+  have hunroll := (hT1b3a (fun _ => 1 / ((2 : ℕ) : ℝ)) (fun n => field ((n : ℝ) / ((2 : ℕ) : ℝ)))
+    (fun _ => LinearIsometryEquiv.refl ℝ ℍ) (curve 0)).1 2
+  have hnonzero : ∀ N : ℕ, 1 ≤ N → 0 < dist (approx N 1) (curve (1 / (N : ℝ))) := by
+    intro N hN
+    set h : ℝ := 1 / (N : ℝ)
+    have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (Nat.zero_lt_of_lt hN)
+    have hNge1 : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
+    have hh_pos : 0 < h := div_pos one_pos hNpos
+    have hh_le1 : h ≤ 1 := (div_le_one hNpos).mpr hNge1
+    apply dist_pos.mpr
+    intro heq
+    have hc0 : curve 0 = (1 : ℍ) := by ext <;> simp [curve]
+    set raw : ℍ := (1 : ℍ) + h • SpineSU2.qI
+    have hraw_eq : approx N 1 = NormedSpace.normalize raw := by
+      simp only [clockSwitchedTraj, clockSwitchedStep, normalizedResidualUpdate,
+        LinearIsometryEquiv.coe_refl, id_eq, field, hc0, mul_one, raw, h, approx]
+    have hratio : h * (approx N 1).re = (approx N 1).imI := by
+      rw [hraw_eq]
+      unfold NormedSpace.normalize
+      simp [raw, SpineSU2.qI]
+      ring
+    have htrig_eq : h * Real.cos h = Real.sin h := by
+      have hre := congrArg QuaternionAlgebra.re heq
+      have him := congrArg QuaternionAlgebra.imI heq
+      rw [hre, him] at hratio
+      simpa [curve] using hratio
+    let g : ℝ → ℝ := fun u => Real.sin u - u * Real.cos u
+    have hg_deriv : ∀ u : ℝ, HasDerivAt g (u * Real.sin u) u := fun u => by
+      have h1 := (Real.hasDerivAt_sin u).sub ((hasDerivAt_id u).mul (Real.hasDerivAt_cos u))
+      convert h1 using 1
+      dsimp only [id]
+      ring
+    obtain ⟨c, ⟨hc0_lt, hch_lt⟩, hslope⟩ := exists_hasDerivAt_eq_slope g (fun u => u * Real.sin u)
+      hh_pos (fun u _ => (hg_deriv u).continuousAt.continuousWithinAt) (fun u _ => hg_deriv u)
+    have hc_lt_pi : c < Real.pi := by linarith [Real.pi_gt_three]
+    have hsin_pos : 0 < Real.sin c := Real.sin_pos_of_pos_of_lt_pi hc0_lt hc_lt_pi
+    have hcsin_pos : 0 < c * Real.sin c := mul_pos hc0_lt hsin_pos
+    have hgh_eq : g h = 0 := by simp [g, htrig_eq]
+    have hg0_eq : g 0 = 0 := by simp [g]
+    rw [hgh_eq, hg0_eq, sub_zero, zero_div] at hslope
+    linarith
+  have hlim := hT1b3c field curve 1 1 1 (by norm_num) (by norm_num) (by norm_num)
+    hunit htan hLip hbound hint hexact hvar
+  refine ⟨hFne, ?_, hnonzero, fun N hN => ?_, hlim.2⟩
+  · simpa only [approx, field, curve, LinearIsometryEquiv.coe_refl, id_eq, Nat.cast_ofNat] using hunroll
+  · have h1 := hlim.1 N hN
+    have hτ : ((1 / 2 : ℝ) * 1 ^ 2 + 1 / 2) * Real.exp 1 = Real.exp 1 := by ring
+    rwa [hτ] at h1
 
 /-- Witness 5: Concrete non-degenerate adaptive settling separation (`m = 3`, `D_in = 1`,
-`D_out = 3`, uniform prior `p₀ = 1/3`, `η = 1`, `ε = 1/5` => `1 - ε = 4/5`) covering ALL
-sub-parts `(a)`, `(b1)`, `(b2a)`, `(b3)`, `(c1)`, `(c2)` of Theorem 2:
-- High-margin easy query (`Δ_easy = 3 log 2`): settles in EXACTLY `T_easy = 1` tick;
-- Low-margin hard query (`Δ_hard = (1/2) log 2`): settles in EXACTLY `T_hard = 6` ticks;
-- Satisfies explicit `(b2a)` margin criterion (`max 0 τ_upper_easy + 1 = 2 ≤ 4 = τ_lower_hard`)
+`D_out = 3`, uniform prior `p₀ = 1/3`, `η = 1`, `ε = 1/5` => `1 - ε = 4/5`) strictly off the
+threshold knife edge, PLUS `m = 4` `S³ ⊂ ℍ ≅ SU(2)` `loheRHS` ODE instantiation (`(a0)`),
+covering ALL sub-parts `(a0)`, `(a)`, `(b1)`, `(b2a)`, `(b3)`, `(c1)`, `(c2)` of Theorem 2:
+- `m = 4` `loheRHS` ODE rooting: `oscContQuat p₄ s₄` stays on `S³ ⊂ ℍ`, matches
+  `fin4ToQuat (oscAmpTraj p₄ 1 s₄ 1)` at `τ = 1/2`, and solves `HasDerivAt (oscContQuat p₄ s₄)
+  (loheRHS ... (-diagDriveQuat s₄ ...)) 0` with nonzero velocity `loheRHS ... ≠ 0`;
+- High-margin easy query (`Δ_easy = 4 log 2`): settles in EXACTLY `T_easy = 1` tick with STRICT
+  overshoot `1 - 1/5 < oscProbTraj p₀ 1 s_easy 1 0` (`4/5 < 8/9`);
+- Low-margin hard query (`Δ_hard = (4/7) log 2`): settles in EXACTLY `T_hard = 6` ticks with STRICT
+  overshoot `1 - 1/5 < oscProbTraj p₀ 1 s_hard 6 0` (`24/7 > 3`);
+- Satisfies explicit `(b2a)` margin criterion (`max 0 (3/4) + 1 = 7/4 ≤ 7/2 = τ_lower_hard`)
   giving `T_easy = 1 < 6 = T_hard`, positive strictly ascending Coherence Capital `0 < C(0) < C(6)`,
-  exact `(b3)` `Θ(1/Δ)` sandwich & `Δ → 0⁺` blowup (`p₀ 0 / (p₀ 0 + p₀ 1) = 1/2 < 4/5`),
-  `(c1)` orthogonal `innerFoldLift` conservation on `[⟨gaugeRot01 3, ![0, 0, 1]⟩]`, AND
+  exact `(b3)` `Θ(1/Δ)` sandwich & generalized `Δ → 0⁺` blowup (`p₀ 0 / (p₀ 0 + p₀ 1) = 1/2 < 4/5`),
+  unconditional `(c1)` outer-probe `MotherPrimitive` conservation on BOTH non-orthogonal
+  `[⟨oscStepDiag p₀ 1 s_hard 0, 0⟩]` AND orthogonal `[⟨gaugeRot01 3, ![0, 0, 1]⟩]`, AND
   `(c2)` zero outer-slot drift across ALL `t ≤ 6` on non-commutative FoldCore history
   `[⟨gaugeRot01 3, e₀⟩, ⟨gaugeRot12 3, e₁⟩]` acting on `x_ctx = e₂` (`h_out = ![1, 0, 0] ≠ 0`),
   conserving outer `MotherPrimitive.motherEnergy = -dotProduct h_out h_out = -1 < 0` for every
@@ -4275,22 +4958,33 @@ sub-parts `(a)`, `(b1)`, `(b2a)`, `(b3)`, `(c1)`, `(c2)` of Theorem 2:
 example :
     let q_in : Fin 1 → ℝ := ![1]
     let p₀ : Fin 3 → ℝ := fun _ => 1 / 3
-    let Δ_easy : ℝ := 3 * Real.log 2
-    let Δ_hard : ℝ := Real.log 2 / 2
+    let Δ_easy : ℝ := 4 * Real.log 2
+    let Δ_hard : ℝ := (4 / 7 : ℝ) * Real.log 2
     let cand_easy := gapFamilyCand (0 : Fin 3) Δ_easy
     let cand_hard := gapFamilyCand (0 : Fin 3) Δ_hard
     let s_easy := candidateDrive q_in cand_easy
     let s_hard := candidateDrive q_in cand_hard
+    let p₄ : Fin 4 → ℝ := fun _ => 1 / 4
+    let s₄ : Fin 4 → ℝ := ![3, 2, 1, 0]
     let fold_hist : List (GaugeFoldState 3) :=
       [⟨gaugeRot01 3, ![1, 0, 0]⟩, ⟨gaugeRot12 3, ![0, 1, 0]⟩]
     let x_ctx : Fin 3 → ℝ := ![0, 0, 1]
     let h_out := gaugeFoldAction (gaugeFoldList fold_hist) x_ctx
-    let w_in : List (GaugeFoldState 3) := [⟨gaugeRot01 3, ![0, 0, 1]⟩]
-    let G_in := gaugeFoldList (w_in.map (innerFoldLift (D_out := 3)))
+    let w_in_orth : List (GaugeFoldState 3) := [⟨gaugeRot01 3, ![0, 0, 1]⟩]
+    let G_in_orth := gaugeFoldList (w_in_orth.map (innerFoldLift (D_out := 3)))
+    let w_in_diag : List (GaugeFoldState 3) := [⟨oscStepDiag p₀ 1 s_hard 0, 0⟩]
+    let G_in_diag := gaugeFoldList (w_in_diag.map (innerFoldLift (D_out := 3)))
     let c_lo := Real.log ((p₀ 1 / p₀ 0) * ((1 - (1 / 5 : ℝ)) / (1 / 5 : ℝ))) / 1
     let c_hi := Real.log (((1 - p₀ 0) / p₀ 0) * ((1 - (1 / 5 : ℝ)) / (1 / 5 : ℝ))) / 1
+    ‖oscContQuat p₄ s₄ 0‖ = 1 ∧
+    oscContQuat p₄ s₄ ((1 : ℕ) * (1 : ℝ) / 2) = fin4ToQuat (oscAmpTraj p₄ 1 s₄ 1) ∧
+    HasDerivAt (oscContQuat p₄ s₄)
+      (loheRHS (oscContQuat p₄ s₄ 0) (-diagDriveQuat s₄ (oscContQuat p₄ s₄ 0))) 0 ∧
+    loheRHS (oscContQuat p₄ s₄ 0) (-diagDriveQuat s₄ (oscContQuat p₄ s₄ 0)) ≠ 0 ∧
     settlingTime p₀ 1 s_easy 0 (1 / 5) = 1 ∧
+    1 - 1 / 5 < oscProbTraj p₀ 1 s_easy 1 0 ∧
     settlingTime p₀ 1 s_hard 0 (1 / 5) = 6 ∧
+    1 - 1 / 5 < oscProbTraj p₀ 1 s_hard 6 0 ∧
     settlingTime p₀ 1 s_easy 0 (1 / 5) < settlingTime p₀ 1 s_hard 0 (1 / 5) ∧
     0 < thinkingCoherenceCapital q_in cand_hard 1 1 (oscProbTraj p₀ 1 s_hard 0) ∧
     thinkingCoherenceCapital q_in cand_hard 1 1 (oscProbTraj p₀ 1 s_hard 0)
@@ -4300,10 +4994,14 @@ example :
       Tendsto (fun Δ : ℝ =>
         (settlingTime p₀ 1 (candidateDrive q_in (gapFamilyCand (0 : Fin 3) Δ)) 0 (1 / 5) : ℝ))
         (nhdsWithin 0 (Set.Ioi 0)) atTop) ∧
-    IsOrthogonal G_in.R ∧
-    motherEnergy (Spine.Kr procrustesBondCoupling) (procrustesConn (N := 1) G_in.R)
+    IsOrthogonal G_in_orth.R ∧
+    motherEnergy (Spine.Kr procrustesBondCoupling) (procrustesConn (N := 1) G_in_orth.R)
         ![embedRectToComplex (colVec (concatVec h_out (0 : Fin 3 → ℝ))),
           embedRectToComplex (colVec (concatVec h_out (![1, 0, 0] : Fin 3 → ℝ)))]
+      = -dotProduct h_out h_out ∧
+    motherEnergy (Spine.Kr procrustesBondCoupling) (procrustesConn (N := 1) G_in_diag.R)
+        ![embedRectToComplex (colVec (concatVec h_out (0 : Fin 3 → ℝ))),
+          embedRectToComplex (colVec (concatVec h_out (oscAmpInit p₀).ofLp))]
       = -dotProduct h_out h_out ∧
     h_out ≠ 0 ∧
     -dotProduct h_out h_out = -1 ∧
@@ -4323,19 +5021,23 @@ example :
   dsimp only
   set q_in : Fin 1 → ℝ := ![1]
   set p₀ : Fin 3 → ℝ := fun _ => 1 / 3
-  set Δ_easy : ℝ := 3 * Real.log 2
-  set Δ_hard : ℝ := Real.log 2 / 2
+  set Δ_easy : ℝ := 4 * Real.log 2
+  set Δ_hard : ℝ := (4 / 7 : ℝ) * Real.log 2
   set cand_easy := gapFamilyCand (0 : Fin 3) Δ_easy
   set cand_hard := gapFamilyCand (0 : Fin 3) Δ_hard
   set s_easy := candidateDrive q_in cand_easy
   set s_hard := candidateDrive q_in cand_hard
+  set p₄ : Fin 4 → ℝ := fun _ => 1 / 4
+  set s₄ : Fin 4 → ℝ := ![3, 2, 1, 0]
   set fold_hist : List (GaugeFoldState 3) :=
     [⟨gaugeRot01 3, ![1, 0, 0]⟩, ⟨gaugeRot12 3, ![0, 1, 0]⟩]
   set x_ctx : Fin 3 → ℝ := ![0, 0, 1]
   set h_out := gaugeFoldAction (gaugeFoldList fold_hist) x_ctx
-  set w_in : List (GaugeFoldState 3) := [⟨gaugeRot01 3, ![0, 0, 1]⟩]
+  set w_in_orth : List (GaugeFoldState 3) := [⟨gaugeRot01 3, ![0, 0, 1]⟩]
+  set w_in_diag : List (GaugeFoldState 3) := [⟨oscStepDiag p₀ 1 s_hard 0, 0⟩]
   have hlog2_pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hp₀ : IsPosProb p₀ := ⟨fun _ => by norm_num, by simp [p₀]⟩
+  have hp₄ : IsPosProb p₄ := ⟨fun _ => by norm_num, by simp [p₄]⟩
   have h01 : (0 : Fin 3) ≠ 1 := by decide
   have hdrv_e : ∀ j : Fin 3, s_easy j = if j = 0 then Δ_easy else 0 := fun j => by
     change candidateDrive q_in cand_easy j = _
@@ -4353,8 +5055,25 @@ example :
     fun k hk => by rw [hdrv_e k, hdrv_e 1]; simp [hk, h01.symm]
   have htie_h : ∀ k : Fin 3, k ≠ 0 → s_hard k = s_hard 1 :=
     fun k hk => by rw [hdrv_h k, hdrv_h 1]; simp [hk, h01.symm]
-  obtain ⟨hT2a, ⟨hT2b1, _⟩, ⟨hT2b2a, _⟩, hT2b3, ⟨hT2c1, hT2c2⟩⟩ :=
+  obtain ⟨⟨_, hT2a0_quat⟩, hT2a, ⟨hT2b1, _⟩, ⟨hT2b2a, _⟩, hT2b3, ⟨hT2c1, hT2c2⟩⟩ :=
     iterative_foldcore_oscillator_settling_time
+  obtain ⟨hQ4_norm, hQ4_strob, hQ4_ode⟩ := hT2a0_quat p₄ s₄ 1 hp₄
+  have hQ4_vel_ne : loheRHS (oscContQuat p₄ s₄ 0) (-diagDriveQuat s₄ (oscContQuat p₄ s₄ 0)) ≠ 0 := by
+    set q4 := oscContQuat p₄ s₄ 0
+    have hq4_eq : q4 = ⟨1 / 2, 1 / 2, 1 / 2, 1 / 2⟩ := by
+      have hZ0 : oscContPartition p₄ s₄ 0 = 1 := by simp [oscContPartition, p₄]
+      have hsq4 : Real.sqrt 4 = 2 := by
+        rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+      have h4 : ∀ j : Fin 4, oscContAmp p₄ s₄ 0 j = 1 / 2 := fun j => by
+        change Real.sqrt (p₄ j) * Real.exp (0 * s₄ j) / Real.sqrt (oscContPartition p₄ s₄ 0) = 1 / 2
+        rw [hZ0]; simp [p₄, hsq4]
+      ext <;> simp [q4, oscContQuat, fin4ToQuat, h4]
+    have hqq : inner ℝ q4 q4 = 1 := by rw [real_inner_self_eq_norm_sq, hQ4_norm 0]; norm_num
+    intro h0
+    rw [loheRHS_eq_neg_tangentProj hqq] at h0
+    have hre := congrArg QuaternionAlgebra.re h0
+    simp [tangentProj, inner_neg_left, hq4_eq, diagDriveQuat, s₄, Quaternion.inner_def] at hre
+    norm_num at hre
   have hlog8 : Real.log (((1 - p₀ 0) / p₀ 0) * ((1 - (1 / 5 : ℝ)) / (1 / 5 : ℝ))) = 3 * Real.log 2 := by
     have hval : ((1 - p₀ 0) / p₀ 0) * ((1 - (1 / 5 : ℝ)) / (1 / 5 : ℝ)) = (2 : ℝ) ^ (3 : ℕ) := by
       simp [p₀]; norm_num
@@ -4363,26 +5082,59 @@ example :
     have hval : (p₀ 1 / p₀ 0) * ((1 - (1 / 5 : ℝ)) / (1 / 5 : ℝ)) = (2 : ℝ) ^ (2 : ℕ) := by
       simp [p₀]; norm_num
     rw [hval, Real.log_pow]; norm_num
-  have hτ_e : settleTimeUpperReal p₀ 0 1 Δ_easy (1 / 5) = 1 := by
-    unfold settleTimeUpperReal; rw [hlog8, one_mul]; exact div_self (by positivity)
-  have hτ_h_lo : settleTimeLowerReal p₀ 0 1 1 Δ_hard (1 / 5) = 4 := by
+  have hτ_e : settleTimeUpperReal p₀ 0 1 Δ_easy (1 / 5) = 3 / 4 := by
+    unfold settleTimeUpperReal; rw [hlog8, one_mul]; dsimp only [Δ_easy]
+    field_simp [hlog2_pos.ne']
+  have hτ_h_lo : settleTimeLowerReal p₀ 0 1 1 Δ_hard (1 / 5) = 7 / 2 := by
     unfold settleTimeLowerReal; rw [hlog4, one_mul]; dsimp only [Δ_hard]
+    field_simp [hlog2_pos.ne']; ring
+  have hτ_h_hi : settleTimeUpperReal p₀ 0 1 Δ_hard (1 / 5) = 21 / 4 := by
+    unfold settleTimeUpperReal; rw [hlog8, one_mul]; dsimp only [Δ_hard]
     field_simp [hlog2_pos.ne']; ring
   have hTe : settlingTime p₀ 1 s_easy 0 (1 / 5) = 1 := by
     have h := (hT2b1 q_in cand_easy p₀ 0 1 Δ_easy 1 (1 / 5) hp₀ one_pos hgap_e
       (by norm_num) (by norm_num)).2.2.2.2.2.2 htie_e
-    rw [h, hτ_e]; norm_num
+    rw [h, hτ_e]
+    exact Nat.ceil_eq_iff (by norm_num) |>.mpr ⟨by norm_num, by norm_num⟩
   have hTh : settlingTime p₀ 1 s_hard 0 (1 / 5) = 6 := by
     have h := (hT2b1 q_in cand_hard p₀ 0 1 Δ_hard 1 (1 / 5) hp₀ one_pos hgap_h
       (by norm_num) (by norm_num)).2.2.2.2.2.2 htie_h
-    rw [h]
-    have hval : settleTimeUpperReal p₀ 0 1 Δ_hard (1 / 5) = 6 := by
-      unfold settleTimeUpperReal
-      rw [hlog8, one_mul]
-      dsimp only [Δ_hard]
-      field_simp [hlog2_pos.ne']
-      ring
-    rw [hval]; norm_num
+    rw [h, hτ_h_hi]
+    exact Nat.ceil_eq_iff (by norm_num) |>.mpr ⟨by norm_num, by norm_num⟩
+  have hexp3log2 : Real.exp (3 * Real.log 2) = 8 := by
+    rw [show (3 : ℝ) * Real.log 2 = Real.log ((2 : ℝ) ^ (3 : ℕ)) by rw [Real.log_pow]; norm_num,
+      Real.exp_log (by norm_num)]
+    norm_num
+  have hstrict_e : 1 - 1 / 5 < oscProbTraj p₀ 1 s_easy 1 0 := by
+    have hprob : oscProbTraj p₀ 1 s_easy 1 0
+        = p₀ 0 * Real.exp ((1 : ℕ) * 1 * s_easy 0) / oscPartition p₀ 1 s_easy 1 :=
+      ((hT2a q_in cand_easy p₀ 0 1 Δ_easy 1 hp₀ one_pos hgap_e).2.1 1).2.2.1 0
+    rw [hprob]
+    unfold oscPartition
+    rw [Fin.sum_univ_three, hdrv_e 0, hdrv_e 1, hdrv_e 2]
+    simp only [p₀, Nat.cast_one, one_mul, mul_one, ↓reduceIte, Fin.isValue,
+      show (1 : Fin 3) ≠ 0 by decide, show (2 : Fin 3) ≠ 0 by decide, mul_zero, Real.exp_zero]
+    have hE_gt : (8 : ℝ) < Real.exp Δ_easy := by
+      rw [← hexp3log2]
+      exact Real.exp_lt_exp.mpr (by dsimp only [Δ_easy]; linarith)
+    have hden_pos : (0 : ℝ) < 1 / 3 * Real.exp Δ_easy + 1 / 3 + 1 / 3 := by positivity
+    rw [lt_div_iff₀ hden_pos]
+    linarith
+  have hstrict_h : 1 - 1 / 5 < oscProbTraj p₀ 1 s_hard 6 0 := by
+    have hprob : oscProbTraj p₀ 1 s_hard 6 0
+        = p₀ 0 * Real.exp ((6 : ℕ) * 1 * s_hard 0) / oscPartition p₀ 1 s_hard 6 :=
+      ((hT2a q_in cand_hard p₀ 0 1 Δ_hard 1 hp₀ one_pos hgap_h).2.1 6).2.2.1 0
+    rw [hprob]
+    unfold oscPartition
+    rw [Fin.sum_univ_three, hdrv_h 0, hdrv_h 1, hdrv_h 2]
+    simp only [p₀, Nat.cast_ofNat, mul_one, ↓reduceIte, Fin.isValue,
+      show (1 : Fin 3) ≠ 0 by decide, show (2 : Fin 3) ≠ 0 by decide, mul_zero, Real.exp_zero]
+    have hE_gt : (8 : ℝ) < Real.exp (6 * Δ_hard) := by
+      rw [← hexp3log2]
+      exact Real.exp_lt_exp.mpr (by dsimp only [Δ_hard]; linarith)
+    have hden_pos : (0 : ℝ) < 1 / 3 * Real.exp (6 * Δ_hard) + 1 / 3 + 1 / 3 := by positivity
+    rw [lt_div_iff₀ hden_pos]
+    linarith
   have hlt_sep : settlingTime p₀ 1 s_easy 0 (1 / 5) < settlingTime p₀ 1 s_hard 0 (1 / 5) :=
     (hT2b2a q_in cand_easy p₀ 0 1 q_in cand_hard p₀ 0 1 Δ_easy Δ_hard 1 hp₀ hp₀ one_pos
       hgap_e hgap_h (by dsimp only [Δ_easy, Δ_hard]; linarith)).1 (1 / 5) (by norm_num) (by norm_num)
@@ -4399,9 +5151,10 @@ example :
   have hcap06 : thinkingCoherenceCapital q_in cand_hard 1 1 (oscProbTraj p₀ 1 s_hard 0)
       < thinkingCoherenceCapital q_in cand_hard 1 1 (oscProbTraj p₀ 1 s_hard 6) :=
     (strictMono_nat_of_lt_succ hcap_all.1) (by omega : 0 < 6)
-  obtain ⟨hclo_pos, _, hsand, hblow⟩ :=
+  obtain ⟨hclo_pos, _, hsand, hblow_gen, hgap_fam⟩ :=
     hT2b3 p₀ 0 1 1 (1 / 5) hp₀ h01 one_pos (by norm_num) (by norm_num) (by simp [p₀]; norm_num)
   have hsand_h := hsand q_in cand_hard Δ_hard hgap_h
+  have hblow := hblow_gen (fun _ => q_in) (gapFamilyCand (0 : Fin 3)) hgap_fam
   have hhout_eq : h_out = ![1, 0, 0] := by
     have h12_x : gaugeRot12 3 *ᵥ x_ctx = ![0, -1, 0] := by
       ext i; fin_cases i <;> simp [gaugeRot12, x_ctx, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
@@ -4421,11 +5174,15 @@ example :
     simp at this
   have hhout_dot : -dotProduct h_out h_out = -1 := by
     rw [hhout_eq]; simp [dotProduct, Fin.sum_univ_three]
-  have hc1 := (hT2c1 fold_hist x_ctx w_in (![1, 0, 0] : Fin 3 → ℝ)).2.2.2.2.2 (by
-    intro g hg
-    simp only [w_in, List.mem_singleton] at hg
-    subst hg
-    exact isOrthogonal_gaugeRot01_local (by omega))
+  have hc1_orth_pack := hT2c1 fold_hist x_ctx w_in_orth (![1, 0, 0] : Fin 3 → ℝ)
+  have hc1_orth : IsOrthogonal (gaugeFoldList (w_in_orth.map (innerFoldLift (D_out := 3)))).R :=
+    hc1_orth_pack.2.2.2.2.2.2 (by
+      intro g hg
+      simp only [w_in_orth, List.mem_singleton] at hg
+      subst hg
+      exact isOrthogonal_gaugeRot01_local (by omega))
+  have hc1_orth_en := (hc1_orth_pack.2.2.2.2.2.1 h_out).1
+  have hc1_diag_en := ((hT2c1 fold_hist x_ctx w_in_diag (oscAmpInit p₀).ofLp).2.2.2.2.2.1 h_out).1
   have hall_le6 : ∀ t ≤ 6,
       outerSlot (jointThinkingState h_out p₀ 1 s_hard t) = h_out ∧
       motherEnergy (Spine.Kr procrustesBondCoupling)
@@ -4438,8 +5195,11 @@ example :
   have hmother_in6 :=
     ((hT2c2 fold_hist x_ctx q_in cand_hard p₀ 0 1 Δ_hard 1 hp₀ one_pos hgap_h 6).2.2.2.2.2.2
       (1 / 5) (by norm_num) (by norm_num) (le_of_eq hTh)).2
-  exact ⟨hTe, hTh, hlt_sep, hcap_pos0, hcap06, ⟨hclo_pos, hsand_h.2.2.1, hsand_h.2.2.2, hblow⟩,
-    hc1.1, hc1.2 h_out, hhout_ne, hhout_dot, by rw [hhout_dot]; norm_num, hall_le6, hmother_in6⟩
+  exact ⟨hQ4_norm 0, hQ4_strob 1, hQ4_ode 0, hQ4_vel_ne,
+    hTe, hstrict_e, hTh, hstrict_h, hlt_sep, hcap_pos0, hcap06,
+    ⟨hclo_pos, hsand_h.2.2.1, hsand_h.2.2.2, hblow⟩,
+    hc1_orth, hc1_orth_en, hc1_diag_en,
+    hhout_ne, hhout_dot, by rw [hhout_dot]; norm_num, hall_le6, hmother_in6⟩
 
 end NonVacuityExamples
 
@@ -4450,13 +5210,13 @@ end NonVacuityExamples
 def node_autonomous_vs_multiband_depth_expressivity : NodeMeta :=
   { decl := ``autonomous_vs_multiband_depth_expressivity, rung := 0, kind := .proven,
     root := .rooted,
-    title := "TIME AS DEPTH: AUTONOMOUS LYAPUNOV CEILING VS EXPLICIT CLOCK-SWITCHED MULTI-BAND C0-C2 EXPRESSIVITY (MOTHERPRIMITIVE + KURAMOTO + BRIDGELOHE + RETRACTION + DEPTH-LIMIT ROOTING) - proves discrete strict-Lyapunov (IsStrictLyapunovOn) and continuous Hilbert gradient-flow (Ascent.gradientFlow_hasDerivAt, instantiated on MotherPrimitive.motherEnergy via motherEnergy_u1_eq_kuramoto and kuramoto_hasGradientAt) ceilings forbidding nontrivial returns, periodic cycles A -> B -> A (A != B), energy barrier crossings, and escape from invariant sublevel basins with unique fixed points; certifies discrete reciprocal MotherPrimitive double-well retraction-Euler descent bodyRetractionStep u h (0 < h <= 2, sphereRetraction, rooted to MotherPrimitive on procrustesBondCoupling and -t = loheRHS on H = SU(2)) as strictly Lyapunov on unitSphereSet with disjoint trapped antipodal basins posBasin and negBasin separated by equator E = 0; constructively breaks every ceiling via explicitly bound clock-switched C0-C2 schedules in SO(D) (D >= 2, certified IsOrthogonal and det = 1) and SU(2) = S^3 (quatLeftIsom) crossing E = 0 from posBasin into negBasin and settling deeper inside negBasin, forming exact 2-periodic alternating C0-C2 orbits A -> B -> A (even ticks bodyRetractionStep, odd ticks quatLeftIsom (A * star B) or SO(D) orthMatIsom; impossible for any strict Lyapunov flow under any energy E), driving 3-band fast/mid/slow trajectories for D >= 3 and 0 < h <= 2 with certified det = 1 non-Abelian separation (dist = sqrt 2) and active band-2 slow C0 descent in both basins, and exactly unrolling any L-layer non-autonomous tangent-retraction plus linear-isometry schedule with (1 + h*L_lip) Lipschitz stability feeding LoheContinuousDepthLimit quantitative O(1/N) bound <= (tau * exp L_lip) / N and terminalDist_tendsto_zero",
-    paper := "TimeAsDepthAndAdaptiveSettling.lean; MotherPrimitive.lean; Kuramoto.lean; BridgeLohe.lean; NormalizedResidualRetraction.lean; LoheContinuousDepthLimit.lean" }
+    title := "STRICT-LYAPUNOV DISSIPATIVE CEILING VS NON-DISSIPATIVE ISOMETRIC-TRANSPORT ESCAPE & MULTI-TICK COMPOSITIONAL DEPTH (KURAMOTO + BRIDGELOHE + RETRACTION + DEPTH-LIMIT ROOTING) - proves discrete strict-Lyapunov (IsStrictLyapunovOn) and continuous Hilbert gradient-flow (Ascent.gradientFlow_hasDerivAt, instantiated on MotherPrimitive.motherEnergy via motherEnergy_u1_eq_kuramoto and kuramoto_hasGradientAt) ceilings forbidding nontrivial returns, periodic cycles A -> B -> A (A != B), energy barrier crossings, and escape from invariant sublevel basins with unique fixed points; certifies discrete reciprocal double-well retraction-Euler descent bodyRetractionStep u h (exact tangency, unit-norm, inner-product, and energy-drop identities; strict Lyapunov on unitSphereSet with derived disjoint antipodal basins posBasin and negBasin for 0 < h <= 2; sharp failure for every h > 2; rooted to MotherPrimitive on procrustesBondCoupling and -t = loheRHS on H = SU(2)); constructively breaks every strict-Lyapunov ceiling via zero-existential explicit clock-switched C0-C2 schedules in SO(D) (D >= 2, certified IsOrthogonal and det = 1) and non-abelian SU(2) = S^3 (su2EscG1 * su2EscG2 != su2EscG2 * su2EscG1, leaving span{1,i}) crossing E = 0 from posBasin into negBasin and settling deeper inside negBasin, forming exact 2-periodic alternating C0-C2 orbits A -> B -> A (impossible for any strict Lyapunov flow; generalized to any unit c0*e0 + s0*e1 with 0 < |c0| < 1 in SO(D) and any unit A in H), driving 3-slot operator composition for D >= 3 and 0 < h <= 2 with certified det = 1 non-Abelian separation (dist = sqrt 2) and active band-2 descent in both basins, unrolling any L-layer non-autonomous schedule with (1 + h*L_lip) fixed-isometry Lipschitz stability (b3b), and proving the genuine continuous-depth O(1/N) ODE convergence limit (b3c, U = refl) via LoheContinuousDepthLimit.normalizedResidualUpdate_ode_localError_le",
+    paper := "TimeAsDepthAndAdaptiveSettling.lean; MotherPrimitive.lean; Kuramoto.lean; KuramotoFlowGlobal.lean; BridgeLohe.lean; NormalizedResidualRetraction.lean; LoheContinuousDepthLimit.lean" }
 
 def node_iterative_foldcore_oscillator_settling_time : NodeMeta :=
   { decl := ``iterative_foldcore_oscillator_settling_time, rung := 0, kind := .proven,
     root := .rooted,
-    title := "ITERATIVE FOLDCORE OSCILLATOR SETTLING TIME, ADAPTIVE THETA(1/Delta) HORIZON & OUTER-SLOT CONSERVATION (MOTHERPRIMITIVE + COHERENCE CAPITAL + FOLDCORE ROOTING) - on m competing candidates with MotherPrimitive bond energies E_j = candidateBondEnergy q_in (cand j) = -dotProduct q_in (cand j), drives s_j = -E_j, spectral gap Delta = s_w - s_r > 0 (s_k <= s_r for k != w), positive prior p0, and step eta > 0, unit-sphere retraction-competition oscAmpTraj (sphereRetraction) stays on ||a(t)|| = 1 with IsPosProb oscProbTraj, strictly geometrically growing ratios p_w(t)/p_k(t) = (p0 w / p0 k)*exp(t*eta*(s_w - s_k)), strictly monotone p_w(t) -> 1 (zero divergence/oscillation), strict MotherPrimitive expected-energy descent at every tick, and strict thinkingCoherenceCapital (energyReserveCapital) ascent certifying CapitalLegal, CertifiedStep, and telescoping production; proves sharp two-sided bounds settleTimeLowerReal <= settlingTime <= ceil(settleTimeUpperReal) (exact equality when non-winners tie at s_r and unconditionally at m = 2), strict high-margin vs low-margin separation T_easy < T_hard under explicit margin criterion and for all small eps in (0, eps0) (monotone <= for matched uniform gaps), exact Theta(1/Delta) sandwich c_lo <= Delta*T_settle < c_hi + Delta and T_settle(Delta) -> +inf as Delta -> 0+ (for p0 w / (p0 w + p0 r) < 1 - eps); welds innerFoldLift to FoldCoreGaugeCapitalBridge.GaugeFoldState and ContinuousCurveFiberSymbolicTransport.innerSlotLift proving zero outer-slot drift and exact MotherPrimitive outer-probe energy conservation across arbitrary settling ticks T while driving inner winner bond energy <= -sqrt(1 - eps) for T >= T_settle",
-    paper := "TimeAsDepthAndAdaptiveSettling.lean; MotherPrimitive.lean; NormalizedResidualRetraction.lean; CoherenceCapitalPlatonicLohe.lean; CertifiedCoherenceGrowth.lean; FoldCoreGaugeCapitalBridge.lean; ContinuousCurveFiberSymbolicTransport.lean" }
+    title := "ITERATIVE FOLDCORE OSCILLATOR SETTLING TIME, CONTINUOUS-TIME loheRHS ODE ROOTING, ADAPTIVE THETA(1/Delta) HORIZON & OUTER-SLOT CONSERVATION (BRIDGELOHE + MOTHERPRIMITIVE + COHERENCE CAPITAL + FOLDCORE ROOTING) - roots the discrete sphereRetraction competition trajectory oscAmpTraj as the exact stroboscopic time-(t*eta/2) sample of the continuous-time sphere gradient flow oscContAmp of (1/2)<diag(s)*a, a> and proves at m = 4 on S^3 subset H = SU(2) that oscContQuat solves the exact upstream Lohe oscillator ODE HasDerivAt (oscContQuat p0 s) (loheRHS (oscContQuat p0 s tau) (-diagDriveQuat s (oscContQuat p0 s tau))) tau; for m competing candidates with MotherPrimitive bond energies E_j = -dotProduct q_in (cand j), drives s_j = -E_j, spectral gap Delta = s_w - s_r > 0 (s_k <= s_r for k != w), positive prior p0, and eta > 0, proves ||a(t)|| = 1, IsPosProb oscProbTraj, strictly geometrically growing odds p_w(t)/p_k(t) = (p0 w / p0 k)*exp(t*eta*(s_w - s_k)), strict monotone p_w(t) -> 1, strict meanCandidateEnergy descent, and strict affine thinkingCoherenceCapital (energyReserveCapital) ascent certifying CapitalLegal, CertifiedStep, and telescoping production; proves sharp two-sided bounds settleTimeLowerReal <= settlingTime <= ceil(settleTimeUpperReal) (exact equality when non-winners tie at s_r and at m = 2), strict high-margin vs low-margin separation T_easy < T_hard under explicit margin criterion and for all small eps in (0, eps0), exact Theta(1/Delta) sandwich c_lo <= Delta*T_settle < c_hi + Delta and generalized T_settle(Delta) -> +inf as Delta -> 0+ for any gap-Delta candidate family (for p0 w / (p0 w + p0 r) < 1 - eps); welds innerFoldLift to GaugeFoldState and innerSlotLift proving zero outer-slot drift and unconditional MotherPrimitive outer-probe energy conservation across arbitrary inner operators and settling ticks T while driving inner winner bond energy <= -sqrt(1 - eps) for T >= T_settle",
+    paper := "TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; MotherPrimitive.lean; NormalizedResidualRetraction.lean; CoherenceCapitalPlatonicLohe.lean; CertifiedCoherenceGrowth.lean; FoldCoreGaugeCapitalBridge.lean; ContinuousCurveFiberSymbolicTransport.lean" }
 
 end Foundation.Rung0.TimeAsDepthAndAdaptiveSettling
