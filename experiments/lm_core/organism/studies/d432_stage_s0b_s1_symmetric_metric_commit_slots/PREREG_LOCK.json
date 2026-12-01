@@ -1,0 +1,439 @@
+{
+  "study_id": "d432_stage_s0b_s1_symmetric_metric_commit_slots",
+  "schema_version": "d432_stage_s0b_s1_prereg_v1",
+  "locked_at_utc": "2026-12-01T08:29:37Z",
+  "sys_flags_optimize": 0,
+  "fresh_files_present_at_lock": [],
+  "test_parsed_at_load": false,
+  "wt2_test_sequential_look_count": 6,
+  "libraries": {
+    "python": "3.11.2",
+    "numpy": "2.3.5",
+    "scipy_imported": false,
+    "platform": "macOS-15.6.1-arm64-arm-64bit"
+  },
+  "dev_seeds": [
+    43201,
+    43202,
+    43203,
+    43204
+  ],
+  "fresh_seeds": [
+    43211,
+    43212,
+    43213,
+    43214,
+    43215,
+    43216,
+    43217,
+    43218,
+    43219,
+    43220,
+    43221,
+    43222,
+    43223,
+    43224,
+    43225,
+    43226,
+    43227,
+    43228,
+    43229,
+    43230
+  ],
+  "n_fresh_seeds": 20,
+  "dp_wilcoxon_unit_check": {
+    "verified": true,
+    "n_nz": 9,
+    "num": 74,
+    "den": 512,
+    "p": 0.14453125
+  },
+  "body_unit_invariants_check": {
+    "passed": true,
+    "extension_slots_clean": true,
+    "w_inv_sqrt_identity_err": 3.719e-15,
+    "max_unit_norm_err": 2.22e-16,
+    "min_cos_k_t": 1.0,
+    "outer_slot_filler_drift_64_steps": 0.0,
+    "committed_fact_min_cos_after_64_fillers": 1.0,
+    "recent_fast_cos_unified_c0": 0.485103,
+    "fast_bank_in_use": 12,
+    "outer_bank_in_use": 5,
+    "recall_retries": 0,
+    "max_gap_residual_power": 0.0133089,
+    "pct_single_lit_races": 1.0,
+    "r3_byte_len": 55047,
+    "r3_state_max_abs_diff": 0.0,
+    "r3_10step_noisy_rollout_diff": 0.0,
+    "r3_1bit_tamper_rejected": true
+  },
+  "wikitext2_prelock_provenance": {
+    "corpus": "wikitext-2-raw-v1",
+    "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3",
+    "sha256": {
+      "train": "57947bc7b58df4b19662c0609cc30651bc84328dab5fd588860b752072911789",
+      "validation": "8e136ab7130c5fca602eb406ce2557967a974d901b53c4f2992f87b873e0fe5b",
+      "test": "2b8a3efac7b468cbe6432edba5f55c21e435d93873acc6727431f08d5ed328ea"
+    },
+    "min_count": 2,
+    "vocab_size_words": 38429,
+    "vocab_size_total_with_unk": 38430,
+    "n_train_raw_types": 63867,
+    "n_train_hapax_mapped_to_unk": 25438,
+    "test_parsed_at_load": false,
+    "n_articles": {
+      "train": 616,
+      "validation": 60
+    },
+    "n_tokens": {
+      "train": 1965137,
+      "validation": 205308
+    },
+    "in_vocab_coverage": {
+      "train": 0.987056,
+      "validation": 0.959709
+    },
+    "val_chunk_token_counts": [
+      6703,
+      10787,
+      10285,
+      10588,
+      10355,
+      7298,
+      12825,
+      10285,
+      9972,
+      8194,
+      12056,
+      11173,
+      11136,
+      12208,
+      1531,
+      18204,
+      10949,
+      8091,
+      12418,
+      10250
+    ],
+    "test_chunk_token_counts": null
+  },
+  "hyperparams": {
+    "d432_cfg": {
+      "wt2_min_count": 2,
+      "wt2_dim_total": 128,
+      "wt2_cc_steps": 35,
+      "wt2_atlas_seed": 431000,
+      "sym_r_dom": 10,
+      "sym_kappa": 1.8,
+      "s11_n_oov_per_seed": 64,
+      "s11_ctx_window": 4,
+      "s11_n_registers": 128,
+      "s11_partition_seed": 432100,
+      "s12_n_hub_concepts": 16,
+      "s12_n_rare_concepts": 48,
+      "s12_n_registers": 64,
+      "s12_hub_repeats": 20,
+      "s12_rare_repeats": 1,
+      "s12_stream_jitter": 0.25,
+      "s12_probe_noise_sphere": 0.65,
+      "s12_probe_trials_per_pair": 4,
+      "s12_partition_seed": 432200,
+      "s13_lags": [
+        16,
+        64,
+        128
+      ],
+      "s13_trials_per_lag": 16,
+      "s13_facts_per_episode": 4,
+      "s13_n_cands": 48,
+      "s13_fast_registers": 12,
+      "s13_outer_registers": 12,
+      "s13_n_steps": 90,
+      "s13_hebb_decay": 0.985,
+      "s14_depths": [
+        1,
+        2,
+        3,
+        4,
+        8
+      ],
+      "s14_pairs_per_depth": 32,
+      "s14_body_registers": 48,
+      "s15_cache_lam": 0.2,
+      "s15_geom_mix_lam": 0.06,
+      "s15_geom_beta_sem": 4.0,
+      "s15_geom_beta_loc": 6.0,
+      "s15_geom_beta_osc": 2.0,
+      "s15_osc_fast_registers": 56,
+      "s15_osc_outer_registers": 24,
+      "s15_osc_rare_commit_rank": 2500,
+      "s15_osc_steps": 70,
+      "s15_osc_gap_steps": 18,
+      "s15_s0_osc_registers": 64,
+      "s15_s0_osc_steps": 45,
+      "s15_alpha_u": 0.62,
+      "s15_alpha_c": 0.38,
+      "s16_n_clusters": 8,
+      "s16_concepts_per_cluster": 8,
+      "s16_cluster_spread": 0.45,
+      "s16_detached_registers": 128,
+      "s16_train_epochs": 3,
+      "s16_detached_probe_noise": 0.3,
+      "s16_probe_trials_per_pair": 3,
+      "s16_core_n_pairs": 96,
+      "s16_core_registers": 192,
+      "s16_core_45deg_noise": 1.0,
+      "s16_core_partition_seed": 432600
+    },
+    "body_cfg_default": {
+      "dim": 64,
+      "n_fast_registers": 192,
+      "n_outer_registers": 0,
+      "dt": 0.05,
+      "n_steps": 90,
+      "g_drive": 8.0,
+      "gamma_inh": 4.0,
+      "theta_lit": 0.25,
+      "sigma_noise": 0.008,
+      "init_amp": 0.04,
+      "amp_max": 4.0,
+      "gap_steps": 24,
+      "lambda_gap": 6.0,
+      "sigma_gap": 0.12,
+      "h_bar_init": 0.8,
+      "h_bar_base": 0.78,
+      "h_bar_crowd_gain": 1.4,
+      "h_bar_alpha": 0.15,
+      "h_bar_min": 0.72,
+      "h_bar_max": 0.92,
+      "static_h_bar": -1.0,
+      "mu_recall": 0.6,
+      "g_recall": 14.0,
+      "recall_drive_power": 2.0,
+      "mu_open_full": 0.6,
+      "eta_key": 1.0,
+      "eta_val": 1.0,
+      "birth_trace_norm": 0.05,
+      "in_use_norm_thresh": 0.2,
+      "spare_recruit_mu": 0.65,
+      "spare_recruit_g": 2.0,
+      "novelty_race_enabled": true,
+      "pullback_values": false
+    }
+  },
+  "primary_family_holm_m6": {
+    "alpha": 0.05,
+    "all_6_rungs_test": "exact_two_sided_2pow20_dp_wilcoxon_signed_rank_to_holm_m6",
+    "contrasts": [
+      {
+        "name": "S1_1_ProbeA_LiveC0_SymMetric_vs_S0AsymCC_Full38494_MouthMRR",
+        "rung": "S1-1",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "S1_2_TightM64_HubStress_SymMetric_vs_S0AsymCC_AllTop1",
+        "rung": "S1-2",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "S1_3_ProbeB_Lag128_FactoredCommitSlots_vs_S0BNoCommitSlots_Top1",
+        "rung": "S1-3",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "S1_4_ProbeC_L1_DirectedS1Body_vs_CommutingAbelian_JointAcc",
+        "rung": "S1-4",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "S1_5_ProbeD_LiveS1Osc_vs_NoOscFrozenZeroNN_AllNLL",
+        "rung": "S1-5",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      },
+      {
+        "name": "S1_6_ProbeE_DetachedS1Body_vs_NoLatInh_Top1",
+        "rung": "S1-6",
+        "direction": "positive",
+        "p_method": "wilcoxon"
+      }
+    ]
+  },
+  "secondary_family_directional_bh_m12": {
+    "q": 0.05,
+    "directional_rule": "confirmed_directional := (bh_q <= 0.05) AND direction_matched; wrong-direction significant hits flagged separately as SIGNIFICANT_REVERSAL",
+    "contrasts": [
+      {
+        "name": "D1_S11_ProbeA_LiveC0_SymMetric_vs_Unwhitened_Full38494_MouthMRR",
+        "rung": "S1-1",
+        "direction": "positive"
+      },
+      {
+        "name": "D2_S11_ProbeA_LiveC0_SymMetric_vs_Unwhitened_OOV64_Top1",
+        "rung": "S1-1",
+        "direction": "positive"
+      },
+      {
+        "name": "D3_S11_ProbeA_LiveC0_SymMetric_vs_S0AsymCC_StrictAnchors_MRR",
+        "rung": "S1-1",
+        "direction": "positive"
+      },
+      {
+        "name": "D4_S12_TightM64_HubStress_SymMetric_vs_S0AsymCC_RareTop1",
+        "rung": "S1-2",
+        "direction": "positive"
+      },
+      {
+        "name": "D5_S12_TightM64_HubStress_SymMetric_vs_Unwhitened_AllTop1",
+        "rung": "S1-2",
+        "direction": "positive"
+      },
+      {
+        "name": "D6_S13_ProbeB_Lag128_FactoredCommitSlots_vs_ParamMatchedUnfactoredM24_Top1",
+        "rung": "S1-3",
+        "direction": "positive"
+      },
+      {
+        "name": "D7_S13_ProbeB_Lag64_FactoredCommitSlots_vs_ParamMatchedUnfactoredM24_Top1",
+        "rung": "S1-3",
+        "direction": "positive"
+      },
+      {
+        "name": "D8_S13_ProbeB_Lag128_FactoredCommitSlots_vs_QueryCondHebbian_Top1",
+        "rung": "S1-3",
+        "direction": "positive"
+      },
+      {
+        "name": "D9_S14_ProbeC_L1_DirectedS1Body_vs_SymmetricBagBody_JointAcc",
+        "rung": "S1-4",
+        "direction": "positive"
+      },
+      {
+        "name": "D10_S15_ProbeD_LiveS1Osc_vs_LiveS0AsymCCOsc_AllNLL",
+        "rung": "S1-5",
+        "direction": "positive"
+      },
+      {
+        "name": "D11_S15_ProbeD_LiveS1Osc_vs_NoOscFrozenZeroNN_InVocabNLL",
+        "rung": "S1-5",
+        "direction": "positive"
+      },
+      {
+        "name": "D12_S16_CoreBody45degNoise_S1Body_vs_NoLatInh_Top1",
+        "rung": "S1-6",
+        "direction": "positive"
+      }
+    ]
+  },
+  "implementation_sanity_gates": {
+    "classification_note": "20 algebraically non-tautological physical-law, zero-bypass, LEDGER-closure, and hygiene checks (NOT empirical hypothesis validation!)",
+    "zero_bare_asserts_all_executed_files": 0,
+    "zero_argmax_in_d432_body": 0,
+    "pure_physics_ast_clean_all_executed_files": true,
+    "live_zero_scipy_ml_autograd_pickle": true,
+    "py_vs_pyo_bit_exact": true,
+    "zero_recall_retries_all_s1_bodies": 0,
+    "decoupled_gap_max_residual_power_lt": 0.05,
+    "probe_a_non_bypass_k_mutation_min_diff_gt": 0.05,
+    "probe_a_live_c0_not_equal_direct_oracle_gt": 0.005,
+    "probe_a_sym_self_alignment_cos_kv_gt": 0.99,
+    "probe_a_cross_seed_oov_overlap_exact_zero": 0.0,
+    "probe_a_anchor_drift_exact_zero": 0.0,
+    "sym_metric_w_inv_sqrt_identity_err_lt": 1e-11,
+    "probe_b_outer_slot_filler_drift_exact_zero": 0.0,
+    "probe_b_initial_encoding_zero_lit_exact_zero": 0.0,
+    "probe_b_s0b_lag128_fast_bank_full_pct_ge": 95.0,
+    "r3_byte_kill_restart_max_diff_exact_zero": 0.0,
+    "r3_1bit_tamper_rejected_all_seeds": true,
+    "probe_d_max_prob_norm_err_every_batch_lt": 1e-09,
+    "probe_c_abelian_max_commutator_lt": 1e-12,
+    "probe_e_isolated_subprocess_empty_lang_cache": true
+  },
+  "locked_code_sha256": {
+    "__init__.py": "d4493ed7eb8fd691f42d3594768ec7e1cc14ef0381ee59b7f2936498f73bd695",
+    "d432_data.py": "0d7634db1c8f845b30a43a65e7fa3cae26562899eb40b3c3148719e52f436fe9",
+    "d432_body.py": "b74956b211808e8a03d4f720d34eac8c4ddb8b04dc658929ed7c250cf5a31772",
+    "d432_probes.py": "5a468deae48c220d59ecd24b556c559048b9b5e0525d9514a109add97d8604a6",
+    "check_seed_disjointness.py": "d106668c4ec74b08b39d2741e4ba9de4b6180ea48f5adff4f532d9d648e0525f",
+    "run_d432.py": "08afd56de98a97e875bd0c6841b94bf5fc2d0e4e21c13f2299321270a0e3a3a8",
+    "generate_report.py": "00bedc76c5cfc2c5bb8435da0ba209bef10a4f317cc816e0ea8101a1935107f4"
+  },
+  "locked_external_code_sha256": {
+    "d425_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d425_organ4_procrustes_gauge_npd/d425_data.py",
+      "sha256": "bda1daaec5089ee7caa82a335cae87e0fd58c1f2bf601bfc20b8881baa807246"
+    },
+    "d430_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d430_organ4d_theorem_guided_lm/d430_data.py",
+      "sha256": "63511f086230ab041a5643ad15307021d93bfe3833515e1ce44243edd1c8ad50"
+    },
+    "d431_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d431_stage_s0_coherence_capital_body/d431_body.py",
+      "sha256": "87f85e7cdeaf6768967b76acfe05576dd602a142336f69c4fc19b5607a2a3731"
+    },
+    "d431_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d431_stage_s0_coherence_capital_body/d431_data.py",
+      "sha256": "0cc6af8768e93ff2b833bef6c37d2a59fcb7e1b5821cee8f57699306e13730d9"
+    },
+    "platonic_zero_nn/causal_nematic.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/platonic-manifolds/zero_nn/causal_nematic.py",
+      "sha256": "e5225c40fe78517ddc130e758d5209758d430361e3585c3534ed3703cdbbdc74"
+    },
+    "platonic_zero_nn/nematic_lohe.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/platonic-manifolds/zero_nn/nematic_lohe.py",
+      "sha256": "db7ff75e93f7dda13a0dedc8ea756f2c55fcca975e337def8f721bab9595762c"
+    },
+    "d431_stage_s0_baseline_ledger.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d431_stage_s0_coherence_capital_body/stage_s0_baseline_ledger.json",
+      "sha256": "f64650418549768522b34fad9f8ee3fc7d3a9eaa04970c192de330dd0f118d1b"
+    }
+  },
+  "locked_frozen_datasets_sha256": {
+    "wikidata_v4/v4_fresh_value_labels.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/v4_fresh_value_labels.json",
+      "sha256": "038a14c0ef8fab190ea367d3c28ebab8ebbd898e33680d387bb22c726303ace6"
+    },
+    "wikidata_v4/v4_fresh_wikidata_raw.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/v4_fresh_wikidata_raw.json",
+      "sha256": "a8a35621b41968cd3e9b9eb5ad4bf4478e53c3c693ac4a94f997e530e44e618f"
+    },
+    "wikidata_v4/v4_unified_dataset.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/v4_unified_dataset.json",
+      "sha256": "409ad1223c8b87cb2b2fc7be76f15f8ad1d74f48f9d7ed1a3c038eebcf43da9e"
+    },
+    "wikidata_v4/wikidata_raw.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/wikidata_raw.json",
+      "sha256": "33647f42fe53fbafce05d6de15b7273d89803251bda321843d9776d7ff938e74"
+    },
+    "wikidata_v4/wikidata_value_labels.json": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/wikidata_value_labels.json",
+      "sha256": "2eaad26903603808a66a3526ba88f86e84b98d41968a901d024582f80aefde6c"
+    },
+    "wikidata_v4/zero_nn_manifolds_v4_frozen.npz": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/experiments/zero_nn_platonic_plm/cache/zero_nn_manifolds_v4_frozen.npz",
+      "sha256": "ee0a543f4fea76aeec8d16d0573b1a68790dddb79d41ea12e0e24a0e19eb8030"
+    },
+    "wikitext2/wikitext-test.arrow": {
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-test.arrow",
+      "sha256": "2b8a3efac7b468cbe6432edba5f55c21e435d93873acc6727431f08d5ed328ea"
+    },
+    "wikitext2/wikitext-train.arrow": {
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-train.arrow",
+      "sha256": "57947bc7b58df4b19662c0609cc30651bc84328dab5fd588860b752072911789"
+    },
+    "wikitext2/wikitext-validation.arrow": {
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-validation.arrow",
+      "sha256": "8e136ab7130c5fca602eb406ce2557967a974d901b53c4f2992f87b873e0fe5b"
+    }
+  },
+  "locked_dev_artifacts_sha256": {
+    "artifacts/results_dev.json": "df495c59a8e51dcb7c5e89349ceaba265b55dee4ab2d0a27023d510a0e9e34a7",
+    "artifacts/seed_disjointness.json": "09308468873c913a311471fd8b3781a3ca930aa6b293b953a0cce84b8c772684",
+    "artifacts/py_pyo_parity_dev.json": "7f6832c44209b0efd4461287a5ef6ba903f45ccd693a17ebb8352895ec830b13",
+    "artifacts/probe_e_isolated_dev.json": "10426d91c52e352791829fb76f5d3a9276d235f3e46c818b4a91acf648a463f1"
+  }
+}
