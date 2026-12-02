@@ -13,10 +13,11 @@ spherical kernel attention resonance domination, and multiplicative-to-additive 
 geodesic duality):
 
   1. **Wall #3 — Orthogonal Key-Value Entity-Role Tensor Superposition Binding & Cross-Talk Geometry:**
-     - **(1a) Exact General Cross-Talk Retrieval Identity (Arbitrary `D, m : ℕ`):**
-       Defines the outer-product superposition binding matrix
-       `tensorBind K V = ∑ j : Fin m, Matrix.vecMulVec (V j) (K j)` (so entry `(r, c)` equals
-       `∑ j, V j r * K j c`). Proves for EVERY query `q : Fin D → ℝ`,
+     - **(1a) Exact General Cross-Talk Retrieval Identity (Arbitrary Equal Ambient Dimension `D : ℕ` and `m : ℕ`):**
+       For keys and values sharing ambient dimension `D` (`K, V : Fin m → Fin D → ℝ`), defines the
+       square outer-product superposition binding matrix
+       `tensorBind K V = ∑ j : Fin m, Matrix.vecMulVec (V j) (K j) : Matrix (Fin D) (Fin D) ℝ`
+       (so entry `(r, c)` equals `∑ j, V j r * K j c`). Proves for EVERY query `q : Fin D → ℝ`,
        `(tensorBind K V).mulVec q = ∑ j : Fin m, (dotProduct (K j) q) • V j`; and for EVERY
        bound key `K i`,
          `(tensorBind K V).mulVec (K i)
@@ -24,7 +25,7 @@ geodesic duality):
               + ∑ j ∈ Finset.univ.erase i, (dotProduct (K j) (K i)) • V j`,
        so whenever `dotProduct (K i) (K i) = 1`, the exact retrieval residual equals the off-diagonal
        cross-talk sum `∑ j ∈ Finset.univ.erase i, (dotProduct (K j) (K i)) • V j`.
-     - **(1b) Exact Zero-Interference Orthogonal Retrieval & Unit-Margin Decoding (Arbitrary `D, m : ℕ`):**
+     - **(1b) Exact Zero-Interference Orthogonal Retrieval & Unit-Margin Decoding (Arbitrary Equal Dimension `D, m : ℕ`):**
        Whenever `isOrthonormal K` (`∀ i j, dotProduct (K i) (K j) = if i = j then 1 else 0`), proves
        `(tensorBind K V).mulVec (K i) = V i` and `vecNormSq ((tensorBind K V).mulVec (K i) - V i) = 0`
        for EVERY `i : Fin m`. Whenever BOTH `isOrthonormal K` and `isOrthonormal V`, proves that
@@ -32,7 +33,7 @@ geodesic duality):
        inner-product readout (equal to cosine similarity between unit vectors) obeys exact
        Kronecker orthogonality `dotProduct (V i') ((tensorBind K V).mulVec (K i)) = if i' = i then 1 else 0`,
        and the exact bound entity `i` strictly dominates every distractor `i' ≠ i` with exact margin `1`.
-     - **(1c) Exact Frobenius Superposition Energy Conservation (Arbitrary `D, m : ℕ`):**
+     - **(1c) Exact Frobenius Superposition Energy Conservation (Arbitrary Equal Dimension `D, m : ℕ`):**
        Proves the general Gram-product Frobenius identity
          `frobSq (tensorBind K V) = ∑ j, ∑ l, dotProduct (V j) (V l) * dotProduct (K j) (K l)`.
        Whenever `isOrthonormal K`, collapses exactly to
@@ -43,9 +44,10 @@ geodesic duality):
        `kOrth_2 = ![ ![1, 0], ![0, 1] ]`, and unit non-orthogonal keys
        `kNon_2 = ![ ![1, 0], ![3 / 5, 4 / 5] ]` (`dotProduct (kNon_2 1) (kNon_2 0) = 3 / 5 ≠ 0`),
        proves that orthonormal binding retrieves `vOrth_2 0` with squared error `0`, zero wrong-entity
-       readout, and `frobSq = 2`, whereas non-orthogonal binding yields `(tensorBind kNon_2 vOrth_2).mulVec (kNon_2 0) = ![1, 3 / 5]`,
+       readout, and `frobSq = 2` (yielding baseline margin `1` via `(1b)`), whereas non-orthogonal
+       binding yields `(tensorBind kNon_2 vOrth_2).mulVec (kNon_2 0) = ![1, 3 / 5]`,
        strictly positive squared retrieval error `9 / 25 > 0`, spurious wrong-entity readout `3 / 5`,
-       margin drop from `1` to `2 / 5`, and unchanged Frobenius energy `frobSq (tensorBind kNon_2 vOrth_2) = 2`.
+       margin `2 / 5`, and unchanged Frobenius energy `frobSq (tensorBind kNon_2 vOrth_2) = 2`.
 
   2. **Wall #4A & #4B — Support Union vs. Support Intersection, Exact Normalized Boltzmann PoE
      KL-Barycenter, & Unnormalized Over-Sharpening Entropy Law:**
@@ -80,8 +82,8 @@ geodesic duality):
           disagree (`P k₁ ≠ P k₂`).
      - **(2c) Exact Unnormalized Over-Sharpening Law, Multi-Expert Unnormalized PoE Reduction, &
        Strict Shannon Entropy Collapse:**
-       For arbitrary `[Fintype α] [Nonempty α]`, strictly positive `p`, and sharpening power `1 < γ`,
-       setting `q := sharpenDist γ p`:
+       For arbitrary `[Fintype α] [Nonempty α]`, strictly positive distribution `isPosDist p`, and
+       sharpening power `1 < γ`, setting `q := sharpenDist γ p`:
        1. `0 < sharpenZ γ p` and `isPosDist q`;
        2. Strict odds-ratio amplification: whenever `p y < p x`,
           `q x / q y = (p x / p y) ^ γ` and `p x / p y < q x / q y`;
@@ -91,8 +93,9 @@ geodesic duality):
             `shannonEntropy p - shannonEntropy q = klDiv q p + (klDiv p q + klDiv q p) / (γ - 1)`,
           `shannonEntropy q ≤ shannonEntropy p`, and
           `shannonEntropy q < shannonEntropy p ↔ ∃ x y : α, p x ≠ p y`;
-       5. Exact multi-expert unnormalized PoE reduction: for any nonnegative exponents `α_exp` with
-          total power `γ := ∑ k, α_exp k > 1`, `poeNorm α_exp P = sharpenDist γ (poeNorm (fun k => α_exp k / γ) P)`
+       5. Exact multi-expert unnormalized PoE reduction: for strictly positive expert distributions
+          `∀ k, isPosDist (P k)` and nonnegative exponents `∀ k, 0 ≤ α_exp k` with total power
+          `γ := ∑ k, α_exp k > 1`, `poeNorm α_exp P = sharpenDist γ (poeNorm (fun k => α_exp k / γ) P)`
           (so unnormalized PoE with `∑ α_k > 1` is identically `γ`-sharpening of the normalized
           KL-barycenter);
        6. Concrete 2-token witness (`p = ![3 / 4, 1 / 4]`, `γ = 2`): `sharpenZ = 5 / 8`,
@@ -160,17 +163,21 @@ HARD BOUNDARY (do not round up):
     bounds, and empirical Exp 29/30 binding accuracy are NOT formalized here).
   - In `(1d)`, `vOrth_2` is orthonormal, so `frobSq (tensorBind kNon_2 vOrth_2) = 2` matches the
     orthonormal baseline even though `kNon_2` is non-orthogonal; the non-orthogonality obstruction
-    manifests in retrieval cross-talk (`vecNormSq (M *ᵥ k₀ - v₀) = 9 / 25 > 0`, wrong-entity
-    readout `3 / 5`, margin drop `1 → 2 / 5`).
+    manifests in retrieval cross-talk (`vecNormSq ((tensorBind kNon_2 vOrth_2).mulVec (kNon_2 0) - vOrth_2 0) = 9 / 25 > 0`,
+    wrong-entity readout `3 / 5`, and margin `2 / 5` compared to the baseline margin `1` obtained by
+    instantiating `(1b)` on `kOrth_2, vOrth_2`).
 - Theorem 2 proves exact finite-alphabet algebraic and variational inequalities:
   - `(2a)` requires strictly positive weights `w k > 0` and strictly positive exponents `α_exp k > 0`
     (if `α_exp k = 0`, `Real.rpow 0 0 = 1 ≠ 0` in `ℝ` does not veto `P k x = 0`).
   - `(2b)` and `(2c)` assume **strictly positive** probability distributions (`isPosDist`, i.e.,
     `∀ x, 0 < p x` and `∑ x, p x = 1`) so logarithms and ratios are finite everywhere without
     `0 * log 0` boundary extensions (the zero-probability veto boundary is formalized separately in
-    `(2a)`). Multi-expert unnormalized PoE with `γ := ∑ k, α_exp k > 1` reduces identically to
-    `sharpenDist γ` applied to the normalized KL-barycenter `poeNorm (fun k => α_exp k / γ) P`;
-    strict entropy drop relative to that barycenter holds iff the barycenter is non-uniform.
+    `(2a)`). For `∀ k, isPosDist (P k)` and `∀ k, 0 ≤ α_exp k` with `γ := ∑ k, α_exp k > 1`,
+    multi-expert unnormalized PoE reduces identically to `sharpenDist γ` applied to the normalized
+    KL-barycenter `poeNorm (fun k => α_exp k / γ) P`; as an immediate derived consequence of
+    combining `(2b)` (which proves `isPosDist` for the normalized barycenter), the `(2c)` reduction,
+    and `(2c)` single-distribution entropy collapse, strict entropy drop relative to that barycenter
+    holds iff the barycenter is non-uniform.
   - Empirical language-modeling perplexity, Exp 30/30B/31 boilerplate collapse rates, and continuous
     support measures are NOT formalized here.
 - Theorem 3 proves exact finite-sample algebraic and variational identities:
@@ -707,20 +714,21 @@ Orthogonal Key-Value Entity-Role Tensor Superposition Binding & Cross-Talk Geome
    `(tensorBind K V).mulVec q = ∑ j, ⟨K j, q⟩ • V j` for every query `q`, and
    `(tensorBind K V).mulVec (K i) = ⟨K i, K i⟩ • V i + ∑ j ∈ univ.erase i, ⟨K j, K i⟩ • V j`,
    isolating the exact cross-talk residual when `⟨K i, K i⟩ = 1`.
-2. **(1b) Exact Zero-Interference Orthogonal Retrieval & Unit-Margin Decoding (Arbitrary `D, m : ℕ`):**
+2. **(1b) Exact Zero-Interference Orthogonal Retrieval & Unit-Margin Decoding (Arbitrary Equal Dimension `D, m : ℕ`):**
    Whenever `isOrthonormal K`, `(tensorBind K V).mulVec (K i) = V i` with zero squared error;
    whenever BOTH `isOrthonormal K` and `isOrthonormal V`, every retrieved vector has unit norm
    (`vecNormSq = 1`), inner-product (unit-norm cosine) readout equals `if i' = i then 1 else 0`,
    and the exact bound entity `i` dominates every `i' ≠ i` with exact margin `1`.
-3. **(1c) Exact Frobenius Superposition Energy Conservation (Arbitrary `D, m : ℕ`):**
+3. **(1c) Exact Frobenius Superposition Energy Conservation (Arbitrary Equal Dimension `D, m : ℕ`):**
    Proves the general Gram-product identity
    `frobSq (tensorBind K V) = ∑ j, ∑ l, ⟨V j, V l⟩ * ⟨K j, K l⟩`, collapsing to
    `∑ j, ⟨V j, V j⟩` under orthonormal keys and `(m : ℝ)` under jointly orthonormal keys and values.
 4. **(1d) Concrete `D = 2, m = 2` Non-Orthogonal Cross-Talk Witness vs. Orthonormal Baseline:**
    Exhibits unit non-orthogonal keys `kNon_2 = ![ ![1, 0], ![3 / 5, 4 / 5] ]` against orthonormal
    keys `kOrth_2` and values `vOrth_2`, proving zero error (`0`) and `frobSq = 2` for `kOrth_2`
-   versus exact cross-talk vector `![1, 3 / 5]`, squared retrieval error `9 / 25 > 0`, wrong-entity
-   readout `3 / 5`, margin reduction `1 → 2 / 5`, and unchanged `frobSq = 2` for `kNon_2`. -/
+   (yielding baseline margin `1` via `(1b)`) versus exact cross-talk vector `![1, 3 / 5]`, squared
+   retrieval error `9 / 25 > 0`, wrong-entity readout `3 / 5`, margin `2 / 5`, and unchanged
+   `frobSq = 2` for `kNon_2`. -/
 theorem orthogonal_tensor_binding_and_crosstalk_geometry :
     -- (1a) General Cross-Talk Retrieval Identity (arbitrary D, m : ℕ)
     ((∀ {D m : ℕ} (K V : Fin m → Fin D → ℝ) (q : Fin D → ℝ),
@@ -1365,19 +1373,26 @@ Unnormalized Over-Sharpening Entropy Law:
    `pWitness_2 = ![ ![1, 0], ![1 / 4, 3 / 4] ]` leaks `3 / 8 > 0` under `addMix` on forbidden
    token `1` yet assigns exact `0` under `poeUnnorm` and `poeNorm`.
 2. **(2b) Gibbs' Inequality, Normalized Boltzmann PoE KL-Barycenter, & Partition Contraction:**
-   Proves Gibbs' inequality (`0 ≤ klDiv q p`, `= 0 ↔ q = p`). For strictly positive experts `P k`
-   and simplex exponents `α_exp k ≥ 0, ∑ α_exp k = 1`, proves `0 < Z ≤ 1`, `0 ≤ -Real.log Z`,
+   For strictly positive finite probability distributions `isPosDist q`, `isPosDist p`, proves
+   Gibbs' inequality (`0 ≤ klDiv q p`, `= 0 ↔ q = p`). Over nonempty finite alphabets, for strictly
+   positive expert distributions `∀ k, isPosDist (P k)` and simplex exponents
+   `∀ k, 0 ≤ α_exp k` with `∑ k, α_exp k = 1`, proves `0 < Z ≤ 1`, `0 ≤ -Real.log Z`,
    `isPosDist Q*`, exact variational identity
-   `∑ k, α_exp k * klDiv Q (P k) = klDiv Q Q* - Real.log Z`, exact unique global minimality of
-   `Q*`, and strict contraction `Z < 1` (`0 < -Real.log Z`) whenever two active experts disagree.
+   `∑ k, α_exp k * klDiv Q (P k) = klDiv Q Q* - Real.log Z` for every `isPosDist Q`, exact unique
+   global minimality of `Q*` over all `isPosDist Q`, and strict contraction `Z < 1`
+   (`0 < -Real.log Z`) whenever two active experts (`0 < α_exp k₁, 0 < α_exp k₂`) disagree.
 3. **(2c) Unnormalized Over-Sharpening Law, Multi-Expert Reduction, & Strict Entropy Collapse:**
-   For strictly positive `p` and `γ > 1`, proves strict odds-ratio amplification
+   For strictly positive distribution `isPosDist p` on a nonempty finite alphabet and `1 < γ`
+   (`q := sharpenDist γ p`), proves strict odds-ratio amplification
    (`q x / q y = (p x / p y)^γ > p x / p y` when `p y < p x`), strict mode concentration
-   (`p x_max < q x_max` for non-uniform `p`), exact Shannon entropy drop identity
+   (`p x_max < q x_max` when `∀ y, p y ≤ p x_max` and `∃ y, p y < p x_max`), exact Shannon entropy
+   drop identity
    `shannonEntropy p - shannonEntropy q = klDiv q p + (klDiv p q + klDiv q p) / (γ - 1)`,
    exact strict entropy collapse characterization (`H(q) < H(p) ↔ ∃ x y, p x ≠ p y`), exact
-   multi-expert reduction `poeNorm α_exp P = sharpenDist γ (poeNorm (α_exp / γ) P)` for
-   `γ = ∑ α_exp > 1`, and concrete 2-token witness `![3 / 4, 1 / 4] ↦ ![9 / 10, 1 / 10]`. -/
+   multi-expert reduction `poeNorm α_exp P = sharpenDist γ (poeNorm (α_exp / γ) P)` for strictly
+   positive expert distributions `∀ k, isPosDist (P k)` and nonnegative exponents `∀ k, 0 ≤ α_exp k`
+   with `γ := ∑ k, α_exp k > 1`, and concrete 2-token witness `![3 / 4, 1 / 4] ↦ ![9 / 10, 1 / 10]`
+   at `γ = 2`. -/
 theorem boltzmann_poe_support_intersection_kl_barycenter_and_oversharpening :
     -- (2a) Support Union vs. Support Intersection Law & Concrete Witness
     ((∀ {α : Type} {K : ℕ} (w : Fin K → ℝ) (P : Fin K → α → ℝ) (x : α),
@@ -1856,18 +1871,21 @@ private lemma thm3_c_additive_action_geodesic :
 Convex Simplex EM Monotonicity, Spherical Kernel Attention Laws, & Additive Minimum-Action
 Geodesic Equivalence:
 1. **(3a) Exact Convex Simplex EM Concavity & Quantitative KL-Bounded Monotone Ascent:**
-   For arbitrary `N, K : ℕ` (`0 < N`) and strictly positive likelihood matrix `0 < L n k`, proves
-   exact concavity of `emTotalLogLik L` on the open positive simplex, and proves for every one-step
-   EM update `w' := emStep L w` that `isPosDist w'`,
+   For arbitrary `N, K : ℕ` and strictly positive likelihood matrix `∀ n k, 0 < L n k`, proves
+   exact concavity of `emTotalLogLik L` on the open positive simplex (`isPosDist w₁`, `isPosDist w₂`,
+   `θ ∈ [0, 1]`), and for `0 < N` and every strictly positive simplex weight vector `isPosDist w`
+   with one-step EM update `w' := emStep L w`, proves `isPosDist w'`,
    `emTotalLogLik L w + (N : ℝ) * klDiv w' w ≤ emTotalLogLik L w'`,
    `klDiv w' w ≤ emMeanLogLik L w' - emMeanLogLik L w`,
    `emTotalLogLik L w ≤ emTotalLogLik L w'`, and strict ascent whenever `w' ≠ w`.
 2. **(3b) Exact Spherical Kernel Attention Laws:**
    Proves exact softmax and pushforward shift invariance under `ℓ j ↦ ℓ j + c`, exact simplex
-   conservation of `sphAttnWeights` and pushforward `sphAttnDist` (`0 < M`), and exact unit-sphere
-   geometry `vecNormSq (K_mem j - q) = 2 * (1 - ⟨K_mem j, q⟩)`, `⟨K_mem j, q⟩ ≤ 1` with equality
-   iff `K_mem j = q`, yielding strict attention-weight domination `a j < a j_star` for `τ > 0`
-   whenever `K_mem j_star = q` and `K_mem j ≠ q`.
+   conservation of `sphAttnWeights` and pushforward `sphAttnDist` (`0 < M`), and (for `0 < M`, unit
+   keys `∀ j, vecNormSq (K_mem j) = 1`, and unit query `vecNormSq q = 1`) exact unit-sphere geometry
+   `vecNormSq (K_mem j - q) = 2 * (1 - ⟨K_mem j, q⟩)`, `⟨K_mem j, q⟩ ≤ 1` with equality iff
+   `K_mem j = q`, yielding strict attention-weight domination
+   `sphAttnWeights K_mem q τ j < sphAttnWeights K_mem q τ j_star` for `τ > 0` whenever
+   `K_mem j_star = q` and `K_mem j ≠ q`.
 3. **(3c) Exact Additive Action / Minimum-Energy Geodesic Equivalence:**
    For arbitrary `L : ℕ` and positive step probabilities `0 < p t`, proves
    `pathProb p = Real.exp (-pathAction p)`, exact order-reversing equivalence
@@ -1940,21 +1958,21 @@ def node_orthogonal_tensor_binding_and_crosstalk_geometry : NodeMeta :=
   { decl := ``orthogonal_tensor_binding_and_crosstalk_geometry,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "ORTHOGONAL TENSOR SUPERPOSITION BINDING & CROSS-TALK GEOMETRY: proves for arbitrary D, m : ℕ and outer-product binding matrix tensorBind K V = ∑ j, V j ⊗ K j the exact general retrieval identity (tensorBind K V).mulVec q = ∑ j, ⟨K j, q⟩ • V j and cross-talk decomposition (tensorBind K V).mulVec (K i) = ⟨K i, K i⟩ • V i + ∑ j ∈ univ.erase i, ⟨K j, K i⟩ • V j; proves zero-interference exact retrieval (tensorBind K V).mulVec (K i) = V i under orthonormal keys K, and unit-norm Kronecker readout dotProduct (V i') ((tensorBind K V).mulVec (K i)) = if i' = i then 1 else 0 with exact margin 1 under jointly orthonormal K and V; proves exact Gram-product Frobenius identity frobSq (tensorBind K V) = ∑ j, ∑ l, ⟨V j, V l⟩ ⟨K j, K l⟩, collapsing to ∑ j, ⟨V j, V j⟩ for orthonormal K and (m : ℝ) for jointly orthonormal K, V; witnesses on D = 2, m = 2 that unit non-orthogonal keys kNon_2 = ![ ![1, 0], ![3/5, 4/5] ] produce retrieval vector ![1, 3/5], squared error 9/25 > 0, wrong-entity readout 3/5, margin 2/5, and unchanged frobSq = 2 versus squared error 0 and frobSq = 2 for orthonormal kOrth_2",
+    title := "ORTHOGONAL TENSOR SUPERPOSITION BINDING & CROSS-TALK GEOMETRY: proves for arbitrary equal ambient dimension D, m : ℕ and square outer-product binding matrix tensorBind K V = ∑ j, V j ⊗ K j : Matrix (Fin D) (Fin D) ℝ the exact general retrieval identity (tensorBind K V).mulVec q = ∑ j, ⟨K j, q⟩ • V j and cross-talk decomposition (tensorBind K V).mulVec (K i) = ⟨K i, K i⟩ • V i + ∑ j ∈ univ.erase i, ⟨K j, K i⟩ • V j; proves zero-interference exact retrieval (tensorBind K V).mulVec (K i) = V i under orthonormal keys K, and unit-norm Kronecker readout dotProduct (V i') ((tensorBind K V).mulVec (K i)) = if i' = i then 1 else 0 with exact margin 1 under jointly orthonormal K and V; proves exact Gram-product Frobenius identity frobSq (tensorBind K V) = ∑ j, ∑ l, ⟨V j, V l⟩ ⟨K j, K l⟩, collapsing to ∑ j, ⟨V j, V j⟩ for orthonormal K and (m : ℝ) for jointly orthonormal K, V; witnesses on D = 2, m = 2 that unit non-orthogonal keys kNon_2 = ![ ![1, 0], ![3/5, 4/5] ] produce retrieval vector ![1, 3/5], squared error 9/25 > 0, wrong-entity readout 3/5, margin 2/5, and unchanged frobSq = 2 versus squared error 0 and frobSq = 2 for orthonormal kOrth_2",
     paper := "Foundation/Rung0_Substrate/OrthogonalTensorBindingPoEAndConvexEM.lean (Module 31, Part 1)" }
 
 def node_boltzmann_poe_support_intersection_kl_barycenter_and_oversharpening : NodeMeta :=
   { decl := ``boltzmann_poe_support_intersection_kl_barycenter_and_oversharpening,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "BOLTZMANN PoE SUPPORT INTERSECTION, KL-BARYCENTER, & OVER-SHARPENING ENTROPY LAW: proves over arbitrary types that nonnegative experts with positive weights/exponents obey additive support union (0 < addMix w P x ↔ ∃ k, 0 < P k x) vs. geometric PoE support intersection (0 < poeUnnorm α_exp P x ↔ ∀ k, 0 < P k x) and single-expert veto (∃ k, P k x = 0 → poeUnnorm = 0), with concrete 2-expert witness leaking 3/8 under addMix while vetoed to 0 under poeUnnorm/poeNorm; proves Gibbs' inequality (0 ≤ klDiv q p, = 0 ↔ q = p) and over nonempty finite alphabets for strictly positive experts with simplex exponents (α_exp ≥ 0, ∑ α_exp = 1) proves exact normalized Boltzmann PoE variational KL-barycenter identity ∑ k, α_exp k * klDiv Q (P k) = klDiv Q Q* - log Z, unique global minimality of Q* attaining -log Z, partition contraction 0 < Z ≤ 1 (strict Z < 1 and 0 < -log Z whenever two active experts disagree); proves for strictly positive p and γ > 1 strict odds-ratio amplification (q x / q y = (p x / p y)^γ > p x / p y when p y < p x), strict mode concentration (p x_max < q x_max when ∃ y, p y < p x_max), exact Shannon entropy drop identity H(p) - H(q) = klDiv q p + (klDiv p q + klDiv q p) / (γ - 1) with strict collapse H(q) < H(p) ↔ ∃ x y, p x ≠ p y, exact multi-expert unnormalized PoE reduction poeNorm α_exp P = sharpenDist γ (poeNorm (α_exp / γ) P) for γ = ∑ α_exp > 1, and concrete 2-token witness ![3/4, 1/4] ↦ ![9/10, 1/10]",
+    title := "BOLTZMANN PoE SUPPORT INTERSECTION, KL-BARYCENTER, & OVER-SHARPENING ENTROPY LAW: proves over arbitrary types that nonnegative experts with positive weights/exponents obey additive support union (0 < addMix w P x ↔ ∃ k, 0 < P k x) vs. geometric PoE support intersection (0 < poeUnnorm α_exp P x ↔ ∀ k, 0 < P k x) and single-expert veto (∃ k, P k x = 0 → poeUnnorm = 0), with concrete 2-expert witness leaking 3/8 under addMix while vetoed to 0 under poeUnnorm/poeNorm; proves Gibbs' inequality (0 ≤ klDiv q p, = 0 ↔ q = p) for strictly positive finite probability distributions isPosDist q and isPosDist p, and over nonempty finite alphabets for strictly positive expert distributions (∀ k, isPosDist (P k)) with simplex exponents (∀ k, 0 ≤ α_exp k, ∑ α_exp = 1) proves exact normalized Boltzmann PoE variational KL-barycenter identity ∑ k, α_exp k * klDiv Q (P k) = klDiv Q Q* - log Z and unique global minimality of Q* attaining -log Z over all isPosDist Q, with partition contraction 0 < Z ≤ 1 (strict Z < 1 and 0 < -log Z whenever two active experts disagree); proves for strictly positive distribution isPosDist p and γ > 1 (q := sharpenDist γ p) strict odds-ratio amplification (q x / q y = (p x / p y)^γ > p x / p y when p y < p x), strict mode concentration (p x_max < q x_max when ∀ y, p y ≤ p x_max and ∃ y, p y < p x_max), exact Shannon entropy drop identity H(p) - H(q) = klDiv q p + (klDiv p q + klDiv q p) / (γ - 1) with strict collapse H(q) < H(p) ↔ ∃ x y, p x ≠ p y, exact multi-expert unnormalized PoE reduction poeNorm α_exp P = sharpenDist γ (poeNorm (α_exp / γ) P) for strictly positive expert distributions ∀ k, isPosDist (P k) and nonnegative exponents ∀ k, 0 ≤ α_exp k with γ = ∑ α_exp > 1, and concrete 2-token witness ![3/4, 1/4] ↦ ![9/10, 1/10] at γ = 2",
     paper := "Foundation/Rung0_Substrate/OrthogonalTensorBindingPoEAndConvexEM.lean (Module 31, Part 2)" }
 
 def node_convex_em_monotonicity_and_spherical_kernel_attention_geodesic : NodeMeta :=
   { decl := ``convex_em_monotonicity_and_spherical_kernel_attention_geodesic,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "CONVEX SIMPLEX EM MONOTONICITY, SPHERICAL KERNEL ATTENTION, & ADDITIVE ACTION GEODESIC: proves for arbitrary N, K : ℕ and positive likelihood matrix 0 < L n k exact concavity of emTotalLogLik L on the positive simplex and (for 0 < N) exact one-step EM simplex preservation (isPosDist w'), quantitative KL lower bounds emTotalLogLik L w + N * klDiv w' w ≤ emTotalLogLik L w' and klDiv w' w ≤ emMeanLogLik L w' - emMeanLogLik L w, monotone ascent emTotalLogLik L w ≤ emTotalLogLik L w', and strict ascent whenever w' ≠ w; proves exact softmax and pushforward shift invariance under ℓ ↦ ℓ + c, exact simplex conservation of sphAttnWeights and pushforward sphAttnDist (0 < M), and exact unit-sphere resonance geometry vecNormSq (K_mem j - q) = 2 * (1 - ⟨K_mem j, q⟩) yielding ⟨K_mem j, q⟩ ≤ 1 (= 1 ↔ K_mem j = q) and strict attention-weight domination a j < a j_star for τ > 0 whenever K_mem j_star = q and K_mem j ≠ q; proves for arbitrary L : ℕ and positive step probabilities 0 < p t exact pathProb p = exp (-pathAction p), order-reversing geodesic equivalence pathProb p₁ ≤ pathProb p₂ ↔ pathAction p₂ ≤ pathAction p₁ (and strict <), and nonnegative action (0 ≤ pathAction p, = 0 ↔ ∀ t, p t = 1) for sub-unit probabilities",
+    title := "CONVEX SIMPLEX EM MONOTONICITY, SPHERICAL KERNEL ATTENTION, & ADDITIVE ACTION GEODESIC: proves for arbitrary N, K : ℕ and positive likelihood matrix 0 < L n k exact concavity of emTotalLogLik L on the open positive simplex (isPosDist) and (for 0 < N and any isPosDist w with w' := emStep L w) exact one-step EM simplex preservation (isPosDist w'), quantitative KL lower bounds emTotalLogLik L w + N * klDiv w' w ≤ emTotalLogLik L w' and klDiv w' w ≤ emMeanLogLik L w' - emMeanLogLik L w, monotone ascent emTotalLogLik L w ≤ emTotalLogLik L w', and strict ascent whenever w' ≠ w; proves exact softmax and pushforward shift invariance under ℓ ↦ ℓ + c, exact simplex conservation of sphAttnWeights and pushforward sphAttnDist (0 < M), and (for 0 < M, unit keys ∀ j, vecNormSq (K_mem j) = 1, and unit query vecNormSq q = 1) exact unit-sphere resonance geometry vecNormSq (K_mem j - q) = 2 * (1 - ⟨K_mem j, q⟩) yielding ⟨K_mem j, q⟩ ≤ 1 (= 1 ↔ K_mem j = q) and strict attention-weight domination sphAttnWeights K_mem q τ j < sphAttnWeights K_mem q τ j_star for τ > 0 whenever K_mem j_star = q and K_mem j ≠ q; proves for arbitrary L : ℕ and positive step probabilities 0 < p t exact pathProb p = exp (-pathAction p), order-reversing geodesic equivalence pathProb p₁ ≤ pathProb p₂ ↔ pathAction p₂ ≤ pathAction p₁ (and strict <), and nonnegative action (0 ≤ pathAction p, = 0 ↔ ∀ t, p t = 1) for sub-unit probabilities",
     paper := "Foundation/Rung0_Substrate/OrthogonalTensorBindingPoEAndConvexEM.lean (Module 31, Part 3)" }
 
 end RegisteredNodes
