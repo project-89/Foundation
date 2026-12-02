@@ -1,7 +1,8 @@
 /-
 Rung 0 (substrate) — MAJORITY-FILTER INVERSION & BIJECTIVE EQUIVARIANCE BLIND SPOT VS.
 GROUNDED / CROSS-SECTOR CONSENSUS ESCAPE, AND HOMEOSTATIC `h_bar` CASCADE TAIL VS.
-STORED-FLOOR-DAMPED STABILITY & MEAN-BALANCED `loheRHS` COMPETITIVE SETTLING
+STORED-FLOOR-DAMPED STABILITY, MEAN-BALANCED `g1_eff` INVARIANCE & COMMON-MODE-BLIND
+`loheRHS` COMPETITIVE SETTLING
 (Wave 18 formalization motivated by the Stage S3 `d434` forensic discoveries `M1`, `M2` Gate #30,
 and `m2` / `D6.1`, together with the exact Stage S4 cures).
 
@@ -10,17 +11,20 @@ UPSTREAM SPINE ROOTS VS. SUPPORTING SCAFFOLDS (honest inventory):
   - Theorem 1 (`majority_filter_inversion_and_bijective_equivariance_blind_spot`):
     `Foundation.Rung0.loheRHS` (direct appearance in Part (c3)–(c4): exact global continuous-time
     `S³ ⊂ ℍ ≅ SU(2)` Lohe ODE `HasDerivAt (loheTwoTargetCurve ...) (loheRHS ... (-drive)) t`
-    comparing: (i) on the `K = 3` blind-spot ensemble `blindSpotSectors3`, the ungrounded `[1, 1, 1]`
-    drive (`-1/2 < 0` initial true-target velocity, limit `1/√5 < 1/√2`) against grounded
-    anchor-residual precision (`+1/6 > 0`, limit `3/√13 > 1/√2`); and (ii) on the `K = 4`
-    non-colluding ensemble `consensusSectors4`, the uniform `[1, 1, 1, 1]` `0`-velocity tie against
-    verifier-free cross-sector consensus (`+1/4 > 0`, limit `4/√17 > 1/√2`)).
+    built directly from the sector precision functions, comparing: (i) on the `K = 3` blind-spot
+    ensemble `blindSpotSectors3`, the ungrounded `singleSectorTau` drive (`-1/2 < 0` initial
+    true-target velocity, limit `1/√5 < 1/√2`) against grounded `unifiedSectorTau` (`+1/6 > 0`,
+    limit `3/√13 > 1/√2`); and (ii) on the `K = 4` non-colluding ensemble `consensusSectors4`, the
+    uniform `singleSectorTau` `0`-velocity tie against verifier-free `consensusSectorTau`
+    (`+1/4 > 0`, limit `4/√17 > 1/√2`)).
   - Theorem 2 (`homeostatic_cascade_tail_vs_damped_hbar_stability`):
     `Foundation.Rung0.loheRHS` (direct appearance in Part (c4)–(c6): exact common-mode shift
     invariance of `loheRHS` and exact global continuous-time two-oscillator competition ODE
     `HasDerivAt (twoOscCompQuat ...) (loheRHS ... (-diagDriveQuat ...)) τ` on `S³ ⊂ ℍ` for
     arbitrary real drives `h₂ < h₁` (including negative lateral-inhibition drives `g₂ ≤ 0`),
-    directly instantiated on BOTH linear `(h₁, h₂)` and mean-balanced quadratic `(g1_bal, g2_bal)`).
+    directly instantiated on linear `(h₁, h₂)`, mean-balanced quadratic `(g1_bal, g2_bal)`, AND
+    proving exact trajectory coincidence with uncompensated `(uncompG1Eff, uncompG2Eff)` because
+    `S³` `loheRHS` is provably common-mode blind).
 - **Upstream `.mathematics` / `.rooted` geometric & structural scaffolds consumed:**
   `MotherPrimitive.motherEnergy` (flat-ambient bilinear `procrustesBondCoupling` polarization in
   `quatBondEnergy` and `twoOscMotherEnergy`), `BridgeLohe` (`loheRHS`, `loheRHS_eq_neg_tangentProj`),
@@ -60,13 +64,18 @@ zero custom axioms, zero existential witness erasure):
        `pooledSingleSectorTau f r = ((detOk + bijOk) / (detTot + bijTot)) ^ 4` on uniform `r`-pass
        observation tables `mapObsTable f r` of finite maps `f : Fin n → Fin n` (`n ≥ 1, r ≥ 2`).
      - Proves the exact characterization: `sectorDeterminism f r = 1` for EVERY deterministic map `f`,
-       `sectorBijectivity f r ≤ 1`, **`singleSectorTau f r = 1 ↔ Function.Bijective f`**, AND
-       **`pooledSingleSectorTau f r = 1 ↔ Function.Bijective f`** (with strict drop `< 1` for every
-       non-injective map and for every non-deterministic table exhibiting any same-source conflict).
+       `0 < sectorBijectivity f r ≤ 1`, `0 < pooledSingleSectorTau f r ≤ 1`,
+       **`singleSectorTau f r = 1 ↔ Function.Bijective f`**, AND
+       **`pooledSingleSectorTau f r = 1 ↔ Function.Bijective f`** (directly entailing a strict drop
+       `< 1` in both scores for every non-bijective map, plus `obsDeterminism obs < 1` for every
+       non-deterministic table exhibiting any same-source conflict).
      - Proves universally that **EVERY bijection `π : Equiv.Perm (Fin n)`** (`n ≥ 2, r ≥ 2`) satisfies
        `sectorDeterminism π r = 1`, `sectorBijectivity π r = 1`, `singleSectorTau π r = 1`, and
        `pooledSingleSectorTau π r = 1`, EVEN when `π` is a complete derangement (`∀ x, π x ≠ σ x`)
-       of the true world permutation `σ`.
+       of the true world permutation `σ` (in Part (b3), `σ` and the derangement hypothesis are
+       deliberately unused in the proof because `singleSectorTau` / `pooledSingleSectorTau` are
+       `σ`-independent by construction — which IS the algebraic blind spot; `n ≥ 2` ensures the
+       derangement hypothesis is non-vacuous, as witnessed by `wrongBijA4`, `wrongBijB4` on `Fin 4`).
      - Instantiates concrete named `Equiv.Perm (Fin 4)` witnesses `truePerm4`, `wrongBijA4`,
        `wrongBijB4` (`wrongBijA4 ≠ wrongBijB4`, both complete derangements of `truePerm4`, colliding
        at `x = 0 ↦ 2` while taking pairwise-distinct values on `x = 1, 2, 3`), proving
@@ -88,12 +97,12 @@ zero custom axioms, zero existential witness erasure):
        - On `consensusSectors4 = ![truePerm4, truePerm4, wrongBijA4, wrongBijB4]` (2 agreeing true
          sectors vs. 2 distinct wrong bijections), breaks the uniform `[1, 1, 1, 1]` `x = 0` tie
          (`2 = 2`) into `[1/3, 1/3, 1/12, 1/12]` (`4×` separation, readout `2/3 > 1/6`, margin `+1/2`).
-       - **Honest Failure Converse 1 (`K = 3` lone true sector):** On `blindSpotSectors3`,
-         verifier-free `consensusSectorTau` evaluates to `[0, 1/8, 1/8]` and `x = 0` readout drops
-         to `0 < 1/4` (annihilating the lone true sector — proving external grounding is strictly
-         indispensable when no clean plurality exists!).
+       - **Honest Failure Converse 1 (`K = 3` lone true sector):** On `blindSpotSectors3`, this
+         agreement-based `consensusSectorTau` evaluates to `[0, 1/8, 1/8]` and `x = 0` readout drops
+         to `0 < 1/4` (annihilating the lone true sector, whereas grounded `unifiedSectorTau` rescues
+         `blindSpotSectors3` in Part (c1)).
        - **Honest Failure Converse 2 (`K = 4` colluding wrong pair):** On
-         `colludingSectors4 = ![truePerm4, truePerm4, wrongBijA4, wrongBijA4]`, verifier-free
+         `colludingSectors4 = ![truePerm4, truePerm4, wrongBijA4, wrongBijA4]`, this agreement-based
          `consensusSectorTau` ties at `[1/3, 1/3, 1/3, 1/3]` (`x = 0` readout `2/3 = 2/3`).
      - **(c3)–(c4) Global Continuous-Time `Foundation.Rung0.loheRHS` & `MotherPrimitive.motherEnergy`
        ODE Rooting on `S³ ⊂ ℍ`:** Constructs the exact global `S³` integral curve
@@ -102,16 +111,18 @@ zero custom axioms, zero existential witness erasure):
        independent Lohe ODE `HasDerivAt q (loheRHS (q t) (-D)) t`, exact initial alignment velocity
        `(w_true - w_wrong) / 2`, exact `MotherPrimitive.motherEnergy` (`quatBondEnergy`) derivative
        `-(w_true - w_wrong) / 2`, and exact `t → +∞` limit `w_true / √(w_true^2 + w_wrong^2)`.
-       Instantiated on matching ensemble pairs (`qBasis 1` vs `qBasis 2`):
-       - **`K = 3` `blindSpotSectors3`:** uniform `[1, 1, 1]` drive `(1, 2)` yields velocity `-1/2 < 0`,
-         energy rate `+1/2 > 0`, limit `1/√5 < 1/√2`, reversed by grounded `unifiedSectorTau`
-         `(1, 2/3)` to velocity `+1/6 > 0`, energy rate `-1/6 < 0`, limit `3/√13 > 1/√2`;
-       - **`K = 4` `consensusSectors4`:** uniform `[1, 1, 1, 1]` drive `(2, 2)` yields velocity `0`,
-         energy rate `0`, limit `1/√2`, broken by verifier-free `consensusSectorTau` `(2/3, 1/6)` to
-         velocity `+1/4 > 0`, energy rate `-1/4 < 0`, limit `4/√17 > 1/√2`.
+       Instantiated directly from the precision definitions on matching ensemble pairs (`qBasis 1` vs `qBasis 2`):
+       - **`K = 3` `blindSpotSectors3`:** uniform `singleSectorTau` drive `(1, 2)` yields velocity
+         `-1/2 < 0`, energy rate `+1/2 > 0`, limit `1/√5 < 1/√2`, reversed by grounded
+         `unifiedSectorTau` `(1, 2/3)` to velocity `+1/6 > 0`, energy rate `-1/6 < 0`, limit
+         `3/√13 > 1/√2`;
+       - **`K = 4` `consensusSectors4`:** uniform `singleSectorTau` drive `(2, 2)` yields velocity
+         `0`, energy rate `0`, limit `1/√2`, broken by verifier-free `consensusSectorTau` `(2/3, 1/6)`
+         to velocity `+1/4 > 0`, energy rate `-1/4 < 0`, limit `4/√17 > 1/√2`.
 
-2. **Homeostatic `h_bar` Cascade Tail vs. Stored-Floor-Damped Stability & Mean-Balanced `loheRHS`
-   Competitive-Settling Invariance (`homeostatic_cascade_tail_vs_damped_hbar_stability`,
+2. **Homeostatic `h_bar` Cascade Tail vs. Stored-Floor-Damped Stability, Mean-Balanced `g1_eff`
+   Invariance & Common-Mode-Blind `loheRHS` Competitive Settling
+   (`homeostatic_cascade_tail_vs_damped_hbar_stability`,
    `.rooted` via `Foundation.Rung0.loheRHS` & `MotherPrimitive.motherEnergy`):**
    - **(a) Exact `UnconditionalBgHbar` Hub Re-Recruitment Cascade & Pigeonhole Starvation
      (`d434 M2` Gate #30):**
@@ -119,7 +130,7 @@ zero custom axioms, zero existential witness erasure):
        and the exact Phase-1 miss recruitment counters `hubDupRecruitStep`, `hubReRecruitCount`,
        and `totalHubDupRecruits`.
      - Proves the unconditional lower bound `min hMax (bg_lo - (1 - alpha)^t * max 0 (bg_lo - h0)) ≤ hBar t`
-       for every stream `∀ t, bg_lo ≤ bg t`, exact constant-stream closed form
+       for every stream `∀ t, bg_lo ≤ bg t`, exact monotone constant-stream closed form
        `bg_c - (1 - alpha)^t * (bg_c - h0)`, and explicit closed-form finite threshold
        `cascadeExceedStep h0 h_hub bg_lo alpha : ℕ` (ZERO `∃`) after which `hBar t > h_hub`,
        `hubPhase1Margin h_hub (hBar t) < 0`, and `hubDupRecruitStep h_hub (hBar t) = 1` permanently.
@@ -129,10 +140,14 @@ zero custom axioms, zero existential witness erasure):
        `f : Fin nRare → Fin (freeSlotsAfterHubs (nHub + nRare) nHub kDup)` when `0 < kDup` and
        `0 < nRare`, and explicit seed `43428` instantiation (`M = 64, nHub = 16, nRare = 48, kDup = 7`
        → `23` hub slots → `41` free slots → exact `7` starved rares vs `0` at `kDup = 0`).
-   - **(b) Stored-Floor-Damped `h_bar` Stability Law (Hard-Capped & `C¹`-Smooth Barrier Stage `S4` Cures):**
+   - **(b) Stored-Floor-Damped `h_bar` Stability Law (Hard-Capped & Kernel-Verified `C¹`-Smooth
+     Barrier Stage `S4` Cures):**
      - Formalizes BOTH hard-capped `dampedSafeBgHbarTraj` (`hCap = min hMax (hFloor - deltaSafe)`)
-       AND `C¹`-smooth (piecewise `C^∞`) Michaelis-Menten headroom-damped `smoothDampedBgHbarTraj`
-       (no hard upper `min` clamp).
+       AND globally `C¹`-smooth (piecewise `C^∞`) Michaelis-Menten headroom-damped
+       `smoothDampedBgHbarTraj` (no hard upper `min` clamp), kernel-proving global `C¹`
+       regularity in `bg` (`∀ x : ℝ, HasDerivAt (fun bg => smoothDampedBgHbarStep hBar alpha bg hCap)
+       (smoothDampedBgHbarDeriv hBar alpha x hCap) x`, `Continuous (smoothDampedBgHbarDeriv ...)`,
+       and matching join derivative `smoothDampedBgHbarDeriv hBar alpha hBar hCap = alpha`).
      - Proves unconditionally for ALL `t : ℕ` and ALL arbitrary background streams `bg : ℕ → ℝ`:
        1. **Formally coupled zero hub re-recruitment & zero rare starvation:**
           `dampedSafeBgHbarTraj ... t ≤ hCap` (so `hubPhase1Margin ≥ deltaSafe > 0`) and
@@ -141,16 +156,16 @@ zero custom axioms, zero existential witness erasure):
           with `∀ i, hFloor ≤ h_hubs i` and EVERY horizon `T : ℕ`:
           `hubReRecruitCount h_hubs (traj t) = 0`, `totalHubDupRecruits h_hubs traj T = 0`, and
           `tightRareStarved (nHub + nRare) nHub nRare (totalHubDupRecruits h_hubs traj T) = 0`.
-       2. **Lower-floor invariance:** For BOTH updates, whenever `hLo ≤ h0` (and `hLo ≤ hCap`) and
-          `∀ t, hLo ≤ bg t`, `∀ t, hLo ≤ traj t` (preserving novelty rejection against bounded-below
-          streams).
+       2. **Lower-floor invariance:** For BOTH updates, for every `hMin : ℝ`,
+          `(∀ t, hMin ≤ bg t) → ∀ t, min h0 hMin ≤ traj t` (preserving novelty rejection against
+          bounded-below streams).
        3. **Monotone novel-cue separation preservation:** For any constant novel-cue drive
           `h0 < bg_novel < hCap`, BOTH trajectories ascend monotonically toward `bg_novel` while
           staying `≤ bg_novel < hCap` and satisfy `Tendsto ... atTop (nhds bg_novel)` (with exact
           geometric contraction bound for the `C¹`-smooth barrier update).
-   - **(c) Exact Mean-Balanced `loheRHS` Competitive-Settling Invariance (`d434 m2` / `D6.1`):**
+   - **(c) Mean-Balanced `g1_eff` Invariance & Common-Mode-Blind `loheRHS` Settling (`d434 m2` / `D6.1`):**
      - Formalizes `effWinningDrive`, `effRivalDrive`, `balancedBgEnergy`, `balancedRegEnergy`,
-       `balancedG1Eff`, `balancedG2Eff`, and `uncompG1Eff`.
+       `balancedG1Eff`, `balancedG2Eff`, `uncompG1Eff`, and `uncompG2Eff`.
      - Proves exact `g1_eff` invariance `balancedG1Eff ... h1 h2' - balancedG1Eff ... h1 h2 = 0`
        (with explicit nonnegative `(2 + n_bg)`-register realization summing to `E_tot`) vs. exact
        uncompensated drift `-(beta / M) * (h2'^2 - h2^2)` (instantiated at `d434`'s
@@ -164,10 +179,16 @@ zero custom axioms, zero existential witness erasure):
          `twoOscMotherEnergy` dissipation `-Δ^2 * p₁ * p₂ = -‖loheRHS‖^2 < 0`, and exact settling
          horizon `twoOscSettleTime Δ ε`;
        - For `0 ≤ h₂' < h₂ < h₁` (explicitly including `d434 D6.1`'s zero-rival control `h₂' = 0`),
-         directly instantiates `twoOscCompQuat` / `HasDerivAt ... (loheRHS ...)` on BOTH linear
-         `(h₁, h₂), (h₁, h₂')` AND mean-balanced quadratic effective drives `(g1_h, g2_h), (g1_e, g2_e)`,
-         proving `g1_e = g1_h` identically alongside strict gap-monotonic `loheRHS` velocity and
-         exact `1 - ε` settling times `twoOscSettleTime (g1_e - g2_e) ε < twoOscSettleTime (g1_h - g2_h) ε`.
+         directly instantiates `twoOscCompQuat` / `HasDerivAt ... (loheRHS ...)` on linear
+         `(h₁, h₂), (h₁, h₂')` AND mean-balanced quadratic effective drives `(g1_h, g2_h), (g1_e, g2_e)`
+         (with `g1_e = g1_h` and strict gap-monotonic settling
+         `twoOscSettleTime (g1_e - g2_e) ε < twoOscSettleTime (g1_h - g2_h) ε`), AND explicitly
+         proves **exact common-mode blindness of `S³` `loheRHS`**:
+         `uncompG1Eff - uncompG2Eff = g1_bal - g2_bal` and
+         `twoOscCompQuat (1/2) uncompG1Eff uncompG2Eff τ = twoOscCompQuat (1/2) g1_bal g2_bal τ`
+         for all `τ : ℝ` — establishing that `d434 D6.1`'s `g1_eff`-drift confound provably cannot
+         affect relative `loheRHS` competition on `S³` and lives strictly in absolute-drive
+         amplitude dynamics.
 
 SCOPE (honest; do not round up):
 - **External code boundary:** This module formalizes standalone mathematical laws motivated by the
@@ -178,15 +199,18 @@ SCOPE (honest; do not round up):
     transition filtering additionally requires `min_pair_support ≥ 2` and finite-sample group sizes).
   - Part (b) formalizes exact pairwise determinism/bijectivity ratios (`singleSectorTau = D * B` AND
     `d434_body.py`'s pooled quartic `pooledSingleSectorTau = ((detOk + bijOk)/(detTot + bijTot))^4`)
-    without empirical-Bayes Beta shrinkage or floor clamping (`prior_strength`, `min_tau`). On
+    without empirical-Bayes Beta shrinkage or floor clamping (`prior_strength`, `min_tau`). In
+    Part (b3), `σ` and `(∀ x, π x ≠ σ x)` are deliberately unused in the proof because `τ` is
+    `σ`-independent by construction (which is the algebraic blind spot itself). On
     `blindSpotSectors3`, `wrongBijA4` and `wrongBijB4` collide at `x = 0 ↦ 2` (outvoting `1 < 2`)
     and take pairwise-distinct values on `x = 1, 2, 3` (3-way `1 = 1 = 1` ties).
   - Part (c2) explicitly proves BOTH the `K = 4` non-colluding plurality rescue (`consensusSectors4`:
     uniform `0`-velocity tie `2 = 2` → consensus `+1/4` velocity `2/3 > 1/6`) AND its exact failure
-    converses: verifier-free cross-sector consensus requires true-sector plurality / rival
-    non-collusion, annihilates the lone true sector on `K = 3` `blindSpotSectors3` (`[0, 1/8, 1/8]`),
-    and ties `[1/3, 1/3, 1/3, 1/3]` on colluding wrong pairs (`colludingSectors4`) — proving external
-    grounding (`unifiedSectorTau`) is indispensable whenever no clean plurality exists.
+    converses: this agreement-based `consensusSectorTau` cannot rescue the lone-true-sector
+    ensemble `blindSpotSectors3` (`[0, 1/8, 1/8]`, readout `0 < 1/4`) and ties `[1/3, 1/3, 1/3, 1/3]`
+    on colluding wrong pairs (`colludingSectors4`), whereas grounded `unifiedSectorTau` rescues
+    `blindSpotSectors3` in Part (c1). (No impossibility theorem across all conceivable verifier-free
+    scoring rules is claimed here.)
   - Part (c3)–(c4) analyzes the exact constant-drive `S³ ⊂ ℍ` Lohe gradient flow between two
     orthogonal unit targets starting at the unbiased midpoint `q_mid` (coupled multi-site stochastic
     oscillator ensembles are outside Part (c3)–(c4)).
@@ -198,15 +222,24 @@ SCOPE (honest; do not round up):
     register-count pigeonhole starvation (stochastic seed variation across RNG streams is outside
     Part (a)).
   - Part (b) proves unconditional upper-safety, formally coupled `totalHubDupRecruits = 0 →
-    tightRareStarved = 0`, and lower-floor invariance (`∀ t, hLo ≤ bg t → hLo ≤ traj t`) for both
-    hard-capped `dampedSafeBgHbarTraj` and `C¹`-smooth (piecewise `C^∞`, continuous first derivative
-    across `bg = hBar` with a second-derivative jump at `bg = hBar`) `smoothDampedBgHbarTraj`,
-    assuming a valid stored-hub floor `hFloor` and bounded-below background streams `bg t ≥ hLo`
-    for novelty preservation (online estimation of `hFloor` from noisy memory keys is outside Part (b)).
+    tightRareStarved = 0`, exact lower-floor invariance
+    `(∀ t, hMin ≤ bg t) → ∀ t, min h0 hMin ≤ traj t` for both hard-capped `dampedSafeBgHbarTraj`
+    and `smoothDampedBgHbarTraj`, AND kernel-verified global `C¹` differentiability of
+    `bg ↦ smoothDampedBgHbarStep hBar alpha bg hCap` for every `hBar < hCap` (`HasDerivAt`
+    everywhere with continuous derivative `smoothDampedBgHbarDeriv`, value `alpha` at `bg = hBar`;
+    piecewise `C^∞` with second-derivative jump `-2*alpha/(hCap - hBar)` at `bg = hBar` holds by
+    construction and is not kernel-checked), assuming a valid stored-hub floor `hFloor` and
+    bounded-below background streams `bg t ≥ hMin` for novelty preservation (online estimation of
+    `hFloor` from noisy memory keys is outside Part (b)).
   - Part (c) proves exact `g1_eff` invariance for squared-activation mean balancing and directly
-    couples both linear and mean-balanced quadratic two-competitor drives into continuous-time
-    `S³ ⊂ ℍ` `loheRHS` competition (full 64-oscillator discrete Stuart-Landau lateral-inhibition ODE
-    integration is outside Part (c)).
+    couples linear, mean-balanced quadratic, and uncompensated quadratic two-competitor drives into
+    continuous-time `S³ ⊂ ℍ` `loheRHS` competition. Crucially, the `S³` `loheRHS` projection cannot
+    see common-mode shifts: mean-balancing is a common-mode shift, so balanced and uncompensated
+    drives produce identical `S³` `loheRHS` trajectories (proved explicitly in Part (c6)). Thus
+    Part (c) certifies `Δg1_eff = 0`, gap-monotone `loheRHS` settling, and that `d434 D6.1`'s
+    `g1_eff`-drift confound provably cannot enter relative `loheRHS` competition; any dynamical
+    benefit of mean-balancing can only live in absolute-drive (Stuart–Landau amplitude) dynamics,
+    which Part (c) does not model.
 -/
 import Mathlib
 import Foundation.Meta
@@ -902,7 +935,9 @@ private lemma singleSectorTau_char {n : ℕ} (f : Fin n → Fin n) {r : ℕ} (hn
     sectorBijectivity f r ≤ 1 ∧
     singleSectorTau f r = sectorBijectivity f r ∧
     (singleSectorTau f r = 1 ↔ Function.Bijective f) ∧
-    (pooledSingleSectorTau f r = 1 ↔ Function.Bijective f) := by
+    (pooledSingleSectorTau f r = 1 ↔ Function.Bijective f) ∧
+    0 < pooledSingleSectorTau f r ∧
+    pooledSingleSectorTau f r ≤ 1 := by
   have hdet_tot : detTot (mapObsTable f r) = n * (r * (r - 1)) := mapObsTable_detTot_eq f r
   have hdet_pos_nat : 0 < detTot (mapObsTable f r) := by
     rw [hdet_tot]
@@ -960,7 +995,24 @@ private lemma singleSectorTau_char {n : ℕ} (f : Fin n → Fin n) {r : ℕ} (hn
     rw [div_eq_one_iff_eq (Nat.cast_ne_zero.mpr hden_pos_nat.ne'), Nat.cast_inj]
     rw [← mapObsTable_bijOk_eq_bijTot_iff (r := r) f (by omega)]
     omega
-  exact ⟨hD, hB_pos, hB_le, htau, hiff, hpool_iff⟩
+  have hpool_pos : 0 < pooledSingleSectorTau f r := by
+    unfold pooledSingleSectorTau obsPooledAlgScore
+    have hden_pos_nat : 0 < detTot (mapObsTable f r) + bijTot (mapObsTable f r) := by omega
+    have hnum_pos_nat : 0 < detOk (mapObsTable f r) + bijOk (mapObsTable f r) := by omega
+    exact pow_pos (div_pos (Nat.cast_pos.mpr hnum_pos_nat) (Nat.cast_pos.mpr hden_pos_nat)) 4
+  have hpool_le : pooledSingleSectorTau f r ≤ 1 := by
+    unfold pooledSingleSectorTau obsPooledAlgScore
+    have hden_pos_nat : 0 < detTot (mapObsTable f r) + bijTot (mapObsTable f r) := by omega
+    have hnum_le_den : detOk (mapObsTable f r) + bijOk (mapObsTable f r) ≤
+        detTot (mapObsTable f r) + bijTot (mapObsTable f r) := by omega
+    have hq_nn : 0 ≤ ((detOk (mapObsTable f r) + bijOk (mapObsTable f r) : ℕ) : ℝ) /
+        ((detTot (mapObsTable f r) + bijTot (mapObsTable f r) : ℕ) : ℝ) := by positivity
+    have hq_le : ((detOk (mapObsTable f r) + bijOk (mapObsTable f r) : ℕ) : ℝ) /
+        ((detTot (mapObsTable f r) + bijTot (mapObsTable f r) : ℕ) : ℝ) ≤ 1 := by
+      rw [div_le_one (Nat.cast_pos.mpr hden_pos_nat)]
+      exact Nat.cast_le.mpr hnum_le_den
+    exact pow_le_one₀ hq_nn hq_le
+  exact ⟨hD, hB_pos, hB_le, htau, hiff, hpool_iff, hpool_pos, hpool_le⟩
 
 private lemma loheDenom_pos {c₀ : ℝ} (hc : c₀ ^ 2 ≤ 1) (R t : ℝ) :
     0 < loheDenom c₀ R t := by
@@ -1412,16 +1464,24 @@ private lemma consensus_escape_and_failure_converses :
     hcl0, hcl1, hcl2, hcl3, hScl_t, hScl_w⟩
 
 private lemma lohe_four_regime_escape_instantiation :
-    let q_blind := loheTwoTargetCurve (qBasis 1) (qBasis 2) 1 2
-    let D_blind := twoTargetDrive (qBasis 1) (qBasis 2) 1 2
+    let q_blind := loheTwoTargetCurve (qBasis 1) (qBasis 2)
+      (singleSectorTau truePerm4 2)
+      (singleSectorTau wrongBijA4 2 + singleSectorTau wrongBijB4 2)
+    let D_blind := twoTargetDrive (qBasis 1) (qBasis 2)
+      (singleSectorTau truePerm4 2)
+      (singleSectorTau wrongBijA4 2 + singleSectorTau wrongBijB4 2)
     let q_ground := loheTwoTargetCurve (qBasis 1) (qBasis 2)
       (unifiedSectorTau truePerm4 2 2 0)
       (unifiedSectorTau wrongBijA4 2 2 1 + unifiedSectorTau wrongBijB4 2 2 1)
     let D_ground := twoTargetDrive (qBasis 1) (qBasis 2)
       (unifiedSectorTau truePerm4 2 2 0)
       (unifiedSectorTau wrongBijA4 2 2 1 + unifiedSectorTau wrongBijB4 2 2 1)
-    let q_unif4 := loheTwoTargetCurve (qBasis 1) (qBasis 2) 2 2
-    let D_unif4 := twoTargetDrive (qBasis 1) (qBasis 2) 2 2
+    let q_unif4 := loheTwoTargetCurve (qBasis 1) (qBasis 2)
+      (singleSectorTau (consensusSectors4 0) 2 + singleSectorTau (consensusSectors4 1) 2)
+      (singleSectorTau (consensusSectors4 2) 2 + singleSectorTau (consensusSectors4 3) 2)
+    let D_unif4 := twoTargetDrive (qBasis 1) (qBasis 2)
+      (singleSectorTau (consensusSectors4 0) 2 + singleSectorTau (consensusSectors4 1) 2)
+      (singleSectorTau (consensusSectors4 2) 2 + singleSectorTau (consensusSectors4 3) 2)
     let q_cons := loheTwoTargetCurve (qBasis 1) (qBasis 2)
       (consensusSectorTau consensusSectors4 2 0 + consensusSectorTau consensusSectors4 2 1)
       (consensusSectorTau consensusSectors4 2 2 + consensusSectorTau consensusSectors4 2 3)
@@ -1464,23 +1524,35 @@ private lemma lohe_four_regime_escape_instantiation :
   have hg2 : unifiedSectorTau wrongBijB4 2 2 1 = 1 / 3 := by
     unfold unifiedSectorTau groundingFactor; rw [htB]; norm_num
   have hcons := consensus_escape_and_failure_converses
+  have htu0 : singleSectorTau (consensusSectors4 0) 2 = 1 := hcons.1
+  have htu1 : singleSectorTau (consensusSectors4 1) 2 = 1 := hcons.2.1
+  have htu2 : singleSectorTau (consensusSectors4 2) 2 = 1 := hcons.2.2.1
+  have htu3 : singleSectorTau (consensusSectors4 3) 2 = 1 := hcons.2.2.2.1
   have hct0 : consensusSectorTau consensusSectors4 2 0 = 1 / 3 := hcons.2.2.2.2.2.2.1
   have hct1 : consensusSectorTau consensusSectors4 2 1 = 1 / 3 := hcons.2.2.2.2.2.2.2.1
   have hct2 : consensusSectorTau consensusSectors4 2 2 = 1 / 12 := hcons.2.2.2.2.2.2.2.2.1
   have hct3 : consensusSectorTau consensusSectors4 2 3 = 1 / 12 := hcons.2.2.2.2.2.2.2.2.2.1
-  have hb := loheTwoTargetCurve_properties hqb1 hqb2 hqb12 (w_true := 1) (w_wrong := 2)
-    (by norm_num) (by norm_num)
+  have hb := loheTwoTargetCurve_properties hqb1 hqb2 hqb12
+    (w_true := singleSectorTau truePerm4 2)
+    (w_wrong := singleSectorTau wrongBijA4 2 + singleSectorTau wrongBijB4 2)
+    (by rw [ht0]; norm_num) (by rw [htA, htB]; norm_num)
   have hgr := loheTwoTargetCurve_properties hqb1 hqb2 hqb12
     (w_true := unifiedSectorTau truePerm4 2 2 0)
     (w_wrong := unifiedSectorTau wrongBijA4 2 2 1 + unifiedSectorTau wrongBijB4 2 2 1)
     (by rw [hg0]; norm_num) (by rw [hg1, hg2]; norm_num)
-  have hu4 := loheTwoTargetCurve_properties hqb1 hqb2 hqb12 (w_true := 2) (w_wrong := 2)
-    (by norm_num) (by norm_num)
+  have hu4 := loheTwoTargetCurve_properties hqb1 hqb2 hqb12
+    (w_true := singleSectorTau (consensusSectors4 0) 2 + singleSectorTau (consensusSectors4 1) 2)
+    (w_wrong := singleSectorTau (consensusSectors4 2) 2 + singleSectorTau (consensusSectors4 3) 2)
+    (by rw [htu0, htu1]; norm_num) (by rw [htu2, htu3]; norm_num)
   have hco := loheTwoTargetCurve_properties hqb1 hqb2 hqb12
     (w_true := consensusSectorTau consensusSectors4 2 0 + consensusSectorTau consensusSectors4 2 1)
     (w_wrong := consensusSectorTau consensusSectors4 2 2 + consensusSectorTau consensusSectors4 2 3)
     (by rw [hct0, hct1]; norm_num) (by rw [hct2, hct3]; norm_num)
-  have hlim_b : 1 / Real.sqrt (1 ^ 2 + 2 ^ 2) = 1 / Real.sqrt 5 := by norm_num
+  have hlim_b : (singleSectorTau truePerm4 2) /
+      Real.sqrt ((singleSectorTau truePerm4 2) ^ 2 +
+        (singleSectorTau wrongBijA4 2 + singleSectorTau wrongBijB4 2) ^ 2)
+      = 1 / Real.sqrt 5 := by
+    rw [ht0, htA, htB]; norm_num
   have hlim_g : (unifiedSectorTau truePerm4 2 2 0) /
       Real.sqrt ((unifiedSectorTau truePerm4 2 2 0) ^ 2 +
         (unifiedSectorTau wrongBijA4 2 2 1 + unifiedSectorTau wrongBijB4 2 2 1) ^ 2)
@@ -1490,11 +1562,16 @@ private lemma lohe_four_regime_escape_instantiation :
         rw [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
     have h13 : Real.sqrt 13 ≠ 0 := (Real.sqrt_pos.mpr (by norm_num)).ne'
     field_simp [h13]
-  have hlim_u4 : (2 : ℝ) / Real.sqrt (2 ^ 2 + 2 ^ 2) = 1 / Real.sqrt 2 := by
-    rw [show (2 : ℝ) ^ 2 + 2 ^ 2 = 4 * 2 by norm_num, Real.sqrt_mul (by norm_num),
+  have hlim_u4 : (singleSectorTau (consensusSectors4 0) 2 + singleSectorTau (consensusSectors4 1) 2) /
+      Real.sqrt ((singleSectorTau (consensusSectors4 0) 2 + singleSectorTau (consensusSectors4 1) 2) ^ 2 +
+        (singleSectorTau (consensusSectors4 2) 2 + singleSectorTau (consensusSectors4 3) 2) ^ 2)
+      = 1 / Real.sqrt 2 := by
+    rw [htu0, htu1, htu2, htu3, show (1 + 1 : ℝ) ^ 2 + (1 + 1) ^ 2 = 4 * 2 by norm_num,
+      Real.sqrt_mul (by norm_num),
       show Real.sqrt 4 = 2 by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
     have h2 : Real.sqrt 2 ≠ 0 := (Real.sqrt_pos.mpr (by norm_num)).ne'
     field_simp [h2]
+    norm_num
   have hlim_c : (consensusSectorTau consensusSectors4 2 0 + consensusSectorTau consensusSectors4 2 1) /
       Real.sqrt ((consensusSectorTau consensusSectors4 2 0 + consensusSectorTau consensusSectors4 2 1) ^ 2 +
         (consensusSectorTau consensusSectors4 2 2 + consensusSectorTau consensusSectors4 2 3) ^ 2)
@@ -1525,18 +1602,18 @@ private lemma lohe_four_regime_escape_instantiation :
     hgr.2.2.1, ?_, ?_, ?_, hlt_13,
     hu4.2.2.1, ?_, ?_, ?_,
     hco.2.2.1, ?_, ?_, ?_, hlt_17⟩
-  · convert hb.2.2.2.1 using 1; norm_num
-  · convert hb.2.2.2.2.1 using 1; norm_num
+  · convert hb.2.2.2.1 using 1; rw [ht0, htA, htB]; norm_num
+  · convert hb.2.2.2.2.1 using 1; rw [ht0, htA, htB]; norm_num
   · rw [← hlim_b]; exact hb.2.2.2.2.2
   · convert hgr.2.2.2.1 using 1; rw [hg0, hg1, hg2]; norm_num
   · convert hgr.2.2.2.2.1 using 1; rw [hg0, hg1, hg2]; norm_num
-  · simpa [hlim_g] using hgr.2.2.2.2.2
-  · convert hu4.2.2.2.1 using 1; norm_num
-  · convert hu4.2.2.2.2.1 using 1; norm_num
-  · simpa [hlim_u4] using hu4.2.2.2.2.2
+  · rw [← hlim_g]; exact hgr.2.2.2.2.2
+  · convert hu4.2.2.2.1 using 1; rw [htu0, htu1, htu2, htu3]; norm_num
+  · convert hu4.2.2.2.2.1 using 1; rw [htu0, htu1, htu2, htu3]; norm_num
+  · rw [← hlim_u4]; exact hu4.2.2.2.2.2
   · convert hco.2.2.2.1 using 1; rw [hct0, hct1, hct2, hct3]; norm_num
   · convert hco.2.2.2.2.1 using 1; rw [hct0, hct1, hct2, hct3]; norm_num
-  · simpa [hlim_c] using hco.2.2.2.2.2
+  · rw [← hlim_c]; exact hco.2.2.2.2.2
 
 /-- **THEOREM 1 (MAJORITY-FILTER INVERSION PHASE TRANSITION, BIJECTIVE EQUIVARIANCE BLIND SPOT &
 GROUNDED / CONSENSUS LOHE ESCAPE — ROOTED ONTO `Foundation.Rung0.loheRHS` & `MotherPrimitive.motherEnergy`).**
@@ -1557,14 +1634,18 @@ Formalizes the exact mathematical laws underlying Stage S3 `d434 M1` and its Sta
      (`maj5Prob p < maj3Prob p < p` and `majOddProb (k + 1) p < majOddProb k p`).
 2. **(b) Exact Algebraic Equivariance Blind Spot (`d434 M1` Deterministic-Bijective-Wrong Converse):**
    - Exact characterization on `Fin n` (`n ≥ 1, r ≥ 2`): `sectorDeterminism f r = 1`,
-     `0 < sectorBijectivity f r ≤ 1`, `singleSectorTau f r = 1 ↔ Function.Bijective f`, AND
+     `0 < sectorBijectivity f r ≤ 1`, `0 < pooledSingleSectorTau f r ≤ 1`,
+     `singleSectorTau f r = 1 ↔ Function.Bijective f`, AND
      `pooledSingleSectorTau f r = 1 ↔ Function.Bijective f` (covering both `D * B` and `d434_body.py`'s
-     pooled quartic `((detOk + bijOk) / (detTot + bijTot)) ^ 4`), with strict drop
-     `obsDeterminism obs < 1` on any non-deterministic conflict;
+     pooled quartic `((detOk + bijOk) / (detTot + bijTot)) ^ 4`, directly entailing a strict `< 1`
+     drop for every non-bijective map), with `obsDeterminism obs < 1` on any non-deterministic
+     same-source conflict;
    - Universally, EVERY bijection `π : Equiv.Perm (Fin n)` (`n ≥ 2, r ≥ 2`) satisfies
      `sectorDeterminism π r = 1`, `sectorBijectivity π r = 1`, `singleSectorTau π r = 1`, and
      `pooledSingleSectorTau π r = 1`, even when `π` is a complete derangement (`∀ x, π x ≠ σ x`)
-     of the true world permutation `σ`;
+     of the true world permutation `σ` (`σ` and the derangement hypothesis are deliberately unused
+     in the proof because `singleSectorTau` / `pooledSingleSectorTau` are `σ`-independent by
+     construction — which IS the algebraic blind spot itself; `n ≥ 2` ensures satisfiability);
    - Concrete `Fin 4` witnesses `truePerm4`, `wrongBijA4`, `wrongBijB4` (`wrongBijA4 ≠ wrongBijB4`,
      both complete derangements of `truePerm4`): all three attain `singleSectorTau = pooledSingleSectorTau = 1`
      (`[1, 1, 1]` blind spot), giving total true weight `1/3 < 2/3` total wrong weight, exact `x = 0`
@@ -1580,19 +1661,19 @@ Formalizes the exact mathematical laws underlying Stage S3 `d434 M1` and its Sta
      `consensusSectors4 = ![truePerm4, truePerm4, wrongBijA4, wrongBijB4]` breaks its uniform
      `[1, 1, 1, 1]` `x = 0` tie (`2 = 2`) into `[1/3, 1/3, 1/12, 1/12]` (`4×` separation, readout
      `2/3 > 1/6`, margin `+1/2 > 0`); conversely, on `K = 3` `blindSpotSectors3` (lone true sector)
-     consensus fails at `[0, 1/8, 1/8]` (`0 < 1/4`, annihilating the true sector), and on `K = 4`
-     `colludingSectors4 = ![truePerm4, truePerm4, wrongBijA4, wrongBijA4]` consensus ties at
-     `[1/3, 1/3, 1/3, 1/3]` (`2/3 = 2/3`);
+     this agreement-based `consensusSectorTau` fails at `[0, 1/8, 1/8]` (`0 < 1/4`, annihilating
+     the true sector), and on `K = 4` `colludingSectors4 = ![truePerm4, truePerm4, wrongBijA4, wrongBijA4]`
+     it ties at `[1/3, 1/3, 1/3, 1/3]` (`2/3 = 2/3`);
    - **(c3)–(c4)** On `S³ ⊂ ℍ ≅ SU(2)` with `q_true = qBasis 1`, `q_wrong = qBasis 2`: the exact
      global continuous-time Lohe ODE curve `loheTwoTargetCurve` solves
-     `HasDerivAt q (loheRHS (q t) (-D)) t` for all `t : ℝ`. Pairing each ensemble with its own
-     uniform baseline:
-     - `K = 3` `blindSpotSectors3`: uniform `(1, 2)` yields velocity `-1/2 < 0`, energy rate `+1/2 > 0`,
-       limit `1/√5 < 1/√2`, reversed by grounded `(1, 2/3)` to velocity `+1/6 > 0`, energy rate
-       `-1/6 < 0`, limit `3/√13 > 1/√2`;
-     - `K = 4` `consensusSectors4`: uniform `(2, 2)` yields velocity `0`, energy rate `0`, limit
-       `1/√2`, broken by consensus `(2/3, 1/6)` to velocity `+1/4 > 0`, energy rate `-1/4 < 0`,
-       limit `4/√17 > 1/√2`. -/
+     `HasDerivAt q (loheRHS (q t) (-D)) t` for all `t : ℝ`. Building all four drives directly from
+     the precision definitions on matching ensemble pairs:
+     - `K = 3` `blindSpotSectors3`: uniform `singleSectorTau` `(1, 2)` yields velocity `-1/2 < 0`,
+       energy rate `+1/2 > 0`, limit `1/√5 < 1/√2`, reversed by grounded `unifiedSectorTau`
+       `(1, 2/3)` to velocity `+1/6 > 0`, energy rate `-1/6 < 0`, limit `3/√13 > 1/√2`;
+     - `K = 4` `consensusSectors4`: uniform `singleSectorTau` `(2, 2)` yields velocity `0`,
+       energy rate `0`, limit `1/√2`, broken by consensus `consensusSectorTau` `(2/3, 1/6)` to
+       velocity `+1/4 > 0`, energy rate `-1/4 < 0`, limit `4/√17 > 1/√2`. -/
 theorem majority_filter_inversion_and_bijective_equivariance_blind_spot :
     -- (a) Exact Majority-Filter Inversion Phase Transition (d434 M1)
     ((∀ p : ℝ,
@@ -1634,7 +1715,9 @@ theorem majority_filter_inversion_and_bijective_equivariance_blind_spot :
         sectorBijectivity f r ≤ 1 ∧
         singleSectorTau f r = sectorBijectivity f r ∧
         (singleSectorTau f r = 1 ↔ Function.Bijective f) ∧
-        (pooledSingleSectorTau f r = 1 ↔ Function.Bijective f)) ∧
+        (pooledSingleSectorTau f r = 1 ↔ Function.Bijective f) ∧
+        0 < pooledSingleSectorTau f r ∧
+        pooledSingleSectorTau f r ≤ 1) ∧
      (∀ {N n : ℕ} (obs : Fin N → Fin n × Fin n) (i j : Fin N),
         (obs i).1 = (obs j).1 → (obs i).2 ≠ (obs j).2 → obsDeterminism obs < 1) ∧
      (∀ {n : ℕ} (σ π : Equiv.Perm (Fin n)) (r : ℕ), 2 ≤ n → 2 ≤ r →
@@ -1712,16 +1795,24 @@ theorem majority_filter_inversion_and_bijective_equivariance_blind_spot :
         HasDerivAt (fun t => quatBondEnergy (q t) (qBasis 1)) (-((w_true - w_wrong) / 2)) 0 ∧
         Tendsto (fun t => inner ℝ (q t) (qBasis 1)) atTop
           (nhds (w_true / Real.sqrt (w_true ^ 2 + w_wrong ^ 2)))) ∧
-     (let q_blind := loheTwoTargetCurve (qBasis 1) (qBasis 2) 1 2
-      let D_blind := twoTargetDrive (qBasis 1) (qBasis 2) 1 2
+     (let q_blind := loheTwoTargetCurve (qBasis 1) (qBasis 2)
+        (singleSectorTau truePerm4 2)
+        (singleSectorTau wrongBijA4 2 + singleSectorTau wrongBijB4 2)
+      let D_blind := twoTargetDrive (qBasis 1) (qBasis 2)
+        (singleSectorTau truePerm4 2)
+        (singleSectorTau wrongBijA4 2 + singleSectorTau wrongBijB4 2)
       let q_ground := loheTwoTargetCurve (qBasis 1) (qBasis 2)
         (unifiedSectorTau truePerm4 2 2 0)
         (unifiedSectorTau wrongBijA4 2 2 1 + unifiedSectorTau wrongBijB4 2 2 1)
       let D_ground := twoTargetDrive (qBasis 1) (qBasis 2)
         (unifiedSectorTau truePerm4 2 2 0)
         (unifiedSectorTau wrongBijA4 2 2 1 + unifiedSectorTau wrongBijB4 2 2 1)
-      let q_unif4 := loheTwoTargetCurve (qBasis 1) (qBasis 2) 2 2
-      let D_unif4 := twoTargetDrive (qBasis 1) (qBasis 2) 2 2
+      let q_unif4 := loheTwoTargetCurve (qBasis 1) (qBasis 2)
+        (singleSectorTau (consensusSectors4 0) 2 + singleSectorTau (consensusSectors4 1) 2)
+        (singleSectorTau (consensusSectors4 2) 2 + singleSectorTau (consensusSectors4 3) 2)
+      let D_unif4 := twoTargetDrive (qBasis 1) (qBasis 2)
+        (singleSectorTau (consensusSectors4 0) 2 + singleSectorTau (consensusSectors4 1) 2)
+        (singleSectorTau (consensusSectors4 2) 2 + singleSectorTau (consensusSectors4 3) 2)
       let q_cons := loheTwoTargetCurve (qBasis 1) (qBasis 2)
         (consensusSectorTau consensusSectors4 2 0 + consensusSectorTau consensusSectors4 2 1)
         (consensusSectorTau consensusSectors4 2 2 + consensusSectorTau consensusSectors4 2 3)
@@ -1836,7 +1927,7 @@ theorem majority_filter_inversion_and_bijective_equivariance_blind_spot :
     intro n π r hn hr
     have hc := singleSectorTau_char π hn hr
     have htau : singleSectorTau π r = 1 := hc.2.2.2.2.1.mpr π.bijective
-    have hpool : pooledSingleSectorTau π r = 1 := hc.2.2.2.2.2.mpr π.bijective
+    have hpool : pooledSingleSectorTau π r = 1 := hc.2.2.2.2.2.1.mpr π.bijective
     exact ⟨hc.1, by rw [← hc.2.2.2.1, htau], htau, hpool⟩
   have hAB_ne : wrongBijA4 ≠ wrongBijB4 := by
     intro h
@@ -1932,7 +2023,8 @@ theorem majority_filter_inversion_and_bijective_equivariance_blind_spot :
         sectorDeterminism f r = 1 ∧ 0 < sectorBijectivity f r ∧ sectorBijectivity f r ≤ 1 ∧
         singleSectorTau f r = sectorBijectivity f r ∧
         (singleSectorTau f r = 1 ↔ Function.Bijective f) ∧
-        (pooledSingleSectorTau f r = 1 ↔ Function.Bijective f)) ∧
+        (pooledSingleSectorTau f r = 1 ↔ Function.Bijective f) ∧
+        0 < pooledSingleSectorTau f r ∧ pooledSingleSectorTau f r ≤ 1) ∧
       (∀ {N n : ℕ} (obs : Fin N → Fin n × Fin n) (i j : Fin N),
         (obs i).1 = (obs j).1 → (obs i).2 ≠ (obs j).2 → obsDeterminism obs < 1) ∧
       (∀ {n : ℕ} (σ π : Equiv.Perm (Fin n)) (r : ℕ), 2 ≤ n → 2 ≤ r →
@@ -2050,7 +2142,7 @@ end EquivarianceBlindSpot
 
 /-! ============================================================================
     SECTION 2 — THEOREM 2: HOMEOSTATIC `h_bar` CASCADE TAIL VS. STORED-FLOOR-DAMPED
-    STABILITY & MEAN-BALANCED `loheRHS` COMPETITIVE-SETTLING INVARIANCE
+    STABILITY, MEAN-BALANCED `g1_eff` INVARIANCE & COMMON-MODE-BLIND `loheRHS` SETTLING
     ============================================================================ -/
 
 section HomeostaticTailStability
@@ -2061,8 +2153,9 @@ section HomeostaticTailStability
 `min hMax ((1 - alpha) * hBar + alpha * bg)`.
 Applies the upper ceiling post-EMA; matches `d434_body.py`'s pre-EMA `[h_bar_min, h_bar_max]`
 clamp identically whenever `h0 ≤ hMax` and `bg t ∈ [h_bar_min, hMax]` (note that streams with
-`bg t > hMax` saturate strictly faster here than under pre-EMA clamping, and lower-floor invariance
-is proved explicitly below for any lower-bounded stream `bg t ≥ hMin`). -/
+`bg t > hMax` saturate strictly faster here than under pre-EMA clamping; for `uncondBgHbarTraj`,
+the lower bound under `bg t ≥ bg_lo` is proved in Part `(a1)`, while lower-floor invariance
+`min h0 hMin ≤ traj t` for the cured trajectories is proved in Parts `(b1)` and `(b3)`). -/
 def uncondBgHbarStep (hBar alpha bg hMax : ℝ) : ℝ :=
   min hMax ((1 - alpha) * hBar + alpha * bg)
 
@@ -2137,6 +2230,13 @@ noncomputable def smoothDampedBgHbarStep (hBar alpha bg hCap : ℝ) : ℝ :=
   hBar + alpha * (hCap - hBar) * max 0 (bg - hBar) / ((hCap - hBar) + max 0 (bg - hBar))
     - alpha * max 0 (hBar - bg)
 
+/-- Exact globally continuous first derivative of `bg ↦ smoothDampedBgHbarStep hBar alpha bg hCap`
+(for `hBar < hCap`): equals `alpha` for all `bg ≤ hBar` and
+`alpha * (hCap - hBar)^2 / ((hCap - hBar) + (bg - hBar))^2` for all `bg > hBar`, matching at
+`bg = hBar` with value `alpha`. -/
+noncomputable def smoothDampedBgHbarDeriv (hBar alpha bg hCap : ℝ) : ℝ :=
+  alpha * (hCap - hBar) ^ 2 / ((hCap - hBar) + max 0 (bg - hBar)) ^ 2
+
 /-- Discrete trajectory of `smoothDampedBgHbarStep` driven by any background stream `bg : ℕ → ℝ`. -/
 noncomputable def smoothDampedBgHbarTraj (h0 alpha hCap : ℝ) (bg : ℕ → ℝ) : ℕ → ℝ
   | 0 => h0
@@ -2177,6 +2277,10 @@ noncomputable def balancedG2Eff (mu beta E_tot : ℝ) (M : ℕ) (h1 h2 : ℝ) : 
 /-- Uncompensated effective winning drive (`E_bg = 0`, `d434` sealed baseline). -/
 noncomputable def uncompG1Eff (mu beta : ℝ) (M : ℕ) (h1 h2 : ℝ) : ℝ :=
   effWinningDrive mu beta M h1 h2 0
+
+/-- Uncompensated effective rival drive (`E_bg = 0`, `d434` sealed baseline). -/
+noncomputable def uncompG2Eff (mu beta : ℝ) (M : ℕ) (h1 h2 : ℝ) : ℝ :=
+  effRivalDrive mu beta M h1 h2 0
 
 /-- Partition function `Z(τ) = p₀ exp(2 τ s₁) + (1 - p₀) exp(2 τ s₂)` for two-oscillator `S³`
 competition. -/
@@ -2435,6 +2539,91 @@ private lemma smoothDampedBgHbarTraj_ge_floor {h0 alpha hCap hMin : ℝ} {bg : �
         · exact mul_nonneg (mul_nonneg ha0 (le_of_lt hhead)) (by linarith)
         · linarith
       linarith
+
+private lemma smoothDampedBgHbarStep_C1 {hBar alpha hCap : ℝ} (h_lt : hBar < hCap) :
+    smoothDampedBgHbarDeriv hBar alpha hBar hCap = alpha ∧
+    Continuous (fun bg : ℝ => smoothDampedBgHbarDeriv hBar alpha bg hCap) ∧
+    (∀ bg : ℝ, HasDerivAt (fun x : ℝ => smoothDampedBgHbarStep hBar alpha x hCap)
+      (smoothDampedBgHbarDeriv hBar alpha bg hCap) bg) := by
+  have hH : 0 < hCap - hBar := by linarith
+  have hderiv_join : smoothDampedBgHbarDeriv hBar alpha hBar hCap = alpha := by
+    unfold smoothDampedBgHbarDeriv
+    rw [sub_self, max_self, add_zero]
+    exact mul_div_cancel_right₀ alpha (pow_ne_zero 2 hH.ne')
+  have hcont : Continuous (fun bg : ℝ => smoothDampedBgHbarDeriv hBar alpha bg hCap) := by
+    unfold smoothDampedBgHbarDeriv
+    have hden_cont : Continuous (fun bg : ℝ => ((hCap - hBar) + max 0 (bg - hBar)) ^ 2) :=
+      (continuous_const.add (continuous_const.max (continuous_id.sub continuous_const))).pow 2
+    have hden_ne : ∀ bg : ℝ, ((hCap - hBar) + max 0 (bg - hBar)) ^ 2 ≠ 0 := fun bg => by
+      have hm : 0 ≤ max 0 (bg - hBar) := le_max_left _ _
+      exact pow_ne_zero 2 (by linarith)
+    exact continuous_const.div hden_cont hden_ne
+  let gL : ℝ → ℝ := fun x => hBar - alpha * (hBar - x)
+  let gR : ℝ → ℝ := fun x => hBar + alpha * (hCap - hBar) * (x - hBar) / ((hCap - hBar) + (x - hBar))
+  have hf_le : ∀ {x : ℝ}, x ≤ hBar → smoothDampedBgHbarStep hBar alpha x hCap = gL x := fun {x} hx => by
+    unfold smoothDampedBgHbarStep
+    simp only [gL, max_eq_left (by linarith : x - hBar ≤ 0), max_eq_right (by linarith : 0 ≤ hBar - x),
+      mul_zero, zero_div, add_zero]
+  have hf_ge : ∀ {x : ℝ}, hBar ≤ x → smoothDampedBgHbarStep hBar alpha x hCap = gR x := fun {x} hx => by
+    unfold smoothDampedBgHbarStep
+    simp only [gR, max_eq_right (by linarith : 0 ≤ x - hBar), max_eq_left (by linarith : hBar - x ≤ 0),
+      mul_zero, sub_zero]
+  have hgL_deriv : ∀ x : ℝ, HasDerivAt gL alpha x := fun x => by
+    have hsub : HasDerivAt (fun y : ℝ => hBar - y) (-1) x := by
+      simpa using (hasDerivAt_id x).const_sub hBar
+    convert (hsub.const_mul alpha).const_sub hBar using 1
+    ring
+  have hgR_deriv : ∀ {x : ℝ}, hBar ≤ x →
+      HasDerivAt gR (alpha * (hCap - hBar) ^ 2 / ((hCap - hBar) + (x - hBar)) ^ 2) x := fun {x} hx => by
+    have hD_pos : 0 < (hCap - hBar) + (x - hBar) := by linarith
+    have hnum : HasDerivAt (fun y : ℝ => alpha * (hCap - hBar) * (y - hBar))
+        (alpha * (hCap - hBar)) x := by
+      simpa using ((hasDerivAt_id x).sub_const hBar).const_mul (alpha * (hCap - hBar))
+    have hden : HasDerivAt (fun y : ℝ => (hCap - hBar) + (y - hBar)) 1 x :=
+      ((hasDerivAt_id x).sub_const hBar).const_add (hCap - hBar)
+    have hdiv := hnum.div hden hD_pos.ne'
+    convert hdiv.const_add hBar using 1
+    field_simp [hD_pos.ne']
+    ring
+  have hderiv_all : ∀ bg : ℝ, HasDerivAt (fun x : ℝ => smoothDampedBgHbarStep hBar alpha x hCap)
+      (smoothDampedBgHbarDeriv hBar alpha bg hCap) bg := fun bg => by
+    rcases lt_trichotomy bg hBar with hlt | heq | hgt
+    · have heq' : (fun x : ℝ => smoothDampedBgHbarStep hBar alpha x hCap) =ᶠ[nhds bg] gL := by
+        filter_upwards [Iio_mem_nhds hlt] with y hy
+        exact hf_le (le_of_lt hy)
+      have hd : HasDerivAt (fun x : ℝ => smoothDampedBgHbarStep hBar alpha x hCap) alpha bg :=
+        (hgL_deriv bg).congr_of_eventuallyEq heq'
+      have hval : smoothDampedBgHbarDeriv hBar alpha bg hCap = alpha := by
+        unfold smoothDampedBgHbarDeriv
+        rw [max_eq_left (by linarith : bg - hBar ≤ 0), add_zero]
+        exact mul_div_cancel_right₀ alpha (pow_ne_zero 2 hH.ne')
+      rwa [hval]
+    · subst heq
+      have hL_w : HasDerivWithinAt (fun x : ℝ => smoothDampedBgHbarStep bg alpha x hCap)
+          alpha (Set.Iic bg) bg :=
+        (hgL_deriv bg).hasDerivWithinAt.congr (fun y hy => hf_le hy) (hf_le le_rfl)
+      have hR_at : HasDerivAt gR alpha bg := by
+        have hr := hgR_deriv (le_refl bg)
+        rwa [sub_self, add_zero, mul_div_cancel_right₀ alpha (pow_ne_zero 2 hH.ne')] at hr
+      have hR_w : HasDerivWithinAt (fun x : ℝ => smoothDampedBgHbarStep bg alpha x hCap)
+          alpha (Set.Ici bg) bg :=
+        hR_at.hasDerivWithinAt.congr (fun y hy => hf_ge hy) (hf_ge le_rfl)
+      have huniv : HasDerivWithinAt (fun x : ℝ => smoothDampedBgHbarStep bg alpha x hCap)
+          alpha Set.univ bg := by
+        rw [← Set.Iic_union_Ici]
+        exact hL_w.union hR_w
+      rw [hderiv_join]
+      exact hasDerivWithinAt_univ.mp huniv
+    · have heq : (fun x : ℝ => smoothDampedBgHbarStep hBar alpha x hCap) =ᶠ[nhds bg] gR := by
+        filter_upwards [Ioi_mem_nhds hgt] with y hy
+        exact hf_ge (le_of_lt hy)
+      have hd := (hgR_deriv (le_of_lt hgt)).congr_of_eventuallyEq heq
+      have hval : smoothDampedBgHbarDeriv hBar alpha bg hCap =
+          alpha * (hCap - hBar) ^ 2 / ((hCap - hBar) + (bg - hBar)) ^ 2 := by
+        unfold smoothDampedBgHbarDeriv
+        rw [max_eq_right (by linarith : 0 ≤ bg - hBar)]
+      rwa [hval]
+  exact ⟨hderiv_join, hcont, hderiv_all⟩
 
 private lemma smoothDampedBgHbarTraj_novel_ascent {h0 alpha hCap bg_novel : ℝ}
     (ha0 : 0 < alpha) (ha1 : alpha ≤ 1) (h0_bg : h0 < bg_novel) (hbg_cap : bg_novel < hCap) :
@@ -2838,9 +3027,9 @@ private lemma twoOscSettleTime_exact {s₁ s₂ ε : ℝ} (hgap : 0 < s₁ - s�
     nlinarith
   exact ⟨hτ_pos, hat_star, hmono⟩
 
-/-- **THEOREM 2 (HOMEOSTATIC `h_bar` CASCADE TAIL VS. STORED-FLOOR-DAMPED STABILITY &
-MEAN-BALANCED `loheRHS` COMPETITIVE-SETTLING INVARIANCE — ROOTED ONTO `Foundation.Rung0.loheRHS`
-& `MotherPrimitive.motherEnergy`).**
+/-- **THEOREM 2 (HOMEOSTATIC `h_bar` CASCADE TAIL VS. STORED-FLOOR-DAMPED STABILITY,
+MEAN-BALANCED `g1_eff` INVARIANCE & COMMON-MODE-BLIND `loheRHS` SETTLING — ROOTED ONTO
+`Foundation.Rung0.loheRHS` & `MotherPrimitive.motherEnergy`).**
 Formalizes the exact mathematical laws underlying Stage S3 `d434 M2` Gate #30, its Stage S4
 stored-floor-damped cures, and Stage S3 `d434 m2` / `D6.1`:
 1. **(a) Exact `UnconditionalBgHbar` Hub Re-Recruitment Cascade & Tight-Capacity Pigeonhole
@@ -2856,7 +3045,8 @@ stored-floor-damped cures, and Stage S3 `d434 m2` / `D6.1`:
      `f : Fin nRare → Fin (freeSlotsAfterHubs (nHub + nRare) nHub kDup)` when `0 < kDup, 0 < nRare`,
      and explicit seed `43428` instantiation (`64 = 16 + 48`, `kDup = 7` → `23` hub slots → `41`
      free slots → exact `7` starved rares vs `0` at `kDup = 0`).
-2. **(b) Stored-Floor-Damped `h_bar` Stability Law (Hard-Capped & `C¹`-Smooth Barrier Stage `S4` Cures):**
+2. **(b) Stored-Floor-Damped `h_bar` Stability Law (Hard-Capped & Kernel-Verified `C¹`-Smooth
+   Barrier Stage `S4` Cures):**
    - For hard-capped `dampedSafeBgHbarTraj` (`hCap = min hMax (hFloor - deltaSafe)`): unconditional
      upper safety `hBar t ≤ hCap`, unconditional lower-floor invariance `min h0 hMin ≤ hBar t` for
      every `hMin`-lower-bounded stream `bg`, strictly positive hub margin
@@ -2865,15 +3055,18 @@ stored-floor-damped cures, and Stage S3 `d434 m2` / `D6.1`:
      `tightRareStarved (nHub + nRare) nHub nRare (totalHubDupRecruits h_hubs traj T) = 0`, plus
      exact unconstrained novel-cue EMA ascent `bg_novel - (1 - alpha)^t * (bg_novel - h0)`,
      monotonicity, and `Tendsto` to `bg_novel`;
-   - For `C¹`-smooth (piecewise `C^∞`) headroom-damped `smoothDampedBgHbarTraj` (ZERO hard `min`
-     ceiling clamp): strict unconditional upper safety `hBar t < hCap` for ALL streams `bg : ℕ → ℝ`,
-     unconditional lower-floor invariance `min h0 hMin ≤ hBar t` for every `hMin`-lower-bounded stream,
-     strict positive hub margin `> deltaSafe > 0` formally coupled to `hubDupRecruitStep = 0`,
-     `hubReRecruitCount = 0`, `totalHubDupRecruits = 0`, and
+   - For globally `C¹`-smooth (piecewise `C^∞`) headroom-damped `smoothDampedBgHbarTraj` (ZERO hard
+     `min` ceiling clamp): kernel-verified global `C¹` differentiability of
+     `bg ↦ smoothDampedBgHbarStep hBar alpha bg hCap` on all of `ℝ` for every `hBar < hCap`
+     (`HasDerivAt ... (smoothDampedBgHbarDeriv ... x) x`, `Continuous (smoothDampedBgHbarDeriv ...)`,
+     join value `alpha` at `bg = hBar`), strict unconditional upper safety `hBar t < hCap` for ALL
+     streams `bg : ℕ → ℝ`, unconditional lower-floor invariance `min h0 hMin ≤ hBar t` for every
+     `hMin`-lower-bounded stream, strict positive hub margin `> deltaSafe > 0` formally coupled to
+     `hubDupRecruitStep = 0`, `hubReRecruitCount = 0`, `totalHubDupRecruits = 0`, and
      `tightRareStarved (nHub + nRare) nHub nRare (totalHubDupRecruits h_hubs traj T) = 0`, strict
      monotone novel-cue ascent `hBar t < hBar (t + 1) < bg_novel < hCap`, exact geometric
      contraction `bg_novel - hBar t ≤ q^t * (bg_novel - h0)` (`0 ≤ q < 1`), and `Tendsto` to `bg_novel`.
-3. **(c) Exact Mean-Balanced `loheRHS` Competitive-Settling Invariance (`d434 m2` / `D6.1`):**
+3. **(c) Mean-Balanced `g1_eff` Invariance & Common-Mode-Blind `loheRHS` Settling (`d434 m2` / `D6.1`):**
    - Exact invariance `balancedG1Eff ... h1 h2' - balancedG1Eff ... h1 h2 = 0` (`Δg1_eff = 0`
      identically, realized by nonnegative `(2 + n_bg)`-register vector `balancedRegEnergy`) vs.
      exact uncompensated drift `uncompG1Eff ... h1 h2' - uncompG1Eff ... h1 h2 = -(beta / M) * (h2'^2 - h2^2)`
@@ -2886,9 +3079,12 @@ stored-floor-damped cures, and Stage S3 `d434 m2` / `D6.1`:
      velocity (`4 * Δ * p₁ * p₂`, exact `Δ` at `p₀ = 1/2, τ = 0`, and `‖loheRHS‖ = Δ * a₁ * a₂`)
      in the pure rival gap `Δ = h₁ - h₂ > 0`, exact `MotherPrimitive.motherEnergy` dissipation
      `-Δ^2 * p₁ * p₂ = -‖loheRHS‖^2 < 0`, strict settling-time monotonicity for `0 ≤ h2' < h2 < h1`
-     (explicitly including `d434 D6.1`'s `h2' = 0` zero-rival control), AND direct instantiation of
+     (explicitly including `d434 D6.1`'s `h2' = 0` zero-rival control), direct instantiation of
      `twoOscCompQuat` / `HasDerivAt ... (loheRHS ...)` / exact `1 - ε` settling on the mean-balanced
-     quadratic drives `(g1_h, g2_h)` and `(g1_e, g2_e)` at identically constant `g1_e = g1_h`. -/
+     quadratic drives `(g1_h, g2_h)` and `(g1_e, g2_e)` at constant `g1_e = g1_h`, AND exact
+     common-mode blindness of `S³` `loheRHS`: `uncompG1Eff - uncompG2Eff = g1_bal - g2_bal` and
+     `twoOscCompQuat (1/2) uncompG1Eff uncompG2Eff τ = q_bal τ` for all `τ : ℝ` (proving that
+     `d434 D6.1`'s `g1_eff`-drift confound cannot enter relative `loheRHS` competition on `S³`). -/
 theorem homeostatic_cascade_tail_vs_damped_hbar_stability :
     -- (a) Exact UnconditionalBgHbar Hub Re-Recruitment Cascade & Pigeonhole Starvation (d434 M2)
     ((∀ (h0 alpha hMax h_hub bg_lo : ℝ) (bg : ℕ → ℝ),
@@ -2955,6 +3151,11 @@ theorem homeostatic_cascade_tail_vs_damped_hbar_stability :
         let hCap := min hMax (hFloor - deltaSafe)
         h0 < hCap →
         let traj := smoothDampedBgHbarTraj h0 alpha hCap bg
+        (∀ hBar : ℝ, hBar < hCap →
+          smoothDampedBgHbarDeriv hBar alpha hBar hCap = alpha ∧
+          Continuous (fun x : ℝ => smoothDampedBgHbarDeriv hBar alpha x hCap) ∧
+          (∀ x : ℝ, HasDerivAt (fun y : ℝ => smoothDampedBgHbarStep hBar alpha y hCap)
+            (smoothDampedBgHbarDeriv hBar alpha x hCap) x)) ∧
         (∀ t : ℕ, traj t < hCap) ∧
         (∀ hMin : ℝ, (∀ t : ℕ, hMin ≤ bg t) → ∀ t : ℕ, min h0 hMin ≤ traj t) ∧
         (∀ (t : ℕ) (h_hub : ℝ), hFloor ≤ h_hub →
@@ -2977,7 +3178,7 @@ theorem homeostatic_cascade_tail_vs_damped_hbar_stability :
               q ^ t * (bg_novel - h0)) ∧
           Tendsto (smoothDampedBgHbarTraj h0 alpha hCap (fun _ => bg_novel))
             atTop (nhds bg_novel)))) ∧
-    -- (c) Exact Mean-Balanced loheRHS Competitive-Settling Invariance (d434 m2 / D6.1)
+    -- (c) Mean-Balanced g1_eff Invariance & Common-Mode-Blind loheRHS Settling (d434 m2 / D6.1)
     ((∀ (mu beta E_tot h1 h2 h2' : ℝ) (M : ℕ),
         balancedG1Eff mu beta E_tot M h1 h2 = mu + beta * (h1 ^ 2 - E_tot / (M : ℝ)) ∧
         balancedG1Eff mu beta E_tot M h1 h2' - balancedG1Eff mu beta E_tot M h1 h2 = 0 ∧
@@ -3045,7 +3246,15 @@ theorem homeostatic_cascade_tail_vs_damped_hbar_stability :
         (q_bal_h (twoOscSettleTime (g1_h - g2_h) ε)).re ^ 2 = 1 - ε ∧
         (q_bal_e (twoOscSettleTime (g1_e - g2_e) ε)).re ^ 2 = 1 - ε ∧
         0 < twoOscSettleTime (g1_e - g2_e) ε ∧
-        twoOscSettleTime (g1_e - g2_e) ε < twoOscSettleTime (g1_h - g2_h) ε)) := by
+        twoOscSettleTime (g1_e - g2_e) ε < twoOscSettleTime (g1_h - g2_h) ε ∧
+        -- Exact common-mode blindness of S³ loheRHS: balanced and uncompensated drives
+        -- have identical drive gaps and generate identical S³ competition trajectories
+        uncompG1Eff mu beta M h1 h2 - uncompG2Eff mu beta M h1 h2 = g1_h - g2_h ∧
+        (∀ τ : ℝ, twoOscCompQuat (1 / 2)
+          (uncompG1Eff mu beta M h1 h2) (uncompG2Eff mu beta M h1 h2) τ = q_bal_h τ) ∧
+        uncompG1Eff mu beta M h1 h2' - uncompG2Eff mu beta M h1 h2' = g1_e - g2_e ∧
+        (∀ τ : ℝ, twoOscCompQuat (1 / 2)
+          (uncompG1Eff mu beta M h1 h2') (uncompG2Eff mu beta M h1 h2') τ = q_bal_e τ))) := by
   -- Proof of Part (a)
   have hPartA1 : ∀ (h0 alpha hMax h_hub bg_lo : ℝ) (bg : ℕ → ℝ),
       0 < alpha → alpha ≤ 1 → h_hub < bg_lo → h_hub < hMax →
@@ -3181,6 +3390,11 @@ theorem homeostatic_cascade_tail_vs_damped_hbar_stability :
       let hCap := min hMax (hFloor - deltaSafe)
       h0 < hCap →
       let traj := smoothDampedBgHbarTraj h0 alpha hCap bg
+      (∀ hBar : ℝ, hBar < hCap →
+        smoothDampedBgHbarDeriv hBar alpha hBar hCap = alpha ∧
+        Continuous (fun x : ℝ => smoothDampedBgHbarDeriv hBar alpha x hCap) ∧
+        (∀ x : ℝ, HasDerivAt (fun y : ℝ => smoothDampedBgHbarStep hBar alpha y hCap)
+          (smoothDampedBgHbarDeriv hBar alpha x hCap) x)) ∧
       (∀ t : ℕ, traj t < hCap) ∧
       (∀ hMin : ℝ, (∀ t : ℕ, hMin ≤ bg t) → ∀ t : ℕ, min h0 hMin ≤ traj t) ∧
       (∀ (t : ℕ) (h_hub : ℝ), hFloor ≤ h_hub →
@@ -3219,7 +3433,8 @@ theorem homeostatic_cascade_tail_vs_damped_hbar_stability :
       have hpos : 0 < hubPhase1Margin h_hub (smoothDampedBgHbarTraj h0 alpha hCap bg t) :=
         lt_trans hδ hgt_d
       exact ⟨hgt_d, hpos, hubDupRecruitStep_eq_zero_of_nonneg (le_of_lt hpos)⟩
-    refine ⟨fun t => smoothDampedBgHbarTraj_lt_cap (le_of_lt ha0) ha1 h0_lt t,
+    refine ⟨fun _ hlt => smoothDampedBgHbarStep_C1 hlt,
+      fun t => smoothDampedBgHbarTraj_lt_cap (le_of_lt ha0) ha1 h0_lt t,
       fun hMin hbg t => smoothDampedBgHbarTraj_ge_floor (le_of_lt ha0) ha1 h0_lt hbg t,
       hmargin, fun nHub nRare T h_hubs hh => ?_, fun bg_novel h0b hbc => ?_⟩
     · have hcnt : ∀ t : ℕ, hubReRecruitCount h_hubs
@@ -3392,7 +3607,13 @@ theorem homeostatic_cascade_tail_vs_damped_hbar_stability :
       (q_bal_h (twoOscSettleTime (g1_h - g2_h) ε)).re ^ 2 = 1 - ε ∧
       (q_bal_e (twoOscSettleTime (g1_e - g2_e) ε)).re ^ 2 = 1 - ε ∧
       0 < twoOscSettleTime (g1_e - g2_e) ε ∧
-      twoOscSettleTime (g1_e - g2_e) ε < twoOscSettleTime (g1_h - g2_h) ε := by
+      twoOscSettleTime (g1_e - g2_e) ε < twoOscSettleTime (g1_h - g2_h) ε ∧
+      uncompG1Eff mu beta M h1 h2 - uncompG2Eff mu beta M h1 h2 = g1_h - g2_h ∧
+      (∀ τ : ℝ, twoOscCompQuat (1 / 2)
+        (uncompG1Eff mu beta M h1 h2) (uncompG2Eff mu beta M h1 h2) τ = q_bal_h τ) ∧
+      uncompG1Eff mu beta M h1 h2' - uncompG2Eff mu beta M h1 h2' = g1_e - g2_e ∧
+      (∀ τ : ℝ, twoOscCompQuat (1 / 2)
+        (uncompG1Eff mu beta M h1 h2') (uncompG2Eff mu beta M h1 h2') τ = q_bal_e τ) := by
     intro h1 h2 h2' mu beta E_tot ε M hbeta hh2' hh2'2 hh21 hε0 hε1
     dsimp only
     set g1_h := balancedG1Eff mu beta E_tot M h1 h2
@@ -3472,9 +3693,51 @@ theorem homeostatic_cascade_tail_vs_damped_hbar_stability :
     have htau_g_lt : twoOscSettleTime (g1_e - g2_e) ε < twoOscSettleTime (g1_h - g2_h) ε := by
       unfold twoOscSettleTime
       exact div_lt_div_of_pos_left hlog_pos (by linarith) (by linarith)
+    -- Exact common-mode blindness of S³ loheRHS: balanced vs uncompensated drives
+    have hunc_gap_h : uncompG1Eff mu beta M h1 h2 - uncompG2Eff mu beta M h1 h2 = g1_h - g2_h := by
+      simp only [g1_h, g2_h]
+      unfold uncompG1Eff uncompG2Eff balancedG1Eff balancedG2Eff effWinningDrive effRivalDrive
+        balancedBgEnergy
+      ring
+    have hunc_traj_h : ∀ τ : ℝ, twoOscCompQuat (1 / 2)
+        (uncompG1Eff mu beta M h1 h2) (uncompG2Eff mu beta M h1 h2) τ =
+        twoOscCompQuat (1 / 2) g1_h g2_h τ := fun τ => by
+      set c := -(beta * (balancedBgEnergy E_tot h1 h2 / (M : ℝ)))
+      have hg1_sh : g1_h = uncompG1Eff mu beta M h1 h2 + c := by
+        simp only [g1_h, c]
+        unfold balancedG1Eff uncompG1Eff effWinningDrive balancedBgEnergy
+        ring
+      have hg2_sh : g2_h = uncompG2Eff mu beta M h1 h2 + c := by
+        simp only [g2_h, c]
+        unfold balancedG2Eff uncompG2Eff effRivalDrive balancedBgEnergy
+        ring
+      rw [hg1_sh, hg2_sh]
+      exact ((twoOscCompQuat_properties (p₀ := 1 / 2) (by norm_num) (by norm_num)
+        (uncompG1Eff mu beta M h1 h2) (uncompG2Eff mu beta M h1 h2) c 0).1 τ).symm
+    have hunc_gap_e : uncompG1Eff mu beta M h1 h2' - uncompG2Eff mu beta M h1 h2' = g1_e - g2_e := by
+      simp only [g1_e, g2_e]
+      unfold uncompG1Eff uncompG2Eff balancedG1Eff balancedG2Eff effWinningDrive effRivalDrive
+        balancedBgEnergy
+      ring
+    have hunc_traj_e : ∀ τ : ℝ, twoOscCompQuat (1 / 2)
+        (uncompG1Eff mu beta M h1 h2') (uncompG2Eff mu beta M h1 h2') τ =
+        twoOscCompQuat (1 / 2) g1_e g2_e τ := fun τ => by
+      set c := -(beta * (balancedBgEnergy E_tot h1 h2' / (M : ℝ)))
+      have hg1_sh : g1_e = uncompG1Eff mu beta M h1 h2' + c := by
+        simp only [g1_e, c]
+        unfold balancedG1Eff uncompG1Eff effWinningDrive balancedBgEnergy
+        ring
+      have hg2_sh : g2_e = uncompG2Eff mu beta M h1 h2' + c := by
+        simp only [g2_e, c]
+        unfold balancedG2Eff uncompG2Eff effRivalDrive balancedBgEnergy
+        ring
+      rw [hg1_sh, hg2_sh]
+      exact ((twoOscCompQuat_properties (p₀ := 1 / 2) (by norm_num) (by norm_num)
+        (uncompG1Eff mu beta M h1 h2') (uncompG2Eff mu beta M h1 h2') c 0).1 τ).symm
     exact ⟨hg1_eq, hdh0, hde0, hs_h.2.1, hs_e.2.1, hs_e.1, htau_lt,
       hgd_h, hgd_e, hgd_h_pos, hgd_lt,
-      hbal_h_ode, hbal_e_ode, hbal_dh0, hbal_de0, hs_gh.2.1, hs_ge.2.1, hs_ge.1, htau_g_lt⟩
+      hbal_h_ode, hbal_e_ode, hbal_dh0, hbal_de0, hs_gh.2.1, hs_ge.2.1, hs_ge.1, htau_g_lt,
+      hunc_gap_h, hunc_traj_h, hunc_gap_e, hunc_traj_e⟩
   exact ⟨⟨hPartA1, hPartA2, hPartA3, hPartA4⟩, ⟨hPartB1, hPartB2, hPartB3⟩,
     ⟨hPartC1, hPartC2, hPartC3, hPartC4, hPartC5, hPartC6⟩⟩
 
@@ -3487,13 +3750,13 @@ end HomeostaticTailStability
 def node_majority_filter_inversion_and_bijective_equivariance_blind_spot : NodeMeta :=
   { decl := ``majority_filter_inversion_and_bijective_equivariance_blind_spot,
     rung := 0, kind := .proven, root := .rooted,
-    title := "MAJORITY-FILTER INVERSION PHASE TRANSITION, BIJECTIVE EQUIVARIANCE BLIND SPOT & GROUNDED / CONSENSUS LOHE ESCAPE (LOHERHS & MOTHERPRIMITIVE ROOTING) - proves: (a) exact odd-draw majority phase transition at p = 1/2 (maj3Prob p - p = p(1-p)(2p-1), maj5Prob p - maj3Prob p = 3p^2(1-p)^2(2p-1), general majOddProb(k+1) p - majOddProb k p = C(2k+1,k) p^(k+1)(1-p)^(k+1)(2p-1), antisymmetry, explicit repelling slope HasDerivAt maj3Prob (3/2) (1/2) with 3/2 > 1): systematic misconception bias p in (1/2, 1) strictly amplifies wrong majorities and erodes true retention (at p = 4/5: maj3Prob = 112/125 > 4/5, retention 1/5 -> 13/125; maj5Prob = 2944/3125, retention 181/3125) while minority noise p in (0, 1/2) is strictly suppressed; (b) exact pairwise single-sector equivariance precision characterization singleSectorTau f r = 1 iff Bijective f AND pooledSingleSectorTau f r = 1 iff Bijective f (matching both D*B and d434_body.py's pooled quartic), with obsDeterminism < 1 on any same-source conflict, proving every bijection pi in Perm(Fin n) (n >= 2) attains D = B = tau = pooledTau = 1 even as a complete derangement of sigma, instantiated on Fin 4 derangements truePerm4, wrongBijA4, wrongBijB4 whose uniform [1,1,1] superposition gives true share 1/3 < 2/3, outvotes truth at x = 0 (1 < 2, margin -1), and 3-way ties (1 = 1 = 1) on x = 1,2,3; and (c) separate matched-baseline escapes and honest consensus failure converses coupled into Foundation.Rung0.loheRHS and MotherPrimitive quatBondEnergy: on K = 3 blindSpotSectors3, anchor-residual unifiedSectorTau ([1, 1/3, 1/3]) reverses uniform Lohe drift from velocity -1/2 (energy rate +1/2, limit 1/sqrt(5) < 1/sqrt(2)) to +1/6 (energy rate -1/6, limit 3/sqrt(13) > 1/sqrt(2)), whereas verifier-free consensusSectorTau fails on K = 3 ([0, 1/8, 1/8], readout 0 < 1/4) and ties on colluding K = 4 ([1/3, 1/3, 1/3, 1/3], 2/3 = 2/3), while on non-colluding K = 4 consensusSectors4 it breaks the uniform 0-velocity tie (2 = 2, limit 1/sqrt(2)) into [1/3, 1/3, 1/12, 1/12] (velocity +1/4, energy rate -1/4, limit 4/sqrt(17) > 1/sqrt(2))",
+    title := "MAJORITY-FILTER INVERSION PHASE TRANSITION, BIJECTIVE EQUIVARIANCE BLIND SPOT & GROUNDED / CONSENSUS LOHE ESCAPE (LOHERHS & MOTHERPRIMITIVE ROOTING) - proves: (a) exact odd-draw majority phase transition at p = 1/2 (maj3Prob p - p = p(1-p)(2p-1), maj5Prob p - maj3Prob p = 3p^2(1-p)^2(2p-1), general majOddProb(k+1) p - majOddProb k p = C(2k+1,k) p^(k+1)(1-p)^(k+1)(2p-1), antisymmetry, explicit repelling slope HasDerivAt maj3Prob (3/2) (1/2) with 3/2 > 1): systematic misconception bias p in (1/2, 1) strictly amplifies wrong majorities and erodes true retention (at p = 4/5: maj3Prob = 112/125 > 4/5, retention 1/5 -> 13/125; maj5Prob = 2944/3125, retention 181/3125) while minority noise p in (0, 1/2) is strictly suppressed; (b) for all n >= 1 and r >= 2, exact pairwise single-sector equivariance precision characterization singleSectorTau f r = 1 iff Bijective f AND pooledSingleSectorTau f r = 1 iff Bijective f (with 0 < singleSectorTau, pooledSingleSectorTau <= 1, matching both D*B and d434_body.py's pooled quartic), plus obsDeterminism < 1 on any same-source conflict, proving every bijection pi in Perm(Fin n) (n >= 2, r >= 2) attains D = B = tau = pooledTau = 1 even as a complete derangement of sigma, instantiated on Fin 4 derangements truePerm4, wrongBijA4, wrongBijB4 whose uniform [1,1,1] superposition gives true share 1/3 < 2/3, outvotes truth at x = 0 (1 < 2, margin -1), and 3-way ties (1 = 1 = 1) on x = 1,2,3; and (c) separate matched-baseline escapes built directly from the sector precision definitions and honest consensus failure converses coupled into Foundation.Rung0.loheRHS and MotherPrimitive quatBondEnergy: on K = 3 blindSpotSectors3, anchor-residual unifiedSectorTau ([1, 1/3, 1/3]) reverses uniform singleSectorTau Lohe drift from velocity -1/2 (energy rate +1/2, limit 1/sqrt(5) < 1/sqrt(2)) to +1/6 (energy rate -1/6, limit 3/sqrt(13) > 1/sqrt(2)), whereas agreement-based consensusSectorTau fails on K = 3 ([0, 1/8, 1/8], readout 0 < 1/4) and ties on colluding K = 4 ([1/3, 1/3, 1/3, 1/3], 2/3 = 2/3), while on non-colluding K = 4 consensusSectors4 it breaks the uniform singleSectorTau 0-velocity tie (2 = 2, limit 1/sqrt(2)) into [1/3, 1/3, 1/12, 1/12] (velocity +1/4, energy rate -1/4, limit 4/sqrt(17) > 1/sqrt(2))",
     paper := "EquivarianceBlindSpotAndHomeostaticTailStability.lean; BridgeLohe.lean; MotherPrimitive.lean; ChiralStrategyAndGaugeComposition.lean; d434 Stage S3 M1" }
 
 def node_homeostatic_cascade_tail_vs_damped_hbar_stability : NodeMeta :=
   { decl := ``homeostatic_cascade_tail_vs_damped_hbar_stability,
     rung := 0, kind := .proven, root := .rooted,
-    title := "HOMEOSTATIC H_BAR CASCADE TAIL VS. STORED-FLOOR-DAMPED STABILITY & MEAN-BALANCED LOHERHS COMPETITIVE SETTLING (LOHERHS & MOTHERPRIMITIVE ROOTING) - proves: (a) under upper-capped UnconditionalBgHbar with persistent background stream bg >= bg_lo > h_hub (hMax > h_hub, 0 < alpha <= 1), hBar strictly exceeds h_hub, drives hubPhase1Margin < 0, and triggers hubDupRecruitStep = 1 permanently for all t >= explicit closed-form cascadeExceedStep, while tight-capacity M = nHub + nRare banks with kDup duplicate hub recruits leave nRare - kDup free slots, starve min(nRare, kDup) rares with combinatorial pigeonhole non-injectivity, and reproduce seed 43428 (64 = 16 + 48, kDup = 7 -> 23 hub slots -> 41 free -> 7 starved vs 0 at kDup = 0); (b) both hard-capped dampedSafeBgHbarTraj (cap = min(hMax, hFloor - deltaSafe)) and C^1-smooth (piecewise C^infty) headroom-damped smoothDampedBgHbarTraj preserve unconditional upper safety and unconditional lower-floor invariance min(h0, hMin) <= traj t for any hMin-lower-bounded stream, keep every stored hub h_hub >= hFloor at strictly positive Phase-1 margin >= deltaSafe > 0 (strictly > deltaSafe > 0 smoothly) formally coupled to hubDupRecruitStep = 0, hubReRecruitCount = 0, totalHubDupRecruits = 0, and tightRareStarved(..., totalHubDupRecruits) = 0, while preserving monotone novel-cue ascent and Tendsto convergence to any novel drive bg_novel < cap; and (c) mean-balanced background energy E_bg = E_tot - h1^2 - h2^2 (realized by nonnegative (2 + n_bg)-register vector) holds g1_eff identically invariant (Delta g1_eff = 0 vs uncompensated -(beta/M)(h2'^2 - h2^2) != 0), while on the exact global S^3 subset H two-oscillator competition ODE HasDerivAt (twoOscCompQuat p0 h1 h2) (loheRHS ... (-diagDriveQuat ...)) tau for arbitrary real h2 < h1 (including negative lateral-inhibition drives balancedG2Eff <= 0), common-mode shifts cancel identically in loheRHS, separation velocity scales linearly with pure rival gap Delta = h1 - h2 > 0, MotherPrimitive twoOscMotherEnergy dissipates at -Delta^2 p1 p2 = -||loheRHS||^2 < 0, and for all 0 <= h2' < h2 < h1 (including h2' = 0 zero-rival control) both linear and directly loheRHS-instantiated mean-balanced quadratic drives (g1_bal, g2_bal) at constant g1_bal achieve exact 1 - eps settling with strictly faster twoOscSettleTime under easier rivals",
+    title := "HOMEOSTATIC H_BAR CASCADE TAIL VS. STORED-FLOOR-DAMPED STABILITY, MEAN-BALANCED G1_EFF INVARIANCE & COMMON-MODE-BLIND LOHERHS SETTLING (LOHERHS & MOTHERPRIMITIVE ROOTING) - proves: (a) under upper-capped UnconditionalBgHbar with persistent background stream bg >= bg_lo > h_hub (hMax > h_hub, 0 < alpha <= 1), hBar strictly exceeds h_hub, drives hubPhase1Margin < 0, and triggers hubDupRecruitStep = 1 permanently for all t >= explicit closed-form cascadeExceedStep, while tight-capacity M = nHub + nRare banks with kDup duplicate hub recruits leave nRare - kDup free slots, starve min(nRare, kDup) rares with combinatorial pigeonhole non-injectivity, and reproduce seed 43428 (64 = 16 + 48, kDup = 7 -> 23 hub slots -> 41 free -> 7 starved vs 0 at kDup = 0); (b) both hard-capped dampedSafeBgHbarTraj (cap = min(hMax, hFloor - deltaSafe)) and headroom-damped smoothDampedBgHbarTraj, whose update map is kernel-verified globally C^1 in bg for every hBar < cap (HasDerivAt with Continuous smoothDampedBgHbarDeriv matching alpha at bg = hBar), preserve unconditional upper safety and unconditional lower-floor invariance min(h0, hMin) <= traj t for any hMin-lower-bounded stream, keep every stored hub h_hub >= hFloor at strictly positive Phase-1 margin >= deltaSafe > 0 (strictly > deltaSafe > 0 smoothly) formally coupled to hubDupRecruitStep = 0, hubReRecruitCount = 0, totalHubDupRecruits = 0, and tightRareStarved(..., totalHubDupRecruits) = 0, while preserving monotone novel-cue ascent and Tendsto convergence to any novel drive bg_novel < cap; and (c) mean-balanced background energy E_bg = E_tot - h1^2 - h2^2 (realized by nonnegative (2 + n_bg)-register vector) holds g1_eff identically invariant (Delta g1_eff = 0 vs uncompensated -(beta/M)(h2'^2 - h2^2) != 0), while on the exact global S^3 subset H two-oscillator competition ODE HasDerivAt (twoOscCompQuat p0 h1 h2) (loheRHS ... (-diagDriveQuat ...)) tau for arbitrary real h2 < h1 (including negative lateral-inhibition drives balancedG2Eff <= 0), common-mode shifts cancel identically in loheRHS, separation velocity scales linearly with pure rival gap Delta = h1 - h2 > 0, MotherPrimitive twoOscMotherEnergy dissipates at -Delta^2 p1 p2 = -||loheRHS||^2 < 0, and for all 0 <= h2' < h2 < h1 (including h2' = 0 zero-rival control) linear, mean-balanced quadratic (g1_bal, g2_bal), and uncompensated quadratic (uncompG1Eff, uncompG2Eff) drives achieve exact 1 - eps settling with strictly faster twoOscSettleTime under easier rivals and identical S^3 loheRHS trajectories between balanced and uncompensated drives (proving d434 D6.1's g1_eff-drift confound cannot affect relative S^3 loheRHS competition)",
     paper := "EquivarianceBlindSpotAndHomeostaticTailStability.lean; BridgeLohe.lean; MotherPrimitive.lean; TimeAsDepthAndAdaptiveSettling.lean; d434 Stage S3 M2 Gate #30 & m2 D6.1" }
 
 end Foundation.Rung0.EquivarianceBlindSpotAndHomeostaticTailStability
