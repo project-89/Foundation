@@ -1,28 +1,30 @@
 /-
 Rung 0 (substrate) — RESTING-RING WINNER-TAKE-ALL FIDELITY & INITIAL-RATIO UPSET ELIMINATION, AND
-LINEAR-OPERATOR / SCORE-LEVEL RIVAL CANCELLATION & COHERENCE-GATED HYBRID POOLING
+LINEAR-OPERATOR / SCORE-LEVEL RIVAL CANCELLATION & BINARY COHERENCE-GATED POOLING
 (Wave 19 formalization motivated by the Stage S4 `d435` discoveries `M1` and `M3`).
 
 UPSTREAM SPINE ROOTS VS. SUPPORTING SCAFFOLDS (honest inventory):
 - **Genuine upstream Spine-rooted objects reached directly by theorem types (`Tools/GenViews.lean`):**
-  - Theorem 1 (`resting_ring_wta_fidelity_and_rayleigh_upset_elimination`):
+  - Theorem 1 (`resting_ring_wta_fidelity_and_ratio_upset_elimination`):
     `Foundation.Rung0.loheRHS` (direct appearance in Part (a1): exact global continuous-time
-    `S³ ⊂ ℍ ≅ SU(2)` two-oscillator competition ODE
+    two-oscillator competition ODE on the positive abelian `S¹` quarter-circle slice
+    `{⟨a1, a2, 0, 0⟩} ⊂ S³ ⊂ ℍ`,
     `HasDerivAt (twoOscAmpQuat r1 r2 g1 g2) (loheRHS (twoOscAmpQuat r1 r2 g1 g2 τ) (-diagDriveQuat ![g1, g2, 0, 0] (twoOscAmpQuat r1 r2 g1 g2 τ))) τ`
-    starting from `(r1 / √(r1² + r2²), r2 / √(r1² + r2²))`, coupled directly to
-    `MotherPrimitive.motherEnergy` via `twoOscMotherEnergy`, combined with Part (b)'s
-    continuous resting-ring gap ODE `restingGapRadius` for arbitrary `0 < r_bg0` and `r_rest < r_win`,
-    and paired with the exact `r_rest = 0` projective `S³` scale-invariance non-erasure converse).
+    starting from `(r1 / √(r1² + r2²), r2 / √(r1² + r2²), 0, 0)`, paired with a flat-ambient
+    bilinear `MotherPrimitive.motherEnergy` representation via `twoOscMotherEnergy`, combined with
+    Part (b)'s continuous resting-ring gap ODE `restingGapRadius` for arbitrary `0 < r_bg0` and
+    `r_rest < r_win`, and paired with the exact `r_rest = 0` projective scale-invariance non-erasure
+    converse and composed upset persistence).
   - Theorem 2 (`cross_sector_covariance_rival_cancellation_and_hybrid_pooling`):
     `Foundation.Rung0.loheRHS` (direct appearance in Part (c2)–(c3): exact global continuous-time
-    **full 4-target** `S³ ⊂ ℍ ≅ SU(2)` Lohe ODE `HasDerivAt q (loheRHS (q t) (-D)) t` starting from
+    **full 4-target** `S³ ⊂ ℍ` Lohe ODE `HasDerivAt q (loheRHS (q t) (-D)) t` starting from
     the unbiased 4-target uniform superposition `unbiasedMidQuat4 = (1/2) • ∑ y, qBasis y` under the
     full 4-target quaternion drive `fourTargetDrive s = ∑ y, s y • qBasis y` built directly from
     `sectorScore3`, `sectorScoreByz6`, `pooledScore`, `equalWeights6`, `aggWeights6`, `powerWeights`,
-    and `softGateWeights`, coupled directly to `MotherPrimitive.motherEnergy` via `quatBondEnergy`
-    for BOTH global `t`-universal Lohe Lyapunov driving-energy dissipation
-    `d/dt quatBondEnergy (q t) D = -‖loheRHS (q t) (-D)‖² < 0` AND initial (`t = 0`) true-target
-    probe alignment energy `quatBondEnergy (q t) (qBasis 0)`).
+    and `binaryGateWeights`, paired with a flat-ambient bilinear `MotherPrimitive.motherEnergy`
+    representation via `quatBondEnergy` for BOTH global `t`-universal Lohe Lyapunov driving-energy
+    dissipation `d/dt quatBondEnergy (q t) D = -‖loheRHS (q t) (-D)‖² ≤ 0` AND initial (`t = 0`)
+    true-target probe alignment energy `quatBondEnergy (q t) (qBasis 0)`).
 - **Upstream `.mathematics` / `.rooted` geometric & structural scaffolds consumed:**
   `MotherPrimitive.motherEnergy` (flat-ambient bilinear `procrustesBondCoupling` polarization in
   `quatBondEnergy` and `twoOscMotherEnergy`), `BridgeLohe` (`loheRHS`, `loheRHS_eq_neg_tangentProj`),
@@ -31,60 +33,65 @@ UPSTREAM SPINE ROOTS VS. SUPPORTING SCAFFOLDS (honest inventory):
   and `TimeAsDepthAndAdaptiveSettling` (`diagDriveQuat`).
 
 WHAT THIS MODULE PROVES (2 kernel-checked `NodeMeta` theorems; both genuinely `.rooted` onto
-`Foundation.Rung0.loheRHS` and coupled directly to `MotherPrimitive.motherEnergy`; zero `sorry`,
-zero custom axioms, zero existential witness erasure):
+`Foundation.Rung0.loheRHS` with flat-ambient bilinear `MotherPrimitive.motherEnergy` representations;
+zero `sorry`, zero custom axioms, zero existential witness erasure):
 
 1. **Resting-Ring Winner-Take-All Fidelity, Sharp Finite-Horizon Upset Threshold & Exponential
    Prior-Winner Erasure vs. `r_rest = 0` Scale-Invariance Non-Erasure
-   (`resting_ring_wta_fidelity_and_rayleigh_upset_elimination`,
-   `.rooted` via `Foundation.Rung0.loheRHS` & `MotherPrimitive.motherEnergy`):**
-   - **(a) Exact Finite-Horizon Initial-Ratio Upset Equivalence in Continuous-Time `S³ ⊂ ℍ` `loheRHS`:**
-     - **(a1) Global ODE, `MotherPrimitive.motherEnergy` Dissipation & Exact Upset Equivalence:**
-       Defines `twoOscAmpQuat r1 r2 g1 g2 τ` starting at
+   (`resting_ring_wta_fidelity_and_ratio_upset_elimination`,
+   `.rooted` via `Foundation.Rung0.loheRHS`; deterministic, no Rayleigh probability measure):**
+   - **(a) Exact Finite-Horizon Initial-Ratio Upset Equivalence in Continuous-Time `S¹ ⊂ S³ ⊂ ℍ` `loheRHS`:**
+     - **(a1) Global ODE on Positive `S¹` Slice, Bilinear `motherEnergy` Dissipation & Exact Upset Equivalence:**
+       Defines `twoOscAmpQuat r1 r2 g1 g2 τ` on the abelian positive `S¹` quarter-circle slice
+       `{⟨a1, a2, 0, 0⟩} ⊂ S³ ⊂ ℍ` starting at
        `⟨r1 / √(r1² + r2²), r2 / √(r1² + r2²), 0, 0⟩` for arbitrary positive initial amplitudes
-       `r1 > 0, r2 > 0`, proving unit norm `‖q τ‖ = 1` for all `τ : ℝ`, exact upstream ODE
+       `r1 > 0, r2 > 0`, proving `(q τ).imJ = 0 ∧ (q τ).imK = 0`, unit norm `‖q τ‖ = 1` for all
+       `τ : ℝ`, exact upstream ODE
        `HasDerivAt q (loheRHS (q τ) (-diagDriveQuat ![g1, g2, 0, 0] (q τ))) τ`, exact speed
-       `‖loheRHS ...‖ = (g1 - g2) * a1(τ) * a2(τ)`, exact `MotherPrimitive.motherEnergy`
-       (`twoOscMotherEnergy`) dissipation rate
-       `-(g1 - g2)^2 * (q τ).re^2 * (q τ).imI^2 = -‖loheRHS ...‖^2 < 0` (`g2 < g1`), AND the
-       exact finite-horizon victory/upset equivalences for EVERY `T > 0`:
+       `‖loheRHS ...‖ = (g1 - g2) * a1(τ) * a2(τ)`, exact bilinear `twoOscMotherEnergy` dissipation
+       rate `-(g1 - g2)^2 * (q τ).re^2 * (q τ).imI^2 = -‖loheRHS ...‖^2 < 0` (`g2 < g1`), AND the
+       exact finite-horizon lead/upset equivalences for EVERY `T > 0`:
        `(q T).imI ^ 2 < (q T).re ^ 2 ↔ r2 / r1 < Real.exp ((g1 - g2) * T) ↔
          Real.log (r2 / r1) < (g1 - g2) * T ↔ (1 / T) * Real.log (r2 / r1) < g1 - g2`,
        and `(q T).re ^ 2 < (q T).imI ^ 2 ↔ Real.exp ((g1 - g2) * T) < r2 / r1`.
-     - **(a2) Tight Zero-Upset Resting-Ring Band Law, Boundary Sharpness Converse & Vanishing Limit:**
+     - **(a2) Tight Zero-Upset Resting-Ring Band Law, Boundary Tie/Sharpness Converse & Vanishing Limit:**
        Whenever `0 < δ < r_rest` (`η = δ / r_rest ∈ (0, 1)`) and both `r1, r2 ∈ [r_rest - δ, r_rest + δ]`,
        both ordered ratios satisfy `r2 / r1 ≤ (r_rest + δ) / (r_rest - δ) = (1 + η) / (1 - η)` and
        `r1 / r2 ≤ (r_rest + δ) / (r_rest - δ)`. Hence for EVERY drive gap
-       `g1 - g2 > ringUpsetThreshold η T := (1 / T) * Real.log ((1 + η) / (1 - η)) > 0`, EVERY
-       pair `(r1, r2)` in the ring strictly converges to the true winner at horizon `T` and stays
-       winning permanently for all `τ ≥ T` in both orders `(r1, r2)` and `(r2, r1)` (zero upsets!).
-       Conversely, `ringUpsetThreshold η T` is **strictly sharp** on `[r_rest - δ, r_rest + δ]`:
-       at the boundary pair `(r_rest - δ, r_rest + δ)`, an upset occurs at `T` if and only if
-       `g1 - g2 < ringUpsetThreshold η T`. Moreover, for every `T > 0`,
-       `Tendsto (fun η => ringUpsetThreshold η T) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)`.
-     - **(a3) Sharp Deterministic `r_rest = 0` Singularity Converse (Explicit Witness `upsetR1`, ZERO `∃`):**
+       `g1 - g2 > ringUpsetThreshold η T := (1 / T) * Real.log ((1 + η) / (1 - η)) > 0` (exact
+       infimum upset-free gap), EVERY pair `(r1, r2)` in the ring strictly leads with the true winner
+       at horizon `T` and keeps the lead permanently for all `τ ≥ T` in both orders `(r1, r2)` and
+       `(r2, r1)` (zero upsets!). Conversely, `ringUpsetThreshold η T` is **strictly sharp** on
+       `[r_rest - δ, r_rest + δ]`: at the boundary pair `(r_rest - δ, r_rest + δ)`, an upset occurs
+       at `T` if and only if `g1 - g2 < ringUpsetThreshold η T`, and an exact tie
+       `(q T).re ^ 2 = (q T).imI ^ 2` holds at `g1 = g2 + ringUpsetThreshold η T`. Moreover, for
+       every `T > 0`, `Tendsto (fun η => ringUpsetThreshold η T) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)`.
+     - **(a3) Explicit Unbounded-Ratio Upset Witness (`upsetR1`, ZERO `∃`):**
        Defines `upsetR1 r2 Δ T := r2 / (2 * Real.exp (Δ * T))` (`0 < upsetR1 < r2 / 2 < r2` for all
-       `r2 > 0, g2 < g1, T > 0`), proving that for ANY arbitrarily large drive gap `Δ = g1 - g2 > 0`
-       and ANY finite horizon `T > 0`, starting from `(upsetR1 r2 Δ T, r2)` yields exact
-       `(q T).re ^ 2 = 1 / 5 < 4 / 5 = (q T).imI ^ 2` — the inferior runner-up strictly wins at `T`.
+       `r2 > 0, g2 < g1, T > 0`, half of the exact tie amplitude `r2 * exp(-Δ * T)`), proving that
+       for ANY arbitrarily large drive gap `Δ = g1 - g2 > 0` and ANY finite horizon `T > 0`, starting
+       from `(upsetR1 r2 Δ T, r2)` yields exact `(q T).re ^ 2 = 1 / 5 < 4 / 5 = (q T).imI ^ 2` —
+       the inferior runner-up strictly leads at `T`.
      - **(a4) Concrete Rational Proxy Dispersion Instantiation (motivated by `d435` vs. `OldGap`):**
        Proves exact threshold separations for BOTH the `η = 1/5` ring (`(1 + 1/5)/(1 - 1/5) = 3/2`,
        strictly `> 6×` lower gap threshold than the `15`-to-`1` proxy ratio:
-       `6 * ringUpsetThreshold (1/5) T < (1 / T) * Real.log 15`) AND the rational proxy band
+       `6 * ringUpsetThreshold (1/5) T < (1 / T) * Real.log 15`) AND the concrete rational proxy band
        `r_rest = 1/40, δ = 1/100` (`η = 2/5`, ratio `7/3`, strictly `> 3×` lower threshold:
        `3 * ringUpsetThreshold (2/5) T < (1 / T) * Real.log 15`), and exhibits the separating drive
        `(g1, g2) = (1 / T, 0)` where EVERY pair in either resting ring wins at horizon `T` in both
-       orders while the `15`-to-`1` proxy pair `(r_rest / 15, r_rest)` strictly loses.
+       orders while for every `r_rest > 0` the `15`-to-`1` proxy pair `(r_rest / 15, r_rest)` strictly loses.
    - **(b) Exact Continuous Resting-Ring Gap ODE, General Two-Radius Prior-Winner Erasure &
-     `r_rest = 0` Projective `S³` Non-Erasure Converse:**
-     - **(b1) Global Radial Relaxation Law:**
+     `r_rest = 0` Projective Scale-Invariance Non-Erasure Converse:**
+     - **(b1) Global Radial Relaxation Law & Earliest-Entry Necessity of `gapClearTime`:**
        Defines `restingGapRadius r_rest lam r0 t := r_rest + (r0 - r_rest) * Real.exp (-lam * t)`
        for `r_rest > 0, lam > 0, r0 > 0`, proving `restingGapRadius ... 0 = r0`, exact linear ODE
        `HasDerivAt (restingGapRadius r_rest lam r0) (-lam * (restingGapRadius r_rest lam r0 t - r_rest)) t`,
        strict positivity and `[min r_rest r0, max r_rest r0]` invariance for all `t ≥ 0` (never hits
        the `r = 0` phase singularity), unique global fixed point `r_rest`, global convergence
-       `Tendsto ... atTop (nhds r_rest)`, and exact exponential residual decay
-       `|restingGapRadius r_rest lam r0 t - r_rest| = |r0 - r_rest| * Real.exp (-lam * t)`.
+       `Tendsto ... atTop (nhds r_rest)`, exact exponential residual decay
+       `|restingGapRadius r_rest lam r0 t - r_rest| = |r0 - r_rest| * Real.exp (-lam * t)`, AND
+       earliest-entry necessity: whenever `0 < δ < |r0 - r_rest|` and `t < gapClearTime r_rest lam r0 δ`,
+       `δ < |restingGapRadius r_rest lam r0 t - r_rest|` (outside the band strictly before `gapClearTime`).
      - **(b2) General Two-Radius Clearance Time `max (gapClearTime ... r_win) (gapClearTime ... r_bg0)`
        Coupled Into Part (a) `loheRHS`:**
        Defines `gapClearTime r_rest lam r0 δ := max 0 (Real.log (|r0 - r_rest| / δ) / lam)` (ZERO `∃`),
@@ -96,138 +103,160 @@ zero custom axioms, zero existential witness erasure):
        `restingGapRadius r_rest lam r_win t - r_rest = (r_win - r_rest) * Real.exp (-lam * t) > 0`,
        and for ALL gap durations `t ≥ max (gapClearTime r_rest lam r_win δ) (gapClearTime r_rest lam r_bg0 δ)`,
        BOTH post-gap radii reside permanently in `[r_rest - δ, r_rest + δ]`, guaranteeing upset-free
-       `S³ ⊂ ℍ` `loheRHS` victory for ALL `τ ≥ T` in BOTH orderings `(r_bg_post, r_win_post)` and
+       `S¹ ⊂ S³ ⊂ ℍ` `loheRHS` lead for ALL `τ ≥ T` in BOTH orderings `(r_bg_post, r_win_post)` and
        `(r_win_post, r_bg_post)` with zero threshold slack.
-     - **(b3) Sharp `r_rest = 0` Projective `S³` Scale-Invariance Non-Erasure Converse:**
+     - **(b3) Exact `r_rest = 0` Projective Scale-Invariance Non-Erasure Converse & Upset Persistence:**
        Proves positive radial scale invariance `twoOscAmpQuat (c * r1) (c * r2) g1 g2 τ = twoOscAmpQuat r1 r2 g1 g2 τ`
        for all `c > 0`, and consequently for `r_rest = 0` linear decay (`restingGapRadius 0 lam r t = r exp(-lam t)`),
        for ALL `r1 > 0, r2 > 0, lam, g1, g2, t, τ : ℝ`:
        `restingGapRadius 0 lam r2 t / restingGapRadius 0 lam r1 t = r2 / r1` and
-       `twoOscAmpQuat (restingGapRadius 0 lam r1 t) (restingGapRadius 0 lam r2 t) g1 g2 τ = twoOscAmpQuat r1 r2 g1 g2 τ` —
-       proving why `r_rest > 0` is structurally required to break `S³` projective scale invariance and
-       erase prior-winner ratio advantage.
+       `twoOscAmpQuat (restingGapRadius 0 lam r1 t) (restingGapRadius 0 lam r2 t) g1 g2 τ = twoOscAmpQuat r1 r2 g1 g2 τ`,
+       AND composes directly with Part `(a3)`'s witness `upsetR1` to show that at `r_rest = 0`, for
+       EVERY gap duration `t : ℝ`, the upset `(q T).re ^ 2 = 1 / 5, (q T).imI ^ 2 = 4 / 5` persists
+       unchanged — proving why `r_rest > 0` is structurally required to break projective scale invariance
+       and erase prior-winner ratio advantage.
 
-2. **Linear-Operator / Score-Level Cross-Sector Rival Cancellation, Parametric Over-Sharpening
-   Collapse, Binary Coherence-Gated Byzantine Exclusion & Full 4-Target `S³` `loheRHS` Flow
+2. **Linear-Operator / Score-Level Cross-Sector Rival Cancellation, Exact Concentration & Power-Sharpening
+   Turning Points, Binary Coherence-Gated Byzantine Exclusion & Full 4-Target `S³` `loheRHS` Flow
    (`cross_sector_covariance_rival_cancellation_and_hybrid_pooling`,
-   `.rooted` via `Foundation.Rung0.loheRHS` & `MotherPrimitive.motherEnergy`):**
-   - **(a) Exact Linear-Operator Readout Bridge & Decorrelated Rival Cancellation (`K = 3` Super-Majority Rescue):**
+   `.rooted` via `Foundation.Rung0.loheRHS`):**
+   - **(a) Definitional Outer-Product Readout Bridge & Decorrelated Rival Cancellation (`K = 3` Super-Majority Rescue):**
      - Proves exact linear-operator pooling reduction
        `((∑ k, w k • M k) *ᵥ x) y = pooledScore (fun k => (M k) *ᵥ x) w y` for arbitrary
-       `M : Fin K → Matrix (Fin 4) (Fin D) ℝ`, weights `w`, and query `x`, plus exact unit-query
-       (`dotProduct x x = 1`) rank-1 covariance-operator readout
-       `(∑ k, w k • sectorCovOp scores x k) *ᵥ x = pooledScore scores w`.
+       `M : Fin K → Matrix (Fin 4) (Fin n) ℝ`, weights `w`, and query `x` (definitional linearity of
+       `*ᵥ`), plus unit-query (`dotProduct x x = 1`) outer-product readout
+       `(∑ k, w k • sectorReadoutOp scores x k) *ᵥ x = pooledScore scores w`.
      - Proves for symmetric error `ε` on `sectorScore3 (constErr3 ε)` that equal pooling
        `equalWeights3 = ![1/3, 1/3, 1/3]` gives true score `1 - ε`, every rival `ε / 3`, and exact
        margin `1 - (4/3) * ε`, with sharp threshold `0 < topMargin4 ↔ ε < 3/4` (`0` at `3/4`,
        `< 0` for `ε > 3/4`), rescuing every super-majority error regime `ε ∈ (1/2, 3/4)` where all
        `3` individual donors strictly fail (`topMargin4 = 1 - 2 * ε < 0`); instantiated at `ε = 3/5`.
-   - **(b) Exact Unit-Sum Concentration Ceiling (Implicit & Solved), Parametric `powerWeights`
-     Over-Sharpening Collapse & Heterogeneous Noisy Donor Instantiation:**
+   - **(b) Exact Unit-Sum Concentration Ceiling, Parametric `powerWeights` Collapse & Exact Turning Points (`w0* = 15/19`, `p* = log₂(15/2) ≈ 2.907`):**
      - Proves for EVERY `ε, w : Fin 3 → ℝ`: `0 < topMargin4 (pooledScore (sectorScore3 ε) w) ↔
        ∀ k : Fin 3, w k * ε k < ∑ j, w j * (1 - ε j)`, and for unit-sum weights `∑ j, w j = 1` with
        `0 < ε k`, proves BOTH the implicit ceiling `(1 - ∑ j, w j * ε j) / ε k` AND its exact
        `w k`-isolated equivalence `(1 - ∑ j ∈ Finset.univ.erase k, w j * ε j) / (2 * ε k)`
        (`≤ w k → topMargin4 ≤ 0`, `< w k → topMargin4 < 0`).
-     - Proves the **parametric `powerWeights` simplex & asymptotic over-sharpening collapse law**:
+     - Proves the **parametric `Fin 3` `powerWeights` simplex & asymptotic over-sharpening collapse law**:
        for arbitrary `τ : Fin 3 → ℝ` with `0 ≤ τ 1, 0 ≤ τ 2, τ 1 < τ 0, τ 2 < τ 0`: for every `p : ℕ`,
        `0 < ∑ j, (τ j)^p` and `powerWeights τ p` is a valid probability simplex vector (`∀ j, 0 ≤ w j`
        and `∑ j, w j = 1`), `powerWeights τ p 0 → 1` (`powerWeights τ p 1, 2 → 0`), and for EVERY
        `ε : Fin 3 → ℝ` with `1 / 2 < ε 0`, `topMargin4 (pooledScore (sectorScore3 ε) (powerWeights τ p))`
-       converges as `p → ∞` to `1 - 2 * ε 0 < 0` (inevitably destroying cross-donor cancellation!).
-     - Instantiates on `heteroErr3 = ![11/20, 3/5, 13/20]` with explicit full simplex membership
-       (`(∀ j, 0 ≤ w j) ∧ ∑ w = 1`): all 3 donors fail (`-1/10, -1/5, -3/10`), `equalWeights3`
-       achieves `+11/60` (`2/5` vs `13/60`), while `aggWeights3 = ![9/10, 1/20, 1/20]` fails at
-       `-21/400` (`177/400` vs `99/200`) and `powerWeights cohTau3 4 = ![8/9, 1/18, 1/18]` fails
-       at `-17/360` (`53/120` vs `22/45`).
-   - **(c) Parametric Binary Coherence-Gated Byzantine Exclusion & Full 4-Target `S³ ⊂ ℍ` `loheRHS`
-     Flow + Global `MotherPrimitive.motherEnergy` Lyapunov Dissipation:**
-     - **(c1) Parametric Byzantine-Exclusion + Simplex Law & Concrete 6-Donor Instantiation:**
-       For arbitrary `ε : Fin 3 → ℝ`, `τ : Fin 6 → ℝ`, `τ_min : ℝ` with all coherent donors passing
-       (`∀ k : Fin 3, τ_min ≤ τ (k.castAdd 3)`) and all Byzantine donors rejected
+       converges as `p → ∞` to `1 - 2 * ε 0 < 0` (inevitably destroying cross-donor cancellation for
+       sufficiently large `p`).
+     - Instantiates on `heteroErr3 = ![11/20, 3/5, 13/20]` with explicit full simplex verification AND
+       discloses the **exact turning points**: for the symmetric concentration family
+       `![w0, (1 - w0)/2, (1 - w0)/2]` (`0 ≤ w0`), margin is positive **iff `w0 < 15 / 19`**
+       (`aggWeights3` at `w0 = 9/10 > 15/19` gives `-21/400`); on `cohTau3 = ![1, 1/2, 1/2]`, mild
+       sharpening **succeeds** at `p = 1` (`+11/80`) and `p = 2` (`+7/120`), then crosses the turning
+       point `p* = log₂(15/2) ≈ 2.907` and **fails** at `p = 3` (`-1/200`) and `p = 4` (`-17/360`,
+       weights `![8/9, 1/18, 1/18]`), while `equalWeights3` achieves `+11/60`.
+   - **(c) Parametric Binary Coherence-Gated Byzantine Exclusion, Universal Power-Weight Separation on `byzTau6Soft`, & Full 4-Target `S³ ⊂ ℍ` `loheRHS` Flow:**
+     - **(c1) Parametric Binary-Gate Rescue, Exact `τ_byz = 0` Caveat, & Universal All-`p` Separation on `byzTau6Soft`:**
+       For arbitrary `ε : Fin 3 → ℝ`, `τ : Fin 6 → ℝ`, `τ_min : ℝ` with coherent positions `0, 1, 2`
+       passing (`∀ k : Fin 3, τ_min ≤ τ (k.castAdd 3)`) and Byzantine positions `3, 4, 5` rejected
        (`∀ k : Fin 3, τ (Fin.natAdd 3 k) < τ_min`): proves exact positive denominator
-       `∑ j, softGateIndicator τ τ_min j = 3`, full simplex membership, exact weight recovery
-       `softGateWeights τ τ_min = hybridWeights6`, exact score reduction
-       `pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min) = pooledScore (sectorScore3 ε) equalWeights3`,
+       `∑ j, binaryGateIndicator τ τ_min j = 3`, full simplex membership, exact weight recovery
+       `binaryGateWeights τ τ_min = hybridWeights6`, exact score reduction
+       `pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min) = pooledScore (sectorScore3 ε) equalWeights3`,
        and universal rescue across every error profile in `(1/2, 3/4)^3` (as well as every `ε` with
-       `∀ k, ε k / 3 < 1 - (ε 0 + ε 1 + ε 2) / 3`). Instantiates on `sectorScoreByz6 heteroErr3` with
-       `byzTau6 = ![1, 1/2, 1/2, 0, 0, 0]` (`equalWeights6`: `-47/120`, `aggWeights6`: `-21/400`,
-       `powerWeights byzTau6 4`: `-17/360`, `softGateWeights byzTau6 (1/4) = hybridWeights6`: `+11/60`,
-       all with verified full simplex membership `∀ j, 0 ≤ w j ∧ ∑ w = 1`).
-     - **(c2) Universal Full 4-Target `S³ ⊂ ℍ` `loheRHS` Integral Curve & Global Lyapunov Dissipation:**
+       `∀ k, ε k / 3 < 1 - (ε 0 + ε 1 + ε 2) / 3`).
+       - On the `τ_byz = 0` profile `byzTau6 = ![1, 1/2, 1/2, 0, 0, 0]`, notes transparently that
+         `p ∈ {1, 2}` already zeros out `τ_byz = 0` and rescues `sectorScoreByz6 heteroErr3`
+         (`+11/80, +7/120`), whereas `equalWeights6` (`-47/120`), `aggWeights6` (`-21/400`), and
+         `powerWeights byzTau6 4` (`-17/360`) fail and `binaryGateWeights byzTau6 (1/4)` gives `+11/60`.
+       - On the nonzero sub-threshold Byzantine profile `byzTau6Soft = ![1, 1/2, 1/2, 1/5, 1/5, 1/5]`
+         (`0 < τ_byz = 1/5 < τ_min = 1/4`), proves the **genuine separation between gating and ALL
+         power exponents `p : ℕ`**: `binaryGateWeights byzTau6Soft (1/4) = hybridWeights6` still
+         achieves **`+11/60 > 0`**, whereas `powerWeights byzTau6Soft p` is a valid simplex vector for
+         every `p : ℕ`, yields `-1/8` at `p = 1` and `-13/648` at `p = 2`, and has **strictly negative
+         margin `topMargin4 < 0` for EVERY `p : ℕ`** (low `p ∈ {0, 1, 2}` leaks Byzantine mass; high
+         `p ≥ 3` over-concentrates on coherent donor `0` past `w0* = 15/19`!).
+     - **(c2) Universal Full 4-Target `S³ ⊂ ℍ` `loheRHS` Integral Curve, Global Lyapunov Dissipation & Equilibrium Converse:**
        For EVERY `s : Fin 4 → ℝ` with `0 < ∑ y : Fin 4, s y`: constructs `loheFourTargetCurve s`
        starting at `unbiasedMidQuat4 = (1/2) • ∑ y, qBasis y` under full 4-target drive
        `D = fourTargetDrive s = ∑ y, s y • qBasis y`, proving `0 < ‖D‖`, `∀ t, ‖q t‖ = 1`, exact
        `∀ t, HasDerivAt q (loheRHS (q t) (-D)) t`, **global `t`-universal Lohe Lyapunov driving-energy
-       dissipation** `∀ t, HasDerivAt (fun τ => quatBondEnergy (q τ) D) (-(‖loheRHS (q t) (-D)‖ ^ 2)) t`
-       (strictly `< 0` for all `t : ℝ` whenever any two entries `s i ≠ s j`), exact `t = 0` alignment
-       velocities `s y - (∑ j, s j) / 4` (for every `y : Fin 4`), explicit **initial (`t = 0`)
-       true-target probe energy rate** `-(s 0 - (∑ j, s j) / 4)`, initial velocity margin
+       dissipation** `∀ t, HasDerivAt (fun τ => quatBondEnergy (q τ) D) (-(‖loheRHS (q t) (-D)‖ ^ 2)) t`,
+       complete equilibrium dichotomy (strict `< 0` for all `t` whenever any `s i ≠ s j`, and converse
+       `q t = unbiasedMidQuat4 ∧ loheRHS (q t) (-D) = 0` for all `t` whenever `∀ i j, s i = s j`),
+       exact `t = 0` alignment velocities `s y - (∑ j, s j) / 4`, initial (`t = 0`) true-target probe
+       energy rate `-(s 0 - (∑ j, s j) / 4)`, initial velocity margin
        `HasDerivAt (fun τ => ⟪q τ, qBasis 0⟫ - ⟪q τ, qBasis y⟫) (s 0 - s y) 0`, and exact full
        4-target steady-state limits `Tendsto (fun t => ⟪q t, qBasis y⟫) atTop (nhds (s y / ‖D‖))`
        with `(∀ r : Fin 3, s r.succ / ‖D‖ < s 0 / ‖D‖) ↔ 0 < topMargin4 s`.
-     - **(c3) Five-Regime Full 4-Target `S³ ⊂ ℍ` `loheRHS` Instantiation (Zero Dropped Rivals):**
+     - **(c3) Five-Regime Full 4-Target `S³ ⊂ ℍ` `loheRHS` Instantiation (Rival-Relative Contrast):**
        Builds all 5 full 4-target trajectories directly from the score functions (`s_single`, `s_eq_byz`,
        `s_agg`, `s_pow4`, `s_hybrid`), proving for ALL FIVE global `loheRHS` ODE + strict global
-       Lyapunov driving-energy dissipation `-‖loheRHS (q t) (-D)‖² < 0` for all `t : ℝ`, AND contrasting:
-       - All 4 failing rules: strictly negative initial true-vs-rival-1 velocity margin
-         (`-1/10`, `-47/120`, `-21/400`, `-17/360 < 0`) and wrong-rival steady-state dominance
-         (`9/√202 < 11/√202`, `24/√5930 < 71/√5930`, `177/√70846 < 198/√70846`,
-          `159/√56570 < 176/√56570`);
-       - Binary-Gated Hybrid Pooling (`s_hybrid`): strictly positive initial true-target velocity
-         `+3/20 > 0` (initial true-target probe energy rate `-3/20 < 0`), strictly negative initial
-         velocities on ALL THREE rivals (`-1/15, -1/20, -1/30 < 0`), strictly positive initial
-         velocity margin against every rival (`≥ +11/60 > 0`), and exact full 4-target steady-state
-         alignment `24 / √1010 > 1 / 2` strictly dominating ALL THREE rivals
-         (`11/√1010, 12/√1010, 13/√1010 < 1/2 < 24/√1010`)!
+       Lyapunov driving-energy dissipation `-‖loheRHS (q t) (-D)‖² < 0` for all `t : ℝ`.
+       Note transparently that target-`0` initial velocity and target-`0` overlap `> 1/2` are **NOT**
+       discriminators (target-`0` initial velocity is larger in `s_single` `+1/5`, `s_agg` `+77/400`,
+       and `s_pow4` `+23/120` than in gated `+3/20`, and all three also end with target-`0` overlap
+       `> 1/2`). The **true proved discriminator is rival-relative** (measured against the initial
+       unbiased overlap `1/2 = ⟪unbiasedMidQuat4, qBasis y⟫`):
+       - In **all 4 failing regimes**, rival `1` strictly **rises** at `t = 0` (`+3/10`, `+41/120`,
+         `+49/200`, `+43/180 > 0`), the initial true-vs-rival-1 velocity margin is strictly negative
+         (`-1/10`, `-47/120`, `-21/400`, `-17/360 < 0`), and rival `1` finishes strictly **above `1/2`**
+         and strictly above target `0` (`9/√202 < 11/√202`, `1/2 < 11/√202`; `24/√5930 < 71/√5930`,
+         `1/2 < 71/√5930`; `177/√70846 < 198/√70846`, `1/2 < 198/√70846`; `159/√56570 < 176/√56570`,
+         `1/2 < 176/√56570`);
+       - In **Binary-Gated Pooling (`s_hybrid`)**, ALL THREE rivals strictly **fall** at `t = 0`
+         (`-1/15, -1/20, -1/30 < 0`), all three initial true-vs-rival velocity margins are strictly
+         positive (`+13/60, +1/5, +11/60 > 0`), and ALL THREE rivals finish strictly **below `1/2`**
+         while target `0` finishes strictly above `1/2` (`11/√1010, 12/√1010, 13/√1010 < 1/2 < 24/√1010`).
 
 SCOPE (honest; do not round up):
 - **External code boundary:** This module formalizes standalone mathematical laws motivated by the
   Stage S4 `d435` forensic discoveries (`M1` and `M3`). No formal equivalence between these Lean
   definitions and any Python script, simulator, or empirical trace is proved here. Concrete
-  rational constants (`r_rest = 1/40, δ = 1/100`, `η = 1/5`, `15`-to-`1`, `heteroErr3`, `byzTau6`)
-  are deterministic rational proxy parameters motivated by `d435` / `OldGap`.
+  rational constants (`r_rest = 1/40, δ = 1/100`, `η = 1/5`, `15`-to-`1`, `heteroErr3`, `byzTau6`,
+  `byzTau6Soft`) are deterministic rational proxy parameters motivated by `d435` / `OldGap`.
 - **Theorem 1 scope:**
-  - Part (a) analyzes deterministic continuous-time two-oscillator competition on `S³ ⊂ ℍ` governed
-    by `Foundation.Rung0.loheRHS` with constant diagonal drives `(g1, g2)` starting from arbitrary
-    positive radial amplitudes `(r1, r2)` projected to `S³`. Multi-oscillator (`n > 2`) competition
-    and explicit stochastic Rayleigh/Gaussian probability measures are outside Part (a); the
-    `r_rest = 0` vulnerability is formalized via the deterministic sharp converse witness `upsetR1`
-    showing that arbitrarily large `Δ > 0` is defeated at any finite horizon `T > 0` when `r1`
-    approaches `0⁺`.
-  - `twoOscMotherEnergy` uses the 2-site flat-ambient `MotherPrimitive.motherEnergy` with
-    `procrustesBondCoupling` + `embedRectToComplex` applied to identical sites `![q, q]` and the
-    reciprocal non-unitary real-diagonal coupling operator `procrustesConn (Matrix.diagonal ![g1, g2, 0, 0])`
-    (not a unitary gauge transport); its exact time derivative along `twoOscAmpQuat` is
+  - Part (a) analyzes deterministic continuous-time two-oscillator competition on the positive abelian
+    `S¹` quarter-circle slice `{⟨a1, a2, 0, 0⟩} ⊂ S³ ⊂ ℍ` governed by `Foundation.Rung0.loheRHS`
+    with constant diagonal drives `(g1, g2)` starting from arbitrary positive radial amplitudes
+    `(r1, r2)` projected to `S¹ ⊂ S³`. Multi-oscillator (`n > 2`) competition and explicit stochastic
+    Rayleigh/Gaussian probability measures are outside Part (a); Part (a3) exhibits an explicit
+    deterministic unbounded-ratio upset witness `upsetR1` (at half the tie amplitude `r2 exp(-Δ T)`),
+    and Part (b3) composes it with `r_rest = 0` linear decay to show exact upset persistence.
+  - `twoOscMotherEnergy` is a flat-ambient bilinear representation via the 2-site `MotherPrimitive.motherEnergy`
+    (`procrustesBondCoupling` + `embedRectToComplex` applied to identical sites `![q, q]` and the
+    non-unitary rank-2 real-diagonal coupling `procrustesConn (Matrix.diagonal ![g1, g2, 0, 0])`,
+    not a unitary `SU(2)` gauge transport); its exact time derivative along `twoOscAmpQuat` is
     `-‖loheRHS‖² < 0`.
   - Part (b) analyzes deterministic linear radial relaxation `dr/dt = -λ(r - r_rest)` as external
-    scalar amplitude dynamics separate from the unit-sphere `S³` `loheRHS` flow, coupling them
-    explicitly by passing post-gap radii into Part (a)'s `S³` `loheRHS` competition, and explicitly
-    proving in Part (b3) that `S³` projective scale invariance causes `r_rest = 0` linear decay to
-    achieve zero prior-winner erasure. Nonlinear Stuart–Landau radial coupling and additive gap noise
-    are outside Part (b).
+    scalar amplitude dynamics separate from the unit-sphere `loheRHS` flow, coupling them explicitly
+    by passing post-gap radii into Part (a)'s `loheRHS` competition, and explicitly proving in
+    Part (b3) that projective radial scale invariance causes `r_rest = 0` linear decay to achieve
+    zero prior-winner erasure. Nonlinear Stuart–Landau radial coupling and additive gap noise are
+    outside Part (b).
 - **Theorem 2 scope:**
-  - Linear-operator pooling and rank-1 unit-query covariance readout (`sectorCovOp`) reduce
-    identically to `pooledScore` (proved in Part (a1)); empirical sample-covariance estimation from
-    finite noisy traces is abstracted to exact linear-operator / `Fin 4` readout score pooling.
+  - Parts (a)–(c1) are finite-dimensional linear algebra and never touch `loheRHS`; Part (c2)–(c3)'s
+    steady-state limit `s y / ‖D‖` preserves the score order verbatim (`s y / ‖D‖ < s 0 / ‖D‖ ↔ s y < s 0`),
+    so the `S³` Lohe layer dynamically tracks and reads off the pooled score ranking rather than
+    altering it.
+  - Linear-operator pooling and unit-query outer-product readout (`sectorReadoutOp`, which is a rank-1
+    outer product `scores k ⊗ x`, not a symmetric PSD sample covariance) reduce definitionally via
+    linearity of `*ᵥ` to `pooledScore` (proved in Part (a)); empirical sample-covariance estimation
+    from finite noisy traces is abstracted to exact linear-operator / `Fin 4` readout score pooling.
   - Parts (a)–(b) analyze exact cross-donor wrong-rival decorrelation (`sectorScore3`, where each
     donor `k` puts all error mass `ε k` on its own distinct rival `k.succ`). Partially overlapping
     wrong-rival distributions across coherent donors reduce cancellation proportionally and are
     outside Parts (a)–(b).
-  - `softGateWeights` formalizes a discontinuous binary coherence pass gate (`1_{τ_k ≥ τ_min}`)
-    combined with uniform post-gate simplex averaging ("soft" referring to balanced post-gate
-    weights rather than aggressive `τ^p` sharpening; continuous sigmoid/ramp gates are outside
+  - `binaryGateWeights` formalizes a discontinuous binary coherence pass gate (`1_{τ_k ≥ τ_min}`)
+    combined with uniform post-gate simplex averaging (continuous sigmoid/ramp gates are outside
     Part (c)). Outside the passing-donor regime covered by Part (c1)'s positive-denominator theorem,
     Lean's `x / 0 = 0` convention yields the zero vector.
-  - Part (c) analyzes a `6`-donor mixed ensemble (`3` noisy decorrelated coherent donors + `3`
-    colluding Byzantine donors pushing rival `1` with error `1` and coherence `< τ_min`).
-    Coherence-spoofing adversaries that pass `τ_min ≤ τ_byz` are outside Part (c).
+  - Part (c) analyzes a `6`-donor mixed ensemble (`Fin 6`: positions `0, 1, 2` are noisy decorrelated
+    coherent donors; positions `3, 4, 5` are colluding Byzantine donors pushing rival `1` with error `1`
+    and coherence `< τ_min`). Coherence-spoofing adversaries with `τ_min ≤ τ_byz` are outside Part (c).
   - Part (c2)–(c3) analyze the exact full 4-target constant-drive `S³ ⊂ ℍ` `loheRHS` ODE starting
-    from `unbiasedMidQuat4 = (1/2) • ∑ y, qBasis y` with zero dropped rivals, explicitly
+    from `unbiasedMidQuat4 = (1/2) • ∑ y, qBasis y` with zero dropped rivals, paired with the
+    flat-ambient 4-dimensional one-column bilinear `MotherPrimitive.motherEnergy` representation
+    `quatBondEnergy (q t) p = -⟪q t, p⟫` (not the 2-dimensional `SU(2)` sector), explicitly
     distinguishing the global Lohe Lyapunov driving energy `quatBondEnergy (q t) D = -⟪q t, D⟫`
-    (which strictly dissipates as `-‖loheRHS (q t) (-D)‖² < 0` for all `t : ℝ` in all 5
-    non-equilibrium regimes, descending toward `D / ‖D‖`) from the initial (`t = 0`) true-target
-    alignment probe energy `quatBondEnergy (q t) (qBasis 0) = -⟪q t, qBasis 0⟫`.
+    (which dissipates as `-‖loheRHS (q t) (-D)‖² ≤ 0`, strictly `< 0` iff `s` is non-constant) from
+    the initial (`t = 0`) true-target alignment probe energy `quatBondEnergy (q t) (qBasis 0)`.
 -/
 import Mathlib
 import Foundation.Meta
@@ -361,20 +390,22 @@ noncomputable def twoOscAmp1 (r1 r2 g1 g2 τ : ℝ) : ℝ :=
 noncomputable def twoOscAmp2 (r1 r2 g1 g2 τ : ℝ) : ℝ :=
   r2 * Real.exp (τ * g2) / Real.sqrt (twoOscAmpPartition r1 r2 g1 g2 τ)
 
-/-- Exact global continuous-time `S³ ⊂ ℍ ≅ SU(2)` two-oscillator competition trajectory
-`⟨a1(τ), a2(τ), 0, 0⟩` starting at `(r1 / √(r1² + r2²), r2 / √(r1² + r2²), 0, 0)`. -/
+/-- Exact global continuous-time two-oscillator competition trajectory
+`⟨a1(τ), a2(τ), 0, 0⟩` on the positive abelian `S¹` quarter-circle slice of `S³ ⊂ ℍ`,
+starting at `(r1 / √(r1² + r2²), r2 / √(r1² + r2²), 0, 0)`. -/
 noncomputable def twoOscAmpQuat (r1 r2 g1 g2 τ : ℝ) : ℍ :=
   ⟨twoOscAmp1 r1 r2 g1 g2 τ, twoOscAmp2 r1 r2 g1 g2 τ, 0, 0⟩
 
-/-- Exact tight minimum drive gap `(1 / T) * log((1 + η) / (1 - η))` guaranteeing zero finite-horizon
-upsets at horizon `T > 0` across every initial pair `(r1, r2)` inside a radial resting ring of
-relative half-width `η = δ / r_rest ∈ (0, 1)`. -/
+/-- Exact infimum upset-free drive gap `(1 / T) * log((1 + η) / (1 - η))` at horizon `T > 0`
+across all initial pairs `(r1, r2)` inside a radial resting ring of relative half-width
+`η = δ / r_rest ∈ (0, 1)` (strict lead above threshold; exact boundary tie at threshold;
+boundary upset below threshold). -/
 noncomputable def ringUpsetThreshold (η T : ℝ) : ℝ :=
   (1 / T) * Real.log ((1 + η) / (1 - η))
 
-/-- Explicit deterministic `r_rest = 0` singularity upset witness `r1 = r2 / (2 * exp(Δ * T))`
-(`0 < r1 < r2 / 2`) causing the inferior runner-up (`g2 < g1`) to strictly beat the true winner at
-horizon `T` regardless of how large the drive gap `Δ = g1 - g2 > 0` is. -/
+/-- Explicit unbounded-ratio upset witness `r1 = r2 / (2 * exp(Δ * T))` (`0 < r1 < r2 / 2`, half
+of the exact tie amplitude `r2 * exp(-Δ * T)`) causing the inferior runner-up (`g2 < g1`) to
+strictly lead at horizon `T` regardless of how large the drive gap `Δ = g1 - g2 > 0` is. -/
 noncomputable def upsetR1 (r2 Δ T : ℝ) : ℝ :=
   r2 / (2 * Real.exp (Δ * T))
 
@@ -385,8 +416,9 @@ resting-ring relaxation ODE `dr/dt = -lam * (r - r_rest)`. -/
 noncomputable def restingGapRadius (r_rest lam r0 t : ℝ) : ℝ :=
   r_rest + (r0 - r_rest) * Real.exp (-lam * t)
 
-/-- Explicit closed-form gap clearance time `max 0 (log(|r0 - r_rest| / δ) / lam)` after which
-`restingGapRadius r_rest lam r0 t` enters and remains permanently inside `[r_rest - δ, r_rest + δ]`. -/
+/-- Explicit closed-form earliest-entry gap clearance time `max 0 (log(|r0 - r_rest| / δ) / lam)`:
+for `t ≥ gapClearTime`, `restingGapRadius r_rest lam r0 t` remains permanently inside
+`[r_rest - δ, r_rest + δ]`; when `δ < |r0 - r_rest|` and `t < gapClearTime`, it lies strictly outside. -/
 noncomputable def gapClearTime (r_rest lam r0 δ : ℝ) : ℝ :=
   max 0 (Real.log (|r0 - r_rest| / δ) / lam)
 
@@ -695,64 +727,71 @@ private lemma restingGapRadius_clears_band {r_rest lam r0 δ : ℝ}
 
 /-- **THEOREM 1 (RESTING-RING WINNER-TAKE-ALL FIDELITY, TIGHT FINITE-HORIZON UPSET THRESHOLD &
 EXPONENTIAL PRIOR-WINNER ERASURE VS. `r_rest = 0` SCALE-INVARIANCE NON-ERASURE — ROOTED ONTO
-`Foundation.Rung0.loheRHS` & `MotherPrimitive.motherEnergy`).**
-Formalizes the exact deterministic laws motivated by Stage S4 `d435 M1` (stochastic Rayleigh/Gaussian
-measures are outside scope; concrete rational constants are proxy parameters motivated by `d435` / `OldGap`):
-1. **(a) Exact Finite-Horizon Initial-Ratio Upset Equivalence in Continuous-Time `S³ ⊂ ℍ` `loheRHS`:**
+`Foundation.Rung0.loheRHS` WITH FLAT-AMBIENT BILINEAR `MotherPrimitive.motherEnergy` REPRESENTATION).**
+Formalizes the exact deterministic laws motivated by Stage S4 `d435 M1` (no stochastic Rayleigh/Gaussian
+probability measure is used; concrete rational constants are proxy parameters motivated by `d435` / `OldGap`):
+1. **(a) Exact Finite-Horizon Initial-Ratio Upset Equivalence on the Positive `S¹` Slice of `S³ ⊂ ℍ`:**
    - **(a1)** For ALL positive initial amplitudes `r1 > 0, r2 > 0`, ALL `g2 < g1`, and ALL finite
-     horizons `T > 0`: `twoOscAmpQuat r1 r2 g1 g2` starts at
-     `⟨r1 / √(r1² + r2²), r2 / √(r1² + r2²), 0, 0⟩`, stays on `‖q τ‖ = 1` for all `τ : ℝ`, solves
+     horizons `T > 0`: `twoOscAmpQuat r1 r2 g1 g2` lives on the positive abelian `S¹` quarter-circle
+     slice (`(q τ).imJ = 0 ∧ (q τ).imK = 0`, `‖q τ‖ = 1`), starts at
+     `⟨r1 / √(r1² + r2²), r2 / √(r1² + r2²), 0, 0⟩`, solves
      `HasDerivAt q (loheRHS (q τ) (-diagDriveQuat ![g1, g2, 0, 0] (q τ))) τ`, has speed
-     `‖loheRHS ...‖ = (g1 - g2) * a1(τ) * a2(τ)`, dissipates `MotherPrimitive.motherEnergy`
-     (`twoOscMotherEnergy`) at exact rate
+     `‖loheRHS ...‖ = (g1 - g2) * a1(τ) * a2(τ)`, dissipates the flat-ambient bilinear
+     `twoOscMotherEnergy` at exact rate
      `-(g1 - g2)^2 * (q τ).re^2 * (q τ).imI^2 = -‖loheRHS ...‖^2 < 0`, AND satisfies the exact
-     finite-horizon victory/upset equivalences:
+     finite-horizon lead/upset equivalences:
      `(q T).imI ^ 2 < (q T).re ^ 2 ↔ r2 / r1 < Real.exp ((g1 - g2) * T) ↔
        Real.log (r2 / r1) < (g1 - g2) * T ↔ (1 / T) * Real.log (r2 / r1) < g1 - g2`,
      and `(q T).re ^ 2 < (q T).imI ^ 2 ↔ Real.exp ((g1 - g2) * T) < r2 / r1`.
    - **(a2)** For ANY resting ring `[r_rest - δ, r_rest + δ]` (`0 < δ < r_rest`, `η = δ / r_rest ∈ (0, 1)`)
-     and ANY horizon `T > 0`: `0 < ringUpsetThreshold η T`, both `r2 / r1` and `r1 / r2` are bounded
-     by `(r_rest + δ) / (r_rest - δ) = (1 + η) / (1 - η)`, so for EVERY drive gap
-     `g1 - g2 > ringUpsetThreshold η T`, EVERY initial pair `(r1, r2)` in the ring strictly converges
-     to the true winner at horizon `T` and permanently for all `τ ≥ T` in both orders `(r1, r2)` and
-     `(r2, r1)` (zero upsets!). Conversely, `ringUpsetThreshold η T` is tight: at the ring boundary
-     `(r_rest - δ, r_rest + δ)`, `(q T).re ^ 2 < (q T).imI ^ 2 ↔ g1 - g2 < ringUpsetThreshold η T`.
+     and ANY horizon `T > 0`: `0 < ringUpsetThreshold η T` (exact infimum upset-free gap), both
+     `r2 / r1` and `r1 / r2` are bounded by `(r_rest + δ) / (r_rest - δ) = (1 + η) / (1 - η)`, so for
+     EVERY drive gap `g1 - g2 > ringUpsetThreshold η T`, EVERY initial pair `(r1, r2)` in the ring
+     strictly leads with the true winner at horizon `T` and keeps the lead permanently for all
+     `τ ≥ T` in both orders `(r1, r2)` and `(r2, r1)` (zero upsets!). Conversely,
+     `ringUpsetThreshold η T` is tight: at the ring boundary `(r_rest - δ, r_rest + δ)`,
+     `(q T).re ^ 2 < (q T).imI ^ 2 ↔ g1 - g2 < ringUpsetThreshold η T`, and an exact tie
+     `(q T).re ^ 2 = (q T).imI ^ 2` holds at `g1 = g2 + ringUpsetThreshold η T`.
      Moreover `Tendsto (fun η => ringUpsetThreshold η T) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)`.
-   - **(a3)** Sharp deterministic `r_rest = 0` singularity converse (explicit witness
-     `upsetR1 r2 (g1 - g2) T`, ZERO `∃`): for EVERY `r2 > 0`, ANY arbitrarily large drive gap
-     `g2 < g1`, and ANY finite horizon `T > 0`, `0 < upsetR1 < r2 / 2 < r2` and starting from
-     `(upsetR1, r2)` yields exact `(q T).re ^ 2 = 1 / 5 < 4 / 5 = (q T).imI ^ 2`.
+   - **(a3)** Explicit Unbounded-Ratio Upset Witness (`upsetR1 r2 (g1 - g2) T`, ZERO `∃`): for EVERY
+     `r2 > 0`, ANY arbitrarily large drive gap `g2 < g1`, and ANY finite horizon `T > 0`,
+     `0 < upsetR1 < r2 / 2 < r2` (half the exact tie amplitude `r2 * exp(-(g1 - g2) * T)`) and starting
+     from `(upsetR1, r2)` yields exact `(q T).re ^ 2 = 1 / 5 < 4 / 5 = (q T).imI ^ 2`.
    - **(a4)** Concrete rational proxy dispersion instantiation (motivated by `d435` vs. `OldGap`):
-     proves exact `> 6×` threshold separation for `η = 1/5` (ratio `3/2`,
-     `6 * ringUpsetThreshold (1/5) T < (1/T) * log 15`) AND exact `> 3×` separation for
+     for every `T > 0`, proves exact `> 6×` threshold separation for `η = 1/5` (ratio `3/2`,
+     `6 * ringUpsetThreshold (1/5) T < (1/T) * log 15`), exact `> 3×` separation for
      `r_rest = 1/40, δ = 1/100` (`η = 2/5`, ratio `7/3`,
-     `3 * ringUpsetThreshold (2/5) T < (1/T) * log 15`), with separating drive `(g1, g2) = (1/T, 0)`
-     where EVERY pair in either resting ring wins at horizon `T` in both orders while the `15`-to-`1`
-     proxy pair `(r_rest / 15, r_rest)` strictly loses.
+     `3 * ringUpsetThreshold (2/5) T < (1/T) * log 15`) with `(1/40, 1/100)` ring victory at
+     `(g1, g2) = (1/T, 0)` in both orders, AND for every `r_rest > 0` proves `η = 1/5` ring victory
+     in both orders while the `15`-to-`1` proxy pair `(r_rest / 15, r_rest)` strictly loses.
 2. **(b) Exact Continuous Resting-Ring Gap ODE, General Two-Radius Prior-Winner Erasure &
-   `r_rest = 0` Projective `S³` Non-Erasure Converse:**
+   `r_rest = 0` Projective Scale-Invariance Non-Erasure Converse:**
    - **(b1)** For ALL `r_rest > 0, lam > 0, r0 > 0`: `restingGapRadius r_rest lam r0` starts at `r0`,
      solves `HasDerivAt ... (-lam * (r(t) - r_rest)) t` for all `t : ℝ`, stays strictly positive and
      bracketed in `[min r_rest r0, max r_rest r0]` for all `t ≥ 0` (never hits `r = 0`), has unique
-     global fixed point `r_rest`, converges globally to `r_rest`, and obeys exact exponential decay
-     `|r(t) - r_rest| = |r0 - r_rest| * exp(-lam * t)`.
+     global fixed point `r_rest`, converges globally to `r_rest`, obeys exact exponential decay
+     `|r(t) - r_rest| = |r0 - r_rest| * exp(-lam * t)`, AND satisfies earliest-entry necessity:
+     whenever `0 < δ < |r0 - r_rest|` and `t < gapClearTime r_rest lam r0 δ`, `δ < |r(t) - r_rest|`.
    - **(b2)** For EVERY prior winner `r_win > r_rest`, EVERY arbitrary positive initial background
      radius `r_bg0 > 0` (retaining `r_bg0 = r_rest` as an explicit specialization), ring half-width
      `0 < δ < r_rest`, decay rate `lam > 0`, horizon `T > 0`, and tight drive gap
      `g1 - g2 > ringUpsetThreshold (δ / r_rest) T`: both post-gap radii enter and remain in
      `[r_rest - δ, r_rest + δ]` permanently for all
      `t ≥ max (gapClearTime r_rest lam r_win δ) (gapClearTime r_rest lam r_bg0 δ)`, plugging directly
-     into Part (a)'s `S³ ⊂ ℍ` `loheRHS` competition to guarantee strict true-winner victory for all
+     into Part (a)'s `S¹ ⊂ S³` `loheRHS` competition to guarantee strict true-winner lead for all
      `τ ≥ T` in BOTH orderings `(r_bg_post, r_win_post)` and `(r_win_post, r_bg_post)`.
-   - **(b3)** Exact `r_rest = 0` projective `S³` scale-invariance & non-erasure converse: for all
-     `c > 0`, `twoOscAmpQuat (c * r1) (c * r2) g1 g2 τ = twoOscAmpQuat r1 r2 g1 g2 τ`, and for all
-     `r1 > 0, r2 > 0, lam, g1, g2, t, τ : ℝ`, `restingGapRadius 0 lam r2 t / restingGapRadius 0 lam r1 t = r2 / r1`
-     and `twoOscAmpQuat (restingGapRadius 0 lam r1 t) (restingGapRadius 0 lam r2 t) g1 g2 τ = twoOscAmpQuat r1 r2 g1 g2 τ`. -/
-theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
-    -- (a) Exact Finite-Horizon Initial-Ratio Upset Equivalence in Continuous-Time S³ ⊂ ℍ loheRHS
+   - **(b3)** Exact `r_rest = 0` projective scale-invariance, non-erasure converse & composed upset
+     persistence: for all `c > 0`, `twoOscAmpQuat (c * r1) (c * r2) g1 g2 τ = twoOscAmpQuat r1 r2 g1 g2 τ`;
+     for all `r1 > 0, r2 > 0, lam, g1, g2, t, τ : ℝ`, `restingGapRadius 0 lam r2 t / restingGapRadius 0 lam r1 t = r2 / r1`
+     and `twoOscAmpQuat (restingGapRadius 0 lam r1 t) (restingGapRadius 0 lam r2 t) g1 g2 τ = twoOscAmpQuat r1 r2 g1 g2 τ`;
+     and composing with `(a3)`'s witness `upsetR1` yields exact `(q T).re ^ 2 = 1 / 5, (q T).imI ^ 2 = 4 / 5`
+     for every `r_rest = 0` gap duration `t : ℝ`. -/
+theorem resting_ring_wta_fidelity_and_ratio_upset_elimination :
+    -- (a) Exact Finite-Horizon Initial-Ratio Upset Equivalence on Positive S¹ ⊂ S³ ⊂ ℍ loheRHS
     ((∀ (r1 r2 g1 g2 T : ℝ), 0 < r1 → 0 < r2 → g2 < g1 → 0 < T →
         let q := twoOscAmpQuat r1 r2 g1 g2
         q 0 = ⟨r1 / Real.sqrt (r1 ^ 2 + r2 ^ 2), r2 / Real.sqrt (r1 ^ 2 + r2 ^ 2), 0, 0⟩ ∧
+        (∀ τ : ℝ, (q τ).imJ = 0 ∧ (q τ).imK = 0) ∧
         (∀ τ : ℝ, ‖q τ‖ = 1) ∧
         (∀ τ : ℝ, HasDerivAt q (loheRHS (q τ) (-diagDriveQuat ![g1, g2, 0, 0] (q τ))) τ) ∧
         (∀ τ : ℝ, ‖loheRHS (q τ) (-diagDriveQuat ![g1, g2, 0, 0] (q τ))‖ =
@@ -776,6 +815,9 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
           (twoOscAmpQuat (r_rest - δ) (r_rest + δ) g1 g2 T).re ^ 2 <
             (twoOscAmpQuat (r_rest - δ) (r_rest + δ) g1 g2 T).imI ^ 2 ↔
           g1 - g2 < ringUpsetThreshold η T) ∧
+        (∀ g2 : ℝ,
+          (twoOscAmpQuat (r_rest - δ) (r_rest + δ) (g2 + ringUpsetThreshold η T) g2 T).re ^ 2 =
+            (twoOscAmpQuat (r_rest - δ) (r_rest + δ) (g2 + ringUpsetThreshold η T) g2 T).imI ^ 2) ∧
         (∀ (r1 r2 g1 g2 : ℝ),
           r_rest - δ ≤ r1 → r1 ≤ r_rest + δ →
           r_rest - δ ≤ r2 → r2 ≤ r_rest + δ →
@@ -795,7 +837,7 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
         (q_u T).re ^ 2 = 1 / 5 ∧
         (q_u T).imI ^ 2 = 4 / 5 ∧
         (q_u T).re ^ 2 < (q_u T).imI ^ 2) ∧
-     (∀ (r_rest T : ℝ), 0 < r_rest → 0 < T →
+     (∀ (T : ℝ), 0 < T →
         (1 + (1 / 5 : ℝ)) / (1 - (1 / 5 : ℝ)) = 3 / 2 ∧
         ringUpsetThreshold (1 / 5) T = (1 / T) * Real.log (3 / 2) ∧
         6 * ringUpsetThreshold (1 / 5) T < (1 / T) * Real.log 15 ∧
@@ -807,21 +849,22 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
         ringUpsetThreshold (2 / 5) T < 1 / T ∧
         1 / T < (1 / T) * Real.log 15 ∧
         (∀ r1 r2 : ℝ,
-          r_rest - (1 / 5) * r_rest ≤ r1 → r1 ≤ r_rest + (1 / 5) * r_rest →
-          r_rest - (1 / 5) * r_rest ≤ r2 → r2 ≤ r_rest + (1 / 5) * r_rest →
-          (twoOscAmpQuat r1 r2 (1 / T) 0 T).imI ^ 2 <
-            (twoOscAmpQuat r1 r2 (1 / T) 0 T).re ^ 2 ∧
-          (twoOscAmpQuat r2 r1 (1 / T) 0 T).imI ^ 2 <
-            (twoOscAmpQuat r2 r1 (1 / T) 0 T).re ^ 2) ∧
-        (∀ r1 r2 : ℝ,
           (1 / 40 : ℝ) - (1 / 100 : ℝ) ≤ r1 → r1 ≤ (1 / 40 : ℝ) + (1 / 100 : ℝ) →
           (1 / 40 : ℝ) - (1 / 100 : ℝ) ≤ r2 → r2 ≤ (1 / 40 : ℝ) + (1 / 100 : ℝ) →
           (twoOscAmpQuat r1 r2 (1 / T) 0 T).imI ^ 2 <
             (twoOscAmpQuat r1 r2 (1 / T) 0 T).re ^ 2 ∧
           (twoOscAmpQuat r2 r1 (1 / T) 0 T).imI ^ 2 <
             (twoOscAmpQuat r2 r1 (1 / T) 0 T).re ^ 2) ∧
-        (twoOscAmpQuat (r_rest / 15) r_rest (1 / T) 0 T).re ^ 2 <
-          (twoOscAmpQuat (r_rest / 15) r_rest (1 / T) 0 T).imI ^ 2)) ∧
+        (∀ r_rest : ℝ, 0 < r_rest →
+          (∀ r1 r2 : ℝ,
+            r_rest - (1 / 5) * r_rest ≤ r1 → r1 ≤ r_rest + (1 / 5) * r_rest →
+            r_rest - (1 / 5) * r_rest ≤ r2 → r2 ≤ r_rest + (1 / 5) * r_rest →
+            (twoOscAmpQuat r1 r2 (1 / T) 0 T).imI ^ 2 <
+              (twoOscAmpQuat r1 r2 (1 / T) 0 T).re ^ 2 ∧
+            (twoOscAmpQuat r2 r1 (1 / T) 0 T).imI ^ 2 <
+              (twoOscAmpQuat r2 r1 (1 / T) 0 T).re ^ 2) ∧
+          (twoOscAmpQuat (r_rest / 15) r_rest (1 / T) 0 T).re ^ 2 <
+            (twoOscAmpQuat (r_rest / 15) r_rest (1 / T) 0 T).imI ^ 2))) ∧
     -- (b) Exact Continuous Resting-Ring Gap ODE, General Two-Radius Erasure & r_rest = 0 Converse
     ((∀ (r_rest lam r0 : ℝ), 0 < r_rest → 0 < lam → 0 < r0 →
         let r := restingGapRadius r_rest lam r0
@@ -830,7 +873,9 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
         (∀ t : ℝ, 0 ≤ t → min r_rest r0 ≤ r t ∧ r t ≤ max r_rest r0 ∧ 0 < r t) ∧
         ((∀ t : ℝ, r t = r0) ↔ r0 = r_rest) ∧
         Tendsto r atTop (nhds r_rest) ∧
-        (∀ t : ℝ, |r t - r_rest| = |r0 - r_rest| * Real.exp (-lam * t))) ∧
+        (∀ t : ℝ, |r t - r_rest| = |r0 - r_rest| * Real.exp (-lam * t)) ∧
+        (∀ δ : ℝ, 0 < δ → δ < |r0 - r_rest| → ∀ t : ℝ, t < gapClearTime r_rest lam r0 δ →
+          δ < |r t - r_rest|)) ∧
      (∀ (r_rest lam r_win r_bg0 δ T g1 g2 : ℝ),
         0 < lam → r_rest < r_win → 0 < r_bg0 → 0 < δ → δ < r_rest → 0 < T →
         ringUpsetThreshold (δ / r_rest) T < g1 - g2 →
@@ -863,11 +908,17 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
         0 < restingGapRadius 0 lam r2 t ∧
         restingGapRadius 0 lam r2 t / restingGapRadius 0 lam r1 t = r2 / r1 ∧
         twoOscAmpQuat (restingGapRadius 0 lam r1 t) (restingGapRadius 0 lam r2 t) g1 g2 τ =
-          twoOscAmpQuat r1 r2 g1 g2 τ))) := by
+          twoOscAmpQuat r1 r2 g1 g2 τ) ∧
+      (∀ (r2 lam g1 g2 T t : ℝ), 0 < r2 → g2 < g1 → 0 < T →
+        (twoOscAmpQuat (restingGapRadius 0 lam (upsetR1 r2 (g1 - g2) T) t)
+          (restingGapRadius 0 lam r2 t) g1 g2 T).re ^ 2 = 1 / 5 ∧
+        (twoOscAmpQuat (restingGapRadius 0 lam (upsetR1 r2 (g1 - g2) T) t)
+          (restingGapRadius 0 lam r2 t) g1 g2 T).imI ^ 2 = 4 / 5))) := by
   -- Proof of Part (a1)
   have hPartA1 : ∀ (r1 r2 g1 g2 T : ℝ), 0 < r1 → 0 < r2 → g2 < g1 → 0 < T →
       let q := twoOscAmpQuat r1 r2 g1 g2
       q 0 = ⟨r1 / Real.sqrt (r1 ^ 2 + r2 ^ 2), r2 / Real.sqrt (r1 ^ 2 + r2 ^ 2), 0, 0⟩ ∧
+      (∀ τ : ℝ, (q τ).imJ = 0 ∧ (q τ).imK = 0) ∧
       (∀ τ : ℝ, ‖q τ‖ = 1) ∧
       (∀ τ : ℝ, HasDerivAt q (loheRHS (q τ) (-diagDriveQuat ![g1, g2, 0, 0] (q τ))) τ) ∧
       (∀ τ : ℝ, ‖loheRHS (q τ) (-diagDriveQuat ![g1, g2, 0, 0] (q τ))‖ =
@@ -895,7 +946,7 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
       (Real.log_lt_iff_lt_exp (div_pos hr2 hr1)).symm
     have hT_iff : Real.log (r2 / r1) < (g1 - g2) * T ↔ (1 / T) * Real.log (r2 / r1) < g1 - g2 := by
       rw [one_div_mul_eq_div, div_lt_iff₀ hT]
-    refine ⟨h0, hnorm, hode, hrhs_pos, fun τ => ⟨henergy τ, ?_, ?_⟩,
+    refine ⟨h0, fun _ => ⟨rfl, rfl⟩, hnorm, hode, hrhs_pos, fun τ => ⟨henergy τ, ?_, ?_⟩,
       hwin, hwin.trans hlog_iff, hwin.trans (hlog_iff.trans hT_iff), hrev⟩
     · rw [hrhs_pos τ]
       simp only [twoOscAmpQuat]
@@ -920,6 +971,9 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
         (twoOscAmpQuat (r_rest - δ) (r_rest + δ) g1 g2 T).re ^ 2 <
           (twoOscAmpQuat (r_rest - δ) (r_rest + δ) g1 g2 T).imI ^ 2 ↔
         g1 - g2 < ringUpsetThreshold η T) ∧
+      (∀ g2 : ℝ,
+        (twoOscAmpQuat (r_rest - δ) (r_rest + δ) (g2 + ringUpsetThreshold η T) g2 T).re ^ 2 =
+          (twoOscAmpQuat (r_rest - δ) (r_rest + δ) (g2 + ringUpsetThreshold η T) g2 T).imI ^ 2) ∧
       (∀ (r1 r2 g1 g2 : ℝ),
         r_rest - δ ≤ r1 → r1 ≤ r_rest + δ →
         r_rest - δ ≤ r2 → r2 ≤ r_rest + δ →
@@ -954,7 +1008,25 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
       rw [← Real.lt_log_iff_exp_lt (by positivity : 0 < (1 + δ / r_rest) / (1 - δ / r_rest))]
       unfold ringUpsetThreshold
       rw [one_div_mul_eq_div, lt_div_iff₀ hT]
-    refine ⟨hη_pos, hη_lt1, hrat_eq, hth_pos, ringUpsetThreshold_tendsto_zero, hsharp, ?_⟩
+    have htie : ∀ g2 : ℝ,
+        (twoOscAmpQuat (r_rest - δ) (r_rest + δ) (g2 + ringUpsetThreshold (δ / r_rest) T) g2 T).re ^ 2 =
+          (twoOscAmpQuat (r_rest - δ) (r_rest + δ) (g2 + ringUpsetThreshold (δ / r_rest) T) g2 T).imI ^ 2 := by
+      intro g2
+      have harg : T * (g2 + ringUpsetThreshold (δ / r_rest) T) =
+          T * g2 + Real.log ((1 + δ / r_rest) / (1 - δ / r_rest)) := by
+        unfold ringUpsetThreshold
+        field_simp [hT.ne']
+      have hexp_eq : Real.exp (T * (g2 + ringUpsetThreshold (δ / r_rest) T)) =
+          Real.exp (T * g2) * ((r_rest + δ) / (r_rest - δ)) := by
+        rw [harg, Real.exp_add, Real.exp_log (by positivity : 0 < (1 + δ / r_rest) / (1 - δ / r_rest)),
+          ← hrat_eq]
+      have hnum_eq : (r_rest - δ) * Real.exp (T * (g2 + ringUpsetThreshold (δ / r_rest) T)) =
+          (r_rest + δ) * Real.exp (T * g2) := by
+        rw [hexp_eq]
+        field_simp [hsub_pos.ne']
+      simp only [twoOscAmpQuat, twoOscAmp1, twoOscAmp2]
+      rw [hnum_eq]
+    refine ⟨hη_pos, hη_lt1, hrat_eq, hth_pos, ringUpsetThreshold_tendsto_zero, hsharp, htie, ?_⟩
     intro r1 r2 g1 g2 hr1_lo hr1_hi hr2_lo hr2_hi
     have hr1_pos : 0 < r1 := lt_of_lt_of_le hsub_pos hr1_lo
     have hr2_pos : 0 < r2 := lt_of_lt_of_le hsub_pos hr2_lo
@@ -1043,7 +1115,7 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
       field_simp [hbase_pos.ne']
     exact ⟨hr1_pos, hr1_lt_half, hr1_lt, hrat, hre_sq, him_sq, by linarith⟩
   -- Proof of Part (a4)
-  have hPartA4 : ∀ (r_rest T : ℝ), 0 < r_rest → 0 < T →
+  have hPartA4 : ∀ (T : ℝ), 0 < T →
       (1 + (1 / 5 : ℝ)) / (1 - (1 / 5 : ℝ)) = 3 / 2 ∧
       ringUpsetThreshold (1 / 5) T = (1 / T) * Real.log (3 / 2) ∧
       6 * ringUpsetThreshold (1 / 5) T < (1 / T) * Real.log 15 ∧
@@ -1055,22 +1127,23 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
       ringUpsetThreshold (2 / 5) T < 1 / T ∧
       1 / T < (1 / T) * Real.log 15 ∧
       (∀ r1 r2 : ℝ,
-        r_rest - (1 / 5) * r_rest ≤ r1 → r1 ≤ r_rest + (1 / 5) * r_rest →
-        r_rest - (1 / 5) * r_rest ≤ r2 → r2 ≤ r_rest + (1 / 5) * r_rest →
-        (twoOscAmpQuat r1 r2 (1 / T) 0 T).imI ^ 2 <
-          (twoOscAmpQuat r1 r2 (1 / T) 0 T).re ^ 2 ∧
-        (twoOscAmpQuat r2 r1 (1 / T) 0 T).imI ^ 2 <
-          (twoOscAmpQuat r2 r1 (1 / T) 0 T).re ^ 2) ∧
-      (∀ r1 r2 : ℝ,
         (1 / 40 : ℝ) - (1 / 100 : ℝ) ≤ r1 → r1 ≤ (1 / 40 : ℝ) + (1 / 100 : ℝ) →
         (1 / 40 : ℝ) - (1 / 100 : ℝ) ≤ r2 → r2 ≤ (1 / 40 : ℝ) + (1 / 100 : ℝ) →
         (twoOscAmpQuat r1 r2 (1 / T) 0 T).imI ^ 2 <
           (twoOscAmpQuat r1 r2 (1 / T) 0 T).re ^ 2 ∧
         (twoOscAmpQuat r2 r1 (1 / T) 0 T).imI ^ 2 <
           (twoOscAmpQuat r2 r1 (1 / T) 0 T).re ^ 2) ∧
-      (twoOscAmpQuat (r_rest / 15) r_rest (1 / T) 0 T).re ^ 2 <
-        (twoOscAmpQuat (r_rest / 15) r_rest (1 / T) 0 T).imI ^ 2 := by
-    intro r_rest T hr_pos hT
+      (∀ r_rest : ℝ, 0 < r_rest →
+        (∀ r1 r2 : ℝ,
+          r_rest - (1 / 5) * r_rest ≤ r1 → r1 ≤ r_rest + (1 / 5) * r_rest →
+          r_rest - (1 / 5) * r_rest ≤ r2 → r2 ≤ r_rest + (1 / 5) * r_rest →
+          (twoOscAmpQuat r1 r2 (1 / T) 0 T).imI ^ 2 <
+            (twoOscAmpQuat r1 r2 (1 / T) 0 T).re ^ 2 ∧
+          (twoOscAmpQuat r2 r1 (1 / T) 0 T).imI ^ 2 <
+            (twoOscAmpQuat r2 r1 (1 / T) 0 T).re ^ 2) ∧
+        (twoOscAmpQuat (r_rest / 15) r_rest (1 / T) 0 T).re ^ 2 <
+          (twoOscAmpQuat (r_rest / 15) r_rest (1 / T) 0 T).imI ^ 2) := by
+    intro T hT
     have h15_eq : (1 + (1 / 5 : ℝ)) / (1 - (1 / 5 : ℝ)) = 3 / 2 := by norm_num
     have h25_eq : (1 + (2 / 5 : ℝ)) / (1 - (2 / 5 : ℝ)) = 7 / 3 := by norm_num
     have hth15 : ringUpsetThreshold (1 / 5) T = (1 / T) * Real.log (3 / 2) := by
@@ -1114,18 +1187,6 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
     have h1T_lt : 1 / T < (1 / T) * Real.log 15 := by
       calc 1 / T = (1 / T) * 1 := (mul_one _).symm
         _ < (1 / T) * Real.log 15 := mul_lt_mul_of_pos_left h1_lt_log15 hinvT
-    have hwin15 : ∀ r1 r2 : ℝ,
-        r_rest - (1 / 5) * r_rest ≤ r1 → r1 ≤ r_rest + (1 / 5) * r_rest →
-        r_rest - (1 / 5) * r_rest ≤ r2 → r2 ≤ r_rest + (1 / 5) * r_rest →
-        (twoOscAmpQuat r1 r2 (1 / T) 0 T).imI ^ 2 <
-          (twoOscAmpQuat r1 r2 (1 / T) 0 T).re ^ 2 ∧
-        (twoOscAmpQuat r2 r1 (1 / T) 0 T).imI ^ 2 <
-          (twoOscAmpQuat r2 r1 (1 / T) 0 T).re ^ 2 := by
-      intro r1 r2 h1l h1u h2l h2u
-      have hband := (hPartA2 r_rest ((1 / 5) * r_rest) T (by positivity) (by linarith) hT).2.2.2.2.2.2
-        r1 r2 (1 / T) 0 h1l h1u h2l h2u
-      have hη : (1 / 5) * r_rest / r_rest = 1 / 5 := by field_simp [hr_pos.ne']
-      exact (hband.2.2.2.2 (by rw [hη, sub_zero]; exact hth15_lt)).2 T le_rfl
     have hwin25 : ∀ r1 r2 : ℝ,
         (1 / 40 : ℝ) - (1 / 100 : ℝ) ≤ r1 → r1 ≤ (1 / 40 : ℝ) + (1 / 100 : ℝ) →
         (1 / 40 : ℝ) - (1 / 100 : ℝ) ≤ r2 → r2 ≤ (1 / 40 : ℝ) + (1 / 100 : ℝ) →
@@ -1134,19 +1195,33 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
         (twoOscAmpQuat r2 r1 (1 / T) 0 T).imI ^ 2 <
           (twoOscAmpQuat r2 r1 (1 / T) 0 T).re ^ 2 := by
       intro r1 r2 h1l h1u h2l h2u
-      have hband := (hPartA2 (1 / 40) (1 / 100) T (by norm_num) (by norm_num) hT).2.2.2.2.2.2
+      have hband := (hPartA2 (1 / 40) (1 / 100) T (by norm_num) (by norm_num) hT).2.2.2.2.2.2.2
         r1 r2 (1 / T) 0 h1l h1u h2l h2u
       have hη : (1 / 100 : ℝ) / (1 / 40 : ℝ) = 2 / 5 := by norm_num
       exact (hband.2.2.2.2 (by rw [hη, sub_zero]; exact hth25_lt)).2 T le_rfl
-    have hlose15 : (twoOscAmpQuat (r_rest / 15) r_rest (1 / T) 0 T).re ^ 2 <
-        (twoOscAmpQuat (r_rest / 15) r_rest (1 / T) 0 T).imI ^ 2 := by
-      rw [(twoOscAmpQuat_win_iff (by positivity) hr_pos (1 / T) 0 T).2]
-      have harg : (1 / T - 0) * T = 1 := by field_simp [hT.ne']; ring
-      have hrat : r_rest / (r_rest / 15) = 15 := by field_simp [hr_pos.ne']
-      rw [harg, hrat]
-      exact he_lt15
+    have hr_dep : ∀ r_rest : ℝ, 0 < r_rest →
+        (∀ r1 r2 : ℝ,
+          r_rest - (1 / 5) * r_rest ≤ r1 → r1 ≤ r_rest + (1 / 5) * r_rest →
+          r_rest - (1 / 5) * r_rest ≤ r2 → r2 ≤ r_rest + (1 / 5) * r_rest →
+          (twoOscAmpQuat r1 r2 (1 / T) 0 T).imI ^ 2 <
+            (twoOscAmpQuat r1 r2 (1 / T) 0 T).re ^ 2 ∧
+          (twoOscAmpQuat r2 r1 (1 / T) 0 T).imI ^ 2 <
+            (twoOscAmpQuat r2 r1 (1 / T) 0 T).re ^ 2) ∧
+        (twoOscAmpQuat (r_rest / 15) r_rest (1 / T) 0 T).re ^ 2 <
+          (twoOscAmpQuat (r_rest / 15) r_rest (1 / T) 0 T).imI ^ 2 := by
+      intro r_rest hr_pos
+      refine ⟨fun r1 r2 h1l h1u h2l h2u => ?_, ?_⟩
+      · have hband := (hPartA2 r_rest ((1 / 5) * r_rest) T (by positivity) (by linarith) hT).2.2.2.2.2.2.2
+          r1 r2 (1 / T) 0 h1l h1u h2l h2u
+        have hη : (1 / 5) * r_rest / r_rest = 1 / 5 := by field_simp [hr_pos.ne']
+        exact (hband.2.2.2.2 (by rw [hη, sub_zero]; exact hth15_lt)).2 T le_rfl
+      · rw [(twoOscAmpQuat_win_iff (by positivity) hr_pos (1 / T) 0 T).2]
+        have harg : (1 / T - 0) * T = 1 := by field_simp [hT.ne']; ring
+        have hrat : r_rest / (r_rest / 15) = 15 := by field_simp [hr_pos.ne']
+        rw [harg, hrat]
+        exact he_lt15
     exact ⟨h15_eq, hth15, hsep6, by norm_num, by norm_num, hth25, hsep3,
-      hth15_lt, hth25_lt, h1T_lt, hwin15, hwin25, hlose15⟩
+      hth15_lt, hth25_lt, h1T_lt, hwin25, hr_dep⟩
   -- Proof of Part (b1)
   have hPartB1 : ∀ (r_rest lam r0 : ℝ), 0 < r_rest → 0 < lam → 0 < r0 →
       let r := restingGapRadius r_rest lam r0
@@ -1155,7 +1230,9 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
       (∀ t : ℝ, 0 ≤ t → min r_rest r0 ≤ r t ∧ r t ≤ max r_rest r0 ∧ 0 < r t) ∧
       ((∀ t : ℝ, r t = r0) ↔ r0 = r_rest) ∧
       Tendsto r atTop (nhds r_rest) ∧
-      (∀ t : ℝ, |r t - r_rest| = |r0 - r_rest| * Real.exp (-lam * t)) := by
+      (∀ t : ℝ, |r t - r_rest| = |r0 - r_rest| * Real.exp (-lam * t)) ∧
+      (∀ δ : ℝ, 0 < δ → δ < |r0 - r_rest| → ∀ t : ℝ, t < gapClearTime r_rest lam r0 δ →
+        δ < |r t - r_rest|) := by
     intro r_rest lam r0 hr_pos hlam hr0
     dsimp only
     have h0 : restingGapRadius r_rest lam r0 0 = r0 := by
@@ -1219,7 +1296,29 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
       rw [show r_rest + (r0 - r_rest) * Real.exp (-lam * t) - r_rest =
           (r0 - r_rest) * Real.exp (-lam * t) by ring, abs_mul,
         abs_of_pos (Real.exp_pos _)]
-    exact ⟨h0, hode, hinv, hfix, htend, habs⟩
+    have hearliest : ∀ δ : ℝ, 0 < δ → δ < |r0 - r_rest| → ∀ t : ℝ,
+        t < gapClearTime r_rest lam r0 δ → δ < |restingGapRadius r_rest lam r0 t - r_rest| := by
+      intro δ hδ hδ_lt t ht
+      have hdiff_pos : 0 < |r0 - r_rest| := lt_trans hδ hδ_lt
+      have hrat_gt1 : 1 < |r0 - r_rest| / δ := (one_lt_div hδ).mpr hδ_lt
+      have hlog_pos : 0 < Real.log (|r0 - r_rest| / δ) := Real.log_pos hrat_gt1
+      have hdiv_pos : 0 < Real.log (|r0 - r_rest| / δ) / lam := div_pos hlog_pos hlam
+      have hgc : gapClearTime r_rest lam r0 δ = Real.log (|r0 - r_rest| / δ) / lam := by
+        unfold gapClearTime; exact max_eq_right (le_of_lt hdiv_pos)
+      rw [hgc] at ht
+      have hlt_log : lam * t < Real.log (|r0 - r_rest| / δ) := by
+        have h := (lt_div_iff₀ hlam).mp ht; linarith
+      have hexp_gt : δ / |r0 - r_rest| < Real.exp (-lam * t) := by
+        calc δ / |r0 - r_rest|
+            = (|r0 - r_rest| / δ)⁻¹ := (inv_div _ _).symm
+          _ = (Real.exp (Real.log (|r0 - r_rest| / δ)))⁻¹ := by
+              rw [Real.exp_log (div_pos hdiff_pos hδ)]
+          _ = Real.exp (-Real.log (|r0 - r_rest| / δ)) := (Real.exp_neg _).symm
+          _ < Real.exp (-lam * t) := Real.exp_lt_exp.mpr (by linarith)
+      rw [habs t]
+      calc δ = |r0 - r_rest| * (δ / |r0 - r_rest|) := (mul_div_cancel₀ δ hdiff_pos.ne').symm
+        _ < |r0 - r_rest| * Real.exp (-lam * t) := mul_lt_mul_of_pos_left hexp_gt hdiff_pos
+    exact ⟨h0, hode, hinv, hfix, htend, habs, hearliest⟩
   -- Proof of Part (b2)
   have hPartB2 : ∀ (r_rest lam r_win r_bg0 δ T g1 g2 : ℝ),
       0 < lam → r_rest < r_win → 0 < r_bg0 → 0 < δ → δ < r_rest → 0 < T →
@@ -1265,7 +1364,7 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
     refine ⟨ht0, hbg_pos, hbg_rest, hexcess, fun t ht => ?_⟩
     obtain ⟨hw_lo, hw_hi⟩ := restingGapRadius_clears_band hlam hδ (le_trans (le_max_left _ _) ht)
     obtain ⟨hb_lo, hb_hi⟩ := restingGapRadius_clears_band hlam hδ (le_trans (le_max_right _ _) ht)
-    have hband := (hPartA2 r_rest δ T hδ hδr hT).2.2.2.2.2.2
+    have hband := (hPartA2 r_rest δ T hδ hδr hT).2.2.2.2.2.2.2
     have hwin_both := (hband (restingGapRadius r_rest lam r_bg0 t)
       (restingGapRadius r_rest lam r_win t) g1 g2 hb_lo hb_hi hw_lo hw_hi).2.2.2.2 hgap
     exact ⟨hw_lo, hw_hi, hb_lo, hb_hi, fun τ hτ => (hwin_both.2 τ hτ).1,
@@ -1279,18 +1378,34 @@ theorem resting_ring_wta_fidelity_and_rayleigh_upset_elimination :
         0 < restingGapRadius 0 lam r2 t ∧
         restingGapRadius 0 lam r2 t / restingGapRadius 0 lam r1 t = r2 / r1 ∧
         twoOscAmpQuat (restingGapRadius 0 lam r1 t) (restingGapRadius 0 lam r2 t) g1 g2 τ =
-          twoOscAmpQuat r1 r2 g1 g2 τ) := by
-    refine ⟨fun c r1 r2 g1 g2 τ hc => twoOscAmpQuat_scale_invariance hc r1 r2 g1 g2 τ, ?_⟩
-    intro r1 r2 lam g1 g2 t τ hr1 hr2
-    have he : 0 < Real.exp (-lam * t) := Real.exp_pos _
-    have h1 : restingGapRadius 0 lam r1 t = Real.exp (-lam * t) * r1 := by
-      unfold restingGapRadius; ring
-    have h2 : restingGapRadius 0 lam r2 t = Real.exp (-lam * t) * r2 := by
-      unfold restingGapRadius; ring
-    refine ⟨by rw [h1]; exact mul_pos he hr1, by rw [h2]; exact mul_pos he hr2, ?_, ?_⟩
-    · rw [h1, h2, mul_div_mul_left _ _ he.ne']
-    · rw [h1, h2]
-      exact twoOscAmpQuat_scale_invariance he r1 r2 g1 g2 τ
+          twoOscAmpQuat r1 r2 g1 g2 τ) ∧
+      (∀ (r2 lam g1 g2 T t : ℝ), 0 < r2 → g2 < g1 → 0 < T →
+        (twoOscAmpQuat (restingGapRadius 0 lam (upsetR1 r2 (g1 - g2) T) t)
+          (restingGapRadius 0 lam r2 t) g1 g2 T).re ^ 2 = 1 / 5 ∧
+        (twoOscAmpQuat (restingGapRadius 0 lam (upsetR1 r2 (g1 - g2) T) t)
+          (restingGapRadius 0 lam r2 t) g1 g2 T).imI ^ 2 = 4 / 5) := by
+    have hnon_erase : ∀ (r1 r2 lam g1 g2 t τ : ℝ), 0 < r1 → 0 < r2 →
+        0 < restingGapRadius 0 lam r1 t ∧
+        0 < restingGapRadius 0 lam r2 t ∧
+        restingGapRadius 0 lam r2 t / restingGapRadius 0 lam r1 t = r2 / r1 ∧
+        twoOscAmpQuat (restingGapRadius 0 lam r1 t) (restingGapRadius 0 lam r2 t) g1 g2 τ =
+          twoOscAmpQuat r1 r2 g1 g2 τ := by
+      intro r1 r2 lam g1 g2 t τ hr1 hr2
+      have he : 0 < Real.exp (-lam * t) := Real.exp_pos _
+      have h1 : restingGapRadius 0 lam r1 t = Real.exp (-lam * t) * r1 := by
+        unfold restingGapRadius; ring
+      have h2 : restingGapRadius 0 lam r2 t = Real.exp (-lam * t) * r2 := by
+        unfold restingGapRadius; ring
+      refine ⟨by rw [h1]; exact mul_pos he hr1, by rw [h2]; exact mul_pos he hr2, ?_, ?_⟩
+      · rw [h1, h2, mul_div_mul_left _ _ he.ne']
+      · rw [h1, h2]
+        exact twoOscAmpQuat_scale_invariance he r1 r2 g1 g2 τ
+    refine ⟨fun c r1 r2 g1 g2 τ hc => twoOscAmpQuat_scale_invariance hc r1 r2 g1 g2 τ, hnon_erase, ?_⟩
+    intro r2 lam g1 g2 T t hr2 hg hT
+    have hA3 := hPartA3 r2 g1 g2 T hr2 hg hT
+    have heq := (hnon_erase (upsetR1 r2 (g1 - g2) T) r2 lam g1 g2 t T hA3.1 hr2).2.2.2
+    rw [heq]
+    exact ⟨hA3.2.2.2.2.1, hA3.2.2.2.2.2.1⟩
   exact ⟨⟨hPartA1, hPartA2, hPartA3, hPartA4⟩, ⟨hPartB1, hPartB2, hPartB3⟩⟩
 
 end RestingRingWTA
@@ -1324,10 +1439,12 @@ def sectorScoreByz6 (ε : Fin 3 → ℝ) (k : Fin 6) (y : Fin 4) : ℝ :=
 def pooledScore {K : ℕ} (scores : Fin K → Fin 4 → ℝ) (w : Fin K → ℝ) (y : Fin 4) : ℝ :=
   ∑ k : Fin K, w k * scores k y
 
-/-- Rank-1 linear covariance / readout operator `scores k ⊗ x : Matrix (Fin 4) (Fin D) ℝ`
-mapping a unit query vector `x` (`dotProduct x x = 1`) to donor `k`'s score vector `scores k`. -/
-def sectorCovOp {K D : ℕ} (scores : Fin K → Fin 4 → ℝ) (x : Fin D → ℝ) (k : Fin K) :
-    Matrix (Fin 4) (Fin D) ℝ :=
+/-- Rank-1 outer-product readout operator `scores k ⊗ x : Matrix (Fin 4) (Fin n) ℝ`
+mapping a unit query vector `x` (`dotProduct x x = 1`) to donor `k`'s score vector `scores k`
+(not a symmetric positive-semidefinite sample covariance matrix; its pooling bridge is definitional
+linearity of `Matrix.mulVec`). -/
+def sectorReadoutOp {K n : ℕ} (scores : Fin K → Fin 4 → ℝ) (x : Fin n → ℝ) (k : Fin K) :
+    Matrix (Fin 4) (Fin n) ℝ :=
   Matrix.vecMulVec (scores k) x
 
 /-- Maximum wrong-rival score over the three non-zero wrong targets `1, 2, 3 : Fin 4`. -/
@@ -1377,21 +1494,28 @@ noncomputable def cohTau3 : Fin 3 → ℝ :=
 noncomputable def byzTau6 : Fin 6 → ℝ :=
   ![1, 1 / 2, 1 / 2, 0, 0, 0]
 
-/-- Normalized `τ^p` power-sharpened weights `τ_k^p / ∑_j τ_j^p` (valid probability simplex vector
-whenever `∀ k, 0 ≤ τ k` and `0 < ∑ j, (τ j)^p`). -/
+/-- Nonzero sub-threshold Byzantine coherence vector `![1, 1/2, 1/2, 1/5, 1/5, 1/5]`
+(`0 < τ_byz = 1/5 < τ_min = 1/4`), separating binary gating (`+11/60`) from ALL `τ^p` power
+exponents `p : ℕ` (every `p : ℕ` yields strictly negative margin). -/
+noncomputable def byzTau6Soft : Fin 6 → ℝ :=
+  ![1, 1 / 2, 1 / 2, 1 / 5, 1 / 5, 1 / 5]
+
+/-- Normalized `τ^p` power-sharpened weights `τ_k^p / ∑_j τ_j^p` (proved in Theorem 2 to be a
+valid probability simplex vector parametrically for `Fin 3` when `0 ≤ τ 1, 0 ≤ τ 2, τ 1 < τ 0, τ 2 < τ 0`,
+for `byzTau6` at `p = 4`, and for `byzTau6Soft` for all `p : ℕ`). -/
 noncomputable def powerWeights {K : ℕ} (τ : Fin K → ℝ) (p : ℕ) : Fin K → ℝ :=
   fun k => (τ k) ^ p / ∑ j : Fin K, (τ j) ^ p
 
 /-- Discontinuous binary coherence pass-gate indicator `1` if `τ_min ≤ τ k`, else `0`. -/
-noncomputable def softGateIndicator {K : ℕ} (τ : Fin K → ℝ) (τ_min : ℝ) (k : Fin K) : ℝ :=
+noncomputable def binaryGateIndicator {K : ℕ} (τ : Fin K → ℝ) (τ_min : ℝ) (k : Fin K) : ℝ :=
   if τ_min ≤ τ k then 1 else 0
 
 /-- Binary coherence-gated balanced weights: zero out donors with `τ k < τ_min` via the hard
-threshold indicator `1_{τ_k ≥ τ_min}` and distribute uniform ("soft", unsharpened) simplex weight
-across surviving coherent donors (requires at least one passing donor for a positive denominator;
-by Lean's `/ 0 = 0`, all-rejected profiles return `0`). -/
-noncomputable def softGateWeights {K : ℕ} (τ : Fin K → ℝ) (τ_min : ℝ) : Fin K → ℝ :=
-  fun k => softGateIndicator τ τ_min k / ∑ j : Fin K, softGateIndicator τ τ_min j
+threshold indicator `1_{τ_k ≥ τ_min}` and distribute uniform simplex weight across surviving
+coherent donors (requires at least one passing donor for a positive denominator; by Lean's
+`/ 0 = 0`, all-rejected profiles return `0`). -/
+noncomputable def binaryGateWeights {K : ℕ} (τ : Fin K → ℝ) (τ_min : ℝ) : Fin K → ℝ :=
+  fun k => binaryGateIndicator τ τ_min k / ∑ j : Fin K, binaryGateIndicator τ τ_min j
 
 /-- Denominator `((1 + c₀)/2) exp(R t) + ((1 - c₀)/2) exp(-R t)` of the exact constant-drive
 `S³ ⊂ ℍ` Lohe integral curve. -/
@@ -1431,23 +1555,23 @@ private lemma fin_sum_univ_six {α : Type*} [AddCommMonoid α] (f : Fin 6 → α
   rw [Fin.sum_univ_succ, Fin.sum_univ_five]
   simp [add_assoc]
 
-private lemma linearOp_pooling_eq_pooledScore {K D : ℕ}
-    (M : Fin K → Matrix (Fin 4) (Fin D) ℝ) (w : Fin K → ℝ) (x : Fin D → ℝ) (y : Fin 4) :
+private lemma linearOp_pooling_eq_pooledScore {K n : ℕ}
+    (M : Fin K → Matrix (Fin 4) (Fin n) ℝ) (w : Fin K → ℝ) (x : Fin n → ℝ) (y : Fin 4) :
     ((∑ k : Fin K, w k • M k) *ᵥ x) y = pooledScore (fun k => (M k) *ᵥ x) w y := by
   simp only [Matrix.mulVec, dotProduct, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
     pooledScore, Finset.sum_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => by ring
 
-private lemma sectorCovOp_unit_readout {K D : ℕ} (scores : Fin K → Fin 4 → ℝ) (w : Fin K → ℝ)
-    {x : Fin D → ℝ} (hx : dotProduct x x = 1) :
-    (∀ k : Fin K, (sectorCovOp scores x k) *ᵥ x = scores k) ∧
-    ((∑ k : Fin K, w k • sectorCovOp scores x k) *ᵥ x) = pooledScore scores w := by
-  have hsingle : ∀ k : Fin K, (sectorCovOp scores x k) *ᵥ x = scores k := fun k => by
+private lemma sectorReadoutOp_unit_readout {K n : ℕ} (scores : Fin K → Fin 4 → ℝ) (w : Fin K → ℝ)
+    {x : Fin n → ℝ} (hx : dotProduct x x = 1) :
+    (∀ k : Fin K, (sectorReadoutOp scores x k) *ᵥ x = scores k) ∧
+    ((∑ k : Fin K, w k • sectorReadoutOp scores x k) *ᵥ x) = pooledScore scores w := by
+  have hsingle : ∀ k : Fin K, (sectorReadoutOp scores x k) *ᵥ x = scores k := fun k => by
     funext y
-    simp only [sectorCovOp, Matrix.mulVec, dotProduct, Matrix.vecMulVec_apply]
-    calc ∑ j : Fin D, scores k y * x j * x j
-        = scores k y * ∑ j : Fin D, x j * x j := by
+    simp only [sectorReadoutOp, Matrix.mulVec, dotProduct, Matrix.vecMulVec_apply]
+    calc ∑ j : Fin n, scores k y * x j * x j
+        = scores k y * ∑ j : Fin n, x j * x j := by
             rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => by ring
       _ = scores k y * dotProduct x x := rfl
       _ = scores k y := by rw [hx, mul_one]
@@ -1617,56 +1741,56 @@ private lemma powerWeights_parametric_collapse {τ : Fin 3 → ℝ}
     rwa [show 1 - ε 0 - ε 0 = 1 - 2 * ε 0 by ring] at hsub
   exact ⟨htm_lim, by linarith⟩
 
-private lemma softGateWeights_parametric_byzantine_rescue (ε : Fin 3 → ℝ) (τ : Fin 6 → ℝ) (τ_min : ℝ)
+private lemma binaryGateWeights_parametric_byzantine_rescue (ε : Fin 3 → ℝ) (τ : Fin 6 → ℝ) (τ_min : ℝ)
     (hcoh : ∀ k : Fin 3, τ_min ≤ τ (k.castAdd 3))
     (hbyz : ∀ k : Fin 3, τ (Fin.natAdd 3 k) < τ_min) :
-    (∑ j : Fin 6, softGateIndicator τ τ_min j) = 3 ∧
-    (∀ j : Fin 6, 0 ≤ softGateWeights τ τ_min j) ∧
-    (∑ j : Fin 6, softGateWeights τ τ_min j) = 1 ∧
-    softGateWeights τ τ_min = hybridWeights6 ∧
-    pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min) =
+    (∑ j : Fin 6, binaryGateIndicator τ τ_min j) = 3 ∧
+    (∀ j : Fin 6, 0 ≤ binaryGateWeights τ τ_min j) ∧
+    (∑ j : Fin 6, binaryGateWeights τ τ_min j) = 1 ∧
+    binaryGateWeights τ τ_min = hybridWeights6 ∧
+    pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min) =
       pooledScore (sectorScore3 ε) equalWeights3 ∧
     ((∀ k : Fin 3, ε k / 3 < 1 - (ε 0 + ε 1 + ε 2) / 3) →
-      0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min))) ∧
+      0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min))) ∧
     ((∀ k : Fin 3, 1 / 2 < ε k ∧ ε k < 3 / 4) →
       (∀ k : Fin 3, topMargin4 (sectorScore3 ε k) < 0) ∧
-      0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min))) := by
-  have hind0 : softGateIndicator τ τ_min 0 = 1 := by
-    unfold softGateIndicator; exact if_pos (hcoh 0)
-  have hind1 : softGateIndicator τ τ_min 1 = 1 := by
-    unfold softGateIndicator; exact if_pos (hcoh 1)
-  have hind2 : softGateIndicator τ τ_min 2 = 1 := by
-    unfold softGateIndicator; exact if_pos (hcoh 2)
-  have hind3 : softGateIndicator τ τ_min 3 = 0 := by
-    unfold softGateIndicator; exact if_neg (not_le.mpr (hbyz 0))
-  have hind4 : softGateIndicator τ τ_min 4 = 0 := by
-    unfold softGateIndicator; exact if_neg (not_le.mpr (hbyz 1))
-  have hind5 : softGateIndicator τ τ_min 5 = 0 := by
-    unfold softGateIndicator; exact if_neg (not_le.mpr (hbyz 2))
-  have hden : (∑ j : Fin 6, softGateIndicator τ τ_min j) = 3 := by
+      0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min))) := by
+  have hind0 : binaryGateIndicator τ τ_min 0 = 1 := by
+    unfold binaryGateIndicator; exact if_pos (hcoh 0)
+  have hind1 : binaryGateIndicator τ τ_min 1 = 1 := by
+    unfold binaryGateIndicator; exact if_pos (hcoh 1)
+  have hind2 : binaryGateIndicator τ τ_min 2 = 1 := by
+    unfold binaryGateIndicator; exact if_pos (hcoh 2)
+  have hind3 : binaryGateIndicator τ τ_min 3 = 0 := by
+    unfold binaryGateIndicator; exact if_neg (not_le.mpr (hbyz 0))
+  have hind4 : binaryGateIndicator τ τ_min 4 = 0 := by
+    unfold binaryGateIndicator; exact if_neg (not_le.mpr (hbyz 1))
+  have hind5 : binaryGateIndicator τ τ_min 5 = 0 := by
+    unfold binaryGateIndicator; exact if_neg (not_le.mpr (hbyz 2))
+  have hden : (∑ j : Fin 6, binaryGateIndicator τ τ_min j) = 3 := by
     rw [fin_sum_univ_six, hind0, hind1, hind2, hind3, hind4, hind5]; norm_num
-  have hweq : softGateWeights τ τ_min = hybridWeights6 := by
+  have hweq : binaryGateWeights τ τ_min = hybridWeights6 := by
     funext j
-    unfold softGateWeights
+    unfold binaryGateWeights
     rw [hden]
     fin_cases j
-    · change softGateIndicator τ τ_min 0 / 3 = hybridWeights6 0
+    · change binaryGateIndicator τ τ_min 0 / 3 = hybridWeights6 0
       rw [hind0]; simp [hybridWeights6]
-    · change softGateIndicator τ τ_min 1 / 3 = hybridWeights6 1
+    · change binaryGateIndicator τ τ_min 1 / 3 = hybridWeights6 1
       rw [hind1]; simp [hybridWeights6]
-    · change softGateIndicator τ τ_min 2 / 3 = hybridWeights6 2
+    · change binaryGateIndicator τ τ_min 2 / 3 = hybridWeights6 2
       rw [hind2]; simp [hybridWeights6]
-    · change softGateIndicator τ τ_min 3 / 3 = hybridWeights6 3
+    · change binaryGateIndicator τ τ_min 3 / 3 = hybridWeights6 3
       rw [hind3]; simp [hybridWeights6]
-    · change softGateIndicator τ τ_min 4 / 3 = hybridWeights6 4
+    · change binaryGateIndicator τ τ_min 4 / 3 = hybridWeights6 4
       rw [hind4]; simp [hybridWeights6]
-    · change softGateIndicator τ τ_min 5 / 3 = hybridWeights6 5
+    · change binaryGateIndicator τ τ_min 5 / 3 = hybridWeights6 5
       rw [hind5]; simp [hybridWeights6]
-  have hwnn : ∀ j : Fin 6, 0 ≤ softGateWeights τ τ_min j := fun j => by
+  have hwnn : ∀ j : Fin 6, 0 ≤ binaryGateWeights τ τ_min j := fun j => by
     rw [hweq]; fin_cases j <;> simp [hybridWeights6]
-  have hwsum : (∑ j : Fin 6, softGateWeights τ τ_min j) = 1 := by
+  have hwsum : (∑ j : Fin 6, binaryGateWeights τ τ_min j) = 1 := by
     rw [hweq, fin_sum_univ_six]; simp [hybridWeights6]; norm_num
-  have hscore_eq : pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min) =
+  have hscore_eq : pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min) =
       pooledScore (sectorScore3 ε) equalWeights3 := by
     funext y
     rw [hweq]
@@ -1674,7 +1798,7 @@ private lemma softGateWeights_parametric_byzantine_rescue (ε : Fin 3 → ℝ) (
     rw [fin_sum_univ_six, Fin.sum_univ_three]
     simp [sectorScoreByz6]
   have hres_gen : (∀ k : Fin 3, ε k / 3 < 1 - (ε 0 + ε 1 + ε 2) / 3) →
-      0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min)) := fun hcond => by
+      0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min)) := fun hcond => by
     rw [hscore_eq, topMargin4_pos_iff]
     obtain ⟨h0, hk⟩ := pooledScore_sectorScore3_eval ε equalWeights3
     have h0' : pooledScore (sectorScore3 ε) equalWeights3 0 = 1 - (ε 0 + ε 1 + ε 2) / 3 := by
@@ -1687,7 +1811,7 @@ private lemma softGateWeights_parametric_byzantine_rescue (ε : Fin 3 → ℝ) (
     exact hcond r
   have hres_band : (∀ k : Fin 3, 1 / 2 < ε k ∧ ε k < 3 / 4) →
       (∀ k : Fin 3, topMargin4 (sectorScore3 ε k) < 0) ∧
-      0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min)) := fun hband => by
+      0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min)) := fun hband => by
     refine ⟨fun k => ?_, hres_gen fun k => ?_⟩
     · have hk := hband k
       have hm := (sectorScore3_single_margin ε k (by linarith)).2.2.2
@@ -1944,7 +2068,8 @@ private lemma loheFourTargetCurve_ode_and_lyapunov {s : Fin 4 → ℝ} (hsum : 0
     (∀ t : ℝ, ‖q t‖ = 1) ∧
     (∀ t : ℝ, HasDerivAt q (loheRHS (q t) (-D)) t) ∧
     (∀ t : ℝ, HasDerivAt (fun τ => quatBondEnergy (q τ) D) (-(‖loheRHS (q t) (-D)‖ ^ 2)) t) ∧
-    (∀ i j : Fin 4, s i ≠ s j → ∀ t : ℝ, loheRHS (q t) (-D) ≠ 0 ∧ -(‖loheRHS (q t) (-D)‖ ^ 2) < 0) := by
+    (∀ i j : Fin 4, s i ≠ s j → ∀ t : ℝ, loheRHS (q t) (-D) ≠ 0 ∧ -(‖loheRHS (q t) (-D)‖ ^ 2) < 0) ∧
+    ((∀ i j : Fin 4, s i = s j) → ∀ t : ℝ, q t = unbiasedMidQuat4 ∧ loheRHS (q t) (-D) = 0) := by
   dsimp only
   obtain ⟨_, hD_sq, _, _, hmid_norm, hmid_D⟩ := fourTargetDrive_basics s
   set D := fourTargetDrive s
@@ -2012,7 +2137,39 @@ private lemma loheFourTargetCurve_ode_and_lyapunov {s : Fin 4 → ℝ} (hsum : 0
       change 0 < ‖loheRHS ((fun t => loheUCoeff c₀ R t • u + (1 / loheDenom c₀ R t) • q_perp) t) (-D)‖ ^ 2
       rw [hnorm_sq t]; exact div_pos hdiff_pos (sq_pos_of_pos hden_pos)
     refine ⟨fun h0 => by rw [h0, norm_zero] at hns_pos; norm_num at hns_pos, by linarith⟩
-  exact ⟨hR_pos, hq0, hnorm, hode, hlyap, hstrict⟩
+  have hequil : (∀ i j : Fin 4, s i = s j) → ∀ t : ℝ,
+      loheFourTargetCurve s t = unbiasedMidQuat4 ∧ loheRHS (loheFourTargetCurve s t) (-D) = 0 := by
+    intro hconst t
+    have h1mc2_zero : R ^ 2 * (1 - c₀ ^ 2) = 0 := by
+      rw [h1mc2_eq, hconst 1 0, hconst 2 0, hconst 3 0]; ring
+    have hc2_one : c₀ ^ 2 = 1 := by
+      have h1 : 1 - c₀ ^ 2 = 0 := (mul_eq_zero.mp h1mc2_zero).resolve_left (pow_ne_zero 2 hR_ne)
+      linarith
+    have hc₀_pos : 0 < c₀ := by rw [hc₀_eq]; positivity
+    have hc₀_one : c₀ = 1 := by nlinarith
+    have hqp_zero : q_perp = 0 := by
+      have h0 : inner ℝ q_perp q_perp = 0 := by rw [hqp_sq, hc2_one]; ring
+      exact inner_self_eq_zero.mp h0
+    have hmid_eq_u : unbiasedMidQuat4 = u := by
+      have hsub : unbiasedMidQuat4 - c₀ • u = 0 := hqp_zero
+      rw [hc₀_one, one_smul] at hsub
+      exact sub_eq_zero.mp hsub
+    have hU_one : loheUCoeff c₀ R t = 1 := by
+      rw [hc₀_one]
+      unfold loheUCoeff loheDenom
+      have h1 : (1 + (1 : ℝ)) / 2 = 1 := by norm_num
+      have h0 : (1 - (1 : ℝ)) / 2 = 0 := by norm_num
+      rw [h1, h0]; simp
+    have hqt : loheFourTargetCurve s t = unbiasedMidQuat4 := by
+      change loheUCoeff c₀ R t • u + (1 / loheDenom c₀ R t) • q_perp = unbiasedMidQuat4
+      rw [hU_one, hqp_zero, one_smul, smul_zero, add_zero, hmid_eq_u]
+    have hrhs_zero : loheRHS (loheFourTargetCurve s t) (-D) = 0 := by
+      have hns : ‖loheRHS (loheFourTargetCurve s t) (-D)‖ ^ 2 = 0 := by
+        change ‖loheRHS ((fun t => loheUCoeff c₀ R t • u + (1 / loheDenom c₀ R t) • q_perp) t) (-D)‖ ^ 2 = 0
+        rw [hnorm_sq t, h1mc2_zero, zero_div]
+      exact norm_eq_zero.mp (sq_eq_zero_iff.mp hns)
+    exact ⟨hqt, hrhs_zero⟩
+  exact ⟨hR_pos, hq0, hnorm, hode, hlyap, hstrict, hequil⟩
 
 private lemma loheFourTargetCurve_vel_and_limits {s : Fin 4 → ℝ} (hsum : 0 < ∑ y : Fin 4, s y) :
     let D := fourTargetDrive s
@@ -2026,7 +2183,7 @@ private lemma loheFourTargetCurve_vel_and_limits {s : Fin 4 → ℝ} (hsum : 0 <
     ((∀ r : Fin 3, s r.succ / ‖D‖ < s 0 / ‖D‖) ↔ 0 < topMargin4 s) := by
   dsimp only
   obtain ⟨hD_in, _, _, hmid_in, hmid_norm, hmid_D⟩ := fourTargetDrive_basics s
-  obtain ⟨hR_pos, hq0, _, hode, _, _⟩ := loheFourTargetCurve_ode_and_lyapunov hsum
+  obtain ⟨hR_pos, hq0, _, hode, _, _, _⟩ := loheFourTargetCurve_ode_and_lyapunov hsum
   set D := fourTargetDrive s
   set R := ‖D‖
   set u := (1 / R) • D
@@ -2192,18 +2349,89 @@ private lemma hetero_3sector_eval :
     hsing0, hsingM, hsingT, heq3_0, heq3_M, heq3_T, hagg3_0, hagg3_M, hagg3_T,
     hpow3_0, hpow3_M, hpow3_T⟩
 
+private lemma hetero_3sector_turning_points :
+    topMargin4 (pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 1)) = 11 / 80 ∧
+    topMargin4 (pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 2)) = 7 / 120 ∧
+    topMargin4 (pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 3)) = -(1 / 200) ∧
+    (∀ w0 : ℝ, 0 ≤ w0 →
+      (0 < topMargin4 (pooledScore (sectorScore3 heteroErr3) ![w0, (1 - w0) / 2, (1 - w0) / 2]) ↔
+        w0 < 15 / 19)) := by
+  have hp1_eq : powerWeights cohTau3 1 = ![1 / 2, 1 / 4, 1 / 4] := by
+    funext k; unfold powerWeights cohTau3; rw [Fin.sum_univ_three]; fin_cases k <;> simp <;> norm_num
+  have hp2_eq : powerWeights cohTau3 2 = ![2 / 3, 1 / 6, 1 / 6] := by
+    funext k; unfold powerWeights cohTau3; rw [Fin.sum_univ_three]; fin_cases k <;> simp <;> norm_num
+  have hp3_eq : powerWeights cohTau3 3 = ![4 / 5, 1 / 10, 1 / 10] := by
+    funext k; unfold powerWeights cohTau3; rw [Fin.sum_univ_three]; fin_cases k <;> simp <;> norm_num
+  have eval_tm : ∀ (w0 w1 w2 m : ℝ),
+      (w0 * (9 / 20) + w1 * (2 / 5) + w2 * (7 / 20)) -
+        max (w0 * (11 / 20)) (max (w1 * (3 / 5)) (w2 * (13 / 20))) = m →
+      topMargin4 (pooledScore (sectorScore3 heteroErr3) ![w0, w1, w2]) = m := by
+    intro w0 w1 w2 m hm
+    unfold topMargin4 maxRivalScore4
+    have h0 := (pooledScore_sectorScore3_eval heteroErr3 ![w0, w1, w2]).1
+    have h1 := (pooledScore_sectorScore3_eval heteroErr3 ![w0, w1, w2]).2 0
+    have h2 := (pooledScore_sectorScore3_eval heteroErr3 ![w0, w1, w2]).2 1
+    have h3 := (pooledScore_sectorScore3_eval heteroErr3 ![w0, w1, w2]).2 2
+    change pooledScore (sectorScore3 heteroErr3) ![w0, w1, w2] 0 -
+      max (pooledScore (sectorScore3 heteroErr3) ![w0, w1, w2] (0 : Fin 3).succ)
+        (max (pooledScore (sectorScore3 heteroErr3) ![w0, w1, w2] (1 : Fin 3).succ)
+          (pooledScore (sectorScore3 heteroErr3) ![w0, w1, w2] (2 : Fin 3).succ)) = m
+    rw [h0, h1, h2, h3, Fin.sum_univ_three]
+    simp only [heteroErr3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.tail_cons, Matrix.head_cons]
+    convert hm using 1
+    norm_num
+  have hp1_T : topMargin4 (pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 1)) = 11 / 80 := by
+    rw [hp1_eq]; exact eval_tm (1 / 2) (1 / 4) (1 / 4) (11 / 80) (by norm_num)
+  have hp2_T : topMargin4 (pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 2)) = 7 / 120 := by
+    rw [hp2_eq]; exact eval_tm (2 / 3) (1 / 6) (1 / 6) (7 / 120) (by norm_num)
+  have hp3_T : topMargin4 (pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 3)) = -(1 / 200) := by
+    rw [hp3_eq]; exact eval_tm (4 / 5) (1 / 10) (1 / 10) (-(1 / 200)) (by norm_num)
+  have hw0_iff : ∀ w0 : ℝ, 0 ≤ w0 →
+      (0 < topMargin4 (pooledScore (sectorScore3 heteroErr3) ![w0, (1 - w0) / 2, (1 - w0) / 2]) ↔
+        w0 < 15 / 19) := by
+    intro w0 hw0
+    rw [topMargin4_pos_iff]
+    obtain ⟨h0, hk⟩ := pooledScore_sectorScore3_eval heteroErr3 ![w0, (1 - w0) / 2, (1 - w0) / 2]
+    have h0_val : pooledScore (sectorScore3 heteroErr3) ![w0, (1 - w0) / 2, (1 - w0) / 2] 0 =
+        (15 + 3 * w0) / 40 := by
+      rw [h0, Fin.sum_univ_three]; simp [heteroErr3]; ring
+    have hr0_val : pooledScore (sectorScore3 heteroErr3) ![w0, (1 - w0) / 2, (1 - w0) / 2] (0 : Fin 3).succ =
+        (22 * w0) / 40 := by
+      rw [hk 0]; simp [heteroErr3]; ring
+    have hr1_val : pooledScore (sectorScore3 heteroErr3) ![w0, (1 - w0) / 2, (1 - w0) / 2] (1 : Fin 3).succ =
+        (12 - 12 * w0) / 40 := by
+      rw [hk 1]; simp [heteroErr3]; ring
+    have hr2_val : pooledScore (sectorScore3 heteroErr3) ![w0, (1 - w0) / 2, (1 - w0) / 2] (2 : Fin 3).succ =
+        (13 - 13 * w0) / 40 := by
+      rw [hk 2]; simp [heteroErr3]; ring
+    constructor
+    · intro h
+      have h0' := h 0
+      rw [h0_val, hr0_val] at h0'
+      linarith
+    · intro hlt r
+      fin_cases r
+      · change pooledScore (sectorScore3 heteroErr3) ![w0, (1 - w0) / 2, (1 - w0) / 2] (0 : Fin 3).succ < _
+        rw [hr0_val, h0_val]; linarith
+      · change pooledScore (sectorScore3 heteroErr3) ![w0, (1 - w0) / 2, (1 - w0) / 2] (1 : Fin 3).succ < _
+        rw [hr1_val, h0_val]; linarith
+      · change pooledScore (sectorScore3 heteroErr3) ![w0, (1 - w0) / 2, (1 - w0) / 2] (2 : Fin 3).succ < _
+        rw [hr2_val, h0_val]; linarith
+  exact ⟨hp1_T, hp2_T, hp3_T, hw0_iff⟩
+
 private lemma byzantine_6sector_eval :
     let s_eq_byz := pooledScore (sectorScoreByz6 heteroErr3) equalWeights6
     let s_agg_byz := pooledScore (sectorScoreByz6 heteroErr3) aggWeights6
     let s_pow_byz := pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6 4)
-    let s_hyb_byz := pooledScore (sectorScoreByz6 heteroErr3) (softGateWeights byzTau6 (1 / 4))
+    let s_hyb_byz := pooledScore (sectorScoreByz6 heteroErr3) (binaryGateWeights byzTau6 (1 / 4))
     (∀ j : Fin 6, 0 ≤ equalWeights6 j) ∧ (∑ j : Fin 6, equalWeights6 j) = 1 ∧
     (∀ j : Fin 6, 0 ≤ aggWeights6 j) ∧ (∑ j : Fin 6, aggWeights6 j) = 1 ∧
     powerWeights byzTau6 4 = ![8 / 9, 1 / 18, 1 / 18, 0, 0, 0] ∧
     (∀ j : Fin 6, 0 ≤ powerWeights byzTau6 4 j) ∧ (∑ j : Fin 6, powerWeights byzTau6 4 j) = 1 ∧
-    softGateWeights byzTau6 (1 / 4) = hybridWeights6 ∧
-    (∀ j : Fin 6, 0 ≤ softGateWeights byzTau6 (1 / 4) j) ∧
-    (∑ j : Fin 6, softGateWeights byzTau6 (1 / 4) j) = 1 ∧
+    binaryGateWeights byzTau6 (1 / 4) = hybridWeights6 ∧
+    (∀ j : Fin 6, 0 ≤ binaryGateWeights byzTau6 (1 / 4) j) ∧
+    (∑ j : Fin 6, binaryGateWeights byzTau6 (1 / 4) j) = 1 ∧
     s_eq_byz 0 = 1 / 5 ∧ maxRivalScore4 s_eq_byz = 71 / 120 ∧ topMargin4 s_eq_byz = -(47 / 120) ∧
     s_agg_byz 0 = 177 / 400 ∧ maxRivalScore4 s_agg_byz = 99 / 200 ∧ topMargin4 s_agg_byz = -(21 / 400) ∧
     s_pow_byz 0 = 53 / 120 ∧ maxRivalScore4 s_pow_byz = 22 / 45 ∧ topMargin4 s_pow_byz = -(17 / 360) ∧
@@ -2227,13 +2455,13 @@ private lemma byzantine_6sector_eval :
     rw [hpow6_eq]; (fin_cases j <;> simp); norm_num
   have hsum_pow6 : (∑ j : Fin 6, powerWeights byzTau6 4 j) = 1 := by
     rw [hpow6_eq, fin_sum_univ_six]; simp; norm_num
-  have hhyb_param := softGateWeights_parametric_byzantine_rescue heteroErr3 byzTau6 (1 / 4)
+  have hhyb_param := binaryGateWeights_parametric_byzantine_rescue heteroErr3 byzTau6 (1 / 4)
     (fun k => by fin_cases k <;> simp [byzTau6] <;> norm_num)
     (fun k => by fin_cases k <;> simp [byzTau6])
-  have hhyb6_eq : softGateWeights byzTau6 (1 / 4) = hybridWeights6 := hhyb_param.2.2.2.1
-  have hnn_hyb6 : ∀ j : Fin 6, 0 ≤ softGateWeights byzTau6 (1 / 4) j := hhyb_param.2.1
-  have hsum_hyb6 : (∑ j : Fin 6, softGateWeights byzTau6 (1 / 4) j) = 1 := hhyb_param.2.2.1
-  have hhyb6_score : pooledScore (sectorScoreByz6 heteroErr3) (softGateWeights byzTau6 (1 / 4)) =
+  have hhyb6_eq : binaryGateWeights byzTau6 (1 / 4) = hybridWeights6 := hhyb_param.2.2.2.1
+  have hnn_hyb6 : ∀ j : Fin 6, 0 ≤ binaryGateWeights byzTau6 (1 / 4) j := hhyb_param.2.1
+  have hsum_hyb6 : (∑ j : Fin 6, binaryGateWeights byzTau6 (1 / 4) j) = 1 := hhyb_param.2.2.1
+  have hhyb6_score : pooledScore (sectorScoreByz6 heteroErr3) (binaryGateWeights byzTau6 (1 / 4)) =
       pooledScore (sectorScore3 heteroErr3) equalWeights3 := hhyb_param.2.2.2.2.1
   have heq6_0 : pooledScore (sectorScoreByz6 heteroErr3) equalWeights6 0 = 1 / 5 := by
     unfold pooledScore equalWeights6
@@ -2267,13 +2495,105 @@ private lemma byzantine_6sector_eval :
     by rw [hpow6_score]; exact hpow3_0, by rw [hpow6_score]; exact hpow3_M, by rw [hpow6_score]; exact hpow3_T,
     by rw [hhyb6_score]; exact heq3_0, by rw [hhyb6_score]; exact heq3_M, by rw [hhyb6_score]; exact heq3_T⟩
 
+private lemma byzantine_soft_tau_separation :
+    binaryGateWeights byzTau6Soft (1 / 4) = hybridWeights6 ∧
+    topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (binaryGateWeights byzTau6Soft (1 / 4))) = 11 / 60 ∧
+    (∀ p : ℕ, 0 < ∑ j : Fin 6, (byzTau6Soft j) ^ p ∧
+      (∀ j : Fin 6, 0 ≤ powerWeights byzTau6Soft p j) ∧
+      (∑ j : Fin 6, powerWeights byzTau6Soft p j) = 1) ∧
+    topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6Soft 1)) = -(1 / 8) ∧
+    topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6Soft 2)) = -(13 / 648) ∧
+    (∀ p : ℕ, topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6Soft p)) < 0) := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, heq3_T, _, _, _, _, _, _⟩ := hetero_3sector_eval
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, heq6_T, _, _, _, _, _, _, _, _, _⟩ := byzantine_6sector_eval
+  have hgate_param := binaryGateWeights_parametric_byzantine_rescue heteroErr3 byzTau6Soft (1 / 4)
+    (fun k => by fin_cases k <;> simp [byzTau6Soft] <;> norm_num)
+    (fun k => by fin_cases k <;> simp [byzTau6Soft] <;> norm_num)
+  have hgate_eq : binaryGateWeights byzTau6Soft (1 / 4) = hybridWeights6 := hgate_param.2.2.2.1
+  have hgate_T : topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (binaryGateWeights byzTau6Soft (1 / 4))) =
+      11 / 60 := by
+    rw [hgate_param.2.2.2.2.1]; exact heq3_T
+  have hZ_eq : ∀ p : ℕ, (∑ j : Fin 6, (byzTau6Soft j) ^ p) =
+      1 + 2 * (1 / 2 : ℝ) ^ p + 3 * (1 / 5 : ℝ) ^ p := fun p => by
+    rw [fin_sum_univ_six]; simp [byzTau6Soft]; ring
+  have hZ_pos : ∀ p : ℕ, 0 < ∑ j : Fin 6, (byzTau6Soft j) ^ p := fun p => by
+    rw [hZ_eq p]; positivity
+  have hsimplex : ∀ p : ℕ, 0 < ∑ j : Fin 6, (byzTau6Soft j) ^ p ∧
+      (∀ j : Fin 6, 0 ≤ powerWeights byzTau6Soft p j) ∧
+      (∑ j : Fin 6, powerWeights byzTau6Soft p j) = 1 := fun p => by
+    have hZp := hZ_pos p
+    have hnn : ∀ j : Fin 6, 0 ≤ powerWeights byzTau6Soft p j := fun j => by
+      unfold powerWeights
+      refine div_nonneg (pow_nonneg ?_ p) (le_of_lt hZp)
+      fin_cases j <;> simp [byzTau6Soft]
+    have hsum1 : (∑ j : Fin 6, powerWeights byzTau6Soft p j) = 1 := by
+      unfold powerWeights
+      rw [← Finset.sum_div, div_self hZp.ne']
+    exact ⟨hZp, hnn, hsum1⟩
+  have hp0_eq : powerWeights byzTau6Soft 0 = equalWeights6 := by
+    funext k; unfold powerWeights equalWeights6; rw [hZ_eq 0]; fin_cases k <;> simp [byzTau6Soft] <;> norm_num
+  have hp1_eq : powerWeights byzTau6Soft 1 = ![5 / 13, 5 / 26, 5 / 26, 1 / 13, 1 / 13, 1 / 13] := by
+    funext k; unfold powerWeights; rw [hZ_eq 1]; fin_cases k <;> simp [byzTau6Soft] <;> norm_num
+  have hp2_eq : powerWeights byzTau6Soft 2 = ![50 / 81, 25 / 162, 25 / 162, 2 / 81, 2 / 81, 2 / 81] := by
+    funext k; unfold powerWeights; rw [hZ_eq 2]; fin_cases k <;> simp [byzTau6Soft] <;> norm_num
+  have hp1_T : topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6Soft 1)) = -(1 / 8) := by
+    rw [hp1_eq]
+    unfold topMargin4 maxRivalScore4 pooledScore
+    rw [fin_sum_univ_six, fin_sum_univ_six, fin_sum_univ_six, fin_sum_univ_six]
+    simp [sectorScoreByz6, sectorScore3, heteroErr3]
+    norm_num
+  have hp2_T : topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6Soft 2)) = -(13 / 648) := by
+    rw [hp2_eq]
+    unfold topMargin4 maxRivalScore4 pooledScore
+    rw [fin_sum_univ_six, fin_sum_univ_six, fin_sum_univ_six, fin_sum_univ_six]
+    simp [sectorScoreByz6, sectorScore3, heteroErr3]
+    norm_num
+  have hall_neg : ∀ p : ℕ,
+      topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6Soft p)) < 0 := fun p => by
+    match p with
+    | 0 => rw [hp0_eq, heq6_T]; norm_num
+    | 1 => rw [hp1_T]; norm_num
+    | 2 => rw [hp2_T]; norm_num
+    | k + 3 =>
+      set s := pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6Soft (k + 3))
+      set Z := ∑ j : Fin 6, (byzTau6Soft j) ^ (k + 3)
+      have hZp : 0 < Z := hZ_pos (k + 3)
+      have hpull : ∀ y : Fin 4, s y =
+          (∑ j : Fin 6, (byzTau6Soft j) ^ (k + 3) * sectorScoreByz6 heteroErr3 j y) / Z := fun y => by
+        unfold s pooledScore powerWeights
+        simp only [div_mul_eq_mul_div, ← Finset.sum_div]
+        rfl
+      have hs0 : s 0 = (9 / 20 + (3 / 4 : ℝ) * (1 / 2 : ℝ) ^ (k + 3)) / Z := by
+        rw [hpull 0, fin_sum_univ_six]
+        congr 1
+        simp [sectorScoreByz6, sectorScore3, heteroErr3, byzTau6Soft]
+        ring
+      have hs1 : s 1 = (11 / 20 + 3 * (1 / 5 : ℝ) ^ (k + 3)) / Z := by
+        rw [hpull 1, fin_sum_univ_six]
+        congr 1
+        simp [sectorScoreByz6, sectorScore3, heteroErr3, byzTau6Soft]
+        ring
+      have hpow2 : (1 / 2 : ℝ) ^ (k + 3) ≤ 1 / 8 := by
+        rw [pow_add]
+        have hk : (1 / 2 : ℝ) ^ k ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+        have h3 : (1 / 2 : ℝ) ^ 3 = 1 / 8 := by norm_num
+        rw [h3]; linarith
+      have hpow5 : 0 < (1 / 5 : ℝ) ^ (k + 3) := by positivity
+      have hdiff_neg : s 0 - s 1 < 0 := by
+        rw [hs0, hs1, ← sub_div]
+        exact div_neg_of_neg_of_pos (by linarith) hZp
+      have hle_max : s 1 ≤ maxRivalScore4 s := le_max_left _ _
+      unfold topMargin4
+      linarith
+  exact ⟨hgate_eq, hgate_T, hsimplex, hp1_T, hp2_T, hall_neg⟩
+
 private lemma five_regime_score_vectors :
     sectorScore3 heteroErr3 0 = ![9 / 20, 11 / 20, 0, 0] ∧
     pooledScore (sectorScoreByz6 heteroErr3) equalWeights6 = ![1 / 5, 71 / 120, 1 / 10, 13 / 120] ∧
     pooledScore (sectorScoreByz6 heteroErr3) aggWeights6 = ![177 / 400, 99 / 200, 3 / 100, 13 / 400] ∧
     pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6 4) =
       ![53 / 120, 22 / 45, 1 / 30, 13 / 360] ∧
-    pooledScore (sectorScoreByz6 heteroErr3) (softGateWeights byzTau6 (1 / 4)) =
+    pooledScore (sectorScoreByz6 heteroErr3) (binaryGateWeights byzTau6 (1 / 4)) =
       ![2 / 5, 11 / 60, 1 / 5, 13 / 60] := by
   obtain ⟨_, _, _, _, hpow6_eq, _, _, hhyb6_eq, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ :=
     byzantine_6sector_eval
@@ -2304,7 +2624,8 @@ private lemma lohe_full4_regime_failing_helper {s : Fin 4 → ℝ}
     (hsum1 : v0 + v1 + v2 + v3 = 1)
     (hd : 0 < d) (hrad : 0 < rad)
     (hsq : v0 ^ 2 + v1 ^ 2 + v2 ^ 2 + v3 ^ 2 = rad / d ^ 2)
-    (hn0 : v0 * d = n0) (hn1 : v1 * d = n1) (h01 : v0 < v1) :
+    (hn0 : v0 * d = n0) (hn1 : v1 * d = n1) (h01 : v0 < v1)
+    (hn1pos : 0 < n1) (hhalf : rad < 4 * n1 ^ 2) :
     let D := fourTargetDrive s
     let q := loheFourTargetCurve s
     (∀ t : ℝ, ‖q t‖ = 1) ∧
@@ -2313,15 +2634,17 @@ private lemma lohe_full4_regime_failing_helper {s : Fin 4 → ℝ}
       -(‖loheRHS (q t) (-D)‖ ^ 2) < 0) ∧
     HasDerivAt (fun τ => inner ℝ (q τ) (qBasis 0)) (v0 - 1 / 4) 0 ∧
     HasDerivAt (fun τ => quatBondEnergy (q τ) (qBasis 0)) (-(v0 - 1 / 4)) 0 ∧
+    HasDerivAt (fun τ => inner ℝ (q τ) (qBasis 1)) (v1 - 1 / 4) 0 ∧
     HasDerivAt (fun τ => inner ℝ (q τ) (qBasis 0) - inner ℝ (q τ) (qBasis 1)) (v0 - v1) 0 ∧
     Tendsto (fun t => inner ℝ (q t) (qBasis 0)) atTop (nhds (n0 / Real.sqrt rad)) ∧
     Tendsto (fun t => inner ℝ (q t) (qBasis 1)) atTop (nhds (n1 / Real.sqrt rad)) ∧
-    n0 / Real.sqrt rad < n1 / Real.sqrt rad := by
+    n0 / Real.sqrt rad < n1 / Real.sqrt rad ∧
+    (1 / 2 : ℝ) < n1 / Real.sqrt rad := by
   dsimp only
   have hsum_val : (∑ y : Fin 4, s y) = 1 := by
     rw [hs, Fin.sum_univ_four]; simp; exact hsum1
   have hsum_pos : 0 < ∑ y : Fin 4, s y := by rw [hsum_val]; norm_num
-  obtain ⟨_, _, hnorm, hode, hlyap, hstrict⟩ := loheFourTargetCurve_ode_and_lyapunov hsum_pos
+  obtain ⟨_, _, hnorm, hode, hlyap, hstrict, _⟩ := loheFourTargetCurve_ode_and_lyapunov hsum_pos
   obtain ⟨hvel, hprobe, hmvel, hlim, _, _⟩ := loheFourTargetCurve_vel_and_limits hsum_pos
   have hs0 : s 0 = v0 := by rw [hs]; simp
   have hs1 : s 1 = v1 := by rw [hs]; simp
@@ -2344,9 +2667,16 @@ private lemma lohe_full4_regime_failing_helper {s : Fin 4 → ℝ}
   have hlt_lim : n0 / Real.sqrt rad < n1 / Real.sqrt rad := by
     rw [div_lt_div_iff_of_pos_right (Real.sqrt_pos.mpr hrad)]
     nlinarith [hn0, hn1, hd, h01]
-  refine ⟨hnorm, hode, fun t => ⟨hlyap t, (hstrict 0 1 hne01 t).2⟩, ?_, ?_, ?_, ?_, ?_, hlt_lim⟩
+  have hgt_half : (1 / 2 : ℝ) < n1 / Real.sqrt rad := by
+    have hsr_pos : 0 < Real.sqrt rad := Real.sqrt_pos.mpr hrad
+    have hsr_sq : Real.sqrt rad ^ 2 = rad := Real.sq_sqrt hrad.le
+    rw [div_lt_div_iff₀ (by norm_num) hsr_pos]
+    nlinarith [hsr_pos, hsr_sq, hn1pos, hhalf]
+  refine ⟨hnorm, hode, fun t => ⟨hlyap t, (hstrict 0 1 hne01 t).2⟩, ?_, ?_, ?_, ?_, ?_, ?_,
+    hlt_lim, hgt_half⟩
   · convert hvel 0 using 1; rw [hs0, hsum_val]
   · convert hprobe using 1; rw [hs0, hsum_val]
+  · convert hvel 1 using 1; rw [hs1, hsum_val]
   · convert hmvel 1 using 1; rw [hs0, hs1]
   · rw [← hlim0]; exact hlim 0
   · rw [← hlim1]; exact hlim 1
@@ -2356,7 +2686,7 @@ private lemma lohe_byzantine_five_regime_full4_instantiation :
     let s_eq_byz := pooledScore (sectorScoreByz6 heteroErr3) equalWeights6
     let s_agg := pooledScore (sectorScoreByz6 heteroErr3) aggWeights6
     let s_pow4 := pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6 4)
-    let s_hybrid := pooledScore (sectorScoreByz6 heteroErr3) (softGateWeights byzTau6 (1 / 4))
+    let s_hybrid := pooledScore (sectorScoreByz6 heteroErr3) (binaryGateWeights byzTau6 (1 / 4))
     let q_single := loheFourTargetCurve s_single
     let D_single := fourTargetDrive s_single
     let q_eq_byz := loheFourTargetCurve s_eq_byz
@@ -2367,7 +2697,7 @@ private lemma lohe_byzantine_five_regime_full4_instantiation :
     let D_pow4 := fourTargetDrive s_pow4
     let q_hybrid := loheFourTargetCurve s_hybrid
     let D_hybrid := fourTargetDrive s_hybrid
-    -- 1. Best single donor: global Lyapunov dissipation, negative velocity margin -1/10, 9/√202 < 11/√202
+    -- 1. Best single donor: rival 1 rises (+3/10), margin -1/10, 9/√202 < 11/√202 and 1/2 < 11/√202
     (∀ t : ℝ, ‖q_single t‖ = 1) ∧
     (∀ t : ℝ, HasDerivAt q_single (loheRHS (q_single t) (-D_single)) t) ∧
     (∀ t : ℝ, HasDerivAt (fun τ => quatBondEnergy (q_single τ) D_single)
@@ -2375,12 +2705,14 @@ private lemma lohe_byzantine_five_regime_full4_instantiation :
       -(‖loheRHS (q_single t) (-D_single)‖ ^ 2) < 0) ∧
     HasDerivAt (fun τ => inner ℝ (q_single τ) (qBasis 0)) (1 / 5 : ℝ) 0 ∧
     HasDerivAt (fun τ => quatBondEnergy (q_single τ) (qBasis 0)) (-(1 / 5 : ℝ)) 0 ∧
+    HasDerivAt (fun τ => inner ℝ (q_single τ) (qBasis 1)) (3 / 10 : ℝ) 0 ∧
     HasDerivAt (fun τ => inner ℝ (q_single τ) (qBasis 0) - inner ℝ (q_single τ) (qBasis 1))
       (-(1 / 10 : ℝ)) 0 ∧
     Tendsto (fun t => inner ℝ (q_single t) (qBasis 0)) atTop (nhds (9 / Real.sqrt 202)) ∧
     Tendsto (fun t => inner ℝ (q_single t) (qBasis 1)) atTop (nhds (11 / Real.sqrt 202)) ∧
     9 / Real.sqrt 202 < 11 / Real.sqrt 202 ∧
-    -- 2. Byzantine EqualPooled: global Lyapunov dissipation, velocity -1/20, margin -47/120, 24/√5930 < 71/√5930
+    (1 / 2 : ℝ) < 11 / Real.sqrt 202 ∧
+    -- 2. Byzantine EqualPooled: rival 1 rises (+41/120), margin -47/120, 24/√5930 < 71/√5930 and 1/2 < 71/√5930
     (∀ t : ℝ, ‖q_eq_byz t‖ = 1) ∧
     (∀ t : ℝ, HasDerivAt q_eq_byz (loheRHS (q_eq_byz t) (-D_eq_byz)) t) ∧
     (∀ t : ℝ, HasDerivAt (fun τ => quatBondEnergy (q_eq_byz τ) D_eq_byz)
@@ -2388,12 +2720,14 @@ private lemma lohe_byzantine_five_regime_full4_instantiation :
       -(‖loheRHS (q_eq_byz t) (-D_eq_byz)‖ ^ 2) < 0) ∧
     HasDerivAt (fun τ => inner ℝ (q_eq_byz τ) (qBasis 0)) (-(1 / 20 : ℝ)) 0 ∧
     HasDerivAt (fun τ => quatBondEnergy (q_eq_byz τ) (qBasis 0)) (1 / 20 : ℝ) 0 ∧
+    HasDerivAt (fun τ => inner ℝ (q_eq_byz τ) (qBasis 1)) (41 / 120 : ℝ) 0 ∧
     HasDerivAt (fun τ => inner ℝ (q_eq_byz τ) (qBasis 0) - inner ℝ (q_eq_byz τ) (qBasis 1))
       (-(47 / 120 : ℝ)) 0 ∧
     Tendsto (fun t => inner ℝ (q_eq_byz t) (qBasis 0)) atTop (nhds (24 / Real.sqrt 5930)) ∧
     Tendsto (fun t => inner ℝ (q_eq_byz t) (qBasis 1)) atTop (nhds (71 / Real.sqrt 5930)) ∧
     24 / Real.sqrt 5930 < 71 / Real.sqrt 5930 ∧
-    -- 3. Aggressive concentration aggWeights6: global Lyapunov dissipation, margin -21/400, 177/√70846 < 198/√70846
+    (1 / 2 : ℝ) < 71 / Real.sqrt 5930 ∧
+    -- 3. Aggressive concentration aggWeights6: rival 1 rises (+49/200), margin -21/400, 177/√70846 < 198/√70846 and 1/2 < 198/√70846
     (∀ t : ℝ, ‖q_agg t‖ = 1) ∧
     (∀ t : ℝ, HasDerivAt q_agg (loheRHS (q_agg t) (-D_agg)) t) ∧
     (∀ t : ℝ, HasDerivAt (fun τ => quatBondEnergy (q_agg τ) D_agg)
@@ -2401,12 +2735,14 @@ private lemma lohe_byzantine_five_regime_full4_instantiation :
       -(‖loheRHS (q_agg t) (-D_agg)‖ ^ 2) < 0) ∧
     HasDerivAt (fun τ => inner ℝ (q_agg τ) (qBasis 0)) (77 / 400 : ℝ) 0 ∧
     HasDerivAt (fun τ => quatBondEnergy (q_agg τ) (qBasis 0)) (-(77 / 400 : ℝ)) 0 ∧
+    HasDerivAt (fun τ => inner ℝ (q_agg τ) (qBasis 1)) (49 / 200 : ℝ) 0 ∧
     HasDerivAt (fun τ => inner ℝ (q_agg τ) (qBasis 0) - inner ℝ (q_agg τ) (qBasis 1))
       (-(21 / 400 : ℝ)) 0 ∧
     Tendsto (fun t => inner ℝ (q_agg t) (qBasis 0)) atTop (nhds (177 / Real.sqrt 70846)) ∧
     Tendsto (fun t => inner ℝ (q_agg t) (qBasis 1)) atTop (nhds (198 / Real.sqrt 70846)) ∧
     177 / Real.sqrt 70846 < 198 / Real.sqrt 70846 ∧
-    -- 4. Exact tau^4 powerWeights: global Lyapunov dissipation, margin -17/360, 159/√56570 < 176/√56570
+    (1 / 2 : ℝ) < 198 / Real.sqrt 70846 ∧
+    -- 4. Exact tau^4 powerWeights: rival 1 rises (+43/180), margin -17/360, 159/√56570 < 176/√56570 and 1/2 < 176/√56570
     (∀ t : ℝ, ‖q_pow4 t‖ = 1) ∧
     (∀ t : ℝ, HasDerivAt q_pow4 (loheRHS (q_pow4 t) (-D_pow4)) t) ∧
     (∀ t : ℝ, HasDerivAt (fun τ => quatBondEnergy (q_pow4 τ) D_pow4)
@@ -2414,13 +2750,15 @@ private lemma lohe_byzantine_five_regime_full4_instantiation :
       -(‖loheRHS (q_pow4 t) (-D_pow4)‖ ^ 2) < 0) ∧
     HasDerivAt (fun τ => inner ℝ (q_pow4 τ) (qBasis 0)) (23 / 120 : ℝ) 0 ∧
     HasDerivAt (fun τ => quatBondEnergy (q_pow4 τ) (qBasis 0)) (-(23 / 120 : ℝ)) 0 ∧
+    HasDerivAt (fun τ => inner ℝ (q_pow4 τ) (qBasis 1)) (43 / 180 : ℝ) 0 ∧
     HasDerivAt (fun τ => inner ℝ (q_pow4 τ) (qBasis 0) - inner ℝ (q_pow4 τ) (qBasis 1))
       (-(17 / 360 : ℝ)) 0 ∧
     Tendsto (fun t => inner ℝ (q_pow4 t) (qBasis 0)) atTop (nhds (159 / Real.sqrt 56570)) ∧
     Tendsto (fun t => inner ℝ (q_pow4 t) (qBasis 1)) atTop (nhds (176 / Real.sqrt 56570)) ∧
     159 / Real.sqrt 56570 < 176 / Real.sqrt 56570 ∧
-    -- 5. Binary-Gated Hybrid Pooling: global Lyapunov dissipation, sole positive-margin regime (target 0 sole positive velocity +3/20, rivals all < 0),
-    --    positive margins >= +11/60 vs all 3 rivals, full 4-target steady state 24/√1010 > 1/2 > all 3 rivals
+    (1 / 2 : ℝ) < 176 / Real.sqrt 56570 ∧
+    -- 5. Binary-Gated Pooling: ALL 3 rivals fall at t = 0 (-1/15, -1/20, -1/30 < 0), positive margins (+13/60, +1/5, +11/60),
+    --    and ALL 3 rivals stay < 1/2 at steady state while target 0 ends at 24/√1010 > 1/2
     (∀ t : ℝ, ‖q_hybrid t‖ = 1) ∧
     (∀ t : ℝ, HasDerivAt q_hybrid (loheRHS (q_hybrid t) (-D_hybrid)) t) ∧
     (∀ t : ℝ, HasDerivAt (fun τ => quatBondEnergy (q_hybrid τ) D_hybrid)
@@ -2448,19 +2786,23 @@ private lemma lohe_byzantine_five_regime_full4_instantiation :
   dsimp only
   obtain ⟨hv_s, hv_eq, hv_agg, hv_pow, hv_hyb⟩ := five_regime_score_vectors
   have h1 := lohe_full4_regime_failing_helper (d := 20) (n0 := 9) (n1 := 11) (rad := 202)
-    hv_s (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hv_s (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
   have h2 := lohe_full4_regime_failing_helper (d := 120) (n0 := 24) (n1 := 71) (rad := 5930)
-    hv_eq (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hv_eq (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
   have h3 := lohe_full4_regime_failing_helper (d := 400) (n0 := 177) (n1 := 198) (rad := 70846)
-    hv_agg (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hv_agg (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
   have h4 := lohe_full4_regime_failing_helper (d := 360) (n0 := 159) (n1 := 176) (rad := 56570)
-    hv_pow (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  -- Hybrid full 4-target regime
-  set s_hyb := pooledScore (sectorScoreByz6 heteroErr3) (softGateWeights byzTau6 (1 / 4))
+    hv_pow (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  -- Binary-gated full 4-target regime
+  set s_hyb := pooledScore (sectorScoreByz6 heteroErr3) (binaryGateWeights byzTau6 (1 / 4))
   have hsum_hyb : (∑ y : Fin 4, s_hyb y) = 1 := by
     rw [hv_hyb, Fin.sum_univ_four]; simp; norm_num
   have hsum_hyb_pos : 0 < ∑ y : Fin 4, s_hyb y := by rw [hsum_hyb]; norm_num
-  obtain ⟨_, _, hhyb_norm, hhyb_ode, hhyb_lyap, hhyb_strict⟩ :=
+  obtain ⟨_, _, hhyb_norm, hhyb_ode, hhyb_lyap, hhyb_strict, _⟩ :=
     loheFourTargetCurve_ode_and_lyapunov hsum_hyb_pos
   obtain ⟨hhyb_vel, hhyb_probe, hhyb_mvel, hhyb_lim, _, _⟩ :=
     loheFourTargetCurve_vel_and_limits hsum_hyb_pos
@@ -2493,24 +2835,32 @@ private lemma lohe_byzantine_five_regime_full4_instantiation :
   have hgt24 : 1 / 2 < 24 / Real.sqrt 1010 := by
     rw [div_lt_div_iff₀ (by norm_num) hsr1010_pos]
     nlinarith [hsr1010_pos, hsr1010_sq]
-  refine ⟨h1.1, h1.2.1, h1.2.2.1, ?_, ?_, ?_, h1.2.2.2.2.2.2.1, h1.2.2.2.2.2.2.2.1, h1.2.2.2.2.2.2.2.2,
-    h2.1, h2.2.1, h2.2.2.1, ?_, ?_, ?_, h2.2.2.2.2.2.2.1, h2.2.2.2.2.2.2.2.1, h2.2.2.2.2.2.2.2.2,
-    h3.1, h3.2.1, h3.2.2.1, ?_, ?_, ?_, h3.2.2.2.2.2.2.1, h3.2.2.2.2.2.2.2.1, h3.2.2.2.2.2.2.2.2,
-    h4.1, h4.2.1, h4.2.2.1, ?_, ?_, ?_, h4.2.2.2.2.2.2.1, h4.2.2.2.2.2.2.2.1, h4.2.2.2.2.2.2.2.2,
+  refine ⟨h1.1, h1.2.1, h1.2.2.1, ?_, ?_, ?_, ?_,
+      h1.2.2.2.2.2.2.2.1, h1.2.2.2.2.2.2.2.2.1, h1.2.2.2.2.2.2.2.2.2.1, h1.2.2.2.2.2.2.2.2.2.2,
+    h2.1, h2.2.1, h2.2.2.1, ?_, ?_, ?_, ?_,
+      h2.2.2.2.2.2.2.2.1, h2.2.2.2.2.2.2.2.2.1, h2.2.2.2.2.2.2.2.2.2.1, h2.2.2.2.2.2.2.2.2.2.2,
+    h3.1, h3.2.1, h3.2.2.1, ?_, ?_, ?_, ?_,
+      h3.2.2.2.2.2.2.2.1, h3.2.2.2.2.2.2.2.2.1, h3.2.2.2.2.2.2.2.2.2.1, h3.2.2.2.2.2.2.2.2.2.2,
+    h4.1, h4.2.1, h4.2.2.1, ?_, ?_, ?_, ?_,
+      h4.2.2.2.2.2.2.2.1, h4.2.2.2.2.2.2.2.2.1, h4.2.2.2.2.2.2.2.2.2.1, h4.2.2.2.2.2.2.2.2.2.2,
     hhyb_norm, hhyb_ode, fun t => ⟨hhyb_lyap t, (hhyb_strict 0 1 hne_hyb t).2⟩,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, hlt11, hlt12, hlt13, hgt24⟩
   · convert h1.2.2.2.1 using 1; norm_num
   · convert h1.2.2.2.2.1 using 1; norm_num
   · convert h1.2.2.2.2.2.1 using 1; norm_num
+  · convert h1.2.2.2.2.2.2.1 using 1; norm_num
   · convert h2.2.2.2.1 using 1; norm_num
   · convert h2.2.2.2.2.1 using 1; norm_num
   · convert h2.2.2.2.2.2.1 using 1; norm_num
+  · convert h2.2.2.2.2.2.2.1 using 1; norm_num
   · convert h3.2.2.2.1 using 1; norm_num
   · convert h3.2.2.2.2.1 using 1; norm_num
   · convert h3.2.2.2.2.2.1 using 1; norm_num
+  · convert h3.2.2.2.2.2.2.1 using 1; norm_num
   · convert h4.2.2.2.1 using 1; norm_num
   · convert h4.2.2.2.2.1 using 1; norm_num
   · convert h4.2.2.2.2.2.1 using 1; norm_num
+  · convert h4.2.2.2.2.2.2.1 using 1; norm_num
   · convert hhyb_vel 0 using 1; rw [hh0, hsum_hyb]; norm_num
   · convert hhyb_probe using 1; rw [hh0, hsum_hyb]; norm_num
   · convert hhyb_vel 1 using 1; rw [hh1, hsum_hyb]; norm_num
@@ -2524,71 +2874,86 @@ private lemma lohe_byzantine_five_regime_full4_instantiation :
   · rw [← hhyb_l2]; exact hhyb_lim 2
   · rw [← hhyb_l3]; exact hhyb_lim 3
 
-/-- **THEOREM 2 (LINEAR-OPERATOR / SCORE-LEVEL CROSS-SECTOR RIVAL CANCELLATION, PARAMETRIC
-OVER-SHARPENING COLLAPSE, BINARY COHERENCE-GATED BYZANTINE EXCLUSION & FULL 4-TARGET `S³` `loheRHS`
-FLOW — ROOTED ONTO `Foundation.Rung0.loheRHS` & `MotherPrimitive.motherEnergy`).**
+/-- **THEOREM 2 (LINEAR-OPERATOR / SCORE-LEVEL CROSS-SECTOR RIVAL CANCELLATION, EXACT TURNING
+POINTS, BINARY COHERENCE-GATED BYZANTINE EXCLUSION & FULL 4-TARGET `S³` `loheRHS` FLOW —
+ROOTED ONTO `Foundation.Rung0.loheRHS` WITH FLAT-AMBIENT BILINEAR `MotherPrimitive.motherEnergy` REPRESENTATION).**
 Formalizes the exact mathematical laws motivated by Stage S4 `d435 M3` (empirical sample-covariance
 estimation from finite traces is abstracted to exact linear-operator / `Fin 4` score pooling;
-`softGateWeights` formalizes a binary low-threshold coherence pass gate `1_{τ_k ≥ τ_min}` with
-uniform survivor averaging):
-1. **(a) Linear-Operator / Rank-1 Covariance Readout Bridge & Decorrelated Rival Cancellation (`K = 3`):**
-   - Exact linear-operator pooling reduction `((∑ k, w k • M k) *ᵥ x) y = pooledScore (fun k => (M k) *ᵥ x) w y`
-     and exact unit-query (`dotProduct x x = 1`) rank-1 covariance readout
-     `(∑ k, w k • sectorCovOp scores x k) *ᵥ x = pooledScore scores w`;
+`sectorReadoutOp` is a rank-1 outer-product readout whose bridge is definitional linearity of `*ᵥ`;
+`binaryGateWeights` formalizes a discontinuous binary pass gate `1_{τ_k ≥ τ_min}` with uniform
+survivor averaging; Parts (a)–(c1) are finite linear algebra and Part (c2)–(c3)'s steady-state limit
+`s y / ‖D‖` preserves the score order verbatim):
+1. **(a) Definitional Outer-Product Readout Bridge & Decorrelated Rival Cancellation (`K = 3`):**
+   - Exact linear-operator pooling `((∑ k, w k • M k) *ᵥ x) y = pooledScore (fun k => (M k) *ᵥ x) w y`
+     and unit-query (`dotProduct x x = 1`) outer-product readout
+     `(∑ k, w k • sectorReadoutOp scores x k) *ᵥ x = pooledScore scores w`;
    - Symmetric equal pooling `equalWeights3 = ![1/3, 1/3, 1/3]` on `sectorScore3 (constErr3 ε)`
      gives true score `1 - ε`, rivals `ε / 3`, and exact margin `1 - (4/3) * ε` (positive iff `ε < 3/4`,
      zero at `3/4`, negative for `ε > 3/4`), rescuing every `ε ∈ (1/2, 3/4)` where all `3` individual
      donors strictly fail (`margin = 1 - 2 * ε < 0`); instantiated at `ε = 3/5`.
-2. **(b) Unit-Sum Concentration Ceiling (Implicit & `w k`-Isolated), Parametric `powerWeights`
-   Over-Sharpening Collapse & Heterogeneous Noisy Donor Instantiation:**
+2. **(b) Unit-Sum Concentration Ceiling, Parametric `powerWeights` Collapse & Exact Turning Points
+   (`w0* = 15/19`, `p* = log₂(15/2) ≈ 2.907`):**
    - For EVERY `ε, w : Fin 3 → ℝ`: `0 < topMargin4 (pooledScore (sectorScore3 ε) w) ↔ ∀ k, w k * ε k < ∑ j, w j * (1 - ε j)`,
      and for unit-sum weights `∑ j, w j = 1` with `0 < ε k`, proves both `(1 - ∑ j, w j * ε j) / ε k`
      and the exact `w k`-isolated ceiling `(1 - ∑ j ∈ Finset.univ.erase k, w j * ε j) / (2 * ε k)`
      (`≤ w k → topMargin4 ≤ 0`, `< w k → topMargin4 < 0`);
-   - Parametric `powerWeights` simplex & asymptotic collapse law: for every `τ : Fin 3 → ℝ` with
+   - Parametric `Fin 3` `powerWeights` simplex & asymptotic collapse law: for every `τ : Fin 3 → ℝ` with
      `0 ≤ τ 1, 0 ≤ τ 2, τ 1 < τ 0, τ 2 < τ 0`, every `p : ℕ` has positive denominator and full
      simplex membership, `powerWeights τ p 0 → 1` (`1, 2 → 0`), and for every `ε` with `1/2 < ε 0`,
      `topMargin4 (pooledScore (sectorScore3 ε) (powerWeights τ p)) → 1 - 2 * ε 0 < 0`;
-   - Instantiated on `heteroErr3 = ![11/20, 3/5, 13/20]` with full simplex verification
-     (`∀ j, 0 ≤ w j ∧ ∑ w = 1`): `equalWeights3` (`+11/60`) beats `aggWeights3` (`-21/400`) and
-     `powerWeights cohTau3 4 = ![8/9, 1/18, 1/18]` (`-17/360`).
-3. **(c) Parametric Binary Coherence-Gated Byzantine Exclusion & Full 4-Target `S³ ⊂ ℍ` `loheRHS`
-   Flow + Global `MotherPrimitive.motherEnergy` Lyapunov Dissipation:**
-   - **(c1)** Parametric Byzantine exclusion & simplex law for arbitrary `ε : Fin 3 → ℝ`, `τ : Fin 6 → ℝ`,
-     `τ_min : ℝ` with coherent donors `τ_min ≤ τ (k.castAdd 3)` and Byzantine donors `τ (Fin.natAdd 3 k) < τ_min`:
-     proves denominator `= 3 > 0`, full simplex membership, `softGateWeights τ τ_min = hybridWeights6`,
-     exact score reduction to `pooledScore (sectorScore3 ε) equalWeights3`, and universal rescue across
-     `(1/2, 3/4)^3`; instantiated on `sectorScoreByz6 heteroErr3` with `byzTau6 = ![1, 1/2, 1/2, 0, 0, 0]`
-     (all weight vectors verified on the probability simplex);
+   - Instantiated on `heteroErr3 = ![11/20, 3/5, 13/20]` with full simplex verification AND exact
+     turning points: `![w0, (1 - w0)/2, (1 - w0)/2]` (`0 ≤ w0`) has positive margin **iff `w0 < 15 / 19`**
+     (`aggWeights3` at `w0 = 9/10 > 15/19` fails at `-21/400`); on `cohTau3 = ![1, 1/2, 1/2]`,
+     mild sharpening succeeds at `p = 1` (`+11/80`) and `p = 2` (`+7/120`), then fails past
+     `p* = log₂(15/2) ≈ 2.907` at `p = 3` (`-1/200`) and `p = 4` (`-17/360`), while `equalWeights3`
+     achieves `+11/60`.
+3. **(c) Parametric Binary Coherence-Gated Byzantine Exclusion, All-`p` Separation on `byzTau6Soft`,
+   & Full 4-Target `S³ ⊂ ℍ` `loheRHS` Flow:**
+   - **(c1)** Parametric binary-gate exclusion & simplex law for `Fin 6` (positions `0, 1, 2` coherent
+     with `τ_min ≤ τ`, positions `3, 4, 5` Byzantine with `τ < τ_min`): denominator `= 3 > 0`, full
+     simplex membership, `binaryGateWeights τ τ_min = hybridWeights6`, exact score reduction to
+     `pooledScore (sectorScore3 ε) equalWeights3`, and universal rescue across `(1/2, 3/4)^3`;
+     - On `byzTau6 = ![1, 1/2, 1/2, 0, 0, 0]`, notes openly that `p ∈ {1, 2}` already zeros `τ_byz = 0`
+       and rescues the instance (`+11/80, +7/120`), while `equalWeights6` (`-47/120`), `aggWeights6`
+       (`-21/400`), and `powerWeights byzTau6 4` (`-17/360`) fail and `binaryGateWeights byzTau6 (1/4)`
+       achieves `+11/60`;
+     - On the nonzero sub-threshold profile `byzTau6Soft = ![1, 1/2, 1/2, 1/5, 1/5, 1/5]`
+       (`0 < τ_byz = 1/5 < τ_min = 1/4`), proves strict separation over **ALL `p : ℕ`**:
+       `binaryGateWeights byzTau6Soft (1/4) = hybridWeights6` still achieves **`+11/60 > 0`**,
+       whereas `powerWeights byzTau6Soft p` is a valid simplex vector for all `p : ℕ`, gives `-1/8`
+       at `p = 1` and `-13/648` at `p = 2`, and has **`topMargin4 < 0` for EVERY `p : ℕ`**!
    - **(c2)** Universal **full 4-target** `S³ ⊂ ℍ` `loheRHS` ODE for EVERY `s : Fin 4 → ℝ` with
      `0 < ∑ y, s y`: starting from `unbiasedMidQuat4 = (1/2) • ∑ y, qBasis y` under full drive
      `D = fourTargetDrive s = ∑ y, s y • qBasis y`, proves `‖q t‖ = 1`, exact
      `HasDerivAt q (loheRHS (q t) (-D)) t`, **global `t`-universal Lohe Lyapunov driving-energy
-     dissipation** `HasDerivAt (fun τ => quatBondEnergy (q τ) D) (-‖loheRHS (q t) (-D)‖²) t`
-     (strictly `< 0` for all `t : ℝ` whenever `s i ≠ s j`), exact `t = 0` alignment velocities
-     `s y - (∑ j, s j) / 4`, explicit **initial (`t = 0`) true-target probe energy rate**
-     `-(s 0 - (∑ j, s j) / 4)`, initial velocity margin `s 0 - s y`, and exact full 4-target
-     steady-state limits `s y / ‖D‖` with `(∀ r, s r.succ / ‖D‖ < s 0 / ‖D‖) ↔ 0 < topMargin4 s`;
-   - **(c3)** Five-regime full 4-target instantiation directly from the score functions (zero dropped
-     rivals, zero aliasing): all 5 trajectories satisfy exact `loheRHS` ODE + strict global Lyapunov
-     driving-energy dissipation `-‖loheRHS (q t) (-D)‖² < 0` for all `t : ℝ`; all 4 failing rules
-     have negative initial true-vs-rival-1 velocity margin (`-1/10, -47/120, -21/400, -17/360 < 0`)
-     and steady-state wrong-rival dominance (`9/√202 < 11/√202`, `24/√5930 < 71/√5930`,
-     `177/√70846 < 198/√70846`, `159/√56570 < 176/√56570`), whereas Binary-Gated Hybrid Pooling is
-     the sole regime of the five with positive initial true-vs-rival velocity margins
-     (`+13/60, +1/5, +11/60 > 0`; target `0` is the sole target of the four with positive initial
-     velocity `+3/20 > 0` / initial probe energy rate `-3/20 < 0`, while all 3 rivals are strictly
-     negative `-1/15, -1/20, -1/30 < 0`) and exact full 4-target steady-state alignment
-     `24/√1010 > 1/2` strictly dominating all 3 rivals
-     (`11/√1010, 12/√1010, 13/√1010 < 1/2 < 24/√1010`). -/
+     dissipation** `HasDerivAt (fun τ => quatBondEnergy (q τ) D) (-‖loheRHS (q t) (-D)‖²) t`,
+     complete equilibrium dichotomy (strict `< 0` for all `t` whenever `s i ≠ s j`, and converse
+     `q t = unbiasedMidQuat4 ∧ loheRHS (q t) (-D) = 0` for all `t` whenever `∀ i j, s i = s j`),
+     exact `t = 0` alignment velocities `s y - (∑ j, s j) / 4`, initial (`t = 0`) true-target probe
+     energy rate `-(s 0 - (∑ j, s j) / 4)`, initial velocity margin `s 0 - s y`, and exact full
+     4-target steady-state limits `s y / ‖D‖` with `(∀ r, s r.succ / ‖D‖ < s 0 / ‖D‖) ↔ 0 < topMargin4 s`;
+   - **(c3)** Five-regime full 4-target instantiation directly from the score functions: all 5
+     trajectories satisfy exact `loheRHS` ODE + strict global Lyapunov driving-energy dissipation
+     `-‖loheRHS (q t) (-D)‖² < 0` for all `t : ℝ`. Target-`0` initial velocity is **NOT** a
+     discriminator (`+1/5, +77/400, +23/120` in failing rules exceed gated `+3/20`, and three failing
+     rules also end with target-`0` overlap `> 1/2`); the **proved discriminator is rival-relative**
+     (relative to the initial overlap `1/2 = ⟪unbiasedMidQuat4, qBasis y⟫`): in all 4 failing
+     regimes rival `1` strictly **rises** at `t = 0` (`+3/10, +41/120, +49/200, +43/180 > 0`),
+     initial true-vs-rival-1 margin is negative (`-1/10, -47/120, -21/400, -17/360 < 0`), and rival
+     `1` ends strictly **above `1/2`** and above target `0` (`9/√202 < 11/√202`, `1/2 < 11/√202`;
+     `24/√5930 < 71/√5930`, `1/2 < 71/√5930`; `177/√70846 < 198/√70846`, `1/2 < 198/√70846`;
+     `159/√56570 < 176/√56570`, `1/2 < 176/√56570`), whereas in Binary-Gated Pooling ALL 3 rivals
+     strictly **fall** at `t = 0` (`-1/15, -1/20, -1/30 < 0`), all 3 velocity margins are strictly
+     positive (`+13/60, +1/5, +11/60 > 0`), and ALL 3 rivals end strictly **below `1/2`** while
+     target `0` ends strictly above `1/2` (`11/√1010, 12/√1010, 13/√1010 < 1/2 < 24/√1010`). -/
 theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
-    -- (a) Linear-Operator Readout Bridge & Decorrelated Rival Cancellation (K = 3 Super-Majority Rescue)
-    (((∀ {K D : ℕ} (M : Fin K → Matrix (Fin 4) (Fin D) ℝ) (w : Fin K → ℝ) (x : Fin D → ℝ) (y : Fin 4),
+    -- (a) Definitional Outer-Product Readout Bridge & Decorrelated Rival Cancellation (K = 3 Super-Majority Rescue)
+    (((∀ {K n : ℕ} (M : Fin K → Matrix (Fin 4) (Fin n) ℝ) (w : Fin K → ℝ) (x : Fin n → ℝ) (y : Fin 4),
         ((∑ k : Fin K, w k • M k) *ᵥ x) y = pooledScore (fun k => (M k) *ᵥ x) w y) ∧
-      (∀ {K D : ℕ} (scores : Fin K → Fin 4 → ℝ) (w : Fin K → ℝ) (x : Fin D → ℝ),
+      (∀ {K n : ℕ} (scores : Fin K → Fin 4 → ℝ) (w : Fin K → ℝ) (x : Fin n → ℝ),
         dotProduct x x = 1 →
-        (∀ k : Fin K, (sectorCovOp scores x k) *ᵥ x = scores k) ∧
-        ((∑ k : Fin K, w k • sectorCovOp scores x k) *ᵥ x) = pooledScore scores w)) ∧
+        (∀ k : Fin K, (sectorReadoutOp scores x k) *ᵥ x = scores k) ∧
+        ((∑ k : Fin K, w k • sectorReadoutOp scores x k) *ᵥ x) = pooledScore scores w)) ∧
      (∀ ε : ℝ,
         let s_eq := pooledScore (sectorScore3 (constErr3 ε)) equalWeights3
         s_eq 0 = 1 - ε ∧
@@ -2615,7 +2980,7 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
       pooledScore (sectorScore3 (constErr3 (3 / 5))) equalWeights3 0 = 2 / 5 ∧
       maxRivalScore4 (pooledScore (sectorScore3 (constErr3 (3 / 5))) equalWeights3) = 1 / 5 ∧
       topMargin4 (pooledScore (sectorScore3 (constErr3 (3 / 5))) equalWeights3) = 1 / 5)) ∧
-    -- (b) Unit-Sum Concentration Ceiling (Implicit & Isolated), Parametric powerWeights Collapse & Instantiation
+    -- (b) Unit-Sum Concentration Ceiling, Parametric powerWeights Collapse & Exact Turning Points
     ((∀ (ε w : Fin 3 → ℝ),
         let s := pooledScore (sectorScore3 ε) w
         s 0 = ∑ j : Fin 3, w j * (1 - ε j) ∧
@@ -2656,29 +3021,35 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
       topMargin4 (pooledScore (sectorScore3 heteroErr3) aggWeights3) = -(21 / 400) ∧
       pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 4) 0 = 53 / 120 ∧
       maxRivalScore4 (pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 4)) = 22 / 45 ∧
-      topMargin4 (pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 4)) = -(17 / 360))) ∧
-    -- (c) Parametric Byzantine Exclusion & Full 4-Target S³ loheRHS / Global Lyapunov Dissipation
+      topMargin4 (pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 4)) = -(17 / 360) ∧
+      topMargin4 (pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 1)) = 11 / 80 ∧
+      topMargin4 (pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 2)) = 7 / 120 ∧
+      topMargin4 (pooledScore (sectorScore3 heteroErr3) (powerWeights cohTau3 3)) = -(1 / 200) ∧
+      (∀ w0 : ℝ, 0 ≤ w0 →
+        (0 < topMargin4 (pooledScore (sectorScore3 heteroErr3) ![w0, (1 - w0) / 2, (1 - w0) / 2]) ↔
+          w0 < 15 / 19)))) ∧
+    -- (c) Parametric Byzantine Exclusion, All-p Separation on byzTau6Soft & Full 4-Target S³ loheRHS
     (((∀ (ε : Fin 3 → ℝ) (τ : Fin 6 → ℝ) (τ_min : ℝ),
         (∀ k : Fin 3, τ_min ≤ τ (k.castAdd 3)) →
         (∀ k : Fin 3, τ (Fin.natAdd 3 k) < τ_min) →
-        (∑ j : Fin 6, softGateIndicator τ τ_min j) = 3 ∧
-        (∀ j : Fin 6, 0 ≤ softGateWeights τ τ_min j) ∧
-        (∑ j : Fin 6, softGateWeights τ τ_min j) = 1 ∧
-        softGateWeights τ τ_min = hybridWeights6 ∧
-        pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min) =
+        (∑ j : Fin 6, binaryGateIndicator τ τ_min j) = 3 ∧
+        (∀ j : Fin 6, 0 ≤ binaryGateWeights τ τ_min j) ∧
+        (∑ j : Fin 6, binaryGateWeights τ τ_min j) = 1 ∧
+        binaryGateWeights τ τ_min = hybridWeights6 ∧
+        pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min) =
           pooledScore (sectorScore3 ε) equalWeights3 ∧
         ((∀ k : Fin 3, ε k / 3 < 1 - (ε 0 + ε 1 + ε 2) / 3) →
-          0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min))) ∧
+          0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min))) ∧
         ((∀ k : Fin 3, 1 / 2 < ε k ∧ ε k < 3 / 4) →
           (∀ k : Fin 3, topMargin4 (sectorScore3 ε k) < 0) ∧
-          0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min)))) ∧
+          0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min)))) ∧
       ((∀ j : Fin 6, 0 ≤ equalWeights6 j) ∧ (∑ j : Fin 6, equalWeights6 j) = 1 ∧
        (∀ j : Fin 6, 0 ≤ aggWeights6 j) ∧ (∑ j : Fin 6, aggWeights6 j) = 1 ∧
        powerWeights byzTau6 4 = ![8 / 9, 1 / 18, 1 / 18, 0, 0, 0] ∧
        (∀ j : Fin 6, 0 ≤ powerWeights byzTau6 4 j) ∧ (∑ j : Fin 6, powerWeights byzTau6 4 j) = 1 ∧
-       softGateWeights byzTau6 (1 / 4) = hybridWeights6 ∧
-       (∀ j : Fin 6, 0 ≤ softGateWeights byzTau6 (1 / 4) j) ∧
-       (∑ j : Fin 6, softGateWeights byzTau6 (1 / 4) j) = 1 ∧
+       binaryGateWeights byzTau6 (1 / 4) = hybridWeights6 ∧
+       (∀ j : Fin 6, 0 ≤ binaryGateWeights byzTau6 (1 / 4) j) ∧
+       (∑ j : Fin 6, binaryGateWeights byzTau6 (1 / 4) j) = 1 ∧
        pooledScore (sectorScoreByz6 heteroErr3) equalWeights6 0 = 1 / 5 ∧
        maxRivalScore4 (pooledScore (sectorScoreByz6 heteroErr3) equalWeights6) = 71 / 120 ∧
        topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) equalWeights6) = -(47 / 120) ∧
@@ -2688,9 +3059,17 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
        pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6 4) 0 = 53 / 120 ∧
        maxRivalScore4 (pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6 4)) = 22 / 45 ∧
        topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6 4)) = -(17 / 360) ∧
-       pooledScore (sectorScoreByz6 heteroErr3) (softGateWeights byzTau6 (1 / 4)) 0 = 2 / 5 ∧
-       maxRivalScore4 (pooledScore (sectorScoreByz6 heteroErr3) (softGateWeights byzTau6 (1 / 4))) = 13 / 60 ∧
-       topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (softGateWeights byzTau6 (1 / 4))) = 11 / 60)) ∧
+       pooledScore (sectorScoreByz6 heteroErr3) (binaryGateWeights byzTau6 (1 / 4)) 0 = 2 / 5 ∧
+       maxRivalScore4 (pooledScore (sectorScoreByz6 heteroErr3) (binaryGateWeights byzTau6 (1 / 4))) = 13 / 60 ∧
+       topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (binaryGateWeights byzTau6 (1 / 4))) = 11 / 60) ∧
+      (binaryGateWeights byzTau6Soft (1 / 4) = hybridWeights6 ∧
+       topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (binaryGateWeights byzTau6Soft (1 / 4))) = 11 / 60 ∧
+       (∀ p : ℕ, 0 < ∑ j : Fin 6, (byzTau6Soft j) ^ p ∧
+         (∀ j : Fin 6, 0 ≤ powerWeights byzTau6Soft p j) ∧
+         (∑ j : Fin 6, powerWeights byzTau6Soft p j) = 1) ∧
+       topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6Soft 1)) = -(1 / 8) ∧
+       topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6Soft 2)) = -(13 / 648) ∧
+       (∀ p : ℕ, topMargin4 (pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6Soft p)) < 0))) ∧
      (∀ (s : Fin 4 → ℝ), 0 < ∑ y : Fin 4, s y →
         let D := fourTargetDrive s
         let q := loheFourTargetCurve s
@@ -2700,6 +3079,7 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
         (∀ t : ℝ, HasDerivAt q (loheRHS (q t) (-D)) t) ∧
         (∀ t : ℝ, HasDerivAt (fun τ => quatBondEnergy (q τ) D) (-(‖loheRHS (q t) (-D)‖ ^ 2)) t) ∧
         (∀ i j : Fin 4, s i ≠ s j → ∀ t : ℝ, loheRHS (q t) (-D) ≠ 0 ∧ -(‖loheRHS (q t) (-D)‖ ^ 2) < 0) ∧
+        ((∀ i j : Fin 4, s i = s j) → ∀ t : ℝ, q t = unbiasedMidQuat4 ∧ loheRHS (q t) (-D) = 0) ∧
         (∀ y : Fin 4, HasDerivAt (fun τ => inner ℝ (q τ) (qBasis y)) (s y - (∑ j : Fin 4, s j) / 4) 0) ∧
         HasDerivAt (fun τ => quatBondEnergy (q τ) (qBasis 0)) (-(s 0 - (∑ j : Fin 4, s j) / 4)) 0 ∧
         (∀ y : Fin 4, HasDerivAt (fun τ => inner ℝ (q τ) (qBasis 0) - inner ℝ (q τ) (qBasis y))
@@ -2711,7 +3091,7 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
       let s_eq_byz := pooledScore (sectorScoreByz6 heteroErr3) equalWeights6
       let s_agg := pooledScore (sectorScoreByz6 heteroErr3) aggWeights6
       let s_pow4 := pooledScore (sectorScoreByz6 heteroErr3) (powerWeights byzTau6 4)
-      let s_hybrid := pooledScore (sectorScoreByz6 heteroErr3) (softGateWeights byzTau6 (1 / 4))
+      let s_hybrid := pooledScore (sectorScoreByz6 heteroErr3) (binaryGateWeights byzTau6 (1 / 4))
       let q_single := loheFourTargetCurve s_single
       let D_single := fourTargetDrive s_single
       let q_eq_byz := loheFourTargetCurve s_eq_byz
@@ -2729,11 +3109,13 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
         -(‖loheRHS (q_single t) (-D_single)‖ ^ 2) < 0) ∧
       HasDerivAt (fun τ => inner ℝ (q_single τ) (qBasis 0)) (1 / 5 : ℝ) 0 ∧
       HasDerivAt (fun τ => quatBondEnergy (q_single τ) (qBasis 0)) (-(1 / 5 : ℝ)) 0 ∧
+      HasDerivAt (fun τ => inner ℝ (q_single τ) (qBasis 1)) (3 / 10 : ℝ) 0 ∧
       HasDerivAt (fun τ => inner ℝ (q_single τ) (qBasis 0) - inner ℝ (q_single τ) (qBasis 1))
         (-(1 / 10 : ℝ)) 0 ∧
       Tendsto (fun t => inner ℝ (q_single t) (qBasis 0)) atTop (nhds (9 / Real.sqrt 202)) ∧
       Tendsto (fun t => inner ℝ (q_single t) (qBasis 1)) atTop (nhds (11 / Real.sqrt 202)) ∧
       9 / Real.sqrt 202 < 11 / Real.sqrt 202 ∧
+      (1 / 2 : ℝ) < 11 / Real.sqrt 202 ∧
       (∀ t : ℝ, ‖q_eq_byz t‖ = 1) ∧
       (∀ t : ℝ, HasDerivAt q_eq_byz (loheRHS (q_eq_byz t) (-D_eq_byz)) t) ∧
       (∀ t : ℝ, HasDerivAt (fun τ => quatBondEnergy (q_eq_byz τ) D_eq_byz)
@@ -2741,11 +3123,13 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
         -(‖loheRHS (q_eq_byz t) (-D_eq_byz)‖ ^ 2) < 0) ∧
       HasDerivAt (fun τ => inner ℝ (q_eq_byz τ) (qBasis 0)) (-(1 / 20 : ℝ)) 0 ∧
       HasDerivAt (fun τ => quatBondEnergy (q_eq_byz τ) (qBasis 0)) (1 / 20 : ℝ) 0 ∧
+      HasDerivAt (fun τ => inner ℝ (q_eq_byz τ) (qBasis 1)) (41 / 120 : ℝ) 0 ∧
       HasDerivAt (fun τ => inner ℝ (q_eq_byz τ) (qBasis 0) - inner ℝ (q_eq_byz τ) (qBasis 1))
         (-(47 / 120 : ℝ)) 0 ∧
       Tendsto (fun t => inner ℝ (q_eq_byz t) (qBasis 0)) atTop (nhds (24 / Real.sqrt 5930)) ∧
       Tendsto (fun t => inner ℝ (q_eq_byz t) (qBasis 1)) atTop (nhds (71 / Real.sqrt 5930)) ∧
       24 / Real.sqrt 5930 < 71 / Real.sqrt 5930 ∧
+      (1 / 2 : ℝ) < 71 / Real.sqrt 5930 ∧
       (∀ t : ℝ, ‖q_agg t‖ = 1) ∧
       (∀ t : ℝ, HasDerivAt q_agg (loheRHS (q_agg t) (-D_agg)) t) ∧
       (∀ t : ℝ, HasDerivAt (fun τ => quatBondEnergy (q_agg τ) D_agg)
@@ -2753,11 +3137,13 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
         -(‖loheRHS (q_agg t) (-D_agg)‖ ^ 2) < 0) ∧
       HasDerivAt (fun τ => inner ℝ (q_agg τ) (qBasis 0)) (77 / 400 : ℝ) 0 ∧
       HasDerivAt (fun τ => quatBondEnergy (q_agg τ) (qBasis 0)) (-(77 / 400 : ℝ)) 0 ∧
+      HasDerivAt (fun τ => inner ℝ (q_agg τ) (qBasis 1)) (49 / 200 : ℝ) 0 ∧
       HasDerivAt (fun τ => inner ℝ (q_agg τ) (qBasis 0) - inner ℝ (q_agg τ) (qBasis 1))
         (-(21 / 400 : ℝ)) 0 ∧
       Tendsto (fun t => inner ℝ (q_agg t) (qBasis 0)) atTop (nhds (177 / Real.sqrt 70846)) ∧
       Tendsto (fun t => inner ℝ (q_agg t) (qBasis 1)) atTop (nhds (198 / Real.sqrt 70846)) ∧
       177 / Real.sqrt 70846 < 198 / Real.sqrt 70846 ∧
+      (1 / 2 : ℝ) < 198 / Real.sqrt 70846 ∧
       (∀ t : ℝ, ‖q_pow4 t‖ = 1) ∧
       (∀ t : ℝ, HasDerivAt q_pow4 (loheRHS (q_pow4 t) (-D_pow4)) t) ∧
       (∀ t : ℝ, HasDerivAt (fun τ => quatBondEnergy (q_pow4 τ) D_pow4)
@@ -2765,11 +3151,13 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
         -(‖loheRHS (q_pow4 t) (-D_pow4)‖ ^ 2) < 0) ∧
       HasDerivAt (fun τ => inner ℝ (q_pow4 τ) (qBasis 0)) (23 / 120 : ℝ) 0 ∧
       HasDerivAt (fun τ => quatBondEnergy (q_pow4 τ) (qBasis 0)) (-(23 / 120 : ℝ)) 0 ∧
+      HasDerivAt (fun τ => inner ℝ (q_pow4 τ) (qBasis 1)) (43 / 180 : ℝ) 0 ∧
       HasDerivAt (fun τ => inner ℝ (q_pow4 τ) (qBasis 0) - inner ℝ (q_pow4 τ) (qBasis 1))
         (-(17 / 360 : ℝ)) 0 ∧
       Tendsto (fun t => inner ℝ (q_pow4 t) (qBasis 0)) atTop (nhds (159 / Real.sqrt 56570)) ∧
       Tendsto (fun t => inner ℝ (q_pow4 t) (qBasis 1)) atTop (nhds (176 / Real.sqrt 56570)) ∧
       159 / Real.sqrt 56570 < 176 / Real.sqrt 56570 ∧
+      (1 / 2 : ℝ) < 176 / Real.sqrt 56570 ∧
       (∀ t : ℝ, ‖q_hybrid t‖ = 1) ∧
       (∀ t : ℝ, HasDerivAt q_hybrid (loheRHS (q_hybrid t) (-D_hybrid)) t) ∧
       (∀ t : ℝ, HasDerivAt (fun τ => quatBondEnergy (q_hybrid τ) D_hybrid)
@@ -2796,14 +3184,14 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
       1 / 2 < 24 / Real.sqrt 1010)) := by
   -- Proof of Part (a)
   have hOpBridge :
-      (∀ {K D : ℕ} (M : Fin K → Matrix (Fin 4) (Fin D) ℝ) (w : Fin K → ℝ) (x : Fin D → ℝ) (y : Fin 4),
+      (∀ {K n : ℕ} (M : Fin K → Matrix (Fin 4) (Fin n) ℝ) (w : Fin K → ℝ) (x : Fin n → ℝ) (y : Fin 4),
         ((∑ k : Fin K, w k • M k) *ᵥ x) y = pooledScore (fun k => (M k) *ᵥ x) w y) ∧
-      (∀ {K D : ℕ} (scores : Fin K → Fin 4 → ℝ) (w : Fin K → ℝ) (x : Fin D → ℝ),
+      (∀ {K n : ℕ} (scores : Fin K → Fin 4 → ℝ) (w : Fin K → ℝ) (x : Fin n → ℝ),
         dotProduct x x = 1 →
-        (∀ k : Fin K, (sectorCovOp scores x k) *ᵥ x = scores k) ∧
-        ((∑ k : Fin K, w k • sectorCovOp scores x k) *ᵥ x) = pooledScore scores w) :=
+        (∀ k : Fin K, (sectorReadoutOp scores x k) *ᵥ x = scores k) ∧
+        ((∑ k : Fin K, w k • sectorReadoutOp scores x k) *ᵥ x) = pooledScore scores w) :=
     ⟨fun M w x y => linearOp_pooling_eq_pooledScore M w x y,
-     fun scores w _ hx => sectorCovOp_unit_readout scores w hx⟩
+     fun scores w _ hx => sectorReadoutOp_unit_readout scores w hx⟩
   have hSymm : ∀ ε : ℝ,
       let s_eq := pooledScore (sectorScore3 (constErr3 ε)) equalWeights3
       s_eq 0 = 1 - ε ∧
@@ -2833,12 +3221,12 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
     rw [htm]
     constructor <;> intro h <;> linarith
   have hPartA :
-      ((∀ {K D : ℕ} (M : Fin K → Matrix (Fin 4) (Fin D) ℝ) (w : Fin K → ℝ) (x : Fin D → ℝ) (y : Fin 4),
+      ((∀ {K n : ℕ} (M : Fin K → Matrix (Fin 4) (Fin n) ℝ) (w : Fin K → ℝ) (x : Fin n → ℝ) (y : Fin 4),
           ((∑ k : Fin K, w k • M k) *ᵥ x) y = pooledScore (fun k => (M k) *ᵥ x) w y) ∧
-        (∀ {K D : ℕ} (scores : Fin K → Fin 4 → ℝ) (w : Fin K → ℝ) (x : Fin D → ℝ),
+        (∀ {K n : ℕ} (scores : Fin K → Fin 4 → ℝ) (w : Fin K → ℝ) (x : Fin n → ℝ),
           dotProduct x x = 1 →
-          (∀ k : Fin K, (sectorCovOp scores x k) *ᵥ x = scores k) ∧
-          ((∑ k : Fin K, w k • sectorCovOp scores x k) *ᵥ x) = pooledScore scores w)) ∧
+          (∀ k : Fin K, (sectorReadoutOp scores x k) *ᵥ x = scores k) ∧
+          ((∑ k : Fin K, w k • sectorReadoutOp scores x k) *ᵥ x) = pooledScore scores w)) ∧
       (∀ ε : ℝ,
         let s_eq := pooledScore (sectorScore3 (constErr3 ε)) equalWeights3
         s_eq 0 = 1 - ε ∧
@@ -2955,6 +3343,7 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
   obtain ⟨hnn_eq3, hsum_eq3, hnn_agg3, hsum_agg3, hpow3_eq, hnn_pow3, hsum_pow3,
     _, _, hhetero_k0, heq3_0, heq3_M, heq3_T, hagg3_0, hagg3_M, hagg3_T,
     hpow3_0, hpow3_M, hpow3_T⟩ := hetero_3sector_eval
+  obtain ⟨hp1_T, hp2_T, hp3_T, hw0_iff⟩ := hetero_3sector_turning_points
   have hhetero_k1 : topMargin4 (sectorScore3 heteroErr3 1) = -(1 / 5) := by
     have h := (sectorScore3_single_margin heteroErr3 1 (by simp [heteroErr3]; norm_num)).2.2.2
     rw [h]; simp [heteroErr3]; norm_num
@@ -2967,18 +3356,18 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
   have hPartC1_param : ∀ (ε : Fin 3 → ℝ) (τ : Fin 6 → ℝ) (τ_min : ℝ),
       (∀ k : Fin 3, τ_min ≤ τ (k.castAdd 3)) →
       (∀ k : Fin 3, τ (Fin.natAdd 3 k) < τ_min) →
-      (∑ j : Fin 6, softGateIndicator τ τ_min j) = 3 ∧
-      (∀ j : Fin 6, 0 ≤ softGateWeights τ τ_min j) ∧
-      (∑ j : Fin 6, softGateWeights τ τ_min j) = 1 ∧
-      softGateWeights τ τ_min = hybridWeights6 ∧
-      pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min) =
+      (∑ j : Fin 6, binaryGateIndicator τ τ_min j) = 3 ∧
+      (∀ j : Fin 6, 0 ≤ binaryGateWeights τ τ_min j) ∧
+      (∑ j : Fin 6, binaryGateWeights τ τ_min j) = 1 ∧
+      binaryGateWeights τ τ_min = hybridWeights6 ∧
+      pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min) =
         pooledScore (sectorScore3 ε) equalWeights3 ∧
       ((∀ k : Fin 3, ε k / 3 < 1 - (ε 0 + ε 1 + ε 2) / 3) →
-        0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min))) ∧
+        0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min))) ∧
       ((∀ k : Fin 3, 1 / 2 < ε k ∧ ε k < 3 / 4) →
         (∀ k : Fin 3, topMargin4 (sectorScore3 ε k) < 0) ∧
-        0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (softGateWeights τ τ_min))) :=
-    fun ε τ τ_min hcoh hbyz => softGateWeights_parametric_byzantine_rescue ε τ τ_min hcoh hbyz
+        0 < topMargin4 (pooledScore (sectorScoreByz6 ε) (binaryGateWeights τ τ_min))) :=
+    fun ε τ τ_min hcoh hbyz => binaryGateWeights_parametric_byzantine_rescue ε τ τ_min hcoh hbyz
   have hPartC2 : ∀ (s : Fin 4 → ℝ), 0 < ∑ y : Fin 4, s y →
       let D := fourTargetDrive s
       let q := loheFourTargetCurve s
@@ -2988,6 +3377,7 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
       (∀ t : ℝ, HasDerivAt q (loheRHS (q t) (-D)) t) ∧
       (∀ t : ℝ, HasDerivAt (fun τ => quatBondEnergy (q τ) D) (-(‖loheRHS (q t) (-D)‖ ^ 2)) t) ∧
       (∀ i j : Fin 4, s i ≠ s j → ∀ t : ℝ, loheRHS (q t) (-D) ≠ 0 ∧ -(‖loheRHS (q t) (-D)‖ ^ 2) < 0) ∧
+      ((∀ i j : Fin 4, s i = s j) → ∀ t : ℝ, q t = unbiasedMidQuat4 ∧ loheRHS (q t) (-D) = 0) ∧
       (∀ y : Fin 4, HasDerivAt (fun τ => inner ℝ (q τ) (qBasis y)) (s y - (∑ j : Fin 4, s j) / 4) 0) ∧
       HasDerivAt (fun τ => quatBondEnergy (q τ) (qBasis 0)) (-(s 0 - (∑ j : Fin 4, s j) / 4)) 0 ∧
       (∀ y : Fin 4, HasDerivAt (fun τ => inner ℝ (q τ) (qBasis 0) - inner ℝ (q τ) (qBasis y))
@@ -2996,15 +3386,17 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
       (∀ y : Fin 4, (s y / ‖D‖ < s 0 / ‖D‖ ↔ s y < s 0)) ∧
       ((∀ r : Fin 3, s r.succ / ‖D‖ < s 0 / ‖D‖) ↔ 0 < topMargin4 s) := by
     intro s hsum
-    obtain ⟨hR, hq0, hnorm, hode, hlyap, hstrict⟩ := loheFourTargetCurve_ode_and_lyapunov hsum
+    obtain ⟨hR, hq0, hnorm, hode, hlyap, hstrict, hequil⟩ := loheFourTargetCurve_ode_and_lyapunov hsum
     obtain ⟨hvel, hprobe, hmvel, hlim, hcmp, hdom⟩ := loheFourTargetCurve_vel_and_limits hsum
-    exact ⟨hR, hq0, hnorm, hode, hlyap, hstrict, hvel, hprobe, hmvel, hlim, hcmp, hdom⟩
+    exact ⟨hR, hq0, hnorm, hode, hlyap, hstrict, hequil, hvel, hprobe, hmvel, hlim, hcmp, hdom⟩
   exact ⟨hPartA,
     ⟨hPartB1, hPartB_pow,
       ⟨hhetero_all, hhetero_k0, hhetero_k1, hhetero_k2,
         hnn_eq3, hsum_eq3, hnn_agg3, hsum_agg3, hpow3_eq, hnn_pow3, hsum_pow3,
-        heq3_0, heq3_M, heq3_T, hagg3_0, hagg3_M, hagg3_T, hpow3_0, hpow3_M, hpow3_T⟩⟩,
-    ⟨⟨hPartC1_param, byzantine_6sector_eval⟩, hPartC2, lohe_byzantine_five_regime_full4_instantiation⟩⟩
+        heq3_0, heq3_M, heq3_T, hagg3_0, hagg3_M, hagg3_T, hpow3_0, hpow3_M, hpow3_T,
+        hp1_T, hp2_T, hp3_T, hw0_iff⟩⟩,
+    ⟨⟨hPartC1_param, byzantine_6sector_eval, byzantine_soft_tau_separation⟩,
+      hPartC2, lohe_byzantine_five_regime_full4_instantiation⟩⟩
 
 end RivalCancellationAndHybridPooling
 
@@ -3012,16 +3404,16 @@ end RivalCancellationAndHybridPooling
     REGISTERED RUNG-0 NODES (2 KERNEL-CHECKED `NodeMeta` THEOREMS — BOTH `.rooted`)
     ============================================================================ -/
 
-def node_resting_ring_wta_fidelity_and_rayleigh_upset_elimination : NodeMeta :=
-  { decl := ``resting_ring_wta_fidelity_and_rayleigh_upset_elimination,
+def node_resting_ring_wta_fidelity_and_ratio_upset_elimination : NodeMeta :=
+  { decl := ``resting_ring_wta_fidelity_and_ratio_upset_elimination,
     rung := 0, kind := .proven, root := .rooted,
-    title := "RESTING-RING WINNER-TAKE-ALL FIDELITY, TIGHT FINITE-HORIZON UPSET THRESHOLD & EXPONENTIAL PRIOR-WINNER ERASURE VS. R_REST = 0 SCALE-INVARIANCE NON-ERASURE (LOHERHS & MOTHERPRIMITIVE ROOTING; deterministic r_rest = 0 witness; stochastic Rayleigh/Gaussian measures outside scope; rational proxy parameters motivated by d435/OldGap) - proves: (a) for all r1 > 0, r2 > 0, g2 < g1, T > 0, the initial-amplitude-parametrized S^3 subset H trajectory twoOscAmpQuat r1 r2 g1 g2 starts at (r1/sqrt(r1^2+r2^2), r2/sqrt(r1^2+r2^2), 0, 0), satisfies unit norm and the exact upstream ODE HasDerivAt q (loheRHS (q tau) (-diagDriveQuat ![g1, g2, 0, 0] (q tau))) tau with speed (g1-g2)*a1*a2, dissipates flat-ambient identical-site non-unitary-diagonal MotherPrimitive twoOscMotherEnergy at exact rate -(g1-g2)^2*p1*p2 = -||loheRHS||^2 < 0, and obeys the exact finite-horizon upset equivalence (q T).imI^2 < (q T).re^2 iff r2/r1 < exp((g1-g2)*T) iff log(r2/r1) < (g1-g2)*T iff (1/T)*log(r2/r1) < g1-g2 (and reverse upset iff exp((g1-g2)*T) < r2/r1); for any radial resting ring [r_rest - delta, r_rest + delta] (0 < delta < r_rest, eta = delta/r_rest in (0, 1)) and T > 0, every pair (r1, r2) in the ring satisfies both r2/r1 <= (1+eta)/(1-eta) and r1/r2 <= (1+eta)/(1-eta) and strictly converges to the true winner for all tau >= T in both orders (r1, r2) and (r2, r1) whenever g1 - g2 > ringUpsetThreshold eta T = (1/T)*log((1+eta)/(1-eta)) > 0, with exact boundary sharpness ((q_boundary T).re^2 < (q_boundary T).imI^2 iff g1 - g2 < ringUpsetThreshold eta T) at (r_rest - delta, r_rest + delta) and ringUpsetThreshold eta T -> 0 as eta -> 0+; conversely, for any r2 > 0, g2 < g1, T > 0, the explicit deterministic r_rest = 0 singularity witness upsetR1 r2 (g1-g2) T = r2/(2*exp((g1-g2)*T)) in (0, r2/2) forces exact (q T).re^2 = 1/5 < 4/5 = (q T).imI^2 (runner-up upset); instantiates rational proxy parameters motivated by d435/OldGap (eta = 1/5 ratio 3/2 > 6x lower threshold than 15-to-1; r_rest = 1/40, delta = 1/100 eta = 2/5 ratio 7/3 > 3x lower threshold) at separating drive (1/T, 0); and (b) for all r_rest > 0, lam > 0, r0 > 0, the external radial relaxation ODE restingGapRadius r_rest lam r0 t = r_rest + (r0 - r_rest)*exp(-lam*t) satisfies HasDerivAt r (-lam*(r t - r_rest)) t, stays strictly positive in [min r_rest r0, max r_rest r0] for t >= 0, has unique global fixed point r_rest with Tendsto to r_rest, and for all lam > 0, 0 < delta < r_rest < r_win, r_bg0 > 0, T > 0, g1 - g2 > ringUpsetThreshold (delta/r_rest) T erases both r_win and r_bg0 into [r_rest - delta, r_rest + delta] permanently for all t >= max (gapClearTime r_rest lam r_win delta) (gapClearTime r_rest lam r_bg0 delta) (directly certifying upset-free S^3 loheRHS victory for all tau >= T in both orderings), whereas at r_rest = 0 projective S^3 scale invariance yields restingGapRadius 0 lam r2 t / restingGapRadius 0 lam r1 t = r2/r1 and identical twoOscAmpQuat trajectories for all t (zero prior-winner erasure)",
+    title := "RESTING-RING WINNER-TAKE-ALL FIDELITY, TIGHT FINITE-HORIZON UPSET THRESHOLD & EXPONENTIAL PRIOR-WINNER ERASURE VS. R_REST = 0 SCALE-INVARIANCE NON-ERASURE (LOHERHS ROOTING + flat-ambient bilinear motherEnergy representation; deterministic, no Rayleigh measure; abelian positive S^1 quarter-circle slice of S^3 subset H; rational proxy parameters motivated by d435/OldGap) - proves: (a) for all r1 > 0, r2 > 0, g2 < g1, T > 0, the initial-amplitude-parametrized trajectory twoOscAmpQuat r1 r2 g1 g2 on the positive abelian S^1 quarter-circle slice ((q tau).imJ = 0, (q tau).imK = 0, ||q tau|| = 1) starts at (r1/sqrt(r1^2+r2^2), r2/sqrt(r1^2+r2^2), 0, 0), satisfies the exact upstream ODE HasDerivAt q (loheRHS (q tau) (-diagDriveQuat ![g1, g2, 0, 0] (q tau))) tau with speed (g1-g2)*a1*a2, dissipates the flat-ambient bilinear identical-site non-unitary-diagonal twoOscMotherEnergy at exact rate -(g1-g2)^2*(q tau).re^2*(q tau).imI^2 = -||loheRHS||^2 < 0, and obeys the exact finite-horizon lead/upset equivalences (q T).imI^2 < (q T).re^2 iff r2/r1 < exp((g1-g2)*T) iff log(r2/r1) < (g1-g2)*T iff (1/T)*log(r2/r1) < g1-g2 (and reverse upset iff exp((g1-g2)*T) < r2/r1); for any radial resting ring [r_rest - delta, r_rest + delta] (0 < delta < r_rest, eta = delta/r_rest in (0, 1)) and T > 0, every pair (r1, r2) in the ring satisfies r2/r1 <= (1+eta)/(1-eta) and r1/r2 <= (1+eta)/(1-eta) and strictly leads with the true winner for all tau >= T in both orders (r1, r2) and (r2, r1) whenever g1 - g2 > ringUpsetThreshold eta T = (1/T)*log((1+eta)/(1-eta)) > 0 (exact infimum upset-free gap), with exact boundary sharpness ((q_bd T).re^2 < (q_bd T).imI^2 iff g1 - g2 < ringUpsetThreshold eta T) and exact boundary tie ((q_bd T).re^2 = (q_bd T).imI^2 at g1 = g2 + ringUpsetThreshold eta T) at (r_rest - delta, r_rest + delta), plus ringUpsetThreshold eta T -> 0 as eta -> 0+; explicit unbounded-ratio upset witness upsetR1 r2 (g1-g2) T = r2/(2*exp((g1-g2)*T)) in (0, r2/2) (half the tie amplitude) forces exact (q T).re^2 = 1/5 < 4/5 = (q T).imI^2 for any r2 > 0, g2 < g1, T > 0; instantiates rational proxy parameters motivated by d435/OldGap (eta = 1/5 ratio 3/2 > 6x lower threshold than 15-to-1; r_rest = 1/40, delta = 1/100 eta = 2/5 ratio 7/3 > 3x lower threshold) at separating drive (1/T, 0); and (b) for all r_rest > 0, lam > 0, r0 > 0, the external radial relaxation ODE restingGapRadius r_rest lam r0 t = r_rest + (r0 - r_rest)*exp(-lam*t) satisfies HasDerivAt r (-lam*(r t - r_rest)) t, stays strictly positive in [min r_rest r0, max r_rest r0] for t >= 0, has unique global fixed point r_rest with Tendsto to r_rest, satisfies earliest-entry necessity (delta < |r0 - r_rest| and t < gapClearTime -> delta < |r t - r_rest|), and for all lam > 0, 0 < delta < r_rest < r_win, r_bg0 > 0, T > 0, g1 - g2 > ringUpsetThreshold (delta/r_rest) T erases both r_win and r_bg0 into [r_rest - delta, r_rest + delta] permanently for all t >= max (gapClearTime r_rest lam r_win delta) (gapClearTime r_rest lam r_bg0 delta) (certifying upset-free S^1 subset S^3 loheRHS lead for all tau >= T in both orderings), whereas at r_rest = 0 projective scale invariance yields restingGapRadius 0 lam r2 t / restingGapRadius 0 lam r1 t = r2/r1, identical twoOscAmpQuat trajectories for all t, and persistent (q T).re^2 = 1/5, (q T).imI^2 = 4/5 on upsetR1 for every gap duration t",
     paper := "RestingRingWinnerTakeAllAndRivalCancellation.lean; BridgeLohe.lean; MotherPrimitive.lean; TimeAsDepthAndAdaptiveSettling.lean; d435 Stage S4 M1" }
 
 def node_cross_sector_covariance_rival_cancellation_and_hybrid_pooling : NodeMeta :=
   { decl := ``cross_sector_covariance_rival_cancellation_and_hybrid_pooling,
     rung := 0, kind := .proven, root := .rooted,
-    title := "LINEAR-OPERATOR / SCORE-LEVEL CROSS-SECTOR RIVAL CANCELLATION, PARAMETRIC OVER-SHARPENING COLLAPSE, BINARY COHERENCE-GATED BYZANTINE EXCLUSION & FULL 4-TARGET S^3 LOHERHS FLOW (LOHERHS & MOTHERPRIMITIVE ROOTING; empirical sample-covariance estimation abstracted to exact linear-operator / Fin 4 score pooling; softGateWeights formalizes binary pass gate 1_{tau_k >= tau_min} with uniform survivor averaging) - proves: (a) exact linear-operator pooling ((sum_k w k * M k) *v x) y = pooledScore (fun k => M k *v x) w y and unit-query rank-1 covariance readout (sum_k w k * sectorCovOp scores x k) *v x = pooledScore scores w, plus symmetric equal pooling equalWeights3 on 3 decorrelated donors sectorScore3 yielding true 1-eps vs rival eps/3 and exact margin 1-(4/3)*eps (positive iff eps < 3/4, rescuing all super-majority regimes eps in (1/2, 3/4) where all 3 donors fail; instantiated at eps = 3/5); (b) general 3-donor threshold 0 < topMargin4 iff forall k, w k * eps k < sum_j w j * (1 - eps j), unit-sum (sum w = 1, eps k > 0) implicit and w_k-isolated concentration ceiling (1 - sum_{j != k} w j * eps j)/(2 * eps k) (<= w k forces margin <= 0, < w k forces margin < 0), parametric powerWeights simplex validity and asymptotic over-sharpening collapse (0 <= tau 1, tau 2 < tau 0 implies powerWeights tau p 0 -> 1 and topMargin4 -> 1 - 2*eps 0 < 0 whenever 1/2 < eps 0), and simplex-verified instantiation on heteroErr3 = ![11/20, 3/5, 13/20] (equalWeights3 +11/60 vs aggWeights3 -21/400 and powerWeights cohTau3 4 = ![8/9, 1/18, 1/18] -17/360); and (c) parametric Byzantine-exclusion and simplex law for softGateWeights tau tau_min (for any coherent donors tau >= tau_min and Byzantine donors tau < tau_min: denominator = 3 > 0, full simplex membership, exact recovery of hybridWeights6 and reduction to equalWeights3 on coherent donors, rescuing every error profile in (1/2, 3/4)^3), simplex-verified 6-donor Byzantine instantiation on sectorScoreByz6 heteroErr3 with byzTau6 = ![1, 1/2, 1/2, 0, 0, 0] (equalWeights6 -47/120, aggWeights6 -21/400, powerWeights byzTau6 4 -17/360 vs softGateWeights byzTau6 (1/4) +11/60), and exact FULL 4-TARGET S^3 subset H Lohe ODE loheFourTargetCurve from unbiasedMidQuat4 = (1/2)*sum qBasis y under full drive D = fourTargetDrive s = sum s y * qBasis y (zero dropped rivals, zero aliasing): proves globally for all 0 < sum s y unit norm, HasDerivAt q (loheRHS (q t) (-D)) t, global t-universal Lohe Lyapunov driving-energy dissipation HasDerivAt (fun tau => quatBondEnergy (q tau) D) (-||loheRHS (q t) (-D)||^2) t (strictly < 0 for all t whenever s i != s j), exact t = 0 alignment velocities s y - (sum s)/4, explicit initial (t = 0) true-target probe energy rate -(s 0 - (sum s)/4), initial velocity margins s 0 - s y, and full 4-target steady-state limits s y / ||D|| with dominance iff 0 < topMargin4 s; instantiated on all 5 score vectors showing strict global Lyapunov dissipation across all 5 regimes, negative initial velocity margins (-1/10, -47/120, -21/400, -17/360) and wrong-rival steady-state dominance (9/sqrt(202) < 11/sqrt(202), 24/sqrt(5930) < 71/sqrt(5930), 177/sqrt(70846) < 198/sqrt(70846), 159/sqrt(56570) < 176/sqrt(56570)) for all 4 failing rules vs Binary-Gated Hybrid Pooling, the sole regime of the five with positive initial true-vs-rival velocity margins (+13/60, +1/5, +11/60 > 0, with target 0 the sole target of the four having positive initial velocity +3/20 and initial probe energy rate -3/20 while all 3 rivals are negative -1/15, -1/20, -1/30) and full 4-target steady-state 24/sqrt(1010) > 1/2 > 13/sqrt(1010), 12/sqrt(1010), 11/sqrt(1010)",
+    title := "LINEAR-OPERATOR / SCORE-LEVEL CROSS-SECTOR RIVAL CANCELLATION, EXACT CONCENTRATION & POWER TURNING POINTS, BINARY COHERENCE-GATED BYZANTINE EXCLUSION & FULL 4-TARGET S^3 LOHERHS FLOW (LOHERHS ROOTING + flat-ambient bilinear motherEnergy representation; empirical sample-covariance estimation abstracted to exact linear-operator / outer-product readout sectorReadoutOp and Fin 4 score pooling; binaryGateWeights formalizes binary pass gate 1_{tau_k >= tau_min} with uniform survivor averaging; Parts (a)-(c1) are finite linear algebra and (c2)-(c3) steady-state limits preserve score order verbatim) - proves: (a) definitional linearity of *v ((sum_k w k * M k) *v x) y = pooledScore (fun k => M k *v x) w y and unit-query outer-product readout (sum_k w k * sectorReadoutOp scores x k) *v x = pooledScore scores w, plus symmetric equal pooling equalWeights3 on 3 decorrelated donors sectorScore3 yielding true 1-eps vs rival eps/3 and exact margin 1-(4/3)*eps (positive iff eps < 3/4, rescuing all eps in (1/2, 3/4) where all 3 donors fail; instantiated at eps = 3/5); (b) general 3-donor threshold, unit-sum implicit and w_k-isolated concentration ceiling (1 - sum_{j != k} w j * eps j)/(2 * eps k), parametric Fin 3 powerWeights simplex validity and asymptotic collapse (0 <= tau 1, tau 2 < tau 0 implies powerWeights tau p 0 -> 1 and topMargin4 -> 1 - 2*eps 0 < 0 whenever 1/2 < eps 0), and simplex-verified instantiation on heteroErr3 = ![11/20, 3/5, 13/20] with exact turning points: symmetric family ![w0, (1-w0)/2, (1-w0)/2] (0 <= w0) succeeds iff w0 < 15/19 (aggWeights3 w0 = 9/10 gives -21/400) and powerWeights cohTau3 p succeeds at p = 1 (+11/80) and p = 2 (+7/120) before crossing p* = log_2(15/2) to fail at p = 3 (-1/200) and p = 4 (-17/360) vs equalWeights3 (+11/60); and (c) parametric binary-gate rescue on Fin 6 (positions 0..2 coherent with tau >= tau_min, positions 3..5 Byzantine with tau < tau_min: denominator = 3 > 0, full simplex, exact recovery of hybridWeights6 and reduction to equalWeights3, rescuing (1/2, 3/4)^3); on byzTau6 (tau_byz = 0, where p in {1, 2} already zeros adversaries and rescues), evaluates equalWeights6 (-47/120), aggWeights6 (-21/400), powerWeights byzTau6 4 (-17/360), and binaryGateWeights byzTau6 (1/4) (+11/60); on nonzero sub-threshold byzTau6Soft = ![1, 1/2, 1/2, 1/5, 1/5, 1/5] (0 < 1/5 < 1/4), proves strict separation over ALL power exponents p in Nat: binaryGateWeights byzTau6Soft (1/4) = hybridWeights6 yields +11/60 > 0 while powerWeights byzTau6Soft p is simplex-valid for all p, yields -1/8 (p = 1) and -13/648 (p = 2), and has strictly negative topMargin4 < 0 for EVERY p in Nat; and exact FULL 4-TARGET S^3 subset H Lohe ODE loheFourTargetCurve from unbiasedMidQuat4 = (1/2)*sum qBasis y under D = fourTargetDrive s (0 < sum s y): unit norm, HasDerivAt q (loheRHS (q t) (-D)) t, global Lyapunov dissipation HasDerivAt (fun tau => quatBondEnergy (q tau) D) (-||loheRHS (q t) (-D)||^2) t with complete equilibrium dichotomy (strict < 0 whenever s i != s j; static q t = unbiasedMidQuat4 and loheRHS = 0 whenever forall i j, s i = s j), exact t = 0 velocities s y - (sum s)/4, initial probe energy rate -(s 0 - (sum s)/4), velocity margins s 0 - s y, and steady-state limits s y / ||D|| with dominance iff 0 < topMargin4 s; on the 5 regimes (noting target-0 initial velocity +1/5, +77/400, +23/120 in failing rules exceeds gated +3/20 and is NOT a discriminator), proves the rival-relative discriminator against initial overlap 1/2: in all 4 failing regimes rival 1 strictly rises at t = 0 (+3/10, +41/120, +49/200, +43/180), true-vs-rival-1 margin is negative (-1/10, -47/120, -21/400, -17/360), and rival 1 ends strictly above 1/2 and above target 0 (9/sqrt(202) < 11/sqrt(202), 1/2 < 11/sqrt(202); 24/sqrt(5930) < 71/sqrt(5930), 1/2 < 71/sqrt(5930); 177/sqrt(70846) < 198/sqrt(70846), 1/2 < 198/sqrt(70846); 159/sqrt(56570) < 176/sqrt(56570), 1/2 < 176/sqrt(56570)), whereas in Binary-Gated Pooling all 3 rivals strictly fall at t = 0 (-1/15, -1/20, -1/30), all 3 margins are positive (+13/60, +1/5, +11/60), and all 3 rivals end < 1/2 < 24/sqrt(1010)",
     paper := "RestingRingWinnerTakeAllAndRivalCancellation.lean; BridgeLohe.lean; MotherPrimitive.lean; ChiralStrategyAndGaugeComposition.lean; d435 Stage S4 M3" }
 
 end Foundation.Rung0.RestingRingWinnerTakeAllAndRivalCancellation
