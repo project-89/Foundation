@@ -168,16 +168,17 @@ zero `sorry`, zero custom axioms, zero existential witness erasure):
          `+11/80, +7/120` matching `cohTau3` (arithmetic; not kernel-stated for `Fin 6`), whereas
          `equalWeights6` (`-47/120`), `aggWeights6` (`-21/400`), and `powerWeights byzTau6 4`
          (`-17/360`) fail and `binaryGateWeights byzTau6 (1/4)` gives `+11/60`.
-       - For the parametrized profile `![1, 1/2, 1/2, b, b, b]` on `heteroErr3` with `τ_min = 1/4`,
-         `p = 2` rescues for `b² < 7/240` and `p = 1` rescues for `b < 11/120` (arithmetic; not
-         kernel-stated), so binary gating strictly beats every `p ∈ ℕ` on the sub-threshold window
+       - For the parametrized profile `![1, 1/2, 1/2, b, b, b]` (`b ≥ 0`) on `heteroErr3` with
+         `τ_min = 1/4`, `p = 2` rescues iff `b² < 7/240`, `p = 1` rescues iff `b < 11/120`, and
+         `p = 0` and every `p ≥ 3` fail for all `b ≥ 0` (arithmetic; not kernel-stated), so binary
+         gating strictly beats every `p ∈ ℕ` on the sub-threshold window
          `b ∈ (√(7/240), 1/4) ≈ (0.171, 0.25)`. On `byzTau6Soft = ![1, 1/2, 1/2, 1/5, 1/5, 1/5]`
          (`b = 1/5` inside this window), Lean kernel-proves the **all-`p` separation**:
          `binaryGateWeights byzTau6Soft (1/4) = hybridWeights6` still achieves **`+11/60 > 0`**,
          whereas `powerWeights byzTau6Soft p` is a valid simplex vector for every `p : ℕ`, yields
          `-1/8` at `p = 1` and `-13/648` at `p = 2`, and has **strictly negative margin
          `topMargin4 < 0` for EVERY `p : ℕ`** (low `p ∈ {0, 1, 2}` leaks Byzantine mass; high
-         `p ≥ 3` over-concentrates on coherent donor `0` past `w0* = 15/19`).
+         `p ≥ 3` over-concentrates donor `0`'s coherent-renormalized share past `w0* = 15/19`).
      - **(c2) Universal Constant-Drive `S³ ⊂ ℍ` `loheRHS` Great-Circle Arc under Full 4-Target Drive, Global Lyapunov Dissipation & Equilibrium Converse:**
        For EVERY `s : Fin 4 → ℝ` with `0 < ∑ y : Fin 4, s y`: constructs `loheFourTargetCurve s`
        as a great-circle arc in `span{unbiasedMidQuat4, D}` starting at
@@ -197,11 +198,11 @@ zero `sorry`, zero custom axioms, zero existential witness erasure):
        `s_agg`, `s_pow4`, `s_hybrid`; note `s_pow4` is the `p = 4` instance on `byzTau6`, past `p*`),
        proving for ALL FIVE global `loheRHS` ODE + strict global Lyapunov driving-energy dissipation
        `-‖loheRHS (q t) (-D)‖² < 0` for all `t : ℝ`.
-       The **general discriminator**, proved in `(c2)` for every `s`, compares target vs. rival: the
-       `t = 0` velocity margin `s 0 - s y` and the steady-state order, which is equivalent to
-       `0 < topMargin4 s`. Target-`0` initial velocity and target-`0` overlap `> 1/2` are **NOT**
-       discriminators (`+1/5, +77/400, +23/120` exceed gated `+3/20`, and `9/√202, 177/√70846,
-       159/√56570 > 1/2`, arithmetic; not kernel-stated). On these five instances:
+       The **general discriminator**, proved in `(c2)` for every `s` with `0 < ∑ y, s y`, compares
+       target vs. rival: the `t = 0` velocity margin `s 0 - s y` and the steady-state order, which
+       is equivalent to `0 < topMargin4 s`. Target-`0` initial velocity and target-`0` overlap `> 1/2`
+       are **NOT** discriminators (`+1/5, +77/400, +23/120` exceed gated `+3/20`, and `9/√202,
+       177/√70846, 159/√56570 > 1/2`, arithmetic; not kernel-stated). On these five instances:
        - In **all 4 failing regimes**, the initial true-vs-rival-1 velocity margin is strictly
          negative (`-1/10`, `-47/120`, `-21/400`, `-17/360 < 0`) and rival `1` ends strictly above
          target `0` (`9/√202 < 11/√202`, `24/√5930 < 71/√5930`, `177/√70846 < 198/√70846`,
@@ -209,15 +210,16 @@ zero `sorry`, zero custom axioms, zero existential witness erasure):
        - Under **Binary-Gated Pooling (`s_hybrid`)**, all three initial true-vs-rival velocity
          margins are strictly positive (`+13/60, +1/5, +11/60 > 0`) and target `0` ends strictly
          above every rival (`11/√1010, 12/√1010, 13/√1010 < 24/√1010`).
-       The rival-versus-`1/2` facts (where `1/2 = ⟪unbiasedMidQuat4, qBasis y⟫`, proved in private
-       helper `hmid_in`, not exported as a separate headline `(c2)` conjunct) hold on these five
-       instances: rival `1` rising (`+3/10, +41/120, +49/200, +43/180 > 0`) and ending above `1/2`
-       (`1/2 < 11/√202, 71/√5930, 198/√70846, 176/√56570`) is automatic for any top-scoring rival;
-       every rival falling (`-1/15, -1/20, -1/30 < 0`) and ending below `1/2` (`11/√1010, 12/√1010,
-       13/√1010 < 1/2 < 24/√1010`) guarantees success (reached here by balanced binary gating) but
-       is **NOT** required for success (`powerWeights cohTau3 1` and `2` succeed at `+11/80, +7/120`
-       while rival `1` still rises `+1/40, +7/60` and ends above `1/2` at `22/√1886, 44/√4850` —
-       arithmetic; not kernel-stated).
+       The rival-versus-`1/2` facts (where `1/2 = ⟪unbiasedMidQuat4, qBasis y⟫`, proved as the 4th
+       conjunct of private lemma `fourTargetDrive_basics` [local name `hmid_in`], not exported as a
+       separate headline `(c2)` conjunct) hold on these five instances: rival `1` rising (`+3/10,
+       +41/120, +49/200, +43/180 > 0`) and ending above `1/2` (`1/2 < 11/√202, 71/√5930, 198/√70846,
+       176/√56570`) is automatic for any strictly top-scoring rival when scores are non-negative, as
+       here (`4·max² ≥ ∑ s²`); every rival falling (`-1/15, -1/20, -1/30 < 0`) and ending below
+       `1/2` (`11/√1010, 12/√1010, 13/√1010 < 1/2 < 24/√1010`) guarantees success (reached here by
+       balanced binary gating) but is **NOT** required for success (`powerWeights cohTau3 1` and `2`
+       succeed at `+11/80, +7/120` while rival `1` still rises `+1/40, +7/60` and ends above `1/2`
+       at `22/√1886, 44/√4850` — arithmetic; not kernel-stated).
 
 SCOPE (honest; do not round up):
 - **External code boundary:** This module formalizes standalone mathematical laws motivated by the
@@ -1511,10 +1513,11 @@ noncomputable def byzTau6 : Fin 6 → ℝ :=
   ![1, 1 / 2, 1 / 2, 0, 0, 0]
 
 /-- Nonzero sub-threshold Byzantine coherence vector `![1, 1/2, 1/2, 1/5, 1/5, 1/5]`:
-on `heteroErr3` with `τ_min = 1/4` and Byzantine coherence `b`, `p = 2` rescues for `b² < 7/240`
-and `p = 1` rescues for `b < 11/120` (arithmetic; not kernel-stated), so binary gating strictly
-beats every `p : ℕ` on `b ∈ (√(7/240), 1/4) ≈ (0.171, 0.25)`, where `b = 1/5` sits (kernel-proved
-at `b = 1/5`: gating gives `+11/60`, whereas every `p : ℕ` yields strictly negative margin). -/
+on `heteroErr3` with `τ_min = 1/4` and Byzantine coherence `b ≥ 0`, `p = 2` rescues iff
+`b² < 7/240`, `p = 1` rescues iff `b < 11/120`, and `p = 0` and every `p ≥ 3` fail for all `b ≥ 0`
+(arithmetic; not kernel-stated), so binary gating strictly beats every `p : ℕ` on
+`b ∈ (√(7/240), 1/4) ≈ (0.171, 0.25)`, where `b = 1/5` sits (kernel-proved at `b = 1/5`: gating
+gives `+11/60`, whereas every `p : ℕ` yields strictly negative margin). -/
 noncomputable def byzTau6Soft : Fin 6 → ℝ :=
   ![1, 1 / 2, 1 / 2, 1 / 5, 1 / 5, 1 / 5]
 
@@ -2938,14 +2941,14 @@ survivor averaging; Parts (a)–(c1) are finite linear algebra and Part (c2)–(
        and rescues the instance with `+11/80, +7/120` matching `cohTau3` (arithmetic; not kernel-stated
        for `Fin 6`), while `equalWeights6` (`-47/120`), `aggWeights6` (`-21/400`), and
        `powerWeights byzTau6 4` (`-17/360`) fail and `binaryGateWeights byzTau6 (1/4)` achieves `+11/60`;
-     - For `![1, 1/2, 1/2, b, b, b]` on `heteroErr3` with `τ_min = 1/4`, `p = 2` rescues for
-       `b² < 7/240` and `p = 1` rescues for `b < 11/120` (arithmetic; not kernel-stated), so binary
-       gating beats every `p ∈ ℕ` strictly on `b ∈ (√(7/240), 1/4) ≈ (0.171, 0.25)`. On
-       `byzTau6Soft = ![1, 1/2, 1/2, 1/5, 1/5, 1/5]` (`b = 1/5` in this window), Lean kernel-proves
-       strict separation over **ALL `p : ℕ`**: `binaryGateWeights byzTau6Soft (1/4) = hybridWeights6`
-       achieves **`+11/60 > 0`**, whereas `powerWeights byzTau6Soft p` is a valid simplex vector for
-       all `p : ℕ`, gives `-1/8` at `p = 1` and `-13/648` at `p = 2`, and has **`topMargin4 < 0` for
-       EVERY `p : ℕ`**.
+     - For `![1, 1/2, 1/2, b, b, b]` (`b ≥ 0`) on `heteroErr3` with `τ_min = 1/4`, `p = 2` rescues
+       iff `b² < 7/240`, `p = 1` rescues iff `b < 11/120`, and `p = 0` and every `p ≥ 3` fail for
+       all `b ≥ 0` (arithmetic; not kernel-stated), so binary gating beats every `p ∈ ℕ` strictly on
+       `b ∈ (√(7/240), 1/4) ≈ (0.171, 0.25)`. On `byzTau6Soft = ![1, 1/2, 1/2, 1/5, 1/5, 1/5]`
+       (`b = 1/5` in this window), Lean kernel-proves strict separation over **ALL `p : ℕ`**:
+       `binaryGateWeights byzTau6Soft (1/4) = hybridWeights6` achieves **`+11/60 > 0`**, whereas
+       `powerWeights byzTau6Soft p` is a valid simplex vector for all `p : ℕ`, gives `-1/8` at
+       `p = 1` and `-13/648` at `p = 2`, and has **`topMargin4 < 0` for EVERY `p : ℕ`**.
    - **(c2)** Universal constant-drive `S³ ⊂ ℍ` `loheRHS` ODE tracing a great-circle arc in
      `span{unbiasedMidQuat4, D}` for EVERY `s : Fin 4 → ℝ` with `0 < ∑ y, s y`: starting from
      `unbiasedMidQuat4 = (1/2) • ∑ y, qBasis y` under full 4-target quaternion drive
@@ -2959,24 +2962,26 @@ survivor averaging; Parts (a)–(c1) are finite linear algebra and Part (c2)–(
      4-target steady-state limits `s y / ‖D‖` with `(∀ r, s r.succ / ‖D‖ < s 0 / ‖D‖) ↔ 0 < topMargin4 s`;
    - **(c3)** Five-regime full 4-target drive instantiation directly from the score functions (`s_pow4`
      is the `p = 4` instance on `byzTau6`, past `p*`): all 5 trajectories satisfy exact `loheRHS` ODE
-     + strict global Lyapunov driving-energy dissipation `-‖loheRHS (q t) (-D)‖² < 0` for all `t : ℝ`.
-     The **general discriminator**, proved in `(c2)` for every `s`, compares target vs. rival: the
-     `t = 0` velocity margin `s 0 - s y` and the steady-state order, equivalent to `0 < topMargin4 s`.
-     Target-`0` initial velocity and target-`0` overlap `> 1/2` are **NOT** discriminators
-     (`+1/5, +77/400, +23/120` exceed gated `+3/20`, and `9/√202, 177/√70846, 159/√56570 > 1/2`,
-     arithmetic; not kernel-stated). On these five instances: in all 4 failing regimes the true-vs-rival-1
-     margin is negative (`-1/10, -47/120, -21/400, -17/360`) and rival `1` ends above target `0`
-     (`9/√202 < 11/√202`, `24/√5930 < 71/√5930`, `177/√70846 < 198/√70846`, `159/√56570 < 176/√56570`);
-     under binary gating all 3 margins are positive (`+13/60, +1/5, +11/60`) and target `0` ends above
-     every rival (`11/√1010, 12/√1010, 13/√1010 < 24/√1010`). The rival-versus-`1/2` facts (where
-     `1/2 = ⟪unbiasedMidQuat4, qBasis y⟫`, proved in private helper `hmid_in`, not exported as a
-     separate headline `(c2)` conjunct) hold on these five instances: rival `1` rising (`+3/10,
-     +41/120, +49/200, +43/180`) and ending above `1/2` (`1/2 < 11/√202, 71/√5930, 198/√70846,
-     176/√56570`) is automatic for any top-scoring rival; every rival falling (`-1/15, -1/20, -1/30`)
-     and ending below `1/2` (`11/√1010, 12/√1010, 13/√1010 < 1/2 < 24/√1010`) guarantees success
-     (reached here by balanced binary gating) but is **NOT** required for success (`powerWeights
-     cohTau3 1` and `2` succeed at `+11/80, +7/120` while rival `1` still rises `+1/40, +7/60` and
-     ends above `1/2` at `22/√1886, 44/√4850` — arithmetic; not kernel-stated). -/
+     and strict global Lyapunov driving-energy dissipation `-‖loheRHS (q t) (-D)‖² < 0` for all `t : ℝ`.
+     The **general discriminator**, proved in `(c2)` for every `s` with `0 < ∑ y, s y`, compares
+     target vs. rival: the `t = 0` velocity margin `s 0 - s y` and the steady-state order, equivalent
+     to `0 < topMargin4 s`. Target-`0` initial velocity and target-`0` overlap `> 1/2` are **NOT**
+     discriminators (`+1/5, +77/400, +23/120` exceed gated `+3/20`, and `9/√202, 177/√70846,
+     159/√56570 > 1/2`, arithmetic; not kernel-stated). On these five instances: in all 4 failing
+     regimes the true-vs-rival-1 margin is negative (`-1/10, -47/120, -21/400, -17/360`) and rival `1`
+     ends above target `0` (`9/√202 < 11/√202`, `24/√5930 < 71/√5930`, `177/√70846 < 198/√70846`,
+     `159/√56570 < 176/√56570`); under binary gating all 3 margins are positive (`+13/60, +1/5,
+     +11/60`) and target `0` ends above every rival (`11/√1010, 12/√1010, 13/√1010 < 24/√1010`). The
+     rival-versus-`1/2` facts (where `1/2 = ⟪unbiasedMidQuat4, qBasis y⟫`, proved as the 4th conjunct
+     of private lemma `fourTargetDrive_basics` [local name `hmid_in`], not exported as a separate
+     headline `(c2)` conjunct) hold on these five instances: rival `1` rising (`+3/10, +41/120,
+     +49/200, +43/180`) and ending above `1/2` (`1/2 < 11/√202, 71/√5930, 198/√70846, 176/√56570`) is
+     automatic for any strictly top-scoring rival when scores are non-negative, as here
+     (`4·max² ≥ ∑ s²`); every rival falling (`-1/15, -1/20, -1/30`) and ending below `1/2`
+     (`11/√1010, 12/√1010, 13/√1010 < 1/2 < 24/√1010`) guarantees success (reached here by balanced
+     binary gating) but is **NOT** required for success (`powerWeights cohTau3 1` and `2` succeed at
+     `+11/80, +7/120` while rival `1` still rises `+1/40, +7/60` and ends above `1/2` at
+     `22/√1886, 44/√4850` — arithmetic; not kernel-stated). -/
 theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
     -- (a) Definitional Outer-Product Readout Bridge & Decorrelated Rival Cancellation (K = 3 Super-Majority Rescue)
     (((∀ {K n : ℕ} (M : Fin K → Matrix (Fin 4) (Fin n) ℝ) (w : Fin K → ℝ) (x : Fin n → ℝ) (y : Fin 4),
@@ -3011,7 +3016,7 @@ theorem cross_sector_covariance_rival_cancellation_and_hybrid_pooling :
       pooledScore (sectorScore3 (constErr3 (3 / 5))) equalWeights3 0 = 2 / 5 ∧
       maxRivalScore4 (pooledScore (sectorScore3 (constErr3 (3 / 5))) equalWeights3) = 1 / 5 ∧
       topMargin4 (pooledScore (sectorScore3 (constErr3 (3 / 5))) equalWeights3) = 1 / 5)) ∧
-    -- (b) Unit-Sum Concentration Ceiling, Parametric powerWeights Collapse & Exact Turning Points
+    -- (b) Unit-Sum Concentration Ceiling, Parametric powerWeights Collapse & Concentration Threshold / Power Instances
     ((∀ (ε w : Fin 3 → ℝ),
         let s := pooledScore (sectorScore3 ε) w
         s 0 = ∑ j : Fin 3, w j * (1 - ε j) ∧
@@ -3444,7 +3449,7 @@ def node_resting_ring_wta_fidelity_and_ratio_upset_elimination : NodeMeta :=
 def node_cross_sector_covariance_rival_cancellation_and_hybrid_pooling : NodeMeta :=
   { decl := ``cross_sector_covariance_rival_cancellation_and_hybrid_pooling,
     rung := 0, kind := .proven, root := .rooted,
-    title := "LINEAR-OPERATOR / SCORE-LEVEL CROSS-SECTOR RIVAL CANCELLATION, CONCENTRATION THRESHOLD & POWER INSTANCES, BINARY COHERENCE-GATED BYZANTINE EXCLUSION & FULL 4-TARGET DRIVE S^3 LOHERHS FLOW (LOHERHS ROOTING + flat-ambient bilinear motherEnergy representation; empirical sample-covariance estimation abstracted to exact linear-operator / outer-product readout sectorReadoutOp and Fin 4 score pooling; binaryGateWeights formalizes binary pass gate 1_{tau_k >= tau_min} with uniform survivor averaging; Parts (a)-(c1) are finite linear algebra and (c2)-(c3) steady-state limits preserve score order verbatim) - proves: (a) definitional linearity of *v ((sum_k w k * M k) *v x) y = pooledScore (fun k => M k *v x) w y and unit-query outer-product readout (sum_k w k * sectorReadoutOp scores x k) *v x = pooledScore scores w, plus symmetric equal pooling equalWeights3 on 3 decorrelated donors sectorScore3 yielding true 1-eps vs rival eps/3 and exact margin 1-(4/3)*eps (positive iff eps < 3/4, rescuing all eps in (1/2, 3/4) where all 3 donors fail; instantiated at eps = 3/5); (b) general 3-donor threshold, unit-sum implicit and w_k-isolated concentration ceiling (1 - sum_{j != k} w j * eps j)/(2 * eps k), parametric Fin 3 powerWeights simplex validity and asymptotic collapse (0 <= tau 1, 0 <= tau 2, tau 1 < tau 0, tau 2 < tau 0 implies powerWeights tau p 0 -> 1 and topMargin4 -> 1 - 2*eps 0 < 0 whenever 1/2 < eps 0), and simplex-verified instantiation on heteroErr3 = ![11/20, 3/5, 13/20]: symmetric family ![w0, (1-w0)/2, (1-w0)/2] (0 <= w0) succeeds iff w0 < 15/19 (aggWeights3 w0 = 9/10 gives -21/400), and on cohTau3 the continuous real-exponent crossing derived from w0 < 15/19 is p* = log_2(15/2) (~2.907) with Lean verifying discrete instances p = 1 (+11/80), p = 2 (+7/120), p = 3 (-1/200), p = 4 (-17/360) plus the asymptotic p -> infinity collapse law, vs equalWeights3 (+11/60); and (c) parametric binary-gate rescue on Fin 6 (positions 0..2 coherent with tau >= tau_min, positions 3..5 Byzantine with tau < tau_min: denominator = 3 > 0, full simplex, exact recovery of hybridWeights6 and reduction to equalWeights3, rescuing (1/2, 3/4)^3); on byzTau6 (tau_byz = 0, where p in {1, 2} already zeros adversaries with +11/80, +7/120 matching cohTau3, arithmetic; not kernel-stated for Fin 6), evaluates equalWeights6 (-47/120), aggWeights6 (-21/400), powerWeights byzTau6 4 (-17/360), and binaryGateWeights byzTau6 (1/4) (+11/60); for ![1, 1/2, 1/2, b, b, b] on heteroErr3 with tau_min = 1/4, p = 2 rescues for b^2 < 7/240 and p = 1 rescues for b < 11/120 (arithmetic; not kernel-stated), so binary gating beats every p in Nat strictly on b in (sqrt(7/240), 1/4) (~(0.171, 0.25)), and on byzTau6Soft (b = 1/5 in this window) Lean kernel-proves binaryGateWeights byzTau6Soft (1/4) = hybridWeights6 yields +11/60 > 0 while powerWeights byzTau6Soft p is simplex-valid for all p, yields -1/8 (p = 1) and -13/648 (p = 2), and has strictly negative topMargin4 < 0 for EVERY p in Nat; and exact constant-drive S^3 subset H Lohe ODE great-circle arc loheFourTargetCurve in span{unbiasedMidQuat4, D} under full 4-target quaternion drive D = fourTargetDrive s (0 < sum s y): unit norm, HasDerivAt q (loheRHS (q t) (-D)) t, global Lyapunov dissipation HasDerivAt (fun tau => quatBondEnergy (q tau) D) (-||loheRHS (q t) (-D)||^2) t with complete equilibrium dichotomy (strict < 0 whenever s i != s j; static q t = unbiasedMidQuat4 and loheRHS = 0 whenever forall i j, s i = s j), exact t = 0 velocities s y - (sum s)/4, initial probe energy rate -(s 0 - (sum s)/4), velocity margins s 0 - s y, and steady-state limits s y / ||D|| with dominance iff 0 < topMargin4 s; the general discriminator proved in (c2) compares target vs rival (t = 0 margin s 0 - s y and steady-state order, equivalent to 0 < topMargin4 s; target-0 initial velocity +1/5, +77/400, +23/120 exceeds gated +3/20 and failing target-0 overlaps 9/sqrt(202), 177/sqrt(70846), 159/sqrt(56570) > 1/2, arithmetic, not kernel-stated, are NOT discriminators); on the 5 instances (s_pow4 is p = 4 on byzTau6, past p*), all 4 failing rules have negative true-vs-rival-1 margin (-1/10, -47/120, -21/400, -17/360) and rival 1 ending above target 0 (9/sqrt(202) < 11/sqrt(202), 24/sqrt(5930) < 71/sqrt(5930), 177/sqrt(70846) < 198/sqrt(70846), 159/sqrt(56570) < 176/sqrt(56570)) whereas binary gating has positive margins (+13/60, +1/5, +11/60) and target 0 ending above every rival (11/sqrt(1010), 12/sqrt(1010), 13/sqrt(1010) < 24/sqrt(1010)); the rival-vs-1/2 facts (1/2 = <unbiasedMidQuat4, qBasis y>, proved in private helper hmid_in, not exported as a separate headline (c2) conjunct) hold on these 5 instances: rival 1 rising (+3/10, +41/120, +49/200, +43/180) and ending > 1/2 is automatic for any top-scoring rival, while every rival falling (-1/15, -1/20, -1/30) and ending < 1/2 guarantees success (reached by balanced gating) but is NOT required for success (powerWeights cohTau3 1 and 2 succeed at +11/80, +7/120 while rival 1 still rises +1/40, +7/60 and ends > 1/2 at 22/sqrt(1886), 44/sqrt(4850), arithmetic; not kernel-stated)",
+    title := "LINEAR-OPERATOR / SCORE-LEVEL CROSS-SECTOR RIVAL CANCELLATION, CONCENTRATION THRESHOLD & POWER INSTANCES, BINARY COHERENCE-GATED BYZANTINE EXCLUSION & FULL 4-TARGET DRIVE S^3 LOHERHS FLOW (LOHERHS ROOTING + flat-ambient bilinear motherEnergy representation; empirical sample-covariance estimation abstracted to exact linear-operator / outer-product readout sectorReadoutOp and Fin 4 score pooling; binaryGateWeights formalizes binary pass gate 1_{tau_k >= tau_min} with uniform survivor averaging; Parts (a)-(c1) are finite linear algebra and (c2)-(c3) steady-state limits preserve score order verbatim) - proves: (a) definitional linearity of *v ((sum_k w k * M k) *v x) y = pooledScore (fun k => M k *v x) w y and unit-query outer-product readout (sum_k w k * sectorReadoutOp scores x k) *v x = pooledScore scores w, plus symmetric equal pooling equalWeights3 on 3 decorrelated donors sectorScore3 yielding true 1-eps vs rival eps/3 and exact margin 1-(4/3)*eps (positive iff eps < 3/4, rescuing all eps in (1/2, 3/4) where all 3 donors fail; instantiated at eps = 3/5); (b) general 3-donor threshold, unit-sum implicit and w_k-isolated concentration ceiling (1 - sum_{j != k} w j * eps j)/(2 * eps k), parametric Fin 3 powerWeights simplex validity and asymptotic collapse (0 <= tau 1, 0 <= tau 2, tau 1 < tau 0, tau 2 < tau 0 implies powerWeights tau p 0 -> 1 and topMargin4 -> 1 - 2*eps 0 < 0 whenever 1/2 < eps 0), and simplex-verified instantiation on heteroErr3 = ![11/20, 3/5, 13/20]: symmetric family ![w0, (1-w0)/2, (1-w0)/2] (0 <= w0) succeeds iff w0 < 15/19 (aggWeights3 w0 = 9/10 gives -21/400), and on cohTau3 the continuous real-exponent crossing derived from w0 < 15/19 is p* = log_2(15/2) (~2.907) with Lean verifying discrete instances p = 1 (+11/80), p = 2 (+7/120), p = 3 (-1/200), p = 4 (-17/360) plus the asymptotic p -> infinity collapse law, vs equalWeights3 (+11/60); and (c) parametric binary-gate rescue on Fin 6 (positions 0..2 coherent with tau >= tau_min, positions 3..5 Byzantine with tau < tau_min: denominator = 3 > 0, full simplex, exact recovery of hybridWeights6 and reduction to equalWeights3, rescuing (1/2, 3/4)^3); on byzTau6 (tau_byz = 0, where p in {1, 2} already zeros adversaries with +11/80, +7/120 matching cohTau3, arithmetic; not kernel-stated for Fin 6), evaluates equalWeights6 (-47/120), aggWeights6 (-21/400), powerWeights byzTau6 4 (-17/360), and binaryGateWeights byzTau6 (1/4) (+11/60); for ![1, 1/2, 1/2, b, b, b] (b >= 0) on heteroErr3 with tau_min = 1/4, p = 2 rescues iff b^2 < 7/240, p = 1 rescues iff b < 11/120, and p = 0 and every p >= 3 fail for all b >= 0 (arithmetic; not kernel-stated), so binary gating beats every p in Nat strictly on b in (sqrt(7/240), 1/4) (~(0.171, 0.25)), and on byzTau6Soft (b = 1/5 in this window) Lean kernel-proves binaryGateWeights byzTau6Soft (1/4) = hybridWeights6 yields +11/60 > 0 while powerWeights byzTau6Soft p is simplex-valid for all p, yields -1/8 (p = 1) and -13/648 (p = 2), and has strictly negative topMargin4 < 0 for EVERY p in Nat; and exact constant-drive S^3 subset H Lohe ODE great-circle arc loheFourTargetCurve in span{unbiasedMidQuat4, D} under full 4-target quaternion drive D = fourTargetDrive s (0 < sum s y): unit norm, HasDerivAt q (loheRHS (q t) (-D)) t, global Lyapunov dissipation HasDerivAt (fun tau => quatBondEnergy (q tau) D) (-||loheRHS (q t) (-D)||^2) t with complete equilibrium dichotomy (strict < 0 whenever s i != s j; static q t = unbiasedMidQuat4 and loheRHS = 0 whenever forall i j, s i = s j), exact t = 0 velocities s y - (sum s)/4, initial probe energy rate -(s 0 - (sum s)/4), velocity margins s 0 - s y, and steady-state limits s y / ||D|| with dominance iff 0 < topMargin4 s; the general discriminator proved in (c2) for every s with 0 < sum s compares target vs rival (t = 0 margin s 0 - s y and steady-state order, equivalent to 0 < topMargin4 s; target-0 initial velocity +1/5, +77/400, +23/120 exceeds gated +3/20 and failing target-0 overlaps 9/sqrt(202), 177/sqrt(70846), 159/sqrt(56570) > 1/2, arithmetic, not kernel-stated, are NOT discriminators); on the 5 instances (s_pow4 is p = 4 on byzTau6, past p*), all 4 failing rules have negative true-vs-rival-1 margin (-1/10, -47/120, -21/400, -17/360) and rival 1 ending above target 0 (9/sqrt(202) < 11/sqrt(202), 24/sqrt(5930) < 71/sqrt(5930), 177/sqrt(70846) < 198/sqrt(70846), 159/sqrt(56570) < 176/sqrt(56570)) whereas binary gating has positive margins (+13/60, +1/5, +11/60) and target 0 ending above every rival (11/sqrt(1010), 12/sqrt(1010), 13/sqrt(1010) < 24/sqrt(1010)); the rival-vs-1/2 facts (1/2 = <unbiasedMidQuat4, qBasis y>, proved as the 4th conjunct of private lemma fourTargetDrive_basics [local name hmid_in], not exported as a separate headline (c2) conjunct) hold on these 5 instances: rival 1 rising (+3/10, +41/120, +49/200, +43/180) and ending > 1/2 is automatic for any strictly top-scoring rival when scores are non-negative, as here (4*max^2 >= sum s^2), while every rival falling (-1/15, -1/20, -1/30) and ending < 1/2 guarantees success (reached by balanced gating) but is NOT required for success (powerWeights cohTau3 1 and 2 succeed at +11/80, +7/120 while rival 1 still rises +1/40, +7/60 and ends > 1/2 at 22/sqrt(1886), 44/sqrt(4850), arithmetic; not kernel-stated)",
     paper := "RestingRingWinnerTakeAllAndRivalCancellation.lean; BridgeLohe.lean; MotherPrimitive.lean; ChiralStrategyAndGaugeComposition.lean; d435 Stage S4 M3" }
 
 end Foundation.Rung0.RestingRingWinnerTakeAllAndRivalCancellation
