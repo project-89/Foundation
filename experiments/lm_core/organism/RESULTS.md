@@ -1,6 +1,6 @@
 # What the Resonant Organism Has Shown
 
-*Last updated: 2026-12-02 (through `DESIGN 11.416` / unified `2,625`-node Foundation `main`).*
+*Last updated: 2026-12-02 (through `DESIGN 11.417` / unified `2,627`-node Foundation `main`).*
 
 This is a **selected ledger** of the claims supported on fresh seeds under
 preregistration, registered non-fresh confirmations, preregistered tests that
@@ -177,19 +177,19 @@ and the registered Living Vacuum failures (`11.276`, `11.286`, `11.316–11.322`
 
 ## 6. Machine-Checked Lean 4 Proof Library
 
-As of `DESIGN 11.416` (2026-12-02, unified `main`), `Foundation/` contains **483 `.lean` modules** (`306,753` total lines including `Foundation.lean`)
-and **2,625 registered nodes** (`2,624` kernel-proven, `1` `.assumed` definition
-`K_BKT = 2/π` in `Rung1_EM_2D/Critical.lean`; **zero `sorry`**; all `2,624` proven
+As of `DESIGN 11.417` (2026-12-02, unified `main`), `Foundation/` contains **484 `.lean` modules** (`309,966` total lines including `Foundation.lean`)
+and **2,627 registered nodes** (`2,626` kernel-proven, `1` `.assumed` definition
+`K_BKT = 2/π` in `Rung1_EM_2D/Critical.lean`; **zero `sorry`**; all `2,626` proven
 nodes use only Lean's standard three axioms `[propext, Classical.choice, Quot.sound]`;
-rung-clean; root-flag checked; `yaml.safe_load` verified clean across all `2,625` nodes).
+rung-clean; root-flag checked; `yaml.safe_load` verified clean across all `2,627` nodes).
 Authoritative machine status lives in
 [`generated/registry.yaml`](../../../generated/registry.yaml); a prose guide
 lives in [`docs/LEAN_ATLAS_2026-11-07.md`](../../../docs/LEAN_ATLAS_2026-11-07.md).
 
-Root-class breakdown: `144` `spine`, `393` `rooted`, `102` `controller`, `39`
+Root-class breakdown: `144` `spine`, `395` `rooted`, `102` `controller`, `39`
 `scaffold`, `1,640` `mathematics`, `307` `unrooted`.
 
 Highlights directly backing the unified organism, embodied cognition, and Platonic Zero-NN physics:
 - **`MotherSpine.lean` & `SpineOrganismBridge.lean` (`11.360`):** Unified matrix-oscillator energy generating both twisted $U(1)$ organism dynamics and curved $SU(2)$ frames, plus the mute-home monopole-blindness identity.
-- **Embodied Living Mind & Organ 4 Waves 7–19 (`25` new modules, `+161` nodes):** Waves 7–18 (`CausalSequenceChaining` through `EquivarianceBlindSpotAndHomeostaticTailStability` `+2` `.rooted` Dual-Family `APPROVE`) and **Wave 19 (`11.415`, `+2` `.rooted` Rung-0 thms):** **`RestingRingWinnerTakeAllAndRivalCancellation.lean`** (`3,455` lines, directly hitting `Foundation.Rung0.loheRHS` + flat-ambient bilinear `MotherPrimitive.motherEnergy`, zero `∃`: tight resting-ring `[r_rest - δ, r_rest + δ]` ratio-upset threshold & `r_rest = 0` projective scale-invariance non-erasure converse; linear-operator readout bridge, `w0* = 15/19` concentration turning point, universal all-`p` separation on sub-threshold Byzantine `byzTau6Soft` where binary gating hits `+11/60` while EVERY `p : ℕ` power rule fails, & full 4-target drive `S³` `loheRHS` global Lyapunov flow; unanimous Dual-Family Cold-Start `Neon xhigh R3 0B/0S/0m` + zero-truncation `claude-opus-5-5[1m] xhigh R4 0B/0S`).
+- **Embodied Living Mind & Organ 4 Waves 7–20 (`26` new modules, `+163` nodes):** Waves 7–18 (`CausalSequenceChaining` through `EquivarianceBlindSpotAndHomeostaticTailStability` `+2` `.rooted` Dual-Family `APPROVE`), **Wave 19 (`11.415`, `+2` `.rooted` Rung-0 thms):** `RestingRingWinnerTakeAllAndRivalCancellation.lean` (`3,455` lines, unanimous Dual-Family `Neon R3 0B/0S/0m` + `Opus 5.5 R4 0B/0S`), and **Wave 20 (`11.417`, `+2` `.rooted` Rung-0 thms):** **`CorrelatedByzantineFrontierAndHeadroomStability.lean`** (`3,212` lines, directly hitting `Foundation.Rung0.loheRHS` + flat-ambient bilinear `Foundation.Rung0.motherEnergy`, zero `∃`: exact `2/3` monotone vs. `3/4` unrestricted simplex Pareto frontier & universal no-go over ALL nonnegative `Monotone f`, zero-verifier linear Gram-lockstep repulsion [`γ_lock = 5/2` uniform on `(2/3, 3/4)`] + `ε = 0` symmetry converse & exact grounded-anchor majority iff `m_bad < m_good*(1-ε)`; exact two-sided Michaelis–Menten finite-horizon lag sandwich `[1-α/2, 1-α)`, continuous-time `contHbarOsc` + `saturatingBoundedTarget` sub-ceiling reversals, & differential `S¹ ⊂ S³` `loheRHS` recruitment phase flip; unanimous Dual-Family Cold-Start `Neon xhigh R2 0B/0S/0m` + zero-truncation `claude-opus-5-5[1m] xhigh R2 0B/0S`).
 - **Platonic / Zero-NN / Compression Spine (`36` new modules, `+503` nodes):** Modules `1–31` — including Modules `23–30` (`FoldCoreGaugeCapitalBridge`, `NonAbelianGaugeFoldAndChannelCompetition`, `GaugeCoherenceCapitalAndMetriplecticDynamics`, `UnifiedGaugeMetriplecticAscent`, `RawTokenHankelRealizationAndNewtonSnapping`, `StateConditionedBranchingAndShadowIllusion`) and Dual-Family R2 PASS **Module 31** (`+3` nodes: `OrthogonalTensorBindingPoEAndConvexEM`) + Crown Jewel **`CoherenceCapitalPlatonicLohe.lean`** (`19` theorems, `2` `.rooted`).
