@@ -78,7 +78,7 @@ representations; zero `sorry`, zero custom axioms, zero existential witness eras
        `0` at `ε = 2/3`), establishing `2/3` as the exact monotone single-sector frontier vs. `3/4`
        unrestricted. Also kernel-proves necessity of `τ 1 ≤ τ_b ∨ τ 2 ≤ τ_b` via the explicit
        counter-regime witness `ε = 17/25 > 2/3`, `τ = ![0, 1, 1, 1/2, 1/2, 1/2]` (only `τ 0 ≤ τ_b`,
-       giving donor `0` the same weight `3/20` as Byzantine donors under `f x = if 1 ≤ x then 1 else 3/20`),
+       giving donor `0` the same `f`-value `3/20` [normalized weight `3/52`] as Byzantine donors under `f x = if 1 ≤ x then 1 else 3/20`),
        which is simplex-valid and achieves `topMargin4 = +1 / 325 > 0`.
      - **Concrete Specialization on `overlapTau6` at `ε = 7 / 10`:**
        Proves `equalWeights6` yields `-7/15`, every binary threshold `τ_min ≤ 1` and every power
@@ -118,8 +118,8 @@ representations; zero `sorry`, zero custom axioms, zero existential witness eras
           margin `1 - (4/3) * ε` (`> 0` for `ε < 3/4`).
        3. **Exact `m = 2` (`m_good = 1, m_bad = 1`) Collapse Converse:** For EVERY `ε > 0`, honest
           `1, 2` score `(1 - ε)/2 < 1/2` strictly below Byzantine `3, 4, 5` (honest `0` ties at
-          `1/2`), forcing `topMargin4 < 0` for EVERY nonnegative `Monotone f` both for all `ε > 2/3`
-          AND specifically at `ε = 1/2` (kernel-proved directly via `s 0 - s 1 = (f(1/4) - 3 f(1/2))/Z < 0`).
+          `1/2`); the kernel explicitly proves `topMargin4 < 0` for EVERY nonnegative `Monotone f`
+          both for all `ε > 2/3` AND at `ε = 1/2` (via `s 0 - s 1 = (f(1/4) - 3 f(1/2))/Z < 0`).
        4. **Explicit Instantiations (`ε = 1/2` vs `ε = 7/10`):** At `ε = 1/2`, `m = 2` (`1, 1`)
           fails for every nonnegative `Monotone f` (`topMargin4 < 0`), whereas `m = 4` (`3, 1`)
           rescues (`1/4 < 3/8 < 1/2`, `γ_anc = 5/16` recovers `hybridWeights6` with `+1/3 > 0`).
@@ -151,8 +151,9 @@ representations; zero `sorry`, zero custom axioms, zero existential witness eras
        `smoothDampedBgHbarStep h α bg hCap - h = headroomFactor h bg hCap * (linearEmaBgHbarStep h α bg - h)`
        for `h < hCap, h < bg` (strict per-step lag for `α > 0`; downward steps `bg ≤ h` are plain
        linear EMA), ceiling-approach `headroomFactor h (h + Δ) hCap → 0` paired with asymptotic
-       relative headroom-closing fraction `(Δ / ((hCap - h) + Δ)) → 1` as `h → hCap⁻` (identical
-       asymptotic relative rate to the ceiling flow!).
+       relative headroom-closing fraction `(Δ / ((hCap - h) + Δ)) → 1` as `h → hCap⁻` for fixed
+       positive excess `Δ > 0` (matching the ceiling rate only when `bg` stays bounded above `hCap`,
+       whereas at the boundary `bg ≡ hCap` each step closes exactly `α / 2` of remaining headroom).
      - **Exact Matched-Rate Identity & Two-Sided Finite-Horizon Lag Sandwich:**
        1. `hCap - (hCap - h0) * (1 - α)^n = linearEmaBgHbarTraj h0 α hCap n = contHbarOsc h0 hCap (-Real.log (1 - α)) n`
           (proving the upper envelope IS the matched-rate continuous ceiling cure!).
@@ -163,7 +164,8 @@ representations; zero `sorry`, zero custom axioms, zero existential witness eras
           `hCap - (hCap - h0) * (1 - α / 2)^n ≤ smoothDampedBgHbarTraj h0 α hCap bg n < hCap`,
           implying `Tendsto (smoothDampedBgHbarTraj h0 α hCap bg) atTop (nhds hCap)` and explicit
           finite clearance `c_tgt < smoothDampedBgHbarTraj ... n` for all
-          `n ≥ mmLagClearStep h0 hCap c_tgt α` (rate lag is at most `2×`, NEVER permanent trapping!).
+          `n ≥ mmLagClearStep h0 hCap c_tgt α` (per-step headroom-closing fraction lies in
+          `[α / 2, α)`, exponential rate ratio `log(1 - α) / log(1 - α / 2) > 2`, NEVER permanent trapping!).
      - **Seed-`43616`-Motivated Rational Proxy (`h0 = 4/5, hCap = 17/20, α = 1/10, bg ≡ 1`):**
        Proves BOTH short-horizon lag (`headroomFactor = 1/5`, step `1 = 201/250`, step `2 < 1619/2000 < 83/100 < 419/500 = linearEma`,
        exact `n ≤ 4` envelope window `env 4 < 41/50 < env 5`) AND matched-scale converses
@@ -207,8 +209,10 @@ representations; zero `sorry`, zero custom axioms, zero existential witness eras
        - **Concrete Seed-`43616`-Motivated Proxy Composing `saturatingBoundedTarget` Directly:**
          Sets `hTgt_sat := saturatingBoundedTarget (4/5) (17/20) 1 (1/20) = 21/25 < 17/20`, proving
          `hbarCrossTime (4/5) hTgt_sat (83/100) κ = (1/κ) * Real.log 4` (and `< 2` at `κ = 1`,
-         clearing `83/100` before `t = 2` with zero overshoot via stiffer `κ = 1`, whereas at
-         matched `κ = 1/10` `contHbarOsc (4/5) (17/20) (1/10) 2 < 41/50`), certifying the `(41/50, 9/10)`
+         clearing `83/100` before `t = 2` with zero overshoot via stiffer `κ = 1`—a stiffness
+         freedom shared symmetrically by `smoothDampedBgHbarTraj` for larger `α ∈ (0, 1)`—whereas
+         at first-order-matched `κ = α = 1/10` [exact matched rate `-Real.log (1 - α) = log(10/9)`]
+         `contHbarOsc (4/5) (17/20) (1/10) 2 < 41/50`), certifying the `(41/50, 9/10)`
          window directly on `contHbarOsc (4/5) hTgt_sat κ t`, certifying MM's short-horizon lag at
          `n = 2` (`< 41/50`) vs. permanent `(41/50, 9/10)` recruitment for all `n ≥ 10` (`bg ≡ 1`),
          AND certifying the explicit sub-ceiling window reversal at `c_cluster' = 169/200 ∈ (21/25, 17/20)`
@@ -232,7 +236,7 @@ SCOPE (honest; do not round up):
     (non-monotone single-sector rules such as `f x = if x = 1/2 then 0 else 1` on `overlapTau6`
     escape and recover `hybridWeights6`), and requires `τ 1 ≤ τ_b ∨ τ 2 ≤ τ_b` (necessity
     kernel-proved via `ε = 17/25`, `τ = ![0, 1, 1, 1/2, 1/2, 1/2]`, `f x = if 1 ≤ x then 1 else 3/20`,
-    where donor `0` shares weight `3/20` with the Byzantine donors and `topMargin4 = +1/325 > 0`).
+    where donor `0` shares `f`-value `3/20` (normalized weight `3/52`) with the Byzantine donors and `topMargin4 = +1/325 > 0`).
     (Algebraic inequalities in `(a)` and `(b2)` hold without explicit `[0, 1]` clipping on `ε`,
     though `sectorScoreByz6 (constErr3 ε)` is a nonnegative score profile only on `ε ∈ [0, 1]`.)
   - Part `(b1)`'s zero-verifier linear Gram-lockstep repulsion exploits the geometric asymmetry
@@ -255,14 +259,18 @@ SCOPE (honest; do not round up):
   - `saturatingBoundedTarget` is continuous and piecewise-smooth (`C^∞` on `(-∞, hFloor)` and
     `(hFloor, ∞)`), with a non-differentiable `C^0` ReLU hinge at `bg = hFloor` (not globally `C^1`).
   - **Exact lag-vs-rate disclosure:** Part `(a)` proves finite-horizon lag of
-    `smoothDampedBgHbarTraj` (sandwiched between `1 - α/2` and `1 - α`, so lag is at most `2×` in
-    rate and `h_MM → hCap` as `n → ∞` under `bg k ≥ hCap`, with identical asymptotic relative rate
-    as `h → hCap⁻`), NOT permanent trapping. The upper envelope `hCap - (hCap - h0)*(1 - α)^n`
-    equals `contHbarOsc h0 hCap (-Real.log (1 - α)) n` identically. Thus on the Seed-`43616`-motivated
-    proxy (`α = 1/10`), clearing `83/100` by `t = 2` relies on `contHbarOsc`'s zero-overshoot
-    freedom to pick a stiffer rate `κ` (e.g. `κ = 1`, proved to cross `< 2` even with reachable
-    `hTgt = 21/25 < 17/20`), whereas at matched `κ = 1/10` `contHbarOsc ... 2 < 41/50` also lags at
-    `t = 2`, while MM permanently enters `(41/50, 9/10)` for all `n ≥ 10`.
+    `smoothDampedBgHbarTraj` (sandwiched between `1 - α/2` and `1 - α`, so the per-step
+    headroom-closing fraction lies in `[α/2, α)` with exponential rate ratio
+    `log(1 - α)/log(1 - α/2) > 2`, and `h_MM → hCap` as `n → ∞` under `bg k ≥ hCap`; matching the
+    ceiling's asymptotic relative rate requires `bg` to stay bounded strictly above `hCap`, whereas
+    at the boundary `bg ≡ hCap` each step closes `α/2`), NOT permanent trapping. The upper envelope
+    `hCap - (hCap - h0)*(1 - α)^n` equals `contHbarOsc h0 hCap (-Real.log (1 - α)) n` identically.
+    Thus on the Seed-`43616`-motivated proxy (`α = 1/10`), clearing `83/100` by `t = 2` via stiffer
+    `κ = 1` (proved to cross `< 2` even with reachable `hTgt = 21/25 < 17/20`) uses a zero-overshoot
+    stiffness freedom shared symmetrically by `smoothDampedBgHbarTraj` (via larger `α ∈ (0, 1)`),
+    whereas at first-order-matched `κ = α = 1/10` (exact matched rate `-Real.log (1 - α) = log(10/9)`)
+    `contHbarOsc ... 2 < 41/50` also lags at `t = 2`, while MM permanently enters `(41/50, 9/10)`
+    for all `n ≥ 10`.
   - In Part `(b)`, `velHeadroomMM < velBoundedTarget` holds specifically at the asymptotic ceiling
     target `hTgt = hCap` (`h < hCap < bg`); for any reachable sub-ceiling target `hTgt < hCap`,
     both velocity (`0 < velHeadroomMM hTgt bg hCap κ`) and the recruitment window on
@@ -3198,7 +3206,7 @@ def node_correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape
 def node_headroom_lag_bounds_and_continuous_hbar_oscillator_stability : NodeMeta :=
   { decl := ``headroom_lag_bounds_and_continuous_hbar_oscillator_stability,
     rung := 0, kind := .proven, root := .rooted,
-    title := "MICHAELIS-MENTEN HEADROOM TWO-SIDED FINITE-HORIZON LAG BOUNDS, CONTINUOUS-TIME BOUNDED-TARGET HOMEOSTATIC OSCILLATOR ODE & DIFFERENTIAL VS. COMMON-MODE-BLIND S^3 SUBSET H LOHERHS RECRUITMENT (LOHERHS ROOTING + flat-ambient bilinear identical-site non-unitary-diagonal Foundation.Rung0.motherEnergy representation twoOscMotherEnergy on positive abelian S^1 quarter-circle slice {⟨a1, a2, 0, 0⟩} subset S^3 subset H; Parts (a)-(b) are deterministic scalar discrete/continuous familiarity dynamics; adiabatic frozen-h separation in Part (c) where phase flip reduces verbatim to sign(c - h); rational proxy parameters motivated by d436 M3 seed 43616) - proves: (a) reusing Wave 18's smoothDampedBgHbarStep and smoothDampedBgHbarTraj alongside uncapped linearEmaBgHbarStep/Traj: exact recurrence of linearEmaBgHbarTraj, exact upward attenuation 0 < headroomFactor h bg hCap < 1 for h < hCap, h < bg with smoothDampedBgHbarStep h alpha bg hCap - h = headroomFactor * (linearEmaBgHbarStep - h) (strict lag for alpha > 0; downward moves are plain linear EMA), ceiling-approach headroomFactor -> 0 paired with asymptotic relative headroom-closing fraction Delta/((hCap - h) + Delta) -> 1 as h -> hCap-, exact matched-rate identity hCap - (hCap - h0)*(1 - alpha)^n = linearEmaBgHbarTraj h0 alpha hCap n = contHbarOsc h0 hCap (-log(1 - alpha)) n, and EXACT TWO-SIDED FINITE-HORIZON LAG SANDWICH hCap - (hCap - h0)*(1 - alpha/2)^n <= smoothDampedBgHbarTraj h0 alpha hCap bg n < hCap - (hCap - h0)*(1 - alpha)^n (upper bound for arbitrary bg : Nat -> R and n >= 1, strictly below linearEma when hCap < bg; lower bound, Tendsto -> hCap, and explicit clearance step mmLagClearStep for all streams bg t >= hCap, proving rate lag is at most 2x and NEVER permanent trapping), instantiated on Seed-43616-motivated proxy (h0 = 4/5, hCap = 17/20, alpha = 1/10, bg = 1: headroomFactor = 1/5, step 1 = 201/250, step 2 < 1619/2000 < 83/100 < 419/500 = linearEma, env 4 < 41/50 < env 5, AND matched-scale converses forall n >= 10, 41/50 < h_MM n < 17/20, 83/100 < h_MM 18, contHbarOsc (4/5) (17/20) (1/10) 2 < 41/50); (b) continuous piecewise-smooth (C^0 ReLU hinge at bg = hFloor, not C^1) saturatingBoundedTarget globally in [hFloor, hCap) with Tendsto -> hCap; continuous-time contHbarOsc h0 hTgt kappa t solving exact ODE dh/dt = kappa*(hTgt - h) with zero overshoot (< hTgt <= hCap), strict monotonicity, Tendsto -> hTgt, and explicit crossing time hbarCrossTime > 0 with earliest-entry necessity and permanent clearance; exact instantaneous velocity dominance velHeadroomMM < velBoundedTarget AT ASYMPTOTIC CEILING TARGET hTgt = hCap (h < hCap < bg, kappa > 0, ratio 1 + (hCap - h)/(bg - h) in (1, 2), right-limit 2 as bg -> hCap+), paired with exact SUB-CEILING TARGET VELOCITY REVERSAL kappa*(hTgt - hTgt) = 0 < velHeadroomMM hTgt bg hCap kappa for hTgt < hCap < bg; and (c) exact S^1 subset S^3 subset H loheRHS dichotomy via twoOscAmpQuat and twoOscMotherEnergy: active-vs-active common-mode cancellation vs stored-register against unshifted spare oscillator twoOscAmpQuat 1 1 (c - h) 0 (unit norm, imJ = imK = 0, exact loheRHS ODE, twoOscMotherEnergy dissipation -||loheRHS||^2 strictly < 0 when c != h and static loheRHS = 0 at h = c, tau = 0 stored-register velocity (c - h)/(2*sqrt(2)), exact phase-flip iff at h = c); separation-window phase-flip certificate for h0 < c_cluster < h_sep < hTgt < c_true (c_cluster flips from t = 0 false merge to permanent t > hbarCrossTime spare recruitment while c_true retention holds for ALL t : R); finite-horizon MM lag vs exact SUB-CEILING WINDOW REVERSAL on h0 < hTgt < c_cluster' < hCap (contHbarOsc stays < c_cluster' in permanent false merge for all t : R while smoothDampedBgHbarTraj permanently clears c_cluster' into spare recruitment for all n >= mmLagClearStep); and Seed-43616-motivated proxy composing reachable hTgt_sat = saturatingBoundedTarget (4/5) (17/20) 1 (1/20) = 21/25 directly into contHbarOsc (hbarCrossTime = (1/kappa)*log 4, < 2 at stiffer kappa = 1 with zero overshoot, vs matched kappa = 1/10 still < 41/50 at t = 2), certifying MM lag at n = 2 vs permanent (41/50, 9/10) recruitment for all n >= 10, AND certifying the explicit sub-ceiling reversal at c_cluster' = 169/200 (contHbarOsc < 169/200 forever vs 169/200 < h_MM n for all n >= 50)",
+    title := "MICHAELIS-MENTEN HEADROOM TWO-SIDED FINITE-HORIZON LAG BOUNDS, CONTINUOUS-TIME BOUNDED-TARGET HOMEOSTATIC OSCILLATOR ODE & DIFFERENTIAL VS. COMMON-MODE-BLIND S^3 SUBSET H LOHERHS RECRUITMENT (LOHERHS ROOTING + flat-ambient bilinear identical-site non-unitary-diagonal Foundation.Rung0.motherEnergy representation twoOscMotherEnergy on positive abelian S^1 quarter-circle slice {⟨a1, a2, 0, 0⟩} subset S^3 subset H; Parts (a)-(b) are deterministic scalar discrete/continuous familiarity dynamics; adiabatic frozen-h separation in Part (c) where phase flip reduces verbatim to sign(c - h); rational proxy parameters motivated by d436 M3 seed 43616) - proves: (a) reusing Wave 18's smoothDampedBgHbarStep and smoothDampedBgHbarTraj alongside uncapped linearEmaBgHbarStep/Traj: exact recurrence of linearEmaBgHbarTraj, exact upward attenuation 0 < headroomFactor h bg hCap < 1 for h < hCap, h < bg with smoothDampedBgHbarStep h alpha bg hCap - h = headroomFactor * (linearEmaBgHbarStep - h) (strict lag for alpha > 0; downward moves are plain linear EMA), ceiling-approach headroomFactor -> 0 paired with fixed-excess Delta > 0 relative headroom-closing fraction Delta/((hCap - h) + Delta) -> 1 as h -> hCap- (matching the ceiling rate only when bg stays bounded above hCap; at boundary bg = hCap each step closes alpha/2), exact matched-rate identity hCap - (hCap - h0)*(1 - alpha)^n = linearEmaBgHbarTraj h0 alpha hCap n = contHbarOsc h0 hCap (-log(1 - alpha)) n, and EXACT TWO-SIDED FINITE-HORIZON LAG SANDWICH hCap - (hCap - h0)*(1 - alpha/2)^n <= smoothDampedBgHbarTraj h0 alpha hCap bg n < hCap - (hCap - h0)*(1 - alpha)^n (upper bound for arbitrary bg : Nat -> R and n >= 1, strictly below linearEma when hCap < bg; lower bound, Tendsto -> hCap, and explicit clearance step mmLagClearStep for all streams bg t >= hCap, bounding per-step headroom-closing fraction to [alpha/2, alpha) [exponential rate ratio log(1 - alpha)/log(1 - alpha/2) > 2] and proving NEVER permanent trapping), instantiated on Seed-43616-motivated proxy (h0 = 4/5, hCap = 17/20, alpha = 1/10, bg = 1: headroomFactor = 1/5, step 1 = 201/250, step 2 < 1619/2000 < 83/100 < 419/500 = linearEma, env 4 < 41/50 < env 5, AND matched-scale converses forall n >= 10, 41/50 < h_MM n < 17/20, 83/100 < h_MM 18, contHbarOsc (4/5) (17/20) (1/10) 2 < 41/50); (b) continuous piecewise-smooth (C^0 ReLU hinge at bg = hFloor, not C^1) saturatingBoundedTarget globally in [hFloor, hCap) with Tendsto -> hCap; continuous-time contHbarOsc h0 hTgt kappa t solving exact ODE dh/dt = kappa*(hTgt - h) with zero overshoot (< hTgt <= hCap), strict monotonicity, Tendsto -> hTgt, and explicit crossing time hbarCrossTime > 0 with earliest-entry necessity and permanent clearance; exact instantaneous velocity dominance velHeadroomMM < velBoundedTarget AT ASYMPTOTIC CEILING TARGET hTgt = hCap (h < hCap < bg, kappa > 0, ratio 1 + (hCap - h)/(bg - h) in (1, 2), right-limit 2 as bg -> hCap+), paired with exact SUB-CEILING TARGET VELOCITY REVERSAL kappa*(hTgt - hTgt) = 0 < velHeadroomMM hTgt bg hCap kappa for hTgt < hCap < bg; and (c) exact S^1 subset S^3 subset H loheRHS dichotomy via twoOscAmpQuat and twoOscMotherEnergy: active-vs-active common-mode cancellation vs stored-register against unshifted spare oscillator twoOscAmpQuat 1 1 (c - h) 0 (unit norm, imJ = imK = 0, exact loheRHS ODE, twoOscMotherEnergy dissipation -||loheRHS||^2 strictly < 0 when c != h and static loheRHS = 0 at h = c, tau = 0 stored-register velocity (c - h)/(2*sqrt(2)), exact phase-flip iff at h = c); separation-window phase-flip certificate for h0 < c_cluster < h_sep < hTgt < c_true (c_cluster flips from t = 0 false merge to permanent t > hbarCrossTime spare recruitment while c_true retention holds for ALL t : R); finite-horizon MM lag vs exact SUB-CEILING WINDOW REVERSAL on h0 < hTgt < c_cluster' < hCap (contHbarOsc stays < c_cluster' in permanent false merge for all t : R while smoothDampedBgHbarTraj permanently clears c_cluster' into spare recruitment for all n >= mmLagClearStep); and Seed-43616-motivated proxy composing reachable hTgt_sat = saturatingBoundedTarget (4/5) (17/20) 1 (1/20) = 21/25 directly into contHbarOsc (hbarCrossTime = (1/kappa)*log 4, < 2 at stiffer kappa = 1 with zero overshoot [stiffness freedom shared symmetrically by MM via larger alpha in (0, 1)], vs first-order-matched kappa = alpha = 1/10 [exact matched rate log(10/9)] still < 41/50 at t = 2), certifying MM lag at n = 2 vs permanent (41/50, 9/10) recruitment for all n >= 10, AND certifying the explicit sub-ceiling reversal at c_cluster' = 169/200 (contHbarOsc < 169/200 forever vs 169/200 < h_MM n for all n >= 50)",
     paper := "CorrelatedByzantineFrontierAndHeadroomStability.lean; EquivarianceBlindSpotAndHomeostaticTailStability.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; BridgeLohe.lean; MotherPrimitive.lean; d436 Stage S5 M3" }
 
 end Foundation.Rung0.CorrelatedByzantineFrontierAndHeadroomStability
