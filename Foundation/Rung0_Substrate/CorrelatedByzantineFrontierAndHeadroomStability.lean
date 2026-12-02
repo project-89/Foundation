@@ -1,30 +1,32 @@
 /-
 Rung 0 (substrate) — CORRELATED-BIAS BYZANTINE POOLING PARETO FRONTIER, GRAM-LOCKSTEP &
-GROUNDED-ANCHOR ESCAPES, AND MICHAELIS–MENTEN HEADROOM TRAPPING VS. CONTINUOUS-TIME
+GROUNDED-ANCHOR ESCAPES, AND MICHAELIS–MENTEN HEADROOM LAG BOUNDS VS. CONTINUOUS-TIME
 BOUNDED-TARGET HOMEOSTATIC OSCILLATOR STABILITY ON `S³ ⊂ ℍ`
 (Wave 20 formalization motivated by the Stage S5 `d436` discoveries `M2`, `M3`, and `D6`,
 together with their Stage `S6` pure-geometry resolutions).
 
 UPSTREAM SPINE ROOTS VS. SUPPORTING SCAFFOLDS (honest inventory):
-- **Genuine upstream Spine-rooted objects reached directly by theorem types (`Tools/GenViews.lean`):**
+- **Genuine upstream Spine-rooted object reached directly by theorem types (`Tools/GenViews.lean`):**
   - Theorem 1 (`correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape`):
-    `Foundation.Rung0.loheRHS` and `MotherPrimitive.motherEnergy` (direct appearance in Part `(c)`
-    via Wave 19's `loheFourTargetCurve` and `quatBondEnergy`: exact global continuous-time **full
-    4-target** `S³ ⊂ ℍ` Lohe ODE `HasDerivAt q (loheRHS (q t) (-D)) t` tracing a great-circle arc
-    in `span{unbiasedMidQuat4, D}` under the full 4-target quaternion drive `D = fourTargetDrive s`,
-    paired with the flat-ambient bilinear `MotherPrimitive.motherEnergy` representation
-    `quatBondEnergy (q t) D` for global Lyapunov dissipation `-‖loheRHS (q t) (-D)‖² < 0` and
-    initial true-target probe alignment `quatBondEnergy (q t) (qBasis 0)`).
-  - Theorem 2 (`headroom_trapping_dichotomy_and_continuous_hbar_oscillator_stability`):
-    `Foundation.Rung0.loheRHS` and `MotherPrimitive.motherEnergy` (direct appearance in Part `(c)`
-    via Wave 19's `twoOscAmpQuat` and `twoOscMotherEnergy`: exact global continuous-time
-    two-oscillator competition ODE on the positive abelian `S¹` quarter-circle slice
-    `{⟨a1, a2, 0, 0⟩} ⊂ S³ ⊂ ℍ`,
+    `Foundation.Rung0.loheRHS` (direct appearance in Part `(c)` via Wave 19's `loheFourTargetCurve`:
+    exact global continuous-time **full 4-target** `S³ ⊂ ℍ` Lohe ODE
+    `HasDerivAt q (loheRHS (q t) (-D)) t` tracing a great-circle arc in `span{unbiasedMidQuat4, D}`
+    under the full 4-target quaternion drive `D = fourTargetDrive s`, paired with the flat-ambient
+    bilinear `Foundation.Rung0.motherEnergy` representation `quatBondEnergy (q t) D` for global
+    Lyapunov dissipation `-‖loheRHS (q t) (-D)‖² < 0` and initial true-target probe alignment
+    `quatBondEnergy (q t) (qBasis 0)`).
+  - Theorem 2 (`headroom_lag_bounds_and_continuous_hbar_oscillator_stability`):
+    `Foundation.Rung0.loheRHS` (direct appearance in Part `(c)` via Wave 19's `twoOscAmpQuat`:
+    exact global continuous-time two-oscillator competition ODE on the positive abelian `S¹`
+    quarter-circle slice `{⟨a1, a2, 0, 0⟩} ⊂ S³ ⊂ ℍ`,
     `HasDerivAt q (loheRHS (q τ) (-diagDriveQuat ![c - h, 0, 0, 0] (q τ))) τ`, paired with the
-    flat-ambient bilinear identical-site non-unitary-diagonal `MotherPrimitive.motherEnergy`
+    flat-ambient bilinear identical-site non-unitary-diagonal `Foundation.Rung0.motherEnergy`
     representation `twoOscMotherEnergy (c - h) 0 (q s)` dissipating at exact rate
     `-‖loheRHS (q τ) (-diagDriveQuat ![c - h, 0, 0, 0] (q τ))‖²`).
-- **Upstream Rung-0 modules compositionally reused:**
+- **Upstream `.mathematics` / `.rooted` geometric & structural scaffolds consumed:**
+  - `Foundation.Rung0.motherEnergy` (`MotherPrimitive.lean`, reached in the definition-unfolding
+    closure of both theorem types via flat-ambient bilinear `quatBondEnergy` / `twoOscMotherEnergy`;
+    not itself in `GenViews.spineRootedObjects`).
   - Wave 18 (`EquivarianceBlindSpotAndHomeostaticTailStability`): `smoothDampedBgHbarStep`,
     `smoothDampedBgHbarTraj`.
   - Wave 19 (`RestingRingWinnerTakeAllAndRivalCancellation`): `qBasis`, `quatBondEnergy`,
@@ -34,205 +36,244 @@ UPSTREAM SPINE ROOTS VS. SUPPORTING SCAFFOLDS (honest inventory):
     `binaryGateWeights`, `unbiasedMidQuat4`, `fourTargetDrive`, `loheFourTargetCurve`,
     `resting_ring_wta_fidelity_and_ratio_upset_elimination`, and
     `cross_sector_covariance_rival_cancellation_and_hybrid_pooling`.
-  - Underlying Rung-0 substrate: `MotherPrimitive.motherEnergy`, `BridgeLohe` (`loheRHS`,
-    `loheRHS_eq_neg_tangentProj`), `TimeAsDepthAndAdaptiveSettling` (`diagDriveQuat`), and
-    `ChiralStrategyAndGaugeComposition` (`procrustesBondCoupling`, `procrustesConn`, `colVec`,
-    `embedRectToComplex`, `procrustes_gauge_transport_exact_optimality_and_noncommutativity`).
+  - Underlying Rung-0 substrate: `BridgeLohe` (`loheRHS`, `loheRHS_eq_neg_tangentProj`),
+    `TimeAsDepthAndAdaptiveSettling` (`diagDriveQuat`), and `ChiralStrategyAndGaugeComposition`
+    (`procrustesBondCoupling`, `procrustesConn`, `colVec`, `embedRectToComplex`,
+    `procrustes_gauge_transport_exact_optimality_and_noncommutativity`).
 
 WHAT THIS MODULE PROVES (2 kernel-checked Rung-0 `NodeMeta` theorems; both genuinely `.rooted`
-onto `Foundation.Rung0.loheRHS` and `MotherPrimitive.motherEnergy`; zero `sorry`, zero custom
-axioms, zero existential witness erasure):
+onto `Foundation.Rung0.loheRHS` with flat-ambient bilinear `Foundation.Rung0.motherEnergy`
+representations; zero `sorry`, zero custom axioms, zero existential witness erasure):
 
 1. **Correlated-Bias Byzantine Pooling Pareto Frontier, Universal Monotone Single-Sector
    Impossibility, Linear Gram-Lockstep Repulsion & Grounded-Anchor Majority Law on Full 4-Target
    `S³ ⊂ ℍ` `loheRHS` (`correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape`,
-   `.rooted` via `Foundation.Rung0.loheRHS` & `MotherPrimitive.motherEnergy`):**
-   - **(a) Exact 2-Donor (`2/3`) vs. 3-Donor (`3/4`) Thresholds & Universal Monotone Single-Sector
-     Impossibility (`d436 M2`):**
+   `.rooted` via `Foundation.Rung0.loheRHS`):**
+   - **(a) Exact Unrestricted (`3/4`) vs. Monotone Single-Sector (`2/3`) Simplex Pareto Frontier &
+     Universal Monotone Single-Sector Impossibility (`d436 M2`):**
      - Proves `twoDonorWeights3 = ![1/2, 1/2, 0]` is a valid probability simplex vector yielding
-       exact `topMargin4 = 1 - (3/2) * ε` for `0 ≤ ε`, positive iff `ε < 2 / 3` (`0` at `ε = 2/3`,
-       `< 0` for `ε > 2/3`), strictly tighter than 3-donor `equalWeights3`'s sharp threshold
-       `ε < 3 / 4`; hence on the entire super-majority band `ε ∈ (2/3, 3/4)` (instantiated at
-       `ε = 7/10`: `+1/15 > 0` vs. `-1/20 < 0`), 3-donor equal pooling strictly succeeds while
-       2-donor equal pooling strictly fails.
-     - **Universal Monotone Single-Sector No-Go Theorem:** Defines general monotone single-sector
-       pooling `monoScoreWeights f τ k = f (τ k) / ∑ j, f (τ j)`. For **EVERY** `ε > 2 / 3`,
-       **EVERY** 6-donor self-consistency profile `τ : Fin 6 → ℝ` whose 3 Byzantine donors share a
-       common score `τ_b` that beats or ties at least one non-colliding honest donor
-       (`τ 1 ≤ τ_b ∨ τ 2 ≤ τ_b`), and **EVERY** nonnegative monotone weighting function
+       exact `topMargin4 = 1 - (3/2) * ε` for `0 ≤ ε`, positive iff `ε < 2 / 3` (`0` at `ε = 2/3`),
+       strictly tighter than 3-donor `equalWeights3`'s exact sharp iff
+       `0 < topMargin4 (pooledScore (sectorScore3 (constErr3 ε)) equalWeights3) ↔ ε < 3 / 4`; hence
+       on `(2/3, 3/4)` (`ε = 7/10`: `+1/15 > 0` vs. `-1/20 < 0`), 3-donor equal pooling strictly
+       succeeds while 2-donor fails.
+     - **Exact Unrestricted Simplex Pareto Upper Bound (`3/4` Frontier):** Proves for EVERY `ε ≤ 1`
+       and EVERY probability simplex vector `w : Fin 6 → ℝ` (`∀ k, 0 ≤ w k`, `∑ k, w k = 1`),
+       `topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε)) w) ≤ 1 - (4 / 3 : ℝ) * ε`
+       (attained identically by `hybridWeights6`, `gramAntiCollusionWeights`, and anchor-gated
+       pooling, establishing `3/4` as the exact unrestricted simplex frontier).
+     - **Universal Monotone Single-Sector No-Go Theorem (`2/3` Frontier):** Defines general
+       monotone single-sector pooling `monoScoreWeights f τ k = f (τ k) / ∑ j, f (τ j)`. For
+       **EVERY** `ε > 2 / 3`, **EVERY** 6-donor self-consistency profile `τ : Fin 6 → ℝ` whose 3
+       Byzantine donors share a common score `τ_b` beating or tying at least one non-colliding
+       honest donor (`τ 1 ≤ τ_b ∨ τ 2 ≤ τ_b`), and **EVERY** nonnegative monotone weighting function
        `f : ℝ → ℝ` (`Monotone f`, `∀ x, 0 ≤ f x`) with `0 < ∑ j, f (τ j)`:
        `monoScoreWeights f τ` lies on the probability simplex AND
        `topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε)) (monoScoreWeights f τ)) < 0`
-       strictly — simultaneously covering every threshold gate, power law `τ^p`, sigmoid, smoothstep,
-       and exponential softmax. Also proves sharpness of `ε = 2/3` via the explicit boundary tie `0`
-       on `overlapTau6 = ![1, 1, 2/5, 1/2, 1/2, 1/2]` under the threshold `1_{x ≥ 3/4}`.
+       strictly — simultaneously covering every threshold gate, clamped nonnegative power law
+       `(max x 0)^p`, sigmoid, smoothstep, and exponential softmax.
+     - **Exact `2/3` Monotone Attainment & Necessity of `τ 1 ≤ τ_b ∨ τ 2 ≤ τ_b`:**
+       Proves on `overlapTau6 = ![1, 1, 2/5, 1/2, 1/2, 1/2]` under `1_{x ≥ 3/4}` exact parametric
+       attainment `topMargin4 = 1 - (3/2) * ε` for `0 ≤ ε` (`0 < topMargin4 ↔ ε < 2/3`, exact tie
+       `0` at `ε = 2/3`), establishing `2/3` as the exact monotone single-sector frontier vs. `3/4`
+       unrestricted. Also kernel-proves necessity of `τ 1 ≤ τ_b ∨ τ 2 ≤ τ_b` via the explicit
+       counter-regime witness `ε = 17/25 > 2/3`, `τ = ![0, 1, 1, 1/2, 1/2, 1/2]` (only `τ 0 ≤ τ_b`,
+       giving donor `0` the same weight `3/20` as Byzantine donors under `f x = if 1 ≤ x then 1 else 3/20`),
+       which is simplex-valid and achieves `topMargin4 = +1 / 325 > 0`.
      - **Concrete Specialization on `overlapTau6` at `ε = 7 / 10`:**
-       Proves every binary threshold `τ_min ≤ 1` (`binaryGateWeights overlapTau6 τ_min`) and every
-       power exponent `p : ℕ` (`powerWeights overlapTau6 p`) is simplex-valid yet yields
-       `topMargin4 < 0` on `sectorScoreByz6 (constErr3 (7/10))` (with `equalWeights6` giving
-       `-7/15 < 0`), while on the clean 3-donor profile `cohOverlapTau3 = ![1, 1, 2/5]`, every
-       threshold `1/2 < τ_min ≤ 1` reduces to `twoDonorWeights3` and fails with `-1/20 < 0`.
-   - **(b) Two Exact Pure-Geometry Escapes Beyond Single-Sector Self-Consistency + Exact Converses:**
+       Proves `equalWeights6` yields `-7/15`, every binary threshold `τ_min ≤ 1` and every power
+       `p : ℕ` (`powerWeights overlapTau6 p`) is simplex-valid yet yields `topMargin4 < 0` on
+       `sectorScoreByz6 (constErr3 (7/10))`, while on the clean 3-donor profile
+       `cohOverlapTau3 = ![1, 1, 2/5]`, thresholds in `(2/5, 1]` collapse to `twoDonorWeights3`
+       (`-1/20`, which includes the `1/2 < τ_min ≤ 1` band forced by rejecting Byzantine `τ_b = 1/2`
+       on `overlapTau6`), whereas `τ_min ≤ 2/5` recovers `equalWeights3` (`+1/15`).
+   - **(b) Two Exact Pure-Geometry Escapes Beyond Monotone Single-Sector Rules + Exact Converses:**
      - **(b1) Escape 1 — Zero-Verifier, Zero-Anchor Linear Gram-Lockstep Repulsion & `ε = 0`
        Symmetry Converse:**
-       Defines the pairwise score Gram matrix `donorGram scores j k = ∑ y, scores j y * scores k y`,
-       off-diagonal lockstep row sum `lockstepRowSum scores k = ∑ j ∈ univ.erase k, donorGram scores k j`,
-       and upper-bounded anti-collusion gate `gramAntiCollusionWeights scores γ_lock`.
-       Proves exact closed-form row sums on `sectorScoreByz6 (constErr3 ε)` for ALL `ε : ℝ`:
-       honest `k = 0` equals `2 * (1 - ε)^2 + 3 * ε`, honest `k = 1, 2` equal `2 * (1 - ε)^2`,
-       and Byzantine `k = 3, 4, 5` equal `2 + ε`, with exact gaps `2 * ε * (1 - ε)` and
-       `ε * (5 - 2 * ε)` and canonical midpoint `2 + ε^2` equidistant by `ε * (1 - ε)` from both
-       sides. For EVERY `ε, γ_lock : ℝ` with `2*(1 - ε)^2 + 3*ε < γ_lock < 2 + ε` (which itself
-       forces `0 < ε < 1`, with canonical midpoint `2 + ε^2` lying inside for every `ε ∈ (0, 1)`),
-       proves denominator `= 3 > 0`, full probability simplex membership, exact recovery
-       `gramAntiCollusionWeights = hybridWeights6`, reduction to `equalWeights3`, and exact margin
-       `1 - (4/3) * ε` (strictly `> 0` across `(0, 3/4)`, rescuing the entire Pareto wall
-       `(2/3, 3/4)` completely independent of `τ`). Proves the **honest `ε = 0` symmetry converse**:
-       at `ε = 0`, `lockstepRowSum = 2` identically for all 6 donors, so EVERY `γ_lock : ℝ` yields
-       exact `topMargin4 = 0` (`equalWeights6` for `2 < γ_lock`, zero vector for `γ_lock ≤ 2`).
+       Defines the pairwise score Gram matrix `donorGram`, off-diagonal lockstep row sum
+       `lockstepRowSum`, and upper-bounded anti-collusion gate `gramAntiCollusionWeights`. Proves
+       exact closed-form row sums on `sectorScoreByz6 (constErr3 ε)` for ALL `ε : ℝ`: honest `0`
+       equals `2 * (1 - ε)^2 + 3 * ε`, honest `1, 2` equal `2 * (1 - ε)^2`, and Byzantine `3, 4, 5`
+       equal `2 + ε`, with gaps `2 * ε * (1 - ε)`, `ε * (5 - 2 * ε)` and canonical midpoint
+       `2 + ε^2` equidistant by `ε * (1 - ε)`. For EVERY `ε, γ_lock : ℝ` with
+       `2*(1 - ε)^2 + 3*ε < γ_lock < 2 + ε` (forcing `0 < ε < 1`), proves denominator `= 3 > 0`,
+       full simplex membership, exact recovery `hybridWeights6`, and exact Pareto-optimal margin
+       `1 - (4/3) * ε` (`> 0` for `ε < 3/4`, independent of `τ`), with `2 + ε^2` covering all
+       `ε ∈ (0, 3/4)` and the **single uniform constant `γ_lock = 5 / 2`** covering the entire
+       Pareto band `ε ∈ (2/3, 3/4)`. Proves the **honest `ε = 0` symmetry converse**: at `ε = 0`,
+       `lockstepRowSum = 2` identically for all 6 donors, so `2 < γ_lock` yields the genuine
+       simplex tie `equalWeights6` (`topMargin4 = 0`) while `γ_lock ≤ 2` rejects all 6 donors and
+       returns the non-simplex zero vector (`∑ w = 0`, `topMargin4 = 0` via Lean's `0 / 0 = 0`).
      - **(b2) Escape 2 — Minimal Grounded-Anchor Residual & Exact Byzantine-Anchor Majority Law
        (`d436 D6`):**
-       Defines `meanAnchorScore scores m_good m_bad k = (m_good * scores k 0 + m_bad * scores k 1) / (m_good + m_bad)`
-       and reuses Wave 19's `binaryGateWeights`. Proves:
+       Defines `meanAnchorScore` and reuses Wave 19's `binaryGateWeights`. Proves:
        1. For clean anchors (`m_bad = 0, 1 ≤ m_good`) and ALL `ε, γ_anc : ℝ` with `0 < γ_anc ≤ 1 - ε`
           (including `ε = 0`, breaking the lockstep symmetry converse!), `binaryGateWeights` recovers
-          `hybridWeights6` with exact margin `1 - (4/3) * ε` (`1 > 0` at `ε = 0`).
-       2. **Exact Parametric Majority Law:** For ALL `ε ≥ 0` and `0 < m_good + m_bad`, all 3
-          honest donors strictly beat all 3 Byzantine donors in `meanAnchorScore` **iff**
+          `hybridWeights6` with margin `1 - (4/3) * ε` (`+1` at `ε = 0`).
+       2. **Exact Parametric Majority Law:** For ALL `ε ≥ 0` and `0 < m_good + m_bad`, all 3 honest
+          donors strictly beat all 3 Byzantine donors in `meanAnchorScore` **iff**
           `(m_bad : ℝ) < (m_good : ℝ) * (1 - ε)`, in which case every
           `γ_anc ∈ (m_bad / (m_good + m_bad), m_good * (1 - ε) / (m_good + m_bad)]` yields
           denominator `= 3`, full simplex membership, `binaryGateWeights = hybridWeights6`, and
-          margin `1 - (4/3) * ε` (`> 0` whenever `ε < 3/4`).
+          margin `1 - (4/3) * ε` (`> 0` for `ε < 3/4`).
        3. **Exact `m = 2` (`m_good = 1, m_bad = 1`) Collapse Converse:** For EVERY `ε > 0`, honest
-          `1, 2` score `(1 - ε) / 2 < 1 / 2` strictly below Byzantine `3, 4, 5` (and honest `0`
-          ties at `1/2`); hence for EVERY `ε > 2 / 3` and EVERY nonnegative `Monotone f` with
-          positive denominator, `monoScoreWeights f (meanAnchorScore ... 1 1)` yields `topMargin4 < 0`.
+          `1, 2` score `(1 - ε)/2 < 1/2` strictly below Byzantine `3, 4, 5` (honest `0` ties at
+          `1/2`), forcing `topMargin4 < 0` for EVERY nonnegative `Monotone f` both for all `ε > 2/3`
+          AND specifically at `ε = 1/2` (kernel-proved directly via `s 0 - s 1 = (f(1/4) - 3 f(1/2))/Z < 0`).
        4. **Explicit Instantiations (`ε = 1/2` vs `ε = 7/10`):** At `ε = 1/2`, `m = 2` (`1, 1`)
-          fails separation (`1/4 < 1/2`), whereas `m = 4` (`3, 1`) succeeds (`1/4 < 3/8 < 1/2`,
-          `γ_anc = 5/16` recovers `hybridWeights6` with `+1/3 > 0`). At `ε = 7/10`, `m = 4` (`3, 1`)
-          still fails (`9/40 < 1/4`, so EVERY nonnegative `Monotone f` gives `topMargin4 < 0`),
-          whereas `m = 5` (`4, 1`) yields `1/5 < 6/25 < 19/50` (`γ_anc = 11/50` recovers
-          `hybridWeights6` with `+1/15 > 0`).
-   - **(c) Full 4-Target Drive `S³ ⊂ ℍ` `loheRHS` & Global Lyapunov `MotherPrimitive.motherEnergy`
-     Coupling at `ε = 7 / 10`:**
-     - For EVERY nonnegative `Monotone f` on `overlapTau6` with `0 < ∑ j, f (overlapTau6 j)`:
-       proves `∑ y, s_mono y = 1 > 0`, exact `S³ ⊂ ℍ` `loheRHS` ODE + strict global Lyapunov
-       dissipation `d/dt quatBondEnergy (q_mono t) D_mono = -‖loheRHS (q_mono t) (-D_mono)‖² < 0`,
-       and exact failure of target-`0` steady-state dominance
-       `¬ (∀ r : Fin 3, s_mono r.succ / ‖D_mono‖ < s_mono 0 / ‖D_mono‖)`.
-     - Under BOTH Gram-lockstep repulsion (`γ_lock = 5/2`, zero anchors, independent of `τ`) AND
-       grounded anchors (`m_good = 4, m_bad = 1, γ_anc = 11/50`), proves exact coincidence with
-       `hybridWeights6`, score vector `![3/10, 7/30, 7/30, 7/30]`, exact `loheRHS` ODE + strict
-       global Lyapunov dissipation `-‖loheRHS‖² < 0`, exact `t = 0` velocities (`+1/20` true,
-       `-1/60` every rival, `+1/15 > 0` true-vs-rival velocity margins against all 3 rivals,
-       probe energy rate `-1/20`), and exact steady-state limits `9 / √228` vs `7 / √228` satisfying
-       `7 / √228 < 1/2 < 9 / √228`.
+          fails for every nonnegative `Monotone f` (`topMargin4 < 0`), whereas `m = 4` (`3, 1`)
+          rescues (`1/4 < 3/8 < 1/2`, `γ_anc = 5/16` recovers `hybridWeights6` with `+1/3 > 0`).
+          At `ε = 7/10`, `m = 4` (`3, 1`) gives `9/40 < 1/4` and fails for every nonnegative
+          `Monotone f`, whereas `m = 5` (`4, 1`) gives `1/5 < 6/25 < 19/50` and rescues at
+          `γ_anc = 11/50` with `+1/15 > 0`.
+   - **(c) Full 4-Target Drive `S³ ⊂ ℍ` `loheRHS` & Flat-Ambient Bilinear `motherEnergy` Coupling at
+     `ε = 7 / 10`:**
+     - Every nonnegative `Monotone f` on `overlapTau6` (`0 < ∑ f (overlapTau6 j)`) yields unit score
+       sum, exact `loheRHS` ODE, strict global Lyapunov dissipation
+       `d/dt quatBondEnergy (q_mono t) D_mono = -‖loheRHS (q_mono t) (-D_mono)‖² < 0`, and failure
+       of target-`0` steady-state dominance.
+     - Both Gram-lockstep repulsion (`γ_lock = 5/2`) and grounded anchors (`m_good = 4, m_bad = 1,
+       γ_anc = 11/50`) equal `hybridWeights6`, yield `![3/10, 7/30, 7/30, 7/30]`, strictly dissipate
+       `quatBondEnergy (q t) D`, achieve `+1/15 > 0` initial target-vs-rival velocity margins against
+       all 3 rivals (`+1/20` true, `-1/60` rivals, probe energy rate `-1/20`), and converge to
+       `9 / √228 > 1/2 > 7 / √228`.
 
-2. **Michaelis–Menten Headroom Trapping Envelope, Continuous-Time Bounded-Target Homeostatic
-   Oscillator ODE & Differential vs. Common-Mode-Blind `S³ ⊂ ℍ` `loheRHS` Recruitment Dichotomy
-   (`headroom_trapping_dichotomy_and_continuous_hbar_oscillator_stability`,
-   `.rooted` via `Foundation.Rung0.loheRHS` & `MotherPrimitive.motherEnergy`):**
-   - **(a) Exact Michaelis–Menten Headroom Trapping Envelope (`d436 M3` Seed `43616` Autopsy):**
-     Reuses Wave 18's `smoothDampedBgHbarStep` and `smoothDampedBgHbarTraj` directly alongside
-     uncapped linear EMA `linearEmaBgHbarStep` / `linearEmaBgHbarTraj` and `headroomFactor`:
-     - Proves exact recurrence of `linearEmaBgHbarTraj`, exact per-step attenuation
+2. **Michaelis–Menten Headroom Two-Sided Finite-Horizon Lag Bounds, Continuous-Time Bounded-Target
+   Homeostatic Oscillator ODE & Differential vs. Common-Mode-Blind `S³ ⊂ ℍ` `loheRHS` Recruitment
+   (`headroom_lag_bounds_and_continuous_hbar_oscillator_stability`,
+   `.rooted` via `Foundation.Rung0.loheRHS`):**
+   - **(a) Exact Two-Sided Finite-Horizon Lag Sandwich (`1 - α/2` vs. `1 - α`) & Matched-Rate
+     Identity (`d436 M3` Seed `43616` Analysis):**
+     Reuses Wave 18's `smoothDampedBgHbarStep` and `smoothDampedBgHbarTraj` alongside uncapped
+     `linearEmaBgHbarStep` / `linearEmaBgHbarTraj` and `headroomFactor`:
+     - Proves exact recurrence of `linearEmaBgHbarTraj`, exact upward attenuation
        `0 < headroomFactor h bg hCap < 1` and
        `smoothDampedBgHbarStep h α bg hCap - h = headroomFactor h bg hCap * (linearEmaBgHbarStep h α bg - h)`
-       (strict per-step lag), and ceiling-approach stagnation
-       `Tendsto (fun h => headroomFactor h (h + Δ) hCap) (nhdsWithin hCap (Set.Iio hCap)) (nhds 0)`.
-     - Proves the **uniform `bg`-independent finite-horizon trapping envelope** for EVERY arbitrary
-       stream `bg : ℕ → ℝ` (unbounded above!) and every `n ≥ 1` (`h0 < hCap, 0 < α < 1`):
-       `smoothDampedBgHbarTraj h0 α hCap bg n < hCap - (hCap - h0) * (1 - α)^n`,
-       strict separation across any `h_sep ∈ [hCap - (hCap - h0)*(1 - α)^n, linearEmaBgHbarTraj h0 α bg n)`
-       when `hCap < bg`, and explicit rational proxy instantiation motivated by `d436` seed `43616`
-       (`h0 = 4/5, hCap = 17/20, α = 1/10, bg = 1, h_sep = 83/100, n = 2`:
-       `headroomFactor (4/5) 1 (17/20) = 1/5`,
-       `smoothDampedBgHbarTraj ... 1 = 201/250`,
-       `smoothDampedBgHbarTraj ... 2 < 1619/2000 < 83/100 < 419/500 = linearEmaBgHbarTraj ... 2`).
-   - **(b) Continuous-Time Bounded-Target Homeostatic Oscillator ODE (Stage `S6` Cure) & Exact
-     Velocity Advantage:**
-     - Defines `smoothBoundedTarget hFloor hCap bg c` and proves global safety in `[hFloor, hCap)`
-       for ALL `bg : ℝ`, strict monotonicity on `[hFloor, ∞)`, and `Tendsto → hCap` as `bg → +∞`.
-     - Defines `contHbarOsc h0 hTgt κ t = hTgt + (h0 - hTgt) * exp(-κ * t)` and proves exact ODE
-       `HasDerivAt (contHbarOsc h0 hTgt κ) (κ * (hTgt - contHbarOsc h0 hTgt κ t)) t`, global safety
-       `h0 ≤ contHbarOsc ... t < hTgt ≤ hCap` for all `t ≥ 0` (zero overshoot), strict monotonicity,
-       `Tendsto → hTgt`, explicit crossing time `hbarCrossTime h0 hTgt h_sep κ = (1/κ) * log((hTgt - h0)/(hTgt - h_sep)) > 0`
-       with exact crossing, earliest-entry necessity (`t < t_cross → h(t) < h_sep`), and permanent
-       clearance (`t_cross < t → h_sep < h(t) < hTgt ≤ hCap`).
-     - Proves instantaneous velocity dominance of `velBoundedTarget h hCap κ = κ * (hCap - h)` over
-       `velHeadroomMM h bg hCap κ = κ * (bg - h) * (hCap - h) / ((hCap - h) + (bg - h))` for all
-       `h < hCap < bg, κ > 0`, with exact ratio `1 + (hCap - h)/(bg - h) ∈ (1, 2)` and right-limit
-       `Tendsto → 2` as `bg → hCap⁺`.
-   - **(c) Exact Differential `S³ ⊂ ℍ` `loheRHS` Recruitment vs. Common-Mode Blindness Dichotomy
-     & Combined Separation-Window Certificate:**
-     - **Active-vs-Active Common-Mode Cancellation:** Proves for ALL `r1, r2, c1, c2, h, τ : ℝ`,
-       `twoOscAmpQuat r1 r2 (c1 - h) (c2 - h) τ = twoOscAmpQuat r1 r2 c1 c2 τ` identically.
+       for `h < hCap, h < bg` (strict per-step lag for `α > 0`; downward steps `bg ≤ h` are plain
+       linear EMA), ceiling-approach `headroomFactor h (h + Δ) hCap → 0` paired with asymptotic
+       relative headroom-closing fraction `(Δ / ((hCap - h) + Δ)) → 1` as `h → hCap⁻` (identical
+       asymptotic relative rate to the ceiling flow!).
+     - **Exact Matched-Rate Identity & Two-Sided Finite-Horizon Lag Sandwich:**
+       1. `hCap - (hCap - h0) * (1 - α)^n = linearEmaBgHbarTraj h0 α hCap n = contHbarOsc h0 hCap (-Real.log (1 - α)) n`
+          (proving the upper envelope IS the matched-rate continuous ceiling cure!).
+       2. Upper bound (arbitrary stream `bg : ℕ → ℝ`, `n ≥ 1`):
+          `smoothDampedBgHbarTraj h0 α hCap bg n < hCap - (hCap - h0) * (1 - α)^n` (strictly below
+          `linearEmaBgHbarTraj h0 α bg n` whenever `hCap < bg`).
+       3. Lower bound (every stream `∀ t, hCap ≤ bg t`, all `n : ℕ`):
+          `hCap - (hCap - h0) * (1 - α / 2)^n ≤ smoothDampedBgHbarTraj h0 α hCap bg n < hCap`,
+          implying `Tendsto (smoothDampedBgHbarTraj h0 α hCap bg) atTop (nhds hCap)` and explicit
+          finite clearance `c_tgt < smoothDampedBgHbarTraj ... n` for all
+          `n ≥ mmLagClearStep h0 hCap c_tgt α` (rate lag is at most `2×`, NEVER permanent trapping!).
+     - **Seed-`43616`-Motivated Rational Proxy (`h0 = 4/5, hCap = 17/20, α = 1/10, bg ≡ 1`):**
+       Proves BOTH short-horizon lag (`headroomFactor = 1/5`, step `1 = 201/250`, step `2 < 1619/2000 < 83/100 < 419/500 = linearEma`,
+       exact `n ≤ 4` envelope window `env 4 < 41/50 < env 5`) AND matched-scale converses
+       (`∀ n ≥ 10, 41/50 < h_MM n < 17/20`, `83/100 < h_MM 18`, and `contHbarOsc (4/5) (17/20) (1/10) 2 < 41/50`).
+   - **(b) Continuous-Time Bounded-Target Homeostatic Oscillator ODE, Reachable Saturating Target &
+     Exact Ceiling-Target Velocity Advantage vs. Sub-Ceiling Reversal:**
+     - Defines the continuous, piecewise-smooth (`C^∞` away from its `C^0` ReLU hinge at `bg = hFloor`,
+       not differentiable at `bg = hFloor`) map `saturatingBoundedTarget hFloor hCap bg c`, proving
+       global bounds `[hFloor, hCap)`, strict monotonicity on `[hFloor, ∞)`, and `Tendsto → hCap`.
+     - Proves `contHbarOsc h0 hTgt κ t = hTgt + (h0 - hTgt) * exp(-κ * t)` solves
+       `dh/dt = κ * (hTgt - h)` with zero overshoot (`h0 ≤ h(t) < hTgt ≤ hCap` for `t ≥ 0`), strict
+       monotonicity, `Tendsto → hTgt`, explicit crossing time `hbarCrossTime > 0` with exact crossing,
+       earliest-entry necessity, and permanent clearance.
+     - Proves instantaneous velocity dominance `velHeadroomMM < velBoundedTarget` **when targeting
+       the asymptotic ceiling `hTgt = hCap`** (`h < hCap < bg, κ > 0`, exact ratio
+       `1 + (hCap - h)/(bg - h) ∈ (1, 2)`, right-limit `2` as `bg → hCap⁺`), paired with the exact
+       **sub-ceiling target velocity reversal**: for any reachable `hTgt < hCap < bg`,
+       `κ * (hTgt - hTgt) = 0 < velHeadroomMM hTgt bg hCap κ`!
+   - **(c) Differential `S³ ⊂ ℍ` `loheRHS` Recruitment vs. Common-Mode Blindness, Reachable
+     Saturating-Target Composition & Exact Sub-Ceiling Window Reversal:**
+     - **Active-vs-Active Common-Mode Cancellation:** `twoOscAmpQuat r1 r2 (c1 - h) (c2 - h) τ = twoOscAmpQuat r1 r2 c1 c2 τ` identically.
      - **Stored-Register vs. Unshifted Spare-Oscillator Differential Coupling (`g_reg = c - h, g_spare = 0`):**
-       Reuses `twoOscAmpQuat 1 1 (c - h) 0` on the positive abelian `S¹` quarter-circle slice
-       `{⟨a1, a2, 0, 0⟩} ⊂ S³ ⊂ ℍ`, proving for EVERY `c, h : ℝ`: unit norm `‖q τ‖ = 1`,
-       `(q τ).imJ = 0 ∧ (q τ).imK = 0`, exact upstream `loheRHS` ODE, exact flat-ambient bilinear
-       `twoOscMotherEnergy` dissipation rate `-‖loheRHS ...‖²` (strictly `< 0` when `c ≠ h`,
-       identically `0` with static equilibrium at `h = c`), exact `t = 0` stored-register velocity
-       `(c - h) / (2 * √2)`, AND exact phase-flip equivalences for EVERY `τ > 0`:
-       `(q τ).imI^2 < (q τ).re^2 ↔ h < c` (false merge / stored wins),
-       `(q τ).re^2 = (q τ).imI^2 ↔ h = c` (neutrality),
-       `(q τ).re^2 < (q τ).imI^2 ↔ c < h` (clean spare recruitment).
-     - **Combined Separation-Window Certificate (`c_cluster < h_sep < hTgt < c_true`):**
-       Proves that for ALL `t > hbarCrossTime h0 hTgt h_sep κ`, `contHbarOsc` holds `h_t` inside
-       `(c_cluster, c_true)` forever — simultaneously enforcing clean spare recruitment on
-       `c_cluster` (zero cluster collapse) AND stored-register retention on `c_true` (zero duplicate
-       hub recruitment) in `loheRHS` — whereas any `h_mm` trapped by Part `(a)`'s envelope below
-       `c_cluster` (regardless of `bg`) suffers guaranteed false merge in `loheRHS`; instantiated
-       explicitly on the Seed-`43616`-motivated rational proxy
-       `h0 = 4/5, c_cluster = 41/50, h_sep = 83/100, hTgt = hCap = 17/20, c_true = 9/10` with exact
-       crossing time `(1 / κ) * Real.log (5 / 2)`.
+       Exact `loheRHS` ODE on the positive abelian `S¹` slice `{⟨a1, a2, 0, 0⟩} ⊂ S³ ⊂ ℍ`, exact
+       flat-ambient bilinear `twoOscMotherEnergy` dissipation `-‖loheRHS‖²` (`< 0` when `c ≠ h`;
+       static `loheRHS = 0` at `h = c`), exact `τ = 0` stored-register velocity `(c - h) / (2 * √2)`,
+       and exact phase-flip iff equivalences for `τ > 0` (`h < c` false merge, `h = c` neutrality,
+       `c < h` clean spare recruitment).
+     - **Separation-Window Phase-Flip Certificate (`h0 < c_cluster < h_sep < hTgt < c_true`):**
+       Proves `contHbarOsc` starts in false merge on `c_cluster` at `t = 0`, flips to permanent
+       clean spare recruitment on `c_cluster` for all `t > hbarCrossTime`, and retains `c_true` for
+       **ALL `t : ℝ`** (not only `t > hbarCrossTime`).
+     - **Short-Horizon MM Lag vs. Eventual MM Escape & Exact Sub-Ceiling Window Reversal:**
+       - For `hCap - (hCap - h0)*(1 - α)^n ≤ c_cluster`, MM exhibits finite-horizon lag `< c_cluster`
+         (false merge at step `n`), while for `∀ k, hCap ≤ bg k`, MM clears `c_cluster` permanently
+         for all `n ≥ mmLagClearStep h0 hCap c_cluster α` (clean spare recruitment in `loheRHS`).
+       - **Sub-Ceiling Window Reversal (`h0 < hTgt < c_cluster' < hCap`):** Under any sub-ceiling
+         target `hTgt < c_cluster'`, `contHbarOsc` remains `< c_cluster'` (permanent false merge in
+         `loheRHS`) for ALL `t : ℝ`, whereas `smoothDampedBgHbarTraj` (`bg k ≥ hCap`) permanently
+         clears `c_cluster'` for all `n ≥ mmLagClearStep h0 hCap c_cluster' α` (clean spare
+         recruitment in `loheRHS`).
+       - **Concrete Seed-`43616`-Motivated Proxy Composing `saturatingBoundedTarget` Directly:**
+         Sets `hTgt_sat := saturatingBoundedTarget (4/5) (17/20) 1 (1/20) = 21/25 < 17/20`, proving
+         `hbarCrossTime (4/5) hTgt_sat (83/100) κ = (1/κ) * Real.log 4` (and `< 2` at `κ = 1`,
+         clearing `83/100` before `t = 2` with zero overshoot via stiffer `κ = 1`, whereas at
+         matched `κ = 1/10` `contHbarOsc (4/5) (17/20) (1/10) 2 < 41/50`), certifying the `(41/50, 9/10)`
+         window directly on `contHbarOsc (4/5) hTgt_sat κ t`, certifying MM's short-horizon lag at
+         `n = 2` (`< 41/50`) vs. permanent `(41/50, 9/10)` recruitment for all `n ≥ 10` (`bg ≡ 1`),
+         AND certifying the explicit sub-ceiling window reversal at `c_cluster' = 169/200 ∈ (21/25, 17/20)`
+         (`contHbarOsc (4/5) hTgt_sat κ t < 169/200` forever vs. `169/200 < h_MM n` for all `n ≥ 50`).
 
 SCOPE (honest; do not round up):
 - **External code boundary:** This module formalizes standalone pure-geometry mathematical laws
   motivated by the Stage S5 `d436` forensic findings (`M2`, `M3`, `D6`) and Stage `S6` cures. No
   formal equivalence between these Lean definitions and any Python simulator or empirical trace is
   proved here. Concrete rational constants (`ε = 7/10`, `overlapTau6`, `h0 = 4/5`, `hCap = 17/20`,
-  `α = 1/10`, `bg = 1`, `c_cluster = 41/50`, `h_sep = 83/100`, `c_true = 9/10`) are deterministic
-  rational proxy parameters motivated by `d436`.
+  `α = 1/10`, `bg = 1`, `c_cluster = 41/50`, `h_sep = 83/100`, `c_true = 9/10`, `c_cluster' = 169/200`)
+  are deterministic rational proxy parameters motivated by `d436`.
 - **Theorem 1 scope:**
   - Parts `(a)–(b)` are finite-dimensional algebra and analysis and never touch `loheRHS`. Part `(c)`
     couples pooled scores into Wave 19's exact constant-drive `S³ ⊂ ℍ` great-circle arc
     `loheFourTargetCurve` in `span{unbiasedMidQuat4, D}` under the full 4-target quaternion drive
-    `D = fourTargetDrive s` with flat-ambient bilinear `MotherPrimitive.motherEnergy` representation
+    `D = fourTargetDrive s` with flat-ambient bilinear `Foundation.Rung0.motherEnergy` representation
     `quatBondEnergy (q t) D = -⟪q t, D⟫` (not a unitary `SU(2)` gauge transport); its steady-state
     limit `s y / ‖D‖` preserves the score order verbatim (`s y / ‖D‖ < s 0 / ‖D‖ ↔ s y < s 0`).
-  - Part `(a)`'s universal no-go theorem requires `τ 1 ≤ τ_b ∨ τ 2 ≤ τ_b` (at least one
-    non-Byzantine-colliding honest donor beaten or tied by the common Byzantine self-consistency
-    `τ_b`). In `sectorScoreByz6`, honest donor `0` shares rival `1` with the Byzantine cluster, so
-    if ONLY `τ 0 ≤ τ_b` while `τ 1, τ 2` strictly exceed `τ_b`, downweighting donor `0` can rescue
-    for `ε` just above `2/3` (arithmetic; not kernel-stated); Part `(a)` therefore states the exact
-    hypothesis `τ 1 ≤ τ_b ∨ τ 2 ≤ τ_b`.
+  - Part `(a)`'s universal no-go theorem applies specifically to **monotone** single-sector rules
+    (non-monotone single-sector rules such as `f x = if x = 1/2 then 0 else 1` on `overlapTau6`
+    escape and recover `hybridWeights6`), and requires `τ 1 ≤ τ_b ∨ τ 2 ≤ τ_b` (necessity
+    kernel-proved via `ε = 17/25`, `τ = ![0, 1, 1, 1/2, 1/2, 1/2]`, `f x = if 1 ≤ x then 1 else 3/20`,
+    where donor `0` shares weight `3/20` with the Byzantine donors and `topMargin4 = +1/325 > 0`).
+    (Algebraic inequalities in `(a)` and `(b2)` hold without explicit `[0, 1]` clipping on `ε`,
+    though `sectorScoreByz6 (constErr3 ε)` is a nonnegative score profile only on `ε ∈ [0, 1]`.)
   - Part `(b1)`'s zero-verifier linear Gram-lockstep repulsion exploits the geometric asymmetry
     between decorrelated noisy honest donors (`0 < ε < 1`) and identical colluding Byzantine clones
-    (`sectorScoreByz6`). Non-colluding Byzantine distributions or the exact `ε = 0` symmetric limit
-    (explicitly proved in `(b1)` to yield `lockstepRowSum = 2` identically and `topMargin4 = 0` for
-    every `γ_lock : ℝ`) cannot be separated by lockstep alone, motivating the complementary minimal
-    grounded-anchor mechanism in `(b2)`.
-  - Part `(b2)` models `m_good` truthful target-`0` anchors and `m_bad` Byzantine rival-`1` anchors
-    via `meanAnchorScore`, assuming known threshold placement `γ_anc` in the separation window
-    `(m_bad / m, m_good * (1 - ε) / m]` when `(m_bad : ℝ) < (m_good : ℝ) * (1 - ε)`.
+    (`sectorScoreByz6`), assuming threshold placement `γ_lock ∈ (2*(1 - ε)^2 + 3*ε, 2 + ε)`: the
+    canonical midpoint `2 + ε^2` depends on `ε` (no single constant separates all `ε ∈ (0, 3/4)`
+    simultaneously, though the single constant `γ_lock = 5/2` is kernel-proved to cover the entire
+    Pareto band `(2/3, 3/4)`). Non-colluding Byzantine distributions or the exact `ε = 0` symmetric
+    limit (proved in `(b1)`: `2 < γ_lock` gives the simplex tie `equalWeights6`; `γ_lock ≤ 2`
+    returns the non-simplex all-rejected zero vector via Lean's `0 / 0 = 0`) cannot be separated by
+    lockstep alone.
+  - Part `(b2)` models `m_good` truthful target-`0` anchors (acting as a true-target index oracle
+    when `m_bad = 0`) and `m_bad` Byzantine rival-`1` anchors via `meanAnchorScore`, assuming
+    threshold placement `γ_anc ∈ (m_bad / m, m_good * (1 - ε) / m]` when
+    `(m_bad : ℝ) < (m_good : ℝ) * (1 - ε)`.
 - **Theorem 2 scope:**
   - Parts `(a)–(b)` analyze deterministic scalar discrete-time (`smoothDampedBgHbarTraj`,
-    `linearEmaBgHbarTraj`) and continuous-time (`contHbarOsc`, `smoothBoundedTarget`) familiarity
+    `linearEmaBgHbarTraj`) and continuous-time (`contHbarOsc`, `saturatingBoundedTarget`) familiarity
     baseline dynamics without stochastic cue jitter or online estimation of `hFloor`/`hCap`.
-  - In Part `(b)`, `velBoundedTarget h hCap κ = κ * (hCap - h)` compares the asymptotic ceiling
-    target `hTgt = hCap` against `velHeadroomMM h bg hCap κ` for `h < hCap < bg`; when targeting a
-    finite saturating `hTgt = smoothBoundedTarget hFloor hCap bg c < hCap`, the oscillator velocity
-    is `κ * (hTgt - h)` and reaches any `h_sep ∈ (h0, hTgt)` in exact finite time
-    `hbarCrossTime h0 hTgt h_sep κ`.
+  - `saturatingBoundedTarget` is continuous and piecewise-smooth (`C^∞` on `(-∞, hFloor)` and
+    `(hFloor, ∞)`), with a non-differentiable `C^0` ReLU hinge at `bg = hFloor` (not globally `C^1`).
+  - **Exact lag-vs-rate disclosure:** Part `(a)` proves finite-horizon lag of
+    `smoothDampedBgHbarTraj` (sandwiched between `1 - α/2` and `1 - α`, so lag is at most `2×` in
+    rate and `h_MM → hCap` as `n → ∞` under `bg k ≥ hCap`, with identical asymptotic relative rate
+    as `h → hCap⁻`), NOT permanent trapping. The upper envelope `hCap - (hCap - h0)*(1 - α)^n`
+    equals `contHbarOsc h0 hCap (-Real.log (1 - α)) n` identically. Thus on the Seed-`43616`-motivated
+    proxy (`α = 1/10`), clearing `83/100` by `t = 2` relies on `contHbarOsc`'s zero-overshoot
+    freedom to pick a stiffer rate `κ` (e.g. `κ = 1`, proved to cross `< 2` even with reachable
+    `hTgt = 21/25 < 17/20`), whereas at matched `κ = 1/10` `contHbarOsc ... 2 < 41/50` also lags at
+    `t = 2`, while MM permanently enters `(41/50, 9/10)` for all `n ≥ 10`.
+  - In Part `(b)`, `velHeadroomMM < velBoundedTarget` holds specifically at the asymptotic ceiling
+    target `hTgt = hCap` (`h < hCap < bg`); for any reachable sub-ceiling target `hTgt < hCap`,
+    both velocity (`0 < velHeadroomMM hTgt bg hCap κ`) and the recruitment window on
+    `c_cluster' ∈ (hTgt, hCap)` reverse in favor of `smoothDampedBgHbarTraj` (both kernel-proved).
   - Part `(c)` analyzes deterministic continuous-time two-oscillator competition on the positive
     abelian `S¹` quarter-circle slice `{⟨a1, a2, 0, 0⟩} ⊂ S³ ⊂ ℍ` governed by
-    `Foundation.Rung0.loheRHS`, paired with the flat-ambient bilinear identical-site
-    non-unitary-diagonal `MotherPrimitive.motherEnergy` representation `twoOscMotherEnergy` (not a
-    unitary `SU(2)` gauge transport), holding the homeostatic baseline `h` frozen over the fast
-    competition interval `τ` (adiabatic time-scale separation between slow `t` and fast `τ`; full
-    coupled non-autonomous `(h(τ), q(τ))` ODEs and `n > 2` multi-oscillator banks are outside
-    Part `(c)`).
+    `Foundation.Rung0.loheRHS` and the flat-ambient bilinear identical-site non-unitary-diagonal
+    `Foundation.Rung0.motherEnergy` representation `twoOscMotherEnergy` (not a unitary `SU(2)`
+    gauge transport), under adiabatic frozen-`h` separation between slow baseline time `t` and fast
+    competition time `τ`; the `loheRHS` recruitment phase flip reduces verbatim to `sign(c - h)`
+    (full coupled non-autonomous `(h(τ), q(τ))` ODEs and `n > 2` banks are outside Part `(c)`).
 -/
 import Mathlib
 import Foundation.Meta
@@ -266,7 +307,8 @@ section CorrelatedByzantineFrontier
 /-! ### Part (a)–(b) Definitions — Monotone Single-Sector Pooling, Gram-Lockstep & Anchor Residual -/
 
 /-- General normalized monotone single-sector pooling weights
-`w_k = f(τ_k) / ∑_j f(τ_j)` across `K` donors. -/
+`w_k = f(τ_k) / ∑_j f(τ_j)` across `K` donors (returns the non-simplex zero vector `0` via Lean's
+`/ 0 = 0` convention when `∑_j f(τ_j) = 0`; every simplex claim explicitly guards `0 < ∑_j f(τ_j)`). -/
 noncomputable def monoScoreWeights {K : ℕ} (f : ℝ → ℝ) (τ : Fin K → ℝ) (k : Fin K) : ℝ :=
   f (τ k) / ∑ j : Fin K, f (τ j)
 
@@ -297,18 +339,19 @@ def lockstepRowSum {K : ℕ} (scores : Fin K → Fin 4 → ℝ) (k : Fin K) : �
 colluding clusters while preserving decorrelated honest donors. -/
 noncomputable def gramAntiCollusionIndicator {K : ℕ}
     (scores : Fin K → Fin 4 → ℝ) (γ_lock : ℝ) (k : Fin K) : ℝ :=
-  open Classical in
   if lockstepRowSum scores k < γ_lock then 1 else 0
 
 /-- Normalized upper-bounded Gram-lockstep anti-collusion pooling weights
-`1_{L_k < γ_lock} / ∑_j 1_{L_j < γ_lock}` (zero verifiers, zero anchors). -/
+`1_{L_k < γ_lock} / ∑_j 1_{L_j < γ_lock}` (zero verifiers, zero anchors; returns the non-simplex
+zero vector `0` via Lean's `/ 0 = 0` convention when every donor is rejected). -/
 noncomputable def gramAntiCollusionWeights {K : ℕ}
     (scores : Fin K → Fin 4 → ℝ) (γ_lock : ℝ) (k : Fin K) : ℝ :=
   gramAntiCollusionIndicator scores γ_lock k /
     ∑ j : Fin K, gramAntiCollusionIndicator scores γ_lock j
 
 /-- Mean grounded-anchor alignment score under `m_good` truthful anchors probing true target `0`
-and `m_bad` Byzantine-corrupted anchors aligned with rival `1`. -/
+and `m_bad` Byzantine-corrupted anchors aligned with rival `1` (returns `0` via Lean's `/ 0 = 0`
+convention when `m_good + m_bad = 0`; all theorems guard `0 < m_good + m_bad`). -/
 noncomputable def meanAnchorScore {K : ℕ} (scores : Fin K → Fin 4 → ℝ)
     (m_good m_bad : ℕ) (k : Fin K) : ℝ :=
   ((m_good : ℝ) * scores k 0 + (m_bad : ℝ) * scores k 1) / ((m_good + m_bad : ℕ) : ℝ)
@@ -341,6 +384,22 @@ private lemma pooledScore_sectorScoreByz6_sum (ε : ℝ) {w : Fin 6 → ℝ}
   rw [Fin.sum_univ_four, h0, h1, h2, h3]
   rw [Fin.sum_univ_six] at hw
   linarith
+
+private lemma topMargin4_byz6_le_hybrid {ε : ℝ} (hε1 : ε ≤ 1) {w : Fin 6 → ℝ}
+    (hnn : ∀ k : Fin 6, 0 ≤ w k) (hsum : (∑ k : Fin 6, w k) = 1) :
+    topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε)) w) ≤ 1 - (4 / 3 : ℝ) * ε := by
+  obtain ⟨h0, h1, h2, h3⟩ := pooledScore_sectorScoreByz6_eval ε w
+  rw [Fin.sum_univ_six] at hsum
+  unfold topMargin4 maxRivalScore4
+  rw [h0, h1, h2, h3]
+  have m1 : ε * w 0 + (w 3 + w 4 + w 5) ≤
+      max (ε * w 0 + (w 3 + w 4 + w 5)) (max (ε * w 1) (ε * w 2)) := le_max_left _ _
+  have m2 : ε * w 1 ≤ max (ε * w 0 + (w 3 + w 4 + w 5)) (max (ε * w 1) (ε * w 2)) :=
+    le_trans (le_max_left _ _) (le_max_right _ _)
+  have m3 : ε * w 2 ≤ max (ε * w 0 + (w 3 + w 4 + w 5)) (max (ε * w 1) (ε * w 2)) :=
+    le_trans (le_max_right _ _) (le_max_right _ _)
+  have hB : 0 ≤ w 3 + w 4 + w 5 := by linarith [hnn 3, hnn 4, hnn 5]
+  nlinarith [mul_nonneg (sub_nonneg.mpr hε1) hB]
 
 private lemma twoDonorWeights3_eval (ε : ℝ) :
     (∀ j : Fin 3, 0 ≤ twoDonorWeights3 j) ∧
@@ -467,8 +526,23 @@ private lemma universal_monotone_single_sector_nogo {ε τ_b : ℝ} {τ : Fin 6 
     linarith
 
 private lemma partA_overlap_specializations :
+    (∀ ε : ℝ,
+      (0 ≤ ε →
+        topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε))
+          (monoScoreWeights (fun x : ℝ => if (3 / 4 : ℝ) ≤ x then 1 else 0) overlapTau6)) =
+        1 - (3 / 2 : ℝ) * ε) ∧
+      (0 < topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε))
+        (monoScoreWeights (fun x : ℝ => if (3 / 4 : ℝ) ≤ x then 1 else 0) overlapTau6)) ↔
+        ε < 2 / 3)) ∧
     topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (2 / 3)))
       (monoScoreWeights (fun x : ℝ => if (3 / 4 : ℝ) ≤ x then 1 else 0) overlapTau6)) = 0 ∧
+    (let τ_exc : Fin 6 → ℝ := ![0, 1, 1, 1 / 2, 1 / 2, 1 / 2]
+     let f_exc : ℝ → ℝ := fun x => if (1 : ℝ) ≤ x then 1 else 3 / 20
+     Monotone f_exc ∧ (∀ x : ℝ, 0 ≤ f_exc x) ∧ 0 < ∑ j : Fin 6, f_exc (τ_exc j) ∧
+     (∀ k : Fin 6, 0 ≤ monoScoreWeights f_exc τ_exc k) ∧
+     (∑ k : Fin 6, monoScoreWeights f_exc τ_exc k) = 1 ∧
+     topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (17 / 25)))
+       (monoScoreWeights f_exc τ_exc)) = 1 / 325) ∧
     topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (7 / 10))) equalWeights6) = -(7 / 15) ∧
     (∀ τ_min : ℝ, τ_min ≤ 1 →
       0 < ∑ j : Fin 6, binaryGateIndicator overlapTau6 τ_min j ∧
@@ -476,31 +550,96 @@ private lemma partA_overlap_specializations :
       (∑ k : Fin 6, binaryGateWeights overlapTau6 τ_min k) = 1 ∧
       topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (7 / 10)))
         (binaryGateWeights overlapTau6 τ_min)) < 0) ∧
-    (∀ τ_min : ℝ, 1 / 2 < τ_min → τ_min ≤ 1 →
+    (∀ τ_min : ℝ, 2 / 5 < τ_min → τ_min ≤ 1 →
       binaryGateWeights cohOverlapTau3 τ_min = twoDonorWeights3 ∧
       topMargin4 (pooledScore (sectorScore3 (constErr3 (7 / 10)))
         (binaryGateWeights cohOverlapTau3 τ_min)) = -(1 / 20)) ∧
+    (∀ τ_min : ℝ, τ_min ≤ 2 / 5 →
+      binaryGateWeights cohOverlapTau3 τ_min = equalWeights3 ∧
+      topMargin4 (pooledScore (sectorScore3 (constErr3 (7 / 10)))
+        (binaryGateWeights cohOverlapTau3 τ_min)) = 1 / 15) ∧
     (∀ p : ℕ,
       0 < ∑ j : Fin 6, (overlapTau6 j) ^ p ∧
       (∀ k : Fin 6, 0 ≤ powerWeights overlapTau6 p k) ∧
       (∑ k : Fin 6, powerWeights overlapTau6 p k) = 1 ∧
       topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (7 / 10)))
         (powerWeights overlapTau6 p)) < 0) := by
-  have hbd_tie :
-      topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (2 / 3)))
-        (monoScoreWeights (fun x : ℝ => if (3 / 4 : ℝ) ≤ x then 1 else 0) overlapTau6)) = 0 := by
+  have hmono_att : ∀ ε : ℝ,
+      (0 ≤ ε →
+        topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε))
+          (monoScoreWeights (fun x : ℝ => if (3 / 4 : ℝ) ≤ x then 1 else 0) overlapTau6)) =
+        1 - (3 / 2 : ℝ) * ε) ∧
+      (0 < topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε))
+        (monoScoreWeights (fun x : ℝ => if (3 / 4 : ℝ) ≤ x then 1 else 0) overlapTau6)) ↔
+        ε < 2 / 3) := by
+    intro ε
     let f0 : ℝ → ℝ := fun x => if (3 / 4 : ℝ) ≤ x then 1 else 0
     have hZ0 : (∑ j : Fin 6, f0 (overlapTau6 j)) = 2 := by
       rw [Fin.sum_univ_six]; simp [f0, overlapTau6]; norm_num
     have hw : monoScoreWeights f0 overlapTau6 = ![1 / 2, 1 / 2, 0, 0, 0, 0] := by
       funext k; unfold monoScoreWeights; rw [hZ0]
       fin_cases k <;> simp [f0, overlapTau6] <;> norm_num
-    obtain ⟨h0, h1, h2, h3⟩ :=
-      pooledScore_sectorScoreByz6_eval (2 / 3) (monoScoreWeights f0 overlapTau6)
-    unfold topMargin4 maxRivalScore4
-    rw [h0, h1, h2, h3, hw]
-    simp
-    norm_num
+    have hpool : pooledScore (sectorScoreByz6 (constErr3 ε)) (monoScoreWeights f0 overlapTau6) =
+        pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3 := by
+      funext y
+      obtain ⟨h0, h1, h2, h3⟩ := pooledScore_sectorScoreByz6_eval ε (monoScoreWeights f0 overlapTau6)
+      have ht := twoDonorWeights3_eval ε
+      fin_cases y
+      · change pooledScore (sectorScoreByz6 (constErr3 ε)) (monoScoreWeights f0 overlapTau6) 0 =
+          pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3 0
+        rw [h0, hw, ht.2.2.1]; simp; ring
+      · change pooledScore (sectorScoreByz6 (constErr3 ε)) (monoScoreWeights f0 overlapTau6) 1 =
+          pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3 1
+        rw [h1, hw, ht.2.2.2.1]; simp; ring
+      · change pooledScore (sectorScoreByz6 (constErr3 ε)) (monoScoreWeights f0 overlapTau6) 2 =
+          pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3 2
+        rw [h2, hw, ht.2.2.2.2.1]; simp; ring
+      · change pooledScore (sectorScoreByz6 (constErr3 ε)) (monoScoreWeights f0 overlapTau6) 3 =
+          pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3 3
+        rw [h3, hw, ht.2.2.2.2.2.1]; simp
+    rw [hpool]
+    exact ⟨fun hε => ((twoDonorWeights3_eval ε).2.2.2.2.2.2.1 hε).2,
+      (twoDonorWeights3_eval ε).2.2.2.2.2.2.2⟩
+  have hbd_tie :
+      topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (2 / 3)))
+        (monoScoreWeights (fun x : ℝ => if (3 / 4 : ℝ) ≤ x then 1 else 0) overlapTau6)) = 0 := by
+    rw [(hmono_att (2 / 3)).1 (by norm_num)]; norm_num
+  have hbeat_nec :
+      let τ_exc : Fin 6 → ℝ := ![0, 1, 1, 1 / 2, 1 / 2, 1 / 2]
+      let f_exc : ℝ → ℝ := fun x => if (1 : ℝ) ≤ x then 1 else 3 / 20
+      Monotone f_exc ∧ (∀ x : ℝ, 0 ≤ f_exc x) ∧ 0 < ∑ j : Fin 6, f_exc (τ_exc j) ∧
+      (∀ k : Fin 6, 0 ≤ monoScoreWeights f_exc τ_exc k) ∧
+      (∑ k : Fin 6, monoScoreWeights f_exc τ_exc k) = 1 ∧
+      topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (17 / 25)))
+        (monoScoreWeights f_exc τ_exc)) = 1 / 325 := by
+    dsimp only
+    let τ_exc : Fin 6 → ℝ := ![0, 1, 1, 1 / 2, 1 / 2, 1 / 2]
+    let f_exc : ℝ → ℝ := fun x => if (1 : ℝ) ≤ x then 1 else 3 / 20
+    have hf_mono : Monotone f_exc := fun x y hxy => by
+      dsimp only [f_exc]
+      split_ifs with h1 h2 h2
+      · exact le_rfl
+      · exact absurd (le_trans h1 hxy) h2
+      · norm_num
+      · exact le_rfl
+    have hf_nn : ∀ x : ℝ, 0 ≤ f_exc x := fun x => by dsimp only [f_exc]; split_ifs <;> norm_num
+    have hZeq : (∑ j : Fin 6, f_exc (τ_exc j)) = 13 / 5 := by
+      rw [Fin.sum_univ_six]; simp [f_exc, τ_exc]; norm_num
+    have hZpos : 0 < ∑ j : Fin 6, f_exc (τ_exc j) := by rw [hZeq]; norm_num
+    obtain ⟨hwnn, hwsum⟩ := monoScoreWeights_simplex hf_nn hZpos
+    have htm : topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (17 / 25)))
+        (monoScoreWeights f_exc τ_exc)) = 1 / 325 := by
+      obtain ⟨h0, h1, h2, h3⟩ :=
+        pooledScore_sectorScoreByz6_eval (17 / 25) (monoScoreWeights f_exc τ_exc)
+      have hw_eval : monoScoreWeights f_exc τ_exc =
+          ![3 / 52, 5 / 13, 5 / 13, 3 / 52, 3 / 52, 3 / 52] := by
+        funext k; unfold monoScoreWeights; rw [hZeq]
+        fin_cases k <;> simp [f_exc, τ_exc] <;> norm_num
+      unfold topMargin4 maxRivalScore4
+      rw [h0, h1, h2, h3, hw_eval]
+      simp
+      norm_num
+    exact ⟨hf_mono, hf_nn, hZpos, hwnn, hwsum, htm⟩
   have heq6 : topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (7 / 10))) equalWeights6) =
       -(7 / 15) := by
     obtain ⟨h0, h1, h2, h3⟩ := pooledScore_sectorScoreByz6_eval (7 / 10) equalWeights6
@@ -541,7 +680,7 @@ private lemma partA_overlap_specializations :
     · rw [hweq]; exact hng.1
     · rw [hweq]; exact hng.2.1
     · rw [hweq]; exact hng.2.2
-  have hclean3 : ∀ τ_min : ℝ, 1 / 2 < τ_min → τ_min ≤ 1 →
+  have hclean3_hi : ∀ τ_min : ℝ, 2 / 5 < τ_min → τ_min ≤ 1 →
       binaryGateWeights cohOverlapTau3 τ_min = twoDonorWeights3 ∧
       topMargin4 (pooledScore (sectorScore3 (constErr3 (7 / 10)))
         (binaryGateWeights cohOverlapTau3 τ_min)) = -(1 / 20) := by
@@ -570,6 +709,36 @@ private lemma partA_overlap_specializations :
         -(1 / 20) := by
       rw [((twoDonorWeights3_eval (7 / 10)).2.2.2.2.2.2.1 (by norm_num)).2]; norm_num
     exact ⟨hweq, by rw [hweq]; exact htm2⟩
+  have hclean3_lo : ∀ τ_min : ℝ, τ_min ≤ 2 / 5 →
+      binaryGateWeights cohOverlapTau3 τ_min = equalWeights3 ∧
+      topMargin4 (pooledScore (sectorScore3 (constErr3 (7 / 10)))
+        (binaryGateWeights cohOverlapTau3 τ_min)) = 1 / 15 := by
+    intro τ_min hle
+    have hle1 : τ_min ≤ 1 := by linarith
+    have hind0 : binaryGateIndicator cohOverlapTau3 τ_min 0 = 1 := by
+      unfold binaryGateIndicator; simp [cohOverlapTau3, hle1]
+    have hind1 : binaryGateIndicator cohOverlapTau3 τ_min 1 = 1 := by
+      unfold binaryGateIndicator; simp [cohOverlapTau3, hle1]
+    have hind2 : binaryGateIndicator cohOverlapTau3 τ_min 2 = 1 := by
+      unfold binaryGateIndicator
+      have h2 : cohOverlapTau3 2 = 2 / 5 := by simp [cohOverlapTau3]
+      rw [h2]; exact if_pos hle
+    have hsum : (∑ j : Fin 3, binaryGateIndicator cohOverlapTau3 τ_min j) = 3 := by
+      rw [Fin.sum_univ_three, hind0, hind1, hind2]; norm_num
+    have hweq : binaryGateWeights cohOverlapTau3 τ_min = equalWeights3 := by
+      funext k; unfold binaryGateWeights; rw [hsum]
+      fin_cases k
+      · change binaryGateIndicator cohOverlapTau3 τ_min 0 / 3 = equalWeights3 0
+        rw [hind0]; simp [equalWeights3]
+      · change binaryGateIndicator cohOverlapTau3 τ_min 1 / 3 = equalWeights3 1
+        rw [hind1]; simp [equalWeights3]
+      · change binaryGateIndicator cohOverlapTau3 τ_min 2 / 3 = equalWeights3 2
+        rw [hind2]; simp [equalWeights3]
+    have htm3 : topMargin4 (pooledScore (sectorScore3 (constErr3 (7 / 10))) equalWeights3) =
+        1 / 15 := by
+      rw [(cross_sector_covariance_rival_cancellation_and_hybrid_pooling.1.2.1 (7 / 10)).2.2.2.1]
+      norm_num
+    exact ⟨hweq, by rw [hweq]; exact htm3⟩
   have hpow_all : ∀ p : ℕ,
       0 < ∑ j : Fin 6, (overlapTau6 j) ^ p ∧
       (∀ k : Fin 6, 0 ≤ powerWeights overlapTau6 p k) ∧
@@ -608,7 +777,7 @@ private lemma partA_overlap_specializations :
     · rw [hweq]; exact hng.1
     · rw [hweq]; exact hng.2.1
     · rw [hweq]; exact hng.2.2
-  exact ⟨hbd_tie, heq6, hbin_all, hclean3, hpow_all⟩
+  exact ⟨hmono_att, hbd_tie, hbeat_nec, heq6, hbin_all, hclean3_hi, hclean3_lo, hpow_all⟩
 
 private lemma lockstepRowSum_sectorScoreByz6 (ε : ℝ) :
     lockstepRowSum (sectorScoreByz6 (constErr3 ε)) 0 = 2 * (1 - ε) ^ 2 + 3 * ε ∧
@@ -726,6 +895,12 @@ private lemma partB1_gram_lockstep :
       gramAntiCollusionWeights (sectorScoreByz6 (constErr3 ε)) (2 + ε ^ 2) = hybridWeights6 ∧
       0 < topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε))
         (gramAntiCollusionWeights (sectorScoreByz6 (constErr3 ε)) (2 + ε ^ 2)))) ∧
+    (∀ ε : ℝ, 2 / 3 < ε → ε < 3 / 4 →
+      2 * (1 - ε) ^ 2 + 3 * ε < 5 / 2 ∧
+      (5 / 2 : ℝ) < 2 + ε ∧
+      gramAntiCollusionWeights (sectorScoreByz6 (constErr3 ε)) (5 / 2) = hybridWeights6 ∧
+      0 < topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε))
+        (gramAntiCollusionWeights (sectorScoreByz6 (constErr3 ε)) (5 / 2)))) ∧
     ((∀ k : Fin 6, lockstepRowSum (sectorScoreByz6 (constErr3 0)) k = 2) ∧
      (∀ γ_lock : ℝ,
        (2 < γ_lock →
@@ -779,6 +954,17 @@ private lemma partB1_gram_lockstep :
     have h2 : 2 + ε ^ 2 < 2 + ε := by nlinarith
     have hres := hparam ε (2 + ε ^ 2) h1 h2
     exact ⟨hres.2.2.2.2.2.1, hres.2.2.2.2.2.2.2.2 hhi⟩
+  have hunif : ∀ ε : ℝ, 2 / 3 < ε → ε < 3 / 4 →
+      2 * (1 - ε) ^ 2 + 3 * ε < 5 / 2 ∧
+      (5 / 2 : ℝ) < 2 + ε ∧
+      gramAntiCollusionWeights (sectorScoreByz6 (constErr3 ε)) (5 / 2) = hybridWeights6 ∧
+      0 < topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε))
+        (gramAntiCollusionWeights (sectorScoreByz6 (constErr3 ε)) (5 / 2))) := by
+    intro ε hlo hhi
+    have h1 : 2 * (1 - ε) ^ 2 + 3 * ε < 5 / 2 := by nlinarith
+    have h2 : (5 / 2 : ℝ) < 2 + ε := by linarith
+    have hres := hparam ε (5 / 2) h1 h2
+    exact ⟨h1, h2, hres.2.2.2.2.2.1, hres.2.2.2.2.2.2.2.2 hhi⟩
   have hzero :
       (∀ k : Fin 6, lockstepRowSum (sectorScoreByz6 (constErr3 0)) k = 2) ∧
       (∀ γ_lock : ℝ,
@@ -825,7 +1011,7 @@ private lemma partB1_gram_lockstep :
       unfold topMargin4 maxRivalScore4
       rw [p0, p1, p2, p3]
       norm_num
-  exact ⟨hrows, hparam, hmid, hzero⟩
+  exact ⟨hrows, hparam, hmid, hunif, hzero⟩
 
 private lemma meanAnchorScore_sectorScoreByz6 (ε : ℝ) (m_good m_bad : ℕ) :
     meanAnchorScore (sectorScoreByz6 (constErr3 ε)) m_good m_bad 0 =
@@ -928,6 +1114,10 @@ private lemma partB2_grounded_anchors :
         topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε)) (monoScoreWeights f τ_m2)) < 0)) ∧
     ((meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1 1 = 1 / 4 ∧
       meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1 3 = 1 / 2 ∧
+      (∀ f : ℝ → ℝ, Monotone f → (∀ x : ℝ, 0 ≤ f x) →
+        0 < ∑ j : Fin 6, f (meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1 j) →
+        topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (1 / 2)))
+          (monoScoreWeights f (meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1))) < 0) ∧
       meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 3 1 0 = 1 / 2 ∧
       meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 3 1 1 = 3 / 8 ∧
       meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 3 1 3 = 1 / 4 ∧
@@ -1082,9 +1272,52 @@ private lemma partB2_grounded_anchors :
     refine ⟨e0, e1, e2, e3, e4, e5, by linarith, by linarith, fun h23 f hf_m hf_nn hZ => ?_⟩
     exact (universal_monotone_single_sector_nogo h23 hf_m hf_nn
       (Or.inr (by linarith)) e3 e4 e5 hZ).2.2
+  have hm2_half_nogo : ∀ f : ℝ → ℝ, Monotone f → (∀ x : ℝ, 0 ≤ f x) →
+      0 < ∑ j : Fin 6, f (meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1 j) →
+      topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (1 / 2)))
+        (monoScoreWeights f (meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1))) < 0 := by
+    intro f hf_m hf_nn hZ
+    set τ := meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1
+    obtain ⟨h0, h1, h2, h3, h4, h5⟩ := meanAnchorScore_sectorScoreByz6 (1 / 2) 1 1
+    have e0 : τ 0 = 1 / 2 := by change meanAnchorScore _ 1 1 0 = _; rw [h0]; norm_num
+    have e1 : τ 1 = 1 / 4 := by change meanAnchorScore _ 1 1 1 = _; rw [h1]; norm_num
+    have e2 : τ 2 = 1 / 4 := by change meanAnchorScore _ 1 1 2 = _; rw [h2]; norm_num
+    have e3 : τ 3 = 1 / 2 := by change meanAnchorScore _ 1 1 3 = _; rw [h3]; norm_num
+    have e4 : τ 4 = 1 / 2 := by change meanAnchorScore _ 1 1 4 = _; rw [h4]; norm_num
+    have e5 : τ 5 = 1 / 2 := by change meanAnchorScore _ 1 1 5 = _; rw [h5]; norm_num
+    have huv : f (1 / 4) ≤ f (1 / 2) := hf_m (by norm_num)
+    have hZeq : (∑ j : Fin 6, f (τ j)) = 2 * f (1 / 4) + 4 * f (1 / 2) := by
+      rw [Fin.sum_univ_six, e0, e1, e2, e3, e4, e5]; ring
+    have hv_pos : 0 < f (1 / 2) := by linarith [hf_nn (1 / 4)]
+    obtain ⟨s0, s1, _, _⟩ := pooledScore_sectorScoreByz6_eval (1 / 2) (monoScoreWeights f τ)
+    have hs_lt : pooledScore (sectorScoreByz6 (constErr3 (1 / 2))) (monoScoreWeights f τ) 0 <
+        pooledScore (sectorScoreByz6 (constErr3 (1 / 2))) (monoScoreWeights f τ) 1 := by
+      rw [s0, s1]
+      unfold monoScoreWeights
+      rw [e0, e1, e2, e3, e4, e5]
+      have hdiff : ((1 / 2 : ℝ) * (f (1 / 2) / ∑ j : Fin 6, f (τ j)) +
+          (f (1 / 2) / ∑ j : Fin 6, f (τ j) + f (1 / 2) / ∑ j : Fin 6, f (τ j) +
+            f (1 / 2) / ∑ j : Fin 6, f (τ j))) -
+          (1 - 1 / 2) * (f (1 / 2) / ∑ j : Fin 6, f (τ j) + f (1 / 4) / ∑ j : Fin 6, f (τ j) +
+            f (1 / 4) / ∑ j : Fin 6, f (τ j)) =
+          (3 * f (1 / 2) - f (1 / 4)) / ∑ j : Fin 6, f (τ j) := by ring
+      have hpos : 0 < (3 * f (1 / 2) - f (1 / 4)) / ∑ j : Fin 6, f (τ j) :=
+        div_pos (by linarith) hZ
+      linarith
+    unfold topMargin4 maxRivalScore4
+    have hle : pooledScore (sectorScoreByz6 (constErr3 (1 / 2))) (monoScoreWeights f τ) 1 ≤
+        max (pooledScore (sectorScoreByz6 (constErr3 (1 / 2))) (monoScoreWeights f τ) 1)
+          (max (pooledScore (sectorScoreByz6 (constErr3 (1 / 2))) (monoScoreWeights f τ) 2)
+            (pooledScore (sectorScoreByz6 (constErr3 (1 / 2))) (monoScoreWeights f τ) 3)) :=
+      le_max_left _ _
+    linarith
   have hinst :
       (meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1 1 = 1 / 4 ∧
        meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1 3 = 1 / 2 ∧
+       (∀ f : ℝ → ℝ, Monotone f → (∀ x : ℝ, 0 ≤ f x) →
+         0 < ∑ j : Fin 6, f (meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1 j) →
+         topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (1 / 2)))
+           (monoScoreWeights f (meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1))) < 0) ∧
        meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 3 1 0 = 1 / 2 ∧
        meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 3 1 1 = 3 / 8 ∧
        meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 3 1 3 = 1 / 4 ∧
@@ -1115,7 +1348,7 @@ private lemma partB2_grounded_anchors :
     have h710_41 := meanAnchorScore_sectorScoreByz6 (7 / 10) 4 1
     have h710_res := (hparam (7 / 10) 4 1 (by norm_num) (by omega)).2 (11 / 50)
       (by norm_num) (by norm_num)
-    refine ⟨⟨by rw [h12_11.2.1]; norm_num, by rw [h12_11.2.2.2.1]; norm_num,
+    refine ⟨⟨by rw [h12_11.2.1]; norm_num, by rw [h12_11.2.2.2.1]; norm_num, hm2_half_nogo,
         by rw [h12_31.1]; norm_num, by rw [h12_31.2.1]; norm_num,
         by rw [h12_31.2.2.2.1]; norm_num, h12_res.2.2.2.1,
         by rw [h12_res.2.2.2.2.1]; norm_num⟩,
@@ -1289,33 +1522,36 @@ private lemma partC_rescue_lohe_flow :
 
 /-- **Correlated-Bias Byzantine Pooling Pareto Frontier, Universal Monotone Single-Sector
 Impossibility, Linear Gram-Lockstep Repulsion & Grounded-Anchor Majority Law on Full 4-Target
-`S³ ⊂ ℍ` `loheRHS`** (Rung 0, `.rooted` via `Foundation.Rung0.loheRHS` and
-`MotherPrimitive.motherEnergy`).
+`S³ ⊂ ℍ` `loheRHS`** (Rung 0, `.rooted` via `Foundation.Rung0.loheRHS`).
 
 Proves:
-- **(a)** Exact 2-donor (`2/3`) vs. 3-donor (`3/4`) cancellation thresholds; the universal monotone
-  single-sector impossibility theorem over ALL nonnegative `Monotone f : ℝ → ℝ` whenever `ε > 2/3`
-  and at least one non-colliding honest donor satisfies `τ 1 ≤ τ_b ∨ τ 2 ≤ τ_b`, with exact `ε = 2/3`
-  sharpness tie; and concrete specialization on `overlapTau6` at `ε = 7/10` ruling out every binary
-  threshold `τ_min ≤ 1` and every power law `p : ℕ` (plus clean 3-donor 2-survivor failure).
-- **(b)** Two exact pure-geometry escapes beyond single-sector self-consistency:
+- **(a)** Exact unrestricted simplex Pareto upper bound (`topMargin4 ≤ 1 - (4/3)*ε` for all `ε ≤ 1`
+  and all simplex vectors `w : Fin 6 → ℝ`, attained by `hybridWeights6`, giving sharp `3/4`
+  unrestricted frontier) vs. exact 2-donor (`2/3`) & monotone single-sector (`2/3`) frontier;
+  universal monotone single-sector impossibility over ALL nonnegative `Monotone f : ℝ → ℝ` whenever
+  `ε > 2/3` and `τ 1 ≤ τ_b ∨ τ 2 ≤ τ_b`, with exact parametric attainment `1 - (3/2)*ε` (`< 0` iff
+  `ε > 2/3`) on `overlapTau6`, kernel-proved necessity of `τ 1 ≤ τ_b ∨ τ 2 ≤ τ_b` (`ε = 17/25`,
+  `topMargin4 = +1/325 > 0`), and `ε = 7/10` specializations ruling out every binary threshold
+  `τ_min ≤ 1` and power `p : ℕ` on `overlapTau6` (plus clean `cohOverlapTau3` split at `2/5`).
+- **(b)** Two exact pure-geometry escapes beyond monotone single-sector rules:
   (b1) zero-verifier linear Gram-lockstep repulsion for `2*(1 - ε)^2 + 3*ε < γ_lock < 2 + ε`
-  (implying `0 < ε < 1`, with exact canonical midpoint `2 + ε^2` covering `(0, 3/4)`), recovering
-  `hybridWeights6` and `1 - (4/3)*ε > 0` across `(2/3, 3/4)` regardless of `τ`, paired with the
-  exact `ε = 0` symmetry converse (`lockstepRowSum = 2`, `topMargin4 = 0` for all `γ_lock : ℝ`);
+  (forcing `0 < ε < 1`, with `2 + ε^2` covering `(0, 3/4)` and single constant `γ_lock = 5/2`
+  covering all `(2/3, 3/4)`), paired with the exact `ε = 0` symmetry converse (`lockstepRowSum = 2`,
+  `topMargin4 = 0` for all `γ_lock : ℝ`: genuine simplex tie `equalWeights6` for `2 < γ_lock`,
+  non-simplex all-rejected zero vector via Lean's `0 / 0 = 0` for `γ_lock ≤ 2`);
   (b2) minimal grounded-anchor residual `meanAnchorScore` breaking the `ε = 0` symmetry at
   `m_bad = 0`, satisfying the exact parametric majority law `(m_bad : ℝ) < (m_good : ℝ) * (1 - ε)`,
-  with exact `m = 2` (`1, 1`) collapse converse for all `ε > 0` (and universal monotone failure for
-  `ε > 2/3`) and explicit `ε = 1/2` (`m = 4` rescues `m = 2`) vs `ε = 7/10` (`m = 4` fails for all
-  monotone rules; `m = 5` rescues) instantiations.
-- **(c)** Full 4-target `S³ ⊂ ℍ` `loheRHS` + flat-ambient bilinear `MotherPrimitive.motherEnergy`
-  (`quatBondEnergy`) coupling at `ε = 7/10`: every nonnegative `Monotone f` on `overlapTau6` drives a
-  strictly dissipative `loheRHS` flow that fails target-`0` steady-state dominance, whereas BOTH
+  with exact `m = 2` (`1, 1`) collapse converse for all `ε > 0` (and universal monotone failure
+  both for `ε > 2/3` and at `ε = 1/2`), plus `ε = 1/2` (`m = 4` rescues `m = 2`) vs `ε = 7/10`
+  (`m = 4` fails for all monotone rules; `m = 5` rescues) instantiations.
+- **(c)** Full 4-target `S³ ⊂ ℍ` `loheRHS` + flat-ambient bilinear `Foundation.Rung0.motherEnergy`
+  (`quatBondEnergy`) coupling at `ε = 7/10`: every nonnegative `Monotone f` on `overlapTau6` drives
+  a strictly dissipative `loheRHS` flow that fails target-`0` steady-state dominance, whereas BOTH
   Gram-lockstep repulsion (`γ_lock = 5/2`) and grounded anchors (`m_good = 4, m_bad = 1, γ_anc = 11/50`)
-  recover `hybridWeights6`, strictly dissipate `quatBondEnergy (q t) D`, yield `+1/15 > 0` true-vs-rival
-  `t = 0` velocity margins against all 3 rivals, and converge to `9 / √228 > 1/2 > 7 / √228`. -/
+  recover `hybridWeights6`, strictly dissipate `quatBondEnergy (q t) D`, yield `+1/15 > 0` initial
+  target-vs-rival velocity margins against all 3 rivals, and converge to `9 / √228 > 1/2 > 7 / √228`. -/
 theorem correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape :
-    -- (a) Exact 2-Donor (2/3) vs. 3-Donor (3/4) Thresholds & Universal Monotone Single-Sector No-Go
+    -- (a) Exact Unrestricted (3/4) vs. Monotone Single-Sector (2/3) Simplex Pareto Frontier & No-Go
     (((∀ ε : ℝ,
         (∀ j : Fin 3, 0 ≤ twoDonorWeights3 j) ∧
         (∑ j : Fin 3, twoDonorWeights3 j) = 1 ∧
@@ -1327,7 +1563,10 @@ theorem correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape 
           maxRivalScore4 (pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3) = ε / 2 ∧
           topMargin4 (pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3) =
             1 - (3 / 2 : ℝ) * ε) ∧
-        (0 < topMargin4 (pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3) ↔ ε < 2 / 3)) ∧
+        (0 < topMargin4 (pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3) ↔ ε < 2 / 3) ∧
+        (0 < topMargin4 (pooledScore (sectorScore3 (constErr3 ε)) equalWeights3) ↔ ε < 3 / 4)) ∧
+      (∀ (ε : ℝ) (w : Fin 6 → ℝ), ε ≤ 1 → (∀ k : Fin 6, 0 ≤ w k) → (∑ k : Fin 6, w k) = 1 →
+        topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε)) w) ≤ 1 - (4 / 3 : ℝ) * ε) ∧
       topMargin4 (pooledScore (sectorScore3 (constErr3 (2 / 3))) twoDonorWeights3) = 0 ∧
       (∀ ε : ℝ, 2 / 3 < ε → ε < 3 / 4 →
         topMargin4 (pooledScore (sectorScore3 (constErr3 ε)) equalWeights3) =
@@ -1346,8 +1585,23 @@ theorem correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape 
         (∀ k : Fin 6, 0 ≤ monoScoreWeights f τ k) ∧
         (∑ k : Fin 6, monoScoreWeights f τ k) = 1 ∧
         topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε)) (monoScoreWeights f τ)) < 0) ∧
-     (topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (2 / 3)))
+     ((∀ ε : ℝ,
+        (0 ≤ ε →
+          topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε))
+            (monoScoreWeights (fun x : ℝ => if (3 / 4 : ℝ) ≤ x then 1 else 0) overlapTau6)) =
+          1 - (3 / 2 : ℝ) * ε) ∧
+        (0 < topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε))
+          (monoScoreWeights (fun x : ℝ => if (3 / 4 : ℝ) ≤ x then 1 else 0) overlapTau6)) ↔
+          ε < 2 / 3)) ∧
+      topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (2 / 3)))
         (monoScoreWeights (fun x : ℝ => if (3 / 4 : ℝ) ≤ x then 1 else 0) overlapTau6)) = 0 ∧
+      (let τ_exc : Fin 6 → ℝ := ![0, 1, 1, 1 / 2, 1 / 2, 1 / 2]
+       let f_exc : ℝ → ℝ := fun x => if (1 : ℝ) ≤ x then 1 else 3 / 20
+       Monotone f_exc ∧ (∀ x : ℝ, 0 ≤ f_exc x) ∧ 0 < ∑ j : Fin 6, f_exc (τ_exc j) ∧
+       (∀ k : Fin 6, 0 ≤ monoScoreWeights f_exc τ_exc k) ∧
+       (∑ k : Fin 6, monoScoreWeights f_exc τ_exc k) = 1 ∧
+       topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (17 / 25)))
+         (monoScoreWeights f_exc τ_exc)) = 1 / 325) ∧
       topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (7 / 10))) equalWeights6) = -(7 / 15) ∧
       (∀ τ_min : ℝ, τ_min ≤ 1 →
         0 < ∑ j : Fin 6, binaryGateIndicator overlapTau6 τ_min j ∧
@@ -1355,17 +1609,21 @@ theorem correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape 
         (∑ k : Fin 6, binaryGateWeights overlapTau6 τ_min k) = 1 ∧
         topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (7 / 10)))
           (binaryGateWeights overlapTau6 τ_min)) < 0) ∧
-      (∀ τ_min : ℝ, 1 / 2 < τ_min → τ_min ≤ 1 →
+      (∀ τ_min : ℝ, 2 / 5 < τ_min → τ_min ≤ 1 →
         binaryGateWeights cohOverlapTau3 τ_min = twoDonorWeights3 ∧
         topMargin4 (pooledScore (sectorScore3 (constErr3 (7 / 10)))
           (binaryGateWeights cohOverlapTau3 τ_min)) = -(1 / 20)) ∧
+      (∀ τ_min : ℝ, τ_min ≤ 2 / 5 →
+        binaryGateWeights cohOverlapTau3 τ_min = equalWeights3 ∧
+        topMargin4 (pooledScore (sectorScore3 (constErr3 (7 / 10)))
+          (binaryGateWeights cohOverlapTau3 τ_min)) = 1 / 15) ∧
       (∀ p : ℕ,
         0 < ∑ j : Fin 6, (overlapTau6 j) ^ p ∧
         (∀ k : Fin 6, 0 ≤ powerWeights overlapTau6 p k) ∧
         (∑ k : Fin 6, powerWeights overlapTau6 p k) = 1 ∧
         topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (7 / 10)))
           (powerWeights overlapTau6 p)) < 0))) ∧
-    -- (b) Pure-Geometry Escapes: Linear Gram-Lockstep Repulsion & Grounded-Anchor Majority Law
+    -- (b) Pure-Geometry Escapes Beyond Monotone Single-Sector Rules: Gram-Lockstep & Grounded Anchors
     (((∀ ε : ℝ,
         lockstepRowSum (sectorScoreByz6 (constErr3 ε)) 0 = 2 * (1 - ε) ^ 2 + 3 * ε ∧
         lockstepRowSum (sectorScoreByz6 (constErr3 ε)) 1 = 2 * (1 - ε) ^ 2 ∧
@@ -1399,6 +1657,12 @@ theorem correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape 
         gramAntiCollusionWeights (sectorScoreByz6 (constErr3 ε)) (2 + ε ^ 2) = hybridWeights6 ∧
         0 < topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε))
           (gramAntiCollusionWeights (sectorScoreByz6 (constErr3 ε)) (2 + ε ^ 2)))) ∧
+      (∀ ε : ℝ, 2 / 3 < ε → ε < 3 / 4 →
+        2 * (1 - ε) ^ 2 + 3 * ε < 5 / 2 ∧
+        (5 / 2 : ℝ) < 2 + ε ∧
+        gramAntiCollusionWeights (sectorScoreByz6 (constErr3 ε)) (5 / 2) = hybridWeights6 ∧
+        0 < topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε))
+          (gramAntiCollusionWeights (sectorScoreByz6 (constErr3 ε)) (5 / 2)))) ∧
       ((∀ k : Fin 6, lockstepRowSum (sectorScoreByz6 (constErr3 0)) k = 2) ∧
        (∀ γ_lock : ℝ,
          (2 < γ_lock →
@@ -1445,6 +1709,10 @@ theorem correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape 
           topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε)) (monoScoreWeights f τ_m2)) < 0)) ∧
       ((meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1 1 = 1 / 4 ∧
         meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1 3 = 1 / 2 ∧
+        (∀ f : ℝ → ℝ, Monotone f → (∀ x : ℝ, 0 ≤ f x) →
+          0 < ∑ j : Fin 6, f (meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1 j) →
+          topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (1 / 2)))
+            (monoScoreWeights f (meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 1 1))) < 0) ∧
         meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 3 1 0 = 1 / 2 ∧
         meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 3 1 1 = 3 / 8 ∧
         meanAnchorScore (sectorScoreByz6 (constErr3 (1 / 2))) 3 1 3 = 1 / 4 ∧
@@ -1467,7 +1735,7 @@ theorem correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape 
         topMargin4 (pooledScore (sectorScoreByz6 (constErr3 (7 / 10)))
           (binaryGateWeights (meanAnchorScore (sectorScoreByz6 (constErr3 (7 / 10))) 4 1) (11 / 50))) =
           1 / 15)))) ∧
-    -- (c) Full 4-Target S³ ⊂ ℍ loheRHS + Global Lyapunov MotherPrimitive.motherEnergy Coupling at ε = 7/10
+    -- (c) Full 4-Target S³ ⊂ ℍ loheRHS + Global Lyapunov quatBondEnergy Coupling at ε = 7/10
     ((∀ f : ℝ → ℝ, Monotone f → (∀ x : ℝ, 0 ≤ f x) → 0 < ∑ j : Fin 6, f (overlapTau6 j) →
         let s_mono := pooledScore (sectorScoreByz6 (constErr3 (7 / 10))) (monoScoreWeights f overlapTau6)
         let D_mono := fourTargetDrive s_mono
@@ -1522,7 +1790,10 @@ theorem correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape 
           maxRivalScore4 (pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3) = ε / 2 ∧
           topMargin4 (pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3) =
             1 - (3 / 2 : ℝ) * ε) ∧
-        (0 < topMargin4 (pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3) ↔ ε < 2 / 3)) ∧
+        (0 < topMargin4 (pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3) ↔ ε < 2 / 3) ∧
+        (0 < topMargin4 (pooledScore (sectorScore3 (constErr3 ε)) equalWeights3) ↔ ε < 3 / 4)) ∧
+      (∀ (ε : ℝ) (w : Fin 6 → ℝ), ε ≤ 1 → (∀ k : Fin 6, 0 ≤ w k) → (∑ k : Fin 6, w k) = 1 →
+        topMargin4 (pooledScore (sectorScoreByz6 (constErr3 ε)) w) ≤ 1 - (4 / 3 : ℝ) * ε) ∧
       topMargin4 (pooledScore (sectorScore3 (constErr3 (2 / 3))) twoDonorWeights3) = 0 ∧
       (∀ ε : ℝ, 2 / 3 < ε → ε < 3 / 4 →
         topMargin4 (pooledScore (sectorScore3 (constErr3 ε)) equalWeights3) =
@@ -1533,7 +1804,12 @@ theorem correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape 
         topMargin4 (pooledScore (sectorScore3 (constErr3 ε)) twoDonorWeights3) < 0) ∧
       topMargin4 (pooledScore (sectorScore3 (constErr3 (7 / 10))) equalWeights3) = 1 / 15 ∧
       topMargin4 (pooledScore (sectorScore3 (constErr3 (7 / 10))) twoDonorWeights3) = -(1 / 20) := by
-    refine ⟨twoDonorWeights3_eval, ?_, fun ε hlo hhi => ?_, ?_, ?_⟩
+    refine ⟨fun ε => ?_, fun _ _ hε1 hnn hsum => topMargin4_byz6_le_hybrid hε1 hnn hsum,
+      ?_, fun ε hlo hhi => ?_, ?_, ?_⟩
+    · have h2 := twoDonorWeights3_eval ε
+      have h3 := (cross_sector_covariance_rival_cancellation_and_hybrid_pooling.1.2.1 ε).2.2.2.2
+      exact ⟨h2.1, h2.2.1, h2.2.2.1, h2.2.2.2.1, h2.2.2.2.2.1, h2.2.2.2.2.2.1,
+        h2.2.2.2.2.2.2.1, h2.2.2.2.2.2.2.2, h3⟩
     · rw [((twoDonorWeights3_eval (2 / 3)).2.2.2.2.2.2.1 (by norm_num)).2]; norm_num
     · have h3 := (cross_sector_covariance_rival_cancellation_and_hybrid_pooling.1.2.1 ε).2.2.2.1
       have h2 := ((twoDonorWeights3_eval ε).2.2.2.2.2.2.1 (by linarith)).2
@@ -1551,12 +1827,12 @@ theorem correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape 
 end CorrelatedByzantineFrontier
 
 /-! ============================================================================
-    SECTION 2 — THEOREM 2: MICHAELIS–MENTEN HEADROOM TRAPPING ENVELOPE,
-    CONTINUOUS-TIME BOUNDED-TARGET HOMEOSTATIC OSCILLATOR ODE & DIFFERENTIAL
-    VS. COMMON-MODE-BLIND `S³ ⊂ ℍ` `loheRHS` RECRUITMENT DICHOTOMY
+    SECTION 2 — THEOREM 2: MICHAELIS–MENTEN HEADROOM TWO-SIDED FINITE-HORIZON
+    LAG BOUNDS, CONTINUOUS-TIME BOUNDED-TARGET HOMEOSTATIC OSCILLATOR ODE &
+    DIFFERENTIAL VS. COMMON-MODE-BLIND `S³ ⊂ ℍ` `loheRHS` RECRUITMENT
     ============================================================================ -/
 
-section HeadroomTrappingAndContinuousOscillator
+section HeadroomLagAndContinuousOscillator
 
 /-! ### Part (a)–(b) Definitions — Linear EMA, Headroom Factor, Bounded-Target Oscillator ODE -/
 
@@ -1571,14 +1847,22 @@ def linearEmaBgHbarTraj (h0 α bg : ℝ) (n : ℕ) : ℝ :=
   bg - (bg - h0) * (1 - α) ^ n
 
 /-- Michaelis–Menten headroom attenuation factor `(hCap - h) / ((hCap - h) + (bg - h))` multiplying
-every upward innovation `bg > h` in `smoothDampedBgHbarStep`. -/
+every upward innovation `bg > h` in `smoothDampedBgHbarStep` (for `h < hCap, h < bg`; downward
+innovations `bg ≤ h` follow plain linear EMA with zero attenuation). -/
 noncomputable def headroomFactor (h bg hCap : ℝ) : ℝ :=
   (hCap - h) / ((hCap - h) + (bg - h))
 
-/-- Smooth saturating bounded target map
+/-- Explicit closed-form finite step bound `⌊log((hCap - h0)/(hCap - c_tgt)) / (-log(1 - α/2))⌋ + 1`
+after which `smoothDampedBgHbarTraj h0 α hCap bg` strictly exceeds `c_tgt ∈ (h0, hCap)` under any
+stream with `∀ t, hCap ≤ bg t`. -/
+noncomputable def mmLagClearStep (h0 hCap c_tgt α : ℝ) : ℕ :=
+  Nat.floor (Real.log ((hCap - h0) / (hCap - c_tgt)) / (-Real.log (1 - α / 2))) + 1
+
+/-- Continuous, piecewise-smooth (`C^∞` on `(-∞, hFloor)` and `(hFloor, ∞)`, with a
+non-differentiable `C^0` ReLU hinge at `bg = hFloor`) saturating bounded target map
 `hFloor + (hCap - hFloor) * (max (bg - hFloor) 0 / (max (bg - hFloor) 0 + c))`,
 globally bounded inside `[hFloor, hCap)` for all `bg : ℝ` when `hFloor < hCap, 0 < c`. -/
-noncomputable def smoothBoundedTarget (hFloor hCap bg c : ℝ) : ℝ :=
+noncomputable def saturatingBoundedTarget (hFloor hCap bg c : ℝ) : ℝ :=
   hFloor + (hCap - hFloor) * (max (bg - hFloor) 0 / (max (bg - hFloor) 0 + c))
 
 /-- Continuous-time bounded-target homeostatic oscillator trajectory
@@ -1592,7 +1876,7 @@ noncomputable def hbarCrossTime (h0 hTgt h_sep κ : ℝ) : ℝ :=
   (1 / κ) * Real.log ((hTgt - h0) / (hTgt - h_sep))
 
 /-- Instantaneous upward velocity `κ * (hCap - h)` of the bounded-target homeostatic oscillator
-when targeting the ceiling `hCap`. -/
+when targeting the asymptotic ceiling `hTgt = hCap`. -/
 def velBoundedTarget (h hCap κ : ℝ) : ℝ :=
   κ * (hCap - h)
 
@@ -1602,6 +1886,15 @@ noncomputable def velHeadroomMM (h bg hCap κ : ℝ) : ℝ :=
   κ * (bg - h) * (hCap - h) / ((hCap - h) + (bg - h))
 
 /-! ### Private Lemmas for Theorem 2 -/
+
+private lemma envelope_eq_matched_cure (h0 α hCap : ℝ) (hα1 : α < 1) (n : ℕ) :
+    hCap - (hCap - h0) * (1 - α) ^ n = linearEmaBgHbarTraj h0 α hCap n ∧
+    hCap - (hCap - h0) * (1 - α) ^ n = contHbarOsc h0 hCap (-Real.log (1 - α)) n := by
+  refine ⟨by unfold linearEmaBgHbarTraj; ring, ?_⟩
+  unfold contHbarOsc
+  rw [show -(-Real.log (1 - α)) * (n : ℝ) = (n : ℝ) * Real.log (1 - α) by ring,
+    Real.exp_nat_mul, Real.exp_log (by linarith)]
+  ring
 
 private lemma smoothDampedBgHbarStep_envelope {h α x hCap : ℝ}
     (hh : h < hCap) (hα0 : 0 < α) :
@@ -1656,6 +1949,103 @@ private lemma smoothDampedBgHbarTraj_envelope {h0 α hCap : ℝ} {bg : ℕ → �
       rw [pow_succ]
       linarith
     linarith
+
+private lemma smoothDampedBgHbarTraj_lt_hCap {h0 α hCap : ℝ} {bg : ℕ → ℝ}
+    (h0c : h0 < hCap) (hα0 : 0 < α) (hα1 : α < 1) (n : ℕ) :
+    smoothDampedBgHbarTraj h0 α hCap bg n < hCap := by
+  cases n with
+  | zero => exact h0c
+  | succ m =>
+    have henv := smoothDampedBgHbarTraj_envelope (bg := bg) h0c hα0 hα1 (m + 1) (by omega)
+    have hpow : 0 < (hCap - h0) * (1 - α) ^ (m + 1) :=
+      mul_pos (by linarith) (pow_pos (by linarith) (m + 1))
+    linarith
+
+private lemma smoothDampedBgHbarStep_lower {h α x hCap : ℝ}
+    (hh : h < hCap) (hα0 : 0 < α) (hx : hCap ≤ x) :
+    h + (α / 2) * (hCap - h) ≤ smoothDampedBgHbarStep h α x hCap := by
+  unfold smoothDampedBgHbarStep
+  rw [max_eq_right (by linarith : (0 : ℝ) ≤ x - h),
+    max_eq_left (by linarith : h - x ≤ 0)]
+  simp only [mul_zero, sub_zero]
+  have hden : 0 < (hCap - h) + (x - h) := by linarith
+  have hdiff : α * (hCap - h) * (x - h) / ((hCap - h) + (x - h)) - (α / 2) * (hCap - h) =
+      α * (hCap - h) * (x - hCap) / (2 * ((hCap - h) + (x - h))) := by
+    field_simp [hden.ne']; ring
+  have hnn : 0 ≤ α * (hCap - h) * (x - hCap) / (2 * ((hCap - h) + (x - h))) :=
+    div_nonneg (mul_nonneg (mul_nonneg (le_of_lt hα0) (by linarith)) (by linarith)) (by linarith)
+  linarith
+
+private lemma smoothDampedBgHbarTraj_lower {h0 α hCap : ℝ} {bg : ℕ → ℝ}
+    (h0c : h0 < hCap) (hα0 : 0 < α) (hα1 : α < 1) (hbg : ∀ t : ℕ, hCap ≤ bg t) :
+    ∀ n : ℕ, hCap - (hCap - h0) * (1 - α / 2) ^ n ≤ smoothDampedBgHbarTraj h0 α hCap bg n := by
+  intro n
+  induction n with
+  | zero => simp [smoothDampedBgHbarTraj]
+  | succ k ih =>
+    have hlt := smoothDampedBgHbarTraj_lt_hCap (bg := bg) h0c hα0 hα1 k
+    have hstep := smoothDampedBgHbarStep_lower hlt hα0 (hbg k)
+    change hCap - (hCap - h0) * (1 - α / 2) ^ (k + 1) ≤
+      smoothDampedBgHbarStep (smoothDampedBgHbarTraj h0 α hCap bg k) α (bg k) hCap
+    have h1a : 0 ≤ 1 - α / 2 := by linarith
+    have hlin : hCap - (hCap - h0) * (1 - α / 2) ^ (k + 1) ≤
+        smoothDampedBgHbarTraj h0 α hCap bg k +
+          (α / 2) * (hCap - smoothDampedBgHbarTraj h0 α hCap bg k) := by
+      have hmul : (1 - α / 2) * (hCap - (hCap - h0) * (1 - α / 2) ^ k) ≤
+          (1 - α / 2) * smoothDampedBgHbarTraj h0 α hCap bg k :=
+        mul_le_mul_of_nonneg_left ih h1a
+      rw [pow_succ]
+      linarith
+    linarith
+
+private lemma smoothDampedBgHbarTraj_tendsto_hCap {h0 α hCap : ℝ} {bg : ℕ → ℝ}
+    (h0c : h0 < hCap) (hα0 : 0 < α) (hα1 : α < 1) (hbg : ∀ t : ℕ, hCap ≤ bg t) :
+    Tendsto (smoothDampedBgHbarTraj h0 α hCap bg) atTop (nhds hCap) := by
+  have hpow : Tendsto (fun n : ℕ => (1 - α / 2) ^ n) atTop (nhds 0) :=
+    tendsto_pow_atTop_nhds_zero_of_lt_one (by linarith) (by linarith)
+  have hlo_lim : Tendsto (fun n : ℕ => hCap - (hCap - h0) * (1 - α / 2) ^ n) atTop (nhds hCap) := by
+    simpa using tendsto_const_nhds.sub (hpow.const_mul (hCap - h0))
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le hlo_lim tendsto_const_nhds
+    (smoothDampedBgHbarTraj_lower h0c hα0 hα1 hbg)
+    (fun n => le_of_lt (smoothDampedBgHbarTraj_lt_hCap h0c hα0 hα1 n))
+
+private lemma smoothDampedBgHbarTraj_clears_target {h0 α hCap c_tgt : ℝ} {bg : ℕ → ℝ}
+    (h0c : h0 < c_tgt) (hch : c_tgt < hCap) (hα0 : 0 < α) (hα1 : α < 1)
+    (hbg : ∀ t : ℕ, hCap ≤ bg t) :
+    ∀ n : ℕ, mmLagClearStep h0 hCap c_tgt α ≤ n →
+      c_tgt < smoothDampedBgHbarTraj h0 α hCap bg n := by
+  intro n hn
+  have h0h : h0 < hCap := lt_trans h0c hch
+  have hbase_pos : 0 < 1 - α / 2 := by linarith
+  have hbase_lt1 : 1 - α / 2 < 1 := by linarith
+  have hneg_log_pos : 0 < -Real.log (1 - α / 2) := by
+    have hlog_neg : Real.log (1 - α / 2) < 0 := Real.log_neg hbase_pos hbase_lt1
+    linarith
+  have hfl : Real.log ((hCap - h0) / (hCap - c_tgt)) / (-Real.log (1 - α / 2)) < (n : ℝ) := by
+    have h1 : Real.log ((hCap - h0) / (hCap - c_tgt)) / (-Real.log (1 - α / 2)) <
+        (mmLagClearStep h0 hCap c_tgt α : ℝ) := by
+      unfold mmLagClearStep
+      push_cast
+      exact Nat.lt_floor_add_one _
+    exact lt_of_lt_of_le h1 (by exact_mod_cast hn)
+  have hmul : Real.log ((hCap - h0) / (hCap - c_tgt)) < (n : ℝ) * (-Real.log (1 - α / 2)) :=
+    (div_lt_iff₀ hneg_log_pos).mp hfl
+  have hlog_lt : (n : ℝ) * Real.log (1 - α / 2) < Real.log ((hCap - c_tgt) / (hCap - h0)) := by
+    have hinv : Real.log ((hCap - c_tgt) / (hCap - h0)) =
+        -Real.log ((hCap - h0) / (hCap - c_tgt)) := by
+      rw [← Real.log_inv, inv_div]
+    linarith
+  have hexp_lt : (1 - α / 2) ^ n < (hCap - c_tgt) / (hCap - h0) := by
+    have h1 := Real.exp_lt_exp.mpr hlog_lt
+    rw [Real.exp_nat_mul, Real.exp_log hbase_pos,
+      Real.exp_log (div_pos (by linarith) (by linarith))] at h1
+    exact h1
+  have hbound : c_tgt < hCap - (hCap - h0) * (1 - α / 2) ^ n := by
+    have h2 : (hCap - h0) * (1 - α / 2) ^ n < hCap - c_tgt := by
+      have := (lt_div_iff₀ (by linarith : 0 < hCap - h0)).mp hexp_lt
+      linarith
+    linarith
+  exact lt_of_lt_of_le hbound (smoothDampedBgHbarTraj_lower h0h hα0 hα1 hbg n)
 
 private lemma twoOscMotherEnergy_eval_local (g1 g2 : ℝ) (q : ℍ) :
     twoOscMotherEnergy g1 g2 q = -(1 / 2 : ℝ) * (g1 * q.re ^ 2 + g2 * q.imI ^ 2) := by
@@ -1887,24 +2277,43 @@ private lemma thm2_partA :
         smoothDampedBgHbarStep h α bg hCap < linearEmaBgHbarStep h α bg)) ∧
     (∀ (hCap Δ : ℝ), 0 < Δ →
       Tendsto (fun h : ℝ => headroomFactor h (h + Δ) hCap)
-        (nhdsWithin hCap (Set.Iio hCap)) (nhds 0)) ∧
+        (nhdsWithin hCap (Set.Iio hCap)) (nhds 0) ∧
+      Tendsto (fun h : ℝ => Δ / ((hCap - h) + Δ))
+        (nhdsWithin hCap (Set.Iio hCap)) (nhds 1)) ∧
+    (∀ (h0 α hCap : ℝ) (n : ℕ), α < 1 →
+      hCap - (hCap - h0) * (1 - α) ^ n = linearEmaBgHbarTraj h0 α hCap n ∧
+      hCap - (hCap - h0) * (1 - α) ^ n = contHbarOsc h0 hCap (-Real.log (1 - α)) n) ∧
     (∀ (h0 α hCap : ℝ) (bg : ℕ → ℝ) (n : ℕ),
       h0 < hCap → 0 < α → α < 1 → 1 ≤ n →
       smoothDampedBgHbarTraj h0 α hCap bg n < hCap - (hCap - h0) * (1 - α) ^ n) ∧
+    (∀ (h0 α hCap : ℝ) (bg : ℕ → ℝ),
+      h0 < hCap → 0 < α → α < 1 → (∀ t : ℕ, hCap ≤ bg t) →
+      (∀ n : ℕ, hCap - (hCap - h0) * (1 - α / 2) ^ n ≤ smoothDampedBgHbarTraj h0 α hCap bg n ∧
+        smoothDampedBgHbarTraj h0 α hCap bg n < hCap) ∧
+      Tendsto (smoothDampedBgHbarTraj h0 α hCap bg) atTop (nhds hCap) ∧
+      (∀ c_tgt : ℝ, h0 < c_tgt → c_tgt < hCap →
+        ∀ n : ℕ, mmLagClearStep h0 hCap c_tgt α ≤ n →
+          c_tgt < smoothDampedBgHbarTraj h0 α hCap bg n)) ∧
     (∀ (h0 α hCap bg : ℝ) (n : ℕ),
       h0 < hCap → 0 < α → α < 1 → hCap < bg → 1 ≤ n →
       hCap - (hCap - h0) * (1 - α) ^ n < linearEmaBgHbarTraj h0 α bg n ∧
+      smoothDampedBgHbarTraj h0 α hCap (fun _ => bg) n < linearEmaBgHbarTraj h0 α bg n ∧
       (∀ h_sep : ℝ,
         hCap - (hCap - h0) * (1 - α) ^ n ≤ h_sep →
-        h_sep < linearEmaBgHbarTraj h0 α bg n →
-        smoothDampedBgHbarTraj h0 α hCap (fun _ => bg) n < h_sep ∧
-        h_sep < linearEmaBgHbarTraj h0 α bg n)) ∧
+        smoothDampedBgHbarTraj h0 α hCap (fun _ => bg) n < h_sep)) ∧
     (headroomFactor (4 / 5) 1 (17 / 20) = 1 / 5 ∧
      smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) 1 = 201 / 250 ∧
      smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) 2 < 1619 / 2000 ∧
      (1619 / 2000 : ℝ) < 83 / 100 ∧
      (83 / 100 : ℝ) < 419 / 500 ∧
-     linearEmaBgHbarTraj (4 / 5) (1 / 10) 1 2 = 419 / 500) := by
+     linearEmaBgHbarTraj (4 / 5) (1 / 10) 1 2 = 419 / 500 ∧
+     (17 / 20 : ℝ) - (17 / 20 - 4 / 5) * (1 - 1 / 10) ^ 4 < 41 / 50 ∧
+     (41 / 50 : ℝ) < 17 / 20 - (17 / 20 - 4 / 5) * (1 - 1 / 10) ^ 5 ∧
+     (∀ n : ℕ, 10 ≤ n →
+       41 / 50 < smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n ∧
+       smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n < 17 / 20) ∧
+     83 / 100 < smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) 18 ∧
+     contHbarOsc (4 / 5) (17 / 20) (1 / 10) 2 < 41 / 50) := by
   have hema : ∀ (h0 α bg : ℝ),
       linearEmaBgHbarTraj h0 α bg 0 = h0 ∧
       (∀ n : ℕ, linearEmaBgHbarTraj h0 α bg (n + 1) =
@@ -1938,29 +2347,49 @@ private lemma thm2_partA :
       rw [hstep]
       nlinarith
     exact ⟨h1, by linarith⟩
-  have hstag : ∀ (hCap Δ : ℝ), 0 < Δ →
+  have hceil : ∀ (hCap Δ : ℝ), 0 < Δ →
       Tendsto (fun h : ℝ => headroomFactor h (h + Δ) hCap)
-        (nhdsWithin hCap (Set.Iio hCap)) (nhds 0) := by
+        (nhdsWithin hCap (Set.Iio hCap)) (nhds 0) ∧
+      Tendsto (fun h : ℝ => Δ / ((hCap - h) + Δ))
+        (nhdsWithin hCap (Set.Iio hCap)) (nhds 1) := by
     intro hCap Δ hΔ
-    have hfun : (fun h : ℝ => headroomFactor h (h + Δ) hCap) =
-        fun h : ℝ => (hCap - h) / ((hCap - h) + Δ) := by
-      funext h; unfold headroomFactor; ring_nf
-    rw [hfun]
-    have hcont : ContinuousAt (fun h : ℝ => (hCap - h) / ((hCap - h) + Δ)) hCap := by
-      refine ContinuousAt.div ?_ ?_ (by simpa using hΔ.ne')
-      · exact continuousAt_const.sub continuousAt_id
-      · exact (continuousAt_const.sub continuousAt_id).add continuousAt_const
-    have ht : Tendsto (fun h : ℝ => (hCap - h) / ((hCap - h) + Δ)) (nhds hCap) (nhds 0) := by
-      simpa using hcont.tendsto
-    exact tendsto_nhdsWithin_of_tendsto_nhds ht
+    refine ⟨?_, ?_⟩
+    · have hfun : (fun h : ℝ => headroomFactor h (h + Δ) hCap) =
+          fun h : ℝ => (hCap - h) / ((hCap - h) + Δ) := by
+        funext h; unfold headroomFactor; ring_nf
+      rw [hfun]
+      have hcont : ContinuousAt (fun h : ℝ => (hCap - h) / ((hCap - h) + Δ)) hCap := by
+        refine ContinuousAt.div ?_ ?_ (by simpa using hΔ.ne')
+        · exact continuousAt_const.sub continuousAt_id
+        · exact (continuousAt_const.sub continuousAt_id).add continuousAt_const
+      exact tendsto_nhdsWithin_of_tendsto_nhds (by simpa using hcont.tendsto)
+    · have hcont : ContinuousAt (fun h : ℝ => Δ / ((hCap - h) + Δ)) hCap :=
+        continuousAt_const.div ((continuousAt_const.sub continuousAt_id).add continuousAt_const)
+          (by simpa using hΔ.ne')
+      have hval : Δ / ((hCap - hCap) + Δ) = 1 := by rw [sub_self, zero_add, div_self hΔ.ne']
+      have ht := hcont.tendsto
+      rw [hval] at ht
+      exact tendsto_nhdsWithin_of_tendsto_nhds ht
+  have hlow : ∀ (h0 α hCap : ℝ) (bg : ℕ → ℝ),
+      h0 < hCap → 0 < α → α < 1 → (∀ t : ℕ, hCap ≤ bg t) →
+      (∀ n : ℕ, hCap - (hCap - h0) * (1 - α / 2) ^ n ≤ smoothDampedBgHbarTraj h0 α hCap bg n ∧
+        smoothDampedBgHbarTraj h0 α hCap bg n < hCap) ∧
+      Tendsto (smoothDampedBgHbarTraj h0 α hCap bg) atTop (nhds hCap) ∧
+      (∀ c_tgt : ℝ, h0 < c_tgt → c_tgt < hCap →
+        ∀ n : ℕ, mmLagClearStep h0 hCap c_tgt α ≤ n →
+          c_tgt < smoothDampedBgHbarTraj h0 α hCap bg n) := by
+    intro h0 α hCap bg h0c hα0 hα1 hbg
+    exact ⟨fun n => ⟨smoothDampedBgHbarTraj_lower h0c hα0 hα1 hbg n,
+        smoothDampedBgHbarTraj_lt_hCap h0c hα0 hα1 n⟩,
+      smoothDampedBgHbarTraj_tendsto_hCap h0c hα0 hα1 hbg,
+      fun _ h0t hth n hn => smoothDampedBgHbarTraj_clears_target h0t hth hα0 hα1 hbg n hn⟩
   have hsep : ∀ (h0 α hCap bg : ℝ) (n : ℕ),
       h0 < hCap → 0 < α → α < 1 → hCap < bg → 1 ≤ n →
       hCap - (hCap - h0) * (1 - α) ^ n < linearEmaBgHbarTraj h0 α bg n ∧
+      smoothDampedBgHbarTraj h0 α hCap (fun _ => bg) n < linearEmaBgHbarTraj h0 α bg n ∧
       (∀ h_sep : ℝ,
         hCap - (hCap - h0) * (1 - α) ^ n ≤ h_sep →
-        h_sep < linearEmaBgHbarTraj h0 α bg n →
-        smoothDampedBgHbarTraj h0 α hCap (fun _ => bg) n < h_sep ∧
-        h_sep < linearEmaBgHbarTraj h0 α bg n) := by
+        smoothDampedBgHbarTraj h0 α hCap (fun _ => bg) n < h_sep) := by
     intro h0 α hCap bg n h0c hα0 hα1 hcb hn
     have hpow_lt1 : (1 - α) ^ n < 1 := by
       have h1a0 : 0 ≤ 1 - α := by linarith
@@ -1973,16 +2402,22 @@ private lemma thm2_partA :
     have hlt : hCap - (hCap - h0) * (1 - α) ^ n < linearEmaBgHbarTraj h0 α bg n := by
       have hpos : 0 < (bg - hCap) * (1 - (1 - α) ^ n) := mul_pos (by linarith) (by linarith)
       linarith
-    refine ⟨hlt, fun h_sep hlo hhi => ?_⟩
     have henv := smoothDampedBgHbarTraj_envelope (bg := fun _ => bg) h0c hα0 hα1 n hn
-    exact ⟨lt_of_lt_of_le henv hlo, hhi⟩
+    exact ⟨hlt, lt_trans henv hlt, fun _ hlo => lt_of_lt_of_le henv hlo⟩
   have hproxy :
       headroomFactor (4 / 5) 1 (17 / 20) = 1 / 5 ∧
       smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) 1 = 201 / 250 ∧
       smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) 2 < 1619 / 2000 ∧
       (1619 / 2000 : ℝ) < 83 / 100 ∧
       (83 / 100 : ℝ) < 419 / 500 ∧
-      linearEmaBgHbarTraj (4 / 5) (1 / 10) 1 2 = 419 / 500 := by
+      linearEmaBgHbarTraj (4 / 5) (1 / 10) 1 2 = 419 / 500 ∧
+      (17 / 20 : ℝ) - (17 / 20 - 4 / 5) * (1 - 1 / 10) ^ 4 < 41 / 50 ∧
+      (41 / 50 : ℝ) < 17 / 20 - (17 / 20 - 4 / 5) * (1 - 1 / 10) ^ 5 ∧
+      (∀ n : ℕ, 10 ≤ n →
+        41 / 50 < smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n ∧
+        smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n < 17 / 20) ∧
+      83 / 100 < smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) 18 ∧
+      contHbarOsc (4 / 5) (17 / 20) (1 / 10) 2 < 41 / 50 := by
     have hf : headroomFactor (4 / 5) 1 (17 / 20) = 1 / 5 := by
       unfold headroomFactor; norm_num
     have h1 : smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) 1 = 201 / 250 := by
@@ -1994,18 +2429,46 @@ private lemma thm2_partA :
       exact h
     have hema2 : linearEmaBgHbarTraj (4 / 5) (1 / 10) 1 2 = 419 / 500 := by
       unfold linearEmaBgHbarTraj; norm_num
-    exact ⟨hf, h1, h2, by norm_num, by norm_num, hema2⟩
-  exact ⟨hema, hatt, hstag,
+    have hge10 : ∀ n : ℕ, 10 ≤ n →
+        41 / 50 < smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n ∧
+        smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n < 17 / 20 := by
+      intro n hn
+      have hl := smoothDampedBgHbarTraj_lower (h0 := 4 / 5) (α := 1 / 10) (hCap := 17 / 20)
+        (bg := fun _ => 1) (by norm_num) (by norm_num) (by norm_num) (fun _ => by norm_num) n
+      have hu := smoothDampedBgHbarTraj_lt_hCap (h0 := 4 / 5) (α := 1 / 10) (hCap := 17 / 20)
+        (bg := fun _ => 1) (by norm_num) (by norm_num) (by norm_num) n
+      have hpow : ((19 / 20 : ℝ) ^ n) ≤ (19 / 20 : ℝ) ^ 10 :=
+        pow_le_pow_of_le_one (by norm_num) (by norm_num) hn
+      have h10 : (19 / 20 : ℝ) ^ 10 < 3 / 5 := by norm_num
+      have hbase : (1 - (1 / 10 : ℝ) / 2) = 19 / 20 := by norm_num
+      rw [hbase] at hl
+      exact ⟨by linarith, hu⟩
+    have h18 : 83 / 100 < smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) 18 := by
+      have hl := smoothDampedBgHbarTraj_lower (h0 := 4 / 5) (α := 1 / 10) (hCap := 17 / 20)
+        (bg := fun _ => 1) (by norm_num) (by norm_num) (by norm_num) (fun _ => by norm_num) 18
+      have hnum : (83 / 100 : ℝ) < 17 / 20 - (17 / 20 - 4 / 5) * (1 - (1 / 10) / 2) ^ 18 := by
+        norm_num
+      linarith [hnum]
+    have hosc2 : contHbarOsc (4 / 5) (17 / 20) (1 / 10) 2 < 41 / 50 := by
+      unfold contHbarOsc
+      have hexp : (4 / 5 : ℝ) ≤ Real.exp (-(1 / 10) * 2) := by
+        have h := Real.add_one_le_exp (-(1 / 10 : ℝ) * 2)
+        linarith
+      linarith
+    exact ⟨hf, h1, h2, by norm_num, by norm_num, hema2, by norm_num, by norm_num,
+      hge10, h18, hosc2⟩
+  exact ⟨hema, hatt, hceil,
+    fun h0 α hCap n hα1 => envelope_eq_matched_cure h0 α hCap hα1 n,
     fun _ _ _ _ n h0c hα0 hα1 hn => smoothDampedBgHbarTraj_envelope h0c hα0 hα1 n hn,
-    hsep, hproxy⟩
+    hlow, hsep, hproxy⟩
 
 private lemma thm2_partB :
     (∀ (hFloor hCap c : ℝ), hFloor < hCap → 0 < c →
-      (∀ bg : ℝ, hFloor ≤ smoothBoundedTarget hFloor hCap bg c ∧
-        smoothBoundedTarget hFloor hCap bg c < hCap) ∧
+      (∀ bg : ℝ, hFloor ≤ saturatingBoundedTarget hFloor hCap bg c ∧
+        saturatingBoundedTarget hFloor hCap bg c < hCap) ∧
       (∀ bg1 bg2 : ℝ, hFloor ≤ bg1 → bg1 < bg2 →
-        smoothBoundedTarget hFloor hCap bg1 c < smoothBoundedTarget hFloor hCap bg2 c) ∧
-      Tendsto (fun bg : ℝ => smoothBoundedTarget hFloor hCap bg c) atTop (nhds hCap)) ∧
+        saturatingBoundedTarget hFloor hCap bg1 c < saturatingBoundedTarget hFloor hCap bg2 c) ∧
+      Tendsto (fun bg : ℝ => saturatingBoundedTarget hFloor hCap bg c) atTop (nhds hCap)) ∧
     (∀ (h0 hTgt hCap κ : ℝ), 0 < κ → h0 < hTgt → hTgt ≤ hCap →
       contHbarOsc h0 hTgt κ 0 = h0 ∧
       (∀ t : ℝ, HasDerivAt (contHbarOsc h0 hTgt κ)
@@ -2033,16 +2496,18 @@ private lemma thm2_partB :
       velBoundedTarget h hCap κ / velHeadroomMM h bg hCap κ < 2) ∧
     (∀ (h hCap κ : ℝ), 0 < κ → h < hCap →
       Tendsto (fun bg : ℝ => velBoundedTarget h hCap κ / velHeadroomMM h bg hCap κ)
-        (nhdsWithin hCap (Set.Ioi hCap)) (nhds 2)) := by
+        (nhdsWithin hCap (Set.Ioi hCap)) (nhds 2)) ∧
+    (∀ (hTgt bg hCap κ : ℝ), 0 < κ → hTgt < hCap → hCap < bg →
+      κ * (hTgt - hTgt) = 0 ∧ 0 < velHeadroomMM hTgt bg hCap κ) := by
   have htgt : ∀ (hFloor hCap c : ℝ), hFloor < hCap → 0 < c →
-      (∀ bg : ℝ, hFloor ≤ smoothBoundedTarget hFloor hCap bg c ∧
-        smoothBoundedTarget hFloor hCap bg c < hCap) ∧
+      (∀ bg : ℝ, hFloor ≤ saturatingBoundedTarget hFloor hCap bg c ∧
+        saturatingBoundedTarget hFloor hCap bg c < hCap) ∧
       (∀ bg1 bg2 : ℝ, hFloor ≤ bg1 → bg1 < bg2 →
-        smoothBoundedTarget hFloor hCap bg1 c < smoothBoundedTarget hFloor hCap bg2 c) ∧
-      Tendsto (fun bg : ℝ => smoothBoundedTarget hFloor hCap bg c) atTop (nhds hCap) := by
+        saturatingBoundedTarget hFloor hCap bg1 c < saturatingBoundedTarget hFloor hCap bg2 c) ∧
+      Tendsto (fun bg : ℝ => saturatingBoundedTarget hFloor hCap bg c) atTop (nhds hCap) := by
     intro hFloor hCap c hfc hc
     refine ⟨fun bg => ?_, fun bg1 bg2 h1 h12 => ?_, ?_⟩
-    · unfold smoothBoundedTarget
+    · unfold saturatingBoundedTarget
       set u := max (bg - hFloor) 0
       have hu : 0 ≤ u := le_max_right _ _
       have hden : 0 < u + c := by linarith
@@ -2052,7 +2517,7 @@ private lemma thm2_partB :
       have hmul2 : (hCap - hFloor) * (u / (u + c)) < (hCap - hFloor) * 1 :=
         mul_lt_mul_of_pos_left hhi (by linarith)
       exact ⟨by linarith, by linarith⟩
-    · unfold smoothBoundedTarget
+    · unfold saturatingBoundedTarget
       rw [max_eq_left (by linarith : (0 : ℝ) ≤ bg1 - hFloor),
         max_eq_left (by linarith : (0 : ℝ) ≤ bg2 - hFloor)]
       have hd1 : 0 < (bg1 - hFloor) + c := by linarith
@@ -2061,10 +2526,10 @@ private lemma thm2_partB :
           (bg2 - hFloor) / ((bg2 - hFloor) + c) := by
         rw [div_lt_div_iff₀ hd1 hd2]; nlinarith
       nlinarith [mul_lt_mul_of_pos_left hfrac (by linarith : 0 < hCap - hFloor)]
-    · have hev : (fun bg : ℝ => smoothBoundedTarget hFloor hCap bg c) =ᶠ[atTop]
+    · have hev : (fun bg : ℝ => saturatingBoundedTarget hFloor hCap bg c) =ᶠ[atTop]
           fun bg : ℝ => hCap - (hCap - hFloor) * (c / ((bg - hFloor) + c)) := by
         filter_upwards [Filter.eventually_ge_atTop hFloor] with bg hbg
-        unfold smoothBoundedTarget
+        unfold saturatingBoundedTarget
         rw [max_eq_left (by linarith : (0 : ℝ) ≤ bg - hFloor)]
         have hden : (bg - hFloor) + c ≠ 0 := by linarith
         field_simp [hden]
@@ -2195,7 +2660,10 @@ private lemma thm2_partB :
       rw [← hval]
       exact tendsto_nhdsWithin_of_tendsto_nhds hcont.tendsto
     exact ht.congr' hev.symm
-  exact ⟨htgt, hosc, hvel, hvel_lim⟩
+  have hvel_rev : ∀ (hTgt bg hCap κ : ℝ), 0 < κ → hTgt < hCap → hCap < bg →
+      κ * (hTgt - hTgt) = 0 ∧ 0 < velHeadroomMM hTgt bg hCap κ := fun hTgt bg hCap κ hκ htc hcb =>
+    ⟨by ring, (hvel hTgt bg hCap κ hκ htc hcb).1⟩
+  exact ⟨htgt, hosc, hvel, hvel_lim, hvel_rev⟩
 
 private lemma thm2_partC :
     (∀ (r1 r2 c1 c2 h τ : ℝ),
@@ -2222,16 +2690,17 @@ private lemma thm2_partC :
       0 < κ → 0 < τ →
       let t_cross := hbarCrossTime h0 hTgt h_sep κ
       0 < t_cross ∧
+      (twoOscAmpQuat 1 1 (c_cluster - contHbarOsc h0 hTgt κ 0) 0 τ).imI ^ 2 <
+        (twoOscAmpQuat 1 1 (c_cluster - contHbarOsc h0 hTgt κ 0) 0 τ).re ^ 2 ∧
+      (∀ t : ℝ,
+        contHbarOsc h0 hTgt κ t < c_true ∧
+        (twoOscAmpQuat 1 1 (c_true - contHbarOsc h0 hTgt κ t) 0 τ).imI ^ 2 <
+          (twoOscAmpQuat 1 1 (c_true - contHbarOsc h0 hTgt κ t) 0 τ).re ^ 2) ∧
       (∀ t : ℝ, t_cross < t →
         let h_t := contHbarOsc h0 hTgt κ t
         c_cluster < h_t ∧ h_t < c_true ∧
         (twoOscAmpQuat 1 1 (c_cluster - h_t) 0 τ).re ^ 2 <
-          (twoOscAmpQuat 1 1 (c_cluster - h_t) 0 τ).imI ^ 2 ∧
-        (twoOscAmpQuat 1 1 (c_true - h_t) 0 τ).imI ^ 2 <
-          (twoOscAmpQuat 1 1 (c_true - h_t) 0 τ).re ^ 2) ∧
-      (∀ h_trapped : ℝ, h_trapped < c_cluster →
-        (twoOscAmpQuat 1 1 (c_cluster - h_trapped) 0 τ).imI ^ 2 <
-          (twoOscAmpQuat 1 1 (c_cluster - h_trapped) 0 τ).re ^ 2)) ∧
+          (twoOscAmpQuat 1 1 (c_cluster - h_t) 0 τ).imI ^ 2)) ∧
     (∀ (h0 α hCap c_cluster τ : ℝ) (bg : ℕ → ℝ) (n : ℕ),
       h0 < hCap → 0 < α → α < 1 → 1 ≤ n →
       hCap - (hCap - h0) * (1 - α) ^ n ≤ c_cluster → 0 < τ →
@@ -2239,18 +2708,48 @@ private lemma thm2_partC :
       h_mm < c_cluster ∧
       (twoOscAmpQuat 1 1 (c_cluster - h_mm) 0 τ).imI ^ 2 <
         (twoOscAmpQuat 1 1 (c_cluster - h_mm) 0 τ).re ^ 2) ∧
+    (∀ (h0 hTgt c_cluster' hCap κ α τ : ℝ) (bg : ℕ → ℝ),
+      h0 < hTgt → hTgt < c_cluster' → c_cluster' < hCap →
+      0 < α → α < 1 → (∀ k : ℕ, hCap ≤ bg k) → 0 < τ →
+      (∀ t : ℝ,
+        contHbarOsc h0 hTgt κ t < c_cluster' ∧
+        (twoOscAmpQuat 1 1 (c_cluster' - contHbarOsc h0 hTgt κ t) 0 τ).imI ^ 2 <
+          (twoOscAmpQuat 1 1 (c_cluster' - contHbarOsc h0 hTgt κ t) 0 τ).re ^ 2) ∧
+      (∀ n : ℕ, mmLagClearStep h0 hCap c_cluster' α ≤ n →
+        let h_mm := smoothDampedBgHbarTraj h0 α hCap bg n
+        c_cluster' < h_mm ∧
+        (twoOscAmpQuat 1 1 (c_cluster' - h_mm) 0 τ).re ^ 2 <
+          (twoOscAmpQuat 1 1 (c_cluster' - h_mm) 0 τ).imI ^ 2)) ∧
     (∀ (κ τ : ℝ) (bg : ℕ → ℝ), 0 < κ → 0 < τ →
-      hbarCrossTime (4 / 5) (17 / 20) (83 / 100) κ = (1 / κ) * Real.log (5 / 2) ∧
+      let hTgt_sat := saturatingBoundedTarget (4 / 5) (17 / 20) 1 (1 / 20)
+      hTgt_sat = 21 / 25 ∧
+      hbarCrossTime (4 / 5) hTgt_sat (83 / 100) κ = (1 / κ) * Real.log 4 ∧
+      hbarCrossTime (4 / 5) hTgt_sat (83 / 100) 1 < 2 ∧
       (let h_mm2 := smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) bg 2
        h_mm2 < 41 / 50 ∧
        (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm2) 0 τ).imI ^ 2 <
          (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm2) 0 τ).re ^ 2) ∧
-      (∀ t : ℝ, (1 / κ) * Real.log (5 / 2) < t →
-        let h_t := contHbarOsc (4 / 5) (17 / 20) κ t
+      (∀ t : ℝ, (1 / κ) * Real.log 4 < t →
+        let h_t := contHbarOsc (4 / 5) hTgt_sat κ t
         (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_t) 0 τ).re ^ 2 <
           (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_t) 0 τ).imI ^ 2 ∧
         (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_t) 0 τ).imI ^ 2 <
-          (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_t) 0 τ).re ^ 2)) := by
+          (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_t) 0 τ).re ^ 2) ∧
+      (∀ n : ℕ, 10 ≤ n →
+        let h_mm := smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n
+        (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm) 0 τ).re ^ 2 <
+          (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm) 0 τ).imI ^ 2 ∧
+        (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_mm) 0 τ).imI ^ 2 <
+          (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_mm) 0 τ).re ^ 2) ∧
+      (∀ t : ℝ,
+        contHbarOsc (4 / 5) hTgt_sat κ t < 169 / 200 ∧
+        (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - contHbarOsc (4 / 5) hTgt_sat κ t) 0 τ).imI ^ 2 <
+          (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - contHbarOsc (4 / 5) hTgt_sat κ t) 0 τ).re ^ 2) ∧
+      (∀ n : ℕ, 50 ≤ n →
+        let h_mm := smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n
+        169 / 200 < h_mm ∧
+        (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - h_mm) 0 τ).re ^ 2 <
+          (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - h_mm) 0 τ).imI ^ 2)) := by
   have hdiff : ∀ (c h : ℝ),
       let q := twoOscAmpQuat 1 1 (c - h) 0
       q 0 = ⟨1 / Real.sqrt 2, 1 / Real.sqrt 2, 0, 0⟩ ∧
@@ -2288,27 +2787,40 @@ private lemma thm2_partC :
       0 < κ → 0 < τ →
       let t_cross := hbarCrossTime h0 hTgt h_sep κ
       0 < t_cross ∧
+      (twoOscAmpQuat 1 1 (c_cluster - contHbarOsc h0 hTgt κ 0) 0 τ).imI ^ 2 <
+        (twoOscAmpQuat 1 1 (c_cluster - contHbarOsc h0 hTgt κ 0) 0 τ).re ^ 2 ∧
+      (∀ t : ℝ,
+        contHbarOsc h0 hTgt κ t < c_true ∧
+        (twoOscAmpQuat 1 1 (c_true - contHbarOsc h0 hTgt κ t) 0 τ).imI ^ 2 <
+          (twoOscAmpQuat 1 1 (c_true - contHbarOsc h0 hTgt κ t) 0 τ).re ^ 2) ∧
       (∀ t : ℝ, t_cross < t →
         let h_t := contHbarOsc h0 hTgt κ t
         c_cluster < h_t ∧ h_t < c_true ∧
         (twoOscAmpQuat 1 1 (c_cluster - h_t) 0 τ).re ^ 2 <
-          (twoOscAmpQuat 1 1 (c_cluster - h_t) 0 τ).imI ^ 2 ∧
-        (twoOscAmpQuat 1 1 (c_true - h_t) 0 τ).imI ^ 2 <
-          (twoOscAmpQuat 1 1 (c_true - h_t) 0 τ).re ^ 2) ∧
-      (∀ h_trapped : ℝ, h_trapped < c_cluster →
-        (twoOscAmpQuat 1 1 (c_cluster - h_trapped) 0 τ).imI ^ 2 <
-          (twoOscAmpQuat 1 1 (c_cluster - h_trapped) 0 τ).re ^ 2) := by
+          (twoOscAmpQuat 1 1 (c_cluster - h_t) 0 τ).imI ^ 2) := by
     intro h0 c_cluster h_sep hTgt c_true κ τ h0c hcs hst htc hκ hτ
-    have hosc := (thm2_partB.2.1 h0 hTgt hTgt κ hκ (by linarith) le_rfl).2.2.2.2.2
-      h_sep (by linarith) hst
-    refine ⟨hosc.1, fun t ht => ?_, fun h_trapped htr => (twoOscAmpQuat_phase_flip hτ).1.mpr htr⟩
+    have hosc_all := thm2_partB.2.1 h0 hTgt hTgt κ hκ (by linarith) le_rfl
+    have hosc := hosc_all.2.2.2.2.2 h_sep (by linarith) hst
+    have h0_false : (twoOscAmpQuat 1 1 (c_cluster - contHbarOsc h0 hTgt κ 0) 0 τ).imI ^ 2 <
+        (twoOscAmpQuat 1 1 (c_cluster - contHbarOsc h0 hTgt κ 0) 0 τ).re ^ 2 := by
+      rw [hosc_all.1]
+      exact (twoOscAmpQuat_phase_flip hτ).1.mpr h0c
+    have htrue_all : ∀ t : ℝ,
+        contHbarOsc h0 hTgt κ t < c_true ∧
+        (twoOscAmpQuat 1 1 (c_true - contHbarOsc h0 hTgt κ t) 0 τ).imI ^ 2 <
+          (twoOscAmpQuat 1 1 (c_true - contHbarOsc h0 hTgt κ t) 0 τ).re ^ 2 := fun t => by
+      have hlt : contHbarOsc h0 hTgt κ t < hTgt := by
+        unfold contHbarOsc
+        have : (h0 - hTgt) * Real.exp (-κ * t) < 0 :=
+          mul_neg_of_neg_of_pos (by linarith) (Real.exp_pos _)
+        linarith
+      have hct : contHbarOsc h0 hTgt κ t < c_true := lt_trans hlt htc
+      exact ⟨hct, (twoOscAmpQuat_phase_flip hτ).1.mpr hct⟩
+    refine ⟨hosc.1, h0_false, htrue_all, fun t ht => ?_⟩
     have hclear := hosc.2.2.2 t ht
     have hc_lt : c_cluster < contHbarOsc h0 hTgt κ t := lt_trans hcs hclear.1
-    have ht_lt : contHbarOsc h0 hTgt κ t < c_true := lt_trans hclear.2.1 htc
-    exact ⟨hc_lt, ht_lt,
-      (twoOscAmpQuat_phase_flip hτ).2.2.mpr hc_lt,
-      (twoOscAmpQuat_phase_flip hτ).1.mpr ht_lt⟩
-  have htrap : ∀ (h0 α hCap c_cluster τ : ℝ) (bg : ℕ → ℝ) (n : ℕ),
+    exact ⟨hc_lt, (htrue_all t).1, (twoOscAmpQuat_phase_flip hτ).2.2.mpr hc_lt⟩
+  have hlag : ∀ (h0 α hCap c_cluster τ : ℝ) (bg : ℕ → ℝ) (n : ℕ),
       h0 < hCap → 0 < α → α < 1 → 1 ≤ n →
       hCap - (hCap - h0) * (1 - α) ^ n ≤ c_cluster → 0 < τ →
       let h_mm := smoothDampedBgHbarTraj h0 α hCap bg n
@@ -2319,63 +2831,184 @@ private lemma thm2_partC :
     have hlt : smoothDampedBgHbarTraj h0 α hCap bg n < c_cluster :=
       lt_of_lt_of_le (smoothDampedBgHbarTraj_envelope h0c hα0 hα1 n hn) hle
     exact ⟨hlt, (twoOscAmpQuat_phase_flip hτ).1.mpr hlt⟩
+  have hrev_win : ∀ (h0 hTgt c_cluster' hCap κ α τ : ℝ) (bg : ℕ → ℝ),
+      h0 < hTgt → hTgt < c_cluster' → c_cluster' < hCap →
+      0 < α → α < 1 → (∀ k : ℕ, hCap ≤ bg k) → 0 < τ →
+      (∀ t : ℝ,
+        contHbarOsc h0 hTgt κ t < c_cluster' ∧
+        (twoOscAmpQuat 1 1 (c_cluster' - contHbarOsc h0 hTgt κ t) 0 τ).imI ^ 2 <
+          (twoOscAmpQuat 1 1 (c_cluster' - contHbarOsc h0 hTgt κ t) 0 τ).re ^ 2) ∧
+      (∀ n : ℕ, mmLagClearStep h0 hCap c_cluster' α ≤ n →
+        let h_mm := smoothDampedBgHbarTraj h0 α hCap bg n
+        c_cluster' < h_mm ∧
+        (twoOscAmpQuat 1 1 (c_cluster' - h_mm) 0 τ).re ^ 2 <
+          (twoOscAmpQuat 1 1 (c_cluster' - h_mm) 0 τ).imI ^ 2) := by
+    intro h0 hTgt c_cluster' hCap κ α τ bg h0t htc' hc'h hα0 hα1 hbg hτ
+    refine ⟨fun t => ?_, fun n hn => ?_⟩
+    · have hlt : contHbarOsc h0 hTgt κ t < c_cluster' := by
+        unfold contHbarOsc
+        have : (h0 - hTgt) * Real.exp (-κ * t) < 0 :=
+          mul_neg_of_neg_of_pos (by linarith) (Real.exp_pos _)
+        linarith
+      exact ⟨hlt, (twoOscAmpQuat_phase_flip hτ).1.mpr hlt⟩
+    · have hgt : c_cluster' < smoothDampedBgHbarTraj h0 α hCap bg n :=
+        smoothDampedBgHbarTraj_clears_target (lt_trans h0t htc') hc'h hα0 hα1 hbg n hn
+      exact ⟨hgt, (twoOscAmpQuat_phase_flip hτ).2.2.mpr hgt⟩
   have hproxy : ∀ (κ τ : ℝ) (bg : ℕ → ℝ), 0 < κ → 0 < τ →
-      hbarCrossTime (4 / 5) (17 / 20) (83 / 100) κ = (1 / κ) * Real.log (5 / 2) ∧
+      let hTgt_sat := saturatingBoundedTarget (4 / 5) (17 / 20) 1 (1 / 20)
+      hTgt_sat = 21 / 25 ∧
+      hbarCrossTime (4 / 5) hTgt_sat (83 / 100) κ = (1 / κ) * Real.log 4 ∧
+      hbarCrossTime (4 / 5) hTgt_sat (83 / 100) 1 < 2 ∧
       (let h_mm2 := smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) bg 2
        h_mm2 < 41 / 50 ∧
        (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm2) 0 τ).imI ^ 2 <
          (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm2) 0 τ).re ^ 2) ∧
-      (∀ t : ℝ, (1 / κ) * Real.log (5 / 2) < t →
-        let h_t := contHbarOsc (4 / 5) (17 / 20) κ t
+      (∀ t : ℝ, (1 / κ) * Real.log 4 < t →
+        let h_t := contHbarOsc (4 / 5) hTgt_sat κ t
         (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_t) 0 τ).re ^ 2 <
           (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_t) 0 τ).imI ^ 2 ∧
         (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_t) 0 τ).imI ^ 2 <
-          (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_t) 0 τ).re ^ 2) := by
+          (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_t) 0 τ).re ^ 2) ∧
+      (∀ n : ℕ, 10 ≤ n →
+        let h_mm := smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n
+        (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm) 0 τ).re ^ 2 <
+          (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm) 0 τ).imI ^ 2 ∧
+        (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_mm) 0 τ).imI ^ 2 <
+          (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_mm) 0 τ).re ^ 2) ∧
+      (∀ t : ℝ,
+        contHbarOsc (4 / 5) hTgt_sat κ t < 169 / 200 ∧
+        (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - contHbarOsc (4 / 5) hTgt_sat κ t) 0 τ).imI ^ 2 <
+          (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - contHbarOsc (4 / 5) hTgt_sat κ t) 0 τ).re ^ 2) ∧
+      (∀ n : ℕ, 50 ≤ n →
+        let h_mm := smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n
+        169 / 200 < h_mm ∧
+        (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - h_mm) 0 τ).re ^ 2 <
+          (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - h_mm) 0 τ).imI ^ 2) := by
     intro κ τ bg hκ hτ
-    have htc : hbarCrossTime (4 / 5) (17 / 20) (83 / 100) κ = (1 / κ) * Real.log (5 / 2) := by
-      unfold hbarCrossTime; norm_num
-    have htr := htrap (4 / 5) (1 / 10) (17 / 20) (41 / 50) τ bg 2
+    have hsat : saturatingBoundedTarget (4 / 5) (17 / 20) 1 (1 / 20) = 21 / 25 := by
+      unfold saturatingBoundedTarget; norm_num
+    have htc : hbarCrossTime (4 / 5) (saturatingBoundedTarget (4 / 5) (17 / 20) 1 (1 / 20))
+        (83 / 100) κ = (1 / κ) * Real.log 4 := by
+      rw [hsat]; unfold hbarCrossTime; norm_num
+    have htc1 : hbarCrossTime (4 / 5) (saturatingBoundedTarget (4 / 5) (17 / 20) 1 (1 / 20))
+        (83 / 100) 1 < 2 := by
+      rw [hsat]; unfold hbarCrossTime
+      have harg : ((21 / 25 : ℝ) - 4 / 5) / (21 / 25 - 83 / 100) = 4 := by norm_num
+      rw [harg, one_div_one, one_mul, Real.log_lt_iff_lt_exp (by norm_num)]
+      have he1 : (5 / 2 : ℝ) < Real.exp 1 := lt_trans (by norm_num) Real.exp_one_gt_d9
+      have he2 : Real.exp 2 = Real.exp 1 * Real.exp 1 := by
+        rw [← Real.exp_add]; norm_num
+      rw [he2]
+      nlinarith
+    have htr2 := hlag (4 / 5) (1 / 10) (17 / 20) (41 / 50) τ bg 2
       (by norm_num) (by norm_num) (by norm_num) (by omega) (by norm_num) hτ
-    have hw := hwin (4 / 5) (41 / 50) (83 / 100) (17 / 20) (9 / 10) κ τ
+    have hw := hwin (4 / 5) (41 / 50) (83 / 100) (21 / 25) (9 / 10) κ τ
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) hκ hτ
-    refine ⟨htc, htr, fun t ht => ?_⟩
-    have h := hw.2.1 t (by rw [htc]; exact ht)
-    exact ⟨h.2.2.1, h.2.2.2⟩
-  exact ⟨twoOscAmpQuat_common_mode_cancel, hdiff, hwin, htrap, hproxy⟩
+    have hsat_win : ∀ t : ℝ, (1 / κ) * Real.log 4 < t →
+        let h_t := contHbarOsc (4 / 5) (saturatingBoundedTarget (4 / 5) (17 / 20) 1 (1 / 20)) κ t
+        (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_t) 0 τ).re ^ 2 <
+          (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_t) 0 τ).imI ^ 2 ∧
+        (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_t) 0 τ).imI ^ 2 <
+          (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_t) 0 τ).re ^ 2 := by
+      intro t ht
+      rw [hsat]
+      have htc21 : hbarCrossTime (4 / 5) (21 / 25) (83 / 100) κ = (1 / κ) * Real.log 4 := by
+        unfold hbarCrossTime; norm_num
+      exact ⟨(hw.2.2.2 t (by rw [htc21]; exact ht)).2.2, (hw.2.2.1 t).2⟩
+    have hmm10 : ∀ n : ℕ, 10 ≤ n →
+        let h_mm := smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n
+        (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm) 0 τ).re ^ 2 <
+          (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm) 0 τ).imI ^ 2 ∧
+        (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_mm) 0 τ).imI ^ 2 <
+          (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_mm) 0 τ).re ^ 2 := by
+      intro n hn
+      have h10 := thm2_partA.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 n hn
+      exact ⟨(twoOscAmpQuat_phase_flip hτ).2.2.mpr h10.1,
+        (twoOscAmpQuat_phase_flip hτ).1.mpr (by linarith [h10.2])⟩
+    have hsat_rev : ∀ t : ℝ,
+        contHbarOsc (4 / 5) (saturatingBoundedTarget (4 / 5) (17 / 20) 1 (1 / 20)) κ t < 169 / 200 ∧
+        (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) -
+          contHbarOsc (4 / 5) (saturatingBoundedTarget (4 / 5) (17 / 20) 1 (1 / 20)) κ t) 0 τ).imI ^ 2 <
+        (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) -
+          contHbarOsc (4 / 5) (saturatingBoundedTarget (4 / 5) (17 / 20) 1 (1 / 20)) κ t) 0 τ).re ^ 2 := by
+      intro t
+      rw [hsat]
+      have hlt : contHbarOsc (4 / 5) (21 / 25) κ t < 169 / 200 := by
+        unfold contHbarOsc
+        have : ((4 / 5 : ℝ) - 21 / 25) * Real.exp (-κ * t) < 0 :=
+          mul_neg_of_neg_of_pos (by norm_num) (Real.exp_pos _)
+        linarith
+      exact ⟨hlt, (twoOscAmpQuat_phase_flip hτ).1.mpr hlt⟩
+    have hmm50 : ∀ n : ℕ, 50 ≤ n →
+        let h_mm := smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n
+        169 / 200 < h_mm ∧
+        (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - h_mm) 0 τ).re ^ 2 <
+          (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - h_mm) 0 τ).imI ^ 2 := by
+      intro n hn
+      have hl := smoothDampedBgHbarTraj_lower (h0 := 4 / 5) (α := 1 / 10) (hCap := 17 / 20)
+        (bg := fun _ => 1) (by norm_num) (by norm_num) (by norm_num) (fun _ => by norm_num) n
+      have hpow_le : (19 / 20 : ℝ) ^ n ≤ (19 / 20 : ℝ) ^ 50 :=
+        pow_le_pow_of_le_one (by norm_num) (by norm_num) hn
+      have hpow50 : (19 / 20 : ℝ) ^ 50 < 1 / 10 := by
+        have h10 : (19 / 20 : ℝ) ^ 10 < 3 / 5 := by norm_num
+        have h5 : ((19 / 20 : ℝ) ^ 10) ^ 5 < (3 / 5 : ℝ) ^ 5 :=
+          pow_lt_pow_left₀ h10 (by positivity) (by norm_num)
+        have hmul : ((19 / 20 : ℝ) ^ 10) ^ 5 = (19 / 20 : ℝ) ^ 50 := by
+          rw [← pow_mul]
+        rw [hmul] at h5
+        have h35 : (3 / 5 : ℝ) ^ 5 < 1 / 10 := by norm_num
+        linarith [h35]
+      have hbase : (1 - (1 / 10 : ℝ) / 2) = 19 / 20 := by norm_num
+      rw [hbase] at hl
+      have hgt : 169 / 200 < smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n := by
+        linarith
+      exact ⟨hgt, (twoOscAmpQuat_phase_flip hτ).2.2.mpr hgt⟩
+    exact ⟨hsat, htc, htc1, htr2, hsat_win, hmm10, hsat_rev, hmm50⟩
+  exact ⟨twoOscAmpQuat_common_mode_cancel, hdiff, hwin, hlag, hrev_win, hproxy⟩
 
 /-! ### Registered Headline Theorem 2 (`.rooted`, Rung 0) -/
 
-/-- **Michaelis–Menten Headroom Trapping Envelope, Continuous-Time Bounded-Target Homeostatic
-Oscillator ODE & Differential vs. Common-Mode-Blind `S³ ⊂ ℍ` `loheRHS` Recruitment Dichotomy**
-(Rung 0, `.rooted` via `Foundation.Rung0.loheRHS` and `MotherPrimitive.motherEnergy`).
+/-- **Michaelis–Menten Headroom Two-Sided Finite-Horizon Lag Bounds, Continuous-Time
+Bounded-Target Homeostatic Oscillator ODE & Differential vs. Common-Mode-Blind `S³ ⊂ ℍ`
+`loheRHS` Recruitment** (Rung 0, `.rooted` via `Foundation.Rung0.loheRHS`).
 
 Proves:
-- **(a)** Exact per-step Michaelis–Menten headroom attenuation `headroomFactor ∈ (0, 1)`, ceiling
-  stagnation `headroomFactor h (h + Δ) hCap → 0` as `h → hCap⁻`, uniform `bg`-independent
-  finite-horizon trapping envelope
-  `smoothDampedBgHbarTraj h0 α hCap bg n < hCap - (hCap - h0) * (1 - α)^n` for EVERY stream
-  `bg : ℕ → ℝ` and every `n ≥ 1`, strict separation against `linearEmaBgHbarTraj` for `bg > hCap`,
-  and rational proxy instantiation motivated by `d436` seed `43616` (`h0 = 4/5, hCap = 17/20,
-  α = 1/10, bg = 1, h_sep = 83/100, n = 2`).
-- **(b)** Smooth saturating bounded target `smoothBoundedTarget ∈ [hFloor, hCap)` globally with
-  limit `hCap`; continuous-time bounded-target homeostatic oscillator `contHbarOsc` solving
+- **(a)** Exact `linearEmaBgHbarTraj` recurrence; exact upward Michaelis–Menten attenuation
+  `headroomFactor ∈ (0, 1)` for `h < hCap, h < bg` (strict per-step lag for `α > 0`; downward moves
+  follow plain linear EMA); ceiling-approach `headroomFactor h (h + Δ) hCap → 0` paired with
+  asymptotic relative headroom-closing fraction `Δ / ((hCap - h) + Δ) → 1` as `h → hCap⁻`; exact
+  matched-rate identity `hCap - (hCap - h0)*(1 - α)^n = linearEmaBgHbarTraj h0 α hCap n =
+  contHbarOsc h0 hCap (-Real.log (1 - α)) n`; **exact two-sided finite-horizon lag sandwich**
+  `hCap - (hCap - h0)*(1 - α/2)^n ≤ smoothDampedBgHbarTraj h0 α hCap bg n < hCap - (hCap - h0)*(1 - α)^n`
+  (upper bound for arbitrary `bg : ℕ → ℝ` and `n ≥ 1`; lower bound, `Tendsto → hCap`, and explicit
+  clearance step `mmLagClearStep` for all streams with `hCap ≤ bg t`); and Seed-`43616`-motivated
+  rational proxy certifying BOTH short-horizon lag (`n = 2 < 1619/2000 < 83/100 < 419/500`,
+  `env 4 < 41/50 < env 5`) AND matched-scale converses (`∀ n ≥ 10, 41/50 < h_MM n < 17/20`,
+  `83/100 < h_MM 18`, `contHbarOsc (4/5) (17/20) (1/10) 2 < 41/50`).
+- **(b)** Continuous, piecewise-smooth (`C^0` ReLU hinge at `bg = hFloor`) `saturatingBoundedTarget`
+  globally bounded in `[hFloor, hCap)` with `Tendsto → hCap`; continuous-time `contHbarOsc` solving
   `dh/dt = κ * (hTgt - h)` with zero overshoot (`< hTgt ≤ hCap`), strict monotonicity, `Tendsto → hTgt`,
-  exact explicit crossing time `hbarCrossTime > 0` with earliest-entry necessity and permanent
-  clearance; and exact instantaneous velocity dominance `velHeadroomMM < velBoundedTarget` with
-  ratio `1 + (hCap - h) / (bg - h) ∈ (1, 2)` and right-limit `2` as `bg → hCap⁺`.
-- **(c)** Exact geometric dichotomy on the positive abelian `S¹` quarter-circle slice of `S³ ⊂ ℍ`
-  under `Foundation.Rung0.loheRHS` and flat-ambient bilinear `MotherPrimitive.motherEnergy`
-  (`twoOscMotherEnergy`): active-vs-active common-mode cancellation
-  `twoOscAmpQuat r1 r2 (c1 - h) (c2 - h) τ = twoOscAmpQuat r1 r2 c1 c2 τ` vs. stored-register
-  against unshifted spare oscillator `twoOscAmpQuat 1 1 (c - h) 0` (exact `loheRHS` ODE, exact
-  `twoOscMotherEnergy` dissipation `-‖loheRHS‖²`, `t = 0` velocity `(c - h) / (2 * √2)`, exact
-  phase flip at `h = c` separating false merge `h < c`, static neutrality `h = c`, and clean spare
-  recruitment `c < h`); combined separation-window certificate `c_cluster < h_sep < hTgt < c_true`
-  coupling Part `(b)`'s oscillator into permanent zero-collapse / zero-duplicate recruitment vs.
-  Part `(a)`'s trapping envelope forcing guaranteed false merge in `loheRHS`, instantiated at the
-  Seed-`43616`-motivated rational proxy (`hbarCrossTime = (1 / κ) * log (5 / 2)`). -/
-theorem headroom_trapping_dichotomy_and_continuous_hbar_oscillator_stability :
-    -- (a) Michaelis–Menten Headroom Trapping Envelope (d436 M3 Seed 43616 Autopsy)
+  and exact crossing time `hbarCrossTime > 0` with earliest-entry necessity and permanent clearance;
+  exact instantaneous velocity dominance `velHeadroomMM < velBoundedTarget` **(at asymptotic ceiling
+  target `hTgt = hCap`)** with ratio `1 + (hCap - h)/(bg - h) ∈ (1, 2)` and right-limit `2` as
+  `bg → hCap⁺`, paired with the **sub-ceiling target velocity reversal** `κ * (hTgt - hTgt) = 0 <
+  velHeadroomMM hTgt bg hCap κ` for `hTgt < hCap < bg`.
+- **(c)** Exact geometric dichotomy on the positive abelian `S¹` quarter-circle slice `{⟨a1, a2, 0, 0⟩} ⊂ S³ ⊂ ℍ`
+  under `Foundation.Rung0.loheRHS` and flat-ambient bilinear `Foundation.Rung0.motherEnergy`
+  (`twoOscMotherEnergy`): active-vs-active common-mode cancellation vs. stored-register against
+  unshifted spare oscillator `twoOscAmpQuat 1 1 (c - h) 0` (exact `loheRHS` ODE, `twoOscMotherEnergy`
+  dissipation `-‖loheRHS‖²`, `τ = 0` stored-register velocity `(c - h)/(2*√2)`, exact phase-flip iff
+  at `h = c`); separation-window phase-flip certificate (`h0 < c_cluster < h_sep < hTgt < c_true`,
+  flipping `c_cluster` from `t = 0` false merge to permanent `t > hbarCrossTime` spare recruitment
+  while retaining `c_true` for ALL `t : ℝ`); finite-horizon MM lag vs. sub-ceiling target window
+  reversal on `c_cluster' ∈ (hTgt, hCap)` (permanent false merge for `contHbarOsc` vs. permanent
+  spare recruitment for `smoothDampedBgHbarTraj` for all `n ≥ mmLagClearStep`); and Seed-`43616`-motivated
+  proxy composing `hTgt_sat := saturatingBoundedTarget (4/5) (17/20) 1 (1/20) = 21/25` directly into
+  `contHbarOsc` (`hbarCrossTime = (1/κ) * Real.log 4`, `< 2` at `κ = 1`), certifying MM lag at `n = 2`
+  vs. permanent `(41/50, 9/10)` recruitment for `n ≥ 10`, and certifying the sub-ceiling reversal at
+  `c_cluster' = 169/200` (`contHbarOsc < 169/200` forever vs. `169/200 < h_MM n` for all `n ≥ 50`). -/
+theorem headroom_lag_bounds_and_continuous_hbar_oscillator_stability :
+    -- (a) Michaelis–Menten Two-Sided Finite-Horizon Lag Sandwich & Matched-Rate Identity
     (((∀ (h0 α bg : ℝ),
         linearEmaBgHbarTraj h0 α bg 0 = h0 ∧
         (∀ n : ℕ, linearEmaBgHbarTraj h0 α bg (n + 1) =
@@ -2389,31 +3022,50 @@ theorem headroom_trapping_dichotomy_and_continuous_hbar_oscillator_stability :
           smoothDampedBgHbarStep h α bg hCap < linearEmaBgHbarStep h α bg)) ∧
       (∀ (hCap Δ : ℝ), 0 < Δ →
         Tendsto (fun h : ℝ => headroomFactor h (h + Δ) hCap)
-          (nhdsWithin hCap (Set.Iio hCap)) (nhds 0)) ∧
+          (nhdsWithin hCap (Set.Iio hCap)) (nhds 0) ∧
+        Tendsto (fun h : ℝ => Δ / ((hCap - h) + Δ))
+          (nhdsWithin hCap (Set.Iio hCap)) (nhds 1)) ∧
+      (∀ (h0 α hCap : ℝ) (n : ℕ), α < 1 →
+        hCap - (hCap - h0) * (1 - α) ^ n = linearEmaBgHbarTraj h0 α hCap n ∧
+        hCap - (hCap - h0) * (1 - α) ^ n = contHbarOsc h0 hCap (-Real.log (1 - α)) n) ∧
       (∀ (h0 α hCap : ℝ) (bg : ℕ → ℝ) (n : ℕ),
         h0 < hCap → 0 < α → α < 1 → 1 ≤ n →
         smoothDampedBgHbarTraj h0 α hCap bg n < hCap - (hCap - h0) * (1 - α) ^ n) ∧
+      (∀ (h0 α hCap : ℝ) (bg : ℕ → ℝ),
+        h0 < hCap → 0 < α → α < 1 → (∀ t : ℕ, hCap ≤ bg t) →
+        (∀ n : ℕ, hCap - (hCap - h0) * (1 - α / 2) ^ n ≤ smoothDampedBgHbarTraj h0 α hCap bg n ∧
+          smoothDampedBgHbarTraj h0 α hCap bg n < hCap) ∧
+        Tendsto (smoothDampedBgHbarTraj h0 α hCap bg) atTop (nhds hCap) ∧
+        (∀ c_tgt : ℝ, h0 < c_tgt → c_tgt < hCap →
+          ∀ n : ℕ, mmLagClearStep h0 hCap c_tgt α ≤ n →
+            c_tgt < smoothDampedBgHbarTraj h0 α hCap bg n)) ∧
       (∀ (h0 α hCap bg : ℝ) (n : ℕ),
         h0 < hCap → 0 < α → α < 1 → hCap < bg → 1 ≤ n →
         hCap - (hCap - h0) * (1 - α) ^ n < linearEmaBgHbarTraj h0 α bg n ∧
+        smoothDampedBgHbarTraj h0 α hCap (fun _ => bg) n < linearEmaBgHbarTraj h0 α bg n ∧
         (∀ h_sep : ℝ,
           hCap - (hCap - h0) * (1 - α) ^ n ≤ h_sep →
-          h_sep < linearEmaBgHbarTraj h0 α bg n →
-          smoothDampedBgHbarTraj h0 α hCap (fun _ => bg) n < h_sep ∧
-          h_sep < linearEmaBgHbarTraj h0 α bg n)) ∧
+          smoothDampedBgHbarTraj h0 α hCap (fun _ => bg) n < h_sep)) ∧
       (headroomFactor (4 / 5) 1 (17 / 20) = 1 / 5 ∧
        smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) 1 = 201 / 250 ∧
        smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) 2 < 1619 / 2000 ∧
        (1619 / 2000 : ℝ) < 83 / 100 ∧
        (83 / 100 : ℝ) < 419 / 500 ∧
-       linearEmaBgHbarTraj (4 / 5) (1 / 10) 1 2 = 419 / 500))) ∧
-    -- (b) Continuous-Time Bounded-Target Homeostatic Oscillator ODE (Stage S6 Cure) & Velocity Advantage
+       linearEmaBgHbarTraj (4 / 5) (1 / 10) 1 2 = 419 / 500 ∧
+       (17 / 20 : ℝ) - (17 / 20 - 4 / 5) * (1 - 1 / 10) ^ 4 < 41 / 50 ∧
+       (41 / 50 : ℝ) < 17 / 20 - (17 / 20 - 4 / 5) * (1 - 1 / 10) ^ 5 ∧
+       (∀ n : ℕ, 10 ≤ n →
+         41 / 50 < smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n ∧
+         smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n < 17 / 20) ∧
+       83 / 100 < smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) 18 ∧
+       contHbarOsc (4 / 5) (17 / 20) (1 / 10) 2 < 41 / 50))) ∧
+    -- (b) Continuous-Time Bounded-Target Homeostatic Oscillator ODE, Ceiling Advantage & Sub-Ceiling Reversal
     (((∀ (hFloor hCap c : ℝ), hFloor < hCap → 0 < c →
-        (∀ bg : ℝ, hFloor ≤ smoothBoundedTarget hFloor hCap bg c ∧
-          smoothBoundedTarget hFloor hCap bg c < hCap) ∧
+        (∀ bg : ℝ, hFloor ≤ saturatingBoundedTarget hFloor hCap bg c ∧
+          saturatingBoundedTarget hFloor hCap bg c < hCap) ∧
         (∀ bg1 bg2 : ℝ, hFloor ≤ bg1 → bg1 < bg2 →
-          smoothBoundedTarget hFloor hCap bg1 c < smoothBoundedTarget hFloor hCap bg2 c) ∧
-        Tendsto (fun bg : ℝ => smoothBoundedTarget hFloor hCap bg c) atTop (nhds hCap)) ∧
+          saturatingBoundedTarget hFloor hCap bg1 c < saturatingBoundedTarget hFloor hCap bg2 c) ∧
+        Tendsto (fun bg : ℝ => saturatingBoundedTarget hFloor hCap bg c) atTop (nhds hCap)) ∧
       (∀ (h0 hTgt hCap κ : ℝ), 0 < κ → h0 < hTgt → hTgt ≤ hCap →
         contHbarOsc h0 hTgt κ 0 = h0 ∧
         (∀ t : ℝ, HasDerivAt (contHbarOsc h0 hTgt κ)
@@ -2441,8 +3093,10 @@ theorem headroom_trapping_dichotomy_and_continuous_hbar_oscillator_stability :
         velBoundedTarget h hCap κ / velHeadroomMM h bg hCap κ < 2) ∧
       (∀ (h hCap κ : ℝ), 0 < κ → h < hCap →
         Tendsto (fun bg : ℝ => velBoundedTarget h hCap κ / velHeadroomMM h bg hCap κ)
-          (nhdsWithin hCap (Set.Ioi hCap)) (nhds 2)))) ∧
-    -- (c) Differential S³ ⊂ ℍ loheRHS Recruitment vs. Common-Mode Blindness & Separation-Window Certificate
+          (nhdsWithin hCap (Set.Ioi hCap)) (nhds 2)) ∧
+      (∀ (hTgt bg hCap κ : ℝ), 0 < κ → hTgt < hCap → hCap < bg →
+        κ * (hTgt - hTgt) = 0 ∧ 0 < velHeadroomMM hTgt bg hCap κ))) ∧
+    -- (c) Differential S³ ⊂ ℍ loheRHS Recruitment vs. Common-Mode Blindness, Reachable Target & Reversal
     (((∀ (r1 r2 c1 c2 h τ : ℝ),
         twoOscAmpQuat r1 r2 (c1 - h) (c2 - h) τ = twoOscAmpQuat r1 r2 c1 c2 τ) ∧
       (∀ (c h : ℝ),
@@ -2467,16 +3121,17 @@ theorem headroom_trapping_dichotomy_and_continuous_hbar_oscillator_stability :
         0 < κ → 0 < τ →
         let t_cross := hbarCrossTime h0 hTgt h_sep κ
         0 < t_cross ∧
+        (twoOscAmpQuat 1 1 (c_cluster - contHbarOsc h0 hTgt κ 0) 0 τ).imI ^ 2 <
+          (twoOscAmpQuat 1 1 (c_cluster - contHbarOsc h0 hTgt κ 0) 0 τ).re ^ 2 ∧
+        (∀ t : ℝ,
+          contHbarOsc h0 hTgt κ t < c_true ∧
+          (twoOscAmpQuat 1 1 (c_true - contHbarOsc h0 hTgt κ t) 0 τ).imI ^ 2 <
+            (twoOscAmpQuat 1 1 (c_true - contHbarOsc h0 hTgt κ t) 0 τ).re ^ 2) ∧
         (∀ t : ℝ, t_cross < t →
           let h_t := contHbarOsc h0 hTgt κ t
           c_cluster < h_t ∧ h_t < c_true ∧
           (twoOscAmpQuat 1 1 (c_cluster - h_t) 0 τ).re ^ 2 <
-            (twoOscAmpQuat 1 1 (c_cluster - h_t) 0 τ).imI ^ 2 ∧
-          (twoOscAmpQuat 1 1 (c_true - h_t) 0 τ).imI ^ 2 <
-            (twoOscAmpQuat 1 1 (c_true - h_t) 0 τ).re ^ 2) ∧
-        (∀ h_trapped : ℝ, h_trapped < c_cluster →
-          (twoOscAmpQuat 1 1 (c_cluster - h_trapped) 0 τ).imI ^ 2 <
-            (twoOscAmpQuat 1 1 (c_cluster - h_trapped) 0 τ).re ^ 2)) ∧
+            (twoOscAmpQuat 1 1 (c_cluster - h_t) 0 τ).imI ^ 2)) ∧
       (∀ (h0 α hCap c_cluster τ : ℝ) (bg : ℕ → ℝ) (n : ℕ),
         h0 < hCap → 0 < α → α < 1 → 1 ≤ n →
         hCap - (hCap - h0) * (1 - α) ^ n ≤ c_cluster → 0 < τ →
@@ -2484,21 +3139,51 @@ theorem headroom_trapping_dichotomy_and_continuous_hbar_oscillator_stability :
         h_mm < c_cluster ∧
         (twoOscAmpQuat 1 1 (c_cluster - h_mm) 0 τ).imI ^ 2 <
           (twoOscAmpQuat 1 1 (c_cluster - h_mm) 0 τ).re ^ 2) ∧
+      (∀ (h0 hTgt c_cluster' hCap κ α τ : ℝ) (bg : ℕ → ℝ),
+        h0 < hTgt → hTgt < c_cluster' → c_cluster' < hCap →
+        0 < α → α < 1 → (∀ k : ℕ, hCap ≤ bg k) → 0 < τ →
+        (∀ t : ℝ,
+          contHbarOsc h0 hTgt κ t < c_cluster' ∧
+          (twoOscAmpQuat 1 1 (c_cluster' - contHbarOsc h0 hTgt κ t) 0 τ).imI ^ 2 <
+            (twoOscAmpQuat 1 1 (c_cluster' - contHbarOsc h0 hTgt κ t) 0 τ).re ^ 2) ∧
+        (∀ n : ℕ, mmLagClearStep h0 hCap c_cluster' α ≤ n →
+          let h_mm := smoothDampedBgHbarTraj h0 α hCap bg n
+          c_cluster' < h_mm ∧
+          (twoOscAmpQuat 1 1 (c_cluster' - h_mm) 0 τ).re ^ 2 <
+            (twoOscAmpQuat 1 1 (c_cluster' - h_mm) 0 τ).imI ^ 2)) ∧
       (∀ (κ τ : ℝ) (bg : ℕ → ℝ), 0 < κ → 0 < τ →
-        hbarCrossTime (4 / 5) (17 / 20) (83 / 100) κ = (1 / κ) * Real.log (5 / 2) ∧
+        let hTgt_sat := saturatingBoundedTarget (4 / 5) (17 / 20) 1 (1 / 20)
+        hTgt_sat = 21 / 25 ∧
+        hbarCrossTime (4 / 5) hTgt_sat (83 / 100) κ = (1 / κ) * Real.log 4 ∧
+        hbarCrossTime (4 / 5) hTgt_sat (83 / 100) 1 < 2 ∧
         (let h_mm2 := smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) bg 2
          h_mm2 < 41 / 50 ∧
          (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm2) 0 τ).imI ^ 2 <
            (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm2) 0 τ).re ^ 2) ∧
-        (∀ t : ℝ, (1 / κ) * Real.log (5 / 2) < t →
-          let h_t := contHbarOsc (4 / 5) (17 / 20) κ t
+        (∀ t : ℝ, (1 / κ) * Real.log 4 < t →
+          let h_t := contHbarOsc (4 / 5) hTgt_sat κ t
           (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_t) 0 τ).re ^ 2 <
             (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_t) 0 τ).imI ^ 2 ∧
           (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_t) 0 τ).imI ^ 2 <
-            (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_t) 0 τ).re ^ 2)))) :=
+            (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_t) 0 τ).re ^ 2) ∧
+        (∀ n : ℕ, 10 ≤ n →
+          let h_mm := smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n
+          (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm) 0 τ).re ^ 2 <
+            (twoOscAmpQuat 1 1 ((41 / 50 : ℝ) - h_mm) 0 τ).imI ^ 2 ∧
+          (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_mm) 0 τ).imI ^ 2 <
+            (twoOscAmpQuat 1 1 ((9 / 10 : ℝ) - h_mm) 0 τ).re ^ 2) ∧
+        (∀ t : ℝ,
+          contHbarOsc (4 / 5) hTgt_sat κ t < 169 / 200 ∧
+          (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - contHbarOsc (4 / 5) hTgt_sat κ t) 0 τ).imI ^ 2 <
+            (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - contHbarOsc (4 / 5) hTgt_sat κ t) 0 τ).re ^ 2) ∧
+        (∀ n : ℕ, 50 ≤ n →
+          let h_mm := smoothDampedBgHbarTraj (4 / 5) (1 / 10) (17 / 20) (fun _ => 1) n
+          169 / 200 < h_mm ∧
+          (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - h_mm) 0 τ).re ^ 2 <
+            (twoOscAmpQuat 1 1 ((169 / 200 : ℝ) - h_mm) 0 τ).imI ^ 2)))) :=
   ⟨thm2_partA, thm2_partB, thm2_partC⟩
 
-end HeadroomTrappingAndContinuousOscillator
+end HeadroomLagAndContinuousOscillator
 
 /-! ============================================================================
     REGISTERED RUNG-0 NODES (2 KERNEL-CHECKED `NodeMeta` THEOREMS — BOTH `.rooted`)
@@ -2507,13 +3192,13 @@ end HeadroomTrappingAndContinuousOscillator
 def node_correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape : NodeMeta :=
   { decl := ``correlated_byzantine_pooling_pareto_frontier_and_cross_agreement_escape,
     rung := 0, kind := .proven, root := .rooted,
-    title := "CORRELATED-BIAS BYZANTINE POOLING PARETO FRONTIER, UNIVERSAL MONOTONE SINGLE-SECTOR IMPOSSIBILITY, LINEAR GRAM-LOCKSTEP REPULSION & GROUNDED-ANCHOR MAJORITY LAW ON FULL 4-TARGET S^3 SUBSET H LOHERHS (LOHERHS + flat-ambient bilinear MotherPrimitive.motherEnergy representation quatBondEnergy; Parts (a)-(b) are finite-dimensional algebra/analysis and Part (c)'s loheFourTargetCurve great-circle arc in span{unbiasedMidQuat4, D} under full 4-target quaternion drive D preserves score order verbatim; rational proxy parameters motivated by d436 M2 & D6) - proves: (a) simplex-verified 2-donor pooling twoDonorWeights3 = ![1/2, 1/2, 0] on sectorScore3 (constErr3 eps) has exact topMargin4 = 1 - (3/2)*eps for 0 <= eps (positive iff eps < 2/3, 0 at 2/3), strictly tighter than 3-donor equalWeights3 (eps < 3/4), so on the entire band eps in (2/3, 3/4) 3-donor equal pooling strictly succeeds while 2-donor fails (at eps = 7/10: +1/15 vs -1/20); UNIVERSAL MONOTONE SINGLE-SECTOR NO-GO THEOREM: for EVERY eps > 2/3, EVERY 6-donor self-consistency profile tau with common Byzantine score tau_b beating or tying at least one non-colliding honest donor (tau 1 <= tau_b or tau 2 <= tau_b), and EVERY nonnegative Monotone f : R -> R with 0 < sum f (tau j), monoScoreWeights f tau is simplex-valid yet topMargin4 (pooledScore (sectorScoreByz6 (constErr3 eps)) (monoScoreWeights f tau)) < 0 strictly (with exact sharpness tie 0 at eps = 2/3 on overlapTau6 = ![1, 1, 2/5, 1/2, 1/2, 1/2] under 1_{x >= 3/4}); specializes on overlapTau6 at eps = 7/10 proving equalWeights6 = -7/15, every binary threshold tau_min <= 1 and every power p : Nat is simplex-valid yet fails with topMargin4 < 0, and every threshold 1/2 < tau_min <= 1 on clean 3-donor cohOverlapTau3 = ![1, 1, 2/5] collapses to twoDonorWeights3 (-1/20); (b) two pure-geometry escapes beyond single-sector self-consistency: (b1) zero-verifier linear Gram-lockstep repulsion lockstepRowSum evaluates to 2*(1-eps)^2 + 3*eps (honest 0), 2*(1-eps)^2 (honest 1, 2), and 2 + eps (Byzantine 3, 4, 5) with gaps 2*eps*(1-eps), eps*(5-2*eps) and exact midpoint 2 + eps^2 equidistant by eps*(1-eps), so for every eps, gamma_lock with 2*(1-eps)^2 + 3*eps < gamma_lock < 2 + eps (forcing 0 < eps < 1, with midpoint 2 + eps^2 valid for all eps in (0, 3/4)), gramAntiCollusionWeights has denominator 3, lies on the simplex, equals hybridWeights6, reduces to equalWeights3, and achieves topMargin4 = 1 - (4/3)*eps (> 0 for eps < 3/4) regardless of tau, paired with the exact eps = 0 symmetry converse (lockstepRowSum = 2 identically for all 6 donors; topMargin4 = 0 for every gamma_lock : R, returning equalWeights6 for 2 < gamma_lock and 0 for gamma_lock <= 2); (b2) grounded-anchor residual meanAnchorScore with clean anchors (m_bad = 0, 1 <= m_good) breaks the eps = 0 symmetry (margin +1 at gamma_anc = 1/2) and recovers hybridWeights6 for all eps, gamma_anc with 0 < gamma_anc <= 1 - eps; under corrupt anchors (0 <= eps, 0 < m_good + m_bad), all 3 honest donors strictly beat all 3 Byzantine donors iff m_bad < m_good*(1-eps), with every gamma_anc in (m_bad/m, m_good*(1-eps)/m] recovering simplex-valid hybridWeights6 and margin 1 - (4/3)*eps; proves exact m = 2 (1, 1) collapse for every eps > 0 (honest 1, 2 score (1-eps)/2 < 1/2 Byzantine, forcing topMargin4 < 0 for every nonnegative Monotone f whenever eps > 2/3) and explicit instantiations at eps = 1/2 (m = 4 (3, 1) rescues m = 2 at gamma_anc = 5/16 with +1/3) vs eps = 7/10 (m = 4 (3, 1) gives 9/40 < 1/4 and fails for every Monotone f, whereas m = 5 (4, 1) gives 1/5 < 6/25 < 19/50 and rescues at gamma_anc = 11/50 with +1/15); and (c) full 4-target S^3 subset H loheRHS + global Lyapunov quatBondEnergy coupling at eps = 7/10: every nonnegative Monotone f on overlapTau6 yields unit score sum, exact loheRHS ODE, strict global dissipation -||loheRHS||^2 < 0, and fails target-0 steady-state dominance, whereas BOTH gramAntiCollusionWeights (gamma_lock = 5/2) and grounded anchors (m_good = 4, m_bad = 1, gamma_anc = 11/50) equal hybridWeights6, yield score ![3/10, 7/30, 7/30, 7/30], strictly dissipate quatBondEnergy (q t) D, achieve +1/15 > 0 initial target-vs-rival velocity margins against all 3 rivals (+1/20 true, -1/60 rivals, probe energy rate -1/20), and converge to 9/sqrt(228) > 1/2 > 7/sqrt(228)",
+    title := "CORRELATED-BIAS BYZANTINE POOLING PARETO FRONTIER, UNIVERSAL MONOTONE SINGLE-SECTOR IMPOSSIBILITY, LINEAR GRAM-LOCKSTEP REPULSION & GROUNDED-ANCHOR MAJORITY LAW ON FULL 4-TARGET S^3 SUBSET H LOHERHS (LOHERHS ROOTING + flat-ambient bilinear Foundation.Rung0.motherEnergy representation quatBondEnergy; Parts (a)-(b) are finite-dimensional algebra/analysis and Part (c)'s loheFourTargetCurve great-circle arc in span{unbiasedMidQuat4, D} under full 4-target quaternion drive D preserves score order verbatim; rational proxy parameters motivated by d436 M2 & D6) - proves: (a) exact unrestricted simplex Pareto upper bound topMargin4 (pooledScore (sectorScoreByz6 (constErr3 eps)) w) <= 1 - (4/3)*eps for all eps <= 1 and all probability simplex vectors w : Fin 6 -> R (attained by hybridWeights6, establishing 3/4 as the sharp unrestricted frontier, paired with equalWeights3 iff 0 < topMargin4 <-> eps < 3/4), vs simplex-verified 2-donor twoDonorWeights3 = ![1/2, 1/2, 0] (topMargin4 = 1 - (3/2)*eps for 0 <= eps, positive iff eps < 2/3, 0 at 2/3; on (2/3, 3/4) 3-donor succeeds while 2-donor fails, +1/15 vs -1/20 at eps = 7/10); UNIVERSAL MONOTONE SINGLE-SECTOR NO-GO THEOREM: for EVERY eps > 2/3, EVERY 6-donor self-consistency profile tau with common Byzantine score tau_b beating or tying at least one non-colliding honest donor (tau 1 <= tau_b or tau 2 <= tau_b), and EVERY nonnegative Monotone f : R -> R with 0 < sum f (tau j), monoScoreWeights f tau is simplex-valid yet topMargin4 < 0 strictly, paired with exact 6-donor parametric attainment 1 - (3/2)*eps (positive iff eps < 2/3, 0 at 2/3) on overlapTau6 = ![1, 1, 2/5, 1/2, 1/2, 1/2] under 1_{x >= 3/4} (establishing 2/3 as the sharp monotone single-sector frontier vs 3/4 unrestricted) and kernel-proved necessity of tau 1 <= tau_b or tau 2 <= tau_b via eps = 17/25, tau = ![0, 1, 1, 1/2, 1/2, 1/2], f x = if 1 <= x then 1 else 3/20 giving +1/325 > 0; specializes at eps = 7/10 proving equalWeights6 = -7/15, every binary threshold tau_min <= 1 and every power p : Nat (monotone via nonnegative clamp) fails on overlapTau6, while clean cohOverlapTau3 = ![1, 1, 2/5] collapses to -1/20 on (2/5, 1] (including 1/2 < tau_min forced by rejecting Byzantine tau_b = 1/2) vs +1/15 on tau_min <= 2/5; (b) two pure-geometry escapes beyond monotone single-sector rules: (b1) zero-verifier linear Gram-lockstep repulsion lockstepRowSum evaluates to 2*(1-eps)^2 + 3*eps (honest 0), 2*(1-eps)^2 (honest 1, 2), and 2 + eps (Byzantine 3, 4, 5) with gaps 2*eps*(1-eps), eps*(5-2*eps) and eps-dependent midpoint 2 + eps^2 equidistant by eps*(1-eps), so for every eps, gamma_lock with 2*(1-eps)^2 + 3*eps < gamma_lock < 2 + eps (forcing 0 < eps < 1; midpoint 2 + eps^2 covers (0, 3/4), and single constant gamma_lock = 5/2 covers all of (2/3, 3/4)), gramAntiCollusionWeights has denominator 3, lies on the simplex, equals hybridWeights6, and achieves Pareto-optimal 1 - (4/3)*eps regardless of tau, paired with the exact eps = 0 symmetry converse (lockstepRowSum = 2 identically for all 6 donors; topMargin4 = 0 for every gamma_lock : R, returning genuine simplex tie equalWeights6 for 2 < gamma_lock and the all-rejected non-simplex zero vector via 0/0 = 0 for gamma_lock <= 2); (b2) grounded-anchor residual meanAnchorScore with clean anchors (m_bad = 0, 1 <= m_good, acting as true-target oracle) breaks the eps = 0 symmetry (+1 at gamma_anc = 1/2) and recovers hybridWeights6 for 0 < gamma_anc <= 1 - eps; under corrupt anchors (0 <= eps, 0 < m_good + m_bad), all 3 honest donors strictly beat all 3 Byzantine donors iff m_bad < m_good*(1-eps), recovering simplex-valid hybridWeights6 on (m_bad/m, m_good*(1-eps)/m]; proves exact m = 2 (1, 1) collapse for every eps > 0 (forcing topMargin4 < 0 for every nonnegative Monotone f both for eps > 2/3 AND at eps = 1/2) and explicit instantiations at eps = 1/2 (m = 4 (3, 1) rescues m = 2 at gamma_anc = 5/16 with +1/3) vs eps = 7/10 (m = 4 (3, 1) gives 9/40 < 1/4 and fails for every Monotone f, whereas m = 5 (4, 1) gives 1/5 < 6/25 < 19/50 and rescues at gamma_anc = 11/50 with +1/15); and (c) full 4-target S^3 subset H loheRHS + global Lyapunov quatBondEnergy coupling at eps = 7/10: every nonnegative Monotone f on overlapTau6 yields unit score sum, exact loheRHS ODE, strict global dissipation -||loheRHS||^2 < 0, and fails target-0 steady-state dominance, whereas BOTH gramAntiCollusionWeights (gamma_lock = 5/2) and grounded anchors (m_good = 4, m_bad = 1, gamma_anc = 11/50) equal hybridWeights6, yield score ![3/10, 7/30, 7/30, 7/30], strictly dissipate quatBondEnergy (q t) D, achieve +1/15 > 0 initial target-vs-rival velocity margins against all 3 rivals (+1/20 true, -1/60 rivals, probe energy rate -1/20), and converge to 9/sqrt(228) > 1/2 > 7/sqrt(228)",
     paper := "CorrelatedByzantineFrontierAndHeadroomStability.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; BridgeLohe.lean; MotherPrimitive.lean; d436 Stage S5 M2 & D6" }
 
-def node_headroom_trapping_dichotomy_and_continuous_hbar_oscillator_stability : NodeMeta :=
-  { decl := ``headroom_trapping_dichotomy_and_continuous_hbar_oscillator_stability,
+def node_headroom_lag_bounds_and_continuous_hbar_oscillator_stability : NodeMeta :=
+  { decl := ``headroom_lag_bounds_and_continuous_hbar_oscillator_stability,
     rung := 0, kind := .proven, root := .rooted,
-    title := "MICHAELIS-MENTEN HEADROOM TRAPPING ENVELOPE, CONTINUOUS-TIME BOUNDED-TARGET HOMEOSTATIC OSCILLATOR ODE & DIFFERENTIAL VS. COMMON-MODE-BLIND S^3 SUBSET H LOHERHS RECRUITMENT DICHOTOMY (LOHERHS + flat-ambient bilinear identical-site non-unitary-diagonal MotherPrimitive.motherEnergy representation twoOscMotherEnergy on positive abelian S^1 quarter-circle slice {⟨a1, a2, 0, 0⟩} subset S^3 subset H; Parts (a)-(b) are deterministic scalar discrete/continuous familiarity dynamics; adiabatic frozen-h separation in Part (c); rational proxy parameters motivated by d436 M3 seed 43616) - proves: (a) reusing Wave 18's smoothDampedBgHbarStep and smoothDampedBgHbarTraj alongside uncapped linearEmaBgHbarStep/Traj: exact recurrence of linearEmaBgHbarTraj, exact per-step attenuation 0 < headroomFactor h bg hCap < 1 with smoothDampedBgHbarStep h alpha bg hCap - h = headroomFactor * (linearEmaBgHbarStep - h) (strict lag for alpha > 0), ceiling-approach stagnation headroomFactor h (h + Delta) hCap -> 0 as h -> hCap-, uniform bg-independent finite-horizon trapping envelope smoothDampedBgHbarTraj h0 alpha hCap bg n < hCap - (hCap - h0)*(1 - alpha)^n for EVERY stream bg : Nat -> R and every n >= 1 (h0 < hCap, 0 < alpha < 1), strict separation against linearEmaBgHbarTraj whenever hCap < bg across any h_sep in [envelope, linearEma), and Seed-43616-motivated rational proxy instantiation (h0 = 4/5, hCap = 17/20, alpha = 1/10, bg = 1, h_sep = 83/100, n = 2: headroomFactor = 1/5, step 1 = 201/250, step 2 < 1619/2000 < 83/100 < 419/500 = linearEma); (b) smooth saturating target smoothBoundedTarget in [hFloor, hCap) globally for all bg : R, strictly increasing on [hFloor, infinity), Tendsto -> hCap as bg -> +infinity; continuous-time bounded-target homeostatic oscillator contHbarOsc h0 hTgt kappa t = hTgt + (h0 - hTgt)*exp(-kappa*t) solving exact ODE HasDerivAt (contHbarOsc ...) (kappa*(hTgt - contHbarOsc ... t)) t with zero overshoot (h0 <= h(t) < hTgt <= hCap for t >= 0), strict monotonicity, Tendsto -> hTgt, explicit crossing time hbarCrossTime = (1/kappa)*log((hTgt - h0)/(hTgt - h_sep)) > 0 with exact crossing, earliest-entry necessity (t < t_cross -> h(t) < h_sep), and permanent clearance (t_cross < t -> h_sep < h(t) < hTgt <= hCap); instantaneous velocity dominance velHeadroomMM < velBoundedTarget for all h < hCap < bg, kappa > 0 with exact ratio 1 + (hCap - h)/(bg - h) in (1, 2) and right-limit Tendsto -> 2 as bg -> hCap+; and (c) exact S^1 subset S^3 subset H loheRHS geometric dichotomy via twoOscAmpQuat and twoOscMotherEnergy: active-vs-active common-mode cancellation twoOscAmpQuat r1 r2 (c1 - h) (c2 - h) tau = twoOscAmpQuat r1 r2 c1 c2 tau identically vs stored-register against unshifted spare oscillator twoOscAmpQuat 1 1 (c - h) 0 (unit norm, imJ = imK = 0, exact loheRHS ODE, exact twoOscMotherEnergy dissipation -||loheRHS||^2 strictly < 0 when c != h and static loheRHS = 0 at h = c, t = 0 stored-register velocity (c - h)/(2*sqrt(2)), and exact phase-flip iff equivalences for tau > 0: false merge h < c, neutrality h = c, clean spare recruitment c < h); combined separation-window certificate for h0 < c_cluster < h_sep < hTgt < c_true proving contHbarOsc holds h_t in (c_cluster, c_true) for all t > hbarCrossTime (simultaneous spare recruitment on c_cluster and stored retention on c_true in loheRHS) while any smoothDampedBgHbarTraj trapped by Part (a)'s envelope below c_cluster forces guaranteed false merge in loheRHS for arbitrary bg, instantiated at the Seed-43616-motivated proxy (h0 = 4/5, c_cluster = 41/50, h_sep = 83/100, hTgt = hCap = 17/20, c_true = 9/10, exact crossing time (1/kappa)*log(5/2))",
+    title := "MICHAELIS-MENTEN HEADROOM TWO-SIDED FINITE-HORIZON LAG BOUNDS, CONTINUOUS-TIME BOUNDED-TARGET HOMEOSTATIC OSCILLATOR ODE & DIFFERENTIAL VS. COMMON-MODE-BLIND S^3 SUBSET H LOHERHS RECRUITMENT (LOHERHS ROOTING + flat-ambient bilinear identical-site non-unitary-diagonal Foundation.Rung0.motherEnergy representation twoOscMotherEnergy on positive abelian S^1 quarter-circle slice {⟨a1, a2, 0, 0⟩} subset S^3 subset H; Parts (a)-(b) are deterministic scalar discrete/continuous familiarity dynamics; adiabatic frozen-h separation in Part (c) where phase flip reduces verbatim to sign(c - h); rational proxy parameters motivated by d436 M3 seed 43616) - proves: (a) reusing Wave 18's smoothDampedBgHbarStep and smoothDampedBgHbarTraj alongside uncapped linearEmaBgHbarStep/Traj: exact recurrence of linearEmaBgHbarTraj, exact upward attenuation 0 < headroomFactor h bg hCap < 1 for h < hCap, h < bg with smoothDampedBgHbarStep h alpha bg hCap - h = headroomFactor * (linearEmaBgHbarStep - h) (strict lag for alpha > 0; downward moves are plain linear EMA), ceiling-approach headroomFactor -> 0 paired with asymptotic relative headroom-closing fraction Delta/((hCap - h) + Delta) -> 1 as h -> hCap-, exact matched-rate identity hCap - (hCap - h0)*(1 - alpha)^n = linearEmaBgHbarTraj h0 alpha hCap n = contHbarOsc h0 hCap (-log(1 - alpha)) n, and EXACT TWO-SIDED FINITE-HORIZON LAG SANDWICH hCap - (hCap - h0)*(1 - alpha/2)^n <= smoothDampedBgHbarTraj h0 alpha hCap bg n < hCap - (hCap - h0)*(1 - alpha)^n (upper bound for arbitrary bg : Nat -> R and n >= 1, strictly below linearEma when hCap < bg; lower bound, Tendsto -> hCap, and explicit clearance step mmLagClearStep for all streams bg t >= hCap, proving rate lag is at most 2x and NEVER permanent trapping), instantiated on Seed-43616-motivated proxy (h0 = 4/5, hCap = 17/20, alpha = 1/10, bg = 1: headroomFactor = 1/5, step 1 = 201/250, step 2 < 1619/2000 < 83/100 < 419/500 = linearEma, env 4 < 41/50 < env 5, AND matched-scale converses forall n >= 10, 41/50 < h_MM n < 17/20, 83/100 < h_MM 18, contHbarOsc (4/5) (17/20) (1/10) 2 < 41/50); (b) continuous piecewise-smooth (C^0 ReLU hinge at bg = hFloor, not C^1) saturatingBoundedTarget globally in [hFloor, hCap) with Tendsto -> hCap; continuous-time contHbarOsc h0 hTgt kappa t solving exact ODE dh/dt = kappa*(hTgt - h) with zero overshoot (< hTgt <= hCap), strict monotonicity, Tendsto -> hTgt, and explicit crossing time hbarCrossTime > 0 with earliest-entry necessity and permanent clearance; exact instantaneous velocity dominance velHeadroomMM < velBoundedTarget AT ASYMPTOTIC CEILING TARGET hTgt = hCap (h < hCap < bg, kappa > 0, ratio 1 + (hCap - h)/(bg - h) in (1, 2), right-limit 2 as bg -> hCap+), paired with exact SUB-CEILING TARGET VELOCITY REVERSAL kappa*(hTgt - hTgt) = 0 < velHeadroomMM hTgt bg hCap kappa for hTgt < hCap < bg; and (c) exact S^1 subset S^3 subset H loheRHS dichotomy via twoOscAmpQuat and twoOscMotherEnergy: active-vs-active common-mode cancellation vs stored-register against unshifted spare oscillator twoOscAmpQuat 1 1 (c - h) 0 (unit norm, imJ = imK = 0, exact loheRHS ODE, twoOscMotherEnergy dissipation -||loheRHS||^2 strictly < 0 when c != h and static loheRHS = 0 at h = c, tau = 0 stored-register velocity (c - h)/(2*sqrt(2)), exact phase-flip iff at h = c); separation-window phase-flip certificate for h0 < c_cluster < h_sep < hTgt < c_true (c_cluster flips from t = 0 false merge to permanent t > hbarCrossTime spare recruitment while c_true retention holds for ALL t : R); finite-horizon MM lag vs exact SUB-CEILING WINDOW REVERSAL on h0 < hTgt < c_cluster' < hCap (contHbarOsc stays < c_cluster' in permanent false merge for all t : R while smoothDampedBgHbarTraj permanently clears c_cluster' into spare recruitment for all n >= mmLagClearStep); and Seed-43616-motivated proxy composing reachable hTgt_sat = saturatingBoundedTarget (4/5) (17/20) 1 (1/20) = 21/25 directly into contHbarOsc (hbarCrossTime = (1/kappa)*log 4, < 2 at stiffer kappa = 1 with zero overshoot, vs matched kappa = 1/10 still < 41/50 at t = 2), certifying MM lag at n = 2 vs permanent (41/50, 9/10) recruitment for all n >= 10, AND certifying the explicit sub-ceiling reversal at c_cluster' = 169/200 (contHbarOsc < 169/200 forever vs 169/200 < h_MM n for all n >= 50)",
     paper := "CorrelatedByzantineFrontierAndHeadroomStability.lean; EquivarianceBlindSpotAndHomeostaticTailStability.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; BridgeLohe.lean; MotherPrimitive.lean; d436 Stage S5 M3" }
 
 end Foundation.Rung0.CorrelatedByzantineFrontierAndHeadroomStability
