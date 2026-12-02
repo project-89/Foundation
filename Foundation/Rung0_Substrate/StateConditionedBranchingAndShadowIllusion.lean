@@ -1,47 +1,49 @@
 /-
 Rung 0 (substrate) — STATE-CONDITIONED NONLINEAR BRANCHING, UNIVERSAL LINEAR-AVERAGE
-SHADOW ILLUSION, HYPERPLANE GAUGE COLLINEARITY & CANONICAL PROJECTION, TWO-STEP
+SHADOW ILLUSION, HYPERPLANE GAUGE COLLINEARITY & OBLIQUE PROJECTION, TWO-STEP
 BIAS-MATCHED SHRINKAGE, & BILINEAR DUAL XOR EQUIVALENCE (Module 30).
 
-Formalizes three deterministic finite-dimensional algebraic laws underlying Experiments 28B–28D
+Formalizes three deterministic finite-dimensional algebraic laws motivated by Experiments 28B–28D
 (Wall #2: state-conditioned nonlinear `IF/ELSE` branching, shadow illusion breaking, hyperplane
 gauge collinearity elimination, two-step bias-matched shrinkage, and bilinear dual XOR equivalence):
 
-  1. **Universal Linear-Average Shadow Illusion & State-Space Pythagorean Branch-Splitting Law:**
+  1. **Universal Linear-Average Shadow Illusion & Frobenius Operator-Space Pythagorean Branch-Splitting Law:**
      - **(1a) Universal Linear-Average Shadow Illusion (Arbitrary `D : ℕ`):**
        Defines `branchAvg w A_pos A_neg = w • A_pos + (1 - w) • A_neg` and
        `balancedShadow U = branchAvg (1 / 2) U 1`. Proves for ALL `U : Mat_D(ℝ)` that
        `frobSq (balancedShadow U - 1) = (1 / 4) * frobSq (U - 1)`. Whenever `U * U = 1`
        (arbitrary involution), `P := balancedShadow U` is an exact idempotent (`P * P = P` and
        `idempDefect P = 0`) satisfying `P * (U - 1) = 0`. Whenever `U * U = 1` and `U ≠ 1`, `P` is
-       strictly singular (`P.det = 0`) and strictly non-identity
+       singular (`P.det = 0`) and non-identity
        (`0 < frobSq (P - 1) = (1 / 4) * frobSq (U - 1)` and `P ≠ 1` — Universal Non-Identity
        Shadow: no non-identity involution `IF/ELSE` branch can hide as identity in its balanced
        linear average).
-     - **(1b) Exact State-Space Pythagorean Branch-Splitting Law (Arbitrary `D`, Arbitrary `w : ℝ`):**
+     - **(1b) Exact Frobenius Operator-Space Pythagorean Branch-Splitting Law (Arbitrary `D`, Arbitrary `w : ℝ`):**
        Defines `branchSplitEnergy w A_pos A_neg = w ‖A_pos - Ā‖_F² + (1 - w) ‖A_neg - Ā‖_F²`
        with `Ā = branchAvg w A_pos A_neg`. Proves the exact closed form
        `branchSplitEnergy w A_pos A_neg = w * (1 - w) * frobSq (A_pos - A_neg)` and the exact
-       Pythagorean variance decomposition for EVERY linear operator `B : Mat_D(ℝ)`:
+       Frobenius operator-space Pythagorean variance decomposition for EVERY linear operator `B : Mat_D(ℝ)`:
          `w * frobSq (A_pos - B) + (1 - w) * frobSq (A_neg - B)
             = branchSplitEnergy w A_pos A_neg + frobSq (branchAvg w A_pos A_neg - B)`.
        For every `w ∈ (0, 1)`, proves `0 ≤ branchSplitEnergy w A_pos A_neg`, exact zero
        characterization `branchSplitEnergy w A_pos A_neg = 0 ↔ A_pos = A_neg`, and strict
        positivity whenever `A_pos ≠ A_neg`. In particular, for `balancedShadow U`,
        `branchSplitEnergy (1 / 2) U 1 = (1 / 4) * frobSq (U - 1) > 0` whenever `U ≠ 1`, cleanly
-       separating a branched involution shadow from a genuine single-branch idempotent.
+       separating a branched involution pair `(U, 1)` from a single-branch operator `(A, A)` in
+       Frobenius operator space.
      - **(1c) Concrete `D = 4` Witness (`CNOT_01` Shadow vs. Linear Idempotent `COPY01`):**
        On homogeneous 4D state `[1, s₀, s₁, s₂]`, defines `flip1_4` (`s₁ ↦ -s₁`),
-       `cnotShadow_4 := balancedShadow flip1_4` (`diag(1, 1, 0, 1)`), and `copy01_4` (`s₁ ↦ s₀`).
-       Proves BOTH `cnotShadow_4` and `copy01_4` satisfy `idempDefect = 0`, `det = 0`, and
-       `frobSq (M - 1) > 0` (`1` and `2`, respectively), YET
+       `cnotShadow_4 := balancedShadow flip1_4` (`diag(1, 1, 0, 1)`), and `copy01_4` (`s₁ ↦ s₀`,
+       copying index `1` into index `2` on homogeneous coordinates, distinct from Module 28's
+       non-homogeneous `copy01_4`). Proves BOTH `cnotShadow_4` and `copy01_4` satisfy
+       `idempDefect = 0`, `det = 0`, and `frobSq (M - 1) > 0` (`1` and `2`, respectively), YET
        `branchSplitEnergy (1 / 2) flip1_4 1 = 1 > 0` whereas
        `branchSplitEnergy (1 / 2) copy01_4 copy01_4 = 0`.
 
-  2. **Hyperplane Gauge Collinearity Obstruction & Canonical `GL(D)` Oblique Projection Algebra:**
+  2. **Hyperplane Gauge Collinearity Obstruction & `GL(D)` Oblique Projection Algebra:**
      - **(2a) Exact Hyperplane Gauge Equivalence (Arbitrary `D`):**
        Defines `onBranchHyperplane q_c e0 σ z := (dotProduct q_c z = σ * dotProduct e0 z)` and
-       the rank-1 hyperplane gauge shift
+       the at-most-rank-1 outer-product hyperplane gauge shift
        `hyperplaneGaugeShift A v q_c e0 σ = A + Matrix.of (fun i j => v i * (q_c j - σ * e0 j))`.
        Proves that for EVERY `z` satisfying `onBranchHyperplane q_c e0 σ z`,
        `(hyperplaneGaugeShift A v q_c e0 σ).mulVec z = A.mulVec z` identically.
@@ -54,7 +56,7 @@ gauge collinearity elimination, two-step bias-matched shrinkage, and bilinear du
        `involutionDefect naiveRidgeIdNeg = 9 / 8`, and
        `idempDefect naiveRidgeIdNeg = 1 / 8 < 9 / 8 = involutionDefect naiveRidgeIdNeg`
        (`9×` smaller squared idempotent defect than squared involution defect).
-     - **(2c) Canonical `GL(D)` Oblique Hyperplane Projection Algebra (Arbitrary `D`):**
+     - **(2c) `GL(D)` Oblique Hyperplane Projection Algebra (Arbitrary `D`):**
        For any dual pair `u_c, q_c : Fin D → ℝ` with `dotProduct q_c u_c = 1`, defines
        `ctrlProj u_c q_c = u_c q_cᵀ` and `perpProj u_c q_c = 1 - ctrlProj u_c q_c`. Proves exact
        complementary oblique projection identities (`P_c * P_c = P_c`, `P_⊥ * P_⊥ = P_⊥`,
@@ -82,27 +84,29 @@ gauge collinearity elimination, two-step bias-matched shrinkage, and bilinear du
          `ridgeEst (w * n) (w * κ₂) μ μ₁ - μ = twoStepWeight n κ₁ κ₂ * (p₀ - μ)` and
          `ridgeEst (w * n) (w * κ₂) μ μ₁ = ridgeEst n κ₂ μ μ₁`.
      - **(3b) Exact Bilinear Dual XOR (`CNOT_01`) Equivalence on All 8 Spin States `{-1, +1}³`:**
-       Defines `isSpin x := (x = 1 ∨ x = -1)`, `homSpin s = ![1, s 0, s 1, s 2]`,
-       `cnotSpin s = ![s 0, -(s 0 * s 1), s 2]`, `copyPos01_4 := copy01_4`, `copyNeg01_4`
-       (`s₁ ↦ -s₀`), Representation A `cnotRepA` (branching on `s₀ = 1` between reversible
-       involution `flip1_4` and `1`), and Representation B `cnotRepB` (branching on `s₁ = 1`
-       between singular idempotents `copyNeg01_4` and `copyPos01_4`). Proves `flip1_4` is an exact
-       involution (`flip1_4 * flip1_4 = 1`, `flip1_4.det = -1`, `involutionDefect = 0`), BOTH
-       `copyPos01_4` and `copyNeg01_4` are exact singular idempotents (`M * M = M`, `M.det = 0`,
+       Under the Ising spin encoding `b ∈ {0, 1} ↦ s = 2b - 1 ∈ {-1, +1}` (so `0 ↔ -1, 1 ↔ +1`,
+       and `CNOT_01` maps `(s₀, s₁, s₂) ↦ (s₀, -(s₀ s₁), s₂)`), defines `isSpin x := (x = 1 ∨ x = -1)`,
+       `homSpin s = ![1, s 0, s 1, s 2]`, `cnotSpin s = ![s 0, -(s 0 * s 1), s 2]`,
+       `copyPos01_4 := copy01_4`, `copyNeg01_4` (`s₁ ↦ -s₀`), Representation A `cnotRepA`
+       (branching on `s₀ = 1` between reversible involution `flip1_4` and `1`), and
+       Representation B `cnotRepB` (branching on `s₁ = 1` between singular idempotents
+       `copyNeg01_4` and `copyPos01_4`). Proves `flip1_4` is an exact involution
+       (`flip1_4 * flip1_4 = 1`, `flip1_4.det = -1`, `involutionDefect = 0`), BOTH `copyPos01_4`
+       and `copyNeg01_4` are exact singular idempotents (`M * M = M`, `M.det = 0`,
        `idempDefect = 0`), and for EVERY `s : Fin 3 → ℝ` with
        `isSpin (s 0) ∧ isSpin (s 1) ∧ isSpin (s 2)`,
        `cnotRepA s = homSpin (cnotSpin s)`, `cnotRepB s = homSpin (cnotSpin s)`,
        `cnotRepA s = cnotRepB s`, and `cnotSpin s` remains in `{-1, +1}³`.
-     - **(3c) Linear `S_3` Spin-Sum Conservation, Strict `S_3` Non-Membership, & Single-Matrix
-       Non-Linearity of `CNOT_01`:**
+     - **(3c) Linear `S_3` Spin-Sum Conservation, Coordinate-Permutation `S_3` Non-Membership, &
+       Single-Matrix Non-Linearity of `CNOT_01`:**
        Defines `spinSum s = s 0 + s 1 + s 2` and `cnotWitnessSpin = ![1, 1, -1]`. Proves that for
        EVERY `s : Fin 3 → ℝ` and EVERY `σ : Equiv.Perm (Fin 3)`, `spinSum (s ∘ σ) = spinSum s`,
        yet `cnotWitnessSpin` satisfies `isSpin` on all 3 coordinates with
-       `spinSum cnotWitnessSpin = 1 ≠ -1 = spinSum (cnotSpin cnotWitnessSpin)`, so NO permutation
-       `σ ∈ Equiv.Perm (Fin 3)` maps `cnotWitnessSpin` to `cnotSpin cnotWitnessSpin`. Further proves
-       via the 4-point parallelogram identity on `{-1, +1}³` that NO single homogeneous linear
-       matrix `L : Matrix (Fin 4) (Fin 4) ℝ` satisfies `L.mulVec (homSpin s) = homSpin (cnotSpin s)`
-       across all 8 spin states.
+       `spinSum cnotWitnessSpin = 1 ≠ -1 = spinSum (cnotSpin cnotWitnessSpin)`, so NO coordinate
+       permutation `σ ∈ Equiv.Perm (Fin 3)` maps `cnotWitnessSpin` to `cnotSpin cnotWitnessSpin`.
+       Further proves via the 4-point parallelogram identity on `{-1, +1}³` that NO single
+       homogeneous linear matrix `L : Matrix (Fin 4) (Fin 4) ℝ` satisfies
+       `L.mulVec (homSpin s) = homSpin (cnotSpin s)` across all 8 spin states.
 
 Imports: `Mathlib`, `Foundation.Meta`, `Foundation.Rung0_Substrate.ZeroNNFrontierTheorems`,
 `Foundation.Rung0_Substrate.ChiralGaugeCrystalStabilityAndHolonomyPrecision`,
@@ -112,40 +116,51 @@ WHAT IS PROVEN (3 registered Rung-0 headline theorems with `NodeMeta` declaratio
 standard Lean axioms `[propext, Classical.choice, Quot.sound]` only; all `root := .mathematics`,
 `reachesSpine = false`):
 
-1. **Universal Linear-Average Shadow Illusion & Pythagorean Branch-Splitting Law
+1. **Universal Linear-Average Shadow Illusion & Frobenius Operator-Space Pythagorean Branch Splitting
    (`linear_average_shadow_illusion_and_pythagorean_state_branch_splitting`, `root := .mathematics`)**
-2. **Hyperplane Gauge Collinearity Obstruction & Canonical `GL(D)` Projection Algebra
+2. **Hyperplane Gauge Collinearity Obstruction & `GL(D)` Oblique Projection Algebra
    (`hyperplane_gauge_collinearity_and_canonical_branch_projection`, `root := .mathematics`)**
 3. **Two-Step Bias-Matched Shrinkage & Bilinear Dual XOR (`CNOT_01`) Equivalence
    (`two_step_bias_matched_shrinkage_and_bilinear_dual_xor_equivalence`, `root := .mathematics`)**
 
 HARD BOUNDARY (do not round up):
-- Theorem 1 proves exact deterministic population-level Frobenius operator identities (corresponding
-  to isotropic state covariance `E[z zᵀ] = I`). In `(1a)`, singularity (`det = 0`) and strict
-  non-identity (`frobSq (P - 1) > 0`) hold specifically for balanced averages `(1/2) • U + (1/2) • 1`
-  of non-identity involutions (`U * U = 1 ∧ U ≠ 1`); general linear averages need not be idempotent
-  or singular. In `(1b)`, strict positivity of `branchSplitEnergy` requires `0 < w ∧ w < 1` and
-  `A_pos ≠ A_neg`. Finite-sample branch estimation, non-isotropic state covariance conditioning,
-  and empirical variance-drop detection thresholds (`Exp 28B–28D`) are NOT proved here.
-- Theorem 2 proves in `(2a)` the sufficiency of the rank-1 hyperplane gauge shift
+- Theorem 1 proves exact deterministic **Frobenius operator-space** identities (`branchSplitEnergy`
+  and the Frobenius Pythagorean decomposition across branch matrices `A_pos, A_neg`). Crucially,
+  Frobenius operator-space variance equals expected state-space squared prediction risk ONLY when
+  each branch's **conditional** second moment satisfies `E[z zᵀ | branch] = I` — a condition that
+  state-conditioned branching generally violates (for example, in homogeneous coordinates `z = [1, s]`,
+  `E[z zᵀ] = I` does NOT imply `E[z zᵀ | s = ±1] = I`, and a nonzero `branchSplitEnergy` does not by
+  itself forbid a single linear map from matching a branched map on a restricted state support;
+  informal remark). No state-space risk identity is formalized in Theorem 1; true state-space
+  non-linearity of `CNOT_01` on `{-1, +1}³` is proved separately in Theorem 3(3c). In `(1a)`,
+  strict non-identity `frobSq (P - 1) = (1/4) frobSq (U - 1) > 0` holds for every `U ≠ 1`, while
+  idempotence and singularity (`det = 0`) are proved specifically for balanced averages
+  `(1/2) • U + (1/2) • 1` of involutions (`U * U = 1`, with `U ≠ 1` for singularity; informally,
+  general linear averages need not be idempotent or singular, not proved in Lean). In `(1b)`,
+  strict positivity of `branchSplitEnergy` requires `0 < w ∧ w < 1` and `A_pos ≠ A_neg`.
+  Finite-sample branch estimation and empirical detection thresholds (`Exp 28B–28D`) are NOT proved here.
+- Theorem 2 proves in `(2a)` the sufficiency of the outer-product hyperplane gauge shift
   `v (q_c - σ e0)ᵀ` for preserving linear action on `⟨q_c, z⟩ = σ ⟨e0, z⟩` (necessity/uniqueness
   of all hyperplane-equivalent matrices is not stated). `(2b)` is a concrete deterministic `D = 2`
   algebraic witness (`naiveRidgeIdNeg` with exact `involutionDefect = 9/8`, `idempDefect = 1/8`,
-  `frobSq (M - 1) = 1/2`, `det = 1/2`); finite-sample ridge regression variance and stochastic
-  noise are NOT proved here. `(2c)` assumes exact duality `dotProduct q_c u_c = 1` (informally
-  non-vacuous for every `D ≥ 1`, e.g. via unit basis vectors, and vacuous at `D = 0`) and exact block decoupling
-  `P_c * A_perp = 0 ∧ A_perp * P_c = 0`; finite-sample estimation error of `(u_c, q_c)` and
-  perturbation stability under approximate duality `⟨q_c, u_c⟩ ≈ 1` are NOT proved here.
+  `frobSq (M - 1) = 1/2`, `det = 1/2`); the motivating observation that `naiveRidgeIdNeg` is the
+  minimum-norm ridge fit with pinned homogeneous row is informal (not proved in Lean), and
+  finite-sample ridge regression variance is NOT proved here. `(2c)` assumes exact duality
+  `dotProduct q_c u_c = 1` (informally non-vacuous for every `D ≥ 1`, e.g. via unit basis vectors,
+  and vacuous at `D = 0`) and exact block decoupling `P_c * A_perp = 0 ∧ A_perp * P_c = 0`;
+  canonicity/uniqueness of `(u_c, q_c)`, finite-sample estimation error, and perturbation stability
+  under approximate duality `⟨q_c, u_c⟩ ≈ 1` are NOT proved here.
 - Theorem 3 proves in `(3a)` deterministic scalar shrinkage-ratio bias identities under exact
   population mean `μ` and prior `p₀` for `n, κ₁, κ₂, w > 0`; finite-sample estimation variance,
   matrix-valued anisotropic covariance shrinkage, and empirical false-positive rates are NOT proved
-  here. `(3b)` proves exact functional equivalence of `cnotRepA`, `cnotRepB`, and
-  `homSpin ∘ cnotSpin` ONLY on the 8 discrete spin states `{-1, +1}³` (`isSpin` on all 3
-  coordinates); on continuous real inputs outside `{-1, +1}³`, `cnotRepA`, `cnotRepB`, and
-  `homSpin ∘ cnotSpin` do NOT generally agree. `(3c)` proves `CNOT_01` violates `S_3` spin-sum
-  conservation and cannot be represented by any single homogeneous `4×4` linear matrix on `{-1, +1}³`;
-  it does NOT rule out higher-degree polynomial/tensor feature lifts or multi-branch piecewise
-  linear representations (indeed `(3b)` constructs two distinct 2-branch representations).
+  here. `(3b)` uses the Ising spin encoding `b ↦ 2b - 1` (`0 ↔ -1, 1 ↔ +1`) and proves exact
+  functional equivalence of `cnotRepA`, `cnotRepB`, and `homSpin ∘ cnotSpin` ONLY on the 8 discrete
+  spin states `{-1, +1}³` (`isSpin` on all 3 coordinates; informally, they disagree on continuous
+  real inputs outside `{-1, +1}³`, not proved in Lean). `(3c)` proves `CNOT_01` violates `S_3`
+  coordinate-permutation spin-sum conservation and cannot be represented by any single homogeneous
+  `4×4` linear matrix on `{-1, +1}³`; it does NOT rule out higher-degree polynomial/tensor feature
+  lifts or multi-branch piecewise linear representations (indeed `(3b)` constructs two distinct
+  2-branch representations).
 - All 3 headline theorems are pure deterministic finite-dimensional linear-algebra and arithmetic
   mathematics (`root := .mathematics`); no empirical Exp 28/28B/28C/28D convergence, finite-sample
   concentration, or physical substrate convergence is asserted.
@@ -182,7 +197,7 @@ def balancedShadow {D : ℕ} (U : Matrix (Fin D) (Fin D) ℝ) :
     Matrix (Fin D) (Fin D) ℝ :=
   branchAvg (1 / 2) U 1
 
-/-- State-space branch-splitting Frobenius energy
+/-- Frobenius operator-space branch-splitting energy
 `w ‖A_pos - Ā‖_F² + (1 - w) ‖A_neg - Ā‖_F²` where `Ā = branchAvg w A_pos A_neg`. -/
 def branchSplitEnergy {D : ℕ} (w : ℝ) (A_pos A_neg : Matrix (Fin D) (Fin D) ℝ) : ℝ :=
   w * ZeroNNFrontier.frobSq (A_pos - branchAvg w A_pos A_neg) +
@@ -197,7 +212,8 @@ equals `diag(1, 1, 0, 1)`. -/
 def cnotShadow_4 : Matrix (Fin 4) (Fin 4) ℝ :=
   balancedShadow flip1_4
 
-/-- Homogeneous `D = 4` linear idempotent `COPY01` on `[1, s₀, s₁, s₂]`: `s₁ ↦ +s₀`. -/
+/-- Homogeneous `D = 4` linear idempotent `COPY01` on `[1, s₀, s₁, s₂]`: `s₁ ↦ +s₀`
+(copies coordinate `1` into coordinate `2`, distinct from Module 28's non-homogeneous `copy01_4`). -/
 def copy01_4 : Matrix (Fin 4) (Fin 4) ℝ :=
   ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 1, 0, 0], ![0, 0, 0, 1]]
 
@@ -205,8 +221,8 @@ def copy01_4 : Matrix (Fin 4) (Fin 4) ℝ :=
 def onBranchHyperplane {D : ℕ} (q_c e0 : Fin D → ℝ) (σ : ℝ) (z : Fin D → ℝ) : Prop :=
   dotProduct q_c z = σ * dotProduct e0 z
 
-/-- Rank-1 hyperplane gauge shift `A + v (q_c - σ e0)ᵀ` preserving linear action on the
-hyperplane `⟨q_c, z⟩ = σ ⟨e0, z⟩`. -/
+/-- Outer-product (at-most-rank-1) hyperplane gauge shift `A + v (q_c - σ e0)ᵀ` preserving linear
+action on the hyperplane `⟨q_c, z⟩ = σ ⟨e0, z⟩`. -/
 def hyperplaneGaugeShift {D : ℕ} (A : Matrix (Fin D) (Fin D) ℝ)
     (v q_c e0 : Fin D → ℝ) (σ : ℝ) : Matrix (Fin D) (Fin D) ℝ :=
   A + Matrix.of (fun i j => v i * (q_c j - σ * e0 j))
@@ -217,12 +233,12 @@ def e0_2 : Fin 2 → ℝ := ![1, 0]
 /-- Concrete `D = 2` control coordinate covector `qc_2 = ![0, 1]`. -/
 def qc_2 : Fin 2 → ℝ := ![0, 1]
 
-/-- Concrete `D = 2` naive-ridge collinearity-distorted identity on the slice `z 1 = -z 0`:
+/-- Concrete `D = 2` collinearity-distorted identity on the slice `z 1 = -z 0`:
 equals `![![1, 0], ![-1/2, 1/2]]`. -/
 def naiveRidgeIdNeg : Matrix (Fin 2) (Fin 2) ℝ :=
   ![![1, 0], ![-1 / 2, 1 / 2]]
 
-/-- Rank-1 oblique control projector `P_c = u_c q_cᵀ`. -/
+/-- Outer-product oblique control projector `P_c = u_c q_cᵀ` (rank 1 whenever `⟨q_c, u_c⟩ = 1`). -/
 def ctrlProj {D : ℕ} (u_c q_c : Fin D → ℝ) : Matrix (Fin D) (Fin D) ℝ :=
   Matrix.of (fun i j => u_c i * q_c j)
 
@@ -563,18 +579,18 @@ private lemma thm1_c_cnot_vs_copy_witness :
     hcopy_idemp, hcopy_det, hcopy_frob, ?_, hsplit_cnot, ?_, hsplit_copy⟩ <;> linarith
 
 /-- **THEOREM 1 (`root := .mathematics`):**
-Universal Linear-Average Shadow Illusion & State-Space Pythagorean Branch-Splitting Law:
+Universal Linear-Average Shadow Illusion & Frobenius Operator-Space Pythagorean Branch-Splitting Law:
 1. **(1a) Universal Linear-Average Shadow Illusion (Arbitrary `D : ℕ`):**
    Proves `frobSq (balancedShadow U - 1) = (1 / 4) * frobSq (U - 1)` for all `U`; proves every
    involution `U * U = 1` has an idempotent balanced shadow `P := balancedShadow U` (`P * P = P`,
    `idempDefect P = 0`, `P * (U - 1) = 0`); and proves every non-identity involution
-   (`U * U = 1 ∧ U ≠ 1`) has a strictly singular, strictly non-identity shadow (`P.det = 0`,
+   (`U * U = 1 ∧ U ≠ 1`) has a singular, non-identity shadow (`P.det = 0`,
    `0 < frobSq (P - 1)`, `P ≠ 1`).
-2. **(1b) Exact State-Space Pythagorean Branch-Splitting Law (Arbitrary `D : ℕ`, `w : ℝ`):**
+2. **(1b) Exact Frobenius Operator-Space Pythagorean Branch-Splitting Law (Arbitrary `D : ℕ`, `w : ℝ`):**
    Proves `branchSplitEnergy w A_pos A_neg = w * (1 - w) * frobSq (A_pos - A_neg)`, the exact
-   Pythagorean variance decomposition against any linear operator `B`, exact zero/positivity
-   separation for `w ∈ (0, 1)`, and `branchSplitEnergy (1 / 2) U 1 = (1 / 4) * frobSq (U - 1) > 0`
-   for every `U ≠ 1`.
+   Frobenius operator-space Pythagorean variance decomposition against any linear operator `B`,
+   exact zero/positivity separation for `w ∈ (0, 1)`, and
+   `branchSplitEnergy (1 / 2) U 1 = (1 / 4) * frobSq (U - 1) > 0` for every `U ≠ 1`.
 3. **(1c) Concrete `D = 4` Witness (`CNOT_01` Shadow vs. Linear Idempotent `COPY01`):**
    Both `cnotShadow_4` (`diag(1, 1, 0, 1)`) and `copy01_4` satisfy `idempDefect = 0`, `det = 0`,
    and `frobSq (M - 1) > 0` (`1` and `2`), YET `branchSplitEnergy (1 / 2) flip1_4 1 = 1 > 0`
@@ -901,22 +917,22 @@ private lemma thm2_c_canonical_projection_algebra :
   exact ⟨hproj, hlift, hequiv⟩
 
 /-- **THEOREM 2 (`root := .mathematics`):**
-Hyperplane Gauge Collinearity Obstruction & Canonical `GL(D)` Oblique Projection Algebra:
+Hyperplane Gauge Collinearity Obstruction & `GL(D)` Oblique Projection Algebra:
 1. **(2a) Exact Hyperplane Gauge Equivalence (Arbitrary `D : ℕ`):**
-   Every rank-1 hyperplane gauge shift `A + v (q_c - σ e0)ᵀ` agrees identically with `A` on every
-   vector `z` satisfying `onBranchHyperplane q_c e0 σ z` (`⟨q_c, z⟩ = σ ⟨e0, z⟩`).
+   Every outer-product hyperplane gauge shift `A + v (q_c - σ e0)ᵀ` agrees identically with `A` on
+   every vector `z` satisfying `onBranchHyperplane q_c e0 σ z` (`⟨q_c, z⟩ = σ ⟨e0, z⟩`).
 2. **(2b) Concrete `D = 2` Collinearity-Distortion Obstruction:**
    `naiveRidgeIdNeg = ![![1, 0], ![-1/2, 1/2]]` is an exact hyperplane gauge shift of `1` on the
    slice `z 1 = -z 0` (`naiveRidgeIdNeg.mulVec z = z`), YET has `frobSq (M - 1) = 1/2`,
    `det = 1/2`, `involutionDefect = 9/8`, and `idempDefect = 1/8 < 9/8 = involutionDefect`
-   (a `9×` algebraic-defect distortion).
-3. **(2c) Canonical `GL(D)` Oblique Projection Algebra & Block-Decoupled Lifting (Arbitrary `D`):**
+   (`9×` smaller squared idempotent defect than squared involution defect).
+3. **(2c) `GL(D)` Oblique Projection Algebra & Block-Decoupled Lifting (Arbitrary `D`):**
    For any dual pair `dotProduct q_c u_c = 1`, `P_c := ctrlProj u_c q_c` and
    `P_⊥ := perpProj u_c q_c` are complementary oblique projectors (`P_c² = P_c`, `P_⊥² = P_⊥`,
    `P_c P_⊥ = P_⊥ P_c = 0`, `P_c ≠ 0`) eliminating `q_c`-collinearity (`⟨q_c, P_⊥ z⟩ = 0`);
    block-decoupled lifting `A_canon = A_perp + α • P_c` decouples squaring, involutions, and
    idempotents cleanly (`A_canon² = 1 ↔ A_perp² = P_⊥ ∧ α² = 1`,
-   `A_canon² = A_canon ↔ A_perp² = A_perp ∧ α² = α`); and both projectors are strictly
+   `A_canon² = A_canon ↔ A_perp² = A_perp ∧ α² = α`); and both projectors are
    `GL(D)`-equivariant under `(u_c, q_c) ↦ (G u_c, G_invᵀ q_c)`. -/
 theorem hyperplane_gauge_collinearity_and_canonical_branch_projection :
     -- (2a) Exact Hyperplane Gauge Equivalence (arbitrary D : ℕ)
@@ -1191,18 +1207,20 @@ Two-Step Bias-Matched Shrinkage Law & Bilinear Dual XOR (`CNOT_01`) Equivalence:
    matching `shrinkRatio (w * n) (w * κ₂) = shrinkRatio n κ₂` and
    `shrinkRatio (w * n) (w * κ₂) * shrinkRatio n κ₁ = twoStepWeight n κ₁ κ₂`, exact 1-step ridge
    bias identity `ridgeEst n κ μ p₀ - μ = shrinkRatio n κ * (p₀ - μ)`, and exact 2-step residual
-   identity matching the 2-step parent linear null identically across every `w > 0`.
+   identities `ridgeEst (w * n) (w * κ₂) μ μ₁ - μ = twoStepWeight n κ₁ κ₂ * (p₀ - μ)` and
+   `ridgeEst (w * n) (w * κ₂) μ μ₁ = ridgeEst n κ₂ μ μ₁` across every `w > 0`.
 2. **(3b) Exact Bilinear Dual XOR (`CNOT_01`) Equivalence on All 8 Spin States `{-1, +1}³`:**
-   Proves `flip1_4` is an exact involution (`flip1_4² = 1`, `det = -1`, `involutionDefect = 0`),
-   BOTH `copyPos01_4` and `copyNeg01_4` are exact singular idempotents (`M² = M`, `det = 0`,
-   `idempDefect = 0`), and for EVERY `s ∈ {-1, +1}³`, `cnotRepA s = homSpin (cnotSpin s)`,
-   `cnotRepB s = homSpin (cnotSpin s)`, `cnotRepA s = cnotRepB s`, and `cnotSpin s ∈ {-1, +1}³`.
-3. **(3c) Linear `S_3` Spin-Sum Conservation, `S_3` Non-Membership, & Non-Linearity of `CNOT_01`:**
+   Under Ising spin encoding `b ↦ 2b - 1` (`0 ↔ -1, 1 ↔ +1`), proves `flip1_4` is an exact
+   involution (`flip1_4² = 1`, `det = -1`, `involutionDefect = 0`), BOTH `copyPos01_4` and
+   `copyNeg01_4` are exact singular idempotents (`M² = M`, `det = 0`, `idempDefect = 0`), and for
+   EVERY `s ∈ {-1, +1}³`, `cnotRepA s = homSpin (cnotSpin s)`, `cnotRepB s = homSpin (cnotSpin s)`,
+   `cnotRepA s = cnotRepB s`, and `cnotSpin s ∈ {-1, +1}³`.
+3. **(3c) Linear `S_3` Spin-Sum Conservation, Coordinate-Permutation `S_3` Non-Membership, & Non-Linearity of `CNOT_01`:**
    Proves `spinSum (s ∘ σ) = spinSum s` for every `σ ∈ Equiv.Perm (Fin 3)`, exhibits the concrete
    spin state `cnotWitnessSpin = ![1, 1, -1]` whose spin sum jumps from `1` to `-1` under
-   `cnotSpin` (ruling out any `S_3` permutation), and proves via the 4-point parallelogram identity
-   that NO single homogeneous linear matrix `L : Matrix (Fin 4) (Fin 4) ℝ` realizes `cnotSpin`
-   across all 8 spin states `{-1, +1}³`. -/
+   `cnotSpin` (ruling out any `S_3` coordinate permutation), and proves via the 4-point
+   parallelogram identity that NO single homogeneous linear matrix `L : Matrix (Fin 4) (Fin 4) ℝ`
+   realizes `cnotSpin` across all 8 spin states `{-1, +1}³`. -/
 theorem two_step_bias_matched_shrinkage_and_bilinear_dual_xor_equivalence :
     -- (3a) Two-Step Bias-Matched Shrinkage Law (arbitrary n, κ₁, κ₂, w > 0)
     ((∀ n κ₁ κ₂ : ℝ, 0 < n → 0 < κ₁ → 0 < κ₂ →
@@ -1256,21 +1274,21 @@ def node_linear_average_shadow_illusion_and_pythagorean_state_branch_splitting :
   { decl := ``linear_average_shadow_illusion_and_pythagorean_state_branch_splitting,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "UNIVERSAL LINEAR-AVERAGE SHADOW ILLUSION & PYTHAGOREAN STATE-BRANCH SPLITTING: proves frobSq (balancedShadow U - 1) = (1/4) frobSq (U - 1) for all U, that every involution U² = 1 yields an exact idempotent balanced shadow P = (1/2)(U + 1) (P² = P, idempDefect P = 0, P(U - 1) = 0), and that every non-identity involution (U² = 1, U ≠ 1) has a strictly singular, strictly non-identity shadow (det P = 0, 0 < frobSq (P - 1), P ≠ 1); proves exact state-space branch-splitting identity branchSplitEnergy w A_pos A_neg = w(1 - w) frobSq (A_pos - A_neg) and Pythagorean variance decomposition w ‖A_pos - B‖_F² + (1 - w) ‖A_neg - B‖_F² = branchSplitEnergy w A_pos A_neg + ‖branchAvg w A_pos A_neg - B‖_F² for any w : ℝ and linear B, with exact zero/positivity separation for w ∈ (0, 1); witnesses on D = 4 homogeneous state [1, s₀, s₁, s₂] that cnotShadow_4 = diag(1, 1, 0, 1) and copy01_4 both have idempDefect = 0, det = 0, and frobSq (M - 1) > 0 (1 and 2), yet branchSplitEnergy (1/2) flip1_4 1 = 1 > 0 while branchSplitEnergy (1/2) copy01_4 copy01_4 = 0",
+    title := "UNIVERSAL LINEAR-AVERAGE SHADOW ILLUSION & FROBENIUS OPERATOR-SPACE PYTHAGOREAN BRANCH SPLITTING: proves frobSq (balancedShadow U - 1) = (1/4) frobSq (U - 1) for all U, that every involution U² = 1 yields an exact idempotent balanced shadow P = (1/2)(U + 1) (P² = P, idempDefect P = 0, P(U - 1) = 0), and that every non-identity involution (U² = 1, U ≠ 1) has a singular, non-identity shadow (det P = 0, 0 < frobSq (P - 1), P ≠ 1); proves exact Frobenius operator-space branch-splitting identity branchSplitEnergy w A_pos A_neg = w(1 - w) frobSq (A_pos - A_neg) and Pythagorean variance decomposition w ‖A_pos - B‖_F² + (1 - w) ‖A_neg - B‖_F² = branchSplitEnergy w A_pos A_neg + ‖branchAvg w A_pos A_neg - B‖_F² for any w : ℝ and linear B, with exact zero/positivity separation for w ∈ (0, 1); witnesses on D = 4 homogeneous state [1, s₀, s₁, s₂] that cnotShadow_4 = diag(1, 1, 0, 1) and copy01_4 (index 1 → index 2) both have idempDefect = 0, det = 0, and frobSq (M - 1) > 0 (1 and 2), yet branchSplitEnergy (1/2) flip1_4 1 = 1 > 0 while branchSplitEnergy (1/2) copy01_4 copy01_4 = 0",
     paper := "Foundation/Rung0_Substrate/StateConditionedBranchingAndShadowIllusion.lean (Module 30, Part 1)" }
 
 def node_hyperplane_gauge_collinearity_and_canonical_branch_projection : NodeMeta :=
   { decl := ``hyperplane_gauge_collinearity_and_canonical_branch_projection,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "HYPERPLANE GAUGE COLLINEARITY OBSTRUCTION & CANONICAL GL(D) OBLIQUE PROJECTION ALGEBRA: proves for arbitrary D that every rank-1 hyperplane gauge shift A + v (q_c - σ e0)ᵀ acts identically to A on the branch hyperplane ⟨q_c, z⟩ = σ ⟨e0, z⟩; proves concrete D = 2 obstruction naiveRidgeIdNeg = ![![1, 0], ![-1/2, 1/2]] is a hyperplane gauge shift of 1 acting as identity on z 1 = -z 0 yet having frobSq (M - 1) = 1/2, det = 1/2, involutionDefect = 9/8, and idempDefect = 1/8 < 9/8 = involutionDefect (9× smaller idempotent defect than involution defect); proves for arbitrary dual pair ⟨q_c, u_c⟩ = 1 that ctrlProj u_c q_c = u_c q_cᵀ and perpProj u_c q_c = 1 - u_c q_cᵀ form complementary oblique projectors (P_c² = P_c, P_⊥² = P_⊥, P_c P_⊥ = P_⊥ P_c = 0, P_c ≠ 0) eliminating q_c-collinearity (⟨q_c, P_⊥ z⟩ = 0), with block-decoupled algebraic lifting (A_canon² = 1 ↔ A_perp² = P_⊥ ∧ α² = 1; A_canon² = A_canon ↔ A_perp² = A_perp ∧ α² = α) and exact GL(D) similarity equivariance under (u_c, q_c) ↦ (G u_c, G_invᵀ q_c)",
+    title := "HYPERPLANE GAUGE COLLINEARITY OBSTRUCTION & GL(D) OBLIQUE PROJECTION ALGEBRA: proves for arbitrary D that every outer-product hyperplane gauge shift A + v (q_c - σ e0)ᵀ acts identically to A on the branch hyperplane ⟨q_c, z⟩ = σ ⟨e0, z⟩; proves concrete D = 2 obstruction naiveRidgeIdNeg = ![![1, 0], ![-1/2, 1/2]] is a hyperplane gauge shift of 1 acting as identity on z 1 = -z 0 yet having frobSq (M - 1) = 1/2, det = 1/2, involutionDefect = 9/8, and idempDefect = 1/8 < 9/8 = involutionDefect (9× smaller squared idempotent defect than squared involution defect); proves for arbitrary dual pair ⟨q_c, u_c⟩ = 1 that ctrlProj u_c q_c = u_c q_cᵀ and perpProj u_c q_c = 1 - u_c q_cᵀ form complementary oblique projectors (P_c² = P_c, P_⊥² = P_⊥, P_c P_⊥ = P_⊥ P_c = 0, P_c ≠ 0) eliminating q_c-collinearity (⟨q_c, P_⊥ z⟩ = 0), with block-decoupled algebraic lifting (A_canon² = 1 ↔ A_perp² = P_⊥ ∧ α² = 1; A_canon² = A_canon ↔ A_perp² = A_perp ∧ α² = α) and exact GL(D) similarity equivariance under (u_c, q_c) ↦ (G u_c, G_invᵀ q_c)",
     paper := "Foundation/Rung0_Substrate/StateConditionedBranchingAndShadowIllusion.lean (Module 30, Part 2)" }
 
 def node_two_step_bias_matched_shrinkage_and_bilinear_dual_xor_equivalence : NodeMeta :=
   { decl := ``two_step_bias_matched_shrinkage_and_bilinear_dual_xor_equivalence,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "TWO-STEP BIAS-MATCHED SHRINKAGE & BILINEAR DUAL XOR (CNOT_01) EQUIVALENCE: proves for all n, κ₁, κ₂, w > 0 the unmatched two-step shrinkage bias drop 0 < twoStepWeight n κ₁ κ₂ < shrinkRatio n κ₁, exact imbalance-invariant matching shrinkRatio (w n) (w κ₂) = shrinkRatio n κ₂ and shrinkRatio (w n) (w κ₂) * shrinkRatio n κ₁ = twoStepWeight n κ₁ κ₂, exact 1-step scalar ridge bias ridgeEst n κ μ p₀ - μ = shrinkRatio n κ * (p₀ - μ), and exact 2-step residual identity matching the 2-step parent linear null identically across every w > 0; proves flip1_4 is an exact involution (flip1_4² = 1, det = -1, involutionDefect = 0) while copyPos01_4 and copyNeg01_4 are exact singular idempotents (M² = M, det = 0, idempDefect = 0), and that Representation A (control on s₀, involution/identity) and Representation B (control on s₁, singular idempotents copyNeg01_4/copyPos01_4) coincide identically with homSpin ∘ cnotSpin across all 8 discrete spin states {-1, +1}³; proves S_3 spin-sum conservation spinSum (s ∘ σ) = spinSum s, concrete witness cnotWitnessSpin = ![1, 1, -1] (spinSum 1 → -1, ruling out any S_3 permutation), and 4-point parallelogram non-linearity proving no single 4×4 homogeneous linear matrix realizes cnotSpin on {-1, +1}³",
+    title := "TWO-STEP BIAS-MATCHED SHRINKAGE & BILINEAR DUAL XOR (CNOT_01) EQUIVALENCE: proves for all n, κ₁, κ₂, w > 0 the unmatched two-step shrinkage bias drop 0 < twoStepWeight n κ₁ κ₂ < shrinkRatio n κ₁, exact imbalance-invariant matching shrinkRatio (w n) (w κ₂) = shrinkRatio n κ₂ and shrinkRatio (w n) (w κ₂) * shrinkRatio n κ₁ = twoStepWeight n κ₁ κ₂, exact 1-step scalar ridge bias ridgeEst n κ μ p₀ - μ = shrinkRatio n κ * (p₀ - μ), and exact 2-step identities ridgeEst (w n) (w κ₂) μ μ₁ - μ = twoStepWeight n κ₁ κ₂ * (p₀ - μ) and ridgeEst (w n) (w κ₂) μ μ₁ = ridgeEst n κ₂ μ μ₁ across every w > 0; under Ising encoding b ↦ 2b - 1, proves flip1_4 is an exact involution (flip1_4² = 1, det = -1, involutionDefect = 0) while copyPos01_4 and copyNeg01_4 are exact singular idempotents (M² = M, det = 0, idempDefect = 0), and that Representation A (control on s₀, involution/identity) and Representation B (control on s₁, singular idempotents copyNeg01_4/copyPos01_4) coincide identically with homSpin ∘ cnotSpin across all 8 discrete spin states {-1, +1}³; proves S_3 coordinate-permutation spin-sum conservation spinSum (s ∘ σ) = spinSum s, concrete witness cnotWitnessSpin = ![1, 1, -1] (spinSum 1 → -1, ruling out any S_3 coordinate permutation), and 4-point parallelogram non-linearity proving no single 4×4 homogeneous linear matrix realizes cnotSpin on {-1, +1}³",
     paper := "Foundation/Rung0_Substrate/StateConditionedBranchingAndShadowIllusion.lean (Module 30, Part 3)" }
 
 end RegisteredNodes
