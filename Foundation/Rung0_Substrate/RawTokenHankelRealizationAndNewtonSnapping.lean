@@ -1,6 +1,6 @@
 /-
 Rung 0 (substrate) — RAW-TOKEN CENTERED AFFINE HANKEL REALIZATION, `GL(D)` SIMILARITY INVARIANCE
-OF ALGEBRAIC DEFECTS, & `GL(D)`-EQUIVARIANT NEWTON ALGEBRAIC SNAPPING (Module 29).
+OF ALGEBRAIC DEFECT ZERO LOCI, & `GL(D)`-EQUIVARIANT NEWTON ALGEBRAIC SNAPPING (Module 29).
 
 Formalizes three deterministic finite-dimensional algebraic laws underlying Experiment 27D
 (Wall #1: raw discrete-token centered affine Hankel realization and `GL(D)`-gauge operator snapping):
@@ -20,8 +20,9 @@ Formalizes three deterministic finite-dimensional algebraic laws underlying Expe
        `(Rᵀ * Θᵀ) * V_R = G_inv`, and `G * G_inv = 1`, proves automatically `G_inv * G = 1`,
        `U_L * factorizedHankelBg Z L R Θ * V_R = 1` (identity on fillers), and
        `U_L * factorizedHankelOp Z L R A Θ * V_R = G * Aᵀ * G_inv` (exact `GL(D)` similarity
-       conjugation of `Aᵀ`, invariant to arbitrary background-mixing factors `L, R`). Defines
-       `flipAtten p = 1 - 2 * p` and `sameProbeAgree p = (1 - p)^2 + p^2`, proving:
+       conjugation of `Aᵀ`, absorbing invertible background-mixing factors `L, R` into the
+       `GL(D)` gauge `(G, G_inv)`). Defines `flipAtten p = 1 - 2 * p` and
+       `sameProbeAgree p = (1 - p)^2 + p^2`, proving:
        - `p ≠ 1 / 2 → flipAtten p ≠ 0`,
        - scaling `Z` and `Θ` by `flipAtten p` scales both `factorizedHankelBg` and
          `factorizedHankelOp` by `(flipAtten p)^2`, and cancels identically under
@@ -40,10 +41,11 @@ Formalizes three deterministic finite-dimensional algebraic laws underlying Expe
        with all 5 active operators, while `[sw01_5, sw12_5] ≠ 0`, `[copy01_5, sw01_5] ≠ 0`,
        `[reset0_5, sw01_5] ≠ 0`, and `[copy01_5, reset0_5] ≠ 0`.
 
-  2. **`GL(D)` Similarity Invariance of Algebraic Defects & Non-Orthogonal Gauge Obstruction:**
-     - **(2a) Exact `GL(D)` Similarity Invariance:** For any `D : ℕ`, any `G, G_inv, A, B : Mat_D(ℝ)`
-       with `G * G_inv = 1` (hence `G_inv * G = 1`), and any non-empty family
-       `F : Fin (M + 1) → Mat_D(ℝ)`:
+  2. **`GL(D)` Similarity Invariance of Involution, Idempotent, and Commutator Defect Zero Loci
+     & Non-Orthogonal Shear Gauge Obstruction:**
+     - **(2a) Exact `GL(D)` Similarity Invariance of Defect Zero Loci & Determinant:** For any `D : ℕ`,
+       any `G, G_inv, A, B : Mat_D(ℝ)` with `G * G_inv = 1` (hence `G_inv * G = 1`), and any
+       non-empty family `F : Fin (M + 1) → Mat_D(ℝ)`:
        - `(G * A * G_inv) * (G * A * G_inv) - 1 = G * (A * A - 1) * G_inv` and
          `involutionDefect (G * A * G_inv) = 0 ↔ involutionDefect A = 0`;
        - `(G * A * G_inv) * (G * A * G_inv) - (G * A * G_inv) = G * (A * A - A) * G_inv` and
@@ -51,7 +53,7 @@ Formalizes three deterministic finite-dimensional algebraic laws underlying Expe
        - `matComm (G * A * G_inv) (G * B * G_inv) = G * matComm A B * G_inv` and
          `maxPairCommCurv (fun k => G * F k * G_inv) a = 0 ↔ maxPairCommCurv F a = 0`;
        - `(G * A * G_inv).det = A.det`.
-     - **(2b) Concrete `D = 2` Non-Orthogonal Hankel Gauge Obstruction:**
+     - **(2b) Concrete `D = 2` Non-Orthogonal Shear Gauge Obstruction:**
        On concrete shear gauge `shearGauge2 = ![![1, 1], ![0, 1]]` (`shearGauge2Inv = ![![1, -1], ![0, 1]]`),
        orthogonal swap `swap2 = ![![0, 1], ![1, 0]]`, and projection `proj2 = ![![1, 0], ![0, 0]]`,
        proves `shearGauge2 * shearGauge2Inv = 1 ∧ shearGauge2Inv * shearGauge2 = 1`,
@@ -60,7 +62,7 @@ Formalizes three deterministic finite-dimensional algebraic laws underlying Expe
        `involutionDefect (shearGauge2 * swap2 * shearGauge2Inv) = 0` and
        `idempDefect (shearGauge2 * proj2 * shearGauge2Inv) = 0`.
 
-  3. **`GL(D)`-Equivariant Newton Algebraic Snapping & Quadratic Contraction Laws:**
+  3. **`GL(D)`-Equivariant Newton Algebraic Snapping & One-Step Quadratic Residual Bounds:**
      Defines `newtonInvStep A A_inv = (1 / 2) • (A + A_inv)` and
      `newtonIdempStep A = 3 • (A * A) - 2 • (A * A * A)`.
      - **(3a) Exact `GL(D)` Equivariance & Fixed-Point Preservation:**
@@ -68,7 +70,7 @@ Formalizes three deterministic finite-dimensional algebraic laws underlying Expe
        `X ↦ G * X * G_inv`, and proves exact fixed-point preservation:
        `A * A = 1 → A * A_inv = 1 → A_inv = A ∧ newtonInvStep A A_inv = A` and
        `A * A = A → newtonIdempStep A = A`.
-     - **(3b) Exact Matrix Quadratic Residual Identities & Frobenius Defect Contraction (Arbitrary `D`):**
+     - **(3b) Exact Matrix Quadratic Residual Identities & One-Step Frobenius Defect Bounds (Arbitrary `D`):**
        - Involution Newton Law: for any `A, A_inv` with `A * A_inv = 1`, setting `E := A * A - 1`,
          proves `(newtonInvStep A A_inv) * (newtonInvStep A A_inv) - 1 = (1 / 4) • ((A_inv * A_inv) * (E * E))`
          and `involutionDefect (newtonInvStep A A_inv) ≤ (1 / 16) * frobSq (A_inv * A_inv) * (involutionDefect A)^2`.
@@ -76,7 +78,7 @@ Formalizes three deterministic finite-dimensional algebraic laws underlying Expe
          `E := A * A - A`, proves the universal matrix polynomial identity
          `(newtonIdempStep A) * (newtonIdempStep A) - newtonIdempStep A = (4 • E - 3 • 1) * (E * E)`
          and `idempDefect (newtonIdempStep A) ≤ frobSq (4 • E - 3 • 1) * (idempDefect A)^2`.
-     - **(3c) Exact Scalar Basin Contraction Witnesses & Sharp Boundary Analysis:**
+     - **(3c) Exact Scalar One-Step Basin Contraction Witnesses & `1/2`-Ball Escape Sharpness:**
        For `scalarNewtonInv x = (x + x⁻¹) / 2` and `scalarNewtonIdemp x = 3 x² - 2 x³`:
        - If `x ≠ 0`, `(scalarNewtonInv x)^2 - 1 = (x^2 - 1)^2 / (4 * x^2)`.
        - `scalarNewtonIdemp x = x^2 * (3 - 2 * x)`, `scalarNewtonIdemp x - 1 = -((1 - x)^2) * (1 + 2 * x)`,
@@ -89,14 +91,14 @@ Formalizes three deterministic finite-dimensional algebraic laws underlying Expe
          `0 < x → x < 1 / 2 → 0 < scalarNewtonIdemp x ∧ scalarNewtonIdemp x < x`,
          `|x - 1| ≤ 1 / 4 → x ≠ 1 → |scalarNewtonIdemp x - 1| < |x - 1|`,
          `1 / 2 < x → x < 1 → x < scalarNewtonIdemp x ∧ scalarNewtonIdemp x < 1`.
-       - Exact one-step basin trapping into `[0, 1/2)` and `(1/2, 1]`:
+       - Exact one-step trapping into `[0, 1/2)` and `(1/2, 1]`:
          `(1 - √3) / 2 < x → x < 1 / 2 → 0 ≤ scalarNewtonIdemp x ∧ scalarNewtonIdemp x < 1 / 2` and
          `1 / 2 < x → x < (1 + √3) / 2 → 1 / 2 < scalarNewtonIdemp x ∧ scalarNewtonIdemp x ≤ 1`.
-       - Exact sharpness witnesses: `x = -2/5` satisfies `|-2/5| < 1/2` yet
-         `scalarNewtonIdemp (-2/5) = 76/125 > 1/2` and `|scalarNewtonIdemp (-2/5)| > |-2/5|`
-         (escaping across `1/2` into the basin of `1`), and symmetrically `x = 7/5` satisfies
-         `|(7/5) - 1| < 1/2` yet `scalarNewtonIdemp (7/5) = 49/125 < 1/2` and
-         `|scalarNewtonIdemp (7/5) - 1| > |(7/5) - 1|` (escaping across `1/2` into the basin of `0`).
+       - Exact `1/2`-ball escape witnesses: `x = -2/5` satisfies `|-2/5| < 1/2` yet
+         `1 / 2 < scalarNewtonIdemp (-2/5)` (evaluates to `76/125`) and `|-2/5| < |scalarNewtonIdemp (-2/5)|`
+         (crossing `1/2` in one step), and symmetrically `x = 7/5` satisfies `|(7/5) - 1| < 1/2` yet
+         `scalarNewtonIdemp (7/5) < 1 / 2` (evaluates to `49/125`) and
+         `|(7/5) - 1| < |scalarNewtonIdemp (7/5) - 1|` (crossing `1/2` in one step).
 
 Imports: `Mathlib`, `Foundation.Meta`, `Foundation.Rung0_Substrate.ZeroNNFrontierTheorems`,
 `Foundation.Rung0_Substrate.UnifiedGaugeMetriplecticAscent`,
@@ -114,10 +116,12 @@ HARD BOUNDARY (do not round up):
 - Theorem 1 proves deterministic finite-dimensional matrix algebra and scalar algebraic identities:
   - In `(1b)`, `U_L * (Z * Lᵀ) = G`, `(Rᵀ * Θᵀ) * V_R = G_inv`, and `G * G_inv = 1` are exact
     algebraic factorization hypotheses (representing population-level exact truncated-SVD
-    pseudoinverse extraction when `Z * Lᵀ` and `Rᵀ * Θᵀ` have full rank `D`). Notice the recovered
-    operator is `G * Aᵀ * G_inv` (conjugate of `Aᵀ`, matching right-action on row features; transposing
-    yields `G_invᵀ * A * Gᵀ`). No SVD existence theorem, finite-sample concentration bound, or
-    empirical Hankel perturbation bound is proved here.
+    pseudoinverse extraction when `Z * Lᵀ` and `Rᵀ * Θᵀ` have full rank `D`; in particular, `L` and
+    `R` must be invertible for `G * G_inv = 1` to hold, and the resulting similarity gauge `G` depends
+    on `L, R` while the similarity class of `Aᵀ` does not). Notice the recovered operator is
+    `G * Aᵀ * G_inv` (conjugate of `Aᵀ`, matching right-action on row features; transposing yields
+    `G_invᵀ * A * Gᵀ`). No SVD existence theorem, empirical marginal centering (`H_tilde`),
+    finite-sample concentration bound, or empirical Hankel perturbation bound is proved here.
   - `flipAtten p • Z`, `flipAtten p • Θ`, and `sameProbeAgree p = (1 - p)^2 + p^2` are exact
     deterministic scalar expressions (modeling population expectation under symmetric i.i.d. binary
     bit-flips on zero-mean `{-1, +1}` probes); no probability space, random variables, or finite-sample
@@ -128,24 +132,31 @@ HARD BOUNDARY (do not round up):
 - Theorem 2 proves exact `GL(D)` similarity invariance of the **zero loci** (`= 0`) of
   `involutionDefect`, `idempDefect`, and `maxPairCommCurv`, plus exact numerical invariance of `det`,
   alongside the concrete `D = 2` non-orthogonal shear obstruction where `orthDefect` rises from `0`
-  to `3`. For non-zero defects, `involutionDefect (G * A * G_inv)`, `idempDefect (G * A * G_inv)`,
-  and `maxPairCommCurv (fun k => G * F k * G_inv) a` are NOT numerically invariant under general
-  non-orthogonal `G ∈ GL(D)` (only their vanishing `= 0` is invariant). Empirical classification
-  thresholds under gauge distortion are NOT proved here.
+  to `3` (note that `orthDefect` itself is not `GL(D)`-invariant even on its zero locus, and the
+  `D = 2` witness is pure matrix algebra without Hankel factorization). For non-zero defects,
+  `involutionDefect (G * A * G_inv)`, `idempDefect (G * A * G_inv)`, and
+  `maxPairCommCurv (fun k => G * F k * G_inv) a` are NOT numerically invariant under general
+  non-orthogonal `G ∈ GL(D)` (only their vanishing `= 0` is invariant; informal remark, no non-zero
+  non-invariance witness is formalized in Lean). Empirical classification thresholds under gauge
+  distortion are NOT proved here.
 - Theorem 3 proves exact **one-step** matrix residual identities and Frobenius-squared upper bounds
-  in `(3b)`, and exact scalar contraction / basin-entry / escape-sharpness laws in `(3c)`:
-  - `(3b)` does NOT prove a multi-step matrix convergence theorem or control `frobSq (A_k⁻¹ * A_k⁻¹)`
-    across iterates. Note that for `D × D` matrices, `frobSq ((4 : ℝ) • E - (3 : ℝ) • 1)` evaluates
-    to `9 * D` at `E = 0`, so the Frobenius-norm one-step contraction threshold shrinks as `O(1/√D)`
-    even though the spectral/scalar basin in `(3c)` is dimension-independent for diagonalizable
-    operators (general non-normal multi-step spectral convergence is NOT proved here).
+  in `(3b)`, and exact **one-step** scalar contraction / trapping / escape-sharpness laws in `(3c)`:
+  - Neither `(3b)` nor `(3c)` proves a multi-step iterative convergence theorem (for matrices or
+    scalars), nor controls `frobSq (A_k⁻¹ * A_k⁻¹)` across iterates. In `(3b)`, `frobSq (4 • E - 3 • 1)`
+    evaluates to `9 * D` at `E = 0`, so the Frobenius product bound gives a contraction only when
+    `constant * defect < 1` (a conservatism of the Frobenius submultiplicativity bound; informally,
+    for diagonalizable operators with real spectrum, the scalar eigenvalue analysis in `(3c)` does
+    not depend on `D`, though diagonalizable or non-normal multi-step spectral convergence is NOT
+    proved in Lean).
   - `(3c)` explicitly documents that while `|scalarNewtonIdemp x| ≤ 4 * |x|^2` holds on all of
     `|x| < 1 / 2`, strict one-step contraction `|scalarNewtonIdemp x| < |x|` fails on the full
-    two-sided `1 / 2`-ball (witnessed by `x = -2/5`, where `scalarNewtonIdemp (-2/5) = 76/125 > 1/2`
-    escapes into the basin of `1`, and symmetrically `x = 7/5` maps to `49/125 < 1/2`). Strict
+    two-sided `1 / 2`-ball (witnessed by `x = -2/5`, where `1/2 < scalarNewtonIdemp (-2/5)` and
+    `|-2/5| < |scalarNewtonIdemp (-2/5)|`, and symmetrically `x = 7/5`, where
+    `scalarNewtonIdemp (7/5) < 1/2` and `|(7/5) - 1| < |scalarNewtonIdemp (7/5) - 1|`). Strict
     one-step contraction holds on `|x| ≤ 1 / 4` and `(0, 1 / 2)` (symmetrically `|x - 1| ≤ 1 / 4`
-    and `(1 / 2, 1)`), and exact basin entry into `[0, 1/2)` / `(1/2, 1]` holds on
-    `((1 - √3) / 2, 1 / 2)` / `(1 / 2, (1 + √3) / 2)`.
+    and `(1 / 2, 1)`), and exact one-step trapping into `[0, 1/2)` / `(1/2, 1]` holds on
+    `((1 - √3) / 2, 1 / 2)` / `(1 / 2, (1 + √3) / 2)` (sharpness of the `1/4` radius or maximality
+    of the trapping intervals is NOT claimed or proved).
   - Numerical floating-point stability, iterative stopping rules, and empirical Exp 27D snapping
     benchmarks are NOT proved here.
 - All 3 headline theorems are finite-dimensional matrix/real-algebra mathematics (`root := .mathematics`).
@@ -628,7 +639,7 @@ Attenuation Inversion:
    Whenever `U_L * (Z * Lᵀ) = G`, `(Rᵀ * Θᵀ) * V_R = G_inv`, and `G * G_inv = 1`, proves
    `G_inv * G = 1`, `U_L * factorizedHankelBg Z L R Θ * V_R = 1`, and
    `U_L * factorizedHankelOp Z L R A Θ * V_R = G * Aᵀ * G_inv` (exact `GL(D)` similarity of `Aᵀ`,
-   invariant to arbitrary `L, R`). Proves `flipAtten p = 1 - 2 * p ≠ 0` for `p ≠ 1 / 2`, scaling
+   absorbing invertible background-mixing factors `L, R` into the `GL(D)` gauge `(G, G_inv)`). Proves `flipAtten p = 1 - 2 * p ≠ 0` for `p ≠ 1 / 2`, scaling
    `Z` and `Θ` by `flipAtten p` scales both Hankel matrices by `(flipAtten p)^2` and cancels
    identically under `((flipAtten p)^2)⁻¹ • ...`, recovering exact `G * Aᵀ * G_inv`, alongside the
    exact agreement identities `sameProbeAgree p = 1 - 2 * p + 2 * p^2`,
@@ -701,7 +712,7 @@ theorem centered_affine_hankel_cancellation_and_discrete_noise_recovery :
      matComm copy01_5 reset0_5 ≠ 0) :=
   ⟨thm1_a_hom_affine_monoid, thm1_b_hankel_cancellation_and_noise, thm1_c_concrete_d5_witness⟩
 
-/-! ## Part 2: `GL(D)` Similarity Invariance & Non-Orthogonal Hankel Gauge Obstruction -/
+/-! ## Part 2: `GL(D)` Similarity Invariance of Algebraic Defect Zero Loci & Non-Orthogonal Shear Gauge Obstruction -/
 
 private lemma thm2_a_gl_similarity_invariance :
     ∀ {D : ℕ} (G G_inv A B : Matrix (Fin D) (Fin D) ℝ),
@@ -824,8 +835,8 @@ private lemma thm2_b_nonorthogonal_obstruction :
     by rw [hconj_sw_orth]; norm_num, hconj_sw_inv, hconj_p_idemp⟩
 
 /-- **THEOREM 2 (`root := .mathematics`):**
-`GL(D)` Similarity Invariance of Algebraic Defect Zero Loci & Non-Orthogonal Hankel Gauge Obstruction:
-1. **(2a) Exact `GL(D)` Similarity Invariance:** For any `D : ℕ`, any `G, G_inv, A, B : Mat_D(ℝ)`
+`GL(D)` Similarity Invariance of Involution, Idempotent, and Commutator Defect Zero Loci & Non-Orthogonal Shear Gauge Obstruction:
+1. **(2a) Exact `GL(D)` Similarity Invariance of Defect Zero Loci & Determinant:** For any `D : ℕ`, any `G, G_inv, A, B : Mat_D(ℝ)`
    with `G * G_inv = 1` (automatically implying `G_inv * G = 1`), and any non-empty family
    `F : Fin (M + 1) → Mat_D(ℝ)`:
    - `(G * A * G_inv) * (G * A * G_inv) - 1 = G * (A * A - 1) * G_inv` and
@@ -835,7 +846,7 @@ private lemma thm2_b_nonorthogonal_obstruction :
    - `matComm (G * A * G_inv) (G * B * G_inv) = G * matComm A B * G_inv` and
      `maxPairCommCurv (fun k => G * F k * G_inv) a = 0 ↔ maxPairCommCurv F a = 0`;
    - `(G * A * G_inv).det = A.det`.
-2. **(2b) Concrete `D = 2` Non-Orthogonal Hankel Gauge Obstruction:**
+2. **(2b) Concrete `D = 2` Non-Orthogonal Shear Gauge Obstruction:**
    With `shearGauge2 = ![![1, 1], ![0, 1]]` (`shearGauge2Inv = ![![1, -1], ![0, 1]]`),
    `swap2 = ![![0, 1], ![1, 0]]`, and `proj2 = ![![1, 0], ![0, 0]]`, proves `shearGauge2` is
    invertible and non-orthogonal (`orthDefect = 3 ≠ 0`), `orthDefect swap2 = 0`, yet
@@ -843,7 +854,7 @@ private lemma thm2_b_nonorthogonal_obstruction :
    whereas `involutionDefect (shearGauge2 * swap2 * shearGauge2Inv) = 0` and
    `idempDefect (shearGauge2 * proj2 * shearGauge2Inv) = 0`. -/
 theorem gl_similarity_invariance_of_algebraic_defects_and_nonorthogonal_obstruction :
-    -- (2a) Exact GL(D) similarity invariance
+    -- (2a) Exact GL(D) similarity invariance of defect zero loci & determinant
     (∀ {D : ℕ} (G G_inv A B : Matrix (Fin D) (Fin D) ℝ),
       G * G_inv = 1 →
       G_inv * G = 1 ∧
@@ -1231,7 +1242,7 @@ def node_centered_affine_hankel_cancellation_and_discrete_noise_recovery : NodeM
   { decl := ``centered_affine_hankel_cancellation_and_discrete_noise_recovery,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "CENTERED AFFINE HANKEL REALIZATION & DISCRETE BIT-FLIP NOISE CANCELLATION: proves homogeneous affine operator monoid laws homAffine 1 0 = 1, homAffine M₂ c₂ * homAffine M₁ c₁ = homAffine (M₂ * M₁) (c₂ + M₂ *ᵥ c₁), and (homAffine M c) *ᵥ (homVec z) = homVec (M *ᵥ z + c); proves exact factorized Hankel similarity recovery U_L * H_bg * V_R = 1 and U_L * H_w * V_R = G * Aᵀ * G_inv (invariant to background mixing L, R whenever U_L (Z Lᵀ) = G, (Rᵀ Θᵀ) V_R = G_inv, G G_inv = 1, implying G_inv G = 1); proves symmetric bit-flip scaling flipAtten p = 1 - 2p scales H_bg and H_w by (1 - 2p)² and cancels identically for p ≠ 1/2 under ((1 - 2p)²)⁻¹ • ..., with exact algebraic agreement inversion (1 - √(2 sameProbeAgree p - 1)) / 2 = p for all p ≤ 1/2; constructs concrete D = 5 homogeneous 3-register + commuting decoy witness (sw01_5, sw12_5, sw02_5, copy01_5, reset0_5 = homAffine resetLin4 resetShift4, decoyFlip_5) verifying involutions, singular idempotents, non-normal copy01_5, frobSq (decoyFlip_5 - 1) = 4, exact decoy commutativity with all 5 active operators, and 4 non-zero active commutators",
+    title := "CENTERED AFFINE HANKEL REALIZATION & DISCRETE BIT-FLIP NOISE CANCELLATION: proves homogeneous affine operator monoid laws homAffine 1 0 = 1, homAffine M₂ c₂ * homAffine M₁ c₁ = homAffine (M₂ * M₁) (c₂ + M₂ *ᵥ c₁), and (homAffine M c) *ᵥ (homVec z) = homVec (M *ᵥ z + c); proves exact factorized Hankel similarity recovery U_L * H_bg * V_R = 1 and U_L * H_w * V_R = G * Aᵀ * G_inv (absorbing invertible background mixing L, R into the GL(D) gauge (G, G_inv) whenever U_L (Z Lᵀ) = G, (Rᵀ Θᵀ) V_R = G_inv, G G_inv = 1, implying G_inv G = 1); proves symmetric bit-flip scaling flipAtten p = 1 - 2p scales H_bg and H_w by (1 - 2p)² and cancels identically for p ≠ 1/2 under ((1 - 2p)²)⁻¹ • ..., with exact algebraic agreement inversion (1 - √(2 sameProbeAgree p - 1)) / 2 = p for all p ≤ 1/2; constructs concrete D = 5 homogeneous 3-register + commuting decoy witness (sw01_5, sw12_5, sw02_5, copy01_5, reset0_5 = homAffine resetLin4 resetShift4, decoyFlip_5) verifying involutions, singular idempotents, non-normal copy01_5, frobSq (decoyFlip_5 - 1) = 4, exact decoy commutativity with all 5 active operators, and 4 non-zero active commutators",
     paper := "Foundation/Rung0_Substrate/RawTokenHankelRealizationAndNewtonSnapping.lean (Module 29, Part 1)" }
 
 def node_gl_similarity_invariance_of_algebraic_defects_and_nonorthogonal_obstruction : NodeMeta :=
@@ -1245,7 +1256,7 @@ def node_gl_equivariant_newton_algebraic_snapping_quadratic_contraction : NodeMe
   { decl := ``gl_equivariant_newton_algebraic_snapping_quadratic_contraction,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "GL(D)-EQUIVARIANT NEWTON ALGEBRAIC SNAPPING & QUADRATIC CONTRACTION: defines newtonInvStep A A_inv = (1/2) • (A + A_inv) and inverse-free newtonIdempStep A = 3 A² - 2 A³; proves exact GL(D) similarity equivariance and exact fixed-point preservation (A² = 1 ∧ A A_inv = 1 → A_inv = A ∧ newtonInvStep A A_inv = A; A² = A → newtonIdempStep A = A); proves exact arbitrary-dimension matrix quadratic residual identities (newtonInvStep A A_inv)² - 1 = (1/4) • (A_inv² * E²) and (newtonIdempStep A)² - newtonIdempStep A = (4 E - 3 I) * E² (no invertibility required) with Frobenius-squared quadratic defect bounds ≤ (1/16) ‖A_inv²‖_F² (involutionDefect A)² and ≤ ‖4 E - 3 I‖_F² (idempDefect A)²; proves exact scalar involution residual identity, scalar idempotent factorizations and symmetry around 1/2, quadratic envelopes ≤ 4 |x|² and ≤ 4 |x - 1|² on |x| < 1/2 and |x - 1| < 1/2, strict one-step contraction on |x| ≤ 1/4, (0, 1/2), |x - 1| ≤ 1/4, (1/2, 1), exact one-step basin trapping on ((1 - √3)/2, 1/2) and (1/2, (1 + √3)/2), and sharp escape witnesses at x = -2/5 and x = 7/5",
+    title := "GL(D)-EQUIVARIANT NEWTON ALGEBRAIC SNAPPING & ONE-STEP QUADRATIC RESIDUAL BOUNDS: defines newtonInvStep A A_inv = (1/2) • (A + A_inv) and inverse-free newtonIdempStep A = 3 A² - 2 A³; proves exact GL(D) similarity equivariance and exact fixed-point preservation (A² = 1 ∧ A A_inv = 1 → A_inv = A ∧ newtonInvStep A A_inv = A; A² = A → newtonIdempStep A = A); proves exact arbitrary-dimension matrix quadratic residual identities (newtonInvStep A A_inv)² - 1 = (1/4) • (A_inv² * E²) (when A * A_inv = 1) and (newtonIdempStep A)² - newtonIdempStep A = (4 E - 3 I) * E² (no invertibility required) with one-step Frobenius-squared quadratic defect bounds ≤ (1/16) ‖A_inv²‖_F² (involutionDefect A)² and ≤ ‖4 E - 3 I‖_F² (idempDefect A)²; proves exact scalar involution residual identity, scalar idempotent factorizations and symmetry around 1/2, quadratic envelopes ≤ 4 |x|² and ≤ 4 |x - 1|² on |x| < 1/2 and |x - 1| < 1/2, strict one-step contraction on |x| ≤ 1/4, (0, 1/2), |x - 1| ≤ 1/4, (1/2, 1), exact one-step trapping on ((1 - √3)/2, 1/2) and (1/2, (1 + √3)/2), and 1/2-ball escape witnesses at x = -2/5 and x = 7/5",
     paper := "Foundation/Rung0_Substrate/RawTokenHankelRealizationAndNewtonSnapping.lean (Module 29, Part 3)" }
 
 end RegisteredNodes
