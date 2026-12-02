@@ -225,9 +225,10 @@ SCOPE (honest; do not round up):
     tightRareStarved = 0`, exact lower-floor invariance
     `(∀ t, hMin ≤ bg t) → ∀ t, min h0 hMin ≤ traj t` for both hard-capped `dampedSafeBgHbarTraj`
     and `smoothDampedBgHbarTraj`, AND kernel-verified global `C¹` differentiability of
-    `bg ↦ smoothDampedBgHbarStep hBar alpha bg hCap` (piecewise `C^∞` with continuous derivative
-    `smoothDampedBgHbarDeriv`, matching value `alpha` at `bg = hBar`, and second-derivative jump
-    `-2*alpha/(hCap - hBar)` at `bg = hBar`), assuming a valid stored-hub floor `hFloor` and
+    `bg ↦ smoothDampedBgHbarStep hBar alpha bg hCap` for every `hBar < hCap` (`HasDerivAt`
+    everywhere with continuous derivative `smoothDampedBgHbarDeriv`, value `alpha` at `bg = hBar`;
+    piecewise `C^∞` with second-derivative jump `-2*alpha/(hCap - hBar)` at `bg = hBar` holds by
+    construction and is not kernel-checked), assuming a valid stored-hub floor `hFloor` and
     bounded-below background streams `bg t ≥ hMin` for novelty preservation (online estimation of
     `hFloor` from noisy memory keys is outside Part (b)).
   - Part (c) proves exact `g1_eff` invariance for squared-activation mean balancing and directly
@@ -237,8 +238,8 @@ SCOPE (honest; do not round up):
     drives produce identical `S³` `loheRHS` trajectories (proved explicitly in Part (c6)). Thus
     Part (c) certifies `Δg1_eff = 0`, gap-monotone `loheRHS` settling, and that `d434 D6.1`'s
     `g1_eff`-drift confound provably cannot enter relative `loheRHS` competition; any dynamical
-    benefit of mean-balancing lives in absolute-drive (Stuart–Landau amplitude) dynamics, outside
-    Part (c).
+    benefit of mean-balancing can only live in absolute-drive (Stuart–Landau amplitude) dynamics,
+    which Part (c) does not model.
 -/
 import Mathlib
 import Foundation.Meta
@@ -2229,9 +2230,10 @@ noncomputable def smoothDampedBgHbarStep (hBar alpha bg hCap : ℝ) : ℝ :=
   hBar + alpha * (hCap - hBar) * max 0 (bg - hBar) / ((hCap - hBar) + max 0 (bg - hBar))
     - alpha * max 0 (hBar - bg)
 
-/-- Exact globally continuous first derivative of `bg ↦ smoothDampedBgHbarStep hBar alpha bg hCap`:
-equals `alpha` for all `bg ≤ hBar` and `alpha * (hCap - hBar)^2 / ((hCap - hBar) + (bg - hBar))^2`
-for all `bg > hBar`, matching at `bg = hBar` with value `alpha`. -/
+/-- Exact globally continuous first derivative of `bg ↦ smoothDampedBgHbarStep hBar alpha bg hCap`
+(for `hBar < hCap`): equals `alpha` for all `bg ≤ hBar` and
+`alpha * (hCap - hBar)^2 / ((hCap - hBar) + (bg - hBar))^2` for all `bg > hBar`, matching at
+`bg = hBar` with value `alpha`. -/
 noncomputable def smoothDampedBgHbarDeriv (hBar alpha bg hCap : ℝ) : ℝ :=
   alpha * (hCap - hBar) ^ 2 / ((hCap - hBar) + max 0 (bg - hBar)) ^ 2
 
@@ -3754,7 +3756,7 @@ def node_majority_filter_inversion_and_bijective_equivariance_blind_spot : NodeM
 def node_homeostatic_cascade_tail_vs_damped_hbar_stability : NodeMeta :=
   { decl := ``homeostatic_cascade_tail_vs_damped_hbar_stability,
     rung := 0, kind := .proven, root := .rooted,
-    title := "HOMEOSTATIC H_BAR CASCADE TAIL VS. STORED-FLOOR-DAMPED STABILITY, MEAN-BALANCED G1_EFF INVARIANCE & COMMON-MODE-BLIND LOHERHS SETTLING (LOHERHS & MOTHERPRIMITIVE ROOTING) - proves: (a) under upper-capped UnconditionalBgHbar with persistent background stream bg >= bg_lo > h_hub (hMax > h_hub, 0 < alpha <= 1), hBar strictly exceeds h_hub, drives hubPhase1Margin < 0, and triggers hubDupRecruitStep = 1 permanently for all t >= explicit closed-form cascadeExceedStep, while tight-capacity M = nHub + nRare banks with kDup duplicate hub recruits leave nRare - kDup free slots, starve min(nRare, kDup) rares with combinatorial pigeonhole non-injectivity, and reproduce seed 43428 (64 = 16 + 48, kDup = 7 -> 23 hub slots -> 41 free -> 7 starved vs 0 at kDup = 0); (b) both hard-capped dampedSafeBgHbarTraj (cap = min(hMax, hFloor - deltaSafe)) and kernel-verified globally C^1-smooth (HasDerivAt with Continuous smoothDampedBgHbarDeriv matching alpha at bg = hBar) headroom-damped smoothDampedBgHbarTraj preserve unconditional upper safety and unconditional lower-floor invariance min(h0, hMin) <= traj t for any hMin-lower-bounded stream, keep every stored hub h_hub >= hFloor at strictly positive Phase-1 margin >= deltaSafe > 0 (strictly > deltaSafe > 0 smoothly) formally coupled to hubDupRecruitStep = 0, hubReRecruitCount = 0, totalHubDupRecruits = 0, and tightRareStarved(..., totalHubDupRecruits) = 0, while preserving monotone novel-cue ascent and Tendsto convergence to any novel drive bg_novel < cap; and (c) mean-balanced background energy E_bg = E_tot - h1^2 - h2^2 (realized by nonnegative (2 + n_bg)-register vector) holds g1_eff identically invariant (Delta g1_eff = 0 vs uncompensated -(beta/M)(h2'^2 - h2^2) != 0), while on the exact global S^3 subset H two-oscillator competition ODE HasDerivAt (twoOscCompQuat p0 h1 h2) (loheRHS ... (-diagDriveQuat ...)) tau for arbitrary real h2 < h1 (including negative lateral-inhibition drives balancedG2Eff <= 0), common-mode shifts cancel identically in loheRHS, separation velocity scales linearly with pure rival gap Delta = h1 - h2 > 0, MotherPrimitive twoOscMotherEnergy dissipates at -Delta^2 p1 p2 = -||loheRHS||^2 < 0, and for all 0 <= h2' < h2 < h1 (including h2' = 0 zero-rival control) linear, mean-balanced quadratic (g1_bal, g2_bal), and uncompensated quadratic (uncompG1Eff, uncompG2Eff) drives achieve exact 1 - eps settling with strictly faster twoOscSettleTime under easier rivals and identical S^3 loheRHS trajectories between balanced and uncompensated drives (proving d434 D6.1's g1_eff-drift confound cannot affect relative S^3 loheRHS competition)",
+    title := "HOMEOSTATIC H_BAR CASCADE TAIL VS. STORED-FLOOR-DAMPED STABILITY, MEAN-BALANCED G1_EFF INVARIANCE & COMMON-MODE-BLIND LOHERHS SETTLING (LOHERHS & MOTHERPRIMITIVE ROOTING) - proves: (a) under upper-capped UnconditionalBgHbar with persistent background stream bg >= bg_lo > h_hub (hMax > h_hub, 0 < alpha <= 1), hBar strictly exceeds h_hub, drives hubPhase1Margin < 0, and triggers hubDupRecruitStep = 1 permanently for all t >= explicit closed-form cascadeExceedStep, while tight-capacity M = nHub + nRare banks with kDup duplicate hub recruits leave nRare - kDup free slots, starve min(nRare, kDup) rares with combinatorial pigeonhole non-injectivity, and reproduce seed 43428 (64 = 16 + 48, kDup = 7 -> 23 hub slots -> 41 free -> 7 starved vs 0 at kDup = 0); (b) both hard-capped dampedSafeBgHbarTraj (cap = min(hMax, hFloor - deltaSafe)) and headroom-damped smoothDampedBgHbarTraj, whose update map is kernel-verified globally C^1 in bg for every hBar < cap (HasDerivAt with Continuous smoothDampedBgHbarDeriv matching alpha at bg = hBar), preserve unconditional upper safety and unconditional lower-floor invariance min(h0, hMin) <= traj t for any hMin-lower-bounded stream, keep every stored hub h_hub >= hFloor at strictly positive Phase-1 margin >= deltaSafe > 0 (strictly > deltaSafe > 0 smoothly) formally coupled to hubDupRecruitStep = 0, hubReRecruitCount = 0, totalHubDupRecruits = 0, and tightRareStarved(..., totalHubDupRecruits) = 0, while preserving monotone novel-cue ascent and Tendsto convergence to any novel drive bg_novel < cap; and (c) mean-balanced background energy E_bg = E_tot - h1^2 - h2^2 (realized by nonnegative (2 + n_bg)-register vector) holds g1_eff identically invariant (Delta g1_eff = 0 vs uncompensated -(beta/M)(h2'^2 - h2^2) != 0), while on the exact global S^3 subset H two-oscillator competition ODE HasDerivAt (twoOscCompQuat p0 h1 h2) (loheRHS ... (-diagDriveQuat ...)) tau for arbitrary real h2 < h1 (including negative lateral-inhibition drives balancedG2Eff <= 0), common-mode shifts cancel identically in loheRHS, separation velocity scales linearly with pure rival gap Delta = h1 - h2 > 0, MotherPrimitive twoOscMotherEnergy dissipates at -Delta^2 p1 p2 = -||loheRHS||^2 < 0, and for all 0 <= h2' < h2 < h1 (including h2' = 0 zero-rival control) linear, mean-balanced quadratic (g1_bal, g2_bal), and uncompensated quadratic (uncompG1Eff, uncompG2Eff) drives achieve exact 1 - eps settling with strictly faster twoOscSettleTime under easier rivals and identical S^3 loheRHS trajectories between balanced and uncompensated drives (proving d434 D6.1's g1_eff-drift confound cannot affect relative S^3 loheRHS competition)",
     paper := "EquivarianceBlindSpotAndHomeostaticTailStability.lean; BridgeLohe.lean; MotherPrimitive.lean; TimeAsDepthAndAdaptiveSettling.lean; d434 Stage S3 M2 Gate #30 & m2 D6.1" }
 
 end Foundation.Rung0.EquivarianceBlindSpotAndHomeostaticTailStability
