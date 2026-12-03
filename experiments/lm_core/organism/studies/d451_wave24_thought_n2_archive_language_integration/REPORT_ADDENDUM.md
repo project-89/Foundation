@@ -1,0 +1,22 @@
+# Stage S11-v2 (`d451_wave24_thought_n2_archive_language_integration`) — Immutable Negative-Custody Addendum (`0/4` Confirmatory Credit)
+
+> **AUTHORITATIVE SUPERSEDING RECORD:** Following independent Dual-Family live-probing adversarial audits by **Claude Opus 5.5 (`[1m] xhigh`, R1: `REJECT`, `2B / 5M / 7m`)** and **Cold-Start Live-Probing Neon (`xhigh`, R1: `MAJOR_REVISIONS`, `1B / 3M / 4m`)** — both archived verbatim in [`reviews/d451_opus55_r1_verbatim.md`](reviews/d451_opus55_r1_verbatim.md) and [`reviews/d451_neon_r1_verbatim.md`](reviews/d451_neon_r1_verbatim.md) — **Stage S11-v2 (`d451`) is permanently sealed as `REJECTED / DIAGNOSTIC-ONLY (0/4 Confirmatory Credit — Immutable Negative Custody)`**.
+>
+> **STRICT CUSTODY INVARIANT:** Zero locked files, scripts, pre-registration locks, or fresh JSON receipts were modified (`run_d451.py --verify-lock` remains `19/19` `True`, `lock_sha256 = 0784cae66e2a52acda65ec4eb54b610f20a0ea2d0c787039a4d757fb304ee869`). The study's own sealed `OVERALL FAIL` (`5/6` empirical gates) stands permanently as recorded.
+
+---
+
+## 1. Clean Custody & Verified Diagnostic Survivors (Non-Confirmatory)
+Both independent referees verified live:
+- Spotless two-commit custody (`987808890` pre-fresh lock -> `478bb6d45` strictly 4 fresh files), `19/19` lock intact, 3-way bit-exact fresh seed `45130` (`8157b0dd...b535` under `-I -B` and `-I -B -O`), exact `2^20` DP Wilcoxon + Holm + BH-FDR, and `0` banned AST ops / `0` arm branches in `d451_body.py`.
+- Genuine diagnostic mechanisms that survived hostile probing: (i) learned non-commuting `D_4 subset SO(32)` rollout detects intermediate hazards on same-endpoint words (`0.9198`, `AD/CB` empirical separation `0.941 vs 0.717`, Abelian `tau`-sweep `<= 0.6687`); (ii) continuous `StrictMinPotential` relaxation genuinely rescues `S2` (`+0.42`, escapes `11 vs 73`); (iii) offline `C3` transitive composition beats causal awake learners (`+0.214`, `18,432 B` `W` parity); (iv) SPD sense disambiguation (`0.894 vs 0.637`), `Z_2` quaternion polarity (`0.939 vs 0.499`), and live consumption of `W_sleep` in `W24-4`.
+
+## 2. Decisive Blockers & Majors Warranting `0/4` Credit Rejection
+1. **Binding Sealed Gate-6 `FAIL` (`Opus M5` / `Neon B1`):** `S3` (`Sleep_AC - max_awake_AC`) is structurally nested inside `P3` (`(AB+BC+AC)/3`), yielding `r(P3, S3) = +0.8270 >= 0.80` (`overall_pass = False`, `5/6` empirical gates).
+2. **`W24-4` (`LANGUAGE`) Causally Inert PoE/DFA & Compute-Cap / Handicapped Comparator (`Opus B1` / `Neon M1, M3`):** One-hot grounding masks collapsed `per_token_poe_step_probs` to deterministic slot-filling — replacing base-LM logits with random `N(0, 25)` noise OR removing the 4-phase DFA produced **bit-identical outputs on `20/20` fresh seeds** (`Opus B1`). Meanwhile `SentenceThresholdGate` was boundary-truncated at `64x` (`512x` reaches `0.8820`, `1,024x` reaches `0.889` tying `18/20` seeds), and `Ablate_UnconstrainedNo4Phase_Only` was handicapped by a hardcoded `1.00:1.65:1.15` ratio (un-handicapped 3/4-param position-blind bias reaches `0.7945–0.8055`, breaking Gate 4).
+3. **`W24-3` (`ARCHIVE`) Not Causally Necessary Without Forgetting/Overwriting (`Opus B2` / `Neon m1`):** Without Day-1.5 overwriting/forgetting of `W_1`, `FoldCoreArchive` acted as a pass-through copy (`gauge_fold_op=None`) and archive-free **`W + 1.15 * W @ W`** (`0.8979`, `A->C = 0.881`; drives `W24-4` to `0.8914 > 0.8906`) and archive-free backward-recall sleep (`0.8903`, `A->C = 0.905`) recovered `93–97%` of the sleep gain without any archive.
+4. **`W24-2` (`N2`) Exact Discrete-Table Tie & Linearly Unstable Locked RK4 Timestep (`Opus M3, m1` / `Neon M2, m2`):** Because transitions stayed on the exact `{0, pi}^3` lattice (`d4_group_apply(current_basin_index)`), `SymbolicTable16 + StrictMinPotential` tied `Main` (`0.0000`, `1/18/1`). Independently, both referees proved locked `w2_relax_dt = 0.95` exceeds the RK4 linear stability bound `0.7958` (`|R(-3.325)| = 2.169 > 1`), creating an artifactual interior peak from RK4 blowup at `dt = 1.50`.
+5. **`W24-1` (`THOUGHT`) Fixed-Period Pacemaker Equivalence (`Opus M1, M2` / `Neon m3`):** On fixed 9-tick episodes at `dt = period/9`, `PacemakerOscillator` is bit-identical on `20/20` seeds to a bare `n % 9 == 0` counter, and `StatelessEndpoint` / E-F commutator templates are algebraic caps rather than empirical nulls.
+
+## 3. Direct Replacement
+All four root causes are addressed directly on fresh disjoint seeds (`45201..45205` dev, `45211..45230` fresh) in **Stage S11-v3 (`d452`)**.
