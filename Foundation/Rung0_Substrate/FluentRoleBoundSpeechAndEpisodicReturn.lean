@@ -112,20 +112,23 @@ onto `Foundation.Rung0.loheRHS`; zero `sorry`, zero custom axioms, zero existent
 2. **Syntax-Confidence-Gated Mixture, Fixed-`α` Necessity, Additive Gibbs Tilt Analysis, &
    Distributional Class Support-Intersection Escape
    (`confidence_gated_poe_fluency_and_class_support_escape`,
-   `.rooted` via `Foundation.Rung0.loheRHS`, `twoOscMotherEnergy`, `geomContextEnergy`):**
-   - **(a) Global Additive Gibbs Tilt, Universal Fixed-`α` Impossibility (`↔`), & Computed-Margin Gate:**
+   `.rooted` via `Foundation.Rung0.loheRHS`, `twoOscMotherEnergy`, and `geomContextEnergy` via `geomContextProb`):**
+   - **(a) Global Additive Gibbs Tilt, Universal Pairwise Fixed-`α` Impossibility (`↔`), & Computed-Margin Gate:**
      1. *Global additive Gibbs tilt:* Whenever `gibbsFlipBeta_closed ≤ gibbsFlipBeta_open`, every `β`
         that flips the open slot also flips the closed slot. On the concrete witness
-        (`closedSlotSyn3 = ![3/4, 1/8, 1/8]`, `openSlotSyn3 = ![1/2, 1/4, 1/4]`), this requires
-        alignment ratio `Δu_c / Δu_o ≥ log 6 / log 2 ≈ 2.585` (`10×` via `closedSlotAlign3`, giving
-        `log 6 / 10 < log 2`). Explicitly proves the **equal-alignment converse**: when
-        `Δu_c = Δu_o = 1` (`openSlotAlign3` on both slots), `gibbsFlipBeta_closed = log 6 > log 2`
-        and `β = 1` cleanly preserves closed-slot `0` while injecting open-slot `1`.
-     2. *Universal fixed-`α` necessity (`↔`):* Under exact gaps `p_c w_syn - p_c w_bad = δ_c > 0`,
+        (`closedSlotSyn3 = ![3/4, 1/8, 1/8]`, `openSlotSyn3 = ![1/2, 1/4, 1/4]`), arithmetically this
+        requires alignment ratio `Δu_c / Δu_o ≥ log 6 / log 2 ≈ 2.585` (Lean witnesses ratio `10` via
+        `closedSlotAlign3`, giving `log 6 / 10 < log 2`, and ratio `1` via `openSlotAlign3`).
+        Explicitly proves the **equal-alignment converse**: when `Δu_c = Δu_o = 1` (`openSlotAlign3`
+        on both slots), `gibbsFlipBeta_closed = log 6 > log 2` and `β = 1` cleanly preserves
+        closed-slot `0` while injecting open-slot `1`.
+     2. *Universal pairwise fixed-`α` necessity (`↔`):* Under exact gaps `p_c w_syn - p_c w_bad = δ_c > 0`,
         `p_o w_oth - p_o w_mind = δ_o ≥ 0`, `p_mind_o w_mind - p_mind_o w_oth = Δ_mind > 0`, no
-        single un-gated `α ∈ [0, 1]` simultaneously preserves closed-slot Top-1 against point-mass
-        `p_adv` and selects `w_mind` on the open slot **iff** `δ_c * Δ_mind ≤ δ_o` (equivalently
-        `δ_c / (δ_c + 1) ≤ δ_o / (δ_o + Δ_mind)`), with strict flip whenever `δ_c * Δ_mind < δ_o`.
+        single un-gated `α ∈ [0, 1]` simultaneously preserves the closed-slot pairwise ordering
+        (`w_syn` beats `w_bad` under point-mass `p_adv`) and selects `w_mind` over `w_oth` on the
+        open slot **iff** `δ_c * Δ_mind ≤ δ_o` (equivalently `δ_c / (δ_c + 1) ≤ δ_o / (δ_o + Δ_mind)`),
+        with strict flip whenever `δ_c * Δ_mind < δ_o` (impossibility carries over directly to Top-1,
+        while the converse is pairwise).
      3. *Computed `syntaxMargin` gate & concrete witness:* Defines `syntaxMargin p w_top` directly
         from `p` and proves `syntaxConfGate δ_thresh α_c α_o (syntaxMargin p w_top)` routes closed
         and open slots automatically, preserving closed-slot Top-1 uniformly over ALL
@@ -173,22 +176,25 @@ onto `Foundation.Rung0.loheRHS`; zero `sorry`, zero custom axioms, zero existent
      whenever `0 < W ≤ distractors.length` and `∀ x ∈ distractors, x ≠ w*`.
    - **(c) Distractor-Writing Orthogonal Episodic Store (`episodicOrthoStore`), Direct `loheRHS`
      Couplings, & Non-Degenerate Witness:**
-     1. `episodicOrthoStore γ u_A d` genuinely writes every distractor `d t` into the orthogonal
-        complement `u_A^⊥` (`orthoProjCompl u_A (s_epi L) = docEmaState γ 0 (P_⊥ ∘ d) L`,
-        `s_epi 1 = u_A + (1 - γ) • orthoProjCompl u_A (d 0)`), while preserving `⟨s_epi L, u_A⟩ = 1`
-        and `epiRecall u_A (s_epi L) = u_A` for all `L : ℕ` (linked to Wave 17's `commitBlockOp` /
-        `iterBlockOp` / `outerProbeEnergy`). Under maximal non-degenerate alignment (`∀ v, ⟨u_A, u v⟩ ≤ ⟨u_A, u w*⟩`
-        and `∃ v₀, ⟨u_A, u v₀⟩ < ⟨u_A, u w*⟩`), proves `Δ_mind > 0`, `L = 0` identity with EMA,
-        all-`L` dominance over zero-count cache by `Δ_mind + |log (1 - lam)|`, and strict dominance
-        over `docEmaState` for all `L ≥ emaCollapseHorizon γ (β * Δ_align) Δ_mind`.
+     1. `episodicOrthoStore γ u_A d` writes every distractor `d t` into the orthogonal complement
+        `u_A^⊥` (`orthoProjCompl u_A (s_epi L) = docEmaState γ 0 (P_⊥ ∘ d) L`,
+        `s_epi 1 = u_A + (1 - γ) • orthoProjCompl u_A (d 0)`). In `episodicOrthoStore`, the `u_A`
+        coordinate is held at `1` by definition and `epiRecall` reads only `⟨s, u_A⟩`, so lag
+        invariance holds for every `d` (a design property of an exact `u_A`-aware projector rather
+        than dynamic retention under unprojected noise); the Wave 17 `commitBlockOp` / `iterBlockOp`
+        / `outerProbeEnergy` conjuncts are stated alongside it. Under maximal non-degenerate
+        alignment (`∀ v, ⟨u_A, u v⟩ ≤ ⟨u_A, u w*⟩` and `∃ v₀, ⟨u_A, u v₀⟩ < ⟨u_A, u w*⟩`), proves
+        `Δ_mind > 0`, `L = 0` identity with EMA, all-`L` dominance over zero-count cache by
+        `Δ_mind + |log (1 - lam)|`, and strict dominance over `docEmaState` for all
+        `L ≥ emaCollapseHorizon γ (β * Δ_align) Δ_mind`.
      2. Direct `D = 4` `S³ ⊂ ℍ` `loheDriveCurve` (`loheRHS` + `quatBondEnergy`): episodic recall
-        drive `vecToQuat (epiRecall ...)` converges to `q_A` (`quatBondEnergy → -1`) for all `L`,
-        whereas `vecToQuat (docEmaState ...)` has `quatBondEnergy = -(γ ^ L) → 0` and normalized
-        `loheRHS` attractor alignment `γ ^ L / ‖D_ema L‖` (`→ 0` under any uniform positive norm
-        floor `c_d ≤ ‖D_ema L‖`).
-     3. Direct `S¹ ⊂ S³ ⊂ ℍ` `twoOscAmpQuat` (`loheRHS` + `twoOscMotherEnergy`): when base favors
-        rival `p_base w* < p_base w_r` while Episode A flips ordering (`p_mind w_r < p_mind w*`)
-        and distractors satisfy `⟨d t, u w*⟩ ≤ ⟨d t, u w_r⟩`, episodic recall locks `loheRHS` onto
+        drive `D_epi = vecToQuat (epiRecall ...) = q_A` (constant in `L`) converges to `q_A`
+        (`quatBondEnergy → -1`) whenever `-1 < ⟪q₀, q_A⟫`, whereas `vecToQuat (docEmaState ...)` has
+        `quatBondEnergy = -(γ ^ L) → 0` and normalized `loheRHS` attractor alignment
+        `γ ^ L / ‖D_ema L‖` (`→ 0` under any uniform positive norm floor `0 < c_d ≤ ‖D_ema L‖`).
+     3. Direct `S¹ ⊂ S³ ⊂ ℍ` `twoOscAmpQuat` (`loheRHS` + `twoOscMotherEnergy`): under base rival
+        preference `p_base w* < p_base w_r`, Episode-A ordering flip `p_mind w_r < p_mind w*`, and
+        distractor condition `∀ t, ⟨d t, u w*⟩ ≤ ⟨d t, u w_r⟩`, episodic recall locks `loheRHS` onto
         `w*` (`re → 1`) for ALL `L`, while both zero-count `cacheMix` and `docEmaState` (for
         `L ≥ L_flip`) collapse `loheRHS` back to rival `w_r` (`imI → 1`).
      4. Non-degenerate concrete rational witness (`V = 2, D = 2`, `p_b = ![1/3, 2/3]`,
@@ -246,26 +252,35 @@ SCOPE (honest; do not round up):
   `tensorBind`); exact zero crosstalk in `(b)` requires exact `isOrthonormal K` (satisfiable for
   `3 ≤ D`, witnessed at `D = 4` by `roleKeys4`). Part `(c)` formalizes deterministic multi-mention
   additive score subtraction where slot-0 subject exemption (`roleSelectivePauli lam_P 0 = 0`) holds
-  by definition, coupled to two-oscillator `S¹ ⊂ S³ ⊂ ℍ` `loheRHS` competition. Part `(d)` proves
-  constant-drive `S³ ⊂ ℍ` `loheRHS` ODEs (general nonzero `D` and unit-norm `clausePhaseDrive`) with
-  bilinear inner-product energy `quatBondEnergy q D = -⟪q, D⟫`; the symmetric `flatBag` contrast in
-  `(d)` is a direct substitution consequence of `flatBag_SRO = flatBag_ORS`.
+  by definition, coupled to two-oscillator `S¹ ⊂ S³ ⊂ ℍ` `loheRHS` competition (as in Theorem 2,
+  equal-amplitude `twoOscAmpQuat 1 1 g1 g2` attractor selection reflects the sign of `g1 - g2`).
+  Part `(d)` proves constant-drive `S³ ⊂ ℍ` `loheRHS` ODEs (general nonzero `D` and unit-norm
+  `clausePhaseDrive`) with bilinear inner-product energy `quatBondEnergy q D = -⟪q, D⟫`; the
+  symmetric `flatBag` contrast in `(d)` is a direct substitution consequence of
+  `flatBag_SRO = flatBag_ORS`.
 - **Theorem 2 scope:** Part `(a)` analyzes static discrete distributions (`IsProbDist`/`IsPosProbDist`),
-  piecewise threshold gate `syntaxConfGate` fed `syntaxMargin p w_top`, and global Gibbs tilts
-  (where the closed-vs-open impossibility witness relies on alignment ratio `Δu_c / Δu_o ≥ log 6 / log 2`,
-  reversing at equal alignment `Δu_c = Δu_o = 1`). Part `(b)` models a static class mixture
-  `classLiftedSyntax`; PoE escape requires `0 < p_mind w_novel` in addition to class support. Part
-  `(c)` feeds `linearMix` probabilities directly as drives into two-candidate `S¹ ⊂ S³ ⊂ ℍ`
-  `twoOscAmpQuat` `loheRHS` dynamics (so attractor selection reflects the sign of `g1 - g2`).
+  piecewise threshold gate `syntaxConfGate` fed `syntaxMargin p w_top` (which evaluates the margin at
+  caller-supplied leader index `w_top`, instantiated at leader `0` in the concrete witness, while
+  `(a2)` and `(c2)` take hypothesized margin bounds `δ_c, δ_o` linked to `syntaxMargin` via the
+  computed-margin routing conjuncts), and global Gibbs tilts (where arithmetically the closed-vs-open
+  impossibility witness relies on alignment ratio `Δu_c / Δu_o ≥ log 6 / log 2`, with Lean witnessing
+  ratios `10` and `1` and reversing at equal alignment `Δu_c = Δu_o = 1`). Part `(b)` models a static
+  class mixture `classLiftedSyntax`; PoE escape requires `0 < p_mind w_novel` in addition to class
+  support. Part `(c)` feeds `linearMix` probabilities directly as drives into two-candidate
+  `S¹ ⊂ S³ ⊂ ℍ` `twoOscAmpQuat` `loheRHS` dynamics (so attractor selection reflects the sign of
+  `g1 - g2`).
 - **Theorem 3 scope:** Part `(a)` proves exponential EMA log-likelihood gain collapse under
   orthogonal distractors `⟨d t, u_A⟩ = 0` and the translation-invariant alignment condition
   `⟨d t, u w*⟩ ≤ ∑ v, p_base v * ⟨d t, u v⟩` (distractors aligned more strongly with `u w*` than
   their `p_base`-average are excluded). Part `(b)` models exact finite-window token-ID unigram
   counting `windowUnigramDist` assuming `w* ∈ targets` and `∀ x ∈ distractors, x ≠ w*`. Part `(c)`
-  models a distractor-writing episodic store `episodicOrthoStore` whose lag-invariant topic recall
-  holds by routing distractor writes through the orthogonal-complement projection `P_⊥(u_A)`
-  (`orthoProjCompl`), paired with Wave 17's `I_outer ⊕ Q_in` block operator; retrieval routing errors
-  or non-orthogonal leakage into `u_A` are outside `(c)`.
+  models a distractor-writing episodic store `episodicOrthoStore`: the `u_A` coordinate is held at `1`
+  by definition and `epiRecall` reads only `⟨s, u_A⟩`, so lag invariance holds for every `d` (a design
+  property of an exact `u_A`-aware projector `P_⊥(u_A)` rather than dynamic retention under unprojected
+  noise); the Wave 17 `I_outer ⊕ Q_in` (`iterBlockOp`) conjuncts are stated alongside it. In `(c2a)`,
+  `D_epi = q_A` is constant in `L`; in `(c2b)`, equal-amplitude `twoOscAmpQuat 1 1 g1 g2` attractor
+  selection reflects the sign of `g1 - g2`. Any store lacking an exact `u_A`-aware projector at write
+  time, retrieval routing errors, or non-orthogonal leakage into `u_A` are outside `(c)`.
 - **Theorem 4 scope:** Parts `(a)–(b)` are deterministic finite-array normalization and `sup'`
   identities on nonnegative arrays (`0 ≤ a`, `0 ≤ b`, `a j ≤ a i_top`). In Part `(c)`, `τ_halt` is
   strictly positive iff `(1 - c_min) * r1 < r2` (when `(1 - c_min) * r1 ≥ r2`, initial contrast at
@@ -1041,7 +1056,7 @@ end SharedHelpers
 
 /-! ============================================================================
     SECTION 1 — THEOREM 1: CLAUSE-PHASED ORTHOGONAL ROLE-BINDING, SUBJECT↔OBJECT
-    SWAP SEPARATION, & ROLE-SELECTIVE ANAPHORIC PAULI CONSERVATION
+    SWAP SEPARATION, & ROLE-SELECTIVE SUBJECT EXEMPTION BY DESIGN
     ============================================================================ -/
 
 section ClauseRoleBindingAndAnaphoricPauli
@@ -1061,11 +1076,11 @@ def clauseBind {D : ℕ} (K : Fin 3 → Fin D → ℝ) (z_S z_R z_O : Fin D → 
     Matrix (Fin D) (Fin D) ℝ :=
   tensorBind K (clauseTriple z_S z_R z_O)
 
-/-- Entity selection score `sem - pauli` combining semantic resonance with Pauli repulsion. -/
+/-- Candidate score `sem - pauli` subtracting an additive scalar penalty from a semantic score. -/
 def anaphoricScore (sem pauli : ℝ) : ℝ :=
   sem - pauli
 
-/-- Uniform cross-sentence Pauli repulsion applying `lam_P` identically across all 3 clause slots. -/
+/-- Uniform additive scalar penalty applying `lam_P` identically across all 3 clause slots. -/
 def uniformPauli (lam_P : ℝ) (_p : Fin 3) : ℝ :=
   lam_P
 
@@ -1817,7 +1832,7 @@ end ClauseRoleBindingAndAnaphoricPauli
 
 /-! ============================================================================
     SECTION 2 — THEOREM 2: SYNTAX-CONFIDENCE-GATED MIND MIXTURE, ADDITIVE GIBBS
-    FLIP PREVENTION, & DISTRIBUTIONAL CLASS SUPPORT-INTERSECTION ESCAPE
+    IMPOSSIBILITY & CONFIDENCE-GATED MIXING, & CLASS SUPPORT-INTERSECTION ESCAPE
     ============================================================================ -/
 
 section ConfidenceGatedPoEAndClassSupportEscape
@@ -2855,7 +2870,7 @@ private lemma thm2_partC_lohe_arbitration :
     simpa [hm_c] using hinst.2.1 p_mind_c hpmc
   · simpa [hm_o] using hinst.2.2
 
-/-- **THEOREM 2 (`root := .rooted`, `Foundation.Rung0.loheRHS` + `MotherPrimitive` `twoOscMotherEnergy` & `geomContextEnergy`):**
+/-- **THEOREM 2 (`root := .rooted`, `Foundation.Rung0.loheRHS` + `MotherPrimitive` `twoOscMotherEnergy` & `geomContextEnergy` via `geomContextProb`):**
 Syntax-Confidence-Gated Mind Mixture, Fixed-`α` Necessity, Additive Gibbs Tilt Analysis, &
 Distributional Class Support-Intersection Escape on `S¹ ⊂ S³ ⊂ ℍ`. -/
 theorem confidence_gated_poe_fluency_and_class_support_escape :
@@ -5206,25 +5221,25 @@ end RunnerUpContrastAndBathInvariance
 def node_clause_role_binding_swap_separation_and_anaphoric_pauli : NodeMeta :=
   { decl := ``clause_role_binding_swap_separation_and_anaphoric_pauli,
     rung := 0, kind := .proven, root := .rooted,
-    title := "CLAUSE-PHASED ORTHOGONAL ROLE-BINDING, SUBJECT-OBJECT SWAP SEPARATION & ROLE-SELECTIVE SUBJECT EXEMPTION VS. MULTI-MENTION ADDITIVE PENALTY ON S^3 SUBSET H LOHERHS (LOHERHS ROOTING + bilinear quatBondEnergy = -<q, D> and diagonal twoOscMotherEnergy; slot-0 exemption in (c) holds by design; symmetric flatBag contrast in (d) follows from flatBag_SRO = flatBag_ORS; motivated by Stage S7 d438) - proves: (a) flatBag w_S w_R w_O obeys flatBag_SRO - flatBag_ORS = (w_S - w_O)*(z_S - z_O), forcing zero swap distance and zero linear separation iff w_S = w_O or z_S = z_O; (b) consuming Module 31 tensorBind under orthonormal K : Fin 3 -> Fin D -> R recovers exact z_S, z_R, z_O with Subject-phase swap separation vecNormSq(z_S - z_O) (> 0 iff z_S != z_O), zero Relation crosstalk, Object-phase separation vecNormSq(z_S - z_O), and frobSq(T_SRO - T_ORS) = 2*vecNormSq(z_S - z_O); (c) across c : Nat mentions, uniform additive penalty lowers Subject margin by c*lam_P, flipping iff sem_subj - sem_rival < c*lam_P with closed-form pauliDriftHorizon forcing flip for all c >= c_drift (non-flipped for c < c_drift when sem_rival < sem_subj), whereas slot-0 exemption by design preserves margin for all c while penalizing slots 1,2 by c*lam_P, coupled into twoOscAmpQuat loheRHS (uniform flips to rival imI -> 1 for c >= c_drift; slot-0 exemption locks to Subject re -> 1 for all c; 4-distinct-value witness 4/5, 3/5, 7/10, 13/20 at lam_P = 3/20, c_drift = 2); and (d) general nonzero-drive D loheDriveCurve ODE with two-way iff strict dissipation -(||loheRHS||^2) < 0 <-> |<q_0, D/||D||>| < 1, equilibrium loheRHS = 0 <-> |c_0| = 1, convergence for -1 < c_0, unit-norm clause-phased D = 4 specialization (vecNormSq z_S = vecNormSq z_O = 1) with universal SRO-vs-ORS torque separation ||Delta_torque||^2 = vecNormSq(z_S - z_O) - <q_S - q_O, q_0>^2 (> 0 iff <q_S - q_O, q_0>^2 < vecNormSq(z_S - z_O)), symmetric flatBag contrast, and roleKeys4 witness",
-    paper := "FluentRoleBoundSpeechAndEpisodicReturn.lean; OrthogonalTensorBindingPoEAndConvexEM.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; MotherPrimitive.lean; Stage S7 d438" }
+    title := "CLAUSE-PHASED ORTHOGONAL ROLE-BINDING, SUBJECT-OBJECT SWAP SEPARATION & ROLE-SELECTIVE SUBJECT EXEMPTION VS. MULTI-MENTION ADDITIVE PENALTY ON S^3 SUBSET H LOHERHS (LOHERHS ROOTING + bilinear quatBondEnergy = -<q, D> and diagonal twoOscMotherEnergy; slot-0 exemption in (c) holds by design and equal-amplitude twoOscAmpQuat reflects g1 - g2; symmetric flatBag contrast in (d) follows from flatBag_SRO = flatBag_ORS; motivated by Stage S7 d438) - proves: (a) flatBag w_S w_R w_O obeys flatBag_SRO - flatBag_ORS = (w_S - w_O)*(z_S - z_O), forcing zero swap distance and zero linear separation iff w_S = w_O or z_S = z_O; (b) consuming Module 31 tensorBind under orthonormal K : Fin 3 -> Fin D -> R recovers exact z_S, z_R, z_O with Subject-phase swap separation vecNormSq(z_S - z_O) (> 0 iff z_S != z_O), zero Relation crosstalk, Object-phase separation vecNormSq(z_S - z_O), and frobSq(T_SRO - T_ORS) = 2*vecNormSq(z_S - z_O); (c) across c : Nat mentions, uniform additive scalar penalty lowers Subject margin by c*lam_P, flipping iff sem_subj - sem_rival < c*lam_P with closed-form pauliDriftHorizon forcing flip for all c >= c_drift when 0 < lam_P (non-flipped for c < c_drift when 0 < lam_P and sem_rival < sem_subj), whereas slot-0 exemption by design preserves margin for all c while penalizing slots 1,2 by c*lam_P, coupled into twoOscAmpQuat loheRHS for 0 < lam_P and sem_rival < sem_subj (uniform flips to rival imI -> 1 for c >= c_drift; slot-0 exemption locks to Subject re -> 1 for all c; 4-distinct-value witness 4/5, 3/5, 7/10, 13/20 at lam_P = 3/20, c_drift = 2); and (d) general nonzero-drive D loheDriveCurve ODE with two-way iff strict dissipation -(||loheRHS||^2) < 0 <-> |<q_0, D/||D||>| < 1, equilibrium loheRHS = 0 <-> |c_0| = 1, convergence for -1 < c_0, unit-norm clause-phased D = 4 specialization (vecNormSq z_S = vecNormSq z_O = 1) with universal SRO-vs-ORS torque separation ||Delta_torque||^2 = vecNormSq(z_S - z_O) - <vecToQuat z_S - vecToQuat z_O, q_0>^2 (> 0 iff <vecToQuat z_S - vecToQuat z_O, q_0>^2 < vecNormSq(z_S - z_O)), symmetric flatBag contrast, and roleKeys4 witness",
+    paper := "FluentRoleBoundSpeechAndEpisodicReturn.lean; OrthogonalTensorBindingPoEAndConvexEM.lean; ZeroNNFrontierTheorems.lean; ChiralStrategyAndGaugeComposition.lean; SpineSU2.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; MotherPrimitive.lean; Stage S7 d438" }
 
 def node_confidence_gated_poe_fluency_and_class_support_escape : NodeMeta :=
   { decl := ``confidence_gated_poe_fluency_and_class_support_escape,
     rung := 0, kind := .proven, root := .rooted,
-    title := "SYNTAX-CONFIDENCE-GATED MIXTURE, FIXED-ALPHA NECESSITY, ADDITIVE GIBBS TILT ANALYSIS & DISTRIBUTIONAL CLASS SUPPORT-INTERSECTION ESCAPE ON S^1 SUBSET S^3 SUBSET H LOHERHS (LOHERHS ROOTING + twoOscMotherEnergy and geomContextEnergy; Gibbs impossibility witness uses 10x alignment ratio Delta u_c / Delta u_o >= log 6 / log 2 and reverses at equal alignment; PoE escape requires 0 < p_mind w_novel; Part (c) strict dissipation requires g1 != g2; motivated by Stage S7 d438) - proves: (a) whenever gibbsFlipBeta_closed <= gibbsFlipBeta_open, any beta flipping the open slot flips the closed slot (3-token witness log 6 / 10 < log 2 at 10x alignment, plus equal-alignment converse where beta = 1 cleanly separates closedSlotSyn3 and openSlotSyn3), exact two-way universal fixed-alpha impossibility <-> delta_c * Delta_mind <= delta_o (strict flip when <), computed syntaxMargin p w_top routing syntaxConfGate automatically (uniform closed-slot Top-1 preservation over all p_mind_c for 0 <= alpha_c < delta_thresh/(delta_thresh+1); open-slot selection sharp iff delta_o/(delta_o + Delta_mind) < alpha), witnessed on closedSlotSyn3, openSlotSyn3, openSlotMind3 = ![1/4, 1/2, 1/4] (5/13 < 1/2, no single alpha works; gated open slot gives 7/16 > 5/16, 4/16); (b) classLiftedSyntax preserves IsProbDist, breaks n-gram support hole p_ngram w_novel = 0 with 0 < p_smooth w_novel <-> exists k, 0 < P_ctx k and 0 < P_emit k w_novel, guarantees 0 < poeUnnorm, 0 < poeZ, IsProbDist poeNorm, 0 < poeNorm and -log(p_smooth w_novel) <= -log(eta * P_ctx k* * P_emit k* w_novel) whenever 0 < p_mind w_novel, and symmetrically vetoes ungrammatical tokens (0 < poeZ -> IsProbDist poeNorm and poeNorm = 0; 3-token 2-class witness at eta = 1/5); and (c) S^1 subset S^3 subset H twoOscAmpQuat loheRHS + twoOscMotherEnergy rooting driven by linearMix probabilities with concrete 3-token instantiation via syntaxMargin",
-    paper := "FluentRoleBoundSpeechAndEpisodicReturn.lean; CacheBurstinessPortalAndLoopClosure.lean; DynamicContextRoutingAndGoldilocksMix.lean; OrthogonalTensorBindingPoEAndConvexEM.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; MotherPrimitive.lean; Stage S7 d438" }
+    title := "SYNTAX-CONFIDENCE-GATED MIXTURE, FIXED-ALPHA NECESSITY, ADDITIVE GIBBS TILT ANALYSIS & DISTRIBUTIONAL CLASS SUPPORT-INTERSECTION ESCAPE ON S^1 SUBSET S^3 SUBSET H LOHERHS (LOHERHS ROOTING + twoOscMotherEnergy and geomContextEnergy via geomContextProb; Gibbs impossibility witness uses 10x alignment ratio vs arithmetic threshold log 6 / log 2 and reverses at equal alignment; PoE escape requires 0 < p_mind w_novel; Part (c) strict dissipation requires g1 != g2; motivated by Stage S7 d438) - proves: (a) whenever gibbsFlipBeta_closed <= gibbsFlipBeta_open, any beta flipping the open slot flips the closed slot (3-token witness log 6 / 10 < log 2 at ratio 10, plus equal-alignment ratio-1 converse where beta = 1 cleanly separates closedSlotSyn3 and openSlotSyn3), exact two-way universal pairwise fixed-alpha impossibility (no single alpha in [0, 1] has w_syn beat w_bad under point-mass p_adv and w_mind beat w_oth on open slot iff delta_c * Delta_mind <= delta_o; strict flip when <; impossibility carries to Top-1 while converse is pairwise), computed syntaxMargin p w_top routing syntaxConfGate automatically (uniform closed-slot Top-1 preservation over all p_mind_c for 0 <= alpha_c < delta_thresh/(delta_thresh+1); open-slot selection sharp iff delta_o/(delta_o + Delta_mind) < alpha), witnessed on closedSlotSyn3, openSlotSyn3, openSlotMind3 = ![1/4, 1/2, 1/4] (5/13 < 1/2, no single alpha works; gated open slot gives 7/16 > 5/16, 4/16); (b) classLiftedSyntax preserves IsProbDist, breaks n-gram support hole p_ngram w_novel = 0 with 0 < p_smooth w_novel <-> exists k, 0 < P_ctx k and 0 < P_emit k w_novel, guarantees 0 < poeUnnorm, 0 < poeZ, IsProbDist poeNorm, 0 < poeNorm and -log(p_smooth w_novel) <= -log(eta * P_ctx k* * P_emit k* w_novel) whenever 0 < p_mind w_novel, and symmetrically vetoes ungrammatical tokens (0 < poeZ -> IsProbDist poeNorm and poeNorm = 0; 3-token 2-class witness at eta = 1/5); and (c) S^1 subset S^3 subset H twoOscAmpQuat loheRHS + twoOscMotherEnergy rooting driven by linearMix probabilities with concrete 3-token instantiation via syntaxMargin",
+    paper := "FluentRoleBoundSpeechAndEpisodicReturn.lean; CacheBurstinessPortalAndLoopClosure.lean; DynamicContextRoutingAndGoldilocksMix.lean; OrthogonalTensorBindingPoEAndConvexEM.lean; ChiralStrategyAndGaugeComposition.lean; SpineSU2.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; MotherPrimitive.lean; Stage S7 d438" }
 
 def node_episodic_return_vs_ema_and_cache_separation : NodeMeta :=
   { decl := ``episodic_return_vs_ema_and_cache_separation,
     rung := 0, kind := .proven, root := .rooted,
-    title := "DISTRACTOR-WRITING ORTHOGONAL EPISODIC RETURN VS. EXPONENTIAL EMA COLLAPSE & FINITE-WINDOW CACHE EVICTION ON S^3 SUBSET H LOHERHS (LOHERHS ROOTING + quatBondEnergy, twoOscMotherEnergy, geomContextEnergy, outerProbeEnergy; Part (a) assumes <d t, u_A> = 0 and translation-invariant <d t, u w*> <= sum_v p_base v * <d t, u v>; Part (b) assumes w* in targets and all x in distractors satisfy x != w*; Part (c) routes distractor writes via orthoProjCompl P_perp(u_A) and assumes maximal non-degenerate u_A alignment for Delta_mind > 0; motivated by Stage S7 d438) - proves: (a) docEmaState gamma u_A d L has exact alignment gamma^L -> 0, exact Boltzmann-Gibbs log-likelihood gain upper bound <= beta * Delta_align * gamma^L (and <= 2 * beta * M_u * gamma^L under |<u_A, u v>| <= M_u), and closed-form emaCollapseHorizon forcing EMA log-likelihood gain < epsilon for 0 < Delta_align; (b) zero-count unigram cache incurs exact log(1 - lam) < 0 penalty, and sliding-window windowUnigramDist drops from positive pre-eviction frequency on targets to 0 after W <= distractors.length non-target distractors; and (c) episodicOrthoStore genuinely writes distractors into u_A^perp while preserving <s_epi, u_A> = 1 and epiRecall = u_A (linked to Wave 17 commitBlockOp/iterBlockOp/outerProbeEnergy), yielding L-independent Delta_mind > 0 (coinciding with EMA at L = 0), beating zero-count cache by Delta_mind + |log(1 - lam)| and EMA for L >= emaCollapseHorizon, directly driving D = 4 loheDriveCurve (q_epi -> q_A with quatBondEnergy = -1 vs D_ema bond energy -(gamma^L) -> 0 and normalized alignment gamma^L/||D_ema|| -> 0 under positive norm floor) and S^1 twoOscAmpQuat loheRHS (episodic locks to w* re -> 1 for all L vs cache and L >= L_flip EMA collapsing to rival imI -> 1), witnessed on non-degenerate V = 2, D = 2 proxy (p_b = ![1/3, 2/3], u_emb 1 = ![-1, 1], <d, u_emb 1> = 1, emaCollapseHorizon = 1)",
-    paper := "FluentRoleBoundSpeechAndEpisodicReturn.lean; CacheBurstinessPortalAndLoopClosure.lean; SelfAlienationAndSymmetricHoardingLaw.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; MotherPrimitive.lean; Stage S7 d438" }
+    title := "DISTRACTOR-WRITING ORTHOGONAL EPISODIC RETURN VS. EXPONENTIAL EMA COLLAPSE & FINITE-WINDOW CACHE EVICTION ON S^3 SUBSET H LOHERHS (LOHERHS ROOTING + quatBondEnergy, twoOscMotherEnergy, geomContextEnergy, outerProbeEnergy; Part (a) assumes <d t, u_A> = 0 and translation-invariant <d t, u w*> <= sum_v p_base v * <d t, u v>; Part (b) assumes w* in targets and all x in distractors satisfy x != w*; in episodicOrthoStore the u_A coordinate is held at 1 by definition and epiRecall reads only <s, u_A>, so lag invariance holds for every d as a design property of an exact u_A-aware projector, with Wave 17 iterBlockOp conjuncts stated alongside it and maximal non-degenerate u_A alignment assumed for Delta_mind > 0; motivated by Stage S7 d438) - proves: (a) docEmaState gamma u_A d L has exact alignment gamma^L -> 0, exact Boltzmann-Gibbs log-likelihood gain upper bound <= beta * Delta_align * gamma^L (and <= 2 * beta * M_u * gamma^L under |<u_A, u v>| <= M_u), and closed-form emaCollapseHorizon forcing EMA log-likelihood gain < epsilon for 0 < Delta_align; (b) zero-count unigram cache incurs exact log(1 - lam) < 0 penalty, and sliding-window windowUnigramDist drops from positive pre-eviction frequency on targets to 0 after W <= distractors.length non-target distractors; and (c) episodicOrthoStore writes distractors into u_A^perp while preserving <s_epi, u_A> = 1 and epiRecall = u_A (with Wave 17 commitBlockOp/iterBlockOp/outerProbeEnergy alongside), yielding L-independent Delta_mind > 0 (coinciding with EMA at L = 0), beating zero-count cache by Delta_mind + |log(1 - lam)| and EMA for L >= emaCollapseHorizon, directly driving D = 4 loheDriveCurve (constant D_epi = q_A gives q_epi -> q_A and quatBondEnergy -> -1 for -1 < <q_0, q_A> vs D_ema bond energy -(gamma^L) -> 0 and normalized alignment gamma^L/||D_ema|| -> 0 under uniform floor 0 < c_d <= ||D_ema L||) and S^1 twoOscAmpQuat loheRHS under p_base w* < p_base w_r, p_mind w_r < p_mind w*, and <d t, u w*> <= <d t, u w_r> (episodic locks to w* re -> 1 for all L vs cache and L >= L_flip EMA collapsing to rival imI -> 1), witnessed on non-degenerate V = 2, D = 2 proxy (p_b = ![1/3, 2/3], u_emb 1 = ![-1, 1], <d, u_emb 1> = 1, Q_w = !![-1], emaCollapseHorizon = 1)",
+    paper := "FluentRoleBoundSpeechAndEpisodicReturn.lean; CacheBurstinessPortalAndLoopClosure.lean; SelfAlienationAndSymmetricHoardingLaw.lean; ContinuousCurveFiberSymbolicTransport.lean; ChiralStrategyAndGaugeComposition.lean; SpineSU2.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; MotherPrimitive.lean; Stage S7 d438" }
 
 def node_runner_up_contrast_halting_and_bath_invariance : NodeMeta :=
   { decl := ``runner_up_contrast_halting_and_bath_invariance,
     rung := 0, kind := .proven, root := .rooted,
-    title := "TAUTOLOGICAL LIT-ONLY NORMALIZATION DEGENERACY VS. NON-TAUTOLOGICAL ALL-OSCILLATOR RUNNER-UP CONTRAST, K-BATH-SIZE INVARIANCE & STATIC FIXED-FLOOR BATH HALTING DICHOTOMY ON S^1 SUBSET S^3 SUBSET H LOHERHS (LOHERHS ROOTING + twoOscMotherEnergy; Parts (b)-(c) require nonnegative arrays 0 <= a, 0 <= b and argmax a j <= a i_top; per-tau invariance holds at each tau when b k <= (q tau).imI whereas fixed positive floor B > 0 obeys the static-bath ceiling 1 - B; no bath-to-winner ODE back-coupling; motivated by Stage S7 d438 M5) - proves: (a) totalDomFrac coincides with ThermalReading.share and collapses as 0 < A^2/(A^2 + n q^2) -> 0 on oneLitBath (0 < A, 0 < q), whereas litDomFrac theta a i_top = 1 identically whenever n_lit = 1 (linked to ThermalReading.floor_share_one); (b) runnerUpContrast (a_1 - a_2)/a_1 lies in [0, 1], strictly decreases in a_2, separates n_lit = 1 rivals (theta = 4/5: ![1, 3/4] gives 1/4 vs ![1, 1/4] giving 3/4 while litDomFrac = 1 on both), and is invariant to appending arbitrary K : Nat nonnegative quiet oscillators b k <= runnerUpAmp while totalDomFrac <= a_top^2/(a_top^2 + K q^2) -> 0 (constant-floor witness); and (c) along twoOscAmpQuat r1 r2 c_1 c_2 (c_2 < c_1, strict twoOscMotherEnergy dissipation -||loheRHS||^2 < 0), runnerUpContrast = 1 - (r2/r1)*exp(-Delta*tau) increases monotonically to 1, crosses c_min in (0, 1) iff tau >= contrastHaltTime (0 < tau_halt <-> (1 - c_min)*r1 < r2; Delta*tau_halt = log(1/(1 - c_min)) for r1 = r2), obeys per-tau K-bath invariance with 1/(1 + K*q_fl^2) -> 0, AND obeys the exact static fixed-floor bath dichotomy for fixed max bath floor 0 < B: staticBathContrast < 1 - B with limit 1 - B, never halts when 1 - c_min <= B, halts iff tau >= max tau_halt (staticFloorReachTime r1 r2 B c_min Delta) when B < 1 - c_min, and preserves exact tau_halt iff B <= (1 - c_min)*(q tau_halt).re (witnessed at c_min = 1/2 -> log 2, and c_min = 9/10 with B = 1/5 never halting vs B = 1/20 preserving exact log 10 for all K + 1 bath oscillators)",
-    paper := "FluentRoleBoundSpeechAndEpisodicReturn.lean; ThermalReading.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; MotherPrimitive.lean; Stage S7 d438 M5" }
+    title := "TAUTOLOGICAL LIT-ONLY NORMALIZATION DEGENERACY VS. NON-TAUTOLOGICAL ALL-OSCILLATOR RUNNER-UP CONTRAST, K-BATH-SIZE INVARIANCE & STATIC FIXED-FLOOR BATH HALTING DICHOTOMY ON S^1 SUBSET S^3 SUBSET H LOHERHS (LOHERHS ROOTING + twoOscMotherEnergy; Part (b) and per-tau Part (c) require nonnegative arrays 0 <= a, 0 <= b and argmax a j <= a i_top, while the Part (c) static-bath bridge allows signed b k <= B and Part (c) allows negative contrast for tau before re = imI; per-tau invariance holds at each tau when 0 <= b k <= (q tau).imI whereas fixed positive floor B > 0 obeys the static-bath ceiling 1 - B; no bath-to-winner ODE back-coupling; motivated by Stage S7 d438 M5) - proves: (a) totalDomFrac coincides with ThermalReading.share and collapses as 0 < A^2/(A^2 + n q^2) -> 0 on oneLitBath (0 < A, 0 < q), whereas litDomFrac theta a i_top = 1 identically whenever n_lit = 1 (linked to ThermalReading.floor_share_one); (b) runnerUpContrast (a_1 - a_2)/a_1 lies in [0, 1], strictly decreases in a_2, separates n_lit = 1 rivals (theta = 4/5: ![1, 3/4] gives 1/4 vs ![1, 1/4] giving 3/4 while litDomFrac = 1 on both), and is invariant to appending arbitrary K : Nat nonnegative quiet oscillators b k <= runnerUpAmp while totalDomFrac <= a_top^2/(a_top^2 + K q^2) -> 0 (constant-floor witness); and (c) along twoOscAmpQuat r1 r2 c_1 c_2 (c_2 < c_1, strict twoOscMotherEnergy dissipation -||loheRHS||^2 < 0), runnerUpContrast = 1 - (r2/r1)*exp(-Delta*tau) increases monotonically to 1, crosses c_min in (0, 1) iff tau >= contrastHaltTime (0 < tau_halt <-> (1 - c_min)*r1 < r2; Delta*tau_halt = log(1/(1 - c_min)) for r1 = r2), obeys per-tau K-bath invariance with 1/(1 + K*q_fl^2) -> 0, AND obeys the exact static fixed-floor bath dichotomy for fixed max bath floor 0 < B: staticBathContrast < 1 - B with limit 1 - B, never halts when 1 - c_min <= B, halts iff tau >= max tau_halt (staticFloorReachTime r1 r2 B c_min Delta) when B < 1 - c_min, and preserves exact tau_halt iff B <= (1 - c_min)*(q tau_halt).re (witnessed at c_min = 1/2 -> log 2, and c_min = 9/10 with B = 1/5 never halting vs B = 1/20 preserving exact log 10 for all K + 1 bath oscillators)",
+    paper := "FluentRoleBoundSpeechAndEpisodicReturn.lean; ThermalReading.lean; ChiralStrategyAndGaugeComposition.lean; SpineSU2.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; MotherPrimitive.lean; Stage S7 d438 M5" }
 
 end Foundation.Rung0.FluentRoleBoundSpeechAndEpisodicReturn
