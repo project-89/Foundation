@@ -1,0 +1,607 @@
+{
+  "dev_seeds": [
+    44601,
+    44602,
+    44603,
+    44604,
+    44605
+  ],
+  "selection_sha256": "f12cf244e03053981b404daf416b27108e31ec8b4464c583ab0cadde23557f53",
+  "grid_search_wall_time_s": 36.001,
+  "selected": {
+    "tnal1": {
+      "Pacemaker_Counterfactual_FreeRoll": {
+        "lam_goal": 1.0
+      },
+      "AblateCtx_MidRoll_Null": {
+        "lam_goal": 1.0
+      },
+      "SinglePath_Myopic_Null": {
+        "lam_goal": 0.25,
+        "value_sign": -1.0
+      },
+      "UndrivenSettle_Null": {
+        "lam_goal": 1.0
+      },
+      "RandomDrive_FreeRoll_Null": {
+        "lam_goal": 4.0
+      },
+      "WireFrozen_Identity_Ablation": {
+        "lam_goal": 1.0
+      }
+    },
+    "tnal2": {
+      "StrictMin_NonAbelian_N2_Steerer": {
+        "lam_trans": 10.0
+      },
+      "OneStepLookup_Null": {
+        "lam_trans": 2.0
+      },
+      "AbelianCommutingWire_Null": {
+        "lam_trans": 10.0
+      },
+      "CycleCut_MechanismAblation": {
+        "lam_trans": 10.0
+      }
+    },
+    "tnal3": {
+      "Sleep_OrthDenoise_Archive": {
+        "lam_orth": 0.04
+      },
+      "AwakeOnlineMerge_EqualCap72": {
+        "w_ctx": 0.25
+      },
+      "StayAwake_EqualCap72_NoEvict": {
+        "w_ctx": 0.25
+      }
+    },
+    "tnal4": {
+      "polysemy_spd": {
+        "lam_spd": 0.05
+      },
+      "sentence_gate_noz2": {
+        "sg_temp": 0.6,
+        "sg_theta": 0.88,
+        "er_thresh": 0.5
+      },
+      "interrog_unconstrained": {
+        "unconst_av_bias": 0.45
+      }
+    }
+  },
+  "tnal1": {
+    "Pacemaker_Counterfactual_FreeRoll": {
+      "lam_goal": 1.0
+    },
+    "AblateCtx_MidRoll_Null": {
+      "lam_goal": 1.0
+    },
+    "SinglePath_Myopic_Null": {
+      "lam_goal": 0.25,
+      "value_sign": -1.0
+    },
+    "UndrivenSettle_Null": {
+      "lam_goal": 1.0
+    },
+    "RandomDrive_FreeRoll_Null": {
+      "lam_goal": 4.0
+    },
+    "WireFrozen_Identity_Ablation": {
+      "lam_goal": 1.0
+    }
+  },
+  "tnal2": {
+    "StrictMin_NonAbelian_N2_Steerer": {
+      "lam_trans": 10.0
+    },
+    "OneStepLookup_Null": {
+      "lam_trans": 2.0
+    },
+    "AbelianCommutingWire_Null": {
+      "lam_trans": 10.0
+    },
+    "CycleCut_MechanismAblation": {
+      "lam_trans": 10.0
+    }
+  },
+  "tnal3": {
+    "Sleep_OrthDenoise_Archive": {
+      "lam_orth": 0.04
+    },
+    "AwakeOnlineMerge_EqualCap72": {
+      "w_ctx": 0.25
+    },
+    "StayAwake_EqualCap72_NoEvict": {
+      "w_ctx": 0.25
+    }
+  },
+  "tnal4": {
+    "polysemy_spd": {
+      "lam_spd": 0.05
+    },
+    "sentence_gate_noz2": {
+      "sg_temp": 0.6,
+      "sg_theta": 0.88,
+      "er_thresh": 0.5
+    },
+    "interrog_unconstrained": {
+      "unconst_av_bias": 0.45
+    }
+  },
+  "interiority": {
+    "tnal1_main_lam_goal": true,
+    "tnal1_myopic_lam_goal": true,
+    "tnal2_main_lam_trans": true,
+    "tnal2_onestep_lam_trans": true,
+    "tnal2_abelian_lam_trans": true,
+    "tnal3_sleep_lam_orth": true,
+    "tnal3_awake_merge_w_ctx": true,
+    "tnal3_stay_awake_w_ctx": true,
+    "tnal4_spd_lam_spd": true,
+    "tnal4_sg_temp": true,
+    "tnal4_sg_theta": true,
+    "tnal4_unconst_av_bias": true
+  },
+  "all_core_hyperparams_strictly_interior": true,
+  "grid_diagnostics": {
+    "tnal1_main": {
+      "best_idx": 5,
+      "best_param": 1.0,
+      "best_score": 0.99125,
+      "n_grid": 9,
+      "strictly_interior": true,
+      "grid_table": [
+        [
+          0.0001,
+          0.76
+        ],
+        [
+          0.001,
+          0.78625
+        ],
+        [
+          0.01,
+          0.88625
+        ],
+        [
+          0.05,
+          0.95375
+        ],
+        [
+          0.25,
+          0.9825
+        ],
+        [
+          1.0,
+          0.99125
+        ],
+        [
+          4.0,
+          0.9875
+        ],
+        [
+          20.0,
+          0.9875
+        ],
+        [
+          100.0,
+          0.9875
+        ]
+      ]
+    },
+    "tnal1_myopic": {
+      "best_param": [
+        0.25,
+        -1.0
+      ],
+      "best_score": 0.555,
+      "lam_interior": true
+    },
+    "tnal2_main": {
+      "best_idx": 6,
+      "best_param": 10.0,
+      "best_score": 0.85625,
+      "n_grid": 9,
+      "strictly_interior": true,
+      "grid_table": [
+        [
+          0.0001,
+          0.804167
+        ],
+        [
+          0.001,
+          0.804167
+        ],
+        [
+          0.01,
+          0.816667
+        ],
+        [
+          0.08,
+          0.839583
+        ],
+        [
+          0.4,
+          0.833333
+        ],
+        [
+          2.0,
+          0.841667
+        ],
+        [
+          10.0,
+          0.85625
+        ],
+        [
+          50.0,
+          0.85625
+        ],
+        [
+          400.0,
+          0.85625
+        ]
+      ]
+    },
+    "tnal2_1s": {
+      "best_idx": 5,
+      "best_param": 2.0,
+      "best_score": 0.54375,
+      "n_grid": 9,
+      "strictly_interior": true,
+      "grid_table": [
+        [
+          0.0001,
+          0.514583
+        ],
+        [
+          0.001,
+          0.514583
+        ],
+        [
+          0.01,
+          0.508333
+        ],
+        [
+          0.08,
+          0.49375
+        ],
+        [
+          0.4,
+          0.520833
+        ],
+        [
+          2.0,
+          0.54375
+        ],
+        [
+          10.0,
+          0.48125
+        ],
+        [
+          50.0,
+          0.477083
+        ],
+        [
+          400.0,
+          0.477083
+        ]
+      ]
+    },
+    "tnal2_ab": {
+      "best_idx": 6,
+      "best_param": 10.0,
+      "best_score": 0.383333,
+      "n_grid": 9,
+      "strictly_interior": true,
+      "grid_table": [
+        [
+          0.0001,
+          0.322917
+        ],
+        [
+          0.001,
+          0.31875
+        ],
+        [
+          0.01,
+          0.333333
+        ],
+        [
+          0.08,
+          0.3
+        ],
+        [
+          0.4,
+          0.3375
+        ],
+        [
+          2.0,
+          0.31875
+        ],
+        [
+          10.0,
+          0.383333
+        ],
+        [
+          50.0,
+          0.354167
+        ],
+        [
+          400.0,
+          0.3625
+        ]
+      ]
+    },
+    "tnal2_cc": {
+      "best_idx": 7,
+      "best_param": 50.0,
+      "best_score": 0.5875,
+      "n_grid": 9,
+      "strictly_interior": true,
+      "grid_table": [
+        [
+          0.0001,
+          0.470833
+        ],
+        [
+          0.001,
+          0.475
+        ],
+        [
+          0.01,
+          0.479167
+        ],
+        [
+          0.08,
+          0.504167
+        ],
+        [
+          0.4,
+          0.535417
+        ],
+        [
+          2.0,
+          0.560417
+        ],
+        [
+          10.0,
+          0.585417
+        ],
+        [
+          50.0,
+          0.5875
+        ],
+        [
+          400.0,
+          0.5875
+        ]
+      ]
+    },
+    "tnal3_sleep": {
+      "best_idx": 3,
+      "best_param": 0.04,
+      "best_score": 0.892778,
+      "n_grid": 9,
+      "strictly_interior": true,
+      "grid_table": [
+        [
+          0.0001,
+          0.879444
+        ],
+        [
+          0.001,
+          0.881667
+        ],
+        [
+          0.01,
+          0.888333
+        ],
+        [
+          0.04,
+          0.892778
+        ],
+        [
+          0.12,
+          0.892222
+        ],
+        [
+          0.4,
+          0.882222
+        ],
+        [
+          1.5,
+          0.846667
+        ],
+        [
+          6.0,
+          0.596111
+        ],
+        [
+          30.0,
+          0.067222
+        ]
+      ]
+    },
+    "tnal3_merge": {
+      "best_idx": 2,
+      "best_param": 0.25,
+      "best_score": 0.785,
+      "n_grid": 9,
+      "strictly_interior": true,
+      "grid_table": [
+        [
+          0.0,
+          0.737222
+        ],
+        [
+          0.1,
+          0.775556
+        ],
+        [
+          0.25,
+          0.785
+        ],
+        [
+          0.55,
+          0.779444
+        ],
+        [
+          1.1,
+          0.766111
+        ],
+        [
+          2.2,
+          0.737778
+        ],
+        [
+          4.5,
+          0.605556
+        ],
+        [
+          9.0,
+          0.231111
+        ],
+        [
+          18.0,
+          0.018333
+        ]
+      ]
+    },
+    "tnal3_stay": {
+      "best_idx": 2,
+      "best_param": 0.25,
+      "best_score": 0.573333,
+      "n_grid": 9,
+      "strictly_interior": true,
+      "grid_table": [
+        [
+          0.0,
+          0.518333
+        ],
+        [
+          0.1,
+          0.558889
+        ],
+        [
+          0.25,
+          0.573333
+        ],
+        [
+          0.55,
+          0.572778
+        ],
+        [
+          1.1,
+          0.562778
+        ],
+        [
+          2.2,
+          0.512778
+        ],
+        [
+          4.5,
+          0.390556
+        ],
+        [
+          9.0,
+          0.164444
+        ],
+        [
+          18.0,
+          0.03
+        ]
+      ]
+    },
+    "tnal4_spd": {
+      "best_idx": 3,
+      "best_param": 0.05,
+      "best_score": 0.942708,
+      "n_grid": 9,
+      "strictly_interior": true,
+      "grid_table": [
+        [
+          0.0001,
+          0.932292
+        ],
+        [
+          0.001,
+          0.932292
+        ],
+        [
+          0.01,
+          0.9375
+        ],
+        [
+          0.05,
+          0.942708
+        ],
+        [
+          0.2,
+          0.933854
+        ],
+        [
+          0.8,
+          0.836979
+        ],
+        [
+          3.5,
+          0.692187
+        ],
+        [
+          18.0,
+          0.622396
+        ],
+        [
+          100.0,
+          0.599479
+        ]
+      ]
+    },
+    "tnal4_sg": {
+      "best_temp": 0.6,
+      "best_theta": 0.88,
+      "best_score": 0.665625
+    },
+    "tnal4_unc": {
+      "best_idx": 5,
+      "best_param": 0.45,
+      "best_score": 0.3125,
+      "n_grid": 8,
+      "strictly_interior": true,
+      "grid_table": [
+        [
+          -0.8,
+          0.070833
+        ],
+        [
+          -0.3,
+          0.254167
+        ],
+        [
+          0.0,
+          0.254167
+        ],
+        [
+          0.15,
+          0.258333
+        ],
+        [
+          0.3,
+          0.275
+        ],
+        [
+          0.45,
+          0.3125
+        ],
+        [
+          0.7,
+          0.0
+        ],
+        [
+          1.2,
+          0.0
+        ]
+      ]
+    }
+  }
+}
