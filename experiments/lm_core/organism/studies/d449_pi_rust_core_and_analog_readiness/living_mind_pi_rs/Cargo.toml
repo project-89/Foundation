@@ -1,0 +1,13 @@
+[package]
+name = "living_mind_pi_rs"
+version = "0.1.0"
+edition = "2021"
+description = "Standalone zero-dependency pure-Rust Living Mind core, fair edge baselines, and mixed-signal analog readiness emulator (Stage S13 / d449)."
+
+[dependencies]
+# Strictly ZERO external crates: pure Rust std only (offline ARM64 macOS & Raspberry Pi Linux).
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
