@@ -1,0 +1,478 @@
+{
+  "study_id": "d447_final_temporal_and_homeostat_integration",
+  "timestamp_utc": "2026-12-03T14:49:16Z",
+  "python_version": "3.11.2",
+  "numpy_version": "2.3.5",
+  "dev_seeds": [
+    44701,
+    44702,
+    44703,
+    44704,
+    44705
+  ],
+  "fresh_seeds": [
+    44711,
+    44712,
+    44713,
+    44714,
+    44715,
+    44716,
+    44717,
+    44718,
+    44719,
+    44720,
+    44721,
+    44722,
+    44723,
+    44724,
+    44725,
+    44726,
+    44727,
+    44728,
+    44729,
+    44730
+  ],
+  "fresh_files_present_at_lock": [],
+  "selection_sha256": "487222628872352c4e2443049a5e126cb094ceaea91937b2f1e4c81069394014",
+  "d447_config": {
+    "dim": 64,
+    "d_outer": 16,
+    "fth1_n_classes": 4,
+    "fth1_lags": [
+      8,
+      16,
+      32
+    ],
+    "fth1_n_train_batches": 5,
+    "fth1_batch_size": 20,
+    "fth1_n_test_episodes": 120,
+    "fth1_n_test_grid": 80,
+    "fth1_in_noise": 0.55,
+    "fth1_out_ratio_mean": 0.35,
+    "fth1_out_ratio_std": 0.1,
+    "fth1_ema_rhos": [
+      0.5,
+      0.8,
+      0.9,
+      0.95,
+      0.98,
+      0.995,
+      0.999,
+      1.0
+    ],
+    "fth1_ema_etas": [
+      16.0,
+      64.0,
+      450.0,
+      1500.0,
+      3500.0
+    ],
+    "fth1_sub8_rhos": [
+      0.95,
+      0.995,
+      1.0
+    ],
+    "fth1_sub8_etas": [
+      32.0,
+      450.0,
+      1500.0,
+      3500.0
+    ],
+    "fth1_grid_etas": [
+      16.0,
+      64.0,
+      180.0,
+      320.0,
+      640.0
+    ],
+    "fth2_n_classes": 4,
+    "fth2_mid_dist": 6,
+    "fth2_post_dist": 12,
+    "fth2_n_train_batches": 6,
+    "fth2_batch_size": 20,
+    "fth2_n_test_episodes": 160,
+    "fth2_n_test_abba": 160,
+    "fth2_n_test_grid": 100,
+    "fth2_in_noise": 0.32,
+    "fth2_out_ratio_mean": 0.3,
+    "fth2_out_ratio_std": 0.06,
+    "fth2_ema_rho_e": [
+      0.5,
+      0.8,
+      0.9,
+      0.95,
+      0.98,
+      0.995,
+      0.999,
+      1.0
+    ],
+    "fth2_ema_etas": [
+      16.0,
+      64.0,
+      250.0,
+      1000.0,
+      2500.0
+    ],
+    "fth2_emawm_rho_s": [
+      0.5,
+      0.72,
+      0.86,
+      0.94,
+      0.98
+    ],
+    "fth2_grid_etas": [
+      24.0,
+      64.0,
+      180.0,
+      360.0
+    ],
+    "fth3_occupancies": [
+      0.25,
+      0.75
+    ],
+    "fth3_regimes": [
+      "Cold_AssociativePair",
+      "Critical_SingleDisambig",
+      "Hot_BasinEscape"
+    ],
+    "fth3_m_dev": 64,
+    "fth3_m_transfer": 256,
+    "fth3_trials_per_cell": 20,
+    "fth3_trials_per_cell_grid": 12,
+    "fth3_trials_phase_swap": 16,
+    "fth3_rival_cos": 0.65,
+    "fth3_crit_tgt_weight": 0.932,
+    "fth3_crit_orth_weight": 0.362,
+    "fth3_cold_noise": 0.05,
+    "fth3_crit_noise": 0.03,
+    "fth3_hot_noise": 0.04,
+    "fth3_init_amp_free": 0.14,
+    "fth3_init_amp_stale": 1.34,
+    "fth3_init_amp_bg_hot": 0.03,
+    "fth3_grid_T": [
+      0.0,
+      0.02,
+      0.06,
+      0.14,
+      0.26,
+      0.4,
+      0.56,
+      0.72,
+      0.9
+    ],
+    "fth3_grid_hbar": [
+      0.36,
+      0.46,
+      0.56,
+      0.66,
+      0.74,
+      0.8,
+      0.85,
+      0.89,
+      0.93
+    ],
+    "fth4_m_bank": 32,
+    "fth4_n_day1": 12,
+    "fth4_n_assoc_d1": 6,
+    "fth4_n_seq_pairs": 3,
+    "fth4_cycles": 2,
+    "fth4_trials_per_phase": 6,
+    "fth4_z0_outer_sq": 0.67,
+    "fth4_imm_seed_norm": 0.04,
+    "fth4_day2_cos_thresh": 0.75
+  },
+  "body_config": {
+    "dim": 64,
+    "d_outer": 16,
+    "wire_ang_scale": 0.85,
+    "pm_mu": -0.35,
+    "pm_g": 1.6,
+    "pm_s": 1.0,
+    "pm_strike_gain": 0.75,
+    "pm_dt": 0.14,
+    "pm_n_steps": 12,
+    "pm_occ_slope": 16.0,
+    "pm_occ_rho_mid": 0.55,
+    "pm_drive_slope": 14.0,
+    "pm_drive_thresh": 0.5,
+    "pm_beat_slope": 36.0,
+    "pm_beat_cos_thresh": 0.85,
+    "pm_cnt_slope": 14.0,
+    "ep_h_dim": 24,
+    "ep_alpha_h": 2.2,
+    "ep_lambda4_h": 0.5,
+    "ep_alpha_y": 2.2,
+    "ep_lambda4_y": 0.5,
+    "ep_g_mouth": 0.65,
+    "ep_dt": 0.14,
+    "ep_tick_carry": 0.25,
+    "ep_train_settle_steps": 14,
+    "ep_nudge_steps": 10,
+    "ep_fd_settle_steps": 110,
+    "ep_beta": 0.08,
+    "ep_act_temp": 0.35,
+    "ep_weight_decay": 0.008,
+    "commit_elig_gamma": 0.985,
+    "homeo_dt": 0.032,
+    "homeo_alpha_0": 4.0,
+    "homeo_g_max": 6.2,
+    "homeo_k_gate": 36.0,
+    "homeo_gamma_lat": 1.6,
+    "homeo_lat_thresh": 0.15,
+    "homeo_c_bist": 6.0,
+    "homeo_lam_5": 2.1,
+    "homeo_k_sync": 7.5,
+    "homeo_k_sens": 5.0,
+    "homeo_c_crit": 0.14,
+    "homeo_nov_k": 0.35,
+    "homeo_nov_offset": 0.55,
+    "homeo_omega_span": 0.8,
+    "homeo_alpha_plastic": 0.8,
+    "homeo_amp_noise_scale": 0.32,
+    "homeo_phase_noise_scale": 1.6,
+    "homeo_probe_steps": 28,
+    "homeo_main_steps": 64,
+    "homeo_probe_T": 0.0,
+    "homeo_probe_hbar": 0.55,
+    "homeo_theta_lit": 0.8,
+    "homeo_cold_sync_cos": 0.7,
+    "life_maturity_slope": 14.0,
+    "life_maturity_theta": 0.45,
+    "life_imm_a": 0.72,
+    "life_imm_c": 3.6,
+    "life_imm_lam": 1.4,
+    "life_imm_wta_gamma": 8.5,
+    "life_imm_wta_thresh": 0.45,
+    "life_imm_plastic_p_th": 0.65,
+    "life_imm_plastic_eta": 1.85,
+    "life_imm_plastic_max": 0.99,
+    "life_mat_plastic_p_th": 0.05,
+    "life_mat_plastic_sat": 0.022,
+    "life_mat_plastic_rate": 2.8,
+    "life_hebb_pull": 1.16,
+    "life_hebb_decay": 0.92,
+    "life_hot_explore_min": 0.04,
+    "answer_homeo_kappa": 1.05,
+    "satcap_hbar_max": 0.96,
+    "satcap_damp_alpha": 0.65
+  },
+  "primary_contrasts": [
+    [
+      "FTH_1_PacemakerLatch_vs_BestBaseline_InSubspaceEqualNormAcc",
+      "FTH-1",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "FTH_2_GatedWireGatedCredit_vs_Best2x2AbelianBaseline_All4Acc",
+      "FTH-2",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "FTH_3_EndogenousUnsupC4_vs_81ptBestStatic_EqualNormScaleTransfer",
+      "FTH-3",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "FTH_4_EndogenousMultiphaseNonAbelian_vs_BestComparator_JointLifeScore",
+      "FTH-4",
+      "positive",
+      "wilcoxon"
+    ]
+  ],
+  "secondary_contrasts": [
+    [
+      "S1_FTH1_PacemakerLatch_vs_SubspacePow8_InSubspaceLag32Acc",
+      "FTH-1",
+      "positive"
+    ],
+    [
+      "S2_FTH2_NonAbelianOrderPairABBA_vs_AbelianNonIdWire",
+      "FTH-2",
+      "positive"
+    ],
+    [
+      "S3_FTH3_WorstCellMinRegime_M256_ZeroRetuneTransfer",
+      "FTH-3",
+      "positive"
+    ],
+    [
+      "S4_FTH4_PhysicalLangevinThermalProtection_Day1Ret_vs_AlwaysHot",
+      "FTH-4",
+      "positive"
+    ]
+  ],
+  "empirical_gate_specs": [
+    [
+      "fth1_pacemaker_latch_beats_ema_and_subspacepow8",
+      "temporal_equal_norm",
+      "commit>=0.85 & margin>=+0.15 & lag32_vs_sub8>=+0.20"
+    ],
+    [
+      "fth2_2x2_and_nonabelian_beats_abelian_nonid",
+      "temporal_2x2_wire",
+      "full>=0.85 & credit>=+0.15 & wm>=+0.15 & vs_abelian>=+0.15 & abba>=+0.30"
+    ],
+    [
+      "fth3_equal_norm_unsup_c4_beats_81pt_static_all_4_slices",
+      "homeostat_factorial",
+      "occ25>+0.20 & occ75>+0.20 & M64>+0.20 & M256>+0.20"
+    ],
+    [
+      "fth3_zero_retune_m256_worst_cell_phase_swap_and_oracle_static",
+      "homeostat_transfer",
+      "min64>=0.78 & min256>=0.78 & swap>=0.80 & swap_diff>+0.20 & beats_oracle_static"
+    ],
+    [
+      "fth3_equal_norm_81pt_static_3way_impossibility_ceiling",
+      "homeostat_impossibility",
+      "minR<0.35 & maxR>=0.75 & mean<=0.65"
+    ],
+    [
+      "fth4_multiphase_life_all_3_components_strong",
+      "homeostat_life",
+      "util>=0.82 & d1>=0.82 & d2>=0.78"
+    ],
+    [
+      "fth4_beats_best_comp_static_and_openloop_wrongphase",
+      "homeostat_closed_loop",
+      "vs_best>=+0.12 & vs_openloop>=+0.20 & vs_static>=+0.20"
+    ],
+    [
+      "fth4_uncancelled_nonabelian_wire_and_thermal_erosion",
+      "homeostat_wire_thermal",
+      "vs_abelian_wire>=+0.10 & seq_abba>=+0.30 & thermal_d1_drop>=+0.25"
+    ]
+  ],
+  "unit_check_specs": [
+    [
+      "zero_bare_asserts_all_executed_files",
+      "hygiene",
+      "== 0"
+    ],
+    [
+      "zero_forbidden_ast_and_argmax_text_in_d447_body",
+      "body_purity",
+      "ast==0 & text_argmax==0"
+    ],
+    [
+      "zero_if_regime_arm_T_ast_in_fth4_and_body",
+      "branch_purity",
+      "fth4_if==0 & body_bad==0"
+    ],
+    [
+      "pure_physics_ast_clean_all_executed_files",
+      "hygiene",
+      "== True"
+    ],
+    [
+      "live_setprofile_zero_pickle_and_banned",
+      "hygiene",
+      "dev(44701) & fresh(44711 in fresh mode) clean"
+    ],
+    [
+      "seed_disjointness_clean_d400_to_d446",
+      "custody",
+      "== True"
+    ],
+    [
+      "py_vs_pyo_bit_exact",
+      "determinism",
+      "== True"
+    ],
+    [
+      "dp_wilcoxon_unit_check_verified",
+      "numerical_identity",
+      "== True"
+    ],
+    [
+      "no_duplicate_contrast_vectors_all_8",
+      "statistical_hygiene",
+      "n_duplicates == 0"
+    ],
+    [
+      "strict_equal_unit_norm_fth1_fth2_and_all_3_fth3_regimes",
+      "construction",
+      "max| ||x||-1 | <= 1e-14"
+    ],
+    [
+      "fth1_so64_prototype_rotation_invariance_and_matched_subproj",
+      "construction",
+      "rot_diff<1e-13 & |t0-dist|<0.05 & std(w^8)>0.10"
+    ],
+    [
+      "so64_nonabelian_vs_abelian_nonid_wire_algebra",
+      "construction",
+      "orth<1e-12 & |det-1|<1e-12 & na_comm>4 & ab_comm<=1e-13 & ab_nid>4 & drift==0"
+    ],
+    [
+      "ep_and_full_episode_bptt_fd_gradcheck_cos_ge_0999999",
+      "analytic_ep",
+      "ep>=0.999999 & bptt1>=0.999999 & bptt2>=0.999999"
+    ],
+    [
+      "fth3_dynamical_nov_and_R_amplitude_sensitivity",
+      "dynamical_emergence",
+      "|d_nov|>0.50 & |d_R|>0.50 for identical x"
+    ],
+    [
+      "fth3_uniform_init_phases_and_unsupervised_3means_order_inv",
+      "construction",
+      "R_init_M64<0.28 & M256<0.16 & perm_diff<=1e-14"
+    ],
+    [
+      "answer_homeostasis_binding_satcap_and_selection_sha256",
+      "custody_and_caps",
+      "raw>1.05 & cap<=1.05 & hbar<=0.96 & sha_ok"
+    ]
+  ],
+  "n_locked_files": 11,
+  "locked_files": {
+    "code/__init__.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d447_final_temporal_and_homeostat_integration/__init__.py",
+      "sha256": "118e6ae2ab90c2b20f2944ff617fabffde61d2c4569bbfc2d03a74ad68c47fd1"
+    },
+    "code/d447_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d447_final_temporal_and_homeostat_integration/d447_body.py",
+      "sha256": "6a25660b63dbc2f4278a087b4ea62941f2f4f3ec2b70bc2cbba771ebf0e5092d"
+    },
+    "code/d447_probes.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d447_final_temporal_and_homeostat_integration/d447_probes.py",
+      "sha256": "ebfbf2a65ab57bcd474124567ff1b2068bd55a7c57218e1d4059951679161edc"
+    },
+    "code/check_seed_disjointness.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d447_final_temporal_and_homeostat_integration/check_seed_disjointness.py",
+      "sha256": "31674e527e50d54d45402866c598bb403a63f9f3be22acb1a0fafb8fa5fac72e"
+    },
+    "code/generate_report.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d447_final_temporal_and_homeostat_integration/generate_report.py",
+      "sha256": "6d8cab860ad198f4835ec3492e9f2365a9d120f34cafa059af89deb80a3c7bc8"
+    },
+    "code/run_d447.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d447_final_temporal_and_homeostat_integration/run_d447.py",
+      "sha256": "10eb0cd1a5270f9a09fc3b16cf1cf6164e36c6daf6a6e37b53af1fa9dd8b0ab7"
+    },
+    "dev/artifacts/dev_selected_hyperparams.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d447_final_temporal_and_homeostat_integration/artifacts/dev_selected_hyperparams.json",
+      "sha256": "9f2b9eeb63070f0d4b95df6ff3c8ba1352222d8f9b1e7ce2f491acb78765df37"
+    },
+    "dev/artifacts/results_dev.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d447_final_temporal_and_homeostat_integration/artifacts/results_dev.json",
+      "sha256": "cc609577bf921989fd3204ac7380bd702f6d24b2c1d6fe90c67d6a2419b914d2"
+    },
+    "dev/artifacts/REPORT_DEV.md": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d447_final_temporal_and_homeostat_integration/artifacts/REPORT_DEV.md",
+      "sha256": "b1be9b2fca88b824827690ac6c5cd0e214769a912f8884a99c0effde2f6e61d0"
+    },
+    "dev/artifacts/seed_disjointness.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d447_final_temporal_and_homeostat_integration/artifacts/seed_disjointness.json",
+      "sha256": "e489a4a98265dd24fa174a72278382580cc942f3ab4bbca7e8f10f3f1fec640b"
+    },
+    "dev/artifacts/py_pyo_parity_dev.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d447_final_temporal_and_homeostat_integration/artifacts/py_pyo_parity_dev.json",
+      "sha256": "bc0937d3d6b8d45b88fc4d4fe2a651847c37abadf0b94621aef80cc953ebbe77"
+    }
+  }
+}
