@@ -1,0 +1,465 @@
+{
+  "study_id": "d444_cured_learning_and_mouth_integration",
+  "timestamp_utc": "2026-12-03T13:30:17Z",
+  "python_version": "3.11.2",
+  "numpy_version": "2.3.5",
+  "foldcore_archive_version": "0.2.2",
+  "dev_seeds": [
+    44401,
+    44402,
+    44403,
+    44404,
+    44405
+  ],
+  "fresh_seeds": [
+    44411,
+    44412,
+    44413,
+    44414,
+    44415,
+    44416,
+    44417,
+    44418,
+    44419,
+    44420,
+    44421,
+    44422,
+    44423,
+    44424,
+    44425,
+    44426,
+    44427,
+    44428,
+    44429,
+    44430
+  ],
+  "fresh_files_present_at_lock": [],
+  "selection_sha256": "4682f94373d5a37627a9ba4728efd5911e7ae8330cda801dcc896db13a2020e5",
+  "d444_config": {
+    "dim": 64,
+    "d_outer": 16,
+    "clm1_n_classes": 6,
+    "clm1_in_dim": 16,
+    "clm1_h_dim": 24,
+    "clm1_modes_per_class": 3,
+    "clm1_n_train": 180,
+    "clm1_n_test": 240,
+    "clm1_epochs_centered": 14,
+    "clm1_epochs_uncentered": 21,
+    "clm1_batch_size": 18,
+    "clm1_obs_sigma": 0.25,
+    "clm1_thermal_sigma": 0.18,
+    "clm1_eps_sweep": [
+      0.0,
+      0.3,
+      0.8,
+      1.6,
+      2.4
+    ],
+    "clm1_s1_overlay_eps": 1.6,
+    "clm1_alpha_h": 1.25,
+    "clm1_lambda4_h": 1.35,
+    "clm1_alpha_y": 1.15,
+    "clm1_lambda4_y": 1.35,
+    "clm1_g_mouth": 0.42,
+    "clm1_dt": 0.06,
+    "clm1_train_settle_steps": 45,
+    "clm1_test_settle_steps": 70,
+    "clm1_fd_betas": [
+      0.05,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "clm1_grid_betas": [
+      0.15,
+      0.3,
+      0.55,
+      0.9,
+      1.4,
+      2.2
+    ],
+    "clm1_grid_etas": [
+      0.08,
+      0.18,
+      0.38,
+      0.7,
+      1.15,
+      1.85
+    ],
+    "clm2_dim": 64,
+    "clm2_rank": 8,
+    "clm2_replay_pairs": 4,
+    "clm2_sig_x": 1.6,
+    "clm2_sig_y": 0.85,
+    "clm2_obs_sigma": 0.08,
+    "clm2_mix_alpha": 0.7,
+    "clm2_conflict_coeff": 0.7,
+    "clm2_d1_train_per_axis": 25,
+    "clm2_d1_test_per_axis": 20,
+    "clm2_d2_mix_train_per_axis": 16,
+    "clm2_d2_pure_train_per_axis": 8,
+    "clm2_d2_test_per_axis": 16,
+    "clm2_batch_size": 16,
+    "clm2_d1_epochs": 12,
+    "clm2_d1_eta": 0.55,
+    "clm2_d2_epochs": 12,
+    "clm2_ep_beta": 0.25,
+    "clm2_ep_dt": 0.1,
+    "clm2_ep_steps": 18,
+    "clm2_ep_g_mouth": 0.6,
+    "clm2_wd_lambda": 0.006,
+    "clm2_grid_etas": [
+      0.08,
+      0.25,
+      0.55,
+      0.8,
+      1.8,
+      4.0,
+      6.0
+    ],
+    "clm2_grid_rfs": [
+      0.02,
+      0.05,
+      0.15,
+      0.25,
+      0.5,
+      0.67,
+      0.8,
+      0.9
+    ],
+    "clm3_block_dim": 16,
+    "clm3_n_words_per_block": 4,
+    "clm3_zipf_skew": 6,
+    "clm3_epochs": 30,
+    "clm3_g_max": 0.82,
+    "clm3_train_noise": 0.45,
+    "clm3_n_sil_trials": 20,
+    "clm3_sil_steps": 240,
+    "clm3_sil_thresh": 0.2,
+    "clm3_n_rare_trials": 60,
+    "clm3_imp_steps": 6,
+    "clm3_rev_steps": 18,
+    "clm3_rev_norm_thresh": 0.3,
+    "clm3_rev_cos_thresh": 0.55,
+    "clm3_grid_etas": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.38,
+      0.7,
+      1.3
+    ],
+    "clm3_grid_wds": [
+      0.008,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.35,
+      0.55,
+      0.85,
+      1.3,
+      2.2,
+      4.0
+    ],
+    "clm4_k_osc": 8,
+    "clm4_n_easy": 90,
+    "clm4_n_hard": 30,
+    "clm4_delta_easy": 0.8,
+    "clm4_delta_hard": 0.1,
+    "clm4_h_rival": 0.2,
+    "clm4_headstart_lo": 1.8,
+    "clm4_headstart_hi": 2.5,
+    "clm4_c_min_fixed": 0.72,
+    "clm4_dt": 0.15,
+    "clm4_t_max": 260,
+    "clm4_sigma_noise": 0.012,
+    "uc_hollow_trials": 12,
+    "uc_hollow_n_act_list": [
+      1,
+      2,
+      8
+    ],
+    "uc_vault_n_pages": 8,
+    "uc_vault_rows_per_page": 4,
+    "uc_vault_query_sigma": 0.12
+  },
+  "body_config": {
+    "dim": 64,
+    "d_outer": 16,
+    "n_fast_registers": 24,
+    "n_outer_registers": 8,
+    "ep_in_dim": 16,
+    "ep_hidden_dim": 24,
+    "ep_out_dim": 6,
+    "ep_alpha_h": 1.35,
+    "ep_lambda4_h": 0.35,
+    "ep_alpha_y": 1.25,
+    "ep_lambda4_y": 0.3,
+    "ep_dt": 0.06,
+    "ep_settle_steps": 50,
+    "ep_beta": 0.45,
+    "ep_weight_decay_r": 120.0,
+    "mouth_g_scale": 1.0,
+    "mouth_col_cap_kappa": 0.36,
+    "mouth_max_loop_gain": 0.85,
+    "rec_block_dim": 16,
+    "rec_alpha": 1.0,
+    "rec_lambda4": 0.25,
+    "rec_dt": 0.08,
+    "rec_beta": 0.2,
+    "rec_g_max": 0.82,
+    "dt": 0.05,
+    "n_steps": 200,
+    "gamma_inh": 4.2,
+    "theta_lit": 0.25,
+    "sigma_noise": 0.008,
+    "init_amp": 0.04,
+    "amp_max": 4.0,
+    "mu_recall": -0.25,
+    "g_recall": 14.0,
+    "recall_drive_power": 2.0,
+    "r_gap_rest": 0.025,
+    "lohe_dt": 0.15,
+    "lohe_c_min": 0.72,
+    "lohe_t_max": 260,
+    "lohe_sigma_noise": 0.012,
+    "birth_trace_norm": 0.05,
+    "in_use_norm_thresh": 0.2
+  },
+  "primary_contrasts": [
+    [
+      "CLM_1_CenteredEP_vs_ComputeMatchedUncenteredEP_TestAcc",
+      "CLM-1",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "CLM_2_ProtectedOjaEP_vs_BestByteMatchedReplay_ContinualHMean",
+      "CLM-2",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "CLM_3_LocalSpecCapMouth_vs_UncappedDevGrid_JointSilenceReverb",
+      "CLM-3",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "CLM_4_AdaptiveLeaderContrast_vs_BestFixedOrZeroContrast_OverallAcc",
+      "CLM-4",
+      "positive",
+      "wilcoxon"
+    ]
+  ],
+  "secondary_contrasts": [
+    [
+      "S1_CLM1_HardOff_vs_StaticOverlayEps16_TestAcc",
+      "CLM-1",
+      "positive"
+    ],
+    [
+      "S2_CLM2_ProtectedOja_vs_ReplayCentroid_KerPhiDay1Cos",
+      "CLM-2",
+      "positive"
+    ],
+    [
+      "S3_CLM3_LocalSpecCap_vs_UncappedBestSilent_RareReverbAcc",
+      "CLM-3",
+      "positive"
+    ],
+    [
+      "S4_CLM4_AdaptiveLeaderContrast_vs_BestFixedT_HardAcc",
+      "CLM-4",
+      "positive"
+    ],
+    [
+      "S5_CLM4_AdaptiveLeaderContrast_vs_ZeroContrastCmin0_OverallAcc",
+      "CLM-4",
+      "positive"
+    ],
+    [
+      "S6_CLM2_ProtectedOja_vs_ReplayCentroid_Day2UperpPlasticityCos",
+      "CLM-2",
+      "positive"
+    ]
+  ],
+  "empirical_gate_specs": [
+    [
+      "clm1_obeta2_vs_obeta_empirical_scaling",
+      "ep_physics_check",
+      "slope_c>=1.85 & slope_u<=1.15 & ratio>5"
+    ],
+    [
+      "clm1_eps_dose_response_and_sign_null",
+      "ep_physics_check",
+      "acc(0)-acc(2.4)>0.10 & sign_max<0.25"
+    ],
+    [
+      "clm2_oja_noisy_recovery_and_continual_cos",
+      "continual_physics_check",
+      "rel_err<0.15 & d1>=0.85 & d2>=0.80"
+    ],
+    [
+      "clm3_zipf_skew_impossibility_and_mse_cal",
+      "mouth_physics_check",
+      "cap_sil>=0.95 & cap_rare>=0.80 & unc_joint<0.45 & mse_unc>=0.90"
+    ],
+    [
+      "clm4_adaptive_hard_gt_easy_and_budget_match",
+      "halting_physics_check",
+      "min_dt>40 & hard>=0.90 & easy>=0.95 & mean_t<=t_ceil+3"
+    ],
+    [
+      "clm4_zero_contrast_cmin0_false_commit",
+      "negative_control",
+      "cmin0_mean_acc < 0.15"
+    ]
+  ],
+  "unit_check_specs": [
+    [
+      "zero_bare_asserts_all_executed_files",
+      "hygiene",
+      "== 0"
+    ],
+    [
+      "zero_forbidden_linalg_sort_argmax_in_d444_body",
+      "body_purity",
+      "ast==0 & text_argmax==0"
+    ],
+    [
+      "pure_physics_ast_clean_all_executed_files",
+      "hygiene",
+      "== True"
+    ],
+    [
+      "live_sys_setprofile_zero_banned_on_full_seed",
+      "runtime_purity",
+      "full_seed & 0 banned/pickle"
+    ],
+    [
+      "seed_disjointness_clean",
+      "custody",
+      "== True"
+    ],
+    [
+      "py_vs_pyo_bit_exact",
+      "determinism",
+      "== True"
+    ],
+    [
+      "dp_wilcoxon_unit_check_verified",
+      "numerical_identity",
+      "== True"
+    ],
+    [
+      "body_wire_rodrigues_givens_oja_serialization",
+      "construction",
+      "== True"
+    ],
+    [
+      "ep_5block_and_mouth_fd_gradcheck_and_sign_cos",
+      "analytic_identity",
+      "ep5 & rec cos>0.9999, sign<-0.9999"
+    ],
+    [
+      "subcritical_hollow_n_act_1_2_8_unit_check",
+      "analytic_identity",
+      "hol==1.0 (200&500) & mut_n1==0.0"
+    ],
+    [
+      "haar_so64_product_bundle_vault_unit_check",
+      "construction",
+      "err<1e-12 & Qt==1.0 & Qw<=0.25 & mut==0"
+    ],
+    [
+      "mouth_local_gershgorin_cap_projection_check",
+      "construction",
+      "row_l1<=0.82 & eigmax<=0.82"
+    ],
+    [
+      "clm2_total_byte_budget_exact_4096_match",
+      "fairness_invariant",
+      "prot==4096 & cen4==4096 & ex4==4096"
+    ],
+    [
+      "selection_sha256_recomputed_and_lock_custody",
+      "custody",
+      "sha256 exact match & dev_seeds match"
+    ]
+  ],
+  "n_locked_files": 17,
+  "locked_files": {
+    "code/__init__.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d444_cured_learning_and_mouth_integration/__init__.py",
+      "sha256": "3437a273c46d5a045874c69cfbd8093504e2000429a887513378ee424dfa9dfb"
+    },
+    "code/d444_vault.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d444_cured_learning_and_mouth_integration/d444_vault.py",
+      "sha256": "fec353839e70e110dd31913e1e5978cf6fe4ca3b164efe2c42cd7e7ca21ee6c6"
+    },
+    "code/d444_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d444_cured_learning_and_mouth_integration/d444_body.py",
+      "sha256": "7c4939cafe17e2f51ef8696d2fe4276e16a3854a9902b3c4bf0c997a7ee6dc19"
+    },
+    "code/d444_probes.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d444_cured_learning_and_mouth_integration/d444_probes.py",
+      "sha256": "66597534bd787bf54f43d39311d3244c097c35150da8cd14f38eb1f6b82e4db0"
+    },
+    "code/check_seed_disjointness.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d444_cured_learning_and_mouth_integration/check_seed_disjointness.py",
+      "sha256": "3f7660adc3c821e812b990835f6d4aa44f3121d67a7f17713e91d852c534b703"
+    },
+    "code/generate_report.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d444_cured_learning_and_mouth_integration/generate_report.py",
+      "sha256": "46b23ad82285c20add457c1f5f4b19253fb52150a340378e1bd74dffa8d21741"
+    },
+    "code/run_d444.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d444_cured_learning_and_mouth_integration/run_d444.py",
+      "sha256": "8e47efea2298dcfde8da5ce926d0cc4b3a4a88a3daf3d706fdc61816f5a89671"
+    },
+    "dev/artifacts/dev_selected_hyperparams.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d444_cured_learning_and_mouth_integration/artifacts/dev_selected_hyperparams.json",
+      "sha256": "d27f7c92269f6ff20bf47befe215c8cca98f777a3aea7f4be96ffdc29d92458a"
+    },
+    "dev/artifacts/results_dev.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d444_cured_learning_and_mouth_integration/artifacts/results_dev.json",
+      "sha256": "14bfbeb356e6fa1bd385c042af36ed4ca37d1467e0ce7f7ef514ecc4b67e4c57"
+    },
+    "dev/artifacts/REPORT_DEV.md": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d444_cured_learning_and_mouth_integration/artifacts/REPORT_DEV.md",
+      "sha256": "0aafa4d5cc1c6785f614edf5bb39c4660b4443e4758c01a0a61dcbd4c7f494a8"
+    },
+    "dev/artifacts/seed_disjointness.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d444_cured_learning_and_mouth_integration/artifacts/seed_disjointness.json",
+      "sha256": "58427719917b21e8d69497fb48f9e4636135d8a5ac93573696b3b81a87b045bb"
+    },
+    "dev/artifacts/py_pyo_parity_dev.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d444_cured_learning_and_mouth_integration/artifacts/py_pyo_parity_dev.json",
+      "sha256": "e08316400023c1f16b1091343ea4d4fc6c24e56aa101e9b5c39678cf73790390"
+    },
+    "external_module/clr_runtime/__init__.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "external_module/foldcore_archive/__init__.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/__init__.py",
+      "sha256": "ca62d62188fbfbd26b96f49a018bda43113485a4dca008d07270560ddf7c0b2a"
+    },
+    "external_module/foldcore_archive/contracts.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/contracts.py",
+      "sha256": "0fd2bcb13c359e4021551e46f63f8419282c048beda6a11991a30d7c06bbea1c"
+    },
+    "external_module/foldcore_archive/foldcore_vault.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/foldcore_vault.py",
+      "sha256": "3831009c7b402a38f42af48ffde272d764fef3d23439c68b26ead29653b9a119"
+    },
+    "external_module/foldcore_archive/portable_o_d_codec.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/portable_o_d_codec.py",
+      "sha256": "8025bfbf46f9cc54b08c1748a0315ee4f03a382aead7064c57234dfc5329e256"
+    }
+  }
+}
