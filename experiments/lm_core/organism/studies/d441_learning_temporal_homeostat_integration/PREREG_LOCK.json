@@ -1,0 +1,493 @@
+{
+  "study_id": "d441_learning_temporal_homeostat_integration",
+  "timestamp_utc": "2026-12-03T08:32:18Z",
+  "python_version": "3.11.2",
+  "numpy_version": "2.3.5",
+  "foldcore_archive_version": "0.2.2",
+  "dev_seeds": [
+    44101,
+    44102,
+    44103,
+    44104,
+    44105
+  ],
+  "fresh_seeds": [
+    44111,
+    44112,
+    44113,
+    44114,
+    44115,
+    44116,
+    44117,
+    44118,
+    44119,
+    44120,
+    44121,
+    44122,
+    44123,
+    44124,
+    44125,
+    44126,
+    44127,
+    44128,
+    44129,
+    44130
+  ],
+  "fresh_files_present_at_lock": [],
+  "d441_config": {
+    "dim": 64,
+    "d_outer": 16,
+    "lth1_n_classes": 6,
+    "lth1_in_dim": 16,
+    "lth1_h_dim": 24,
+    "lth1_n_train": 180,
+    "lth1_n_test": 240,
+    "lth1_epochs": 14,
+    "lth1_batch_size": 12,
+    "lth1_obs_sigma": 0.26,
+    "lth1_beta_train": 0.5,
+    "lth1_eta": 0.48,
+    "lth1_thermal_sigma": 0.032,
+    "lth1_overlay_eps": 0.92,
+    "lth1_homeostat_drift": 0.48,
+    "lth2_in_dim": 24,
+    "lth2_h_dim": 24,
+    "lth2_n_classes": 6,
+    "lth2_shared_weight": 0.72,
+    "lth2_train_per_stage": 96,
+    "lth2_test_per_stage": 120,
+    "lth2_obs_sigma": 0.3,
+    "lth2_epochs_stage_a": 14,
+    "lth2_epochs_stage_bc": 12,
+    "lth2_batch_size": 12,
+    "lth2_eta": 0.4,
+    "lth2_innov_lambda": 0.25,
+    "lth2_replay_frac": 0.5,
+    "lth2_hollow_trials": 12,
+    "lth2_vault_n_pages": 8,
+    "lth2_vault_rows_per_page": 4,
+    "lth3_n_contexts": 4,
+    "lth3_n_actions": 4,
+    "lth3_delays": [
+      8,
+      16,
+      32
+    ],
+    "lth3_n_train_ep": 360,
+    "lth3_n_test_ep": 120,
+    "lth3_obs_sigma": 0.3,
+    "lth3_best_dev_rho": 0.97,
+    "lth3_distractor_mix": 0.3,
+    "lth3_eta_elig": 0.12,
+    "lth3_gamma_elig": 0.97,
+    "lth3_twohop_delay": 16,
+    "lth3_twohop_train_ep": 480,
+    "lth3_twohop_test_ep": 120,
+    "lth4_m_base": 64,
+    "lth4_m_scale": 256,
+    "lth4_queries_per_regime": 24,
+    "lth4_cold_sigma": 0.58,
+    "lth4_crit_in_sigma": 0.18,
+    "lth4_crit_near_cos": 0.8,
+    "lth4_hot_decoy_bias": 0.18,
+    "lth4_hot_trials_per_probe": 6,
+    "lth4_best_static_T": 0.005,
+    "lth4_best_static_h_bar": 0.84,
+    "lth4_best_static_mu": 0.85,
+    "lth5_m_hot": 24,
+    "lth5_m_cold": 48,
+    "lth5_m_total": 72,
+    "lth5_manifold_dim": 10,
+    "lth5_concepts_per_day": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "lth5_exposures_per_concept": 3,
+    "lth5_sigma_obs": 0.4,
+    "lth5_sigma_test": 0.35,
+    "lth5_sensor_ambient_sigma": 0.25,
+    "lth5_test_cues_per_concept": 3,
+    "lth5_sleep_replay_h_bar": 0.3,
+    "lth5_sleep_orth_steps": 4,
+    "lth5_sleep_orth_eta": 0.05,
+    "lth6_n_classes": 6,
+    "lth6_in_dim": 16,
+    "lth6_h_dim": 24,
+    "lth6_obs_sigma": 0.3,
+    "lth6_train_per_domain": 96,
+    "lth6_test_per_domain": 120,
+    "lth6_epochs_d1": 10,
+    "lth6_epochs_d23": 10,
+    "lth6_batch_size": 12,
+    "lth6_eta_mouth": 1.05,
+    "lth6_unbounded_g_mouth": 2.65,
+    "lth6_s12_c_min_fixed": 0.8,
+    "lth6_s12_n_queries": 24,
+    "lth6_s12_hard_rival_cos": 0.88,
+    "lth6_s12_query_sigma": 0.18,
+    "lth6_s12_g_recall": 5.0,
+    "lth6_s12_dt": 0.015
+  },
+  "body_config": {
+    "dim": 64,
+    "d_outer": 16,
+    "n_fast_registers": 64,
+    "n_outer_registers": 8,
+    "ep_in_dim": 16,
+    "ep_hidden_dim": 24,
+    "ep_out_dim": 6,
+    "ep_alpha_h": 1.45,
+    "ep_lambda4_h": 0.45,
+    "ep_alpha_y": 1.35,
+    "ep_lambda4_y": 0.35,
+    "ep_dt": 0.08,
+    "ep_settle_steps": 90,
+    "ep_beta": 0.45,
+    "ep_beta_fd": 0.02,
+    "ep_weight_decay_r": 120.0,
+    "mouth_kappa_clamp": 1.0,
+    "mouth_b_scale": 1.0,
+    "mouth_g_scale": 0.36,
+    "mouth_col_cap_kappa": 0.85,
+    "mouth_max_loop_gain": 0.9,
+    "dt": 0.05,
+    "n_steps": 90,
+    "g_drive": 8.0,
+    "gamma_inh": 4.2,
+    "theta_lit": 0.25,
+    "sigma_noise": 0.008,
+    "init_amp": 0.04,
+    "amp_max": 4.0,
+    "mu_recall": 0.6,
+    "g_recall": 14.0,
+    "recall_drive_power": 2.0,
+    "gap_steps": 20,
+    "lambda_gap": 6.0,
+    "r_gap_rest": 0.025,
+    "adaptive_t_min": 2,
+    "adaptive_t_max": 180,
+    "adaptive_c_min": 0.65,
+    "adaptive_k_hold": 4,
+    "birth_trace_norm": 0.05,
+    "in_use_norm_thresh": 0.2,
+    "sleep_replay_h_bar": 0.72,
+    "sleep_orth_steps": 6,
+    "sleep_orth_eta": 0.14,
+    "homeostat": {
+      "t_cold": 0.005,
+      "h_bar_cold": 0.72,
+      "mu_cold": 0.45,
+      "t_crit": 0.012,
+      "h_bar_crit": 0.885,
+      "mu_crit": 0.25,
+      "t_hot": 2.35,
+      "h_bar_hot": 0.08,
+      "mu_hot": 1.25,
+      "fam_margin_thresh": 0.38,
+      "fam_margin_width": 0.06,
+      "crowd_rho_lo": 0.38,
+      "crowd_rho_hi": 0.56
+    }
+  },
+  "primary_contrasts": [
+    [
+      "LTH_1_HardOffCenteredEP_vs_BestFlawedArm_TestAcc",
+      "LTH-1",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "LTH_2_ProtectedSegregatedEP_vs_BestBaseline_ContinualHarmonicMean",
+      "LTH-2",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "LTH_3_CommitSlotSymForwardElig_vs_PassiveCarryBestDevRho_DelayedAnd2HopAcc",
+      "LTH-3",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "LTH_4_EndogenousMultiphaseHomeostat_vs_BestStaticDevGrid_M256Score",
+      "LTH-4",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "LTH_5_SleepReplayConsolidation_vs_BestEqualBudget72Competitor_NoisyRecallAcc",
+      "LTH-5",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "LTH_6_OnlineEPAdaptedMouth_vs_BestCompetingArm_Continual3DomainAcc",
+      "LTH-6",
+      "positive",
+      "wilcoxon"
+    ]
+  ],
+  "secondary_contrasts": [
+    [
+      "S1_LTH1_HardOff_vs_OverlayOn_GradCos",
+      "LTH-1",
+      "positive"
+    ],
+    [
+      "S2_LTH1_HardOff_vs_HomeostatDrift_GradCos",
+      "LTH-1",
+      "positive"
+    ],
+    [
+      "S3_LTH2_Protected_vs_Unprotected_StageARetention",
+      "LTH-2",
+      "positive"
+    ],
+    [
+      "S4_LTH2_Protected_vs_ReplayOnly_HarmonicMean",
+      "LTH-2",
+      "positive"
+    ],
+    [
+      "S5_LTH3_CommitSlot_vs_OneStepNull_TwoHopAcc",
+      "LTH-3",
+      "positive"
+    ],
+    [
+      "S6_LTH3_CommitSlot_vs_WrongEventShuffled_CombinedAcc",
+      "LTH-3",
+      "positive"
+    ],
+    [
+      "S7_LTH4_Endogenous_vs_BestStatic_M64_Score",
+      "LTH-4",
+      "positive"
+    ],
+    [
+      "S8_LTH4_RegimeSpecialization_MinStaticPeakAdvantage",
+      "LTH-4",
+      "positive"
+    ],
+    [
+      "S9_LTH5_Sleep_vs_WriteThroughArchive_NoisyRecallAcc",
+      "LTH-5",
+      "positive"
+    ],
+    [
+      "S10_LTH5_Sleep_vs_StayAwakeM72_DenoisedValueCos",
+      "LTH-5",
+      "positive"
+    ],
+    [
+      "S11_LTH6_OnlineMouth_vs_UnboundedNoCap_ContinualAcc",
+      "LTH-6",
+      "positive"
+    ],
+    [
+      "S12_LTH6_FixedCmin_IndependentRNG_HardMinusEasy_HaltingTicks",
+      "LTH-6",
+      "positive"
+    ]
+  ],
+  "sanity_gate_specs": [
+    [
+      "zero_bare_asserts_all_executed_files",
+      "hygiene_check",
+      "== 0"
+    ],
+    [
+      "zero_argmax_sort_or_svd_in_d441_body",
+      "physical_law_check",
+      "== 0"
+    ],
+    [
+      "pure_physics_ast_clean_all_executed_files",
+      "hygiene_check",
+      "== True"
+    ],
+    [
+      "live_zero_scipy_ml_autograd_pickle",
+      "hygiene_check",
+      "== True"
+    ],
+    [
+      "seed_disjointness_clean",
+      "hygiene_check",
+      "== True"
+    ],
+    [
+      "py_vs_pyo_bit_exact",
+      "hygiene_check",
+      "== True"
+    ],
+    [
+      "dp_wilcoxon_unit_check_verified",
+      "numerical_identity",
+      "== True"
+    ],
+    [
+      "s10_body_unit_invariants_passed",
+      "physical_law_check",
+      "== True"
+    ],
+    [
+      "lth1_exact_fd_gradcheck_cos_gt_0999",
+      "physical_law_check",
+      "> 0.999"
+    ],
+    [
+      "lth1_overlay_on_1_over_beta_bias_blowup",
+      "physical_law_check",
+      "> 2.5"
+    ],
+    [
+      "lth1_homeostat_drift_1_over_beta_bias_blowup",
+      "physical_law_check",
+      "> 2.5"
+    ],
+    [
+      "lth1_sign_mutation_null_acc_lt_025",
+      "negative_control",
+      "< 0.25"
+    ],
+    [
+      "lth2_hollow_inhibition_n1_recruits_cleanly",
+      "d440_b1_cure_check",
+      "hollow==1.0 & mutant==0.0"
+    ],
+    [
+      "lth2_haar_so64_vault_geom_err_lt_1e12",
+      "d440_neon_m1_cure_check",
+      "< 1e-12 & ||Q-I||>5"
+    ],
+    [
+      "lth2_haar_so64_vault_symbolic_exact_100pct",
+      "d440_neon_m1_cure_check",
+      "pb==1.0 & mut==0.0"
+    ],
+    [
+      "lth3_mid_delay_causal_ablation_collapse_gt_030",
+      "causal_ablation_check",
+      "> 0.30"
+    ],
+    [
+      "lth3_null_broadcast_sym_force_lt_1e14",
+      "physical_law_check",
+      "< 1e-14"
+    ],
+    [
+      "lth3_i_outer_distractor_drift_exact_zero",
+      "non_interference_check",
+      "== 0.0 & ||Q_in-I||>2"
+    ],
+    [
+      "lth4_switching_cycle_outer_and_active_wire_drift_zero",
+      "non_interference_check",
+      "== 0.0 & ||R-I||>2"
+    ],
+    [
+      "lth4_switching_cycle_recall_loss_lt_001",
+      "non_destructive_switch",
+      "< 0.01 & mouth_cap"
+    ],
+    [
+      "lth5_equal_total_capacity_72_all_arms",
+      "d440_b3_cure_check",
+      "== True"
+    ],
+    [
+      "lth5_active_wire_nonidentity_and_zero_drift",
+      "d440_b3_cure_check",
+      "== 0.0 & ||R-I||>2"
+    ],
+    [
+      "lth5_zero_exact_key_matches_max_cos_lt_098",
+      "d440_b3_cure_check",
+      "< 0.98"
+    ],
+    [
+      "lth6_mouth_exact_fd_gradcheck_cos_gt_0999",
+      "physical_law_check",
+      "> 0.999 & sign<-0.999"
+    ],
+    [
+      "lth6_mouth_backaction_homeostasis_fillerloop_bounds_satisfied",
+      "physical_law_check",
+      "== True"
+    ],
+    [
+      "lth6_s12_hard_and_easy_halting_acc_ge_080",
+      "d440_b5_cure_check",
+      "hard>=0.80 & easy>=0.90 & >cut"
+    ]
+  ],
+  "n_locked_files": 16,
+  "locked_files": {
+    "code/__init__.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d441_learning_temporal_homeostat_integration/__init__.py",
+      "sha256": "e22c3f117539cf0d06b1d3ca4d85fe1d72e43436d550c2837935bb2a2235138a"
+    },
+    "code/d441_vault.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d441_learning_temporal_homeostat_integration/d441_vault.py",
+      "sha256": "e1fc787d060d5d70c554f6db7577da7dfc8ac6d0ed2463eada7b98e1b6ea8493"
+    },
+    "code/d441_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d441_learning_temporal_homeostat_integration/d441_body.py",
+      "sha256": "6aa4fbcaa85ebcbc8bfd70d5acfbdbbd4a2a66bd4965a0be10c837b586001c9e"
+    },
+    "code/d441_probes.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d441_learning_temporal_homeostat_integration/d441_probes.py",
+      "sha256": "88fc8c73001d584040cd4ee0c5be48a94522f86e150b1ea5702848fa0dd61943"
+    },
+    "code/check_seed_disjointness.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d441_learning_temporal_homeostat_integration/check_seed_disjointness.py",
+      "sha256": "5084decdac77a13283910c69cd531847cf809f02d10d8db23d4c7a8bf45c4d81"
+    },
+    "code/generate_report.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d441_learning_temporal_homeostat_integration/generate_report.py",
+      "sha256": "13a1158f283eb6f40525c074a833ff43d66cc602ce32d83129ae9b6558515bad"
+    },
+    "code/run_d441.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d441_learning_temporal_homeostat_integration/run_d441.py",
+      "sha256": "2313ef5b5a8f590f594144336754a3d8c0dd4027d467129d47c9ae9e594cdb58"
+    },
+    "dev/artifacts/results_dev.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d441_learning_temporal_homeostat_integration/artifacts/results_dev.json",
+      "sha256": "7ddd470cc9311f291df45e55752a7d91d34a2ac58b9d95221a305ce89836933b"
+    },
+    "dev/artifacts/REPORT_DEV.md": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d441_learning_temporal_homeostat_integration/artifacts/REPORT_DEV.md",
+      "sha256": "a783aec3a5aae161db6ad3f32480748ce958bd9594f96a6a8fd2df648821dd33"
+    },
+    "dev/artifacts/seed_disjointness.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d441_learning_temporal_homeostat_integration/artifacts/seed_disjointness.json",
+      "sha256": "284cf7d3a98d616f3d6ca6770e97e311f3a68eb57b82988694e48882a97d5e6c"
+    },
+    "dev/artifacts/py_pyo_parity_dev.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d441_learning_temporal_homeostat_integration/artifacts/py_pyo_parity_dev.json",
+      "sha256": "113bed6f0f37271b3cbfbb3707465b99e2f87da90e301caf91039c1771d88fc1"
+    },
+    "external_module/clr_runtime/__init__.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "external_module/foldcore_archive/__init__.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/__init__.py",
+      "sha256": "ca62d62188fbfbd26b96f49a018bda43113485a4dca008d07270560ddf7c0b2a"
+    },
+    "external_module/foldcore_archive/contracts.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/contracts.py",
+      "sha256": "0fd2bcb13c359e4021551e46f63f8419282c048beda6a11991a30d7c06bbea1c"
+    },
+    "external_module/foldcore_archive/foldcore_vault.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/foldcore_vault.py",
+      "sha256": "3831009c7b402a38f42af48ffde272d764fef3d23439c68b26ead29653b9a119"
+    },
+    "external_module/foldcore_archive/portable_o_d_codec.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/portable_o_d_codec.py",
+      "sha256": "8025bfbf46f9cc54b08c1748a0315ee4f03a382aead7064c57234dfc5329e256"
+    }
+  }
+}

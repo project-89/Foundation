@@ -1,0 +1,72 @@
+{
+  "timestamp_utc": "2026-12-03T08:31:50Z",
+  "scan_root": "/Users/parzival/workspace/oneirocom/project89/wt-d441-learning-temporal-homeostat",
+  "dev_seeds": [
+    44101,
+    44102,
+    44103,
+    44104,
+    44105
+  ],
+  "fresh_seeds": [
+    44111,
+    44112,
+    44113,
+    44114,
+    44115,
+    44116,
+    44117,
+    44118,
+    44119,
+    44120,
+    44121,
+    44122,
+    44123,
+    44124,
+    44125,
+    44126,
+    44127,
+    44128,
+    44129,
+    44130
+  ],
+  "self_disjoint": true,
+  "n_prior_stages_checked": 41,
+  "all_prior_stages_disjoint": true,
+  "n_external_json_scanned": 18149,
+  "n_external_py_scanned": 2202,
+  "external_json_overlaps": [],
+  "external_py_overlaps": [],
+  "internal_dev_json_hits": [],
+  "bare_assert_files": [],
+  "d441_body_forbidden_hits": [],
+  "pure_physics_ast_audit": {
+    "files_scanned": [
+      "d441/__init__.py",
+      "d441/check_seed_disjointness.py",
+      "d441/d441_body.py",
+      "d441/d441_probes.py",
+      "d441/d441_vault.py",
+      "d441/generate_report.py",
+      "d441/run_d441.py",
+      "external/clr_runtime/__init__.py",
+      "external/foldcore_archive/__init__.py",
+      "external/foldcore_archive/contracts.py",
+      "external/foldcore_archive/foldcore_vault.py",
+      "external/foldcore_archive/portable_o_d_codec.py"
+    ],
+    "n_files_scanned": 12,
+    "violations": [],
+    "bare_assert_files": [],
+    "d441_body_forbidden_hits": [],
+    "clean": true
+  },
+  "live_runtime_sys_modules": {
+    "invariants_passed": true,
+    "strict_banned_sys_modules_hits": [],
+    "pickle_added_by_d441_imports": false,
+    "pickle_runtime_calls_traced": [],
+    "zero_scipy_ml_autograd_pickle_confirmed": true
+  },
+  "clean": true
+}
