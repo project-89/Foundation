@@ -1,0 +1,86 @@
+{
+  "timestamp_utc": "2026-12-03T14:48:43Z",
+  "scan_root": "/Users/parzival/workspace/oneirocom/project89/wt-d447-final-temporal-homeostat",
+  "dev_seeds": [
+    44701,
+    44702,
+    44703,
+    44704,
+    44705
+  ],
+  "fresh_seeds": [
+    44711,
+    44712,
+    44713,
+    44714,
+    44715,
+    44716,
+    44717,
+    44718,
+    44719,
+    44720,
+    44721,
+    44722,
+    44723,
+    44724,
+    44725,
+    44726,
+    44727,
+    44728,
+    44729,
+    44730
+  ],
+  "self_disjoint": true,
+  "n_prior_stages_checked": 47,
+  "all_prior_stages_disjoint": true,
+  "n_external_json_scanned": 18172,
+  "n_external_py_scanned": 2222,
+  "external_json_overlaps": [],
+  "external_py_overlaps": [],
+  "internal_dev_json_hits": [],
+  "bare_assert_files": [],
+  "d447_body_forbidden_hits": [],
+  "d447_body_argmax_text_count": 0,
+  "fth4_and_body_branch_audit": {
+    "fth4_arm_found": true,
+    "fth4_arm_if_count": 0,
+    "fth4_arm_if_lines": [],
+    "body_bad_branch_hits": [],
+    "clean": true
+  },
+  "pure_physics_ast_audit": {
+    "files_scanned": [
+      "d447/__init__.py",
+      "d447/check_seed_disjointness.py",
+      "d447/d447_body.py",
+      "d447/d447_probes.py",
+      "d447/generate_report.py",
+      "d447/run_d447.py"
+    ],
+    "n_files_scanned": 6,
+    "violations": [],
+    "bare_assert_files": [],
+    "d447_body_forbidden_hits": [],
+    "d447_body_argmax_text_count": 0,
+    "fth4_and_body_branch_audit": {
+      "fth4_arm_found": true,
+      "fth4_arm_if_count": 0,
+      "fth4_arm_if_lines": [],
+      "body_bad_branch_hits": [],
+      "clean": true
+    },
+    "clean": true
+  },
+  "live_runtime_evaluate_dev_seed": {
+    "evaluated_seed": 44701,
+    "unit_checks_passed": true,
+    "strict_banned_sys_modules_hits": [],
+    "pickle_added_by_d447_eval": false,
+    "pickle_runtime_calls_traced": [],
+    "banned_runtime_calls_traced": [],
+    "zero_scipy_ml_autograd_pickle_confirmed": true
+  },
+  "live_runtime_evaluate_fresh_seed": null,
+  "live_runtime_all_clean": true,
+  "clean": true
+}
