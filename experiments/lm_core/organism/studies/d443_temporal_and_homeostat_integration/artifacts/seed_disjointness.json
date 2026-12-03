@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-03T11:47:59Z",
+  "scan_root": "/Users/parzival/workspace/oneirocom/project89/wt-d443-temporal-homeostat",
+  "dev_seeds": [
+    44301,
+    44302,
+    44303,
+    44304,
+    44305
+  ],
+  "fresh_seeds": [
+    44311,
+    44312,
+    44313,
+    44314,
+    44315,
+    44316,
+    44317,
+    44318,
+    44319,
+    44320,
+    44321,
+    44322,
+    44323,
+    44324,
+    44325,
+    44326,
+    44327,
+    44328,
+    44329,
+    44330
+  ],
+  "self_disjoint": true,
+  "n_prior_stages_checked": 43,
+  "all_prior_stages_disjoint": true,
+  "n_external_json_scanned": 18164,
+  "n_external_py_scanned": 2216,
+  "external_json_overlaps": [],
+  "external_py_overlaps": [],
+  "internal_dev_json_hits": [],
+  "bare_assert_files": [],
+  "d443_body_forbidden_hits": [],
+  "d443_body_argmax_text_count": 0,
+  "pure_physics_ast_audit": {
+    "files_scanned": [
+      "d443/__init__.py",
+      "d443/check_seed_disjointness.py",
+      "d443/d443_body.py",
+      "d443/d443_probes.py",
+      "d443/generate_report.py",
+      "d443/run_d443.py"
+    ],
+    "n_files_scanned": 6,
+    "violations": [],
+    "bare_assert_files": [],
+    "d443_body_forbidden_hits": [],
+    "d443_body_argmax_text_count": 0,
+    "clean": true
+  },
+  "live_runtime_evaluate_seed": {
+    "evaluated_seed": 44301,
+    "unit_checks_passed": true,
+    "strict_banned_sys_modules_hits": [],
+    "pickle_added_by_d443_eval": false,
+    "pickle_runtime_calls_traced": [],
+    "banned_runtime_calls_traced": [],
+    "zero_scipy_ml_autograd_pickle_confirmed": true
+  },
+  "clean": true
+}
