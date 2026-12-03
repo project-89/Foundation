@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-03T13:22:57Z",
+  "scan_root": "/Users/parzival/workspace/oneirocom/project89/wt-d445-cured-temporal-homeostat",
+  "dev_seeds": [
+    44501,
+    44502,
+    44503,
+    44504,
+    44505
+  ],
+  "fresh_seeds": [
+    44511,
+    44512,
+    44513,
+    44514,
+    44515,
+    44516,
+    44517,
+    44518,
+    44519,
+    44520,
+    44521,
+    44522,
+    44523,
+    44524,
+    44525,
+    44526,
+    44527,
+    44528,
+    44529,
+    44530
+  ],
+  "self_disjoint": true,
+  "n_prior_stages_checked": 45,
+  "all_prior_stages_disjoint": true,
+  "n_external_json_scanned": 18164,
+  "n_external_py_scanned": 2216,
+  "external_json_overlaps": [],
+  "external_py_overlaps": [],
+  "internal_dev_json_hits": [],
+  "bare_assert_files": [],
+  "d445_body_forbidden_hits": [],
+  "d445_body_argmax_text_count": 0,
+  "pure_physics_ast_audit": {
+    "files_scanned": [
+      "d445/__init__.py",
+      "d445/check_seed_disjointness.py",
+      "d445/d445_body.py",
+      "d445/d445_probes.py",
+      "d445/generate_report.py",
+      "d445/run_d445.py"
+    ],
+    "n_files_scanned": 6,
+    "violations": [],
+    "bare_assert_files": [],
+    "d445_body_forbidden_hits": [],
+    "d445_body_argmax_text_count": 0,
+    "clean": true
+  },
+  "live_runtime_evaluate_seed": {
+    "evaluated_seed": 44501,
+    "unit_checks_passed": true,
+    "strict_banned_sys_modules_hits": [],
+    "pickle_added_by_d445_eval": false,
+    "pickle_runtime_calls_traced": [],
+    "banned_runtime_calls_traced": [],
+    "zero_scipy_ml_autograd_pickle_confirmed": true
+  },
+  "clean": true
+}
