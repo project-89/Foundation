@@ -1,0 +1,150 @@
+{
+  "study_id": "d449_pi_rust_core_and_analog_readiness",
+  "timestamp_utc": "2026-12-03T14:51:03Z",
+  "python_version": "3.11.2",
+  "numpy_version": "2.3.5",
+  "rustc_version": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+  "host_platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dev_seeds": [
+    44901,
+    44902,
+    44903,
+    44904,
+    44905
+  ],
+  "fresh_seeds": [
+    44911,
+    44912,
+    44913,
+    44914,
+    44915,
+    44916,
+    44917,
+    44918,
+    44919,
+    44920,
+    44921,
+    44922,
+    44923,
+    44924,
+    44925,
+    44926,
+    44927,
+    44928,
+    44929,
+    44930
+  ],
+  "fresh_files_present_at_lock": [],
+  "primary_contrasts": [
+    [
+      "PI_A_RustLivingMind_vs_RustOptimizedEbm_LatencyAdvantage_M64",
+      "PI-A",
+      "positive"
+    ],
+    [
+      "PI_B_RustLivingMind_vs_BestBaseline_10kSoak_MeanAcc",
+      "PI-B",
+      "positive"
+    ],
+    [
+      "ANALOG_A_Envelope10Bit_vs_WorstControlOrCliff_ContrastCos",
+      "ANALOG-A",
+      "positive"
+    ]
+  ],
+  "n_locked_files": 23,
+  "locked_files": {
+    "src/__init__.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/__init__.py",
+      "sha256": "f2c82071557c5c718180ca90de0363296038ef06bc461c7cc11eff5b1daf298c"
+    },
+    "src/d449_py_ref.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/d449_py_ref.py",
+      "sha256": "5eb1d955bf3e4402a0560a5325e6a8de4248aa81b7fa0c258ced6c08de8f8423"
+    },
+    "src/test_d449.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/test_d449.py",
+      "sha256": "9e34863bd15ad3084e2ee1f95151309c9a82264602a51e11cba6afa941d2ebef"
+    },
+    "src/run_d449.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/run_d449.py",
+      "sha256": "6eb7db5c147db699c44007185d88ec4bfa0fcbd04f1894f79d60e1f4b25f6966"
+    },
+    "src/PROTOCOL.md": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/PROTOCOL.md",
+      "sha256": "2e3004b14b8e0d6538802cd6b92680cd4727220601e6058ff0d454d245352c67"
+    },
+    "src/living_mind_pi_rs/Cargo.toml": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/Cargo.toml",
+      "sha256": "4eaa40b335c5cc52c2e12836f02736427794b446e0fa4d5e731b84e52d198b1a"
+    },
+    "src/living_mind_pi_rs/Cargo.lock": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/Cargo.lock",
+      "sha256": "54cfa44b36c0951ef08e763cc4e9dd1d7f2dcf616197a2555ac6cfd3e0bfd029"
+    },
+    "src/living_mind_pi_rs/src/lib.rs": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/src/lib.rs",
+      "sha256": "6ddeb600ee457d123db57adabaab8ddd59da37770479ca569e3c25c21ff685c0"
+    },
+    "src/living_mind_pi_rs/src/core.rs": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/src/core.rs",
+      "sha256": "0ed31c227957c741c6dc42a1b8c5288db34d319c8678cb9e731ecc8aac19f474"
+    },
+    "src/living_mind_pi_rs/src/wire.rs": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/src/wire.rs",
+      "sha256": "0e46c503d17a5539f6bce62ec13b9ca54ae3065569b5b0fff67dae29b39ec462"
+    },
+    "src/living_mind_pi_rs/src/learning.rs": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/src/learning.rs",
+      "sha256": "b3c27325999b41d96abe04c3a6e73c0d1550d4f64e3cca1a12c1a151ac8b5044"
+    },
+    "src/living_mind_pi_rs/src/vault.rs": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/src/vault.rs",
+      "sha256": "4b37bcb097c688e34c0ee0fc39425796f76a05c56f50155292d13c8dca6955fc"
+    },
+    "src/living_mind_pi_rs/src/baselines.rs": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/src/baselines.rs",
+      "sha256": "cd7d8755ad93a427592cc2300e8055d8e50d5f9993ab750a9e03d8fa07b76a9d"
+    },
+    "src/living_mind_pi_rs/src/analog_emu.rs": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/src/analog_emu.rs",
+      "sha256": "4ddfcf166418c3dc076de57041b15b89220a70d3fcd642408600b1399c9aae16"
+    },
+    "src/living_mind_pi_rs/src/main.rs": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/src/main.rs",
+      "sha256": "06671adc3f6fe7d1f74fded8b6c7c840b2bda322a85589b2fe1c96af18e9135e"
+    },
+    "src/living_mind_pi_rs/tests/zero_alloc.rs": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/tests/zero_alloc.rs",
+      "sha256": "b15f8074ba94b98a9c08d0fdc948e87783d790d642f1993a97fd6ab5ac6dd7cd"
+    },
+    "dev/artifacts/dev_results.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/artifacts/dev_results.json",
+      "sha256": "6e4225e6fe756f8f1655331e4ad88e143becf10b25d40543c50d7dced309bd7a"
+    },
+    "dev/artifacts/dev_parity_receipt.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/artifacts/dev_parity_receipt.json",
+      "sha256": "b74dc43266611d3e430841e31b9a4ab278e982e855fb0fa141748a8d1c6641e0"
+    },
+    "dev/artifacts/dev_rss_receipt.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/artifacts/dev_rss_receipt.json",
+      "sha256": "46ea07213437ee1a43cc14c9cf95edb8c14bae8a1844c78e871fe3fcd0a4fbe2"
+    },
+    "dev/artifacts/dev_bench_receipt.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/artifacts/dev_bench_receipt.json",
+      "sha256": "2587d07cce29aa8b3125c259c559a5ea686d1d6a529cb2a71a9490b0a1d13916"
+    },
+    "dev/artifacts/dev_soak_receipt.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/artifacts/dev_soak_receipt.json",
+      "sha256": "e20e5f2a3dbb123180f6b88985470b8541b0f169a94dd40a00dc53a1f7687b69"
+    },
+    "dev/artifacts/dev_analog_sweep.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/artifacts/dev_analog_sweep.json",
+      "sha256": "5a790fdb9768a298d3b55b70f3c3f4cd411ef1e253ddd36c9da3d02b16cea61d"
+    },
+    "dev/artifacts/dev_analog_conf_receipt.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/artifacts/dev_analog_conf_receipt.json",
+      "sha256": "62124c6286e0abe4081ef7722b3014ce8c3e68d1e033fd1293bf124a8b1ae225"
+    }
+  }
+}

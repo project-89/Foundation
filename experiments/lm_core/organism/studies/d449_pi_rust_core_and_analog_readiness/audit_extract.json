@@ -1,0 +1,323 @@
+{
+  "study_id": "d449_pi_rust_core_and_analog_readiness",
+  "mode": "fresh",
+  "timestamp_utc": "2026-12-03T14:51:41Z",
+  "elapsed_s": 18.866,
+  "seeds": [
+    44911,
+    44912,
+    44913,
+    44914,
+    44915,
+    44916,
+    44917,
+    44918,
+    44919,
+    44920,
+    44921,
+    44922,
+    44923,
+    44924,
+    44925,
+    44926,
+    44927,
+    44928,
+    44929,
+    44930
+  ],
+  "build_info": {
+    "binary_path": "/Users/parzival/workspace/oneirocom/project89/wt-d449-pi-rust-analog/experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/target/release/living_mind_pi_rs",
+    "binary_size_bytes": 599632,
+    "binary_sha256": "9eff0b90597062d7f044f29361e57e942b57b0aa47a17da71a5633e25a725084",
+    "rustc_version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+  },
+  "cargo_test_release": {
+    "returncode": 0,
+    "total_passed": 16,
+    "warning_count": 0,
+    "clean": true,
+    "warnings": []
+  },
+  "core_rs_purity": {
+    "file": "/Users/parzival/workspace/oneirocom/project89/wt-d449-pi-rust-analog/experiments/lm_core/organism/studies/d449_pi_rust_core_and_analog_readiness/living_mind_pi_rs/src/core.rs",
+    "clean": true,
+    "hits": {}
+  },
+  "python_purity": {
+    "clean": true,
+    "bare_asserts": {},
+    "forbidden_ref_calls": [],
+    "banned_imports": []
+  },
+  "dp_wilcoxon_unit_check": {
+    "verified": true,
+    "n_nz": 9,
+    "num": 74,
+    "den": 512,
+    "p": 0.14453125
+  },
+  "prereg_lock_verification": {
+    "verified": true,
+    "n_verified": 23,
+    "n_total": 23,
+    "mismatches": [],
+    "lock_sha256": "a8ceb85abc70461c5a07f49646221c30bb8b3cd6002012fc5baf14bd9a4bf7b3"
+  },
+  "parity_receipt": {
+    "seed": 44911,
+    "overall_max_abs_diff": 4.614364446098307e-16,
+    "float_parity_le_1e12": true,
+    "per_mechanism_max_abs_diff": {
+      "c0_y_recall": 0.0,
+      "c0_z_re": 0.0,
+      "c0_z_im": 0.0,
+      "c0_power": 0.0,
+      "i_outer_z_ctx": 1.1102230246251565e-16,
+      "scalars_drift_gcap_ema": 0.0,
+      "wire_r_a": 1.942890293094024e-16,
+      "wire_r_push": 1.1102230246251565e-16,
+      "wire_r_a_v": 1.5265566588595902e-16,
+      "wire_pushed_v": 2.7755575615628914e-17,
+      "wire_popped_v": 2.7755575615628914e-17,
+      "ep_g_k": 1.1102230246251565e-16,
+      "ep_g_w": 4.614364446098307e-16,
+      "ep_g_j": 1.1102230246251565e-16,
+      "ep_g_bh": 2.220446049250313e-16,
+      "ep_g_by": 1.1102230246251565e-16,
+      "gershgorin_mat": 2.7755575615628914e-17,
+      "damped_hbar_traj": 0.0,
+      "vault_so64_geom_transport": 1.1102230246251565e-16
+    },
+    "py_max_outer_filler_drift": 0.0,
+    "r3_vault_n_bytes": 7336,
+    "r3_vault_diff_bytes": 0,
+    "r3_vault_rust_sha256": "47e153971093d52b7924f232eea0970fe11db75be531a0ac7031c9d471c1fd75",
+    "r3_vault_python_sha256": "47e153971093d52b7924f232eea0970fe11db75be531a0ac7031c9d471c1fd75",
+    "r3_unrot_independent_diff_bytes": 0,
+    "r3_unrot_rust_sha256": "6c120df56cb1473aa00c4dde2aef87eac44713e6a2aeafecffc2b9f1da85e7e3",
+    "r3_unrot_python_sha256": "6c120df56cb1473aa00c4dde2aef87eac44713e6a2aeafecffc2b9f1da85e7e3",
+    "r3_vault_zero_byte_diff": true,
+    "r3_vault_discrete_fiber_exact": true
+  },
+  "rss_receipt": {
+    "seed": 44911,
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "usr_bin_time_max_rss_bytes": 2588672,
+    "usr_bin_time_peak_footprint_bytes": 2114304,
+    "getrusage_max_rss_bytes": 2555904,
+    "usr_bin_time_max_rss_mb": 2.4688,
+    "pi4_4gb_ram_percent": 0.06027,
+    "real_s": 0.07,
+    "under_32mb_budget": true,
+    "raw_time_l_stderr": "0.07 real         0.07 user         0.00 sys\n             2588672  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                 357  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                  17  involuntary context switches\n           886503337  instructions retired\n           239584700  cycles elapsed\n             2114304  peak memory footprint"
+  },
+  "bench_summary": {
+    "m64": {
+      "lm_median_us_mean": 19.1064,
+      "lm_p95_us_mean": 20.0509,
+      "lm_ticks_per_sec_mean": 52346.0,
+      "lm_recall_acc_mean": 1.0,
+      "lm_recall_cos_mean": 0.999979,
+      "lm_resident_bytes": 77536,
+      "ebm_median_us_mean": 41.2968,
+      "ebm_p95_us_mean": 42.8476,
+      "ebm_ticks_per_sec_mean": 24217.95,
+      "ebm_recall_acc_mean": 1.0,
+      "ebm_recall_cos_mean": 1.0,
+      "ebm_avg_steps_mean": 9.0,
+      "ebm_resident_bytes": 102192,
+      "rec_median_us_mean": 7.1731,
+      "rec_recall_acc_mean": 0.005469,
+      "rec_resident_bytes": 100552,
+      "speedup_vs_ebm_mean": 2.1615,
+      "edp_ratio_ebm_over_lm_mean": 4.6721,
+      "tdp_proj_lm_uj_2p5w_mean": 47.7659,
+      "tdp_proj_lm_uj_5p0w_mean": 95.5318,
+      "tdp_proj_lm_uj_8p0w_mean": 152.8508,
+      "tdp_proj_ebm_uj_5p0w_mean": 206.4841
+    },
+    "m192": {
+      "lm_median_us_mean": 54.8586,
+      "lm_p95_us_mean": 56.8327,
+      "lm_ticks_per_sec_mean": 18232.45,
+      "lm_recall_acc_mean": 1.0,
+      "lm_recall_cos_mean": 0.999938,
+      "lm_resident_bytes": 228064,
+      "ebm_median_us_mean": 94.4134,
+      "ebm_ticks_per_sec_mean": 10593.87,
+      "ebm_recall_acc_mean": 1.0,
+      "ebm_avg_steps_mean": 9.0,
+      "ebm_resident_bytes": 236336,
+      "speedup_vs_ebm_mean": 1.7211,
+      "edp_ratio_ebm_over_lm_mean": 2.9621
+    }
+  },
+  "soak_summary": {
+    "total_ticks_per_seed": 10000,
+    "soak_ticks_per_sec_mean": 142854.74,
+    "lm_mean_acc_mean": 1.0,
+    "lm_hmean_acc_mean": 1.0,
+    "rec_mean_acc_mean": 0.4275,
+    "rec_hmean_acc_mean": 0.0,
+    "nolearn_mean_acc_mean": 0.0,
+    "lm_stage_means": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rec_stage_means": [
+      0.003333,
+      0.051667,
+      0.3025,
+      0.78,
+      1.0
+    ],
+    "nolearn_stage_means": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_outer_filler_drift_all": 0.0,
+    "total_nan_inf_all": 0,
+    "max_osc_amp_all": 1.175426,
+    "max_gershgorin_l1_all": 0.769807,
+    "max_hbar_all": 0.15473,
+    "all_vault_roundtrips_ok": true,
+    "max_memory_leak_bytes_all": 0,
+    "resident_bytes_organism": 218440
+  },
+  "analog_summary": {
+    "n32_env_cos_mean": 0.997716,
+    "n32_env_rel_err_mean": 0.050463,
+    "n32_env_root_id_mean": 0.975,
+    "n32_drift_cos_mean": 0.058047,
+    "n32_cliff_cos_mean": 0.592332,
+    "n100_env_cos_mean": 0.996584,
+    "n100_env_rel_err_mean": 0.065397,
+    "n100_env_root_id_mean": 1.0,
+    "n100_drift_cos_mean": 0.026836,
+    "n100_cliff_cos_mean": 0.443235,
+    "env_mean_cos_mean": 0.99715,
+    "drift_mean_cos_mean": 0.042442,
+    "cliff_mean_cos_mean": 0.517784,
+    "k_lean_max_err_all": 0.0,
+    "learn100_init_loss_mean": 0.325964,
+    "learn100_ep_loss_mean": 0.030155,
+    "learn100_fixed_loss_mean": 0.326059,
+    "learn100_beats_fixed_count": 20,
+    "learn100_n_seeds": 20
+  },
+  "primary_contrasts_holm_m3": {
+    "PI_A_RustLivingMind_vs_RustOptimizedEbm_LatencyAdvantage_M64": {
+      "rung": "PI-A",
+      "summary": {
+        "n": 20,
+        "expected_direction": "positive",
+        "direction_matched": true,
+        "mean_diff": 22.190461,
+        "median_diff": 22.071939,
+        "sd_diff_ddof1": 0.282721,
+        "student_t_ci95_low": 22.058144,
+        "student_t_ci95_high": 22.322779,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "exact_wilcoxon_p_exact": 1.9073486328125e-06,
+        "exact_wilcoxon_num": 2,
+        "exact_wilcoxon_den": 1048576
+      },
+      "holm": {
+        "raw_p": 1.9073486328125e-06,
+        "holm_adj_p": 5.7220458984375e-06,
+        "rank": 2,
+        "significant_at_0_05": true
+      },
+      "passed": true
+    },
+    "PI_B_RustLivingMind_vs_BestBaseline_10kSoak_MeanAcc": {
+      "rung": "PI-B",
+      "summary": {
+        "n": 20,
+        "expected_direction": "positive",
+        "direction_matched": true,
+        "mean_diff": 0.5725,
+        "median_diff": 0.555,
+        "sd_diff_ddof1": 0.048255,
+        "student_t_ci95_low": 0.549916,
+        "student_t_ci95_high": 0.595084,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "exact_wilcoxon_p_exact": 1.9073486328125e-06,
+        "exact_wilcoxon_num": 2,
+        "exact_wilcoxon_den": 1048576
+      },
+      "holm": {
+        "raw_p": 1.9073486328125e-06,
+        "holm_adj_p": 5.7220458984375e-06,
+        "rank": 3,
+        "significant_at_0_05": true
+      },
+      "passed": true
+    },
+    "ANALOG_A_Envelope10Bit_vs_WorstControlOrCliff_ContrastCos": {
+      "rung": "ANALOG-A",
+      "summary": {
+        "n": 20,
+        "expected_direction": "positive",
+        "direction_matched": true,
+        "mean_diff": 0.479366,
+        "median_diff": 0.478621,
+        "sd_diff_ddof1": 0.05413,
+        "student_t_ci95_low": 0.454032,
+        "student_t_ci95_high": 0.5047,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "exact_wilcoxon_p_exact": 1.9073486328125e-06,
+        "exact_wilcoxon_num": 2,
+        "exact_wilcoxon_den": 1048576
+      },
+      "holm": {
+        "raw_p": 1.9073486328125e-06,
+        "holm_adj_p": 5.7220458984375e-06,
+        "rank": 1,
+        "significant_at_0_05": true
+      },
+      "passed": true
+    }
+  },
+  "unit_checks": {
+    "cargo_test_release_pass": true,
+    "zero_alloc_hot_loop_verified": true,
+    "core_purity_and_zero_bare_asserts": true,
+    "rust_vs_python_float_parity_le_1e12": true,
+    "rust_vs_python_r3_vault_zero_byte_diff": true,
+    "host_rss_and_resident_state_budget": true,
+    "dp_wilcoxon_unit_check_verified": true,
+    "analog_k_lean_factor_two_identity": true,
+    "prereg_lock_custody_and_seed_disjointness": true
+  },
+  "unit_checks_passed": 9,
+  "unit_checks_total": 9,
+  "empirical_gates": {
+    "pi_a_matched_utility_speed_and_scaling": true,
+    "pi_b_10k_soak_stability_and_retention": true,
+    "analog_a_envelope_pass_and_honest_cliff": true
+  },
+  "empirical_gates_passed": 3,
+  "empirical_gates_total": 3,
+  "all_unit_checks_passed": true,
+  "all_empirical_gates_passed": true,
+  "hardware_frontier_open": {
+    "PI-2_physical_24h_raspberry_pi_wallclock": "HARDWARE-FRONTIER OPEN (not executed on physical Raspberry Pi hardware; 10,000-tick continual soak verified on Apple Silicon ARM64 host)",
+    "PI-3_physical_inline_watt_meter": "HARDWARE-FRONTIER OPEN (no physical INA219/inline watt-meter attached; uJ/tick figures are conservative Raspberry Pi 4/5 TDP-bracket projections [2.5W, 5.0W, 8.0W])",
+    "ANALOG-1_to_3_physical_cmos_oscillator_bench": "HARDWARE-FRONTIER OPEN (mixed-signal DAC/ADC/thermal-noise/mismatch behavior verified numerically in pure-Rust emulation grounded in Foundation Lean 4 theorems; physical silicon bench remains open)"
+  },
+  "analog_sweep_grid_count": 75
+}
