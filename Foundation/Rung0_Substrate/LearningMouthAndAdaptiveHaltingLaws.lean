@@ -21,7 +21,8 @@ UPSTREAM SPINE ROOTS VS. SUPPORTING SCAFFOLDS (honest verified inventory):
     subcritical silence `g_fill < g_crit` to global exponential decay `ρ t ≤ ρ 0 * exp(2 * μ_fill * t) → 0`,
     rare-word recruitment `g_min < g_rare` to a linearly stable positive `slCanonFlow` limit cycle, AND
     unbounded linear-reward flow `‖linFlow t y₀ s‖` to supercritical `slCanonFlow` runaway past `g_crit`
-    for every `lam > 0` while bounded `mseFlow` and locally capped `cappedGain` remain globally subcritical)
+    for every `lam > 0`, while bounded `mseFlow` remains globally subcritical under any fixed
+    `lam > (‖t‖ + ‖y₀ - t‖) / g_crit` and locally capped `cappedGain` remains globally subcritical for every `lam > 0`)
     PLUS `Foundation.Rung0.loheRHS` (direct appearance via `twoOscAmpQuat` & `twoOscMotherEnergy`
     coupling rare-word gain `g_rare > g_min` to winner amplification `re → 1, imI → 0` vs. extinct
     `g_ext < g_min` suppression `re → 0, imI → 1`).
@@ -82,7 +83,7 @@ SCOPE (honest; do not round up):
     `γ ≥ 0`, plus universal impossibility across all `λ > 0, γ ≥ 0` whenever `f_rare * g_crit ≤
     f_fill * g_min`), local per-block saturation escape for arbitrarily large `f_fill > 0`, AND exact
     Hilbert-space Fréchet derivatives (`HasFDerivAt`) & gradient-flow coupling showing `mseFlow` stays
-    uniformly bounded (`≤ ‖t‖ + ‖y₀ - t‖`, globally subcritical under a single fixed `λ`) whereas
+    uniformly bounded (`≤ ‖t‖ + ‖y₀ - t‖`, globally subcritical under any fixed `λ > (‖t‖ + ‖y₀ - t‖) / g_crit`) whereas
     `linFlow` (`t ≠ 0`) drives `isoLoopGain ‖linFlow t y₀ s‖ λ > g_crit` into a supercritical
     `slCanonFlow` runaway cycle for every `λ > 0` (while `cappedGain` keeps `radialRate < 0` for all `s`).
   - Cross-block nonlinear coupling, stochastic arrival fluctuations, and discrete-time step-size
