@@ -1,0 +1,597 @@
+{
+  "study_id": "d438_fluent_mind_driven_speech",
+  "timestamp_utc": "2026-12-02T22:52:33Z",
+  "python_version": "3.11.2",
+  "numpy_version": "2.3.5",
+  "foldcore_archive_version": "0.2.2",
+  "dev_seeds": [
+    43801,
+    43802,
+    43803,
+    43804
+  ],
+  "fresh_seeds": [
+    43811,
+    43812,
+    43813,
+    43814,
+    43815,
+    43816,
+    43817,
+    43818,
+    43819,
+    43820,
+    43821,
+    43822,
+    43823,
+    43824,
+    43825,
+    43826,
+    43827,
+    43828,
+    43829,
+    43830
+  ],
+  "fresh_files_present_at_lock": [],
+  "test_parsed_at_lock": {
+    "wikitext2_test": false,
+    "ptb_test": false
+  },
+  "d438_config": {
+    "dim": 64,
+    "fms1_n_pages": 64,
+    "fms1_page_size": 16,
+    "fms1_m_fast": 192,
+    "fms1_m_outer": 16,
+    "fms1_paging_slots": 64,
+    "fms1_radar_mode": "coherence_capital",
+    "fms1_top_k_pages": 2,
+    "fms1_n_queries": 8,
+    "fms1_sentences_per_passage": 4,
+    "fms1_n_edit_pairs": 4,
+    "fms1_u_mind_rank": 3,
+    "fms1_stored_max_toks": 360,
+    "fms3_n_narratives": 8,
+    "fms3_n_clauses": 64,
+    "fms3_filler_frac": 0.8,
+    "fms3_obs_noise": 0.25,
+    "fms3_n_sentences": 2,
+    "fms3_m_fast": 16,
+    "fms3_m_outer": 16,
+    "fms4_n_episodes": 6,
+    "fms4_n_distractor_pages": 12,
+    "fms4_page_size": 8,
+    "fms4_m_fast": 128,
+    "fms4_paging_slots": 32,
+    "fms5_m_fast": 96,
+    "fms5_page_size": 8,
+    "fms5_paging_slots": 32,
+    "fms5_c0_steps": 50,
+    "fms5_gap_steps": 14,
+    "fms5_lm_beta_ctx": 0.85,
+    "fms5_lm_beta_body": 1.25,
+    "fms5_lm_chunk_stride": 16,
+    "fms5_lm_ctx_decay": 0.68,
+    "fms5_future_mut_tokens": 50,
+    "fms6_m_10k": 10240,
+    "fms6_m_mid": 4096,
+    "fms6_m_small": 1024,
+    "fms6_n_crowded_items": 180,
+    "fms6_cone_corr": 0.75,
+    "fms6_cue_angle_deg": 14.0,
+    "fms6_n_queries_10k": 16,
+    "fms6_adaptive_theta_settle": 0.65,
+    "fms6_d11_obs_per_op_sec": 14,
+    "fms6_d11_mid_frac": 0.45,
+    "fms6_d11_obs_noise": 0.55,
+    "fms6_d11_eta_sens": 0.28,
+    "fms6_d11_eta_m26": 0.18,
+    "fms6_d11_update_stride": 3,
+    "fms6_d11_n_eval_pairs": 24
+  },
+  "voice_config": {
+    "sem_dim": 64,
+    "hankel_dim": 24,
+    "sppmi_window": 5,
+    "sppmi_shift": 2.0,
+    "atlas_seed": 438000,
+    "min_gen_count": 5,
+    "min_mind_inject_count": 15,
+    "alpha_idf_center": 1.65,
+    "alpha_idf_slope": 2.1,
+    "pred_pmi_thresh": 1.45,
+    "pred_min_count": 6,
+    "pred_max_right_verb_prob": 0.14,
+    "pred_hankel_cos_thresh": 0.62,
+    "beta_syn": 1.22,
+    "beta_mind_dip": 5.6,
+    "beta_mind_sub": 2.5,
+    "beta_mind_wire": 5.6,
+    "mind_topic_center": 0.22,
+    "mind_sub_center": 0.14,
+    "gamma_sent_align": 2.8,
+    "beta_hankel": 1.5,
+    "mind_min_bigram_or_hankel": 0.12,
+    "mind_ungrammatical_damp": 0.22,
+    "pauli_sent_repeat": 3.6,
+    "pauli_passage_repeat": 1.8,
+    "pauli_opener_repeat": 4.2,
+    "pauli_bigram_repeat": 5.5,
+    "beam_width": 8,
+    "min_sent_len": 11,
+    "max_sent_len": 21,
+    "cand_k_syn": 72,
+    "cand_k_mind": 64
+  },
+  "body_config": {
+    "dim": 64,
+    "n_fast_registers": 192,
+    "n_outer_registers": 0,
+    "dt": 0.05,
+    "n_steps": 90,
+    "g_drive": 8.0,
+    "gamma_inh": 4.0,
+    "theta_lit": 0.25,
+    "sigma_noise": 0.008,
+    "init_amp": 0.04,
+    "amp_max": 4.0,
+    "use_resting_gap": true,
+    "gap_steps": 24,
+    "lambda_gap": 6.0,
+    "r_gap_rest": 0.025,
+    "sigma_gap": 0.01,
+    "old_gap_sigma": 0.12,
+    "h_bar_init": 0.8,
+    "h_bar_base": 0.78,
+    "h_bar_crowd_gain": 1.4,
+    "h_bar_alpha": 0.15,
+    "h_bar_min": 0.72,
+    "h_bar_max": 0.96,
+    "h_bar_cont_osc": true,
+    "h_bar_kappa": 0.18,
+    "h_cap_uncrowded": 0.88,
+    "h_cap_crowded": 0.85,
+    "h_occ_rho_lo": 0.45,
+    "h_occ_rho_hi": 0.65,
+    "h_tgt_eps": 0.004,
+    "h_bar_blind_fixed": false,
+    "static_h_bar": -1.0,
+    "mu_recall": 0.6,
+    "g_recall": 14.0,
+    "recall_drive_power": 2.0,
+    "mu_open_full": 0.6,
+    "eta_key": 1.0,
+    "eta_val": 1.0,
+    "trace_leak": 0.3,
+    "birth_trace_norm": 0.05,
+    "in_use_norm_thresh": 0.2,
+    "spare_recruit_mu": 0.9,
+    "spare_recruit_g": 2.0,
+    "novelty_race_enabled": true,
+    "pullback_values": false,
+    "adaptive_t_min": 1,
+    "adaptive_t_max": 180,
+    "adaptive_theta_settle": 0.65,
+    "adaptive_dom_frac": 0.98,
+    "adaptive_k_hold": 4,
+    "all_osc_dom_frac_ablation": false
+  },
+  "primary_contrasts": [
+    [
+      "FMS_1_LiveMindFoldCoreVoice_vs_SeveredBodyNull_HeldOutGroundingCos",
+      "FMS-1",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "FMS_2_LiveMindFoldCoreVoice_vs_PureMKN5NoMind_HeldOutGroundingCos",
+      "FMS-2",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "FMS_3_NonAbelianSO64MindVoice_vs_AbelianSO2MindVoice_JointSpokenAcc",
+      "FMS-3",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "FMS_4_ClosedLoopSelfFed3Hop_vs_OpenLoopStaticCue_Hops23GroundingCos",
+      "FMS-4",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "FMS_5_CausalLiveMindPoE_vs_PureMKN5_WT2HeldOutNLLGain",
+      "FMS-5",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "FMS_6_10KScale_LitOnlyDomFrac_vs_AllOscDomFrac_EarlyHaltingTicksSaved",
+      "FMS-6",
+      "positive",
+      "wilcoxon"
+    ]
+  ],
+  "secondary_contrasts": [
+    [
+      "D1_FMS1_LiveMindVoice_vs_WrongMemorySwap_HeldOutGroundingCos",
+      "FMS-1",
+      "positive"
+    ],
+    [
+      "D2_FMS1_LiveMindFoldCore_vs_HotOnlyNoArchive5x33Overflow_HeldOutGroundingCos",
+      "FMS-1",
+      "positive"
+    ],
+    [
+      "D3_FMS1_CounterfactualMemoryEdit_AtoB_vs_UneditedControl_CausalFlip",
+      "FMS-1",
+      "positive"
+    ],
+    [
+      "D4_FMS2_LiveMindVoice_vs_NoClauseChargeAblation_CleanClauseRate",
+      "FMS-2",
+      "positive"
+    ],
+    [
+      "D5_FMS2_LiveMindVoice_vs_NoPauliAblation_AntiLoopNoveltyScore",
+      "FMS-2",
+      "positive"
+    ],
+    [
+      "D6_FMS3_NonAbelianMindVoice_vs_OrderShuffledNull_JointSpokenAcc",
+      "FMS-3",
+      "positive"
+    ],
+    [
+      "D7_FMS3_NonAbelianMindVoice_vs_SeveredWireNull_JointSpokenAcc",
+      "FMS-3",
+      "positive"
+    ],
+    [
+      "D8_FMS4_ClosedLoopSelfFed3Hop_vs_ScrambledEarFeedbackNull_Hops23GroundingCos",
+      "FMS-4",
+      "positive"
+    ],
+    [
+      "D9_FMS5_CausalLiveMindPoE_vs_SeveredBodyPoE_WT2HeldOutNLLGain",
+      "FMS-5",
+      "positive"
+    ],
+    [
+      "D10_FMS5_CausalLiveMindPoE_vs_PureMKN5_PTB4thLookHeldOutNLLGain",
+      "FMS-5",
+      "positive"
+    ],
+    [
+      "D11_FMS6_PerSectorStride_vs_GlobalStrideD437Bug_TMidCompAcc",
+      "FMS-6",
+      "positive"
+    ],
+    [
+      "D12_FMS6_PassiveGoCSpeechTrajectory_vs_TimeShuffledNull_GeometricCoherence",
+      "FMS-6",
+      "positive"
+    ]
+  ],
+  "sanity_gate_specs": [
+    [
+      "zero_bare_asserts_all_executed_files",
+      "hygiene_check",
+      "== 0"
+    ],
+    [
+      "zero_argmax_or_sort_in_d438_body",
+      "physical_law_check",
+      "== 0"
+    ],
+    [
+      "pure_physics_ast_clean_all_executed_files",
+      "hygiene_check",
+      "== True"
+    ],
+    [
+      "live_zero_scipy_ml_autograd_pickle",
+      "hygiene_check",
+      "== True"
+    ],
+    [
+      "seed_disjointness_clean",
+      "hygiene_check",
+      "== True"
+    ],
+    [
+      "py_vs_pyo_bit_exact",
+      "hygiene_check",
+      "== True"
+    ],
+    [
+      "dp_wilcoxon_unit_check_verified",
+      "numerical_identity",
+      "== True"
+    ],
+    [
+      "stage_s7_body_unit_invariants_passed",
+      "physical_law_check",
+      "== True"
+    ],
+    [
+      "fms1_verbatim_6gram_train_exact_zero",
+      "anti_copy_check",
+      "== 0.0"
+    ],
+    [
+      "fms1_verbatim_6gram_source_exact_zero",
+      "anti_copy_check",
+      "== 0.0"
+    ],
+    [
+      "fms1_rep4_rate_exact_zero",
+      "anti_loop_check",
+      "== 0.0"
+    ],
+    [
+      "fms1_clean_clause_rate_exact_one",
+      "grammar_gauge_check",
+      "== 1.0"
+    ],
+    [
+      "fms1_archive_outer_drift_exact_zero",
+      "implementation_sanity",
+      "== 0.0"
+    ],
+    [
+      "fms1_archive_cold_index_pr_gt",
+      "physical_law_check",
+      "> 15.0"
+    ],
+    [
+      "fms1_archive_page_top2_hit_ge",
+      "physical_law_check",
+      ">= 0.90"
+    ],
+    [
+      "fms3_nonabelian_commutator_gt",
+      "physical_law_check",
+      "> 3.0"
+    ],
+    [
+      "fms3_abelian_commutator_lt",
+      "numerical_identity",
+      "< 1e-11"
+    ],
+    [
+      "fms3_outer_filler_drift_exact_zero",
+      "implementation_sanity",
+      "== 0.0"
+    ],
+    [
+      "fms3_noether_norm_err_lt",
+      "physical_law_check",
+      "< 1e-12"
+    ],
+    [
+      "fms4_r3_mid_paragraph_body_diff_exact_zero",
+      "implementation_sanity",
+      "== 0.0"
+    ],
+    [
+      "fms4_r3_mid_paragraph_procrustes_lt",
+      "numerical_identity",
+      "< 1e-12"
+    ],
+    [
+      "fms4_r3_mid_paragraph_exact_strings_all",
+      "implementation_sanity",
+      "== True"
+    ],
+    [
+      "fms5_wt2_prob_norm_err_lt",
+      "numerical_identity",
+      "< 1e-9"
+    ],
+    [
+      "fms5_ptb_prob_norm_err_lt",
+      "numerical_identity",
+      "< 1e-9"
+    ],
+    [
+      "fms5_wt2_causal_prefix_invariance_exact_zero",
+      "causality_check",
+      "== 0.0"
+    ],
+    [
+      "fms5_ptb_causal_prefix_invariance_exact_zero",
+      "causality_check",
+      "== 0.0"
+    ],
+    [
+      "fms6_10k_lit_only_1lit_recall_ge",
+      "physical_law_check",
+      ">= 0.99"
+    ],
+    [
+      "fms6_d11_per_sector_monotonic_all_seeds",
+      "online_adaptation_check",
+      "== True"
+    ],
+    [
+      "fms6_d12_goc_tap_byte_exact_all_seeds",
+      "non_interference_check",
+      "== True"
+    ]
+  ],
+  "n_locked_files": 42,
+  "locked_files": {
+    "code/__init__.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d438_fluent_mind_driven_speech/__init__.py",
+      "sha256": "3e0b45a146f4ee17f7b0cbffb6e6a1c0059432d74dfe7bf31e2ea957f856db62"
+    },
+    "code/d438_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d438_fluent_mind_driven_speech/d438_data.py",
+      "sha256": "d7c3a379a8413a1dd383b9dec925befb4147536ce2cb2a7bf445ba519596ea73"
+    },
+    "code/d438_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d438_fluent_mind_driven_speech/d438_body.py",
+      "sha256": "382583b551c022f3ecbd65fdab2a9a76aac7d2738da6eb49a2cba1ac79c94d14"
+    },
+    "code/d438_voice.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d438_fluent_mind_driven_speech/d438_voice.py",
+      "sha256": "60a1b339fcd9023f29db3b7a30778ae9ea3c406698fb47f19317b2e0ca9f8400"
+    },
+    "code/d438_probes.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d438_fluent_mind_driven_speech/d438_probes.py",
+      "sha256": "6e6e8e09ca24078eddd56c9ffdca20141ee98eeab7bb3455109664b927df10ff"
+    },
+    "code/check_seed_disjointness.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d438_fluent_mind_driven_speech/check_seed_disjointness.py",
+      "sha256": "b59776559f36656bd623192ec2795959fd09397cc05a79e1ba3de06a2786fda5"
+    },
+    "code/generate_report.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d438_fluent_mind_driven_speech/generate_report.py",
+      "sha256": "86d5ee058ecc69458fd71f2248545bdcf369d24e5edf4c5916c2c4603a974277"
+    },
+    "code/run_d438.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d438_fluent_mind_driven_speech/run_d438.py",
+      "sha256": "e40ef63eafdbae08990838c890ea445d2e6ed6b29bd1963b4cb039d60a4b66d6"
+    },
+    "dev/artifacts/results_dev.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d438_fluent_mind_driven_speech/artifacts/results_dev.json",
+      "sha256": "b1cfe91f26fb9903179880116c38b999312cd28ac67bd9652b0f21a2b641de8c"
+    },
+    "dev/artifacts/seed_disjointness.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d438_fluent_mind_driven_speech/artifacts/seed_disjointness.json",
+      "sha256": "d65e64f8ab1df01e4be1b4ffc4ea88841f820ac4a365e377722ef30fd50cbf24"
+    },
+    "dev/artifacts/py_pyo_parity_dev.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d438_fluent_mind_driven_speech/artifacts/py_pyo_parity_dev.json",
+      "sha256": "65b2695679390d3468df3352dd22ebdfd0c361369d5f7b858a502ebf47834a9d"
+    },
+    "external_module/d425_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d425_organ4_procrustes_gauge_npd/d425_data.py",
+      "sha256": "bda1daaec5089ee7caa82a335cae87e0fd58c1f2bf601bfc20b8881baa807246"
+    },
+    "external_module/d430_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d430_organ4d_theorem_guided_lm/d430_data.py",
+      "sha256": "63511f086230ab041a5643ad15307021d93bfe3833515e1ce44243edd1c8ad50"
+    },
+    "external_module/d431_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d431_stage_s0_coherence_capital_body/d431_body.py",
+      "sha256": "87f85e7cdeaf6768967b76acfe05576dd602a142336f69c4fc19b5607a2a3731"
+    },
+    "external_module/d431_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d431_stage_s0_coherence_capital_body/d431_data.py",
+      "sha256": "0cc6af8768e93ff2b833bef6c37d2a59fcb7e1b5821cee8f57699306e13730d9"
+    },
+    "external_module/d432_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d432_stage_s0b_s1_symmetric_metric_commit_slots/d432_body.py",
+      "sha256": "b74956b211808e8a03d4f720d34eac8c4ddb8b04dc658929ed7c250cf5a31772"
+    },
+    "external_module/d432_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d432_stage_s0b_s1_symmetric_metric_commit_slots/d432_data.py",
+      "sha256": "0d7634db1c8f845b30a43a65e7fa3cae26562899eb40b3c3148719e52f436fe9"
+    },
+    "external_module/d433_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d433_stage_s1b_s2_metriplectic_dual_task_nonabelian/d433_body.py",
+      "sha256": "56193cd21d89214af81d1bfad57c3db5f1790c216520487d23932f2803c231da"
+    },
+    "external_module/d433_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d433_stage_s1b_s2_metriplectic_dual_task_nonabelian/d433_data.py",
+      "sha256": "3bf648353c5540ccfd8c693eda49511bb783b99c46c922ff3140f2fa89dec4a3"
+    },
+    "external_module/d434_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d434_stage_s3_unified_metriplectic_self_organizing_mind/d434_body.py",
+      "sha256": "c5a02e2ca986eb0720105c64e6141146316c3856cc77da0dfbb42e9c564dc31d"
+    },
+    "external_module/d434_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d434_stage_s3_unified_metriplectic_self_organizing_mind/d434_data.py",
+      "sha256": "3ac75816eb0ca7be951f6b45c9597e9328e352d63d6d7e62c002b502c8ad65b0"
+    },
+    "external_module/d435_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d435_stage_s4_closed_loop_unified_living_mind/d435_body.py",
+      "sha256": "26f57a19118b8d6a23fabe0e6c702fff22b656f90348dd2bafcc8c58b6101f10"
+    },
+    "external_module/d435_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d435_stage_s4_closed_loop_unified_living_mind/d435_data.py",
+      "sha256": "76df3296d25948d0f221399a17434f9b0ae4bacef75404f449b67bc6385848f1"
+    },
+    "external_module/d435_discovery.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d435_stage_s4_closed_loop_unified_living_mind/d435_discovery.py",
+      "sha256": "d48a4be26b03119465836dd2238ec55efde17f942a1dde71917f0b3294e95376"
+    },
+    "external_module/d436_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d436_stage_s5_true_5organ_closed_loop_living_mind/d436_body.py",
+      "sha256": "a62dc3d3c968762535e9d2d5527d8ff2126bec6fe75e75723daae2b3fa3d1764"
+    },
+    "external_module/d436_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d436_stage_s5_true_5organ_closed_loop_living_mind/d436_data.py",
+      "sha256": "de322f3ea5583dc453f962f5cabdaac20fd6f3b7ccaa91e3c228b50f6356f6b6"
+    },
+    "external_module/d436_discovery.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d436_stage_s5_true_5organ_closed_loop_living_mind/d436_discovery.py",
+      "sha256": "1b2fef0d5c06634a2a61de9cd5e0ad9bc0ce8e9d299d062a59ee937783c24283"
+    },
+    "external_module/d437_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d437_stage_s6_wave20_true_online_living_mind/d437_body.py",
+      "sha256": "785498adcdfb66cdcb334b20bc1960cc3fd22837f3c05d2108811af754be9a65"
+    },
+    "external_module/d437_data.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d437_stage_s6_wave20_true_online_living_mind/d437_data.py",
+      "sha256": "12609b5ed6b2f24d138bdc8e771652860d9a08222133ea63f2bea2e1f0e6b3e6"
+    },
+    "external_module/d437_discovery.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d437_stage_s6_wave20_true_online_living_mind/d437_discovery.py",
+      "sha256": "e249661a9ca8ee6838d8907ecc0b4b5265377ab047c898eb65a1155bfec0e90d"
+    },
+    "external_module/foldcore_archive/__init__.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/__init__.py",
+      "sha256": "ca62d62188fbfbd26b96f49a018bda43113485a4dca008d07270560ddf7c0b2a"
+    },
+    "external_module/foldcore_archive/contracts.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/contracts.py",
+      "sha256": "0fd2bcb13c359e4021551e46f63f8419282c048beda6a11991a30d7c06bbea1c"
+    },
+    "external_module/foldcore_archive/foldcore_vault.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/foldcore_vault.py",
+      "sha256": "3831009c7b402a38f42af48ffde272d764fef3d23439c68b26ead29653b9a119"
+    },
+    "external_module/foldcore_archive/portable_o_d_codec.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/portable_o_d_codec.py",
+      "sha256": "8025bfbf46f9cc54b08c1748a0315ee4f03a382aead7064c57234dfc5329e256"
+    },
+    "external_module/platonic_zero_nn/causal_nematic.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/platonic-manifolds/zero_nn/causal_nematic.py",
+      "sha256": "e5225c40fe78517ddc130e758d5209758d430361e3585c3534ed3703cdbbdc74"
+    },
+    "external_module/platonic_zero_nn/nematic_lohe.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/platonic-manifolds/zero_nn/nematic_lohe.py",
+      "sha256": "db7ff75e93f7dda13a0dedc8ea756f2c55fcca975e337def8f721bab9595762c"
+    },
+    "dataset/ptb/ptb.test.txt": {
+      "path": "/Users/parzival/.cache/coherence_lattice_ptb/ptb.test.txt",
+      "sha256": "dd65dff31e70846b2a6030a87482edcd5d199130cdcfa1f3dccbb033728deee0"
+    },
+    "dataset/ptb/ptb.train.txt": {
+      "path": "/Users/parzival/.cache/coherence_lattice_ptb/ptb.train.txt",
+      "sha256": "fcea919f6cf83f35d4d00c6cbf08040d13d4155226340912e2fef9c9c4102cbf"
+    },
+    "dataset/ptb/ptb.valid.txt": {
+      "path": "/Users/parzival/.cache/coherence_lattice_ptb/ptb.valid.txt",
+      "sha256": "c9fe6985fe0d4ccb578183407d7668fc6066c20700cb4cf87d8ff1cc34df1bf2"
+    },
+    "dataset/wikitext2/wikitext-test.arrow": {
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-test.arrow",
+      "sha256": "2b8a3efac7b468cbe6432edba5f55c21e435d93873acc6727431f08d5ed328ea"
+    },
+    "dataset/wikitext2/wikitext-train.arrow": {
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-train.arrow",
+      "sha256": "57947bc7b58df4b19662c0609cc30651bc84328dab5fd588860b752072911789"
+    },
+    "dataset/wikitext2/wikitext-validation.arrow": {
+      "path": "/Users/parzival/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-validation.arrow",
+      "sha256": "8e136ab7130c5fca602eb406ce2557967a974d901b53c4f2992f87b873e0fe5b"
+    }
+  }
+}
