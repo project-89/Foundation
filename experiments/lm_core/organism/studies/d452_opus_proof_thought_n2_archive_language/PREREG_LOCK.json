@@ -1,0 +1,317 @@
+{
+  "study_id": "d452_opus_proof_thought_n2_archive_language",
+  "timestamp_utc": "2026-12-03T18:23:20Z",
+  "python_version": "3.11.2",
+  "numpy_version": "2.3.5",
+  "dev_seeds": [
+    45201,
+    45202,
+    45203,
+    45204,
+    45205
+  ],
+  "fresh_seeds": [
+    45211,
+    45212,
+    45213,
+    45214,
+    45215,
+    45216,
+    45217,
+    45218,
+    45219,
+    45220,
+    45221,
+    45222,
+    45223,
+    45224,
+    45225,
+    45226,
+    45227,
+    45228,
+    45229,
+    45230
+  ],
+  "fresh_files_present_at_lock": [],
+  "selection_sha256": "82701de908ac49ae040f67f15b215a526d2730fb6c7ef23938fc2351725fe0da",
+  "d452_config": {
+    "w1_dim": 32,
+    "w1_n_train_per_op": 180,
+    "w1_train_noise": 0.45,
+    "w1_n_episodes": 120,
+    "w1_obs_noise_x": 1.2,
+    "w1_obs_noise_h": 1.2,
+    "w1_cue_jitter": 0.18,
+    "w2_dim": 48,
+    "w2_train_step_angle": 0.55,
+    "w2_n_train_per_op": 240,
+    "w2_train_noise": 0.24,
+    "w2_n_episodes": 64,
+    "w2_init_pert_sigma": 0.36,
+    "w2_hop_drift_sigma": 0.54,
+    "w2_arrival_rad_tol": 0.38,
+    "w3_dim": 48,
+    "w3_sub_dim": 16,
+    "w3_n_pairs": 12,
+    "w3_hub_weight": 0.45,
+    "w3_n_exp_day1": 8,
+    "w3_n_exp_day15": 12,
+    "w3_n_exp_day2": 8,
+    "w3_obs_noise": 0.48,
+    "w3_day15_decay_gamma": 0.25,
+    "w3_day15_interf_beta": 0.9,
+    "w3_n_test_queries_per_pair": 4,
+    "w3_test_query_noise": 1.18,
+    "w4_sense_dim": 20,
+    "w4_n_homonyms": 4,
+    "w4_n_train_per_sense": 40,
+    "w4_n_episodes": 64,
+    "w4_corpus_sentences": 5000,
+    "w4_rel_cue_dim": 12,
+    "w4_rel_cue_noise": 0.45,
+    "w4_cue_mem_noise": 0.55,
+    "w4_missing_known_mix": 0.42,
+    "w4_quat_noise": 0.28,
+    "w4_lm_step_jitter": 0.45
+  },
+  "body_config": {
+    "thought_dim_outer": 32,
+    "thought_dim_in": 32,
+    "n2_dim": 48,
+    "archive_dim": 48,
+    "gate_mu": -0.1875,
+    "gate_g": 1.0,
+    "gate_s": 1.0,
+    "gate_beta_adapt": 1.6,
+    "gate_gamma_v": 0.45,
+    "gate_c_in": 14.0,
+    "gate_coh_thresh": 0.55,
+    "n2_alpha_2": 1.0,
+    "n2_kappa_c": 0.25,
+    "n2_relax_dt": 0.2,
+    "n2_relax_steps": 20,
+    "lohe_tau_2way": 10.0,
+    "lohe_steps_2way": 36,
+    "lohe_tau_nway": 14.0,
+    "lohe_steps_nway": 36,
+    "tie_deadband": 1e-09,
+    "ns_isq_iters": 24,
+    "ns_polar_iters": 28
+  },
+  "primary_contrasts": [
+    [
+      "W24_1_PathHazardThought_vs_MaxComparator",
+      "W24-1",
+      "positive",
+      "exact_wilcoxon"
+    ],
+    [
+      "W24_2_ContinuousPhaseN2_vs_MaxComparator",
+      "W24-2",
+      "positive",
+      "exact_wilcoxon"
+    ],
+    [
+      "W24_3_TransitiveSleepArchive_vs_MaxComparator",
+      "W24-3",
+      "positive",
+      "exact_wilcoxon"
+    ],
+    [
+      "W24_4_IntegratedLangWorld_vs_MaxComparator",
+      "W24-4",
+      "positive",
+      "exact_wilcoxon"
+    ]
+  ],
+  "secondary_contrasts": [
+    [
+      "S1_W24_1_ResonantGate_vs_FixedTickCounter_Indep",
+      "W24-1",
+      "positive"
+    ],
+    [
+      "S2_W24_2_StrictMin_vs_NoRelax_Indep",
+      "W24-2",
+      "positive"
+    ],
+    [
+      "S3_W24_3_SleepArchive_vs_ArchiveFreeW2_Indep",
+      "W24-3",
+      "positive"
+    ],
+    [
+      "S4_W24_4_FullMind_vs_ArchiveFreeW2Swap_Indep",
+      "W24-4",
+      "positive"
+    ]
+  ],
+  "empirical_gate_specs": [
+    [
+      "w24_1_jittered_path_hazard_thought_separation",
+      "thought_freeroll",
+      "main>=0.85 & vsCompMax>=0.15 & ad_cb_margin>=0.12 & vsFixedTick>=0.18"
+    ],
+    [
+      "w24_2_continuous_so48_strictmin_n2_separation",
+      "n2_continuous_so48",
+      "main>=0.82 & vsCompMax>=0.20 & vsExactD4>=0.20 & vsSymTab16>=0.25 & vsNoRelaxIndep>=0.25"
+    ],
+    [
+      "w24_3_day15_eroded_archive_sleep_consolidation",
+      "archive_day15_necessity",
+      "sleepJoint>=0.85 & sleepAB>=0.85 & sleepBC>=0.85 & sleepAC>=0.82 & vsCompMax>=0.25 & awakeBC>=0.88 & afW2_AC<=0.35 & afBwd_AC<=0.35"
+    ],
+    [
+      "w24_4_integrated_poe_dfa_lang_ext_world_separation",
+      "language_poe_dfa",
+      "full>=0.80 & vsCompMax>=0.14 & vsTemplate>=0.35 & vsSG1024>=0.14 & vsNo4P>=0.14 & afW2SwapDrop>=0.25"
+    ],
+    [
+      "nonredundant_primary_secondary_low_correlation",
+      "contrast_nonredundancy",
+      "zero_dups & full 4x4 max_abs_r < 0.80 (identical dev & fresh)"
+    ]
+  ],
+  "unit_check_specs": [
+    [
+      "zero_bare_asserts_all_executed_files",
+      "hygiene",
+      "== 0"
+    ],
+    [
+      "zero_forbidden_ast_text_and_arm_branches_in_d452_body",
+      "body_purity",
+      "ast==0 & raw_text==0 & arm_regime_branches==0"
+    ],
+    [
+      "pure_physics_ast_clean_all_executed_files",
+      "hygiene",
+      "== True (>=12 files)"
+    ],
+    [
+      "live_sys_setprofile_zero_banned_and_pickle_full_seed",
+      "runtime_purity",
+      "full_seed & 0 banned/pickle"
+    ],
+    [
+      "seed_disjointness_clean_d400_to_d451",
+      "custody",
+      "dev vs fresh vs d400..d451 & repo == 0"
+    ],
+    [
+      "py_vs_pyo_bit_exact_dual_seed",
+      "determinism",
+      "python3 == python3 -O == pooled (first & last seed)"
+    ],
+    [
+      "dp_wilcoxon_unit_check_verified",
+      "numerical_identity",
+      "2^9 brute-force exact match"
+    ],
+    [
+      "wave24_thm1a_resonant_gate_and_endpoint_witness",
+      "analytic_thm1a",
+      "bistable & M0==M1 & 0 drift & tie_breaks>0 & varlen latch"
+    ],
+    [
+      "wave24_thm1bc_rk4_stability_500_contraction_and_so48_lie_algebra",
+      "stability_thm1bc",
+      "max|R|<0.85 & 500/500<1e-3 & lam>=0.5 & exp/log<1e-10 & SO det==1 & [Ka,Kb]<1e-12"
+    ],
+    [
+      "wave24_thm2_live_inloop_haar_so48_archive_and_byte_accounting",
+      "archive_thm2",
+      "ns<1e-11 & awake_ac<1e-13 & live Haar ||Q-I||>8 & err<1e-11 all seeds & W==18432B"
+    ],
+    [
+      "wave24_thm3_w4_pbase_noise_and_dfa_removal_causality_proofs",
+      "causality_thm3",
+      "pbaseDrop>=0.25 & dfaDrop>=0.25 & minSupp>=3 & zeroW<=0.05 & lohe/Z2/SPD/banned"
+    ],
+    [
+      "selection_sha256_and_prereg_lock_custody",
+      "custody",
+      "canonical sha match & lock verified"
+    ]
+  ],
+  "n_locked_files": 19,
+  "locked_files": {
+    "code/__init__.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/__init__.py",
+      "sha256": "aeb661ad28d9c806072f9e1564f4d990d06ce4f22db6877ad1d4531f454df8c6"
+    },
+    "code/PROTOCOL.md": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/PROTOCOL.md",
+      "sha256": "fd1754a280eafc75cfe5dda5648882b61b7bba120f40ba39cb1302dc06b3b6ee"
+    },
+    "code/d452_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/d452_body.py",
+      "sha256": "332614b2a67eba1b61b671a2641c9ebc6cd0d6a2f1ba50b2ff3b7128a1414d27"
+    },
+    "code/d452_vault.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/d452_vault.py",
+      "sha256": "a65f2b76a956edbd0a97bbaf533274c64b3117165c41bbf91d37713b11385dcf"
+    },
+    "code/d452_stats.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/d452_stats.py",
+      "sha256": "b87dcd9b26ac1fb65557fa24e21fb6e21d412953ecbc41069fd0aa15c714ce03"
+    },
+    "code/d452_probes.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/d452_probes.py",
+      "sha256": "027412d6fd90dd8fbb2dfc2a360fce0f30b03629deca0b281c985433cc5eace6"
+    },
+    "code/generate_report.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/generate_report.py",
+      "sha256": "9a99466351f6f2fb40cd2aa6ea774e7c48018d9c3d181245478ffcddfce3b10d"
+    },
+    "code/run_d452.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/run_d452.py",
+      "sha256": "f29f330dd5989ce3640afa7fabd1159faf9928a9b9c2bc57f6ccd49164a0cad2"
+    },
+    "code/test_d452.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/test_d452.py",
+      "sha256": "65582bd5ba763560da6a6b0f364c7d99704d254923ff4d9f9af7bc966e5c84e6"
+    },
+    "ext/clr_runtime/__init__.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ext/foldcore_archive/__init__.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/__init__.py",
+      "sha256": "ca62d62188fbfbd26b96f49a018bda43113485a4dca008d07270560ddf7c0b2a"
+    },
+    "ext/foldcore_archive/contracts.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/contracts.py",
+      "sha256": "0fd2bcb13c359e4021551e46f63f8419282c048beda6a11991a30d7c06bbea1c"
+    },
+    "ext/foldcore_archive/foldcore_vault.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/foldcore_vault.py",
+      "sha256": "3831009c7b402a38f42af48ffde272d764fef3d23439c68b26ead29653b9a119"
+    },
+    "ext/foldcore_archive/portable_o_d_codec.py": {
+      "path": "/Users/parzival/workspace/oneirocom/project89/coherence-lattice/coherence-compression/clr_runtime/foldcore_archive/portable_o_d_codec.py",
+      "sha256": "8025bfbf46f9cc54b08c1748a0315ee4f03a382aead7064c57234dfc5329e256"
+    },
+    "dev/artifacts/dev_selected_hyperparams.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/artifacts/dev_selected_hyperparams.json",
+      "sha256": "86cd84a675cffe4ec1d2998fedd92330cae8562858e390c247ac4310aa7cf94c"
+    },
+    "dev/artifacts/results_dev.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/artifacts/results_dev.json",
+      "sha256": "08711e5b909063439d7f8434b258088d64b138c1ea5ad36d3ff68efb4312eb16"
+    },
+    "dev/artifacts/REPORT_DEV.md": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/artifacts/REPORT_DEV.md",
+      "sha256": "a2218ed6a50b522281df60fd36f09f52808323d70ec077f706518d6327140775"
+    },
+    "dev/artifacts/seed_disjointness.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/artifacts/seed_disjointness.json",
+      "sha256": "7a272ec31a54d42514dd9ab0d9159238bd41ddd21268205234aae8c7b9f94460"
+    },
+    "dev/artifacts/py_pyo_parity_dev.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/artifacts/py_pyo_parity_dev.json",
+      "sha256": "b19ba0dd6f737aa0ce9b2b08149751738d32220711d3e6c3ab1c8c85855c08bf"
+    }
+  }
+}
