@@ -1,55 +1,63 @@
 /-
 Rung 0 (substrate) — PATH-HAZARD THOUGHT, TRANSITIVE SLEEP CONSOLIDATION & POLARITY LAWS (Wave 24):
-1. INTERMEDIATE-HAZARD PATH-INTEGRAL IMPOSSIBILITY FOR STATELESS ENDPOINT OPERATORS, ORTHOGONAL
-   INVOLUTION ZERO-SKEW OBSTRUCTION ON `D₄ ⊂ O(2)`, AND CONTINUOUS PHASE-DRIFT STRICT-MINIMUM BASIN
-   CONTRACTION VS. SADDLE DIVERGENCE — ROOTED DIRECTLY INTO `loheRHS` (`twoOscAmpQuat` /
-   `twoOscMotherEnergy`) AND STUART–LANDAU `slCanonFlow` / `PacemakerCycle` (`d446` Opus `M1` + Neon `B3`);
-2. EXACT PER-DAY AWAKE VS. PER-DAY SLEEP ORTHOGONALIZATION EQUIVALENCE & SUPER-DIMENSIONAL
-   (`M > D`) RANK-NULLITY SINGULARITY (`M = 72 > D = 48`), PLUS UNIVERSAL CAUSAL SINGLE-PASS AWAKE
-   ZERO-TRANSITIVE-COUPLING IMPOSSIBILITY VS. OFFLINE `C3` SLEEP REPLAY TRANSITIVE CONSOLIDATION —
-   ROOTED DIRECTLY INTO `loheRHS` (`twoOscAmpQuat` / `twoOscMotherEnergy`, `d446` Opus `B1`); AND
-3. EXACT POLARITY-BLIND QUOTIENT (`f(-z) = f(z)`) `1/2` IMPOSSIBILITY VS. `Z₂`-COVARIANT SIGNED
-   `loheRHS` (`loheRHS (-z) (-g) = -loheRHS z g` + `twoOscAmpQuat`) `2/2` SEPARATION, AND
-   NON-CIRCULAR EXTERNAL SEMANTIC ANSWERABILITY SEPARATING 4-PHASE DFA-MASKED UNIFORM NOISE
-   (`syntaxPass = 1`, `extAnswer = 1 / (N_ent * N_rel)`) AND SYNTACTICALLY BROKEN GROUNDED MODELS
-   (`extAnswer = 0`) FROM `loheRHS`-DRIVEN UNIFIED GROUNDED 4-PHASE QUESTION GENERATION
-   (`extAnswer(τ) = (q τ).re² → 1`, `d446` Opus `B2` / Neon `B1` + `4C`).
+1. INTERMEDIATE-HAZARD PATH-INTEGRAL IMPOSSIBILITY FOR STATELESS ENDPOINT OPERATORS, UNIVERSAL
+   ORTHOGONAL-INVOLUTION ZERO-SKEW OBSTRUCTION (WITNESSED ON NON-COMMUTING `D₄ ⊂ O(2)`), AND
+   CONTINUOUS PHASE-DRIFT STRICT-MINIMUM BASIN CONTRACTION VS. SADDLE DIVERGENCE — ROOTED DIRECTLY
+   INTO `loheRHS` (`twoOscAmpQuat` / `twoOscMotherEnergy`) AND STUART–LANDAU `slCanonFlow` /
+   `PacemakerCycle` (`d446` Opus `M1` + Neon `B3`);
+2. PER-DAY AWAKE VS. PER-DAY SLEEP FOLD-SUM EQUIVALENCE, GENERAL ORTHONORMAL-ROW DUALITY &
+   SUPER-DIMENSIONAL (`M > D`) RANK-NULLITY SINGULARITY (`M = 72 > D = 48`), PLUS HYPOTHESIS-GATED
+   ORTHOGONAL-SUBSPACE AWAKE ZERO-COUPLING (`Im(W₁) ⊥ V_C`, `V_A ⊆ ker(W₂)`) WITH EXPLICIT
+   INTEGRATIVE-ENCODING & JOINT-COVARIANCE RLS BOUNDARY COUNTEREXAMPLES VS. OFFLINE `C3` SLEEP
+   REPLAY CONSOLIDATION — ROOTED DIRECTLY INTO `loheRHS` (`twoOscAmpQuat` / `twoOscMotherEnergy`,
+   `d446` Opus `B1`); AND
+3. EXACT POLARITY-BLIND QUOTIENT (`f(-z) = f(z)`) `1/2` IMPOSSIBILITY AND `loheRHS (-z) g =
+   loheRHS z g` FIXED-DRIVE EVENNESS VS. ODD EXTERNAL SIGNED-OVERLAP READOUT & `Z₂`-EQUIVARIANT
+   SIGNED-DRIVE `twoOscAmpQuat` `2/2` SEPARATION, PLUS NON-CIRCULAR EXTERNAL SEMANTIC QUESTION
+   EVALUATOR SEPARATING 4-PHASE DFA-MASKED UNIFORM NOISE (`syntaxPass = 1`, `extAnswer =
+   1 / (N_ent * N_rel)`) AND SYNTACTICALLY BROKEN GROUNDED MODELS (`extAnswer = 0`) FROM
+   `loheRHS`-DRIVEN PHASE-2 ENTITY GROUNDING (`extAnswer(τ) = (q τ).re² → 1`, `d446` Opus `B2` /
+   Neon `B1` + `4C`).
 
 UPSTREAM SPINE ROOTS VS. SUPPORTING SCAFFOLDS (honest verified inventory):
 - **Genuine upstream Spine-rooted objects reached directly by ALL 3 theorem types (`Tools/GenViews.lean`):**
-  - Theorem 1 (`intermediate_hazard_path_integral_impossibility_and_involution_commuting_obstruction`):
+  - Theorem 1 (`intermediate_hazard_path_integral_impossibility_and_involution_zero_skew_obstruction`):
     `Foundation.Rung0.loheRHS` (direct appearance via `twoOscAmpQuat` & `twoOscMotherEnergy`,
     coupling path-integral safety drives `-pathHazard` into strict energy dissipation `-‖loheRHS‖² < 0`
     and winner convergence `re → 1, imI → 0` for arbitrary `r₁, r₂ > 0`, contrasted against zero
     dissipation `loheRHS = 0` for any stateless endpoint scorer `F x₀ (endpointOp ops)`)
     PLUS `Foundation.Rung0.SpineStuartLandau.slCanonFlow` (direct appearance via
     `PacemakerCycle.cycle_orbit`, `PacemakerCycle.radialRate`, `PacemakerCycle.below_fold_rests`,
-    `PacemakerCycle.radial_deriv_at_zero`, `PacemakerCycle.radial_deriv_at_plus`, and
-    `PacemakerCycle.cycle_linearly_stable`, coupling safe path cost `c_safe < θ` to a linearly
-    stable positive `slCanonFlow` limit cycle and hazardous path cost `θ < c_haz` to global
-    exponential suppression `ρ t ≤ ρ 0 * exp(2 * (θ - c_haz) * t) → 0`), PLUS direct identification
-    of the continuous phase-drift minimum-basin vector field `-κ * sin θ` with
-    `PacemakerCycle.adlerField 0 κ θ`.
-  - Theorem 2 (`cross_day_transitive_sleep_consolidation_and_causal_awake_impossibility`):
+    `PacemakerCycle.radial_deriv_at_plus`, and `PacemakerCycle.cycle_linearly_stable`, coupling
+    BOTH general safe/hazardous costs `c_safe < θ < c_haz` AND directly the concrete `D₄` witness
+    costs `pathHazard hazWitness (rolloutTraj opsSafe4 x0Witness) = 0 < 1/2 < 1 = pathHazard
+    hazWitness (rolloutTraj opsHaz4 x0Witness)` at `θ = 1/2, s = 1` to a linearly stable positive
+    `slCanonFlow` limit cycle vs. global exponential suppression `ρ t ≤ ρ 0 * exp(2 * (θ - c_haz) * t) → 0`),
+    PLUS direct identification of the continuous phase-drift minimum-basin vector field `-κ * sin θ`
+    with `PacemakerCycle.adlerField 0 κ θ`.
+  - Theorem 2 (`cross_day_transitive_sleep_consolidation_and_orthogonal_awake_vanishing`):
     `Foundation.Rung0.loheRHS` (direct appearance via `twoOscAmpQuat` & `twoOscMotherEnergy` driven
     directly by the transitive readout scores `dotProduct (c i) (W *ᵥ a i)` vs.
     `dotProduct (c j) (W *ᵥ a i)` for arbitrary `r₁, r₂ > 0` and `i ≠ j`: offline `C3` sleep
-    consolidation `W_sleep` produces strictly positive target coupling `η_sleep * γ > 0` and exact
-    zero cross-talk `0`, driving strict dissipation `-‖loheRHS‖² < 0` and `re → 1, imI → 0`,
-    whereas EVERY causal single-pass awake matrix `W_awake = W₁ + W₂` produces an exact `0 = 0`
-    tie with `loheRHS = 0`, zero dissipation, and frozen ratio `r₂ / r₁`).
-  - Theorem 3 (`polarity_blind_quotient_impossibility_and_external_semantic_question_completeness`):
-    `Foundation.Rung0.loheRHS` (direct appearance BOTH in Part (a) via exact `Z₂`-equivariance
-    `loheRHS (-z) (-g) = -loheRHS z g` and signed-overlap `twoOscAmpQuat` `2/2` separation for
-    arbitrary `r₁, r₂ > 0`, AND in Part (b) via `loheGroundedLM`, where the continuous-time
-    `twoOscAmpQuat` `loheRHS` trajectory directly parameterizes Phase-2 entity probabilities
-    `((q τ).re², (q τ).imI²)`, yielding exact `extAnswerProb = (q τ).re² → 1` dynamically along
-    `loheRHS`).
+    consolidation `W_sleep` — replaying archived Day-1 pairs `(a_i, b_i)` through the separate
+    Day-2 map `W₂` — produces strictly positive target coupling `η_sleep * γ > 0` and exact zero
+    cross-talk `0`, driving strict dissipation `-‖loheRHS‖² < 0` and `re → 1, imI → 0`, whereas
+    every orthogonal-subspace awake sum `W_awake = W₁ + W₂` satisfying `Im(W₁) ⊥ V_C` and
+    `V_A ⊆ ker(W₂)` produces an exact `0 = 0` tie with `loheRHS = 0`, zero dissipation, and frozen
+    ratio `r₂ / r₁`).
+  - Theorem 3 (`polarity_blind_quotient_impossibility_and_external_semantic_question_separation`):
+    `Foundation.Rung0.loheRHS` (direct appearance BOTH in Part (a) via the complete `Z₂` symmetry
+    trio — fixed-drive state evenness `loheRHS (-z) g = loheRHS z g`, drive oddness
+    `loheRHS z (-g) = -loheRHS z g`, and joint `Z₂`-equivariance `loheRHS (-z) (-g) = -loheRHS z g` —
+    together with odd external signed-overlap drives `(±⟪z_q, z⟫, ∓⟪z_q, z⟫)` driving `twoOscAmpQuat`
+    for arbitrary `r₁, r₂ > 0`, AND in Part (b) via `loheGroundedLM`, where continuous-time
+    `twoOscAmpQuat` `loheRHS` directly parameterizes Phase-2 entity Born probabilities
+    `((q τ).re², (q τ).imI²)` while fixing Phases `0, 1, 3`, yielding exact `extAnswerProb =
+    (q τ).re² → 1` dynamically along `loheRHS`).
 - **Upstream modules and symbols actually consumed in this file (100% verified used, zero duplicate re-proving):**
   - `SpineStuartLandau` (`slCanonFlow`, `cart`, `zeroC`),
   - `PacemakerCycle` (`radialRate`, `radialRate_eq`, `rhoPlus`, `rhoPlus_pos`, `cycleOsc`,
-    `cycle_orbit`, `radial_deriv_at_zero`, `radial_deriv_at_plus`, `cycle_linearly_stable`,
-    `below_fold_rests`, `adlerField`),
+    `cycle_orbit`, `radial_deriv_at_plus`, `cycle_linearly_stable`, `below_fold_rests`, `adlerField`),
   - `BridgeLohe` (`loheRHS`, `su2Proj`),
   - `TimeAsDepthAndAdaptiveSettling` (`diagDriveQuat`),
   - `RestingRingWinnerTakeAllAndRivalCancellation` (`twoOscAmpQuat`, `twoOscAmpPartition`,
@@ -62,79 +70,109 @@ SCOPE (honest; do not round up):
   discrete-automaton/probability, and dynamical-systems laws motivated by the Dual-Family `d446`
   findings (`THOUGHT`, `N2`, `ARCHIVE`, `LANGUAGE`). No formal equivalence between these Lean
   definitions and any Python script, simulator, or empirical corpus run is proved here. Concrete
-  rational/matrix witnesses (`D₄ ⊂ O(2)`, `m = 12, d = 6, D = 48, M = 72`, `k = 2, D = 6`,
-  `N_ent = 8, N_rel = 1`) are deterministic exact witnesses.
+  rational/matrix witnesses (`D₄ ⊂ O(2)`, `m = 12, d = 6, D = 48, M = 72`, `k = 1, D = 3`,
+  `k = 2, D = 6`, `N_ent = 8, N_rel = 1`) are deterministic exact witnesses.
 - **Theorem 1 scope:**
   - Part (a) formalizes discrete-time linear/orthogonal operator rollouts `rolloutTraj` of arbitrary
     length `L` in `ℝ^D` and proves exact endpoint-blindness for EVERY stateless endpoint scorer
     `F x₀ (endpointOp ops)` (and endpoint-state scorer `G x₀ (traj (Fin.last L))`) whenever
     `endpointOp ops₁ = endpointOp ops₂`, witnessed on a non-abelian `D₄ ⊂ O(2)` pair (`L = 4`)
-    sharing the exact same multiset of operators, exact same endpoint `-I`, and `0` hazard at BOTH
-    start (`k = 0`) and endpoint (`k = 4`), while strictly separating intermediate `pathHazard`
-    (`0 < 1`), and coupling `-pathHazard` into continuous-time `twoOscAmpQuat` (`loheRHS`) and
-    `θ - pathHazard` into `PacemakerCycle` / `SpineStuartLandau.slCanonFlow`.
-  - Part (b) proves for arbitrary dimension `D : ℕ` that every real orthogonal involution
-    (`Rᵀ * R = 1 ∧ R * R = 1`) is symmetric (`Rᵀ = R`), has identically zero skew part
-    `skewPart R = (1/2) • (R - Rᵀ) = 0`, and drops identically out of every weighted skew-only
-    combination `α • (R_a - R_aᵀ) + β • (R - Rᵀ)`, witnessed on `D₄ ⊂ O(2)` with non-commuting
-    rotation `rot90` and two distinct reflections `reflX ≠ reflDiag`.
-  - Part (c) proves the exact 1D phase-drift dichotomy on `V(θ) = 1 - cos θ`: the closed-form
-    Weierstrass solution `basinPhaseFlow κ θ₀ t = 2 * arctan (tan(θ₀/2) * exp(-κ t))` solves
-    `θ̇ = -κ sin θ = PacemakerCycle.adlerField 0 κ θ` globally with `V̇ = -κ sin² θ ≤ 0`, stays
-    inside `(-|θ₀|, |θ₀|)`, and contracts exponentially to `0`, AND EVERY `C¹` solution `φ` of
-    `φ̇ = -κ sin φ` starting in `[-π/2, π/2]` remains in `[-π/2, π/2]` and contracts exponentially
-    as `|φ t| ≤ |φ 0| * exp(-(2 * κ / π) * t) → 0` (Jordan inequality + barrier-exit contradiction);
-    conversely, the saddle flow `saddlePhaseFlow κ θ₀ t = 2 * arctan (tan(θ₀/2) * exp(κ t))` solves
-    `θ̇ = +κ sin θ` with `V̇ = +κ sin² θ > 0`, diverges monotonically to `±π` (`V → 2`), and escapes
-    `(-π/2, π/2)` at explicit finite time `log (2 / |tan(θ₀/2)|) / κ` for every `0 < |θ₀| < π/2`.
+    sharing the exact same multiset of operators, exact same endpoint `endpointOp = -1`, distinct
+    intermediate state at `k = 2`, and `0` hazard at BOTH start (`k = 0`) and endpoint (`k = 4`),
+    while strictly separating intermediate `pathHazard` (`0 < 1`). Couples `-pathHazard` into
+    continuous-time `twoOscAmpQuat` (`loheRHS`) and `θ - pathHazard` into `PacemakerCycle` /
+    `SpineStuartLandau.slCanonFlow` — BOTH universally for arbitrary `c_safe < θ < c_haz` AND
+    concretely on the `D₄` witness (`0 < 1/2 < 1`, `s = 1`).
+  - Part (b) proves for arbitrary dimension `D : ℕ` a universal orthogonal-involution zero-skew
+    cancellation law: every real orthogonal involution (`Rᵀ * R = 1 ∧ R * R = 1`) is symmetric
+    (`Rᵀ = R`), has identically zero skew part `skewPart R = (1/2) • (R - Rᵀ) = 0`, and drops
+    identically out of every weighted skew-only combination `α • (R_a - R_aᵀ) + β • (R - Rᵀ)`,
+    concretely witnessed on `D₄ ⊂ O(2)` with non-commuting rotation `rot90` (`skewPart rot90 ≠ 0`)
+    and two distinct reflections `reflX ≠ reflDiag` (this is an involution zero-skew obstruction,
+    not a general commuting-group obstruction).
+  - Part (c) proves the exact 1D phase-drift dichotomy on `V(θ) = 1 - cos θ`:
+    (1) EVERY global `C¹` solution `φ : ℝ → ℝ` with two-sided `HasDerivAt φ (-κ * sin (φ t)) t`
+    for `t ≥ 0` starting in `[-π/2, π/2]` (not all of `(-π, π)`) remains in `[-π/2, π/2]` and
+    contracts exponentially as `|φ t| ≤ |φ 0| * exp(-(2 * κ / π) * t) ≤ |φ 0|` with `φ → 0`
+    (Jordan inequality + barrier-exit contradiction);
+    (2) the explicit Weierstrass basin flow `basinPhaseFlow κ θ₀ t = 2 * arctan (tan(θ₀/2) * exp(-κ t))`
+    on `θ₀ ∈ (-π/2, π/2)` solves `θ̇ = -κ sin θ = PacemakerCycle.adlerField 0 κ θ` globally with
+    `V̇ = -κ sin² θ ≤ 0`, obeys `|basinPhaseFlow κ θ₀ t| ≤ 2 * |tan(θ₀/2)| * exp(-κ t)`, and
+    converges to `0` (`V → 0`);
+    (3) conversely, the saddle flow `saddlePhaseFlow κ θ₀ t = 2 * arctan (tan(θ₀/2) * exp(κ t))`
+    solves `θ̇ = +κ sin θ` with `V̇ = +κ sin² θ ≥ 0`, and whenever `θ₀ ≠ 0` (`0 < |θ₀| < π/2`),
+    diverges monotonically to `±π` (`V → 2`), crosses `|θ| = π/2` at the exact first exit time
+    `t* = log(1 / |tan(θ₀/2)|) / κ > 0` (`< π/2` on `[0, t*)`, `= π/2` at `t*`, and `> π/2` for
+    ALL `t > t*`), and in particular has strictly escaped `(-π/2, π/2)` by `t_esc = t* + (log 2) / κ`.
 - **Theorem 2 scope:**
   - Part (a) proves invertibility of the regularized Gram matrix `gramReg lam K = K * Kᵀ + lam • 1`
-    for ALL `lam > 0` and ALL `K : Matrix (Fin m) (Fin D) ℝ`, proves exact algebraic equivalence
-    between sequential online end-of-day orthogonalization `seqAwakeEndOfDay` (defined recursively
-    via `Fin.induction`) and offline batch per-day sleep orthogonalization `sleepPerDayWeight`,
-    establishes exact biorthogonality / zero cross-slot residual for orthonormal per-day rows
-    (`m ≤ D`), and proves via Mathlib Rank-Nullity that ANY pooled key bank with `M > D` rows
-    cannot be linearly independent, has a nonzero kernel vector `c ≠ 0` with `K_allᵀ *ᵥ c = 0`,
-    has singular Gram matrix `(K_all * K_allᵀ).det = 0`, and admits NO biorthogonal left inverse
-    `B * K_allᵀ = 1` (witnessed concretely at `m = 12, d = 6, D = 48, M = 72`).
-  - Part (b) proves universal zero transitive coupling `⟨c_j, W_awake a_i⟩ = 0` for EVERY
-    single-pass causal sum `W_awake = W₁ + W₂` where `Im(W₁) ⊥ V_C` (Day 1 never observes `V_C`)
-    and `V_A ⊆ ker(W₂)` (Day 2 has no access to `V_A` cues — explicitly covering ALL linear
-    combinations of Day-1 `{a, b} ⊗ {a, b}` outer products, ALL Day-2 `{a, b, c} ⊗ {b, c}` outer
-    products including Day-2 causal RLS reading Day-1 weights, and regularized `AwakeEndOfDayOrth`).
-    In contrast, offline `C3` sleep replay (`W_sleep = W_awake + ∑ i, η_sleep • (W₂ b_i) a_iᵀ`)
-    yields exact direct 1-step recall `⟨c_i, W_sleep a_i⟩ = η_sleep * γ > 0`, exact zero cross-talk
-    `⟨c_j, W_sleep a_i⟩ = 0` (`j ≠ i`), zero interference on Day-2 cues `W_sleep b_j = W_awake b_j`,
-    and strict `loheRHS` (`twoOscAmpQuat`) selection (`re → 1`, `-‖loheRHS‖² < 0`) vs. exact
-    `0 = 0` tie (`loheRHS = 0`) for `W_awake`, witnessed concretely on `k = 2, D = 6` (`λ = 1/10`,
-    `η_sleep = 1`). Multi-hop nonlinear recurrent dynamics and non-orthogonal concept subspaces are
-    outside Theorem 2.
+    and the ridge-dual identity `pageOrth lam K * Kᵀ = 1 - lam • (gramReg lam K)⁻¹` for ALL
+    `lam > 0` and ALL `K : Matrix (Fin m) (Fin D) ℝ`; proves the per-day sequential-fold-equals-
+    batch-sum equivalence `seqAwakeEndOfDay lam K V (Fin.last d) = sleepPerDayWeight lam K V`
+    (reflecting that each day orthogonalizes only its own block independently); exports the general
+    orthonormal-row duality law (`K * Kᵀ = 1 → pageOrth lam K = (1 + lam)⁻¹ • K`, zero cross-slot
+    residual) for arbitrary orthonormal `K` as well as `prefixBasisMat m D` (`m ≤ D`); and proves
+    via Mathlib Rank-Nullity that ANY pooled key bank with `M > D` rows is linearly dependent, has
+    a nonzero kernel vector `c ≠ 0` with `K_allᵀ *ᵥ c = 0`, has singular Gram matrix
+    `(K_all * K_allᵀ).det = 0`, and admits NO biorthogonal left inverse `B * K_allᵀ = 1` (witnessed
+    at `m = 12, d = 6, D = 48, M = 72`).
+  - Part (b) proves a **hypothesis-gated orthogonal-subspace zero-coupling law**: over any
+    orthonormal concept triple `(a, b, c)` in `ℝ^D`, EVERY awake sum `W_awake = W₁ + W₂` satisfying
+    `Im(W₁) ⊥ V_C` and `V_A ⊆ ker(W₂)` yields exact zero transitive coupling `⟨c_j, W_awake a_i⟩ = 0`
+    (and `W_awake a_i ⊥ span(range c)`). This hypothesis explicitly holds for `day1CausalMat +
+    day2CausalMat` (including raw Hebbian) and regularized `AwakeEndOfDayOrth`, and holds for
+    causal Online-RLS **only** under directional `A`-input / block-diagonal-precision
+    (`P₁(V_B) ⊥ V_A`). It does **NOT** hold for arbitrary causal single-pass awake rules: Theorem 2
+    explicitly exports TWO concrete `k = 1, D = 3` boundary counterexamples where `Im(W₁) ⊥ V_C`
+    holds yet `V_A ⊆ ker(W₂)` fails without sleep:
+    (1) **Day-2 integrative encoding** (`W₁ = a bᵀ ∈ day1CausalMat`, `W₂_int = c (b + W₁ b)ᵀ`),
+        yielding `W₂_int *ᵥ a = c ≠ 0` and `⟨c, (W₁ + W₂_int) a⟩ = 1`; and
+    (2) **Day-1 joint `{a, b}`-input Online-RLS** (`P₁ = (I + (a + b)(a + b)ᵀ)⁻¹`, gain
+        `k₂ = (1 + bᵀ P₁ b)⁻¹ (P₁ b)`, `W₂_rls = c k₂ᵀ`), yielding `⟨c, (W₁ + W₂_rls) a⟩ = -1 / 5 ≠ 0`.
+  - Offline `C3` sleep replay (`W_sleep = W_awake + ∑ i, η_sleep • (W₂ b_i) a_iᵀ`) explicitly
+    replays archived Day-1 pairs `(a_i, b_i)` through the **separate Day-2 operator `W₂`** (not
+    through `W_awake`, since replaying through `W_awake` adds `(W₁ b_i) a_iᵀ` terms that disturb
+    Day-1 recall whenever `W₁` contains `b → a` or `b → b` blocks). Under `Im(W₁) ⊥ V_C`,
+    `V_A ⊆ ker(W₂)`, and `W₂ b_i = γ • c_i` (`γ > 0`), `W_sleep` yields exact direct 1-step recall
+    `⟨c_i, W_sleep a_i⟩ = η_sleep * γ > 0`, exact zero cross-talk (`j ≠ i`), zero interference on
+    both Day-1 `b_j` readouts and Day-2 `b_j` cues, and strict `loheRHS` (`twoOscAmpQuat`) selection
+    (`re → 1`, `-‖loheRHS‖² < 0`) vs. exact `0 = 0` tie (`loheRHS = 0`) for `W_awake`, witnessed
+    concretely on `k = 2, D = 6` (`λ = 1/10`, `η_sleep = 1`). Multi-hop nonlinear recurrent dynamics
+    and non-orthogonal concept subspaces are outside Theorem 2.
 - **Theorem 3 scope:**
   - Part (a) proves for EVERY polarity-blind classifier `f : ℍ → Bool` (`∀ z, f (-z) = f z`) that
     balanced antipodal pair accuracy on `{(z, true), (-z, false)}` is EXACTLY `1` out of `2`
     (`1 / 2`) for every `z : ℍ` and across every nonempty finite batch `xs : Fin N → ℍ`, witnessed
-    on squared inner product `(⟪z_q, z⟫)²`, norm `‖z‖`, and unsigned overlap `|⟪z_q, z⟫|`. Contrasts
-    directly with exact `Z₂`-equivariance of `Foundation.Rung0.loheRHS`: `loheRHS (-z) (-g) =
-    -loheRHS z g` (and `loheRHS z (-g) = -loheRHS z g`), plus signed-overlap `twoOscAmpQuat`
-    readout achieving `2 / 2` (`100%`) separation with strict dissipation `-‖loheRHS‖² < 0`
-    whenever `0 < ⟪z_q, z⟫`.
+    on squared inner product `(⟪z_q, z⟫)²`, norm `‖z‖`, and unsigned overlap `|⟪z_q, z⟫|`. For
+    `Foundation.Rung0.loheRHS`, Part (a) exports ALL THREE exact `Z₂` identities:
+    `loheRHS (-z) g = loheRHS z g` (at fixed drive `g`, `loheRHS` itself is **even / polarity-blind**
+    in state `z`), `loheRHS z (-g) = -loheRHS z g` (odd in drive `g`), and
+    `loheRHS (-z) (-g) = -loheRHS z g` (joint `Z₂`-equivariance). Consequently, the `2 / 2` (`100%`)
+    antipodal separation comes from the **odd external signed-overlap readout (`signedPolarityClf
+    z_q z = decide (0 < ⟪z_q, z⟫)`)** and the **odd signed drive pair `(±⟪z_q, z⟫, ∓⟪z_q, z⟫)`**
+    feeding `twoOscAmpQuat` (`z` is scored/classified externally rather than acting as the Lohe
+    state itself).
   - Part (b) defines an explicit 6-state 4-phase clause DFA over a finite vocabulary `Vocab N_ent N_rel`
-    (`wh`, `aux`, `ent e`, `rel r`), proves exact product factorization
-    `syntaxPassProb P = ∏ p : Fin 4, maskMass P p`, proves `syntaxPassProb (dfaMaskedLM P) = 1`
-    for EVERY positive-support token distribution `P` (including uniform random noise `unifLM`,
-    which has unmasked `syntaxPassProb unifLM < 1`), defines an external parser + world responder
-    `extWorldAnswers e_true r_true`, and proves the exact three-way separation for ALL
+    (`wh`, `aux`, `ent e`, `rel r`), exports the exact product factorization
+    `syntaxPassProb P = ∏ p : Fin 4, maskMass P p` for arbitrary `P`, proves
+    `syntaxPassProb (dfaMaskedLM P) = 1` for EVERY positive-support `P` (including uniform random
+    noise `unifLM`, which has unmasked `syntaxPassProb unifLM < 1`), and defines a **non-circular
+    external semantic evaluator** (`parseQuestion` / `extWorldAnswers e_true r_true`) proving exact
+    three-way separation across genuine valid probability distributions (`IsValidPhaseLM`) for ALL
     `2 ≤ N_ent, 1 ≤ N_rel`:
-    (1) `dfaMaskedLM unifLM` achieves `syntaxPassProb = 1` yet `extAnswerProb = 1 / (N_ent * N_rel)
-        ≤ 1 / N_ent ≤ 1 / 2 < 1` (witnessed at `N_ent = 8, N_rel = 1` giving `1 / 8`);
-    (2) `brokenVerbLM e_true` has exact entity binding `1` yet `syntaxPassProb = 0` and
-        `extAnswerProb = 0`;
-    (3) `loheGroundedLM e_true e_riv r_true (q τ)` driven directly by `twoOscAmpQuat r₁ r₂ g_true g_riv`
-        (`g_riv < g_true`, arbitrary `r₁, r₂ > 0`) obeys `syntaxPassProb = 1` and exact
-        `extAnswerProb = (q τ).re²` for every `τ`, converging along `loheRHS` to `1` (eventually
-        strictly beating `1 / (N_ent * N_rel)` in finite Lohe time), while settled
-        `groundedClauseLM e_true r_true` achieves exact `1`. Open-vocabulary natural-language parsing
-        and multi-clause discourse pragmatics are outside Theorem 3.
+    (1) `dfaMaskedLM (unifLM N_ent N_rel)` satisfies `IsValidPhaseLM` and `syntaxPassProb = 1` yet
+        `extAnswerProb = 1 / (N_ent * N_rel) ≤ 1 / N_ent ≤ 1 / 2 < 1` (witnessed at `N_ent = 8,
+        N_rel = 1` giving `1 / 8`);
+    (2) `brokenVerbLM e_true` satisfies `IsValidPhaseLM` and exact Phase-2 entity binding `1`, yet
+        `syntaxPassProb = 0` and `extAnswerProb = 0`;
+    (3) `loheGroundedLM e_true e_riv r_true (q τ)` **fixes Phases `0, 1, 3` deterministically**
+        (`wh, aux, rel r_true`) and couples continuous-time `twoOscAmpQuat` `loheRHS` (`g_riv <
+        g_true`, arbitrary `r₁, r₂ > 0`) dynamically strictly on **Phase-2 entity Born weights
+        `((q τ).re², (q τ).imI²)`**, obeying `IsValidPhaseLM`, `syntaxPassProb = 1`, and exact
+        `extAnswerProb = (q τ).re² → 1` along `loheRHS` (eventually strictly beating
+        `1 / (N_ent * N_rel)` in finite Lohe time), while the static settled `groundedClauseLM`
+        achieves exact `1`. End-to-end learned multi-phase generation, open-vocabulary natural-
+        language parsing, and multi-clause discourse pragmatics are outside Theorem 3.
 -/
 import Mathlib
 import Foundation.Meta
@@ -286,17 +324,16 @@ private lemma twoOsc_sq_sum_one_w24 {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ 
   rw [h1, h2]
 
 /-- Subcritical Stuart–Landau silence lemma: whenever `μ < 0` and `0 < s`, `radialRate μ 0 s ρ < 0`
-for all `ρ > 0`, slope at `0` is `2 * μ < 0`, and EVERY radial solution on `[0, ∞)` with `0 ≤ ρ 0`
-decays exponentially to `0` (`PacemakerCycle.below_fold_rests`). -/
+for all `ρ > 0` and EVERY radial solution on `[0, ∞)` with `0 ≤ ρ 0` decays exponentially to `0`
+(`PacemakerCycle.below_fold_rests`). -/
 private lemma subcritical_sl_silence_w24 {μ s : ℝ} (hμ : μ < 0) (hs : 0 < s) :
     (∀ ρ : ℝ, 0 < ρ → PacemakerCycle.radialRate μ 0 s ρ < 0) ∧
-    (HasDerivAt (PacemakerCycle.radialRate μ 0 s) (2 * μ) 0 ∧ 2 * μ < 0) ∧
     (∀ (ρ : ℝ → ℝ),
       (∀ t : ℝ, 0 ≤ t → HasDerivWithinAt ρ (PacemakerCycle.radialRate μ 0 s (ρ t)) (Set.Ici 0) t) →
       0 ≤ ρ 0 →
       (∀ t : ℝ, 0 ≤ t → 0 ≤ ρ t ∧ ρ t ≤ ρ 0 * Real.exp (2 * μ * t)) ∧
       Tendsto ρ atTop (nhds 0)) := by
-  refine ⟨?_, ⟨PacemakerCycle.radial_deriv_at_zero μ 0 s, by linarith⟩, ?_⟩
+  refine ⟨?_, ?_⟩
   · intro ρ hρ
     rw [PacemakerCycle.radialRate_eq]
     have hsq : 0 < s * ρ ^ 2 := mul_pos hs (sq_pos_of_pos hρ)
@@ -319,11 +356,10 @@ private lemma subcritical_sl_silence_w24 {μ s : ℝ} (hμ : μ < 0) (hs : 0 < s
       (eventually_ge_atTop (0 : ℝ) |>.mono fun t ht => (hbound t ht).1)
       (eventually_ge_atTop (0 : ℝ) |>.mono fun t ht => (hbound t ht).2)
 
-/-- Supercritical Stuart–Landau limit-cycle lemma: whenever `0 < μ` and `0 < s`, rest is
-Hopf-unstable (`2 * μ > 0`), `rhoPlus μ 0 s > 0`, `PacemakerCycle.cycleOsc` is an exact orbit of
-`SpineStuartLandau.slCanonFlow`, and the limit cycle is linearly orbitally stable. -/
+/-- Supercritical Stuart–Landau limit-cycle lemma: whenever `0 < μ` and `0 < s`, `rhoPlus μ 0 s > 0`,
+`PacemakerCycle.cycleOsc` is an exact orbit of `SpineStuartLandau.slCanonFlow`, and the limit cycle
+is linearly orbitally stable (`PacemakerCycle.cycle_linearly_stable`). -/
 private lemma supercritical_sl_cycle_w24 {μ s ω c φ₀ : ℝ} (hμ : 0 < μ) (hs : 0 < s) :
-    (HasDerivAt (PacemakerCycle.radialRate μ 0 s) (2 * μ) 0 ∧ 0 < 2 * μ) ∧
     0 < PacemakerCycle.rhoPlus μ 0 s ∧
     (HasDerivAt (PacemakerCycle.radialRate μ 0 s)
         (-2 * PacemakerCycle.rhoPlus μ 0 s * Real.sqrt ((0 : ℝ) ^ 2 + 4 * μ * s))
@@ -337,8 +373,7 @@ private lemma supercritical_sl_cycle_w24 {μ s ω c φ₀ : ℝ} (hμ : 0 < μ) 
           (fun _ : Fin 1 =>
             PacemakerCycle.cycleOsc ω c (PacemakerCycle.rhoPlus μ 0 s) φ₀ t) 0) t) := by
   have hDpos : 0 < (0 : ℝ) ^ 2 + 4 * μ * s := by nlinarith
-  refine ⟨⟨PacemakerCycle.radial_deriv_at_zero μ 0 s, by linarith⟩,
-    PacemakerCycle.rhoPlus_pos hs (Or.inl hμ),
+  refine ⟨PacemakerCycle.rhoPlus_pos hs (Or.inl hμ),
     ⟨PacemakerCycle.radial_deriv_at_plus hs hDpos.le,
      PacemakerCycle.cycle_linearly_stable hs hDpos (Or.inl hμ)⟩,
     fun t => PacemakerCycle.cycle_orbit hs hDpos.le (Or.inl hμ) φ₀ t⟩
@@ -425,11 +460,6 @@ private lemma prefixOp_succ {D L : ℕ} (ops : Fin L → Matrix (Fin D) (Fin D) 
 private lemma rolloutTraj_zero {D L : ℕ} (ops : Fin L → Matrix (Fin D) (Fin D) ℝ)
     (x₀ : Fin D → ℝ) : rolloutTraj ops x₀ 0 = x₀ := by
   simp [rolloutTraj, prefixOp_zero]
-
-private lemma rolloutTraj_succ {D L : ℕ} (ops : Fin L → Matrix (Fin D) (Fin D) ℝ)
-    (x₀ : Fin D → ℝ) (k : Fin L) :
-    rolloutTraj ops x₀ k.succ = ops k *ᵥ rolloutTraj ops x₀ k.castSucc := by
-  simp [rolloutTraj, prefixOp_succ, Matrix.mulVec_mulVec]
 
 private lemma rolloutTraj_last {D L : ℕ} (ops : Fin L → Matrix (Fin D) (Fin D) ℝ)
     (x₀ : Fin D → ℝ) : rolloutTraj ops x₀ (Fin.last L) = endpointOp ops *ᵥ x₀ := rfl
@@ -752,8 +782,9 @@ private lemma mul_sin_ge_jordan {x : ℝ} (hx : |x| ≤ Real.pi / 2) :
     rw [Real.sin_neg] at hj
     nlinarith
 
-/-- Unconditional barrier invariance + Jordan exponential contraction for EVERY `C¹` solution `φ`
-of `φ̇ = -κ * sin φ` (`κ > 0`) starting in `[-π/2, π/2]`. -/
+/-- Unconditional barrier invariance + Jordan exponential contraction for EVERY global `C¹` solution
+`φ : ℝ → ℝ` (two-sided `HasDerivAt` for `t ≥ 0`) of `φ̇ = -κ * sin φ` (`κ > 0`) starting in
+`[-π/2, π/2]`. -/
 private lemma universal_basin_contraction {κ : ℝ} (hκ : 0 < κ) {φ : ℝ → ℝ}
     (hode : ∀ t : ℝ, 0 ≤ t → HasDerivAt φ (-κ * Real.sin (φ t)) t)
     (hinit : |φ 0| ≤ Real.pi / 2) :
@@ -943,8 +974,14 @@ private lemma basin_vs_saddle_closed_form {κ θ₀ : ℝ} (hκ : 0 < κ)
        Tendsto (saddlePhaseFlow κ θ₀) atTop (nhds (-Real.pi)) ∧
        Tendsto (fun t => phasePotential (saddlePhaseFlow κ θ₀ t)) atTop (nhds 2)) ∧
      (θ₀ ≠ 0 →
-       let t_esc := Real.log (2 / |Real.tan (θ₀ / 2)|) / κ
-       0 < t_esc ∧ Real.pi / 2 < |saddlePhaseFlow κ θ₀ t_esc|)) := by
+       let t_star := Real.log (1 / |Real.tan (θ₀ / 2)|) / κ
+       let t_esc := t_star + Real.log 2 / κ
+       0 < t_star ∧
+       t_star < t_esc ∧
+       |saddlePhaseFlow κ θ₀ t_star| = Real.pi / 2 ∧
+       (∀ t : ℝ, 0 ≤ t → t < t_star → |saddlePhaseFlow κ θ₀ t| < Real.pi / 2) ∧
+       (∀ t : ℝ, t_star < t → Real.pi / 2 < |saddlePhaseFlow κ θ₀ t|) ∧
+       Real.pi / 2 < |saddlePhaseFlow κ θ₀ t_esc|)) := by
   have hlo' : -Real.pi < θ₀ := by linarith [Real.pi_pos]
   have hhi' : θ₀ < Real.pi := by linarith [Real.pi_pos]
   have hb_ode := weierstrass_flow_ode (-κ) θ₀
@@ -1050,37 +1087,58 @@ private lemma basin_vs_saddle_closed_form {κ θ₀ : ℝ} (hκ : 0 < κ)
             ⟨by linarith, by linarith⟩
             (by linarith)
         rwa [Real.tan_pi_div_four] at h1
-    have hratio_gt1 : 1 < 2 / |Real.tan (θ₀ / 2)| := by
-      rw [one_lt_div htan_pos_abs]; linarith
-    have ht_pos : 0 < Real.log (2 / |Real.tan (θ₀ / 2)|) / κ :=
-      div_pos (Real.log_pos hratio_gt1) hκ
-    refine ⟨ht_pos, ?_⟩
-    unfold saddlePhaseFlow
-    have hexp_eq : Real.exp (κ * (Real.log (2 / |Real.tan (θ₀ / 2)|) / κ)) =
-        2 / |Real.tan (θ₀ / 2)| := by
+    have hratio1_gt1 : 1 < 1 / |Real.tan (θ₀ / 2)| := by
+      rw [one_lt_div htan_pos_abs]; exact htan_lt1
+    have ht_star_pos : 0 < Real.log (1 / |Real.tan (θ₀ / 2)|) / κ :=
+      div_pos (Real.log_pos hratio1_gt1) hκ
+    have hlog2_pos : 0 < Real.log 2 / κ := div_pos (Real.log_pos (by norm_num)) hκ
+    have habs_arctan_eq : ∀ u : ℝ, |Real.arctan u| = Real.arctan |u| := fun u => by
+      rcases le_or_gt 0 u with hu | hu
+      · rw [abs_of_nonneg hu, abs_of_nonneg (by rw [← Real.arctan_zero]; exact Real.arctan_mono hu)]
+      · rw [abs_of_neg hu, abs_of_neg (by rw [← Real.arctan_zero]; exact Real.arctan_strictMono hu),
+          Real.arctan_neg]
+    have habs_saddle : ∀ t : ℝ,
+        |saddlePhaseFlow κ θ₀ t| = 2 * Real.arctan (|Real.tan (θ₀ / 2)| * Real.exp (κ * t)) := fun t => by
+      unfold saddlePhaseFlow
+      rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), habs_arctan_eq, abs_mul,
+        abs_of_pos (Real.exp_pos _)]
+    have hexp_star : |Real.tan (θ₀ / 2)| * Real.exp (κ * (Real.log (1 / |Real.tan (θ₀ / 2)|) / κ)) = 1 := by
       rw [mul_div_cancel₀ _ hκ.ne', Real.exp_log (by positivity)]
-    rw [hexp_eq]
-    have habs_arg : |Real.tan (θ₀ / 2) * (2 / |Real.tan (θ₀ / 2)|)| = 2 := by
-      rw [abs_mul, abs_of_pos (by positivity : 0 < 2 / |Real.tan (θ₀ / 2)|)]
       field_simp [htan_pos_abs.ne']
-    have harctan_abs : |Real.arctan (Real.tan (θ₀ / 2) * (2 / |Real.tan (θ₀ / 2)|))| =
-        Real.arctan 2 := by
-      rcases abs_eq (by norm_num : (0 : ℝ) ≤ 2) |>.mp habs_arg with h2 | hm2
-      · rw [h2, abs_of_pos (by rw [← Real.arctan_zero]; exact Real.arctan_strictMono (by norm_num))]
-      · rw [hm2, Real.arctan_neg, abs_neg,
-          abs_of_pos (by rw [← Real.arctan_zero]; exact Real.arctan_strictMono (by norm_num))]
-    rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), harctan_abs]
-    have hlt_at : Real.pi / 4 < Real.arctan 2 := by
-      rw [← Real.arctan_one]
-      exact Real.arctan_strictMono (by norm_num)
-    linarith
+    have hat_star : |saddlePhaseFlow κ θ₀ (Real.log (1 / |Real.tan (θ₀ / 2)|) / κ)| = Real.pi / 2 := by
+      rw [habs_saddle, hexp_star, Real.arctan_one]
+      ring
+    have hlt_before : ∀ t : ℝ, 0 ≤ t → t < Real.log (1 / |Real.tan (θ₀ / 2)|) / κ →
+        |saddlePhaseFlow κ θ₀ t| < Real.pi / 2 := by
+      intro t _ hlt
+      rw [habs_saddle]
+      have harg_lt : |Real.tan (θ₀ / 2)| * Real.exp (κ * t) < 1 := by
+        rw [← hexp_star]
+        exact mul_lt_mul_of_pos_left (Real.exp_lt_exp.mpr (mul_lt_mul_of_pos_left hlt hκ)) htan_pos_abs
+      have h1 : Real.arctan (|Real.tan (θ₀ / 2)| * Real.exp (κ * t)) < Real.arctan 1 :=
+        Real.arctan_strictMono harg_lt
+      rw [Real.arctan_one] at h1
+      linarith
+    have hgt_after : ∀ t : ℝ, Real.log (1 / |Real.tan (θ₀ / 2)|) / κ < t →
+        Real.pi / 2 < |saddlePhaseFlow κ θ₀ t| := by
+      intro t hgt
+      rw [habs_saddle]
+      have harg_gt : 1 < |Real.tan (θ₀ / 2)| * Real.exp (κ * t) := by
+        rw [← hexp_star]
+        exact mul_lt_mul_of_pos_left (Real.exp_lt_exp.mpr (mul_lt_mul_of_pos_left hgt hκ)) htan_pos_abs
+      have h1 : Real.arctan 1 < Real.arctan (|Real.tan (θ₀ / 2)| * Real.exp (κ * t)) :=
+        Real.arctan_strictMono harg_gt
+      rw [Real.arctan_one] at h1
+      linarith
+    refine ⟨ht_star_pos, by linarith, hat_star, hlt_before, hgt_after, hgt_after _ (by linarith)⟩
 
 /-- **WAVE 24 THEOREM 1 (`.rooted` via `Foundation.Rung0.loheRHS` AND
 `Foundation.Rung0.SpineStuartLandau.slCanonFlow`):**
-Intermediate-Hazard Path-Integral Impossibility for Stateless Endpoint Operators, Orthogonal
-Involution Zero-Skew Obstruction on `D₄ ⊂ O(2)`, and Continuous Phase-Drift Strict-Minimum Basin
-Contraction vs. Saddle Divergence (`d446` Opus `M1` + Neon `B3`). -/
-theorem intermediate_hazard_path_integral_impossibility_and_involution_commuting_obstruction :
+Intermediate-Hazard Path-Integral Impossibility for Stateless Endpoint Operators, Universal
+Orthogonal-Involution Zero-Skew Obstruction (witnessed on non-commuting `D₄ ⊂ O(2)`), and
+Continuous Phase-Drift Strict-Minimum Basin Contraction vs. Saddle Divergence (`d446` Opus `M1` +
+Neon `B3`). -/
+theorem intermediate_hazard_path_integral_impossibility_and_involution_zero_skew_obstruction :
     -- (a) Universal stateless endpoint-blindness + concrete non-abelian D₄ witness + loheRHS & slCanonFlow rooting
     ((∀ {D L : ℕ} (ops₁ ops₂ : Fin L → Matrix (Fin D) (Fin D) ℝ) (x₀ : Fin D → ℝ),
         endpointOp ops₁ = endpointOp ops₂ →
@@ -1143,12 +1201,15 @@ theorem intermediate_hazard_path_integral_impossibility_and_involution_commuting
            0 ≤ ρ 0 →
            (∀ t : ℝ, 0 ≤ t → 0 ≤ ρ t ∧ ρ t ≤ ρ 0 * Real.exp (2 * μ_haz * t)) ∧
            Tendsto ρ atTop (nhds 0)))) ∧
-     -- Concrete non-abelian D₄ ⊂ O(2) L = 4 witness (same multiset, same endpoint, 0 < 1 pathHazard)
+     -- Concrete non-abelian D₄ ⊂ O(2) L = 4 witness (same multiset, same endpoint -1, 0 < 1 pathHazard,
+     -- directly instantiating BOTH loheRHS AND Stuart–Landau slCanonFlow at θ = 1/2, s = 1)
      ((∀ k : Fin 4, (opsSafe4 k)ᵀ * opsSafe4 k = 1) ∧
       (∀ k : Fin 4, (opsHaz4 k)ᵀ * opsHaz4 k = 1) ∧
       Finset.univ.val.map opsSafe4 = Finset.univ.val.map opsHaz4 ∧
       (∀ B : Multiset (Matrix (Fin 2) (Fin 2) ℝ) → ℝ,
         B (Finset.univ.val.map opsSafe4) = B (Finset.univ.val.map opsHaz4)) ∧
+      endpointOp opsSafe4 = -(1 : Matrix (Fin 2) (Fin 2) ℝ) ∧
+      endpointOp opsHaz4 = -(1 : Matrix (Fin 2) (Fin 2) ℝ) ∧
       endpointOp opsSafe4 = endpointOp opsHaz4 ∧
       rolloutTraj opsSafe4 x0Witness 2 ≠ rolloutTraj opsHaz4 x0Witness 2 ∧
       hazWitness (rolloutTraj opsSafe4 x0Witness 0) = 0 ∧
@@ -1165,7 +1226,29 @@ theorem intermediate_hazard_path_integral_impossibility_and_involution_commuting
         let q := twoOscAmpQuatW24 r₁ r₂ (-c_s) (-c_h)
         (∀ τ : ℝ, -(‖loheRHS (q τ) (-diagDriveQuatW24 ![-c_s, -c_h, 0, 0] (q τ))‖ ^ 2) < 0) ∧
         Tendsto (fun τ : ℝ => (q τ).re) atTop (nhds 1) ∧
-        Tendsto (fun τ : ℝ => (q τ).imI) atTop (nhds 0)))) ∧
+        Tendsto (fun τ : ℝ => (q τ).imI) atTop (nhds 0)) ∧
+      -- Direct D₄ pathHazard instantiation into Stuart–Landau slCanonFlow & PacemakerCycle (θ = 1/2, s = 1)
+      (∀ (ω c_nl φ₀ : ℝ),
+        let μ_s := (1 / 2 : ℝ) - pathHazard hazWitness (rolloutTraj opsSafe4 x0Witness)
+        let μ_h := (1 / 2 : ℝ) - pathHazard hazWitness (rolloutTraj opsHaz4 x0Witness)
+        0 < μ_s ∧
+        0 < PacemakerCycle.rhoPlus μ_s 0 1 ∧
+        -2 * PacemakerCycle.rhoPlus μ_s 0 1 * Real.sqrt ((0 : ℝ) ^ 2 + 4 * μ_s * 1) < 0 ∧
+        (∀ t : ℝ,
+          HasDerivAt (fun τ => SpineStuartLandau.cart
+            (PacemakerCycle.cycleOsc ω c_nl (PacemakerCycle.rhoPlus μ_s 0 1) φ₀ τ))
+            (SpineStuartLandau.slCanonFlow SpineStuartLandau.zeroC (fun _ => ω) (fun _ => c_nl)
+              (fun _ => μ_s) (fun _ => 0) (fun _ => 1)
+              (fun _ : Fin 1 =>
+                PacemakerCycle.cycleOsc ω c_nl (PacemakerCycle.rhoPlus μ_s 0 1) φ₀ t) 0) t) ∧
+        μ_h < 0 ∧
+        (∀ ρ : ℝ, 0 < ρ → PacemakerCycle.radialRate μ_h 0 1 ρ < 0) ∧
+        (∀ (ρ : ℝ → ℝ),
+          (∀ t : ℝ, 0 ≤ t →
+            HasDerivWithinAt ρ (PacemakerCycle.radialRate μ_h 0 1 (ρ t)) (Set.Ici 0) t) →
+          0 ≤ ρ 0 →
+          (∀ t : ℝ, 0 ≤ t → 0 ≤ ρ t ∧ ρ t ≤ ρ 0 * Real.exp (2 * μ_h * t)) ∧
+          Tendsto ρ atTop (nhds 0))))) ∧
     -- (b) Universal orthogonal involution zero-skew obstruction + D₄ concrete non-commuting witness
     ((∀ {D : ℕ} (R : Matrix (Fin D) (Fin D) ℝ), Rᵀ * R = 1 → R * R = 1 →
         Rᵀ = R ∧ R - Rᵀ = 0 ∧ skewPart R = 0 ∧
@@ -1213,8 +1296,14 @@ theorem intermediate_hazard_path_integral_impossibility_and_involution_commuting
            Tendsto (saddlePhaseFlow κ θ₀) atTop (nhds (-Real.pi)) ∧
            Tendsto (fun t => phasePotential (saddlePhaseFlow κ θ₀ t)) atTop (nhds 2)) ∧
          (θ₀ ≠ 0 →
-           let t_esc := Real.log (2 / |Real.tan (θ₀ / 2)|) / κ
-           0 < t_esc ∧ Real.pi / 2 < |saddlePhaseFlow κ θ₀ t_esc|)))) := by
+           let t_star := Real.log (1 / |Real.tan (θ₀ / 2)|) / κ
+           let t_esc := t_star + Real.log 2 / κ
+           0 < t_star ∧
+           t_star < t_esc ∧
+           |saddlePhaseFlow κ θ₀ t_star| = Real.pi / 2 ∧
+           (∀ t : ℝ, 0 ≤ t → t < t_star → |saddlePhaseFlow κ θ₀ t| < Real.pi / 2) ∧
+           (∀ t : ℝ, t_star < t → Real.pi / 2 < |saddlePhaseFlow κ θ₀ t|) ∧
+           Real.pi / 2 < |saddlePhaseFlow κ θ₀ t_esc|)))) := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩
   · intro D L ops₁ ops₂ x₀ hend
     refine ⟨by rw [rolloutTraj_zero, rolloutTraj_zero],
@@ -1241,8 +1330,8 @@ theorem intermediate_hazard_path_integral_impossibility_and_involution_commuting
     have hsl_h := subcritical_sl_silence_w24 (μ := θ - c_haz) (s := s) (by linarith) hs
     exact ⟨hpack.norm_one, hpack.ode, hpack.energy_deriv, hpack.gt_diss hlt,
       hpack.gt_re_lim hlt, hpack.gt_im_lim hlt,
-      ⟨by linarith, hsl_s.2.1, hsl_s.2.2.1.1, hsl_s.2.2.1.2, hsl_s.2.2.2⟩,
-      ⟨by linarith, hsl_h.1, hsl_h.2.2⟩⟩
+      ⟨by linarith, hsl_s.1, hsl_s.2.1.1, hsl_s.2.1.2, hsl_s.2.2⟩,
+      ⟨by linarith, hsl_h.1, hsl_h.2⟩⟩
   · have hw := d4_path_hazard_witness
     have hmid_ne : rolloutTraj opsSafe4 x0Witness 2 ≠ rolloutTraj opsHaz4 x0Witness 2 := by
       intro heq
@@ -1291,16 +1380,25 @@ theorem intermediate_hazard_path_integral_impossibility_and_involution_commuting
         linarith
       linarith
     refine ⟨hw.1, hw.2.1, hw.2.2.1, fun B => by rw [hw.2.2.1],
-      hw.2.2.2.2.2.1, hmid_ne, hw.2.2.2.2.2.2.1.1, hw.2.2.2.2.2.2.1.2,
+      hw.2.2.2.1, hw.2.2.2.2.1, hw.2.2.2.2.2.1, hmid_ne, hw.2.2.2.2.2.2.1.1, hw.2.2.2.2.2.2.1.2,
       hw.2.2.2.2.2.2.2.1.1, hw.2.2.2.2.2.2.2.1.2, hw.2.2.2.2.2.2.2.2.1,
-      hw.2.2.2.2.2.2.2.2.2.1, hw.2.2.2.2.2.2.2.2.2.2, fun r₁ r₂ hr₁ hr₂ => ?_⟩
-    have hlt : -(pathHazard hazWitness (rolloutTraj opsHaz4 x0Witness)) <
-        -(pathHazard hazWitness (rolloutTraj opsSafe4 x0Witness)) := by
-      linarith [hw.2.2.2.2.2.2.2.2.2.2]
-    have hpack := twoOsc_core_w24 hr₁ hr₂
-      (-(pathHazard hazWitness (rolloutTraj opsSafe4 x0Witness)))
-      (-(pathHazard hazWitness (rolloutTraj opsHaz4 x0Witness)))
-    exact ⟨hpack.gt_diss hlt, hpack.gt_re_lim hlt, hpack.gt_im_lim hlt⟩
+      hw.2.2.2.2.2.2.2.2.2.1, hw.2.2.2.2.2.2.2.2.2.2, ?_, ?_⟩
+    · intro r₁ r₂ hr₁ hr₂
+      have hlt : -(pathHazard hazWitness (rolloutTraj opsHaz4 x0Witness)) <
+          -(pathHazard hazWitness (rolloutTraj opsSafe4 x0Witness)) := by
+        linarith [hw.2.2.2.2.2.2.2.2.2.2]
+      have hpack := twoOsc_core_w24 hr₁ hr₂
+        (-(pathHazard hazWitness (rolloutTraj opsSafe4 x0Witness)))
+        (-(pathHazard hazWitness (rolloutTraj opsHaz4 x0Witness)))
+      exact ⟨hpack.gt_diss hlt, hpack.gt_re_lim hlt, hpack.gt_im_lim hlt⟩
+    · intro ω c_nl φ₀
+      have hμs : 0 < (1 / 2 : ℝ) - pathHazard hazWitness (rolloutTraj opsSafe4 x0Witness) := by
+        rw [hw.2.2.2.2.2.2.2.2.1]; norm_num
+      have hμh : (1 / 2 : ℝ) - pathHazard hazWitness (rolloutTraj opsHaz4 x0Witness) < 0 := by
+        rw [hw.2.2.2.2.2.2.2.2.2.1]; norm_num
+      have hsl_s := supercritical_sl_cycle_w24 (ω := ω) (c := c_nl) (φ₀ := φ₀) hμs one_pos
+      have hsl_h := subcritical_sl_silence_w24 hμh one_pos
+      exact ⟨hμs, hsl_s.1, hsl_s.2.1.2, hsl_s.2.2, hμh, hsl_h.1, hsl_h.2⟩
   · intro D R horth hinv
     exact orth_involution_zero_skew R horth hinv
   · intro D R_a R₁ R₂ α β ho1 hi1 ho2 hi2
@@ -1320,9 +1418,11 @@ theorem intermediate_hazard_path_integral_impossibility_and_involution_commuting
 end PathHazardAndInvolutionObstruction
 
 /-! ============================================================================
-    SECTION 2 — THEOREM 2: EXACT PER-DAY AWAKE VS. PER-DAY SLEEP EQUIVALENCE,
-    SUPER-DIMENSIONAL (`M > D`) RANK-NULLITY SINGULARITY, AND CAUSAL AWAKE
-    IMPOSSIBILITY VS. OFFLINE `C3` SLEEP TRANSITIVE CONSOLIDATION (`d446` Opus `B1`)
+    SECTION 2 — THEOREM 2: PER-DAY AWAKE VS. PER-DAY SLEEP FOLD-SUM EQUIVALENCE,
+    GENERAL ORTHONORMAL-ROW DUALITY & SUPER-DIMENSIONAL (`M > D`) RANK-NULLITY
+    SINGULARITY, PLUS HYPOTHESIS-GATED ORTHOGONAL-SUBSPACE AWAKE ZERO-COUPLING
+    WITH EXPLICIT BOUNDARY COUNTEREXAMPLES VS. OFFLINE `C3` SLEEP CONSOLIDATION
+    (`d446` Opus `B1`)
     ============================================================================ -/
 
 section TransitiveSleepConsolidation
@@ -1379,9 +1479,11 @@ def day1CausalMat {D k : ℕ} (a b : Fin k → (Fin D → ℝ))
      α_ab j i • outerProd (a j) (b i) +
      α_bb j i • outerProd (b j) (b i))
 
-/-- General Day-2 causal outer-product matrix formed exclusively from Day-2 cues `{b_i, c_i}`
-(even permitting left factors from `a_j` via Day-1 synaptic state `W₁ b_i`, covering raw Hebbian,
-`AwakeEndOfDayOrth`, AND causal Online-RLS on Day 2 with no cross-day Day-1 replay!). -/
+/-- General Day-2 outer-product matrix whose right factors lie strictly in `span(b, c)`
+(even permitting left factors from `a_j`, e.g. from Day-1 state `W₁ b_i`). This covers raw
+Hebbian, regularized `AwakeEndOfDayOrth`, and directional/block-diagonal-precision RLS
+(`P₁(V_B) ⊥ V_A`), but does NOT cover Day-2 integrative encoding (`b + W₁ b`) or Day-1 joint
+`{a, b}`-covariance RLS — both of which violate `V_A ⊆ ker(W₂)` as explicitly witnessed below. -/
 def day2CausalMat {D k : ℕ} (a b c : Fin k → (Fin D → ℝ))
     (β_ab β_bb β_cb β_ac β_bc β_cc : Fin k → Fin k → ℝ) : Matrix (Fin D) (Fin D) ℝ :=
   ∑ i : Fin k, ∑ j : Fin k,
@@ -1393,8 +1495,8 @@ def day2CausalMat {D k : ℕ} (a b c : Fin k → (Fin D → ℝ))
      β_cc j i • outerProd (c j) (c i))
 
 /-- Offline `C3` sleep replay consolidation increment: replays archived Day-1 pairs `(a_i, b_i)`
-through Day-2's map `W_day2` (forming bridge `W_day2 *ᵥ b i`) and writes the local `C1` outer
-product `η_sleep • (W_day2 *ᵥ b i) a_iᵀ`. -/
+through the **separate Day-2 operator `W_day2`** (not `W_awake`, so Day-1 `b → a` / `b → b` blocks
+are not re-injected into `a_i`), writing the local `C1` outer product `η_sleep • (W_day2 *ᵥ b i) a_iᵀ`. -/
 def sleepConsolidationDelta {D k : ℕ} (η_sleep : ℝ) (W_day2 : Matrix (Fin D) (Fin D) ℝ)
     (a b : Fin k → (Fin D → ℝ)) : Matrix (Fin D) (Fin D) ℝ :=
   ∑ i : Fin k, η_sleep • outerProd (W_day2 *ᵥ b i) (a i)
@@ -1404,6 +1506,12 @@ def sleepConsolidatedWeight {D k : ℕ} (η_sleep : ℝ)
     (W_awake W_day2 : Matrix (Fin D) (Fin D) ℝ)
     (a b : Fin k → (Fin D → ℝ)) : Matrix (Fin D) (Fin D) ℝ :=
   W_awake + sleepConsolidationDelta η_sleep W_day2 a b
+
+/-- Canonical `k = 1, D = 3` orthonormal concept triple (`a = e₀, b = e₁, c = e₂`) for the explicit
+Day-2 integrative-encoding and Day-1 joint-covariance Online-RLS boundary counterexamples. -/
+def canonA1 : Fin 1 → (Fin 3 → ℝ) := fun _ => ![1, 0, 0]
+def canonB1 : Fin 1 → (Fin 3 → ℝ) := fun _ => ![0, 1, 0]
+def canonC1 : Fin 1 → (Fin 3 → ℝ) := fun _ => ![0, 0, 1]
 
 /-- Canonical `k = 2, D = 6` orthonormal concept-triple witness (`a = e₀,e₁; b = e₂,e₃; c = e₄,e₅`). -/
 def canonA2 : Fin 2 → (Fin 6 → ℝ) := fun i j => if (j : ℕ) = (i : ℕ) then 1 else 0
@@ -1488,8 +1596,8 @@ private lemma gramReg_isUnit_det {m D : ℕ} {lam : ℝ} (hlam : 0 < lam)
     exact eq_sub_of_add_eq h1
   exact ⟨hdet, Matrix.mul_nonsing_inv _ hdet, hinv_l, hridge⟩
 
-/-- Exact equivalence between sequential online end-of-day orthogonalization `seqAwakeEndOfDay`
-and offline batch per-day sleep orthogonalization `sleepPerDayWeight`. -/
+/-- Exact per-day sequential-fold-equals-batch-sum equivalence between `seqAwakeEndOfDay`
+and `sleepPerDayWeight` (reflecting that each day orthogonalizes only its own block independently). -/
 private lemma seqAwakeEndOfDay_eq_sleepPerDay {d m D D_out : ℕ} (lam : ℝ)
     (K : Fin d → Matrix (Fin m) (Fin D) ℝ)
     (V : Fin d → Matrix (Fin m) (Fin D_out) ℝ) :
@@ -1653,7 +1761,7 @@ private lemma superdim_rank_nullity_impossibility {M D : ℕ} (hgt : D < M)
     exact hc_ne0 hc0
   exact ⟨hnot_li, ⟨c, hc_ne0, hc_zero⟩, hdet0, hno_biorth⟩
 
-/-! ### Part 2(b): Causal Single-Pass Awake Impossibility vs. Offline `C3` Sleep Consolidation -/
+/-! ### Part 2(b): Hypothesis-Gated Orthogonal-Subspace Awake Zero-Coupling & Boundary Counterexamples vs. Offline `C3` Sleep Consolidation -/
 
 private lemma day1CausalMat_orth_C {D k : ℕ} {a b c : Fin k → (Fin D → ℝ)}
     (ht : OrthonormalTriple a b c)
@@ -1753,6 +1861,107 @@ private lemma regularized_awake_orth_properties {D k : ℕ} {a b c : Fin k → (
   refine ⟨hW1_C, hW2_A, hW2_B, fun i j => ?_⟩
   rw [Matrix.add_mulVec, dotProduct_add, hW1_C j (a i), hW2_A i, dotProduct_zero, add_zero]
 
+private lemma canonTriple1_orthonormal : OrthonormalTriple canonA1 canonB1 canonC1 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i j; fin_cases i; fin_cases j; simp [canonA1, dotProduct, Fin.sum_univ_three]
+  · intro i j; fin_cases i; fin_cases j; simp [canonB1, dotProduct, Fin.sum_univ_three]
+  · intro i j; fin_cases i; fin_cases j; simp [canonC1, dotProduct, Fin.sum_univ_three]
+  · intro i j; fin_cases i; fin_cases j; simp [canonA1, canonB1, dotProduct, Fin.sum_univ_three]
+  · intro i j; fin_cases i; fin_cases j; simp [canonB1, canonC1, dotProduct, Fin.sum_univ_three]
+  · intro i j; fin_cases i; fin_cases j; simp [canonA1, canonC1, dotProduct, Fin.sum_univ_three]
+
+/-- Explicit `k = 1, D = 3` boundary counterexamples showing that `V_A ⊆ ker(W₂)` is strictly
+necessary for zero awake transitive coupling (neither Day-2 integrative encoding nor Day-1 joint
+`{a, b}`-input Online-RLS obeys `V_A ⊆ ker(W₂)`):
+1. Integrative encoding: `W₁ = a bᵀ ∈ day1CausalMat` (`Im W₁ ⊥ V_C`), `W₂_int = c (b + W₁ b)ᵀ`
+   yields `W₂_int *ᵥ a = c ≠ 0` and `⟨c, (W₁ + W₂_int) a⟩ = 1 ≠ 0` without sleep;
+2. Joint `{a, b}`-covariance Online-RLS: `P₁ = (I + (a + b)(a + b)ᵀ)⁻¹`, gain
+   `k₂ = (1 + bᵀ P₁ b)⁻¹ (P₁ b)`, `W₂_rls = c k₂ᵀ` yields `W₂_rls *ᵥ a ≠ 0` and
+   `⟨c, (W₁ + W₂_rls) a⟩ = -1 / 5 ≠ 0` without sleep. -/
+private lemma awake_boundary_counterexamples_3d :
+    OrthonormalTriple canonA1 canonB1 canonC1 ∧
+    let a := canonA1 0
+    let b := canonB1 0
+    let c := canonC1 0
+    let W₁ := outerProd a b
+    let W₂_int := outerProd c (b + W₁ *ᵥ b)
+    let x₁ := a + b
+    let P₁ : Matrix (Fin 3) (Fin 3) ℝ := 1 - (1 / 3 : ℝ) • outerProd x₁ x₁
+    let k₂ := (1 + dotProduct b (P₁ *ᵥ b))⁻¹ • (P₁ *ᵥ b)
+    let W₂_rls := outerProd c k₂
+    W₁ = day1CausalMat canonA1 canonB1 (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 1) (fun _ _ => 0) ∧
+    (∀ x : Fin 3 → ℝ, dotProduct c (W₁ *ᵥ x) = 0) ∧
+    W₂_int *ᵥ a ≠ 0 ∧
+    dotProduct c ((W₁ + W₂_int) *ᵥ a) = 1 ∧
+    ((1 : Matrix (Fin 3) (Fin 3) ℝ) + outerProd x₁ x₁) * P₁ = 1 ∧
+    W₂_rls *ᵥ a ≠ 0 ∧
+    dotProduct c ((W₁ + W₂_rls) *ᵥ a) = -(1 / 5 : ℝ) := by
+  have ht1 := canonTriple1_orthonormal
+  set a := canonA1 0
+  set b := canonB1 0
+  set c := canonC1 0
+  set W₁ := outerProd a b
+  have hW1_mem : W₁ = day1CausalMat canonA1 canonB1
+      (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 1) (fun _ _ => 0) := by
+    unfold day1CausalMat
+    simp [W₁, a, b]
+  have hW1_C : ∀ x : Fin 3 → ℝ, dotProduct c (W₁ *ᵥ x) = 0 := fun x => by
+    rw [dotProduct_outerProd_mulVec, dotProduct_comm c a, ht1.ac_orth 0 0, zero_mul]
+  have hW1_b : W₁ *ᵥ b = a := by
+    rw [outerProd_mulVec, ht1.b_orth 0 0, if_pos rfl, one_smul]
+  have hW1_a : W₁ *ᵥ a = 0 := by
+    rw [outerProd_mulVec, dotProduct_comm b a, ht1.ab_orth 0 0, zero_smul]
+  -- (1) Integrative encoding
+  set W₂_int := outerProd c (b + W₁ *ᵥ b)
+  have hW2_int_a : W₂_int *ᵥ a = c := by
+    rw [outerProd_mulVec, hW1_b, add_dotProduct, dotProduct_comm b a, ht1.ab_orth 0 0,
+      ht1.a_orth 0 0, if_pos rfl, zero_add, one_smul]
+  have hc_ne0 : c ≠ 0 := by
+    intro h
+    have h2 := congrFun h 2
+    simp [c, canonC1] at h2
+  have hW2_int_ne : W₂_int *ᵥ a ≠ 0 := by rw [hW2_int_a]; exact hc_ne0
+  have hint_dot : dotProduct c ((W₁ + W₂_int) *ᵥ a) = 1 := by
+    rw [Matrix.add_mulVec, hW1_a, zero_add, hW2_int_a, ht1.c_orth 0 0, if_pos rfl]
+  -- (2) Day-1 joint {a, b}-covariance Online-RLS
+  set x₁ := a + b
+  set P₁ : Matrix (Fin 3) (Fin 3) ℝ := 1 - (1 / 3 : ℝ) • outerProd x₁ x₁
+  have hP1_inv : ((1 : Matrix (Fin 3) (Fin 3) ℝ) + outerProd x₁ x₁) * P₁ = 1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [P₁, x₁, a, b, canonA1, canonB1, outerProd, Matrix.mul_apply, Fin.sum_univ_three] <;>
+      norm_num
+  have hP1_b : P₁ *ᵥ b = (2 / 3 : ℝ) • b - (1 / 3 : ℝ) • a := by
+    ext i
+    fin_cases i
+    · simp [P₁, x₁, a, b, canonA1, canonB1, outerProd, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+    · simp [P₁, x₁, a, b, canonA1, canonB1, outerProd, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+      norm_num
+    · simp [P₁, x₁, a, b, canonA1, canonB1, outerProd, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+  have hden_rls : 1 + dotProduct b (P₁ *ᵥ b) = 5 / 3 := by
+    rw [hP1_b, dotProduct_sub, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul,
+      ht1.b_orth 0 0, if_pos rfl, dotProduct_comm b a, ht1.ab_orth 0 0]
+    norm_num
+  set k₂ := (1 + dotProduct b (P₁ *ᵥ b))⁻¹ • (P₁ *ᵥ b)
+  set W₂_rls := outerProd c k₂
+  have hk2_a : dotProduct k₂ a = -(1 / 5 : ℝ) := by
+    change dotProduct ((1 + dotProduct b (P₁ *ᵥ b))⁻¹ • (P₁ *ᵥ b)) a = -(1 / 5 : ℝ)
+    rw [hden_rls, hP1_b, smul_dotProduct, sub_dotProduct, smul_dotProduct, smul_dotProduct,
+      smul_eq_mul, smul_eq_mul, smul_eq_mul, dotProduct_comm b a, ht1.ab_orth 0 0,
+      ht1.a_orth 0 0, if_pos rfl]
+    norm_num
+  have hW2_rls_a : W₂_rls *ᵥ a = (-(1 / 5 : ℝ)) • c := by
+    rw [outerProd_mulVec, hk2_a]
+  have hW2_rls_ne : W₂_rls *ᵥ a ≠ 0 := by
+    rw [hW2_rls_a]
+    intro h
+    have h2 := congrFun h 2
+    simp [c, canonC1] at h2
+  have hrls_dot : dotProduct c ((W₁ + W₂_rls) *ᵥ a) = -(1 / 5 : ℝ) := by
+    rw [Matrix.add_mulVec, hW1_a, zero_add, hW2_rls_a, dotProduct_smul, smul_eq_mul,
+      ht1.c_orth 0 0, if_pos rfl, mul_one]
+  exact ⟨ht1, hW1_mem, hW1_C, hW2_int_ne, hint_dot, hP1_inv, hW2_rls_ne, hrls_dot⟩
+
 private lemma canonTriple2_orthonormal : OrthonormalTriple canonA2 canonB2 canonC2 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i j; fin_cases i <;> fin_cases j <;> simp [canonA2, dotProduct, Fin.sum_univ_six]
@@ -1763,12 +1972,14 @@ private lemma canonTriple2_orthonormal : OrthonormalTriple canonA2 canonB2 canon
   · intro i j; fin_cases i <;> fin_cases j <;> simp [canonA2, canonC2, dotProduct, Fin.sum_univ_six]
 
 /-- **WAVE 24 THEOREM 2 (`.rooted` via `Foundation.Rung0.loheRHS`):**
-Exact Per-Day Awake vs. Per-Day Sleep Orthogonalization Equivalence & Super-Dimensional
-(`M > D`) Rank-Nullity Singularity (`M = 72 > D = 48`), plus Universal Causal Single-Pass Awake
-Zero-Transitive-Coupling Impossibility vs. Offline `C3` Sleep Replay Transitive Consolidation
-Rooted into `loheRHS` (`twoOscAmpQuat` / `twoOscMotherEnergy`, `d446` Opus `B1`). -/
-theorem cross_day_transitive_sleep_consolidation_and_causal_awake_impossibility :
-    -- (a) Per-day awake vs. per-day sleep exact equivalence + active-set sub-dimensionality vs. M > D singularity
+Per-Day Awake vs. Per-Day Sleep Fold-Sum Equivalence, General Orthonormal-Row Duality &
+Super-Dimensional (`M > D`) Rank-Nullity Singularity (`M = 72 > D = 48`), plus Hypothesis-Gated
+Orthogonal-Subspace Awake Zero-Coupling (`Im(W₁) ⊥ V_C`, `V_A ⊆ ker(W₂)`) with Explicit
+Integrative-Encoding & Joint-Covariance RLS Boundary Counterexamples vs. Offline `C3` Sleep Replay
+Consolidation (through separate Day-2 `W₂`) Rooted into `loheRHS` (`twoOscAmpQuat` /
+`twoOscMotherEnergy`, `d446` Opus `B1`). -/
+theorem cross_day_transitive_sleep_consolidation_and_orthogonal_awake_vanishing :
+    -- (a) Per-day fold-sum equivalence, general orthonormal-row duality & M > D rank-nullity singularity
     ((∀ {m D : ℕ} (lam : ℝ) (K : Matrix (Fin m) (Fin D) ℝ), 0 < lam →
         IsUnit (gramReg lam K).det ∧
         gramReg lam K * (gramReg lam K)⁻¹ = 1 ∧
@@ -1778,6 +1989,12 @@ theorem cross_day_transitive_sleep_consolidation_and_causal_awake_impossibility 
         (K : Fin d → Matrix (Fin m) (Fin D) ℝ)
         (V : Fin d → Matrix (Fin m) (Fin D_out) ℝ),
         seqAwakeEndOfDay lam K V (Fin.last d) = sleepPerDayWeight lam K V) ∧
+     -- General orthonormal-row duality for ARBITRARY K with K * Kᵀ = 1
+     (∀ {m D : ℕ} (lam : ℝ) (K : Matrix (Fin m) (Fin D) ℝ), 0 ≤ lam → K * Kᵀ = 1 →
+        gramReg lam K = (1 + lam) • (1 : Matrix (Fin m) (Fin m) ℝ) ∧
+        pageOrth lam K = (1 + lam)⁻¹ • K ∧
+        pageOrth lam K * Kᵀ = (1 + lam)⁻¹ • (1 : Matrix (Fin m) (Fin m) ℝ) ∧
+        (∀ i j : Fin m, (pageOrth lam K * Kᵀ) i j = if i = j then (1 + lam)⁻¹ else 0)) ∧
      (∀ {m D : ℕ}, m ≤ D → ∀ (lam : ℝ), 0 ≤ lam →
         let K := prefixBasisMat m D
         K * Kᵀ = 1 ∧
@@ -1797,9 +2014,9 @@ theorem cross_day_transitive_sleep_consolidation_and_causal_awake_impossibility 
         (¬ LinearIndependent ℝ (fun i : Fin 72 => K_all i)) ∧
         (K_all * K_allᵀ).det = 0 ∧
         (¬ ∃ B : Matrix (Fin 72) (Fin 48) ℝ, B * K_allᵀ = 1))) ∧
-    -- (b) Universal causal single-pass awake zero-transitive-coupling vs. offline C3 sleep replay + loheRHS rooting
+    -- (b) Hypothesis-gated orthogonal-subspace awake zero-coupling + boundary counterexamples vs. offline C3 sleep + loheRHS
     ((∀ {D k : ℕ} (a b c : Fin k → (Fin D → ℝ)), OrthonormalTriple a b c →
-        -- General structural subspace impossibility: ANY W₁ with Im(W₁) ⊥ V_C and ANY W₂ with V_A ⊆ ker(W₂)
+        -- General hypothesis-gated subspace vanishing: ANY W₁ with Im(W₁) ⊥ V_C and ANY W₂ with V_A ⊆ ker(W₂)
         (∀ (W₁ W₂ : Matrix (Fin D) (Fin D) ℝ),
           (∀ (j : Fin k) (x : Fin D → ℝ), dotProduct (c j) (W₁ *ᵥ x) = 0) →
           (∀ i : Fin k, W₂ *ᵥ a i = 0) →
@@ -1807,13 +2024,13 @@ theorem cross_day_transitive_sleep_consolidation_and_causal_awake_impossibility 
           (∀ i j : Fin k, dotProduct (c j) (W_awake *ᵥ a i) = 0) ∧
           (∀ (i : Fin k) (w : Fin k → ℝ),
             dotProduct (∑ j : Fin k, w j • c j) (W_awake *ᵥ a i) = 0)) ∧
-        -- Explicit causal Day-1 + Day-2 outer-product families (covering Hebbian, AwakeEndOfDayOrth, & Day-2 RLS)
+        -- Explicit Day-1 {a,b}⊗{a,b} + Day-2 {a,b,c}⊗{b,c} outer-product families (Hebbian, AwakeEndOfDayOrth, block-diag RLS)
         (∀ (α_aa α_ba α_ab α_bb β_ab β_bb β_cb β_ac β_bc β_cc : Fin k → Fin k → ℝ),
           let W_awake :=
             day1CausalMat a b α_aa α_ba α_ab α_bb +
             day2CausalMat a b c β_ab β_bb β_cb β_ac β_bc β_cc
           ∀ i j : Fin k, dotProduct (c j) (W_awake *ᵥ a i) = 0) ∧
-        -- Explicit regularized AwakeEndOfDayOrth belongs to the zero-coupling family
+        -- Explicit regularized AwakeEndOfDayOrth belongs to the orthogonal-subspace zero-coupling family
         (∀ (lam₁ lam₂ : ℝ), 0 ≤ lam₁ → 0 ≤ lam₂ →
           let K_A : Matrix (Fin k) (Fin D) ℝ := Matrix.of a
           let K_B : Matrix (Fin k) (Fin D) ℝ := Matrix.of b
@@ -1822,7 +2039,7 @@ theorem cross_day_transitive_sleep_consolidation_and_causal_awake_impossibility 
           let W₂ := K_Cᵀ * pageOrth lam₂ K_B
           (∀ i : Fin k, W₂ *ᵥ b i = (1 + lam₂)⁻¹ • c i) ∧
           (∀ i j : Fin k, dotProduct (c j) ((W₁ + W₂) *ᵥ a i) = 0)) ∧
-        -- Offline C3 sleep replay transitive consolidation + direct loheRHS separation for ALL r₁, r₂ > 0
+        -- Offline C3 sleep replay consolidation (through separate Day-2 W₂) + direct loheRHS separation for ALL r₁, r₂ > 0
         (∀ (W₁ W₂ : Matrix (Fin D) (Fin D) ℝ) (γ η_sleep : ℝ),
           (∀ (j : Fin k) (x : Fin D → ℝ), dotProduct (c j) (W₁ *ᵥ x) = 0) →
           (∀ i : Fin k, W₂ *ᵥ a i = 0) →
@@ -1850,11 +2067,29 @@ theorem cross_day_transitive_sleep_consolidation_and_causal_awake_impossibility 
             (∀ τ : ℝ, -(‖loheRHS (q_sleep τ) (-diagDriveQuatW24 ![g_st, g_sr, 0, 0] (q_sleep τ))‖ ^ 2) < 0) ∧
             Tendsto (fun τ : ℝ => (q_sleep τ).re) atTop (nhds 1) ∧
             Tendsto (fun τ : ℝ => (q_sleep τ).imI) atTop (nhds 0) ∧
-            -- Causal awake map yields exact 0 = 0 tie, loheRHS = 0, zero dissipation & frozen ratio
+            -- Orthogonal-subspace awake map yields exact 0 = 0 tie, loheRHS = 0, zero dissipation & frozen ratio
             g_at = 0 ∧ g_ar = 0 ∧
             (∀ τ : ℝ, q_awake τ = q_awake 0) ∧
             (∀ τ : ℝ, loheRHS (q_awake τ) (-diagDriveQuatW24 ![g_at, g_ar, 0, 0] (q_awake τ)) = 0) ∧
             (∀ τ : ℝ, -(‖loheRHS (q_awake τ) (-diagDriveQuatW24 ![g_at, g_ar, 0, 0] (q_awake τ))‖ ^ 2) = 0)))) ∧
+     -- Explicit k = 1, D = 3 boundary counterexamples: integrative encoding (+1) & joint-{a,b} RLS (-1/5) without sleep
+     (OrthonormalTriple canonA1 canonB1 canonC1 ∧
+      let a := canonA1 0
+      let b := canonB1 0
+      let c := canonC1 0
+      let W₁ := outerProd a b
+      let W₂_int := outerProd c (b + W₁ *ᵥ b)
+      let x₁ := a + b
+      let P₁ : Matrix (Fin 3) (Fin 3) ℝ := 1 - (1 / 3 : ℝ) • outerProd x₁ x₁
+      let k₂ := (1 + dotProduct b (P₁ *ᵥ b))⁻¹ • (P₁ *ᵥ b)
+      let W₂_rls := outerProd c k₂
+      W₁ = day1CausalMat canonA1 canonB1 (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 1) (fun _ _ => 0) ∧
+      (∀ x : Fin 3 → ℝ, dotProduct c (W₁ *ᵥ x) = 0) ∧
+      W₂_int *ᵥ a ≠ 0 ∧
+      dotProduct c ((W₁ + W₂_int) *ᵥ a) = 1 ∧
+      ((1 : Matrix (Fin 3) (Fin 3) ℝ) + outerProd x₁ x₁) * P₁ = 1 ∧
+      W₂_rls *ᵥ a ≠ 0 ∧
+      dotProduct c ((W₁ + W₂_rls) *ᵥ a) = -(1 / 5 : ℝ)) ∧
      -- Concrete k = 2, D = 6 witness instantiating regularized AwakeEndOfDayOrth (λ = 1/10) vs. C3 sleep (η = 1)
      (OrthonormalTriple canonA2 canonB2 canonC2 ∧
       let K_A : Matrix (Fin 2) (Fin 6) ℝ := Matrix.of canonA2
@@ -1876,11 +2111,13 @@ theorem cross_day_transitive_sleep_consolidation_and_causal_awake_impossibility 
         Tendsto (fun τ : ℝ => (q_s τ).re) atTop (nhds 1) ∧
         (∀ τ : ℝ, loheRHS (q_a τ) (-diagDriveQuatW24 ![dotProduct (canonC2 0) (W_awake *ᵥ canonA2 0),
           dotProduct (canonC2 1) (W_awake *ᵥ canonA2 0), 0, 0] (q_a τ)) = 0))) := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, awake_boundary_counterexamples_3d, ?_⟩⟩
   · intro m D lam K hlam
     exact gramReg_isUnit_det hlam K
   · intro d m D D_out lam K V
     exact seqAwakeEndOfDay_eq_sleepPerDay lam K V
+  · intro m D lam K hlam horth
+    exact pageOrth_orthonormal_rows hlam K horth
   · intro m D hm lam hlam
     have hb := prefixBasisMat_orthonormal hm
     have hpo := pageOrth_orthonormal_rows hlam (prefixBasisMat m D) hb.1
@@ -2029,14 +2266,14 @@ theorem cross_day_transitive_sleep_consolidation_and_causal_awake_impossibility 
 end TransitiveSleepConsolidation
 
 /-! ============================================================================
-    SECTION 3 — THEOREM 3: POLARITY-BLIND QUOTIENT IMPOSSIBILITY VS.
-    `Z₂`-COVARIANT `loheRHS` SEPARATION & EXTERNAL SEMANTIC QUESTION COMPLETENESS
-    (`d446` Opus `B2` / Neon `B1` + `4C`)
+    SECTION 3 — THEOREM 3: POLARITY-BLIND QUOTIENT IMPOSSIBILITY & FIXED-DRIVE
+    `loheRHS` EVENNESS VS. ODD SIGNED-OVERLAP SEPARATION & EXTERNAL SEMANTIC
+    QUESTION SEPARATION (`d446` Opus `B2` / Neon `B1` + `4C`)
     ============================================================================ -/
 
 section PolarityQuotientAndExternalSemanticQuestions
 
-/-! ### Part 3(a): Polarity-Blind Quotient Impossibility vs. `Z₂`-Covariant `loheRHS` -/
+/-! ### Part 3(a): Polarity-Blind Quotient Impossibility & Fixed-Drive `loheRHS` Evenness vs. Odd Signed-Overlap Readout -/
 
 /-- Number of correct classifications of `f : ℍ → Bool` on the balanced antipodal test pair
 `[(z, true), (-z, false)]` (ranges in `{0, 1, 2}`). -/
@@ -2056,19 +2293,24 @@ def signedOverlap (z_q z : ℍ) : ℝ := inner ℝ z_q z
 /-- Signed polarity threshold classifier `0 < ⟪z_q, z⟫`. -/
 def signedPolarityClf (z_q : ℍ) (z : ℍ) : Bool := decide (0 < signedOverlap z_q z)
 
-/-- Exact `Z₂`-equivariance of the core substrate `loheRHS` vector field under antipodal negation:
-`loheRHS (-z) (-g) = -loheRHS z g` AND `loheRHS z (-g) = -loheRHS z g` for EVERY `z, g : ℍ`. -/
-private lemma loheRHS_z2_equivariant (z g : ℍ) :
-    loheRHS (-z) (-g) = -loheRHS z g ∧
-    loheRHS z (-g) = -loheRHS z g := by
+/-- Exact `Z₂` symmetry trio of core substrate `loheRHS`:
+1. `loheRHS (-z) g = loheRHS z g` (at fixed drive `g`, `loheRHS` itself is EVEN / polarity-blind in `z`);
+2. `loheRHS z (-g) = -loheRHS z g` (ODD in drive `g`);
+3. `loheRHS (-z) (-g) = -loheRHS z g` (joint `Z₂`-equivariance under `(z, g) ↦ (-z, -g)`). -/
+private lemma loheRHS_z2_symmetries (z g : ℍ) :
+    loheRHS (-z) g = loheRHS z g ∧
+    loheRHS z (-g) = -loheRHS z g ∧
+    loheRHS (-z) (-g) = -loheRHS z g := by
   have hsu2_neg : ∀ q : ℍ, su2Proj (-q) = -su2Proj q := by
     intro q
     ext <;> simp [su2Proj]
-  refine ⟨?_, ?_⟩
+  refine ⟨?_, ?_, ?_⟩
   · unfold loheRHS
-    rw [star_neg, neg_mul_neg, neg_mul, neg_neg]
+    rw [star_neg, neg_mul (star z) g, hsu2_neg, neg_mul_neg]
   · unfold loheRHS
     rw [mul_neg, hsu2_neg, mul_neg, neg_neg]
+  · unfold loheRHS
+    rw [star_neg, neg_mul_neg, neg_mul, neg_neg]
 
 /-- Universal Polarity-Blind Quotient Impossibility: every even classifier `f (-z) = f z` scores
 EXACTLY `1 / 2` (`1` hit out of `2`) on EVERY antipodal pair `(z, -z)` and on EVERY nonempty
@@ -2172,6 +2414,11 @@ def isLegalAt {N_ent N_rel : ℕ} (p : Fin 4) (tok : Vocab N_ent N_rel) : Bool :
   | 2, .ent _ => true
   | 3, .rel _ => true
   | _, _ => false
+
+/-- Validity predicate for a 4-phase next-token LM `P`: nonnegative entries summing to `1` at every
+phase `p : Fin 4`. -/
+def IsValidPhaseLM {N_ent N_rel : ℕ} (P : Fin 4 → Vocab N_ent N_rel → ℝ) : Prop :=
+  (∀ p t, 0 ≤ P p t) ∧ (∀ p, ∑ t : Vocab N_ent N_rel, P p t = 1)
 
 /-- Product sequence probability induced by a 4-phase next-token LM `P`. -/
 def seqProb {N_ent N_rel : ℕ} (P : Fin 4 → Vocab N_ent N_rel → ℝ)
@@ -2540,14 +2787,15 @@ private lemma maskMass_unifLM {N_ent N_rel : ℕ} :
   · unfold maskMass unifLM; rw [sum_vocab]; simp [isLegalAt, div_eq_mul_inv]
 
 /-- **WAVE 24 THEOREM 3 (`.rooted` via `Foundation.Rung0.loheRHS`):**
-Exact Polarity-Blind Quotient (`f(-z) = f(z)`) `1/2` Impossibility vs. `Z₂`-Covariant Signed
-`loheRHS` (`loheRHS (-z) (-g) = -loheRHS z g` + `twoOscAmpQuat`) `2/2` Separation, AND
-Non-Circular External Semantic Answerability Separating 4-Phase DFA-Masked Uniform Noise
-(`syntaxPass = 1`, `extAnswer = 1 / (N_ent * N_rel)`) and Syntactically Broken Grounded Models
-(`extAnswer = 0`) from `loheRHS`-Driven Unified Grounded 4-Phase Question Generation
-(`extAnswer(τ) = (q τ).re² → 1`, `d446` Opus `B2` / Neon `B1` + `4C`). -/
-theorem polarity_blind_quotient_impossibility_and_external_semantic_question_completeness :
-    -- (a) Exact polarity-blind 1/2 impossibility + concrete even witnesses vs. Z₂-covariant loheRHS 2/2 separation
+Exact Polarity-Blind Quotient (`f(-z) = f(z)`) `1/2` Impossibility and Fixed-Drive `loheRHS`
+State Evenness (`loheRHS (-z) g = loheRHS z g`) vs. Odd External Signed-Overlap Readout &
+`Z₂`-Equivariant Signed-Drive `twoOscAmpQuat` `2/2` Separation, PLUS Non-Circular External
+Semantic Question Evaluator Separating 4-Phase DFA-Masked Uniform Noise (`syntaxPass = 1`,
+`extAnswer = 1 / (N_ent * N_rel)`) and Syntactically Broken Grounded Models (`extAnswer = 0`)
+from `loheRHS`-Driven Phase-2 Entity Grounding (`extAnswer(τ) = (q τ).re² → 1`, with Phases
+`0, 1, 3` fixed deterministically; `d446` Opus `B2` / Neon `B1` + `4C`). -/
+theorem polarity_blind_quotient_impossibility_and_external_semantic_question_separation :
+    -- (a) Exact polarity-blind 1/2 impossibility + loheRHS fixed-drive evenness vs. odd external signed readout + signed-drive twoOscAmpQuat
     ((∀ (f : ℍ → Bool), (∀ z : ℍ, f (-z) = f z) →
         (∀ z : ℍ, antipodalPairHits f z = 1 ∧ antipodalPairAcc f z = 1 / 2) ∧
         (∀ {N : ℕ} (xs : Fin N → ℍ), 0 < N →
@@ -2559,8 +2807,12 @@ theorem polarity_blind_quotient_impossibility_and_external_semantic_question_com
         (∀ z : ℍ, antipodalPairAcc (fun w => decide (θ ≤ projSqScore z_q w)) z = 1 / 2) ∧
         (∀ z : ℍ, antipodalPairAcc (fun w => decide (θ ≤ ‖w‖)) z = 1 / 2) ∧
         (∀ z : ℍ, antipodalPairAcc (fun w => decide (θ ≤ |inner ℝ z_q w|)) z = 1 / 2)) ∧
-     -- Exact Z₂-equivariance of core substrate loheRHS + signed readout 2/2 separation for arbitrary r₁, r₂ > 0
-     ((∀ z g : ℍ, loheRHS (-z) (-g) = -loheRHS z g ∧ loheRHS z (-g) = -loheRHS z g) ∧
+     -- Complete Z₂ symmetry trio of loheRHS (even in z at fixed g; odd in g; jointly equivariant)
+     -- + odd external signed-overlap readout & signed-drive twoOscAmpQuat 2/2 separation for arbitrary r₁, r₂ > 0
+     ((∀ z g : ℍ,
+        loheRHS (-z) g = loheRHS z g ∧
+        loheRHS z (-g) = -loheRHS z g ∧
+        loheRHS (-z) (-g) = -loheRHS z g) ∧
       (∀ (z_q z : ℍ) (r₁ r₂ : ℝ), 0 < inner ℝ z_q z → 0 < r₁ → 0 < r₂ →
         let s_pos := signedOverlap z_q z
         let s_neg := signedOverlap z_q (-z)
@@ -2585,17 +2837,19 @@ theorem polarity_blind_quotient_impossibility_and_external_semantic_question_com
       (0 < inner ℝ (1 : ℍ) (1 : ℍ) ∧
        projSqScore (1 : ℍ) (1 : ℍ) = projSqScore (1 : ℍ) (-(1 : ℍ)) ∧
        antipodalPairHits (signedPolarityClf (1 : ℍ)) (1 : ℍ) = 2))) ∧
-    -- (b) 4-phase DFA masking tautology vs. non-circular external semantic answerability + loheRHS grounding
+    -- (b) Product factorization, 4-phase DFA masking tautology vs. non-circular external semantic evaluator
+    --     & Phase-2 loheRHS entity grounding (Phases 0, 1, 3 fixed)
     ((∀ {N_ent N_rel : ℕ} (P : Fin 4 → Vocab N_ent N_rel → ℝ),
+        syntaxPassProb P = ∏ p : Fin 4, maskMass P p) ∧
+     (∀ {N_ent N_rel : ℕ} (P : Fin 4 → Vocab N_ent N_rel → ℝ),
         (∀ p t, 0 ≤ P p t) → (∀ p, 0 < maskMass P p) →
-        (∀ p t, 0 ≤ dfaMaskedLM P p t) ∧
-        (∀ p, ∑ t : Vocab N_ent N_rel, dfaMaskedLM P p t = 1) ∧
+        IsValidPhaseLM (dfaMaskedLM P) ∧
         syntaxPassProb (dfaMaskedLM P) = 1) ∧
      (∀ {N_ent N_rel : ℕ}, 2 ≤ N_ent → 1 ≤ N_rel →
         ∀ (e_true e_riv : Fin N_ent) (r_true : Fin N_rel), e_true ≠ e_riv →
-        -- 1. Syntax-masked uniform random LM: valid distribution, 100% syntax pass yet 1/(N_ent * N_rel) <= 1/2 external answerability
-        ((∀ p t, 0 ≤ unifLM N_ent N_rel p t) ∧
-         (∀ p, ∑ t : Vocab N_ent N_rel, unifLM N_ent N_rel p t = 1) ∧
+        -- 1. Unmasked & syntax-masked uniform random LM: both valid distributions; masked has 100% syntax pass yet 1/(N_ent * N_rel) <= 1/2 external answerability
+        (IsValidPhaseLM (unifLM N_ent N_rel) ∧
+         IsValidPhaseLM (dfaMaskedLM (unifLM N_ent N_rel)) ∧
          syntaxPassProb (unifLM N_ent N_rel) < 1 ∧
          syntaxPassProb (dfaMaskedLM (unifLM N_ent N_rel)) = 1 ∧
          extAnswerProb e_true r_true (dfaMaskedLM (unifLM N_ent N_rel)) =
@@ -2603,27 +2857,24 @@ theorem polarity_blind_quotient_impossibility_and_external_semantic_question_com
          extAnswerProb e_true r_true (dfaMaskedLM (unifLM N_ent N_rel)) ≤ 1 / (N_ent : ℝ) ∧
          extAnswerProb e_true r_true (dfaMaskedLM (unifLM N_ent N_rel)) ≤ 1 / 2) ∧
         -- 2. Syntactically broken grounded LM: valid distribution, 100% entity binding yet 0 syntax & 0 external answerability
-        ((∀ p t, 0 ≤ brokenVerbLM (N_rel := N_rel) e_true p t) ∧
-         (∀ p, ∑ t : Vocab N_ent N_rel, brokenVerbLM (N_rel := N_rel) e_true p t = 1) ∧
+        (IsValidPhaseLM (brokenVerbLM (N_rel := N_rel) e_true) ∧
          brokenVerbLM (N_rel := N_rel) e_true 2 (.ent e_true) = 1 ∧
          syntaxPassProb (brokenVerbLM (N_rel := N_rel) e_true) = 0 ∧
          extAnswerProb e_true r_true (brokenVerbLM (N_rel := N_rel) e_true) = 0) ∧
-        -- 3. Unified grounded + 4-phase LM: valid distribution, 100% syntax & 100% external answerability (strictly beats both!)
-        ((∀ p t, 0 ≤ groundedClauseLM e_true r_true p t) ∧
-         (∀ p, ∑ t : Vocab N_ent N_rel, groundedClauseLM e_true r_true p t = 1) ∧
+        -- 3. Static settled grounded + 4-phase LM: valid distribution, 100% syntax & 100% external answerability (strictly beats both!)
+        (IsValidPhaseLM (groundedClauseLM e_true r_true) ∧
          syntaxPassProb (groundedClauseLM e_true r_true) = 1 ∧
          extAnswerProb e_true r_true (groundedClauseLM e_true r_true) = 1 ∧
          extAnswerProb e_true r_true (brokenVerbLM (N_rel := N_rel) e_true) <
            extAnswerProb e_true r_true (groundedClauseLM e_true r_true) ∧
          extAnswerProb e_true r_true (dfaMaskedLM (unifLM N_ent N_rel)) <
            extAnswerProb e_true r_true (groundedClauseLM e_true r_true)) ∧
-        -- 4. Continuous-time loheRHS-driven grounded 4-phase LM: exact extAnswerProb(τ) = (q τ).re² → 1
+        -- 4. Phase-2 loheRHS-driven grounded 4-phase LM (Phases 0, 1, 3 fixed): exact extAnswerProb(τ) = (q τ).re² → 1
         (∀ (g_true g_riv r₁ r₂ : ℝ), g_riv < g_true → 0 < r₁ → 0 < r₂ →
           let q := twoOscAmpQuatW24 r₁ r₂ g_true g_riv
           (∀ τ : ℝ, HasDerivAt q (loheRHS (q τ) (-diagDriveQuatW24 ![g_true, g_riv, 0, 0] (q τ))) τ) ∧
           (∀ τ : ℝ, -(‖loheRHS (q τ) (-diagDriveQuatW24 ![g_true, g_riv, 0, 0] (q τ))‖ ^ 2) < 0) ∧
-          (∀ τ : ℝ, ∀ p t, 0 ≤ loheGroundedLM e_true e_riv r_true (q τ) p t) ∧
-          (∀ τ : ℝ, ∀ p, ∑ t : Vocab N_ent N_rel, loheGroundedLM e_true e_riv r_true (q τ) p t = 1) ∧
+          (∀ τ : ℝ, IsValidPhaseLM (loheGroundedLM e_true e_riv r_true (q τ))) ∧
           (∀ τ : ℝ, syntaxPassProb (loheGroundedLM e_true e_riv r_true (q τ)) = 1) ∧
           (∀ τ : ℝ, extAnswerProb e_true r_true (loheGroundedLM e_true e_riv r_true (q τ)) =
             (q τ).re ^ 2) ∧
@@ -2637,7 +2888,7 @@ theorem polarity_blind_quotient_impossibility_and_external_semantic_question_com
       extAnswerProb (0 : Fin 8) (0 : Fin 1) (dfaMaskedLM (unifLM 8 1)) = 1 / 8 ∧
       extAnswerProb (0 : Fin 8) (0 : Fin 1) (brokenVerbLM (N_rel := 1) (0 : Fin 8)) = 0 ∧
       extAnswerProb (0 : Fin 8) (0 : Fin 1) (groundedClauseLM (0 : Fin 8) (0 : Fin 1)) = 1)) := by
-  refine ⟨⟨?_, ?_, ⟨?_, ?_, ?_⟩⟩, ⟨?_, ?_, ?_⟩⟩
+  refine ⟨⟨?_, ?_, ⟨?_, ?_, ?_⟩⟩, ⟨?_, ?_, ?_, ?_⟩⟩
   · intro f heven
     exact polarity_blind_exact_half f heven
   · intro z_q θ
@@ -2655,7 +2906,7 @@ theorem polarity_blind_quotient_impossibility_and_external_semantic_question_com
       fun z => ((polarity_blind_exact_half _ hf1).1 z).2,
       fun z => ((polarity_blind_exact_half _ hf2).1 z).2,
       fun z => ((polarity_blind_exact_half _ hf3).1 z).2⟩
-  · exact loheRHS_z2_equivariant
+  · exact loheRHS_z2_symmetries
   · intro z_q z r₁ r₂ hpos hr₁ hr₂
     have hs_neg : signedOverlap z_q (-z) = -signedOverlap z_q z := by
       unfold signedOverlap; exact inner_neg_right z_q z
@@ -2691,8 +2942,11 @@ theorem polarity_blind_quotient_impossibility_and_external_semantic_question_com
     have h2 : decide ((0 : ℝ) < -1) = false := decide_eq_false (by norm_num)
     rw [h1, h2]
     rfl
+  · intro N_ent N_rel P
+    exact syntaxPassProb_eq_prod_maskMass P
   · intro N_ent N_rel P hnn hpos
-    exact dfaMaskedLM_universal_syntax_one P hnn hpos
+    have hm := dfaMaskedLM_universal_syntax_one P hnn hpos
+    exact ⟨⟨hm.1, hm.2.1⟩, hm.2.2⟩
   · intro N_ent N_rel hNe hNr e_true e_riv r_true hne_er
     have hNe_pos : (0 : ℝ) < (N_ent : ℝ) := by exact_mod_cast (by omega : 0 < N_ent)
     have hNr_pos : (0 : ℝ) < (N_rel : ℝ) := by exact_mod_cast (by omega : 0 < N_rel)
@@ -2727,8 +2981,10 @@ theorem polarity_blind_quotient_impossibility_and_external_semantic_question_com
       have h0N : 0 < (N_ent : ℝ) / (Fintype.card (Vocab N_ent N_rel) : ℝ) := div_pos hNe_pos hV_pos
       nlinarith [mul_lt_mul_of_pos_left h1V h01, mul_lt_mul_of_pos_left hNV (mul_pos h01 h01),
         mul_lt_mul_of_pos_left hRV (mul_pos (mul_pos h01 h01) h0N)]
-    have hmasked_syn : syntaxPassProb (dfaMaskedLM (unifLM N_ent N_rel)) = 1 :=
-      (dfaMaskedLM_universal_syntax_one (unifLM N_ent N_rel) hunif_nn hunif_pos).2.2
+    have hmasked_all := dfaMaskedLM_universal_syntax_one (unifLM N_ent N_rel) hunif_nn hunif_pos
+    have hmasked_valid : IsValidPhaseLM (dfaMaskedLM (unifLM N_ent N_rel)) :=
+      ⟨hmasked_all.1, hmasked_all.2.1⟩
+    have hmasked_syn : syntaxPassProb (dfaMaskedLM (unifLM N_ent N_rel)) = 1 := hmasked_all.2.2
     have hmasked_ext : extAnswerProb e_true r_true (dfaMaskedLM (unifLM N_ent N_rel)) =
         1 / ((N_ent : ℝ) * (N_rel : ℝ)) := by
       rw [extAnswerProb_eq_target]
@@ -2780,28 +3036,30 @@ theorem polarity_blind_quotient_impossibility_and_external_semantic_question_com
     have hunif_sum1 : ∀ p, ∑ t : Vocab N_ent N_rel, unifLM N_ent N_rel p t = 1 := fun _ => by
       unfold unifLM
       simp [Finset.sum_const, nsmul_eq_mul, mul_inv_cancel₀ hV_pos.ne']
-    have hbrok_dist := brokenVerbLM_isDist (N_rel := N_rel) e_true
-    have hgrd_dist := groundedClauseLM_isDist e_true r_true
-    refine ⟨⟨hunif_nn, hunif_sum1, hunif_syn_lt, hmasked_syn, hmasked_ext, hmasked_le_ent, hmasked_le_half⟩,
-      ⟨hbrok_dist.1, hbrok_dist.2, hbrok_ent, hbrok_syn, hbrok_ext⟩,
-      ⟨hgrd_dist.1, hgrd_dist.2, hgrd_syn, hgrd_ext, by linarith, by linarith⟩,
+    have hunif_valid : IsValidPhaseLM (unifLM N_ent N_rel) := ⟨hunif_nn, hunif_sum1⟩
+    have hbrok_dist : IsValidPhaseLM (brokenVerbLM (N_rel := N_rel) e_true) :=
+      brokenVerbLM_isDist (N_rel := N_rel) e_true
+    have hgrd_dist : IsValidPhaseLM (groundedClauseLM e_true r_true) :=
+      groundedClauseLM_isDist e_true r_true
+    refine ⟨⟨hunif_valid, hmasked_valid, hunif_syn_lt, hmasked_syn, hmasked_ext, hmasked_le_ent, hmasked_le_half⟩,
+      ⟨hbrok_dist, hbrok_ent, hbrok_syn, hbrok_ext⟩,
+      ⟨hgrd_dist, hgrd_syn, hgrd_ext, by linarith, by linarith⟩,
       fun g_true g_riv r₁ r₂ hgt hr₁ hr₂ => ?_⟩
-    -- 4. Continuous-time loheRHS-driven grounded 4-phase LM
+    -- 4. Continuous-time loheRHS-driven Phase-2 entity grounding (Phases 0, 1, 3 fixed)
     have hpack := twoOsc_core_w24 hr₁ hr₂ g_true g_riv
     have hlp : ∀ τ : ℝ,
-        (∀ p t, 0 ≤ loheGroundedLM e_true e_riv r_true (twoOscAmpQuatW24 r₁ r₂ g_true g_riv τ) p t) ∧
-        (∀ p, ∑ t : Vocab N_ent N_rel,
-            loheGroundedLM e_true e_riv r_true (twoOscAmpQuatW24 r₁ r₂ g_true g_riv τ) p t = 1) ∧
+        IsValidPhaseLM (loheGroundedLM e_true e_riv r_true (twoOscAmpQuatW24 r₁ r₂ g_true g_riv τ)) ∧
         syntaxPassProb (loheGroundedLM e_true e_riv r_true (twoOscAmpQuatW24 r₁ r₂ g_true g_riv τ)) = 1 ∧
         extAnswerProb e_true r_true
           (loheGroundedLM e_true e_riv r_true (twoOscAmpQuatW24 r₁ r₂ g_true g_riv τ)) =
-          (twoOscAmpQuatW24 r₁ r₂ g_true g_riv τ).re ^ 2 := fun τ =>
-      loheGroundedLM_props e_true e_riv r_true hne_er (twoOscAmpQuatW24 r₁ r₂ g_true g_riv τ)
+          (twoOscAmpQuatW24 r₁ r₂ g_true g_riv τ).re ^ 2 := fun τ => by
+      have hp := loheGroundedLM_props e_true e_riv r_true hne_er (twoOscAmpQuatW24 r₁ r₂ g_true g_riv τ)
         (twoOsc_sq_sum_one_w24 hr₁ hr₂ g_true g_riv τ)
+      exact ⟨⟨hp.1, hp.2.1⟩, hp.2.2.1, hp.2.2.2⟩
     have hlim_sq : Tendsto (fun τ : ℝ =>
         extAnswerProb e_true r_true (loheGroundedLM e_true e_riv r_true
           (twoOscAmpQuatW24 r₁ r₂ g_true g_riv τ))) atTop (nhds 1) := by
-      simp_rw [fun τ => (hlp τ).2.2.2]
+      simp_rw [fun τ => (hlp τ).2.2]
       simpa using (hpack.gt_re_lim hgt).pow 2
     have hev_beat : ∀ᶠ τ in atTop,
         extAnswerProb e_true r_true (dfaMaskedLM (unifLM N_ent N_rel)) <
@@ -2809,7 +3067,7 @@ theorem polarity_blind_quotient_impossibility_and_external_semantic_question_com
             (twoOscAmpQuatW24 r₁ r₂ g_true g_riv τ)) :=
       hlim_sq.eventually (Ioi_mem_nhds (by linarith))
     exact ⟨hpack.ode, hpack.gt_diss hgt,
-      fun τ => (hlp τ).1, fun τ => (hlp τ).2.1, fun τ => (hlp τ).2.2.1, fun τ => (hlp τ).2.2.2,
+      fun τ => (hlp τ).1, fun τ => (hlp τ).2.1, fun τ => (hlp τ).2.2,
       hlim_sq, hev_beat⟩
   · have hmu := maskMass_unifLM (N_ent := 8) (N_rel := 1)
     have hV : (Fintype.card (Vocab 8 1) : ℝ) = 11 := by rw [card_vocab]; norm_num
@@ -2840,22 +3098,22 @@ end
     REGISTERED RUNG-0 NODES (3 KERNEL-CHECKED `NodeMeta` THEOREMS — ALL `.rooted`)
     ============================================================================ -/
 
-def node_intermediate_hazard_path_integral_impossibility_and_involution_commuting_obstruction : NodeMeta :=
-  { decl := ``intermediate_hazard_path_integral_impossibility_and_involution_commuting_obstruction,
+def node_intermediate_hazard_path_integral_impossibility_and_involution_zero_skew_obstruction : NodeMeta :=
+  { decl := ``intermediate_hazard_path_integral_impossibility_and_involution_zero_skew_obstruction,
     rung := 0, kind := .proven, root := .rooted,
-    title := "INTERMEDIATE-HAZARD PATH-INTEGRAL IMPOSSIBILITY FOR STATELESS ENDPOINT OPERATORS, ORTHOGONAL INVOLUTION ZERO-SKEW OBSTRUCTION ON D_4 SUBSET O(2), AND CONTINUOUS PHASE-DRIFT STRICT-MINIMUM BASIN CONTRACTION VS. SADDLE DIVERGENCE (LOHERHS & SLCANONFLOW ROOTING + PacemakerCycle.cycle_orbit, below_fold_rests, adlerField, twoOscMotherEnergy; cures d446 Opus M1 + Neon B3) - proves: (a) universal stateless endpoint-blindness for arbitrary L-step rollouts in R^D whenever endpointOp ops_1 = endpointOp ops_2 (every stateless endpoint scorer F x_0 (endpointOp ops) and endpoint-state scorer G x_0 (traj (last L)) is identically tied and freezes twoOscAmpQuat loheRHS at 0), step-wise orthogonal norm preservation, universal path-integral cost coupling into continuous-time loheRHS (strict -||loheRHS||^2 < 0 dissipation & re -> 1 for arbitrary r_1, r_2 > 0) and Stuart-Landau slCanonFlow (linearly stable safe limit cycle vs. globally suppressed subcritical hazardous silence), and a concrete non-abelian D_4 subset O(2) L = 4 witness (opsSafe4 vs. opsHaz4 sharing the exact same multiset, exact same endpoint -I, and 0 hazard at start & endpoint, yet pathHazard 0 < 1); (b) universal matrix theorem that every real orthogonal involution (R^T R = 1, R^2 = 1) satisfies R^T = R, skewPart R = (1/2)*(R - R^T) = 0, and drops identically out of every weighted skew-only combination alpha*(R_a - R_a^T) + beta*(R - R^T), concretely witnessed on D_4 with non-commuting rot90 and distinct reflections reflX != reflDiag; and (c) continuous phase-drift dichotomy on V(theta) = 1 - cos theta: universal barrier invariance + Jordan exponential contraction |phi t| <= |phi 0|*exp(-(2*kappa/pi)*t) -> 0 for every C^1 solution of phi' = -kappa*sin phi starting in [-pi/2, pi/2], exact closed-form Weierstrass basin flow (solving PacemakerCycle.adlerField 0 kappa) contracting exponentially to 0 vs. saddle flow (+kappa*sin theta) ascending V -> 2, diverging to +-pi, and escaping (-pi/2, pi/2) at explicit finite time log(2/|tan(theta_0/2)|)/kappa",
+    title := "INTERMEDIATE-HAZARD PATH-INTEGRAL IMPOSSIBILITY FOR STATELESS ENDPOINT OPERATORS, UNIVERSAL ORTHOGONAL-INVOLUTION ZERO-SKEW OBSTRUCTION (WITNESSED ON NON-COMMUTING D_4 SUBSET O(2)), AND CONTINUOUS PHASE-DRIFT STRICT-MINIMUM BASIN CONTRACTION VS. SADDLE DIVERGENCE (LOHERHS & SLCANONFLOW ROOTING + PacemakerCycle.cycle_orbit, below_fold_rests, adlerField, twoOscMotherEnergy; cures d446 Opus M1 + Neon B3) - proves: (a) universal stateless endpoint-blindness for arbitrary L-step rollouts in R^D whenever endpointOp ops_1 = endpointOp ops_2 (every stateless endpoint scorer F x_0 (endpointOp ops) and endpoint-state scorer G x_0 (traj (last L)) is identically tied and freezes twoOscAmpQuat loheRHS at 0), step-wise orthogonal norm preservation, universal path-integral cost coupling into continuous-time loheRHS (strict -||loheRHS||^2 < 0 dissipation & re -> 1 for arbitrary r_1, r_2 > 0) and Stuart-Landau slCanonFlow (linearly stable safe limit cycle vs. globally suppressed subcritical hazardous silence), and a concrete non-abelian D_4 subset O(2) L = 4 witness (opsSafe4 vs. opsHaz4 sharing the exact same multiset, multiset-scorer blindness, exact same endpoint -1, distinct intermediate state at k = 2, and 0 hazard at start & endpoint, yet pathHazard 0 < 1, directly instantiating BOTH loheRHS AND Stuart-Landau slCanonFlow / PacemakerCycle.below_fold_rests at theta = 1/2, s = 1); (b) universal orthogonal-involution zero-skew cancellation theorem that every real matrix R with R^T R = 1 and R^2 = 1 satisfies R^T = R, skewPart R = (1/2)*(R - R^T) = 0, and drops identically out of every weighted skew-only combination alpha*(R_a - R_a^T) + beta*(R - R^T), concretely witnessed on D_4 with non-commuting rot90 and distinct reflections reflX != reflDiag; and (c) continuous phase-drift dichotomy on V(theta) = 1 - cos theta: universal barrier invariance + Jordan exponential contraction |phi t| <= |phi 0|*exp(-(2*kappa/pi)*t) -> 0 for every global C^1 solution on R (two-sided HasDerivAt for t >= 0) of phi' = -kappa*sin phi starting in [-pi/2, pi/2], exact closed-form Weierstrass basin flow (solving PacemakerCycle.adlerField 0 kappa) contracting exponentially to 0 vs. saddle flow (+kappa*sin theta) which for every 0 < |theta_0| < pi/2 (theta_0 != 0) ascends V -> 2, diverges to +-pi, reaches |theta| = pi/2 at exact first exit time t* = log(1/|tan(theta_0/2)|)/kappa, and has strictly escaped (-pi/2, pi/2) for all t > t* (in particular by t_esc = t* + (log 2)/kappa)",
     paper := "PathHazardThoughtTransitiveConsolidationAndPolarityLaws.lean; PacemakerCycle.lean; SpineStuartLandau.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; UnifiedOrganIntegrationAndGroundingLaws.lean; d446 Opus M1; d446 Neon B3" }
 
-def node_cross_day_transitive_sleep_consolidation_and_causal_awake_impossibility : NodeMeta :=
-  { decl := ``cross_day_transitive_sleep_consolidation_and_causal_awake_impossibility,
+def node_cross_day_transitive_sleep_consolidation_and_orthogonal_awake_vanishing : NodeMeta :=
+  { decl := ``cross_day_transitive_sleep_consolidation_and_orthogonal_awake_vanishing,
     rung := 0, kind := .proven, root := .rooted,
-    title := "EXACT PER-DAY AWAKE VS. PER-DAY SLEEP ORTHOGONALIZATION EQUIVALENCE, SUPER-DIMENSIONAL (M > D) RANK-NULLITY SINGULARITY, AND CAUSAL SINGLE-PASS AWAKE ZERO-TRANSITIVE-COUPLING IMPOSSIBILITY VS. OFFLINE C3 SLEEP REPLAY CONSOLIDATION (LOHERHS ROOTING + twoOscAmpQuat, twoOscMotherEnergy; explains & cures d446 Opus B1) - proves: (a) universal invertibility of regularized per-day Gram matrix gramReg lam K = K K^T + lam*I for all lam > 0, exact algebraic equivalence between sequential online end-of-day orthogonalization seqAwakeEndOfDay (Fin.induction) and offline batch per-day sleep orthogonalization sleepPerDayWeight, exact orthonormal per-day biorthogonality & zero cross-slot residual for m <= D, and Mathlib Rank-Nullity singularity for any M > D keys in R^D (linearly dependent rows, nonzero c with K_all^T c = 0, det(K_all K_all^T) = 0, no biorthogonal inverse B K_all^T = 1; concrete d446 witness m = 12, d = 6, D = 48, M = 72); and (b) over arbitrary orthonormal concept triples (a, b, c) in R^D, universal exact zero transitive coupling <c_j, W_awake a_i> = 0 for EVERY single-pass causal awake sum W_awake = W_1 + W_2 with Im(W_1) perp V_C and V_A subset ker(W_2) (explicitly covering all Day-1 {a,b}x{a,b} and Day-2 {a,b,c}x{b,c} outer-product families, Hebbian, AwakeEndOfDayOrth, and Day-2 causal RLS reading W_1), contrasted against offline C3 sleep replay consolidation W_sleep = W_awake + sum eta_sleep*(W_2 b_i) a_i^T achieving exact direct recall eta_sleep*gamma > 0, zero cross-talk (i != j), zero interference on Day-2 b_j cues, and strict loheRHS twoOscAmpQuat dissipation -||loheRHS||^2 < 0 & convergence re -> 1 vs. exact 0 = 0 tie loheRHS = 0 for W_awake across all r_1, r_2 > 0 (concretely witnessed on k = 2, D = 6 with lam = 1/10, eta_sleep = 1)",
+    title := "PER-DAY AWAKE VS. PER-DAY SLEEP FOLD-SUM EQUIVALENCE, GENERAL ORTHONORMAL-ROW DUALITY & SUPER-DIMENSIONAL (M > D) RANK-NULLITY SINGULARITY, PLUS HYPOTHESIS-GATED ORTHOGONAL-SUBSPACE AWAKE ZERO-COUPLING (WITH INTEGRATIVE-ENCODING & JOINT-COVARIANCE RLS COUNTEREXAMPLES) VS. OFFLINE C3 SLEEP REPLAY CONSOLIDATION (LOHERHS ROOTING + twoOscAmpQuat, twoOscMotherEnergy; explains & cures d446 Opus B1) - proves: (a) universal invertibility of regularized per-day Gram matrix gramReg lam K = K K^T + lam*I and ridge-dual identity pageOrth lam K * K^T = 1 - lam*(gramReg lam K)^-1 for all lam > 0, exact per-day sequential-fold-equals-batch-sum equivalence seqAwakeEndOfDay = sleepPerDayWeight (each day orthogonalizing only its own block), general orthonormal-row duality (K K^T = 1 -> pageOrth lam K = (1 + lam)^-1 * K and zero cross-slot residual) plus prefixBasisMat for m <= D, and Mathlib Rank-Nullity singularity for any M > D keys in R^D (linearly dependent rows, nonzero c with K_all^T c = 0, det(K_all K_all^T) = 0, no biorthogonal inverse B K_all^T = 1; concrete d446 witness m = 12, d = 6, D = 48, M = 72); and (b) over arbitrary orthonormal concept triples (a, b, c) in R^D, hypothesis-gated zero transitive coupling <c_j, W_awake a_i> = 0 for every awake sum W_awake = W_1 + W_2 satisfying Im(W_1) perp V_C and V_A subset ker(W_2) (explicitly satisfied by day1CausalMat + day2CausalMat including raw Hebbian and regularized AwakeEndOfDayOrth, and by Online-RLS only under directional A-input / block-diagonal precision P_1(V_B) perp V_A), paired with two explicit k = 1, D = 3 boundary counterexamples violating V_A subset ker(W_2) without sleep: Day-2 integrative encoding W_2_int = c(b + W_1 b)^T (<c, (W_1 + W_2_int)a> = 1) and Day-1 joint {a,b}-covariance Online-RLS P_1 = (I + (a+b)(a+b)^T)^-1 (<c, (W_1 + W_2_rls)a> = -1/5), contrasted against offline C3 sleep consolidation W_sleep = W_awake + sum eta_sleep*(W_2 b_i) a_i^T replaying through the separate Day-2 operator W_2 (not W_awake), achieving direct recall eta_sleep*gamma > 0, zero cross-talk (i != j), zero interference on Day-1 b_j readouts & Day-2 b_j cues, and strict loheRHS twoOscAmpQuat dissipation -||loheRHS||^2 < 0 & convergence re -> 1 vs. exact 0 = 0 tie loheRHS = 0 for W_awake across all r_1, r_2 > 0 (concretely witnessed on k = 2, D = 6 with lam = 1/10, eta_sleep = 1)",
     paper := "PathHazardThoughtTransitiveConsolidationAndPolarityLaws.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; UnifiedOrganIntegrationAndGroundingLaws.lean; d446 Opus B1" }
 
-def node_polarity_blind_quotient_impossibility_and_external_semantic_question_completeness : NodeMeta :=
-  { decl := ``polarity_blind_quotient_impossibility_and_external_semantic_question_completeness,
+def node_polarity_blind_quotient_impossibility_and_external_semantic_question_separation : NodeMeta :=
+  { decl := ``polarity_blind_quotient_impossibility_and_external_semantic_question_separation,
     rung := 0, kind := .proven, root := .rooted,
-    title := "EXACT POLARITY-BLIND QUOTIENT (F(-Z) = F(Z)) 1/2 IMPOSSIBILITY VS. Z_2-COVARIANT SIGNED LOHERHS 2/2 SEPARATION, AND NON-CIRCULAR EXTERNAL SEMANTIC ANSWERABILITY SEPARATING 4-PHASE DFA-MASKED UNIFORM NOISE & BROKEN-VERB MODELS FROM LOHERHS-DRIVEN GROUNDED QUESTION GENERATION (LOHERHS ROOTING + twoOscAmpQuat; cures d446 Opus B2 / Neon B1 + 4C) - proves: (a) universal quotient impossibility that every antipodally invariant classifier f : H -> Bool (f(-z) = f(z)) scores identically 1/2 (1 of 2 hits) on every balanced antipodal pair [(z, true), (-z, false)] and every nonempty finite batch (witnessed on squared overlap <z_q, z>^2, norm ||z||, and unsigned |<z_q, z>|), contrasted with exact Z_2-equivariance of core substrate loheRHS (loheRHS (-z) (-g) = -loheRHS z g and loheRHS z (-g) = -loheRHS z g) and signed-overlap twoOscAmpQuat readout achieving exact 2/2 (100%) separation with strict dissipation -||loheRHS||^2 < 0 for all r_1, r_2 > 0 whenever 0 < <z_q, z>; and (b) explicit 6-state 4-phase clause DFA over Vocab N_ent N_rel with exact product factorization syntaxPassProb P = prod maskMass P p, universal DFA-masking tautology syntaxPassProb (dfaMaskedLM P) = 1 for every positive-support LM including uniform noise unifLM (which has unmasked syntaxPassProb < 1), and external parser/world-responder semantic answerability extAnswerProb separating for all 2 <= N_ent, 1 <= N_rel: (1) syntax-masked uniform noise (syntaxPass = 1, extAnswer = 1/(N_ent*N_rel) <= 1/N_ent <= 1/2, witnessed at N_ent = 8, N_rel = 1 giving 1/8), (2) syntactically broken banned-verb grounded LM (entity binding = 1, syntaxPass = 0, extAnswer = 0), and (3) continuous-time loheRHS-driven grounded 4-phase LM loheGroundedLM achieving exact syntaxPass = 1 and extAnswer(tau) = (q tau).re^2 -> 1 along loheRHS (strictly beating 1/(N_ent*N_rel) in finite Lohe time) with settled groundedClauseLM achieving exact 1",
+    title := "EXACT POLARITY-BLIND QUOTIENT (F(-Z) = F(Z)) 1/2 IMPOSSIBILITY & FIXED-DRIVE LOHERHS EVENNESS VS. ODD EXTERNAL SIGNED-OVERLAP READOUT & SIGNED-DRIVE TWOOSCAMPQUAT 2/2 SEPARATION, PLUS NON-CIRCULAR EXTERNAL SEMANTIC EVALUATOR SEPARATING DFA-MASKED UNIFORM NOISE & BROKEN-VERB MODELS FROM PHASE-2 LOHERHS ENTITY GROUNDING (LOHERHS ROOTING + twoOscAmpQuat; cures d446 Opus B2 / Neon B1 + 4C) - proves: (a) universal quotient impossibility that every antipodally invariant classifier f : H -> Bool (f(-z) = f(z)) scores identically 1/2 (1 of 2 hits) on every balanced antipodal pair [(z, true), (-z, false)] and every nonempty finite batch (witnessed on <z_q, z>^2, ||z||, and |<z_q, z>|), paired with the complete Z_2 symmetry trio of core substrate loheRHS (fixed-drive state evenness loheRHS (-z) g = loheRHS z g, drive oddness loheRHS z (-g) = -loheRHS z g, and joint equivariance loheRHS (-z) (-g) = -loheRHS z g), showing that 2/2 (100%) antipodal separation arises from the odd external signed-overlap readout decide (0 < <z_q, z>) and odd signed drive pair (+-s, -+s) feeding twoOscAmpQuat with strict dissipation -||loheRHS||^2 < 0 for all r_1, r_2 > 0 whenever 0 < <z_q, z>; and (b) explicit 6-state 4-phase clause DFA over Vocab N_ent N_rel exporting exact product factorization syntaxPassProb P = prod maskMass P p, universal DFA-masking tautology (IsValidPhaseLM (dfaMaskedLM P) and syntaxPassProb = 1 for every positive-support P including uniform noise unifLM, which has unmasked syntaxPassProb < 1), and a non-circular external parser/world-responder evaluator extAnswerProb separating valid probability distributions (IsValidPhaseLM) for all 2 <= N_ent, 1 <= N_rel: (1) syntax-masked uniform noise (IsValidPhaseLM, syntaxPass = 1, extAnswer = 1/(N_ent*N_rel) <= 1/N_ent <= 1/2, witnessed at N_ent = 8, N_rel = 1 giving 1/8), (2) syntactically broken banned-verb grounded LM (IsValidPhaseLM, entity binding = 1, syntaxPass = 0, extAnswer = 0), and (3) Phase-2 loheRHS-driven grounded 4-phase LM loheGroundedLM (fixing Phases 0, 1, 3 deterministically and coupling twoOscAmpQuat loheRHS strictly on Phase-2 entity Born weights) achieving IsValidPhaseLM, syntaxPass = 1, and exact extAnswer(tau) = (q tau).re^2 -> 1 along loheRHS (strictly beating 1/(N_ent*N_rel) in finite Lohe time), with static settled groundedClauseLM achieving exact 1",
     paper := "PathHazardThoughtTransitiveConsolidationAndPolarityLaws.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; UnifiedOrganIntegrationAndGroundingLaws.lean; d446 Opus B2; d446 Neon B1; d446 4C" }
 
 end Foundation.Rung0.PathHazardThoughtTransitiveConsolidationAndPolarityLaws
