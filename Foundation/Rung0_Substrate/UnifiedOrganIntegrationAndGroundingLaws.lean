@@ -82,7 +82,9 @@ UPSTREAM SPINE ROOTS VS. SUPPORTING SCAFFOLDS (honest verified inventory):
     `contextSplitEnergy`, `phraseContexts4`, `halfWeights2`,
     `context_lift_operator_pythagorean_residual_and_ambiguity_separation`),
     `RestingRingWinnerTakeAllAndRivalCancellation` (`quatCoords`, `quatBondEnergy`,
-    `twoOscMotherEnergy`, `twoOscAmpPartition`, `twoOscAmp1`, `twoOscAmp2`, `twoOscAmpQuat`),
+    `twoOscMotherEnergy`, `twoOscAmpPartition`, `twoOscAmpQuat`),
+    `ChiralStrategyAndGaugeComposition` (`colVec`, `procrustesBondCoupling`, `procrustesConn`,
+    `embedRectToComplex`, `procrustes_gauge_transport_exact_optimality_and_noncommutativity`),
     `FluentRoleBoundSpeechAndEpisodicReturn` (`runnerUpContrast`, `contrastHaltTime`,
     `runner_up_contrast_halting_and_bath_invariance`).
 
@@ -107,9 +109,9 @@ SCOPE (honest; do not round up):
     grounded tokens pass while per-token multiplicative PoE vetoes to exact `0` (`= P / Z`,
     strict `<` iff `Z < 1`, relative-odds preservation; genuine prefix-dependent `L = 2, V = 3`
     witness `synKernel2`). `Z₂` polarity obeys the exact group law `polQuat (polQuat z b₁) b₂ =
-    polQuat z (b₁ == b₂)`, exact `loheRHS` antipodal symmetry `loheRHS (-z) (-g) = -loheRHS z g`
-    with antipodal solution-pair ODE & constant charge `⟪q τ, -q τ⟫ = -1` for all `τ`, and
-    state-dependent `±⟪z_q, z_c⟫` drives on `twoOscAmpQuat` for arbitrary `0 < r₁, r₂`.
+    polQuat z (b₁ == b₂)`, exact `loheRHS` antipodal equivariance `loheRHS (-z) (-g) = -loheRHS z g`
+    (yielding an antipodal solution pair `-q` whose inner product `⟪q τ, -q τ⟫ = -1` holds identically
+    from unit norm), and state-dependent `±⟪z_q, z_c⟫` drives on `twoOscAmpQuat` for arbitrary `0 < r₁, r₂`.
   - Part `(c)`: Models finite-state clause syntax transitions over abstract token categories
     with exact regular-language `↔` characterization (`interrogRun .p0_wh tr = some .p4_complete ↔
     ∃ tail, (∀ t ∈ tail, t = .obj ∨ t = .other) ∧ tr = [.wh, .aux, .subj, .mainVerb] ++ tail`),
@@ -132,16 +134,16 @@ SCOPE (honest; do not round up):
     (not a chart of `ℍ` `loheRHS`), instantiated concretely at `β = 1/100` alongside the nonlinear
     `loheRHS` witnesses (`≤ 1/20000` vs. `> 4`, `> 9`, and `|epContrast| = 10`). Finite-horizon
     discrete Euler/RK4 settling error is outside `(a)`.
-  - Part `(b)`: Couples `loheRHS`-settled commit states `q_commit k := innerQuat
-    (jointCommitFiberCurve (h_out k) (p₀ k) (s k) τ_c)` (held with `0.0` drift in `I_outer ⊕ Q_in`
-    via `iterBlockOp`) directly into `commitEventElig γ q_commit q_dist L` across `L` distractors
-    `q_dist t` (`t ≥ 1`), proving exact `γ^L` commit weight in `WorkingContextDelayedCredit.forwardElig`,
-    exact task-orthogonal distractor cancellation & positive alignment, general `n = 2` `kuramotoGrad`
-    formula & exact `↔` nonvanishing evaluated directly on `commitEventElig`, and a concrete
-    `loheRHS`-settled + cross-orthogonal distractor (`![1, SpineSU2.qI]`) `kuramotoGrad` witness
-    `= 2 * (1/2)^L > 0` for every lag `L : ℕ`, contrasted with `passiveCarry`, `NullBroadcast`,
-    and sign-flip/permutation nulls. Non-orthogonal crosstalk into `I_outer` and multi-event
-    credit ambiguity are outside `(b)`.
+  - Part `(b)`: Couples `loheRHS`-evolved commit states `q_commit k := innerQuat
+    (jointCommitFiberCurve (h_out k) (p₀ k) (s k) τ_c)` (sampled at `τ_c` and held with `0.0` drift
+    in `I_outer ⊕ Q_in` via `iterBlockOp`, so `outerQuat (z_slot k) = q_commit k` identically) directly
+    into `commitEventElig γ q_commit q_dist L` across `L` distractors `q_dist t` (`t ≥ 1`), proving exact
+    `γ^L` commit weight in `WorkingContextDelayedCredit.forwardElig`, exact task-orthogonal distractor
+    cancellation & positive alignment, general `n = 2` `kuramotoGrad` formula & exact `↔` nonvanishing
+    evaluated directly on `commitEventElig`, and a concrete `loheRHS`-evolved + cross-orthogonal
+    distractor (`![1, SpineSU2.qI]`) `kuramotoGrad` witness `= 2 * (1/2)^L > 0` for every lag `L : ℕ`,
+    contrasted with `passiveCarry`, `NullBroadcast`, and sign-flip/permutation nulls. Non-orthogonal
+    crosstalk into `I_outer` and multi-event credit ambiguity are outside `(b)`.
 - **Theorem 3 scope:**
   - Part `(a)`: Proves exact two-way compatibility `↔` for a static `(T, h_bar)` across 3 regimes,
     computes `coh` from a real circular phase order parameter `phaseCoherence` on `Fin m → ℝ`
@@ -153,29 +155,34 @@ SCOPE (honest; do not round up):
     temperature-scaled `loheRHS` inner fibers with constant `I_outer` / `outerProbeEnergy`,
     selector-masked `AnswerHomeostasis.bounded_any_schedule`, and selector-driven
     `smoothDampedBgHbarTraj < hCap` extracted directly from public upstream
-    `EquivarianceBlindSpotAndHomeostaticTailStability.homeostatic_cascade_tail_vs_damped_hbar_stability`
-    (with `h_explore_min < hCap` verified). Coupled nonlinear basin hopping across arbitrary
-    unfactored landscapes is outside `(a)`.
+    `EquivarianceBlindSpotAndHomeostaticTailStability.homeostatic_cascade_tail_vs_damped_hbar_stability`.
+    Note honestly that: (i) `outerProj` invariance, `AnswerHomeostasis ≤ κ`, and `smoothDampedBgHbarTraj < hCap`
+    hold for any bounded schedule (the selector selects the mask/target, not those universal bounds);
+    (ii) the regime predicates hold for the selector's target `(sel (cyc t)).2` rather than the lagged
+    `smoothDampedBgHbarTraj`; (iii) the concrete witness in `(a3)` checks `(3/4 : ℝ) < 1` and uses
+    `T_hot = 5 < T_crit = 6` as an abstract parameter witness. Coupled nonlinear basin hopping across
+    arbitrary unfactored landscapes is outside `(a)`.
   - Part `(b)`: Proves `IsSymSPD (Wᵀ * W)` symmetry & strict positive-definiteness for `mahalDrive`,
     feeds SPD drives `h₁ > h₂` into zero-`argmax` `twoOscAmpQuat` `loheRHS` on `blendedSenseOp`
     with exact finite-time error `((r₂/r₁)² e^{-2Δτ} / (1 + (r₂/r₁)² e^{-2Δτ}))² * frobSq (A 1 - A 0)`,
     explicit exponential decay bound `(r₂/r₁)⁴ e^{-4Δτ} * frobSq (A 1 - A 0)` (`→ 0`), exact
     two-way `↔` settling threshold `senseExactSettleTime Δ ε := log((1 - ε)/ε)/(2 Δ)` (`Θ(1/Δ)` +
     cross-trajectory `Δ_hard` strict non-settlement at `τ_easy`), and a concrete `D = 4`
-    anisotropic SPD rescue witness (`senseQueryRescue = ![2, 1, 0, 0]`: Euclidean fails `1 < 2`,
-    SPD `mahalW4ᵀ * mahalW4` rescues `2 < 4`). Multi-sense `K > 2` ties and finite-sample
-    covariance estimation noise are outside `(b)`.
+    anisotropic metric-separation witness (`senseQueryRescue = ![2, 1, 0, 0]`: Euclidean ranks sense 0
+    above sense 1 via `1 < 2` while SPD `mahalW4ᵀ * mahalW4` reverses the order to `2 < 4`). Multi-sense
+    `K > 2` ties and finite-sample covariance estimation noise are outside `(b)`.
 - **Theorem 4 scope:**
   - Part `(a)`: Exports full `PacemakerCycle.quintic_bistable` stability slopes (`-3/8 < 0`,
     `+1/4 > 0`, `-3/4 < 0`), 3-root iff, `cycle_period_min` minimal period, and `cycle_returns_iff`,
     explicitly derives `pacemakerOnsetGate` / `pacemakerSchedule` FROM `autonomousPacemakerOrb`
     (`t = 0` onset genuinely writes `z_A`/`z_B`; inter-onset `0 < t < 2π` gate closure proved via
-    `cycle_period_min`, NOT assumed), unifies `TwoRegisterState` (`blockFastUpdate`, `blockCtxWrite`)
-    identically with `iterBlockOp`, proves mid-roll `ablateCtx` collapse on that pacemaker-derived
-    schedule, and proves general `0 < r₁, r₂` symmetric counterfactual `loheRHS` (`V₂ < V₁` and
-    `V₁ < V₂`), Wave 21 `runnerUpContrast` exact halting iff, and explicit cross-trajectory
-    `Δ_hard` contrast `< c_min` at `τ_halt(Δ_easy)` (never fixed-trajectory threshold monotonicity).
-    Full continuous PDE/ODE back-reaction from free-roll into the pacemaker is outside `(a)`.
+    `cycle_period_min`, NOT assumed; single onset + `(0, 2π)` window modeled with arbitrary sample times,
+    while periodic `2πk` returns are exported as the gate specification), unifies `TwoRegisterState`
+    (`blockFastUpdate`, `blockCtxWrite`) identically with `iterBlockOp`, proves mid-roll `ablateCtx`
+    collapse on that pacemaker-derived schedule, and proves general `0 < r₁, r₂` symmetric counterfactual
+    `loheRHS` (`V₂ < V₁` and `V₁ < V₂`), Wave 21 `runnerUpContrast` exact halting iff, and explicit
+    cross-trajectory `Δ_hard` contrast `< c_min` at `τ_halt(Δ_easy)` (never fixed-trajectory threshold
+    monotonicity). Full continuous PDE/ODE back-reaction from free-roll into the pacemaker is outside `(a)`.
   - Part `(b)`: Roots `AGENCY-1` (`actUtility`/`waitUtility`) into general `0 < r₁, r₂`
     `twoOscAmpQuat` `loheRHS`; extends `AGENCY-2` to 3-way `{Learn, Replay, Skip}` with
     optimal-referenced `nearOptTie3` + `modePairDeadband` (`δ` vs. `.skip`, `2δ` learn/replay),
@@ -183,7 +190,8 @@ SCOPE (honest; do not round up):
     general `0 < r₁, r₂, r₃` `threeOscAmpQuat` with strict dissipation `-‖loheRHS‖² < 0`,
     `threeWayMode` strict-case alignment, and explicit tie disclosure (3-way tie `loheRHS = 0`;
     balanced 2-way tie `u_l = u_r > 0` breaks to `.learn` in `threeWayMode` while flow converges
-    to `(1/√2, 1/√2, 0)`). Part `(b3)` unifies `Opus B3` under one associative key-bank model
+    to `(1/√2, 1/√2, 0)`, and skip-boundary ties such as `u_l = 0 > u_r` similarly return `.skip`
+    while flow converges to a boundary mixture). Part `(b3)` unifies `Opus B3` under one associative key-bank model
     `bankActiveMargin K S i` + realizable `equiangularBank M s₀ c_cross` deriving orthonormal
     split-invariance, bounded-crosstalk lower bound (`i ∈ S`), exact uniform-crosstalk &
     consolidation gain `+cold.card * c_cross`, `M = 72` (`24 + 48`) sign-reversal + `loheRHS`
@@ -227,6 +235,7 @@ import Foundation.Rung0_Substrate.EquivarianceBlindSpotAndHomeostaticTailStabili
 import Foundation.Rung0_Substrate.OrthogonalTensorBindingPoEAndConvexEM
 import Foundation.Rung0_Substrate.ContextLiftSemigroupCurvatureAndFiberRecovery
 import Foundation.Rung0_Substrate.RestingRingWinnerTakeAllAndRivalCancellation
+import Foundation.Rung0_Substrate.ChiralStrategyAndGaugeComposition
 import Foundation.Rung0_Substrate.FluentRoleBoundSpeechAndEpisodicReturn
 
 set_option linter.unusedVariables.analyzeTactics true
@@ -243,8 +252,6 @@ noncomputable section
 -- Aliases to keep upstream references crisp and unambiguous
 abbrev IsProbDistW22 {V : ℕ} := Foundation.Rung0.CacheBurstinessPortalAndLoopClosure.IsProbDist (V := V)
 abbrev twoOscAmpQuatW22 := Foundation.Rung0.RestingRingWinnerTakeAllAndRivalCancellation.twoOscAmpQuat
-abbrev twoOscAmp1W22 := Foundation.Rung0.RestingRingWinnerTakeAllAndRivalCancellation.twoOscAmp1
-abbrev twoOscAmp2W22 := Foundation.Rung0.RestingRingWinnerTakeAllAndRivalCancellation.twoOscAmp2
 abbrev twoOscAmpPartitionW22 :=
   Foundation.Rung0.RestingRingWinnerTakeAllAndRivalCancellation.twoOscAmpPartition
 abbrev twoOscMotherEnergyW22 :=
