@@ -1,0 +1,100 @@
+{
+  "timestamp_utc": "2026-12-03T16:53:00Z",
+  "dev_seeds": [
+    45101,
+    45102,
+    45103,
+    45104,
+    45105
+  ],
+  "fresh_seeds": [
+    45111,
+    45112,
+    45113,
+    45114,
+    45115,
+    45116,
+    45117,
+    45118,
+    45119,
+    45120,
+    45121,
+    45122,
+    45123,
+    45124,
+    45125,
+    45126,
+    45127,
+    45128,
+    45129,
+    45130
+  ],
+  "self_disjoint": true,
+  "n_prior_stages_checked": 51,
+  "prior_stage_overlaps": {},
+  "n_studies_json_scanned": 4696,
+  "n_studies_py_scanned": 995,
+  "repo_json_overlaps": [],
+  "repo_py_overlaps": [],
+  "clean": true,
+  "bare_assert_files": [],
+  "d451_body_forbidden_hits": [],
+  "d451_body_arm_regime_branch_hits": [],
+  "d451_body_branch_counts": {
+    "ast_If": 24,
+    "ast_IfExp": 8,
+    "np_where": 0
+  },
+  "d451_body_raw_text_counts": {
+    "argmax": 0,
+    "argmin": 0,
+    "argsort": 0,
+    "linalg": 0,
+    "sort": 0
+  },
+  "pure_physics_ast_audit": {
+    "files_scanned": [
+      "d451/__init__.py",
+      "d451/d451_body.py",
+      "d451/d451_probes.py",
+      "d451/d451_stats.py",
+      "d451/d451_vault.py",
+      "d451/generate_report.py",
+      "d451/run_d451.py",
+      "d451/test_d451.py",
+      "ext/clr_runtime/__init__.py",
+      "ext/foldcore_archive/__init__.py",
+      "ext/foldcore_archive/contracts.py",
+      "ext/foldcore_archive/foldcore_vault.py",
+      "ext/foldcore_archive/portable_o_d_codec.py"
+    ],
+    "n_files_scanned": 13,
+    "violations": [],
+    "bare_assert_files": [],
+    "d451_body_forbidden_hits": [],
+    "d451_body_arm_regime_branch_hits": [],
+    "d451_body_branch_counts": {
+      "ast_If": 24,
+      "ast_IfExp": 8,
+      "np_where": 0
+    },
+    "d451_body_raw_text_counts": {
+      "argmax": 0,
+      "argmin": 0,
+      "argsort": 0,
+      "linalg": 0,
+      "sort": 0
+    },
+    "clean": true
+  },
+  "live_runtime_evaluate_seed": {
+    "seed": 45101,
+    "n_contrasts": 4,
+    "before_pickle_loaded": true,
+    "after_pickle_loaded": true,
+    "pickle_calls": [],
+    "banned_calls": [],
+    "after_banned_modules": [],
+    "zero_scipy_ml_autograd_pickle_confirmed": true
+  }
+}
