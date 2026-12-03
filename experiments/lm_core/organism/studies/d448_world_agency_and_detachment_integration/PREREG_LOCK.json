@@ -1,0 +1,269 @@
+{
+  "study_id": "d448_world_agency_and_detachment_integration",
+  "timestamp_utc": "2026-12-03T14:57:36Z",
+  "python_version": "3.11.2",
+  "numpy_version": "2.3.5",
+  "dev_seeds": [
+    44801,
+    44802,
+    44803,
+    44804,
+    44805
+  ],
+  "fresh_seeds": [
+    44811,
+    44812,
+    44813,
+    44814,
+    44815,
+    44816,
+    44817,
+    44818,
+    44819,
+    44820,
+    44821,
+    44822,
+    44823,
+    44824,
+    44825,
+    44826,
+    44827,
+    44828,
+    44829,
+    44830
+  ],
+  "fresh_files_present_at_lock": [],
+  "selection_sha256": "948afce697b1114ca480d59bbae97d2604f578b2b442c0218e346047e15b0615",
+  "d448_config": {
+    "wad1_n_episodes": 24,
+    "wad1_ticks": 6,
+    "wad1_obs_noise_sigma": 0.22,
+    "wad2_n_trials": 48,
+    "wad2_n_classes": 8,
+    "wad2_dim": 32,
+    "wad2_alpha_lo": 0.18,
+    "wad2_alpha_hi": 0.9,
+    "wad2_alpha_boost": 0.45,
+    "wad2_alpha_cap": 0.95,
+    "wad2_reward_R": 1.0,
+    "wad2_loss_L": 1.6,
+    "wad2_c_wait": 0.24,
+    "wad3_ticks": 60,
+    "wad3_n_domains": 3,
+    "wad3_classes_per_domain": 6,
+    "wad3_dim": 32,
+    "wad3_e_max": 24.0,
+    "wad3_m_max": 20,
+    "wad3_c_learn": 1.0,
+    "wad3_c_replay": 0.45,
+    "wad3_stream_noise": 0.28,
+    "wad3_probe_noise": 0.48,
+    "wad3_probes_per_class": 8,
+    "wad4_n_episodes": 24,
+    "wad4_ticks": 6,
+    "wad4_obs_noise_sigma": 0.22
+  },
+  "primary_contrasts": [
+    [
+      "WAD_1_LiveMindS3_vs_MaxComparator_Viab",
+      "WAD-1",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "WAD_2_OscAgency1_vs_MaxComparator_Util",
+      "WAD-2",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "WAD_3_OscAgency2_vs_MaxComparator_Viab",
+      "WAD-3",
+      "positive",
+      "wilcoxon"
+    ],
+    [
+      "WAD_4_LiveMindDetached_vs_MaxDetachedComparator_Viab",
+      "WAD-4",
+      "positive",
+      "wilcoxon"
+    ]
+  ],
+  "secondary_contrasts": [
+    [
+      "S1_WAD1_NonAbelian_OrderInteraction_DiD",
+      "WAD-1",
+      "positive"
+    ],
+    [
+      "S2_WAD2_OscAgency1_LowVsHighClarity_WaitSelectivity",
+      "WAD-2",
+      "positive"
+    ],
+    [
+      "S3_WAD3_ThreeWay_vs_NoReplayLearnSkip_Domain0Acc",
+      "WAD-3",
+      "positive"
+    ],
+    [
+      "S4_WAD4_LeakyCore_DetachmentCollapse_Magnitude",
+      "WAD-4",
+      "positive"
+    ]
+  ],
+  "empirical_gate_specs": [
+    [
+      "wad1_causal_world_intervention_and_nondegenerate_abelian",
+      "world_causality_and_baseline",
+      "perm_obs_div>0.25 & abelian_viab>=0.30 & live_viab>=0.75"
+    ],
+    [
+      "wad2_nondegenerate_working_baselines_and_interior_wait",
+      "agency1_baseline_sanity",
+      "always_speak_acc>=0.65 & always_wait_acc>=0.85 & wait_rate in [0.15, 0.75]"
+    ],
+    [
+      "wad3_threeway_all_modes_active_and_nondegenerate_periodic",
+      "agency2_threeway_activity",
+      "n_learn>=12 & n_replay>=3 & n_skip>=12 & periodic>=0.35 & live>=0.80"
+    ],
+    [
+      "wad4_live_lang_expressive_utterance_diversity",
+      "lang_non_triviality",
+      "min_seed_distinct_utterances >= 16"
+    ],
+    [
+      "wad4_leaky_core_works_attached_and_collapses_detached",
+      "negative_control_validity",
+      "leaky_attached>=0.70 & 0.30<=leaky_detached<=0.60"
+    ],
+    [
+      "wad_lohe_oscillator_physical_concentration",
+      "oscillator_convergence",
+      "mean winner_mass >= 0.80 across WAD-1/2/3"
+    ]
+  ],
+  "unit_check_specs": [
+    [
+      "zero_bare_asserts_all_executed_files",
+      "hygiene",
+      "== 0"
+    ],
+    [
+      "zero_forbidden_linalg_sort_argmax_in_d448_body",
+      "body_purity",
+      "ast==0 & txt_argmax==0"
+    ],
+    [
+      "pure_physics_ast_clean_all_executed_files",
+      "hygiene",
+      "== True"
+    ],
+    [
+      "live_sys_setprofile_zero_banned_on_full_seed",
+      "runtime_purity",
+      "full_seed & 0 banned/pickle"
+    ],
+    [
+      "seed_disjointness_clean",
+      "custody",
+      "dev vs fresh vs d400..d447 == 0"
+    ],
+    [
+      "py_vs_pyo_bit_exact",
+      "determinism",
+      "python3 == python3 -O == pooled"
+    ],
+    [
+      "dp_wilcoxon_unit_check_verified",
+      "numerical_identity",
+      "== True"
+    ],
+    [
+      "strict_equal_unit_norm_all_observations",
+      "norm_invariant",
+      "max | ||x|| - 1 | < 1e-12"
+    ],
+    [
+      "rk4_lohe_sphere_conservation_and_analytic_parity",
+      "analytic_identity",
+      "err<1e-8 & norm<1e-8 & dissip"
+    ],
+    [
+      "s3_nonabelian_vs_abelian_so12_group_axioms",
+      "algebraic_identity",
+      "noncomm>2 & orth/det/comm<1e-12 & nonid>2"
+    ],
+    [
+      "wad3_hard_energy_and_archive_budget_invariant",
+      "budget_invariant",
+      "E<=E_max & slots<=M_max"
+    ],
+    [
+      "wad4_attached_vs_detached_exact_zero_invariance",
+      "architectural_invariant",
+      "core==0 & act==0 & viab==0 & CoreSys sig"
+    ],
+    [
+      "wad4_lang_poe_grounding_and_4phase_grammar_check",
+      "grounding_invariant",
+      "ungrounded==0.0 & 100% 4-phase & Z<1"
+    ],
+    [
+      "selection_sha256_recomputed_and_lock_custody",
+      "custody",
+      "sha256 match & lock verified"
+    ]
+  ],
+  "n_locked_files": 12,
+  "locked_files": {
+    "code/__init__.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d448_world_agency_and_detachment_integration/__init__.py",
+      "sha256": "06cf0f53f9538ca9f6227deea1479dfffb3f235c22f9a7081ec84a7ddeda559c"
+    },
+    "code/d448_body.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d448_world_agency_and_detachment_integration/d448_body.py",
+      "sha256": "0d16477bd7459049d0a28f0a342c0b2277f680f0af0ad19bd4f6b1cad29151c9"
+    },
+    "code/d448_lang.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d448_world_agency_and_detachment_integration/d448_lang.py",
+      "sha256": "e4ede0becdc7e9327aeb9ff1b1e681161877d067217066e6058cd8b5bfd03524"
+    },
+    "code/d448_worlds.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d448_world_agency_and_detachment_integration/d448_worlds.py",
+      "sha256": "2310324d783dbacc3fefb4e93a602acdbe5edaaaeae1c5306bac27c5e5a3cc71"
+    },
+    "code/d448_stats.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d448_world_agency_and_detachment_integration/d448_stats.py",
+      "sha256": "a2d7171ea94e38d7192938cb19a6743c23b29bebbedd9935c8479cff954925e6"
+    },
+    "code/run_d448.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d448_world_agency_and_detachment_integration/run_d448.py",
+      "sha256": "efa13ffc68a2bfa532afffbe6c771a733dc85571b0c89cc3706e2aff808bc5ae"
+    },
+    "code/test_d448.py": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d448_world_agency_and_detachment_integration/test_d448.py",
+      "sha256": "39ae6b1427355386622480f46d8be389b1603050e2d38c524c00bf80d0e61d46"
+    },
+    "code/PROTOCOL.md": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d448_world_agency_and_detachment_integration/PROTOCOL.md",
+      "sha256": "17b9faae1d19a216a48a28e842c50a6ff2d32ceccb9629323286d53c3e8409ac"
+    },
+    "dev/artifacts/dev_selected_hyperparams.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d448_world_agency_and_detachment_integration/artifacts/dev_selected_hyperparams.json",
+      "sha256": "fb41765343687bb9c55312dcceede841b9bce617f3c8e2f274d5c38aaa8d7173"
+    },
+    "dev/artifacts/results_dev.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d448_world_agency_and_detachment_integration/artifacts/results_dev.json",
+      "sha256": "388e21e7c20ef02e8299588cada1197a21bad1b4856ad969ba3408b95c7342c9"
+    },
+    "dev/artifacts/parity_dev.json": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d448_world_agency_and_detachment_integration/artifacts/parity_dev.json",
+      "sha256": "753edceba4f69d6ad12f2cc17cab964dd78bc2b04cfbfa5e19d40d338d08d4f7"
+    },
+    "dev/artifacts/REPORT_DEV.md": {
+      "repo_rel_path": "experiments/lm_core/organism/studies/d448_world_agency_and_detachment_integration/artifacts/REPORT_DEV.md",
+      "sha256": "01ebba52c8515689d425c7e08d5d29a2ee7b055c981784d9e2860b0eb6f19703"
+    }
+  }
+}

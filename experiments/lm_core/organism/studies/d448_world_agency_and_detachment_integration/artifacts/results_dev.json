@@ -1,0 +1,1895 @@
+{
+  "study_id": "d448_world_agency_and_detachment_integration",
+  "mode": "dev",
+  "timestamp_utc": "2026-12-03T14:56:50Z",
+  "wall_time_s": 232.654,
+  "n_seeds": 5,
+  "seeds": [
+    44801,
+    44802,
+    44803,
+    44804,
+    44805
+  ],
+  "d448_config": {
+    "wad1_n_episodes": 24,
+    "wad1_ticks": 6,
+    "wad1_obs_noise_sigma": 0.22,
+    "wad2_n_trials": 48,
+    "wad2_n_classes": 8,
+    "wad2_dim": 32,
+    "wad2_alpha_lo": 0.18,
+    "wad2_alpha_hi": 0.9,
+    "wad2_alpha_boost": 0.45,
+    "wad2_alpha_cap": 0.95,
+    "wad2_reward_R": 1.0,
+    "wad2_loss_L": 1.6,
+    "wad2_c_wait": 0.24,
+    "wad3_ticks": 60,
+    "wad3_n_domains": 3,
+    "wad3_classes_per_domain": 6,
+    "wad3_dim": 32,
+    "wad3_e_max": 24.0,
+    "wad3_m_max": 20,
+    "wad3_c_learn": 1.0,
+    "wad3_c_replay": 0.45,
+    "wad3_stream_noise": 0.28,
+    "wad3_probe_noise": 0.48,
+    "wad3_probes_per_class": 8,
+    "wad4_n_episodes": 24,
+    "wad4_ticks": 6,
+    "wad4_obs_noise_sigma": 0.22
+  },
+  "dev_selected_hyperparams": {
+    "dev_seeds": [
+      44801,
+      44802,
+      44803,
+      44804,
+      44805
+    ],
+    "selected_canonical_payload": {
+      "wad1": {
+        "abelian_z6_phi": [
+          0,
+          2,
+          4,
+          3,
+          5,
+          1
+        ],
+        "open_loop_script": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "wad2": {
+        "p0_slope": 2.5,
+        "p0_mid": 0.6,
+        "pa_slope": 5.0,
+        "pa_mid": -0.3
+      },
+      "wad3": {
+        "drive_params": {
+          "alpha_l": 1.4,
+          "c_l_eff": 0.3,
+          "alpha_r": 1.0,
+          "c_r_eff": 0.3,
+          "coh_power": 2.0
+        },
+        "periodic_learn_stride": 3,
+        "periodic_replay_stride": 5
+      }
+    },
+    "selection_sha256": "948afce697b1114ca480d59bbae97d2604f578b2b442c0218e346047e15b0615",
+    "wad1": {
+      "abelian_z6_phi": [
+        0,
+        2,
+        4,
+        3,
+        5,
+        1
+      ],
+      "open_loop_script": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "wad2": {
+      "p0_slope": 2.5,
+      "p0_mid": 0.6,
+      "pa_slope": 5.0,
+      "pa_mid": -0.3
+    },
+    "wad3": {
+      "drive_params": {
+        "alpha_l": 1.4,
+        "c_l_eff": 0.3,
+        "alpha_r": 1.0,
+        "c_r_eff": 0.3,
+        "coh_power": 2.0
+      },
+      "periodic_learn_stride": 3,
+      "periodic_replay_stride": 5
+    },
+    "dev_fit_diagnostics": {
+      "wad1_best_abelian_z6_dev_viab": 0.377778,
+      "wad1_best_open_loop_dev_viab": 0.1875,
+      "wad2_p0_brier": 0.138107,
+      "wad2_pa_brier": 0.019971,
+      "wad3_best_live_dev_viab": 1.0,
+      "wad3_best_periodic_dev_viab": 0.579167
+    }
+  },
+  "provenance": {
+    "python_version": "3.11.2",
+    "numpy_version": "2.3.5",
+    "lock_verified": null,
+    "n_locked_files_verified": 0,
+    "n_locked_files_total": 0,
+    "lock_sha256": null,
+    "py_pyo_parity_identical": true,
+    "parity_sha256": "be0280b3933f46caa209fe55b3d46a24c930c456464a0d5cf26de04b71651d35"
+  },
+  "verdict": {
+    "mode": "dev",
+    "confirmatory": false,
+    "primary_holm_passed": 0,
+    "primary_dev_screen_passed": 4,
+    "primary_holm_total": 4,
+    "secondary_bh_confirmed": 0,
+    "secondary_dev_screen_passed": 4,
+    "secondary_bh_total": 4,
+    "secondary_bh_reversals": 0,
+    "empirical_gates_passed": 6,
+    "empirical_gates_total": 6,
+    "unit_checks_passed": 14,
+    "unit_checks_total": 14,
+    "overall_pass": true
+  },
+  "primary_contrasts_holm": {
+    "WAD_1_LiveMindS3_vs_MaxComparator_Viab": {
+      "rung": "WAD-1",
+      "summary": {
+        "n": 5,
+        "expected_direction": "positive",
+        "direction_matched": true,
+        "mean_diff": 0.501389,
+        "median_diff": 0.486111,
+        "sd_diff_ddof1": 0.056502,
+        "student_t_ci95_low": 0.431232,
+        "student_t_ci95_high": 0.571546,
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "exact_wilcoxon_p_exact": 0.0625,
+        "exact_wilcoxon_num": 2,
+        "exact_wilcoxon_den": 32
+      },
+      "holm": {
+        "raw_p": 0.0625,
+        "holm_adj_p": 0.25,
+        "rank": 1,
+        "significant_at_0_05": false
+      },
+      "dev_screen_passed": true,
+      "passed": true
+    },
+    "WAD_2_OscAgency1_vs_MaxComparator_Util": {
+      "rung": "WAD-2",
+      "summary": {
+        "n": 5,
+        "expected_direction": "positive",
+        "direction_matched": true,
+        "mean_diff": 0.073333,
+        "median_diff": 0.055833,
+        "sd_diff_ddof1": 0.032194,
+        "student_t_ci95_low": 0.033359,
+        "student_t_ci95_high": 0.113308,
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "exact_wilcoxon_p_exact": 0.0625,
+        "exact_wilcoxon_num": 2,
+        "exact_wilcoxon_den": 32
+      },
+      "holm": {
+        "raw_p": 0.0625,
+        "holm_adj_p": 0.25,
+        "rank": 2,
+        "significant_at_0_05": false
+      },
+      "dev_screen_passed": true,
+      "passed": true
+    },
+    "WAD_3_OscAgency2_vs_MaxComparator_Viab": {
+      "rung": "WAD-3",
+      "summary": {
+        "n": 5,
+        "expected_direction": "positive",
+        "direction_matched": true,
+        "mean_diff": 0.3875,
+        "median_diff": 0.381944,
+        "sd_diff_ddof1": 0.037203,
+        "student_t_ci95_low": 0.341306,
+        "student_t_ci95_high": 0.433694,
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "exact_wilcoxon_p_exact": 0.0625,
+        "exact_wilcoxon_num": 2,
+        "exact_wilcoxon_den": 32
+      },
+      "holm": {
+        "raw_p": 0.0625,
+        "holm_adj_p": 0.25,
+        "rank": 3,
+        "significant_at_0_05": false
+      },
+      "dev_screen_passed": true,
+      "passed": true
+    },
+    "WAD_4_LiveMindDetached_vs_MaxDetachedComparator_Viab": {
+      "rung": "WAD-4",
+      "summary": {
+        "n": 5,
+        "expected_direction": "positive",
+        "direction_matched": true,
+        "mean_diff": 0.398611,
+        "median_diff": 0.388889,
+        "sd_diff_ddof1": 0.035614,
+        "student_t_ci95_low": 0.354391,
+        "student_t_ci95_high": 0.442831,
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "exact_wilcoxon_p_exact": 0.0625,
+        "exact_wilcoxon_num": 2,
+        "exact_wilcoxon_den": 32
+      },
+      "holm": {
+        "raw_p": 0.0625,
+        "holm_adj_p": 0.25,
+        "rank": 4,
+        "significant_at_0_05": false
+      },
+      "dev_screen_passed": true,
+      "passed": true
+    }
+  },
+  "secondary_contrasts_bh_fdr": {
+    "S1_WAD1_NonAbelian_OrderInteraction_DiD": {
+      "rung": "WAD-1",
+      "summary": {
+        "n": 5,
+        "expected_direction": "positive",
+        "direction_matched": true,
+        "mean_diff": 0.32863,
+        "median_diff": 0.294023,
+        "sd_diff_ddof1": 0.085948,
+        "student_t_ci95_low": 0.221911,
+        "student_t_ci95_high": 0.435349,
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "exact_wilcoxon_p_exact": 0.0625,
+        "exact_wilcoxon_num": 2,
+        "exact_wilcoxon_den": 32
+      },
+      "bh": {
+        "raw_p": 0.0625,
+        "bh_q": 0.0625,
+        "direction_matched": true,
+        "confirmed_directional": false,
+        "significant_reversal": false,
+        "status": "UNCONFIRMED"
+      },
+      "dev_screen_passed": true
+    },
+    "S2_WAD2_OscAgency1_LowVsHighClarity_WaitSelectivity": {
+      "rung": "WAD-2",
+      "summary": {
+        "n": 5,
+        "expected_direction": "positive",
+        "direction_matched": true,
+        "mean_diff": 0.514497,
+        "median_diff": 0.491833,
+        "sd_diff_ddof1": 0.108272,
+        "student_t_ci95_low": 0.38006,
+        "student_t_ci95_high": 0.648934,
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "exact_wilcoxon_p_exact": 0.0625,
+        "exact_wilcoxon_num": 2,
+        "exact_wilcoxon_den": 32
+      },
+      "bh": {
+        "raw_p": 0.0625,
+        "bh_q": 0.0625,
+        "direction_matched": true,
+        "confirmed_directional": false,
+        "significant_reversal": false,
+        "status": "UNCONFIRMED"
+      },
+      "dev_screen_passed": true
+    },
+    "S3_WAD3_ThreeWay_vs_NoReplayLearnSkip_Domain0Acc": {
+      "rung": "WAD-3",
+      "summary": {
+        "n": 5,
+        "expected_direction": "positive",
+        "direction_matched": true,
+        "mean_diff": 0.658333,
+        "median_diff": 0.708333,
+        "sd_diff_ddof1": 0.098381,
+        "student_t_ci95_low": 0.536177,
+        "student_t_ci95_high": 0.780489,
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "exact_wilcoxon_p_exact": 0.0625,
+        "exact_wilcoxon_num": 2,
+        "exact_wilcoxon_den": 32
+      },
+      "bh": {
+        "raw_p": 0.0625,
+        "bh_q": 0.0625,
+        "direction_matched": true,
+        "confirmed_directional": false,
+        "significant_reversal": false,
+        "status": "UNCONFIRMED"
+      },
+      "dev_screen_passed": true
+    },
+    "S4_WAD4_LeakyCore_DetachmentCollapse_Magnitude": {
+      "rung": "WAD-4",
+      "summary": {
+        "n": 5,
+        "expected_direction": "positive",
+        "direction_matched": true,
+        "mean_diff": 0.376389,
+        "median_diff": 0.388889,
+        "sd_diff_ddof1": 0.029626,
+        "student_t_ci95_low": 0.339603,
+        "student_t_ci95_high": 0.413174,
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "exact_wilcoxon_p_exact": 0.0625,
+        "exact_wilcoxon_num": 2,
+        "exact_wilcoxon_den": 32
+      },
+      "bh": {
+        "raw_p": 0.0625,
+        "bh_q": 0.0625,
+        "direction_matched": true,
+        "confirmed_directional": false,
+        "significant_reversal": false,
+        "status": "UNCONFIRMED"
+      },
+      "dev_screen_passed": true
+    }
+  },
+  "aggregates": {
+    "wad1_arms": {
+      "LiveMind_S3Core": {
+        "viability": 0.886111,
+        "comm_acc_post_t0": 0.970658,
+        "noncomm_acc_post_t0": 0.779394,
+        "mean_winner_mass": 0.874599
+      },
+      "OrderReversed_S3Core": {
+        "viability": 0.281944,
+        "comm_acc_post_t0": 0.526617,
+        "noncomm_acc_post_t0": 0.006723,
+        "mean_winner_mass": 0.487863
+      },
+      "AbelianNonId_Core": {
+        "viability": 0.377778,
+        "comm_acc_post_t0": 0.525,
+        "noncomm_acc_post_t0": 0.209714,
+        "mean_winner_mass": 0.835325
+      },
+      "ObservationReplay_ClosedLoop": {
+        "viability": 0.158333
+      },
+      "OpenLoop_DevBestScript": {
+        "viability": 0.1875
+      },
+      "ActionPermuted_Null": {
+        "viability": 0.229167,
+        "mean_obs_divergence": 0.548068
+      }
+    },
+    "wad2_arms": {
+      "LiveMind_OscAgency1": {
+        "utility": 0.779167,
+        "accuracy": 0.970833,
+        "wait_rate": 0.604167
+      },
+      "AlwaysSpeak": {
+        "utility": 0.274167,
+        "accuracy": 0.720833,
+        "wait_rate": 0.0
+      },
+      "AlwaysWait": {
+        "utility": 0.705833,
+        "accuracy": 0.979167,
+        "wait_rate": 1.0
+      },
+      "RandomMatched_Gate": {
+        "utility": 0.53,
+        "accuracy": 0.875,
+        "wait_rate": 0.604167
+      },
+      "ShuffledEvidence_OscGate": {
+        "utility": 0.540833,
+        "accuracy": 0.879167,
+        "wait_rate": 0.604167
+      },
+      "FixedNorm_Gate": {
+        "utility": 0.705833,
+        "accuracy": 0.979167,
+        "wait_rate": 1.0
+      }
+    },
+    "wad3_arms": {
+      "LiveMind_OscAgency2": {
+        "viability": 1.0,
+        "domain0_acc": 1.0,
+        "domain1_acc": 1.0,
+        "domain2_acc": 1.0,
+        "energy_used": 22.45,
+        "archive_slots": 18.4,
+        "n_learn": 18.4,
+        "n_replay": 9.0,
+        "n_skip": 32.6,
+        "max_lohe_norm_err": 0.0,
+        "mean_probe_winner_mass": 0.999948
+      },
+      "AlwaysLearn_Budgeted": {
+        "viability": 0.386111,
+        "domain0_acc": 0.8,
+        "domain1_acc": 0.354167,
+        "domain2_acc": 0.004167,
+        "energy_used": 24.0,
+        "archive_slots": 20.0,
+        "n_learn": 24.0,
+        "n_replay": 0.0,
+        "n_skip": 36.0,
+        "max_lohe_norm_err": 0.0,
+        "mean_probe_winner_mass": 0.48131
+      },
+      "FixedPeriodicReplay_Budgeted": {
+        "viability": 0.579167,
+        "domain0_acc": 0.791667,
+        "domain1_acc": 0.608333,
+        "domain2_acc": 0.3375,
+        "energy_used": 23.6,
+        "archive_slots": 20.0,
+        "n_learn": 20.0,
+        "n_replay": 8.0,
+        "n_skip": 32.0,
+        "max_lohe_norm_err": 0.0,
+        "mean_probe_winner_mass": 0.702462
+      },
+      "AlwaysSkip_Budgeted": {
+        "viability": 0.055556,
+        "domain0_acc": 0.166667,
+        "domain1_acc": 0.0,
+        "domain2_acc": 0.0,
+        "energy_used": 0.0,
+        "archive_slots": 0.0,
+        "n_learn": 0.0,
+        "n_replay": 0.0,
+        "n_skip": 60.0,
+        "max_lohe_norm_err": 0.0,
+        "mean_probe_winner_mass": 0.055556
+      },
+      "RandomMatched_3Way": {
+        "viability": 0.493056,
+        "domain0_acc": 0.641666,
+        "domain1_acc": 0.466667,
+        "domain2_acc": 0.370833,
+        "energy_used": 22.18,
+        "archive_slots": 18.4,
+        "n_learn": 18.4,
+        "n_replay": 8.4,
+        "n_skip": 33.2,
+        "max_lohe_norm_err": 0.0,
+        "mean_probe_winner_mass": 0.630808
+      },
+      "NoReplay_LearnOrSkip_Ablation": {
+        "viability": 0.765278,
+        "domain0_acc": 0.341667,
+        "domain1_acc": 0.954167,
+        "domain2_acc": 1.0,
+        "energy_used": 18.4,
+        "archive_slots": 18.4,
+        "n_learn": 18.4,
+        "n_replay": 0.0,
+        "n_skip": 41.6,
+        "max_lohe_norm_err": 0.0,
+        "mean_probe_winner_mass": 0.64407
+      }
+    },
+    "wad4_arms": {
+      "LiveMind_Attached": {
+        "viability": 0.866667
+      },
+      "LiveMind_Detached": {
+        "viability": 0.866667
+      },
+      "LeakyCore_LangCoupled_Attached": {
+        "viability": 0.844444
+      },
+      "LeakyCore_LangCoupled_Detached": {
+        "viability": 0.468056
+      },
+      "OpenLoop_Detached": {
+        "viability": 0.152778
+      },
+      "ObsReplay_Detached": {
+        "viability": 0.179167
+      }
+    },
+    "max_obs_norm_err": 2.220446049250313e-16,
+    "max_lohe_norm_err": 1.0596183930289271e-09,
+    "wad3_max_energy_used_any_arm": 24.0,
+    "wad3_max_archive_slots_any_arm": 20,
+    "wad4_max_abs_core_diff": 0.0,
+    "wad4_max_abs_action_diff": 0.0,
+    "wad4_max_abs_viab_diff": 0.0,
+    "wad4_min_distinct_utterances": 57,
+    "wad4_mean_distinct_utterances": 63.2,
+    "wad4_all_grammar_ok": true,
+    "wad4_all_poe_strict_veto": true,
+    "wad4_max_ungrounded_prob": 0.0,
+    "wad4_sample_utterances_seed0": [
+      "what does ccw-twist cancel face-two under slip-ab ?",
+      "ccw-twist resolves slip-ab from pair-ac toward origin .",
+      "outer-flip cancels slip-ac from origin toward origin .",
+      "outer-flip resolves slip-ac from origin toward origin .",
+      "cw-twist clears spin-rev from origin toward origin .",
+      "right-swap balances slip-bc from origin toward origin .",
+      "which does right-swap resolve face-one under spin-fwd ?",
+      "cw-twist cancels slip-ac from pair-ab toward origin .",
+      "cw-twist resolves spin-rev from origin toward origin .",
+      "cw-twist balances spin-rev from origin toward origin .",
+      "right-swap resolves slip-bc from origin toward origin .",
+      "outer-flip clears slip-ac from origin toward origin ."
+    ],
+    "oscillator_winner_mass": {
+      "wad1_s3_6osc": 0.874599,
+      "wad2_percept_8osc": 0.828035,
+      "wad2_gate_2osc": 0.977856,
+      "wad3_mode_3osc": 0.854226
+    }
+  },
+  "empirical_gates": {
+    "wad1_causal_world_intervention_and_nondegenerate_abelian": {
+      "category": "world_causality_and_baseline",
+      "rule": "perm_obs_div>0.25 & abelian_viab>=0.30 & live_viab>=0.75",
+      "observed": "div=0.548,ab=0.378,live=0.886",
+      "passed": true
+    },
+    "wad2_nondegenerate_working_baselines_and_interior_wait": {
+      "category": "agency1_baseline_sanity",
+      "rule": "always_speak_acc>=0.65 & always_wait_acc>=0.85 & wait_rate in [0.15, 0.75]",
+      "observed": "spk=0.721,wt=0.979,wr=0.604",
+      "passed": true
+    },
+    "wad3_threeway_all_modes_active_and_nondegenerate_periodic": {
+      "category": "agency2_threeway_activity",
+      "rule": "n_learn>=12 & n_replay>=3 & n_skip>=12 & periodic>=0.35 & live>=0.80",
+      "observed": "L=18.4,R=9.0,S=32.6,per=0.579,live=1.000",
+      "passed": true
+    },
+    "wad4_live_lang_expressive_utterance_diversity": {
+      "category": "lang_non_triviality",
+      "rule": "min_seed_distinct_utterances >= 16",
+      "observed": "min=57,mean=63.2",
+      "passed": true
+    },
+    "wad4_leaky_core_works_attached_and_collapses_detached": {
+      "category": "negative_control_validity",
+      "rule": "leaky_attached>=0.70 & 0.30<=leaky_detached<=0.60",
+      "observed": "att=0.844,det=0.468",
+      "passed": true
+    },
+    "wad_lohe_oscillator_physical_concentration": {
+      "category": "oscillator_convergence",
+      "rule": "mean winner_mass >= 0.80 across WAD-1/2/3",
+      "observed": "min_mass=0.8280 (w1=0.875,w2p=0.828,w2g=0.978,w3=0.854)",
+      "passed": true
+    }
+  },
+  "unit_checks": {
+    "zero_bare_asserts_all_executed_files": {
+      "category": "hygiene",
+      "rule": "== 0",
+      "observed": 0,
+      "passed": true
+    },
+    "zero_forbidden_linalg_sort_argmax_in_d448_body": {
+      "category": "body_purity",
+      "rule": "ast==0 & txt_argmax==0",
+      "observed": "ast=0,txt_argmax=0",
+      "passed": true
+    },
+    "pure_physics_ast_clean_all_executed_files": {
+      "category": "hygiene",
+      "rule": "== True",
+      "observed": true,
+      "passed": true
+    },
+    "live_sys_setprofile_zero_banned_on_full_seed": {
+      "category": "runtime_purity",
+      "rule": "full_seed & 0 banned/pickle",
+      "observed": "full=True,mod=0,pk=0,b=0",
+      "passed": true
+    },
+    "seed_disjointness_clean": {
+      "category": "custody",
+      "rule": "dev vs fresh vs d400..d447 == 0",
+      "observed": true,
+      "passed": true
+    },
+    "py_vs_pyo_bit_exact": {
+      "category": "determinism",
+      "rule": "python3 == python3 -O == pooled",
+      "observed": true,
+      "passed": true
+    },
+    "dp_wilcoxon_unit_check_verified": {
+      "category": "numerical_identity",
+      "rule": "== True",
+      "observed": true,
+      "passed": true
+    },
+    "strict_equal_unit_norm_all_observations": {
+      "category": "norm_invariant",
+      "rule": "max | ||x|| - 1 | < 1e-12",
+      "observed": "2.22e-16",
+      "passed": true
+    },
+    "rk4_lohe_sphere_conservation_and_analytic_parity": {
+      "category": "analytic_identity",
+      "rule": "err<1e-8 & norm<1e-8 & dissip",
+      "observed": "e2=2.15e-11,e3=3.33e-11,run_norm=1.06e-09",
+      "passed": true
+    },
+    "s3_nonabelian_vs_abelian_so12_group_axioms": {
+      "category": "algebraic_identity",
+      "rule": "noncomm>2 & orth/det/comm<1e-12 & nonid>2",
+      "observed": "nc=4.90,orth=0.0e+00,det=0.0e+00,ab_c=0.0e+00,nonid=4.90",
+      "passed": true
+    },
+    "wad3_hard_energy_and_archive_budget_invariant": {
+      "category": "budget_invariant",
+      "rule": "E<=E_max & slots<=M_max",
+      "observed": "E=24.00/24.00,slots=20/20",
+      "passed": true
+    },
+    "wad4_attached_vs_detached_exact_zero_invariance": {
+      "category": "architectural_invariant",
+      "rule": "core==0 & act==0 & viab==0 & CoreSys sig",
+      "observed": "core=0.0e+00,act=0.0e+00,viab=0.0e+00,sig=True",
+      "passed": true
+    },
+    "wad4_lang_poe_grounding_and_4phase_grammar_check": {
+      "category": "grounding_invariant",
+      "rule": "ungrounded==0.0 & 100% 4-phase & Z<1",
+      "observed": "ungr=0.0e+00,gram=True,poeZ<1=True",
+      "passed": true
+    },
+    "selection_sha256_recomputed_and_lock_custody": {
+      "category": "custody",
+      "rule": "sha256 match & lock verified",
+      "observed": "948afce697b1",
+      "passed": true
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 44801,
+      "WAD_1_NonAbelianS3World": {
+        "arms": {
+          "LiveMind_S3Core": {
+            "viability": 0.881944,
+            "comm_acc_post_t0": 0.963303,
+            "noncomm_acc_post_t0": 0.818182,
+            "mean_winner_mass": 0.889093
+          },
+          "OrderReversed_S3Core": {
+            "viability": 0.326389,
+            "comm_acc_post_t0": 0.526316,
+            "noncomm_acc_post_t0": 0.0,
+            "mean_winner_mass": 0.487418
+          },
+          "AbelianNonId_Core": {
+            "viability": 0.291667,
+            "comm_acc_post_t0": 0.439394,
+            "noncomm_acc_post_t0": 0.166667,
+            "mean_winner_mass": 0.848121
+          },
+          "ObservationReplay_ClosedLoop": {
+            "viability": 0.173611
+          },
+          "OpenLoop_DevBestScript": {
+            "viability": 0.1875
+          },
+          "ActionPermuted_Null": {
+            "viability": 0.277778,
+            "mean_obs_divergence": 0.479547
+          }
+        },
+        "primary_diff": 0.5555555555555556,
+        "s1_order_interaction_did": 0.38119485536192443,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 3.3570302093721693e-10,
+        "mean_winner_mass": 0.8890930107797294
+      },
+      "WAD_2_OscAgency1SpeakWait": {
+        "arms": {
+          "LiveMind_OscAgency1": {
+            "utility": 0.746667,
+            "accuracy": 0.958333,
+            "wait_rate": 0.604167
+          },
+          "AlwaysSpeak": {
+            "utility": 0.241667,
+            "accuracy": 0.708333,
+            "wait_rate": 0.0
+          },
+          "AlwaysWait": {
+            "utility": 0.705833,
+            "accuracy": 0.979167,
+            "wait_rate": 1.0
+          },
+          "RandomMatched_Gate": {
+            "utility": 0.421667,
+            "accuracy": 0.833333,
+            "wait_rate": 0.604167
+          },
+          "ShuffledEvidence_OscGate": {
+            "utility": 0.475833,
+            "accuracy": 0.854167,
+            "wait_rate": 0.604167
+          },
+          "FixedNorm_Gate": {
+            "utility": 0.705833,
+            "accuracy": 0.979167,
+            "wait_rate": 1.0
+          }
+        },
+        "primary_diff": 0.0408333333333335,
+        "s2_low_minus_high_clarity_wait_rate": 0.4260869565217391,
+        "fixed_norm_std": 7.343435057440258e-17,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 1.0596183930289271e-09,
+        "mean_percept_winner_mass": 0.8120762462216309,
+        "mean_gate_winner_mass": 0.9824402032509557
+      },
+      "WAD_3_OscAgency2ThreeWay": {
+        "arms": {
+          "LiveMind_OscAgency2": {
+            "viability": 1.0,
+            "domain0_acc": 1.0,
+            "domain1_acc": 1.0,
+            "domain2_acc": 1.0,
+            "energy_used": 22.05,
+            "archive_slots": 18,
+            "n_learn": 18,
+            "n_replay": 9,
+            "n_skip": 33,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.999938
+          },
+          "AlwaysLearn_Budgeted": {
+            "viability": 0.395833,
+            "domain0_acc": 0.625,
+            "domain1_acc": 0.5625,
+            "domain2_acc": 0.0,
+            "energy_used": 24.0,
+            "archive_slots": 20,
+            "n_learn": 24,
+            "n_replay": 0,
+            "n_skip": 36,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.509518
+          },
+          "FixedPeriodicReplay_Budgeted": {
+            "viability": 0.555556,
+            "domain0_acc": 0.833333,
+            "domain1_acc": 0.5,
+            "domain2_acc": 0.333333,
+            "energy_used": 23.6,
+            "archive_slots": 20,
+            "n_learn": 20,
+            "n_replay": 8,
+            "n_skip": 32,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.706581
+          },
+          "AlwaysSkip_Budgeted": {
+            "viability": 0.055556,
+            "domain0_acc": 0.166667,
+            "domain1_acc": 0.0,
+            "domain2_acc": 0.0,
+            "energy_used": 0.0,
+            "archive_slots": 0,
+            "n_learn": 0,
+            "n_replay": 0,
+            "n_skip": 60,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.055556
+          },
+          "RandomMatched_3Way": {
+            "viability": 0.5,
+            "domain0_acc": 0.833333,
+            "domain1_acc": 0.5,
+            "domain2_acc": 0.166667,
+            "energy_used": 22.05,
+            "archive_slots": 18,
+            "n_learn": 18,
+            "n_replay": 9,
+            "n_skip": 33,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.646844
+          },
+          "NoReplay_LearnOrSkip_Ablation": {
+            "viability": 0.833333,
+            "domain0_acc": 0.5,
+            "domain1_acc": 1.0,
+            "domain2_acc": 1.0,
+            "energy_used": 18.0,
+            "archive_slots": 18,
+            "n_learn": 18,
+            "n_replay": 0,
+            "n_skip": 42,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.636735
+          }
+        },
+        "primary_diff": 0.4444444444444444,
+        "s3_domain0_replay_rescue": 0.5,
+        "max_energy_used_any_arm": 24.0,
+        "max_archive_slots_any_arm": 20,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 3.7492942084327296e-10,
+        "mean_osc3_winner_mass": 0.8462962355739879
+      },
+      "WAD_4_LangDetachmentAndLeakyControl": {
+        "arms": {
+          "LiveMind_Attached": {
+            "viability": 0.840278
+          },
+          "LiveMind_Detached": {
+            "viability": 0.840278
+          },
+          "LeakyCore_LangCoupled_Attached": {
+            "viability": 0.840278
+          },
+          "LeakyCore_LangCoupled_Detached": {
+            "viability": 0.451389
+          },
+          "OpenLoop_Detached": {
+            "viability": 0.159722
+          },
+          "ObsReplay_Detached": {
+            "viability": 0.145833
+          }
+        },
+        "primary_diff": 0.3888888888888889,
+        "s4_leaky_detachment_drop": 0.3888888888888889,
+        "invariance": {
+          "max_abs_core_diff": 0.0,
+          "max_abs_action_diff": 0.0,
+          "max_abs_viab_diff": 0.0
+        },
+        "lang_diagnostics": {
+          "n_utterances_total": 144,
+          "n_distinct_utterances": 67,
+          "n_interrogative": 41,
+          "n_declarative": 103,
+          "all_grammar_ok": true,
+          "all_poe_strict_veto": true,
+          "max_ungrounded_prob": 0.0,
+          "sample_utterances": [
+            "what does ccw-twist cancel face-two under slip-ab ?",
+            "ccw-twist resolves slip-ab from pair-ac toward origin .",
+            "outer-flip cancels slip-ac from origin toward origin .",
+            "outer-flip resolves slip-ac from origin toward origin .",
+            "cw-twist clears spin-rev from origin toward origin .",
+            "right-swap balances slip-bc from origin toward origin .",
+            "which does right-swap resolve face-one under spin-fwd ?",
+            "cw-twist cancels slip-ac from pair-ab toward origin .",
+            "cw-twist resolves spin-rev from origin toward origin .",
+            "cw-twist balances spin-rev from origin toward origin .",
+            "right-swap resolves slip-bc from origin toward origin .",
+            "outer-flip clears slip-ac from origin toward origin ."
+          ]
+        },
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 3.166147344302317e-10
+      },
+      "contrasts": {
+        "WAD_1_LiveMindS3_vs_MaxComparator_Viab": 0.5555555555555556,
+        "WAD_2_OscAgency1_vs_MaxComparator_Util": 0.0408333333333335,
+        "WAD_3_OscAgency2_vs_MaxComparator_Viab": 0.4444444444444444,
+        "WAD_4_LiveMindDetached_vs_MaxDetachedComparator_Viab": 0.3888888888888889
+      },
+      "secondary_contrasts": {
+        "S1_WAD1_NonAbelian_OrderInteraction_DiD": 0.38119485536192443,
+        "S2_WAD2_OscAgency1_LowVsHighClarity_WaitSelectivity": 0.4260869565217391,
+        "S3_WAD3_ThreeWay_vs_NoReplayLearnSkip_Domain0Acc": 0.5,
+        "S4_WAD4_LeakyCore_DetachmentCollapse_Magnitude": 0.3888888888888889
+      },
+      "max_obs_norm_err": 2.220446049250313e-16,
+      "max_lohe_norm_err": 1.0596183930289271e-09
+    },
+    {
+      "seed": 44802,
+      "WAD_1_NonAbelianS3World": {
+        "arms": {
+          "LiveMind_S3Core": {
+            "viability": 0.861111,
+            "comm_acc_post_t0": 0.963303,
+            "noncomm_acc_post_t0": 0.727273,
+            "mean_winner_mass": 0.864198
+          },
+          "OrderReversed_S3Core": {
+            "viability": 0.277778,
+            "comm_acc_post_t0": 0.52459,
+            "noncomm_acc_post_t0": 0.016949,
+            "mean_winner_mass": 0.487959
+          },
+          "AbelianNonId_Core": {
+            "viability": 0.388889,
+            "comm_acc_post_t0": 0.573333,
+            "noncomm_acc_post_t0": 0.222222,
+            "mean_winner_mass": 0.824163
+          },
+          "ObservationReplay_ClosedLoop": {
+            "viability": 0.138889
+          },
+          "OpenLoop_DevBestScript": {
+            "viability": 0.201389
+          },
+          "ActionPermuted_Null": {
+            "viability": 0.166667,
+            "mean_obs_divergence": 0.61021
+          }
+        },
+        "primary_diff": 0.47222222222222227,
+        "s1_order_interaction_did": 0.27161098637120273,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 3.8333869412099375e-10,
+        "mean_winner_mass": 0.8641984872176207
+      },
+      "WAD_2_OscAgency1SpeakWait": {
+        "arms": {
+          "LiveMind_OscAgency1": {
+            "utility": 0.815,
+            "accuracy": 1.0,
+            "wait_rate": 0.770833
+          },
+          "AlwaysSpeak": {
+            "utility": 0.241667,
+            "accuracy": 0.708333,
+            "wait_rate": 0.0
+          },
+          "AlwaysWait": {
+            "utility": 0.76,
+            "accuracy": 1.0,
+            "wait_rate": 1.0
+          },
+          "RandomMatched_Gate": {
+            "utility": 0.6525,
+            "accuracy": 0.9375,
+            "wait_rate": 0.770833
+          },
+          "ShuffledEvidence_OscGate": {
+            "utility": 0.6525,
+            "accuracy": 0.9375,
+            "wait_rate": 0.770833
+          },
+          "FixedNorm_Gate": {
+            "utility": 0.76,
+            "accuracy": 1.0,
+            "wait_rate": 1.0
+          }
+        },
+        "primary_diff": 0.05500000000000005,
+        "s2_low_minus_high_clarity_wait_rate": 0.4918330308529946,
+        "fixed_norm_std": 7.516245408138222e-17,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 1.0274994188819164e-09,
+        "mean_percept_winner_mass": 0.807140765987898,
+        "mean_gate_winner_mass": 0.9889967606377242
+      },
+      "WAD_3_OscAgency2ThreeWay": {
+        "arms": {
+          "LiveMind_OscAgency2": {
+            "viability": 1.0,
+            "domain0_acc": 1.0,
+            "domain1_acc": 1.0,
+            "domain2_acc": 1.0,
+            "energy_used": 23.05,
+            "archive_slots": 19,
+            "n_learn": 19,
+            "n_replay": 9,
+            "n_skip": 32,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.999965
+          },
+          "AlwaysLearn_Budgeted": {
+            "viability": 0.361111,
+            "domain0_acc": 0.916667,
+            "domain1_acc": 0.166667,
+            "domain2_acc": 0.0,
+            "energy_used": 24.0,
+            "archive_slots": 20,
+            "n_learn": 24,
+            "n_replay": 0,
+            "n_skip": 36,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.449871
+          },
+          "FixedPeriodicReplay_Budgeted": {
+            "viability": 0.611111,
+            "domain0_acc": 0.833333,
+            "domain1_acc": 0.666667,
+            "domain2_acc": 0.333333,
+            "energy_used": 23.6,
+            "archive_slots": 20,
+            "n_learn": 20,
+            "n_replay": 8,
+            "n_skip": 32,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.727717
+          },
+          "AlwaysSkip_Budgeted": {
+            "viability": 0.055556,
+            "domain0_acc": 0.166667,
+            "domain1_acc": 0.0,
+            "domain2_acc": 0.0,
+            "energy_used": 0.0,
+            "archive_slots": 0,
+            "n_learn": 0,
+            "n_replay": 0,
+            "n_skip": 60,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.055556
+          },
+          "RandomMatched_3Way": {
+            "viability": 0.4375,
+            "domain0_acc": 0.645833,
+            "domain1_acc": 0.333333,
+            "domain2_acc": 0.333333,
+            "energy_used": 23.05,
+            "archive_slots": 19,
+            "n_learn": 19,
+            "n_replay": 9,
+            "n_skip": 32,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.617815
+          },
+          "NoReplay_LearnOrSkip_Ablation": {
+            "viability": 0.756944,
+            "domain0_acc": 0.375,
+            "domain1_acc": 0.895833,
+            "domain2_acc": 1.0,
+            "energy_used": 19.0,
+            "archive_slots": 19,
+            "n_learn": 19,
+            "n_replay": 0,
+            "n_skip": 41,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.602205
+          }
+        },
+        "primary_diff": 0.38888888888888884,
+        "s3_domain0_replay_rescue": 0.625,
+        "max_energy_used_any_arm": 24.0,
+        "max_archive_slots_any_arm": 20,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 3.383311408811096e-10,
+        "mean_osc3_winner_mass": 0.8910109340520479
+      },
+      "WAD_4_LangDetachmentAndLeakyControl": {
+        "arms": {
+          "LiveMind_Attached": {
+            "viability": 0.881944
+          },
+          "LiveMind_Detached": {
+            "viability": 0.881944
+          },
+          "LeakyCore_LangCoupled_Attached": {
+            "viability": 0.861111
+          },
+          "LeakyCore_LangCoupled_Detached": {
+            "viability": 0.458333
+          },
+          "OpenLoop_Detached": {
+            "viability": 0.159722
+          },
+          "ObsReplay_Detached": {
+            "viability": 0.201389
+          }
+        },
+        "primary_diff": 0.4236111111111111,
+        "s4_leaky_detachment_drop": 0.40277777777777785,
+        "invariance": {
+          "max_abs_core_diff": 0.0,
+          "max_abs_action_diff": 0.0,
+          "max_abs_viab_diff": 0.0
+        },
+        "lang_diagnostics": {
+          "n_utterances_total": 144,
+          "n_distinct_utterances": 62,
+          "n_interrogative": 37,
+          "n_declarative": 107,
+          "all_grammar_ok": true,
+          "all_poe_strict_veto": true,
+          "max_ungrounded_prob": 0.0,
+          "sample_utterances": [
+            "what can left-swap cancel face-two under slip-ac ?",
+            "right-swap balances spin-fwd from pair-ab toward origin .",
+            "left-swap balances slip-ab from origin toward origin .",
+            "cw-twist balances spin-rev from origin toward origin .",
+            "ccw-twist cancels spin-fwd from origin toward origin .",
+            "ccw-twist resolves spin-fwd from origin toward origin .",
+            "what will outer-flip balance face-zero under spin-fwd ?",
+            "hold cancels calm-drift from origin toward origin .",
+            "cw-twist resolves spin-rev from origin toward origin .",
+            "right-swap cancels slip-bc from origin toward origin .",
+            "left-swap cancels slip-ab from origin toward origin .",
+            "left-swap resolves slip-ab from origin toward origin ."
+          ]
+        },
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 3.02814662234141e-10
+      },
+      "contrasts": {
+        "WAD_1_LiveMindS3_vs_MaxComparator_Viab": 0.47222222222222227,
+        "WAD_2_OscAgency1_vs_MaxComparator_Util": 0.05500000000000005,
+        "WAD_3_OscAgency2_vs_MaxComparator_Viab": 0.38888888888888884,
+        "WAD_4_LiveMindDetached_vs_MaxDetachedComparator_Viab": 0.4236111111111111
+      },
+      "secondary_contrasts": {
+        "S1_WAD1_NonAbelian_OrderInteraction_DiD": 0.27161098637120273,
+        "S2_WAD2_OscAgency1_LowVsHighClarity_WaitSelectivity": 0.4918330308529946,
+        "S3_WAD3_ThreeWay_vs_NoReplayLearnSkip_Domain0Acc": 0.625,
+        "S4_WAD4_LeakyCore_DetachmentCollapse_Magnitude": 0.40277777777777785
+      },
+      "max_obs_norm_err": 2.220446049250313e-16,
+      "max_lohe_norm_err": 1.0274994188819164e-09
+    },
+    {
+      "seed": 44803,
+      "WAD_1_NonAbelianS3World": {
+        "arms": {
+          "LiveMind_S3Core": {
+            "viability": 0.916667,
+            "comm_acc_post_t0": 0.990826,
+            "noncomm_acc_post_t0": 0.818182,
+            "mean_winner_mass": 0.888941
+          },
+          "OrderReversed_S3Core": {
+            "viability": 0.25,
+            "comm_acc_post_t0": 0.483333,
+            "noncomm_acc_post_t0": 0.016667,
+            "mean_winner_mass": 0.484943
+          },
+          "AbelianNonId_Core": {
+            "viability": 0.430556,
+            "comm_acc_post_t0": 0.538462,
+            "noncomm_acc_post_t0": 0.261905,
+            "mean_winner_mass": 0.855118
+          },
+          "ObservationReplay_ClosedLoop": {
+            "viability": 0.166667
+          },
+          "OpenLoop_DevBestScript": {
+            "viability": 0.152778
+          },
+          "ActionPermuted_Null": {
+            "viability": 0.236111,
+            "mean_obs_divergence": 0.555878
+          }
+        },
+        "primary_diff": 0.48611111111111105,
+        "s1_order_interaction_did": 0.29402279677509036,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 4.467377578976084e-10,
+        "mean_winner_mass": 0.8889408886716124
+      },
+      "WAD_2_OscAgency1SpeakWait": {
+        "arms": {
+          "LiveMind_OscAgency1": {
+            "utility": 0.815833,
+            "accuracy": 0.979167,
+            "wait_rate": 0.541667
+          },
+          "AlwaysSpeak": {
+            "utility": 0.35,
+            "accuracy": 0.75,
+            "wait_rate": 0.0
+          },
+          "AlwaysWait": {
+            "utility": 0.76,
+            "accuracy": 1.0,
+            "wait_rate": 1.0
+          },
+          "RandomMatched_Gate": {
+            "utility": 0.545,
+            "accuracy": 0.875,
+            "wait_rate": 0.541667
+          },
+          "ShuffledEvidence_OscGate": {
+            "utility": 0.599167,
+            "accuracy": 0.895833,
+            "wait_rate": 0.541667
+          },
+          "FixedNorm_Gate": {
+            "utility": 0.76,
+            "accuracy": 1.0,
+            "wait_rate": 1.0
+          }
+        },
+        "primary_diff": 0.0558333333333334,
+        "s2_low_minus_high_clarity_wait_rate": 0.6295652173913043,
+        "fixed_norm_std": 6.985000018454543e-17,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 1.003734650950605e-09,
+        "mean_percept_winner_mass": 0.8666344724988523,
+        "mean_gate_winner_mass": 0.9799798311594071
+      },
+      "WAD_3_OscAgency2ThreeWay": {
+        "arms": {
+          "LiveMind_OscAgency2": {
+            "viability": 1.0,
+            "domain0_acc": 1.0,
+            "domain1_acc": 1.0,
+            "domain2_acc": 1.0,
+            "energy_used": 23.05,
+            "archive_slots": 19,
+            "n_learn": 19,
+            "n_replay": 9,
+            "n_skip": 32,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.999959
+          },
+          "AlwaysLearn_Budgeted": {
+            "viability": 0.354167,
+            "domain0_acc": 0.854167,
+            "domain1_acc": 0.208333,
+            "domain2_acc": 0.0,
+            "energy_used": 24.0,
+            "archive_slots": 20,
+            "n_learn": 24,
+            "n_replay": 0,
+            "n_skip": 36,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.474162
+          },
+          "FixedPeriodicReplay_Budgeted": {
+            "viability": 0.659722,
+            "domain0_acc": 0.770833,
+            "domain1_acc": 0.708333,
+            "domain2_acc": 0.5,
+            "energy_used": 23.6,
+            "archive_slots": 20,
+            "n_learn": 20,
+            "n_replay": 8,
+            "n_skip": 32,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.711803
+          },
+          "AlwaysSkip_Budgeted": {
+            "viability": 0.055556,
+            "domain0_acc": 0.166667,
+            "domain1_acc": 0.0,
+            "domain2_acc": 0.0,
+            "energy_used": 0.0,
+            "archive_slots": 0,
+            "n_learn": 0,
+            "n_replay": 0,
+            "n_skip": 60,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.055556
+          },
+          "RandomMatched_3Way": {
+            "viability": 0.569444,
+            "domain0_acc": 0.375,
+            "domain1_acc": 0.5,
+            "domain2_acc": 0.833333,
+            "energy_used": 23.05,
+            "archive_slots": 19,
+            "n_learn": 19,
+            "n_replay": 9,
+            "n_skip": 32,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.59115
+          },
+          "NoReplay_LearnOrSkip_Ablation": {
+            "viability": 0.736111,
+            "domain0_acc": 0.270833,
+            "domain1_acc": 0.9375,
+            "domain2_acc": 1.0,
+            "energy_used": 19.0,
+            "archive_slots": 19,
+            "n_learn": 19,
+            "n_replay": 0,
+            "n_skip": 41,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.658375
+          }
+        },
+        "primary_diff": 0.3402777777777778,
+        "s3_domain0_replay_rescue": 0.7291666666666667,
+        "max_energy_used_any_arm": 24.0,
+        "max_archive_slots_any_arm": 20,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 3.6044345286256885e-10,
+        "mean_osc3_winner_mass": 0.8384227763486521
+      },
+      "WAD_4_LangDetachmentAndLeakyControl": {
+        "arms": {
+          "LiveMind_Attached": {
+            "viability": 0.854167
+          },
+          "LiveMind_Detached": {
+            "viability": 0.854167
+          },
+          "LeakyCore_LangCoupled_Attached": {
+            "viability": 0.826389
+          },
+          "LeakyCore_LangCoupled_Detached": {
+            "viability": 0.5
+          },
+          "OpenLoop_Detached": {
+            "viability": 0.111111
+          },
+          "ObsReplay_Detached": {
+            "viability": 0.201389
+          }
+        },
+        "primary_diff": 0.35416666666666663,
+        "s4_leaky_detachment_drop": 0.32638888888888884,
+        "invariance": {
+          "max_abs_core_diff": 0.0,
+          "max_abs_action_diff": 0.0,
+          "max_abs_viab_diff": 0.0
+        },
+        "lang_diagnostics": {
+          "n_utterances_total": 144,
+          "n_distinct_utterances": 69,
+          "n_interrogative": 42,
+          "n_declarative": 102,
+          "all_grammar_ok": true,
+          "all_poe_strict_veto": true,
+          "max_ungrounded_prob": 0.0,
+          "sample_utterances": [
+            "what will outer-flip balance face-two under slip-bc ?",
+            "which can outer-flip clear face-zero under slip-ac ?",
+            "hold resolves calm-drift from origin toward origin .",
+            "left-swap clears slip-ab from origin toward origin .",
+            "hold clears calm-drift from origin toward origin .",
+            "ccw-twist resolves spin-fwd from origin toward origin .",
+            "what will outer-flip balance face-zero under spin-fwd ?",
+            "right-swap balances spin-fwd from pair-ab toward origin .",
+            "outer-flip cancels slip-ac from origin toward origin .",
+            "outer-flip resolves slip-ac from origin toward origin .",
+            "hold clears calm-drift from origin toward origin .",
+            "left-swap resolves slip-ab from origin toward origin ."
+          ]
+        },
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 2.914932739628284e-10
+      },
+      "contrasts": {
+        "WAD_1_LiveMindS3_vs_MaxComparator_Viab": 0.48611111111111105,
+        "WAD_2_OscAgency1_vs_MaxComparator_Util": 0.0558333333333334,
+        "WAD_3_OscAgency2_vs_MaxComparator_Viab": 0.3402777777777778,
+        "WAD_4_LiveMindDetached_vs_MaxDetachedComparator_Viab": 0.35416666666666663
+      },
+      "secondary_contrasts": {
+        "S1_WAD1_NonAbelian_OrderInteraction_DiD": 0.29402279677509036,
+        "S2_WAD2_OscAgency1_LowVsHighClarity_WaitSelectivity": 0.6295652173913043,
+        "S3_WAD3_ThreeWay_vs_NoReplayLearnSkip_Domain0Acc": 0.7291666666666667,
+        "S4_WAD4_LeakyCore_DetachmentCollapse_Magnitude": 0.32638888888888884
+      },
+      "max_obs_norm_err": 2.220446049250313e-16,
+      "max_lohe_norm_err": 1.003734650950605e-09
+    },
+    {
+      "seed": 44804,
+      "WAD_1_NonAbelianS3World": {
+        "arms": {
+          "LiveMind_S3Core": {
+            "viability": 0.881944,
+            "comm_acc_post_t0": 0.963636,
+            "noncomm_acc_post_t0": 0.7,
+            "mean_winner_mass": 0.861148
+          },
+          "OrderReversed_S3Core": {
+            "viability": 0.256944,
+            "comm_acc_post_t0": 0.507937,
+            "noncomm_acc_post_t0": 0.0,
+            "mean_winner_mass": 0.490582
+          },
+          "AbelianNonId_Core": {
+            "viability": 0.451389,
+            "comm_acc_post_t0": 0.559524,
+            "noncomm_acc_post_t0": 0.277778,
+            "mean_winner_mass": 0.832022
+          },
+          "ObservationReplay_ClosedLoop": {
+            "viability": 0.173611
+          },
+          "OpenLoop_DevBestScript": {
+            "viability": 0.222222
+          },
+          "ActionPermuted_Null": {
+            "viability": 0.222222,
+            "mean_obs_divergence": 0.553957
+          }
+        },
+        "primary_diff": 0.4305555555555555,
+        "s1_order_interaction_did": 0.24430014430014424,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 3.885924915181249e-10,
+        "mean_winner_mass": 0.8611484611480158
+      },
+      "WAD_2_OscAgency1SpeakWait": {
+        "arms": {
+          "LiveMind_OscAgency1": {
+            "utility": 0.751667,
+            "accuracy": 0.958333,
+            "wait_rate": 0.583333
+          },
+          "AlwaysSpeak": {
+            "utility": 0.295833,
+            "accuracy": 0.729167,
+            "wait_rate": 0.0
+          },
+          "AlwaysWait": {
+            "utility": 0.651667,
+            "accuracy": 0.958333,
+            "wait_rate": 1.0
+          },
+          "RandomMatched_Gate": {
+            "utility": 0.480833,
+            "accuracy": 0.854167,
+            "wait_rate": 0.583333
+          },
+          "ShuffledEvidence_OscGate": {
+            "utility": 0.535,
+            "accuracy": 0.875,
+            "wait_rate": 0.583333
+          },
+          "FixedNorm_Gate": {
+            "utility": 0.651667,
+            "accuracy": 0.958333,
+            "wait_rate": 1.0
+          }
+        },
+        "primary_diff": 0.09999999999999998,
+        "s2_low_minus_high_clarity_wait_rate": 0.4,
+        "fixed_norm_std": 6.206335383118183e-17,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 1.0497096525341476e-09,
+        "mean_percept_winner_mass": 0.832067001397704,
+        "mean_gate_winner_mass": 0.9729174330334073
+      },
+      "WAD_3_OscAgency2ThreeWay": {
+        "arms": {
+          "LiveMind_OscAgency2": {
+            "viability": 1.0,
+            "domain0_acc": 1.0,
+            "domain1_acc": 1.0,
+            "domain2_acc": 1.0,
+            "energy_used": 21.6,
+            "archive_slots": 18,
+            "n_learn": 18,
+            "n_replay": 8,
+            "n_skip": 34,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.999907
+          },
+          "AlwaysLearn_Budgeted": {
+            "viability": 0.409722,
+            "domain0_acc": 0.708333,
+            "domain1_acc": 0.5,
+            "domain2_acc": 0.020833,
+            "energy_used": 24.0,
+            "archive_slots": 20,
+            "n_learn": 24,
+            "n_replay": 0,
+            "n_skip": 36,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.485236
+          },
+          "FixedPeriodicReplay_Budgeted": {
+            "viability": 0.618056,
+            "domain0_acc": 0.666667,
+            "domain1_acc": 0.666667,
+            "domain2_acc": 0.520833,
+            "energy_used": 23.6,
+            "archive_slots": 20,
+            "n_learn": 20,
+            "n_replay": 8,
+            "n_skip": 32,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.750557
+          },
+          "AlwaysSkip_Budgeted": {
+            "viability": 0.055556,
+            "domain0_acc": 0.166667,
+            "domain1_acc": 0.0,
+            "domain2_acc": 0.0,
+            "energy_used": 0.0,
+            "archive_slots": 0,
+            "n_learn": 0,
+            "n_replay": 0,
+            "n_skip": 60,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.055556
+          },
+          "RandomMatched_3Way": {
+            "viability": 0.340278,
+            "domain0_acc": 0.520833,
+            "domain1_acc": 0.5,
+            "domain2_acc": 0.0,
+            "energy_used": 20.25,
+            "archive_slots": 18,
+            "n_learn": 18,
+            "n_replay": 5,
+            "n_skip": 37,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.567078
+          },
+          "NoReplay_LearnOrSkip_Ablation": {
+            "viability": 0.743056,
+            "domain0_acc": 0.291667,
+            "domain1_acc": 0.9375,
+            "domain2_acc": 1.0,
+            "energy_used": 18.0,
+            "archive_slots": 18,
+            "n_learn": 18,
+            "n_replay": 0,
+            "n_skip": 42,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.664468
+          }
+        },
+        "primary_diff": 0.3819444444444444,
+        "s3_domain0_replay_rescue": 0.7083333333333333,
+        "max_energy_used_any_arm": 24.0,
+        "max_archive_slots_any_arm": 20,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 3.7268255148603657e-10,
+        "mean_osc3_winner_mass": 0.8255366234816556
+      },
+      "WAD_4_LangDetachmentAndLeakyControl": {
+        "arms": {
+          "LiveMind_Attached": {
+            "viability": 0.875
+          },
+          "LiveMind_Detached": {
+            "viability": 0.875
+          },
+          "LeakyCore_LangCoupled_Attached": {
+            "viability": 0.819444
+          },
+          "LeakyCore_LangCoupled_Detached": {
+            "viability": 0.430556
+          },
+          "OpenLoop_Detached": {
+            "viability": 0.145833
+          },
+          "ObsReplay_Detached": {
+            "viability": 0.180556
+          }
+        },
+        "primary_diff": 0.4444444444444444,
+        "s4_leaky_detachment_drop": 0.38888888888888884,
+        "invariance": {
+          "max_abs_core_diff": 0.0,
+          "max_abs_action_diff": 0.0,
+          "max_abs_viab_diff": 0.0
+        },
+        "lang_diagnostics": {
+          "n_utterances_total": 144,
+          "n_distinct_utterances": 57,
+          "n_interrogative": 35,
+          "n_declarative": 109,
+          "all_grammar_ok": true,
+          "all_poe_strict_veto": true,
+          "max_ungrounded_prob": 0.0,
+          "sample_utterances": [
+            "which can left-swap cancel face-one under calm-drift ?",
+            "which can outer-flip clear face-zero under spin-fwd ?",
+            "right-swap clears slip-bc from origin toward origin .",
+            "hold balances calm-drift from origin toward origin .",
+            "hold clears calm-drift from origin toward origin .",
+            "hold cancels calm-drift from origin toward origin .",
+            "what can cw-twist clear face-zero under slip-ab ?",
+            "hold cancels calm-drift from origin toward origin .",
+            "cw-twist resolves spin-rev from origin toward origin .",
+            "hold balances calm-drift from origin toward origin .",
+            "hold clears calm-drift from origin toward origin .",
+            "cw-twist cancels spin-rev from origin toward origin ."
+          ]
+        },
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 3.179063678970806e-10
+      },
+      "contrasts": {
+        "WAD_1_LiveMindS3_vs_MaxComparator_Viab": 0.4305555555555555,
+        "WAD_2_OscAgency1_vs_MaxComparator_Util": 0.09999999999999998,
+        "WAD_3_OscAgency2_vs_MaxComparator_Viab": 0.3819444444444444,
+        "WAD_4_LiveMindDetached_vs_MaxDetachedComparator_Viab": 0.4444444444444444
+      },
+      "secondary_contrasts": {
+        "S1_WAD1_NonAbelian_OrderInteraction_DiD": 0.24430014430014424,
+        "S2_WAD2_OscAgency1_LowVsHighClarity_WaitSelectivity": 0.4,
+        "S3_WAD3_ThreeWay_vs_NoReplayLearnSkip_Domain0Acc": 0.7083333333333333,
+        "S4_WAD4_LeakyCore_DetachmentCollapse_Magnitude": 0.38888888888888884
+      },
+      "max_obs_norm_err": 2.220446049250313e-16,
+      "max_lohe_norm_err": 1.0497096525341476e-09
+    },
+    {
+      "seed": 44805,
+      "WAD_1_NonAbelianS3World": {
+        "arms": {
+          "LiveMind_S3Core": {
+            "viability": 0.888889,
+            "comm_acc_post_t0": 0.972222,
+            "noncomm_acc_post_t0": 0.833333,
+            "mean_winner_mass": 0.869616
+          },
+          "OrderReversed_S3Core": {
+            "viability": 0.298611,
+            "comm_acc_post_t0": 0.590909,
+            "noncomm_acc_post_t0": 0.0,
+            "mean_winner_mass": 0.488412
+          },
+          "AbelianNonId_Core": {
+            "viability": 0.326389,
+            "comm_acc_post_t0": 0.514286,
+            "noncomm_acc_post_t0": 0.12,
+            "mean_winner_mass": 0.817203
+          },
+          "ObservationReplay_ClosedLoop": {
+            "viability": 0.138889
+          },
+          "OpenLoop_DevBestScript": {
+            "viability": 0.173611
+          },
+          "ActionPermuted_Null": {
+            "viability": 0.243056,
+            "mean_obs_divergence": 0.540746
+          }
+        },
+        "primary_diff": 0.5625,
+        "s1_order_interaction_did": 0.4520202020202021,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 5.064813013433422e-10,
+        "mean_winner_mass": 0.8696162356064213
+      },
+      "WAD_2_OscAgency1SpeakWait": {
+        "arms": {
+          "LiveMind_OscAgency1": {
+            "utility": 0.766667,
+            "accuracy": 0.958333,
+            "wait_rate": 0.520833
+          },
+          "AlwaysSpeak": {
+            "utility": 0.241667,
+            "accuracy": 0.708333,
+            "wait_rate": 0.0
+          },
+          "AlwaysWait": {
+            "utility": 0.651667,
+            "accuracy": 0.958333,
+            "wait_rate": 1.0
+          },
+          "RandomMatched_Gate": {
+            "utility": 0.55,
+            "accuracy": 0.875,
+            "wait_rate": 0.520833
+          },
+          "ShuffledEvidence_OscGate": {
+            "utility": 0.441667,
+            "accuracy": 0.833333,
+            "wait_rate": 0.520833
+          },
+          "FixedNorm_Gate": {
+            "utility": 0.651667,
+            "accuracy": 0.958333,
+            "wait_rate": 1.0
+          }
+        },
+        "primary_diff": 0.11499999999999999,
+        "s2_low_minus_high_clarity_wait_rate": 0.625,
+        "fixed_norm_std": 5.551115123125783e-17,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 1.0071494749297472e-09,
+        "mean_percept_winner_mass": 0.8222574384404139,
+        "mean_gate_winner_mass": 0.9649447873358973
+      },
+      "WAD_3_OscAgency2ThreeWay": {
+        "arms": {
+          "LiveMind_OscAgency2": {
+            "viability": 1.0,
+            "domain0_acc": 1.0,
+            "domain1_acc": 1.0,
+            "domain2_acc": 1.0,
+            "energy_used": 22.5,
+            "archive_slots": 18,
+            "n_learn": 18,
+            "n_replay": 10,
+            "n_skip": 32,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.999971
+          },
+          "AlwaysLearn_Budgeted": {
+            "viability": 0.409722,
+            "domain0_acc": 0.895833,
+            "domain1_acc": 0.333333,
+            "domain2_acc": 0.0,
+            "energy_used": 24.0,
+            "archive_slots": 20,
+            "n_learn": 24,
+            "n_replay": 0,
+            "n_skip": 36,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.487764
+          },
+          "FixedPeriodicReplay_Budgeted": {
+            "viability": 0.451389,
+            "domain0_acc": 0.854167,
+            "domain1_acc": 0.5,
+            "domain2_acc": 0.0,
+            "energy_used": 23.6,
+            "archive_slots": 20,
+            "n_learn": 20,
+            "n_replay": 8,
+            "n_skip": 32,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.615653
+          },
+          "AlwaysSkip_Budgeted": {
+            "viability": 0.055556,
+            "domain0_acc": 0.166667,
+            "domain1_acc": 0.0,
+            "domain2_acc": 0.0,
+            "energy_used": 0.0,
+            "archive_slots": 0,
+            "n_learn": 0,
+            "n_replay": 0,
+            "n_skip": 60,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.055556
+          },
+          "RandomMatched_3Way": {
+            "viability": 0.618056,
+            "domain0_acc": 0.833333,
+            "domain1_acc": 0.5,
+            "domain2_acc": 0.520833,
+            "energy_used": 22.5,
+            "archive_slots": 18,
+            "n_learn": 18,
+            "n_replay": 10,
+            "n_skip": 32,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.731151
+          },
+          "NoReplay_LearnOrSkip_Ablation": {
+            "viability": 0.756944,
+            "domain0_acc": 0.270833,
+            "domain1_acc": 1.0,
+            "domain2_acc": 1.0,
+            "energy_used": 18.0,
+            "archive_slots": 18,
+            "n_learn": 18,
+            "n_replay": 0,
+            "n_skip": 42,
+            "max_lohe_norm_err": 0.0,
+            "mean_probe_winner_mass": 0.658569
+          }
+        },
+        "primary_diff": 0.3819444444444444,
+        "s3_domain0_replay_rescue": 0.7291666666666667,
+        "max_energy_used_any_arm": 24.0,
+        "max_archive_slots_any_arm": 20,
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 3.679103688369878e-10,
+        "mean_osc3_winner_mass": 0.8698647830202969
+      },
+      "WAD_4_LangDetachmentAndLeakyControl": {
+        "arms": {
+          "LiveMind_Attached": {
+            "viability": 0.881944
+          },
+          "LiveMind_Detached": {
+            "viability": 0.881944
+          },
+          "LeakyCore_LangCoupled_Attached": {
+            "viability": 0.875
+          },
+          "LeakyCore_LangCoupled_Detached": {
+            "viability": 0.5
+          },
+          "OpenLoop_Detached": {
+            "viability": 0.1875
+          },
+          "ObsReplay_Detached": {
+            "viability": 0.166667
+          }
+        },
+        "primary_diff": 0.3819444444444444,
+        "s4_leaky_detachment_drop": 0.375,
+        "invariance": {
+          "max_abs_core_diff": 0.0,
+          "max_abs_action_diff": 0.0,
+          "max_abs_viab_diff": 0.0
+        },
+        "lang_diagnostics": {
+          "n_utterances_total": 144,
+          "n_distinct_utterances": 61,
+          "n_interrogative": 40,
+          "n_declarative": 104,
+          "all_grammar_ok": true,
+          "all_poe_strict_veto": true,
+          "max_ungrounded_prob": 0.0,
+          "sample_utterances": [
+            "which does ccw-twist cancel face-one under slip-bc ?",
+            "which does cw-twist cancel face-zero under spin-rev ?",
+            "outer-flip cancels calm-drift from pair-ac toward origin .",
+            "ccw-twist clears spin-fwd from origin toward origin .",
+            "left-swap cancels slip-ab from origin toward origin .",
+            "hold cancels calm-drift from origin toward origin .",
+            "which does ccw-twist cancel face-one under slip-bc ?",
+            "which will right-swap balance face-zero under slip-bc ?",
+            "what can right-swap clear face-zero under slip-bc ?",
+            "which can left-swap clear face-zero under slip-ab ?",
+            "hold clears calm-drift from origin toward origin .",
+            "cw-twist cancels spin-rev from origin toward origin ."
+          ]
+        },
+        "max_obs_norm_err": 2.220446049250313e-16,
+        "max_lohe_norm_err": 3.089142275314316e-10
+      },
+      "contrasts": {
+        "WAD_1_LiveMindS3_vs_MaxComparator_Viab": 0.5625,
+        "WAD_2_OscAgency1_vs_MaxComparator_Util": 0.11499999999999999,
+        "WAD_3_OscAgency2_vs_MaxComparator_Viab": 0.3819444444444444,
+        "WAD_4_LiveMindDetached_vs_MaxDetachedComparator_Viab": 0.3819444444444444
+      },
+      "secondary_contrasts": {
+        "S1_WAD1_NonAbelian_OrderInteraction_DiD": 0.4520202020202021,
+        "S2_WAD2_OscAgency1_LowVsHighClarity_WaitSelectivity": 0.625,
+        "S3_WAD3_ThreeWay_vs_NoReplayLearnSkip_Domain0Acc": 0.7291666666666667,
+        "S4_WAD4_LeakyCore_DetachmentCollapse_Magnitude": 0.375
+      },
+      "max_obs_norm_err": 2.220446049250313e-16,
+      "max_lohe_norm_err": 1.0071494749297472e-09
+    }
+  ]
+}
