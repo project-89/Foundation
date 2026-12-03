@@ -1,64 +1,75 @@
 /-
-Rung 0 (substrate) — CONTINUOUS-LANGUAGE CONSERVATION, O(D) EQUIVARIANCE, CLASS-LIFTED FIBER
+Rung 0 (substrate) — CONTINUOUS-LANGUAGE CONSERVATION, O(D) EQUIVARIANCE, FLOOR-LIFTED FIBER
 CLEARANCE & DYNAMIC CONTEXT-ROUTED ALIGNMENT LAWS (Wave 25):
 1. WITHIN-CLASS LOG-PARTITION SYNTAX-MARGINAL CONSERVATION, CONSTRAINED GIBBS FREE-ENERGY
    OPTIMALITY, STRICT CONTENT-ENERGY MONOTONICITY & TELEGRAPHIC COLLAPSE OF UNNORMALIZED
-   ADDITIVE POE — ROOTED DIRECTLY INTO `loheRHS` (`twoOscAmpQuat` / `twoOscMotherEnergy`);
-2. EXACT `O(D)` EQUIVARIANCE OF PURE-GEOMETRIC EPISODE READOUTS (INNER-PRODUCT, SEQUENTIAL
-   TRANSITION COUPLING, COVARIANT `Z₂` POLARITY, AND REGULARIZED SPD MAHALANOBIS CONTEXTUAL
-   SENSE METRICS `M` & `M⁻¹`) VS. `SO(2)` BIT-PACKED COORDINATE DESTRUCTION — ROOTED DIRECTLY
-   INTO `loheRHS` (`twoOscAmpQuat` / `twoOscMotherEnergy`);
-3. CLASS-LIFTED FIBER AUTHORIZATION CLEARING ARBITRARILY DEEP MEMORIZED TRAIN-FACT RARITY WALLS
-   (`Λ`-INDEPENDENT MARGIN) AND EXACT EXPONENTIAL `Z₂` POLARITY CONSERVATION BARRIERS — ROOTED
-   DIRECTLY INTO `loheRHS` (`twoOscAmpQuat` / `twoOscMotherEnergy`) AND STUART–LANDAU
+   ADDITIVE POE (WITH NON-POSITIVE-ENERGY NON-COLLAPSE CONVERSE) — coupled via scalar drive
+   injection into `loheRHS` (`twoOscAmpQuat` / `twoOscMotherEnergy`);
+2. EXACT `O(D)` INVARIANCE OF PURE-GEOMETRIC EPISODE READOUTS (INNER-PRODUCT, SEQUENTIAL
+   TRANSITION COUPLING, `O(D)`-INVARIANT READOUT OF COVARIANT `Z₂` POLARITY VECTOR `s • e_pol`,
+   AND REGULARIZED SPD MAHALANOBIS CONTEXTUAL SENSE METRICS `M` & `M⁻¹`) VS. `SO(2)` COORDINATE-0
+   PAYLOAD DESTRUCTION MODEL FOR BIT-PACKED ROWS — coupled via scalar drive injection into
+   `loheRHS` (`twoOscAmpQuat` / `twoOscMotherEnergy`);
+3. FLOOR-LIFTED MARGIN CLEARANCE OVER ARBITRARILY DEEP MEMORIZED TRAIN-FACT RARITY WALLS
+   (`Λ`-INDEPENDENT MARGIN + EXPLICIT `withinClassPoEDist` RATIO IDENTITY) AND EXACT EXPONENTIAL
+   LOGISTIC `Z₂` POLARITY GATING BARRIERS — coupled via scalar drive injection & `margin → μ`
+   parameter coupling into `loheRHS` (`twoOscAmpQuat` / `twoOscMotherEnergy`) AND STUART–LANDAU
    `slCanonFlow` / `PacemakerCycle`; AND
 4. DYNAMIC CONTEXT-CONDITIONED `O(D)` ROUTING STRICT ALIGNMENT GAIN (`Weld 2`) OVER EVERY
-   STATIC GLOBAL ORTHOGONAL OPERATOR — PROVED UNIVERSALLY ACROSS `K` REGIMES IN `ℝ^D` AND
-   WITNESSED ON BOTH ANTIPODAL `(I, -I)` (`0 < 2`) AND NON-DEGENERATE `(I, rot90)` (`≤ √2 < 2`,
-   ATTAINED BY `R_45`) `D = 2, K = 2` FAMILIES — ROOTED DIRECTLY INTO `loheRHS`
-   (`twoOscAmpQuat` / `twoOscMotherEnergy`).
+   STATIC GLOBAL ORTHOGONAL OPERATOR — PROVED UNIVERSALLY ACROSS `K` REGIMES IN `ℝ^D` (WITH
+   EXPLICIT `O(D)` FROBENIUS CEILING `⟨Q, R⟩_F ≤ D`) AND WITNESSED ON BOTH ANTIPODAL `(I, -I)`
+   (`0 < 2`) AND NON-DEGENERATE `(I, rot90)` (`≤ √2 < 2`, ATTAINED BY `R_45`) `D = 2, K = 2`
+   FAMILIES — coupled via scalar drive injection into `loheRHS` (`twoOscAmpQuat` /
+   `twoOscMotherEnergy`).
 
 UPSTREAM SPINE ROOTS VS. SUPPORTING SCAFFOLDS (honest verified inventory):
 - **Genuine upstream Spine-rooted objects reached directly by ALL 4 theorem types (`Tools/GenViews.lean`):**
   - Theorem 1 (`within_class_syntax_marginal_conservation_and_telegraphic_collapse`):
     `Foundation.Rung0.loheRHS` (direct appearance via `twoOscAmpQuat` & `twoOscMotherEnergy`,
-    coupling the within-class normalized PoE semantic log-likelihood ratios
-    `log (r_norm β c_hi / p c_hi)` vs. `log (r_norm β c_lo / p c_lo)` into strict energy
+    via scalar drive injection of within-class normalized PoE semantic log-likelihood ratios
+    `log (r_norm β c_hi / p c_hi)` vs. `log (r_norm β c_lo / p c_lo)` yielding strict energy
     dissipation `-‖loheRHS‖² < 0` and winner convergence `re → 1, imI → 0` for arbitrary
-    `r₁, r₂ > 0`, while function-token tilts stay identically `0` with `loheRHS = 0` freeze and
-    function-class marginal mass `classMass F (r_norm β) = classMass F p` stays exact for all `β`).
+    `r₁, r₂ > 0`, while function-token log-ratios satisfy the zero log-ratio (`log(p/p) = 0`)
+    freeze `loheRHS = 0` on `F` and function-class marginal mass `classMass F (r_norm β) =
+    classMass F p` stays exact for all `β`).
   - Theorem 2 (`pure_geometric_episode_o_d_equivariance_vs_bitpacked_destruction`):
     `Foundation.Rung0.loheRHS` (direct appearance via `twoOscAmpQuat` & `twoOscMotherEnergy`,
-    proving exact equality of full trajectories `q_B = q_A`, vector fields `loheRHS_B = loheRHS_A`,
-    and `twoOscMotherEnergy` across arbitrary `Q ∈ O(D)` mind-to-mind vault transfers driven by
-    combined pure-geometric episode readouts — with strict `-‖loheRHS‖² < 0` dissipation whenever
-    `gA₂ < gA₁` — contrasted against `rot90_2 ∈ SO(2)` transfer of bit-packed coordinate-0 payload
-    `![n, 0]` (`n > 0`), which collapses Mind B's drive to `(0, 0)` and freezes `loheRHS = 0`).
+    via scalar drive injection of combined pure-geometric episode readouts proving exact equality
+    of full trajectories `q_B = q_A`, vector fields `loheRHS_B = loheRHS_A`, and
+    `twoOscMotherEnergy` across arbitrary `Q ∈ O(D)` mind-to-mind vault transfers — with strict
+    `-‖loheRHS‖² < 0` dissipation whenever `gA₂ < gA₁` — contrasted against `rot90_2 ∈ SO(2)`
+    transfer of the coordinate-0 payload model `![n, 0]` (`n > 0`) for bit-packed rows, which
+    collapses Mind B's coordinate-0 drive to `(0, 0)` and freezes `loheRHS = 0`).
   - Theorem 3 (`class_lifted_fiber_wall_clearance_and_z2_polarity_barrier`):
-    `Foundation.Rung0.loheRHS` (direct appearance via `twoOscAmpQuat` & `twoOscMotherEnergy` BOTH
-    for class-lifted novel-entity clearance vs. unlifted rarity-wall defeat AND for exact `Z₂`
-    polarity log-odds drives `(log P_N + η, log P_A)` in affirmative vs. negated clauses) PLUS
+    `Foundation.Rung0.loheRHS` (direct appearance via `twoOscAmpQuat` & `twoOscMotherEnergy`,
+    exporting both the `loheRHS` ODE and `HasDerivAt` of `twoOscMotherEnergy` on ALL 4
+    trajectories: floor-lifted clearance vs. unlifted rarity-wall defeat against the SAME
+    memorized collocation prior `-ε`, and logistic `Z₂` polarity log-odds drives
+    `(log P_N + η, log P_A)` in negated vs. affirmative clauses) PLUS
     `Foundation.Rung0.SpineStuartLandau.slCanonFlow` (direct appearance via `PacemakerCycle.rhoPlus`,
-    `PacemakerCycle.radialRate`, `PacemakerCycle.cycleOsc`, `PacemakerCycle.cycle_orbit`,
-    `PacemakerCycle.radial_deriv_at_plus`, `PacemakerCycle.cycle_linearly_stable`, and
-    `PacemakerCycle.below_fold_rests`, coupling the `Λ`-independent cleared class-lifted margin
-    `m_lift > 0` to a linearly stable positive `slCanonFlow` limit cycle vs. global exponential
-    suppression to silence for the blocked unlifted rare entity `m_unlift < 0`).
+    `PacemakerCycle.radialRate`, `PacemakerCycle.cycleOsc`, `HasDerivAt (PacemakerCycle.radialRate ...)`
+    at `rhoPlus` with `< 0` slope, and `PacemakerCycle.below_fold_rests`, via `margin → μ`
+    parameter coupling sending the `Λ`-independent floor-lifted margin `μ_lift > 0` to a linearly
+    stable positive `slCanonFlow` limit cycle vs. global exponential suppression to silence for the
+    blocked unlifted rare entity `μ_unlift < 0`).
   - Theorem 4 (`dynamic_context_conditioned_routing_strict_alignment_gain`):
     `Foundation.Rung0.loheRHS` (direct appearance via `twoOscAmpQuat` & `twoOscMotherEnergy`,
-    coupling both the general strict routing gain `staticAlign < routedAlign` and the concrete
-    `D = 2, K = 2` non-degenerate `(I, rot90)` and antipodal `(I, -I)` witnesses into strict
-    dissipation `-‖loheRHS‖² < 0` & winner convergence `re → 1, imI → 0` for context-conditioned
-    routing, contrasted against exact `loheRHS = 0` frozen zero-drive tie on regime discrimination
-    at the symmetric static optimum `R_45` (`√2 = √2`) and antipodal tie `rot90_2` (`0 = 0`)).
-- **Upstream modules and symbols actually consumed in this file (100% verified used, zero duplicate ODE re-proving):**
+    via scalar drive injection comparing `routedAlign` against `staticAlign` for general
+    dominating routing, universal `O(D)` orthogonal regimes, and EVERY static `R_bar ∈ O(2)` on
+    both non-degenerate `(I, rot90)` (`2 > staticAlign ≤ √2`, specifically `2 > √2` at `rot45_2`)
+    and antipodal `(I, -I)` (`2 > 0`), with strict `-‖loheRHS‖² < 0` dissipation & `re → 1`,
+    alongside a separately labelled `static_opt_symmetry_tie` showing equal-regime scores
+    `(⟨M₀, R_45⟩, ⟨M₁, R_45⟩) = (√2, √2)` freeze `loheRHS = 0`).
+- **Direct theorem-type upstream symbols (visible in the 4 headline theorem statements):**
   - `SpineStuartLandau` (`slCanonFlow`, `cart`, `zeroC`),
-  - `PacemakerCycle` (`radialRate`, `radialRate_eq`, `rhoPlus`, `rhoPlus_pos`, `cycleOsc`,
-    `cycle_orbit`, `radial_deriv_at_plus`, `cycle_linearly_stable`, `below_fold_rests`),
+  - `PacemakerCycle` (`radialRate`, `rhoPlus`, `cycleOsc`),
   - `BridgeLohe` (`loheRHS`),
   - `TimeAsDepthAndAdaptiveSettling` (`diagDriveQuat`),
-  - `RestingRingWinnerTakeAllAndRivalCancellation` (`twoOscAmpQuat`, `twoOscAmpPartition`,
-    `twoOscMotherEnergy`),
+  - `RestingRingWinnerTakeAllAndRivalCancellation` (`twoOscAmpQuat`, `twoOscMotherEnergy`).
+- **Proof-internal upstream symbols consumed in Section 0 wrappers (zero duplicate ODE re-proving):**
+  - `PacemakerCycle` (`radialRate_eq`, `rhoPlus_pos`, `cycle_orbit`, `radial_deriv_at_plus`,
+    `cycle_linearly_stable`, `below_fold_rests`),
+  - `RestingRingWinnerTakeAllAndRivalCancellation` (`twoOscAmpPartition`, `twoOscAmp1`, `twoOscAmp2`),
   - `UnifiedOrganIntegrationAndGroundingLaws`
     (`autonomous_freeroll_thought_threeway_agency_and_detached_world_viability`).
 
@@ -69,76 +80,102 @@ SCOPE (honest; do not round up):
   Python runtime, empirical language corpus, tokenizer, or experimental harness is proved here.
   Concrete witnesses (`Fin 3`, `D = 2` `rot90_2`, `R_45`, `Fin 2` polarity partition, rational
   rarity-clearance parameters) are deterministic exact mathematical witnesses.
+- **Spine coupling boundary (scalar drive injection & `margin → μ` parameter coupling):**
+  In all 4 theorems, the upstream Spine coupling into `loheRHS` (`twoOscAmpQuat` /
+  `twoOscMotherEnergy`) and `SpineStuartLandau.slCanonFlow` (`PacemakerCycle`) is an explicit
+  **modelling bridge**: scalar log-ratios, episode readouts, logistic polarity log-odds, and
+  routing alignment objectives are injected as diagonal drives `![g₁, g₂, 0, 0]` into
+  `twoOscAmpQuat`, and scalar score margins are passed as the bifurcation parameter `μ` into
+  `PacemakerCycle` / `slCanonFlow`. Each `NodeMeta` record flags its exact modelling bridges in
+  `imports`. No derivation of natural-language syntax, symbolic tokenizers, or discrete vocabularies
+  from continuous oscillator ODEs is claimed.
 - **Theorem 1 scope:**
   - Formalized over an arbitrary finite token space `V` (`[Fintype V] [DecidableEq V]`) partitioned
     into closed-class function tokens `F : Finset V` and open-class content tokens `Fᶜ`, assuming a
     strictly positive syntax prior `p : V → ℝ` (`∀ w, 0 < p w ∧ ∑ w, p w = 1`, `0 < P_F`, `0 < P_C`)
     so all logarithms and odds ratios are finite everywhere without `0 * log 0` boundary limits.
   - Part (a) proves exact odds-ratio distortion of unnormalized additive PoE (`addPoEDist`), the
-    explicit strict exponential upper bound `Q_F(β) < (P_F / p cStar) * exp (-β * E cStar)` for
-    every `cStar ∈ Fᶜ` with `0 < E cStar` and ALL `β : ℝ` (hence `≤` for `β ≥ 0` and `Q_F → 0`,
-    `Q_C → 1` as `β → ∞`). If `E c ≤ 0` for all `c ∈ Fᶜ`, telegraphic collapse does not occur;
-    collapse requires at least one positively energized content token `E cStar > 0`.
+    explicit strict exponential upper bound `0 < Q_F(β) < (P_F / p cStar) * exp (-β * E cStar)` for
+    every `cStar ∈ Fᶜ` with `0 < E cStar` and ALL `β : ℝ` (hence `Q_F → 0`, `Q_C → 1` as `β → ∞`),
+    and the explicit non-collapse converse: whenever `∀ c ∈ Fᶜ, E c ≤ 0`, every `β ≥ 0` satisfies
+    `classMass F p ≤ classMass F (addPoEDist F p E β)`.
   - Part (b) proves simplex validity, exact log-space shift equivalence (`-log (Z_C / P_C)`), exact
-    syntax-marginal conservation (`∑_{F} = P_F`, `∑_{Fᶜ} = P_C`, pointwise preservation on `F`) for
-    ALL `β : ℝ`, exact energy gauge-shift invariance (`E ↦ E + c`), strict monotonicity of expected
-    content energy via exact derivative `d⟨E⟩/dβ = Var_β[E] > 0` whenever `∃ c₁ c₂ ∈ Fᶜ, E c₁ ≠ E c₂`,
-    and exact constrained Gibbs free-energy / KL optimality over strictly positive distributions
-    satisfying `classMass F q = P_F` (with equality iff `q = withinClassPoEDist F p E β`).
-  - Multi-step autoregressive sequence generation and zero-probability hard masks lie outside
-    Theorem 1.
+    syntax-marginal & odds-ratio conservation (`∑_{F} = P_F`, `∑_{Fᶜ} = P_C`, pointwise
+    preservation on `F`) for ALL `β : ℝ`, exact energy gauge-shift invariance (`E ↦ E + c`), exact
+    derivative `HasDerivAt (condContentMean F p E) (condContentVar F p E β) β`, strict variance
+    positivity `0 < condContentVar F p E β` and strict monotonicity of conditional & unnormalized
+    expected content energy whenever `∃ c₁ c₂ ∈ Fᶜ, E c₁ ≠ E c₂`, and exact constrained Gibbs
+    free-energy / KL optimality over strictly positive distributions satisfying `classMass F q = P_F`
+    (with equality iff `q = withinClassPoEDist F p E β`).
+  - Part (c) injects within-content log-ratios into `loheRHS` (`twoOscAmpQuat` /
+    `twoOscMotherEnergy`) while function tokens exhibit the zero log-ratio (`log(p/p) = 0`) freeze
+    on `F`. Multi-step autoregressive sequence generation and zero-probability hard masks lie
+    outside Theorem 1.
 - **Theorem 2 scope:**
   - Formalized for arbitrary dimension `D : ℕ` and arbitrary real orthogonal matrix `Q`
     (`Qᵀ * Q = 1`, hence `Q * Qᵀ = 1` over finite `Fin D`).
   - Part (a) proves exact `O(D)` invariance of single-token inner products, Euclidean squared norms,
     general inner-product-mediated sequential phrase couplings (specialized to `seqCoupling`),
-    covariant `Z₂` polarity readouts (preserving sign `s ∈ {-1, +1}` for unit `e_pol`), and BOTH
-    regularized covariance-weighted (`M = Σ + λ I`) and whitened inverse (`M⁻¹ = (Σ + λ I)⁻¹`) SPD
-    Mahalanobis contextual sense bilinear forms and normalized sense alignments (`0 < lam`),
-    proving exact symmetry of `M`, strict positive definiteness of BOTH `M` and `M⁻¹`
-    (guaranteeing strictly positive normalization denominators for all nonzero vectors),
+    `O(D)`-invariant readout of the covariant `Z₂` polarity vector `s • e_pol` (preserving `s` for
+    all `s : ℝ` on unit `e_pol`, and explicitly preserving `Z₂` sign equivalence for `s = 1 ∨ s = -1`),
+    and BOTH regularized covariance-weighted (`M = Σ + λ I`) and whitened inverse
+    (`M⁻¹ = (Σ + λ I)⁻¹`) SPD Mahalanobis contextual sense bilinear forms and normalized sense
+    alignments (`0 < lam`), proving exact symmetry of `M`, strict positive definiteness of BOTH `M`
+    and `M⁻¹` (guaranteeing strictly positive normalization denominators for all nonzero vectors),
     invertibility (`IsUnit M.det`), and orthogonal conjugation `M' = Q * M * Qᵀ` and
     `(M')⁻¹ = Q * M⁻¹ * Qᵀ` (for `k = 0`, `contextCov = 0` and `regSPDMetric = lam • 1`, so all
     results remain valid for every `k : ℕ`).
-  - Part (b) proves on `D = 2` with explicit `rot90_2 ∈ SO(2)` (`Qᵀ Q = 1 ∧ det Q = 1`) that
-    every nonzero vector is moved (`rot90_2 *ᵥ v ≠ v`) and every nonzero axis-0 bit-packed payload
-    `![n, 0]` (`n ≠ 0`, in particular integer payloads `((z : ℤ) : ℝ)` with `z ≠ 0`) suffers exact
-    100% coordinate-0 erasure `(rot90_2 *ᵥ ![n, 0]) 0 = 0 ≠ n`.
-  - Part (c) couples combined pure-geometric episode readouts into `twoOscAmpQuat` (`loheRHS`)
-    proving exact trajectory/vector-field/energy identity across arbitrary `Q ∈ O(D)` vault
-    transfers, contrasted against `rot90_2` tie-freeze (`loheRHS = 0`) of coordinate-0 readout.
-    Discrete floating-point quantization and nonlinear non-orthogonal projections lie outside
-    Theorem 2.
+  - Part (b) formalizes the **coordinate-0 payload model for bit-packed rows** on `D = 2` with
+    explicit `rot90_2 ∈ SO(2)` (`Qᵀ Q = 1 ∧ det Q = 1`), proving every nonzero vector is moved
+    (`rot90_2 *ᵥ v ≠ v`) and every nonzero axis-0 payload `![n, 0]` (`n ≠ 0`, in particular
+    integer payloads `((z : ℤ) : ℝ)` with `z ≠ 0`) suffers exact 100% coordinate-0 erasure
+    `(rot90_2 *ᵥ ![n, 0]) 0 = 0 ≠ n`.
+  - Part (c) injects combined pure-geometric episode readouts into `twoOscAmpQuat` (`loheRHS` /
+    `twoOscMotherEnergy`) proving exact trajectory/vector-field/energy identity across arbitrary
+    `Q ∈ O(D)` vault transfers, contrasted against `rot90_2` tie-freeze (`loheRHS = 0`) of
+    coordinate-0 payload readout. Discrete floating-point quantization, bit-level integer packing,
+    and nonlinear non-orthogonal projections lie outside Theorem 2.
 - **Theorem 3 scope:**
-  - Part (a) formalizes exact single-slot log-prior + semantic-energy comparison between a novel
-    content entity (`log p = -Λ`, `E = Δ > 0`) and a memorized train collocation (`log p = -ε`,
+  - Part (a) formalizes exact single-slot **floor-lifted margin clearance**: comparing a novel
+    content entity (`log p = -Λ`, `E = Δ`) against a memorized train collocation (`log p = -ε`,
     `E = 0`), proving the exact unlifted wall iff `Λ - ε < β * Δ` vs. `Λ`-independent clearance
-    under syntax-class floor lifting (`max (-Λ) (ℓ_slot - δ)` and exact floor `ℓ_slot - δ`),
-    together with the exact probability-ratio identity inside a within-class normalized PoE.
-  - Part (b) formalizes exact single-slot `Z₂` polarity gating on a subset `N ⊆ F` of function
-    tokens (`0 < P_N`, `0 < P_A`), proving exact closed-form `polNegMass`, strict exponential upper
-    bound `< (P_N / P_A) * exp(-κ_+)` (and `< exp(-κ_+)` when `P_N ≤ P_A`) under affirmative
-    suppression `-κ_+`, strict exponential lower bound `> 1 - (P_A / P_N) * exp(-κ_-)` under
-    negated boost `+κ_-`, exact limits `→ 0` and `→ 1`, and strict polarity separation.
-  - Part (c) couples the cleared vs. blocked entity margins into BOTH `loheRHS` (`twoOscAmpQuat`)
-    AND `SpineStuartLandau.slCanonFlow` (`PacemakerCycle`), and couples the exact `Z₂` polarity
-    log-odds drives into `loheRHS` (`twoOscAmpQuat`). Multi-clause negation scope, compositional
-    syntax trees, and empirical corpus calibration lie outside Theorem 3.
+    under floor lifting `max (-Λ) (ℓ_slot - δ)` (exact iff when `-Λ ≤ ℓ_slot - δ`), together with
+    the explicit `withinClassPoEDist` probability-ratio identity cancelling `contentZ` and `P_C`
+    for any two content tokens `c_new, c_tr ∈ Fᶜ`.
+  - Part (b) formalizes exact single-slot **logistic `Z₂` polarity gating** on a subset `N ⊆ F` of
+    function tokens (`0 < P_N`, `0 < P_A`), proving exact closed-form `polNegMass`, strict
+    exponential upper bound `< (P_N / P_A) * exp(-κ_+)` (and strict `< exp(-κ_+)` when `P_N ≤ P_A`)
+    under affirmative suppression `-κ_+`, strict exponential lower bound
+    `> 1 - (P_A / P_N) * exp(-κ_-)` under negated boost `+κ_-`, exact limits `→ 0` and `→ 1`, and
+    strict monotonicity in bias `η`.
+  - Part (c) ties unlifted and floor-lifted comparisons to the **same** memorized collocation prior
+    `-ε` (`ℓ_slot ≤ -ε`), injecting the cleared vs. blocked entity scores into `loheRHS`
+    (`twoOscAmpQuat` + `HasDerivAt` of `twoOscMotherEnergy`) AND their margins via `margin → μ`
+    parameter coupling into `SpineStuartLandau.slCanonFlow` / `PacemakerCycle` (exporting explicit
+    `HasDerivAt (PacemakerCycle.radialRate μ_lift 0 s)` at `rhoPlus` with `< 0` slope), and
+    injecting logistic `Z₂` polarity log-odds drives into `loheRHS` (`twoOscAmpQuat` +
+    `twoOscMotherEnergy`). Multi-clause negation scope, compositional syntax trees, and empirical
+    corpus calibration lie outside Theorem 3.
 - **Theorem 4 scope (`Weld 2`):**
   - Formalizes finite-regime (`K` regimes, positive weights `π k > 0`, `∑ π k = 1`) Frobenius
-    alignment `⟨M k, R⟩ = (M kᵀ * R).trace` over real orthogonal matrices `O(D)`.
-  - Proves exact pooled-moment reduction of every static global operator, universal non-negativity
-    and strict alignment gain whenever `R_loc` dominates `R_bar` on every regime and strictly
-    improves at least one, universal `O(D)` Procrustes ceiling `⟨Q, R⟩ ≤ D` (equality iff `R = Q`)
-    implying strict suboptimality of EVERY static `R_bar ∈ O(D)` whenever orthogonal regimes
-    contain at least two distinct operators (`∃ k₁ k₂, M k₁ ≠ M k₂`), and two concrete `D = 2, K = 2`
-    witnesses: antipodal `M_anti = ![1, -1]` (`staticAlign = 0 < 2 = routedAlign`) and
-    non-degenerate `M_rot = ![1, rot90_2]` (`det M_bar = 1/2 ≠ 0`, `staticAlign ≤ √2 < 2 =
-    routedAlign`, with `√2` attained by `R_45 ∈ SO(2)`).
-  - Couples both overall routing gain and per-regime discrimination into `twoOscAmpQuat`
-    (`loheRHS`), contrasting strict dissipation (`-‖loheRHS‖² < 0`, `re → 1`) under context-routed
-    operators against exact zero-drive tie freeze (`loheRHS = 0`) at `R_45` and `rot90_2`.
-    Unsupervised regime-boundary estimation and noisy cross-moment estimation lie outside Theorem 4.
+    alignment `⟨M k, R⟩_F = (M kᵀ * R).trace` over real orthogonal matrices `O(D)`.
+  - Part (a) exports the exact `O(D)` Frobenius ceiling `frobInner Q R ≤ D` (equality iff `R = Q`),
+    exact pooled-moment reduction of every static global operator, universal non-negativity and
+    strict alignment gain **under per-regime domination** (`∀ k, ⟨M k, R_bar⟩_F ≤ ⟨M k, R_loc k⟩_F`,
+    strict on at least one `k₀`), and universal strict suboptimality `staticAlign π M R_bar <
+    routedAlign π M M = D` of EVERY static `R_bar ∈ O(D)` whenever orthogonal regimes contain at
+    least two distinct operators (`∃ k₁ k₂, M k₁ ≠ M k₂`).
+  - Part (b) exhibits two concrete `D = 2, K = 2` witnesses: antipodal `M_anti2 = ![1, -1]`
+    (`staticAlign = 0 < 2 = routedAlign`) and non-degenerate `M_rot2 = ![1, rot90_2]`
+    (`det M_bar = 1/2 ≠ 0`, `staticAlign ≤ √2 < 2 = routedAlign`, with `√2` attained by
+    `rot45_2 ∈ SO(2)`).
+  - Part (c) injects routed-vs-static alignment drives `(routedAlign, staticAlign)` into
+    `twoOscAmpQuat` (`loheRHS` / `twoOscMotherEnergy`) for general dominating routing, universal
+    `O(D)` orthogonal regimes, and EVERY static `R_bar ∈ O(2)` on both `M_rot2` (`2 > staticAlign
+    ≤ √2`) and `M_anti2` (`2 > 0`), alongside a separately labelled `static_opt_symmetry_tie`
+    showing `rot45_2`'s equal per-regime alignments `(⟨M₀, R_45⟩, ⟨M₁, R_45⟩) = (√2, √2)` freeze
+    `loheRHS = 0`. Unsupervised regime-boundary estimation and noisy cross-moment estimation lie
+    outside Theorem 4.
 -/
 import Mathlib
 import Foundation.Meta
@@ -662,13 +699,10 @@ private lemma condContentMean_hasDerivAt {V : Type} [Fintype V] [DecidableEq V]
   rw [hvar_exp, hμ]
   field_simp [hZC.ne']
 
-private lemma condContentMean_strictMono {V : Type} [Fintype V] [DecidableEq V]
+private lemma condContentVar_pos {V : Type} [Fintype V] [DecidableEq V]
     {F : Finset V} {p E : V → ℝ} (hp : ∀ w, 0 < p w) (hPC : 0 < classMass Fᶜ p)
-    (hnonconst : ∃ c₁ ∈ Fᶜ, ∃ c₂ ∈ Fᶜ, E c₁ ≠ E c₂) :
-    StrictMono (condContentMean F p E) := by
-  apply strictMono_of_deriv_pos
-  intro β
-  rw [(condContentMean_hasDerivAt hp hPC β).deriv]
+    (hnonconst : ∃ c₁ ∈ Fᶜ, ∃ c₂ ∈ Fᶜ, E c₁ ≠ E c₂) (β : ℝ) :
+    0 < condContentVar F p E β := by
   have hZC : 0 < contentZ F p E β := contentZ_pos hp hPC β
   obtain ⟨c₁, hc₁, c₂, hc₂, hne⟩ := hnonconst
   set μ := condContentMean F p E β
@@ -685,6 +719,15 @@ private lemma condContentMean_strictMono {V : Type} [Fintype V] [DecidableEq V]
   have hle := Finset.single_le_sum hterm_nn hc₀
   unfold condContentVar
   linarith
+
+private lemma condContentMean_strictMono {V : Type} [Fintype V] [DecidableEq V]
+    {F : Finset V} {p E : V → ℝ} (hp : ∀ w, 0 < p w) (hPC : 0 < classMass Fᶜ p)
+    (hnonconst : ∃ c₁ ∈ Fᶜ, ∃ c₂ ∈ Fᶜ, E c₁ ≠ E c₂) :
+    StrictMono (condContentMean F p E) := by
+  apply strictMono_of_deriv_pos
+  intro β
+  rw [(condContentMean_hasDerivAt hp hPC β).deriv]
+  exact condContentVar_pos hp hPC hnonconst β
 
 private lemma klDivV_gibbs {V : Type} [Fintype V] {q p : V → ℝ}
     (hq : IsPosSimplex q) (hp : IsPosSimplex p) :
@@ -783,12 +826,13 @@ private lemma constrainedFreeEnergy_exact_identity {V : Type} [Fintype V] [Decid
   rw [← sum_compl_add_sum F (fun w => q w * Real.log (q w / p w))]
   ring
 
-/-- **WAVE 25 THEOREM 1 (`.rooted` via `Foundation.Rung0.loheRHS`):**
+/-- **WAVE 25 THEOREM 1 (`.rooted` via `Foundation.Rung0.loheRHS`, scalar drive injection):**
 Within-Class Log-Partition Syntax-Marginal Conservation, Constrained Gibbs Free-Energy Optimality,
-Strict Content-Energy Monotonicity, and Telegraphic Collapse of Unnormalized Additive PoE, coupled
-directly into `twoOscAmpQuat` (`loheRHS` / `twoOscMotherEnergy`). -/
+Strict Content-Energy Monotonicity, and Telegraphic Collapse of Unnormalized Additive PoE (with
+non-positive-energy non-collapse converse), coupled via scalar drive injection into `twoOscAmpQuat`
+(`loheRHS` / `twoOscMotherEnergy`). -/
 theorem within_class_syntax_marginal_conservation_and_telegraphic_collapse :
-    -- (a) Telegraphic collapse of unnormalized additive PoE
+    -- (a) Telegraphic collapse of unnormalized additive PoE + non-positive-energy non-collapse converse
     (∀ {V : Type} [Fintype V] [DecidableEq V] (F : Finset V) (p E : V → ℝ),
       IsPosSimplex p → 0 < classMass F p → 0 < classMass Fᶜ p →
       (∀ β : ℝ,
@@ -802,12 +846,11 @@ theorem within_class_syntax_marginal_conservation_and_telegraphic_collapse :
           0 < classMass F (addPoEDist F p E β) ∧
           classMass F (addPoEDist F p E β) <
             (classMass F p / p cStar) * Real.exp (-β * E cStar)) ∧
-        (∀ β : ℝ, 0 ≤ β →
-          classMass F (addPoEDist F p E β) ≤
-            (classMass F p / p cStar) * Real.exp (-β * E cStar)) ∧
         Tendsto (fun β : ℝ => classMass F (addPoEDist F p E β)) atTop (nhds 0) ∧
-        Tendsto (fun β : ℝ => classMass Fᶜ (addPoEDist F p E β)) atTop (nhds 1))) ∧
-    -- (b) Exact gauge conservation, strict energy monotonicity & constrained KL/free-energy optimality
+        Tendsto (fun β : ℝ => classMass Fᶜ (addPoEDist F p E β)) atTop (nhds 1)) ∧
+      ((∀ c ∈ Fᶜ, E c ≤ 0) →
+        ∀ β : ℝ, 0 ≤ β → classMass F p ≤ classMass F (addPoEDist F p E β))) ∧
+    -- (b) Exact gauge conservation, derivative & strict energy monotonicity, and constrained KL optimality
     (∀ {V : Type} [Fintype V] [DecidableEq V] (F : Finset V) (p E : V → ℝ),
       IsPosSimplex p → 0 < classMass F p → 0 < classMass Fᶜ p →
       (∀ β : ℝ,
@@ -821,8 +864,10 @@ theorem within_class_syntax_marginal_conservation_and_telegraphic_collapse :
         (∀ w ∈ Fᶜ, Real.log (withinClassPoEDist F p E β w) =
           Real.log (p w) + β * E w - Real.log (contentZ F p E β / classMass Fᶜ p)) ∧
         (∀ c_shift : ℝ,
-          withinClassPoEDist F p (fun w => E w + c_shift) β = withinClassPoEDist F p E β)) ∧
+          withinClassPoEDist F p (fun w => E w + c_shift) β = withinClassPoEDist F p E β) ∧
+        HasDerivAt (condContentMean F p E) (condContentVar F p E β) β) ∧
       ((∃ c₁ ∈ Fᶜ, ∃ c₂ ∈ Fᶜ, E c₁ ≠ E c₂) →
+        (∀ β : ℝ, 0 < condContentVar F p E β) ∧
         ∀ β₁ β₂ : ℝ, β₁ < β₂ →
           condContentMean F p E β₁ < condContentMean F p E β₂ ∧
           (∑ c ∈ Fᶜ, withinClassPoEDist F p E β₁ c * E c) <
@@ -837,12 +882,11 @@ theorem within_class_syntax_marginal_conservation_and_telegraphic_collapse :
         (constrainedFreeEnergy F p E β q =
             constrainedFreeEnergy F p E β (withinClassPoEDist F p E β) ↔
           q = withinClassPoEDist F p E β))) ∧
-    -- (c) Upstream Spine loheRHS coupling (mind-aligned content dissipation with exact function-mass conservation)
+    -- (c) Scalar drive injection into loheRHS: content-gap dissipation vs. zero log-ratio freeze on F
     (∀ {V : Type} [Fintype V] [DecidableEq V] (F : Finset V) (p E : V → ℝ)
       (β r₁ r₂ : ℝ),
       IsPosSimplex p → 0 < classMass F p → 0 < classMass Fᶜ p →
       0 < β → 0 < r₁ → 0 < r₂ →
-      F.Nonempty ∧ (Fᶜ).Nonempty ∧
       (∀ c_hi ∈ Fᶜ, ∀ c_lo ∈ Fᶜ, E c_lo < E c_hi →
         let g₁ := Real.log (withinClassPoEDist F p E β c_hi / p c_hi)
         let g₂ := Real.log (withinClassPoEDist F p E β c_lo / p c_lo)
@@ -877,19 +921,35 @@ theorem within_class_syntax_marginal_conservation_and_telegraphic_collapse :
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- Part (a)
     intro V _ _ F p E hp hPF hPC
-    refine ⟨fun β => ?_, fun cStar hcStar hEpos => ?_⟩
+    refine ⟨fun β => ?_, fun cStar hcStar hEpos => ?_, fun hEnonpos β hβ => ?_⟩
     · have h := addPoE_props (E := E) hp hPF hPC β
       exact ⟨h.1, h.2.1, h.2.2.2.2⟩
     · have h := addPoE_telegraphic_collapse hp hPF hPC hcStar hEpos
-      exact ⟨h.1, fun β _ => (h.1 β).2.le, h.2.1, h.2.2⟩
+      exact ⟨h.1, h.2.1, h.2.2⟩
+    · have hpr := addPoE_props (E := E) hp hPF hPC β
+      have hZC_le : contentZ F p E β ≤ classMass Fᶜ p := by
+        unfold contentZ classMass
+        refine Finset.sum_le_sum fun c hc => ?_
+        have hmul_le : β * E c ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hβ (hEnonpos c hc)
+        have hexp_le : Real.exp (β * E c) ≤ 1 := Real.exp_le_one_iff.mpr hmul_le
+        nlinarith [hp.1 c]
+      have hden_pos : 0 < classMass F p + contentZ F p E β :=
+        add_pos hPF (contentZ_pos hp.1 hPC β)
+      have hden_le1 : classMass F p + contentZ F p E β ≤ 1 := by
+        have htot := classMass_add_compl F p
+        rw [hp.2] at htot
+        linarith
+      rw [hpr.2.2.1, le_div_iff₀ hden_pos]
+      nlinarith
   · -- Part (b)
     intro V _ _ F p E hp hPF hPC
     refine ⟨fun β => ?_, ?_, ?_⟩
     · have hb := withinClassPoE_basic (E := E) hp hPC β
       refine ⟨hb.1, hb.2.1, by rw [hb.2.2.1]; exact hPF, hb.2.2.1, hb.2.2.2.1, ?_,
-        hb.2.2.2.2.1, hb.2.2.2.2.2⟩
+        hb.2.2.2.2.1, hb.2.2.2.2.2, condContentMean_hasDerivAt hp.1 hPC β⟩
       rw [hb.2.2.1, hb.2.2.2.1]
-    · intro hnonconst β₁ β₂ hlt
+    · intro hnonconst
+      refine ⟨condContentVar_pos hp.1 hPC hnonconst, fun β₁ β₂ hlt => ?_⟩
       have hm : condContentMean F p E β₁ < condContentMean F p E β₂ :=
         condContentMean_strictMono hp.1 hPC hnonconst hlt
       have hunnorm : (∑ c ∈ Fᶜ, withinClassPoEDist F p E β₁ c * E c) <
@@ -917,11 +977,11 @@ theorem within_class_syntax_marginal_conservation_and_telegraphic_collapse :
         exact hgibbs.2.mp h0
       · intro heq
         rw [heq]
-  · -- Part (c) Upstream Spine loheRHS coupling
+  · -- Part (c) Upstream Spine loheRHS coupling (scalar drive injection)
     intro V _ _ F p E β r₁ r₂ hp hPF hPC hβ hr₁ hr₂
     have hbasic := withinClassPoE_basic (E := E) hp hPC β
     have hrpos := hbasic.1.1
-    refine ⟨nonempty_of_pos_classMass hPF, nonempty_of_pos_classMass hPC, ?_, ?_⟩
+    refine ⟨?_, ?_⟩
     · intro c_hi hc_hi c_lo hc_lo hE_lt
       dsimp only
       set g₁ := Real.log (withinClassPoEDist F p E β c_hi / p c_hi)
@@ -1241,11 +1301,12 @@ private lemma rot90_2_so2 :
       simp [rot90_2, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two]
   · simp [rot90_2, Matrix.det_fin_two]
 
-/-- **WAVE 25 THEOREM 2 (`.rooted` via `Foundation.Rung0.loheRHS`):**
-Exact `O(D)` Equivariance of Pure-Geometric Episode Readouts (inner product, sequential transition
-coupling, covariant `Z₂` polarity, and regularized SPD Mahalanobis contextual sense metrics `M` &
-`M⁻¹`) vs. `SO(2)` Bit-Packed Coordinate Destruction, coupled directly into `twoOscAmpQuat`
-(`loheRHS` / `twoOscMotherEnergy`). -/
+/-- **WAVE 25 THEOREM 2 (`.rooted` via `Foundation.Rung0.loheRHS`, scalar drive injection):**
+Exact `O(D)` Invariance of Pure-Geometric Episode Readouts (inner product, sequential transition
+coupling, `O(D)`-invariant readout of covariant `Z₂` polarity vector `s • e_pol`, and regularized
+SPD Mahalanobis contextual sense metrics `M` & `M⁻¹`) vs. `SO(2)` Coordinate-0 Payload Destruction
+Model for Bit-Packed Rows, coupled via scalar drive injection into `twoOscAmpQuat` (`loheRHS` /
+`twoOscMotherEnergy`). -/
 theorem pure_geometric_episode_o_d_equivariance_vs_bitpacked_destruction :
     -- (a) Exact O(D) invariance of all pure-geometric episode readouts
     (∀ {D : ℕ} (Q : Matrix (Fin D) (Fin D) ℝ), IsOrthMat Q →
@@ -1265,8 +1326,9 @@ theorem pure_geometric_episode_o_d_equivariance_vs_bitpacked_destruction :
         dotProduct (Q *ᵥ (s • e_pol)) (Q *ᵥ e_pol) = s * dotProduct e_pol e_pol ∧
         (dotProduct e_pol e_pol = 1 →
           dotProduct (Q *ᵥ (s • e_pol)) (Q *ᵥ e_pol) = s ∧
-          (0 < dotProduct (Q *ᵥ (s • e_pol)) (Q *ᵥ e_pol) ↔ 0 < s) ∧
-          (dotProduct (Q *ᵥ (s • e_pol)) (Q *ᵥ e_pol) < 0 ↔ s < 0))) ∧
+          ((s = 1 ∨ s = -1) →
+            (0 < dotProduct (Q *ᵥ (s • e_pol)) (Q *ᵥ e_pol) ↔ s = 1) ∧
+            (dotProduct (Q *ᵥ (s • e_pol)) (Q *ᵥ e_pol) < 0 ↔ s = -1)))) ∧
       (∀ {k : ℕ} (x : Fin k → Fin D → ℝ) (lam : ℝ), 0 < lam →
         let M := regSPDMetric x lam
         let M' := regSPDMetric (fun i => Q *ᵥ x i) lam
@@ -1281,7 +1343,7 @@ theorem pure_geometric_episode_o_d_equivariance_vs_bitpacked_destruction :
           dotProduct (Q *ᵥ u) (M'⁻¹ *ᵥ (Q *ᵥ t)) = dotProduct u (M⁻¹ *ᵥ t) ∧
           spdSenseAlign M' (Q *ᵥ u) (Q *ᵥ t) = spdSenseAlign M u t ∧
           spdSenseAlign M'⁻¹ (Q *ᵥ u) (Q *ᵥ t) = spdSenseAlign M⁻¹ u t))) ∧
-    -- (b) Explicit D = 2 SO(2) bit-packed coordinate destruction counterexample
+    -- (b) Explicit D = 2 SO(2) coordinate-0 payload destruction model for bit-packed rows
     (IsOrthMat rot90_2 ∧
      rot90_2.det = 1 ∧
      (∀ v : Fin 2 → ℝ, v ≠ 0 → rot90_2 *ᵥ v ≠ v) ∧
@@ -1293,7 +1355,7 @@ theorem pure_geometric_episode_o_d_equivariance_vs_bitpacked_destruction :
      (∀ z : ℤ, z ≠ 0 →
        (rot90_2 *ᵥ ![(z : ℝ), 0]) 0 = 0 ∧
        (rot90_2 *ᵥ ![(z : ℝ), 0]) 0 ≠ (z : ℝ))) ∧
-    -- (c) Upstream Spine loheRHS invariance across O(D) vault transfers vs. bit-packed tie freeze
+    -- (c) Scalar drive injection into loheRHS: O(D) vault-transfer invariance vs. coordinate-0 tie freeze
     ((∀ {D k : ℕ} (Q : Matrix (Fin D) (Fin D) ℝ) (x : Fin k → Fin D → ℝ) (lam : ℝ)
         (w_tok w_seq w_pol w_spd : ℝ)
         (u_tok₁ v_tok₁ u_prev₁ u_cur₁ v_j₁ v_next₁ : Fin D → ℝ) (s₁ : ℝ) (e_pol₁ u_ctx₁ t_ctx₁ : Fin D → ℝ)
@@ -1354,7 +1416,8 @@ theorem pure_geometric_episode_o_d_equivariance_vs_bitpacked_destruction :
         rw [orth_dotProduct hQ, smul_dotProduct, smul_eq_mul]
       refine ⟨hpol, fun hunit => ?_⟩
       rw [hpol, hunit, mul_one]
-      exact ⟨rfl, Iff.rfl, Iff.rfl⟩
+      refine ⟨rfl, fun hs => ?_⟩
+      rcases hs with rfl | rfl <;> constructor <;> constructor <;> intro h <;> linarith
     · intro k x lam hlam
       dsimp only
       have hspd := regSPDMetric_spd_and_inv x hlam
@@ -1454,8 +1517,8 @@ theorem pure_geometric_episode_o_d_equivariance_vs_bitpacked_destruction :
 end PureGeometricEquivariance
 
 /-! ============================================================================
-    SECTION 3 — THEOREM 3: CLASS-LIFTED FIBER WALL CLEARANCE & Z₂ POLARITY
-    CONSERVATION BARRIER (LOHERHS + STUART–LANDAU SLCANONFLOW ROOTING)
+    SECTION 3 — THEOREM 3: FLOOR-LIFTED MARGIN CLEARANCE & LOGISTIC Z₂ POLARITY
+    GATING BARRIERS (SCALAR DRIVE INJECTION & MARGIN → μ COUPLING)
     ============================================================================ -/
 
 section ClassLiftedFiberAndPolarityBarrier
@@ -1650,13 +1713,14 @@ private lemma polNegMass_z2_barriers {V : Type} [DecidableEq V] {F N : Finset V}
   exact ⟨haff, hlim_aff, hneg_bd, hlim_neg, hmono⟩
 
 /-- **WAVE 25 THEOREM 3 (`.rooted` via `Foundation.Rung0.loheRHS` AND
-`Foundation.Rung0.SpineStuartLandau.slCanonFlow`):**
-Class-Lifted Fiber Authorization Clearing Arbitrarily Deep Memorized Train-Fact Rarity Walls
-(`Λ`-Independent Margin) and Exact Exponential `Z₂` Polarity Conservation Barriers, coupled
-directly into `twoOscAmpQuat` (`loheRHS` / `twoOscMotherEnergy`) and Stuart–Landau `slCanonFlow` /
-`PacemakerCycle`. -/
+`Foundation.Rung0.SpineStuartLandau.slCanonFlow`, scalar drive injection & `margin → μ` coupling):**
+Floor-Lifted Margin Clearance over Arbitrarily Deep Memorized Train-Fact Rarity Walls
+(`Λ`-Independent Margin + Explicit `withinClassPoEDist` Ratio Identity) and Exact Exponential
+Logistic `Z₂` Polarity Gating Barriers, coupled via scalar drive injection and `margin → μ`
+parameter coupling into `twoOscAmpQuat` (`loheRHS` / `twoOscMotherEnergy`) and Stuart–Landau
+`slCanonFlow` / `PacemakerCycle`. -/
 theorem class_lifted_fiber_wall_clearance_and_z2_polarity_barrier :
-    -- (a) Memorized train-fact rarity wall vs. Λ-independent class-lifted fiber authorization
+    -- (a) Memorized train-fact rarity wall vs. Λ-independent floor-lifted margin clearance + withinClassPoEDist ratio
     ((∀ (Λ ε β Δ : ℝ),
         (unliftedLogScore (-ε) β 0 < unliftedLogScore (-Λ) β Δ ↔ Λ - ε < β * Δ) ∧
         (0 < β → (unliftedLogScore (-ε) β 0 < unliftedLogScore (-Λ) β Δ ↔ (Λ - ε) / β < Δ)) ∧
@@ -1673,8 +1737,18 @@ theorem class_lifted_fiber_wall_clearance_and_z2_polarity_barrier :
         (Real.exp (ℓ_slot - δ) * Real.exp (β * Δ) / (Real.exp ℓ_tr * Real.exp (β * 0)) =
           Real.exp (β * Δ - (δ + (ℓ_tr - ℓ_slot)))) ∧
         (1 < Real.exp (ℓ_slot - δ) * Real.exp (β * Δ) / (Real.exp ℓ_tr * Real.exp (β * 0)) ↔
-          δ + (ℓ_tr - ℓ_slot) < β * Δ))) ∧
-    -- (b) Exact Z₂ polarity conservation barrier on negation subset N ⊆ F
+          δ + (ℓ_tr - ℓ_slot) < β * Δ)) ∧
+     (∀ {V : Type} [Fintype V] [DecidableEq V] (F : Finset V) (p E : V → ℝ) (β : ℝ),
+        IsPosSimplex p → 0 < classMass Fᶜ p →
+        ∀ c_new ∈ Fᶜ, ∀ c_tr ∈ Fᶜ,
+          withinClassPoEDist F p E β c_new / withinClassPoEDist F p E β c_tr =
+            (p c_new / p c_tr) * Real.exp (β * (E c_new - E c_tr)) ∧
+          (∀ (ℓ_slot ℓ_tr δ Δ : ℝ),
+            Real.log (p c_new) = ℓ_slot - δ → Real.log (p c_tr) = ℓ_tr →
+            E c_new = Δ → E c_tr = 0 →
+            (1 < withinClassPoEDist F p E β c_new / withinClassPoEDist F p E β c_tr ↔
+              δ + (ℓ_tr - ℓ_slot) < β * Δ)))) ∧
+    -- (b) Exact logistic Z₂ polarity gating barrier on negation subset N ⊆ F
     (∀ {V : Type} [DecidableEq V] (F N : Finset V) (p : V → ℝ),
       N ⊆ F → (∀ w ∈ F, 0 < p w) → 0 < classMass N p → 0 < classMass (F \ N) p →
       (∀ η : ℝ,
@@ -1686,39 +1760,47 @@ theorem class_lifted_fiber_wall_clearance_and_z2_polarity_barrier :
           (Real.log (classMass N p) + η) - Real.log (classMass (F \ N) p)) ∧
       (∀ κ_pos : ℝ,
         polNegMass F N p (-κ_pos) < (classMass N p / classMass (F \ N) p) * Real.exp (-κ_pos) ∧
-        polNegMass F N p (-κ_pos) ≤ (classMass N p / classMass (F \ N) p) * Real.exp (-κ_pos) ∧
         (classMass N p ≤ classMass (F \ N) p →
-          polNegMass F N p (-κ_pos) ≤ Real.exp (-κ_pos))) ∧
+          polNegMass F N p (-κ_pos) < Real.exp (-κ_pos))) ∧
       Tendsto (fun κ : ℝ => polNegMass F N p (-κ)) atTop (nhds 0) ∧
       (∀ κ_neg : ℝ,
-        1 - (classMass (F \ N) p / classMass N p) * Real.exp (-κ_neg) < polNegMass F N p κ_neg ∧
-        1 - (classMass (F \ N) p / classMass N p) * Real.exp (-κ_neg) ≤ polNegMass F N p κ_neg) ∧
+        1 - (classMass (F \ N) p / classMass N p) * Real.exp (-κ_neg) < polNegMass F N p κ_neg) ∧
       Tendsto (fun κ : ℝ => polNegMass F N p κ) atTop (nhds 1) ∧
       (∀ η₁ η₂ : ℝ, η₁ < η₂ → polNegMass F N p η₁ < polNegMass F N p η₂)) ∧
-    -- (c) Upstream Spine loheRHS + Stuart–Landau slCanonFlow coupling
-    ((∀ (Λ ε ℓ_slot ℓ_tr δ β Δ s ω c_nl φ₀ r₁ r₂ : ℝ),
-        ℓ_slot ≤ ℓ_tr → 0 ≤ δ → 0 < s → 0 < r₁ → 0 < r₂ →
-        δ + (ℓ_tr - ℓ_slot) < β * Δ → ε + β * Δ < Λ →
+    -- (c) Scalar drive injection & margin → μ coupling into loheRHS + Stuart–Landau slCanonFlow
+    ((∀ (Λ ε ℓ_slot δ β Δ s ω c_nl φ₀ r₁ r₂ : ℝ),
+        ℓ_slot ≤ -ε → 0 ≤ δ → 0 < s → 0 < r₁ → 0 < r₂ →
+        δ + ((-ε) - ℓ_slot) < β * Δ → ε + β * Δ < Λ →
         let g_lift := classLiftedLogScore (-Λ) ℓ_slot δ β Δ
-        let g_tr := classLiftedLogScore ℓ_tr ℓ_slot δ β 0
+        let g_tr := classLiftedLogScore (-ε) ℓ_slot δ β 0
         let g_unlift := unliftedLogScore (-Λ) β Δ
         let g_tr_raw := unliftedLogScore (-ε) β 0
         let q_lift := twoOscAmpQuatW25 r₁ r₂ g_lift g_tr
         let q_unlift := twoOscAmpQuatW25 r₁ r₂ g_unlift g_tr_raw
         let μ_lift := g_lift - g_tr
         let μ_unlift := g_unlift - g_tr_raw
-        -- Lifted fiber wins in loheRHS (strict dissipation, re -> 1)
+        -- Both lifted and unlifted regimes compete against the exact same memorized collocation prior -ε
+        g_tr = g_tr_raw ∧
+        -- Floor-lifted fiber wins in loheRHS (ODE, twoOscMotherEnergy dissipation, re -> 1)
         (∀ τ : ℝ, HasDerivAt q_lift (loheRHS (q_lift τ) (-diagDriveQuatW25 ![g_lift, g_tr, 0, 0] (q_lift τ))) τ) ∧
+        (∀ τ : ℝ, HasDerivAt (fun t => twoOscMotherEnergyW25 g_lift g_tr (q_lift t))
+          (-(‖loheRHS (q_lift τ) (-diagDriveQuatW25 ![g_lift, g_tr, 0, 0] (q_lift τ))‖ ^ 2)) τ) ∧
         (∀ τ : ℝ, -(‖loheRHS (q_lift τ) (-diagDriveQuatW25 ![g_lift, g_tr, 0, 0] (q_lift τ))‖ ^ 2) < 0) ∧
         Tendsto (fun τ : ℝ => (q_lift τ).re) atTop (nhds 1) ∧
         Tendsto (fun τ : ℝ => (q_lift τ).imI) atTop (nhds 0) ∧
-        -- Unlifted rare entity loses to memorized train collocation in loheRHS (re -> 0, imI -> 1)
+        -- Unlifted rare entity loses to the same memorized train collocation in loheRHS (re -> 0, imI -> 1)
+        (∀ τ : ℝ, HasDerivAt q_unlift (loheRHS (q_unlift τ) (-diagDriveQuatW25 ![g_unlift, g_tr_raw, 0, 0] (q_unlift τ))) τ) ∧
+        (∀ τ : ℝ, HasDerivAt (fun t => twoOscMotherEnergyW25 g_unlift g_tr_raw (q_unlift t))
+          (-(‖loheRHS (q_unlift τ) (-diagDriveQuatW25 ![g_unlift, g_tr_raw, 0, 0] (q_unlift τ))‖ ^ 2)) τ) ∧
         (∀ τ : ℝ, -(‖loheRHS (q_unlift τ) (-diagDriveQuatW25 ![g_unlift, g_tr_raw, 0, 0] (q_unlift τ))‖ ^ 2) < 0) ∧
         Tendsto (fun τ : ℝ => (q_unlift τ).re) atTop (nhds 0) ∧
         Tendsto (fun τ : ℝ => (q_unlift τ).imI) atTop (nhds 1) ∧
-        -- Cleared lifted margin engages linearly stable positive slCanonFlow limit cycle
+        -- Cleared lifted margin μ_lift > 0 engages linearly stable positive slCanonFlow limit cycle
         (0 < μ_lift ∧
          0 < PacemakerCycle.rhoPlus μ_lift 0 s ∧
+         HasDerivAt (PacemakerCycle.radialRate μ_lift 0 s)
+           (-2 * PacemakerCycle.rhoPlus μ_lift 0 s * Real.sqrt ((0 : ℝ) ^ 2 + 4 * μ_lift * s))
+           (PacemakerCycle.rhoPlus μ_lift 0 s) ∧
          -2 * PacemakerCycle.rhoPlus μ_lift 0 s * Real.sqrt ((0 : ℝ) ^ 2 + 4 * μ_lift * s) < 0 ∧
          ∀ t : ℝ,
            HasDerivAt (fun τ => SpineStuartLandau.cart
@@ -1727,7 +1809,7 @@ theorem class_lifted_fiber_wall_clearance_and_z2_polarity_barrier :
                (fun _ => μ_lift) (fun _ => 0) (fun _ => s)
                (fun _ : Fin 1 =>
                  PacemakerCycle.cycleOsc ω c_nl (PacemakerCycle.rhoPlus μ_lift 0 s) φ₀ t) 0) t) ∧
-        -- Blocked unlifted rare entity is subcritical in slCanonFlow and globally exponentially suppressed
+        -- Blocked unlifted rare entity μ_unlift < 0 is subcritical in slCanonFlow and globally suppressed
         (μ_unlift < 0 ∧
          (∀ ρ : ℝ, 0 < ρ → PacemakerCycle.radialRate μ_unlift 0 s ρ < 0) ∧
          (∀ (ρ : ℝ → ℝ),
@@ -1748,15 +1830,21 @@ theorem class_lifted_fiber_wall_clearance_and_z2_polarity_barrier :
         let q_aff := twoOscAmpQuatW25 r₁ r₂ g_neg_off g_aff
         -- Negated clause: negation mass > 1/2 and loheRHS drives re -> 1, imI -> 0
         (1 / 2 < polNegMass F N p κ_neg ∧
+         (∀ τ : ℝ, HasDerivAt q_neg (loheRHS (q_neg τ) (-diagDriveQuatW25 ![g_neg_on, g_aff, 0, 0] (q_neg τ))) τ) ∧
+         (∀ τ : ℝ, HasDerivAt (fun t => twoOscMotherEnergyW25 g_neg_on g_aff (q_neg t))
+           (-(‖loheRHS (q_neg τ) (-diagDriveQuatW25 ![g_neg_on, g_aff, 0, 0] (q_neg τ))‖ ^ 2)) τ) ∧
          (∀ τ : ℝ, -(‖loheRHS (q_neg τ) (-diagDriveQuatW25 ![g_neg_on, g_aff, 0, 0] (q_neg τ))‖ ^ 2) < 0) ∧
          Tendsto (fun τ : ℝ => (q_neg τ).re) atTop (nhds 1) ∧
          Tendsto (fun τ : ℝ => (q_neg τ).imI) atTop (nhds 0)) ∧
         -- Affirmative clause: negation mass < 1/2 and loheRHS drives re -> 0, imI -> 1
         (polNegMass F N p (-κ_pos) < 1 / 2 ∧
+         (∀ τ : ℝ, HasDerivAt q_aff (loheRHS (q_aff τ) (-diagDriveQuatW25 ![g_neg_off, g_aff, 0, 0] (q_aff τ))) τ) ∧
+         (∀ τ : ℝ, HasDerivAt (fun t => twoOscMotherEnergyW25 g_neg_off g_aff (q_aff t))
+           (-(‖loheRHS (q_aff τ) (-diagDriveQuatW25 ![g_neg_off, g_aff, 0, 0] (q_aff τ))‖ ^ 2)) τ) ∧
          (∀ τ : ℝ, -(‖loheRHS (q_aff τ) (-diagDriveQuatW25 ![g_neg_off, g_aff, 0, 0] (q_aff τ))‖ ^ 2) < 0) ∧
          Tendsto (fun τ : ℝ => (q_aff τ).re) atTop (nhds 0) ∧
          Tendsto (fun τ : ℝ => (q_aff τ).imI) atTop (nhds 1)))) ∧
-    -- (d) Concrete deterministic witnesses (rarity clearance + Fin 2 Z₂ polarity barrier)
+    -- (d) Concrete deterministic witnesses (rarity clearance + Fin 2 logistic Z₂ polarity barrier)
     ((unliftedLogScore (-20) 2 3 < unliftedLogScore (-1) 2 0 ∧
       classLiftedLogScore (-1) (-2) 1 2 0 < classLiftedLogScore (-20) (-2) 1 2 3 ∧
       classLiftedLogScore (-20) (-2) 1 2 3 - classLiftedLogScore (-1) (-2) 1 2 0 = 4 ∧
@@ -1771,7 +1859,7 @@ theorem class_lifted_fiber_wall_clearance_and_z2_polarity_barrier :
       (∀ κ : ℝ, 1 - 3 * Real.exp (-κ) < polNegMass F_w N_w p_w κ))) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- Part (a)
-    refine ⟨?_, ?_⟩
+    refine ⟨?_, ?_, ?_⟩
     · intro Λ ε β Δ
       unfold unliftedLogScore
       refine ⟨by constructor <;> intro h <;> linarith, fun hβ => ?_, fun h => by linarith⟩
@@ -1798,39 +1886,60 @@ theorem class_lifted_fiber_wall_clearance_and_z2_polarity_barrier :
         constructor <;> intro h <;> linarith
       · rw [hexp_ratio, Real.one_lt_exp_iff]
         constructor <;> intro h <;> linarith
+    · intro V _ _ F p E β hp hPC c_new hc_new c_tr hc_tr
+      have hZC : 0 < contentZ F p E β := contentZ_pos hp.1 hPC β
+      have hratio : withinClassPoEDist F p E β c_new / withinClassPoEDist F p E β c_tr =
+          (p c_new / p c_tr) * Real.exp (β * (E c_new - E c_tr)) := by
+        simp only [withinClassPoEDist, hc_new, hc_tr, ↓reduceIte]
+        have hsub : Real.exp (β * (E c_new - E c_tr)) =
+            Real.exp (β * E c_new) / Real.exp (β * E c_tr) := by
+          rw [mul_sub, Real.exp_sub]
+        rw [hsub]
+        field_simp [hZC.ne', hPC.ne', (hp.1 c_tr).ne', (Real.exp_pos (β * E c_tr)).ne']
+      refine ⟨hratio, fun ℓ_slot ℓ_tr δ Δ hlog_new hlog_tr hE_new hE_tr => ?_⟩
+      rw [hratio, hE_new, hE_tr, sub_zero]
+      have hp_new : p c_new = Real.exp (ℓ_slot - δ) := by
+        rw [← hlog_new, Real.exp_log (hp.1 c_new)]
+      have hp_tr : p c_tr = Real.exp ℓ_tr := by
+        rw [← hlog_tr, Real.exp_log (hp.1 c_tr)]
+      rw [hp_new, hp_tr, ← Real.exp_sub, ← Real.exp_add, Real.one_lt_exp_iff]
+      constructor <;> intro h <;> linarith
   · -- Part (b)
     intro V _ F N p hNF hpF hPN hPA
     have hbar := polNegMass_z2_barriers hNF hpF hPN hPA
-    refine ⟨fun η => ?_, fun κ => ?_, hbar.2.1, fun κ => ?_, hbar.2.2.2.1, hbar.2.2.2.2⟩
+    refine ⟨fun η => ?_, fun κ => ?_, hbar.2.1, fun κ => hbar.2.2.1 κ, hbar.2.2.2.1, hbar.2.2.2.2⟩
     · have h := polNegMass_props hNF hpF hPN hPA η
       exact ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.2.2⟩
-    · exact ⟨(hbar.1 κ).1, (hbar.1 κ).1.le, fun hle => ((hbar.1 κ).2 hle).le⟩
-    · exact ⟨hbar.2.2.1 κ, (hbar.2.2.1 κ).le⟩
-  · -- Part (c) Upstream Spine loheRHS + Stuart–Landau slCanonFlow coupling
+    · exact ⟨(hbar.1 κ).1, fun hle => (hbar.1 κ).2 hle⟩
+  · -- Part (c) Scalar drive injection & margin → μ coupling into loheRHS + Stuart–Landau slCanonFlow
     refine ⟨?_, ?_⟩
-    · intro Λ ε ℓ_slot ℓ_tr δ β Δ s ω c_nl φ₀ r₁ r₂ hslot hδ hs hr₁ hr₂ hclear hwall
+    · intro Λ ε ℓ_slot δ β Δ s ω c_nl φ₀ r₁ r₂ hslot hδ hs hr₁ hr₂ hclear hwall
       dsimp only
-      have htr_lift : classLiftedLogPrior ℓ_tr ℓ_slot δ = ℓ_tr := max_eq_left (by linarith)
+      have htr_lift : classLiftedLogPrior (-ε) ℓ_slot δ = -ε := max_eq_left (by linarith)
+      have hsame_tr : classLiftedLogScore (-ε) ℓ_slot δ β 0 = unliftedLogScore (-ε) β 0 := by
+        unfold classLiftedLogScore unliftedLogScore; rw [htr_lift]
       have hfloor_le : ℓ_slot - δ ≤ classLiftedLogPrior (-Λ) ℓ_slot δ := le_max_right _ _
-      have hgt_lift : classLiftedLogScore ℓ_tr ℓ_slot δ β 0 <
+      have hgt_lift : classLiftedLogScore (-ε) ℓ_slot δ β 0 <
           classLiftedLogScore (-Λ) ℓ_slot δ β Δ := by
         unfold classLiftedLogScore; rw [htr_lift]; linarith
       have hlt_unlift : unliftedLogScore (-Λ) β Δ < unliftedLogScore (-ε) β 0 := by
         unfold unliftedLogScore; linarith
       have hpack_l := twoOsc_core_w25 hr₁ hr₂
-        (classLiftedLogScore (-Λ) ℓ_slot δ β Δ) (classLiftedLogScore ℓ_tr ℓ_slot δ β 0)
+        (classLiftedLogScore (-Λ) ℓ_slot δ β Δ) (classLiftedLogScore (-ε) ℓ_slot δ β 0)
       have hpack_u := twoOsc_core_w25 hr₁ hr₂
         (unliftedLogScore (-Λ) β Δ) (unliftedLogScore (-ε) β 0)
       have hμ_l : 0 < classLiftedLogScore (-Λ) ℓ_slot δ β Δ -
-          classLiftedLogScore ℓ_tr ℓ_slot δ β 0 := sub_pos.mpr hgt_lift
+          classLiftedLogScore (-ε) ℓ_slot δ β 0 := sub_pos.mpr hgt_lift
       have hμ_u : unliftedLogScore (-Λ) β Δ - unliftedLogScore (-ε) β 0 < 0 :=
         sub_neg.mpr hlt_unlift
       have hsl_l := supercritical_sl_cycle_w25 (ω := ω) (c := c_nl) (φ₀ := φ₀) hμ_l hs
       have hsl_u := subcritical_sl_silence_w25 hμ_u hs
-      exact ⟨hpack_l.ode, hpack_l.gt_diss hgt_lift, hpack_l.gt_re_lim hgt_lift,
+      exact ⟨hsame_tr,
+        hpack_l.ode, hpack_l.energy_deriv, hpack_l.gt_diss hgt_lift, hpack_l.gt_re_lim hgt_lift,
         hpack_l.gt_im_lim hgt_lift,
-        hpack_u.lt_diss hlt_unlift, hpack_u.lt_re_lim hlt_unlift, hpack_u.lt_im_lim hlt_unlift,
-        ⟨hμ_l, hsl_l.1, hsl_l.2.1.2, hsl_l.2.2⟩,
+        hpack_u.ode, hpack_u.energy_deriv, hpack_u.lt_diss hlt_unlift, hpack_u.lt_re_lim hlt_unlift,
+        hpack_u.lt_im_lim hlt_unlift,
+        ⟨hμ_l, hsl_l.1, hsl_l.2.1.1, hsl_l.2.1.2, hsl_l.2.2⟩,
         ⟨hμ_u, hsl_u.1, hsl_u.2⟩⟩
     · intro V _ F N p κ_pos κ_neg r₁ r₂ hNF hpF hPN hPA hr₁ hr₂ hκp hκn
       dsimp only
@@ -1874,10 +1983,10 @@ theorem class_lifted_fiber_wall_clearance_and_z2_polarity_barrier :
         (Real.log (classMass (F \ N) p))
       have hpack_aff := twoOsc_core_w25 hr₁ hr₂ (Real.log (classMass N p) - κ_pos)
         (Real.log (classMass (F \ N) p))
-      exact ⟨⟨hmass_neg, hpack_neg.gt_diss hgt_neg, hpack_neg.gt_re_lim hgt_neg,
-          hpack_neg.gt_im_lim hgt_neg⟩,
-        ⟨hmass_aff, hpack_aff.lt_diss hlt_aff, hpack_aff.lt_re_lim hlt_aff,
-          hpack_aff.lt_im_lim hlt_aff⟩⟩
+      exact ⟨⟨hmass_neg, hpack_neg.ode, hpack_neg.energy_deriv, hpack_neg.gt_diss hgt_neg,
+          hpack_neg.gt_re_lim hgt_neg, hpack_neg.gt_im_lim hgt_neg⟩,
+        ⟨hmass_aff, hpack_aff.ode, hpack_aff.energy_deriv, hpack_aff.lt_diss hlt_aff,
+          hpack_aff.lt_re_lim hlt_aff, hpack_aff.lt_im_lim hlt_aff⟩⟩
   · -- Part (d) Concrete deterministic witnesses
     refine ⟨by unfold unliftedLogScore classLiftedLogScore classLiftedLogPrior; norm_num, ?_⟩
     dsimp only
@@ -1998,11 +2107,7 @@ private lemma witness_anti2_facts :
     (∀ k : Fin 2, IsOrthMat (M_anti2 k) ∧ (M_anti2 k).det = 1) ∧
     (∑ k : Fin 2, piHalf2 k • M_anti2 k = 0) ∧
     (∀ R_bar : Matrix (Fin 2) (Fin 2) ℝ, staticAlign piHalf2 M_anti2 R_bar = 0) ∧
-    routedAlign piHalf2 M_anti2 M_anti2 = 2 ∧
-    frobInner (M_anti2 0) rot90_2 = 0 ∧
-    frobInner (M_anti2 1) rot90_2 = 0 ∧
-    frobInner (M_anti2 0) (M_anti2 0) = 2 ∧
-    frobInner (M_anti2 1) (M_anti2 0) = -2 := by
+    routedAlign piHalf2 M_anti2 M_anti2 = 2 := by
   have hpi_pos : ∀ k : Fin 2, 0 < piHalf2 k := fun k => by fin_cases k <;> norm_num [piHalf2]
   have hpi_sum : ∑ k : Fin 2, piHalf2 k = 1 := by rw [Fin.sum_univ_two]; norm_num [piHalf2]
   have horth : ∀ k : Fin 2, IsOrthMat (M_anti2 k) ∧ (M_anti2 k).det = 1 := by
@@ -2026,15 +2131,7 @@ private lemma witness_anti2_facts :
     unfold routedAlign
     rw [Fin.sum_univ_two, frobInner_orth_self (horth 0).1, frobInner_orth_self (horth 1).1]
     norm_num [piHalf2]
-  have hrot0 : frobInner (M_anti2 0) rot90_2 = 0 := by
-    simp [frobInner, M_anti2, rot90_2, Fin.sum_univ_two]
-  have hrot1 : frobInner (M_anti2 1) rot90_2 = 0 := by
-    simp [frobInner, M_anti2, rot90_2, Fin.sum_univ_two]
-  have h00 : frobInner (M_anti2 0) (M_anti2 0) = 2 := by
-    simpa using frobInner_orth_self (horth 0).1
-  have h10 : frobInner (M_anti2 1) (M_anti2 0) = -2 := by
-    simp [frobInner, M_anti2, Fin.sum_univ_two]; norm_num
-  exact ⟨hpi_pos, hpi_sum, horth, hpool, hstat0, hrout, hrot0, hrot1, h00, h10⟩
+  exact ⟨hpi_pos, hpi_sum, horth, hpool, hstat0, hrout⟩
 
 private lemma witness_rot2_facts :
     (∀ k : Fin 2, IsOrthMat (M_rot2 k) ∧ (M_rot2 k).det = 1) ∧
@@ -2045,8 +2142,6 @@ private lemma witness_rot2_facts :
     staticAlign piHalf2 M_rot2 rot45_2 = Real.sqrt 2 ∧
     frobInner (M_rot2 0) rot45_2 = Real.sqrt 2 ∧
     frobInner (M_rot2 1) rot45_2 = Real.sqrt 2 ∧
-    frobInner (M_rot2 0) (M_rot2 0) = 2 ∧
-    frobInner (M_rot2 1) (M_rot2 0) = 0 ∧
     routedAlign piHalf2 M_rot2 M_rot2 = 2 ∧
     Real.sqrt 2 < 2 := by
   have horth : ∀ k : Fin 2, IsOrthMat (M_rot2 k) ∧ (M_rot2 k).det = 1 := by
@@ -2093,9 +2188,6 @@ private lemma witness_rot2_facts :
     unfold staticAlign
     rw [Fin.sum_univ_two, hf0, hf1]
     simp [piHalf2]; ring
-  have h00 : frobInner (M_rot2 0) (M_rot2 0) = 2 := by simpa using frobInner_orth_self (horth 0).1
-  have h10 : frobInner (M_rot2 1) (M_rot2 0) = 0 := by
-    simp [frobInner, M_rot2, rot90_2, Fin.sum_univ_two]
   have hrout : routedAlign piHalf2 M_rot2 M_rot2 = 2 := by
     unfold routedAlign
     rw [Fin.sum_univ_two, frobInner_orth_self (horth 0).1, frobInner_orth_self (horth 1).1]
@@ -2103,39 +2195,43 @@ private lemma witness_rot2_facts :
   have hsqrt_lt : Real.sqrt 2 < 2 := by
     have hpos := Real.sqrt_nonneg 2
     nlinarith [hsq2]
-  exact ⟨horth, hdet_pool, hrot45_orth, hrot45_det, hstat_le, hstat45, hf0, hf1, h00, h10, hrout,
-    hsqrt_lt⟩
+  exact ⟨horth, hdet_pool, hrot45_orth, hrot45_det, hstat_le, hstat45, hf0, hf1, hrout, hsqrt_lt⟩
 
-/-- **WAVE 25 THEOREM 4 (`Weld 2`, `.rooted` via `Foundation.Rung0.loheRHS`):**
+/-- **WAVE 25 THEOREM 4 (`Weld 2`, `.rooted` via `Foundation.Rung0.loheRHS`, scalar drive injection):**
 Dynamic Context-Conditioned `O(D)` Routing Strict Alignment Gain over Every Static Global
-Orthogonal Operator — proved universally for arbitrary `D, K` and witnessed on both antipodal
-`(I, -I)` (`0 < 2`) and non-degenerate `(I, rot90)` (`≤ √2 < 2`, attained by `R_45`) `D = 2, K = 2`
-families, coupled directly into `twoOscAmpQuat` (`loheRHS` / `twoOscMotherEnergy`). -/
+Orthogonal Operator — proved universally for arbitrary `D, K` (with explicit `O(D)` Frobenius
+ceiling `frobInner Q R ≤ D`) and witnessed on both antipodal `(I, -I)` (`0 < 2`) and non-degenerate
+`(I, rot90)` (`≤ √2 < 2`, attained by `R_45`) `D = 2, K = 2` families, coupled via scalar drive
+injection into `twoOscAmpQuat` (`loheRHS` / `twoOscMotherEnergy`), plus a separately labelled
+`static_opt_symmetry_tie` at `rot45_2`. -/
 theorem dynamic_context_conditioned_routing_strict_alignment_gain :
-    -- (a) Universal dominance, strict inequality, pooled-moment reduction & orthogonal-regime theorem
-    (∀ {D K : ℕ} (π : Fin K → ℝ) (M : Fin K → Matrix (Fin D) (Fin D) ℝ),
-      (∀ k : Fin K, 0 < π k) → (∑ k : Fin K, π k = 1) →
-      (∀ R_bar : Matrix (Fin D) (Fin D) ℝ,
-        staticAlign π M R_bar = frobInner (∑ k : Fin K, π k • M k) R_bar) ∧
-      (∀ (R_bar : Matrix (Fin D) (Fin D) ℝ) (R_loc : Fin K → Matrix (Fin D) (Fin D) ℝ),
-        (∀ k : Fin K, frobInner (M k) R_bar ≤ frobInner (M k) (R_loc k)) →
-        staticAlign π M R_bar ≤ routedAlign π M R_loc ∧
-        ((∃ k₀ : Fin K, frobInner (M k₀) R_bar < frobInner (M k₀) (R_loc k₀)) →
-          staticAlign π M R_bar < routedAlign π M R_loc)) ∧
-      ((∀ k : Fin K, IsOrthMat (M k)) →
-        routedAlign π M M = (D : ℝ) ∧
-        (∀ R_bar : Matrix (Fin D) (Fin D) ℝ, IsOrthMat R_bar →
-          staticAlign π M R_bar ≤ (D : ℝ)) ∧
-        ((∃ k₁ k₂ : Fin K, M k₁ ≠ M k₂) →
-          ∀ R_bar : Matrix (Fin D) (Fin D) ℝ, IsOrthMat R_bar →
-            staticAlign π M R_bar < routedAlign π M M))) ∧
+    -- (a) Universal O(D) Frobenius ceiling, pooled-moment reduction, per-regime dominance & orthogonal-regime theorem
+    ((∀ {D : ℕ} (Q R : Matrix (Fin D) (Fin D) ℝ),
+        IsOrthMat Q → IsOrthMat R →
+        frobInner Q R ≤ (D : ℝ) ∧ (frobInner Q R = (D : ℝ) ↔ R = Q)) ∧
+     (∀ {D K : ℕ} (π : Fin K → ℝ) (M : Fin K → Matrix (Fin D) (Fin D) ℝ),
+        (∀ k : Fin K, 0 < π k) → (∑ k : Fin K, π k = 1) →
+        (∀ R_bar : Matrix (Fin D) (Fin D) ℝ,
+          staticAlign π M R_bar = frobInner (∑ k : Fin K, π k • M k) R_bar) ∧
+        (∀ (R_bar : Matrix (Fin D) (Fin D) ℝ) (R_loc : Fin K → Matrix (Fin D) (Fin D) ℝ),
+          (∀ k : Fin K, frobInner (M k) R_bar ≤ frobInner (M k) (R_loc k)) →
+          staticAlign π M R_bar ≤ routedAlign π M R_loc ∧
+          ((∃ k₀ : Fin K, frobInner (M k₀) R_bar < frobInner (M k₀) (R_loc k₀)) →
+            staticAlign π M R_bar < routedAlign π M R_loc)) ∧
+        ((∀ k : Fin K, IsOrthMat (M k)) →
+          routedAlign π M M = (D : ℝ) ∧
+          (∀ R_bar : Matrix (Fin D) (Fin D) ℝ, IsOrthMat R_bar →
+            staticAlign π M R_bar ≤ (D : ℝ)) ∧
+          ((∃ k₁ k₂ : Fin K, M k₁ ≠ M k₂) →
+            ∀ R_bar : Matrix (Fin D) (Fin D) ℝ, IsOrthMat R_bar →
+              staticAlign π M R_bar < routedAlign π M M)))) ∧
     -- (b) Concrete D = 2, K = 2 witnesses: antipodal (I, -I) AND non-degenerate (I, rot90)
     (((∀ k : Fin 2, 0 < piHalf2 k) ∧ (∑ k : Fin 2, piHalf2 k = 1)) ∧
      ((∀ k : Fin 2, IsOrthMat (M_anti2 k) ∧ (M_anti2 k).det = 1) ∧
       (∑ k : Fin 2, piHalf2 k • M_anti2 k = 0) ∧
       (∀ R_bar : Matrix (Fin 2) (Fin 2) ℝ, staticAlign piHalf2 M_anti2 R_bar = 0) ∧
       routedAlign piHalf2 M_anti2 M_anti2 = 2 ∧
-      (∀ R_bar : Matrix (Fin 2) (Fin 2) ℝ, IsOrthMat R_bar →
+      (∀ R_bar : Matrix (Fin 2) (Fin 2) ℝ,
         staticAlign piHalf2 M_anti2 R_bar < routedAlign piHalf2 M_anti2 M_anti2)) ∧
      ((∀ k : Fin 2, IsOrthMat (M_rot2 k) ∧ (M_rot2 k).det = 1) ∧
       (∑ k : Fin 2, piHalf2 k • M_rot2 k).det = 1 / 2 ∧
@@ -2145,7 +2241,7 @@ theorem dynamic_context_conditioned_routing_strict_alignment_gain :
         staticAlign piHalf2 M_rot2 R_bar < routedAlign piHalf2 M_rot2 M_rot2) ∧
       staticAlign piHalf2 M_rot2 rot45_2 = Real.sqrt 2 ∧
       routedAlign piHalf2 M_rot2 M_rot2 = 2)) ∧
-    -- (c) Upstream Spine loheRHS coupling: routed strict dissipation vs. static symmetric tie freeze
+    -- (c) Scalar drive injection into loheRHS: genuine routed-vs-static comparisons + separate static_opt_symmetry_tie
     ((∀ {D K : ℕ} (π : Fin K → ℝ) (M : Fin K → Matrix (Fin D) (Fin D) ℝ)
         (R_bar : Matrix (Fin D) (Fin D) ℝ) (R_loc : Fin K → Matrix (Fin D) (Fin D) ℝ)
         (r₁ r₂ : ℝ),
@@ -2173,43 +2269,54 @@ theorem dynamic_context_conditioned_routing_strict_alignment_gain :
         let g₂ := staticAlign π M R_bar
         let q := twoOscAmpQuatW25 r₁ r₂ g₁ g₂
         g₁ = (D : ℝ) ∧ g₂ < g₁ ∧
+        (∀ τ : ℝ, HasDerivAt q (loheRHS (q τ) (-diagDriveQuatW25 ![g₁, g₂, 0, 0] (q τ))) τ) ∧
+        (∀ τ : ℝ, HasDerivAt (fun t => twoOscMotherEnergyW25 g₁ g₂ (q t))
+          (-(‖loheRHS (q τ) (-diagDriveQuatW25 ![g₁, g₂, 0, 0] (q τ))‖ ^ 2)) τ) ∧
         (∀ τ : ℝ, -(‖loheRHS (q τ) (-diagDriveQuatW25 ![g₁, g₂, 0, 0] (q τ))‖ ^ 2) < 0) ∧
         Tendsto (fun τ : ℝ => (q τ).re) atTop (nhds 1) ∧
         Tendsto (fun τ : ℝ => (q τ).imI) atTop (nhds 0)) ∧
-     -- Per-regime discrimination on non-degenerate (I, rot90): routed (2, 0) dissipates vs. R_45 (√2, √2) freezes at loheRHS = 0
-     (∀ (r₁ r₂ : ℝ), 0 < r₁ → 0 < r₂ →
-       let g_r1 := frobInner (M_rot2 0) (M_rot2 0)
-       let g_r2 := frobInner (M_rot2 1) (M_rot2 0)
-       let g_s1 := frobInner (M_rot2 0) rot45_2
-       let g_s2 := frobInner (M_rot2 1) rot45_2
-       let q_routed := twoOscAmpQuatW25 r₁ r₂ g_r1 g_r2
-       let q_static := twoOscAmpQuatW25 r₁ r₂ g_s1 g_s2
-       g_r1 = 2 ∧ g_r2 = 0 ∧ g_s1 = Real.sqrt 2 ∧ g_s2 = Real.sqrt 2 ∧
-       (∀ τ : ℝ, HasDerivAt q_routed
-         (loheRHS (q_routed τ) (-diagDriveQuatW25 ![g_r1, g_r2, 0, 0] (q_routed τ))) τ) ∧
-       (∀ τ : ℝ, -(‖loheRHS (q_routed τ) (-diagDriveQuatW25 ![g_r1, g_r2, 0, 0] (q_routed τ))‖ ^ 2) < 0) ∧
-       Tendsto (fun τ : ℝ => (q_routed τ).re) atTop (nhds 1) ∧
-       Tendsto (fun τ : ℝ => (q_routed τ).imI) atTop (nhds 0) ∧
-       (∀ τ : ℝ, q_static τ = q_static 0) ∧
-       (∀ τ : ℝ, loheRHS (q_static τ) (-diagDriveQuatW25 ![g_s1, g_s2, 0, 0] (q_static τ)) = 0) ∧
-       (∀ τ : ℝ, -(‖loheRHS (q_static τ) (-diagDriveQuatW25 ![g_s1, g_s2, 0, 0] (q_static τ))‖ ^ 2) = 0)) ∧
-     -- Per-regime discrimination on antipodal (I, -I): routed (2, -2) dissipates vs. rot90_2 (0, 0) freezes at loheRHS = 0
-     (∀ (r₁ r₂ : ℝ), 0 < r₁ → 0 < r₂ →
-       let g_r1 := frobInner (M_anti2 0) (M_anti2 0)
-       let g_r2 := frobInner (M_anti2 1) (M_anti2 0)
-       let g_s1 := frobInner (M_anti2 0) rot90_2
-       let g_s2 := frobInner (M_anti2 1) rot90_2
-       let q_routed := twoOscAmpQuatW25 r₁ r₂ g_r1 g_r2
-       let q_static := twoOscAmpQuatW25 r₁ r₂ g_s1 g_s2
-       g_r1 = 2 ∧ g_r2 = -2 ∧ g_s1 = 0 ∧ g_s2 = 0 ∧
-       (∀ τ : ℝ, -(‖loheRHS (q_routed τ) (-diagDriveQuatW25 ![g_r1, g_r2, 0, 0] (q_routed τ))‖ ^ 2) < 0) ∧
-       Tendsto (fun τ : ℝ => (q_routed τ).re) atTop (nhds 1) ∧
-       (∀ τ : ℝ, q_static τ = q_static 0) ∧
-       (∀ τ : ℝ, loheRHS (q_static τ) (-diagDriveQuatW25 ![g_s1, g_s2, 0, 0] (q_static τ)) = 0))) := by
+     -- Clause (iii): Non-degenerate (I, rot90): genuine routedAlign (2) vs staticAlign (≤ √2) for EVERY R_bar ∈ O(2),
+     -- plus separate static_opt_symmetry_tie showing rot45_2's equal regime scores (√2, √2) freeze loheRHS = 0
+     ((∀ (R_bar : Matrix (Fin 2) (Fin 2) ℝ) (r₁ r₂ : ℝ),
+         IsOrthMat R_bar → 0 < r₁ → 0 < r₂ →
+         let g_routed := routedAlign piHalf2 M_rot2 M_rot2
+         let g_static := staticAlign piHalf2 M_rot2 R_bar
+         let q := twoOscAmpQuatW25 r₁ r₂ g_routed g_static
+         g_routed = 2 ∧ g_static ≤ Real.sqrt 2 ∧ g_static < g_routed ∧
+         (∀ τ : ℝ, HasDerivAt q (loheRHS (q τ) (-diagDriveQuatW25 ![g_routed, g_static, 0, 0] (q τ))) τ) ∧
+         (∀ τ : ℝ, HasDerivAt (fun t => twoOscMotherEnergyW25 g_routed g_static (q t))
+           (-(‖loheRHS (q τ) (-diagDriveQuatW25 ![g_routed, g_static, 0, 0] (q τ))‖ ^ 2)) τ) ∧
+         (∀ τ : ℝ, -(‖loheRHS (q τ) (-diagDriveQuatW25 ![g_routed, g_static, 0, 0] (q τ))‖ ^ 2) < 0) ∧
+         Tendsto (fun τ : ℝ => (q τ).re) atTop (nhds 1) ∧
+         Tendsto (fun τ : ℝ => (q τ).imI) atTop (nhds 0)) ∧
+      -- static_opt_symmetry_tie: equal-regime score tie (⟨M₀, rot45_2⟩ = ⟨M₁, rot45_2⟩ = √2) freezes loheRHS = 0
+      (∀ (r₁ r₂ : ℝ), 0 < r₁ → 0 < r₂ →
+         let g_s0 := frobInner (M_rot2 0) rot45_2
+         let g_s1 := frobInner (M_rot2 1) rot45_2
+         let q_tie := twoOscAmpQuatW25 r₁ r₂ g_s0 g_s1
+         g_s0 = Real.sqrt 2 ∧ g_s1 = Real.sqrt 2 ∧
+         staticAlign piHalf2 M_rot2 rot45_2 = Real.sqrt 2 ∧
+         (∀ τ : ℝ, q_tie τ = q_tie 0) ∧
+         (∀ τ : ℝ, loheRHS (q_tie τ) (-diagDriveQuatW25 ![g_s0, g_s1, 0, 0] (q_tie τ)) = 0) ∧
+         (∀ τ : ℝ, -(‖loheRHS (q_tie τ) (-diagDriveQuatW25 ![g_s0, g_s1, 0, 0] (q_tie τ))‖ ^ 2) = 0))) ∧
+     -- Clause (iv): Antipodal (I, -I): genuine routedAlign (2) vs staticAlign (0) for EVERY static matrix R_bar (in particular all O(2))
+     (∀ (R_bar : Matrix (Fin 2) (Fin 2) ℝ) (r₁ r₂ : ℝ),
+        0 < r₁ → 0 < r₂ →
+        let g_routed := routedAlign piHalf2 M_anti2 M_anti2
+        let g_static := staticAlign piHalf2 M_anti2 R_bar
+        let q := twoOscAmpQuatW25 r₁ r₂ g_routed g_static
+        g_routed = 2 ∧ g_static = 0 ∧
+        (∀ τ : ℝ, HasDerivAt q (loheRHS (q τ) (-diagDriveQuatW25 ![g_routed, g_static, 0, 0] (q τ))) τ) ∧
+        (∀ τ : ℝ, HasDerivAt (fun t => twoOscMotherEnergyW25 g_routed g_static (q t))
+          (-(‖loheRHS (q τ) (-diagDriveQuatW25 ![g_routed, g_static, 0, 0] (q τ))‖ ^ 2)) τ) ∧
+        (∀ τ : ℝ, -(‖loheRHS (q τ) (-diagDriveQuatW25 ![g_routed, g_static, 0, 0] (q τ))‖ ^ 2) < 0) ∧
+        Tendsto (fun τ : ℝ => (q τ).re) atTop (nhds 1) ∧
+        Tendsto (fun τ : ℝ => (q τ).imI) atTop (nhds 0))) := by
   have hanti := witness_anti2_facts
   have hrot := witness_rot2_facts
   refine ⟨?_, ?_, ?_⟩
   · -- Part (a)
+    refine ⟨fun Q R hQ hR => frobInner_orth_le hQ hR, ?_⟩
     intro D K π M hπ_pos hπ_sum
     refine ⟨fun R_bar => staticAlign_eq_pooled π M R_bar, ?_, ?_⟩
     · intro R_bar R_loc hdom
@@ -2254,15 +2361,15 @@ theorem dynamic_context_conditioned_routing_strict_alignment_gain :
       exact mul_le_mul_of_nonneg_left (frobInner_orth_le (hM_orth k) hR).1 (hπ_pos k).le
   · -- Part (b)
     refine ⟨⟨hanti.1, hanti.2.1⟩,
-      ⟨hanti.2.2.1, hanti.2.2.2.1, hanti.2.2.2.2.1, hanti.2.2.2.2.2.1, fun R_bar _ => by
-        rw [hanti.2.2.2.2.1 R_bar, hanti.2.2.2.2.2.1]; norm_num⟩,
+      ⟨hanti.2.2.1, hanti.2.2.2.1, hanti.2.2.2.2.1, hanti.2.2.2.2.2, fun R_bar => by
+        rw [hanti.2.2.2.2.1 R_bar, hanti.2.2.2.2.2]; norm_num⟩,
       ⟨hrot.1, hrot.2.1, hrot.2.2.1, hrot.2.2.2.1, fun R_bar hR =>
         ⟨hrot.2.2.2.2.1 R_bar hR, by
-          rw [hrot.2.2.2.2.2.2.2.2.2.2.1]
-          exact lt_of_le_of_lt (hrot.2.2.2.2.1 R_bar hR) hrot.2.2.2.2.2.2.2.2.2.2.2⟩,
-        hrot.2.2.2.2.2.1, hrot.2.2.2.2.2.2.2.2.2.2.1⟩⟩
+          rw [hrot.2.2.2.2.2.2.2.2.1]
+          exact lt_of_le_of_lt (hrot.2.2.2.2.1 R_bar hR) hrot.2.2.2.2.2.2.2.2.2⟩,
+        hrot.2.2.2.2.2.1, hrot.2.2.2.2.2.2.2.2.1⟩⟩
   · -- Part (c)
-    refine ⟨?_, ?_, ?_, ?_⟩
+    refine ⟨?_, ?_, ⟨?_, ?_⟩, ?_⟩
     · intro D K π M R_bar R_loc r₁ r₂ hπ_pos hdom ⟨k₀, hk₀⟩ hr₁ hr₂
       dsimp only
       have hgt : staticAlign π M R_bar < routedAlign π M R_loc := by
@@ -2296,37 +2403,38 @@ theorem dynamic_context_conditioned_routing_strict_alignment_gain :
         rw [frobInner_orth_self (hM_orth k)]
         exact mul_le_mul_of_nonneg_left (frobInner_orth_le (hM_orth k) hR_bar).1 (hπ_pos k).le
       have hpack := twoOsc_core_w25 hr₁ hr₂ (routedAlign π M M) (staticAlign π M R_bar)
-      exact ⟨hroutD, hgt, hpack.gt_diss hgt, hpack.gt_re_lim hgt, hpack.gt_im_lim hgt⟩
+      exact ⟨hroutD, hgt, hpack.ode, hpack.energy_deriv, hpack.gt_diss hgt,
+        hpack.gt_re_lim hgt, hpack.gt_im_lim hgt⟩
+    · intro R_bar r₁ r₂ hR_bar hr₁ hr₂
+      dsimp only
+      have hgr : routedAlign piHalf2 M_rot2 M_rot2 = 2 := hrot.2.2.2.2.2.2.2.2.1
+      have hgs_le : staticAlign piHalf2 M_rot2 R_bar ≤ Real.sqrt 2 := hrot.2.2.2.2.1 R_bar hR_bar
+      have hgt : staticAlign piHalf2 M_rot2 R_bar < routedAlign piHalf2 M_rot2 M_rot2 := by
+        rw [hgr]
+        exact lt_of_le_of_lt hgs_le hrot.2.2.2.2.2.2.2.2.2
+      have hpack := twoOsc_core_w25 hr₁ hr₂
+        (routedAlign piHalf2 M_rot2 M_rot2) (staticAlign piHalf2 M_rot2 R_bar)
+      exact ⟨hgr, hgs_le, hgt, hpack.ode, hpack.energy_deriv, hpack.gt_diss hgt,
+        hpack.gt_re_lim hgt, hpack.gt_im_lim hgt⟩
     · intro r₁ r₂ hr₁ hr₂
       dsimp only
-      have hg_r1 : frobInner (M_rot2 0) (M_rot2 0) = 2 := hrot.2.2.2.2.2.2.2.2.1
-      have hg_r2 : frobInner (M_rot2 1) (M_rot2 0) = 0 := hrot.2.2.2.2.2.2.2.2.2.1
-      have hg_s1 : frobInner (M_rot2 0) rot45_2 = Real.sqrt 2 := hrot.2.2.2.2.2.2.1
-      have hg_s2 : frobInner (M_rot2 1) rot45_2 = Real.sqrt 2 := hrot.2.2.2.2.2.2.2.1
-      have hgt : frobInner (M_rot2 1) (M_rot2 0) < frobInner (M_rot2 0) (M_rot2 0) := by
-        rw [hg_r1, hg_r2]; norm_num
-      have hpack := twoOsc_core_w25 hr₁ hr₂
-        (frobInner (M_rot2 0) (M_rot2 0)) (frobInner (M_rot2 1) (M_rot2 0))
+      have hg_s0 : frobInner (M_rot2 0) rot45_2 = Real.sqrt 2 := hrot.2.2.2.2.2.2.1
+      have hg_s1 : frobInner (M_rot2 1) rot45_2 = Real.sqrt 2 := hrot.2.2.2.2.2.2.2.1
       have hfr := twoOsc_tie_freeze_w25 hr₁ hr₂ (Real.sqrt 2)
-      refine ⟨hg_r1, hg_r2, hg_s1, hg_s2, hpack.ode, hpack.gt_diss hgt, hpack.gt_re_lim hgt,
-        hpack.gt_im_lim hgt, ?_, ?_, ?_⟩
-      · intro τ; rw [hg_s1, hg_s2]; exact hfr.1 τ
-      · intro τ; rw [hg_s1, hg_s2]; exact hfr.2.1 τ
-      · intro τ; rw [hg_s1, hg_s2]; exact hfr.2.2 τ
-    · intro r₁ r₂ hr₁ hr₂
+      refine ⟨hg_s0, hg_s1, hrot.2.2.2.2.2.1, ?_, ?_, ?_⟩
+      · intro τ; rw [hg_s0, hg_s1]; exact hfr.1 τ
+      · intro τ; rw [hg_s0, hg_s1]; exact hfr.2.1 τ
+      · intro τ; rw [hg_s0, hg_s1]; exact hfr.2.2 τ
+    · intro R_bar r₁ r₂ hr₁ hr₂
       dsimp only
-      have hg_r1 : frobInner (M_anti2 0) (M_anti2 0) = 2 := hanti.2.2.2.2.2.2.2.2.1
-      have hg_r2 : frobInner (M_anti2 1) (M_anti2 0) = -2 := hanti.2.2.2.2.2.2.2.2.2
-      have hg_s1 : frobInner (M_anti2 0) rot90_2 = 0 := hanti.2.2.2.2.2.2.1
-      have hg_s2 : frobInner (M_anti2 1) rot90_2 = 0 := hanti.2.2.2.2.2.2.2.1
-      have hgt : frobInner (M_anti2 1) (M_anti2 0) < frobInner (M_anti2 0) (M_anti2 0) := by
-        rw [hg_r1, hg_r2]; norm_num
+      have hgr : routedAlign piHalf2 M_anti2 M_anti2 = 2 := hanti.2.2.2.2.2
+      have hgs : staticAlign piHalf2 M_anti2 R_bar = 0 := hanti.2.2.2.2.1 R_bar
+      have hgt : staticAlign piHalf2 M_anti2 R_bar < routedAlign piHalf2 M_anti2 M_anti2 := by
+        rw [hgr, hgs]; norm_num
       have hpack := twoOsc_core_w25 hr₁ hr₂
-        (frobInner (M_anti2 0) (M_anti2 0)) (frobInner (M_anti2 1) (M_anti2 0))
-      have hfr := twoOsc_tie_freeze_w25 hr₁ hr₂ 0
-      refine ⟨hg_r1, hg_r2, hg_s1, hg_s2, hpack.gt_diss hgt, hpack.gt_re_lim hgt, ?_, ?_⟩
-      · intro τ; rw [hg_s1, hg_s2]; exact hfr.1 τ
-      · intro τ; rw [hg_s1, hg_s2]; exact hfr.2.1 τ
+        (routedAlign piHalf2 M_anti2 M_anti2) (staticAlign piHalf2 M_anti2 R_bar)
+      exact ⟨hgr, hgs, hpack.ode, hpack.energy_deriv, hpack.gt_diss hgt,
+        hpack.gt_re_lim hgt, hpack.gt_im_lim hgt⟩
 
 end DynamicContextRoutingGain
 
@@ -2339,25 +2447,29 @@ end
 def node_within_class_syntax_marginal_conservation_and_telegraphic_collapse : NodeMeta :=
   { decl := ``within_class_syntax_marginal_conservation_and_telegraphic_collapse,
     rung := 0, kind := .proven, root := .rooted,
-    title := "WITHIN-CLASS LOG-PARTITION SYNTAX-MARGINAL CONSERVATION, CONSTRAINED GIBBS FREE-ENERGY OPTIMALITY, STRICT CONTENT-ENERGY MONOTONICITY & TELEGRAPHIC COLLAPSE OF UNNORMALIZED ADDITIVE POE (LOHERHS ROOTING + twoOscAmpQuat, twoOscMotherEnergy) - proves on arbitrary finite token spaces V partitioned into function tokens F and content tokens F^c with strictly positive syntax prior p (0 < P_F, 0 < P_C): (a) unnormalized additive PoE exact odds-ratio distortion Q_C(beta)/Q_F(beta) = (P_C/P_F)*sum_{c in F^c}(p c/P_C)*exp(beta*E c) and exponential telegraphic function-word collapse Q_F(beta) < (P_F/p cStar)*exp(-beta*E cStar) -> 0 whenever E cStar > 0; (b) within-class log-partition normalized PoE r_norm(beta) (subtracting log(Z_C(beta)/P_C) from content log-probs) exact simplex validity, pointwise preservation on F, exact syntax-marginal conservation (P_F, P_C) for all beta, additive energy gauge-shift invariance, strict monotonicity of expected content energy (via d<E>/dbeta = Var_beta[E] > 0 whenever E is non-constant on F^c), and exact constrained Gibbs free-energy / KL optimality D_KL(q||p) - beta*E_q[E_C] >= F_beta(r_norm) with equality iff q = r_norm; (c) upstream loheRHS twoOscAmpQuat coupling driving strict dissipation -||loheRHS||^2 < 0 & re -> 1 for within-content semantic gaps while function-slot tilts remain identically 0 (loheRHS = 0 freeze) and P_F stays conserved; and (d) concrete 3-token Fin 3 witness",
+    imports := ["modelling-bridge: poe_log_likelihood_ratio_to_lohe_drive (scalar drive injection of within-class PoE log-ratios into twoOscAmpQuat / loheRHS)"],
+    title := "WITHIN-CLASS LOG-PARTITION SYNTAX-MARGINAL CONSERVATION, CONSTRAINED GIBBS FREE-ENERGY OPTIMALITY, STRICT CONTENT-ENERGY MONOTONICITY & TELEGRAPHIC COLLAPSE OF UNNORMALIZED ADDITIVE POE (COUPLED VIA SCALAR DRIVE INJECTION INTO loheRHS / twoOscAmpQuat / twoOscMotherEnergy) - proves on arbitrary finite token spaces V partitioned into function tokens F and content tokens F^c with strictly positive syntax prior p (0 < P_F, 0 < P_C): (a) unnormalized additive PoE exact odds-ratio distortion Q_C(beta)/Q_F(beta) = (P_C/P_F)*sum_{c in F^c}(p c/P_C)*exp(beta*E c), strict exponential telegraphic function-word collapse 0 < Q_F(beta) < (P_F/p cStar)*exp(-beta*E cStar) -> 0 whenever E cStar > 0, and non-collapse converse P_F <= Q_F(beta) for all beta >= 0 whenever E c <= 0 on F^c; (b) within-class log-partition normalized PoE r_norm(beta) (subtracting log(Z_C(beta)/P_C) from content log-probs) exact simplex validity, pointwise preservation on F, exact syntax-marginal & odds-ratio conservation (P_F, P_C) for all beta, additive energy gauge-shift invariance, exported HasDerivAt (condContentMean F p E) (condContentVar F p E beta) beta, strict variance positivity 0 < condContentVar & strict monotonicity of expected content energy whenever E is non-constant on F^c, and exact constrained Gibbs free-energy / KL optimality D_KL(q||p) - beta*E_q[E_C] >= F_beta(r_norm) with equality iff q = r_norm; (c) scalar drive injection into loheRHS twoOscAmpQuat driving strict dissipation -||loheRHS||^2 < 0 & re -> 1 for within-content semantic gaps while function tokens exhibit the zero log-ratio (log(p/p) = 0) freeze on F and P_F stays conserved; and (d) concrete 3-token Fin 3 witness",
     paper := "ContinuousLanguageConservationAndEquivarianceLaws.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; UnifiedOrganIntegrationAndGroundingLaws.lean" }
 
 def node_pure_geometric_episode_o_d_equivariance_vs_bitpacked_destruction : NodeMeta :=
   { decl := ``pure_geometric_episode_o_d_equivariance_vs_bitpacked_destruction,
     rung := 0, kind := .proven, root := .rooted,
-    title := "EXACT O(D) EQUIVARIANCE OF PURE-GEOMETRIC EPISODE READOUTS (INNER-PRODUCT, SEQUENTIAL TRANSITION COUPLING, COVARIANT Z_2 POLARITY & REGULARIZED SPD MAHALANOBIS CONTEXTUAL SENSE M, M^-1) VS. SO(2) BIT-PACKED COORDINATE DESTRUCTION (LOHERHS ROOTING + twoOscAmpQuat, twoOscMotherEnergy) - proves: (a) for arbitrary dimension D and orthogonal Q (Q^T Q = 1, hence Q Q^T = 1), exact invariance of single-token inner products & squared norms, sequential phrase transition coupling seqCoupling and arbitrary 4-inner-product couplings Phi, covariant Z_2 polarity readout (preserving sign s in {-1, +1} on unit e_pol), and regularized SPD contextual sense metric M = (1/k)*sum x_i x_i^T + lam*I (0 < lam): symmetry, strict positive definiteness of BOTH M and M^-1, invertibility IsUnit M.det, exact orthogonal conjugation M' = Q M Q^T and (M')^-1 = Q M^-1 Q^T, and exact invariance of both bilinear forms and normalized SPD sense alignments for M and M^-1; (b) explicit D = 2 SO(2) counterexample rot90_2 (Q^T Q = 1, det = 1) proving zero nonzero fixed vectors and 100% coordinate-0 erasure (rot90_2 *v ![n, 0]) 0 = 0 != n for every nonzero real or integer payload while preserving squared norm; and (c) upstream loheRHS twoOscAmpQuat exact invariance (q_B = q_A, loheRHS_B = loheRHS_A, twoOscMotherEnergy_B = twoOscMotherEnergy_A, strict -||loheRHS||^2 < 0 when gA_2 < gA_1, with SPD M_A and M_B) across arbitrary O(D) mind-to-mind vault transfers vs. rot90_2 loheRHS = 0 tie freeze of coordinate-0 readout",
+    imports := ["modelling-bridge: pure_geometric_readout_to_lohe_drive (scalar drive injection of pure-geometric episode readouts and coordinate-0 payloads into twoOscAmpQuat / loheRHS)"],
+    title := "EXACT O(D) INVARIANCE OF PURE-GEOMETRIC EPISODE READOUTS (INNER-PRODUCT, SEQUENTIAL TRANSITION COUPLING, O(D)-INVARIANT READOUT OF COVARIANT Z_2 POLARITY VECTOR s*e_pol & REGULARIZED SPD MAHALANOBIS CONTEXTUAL SENSE M, M^-1) VS. SO(2) COORDINATE-0 PAYLOAD DESTRUCTION MODEL FOR BIT-PACKED ROWS (COUPLED VIA SCALAR DRIVE INJECTION INTO loheRHS / twoOscAmpQuat / twoOscMotherEnergy) - proves: (a) for arbitrary dimension D and orthogonal Q (Q^T Q = 1, hence Q Q^T = 1), exact invariance of single-token inner products & squared norms, sequential phrase transition coupling seqCoupling and arbitrary 4-inner-product couplings Phi, O(D)-invariant readout of covariant Z_2 polarity vector s*e_pol (preserving s on unit e_pol and explicit Z_2 sign equivalence for s in {1, -1}), and regularized SPD contextual sense metric M = (1/k)*sum x_i x_i^T + lam*I (0 < lam): symmetry, strict positive definiteness of BOTH M and M^-1, invertibility IsUnit M.det, exact orthogonal conjugation M' = Q M Q^T and (M')^-1 = Q M^-1 Q^T, and exact invariance of both bilinear forms and normalized SPD sense alignments for M and M^-1; (b) explicit D = 2 SO(2) coordinate-0 payload model for bit-packed rows under rot90_2 (Q^T Q = 1, det = 1) proving zero nonzero fixed vectors and 100% coordinate-0 erasure (rot90_2 *v ![n, 0]) 0 = 0 != n for every nonzero real or integer payload while preserving squared norm; and (c) scalar drive injection into loheRHS twoOscAmpQuat proving exact invariance (q_B = q_A, loheRHS_B = loheRHS_A, twoOscMotherEnergy_B = twoOscMotherEnergy_A, strict -||loheRHS||^2 < 0 when gA_2 < gA_1, with SPD M_A and M_B) across arbitrary O(D) vault transfers vs. rot90_2 loheRHS = 0 tie freeze of coordinate-0 payload readout",
     paper := "ContinuousLanguageConservationAndEquivarianceLaws.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; UnifiedOrganIntegrationAndGroundingLaws.lean" }
 
 def node_class_lifted_fiber_wall_clearance_and_z2_polarity_barrier : NodeMeta :=
   { decl := ``class_lifted_fiber_wall_clearance_and_z2_polarity_barrier,
     rung := 0, kind := .proven, root := .rooted,
-    title := "CLASS-LIFTED FIBER AUTHORIZATION CLEARING ARBITRARILY DEEP MEMORIZED TRAIN-FACT RARITY WALLS (LAMBDA-INDEPENDENT MARGIN) & EXACT EXPONENTIAL Z_2 POLARITY CONSERVATION BARRIERS (LOHERHS & STUART-LANDAU SLCANONFLOW ROOTING + PacemakerCycle, twoOscAmpQuat) - proves: (a) unlifted rare entity (-Lambda + beta*Delta) clears memorized collocation (-eps) iff beta*Delta > Lambda - eps (unbounded in rarity Lambda), whereas syntax-class floor lifting max(-Lambda, l_slot - delta) clears l_tr >= l_slot whenever beta*Delta > delta + (l_tr - l_slot) strictly independent of Lambda (exact iff when -Lambda <= l_slot - delta, with exact probability-ratio identity); (b) on any negation subset N subset F of function tokens (0 < P_N, 0 < P_A), exact closed-form polarity-gated negation mass, strict exponential affirmative suppression polNegMass(-kappa_+) < (P_N/P_A)*exp(-kappa_+) -> 0 (and <= exp(-kappa_+) when P_N <= P_A), strict exponential negated boost polNegMass(kappa_-) > 1 - (P_A/P_N)*exp(-kappa_-) -> 1, and strict monotonicity; (c) upstream loheRHS twoOscAmpQuat & Stuart-Landau slCanonFlow / PacemakerCycle coupling showing lifted fiber wins in loheRHS (re -> 1) and engages a linearly stable positive slCanonFlow limit cycle while unlifted rare entity loses to memorized collocation and is subcritically exponentially suppressed to silence, plus exact Z_2 polarity log-odds drives into loheRHS; and (d) concrete rational rarity-clearance and Fin 2 Z_2 polarity barrier witnesses",
+    imports := ["modelling-bridge: class_lift_margin_to_sl_mu (margin -> mu parameter coupling into PacemakerCycle / slCanonFlow and scalar drive injection into loheRHS)", "modelling-bridge: z2_polarity_log_odds_to_lohe_drive (scalar drive injection of logistic Z_2 polarity log-odds into twoOscAmpQuat / loheRHS)"],
+    title := "FLOOR-LIFTED MARGIN CLEARANCE OVER ARBITRARILY DEEP MEMORIZED TRAIN-FACT RARITY WALLS (LAMBDA-INDEPENDENT MARGIN + EXPLICIT withinClassPoEDist RATIO IDENTITY) & EXACT EXPONENTIAL LOGISTIC Z_2 POLARITY GATING BARRIERS (COUPLED VIA SCALAR DRIVE INJECTION & MARGIN->MU COUPLING INTO loheRHS / twoOscMotherEnergy & STUART-LANDAU slCanonFlow / PacemakerCycle) - proves: (a) unlifted rare entity (-Lambda + beta*Delta) clears memorized collocation (-eps) iff beta*Delta > Lambda - eps (unbounded in rarity Lambda), whereas floor lifting max(-Lambda, l_slot - delta) clears l_tr >= l_slot whenever beta*Delta > delta + (l_tr - l_slot) strictly independent of Lambda (exact iff when -Lambda <= l_slot - delta), plus explicit withinClassPoEDist ratio identity cancelling contentZ and P_C for any c_new, c_tr in F^c; (b) on any negation subset N subset F of function tokens (0 < P_N, 0 < P_A), exact closed-form logistic Z_2 polarity gating mass, strict exponential affirmative suppression polNegMass(-kappa_+) < (P_N/P_A)*exp(-kappa_+) -> 0 (and strict < exp(-kappa_+) when P_N <= P_A), strict exponential negated boost polNegMass(kappa_-) > 1 - (P_A/P_N)*exp(-kappa_-) -> 1, and strict monotonicity; (c) tying unlifted and floor-lifted regimes to the exact same memorized collocation prior -eps (l_slot <= -eps), scalar drive injection & margin->mu coupling into loheRHS (with HasDerivAt of twoOscMotherEnergy on all 4 trajectories) and Stuart-Landau slCanonFlow / PacemakerCycle (exporting HasDerivAt of radialRate at rhoPlus with < 0 slope) showing floor-lifted fiber wins in loheRHS (re -> 1) and engages a linearly stable positive slCanonFlow limit cycle while unlifted rare entity loses to the same collocation and is subcritically exponentially suppressed to silence, plus logistic Z_2 polarity log-odds drives into loheRHS; and (d) concrete rational rarity-clearance and Fin 2 logistic Z_2 polarity barrier witnesses",
     paper := "ContinuousLanguageConservationAndEquivarianceLaws.lean; PacemakerCycle.lean; SpineStuartLandau.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; UnifiedOrganIntegrationAndGroundingLaws.lean" }
 
 def node_dynamic_context_conditioned_routing_strict_alignment_gain : NodeMeta :=
   { decl := ``dynamic_context_conditioned_routing_strict_alignment_gain,
     rung := 0, kind := .proven, root := .rooted,
-    title := "DYNAMIC CONTEXT-CONDITIONED O(D) ROUTING STRICT ALIGNMENT GAIN OVER EVERY STATIC GLOBAL ORTHOGONAL OPERATOR (WELD 2; LOHERHS ROOTING + twoOscAmpQuat, twoOscMotherEnergy) - proves: (a) for arbitrary dimension D, K regimes, positive simplex weights pi, and cross-moments M : Fin K -> Matrix (Fin D) (Fin D) R, exact static pooled-moment reduction staticAlign pi M R_bar = <sum pi_k M_k, R_bar>_F, universal non-negativity & strict gain whenever R_loc dominates R_bar on every regime and strictly beats it on at least one, and universal O(D) Procrustes ceiling <Q, R>_F <= D (equality iff R = Q) implying strict suboptimality staticAlign < routedAlign = D of EVERY static R_bar in O(D) whenever orthogonal regimes have at least two distinct operators M k_1 != M k_2; (b) two concrete D = 2, K = 2 SO(2) witnesses: antipodal M_anti = ![1, -1] (pooled mean 0, staticAlign = 0 < 2 = routedAlign) and non-degenerate M_rot = ![1, rot90_2] (pooled det = 1/2 != 0, staticAlign <= sqrt(2) < 2 = routedAlign for EVERY R_bar in O(2), with sqrt(2) attained by R_45 in SO(2)); and (c) upstream loheRHS twoOscAmpQuat coupling driving strict dissipation -||loheRHS||^2 < 0 & re -> 1 for both general dominating routing and universal O(D) orthogonal-regime routing over every static R_bar in O(D), vs. exact zero-drive tie freeze loheRHS = 0 on per-regime discrimination at symmetric static optimum R_45 (sqrt(2) = sqrt(2)) and antipodal tie rot90_2 (0 = 0)",
+    imports := ["modelling-bridge: routing_alignment_to_lohe_drive (scalar drive injection of context-routed vs. static alignment objectives into twoOscAmpQuat / loheRHS)"],
+    title := "DYNAMIC CONTEXT-CONDITIONED O(D) ROUTING STRICT ALIGNMENT GAIN OVER EVERY STATIC GLOBAL ORTHOGONAL OPERATOR (WELD 2; COUPLED VIA SCALAR DRIVE INJECTION INTO loheRHS / twoOscAmpQuat / twoOscMotherEnergy) - proves: (a) exported universal O(D) Frobenius ceiling <Q, R>_F <= D (equality iff R = Q), exact static pooled-moment reduction staticAlign pi M R_bar = <sum pi_k M_k, R_bar>_F, universal non-negativity & strict gain under per-regime domination (forall k, <M_k, R_bar>_F <= <M_k, R_loc k>_F, strict on some k_0), and strict suboptimality staticAlign < routedAlign = D of EVERY static R_bar in O(D) whenever orthogonal regimes have at least two distinct operators M k_1 != M k_2; (b) two concrete D = 2, K = 2 SO(2) witnesses: antipodal M_anti = ![1, -1] (pooled mean 0, staticAlign = 0 < 2 = routedAlign) and non-degenerate M_rot = ![1, rot90_2] (pooled det = 1/2 != 0, staticAlign <= sqrt(2) < 2 = routedAlign for EVERY R_bar in O(2), with sqrt(2) attained by R_45 in SO(2)); and (c) scalar drive injection into loheRHS twoOscAmpQuat (with HasDerivAt of twoOscMotherEnergy) driving strict dissipation -||loheRHS||^2 < 0 & re -> 1 for general dominating routing, universal O(D) orthogonal-regime routing, and genuine routedAlign (2) vs staticAlign comparisons over EVERY static R_bar in O(2) on both M_rot (<= sqrt(2)) and M_anti (= 0), alongside a separately labelled static_opt_symmetry_tie showing equal-regime scores (<M_0, R_45>, <M_1, R_45>) = (sqrt(2), sqrt(2)) freeze loheRHS = 0",
     paper := "ContinuousLanguageConservationAndEquivarianceLaws.lean; RestingRingWinnerTakeAllAndRivalCancellation.lean; TimeAsDepthAndAdaptiveSettling.lean; BridgeLohe.lean; UnifiedOrganIntegrationAndGroundingLaws.lean" }
 
 end Foundation.Rung0.ContinuousLanguageConservationAndEquivarianceLaws
