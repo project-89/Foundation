@@ -1,0 +1,90 @@
+{
+  "dev_seeds": [
+    44801,
+    44802,
+    44803,
+    44804,
+    44805
+  ],
+  "selected_canonical_payload": {
+    "wad1": {
+      "abelian_z6_phi": [
+        0,
+        2,
+        4,
+        3,
+        5,
+        1
+      ],
+      "open_loop_script": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "wad2": {
+      "p0_slope": 2.5,
+      "p0_mid": 0.6,
+      "pa_slope": 5.0,
+      "pa_mid": -0.3
+    },
+    "wad3": {
+      "drive_params": {
+        "alpha_l": 1.4,
+        "c_l_eff": 0.3,
+        "alpha_r": 1.0,
+        "c_r_eff": 0.3,
+        "coh_power": 2.0
+      },
+      "periodic_learn_stride": 3,
+      "periodic_replay_stride": 5
+    }
+  },
+  "selection_sha256": "948afce697b1114ca480d59bbae97d2604f578b2b442c0218e346047e15b0615",
+  "wad1": {
+    "abelian_z6_phi": [
+      0,
+      2,
+      4,
+      3,
+      5,
+      1
+    ],
+    "open_loop_script": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "wad2": {
+    "p0_slope": 2.5,
+    "p0_mid": 0.6,
+    "pa_slope": 5.0,
+    "pa_mid": -0.3
+  },
+  "wad3": {
+    "drive_params": {
+      "alpha_l": 1.4,
+      "c_l_eff": 0.3,
+      "alpha_r": 1.0,
+      "c_r_eff": 0.3,
+      "coh_power": 2.0
+    },
+    "periodic_learn_stride": 3,
+    "periodic_replay_stride": 5
+  },
+  "dev_fit_diagnostics": {
+    "wad1_best_abelian_z6_dev_viab": 0.377778,
+    "wad1_best_open_loop_dev_viab": 0.1875,
+    "wad2_p0_brier": 0.138107,
+    "wad2_pa_brier": 0.019971,
+    "wad3_best_live_dev_viab": 1.0,
+    "wad3_best_periodic_dev_viab": 0.579167
+  }
+}
