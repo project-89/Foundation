@@ -467,3 +467,4 @@ import Foundation.Rung0_Substrate.FluentRoleBoundSpeechAndEpisodicReturn
 import Foundation.Rung0_Substrate.AcousticOscillatorSynthesis
 import Foundation.Rung0_Substrate.AcousticFailureModesAndGeneralization
 import Foundation.Rung0_Substrate.AcousticLowSpectrumPhysics
+import Foundation.Rung0_Substrate.AcousticArticulatoryManifold
