@@ -61,8 +61,9 @@ UPSTREAM SPINE ROOTS VS. SUPPORTING SCAFFOLDS (honest verified inventory):
   - Theorem 5 (`equal_capacity_coherence_consolidation_and_procrustes_rebase_invariance`):
     `Foundation.Rung0.loheRHS` (direct appearance via `twoOscAmpQuat` & `twoOscMotherEnergy`,
     via scalar drive injection of negative squared reconstruction error `-‖weightedMean w x - s‖²`
-    and `-‖empMean x - s‖² = -σ²/k` vs. single-snapshot `-‖x r - s‖² = -σ²`, with exact
-    trajectory/vector-field/energy invariance under every orthogonal isometry `Q_rebase`).
+    vs. single-snapshot `-‖x r - s‖² = -σ²` in Part 5(c) — with `empMean`'s `-σ²/k` as the
+    `w ≡ 1/k, k ≥ 2` specialization via Part 5(b)(ii) — with exact trajectory/vector-field/energy
+    invariance under every orthogonal isometry `Q_rebase`).
 - **Direct theorem-type upstream symbols (visible in the 5 headline theorem statements):**
   - `BridgeLohe` (`loheRHS`),
   - `TimeAsDepthAndAdaptiveSettling` (`diagDriveQuat`),
@@ -159,8 +160,9 @@ SCOPE (honest; do not round up):
     `t : ℝ` vs. exact tie under uniform reset; and (b3) exact 3-mode co-active `n_lit = 2`
     equilibrium on `SpineStuartLandau.slCanonFlow + SpineInhibition.inhForce` (`0 < γ < 1, 0 < μ`),
     exporting the **complete 9-component 3×3 directional Jacobian `slCompJac`** (`∀ v i, HasDerivAt`)
-    on the **real 3-mode amplitude field `slCompField`** (the zero-phase invariant manifold of
-    `slCanonFlow + inhForce`, since phases are `U(1)`-neutral when `K = zeroC, ω = 0, c = 0`),
+    on the **real 3-mode amplitude field `slCompField`** (the real phase-`0`/`π` invariant subspace;
+    the exact algebraic Spine identity with `slCanonFlow + inhForce` holds on the nonnegative
+    orthant, with `U(1)`-neutral phases when `K = zeroC, ω = 0, c = 0`),
     its explicit spanning orthogonal eigenbasis `(vSym3, vAnti3, vTrans3)` with exact eigenvalues
     `-2 μ < 0`, `-2 (1 - γ) μ / (1 + γ) < 0`, and `μ₃ - 2 γ μ / (1 + γ) < 0` (with positive
     extinction threshold `0 < 2 γ μ / (1 + γ)`), plus strict negative drift along the full
@@ -1827,9 +1829,13 @@ theorem reset_oneshot_c0_argmax_equivalence_vs_recurrent_oscillator_separation :
           (∀ τ : ℝ, -(‖loheRHS (q₂ τ) (-diagDriveQuatW26 ![g_v2, g_n2, 0, 0] (q₂ τ))‖ ^ 2) < 0) ∧
           Tendsto (fun τ : ℝ => (q₂ τ).re) atTop (nhds 0) ∧
           Tendsto (fun τ : ℝ => (q₂ τ).imI) atTop (nhds 1)) ∧
-        -- Turn 2 leaky recovery (Q₂ < Q_crit, d = 0): decay below Q_crit restores verb preference
+        -- Turn 2 leaky recovery (Q₂ < Q_crit, d = 0): decay below Q_crit restores verb preference in loheRHS
         (Q₂ < Q_crit →
           g_n2 < g_v2 ∧
+          (∀ τ : ℝ, HasDerivAt q₂ (loheRHS (q₂ τ) (-diagDriveQuatW26 ![g_v2, g_n2, 0, 0] (q₂ τ))) τ) ∧
+          (∀ τ : ℝ, HasDerivAt (fun t => twoOscMotherEnergyW26 g_v2 g_n2 (q₂ t))
+            (-(‖loheRHS (q₂ τ) (-diagDriveQuatW26 ![g_v2, g_n2, 0, 0] (q₂ τ))‖ ^ 2)) τ) ∧
+          (∀ τ : ℝ, -(‖loheRHS (q₂ τ) (-diagDriveQuatW26 ![g_v2, g_n2, 0, 0] (q₂ τ))‖ ^ 2) < 0) ∧
           Tendsto (fun τ : ℝ => (q₂ τ).re) atTop (nhds 1) ∧
           Tendsto (fun τ : ℝ => (q₂ τ).imI) atTop (nhds 0))) ∧
      -- (b2) Multi-turn hysteresis tie-breaking with independent inhibition profiles (Γ, G) vs. (Γ_reset, G_reset)
@@ -2025,7 +2031,8 @@ theorem reset_oneshot_c0_argmax_equivalence_vs_recurrent_oscillator_separation :
         have hpack2 := twoOsc_core_w26 hr₁ hr₂
           (clauseEffScore α_Q (clauseChargeStep lam κ (clauseChargeStep lam κ 0 d) 0) E_v dip_v)
           (clauseEffScore α_Q (clauseChargeStep lam κ (clauseChargeStep lam κ 0 d) 0) E_n dip_n)
-        exact ⟨hg2_gt, hpack2.gt_re_lim hg2_gt, hpack2.gt_im_lim hg2_gt⟩
+        exact ⟨hg2_gt, hpack2.ode, hpack2.energy_deriv, hpack2.gt_diss hg2_gt,
+          hpack2.gt_re_lim hg2_gt, hpack2.gt_im_lim hg2_gt⟩
     · -- (b2) Multi-turn hysteresis tie-breaking with independent inhibition profiles
       intro K a a_reset E μ Γ G Γ_reset G_reset i j hG hGr hode hode_r hEeq haj0 hlt0 hr0
       have hcf := cont_ode_closed_form hG hode
