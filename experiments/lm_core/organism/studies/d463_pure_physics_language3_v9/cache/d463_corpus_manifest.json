@@ -1,0 +1,260 @@
+{
+  "study": "d463_pure_physics_language3_v9",
+  "domains": [
+    "wt103_encyclopedia",
+    "ptb_wsj_news",
+    "brown_learned_nonfiction",
+    "gutenberg_fiction"
+  ],
+  "splits": [
+    "train_org",
+    "ext_fluency_ref",
+    "ext_cal_holdout",
+    "val_dev",
+    "test_sealed"
+  ],
+  "external_public_corpora_only": true,
+  "project_internal_docs_included": false,
+  "wt103_test_data2_touched": false,
+  "gutenberg_fiction_100pct_pure_gutenberg": true,
+  "source_level_disjoint_brown_and_gutenberg": true,
+  "zero_8gram_overlap_scope": "0 doc/source overlap across all 10 split pairs; 0 word-8-gram, 0 strict alnum-8-gram, AND 0 BPE-token-8-gram overlap across all eval & ext_cal_holdout split pairs (ext_cal_holdout is 0% in-sample for ext_fluency_mkn4)",
+  "prior_d457_d458_d459_d460_d461_d462_eval_exclusion": {
+    "n_prior_eval_doc_ids_excluded_pool": 4216,
+    "cal_docs_excluded_from_prior": 130,
+    "val_docs_excluded_from_prior": 465,
+    "test_docs_excluded_from_prior": 396,
+    "overlap_in_d463_cal": 0,
+    "overlap_in_d463_val": 0,
+    "overlap_in_d463_test": 0
+  },
+  "gutenberg_book_split_all_5_buckets": {
+    "gutenberg/austen-emma.txt": "train_org",
+    "gutenberg/austen-sense.txt": "train_org",
+    "gutenberg/bryant-stories.txt": "train_org",
+    "gutenberg/chesterton-brown.txt": "train_org",
+    "gutenberg/chesterton-thursday.txt": "train_org",
+    "gutenberg/burgess-busterbrown.txt": "train_org",
+    "gutenberg/melville-moby_dick.txt": "ext_fluency_ref",
+    "gutenberg/carroll-alice.txt": "ext_fluency_ref",
+    "gutenberg/austen-persuasion.txt": "ext_cal_holdout",
+    "gutenberg/edgeworth-parents.txt": "val_dev",
+    "gutenberg/chesterton-ball.txt": "test_sealed"
+  },
+  "actual_gutenberg_books_by_eval_split": {
+    "ext_cal_holdout": [
+      "austen-persuasion"
+    ],
+    "val_dev": [
+      "edgeworth-parents"
+    ],
+    "test_sealed": [
+      "chesterton-ball"
+    ]
+  },
+  "ext_cal_holdout_counts": {
+    "total": 70,
+    "by_domain": {
+      "wt103_encyclopedia": 19,
+      "ptb_wsj_news": 18,
+      "brown_learned_nonfiction": 30,
+      "gutenberg_fiction": 3
+    }
+  },
+  "train_lexicon_size": 245512,
+  "split_source_overlap_counts": {
+    "train_org_vs_ext_fluency_ref": 0,
+    "train_org_vs_ext_cal_holdout": 0,
+    "train_org_vs_val_dev": 0,
+    "train_org_vs_test_sealed": 0,
+    "ext_fluency_ref_vs_ext_cal_holdout": 0,
+    "ext_fluency_ref_vs_val_dev": 0,
+    "ext_fluency_ref_vs_test_sealed": 0,
+    "ext_cal_holdout_vs_val_dev": 0,
+    "ext_cal_holdout_vs_test_sealed": 0,
+    "val_dev_vs_test_sealed": 0
+  },
+  "split_overlap_counts": {
+    "train_org_vs_ext_fluency_ref": 0,
+    "train_org_vs_ext_cal_holdout": 0,
+    "train_org_vs_val_dev": 0,
+    "train_org_vs_test_sealed": 0,
+    "ext_fluency_ref_vs_ext_cal_holdout": 0,
+    "ext_fluency_ref_vs_val_dev": 0,
+    "ext_fluency_ref_vs_test_sealed": 0,
+    "ext_cal_holdout_vs_val_dev": 0,
+    "ext_cal_holdout_vs_test_sealed": 0,
+    "val_dev_vs_test_sealed": 0
+  },
+  "shingle_filter_stats": {
+    "cal_sents_filtered": 10,
+    "val_sents_in": 2600,
+    "val_sents_filtered_word_alnum_or_tok_8gram": 207,
+    "test_sents_in": 2350,
+    "test_sents_filtered_word_alnum_or_tok_8gram": 186
+  },
+  "zero_8gram_overlap_audit": {
+    "val_dev:wt103_encyclopedia": {
+      "n_docs": 120,
+      "n_sents": 1042,
+      "word_or_alnum8_hits_train": 0,
+      "word_or_alnum8_hits_ext": 0,
+      "word_or_alnum8_hits_cal": 0,
+      "word_or_alnum8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_cal": 0,
+      "tok8_hits_val": 0
+    },
+    "val_dev:ptb_wsj_news": {
+      "n_docs": 74,
+      "n_sents": 416,
+      "word_or_alnum8_hits_train": 0,
+      "word_or_alnum8_hits_ext": 0,
+      "word_or_alnum8_hits_cal": 0,
+      "word_or_alnum8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_cal": 0,
+      "tok8_hits_val": 0
+    },
+    "val_dev:brown_learned_nonfiction": {
+      "n_docs": 36,
+      "n_sents": 358,
+      "word_or_alnum8_hits_train": 0,
+      "word_or_alnum8_hits_ext": 0,
+      "word_or_alnum8_hits_cal": 0,
+      "word_or_alnum8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_cal": 0,
+      "tok8_hits_val": 0
+    },
+    "val_dev:gutenberg_fiction": {
+      "n_docs": 73,
+      "n_sents": 563,
+      "word_or_alnum8_hits_train": 0,
+      "word_or_alnum8_hits_ext": 0,
+      "word_or_alnum8_hits_cal": 0,
+      "word_or_alnum8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_cal": 0,
+      "tok8_hits_val": 0
+    },
+    "test_sealed:wt103_encyclopedia": {
+      "n_docs": 120,
+      "n_sents": 1064,
+      "word_or_alnum8_hits_train": 0,
+      "word_or_alnum8_hits_ext": 0,
+      "word_or_alnum8_hits_cal": 0,
+      "word_or_alnum8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_cal": 0,
+      "tok8_hits_val": 0
+    },
+    "test_sealed:ptb_wsj_news": {
+      "n_docs": 75,
+      "n_sents": 419,
+      "word_or_alnum8_hits_train": 0,
+      "word_or_alnum8_hits_ext": 0,
+      "word_or_alnum8_hits_cal": 0,
+      "word_or_alnum8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_cal": 0,
+      "tok8_hits_val": 0
+    },
+    "test_sealed:brown_learned_nonfiction": {
+      "n_docs": 29,
+      "n_sents": 290,
+      "word_or_alnum8_hits_train": 0,
+      "word_or_alnum8_hits_ext": 0,
+      "word_or_alnum8_hits_cal": 0,
+      "word_or_alnum8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_cal": 0,
+      "tok8_hits_val": 0
+    },
+    "test_sealed:gutenberg_fiction": {
+      "n_docs": 47,
+      "n_sents": 381,
+      "word_or_alnum8_hits_train": 0,
+      "word_or_alnum8_hits_ext": 0,
+      "word_or_alnum8_hits_cal": 0,
+      "word_or_alnum8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_cal": 0,
+      "tok8_hits_val": 0
+    },
+    "ext_cal_holdout:all": {
+      "n_sents": 70,
+      "word_or_alnum8_hits_train": 0,
+      "word_or_alnum8_hits_ext": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0
+    }
+  },
+  "domain_token_counts": {
+    "wt103_encyclopedia": {
+      "train_org": 78824168,
+      "ext_fluency_ref": 11755955,
+      "ext_cal_holdout": 3400146,
+      "val_dev": 12125944,
+      "test_sealed": 11684634
+    },
+    "ptb_wsj_news": {
+      "train_org": 147247,
+      "ext_fluency_ref": 24294,
+      "ext_cal_holdout": 6750,
+      "val_dev": 20305,
+      "test_sealed": 21196
+    },
+    "brown_learned_nonfiction": {
+      "train_org": 473556,
+      "ext_fluency_ref": 104786,
+      "ext_cal_holdout": 65473,
+      "val_dev": 143037,
+      "test_sealed": 149732
+    },
+    "gutenberg_fiction": {
+      "train_org": 551130,
+      "ext_fluency_ref": 298575,
+      "ext_cal_holdout": 99976,
+      "val_dev": 184255,
+      "test_sealed": 94376
+    }
+  },
+  "stream_lengths": {
+    "train_wt103": 24004135,
+    "train_new_domains": 1171933,
+    "train_combined": 28140737,
+    "ext_fluency_ref": 6432081
+  },
+  "eval_episode_counts": {
+    "val_dev_total": 303,
+    "test_sealed_total": 271,
+    "val_by_domain": {
+      "wt103_encyclopedia": 120,
+      "ptb_wsj_news": 74,
+      "brown_learned_nonfiction": 36,
+      "gutenberg_fiction": 73
+    },
+    "test_by_domain": {
+      "wt103_encyclopedia": 120,
+      "ptb_wsj_news": 75,
+      "brown_learned_nonfiction": 29,
+      "gutenberg_fiction": 47
+    }
+  },
+  "sha256": {
+    "d463_corpus_tokens.npz": "b1871cc71abdeed97c651afa98cfad102fff6687bd1a3f20937cd11669a32fcc",
+    "d463_val_episodes.json": "084fec011552cd251b49928f5469dfc2b38a72bc048af4351aab17f770014032",
+    "d463_ext_cal_holdout.json": "5d566384c69e586d5d5f1b760e90113b7d26d1b13f58edef66758986ea897365",
+    "d463_train_lexicon.json": "75950a616b2d34823e44dcffca469d4d7f0bc87e5670a9627c3e2161a4479c18",
+    "d463_test_episodes_SEALED.json": "c4844d288e789b6c3baf47a974856cc8d8705e8c0778e7852bb864b5ea9333b3"
+  }
+}

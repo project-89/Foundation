@@ -1,0 +1,145 @@
+{
+  "split": "val_dev",
+  "sealed_test_accessed": false,
+  "dev_seeds": [
+    46001,
+    46002,
+    46003,
+    46004,
+    46005
+  ],
+  "ext_fluency_ref_human_calibration": {
+    "n_sentences": 96,
+    "human_gram_fidelity_mean": 0.95184,
+    "human_gram_fidelity_no_src_whitelist": 0.88679,
+    "by_domain": {
+      "wt103_encyclopedia": 0.96,
+      "ptb_wsj_news": 0.94167,
+      "brown_learned_nonfiction": 0.95227,
+      "gutenberg_fiction": 0.9555
+    },
+    "flag_rates": {
+      "bpe": 0.0,
+      "dbl_v": 0.0521,
+      "clash": 0.0104,
+      "bloat": 0.0,
+      "verbless": 0.0208,
+      "leak": 0.0104,
+      "dangling": 0.0
+    }
+  },
+  "L3_2_schmitt_knn_params": {
+    "registered_theta": 0.3,
+    "registered_delta": 0.45
+  },
+  "L3_5_online_dedup_grid": {
+    "grid_means": {
+      "0.36": 0.80276,
+      "0.42": 0.80443,
+      "0.48": 0.819,
+      "0.54": 0.86914,
+      "0.60": 0.88955,
+      "0.66": 0.83104,
+      "0.72": 0.80888,
+      "0.80": 0.80888
+    },
+    "best_val_dev_threshold": 0.6,
+    "registered_threshold_in_d460_probes": 0.6
+  },
+  "L3_6_ridge_lambda_grid": {
+    "grid_means": {
+      "0.01": 0.11606,
+      "0.05": 0.11674,
+      "0.2": 0.11897,
+      "0.5": 0.12234,
+      "1": 0.12605,
+      "2": 0.13006,
+      "5": 0.13347,
+      "10": 0.133
+    },
+    "best_val_dev_lambda": 5.0,
+    "registered_lambda_in_d460_probes": 5.0
+  },
+  "L3_4_comparator_grids": {
+    "best_1d": {
+      "util": 0.03125,
+      "peak": 0.6,
+      "registered": 0.6
+    },
+    "best_2d": {
+      "util": 0.03125,
+      "peak": 0.6,
+      "margin": 0.0,
+      "registered": [
+        0.6,
+        0.0
+      ]
+    },
+    "best_3d": {
+      "util": 0.15937,
+      "peak": 0.5,
+      "margin": 0.0,
+      "ground": 0.92,
+      "registered": [
+        0.5,
+        0.0,
+        0.92
+      ]
+    },
+    "best_1ema_c": {
+      "util": 0.15156,
+      "rho": 0.25,
+      "th": 0.12,
+      "gd": 0.94,
+      "registered": [
+        0.25,
+        0.12,
+        0.94
+      ]
+    },
+    "best_1ema_1gd": {
+      "util": 0.15156,
+      "rho": 0.55,
+      "th": 0.5,
+      "gd": 0.94,
+      "registered": [
+        0.55,
+        0.5,
+        0.94
+      ]
+    },
+    "best_1ema_abs": {
+      "util": 0.15156,
+      "rho": 0.4,
+      "th": 0.35,
+      "gd": 0.94,
+      "registered": [
+        0.4,
+        0.35,
+        0.94
+      ]
+    },
+    "best_3scalar_ema": {
+      "util": 0.15,
+      "w1": 0.0,
+      "w2": 0.0,
+      "w3": 0.5,
+      "th": 0.35,
+      "gd": 0.94,
+      "registered": [
+        0.0,
+        0.0,
+        0.5,
+        0.35,
+        0.94
+      ]
+    }
+  },
+  "voice_constants": {
+    "pol_thresh_override": null,
+    "pol_thresh_analytical_qw9930": 3.09652,
+    "corr_thresh": 0.45,
+    "open_shannon_floor": 6.75,
+    "cap_boost": 9.5
+  }
+}

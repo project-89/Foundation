@@ -1,0 +1,706 @@
+{
+  "study_id": "d453_continuous_language_organism",
+  "mode": "dev",
+  "eval_split": "val",
+  "timestamp_utc": "2026-12-03T21:07:24Z",
+  "wall_time_s": 94.36917724998784,
+  "lock_verification": {
+    "verified": false,
+    "note": "dev mode \u2014 WT-103 val only, test strictly sealed"
+  },
+  "ast_audit": {
+    "bare_asserts": 0,
+    "banned_import_hits": [],
+    "body_argmax_sort_hits": [],
+    "voice_pos_harness_hits": [],
+    "live_banned_modules": [],
+    "clean": true
+  },
+  "g18_unit": {
+    "n_pages_imported": 4,
+    "max_vec_equivariance_err": 9.992007221626409e-16,
+    "max_pol_equivariance_err": 2.220446049250313e-16
+  },
+  "py_pyo_parity": {
+    "seed": 45301,
+    "sha256_python": "639c04a88362f2ff2712981ac5a5877b50b18cbb657b33ca6ccb95d13ec4efaa",
+    "sha256_python_O": "639c04a88362f2ff2712981ac5a5877b50b18cbb657b33ca6ccb95d13ec4efaa",
+    "identical": true
+  },
+  "contrasts": {
+    "primaries": [
+      {
+        "name": "CLG_1_FullOrganism_vs_SeveredBody_LexIDFF1",
+        "rung": "CLG-1",
+        "mean_diff": 0.2824075666071899,
+        "sd": 0.008453990041721473,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0,
+        "p_raw": 0.25,
+        "per_seed": [
+          0.27264682116440475,
+          0.28716210639812534,
+          0.28741377225903963
+        ],
+        "p_holm": 1.0,
+        "pass": false
+      },
+      {
+        "name": "CLG_2_FullZ2Organism_vs_NoZ2Ablation_PolarityPairAcc",
+        "rung": "CLG-2",
+        "mean_diff": 1.0,
+        "sd": 0.0,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0,
+        "p_raw": 0.25,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_holm": 1.0,
+        "pass": false
+      },
+      {
+        "name": "CLG_3_PhysicalC0Gate_vs_FairAlwaysAssert_NeutralEpistemicUtil",
+        "rung": "CLG-3",
+        "mean_diff": 0.4583333333333333,
+        "sd": 0.04166666666666666,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0,
+        "p_raw": 0.25,
+        "per_seed": [
+          0.4583333333333333,
+          0.4166666666666667,
+          0.5
+        ],
+        "p_holm": 1.0,
+        "pass": false
+      },
+      {
+        "name": "CLG_4_Weld2DynamicO128_vs_StaticGlobalO128_CausalGibbsNLLGain",
+        "rung": "CLG-4",
+        "mean_diff": 0.07572093402223246,
+        "sd": 0.04360042938250161,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0,
+        "p_raw": 0.25,
+        "per_seed": [
+          0.05647660868788762,
+          0.04505365143189444,
+          0.1256325419469153
+        ],
+        "p_holm": 1.0,
+        "pass": false
+      },
+      {
+        "name": "CLG_5_SleepFoldCoreM16_vs_StayAwakeM16_Days1to3RecallCos",
+        "rung": "CLG-5",
+        "mean_diff": 0.854634602892145,
+        "sd": 0.01695000822060089,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0,
+        "p_raw": 0.25,
+        "per_seed": [
+          0.8735639786047108,
+          0.8408615708031166,
+          0.8494782592686076
+        ],
+        "p_holm": 1.0,
+        "pass": false
+      }
+    ],
+    "secondaries": [
+      {
+        "name": "S1_CLG1_FullOrganism_vs_WrongPageSwap_LexIDFF1",
+        "rung": "CLG-1",
+        "mean_diff": 0.30510714241961223,
+        "sd": 0.012054102897377699,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0,
+        "p_raw": 0.25,
+        "per_seed": [
+          0.29137201366903365,
+          0.313926904355176,
+          0.31002250923462704
+        ],
+        "bh_q": 0.3333333333333333,
+        "pass": false
+      },
+      {
+        "name": "S2_CLG1_Wave25WithinClass_vs_UnnormAdditivePoE_FluencyNLLReduction",
+        "rung": "CLG-1",
+        "mean_diff": 0.17678169565718393,
+        "sd": 0.04693946488488301,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0,
+        "p_raw": 0.25,
+        "per_seed": [
+          0.16102475651312886,
+          0.13974800078251537,
+          0.22957232967590757
+        ],
+        "bh_q": 0.3333333333333333,
+        "pass": false
+      },
+      {
+        "name": "S3_CLG2_LiveSO128PhaseClock_vs_FrozenFlatPhase_PositionalSwapMargin",
+        "rung": "CLG-2",
+        "mean_diff": 0.22751977236149398,
+        "sd": 0.13035932220759874,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0,
+        "p_raw": 0.25,
+        "per_seed": [
+          0.2887099863517043,
+          0.31602702122175697,
+          0.07782230951102068
+        ],
+        "bh_q": 0.3333333333333333,
+        "pass": false
+      },
+      {
+        "name": "S4_CLG3_Wave24SPDSense_vs_DiagonalCosine_ContextMargin",
+        "rung": "CLG-3",
+        "mean_diff": 0.00717036601265678,
+        "sd": 0.00674902386731809,
+        "wins": 2,
+        "ties": 0,
+        "losses": 1,
+        "p_raw": 0.5,
+        "per_seed": [
+          0.011093661320156822,
+          0.01104011086921168,
+          -0.0006226741513981615
+        ],
+        "bh_q": 0.5714285714285714,
+        "pass": false
+      },
+      {
+        "name": "S5_CLG4_Weld2DynamicO128_vs_StaticGlobalO128_CausalCosAlignment",
+        "rung": "CLG-4",
+        "mean_diff": 0.022581592512258126,
+        "sd": 0.019518456943558762,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0,
+        "p_raw": 0.25,
+        "per_seed": [
+          0.012145801094597786,
+          0.010499463522468,
+          0.045099512919708595
+        ],
+        "bh_q": 0.3333333333333333,
+        "pass": false
+      },
+      {
+        "name": "S6_CLG4_EpisodicReturn_LiveMindGeom_vs_SeveredGeom_NLLGain",
+        "rung": "CLG-4",
+        "mean_diff": 0.023261010295316947,
+        "sd": 0.025045905173557204,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0,
+        "p_raw": 0.25,
+        "per_seed": [
+          0.05170637404941303,
+          0.004516898706807382,
+          0.013559758129730426
+        ],
+        "bh_q": 0.3333333333333333,
+        "pass": false
+      },
+      {
+        "name": "S7_CLG4_EpisodicReturn_LiveMindEqCache_vs_SeveredEqCache_NLLGain",
+        "rung": "CLG-4",
+        "mean_diff": 0.020454684094916686,
+        "sd": 0.0362102292242184,
+        "wins": 2,
+        "ties": 0,
+        "losses": 1,
+        "p_raw": 0.75,
+        "per_seed": [
+          0.06182303324508709,
+          -0.005490238232402689,
+          0.005031257272065659
+        ],
+        "bh_q": 0.75,
+        "pass": false
+      },
+      {
+        "name": "S8_CLG5_NonAbelianSO128_vs_FairCommutingO2_OrderSeparation",
+        "rung": "CLG-5",
+        "mean_diff": 0.19050578196892587,
+        "sd": 0.025059379736446882,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0,
+        "p_raw": 0.25,
+        "per_seed": [
+          0.16495497885103427,
+          0.2150429800657523,
+          0.19151938698999105
+        ],
+        "bh_q": 0.3333333333333333,
+        "pass": false
+      }
+    ]
+  },
+  "gates": [
+    {
+      "gate": "ast_purity_zero_violations_and_zero_argmax_in_body",
+      "rule": "True",
+      "observed": true,
+      "pass": true
+    },
+    {
+      "gate": "py_vs_pyo_bit_exact_parity",
+      "rule": "True",
+      "observed": true,
+      "pass": true
+    },
+    {
+      "gate": "g18_unit_haar_o128_max_vec_err_lt_1e13",
+      "rule": "< 1e-13",
+      "observed": 9.992007221626409e-16,
+      "pass": true
+    },
+    {
+      "gate": "g18_live_64page_haar_o128_max_vec_err_lt_1e13",
+      "rule": "< 1e-13",
+      "observed": 8.951173136040325e-16,
+      "pass": true
+    },
+    {
+      "gate": "g18_live_64page_haar_o128_pol_match_all_seeds",
+      "rule": "True",
+      "observed": true,
+      "pass": true
+    },
+    {
+      "gate": "g18_live_64page_haar_o128_exact_speech_match_ge_90pct",
+      "rule": ">= 0.90",
+      "observed": 1.0,
+      "pass": true
+    },
+    {
+      "gate": "clg1_cold_index_pr_gt_15",
+      "rule": "> 15.0",
+      "observed": 28.02067665417137,
+      "pass": true
+    },
+    {
+      "gate": "clg1_zero_det_verb_glitches_all_seeds",
+      "rule": "== 0",
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "gate": "clg1_rep4_rate_lt_005",
+      "rule": "< 0.05",
+      "observed": 0.0,
+      "pass": true
+    },
+    {
+      "gate": "clg1_src6g_verbatim_copy_lt_008",
+      "rule": "< 0.08",
+      "observed": 0.03814049011417433,
+      "pass": true
+    },
+    {
+      "gate": "clg2_polarity_full_acc_ge_090",
+      "rule": ">= 0.90",
+      "observed": 1.0,
+      "pass": true
+    },
+    {
+      "gate": "clg3_unfiltered_ood_auroc_ge_090",
+      "rule": ">= 0.90",
+      "observed": 0.9976851851851851,
+      "pass": true
+    },
+    {
+      "gate": "clg3_question_mean_mkn4_ppl_lt_90",
+      "rule": "< 90.0",
+      "observed": 33.5296123304434,
+      "pass": true
+    },
+    {
+      "gate": "clg4_all_arms_simplex_norm_err_lt_1e12",
+      "rule": "< 1e-12",
+      "observed": 4.440892098500626e-16,
+      "pass": true
+    },
+    {
+      "gate": "clg4_causal_prefix_invariance_exact_zero",
+      "rule": "== 0.0",
+      "observed": 0.0,
+      "pass": true
+    },
+    {
+      "gate": "clg4_causal_future_mutated_final_diff_gt_005",
+      "rule": "> 0.05",
+      "observed": 0.8923407732646499,
+      "pass": true
+    },
+    {
+      "gate": "clg5_sleep_3nights_outer_drift_exact_zero",
+      "rule": "== 0.0",
+      "observed": 0.0,
+      "pass": true
+    },
+    {
+      "gate": "clg5_nonabelian_commutator_gt_2",
+      "rule": "> 2.0",
+      "observed": 6.0087188945710714,
+      "pass": true
+    },
+    {
+      "gate": "clg5_commuting_o2_commutator_lt_1e12",
+      "rule": "< 1e-12",
+      "observed": 0.0,
+      "pass": true
+    },
+    {
+      "gate": "clg5_noether_norm_err_lt_1e12",
+      "rule": "< 1e-12",
+      "observed": 1.1102230246251565e-16,
+      "pass": true
+    },
+    {
+      "gate": "clg5_r3_mid_paragraph_body_wire_diff_exact_zero",
+      "rule": "== 0.0",
+      "observed": 0.0,
+      "pass": true
+    },
+    {
+      "gate": "clg5_r3_mid_paragraph_exact_strings_all_seeds",
+      "rule": "True",
+      "observed": true,
+      "pass": true
+    }
+  ],
+  "per_seed": [
+    {
+      "seed": 45301,
+      "wall_time_s": 17.1907242500165,
+      "cold_index_pr": 28.43752559879986,
+      "clg1_full_f1": 0.4119331614399003,
+      "clg1_sev_f1": 0.13928634027549555,
+      "clg1_wrong_f1": 0.12056114777086661,
+      "clg1_mkn4_f1": 0.13809003414135143,
+      "clg1_argmax_knn_f1": 0.4119331614399003,
+      "clg1_full_nll": 2.786595963410973,
+      "clg1_unnorm_nll": 2.947620719924102,
+      "clg1_unnorm_f1": 0.42520824254778683,
+      "clg1_det_verb_glitches": 0,
+      "clg1_rep4": 0.0,
+      "clg1_src6g": 0.05263157894736842,
+      "g18_vec_err": 8.951173136040325e-16,
+      "g18_pol_match": true,
+      "g18_exact_speech_match": true,
+      "clg2_pol_full_acc": 1.0,
+      "clg2_pol_noz2_acc": 0.0,
+      "clg2_swap_rb_strict": 0.3333333333333333,
+      "clg2_swap_fb_strict": 0.0,
+      "clg2_swap_rb_margin": 0.3206008398246453,
+      "clg2_swap_fb_margin": 0.03189085347294104,
+      "clg3_auroc_unfiltered_ood": 1.0,
+      "clg3_auroc_same_art_near_ood": 0.9305555555555556,
+      "clg3_util_c0_gate": 0.4583333333333333,
+      "clg3_util_fair_always": 0.0,
+      "clg3_util_trivial_abstain": 0.0,
+      "clg3_spd_margin": 0.04314213194964303,
+      "clg3_diag_margin": 0.03204847062948621,
+      "clg3_q_mean_ppl": 22.54048066068011,
+      "clg3_q_grounded_rate": 1.0,
+      "clg4_weld2_dyn_cos": 0.33156083467955944,
+      "clg4_weld2_glob_cos": 0.31941503358496165,
+      "clg4_weld2_dyn_nll": 9.586375875952792,
+      "clg4_weld2_glob_nll": 9.64285248464068,
+      "clg4_ep_lm_geom_nll": 10.980082308063183,
+      "clg4_ep_sev_geom_nll": 11.031788682112596,
+      "clg4_ep_lm_eqcache_nll": 10.885710232757017,
+      "clg4_ep_sev_eqcache_nll": 10.947533266002104,
+      "clg4_max_simplex_err": 4.440892098500626e-16,
+      "clg4_causal_prefix_diff": 0.0,
+      "clg4_causal_final_diff": 1.0989248207316278,
+      "clg5_sleep_m16_d13_cos": 1.0,
+      "clg5_stayawake_m16_d13_cos": 0.1264360213952892,
+      "clg5_stayawake_m48_d13_cos": 1.0,
+      "clg5_sleep_outer_drift": 0.0,
+      "clg5_na_comm_norm": 6.0087188945710714,
+      "clg5_o2_comm_norm": 0.0,
+      "clg5_na_noether_err": 1.1102230246251565e-16,
+      "clg5_na_order_sep": 0.16495497885103427,
+      "clg5_o2_order_sep": 0.0,
+      "clg5_r3_body_diff": 0.0,
+      "clg5_r3_wire_diff": 0.0,
+      "clg5_r3_exact_strings": true,
+      "gallery_clg1": [
+        {
+          "title": "The Bourgeois Blues",
+          "prompt": "\" The Bourgeois Blues",
+          "gt_s0": "\" The Bourgeois Blues \" is a blues song by American folk and blues musician, Lead Belly.",
+          "full": "\" The Bourgeois Blues, and the American folk blues musician, songwriter, producer, vocals, bass guitar, backing vocalist. It was written by the singer's response to the criticism, and the first to visit the Washington, DC. It was also the first to be eliminated from the competition.",
+          "full_ppl": 12.833109910596567,
+          "full_f1": 0.3968671849027381,
+          "unnorm": "\" The Bourgeois Blues, and the American folk blues musician Big Lead Designer. It was written by John Lomax, and the record's producer, David Collison. It was also the first time in the history of African Americans.",
+          "unnorm_ppl": 24.956232792316552,
+          "severed": "\" The Bourgeois Blues, and the first to be released in the United States. The first of the two, and the first to be a part of the National Hockey League. The first of the two, and the first to be eliminated.",
+          "severed_f1": 0.18283604225763703
+        },
+        {
+          "title": "Home Made Mince Pie",
+          "prompt": "Home Made Mince Pie",
+          "gt_s0": "Home Made Mince Pie is a 1910 American silent short comedy produced by the Thanhouser Company.",
+          "full": "Home Made Mince Pieper, and had a short comedy produced by the Thanhouser Company. The film was screened at the Cannes Film Festival. The focus of the humor and the characteristic of the pie.",
+          "full_ppl": 15.456397068534763,
+          "full_f1": 0.5411391185241551,
+          "unnorm": "Home Made Mince Pieper, and Delpy produced by the Thanhouser Company. The film was screened at the Cannes Film Festival. The focus of the humor and passion of Monk to life.",
+          "unnorm_ppl": 11.326705985324553,
+          "severed": "Home Made Mince Pieper, and had a beam of 33 feet 3 inches by 4 % to 103, which was the first time. The first of the two, and the first to be released. The first of the two, and the first to be a part of the National Highway System.",
+          "severed_f1": 0.193529913760589
+        },
+        {
+          "title": "B of the Bang",
+          "prompt": "B of the Bang",
+          "gt_s0": "B of the Bang was a sculpture by Thomas Heatherwick next to the City of Manchester Stadium in Manchester, England, which was commissioned to mark the 2002 Commonwealth Games; it was one of the tallest structures in Manchester and the tallest sculpture in the UK until the completion of Aspire in 2008.",
+          "full": "B of the Bang, which was the first to be filmed in the City of Manchester Stadium. It was also the first time in the history of the Tower of London. not to take the name of the British sprinter.",
+          "full_ppl": 21.536224545591075,
+          "full_f1": 0.29779318089280776,
+          "unnorm": "B of the Bangla Desh's sculpture, and decorative arts. It was also the first time in the history of the Tower of London. not to take the name of the British sprinter Linford Christie said that he started to merely be a bang.",
+          "unnorm_ppl": 24.497602571843593,
+          "severed": "B of the Bang, which was the first time in the history of the show. The first of the two, and the first to be released. The first of the two, and the first to be a part of the National Highway System.",
+          "severed_f1": 0.04149306480826059
+        }
+      ],
+      "gallery_clg2": [
+        {
+          "title": "The Bourgeois Blues",
+          "pol_prompt": "The Bourgeois Blues is",
+          "pol_pos": "The Bourgeois Blues is a blues song, and the American folk musician and producer Steven Wilson in the 1912 Olympic Games.",
+          "pol_neg": "The Bourgeois Blues is not a songwriter, and musician, author, and the first to be recorded.",
+          "sro_rb": "Bourgeois Blues, and the American folk blues musician, songwriter, producer, vocals, bass guitar, backing vocalist.",
+          "ors_rb": "Belly, Sonny Terry, who had been a blues song.",
+          "rb_margin": 0.24477061015980495,
+          "fb_margin": 0.0
+        },
+        {
+          "title": "Home Made Mince Pie",
+          "pol_prompt": "Home Made Mince Pie was",
+          "pol_pos": "Home Made Mince Pie was the American silent short comedy produced by the Thanhouser Company.",
+          "pol_neg": "Home Made Mince Pie was not produced by the Thanhouser Company.",
+          "sro_rb": "Home Made Mince Pieper, and had a short comedy produced by the Thanhouser Company.",
+          "ors_rb": "produced by the Thanhouser Company and acted in numerous productions before becoming a regular American silent film.",
+          "rb_margin": 0.5962342208831658,
+          "fb_margin": -2.7755575615628914e-17
+        },
+        {
+          "title": "B of the Bang",
+          "pol_prompt": "B of the Bang is",
+          "pol_pos": "B of the Bang is a sculpture of a captive specimen, a male and a female, and the Manchester Stadium.",
+          "pol_neg": "B of the Bang is not an sculpture of a captive specimen, a male and a female, and the Manchester Stadium.",
+          "sro_rb": "Bournemouth, and the sculpture of the City of Manchester Stadium.",
+          "ors_rb": "2002 Commonwealth Games, and the tallest sculpture in the Manchester City Council.",
+          "rb_margin": 0.12079768843096524,
+          "fb_margin": 0.09567256041882313
+        }
+      ]
+    },
+    {
+      "seed": 45302,
+      "wall_time_s": 18.08821283301222,
+      "cold_index_pr": 28.02067665417137,
+      "clg1_full_f1": 0.4668901267331007,
+      "clg1_sev_f1": 0.17972802033497537,
+      "clg1_wrong_f1": 0.1529632223779247,
+      "clg1_mkn4_f1": 0.17261181568203113,
+      "clg1_argmax_knn_f1": 0.4668901267331007,
+      "clg1_full_nll": 3.916834660616667,
+      "clg1_unnorm_nll": 4.056582661399182,
+      "clg1_unnorm_f1": 0.4679622704742632,
+      "clg1_det_verb_glitches": 0,
+      "clg1_rep4": 0.0,
+      "clg1_src6g": 0.009523809523809523,
+      "g18_vec_err": 7.840950111415168e-16,
+      "g18_pol_match": true,
+      "g18_exact_speech_match": true,
+      "clg2_pol_full_acc": 1.0,
+      "clg2_pol_noz2_acc": 0.0,
+      "clg2_swap_rb_strict": 0.3333333333333333,
+      "clg2_swap_fb_strict": 0.0,
+      "clg2_swap_rb_margin": 0.2327940099249961,
+      "clg2_swap_fb_margin": -0.08323301129676083,
+      "clg3_auroc_unfiltered_ood": 0.9930555555555556,
+      "clg3_auroc_same_art_near_ood": 0.9548611111111112,
+      "clg3_util_c0_gate": 0.4166666666666667,
+      "clg3_util_fair_always": 0.0,
+      "clg3_util_trivial_abstain": 0.0,
+      "clg3_spd_margin": 0.07031684492323663,
+      "clg3_diag_margin": 0.05927673405402495,
+      "clg3_q_mean_ppl": 46.33930410479178,
+      "clg3_q_grounded_rate": 1.0,
+      "clg4_weld2_dyn_cos": 0.32263907199466807,
+      "clg4_weld2_glob_cos": 0.31213960847220007,
+      "clg4_weld2_dyn_nll": 9.664525895624747,
+      "clg4_weld2_glob_nll": 9.709579547056642,
+      "clg4_ep_lm_geom_nll": 10.832717204270901,
+      "clg4_ep_sev_geom_nll": 10.837234102977709,
+      "clg4_ep_lm_eqcache_nll": 10.73217865062785,
+      "clg4_ep_sev_eqcache_nll": 10.726688412395447,
+      "clg4_max_simplex_err": 2.220446049250313e-16,
+      "clg4_causal_prefix_diff": 0.0,
+      "clg4_causal_final_diff": 1.257937983151308,
+      "clg5_sleep_m16_d13_cos": 1.0,
+      "clg5_stayawake_m16_d13_cos": 0.1591384291968833,
+      "clg5_stayawake_m48_d13_cos": 1.0,
+      "clg5_sleep_outer_drift": 0.0,
+      "clg5_na_comm_norm": 6.5486072557502855,
+      "clg5_o2_comm_norm": 0.0,
+      "clg5_na_noether_err": 0.0,
+      "clg5_na_order_sep": 0.2150429800657523,
+      "clg5_o2_order_sep": 0.0,
+      "clg5_r3_body_diff": 0.0,
+      "clg5_r3_wire_diff": 0.0,
+      "clg5_r3_exact_strings": true,
+      "gallery_clg1": [
+        {
+          "title": "High Five Interchange",
+          "prompt": "The High Five Interchange",
+          "gt_s0": "The High Five Interchange is one of the first five-level stack interchanges built in Dallas, Texas.",
+          "full": "The High Five Interchange, the five lanes, with the level of the interchanges. Located in the junction of the Interstate 535. About 261 million project to widen the highway to the west.",
+          "full_ppl": 70.23334003693653,
+          "full_f1": 0.38560042382281395,
+          "unnorm": "The High Five Interchange, the five lanes wide, interchanges built at the Texas Dallas Township. Located in the junction of Interstate 535 mi2 or 3 US 75 interchange. About 261 million project completed in 2002, and the first since 2005.",
+          "unnorm_ppl": 102.96743719614393,
+          "severed": "The High Five Interchange, where it was used as a training ship. The first of the two, and the first to be released. The first of the two, and the first to be a part of the National Highway System.",
+          "severed_f1": 0.17111799004089254
+        },
+        {
+          "title": "Military history of Australia",
+          "prompt": "The military history of",
+          "gt_s0": "The military history of Australia spans the nation's 220-year modern history, from the early Australian frontier wars between Aboriginals and Europeans to the ongoing conflicts in Iraq and Afghanistan in the early 21st century.",
+          "full": "The military history of the nation's economy, defense, and mobility. Although the two short when he was a member of the Australia women's national conflicts. These were between warring factions, and the Australian strategic culture.",
+          "full_ppl": 22.462331822272894,
+          "full_f1": 0.34198142596256337,
+          "unnorm": "The military history of the nation's economy, defense, and mobility. Although the history of the sport when compared to other nations. These between warring factions, and the Australian strategic culture.",
+          "unnorm_ppl": 26.823260663395683,
+          "severed": "The military history of the show's first single, the song was released as a promotional tool. The first of the two, and the first to be cast. The first of the two, and the first to be a part of the National Highway System.",
+          "severed_f1": 0.10320949875084813
+        },
+        {
+          "title": "Ward Churchill",
+          "prompt": "Ward LeRoy Churchill (born",
+          "gt_s0": "Ward LeRoy Churchill (born 1947) is an American author and political activist.",
+          "full": "Ward LeRoy Churchill (born, and her husband, author of the book. The professor of studies, and the Colorado Boulder Canyon, until 2007. primary focus on the work of the historical treatment.",
+          "full_ppl": 80.38608501252986,
+          "full_f1": 0.6730885304139248,
+          "unnorm": "Ward LeRoy Churchill (born, and her husband William of Orange, Stadtholder of Holland, the British Prime Minister Margaret Thatcher. The professor of studies, and the Colorado Boulder Canyon Creek. primary focus on historical treatment of political dissenters.",
+          "unnorm_ppl": 69.8301415134665,
+          "severed": "Ward LeRoy Churchill (born, and her husband, who was a member of the National Highway System. The first of the two, and the first to be released. The first of the two, and the first to be a part of the city.",
+          "severed_f1": 0.2648565722131855
+        }
+      ],
+      "gallery_clg2": [
+        {
+          "title": "High Five Interchange",
+          "pol_prompt": "High Five Interchange is",
+          "pol_pos": "High Five Interchange is the longest of the three interchanges, and the Texas Dallas, the Mavericks.",
+          "pol_neg": "High Five Interchange is not a single level stack interchanges with County Route 626.",
+          "sro_rb": "Five Interchange, the level of the interchanges.",
+          "ors_rb": "The interchanges with County Route 626 continues to be a subspecies of the common law.",
+          "rb_margin": 0.27308754039480343,
+          "fb_margin": -6.938893903907228e-18
+        },
+        {
+          "title": "Military history of Australia",
+          "pol_prompt": "Military history of Australia was",
+          "pol_pos": "Military history of Australia was founded in 1876, and the modern era.",
+          "pol_neg": "Military history of Australia was not a nation of the modern era, and the Australian frontier wars between the two.",
+          "sro_rb": "The military history, and the modern era, the Australian frontier wars between the two.",
+          "ors_rb": "Aboriginals, and the ongoing conflicts with the French, who had been a major military history.",
+          "rb_margin": 0.2845453188778911,
+          "fb_margin": -0.2496990338902825
+        },
+        {
+          "title": "Ward Churchill",
+          "pol_prompt": "Ward Churchill is",
+          "pol_pos": "Ward Churchill is a fictional character from the American author Raymond Chandler, who was born in the United States.",
+          "pol_neg": "Ward Churchill is not a political activist, and author of the biography of Joseph Smith, who had been appointed to the Governor.",
+          "sro_rb": "LeRoy Churchill born 1947, the American author Raymond Chandler, who was a friend of the Prince of Wales.",
+          "ors_rb": "The author of the American activist and political theorist.",
+          "rb_margin": 0.1407491705022939,
+          "fb_margin": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 45303,
+      "wall_time_s": 17.48896929199691,
+      "cold_index_pr": 29.87682264195386,
+      "clg1_full_f1": 0.4719324765652229,
+      "clg1_sev_f1": 0.18451870430618325,
+      "clg1_wrong_f1": 0.1619099673305959,
+      "clg1_mkn4_f1": 0.19662956465253764,
+      "clg1_argmax_knn_f1": 0.4719324765652229,
+      "clg1_full_nll": 3.3677890257409633,
+      "clg1_unnorm_nll": 3.597361355416871,
+      "clg1_unnorm_f1": 0.5438474144849968,
+      "clg1_det_verb_glitches": 0,
+      "clg1_rep4": 0.0,
+      "clg1_src6g": 0.05226608187134504,
+      "g18_vec_err": 8.049116928532385e-16,
+      "g18_pol_match": true,
+      "g18_exact_speech_match": true,
+      "clg2_pol_full_acc": 1.0,
+      "clg2_pol_noz2_acc": 0.0,
+      "clg2_swap_rb_strict": 0.3333333333333333,
+      "clg2_swap_fb_strict": 0.0,
+      "clg2_swap_rb_margin": 0.20528211390044418,
+      "clg2_swap_fb_margin": 0.1274598043894235,
+      "clg3_auroc_unfiltered_ood": 1.0,
+      "clg3_auroc_same_art_near_ood": 1.0,
+      "clg3_util_c0_gate": 0.5,
+      "clg3_util_fair_always": 0.0,
+      "clg3_util_trivial_abstain": 0.0,
+      "clg3_spd_margin": 0.03607399382496534,
+      "clg3_diag_margin": 0.0366966679763635,
+      "clg3_q_mean_ppl": 31.709052225858308,
+      "clg3_q_grounded_rate": 1.0,
+      "clg4_weld2_dyn_cos": 0.40040107378463796,
+      "clg4_weld2_glob_cos": 0.35530156086492937,
+      "clg4_weld2_dyn_nll": 9.486213514953256,
+      "clg4_weld2_glob_nll": 9.611846056900172,
+      "clg4_ep_lm_geom_nll": 10.814086010361613,
+      "clg4_ep_sev_geom_nll": 10.827645768491344,
+      "clg4_ep_lm_eqcache_nll": 10.680690705721515,
+      "clg4_ep_sev_eqcache_nll": 10.685721962993581,
+      "clg4_max_simplex_err": 2.220446049250313e-16,
+      "clg4_causal_prefix_diff": 0.0,
+      "clg4_causal_final_diff": 0.8923407732646499,
+      "clg5_sleep_m16_d13_cos": 1.0,
+      "clg5_stayawake_m16_d13_cos": 0.1505217407313923,
+      "clg5_stayawake_m48_d13_cos": 1.0,
+      "clg5_sleep_outer_drift": 0.0,
+      "clg5_na_comm_norm": 6.607522717068532,
+      "clg5_o2_comm_norm": 0.0,
+      "clg5_na_noether_err": 1.1102230246251565e-16,
+      "clg5_na_order_sep": 0.19151938698999105,
+      "clg5_o2_order_sep": 0.0,
+      "clg5_r3_body_diff": 0.0,
+      "clg5_r3_wire_diff": 0.0,
+      "clg5_r3_exact_strings": true,
+      "gallery_clg1": [],
+      "gallery_clg2": []
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "study": "d458_pure_physics_language3_v4",
+  "domains": [
+    "wt103_encyclopedia",
+    "ptb_wsj_news",
+    "brown_learned_nonfiction",
+    "gutenberg_fiction"
+  ],
+  "external_public_corpora_only": true,
+  "project_internal_docs_included": false,
+  "wt103_test_data2_touched": false,
+  "source_level_disjoint_brown_and_gutenberg": true,
+  "split_source_overlap_counts": {
+    "train_org_vs_ext_fluency_ref": 0,
+    "train_org_vs_val_dev": 0,
+    "train_org_vs_test_sealed": 0,
+    "ext_fluency_ref_vs_val_dev": 0,
+    "ext_fluency_ref_vs_test_sealed": 0,
+    "val_dev_vs_test_sealed": 0
+  },
+  "split_overlap_counts": {
+    "train_org_vs_ext_fluency_ref": 0,
+    "train_org_vs_val_dev": 0,
+    "train_org_vs_test_sealed": 0,
+    "ext_fluency_ref_vs_val_dev": 0,
+    "ext_fluency_ref_vs_test_sealed": 0,
+    "val_dev_vs_test_sealed": 0
+  },
+  "shingle_filter_stats": {
+    "val_sents_in": 3413,
+    "val_sents_filtered_word_or_tok_8gram": 198,
+    "test_sents_in": 3351,
+    "test_sents_filtered_word_or_tok_8gram": 208
+  },
+  "zero_8gram_overlap_audit": {
+    "val_dev:wt103_encyclopedia": {
+      "n_docs": 120,
+      "n_sents": 1055,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "val_dev:ptb_wsj_news": {
+      "n_docs": 83,
+      "n_sents": 463,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "val_dev:brown_learned_nonfiction": {
+      "n_docs": 62,
+      "n_sents": 617,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "val_dev:gutenberg_fiction": {
+      "n_docs": 120,
+      "n_sents": 1066,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "test_sealed:wt103_encyclopedia": {
+      "n_docs": 120,
+      "n_sents": 1030,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "test_sealed:ptb_wsj_news": {
+      "n_docs": 79,
+      "n_sents": 444,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "test_sealed:brown_learned_nonfiction": {
+      "n_docs": 59,
+      "n_sents": 575,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "test_sealed:gutenberg_fiction": {
+      "n_docs": 120,
+      "n_sents": 1085,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    }
+  },
+  "domain_token_counts": {
+    "wt103_encyclopedia": {
+      "train_org": 94311624,
+      "ext_fluency_ref": 12006603,
+      "val_dev": 5955346,
+      "test_sealed": 5517274
+    },
+    "ptb_wsj_news": {
+      "train_org": 176735,
+      "ext_fluency_ref": 22246,
+      "val_dev": 10568,
+      "test_sealed": 10243
+    },
+    "brown_learned_nonfiction": {
+      "train_org": 359691,
+      "ext_fluency_ref": 69841,
+      "val_dev": 76322,
+      "test_sealed": 75020
+    },
+    "gutenberg_fiction": {
+      "train_org": 836546,
+      "ext_fluency_ref": 112289,
+      "val_dev": 269038,
+      "test_sealed": 323598
+    }
+  },
+  "stream_lengths": {
+    "train_wt103": 24001586,
+    "train_new_domains": 1372972,
+    "train_combined": 28656928,
+    "ext_fluency_ref": 6205557
+  },
+  "eval_episode_counts": {
+    "val_dev_total": 385,
+    "test_sealed_total": 378,
+    "val_by_domain": {
+      "wt103_encyclopedia": 120,
+      "ptb_wsj_news": 83,
+      "brown_learned_nonfiction": 62,
+      "gutenberg_fiction": 120
+    },
+    "test_by_domain": {
+      "wt103_encyclopedia": 120,
+      "ptb_wsj_news": 79,
+      "brown_learned_nonfiction": 59,
+      "gutenberg_fiction": 120
+    }
+  },
+  "sha256": {
+    "d458_corpus_tokens.npz": "44eab4071b52dec624ff17c974cb1db19214311aede22c72b338aa7d11153785",
+    "d458_val_episodes.json": "743e85d4feb3c3ff196c452f928514179631086dc0022cbacff92911a6a1bd9c",
+    "d458_test_episodes_SEALED.json": "b8f2b2e8f80007189f68667a243a7900c2af503c38fc05082e04b61d5a0f36cf"
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "split": "val_dev",
+  "sealed_test_accessed": false,
+  "dev_seeds": [
+    46201,
+    46202,
+    46203,
+    46204,
+    46205
+  ],
+  "ext_cal_holdout_oos_calibration": {
+    "split": "ext_cal_holdout (0% in-sample for ext_fluency_mkn4, ZERO source whitelist, ZERO src_nll subtraction)",
+    "n_sentences": 92,
+    "human_gram_fidelity_oos_mean": 0.78226,
+    "shuffled_human_gram_fidelity_oos_mean": 0.24724,
+    "human_minus_shuffled_gap": 0.53502,
+    "by_domain": {
+      "wt103_encyclopedia": 0.82216,
+      "ptb_wsj_news": 0.81984,
+      "brown_learned_nonfiction": 0.72458,
+      "gutenberg_fiction": 0.68739
+    },
+    "flag_rates": {
+      "bpe": 0.0217,
+      "dbl_v": 0.1087,
+      "clash": 0.0543,
+      "bloat": 0.0,
+      "verbless": 0.0217,
+      "leak": 0.0,
+      "dangling": 0.0109
+    }
+  },
+  "L3_1_abstention_threshold_grids": {
+    "argmax_knn_grid_means": {
+      "0.250": 0.28275,
+      "0.300": 0.37709,
+      "0.332": 0.40433,
+      "0.360": 0.42531,
+      "0.390": 0.44476,
+      "0.420": 0.43594,
+      "0.450": 0.43059,
+      "0.480": 0.43916,
+      "0.510": 0.42902,
+      "0.540": 0.42022,
+      "0.570": 0.40694,
+      "0.600": 0.40836
+    },
+    "best_val_dev_argmax_thresh": 0.39,
+    "registered_val_tuned_argmax_thresh": 0.39,
+    "c0_hbar_grid_means": {
+      "0.25": 0.39978,
+      "0.28": 0.43188,
+      "0.31": 0.44248,
+      "0.34": 0.43594,
+      "0.37": 0.43059,
+      "0.40": 0.43916,
+      "0.43": 0.42902,
+      "0.46": 0.42022,
+      "0.49": 0.40694
+    },
+    "best_val_dev_c0_hbar": 0.31,
+    "registered_c0_hbar": 0.31,
+    "observed_c0_min_lit_h_at_registered_hbar": 0.39491,
+    "observed_c0_max_abstain_h_at_registered_hbar": 0.38683,
+    "registered_matched_argmax_thresh": 0.392
+  },
+  "L3_2_schmitt_knn_params": {
+    "registered_theta": 0.3,
+    "registered_delta": 0.45
+  },
+  "L3_5_online_dedup_grid": {
+    "grid_means": {
+      "0.36": 0.82451,
+      "0.42": 0.82527,
+      "0.48": 0.8253,
+      "0.54": 0.87499,
+      "0.60": 0.86664,
+      "0.66": 0.80523,
+      "0.72": 0.80766,
+      "0.80": 0.80766
+    },
+    "best_val_dev_threshold": 0.54,
+    "registered_threshold_in_d462_probes": 0.54
+  },
+  "L3_6_ridge_lambda_grid": {
+    "grid_means": {
+      "0.01": 0.11094,
+      "0.05": 0.1126,
+      "0.2": 0.11783,
+      "0.5": 0.12505,
+      "1": 0.13192,
+      "2": 0.13769,
+      "5": 0.13943,
+      "10": 0.13538
+    },
+    "best_val_dev_lambda": 5.0,
+    "registered_lambda_in_d462_probes": 5.0
+  },
+  "L3_4_comparator_grids": {
+    "best_1d": {
+      "util": -0.02917,
+      "peak": 0.95,
+      "registered": 0.95
+    },
+    "best_2d": {
+      "util": -0.025,
+      "peak": 0.95,
+      "margin": 0.35,
+      "registered": [
+        0.95,
+        0.35
+      ]
+    },
+    "best_3d": {
+      "util": -0.02917,
+      "peak": 0.95,
+      "margin": 0.0,
+      "ground": 0.65,
+      "registered": [
+        0.95,
+        0.0,
+        0.65
+      ]
+    },
+    "best_1ema_c": {
+      "util": 0.0,
+      "rho": 0.7,
+      "th": 0.0005,
+      "gd": 0.65,
+      "registered": [
+        0.7,
+        0.0005,
+        0.65
+      ]
+    },
+    "best_1ema_1gd": {
+      "util": 0.00625,
+      "rho": 0.7,
+      "th": 0.001,
+      "gd": 0.65,
+      "registered": [
+        0.7,
+        0.001,
+        0.65
+      ]
+    },
+    "best_1ema_abs": {
+      "util": -0.44792,
+      "rho": 0.7,
+      "th": 0.0005,
+      "gd": 0.65,
+      "registered": [
+        0.7,
+        0.0005,
+        0.65
+      ]
+    },
+    "best_3scalar_ema": {
+      "util": 0.0,
+      "w1": 0.0,
+      "w2": 0.0,
+      "w3": 0.5,
+      "th": 0.01,
+      "gd": 0.78,
+      "registered": [
+        0.0,
+        0.0,
+        0.5,
+        0.01,
+        0.78
+      ]
+    },
+    "best_per_page_table": {
+      "util": -0.46875,
+      "rho": 0.5,
+      "th": 0.002,
+      "registered": [
+        0.5,
+        0.002
+      ]
+    },
+    "best_vector_ema_128d": {
+      "util": 0.20208,
+      "rho": 0.99,
+      "th": 0.1,
+      "registered": [
+        0.99,
+        0.1
+      ]
+    }
+  },
+  "full_arm_constants_disclosed": {
+    "living_mind_commit": "de936b933a1bee32be12dcd3285f9547e0e0fe8a",
+    "l31_hom_h_bar_init": 0.31,
+    "default_hom_h_bar_init_other_probes": 0.25,
+    "thought_n2_g_ground_midpoint": 0.91,
+    "thought_n2_d_confab_onset": 0.92,
+    "thought_n2_g_dir_midpoint": 0.14,
+    "pol_thresh_override": null,
+    "pol_thresh_analytical_qw9940_joint640_orth_corr": 3.18496,
+    "ear_local_z2_gamma_scope": 0.22,
+    "corr_thresh": 0.45,
+    "open_shannon_floor": 6.75,
+    "cap_boost": 9.5
+  }
+}

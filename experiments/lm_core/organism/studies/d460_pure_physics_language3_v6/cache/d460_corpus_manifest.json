@@ -1,0 +1,196 @@
+{
+  "study": "d460_pure_physics_language3_v6",
+  "domains": [
+    "wt103_encyclopedia",
+    "ptb_wsj_news",
+    "brown_learned_nonfiction",
+    "gutenberg_fiction"
+  ],
+  "external_public_corpora_only": true,
+  "project_internal_docs_included": false,
+  "wt103_test_data2_touched": false,
+  "source_level_disjoint_brown_and_gutenberg": true,
+  "zero_8gram_overlap_scope": "all 5 evaluation split pairs (val/test vs train/ext and val vs test); 0 doc/source overlap across all 6 split pairs",
+  "prior_d457_d458_d459_eval_exclusion": {
+    "n_prior_eval_doc_ids_excluded_pool": 2026,
+    "val_docs_excluded_from_prior": 147,
+    "test_docs_excluded_from_prior": 115,
+    "overlap_in_d460_val": 0,
+    "overlap_in_d460_test": 0
+  },
+  "actual_gutenberg_books_by_eval_split": {
+    "val_dev": [
+      "austen-emma"
+    ],
+    "test_sealed": [
+      "melville-moby_dick"
+    ]
+  },
+  "ext_human_cal_counts": {
+    "total": 96,
+    "by_domain": {
+      "wt103_encyclopedia": 30,
+      "ptb_wsj_news": 30,
+      "brown_learned_nonfiction": 22,
+      "gutenberg_fiction": 14
+    }
+  },
+  "split_source_overlap_counts": {
+    "train_org_vs_ext_fluency_ref": 0,
+    "train_org_vs_val_dev": 0,
+    "train_org_vs_test_sealed": 0,
+    "ext_fluency_ref_vs_val_dev": 0,
+    "ext_fluency_ref_vs_test_sealed": 0,
+    "val_dev_vs_test_sealed": 0
+  },
+  "split_overlap_counts": {
+    "train_org_vs_ext_fluency_ref": 0,
+    "train_org_vs_val_dev": 0,
+    "train_org_vs_test_sealed": 0,
+    "ext_fluency_ref_vs_val_dev": 0,
+    "ext_fluency_ref_vs_test_sealed": 0,
+    "val_dev_vs_test_sealed": 0
+  },
+  "shingle_filter_stats": {
+    "val_sents_in": 3178,
+    "val_sents_filtered_word_or_tok_8gram": 192,
+    "test_sents_in": 3158,
+    "test_sents_filtered_word_or_tok_8gram": 175
+  },
+  "zero_8gram_overlap_audit": {
+    "val_dev:wt103_encyclopedia": {
+      "n_docs": 120,
+      "n_sents": 1062,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "val_dev:ptb_wsj_news": {
+      "n_docs": 88,
+      "n_sents": 488,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "val_dev:brown_learned_nonfiction": {
+      "n_docs": 40,
+      "n_sents": 391,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "val_dev:gutenberg_fiction": {
+      "n_docs": 120,
+      "n_sents": 1027,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "test_sealed:wt103_encyclopedia": {
+      "n_docs": 120,
+      "n_sents": 1061,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "test_sealed:ptb_wsj_news": {
+      "n_docs": 86,
+      "n_sents": 478,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "test_sealed:brown_learned_nonfiction": {
+      "n_docs": 36,
+      "n_sents": 359,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    },
+    "test_sealed:gutenberg_fiction": {
+      "n_docs": 120,
+      "n_sents": 1074,
+      "word8_hits_train": 0,
+      "word8_hits_ext": 0,
+      "word8_hits_val": 0,
+      "tok8_hits_train": 0,
+      "tok8_hits_ext": 0,
+      "tok8_hits_val": 0
+    }
+  },
+  "domain_token_counts": {
+    "wt103_encyclopedia": {
+      "train_org": 89525399,
+      "ext_fluency_ref": 12166226,
+      "val_dev": 8159991,
+      "test_sealed": 7939231
+    },
+    "ptb_wsj_news": {
+      "train_org": 167815,
+      "ext_fluency_ref": 21671,
+      "val_dev": 15299,
+      "test_sealed": 15007
+    },
+    "brown_learned_nonfiction": {
+      "train_org": 294495,
+      "ext_fluency_ref": 81830,
+      "val_dev": 115206,
+      "test_sealed": 89343
+    },
+    "gutenberg_fiction": {
+      "train_org": 832505,
+      "ext_fluency_ref": 154677,
+      "val_dev": 238279,
+      "test_sealed": 316010
+    }
+  },
+  "stream_lengths": {
+    "train_wt103": 24003354,
+    "train_new_domains": 1294815,
+    "train_combined": 28350109,
+    "ext_fluency_ref": 6259841
+  },
+  "eval_episode_counts": {
+    "val_dev_total": 368,
+    "test_sealed_total": 362,
+    "val_by_domain": {
+      "wt103_encyclopedia": 120,
+      "ptb_wsj_news": 88,
+      "brown_learned_nonfiction": 40,
+      "gutenberg_fiction": 120
+    },
+    "test_by_domain": {
+      "wt103_encyclopedia": 120,
+      "ptb_wsj_news": 86,
+      "brown_learned_nonfiction": 36,
+      "gutenberg_fiction": 120
+    }
+  },
+  "sha256": {
+    "d460_corpus_tokens.npz": "9918295b46b8d646d6ae1ce428c26e911a0c1a4c7ade69ab891160ced94020a0",
+    "d460_val_episodes.json": "b0fbf218de27cf633d3ae4a171e61aa18ec1aa532e9d897aff3ae60b5f444f48",
+    "d460_ext_human_cal.json": "a22ff69ea0e1b5891f909c71a8db3ede9421d4f9c034d3ab2934b02fa7e7303e",
+    "d460_test_episodes_SEALED.json": "432bde075cc7d36b0b9e9d9d2c729c74caf82b784c21201bd34a1f6f58b04092"
+  }
+}

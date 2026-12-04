@@ -1,0 +1,131 @@
+{
+  "study": "d456_pure_physics_language3_v2",
+  "architecture_label": "Factored Low-Rank PMI-SVD + Continuous Fiber Manifold (0 Explicit N-Gram Count Tables)",
+  "external_wt103_cache_used": false,
+  "mem_dim": 128,
+  "syn_dim": 192,
+  "n_trigram_pivots": 256,
+  "trigram_pivot_rank": 32,
+  "live_continuous_parameters": 35397329,
+  "live_manifold_mb": 135.75405311584473,
+  "procrustes_q_orth_err": 1.9984014443252818e-15,
+  "procrustes_anchor_cos_before": -0.0305862233557339,
+  "procrustes_anchor_cos_after": 0.6705880191362809,
+  "junc_orth_leak": 2.0816681711721685e-17,
+  "polarity_diagnostics": {
+    "n_neg_seed_tokens": 33,
+    "min_neg_score": 4.793226327279061,
+    "pol_thresh": 3.4932263272790616,
+    "n_above_thresh_total": 35,
+    "n_non_seed_above_thresh": 2,
+    "heldout_negation_ranks_of_50257": {
+      " no": 109,
+      "No": 47,
+      "'t": 16,
+      " without": 1346,
+      " nothing": 12,
+      " nor": 971,
+      " seldom": 76
+    },
+    "top_20_pol_tokens": [
+      [
+        " hardly",
+        10.298
+      ],
+      [
+        " Nothing",
+        8.5
+      ],
+      [
+        " scarcely",
+        8.043
+      ],
+      [
+        " never",
+        7.886
+      ],
+      [
+        " nothing",
+        7.238
+      ],
+      [
+        " not",
+        7.001
+      ],
+      [
+        " no",
+        6.746
+      ],
+      [
+        " nobody",
+        6.724
+      ],
+      [
+        " neither",
+        6.625
+      ],
+      [
+        " No",
+        6.543
+      ],
+      [
+        " Nobody",
+        6.538
+      ],
+      [
+        " Without",
+        6.489
+      ],
+      [
+        " none",
+        6.484
+      ],
+      [
+        " without",
+        6.403
+      ],
+      [
+        " nor",
+        6.346
+      ],
+      [
+        " Not",
+        6.208
+      ],
+      [
+        "'t",
+        6.138
+      ],
+      [
+        " Never",
+        6.124
+      ],
+      [
+        "Nobody",
+        6.115
+      ],
+      [
+        "No",
+        6.06
+      ]
+    ],
+    "sample_scores": {
+      " not": 7.001,
+      "'t": 6.138,
+      " never": 7.886,
+      " no": 6.746,
+      " No": 6.543,
+      "No": 6.06,
+      " cannot": 5.93,
+      " without": 6.403,
+      " does": -4.698,
+      " must": -4.412,
+      " only": -0.324,
+      " also": -10.352
+    }
+  },
+  "offline_polarity_axis_disclosure": "w_pol, w_corr_prev, w_corr_curr are derived once offline from train_org embeddings via damped convex-Newton L2-regularized linear hyperplanes on [U_cent, W_cent, unit(U_syn), unit(W_syn)] over disclosed standard English negation/correlative operator seeds and frozen as 640D O(128)xO(192)-covariant vectors (ZERO runtime word checks or dictionaries).",
+  "build_time_s": 107.7978517920128,
+  "manifold_sha256": "bc258d37de304bca66c29c470a2aa269eca12e3bd8163020a27cfe7cd5479b9d",
+  "epoch0_fixture_sha256": "b4b48baa6aea19e30fdb03888a37cda38144617e6eba6aca9960bffaf374c0d8"
+}

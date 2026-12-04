@@ -1,0 +1,137 @@
+{
+  "study": "d456_pure_physics_language3_v2",
+  "domains": [
+    "wt103_encyclopedia",
+    "ptb_wsj_news",
+    "brown_science_learned",
+    "gutenberg_fiction"
+  ],
+  "external_public_corpora_only": true,
+  "project_internal_docs_included": false,
+  "wt103_test_data2_touched": false,
+  "split_overlap_counts": {
+    "train_org_vs_ext_fluency_ref": 0,
+    "train_org_vs_val_dev": 0,
+    "train_org_vs_test_sealed": 0,
+    "ext_fluency_ref_vs_val_dev": 0,
+    "ext_fluency_ref_vs_test_sealed": 0,
+    "val_dev_vs_test_sealed": 0
+  },
+  "shingle_filter_stats": {
+    "val_sents_in": 2652,
+    "val_sents_filtered_8gram": 120,
+    "test_sents_in": 2477,
+    "test_sents_filtered_8gram": 95
+  },
+  "zero_8gram_overlap_audit": {
+    "val_dev:wt103_encyclopedia": {
+      "n_docs": 120,
+      "n_sents": 1094,
+      "8gram_hits_train": 0,
+      "8gram_hits_ext": 0,
+      "8gram_hits_val": 0
+    },
+    "val_dev:ptb_wsj_news": {
+      "n_docs": 68,
+      "n_sents": 384,
+      "8gram_hits_train": 0,
+      "8gram_hits_ext": 0,
+      "8gram_hits_val": 0
+    },
+    "val_dev:brown_science_learned": {
+      "n_docs": 31,
+      "n_sents": 304,
+      "8gram_hits_train": 0,
+      "8gram_hits_ext": 0,
+      "8gram_hits_val": 0
+    },
+    "val_dev:gutenberg_fiction": {
+      "n_docs": 88,
+      "n_sents": 747,
+      "8gram_hits_train": 0,
+      "8gram_hits_ext": 0,
+      "8gram_hits_val": 0
+    },
+    "test_sealed:wt103_encyclopedia": {
+      "n_docs": 120,
+      "n_sents": 1107,
+      "8gram_hits_train": 0,
+      "8gram_hits_ext": 0,
+      "8gram_hits_val": 0
+    },
+    "test_sealed:ptb_wsj_news": {
+      "n_docs": 72,
+      "n_sents": 413,
+      "8gram_hits_train": 0,
+      "8gram_hits_ext": 0,
+      "8gram_hits_val": 0
+    },
+    "test_sealed:brown_science_learned": {
+      "n_docs": 35,
+      "n_sents": 344,
+      "8gram_hits_train": 0,
+      "8gram_hits_ext": 0,
+      "8gram_hits_val": 0
+    },
+    "test_sealed:gutenberg_fiction": {
+      "n_docs": 63,
+      "n_sents": 515,
+      "8gram_hits_train": 0,
+      "8gram_hits_ext": 0,
+      "8gram_hits_val": 0
+    }
+  },
+  "domain_token_counts": {
+    "wt103_encyclopedia": {
+      "train_org": 94064643,
+      "ext_fluency_ref": 11485577,
+      "val_dev": 6292593,
+      "test_sealed": 5948034
+    },
+    "ptb_wsj_news": {
+      "train_org": 180793,
+      "ext_fluency_ref": 21593,
+      "val_dev": 8593,
+      "test_sealed": 8813
+    },
+    "brown_science_learned": {
+      "train_org": 654176,
+      "ext_fluency_ref": 84851,
+      "val_dev": 38137,
+      "test_sealed": 47336
+    },
+    "gutenberg_fiction": {
+      "train_org": 1248584,
+      "ext_fluency_ref": 137765,
+      "val_dev": 91388,
+      "test_sealed": 63734
+    }
+  },
+  "stream_lengths": {
+    "train_wt103": 24000957,
+    "train_new_domains": 2083553,
+    "train_combined": 31086585,
+    "ext_fluency_ref": 6244516
+  },
+  "eval_episode_counts": {
+    "val_dev_total": 307,
+    "test_sealed_total": 290,
+    "val_by_domain": {
+      "wt103_encyclopedia": 120,
+      "ptb_wsj_news": 68,
+      "brown_science_learned": 31,
+      "gutenberg_fiction": 88
+    },
+    "test_by_domain": {
+      "wt103_encyclopedia": 120,
+      "ptb_wsj_news": 72,
+      "brown_science_learned": 35,
+      "gutenberg_fiction": 63
+    }
+  },
+  "sha256": {
+    "d456_corpus_tokens.npz": "42cef0417fab193707eab7b230eba70b7c58d8cd3956c83e2a590fceaa02c96b",
+    "d456_val_episodes.json": "1242ce4a933e14751393de38f4f2a7da51fbc0def4976fa3d3f7e45fd0bfc857",
+    "d456_test_episodes_SEALED.json": "cc9707f76f415515b14745555c8da6d59cbff9647f8d9b55c5503e61d970121e"
+  }
+}

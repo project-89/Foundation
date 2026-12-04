@@ -1,0 +1,136 @@
+{
+  "study": "d458_pure_physics_language3_v4",
+  "architecture_label": "Factored Low-Rank PMI-SVD + 64^3 Continuous Spectral Cluster Grammar + Closed-Form 6-Pair Fisher-LDA Polarity Dipole (0 Explicit Word N-Gram Count Tables)",
+  "external_wt103_cache_used": false,
+  "mem_dim": 128,
+  "syn_dim": 192,
+  "n_trigram_pivots": 256,
+  "trigram_pivot_rank": 32,
+  "grammar_clusters": 64,
+  "live_continuous_parameters": 35738402,
+  "total_npz_elements": 35857861,
+  "live_manifold_mb": 136.91156673431396,
+  "procrustes_n_anchors": 12000,
+  "procrustes_q_orth_err": 1.3322676295501878e-15,
+  "procrustes_anchor_cos_before": 0.04393966264827363,
+  "procrustes_anchor_cos_after": 0.7495970587577988,
+  "junc_orth_leak": 2.949029909160572e-17,
+  "polarity_diagnostics": {
+    "method": "Closed-form O(192)xO(192)-invariant Directed Syntax Fisher-LDA l2_pos(z_U_syn, z_W_syn) with 6*mean_ev ridge (6 minimal pairs, ZERO optimization!)",
+    "ridge_lambda_u": 0.03034116419591984,
+    "ridge_lambda_w": 0.030418895329548456,
+    "n_minimal_pairs": 6,
+    "n_heldout_unseen_neg_tokens": 32,
+    "n_heldout_unseen_aff_tokens": 30,
+    "heldout_unseen_neg_auc": 0.8723958333333334,
+    "random_6pair_20draw_mean_auc": 0.5456249999999999,
+    "random_6pair_20draw_max_auc": 0.8041666666666667,
+    "default_pol_thresh_q9960": 3.597899124335501,
+    "n_freq_tokens": 36179,
+    "top_20_nonseed_tokens": [
+      [
+        " hardly",
+        6.839
+      ],
+      [
+        " Without",
+        6.019
+      ],
+      [
+        " bankrupt",
+        5.777
+      ],
+      [
+        " avoid",
+        5.77
+      ],
+      [
+        " perfectly",
+        5.747
+      ],
+      [
+        " forever",
+        5.322
+      ],
+      [
+        " unchanged",
+        5.215
+      ],
+      [
+        " stop",
+        5.185
+      ],
+      [
+        " dormant",
+        5.176
+      ],
+      [
+        " avoids",
+        5.163
+      ],
+      [
+        " stationary",
+        5.161
+      ],
+      [
+        " intact",
+        5.146
+      ],
+      [
+        " indeed",
+        5.122
+      ],
+      [
+        " owing",
+        5.089
+      ],
+      [
+        " strained",
+        5.088
+      ],
+      [
+        " powerless",
+        5.086
+      ],
+      [
+        " lacked",
+        5.076
+      ],
+      [
+        " unaware",
+        5.066
+      ],
+      [
+        " trapped",
+        4.974
+      ],
+      [
+        " extremely",
+        4.916
+      ]
+    ],
+    "heldout_unseen_ranks_of_freq": {
+      "'t": 110,
+      " nothing": 100,
+      " none": 42,
+      " neither": 41,
+      " nor": 1718,
+      " nobody": 439,
+      " nowhere": 2438,
+      " hardly": 4,
+      " scarcely": 31,
+      " barely": 259,
+      " rarely": 2369,
+      " seldom": 15772,
+      " impossible": 122,
+      " lacked": 22,
+      " lacks": 2078,
+      " failed": 4051,
+      " refused": 29,
+      " absent": 78
+    }
+  },
+  "build_time_s": 116.10894554201514,
+  "manifold_sha256": "b9cd574d4bb9bb069bfd6b04aadb9348f280dcab0472082c40f93c4cc7ec27ea",
+  "epoch0_fixture_sha256": "5b93fe7a8677ec1b4907c8e85d1301db4dc65892928450488867e2452c9e5578"
+}

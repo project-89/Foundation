@@ -1,0 +1,174 @@
+{
+  "study": "d460_pure_physics_language3_v6",
+  "locked_at_unix": 1796375851.582232,
+  "n_locked_files": 26,
+  "git_heads": {
+    "living_mind": "de936b933a1bee32be12dcd3285f9547e0e0fe8a",
+    "coherence_compression": "7360afc65d4c542310e21cf5a8397f338065b765",
+    "foundation": "72740286da71621dde51ef7f86112c2b529a0358"
+  },
+  "confirmatory_seeds": [
+    46011,
+    46012,
+    46013,
+    46014,
+    46015,
+    46016,
+    46017,
+    46018,
+    46019,
+    46020,
+    46021,
+    46022,
+    46023,
+    46024,
+    46025,
+    46026,
+    46027,
+    46028,
+    46029,
+    46030
+  ],
+  "sealed_test_episodes_expected_sha256": "432bde075cc7d36b0b9e9d9d2c729c74caf82b784c21201bd34a1f6f58b04092",
+  "binary_cache_expected_sha256": {
+    "d460_spectral_manifold.npz": "6a7e3704afed79588c3a3792491460978d3f389840a38a4d410a9247da640609",
+    "d460_epoch0_fixture.npz": "c1002e8576c26051bcfa83ad551ce2c018ddf5a194dd9d560f09db896b443b4f",
+    "d460_org_mkn4.npz": "d80f9eb2caaaf2ea271ae5d907b2ff8da682124208598cea7ddf19d9d90a9879",
+    "d460_ext_fluency_mkn4.npz": "e9f648c25e50776bc50fe07745482d07bc5e3a407918310264a10edd5c58457c",
+    "d460_corpus_tokens.npz": "9918295b46b8d646d6ae1ce428c26e911a0c1a4c7ade69ab891160ced94020a0",
+    "d460_val_episodes.json": "b0fbf218de27cf633d3ae4a171e61aa18ec1aa532e9d897aff3ae60b5f444f48",
+    "d460_ext_human_cal.json": "a22ff69ea0e1b5891f909c71a8db3ede9421d4f9c034d3ab2934b02fa7e7303e"
+  },
+  "files": [
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/PREREGISTRATION_D460.md",
+      "sha256": "a8983e9059364f7dd17c7dd725184344b8f8a1630b7ade3e78a4abff3076acff",
+      "size_bytes": 12408
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/VAL_DEV_TUNING_LOG.json",
+      "sha256": "e22fdeac0004b60c886579e02c803a1e891890db73babd33d935dff76f70e74e",
+      "size_bytes": 2763
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/d460_corpus.py",
+      "sha256": "808766cd779f566716a8c02c4ecd2fbd2a628b72f5abb2c56b2a96ad6441cba2",
+      "size_bytes": 39925
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/d460_mkn4.py",
+      "sha256": "b8f725fe2912975ea4bb6892d4fa4698844cac57f22ab2d91cc6e9421aaccc9b",
+      "size_bytes": 15509
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/d460_atlas.py",
+      "sha256": "77ffc01237ea4486ccdc19c608b20522c61d2ea4461753c77cfffda5dc94dc2f",
+      "size_bytes": 39098
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/d460_evaluators.py",
+      "sha256": "2081128f24dd0bad3ad1462dcd7309f2a6caf22884abebb25352fbdaca169ed0",
+      "size_bytes": 32501
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/d460_voice.py",
+      "sha256": "368f1ec69b140c65610d68e112c7793420a75be59e9008ff89576cf6a1d59161",
+      "size_bytes": 29578
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/d460_probes.py",
+      "sha256": "95cc74df5563cf24a6c0848ac9383ec8da8c7295db713a762f8c8f69f1a8f84b",
+      "size_bytes": 78302
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/run_d460.py",
+      "sha256": "7fed83d2beb2e1019f4f7283173fa4c46eed49622b914b4e3a3ada1fa23259e8",
+      "size_bytes": 64510
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/cache/d460_corpus_manifest.json",
+      "sha256": "c51f48e20daefbc1b567591a436407309ef55b992af5a9de14ed0e1e1e69adff",
+      "size_bytes": 5398
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/cache/d460_org_mkn4_meta.json",
+      "sha256": "164bf87d672d421928b1b9c425883bac01104c32344d0b0353c590327b7903ae",
+      "size_bytes": 579
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/cache/d460_ext_fluency_mkn4_meta.json",
+      "sha256": "fbe1f3161a3b78be737868ecaec344f5c334f8bdc05025b9d5de9645614ea206",
+      "size_bytes": 588
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d460_pure_physics_language3_v6/cache/d460_spectral_manifold_meta.json",
+      "sha256": "aeecb7b24606c1fb382092e85d99437bf7f04f0df05bdd54205ddedec7872f88",
+      "size_bytes": 3574
+    },
+    {
+      "rel_path": "coherence-compression/clr_runtime/foldcore_archive/foldcore_vault.py",
+      "sha256": "3831009c7b402a38f42af48ffde272d764fef3d23439c68b26ead29653b9a119",
+      "size_bytes": 89220
+    },
+    {
+      "rel_path": "living-mind/ci/check_ast_invariants.py",
+      "sha256": "468e581799f4c2fdea73ddccb909baa0dda64917fc1434a065e66f684158fe5b",
+      "size_bytes": 6686
+    },
+    {
+      "rel_path": "living-mind/tests/test_unified_spine.py",
+      "sha256": "4e53f0b4c981390d77ce21d12c29ea95020eaa61ab4b871b9ee6aa0c687792a4",
+      "size_bytes": 18131
+    },
+    {
+      "rel_path": "living-mind/living_mind/__init__.py",
+      "sha256": "0402e1c664f948b6a2331e7717f8750cc9f543e5775cd1b36956b02ae2b34f48",
+      "size_bytes": 706
+    },
+    {
+      "rel_path": "living-mind/living_mind/archive_dock.py",
+      "sha256": "6dc78033f67ea04a1d32f46382a6745e84f60bb27b1c022a59c695dd8bab20fb",
+      "size_bytes": 15409
+    },
+    {
+      "rel_path": "living-mind/living_mind/behavioral_gates.py",
+      "sha256": "5b0d475c61e6c1a143d8f9cb3dc7d922904be503f2dc408c7705e29b450b1468",
+      "size_bytes": 21365
+    },
+    {
+      "rel_path": "living-mind/living_mind/config.py",
+      "sha256": "69d4ab83b0d08bee9b9dd78e0e7071fdb42c30bd88b7310ec515e30655dcc055",
+      "size_bytes": 3614
+    },
+    {
+      "rel_path": "living-mind/living_mind/homeostat.py",
+      "sha256": "79e01b59f3bd058507566033afd3a77cd2b1f540d0bb59e7ac4f9ad724ea99ac",
+      "size_bytes": 4334
+    },
+    {
+      "rel_path": "living-mind/living_mind/learning.py",
+      "sha256": "f87477e161698d17268c6b313196f146aeb5af081970d9c6f8fbbb1f667f131b",
+      "size_bytes": 7358
+    },
+    {
+      "rel_path": "living-mind/living_mind/observatory.py",
+      "sha256": "41df2809bcf987a47a45d4709f89b6c4d91f0b62a6ec2d27ff54bb1e415de926",
+      "size_bytes": 2703
+    },
+    {
+      "rel_path": "living-mind/living_mind/organism.py",
+      "sha256": "923e4b0c61f08cb5dff8536e52dda26b989f839ed16fb25cf629d02ae7676696",
+      "size_bytes": 38407
+    },
+    {
+      "rel_path": "living-mind/living_mind/state.py",
+      "sha256": "d1ad68b866be9dcc4a5c478cbd4f547deeeac8fc99cbb5488c8cdc45414968e2",
+      "size_bytes": 15441
+    },
+    {
+      "rel_path": "living-mind/living_mind/thought_n2.py",
+      "sha256": "feefdd185abd7b4c1839e4b62ef4dea14cc9b3a79d7152cc7ea1bef45f8ccb5b",
+      "size_bytes": 11050
+    }
+  ]
+}

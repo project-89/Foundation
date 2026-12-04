@@ -1,0 +1,154 @@
+{
+  "study": "d463_pure_physics_language3_v9",
+  "architecture_label": "Factored Count-Based Low-Rank PMI-SVD + 64^3 Continuous Spectral Class-Trigram Grammar + Closed-Form 6-Pair Corpus-Measure (p_uni) Dual-Chart (0.70*\u03a3_640 + 0.30*\u03a3_384_syn) Smooth C^infty Tanh Consensus Fisher-LDA Polarity Dipole Orthogonalized to e_corr (0 Explicit Word N-Gram Count Tables)",
+  "external_wt103_cache_used": false,
+  "mem_dim": 128,
+  "syn_dim": 192,
+  "n_trigram_pivots": 256,
+  "trigram_pivot_rank": 32,
+  "grammar_clusters": 64,
+  "live_continuous_parameters": 35765667,
+  "discrete_and_metadata_elements": 100770,
+  "total_npz_elements": 35866437,
+  "dtype_element_breakdown": {
+    "float32": 35738402,
+    "float64": 27265,
+    "int_and_uint8": 100770
+  },
+  "offline_lexical_seed_inventory": {
+    "polarity_minimal_pairs": 6,
+    "correlative_seed_tokens": 9,
+    "clause_junction_seed_tokens": 19,
+    "predicate_verb_seed_tokens": 33,
+    "noun_anchor_seed_tokens": 24
+  },
+  "live_manifold_mb": 136.97770977020264,
+  "procrustes_n_anchors": 12000,
+  "procrustes_q_orth_err": 2.6645352591003757e-15,
+  "procrustes_anchor_cos_before": -0.0569284191455996,
+  "procrustes_anchor_cos_after": 0.7532442207067122,
+  "junc_orth_leak": 3.469446951953614e-18,
+  "polarity_diagnostics": {
+    "method": "Closed-form O(128)xO(192)-invariant Dual-Chart (0.70*\u03a3_640 + 0.30*\u03a3_384_syn, 0.50*mean_ev ridge) + Dual-Chart Left-Context (0.70*\u03a3_320 + 0.30*\u03a3_192_usyn) Smooth C^infty 6-Pair Tanh Consensus M-Estimator (tau=3.5, exact post-consensus pol \u22a5 e_corr, 6 minimal pairs, analytical q_w=0.9935, ZERO optimization!)",
+    "ridge_lambda_640": 0.002993861900780532,
+    "ridge_lambda_384": 0.002445721095844059,
+    "ridge_lambda_320": 0.0029940177699474624,
+    "ridge_lambda_192": 0.0024408017940412935,
+    "tanh_consensus_tau": 3.5,
+    "syn_chart_blend_weight": 0.3,
+    "pol_corr_orth_leak": 1.0842021724855044e-19,
+    "n_minimal_pairs": 6,
+    "n_heldout_unseen_neg_tokens": 28,
+    "n_heldout_unseen_aff_tokens": 30,
+    "heldout_unseen_neg_auc": 0.9511904761904761,
+    "random_6pair_20draw_mean_auc": 0.5374404761904762,
+    "random_6pair_20draw_max_auc": 0.7654761904761904,
+    "default_pol_thresh_qw9935": 3.402298833328567,
+    "n_freq_tokens": 35876,
+    "top_20_nonseed_tokens": [
+      [
+        " avoids",
+        5.851
+      ],
+      [
+        " refused",
+        5.199
+      ],
+      [
+        " scarcely",
+        5.121
+      ],
+      [
+        " unchanged",
+        5.101
+      ],
+      [
+        "get",
+        5.066
+      ],
+      [
+        " neither",
+        4.994
+      ],
+      [
+        " unlucky",
+        4.987
+      ],
+      [
+        " foul",
+        4.915
+      ],
+      [
+        " denies",
+        4.864
+      ],
+      [
+        " lacked",
+        4.814
+      ],
+      [
+        " deserves",
+        4.719
+      ],
+      [
+        "idental",
+        4.682
+      ],
+      [
+        " refuses",
+        4.637
+      ],
+      [
+        " hiatus",
+        4.546
+      ],
+      [
+        " upon",
+        4.519
+      ],
+      [
+        " Upon",
+        4.519
+      ],
+      [
+        " hardly",
+        4.518
+      ],
+      [
+        " vacant",
+        4.508
+      ],
+      [
+        " perfectly",
+        4.447
+      ],
+      [
+        " intact",
+        4.409
+      ]
+    ],
+    "heldout_unseen_ranks_of_freq": {
+      "'t": 1026,
+      " nothing": 162,
+      " none": 452,
+      " neither": 9,
+      " nor": 153,
+      " nobody": 675,
+      " nowhere": 707,
+      " hardly": 20,
+      " scarcely": 6,
+      " barely": 187,
+      " rarely": 13752,
+      " seldom": 2230,
+      " impossible": 822,
+      " lacked": 13,
+      " lacks": 100,
+      " failed": 118,
+      " refused": 5,
+      " absent": 1269
+    }
+  },
+  "build_time_s": 108.46324762501172,
+  "manifold_sha256": "a0464fd102caa0a472a30e750e89338db7a9d9b00e30d1e7d08d3f1e0c8b2a38",
+  "epoch0_fixture_sha256": "6012bd27c530474111e5416ecab08e2864dd86290f6421c2cda87e5e74b09785"
+}

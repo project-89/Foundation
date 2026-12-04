@@ -1,0 +1,85 @@
+{
+  "split": "val_dev",
+  "sealed_test_accessed": false,
+  "dev_seeds": [
+    45901,
+    45902,
+    45903,
+    45904,
+    45905
+  ],
+  "L3_2_schmitt_knn_params": {
+    "registered_theta": 0.3,
+    "registered_delta": 0.45
+  },
+  "L3_5_online_dedup_grid": {
+    "grid_means": {
+      "0.36": 0.82237,
+      "0.42": 0.82355,
+      "0.48": 0.82444,
+      "0.54": 0.90524,
+      "0.60": 0.87756,
+      "0.66": 0.82552,
+      "0.72": 0.79883,
+      "0.80": 0.80731
+    },
+    "best_val_dev_threshold": 0.54,
+    "registered_threshold_in_d459_probes": 0.54
+  },
+  "L3_4_comparator_grids": {
+    "best_1d": {
+      "util": 0.01186,
+      "peak": 0.775,
+      "registered": 0.775
+    },
+    "best_2d": {
+      "util": -0.0,
+      "peak": 0.7,
+      "margin": 0.0,
+      "registered": [
+        0.7,
+        0.0
+      ]
+    },
+    "best_3d": {
+      "util": 0.01017,
+      "peak": 0.7,
+      "margin": 0.0,
+      "ground": 0.792,
+      "registered": [
+        0.7,
+        0.0,
+        0.792
+      ]
+    },
+    "best_ema_1gd": {
+      "util": 0.05593,
+      "rho": 0.9,
+      "th": 0.31,
+      "gd": 0.94,
+      "registered": [
+        0.9,
+        0.31,
+        0.94
+      ]
+    },
+    "best_ema_fu": {
+      "util": 0.02034,
+      "rho": 0.65,
+      "th": 0.01,
+      "gd": 0.94,
+      "registered": [
+        0.65,
+        0.01,
+        0.94
+      ]
+    }
+  },
+  "voice_constants": {
+    "pol_thresh_override": null,
+    "pol_thresh_analytical_q9900": 2.51316,
+    "corr_thresh": 0.45,
+    "open_shannon_floor": 6.75,
+    "cap_boost": 9.5
+  }
+}

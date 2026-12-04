@@ -1,0 +1,144 @@
+{
+  "study": "d459_pure_physics_language3_v5",
+  "architecture_label": "Factored Count-Based Low-Rank PMI-SVD + 64^3 Continuous Spectral Class-Trigram Grammar + Closed-Form 6-Pair Directed Syntax Fisher-LDA Polarity Envelope (0 Explicit Word N-Gram Count Tables)",
+  "external_wt103_cache_used": false,
+  "mem_dim": 128,
+  "syn_dim": 192,
+  "n_trigram_pivots": 256,
+  "trigram_pivot_rank": 32,
+  "grammar_clusters": 64,
+  "live_continuous_parameters": 35757091,
+  "discrete_and_metadata_elements": 100770,
+  "total_npz_elements": 35857861,
+  "offline_lexical_seed_inventory": {
+    "polarity_minimal_pairs": 6,
+    "correlative_seed_tokens": 9,
+    "clause_junction_seed_tokens": 19,
+    "predicate_verb_seed_tokens": 33,
+    "noun_anchor_seed_tokens": 24
+  },
+  "live_manifold_mb": 136.91156673431396,
+  "procrustes_n_anchors": 12000,
+  "procrustes_q_orth_err": 2.55351295663786e-15,
+  "procrustes_anchor_cos_before": 0.013646601441322098,
+  "procrustes_anchor_cos_after": 0.7499645264666991,
+  "junc_orth_leak": 1.734723475976807e-17,
+  "polarity_diagnostics": {
+    "method": "Closed-form O(192)xO(192)-invariant Bidirectional Directed Syntax Fisher-LDA (z_U_syn + z_W_syn)/sqrt(2) with 6*mean_ev ridge (6 minimal pairs, ZERO optimization!)",
+    "ridge_lambda_u": 0.030334458441808394,
+    "ridge_lambda_w": 0.030423856716472474,
+    "n_minimal_pairs": 6,
+    "n_heldout_unseen_neg_tokens": 28,
+    "n_heldout_unseen_aff_tokens": 30,
+    "heldout_unseen_neg_auc": 0.8226190476190476,
+    "random_6pair_20draw_mean_auc": 0.48202380952380947,
+    "random_6pair_20draw_max_auc": 0.7773809523809524,
+    "default_pol_thresh_q9900": 2.513162666875856,
+    "n_freq_tokens": 36213,
+    "top_20_nonseed_tokens": [
+      [
+        " hardly",
+        6.158
+      ],
+      [
+        " neither",
+        5.916
+      ],
+      [
+        " scarcely",
+        5.798
+      ],
+      [
+        " owing",
+        5.538
+      ],
+      [
+        " perfectly",
+        5.275
+      ],
+      [
+        " avoided",
+        5.089
+      ],
+      [
+        " unknown",
+        5.013
+      ],
+      [
+        " Without",
+        4.943
+      ],
+      [
+        " thereby",
+        4.912
+      ],
+      [
+        " lacking",
+        4.7
+      ],
+      [
+        " vacant",
+        4.649
+      ],
+      [
+        " goodbye",
+        4.647
+      ],
+      [
+        " NOT",
+        4.609
+      ],
+      [
+        " unchanged",
+        4.549
+      ],
+      [
+        " unnoticed",
+        4.484
+      ],
+      [
+        " indeed",
+        4.455
+      ],
+      [
+        " occasionally",
+        4.431
+      ],
+      [
+        " lacked",
+        4.388
+      ],
+      [
+        " i",
+        4.375
+      ],
+      [
+        " avoid",
+        4.375
+      ]
+    ],
+    "heldout_unseen_ranks_of_freq": {
+      "'t": 9800,
+      " nothing": 277,
+      " none": 60,
+      " neither": 6,
+      " nor": 1150,
+      " nobody": 48,
+      " nowhere": 225,
+      " hardly": 5,
+      " scarcely": 7,
+      " barely": 51,
+      " rarely": 2822,
+      " seldom": 5078,
+      " impossible": 198,
+      " lacked": 24,
+      " lacks": 257,
+      " failed": 14248,
+      " refused": 27,
+      " absent": 195
+    }
+  },
+  "build_time_s": 141.5528429170081,
+  "manifold_sha256": "894e8739eba563ed5e2cd073320f80af66a473e3e594e3272eb91d991b72e6bf",
+  "epoch0_fixture_sha256": "53ac444e9db0c054d396f57180af441e540d255814f8f90d326154b12029a402"
+}

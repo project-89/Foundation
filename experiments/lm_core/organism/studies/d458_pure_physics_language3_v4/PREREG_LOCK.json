@@ -1,0 +1,160 @@
+{
+  "study": "d458_pure_physics_language3_v4",
+  "locked_at_unix": 1796361571.162557,
+  "n_locked_files": 26,
+  "confirmatory_seeds": [
+    45811,
+    45812,
+    45813,
+    45814,
+    45815,
+    45816,
+    45817,
+    45818,
+    45819,
+    45820,
+    45821,
+    45822,
+    45823,
+    45824,
+    45825,
+    45826,
+    45827,
+    45828,
+    45829,
+    45830
+  ],
+  "sealed_test_episodes_expected_sha256": "b8f2b2e8f80007189f68667a243a7900c2af503c38fc05082e04b61d5a0f36cf",
+  "files": [
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/PREREGISTRATION_D458.md",
+      "sha256": "2d6078ed7741c10a109c740758e99e6b3cd3152702a0b9a3924532f9c95cc930",
+      "size_bytes": 16017
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/VAL_DEV_TUNING_LOG.json",
+      "sha256": "574b2813a948fdec1cda1402b6eba2703fc87b640cb8240cc25f5b6f3bc1a514",
+      "size_bytes": 1097
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/d458_corpus.py",
+      "sha256": "97b3e85b8e3d97fed7ddfcad39d1de65c4043836c6d1de1b1b8715108b65e35a",
+      "size_bytes": 36174
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/d458_mkn4.py",
+      "sha256": "c6f2cecc7d3f4e376c0a2712c6376434f8faf48f97f4db41df8e64c393dcce7e",
+      "size_bytes": 15910
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/d458_atlas.py",
+      "sha256": "38ba2b50ebdcba00a442def7bcf24df9915cb15211e2c466a9c510fc870f9873",
+      "size_bytes": 42104
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/d458_evaluators.py",
+      "sha256": "90bc9fa27f8bb6d5aec1d666b5405c94637ab0e44440f0aa9e790ad8fe4cd6d4",
+      "size_bytes": 21933
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/d458_voice.py",
+      "sha256": "58b3cd50f0e33d80460f9073b4e941df0e49a7c05a67e4087d0323ca3d628e21",
+      "size_bytes": 34474
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/d458_probes.py",
+      "sha256": "e9f80f46774119a9daa7552c199a3fc4a3ea61cfa1f581eb403b40697629072e",
+      "size_bytes": 62066
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/run_d458.py",
+      "sha256": "f40f1e393edc6c45b069b10c1c649b4b36713ec75559f2cab00e2c586406f318",
+      "size_bytes": 42797
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/cache/d458_corpus_manifest.json",
+      "sha256": "7f5722495c829bb7c2ded03234e4feee8b61f758e7f4aebe976406c2a19ddfb6",
+      "size_bytes": 4562
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/cache/d458_org_mkn4_meta.json",
+      "sha256": "25bfdca2c80b802f3568026d6e10cd8fc875bfa6194dcea7821b291442579d36",
+      "size_bytes": 581
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/cache/d458_ext_fluency_mkn4_meta.json",
+      "sha256": "3ce2cb18c9d4f3640f091e18ff4bcbd758c77afff879b7a6e5873949314f55e0",
+      "size_bytes": 590
+    },
+    {
+      "rel_path": "foundation/experiments/lm_core/organism/studies/d458_pure_physics_language3_v4/cache/d458_spectral_manifold_meta.json",
+      "sha256": "cc13825293bb5bb6f3455155b5d6e0a761e5ad78dea22f7177011b5b90cece2b",
+      "size_bytes": 3081
+    },
+    {
+      "rel_path": "coherence-compression/clr_runtime/foldcore_archive/foldcore_vault.py",
+      "sha256": "3831009c7b402a38f42af48ffde272d764fef3d23439c68b26ead29653b9a119",
+      "size_bytes": 89220
+    },
+    {
+      "rel_path": "living-mind/ci/check_ast_invariants.py",
+      "sha256": "51632aae08b6698440812641a925df8ac60f5f19cfc2ca4a775c6c5ef3c50415",
+      "size_bytes": 5933
+    },
+    {
+      "rel_path": "living-mind/tests/test_unified_spine.py",
+      "sha256": "33901c8e3d383d2feb62498d69da7483a2ec6c495ef2ab9e35a805175d4dda34",
+      "size_bytes": 10952
+    },
+    {
+      "rel_path": "living-mind/living_mind/__init__.py",
+      "sha256": "4b2b348c79ea6757c48410ce76fe138914142019f549d9dea137a338e5b41b5e",
+      "size_bytes": 728
+    },
+    {
+      "rel_path": "living-mind/living_mind/archive_dock.py",
+      "sha256": "6dc78033f67ea04a1d32f46382a6745e84f60bb27b1c022a59c695dd8bab20fb",
+      "size_bytes": 15409
+    },
+    {
+      "rel_path": "living-mind/living_mind/behavioral_gates.py",
+      "sha256": "00a06ea71add4b7e90bd5017311dec7d092d020624cc4a82d37787a380c0d1ea",
+      "size_bytes": 21365
+    },
+    {
+      "rel_path": "living-mind/living_mind/config.py",
+      "sha256": "b28cf065307122d757684e095b522a5cca8aad36fa2ee863bf1c4321895e506e",
+      "size_bytes": 3593
+    },
+    {
+      "rel_path": "living-mind/living_mind/homeostat.py",
+      "sha256": "79e01b59f3bd058507566033afd3a77cd2b1f540d0bb59e7ac4f9ad724ea99ac",
+      "size_bytes": 4334
+    },
+    {
+      "rel_path": "living-mind/living_mind/learning.py",
+      "sha256": "363a87054a1f9ef63e4a59b530536ae3bbc072fd63cd3d7abd3260f98f5a0b1e",
+      "size_bytes": 5942
+    },
+    {
+      "rel_path": "living-mind/living_mind/observatory.py",
+      "sha256": "41df2809bcf987a47a45d4709f89b6c4d91f0b62a6ec2d27ff54bb1e415de926",
+      "size_bytes": 2703
+    },
+    {
+      "rel_path": "living-mind/living_mind/organism.py",
+      "sha256": "bde0b57346e34c56038d398ce80e2bcb1375709982f8628c6b34c17387535bd9",
+      "size_bytes": 37496
+    },
+    {
+      "rel_path": "living-mind/living_mind/state.py",
+      "sha256": "d1ad68b866be9dcc4a5c478cbd4f547deeeac8fc99cbb5488c8cdc45414968e2",
+      "size_bytes": 15441
+    },
+    {
+      "rel_path": "living-mind/living_mind/thought_n2.py",
+      "sha256": "183f8de51810be68af34202c9e14dbcc0985b369221ab751cd08d26a7563b258",
+      "size_bytes": 11120
+    }
+  ]
+}

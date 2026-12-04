@@ -1,0 +1,155 @@
+{
+  "study": "d461_pure_physics_language3_v7",
+  "architecture_label": "Factored Count-Based Low-Rank PMI-SVD + 64^3 Continuous Spectral Class-Trigram Grammar + Closed-Form 6-Pair Corpus-Measure (p_uni) 4-Block Fisher-LDA Polarity Dipole Orthogonalized to e_corr (0 Explicit Word N-Gram Count Tables)",
+  "external_wt103_cache_used": false,
+  "mem_dim": 128,
+  "syn_dim": 192,
+  "n_trigram_pivots": 256,
+  "trigram_pivot_rank": 32,
+  "grammar_clusters": 64,
+  "live_continuous_parameters": 35757091,
+  "discrete_and_metadata_elements": 100770,
+  "total_npz_elements": 35857861,
+  "dtype_element_breakdown": {
+    "float32": 35738402,
+    "float64": 18689,
+    "int_and_uint8": 100770
+  },
+  "offline_lexical_seed_inventory": {
+    "polarity_minimal_pairs": 6,
+    "correlative_seed_tokens": 9,
+    "clause_junction_seed_tokens": 19,
+    "predicate_verb_seed_tokens": 33,
+    "noun_anchor_seed_tokens": 24
+  },
+  "live_manifold_mb": 136.91156673431396,
+  "procrustes_n_anchors": 12000,
+  "procrustes_q_orth_err": 1.9984014443252818e-15,
+  "procrustes_anchor_cos_before": -0.02571985558860784,
+  "procrustes_anchor_cos_after": 0.7701321764830494,
+  "junc_orth_leak": 5.204170427930421e-17,
+  "polarity_diagnostics": {
+    "method": "Closed-form O(128)xO(192)-invariant Corpus-Measure (p_uni) 4-Block Fisher-LDA (0.35 Semantic U_cent/W_cent + 0.65 Directed Syntax U_syn/W_syn, 6*mean_ev ridge, 6 minimal pairs, analytical corpus-measure q_w=0.9930, ZERO optimization!)",
+    "ridge_lambdas_4blk": [
+      0.04590625939461068,
+      0.045720181500441874,
+      0.02930753173204993,
+      0.029414010116130734
+    ],
+    "alpha_semantic": 0.35,
+    "bidir_std_b": 1.6305752379169267,
+    "n_minimal_pairs": 6,
+    "n_heldout_unseen_neg_tokens": 28,
+    "n_heldout_unseen_aff_tokens": 30,
+    "heldout_unseen_neg_auc": 0.9011904761904762,
+    "random_6pair_20draw_mean_auc": 0.5008333333333334,
+    "random_6pair_20draw_max_auc": 0.7404761904761905,
+    "default_pol_thresh_qw9930": 2.7298768685304413,
+    "n_freq_tokens": 35544,
+    "top_20_nonseed_tokens": [
+      [
+        " hardly",
+        5.317
+      ],
+      [
+        " scarcely",
+        4.949
+      ],
+      [
+        " perfectly",
+        4.584
+      ],
+      [
+        " somehow",
+        4.426
+      ],
+      [
+        " should",
+        4.287
+      ],
+      [
+        " avoided",
+        4.093
+      ],
+      [
+        " refused",
+        4.083
+      ],
+      [
+        " lacked",
+        4.079
+      ],
+      [
+        " denying",
+        3.998
+      ],
+      [
+        " lacking",
+        3.984
+      ],
+      [
+        " ought",
+        3.952
+      ],
+      [
+        " neither",
+        3.934
+      ],
+      [
+        " quite",
+        3.747
+      ],
+      [
+        " prohibits",
+        3.708
+      ],
+      [
+        " unwilling",
+        3.695
+      ],
+      [
+        " fails",
+        3.634
+      ],
+      [
+        " might",
+        3.585
+      ],
+      [
+        " certainly",
+        3.566
+      ],
+      [
+        " listened",
+        3.53
+      ],
+      [
+        " reluctant",
+        3.512
+      ]
+    ],
+    "heldout_unseen_ranks_of_freq": {
+      "'t": 136,
+      " nothing": 70,
+      " none": 109,
+      " neither": 18,
+      " nor": 162,
+      " nobody": 96,
+      " nowhere": 586,
+      " hardly": 7,
+      " scarcely": 8,
+      " barely": 72,
+      " rarely": 683,
+      " seldom": 193,
+      " impossible": 122,
+      " lacked": 14,
+      " lacks": 28,
+      " failed": 157,
+      " refused": 13,
+      " absent": 159
+    }
+  },
+  "build_time_s": 134.39324520900846,
+  "manifold_sha256": "5b09501ac13d7315f3a2ea5c1a4525b36b72374b0ed98f5cb827ac9f81a0be56",
+  "epoch0_fixture_sha256": "223a74a1ba1b3924559006d062a4aff0fcd3766cad1b90b1abba7fa59349bee6"
+}

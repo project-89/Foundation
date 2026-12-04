@@ -1,0 +1,59 @@
+{
+  "split": "val_dev",
+  "sealed_test_accessed": false,
+  "dev_seeds": [
+    45801,
+    45802,
+    45803,
+    45804,
+    45805
+  ],
+  "L3_5_online_dedup_grid": {
+    "grid_means": {
+      "0.36": 0.83157,
+      "0.42": 0.83263,
+      "0.48": 0.83184,
+      "0.54": 0.85538,
+      "0.60": 0.82637,
+      "0.66": 0.79373,
+      "0.72": 0.79584,
+      "0.80": 0.80835
+    },
+    "best_val_dev_threshold": 0.54,
+    "registered_threshold_in_d458_probes": 0.54
+  },
+  "L3_4_stateless_comparator_grids": {
+    "best_1d": {
+      "util": 0.004,
+      "peak": 0.825,
+      "registered": 0.825
+    },
+    "best_2d": {
+      "util": -0.02,
+      "peak": 0.7,
+      "margin": 0.2,
+      "registered": [
+        0.7,
+        0.2
+      ]
+    },
+    "best_3d": {
+      "util": 0.024,
+      "peak": 0.45,
+      "margin": 0.0,
+      "ground": 0.99,
+      "registered": [
+        0.45,
+        0.0,
+        0.99
+      ]
+    }
+  },
+  "voice_constants": {
+    "pol_thresh_override": null,
+    "pol_thresh_analytical_q9960": 3.5979,
+    "corr_thresh": 0.45,
+    "open_shannon_floor": 6.75,
+    "cap_boost": 9.5
+  }
+}

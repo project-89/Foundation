@@ -1,0 +1,73 @@
+{
+  "schema": "d455_multidomain_corpus_v1",
+  "wt103_test_data2_touched": false,
+  "overlap_counts": {
+    "train_org_vs_ext_fluency_ref": 0,
+    "train_org_vs_val_dev": 0,
+    "train_org_vs_test_sealed": 0,
+    "ext_fluency_ref_vs_val_dev": 0,
+    "ext_fluency_ref_vs_test_sealed": 0,
+    "val_dev_vs_test_sealed": 0
+  },
+  "doc_counts_per_split": {
+    "train_org": 25941,
+    "ext_fluency_ref": 3222,
+    "val_dev": 1607,
+    "test_sealed": 1649
+  },
+  "domain_token_counts": {
+    "wt103": {
+      "train_org": 95172839,
+      "ext_fluency_ref": 11556273,
+      "val_dev": 5975264,
+      "test_sealed": 6350887
+    },
+    "ptb": {
+      "train_org": 183863,
+      "ext_fluency_ref": 24728,
+      "val_dev": 12282,
+      "test_sealed": 10891
+    },
+    "science": {
+      "train_org": 1509736,
+      "ext_fluency_ref": 150082,
+      "val_dev": 56462,
+      "test_sealed": 72385
+    },
+    "dialogue_narrative": {
+      "train_org": 1076907,
+      "ext_fluency_ref": 179657,
+      "val_dev": 46033,
+      "test_sealed": 48740
+    },
+    "code_math": {
+      "train_org": 447961,
+      "ext_fluency_ref": 60525,
+      "val_dev": 26007,
+      "test_sealed": 19868
+    }
+  },
+  "stream_lengths": {
+    "train_wt103": 32001107,
+    "train_new_domains": 3218467,
+    "train_combined": 45242701,
+    "ext_fluency_ref": 8420255
+  },
+  "val_episodes_by_domain": {
+    "wt103": 120,
+    "ptb": 97,
+    "science": 23,
+    "dialogue_narrative": 17,
+    "code_math": 32
+  },
+  "test_episodes_by_domain": {
+    "wt103": 120,
+    "ptb": 87,
+    "science": 21,
+    "dialogue_narrative": 20,
+    "code_math": 22
+  },
+  "sha256_tokens_npz": "d0b86994a34824ab0563fb240be9b49adcc2e106508524f66811be716c635b17",
+  "sha256_val_json": "fe02fd59a175cc680de06f7ad143010271c6ba4cb17ed2c9726c11226d448e9f",
+  "sha256_sealed_test_json": "4535c0888c435906a1b33663d2ac7e3c70c9c2cb6a3a459e2794e118b2ea31e4"
+}

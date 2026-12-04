@@ -1,0 +1,134 @@
+{
+  "study": "d457_pure_physics_language3_v3",
+  "architecture_label": "Factored Low-Rank PMI-SVD + 64^3 Continuous Spectral Cluster Grammar + Closed-Form 6-Pair Fisher-LDA Polarity Dipole (0 Explicit Word N-Gram Count Tables)",
+  "external_wt103_cache_used": false,
+  "mem_dim": 128,
+  "syn_dim": 192,
+  "n_trigram_pivots": 256,
+  "trigram_pivot_rank": 32,
+  "grammar_clusters": 64,
+  "live_continuous_parameters": 35738402,
+  "total_npz_elements": 35857861,
+  "live_manifold_mb": 136.91156673431396,
+  "procrustes_n_anchors": 12000,
+  "procrustes_q_orth_err": 1.9984014443252818e-15,
+  "procrustes_anchor_cos_before": 0.017761530182539387,
+  "procrustes_anchor_cos_after": 0.749535440778002,
+  "junc_orth_leak": 1.734723475976807e-18,
+  "polarity_diagnostics": {
+    "method": "Closed-form regularized Fisher-LDA (Cov + 1.0*I)^{-1} (mu_neg6 - mu_twin6), ZERO optimization!",
+    "n_minimal_pairs": 6,
+    "n_heldout_unseen_neg_tokens": 32,
+    "n_heldout_unseen_aff_tokens": 30,
+    "heldout_unseen_neg_auc": 0.8604166666666667,
+    "random_6pair_20draw_mean_auc": 0.4693229166666667,
+    "random_6pair_20draw_max_auc": 0.671875,
+    "default_pol_thresh_q9965": 0.2768866647553596,
+    "n_freq_tokens": 36188,
+    "top_20_nonseed_tokens": [
+      [
+        " hardly",
+        0.719
+      ],
+      [
+        " scarcely",
+        0.594
+      ],
+      [
+        " neither",
+        0.553
+      ],
+      [
+        " perfectly",
+        0.52
+      ],
+      [
+        " barely",
+        0.493
+      ],
+      [
+        " ought",
+        0.47
+      ],
+      [
+        " certainly",
+        0.468
+      ],
+      [
+        "'ll",
+        0.465
+      ],
+      [
+        "'d",
+        0.457
+      ],
+      [
+        " hadn",
+        0.456
+      ],
+      [
+        " wasn",
+        0.455
+      ],
+      [
+        " shall",
+        0.442
+      ],
+      [
+        " none",
+        0.431
+      ],
+      [
+        " vacant",
+        0.43
+      ],
+      [
+        " thereby",
+        0.418
+      ],
+      [
+        " should",
+        0.415
+      ],
+      [
+        " owing",
+        0.415
+      ],
+      [
+        " you",
+        0.413
+      ],
+      [
+        " nobody",
+        0.408
+      ],
+      [
+        " refused",
+        0.407
+      ]
+    ],
+    "heldout_unseen_ranks_of_freq": {
+      "'t": 56,
+      " nothing": 91,
+      " none": 19,
+      " neither": 8,
+      " nor": 160,
+      " nobody": 25,
+      " nowhere": 912,
+      " hardly": 4,
+      " scarcely": 7,
+      " barely": 10,
+      " rarely": 748,
+      " seldom": 507,
+      " impossible": 40,
+      " lacked": 31,
+      " lacks": 286,
+      " failed": 4521,
+      " refused": 26,
+      " absent": 113
+    }
+  },
+  "build_time_s": 109.93574799998896,
+  "manifold_sha256": "171aa237a1d065cbd12a7d45b73b694979d50ec3af40c22dbb9e9442b4920aca",
+  "epoch0_fixture_sha256": "38920fafee12674952ab7c117f3f0bdccdd9f73754ac200a8c0f832943d1c153"
+}
