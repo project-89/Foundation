@@ -472,3 +472,4 @@ import Foundation.Rung0_Substrate.AcousticTubeDynamics
 import Foundation.Rung0_Substrate.AcousticAeroCoupling
 import Foundation.Rung0_Substrate.AcousticGesturalSpine
 import Foundation.Rung0_Substrate.AcousticManifoldCollapse
+import Foundation.Rung0_Substrate.AcousticCodecInvariants
