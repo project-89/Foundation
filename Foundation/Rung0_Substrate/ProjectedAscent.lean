@@ -59,8 +59,12 @@ enters bulk dynamics NOT as an RG flow fixed point (the Kosterlitz-identity read
 CONSTRAINT BOUNDARY of the constrained ascent (`edge_law_pinned`). What is KERNEL here is only the
 SCHA existence + the R₀ bounds; the identification `[EFF-K_eff] = [RENORM-Υ]/D` ([H-STIFF]) and the
 uniqueness / `c ≤ 2` nonexistence (which need `R₀(K)/K` strictly decreasing, resp. `R₀(K) < K/2`,
-i.e. `I₂(K) > 0` — a Bessel monotonicity fact the tree does not yet carry) stay HONESTLY CARRIED
-FRONTIER, flagged in the node title. The frozen-J direct check (commit 6a7c359,
+i.e. `I₂(K) > 0`) were carried here; BOTH ARE NOW DISCHARGED downstream: uniqueness by
+`BesselTuran.scha_fixed_point_existsUnique_uncond` (the Turán inequality proves [SCHA-SHARP]), and
+`c ≤ 2` nonexistence / full survival iff by `SettledLattice.clr_resting_existsUnique_iff` (via
+`SettledLattice.R0_lt_half`, `R₀(K) < K/2`; archived standalone Oct 19 draft preserved in
+`experiments/lm_core/formalization/archive/CLRBondCollapse.lean`). `[H-STIFF]` stays carried. The
+frozen-J direct check (commit 6a7c359,
 `experiments/ep_kuramoto/l1_direct_check.py`) found H-STIFF VIOLATED as-frozen — this file does not
 claim it.
 
@@ -247,8 +251,8 @@ theorem R0_lt_one (K : ℝ) : R0 K < 1 := by
 `K* ∈ (0, c)`. The dressing function `R₀` pins it: the trivial `K = 0` is unstable (`R₀(0) = 0`,
 `R₀'(0) = 1/2`, loop slope `c/2 − 1 > 0`, so `g := c·R₀ − id` is positive just above `0`) and turns
 down before `c` (`R₀ < 1 ⇒ g(c) < 0`); IVT lands the self-consistent coupling. HONEST: this is
-EXISTENCE for `c > 2`; uniqueness and the `c ≤ 2` nonexistence stay carried frontier (they need
-`R₀(K)/K` strictly decreasing / `R₀(K) < K/2`). -/
+EXISTENCE for `c > 2`. Uniqueness is `BesselTuran.scha_fixed_point_existsUnique_uncond`; the `c ≤ 2`
+nonexistence is discharged by `SettledLattice.clr_resting_existsUnique_iff` (`SettledLattice.R0_lt_half`). -/
 theorem scha_fixed_point_exists {c : ℝ} (hc : 2 < c) : ∃ K, 0 < K ∧ K = c * R0 K := by
   have hc0 : (0:ℝ) < c := by linarith
   set g : ℝ → ℝ := fun K => c * R0 K - K with hg
@@ -457,7 +461,7 @@ def node_drive_ascent_strictMonoOn : NodeMeta :=
 /-- The SCHA / CLR self-consistent fixed point exists (pinned by the dressing function R₀). -/
 def node_scha_fixed_point_exists : NodeMeta :=
   { decl := ``scha_fixed_point_exists, rung := 0, kind := .proven, root := .mathematics,
-    title := "SCHA/CLR self-consistent fixed point EXISTS: c=(r/2)cos>2 ⇒ ∃ K*∈(0,c), K*=c·R₀(K*) — the CLR per-bond fixed point (clrDrift zero) pinned by the thermal-average dressing R₀ (trivial K=0 unstable: R₀(0)=0, χ(0)=R₀'(0)=1/2, loop slope c/2−1>0; R₀<1 ⇒ g(c)<0; IVT). CENTRAL PHYSICS CANDIDATE: R₀=⟨cos⟩_vonMises is a thermal average, so CLR renormalizes the SCHA-half by construction and the band supplies the vortex-half (2/π enters as the constraint boundary, NOT the Kosterlitz flow fixed point — that reading REFUTED). HONEST: existence for c>2 only; uniqueness / c≤2-nonexistence (need R₀(K)/K ↓ / R₀<K/2 = I₂>0) + [H-STIFF] stay CARRIED FRONTIER",
+    title := "SCHA/CLR self-consistent fixed point EXISTS: c=(r/2)cos>2 ⇒ ∃ K*∈(0,c), K*=c·R₀(K*) — the CLR per-bond fixed point (clrDrift zero) pinned by the thermal-average dressing R₀ (trivial K=0 unstable: R₀(0)=0, χ(0)=R₀'(0)=1/2, loop slope c/2−1>0; R₀<1 ⇒ g(c)<0; IVT). CENTRAL PHYSICS CANDIDATE: R₀=⟨cos⟩_vonMises is a thermal average, so CLR renormalizes the SCHA-half by construction and the band supplies the vortex-half (2/π enters as the constraint boundary, NOT the Kosterlitz flow fixed point — that reading REFUTED). HONEST: existence for c>2 here; uniqueness is PROVEN (BesselTuran.scha_fixed_point_existsUnique_uncond) and c≤2-nonexistence is PROVEN (SettledLattice.clr_resting_existsUnique_iff via R0_lt_half); [H-STIFF] stays CARRIED FRONTIER",
     paper := "α-paper.tex remark ≈:779 (K_ij=(r/2)cos(Δθ)R₀(K_ij)); CLR.lean clrDrift; foundation/docs/L1_STIFFNESS_SCOPING_2026-07-05.md; RG_BRIDGE_IDENTITY_2026-07-05.md (Kosterlitz-identity REFUTED)" }
 
 /-- Coherence bounded: R₀ < 1 (the eventual-negativity ingredient of the SCHA fixed point). -/
