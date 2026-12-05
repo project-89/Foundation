@@ -1,0 +1,70 @@
+{
+  "L": 10,
+  "r_clr": 4.35,
+  "K_eq": 0.8489479061186567,
+  "cos_threshold": 0.9195402298850576,
+  "rehealed_aligned_bonds": 175,
+  "extra_time_integrated": 300.0,
+  "max_kirchhoff_div": 0,
+  "n_loops": 2,
+  "n_rings": 2,
+  "rings": [
+    {
+      "length": 10,
+      "homology": [
+        0,
+        0,
+        0
+      ],
+      "is_ring": true,
+      "radius_gyration": 2.1977260975835913,
+      "area_vec": [
+        0.0,
+        -8.0,
+        -8.0
+      ],
+      "area_mag": 11.313708498984761,
+      "touching_bonds": 39,
+      "dead_touching_bonds": 12,
+      "all_dead_touching_strictly_frustrated": true
+    },
+    {
+      "length": 10,
+      "homology": [
+        0,
+        0,
+        0
+      ],
+      "is_ring": true,
+      "radius_gyration": 2.355843797877949,
+      "area_vec": [
+        -8.0,
+        -8.0,
+        -8.0
+      ],
+      "area_mag": 13.856406460551018,
+      "touching_bonds": 40,
+      "dead_touching_bonds": 16,
+      "all_dead_touching_strictly_frustrated": true
+    }
+  ],
+  "R_order": 0.8966217261006597,
+  "max_abs_omega": 9.912195672763722e-12,
+  "max_abs_domega": 1.4902938937059956e-13,
+  "max_abs_dK": 5.184302587224465e-08,
+  "dead_bonds_total": 174,
+  "dead_bonds_frac": 0.0435,
+  "all_dead_bonds_strictly_frustrated": true,
+  "tomography_healed_bulk": {
+    "det_aff_core": 16.315930877277435,
+    "det_aff_bulk": 35.51490344586236,
+    "det_relax_core": 11.74747023248663,
+    "det_relax_bulk": 34.63687087693511,
+    "shear_T2_core": 1.509258781152194,
+    "shear_T2_bulk": 0.24426347609160626,
+    "shear_E_core": 0.2310543543560605,
+    "shear_E_bulk": 0.027154841632697827,
+    "cleavage_frac_core": 0.7,
+    "cleavage_frac_bulk": 0.1154639175257732
+  }
+}

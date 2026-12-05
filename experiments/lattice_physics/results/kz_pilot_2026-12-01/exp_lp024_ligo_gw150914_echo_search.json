@@ -1,0 +1,125 @@
+{
+  "experiment": "EXP-LP-024",
+  "title": "Real Public LIGO GW150914 (H1 + L1) Post-Merger Echo Search & Horizon Reflectivity Audit",
+  "elapsed_sec": 0.9935885419981787,
+  "data_provenance": {
+    "event": "GW150914",
+    "h1_file": "H-H1_LOSC_4_V2-1126259446-32.hdf5",
+    "l1_file": "L-L1_LOSC_4_V2-1126259446-32.hdf5",
+    "gps_start": 1126259446.0,
+    "sampling_rate_hz": 4096.0,
+    "bandpass_hz": [
+      35.0,
+      350.0
+    ]
+  },
+  "part1_merger_calibration": {
+    "gps_merge_h1": 1126259462.427002,
+    "t_merge_rel_h1": 16.427001953125,
+    "h1_l1_lag_samples": 30,
+    "h1_l1_lag_ms": 7.32421875,
+    "h1_l1_corr": -0.6188430290908133,
+    "polarity_sign": -1.0,
+    "h1_peak_sigma": 5.640005695572702,
+    "l1_peak_sigma": 6.671101100507083,
+    "net_peak_sigma": 8.546015152424976,
+    "empirical_h1xl1_snr": 11.876357255653941,
+    "net_noise_std_raw": 1.0131993653078533
+  },
+  "part23_echo_scan_and_background": {
+    "n_offsource_trials": 200,
+    "dt_grid_ms_range": [
+      50.0,
+      350.0
+    ],
+    "global_onsource_max_Z": 3.145245059875565,
+    "global_onsource_max_dt_ms": 65.0,
+    "global_empirical_p_value": 0.82,
+    "bg_max_median": 3.429362775794748,
+    "bg_max_95pct": 4.277199063974908,
+    "targets": {
+      "lhaaso_90p7ms": {
+        "target_dt_ms": 90.7,
+        "best_dt_ms_in_pm3ms": 89.0,
+        "onsource_Z": 1.7357871901710569,
+        "bg_median_Z": 1.9949925287538748,
+        "bg_95pct_Z": 3.206647713765801,
+        "local_p_value": 0.68
+      },
+      "planck_schw_112p7ms": {
+        "target_dt_ms": 112.7,
+        "best_dt_ms_in_pm3ms": 110.5,
+        "onsource_Z": 1.7795794367929247,
+        "bg_median_Z": 1.9935752085497391,
+        "bg_95pct_Z": 3.1183841091813638,
+        "local_p_value": 0.63
+      },
+      "planck_kerr_144p2ms": {
+        "target_dt_ms": 144.2,
+        "best_dt_ms_in_pm3ms": 143.0,
+        "onsource_Z": 2.1156134367057966,
+        "bg_median_Z": 1.9341192460204586,
+        "bg_95pct_Z": 2.9971591472388015,
+        "local_p_value": 0.38
+      },
+      "kerr_doublelog_292ms": {
+        "target_dt_ms": 292.0,
+        "best_dt_ms_in_pm3ms": 294.0,
+        "onsource_Z": 1.8345917120526736,
+        "bg_median_Z": 2.054981735366397,
+        "bg_95pct_Z": 3.0388729086570887,
+        "local_p_value": 0.63
+      }
+    }
+  },
+  "part4_injection_recovery_and_bounds": {
+    "z_merger_qnm_peak": 10.506733403301576,
+    "w_comb_gain": 1.14564392373896,
+    "injected_A1_over_Amerger": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.45,
+      0.55,
+      0.65
+    ],
+    "detection_eff_above_onsource_144ms": [
+      0.14,
+      0.265,
+      0.5,
+      0.76,
+      0.89,
+      0.95,
+      0.97,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "detection_eff_above_global_95pct": [
+      0.0,
+      0.0,
+      0.025,
+      0.05,
+      0.135,
+      0.27,
+      0.47,
+      0.925,
+      0.985,
+      0.995
+    ],
+    "upper_limit_90cl_A1_over_Amerger_144ms": 0.25833333333333336,
+    "discovery_reach_90pct_above_glob95": 0.44450549450549454,
+    "next_gen_90cl_reach": {
+      "LIGO_O1_GW150914_SNR24": 0.25833333333333336,
+      "LIGO_O4O5_SNR60": 0.10333333333333335,
+      "ET_CE_SNR400": 0.015500000000000002,
+      "LISA_SNR2000": 0.0031000000000000003
+    }
+  },
+  "honest_verdict": "GW150914 post-merger H1+L1 strain over [50, 350] ms is statistically consistent with stationary LIGO detector noise (global empirical p = 0.820; Planck-Kerr 144 ms local p = 0.380). Zero false discovery claimed. Real-noise injection recovery establishes a direct 90% CL upper bound A_echo,1 / A_merger < 25.8% at GW150914 (SNR~24), fully consistent with partial-reflection/absorptive Coherence-Core models and projecting sub-2% definitive discovery/exclusion reach for Cosmic Explorer / Einstein Telescope (SNR~400).",
+  "figure": "fig26_exp_lp024_ligo_gw150914_echo_search.png"
+}

@@ -1,0 +1,1397 @@
+{
+  "experiment": "EXP-LP-035",
+  "title": "Exact Dissection of the 118.323 -> 137.032 Alpha Exponent: l = 1 RG/FRG Flow, Schwinger alpha/(2pi) Placement & Multi-Lattice Look-Elsewhere Rigidity Audit",
+  "elapsed_sec": 1.107117624982493,
+  "methodology": "60-digit mpmath special-function arithmetic (cross-checked against SciPy to <1e-15), exact DOP853 (rtol=1e-13, atol=1e-14) + Radau cross-checked nonlinear Kosterlitz differential RG ODEs, exact Wetterich FRG regulator integrals (Litim, exponential, power-law), and exact 2,000-control Monte Carlo + analytical Poisson look-elsewhere calibration across 7 nested formula tiers. Pure analytical physics, mathematics, and geometry; zero AI/ML; zero absolute paths.",
+  "gate1_precision_budget_and_variance_audit": {
+    "precision_digits_mpmath": 60,
+    "scipy_cross_check_rel_err": 0.0,
+    "reference_codata_inv_alpha": {
+      "CODATA_2022": 137.035999177,
+      "CODATA_2018": 137.035999084,
+      "Morel_2020_Rb": 137.035999206,
+      "Parker_2018_Cs": 137.035999046
+    },
+    "fundamental_constants_60d": {
+      "K_BKT": "0.63661977236758134307553505349",
+      "R0_2_over_pi": "0.303202461669737007166471345068",
+      "V_star_R0_pow4": "0.00845144348873195820341333920664",
+      "inv_V_bare_skeleton": "118.322982497992007197843288897",
+      "base_pi_over_4": "0.78539816339744830961566084582",
+      "string_tension_ln_4_over_pi": "0.241564475270490444691036891563",
+      "n0_inv_sqrt_e": "0.606530659712633423603799534991",
+      "lambert_w_fixed_point_residual": 0.0
+    },
+    "logarithmic_decomposition_budget": {
+      "ln_inv_alpha_codata2022": 4.920243659026064,
+      "ln_inv_V_bare_skeleton": 4.773418025133466,
+      "bare_skeleton_fraction_of_ln_inv_alpha": 0.9701588693431371,
+      "ln_dw_living_contribution": 0.1465162605489467,
+      "dw_living_fraction_of_ln_inv_alpha": 0.02977825300992285,
+      "ln_exp_schwinger_contribution": 0.00028056341540364546,
+      "exp_schwinger_fraction_of_ln_inv_alpha": 5.702226045024394e-05,
+      "ln_remaining_gap_to_codata2022": 2.8809928247470162e-05,
+      "remaining_gap_ppm": 28.80992824747016
+    },
+    "schwinger_exponent_damping_identity": {
+      "ppm_no_schwinger_vs_codata2022": -309.3254926529697,
+      "ppm_paper_bkt_vs_codata2022": -28.80951324547275,
+      "ppm_supplied_by_exp_schwinger": 280.5159794074969,
+      "residual_reduction_factor": 10.736921863876974,
+      "ppm_supplied_by_mult_div_schwinger": 1161.4097320976643,
+      "ppm_supplied_by_mult_mul_schwinger": -1160.0620079063958,
+      "exact_damping_ratio_ln_4_over_pi": 0.24156447527049044,
+      "overshoot_factor_of_std_mult_schwinger": 4.139681544151952,
+      "schwinger_fraction_of_needed_exponent_gap": 0.9068503743638596
+    },
+    "exact_inverse_scale_l_star": {
+      "n_exact_for_codata2022": 0.6078113668335985,
+      "n_exact_minus_n0": 0.001280707120965103,
+      "alpha_codata_over_2pi": 0.0011614097320976644,
+      "l_exact_no_schwinger": 0.9957813941449537,
+      "b_exact_no_schwinger": 2.7068386229795345,
+      "l_exact_no_schwinger_pct_diff_from_1": -0.4218605855046314,
+      "l_exact_with_schwinger": 0.9996066623960239,
+      "b_exact_with_schwinger": 2.7172128362489074,
+      "l_exact_with_schwinger_pct_diff_from_1": -0.039333760397603515,
+      "sign_note": "Because n(l) = exp(-l/2) is monotonically DECREASING in l and base = pi/4 < 1, increasing l DECREASES 1/alpha (d(1/alpha)/dl = -10.036 at l=1). Hitting CODATA 2022 therefore requires l* < 1: l* = 0.995781 (without Schwinger) or l* = 0.999607 (with Schwinger)."
+    },
+    "local_sensitivities_at_l1": {
+      "d_ln_inv_alpha_dl_noS": -0.07325813027447335,
+      "d_inv_alpha_dl_noS": -10.035895761046474,
+      "d_inv_alpha_dl_sc": -10.035896155964549,
+      "ppm_shift_per_plus_1pct_in_l": -732.3758248819455,
+      "l_tolerance_for_29ppm_window": 0.00039337062020195255,
+      "l_tolerance_for_309ppm_window": 0.004222404960296311,
+      "elasticity_dln_inva_dln_K_vertex_only": -3.626510819197683,
+      "elasticity_dln_inva_dln_K_with_sigma2": -3.55325268892321,
+      "elasticity_dln_inva_dln_base": -0.6076921029053441,
+      "elasticity_dln_inva_dln_n": 0.14679682396435034
+    },
+    "variance_convention_audit": {
+      "exact_harmonic_full_nn_variance_2_over_zK": 0.7853981633974483,
+      "paper_half_nn_variance_1_over_zK": 0.39269908169872414,
+      "rg_full_diff_variance_per_efold_1_over_piK": 0.5,
+      "rg_half_dw_variance_per_efold_1_over_2piK": 0.25,
+      "matched_ratio_full_over_full_or_half_over_half": 1.5707963267948966,
+      "paper_mixed_ratio_half_over_full": 0.7853981633974483,
+      "nonlinear_single_bond_von_mises_variance_at_2_over_pi": 2.122395149125009,
+      "von_mises_to_paper_gaussian_ratio": 5.404634866840088,
+      "honest_finding": "By exact harmonic equipartition on any z-regular graph with H = (K/2) sum_<ij> (theta_i - theta_j)^2, <(theta_i - theta_j)^2>_nn = 2 G_diff / K = 2/(zK) = pi/4 at K=2/pi, z=4. Comparing matched definitions (full difference variance / full 2D RG difference variance = [2/(zK)]/[1/(pi K)], OR half-variance / half-variance = [1/(zK)]/[1/(2 pi K)]) gives base = 2pi/z = pi/2 > 1 -> 1/alpha = 89.90 (-34.4%). paper.tex Eq. (720) obtains pi/4 by dividing the half-variance 1/(zK) by the full difference variance 1/(pi K)."
+    },
+    "variants": {
+      "bare_star_skeleton": {
+        "label": "Bare star skeleton 1/R_0(2/pi)^4",
+        "n_exponent": 0.0,
+        "alpha": 0.008451443488731959,
+        "inv_alpha": 118.322982497992,
+        "inv_alpha_exact_30d": "118.322982497992007197843288897",
+        "delta_inv_alpha_codata2022": -18.713016679007993,
+        "ppm_vs_codata2022": -136555.4802489357,
+        "pct_vs_codata2022": -13.655548024893571,
+        "ppm_vs_codata2018": -136555.4796629558,
+        "ppm_vs_morel2020_rb": -136555.4804316606,
+        "ppm_vs_parker2018_cs": -136555.47942352315
+      },
+      "living_dw_no_schwinger": {
+        "label": "Living DW n=1/sqrt(e) (no Schwinger)",
+        "n_exponent": 0.6065306597126334,
+        "alpha": 0.007299610519951684,
+        "inv_alpha": 136.9936104490434,
+        "inv_alpha_exact_30d": "136.99361044904338252876153603",
+        "delta_inv_alpha_codata2022": -0.042388727956617474,
+        "ppm_vs_codata2022": -309.3254926529697,
+        "pct_vs_codata2022": -0.03093254926529697,
+        "ppm_vs_codata2018": -309.3248142091056,
+        "ppm_vs_morel2020_rb": -309.32570421073353,
+        "ppm_vs_parker2018_cs": -309.3245369954835
+      },
+      "paper_alpha_bkt_exp_schwinger": {
+        "label": "paper.tex Eq.(alpha-bkt): n=1/sqrt(e)+alpha/(2pi)",
+        "n_exponent": 0.6076921029053441,
+        "alpha": 0.0072975628035636736,
+        "inv_alpha": 137.03205123656662,
+        "inv_alpha_exact_30d": "137.03205123656660362540760055",
+        "delta_inv_alpha_codata2022": -0.003947940433396375,
+        "ppm_vs_codata2022": -28.80951324547275,
+        "pct_vs_codata2022": -0.002880951324547275,
+        "ppm_vs_codata2018": -28.808834611235493,
+        "ppm_vs_morel2020_rb": -28.80972486260031,
+        "ppm_vs_parker2018_cs": -28.808557319826456
+      },
+      "mult_schwinger_alpha0_times_1plus": {
+        "label": "Std mult QED: alpha_0*(1+alpha_0/2pi)",
+        "n_exponent": 0.6065306597126334,
+        "alpha": 0.00730809098187314,
+        "inv_alpha": 136.83464019268266,
+        "inv_alpha_exact_30d": "136.834640192682652709489658275",
+        "delta_inv_alpha_codata2022": -0.20135898431734728,
+        "ppm_vs_codata2022": -1469.3875005593654,
+        "pct_vs_codata2022": -0.14693875005593654,
+        "ppm_vs_codata2018": -1469.386822902782,
+        "ppm_vs_morel2020_rb": -1469.3877118716332,
+        "ppm_vs_parker2018_cs": -1469.3865460108443
+      },
+      "mult_schwinger_alpha0_div_1plus": {
+        "label": "Std mult QED: alpha_0/(1+alpha_0/2pi)",
+        "n_exponent": 0.6065306597126334,
+        "alpha": 0.0072911398989359555,
+        "inv_alpha": 137.15276539213528,
+        "inv_alpha_exact_30d": "137.152765392135277864530419793",
+        "delta_inv_alpha_codata2022": 0.11676621513527786,
+        "ppm_vs_codata2022": 852.0842394446947,
+        "pct_vs_codata2022": 0.08520842394446948,
+        "ppm_vs_codata2018": 852.0849186767539,
+        "ppm_vs_morel2020_rb": 852.0840276411496,
+        "ppm_vs_parker2018_cs": 852.0851962124343
+      },
+      "mult_schwinger_sc_times": {
+        "label": "SC mult QED: alpha=alpha_0*(1+alpha/2pi)",
+        "n_exponent": 0.6065306597126334,
+        "alpha": 0.007308100845671184,
+        "inv_alpha": 136.8344555059515,
+        "inv_alpha_exact_30d": "136.834455505951487192992652267",
+        "delta_inv_alpha_codata2022": -0.2015436710485128,
+        "ppm_vs_codata2022": -1470.7352247506342,
+        "pct_vs_codata2022": -0.14707352247506342,
+        "ppm_vs_codata2018": -1470.7345470949651,
+        "ppm_vs_morel2020_rb": -1470.7354360626166,
+        "ppm_vs_parker2018_cs": -1470.7342702034014
+      },
+      "mult_schwinger_sc_div": {
+        "label": "SC mult QED: alpha=alpha_0/(1+alpha/2pi)",
+        "n_exponent": 0.6065306597126334,
+        "alpha": 0.007291149705662213,
+        "inv_alpha": 137.15258091922223,
+        "inv_alpha_exact_30d": "137.152580919222227054672553293",
+        "delta_inv_alpha_codata2022": 0.11658174222222706,
+        "ppm_vs_codata2022": 850.7380755595938,
+        "pct_vs_codata2022": 0.08507380755595938,
+        "ppm_vs_codata2018": 850.7387547907393,
+        "ppm_vs_morel2020_rb": 850.7378637563335,
+        "ppm_vs_parker2018_cs": 850.7390323260464
+      },
+      "static_trajectory_no_schwinger": {
+        "label": "Static trajectory n=(1-e^-1/2)/(1/2) (no Schw)",
+        "n_exponent": 0.7869386805747332,
+        "alpha": 0.00698832447528379,
+        "inv_alpha": 143.09581696396415,
+        "inv_alpha_exact_30d": "143.09581696396414737986656983",
+        "delta_inv_alpha_codata2022": 6.059817786964147,
+        "ppm_vs_codata2022": 44220.626867084,
+        "pct_vs_codata2022": 4.4220626867084,
+        "ppm_vs_codata2018": 44220.62757574829,
+        "ppm_vs_morel2020_rb": 44220.62664610267,
+        "ppm_vs_parker2018_cs": 44220.62786531004
+      },
+      "static_trajectory_with_schwinger": {
+        "label": "Static trajectory n=(1-e^-1/2)/(1/2) (+Schw)",
+        "n_exponent": 0.7880506082525404,
+        "alpha": 0.006986447647844819,
+        "inv_alpha": 143.1342579813763,
+        "inv_alpha_exact_30d": "143.134257981376304490977639295",
+        "delta_inv_alpha_codata2022": 6.098258804376305,
+        "ppm_vs_codata2022": 44501.144524072115,
+        "pct_vs_codata2022": 4.450114452407211,
+        "ppm_vs_codata2018": 44501.14523292678,
+        "ppm_vs_morel2020_rb": 44501.14430303142,
+        "ppm_vs_parker2018_cs": 44501.145522566316
+      },
+      "amplitude_dw_no_schwinger": {
+        "label": "Amplitude DW n=e^(-eta)=e^(-1/4) (no Schw)",
+        "n_exponent": 0.7788007830714049,
+        "alpha": 0.007002075823761309,
+        "inv_alpha": 142.81479166599905,
+        "inv_alpha_exact_30d": "142.814791665999040242221924462",
+        "delta_inv_alpha_codata2022": 5.7787924889990405,
+        "ppm_vs_codata2022": 42169.88618833633,
+        "pct_vs_codata2022": 4.216988618833632,
+        "ppm_vs_codata2018": 42169.88689560887,
+        "ppm_vs_morel2020_rb": 42169.88596778897,
+        "ppm_vs_parker2018_cs": 42169.88718460195
+      },
+      "amplitude_dw_with_schwinger": {
+        "label": "Amplitude DW n=e^(-eta)=e^(-1/4) (+Schw)",
+        "n_exponent": 0.7799148981678125,
+        "alpha": 0.007000191604254936,
+        "inv_alpha": 142.8532326732555,
+        "inv_alpha_exact_30d": "142.853232673255486522918390001",
+        "delta_inv_alpha_codata2022": 5.817233496255486,
+        "ppm_vs_codata2022": 42450.40377121464,
+        "pct_vs_codata2022": 4.245040377121463,
+        "ppm_vs_codata2018": 42450.40447867755,
+        "ppm_vs_morel2020_rb": 42450.40355060792,
+        "ppm_vs_parker2018_cs": 42450.40476774842
+      },
+      "exponent_eta_quarter": {
+        "label": "Linear n = eta = 1/4 (no Schw)",
+        "n_exponent": 0.25,
+        "alpha": 0.007956157323812309,
+        "inv_alpha": 125.68881676171222,
+        "inv_alpha_exact_30d": "125.688816761712215802137039625",
+        "delta_inv_alpha_codata2022": -11.347182415287785,
+        "ppm_vs_codata2022": -82804.39069613676,
+        "pct_vs_codata2022": -8.280439069613676,
+        "ppm_vs_codata2018": -82804.39007367849,
+        "ppm_vs_morel2020_rb": -82804.39089023665,
+        "ppm_vs_parker2018_cs": -82804.3898193407
+      },
+      "exponent_sigma2_half": {
+        "label": "Linear n = sigma^2 = 2*eta = 1/2 (no Schw)",
+        "n_exponent": 0.5,
+        "alpha": 0.007489896778656654,
+        "inv_alpha": 133.51318843934112,
+        "inv_alpha_exact_30d": "133.513188439341132864013792672",
+        "delta_inv_alpha_codata2022": -3.522810737658867,
+        "ppm_vs_codata2022": -25707.191970109212,
+        "pct_vs_codata2022": -2.5707191970109213,
+        "ppm_vs_codata2018": -25707.191308901707,
+        "ppm_vs_morel2020_rb": -25707.1921762922,
+        "ppm_vs_parker2018_cs": -25707.1910387309
+      },
+      "exponent_unity": {
+        "label": "Full shell n = 1 (no Schw)",
+        "n_exponent": 1.0,
+        "alpha": 0.0066377481941074035,
+        "inv_alpha": 150.65350036744996,
+        "inv_alpha_exact_30d": "150.65350036744996580685656618",
+        "delta_inv_alpha_codata2022": 13.617501190449966,
+        "ppm_vs_codata2022": 99371.7072319163,
+        "pct_vs_codata2022": 9.93717072319163,
+        "ppm_vs_codata2018": 99371.70797800907,
+        "ppm_vs_morel2020_rb": 99371.70699926371,
+        "ppm_vs_parker2018_cs": 99371.70828286417
+      },
+      "matched_variance_base_pi_over_2_noS": {
+        "label": "Matched-variance base = 2pi/4 = pi/2 (no Schw)",
+        "n_exponent": 0.6065306597126334,
+        "alpha": 0.01111433826134869,
+        "inv_alpha": 89.97386767304067,
+        "inv_alpha_exact_30d": "89.9738676730406736139373972513",
+        "delta_inv_alpha_codata2022": -47.06213150395933,
+        "ppm_vs_codata2022": -343428.9660133203,
+        "pct_vs_codata2022": -34.342896601332036,
+        "ppm_vs_codata2018": -343428.9655677359,
+        "ppm_vs_morel2020_rb": -343428.966152266,
+        "ppm_vs_parker2018_cs": -343428.96538566914
+      },
+      "matched_variance_base_pi_over_2_withS": {
+        "label": "Matched-variance base = 2pi/4 = pi/2 (+Schw)",
+        "n_exponent": 0.6083009762901429,
+        "alpha": 0.011123227108863874,
+        "inv_alpha": 89.90196731694171,
+        "inv_alpha_exact_30d": "89.9019673169417092398063903613",
+        "delta_inv_alpha_codata2022": -47.13403186005829,
+        "ppm_vs_codata2022": -343953.64826127543,
+        "pct_vs_codata2022": -34.39536482612755,
+        "ppm_vs_codata2018": -343953.64781604713,
+        "ppm_vs_morel2020_rb": -343953.6484001101,
+        "ppm_vs_parker2018_cs": -343953.64763412584
+      }
+    }
+  },
+  "gate2_kosterlitz_rg_frg_and_schwinger_anatomy": {
+    "prior_repo_context_engagement": {
+      "clr_sharp_scale_frontier_confirmed": "Independently confirms CLR_SHARP_SCALE_FRONTIER.md (2026-05-29 no-go): all forced scales in the theory (NPD b=2 -> 140.40, K_bulk/K_BKT=8/pi -> 137.71, mass gap 1.193 -> 135.20, b=z=4 -> 133.55, maximal transfer l=2 -> 129.36, amplitude=R_0 at l=4.773 -> 121.02) miss CODATA; only the tautological unit choice l=1 (b=e) hits 137.03.",
+      "living_vs_static_critique": "Engaging living_vs_static_alpha.py directly: (1) Lemma 5.1 (PLM freezing) proves K_ij(t) -> K*_ij in physical TIME t on a fixed graph, not freezing along RG SCALE l = ln b; (2) actual static Wilsonian / Callan-Symanzik RG integrates eta(l') INSIDE the exponent: |C(l)|^2 = exp(-2 int_0^l eta(l') dl'), NOT n_static = int_0^1 exp(-sigma^2 l') dl' = 0.7869 outside the exponent. Crucially, however, integrating the EXACT nonlinear Kosterlitz RG separatrix from any bare K_0 > 2/pi (K_c=1.1199 -> 140.15, K_bulk=16/pi^2 -> 140.90, Villain -> 144.30) STILL overshoots CODATA because K(l) > 2/pi along the flow! Obtaining 2 int_0^1 eta dl' = 1/2 requires strict UV-to-IR clamping K(l) === 2/pi, y === 0 (hypothesis [H-STIFF])."
+    },
+    "kosterlitz_rg_trajectories": {
+      "plm_frozen_bkt_fixed_point": {
+        "K0": 0.6366197723675814,
+        "y0": 0.0,
+        "K_at_l1": 0.6366197723675814,
+        "y_at_l1": 0.0,
+        "two_int_eta_at_l1": 0.4999999999999994,
+        "two_int_eta_asymp_at_l1": 0.5,
+        "n_kt_at_l1": 0.6065306597126338,
+        "inv_alpha_noS_at_l1": 136.99361044904336,
+        "inv_alpha_withS_at_l1": 137.0320512365666,
+        "pct_vs_codata2022_noS": -0.030932549265319687,
+        "ppm_vs_codata2022_withS": -28.809513245646407,
+        "inv_alpha_asymp_noS_at_l1": 136.99361044904336,
+        "l_where_2int_eta_equals_half": 1.0,
+        "d2K_dl2_asymp_at_l1": 0.0,
+        "first_integral_drift_l0_to_l1": 0.0,
+        "dop853_vs_radau_diff_I_eta": 2.7755575615628914e-16
+      },
+      "separatrix_K0_0p70": {
+        "K0": 0.7,
+        "y0": 0.014869840487960454,
+        "K_at_l1": 0.6889636827332732,
+        "y_at_l1": 0.0124123282994556,
+        "two_int_eta_at_l1": 0.458589554181828,
+        "two_int_eta_asymp_at_l1": 0.464160337841935,
+        "n_kt_at_l1": 0.6321746651045312,
+        "inv_alpha_noS_at_l1": 137.84487606170683,
+        "inv_alpha_withS_at_l1": 137.88331688252103,
+        "pct_vs_codata2022_noS": 0.5902659808843723,
+        "ppm_vs_codata2022_withS": 6183.176031187245,
+        "inv_alpha_asymp_noS_at_l1": 137.72798434125042,
+        "l_where_2int_eta_equals_half": 1.0895782539370644,
+        "d2K_dl2_asymp_at_l1": 0.0115478111425526,
+        "first_integral_drift_l0_to_l1": 5.551115123125783e-17,
+        "dop853_vs_radau_diff_I_eta": 1.7180701306074297e-14
+      },
+      "separatrix_K_cross_8_over_pi2": {
+        "K0": 0.8105694691387022,
+        "y0": 0.03695866923981588,
+        "K_at_l1": 0.7440013326992453,
+        "y_at_l1": 0.024179461688633004,
+        "two_int_eta_at_l1": 0.41273561225132516,
+        "two_int_eta_asymp_at_l1": 0.4320625598418407,
+        "n_kt_at_l1": 0.6618372413566149,
+        "inv_alpha_noS_at_l1": 138.83614031034952,
+        "inv_alpha_withS_at_l1": 138.87458116941542,
+        "pct_vs_codata2022_noS": 1.3136264515606544,
+        "ppm_vs_codata2022_withS": 13416.781017086196,
+        "inv_alpha_asymp_noS_at_l1": 138.41191587706965,
+        "l_where_2int_eta_equals_half": 1.2029049358671589,
+        "d2K_dl2_asymp_at_l1": 0.05113525931507579,
+        "first_integral_drift_l0_to_l1": 1.1171619185290638e-15,
+        "dop853_vs_radau_diff_I_eta": 5.384581669432009e-15
+      },
+      "separatrix_2d_xy_Kc_1p1199": {
+        "K0": 1.1199,
+        "y0": 0.0821718581561941,
+        "K_at_l1": 0.8032375697642525,
+        "y_at_l1": 0.03562026660747276,
+        "two_int_eta_at_l1": 0.3554375534187054,
+        "two_int_eta_asymp_at_l1": 0.39564056345568926,
+        "n_kt_at_l1": 0.7008667094824801,
+        "inv_alpha_noS_at_l1": 140.15129589362647,
+        "inv_alpha_withS_at_l1": 140.18973680260783,
+        "pct_vs_codata2022_noS": 2.2733418483727363,
+        "ppm_vs_codata2022_withS": 23013.935349457704,
+        "inv_alpha_asymp_noS_at_l1": 139.21938248737828,
+        "l_where_2int_eta_equals_half": 1.3575938341211304,
+        "d2K_dl2_asymp_at_l1": 0.11448477996627324,
+        "first_integral_drift_l0_to_l1": 7.716050021144838e-15,
+        "dop853_vs_radau_diff_I_eta": 3.608224830031759e-16
+      },
+      "separatrix_K_bulk_16_over_pi2": {
+        "K0": 1.6211389382774044,
+        "y0": 0.12878983551442494,
+        "K_at_l1": 0.8285582616990467,
+        "y_at_l1": 0.04017582780557551,
+        "two_int_eta_at_l1": 0.3246270759150795,
+        "two_int_eta_asymp_at_l1": 0.37491226005457734,
+        "n_kt_at_l1": 0.7227968517423021,
+        "inv_alpha_noS_at_l1": 140.89572353109867,
+        "inv_alpha_withS_at_l1": 140.9341644679212,
+        "pct_vs_codata2022_noS": 2.8165769412994304,
+        "ppm_vs_codata2022_withS": 28446.286481891457,
+        "inv_alpha_asymp_noS_at_l1": 139.6944121809955,
+        "l_where_2int_eta_equals_half": 1.442638074490432,
+        "d2K_dl2_asymp_at_l1": 0.15104447634301893,
+        "first_integral_drift_l0_to_l1": 2.4980018054066022e-14,
+        "dop853_vs_radau_diff_I_eta": 2.55351295663786e-15
+      },
+      "villain_fugacity_K_bulk_16_over_pi2": {
+        "K0": 1.6211389382774044,
+        "y0": 0.00033546262790251185,
+        "K_at_l1": 1.6211330207642836,
+        "y_at_l1": 1.5219355449659977e-05,
+        "two_int_eta_at_l1": 0.19635014318521551,
+        "two_int_eta_asymp_at_l1": 0.37491226005457734,
+        "n_kt_at_l1": 0.8217244630796223,
+        "inv_alpha_noS_at_l1": 144.30331866318252,
+        "inv_alpha_withS_at_l1": 144.34175972378148,
+        "pct_vs_codata2022_noS": 5.303219248830971,
+        "ppm_vs_codata2022_withS": 53312.71046044712,
+        "inv_alpha_asymp_noS_at_l1": 139.6944121809955,
+        "l_where_2int_eta_equals_half": 2.5464703663960306,
+        "d2K_dl2_asymp_at_l1": 0.15104447634301893,
+        "first_integral_drift_l0_to_l1": 2.220446049250313e-16,
+        "dop853_vs_radau_diff_I_eta": 6.938893903907228e-17
+      },
+      "villain_fugacity_2d_xy_Kc_1p1199": {
+        "K0": 1.1199,
+        "y0": 0.003979954131941613,
+        "K_at_l1": 1.1191275812161603,
+        "y_at_l1": 0.0008734977678310104,
+        "two_int_eta_at_l1": 0.28437205954376177,
+        "two_int_eta_asymp_at_l1": 0.39564056345568926,
+        "n_kt_at_l1": 0.7524866227874517,
+        "inv_alpha_noS_at_l1": 141.90985914995792,
+        "inv_alpha_withS_at_l1": 141.94830012423867,
+        "pct_vs_codata2022_noS": 3.556627457185674,
+        "ppm_vs_codata2022_withS": 35846.79191409974,
+        "inv_alpha_asymp_noS_at_l1": 139.21938248737828,
+        "l_where_2int_eta_equals_half": 1.7580978652365096,
+        "d2K_dl2_asymp_at_l1": 0.11448477996627324,
+        "first_integral_drift_l0_to_l1": 2.1094237467877974e-15,
+        "dop853_vs_radau_diff_I_eta": 3.885780586188048e-16
+      }
+    },
+    "named_scale_sweep": [
+      {
+        "label": "Dyadic Wilson / NPD blocking (b = 2)",
+        "b": 2.0,
+        "l": 0.6931471805599453,
+        "n_exp_minus_l_over_2": 0.7071067811865476,
+        "inv_alpha_noS": 140.36271640999453,
+        "ppm_noS_vs_codata2022": 24276.22853099814,
+        "inv_alpha_withS": 140.40115732691288,
+        "ppm_withS_vs_codata2022": 24556.74545464749
+      },
+      {
+        "label": "Base-matched l = pi/4 (b = e^{pi/4})",
+        "b": 2.1932800507380152,
+        "l": 0.7853981633974483,
+        "n_exp_minus_l_over_2": 0.6752319066557773,
+        "inv_alpha_noS": 139.28609654308516,
+        "ppm_noS_vs_codata2022": 16419.753784396904,
+        "inv_alpha_withS": 139.3245374193348,
+        "ppm_withS_vs_codata2022": 16700.270411272344
+      },
+      {
+        "label": "Coupling ratio K_bulk/K_BKT = 8/pi",
+        "b": 2.5464790894703255,
+        "l": 0.9347116558304358,
+        "n_exp_minus_l_over_2": 0.6266570686577501,
+        "inv_alpha_noS": 137.66127117594343,
+        "ppm_noS_vs_codata2022": 4562.83022489439,
+        "inv_alpha_withS": 137.6997119896121,
+        "ppm_withS_vs_codata2022": 4843.346395094456
+      },
+      {
+        "label": "Exact CODATA 2022 (no Schwinger)",
+        "b": 2.70683862297966,
+        "l": 0.995781394145,
+        "n_exp_minus_l_over_2": 0.6078113668335845,
+        "inv_alpha_noS": 137.0359991769995,
+        "ppm_noS_vs_codata2022": -3.733258215503544e-09,
+        "inv_alpha_withS": 137.07443996619023,
+        "ppm_withS_vs_codata2022": 280.5159915721649
+      },
+      {
+        "label": "Wilsonian e-fold convention (b = e, l = 1)",
+        "b": 2.718281828459045,
+        "l": 1.0,
+        "n_exp_minus_l_over_2": 0.6065306597126334,
+        "inv_alpha_noS": 136.99361044904336,
+        "ppm_noS_vs_codata2022": -309.3254926531969,
+        "inv_alpha_withS": 137.0320512365666,
+        "ppm_withS_vs_codata2022": -28.809513245646407
+      },
+      {
+        "label": "Half-turn blocking (b = pi)",
+        "b": 3.141592653589793,
+        "l": 1.1447298858494002,
+        "n_exp_minus_l_over_2": 0.5641895835477563,
+        "inv_alpha_noS": 135.59956748143247,
+        "ppm_noS_vs_codata2022": -10482.148517136688,
+        "inv_alpha_withS": 135.63800821353558,
+        "ppm_withS_vs_codata2022": -10201.632942149265
+      },
+      {
+        "label": "Single-bond mass gap l = -ln R_0 = 1.193",
+        "b": 3.2981262569340513,
+        "l": 1.1933545062833664,
+        "n_exp_minus_l_over_2": 0.5506382312096909,
+        "inv_alpha_noS": 135.15640461252025,
+        "ppm_noS_vs_codata2022": -13716.064215009783,
+        "inv_alpha_withS": 135.19484532676606,
+        "ppm_withS_vs_codata2022": -13435.548770333398
+      },
+      {
+        "label": "Coordination blocking (b = z = 4)",
+        "b": 4.0,
+        "l": 1.3862943611198906,
+        "n_exp_minus_l_over_2": 0.5,
+        "inv_alpha_noS": 133.5131884393411,
+        "ppm_noS_vs_codata2022": -25707.19197010956,
+        "inv_alpha_withS": 133.55162908633898,
+        "ppm_withS_vs_codata2022": -25426.67701616499
+      },
+      {
+        "label": "Maximal scale-weighted transfer l*h(l) (l = 2)",
+        "b": 7.3890560989306495,
+        "l": 2.0,
+        "n_exp_minus_l_over_2": 0.36787944117144233,
+        "inv_alpha_noS": 129.3193115597793,
+        "ppm_noS_vs_codata2022": -56311.39017167012,
+        "inv_alpha_withS": 129.35775202740058,
+        "ppm_withS_vs_codata2022": -56030.876526699845
+      },
+      {
+        "label": "Intensity crossing |C(l)|^2 = R_0 (l = 2.387)",
+        "b": 10.877636806677815,
+        "l": 2.3867090125667327,
+        "n_exp_minus_l_over_2": 0.3032024616697371,
+        "inv_alpha_noS": 127.31457198965668,
+        "ppm_noS_vs_codata2022": -70940.68161452102,
+        "inv_alpha_withS": 127.3530123673601,
+        "ppm_withS_vs_codata2022": -70660.16862571318
+      },
+      {
+        "label": "Amplitude crossing |C(l)| = R_0 (l = 4.773)",
+        "b": 118.32298249799194,
+        "l": 4.7734180251334655,
+        "n_exp_minus_l_over_2": 0.09193173276258837,
+        "inv_alpha_noS": 120.9800270076023,
+        "ppm_noS_vs_codata2022": -117166.08968318833,
+        "inv_alpha_withS": 121.01846708160816,
+        "ppm_withS_vs_codata2022": -116885.57891056857
+      }
+    ],
+    "wetterich_frg_regulators": {
+      "litim": {
+        "eta_per_nat": 0.25,
+        "exact_target_eta_bkt": 0.25,
+        "abs_err": 0.0,
+        "selects_finite_l1": false
+      },
+      "exponential": {
+        "eta_per_nat": 0.24999999999999997,
+        "exact_target_eta_bkt": 0.25,
+        "abs_err": 2.7755575615628914e-17,
+        "selects_finite_l1": false
+      },
+      "power_n2": {
+        "eta_per_nat": 0.24999999999999994,
+        "exact_target_eta_bkt": 0.25,
+        "abs_err": 5.551115123125783e-17,
+        "selects_finite_l1": false
+      }
+    },
+    "frg_monotonicity_proof": {
+      "h_l_form": "h(l) = exp(-l/2)",
+      "h_prime_at_1": -0.3032653298563167,
+      "h_double_prime_at_1": 0.15163266492815836,
+      "stationary_point_of_h": null,
+      "inflection_point_of_h": null,
+      "l_times_h_maximum_at_l": 2.0,
+      "d2K_dl2_separatrix_sign": "strictly positive everywhere for l >= 0 (no inflection or extremum)",
+      "verdict": "l = 1 (b = e) is strictly an unforced base-e unit-of-logarithm convention, NOT selected by any Kosterlitz, Polchinski, or Wetterich FRG fixed-point condition."
+    },
+    "schwinger_exponent_anatomy": {
+      "exact_required_sigma2_eff": 0.49808693497982354,
+      "exact_delta_sigma2": -0.0019130650201764632,
+      "linear_delta_sigma2_minus_sqrt_e_alpha_over_2pi": -0.001914896096532014,
+      "required_eta_fractional_shift_delta_eta": -0.0038261300403529264,
+      "required_eta_shift_in_units_of_alpha_over_2pi": -3.2942894360791475,
+      "exact_factor_minus_2_sqrt_e": -3.2974425414002564,
+      "required_K_fractional_shift_delta_K": 0.003840825538324797,
+      "required_K_shift_sign": "POSITIVE (anti-screening / stiffening, opposite to QED screening)",
+      "placements_comparison": [
+        {
+          "name": "paper_additive_in_exponent",
+          "mechanism": "n = e^{-1/2} + alpha/(2pi) inside (pi/4)^n",
+          "inv_alpha": 137.0320512365666,
+          "shift_from_noSchw_ppm": 280.51597940755045,
+          "residual_vs_codata2022_ppm": -28.809513245646407,
+          "ratio_to_needed_309ppm_gap": 0.9068634369623506
+        },
+        {
+          "name": "g_over_2_multiplying_DW_n",
+          "mechanism": "n = e^{-1/2} * (1 + alpha/(2pi))",
+          "inv_alpha": 137.01692725196398,
+          "shift_from_noSchw_ppm": 170.15093158478462,
+          "residual_vs_codata2022_ppm": -139.17456106841226,
+          "ratio_to_needed_309ppm_gap": 0.550070833558975
+        },
+        {
+          "name": "g_over_2_stiffening_K_in_sigma2_only",
+          "mechanism": "sigma^2_eff = sigma^2 / (1 + alpha/(2pi))",
+          "inv_alpha": 137.00525919758516,
+          "shift_from_noSchw_ppm": 85.00502504277061,
+          "residual_vs_codata2022_ppm": -224.32046761042625,
+          "ratio_to_needed_309ppm_gap": 0.2748076930667812
+        },
+        {
+          "name": "g_over_2_multiplying_eta",
+          "mechanism": "eta_eff = eta * (1 + alpha/(2pi))",
+          "inv_alpha": 136.98195394557374,
+          "shift_from_noSchw_ppm": -85.06161548519636,
+          "residual_vs_codata2022_ppm": -394.3871081383932,
+          "ratio_to_needed_309ppm_gap": -0.2749906409445663
+        },
+        {
+          "name": "std_qed_div_outside_exp",
+          "mechanism": "alpha = alpha_0 / (1 + alpha_0/(2pi))",
+          "inv_alpha": 137.15276539213525,
+          "shift_from_noSchw_ppm": 1161.409732097638,
+          "residual_vs_codata2022_ppm": 852.0842394444411,
+          "ratio_to_needed_309ppm_gap": 3.754652492866998
+        },
+        {
+          "name": "std_qed_mul_outside_exp",
+          "mechanism": "alpha = alpha_0 * (1 + alpha_0/(2pi))",
+          "inv_alpha": 136.83464019268263,
+          "shift_from_noSchw_ppm": -1160.0620079064101,
+          "residual_vs_codata2022_ppm": -1469.3875005596071,
+          "ratio_to_needed_309ppm_gap": -3.7502955154330726
+        },
+        {
+          "name": "g_over_2_stiffening_K_everywhere",
+          "mechanism": "K_eff = K_BKT*(1 + alpha/(2pi)) in R_0(K)^4 and sigma^2(K)",
+          "inv_alpha": 136.4273106668408,
+          "shift_from_noSchw_ppm": -4132.489167836097,
+          "residual_vs_codata2022_ppm": -4441.814660489294,
+          "ratio_to_needed_309ppm_gap": -13.359678610353901
+        }
+      ]
+    }
+  },
+  "gate3_multilattice_coordination_rigidity": {
+    "z_rigidity_table": [
+      {
+        "z": 3,
+        "base_pi_over_z": 1.0471975511965976,
+        "base_lt_1": false,
+        "bare_inv_V_at_KBKT": 35.87581956549638,
+        "dressed_noS_at_KBKT": 34.88621558259034,
+        "dressed_withS_at_KBKT": 34.87887496668994,
+        "ratio_dressed_to_codata": 0.25452344767916996,
+        "K_MF_2_over_z": 0.6666666666666666,
+        "bare_inv_V_at_KMF": 31.66437046163665,
+        "K_Bethe_exact": 1.1593199207501423,
+        "bare_inv_V_at_KBethe_exact_zminus1_pow_z": 8.0
+      },
+      {
+        "z": 4,
+        "base_pi_over_z": 0.7853981633974483,
+        "base_lt_1": true,
+        "bare_inv_V_at_KBKT": 118.32298249799197,
+        "dressed_noS_at_KBKT": 136.99361044904336,
+        "dressed_withS_at_KBKT": 137.0320512365666,
+        "ratio_dressed_to_codata": 0.9999711904867543,
+        "K_MF_2_over_z": 0.5,
+        "bare_inv_V_at_KMF": 289.1717102661129,
+        "K_Bethe_exact": 0.7075406396321283,
+        "bare_inv_V_at_KBethe_exact_zminus1_pow_z": 81.0
+      },
+      {
+        "z": 5,
+        "base_pi_over_z": 0.6283185307179586,
+        "base_lt_1": true,
+        "bare_inv_V_at_KBKT": 390.2441353753756,
+        "dressed_noS_at_KBKT": 517.3047697067356,
+        "dressed_withS_at_KBKT": 517.3787250000881,
+        "ratio_dressed_to_codata": 3.775494965609916,
+        "K_MF_2_over_z": 0.4,
+        "bare_inv_V_at_KMF": 3448.0203335834813,
+        "K_Bethe_exact": 0.5164903610606697,
+        "bare_inv_V_at_KBethe_exact_zminus1_pow_z": 1024.0
+      },
+      {
+        "z": 6,
+        "base_pi_over_z": 0.5235987755982988,
+        "base_lt_1": true,
+        "bare_inv_V_at_KBKT": 1287.0744294960527,
+        "dressed_noS_at_KBKT": 1905.63452818298,
+        "dressed_withS_at_KBKT": 1905.737503357306,
+        "ratio_dressed_to_codata": 13.906838457067003,
+        "K_MF_2_over_z": 0.3333333333333333,
+        "bare_inv_V_at_KMF": 50662.376934654785,
+        "K_Bethe_exact": 0.40827722426035334,
+        "bare_inv_V_at_KBethe_exact_zminus1_pow_z": 15625.0
+      },
+      {
+        "z": 8,
+        "base_pi_over_z": 0.39269908169872414,
+        "base_lt_1": true,
+        "bare_inv_V_at_KBKT": 14000.328187220119,
+        "dressed_noS_at_KBKT": 24680.46521003287,
+        "dressed_withS_at_KBKT": 24680.61397356492,
+        "ratio_dressed_to_codata": 180.10314166926796,
+        "K_MF_2_over_z": 0.25,
+        "bare_inv_V_at_KMF": 17852044.27578528,
+        "K_Bethe_exact": 0.28868030152876323,
+        "bare_inv_V_at_KBethe_exact_zminus1_pow_z": 5764801.0
+      },
+      {
+        "z": 12,
+        "base_pi_over_z": 0.2617993877991494,
+        "base_lt_1": true,
+        "bare_inv_V_at_KBKT": 1656560.5870625898,
+        "dressed_noS_at_KBKT": 3734454.713428481,
+        "dressed_withS_at_KBKT": 3734454.9267242313,
+        "ratio_dressed_to_codata": 27251.63423591119,
+        "K_MF_2_over_z": 0.16666666666666666,
+        "bare_inv_V_at_KMF": 9294336182403.543,
+        "K_Bethe_exact": 0.18257471192827748,
+        "bare_inv_V_at_KBethe_exact_zminus1_pow_z": 3138428376721.0
+      }
+    ],
+    "lattice_mc_survey": [
+      {
+        "name": "Honeycomb (2D)",
+        "z": 3,
+        "d": 2,
+        "mc_ref": "2D XY BKT (T_BKT=0.576)",
+        "K_c_mc": 1.7361111111111112,
+        "R0_at_Kc": 0.6493194180642039,
+        "bare_inv_V_at_Kc": 3.652791030548092,
+        "dressed_at_Kc_own_sigma2": 3.5152110981936953,
+        "dressed_at_Kc_fixed_bkt_n": 3.5520318953886996
+      },
+      {
+        "name": "Diamond (3D)",
+        "z": 4,
+        "d": 3,
+        "mc_ref": "3D XY Diamond (T_c=1.30036)",
+        "K_c_mc": 0.7690178104524901,
+        "R0_at_Kc": 0.3586278917561439,
+        "bare_inv_V_at_Kc": 60.4538198338433,
+        "dressed_at_Kc_own_sigma2": 70.92105064933146,
+        "dressed_at_Kc_fixed_bkt_n": 69.993055192086
+      },
+      {
+        "name": "Square (2D)",
+        "z": 4,
+        "d": 2,
+        "mc_ref": "2D XY BKT (Hasenbusch 2005)",
+        "K_c_mc": 1.1199,
+        "R0_at_Kc": 0.48726378926981284,
+        "bare_inv_V_at_Kc": 17.73958464617673,
+        "dressed_at_Kc_own_sigma2": 21.276396417017985,
+        "dressed_at_Kc_fixed_bkt_n": 20.53878035560342
+      },
+      {
+        "name": "Kagome (2D)",
+        "z": 4,
+        "d": 2,
+        "mc_ref": "2D XY BKT (T_BKT=0.830)",
+        "K_c_mc": 1.2048192771084338,
+        "R0_at_Kc": 0.5142725454828166,
+        "bare_inv_V_at_Kc": 14.296398318553141,
+        "dressed_at_Kc_own_sigma2": 17.209923822001794,
+        "dressed_at_Kc_fixed_bkt_n": 16.55228072119856
+      },
+      {
+        "name": "4-Diamond (4D)",
+        "z": 5,
+        "d": 4,
+        "mc_ref": "4D XY (use exact K_Bethe)",
+        "K_c_mc": 0.5164903610606697,
+        "R0_at_Kc": 0.24999999999983374,
+        "bare_inv_V_at_Kc": 1024.000000003405,
+        "dressed_at_Kc_own_sigma2": 1316.046027378223,
+        "dressed_at_Kc_fixed_bkt_n": 1357.4069054796203
+      },
+      {
+        "name": "Simple Cubic (3D)",
+        "z": 6,
+        "d": 3,
+        "mc_ref": "3D XY SC (Campostrini 2006)",
+        "K_c_mc": 0.4541652,
+        "R0_at_Kc": 0.22142206027990935,
+        "bare_inv_V_at_Kc": 8485.44602401403,
+        "dressed_at_Kc_own_sigma2": 11697.545715282633,
+        "dressed_at_Kc_fixed_bkt_n": 12563.499483651043
+      },
+      {
+        "name": "Triangular (2D)",
+        "z": 6,
+        "d": 2,
+        "mc_ref": "2D XY BKT (beta_c=0.678)",
+        "K_c_mc": 0.678,
+        "R0_at_Kc": 0.3209040261503276,
+        "bare_inv_V_at_Kc": 915.6911241252975,
+        "dressed_at_Kc_own_sigma2": 1372.3542087414914,
+        "dressed_at_Kc_fixed_bkt_n": 1355.766677741464
+      },
+      {
+        "name": "BCC (3D)",
+        "z": 8,
+        "d": 3,
+        "mc_ref": "3D XY BCC (Butera & Comi 1997)",
+        "K_c_mc": 0.320427,
+        "R0_at_Kc": 0.15819186689707743,
+        "bare_inv_V_at_Kc": 2549921.371186798,
+        "dressed_at_Kc_own_sigma2": 3604572.559908445,
+        "dressed_at_Kc_fixed_bkt_n": 4495126.460488424
+      },
+      {
+        "name": "FCC (3D)",
+        "z": 12,
+        "d": 3,
+        "mc_ref": "3D XY FCC (Butera & Comi 1997)",
+        "K_c_mc": 0.20755,
+        "R0_at_Kc": 0.10322019285393602,
+        "bare_inv_V_at_Kc": 683634554420.0555,
+        "dressed_at_Kc_own_sigma2": 912840465008.7643,
+        "dressed_at_Kc_fixed_bkt_n": 1541146338959.769
+      }
+    ],
+    "local_integer_rigidity_jumps": {
+      "bare_z4_over_z3": 3.2981262569340513,
+      "bare_z5_over_z4": 3.298126256934052,
+      "dressed_z4_over_z3": 3.928797914710124,
+      "dressed_z5_over_z4": 3.7756037389158426,
+      "paper_sec5_7_table_erratum": "paper.tex Section 5.7 (lines 849-857) prints bare 1/R_0^z (~36, ~390, ~1290) for z != 4 alongside dressed 137.032 for z = 4. Consistently dressed values at K=2/pi are: z=3: 34.88 (base pi/3 > 1 reverses dressing), z=4: 137.032, z=5: 517.38, z=6: 1905.74, z=8: 24680.6, z=12: 3.734e+06."
+    }
+  },
+  "gate4_multitier_look_elsewhere_audit": {
+    "n_monte_carlo_log_uniform_targets": 2000,
+    "target_control_range": [
+      100.0,
+      200.0
+    ],
+    "s3_narrow_atom_set": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "pi",
+      "e"
+    ],
+    "s3_narrow_distinct_values": 73,
+    "windows_evaluated": {
+      "bare_15pct": 0.15,
+      "bare_exact_13p66pct": 0.1365554802489357,
+      "no_schwinger_309ppm": 0.00030932549265296963,
+      "with_schwinger_28p8ppm": 2.8809513245472748e-05
+    },
+    "tiers": {
+      "tier0_bare_skeletons": {
+        "tier_id": "Tier_0_Bare_Skeletons",
+        "description": "Bare star skeleton 1/R_0(K)^z over z in {3,4,5,6,8,12} x 4 physical couplings {2/pi, 2/z, K_Bethe, K_c^MC}",
+        "N_trials_raw": 24,
+        "N_distinct_total": 20,
+        "N_distinct_in_100_200": 1,
+        "density_per_unit_ln": 1.4426950408889634,
+        "windows": {
+          "bare_15pct": {
+            "window_rel": 0.15,
+            "window_ppm": 150000.0,
+            "real_hits_at_codata2022": 1,
+            "expected_hits_empirical_2000ctrl": 0.442,
+            "p_ge1_empirical_2000ctrl": 0.442,
+            "expected_hits_poisson_density": 0.4360991436605742,
+            "p_ge1_poisson_density": 0.3534463789350535,
+            "single_hit_bits_in_octave": 1.1972719373911542,
+            "look_elsewhere_penalty_bits": 0.0,
+            "net_surprise_bits_poisson": 1.5004367333525828,
+            "net_surprise_bits_empirical": 1.1778817252706555
+          },
+          "bare_exact_13p66pct": {
+            "window_rel": 0.1365554802489357,
+            "window_ppm": 136555.48024893572,
+            "real_hits_at_codata2022": 1,
+            "expected_hits_empirical_2000ctrl": 0.402,
+            "p_ge1_empirical_2000ctrl": 0.402,
+            "expected_hits_poisson_density": 0.3964927528820029,
+            "p_ge1_poisson_density": 0.32732484836023146,
+            "single_hit_bits_in_octave": 1.334633598382438,
+            "look_elsewhere_penalty_bits": 0.0,
+            "net_surprise_bits_poisson": 1.6112049683820158,
+            "net_surprise_bits_empirical": 1.3147325934831584
+          }
+        }
+      },
+      "tier1b_fixed_skel_base_noS": {
+        "tier_id": "Tier_1B_Fixed_Skel_Base_NoSchw",
+        "description": "MOST CHARITABLE: K=2/pi, z=4, base=pi/4 ALL fixed; 15 natural exponents, NO Schwinger",
+        "N_trials_raw": 15,
+        "N_distinct_total": 14,
+        "N_distinct_in_100_200": 14,
+        "density_per_unit_ln": 20.19773057244549,
+        "windows": {
+          "no_schwinger_309ppm": {
+            "window_rel": 0.00030932549265296963,
+            "window_ppm": 309.3254926529696,
+            "real_hits_at_codata2022": 1,
+            "expected_hits_empirical_2000ctrl": 0.0115,
+            "p_ge1_empirical_2000ctrl": 0.0115,
+            "expected_hits_poisson_density": 0.012495750272725436,
+            "p_ge1_poisson_density": 0.012418002560886099,
+            "single_hit_bits_in_octave": 10.129773585178071,
+            "look_elsewhere_penalty_bits": 3.807354922057604,
+            "net_surprise_bits_poisson": 6.331423055447605,
+            "net_surprise_bits_empirical": 6.442222328605074
+          },
+          "with_schwinger_28p8ppm": {
+            "window_rel": 2.8809513245472748e-05,
+            "window_ppm": 28.809513245472747,
+            "real_hits_at_codata2022": 0,
+            "expected_hits_empirical_2000ctrl": 0.0015,
+            "p_ge1_empirical_2000ctrl": 0.0015,
+            "expected_hits_poisson_density": 0.0011641775278438114,
+            "p_ge1_poisson_density": 0.001163500136079243,
+            "single_hit_bits_in_octave": 13.553828132141131,
+            "look_elsewhere_penalty_bits": 3.807354922057604,
+            "net_surprise_bits_poisson": 9.747312905185833,
+            "net_surprise_bits_empirical": 9.380821783940931
+          }
+        }
+      },
+      "tier1b_fixed_skel_base_withS": {
+        "tier_id": "Tier_1B_Fixed_Skel_Base_WithSchw",
+        "description": "MOST CHARITABLE (+Schw): K=2/pi, z=4, base=pi/4 fixed; 15 natural exponents x 5 Schwinger placements",
+        "N_trials_raw": 75,
+        "N_distinct_total": 70,
+        "N_distinct_in_100_200": 70,
+        "density_per_unit_ln": 100.98865286222744,
+        "windows": {
+          "no_schwinger_309ppm": {
+            "window_rel": 0.00030932549265296963,
+            "window_ppm": 309.3254926529696,
+            "real_hits_at_codata2022": 2,
+            "expected_hits_empirical_2000ctrl": 0.0595,
+            "p_ge1_empirical_2000ctrl": 0.044,
+            "expected_hits_poisson_density": 0.06247875136362717,
+            "p_ge1_poisson_density": 0.06056697572787251,
+            "single_hit_bits_in_octave": 10.129773585178071,
+            "look_elsewhere_penalty_bits": 6.129283016944966,
+            "net_surprise_bits_poisson": 4.045324814232449,
+            "net_surprise_bits_empirical": 4.50635266602479
+          },
+          "with_schwinger_28p8ppm": {
+            "window_rel": 2.8809513245472748e-05,
+            "window_ppm": 28.809513245472747,
+            "real_hits_at_codata2022": 1,
+            "expected_hits_empirical_2000ctrl": 0.0075,
+            "p_ge1_empirical_2000ctrl": 0.0075,
+            "expected_hits_poisson_density": 0.0058208876392190564,
+            "p_ge1_poisson_density": 0.005803979096249079,
+            "single_hit_bits_in_octave": 13.553828132141131,
+            "look_elsewhere_penalty_bits": 6.129283016944966,
+            "net_surprise_bits_poisson": 7.428741961293284,
+            "net_surprise_bits_empirical": 7.058893689053568
+          }
+        }
+      },
+      "tier1a_fixed_skel_phys_dress_noS": {
+        "tier_id": "Tier_1A_Fixed_Skel_PhysDress_NoSchw",
+        "description": "Skeleton K=2/pi, z=4 granted; 8 physical bases x 15 natural exponents (NO Schwinger)",
+        "N_trials_raw": 120,
+        "N_distinct_total": 110,
+        "N_distinct_in_100_200": 59,
+        "density_per_unit_ln": 85.11900741244884,
+        "windows": {
+          "no_schwinger_309ppm": {
+            "window_rel": 0.00030932549265296963,
+            "window_ppm": 309.3254926529696,
+            "real_hits_at_codata2022": 1,
+            "expected_hits_empirical_2000ctrl": 0.055,
+            "p_ge1_empirical_2000ctrl": 0.053,
+            "expected_hits_poisson_density": 0.05266066186362861,
+            "p_ge1_poisson_density": 0.05129811140236229,
+            "single_hit_bits_in_octave": 10.129773585178071,
+            "look_elsewhere_penalty_bits": 5.882643049361842,
+            "net_surprise_bits_poisson": 4.284950477404412,
+            "net_surprise_bits_empirical": 4.237863830098888
+          },
+          "with_schwinger_28p8ppm": {
+            "window_rel": 2.8809513245472748e-05,
+            "window_ppm": 28.809513245472747,
+            "real_hits_at_codata2022": 0,
+            "expected_hits_empirical_2000ctrl": 0.0095,
+            "p_ge1_empirical_2000ctrl": 0.0095,
+            "expected_hits_poisson_density": 0.004906176724484633,
+            "p_ge1_poisson_density": 0.004894161097752758,
+            "single_hit_bits_in_octave": 13.553828132141131,
+            "look_elsewhere_penalty_bits": 5.882643049361842,
+            "net_surprise_bits_poisson": 7.674722694257486,
+            "net_surprise_bits_empirical": 6.717856771218502
+          }
+        }
+      },
+      "tier1a_fixed_skel_phys_dress_withS": {
+        "tier_id": "Tier_1A_Fixed_Skel_PhysDress_WithSchw",
+        "description": "Skeleton K=2/pi, z=4 granted; 8 physical bases x 15 natural exponents x 7 Schwinger placements",
+        "N_trials_raw": 840,
+        "N_distinct_total": 774,
+        "N_distinct_in_100_200": 417,
+        "density_per_unit_ln": 601.6038320506977,
+        "windows": {
+          "no_schwinger_309ppm": {
+            "window_rel": 0.00030932549265296963,
+            "window_ppm": 309.3254926529696,
+            "real_hits_at_codata2022": 3,
+            "expected_hits_empirical_2000ctrl": 0.3595,
+            "p_ge1_empirical_2000ctrl": 0.197,
+            "expected_hits_poisson_density": 0.37219484740903613,
+            "p_ge1_poisson_density": 0.31078006327884766,
+            "single_hit_bits_in_octave": 10.129773585178071,
+            "look_elsewhere_penalty_bits": 8.703903573444663,
+            "net_surprise_bits_poisson": 1.6860341378962032,
+            "net_surprise_bits_empirical": 2.3437324652057105
+          },
+          "with_schwinger_28p8ppm": {
+            "window_rel": 2.8809513245472748e-05,
+            "window_ppm": 28.809513245472747,
+            "real_hits_at_codata2022": 1,
+            "expected_hits_empirical_2000ctrl": 0.04,
+            "p_ge1_empirical_2000ctrl": 0.0375,
+            "expected_hits_poisson_density": 0.03467585922220495,
+            "p_ge1_poisson_density": 0.034081540919533526,
+            "single_hit_bits_in_octave": 13.553828132141131,
+            "look_elsewhere_penalty_bits": 8.703903573444663,
+            "net_surprise_bits_poisson": 4.874865624553903,
+            "net_surprise_bits_empirical": 4.7369655941662066
+          }
+        }
+      },
+      "tier2_multilattice_physics_noS": {
+        "tier_id": "Tier_2_MultiLattice_Physics_NoSchw",
+        "description": "Multi-lattice physics grammar: z in {3,4,5,6,8,12} x 6 phys K x 8 phys bases x natural exps (NO Schwinger)",
+        "N_trials_raw": 7416,
+        "N_distinct_total": 5744,
+        "N_distinct_in_100_200": 443,
+        "density_per_unit_ln": 639.1139031138108,
+        "windows": {
+          "bare_15pct": {
+            "window_rel": 0.15,
+            "window_ppm": 150000.0,
+            "real_hits_at_codata2022": 172,
+            "expected_hits_empirical_2000ctrl": 190.642,
+            "p_ge1_empirical_2000ctrl": 1.0,
+            "expected_hits_poisson_density": 193.19192064163437,
+            "p_ge1_poisson_density": 1.0,
+            "single_hit_bits_in_octave": 1.1972719373911542,
+            "look_elsewhere_penalty_bits": 8.791162888555018,
+            "net_surprise_bits_poisson": -0.0,
+            "net_surprise_bits_empirical": -0.0
+          },
+          "no_schwinger_309ppm": {
+            "window_rel": 0.00030932549265296963,
+            "window_ppm": 309.3254926529696,
+            "real_hits_at_codata2022": 2,
+            "expected_hits_empirical_2000ctrl": 0.3835,
+            "p_ge1_empirical_2000ctrl": 0.324,
+            "expected_hits_poisson_density": 0.3954012407726691,
+            "p_ge1_poisson_density": 0.3265902144285894,
+            "single_hit_bits_in_octave": 10.129773585178071,
+            "look_elsewhere_penalty_bits": 8.791162888555018,
+            "net_surprise_bits_poisson": 1.614446530585568,
+            "net_surprise_bits_empirical": 1.6259342817774622
+          },
+          "with_schwinger_28p8ppm": {
+            "window_rel": 2.8809513245472748e-05,
+            "window_ppm": 28.809513245472747,
+            "real_hits_at_codata2022": 0,
+            "expected_hits_empirical_2000ctrl": 0.0385,
+            "p_ge1_empirical_2000ctrl": 0.038,
+            "expected_hits_poisson_density": 0.03683790320248631,
+            "p_ge1_poisson_density": 0.03616764317440768,
+            "single_hit_bits_in_octave": 13.553828132141131,
+            "look_elsewhere_penalty_bits": 8.791162888555018,
+            "net_surprise_bits_poisson": 4.789156600389731,
+            "net_surprise_bits_empirical": 4.717856771218502
+          }
+        }
+      },
+      "tier2_multilattice_physics_withS": {
+        "tier_id": "Tier_2_MultiLattice_Physics_WithSchw",
+        "description": "Multi-lattice physics grammar: z in {3,4,5,6,8,12} x 6 phys K x 8 phys bases x natural exps x 7 Schwinger modes",
+        "N_trials_raw": 51912,
+        "N_distinct_total": 39568,
+        "N_distinct_in_100_200": 3113,
+        "density_per_unit_ln": 4491.109662287343,
+        "windows": {
+          "bare_15pct": {
+            "window_rel": 0.15,
+            "window_ppm": 150000.0,
+            "real_hits_at_codata2022": 1203,
+            "expected_hits_empirical_2000ctrl": 1340.583,
+            "p_ge1_empirical_2000ctrl": 1.0,
+            "expected_hits_poisson_density": 1357.5766342153674,
+            "p_ge1_poisson_density": 1.0,
+            "single_hit_bits_in_octave": 1.1972719373911542,
+            "look_elsewhere_penalty_bits": 11.604089861469179,
+            "net_surprise_bits_poisson": -0.0,
+            "net_surprise_bits_empirical": -0.0
+          },
+          "no_schwinger_309ppm": {
+            "window_rel": 0.00030932549265296963,
+            "window_ppm": 309.3254926529696,
+            "real_hits_at_codata2022": 4,
+            "expected_hits_empirical_2000ctrl": 2.7305,
+            "p_ge1_empirical_2000ctrl": 0.845,
+            "expected_hits_poisson_density": 2.778519328499591,
+            "p_ge1_poisson_density": 0.9378695659330203,
+            "single_hit_bits_in_octave": 10.129773585178071,
+            "look_elsewhere_penalty_bits": 11.604089861469179,
+            "net_surprise_bits_poisson": 0.0925408007888243,
+            "net_surprise_bits_empirical": 0.24297675349254041
+          },
+          "with_schwinger_28p8ppm": {
+            "window_rel": 2.8809513245472748e-05,
+            "window_ppm": 28.809513245472747,
+            "real_hits_at_codata2022": 1,
+            "expected_hits_empirical_2000ctrl": 0.2585,
+            "p_ge1_empirical_2000ctrl": 0.2105,
+            "expected_hits_poisson_density": 0.2588631888698417,
+            "p_ge1_poisson_density": 0.22807137575268643,
+            "single_hit_bits_in_octave": 13.553828132141131,
+            "look_elsewhere_penalty_bits": 11.604089861469179,
+            "net_surprise_bits_poisson": 2.1324427032613564,
+            "net_surprise_bits_empirical": 2.248107861595691
+          }
+        }
+      },
+      "tier3a_rpn_fixed_skel_noS": {
+        "tier_id": "Tier_3A_RPN_FixedSkel_NoSchw",
+        "description": "Skeleton K=2/pi, z=4 GRANTED; equal-complexity RPN S_3{1,2,3,4,pi,e} dressing B<1, E (s=0)",
+        "N_trials_raw": 1062,
+        "N_distinct_total": 924,
+        "N_distinct_in_100_200": 407,
+        "density_per_unit_ln": 587.1768816418081,
+        "windows": {
+          "no_schwinger_309ppm": {
+            "window_rel": 0.00030932549265296963,
+            "window_ppm": 309.3254926529696,
+            "real_hits_at_codata2022": 1,
+            "expected_hits_empirical_2000ctrl": 0.378,
+            "p_ge1_empirical_2000ctrl": 0.3015,
+            "expected_hits_poisson_density": 0.3632693114999465,
+            "p_ge1_poisson_density": 0.30460087070393305,
+            "single_hit_bits_in_octave": 10.129773585178071,
+            "look_elsewhere_penalty_bits": 8.668884984266247,
+            "net_surprise_bits_poisson": 1.7150080291013858,
+            "net_surprise_bits_empirical": 1.7297700927620023
+          },
+          "with_schwinger_28p8ppm": {
+            "window_rel": 2.8809513245472748e-05,
+            "window_ppm": 28.809513245472747,
+            "real_hits_at_codata2022": 0,
+            "expected_hits_empirical_2000ctrl": 0.0355,
+            "p_ge1_empirical_2000ctrl": 0.0355,
+            "expected_hits_poisson_density": 0.03384430384517365,
+            "p_ge1_poisson_density": 0.03327799217977723,
+            "single_hit_bits_in_octave": 13.553828132141131,
+            "look_elsewhere_penalty_bits": 8.668884984266247,
+            "net_surprise_bits_poisson": 4.909287798352861,
+            "net_surprise_bits_empirical": 4.816037165157405
+          }
+        }
+      },
+      "tier3a_rpn_fixed_skel_withS": {
+        "tier_id": "Tier_3A_RPN_FixedSkel_WithSchw",
+        "description": "Skeleton K=2/pi, z=4 GRANTED; equal-complexity RPN S_3{1,2,3,4,pi,e} dressing B<1, E, s in {0,+1/2pi}",
+        "N_trials_raw": 2124,
+        "N_distinct_total": 1972,
+        "N_distinct_in_100_200": 841,
+        "density_per_unit_ln": 1213.3065293876182,
+        "windows": {
+          "no_schwinger_309ppm": {
+            "window_rel": 0.00030932549265296963,
+            "window_ppm": 309.3254926529696,
+            "real_hits_at_codata2022": 2,
+            "expected_hits_empirical_2000ctrl": 0.7785,
+            "p_ge1_empirical_2000ctrl": 0.41,
+            "expected_hits_poisson_density": 0.750637569954435,
+            "p_ge1_poisson_density": 0.5279345179934671,
+            "single_hit_bits_in_octave": 10.129773585178071,
+            "look_elsewhere_penalty_bits": 9.715961990255144,
+            "net_surprise_bits_poisson": 0.9215690979260713,
+            "net_surprise_bits_empirical": 1.286304185156641
+          },
+          "with_schwinger_28p8ppm": {
+            "window_rel": 2.8809513245472748e-05,
+            "window_ppm": 28.809513245472747,
+            "real_hits_at_codata2022": 1,
+            "expected_hits_empirical_2000ctrl": 0.065,
+            "p_ge1_empirical_2000ctrl": 0.0635,
+            "expected_hits_poisson_density": 0.0699338072083318,
+            "p_ge1_poisson_density": 0.06754446030149786,
+            "single_hit_bits_in_octave": 13.553828132141131,
+            "look_elsewhere_penalty_bits": 9.715961990255144,
+            "net_surprise_bits_poisson": 3.8880187388512453,
+            "net_surprise_bits_empirical": 3.977099597889921
+          }
+        }
+      },
+      "tier3b_rpn_equal_complexity_narrow": {
+        "tier_id": "Tier_3B_RPN_EqualComplexity_Narrow",
+        "description": "Exact slot-complexity match: K, B(<1), E in S_3{1,2,3,4,pi,e}, z in {1..4}, s in {0,+1/2pi}",
+        "N_trials_raw": 501264,
+        "N_distinct_total": 29573,
+        "N_distinct_in_100_200": 22855,
+        "density_per_unit_ln": 32972.795159517256,
+        "windows": {
+          "no_schwinger_309ppm": {
+            "window_rel": 0.00030932549265296963,
+            "window_ppm": 309.3254926529696,
+            "real_hits_at_codata2022": 30,
+            "expected_hits_empirical_2000ctrl": 20.601,
+            "p_ge1_empirical_2000ctrl": 1.0,
+            "expected_hits_poisson_density": 20.39931232022427,
+            "p_ge1_poisson_density": 0.999999998617417,
+            "single_hit_bits_in_octave": 10.129773585178071,
+            "look_elsewhere_penalty_bits": 14.480222198491397,
+            "net_surprise_bits_poisson": 1.9946457084156034e-09,
+            "net_surprise_bits_empirical": -0.0
+          },
+          "with_schwinger_28p8ppm": {
+            "window_rel": 2.8809513245472748e-05,
+            "window_ppm": 28.809513245472747,
+            "real_hits_at_codata2022": 3,
+            "expected_hits_empirical_2000ctrl": 1.888,
+            "p_ge1_empirical_2000ctrl": 0.8435,
+            "expected_hits_poisson_density": 1.9005198142050217,
+            "p_ge1_poisson_density": 0.8505091084665337,
+            "single_hit_bits_in_octave": 13.553828132141131,
+            "look_elsewhere_penalty_bits": 14.480222198491397,
+            "net_surprise_bits_poisson": 0.23360140847649963,
+            "net_surprise_bits_empirical": 0.24554002637452127
+          }
+        }
+      },
+      "tier3c_rpn_multilattice_two_sign": {
+        "tier_id": "Tier_3C_RPN_MultiLattice_TwoSign",
+        "description": "Multi-lattice equal-complexity RPN: K, B(!=1), E in S_3{1,2,3,4,pi,e}, z in {2..6}, s in {0,+-1/2pi}",
+        "N_trials_raw": 3028470,
+        "N_distinct_total": 120590,
+        "N_distinct_in_100_200": 93622,
+        "density_per_unit_ln": 135067.99511810654,
+        "windows": {
+          "no_schwinger_309ppm": {
+            "window_rel": 0.00030932549265296963,
+            "window_ppm": 309.3254926529696,
+            "real_hits_at_codata2022": 92,
+            "expected_hits_empirical_2000ctrl": 84.0075,
+            "p_ge1_empirical_2000ctrl": 1.0,
+            "expected_hits_poisson_density": 83.56265228807861,
+            "p_ge1_poisson_density": 1.0,
+            "single_hit_bits_in_octave": 10.129773585178071,
+            "look_elsewhere_penalty_bits": 16.51455996450171,
+            "net_surprise_bits_poisson": -0.0,
+            "net_surprise_bits_empirical": -0.0
+          },
+          "with_schwinger_28p8ppm": {
+            "window_rel": 2.8809513245472748e-05,
+            "window_ppm": 28.809513245472747,
+            "real_hits_at_codata2022": 8,
+            "expected_hits_empirical_2000ctrl": 7.731,
+            "p_ge1_empirical_2000ctrl": 0.9985,
+            "expected_hits_poisson_density": 7.785187750842379,
+            "p_ge1_poisson_density": 0.9995841507531839,
+            "single_hit_bits_in_octave": 13.553828132141131,
+            "look_elsewhere_penalty_bits": 16.51455996450171,
+            "net_surprise_bits_poisson": 0.0006000684237894154,
+            "net_surprise_bits_empirical": 0.0021656672181143925
+          }
+        }
+      }
+    },
+    "top_rivals_tier2_physics": [
+      {
+        "expr": "1/[R0(2/pi)^4 * (pi/4)^(exp(-2*eta)) | exp_+a/2pi]",
+        "z": 4,
+        "inv_alpha": 137.0320512365666,
+        "ppm": -28.809513245646407
+      },
+      {
+        "expr": "1/[R0(8/pi^2)^4 * (1/e)^(1) | none]",
+        "z": 4,
+        "inv_alpha": 137.05567415849197,
+        "ppm": 143.57527664352688
+      },
+      {
+        "expr": "1/[R0(2/pi)^4 * (pi/4)^(exp(-2*eta)) | exp_+a/pi]",
+        "z": 4,
+        "inv_alpha": 137.07048124657013,
+        "ppm": 251.62781880095042
+      },
+      {
+        "expr": "1/[R0(2/pi)^4 * (pi/4)^(exp(-2*eta)) | none]",
+        "z": 4,
+        "inv_alpha": 136.99361044904336,
+        "ppm": -309.3254926531969
+      },
+      {
+        "expr": "1/[R0(K_c_MC(4))^4 * (1/e)^(BKT:1/sqrt(1+sigma2)) | exp_+a/pi]",
+        "z": 4,
+        "inv_alpha": 137.0982894815282,
+        "ppm": 454.5543134818776
+      },
+      {
+        "expr": "1/[R0(K_c_MC(4))^4 * (1/e)^((1-exp(-sigma2))/sigma2) | none]",
+        "z": 4,
+        "inv_alpha": 137.10533821103172,
+        "ppm": 505.99137779958994
+      },
+      {
+        "expr": "1/[R0(2/pi)^4 * (pi/4)^(exp(-2*eta)) | exp_-a/2pi]",
+        "z": 4,
+        "inv_alpha": 136.9551588718998,
+        "ppm": -589.9202077242502
+      },
+      {
+        "expr": "1/[R0(K_c_MC(4))^4 * (1/e)^((1-exp(-sigma2))/sigma2) | mult_mul_1+a/2pi]",
+        "z": 4,
+        "inv_alpha": 136.94636780434342,
+        "ppm": -654.0717271000659
+      },
+      {
+        "expr": "1/[R0(K_c_MC(4))^4 * (1/e)^((1-exp(-sigma2))/sigma2) | exp_-a/2pi]",
+        "z": 4,
+        "inv_alpha": 136.94609074937523,
+        "ppm": -656.0934948826778
+      },
+      {
+        "expr": "1/[R0(K_c_MC(4))^4 * (1/e)^(BKT:1/sqrt(1+sigma2)) | mult_div_1+a/2pi]",
+        "z": 4,
+        "inv_alpha": 136.93950377285526,
+        "ppm": -704.1609848818667
+      },
+      {
+        "expr": "1/[R0(K_c_MC(4))^4 * (1/e)^(BKT:1/sqrt(1+sigma2)) | exp_+a/2pi]",
+        "z": 4,
+        "inv_alpha": 136.93941132143712,
+        "ppm": -704.8356354751112
+      },
+      {
+        "expr": "1/[R0(2/pi)^4 * (pi/4)^(exp(-2*eta)) | mult_div_1+a/2pi]",
+        "z": 4,
+        "inv_alpha": 137.15276539213525,
+        "ppm": 852.0842394444411
+      }
+    ],
+    "top_rivals_tier3b_equal_complexity_rpn": [
+      {
+        "formula": "1 / [R_0(1/e)^2 * (1/(sqrt(e)))^(3+alpha/(2pi))]",
+        "K_expr": "1/e",
+        "z": 2,
+        "B_expr": "1/(sqrt(e))",
+        "E_expr": "3",
+        "has_schwinger": true,
+        "inv_alpha": 137.03547642594225,
+        "ppm_vs_codata2022": -3.814698771839799,
+        "is_paper_formula": false
+      },
+      {
+        "formula": "1 / [R_0(1/(sqrt(2)))^4 * (1/(sqrt(e)))^(pi/3)]",
+        "K_expr": "1/(sqrt(2))",
+        "z": 4,
+        "B_expr": "1/(sqrt(e))",
+        "E_expr": "pi/3",
+        "has_schwinger": false,
+        "inv_alpha": 137.03327858687325,
+        "ppm_vs_codata2022": -19.853105337980615,
+        "is_paper_formula": false
+      },
+      {
+        "formula": "1 / [R_0(2/pi)^4 * (pi/4)^(1/(sqrt(e))+alpha/(2pi))]",
+        "K_expr": "2/pi",
+        "z": 4,
+        "B_expr": "pi/4",
+        "E_expr": "1/(sqrt(e))",
+        "has_schwinger": true,
+        "inv_alpha": 137.0320512365665,
+        "ppm_vs_codata2022": -28.80951324626862,
+        "is_paper_formula": true
+      }
+    ]
+  },
+  "executive_honest_verdict": {
+    "what_is_genuinely_rigid": "The bare star-graph skeleton 1/R_0(2/pi)^4 = 118.322982... (97.016% of ln(1/alpha_CODATA)) is mathematically exact (proved in Lean) and locally rigid against integer coordination changes (z=3 -> 35.88 bare / 34.88 dressed; z=4 -> 118.32 / 137.032; z=5 -> 390.24 / 517.44). At the bare level, only z = 4 among standard coordination numbers sits within +-15% of 137 (Tier 0 bare skeleton P(>=1 within +-15%) = 44.2% across 24 physical lattice skeletons).",
+    "what_is_conventional_or_unforced": [
+      "1. Variance-ratio factor-of-2 mismatch in base = pi/4: Exact harmonic lattice equipartition gives <Delta theta^2>_nn = 2 G_diff/K = 2/(zK). Comparing matched definitions (full/full OR half/half) yields base = 2pi/z = pi/2 > 1 -> 1/alpha = 89.90 (-34.4%). paper.tex Eq. (720) obtains pi/4 only by dividing the half-variance 1/(zK) by the full 2D RG difference variance 1/(pi K).",
+      "2. Unforced l = 1 (b = e) scale convention: Confirmed independently of CLR_SHARP_SCALE_FRONTIER.md via exact Kosterlitz ODEs, Wetterich FRG (Litim/exponential/power regulators), and DW convexity (h''(l) > 0, d^2K/dl^2 > 0 everywhere). No non-tautological RG or FRG condition selects b = e over b = 2 (140.40), b = pi (135.64), or b = 4 (133.55). Exact CODATA requires l* = 0.99578 (without Schwinger) or l* = 0.99961 (with Schwinger), with steep slope d(1/alpha)/dl = -10.04.",
+      "3. Nonlinear Kosterlitz RG vs PLM-freezing subtlety: living_vs_static_alpha.py misstates static RG as an outer integral int_0^1 exp(-sigma^2 l) dl = 0.7869 (actual Callan-Symanzik integrates eta(l') INSIDE the exponent). However, exact DOP853 integration of the nonlinear Kosterlitz separatrix from any bare K_0 > 2/pi (K_cross -> 138.84, 2D XY K_c=1.12 -> 140.15, K_bulk=16/pi^2 -> 140.90, Villain -> 144.30) STILL overshoots CODATA. Reaching 2 int_0^1 eta dl' = 1/2 requires strict UV-to-IR pinning K(l) === 2/pi, y === 0 (unproven hypothesis [H-STIFF]) PLUS the unforced choice l=1.",
+      "4. Non-physical Schwinger +alpha/(2pi) placement inside exponent: Putting +alpha/(2pi) additively into the exponent supplies +280.52 ppm (cutting the residual 10.74x from -309.33 ppm to -28.81 ppm), solely because exponentiation damps standard QED Schwinger (1161.4 ppm) by ln(4/pi) = 0.24156. Every physically standard placement of g/2 = 1 +- alpha/(2pi) fails: multiplicative outside gives 136.835 (-1469 ppm, wrong sign) or 137.153 (+852 ppm, 4.14x overshoot); multiplying DW n gives 137.017 (-139 ppm); stiffening K in sigma^2 gives 137.005 (-224 ppm); absorbing it into eta_eff requires delta_eta = -2 sqrt(e) (alpha/2pi) = -3.297 (alpha/2pi) (wrong sign & unmotivated 2 sqrt(e))."
+    ],
+    "calibrated_look_elsewhere_summary": "Look-elsewhere probability P(>=1 hit in [100,200]) depends strictly on what is granted beforehand: (a) Granting K=2/pi, z=4, AND base=pi/4 (Tier 1B, most charitable): P = 1.15% at +-309 ppm (15 exps, noS); (b) Granting skeleton K=2/pi, z=4 only, varying physical bases/exps/Schwinger (Tier 1A): P = 3.75% at +-28.8 ppm; (c) Full multi-lattice physics grammar (Tier 2): P = 32.4% at +-309 ppm (noS) and P = 21.1% at +-28.8 ppm (+Schw); (d) Equal-Kolmogorov-complexity RPN S_3 dressing on granted skeleton (Tier 3A): P = 6.3% at +-28.8 ppm; (e) Full equal-complexity RPN S_3 matching paper.tex's exact slot complexity (Tier 3B, z<=4, B<1): P = 84.4% (E = 1.89 hits; rivals of equal/lower complexity beat -28.8 ppm, e.g., R_0(1/e)^2 (1/sqrt(e))^{3+a/2pi} = 137.0355 at -3.8 ppm); (f) Multi-lattice two-sign RPN S_3 (Tier 3C): P = 99.9% (E = 7.73 hits).",
+    "bottom_line_verdict": "UNFLINCHINGLY HONEST VERDICT: The bare z=4 BKT star skeleton 1/R_0(2/pi)^4 = 118.323 is mathematically exact and locally z-rigid (13.66% from 137.036). Moving from 118.323 to 137.032 (-28.81 ppm) relies on three independent unforced structural choices: (1) a mixed half/full variance ratio giving base=pi/4 (instead of matched pi/2 -> 89.90, -34.4%), (2) the unforced base-e RG unit convention l=1 (confirmed no-go across nonlinear Kosterlitz RG, Wetterich FRG, and CLR_SHARP_SCALE_FRONTIER.md; exact Kosterlitz separatrix running from K_bulk=16/pi^2 or K_c=1.12 overshoots to 140.15-140.90), and (3) an ad-hoc additive Schwinger term inside the exponent (damped by ln(4/pi)=0.2416 to +280.5 ppm, equivalent to wrong-sign delta_eta = -3.297 alpha/2pi). Across a multi-lattice physics grammar (Tier 2), calibrated P(>=1 hit) = 32.4% at +-309 ppm (noS) and 21.1% at +-28.8 ppm (+Schw); across an equal-Kolmogorov-complexity RPN grammar matching paper.tex's exact slot complexity (Tier 3B/3C), P(>=1 hit) = 84.4%-99.9% (with simpler rivals beating -28.8 ppm). Only if the skeleton, base, and convention choices are granted beforehand does any narrow statistical surprise remain. Genuine physical validation therefore requires either a non-tautological derivation of [H-STIFF] + l=1 + base=pi/4, or a pre-registered out-of-sample prediction of a second independent dimensionless constant from the same diamond-BKT geometry."
+  },
+  "figure_primary": "results/kz_pilot_2026-12-01/fig43_alpha_exponent_rg_rigidity_audit.png",
+  "figure_copy": "figures/fig43_alpha_exponent_rg_rigidity_audit.png",
+  "figure_md5": "39e9972abc3004f373be6d6c03b3bc61",
+  "figure_copy_md5": "39e9972abc3004f373be6d6c03b3bc61"
+}

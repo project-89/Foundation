@@ -1,0 +1,889 @@
+{
+  "experiment_id": "EXP-LP-037",
+  "title": "Fable 5.2 Attack #3: Dimension-4 Velocity Matching, Exact 1-Loop Collins et al. delta_c Splitting & 3-Valley X-Point / CKM Audit",
+  "philosophy": "No AI, No Neural Networks, All Physics/Math/Geometry.",
+  "elapsed_seconds": 39.05275120900478,
+  "artifacts": {
+    "json_relpath": "results/kz_pilot_2026-12-01/exp_lp037_dim4_velocity_matching_and_valleys.json",
+    "figure_results_relpath": "results/kz_pilot_2026-12-01/fig45_dim4_velocity_matching_and_valleys.png",
+    "figure_figures_relpath": "figures/fig45_dim4_velocity_matching_and_valleys.png",
+    "figure_md5": "618fc0df6277dd0f77d0c284b4cd9b70",
+    "byte_identical_copy_verified": true
+  },
+  "part_a_tree_level_limiting_speeds": {
+    "geometry_at_isotropic_point": {
+      "a_0": 1.0,
+      "d_nn": 1.7320508075688772,
+      "a_cub": 4.0,
+      "a_t": 4.0,
+      "a_t_over_d_nn": 2.3094010767585034,
+      "V_cell_primitive": 16.0,
+      "a_eff_Vcell_1_3": 2.5198420997897464,
+      "chair_hex_bloch_vs_L4_realspace_max_err": 5.329070518200751e-15
+    },
+    "sectors_table": [
+      {
+        "sector": "chair_hexagon_U1_photon",
+        "by_axis": {
+          "[100]": 1.0000000050000002,
+          "[110]": 1.0000000045833335,
+          "[111]": 1.0000000044444444
+        },
+        "so3_50dir_min": 1.0000000044477688,
+        "so3_50dir_max": 1.000000004989575,
+        "so3_50dir_mean": 1.0000000046589639,
+        "so3_anisotropy_spread": 5.418061554962605e-10,
+        "exact_analytic": 1.0,
+        "exact_match_err": 4.989574975411415e-09,
+        "ratio_v_over_c_hex": 1.0000000046589639,
+        "coupling_tuning_for_c_eq_1": "beta_hex / beta_time = 1.000 (exact at a_t = a_cub = 4 a_0)",
+        "notes": "Exact 4x4 Bloch curl C(k)^dag C(k) verified vs L=4 diamond_lattice.py; 2 gauge zeros + 2 isotropic transverse photons."
+      },
+      {
+        "sector": "diamond_NN_scalar_phase",
+        "by_axis": {
+          "[100]": 0.35355338981354634,
+          "[110]": 0.35355338981354634,
+          "[111]": 0.3535533898135463
+        },
+        "so3_50dir_min": 0.3535533898135463,
+        "so3_50dir_max": 0.3535533937387774,
+        "so3_50dir_mean": 0.35355338989205093,
+        "so3_anisotropy_spread": 3.925231140122776e-09,
+        "exact_analytic": 0.3535533905932738,
+        "exact_match_err": 3.145503635337832e-09,
+        "ratio_v_over_c_hex": 0.35355338989205093,
+        "coupling_tuning_for_c_eq_1": "K_sp / K_t = 8.000 (must tune spatial stiffness 8x temporal!)",
+        "notes": "Nearest-neighbor diamond Laplacian lambda_NN = 4 - |f(k)| = 2 a_0^2 k^2 + O(k^4)."
+      },
+      {
+        "sector": "symanzik_2shell_FCC_scalar_unit_bond",
+        "by_axis": {
+          "[100]": 1.0000000047844135,
+          "[110]": 1.0000000053626545,
+          "[111]": 1.000000006576961
+        },
+        "so3_50dir_min": 1.0000000051891822,
+        "so3_50dir_max": 1.0000000080803881,
+        "so3_50dir_mean": 1.0000000066463501,
+        "so3_anisotropy_spread": 2.891205941324415e-09,
+        "exact_analytic": 1.0,
+        "exact_match_err": 8.080388136377792e-09,
+        "ratio_v_over_c_hex": 1.0000000066463501,
+        "coupling_tuning_for_c_eq_1": "K_FCC / K_t = 1.000 (accidental coincidence for unnormalized 12-bond FCC sum)",
+        "notes": "Unnormalized 2-shell Symanzik FCC Laplacian = 16 a_0^2 k^2 + O(k^6); matches a_cub^2 = 16 a_0^2 ONLY for K_1=4/3, K_2=-1/12."
+      },
+      {
+        "sector": "symanzik_2shell_FCC_scalar_M37_norm",
+        "by_axis": {
+          "[100]": 0.24999999963360334,
+          "[110]": 0.24999999977816362,
+          "[111]": 0.2500000000817402
+        },
+        "so3_50dir_min": 0.2499999997347955,
+        "so3_50dir_max": 0.25000000045759696,
+        "so3_50dir_mean": 0.25000000009908746,
+        "so3_anisotropy_spread": 7.228014575755282e-10,
+        "exact_analytic": 0.25,
+        "exact_match_err": 4.575969603237695e-10,
+        "ratio_v_over_c_hex": 0.25000000009908746,
+        "coupling_tuning_for_c_eq_1": "K_sp / K_t = 16.000 (Module 37 1/16-normalized dispersion)",
+        "notes": "Module 37 normalized 2-shell Symanzik dispersion lambda = a_0^2 k^2 + O(k^6)."
+      },
+      {
+        "sector": "zero_kleinman_50_50_tensor_graviton",
+        "by_axis": {
+          "[100]": 0.4999999993139655,
+          "[110]": 0.4999999993139655,
+          "[111]": 0.4999999994874378
+        },
+        "so3_50dir_min": 0.49999999931396544,
+        "so3_50dir_max": 0.5000000024364678,
+        "so3_50dir_mean": 0.4999999996227464,
+        "so3_anisotropy_spread": 3.1225023677805552e-09,
+        "exact_analytic": 0.5,
+        "exact_match_err": 2.4364678052890554e-09,
+        "ratio_v_over_c_hex": 0.4999999996227464,
+        "coupling_tuning_for_c_eq_1": "K_0 / K_t = 4.000 (equivalently I_0 = 1/4 or K_tot/K_t = 16; EXP-LP-025 50/50 J_0/K_0=1/8)",
+        "notes": "Exact Zero-Kleinman 4 NN + 6 NNN 50/50 split (K_0=1, J_0=1/8, K_t=1): lambda = (2 K_0 + 16 J_0) k^2 = 4 a_0^2 k^2."
+      },
+      {
+        "sector": "zero_kleinman_NN_NNN_all_unit",
+        "by_axis": {
+          "[100]": 1.060660176511707,
+          "[110]": 1.060660176511707,
+          "[111]": 1.0606601771659119
+        },
+        "so3_50dir_min": 1.0606601765117067,
+        "so3_50dir_max": 1.0606601791285277,
+        "so3_50dir_mean": 1.0606601774930147,
+        "so3_anisotropy_spread": 2.6168209821264554e-09,
+        "exact_analytic": 1.0606601717798214,
+        "exact_match_err": 7.348706310139619e-09,
+        "ratio_v_over_c_hex": 1.0606601774930147,
+        "coupling_tuning_for_c_eq_1": "K_sp / K_t = 8/9 = 0.8889 (89% NNN / 11% NN stiffness split)",
+        "notes": "Equal unit bond weights K_0 = J_0 = K_t = 1: lambda = 18 a_0^2 k^2."
+      },
+      {
+        "sector": "fcc_wilson_dirac_Gamma_unit_hop",
+        "by_axis": {
+          "[100]": 1.4142136283697373,
+          "[110]": 1.4142136260127143,
+          "[111]": 1.4142136252270396
+        },
+        "so3_50dir_min": 1.4142136252458448,
+        "so3_50dir_max": 1.4142136283107667,
+        "so3_50dir_mean": 1.4142136264405463,
+        "so3_anisotropy_spread": 3.0649218718536986e-09,
+        "exact_analytic": 1.4142135623730951,
+        "exact_match_err": 6.59376715450577e-08,
+        "ratio_v_over_c_hex": 1.4142136264405463,
+        "coupling_tuning_for_c_eq_1": "t_s / t_t = 1 / sqrt(2) = 0.7071 (must tune spatial/temporal fermion hopping!)",
+        "notes": "O_h-symmetric 12-bond FCC Dirac kinetic sum_m u_hat_m sin(k.u_m) with unit per-bond t_s = t_t = 1."
+      },
+      {
+        "sector": "fcc_wilson_dirac_kaplan_DW_Gamma_LP033",
+        "by_axis": {
+          "[100]": 0.24999999875,
+          "[110]": 0.2499999983333333,
+          "[111]": 0.2499999981944444
+        },
+        "so3_50dir_min": 0.24999999819776872,
+        "so3_50dir_max": 0.24999999873957543,
+        "so3_50dir_mean": 0.24999999840896403,
+        "so3_anisotropy_spread": 5.418067106077729e-10,
+        "exact_analytic": 0.25,
+        "exact_match_err": 1.8022312808785301e-09,
+        "ratio_v_over_c_hex": 0.24999999840896403,
+        "coupling_tuning_for_c_eq_1": "t_s / t_t = 4.000 (EXP-LP-033 / Module 41 1/32-normalized FCC kinetic term)",
+        "notes": "O_h-symmetric 12-bond FCC WD / 4+1D Kaplan DW chiral zero mode at Gamma with s(k) = a_0 k + O(k^3)."
+      },
+      {
+        "sector": "prim_axis_kaplan_DW_Gamma_LP027B",
+        "by_axis": {
+          "[100]": 0.707106785900593,
+          "[110]": 0.8660254124446932,
+          "[111]": 1.0000000177777788
+        },
+        "so3_50dir_min": 0.5019288924630483,
+        "so3_50dir_max": 0.9762760805018096,
+        "so3_50dir_mean": 0.6754891756563951,
+        "so3_anisotropy_spread": 0.4743471880387613,
+        "exact_analytic": null,
+        "exact_match_err": null,
+        "ratio_v_over_c_hex": 0.6754891756563951,
+        "coupling_tuning_for_c_eq_1": "BROKEN O_h (rhombohedral 2:1 shear along [111]: v_[111]=1.000, v_[1-10]=0.500!)",
+        "notes": "Naive primitive-axis hopping sum_j alpha_j sin(k.a_j) breaks cubic O_h -> D_3d because a_i.a_j = 4 != 0."
+      }
+    ],
+    "x_valley_tree_summary": {
+      "raw_bipartite_diamond_X_x": {
+        "v_parallel_x": 1.000000024999279,
+        "v_perp_yz": 6.12370939546969e-13,
+        "ratio_par_over_c_hex": 1.000000024999279,
+        "ratio_perp_over_c_hex": 6.12370939546969e-13,
+        "note": "Exact semi-Dirac at X_x: linear along valley axis q_x (v_par = 1.000), quadratic saddle transverse (v_perp = 0.000)."
+      },
+      "fcc_12bond_WD_X_x": {
+        "v_parallel_LP033": 0.25,
+        "v_perp_LP033": 0.0,
+        "v_parallel_unit": 1.4142135623730951,
+        "v_perp_unit": 0.0,
+        "note": "Standard 12-bond O_h FCC WD is ALSO degenerate semi-Dirac at X_x (s_x = -q_x, s_{y,z} = O(q^3))."
+      },
+      "symanzik_2shell_FCC_WD_Kaplan_X_x": {
+        "v_parallel_LP033": 0.4166666622219212,
+        "v_perp_LP033": 0.08333333111108815,
+        "v_parallel_unit": 2.3570225788118813,
+        "v_perp_unit": 0.4714045082201146,
+        "v_parallel_over_v_Gamma": 1.6666666666666667,
+        "v_perp_over_v_Gamma": 0.3333333333333333,
+        "uniaxial_ratio_par_over_perp": 5.0,
+        "note": "Even with Symanzik 2-shell improvement, X_x has a 5:1 uniaxial light cone (v_par = 5/3 v_Gamma, v_perp = 1/3 v_Gamma)."
+      }
+    },
+    "symmetry_verdict": "NO symmetry of the 3D Diamond x 1D Time lattice (symmetry group O_h x Z_2, lacking 4D boost or hypercubic space-time exchange generators) enforces equal limiting speeds v_D = c_hex = c_T = c_theta at a_t = a_cub = (4/sqrt(3)) d_nn. With unit/natural couplings, c_hex = 1.0000, c_theta^NN = 0.3536 (needs K_sp/K_t = 8), c_T^(50/50) = 0.5000 (needs K_0/K_t = 4), v_D^FCC(Gamma, unit) = 1.4142 (needs t_s/t_t = 1/sqrt(2)), and v_D^LP033(Gamma) = 0.2500 (needs t_s/t_t = 4). Matching the four light cones even at tree level requires independent ad-hoc tuning of each sector's spatial-to-temporal coupling ratio."
+  },
+  "part_b_1loop_collins_liv_audit": {
+    "ward_identity_certification": {
+      "fcc_wilson_dirac": {
+        "max_ward_A_err": 4.0420266811487557e-16,
+        "max_ward_B_err": 2.4256992613794515e-16,
+        "max_EG_err": 2.1082811647182925e-16,
+        "max_CG_err": 6.496817337913049e-16
+      },
+      "symanzik_fcc_wilson": {
+        "max_ward_A_err": 7.142701530469524e-16,
+        "max_ward_B_err": 3.3029175981814776e-16,
+        "max_EG_err": 1.6578782776967994e-16,
+        "max_CG_err": 6.509376484518149e-16
+      }
+    },
+    "hypercubic_4D_H4_control": {
+      "max_abs_kappa_LIV": 5.478731025015592e-16,
+      "details": {
+        "feynman_xi1": {
+          "Nk16": {
+            "d0": -0.04550967597287962,
+            "d1": -0.04550967597287962,
+            "kappa_LIV": 0.0
+          },
+          "Nk24": {
+            "d0": -0.0453127411863338,
+            "d1": -0.0453127411863338,
+            "kappa_LIV": 0.0
+          }
+        },
+        "landau_xi0": {
+          "Nk16": {
+            "d0": -0.10757764567387279,
+            "d1": -0.1075776456738728,
+            "kappa_LIV": -5.478731025015592e-16
+          },
+          "Nk24": {
+            "d0": -0.10759378598716052,
+            "d1": -0.1075937859871605,
+            "kappa_LIV": 5.478731025015592e-16
+          }
+        }
+      },
+      "capitani_2003_Z2_const_at_m0p02_Nk24": -12.979585455669543,
+      "capitani_2003_exact_m0_reference": -12.852404,
+      "verdict": "4D hypercubic H_4 symmetry enforces kappa_LIV === 0.0000 to < 1e-15 identically."
+    },
+    "diamond_Oh_isotropy_and_xi_invariance": {
+      "Oh_spatial_isotropy_max_err_Nk8": 3.7844727351910024e-14,
+      "xi_invariance_spread_Nk8_xi_0p05_to_5p0": 3.924796487808635e-09,
+      "xi_scan": [
+        {
+          "xi": 0.05,
+          "d0": -0.1909941365884759,
+          "d1": -0.08672517176441193,
+          "kappa_LIV": 4.116373736498453
+        },
+        {
+          "xi": 0.5,
+          "d0": -0.17315858194329692,
+          "d1": -0.06888961711031148,
+          "kappa_LIV": 4.116373736850658
+        },
+        {
+          "xi": 1.0,
+          "d0": -0.15334129900429652,
+          "d1": -0.04907233416127493,
+          "kappa_LIV": 4.11637373724687
+        },
+        {
+          "xi": 2.0,
+          "d0": -0.11370673312638763,
+          "d1": -0.009437768263135617,
+          "kappa_LIV": 4.116373738045535
+        },
+        {
+          "xi": 5.0,
+          "d0": 0.0051969645076807985,
+          "d1": 0.10946592943116101,
+          "kappa_LIV": 4.116373740423249
+        }
+      ]
+    },
+    "diamond_models_Nk16_24_32_at_at_eq_acub": {
+      "fcc_wilson_dirac": {
+        "label": "Standard FCC Wilson-Dirac (r_t=1, r_W=1)",
+        "symanzik": false,
+        "r_t": 1.0,
+        "r_W": 1.0,
+        "by_Nk_detail": {
+          "12": {
+            "d0": -0.1484737596760721,
+            "d1": -0.044053070626587754,
+            "kappa_LIV": 4.122363568830296
+          },
+          "16": {
+            "d0": -0.14486211592142526,
+            "d1": -0.040453308905167934,
+            "kappa_LIV": 4.1218944849605705
+          },
+          "24": {
+            "d0": -0.13974646796025106,
+            "d1": -0.03535004413112859,
+            "kappa_LIV": 4.121405616327588
+          },
+          "32": {
+            "d0": -0.1361095776059277,
+            "d1": -0.03171784885789037,
+            "kappa_LIV": 4.121220261955823
+          }
+        },
+        "richardson_Nk16_24_32": {
+          "by_Nk": {
+            "16": 4.1218944849605705,
+            "24": 4.121405616327588,
+            "32": 4.121220261955823
+          },
+          "extrap_12_O_Nk2": 4.121014521421202,
+          "extrap_23_O_Nk2": 4.120981949192125,
+          "extrap_3pt_O_Nk4": 4.120971091782434,
+          "step_23": 0.0001853543717649231,
+          "richardson_spread": 1.0857409691311659e-05
+        },
+        "kappa_LIV_extrap": 4.120971091782434,
+        "ir_log_slope_d0_24_32": 0.006321023627450647,
+        "ir_log_slope_d1_24_32": 0.006312863436853582,
+        "exact_continuum_qed_slope_1_over_16pi2": 0.006332573977646111,
+        "ir_log_slope_d0_rel_err": 0.00182395819397235,
+        "ir_log_slope_d1_rel_err": 0.0031125638424607054,
+        "delta_c_at_alpha_0": 0.009572271863378513,
+        "abs_delta_c_at_alpha_0": 0.009572271863378513,
+        "delta_c_at_alpha_MPl": 0.012551390672585953,
+        "abs_delta_c_at_alpha_MPl": 0.012551390672585953,
+        "delta_c_qcd_quark_alpha_s_MZ": 0.20638134536620142,
+        "violation_factor_crab_alpha0": 19144543726757.023,
+        "violation_factor_auger_alpha0": 9.572271863378513e+19,
+        "violation_factor_hughes_drever_alpha0": 9.572271863378512e+24,
+        "violation_factor_crab_alphaMPl": 25102781345171.902,
+        "violation_factor_auger_alphaMPl": 1.2551390672585952e+20,
+        "violation_factor_hughes_drever_alphaMPl": 1.2551390672585953e+25
+      },
+      "fcc_wilson_dirac_ok2_matched": {
+        "label": "O(k^2)-Wilson-Matched FCC WD (r_t=1, r_W=4)",
+        "symanzik": false,
+        "r_t": 1.0,
+        "r_W": 4.0,
+        "by_Nk_detail": {
+          "12": {
+            "d0": -0.16687536616665524,
+            "d1": -0.07717345039298967,
+            "kappa_LIV": 3.5412896908236666
+          },
+          "16": {
+            "d0": -0.16344364636254613,
+            "d1": -0.07377730681944437,
+            "kappa_LIV": 3.5398851975366794
+          },
+          "24": {
+            "d0": -0.15844852833856488,
+            "d1": -0.06881733717706238,
+            "kappa_LIV": 3.5384975950497863
+          },
+          "32": {
+            "d0": -0.15485185761443365,
+            "d1": -0.06523489623169622,
+            "kappa_LIV": 3.5379358259012816
+          }
+        },
+        "richardson_Nk16_24_32": {
+          "by_Nk": {
+            "16": 3.5398851975366794,
+            "24": 3.5384975950497863,
+            "32": 3.5379358259012816
+          },
+          "extrap_12_O_Nk2": 3.537387513060272,
+          "extrap_23_O_Nk2": 3.537213551281776,
+          "extrap_3pt_O_Nk4": 3.537155564022278,
+          "step_23": 0.0005617691485046983,
+          "richardson_spread": 5.7987259498126775e-05
+        },
+        "kappa_LIV_extrap": 3.537155564022278,
+        "ir_log_slope_d0_24_32": 0.006251120713707438,
+        "ir_log_slope_d1_24_32": 0.006226388934900746,
+        "exact_continuum_qed_slope_1_over_16pi2": 0.006332573977646111,
+        "ir_log_slope_d0_rel_err": 0.012862583876035453,
+        "ir_log_slope_d1_rel_err": 0.016768069843352315,
+        "delta_c_at_alpha_0": 0.008216173791997754,
+        "abs_delta_c_at_alpha_0": 0.008216173791997754,
+        "delta_c_at_alpha_MPl": 0.010773242608346504,
+        "abs_delta_c_at_alpha_MPl": 0.010773242608346504,
+        "delta_c_qcd_quark_alpha_s_MZ": 0.17714342270639813,
+        "violation_factor_crab_alpha0": 16432347583995.508,
+        "violation_factor_auger_alpha0": 8.216173791997754e+19,
+        "violation_factor_hughes_drever_alpha0": 8.216173791997754e+24,
+        "violation_factor_crab_alphaMPl": 21546485216693.008,
+        "violation_factor_auger_alphaMPl": 1.0773242608346504e+20,
+        "violation_factor_hughes_drever_alphaMPl": 1.0773242608346503e+25
+      },
+      "symanzik_fcc_wilson": {
+        "label": "2-Shell Symanzik FCC WD (O(k^3)=0, O(k^4) Wil)",
+        "symanzik": true,
+        "r_t": 1.0,
+        "r_W": 1.0,
+        "by_Nk_detail": {
+          "12": {
+            "d0": -0.05555416911876304,
+            "d1": -0.0019453790043220572,
+            "kappa_LIV": 2.1163902034022497
+          },
+          "16": {
+            "d0": -0.051890578396588116,
+            "d1": 0.0017173315756893182,
+            "kappa_LIV": 2.1163554567823657
+          },
+          "24": {
+            "d0": -0.04674422065624387,
+            "d1": 0.006865797491312938,
+            "kappa_LIV": 2.116438684206428
+          },
+          "32": {
+            "d0": -0.043097402023459117,
+            "d1": 0.010513841046527698,
+            "kappa_LIV": 2.1164870422056525
+          }
+        },
+        "richardson_Nk16_24_32": {
+          "by_Nk": {
+            "16": 2.1163554567823657,
+            "24": 2.116438684206428,
+            "32": 2.1164870422056525
+          },
+          "extrap_12_O_Nk2": 2.116505266145678,
+          "extrap_23_O_Nk2": 2.116549216776084,
+          "extrap_3pt_O_Nk4": 2.116563866986219,
+          "step_23": 4.835799922453532e-05,
+          "richardson_spread": 1.4650210134803388e-05
+        },
+        "kappa_LIV_extrap": 2.116563866986219,
+        "ir_log_slope_d0_24_32": 0.0063382792707668695,
+        "ir_log_slope_d1_24_32": 0.006340408222389696,
+        "exact_continuum_qed_slope_1_over_16pi2": 0.006332573977646111,
+        "ir_log_slope_d0_rel_err": 0.0009009437775062891,
+        "ir_log_slope_d1_rel_err": 0.0012371343424079219,
+        "delta_c_at_alpha_0": 0.004916395747448122,
+        "abs_delta_c_at_alpha_0": 0.004916395747448122,
+        "delta_c_at_alpha_MPl": 0.006446495106698949,
+        "abs_delta_c_at_alpha_MPl": 0.006446495106698949,
+        "delta_c_qcd_quark_alpha_s_MZ": 0.1059991173665742,
+        "violation_factor_crab_alpha0": 9832791494896.244,
+        "violation_factor_auger_alpha0": 4.916395747448122e+19,
+        "violation_factor_hughes_drever_alpha0": 4.916395747448122e+24,
+        "violation_factor_crab_alphaMPl": 12892990213397.896,
+        "violation_factor_auger_alphaMPl": 6.446495106698949e+19,
+        "violation_factor_hughes_drever_alphaMPl": 6.446495106698949e+24
+      }
+    },
+    "mass_independence_check_Nk16": [
+      {
+        "m": 0.08,
+        "wd_kappa_LIV": 4.4445026338891385,
+        "sym_kappa_LIV": 2.230463259713772
+      },
+      {
+        "m": 0.04,
+        "wd_kappa_LIV": 4.332592605067862,
+        "sym_kappa_LIV": 2.1790128471817605
+      },
+      {
+        "m": 0.02,
+        "wd_kappa_LIV": 4.240591103868665,
+        "sym_kappa_LIV": 2.148975917902057
+      },
+      {
+        "m": 0.01,
+        "wd_kappa_LIV": 4.184233534928059,
+        "sym_kappa_LIV": 2.1329532127183986
+      },
+      {
+        "m": 0.0,
+        "wd_kappa_LIV": 4.1218944849605705,
+        "sym_kappa_LIV": 2.1163554567823657
+      }
+    ],
+    "temporal_spacing_a_t_scan_Nk12": {
+      "scan": [
+        {
+          "a_t_over_a0": 1.0,
+          "kappa_wd_rW1": -3.202553192548238,
+          "kappa_wd_rW4": -4.174022119329982,
+          "kappa_sym_rW1": -2.068247404352776
+        },
+        {
+          "a_t_over_a0": 1.4,
+          "kappa_wd_rW1": -2.221663066544564,
+          "kappa_wd_rW4": -3.182702094467716,
+          "kappa_sym_rW1": -1.5845026316464481
+        },
+        {
+          "a_t_over_a0": 1.7320508075688772,
+          "kappa_wd_rW1": -1.3935476012323427,
+          "kappa_wd_rW4": -2.3075955279954408,
+          "kappa_sym_rW1": -1.122076219571895
+        },
+        {
+          "a_t_over_a0": 2.0,
+          "kappa_wd_rW1": -0.7285455553985765,
+          "kappa_wd_rW4": -1.5985940594381596,
+          "kappa_sym_rW1": -0.7417077876693698
+        },
+        {
+          "a_t_over_a0": 2.3,
+          "kappa_wd_rW1": 0.007769800687162573,
+          "kappa_wd_rW4": -0.8120703155272461,
+          "kappa_sym_rW1": -0.3182306198816632
+        },
+        {
+          "a_t_over_a0": 2.5198420997897464,
+          "kappa_wd_rW1": 0.5423799718882757,
+          "kappa_wd_rW4": -0.24136697862069498,
+          "kappa_sym_rW1": -0.00972735149580064
+        },
+        {
+          "a_t_over_a0": 3.0,
+          "kappa_wd_rW1": 1.7024860090039602,
+          "kappa_wd_rW4": 0.99308591106137,
+          "kappa_sym_rW1": 0.6655732938881328
+        },
+        {
+          "a_t_over_a0": 3.5,
+          "kappa_wd_rW1": 2.9099466182093248,
+          "kappa_wd_rW4": 2.269411793429626,
+          "kappa_sym_rW1": 1.381730825086556
+        },
+        {
+          "a_t_over_a0": 4.0,
+          "kappa_wd_rW1": 4.122363568830296,
+          "kappa_wd_rW4": 3.5412896908236666,
+          "kappa_sym_rW1": 2.1163902034022497
+        },
+        {
+          "a_t_over_a0": 5.0,
+          "kappa_wd_rW1": 6.556485325239177,
+          "kappa_wd_rW4": 6.069207230333316,
+          "kappa_sym_rW1": 3.6309707338655035
+        },
+        {
+          "a_t_over_a0": 6.0,
+          "kappa_wd_rW1": 8.982095107752114,
+          "kappa_wd_rW4": 8.563408507403745,
+          "kappa_sym_rW1": 5.175616110668737
+        }
+      ],
+      "zero_crossing_at_star_wd_rW1": 2.29682235161869,
+      "zero_crossing_at_star_wd_rW4": 2.613313570382536,
+      "zero_crossing_at_star_sym_rW1": 2.526782198404424,
+      "a_eff_equal_volume": 2.5198420997897464,
+      "a_cub_isotropic_photon": 4.0,
+      "non_universality_note": "Because O_h x Z_2 has no space-time exchange symmetry, kappa_LIV(a_t) crosses zero at different, non-universal spacings for every action/species: a_t*(WD r_W=1) = 2.2968 a_0, a_t*(WD r_W=4) = 2.6133 a_0, a_t*(Symanzik) = 2.5268 a_0 \u2014 all far from the chair-hexagon isotropic point a_t = a_cub = 4.000 a_0! Even at a_t = a_eff = 2.520 a_0, Symanzik still leaves |delta_c| = 2.3e-5 (4.5e10x Crab Nebula bound) while WD leaves 1.3e-3."
+    },
+    "experimental_dim4_bounds": {
+      "crab_nebula_e_gamma": {
+        "name": "Crab Nebula Synchrotron/IC",
+        "observable": "|c_e - c_gamma| / c",
+        "upper_bound": 5e-16,
+        "citation": "Jacobson, Liberati, Mattingly (Nature 424, 1019 (2003)); Stecker (2003); Maccione et al. (2007)"
+      },
+      "uhecr_auger_p_gamma": {
+        "name": "UHECR Auger Proton/Photon",
+        "observable": "|c_p - c_gamma| / c",
+        "upper_bound": 1e-22,
+        "citation": "Pierre Auger Collaboration (JCAP 01, 023 (2022)); Coleman & Glashow (PRD 59, 116008 (1999))"
+      },
+      "hughes_drever_clocks": {
+        "name": "Atomic-Clock Hughes-Drever Isotropy",
+        "observable": "|delta c_i| / c (SME c_{mu nu})",
+        "upper_bound": 1e-27,
+        "citation": "Sanner et al. (Nature 567, 204 (2019)); Pruttivarasin et al. (Nature 517, 592 (2015)); Kostelecky & Russell (RMP 83, 11 (2011) / 2024 Tables)"
+      },
+      "muon_electron_flavor": {
+        "name": "Electron-Muon Flavor Splitting",
+        "observable": "|c_e - c_mu| / c",
+        "upper_bound": 2e-11,
+        "citation": "Coleman & Glashow (1999); Altschul (Astropart. Phys. 28, 380 (2007)); Kostelecky & Russell (2024 Tables)"
+      },
+      "kaon_d_s_flavor": {
+        "name": "Neutral Kaon K0-K0bar Oscillations",
+        "observable": "|c_d - c_s| / c",
+        "upper_bound": 1e-21,
+        "citation": "Coleman & Glashow (PRD 59, 116008 (1999)); KTeV / KLOE SME kaon bounds"
+      },
+      "gw170817_g_gamma": {
+        "name": "GW170817 + GRB 170817A",
+        "observable": "|c_T - c_gamma| / c",
+        "upper_bound": 3e-15,
+        "citation": "LIGO-Virgo & Fermi-GBM / INTEGRAL (ApJL 848, L13 (2017))"
+      }
+    }
+  },
+  "part_c_3valley_anisotropy_and_ckm_audit": {
+    "x_valley_velocity_tensors": {
+      "raw_bipartite_diamond": {
+        "X_x": {
+          "v_sq_diag": [
+            0.999999999979769,
+            6.3538936614256265e-28,
+            6.3538936614256265e-28
+          ],
+          "v_eigs": [
+            2.5206930914781408e-14,
+            2.5206930914781408e-14,
+            0.9999999999898844
+          ],
+          "max_offdiag": 0.0
+        },
+        "X_y": {
+          "v_sq_diag": [
+            6.3538936614256265e-28,
+            0.999999999979769,
+            6.3538936614256265e-28
+          ],
+          "v_eigs": [
+            2.5206930914781408e-14,
+            2.5206930914781408e-14,
+            0.9999999999898844
+          ],
+          "max_offdiag": 0.0
+        },
+        "X_z": {
+          "v_sq_diag": [
+            6.3538936614256265e-28,
+            6.3538936614256265e-28,
+            0.999999999979769
+          ],
+          "v_eigs": [
+            2.5206930914781408e-14,
+            2.5206930914781408e-14,
+            0.9999999999898844
+          ],
+          "max_offdiag": 0.0
+        }
+      },
+      "fcc_12bond_wilson_dirac": {
+        "X_x": {
+          "v_sq_diag": [
+            0.999999999879769,
+            1.0729795251389332e-23,
+            1.0729795251372501e-23
+          ],
+          "v_eigs": [
+            3.275135849630697e-12,
+            3.27613730855827e-12,
+            0.9999999999398844
+          ],
+          "max_offdiag": 4.846761401677896e-17
+        },
+        "X_y": {
+          "v_sq_diag": [
+            1.072993397904047e-23,
+            0.999999999879769,
+            1.0729694768770423e-23
+          ],
+          "v_eigs": [
+            0.0,
+            3.27565781034508e-12,
+            0.9999999999398844
+          ],
+          "max_offdiag": 1.0934725401735328e-27
+        },
+        "X_z": {
+          "v_sq_diag": [
+            1.0729883737773089e-23,
+            1.072974501005463e-23,
+            0.999999999879769
+          ],
+          "v_eigs": [
+            3.2756289487752776e-12,
+            3.275650124444473e-12,
+            0.9999999999398844
+          ],
+          "max_offdiag": 0.0
+        }
+      },
+      "symanzik_2shell_fcc_wilson_dirac": {
+        "X_x": {
+          "v_sq_diag": [
+            2.7777777772215804,
+            0.1111111110554914,
+            0.11111111105549139
+          ],
+          "v_eigs": [
+            0.3333333332499038,
+            0.3333333332499038,
+            1.6666666664998075
+          ],
+          "max_offdiag": 8.07793566946316e-18
+        },
+        "X_y": {
+          "v_sq_diag": [
+            0.11111111105549142,
+            2.7777777772215804,
+            0.11111111105549139
+          ],
+          "v_eigs": [
+            0.3333333332499038,
+            0.3333333332499038,
+            1.6666666664998075
+          ],
+          "max_offdiag": 0.0
+        },
+        "X_z": {
+          "v_sq_diag": [
+            0.11111111105549142,
+            0.11111111105549139,
+            2.7777777772215804
+          ],
+          "v_eigs": [
+            0.3333333332499038,
+            0.3333333332499038,
+            1.6666666664998075
+          ],
+          "max_offdiag": 0.0
+        }
+      },
+      "d4h_little_group_theorem": "The little group of X_x = (2*pi/a_cub, 0, 0) in the cubic octahedral group O_h is tetragonal D_4h (NOT cubic O_h). Under D_4h, any rank-2 symmetric velocity tensor has two independent eigenvalues diag(v_par^2, v_perp^2, v_perp^2). Consequently, identifying 3 generations with (X_x, X_y, X_z) equips them with 3 mutually orthogonal uniaxial light cones: 100% maximal semi-Dirac anisotropy for raw diamond & 12-bond FCC WD (v_par=1, v_perp=0), and 400% uniaxial anisotropy (5:1 ratio, v_par=5/3, v_perp=1/3) for Symanzik 2-shell FCC WD / 4+1D Kaplan DW. Note: at X_x for raw diamond f(X_x+q) = -4 q_x - 4i q_y q_z + ..., the linear axis is PARALLEL to X_x (v_par = 1) while BOTH transverse axes are quadratic (v_perp = 0)."
+    },
+    "kaplan_4plus1D_X_valley_rW_sweep": [
+      {
+        "r_W": 0.25,
+        "sym_fcc_kaplan_v_par": 1.6667550889793672,
+        "sym_fcc_kaplan_v_perp": 0.33355435824342106,
+        "sym_fcc_kaplan_dv_over_vperp": 3.996951914395326,
+        "sym_fcc_kaplan_v_par_at_q0p06": 1.662152316041201,
+        "sym_fcc_kaplan_v_perp_at_q0p06": 0.3392194183125411,
+        "sym_fcc_kaplan_dv_over_vperp_at_q0p06": 3.899932687549658,
+        "prim_kaplan_v_min": 1.9999954187103675,
+        "prim_kaplan_v_max": 4.000009148873873,
+        "prim_kaplan_dv_over_vmin": 1.0000091557475415
+      },
+      {
+        "r_W": 0.5,
+        "sym_fcc_kaplan_v_par": 1.6668435250487654,
+        "sym_fcc_kaplan_v_perp": 0.3337752454685371,
+        "sym_fcc_kaplan_dv_over_vperp": 3.993909966896836,
+        "sym_fcc_kaplan_v_par_at_q0p06": 1.662245317901538,
+        "sym_fcc_kaplan_v_perp_at_q0p06": 0.339441093873503,
+        "sym_fcc_kaplan_dv_over_vperp_at_q0p06": 3.897006720467954,
+        "prim_kaplan_v_min": 1.999990810140649,
+        "prim_kaplan_v_max": 4.00001836460449,
+        "prim_kaplan_dv_over_vmin": 1.000018372246015
+      },
+      {
+        "r_W": 0.75,
+        "sym_fcc_kaplan_v_par": 1.6669319558519475,
+        "sym_fcc_kaplan_v_perp": 0.3339959864716178,
+        "sym_fcc_kaplan_dv_over_vperp": 3.9908742121773955,
+        "sym_fcc_kaplan_v_par_at_q0p06": 1.662341513431734,
+        "sym_fcc_kaplan_v_perp_at_q0p06": 0.33966638225468193,
+        "sym_fcc_kaplan_dv_over_vperp_at_q0p06": 3.8940419195954163,
+        "prim_kaplan_v_min": 1.99998620140464,
+        "prim_kaplan_v_max": 4.000027580611809,
+        "prim_kaplan_dv_over_vmin": 1.0000275890916097
+      },
+      {
+        "r_W": 1.0,
+        "sym_fcc_kaplan_v_par": 1.667020382475688,
+        "sym_fcc_kaplan_v_perp": 0.3342165823782299,
+        "sym_fcc_kaplan_dv_over_vperp": 3.9878446204357867,
+        "sym_fcc_kaplan_v_par_at_q0p06": 1.6624410234928448,
+        "sym_fcc_kaplan_v_perp_at_q0p06": 0.33989534612465455,
+        "sym_fcc_kaplan_dv_over_vperp_at_q0p06": 3.891037910484231,
+        "prim_kaplan_v_min": 1.999981592076054,
+        "prim_kaplan_v_max": 4.000036796800678,
+        "prim_kaplan_dv_over_vmin": 1.000036806663052
+      },
+      {
+        "r_W": 1.25,
+        "sym_fcc_kaplan_v_par": 1.667108804392955,
+        "sym_fcc_kaplan_v_perp": 0.33443703218026255,
+        "sym_fcc_kaplan_dv_over_vperp": 3.9848211889835765,
+        "sym_fcc_kaplan_v_par_at_q0p06": 1.662543974230021,
+        "sym_fcc_kaplan_v_perp_at_q0p06": 0.34012804943634883,
+        "sym_fcc_kaplan_dv_over_vperp_at_q0p06": 3.8879943215066937,
+        "prim_kaplan_v_min": 1.9999769822455513,
+        "prim_kaplan_v_max": 4.000046013201866,
+        "prim_kaplan_dv_over_vmin": 1.0000460248850762
+      },
+      {
+        "r_W": 1.5,
+        "sym_fcc_kaplan_v_par": 1.6671972212955979,
+        "sym_fcc_kaplan_v_perp": 0.334657335194526,
+        "sym_fcc_kaplan_dv_over_vperp": 3.9818039109362635,
+        "sym_fcc_kaplan_v_par_at_q0p06": 1.6626504971804694,
+        "sym_fcc_kaplan_v_perp_at_q0p06": 0.3403645574305599,
+        "sym_fcc_kaplan_dv_over_vperp_at_q0p06": 3.8849107842836377,
+        "prim_kaplan_v_min": 1.9999723719611946,
+        "prim_kaplan_v_max": 4.000055229786976,
+        "prim_kaplan_dv_over_vmin": 1.0000552436954306
+      },
+      {
+        "r_W": 2.0,
+        "sym_fcc_kaplan_v_par": 1.6673740410362823,
+        "sym_fcc_kaplan_v_perp": 0.3350975126436167,
+        "sym_fcc_kaplan_dv_over_vperp": 3.975787578613184,
+        "sym_fcc_kaplan_v_par_at_q0p06": 1.6628748135388176,
+        "sym_fcc_kaplan_v_perp_at_q0p06": 0.3408492548901768,
+        "sym_fcc_kaplan_dv_over_vperp_at_q0p06": 3.8786224105861793,
+        "prim_kaplan_v_min": 1.9999631500170496,
+        "prim_kaplan_v_max": 4.000073663622767,
+        "prim_kaplan_dv_over_vmin": 1.0000736831519452
+      }
+    ],
+    "circulant_C3_ckm_nogo": {
+      "n_random_hermitian_circulant_pairs": 1000,
+      "max_F3_diagonalization_err": 2.2090005710781406e-15,
+      "max_V_CKM_permutation_err": 1.396252922548381e-13,
+      "max_abs_jarlskog_J": 2.4164522329202734e-30,
+      "theorem": "Every C_3-invariant (circulant) 3x3 Hermitian Yukawa matrix is simultaneously diagonalized by the fixed unitary DFT matrix F_3 => V_CKM = U_u^dag U_d = I_3 (up to permutation/phases) and J === 0 identically."
+    },
+    "pdg_ckm_C3_breaking_quantification": {
+      "pdg_targets": {
+        "V_us": 0.225,
+        "V_cb": 0.041,
+        "V_ub": 0.0037,
+        "J": 3.08e-05,
+        "delta_rad": 1.1860788992027105
+      },
+      "regime1_exact_C3_up_sector": {
+        "eps_C3_Mu": 2.5831594680206805e-16,
+        "eps_C3_Md": 0.05729656172206823
+      },
+      "regime2_valley_aligned_hierarchy": {
+        "eps_C3_Mu": 0.8134836937190134,
+        "eps_C3_Md": 0.8059778486126358
+      },
+      "regime3_global_minimax_over_U3": {
+        "minimax_eps_C3": 0.02876389661544317
+      }
+    },
+    "flavor_velocity_splitting_audit": {
+      "valley_weight_matrix_Ud_eq_F3_Vpdg": [
+        [
+          0.19120155677689277,
+          0.4471922305240414,
+          0.3616062126990663
+        ],
+        [
+          0.4021639893499184,
+          0.276741927235622,
+          0.3210940834144599
+        ],
+        [
+          0.4066344538731891,
+          0.276065842240337,
+          0.31729970388647416
+        ]
+      ],
+      "max_valley_weight_split_gen1_vs_gen2": 0.2559906737471486,
+      "tier1_uniaxial_Xvalley_projection_dv12_over_vbar": 0.43884115499511206,
+      "tier1_offdiag_flavor_changing_v12_over_vbar_unbroken_C3": 0.5714285714285716,
+      "tier1_offdiag_flavor_changing_v12_over_vbar_PDG": 0.5012749967156365,
+      "tier2_direct_hopping_splitting_minimax": 0.02876389661544317,
+      "tier2_direct_hopping_splitting_C3_exact_up": 0.05729656172206823,
+      "tier2_direct_hopping_splitting_valley_aligned": 0.8134836937190134,
+      "tier3_1loop_radiative_floor_minimax_symanzik": 0.00014141469900020223,
+      "tier3_1loop_radiative_floor_minimax_wd": 0.00027533583825313507,
+      "tier3_1loop_radiative_floor_C3_exact_up_wd": 0.0005484582656404839,
+      "tier3_1loop_radiative_floor_valley_aligned_wd": 0.0077868870727037355,
+      "violation_vs_muon_electron_2e11_radiative_floor": 7070734.950010112,
+      "violation_vs_crab_5e16_radiative_floor": 282829398000.4044,
+      "violation_vs_kaon_1e21_radiative_floor": 1.4141469900020224e+17,
+      "violation_vs_hughes_drever_1e27_radiative_floor": 1.4141469900020222e+23
+    }
+  },
+  "unvarnished_epistemic_verdict": {
+    "attack_3_dim4_lorentz_invariance_status": "SEVERE STRUCTURAL OBSTRUCTION (CONFIRMED \u2014 NOT SOLVED BY RIGID 3D DIAMOND x 1D TIME LATTICE)",
+    "three_independent_failures": [
+      "1. Tree-Level Velocity Mismatch: At a_t = a_cub = (4/sqrt(3)) d_nn with unit couplings, O_h x Z_2 fails to equate sector speeds: c_hex = 1.0000, c_theta^NN = 0.3536 (8x tune), c_T^(50/50) = 0.5000 (4x tune), v_D^FCC(Gamma, unit) = 1.4142 (1/sqrt(2) tune), v_D^LP033(Gamma) = 0.2500 (4x tune). Matching them requires independent ad-hoc coupling tuning in every sector.",
+      "2. Exact 1-Loop Collins et al. Radiative Splitting: Unlike a 4D hypercubic H_4 lattice (where kappa_LIV === 0 to 5.5e-16), the 3D Diamond Chair-Hexagon x 1D Time lattice (O_h x Z_2) generates a finite, cutoff-independent, gauge-invariant 1-loop QED splitting delta_c = kappa_LIV * (alpha/pi) with kappa_LIV = +4.1210 (Standard FCC WD), +3.5372 (O(k^2)-matched WD), and +2.1166 (2-Shell Symanzik WD). At alpha(0)=1/137 and alpha(M_Pl)=1/104.5, |delta_c| = 4.916e-03 to 1.255e-02, violating Crab Nebula (<5e-16) by ~10^13x, Auger UHECR (<1e-22) by ~10^20x, and Hughes-Drever clocks (<1e-27) by ~10^25x! Moreover, the zero-crossing a_t* is non-universal across actions/species.",
+      "3. 3 X-Valley D_4h Uniaxial Anisotropy & Circulant C_3 CKM Dilemma: Because the little group of X_x in O_h is tetragonal D_4h (not O_h), the 3 X-valleys carry 3 mutually perpendicular uniaxial light cones (raw diamond & 12-bond WD: 100% semi-Dirac v_par=1, v_perp=0; Symanzik FCC / 4+1D Kaplan DW: 400% 5:1 anisotropy v_par=5/3, v_perp=1/3). Exact C_3 symmetry forces V_CKM = I_3 (|J|=0); breaking C_3 by the minimum eps_C3 >= 0.02876 (0.05730 for C_3-exact up, 0.81348 valley-aligned) needed for real PDG CKM induces flavor-dependent velocity splitting from 0.4388 (uniaxial projection) down to an irreducible 1-loop radiative floor of 1.414e-04, violating muon-electron (<2e-11), Kaon (<1e-21), and Hughes-Drever (<1e-27) bounds by 7 to 23 orders of magnitude."
+    ],
+    "constructive_physics_implication": "Unlike higher-dimension (dim-6) dispersion operators \u2014 which EXP-LP-031 showed can be suppressed by Symanzik improvement or Planck-scale spacing \u2014 dimension-4 velocity splittings are MARGINAL (cutoff-independent O(alpha/pi)!) and CANNOT be suppressed by taking a_lat -> l_Pl or by Symanzik improvement on a fixed 3D diamond x 1D time crystal. Overcoming Collins et al. requires either (i) genuine 4D Lorentz/hypercubic/random-lattice (causal-set / dynamical Regge) symmetry in the UV so no preferred rest frame exists in 4D loop integrals, or (ii) an emergent IR Lorentz-symmetry-restoring mechanism (e.g. Chadha-Nielsen / Horava-Lifshitz / SUSY RG attractor with anomalous dimension sufficient to drive delta_c < 10^-27 over 19 decades from M_Pl to MeV, which standard SM QED/QCD RG running alone CANNOT achieve, only reducing delta_c by O(1))."
+  }
+}
