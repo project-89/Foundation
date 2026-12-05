@@ -496,3 +496,5 @@ import Foundation.Rung0_Substrate.AcousticAeroCoupling
 import Foundation.Rung0_Substrate.AcousticGesturalSpine
 import Foundation.Rung0_Substrate.AcousticManifoldCollapse
 import Foundation.Rung0_Substrate.AcousticCodecInvariants
+import Foundation.Rung0_Substrate.ZeroNNBCIFailureEdgeTheorems
+import Foundation.Rung0_Substrate.GoCMeasurementInvarianceAndPoiseLaws
