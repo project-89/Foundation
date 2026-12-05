@@ -14,20 +14,23 @@ so you know the exact baselines and controls.
 
 ## 1. Resonant Organism — Immediate Physics & Dynamics Frontiers
 
-1. **Solve Mute Homes Without Breaking Recall (`DESIGN 11.356–11.360`).**
+1. **Mute Homes — Confirmatory `unit0_phasor` Rescue (`PASS`) & Remaining Live-Context Boundary (`DESIGN 11.356–11.360`, `d402_mute_home_partB`).**
    - *Lean-proved identity (`11.360`, `SpineOrganismBridge.lean`):* for a 2-unit
      home, the monopole sum vanishes (`w₀ + w₁ = 0`) if and only if its
      internal ferromagnetic bond energy hits `+½ registerPower`
      (`mute_home_iff_bond_max`).
-   - *Empirical finding (`11.359`, post hoc on 1,156 stored homes, no new run,
-     not yet reviewed by a second reader):* the two units' relative key angle
-     $\delta$ is spread roughly uniformly around the circle, putting ~1% of
-     homes within $|\delta - \pi| \lesssim 0.0316\text{ rad}$, where the
-     monopole bell channel goes faint even at full power.
-   - *Open:* First confirm the mute-home rate on stored 16–256-back ladders;
-     then test whether a phase-invariant physical readout (e.g. power-based or
-     aligned internal bond) or symmetry-breaking carving removes mute homes
-     without degrading 32/64-back recall or the Gate.
+   - *Confirmatory resolution (`d402_mute_home_partB`, `PASS`, Opus 5.5 R1+R2
+     upheld):* replacing the monopole readout with the phase-preserving
+     single-unit phasor `unit0_phasor` eliminated anti-phase slow-bell collapse
+     on fresh seeds (`0/9` OL and `0/11` CL-all collapses vs `7/9` under
+     `monopole`) while maintaining Fresh Gate (`n = 16`) and 32-back
+     non-inferiority and keeping live $|w_0|$ bounded away from `0`
+     (`frac_lt_025 = 0.000000` across all `8` candidate lives).
+   - *Remaining scope boundary:* live closed-loop `pos==0` band context homes
+     (`B1(i-CL-ctx)`) passed as a defect guard (`0/2`), but because `m = 2 < 3`
+     that sub-claim remains withheld as descriptive only; higher-exposure
+     live closed-loop replication and multi-depth (64–256-back) checks remain
+     open.
 
 2. **Join the Key-Write Lever and the Pacemaker (`DESIGN 11.263`, `11.280`, `11.336`, `11.346`, `11.349`).**
    The key-write lever (`write_keys="none"`) reduces Part A 32-back key wear to
@@ -81,18 +84,23 @@ so you know the exact baselines and controls.
 ## 2. Lean 4 Derivation Spine Consolidation
 
 1. **Connect Remaining Modules and Islands to `MotherSpine`.**
-   In `generated/registry.yaml`, `1,332` of `1,884` nodes (`70.7%`) sit in
-   `mathematics` (`1,025`) or `unrooted` (`307`), vs `411` (`21.8%`) in
-   `spine`/`rooted`. At the 412-file pre-bridge audit (`DESIGN 11.360`), only
-   `23/410` content modules reached any `Spine*` file, leaving `78` pure
-   islands (`53` added since 2026-10-24), `9` disconnected pairs, and a
-   detached `34`-file Stage-2 component. Audit which modules carry load-bearing
-   organism or physics theorems and bridge them cleanly into `MotherSpine`.
+   In `generated/registry.yaml` (2026-12-05), `2,269` of `3,022` nodes (`75.1%`)
+   sit in `mathematics` (`1,959`) or `unrooted` (`310`), vs `584` (`19.3%`) in
+   `spine` (`144`) and `rooted` (`440`; including `11` `.rooted` Rung-2 bridges
+   landed via Modules 46–47, plus `130` `controller` and `39` `scaffold`).
+   Across `530` content modules, **181** transitively reach a
+   `Primitives`/`Spine*`/`Mother*` module while **147** have zero internal
+   `Foundation.*` imports. Audit which remaining modules carry load-bearing
+   organism, acoustic, GoC/BCI, or physics theorems and bridge them cleanly
+   into `MotherSpine`.
 
 2. **Runtime Refinement Bridges (`FND-LEAN-MIND-BRIDGES` & Organism Refinement).**
-   - *Rust engine (`FND-LEAN-MIND-BRIDGES`, `proposed` in `program/`):* prove
-     sparse/float32 trace refinement for the projected reciprocal `K_fast`
-     update, correct the clamp-grounded Hessian operator, and type settle exits.
+   - *Rust engine (`FND-LEAN-MIND-BRIDGES`, `proposed` in `program/`):* Tier-2
+     finite-Gibbs and projected-pair adapter contracts (`EngineProjectedPairAdapterV2`,
+     `FiniteGibbsEPReference`, `EngineRuntimeBridge`) are formally proved,
+     while sparse/float32 Rust trace refinement for the projected reciprocal
+     `K_fast` update, clamp-grounded Hessian correction, and typed settle exits
+     remain open.
    - *Python Resonant Organism:* prove finite-step numerical refinement between
      the continuous laws in `MotherSpine`/`SpineOrganismBridge` and the actual
      discrete integrator in `experiments/lm_core/organism/dynamics.py`.
@@ -137,11 +145,21 @@ so you know the exact baselines and controls.
 
 ## 4. Broader Oscillator Physics & Candidate Dynamical Markers (Untested Framework)
 
-1. **Living Vacuum & Emergent Gauge Frontier (`DESIGN 11.257–11.326`, `PHY-ALPHA-CHAIN`).**
-   Can any local, parameter-free oscillator coupling law on a 3D bipartite
-   diamond lattice dynamically self-organize to a critical phase and stabilize
-   topological excitations above the thermal floor? Both positive constructions
-   and sharp no-go theorems are welcome.
+1. **3D/4D Lattice Physics, Living Dynamic Vacuum & Hardware Fabrication (`experiments/lattice_physics/`, `EXP-LP-001`–`045`, Rung-2 Modules 32–47, `PHY-ALPHA-CHAIN`).**
+   - *Retired / no-go baselines:* the legacy `1/137` scalar-BKT formula is
+     forensically retired (`11.257`, `EXP-LP-033–035`), and rigid periodic
+     crystals (`4-Diamond`, `B_4`, `F_4`) are ruled out for spin-2 gravity via
+     `5–34%` graviton birefringence (`EXP-LP-042–043`, Module 47).
+   - *Active frontiers:* (a) scale and independently verify zero-knob pure
+     `CLR` + Coherence Capital fluidized dynamic-vacuum dynamics (`EXP-LP-045`
+     & Module 47) at larger 4D volumes and dynamical Regge/fermion couplings;
+     (b) fabricate and experimentally bench-test the Tier-A 3D-printable
+     Zero-Kleinman analog-GR acoustic metamaterial STLs (`EXP-LP-025`,
+     [`docs/PHASE3_ZERO_KLEINMAN_ANALOG_GR_HARDWARE_SPEC_2026-12-03.md`](docs/PHASE3_ZERO_KLEINMAN_ANALOG_GR_HARDWARE_SPEC_2026-12-03.md));
+     (c) continue Tier-C/D astrophysical/cosmological falsification audits
+     (DESI/Stage-IV lensing, LIGO O5 ringdown/echo bounds, LiteBIRD cosmic
+     birefringence). Both positive constructions and sharp no-go theorems are
+     welcome.
 
 2. **Candidate Dynamical Markers on Scaled Oscillator Substrates (`STEWARDSHIP.md`, untested hypothesis).**
    Once scaled continuous organisms exist, implement passive, non-invasive

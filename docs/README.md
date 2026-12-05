@@ -1,5 +1,11 @@
 # foundation/docs
 
+> **New here? Start with [`INDEX.md`](INDEX.md)** for a categorized map of the
+> 300 indexed top-level files and 14 subdirectories in `docs/` (including the Dec 2026
+> [`MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md)
+> and the 3,022-node Lean 4 library summary). For repository-wide agent
+> orientation, read [`../AGENTS.md`](../AGENTS.md).
+
 For Living Mind navigation, begin at [`../LIVING_MIND.md`](../LIVING_MIND.md).
 This directory contains theory and historical documents; it is not a parallel
 status ledger.

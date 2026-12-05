@@ -1,5 +1,14 @@
 # AGENT.md — Operating Protocol for the Coherence-First Foundation
 
+> **Quick orientation (2026-12-05):** Start at [`AGENTS.md`](AGENTS.md) for the
+> current 1-page repository map, live **3,022-node / 532-file** Lean 4 counts,
+> and all active research tracks (`Foundation/`, `experiments/lm_core/organism/`,
+> `experiments/lattice_physics/`). This file (`AGENT.md`) remains the full
+> governance handbook, Directive #0, errata catalogue (E1–E11), and control-plane
+> discipline; note that §6's `189`-node ledger below is a preserved July 2026
+> baseline snapshot (always check [`generated/registry.yaml`](generated/registry.yaml)
+> for live counts).
+
 *This is the full Foundation governance and scientific-method checklist. Read it
 in full for authority, formal-registry, evidence-promotion, or control-plane
 work. For one ordinary toy, engineering, or focused formal experiment, read the
@@ -298,7 +307,14 @@ Thermal-MC vs Kuramoto/PLM regime (K_bulk≈2.1 not 1.6 — a category error tha
 
 ## §6. Kernel state + methodology verdict (verify against disk)
 
-**KERNEL (verify: `lake env lean --run Tools/GenViews.lean`):** **189 nodes**, `node_count: 189`, allowlist
+> **Historical snapshot note (2026-12-05):** The `189`-node breakdown below is
+> preserved verbatim from the July 2026 reconciliation arc; live compiled status
+> (currently **3,022 nodes** = 3,021 `proven` + 1 `.assumed` `K_BKT`, zero
+> `sorry`, rung-clean) lives in [`generated/registry.yaml`](generated/registry.yaml).
+> To regenerate views at 3,000+ nodes, run the compiled native binary
+> `lake --no-cache exe gen_views` rather than interpreted `lake env lean --run`.
+
+**KERNEL (July 2026 baseline):** **189 nodes**, `node_count: 189`, allowlist
 `{propext, Classical.choice, Quot.sound}` (some nodes use a 2-axiom subset — legal), **no `sorry`**,
 rung-clean. 188 `proven` + 1 `assumed` (= `K_BKT`). Lean build, GenViews, and strict graph checks are
 green; only an exact clean `bash ci/check.sh` receipt covers the complete gate for later bytes.
@@ -377,7 +393,8 @@ feasibility or steering evidence.
 - **Foundation is its own git repository.** The primary checkout is nested in wayfaring; linked worktrees
   may live elsewhere. **Never stage Foundation from the parent** — you can capture it as a blob and corrupt state.
 - **ONE lake user at a time.** `lake build` / `ci/check.sh` hold a build lock; do not launch concurrent lake
-  builds. `gen_views` runs *interpreted* (`lake env lean --run`) — no native mathlib compile.
+  builds. At 3,000+ nodes, prefer the compiled native binary `lake --no-cache exe gen_views` over interpreted
+  `lake env lean --run Tools/GenViews.lean` (which stalls on large environments).
 - **The gate is machine-enforced:** `bash ci/check.sh` runs build · axiom gate · generated-purity · certs.
   A sorry'd `proven` node or a cross-rung leak turns it red. The standalone workflow is installed at
   `.github/workflows/foundation-ci.yml`; local full-gate receipts remain authoritative until a remote run exists.

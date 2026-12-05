@@ -1,4 +1,11 @@
-# foundation/ — Scaffold Status (honesty ledger)
+# foundation/ — Scaffold Status (Historical Honesty Ledger, June 2026)
+
+> **Historical archive note (2026-12-05):** This file preserves the June 2026
+> scaffold honesty ledger for historical traceability and `program/` reference
+> integrity. For current compiled status (**3,022** registered Lean 4 nodes
+> across **532** files, zero `sorry`, rung-clean, root-flag checked), start at
+> [`AGENTS.md`](AGENTS.md), [`README.md`](README.md), and
+> [`generated/registry.yaml`](generated/registry.yaml).
 
 *The anti-drift discipline applies to the scaffold itself: this file states exactly
 what is verified vs written-but-unverified, so nothing is mistaken for "done."*

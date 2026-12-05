@@ -4,40 +4,53 @@
 Lean 4 derivation chain from core oscillator primitives alongside a small,
 continuous Resonant Organism that learns and acts in phase dynamics.**
 
-This repository holds two coupled lines of work under one anti-drift discipline:
+This repository holds three coupled lines of pure-physics, math, and geometry work
+("No AI, No Neural Networks, All Physics, Math & Geometry") under one anti-drift
+discipline:
 
-1. **A Lean 4 formal library (`Foundation/`):** **1,884 registered nodes**
-   (`1,883` kernel-proven, `1` explicitly marked `.assumed` definition
-   `K_BKT = 2/π` in `Rung1_EM_2D/Critical.lean`, zero `sorry`; all 1,883 proven
-   nodes use only Lean's standard three axioms `propext`, `Classical.choice`,
-   `Quot.sound`). Two recent bridge modules (`MotherSpine.lean` and
-   `SpineOrganismBridge.lean`, `DESIGN 11.360`) prove identity/specialization
-   bridges from one matrix-oscillator energy `MotherPrimitive` to both the
-   twisted $U(1)$ phase/organism sector and the curved $SU(2)$ frame sector.
-   *(Connectivity status below: most historical and recent exploratory modules
-   remain unrooted or pure mathematics islands.)*
+1. **A Lean 4 formal library (`Foundation/`):** **3,022 registered nodes** across
+   **532 `.lean` files** (**3,021** kernel-proven, **1** explicitly marked `.assumed`
+   definition `K_BKT = 2/π` in `Rung1_EM_2D/Critical.lean`, zero `sorry`; all 3,021
+   proven nodes use only Lean's standard three axioms `propext`, `Classical.choice`,
+   `Quot.sound`, with zero custom axioms). `MotherPrimitive`, `MotherSpine`,
+   `SpineOrganismBridge`, and Rung-2 Modules 46–47 (`MotherPrimitivePhysicsBridges`,
+   `SimplexProjectorAndLiquidCrystalGravity`) connect one matrix-oscillator energy
+   $H_G(U)$ to the twisted $U(1)$ phase/organism sector, curved $SU(2)$ frames,
+   acoustic oscillator synthesis, Platonic/Lohe/FoldCore geometry, Geometry of
+   Consciousness (GoC) & BCI invariants, and 3D/4D lattice physics.
+   *(Connectivity status below: 181/530 content modules now transitively reach a
+   `Primitives`/`Spine*`/`Mother*` module, while 147 zero-import math islands remain.)*
 2. **A small, continuous Resonant Organism (`experiments/lm_core/organism/`):**
    a reward-only cognitive substrate made of coupled Stuart–Landau oscillators
    whose memories live in phase couplings, tested under preregistration, matched
-   nulls, seed discipline, and adversarial review.
-
-Understanding QED and particle physics from an oscillator point of view remains
-part of our broader paradigm, **but deriving constants like $\alpha$ is not our
-active goal right now** (`PHY-ALPHA-CHAIN` is `FRONTIER`, P2)—and every
-historical downgrade or negative control stays visible in the record.
+   nulls, seed discipline, and dual-family adversarial review (through `DESIGN 11.440`
+   / `d463`, including `d402_mute_home_partB` confirmatory `PASS` and scope-qualified
+   `LANGUAGE-3: PASS` alongside immutable negative custody on rejected stages).
+3. **3D/4D Lattice Physics & Living Dynamic Vacuum (`experiments/lattice_physics/`):**
+   the `EXP-LP-001`–`045` computational physics track (paired with Rung-2 Lean
+   Modules 32–47), spanning 3D/4D diamond/4-Diamond fermions, zero-free-parameter
+   `CLR` + Coherence Capital fluidized vacuum dynamics, Tier-A 3D-printable
+   Zero-Kleinman analog-GR acoustic metamaterial hardware, real DESI/GWOSC/Planck/SPARC
+   audits, and interactive WebGPU/WebGL2 sandboxes — all separated strictly by
+   epistemic tier (`Tier A/B/C/D`, with legacy `1/137` scalar-BKT and rigid-crystal
+   spin-2 birefringence failures explicitly preserved).
 
 > **Authority rule:** Prose never grants credit. Compiled Lean status lives in
 > [`generated/registry.yaml`](generated/registry.yaml), machine program status
 > in [`generated/program_status.md`](generated/program_status.md) and
-> [`generated/living_mind_status.md`](generated/living_mind_status.md), and the
+> [`generated/living_mind_status.md`](generated/living_mind_status.md), the
 > chronological Resonant Organism & Living Vacuum lab record in
-> [`experiments/lm_core/nursery_gate_v0/v15/DESIGN.md`](experiments/lm_core/nursery_gate_v0/v15/DESIGN.md).
+> [`experiments/lm_core/nursery_gate_v0/v15/DESIGN.md`](experiments/lm_core/nursery_gate_v0/v15/DESIGN.md)
+> (summarized in [`experiments/lm_core/organism/RESULTS.md`](experiments/lm_core/organism/RESULTS.md)),
+> and the Lattice Physics ledger in
+> [`experiments/lattice_physics/README.md`](experiments/lattice_physics/README.md).
 > Note that the 31 claims in `program/` track the broader Foundation control
 > graph (including fluid dynamics, semantic ear/mouth, and compression-transfer
-> frontiers), whereas the Resonant Organism's preregistered results live in
-> `DESIGN.md` and are summarized in
-> [`experiments/lm_core/organism/RESULTS.md`](experiments/lm_core/organism/RESULTS.md).
-> When prose disagrees with those records, the records win.
+> frontiers). When prose disagrees with compiled or event-sourced records, the
+> records win.
+>
+> **For agents and new contributors:** start at [`AGENTS.md`](AGENTS.md) (1-page
+> orientation) and [`AGENT.md`](AGENT.md) (full governance & Directive #0).
 
 ---
 
@@ -84,7 +97,7 @@ elan toolchain install $(cat lean-toolchain)
 python3 ci/lean_cache.py acquire          # fetch pinned Mathlib cache
 python3 ci/lean_cache.py verify           # offline rehash preflight
 lake --no-cache build                     # compile Foundation/, Foundation.lean, and Tools/
-lake exe gen_views && git diff --exit-code generated/
+lake --no-cache exe gen_views && git diff --exit-code generated/registry.yaml
 ./foundationctl check --strict
 ```
 
@@ -96,19 +109,18 @@ We state what has **not** been shown as plainly as what **has**.
 
 | Area | Earned / Verified | Honestly Open, Development-Only, or Downgraded |
 |---|---|---|
-| **Lean 4 Library** | **1,884 registered nodes** (`1,883` kernel-proven, `1` `.assumed` definition `K_BKT = 2/π`, zero `sorry`, rung-clean, root-flag checked). Root breakdown: `144` `spine`, `267` `rooted` (`411` = `21.8%`), `102` `controller`, `39` `scaffold`, `1,025` `mathematics`, `307` `unrooted` (`1,332` = `70.7%`). `MotherSpine` (9 `.rooted`) and `SpineOrganismBridge` (11 `.rooted`) prove identity bridges connecting $U(1)$ twisted phase, $SU(2)$ curved frame, complex Stuart–Landau drift, and the exact mute-home bond-energy identity (`11.360`). | **Low graph connectivity:** at the 412-file pre-bridge audit (`11.360`), only **23/410** content modules reached any `Spine*` file, with **78 pure islands** (`53` added since 2026-10-24), `9` disconnected pairs, and a detached `34`-file Stage-2 component. Rust engine refinement (`FND-LEAN-MIND-BRIDGES`) remains `proposed`. |
-| **Small Resonant Organism** | **Fresh-seed preregistered claims:** physical selection replaces screen at 1,024 oscillators (`0.974` mean, `11.61`); local Hebbian keys at parity (`11.62`); fast revision `R5` (`15/16`, 1 seed missed, `11.87`); **Stage 2 closed** at 32 contexts/cue + shared context transfer via claim bells (`11.138`); **long range closed** at 16-back full budget (`8/8 >= 0.85`) and 32-back quarter budget (`7/8 >= 0.65`, mean `~0.74`, `11.189`); **64-back** learned (`8/8`, mean `0.852` vs bar `>= 0.72`, `11.231`); **key-write lever** (`write_keys="none"`) cuts Part A 32-back key wear & empty searches to `<= 0.0002` (`8/8`, `11.263`); **64-oscillator pacemaker** holds at `K = 32` under amended race measure (`11.280`, after `11.267` failed) and at 64-back on 4 fresh seeds (`0.980` vs `0.973`, `+0.007` falling to `+0.002` without 1 seed; bound allows `3.4%` vs `2.7%` errors; `11.336`/`11.341`). | **Non-fresh / dev confirmations:** `one_turn` ran on reused `11.331` reference seeds (`11.346`) and dev Gate seeds `101–104` (`11.349`). **Unjoined / open:** lever and pacemaker not yet tested together; **128-back** (`11.279`, `64→128` factor `1.10`, `90% CI [0.96, 1.25]`) excludes the first law but cannot separate the power law from zero cost (`11.344`); **256-back** (`11.297`) failed 3 bold 6-band hand-off lines; **mute homes** (~1% of 1,156 stored homes sit within `~0.0316 rad` of $\delta = \pi$—post-hoc, unreviewed `11.359`); **late reward:** only `L0` passed a 1-seed dev look using computed `keep_recall` (`11.355`), `L1–L4` never run; **composition (`G2`)** fails (`0.00–0.03`); multi-hop & circulation open; matched external baselines owed. |
-| **Scaling & Hybrid Sidequest** | None claimed as verified runtime results. | Prototype Rust kernel (`fast_lattice/`, `5.4×` faster for 2D lattice studies only—development looks, not bit-verified, `11.326`); compiled Rust/GPU organism, coupled society of organisms, and hybrid small-LLM coupling (motivated by earlier parent-program trials where exact KV-cache beat projected memory on static lookup) are roadmap directions. |
-| **Multimodal Sensing** | **None — conceptual direction only.** | Untested on the Resonant Organism (every organism experiment uses abstract symbolic phase cues). In `program/`, `LM-EAR-SEMANTIC` and `LM-SEMANTIC-EAR-MOUTH` remain `FRONTIER` / `built_referee_blocked`. |
-| **Oscillator Physics / QED Paradigm** | Algebraic $\alpha$-skeleton (`1/V = R_0(2/\pi)^{-4}`) is machine-checked *given* $z=4$ and imported `K_BKT = 2/π` (`PHY-ALPHA-CHAIN` stays `FRONTIER`). | **Downgraded / failed lines:** 3D diamond lattice at $K=2/\pi$ is disordered (`11.257` verbatim verdict: *"close as a number, not as a derivation"*); CLR does not self-tune to $2/\pi$ (`11.257`); historical gauge-skyrmion mass `330` was a thermal floor (`332` with zero texture, `11.260`); 2D learning lattice does *not* hold vortex pairs as long as its frozen twin (`0/8`, as expected; other 5 lines held, `11.276`); 2D settled living runs matched `K` within `0.21%` on `27/27` settled alive runs but **failed `V-ALIVE` (`32/33`)** near the fold (`11.286`); 1D conserving-law kink inertia/speed studies are development-only with registered failures (`11.316` `C-C1`/`V-COV`, `11.320` `R-SPEED`, `11.322` `T-SAME`: push-radiation balance, not a Lorentz ceiling). |
+| **Lean 4 Library** | **3,022 registered nodes** across **532** `Foundation/` files (**3,021** kernel-proven, **1** `.assumed` definition `K_BKT = 2/π`, zero `sorry`, zero custom axioms, rung-clean, root-flag checked). By rung: Rung 0 = `2,836`, Rung 1 = `2`, Rung 2 = `184` (incl. `11` `.rooted` bridges via Modules 46–47). By root: `144` `spine`, `440` `rooted` (`584` = `19.3%`), `130` `controller`, `39` `scaffold`, `1,959` `mathematics`, `310` `unrooted` (`2,269` = `75.1%`). Covers `MotherPrimitive`/`MotherSpine`, acoustic oscillator synthesis (9 modules), Platonic/Zero-NN/Lohe/FoldCore (Modules 1–31), GoC & BCI invariants, runtime-bridge Tier-2 contracts (`EngineProjectedPairAdapterV2`, `FiniteGibbsEPReference`), Resonant Organism Waves, and Rung-2 physics Modules 32–47. | **Partial graph connectivity:** **181/530** content modules transitively reach a `Primitives`/`Spine*`/`Mother*` module, leaving **147** zero-import mathematics/exploratory islands. Rust sparse/float32 engine trace refinement (`FND-LEAN-MIND-BRIDGES`) remains open. |
+| **Small Resonant Organism & Embodied/Language Frontier** | **Classic v15/organism fresh-seed claims:** physical selection replaces screen at 1,024 oscillators (`0.974` mean, `11.61`); local Hebbian keys (`11.62`); fast revision `R5` (`15/16`, `11.87`); **Stage 2 closed** at 32 contexts/cue + shared context transfer (`11.138`); **long range closed** at 16- and 32-back (`11.189`); **64-back** (`0.852`, `11.231`); **key-write lever** (`write_keys="none"`, `11.263`); **64-oscillator pacemaker** (`11.280`, `11.336`/`11.341`); **mute-home confirmatory `PASS`** (`d402_mute_home_partB`: `unit0_phasor` removes monopole collapse `0/9` OL & `0/11` CL-all vs `7/9` monopole collapse, Fresh Gate `n=16`, Opus 5.5 R1+R2 upheld). **Embodied & Unified Frontier (`d411–d463`):** scope-qualified confirmations across delayed credit, continuous 2D maze/SLAM, fiber-bundle LM (`d427` `71.97` vs `KN3 76.37`), Stages S0–S13 scoped deliverables (`d431–d452`), and **`d463` Stage S23 Pure-Physics `LANGUAGE-3: PASS`** (`6/6` Primary Holm, `14/14` gates, unanimous Dual-Family R2 `0B/0M`). | **Classic organism open walls:** lever + pacemaker not yet joined; `one_turn` non-fresh (`11.346`, `11.349`); `d402` live closed-loop `B1(i-CL-ctx)` `m=2 < 3` withheld as descriptive only; 128/256-back depth law open (`11.279`, `11.297`, `11.344`); classic `v15` `L0–L4` delayed reward & `G2` composition open. **Embodied/Unified candid negatives & rejections (immutable custody):** Stages S9 (`d440`), S10-v1 (`d441`), S10-A (`d442`), S10-B-v1 (`d443`), S10-B2 (`d445`), S11 (`d446`), S10-B3 (`d447`), S11-v2 (`d451`), S14-v2 (`d454`), and S15–S22 (`d455–d462`) recorded `0` confirmatory credit; `d463` `LANGUAGE-3` emits grounded telegraphic continuations (`G14 = 0.457`), not fluent prose, and trails unconstrained `128D` vector EMA / `ArgmaxKNN` where disclosed. |
+| **3D/4D Lattice Physics & Living Dynamic Vacuum (`experiments/lattice_physics/`)** | **Tier-A/B verified math, simulations & hardware specs (`EXP-LP-001`–`045` + Rung-2 Modules 32–47):** 11 `.rooted` Mother-Primitive physics bridges (Modules 46–47); `r = 4/5` bipartite `4-Diamond` simplex-projector fermion (`Tr(H^{1..5}) \equiv 0`, `κ_LIV = 7.7e-15`, OS-unitary); zero-knob pure `CLR` + Coherence Capital fluidized living vacuum (`EXP-LP-045`: two-sided convergence, static shear unjammed to `0` within `1.1–1.3σ`, positive Regge stiffness, ballistic fermions); **Tier-A Hardware 1** (`EXP-LP-025`: 4 watertight 3D-printable Zero-Kleinman analog-GR acoustic metamaterial STLs + BOM + viewer); real DESI/GWOSC/Planck/ACT/SPARC empirical audits. | **Honest refutations & Tier-C/D boundaries:** legacy `1/137` scalar-BKT formula retired forensically (`11.257`, `EXP-LP-033–035`, *"close as a number, not as a derivation"*); `K_BKT = 2/π` remains `IMPORTED` / `.assumed` and CLR does not self-tune to it; historical March skyrmion mass `330` refuted by thermal floor (`11.260`); 2D living-vacuum hole/fold tests had registered failures (`11.276`, `11.286`, `11.316–11.322`); all rigid periodic crystals (`4-Diamond`, `B_4`, `F_4`) ruled out for spin-2 gravity (`5–34%` birefringence, `EXP-LP-042–043`); cosmological/astrophysical matches remain Tier-C/D falsification frontiers, not claims of completed physical theory (`PHY-ALPHA-CHAIN` remains `FRONTIER`). |
+| **Scaling, Hardware & Multimodal Direction** | Pure-Rust zero-crate edge core prototype (`d449` `living_mind_pi_rs/`, `19.11 µs/tick` @ `M=64`, `<= 6.44e-15` float parity vs Python; honestly `~7×` slower than 1-step compiled Hopfield) and analog readiness spec (`d449`, `HARDWARE-FRONTIER OPEN`). | Compiled GPU/society-of-organisms scaling, hybrid small-LLM continual adaptation, physical fabrication of `EXP-LP-025` acoustic metamaterials, and multimodal Resonant Organism sensing (`LM-EAR-SEMANTIC`, `LM-SEMANTIC-EAR-MOUTH` remain `FRONTIER` / `built_referee_blocked`) are open frontiers. |
 
 ---
 
 ## Other Active Tracks in `program/`
 
-Beyond the Resonant Organism (`DESIGN.md`), the machine-checked program graph in
-[`generated/program_status.md`](generated/program_status.md) tracks 31 formal
-and empirical claims—almost all `FRONTIER`—including:
+Beyond the Resonant Organism (`DESIGN.md`) and Lattice Physics (`experiments/lattice_physics/`),
+the machine-checked program graph in [`generated/program_status.md`](generated/program_status.md)
+tracks 31 formal and empirical claims—almost all `FRONTIER`—including:
 - **Fluid dynamics (`PHY-WEIGHTED-VORTICITY-GRADIENT`, `PHY-FLUID-MIGRATION`, `PHY-NS-PACKET-DEPLETION`):** bounded finite-packet bookkeeping theorems only; **no Navier–Stokes regularity or PDE claim is made.**
 - **Living Mind V3 organs (`LM-*`, 18 organs, 54 open rungs):** `LM-BODY-RECIPROCAL` and `LM-EP-LOCAL-LEARNING` are `PROVEN` mathematically (runtime Rust refinement open); `LM-BINDING-JOINT` and `LM-RETENTION-CRITICAL` are `EMPIRICAL`; `LM-EAR-SEMANTIC`, `LM-MOUTH-LEARNED`, `LM-SEPARATION-SEMANTIC`, and `LM-LANGUAGE-CONTINUAL` remain `FRONTIER`.
 - **Transfer & scale (`XFER-*`, `FND-SCALE-SUBSTRATE-INVARIANCE`) and control integrity (`OPS-CONTROL-INTEGRITY`):** all `FRONTIER` (note the local coordination bus is a cooperative local transport, not an authenticated network service).
@@ -119,15 +131,19 @@ and empirical claims—almost all `FRONTIER`—including:
 
 | Document | Purpose |
 |---|---|
-| [`VISION.md`](VISION.md) | Research program: intelligence as physics, `MotherSpine`, small-substrate ladder, scaling, hybrid sidequest, multimodal direction, and the oscillator physics paradigm. |
-| [`STEWARDSHIP.md`](STEWARDSHIP.md) | Ethics, transparency, and consciousness stewardship: honest baseline today, why observability and AGPL transparency norms belong in the design before scaling. |
+| [`AGENTS.md`](AGENTS.md) | **Start here (1-page agent & collaborator front door):** core paradigm, authority rule, live counts, track map, essential commands, and guardrails. |
+| [`AGENT.md`](AGENT.md) | Full Foundation governance handbook: Directive #0 (symmetric selection budgets & nulls), errata E1–E11, and control-plane discipline. |
+| [`VISION.md`](VISION.md) | Research program: intelligence as physics, `MotherPrimitive` → `MotherSpine`, small-substrate ladder, scaling, and the oscillator physics paradigm. |
 | [`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md) | Concrete, falsifiable frontiers where outside researchers and agents can contribute immediately. |
+| [`STEWARDSHIP.md`](STEWARDSHIP.md) | Ethics, transparency, and consciousness stewardship: honest baseline today, why observability and AGPL transparency norms belong in the design before scaling. |
+| [`experiments/README.md`](experiments/README.md) | Directory guide indexing all 7 experimental tracks (active Resonant Organism & Lattice Physics vs. specialized/historical tracks). |
 | [`experiments/lm_core/organism/README.md`](experiments/lm_core/organism/README.md) | Plain-English guide to the Resonant Organism code, worlds, and Gate battery. |
-| [`experiments/lm_core/organism/RESULTS.md`](experiments/lm_core/organism/RESULTS.md) | Selected ledger of fresh-seed claims, non-fresh confirmations, failures, and open walls (full chronological record in `DESIGN.md`). |
-| [`experiments/lm_core/organism/LEDGER.md`](experiments/lm_core/organism/LEDGER.md) | Mechanism-by-mechanism audit: what is physics, what is broadcast, and what is still computed. |
-| [`docs/LEAN_ATLAS_2026-11-07.md`](docs/LEAN_ATLAS_2026-11-07.md) | Prose guide to the Lean 4 library (non-authoritative; `generated/registry.yaml` is authoritative). |
+| [`experiments/lm_core/organism/RESULTS.md`](experiments/lm_core/organism/RESULTS.md) & [`LEDGER.md`](experiments/lm_core/organism/LEDGER.md) | Selected ledger of fresh-seed claims, non-fresh confirmations, rejections, and mechanism-by-mechanism physics vs. computed audit (full record in `DESIGN.md`). |
+| [`experiments/lattice_physics/README.md`](experiments/lattice_physics/README.md) | Complete 3D/4D Lattice Physics guide (`EXP-LP-001`–`045`), Tier A/B/C/D adjudication, hardware STLs, and WebGPU/WebGL2 viewers. |
+| [`docs/INDEX.md`](docs/INDEX.md) | Categorized index of the 300 indexed top-level files and 14 subdirectories in `docs/` (including [`MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md) and [`LEAN_ATLAS_2026-11-07.md`](docs/LEAN_ATLAS_2026-11-07.md)). |
 | [`LIVING_MIND.md`](LIVING_MIND.md) | Canonical doorway for the formal program graph (`program/`, `foundationctl`, `researchctl`). |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Design of the anti-drift Lean + certificate architecture and rung-leak gate. |
+| [`STATE.md`](STATE.md) & [`SCAFFOLD_STATUS.md`](SCAFFOLD_STATUS.md) | **Historical archives** (July 2026 synthesis snapshot & June 2026 scaffold honesty ledger; kept at root for `program/` reference integrity — never live status). |
 | [`LICENSE`](LICENSE) & [`CITATION.cff`](CITATION.cff) | Split license (`Apache-2.0` Lean, `CC-BY-4.0` prose/records, `AGPL-3.0-only` executable code) and citation metadata. |
 
 ---
@@ -135,22 +151,27 @@ and empirical claims—almost all `FRONTIER`—including:
 ## Repository Layout
 
 ```
-Foundation/              Lean 4 formal library (414 files, 1,884 registered nodes)
+AGENTS.md / CLAUDE.md    Concise agent front door & harness pointer
+AGENT.md                 Full governance handbook, Directive #0, and errata E1–E11
+Foundation/              Lean 4 formal library (532 files, 3,022 registered nodes)
   Meta.lean                NodeMeta taxonomy & root-flag declarations
   FrozenRootFlags.lean     Frozen root-flag registry (imported last in Foundation.lean)
-  Rung0_Substrate/         402 files, 1,856 nodes — Primitives, Spine*, MotherPrimitive, MotherSpine, SpineOrganismBridge, organism math
+  Rung0_Substrate/         499 files, 2,836 nodes — MotherPrimitive/Spine, CLR, Bessel, EP, runtime bridge, Acoustic, Platonic/Lohe/FoldCore, GoC/BCI, Organism Waves
   Rung1_EM_2D/             1 file (Critical.lean), 2 nodes — imported K_BKT = 2/π (.assumed) & marginality identity
-  Rung2_Matter_3D/         7 files, 26 nodes — BravaisBound, CodimTwo, CoherenceSelection, Diamond, Dirac, DiracVelocity, Simplex
+  Rung2_Matter_3D/         28 files, 184 nodes — Diamond, Dirac, Simplex + Modules 32–47 (incl. 11 .rooted Mother-Primitive bridges)
   Upstream/                2 files — QuaternionSU2, SphereGradient
   (Rungs 3 and 4 currently hold 0 registered nodes.)
-Foundation.lean          Umbrella import file
+Foundation.lean          Umbrella import file (all 532 Foundation/ modules imported)
 Tools/GenViews.lean      Regenerates generated/registry.yaml and enforces axiom, rung, and root-flag gates
-experiments/lm_core/
-  organism/                Readable Resonant Organism package, Gate battery, pacemaker, fast_lattice, studies
-  nursery_gate_v0/v15/     Frozen historical v15 baseline, RESONANT_ORGANISM.md, and DESIGN.md (11.1–11.360)
-certs/                   Standalone numeric and empirical certificates (Python/NumPy)
+experiments/             All empirical tracks (see experiments/README.md)
+  lm_core/organism/        Resonant Organism package, Gate battery, pacemaker, studies (d264–d463)
+  lm_core/nursery_gate_v0/ Frozen historical v15 baseline, RESONANT_ORGANISM.md, and DESIGN.md (11.1–11.440)
+  lattice_physics/         EXP-LP-001..045 physics suite, Phase-3 STL hardware kit, WebGPU/WebGL2 viewers
+  ep_kuramoto/, ep_vehicle/, lm_hello/, n2_strict_minima/, attention_correspondence/   Historical & specialized tracks
+certs/                   15 standalone numeric and empirical certificates (Python/NumPy)
 program/                 Machine-validated claims, work packets, architecture graph, append-only event records
 generated/               Auto-generated views from Lean and program/ — never hand-edited
+docs/                    300 indexed top-level theory/audit/prereg files + 14 subdirs (see docs/INDEX.md)
 ci/                      Anti-drift verification scripts and offline Mathlib cache management
 LICENSES/                Full canonical texts of Apache-2.0, AGPL-3.0-only, and CC-BY-4.0
 ```

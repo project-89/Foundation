@@ -234,18 +234,18 @@ DAG remains the index.
 
 ## 7. Status
 
-*Original May 2026 design checklist preserved below; as of 2026-11-24 (`DESIGN 11.360`),
-the Lean 4 project (`Foundation/`, 414 files, 1,884 registered nodes, zero `sorry`),
-generated registry (`generated/registry.yaml`), rung-leak & root-flag gates
-(`Tools/GenViews.lean`), standalone `certs/`, and `program/` control graph are all live.
-See [`README.md`](README.md) and [`generated/program_status.md`](generated/program_status.md)
-for live status.*
+*Original May 2026 design checklist preserved below; as of 2026-12-05 (`DESIGN 11.440`),
+the Lean 4 project (`Foundation/`, 532 files, 3,022 registered nodes, zero `sorry`,
+zero custom axioms), generated registry (`generated/registry.yaml`), rung-leak &
+root-flag gates (`Tools/GenViews.lean`), standalone `certs/`, and `program/` control
+graph are all live. See [`README.md`](README.md), [`AGENTS.md`](AGENTS.md), and
+[`generated/program_status.md`](generated/program_status.md) for live status.*
 
 - [x] Architecture defined (this doc)
 - [x] Grounding: mathlib-only spine pinned, CI anti-drift design, kernel node Lean statements
 - [x] Lean project scaffold (`Foundation/`, `lakefile.toml`, `lake-manifest.json`)
-- [x] Kernel nodes proven (`1,883` proven, `1` assumed `K_BKT`, zero `sorry`)
+- [x] Kernel nodes proven (`3,021` proven, `1` assumed `K_BKT`, zero `sorry`, rung-clean)
 - [x] Generated views wired (`Tools/GenViews.lean`, `./foundationctl render`)
-- [ ] Full legacy LT paper map & consolidation of ~78 remaining standalone Lean islands
+- [ ] Full legacy LT paper map & consolidation of remaining standalone Lean islands (`147` zero-import modules)
 
 *The durability guarantee, in one line: **if it drifts, it doesn't compile.***

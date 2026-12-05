@@ -63,16 +63,21 @@ and key organism laws:
              └── twisted U(1) ↪ SU(2) gauge-covariant embedding & quaternion identity
 ```
 
-**Honest connectivity status:** The library holds **1,884 registered nodes**
-(`1,883` kernel-proven, `1` `.assumed` definition `K_BKT = 2/π`, zero `sorry`),
-but it is **not** yet one connected tree. In the registry, `1,025` nodes are
-tagged `mathematics` and `307` `unrooted` (`1,332` = `70.7%`), against `144`
-`spine` and `267` `rooted` (`411` = `21.8%`; plus `102` `controller` and `39`
-`scaffold`). At the 412-file pre-bridge audit (`DESIGN 11.360`), only **23 of
-410** content modules reached any `Spine*` file, leaving **78 pure islands**
-(`53` added since 2026-10-24), `9` disconnected pairs, and a detached `34`-file
-Stage-2 component. Consolidating load-bearing modules onto the spine is active
-open work ([`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md)).
+**Honest connectivity status (2026-12-05):** The library now holds **3,022
+registered nodes** across **532** `.lean` files (**3,021** kernel-proven, **1**
+`.assumed` definition `K_BKT = 2/π`, zero `sorry`, zero custom axioms), and
+Rung-2 Modules 46–47 (`MotherPrimitivePhysicsBridges.lean`,
+`SimplexProjectorAndLiquidCrystalGravity.lean`) landed the first **11 `.rooted`
+Rung-2 bridges** linking Yang–Mills, OS reflection positivity, emergent metrics,
+Sakharov/Regge gravity, spin-1/2 covers, Skyrmions, and zero-knob `CLR` +
+Coherence Capital directly onto Rung-0 Mother Primitives. Still, the library is
+**not** yet one single connected tree: in `generated/registry.yaml`, `1,959`
+nodes are tagged `mathematics` and `310` `unrooted` (`2,269` = `75.1%`), against
+`144` `spine` and `440` `rooted` (`584` = `19.3%`; plus `130` `controller` and
+`39` `scaffold`). Across the 530 content modules, **181** transitively import a
+`Primitives`/`Spine*`/`Mother*` module while **147** have zero internal
+`Foundation.*` imports. Consolidating load-bearing modules onto `MotherSpine`
+remains active open work ([`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md)).
 
 ---
 
@@ -109,8 +114,12 @@ physics or a global broadcast.
    learned on fresh seeds (`8/8`, mean `0.852` vs bar `>= 0.72`, `11.231`).
    *(Open: 128-back `11.279` excludes the first law but does not separate the
    power law from zero cost; 256-back `11.297` missed 3 bold 6-band lines; the
-   overall depth law stays open `11.344`; post-hoc ~1% mute-home monopole
-   cancellation `11.358–11.360`.)*
+   overall depth law stays open `11.344`. **Resolved on standing config:**
+   `d402_mute_home_partB` achieved confirmatory `PASS` [Opus 5.5 R1+R2 upheld],
+   showing `unit0_phasor` removes anti-phase slow-bell collapse `0/9` OL and
+   `0/11` CL-all vs `7/9` monopole collapse while preserving Fresh Gate and
+   32-back non-inferiority; live closed-loop `B1(i-CL-ctx)` `m = 2 < 3` remains
+   withheld as descriptive only.)*
 3. **Stage 3 — Continuous autonomous timing & delayed reward (partial / in progress):**
    A 64-oscillator pacemaker holds at `K = 32` under the amended race measure
    (`11.280`, after `11.267` failed; PI adoption ruling open) and at 64-back on
@@ -120,11 +129,18 @@ physics or a global broadcast.
    `101–104` (`11.349`). *(Open: joining pacemaker with `write_keys="none"`,
    fresh-seed `L0` and delayed-reward `L1–L4` where only `L0` has passed a
    1-seed dev look using computed `keep_recall`, `11.350–11.355`.)*
-4. **Stage 4 — Compositional structure & self-sustained circulation (open frontier):**
-   One-hop routed beat (`R6`) passes, but held-out factor composition (`G2`)
-   fails (`0.00–0.03`) because registers do not share factored rule structure.
-   Multi-hop unfolding and autonomous, non-settling internal circulation
-   (`RESONANT_ORGANISM.md` Tests 4–5) remain ahead.
+4. **Stage 4 & Embodied / Unified Frontier (`d411–d463`, `DESIGN 11.381–11.440`):**
+   Classic `v15` held-out factor composition (`G2`) still fails (`0.00–0.03`),
+   and autonomous multi-hop circulation (`RESONANT_ORGANISM.md` Tests 4–5) stays
+   open on the classic substrate. In parallel, a self-contained pure-physics
+   Embodied & Unified Frontier track (`d411–d463`, zero NNs, dual-family
+   adversarial audits) has earned scope-qualified results across continuous 2D
+   maze navigation & zero-GPS SLAM, fiber-bundle zero-NN LM (`d427`), and
+   **`d463` Stage S23 Pure-Physics `LANGUAGE-3: PASS`** (`6/6` Primary Holm,
+   `14/14` gates, unanimous Dual-Family R2 `0B/0M`) — alongside immutable
+   `0`-credit rejections on Stages S9, S10-v1/A/B-v1/B2/B3, S11/v2, S14-v2, and
+   S15–S22 (see [`experiments/lm_core/organism/RESULTS.md`](experiments/lm_core/organism/RESULTS.md)
+   and [`LEDGER.md`](experiments/lm_core/organism/LEDGER.md) for exact scopes).
 
 ---
 
@@ -238,6 +254,21 @@ Our November 2026 audits established a crisp baseline for the physics rail:
     second-order conserving law it coasts with added inertia near the rest-state
     sum up to a push-radiation balance near the lattice wave speed (not a strict
     Lorentz ceiling).
+- **3D/4D Lattice Physics & Living Dynamic Vacuum (`experiments/lattice_physics/`, `EXP-LP-001`–`045` + Rung-2 Modules 32–47):**
+  An active computational + formal physics track now explores 3D/4D diamond and
+  `4-Diamond` ($A_4$) oscillator geometry under strict Tier A/B/C/D separation:
+  - *Retirements & no-gos preserved:* forensic retirement of the legacy scalar-BKT
+    `1/137` formula (`EXP-LP-033–035`) and proof/adjudication that rigid periodic
+    crystals (`4-Diamond`, `B_4`, `F_4`) fail spin-2 gravity via `5–34%`
+    graviton birefringence (`EXP-LP-042–043`, Module 47).
+  - *Active discoveries & Tier-A hardware:* the `r = 4/5` bipartite `4-Diamond`
+    simplex-projector fermion (`Tr(H^{1..5}) \equiv 0`, OS-unitary), zero-knob
+    pure `CLR` + Coherence Capital fluidized living vacuum (`EXP-LP-045` &
+    Module 47), and four 3D-printable Zero-Kleinman analog-GR acoustic
+    metamaterial STLs (`EXP-LP-025`), paired with DESI/GWOSC/Planck/SPARC
+    falsification audits. See
+    [`experiments/lattice_physics/README.md`](experiments/lattice_physics/README.md)
+    and [`docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md).
 
 ---
 

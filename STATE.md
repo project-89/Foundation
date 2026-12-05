@@ -1,11 +1,14 @@
 # STATE — Historical Synthesis Snapshot (July 2026)
 
-> **Historical archive note (2026-11-24):** This file preserves the July 2026
+> **Historical archive note (2026-12-05):** This file preserves the July 2026
 > synthesis snapshot (189 Lean nodes, early `LM-HELLO` and `N2` steering runs)
-> for historical traceability. For current status (1,884 Lean nodes,
-> `MotherSpine`, Resonant Organism results through `DESIGN 11.360`), start at
+> for historical traceability and `program/` reference integrity. For current
+> status (**3,022** Lean nodes across 532 files, `MotherPrimitive`/`MotherSpine`,
+> Resonant Organism results through `DESIGN 11.440` / `d463`, and Lattice
+> Physics `EXP-LP-001`–`045`), start at [`AGENTS.md`](AGENTS.md),
 > [`README.md`](README.md), [`VISION.md`](VISION.md),
 > [`experiments/lm_core/organism/RESULTS.md`](experiments/lm_core/organism/RESULTS.md),
+> [`experiments/lattice_physics/README.md`](experiments/lattice_physics/README.md),
 > [`LIVING_MIND.md`](LIVING_MIND.md), and the auto-generated views in
 > [`generated/`](generated/). The prose below is retained as historical record
 > and never overrides machine records.
