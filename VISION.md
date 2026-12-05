@@ -254,20 +254,33 @@ Our November 2026 audits established a crisp baseline for the physics rail:
     second-order conserving law it coasts with added inertia near the rest-state
     sum up to a push-radiation balance near the lattice wave speed (not a strict
     Lorentz ceiling).
-- **3D/4D Lattice Physics & Living Dynamic Vacuum (`experiments/lattice_physics/`, `EXP-LP-001`–`045` + Rung-2 Modules 32–47):**
-  An active computational + formal physics track now explores 3D/4D diamond and
-  `4-Diamond` ($A_4$) oscillator geometry under strict Tier A/B/C/D separation:
-  - *Retirements & no-gos preserved:* forensic retirement of the legacy scalar-BKT
-    `1/137` formula (`EXP-LP-033–035`) and proof/adjudication that rigid periodic
-    crystals (`4-Diamond`, `B_4`, `F_4`) fail spin-2 gravity via `5–34%`
-    graviton birefringence (`EXP-LP-042–043`, Module 47).
-  - *Active discoveries & Tier-A hardware:* the `r = 4/5` bipartite `4-Diamond`
-    simplex-projector fermion (`Tr(H^{1..5}) \equiv 0`, OS-unitary), zero-knob
-    pure `CLR` + Coherence Capital fluidized living vacuum (`EXP-LP-045` &
-    Module 47), and four 3D-printable Zero-Kleinman analog-GR acoustic
-    metamaterial STLs (`EXP-LP-025`), paired with DESI/GWOSC/Planck/SPARC
-    falsification audits. See
-    [`experiments/lattice_physics/README.md`](experiments/lattice_physics/README.md)
+- **3D/4D Lattice Physics & Emergent Gravity (`experiments/lattice_physics/`, `EXP-LP-001`–`045` + Modules `28, 29A, 29B, 32–47` — Candidate Framework, NOT "Solved Quantum Gravity"):**
+  An active computational + formal physics track explores 3D/4D diamond and
+  `4-Diamond` ($A_4$) oscillator geometry anchored in zero-free-parameter
+  `MotherPrimitive` + `Spine.clr` (`CLR`) + `Coherence Capital` + the Living
+  Dynamic Vacuum (**Nov 2025 `CGAT` controller is retired**), under strict
+  **Tier A** (classical Zero-Kleinman wave/metamaterial hardware), **Tier B**
+  (real open-access astrophysical data: DESI, Planck/ACT/LiteBIRD, LIGO/GWOSC,
+  LHAASO, SPARC), **Tier C** (speculative vacuum nulls), and **Tier D**
+  (retired ledger) separation:
+  - *Explicitly retired (`Tier D`, kept visible):* legacy `1/137.036` scalar-BKT
+    derivation (`EXP-LP-033/034/035`), `[H-STIFF]`, rigid `334 fm` / `3D×1D` /
+    fixed periodic 4D crystal gravity (`A_4/B_4/F_4` `5–34%` graviton
+    birefringence, `EXP-LP-037/042/043`, Module 47), SPARC soliton EOS &
+    `cH_0/6` (`EXP-LP-038`), 5D bulk gauge & rep-split Route D′ (`EXP-LP-040/042`),
+    and classical local hidden-variable Bell models (Modules 36 & 40).
+  - *Verified math, sims, Tier A & Tier B tests:* `0 → 11` `.rooted` Rung-2
+    Mother-Primitive bridges (Modules 46–47), Sakharov linearized Einstein–Hilbert
+    ($\gamma_{\text{PPN}} = +1$), background-free 3D dynamical Regge–Sakharov
+    (`EXP-LP-028`), unique `r = 4/5` OS-positive non-backtracking simplex-projector
+    fermion, zero-knob `CLR` + `Capital` living-vacuum unjamming & Anderson
+    protection (`EXP-LP-045`), conformal clock protection
+    ($\partial \ln \alpha / \partial K \equiv 0$, $M_{\text{Pl}}^2(K) = K R_0(K) = \mathrm{capital}(R_0(K), K)$),
+    **Tier A** 3D-printable Zero-Kleinman analog-GR acoustic metamaterial `.STL`
+    models (`EXP-LP-025`), and **Tier B** DESI DR2 / cosmic-birefringence /
+    LIGO O4–O5 audits. See
+    [`experiments/lattice_physics/README.md`](experiments/lattice_physics/README.md),
+    [`docs/COHERENCE_LATTICE_EXPERIMENTS_AND_TECH_BLUEPRINT_2026-12-02.md`](docs/COHERENCE_LATTICE_EXPERIMENTS_AND_TECH_BLUEPRINT_2026-12-02.md),
     and [`docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md).
 
 ---

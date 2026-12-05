@@ -18,7 +18,9 @@ python3 experiments/lm_core/render_status.py --check
 
 ## Hard Guardrails
 
-- **Never delete** experiment scripts, raw data, or negative-custody receipts.
+- **Zero-free-parameter canon:** anchor new work in `MotherPrimitive` + `Spine.clr` + `Coherence Capital` + Living Dynamic Vacuum (and smooth $C^1$ Stuart–Landau poise in Living Mind); the Nov 2025 `CGAT` controller (`Melt=0.33`, hardcoded `[0.72, 0.85]`) is **RETIRED**.
+- **Honest epistemic separation:** emergent gravity is a **Candidate Framework**, not "Solved Quantum Gravity"; keep Tier A (metamaterials), Tier B (real astrophysical data), Tier C (speculative nulls), and Tier D (retired ledger) strictly separated.
+- **Never delete** experiment scripts, raw data, JSON/NPZ/HDF5/STL receipts, figures, or negative-custody logs.
 - **Zero local-path leaks:** never commit absolute workstation or home-directory paths into tracked code, docs, or JSON artifacts; use repo-relative paths.
 - **Standalone git repo:** never stage `foundation/` from a parent workspace; commit `Foundation.lean` before running `./foundationctl render`.
 - **Verify before asserting:** read files and data before citing paths, counts, or claims; preserve negatives and scope limits on equal footing with positives.

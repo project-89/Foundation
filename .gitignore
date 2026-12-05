@@ -11,3 +11,18 @@ __pycache__/
 
 # macOS workspace metadata
 .DS_Store
+
+# Local large binary/data caches & rendered plots (preserved on disk; never delete)
+experiments/lattice_physics/data_cosmology/
+experiments/lattice_physics/figures/
+experiments/lattice_physics/results/kz_pilot_2026-12-01/gwosc_o4_cache/
+experiments/lattice_physics/results/kz_pilot_2026-12-01/ligo_multi_bbh/
+experiments/lattice_physics/results/kz_pilot_2026-12-01/ligo_gw150914/
+experiments/lattice_physics/results/kz_pilot_2026-12-01/cosmo_data/
+experiments/lattice_physics/results/kz_pilot_2026-12-01/sparc_data/
+experiments/lattice_physics/results/kz_pilot_2026-12-01/hardware_phase3_stl/
+experiments/lattice_physics/results/**/*.png
+experiments/lattice_physics/results/**/*.npz
+experiments/lattice_physics/results/**/*.h5
+experiments/lattice_physics/results/**/*.hdf5
+experiments/lm_core/organism/studies/*/cache/

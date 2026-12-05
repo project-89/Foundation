@@ -2,8 +2,11 @@
 
 > **Quick orientation (2026-12-05):** Start at [`AGENTS.md`](AGENTS.md) for the
 > current 1-page repository map, live **3,022-node / 532-file** Lean 4 counts,
-> and all active research tracks (`Foundation/`, `experiments/lm_core/organism/`,
-> `experiments/lattice_physics/`). This file (`AGENT.md`) remains the full
+> zero-free-parameter substrate canon (`MotherPrimitive` + `Spine.clr` + `Coherence
+> Capital` + Living Dynamic Vacuum; **Nov 2025 `CGAT` is RETIRED**), and all
+> active research tracks (`Foundation/`, `experiments/lm_core/organism/`,
+> `experiments/lattice_physics/`, indexed in [`experiments/README.md`](experiments/README.md)
+> and [`docs/INDEX.md`](docs/INDEX.md)). This file (`AGENT.md`) remains the full
 > governance handbook, Directive #0, errata catalogue (E1–E11), and control-plane
 > discipline; note that §6's `189`-node ledger below is a preserved July 2026
 > baseline snapshot (always check [`generated/registry.yaml`](generated/registry.yaml)

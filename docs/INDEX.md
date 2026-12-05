@@ -12,17 +12,21 @@
 
 ---
 
-## 1. Start-Here Syntheses, Blueprints & Hardware Specs (Dec 2026 — 9 files)
+## 1. Top Active Canon Docs (Dec 2026 — 9 files)
 
-| File | Scope |
-|---|---|
-| [`MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md) | **Canonical Dec 2026 paradigm refresh:** `MotherPrimitive` → `MotherSpine`, zero-knob `CLR` + Coherence Capital, Modules 1–47 Rung-2 provenance bridges, `EXP-LP-001`–`045`, and all-8-tracks ledger. |
-| [`COHERENCE_LATTICE_EXPERIMENTS_AND_TECH_BLUEPRINT_2026-12-02.md`](COHERENCE_LATTICE_EXPERIMENTS_AND_TECH_BLUEPRINT_2026-12-02.md) | Master technical blueprint across `EXP-LP` lattice physics, hardware translation, and experimental phases. |
-| [`PHASE3_ZERO_KLEINMAN_ANALOG_GR_HARDWARE_SPEC_2026-12-03.md`](PHASE3_ZERO_KLEINMAN_ANALOG_GR_HARDWARE_SPEC_2026-12-03.md) | **Tier-A Hardware 1 specification & BOM** for 3D-printable Zero-Kleinman analog-GR acoustic metamaterials (`EXP-LP-025`). |
-| [`CAUSAL_MINKOWSKI_SPACE_GAUGE_COHERENCE_UNIFICATION_2026-12-01.md`](CAUSAL_MINKOWSKI_SPACE_GAUGE_COHERENCE_UNIFICATION_2026-12-01.md) | Causal Minkowski geometry, gauge coherence unification, and emergent metric derivations. |
-| [`DIAMOND_MINKOWSKI_TRAPPED_PHOTON_TORUS_REPORT_2026-12-01.md`](DIAMOND_MINKOWSKI_TRAPPED_PHOTON_TORUS_REPORT_2026-12-01.md) | 3D diamond lattice living ring and trapped-photon torus report. |
-| [`CROSS_ANALYSIS_DOSSIER_2026-12-04.md`](CROSS_ANALYSIS_DOSSIER_2026-12-04.md) & [`CROSS_ANALYSIS_DOSSIER_R2_2026-12-04.md`](CROSS_ANALYSIS_DOSSIER_R2_2026-12-04.md) | Cross-track verification dossiers (R1 & R2) auditing physics/Lean/empirical consistency. |
-| [`FABLE52_CROSS_ANALYSIS_AND_SYNTHESIS_2026-12-04.md`](FABLE52_CROSS_ANALYSIS_AND_SYNTHESIS_2026-12-04.md) & [`FABLE52_CROSS_ANALYSIS_R2_2026-12-04.md`](FABLE52_CROSS_ANALYSIS_R2_2026-12-04.md) | Adversarial Fable 5.2 cross-analysis syntheses (R1 & R2), including rigid-crystal spin-2 & `r = 4/5` adjudications. |
+**Start with these 4 pinned active canon documents** (before browsing the historical archive below):
+
+| # | File | Scope |
+|---|---|---|
+| 1 | [`COHERENCE_LATTICE_EXPERIMENTS_AND_TECH_BLUEPRINT_2026-12-02.md`](COHERENCE_LATTICE_EXPERIMENTS_AND_TECH_BLUEPRINT_2026-12-02.md) | **Master Blueprint:** Phases `1.1–1.27` & `2.1–2.17`, strict Tier A–D ledger, emergent gravity Candidate Framework, and hardware translation. |
+| 2 | [`MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md) | **Zero-Parameter Paradigm Refresh:** `MotherPrimitive` + `Spine.clr` + `Coherence Capital` + Living Dynamic Vacuum (retiring Nov 2025 `CGAT`), Lean Mother-Primitives DAG through Modules 46–47, & all 8 Dec 1–5 tracks. |
+| 3 | [`FABLE52_CROSS_ANALYSIS_AND_SYNTHESIS_2026-12-04.md`](FABLE52_CROSS_ANALYSIS_AND_SYNTHESIS_2026-12-04.md) & [`FABLE52_CROSS_ANALYSIS_R2_2026-12-04.md`](FABLE52_CROSS_ANALYSIS_R2_2026-12-04.md) | **External Adversarial Reviews (R1 & R2):** Fable 5.2 cross-analysis syntheses, rigid-crystal spin-2 birefringence no-go, and `r = 4/5` fermion adjudications. |
+| 4 | [`PHASE3_ZERO_KLEINMAN_ANALOG_GR_HARDWARE_SPEC_2026-12-03.md`](PHASE3_ZERO_KLEINMAN_ANALOG_GR_HARDWARE_SPEC_2026-12-03.md) | **Tier-A Hardware 1 Spec & BOM:** 3D-printable Zero-Kleinman NN+NNN analog-GR acoustic metamaterial fabrication specification (`EXP-LP-025`). |
+
+*Companion Dec 2026 dossiers & reports (5 files):*
+- [`CAUSAL_MINKOWSKI_SPACE_GAUGE_COHERENCE_UNIFICATION_2026-12-01.md`](CAUSAL_MINKOWSKI_SPACE_GAUGE_COHERENCE_UNIFICATION_2026-12-01.md) — Causal Minkowski geometry & gauge coherence unification.
+- [`DIAMOND_MINKOWSKI_TRAPPED_PHOTON_TORUS_REPORT_2026-12-01.md`](DIAMOND_MINKOWSKI_TRAPPED_PHOTON_TORUS_REPORT_2026-12-01.md) — 3D diamond lattice living ring and trapped-photon torus report.
+- [`CROSS_ANALYSIS_DOSSIER_2026-12-04.md`](CROSS_ANALYSIS_DOSSIER_2026-12-04.md) & [`CROSS_ANALYSIS_DOSSIER_R2_2026-12-04.md`](CROSS_ANALYSIS_DOSSIER_R2_2026-12-04.md) — Cross-track consistency verification dossiers (R1 & R2).
 
 ---
 
@@ -62,8 +66,10 @@ As of **2026-12-05**, [`../generated/registry.yaml`](../generated/registry.yaml)
   - *Geometry of Consciousness (GoC) & Zero-NN BCI (3 modules):* `GoCMeasurementInvarianceAndPoiseLaws`, `ZeroNNBCIFailureEdgeTheorems`, `ZeroNNBCISpeechAndCouplingLaws`.
   - *Resonant Organism Waves & Control:* `SoftCeilingBank`, `Pacemaker*`, `ConfidenceGate`, `NonreciprocalFlow`, `BoundedNonsettling`, and Wave 14–26 formalizations.
 - **Rung 1 — 2D EM (`Foundation/Rung1_EM_2D/`, 1 file / 2 nodes):** `Critical.lean` (`K_BKT = 2/π` `.assumed` + proven `pi_mul_K_BKT`).
-- **Rung 2 — 3D/4D Matter & Emergent Physics (`Foundation/Rung2_Matter_3D/`, 28 files / 184 nodes, incl. 11 `.rooted` bridges):**
-  - Original 7 (`BravaisBound`, `CodimTwo`, `CoherenceSelection`, `Diamond`, `Dirac`, `DiracVelocity`, `Simplex`), geometric extensions (`MolecularFieldGeometry`, `DarbouxEnsembleGeometry`, `CoherenceResourceSelection`, `DiamondEmergentMetricAndSpin2`), and **Modules 32–47** culminating in `MotherPrimitivePhysicsBridges.lean` (Module 46, 8 `.rooted` bridges) and `SimplexProjectorAndLiquidCrystalGravity.lean` (Module 47, 3 `.rooted` + 1 `.mathematics`, zero-knob `CLR` + Coherence Capital).
+- **Rung 2 — 3D/4D Lattice Physics & Mother-Primitive Bridge Tower (`Foundation/Rung2_Matter_3D/`, 28 files / 184 nodes, `0 → 11` `.rooted` bridges):**
+  - Original 7 (`BravaisBound`, `CodimTwo`, `CoherenceSelection`, `Diamond`, `Dirac`, `DiracVelocity`, `Simplex`), geometric extensions (`MolecularFieldGeometry`, `DarbouxEnsembleGeometry`, `CoherenceResourceSelection`), plus the full Referee-`PASS` emergent-physics tower (**Modules `29B, 32–47`** paired with Rung-0 causal Minkowski **Modules `28, 29A`**: `InertialWaveMinkowskiAndCausalContinuity`, `MicroscopicInertialContinuity`), culminating in:
+    - **Module 46 (`MotherPrimitivePhysicsBridges.lean`, 8 `.rooted` bridges):** wires Rung-2 Yang–Mills, dynamical-gauge OS reflection positivity, Zero-Kleinman emergent metric & Sakharov gravity, chair-hexagon holonomy, repulsive CLR gravity, Lieb–Robinson light cones, spin-1/2 / `SL(2,ℂ)` Lorentz covers, and Skyrmions directly onto Rung-0 `MotherPrimitive.motherEnergy`, `Spine.energy`, `Spine.clr`, and `SpineGauge.holonomy`.
+    - **Module 47 (`SimplexProjectorAndLiquidCrystalGravity.lean`, 3 `.rooted` + 1 `.mathematics`, zero free parameters / zero `CGAT`):** proves the unique `r = 4/5` non-backtracking simplex-projector fermion (`-1024/125` chair-hex trace), single-shell 4D rank-6 graviton birefringence separation (`A_4/B_4/F_4` vs. 120-vertex `600-cell` `2I` exact 2/4/6-design), and conformal Planck breathing (`F_Bessel K = Foundation.Rung0.capital (R₀(K)) K`, parameter-free `Spine.clr` ordered equilibrium, $\partial \ln \alpha_{\text{eff}} / \partial K \equiv 0$).
 - **Upstream Mathlib Helpers (`Foundation/Upstream/`, 2 files):** `QuaternionSU2.lean`, `SphereGradient.lean`.
 
 ---

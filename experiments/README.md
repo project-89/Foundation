@@ -26,16 +26,23 @@ studies (`DESIGN 11.1`–`11.440`, `d264`–`d463`).
 | [`lm_core/nursery_gate_v0/`](lm_core/nursery_gate_v0/) | Frozen historical `v15` baseline (`v15/`), [`RESONANT_ORGANISM.md`](lm_core/nursery_gate_v0/v15/RESONANT_ORGANISM.md), and the complete chronological lab record [`DESIGN.md`](lm_core/nursery_gate_v0/v15/DESIGN.md). | [`lm_core/nursery_gate_v0/v15/DESIGN.md`](lm_core/nursery_gate_v0/v15/DESIGN.md) |
 | [`lm_core/`](lm_core/) | Modular Living Mind rig (`rig.py`, `adapters/`, `tests/`), `researchctl` manifests & hypotheses (`hypotheses/`, `research_manifests/`), `command_center/`, `formalization/`, `reconciliation/`, `substrate_hybrid/`, `theory/driven_lattice/`, and `ssc/`. | [`lm_core/README.md`](lm_core/README.md) · [`lm_core/RESEARCH_AGENT_GUIDE.md`](lm_core/RESEARCH_AGENT_GUIDE.md) · [`../LIVING_MIND.md`](../LIVING_MIND.md) |
 
-### 1.2 3D/4D Lattice Physics & Living Dynamic Vacuum (`lattice_physics/`)
+### 1.2 3D/4D Lattice Physics & Emergent Quantum Gravity (`lattice_physics/`)
 
-Computational physics companion to Rung-2 Lean Modules 32–47 (`Foundation/Rung2_Matter_3D/`),
-spanning `EXP-LP-001` through `EXP-LP-045` under strict `Tier A / B / C / D` epistemic separation:
+**Status: Candidate Framework, NOT "Solved Quantum Gravity."** Computational physics
+companion to causal Minkowski Modules `28, 29A` (Rung 0) and the Rung-2 physics
+& Mother-Primitive bridge tower (Modules `29B, 32–47`, all Referee `PASS`, `0 → 11`
+`.rooted` bridges via Modules 46–47), anchored strictly in zero-free-parameter
+`MotherPrimitive` + `Spine.clr` (`CLR`) + `Coherence Capital` + the Living Dynamic
+Vacuum (**Nov 2025 `CGAT` controller is RETIRED**).
 
-- **Core simulation engines & Lean correspondence:** `diamond_lattice.py`, `inertial_clr_engine.py`, `su2_gauge_engine.py`, `su2_adjoint_skyrme_engine.py`, and `verify_lean_correspondence.py`.
-- **Key verified tracks:** `r = 4/5` bipartite `4-Diamond` simplex-projector fermions (`EXP-LP-042–044`), zero-free-parameter pure `Spine.clr` + Coherence Capital living dynamic vacuum fluidization (`EXP-LP-045`), **Tier-A Hardware 1** (`EXP-LP-025`: 4 watertight 3D-printable Zero-Kleinman analog-GR acoustic metamaterial `.stl` files + BOM), and DESI/GWOSC/Planck/ACT/SPARC falsification audits.
-- **Explicit retirements & no-gos:** forensic retirement of the legacy `1/137` scalar-BKT formula (`EXP-LP-033–035`) and proof/adjudication that rigid periodic crystals (`4-Diamond`, `B_4`, `F_4`) fail spin-2 gravity (`5–34%` birefringence, `EXP-LP-042–043`).
-- **Interactive 3D/GPU viewers:** `webgpu_cosmos/`, `webgpu_universe/`, and `metamaterial_viewer/`.
-- **Entry points:** [`lattice_physics/README.md`](lattice_physics/README.md) and [`../docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](../docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md).
+- **Suite inventory (`EXP-LP-001`–`045`):** 4 core engines (`diamond_lattice.py`, `inertial_clr_engine.py`, `su2_gauge_engine.py`, `su2_adjoint_skyrme_engine.py`) + `verify_lean_correspondence.py`, tracked JSON receipts in `results/kz_pilot_2026-12-01/`, 53 figures (`fig1`–`fig53`, locally cached), 4 watertight 3D-printable `.STL` Zero-Kleinman analog-GR acoustic metamaterial models (`EXP-LP-025`), and 3 zero-CDN interactive viewers (`webgpu_cosmos/`, `webgpu_universe/`, `metamaterial_viewer/`).
+- **Strict Tier separation:**
+  - **Tier A (Classical Wave / Metamaterial Hardware):** `EXP-LP-025` Zero-Kleinman NN+NNN 3D-printable `.STL` analog-GR acoustic metamaterials + BOM ([`../docs/PHASE3_ZERO_KLEINMAN_ANALOG_GR_HARDWARE_SPEC_2026-12-03.md`](../docs/PHASE3_ZERO_KLEINMAN_ANALOG_GR_HARDWARE_SPEC_2026-12-03.md)).
+  - **Tier B (Real Open-Access Astrophysical Data):** DESI DR2 + SN/lensing $F(K)R$ cosmology (`EXP-LP-023b–e`), `E=12, N=0` cosmic birefringence + LiteBIRD `0.61–0.63` & LHAASO (`EXP-LP-031/039`), LIGO/GWOSC O1–O4 ringdown & `11.8%` Boltzmann echo window (`EXP-LP-024/026/026b/027A/032`), and 175-galaxy SPARC RAR audit (`EXP-LP-030/038`).
+  - **Tier C (Speculative Vacuum-Coupling Null Tests):** strict blind, equal-heat, equal-power null protocols only.
+  - **Tier D (Explicitly Retired Ledger — preserved permanently):** legacy `1/137.036` scalar-BKT derivation (`EXP-LP-033/034/035`), `[H-STIFF]`, rigid `334 fm` / `3D×1D` / fixed periodic 4D crystal gravity (`A_4/B_4/F_4` `5–34%` graviton birefringence, `EXP-LP-037/042/043`), SPARC soliton EOS & `cH_0/6` (`EXP-LP-038`), 5D bulk gauge & rep-split Route D′ (`EXP-LP-040/042`), and classical local hidden-variable Bell models (Modules 36 & 40).
+- **Large local caches:** raw GWOSC/LIGO/cosmology/SPARC data caches, `.STL` binaries, `.npz` field dumps, and `.png` renders stay preserved on disk and are ignored in [`../.gitignore`](../.gitignore) so `git status` stays clean without ever deleting data.
+- **Entry points:** [`lattice_physics/README.md`](lattice_physics/README.md), [`../docs/COHERENCE_LATTICE_EXPERIMENTS_AND_TECH_BLUEPRINT_2026-12-02.md`](../docs/COHERENCE_LATTICE_EXPERIMENTS_AND_TECH_BLUEPRINT_2026-12-02.md), and [`../docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](../docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md).
 
 ---
 

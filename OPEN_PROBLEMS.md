@@ -143,23 +143,42 @@ so you know the exact baselines and controls.
 
 ---
 
-## 4. Broader Oscillator Physics & Candidate Dynamical Markers (Untested Framework)
+## 4. Broader Oscillator Physics, Emergent Gravity & Candidate Dynamical Markers
 
-1. **3D/4D Lattice Physics, Living Dynamic Vacuum & Hardware Fabrication (`experiments/lattice_physics/`, `EXP-LP-001`–`045`, Rung-2 Modules 32–47, `PHY-ALPHA-CHAIN`).**
-   - *Retired / no-go baselines:* the legacy `1/137` scalar-BKT formula is
-     forensically retired (`11.257`, `EXP-LP-033–035`), and rigid periodic
-     crystals (`4-Diamond`, `B_4`, `F_4`) are ruled out for spin-2 gravity via
-     `5–34%` graviton birefringence (`EXP-LP-042–043`, Module 47).
-   - *Active frontiers:* (a) scale and independently verify zero-knob pure
-     `CLR` + Coherence Capital fluidized dynamic-vacuum dynamics (`EXP-LP-045`
-     & Module 47) at larger 4D volumes and dynamical Regge/fermion couplings;
-     (b) fabricate and experimentally bench-test the Tier-A 3D-printable
-     Zero-Kleinman analog-GR acoustic metamaterial STLs (`EXP-LP-025`,
-     [`docs/PHASE3_ZERO_KLEINMAN_ANALOG_GR_HARDWARE_SPEC_2026-12-03.md`](docs/PHASE3_ZERO_KLEINMAN_ANALOG_GR_HARDWARE_SPEC_2026-12-03.md));
-     (c) continue Tier-C/D astrophysical/cosmological falsification audits
-     (DESI/Stage-IV lensing, LIGO O5 ringdown/echo bounds, LiteBIRD cosmic
-     birefringence). Both positive constructions and sharp no-go theorems are
-     welcome.
+1. **3D/4D Lattice Physics & Emergent Gravity — Candidate Framework Frontiers (`experiments/lattice_physics/`, `EXP-LP-001`–`045`, Modules `28, 29A, 29B, 32–47`, `PHY-ALPHA-CHAIN`).**
+   *Honest status: Candidate Framework, NOT "Solved Quantum Gravity." Anchored
+   strictly in zero-free-parameter `MotherPrimitive` + `Spine.clr` (`CLR`) +
+   `Coherence Capital` + Living Dynamic Vacuum (Nov 2025 `CGAT` retired).*
+   - *Explicitly retired (`Tier D`, kept visible):* legacy `1/137.036`
+     scalar-BKT derivation (`11.257`, `EXP-LP-033/034/035`), `[H-STIFF]`, rigid
+     `334 fm` / `3D×1D` / fixed periodic 4D crystal gravity (`A_4/B_4/F_4`
+     `5–34%` graviton birefringence, `EXP-LP-037/042/043`, Module 47), SPARC
+     soliton EOS & `cH_0/6` (`EXP-LP-038`), 5D bulk gauge & rep-split Route D′
+     (`EXP-LP-040/042`), and classical local hidden-variable Bell models
+     (Modules 36 & 40).
+   - *Explicit open theoretical problems:*
+     1. **Non-perturbative 4D dynamical triangulations phase transition** —
+        whether zero-knob `CLR` + `Capital` fluidized living-vacuum ensembles
+        (`EXP-LP-045`) exhibit a genuine continuum second-order 4D gravitational
+        phase transition at large volume.
+     2. **Nonlinear spin-2 diffeomorphism Ward identity right at $\Lambda a \sim 1$** —
+        extending the $O((\Lambda_{\text{PV}} a)^2)$ linearized Ward anatomy
+        (`EXP-LP-044`) to full nonlinear diffeomorphism covariance at the
+        cutoff scale.
+     3. **Lorentzian 4D path integral & black-hole entropy** — analytic
+        continuation from OS-positive Euclidean dynamics (Module 45/46) and
+        microscopic horizon entropy counting.
+     4. **Standard Model supertrace $\operatorname{Str}[1] = -62$ & gauge-coupling split** —
+        closing matter-content cancellation and electroweak/strong coupling
+        splitting from first principles without retired rep-split shortcuts.
+   - *Tier A hardware & Tier B observational frontiers:*
+     - **Tier A:** physically fabricate and bench-test the 4 watertight
+       3D-printable Zero-Kleinman analog-GR acoustic metamaterial `.STL` models
+       (`EXP-LP-025`, [`docs/PHASE3_ZERO_KLEINMAN_ANALOG_GR_HARDWARE_SPEC_2026-12-03.md`](docs/PHASE3_ZERO_KLEINMAN_ANALOG_GR_HARDWARE_SPEC_2026-12-03.md)).
+     - **Tier B:** continue real-data falsification audits across DESI/Stage-IV
+       lensing ($F(K)R$), LIGO O5 (`11.8%` Boltzmann echo window), and LiteBIRD
+       (`0.61–0.63` `E=12, N=0` cosmic birefringence). Both positive
+       constructions and sharp no-go theorems are welcome.
 
 2. **Candidate Dynamical Markers on Scaled Oscillator Substrates (`STEWARDSHIP.md`, untested hypothesis).**
    Once scaled continuous organisms exist, implement passive, non-invasive
