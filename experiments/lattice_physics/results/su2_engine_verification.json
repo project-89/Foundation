@@ -1,0 +1,30 @@
+{
+  "test1_gauge_invariance": {
+    "max_gauge_err": 1.1368683772161603e-13,
+    "diffs": {
+      "H_tot": 1.1368683772161603e-13,
+      "cos_cov": 1.1102230246251565e-16,
+      "wilson_W0": 5.204170427930421e-17,
+      "Q_cov": 1.0408340855860843e-17,
+      "M_cov": 0.0
+    }
+  },
+  "test2_conservation_and_dissipation": {
+    "undamped_rel_drift": 9.233338374932296e-09,
+    "damped_rel_err": 3.5870317699976e-11
+  },
+  "test3_u1_bloch_reduction": {
+    "omega_sim": 0.5176380896699042,
+    "omega_theory": 0.5176380902050414,
+    "rel_err": 1.0338056007386682e-09
+  },
+  "test4_skyrmion_calibration": {
+    "Q_by_R": {
+      "4.5": 0.7844853864847783,
+      "6.5": 0.8914520371339641,
+      "8.5": 0.9351371888086796
+    },
+    "Q_plus1": 0.9351371888086796,
+    "Q_minus1": -0.9351371888086796
+  }
+}

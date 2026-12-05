@@ -1,0 +1,99 @@
+{
+  "test0_bessel_r0": {
+    "max_err": 8.881784197001252e-16,
+    "K_star_4.18": 0.6045166449010064,
+    "K_star_5.0": 1.4742699694568588,
+    "K_star_5.38": 1.7592939528984854
+  },
+  "test1_m28_m29a_continuity": {
+    "verlet_rel_drift": 3.4487430546559303e-06,
+    "max_local_continuity_residual": 4.3508219249588365e-10,
+    "global_flux_sum": 1.7763568394002505e-15
+  },
+  "test2_m29b_metrics_cleavage": {
+    "det_relax_E_witness": 170.66666666666666,
+    "shear_E_witness": 0.5443310539518176
+  },
+  "test3_m29b_bloch_light_cone": {
+    "c_diamond": 1.0,
+    "bloch_modes": [
+      {
+        "mode": [
+          1,
+          0,
+          0
+        ],
+        "k_norm": 0.3400873807939158,
+        "omega_theory": 0.3361976152900094,
+        "omega_rayleigh": 0.336197615232667,
+        "omega_sim": 0.3361982485517448,
+        "c_diamond_k": 0.3400873807939158,
+        "rel_err_sim": 1.8835997240402456e-06,
+        "rel_err_rayleigh": 1.7056161611902367e-10
+      },
+      {
+        "mode": [
+          1,
+          1,
+          0
+        ],
+        "k_norm": 0.39269908169872414,
+        "omega_theory": 0.3901806440322566,
+        "omega_rayleigh": 0.39018064399513036,
+        "omega_sim": 0.39018163403617173,
+        "c_diamond_k": 0.39269908169872414,
+        "rel_err_sim": 2.537296327397134e-06,
+        "rel_err_rayleigh": 9.515143072667283e-11
+      },
+      {
+        "mode": [
+          2,
+          0,
+          0
+        ],
+        "k_norm": 0.6801747615878316,
+        "omega_theory": 0.6471948469478185,
+        "omega_rayleigh": 0.6471948466070471,
+        "omega_sim": 0.6471993648222482,
+        "c_diamond_k": 0.6801747615878316,
+        "rel_err_sim": 6.980702103830653e-06,
+        "rel_err_rayleigh": 5.265360388703947e-10
+      },
+      {
+        "mode": [
+          1,
+          1,
+          1
+        ],
+        "k_norm": 0.3400873807939158,
+        "omega_theory": 0.3361976152900094,
+        "omega_rayleigh": 0.33619761523266706,
+        "omega_sim": 0.3361982485517448,
+        "c_diamond_k": 0.3400873807939158,
+        "rel_err_sim": 1.8835997240402456e-06,
+        "rel_err_rayleigh": 1.7056145100437472e-10
+      },
+      {
+        "mode": [
+          2,
+          1,
+          0
+        ],
+        "k_norm": 0.6512177547558945,
+        "omega_theory": 0.6322924241341731,
+        "omega_rayleigh": 0.632292423871398,
+        "omega_sim": 0.6322966371352371,
+        "c_diamond_k": 0.6512177547558945,
+        "rel_err_sim": 6.663057951045286e-06,
+        "rel_err_rayleigh": 4.155911488970938e-10
+      }
+    ],
+    "light_cone_T": 6.0,
+    "outside_cone_ratio": 0.00023378787978825983
+  },
+  "test4_topology_ring_tracer": {
+    "planted_ring_length": 18,
+    "planted_ring_r_gyr": 3.811532208676424,
+    "planted_ring_area": 41.569219381653056
+  }
+}
