@@ -145,6 +145,19 @@ documented in `DESIGN.md` (`11.11–11.57`) and in the inline comments of
   - `studies/d402_mute_home_partB/run_partb_launcher.py`: `7665f883cd4cf88b591320a8d43c1a1b3344c1027f1349c492ee437f9702eebc`
   - `studies/d402_mute_home_partB/test_analyze_partb.py`: `3ea9162f001ba6d273e667728d1ec1857ce7796e0d8ba32d4482abcbac0ad5ea`
   - `tests/test_bank_target.py`: `ef5ac934fb15b27f92a0f43e63ecab184789d201ad9d0e2a9b66572e5883bd71`
+- **Stage 3 blinded exposure lock (`n = 8`, seeds `2801–2808`, 2026-11-28):**
+  - `exposure_met = True` (`9` monopole open-loop band homes across `5` lives, `7` collapsed `< 0.65`, `0` baseline-invalid seeds, `0` candidate crashes -> primary `n = 8` locked, no extension).
+  - `studies/d402_mute_home_partB/exposure_only.json` SHA-256: `8849aa9e2b015fd185bb872a7caa828b84cd9177dda14a4580cb090004506877`
+- **Stage 4 full confirmatory verdict (`verdict = "PASS"`, zero defects / zero inferiorities / zero inconclusives; Opus 5.5 R1+R2 audited; originally sealed on `claude/organism` `9efb89881`, 2026-11-27, folded into `main` 2026-12-05):**
+  - Stage 2 Fresh Gate (`n = 16`, seeds `2601–2616`): `run_partb_launcher.py` + `analyze_partb.py --gate-only` -> `GATE_PASS_PROCEED_TO_COHORT1` (`16/16` R1–R5, `train_success_B` `Δ = +0.0011`, `-leak_eval` `Δ = +0.0003`, both `p_ni = 1/65536`).
+  - Stage 3 Blinded Exposure (`n = 8`, seeds `2801–2808`, commit `9b0dee9b0`, tag `d402-partb-stage3-exposure`): `analyze_partb.py --exposure-only` -> `exposure_met = True` (`9` band homes / `5` lives / `7` collapsed).
+  - Stage 4 Confirmatory Scoring (`final_confirmatory_verdict.json`): `analyze_partb.py` -> `verdict = "PASS"` (`B1(i-OL)` `0/9` fails vs `7/9` monopole; `B1(i-CL-all)` `0/11` fails; `B1(i-CL-ctx)` `0/2` descriptive `m = 2 < 3`; `B1(ii)` `frac_lt_025 = 0.0` across `1,081,235` lit rows; `S8 = 0.42%`; `B2` `p_ni = 1/256`; `B3 share_no_filler_lit = 1.000` `p_ni = 1/256`; `B3` safety-only endpoints `PASS SAFETY` under verbatim `T1` wording). Operator attestation: `analyze_partb.py` was executed strictly once on Cohort 1 after `exposure_only.json` (`9b0dee9b0`) was sealed.
+  - Audited bundle SHA-256 digests (`python3 == python3 -O` byte-identical, `0` bare `assert`s):
+    - `studies/d402_mute_home_partB/final_confirmatory_verdict.json`: `a7f019043c8c41ea9ff7064816bc549b33c9919020529001598f8225421153ca`
+    - `studies/d402_mute_home_partB/REPORT.md`: `11062332337f12e24479b9f57a8e0636ccda7dfec939913f1db98ff7de8f35d5`
+    - `studies/d402_mute_home_partB/manifest_sha256.json`: `73481912562ea19b6a5ee726f55ee0f2445d3e0af5c71c3bbacaf356f9a7d9fb`
+    - `studies/d402_mute_home_partB/reviews/opus55_r1_review.md`: `aff8496a697ecf74493ca5d7d922023ce674a4ed529f4826a73f2e10a138287e`
+    - `studies/d402_mute_home_partB/reviews/opus55_r2_signoff.md`: `4525b1c53e3b9be813040d219d0c9565767e59222af0c9dc83e365b9f2293888`
 
 ---
 

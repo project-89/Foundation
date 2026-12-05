@@ -1,0 +1,55 @@
+{
+ "run": "C1_d32_2802_monopole.json",
+ "seed": 2802,
+ "depth": 32,
+ "per_combo": 256,
+ "bank_target": "monopole",
+ "replay_identical": true,
+ "target_accuracy_replay": 0.9947916666666666,
+ "bound": {
+  "max_column": 1.9999999999999996,
+  "rule": 2.0,
+  "holds": true,
+  "units_at_bound": {
+   "context": 0,
+   "filler": 28,
+   "target": 0,
+   "unused": 0
+  },
+  "max_column_by_role": {
+   "context": 1.8198125539121286,
+   "filler": 1.9999999999999996,
+   "target": 1.4356972518019109,
+   "unused": 0.0
+  },
+  "filler_sum_sq_by_action": [
+   31.611976023062624,
+   31.651830136563767,
+   23.774561772590097,
+   23.76005394605759
+  ]
+ },
+ "kappa_filler_max": 1.9999999999999996,
+ "H_filler_key_max": 5.1253504449649085,
+ "lit_threshold": 0.5533520000000001,
+ "r_th": 0.5257311121191336,
+ "owner_recalls": 197,
+ "owner_right": 1.0,
+ "share_no_filler_lit": 1.0,
+ "share_other_lit_at_end": 0.116751269035533,
+ "c6_other_lit_at_end_count": 23,
+ "share_certified": 0.9035532994923858,
+ "share_certified_loose": 0.9035532994923858,
+ "min_margin": -26.402806712800327,
+ "winner_power_5pct": 1.2484559370421413,
+ "winner_power_median": 7.835876674299817,
+ "mouth_norm_95pct": 11.56162300996747,
+ "mouth_norm_max": 11.690609575919007,
+ "budget_at_5_95": {
+  "lhs": 28.248596464899844,
+  "rhs": 2.923502126876425,
+  "holds": false
+ },
+ "filler_slots": 16,
+ "seconds": 853.6297631263733
+}

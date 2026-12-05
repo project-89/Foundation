@@ -1,0 +1,76 @@
+{
+  "mode": "EXPOSURE_ONLY_BLINDED_E10_N6",
+  "git": {
+    "repo_root": "/Users/parzival/workspace/foundation-d402-lock",
+    "git_head": "12e1fb544f565b57dac39b457bf78bc2e23fc0e2",
+    "lock_commit": "12e1fb544f565b57dac39b457bf78bc2e23fc0e2",
+    "dirty": false,
+    "dev_dryrun": false
+  },
+  "target_n": 8,
+  "n_valid_pairs": 8,
+  "valid_seeds": [
+    2801,
+    2802,
+    2803,
+    2804,
+    2805,
+    2806,
+    2807,
+    2808
+  ],
+  "baseline_invalid_seeds": [],
+  "n_candidate_missing_or_crashed": 0,
+  "s4_open_loop_monopole_band_homes": 9,
+  "s4_open_loop_monopole_band_lives": 5,
+  "s4_open_loop_monopole_collapsed_lt065": 7,
+  "monopole_ol_fingerprint": [
+    {
+      "seed": 2801,
+      "home": 88,
+      "monopole_over_power_rel": 0.77198
+    },
+    {
+      "seed": 2803,
+      "home": 46,
+      "monopole_over_power_rel": 0.081799
+    },
+    {
+      "seed": 2803,
+      "home": 67,
+      "monopole_over_power_rel": 0.862102
+    },
+    {
+      "seed": 2803,
+      "home": 98,
+      "monopole_over_power_rel": 0.180418
+    },
+    {
+      "seed": 2803,
+      "home": 123,
+      "monopole_over_power_rel": 0.487572
+    },
+    {
+      "seed": 2805,
+      "home": 16,
+      "monopole_over_power_rel": 0.239014
+    },
+    {
+      "seed": 2807,
+      "home": 67,
+      "monopole_over_power_rel": 0.552807
+    },
+    {
+      "seed": 2807,
+      "home": 116,
+      "monopole_over_power_rel": 0.426084
+    },
+    {
+      "seed": 2808,
+      "home": 19,
+      "monopole_over_power_rel": 0.225955
+    }
+  ],
+  "exposure_met": true,
+  "action": "EXPOSURE_MET_COMMIT_JSON_AND_UNBLIND"
+}

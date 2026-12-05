@@ -1,0 +1,38 @@
+NULL (C=0) structured: completion 0.10 distinctive 0.22
+NULL (C=0) unrelated: completion 0.08
+== arm=seq substrate=dense family=structured
+  item 0: ep=  5 E=   94.8 True | completion 0..0: [0.95] | distinctive: [0.95]
+  item 1: ep=  5 E=   89.1 True | completion 0..1: [0.86, 0.96] | distinctive: [0.68, 0.96]
+  item 2: ep=  5 E=   81.7 True | completion 0..2: [0.67, 0.65, 0.97] | distinctive: [0.54, 0.53, 0.97]
+  item 3: ep=  4 E=   68.9 True | completion 0..3: [0.52, 0.53, 0.87, 0.9] | distinctive: [0.54, 0.37, 0.41, 0.87]
+  item 4: ep=  4 E=   70.9 True | completion 0..4: [0.63, 0.64, 0.74, 0.72, 0.92] | distinctive: [0.36, 0.08, 0.27, 0.07, 0.68]
+  item 5: ep=  5 E=   94.9 True | completion 0..5: [0.56, 0.55, 0.64, 0.61, 0.68, 0.93] | distinctive: [0.36, 0.05, 0.65, 0.12, 0.55, 0.84]
+  item 6: ep=  5 E=   72.5 True | completion 0..6: [0.56, 0.48, 0.62, 0.73, 0.71, 0.85, 0.9] | distinctive: [0.32, 0.1, 0.31, 0.2, 0.41, 0.46, 0.82]
+  item 7: ep=  3 E=   55.8 True | completion 0..7: [0.58, 0.65, 0.72, 0.71, 0.77, 0.74, 0.79, 0.91] | distinctive: [0.3, 0.18, 0.63, 0.11, 0.27, 0.29, 0.55, 0.83]
+== arm=seq substrate=dense family=unrelated
+  item 0: ep=  5 E=   97.0 True | completion 0..0: [0.95]
+  item 1: ep=  5 E=  100.4 True | completion 0..1: [0.76, 0.92]
+  item 2: ep=  5 E=   99.2 True | completion 0..2: [0.58, 0.66, 0.91]
+  item 3: ep=  5 E=  118.2 True | completion 0..3: [0.45, 0.46, 0.94, 0.92]
+  item 4: ep=  4 E=  104.1 True | completion 0..4: [0.5, 0.54, 0.85, 0.87, 0.91]
+  item 5: ep=  7 E=  144.1 True | completion 0..5: [0.28, 0.32, 0.6, 0.68, 0.8, 0.96]
+  item 6: ep=  5 E=  123.4 True | completion 0..6: [0.13, 0.5, 0.52, 0.64, 0.81, 0.93, 0.95]
+  item 7: ep=  5 E=  127.2 True | completion 0..7: [0.14, 0.38, 0.51, 0.51, 0.65, 0.8, 0.74, 0.93]
+== arm=rehearse substrate=dense family=structured
+  item 0: ep=  5 E=   94.8 True | completion 0..0: [0.95] | distinctive: [0.95]
+  item 1: ep= 12 E=  200.6 True | completion 0..1: [0.95, 0.89] | distinctive: [0.91, 0.83]
+  item 2: ep=  8 E=  124.9 True | completion 0..2: [0.83, 0.95, 0.9] | distinctive: [0.36, 0.92, 0.79]
+  item 3: ep= 18 E=  279.7 True | completion 0..3: [0.75, 0.8, 0.77, 0.9] | distinctive: [0.69, 0.69, 0.41, 0.84]
+  item 4: ep= 12 E=  203.0 True | completion 0..4: [0.59, 0.8, 0.87, 0.91, 0.78] | distinctive: [0.19, 0.62, 0.59, 0.79, 0.67]
+  item 5: ep= 20 E=  399.9 True | completion 0..5: [0.84, 0.9, 0.66, 0.71, 0.65, 0.92] | distinctive: [0.81, 0.88, 0.69, 0.36, 0.37, 0.88]
+  item 6: ep=  8 E=  119.8 True | completion 0..6: [0.93, 0.87, 0.71, 0.83, 0.78, 0.9, 0.84] | distinctive: [0.84, 0.75, 0.24, 0.54, 0.77, 0.79, 0.57]
+  item 7: ep=  6 E=   95.2 True | completion 0..7: [0.87, 0.92, 0.74, 0.78, 0.76, 0.78, 0.78, 0.9] | distinctive: [0.63, 0.87, 0.71, 0.39, 0.24, 0.42, 0.5, 0.81]
+== arm=rehearse substrate=dense family=unrelated
+  item 0: ep=  5 E=   97.0 True | completion 0..0: [0.95]
+  item 1: ep=  8 E=  156.0 True | completion 0..1: [0.9, 0.89]
+  item 2: ep= 10 E=  192.7 True | completion 0..2: [0.88, 0.82, 0.91]
+  item 3: ep= 10 E=  196.3 True | completion 0..3: [0.88, 0.92, 0.95, 0.93]
+  item 4: ep= 12 E=  216.0 True | completion 0..4: [0.69, 0.83, 0.91, 0.87, 0.98]
+  item 5: ep= 12 E=  229.2 True | completion 0..5: [0.56, 0.46, 0.39, 0.95, 0.91, 0.96]
+  item 6: ep= 10 E=  213.0 True | completion 0..6: [0.85, 0.53, 0.34, 0.94, 0.94, 0.9, 0.93]
+  item 7: ep= 10 E=  216.5 True | completion 0..7: [0.8, 0.65, 0.22, 0.82, 0.73, 0.9, 0.86, 0.92]
