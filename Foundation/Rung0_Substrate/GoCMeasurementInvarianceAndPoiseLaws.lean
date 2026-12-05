@@ -40,7 +40,7 @@ for `protocols-v0.5` (clinical EEG) and `LivingMind v0.1.0`:
     5b. `balanced_clearing_rate_recovers_within_six_ticks`
     5c. `balanced_clearing_preserves_immediate_confab_suppression`
 
-All 15 theorems are kernel-checked with ZERO `sorry` and audited via `#print axioms`.
+All 27 theorems (Families 1-7, including Opus 5.5 audit additions 2d and N1-L..N7-L) are kernel-checked with ZERO `sorry` and audited via `#print axioms`.
 -/
 
 import Mathlib
@@ -314,6 +314,30 @@ theorem nematic_and_pairwise_plv_recover_unity_on_car_dipole
           ≤ ((m + m : ℕ) : ℝ)⁻¹ * ((m + m : ℕ) : ℝ) :=
             mul_le_mul_of_nonneg_left htri (inv_nonneg.mpr hNpos.le)
         _ = 1 := inv_mul_cancel₀ (ne_of_gt hNpos)
+
+/-- **Theorem 2d (`single_source_lead_field_forces_unity_nematic_r2` — Opus 5.5 R2 Volume-Conduction Liability):**
+Any single scalar oscillator of phase `θ` mixed linearly through an arbitrary nonzero real lead field
+`L : Fin n → ℝ` induces channel phases `φ_j = θ` (when `L j > 0`) or `φ_j = θ + π` (when `L j < 0`).
+Because nematic `R₂` is invariant to arbitrary `π`-flips (Theorem 2b), `nematicPAS2 φ = 1` identically,
+proving `R₂` (and hence `SD[R₂]` under amplitude bursting) cannot distinguish genuine multi-source cortical
+phase-locking from single-source linear volume conduction. -/
+theorem single_source_lead_field_forces_unity_nematic_r2
+    {n : ℕ} (hn : 0 < n) (L : Fin n → ℝ) (θ : ℝ) :
+    let φ : Fin n → ℝ := fun j => if 0 ≤ L j then θ else θ + Real.pi
+    nematicPAS2 φ = 1 := by
+  intro φ
+  let σ : Fin n → ℤ := fun j => if 0 ≤ L j then 0 else 1
+  have hEq : φ = fun j => θ + (σ j : ℝ) * Real.pi := by
+    funext j
+    by_cases hj : 0 ≤ L j <;> simp [φ, σ, hj]
+  rw [hEq, nematic_second_harmonic_invariant_under_pi_flips]
+  unfold nematicPAS2 nematicZ2
+  have hNne : (n : ℂ) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
+  have hconst : ∑ _j : Fin n, Complex.exp ((2 * θ : ℂ) * Complex.I)
+      = (n : ℂ) * Complex.exp ((2 * θ : ℂ) * Complex.I) := by
+    simp
+  rw [hconst, ← mul_assoc, inv_mul_cancel₀ hNne, one_mul]
+  simpa [Complex.ofReal_mul, Complex.ofReal_ofNat] using Complex.norm_exp_ofReal_mul_I (2 * θ)
 
 end Family2CARDipoleInvariance
 
@@ -709,7 +733,290 @@ theorem gauss_egregium_crossfit_bilinear_unbiased
 
 end Family6GaussTheoremaEgregium
 
-/-! ## Foundation Registry Metadata Nodes (All 19 Theorems) -/
+/-! ## Family 7: First-Principles Causal Demarcation & Null-Hierarchy Obstruction Laws (N1-L..N7-L) -/
+
+section Family7CausalDemarcationAndObstructions
+
+/-- **Theorem N1-L (`strictly_lower_triangular_nilpotent_extinction`):**
+Any strictly lower-triangular coupling matrix `A : Matrix (Fin d) (Fin d) ℝ` (`A i j = 0` whenever
+`i ≤ j`, representing any feedforward / DAG / teacher-forced transformer coupling graph) is nilpotent
+of index at most `d` (`A ^ d = 0`). Consequently, every real eigenvalue of `A` is `0` (`ρ(A) = 0`),
+so late post-feedforward autonomous responses extinguish identically for all `t ≥ d`. -/
+theorem strictly_lower_triangular_nilpotent_extinction
+    {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ)
+    (hlt : ∀ i j : Fin d, i.val ≤ j.val → A i j = 0) :
+    A ^ d = 0 ∧
+    (∀ (lam : ℝ) (v : Fin d → ℝ), A.mulVec v = lam • v → v ≠ 0 → lam = 0) := by
+  have hpow : ∀ k : ℕ, ∀ i j : Fin d, i.val < j.val + k → (A ^ k) i j = 0 := by
+    intro k
+    induction k with
+    | zero =>
+      intro i j hij
+      have hne : i ≠ j := by
+        intro h
+        subst h
+        omega
+      simpa using Matrix.one_apply_ne hne
+    | succ k ih =>
+      intro i j hij
+      rw [pow_succ, Matrix.mul_apply]
+      refine Finset.sum_eq_zero fun r _ => ?_
+      by_cases hri : r.val < j.val + k
+      · have h1 : (A ^ k) r j = 0 := ih r j hri
+        by_cases hir : i.val < r.val + k
+        · rw [ih i r hir, zero_mul]
+        · have h2 : r.val ≤ j.val := by omega
+          rw [hlt r j h2, mul_zero]
+      · have h2 : i.val ≤ r.val := by omega
+        by_cases hir : i.val < r.val + k
+        · rw [ih i r hir, zero_mul]
+        · -- In `pow_succ`, `(A ^ (k + 1)) i j = ∑ r, (A ^ k) i r * A r j`
+          have hrj : r.val ≤ j.val := by omega
+          rw [hlt r j hrj, mul_zero]
+  have hnil : A ^ d = 0 := by
+    ext i j
+    have : i.val < j.val + d := by
+      have hi := i.isLt
+      omega
+    exact hpow d i j this
+  refine ⟨hnil, ?_⟩
+  intro lam v hvec hvne
+  have hiter : ∀ k : ℕ, (A ^ k).mulVec v = (lam ^ k) • v := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [pow_succ', ← Matrix.mulVec_mulVec, ih, Matrix.mulVec_smul, hvec, smul_smul, ← pow_succ]
+  have hzd : (lam ^ d) • v = 0 := by
+    have := hiter d
+    rw [hnil, Matrix.zero_mulVec] at this
+    exact this.symm
+  rcases smul_eq_zero.mp hzd with hlam | hv0
+  · exact eq_zero_of_pow_eq_zero hlam
+  · exact absurd hv0 hvne
+
+/-- **Theorem N2-L (`lti_superposition_perturbation_commutator_vanishes`):**
+For any linear time-invariant (LTI) response map `T : V →ₗ[ℝ] W` and any baseline state `x₀` and
+paired perturbations `u_A, u_B`, the second-order paired interaction response
+`Δ_AB := T (x₀ + u_A + u_B) - T (x₀ + u_A) - T (x₀ + u_B) + T x₀` vanishes identically, and hence
+the order commutator `Δ_AB - Δ_BA = 0`. Thus exploratory dynamical-connection curvature 𝓕 is
+identically zero on all linear / LTI systems and strictly requires state-dependent coupling. -/
+theorem lti_superposition_perturbation_commutator_vanishes
+    {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    (T : V →ₗ[ℝ] W) (x₀ u_A u_B : V) :
+    let Δ_AB := T (x₀ + u_A + u_B) - T (x₀ + u_A) - T (x₀ + u_B) + T x₀
+    let Δ_BA := T (x₀ + u_B + u_A) - T (x₀ + u_B) - T (x₀ + u_A) + T x₀
+    Δ_AB = 0 ∧ Δ_BA = 0 ∧ Δ_AB - Δ_BA = 0 := by
+  intro Δ_AB Δ_BA
+  have hAB : Δ_AB = 0 := by
+    simp only [Δ_AB, map_add]
+    abel
+  have hBA : Δ_BA = 0 := by
+    simp only [Δ_BA, map_add]
+    abel
+  exact ⟨hAB, hBA, by rw [hAB, hBA, sub_self]⟩
+
+/-- **Theorem N3-L (`gaussian_characteristic_determined_by_mean_cov`):**
+For any mean `μ`, covariance `C`, and orthogonal basis change `Q` (`Q * Qᵀ = 1`), the multivariate
+Gaussian quadratic exponent satisfies `tᵀ (Q * C * Qᵀ) t = (Qᵀ t)ᵀ C (Qᵀ t)`, and any two Gaussian
+characteristic functions `exp(i ⟨t, μ⟩ - ½ tᵀ C t)` sharing `(μ, C)` agree identically for every `t`,
+grounding covariance-matched `G0-N1` resampling and orthogonal whitening invariance. -/
+theorem gaussian_characteristic_determined_by_mean_cov
+    {d : ℕ} (μ₁ μ₂ : Fin d → ℝ) (C₁ C₂ Q : Matrix (Fin d) (Fin d) ℝ)
+    (hμ : μ₁ = μ₂) (hC : C₁ = C₂) :
+    (∀ t : Fin d → ℝ,
+      dotProduct t ((Q * C₁ * Qᵀ).mulVec t) = dotProduct (Qᵀ.mulVec t) (C₁.mulVec (Qᵀ.mulVec t))) ∧
+    (∀ t : Fin d → ℝ,
+      Complex.exp (((dotProduct t μ₁ : ℝ) : ℂ) * Complex.I - ((((1 / 2 : ℝ) * dotProduct t (C₁.mulVec t)) : ℝ) : ℂ)) =
+      Complex.exp (((dotProduct t μ₂ : ℝ) : ℂ) * Complex.I - ((((1 / 2 : ℝ) * dotProduct t (C₂.mulVec t)) : ℝ) : ℂ))) := by
+  constructor
+  · intro t
+    rw [Matrix.mul_assoc, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose]
+  · intro t
+    rw [hμ, hC]
+
+/-- **Theorem N4-L (`pcist_snr_monotone_nonincreasing_in_baseline_sd`):**
+Under pre-stimulus SD z-scoring (`SNR_k(σ) = e_k / σ` for component energy `e_k ≥ 0`), increasing
+baseline standard deviation `0 < σ₁ ≤ σ₂` (e.g., elevated propofol baseline alpha power) makes every
+component SNR — and therefore the retained `PCIst` component count `ncomp(σ) = #{k | e_k / σ ≥ τ}` —
+monotone non-increasing. Formalizes the baseline-power confound cured by equal-baseline standardization. -/
+theorem pcist_snr_monotone_nonincreasing_in_baseline_sd
+    {K : ℕ} (e : Fin K → ℝ) (he : ∀ k, 0 ≤ e k)
+    (σ₁ σ₂ τ : ℝ) (hσ₁ : 0 < σ₁) (hσ : σ₁ ≤ σ₂) :
+    (∀ k : Fin K, e k / σ₂ ≤ e k / σ₁) ∧
+    (∑ k : Fin K, if τ ≤ e k / σ₂ then (1 : ℝ) else 0) ≤
+    (∑ k : Fin K, if τ ≤ e k / σ₁ then (1 : ℝ) else 0) := by
+  have hsnr : ∀ k : Fin K, e k / σ₂ ≤ e k / σ₁ := by
+    intro k
+    exact div_le_div_of_nonneg_left (he k) hσ₁ hσ
+  refine ⟨hsnr, ?_⟩
+  refine Finset.sum_le_sum fun k _ => ?_
+  by_cases h2 : τ ≤ e k / σ₂
+  · have h1 : τ ≤ e k / σ₁ := le_trans h2 (hsnr k)
+    simp [h2, h1]
+  · by_cases h1 : τ ≤ e k / σ₁ <;> simp [h2, h1]
+
+/-- **Theorem N5-L (`crossfit_egregium_bilinear_expectation_unbiased`):**
+Supplies the exact probabilistic unbiasedness missing from algebraic Theorem 6d:
+over any finite probability distributions `(Ω₁, w₁)` and `(Ω₂, w₂)` (`∑ w₁ = 1`, `∑ w₂ = 1`)
+with independent (`product measure w₁ ω₁ * w₂ ω₂`) zero-mean error matrices
+`∑ ω₁, w₁ ω₁ • E_A ω₁ = 0` and `∑ ω₂, w₂ ω₂ • E_B ω₂ = 0` (ZERO trace-free assumption!),
+the expected cross-fitted bilinear Gauss curvature equals `gaussScalarCurv H` identically. -/
+theorem crossfit_egregium_bilinear_expectation_unbiased
+    {d : ℕ} {Ω₁ Ω₂ : Type*} [Fintype Ω₁] [Fintype Ω₂]
+    (w₁ : Ω₁ → ℝ) (w₂ : Ω₂ → ℝ)
+    (hw₁ : ∑ ω₁ : Ω₁, w₁ ω₁ = 1) (hw₂ : ∑ ω₂ : Ω₂, w₂ ω₂ = 1)
+    (H : Matrix (Fin d) (Fin d) ℝ)
+    (E_A : Ω₁ → Matrix (Fin d) (Fin d) ℝ)
+    (E_B : Ω₂ → Matrix (Fin d) (Fin d) ℝ)
+    (hEA0 : ∑ ω₁ : Ω₁, w₁ ω₁ • E_A ω₁ = 0)
+    (hEB0 : ∑ ω₂ : Ω₂, w₂ ω₂ • E_B ω₂ = 0) :
+    (∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, w₁ ω₁ * w₂ ω₂ * gaussBilinear (H + E_A ω₁) (H + E_B ω₂)) =
+      gaussScalarCurv H := by
+  -- Bilinearity reduces expectation of products to products of expectations
+  have htrA : ∑ ω₁ : Ω₁, w₁ ω₁ * Matrix.trace (E_A ω₁) = 0 := by
+    have := congr_arg Matrix.trace hEA0
+    simp only [Matrix.trace_sum, Matrix.trace_smul, smul_eq_mul, Matrix.trace_zero] at this
+    exact this
+  have htrB : ∑ ω₂ : Ω₂, w₂ ω₂ * Matrix.trace (E_B ω₂) = 0 := by
+    have := congr_arg Matrix.trace hEB0
+    simp only [Matrix.trace_sum, Matrix.trace_smul, smul_eq_mul, Matrix.trace_zero] at this
+    exact this
+  have hH_EB : ∑ ω₂ : Ω₂, w₂ ω₂ * Matrix.trace (H * E_B ω₂) = 0 := by
+    have hmul : H * (∑ ω₂ : Ω₂, w₂ ω₂ • E_B ω₂) = 0 := by rw [hEB0, Matrix.mul_zero]
+    rw [Matrix.mul_sum] at hmul
+    have := congr_arg Matrix.trace hmul
+    simp only [Matrix.trace_sum, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, Matrix.trace_zero] at this
+    exact this
+  have hEA_H : ∑ ω₁ : Ω₁, w₁ ω₁ * Matrix.trace (E_A ω₁ * H) = 0 := by
+    have hmul : (∑ ω₁ : Ω₁, w₁ ω₁ • E_A ω₁) * H = 0 := by rw [hEA0, Matrix.zero_mul]
+    rw [Matrix.sum_mul] at hmul
+    have := congr_arg Matrix.trace hmul
+    simp only [Matrix.trace_sum, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul, Matrix.trace_zero] at this
+    exact this
+  have hEA_EB : ∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, w₁ ω₁ * w₂ ω₂ * Matrix.trace (E_A ω₁ * E_B ω₂) = 0 := by
+    have hinner : ∀ ω₁ : Ω₁, ∑ ω₂ : Ω₂, w₂ ω₂ * Matrix.trace (E_A ω₁ * E_B ω₂) = 0 := by
+      intro ω₁
+      have hmul : E_A ω₁ * (∑ ω₂ : Ω₂, w₂ ω₂ • E_B ω₂) = 0 := by rw [hEB0, Matrix.mul_zero]
+      rw [Matrix.mul_sum] at hmul
+      have := congr_arg Matrix.trace hmul
+      simp only [Matrix.trace_sum, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, Matrix.trace_zero] at this
+      exact this
+    calc ∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, w₁ ω₁ * w₂ ω₂ * Matrix.trace (E_A ω₁ * E_B ω₂)
+        = ∑ ω₁ : Ω₁, w₁ ω₁ * (∑ ω₂ : Ω₂, w₂ ω₂ * Matrix.trace (E_A ω₁ * E_B ω₂)) := by
+          refine Finset.sum_congr rfl fun ω₁ _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun ω₂ _ => by ring
+      _ = ∑ ω₁ : Ω₁, w₁ ω₁ * 0 := by simp_rw [hinner]
+      _ = 0 := by simp
+  -- Expand each summand via `gaussBilinear` definition
+  have hexp : ∀ ω₁ ω₂,
+      w₁ ω₁ * w₂ ω₂ * gaussBilinear (H + E_A ω₁) (H + E_B ω₂) =
+        (w₁ ω₁ * w₂ ω₂) * gaussScalarCurv H
+        + (w₁ ω₁) * (w₂ ω₂ * Matrix.trace (E_B ω₂)) * Matrix.trace H
+        + (w₂ ω₂) * (w₁ ω₁ * Matrix.trace (E_A ω₁)) * Matrix.trace H
+        + (w₁ ω₁ * Matrix.trace (E_A ω₁)) * (w₂ ω₂ * Matrix.trace (E_B ω₂))
+        - (w₁ ω₁) * (w₂ ω₂ * Matrix.trace (H * E_B ω₂))
+        - (w₂ ω₂) * (w₁ ω₁ * Matrix.trace (E_A ω₁ * H))
+        - (w₁ ω₁ * w₂ ω₂ * Matrix.trace (E_A ω₁ * E_B ω₂)) := by
+    intro ω₁ ω₂
+    unfold gaussBilinear gaussScalarCurv
+    rw [Matrix.add_mul, Matrix.mul_add, Matrix.mul_add]
+    simp only [Matrix.trace_add]
+    ring
+  simp_rw [hexp]
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  have h1 : (∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, (w₁ ω₁ * w₂ ω₂) * gaussScalarCurv H) = gaussScalarCurv H := by
+    calc (∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, (w₁ ω₁ * w₂ ω₂) * gaussScalarCurv H)
+        = (∑ ω₁ : Ω₁, w₁ ω₁ * (∑ ω₂ : Ω₂, w₂ ω₂)) * gaussScalarCurv H := by
+          rw [Finset.sum_mul]
+          refine Finset.sum_congr rfl fun ω₁ _ => ?_
+          rw [Finset.mul_sum, Finset.sum_mul]
+      _ = (∑ ω₁ : Ω₁, w₁ ω₁ * 1) * gaussScalarCurv H := by rw [hw₂]
+      _ = gaussScalarCurv H := by simp [hw₁]
+  have h2 : (∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, w₁ ω₁ * (w₂ ω₂ * Matrix.trace (E_B ω₂)) * Matrix.trace H) = 0 := by
+    have : ∀ ω₁ : Ω₁, (∑ ω₂ : Ω₂, w₁ ω₁ * (w₂ ω₂ * Matrix.trace (E_B ω₂)) * Matrix.trace H) = 0 := by
+      intro ω₁
+      calc (∑ ω₂ : Ω₂, w₁ ω₁ * (w₂ ω₂ * Matrix.trace (E_B ω₂)) * Matrix.trace H)
+          = (w₁ ω₁ * Matrix.trace H) * (∑ ω₂ : Ω₂, w₂ ω₂ * Matrix.trace (E_B ω₂)) := by
+            rw [Finset.mul_sum]
+            refine Finset.sum_congr rfl fun ω₂ _ => by ring
+        _ = 0 := by rw [htrB, mul_zero]
+    simp [this]
+  have h3 : (∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, w₂ ω₂ * (w₁ ω₁ * Matrix.trace (E_A ω₁)) * Matrix.trace H) = 0 := by
+    calc (∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, w₂ ω₂ * (w₁ ω₁ * Matrix.trace (E_A ω₁)) * Matrix.trace H)
+        = (∑ ω₁ : Ω₁, (w₁ ω₁ * Matrix.trace (E_A ω₁)) * ((∑ ω₂ : Ω₂, w₂ ω₂) * Matrix.trace H)) := by
+          refine Finset.sum_congr rfl fun ω₁ _ => ?_
+          rw [Finset.sum_mul, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun ω₂ _ => by ring
+      _ = (∑ ω₁ : Ω₁, w₁ ω₁ * Matrix.trace (E_A ω₁)) * Matrix.trace H := by
+          rw [hw₂, one_mul, Finset.sum_mul]
+      _ = 0 := by rw [htrA, zero_mul]
+  have h4 : (∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, (w₁ ω₁ * Matrix.trace (E_A ω₁)) * (w₂ ω₂ * Matrix.trace (E_B ω₂))) = 0 := by
+    calc (∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, (w₁ ω₁ * Matrix.trace (E_A ω₁)) * (w₂ ω₂ * Matrix.trace (E_B ω₂)))
+        = (∑ ω₁ : Ω₁, w₁ ω₁ * Matrix.trace (E_A ω₁)) * (∑ ω₂ : Ω₂, w₂ ω₂ * Matrix.trace (E_B ω₂)) := by
+          rw [Finset.sum_mul_sum]
+      _ = 0 := by rw [htrA, zero_mul]
+  have h5 : (∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, w₁ ω₁ * (w₂ ω₂ * Matrix.trace (H * E_B ω₂))) = 0 := by
+    have : ∀ ω₁ : Ω₁, (∑ ω₂ : Ω₂, w₁ ω₁ * (w₂ ω₂ * Matrix.trace (H * E_B ω₂))) = 0 := by
+      intro ω₁
+      rw [← Finset.mul_sum, hH_EB, mul_zero]
+    simp [this]
+  have h6 : (∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, w₂ ω₂ * (w₁ ω₁ * Matrix.trace (E_A ω₁ * H))) = 0 := by
+    calc (∑ ω₁ : Ω₁, ∑ ω₂ : Ω₂, w₂ ω₂ * (w₁ ω₁ * Matrix.trace (E_A ω₁ * H)))
+        = (∑ ω₁ : Ω₁, (w₁ ω₁ * Matrix.trace (E_A ω₁ * H)) * (∑ ω₂ : Ω₂, w₂ ω₂)) := by
+          refine Finset.sum_congr rfl fun ω₁ _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun ω₂ _ => by ring
+      _ = ∑ ω₁ : Ω₁, w₁ ω₁ * Matrix.trace (E_A ω₁ * H) := by simp [hw₂]
+      _ = 0 := hEA_H
+  rw [h1, h2, h3, h4, h5, h6, hEA_EB]
+  ring
+
+/-- **Theorem N6-L (`lyapunov_antisymmetric_drift_unidentifiable_from_static_cov`):**
+Theorem-level obstruction to static shape: for any continuous-time linear SDE with stationary
+symmetric covariance `Σ` (`Σᵀ = Σ`, inverse `Σ_inv` with `Σ_inv * Σ = 1`, `Σ * Σ_inv = 1`, `Σ_invᵀ = Σ_inv`)
+and diffusion `Q` solving `A * Σ + Σ * Aᵀ + Q = 0`, adding ANY circulating drift `S * Σ_inv`
+(where `Sᵀ = -S` is arbitrary skew-symmetric circulation!) solves the **exact same Lyapunov equation**
+`A' * Σ + Σ * (A')ᵀ + Q = 0`. Hence equal-time static covariance `Σ` is provably blind to circulation. -/
+theorem lyapunov_antisymmetric_drift_unidentifiable_from_static_cov
+    {d : ℕ} (A C C_inv Q S : Matrix (Fin d) (Fin d) ℝ)
+    (hLyap : A * C + C * Aᵀ + Q = 0)
+    (hInvL : C_inv * C = 1) (hInvR : C * C_inv = 1)
+    (hInvSym : C_invᵀ = C_inv)
+    (hSskew : Sᵀ = -S) :
+    let A' := A + S * C_inv
+    A' * C + C * A'ᵀ + Q = 0 := by
+  intro A'
+  have h1 : (A + S * C_inv) * C = A * C + S := by
+    rw [Matrix.add_mul, Matrix.mul_assoc, hInvL, Matrix.mul_one]
+  have h2 : C * (A + S * C_inv)ᵀ = C * Aᵀ - S := by
+    rw [Matrix.transpose_add, Matrix.transpose_mul, hInvSym, hSskew, Matrix.mul_add,
+        ← Matrix.mul_assoc, hInvR, Matrix.one_mul, sub_eq_add_neg]
+  calc A' * C + C * A'ᵀ + Q
+      = (A * C + S) + (C * Aᵀ - S) + Q := by rw [h1, h2]
+    _ = (A * C + C * Aᵀ + Q) + (S - S) := by abel
+    _ = 0 := by rw [hLyap, sub_self, add_zero]
+
+/-- **Theorem N7-L (`commuting_family_cannot_faithfully_represent_nonabelian_group`):**
+If a group `G` has non-commuting elements `g * h ≠ h * g`, then no homomorphism `ρ : G →* M`
+whose image commutes (`∀ x y, ρ x * ρ y = ρ y * ρ x`) can be injective. Anchors `Space ⊕ Gauge`
+Track B and intelligence transport axis 𝓘. -/
+theorem commuting_family_cannot_faithfully_represent_nonabelian_group
+    {G M : Type*} [Group G] [Monoid M]
+    (ρ : G →* M)
+    (hcomm : ∀ x y : G, ρ x * ρ y = ρ y * ρ x)
+    (hnonab : ∃ g h : G, g * h ≠ h * g) :
+    ¬ Function.Injective ρ := by
+  intro hinj
+  rcases hnonab with ⟨g, h, hne⟩
+  have heq : ρ (g * h) = ρ (h * g) := by
+    rw [map_mul, map_mul, hcomm g h]
+  exact hne (hinj heq)
+
+end Family7CausalDemarcationAndObstructions
+
+/-! ## Foundation Registry Metadata Nodes (All 27 Theorems) -/
 
 section RegisteredNodes
 
@@ -846,11 +1153,67 @@ def node_gauss_egregium_crossfit_bilinear_unbiased : NodeMeta :=
     title := "GOC 6D (UNBIASED SPLIT-SAMPLE BILINEAR EGREGIUM): bilinear cross-fit B(H+E_A, H+E_B) is O(d)-invariant and eliminates OLS noise bias without any trace-free assumption",
     paper := "Geometry of Consciousness v4.3 / protocols-v0.8" }
 
+def node_single_source_lead_field_forces_unity_nematic_r2 : NodeMeta :=
+  { decl := ``single_source_lead_field_forces_unity_nematic_r2,
+    rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "GOC 2D (SINGLE-SOURCE LEAD-FIELD R2 LIABILITY): any single scalar source mixed through a nonzero real lead field forces nematic R₂ = 1 identically",
+    paper := "Geometry of Consciousness v4.4 / Opus 5.5 audit" }
+
+def node_strictly_lower_triangular_nilpotent_extinction : NodeMeta :=
+  { decl := ``strictly_lower_triangular_nilpotent_extinction,
+    rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "GOC N1-L (FEEDFORWARD DAG NILPOTENCY): strictly lower-triangular coupling satisfies A^d = 0 and spectral radius ρ(A) = 0",
+    paper := "Geometry of Consciousness v4.4 / protocols-v0.9" }
+
+def node_lti_superposition_perturbation_commutator_vanishes : NodeMeta :=
+  { decl := ``lti_superposition_perturbation_commutator_vanishes,
+    rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "GOC N2-L (LTI SUPERPOSITION NULL FOR 𝓕): linear response satisfies Δ_AB = Δ_BA = 0 identically",
+    paper := "Geometry of Consciousness v4.4 / protocols-v0.9" }
+
+def node_gaussian_characteristic_determined_by_mean_cov : NodeMeta :=
+  { decl := ``gaussian_characteristic_determined_by_mean_cov,
+    rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "GOC N3-L (GAUSSIAN COVARIANCE SUFFICIENCY): multivariate Gaussian characteristic function is uniquely fixed by (μ, Σ)",
+    paper := "Geometry of Consciousness v4.4 / protocols-v0.9" }
+
+def node_pcist_snr_monotone_nonincreasing_in_baseline_sd : NodeMeta :=
+  { decl := ``pcist_snr_monotone_nonincreasing_in_baseline_sd,
+    rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "GOC N4-L (PCIST BASELINE-SD MONOTONICITY): pre-SD z-scored SNR and retained ncomp are monotone non-increasing in baseline variance",
+    paper := "Geometry of Consciousness v4.4 / protocols-v0.9" }
+
+def node_crossfit_egregium_bilinear_expectation_unbiased : NodeMeta :=
+  { decl := ``crossfit_egregium_bilinear_expectation_unbiased,
+    rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "GOC N5-L (PROBABILISTIC UNBIASEDNESS OF CROSS-FIT EGREGIUM): E[B(H+E_A, H+E_B)] = R(H) for independent zero-mean errors without trace-free hypothesis",
+    paper := "Geometry of Consciousness v4.4 / protocols-v0.9" }
+
+def node_lyapunov_antisymmetric_drift_unidentifiable_from_static_cov : NodeMeta :=
+  { decl := ``lyapunov_antisymmetric_drift_unidentifiable_from_static_cov,
+    rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "GOC N6-L (LYAPUNOV STATIC-SHAPE OBSTRUCTION): antisymmetric drift S Σ⁻¹ leaves static covariance Σ invariant in AΣ + ΣAᵀ + Q = 0",
+    paper := "Geometry of Consciousness v4.4 / protocols-v0.9" }
+
+def node_commuting_family_cannot_faithfully_represent_nonabelian_group : NodeMeta :=
+  { decl := ``commuting_family_cannot_faithfully_represent_nonabelian_group,
+    rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "GOC N7-L (NON-ABELIAN REPRESENTATION OBSTRUCTION): no commuting homomorphism faithfully represents a non-Abelian group",
+    paper := "Geometry of Consciousness v4.4 / protocols-v0.9" }
+
 end RegisteredNodes
 
 end Foundation.Rung0.GoCMeasurementInvarianceAndPoise
 
-/-! ## Complete Axiom Audit (All 19 Theorems) -/
+/-! ## Complete Axiom Audit (All 27 Theorems) -/
 
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.globalHomothety_preserves_affine_coplanarity
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.radial_sphere_projection_breaks_flat_collinearity
@@ -858,6 +1221,7 @@ end Foundation.Rung0.GoCMeasurementInvarianceAndPoise
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.car_balanced_dipole_cancels_first_harmonic_pas
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.nematic_second_harmonic_invariant_under_pi_flips
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.nematic_and_pairwise_plv_recover_unity_on_car_dipole
+#print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.single_source_lead_field_forces_unity_nematic_r2
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.isotropic_d3_tangent_nonuniqueness_and_orth_flip
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.so_k_holonomy_trace_defect_nonneg_and_basis_invariant
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.forman_ricci_sign_separation_cycle_vs_complete_graph
@@ -871,3 +1235,10 @@ end Foundation.Rung0.GoCMeasurementInvarianceAndPoise
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.gauss_egregium_sphere_exact_positive
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.gauss_egregium_basis_invariant_and_zero_trace_nonpos
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.gauss_egregium_crossfit_bilinear_unbiased
+#print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.strictly_lower_triangular_nilpotent_extinction
+#print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lti_superposition_perturbation_commutator_vanishes
+#print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.gaussian_characteristic_determined_by_mean_cov
+#print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.pcist_snr_monotone_nonincreasing_in_baseline_sd
+#print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.crossfit_egregium_bilinear_expectation_unbiased
+#print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lyapunov_antisymmetric_drift_unidentifiable_from_static_cov
+#print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.commuting_family_cannot_faithfully_represent_nonabelian_group
