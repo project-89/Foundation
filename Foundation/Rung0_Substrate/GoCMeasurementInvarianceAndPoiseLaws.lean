@@ -21,9 +21,10 @@ for `protocols-v0.5` (clinical EEG) and `LivingMind v0.1.0`:
     2a. `car_balanced_dipole_cancels_first_harmonic_pas`
     2b. `nematic_second_harmonic_invariant_under_pi_flips`
     2c. `nematic_and_pairwise_plv_recover_unity_on_car_dipole`
+    2d. `single_source_lead_field_forces_unity_nematic_r2`
 
   Family 3 — Intrinsic-Dimension Horizon (d_eff > 2) & Coordinate-Free Curvature
-             (Why 2D C3'' returned 0/10 + 0/12 on real brains & v0.5 cure):
+             (Linear-algebraic 2D-frame degeneracy illustration & O(k)/Forman invariants):
     3a. `isotropic_d3_tangent_nonuniqueness_and_orth_flip`
     3b. `so_k_holonomy_trace_defect_nonneg_and_basis_invariant`
     3c. `forman_ricci_sign_separation_cycle_vs_complete_graph`
@@ -40,7 +41,22 @@ for `protocols-v0.5` (clinical EEG) and `LivingMind v0.1.0`:
     5b. `balanced_clearing_rate_recovers_within_six_ticks`
     5c. `balanced_clearing_preserves_immediate_confab_suppression`
 
-All 27 theorems (Families 1-7, including Opus 5.5 audit additions 2d and N1-L..N7-L) are kernel-checked with ZERO `sorry` and audited via `#print axioms`.
+  Family 6 — Gauss Theorema Egregium Algebraic Curvature Laws (protocols-v0.7/v0.8):
+    6a. `gauss_egregium_rank_one_hessian_vanishes`
+    6b. `gauss_egregium_sphere_exact_positive`
+    6c. `gauss_egregium_basis_invariant_and_zero_trace_nonpos`
+    6d. `gauss_egregium_crossfit_bilinear_unbiased` (algebraic bilinear expansion & O(d)-invariance)
+
+  Family 7 — Causal Demarcation & Obstruction Laws (Opus 5.5 audit / protocols-v0.9):
+    N1-L. `strictly_lower_triangular_nilpotent_extinction`
+    N2-L. `lti_superposition_perturbation_commutator_vanishes`
+    N3-L. `quadratic_congruence_adjoint_identity` (algebraic congruence identity; not a measure-theoretic Gaussian theorem)
+    N4-L. `pcist_snr_monotone_nonincreasing_in_baseline_sd`
+    N5-L. `crossfit_egregium_bilinear_expectation_unbiased`
+    N6-L. `lyapunov_antisymmetric_drift_unidentifiable_from_static_cov`
+    N7-L. `commuting_family_cannot_faithfully_represent_nonabelian_group` (0 axioms)
+
+All 27 theorems (Families 1-7) are kernel-checked with ZERO `sorry` and audited via `#print axioms`.
 -/
 
 import Mathlib
@@ -346,12 +362,10 @@ end Family2CARDipoleInvariance
 section Family3DimensionHorizon
 
 /-- **Theorem 3a (`isotropic_d3_tangent_nonuniqueness_and_orth_flip`):**
-In an isotropic `d ≥ 3` tangent space (`Σ = λ I₃`), every unit vector achieves the
-exact same variance `λ` (no unique top-2 SVD tangent plane), two valid orthonormal
-2-frames `T₁ = [e₁, e₂]` and `T₂ = [e₁, e₃]` have singular overlap `det(T₁ᵀ T₂) = 0`,
-and flipping a single basis vector `T₃ = [e₁, -e₂]` flips orientation `det(T₁ᵀ T₃) = -1`.
-Formalizes the `reflection_frac = 0.20..0.42` 2D-tangent horizon observed across all 5
-real human neural modalities in Campaigns A & B. -/
+Linear-algebraic illustration of 2D frame degeneracy in an isotropic `d ≥ 3` space (`Σ = λ I₃`):
+every unit vector achieves identical variance `λ` (no unique top-2 SVD tangent plane), two valid
+orthonormal 2-frames `T₁ = [e₁, e₂]` and `T₂ = [e₁, e₃]` have singular overlap `det(T₁ᵀ T₂) = 0`,
+and flipping a single basis vector `T₃ = [e₁, -e₂]` flips orientation `det(T₁ᵀ T₃) = -1`. -/
 theorem isotropic_d3_tangent_nonuniqueness_and_orth_flip (lam : ℝ) :
     let T1 : Matrix (Fin 3) (Fin 2) ℝ := ![![1, 0], ![0, 1], ![0, 0]]
     let T2 : Matrix (Fin 3) (Fin 2) ℝ := ![![1, 0], ![0, 0], ![0, 1]]
@@ -693,11 +707,11 @@ theorem gauss_egregium_basis_invariant_and_zero_trace_nonpos
 noncomputable def gaussBilinear {d : ℕ} (X Y : Matrix (Fin d) (Fin d) ℝ) : ℝ :=
   Matrix.trace X * Matrix.trace Y - Matrix.trace (X * Y)
 
-/-- **Theorem 6d (Exact Bilinear Unbiasedness & O(d)-Invariance of Cross-Fit Gauss Curvature):**
-With ZERO trace-free assumption on arbitrary estimation errors `E_A, E_B ∈ ℝ^{d × d}`:
+/-- **Theorem 6d (Algebraic Bilinear Expansion & O(d)-Invariance of Cross-Fit Gauss Form):**
+With ZERO trace-free assumption on arbitrary matrices `H, E_A, E_B ∈ ℝ^{d × d}`:
 (1) `gaussBilinear H H = gaussScalarCurv H`.
-(2) `gaussBilinear (H + E_A) (H + E_B) = gaussScalarCurv H + gaussBilinear H E_B + gaussBilinear E_A H + gaussBilinear E_A E_B`,
-    eliminating single-sample quadratic OLS noise-variance bias whenever `E_A ⊥ E_B` have zero mean.
+(2) `gaussBilinear (H + E_A) (H + E_B) = gaussScalarCurv H + gaussBilinear H E_B + gaussBilinear E_A H + gaussBilinear E_A E_B`
+    (the exact algebraic decomposition; probabilistic expectation unbiasedness under independent zero-mean noise is proved in Theorem N5-L).
 (3) `gaussBilinear` is strictly invariant under any orthogonal tangent rotation `Q` (`Qᵀ Q = 1`). -/
 theorem gauss_egregium_crossfit_bilinear_unbiased
     {d : ℕ} (H E_A E_B Q : Matrix (Fin d) (Fin d) ℝ)
@@ -816,24 +830,31 @@ theorem lti_superposition_perturbation_commutator_vanishes
     abel
   exact ⟨hAB, hBA, by rw [hAB, hBA, sub_self]⟩
 
-/-- **Theorem N3-L (`gaussian_characteristic_determined_by_mean_cov`):**
-For any mean `μ`, covariance `C`, and orthogonal basis change `Q` (`Q * Qᵀ = 1`), the multivariate
-Gaussian quadratic exponent satisfies `tᵀ (Q * C * Qᵀ) t = (Qᵀ t)ᵀ C (Qᵀ t)`, and any two Gaussian
-characteristic functions `exp(i ⟨t, μ⟩ - ½ tᵀ C t)` sharing `(μ, C)` agree identically for every `t`,
-grounding covariance-matched `G0-N1` resampling and orthogonal whitening invariance. -/
-theorem gaussian_characteristic_determined_by_mean_cov
-    {d : ℕ} (μ₁ μ₂ : Fin d → ℝ) (C₁ C₂ Q : Matrix (Fin d) (Fin d) ℝ)
-    (hμ : μ₁ = μ₂) (hC : C₁ = C₂) :
+/-- **Theorem N3-L (`quadratic_congruence_adjoint_identity`):**
+Purely algebraic quadratic-form congruence identity: for any matrix `C` and linear map `Q`,
+`tᵀ (Q * C * Qᵀ) t = (Qᵀ t)ᵀ C (Qᵀ t)` for every `t : Fin d → ℝ`, and consequently the formal
+quadratic-exponential symbol `exp(i ⟨t, Q μ⟩ - ½ tᵀ (Q C Qᵀ) t)` transforms by pullback `t ↦ Qᵀ t`.
+*Scope note (Opus 5.5 audit B1):* This is an exact finite-dimensional algebraic identity only; it
+does NOT prove Lévy's continuity/inversion theorem for Gaussian probability measures, nor does it
+formalize the full cross-spectral `G0-N1` phase-randomized surrogate. -/
+theorem quadratic_congruence_adjoint_identity
+    {d : ℕ} (μ : Fin d → ℝ) (C Q : Matrix (Fin d) (Fin d) ℝ) :
     (∀ t : Fin d → ℝ,
-      dotProduct t ((Q * C₁ * Qᵀ).mulVec t) = dotProduct (Qᵀ.mulVec t) (C₁.mulVec (Qᵀ.mulVec t))) ∧
+      dotProduct t ((Q * C * Qᵀ).mulVec t) = dotProduct (Qᵀ.mulVec t) (C.mulVec (Qᵀ.mulVec t))) ∧
     (∀ t : Fin d → ℝ,
-      Complex.exp (((dotProduct t μ₁ : ℝ) : ℂ) * Complex.I - ((((1 / 2 : ℝ) * dotProduct t (C₁.mulVec t)) : ℝ) : ℂ)) =
-      Complex.exp (((dotProduct t μ₂ : ℝ) : ℂ) * Complex.I - ((((1 / 2 : ℝ) * dotProduct t (C₂.mulVec t)) : ℝ) : ℂ))) := by
-  constructor
-  · intro t
+      Complex.exp (((dotProduct t (Q.mulVec μ) : ℝ) : ℂ) * Complex.I -
+        ((((1 / 2 : ℝ) * dotProduct t ((Q * C * Qᵀ).mulVec t)) : ℝ) : ℂ)) =
+      Complex.exp (((dotProduct (Qᵀ.mulVec t) μ : ℝ) : ℂ) * Complex.I -
+        ((((1 / 2 : ℝ) * dotProduct (Qᵀ.mulVec t) (C.mulVec (Qᵀ.mulVec t))) : ℝ) : ℂ))) := by
+  have hq : ∀ t : Fin d → ℝ,
+      dotProduct t ((Q * C * Qᵀ).mulVec t) = dotProduct (Qᵀ.mulVec t) (C.mulVec (Qᵀ.mulVec t)) := by
+    intro t
     rw [Matrix.mul_assoc, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose]
-  · intro t
-    rw [hμ, hC]
+  refine ⟨hq, ?_⟩
+  intro t
+  have hm : dotProduct t (Q.mulVec μ) = dotProduct (Qᵀ.mulVec t) μ := by
+    rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose]
+  rw [hq t, hm]
 
 /-- **Theorem N4-L (`pcist_snr_monotone_nonincreasing_in_baseline_sd`):**
 Under pre-stimulus SD z-scoring (`SNR_k(σ) = e_k / σ` for component energy `e_k ≥ 0`), increasing
@@ -1150,7 +1171,7 @@ def node_gauss_egregium_crossfit_bilinear_unbiased : NodeMeta :=
   { decl := ``gauss_egregium_crossfit_bilinear_unbiased,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "GOC 6D (UNBIASED SPLIT-SAMPLE BILINEAR EGREGIUM): bilinear cross-fit B(H+E_A, H+E_B) is O(d)-invariant and eliminates OLS noise bias without any trace-free assumption",
+    title := "GOC 6D (ALGEBRAIC BILINEAR EGREGIUM EXPANSION): bilinear cross-fit B(H+E_A, H+E_B) is O(d)-invariant and expands cleanly without any trace-free assumption (probabilistic expectation in N5-L)",
     paper := "Geometry of Consciousness v4.3 / protocols-v0.8" }
 
 def node_single_source_lead_field_forces_unity_nematic_r2 : NodeMeta :=
@@ -1174,11 +1195,11 @@ def node_lti_superposition_perturbation_commutator_vanishes : NodeMeta :=
     title := "GOC N2-L (LTI SUPERPOSITION NULL FOR 𝓕): linear response satisfies Δ_AB = Δ_BA = 0 identically",
     paper := "Geometry of Consciousness v4.4 / protocols-v0.9" }
 
-def node_gaussian_characteristic_determined_by_mean_cov : NodeMeta :=
-  { decl := ``gaussian_characteristic_determined_by_mean_cov,
+def node_quadratic_congruence_adjoint_identity : NodeMeta :=
+  { decl := ``quadratic_congruence_adjoint_identity,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "GOC N3-L (GAUSSIAN COVARIANCE SUFFICIENCY): multivariate Gaussian characteristic function is uniquely fixed by (μ, Σ)",
+    title := "GOC N3-L (ALGEBRAIC QUADRATIC CONGRUENCE IDENTITY): linear map Q pulls back quadratic-exponential symbol exp(i⟨t, Qμ⟩ - ½ tᵀ(QCQᵀ)t) via t ↦ Qᵀt (algebraic only; not a measure-theoretic Gaussian theorem)",
     paper := "Geometry of Consciousness v4.4 / protocols-v0.9" }
 
 def node_pcist_snr_monotone_nonincreasing_in_baseline_sd : NodeMeta :=
@@ -1237,7 +1258,7 @@ end Foundation.Rung0.GoCMeasurementInvarianceAndPoise
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.gauss_egregium_crossfit_bilinear_unbiased
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.strictly_lower_triangular_nilpotent_extinction
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lti_superposition_perturbation_commutator_vanishes
-#print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.gaussian_characteristic_determined_by_mean_cov
+#print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.quadratic_congruence_adjoint_identity
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.pcist_snr_monotone_nonincreasing_in_baseline_sd
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.crossfit_egregium_bilinear_expectation_unbiased
 #print axioms Foundation.Rung0.GoCMeasurementInvarianceAndPoise.lyapunov_antisymmetric_drift_unidentifiable_from_static_cov
