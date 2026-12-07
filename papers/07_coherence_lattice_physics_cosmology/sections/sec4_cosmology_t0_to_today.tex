@@ -1,0 +1,324 @@
+\section{Unbroken Cosmology from \texorpdfstring{$t = 0$}{t = 0} to \texorpdfstring{$13.8\,\mathrm{Gyr}$}{13.8 Gyr}}\label{sec:cosmology}
+
+Having fixed the microscopic $4$-Diamond simplex-projector substrate, the dynamical Regge--coherence liquid crystal, the unique $\mathrm{Str}[1] = 0$ Witness~B gauge-matter spectrum $(N_g, n_3, n_8, n_1) = (3, 7, 5, 1)$ unifying at $M_U = 4.18 \times 10^{17}\,\mathrm{GeV}$ with IR scale $\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$, and the warped flavor and electroweak sectors in Sections~\ref{sec:gravity_bh}--\ref{sec:sm_uniqueness}, we now trace the unbroken cosmological evolution of this single geometry from the Euclidean $S^4$ no-boundary origin ($t = 0$) through plateau inflation, scalaron reheating, 5D $\mathrm{AdS}_5$ Hawking--Page cosmic crystallization, thermal dark-matter freeze-out, radiative TeV $(B - L)$ resonant leptogenesis, and late-time Jordan-frame dark energy ($t_0 = 13.80\,\mathrm{Gyr}$). Every analytical identity below is machine-checked in Lean~4 Modules~56--61 and cross-verified by high-precision numerical ODE integrations (\texttt{EXP-LP-023b}--\texttt{023e}, \texttt{EXP-LP-031}, \texttt{EXP-LP-039}, and \texttt{EXP-LP-054}--\texttt{059}).
+
+%==============================================================================
+\subsection{No-Boundary \texorpdfstring{$S^4$}{S4} Genesis, \texorpdfstring{$F_{\mathrm{Bessel}}(K)$}{F\_Bessel(K)} Inflation, and Metric-Formalism Reheating Unitarity}\label{sec:genesis_inflation}
+%==============================================================================
+
+\paragraph{Euclidean $S^4$ South-Pole Smoothness and Universal Horizon-Entropy Law.}
+In classical radiation-dominated Friedmann--Robertson--Walker (FRW) cosmology, $a_{\mathrm{FRW}}(t) \propto t^{1/2}$ produces an inescapable curvature singularity $H^2(t) = 1/(4t^2) \to \infty$ as $t \to 0^+$ (verified numerically across $t \in [10^{-12}, 10^{-1}]$ to relative error $4.66 \times 10^{-16}$ in \texttt{EXP-LP-055}). Following the Hartle--Hawking no-boundary proposal~\cite{HartleHawking1983,Vilenkin1984} formalized in Lean~4 Module~57 (\leanid{NoBoundaryGenesisStarobinskyInflationAndReheating}), the initial Lorentzian boundary is replaced by a regular Euclidean $4$-hemisphere $S^4_+$ of radius $R = H^{-1}$:
+\begin{equation}
+ds_E^2 = d\tau^2 + a_E(\tau)^2\,d\Omega_3^2, \qquad a_E(\tau) = R \sin\!\left(\frac{\tau}{R}\right), \qquad \tau \in \left[0, \frac{\pi R}{2}\right].
+\label{eq:s4_metric}
+\end{equation}
+At the South Pole ($\tau = 0$), the geometry closes smoothly with $a_E(0) = 0$, $a_E'(0) = 1$, and $a_E''(0) = 0$ (verified to $\le 1.07 \times 10^{-16}$), eliminating the initial curvature divergence identically. At the equator ($\tau = \pi R/2 \leftrightarrow t = 0$), the Euclidean hemisphere glues with exact $C^1$ continuity onto Lorentzian de~Sitter expansion $a_L(t) = R\cosh(t/R)$:
+\begin{equation}
+a_E\!\left(\frac{\pi R}{2}\right) = a_L(0) = R, \qquad a_E'\!\left(\frac{\pi R}{2}\right) = \dot{a}_L(0) = 0, \qquad a_E''\!\left(\frac{\pi R}{2}\right) = -\frac{1}{R} \;\longrightarrow\; \ddot{a}_L(0) = +\frac{1}{R}.
+\label{eq:c1_wick_gluing}
+\end{equation}
+Integrating over the hemisphere gives the exact $4$-volume $V_4(S^4_+) = \frac{4}{3}\pi^2 R^4$ (quadrature relative error $2.30 \times 10^{-16}$), Euclidean on-shell action $I_E = -4\pi^2 \bar{M}_{\mathrm{Pl}}^2 R^2$, and Gibbons--Hawking de~Sitter horizon entropy
+\begin{equation}
+S_{\mathrm{dS}} = -2 I_E = \frac{A_H}{4 G_N} = \frac{8\pi^2 \bar{M}_{\mathrm{Pl}}^2}{H^2}.
+\label{eq:gibbons_hawking}
+\end{equation}
+Combining Eq.~\eqref{eq:gibbons_hawking} with the slow-roll primordial tensor spectrum $A_t = r A_s = 2 H^2 / (\pi^2 \bar{M}_{\mathrm{Pl}}^2)$ yields an exact, model-independent conservation law linking Euclidean horizon thermodynamics to CMB observables (verified to $2.22 \times 10^{-16}$ in Modules~57 and~61):
+\begin{equation}
+S_{\mathrm{dS}} \cdot A_s \cdot r = 16 \qquad \Longleftrightarrow \qquad R_{\mathrm{dS}} \bar{M}_{\mathrm{Pl}} = \sqrt{\frac{2}{\pi^2 A_s r}}.
+\label{eq:sds_as_r_16}
+\end{equation}
+Using Planck~2018 $A_s = 2.10 \times 10^{-9}$~\cite{Planck2018} and BICEP/Keck~2018 $r < 0.036$~\cite{BK18}, Eq.~\eqref{eq:sds_as_r_16} immediately enforces a hard observational lower bound on the initial no-boundary horizon entropy and radius: $S_{\mathrm{dS}} \ge 2.116 \times 10^{11}$ and $R_{\mathrm{dS}} \ge 5.177 \times 10^4\,\bar{M}_{\mathrm{Pl}}^{-1}$. At the Witness~B plateau attractor ($r = 0.003504$), this sharpens to $S_{\mathrm{dS}} = 2.175 \times 10^{12}$ and $R_{\mathrm{dS}} = 1.660 \times 10^5\,\bar{M}_{\mathrm{Pl}}^{-1}$.
+
+\paragraph{Sakharov 1-Loop Minimal $R^2$ Species No-Go.}
+Before constructing the coherence-field inflaton, we rigorously test whether pure 1-loop Sakharov induced $R^2$ gravity~\cite{Starobinsky1980} from the Witness~B bulk spectrum alone can generate the observed COBE/Planck scalar amplitude $A_s = 2.10 \times 10^{-9}$. In the normalization $\mathcal{L} \supset \frac{1}{2}\bar{M}_{\mathrm{Pl}}^2 R + \frac{1}{2}\alpha_R R^2$, reproducing $A_s$ on the Starobinsky plateau fixes the scalaron mass $M = 2.970 \times 10^{13}\,\mathrm{GeV}$, plateau height $V_0^{1/4} = 7.915 \times 10^{15}\,\mathrm{GeV}$ ($V_0/\bar{M}_{\mathrm{Pl}}^4 = 1.116 \times 10^{-10}$), and $R^2$ coefficient
+\begin{equation}
+\alpha_R^{\mathrm{req}} = \frac{\bar{M}_{\mathrm{Pl}}^2}{6 M^2} = 1.120 \times 10^9.
+\label{eq:alpha_r_req}
+\end{equation}
+Because a single minimally coupled real scalar contributes only $c_1 = (1152\pi^2)^{-1} = 8.795 \times 10^{-5}$ per unit $\ln(\Lambda^2/\mu^2)$ to $\alpha_R$ (at most $1.013 \times 10^{-3}$ for $\ln(\bar{M}_{\mathrm{Pl}}/H_*) \approx 11.5$, or $2.11 \times 10^{-3}$ using the full $\ln(\bar{M}_{\mathrm{Pl}}^2/H_*^2) = 2\ln(\bar{M}_{\mathrm{Pl}}/H_*) \approx 24.0$), Module~61 (\leanid{primordial_horizon_sakharov_nogo_and_unitarity_corridor}) and \texttt{EXP-LP-059} prove a sharp species no-go: matching Eq.~\eqref{eq:alpha_r_req} via minimal 1-loop induced gravity requires
+\begin{align}
+N_{\mathrm{eff}} &> 9.87 \times 10^{11} \qquad (\text{Mod.~61 floor},\;\alpha_R \ge 10^9), \nonumber \\
+N_{\mathrm{eff}} &= 1.106 \times 10^{12} \qquad (\text{\texttt{EXP-LP-059}},\;\alpha_R^{\mathrm{req}} = 1.120 \times 10^9),
+\label{eq:sakharov_nogo}
+\end{align}
+and $N_{\mathrm{scalar}}^{\mathrm{min}} = 1.274 \times 10^{13}$ per unit log---exceeding the Witness~B $4$-Diamond bulk species count ($N_{\mathrm{species}} \approx 838$ at $N_5 = 35$) by a factor of $1.52 \times 10^{10}$ per unit log, $1.32 \times 10^9$ at $\ln(\bar{M}_{\mathrm{Pl}}/H_*) \approx 11.5$, and still $> 5 \times 10^8\times$ even with the full $\ln(\bar{M}_{\mathrm{Pl}}^2/H_*^2) \approx 24.0$. Pure minimal 1-loop Sakharov $R^2$ inflation is therefore cleanly ruled out by our own arithmetic, directing the dynamics instead to the non-minimal coherence order parameter $K$.
+
+\paragraph{Conformal-Kinetic $F_{\mathrm{Bessel}}(K)$ Attractor and Metric-Formalism Unitarity Corridor.}
+In the Jordan frame, the dimensionless coherence stiffness $K$ carries canonical kinetic normalization and couples non-minimally to the Ricci scalar through the exact Bessel Coherence Capital $F_{\mathrm{Bessel}}(K) \equiv K R_0(K) = K I_1(K)/I_0(K)$ of Eq.~\eqref{eq:coherence_capital} (matching Module~47 \leanid{F_Bessel_eq} and \texttt{EXP-LP-055}/\texttt{059}):
+\begin{equation}
+\begin{gathered}
+\mathcal{L}_J = \sqrt{-g}\left[\frac{\bar{M}_{\mathrm{Pl}}^2}{2}\Omega(K)\,R - \frac{\bar{M}_{\mathrm{Pl}}^2}{2}\,g^{\mu\nu}\partial_\mu K\,\partial_\nu K - \lambda_K \bar{M}_{\mathrm{Pl}}^4\,F_{\mathrm{Bessel}}(K)^2\right], \\
+\Omega(K) = 1 + \xi_K F_{\mathrm{Bessel}}(K).
+\end{gathered}
+\label{eq:jordan_bessel_inflation}
+\end{equation}
+Transforming to the Einstein frame via $\tilde{g}_{\mu\nu} = \Omega(K) g_{\mu\nu}$ produces the canonical inflaton $\phi(K)$ (with exact Jacobian $\mathrm{d}(\phi/\bar{M}_{\mathrm{Pl}})/\mathrm{d}K = \sqrt{\Omega^{-1} + \frac{3}{2}(\Omega'/\Omega)^2}$) and plateau potential $V_E(\phi) = (\lambda_K \bar{M}_{\mathrm{Pl}}^4/\xi_K^2)\,\hat{V}(K(\phi))$ with $\hat{V}(K) = [\xi_K F_{\mathrm{Bessel}}(K)/(1 + \xi_K F_{\mathrm{Bessel}}(K))]^2$. As verified numerically across $\xi_K \in [0.1, 10^4]$ in \texttt{EXP-LP-055}, for $\xi_K \gtrsim 10$ the canonical field mapping converges exponentially onto the exact $\alpha_{\mathrm{att}} = 1$ Starobinsky--Higgs plateau~\cite{Starobinsky1980,BezrukovShaposhnikov2008}, with RMS deviation $< 2.7 \times 10^{-3}$ at $\xi_K = 100$ and $< 5.3 \times 10^{-4}$ at $\xi_K = 10^4$. At pivot $N_* = 55$, the slow-roll and exact non-slow-roll second-order Stewart--Lyth ODE predictions are:
+\begin{itemize}
+\item \textbf{Witness~B benchmark ($\xi_K = 212.83$, rounded $\xi_K = 213$ certificate):} $n_s = 0.9650$ ($0.9649$ exact ODE), $r = 0.00350$ ($0.00355$ exact ODE), $\alpha_s = -6.36 \times 10^{-4}$, clearing Planck~2018+BK18 well within $1\sigma$~\cite{Planck2018,BK18} and delivering a $3.50\sigma$ tensor detection at LiteBIRD~\cite{LiteBIRD2023} and $5.84\sigma$ at CMB-S4 (rising to $3.5\text{--}4.7\sigma$ and $7.2\text{--}9.4\sigma$ across the full reheating and supercooling window below).
+\item \textbf{Minimal coupling ($\xi_K = 1$):} $n_s = 0.9713$, $r = 0.0104$ ($0.0105$ exact ODE), cleanly intersecting the ACT~DR6+DESI preference for slightly bluer tilt~\cite{ACTDR6} while remaining strongly detectable by LiteBIRD ($>10\sigma$).
+\end{itemize}
+
+Crucially, the 2D Metric vs.\ Palatini unitarity phase map computed in Module~61 and \texttt{EXP-LP-059} resolves the well-known perturbative unitarity crisis of Standard Model Higgs inflation~\cite{Bezrukov2011Unitarity}. In the Metric formalism, graviton-mediated scattering sets the vacuum cutoff $\Lambda_{\mathrm{Metric}} = \bar{M}_{\mathrm{Pl}}/\xi_K$ (compared to $\Lambda_{\mathrm{Palatini}} = \bar{M}_{\mathrm{Pl}}/\sqrt{\xi_K}$ in Palatini gravity). Demanding that the cutoff exceed both the inflationary Hubble rate $H_{\mathrm{inf}}$ and the reheating energy scale $V_0^{1/4}$ imposes a sharp Metric reheating wall at
+\begin{equation}
+\xi_{K,\mathrm{wall}}^{\mathrm{Metric}} = \frac{\bar{M}_{\mathrm{Pl}}}{V_0^{1/4}} = 307.61 \qquad \Longleftrightarrow \qquad \lambda_K^{\mathrm{wall}} = 1.057 \times 10^{-5}.
+\label{eq:metric_reheating_wall}
+\end{equation}
+Standard Model Higgs inflation ($\lambda_K \approx 1.12 \times 10^{-2}$, $\xi_K = 10^4$) breaches this Metric reheating wall by a factor of $32.5\times$ ($\Lambda_{\mathrm{Metric}}/V_0^{1/4} = 0.0308 < 1$). By contrast, Witness~B's natural 2-loop radiative quartic scale $\lambda_K = (\alpha_U / (4\pi))^2 = 5.062 \times 10^{-6}$ (using Witness~B's exact 2-loop unified coupling $1/\alpha_U = 35.371$) places the Planck-normalized ridge at $\xi_K = 212.83 < 307.61$, clearing \emph{both} Metric inflationary unitarity and Metric reheating unitarity simultaneously:
+\begin{equation}
+\frac{\Lambda_{\mathrm{Metric}}}{H_{\mathrm{inf}}} = 769.9 \gg 1 \;\; (769.3 \text{ at } \xi_K = 213), \qquad \frac{\Lambda_{\mathrm{Metric}}}{V_0^{1/4}} = 1.445 > 1 \quad \left(\frac{\Lambda_{\mathrm{Palatini}}}{V_0^{1/4}} = 21.08\right).
+\label{eq:witness_b_unitarity_clear}
+\end{equation}
+Table~\ref{tab:inflation_unitarity} summarizes the unitarity benchmarks across the $(\lambda_K, \xi_K)$ plane.
+
+\begin{table}[htbp]
+\centering
+\caption{Metric vs.\ Palatini unitarity and CMB observables along the Planck-normalized $F_{\mathrm{Bessel}}(K)$ ridge at $N_* = 55$ (\texttt{EXP-LP-055}, \texttt{EXP-LP-059}, Module~61). Witness~B's 2-loop quartic $\lambda_K = (\alpha_U/(4\pi))^2 = 5.062 \times 10^{-6}$ clears both Metric inflation and Metric reheating unitarity ($\Lambda_{\mathrm{Metric}}/H_{\mathrm{inf}} = 769.9$ at $\xi_K = 212.83$, $769.3$ at the rounded $\xi_K = 213$ certificate), whereas SM Higgs inflation violates the Metric reheating wall by $32.5\times$.}
+\label{tab:inflation_unitarity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Benchmark Point & $\xi_K$ & $\lambda_K$ & $n_s$ & $r$ & $\Lambda_{\mathrm{Metric}}/H_{\mathrm{inf}}$ & $\Lambda_{\mathrm{Metric}}/V_0^{1/4}$ & $\Lambda_{\mathrm{Palatini}}/V_0^{1/4}$ \\
+\midrule
+Minimal coupling ($\xi_K = 1$) & $1.00$ & $3.72 \times 10^{-10}$ & $0.9713$ & $0.01041$ & $89{,}767$ & $227.7$ & $227.7$ \\
+\textbf{Witness~B 2-loop ridge} & $\mathbf{212.83}$ & $\mathbf{5.06 \times 10^{-6}}$ & $\mathbf{0.9650}$ & $\mathbf{0.00350}$ & $\mathbf{769.9}$ & $\mathbf{1.445}$ & $\mathbf{21.08}$ \\
+Metric reheating wall & $307.61$ & $1.06 \times 10^{-5}$ & $0.9650$ & $0.00350$ & $532.8$ & $1.000$ & $17.54$ \\
+SM Higgs inflation ($\xi_K = 10^4$) & $10{,}000$ & $1.12 \times 10^{-2}$ & $0.9650$ & $0.00350$ & $16.40$ & $0.0308$ (\textbf{fails $32.5\times$}) & $3.077$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Live Reheating Boltzmann ODE into the Melted $K = 0$ $\mathrm{AdS}_5$ Black Brane.}
+At the end of inflation ($\phi_{\mathrm{end}} = 0.615\,\bar{M}_{\mathrm{Pl}}$, $H_{\mathrm{end}} = 7.18 \times 10^{12}\,\mathrm{GeV}$), coherent inflaton oscillations ($\langle w\rangle = 0.015 \approx 0$) decay gravitationally into minimally coupled scalars ($\Gamma_\phi = N_s M^3 / (192\pi \bar{M}_{\mathrm{Pl}}^2)$). Integrating the coupled inflaton--radiation Boltzmann ODEs in \texttt{EXP-LP-055} (covariant energy conservation verified to $2.78\text{--}3.30 \times 10^{-12}$) establishes an unbroken thermodynamic bridge into the 5D $\mathrm{AdS}_5$ black-brane phase:
+\begin{itemize}
+\item \textbf{Minimal SM Higgs decay ($N_s = 4$, $g_* = 106.75$, $\Gamma_\phi = 29.30\,\mathrm{GeV}$):} $T_{\max} = 1.961 \times 10^{12}\,\mathrm{GeV}$, completing reheating after $\Delta N_{\mathrm{reh}} = 17.73$ $e$-folds at $T_{\mathrm{reh}} = 2.925 \times 10^9\,\mathrm{GeV} = 6.32 \times 10^5\,T_c$.
+\item \textbf{Full Witness~B scalar sector ($7\Sigma_3 + 5\Sigma_8 + 1 S + H$, $N_s = 66$, $g_* = 168.75$, $\Gamma_\phi = 483.4\,\mathrm{GeV}$):} $T_{\max} = 3.525 \times 10^{12}\,\mathrm{GeV}$, completing reheating after $\Delta N_{\mathrm{reh}} = 15.86$ $e$-folds at $T_{\mathrm{reh}} = 1.060 \times 10^{10}\,\mathrm{GeV} = 2.29 \times 10^6\,T_c$.
+\end{itemize}
+Across the entire reheating band $T_{\mathrm{reh}} \in [2.93 \times 10^9,\,1.06 \times 10^{10}]\,\mathrm{GeV} > 6 \times 10^5\,T_c$, the $\mathrm{AdS}_5$ black-brane free energy overwhelms the confined vacuum energy by $|F_{\mathrm{BB}}(T_{\mathrm{reh}})/E_{\mathrm{vac}}| = 1.59 \times 10^{23}\text{--}2.74 \times 10^{25} \gg 1$, guaranteeing that the IR brane begins completely melted behind the 5D black-brane horizon ($K = 0$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig63_no_boundary_genesis_coherence_inflation_and_reheating.png}
+\caption{No-boundary $S^4$ genesis, $F_{\mathrm{Bessel}}(K)$ non-minimal plateau inflation, exact non-slow-roll CMB observables vs.\ Planck~2018+BK18 and ACT~DR6+DESI, cross-epoch supercooling shift $\Delta N_{\mathrm{SC}}$, and live coupled reheating Boltzmann ODE heating into the melted $K = 0$ $\mathrm{AdS}_5$ black-brane phase (\texttt{EXP-LP-055}, Module~57).}
+\label{fig:genesis_inflation}
+\end{figure}
+
+%==============================================================================
+\subsection{5D \texorpdfstring{$\mathrm{AdS}_5$}{AdS5} Hawking--Page Cosmic Crystallization and Primordial Gravitational Waves}\label{sec:ads5_gw}
+%==============================================================================
+
+\paragraph{Black-Brane Thermodynamics and Live Thick-Wall $O(3)/O(4)$ Bounce Shooting.}
+As the melted $K = 0$ $\mathrm{AdS}_5$--Schwarzschild plasma cools from $T_{\mathrm{reh}} \sim 10^{10}\,\mathrm{GeV}$ toward the TeV scale, its free energy density follows exact 5D black-brane thermodynamics~\cite{CreminelliNicolisRattazzi2002},
+\begin{equation}
+F_{\mathrm{BB}}(T) = -c_{\mathrm{BB}}\,T^4, \qquad c_{\mathrm{BB}} = \frac{\pi^2}{8}\,N^2, \qquad s_{\mathrm{BB}} = 4 c_{\mathrm{BB}} T^3, \qquad \rho_{\mathrm{BB}} = 3 c_{\mathrm{BB}} T^4,
+\label{eq:ads5_bb_thermo}
+\end{equation}
+with exact Legendre duality and conformal equation of state $p_{\mathrm{BB}} = \rho_{\mathrm{BB}}/3$ verified to machine zero in Module~56 (\texttt{EXP-LP-054}). The confined Randall--Sundrum / Coherence-Lattice phase is governed by the Rattazzi--Zaffaroni dilaton potential~\cite{RattazziZaffaroni2001} stabilized by the Goldberger--Wise / \texttt{Spine.clr} corridor:
+\begin{equation}
+V_{\mathrm{dil}}(\chi) = \kappa\,\chi^4 \left[\frac{4}{4 + \epsilon}\left(\frac{\chi}{\chi_*}\right)^{\epsilon} - 1\right], \qquad E_{\mathrm{vac}} = -V_{\mathrm{dil}}(\chi_*) = \frac{\epsilon}{4 + \epsilon}\,\kappa\,\chi_*^4,
+\label{eq:rz_dilaton}
+\end{equation}
+where $\chi_* = \Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$ for Witness~B, $\kappa = \kappa_{\mathrm{IR}} Z_\chi$ with RS1 kinetic normalization $Z_\chi = 24 M_5^3 / k^3 = 3 N^2 / (2\pi^2)$, and the critical Hawking--Page temperature is
+\begin{equation}
+T_c = \left(\frac{\epsilon\,\kappa}{(4 + \epsilon)\,c_{\mathrm{BB}}}\right)^{1/4}\chi_* = 4.629\,\mathrm{TeV} \qquad (\text{at }\epsilon = \epsilon_{\mathrm{half}} = 0.06155,\;\kappa_{\mathrm{IR}} = 1).
+\label{eq:tc_ads5}
+\end{equation}
+Because the dilaton potential is nearly conformal ($\epsilon \ll 1$), the phase transition is strongly first-order and supercooled ($T_n \ll T_c$). In \texttt{EXP-LP-054} and \texttt{EXP-LP-058}, we solve the full thick-wall $O(3)$ and $O(4)$ Euclidean bounce ODEs via live adaptive \texttt{DOP853} shooting with boundary transversality checks rather than relying on thin-wall approximations. Across all computed bounces, the Derrick virial identity $T_{\mathrm{kin}} + \frac{d}{d-2} V_{\mathrm{pot}} = 0$ ($O(3)$) and $T_{\mathrm{kin}} + 2 V_{\mathrm{pot}} = 0$ ($O(4)$) holds to a maximum relative error of $1.78 \times 10^{-6}$ (and to $2.4\text{--}4.5 \times 10^{-11}$ on the soluble quartic thin-wall benchmark).
+
+\paragraph{Stochastic Gravitational-Wave Background and the Sharp CMB $\times$ LISA/ET/CE Cross-Epoch Test.}
+Bubble nucleation at $T_n$, hydrodynamic expansion under next-to-leading-order (NLO) B\"odeker--Moore transition-radiation friction~\cite{BodekerMoore2017} (comparing equilibrium Lorentz factor $\gamma_{\mathrm{eq}}$ against the runaway collision factor $\gamma_*$), and acoustic shock-time suppression $\Upsilon(\tau_{\mathrm{sw}})$ are unified via the exact 3-parameter Caprini~2020 spectral framework~\cite{Caprini2020,LISA2017}. Simultaneously, the latent entropy injected at reheating, $\Delta_{\mathrm{dil}} = s_{\mathrm{SM}}(T_{\mathrm{rh}})/s_{\mathrm{BB}}(T_n)$, shifts the inflationary CMB pivot $e$-fold number downward by
+\begin{equation}
+\Delta N_{\mathrm{SC}} = \frac{1}{3}\ln \Delta_{\mathrm{dil}},
+\label{eq:delta_n_sc}
+\end{equation}
+directly coupling mHz--Hz gravitational-wave amplitude to the CMB scalar spectral index $n_s$ and tensor-to-scalar ratio $r$!
+
+This cross-epoch link cleanly separates the two branches of the \texttt{Spine.clr} hierarchy (\texttt{EXP-LP-054}, \texttt{EXP-LP-055}, and \texttt{EXP-LP-058}, Table~\ref{tab:gw_cmb_branches}):
+\begin{enumerate}
+\item \textbf{Pure Zero-Knob $(5,7)$ Coordination Branch ($\epsilon_{\mathrm{coord}} = 0.01807$, $R_{\mathrm{coord}} = K_{5\mathrm{D}}/K_{4\mathrm{D}} = 1.8789$):} The CNR nucleation ceiling sits at $N_{\max} = 3.54$ ($\kappa_{\mathrm{IR}} = 1$). Across $N \in [1.8, 3.2]$, reheating sits at $T_{\mathrm{rh}} = 1.99\text{--}2.65\,\mathrm{TeV}$ with LISA SNR $6.05 \times 10^3\text{--}7.32 \times 10^5$. For $N \in [1.8, 2.5]$, supercooling shifts $N_*$ by only $\Delta N_{\mathrm{SC}} = 1.36\text{--}3.52$, preserving Planck-optimal $n_s = 0.961\text{--}0.963$ alongside massive LISA SNR ($6.1 \times 10^3\text{--}4.3 \times 10^5$). Pushing to $N = 3.2$ activates next-generation terrestrial detectors (ET-D $\mathrm{SNR} = 15.2$, CE-40km $\mathrm{SNR} = 35.1$, LISA $\mathrm{SNR} = 3.48 \times 10^5$) while red-shifting $n_s$ to $0.957\text{--}0.959$.
+\item \textbf{Critical-Brane $10\times$ Branch ($\epsilon_{\mathrm{half}} = 0.06155$, $N_{\max} = 5.96$):} Moderate supercooling ($N = 2.0\text{--}3.5$, $O(3)$ sound-wave dominated) delivers LISA SNR $14.1\text{--}7.51 \times 10^4$ with $\Delta N_{\mathrm{SC}} = 0.62\text{--}2.60$ and $n_s = 0.960\text{--}0.964$. At the \texttt{EXP-LP-051} heat-kernel point $N = 5.85$ ($O(4)$ runaway bubble-collision regime, $\alpha_{\mathrm{PT}} = 4.99 \times 10^{14}$, $\beta/H = 8.05$, $T_{\mathrm{rh}} = 4.85\,\mathrm{TeV}$, $f_{\mathrm{peak}} = 1.48\,\mathrm{mHz}$, $\Omega_{\mathrm{GW}} h^2 = 1.95 \times 10^{-8}$), the signal saturates LISA ($\mathrm{SNR} = 1.24 \times 10^6$), DECIGO ($6.96 \times 10^7$), ET-D ($54.1$), and CE-40km ($124.6$), while its huge entropy dilution ($\Delta_{\mathrm{dil}} = 7.66 \times 10^{10}$, $\Delta N_{\mathrm{SC}} = 8.35$) pulls $n_s$ down to $0.955\text{--}0.959$ ($r = 0.0047$) --- creating a decisive joint CMB $\times$ GW falsification test.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-epoch gravitational-wave and CMB observables for the $\mathrm{AdS}_5$ Hawking--Page cosmic crystallization transition at Witness~B ($\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$, $\kappa_{\mathrm{IR}} = 1$; \texttt{EXP-LP-054}, \texttt{EXP-LP-055}, \texttt{EXP-LP-058}). CMB $n_s$ ranges bracket minimal SM ($N_s = 4$) to full Witness~B ($N_s = 66$) gravitational reheating.}
+\label{tab:gw_cmb_branches}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Branch & $N$ & Mode & $T_{\mathrm{rh}}$ [TeV] & $\beta/H$ & $\Delta N_{\mathrm{SC}}$ & LISA SNR & ET-D / CE SNR & CMB $n_s$ & CMB $r$ \\
+\midrule
+Pure $(5,7)$ ($\epsilon_{\mathrm{coord}} = 0.01807$) & $1.8$ & $O(3)$ & $1.99$ & $70.3$ & $1.36$ & $6.05 \times 10^3$ & $0.03 / 0.05$ & $0.9614\text{--}0.9633$ & $0.0039\text{--}0.0043$ \\
+Pure $(5,7)$ ($\epsilon_{\mathrm{coord}} = 0.01807$) & $2.5$ & $O(3)$ & $2.34$ & $22.3$ & $3.52$ & $4.30 \times 10^5$ & $0.06 / 0.10$ & $0.9597\text{--}0.9618$ & $0.0042\text{--}0.0046$ \\
+Pure $(5,7)$ ($\epsilon_{\mathrm{coord}} = 0.01807$) & $3.0$ & $O(4)$ & $2.56$ & $18.1$ & $6.17$ & $7.32 \times 10^5$ & $0.08 / 0.14$ & $0.9574\text{--}0.9598$ & $0.0046\text{--}0.0052$ \\
+Pure $(5,7)$ ($\epsilon_{\mathrm{coord}} = 0.01807$) & $3.2$ & $O(4)$ & $2.65$ & $15.0$ & $7.05$ & $3.48 \times 10^5$ & $15.2 / 35.1$ & $0.9566\text{--}0.9590$ & $0.0048\text{--}0.0054$ \\
+\midrule
+Critical $10\times$ ($\epsilon_{\mathrm{half}} = 0.06155$) & $2.0$ & $O(3)$ & $2.92$ & $194.6$ & $0.62$ & $14.1$ & $0.03 / 0.05$ & $0.9619\text{--}0.9646$ & $0.0036\text{--}0.0042$ \\
+Critical $10\times$ ($\epsilon_{\mathrm{half}} = 0.06155$) & $3.5$ & $O(3)$ & $3.75$ & $27.5$ & $2.60$ & $7.51 \times 10^4$ & $0.12 / 0.20$ & $0.9604\text{--}0.9637$ & $0.0038\text{--}0.0045$ \\
+Critical $10\times$ ($\epsilon_{\mathrm{half}} = 0.06155$) & $4.5$ & $O(4)$ & $4.25$ & $26.9$ & $4.52$ & $6.12 \times 10^4$ & $0.14 / 0.25$ & $0.959\text{--}0.9624$ & $0.0041\text{--}0.0048$ \\
+Critical $10\times$ ($\epsilon_{\mathrm{half}} = 0.06155$) & $5.85$ & $O(4)$ run. & $4.85$ & $8.05$ & $8.35$ & $1.24 \times 10^6$ & $54.1 / 124.6$ & $0.955\text{--}0.9595$ & $0.0047\text{--}0.0055$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Honest CNR Eternal-Inflation Trap and Cold Electroweak Baryogenesis No-Go.}
+Two crucial negative results emerge from \texttt{EXP-LP-054} and Module~56. First, in strict 5D perturbative gravity ($k \le M_5$), the holographic number of colors obeys $N \ge 4\pi \approx 12.57$. Because the live bounce actions scale as $S_3/T, S_4 \propto N^2$, our 2D CNR phase map~\cite{CreminelliNicolisRattazzi2002} confirms that $N \ge 12.57$ lies above the percolation ceiling $N_{\max} = 5.96$ at $\epsilon_{\mathrm{half}}$ (and even above $N_{\max} = 9.42$ at $\epsilon = 0.35$). Thus the $N = 5.85$ ($k/M_5 = 1.66$) and $N = 2.75$ ($k/M_5 = 2.75$) solutions complete nucleation cleanly, whereas a strictly perturbative $k \le M_5$ throat would be trapped in eternal inflation unless aided by stronger IR backreaction or a late QCD trigger. Second, every completed Witness~B benchmark reheats to $T_{\mathrm{rh}} = 2.92\text{--}4.85\,\mathrm{TeV}$, exceeding the lattice-QCD electroweak sphaleron freeze-out temperature $T_{\mathrm{EW}} = 131.7\,\mathrm{GeV}$~\cite{DOnofrio2014} by factors of $22.2\text{--}36.8\times$. Attempting to force $T_{\mathrm{rh}} \le T_{\mathrm{EW}}$ for cold electroweak baryogenesis requires $\kappa_{\mathrm{IR}} \le 2.07 \times 10^{-6}$, which drives the bounce action to $S_4 > 1.71 \times 10^7 \gg S_{\mathrm{crit}} \approx 140$ and traps the universe in eternal inflation. Active post-reheating sphalerons therefore wipe out any pure $(B+L)$ electroweak asymmetry and uniquely select post-crystallization TeV-scale $(B - L)$ resonant leptogenesis (Section~\ref{sec:neutrinos_leptogenesis}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig62_cosmic_coherence_ascent_bounce_gw_lisa_and_baryogenesis.png}
+\caption{5D $\mathrm{AdS}_5$ Hawking--Page cosmic crystallization: live thick-wall $O(3)/O(4)$ dilaton bounce profiles (virial error $\le 1.78 \times 10^{-6}$), Creminelli--Nicolis--Rattazzi eternal-inflation phase map, Caprini~2020 stochastic gravitational-wave spectra vs.\ LISA, DECIGO, ET-D, CE-40km, and LIGO~O5, and the post-reheating sphaleron-washout audit (\texttt{EXP-LP-054}, Module~56).}
+\label{fig:gw_bounce}
+\end{figure}
+
+%==============================================================================
+\subsection{Dark Matter: Thermal Singlet \texorpdfstring{$S$}{S} Plateau, Re-Thermalization Cliff, and PBH Microlensing}\label{sec:dark_matter}
+%==============================================================================
+
+\paragraph{Exact Mass- and Coupling-Independent Direct-Detection Invariant.}
+The unique Diophantine $\mathrm{Str}[1] = 0$ Witness~B spectrum $(7, 5, 1)$ contains exactly one gauge-singlet real scalar $S$, stabilized by reflection $\mathbb{Z}_2$ parity and interacting with the Standard Model exclusively via the renormalizable Higgs portal $\mathcal{L} \supset -\frac{1}{2}\lambda_{HS} S^2 |H|^2$. In the heavy-singlet regime ($m_S \gg m_h, m_t$), the $s$-wave thermal annihilation cross-section into all four Higgs/Goldstone degrees of freedom ($hh, W^+W^-, ZZ$) approaches $\langle\sigma v\rangle_{\mathrm{heavy}} \to \lambda_{HS}^2 / (4\pi m_S^2)$, while the spin-independent nucleon scattering cross-section scales identically as $\sigma_{\mathrm{SI}} \to \lambda_{HS}^2 f_N^2 m_N^4 / (\pi m_h^4 m_S^2)$. Dividing the two cancels \emph{both} the unknown singlet mass $m_S$ and portal coupling $\lambda_{HS}$ identically (Module~58, \texttt{EXP-LP-056}, verified to $1.80 \times 10^{-16}$):
+\begin{equation}
+\frac{\sigma_{\mathrm{SI}}}{\langle\sigma v\rangle_{\mathrm{heavy}}} = \frac{4 f_N^2 m_N^4}{m_h^4} = 1.137 \times 10^{-9} \quad \Longrightarrow \quad \sigma_{\mathrm{SI}}^{\mathrm{plateau}} = \frac{4 f_N^2 m_N^4}{m_h^4}\,\frac{c_{\mathrm{th}}}{\Omega_{\mathrm{obs}} h^2} = 8.342 \times 10^{-46}\,\mathrm{cm}^2,
+\label{eq:singlet_plateau}
+\end{equation}
+for nucleon Higgs-coupling form factor $f_N = 0.30$ and observed dark-matter abundance $\Omega_{\mathrm{obs}} h^2 = 0.120$~\cite{Planck2018}.
+
+\paragraph{Live Stiff Boltzmann Freeze-Out, LZ~2024 Reopening, and DARWIN/XLZD Discovery Reach.}
+Solving the full 4-channel ($hh, W^+W^-, ZZ, f\bar{f}$) stiff \texttt{Radau} Boltzmann freeze-out ODE across 45 mass points ($55\,\mathrm{GeV}$ to $50\,\mathrm{TeV}$, reproducing the SM Higgs width $\Gamma_h = 3.97\,\mathrm{MeV}$ vs.\ PDG $4.07\,\mathrm{MeV}$) confirms the exact plateau ($\sigma_{\mathrm{SI}} = 8.39 \times 10^{-46}\,\mathrm{cm}^2$ at $5\,\mathrm{TeV}$, gently rising via logarithmic $x_f$ running to $8.76 \times 10^{-46}\,\mathrm{cm}^2$ at $22.27\,\mathrm{TeV}$). Confronting this rigid prediction with direct-detection bounds yields a remarkably clean window:
+\begin{itemize}
+\item \textbf{LZ~2024 exclusion and TeV reopening:} Real LZ~2024 data~\cite{LZ2024} excludes the thermal singlet across $65\,\mathrm{GeV} \le m_S \le 3.453\,\mathrm{TeV}$ (leaving only the fine-tuned Higgs-resonance funnel near $m_S \approx 62.6\,\mathrm{GeV}$ where $\lambda_{HS} = 5.48 \times 10^{-4}$ and $\sigma_{\mathrm{SI}} = 6.54 \times 10^{-49}\,\mathrm{cm}^2$). Above $m_S = 3.453\,\mathrm{TeV}$, the linear LZ upper limit ($\propto m_S$) rises above the flat plateau, reopening the entire Witness~B corridor $3.45\text{--}22.27\,\mathrm{TeV}$! Perturbativity $\lambda_{HS} < 2\pi$ holds up to $19.96\,\mathrm{TeV}$ ($\lambda_{HS} < 4\pi$ up to $39.44\,\mathrm{TeV}$), well below the exact identical-boson ($S_i = 2$) partial-wave unitarity ceiling $169.3\text{--}208.7\,\mathrm{TeV}$ (versus the Griest--Kamionkowski $S_i = 1$ bound $147.6\,\mathrm{TeV}$~\cite{GriestKamionkowski1990}). Moreover, freeze-out occurs at $T_f \approx m_S/25 = 138\text{--}891\,\mathrm{GeV} < T_{\mathrm{rh}} = 4.85\,\mathrm{TeV}$, so thermal freeze-out happens cleanly \emph{after} $\mathrm{AdS}_5$ crystallization.
+\item \textbf{DARWIN/XLZD decisive coverage:} Next-generation liquid-xenon detectors~\cite{DARWIN2016} cover the entire $3.45\text{--}22.27\,\mathrm{TeV}$ Witness~B window with $6.56\times\text{--}33.18\times$ discovery reach ($16.66\times$ at $m_S = 8.5\,\mathrm{TeV}$), sitting at least $33.0\times$ above the coherent xenon neutrino fog~\cite{OHare2021} throughout the corridor.
+\item \textbf{Alternative FIMP freeze-in branch:} If the portal coupling is feebly suppressed ($\lambda_{\mathrm{FIMP}} \approx 2.3 \times 10^{-12}\text{--}1.3 \times 10^{-11}$ for $m_S \in [1, 50]\,\mathrm{GeV}$), live Boltzmann integration confirms exact $\Omega_{\mathrm{DM}} h^2 = 0.120$ via resonant $h \to SS$ freeze-in on the $4.85\,\mathrm{TeV}$ bath, with $\sigma_{\mathrm{SI}} \sim 10^{-65}\text{--}10^{-61}\,\mathrm{cm}^2$.
+\end{itemize}
+
+\paragraph{Honest Supercooling Re-Thermalization Cliff ($\Sigma_3$ Kill vs.\ Heavy KK-Parity Survival).}
+Because Witness~B also contains seven $SU(2)_L$ triplet scalars $\Sigma_3$ at $M_{\mathrm{thr}} = 22.27\,\mathrm{TeV}$, one might hope that supercooling dilution $\Delta_{\mathrm{dil}}$ from Section~\ref{sec:ads5_gw} rescues an otherwise overclosed neutral $\Sigma_3^0$ component (whose standard thermal relic overcloses by $59.0\times$ as a Majorana wino, $71.8\times$ as a Sommerfeld-enhanced real scalar, or $121.0\times$ perturbatively). Our live post-reheating Boltzmann ODE sweep in \texttt{EXP-LP-056} uncovers a brutally sharp \emph{re-thermalization cliff} at $T_{\mathrm{rh}}^{\mathrm{cliff}} = 0.817\,\mathrm{TeV}$:
+\begin{equation}
+T_{\mathrm{rh}} \le 0.75\,\mathrm{TeV} \implies \frac{\Omega_{\Sigma_3}}{\Omega_{\mathrm{obs}}} \approx 0.993, \quad T_{\mathrm{rh}} = 4.85\,\mathrm{TeV} \implies \frac{\Omega_{\Sigma_3}}{\Omega_{\mathrm{obs}}} = 72.66 \;\; (\text{full re-thermalization}).
+\label{eq:sigma3_cliff}
+\end{equation}
+Because $T_{\mathrm{rh}} = 2.92\text{--}4.85\,\mathrm{TeV}$ sits far above $0.817\,\mathrm{TeV}$, any stable $22.27\,\mathrm{TeV}$ $\Sigma_3$ fully re-thermalizes after $\mathrm{AdS}_5$ reheating and overcloses the universe by $72.7\times$; hence $\Sigma_3$ must decay promptly via suppressed portals before BBN rather than constituting dark matter. By contrast, super-heavy KK-parity states at $m_{\mathrm{KK}} = 150\text{--}300\,\mathrm{TeV}$ have freeze-out temperatures $T_f = 5.77\text{--}10.71\,\mathrm{TeV} > T_{\mathrm{rh}} = 4.85\,\mathrm{TeV}$, avoiding re-thermalization completely ($\Delta_{\mathrm{dil}} = 13.4$ at $150\,\mathrm{TeV}$ and $\Delta_{\mathrm{dil}} = 2.07$ at $300\,\mathrm{TeV}$ hit $\Omega h^2 = 0.115\text{--}0.120$) and cleanly bypassing the Griest--Kamionkowski unitarity ceiling.
+
+\paragraph{Primordial Black Holes and Subaru HSC Microlensing Separation.}
+During deep supercooling, delayed false-vacuum patches can collapse into primordial black holes (PBHs) via the Gouttenoire--Volansky mechanism~\cite{GouttenoireVolansky2023}. The horizon mass at reheating scales inversely with $T_{\mathrm{rh}}^2$ (Module~58 Part~3, verified to $2.88 \times 10^{-16}$):
+\begin{equation}
+M_H(T_{\mathrm{rh}} = 4.85\,\mathrm{TeV}) = 2.022 \times 10^{-9}\,M_\odot \quad \text{vs.} \quad M_H(500\,\mathrm{TeV}) = 1.902 \times 10^{-13}\,M_\odot,
+\label{eq:pbh_horizon_mass}
+\end{equation}
+a factor of $10{,}628\times$ heavier than the asteroid-mass window ($10^{-16}\text{--}10^{-11}\,M_\odot$) and ten orders of magnitude above the Module~52 Hawking evaporation threshold ($5.14 \times 10^{-19}\,M_\odot$). At $2.02 \times 10^{-9}\,M_\odot$, Subaru HSC microlensing restricts $f_{\mathrm{PBH}} < 1.20 \times 10^{-2}$~\cite{Niikura2019HSC}. Evaluating the exact GV23 light-cone collapse probability across all \texttt{EXP-LP-054} benchmarks yields $f_{\mathrm{PBH}} = 0$ for all $N \le 4.5$ and
+\begin{equation}
+f_{\mathrm{PBH}}(N = 5.85,\,\beta/H = 8.05) = 1.244 \times 10^{-5} \ll 1.20 \times 10^{-2} \qquad (\text{at }\delta_c = 0.50),
+\label{eq:fpbh_witness_b}
+\end{equation}
+dropping to $1.89 \times 10^{-9}$ at conservative $\delta_c = 0.55$ (while transparently noting exponential sensitivity to $\delta_c$: an aggressive $\delta_c = 0.45$ would reach $f_{\mathrm{PBH}} = 0.030$, crossing HSC). Witness~B therefore clears microlensing safely while ruling out $100\%$ PBH dark matter from its $22.27\,\mathrm{TeV}$ throat, leaving the $3.45\text{--}22.3\,\mathrm{TeV}$ thermal singlet $S$ as the primary falsifiable dark-matter target.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig64_dark_matter_singlet_boltzmann_supercooling_and_pbh.png}
+\caption{Dark-matter closure on Witness~B: live 4-channel \texttt{Radau} Boltzmann freeze-out of the $\mathrm{Str}[1] = 0$ real singlet $S$ vs.\ LZ~2024, XENONnT, DARWIN/XLZD, and the xenon neutrino fog; FIMP freeze-in; the $0.817\,\mathrm{TeV}$ $\Sigma_3$ re-thermalization cliff vs.\ surviving $150\text{--}300\,\mathrm{TeV}$ KK-parity states; and GV23 PBH microlensing separation against Subaru HSC (\texttt{EXP-LP-056}, Module~58).}
+\label{fig:dark_matter}
+\end{figure}
+
+%==============================================================================
+\subsection{Neutrinos, \texorpdfstring{$0\nu\beta\beta$}{0nu-beta-beta}, and Zero-Splitting Radiative TeV \texorpdfstring{$(B - L)$}{(B - L)} Resonant Leptogenesis}\label{sec:neutrinos_leptogenesis}
+%==============================================================================
+
+\paragraph{Exact Type-I Seesaw and 10,000-Trial Warped Anarchic PMNS Monte Carlo.}
+Extending the warped $\mathrm{AdS}_5$ bulk fermion geometry of Section~\ref{sec:sm_uniqueness} to the lepton sector with flavor-flat left-handed doublets $c_L = (0.58, 0.56, 0.55)$ naturally generates large PMNS mixing angles alongside the charged-lepton mass hierarchy~\cite{NuFIT6_2024}. In Lean~4 Module~59 and \texttt{EXP-LP-057}, the exact $3 \times 3$ Type-I seesaw Schur congruence $m_\nu = -m_D M_R^{-1} m_D^T$ is verified against 50-digit \texttt{mpmath} $6 \times 6$ Takagi singular-value decomposition to residual $9.10 \times 10^{-23}$ (eigenvalue relative error $4.82 \times 10^{-13}$, and $1.63 \times 10^{-14}$ across 25 Monte Carlo trials). Running $10{,}000$ anarchic $O(1)$ Yukawa trials on Witness~B ($\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$) yields:
+\begin{itemize}
+\item \textbf{Branch~A (Warped Dirac, $c_{\nu_R} = (1.35, 1.30, 1.26)$):} $99.8\%$ Normal Ordering (NO), median $\sin^2\theta_{12} = 0.406$, $\sin^2\theta_{23} = 0.450$, $\sum m_\nu = 0.055\,\mathrm{eV}$, $|J_{\mathrm{PMNS}}| = 0.0238$ ($1{,}168\times$ the warped CKM Jarlskog invariant), and identically vanishing neutrinoless double-beta decay ($m_{\beta\beta} \equiv 0$).
+\item \textbf{Branch~B (Warped TeV Majorana Seesaw, $M_R = \mathrm{diag}(5, 5, 10)\,\mathrm{TeV}$, \allowbreak $c_{\nu_R} = (0.815,\allowbreak 0.795,\allowbreak 0.775)$):} $96.64\%$ NO ($3.36\%$ IO), median $\sin^2\theta_{12} = 0.403$, $\sin^2\theta_{23} = 0.436$, $\sum m_\nu = 0.056\,\mathrm{eV}$, $|J_{\mathrm{PMNS}}| = 0.0237$ ($1{,}160\times$ CKM, inside the exact $U(3)$ ceiling $|J| \le 1/(6\sqrt{3}) = 0.0962$), and PMNS non-unitarity $|\eta| = 2.80 \times 10^{-15}$ --- a factor of $3.57 \times 10^{11}$ below the $10^{-3}$ electroweak/LFV bound.
+\end{itemize}
+
+\paragraph{Universal $0\nu\beta\beta$ Floor and Cosmology Triangulation.}
+Using NuFIT~6.0~\cite{NuFIT6_2024}, Module~59 and \texttt{EXP-LP-057} certify an exact, all-$m_3 \ge 0$ universal lower bound for Inverted Ordering (IO) neutrinoless double-beta decay:
+\begin{equation}
+|m_{\beta\beta}|_{\mathrm{IO}} \ge 18.17\,\mathrm{meV} \; (\text{central}), \quad 14.31\,\mathrm{meV} \; (3\sigma\text{ NuFIT~6.0};\; \text{Mod.~59 floor }15.01 > 14\,\mathrm{meV}).
+\label{eq:0nbb_io_floor}
+\end{equation}
+While KamLAND-Zen~800 currently constrains $|m_{\beta\beta}| < 28\text{--}122\,\mathrm{meV}$~\cite{KamLANDZen2023}, next-generation ton-scale experiments LEGEND-1000 ($9\text{--}21\,\mathrm{meV}$)~\cite{LEGEND1000} and nEXO ($4.7\text{--}20.3\,\mathrm{meV}$)~\cite{nEXO2022} sweep the entire IO band, sharply distinguishing Majorana IO from both Dirac ($m_{\beta\beta} \equiv 0$) and the warped Majorana NO preference (whose exact cancellation funnel spans $m_1 \in [2.40, 6.39]\,\mathrm{meV}$ centrally, with $|m_{\beta\beta}|_{\mathrm{NO}} < 5\,\mathrm{meV}$ for $m_1 \lesssim 1\,\mathrm{meV}$). We explicitly note the cosmological honesty caveat: the DESI~DR1+Planck bound $\sum m_\nu < 0.072\,\mathrm{eV}$~\cite{DESIDR1_2024} (which falls below the IO floor $0.0989\,\mathrm{eV}$ vs.\ NO floor $0.0588\,\mathrm{eV}$) assumes flat $\Lambda\mathrm{CDM}$ and relaxes to $0.16\text{--}0.19\,\mathrm{eV}$ in dynamical $w_0 w_a\mathrm{CDM}$; JUNO~\cite{JUNO2022}, DUNE~\cite{DUNE2020}, Hyper-Kamiokande, and LEGEND-1000/nEXO therefore provide the definitive cosmology-free mass-ordering and Majorana tests.
+
+\paragraph{Exact Zero-Splitting Radiative TeV $(B - L)$ Resonant Leptogenesis.}
+From first-principles electroweak chemical equilibrium ($N_g = 3$ generations, $N_H = 1$ Higgs doublet), Module~59 derives the exact Harvey--Turner sphaleron conversion factor~\cite{HarveyTurner1990} (verified to $7.11 \times 10^{-15}$):
+\begin{equation}
+c_{\mathrm{sph}}(N_g, N_H) = \frac{8 N_g + 4 N_H}{22 N_g + 13 N_H} \;\Big|_{(3,1)} = \frac{28}{79} \approx 0.35443.
+\label{eq:harvey_turner}
+\end{equation}
+At Witness~B's TeV seesaw scale ($M_1 = 5\,\mathrm{TeV}$), hierarchical thermal leptogenesis is blocked by the Davidson--Ibarra bound~\cite{DavidsonIbarra2002}: $\epsilon_1^{\mathrm{DI}} \le 4.92 \times 10^{-13}$, capping $\eta_B^{\mathrm{DI}} \le 1.43 \times 10^{-16}$ --- a deficit of $4.28 \times 10^6\times$ below Planck's $\eta_B = 6.12 \times 10^{-10}$~\cite{Planck2018}. While Pilaftsis--Underwood resonant enhancement~\cite{PilaftsisUnderwood2004} overcomes this deficit whenever the mass splitting $\Delta M = M_2 - M_1$ matches the decay width $\Gamma_N$, hand-tuning $\Delta M/M_1 \sim 10^{-8}\text{--}10^{-13}$ would introduce severe fine-tuning.
+
+Module~60 and \texttt{EXP-LP-058} eliminate this tuning completely via \emph{radiative resonant leptogenesis}~\cite{GonzalezFelipe2004} from exact UV degeneracy $\Delta M(M_U) \equiv 0$ at Witness~B's unification scale $M_U = 4.18 \times 10^{17}\,\mathrm{GeV}$. Because the 1-loop $Y_\nu^\dagger Y_\nu$ renormalization-group mass splitting $\Delta M_{\mathrm{rad}} \simeq [c_{\mathrm{RG}} / (8\pi^2)]\,\allowbreak M_R y_\nu^2 \ln(M_U/M_R)$ and the tree-level decay width $\Gamma_N = M_R y_\nu^2 / (8\pi)$ share the \emph{exact same} $M_R y_\nu^2$ prefactor, both $y_\nu$ and $M_R$ cancel algebraically (verified to $4.29 \times 10^{-16}$ in Module~60):
+\begin{equation}
+\frac{\Delta M_{\mathrm{rad}}}{\Gamma_N} = \frac{c_{\mathrm{RG}}}{\pi}\ln\!\left(\frac{M_U}{M_R}\right) = 10.204 \quad \Longrightarrow \quad R_{\mathrm{PU}} = \frac{\Delta/\Gamma}{1 + (\Delta/\Gamma)^2} = 0.0971.
+\label{eq:radiative_resonant_cancel}
+\end{equation}
+Live coupled 1-loop RG ODEs (\texttt{EXP-LP-058}) verify this cancellation to $1.01 \times 10^{-13}$ in the constant-Yukawa limit and confirm that across \emph{five full decades} of neutrino Yukawa coupling ($y_\nu \in [10^{-6}, 10^{-1}]$), $\Delta/\Gamma_1$ varies by only $0.43\%$ and $R_{\mathrm{PU}}$ by $0.49\%$. Crucially, while $Y_\nu^\dagger Y_\nu$ running alone leaves $M_R$ and $Y_\nu^\dagger Y_\nu$ aligned ($|A_{\mathrm{CP}}| = 4.21 \times 10^{-16}$ with $y_\tau = 0$), the Standard Model $\tau$ Yukawa $y_\tau$ induces radiative CP-phase misalignment ($|A_{\mathrm{CP}}| = 5.07 \times 10^{-6}$ at physical $y_\tau$). Feeding the resulting RG-evolved parameters directly into the live stiff \texttt{Radau} coupled $(N_1, N_{B-L})$ Boltzmann ODEs~\cite{BuchmullerDiBariPlumacher2005} on Witness~B's exact post-crystallization bath ($T_{\mathrm{rh}} = 4.85\,\mathrm{TeV}$, integrating from $z_{\mathrm{rh}} = M_1/T_{\mathrm{rh}} = 1.031$ to sphaleron freeze-out $z_{\mathrm{sph}} = 37.97$) yields:
+\begin{equation}
+y_\nu = 1.110 \times 10^{-6} \;\; (K_1 = 6.44,\,K_2 = 4.55,\,\epsilon_{\mathrm{tot}} = 9.79 \times 10^{-7},\,\kappa = 0.0642) \;\Longrightarrow\; \eta_B = 6.120 \times 10^{-10},
+\label{eq:exact_planck_etab}
+\end{equation}
+matching Planck~2018 identically from exact UV degeneracy $\Delta M(M_U) \equiv 0$, with negligible initial-condition sensitivity ($2.4\%$ between zero and thermal initial $N_1$ at $K = 5.49$, shrinking to $0.025\%$ at $K = 10$ across $M_1 \in [1.5, 15]\,\mathrm{TeV}$). Remarkably, both baryogenesis ($z \sim 1\text{--}38$) and thermal singlet dark-matter freeze-out ($T_f = 138\text{--}891\,\mathrm{GeV}$) operate harmoniously inside the exact same $4.85\,\mathrm{TeV}$ post-crystallization thermal bath! We transparently note the Regime~B boundary: at larger Yukawas ($y_\nu \sim 6 \times 10^{-4}\text{--}10^{-2}$), $\Delta_{\mathrm{rad}}/\Gamma \approx 6.4\text{--}10.2$ remains identically $y_\nu$-independent, but preventing $K \sim 10^6\text{--}10^8$ washout requires an approximate lepton-number-conserving (pseudo-Dirac / inverse-seesaw) texture.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig65_neutrino_seesaw_pmns_0nbb_and_resonant_leptogenesis.png}
+\caption{Warped neutrino sector and resonant leptogenesis on Witness~B: 10,000-trial anarchic Dirac ($99.8\%$ NO) and TeV Majorana seesaw ($96.6\%$ NO) PMNS distributions vs.\ NuFIT~6.0, exact $0\nu\beta\beta$ lobster plot showing the universal $>14.3\,\mathrm{meV}$ IO floor swept by LEGEND-1000/nEXO, and live stiff \texttt{Radau} Boltzmann trajectories hitting $\eta_B = 6.12 \times 10^{-10}$ on the $4.85\,\mathrm{TeV}$ bath (\texttt{EXP-LP-057}, Module~59).}
+\label{fig:neutrinos_lepto}
+\end{figure}
+
+%==============================================================================
+\subsection{Late-Time Dark Energy, Cosmic Birefringence, and Stage-IV Void Lensing}\label{sec:dark_energy_voids}
+%==============================================================================
+
+\paragraph{Exact Kaloper--Padilla Turnaround Ceiling.}
+Because our conserved global coherence budget acts mathematically like Kaloper--Padilla vacuum-energy sequestering~\cite{KaloperPadilla2014,KaloperPadilla2015}, eliminating the $122.9$-order radiative UV cosmological-constant hierarchy down to a residual $\rho_\Lambda = \frac{1}{4}\langle\rho_m\rangle_{4V}$ (absorbing $+10^6\times$ vacuum shifts on live 3D Skyrmions to $2.35 \times 10^{-11}$ in \texttt{EXP-LP-023}), we test the bare turnaround model directly against precision late-time cosmology in Module~61 and \texttt{EXP-LP-023b}/\texttt{059}. Evaluating the global sequestering constraint $\langle R\rangle_{4V} = 0$ on a dust-plus-$\Lambda$ cosmology with constant post-QCD vacuum energy that undergoes a future turnaround at $t_{\mathrm{turn}} \ge t_0$ (a closed $k = +1$ or collapsing extension, since a spatially flat $k = 0$ dust-plus-positive-$\Lambda$ FRW universe maintains $H^2 > 0$ forever and cannot turn around; neglecting spatial curvature prior to $t_{\mathrm{turn}}$ yields the sharp upper bound) imposes $\rho_\Lambda / \rho_{m0} \le \sinh^2 u_*$, where $u_*$ is the unique positive root of
+\begin{equation}
+\sinh(2 u_*) = 3 u_* \;\Longrightarrow\; u_* = 0.811066 \;\Longrightarrow\; \Omega_\Lambda \le \Omega_\Lambda^{\max} = \frac{\sinh^2 u_*}{1 + \sinh^2 u_*} = \tanh^2 u_* = 0.44914,
+\label{eq:kp_ceiling}
+\end{equation}
+verified to residual $8.88 \times 10^{-16}$ (with a live closed-FRW $k = +1$ bounce ODE confirming $\langle R \rangle_{4V} = -2.04 \times 10^{-15}$ and Friedmann accuracy $2.78 \times 10^{-12}$). Compared against Planck+DESI ($\Omega_\Lambda = 0.685 \pm 0.005$), this bare constant-$V$ turnaround ceiling is \textbf{excluded at $47.2\sigma$} ($32.3\sigma$ against Planck~2018 alone). Surviving real cosmological data therefore requires dynamical late-time evolution of the coherence order parameter $K(z)$.
+
+\paragraph{Ghost-Free Coupled Jordan-Frame $F(K) R$ Dynamics and Apparent Phantom Crossing.}
+Allowing the infrared coherence scalar $K(z)$ to roll in its non-minimal Sakharov Jordan-frame coupling $F(K) = 1 + \alpha_F F_{\mathrm{Bessel}}(K)$ with potential $V(K) = V_0 [1 + c_V F_{\mathrm{Bessel}}(K)]$ (\texttt{EXP-LP-023c}--\texttt{023e}, \texttt{EXP-LP-059}, Module~61) resolves all four late-time obstacles simultaneously:
+\begin{enumerate}
+\item \textbf{Exact single-scalar consistency and zero ghosts:} Live \texttt{DOP853}/\texttt{Radau} integration across 5,000 redshift nodes ($z = 10^3 \to 0$) satisfies the exact chain-rule identity $\dot{F}^2 = 2 X (F')^2$ to $4.58 \times 10^{-16}$ and Friedmann/Raychaudhuri residuals to $7.1 \times 10^{-14}$, while maintaining strictly positive kinetic norm $Q_s = F + \frac{3}{2}(F')^2 \ge F \ge 1$ everywhere (zero ghosts, $c_s^2 \equiv 1$, tensor speed $c_T \equiv c$ satisfying GW170817 identically~\cite{LIGO2017GW170817}).
+\item \textbf{Exact temporal symmetry valley at $z = 0$:} Landing at the Bessel symmetry minimum today ($K(0) = 1.53 \times 10^{-16}$, $F(0) = 1.000000$, $F'(K(0)) = 5.34 \times 10^{-17}$) drives the present-day Brans--Dicke parameter to $\omega_{\mathrm{BD}}(0) = \infty$ and $|\dot{G}/G|_0 = 0$, clearing Cassini, lunar laser ranging, and binary-pulsar bounds with \emph{zero} spatial screening required (and pairing naturally with Vainshtein/Galileon screening if perturbed off-valley).
+\item \textbf{Ghost-free apparent phantom crossing:} Even with strictly positive kinetic energy ($X > 0$), the non-minimal $\ddot{F} - H\dot{F}$ enthalpy drives the effective dark-energy equation of state from $w_{\mathrm{eff}}(0) = -0.903$ across the phantom divide ($w_{\mathrm{eff}} < -1$) at $z > 1.072$ ($z > 1.279$ in Jordan enthalpy), reaching $w_{\min} = -1.126$ on $z \in [0, 1.5]$ --- matching the DESI~DR1/DR2 dynamical dark-energy signature~\cite{DESIDR1_2024,DESIDR2_2025} without any phantom ghost!
+\end{enumerate}
+
+\paragraph{Real Multi-Probe Data Audit and Cosmic Birefringence ($E = 12, N = 0$).}
+In \texttt{EXP-LP-023e}, we ran $110$ live coupled ODE fits against official DESI~DR2 BAO~\cite{DESIDR2_2025}, Planck~2018 CMB~\cite{Planck2018}, 22 real RSD $f\sigma_8(z)$ points, ACT~DR6 + Planck~PR4 CMB lensing ($S_8^{\mathrm{CMBL}} = 0.813 \pm 0.018$)~\cite{Madhavacheril2024,ACTDR6}, and five real Type-Ia supernova compilations (DES-SN5YR~\cite{DESY5_2024}, recalibrated DES-Dovekie, Union3, Pantheon+, and the $z > 0.1$ DES-SN5YR systematic cut) with zero supernova double-counting (Table~\ref{tab:multiprobe_de}). On DES-SN5YR, Jordan-frame $F(K) R$ reaches $\Delta\chi^2 = -20.22$ ($4.10\sigma$ exact $2$-dof for \texttt{M3c}; $-20.06$ / $4.09\sigma$ for \texttt{M3a}; $-19.67$ / $3.72\sigma$ for completely unscreened \texttt{M4b\_Hilltop}), beating the phenomenological Chevallier--Polarski--Linder (CPL) $w_0 w_a$ parametrization ($\Delta\chi^2 = -19.05$) at the \emph{exact same} parameter count ($k = 5$, $\Delta\mathrm{AIC} = -1.17$) and landing dead-on ACT~DR6+PR4 CMB lensing ($S_8 = 0.809\text{--}0.814$). Across all 10 CMB-prior $\times$ SN-catalog combinations, equal-parameter-count ($k = 5$) Sakharov $F(K) R$ (\texttt{M3a}/\texttt{M3c}) outperforms CPL in \textbf{$10/10$ background suites} and \textbf{$8/10$ multi-probe suites}; on the two Union3 multi-probe suites, \texttt{M3c} and \texttt{M3a} sit $+0.39$ and $+0.91$ worse than CPL's $-14.59$ on \texttt{DESI\_AppA} ($+0.73$ and $+1.33$ on \texttt{CHW19}), while the $k = 6$ ($3$-dof) unscreened \texttt{M4b\_Hilltop} branch lowers $\chi^2$ by $-0.57$ relative to CPL at the cost of one extra parameter ($\Delta\mathrm{AIC} = +1.43$ worse than CPL, $3$-dof $3.14\sigma < 3.40\sigma$). We emphasize with full candor that current sky data reaches $4.10\sigma$ (not yet $5\sigma$), and drops to $3.22\sigma$ ($\Delta\chi^2 = -13.33$, still beating CPL by $\Delta\mathrm{AIC} = -1.43$) under the DES-Dovekie low-$z$ recalibration --- an honest $0.88\sigma$ ($0.86\sigma$ for \texttt{M3a}) low-$z$ supernova calibration spread.
+
+On the orthogonal cosmic-birefringence channel~\cite{MinamiKomatsu2020}, \texttt{EXP-LP-039} proved that a universal anomalous coupling ($E = 16, N = 6$) acquires a QCD instanton mass $m_a = 1.404 \times 10^{-11}\,\mathrm{eV} = 4.22 \times 10^{17}\,H_{\mathrm{rec}}$ and is physically frozen at $\beta \equiv 0$. Upgrading to the unique QCD- and $SU(2)_L$-anomaly-free axial mode ($E = 12, N = 0$, clearing CAST, SN1987A, and Chandra bounds by $8.1\text{--}10.1$ orders of magnitude at $g_{\phi\gamma} = 5.72 \times 10^{-21}\,\mathrm{GeV}^{-1}$) predicts $\beta_{\mathrm{rec}} = 0.247^\circ\text{--}0.284^\circ$ ($0.274^\circ$ on DES-SN5YR \texttt{M4b\_Valley}), matching Planck~PR4+WMAP+ACT~DR6 ($\bar{\beta} = 0.296^\circ \pm 0.075^\circ$ nominal). Treating the amplitude ratio as a free parameter yields an honest unconditional joint significance of $4.91\sigma$ on DES-SN5YR nominal ($5.15\sigma$ conditionally under $|\Delta\theta_5| = |\Delta K|$, and $3.90\sigma$ under a conservative $\pm 0.10^\circ$ dust floor), alongside a sharp, model-discriminating LiteBIRD reionization-to-recombination ratio $R_{\mathrm{reio/rec}} = 0.61\text{--}0.63$ ($0.625$ on DES-SN5YR; vs.\ $0.00$ for early axions and $1.00$ for minimally coupled thawing)~\cite{LiteBIRD2023}.
+
+\begin{table}[htbp]
+\centering
+\caption{Multi-probe real-data dark-energy audit (DESI~DR2 BAO + Planck~2018 App.~A CMB + 22 RSD $f\sigma_8$ + ACT~DR6/PR4 CMB Lensing + SNe~Ia; \texttt{EXP-LP-023e}) showing the honest low-$z$ supernova calibration spread, explicit equal-$k$ ($k = 5$) \texttt{M3a}/\texttt{M3c} vs.\ CPL comparison ($10/10$ background, $8/10$ multi-probe wins, with the Union3 shortfall disclosed), and explicit \texttt{M4b\_Hilltop} ($\xi_2 > 0$) vs.\ \texttt{M4b\_Valley} ($\xi_2 < 0$) branch labeling with $k = 6$ $\Delta\mathrm{AIC} = \Delta\chi^2_{\mathrm{M4b}-\mathrm{CPL}} + 2$.}
+\label{tab:multiprobe_de}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+SN~Ia Catalog (App.~A Suite) & CPL ($k=5$) $\Delta\chi^2$ ($\sigma_{2\mathrm{dof}}$) & $F(K)R$ \texttt{M3a} ($k=5$) & $F(K)R$ \texttt{M3c} ($k=5$) & Best Unscr.\ \texttt{M4b} ($k=6$, $\sigma_{3\mathrm{dof}}$) & Best $k=5$ $\Delta\mathrm{AIC}$ vs.\ CPL & \texttt{M4b} $\Delta\mathrm{AIC}$ vs.\ CPL \\
+\midrule
+DES-SN5YR ($1{,}829$ SNe) & $-19.05$ ($3.97\sigma$) & $-20.06$ ($4.09\sigma$) & $\mathbf{-20.22}$ ($\mathbf{4.10\sigma}$) & $-19.67$ ($3.72\sigma$, \texttt{Hilltop}) & $\mathbf{-1.17}$ (\texttt{M3c}) & $+1.38$ \\
+DES-Dovekie ($1{,}820$ SNe) & $-11.90$ ($3.01\sigma$) & $\mathbf{-13.33}$ ($\mathbf{3.22\sigma}$) & $-13.28$ ($3.21\sigma$) & $-11.98$ ($2.68\sigma$, \texttt{Valley}) & $\mathbf{-1.43}$ (\texttt{M3a}) & $+1.92$ \\
+Union3 ($22$ binned nodes) & $\mathbf{-14.59}$ ($\mathbf{3.40\sigma}$) & $-13.68$ ($3.27\sigma$) & $-14.20$ ($3.34\sigma$) & $-15.16$ ($3.14\sigma$, \texttt{Hilltop}) & $+0.39$ (\texttt{M3c}) & $+1.43$ \\
+Pantheon+ ($1{,}590$ SNe) & $-8.62$ ($2.47\sigma$) & $\mathbf{-9.97}$ ($\mathbf{2.70\sigma}$) & $-9.70$ ($2.66\sigma$) & $-10.23$ ($2.39\sigma$, \texttt{Valley}) & $\mathbf{-1.35}$ (\texttt{M3a}) & $+0.39$ \\
+DES-SN5YR $z > 0.1$ ($1{,}632$) & $-4.93$ ($1.72\sigma$) & $\mathbf{-6.44}$ ($\mathbf{2.05\sigma}$) & $-6.22$ ($2.01\sigma$) & $-6.62$ ($1.72\sigma$, \texttt{Valley}) & $\mathbf{-1.51}$ (\texttt{M3a}) & $+0.31$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Stage-IV Cosmic-Void Weak-Lensing Smoking Gun.}
+Because supernova calibration systematics cannot exceed $\sim 4\sigma$, the decisive, calibration-free discriminator separating Jordan-frame $F(K) R$ geometry from General Relativity and CPL lies in unscreened cosmic voids (\texttt{EXP-LP-023e}, \texttt{EXP-LP-059}, Module~61). In the live Jordan-frame ODE, light deflection in unscreened voids responds directly to the Weyl potential normalization $\Sigma(z) = 1/F(K(z))$, whereas non-relativistic matter clustering responds to $G_{\mathrm{mat}}/G_N$, yielding exact percent-level offsets at $z = 1.0$ (and $z = 1.5$):
+\begin{align}
+\Sigma(1) - 1 &= \frac{1}{F(1)} - 1 = -1.283\% \quad (-1.612\%\text{ at }z = 1.5), \nonumber \\
+\frac{G_{\mathrm{mat}}(1)}{G_N} - 1 &= -0.857\% \quad (-1.085\%\text{ at }z = 1.5),
+\label{eq:void_smoking_gun}
+\end{align}
+against exact $0.000\%$ in both $\Lambda\mathrm{CDM}$ and CPL! Combined with the exact opposite-sign void integrated Sachs--Wolfe (ISW) tilt ($+32.1\%$ above CPL at $z = 2.0$ from the direct $+F_N/F$ Weyl decay term), joint Stage-IV observations by Euclid~\cite{Euclid2024}, DESI~DR4, Rubin LSST, and Simons Observatory will distinguish $F(K) R$ from CPL at \textbf{$7.8\text{--}11.2\sigma$} ($0.5\%\text{--}0.3\%$ void weak-lensing precision), providing an unmistakable geometric verdict independent of supernova calibration.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig67_generation_uniqueness_inflation_unitarity_and_dark_energy_closure.png}
+\caption{Final theoretical closures across the cosmic timeline: joint $(N_g, n_3, n_8, n_1) = (3, 7, 5, 1)$ generation--spectrum uniqueness, 2D Metric vs.\ Palatini $F_{\mathrm{Bessel}}(K)$ inflation--reheating unitarity phase map, Kaloper--Padilla turnaround ceiling ($\Omega_\Lambda \le 0.4491$) vs.\ live coupled Jordan-frame $F(K) R$ phantom crossing, and the Stage-IV cosmic-void weak-lensing smoking gun $\Sigma - 1 = -1.283\%$ at $z = 1$ (\texttt{EXP-LP-059}, Module~61).}
+\label{fig:final_closures}
+\end{figure}

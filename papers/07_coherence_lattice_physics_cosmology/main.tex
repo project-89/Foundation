@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[hyphens]{url}
+\usepackage[numbers,sort&compress]{natbib}
+
+\definecolor{linkblue}{HTML}{1B4965}
+\definecolor{citeblue}{HTML}{2C5F8A}
+\definecolor{urlslate}{HTML}{3D5A80}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=citeblue,
+  urlcolor=urlslate,
+  pdftitle={A Machine-Verified Coherence-Lattice Unification of Four-Dimensional Liquid-Crystal Gravity, Standard Model Structure, and Unbroken Cosmology},
+  pdfauthor={Michael Sharpe}
+]{hyperref}
+
+% Allow clean line breaks inside long CamelCase / snake_case Lean 4 identifiers and filenames
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\-%
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M%
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z%
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\makeatother
+\newcommand{\leanid}[1]{{\footnotesize\nolinkurl{#1}}}
+\newcommand{\scriptid}[1]{{\footnotesize\nolinkurl{#1}}}
+
+% Standard math operators and theorem environments
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Str}{Str}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.25em}
+\emergencystretch=1.5em
+
+\title{\textbf{A Machine-Verified Coherence-Lattice Unification of Four-Dimensional Liquid-Crystal Gravity, Standard Model Structure, and Unbroken Cosmology}}
+
+\author{
+  Michael Sharpe\\[0.4em]
+  \small\textit{Project 89 / Green Loom Association}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a self-contained, machine-verified unification of emergent four-dimensional quantum gravity, Standard Model gauge--flavor structure, and unbroken cosmology derived from a single zero-free-parameter coupled-oscillator substrate: the flat-ambient matrix-oscillator \emph{Mother Primitive} $H_G(U) = -\sum_{i,j} K_{ij}\,\mathrm{Re}\,\Tr(U_i^\dagger R_{ij} U_j)$ coupled to exact Gauss--Bessel Coherence-Lock Relaxation (\texttt{Spine.clr}) and extensive \emph{Coherence Capital}. All core algebraic, geometric, topological, and dynamical-consistency claims are formally kernel-checked in Lean~4 across \textbf{3,096 registered nodes} in 551 files (3,095 kernel-proven with zero \texttt{sorry}, one explicitly isolated Rung-1 constant $K_{\mathrm{BKT}} = 2/\pi$, and zero custom axioms beyond \texttt{[propext, Classical.choice, Quot.sound]}), anchored by \textbf{14 consecutive adversarial-referee (R2) \texttt{PASS} physics modules (Modules~48--61)} built atop Modules~28, 29A, 29B, and 32--47. Every formal theorem is paired with deterministic, zero-neural-network numerical simulations and real public observational audits across \textbf{59 experiments (\texttt{EXP-LP-001}--\texttt{059})}.
+
+On the gravity side, we prove a rank-6 rigid-crystal graviton birefringence no-go theorem ruling out fixed periodic 4D crystals ($A_4, B_4, F_4$), construct the unique Osterwalder--Schrader-positive, non-backtracking $r = 4/5$ bipartite \texttt{4-Diamond} simplex-projector fermion ($\Tr(H^{1..5}) \equiv 0$, chair-hexagon trace $-1024/125$, exact 4D inversion, dimension-4 Lorentz violation $\kappa_{\mathrm{LIV}} < 10^{-14}$), and show that extensive \texttt{Coherence Capital + CLR} eliminates hub collapse in non-perturbative 4D Euclidean and Causal Dynamical Triangulations (yielding $d_H^{\mathrm{FSS}} = 4.08 \pm 0.03$, $d_S^\infty \to 4$, and a $\Delta \equiv 0$ rescue of CDT Phase~B) while reproducing the holographic Peschel--Sakharov area law $S_{\mathrm{EE}} = A/(4 G_{\mathrm{ind}})$, unitary Page-curve evaporation, and Hayden--Preskill decoding.
+
+On the particle-physics side, imposing four-dimensional supertrace cancellation $\Str[1] = 0$, asymptotic freedom, two-loop PDG~2024 unification, and Super-Kamiokande proton-decay bounds selects a \emph{unique} joint generation--spectrum solution across all of $\mathbb{N}^4$: $(N_g, n_3, n_8, n_1) = (3, 7, 5, 1)$ (\emph{Witness~B}: $M_{\mathrm{thr}} = 22.27\ \mathrm{TeV}$, $M_U = 4.18 \times 10^{17}\ \mathrm{GeV}$). Embedded in a warped $\mathrm{AdS}_5$ Goldberger--Wise geometry locked by a single $O(1)$ \texttt{Spine.clr} ratio $K_{\mathrm{UV}}/K_{\mathrm{IR}} \in [8.57, 10.0]$ (for $kL_{\mathrm{eff}} = 34.901$ to $kL_{\mathrm{GW}} = 37.41$; $[7.31, 10.06]$ including reduced-Planck $kL_{\bar{M}} = 32.33$), Witness~B clears non-custodial electroweak precision tests at $0.18\text{--}0.34\sigma$ ($\sqrt{\chi^2}$; $0.02\text{--}0.07\sigma$ 2-dof), yields a $125.25\ \mathrm{GeV}$ pseudo-Nambu--Goldstone Higgs cutting off the Standard Model vacuum instability six decades early, generates the 12.5-decade quark--lepton--neutrino mass ladder, anarchic CKM/PMNS mixing, and $96.6\text{--}99.8\%$ normal neutrino ordering, and clears all five quark RS-GIM flavor bounds while exposing an explicit $\varepsilon_K$ vs.\ MEG~II $\mu \to e\gamma$ pincer.
+
+On the cosmological side, the same $O(1)$ \texttt{Spine.clr} corridor closes an unbroken eight-epoch history from $t = 0$ to $13.8\ \mathrm{Gyr}$: Hartle--Hawking no-boundary $S^4$ genesis; Metric-unitary conformal-kinetic $F_{\mathrm{Bessel}}(K)$ plateau inflation ($r \approx 0.0035$, $\Lambda/H = 769.9\times$ at $\xi_K = 212.83$, $769.3\times$ at $\xi_K = 213$); reheating into the melted $K = 0$ black-brane vacuum; supercooled $O(4)$ cosmic crystallization blasting a stochastic gravitational-wave background at $\mathrm{SNR} \sim 10^6$ in LISA and $\sim 54\text{--}125$ in ET/CE; $\Str[1] = 0$ Higgs-portal singlet dark matter reopening cleanly above LZ~2024 in the $3.45\text{--}22.3\ \mathrm{TeV}$ DARWIN/XLZD target band; zero-splitting radiative TeV resonant leptogenesis hitting exact Planck $\eta_B = 6.12 \times 10^{-10}$; and ghost-free Jordan-frame $F(K)R$ dark energy crossing $w_{\mathrm{eff}} < -1$ at $z = 1.07$ with Stage-IV void-lensing signature $\Sigma - 1 = -1.283\%$.
+
+Honesty and falsifiability govern every claim. The framework reduces the 32 continuous parameters of $\mathrm{SM} + \Lambda\mathrm{CDM}$ to \textbf{12 zero-knob derived quantities}, \textbf{17 quantized $O(1)$ anarchic entries}, and \textbf{3 explicitly open empirical inputs}: the primordial scalar amplitude $A_s$, a $0.05\text{--}0.20\%$ electroweak little hierarchy, and a $2.9\times$ late-time $\Lambda_{\mathrm{obs}}$ factor. Every retired conjecture (including the legacy $1/137$ scalar-BKT formula, rigid femtometer grids, SPARC soliton rotation curves, and Kaloper--Padilla bounce sequestering) is preserved permanently in our falsified ledger alongside decisive near-term experimental tests across LISA, DECIGO, ET/CE, LiteBIRD, DARWIN/XLZD, LEGEND-1000/nEXO, MEG~II, FCC-ee, Euclid, and LIGO~O5.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/sec1_intro_substrate}
+\input{sections/sec2_gravity_bh}
+\input{sections/sec3_sm_uniqueness_flavor_ewpt}
+\input{sections/sec4_cosmology_t0_to_today}
+\input{sections/sec5_falsification_retired_frontier}
+
+\appendix
+\input{sections/appendix_lean_exp}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

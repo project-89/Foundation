@@ -1,0 +1,291 @@
+\section{Four-Dimensional Liquid-Crystal Gravity, Reflection Positivity, and Unitary Black Holes}
+\label{sec:gravity_bh}
+
+\subsection{Frame-Sector Gauge Theory, OS Tensor Products, and Quantum Mechanics}
+\label{sec:qm_gauge_os}
+
+Starting from the $d=2$ unitary frame functional \texttt{MotherPrimitive} in Eq.~\eqref{eq:mother_primitive}, promoting the edge connections $R_{ij} \in SU(2)$ to independent dynamical link variables $U_e \in SU(2)$ endows the lattice with exact local $SU(2)^V$ gauge invariance. In Module~40 (\leanid{Foundation.Rung2.LatticeYangMillsOSTensorBornAndKaehler}), \leanid{lattice_yang_mills_wilson_action_and_gauss_law} formally proves exact local $SU(2)^V$ invariance of the Wilson plaquette action $S_{\mathrm{W}}[U] = \beta \sum_p \bigl(1 - \frac{1}{2}\operatorname{Re}\operatorname{Tr} U_p\bigr)$ and exact conservation of the continuous-time non-Abelian Gauss's law generator $G_v \equiv \sum_{e \ni v} E_e^{(v)} = 0$ under Hamiltonian Kogut--Susskind evolution. Live numerical integration on a 3D lattice in \texttt{EXP-LP-029} confirms gauge covariance of $G_v$ to $6.98 \times 10^{-16}$, fourth-order symplectic convergence ($p = 4.035$), and long-run dynamical Gauss-law conservation to $\max\|G_v(t) - G_v(0)\| = 1.43 \times 10^{-11}$.
+
+A recurring misconception in classical oscillator interpretations of quantum mechanics is that local $S^1$ or $SU(2)$ phase synchronization can reproduce quantum entanglement. Module~36 (\leanid{Foundation.Rung2.BellChshTsirelsonAndSpinDoubleCover}) permanently closes that dead end (Tier~D) and builds the exact quantum bridge:
+\begin{itemize}
+  \item \textbf{Bell--CHSH LHV No-Go and Tsirelson Bound.} Theorem \leanid{bell_chsh_lhv_bound_singlet_violation_and_tsirelson_sos} proves both the classical local hidden-variable ceiling $|S| \le 2$~\cite{Bell1964} and the exact operator sum-of-squares Tsirelson bound $|S| \le 2\sqrt{2}$, alongside the surjective quaternion double cover $SU(2) \to SO(3)$ with $4\pi$ spinor sign flip (\leanid{su2_quaternion_so3_double_cover_kernel_surjectivity_and_spinor_rotation}).
+  \item \textbf{Osterwalder--Schrader Tensor Hilbert Space and Born-Rule Uniqueness.} Quantum states enter the Coherence Lattice not as classical trajectories on $G$, but as the physical Hilbert space reconstructed from Euclidean correlation functions satisfying Osterwalder--Schrader (OS) reflection positivity~\cite{OsterwalderSchrader1973}. In Module~40, \leanid{os_reflection_positivity_tensor_bridge_and_entanglement} constructs the exact two-site OS inner product and the isometric Peter--Weyl embedding into $\mathbb{C}^2 \otimes \mathbb{C}^2$, proving that the gauge-invariant $SU(2)$ spin singlet saturates $S = 2\sqrt{2}$ (verified to $3.14 \times 10^{-16}$ in \texttt{EXP-LP-029}). Complementarily, \leanid{busch_gleason_born_rule_and_kaehler_boundary} proves finite-dimensional Busch--Gleason uniqueness of the Born probability rule $P(E) = \operatorname{Tr}(\rho E)$~\cite{Busch2003} on effect algebras, establishing that linear Hilbert-space probability is forced by non-contextuality and additivity rather than postulated ad hoc.
+  \item \textbf{4+1D Kaplan Domain-Wall Chirality and Ginsparg--Wilson Overlap.} In Module~41 (\leanid{Foundation.Rung2.CenterSymmetryChiralDomainWallAndSu4Anomaly}), \leanid{center_symmetry_fermion_obstruction_bessel_diff_and_2O} proves that $SU(2)$ center symmetry obstructs naive fundamental fermions unless coupled via a bipartite/domain-wall mechanism, while \leanid{bipartite_chiral_furry_xpoint_and_kaplan_domain_wall} formalizes the exact 4+1D Kaplan domain-wall zero-mode localization~\cite{Kaplan1992} and Ginsparg--Wilson / Neuberger overlap identity~\cite{GinspargWilson1982,Neuberger1998} $\gamma_5 D + D\gamma_5 = a D \gamma_5 D$. In \texttt{EXP-LP-027B}, open Shamir domain-wall fermions exhibit exact exponential suppression of residual chiral symmetry breaking $m_{\mathrm{res}} \propto e^{-\kappa N_s}$ ($R^2 = 0.9999999997$, falling to $2.87 \times 10^{-11}$ at $N_s = 40$), while \leanid{su4_to_su3_u1_branching_sm_anomaly_uniqueness_and_jarlskog} locks the $SU(4) \to SU(3)_c \times U(1)_{B-L}$ anomaly-free hypercharge structure and Jarlskog CP invariant.
+  \item \textbf{Eight Rooted Mother-Primitive Bridges.} Module~46 (\leanid{Foundation.Rung2.MotherPrimitivePhysicsBridges}) certifies eight explicit \texttt{root: rooted} theorems (\leanid{bridge1_curved_su2_yang_mills_eq_mother_primitive} through \leanid{bridge8_discrete_u1_soliton_current_and_skyrme_hopf_projection}) proving that curved $SU(2)$ Yang--Mills, OS transfer positivity, zero-Kleinman/Sakharov emergent diamond acoustics, chair-hexagon holonomy CLR, repulsive-gravity bond energetics, Lieb--Robinson causal cones~\cite{LiebRobinson1972}, Lorentz double covers, and discrete $U(1)$/Skyrme soliton currents are exact mathematical specializations of \texttt{MotherPrimitive} and \texttt{Spine.clr} with zero disconnected axioms.
+\end{itemize}
+
+\subsection{The Unique \texorpdfstring{$r = 4/5$}{r = 4/5} 4-Diamond (\texorpdfstring{$A_4 = SU(5)$}{A4 = SU(5)}) Simplex-Projector Fermion and Dim-4 LIV Cure}
+\label{sec:r45_fermion}
+
+A severe radiative obstruction confronts any spatial crystal combined with an independent time axis ($\text{3D Diamond} \times \text{1D Time}$, point group $O_h \times \mathbb{Z}_2$). As demonstrated explicitly in \texttt{EXP-LP-041}, the inequivalence between spatial and temporal lattice propagators generates an unsuppressed one-loop dimension-4 Lorentz-invariance-violating fermion self-energy splitting of magnitude $\kappa_{\mathrm{LIV}} = +4.12$, in conflict with Crab-nebula high-energy synchrotron bounds by $\sim 10^{13}\times$ and laboratory atomic-clock comparisons by $\sim 10^{24}\times$.
+
+Upgrading the spacetime substrate from 3D Diamond $\times$ Time to the genuinely four-dimensional, spacetime-symmetric \textbf{bipartite 4-Diamond lattice} (the $A_4 = SU(5)$ root-system dual network, coordination number $z = 5$, Weyl point group $W(A_4) = S_5$ of order $120$) immediately enforces exact four-dimensional rotational irreducibility of rank-2 tensors by Schur's lemma (\leanid{Foundation.Rung2.FourDiamondA4Su5AndRouteDPrimeGaugeSplit.four_diamond_s5_dim4_lorentz_protection}, Module~44). However, a subtle unitarity trap emerges if one discretizes fermions on the 20-root $A_4$ lattice directly: in \texttt{EXP-LP-042}, the 20-root $A_4$ Wilson--Dirac operator strictly \emph{fails} Osterwalder--Schrader site-reflection positivity ($\Delta = 1$ minimum eigenvalue $-0.439$, failing for every Wilson coefficient $c_{\mathrm{wil}} \in [0.01, 1.0]$) because its length-2 temporal root hop ($\Delta t = \pm 2$) generates complex-conjugate ghost poles across \textbf{$43/70$ ($61\%$)} of the 3D Brillouin zone ($\max|\operatorname{Im} z| = 0.0313$).
+
+Modules~45 and~47 (\leanid{FourDiamondReflectionPositivityAndRepSplitUnification} and \leanid{SimplexProjectorAndLiquidCrystalGravity}) together with \texttt{EXP-LP-042} and \texttt{EXP-LP-043} discover and formally prove the \textbf{unique exact cure}: the nearest-neighbor bipartite 4-Diamond \textbf{simplex-projector Wilson--Dirac operator} at Wilson parameter $r = 4/5$. Let $\{\hat{e}_a\}_{a=0}^4 \subset \mathbb{R}^4$ be the five unit vectors from the center of a regular 4-simplex to its vertices, satisfying
+\begin{equation}
+  \sum_{a=0}^4 \hat{e}_a = 0,
+  \qquad
+  \hat{e}_a \cdot \hat{e}_b = \frac{5}{4}\delta_{ab} - \frac{1}{4},
+  \qquad
+  \sum_{a=0}^4 \hat{e}_a^\mu \hat{e}_a^\nu = \frac{5}{4}\delta^{\mu\nu}.
+  \label{eq:simplex_vectors}
+\end{equation}
+Defining the directed hopping kernel along bond $\hat{e}_a$ (from sublattice $A$ to $B$) as
+\begin{equation}
+  H(r, \hat{e}_a) \;\equiv\; \frac{4}{5}\,\gamma \cdot \hat{e}_a - r\,I_4,
+  \label{eq:simplex_projector_def}
+\end{equation}
+the backtracking product $H(r, \hat{e}_a) H(r, -\hat{e}_a) = \bigl(r^2 - \frac{16}{25}\bigr) I_4$ vanishes identically \textbf{if and only if $r = \pm \frac{4}{5}$}. At the unique positive value $r = 4/5$, the hopping kernel collapses to a rank-2 orthogonal spinor projector (\leanid{simplex_projector_r45_algebra_chair_hex_trace_and_inversion}, Module~47):
+\begin{equation}
+  H\!\left(\frac{4}{5}, \hat{e}_a\right) = -\frac{8}{5}\,P_-(\hat{e}_a),
+  \qquad
+  P_\pm(\hat{e}_a) \equiv \frac{1}{2}\!\left(I_4 \pm \gamma\cdot\hat{e}_a\right),
+  \qquad
+  H\!\left(\frac{4}{5}, \hat{e}_a\right) H\!\left(\frac{4}{5}, -\hat{e}_a\right) \equiv 0.
+  \label{eq:r45_nilpotent}
+\end{equation}
+This single algebraic identity simultaneously locks six independent physical requirements, all verified to machine precision in \texttt{EXP-LP-042} and \texttt{EXP-LP-043}:
+\begin{enumerate}
+  \item \textbf{Exact OS Site-Reflection Positivity and Zero Ghosts.} Under all 10 reflection hyperplanes $\Theta_{ab} \in W(A_4) = S_5$ ($d_\tau = \sqrt{10}/4$), both the $r=4/5$ fermion transfer matrix and the nonlinear compact chair-hexagon gauge action satisfy exact Osterwalder--Schrader / Osterwalder--Seiler reflection positivity~\cite{OsterwalderSchrader1973,OsterwalderSeiler1978} (\leanid{finite_gibbs_os_reflection_positivity_and_transfer_spectrum} and \leanid{four_diamond_reflection_geometry_and_chair_hexagon_classification}, Module~45): $\Delta = 2$ minimum eigenvalue $> -10^{-14}$, $T^2 > 0$ on random $U(1)$ link backgrounds ($> -10^{-15}$), zero complex ghost poles, zero fermion doublers, and exact Dirac speed $v_D = 1.000000$.
+  \item \textbf{Exact 4D Inversion Symmetry Killing Cubic Tensors.} Although the 4-simplex bond set carries a nonzero $S_5$-invariant cubic tensor $T_{\mu\nu\rho} = \sum_a \hat{e}_a^\mu \hat{e}_a^\nu \hat{e}_a^\rho$ ($\|T_3\|_F = 2.1651$), the bipartite $r=4/5$ operator possesses exact 4D sublattice-chiral inversion symmetry
+  \begin{equation}
+    \mathcal{I} \;=\; \sigma_x^{\mathrm{sub}} \otimes \gamma_5,
+    \qquad
+    \mathcal{I}\,D(k)\,\mathcal{I}^{-1} \;=\; D(-k),
+    \label{eq:exact_inversion}
+  \end{equation}
+  verified to $0.0$ error across 30 random momenta and $L=3$ random $U(1)$ links (whereas naive $\sigma_x \otimes I_4$ fails by $11.26$). Exact $\mathcal{I}$-invariance strictly forbids $T_{\mu\nu\rho}$ from entering the low-energy effective Dirac operator $D_{\mathrm{eff}}(k)$ at $O(k^2)$ or $O(k^3)$: the $O(k^2)$ Wilson term is purely isotropic $\frac{1}{2}k^2 I_4$ (error $3.33 \times 10^{-16}$) and the $O(k^3)$ parity-odd scalar amplitude vanishes ($2.02 \times 10^{-18}$). At dimension~6 ($O(k^4)$), 4-Diamond also beats 4D hypercubic by $2.69\times$ in equal-volume directional spread ($0.0918$ vs.\ $0.2461$).
+  \item \textbf{Exact Vanishing of One-Loop Dim-4 LIV.} Direct one-loop fermion self-energy integration across all 6 diagonal component pairs, all 12 off-diagonal shear entries, both $S_4$ and Helmert bases, $N_k \in \{8, 10\}$, and covariant gauge parameters $\xi_{\mathrm{gauge}} \in \{0.1, 1.0, 3.0\}$ yields $\max|\kappa_{\mathrm{LIV}}| = 7.67 \times 10^{-15}$, with exact continuum Ward identity ($1.90 \times 10^{-16}$) and zero photon birefringence ($< 2.54 \times 10^{-11}$).
+  \item \textbf{Zero Backtracking Through $\kappa^5$ and Strictly Positive Chair-Hexagon Wilson Action.} Because every backtracking step annihilates by Eq.~\eqref{eq:r45_nilpotent} and 4-Diamond has girth~6, all closed fermionic hopping traces of length $n \le 5$ vanish identically on an arbitrary gauge background: $\operatorname{Tr}(H[U]^n) \equiv 0$ for $n = 1, \dots, 5$ ($< 6.0 \times 10^{-13}$ on $L = 4$, 512 sites, 1,280 bonds, 2,560 chair hexagons). The leading nonvanishing loop at $n = 6$ is the exact chair-hexagon holonomy with spinor trace $-1024/125 = -8.192$, inducing a strictly positive Wilson gauge action (\leanid{four_diamond_girth6_chair_hexagon_and_hopping_expansion}, Module~44; Module~47):
+  \begin{equation}
+    \Delta S_{\mathrm{eff}}[U] \;=\; +\frac{2048}{125}\,\kappa^6 \sum_{\mathrm{hex}} \bigl(1 - \cos\Phi_{\mathrm{hex}}\bigr) \;+\; O(\kappa^8)
+    \;=\; +16.384\,\kappa^6 \sum_{\mathrm{hex}} \bigl(1 - \cos\Phi_{\mathrm{hex}}\bigr) + O(\kappa^8),
+    \label{eq:chair_hex_wilson}
+  \end{equation}
+  matching exact real-space matrix traces on $L = 4$ to relative error $5.81 \times 10^{-16}$ and full $\ln\det(I + \kappa H[U])$ at $\kappa = 0.01$ to $4.72 \times 10^{-4}$.
+  \item \textbf{Route~$\mathrm{D}'$ Induced Electromagnetism and Sakharov Gravity.} Extruding the $r=4/5$ 4-Diamond into a 5D Kaplan domain-wall slab~\cite{Kaplan1992} preserves a wide single-cone chiral phase window $0 < M_5 < 4 - 4/\sqrt{5} = 2.211146$ with zero bulk Pauli--Villars regulators needed. At the canonical midpoint $M_5 = 1.0$, exact Bloch-summed one-loop polarization and heat-kernel integrals (\texttt{EXP-LP-043}) yield strictly positive induced gauge and Sakharov gravitational stiffnesses~\cite{Sakharov1967}:
+  \begin{equation}
+    c_F = +1.592,
+    \qquad
+    c_R^{\mathrm{TT}} = +1.893,
+    \qquad
+    c_R^{\mathrm{HK}} = +8.566,
+    \label{eq:route_dprime_r45}
+  \end{equation}
+  matching finite-$N_5$ slabs ($N_5 = 4, 8, 12, 16$; linear $R^2 = 0.9999998$ for EM and $R^2 = 0.999999998$ for HK) to better than $0.09\%$.
+\end{enumerate}
+
+\subsection{Universal Rigid-Crystal Spin-2 Birefringence No-Go and Dynamical Liquid-Crystal Fluidization}
+\label{sec:spin2_nogo}
+
+Although the rigid 4-Diamond lattice cures every scalar, vector, and spinor dimension-4 Lorentz violation, a decisive obstruction appears in the spin-2 gravitational sector. A quadratic $O(q^2)$ transverse-traceless (TT) graviton kinetic term $\Pi^{\mu\nu,\rho\sigma}_{\alpha\beta}\,h_{\mu\nu}q^\alpha q^\beta h_{\rho\sigma}$ contracts six spacetime indices and therefore requires the microscopic bond ensemble to form a \textbf{spherical 6-design} on $S^3$ for exact $SO(4)$ isotropy.
+
+In Module~47, \leanid{spherical_design_4d_separation_and_rank6_obstruction} proves---and \texttt{EXP-LP-042} and \texttt{EXP-LP-043} verify via exact Reynolds-operator group theory and direct 1-loop $9 \times 9 \times 4 \times 4$ graviton vacuum-polarization calculations---that \emph{no rigid periodic 4D crystallographic group is a spherical 6-design}. Table~\ref{tab:spin2_nogo} compiles the exact invariant counts and gravitational-wave birefringence across all five candidate 4D regimes.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Reynolds-operator dimension-4 TT spin-2 invariant counts, one-loop graviton birefringence $|c_+ - c_\times|/c$ (median across 50 $S^2$ directions), and shear-vs.-curvature outcomes across the five 4D geometries tested in \texttt{EXP-LP-042}, \texttt{EXP-LP-043}, and \texttt{EXP-LP-045}.}
+\label{tab:spin2_nogo}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+\textbf{4D Substrate Regime} & \textbf{Symmetry ($|G|$)} & \textbf{6-Design?} & \textbf{Dim-4 TT Invs.} & \textbf{Median Biref.} & \textbf{Physical Verdict} \\
+\midrule
+Continuum 4D PV Control & $SO(4)$ ($\infty$) & Yes & 1 & $1.07 \times 10^{-14}$ & Exact GR benchmark ($c_+ = c_\times = 1$) \\
+Rigid 4-Diamond ($S_5$) & $W(A_4) = S_5$ ($120$) & No & 6 & $5.2\%$--$13.8\%$ & \textbf{Excluded} by GW170817 ($\sim 10^{13}\times$) \\
+Rigid 4D Hypercubic ($H_4$) & $B_4$ ($384$) & No & 4 & $5.22\%$ & \textbf{Excluded} by GW170817 ($\sim 10^{13}\times$) \\
+Rigid 24-Cell ($F_4$) & $W(F_4)$ ($1{,}152$) & No (4-des.) & 2 & $15.6\%$--$33.9\%$ & \textbf{Excluded} (fermion $15.6\%$, scalar $33.9\%$) \\
+600-Cell Star ($2I / H_4^{\mathrm{Cox}}$) & $H_4^{\mathrm{Cox}}$ ($14{,}400$) & Yes (11-des.) & 1 & $2.11 \times 10^{-15}$ & Non-crystallographic isotropic star \\
+\textbf{Dynamical Liquid Crystal} & \textbf{Ergodic $SO(4)$} & \textbf{Yes (dyn.)} & \textbf{1 (avg.)} & $\mathbf{8.88 \times 10^{-16}}$ & \textbf{PASS:} $\mu_{\mathrm{flat}} \to 0$, $\kappa_R = 45.71 > 0$, ballistic $r=4/5$ fermions \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Even the maximally symmetric periodic 4D crystal---the 24-cell ($F_4$, order $1{,}152$), which is an exact spherical 4-design with zero $O(k^4)$ scalar anisotropy and a single static shear modulus---still possesses $2$ independent dim-4 TT invariants and suffers catastrophic $15.6\%$ (5D Wilson--Dirac fermion) to $33.9\%$ (4D scalar) gravitational-wave birefringence! On rigid 4-Diamond ($S_5$, 6 invariants), median birefringence is $5.19\%$ (20-root) to $13.75\%$ ($r=4/5$, max $37.9\%$). Only the non-crystallographic 600-cell star ($H_4^{\mathrm{Coxeter}}$, order $14{,}400$, 120 vertices on $S^3$) achieves a spherical 6-design (in fact an 11-design, 1 TT invariant, birefringence $2.11 \times 10^{-15}$). This yields a sharp structural theorem: \textbf{Sakharov-induced Einstein gravity cannot live on any fixed periodic 4D crystal.}
+
+The physical cure---formalized in Module~47 (\leanid{proper_length_diffeo_schur_ward_and_liquid_crystal_shear_vs_regge}) and backed by Module~38 (\leanid{discrete_gauss_bonnet_tetrahedron_schlafli_and_regge_variation}, \leanid{sakharov_log_det_jacobi_derivative_and_vertex_transitive_bridge}) and \texttt{EXP-LP-028, 043, 044, 045}---is \textbf{dynamical Regge--coherence liquid-crystal fluidization}:
+\begin{enumerate}
+  \item \textbf{Orientation Averaging and Zero Flat Static Shear ($\mu \to 0$).} Across an $SO(4)$-disordered ensemble of $N_{\mathrm{patch}}$ liquid-crystal domains, graviton birefringence decays as $N_{\mathrm{patch}}^{-1/2}$ (fitted log--log slope $-0.543$, exact $SO(4)$ average $8.88 \times 10^{-16}$). When bonds dynamically rewire under strain via local Pachner/2--3/3--2 topological flips, the flat-space static shear modulus relaxes cleanly to zero: on the 4D 4-Diamond network (\texttt{EXP-LP-043}, Regime~5), $\mu_+ = 3.94 \times 10^{-28}$ and $\mu_\times = 2.17 \times 10^{-28}$ (down from $0.199$ and $0.426$ in the rigid solid). On the zero-knob periodic 3D Voronoi--Delaunay foam driven purely by \texttt{Spine.clr} + Coherence Capital with exact detailed-balance MALA vacuum fluctuations (\texttt{EXP-LP-045}), the vacuum undergoes a genuine unjamming transition from yield-stressed solid ($\mu_{\mathrm{eff}} = 0.302$ at $T=0$) to fluid ($\mu_{\mathrm{vac}} = +0.033 \pm 0.028$ at $\beta^{-1} = 0.20$ with $10{,}488$ live topological flips).
+  \item \textbf{Preserved Curved 4D Regge Stiffness ($\kappa_R > 0$).} Crucially, fluidizing flat shear does \emph{not} destroy gravity. On a 4D Cayley--Menger simplicial hinge star (\texttt{EXP-LP-043} Regime~5, \texttt{EXP-LP-045}), flat TT shears and vertex diffeomorphisms produce identically zero deficit angle ($\max|\varepsilon_h| = 0.0$ to machine precision, exact diffeomorphism invariance), whereas genuine intrinsic curvature (hinge ring compression $\delta\ell$) carries a strictly positive Regge~\cite{Regge1961} stiffness $\kappa_R = \partial^2 S_{\mathrm{Regge}}/\partial\ell^2 = 45.71 > 0$ (and coherence-weighted $F_{\mathrm{Bessel}}\kappa_R = 76.93 > 0$).
+  \item \textbf{Ballistic $r=4/5$ Fermions on the Living Fluid Vacuum.} Remarkably, plugging the live fluidized zero-knob bond distributions of \texttt{EXP-LP-045} directly into the 4D $r = 4/5$ simplex-projector Dirac operator preserves exact non-backtracking ($< 10^{-15}$), $\gamma_5$-Hermiticity ($< 10^{-15}$), local $U(1)$ gauge invariance ($< 10^{-14}$), and OS reflection positivity ($\lambda_{\min} \ge -4.9 \times 10^{-17}$), while keeping fermions strictly ballistic and delocalized: $\mathrm{IPR}\cdot V = 1.04$ ($1.0396$ in the fluidized vacuum, and $1.004$--$1.008$ at autonomous attractors, with Dirac speed $v_D = 0.371$--$0.580$), compared with an unregulated random disorder foam ($W = 2.0$) which Anderson-localizes completely ($\mathrm{IPR}\cdot V = 89.88$, $v_D = 0$).
+\end{enumerate}
+
+Figure~\ref{fig:r45_spin2} displays the complete \texttt{EXP-LP-043} diagnostic suite verifying the unique $r = 4/5$ simplex-projector identities, the rigid-crystal spin-2 birefringence obstruction across $S_5, H_4, F_4$, the 600-cell 11-design control, and the dynamical liquid-crystal cure ($\mu_{\mathrm{flat}} \to 0$ vs.\ $\kappa_R = 45.71 > 0$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig51_r45_simplex_projector_and_liquid_crystal_spin2_cure.png}
+  \caption{Unified $r = 4/5$ bipartite 4-Diamond simplex-projector verification and 5-way spin-2 graviton cure (\texttt{EXP-LP-043}, Module~47). Top panels certify exact 4D inversion $\mathcal{I} = \sigma_x \otimes \gamma_5$, vanishing one-loop dim-4 LIV ($\max|\kappa_{\mathrm{LIV}}| = 7.67 \times 10^{-15}$), zero backtracking through $\kappa^5$, positive chair-hexagon Wilson emergence $+\frac{2048}{125}\kappa^6 \sum(1-\cos\Phi)$, and linear Route~$\mathrm{D}'$ induced couplings ($c_F = 1.592, c_R^{\mathrm{HK}} = 8.566$). Bottom panels exhibit the universal rigid-crystal spin-2 birefringence no-go ($S_5$: $5.2$--$13.8\%$, $F_4$: $15.6$--$33.9\%$), the 600-cell 6-design control, $N_{\mathrm{patch}}^{-1/2}$ $SO(4)$ liquid-crystal suppression, and dynamical fluidization driving flat static shear $\mu \to 3.9 \times 10^{-28}$ while preserving curved 4D Regge stiffness $\kappa_R = 45.71 > 0$.}
+  \label{fig:r45_spin2}
+\end{figure}
+
+\subsection{Non-Perturbative 4D Dynamical Triangulations (EDT \& CDT), \texttt{Coherence Capital} Anti-Collapse, and \texorpdfstring{$d_S \to 4$}{dS -> 4}}
+\label{sec:4d_edt_cdt}
+
+The liquid-crystal theorem of Section~\ref{sec:spin2_nogo} points directly to background-free 4D simplicial quantum gravity---dynamical triangulations whose dual graphs are strictly 5-valent, matching the $z = 5$ coordination of the $r = 4/5$ simplex-projector fermion at every 4-simplex! Modules~48 and~50 (\leanid{FourDimPachnerInvariantsAndCapitalAntiCollapse} and \leanid{FourDimCausalTriangulationsAndWickReggeAction}) formalize the exact combinatorial topology, Regge frustration, Wick rotation, and anti-collapse laws, tested live in \texttt{EXP-LP-046} and \texttt{EXP-LP-048}.
+
+\subsubsection{Combinatorial Invariants, Regge Frustration, and the Hub-Collapse Bound}
+For any closed oriented 4D combinatorial pseudomanifold ($N_k$ denoting the number of $k$-simplices), \leanid{four_dim_pseudomanifold_dehn_sommerville_and_pachner_invariants} (Module~48) proves strict 5-valent dual regularity, the exact Dehn--Sommerville face relations, and Euler-characteristic invariance under all five 4D Pachner moves $(1,5), (5,1), (2,4), (4,2), (3,3)$:
+\begin{equation}
+  5 N_4 = 2 N_3,
+  \qquad
+  N_0 - N_1 + N_2 - N_3 + N_4 = \chi(M^4),
+  \qquad
+  2 N_1 - 3 N_2 + 4 N_3 - 5 N_4 = 0.
+  \label{eq:dehn_sommerville_4d}
+\end{equation}
+Theorem \leanid{four_dim_regge_dihedral_frustration_and_flat_ratio} proves that an equilateral Euclidean 4-simplex has exact dihedral angle $\theta_4 = \arccos(1/4) \approx 1.318116\,\mathrm{rad}$ around every triangular hinge, forcing non-integer flat coordination $q_2^{\mathrm{flat}} = 2\pi/\theta_4 \approx 4.7668$ and flat face ratio $N_2/N_4 = 10/q_2^{\mathrm{flat}} \approx 2.0978$.
+
+In standard 4D Euclidean dynamical triangulations (EDT), the bare Einstein--Regge action $S_{\mathrm{EDT}} = \kappa_4 N_4 - \kappa_2 N_2$ suffers the classic two-phase pathology: for small $\kappa_2$ it collapses into a \emph{crumpled} singular-hub phase, while for large $\kappa_2$ it fragments into a \emph{branched polymer} ($d_H = 2, d_S = 4/3$). Theorem \leanid{coherence_capital_hub_collapse_and_clr_hinge_window} (Module~48) proves an exact Cauchy--Schwarz singular-hub obstruction: because each 4-simplex carries $5$ vertices ($\sum_v O_v = 5 N_4$), if a single hub vertex captures a normalized incidence share $f \equiv O_{\max}/\sum_v O_v = O_{\max}/(5 N_4)$ (equivalently, raw 4-simplex incidence fraction $f_4 \equiv O_{\max}/N_4 = 5 f$), then the vertex participation ratio $\mathrm{PR}_{\mathrm{vert}} \equiv \bigl(\sum_v O_v\bigr)^2 / \bigl(N_0 \sum_v O_v^2\bigr)$ is strictly trapped by
+\begin{equation}
+  \mathrm{PR}_{\mathrm{vert}} \;\le\; \frac{1}{N_0 f^2} \;=\; \frac{25}{N_0 f_4^2},
+  \label{eq:hub_collapse_bound}
+\end{equation}
+consistent across every row of Table~\ref{tab:edt_bigvol} (for instance, at $N_4 = 800, N_0 = 35, f_4 = 0.1853$, $\mathrm{PR}_{\mathrm{vert}} = 0.9811 \le 25/(35 \times 0.1853^2) = 20.8$).
+Plain EDT calibration on $S^4$ in \texttt{EXP-LP-046} (exact detailed balance verified across all five Pachner moves to $< 0.8\%$, 291/291 manifold-integrity checks passed) reproduces both pathological phases verbatim: crumpled collapse at $\kappa_2 = 0$ ($\mathrm{PR}_{\mathrm{vert}} = 0.465$, $O_{\max}/N_4 = 0.241$, $d_H = 4.67 \pm 0.30$) and branched polymers at $\kappa_2 = 2.0$ ($d_H = 2.37 \pm 0.20$, $d_S(50) = 1.39$ vs.\ $4/3 = 1.333$).
+
+\subsubsection{Extensive \texttt{Coherence Capital + Spine.clr} Anti-Collapse and \texorpdfstring{$16\times$}{16x} Finite-Size Scaling (\texorpdfstring{$d_H \to 4, d_S \to 4$}{dH -> 4, dS -> 4})}
+Coupling the 4D triangulation directly to our zero-knob \textbf{extensive Coherence Capital and \texttt{Spine.clr} hinge functional} (at the self-selected capital attractor $r_{\mathrm{CLR}} = 6.7$, $\alpha_C^{\mathrm{ext}} = 0.5$, $\lambda_{\mathrm{CLR}} = 0.5$, $\kappa_2 = -1.0$),
+\begin{equation}
+  S_{\mathrm{tot}} \;=\; S_{\mathrm{EDT}} \;-\; \alpha_C^{\mathrm{ext}}\,N_4 \ln C_{\mathrm{vert}} \;+\; \lambda_{\mathrm{CLR}}\,S_{\mathrm{CLR}}(\{\varepsilon_t\}; r_{\mathrm{CLR}}),
+  \label{eq:edt_capital_clr_action}
+\end{equation}
+\emph{completely annihilates singular hubs across the entire volume range}. In \texttt{EXP-LP-048}, scaling volume by $16\times$ from $N_4 = 800$ up to $N_4 = 12{,}800$ (Table~\ref{tab:edt_bigvol}) locks $\mathrm{PR}_{\mathrm{vert}} \in [0.962, 0.981]$ ($0.981 \to 0.970$ endpoints), drives $O_{\max}/N_4$ cleanly down from $0.1853 \to 0.0300$, holds the Regge coordination near flat ($N_2/N_4 \approx 2.04$--$2.08$ vs.\ $2.098$), and produces genuine four-dimensional finite-size scaling:
+\begin{equation}
+  d_H^{\mathrm{FSS}} \;=\; 4.08 \pm 0.03,
+  \qquad
+  d_S^{\max}(N_4) \;=\; 3.015 \;\to\; 3.232 \;\to\; 3.326 \;\to\; 3.551 \;\to\; 3.625,
+  \label{eq:edt_fss_results}
+\end{equation}
+extrapolating monotonically in $N_4 \to \infty$ to $d_S^\infty = 4.241$ ($R^2 = 0.982$, fixed canonical scaling $N_4^{-1/4}$) and $d_S^\infty = 4.137 \pm 0.199$ ($R^2 = 0.979$, free exponent $\omega = 0.289 \pm 0.073$).
+
+\begin{table}[htbp]
+\centering
+\caption{Big-volume $16\times$ Euclidean 4D dynamical triangulation scaling ($S^4$, \texttt{EXP-LP-048}, $\kappa_2 = -1.0, \alpha_C^{\mathrm{ext}} = 0.5, \lambda_{\mathrm{CLR}} = 0.5, r_{\mathrm{CLR}} = 6.7$) under zero-knob extensive \texttt{Coherence Capital + Spine.clr}.}
+\label{tab:edt_bigvol}
+\small
+\begin{tabular}{@{}rrrrccc@{}}
+\toprule
+\textbf{Target $N_4$} & $\langle N_4 \rangle$ & $\langle N_2/N_4 \rangle$ & $\langle O_{\max}/N_4 \rangle$ & $\mathrm{PR}_{\mathrm{vert}}$ & $\langle r_{\mathrm{dual}} \rangle$ & $d_S^{\max}$ \\
+\midrule
+800 & $796.0 \pm 2.2$ & $2.0829$ & $0.1853$ & $0.9811$ & $6.192$ & $3.015 \pm 0.011$ \\
+1,600 & $1{,}617.0 \pm 18.4$ & $2.0705$ & $0.1213$ & $0.9662$ & $7.410$ & $3.232 \pm 0.011$ \\
+3,200 & $3{,}251.0 \pm 4.8$ & $2.0621$ & $0.0700$ & $0.9617$ & $9.104$ & $3.326 \pm 0.021$ \\
+6,400 & $6{,}476.0 \pm 26.2$ & $2.0435$ & $0.0492$ & $0.9756$ & $10.086$ & $3.551 \pm 0.014$ \\
+12,800 & $12{,}981.0 \pm 34.4$ & $2.0411$ & $0.0300$ & $0.9697$ & $12.480$ & $3.625 \pm 0.017$ \\
+\midrule
+\multicolumn{7}{@{}>{\raggedright\arraybackslash}p{0.92\textwidth}@{}}{\footnotesize\textbf{FSS / Extrapolation:} $d_H^{\mathrm{FSS}} = 4.08 \pm 0.03$; $d_S^\infty = 4.241$ ($N_4^{-1/4}, R^2 = 0.982$) and $4.137 \pm 0.199$ (free $\omega = 0.289, R^2 = 0.979$).} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Genuine 7-Move 4D CDT (\texorpdfstring{$S^1 \times S^3$}{S1 x S3}), \texorpdfstring{$\cos^3$}{cos3} de Sitter, and Zero-Knob \texorpdfstring{$\Delta \equiv 0$}{Delta = 0} Phase-B Rescue}
+To test Lorentzian causal foliation directly alongside Euclidean scaling, Module~50 (\leanid{FourDimCausalTriangulationsAndWickReggeAction}) formalizes the exact 4D Causal Dynamical Triangulation ($S^1 \times S^3$) framework of Ambj{\o}rn, Jurkiewicz, and Loll~\cite{AmbjornJurkiewiczLoll2004,AmbjornJurkiewiczLoll2005}:
+\begin{itemize}
+  \item \leanid{four_dim_cdt_combinatorial_reduction_moves_and_action} proves the exact 10-count reduction to $(N_0, N_4^{(4,1)}, N_4^{(3,2)})$, even parity, all 7 causal ergodicity moves, and the linear AJL Regge action $S_{\mathrm{CDT}} = -(\kappa_0 + 6\Delta)N_0 + (\kappa_4 + \Delta)N_4^{(4,1)} + (\kappa_4 + 2\Delta)N_4^{(3,2)}$.
+  \item \leanid{cdt4_wick_rotation_threshold_and_lorentzian_pos} evaluates the exact $6 \times 6$ Cayley--Menger determinants for $(4,1)$ and $(3,2)$ Lorentzian 4-simplices, proving the sharp Wick-rotation positivity threshold $\alpha_E > 7/12$.
+  \item \leanid{deSitter_volume_profile_dH4_scaling_and_minisuperspace_stationarity} and \leanid{cdt_coherence_capital_phase_separation} prove the exact 4D de Sitter $S^4$ spatial-volume profile $V_3(\tau) = 2\pi^2 R^3 \cos^3(\tau/R)$ and its exact continuum temporal participation ratio
+  \begin{equation}
+    \mathrm{PR}_t^{\mathrm{dS}_4} \;=\; \frac{\bigl(\int_{-\pi/2}^{\pi/2} \cos^3 u\,du\bigr)^2}{\pi \int_{-\pi/2}^{\pi/2} \cos^6 u\,du} \;=\; \frac{256}{45\pi^2} \;\approx\; 0.576405.
+    \label{eq:pr_desitter_exact}
+  \end{equation}
+\end{itemize}
+
+Live 7-move 4D CDT Markov-chain Monte Carlo simulations in \texttt{EXP-LP-048} (187/187 Module-50 integrity checks passed, exact 7-move detailed balance verified) confirm all three canonical CDT phases and deliver a decisive zero-knob breakthrough (Fig.~\ref{fig:cdt_ds4}):
+\begin{enumerate}
+  \item \textbf{Emergent $\cos^3$ de Sitter Geometry:} At equilateral couplings ($\kappa_0 = 2.2, \Delta = 0.0, T = 20$), the live 4D CDT spatial-volume profile fits $V_3(\tau) \propto \cos^3(\tau/R)$ with \textbf{$R^2 = 0.959$} ($0.9587$), adjacent-slice correlation $+0.743$, and blob temporal participation ratio $\mathrm{PR}_t = 0.558$ closely tracking Module~50's exact analytic $\frac{256}{45\pi^2} = 0.5764$.
+  \item \textbf{Zero-Knob $\Delta \equiv 0$ Phase-B Rescue:} In bare CDT, deep Phase~B ($\kappa_0 = -4.0, \Delta = 0.0$) suffers severe temporal collapse onto a single slice ($\mathrm{PR}_t = 0.070$, $f_{\max} = 0.843$, $d_S^{\max} = 2.66$). Turning on extensive \texttt{Coherence Capital + Spine.clr} at \emph{strictly zero asymmetry knob} ($\Delta \equiv 0$, $\alpha_C^{\mathrm{ext}} = 0.5, \lambda_{\mathrm{CLR}} = 0.5$) rescues Phase~B completely: $\mathrm{PR}_t$ surges from \textbf{$0.070 \to 0.990$} ($f_{\max}$ plunges from $0.843 \to 0.059$), $d_S^{\max}$ climbs across $N_4^{(4,1)} = 800 \to 3{,}200$ as $2.79 \to 3.01 \to 3.32$, and curved-4D $r = 4/5$ fermions coupled to exact $\operatorname{Spin}(4)$ holonomies ($w_2 = 0$, zero defects; \leanid{curved_4d_spin4_simplex_projector_fermion_invariants}, Module~48) achieve the cleanest ballistic delocalization of any causal phase ($\mathrm{IPR}\cdot N_4 = 1.48$, vs.\ $4.16$ in AJL Phase~C and $3.65$ in Phase~A).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig56_4d_cdt_desitter_and_bigvol_ds4_showdown.png}
+  \caption{Non-perturbative 4D dynamical triangulations showdown (\texttt{EXP-LP-048}, Modules~48 and~50). Big-volume Euclidean \texttt{Coherence Capital + Spine.clr} scaling from $N_4 = 800$ to $12{,}800$ maintains $\mathrm{PR}_{\mathrm{vert}} = 0.97$--$0.98$, yields $d_H^{\mathrm{FSS}} = 4.08 \pm 0.03$, and drives $d_S^{\max}$ monotonically $3.015 \to 3.625$ ($d_S^\infty = 4.14$--$4.24$, $R^2 = 0.982$). Live 7-move 4D CDT ($S^1 \times S^3$) reproduces the $\cos^3$ de Sitter spatial-volume profile ($R^2 = 0.959$, $\mathrm{PR}_t^{\mathrm{blob}} = 0.558$ vs.\ $256/(45\pi^2) = 0.5764$), demonstrates zero-knob $\Delta \equiv 0$ Phase-B rescue ($\mathrm{PR}_t: 0.070 \to 0.990$), and certifies delocalized $w_2 = 0$ curved-4D $r = 4/5$ fermions ($\mathrm{IPR}\cdot N_4 = 1.48$).}
+  \label{fig:cdt_ds4}
+\end{figure}
+
+\subsection{Black-Hole Horizon Entropy, Unitary Page Curves, Hayden--Preskill Scrambling, and Real GWOSC O1--O4 LIGO Echoes}
+\label{sec:bh_page_ligo}
+
+Having established an OS-positive, Lorentz-invariant, non-perturbatively four-dimensional quantum-gravity substrate, we now confront strong-field black-hole physics---singularity resolution, Bekenstein--Hawking area entropy~\cite{Bekenstein1973,Hawking1975}, unitary evaporation~\cite{Page1993}, Hayden--Preskill information recovery~\cite{HaydenPreskill2007}, and blind gravitational-wave tests on real LIGO O1--O4 data~\cite{LIGO2016GW150914,OshitaWangAfshordi2020}.
+
+\subsubsection{Finite-Density Singularity Cure}
+Because the $SU(2)$ site frame density is compactly bounded and the Sakharov induced action carries nonlinear $\cosh$ stiffness alongside gravitational redshift self-quenching $e^{\alpha_g \Phi} \to 0$ (Module~34, \leanid{RepulsiveGravitySequesteringAndHorizons.diamond_quartic_anisotropy_su2_ceiling_and_budget_sequestering}), gravitational collapse on the Coherence Lattice never forms an infinite-density curvature singularity. In live head-on $B = 2$ $SU(2)$ Skyrmion collapse (\texttt{EXP-LP-022}, strictly zero artificial damping $\gamma = 0$), the collapsing core crosses the photon-sphere threshold ($\max(2r\Phi') = 3.72$ at $\Sigma_0 = 3.5$), slows local light speed to $c_{\min} = 0.0024\,c_\diamond$ while conserving total Hamiltonian energy to $|\Delta E / H_0| = 8.0 \times 10^{-13}$ ($8.01 \times 10^{-13}$), and cushions the infall by $37.1\%$ relative to classical Poisson collapse into a finite, bouncing/ringing ultra-compact Coherence Core.
+
+\subsubsection{Peschel Entanglement Area Law, Exact Conical Sakharov \texorpdfstring{$S_{\mathrm{EE}} = A/(4 G_{\mathrm{ind}})$}{S\_EE = A/(4 G\_ind)}, and Coherence-Ascent Entropy}
+Module~51 (\leanid{BlackHoleEntropySakharovAreaLawAndHorizonCoherence}) and \texttt{EXP-LP-049} establish the exact microscopic origin of black-hole horizon entropy in three steps:
+\begin{enumerate}
+  \item \textbf{Holographic Peschel Area Law on Curved 4D Triangulations.} Using Peschel's exact correlation-matrix entropy formula~\cite{Peschel2003} (\leanid{peschel_entanglement_entropy_renyi2_and_boundary_area_law}, proving strict concavity, the R\'enyi-2 lower bound $S_2 \le S_{\mathrm{EE}}$, and the boundary ceiling $S_{\mathrm{EE}} \le 2\ln(2)\,|\partial A|$~\cite{BianchiMyers2014}), \texttt{EXP-LP-049} evaluates the ground-state entanglement entropy of $r = 4/5$ fermions across geodesic balls and constant-area slabs on flat 3D/4D diamonds ($R^2_{\mathrm{area}} > 0.9988$ across all $m \in [0.05, 2.0]$ vs.\ Haar volume law $R^2_{\mathrm{vol}} = 0.988$) and directly on curved 4D $S^4$ quantum-gravity triangulations ($w_2 = 0, \chi = 2$) with overlap kernel $Q = \Gamma_5 D_{\mathrm{curved}}$. Every single cut obeys $0 \le S_2 \le S_{\mathrm{EE}} \le 2\ln(2)\,|\partial A|$, yielding a precision area law across \texttt{Coherence Capital + CLR} 4D (\textbf{$R^2_{\mathrm{area}} = 0.9990$} at $m = 0.2$ and $0.9992$ at $m = 1.0$), Crumpled ($R^2_{\mathrm{area}} = 0.9991$), and Branched Polymer (\textbf{$R^2_{\mathrm{area}} = 0.9986$} vs.\ volume \textbf{$R^2_{\mathrm{vol}} = 0.480$}).
+  \item \textbf{Exact Conical Replica Cancellation ($S_{\mathrm{EE}} / (A/(4 G_{\mathrm{ind}})) = 1.000000$).} In induced Sakharov gravity~\cite{Sakharov1967,Solodukhin2011}, the same UV heat-kernel species sum generates both the induced Newton constant $1/(16\pi G_{\mathrm{ind}})$ and the entanglement entropy $S_{\mathrm{EE}}$ across a conical deficit $\delta = 2\pi(1-\alpha)$. Theorem \leanid{replica_conical_sakharov_cancellation_and_wald_contact_shift} (Module~51) proves exact cancellation of the UV cutoff and $O((\alpha-1)^2)$ remainder terms, and direct Bessel-zero spectral summation in \texttt{EXP-LP-049} reproduces Sommerfeld--Carslaw conical tip invariants to $< 1.3 \times 10^{-11}$, yielding
+  \begin{equation}
+    \frac{S_{\mathrm{EE}}}{A / (4 G_{\mathrm{ind}})} \;=\; 1.000000
+    \label{eq:sakharov_bh_ratio}
+  \end{equation}
+  for both minimal scalars and 4D Dirac fermions (exact $2.0000\times$ scalar ratio), while non-minimal coupling $\xi R\phi^2$ produces the exact Wald contact shift $S_{\mathrm{Wald}}(\xi) = (1 - 6\xi) S_{\mathrm{EE}}^{\min}$ (vanishing at conformal $\xi = 1/6$ while $S_{\mathrm{EE}} > 0$). Discrete equilateral Regge cones ($q \in \{4,5,6,7,8\}$, $R = 16$ rings) cancel bulk and boundary terms cleanly and converge to exact $(1-\alpha^2)/(12\alpha)$ to $< 1.1\%$.
+  \item \textbf{Coherence-Ascent Horizon Entropy Law.} Bridging to \texttt{Spine.clr} and \texttt{Coherence Capital} (\leanid{coherence_capital_horizon_entropy_and_ascent_law}, Module~51, \texttt{root: rooted}), the substrate horizon entropy density per unit Planckian area is locked to Coherence Capital:
+  \begin{equation}
+    s_{\mathrm{BH}}^{\mathrm{CL}}(K) \;=\; 2\pi\,K\,R_0(K) \;=\; 2\pi\,F_{\mathrm{Bessel}}(K),
+    \qquad
+    S_{\mathrm{BH}}^{\mathrm{CL}}(K, A) \;=\; 2\pi\,K\,R_0(K)\,A,
+    \label{eq:coherence_ascent_sbh}
+  \end{equation}
+  which vanishes in the melted phase ($K = 0$ for $r \le 4$), rises strictly monotonically across every autonomous \texttt{EXP-LP-045} attractor ($r_\infty \in [6.052, 7.911]$), and generates $+0.925\%$ late-time cosmic horizon breathing at exact conformal clock protection $|\Delta\alpha/\alpha| < 10^{-12}$ (Eq.~\eqref{eq:conformal_clock_protection}).
+\end{enumerate}
+
+\subsubsection{Live Unitary Page Curves and Hayden--Preskill Decoding}
+Because the Coherence Core has finite horizon area, bounded site density, and OS-unitary evolution, black-hole evaporation is strictly unitary with zero information loss. Module~52 (\leanid{UnitaryPageCurveInformationRecoveryAndHorizonScrambling}) formally proves exact free-fermion complement isospectrality (\leanid{unitary_page_curve_and_haar_formula}), exact pure-tripartite conservation and the Hayden--Preskill post-Page mutual-information jump (\leanid{pure_tripartite_hayden_preskill_and_hawking_paradox}), exact 4D Schwarzschild evaporation fractions (\leanid{schwarzschild_evaporation_page_fraction_and_fast_scrambling}: reversible $t_{\mathrm{Page}}/t_{\mathrm{evap}} = 1 - \sqrt{2}/4 = 0.6464$, shifting to $0.5381$ at Page's $\beta = 1.4847$), and the rooted Coherence-Ascent Page-time law $t_{\mathrm{Page}}^{\mathrm{CL}} = \pi K R_0(K) A / r_{\mathrm{rad}}$ (\leanid{coherence_ascent_page_time_and_echo_scrambling}).
+
+Live numerical verification in \texttt{EXP-LP-050} (Fig.~\ref{fig:page_curve}) establishes four quantitative benchmarks:
+\begin{itemize}
+  \item \textbf{Curved-4D $r = 4/5$ Free-Fermion Page Curve ($0.11\%$ BHK Match):} Unitary evaporation of an $N_4 = 20$ ($N = 80$ modes, $\chi = 2, w_2 = 0$) curved-4D $S^4$ \texttt{Coherence Capital + CLR} core tracks the exact Bianchi--Hackl--Kieburg Gaussian Page curve with peak $S_{\mathrm{rad}} = 15.468$ vs.\ $15.452\,\mathrm{nats}$ (\textbf{$0.11\%$ discrepancy}), satisfying every Module-52 invariant at every step $s = 0, \dots, 80$ ($|S_{\mathrm{rad}} - S_{\mathrm{BH}}| < 2.45 \times 10^{-13}$, moments $k = 1..4$ isospectrality $< 1.31 \times 10^{-13}$, exact purification $S_{\mathrm{rad}}(80) = 0.0$).
+  \item \textbf{Exact 12-Qubit Interacting Scrambler ($0.27\%$ Page 1993 Match):} An exact $\dim = 2^{12} = 4{,}096$ interacting chaotic scrambler saturates Page's (1993) Haar curve~\cite{Page1993} with peak $3.649$ vs.\ $3.659\,\mathrm{nats}$ (\textbf{$0.27\%$ discrepancy}), reproducing Page's exact $\frac{1}{2}$-nat deficit below the $4.159$-nat ceiling (honestly contrasting interacting Haar saturation against free-fermion Gaussian saturation at $63.5\%$).
+  \item \textbf{Tripartite Conservation and Hayden--Preskill Mirror ($97.4\%$, $149\times$ Jump):} Pure tripartite Page-curve information conservation $I(R_E : R_L) + I(B : R_E) = 2 S(R_E)$ holds to $1.78 \times 10^{-15}$ on the 12-qubit interacting scrambler (and $1.34 \times 10^{-13}$ on the 80-mode curved-4D core), while Hayden--Preskill conservation $I(Q : R) + I(Q : B) = 2 S(Q)$ holds to $5.55 \times 10^{-15}$. In the live $1 + 11 = 12$-qubit Hayden--Preskill secret-diary experiment~\cite{HaydenPreskill2007} (10 chaotic realizations), an \textbf{Old (post-Page)} black hole returns $91.5\%$ of the $2\ln 2\,\mathrm{nats}$ diary after emitting just $k = 2$ qubits---\textbf{$149\times$} ($149.0\times$) higher than a Young (pre-Page) black hole ($0.61\%$)---and \textbf{$97.4\%$} after $k = 3$ qubits ($44.1\times$ over a Young black hole's $2.21\%$).
+  \item \textbf{Curved-4D OTOC Scrambling:} Out-of-time-order correlator evolution confirms that the curved-4D \texttt{Coherence Capital + CLR} core scrambles operators $2.04\times$ more broadly across the horizon than a branched polymer.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig58_unitary_page_curve_hayden_preskill_and_scrambling.png}
+  \caption{Live unitary black-hole evaporation, Page curves, Hayden--Preskill decoding, and scrambling (\texttt{EXP-LP-050}, Module~52). Top panels show exact unitary Page curves for the curved-4D $S^4$ $r = 4/5$ free-fermion core ($N = 80$ modes, $0.11\%$ match to Bianchi--Hackl--Kieburg) and exact 12-qubit interacting scrambler ($0.27\%$ match to Page 1993 with exact $\frac{1}{2}$-nat deficit), plus tripartite conservation $I(R_E:R_L)+I(B:R_E)=2S(R_E)$ ($< 10^{-12}$). Bottom panels show the $1 + 11$-qubit Hayden--Preskill mirror jump ($91.5\%$ at $k=2$, $149\times$ over Young BH; $97.4\%$ at $k=3$), 4D Schwarzschild evaporation scaling, curved-4D OTOC scrambling, and the rooted Coherence-Ascent Page-time law $t_{\mathrm{Page}}^{\mathrm{CL}} = \pi K R_0(K) A/r_{\mathrm{rad}}$.}
+  \label{fig:page_curve}
+\end{figure}
+
+\subsubsection{Absorbing 3D Horizon Core and Blind Real-Data GWOSC O1--O4 LIGO Ringdown/Echo Audit}
+Finally, we confront the Coherence Core directly against real public gravitational-wave strain data from LIGO's O1--O4 observing runs (Tier~B). In \texttt{EXP-LP-024}, an initial single-event blind audit of GW150914~\cite{LIGO2016GW150914} immediately ruled out a naive lossless mirror core ($A_{\mathrm{echo,1}}/A_{\mathrm{merger}} < 25.8\%$ at $90\%$ CL vs.\ $75\%$ for a lossless wall in \texttt{EXP-LP-022}), forcing us to compute the actual microphysical wave absorption inside a 3D Coherence Core. Direct 3D wavepacket scattering (\texttt{EXP-LP-027A}), backed by Module~39 (\leanid{HorizonEchoScatteringBoltzmannAndLiebRobinson}: \leanid{horizon_echo_transfer_unitarity_and_redshift_dos_trapping}, \leanid{boltzmann_hawking_reflectivity_kms_and_kerr_bounds}, \leanid{coupled_oscillator_lieb_robinson_light_cone_bound}), revealed that redshifted 3D density-of-states trapping causes the core to absorb \textbf{$98.61\%$} of infalling gravitational-wave energy into internal excitations, leaving only $1.39\%$ reflected energy---corresponding to an intrinsic coherent reflectivity of \textbf{$|R_{\mathrm{coh}}| = 11.8\%$} (well below Module~52's scrambling threshold $|R_{\mathrm{coh}}| < 13.6\%$).
+
+To test both Kerr quasinormal-mode (QNM) spectroscopy and this $11.8\%$ horizon-echo prediction without bias, \texttt{EXP-LP-032} archived and analyzed \textbf{100\% real public 4096~Hz GWOSC HDF5 strain} across O1--O4a/b/c (including the ultra-high-SNR O4b discovery event GW250114 at catalog SNR $78.6$) using exact Cholesky time-domain covariance QNM spectroscopy (zero artificial regularization, zero AI/ML) and a frequency-domain Oshita--Wang--Afshordi Boltzmann thermal echo comb~\cite{OshitaWangAfshordi2020} calibrated against 500 real off-source LIGO noise trials. The blind audit results are summarized in Table~\ref{tab:ligo_o4_audit}:
+\begin{itemize}
+  \item \textbf{14-Event Flagship BBH Ringdown Spectroscopy:} At the clean fundamental-mode start time $t_0 = 10\,M_f$, the 14-event O1--O4 hierarchical stack (IMR-marginalized) measures
+  \begin{equation}
+    \delta f_{220} \;=\; +0.23\% \pm 1.60\%,
+    \qquad
+    \delta\tau_{220} \;=\; +9.8\% \pm 11.2\%,
+    \qquad
+    p_{\mathrm{GR}} = 0.718,
+    \label{eq:ligo_qnm_result}
+  \end{equation}
+  confirming sub-2\% consistency with Kerr general relativity (fixed-reference $+0.62\% \pm 1.42\%$, $p_{\mathrm{GR}} = 0.836$), matching the Coherence Core's exact primary-ringdown degeneracy with classical Kerr black holes.
+  \item \textbf{16-BBH Dual-IFO Echo Stack (Combined Catalog SNR $119.1$, QNM SNR $61.6$):} Real-noise injection calibration places a tight $90\%$ CL upper bound of \textbf{$|R_{\mathrm{hor}}| < 5.90\%$} on an unphysical frequency-flat mirror ($\gamma_B = \infty$, global $p = 0.404$). However, under the physical Boltzmann/KMS thermal horizon reflectivity $R_{\mathrm{B}}(\omega) = e^{-|\omega - m\Omega_H| / (2 T_H \gamma_B)}$ at canonical $\gamma_B = 1$~\cite{OshitaWangAfshordi2020}, high-frequency QNM attenuation relaxes the $90\%$ CL horizon upper bound to \textbf{$|R_{\mathrm{hor}}| < 18.32\%$} (detector-RMS $< 5.75\%$), with pure statistical nulls at both Kerr--Planck target delays ($\tilde{\Delta} = 1.00$: $p = 0.752$; $\tilde{\Delta} = 2.00$: $p = 0.836$). Thus, the live 3D absorbing Coherence Core prediction $|R_{\mathrm{coh}}| = 11.8\%$ remains \textbf{$1.55\times$ alive} ($1.553\times$ below the $18.32\%$ Boltzmann ceiling) and sits directly inside the definitive discovery or falsification window of LIGO O5 and third-generation interferometers (Cosmic Explorer / Einstein Telescope).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Blind real-data GWOSC O1--O4 LIGO black-hole ringdown QNM spectroscopy and dual-IFO echo-stack bounds (\texttt{EXP-LP-032}, 500 real off-source noise trials) compared against the live 3D absorbing Coherence Core prediction (\texttt{EXP-LP-027A}, Modules~39 and~52).}
+\label{tab:ligo_o4_audit}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.9cm} >{\centering\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{4.4cm} @{}}
+\toprule
+\textbf{GWOSC O1--O4 Real-Data Channel} & \textbf{Cohort / SNR} & \textbf{Measured / 90\% CL Bound} & \textbf{Target $p$-value} & \textbf{Implication for Coherence Core} \\
+\midrule
+14-BBH QNM Ringdown ($t_0 = 10\,M_f$, IMR-marg.) & 14 flagship BBH & $\delta f_{220} = +0.23\% \pm 1.60\%$ & $p_{\mathrm{GR}} = 0.718$ & Exact primary Kerr ringdown verified ($\delta\tau_{220} = +9.8\% \pm 11.2\%$) \\
+\addlinespace[3pt]
+16-BBH Echo Stack: Flat Mirror ($\gamma_B = \infty$) & 16 dual-IFO (SNR $119.1$) & $|R_{\mathrm{hor}}| < 5.90\%$ (90\% CL) & $p_{\mathrm{glob}} = 0.404$ & Excludes frequency-flat mirrors $> 5.9\%$ \\
+\addlinespace[3pt]
+\textbf{16-BBH Echo Stack: Boltzmann ($\gamma_B = 1$)} & \textbf{16 dual-IFO (QNM $61.6$)} & $\mathbf{|R_{\mathrm{hor}}| < 18.32\%}$ \textbf{(90\% CL)} & \textbf{$p = 0.752$ ($\tilde{\Delta}=1$)} & \textbf{Live 3D core $|R_{\mathrm{coh}}| = 11.8\%$ ($98.61\%$ abs.) is $1.55\times$ ALIVE in O5 reach} \\
+\bottomrule
+\end{tabular}
+\end{table}
