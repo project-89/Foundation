@@ -1,15 +1,16 @@
 \section{Machine-Verified Lean~4 Formalization Map}
 \label{app:lean_map}
 
-Every formal theorem cited in this paper is compiled and kernel-checked in Lean~4 inside the \texttt{Foundation/} library, with live metadata generated automatically by \texttt{Tools/GenViews.lean} into \texttt{generated/registry.yaml}. Across the full library at submission freeze:
+Core algebraic, geometric, combinatorial, and inequality theorems cited in this paper are compiled and kernel-checked in Lean~4~\cite{MouraUllrich2021} inside the \texttt{Foundation/} library (toolchain \leanid{leanprover/lean4:v4.31.0-rc1}, Mathlib commit \leanid{d568c8c0}), with live metadata generated automatically by \leanid{Tools/GenViews.lean} into \leanid{generated/registry.yaml}. Across the full library at submission freeze:
 \begin{itemize}
-  \item \textbf{Total registered nodes:} \textbf{3,096} across \textbf{551} \texttt{.lean} files (\textbf{3,095} \texttt{proven} with zero \texttt{sorry}; \textbf{1} explicitly isolated Rung-1 constant \leanid{Foundation.Rung1.K_BKT} marked \texttt{assumed} in \leanid{Critical.lean}).
-  \item \textbf{Rung stratification:} Rung~0 (Substrate) $= 2{,}854$, Rung~1 (2D EM) $= 2$, Rung~2 (3D/4D Matter, Gravity, SM, and Cosmology) $= 240$.
-  \item \textbf{Root-flag accounting:} \texttt{mathematics} $= 2{,}006$, \texttt{rooted} $= 467$, \texttt{unrooted} $= 310$, \texttt{spine} $= 144$, \texttt{controller} $= 130$, \texttt{scaffold} $= 39$.
-  \item \textbf{Axiom basis:} Every one of the 3,095 kernel-proven nodes relies strictly on a subset of Lean's standard three-axiom basis \texttt{[propext, Classical.choice, Quot.sound]} (3,056 use all three; 19 use \texttt{[propext]}; 11 use \texttt{[]}; 9 use \texttt{[propext, Quot.sound]}; 1 uses \texttt{[Quot.sound]}), with \textbf{zero custom axioms}.
+  \item \textbf{Total registered nodes:} \textbf{3,096} across \textbf{551} \texttt{.lean} files: \textbf{3,095} \texttt{proven} theorems (zero \texttt{sorry}) plus \textbf{1} explicitly isolated Rung-1 constant \leanid{Foundation.Rung1.K_BKT} tagged \texttt{kind := assumed} in \leanid{Critical.lean}.
+  \item \textbf{Status of \leanid{K_BKT}:} In Lean~4, \leanid{Foundation.Rung1.K_BKT} is defined as \texttt{noncomputable def K\_BKT : $\mathbb{R}$ := 2 / Real.pi} (not a Lean \texttt{axiom}); it is tagged \texttt{kind := assumed} in registry metadata purely to document that identifying the renormalized 2D-XY Nelson--Kosterlitz universal-jump stiffness $2/\pi$ is an external statistical-mechanics import rather than a CLR dynamical output (and carries \texttt{root: mathematics} as a real constant definition). Among Rung-2 physics modules, only Module~46 (\leanid{MotherPrimitivePhysicsBridges.lean}, \leanid{bridge4_chair_hex_holonomy_and_star_von_mises_clr}) specializes to \leanid{K_BKT}, explicitly documenting the external \texttt{[H-STIFF]} hypothesis and noting that the legacy $\alpha = 1/137$ claim is retired.
+  \item \textbf{Axiom basis (exact sum):} Every one of the \textbf{3,096} registered nodes (all 3,095 \texttt{proven} nodes plus \leanid{K_BKT}) has transitive axiom basis $\subseteq$ Lean~4's standard triad \texttt{[propext, Classical.choice, Quot.sound]} with \textbf{zero custom Lean \texttt{axiom} declarations}: across all 3,096 nodes, 3,056 use all three (3,055 \texttt{proven} + 1 \leanid{K_BKT}), 19 use \texttt{[propext]}, 11 use \texttt{[]}, 9 use \texttt{[propext, Quot.sound]}, and 1 uses \texttt{[Quot.sound]} ($3{,}055 + 19 + 11 + 9 + 1 = 3{,}095$ proven; $+1 = 3{,}096$ total).
+  \item \textbf{Rung stratification and Rung-2 coverage:} Rung~0 (Substrate) $= 2{,}854$, Rung~1 (2D EM) $= 2$, Rung~2 (3D/4D Matter, Gravity, SM, and Cosmology) $= 240$. Of the 240 Rung-2 nodes, Table~\ref{tab:lean_registry} lists the 113 flagship theorem declarations across Modules~29B and~32--61 (internal milestones 30--31 were consolidated into Modules~29B and~32 during refactoring); the remaining 127 Rung-2 nodes reside in foundational helper files (\leanid{Diamond.lean}, \leanid{Dirac.lean}, \leanid{Simplex.lean}, \leanid{CodimTwo.lean}, \leanid{ValleyDiracFrobeniusSchur.lean}, etc.).
+  \item \textbf{Root-flag definitions and scope:} \texttt{Tools/GenViews.lean} assigns every node one of six flags: \texttt{spine} (144 canonical Rung-0 substrate definitions/laws), \texttt{rooted} (467 nodes---including \textbf{26 of the 113 tabulated Rung-2 nodes} across Modules~46--61---whose statements syntactically reach a spine-rooted object), \texttt{mathematics} (2,006 standalone algebraic, geometric, or inequality theorems proved under explicitly stated hypotheses, including all of Modules~29B--45), \texttt{unrooted} (310 domain theorems not yet bridged to the spine), \texttt{controller} (130 legacy/control modules), and \texttt{scaffold} (39 structural definitions). As disclosed in Section~\ref{sec:intro_lean}, the Lean kernel certifies these exact algebraic/geometric building blocks and bridge identities rather than deriving continuum 5D or cosmological Lagrangians end-to-end from $H_G$.
 \end{itemize}
 
-Table~\ref{tab:lean_registry} lists the Rung-0 Mother-Primitive / Spine / Bessel / causal-continuity foundation, the pre-34 Rung-2 bridge modules (29B, 32, 33), and the complete contiguous physics tower from \textbf{Module~34 through Module~61}, including the \textbf{14 consecutive adversarial-referee (R2) \texttt{PASS} unification modules (Modules~48--61)}. Every file basename, registered \texttt{NodeMeta} declaration name, and root flag below matches \texttt{generated/registry.yaml} verbatim.
+Table~\ref{tab:lean_registry} lists the Rung-0 foundation, Modules~28--29B and~32--47, and the 14 contiguous unification modules (Modules~48--61). In the ``R2 Status'' column, ``R2 PASS'' denotes completion of internal LLM-assisted adversarial audit passes under human oversight (not external journal peer review). Every file basename, \texttt{NodeMeta} declaration name, and root flag below matches \texttt{generated/registry.yaml} verbatim.
 
 \begingroup
 \setlength{\tabcolsep}{4pt}
@@ -286,10 +287,10 @@ R1 & \leanid{Critical.lean} &
 \end{longtable}
 \endgroup
 
-\section{Reproducible Numerical Experiment \& Real-Data Audit Ledger (\texttt{EXP-LP-020}--\texttt{059})}
+\section{Reproducible Numerical Experiment \& Real-Data Audit Ledger (46 Flagship Scripts, \texttt{EXP-LP-020}--\texttt{059})}
 \label{app:exp_ledger}
 
-Every formal module in Appendix~\ref{app:lean_map} is paired with standalone, deterministic Python\slash NumPy\slash SciPy\slash Numba scripts in \scriptid{experiments/lattice_physics/} (zero neural networks, zero black-box parameter optimization) writing permanent JSON/NPZ receipts under \scriptid{experiments/lattice_physics/results/kz_pilot_2026-12-01/} and diagnostic figures under \scriptid{experiments/lattice_physics/figures/}. Table~\ref{tab:exp_ledger} catalogs the complete flagship suite from \texttt{EXP-LP-020} through \texttt{EXP-LP-059}, including real observational audits (Fermi-LAT/LHAASO, LIGO/Virgo/KAGRA GWOSC O1--O4, DESI DR1/DR2, DES-SN5YR, ACT DR6, Planck~2018, SPARC 175 galaxies, PDG~2024, LZ~2024, Super-Kamiokande, NuFIT~6.0, MEG~II, and UTfit~2023) and explicitly retired Tier-D falsifications.
+The \scriptid{experiments/lattice_physics/} archive contains 69 standalone Python\slash NumPy\slash SciPy\slash Numba scripts (fixed random seeds, zero neural networks, writing permanent JSON/NPZ receipts under \scriptid{experiments/lattice_physics/results/kz_pilot_2026-12-01/} and diagnostic figures under \scriptid{experiments/lattice_physics/figures/}). Earlier pilot and Rung-0/1 scripts (\texttt{EXP-LP-004}--\texttt{019}, 23 scripts covering 3D diamond skyrmions, weak lensing, and budget tuning) are preserved in the repository, while pure-mathematics Rung-0 modules and Modules~28, 29A, 32, 33, and~35 carry standalone Lean proofs. Table~\ref{tab:exp_ledger} catalogs all \textbf{46 flagship numerical and real-data audit scripts} spanning \texttt{EXP-LP-020} through \texttt{EXP-LP-059} (including lettered sub-experiments \texttt{023b}--\texttt{023e}, \texttt{026b}, and \texttt{027a/b}), together with their paired Lean modules, public observational datasets, and Tier-D retirements.
 
 \begingroup
 \setlength{\tabcolsep}{4pt}
@@ -298,7 +299,7 @@ Every formal module in Appendix~\ref{app:lean_map} is paired with standalone, de
 \renewcommand{\scriptid}[1]{{\scriptsize\nolinkurl{#1}}}
 \scriptsize
 \begin{longtable}{@{}p{1.20cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{7.15cm}>{\raggedright\arraybackslash}p{1.10cm}@{}}
-\caption{Complete reproducible numerical experiment and real-data audit ledger (\texttt{EXP-LP-020}--\texttt{059}). Script basenames live under \texttt{experiments/lattice\_physics/}; figure numbers refer to \texttt{experiments/lattice\_physics/figures/fig<N>\_*.png} (with $\star$ denoting figures embedded directly in this preprint).}
+\caption{Complete flagship numerical experiment and real-data audit ledger (46 scripts spanning \texttt{EXP-LP-020}--\texttt{059}). Script basenames live under \texttt{experiments/lattice\_physics/}; figure numbers refer to \texttt{experiments/lattice\_physics/figures/fig<N>\_*.png} (with $\star$ denoting figures embedded directly in this preprint).}
 \label{tab:exp_ledger}\\
 \toprule
 \textbf{EXP ID} & \textbf{Python Script Basename} & \textbf{Lean Mod.} & \textbf{Key Quantitative Verification Metric / Outcome} & \textbf{Fig.} \\
@@ -316,129 +317,129 @@ Every formal module in Appendix~\ref{app:lean_map} is paired with standalone, de
 \endlastfoot
 
 020 & \scriptid{exp_lp020_astrophysical_falsification_audit.py} & 29B, 34, 37 &
-  GRB cubic anisotropy $2.33\times$ ($1.82\times 10^{-8}$ over 500 $S^2$ dirs) kills rigid $334\ \mathrm{fm}$ by $4.48\times 10^{14}\times$; elastic mesh Ward $8.88\times 10^{-11}$ passes GW170817 \& Cassini unconditionally; LVK forces $|r-4| < 8.66\times 10^{-102}$. & Fig.~22 \\
+  GRB cubic anisotropy $2.33\times$ ($1.82\times 10^{-8}$ over 500 $S^2$ dirs) rules out rigid $334\ \mathrm{fm}$ ($1.86\ \mathrm{MeV}$ BZ ceiling) by $4.48\times 10^{14}\times$; elastic mesh Ward $8.88\times 10^{-11}$ passes GW170817 \& Cassini. & Fig.~22 \\
 
 021 & \scriptid{exp_lp021_repulsive_gravity_v2.py} & 34 &
-  Strictly $\gamma = 0$ ($|\Delta H/H| \sim 10^{-14}$): over-locked $\delta K > 0$ live Skyrmion repulsion + $2.18\times$ GR anti-lensing; planar Vilenkin wall repulsion ($\rho > 0$) vs.\ closed-bubble Tolman cancellation. & Fig.~23 \\
+  Strictly $\gamma = 0$ ($|\Delta H/H| \sim 10^{-14}$): over-locked $\delta K > 0$ Skyrmion repulsion + $2.18\times$ GR anti-lensing; planar Vilenkin wall repulsion ($\rho > 0$) vs.\ closed-bubble Tolman cancellation. & Fig.~23 \\
 
 022 & \scriptid{exp_lp022_black_hole_collapse_and_gw_echoes.py} & 34, 39 &
-  Head-on $B=2$ Skyrmion collapse crosses photon sphere ($\max(2r\Phi') = 3.72 > 1$, $c_{\min} = 0.0024\,c_\diamond$), bounded $\rho_{\max} = 1.77 < 17.0$, $37.1\%$ Sakharov \texttt{cosh} cure, $\ell=2$ echoes $172\times$ over classical BH. & Fig.~24 \\
+  Head-on $B=2$ Skyrmion collapse crosses photon sphere ($\max(2r\Phi') = 3.72 > 1$, $c_{\min} = 0.0024\,c_\diamond$), bounded $\rho_{\max} = 1.77 < 17.0$, $37.1\%$ Sakharov \texttt{cosh} cushioning, lossless echoes (subsequently retired by \texttt{EXP-LP-024}). & Fig.~24 \\
 
 023 & \scriptid{exp_lp023_vacuum_energy_sequestering.py} & 34 &
-  Global conserved budget absorbs $+10^6\times$ vacuum shift on live 3D Skyrmions to $2.35\times 10^{-11}$; suppresses EW/QCD transients to $10^{-18.3}$/$10^{-15.3}$; collapses $122.9\ \mathrm{OOM}$ to $2.90\times$ ($0.75\,\rho_{m0}$ vs.\ $2.17\,\rho_{m0}$). & Fig.~25 \\
+  Global conserved budget absorbs $+10^6\times$ vacuum shift on 3D Skyrmions to $2.35\times 10^{-11}$; bare Kaloper--Padilla cosmological sequestering subsequently retired in \texttt{EXP-LP-059}. & Fig.~25 \\
 
 023b--e & \scriptid{exp_lp023b_desi_pantheon_sequestering_audit.py}, \scriptid{exp_lp023c_sakharov_jordan_desi_audit.py}, \scriptid{exp_lp023d_screening_attractor_fsigma8_audit.py}, \scriptid{exp_lp023e_5sigma_multiprobe_desy5_union3_lensing_audit.py} & 34, 47, 61 &
-  Real DESI DR1/DR2 + DES-SN5YR/Union3/Pantheon+ + ACT DR6 lensing $F(K)R$ cosmology beats CPL at equal $k = 5$ in 10/10 background and 8/10 multi-probe suites, predicts $+32.1\%$ Stage-IV void ISW, and satisfies local screening. & Figs.~31, 35, 37, 38 \\
+  DESI DR1/DR2 + DES-SN5YR/Union3/Pantheon+ + ACT DR6 lensing $F(K)R$ cosmology competitive with CPL at equal $k = 5$ ($|\Delta\mathrm{AIC}| \le 1.5$; $+0.39$ worse on Union3), predicts $+32.1\%$ void ISW and $\Sigma - 1 = -1.283\%$. & Figs.~31, 35, 37, 38 \\
 
 024 & \scriptid{exp_lp024_ligo_gw150914_echo_search.py} & 39 &
-  Real GWOSC \texttt{GW150914} H1+L1 calibration ($10.5\sigma$ QNM peak); 200 off-source noise trials confirm honest null ($p = 0.820$) and set 90\% CL bound $A_{\mathrm{echo},1}/A_{\mathrm{merger}} < 25.8\%$, ruling out lossless mirror cores. & Fig.~26 \\
+  Real GWOSC \texttt{GW150914} H1+L1 calibration ($10.5\sigma$ QNM peak); 200 off-source noise trials confirm null ($p = 0.820$) and set 90\% CL bound $A_{\mathrm{echo},1}/A_{\mathrm{merger}} < 25.8\%$, ruling out lossless mirror cores. & Fig.~26 \\
 
 025 & \scriptid{exp_lp025_zero_kleinman_analog_gr_cad.py} & 29B, 37 &
   Tier-A hardware: 4 watertight 3D-printable \texttt{.STL} Zero-Kleinman NN+NNN analog-GR acoustic metamaterials; Kleinman dipole $0.00$, RK4 eikonal $44.3^\circ$ deflection \& $+11.0\ \mathrm{mm}$ Shapiro delay. & Fig.~27 \\
 
 026, 026b & \scriptid{exp_lp026_ligo_multi_event_echo_stacking.py}, \scriptid{exp_lp026b_boltzmann_echo_restack.py} & 39 &
-  10 verified GWTC-1/2.1/3 dual-LIGO BBH mergers (combined $\mathrm{SNR} = 62.8$), 500 off-source trials: honest null ($p = 0.958$), tightens 90\% CL bound $1.90\times$ to $A_{\mathrm{echo},1}/A_{\mathrm{merger}} < 13.6\%$ ($\gtrsim 86\%$ absorption). & Figs.~28, 29 \\
+  10 verified GWTC-1/2.1/3 dual-LIGO BBH mergers (combined $\mathrm{SNR} = 62.8$), 500 off-source trials: null ($p = 0.958$), tightens 90\% CL amplitude bound to $A_{\mathrm{echo},1}/A_{\mathrm{merger}} < 13.6\%$ ($> 98.1\%$ energy absorption). & Figs.~28, 29 \\
 
 027a & \scriptid{exp_lp027a_3d_horizon_core_gw_absorption.py} & 39 &
-  Live 3D strictly $\gamma = 0$ infalling $\ell = 2$ quadrupole GW packet into collapsed coherence core achieves $98.61\%$ horizon-core absorption into internal modes. & Fig.~30 \\
+  3D strictly $\gamma = 0$ infalling $\ell = 2$ quadrupole GW wavepacket into collapsed coherence core achieves $98.61\%$ energy absorption ($|R_{\mathrm{coh}}| = 11.8\%$ amplitude reflectivity). & Fig.~30 \\
 
 027b & \scriptid{exp_lp027b_kaplan_domain_wall_chiral_3valleys.py} & 41 &
-  4+1D Kaplan domain-wall chiral fermion brane on 3D diamond, $SU(4) \to SU(3)\times U(1)$ anomaly uniqueness, and 3-valley CP phase audit. & Fig.~34 \\
+  4+1D Kaplan domain-wall chiral fermion brane on 3D diamond, $SU(4) \to SU(3)\times U(1)_{B-L}$ anomaly branching, and 3-valley CP phase audit. & Fig.~34 \\
 
 028 & \scriptid{exp_lp028_dynamical_3d_regge_sakharov.py} & 38 &
-  Background-free dynamical 3D Regge--Sakharov edge-length gravity on 600-cell $S^3$ and $T^3$ meshes; exact Schlafli and Jacobi $\log\det$ identities verified. & Fig.~32 \\
+  Background-free dynamical 3D Regge--Sakharov edge-length gravity on 600-cell $S^3$ and $T^3$ meshes; Schlafli and Jacobi $\log\det$ identities verified. & Fig.~32 \\
 
 029 & \scriptid{exp_lp029_su2_ym_gauss_os_kaehler_audit.py} & 36, 40 &
   Non-Abelian $SU(2)$ lattice Yang--Mills Gauss's law, OS Peter--Weyl CHSH ($2\sqrt{2}$ Tsirelson saturation), and Busch--Gleason Born rule / K\"ahler boundary verification. & Fig.~33 \\
 
 030, 038 & \scriptid{exp_lp030_sparc_175_galaxies_rar_audit.py}, \scriptid{exp_lp038_sparc_burkert_closure_audit.py} & --- &
-  Tier-D audit on 175 real SPARC galaxies: honestly retires soliton equation-of-state and $c H_0 / 6$ dark-matter-replacement claims against Burkert/RAR residuals. & Figs.~36, 46 \\
+  Tier-D audit on 175 SPARC galaxies: retires soliton equation-of-state and $c H_0 / 6$ dark-matter-replacement claims against Burkert/RAR residuals. & Figs.~36, 46 \\
 
 031 & \scriptid{exp_lp031_birefringence_and_lhaaso_octahedral_audit.py} & 41, 43 &
   Cosmic birefringence sky channel and LHAASO $13\ \mathrm{TeV}$ octahedral Lorentz-invariance audit across public gamma-ray arrival bounds. & Fig.~39 \\
 
 032 & \scriptid{exp_lp032_ligo_o4a_ringdown_qnm_and_boltzmann_echoes.py} & 39 &
-  Real GWOSC O1--O4 (16-BBH) ringdown QNM and Boltzmann Hawking echo stack: $|R_{\mathrm{coh}}| = 11.8\%$ survives $1.55\times$ below the O4 $< 18.32\%$ ceiling, inside LIGO~O5 reach. & Fig.~40 \\
+  Real GWOSC O1--O4 (16-BBH) ringdown QNM (non-discriminating $\delta f_{220} = +0.23\pm 1.60\%$) and echo stack: flat bound $< 5.90\%$ excludes unattenuated $11.8\%$; Boltzmann ($\gamma_B = 1$) $< 18.32\%$ leaves $|R_{\mathrm{coh}}| = 11.8\%$ open by $1.55\times$ ($1.15\times$ vs.\ 10-event $13.6\%$). & Fig.~40 \\
 
 033--035 & \scriptid{exp_lp033_sakharov_qed_diamond_running.py}, \scriptid{exp_lp034_diamond_hstiff_vortex_core.py}, \scriptid{exp_lp035_alpha_exponent_rg_rigidity_audit.py} & 42 &
   Tier-D forensic audit retiring legacy April~2026 $1/137$ scalar-BKT and \texttt{[H-STIFF]} claims while preserving kernel-certified Module~42 fixed-point mathematics. & Figs.~41--43 \\
 
 036, 037 & \scriptid{exp_lp036_bulk_kaplan_route_dprime.py}, \scriptid{exp_lp037_dim4_velocity_matching_and_valleys.py} & 43 &
-  Route~D$'$ 4+1D bulk Kaplan induced EM+gravity and rigid $3\mathrm{D}\times 1\mathrm{D}$ dimension-4 LIV obstruction ($\kappa_{\mathrm{LIV}} = 4.12$, forcing 4D symmetry). & Figs.~44, 45 \\
+  Route~D$'$ 4+1D bulk Kaplan induced EM+gravity and rigid $3\mathrm{D}\times 1\mathrm{D}$ dimension-4 LIV obstruction ($\kappa_{\mathrm{LIV}} = 4.12$, motivating 4D symmetry). & Figs.~44, 45 \\
 
 039 & \scriptid{exp_lp039_dalpha_dk_supertrace_and_birefringence_n0.py} & 37, 41, 47 &
-  Conformal clock protection ($\partial\ln\alpha/\partial K \equiv 0$, zero atomic-clock/Oklo drift) and QCD/EW-anomaly-free $E=12, N=0$ cosmic birefringence (LiteBIRD $0.61\text{--}0.63$). & Fig.~47 \\
+  Tree-level conformal clock protection ($\partial\ln\alpha^{\mathrm{tree}}/\partial K \equiv 0$) and QCD/EW-anomaly-free $E=12, N=0$ cosmic birefringence (dimensionless LiteBIRD ratio $R_{\mathrm{reio/rec}} = 0.61\text{--}0.63$). & Fig.~47 \\
 
 040, 041 & \scriptid{exp_lp040_5d_bulk_gauge_loops_and_unification.py}, \scriptid{exp_lp041_4diamond_a4_route_dprime_and_liv_cure.py} & 44 &
-  5D bulk gauge-loop no-go (Tier-D) and \texttt{4-Diamond} $A_4$ symmetry dimension-4 LIV cure collapsing $\kappa_{\mathrm{LIV}} < 10^{-15}$ under Route~D$'$. & Figs.~48, 49 \\
+  5D bulk gauge-loop no-go (Tier-D) and rigid \texttt{4-Diamond} $A_4$ Schur symmetry vanishing of one-loop dim-4 LIV ($\kappa_{\mathrm{LIV}} < 10^{-15}$ numerical roundoff). & Figs.~48, 49 \\
 
 042 & \scriptid{exp_lp042_4diamond_os_reflection_positivity_and_repsplit.py} & 45 &
-  OS reflection positivity on \texttt{4-Diamond} transfer matrices and triple kill of flat representation-split unification. & Fig.~50 \\
+  OS reflection positivity on rigid \texttt{4-Diamond} transfer matrices and triple exclusion of flat representation-split unification. & Fig.~50 \\
 
 043 & \scriptid{exp_lp043_r45_simplex_projector_and_liquid_crystal_spin2_cure.py} & 47 &
-  Unique $r = 4/5$ bipartite \texttt{4-Diamond} simplex-projector fermion ($\Tr(H^{1..5})\equiv 0$, chair-hex $-1024/125$, exact 4D inversion $0.00$, $\kappa_{\mathrm{LIV}} = 7.7\times 10^{-15}$); rank-6 rigid-crystal no-go kills $F_4$ at $15.6\text{--}33.9\%$ birefringence vs.\ 600-cell 11-design. & Fig.~51$^\star$ \\
+  Rigid $r_W = 4/5$ bipartite \texttt{4-Diamond} simplex-projector fermion ($\Tr(H^{1..5})\equiv 0$, chair-hex $-1024/125$, 4D inversion $0.00$, symmetry-zero $\kappa_{\mathrm{LIV}} = 7.7\times 10^{-15}$ roundoff); rank-6 rigid-crystal no-go ($F_4$: $15.6\text{--}33.9\%$ birefringence vs.\ 600-cell 11-design). & Fig.~51$^\star$ \\
 
 044, 045 & \scriptid{exp_lp044_living_liquid_crystal_foam_fermion_and_ward_cure.py}, \scriptid{exp_lp045_zero_knob_clr_capital_living_vacuum_foam.py} & 46, 47 &
-  100\% zero-free-parameter living dynamic vacuum (\texttt{Spine.clr} + \texttt{Coherence Capital} + MALA fluidization): autonomous $C_{\mathrm{metric}} \to \langle R_0\rangle = 0.7904$; $\mu_{\mathrm{vac}} \to 0$ ($1.1\text{--}1.3\sigma$) with curved 4D Regge $\kappa_R = 45.71 > 0$; ballistic $r=4/5$ fermions ($\mathrm{IPR}\cdot V = 1.04$ vs.\ Anderson $89.88$); $10\times 10$ spin-2 Ward $O((\Lambda_{\mathrm{PV}} a)^2)$. & Figs.~52, 53 \\
+  \texttt{Spine.clr} + \texttt{Coherence Capital} + MALA fluidization on 3D foam ($N=128$, $\beta^{-1}=0.20$): attractors $r_\infty \in [6.052, 7.910]$; $\mu_{\mathrm{vac}} = 0.033\pm 0.028$ with variable-edge 4D Regge $\kappa_R = 45.71 > 0$; delocalized $r_W=4/5$ fermions ($\mathrm{IPR}\cdot V = 1.04$ vs.\ Anderson $89.88$). & Figs.~52, 53 \\
 
 046 & \scriptid{exp_lp046_4d_dynamical_triangulations_clr_capital.py} & 48 &
-  Non-perturbative 4D EDT on $S^4$ (all 5 Pachner moves, 291/291 manifold checks, DB $0.42\text{--}2.09\%$): \texttt{Capital + CLR} annihilates hubs ($\mathrm{PR}_{\mathrm{vert}} = 0.978$), flattens Regge $\langle\varepsilon_t\rangle = -0.01\ \mathrm{rad}$, lifts $\lambda_2$ $145\times$, opens extended phase ($d_H = 4.24 \pm 0.01$, $d_S^{\max}: 2.85 \to 3.27$); curved-$S^4$ $\mathrm{Spin}(4)$ $w_2 \equiv 0$ (0 defects in 12/12), ballistic $r=4/5$ ($\mathrm{IPR}\cdot N_4 = 1.28 \to 1.29$), $\Pi_{\mathrm{gauge}} = 0.0386$. & Fig.~54 \\
+  4D EDT on $S^4$ (5 Pachner moves, 291/291 manifold checks, finite-sample DB ratios $0.42\text{--}2.09\%$): \texttt{Capital + CLR} measure suppresses hubs ($\mathrm{PR}_{\mathrm{vert}} = 0.978$), $d_H = 4.24 \pm 0.01$ (small volume), $d_S^{\max}: 2.85 \to 3.27$; curved-$S^4$ $\mathrm{Spin}(4)$ $w_2 \equiv 0$, delocalized $r_W=4/5$ ($\mathrm{IPR}\cdot N_4 = 1.28\text{--}1.29$). & Fig.~54 \\
 
 047 & \scriptid{exp_lp047_new_alpha_str1_2loop_pdg_and_curved_foam_nonabelian.py} & 49 &
-  2-loop PDG~2024 RG survey of 242 LHC-safe perturbative $\Str[1] = 0$ spectra (17 Super-K safe): Witness~B ($7\Sigma_3 + 5\Sigma_8 + 1S$) ranks \#1 ($M_U = 4.18\times 10^{17}\ \mathrm{GeV}$, $M_{\mathrm{thr}} = 22.3\ \mathrm{TeV}$, $\max\alpha = 0.067$); curved-4D $O(g^2)$ Dynkin universality $< 10^{-9}$ and $O(g^4)$ softening $SU(3) < SU(2) < U(1)$. & Fig.~55 \\
+  4D 2-loop PDG~2024 RG survey of $\Str[1] = 0$ spectra: Witness~B ($7\Sigma_3 + 5\Sigma_8 + 1S$) gives $M_U = 4.18\times 10^{17}\ \mathrm{GeV}$, $M_{\mathrm{thr}} = 22.3\ \mathrm{TeV}$ ($\pm 30\%$ $\alpha_s$ uncertainty), $\max\alpha|_{>M_{\mathrm{thr}}} = 0.067$; curved-4D $O(g^2)$ Dynkin scaling $< 10^{-9}$. & Fig.~55 \\
 
 048 & \scriptid{exp_lp048_4d_cdt_desitter_and_bigvol_ds4_showdown.py} & 50 &
-  Big-volume Euclidean \texttt{Cap+CLR} to $N_4 = 12{,}800$ ($0/217$ failures, DB $0.01\%$): $\mathrm{PR}_{\mathrm{vert}} = 0.97\text{--}0.98$, $d_H^{\mathrm{FSS}} = 4.08 \pm 0.03$, $d_S^{\max}: 3.015 \to 3.625$ ($d_S^\infty = 4.14\text{--}4.24$, $R^2 = 0.982$); 7-move 4D CDT reproduces $\cos^3$ de~Sitter ($R^2 = 0.959$); zero-knob $\Delta \equiv 0$ \texttt{Cap+CLR} rescues Phase~B ($\mathrm{PR}_t: 0.070 \to 0.990$, $d_S^{\max} = 3.32$, causal $\mathrm{IPR}\cdot N_4 = 1.48 \pm 0.13$). & Fig.~56$^\star$ \\
+  Euclidean \texttt{Cap+CLR} to $N_4 = 12{,}800$: $\mathrm{PR}_{\mathrm{vert}} = 0.96\text{--}0.98$ ($N_0/N_4: 0.044 \to 0.021$), OLS $d_H^{\mathrm{FSS}} = 4.08 \pm 0.21$, $d_S^{\max}: 3.015 \to 3.625$ (model-dependent $d_S^\infty = 4.14\text{--}4.24$); 7-move CDT small-volume $\cos^3$ blob ($R^2 = 0.959$) and uniform-profile $\Delta \equiv 0$ Phase-B rescue ($\mathrm{PR}_t: 0.070 \to 0.990$, $d_S^{\max} = 3.32$). & Fig.~56$^\star$ \\
 
 049 & \scriptid{exp_lp049_bh_entropy_peschel_area_law_sakharov_cone.py} & 51 &
-  Curved-4D $S^4$ $r=4/5$ Peschel area law ($R^2 = 0.9990$ \texttt{Cap+CLR} vs.\ $R^2_{\mathrm{vol}} = 0.480$, 100\% obeying $0 \le S_2 \le S_{\mathrm{EE}} \le 2\ln(2)|\partial A|$); Bessel-zero conical replica $S_{\mathrm{EE}}/(A/4G_{\mathrm{ind}}) = 1.000000$; discrete Regge cones $< 1.1\%$; $s_{\mathrm{BH}}^{\mathrm{CL}}(K) = 2\pi K R_0(K)$ strictly rising with $+0.925\%$ DESI breathing at $0.0\times$ clock drift. & Fig.~57 \\
+  Curved-4D $S^4$ gapped $r_W=4/5$ Peschel area law ($R^2 = 0.999$ across all 3 phases); conical Susskind--Uglum minimal-coupling identity $S_{\mathrm{EE}}/(A/4G_{\mathrm{ind}}) = 1.000000$; discrete Regge cones $< 1.1\%$. & Fig.~57 \\
 
 050 & \scriptid{exp_lp050_unitary_page_curve_hayden_preskill_and_scrambling.py} & 52 &
-  Curved-4D $r=4/5$ core ($N=80$) matches BHK Page curve to $0.11\%$ ($S(80) = 0$, Mod~52 invariants $< 2.5\times 10^{-13}$); 12-qubit scrambler matches exact Page~1993 to $0.27\%$; Hayden--Preskill decodes $91.5\%$ ($k=2$) / $97.4\%$ ($k=3$), $149\times$ above Young BH; \texttt{Cap+CLR} scrambles $89.7\%$ of horizon ($2.04\times$ $>$ Polymer). & Fig.~58$^\star$ \\
+  Finite-Hilbert-space unitary checks: curved-4D $r_W=4/5$ ($N=80$) matches BHK Gaussian curve to $0.11\%$ ($S(80) = 0$); 12-qubit scrambler matches Page~1993 Haar average to $0.27\%$; Hayden--Preskill $91.5\%$ ($k=2$) / $97.4\%$ ($k=3$); OTOC spread $2.04\times >$ Polymer. & Fig.~58$^\star$ \\
 
 051 & \scriptid{exp_lp051_5d_casimir_nogo_warped_gw_backreaction_and_clr_hierarchy.py} & 53 &
-  1-loop 5D $r=4/5$ Casimir matches $+3\zeta(5)/\pi^2$ to $+0.29\%$, confirming flat-5D no-go ($5.25\times 10^7$ massless / $3.77\times 10^{12}$ massive); warped $\mathrm{AdS}_5$ GW locks $kL^* = 37.41$ ($35.77$ exact) from $O(1)$ $m/k = 1/2, v_0/v_L = 10$; coupled DFGK shift $-0.265\%$ at $20\%$ backreaction; all 3 scales align in $K_{\mathrm{UV}}/K_{\mathrm{IR}} \in [7.31, 10.06]$. & Fig.~59$^\star$ \\
+  1-loop 5D $r_W=4/5$ Casimir matches $+3\zeta(5)/\pi^2$ to $+0.29\%$ (flat-5D tuning $1/\Lambda_5 = 1.74\times 10^6$ massless / $3.78\times 10^{12}$ massive); warped $\mathrm{AdS}_5$ GW $kL^* = 37.41$ ($35.77$ exact) at $m/k = 1/2, v_0/v_L = 10$; DFGK shift $-0.265\%$ at $20\%$; $K_{\mathrm{UV}}/K_{\mathrm{IR}} \in [7.31, 10.00]$; flags strong-coupling $k/M_5 = 1.66\text{--}2.75$. & Fig.~59$^\star$ \\
 
 052 & \scriptid{exp_lp052_warped_fermion_flavor_ckm_jarlskog_and_rs_gim.py} & 54 &
-  Discrete $r=4/5$ warped orbifold converges $O((ka)^2)$ to Mod~54 \texttt{fIRSq} ($2.4\times 10^{-14}$); all 9 charged fermions ($c_{q,\ell} \in [0.30, 0.69]$ at $Y_* = 2$, or $[0.09, 0.77]$ at $Y_* = 1$) and 3 Dirac neutrinos ($c_\nu \in [1.26, 1.38]$) span 12.5 decades; 10,000 anarchic CKM + Jarlskog ($|J| = 2.04\times 10^{-5}$) hit within $2\times/3\times$ at $15.5\%/40.2\%$; Witness~B ($54.6\ \mathrm{TeV}$) clears all 5 quark FCNC channels ($81.9\text{--}96.4\%$ $\varepsilon_K$, $97.4\text{--}99.9\%$ UTfit) while exposing MEG~II $\mu \to e\gamma$ pincer ($Y_* \approx 1.3\text{--}1.8$). & Fig.~60$^\star$ \\
+  Discrete $r_W=4/5$ warped orbifold converges $O((ka)^2)$ to \texttt{fIRSq}; 9 charged fermions + 3 Dirac $\nu$ span 12.4 running decades; 10,000 anarchic CKM trials ($15.5\%/40.2\%$ $2\times/3\times$); Witness~B ($54.6\ \mathrm{TeV}$) suppresses quark FCNCs ($81.9\text{--}96.4\%$ $\varepsilon_K$) while flat-$c_L$ leptons face the MEG~II~2024/2025 pincer ($4.8\%$ at $Y_* = 2$). & Fig.~60$^\star$ \\
 
 053 & \scriptid{exp_lp053_ewpt_oblique_st_higgs125_pngb_and_little_hierarchy.py} & 55 &
-  50-mode Sturm--Liouville KK tower matches Mod~55 Green's functions ($3.6\times 10^{-15}$): Witness~B ($22.27\ \mathrm{TeV}$) clears non-custodial PDG~2024 EWPT ($S = 0.00077$, $T = 0.0087$, $0.18\text{--}0.34\sigma$, $|\delta g_{b_L}/g_{b_L}| = 0.012\%$ $21\times$ below LEP); 1-loop MCHM5 CW nails $m_h = 125.25\ \mathrm{GeV}$ ($1-\kappa_V = 0.024\text{--}0.15\%$); 2-loop $\lambda(22.27\ \mathrm{TeV}) = +0.0614 > 0$; $T\cdot \Delta_{\mathrm{IR}} = 71.2$ ($0.05\text{--}0.20\%$ tuning). & Fig.~61$^\star$ \\
+  50-mode Sturm--Liouville KK tower ($3.6\times 10^{-15}$): Witness~B ($22.27\ \mathrm{TeV}$) decouples non-custodial EWPT ($S = 0.00077$, $T = 0.0087$, $0.18\text{--}0.35\sigma$, $|\delta g_{b_L}/g_{b_L}| = 0.012\%$); separate custodial $\mathrm{MCHM}_5$ CW accommodates $m_h = 125.20\ \mathrm{GeV}$ ($125.25\ \mathrm{GeV}$ script); $\lambda(22.27\ \mathrm{TeV}) = +0.0614 > 0$; $T\cdot \Delta_{\mathrm{IR}} = 71.2$ ($0.012\text{--}0.049\%$ tuning). & Fig.~61$^\star$ \\
 
 054 & \scriptid{exp_lp054_cosmic_coherence_ascent_bounce_gw_lisa_and_baryogenesis.py} & 56 &
-  Live \texttt{DOP853} thick-wall $O(3)/O(4)$ bounces (Derrick virial $1.78\times 10^{-6}$): Witness~B ($N_{\max} = 5.96$) completes $O(4)$ crystallization at $N_{\mathrm{eff}} = 5.85$ ($T_n/T_c = 1.61\times 10^{-4}$, $\alpha_{\mathrm{PT}} = 5.0\times 10^{14}$, $\beta/H_* = 8.1$, $T_{\mathrm{rh}} = 4.85\ \mathrm{TeV}$), blasting GWs ($f_{\mathrm{pk}} = 1.48\ \mathrm{mHz}$, $\Omega_{\mathrm{pk}} h^2 = 1.95\times 10^{-8}$) at LISA $\mathrm{SNR} = 1.24\times 10^6$, DECIGO $7.0\times 10^7$, ET $54.1$, CE $124.6$, LIGO~O5 $0.033$; cold-EW baryogenesis no-go selects TeV $(B-L)$ leptogenesis. & Fig.~62$^\star$ \\
+  \texttt{DOP853} thick-wall $O(3)/O(4)$ bounces (virial $1.78\times 10^{-6}$): Witness~B ($N_{\max} = 5.96$, strong-coupling $k/M_5 = 1.66$) completes $O(4)$ crystallization at $N = 5.85$ ($\beta/H_* = 8.05$, $T_{\mathrm{rh}} = 4.85\ \mathrm{TeV} < T_c' \approx 5.02\ \mathrm{TeV}$), LISA $\mathrm{SNR} = 1.24\times 10^6$, envelope-tail ET $54.1$ / CE $124.6$ ($O(1)$ if $f^{-1.5}$); cold-EW no-go selects TeV $(B-L)$ leptogenesis. & Fig.~62$^\star$ \\
 
 055 & \scriptid{exp_lp055_no_boundary_genesis_coherence_inflation_and_reheating.py} & 57 &
-  No-boundary $S^4$ gluing $< 4.3\times 10^{-15}$, $S_{\mathrm{dS}}\cdot A_s\cdot r = 16$ ($2.2\times 10^{-16}$); exact $F_{\mathrm{Bessel}}(K)$ hits $\alpha_{\mathrm{att}} = 1$ Starobinsky ($n_s = 0.9649, r = 0.00355$ at $\xi = 10^4$) and $n_s = 0.9713, r = 0.0105$ at $\xi = 1$ ($0.9\sigma$ ACT+DESI); CMB$\times$LISA $\Delta N_{\mathrm{SC}}$ test; live reheating ODE hits $T_{\mathrm{reh}} = 2.93\times 10^9\text{--}1.06\times 10^{10}\ \mathrm{GeV} > 10^6 T_c$. & Fig.~63$^\star$ \\
+  No-boundary $S^4$ gluing $< 4.3\times 10^{-15}$, $S_{\mathrm{dS}}\cdot A_s\cdot r = 16$ ($2.2\times 10^{-16}$); posited $F_{\mathrm{Bessel}}(K)$ gives $\alpha_{\mathrm{att}} = 1$ plateau ($n_s = 0.955\text{--}0.965, r = 0.0036\text{--}0.0055$ across supercooled branches; unit-coupling $\xi_K = 1$ non-WB control at $n_s = 0.971, r = 0.0105$); scalaron reheating ODE $T_{\mathrm{reh}}^{\mathrm{inf}} = 2.93\times 10^9\text{--}1.06\times 10^{10}\ \mathrm{GeV}$. & Fig.~63$^\star$ \\
 
 056 & \scriptid{exp_lp056_dark_matter_singlet_boltzmann_supercooling_and_pbh.py} & 58 &
-  Stiff Radau Boltzmann freeze-out of $\Str[1]=0$ singlet $S$: LZ~2024 excludes $65\ \mathrm{GeV}\text{--}3.45\ \mathrm{TeV}$ and reopens Witness~B's $3.45\text{--}22.3\ \mathrm{TeV}$ window ($\sigma_{\mathrm{SI}} = 8.39\text{--}8.76\times 10^{-46}\ \mathrm{cm}^2$), where DARWIN/XLZD cuts $6.6\text{--}33.2\times$ below plateau ($\ge 33\times$ above Xe neutrino fog); PBH $M_H(4.85\ \mathrm{TeV}) = 2.02\times 10^{-9}\,M_\odot$ gives $f_{\mathrm{PBH}} = 1.24\times 10^{-5} \ll 1.2\times 10^{-2}$ Subaru HSC. & Fig.~64$^\star$ \\
+  Stiff Radau Boltzmann freeze-out of $\Str[1]=0$ singlet $S$: LZ excludes $65\ \mathrm{GeV}\text{--}3.45\ \mathrm{TeV}$, leaving perturbative ($\lambda_{HS} < 2\pi$) window $3.45\text{--}19.96\ \mathrm{TeV}$ ($\sigma_{\mathrm{SI}} = 8.39\text{--}8.76\times 10^{-46}\ \mathrm{cm}^2$) covered $7.4\text{--}33.2\times$ by DARWIN/XLZD; $\Sigma_3$ re-thermalization cliff $0.817\ \mathrm{TeV}$; PBH $M_H(4.85\ \mathrm{TeV}) = 2.02\times 10^{-9}\,M_\odot$ gives $f_{\mathrm{PBH}} = 1.24\times 10^{-5} \ll 1.2\times 10^{-2}$ HSC. & Fig.~64$^\star$ \\
 
 057 & \scriptid{exp_lp057_neutrino_seesaw_pmns_0nbb_and_resonant_leptogenesis.py} & 59 &
-  50-digit \texttt{mpmath} $6\times 6$ Takagi SVD ($1.6\times 10^{-14}$), 10,000 anarchic warped trials yield $99.8\%$ (Dirac) / $96.6\%$ (TeV Seesaw) Normal Ordering \& $|J_{\mathrm{PMNS}}| \approx 0.0238$ ($1{,}168\times$ CKM); NuFIT~6.0 IO $0\nu\beta\beta$ floor $18.17\ \mathrm{meV}$ swept by LEGEND-1000/nEXO; stiff Radau Boltzmann on Witness~B's $4.85\ \mathrm{TeV}$ bath hits exact Planck $\eta_B = 6.12\times 10^{-10}$ across $M_1 \in [1.5, 15.0]\ \mathrm{TeV}$. & Fig.~65$^\star$ \\
+  50-digit \texttt{mpmath} $6\times 6$ Takagi SVD ($1.6\times 10^{-14}$), 10,000 unconditioned anarchic warped trials yield $99.8\%$ (Dirac) / $96.6\%$ (TeV Seesaw) NO \& $|J_{\mathrm{PMNS}}| \approx 0.0238$; NuFIT~6.0 IO $0\nu\beta\beta$ floor $14.3\text{--}18.2\ \mathrm{meV}$ swept by LEGEND-1000/nEXO; stiff Radau Boltzmann with fitted $y_\nu$ hits $\eta_B = 6.12\times 10^{-10}$ on the $4.85\ \mathrm{TeV}$ bath. & Fig.~65$^\star$ \\
 
 058 & \scriptid{exp_lp058_zero_parameter_diophantine_su5_quantization_and_radiative_resonance.py} & 60 &
-  Exhaustive 2-loop Diophantine $\Str[1]=0$ landscape kills 24/27 AF candidates via Super-K, leaving $(7, 5, 1)$ Witness~B unique; $\varepsilon_{\mathrm{GW}}$-canceling quantized half-integer grids match continuous CKM ($15.20\%/40.15\%$ at zero-knob $K^*(7)/K^*(5) = 1.8789$) + GJ $m_\mu/m_s = 2.43\text{--}2.66$; live 1-loop $Y_\nu^\dagger Y_\nu$ RGEs from $\Delta M(M_U) \equiv 0$ hit $\eta_B = 6.120\times 10^{-10}$; $32 \to 3$ waterfall. & Fig.~66$^\star$ \\
+  2-loop Diophantine $\Str[1]=0$ census leaves 3/27 $N_g = 3$ Super-K survivors (unique $(7, 5, 1)$ for $n_1 \le 2$); discrete $\frac{1}{2}\mathbb{Z}$ $U(1)_H$ flavor reparameterization ($15.2\%/40.2\%$ CKM at $R_{\mathrm{coord}} = 1.8789$); 1-loop $Y_\nu^\dagger Y_\nu$ RGEs from $\Delta M(M_U) \equiv 0$ + fitted $y_\nu$ hit $\eta_B = 6.120\times 10^{-10}$. & Fig.~66$^\star$ \\
 
 059 & \scriptid{exp_lp059_generation_uniqueness_inflation_unitarity_and_dark_energy_closure.py} & 61 &
-  Across all 47 AF + $B > 0.7172$ solutions in $\mathbb{N}^4$ ($N_g = 0\text{--}6$), all 14 $N_g=2$ and all 6 $N_g=4$ are killed by Super-K ($M_U \le 1.51\times 10^{15}\ \mathrm{GeV}$), leaving $(3, 7, 5, 1)$ unique in $\mathbb{N}^4$; Metric-unitary $F_{\mathrm{Bessel}}(K)$ ($\lambda_K = 5.06\times 10^{-6}, \xi_K = 212.83$, $\Lambda/H = 769.9\times$ [$769.3\times$ at $\xi_K = 213$ certificate], $r = 0.00350$); Kaloper--Padilla $\Omega_\Lambda^{\max} = 0.4491$ excluded at $47.2\sigma$; ghost-free $F(K)R$ crosses $w_{\mathrm{eff}} < -1$ at $z = 1.07$ with Stage-IV void lensing $\Sigma - 1 = -1.283\%$. & Fig.~67$^\star$ \\
+  Across all 47 1-loop AF + $B > 0.7172$ candidates in $\mathbb{N}^4$ ($N_g = 0\text{--}6$), all $N_g = 2, 4$ fail Super-K, leaving 3/27 $N_g = 3$ survivors (unique $(3, 7, 5, 1)$ for $n_1 \le 2$); conservative Metric unitarity ($\xi_K = 212.83$, $\Lambda/H = 769.9\times$); bare KP sequestering retired ($\rho_\Lambda^{\mathrm{res}} < 0$; sign-flipped $\Omega_\Lambda \le 0.4491$); ghost-free $F(K)R$ crosses $w_{\mathrm{eff}} < -1$ at $z = 1.07$ with $\Sigma - 1 = -1.283\%$ ($2.6\text{--}5.1\sigma$ Stage-IV). & Fig.~67$^\star$ \\
 \end{longtable}
 \endgroup
 
 \subsection*{Minimal One-Block End-to-End Reproduction Recipe}
-From the root of the \texttt{foundation/} repository (with Lean~4 via \texttt{elan} and Python~3.10+ with \texttt{numpy}, \texttt{scipy}, \texttt{numba}, \texttt{mpmath}, and \texttt{matplotlib}), the entire formal kernel proof base, anti-drift registry, and numerical verification suite reproduce deterministically in one pass:
+From the root of the \texttt{foundation/} repository (with Lean~4 toolchain \leanid{leanprover/lean4:v4.31.0-rc1} via \texttt{elan}, Mathlib commit \leanid{d568c8c0}, Python~3.10+ with \texttt{numpy}, \texttt{scipy}, \texttt{numba}, \texttt{mpmath}, and \texttt{matplotlib}, fixed random seeds, and cached public datasets under \scriptid{experiments/lattice_physics/results/kz_pilot_2026-12-01/}), the formal proof corpus, registry gates, and numerical suite reproduce in one pass:
 
 {\small
 \begin{verbatim}
-# 1. Compile all 551 Lean 4 modules (3,096 nodes, 0 sorry, standard 3 axioms)
+# 1. Compile all 551 Lean 4 modules (3,096 nodes: 3,095 proven, 0 sorry)
 lake build Foundation
 
 # 2. Regenerate registry.yaml and run strict axiom, rung, and root-flag gates
 lake exe gen_views
 ./foundationctl check --strict
 
-# 3. Reproduce the full deterministic physics & real-data audit suite
-#    (EXP-LP-001 through EXP-LP-059)
+# 3. Reproduce the full numerical & real-data audit suite
+#    (69 scripts EXP-LP-004--059; 46 flagship scripts EXP-LP-020--059)
 for f in experiments/lattice_physics/exp_lp*.py; do python3 "$f"; done
 \end{verbatim}
 }
