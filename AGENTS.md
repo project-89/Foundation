@@ -14,7 +14,9 @@
 We treat intelligence, memory, learning, and physical structure as **natural geometry** discovered analytically through coupled-oscillator coherence physics — not as neural-network model training.
 
 - **Unified Mother Primitive** ([`Foundation/Rung0_Substrate/MotherPrimitive.lean`](Foundation/Rung0_Substrate/MotherPrimitive.lean) & [`MotherSpine.lean`](Foundation/Rung0_Substrate/MotherSpine.lean)): every substrate energy across Abelian $U(1)$, non-Abelian $SU(2)$/Lohe, gauge-twisted lattices, and Resonant Organism dynamics descends from one sesquilinear matrix-oscillator bond functional:
-  $$H_G(U) = -\sum_{i,j} K_{ij}\,\operatorname{Re}\operatorname{Tr}\!\left(U_i^\dagger R_{ij} U_j\right), \qquad K_{ij} \ge 0,\quad R_{ji} = R_{ij}^\dagger$$
+  $$
+  H_G(U) = -\sum_{i,j} K_{ij}\,\mathrm{Re}\,\mathrm{Tr}\!\left(U_i^\dagger R_{ij} U_j\right), \qquad K_{ij} \ge 0,\quad R_{ji} = R_{ij}^\dagger
+  $$
   - `d = 1` specializes to $U(1)$ phase dynamics (`Spine.energy`, `SpineGauge.twistedEnergy`, and the Resonant Organism Hermitian body energy).
   - `d = 2` specializes to $SU(2)$ / Lohe frame dynamics (`SpineSU2.su2Energy`, curved-link Yang–Mills, and non-Abelian gauge transport).
 - **Zero-Free-Parameter Substrate Canon (`Spine.clr` + `Coherence Capital` + Living Dynamic Vacuum):** couplings $K_{ij}$ evolve dynamically via `Spine.clr` (`CLR`) and Coherence Capital ($C = I_\phi \cdot \rho$) in a living dynamic vacuum (and smooth $C^1$ two-mode Stuart–Landau poise in Living Mind). **The Nov 2025 `CGAT` controller (`Melt = 0.33`, hardcoded `[0.72, 0.85]` switches) is RETIRED** and must not be reintroduced in new experiments or Lean proofs.

@@ -168,7 +168,7 @@ so you know the exact baselines and controls.
      3. **Lorentzian 4D path integral & black-hole entropy** — analytic
         continuation from OS-positive Euclidean dynamics (Module 45/46) and
         microscopic horizon entropy counting.
-     4. **Standard Model supertrace $\operatorname{Str}[1] = -62$ & gauge-coupling split** —
+     4. **Standard Model supertrace $\mathrm{Str}[1] = -62$ & gauge-coupling split** —
         closing matter-content cancellation and electroweak/strong coupling
         splitting from first principles without retired rep-split shortcuts.
    - *Tier A hardware & Tier B observational frontiers:*
