@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2031,
+  "standalone_mathematics": 2034,
   "spine_law_strict": 429,
   "spine_conjunction_bundle": 133,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 7,
+  "eft_interface_bridged": 8,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2872,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 254,
+  {"total": 258,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 214,
+    "standalone_mathematics": 217,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 7,
+    "eft_interface_bridged": 8,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1215,7 +1215,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 254,
+ {"total": 258,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -1733,6 +1733,54 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.DiamondEmergentMetric.diamond_bipartite_bloch_dispersion_relaxed_metric_limit_and_minkowski_instantiation"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 2 (MOD 65) — EXACT 4D EINSTEIN–HILBERT MINISUPERSPACE TRIDIAGONAL KINETIC HESSIAN & AJL 2008 NEWTON-CONSTANT EXTRACTION: proves `δVᵀ H δV = 2 S_kin`, positive-semidefinite effective kinetic form (`Γ > 0`) with constant zero-mode kernel, zero NNN couplings, and `-Vbar_t H_{t,t+1} = 2/Γ`",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.EinsteinHilbertMinisuperspacePropagatorAndLocal4DMeasure.einstein_hilbert_minisuperspace_hessian_and_newton_G"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 9,
+    "title":
+    "PART 3 (MOD 65) — STRICTLY-LOCAL 4D MEASURE LOCALITY & COLORED BIPARTITE 4D 4-DIPOLE (MELONIC `d`-DIPOLE) INVARIANCE: proves finite-neighborhood action support vs. global-log non-locality, `¬ (dipoleInsert G c0 u).IsSimple`, and dynamic preservation of 2-colorability, even loops, `Tr(H^(2k+1)) = 0`, and `{Γ_sub, H} = 0`",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.EinsteinHilbertMinisuperspacePropagatorAndLocal4DMeasure.local_4d_measure_and_colored_dipole_bipartite_invariance"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 7,
+    "title":
+    "PART 4 (MOD 65) — STRICT `UnifiedPhysicsInterface.SubstrateSpec` BRIDGE FOR COLORED 4-DIPOLE (MELONIC `d`-DIPOLE) INVARIANCE, `Coherence Capital` MINISUPERSPACE STIFFNESS & LOCAL CLR MEASURE (`.rooted`, 100% CONJUNCT COVERAGE): wires `S.r_4D = 5`, `capital (R0 S.K_4D) S.K_4D`, and `vonMisesPotential` into Gate 1B + Gate 2B",
+    "spine_conjuncts": 7,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.EinsteinHilbertMinisuperspacePropagatorAndLocal4DMeasure.local_measure_and_dynamical_bipartite_dipole_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 1 (MOD 65) — EXACT 4D DERIVATIVE-ORDER PROPAGATOR SCALING (`r⁻²` METRIC VS. `r⁻⁴`/`r⁻⁶` 1D RADIAL DERIVATIVE TEMPLATES): proves 4-step 1D radial chain `∂_r²(c/r²)=6c/r⁴`, `∂_r⁴(c/r²)=120c/r⁶`, and exact log-log slopes `-6 < -4 < -2`",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.EinsteinHilbertMinisuperspacePropagatorAndLocal4DMeasure.propagator_derivative_order_scaling_4d"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 6,
     "title":
@@ -4160,12 +4208,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 214,
+   "standalone_mathematics": 217,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 7,
+   "eft_interface_bridged": 8,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -4503,7 +4551,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3128,
+ "node_count": 3132,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 7,
    "title":
@@ -4514,6 +4562,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.Custodial5DHolographicUnificationQcdPercolationAndS5ModularFlavor.custodial_weakly_coupled_s5_modular_bridge"},
+  {"total_conjuncts": 7,
+   "title":
+   "PART 4 (MOD 65) — STRICT `UnifiedPhysicsInterface.SubstrateSpec` BRIDGE FOR COLORED 4-DIPOLE (MELONIC `d`-DIPOLE) INVARIANCE, `Coherence Capital` MINISUPERSPACE STIFFNESS & LOCAL CLR MEASURE (`.rooted`, 100% CONJUNCT COVERAGE): wires `S.r_4D = 5`, `capital (R0 S.K_4D) S.K_4D`, and `vonMisesPotential` into Gate 1B + Gate 2B",
+   "spine_conjuncts": 7,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.EinsteinHilbertMinisuperspacePropagatorAndLocal4DMeasure.local_measure_and_dynamical_bipartite_dipole_substrate_bridge"},
   {"total_conjuncts": 7,
    "title":
    "PART 4 (MOD 63) — STRICT TYPED `UnifiedPhysicsInterface.SubstrateSpec` BRIDGE FOR 5-VALENT BIPARTITE 4D DUAL GRAPHS (`.rooted` / `eft_interface_bridged`): certifies `∑ deg = N * S.r_4D`, derived `IsBipartiteMatrix`, `∀ k, Tr(D.H^(2k+1)) = 0`, `{Γ_sub, D.H} = 0`, `F_Bessel S.K_4D = capital (R0 S.K_4D) S.K_4D > 0`, and genuine simplicial `S⁴` `Q₅ = (∂β⁵)*` substrate witness",
