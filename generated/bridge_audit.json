@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2025,
+  "standalone_mathematics": 2031,
   "spine_law_strict": 429,
   "spine_conjunction_bundle": 133,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 5,
+  "eft_interface_bridged": 7,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2872,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 246,
+  {"total": 254,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 208,
+    "standalone_mathematics": 214,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 5,
+    "eft_interface_bridged": 7,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1215,7 +1215,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 246,
+ {"total": 254,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -1613,6 +1613,54 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.CosmicCoherenceAscentPhaseTransitionBounceAndGwBackground.thin_wall_o3_o4_bounce_barriers_and_cnr_nucleation_boundary"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 1 (MOD 64) — CUSTODIAL `SO(5) × U(1)_X` BULK EWPT & LITTLE-HIERARCHY RELIEF: under custodial tree-level protection hypothesis `T_custodial_tree = 0`, proves `kL/(4 cWsq) < T_RS/S_RS`, `T_lead/S_custodial = kL/(3 cWsq)`, `> 11×`/`> 15×` EWPT wall relief at `kL ≥ 35`, and `0.049% → 1%–5%` band (`S_custodial < S_BPRS < 0.08`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Custodial5DHolographicUnificationQcdPercolationAndS5ModularFlavor.custodial_so5_ewpt_and_tuning_relief"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 7,
+    "title":
+    "PART 4 (MOD 64) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` BRIDGE FOR `S_5 ⊃ S_4 ⊃ A_4`, EWPT THROAT, HOLOGRAPHIC `B_holo` & SUPER-SPINODAL `Coherence Capital` PERCOLATION (`.rooted`, `eft_interface_bridged`, 7/7 = 100% CONJUNCT COVERAGE)",
+    "spine_conjuncts": 7,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Custodial5DHolographicUnificationQcdPercolationAndS5ModularFlavor.custodial_weakly_coupled_s5_modular_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 24,
+    "title":
+    "PART 3 (MOD 64) — 4-DIAMOND `W(A_4) = S_5 ⊃ S_4 ⊃ A_4`, FULL `A_4 = ⟨S, T⟩` PRESENTATION & MODULAR FLAVOR COMPRESSION: proves `|S_5|=120, |S_4|=24, |A_4|=12`, `S²=T³=(ST)³=1`, `(S, T)`-equivariance, `τ=i`/`τ=ω` eigenvectors & determinants, and physical `22 → 12` / raw `66 → 12` compression",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Custodial5DHolographicUnificationQcdPercolationAndS5ModularFlavor.four_diamond_s5_a4_modular_flavor_compression"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 10,
+    "title":
+    "PART 2 (MOD 64) — EXACT 5D HOLOGRAPHIC RUNNING, `k/M_5 < 1 ↔ 4π < N` THRESHOLD & SUPER-SPINODAL QCD PERCOLATION BARRIER ELIMINATION: proves exact `(b_bulk/(2π)) ln(μ/Λ_IR)` shift, complete-multiplet `B_holo = B_4D_UV`, `4π < N` threshold, sub-spinodal barrier persistence, and super-spinodal `κ_qcd > a²/b ⇒ StrictAntiOn` barrier removal",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Custodial5DHolographicUnificationQcdPercolationAndS5ModularFlavor.holographic_5d_running_and_qcd_weak_coupling_percolation"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 3,
     "title":
@@ -2485,6 +2533,54 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.SkyrmeLorentzAndSolitons.skyrme_s2_electric_magnetic_lorentz_and_gyrotropic_rodrigues_laws"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 15,
+    "title":
+    "PART 2 (MOD 63) — EXACT BIPARTITE CURVED-4D TRIANGULATION EVEN-LOOP THEOREM, MASSLESS ODD-TRACE VANISHING & GENUINE SIMPLICIAL `S⁴` `∂β⁵` DUAL `Q₅`: proves `Even n` closed walks, `Tr(H^(2k+1)) = 0` and `{Γ_sub, H} = 0` for scalar and massless `4 × 4` spinor-block hopping, and certifies `∂β⁵ ≅ S⁴` (`⟨10,40,80,80,32⟩`, `q=4`) dual-isomorphic to 5-regular bipartite `Q₅`",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Spin2GravitonCorrelatorAndBipartite4DTriangulation.bipartite_4d_triangulation_even_loops_and_odd_trace_vanishing"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 7,
+    "title":
+    "PART 4 (MOD 63) — STRICT TYPED `UnifiedPhysicsInterface.SubstrateSpec` BRIDGE FOR 5-VALENT BIPARTITE 4D DUAL GRAPHS (`.rooted` / `eft_interface_bridged`): certifies `∑ deg = N * S.r_4D`, derived `IsBipartiteMatrix`, `∀ k, Tr(D.H^(2k+1)) = 0`, `{Γ_sub, D.H} = 0`, `F_Bessel S.K_4D = capital (R0 S.K_4D) S.K_4D > 0`, and genuine simplicial `S⁴` `Q₅ = (∂β⁵)*` substrate witness",
+    "spine_conjuncts": 7,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Spin2GravitonCorrelatorAndBipartite4DTriangulation.bipartite_triangulation_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 3 (MOD 63) — LARGE-VOLUME 4D EDT/CDT DEHN–SOMMERVILLE VERTEX-ORDER ANTI-COLLAPSE CRITERION: proves `ō₀ = 5 / ρ₀`, `N₂/N₄ = 2 + 2 ρ₀ - 4/N₄`, sharp crumpled-divergence iff `ρ₀ < 5/B ↔ B < ō₀`, general pigeonhole `∃ i, B < d_i` + uniform `PR_vert = 1` benchmark, and uniform stability bound `c₀ ≤ ρ₀ ↔ ō₀ ≤ 5/c₀`",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Spin2GravitonCorrelatorAndBipartite4DTriangulation.edt_dehn_sommerville_vertex_density_anticollapse_criterion"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 16,
+    "title":
+    "PART 1 (MOD 63) — 4D MASSLESS SPIN-2 PROPAGATOR SCALING (`1/r²`, SLOPE `-2`), PHENOMENOLOGICAL YUKAWA TEMPLATE, GHOST POSITIVITY REGIMES & `SO(2)` HELICITY-2 TT PROJECTOR: proves `1/λ²` scaling, steeper `-(2 + m r) < -2` template slope, heavy vs. light/short-distance ghost regimes, self-adjoint rank-2 `ttProject3`, and `SO(2)` helicity-2 rotation forcing `c_plus = c_cross`",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Spin2GravitonCorrelatorAndBipartite4DTriangulation.spin2_propagator_tt_projector_and_polarization_degeneracy"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 4,
     "title":
@@ -4064,12 +4160,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 208,
+   "standalone_mathematics": 214,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 5,
+   "eft_interface_bridged": 7,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -4407,9 +4503,27 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3120,
+ "node_count": 3128,
  "eft_interface_bridged_nodes":
- [{"total_conjuncts": 1,
+ [{"total_conjuncts": 7,
+   "title":
+   "PART 4 (MOD 64) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` BRIDGE FOR `S_5 ⊃ S_4 ⊃ A_4`, EWPT THROAT, HOLOGRAPHIC `B_holo` & SUPER-SPINODAL `Coherence Capital` PERCOLATION (`.rooted`, `eft_interface_bridged`, 7/7 = 100% CONJUNCT COVERAGE)",
+   "spine_conjuncts": 7,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.Custodial5DHolographicUnificationQcdPercolationAndS5ModularFlavor.custodial_weakly_coupled_s5_modular_bridge"},
+  {"total_conjuncts": 7,
+   "title":
+   "PART 4 (MOD 63) — STRICT TYPED `UnifiedPhysicsInterface.SubstrateSpec` BRIDGE FOR 5-VALENT BIPARTITE 4D DUAL GRAPHS (`.rooted` / `eft_interface_bridged`): certifies `∑ deg = N * S.r_4D`, derived `IsBipartiteMatrix`, `∀ k, Tr(D.H^(2k+1)) = 0`, `{Γ_sub, D.H} = 0`, `F_Bessel S.K_4D = capital (R0 S.K_4D) S.K_4D > 0`, and genuine simplicial `S⁴` `Q₅ = (∂β⁵)*` substrate witness",
+   "spine_conjuncts": 7,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.Spin2GravitonCorrelatorAndBipartite4DTriangulation.bipartite_triangulation_substrate_bridge"},
+  {"total_conjuncts": 1,
    "title":
    "SECTION 1 (MOD 62) — STRICT SPINE-LAW `SubstrateSpec` EXISTENCE AT `(r_4D, r_5D) = (5, 7)` (`.rooted`, ZERO EFT PIGGYBACKING): proves existence of canonical `Spine.clr` fixed-point substrate with `K_4D ∈ (1,2)`, `K_5D ∈ (2,3)`, `K_5D/K_4D ∈ (7/6, 8/3)`, and `capital (R0 K_4D) K_4D = F_Bessel K_4D`",
    "spine_conjuncts": 1,
