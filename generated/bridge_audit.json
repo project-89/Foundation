@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2039,
+  "standalone_mathematics": 2042,
   "spine_law_strict": 429,
   "spine_conjunction_bundle": 133,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 10,
+  "eft_interface_bridged": 11,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2872,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 265,
+  {"total": 269,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 222,
+    "standalone_mathematics": 225,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 10,
+    "eft_interface_bridged": 11,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1215,7 +1215,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 265,
+ {"total": 269,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -1649,6 +1649,54 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.CosmicCoherenceAscentPhaseTransitionBounceAndGwBackground.thin_wall_o3_o4_bounce_barriers_and_cnr_nucleation_boundary"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 3,
+    "title":
+    "PART 4 (MOD 68) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` BRIDGE FOR ZERO-KNOB `K_4D/K_5D` 5D DOMAIN-WALL CHIRALITY, `1 < K_4D` `Spine.energy`-ROOTED COVARIANT BOCHNER FLOOR & 5-COLORED (`S.r_4D = 5`) `k`-DIPOLE INVARIANCE (`.rooted`, `eft_interface_bridged`, 3/3 = 100% COVERAGE)",
+    "spine_conjuncts": 3,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": true,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.bochner_dipole_and_5d_domain_wall_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 7,
+    "title":
+    "PART 1 (MOD 68) — EXACT `O(d)^n` GAUGE-COVARIANT BOCHNER–WEITZENBÖCK HOLONOMY MASS FLOOR (`≥ (w_min/L) ‖(I-W)ψ_0‖²` ON CYCLES & `3 ≤ L` EMBEDDED SYMMETRIC CYCLES) & APE STAPLE/POLAR COVARIANCE + CHORDAL CONTRACTION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.covariant_bochner_holonomy_floor_and_ape_smearing"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 2,
+    "title":
+    "PART 3 (MOD 68) — EXACT 5D SHAMIR / KAPLAN DOMAIN-WALL CHIRAL ZERO MODE (`0 < M_5 < 1`, `wallWeight0 > 1 - r²`), EXPONENTIAL `chiralOverlap` (`m_res` PROXY) DECAY & CURVATURE MOBILITY-EDGE PHASE BOUNDARY (`δ_curv < M_5 ↔ r_eff < 1`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.five_d_shamir_domain_wall_chiral_zero_mode_and_mobility_edge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 2 (MOD 68) — GENERAL `(d + 1)`-COLORED BIPARTITE `k`-DIPOLE (`1 ≤ k ≤ d`) CHIRAL INVARIANCE (`Tr(H^(2m+1)) = 0`, `{Γ_sub, H} = 0`) & GLOBAL MAXWELL STIFFNESS ANTI-DILUTION FLOOR VS. LONG-CYCLE DILUTION CEILING",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.general_k_dipole_bipartite_chiral_and_maxwell_stiffness"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 3,
     "title":
@@ -4292,12 +4340,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 222,
+   "standalone_mathematics": 225,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 10,
+   "eft_interface_bridged": 11,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -4635,7 +4683,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3139,
+ "node_count": 3143,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 23,
    "title":
@@ -4646,6 +4694,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.CoherenceGradientClockAndEmergentCausalAnisotropy.coherence_gradient_emergent_delta_substrate_bridge"},
+  {"total_conjuncts": 3,
+   "title":
+   "PART 4 (MOD 68) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` BRIDGE FOR ZERO-KNOB `K_4D/K_5D` 5D DOMAIN-WALL CHIRALITY, `1 < K_4D` `Spine.energy`-ROOTED COVARIANT BOCHNER FLOOR & 5-COLORED (`S.r_4D = 5`) `k`-DIPOLE INVARIANCE (`.rooted`, `eft_interface_bridged`, 3/3 = 100% COVERAGE)",
+   "spine_conjuncts": 3,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.bochner_dipole_and_5d_domain_wall_substrate_bridge"},
   {"total_conjuncts": 7,
    "title":
    "PART 4 (MOD 64) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` BRIDGE FOR `S_5 ⊃ S_4 ⊃ A_4`, EWPT THROAT, HOLOGRAPHIC `B_holo` & SUPER-SPINODAL `Coherence Capital` PERCOLATION (`.rooted`, `eft_interface_bridged`, 7/7 = 100% CONJUNCT COVERAGE)",
