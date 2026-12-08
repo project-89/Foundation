@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2034,
+  "standalone_mathematics": 2036,
   "spine_law_strict": 429,
   "spine_conjunction_bundle": 133,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 8,
+  "eft_interface_bridged": 9,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2872,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 258,
+  {"total": 261,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 217,
+    "standalone_mathematics": 219,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 8,
+    "eft_interface_bridged": 9,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1215,7 +1215,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 258,
+ {"total": 261,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -1445,6 +1445,42 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.CenterSymmetryChiralDomainWallAndSu4Anomaly.su4_to_su3_u1_branching_sm_anomaly_uniqueness_and_jarlskog"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 23,
+    "title":
+    "PART 3 (MOD 66) — STRICT `SubstrateSpec` ZERO-KNOB EMERGENT CAUSAL ANISOTROPY `Δ_eff = (K_5D - K_4D) / 2` BRIDGE (`.rooted`, 100% CONJUNCT COVERAGE): proves `S.K_4D < S.K_5D`, `0 < Δ_eff ∈ (7/40, 37/40)`, exact `H_osc_CDT = S_CDT`, and Rung-0 `Spine.energy` rooting",
+    "spine_conjuncts": 23,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": true,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.CoherenceGradientClockAndEmergentCausalAnisotropy.coherence_gradient_emergent_delta_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 1 (MOD 66) — EXACT HARMONIC WINDING STALK-PINCH NO-GO (THOMSON RESISTANCE): proves passive Euclidean winding `S_min = g_C W² / (2 ∑ 1/E_t)` is strictly LOWERED by pinching any slice `E' t₀ < E t₀` and vanishes linearly as `E t₀ → 0+`",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.CoherenceGradientClockAndEmergentCausalAnisotropy.harmonic_winding_stalk_pinch_nogo"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 2 (MOD 66) — EXACT 4D CDT MICROSCOPIC OSCILLATOR ENERGY `≡` AJL ACTION IDENTITY & POSITIVE-SIGN ANTI-RESCUE: proves `S_CDT(Δ=0) + H_osc_CDT(K_SL, K_TL) = S_CDT(κ0_eff, κ4_eff, (K_TL - K_SL)/2)` uniquely on `IsClosedCDT4`, `+λ N1_TL ⟹ Δ_eff < 0`, and exact `Spine.energy` link",
+    "spine_conjuncts": 1,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": true,
+    "reaches_primitive": true,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.CoherenceGradientClockAndEmergentCausalAnisotropy.microscopic_oscillator_energy_eq_ajl_cdt_action"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 1,
     "title":
@@ -4208,12 +4244,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 217,
+   "standalone_mathematics": 219,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 8,
+   "eft_interface_bridged": 9,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -4551,9 +4587,18 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3132,
+ "node_count": 3135,
  "eft_interface_bridged_nodes":
- [{"total_conjuncts": 7,
+ [{"total_conjuncts": 23,
+   "title":
+   "PART 3 (MOD 66) — STRICT `SubstrateSpec` ZERO-KNOB EMERGENT CAUSAL ANISOTROPY `Δ_eff = (K_5D - K_4D) / 2` BRIDGE (`.rooted`, 100% CONJUNCT COVERAGE): proves `S.K_4D < S.K_5D`, `0 < Δ_eff ∈ (7/40, 37/40)`, exact `H_osc_CDT = S_CDT`, and Rung-0 `Spine.energy` rooting",
+   "spine_conjuncts": 23,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.CoherenceGradientClockAndEmergentCausalAnisotropy.coherence_gradient_emergent_delta_substrate_bridge"},
+  {"total_conjuncts": 7,
    "title":
    "PART 4 (MOD 64) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` BRIDGE FOR `S_5 ⊃ S_4 ⊃ A_4`, EWPT THROAT, HOLOGRAPHIC `B_holo` & SUPER-SPINODAL `Coherence Capital` PERCOLATION (`.rooted`, `eft_interface_bridged`, 7/7 = 100% CONJUNCT COVERAGE)",
    "spine_conjuncts": 7,
