@@ -23,7 +23,7 @@
   linkcolor=linkblue,
   citecolor=citeblue,
   urlcolor=urlslate,
-  pdftitle={Coherence-Lattice Framework for Four-Dimensional Liquid-Crystal Gravity, Standard Model Structure, and Unbroken Cosmology: Formal Lean 4 Verification and Falsification Ledger},
+  pdftitle={Coherence-Lattice Framework for Four-Dimensional Simplicial Gravity, Standard Model Structure, and Unbroken Cosmology: Formal Lean 4 Verification and Falsification Ledger},
   pdfauthor={Michael Sharpe}
 ]{hyperref}
 
@@ -54,7 +54,7 @@
 \setlength{\parskip}{0.25em}
 \emergencystretch=1.5em
 
-\title{\textbf{Coherence-Lattice Framework for Four-Dimensional Liquid-Crystal Gravity, Standard Model Structure, and Unbroken Cosmology: Formal Lean~4 Verification and Falsification Ledger}}
+\title{\textbf{Coherence-Lattice Framework for Four-Dimensional Simplicial Gravity, Standard Model Structure, and Unbroken Cosmology: Formal Lean~4 Verification and Falsification Ledger}}
 
 \author{
   Michael Sharpe\\[0.4em]
@@ -68,11 +68,11 @@
 \maketitle
 
 \begin{abstract}
-We present a coherence-lattice framework linking 4D simplicial gravity, Standard Model structure, and cosmology via $H_G(U)=-\sum_{(i,j)\in E} K_{ij}\mathrm{Re}\Tr(U_i^\dagger R_{ij} U_j)$, Bessel CLR dynamics, and Coherence Capital. Core results are checked in Lean~4 across 3,147 nodes in 559 files (3,146 proven from [propext, Classical.choice, Quot.sound], one import $K_{\mathrm{BKT}}=2/\pi$; 12/12 EFT bridges, Mods.~62--69) and 53 audits (EXP-LP-020--066).
+We present a coherence-lattice framework linking 4D simplicial gravity, Standard Model structure, and cosmology via $H_G=-\sum_{(i,j)\in E} K_{ij}\mathrm{Re}\,\mathrm{Tr}(U_i^\dagger R_{ij} U_j)$ and Bessel CLR dynamics. Algebraic/EFT consequences under typed hypotheses (including archived benchmarks) are checked in Lean~4 across 3,147 declarations in 559 files (3,146 proven from subsets of [propext, Classical.choice, Quot.sound], one def $K_{\mathrm{BKT}}=2/\pi$; 12 bridged EFT nodes---10 rooted, 2 math---of 33 in Mods.~62--69), paired with 54 flagship audits (EXP-LP-020--067, counting sub-audits).
 
-On foliated 4D CDT, zero-knob $(K_{4\mathrm{D}},K_{5\mathrm{D}})\to(\kappa_{0,\mathrm{eff}}=+3.127,\Delta_{\mathrm{eff}}=+0.648)$ enters Phase~C; APE smearing closes covariant Bochner at 15k ($m_{\mathrm{cov}}=0.078,\alpha=2.24$; partial 30k $m=0.096$--$0.129$; EDT gapped). Manifold $k$-dipole bipartite MC cures $\langle c_F\rangle$ dilution $3{,}284\times$ to $+0.060$; zero-knob $M_5^{\mathrm{sub}}=1-K_{4\mathrm{D}}/K_{5\mathrm{D}}=0.468$ localizes 5D Shamir chiral zero modes on curved $S^4$ and CDT ($m_{\mathrm{res}}$ drops 4.2--5.2 orders, APE-rescued past the mobility edge).
+On foliated 4D CDT, quenched $(r_{4\mathrm{D}},r_{5\mathrm{D}})=(5,7)$ gives $(\kappa_{0,\mathrm{eff}}=+3.127,\Delta_{\mathrm{eff}}=+0.648)$ with re-tuned $\kappa_4$ ($\kappa_{4,\mathrm{eff}}=-2.033<0$). Shuffled/white-noise nulls (EXP-LP-067) yield $\alpha=1.82$--$1.94$ vs. live $2.01$, retiring BFS-gauge $L_G^{-1}$ spin-2 $1/r^2$ claims; the covariant Bochner gap stays open ($m_{\mathrm{cov}}:0.078\to 0.096$--$0.129$ at 30k). Manifold $k$-dipole MC gives $\langle c_F\rangle\approx+0.060$ ($\beta_{\mathrm{face}}=2.5$); 5D Shamir fermions ($N=32,138$) localize at $M_5^{\mathrm{sub}}=0.468$.
 
-DESI~DR2+Planck+Lensing kills weight-2 $A_4$ ($\sum m_\nu=151.4$ meV, 4.0--5.2$\sigma$ in $F(K)R$; K\"ahler $\varepsilon_{\mathrm{crit}}<0.005$). $S_4\subset S_5$ Branch~I (SUGRA $c=+0.00985$) cuts flavor to 17 vs.\ 22 SM+$\nu$ ($\sum m_\nu=70.2$ meV, $\delta_{\mathrm{CP}}^\ell=180^\circ$, JILA $0.00\times$, $\varepsilon_{\mathrm{crit}}=0.035$--$0.039$), unified in bulk $SO(10)$ ($\tau_p\ge 1.5\times 10^{36}$ yr, $\varepsilon_{\mathrm{BC}}\le+0.5$) with percolation locked to $f_H=2.2$ TeV. Perturbative RG caps $\xi_K\le 1.47\ll 213$ and Metric unitarity kills inflaton = heavy WIMP ($\lambda_{HS}\ge 0.01$); radiative $\lambda_K(\lambda_P,y_N)$ closes $\lambda_P\in[1.7\times 10^{-5},6.2\times 10^{-3}]$ (species $\xi_K\in[10,30]$, $n_s=0.965,r=0.0035$), bringing EFT inputs below SM+$\nu$+$\Lambda$CDM (26--30 vs.\ 34) with 17 retired hypotheses.
+Inside 4-Diamond $W(A_4)=S_5$, modular $S_4\cong\Gamma_4$ at $\tau_*=-0.5+1.533i$ cuts 12 lepton inputs to 7 (dof=2 vs. 9 measured; $\sum m_\nu=70.2$ meV, $\delta_{\mathrm{CP}}^\ell=180^\circ$); quarks use 10 inputs for 10 observables ($\arg\det M_u M_d=-0.423$ rad). Custodial $SO(5)\times U(1)_X$ embeds in $SO(11)\supset SO(6)\times SO(5)$ (Dynkin 1,4,9); $SO(10)$ hosts $SO(4)$. HEPData LZ~2024 (4.2 t$\cdot$yr) retires the 3.45--19.96 TeV singlet window, leaving the $m_h/2$ funnel and FIMP; perturbative RG caps $\xi_K\le 1.47$ (distinct from UV $\xi_K^{\mathrm{UV}}$). The itemized EFT uses $\sim 38$--$42$ continuous inputs (vs. 34 SM+$\nu$+$\Lambda$CDM), with 19 retired hypotheses.
 \end{abstract}
 
 \tableofcontents
