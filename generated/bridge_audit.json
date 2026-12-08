@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2036,
+  "standalone_mathematics": 2039,
   "spine_law_strict": 429,
   "spine_conjunction_bundle": 133,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 9,
+  "eft_interface_bridged": 10,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2872,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 261,
+  {"total": 265,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 219,
+    "standalone_mathematics": 222,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 9,
+    "eft_interface_bridged": 10,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1215,7 +1215,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 261,
+ {"total": 265,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -2441,6 +2441,54 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.RepulsiveGravitySequesteringAndHorizons.repulsive_gravity_energy_monotonicity_vilenkin_and_tolman_cancellation"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 26,
+    "title":
+    "PART 2 (MOD 67) — UNIFIED BULK `SO(10)` CUSTODIAL EMBEDDING (`10, 16, 45` UNIVERSAL DYNKIN INDICES), COMPLETE-MULTIPLET `B_holo` INVARIANCE VS. BARE BIDOUBLET `(0, 1, 3/5)` FAILURE & `d = 6` PROTON LIFETIME SCALING",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.S5ModularStabilizationBulkSO10AndFKRNeutrinoBounds.bulk_so10_custodial_embedding_and_proton_lifetime"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 10,
+    "title":
+    "PART 3 (MOD 67) — EXACT FLAT (`E²(0) = 1`) `F(K)R` DARK ENERGY VS. `∑ m_ν` DEGENERACY (`0 < ΔΩ_ν < Ω_de`, `z_cross > 0`) & CUSTODIAL-CONDENSATE PERCOLATION LOCK (`Λ_conf ∈ [100, 273)` GeV, `> 6` E-FOLD REDUCTION & `StrictAntiOn` BARRIER REMOVAL)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.S5ModularStabilizationBulkSO10AndFKRNeutrinoBounds.fkr_dark_energy_neutrino_degeneracy_and_percolation_lock"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 4,
+    "title":
+    "PART 4 (MOD 67) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` MASTER BRIDGE FOR `|S_5| = 120`, BULK `SO(10)` THROAT `B_holo`, GHOST-FREE `F(K)R` & SUPER-SPINODAL `Coherence Capital` PERCOLATION (`.rooted`, `eft_interface_bridged`, 4/4 = 100% COVERAGE)",
+    "spine_conjuncts": 4,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.S5ModularStabilizationBulkSO10AndFKRNeutrinoBounds.s5_modular_so10_fkr_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 1 (MOD 67) — EXACT `SL(2, ℤ)` (`S² = (ST)³ = id`) CP-CONSERVING LOCI, SPONTANEOUS CP-BREAKING BIFURCATION (`±√(-a/b)`) & SINGLE-/TWO-SECTOR KÄHLER RAYLEIGH + INTER-GENERATION RATIO DRIFT BOUNDS",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.S5ModularStabilizationBulkSO10AndFKRNeutrinoBounds.sl2z_modular_spontaneous_cp_and_kahler_stability"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 6,
     "title":
@@ -4244,12 +4292,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 219,
+   "standalone_mathematics": 222,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 9,
+   "eft_interface_bridged": 10,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -4587,7 +4635,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3135,
+ "node_count": 3139,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 23,
    "title":
@@ -4616,6 +4664,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.EinsteinHilbertMinisuperspacePropagatorAndLocal4DMeasure.local_measure_and_dynamical_bipartite_dipole_substrate_bridge"},
+  {"total_conjuncts": 4,
+   "title":
+   "PART 4 (MOD 67) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` MASTER BRIDGE FOR `|S_5| = 120`, BULK `SO(10)` THROAT `B_holo`, GHOST-FREE `F(K)R` & SUPER-SPINODAL `Coherence Capital` PERCOLATION (`.rooted`, `eft_interface_bridged`, 4/4 = 100% COVERAGE)",
+   "spine_conjuncts": 4,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.S5ModularStabilizationBulkSO10AndFKRNeutrinoBounds.s5_modular_so10_fkr_substrate_bridge"},
   {"total_conjuncts": 7,
    "title":
    "PART 4 (MOD 63) — STRICT TYPED `UnifiedPhysicsInterface.SubstrateSpec` BRIDGE FOR 5-VALENT BIPARTITE 4D DUAL GRAPHS (`.rooted` / `eft_interface_bridged`): certifies `∑ deg = N * S.r_4D`, derived `IsBipartiteMatrix`, `∀ k, Tr(D.H^(2k+1)) = 0`, `{Γ_sub, D.H} = 0`, `F_Bessel S.K_4D = capital (R0 S.K_4D) S.K_4D > 0`, and genuine simplicial `S⁴` `Q₅ = (∂β⁵)*` substrate witness",
