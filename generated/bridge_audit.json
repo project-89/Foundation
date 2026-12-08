@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2045,
+  "standalone_mathematics": 2048,
   "spine_law_strict": 429,
   "spine_conjunction_bundle": 133,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 12,
+  "eft_interface_bridged": 13,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2872,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 273,
+  {"total": 277,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 228,
+    "standalone_mathematics": 231,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 12,
+    "eft_interface_bridged": 13,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1215,7 +1215,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 273,
+ {"total": 277,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -2929,6 +2929,54 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.UnifiedPhysicsInterface.witnessB_end_to_end_check"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4 (MOD 70) — FIRST ACTIVE BENCHMARK II `ContinuumBridgeAssumptions` WITNESS (`16`-WEYL `(3,7,5,7)`, `>15×` METRIC UNITARITY, `α_F = 1/5`, `Δ_dil = 10`) & ZERO-PIGGYBACKING `SubstrateSpec` COSMOLOGY/UNIFICATION BRIDGE (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.UnifiedSpontaneousCPModularPQAxionNelsonBarrAndActiveBenchmark.active_benchmarkII_cosmology_and_unification_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 7,
+    "title":
+    "PART 3 (MOD 70) — EXACT BENCHMARK II `AdS_5` SUPERCOOLING OVERSHOOT (`16 g_* < 45 N²`, `N = 15 ⇒ T_rh^inst / T_c' > 3/2`), TEV-BATH BOLTZMANN KILL (`< 10⁻⁴⁰`) & `> 10⁷×` CUSTODIAL NON-THERMAL LEPTOGENESIS YIELD SURVIVAL",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.UnifiedSpontaneousCPModularPQAxionNelsonBarrAndActiveBenchmark.benchmarkII_supercooling_overshoot_and_nonthermal_leptogenesis"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 1 (MOD 70) — EXACT TREE-LEVEL STRONG-CP DICHOTOMY: NELSON–BARR BLOCK DETERMINANT (`θ̄_tree = 0` / `π`, RANK-2 REPHASING-INVARIANT CYCLIC PHASE ON `H_eff⁻¹`) VS. COMPLEX YUKAWA OBSTRUCTION (`Im det ≠ 0 ⟹ arg det ≠ 0`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.UnifiedSpontaneousCPModularPQAxionNelsonBarrAndActiveBenchmark.nelson_barr_strong_cp_dichotomy_and_complex_obstruction"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 2 (MOD 70) — EXACT PECCEI–QUINN QCD AXION RELAXATION (`θ̄_eff = 0`, `m_a² f_a² = χ_top`), UNIQUE MISALIGNMENT `f_a^*(θ_i)` & PLANCK PQ QUALITY-PROBLEM THRESHOLD (`d = 8 ⇒ ΔV/χ_top = 10³⁰`, `d ≥ 15 ⇔ Δθ̄_PQ < 10⁻¹⁰`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.UnifiedSpontaneousCPModularPQAxionNelsonBarrAndActiveBenchmark.pq_axion_relaxation_misalignment_and_quality_bound"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 9,
     "title":
@@ -4388,12 +4436,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 228,
+   "standalone_mathematics": 231,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 12,
+   "eft_interface_bridged": 13,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -4731,7 +4779,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3147,
+ "node_count": 3151,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 23,
    "title":
@@ -4840,4 +4888,13 @@
    "root": "rooted",
    "kind": "proven",
    "decl":
-   "Foundation.Rung2.UnifiedPhysicsInterface.witnessB_end_to_end_check"}]}
+   "Foundation.Rung2.UnifiedPhysicsInterface.witnessB_end_to_end_check"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4 (MOD 70) — FIRST ACTIVE BENCHMARK II `ContinuumBridgeAssumptions` WITNESS (`16`-WEYL `(3,7,5,7)`, `>15×` METRIC UNITARITY, `α_F = 1/5`, `Δ_dil = 10`) & ZERO-PIGGYBACKING `SubstrateSpec` COSMOLOGY/UNIFICATION BRIDGE (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.UnifiedSpontaneousCPModularPQAxionNelsonBarrAndActiveBenchmark.active_benchmarkII_cosmology_and_unification_substrate_bridge"}]}
