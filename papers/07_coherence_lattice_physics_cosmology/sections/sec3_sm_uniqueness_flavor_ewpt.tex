@@ -7,7 +7,7 @@ Having established the microscopic $r_W = 4/5$ $4$-Diamond lattice geometry, the
   \item \emph{Flavor hierarchies, CKM CP violation, and RS-GIM flavor protection}: how warped zero-mode localization cures the flat-5D quark--lepton sign inversion, accommodates the $12.4$-decade fermion mass ladder and CKM mixing via discrete half-integer charges plus $O(1)$ anarchic Yukawas, clears five meson-mixing channels, and confronts the live MEG~II $\mu \to e\gamma$ pincer~\cite{MEGII2024,MEGII2025}; and
   \item \emph{Electroweak precision decoupling, the $125.20\,\mathrm{GeV}$ Higgs boson, and the little hierarchy}: how $\Lambda_{\mathrm{IR}} \sim 22\,\mathrm{TeV}$ clears conservative non-custodial $(S, T)$ and LEP $Z \to b_L \bar{b}_L$ bounds by decoupling, how a separate custodial $\mathrm{MCHM}_5$ pNGB Higgs benchmark accommodates $m_h = 125.20 \pm 0.11\,\mathrm{GeV}$~\cite{PDG2024}, and the resulting $0.012\%\text{--}0.049\%$ little-hierarchy tuning.
 \end{enumerate}
-Algebraic identities below are kernel-checked in Lean~4 across Modules~41, 43, 49, 53, 54, 55, 60, and~61 under explicitly stated hypotheses, and numerical benchmarks are extracted from our two-loop renormalization-group, coupled Einstein--scalar, $10{,}000$-trial flavor Monte Carlo, and Sturm--Liouville audits (\texttt{EXP-LP-047}, \texttt{051}, \texttt{052}, \texttt{053}, \texttt{058}, and~\texttt{059}). Throughout, we disclose every surviving obstruction, model-choice tension, and parametric uncertainty alongside each result.
+Algebraic identities below are kernel-checked in Lean~4 across Modules~41, 43, 49, 53, 54, 55, 60, 61, and~64 under explicitly stated hypotheses, and numerical benchmarks are extracted from our two-loop renormalization-group, coupled Einstein--scalar, $10{,}000$-trial flavor Monte Carlo, Sturm--Liouville, and modular-flavor audits (\texttt{EXP-LP-047}, \texttt{051}, \texttt{052}, \texttt{053}, \texttt{058}, \texttt{059}, and~\texttt{061}). Throughout, we disclose every surviving obstruction, model-choice tension, and parametric uncertainty alongside each result.
 
 % ============================================================================
 \subsection{Conditional \texorpdfstring{$(N_g, n_3, n_8, n_1) = (3, 7, 5, 1)$}{(Ng, n3, n8, n1) = (3, 7, 5, 1)} Generation--Spectrum Classification Across \texorpdfstring{$\mathbb{N}^4$}{N4}}\label{subsec:generation_spectrum_uniqueness}
@@ -324,7 +324,7 @@ Top $+\mathrm{grav}$ ($16.1\,\mathrm{TeV}$) & $1.0$ & $3.93\%$ & $8.46\%$ & $97.
 Table~\ref{tab:rsgim_7channel} shows that Witness~B ($m_{g^{(1)}} = 54.6\,\mathrm{TeV}$) strongly suppresses quark-sector FCNCs ($81.9\text{--}96.4\%$ $\epsilon_K$ survival at $Y_* = 2\text{--}3$, $97.4\text{--}99.9\%$ UTfit, $>99.9\%$ across $\Delta m_K, B_d, B_s, D^0$). \emph{Crucial flat-lepton MEG~II~2025 and EDM disclosures:}
 \begin{itemize}
   \item \textbf{PMNS-flat leptons and MEG~II~2025:} Our headline Tier-2 lepton charges have $2q_L = (7,7,7)$, giving $c_L = 0.5 + 3.5 \times 0.01807 = 0.563$---which belongs to the \emph{PMNS-flat lepton column} ($36.2\% / 4.82\% / 1.38\%$ at $Y_* = 1/2/3$ under MEG~II~2024), \emph{not} the symmetric-lepton column ($82.9\% / 35.2\% / 8.92\%$). At $Y_* = 2$, joint $\epsilon_K \times$ MEG~II survival for PMNS-flat anarchic leptons is therefore only $\sim 4\%$ (not $\sim 29\%$). Furthermore, the updated \textbf{MEG~II~2025 bound} $\mathrm{BR}(\mu^+ \to e^+ \gamma) < 1.5 \times 10^{-13}$~\cite{MEGII2025} ($2.07\times$ tighter than~\cite{MEGII2024}) narrows the symmetric-lepton pincer to $Y_* \approx 1.3\text{--}1.5$ and places purely anarchic PMNS-flat leptons under strong pressure unless $Y_* \lesssim 1.2$ or modest lepton-sector flavor alignment / bulk-Higgs suppression is present. Complementary channels $\mu \to e$ conversion and $\mu \to 3e$ (scaling as $1/Y_*$) form the opposite jaw of the lepton pincer.
-  \item \textbf{Electron EDM, triplet VEVs, and color octets (open phenomenological constraints):} Scaling the $Y_* = 2$ dipole rate to the flavor-diagonal electron EDM gives $d_e \sim 10^{-28}\,e\,\mathrm{cm}$ for $O(1)$ anarchic phases, exceeding the JILA bound ($4.1 \times 10^{-30}\,e\,\mathrm{cm}$) by $\sim 25\times$ and requiring CP-phase alignment or loop suppression in the lepton sector. Likewise, preventing the seven $SU(2)_L$ triplets from acquiring Higgs-induced VEVs via $\mu H^\dagger \sigma^a H T^a$ (which would otherwise contribute up to $\sim 3\times T_{\mathrm{RS}}$ for $\mu \sim M_{\mathrm{thr}}$) requires an explicit $\mathbb{Z}_2$ parity on the triplets (consistent with prompt BBN-safe decay via higher-dimensional portals, Section~\ref{sec:dark_matter}), and the cosmological decay/stability of the five color octets requires analogous suppressed portals.
+  \item \textbf{Electron EDM kill ($10.5\times$ JILA~2023) and triplet/octet portals:} Scaling the unconstrained $Y_* = 2, \sin\phi = 0.5$ anarchic dipole rate to the flavor-diagonal electron EDM yields $|d_e| = 4.29 \times 10^{-29}\,e\,\mathrm{cm}$ even at Witness~B ($m_{\mathrm{KK}} = 54.56\,\mathrm{TeV}$), violating the JILA~2023 upper bound $|d_e| < 4.1 \times 10^{-30}\,e\,\mathrm{cm}$~\cite{Roussy2023JILA} by \textbf{$10.5\times$} (and by $268\times$ at custodial $f_H = 2.2\,\mathrm{TeV}$). As detailed in Section~\ref{subsec:modular_custodial_r4}, unconstrained anarchic 5D lepton CP phases are therefore \textbf{permanently retired (Tier~D)} and superseded by 4-Diamond $W(A_4) = S_5 \supset A_4$ modular flavor symmetry. Likewise, preventing the seven $SU(2)_L$ triplets from acquiring Higgs-induced VEVs via $\mu H^\dagger \sigma^a H T^a$ (which would otherwise contribute up to $\sim 3\times T_{\mathrm{RS}}$ for $\mu \sim M_{\mathrm{thr}}$) requires an explicit $\mathbb{Z}_2$ parity on the triplets (consistent with prompt BBN-safe decay via higher-dimensional portals, Section~\ref{sec:dark_matter}), and the cosmological decay/stability of the five color octets requires analogous suppressed portals.
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -425,4 +425,64 @@ Top $+\mathrm{grav}$ ($16.1\,\mathrm{TeV}$) & $6.58$ & $0.0088$ & $0.103$ & $4.0
   \includegraphics[width=\textwidth]{figures/fig61_ewpt_oblique_st_higgs125_pngb_and_little_hierarchy.png}
   \caption{5D Sturm--Liouville KK convergence and correlated $(S, T)$ ellipses, one-loop $\mathrm{MCHM}_5$ Coleman--Weinberg Higgs benchmark (computed at PDG~2022 $125.25\,\mathrm{GeV}$, matching PDG~2024 $125.20 \pm 0.11\,\mathrm{GeV}$ within $0.5\sigma$), two-loop SM Higgs quartic cutoff at $\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$ ($\lambda = +0.0614 > 0$), and the $T_{\mathrm{RS}} \cdot \Delta_{\mathrm{IR}} = 71.2$ non-custodial trade-off hyperbola (\texttt{EXP-LP-053}; Module~55).}
   \label{fig:ewpt_higgs}
+\end{figure}
+
+% ============================================================================
+\subsection{JILA~2023 EDM Kill, Custodial 5D Holographic Embedding, and 4-Diamond \texorpdfstring{$W(A_4) = S_5 \supset A_4$}{W(A4) = S5 > A4} Modular Flavor Closure (Module~64, \texttt{EXP-LP-061})}\label{subsec:modular_custodial_r4}
+
+Two sharp phenomenological walls uncovered above---the $10.5\times$ JILA~2023 electron EDM kill of unconstrained anarchic lepton phases and the $0.012\text{--}0.049\%$ little-hierarchy tuning at Witness~B---are confronted directly in Lean~4 Module~64 (\leanid{Custodial5DHolographicUnificationQcdPercolationAndS5ModularFlavor.lean}) and \texttt{EXP-LP-061} (Fig.~\ref{fig:custodial_modular_r4}).
+
+\paragraph{Two permanent kills: anarchic lepton CP phases and un-embedded custodial bulk running.}
+First, across the anarchic 5D dipole scaling ($Y_* = 2, \sin\phi = 0.5$), the flavor-diagonal electron EDM reaches $|d_e| = 4.29 \times 10^{-29}\,e\,\mathrm{cm}$ at Witness~B ($m_{\mathrm{KK}} = 54.56\,\mathrm{TeV}$)---$10.46\times$ above the JILA~2023 limit $|d_e| < 4.1 \times 10^{-30}\,e\,\mathrm{cm}$~\cite{Roussy2023JILA}---and explodes to $1.10 \times 10^{-27}\,e\,\mathrm{cm}$ ($268\times$ JILA) at custodial $f_H = 2.2\,\mathrm{TeV}$. Unconstrained anarchic 5D lepton CP phases are therefore \textbf{permanently retired (Tier~D)}. Second, attempting to relieve the little hierarchy by placing an un-embedded custodial $SU(2)_R$ or $SO(5) \times U(1)_X$ gauge group in the 5D bulk shifts the one-loop holographic unification ratio from $B = 0.7432$ to $6.875$ ($SU(2)_R$) or $0.000$ ($SO(5)$), destroying two-loop gauge unification entirely (zero solutions). Theorem \leanid{holographic_5d_running_and_qcd_weak_coupling_percolation} (Module~64) proves that holographic unification is preserved ($B_{\mathrm{holo}} = B_{\mathrm{4D,UV}}$ identically) if and only if bulk gauge bosons above $\Lambda_{\mathrm{IR}}$ fill complete unified $SO(10)$ (or $SU(5)$) multiplets (verified across $b_{\mathrm{bulk}} \in \{0, 2, 4, 6\}$ in \texttt{EXP-LP-061} with unification residuals $\le 9.8 \times 10^{-11}$, shifting $\alpha_U^{-1}$ linearly by $-(b_{\mathrm{bulk}}/2\pi)kL$). Un-embedded custodial bulk running is therefore \textbf{retired (Tier~D)}, establishing unified bulk $SO(10)$/$SU(5)$ completion above $\Lambda_{\mathrm{IR}}$ as a mandatory structural condition.
+
+\paragraph{4-Diamond $W(A_4) = S_5 \supset S_4 \supset A_4$ modular flavor symmetry and $22 \to 20$ parameter compression.}
+The microscopic 4-Diamond lattice already carries the exact Weyl point group $W(A_4) = S_5$ of order $120$. Module~64 (\leanid{four_diamond_s5_a4_modular_flavor_compression} and the typed \leanid{eft_interface_bridged} theorem \leanid{custodial_weakly_coupled_s5_modular_bridge}, 7/7 conjuncts) formalizes the canonical subgroup chain $|W(A_4)| = |S_5| = 120 \supset |S_4| = 24 \supset |A_4| = 12$, the finite modular presentation $A_4 \cong \Gamma_3 = \langle S, T \mid S^2 = (ST)^3 = T^3 = 1 \rangle$, and Feruglio's weight-2 modular triplet relation $Y_2(\tau)^2 + 2 Y_1(\tau) Y_3(\tau) = 0$~\cite{Feruglio2017} (verified to $6.75 \times 10^{-16}$ across 50 moduli points in \texttt{EXP-LP-061}).
+
+Fitting all 9 real PDG~2024 + NuFIT~6.0 lepton observables~\cite{PDG2024,NuFIT6_2024} in the minimal Type-I seesaw $A_4$ modular model with 7 real parameters (\textbf{zero explicit CP phases}, real $g_2/g_1 = 3.831$) achieves $\chi^2_\ell = 2.798$ ($\chi^2/\mathrm{dof} = 1.40$; charged-lepton masses exact to $< 10^{-12}$, $\sin^2\theta_{12} = 0.3079$, $\sin^2\theta_{13} = 0.02217$, $\sin^2\theta_{23} = 0.4629$, $\delta_{\mathrm{CP}} = 266.5^\circ$, $J_{\mathrm{lep}} = -0.0334$) at the CP-near shared modulus
+\begin{equation}
+  \tau_* = +0.0289 + 1.8162\,i,
+  \qquad
+  \sum m_\nu = 151.4\,\mathrm{meV},
+  \qquad
+  m_{\beta\beta} = 43.0\,\mathrm{meV}.
+  \label{eq:tau_star_modular}
+\end{equation}
+Fixing this exact same $\tau_*$ in the quark sector, a 13-parameter modular Yukawa realization (6 real + 1 imaginary coefficient) reproduces all 6 running quark masses to $< 7.6 \times 10^{-14}$ and all CKM observables including $J_{\mathrm{CKM}} = 3.12 \times 10^{-5}$ with $\chi^2_{\mathrm{CKM}} = 0.0000$ (whereas strictly 0-CP 12-parameter quarks cap $J_{\mathrm{CKM}} = 2.01 \times 10^{-5}$ at $\chi^2_{\mathrm{CKM}} = 73.1$, disclosed honestly). Total real flavor parameters across all four fermion sectors thus drop to \textbf{20 versus 22 physical Majorana SM+$\nu$ flavor parameters} (2 net physical predictions and $69.7\%$ raw Yukawa compression from $66 \to 20$). \emph{Honest UV K\"ahler disclosure:} As demonstrated by Chen, Ramos-S\'anchez, and Ratz~\cite{ChenRamosSanchezRatz2020}, modular symmetry alone does not uniquely forbid non-holomorphic K\"ahler-potential corrections that can introduce additional parameters; UV K\"ahler control and dynamical moduli stabilization at $\tau_*$ remain explicit open frontiers.
+
+\paragraph{Custodial $f_H = 2.2\,\mathrm{TeV}$ throat ($25.6\times$ naturalness relief) passing EWPT, $\varepsilon_K$, MEG~II, and JILA simultaneously.}
+Because $|\mathrm{Re}\,\tau_*| = 0.0289$ lies close to the CP-conserving imaginary axis, the modular dipole phase is naturally suppressed to $\sin\phi_e = 1.66 \times 10^{-3}$ (with modular dipole alignment $1.98\times$). In the custodial $SO(5)/SO(4)$ composite Higgs throat (\leanid{custodial_so5_ewpt_and_tuning_relief}, Module~64, using the ACP~2005~\cite{AgasheContinoPomarol2005} oblique scaling $S_{\mathrm{tree}} = \frac{3\pi}{2}(v/\Lambda_{\mathrm{IR}})^2$), lowering the IR scale to $f_H = 2.2\,\mathrm{TeV}$ ($\Lambda_{\mathrm{IR}} = 4.4\,\mathrm{TeV}$, $m_{\mathrm{KK}} = 10.78\,\mathrm{TeV}$, $m_{T'} = 2.17\,\mathrm{TeV}$) raises naturalness from Witness~B's $0.049\%$ to \textbf{$1.25\%$ tuning}---a \textbf{$25.6\times$ little-hierarchy relief}---while clearing all four precision gates simultaneously (Table~\ref{tab:custodial_modular_benchmarks}):
+\begin{equation}
+  \begin{gathered}
+    S = 0.0223, \quad T = 0.0138 \;\; (\text{PDG~2024 tight } 95\%\text{ CL PASS}), \qquad
+    \varepsilon_K = 0.057\times\text{ bound}, \\
+    \mathrm{BR}(\mu \to e\gamma) = 4.66 \times 10^{-14} < 1.5 \times 10^{-13}\;(\text{MEG~II~2025}), \\
+    |d_e| = 3.65 \times 10^{-30}\,e\,\mathrm{cm} = 0.89\times\text{ JILA~2023}.
+  \end{gathered}
+  \label{eq:custodial_2p2_pass}
+\end{equation}
+Crucially, Eq.~\eqref{eq:tau_star_modular} makes two razor-sharp falsifiable predictions: $\sum m_\nu = 151.4\,\mathrm{meV}$ sits in direct tension with flat-$\Lambda\mathrm{CDM}$ cosmological bounds (Planck $< 120\,\mathrm{meV}$, DESI $< 72\,\mathrm{meV}$) while remaining open under evolving $F(K)R$ dark energy ($w_0 w_a$ bounds relax to $160\text{--}190\,\mathrm{meV}$), and $m_{\beta\beta} = 43.0\,\mathrm{meV}$ lies squarely inside the discovery band of KamLAND-Zen, LEGEND-1000, and nEXO.
+
+\begin{table}[htbp]
+\centering
+\caption{Custodial $SO(5)/SO(4)$ vs.\ Witness~B precision, flavor, and JILA~2023 EDM showdown (\texttt{EXP-LP-061}, Module~64). Anarchic 5D lepton CP phases ($Y_* = 2, \sin\phi = 0.5$) fail JILA~2023 even at Witness~B ($10.5\times$), whereas $W(A_4) = S_5 \supset A_4$ modular flavor at $\tau_* = +0.0289 + 1.8162\,i$ opens a simultaneous pass at $f_H = 2.2\,\mathrm{TeV}$ ($1.25\%$ tuning, $25.6\times$ relief).}
+\label{tab:custodial_modular_benchmarks}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Benchmark & $f_H$ / $\Lambda_{\mathrm{IR}}$ [TeV] & $m_{\mathrm{KK}}$ [TeV] & Nat.\ Tuning & $S_{\mathrm{tot}}$ & $T_{\mathrm{tot}}$ & $\varepsilon_K$ (an.\ / mod.) & $\mathrm{BR}_{\mu e\gamma}$ (mod.) & $|d_e|/\mathrm{JILA}$ (an.) & $|d_e|/\mathrm{JILA}$ (mod.) \\
+\midrule
+Custodial $1.6\,\mathrm{TeV}$ & $1.6 / 3.2$ & $7.84$ & $2.37\%$ & $0.0418$ & $+0.0272$ & $3.75\times / 0.108\times$ & $1.67 \times 10^{-13}$ (Fail) & $506.8\times$ (Fail) & $1.68\times$ (Fail) \\
+\textbf{Custodial $2.2\,\mathrm{TeV}$} & $\mathbf{2.2 / 4.4}$ & $\mathbf{10.78}$ & $\mathbf{1.25\%}$ & $\mathbf{0.0223}$ & $\mathbf{+0.0138}$ & $1.98\times / \mathbf{0.057\times}$ & $\mathbf{4.66 \times 10^{-14}}$ (\textbf{Pass}) & $268.0\times$ (Fail) & $\mathbf{0.89\times}$ (\textbf{Pass}) \\
+Witness~B ($22.3\,\mathrm{TeV}$) & $11.1 / 22.3$ & $54.56$ & $0.049\%$ & $0.0009$ & $-0.0004$ & $0.077\times / 0.002\times$ & $7.11 \times 10^{-17}$ (Pass) & $\mathbf{10.46\times}$ (\textbf{Fail}) & $0.035\times$ (Pass) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig69_custodial_5d_holographic_qcd_percolation_and_s5_modular_flavor.png}
+  \caption{Custodial 5D holographic unification, weakly coupled $N = 15$ ($k/M_5 = 0.889 < 1$) percolation, and $W(A_4) = S_5 \supset A_4$ modular flavor closure (\texttt{EXP-LP-061}, Module~64). Top: bulk $SO(10)$ complete-multiplet unification vs.\ un-embedded custodial breakdown, custodial $f_H = 2.2\,\mathrm{TeV}$ simultaneous EWPT/$\varepsilon_K$/MEG~II/JILA pass ($1.25\%$ tuning, $25.6\times$ relief), and $10.5\times$ JILA~2023 kill of anarchic phases. Bottom: ACT~DR6 kill of bare QCD percolation ($-4.3\sigma$ to $-4.7\sigma$) vs.\ intermediate $\Lambda_{\mathrm{conf}} = 100$--$300\,\mathrm{GeV}$ trigger ($n_s = 0.964, r = 0.0037$, tail-invariant LISA SNR $5 \times 10^5$--$5 \times 10^6$), and shared-$\tau_* = +0.0289 + 1.8162\,i$ modular flavor compression ($22 \to 20$, predicting $\sum m_\nu = 151.4\,\mathrm{meV}, m_{\beta\beta} = 43.0\,\mathrm{meV}$).}
+  \label{fig:custodial_modular_r4}
 \end{figure}
