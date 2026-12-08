@@ -3,17 +3,17 @@
 
 Core algebraic, geometric, combinatorial, and inequality theorems cited in this paper are compiled and kernel-checked in Lean~4~\cite{MouraUllrich2021} inside the \texttt{Foundation/} library (toolchain \leanid{leanprover/lean4:v4.31.0-rc1}, Mathlib commit \leanid{d568c8c0}), with live metadata generated automatically by \leanid{Tools/GenViews.lean} into \leanid{generated/registry.yaml}. Across the full library at submission freeze:
 \begin{itemize}
-  \item \textbf{Total registered nodes:} \textbf{3,135} across \textbf{556} \texttt{.lean} files: \textbf{3,134} \texttt{proven} theorems (zero \texttt{sorry}) plus \textbf{1} explicitly isolated Rung-1 constant \leanid{Foundation.Rung1.K_BKT} tagged \texttt{kind := assumed} in \leanid{Critical.lean}.
+  \item \textbf{Total registered nodes:} \textbf{3,147} across \textbf{559} \texttt{.lean} files: \textbf{3,146} \texttt{proven} theorems (zero \texttt{sorry}) plus \textbf{1} explicitly isolated Rung-1 constant \leanid{Foundation.Rung1.K_BKT} tagged \texttt{kind := assumed} in \leanid{Critical.lean}.
   \item \textbf{Status of \leanid{K_BKT}:} In Lean~4, \leanid{Foundation.Rung1.K_BKT} is defined as \texttt{noncomputable def K\_BKT : $\mathbb{R}$ := 2 / Real.pi} (not a Lean \texttt{axiom}); it is tagged \texttt{kind := assumed} in registry metadata purely to document that identifying the renormalized 2D-XY Nelson--Kosterlitz universal-jump stiffness $2/\pi$ is an external statistical-mechanics import rather than a CLR dynamical output (and carries \texttt{root: mathematics} as a real constant definition). Among Rung-2 physics modules, only Module~46 (\leanid{MotherPrimitivePhysicsBridges.lean}, \leanid{bridge4_chair_hex_holonomy_and_star_von_mises_clr}) specializes to \leanid{K_BKT}, explicitly documenting the external \texttt{[H-STIFF]} hypothesis and noting that the legacy $\alpha = 1/137$ claim is retired.
-  \item \textbf{Axiom basis (exact sum):} Every one of the \textbf{3,135} registered nodes (all 3,134 \texttt{proven} nodes plus \leanid{K_BKT}) has transitive axiom basis $\subseteq$ Lean~4's standard triad \texttt{[propext, Classical.choice, Quot.sound]} with \textbf{zero custom Lean \texttt{axiom} declarations}: across all 3,135 nodes, 3,095 use all three (3,094 \texttt{proven} + 1 \leanid{K_BKT}), 19 use \texttt{[propext]}, 11 use \texttt{[]}, 9 use \texttt{[propext, Quot.sound]}, and 1 uses \texttt{[Quot.sound]} ($3{,}094 + 19 + 11 + 9 + 1 = 3{,}134$ proven; $+1 = 3{,}135$ total).
-  \item \textbf{Rung stratification and Rung-2 coverage:} Rung~0 (Substrate) $= 2{,}872$, Rung~1 (2D EM) $= 2$, Rung~2 (3D/4D Matter, Gravity, SM, and Cosmology) $= 261$. Of the 261 Rung-2 nodes, Table~\ref{tab:lean_registry} lists the 134 flagship theorem declarations across Modules~29B and~32--66 (internal milestones 30--31 were consolidated into Modules~29B and~32 during refactoring); the remaining 127 Rung-2 nodes reside in foundational helper files (\leanid{Diamond.lean}, \leanid{Dirac.lean}, \leanid{Simplex.lean}, \leanid{CodimTwo.lean}, \leanid{ValleyDiracFrobeniusSchur.lean}, etc.).
-  \item \textbf{Root-flag definitions and kernel semantic audit (\leanid{generated/BRIDGE_AUDIT.md}):} \leanid{Tools/GenViews.lean} assigns every node one of six registry root flags---\texttt{spine} (144), \texttt{rooted} (474, including \textbf{33 of the 134 tabulated Rung-2 nodes} across Modules~46--66), \texttt{mathematics} (2,038), \texttt{unrooted} (310), \texttt{controller} (130), and \texttt{scaffold} (39)---and emits a kernel-level semantic and conjunction audit (\leanid{generated/BRIDGE_AUDIT.md}, summarized in Table~\ref{tab:bridge_audit_summary}) classifying all 3,135 nodes into 429 \leanid{spine_law_strict}, 133 \leanid{spine_conjunction_bundle}, 49 Rung-0 \leanid{primitive_mention_only} (0 in Rung~2), \textbf{9} Rung-2 \leanid{eft_interface_bridged} (all 9 at 100\% conjunct coverage across Modules~62--66), 2,036 \leanid{standalone_mathematics}, 130 \leanid{controller}, 39 \leanid{scaffold}, and 310 \leanid{unrooted}. Within Rung~2's 261 nodes, the semantic split is 4 \leanid{spine_law_strict}, 22 \leanid{spine_conjunction_bundle}, 9 \leanid{eft_interface_bridged}, 0 \leanid{primitive_mention_only}, 219 \leanid{standalone_mathematics}, and 7 \leanid{unrooted}---explicitly disclosing conjunction-bundle ratios on earlier Modules~46--61 rather than overstating bridge depth.
-  \item \textbf{Typed EFT interfaces (Modules~62--66) and 5/5 Lean mutation test:} \leanid{UnifiedPhysicsInterface.lean} (Module~62) defines \leanid{SubstrateSpec} $\to$ \leanid{ContinuumBridgeAssumptions} $\to$ \leanid{DerivedPhysics} threading PDG~2024 inputs and Rung-0 \texttt{Spine.clr} fixed points symbolically with zero hardcoded downstream literals; Modules~63--66 extend this typed \leanid{SubstrateSpec} bridge across bipartite 4D triangulations, custodial $S_5 \supset A_4$ modular flavor/percolation, colored 4-dipole moves/minisuperspace $G_N$, and zero-knob \texttt{Spine.energy} $\equiv S_{\mathrm{CDT}}$ emergent causal anisotropy (all 9 \leanid{eft_interface_bridged} theorems at 100\% conjunct coverage, Table~\ref{tab:bridge_audit_summary}). Running \scriptid{scripts/lean_mutation_test.py} verifies that the unmutated Witness~B control compiles (\texttt{exit~0}), while all five physical mutations ($n_3\colon 7\to 6$, $15\to 16$ Weyl, $\xi_K\colon 213\to 400$ on the Planck plateau, $\alpha_F\colon +0.01\to -0.01$, and positive-sign KP $\rho_\Lambda = +\frac{1}{4}\rho_m$) reduce to $\vdash \texttt{False}$ (\texttt{exit~1}) in Lean~4.
+  \item \textbf{Axiom basis (exact sum):} Every one of the \textbf{3,147} registered nodes (all 3,146 \texttt{proven} nodes plus \leanid{K_BKT}) has transitive axiom basis $\subseteq$ Lean~4's standard triad \texttt{[propext, Classical.choice, Quot.sound]} with \textbf{zero custom Lean \texttt{axiom} declarations}: across all 3,147 nodes, 3,107 use all three (3,106 \texttt{proven} + 1 \leanid{K_BKT}), 19 use \texttt{[propext]}, 11 use \texttt{[]}, 9 use \texttt{[propext, Quot.sound]}, and 1 uses \texttt{[Quot.sound]} ($3{,}106 + 19 + 11 + 9 + 1 = 3{,}146$ proven; $+1 = 3{,}147$ total).
+  \item \textbf{Rung stratification and Rung-2 coverage:} Rung~0 (Substrate) $= 2{,}872$, Rung~1 (2D EM) $= 2$, Rung~2 (3D/4D Matter, Gravity, SM, and Cosmology) $= 273$. Of the 273 Rung-2 nodes, Table~\ref{tab:lean_registry} lists the 146 flagship theorem declarations across Modules~29B and~32--69 (internal milestones 30--31 were consolidated into Modules~29B and~32 during refactoring); the remaining 127 Rung-2 nodes reside in foundational helper files (\leanid{Diamond.lean}, \leanid{Dirac.lean}, \leanid{Simplex.lean}, \leanid{CodimTwo.lean}, \leanid{ValleyDiracFrobeniusSchur.lean}, etc.).
+  \item \textbf{Root-flag definitions and kernel semantic audit (\leanid{generated/BRIDGE_AUDIT.md}):} \leanid{Tools/GenViews.lean} assigns every node one of six registry root flags---\texttt{spine} (144), \texttt{rooted} (477, including \textbf{36 of the 146 tabulated Rung-2 nodes} across Modules~46--69), \texttt{mathematics} (2,047), \texttt{unrooted} (310), \texttt{controller} (130), and \texttt{scaffold} (39)---and emits a kernel-level semantic and conjunction audit (\leanid{generated/BRIDGE_AUDIT.md}, summarized in Table~\ref{tab:bridge_audit_summary}) classifying all 3,147 nodes into 429 \leanid{spine_law_strict}, 133 \leanid{spine_conjunction_bundle}, 49 Rung-0 \leanid{primitive_mention_only} (0 in Rung~2), \textbf{12} Rung-2 \leanid{eft_interface_bridged} (all 12/12 at 100\% conjunct coverage across Modules~62--69), 2,045 \leanid{standalone_mathematics}, 130 \leanid{controller}, 39 \leanid{scaffold}, and 310 \leanid{unrooted}. Within Rung~2's 273 nodes, the semantic split is 4 \leanid{spine_law_strict}, 22 \leanid{spine_conjunction_bundle}, \textbf{12} \leanid{eft_interface_bridged}, \textbf{0} \leanid{primitive_mention_only}, 228 \leanid{standalone_mathematics}, and 7 \leanid{unrooted}---explicitly disclosing conjunction-bundle ratios on earlier Modules~46--61 rather than overstating bridge depth.
+  \item \textbf{Typed EFT interfaces (Modules~62--69) and 5/5 Lean mutation test:} \leanid{UnifiedPhysicsInterface.lean} (Module~62) defines \leanid{SubstrateSpec} $\to$ \leanid{ContinuumBridgeAssumptions} $\to$ \leanid{DerivedPhysics} threading PDG~2024 inputs and Rung-0 \texttt{Spine.clr} fixed points symbolically with zero hardcoded downstream literals; Modules~63--69 extend this typed \leanid{SubstrateSpec} bridge across bipartite 4D triangulations, custodial $S_5 \supset S_4 \supset A_4$ modular flavor/percolation, colored 4-dipole moves/minisuperspace $G_N$, zero-knob \texttt{Spine.energy} $\equiv S_{\mathrm{CDT}}$ emergent causal anisotropy, dynamical $SL(2,\mathbb{Z})$ stabilization + bulk $SO(10)$ + $F(K)R$ neutrino bounds, covariant Bochner APE smearing + manifold $k$-dipole + 5D Shamir DWF chirality, and 2-loop inflaton RG ceilings + seesaw-portal amplitude lock (all 12/12 \leanid{eft_interface_bridged} theorems at 100\% conjunct coverage, Table~\ref{tab:bridge_audit_summary}). Running \scriptid{scripts/lean_mutation_test.py} verifies that the unmutated Witness~B control compiles (\texttt{exit~0}), while all five physical mutations ($n_3\colon 7\to 6$, $15\to 16$ Weyl, $\xi_K\colon 213\to 400$ on the Planck plateau, $\alpha_F\colon +0.01\to -0.01$, and positive-sign KP $\rho_\Lambda = +\frac{1}{4}\rho_m$) reduce to $\vdash \texttt{False}$ (\texttt{exit~1}) in Lean~4.
 \end{itemize}
 
 \begin{table}[htbp]
 \centering
-\caption{Kernel-generated \texttt{BRIDGE\_AUDIT.md} semantic summary (3,135 nodes across 556 \texttt{.lean} files) and the complete roster of 9/9 \texttt{eft\_interface\_bridged} theorems across Modules~62--66 (all at 100\% conjunct coverage).}
+\caption{Kernel-generated \texttt{BRIDGE\_AUDIT.md} semantic summary (3,147 nodes across 559 \texttt{.lean} files) and the complete roster of 12/12 \texttt{eft\_interface\_bridged} theorems across Modules~62--69 (all at 100\% conjunct coverage).}
 \label{tab:bridge_audit_summary}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -24,8 +24,8 @@ Core algebraic, geometric, combinatorial, and inequality theorems cited in this 
 \midrule
 0 & 2,872 & 425 & 111 & 49 & 0 & 1,815 & 130 / 39 & 303 \\
 1 & 2 & 0 & 0 & 0 & 0 & 2 & 0 / 0 & 0 \\
-2 & 261 & 4 & 22 & \textbf{0} & \textbf{9} & 219 & 0 / 0 & 7 \\
-\textbf{Total} & \textbf{3,135} & \textbf{429} & \textbf{133} & \textbf{49} & \textbf{9} & \textbf{2,036} & \textbf{130 / 39} & \textbf{310} \\
+2 & 273 & 4 & 22 & \textbf{0} & \textbf{12} & 228 & 0 / 0 & 7 \\
+\textbf{Total} & \textbf{3,147} & \textbf{429} & \textbf{133} & \textbf{49} & \textbf{12} & \textbf{2,045} & \textbf{130 / 39} & \textbf{310} \\
 \bottomrule
 \end{tabular}}
 
@@ -44,11 +44,14 @@ Core algebraic, geometric, combinatorial, and inequality theorems cited in this 
 64 & \texttt{rooted} & 7/7 & \leanid{Foundation.Rung2.Custodial5DHolographicUnificationQcdPercolationAndS5ModularFlavor.custodial_weakly_coupled_s5_modular_bridge} \\
 65 & \texttt{rooted} & 7/7 & \leanid{Foundation.Rung2.EinsteinHilbertMinisuperspacePropagatorAndLocal4DMeasure.local_measure_and_dynamical_bipartite_dipole_substrate_bridge} \\
 66 & \texttt{rooted} & 23/23 & \leanid{Foundation.Rung2.CoherenceGradientClockAndEmergentCausalAnisotropy.coherence_gradient_emergent_delta_substrate_bridge} \\
+67 & \texttt{rooted} & 4/4 & \leanid{Foundation.Rung2.S5ModularStabilizationBulkSO10AndFKRNeutrinoBounds.s5_modular_so10_fkr_substrate_bridge} \\
+68 & \texttt{rooted} & 3/3 & \leanid{Foundation.Rung2.CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.bochner_dipole_and_5d_domain_wall_substrate_bridge} \\
+69 & \texttt{rooted} & 6/6 & \leanid{Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.inflaton_rg_unitarity_and_seesaw_substrate_bridge} \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Table~\ref{tab:lean_registry} lists the Rung-0 foundation, Modules~28--29B and~32--47, and the 19 contiguous unification modules (Modules~48--66). In the ``Status'' column, ``R2 PASS'', ``R3.1 PASS'', and ``R4 PASS'' denote completion of internal LLM-assisted adversarial audit passes under human oversight (not external journal peer review). Every file basename, \texttt{NodeMeta} declaration name, and root flag below matches \texttt{generated/registry.yaml} verbatim.
+Table~\ref{tab:lean_registry} lists the Rung-0 foundation, Modules~28--29B and~32--47, and the 22 contiguous unification modules (Modules~48--69). In the ``Status'' column, ``R2 PASS'', ``R3.1 PASS'', ``R4 PASS'', and ``R5 PASS'' denote completion of internal LLM-assisted adversarial audit passes under human oversight (not external journal peer review). Every file basename, \texttt{NodeMeta} declaration name, and root flag below matches \texttt{generated/registry.yaml} verbatim.
 
 \begingroup
 \setlength{\tabcolsep}{4pt}
@@ -57,7 +60,7 @@ Table~\ref{tab:lean_registry} lists the Rung-0 foundation, Modules~28--29B and~3
 \renewcommand{\scriptid}[1]{{\scriptsize\nolinkurl{#1}}}
 \scriptsize
 \begin{longtable}{@{}p{0.75cm}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}p{7.60cm}>{\raggedright\arraybackslash}p{1.80cm}>{\raggedright\arraybackslash}p{1.45cm}@{}}
-\caption{Exact machine-verified Lean~4 formalization ledger (Rung-0 Primitives, Rung-2 bridge modules 29B/32/33, and Modules~34--66) extracted verbatim from \texttt{generated/registry.yaml}. All proven nodes satisfy \texttt{sorry = false} and axiom basis $\subseteq$ \texttt{[propext, Classical.choice, Quot.sound]}.}
+\caption{Exact machine-verified Lean~4 formalization ledger (Rung-0 Primitives, Rung-2 bridge modules 29B/32/33, and Modules~34--69) extracted verbatim from \texttt{generated/registry.yaml}. All proven nodes satisfy \texttt{sorry = false} and axiom basis $\subseteq$ \texttt{[propext, Classical.choice, Quot.sound]}.}
 \label{tab:lean_registry}\\
 \toprule
 \textbf{Mod.} & \textbf{Lean File Basename} & \textbf{Key Registered \texttt{NodeMeta} Declarations (Verbatim)} & \textbf{Root Flag(s)} & \textbf{Status} \\
@@ -358,13 +361,34 @@ R1 & \leanid{Critical.lean} &
   \leanid{Foundation.Rung2.CoherenceGradientClockAndEmergentCausalAnisotropy.harmonic_winding_stalk_pinch_nogo};
   \leanid{Foundation.Rung2.CoherenceGradientClockAndEmergentCausalAnisotropy.microscopic_oscillator_energy_eq_ajl_cdt_action} &
   \texttt{rooted} (1), \texttt{mathematics} (2) & \textbf{R4 PASS} \\
+
+\textbf{67} & \leanid{S5ModularStabilizationBulkSO10AndFKRNeutrinoBounds.lean} &
+  \leanid{Foundation.Rung2.S5ModularStabilizationBulkSO10AndFKRNeutrinoBounds.s5_modular_so10_fkr_substrate_bridge};
+  \leanid{Foundation.Rung2.S5ModularStabilizationBulkSO10AndFKRNeutrinoBounds.sl2z_modular_spontaneous_cp_and_kahler_stability};
+  \leanid{Foundation.Rung2.S5ModularStabilizationBulkSO10AndFKRNeutrinoBounds.bulk_so10_custodial_embedding_and_proton_lifetime};
+  \leanid{Foundation.Rung2.S5ModularStabilizationBulkSO10AndFKRNeutrinoBounds.fkr_dark_energy_neutrino_degeneracy_and_percolation_lock} &
+  \texttt{rooted} (1), \texttt{mathematics} (3) & \textbf{R5 PASS} \\
+
+\textbf{68} & \leanid{CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.lean} &
+  \leanid{Foundation.Rung2.CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.bochner_dipole_and_5d_domain_wall_substrate_bridge};
+  \leanid{Foundation.Rung2.CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.covariant_bochner_holonomy_floor_and_ape_smearing};
+  \leanid{Foundation.Rung2.CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.general_k_dipole_bipartite_chiral_and_maxwell_stiffness};
+  \leanid{Foundation.Rung2.CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.five_d_shamir_domain_wall_chiral_zero_mode_and_mobility_edge} &
+  \texttt{rooted} (1), \texttt{mathematics} (3) & \textbf{R5 PASS} \\
+
+\textbf{69} & \leanid{InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.lean} &
+  \leanid{Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.inflaton_rg_unitarity_and_seesaw_substrate_bridge};
+  \leanid{Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.rg_nonminimal_exponential_ceiling_and_conformal_invariance};
+  \leanid{Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.planck_ridge_unitarity_corridor_and_portal_seesaw_stability};
+  \leanid{Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.portal_reheating_liddle_leach_shift_and_ns_r_monotonicity} &
+  \texttt{rooted} (1), \texttt{mathematics} (3) & \textbf{R5 PASS} \\
 \end{longtable}
 \endgroup
 
-\section{Reproducible Numerical Experiment \& Real-Data Audit Ledger (50 Flagship Scripts, \texttt{EXP-LP-020}--\texttt{063})}
+\section{Reproducible Numerical Experiment \& Real-Data Audit Ledger (53 Flagship Scripts, \texttt{EXP-LP-020}--\texttt{066})}
 \label{app:exp_ledger}
 
-The \scriptid{experiments/lattice_physics/} archive contains 73 standalone Python\slash NumPy\slash SciPy\slash Numba scripts (fixed random seeds, zero neural networks, writing permanent JSON/NPZ receipts under \scriptid{experiments/lattice_physics/results/} and diagnostic figures under \scriptid{experiments/lattice_physics/figures/}). Earlier pilot and Rung-0/1 scripts (\texttt{EXP-LP-004}--\texttt{019}, 23 scripts covering 3D diamond skyrmions, weak lensing, and budget tuning) are preserved in the repository, while pure-mathematics Rung-0 modules and Modules~28, 29A, 32, 33, and~35 carry standalone Lean proofs. Table~\ref{tab:exp_ledger} catalogs all \textbf{50 flagship numerical and real-data audit scripts} spanning \texttt{EXP-LP-020} through \texttt{EXP-LP-063} (including lettered sub-experiments \texttt{023b}--\texttt{023e}, \texttt{026b}, and \texttt{027a/b}), together with their paired Lean modules, public observational datasets, and Tier-D retirements.
+The \scriptid{experiments/lattice_physics/} archive contains 76 standalone Python\slash NumPy\slash SciPy\slash Numba scripts (fixed random seeds, zero neural networks, writing permanent JSON/NPZ receipts under \scriptid{experiments/lattice_physics/results/} and diagnostic figures under \scriptid{experiments/lattice_physics/figures/}). Earlier pilot and Rung-0/1 scripts (\texttt{EXP-LP-004}--\texttt{019}, 23 scripts covering 3D diamond skyrmions, weak lensing, and budget tuning) are preserved in the repository, while pure-mathematics Rung-0 modules and Modules~28, 29A, 32, 33, and~35 carry standalone Lean proofs. Table~\ref{tab:exp_ledger} catalogs all \textbf{53 flagship numerical and real-data audit scripts} spanning \texttt{EXP-LP-020} through \texttt{EXP-LP-066} (including lettered sub-experiments \texttt{023b}--\texttt{023e}, \texttt{026b}, and \texttt{027a/b}), together with their paired Lean modules, public observational datasets, and Tier-D retirements.
 
 \begingroup
 \setlength{\tabcolsep}{4pt}
@@ -373,7 +397,7 @@ The \scriptid{experiments/lattice_physics/} archive contains 73 standalone Pytho
 \renewcommand{\scriptid}[1]{{\scriptsize\nolinkurl{#1}}}
 \scriptsize
 \begin{longtable}{@{}p{1.20cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{7.15cm}>{\raggedright\arraybackslash}p{1.10cm}@{}}
-\caption{Complete flagship numerical experiment and real-data audit ledger (50 scripts spanning \texttt{EXP-LP-020}--\texttt{063}). Script basenames live under \texttt{experiments/lattice\_physics/}; figure numbers refer to \texttt{experiments/lattice\_physics/figures/fig<N>\_*.png} (with $\star$ denoting the 16 curated figures embedded directly in this preprint).}
+\caption{Complete flagship numerical experiment and real-data audit ledger (53 scripts spanning \texttt{EXP-LP-020}--\texttt{066}). Script basenames live under \texttt{experiments/lattice\_physics/}; figure numbers refer to \texttt{experiments/lattice\_physics/figures/fig<N>\_*.png} (with $\star$ denoting the 19 curated figures embedded directly in this preprint).}
 \label{tab:exp_ledger}\\
 \toprule
 \textbf{EXP ID} & \textbf{Python Script Basename} & \textbf{Lean Mod.} & \textbf{Key Quantitative Verification Metric / Outcome} & \textbf{Fig.} \\
@@ -509,6 +533,15 @@ The \scriptid{experiments/lattice_physics/} archive contains 73 standalone Pytho
 
 063 & \scriptid{exp_lp063_coherence_gradient_emergent_delta_in_4d_cdt.py} & 66 &
   Confirms Thomson-resistance harmonic-winding no-go ($\mathrm{PR}_t = 0.035$--$0.055$); verifies exact $H_{\mathrm{osc}} \equiv S_{\mathrm{CDT}}$ ($2.98\times 10^{-15}$ on $10{,}960$ configs); zero-knob $(K_{4\mathrm{D}}, K_{5\mathrm{D}}) = (1.4743, 2.7700)$ at $(\kappa_{0,b}, \Delta_b) = (0,0)$ lands in Phase~C ($\kappa_{0,\mathrm{eff}} = +3.127, \Delta_{\mathrm{eff}} = +0.648$, $0$ ghosts, $G_N/a^2 = 0.542$, $\alpha_\Phi = 2.18 \pm 0.08$, $1.21\%$ biref.); live Khronon clock ($\dot{K}_0 > 0$) stabilizes Phase~C ($\mathrm{PR}_t = 0.86$--$0.93$, $0$ ghosts, equipartition $1.00$). (\scriptid{exp_lp063_results.json}) & Fig.~71$^\star$ \\
+
+064 & \scriptid{exp_lp064_s5_modular_stabilization_bulk_so10_and_fkr_neutrino_kill_test.py} & 67 &
+  31/31 assert gates: DESI~DR2 + Planck + Lensing kills minimal weight-2 $A_4$ ($\sum m_\nu = 151.4\,\mathrm{meV}$, $4.0$--$5.2\sigma$ even in $F(K)R$, K\"ahler $\varepsilon_{\mathrm{crit}} < 0.005$); 1-param.\ SUGRA $c = +0.00985$ locks $S_4 \subset S_5$ Branch~I at $\tau_* = -0.5 + 1.5330\,i$ ($17 < 22$ params, $\chi^2_\ell = 0.902$, $\chi^2_{\mathrm{CKM}} = 3.1\times 10^{-16}$, $\sum m_\nu = 70.2\,\mathrm{meV}$, $\delta_{\mathrm{CP}}^\ell = 180^\circ$, JILA $0.000\times$, K\"ahler $\varepsilon_{\mathrm{crit}} = 0.035$--$0.039$ on 10,500 draws); complete bulk $SO(10)$ ($\tau_p \ge 1.46\times 10^{36}\,\mathrm{yr}$ for $\varepsilon_{\mathrm{BC}} \le +0.5$); custodial-locked percolation ($N = 15$, $-6.82$ $e$-folds vs.\ QCD, LISA SNR $3.30\times 10^5$). (\scriptid{exp_lp064_results.json}) & Fig.~72$^\star$ \\
+
+065 & \scriptid{exp_lp065_covariant_bochner_smearing_dipole_bipartite_and_5d_chiral_dwf.py} & 68 &
+  95/95 integrity checks: exact $SO(4)^N$ APE smearing ($1.55\times 10^{-14}$) closes covariant Bochner at $15\mathrm{k}$ ($m_{\mathrm{cov}} = 0.078, \alpha = 2.24, 0.72\%$ biref.) with partial $30\mathrm{k}$ closure ($m = 0.096$--$0.129$) while EDT stays gapped; manifold $k$-dipole MC ($\beta_{\mathrm{face}} = 2.5$, $1.17\%$ DB, 28/28 $S^2$ links, $w_2 = 0$) cures $\langle c_F \rangle$ dilution $3{,}284\times$ to $+0.0598$; honest $S^3\times S^1$ uniform-cylinder droplet audit ($\mathrm{PR}_{\mathrm{seed}} = 0.214 \to 0.749, G_N/a^2 = 0.710$); Gate~2B 5D Shamir DWF at $M_5^{\mathrm{sub}} = 0.468$ ($m_{\mathrm{res}}$ decays $4.2$--$5.2$ orders on $S^4$ and 4D CDT, APE-rescued past $\sigma_{\mathrm{crit}} \approx 0.75$). (\scriptid{exp_lp065_results.json}) & Fig.~73$^\star$ \\
+
+066 & \scriptid{exp_lp066_inflaton_2loop_rg_nonminimal_ceiling_and_seesaw_amplitude_lock.py} & 69 &
+  17/17 assert gates: live 12-var.\ 2-loop RGE retires perturbative RG $\xi_K = 213$ ($\max\xi_K \le 1.18$--$1.47$); Metric unitarity kills single-field inflaton = heavy Higgs-portal WIMP ($\lambda_{HS} \ge 0.01$ overshoots $4\times$--$968{,}000\times$); radiative $\lambda_K(\lambda_P, y_N)$ closes $\lambda_P \in [1.69\times 10^{-5}, 6.18\times 10^{-3}]$ (species $\xi_K \in [10, 30]$, $10$--$30\times$ margin, $n_s = 0.965, r = 0.0035$, locking 3-RHN $M_R \lesssim (1.3\text{--}2.2)\times 10^{13}\,\mathrm{GeV}$; ACT linear-Bessel branch at $\lambda_P = 5\times 10^{-5}, \xi_K = 1.69, n_s = 0.9707, r = 0.0071$), dropping total EFT inputs strictly below SM+$\nu$+$\Lambda$CDM ($26\text{--}30 < 34$). (\scriptid{exp_lp066_results.json}) & Fig.~74$^\star$ \\
 \end{longtable}
 \endgroup
 
@@ -517,7 +550,7 @@ From the root of the \texttt{foundation/} repository (with Lean~4 toolchain \lea
 
 {\small
 \begin{verbatim}
-# 1. Compile all 556 Lean 4 modules (3,135 nodes: 3,134 proven, 0 sorry)
+# 1. Compile all 559 Lean 4 modules (3,147 nodes: 3,146 proven, 0 sorry)
 lake build Foundation
 
 # 2. Regenerate registry.yaml + BRIDGE_AUDIT.md and run strict gates
@@ -528,7 +561,7 @@ lake exe gen_views
 python3 scripts/lean_mutation_test.py
 
 # 4. Reproduce the full numerical & real-data audit suite
-#    (73 scripts EXP-LP-004--063; 50 flagship scripts EXP-LP-020--063)
+#    (76 scripts EXP-LP-004--066; 53 flagship scripts EXP-LP-020--066)
 for f in experiments/lattice_physics/exp_lp*.py; do python3 "$f"; done
 \end{verbatim}
 }

@@ -329,6 +329,63 @@ Promoting the coherence clock to a live fluctuating scalar field $K(v) = \dot{K}
   \label{fig:emergent_delta_cdt}
 \end{figure}
 
+\subsection{Gauge-Covariant Bochner Smearing, Manifold \texorpdfstring{$k$}{k}-Dipole Anti-Dilution, \texorpdfstring{$S^3\times S^1$}{S3 x S1} Droplet Audit, and Live 5D Shamir Chiral Fermions (Module~68, \texttt{EXP-LP-065})}
+\label{sec:bochner_kdipole_dwf_mod68}
+
+Module~68 (\leanid{CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.lean}) and \texttt{EXP-LP-065} (Fig.~\ref{fig:bochner_kdipole_dwf}) directly attack the four remaining quantum-gravity and chiral-fermion closures flagged in Sections~\ref{sec:qg_boss_fight_mod65}--\ref{sec:emergent_delta_mod66}: (i) the UV covariant Bochner mass gap on live zero-knob 4D CDT, (ii) $q \ge 8$ face dilution of $\langle c_F \rangle$ in live 5-colored bipartite 4D Monte Carlo, (iii) whether zero-knob $S^3 \times S^1$ CDT forms a pinched $\cos^3$ droplet or an extended cylinder, and (iv) Gate~2B live 5D Shamir domain-wall chiral fermions on curved $S^4$ and live 4D CDT Phase~C.
+
+\paragraph{Gauge-covariant $O(d)^n$ Bochner holonomy floor and APE smearing closure.}
+Theorem \leanid{covariant_bochner_holonomy_floor_and_ape_smearing} (Module~68, linked to the Rung-0 spine via the typed \leanid{eft_interface_bridged} theorem \leanid{bochner_dipole_and_5d_domain_wall_substrate_bridge}, 3/3 conjuncts) proves the exact doubled holonomy mass floor $\langle \psi, \Delta_{\mathrm{cov}}\psi \rangle \ge (w_{\min}/L)\,\|(I - H_C)\psi_0\|^2$ around any non-trivial $L$-cycle ($L \ge 3$, with an exact 2D unit-phasor identity reducing the Bochner form directly to \texttt{Spine.energy}) and proves exact $O(d)^N$ gauge covariance of 3-step APE staple smearing~\cite{Albanese1987APE} and its polar projection $U_{ij}^{(t+1)} = \operatorname{Polar}\bigl[(1-\alpha)U_{ij}^{(t)} + \alpha \Sigma_{ij}^{(t)}\bigr]$. Running gauge-covariant APE flow ($t_{\mathrm{flow}} = 0 \to 32$, $\alpha_{\mathrm{APE}} = 0.4$) on live zero-knob 4D CDT ensembles ($\kappa_{0,\mathrm{eff}} = +3.127, \Delta_{\mathrm{eff}} = +0.648$) confirms exact $SO(4)^N$ gauge covariance (link Frobenius error $1.55 \times 10^{-14}$, correlator gauge invariance $1.39 \times 10^{-17}$) and yields a sharp volume-dependent contrast against crumpled EDT:
+\begin{itemize}
+  \item \textbf{Clean $15\mathrm{k}$ covariant closure ($\bar{N}_4 = 14{,}522$, $5$ configs, $r \in [2, 11]$):} APE smearing suppresses UV plaquette holonomy ($\bar{\theta}_{\mathrm{plaq}}: 1.427 \to 0.323$) and closes the covariant Bochner gap cleanly from $\alpha_{\mathrm{cov}} = 2.736 \pm 0.058$, $m_{\mathrm{cov}} = 0.220 \pm 0.017$ ($t = 0$) down to
+  \begin{equation}
+    \alpha_{\mathrm{cov}}(t = 32) = 2.235 \pm 0.035, \qquad
+    m_{\mathrm{cov}}(t = 32) = 0.0776 \pm 0.0090, \qquad
+    \text{biref.} = 0.72\%,
+    \label{eq:ape_15k_closure}
+  \end{equation}
+  with $0$ sign flips (matching the BFS Landau-gauge reference $\alpha = 2.123 \pm 0.111$, $m = 0.031 \pm 0.024$).
+  \item \textbf{Honest $30\mathrm{k}$ partial closure ($\bar{N}_4 = 29{,}791$, $5$ configs, $r \in [2, 12]$):} At twice the volume, APE flow halves the covariant gap from $\alpha_{\mathrm{cov}} = 2.984 \pm 0.047$, $m_{\mathrm{cov}} = 0.255 \pm 0.014$ ($t = 0$) to $\alpha_{\mathrm{cov}} = 2.355 \pm 0.024$, $m_{\mathrm{cov}} = 0.0956 \pm 0.0059$ at $t = 8$ (drifting to $\alpha_{\mathrm{cov}} = 2.465 \pm 0.034$, $m_{\mathrm{cov}} = 0.1290 \pm 0.0088$ at $t = 32$, vs.\ BFS-LG $\alpha = 2.051 \pm 0.093$), leaving an honest irreducible $30\mathrm{k}$ residual gap $m_{\mathrm{cov}} \approx 0.10\text{--}0.13$ driven by residual large-loop holonomy ($\langle\theta_{\mathrm{IR}}\rangle = 0.798$).
+  \item \textbf{Crumpled local-EDT negative control ($\bar{N}_4 = 16{,}084$, $5$ configs):} Across identical APE smearing $t_{\mathrm{flow}} = 0 \to 32$, timeless crumpled EDT remains completely gapped and worsens ($\alpha_{\mathrm{cov}}: 2.781 \to 3.160$, $m_{\mathrm{cov}}: 0.177 \to 0.262$), confirming that covariant closure is specific to extended causal Phase~C geometry.
+\end{itemize}
+
+\paragraph{Manifold-preserving $k$-dipole 5-colored bipartite 4D MC and $3{,}284\times$ anti-dilution cure.}
+Theorem \leanid{general_k_dipole_bipartite_chiral_and_maxwell_stiffness} (Module~68) formalizes topology-preserving colored $k$-dipole moves ($1 \le k \le 4$) on 5-colored bipartite 4D triangulations together with a local plaquette-length stiffness $\beta_{\mathrm{face}}$ bounding long faces ($q \ge 8$) and enforcing a rigorous anti-dilution lower bound on the global chiral-current coefficient $\langle c_F \rangle$. Live Metropolis MC in \texttt{EXP-LP-065} (finite-sample detailed-balance relative error $1.17\%$; $28/28$ configurations certified with $100\%$ $S^2$ edge links, $0$ odd loops, $0$ $w_2$ defects, $|\Tr(H^{1,3,5})| = 0$, and anticommutator residual $0.0$) contrasts unconstrained 2-switches ($\beta_{\mathrm{face}} = 0$) against manifold $k$-dipole MC at $\beta_{\mathrm{face}} = 2.5$:
+\begin{equation}
+  \begin{aligned}
+    \beta_{\mathrm{face}} = 0\text{ (2-switch, }N_4 = 1{,}637\text{)}: &\quad p(q \le 6) = 0.354,\;\; q_{\max} = 1{,}137,\;\; \langle c_F \rangle = +0.00002 \pm 0.00001, \\
+    \beta_{\mathrm{face}} = 2.5\text{ ($k$-dipole, }N_4 = 1{,}535\text{)}: &\quad p(q \le 6) = 0.990,\;\; q_{\max} = 8,\;\; \langle c_F \rangle = +0.05980 \pm 0.00023,
+  \end{aligned}
+  \label{eq:kdipole_antidilution}
+\end{equation}
+holding $\langle c_F \rangle$ volume-independent across $N_4 = 205 \to 477 \to 991 \to 1{,}535$ ($+0.05899 \to +0.05980$)---a \textbf{$3{,}284\times$ anti-dilution gain} strictly above Module~68's analytical floor $0.04421$.
+
+\paragraph{Honest $S^3 \times S^1$ de~Sitter droplet audit.}
+To test whether zero-knob strictly-simplicial $S^3 \times S^1$ CDT ($\kappa_{0,\mathrm{eff}} = +3.127, \Delta_{\mathrm{eff}} = +0.648$, $T = 40$) spontaneously localizes into a stalk-pinched $\cos^3$ de~Sitter droplet, \texttt{EXP-LP-065} compares uniform initializations ($16\mathrm{k}$: $\mathrm{PR}_t = 0.827 \pm 0.003$; $32\mathrm{k}$: $\mathrm{PR}_t = 0.921 \pm 0.005$) against a strongly pinched droplet-seeded control started at $\mathrm{PR}_{\mathrm{seed}} = 0.214$. The droplet seed \emph{relaxes back} to $\mathrm{PR}_t = 0.749 \pm 0.008$ ($\cos^3$ fit $R^2 = 0.444$, peak/trough $1.67$), demonstrating honestly that zero-knob $S^3 \times S^1$ CDT settles into an \textbf{extended uniform $S^3 \times S^1$ cylinder} rather than a localized $\cos^3$ droplet, while preserving exact Einstein--Hilbert $C^{-1}$ minisuperspace dynamics ($0$ ghost modes, $|C^{-1}_{2/1}| = 0.065$, $\Gamma_{3\mathrm{SL}} = 53.5$, $G_N/a^2 = 0.710 \pm 0.088$).
+
+\paragraph{Gate~2B closure: live 5D Shamir domain-wall chiral fermions and APE mobility-edge rescue.}
+Lifting 4D chiral fermions onto dynamical triangulations is formalized in Module~68 (\leanid{five_d_shamir_domain_wall_chiral_zero_mode_and_mobility_edge} and \leanid{bochner_dipole_and_5d_domain_wall_substrate_bridge}) using Shamir's 5D domain-wall operator~\cite{Kaplan1992,Shamir1993} with bulk domain-wall height tied via a typed bridge modeling ansatz (explicitly distinguished from a microscopic continuum derivation) to the zero-knob Rung-0 fixed-point ratio $r_{\mathrm{sub}} = K_{4\mathrm{D}}/K_{5\mathrm{D}} = 0.5322$:
+\begin{equation}
+  M_5^{\mathrm{sub}} \;\equiv\; 1 - \frac{K_{4\mathrm{D}}}{K_{5\mathrm{D}}} = 0.4678 \in (0, 1),
+  \qquad
+  \kappa_{\mathrm{sub}} = -\ln r_{\mathrm{sub}} = 0.6307.
+  \label{eq:m5_sub_dwf}
+\end{equation}
+Exact sparse 5D diagonalizations across $L_5 = 4 \to 16$ (\texttt{EXP-LP-065}, exact $\gamma_5 R_5$-Hermiticity $< 10^{-13}$) confirm \textbf{4.2--5.2 orders of exponential $m_{\mathrm{res}}(L_5)$ decay} and high chiral purity on both curved simplicial $S^4$ and live closed 4D CDT Phase~C:
+\begin{itemize}
+  \item \textbf{Flat torus $3^4$ calibration ($N_{4\mathrm{D}} = 81$):} $m_{\mathrm{res}}(L_5 = 4 \to 16) = 8.21 \times 10^{-2} \to 4.14 \times 10^{-5}$, fitted decay $\kappa = 0.632$ (matching $\kappa_{\mathrm{sub}} = 0.631$), $\langle\gamma_5\rangle = +1.000 / -1.000$.
+  \item \textbf{Curved simplicial $S^4$ ($Q_5$, $N_{4\mathrm{D}} = 32$, $w_2 = 0$):} $m_{\mathrm{res}} = 1.83 \times 10^{-1} \to 1.16 \times 10^{-6}$ ($5.2$ orders, $\kappa = 0.996$), wall chirality $\langle\gamma_5\rangle = +0.989 / -0.987$.
+  \item \textbf{Live closed curved 4D CDT Phase~C ($N_{4\mathrm{D}} = 138$, $w_2 = 0$):} $m_{\mathrm{res}} = 2.68 \times 10^{-1} \to 1.58 \times 10^{-5}$ ($4.2$ orders, $\kappa = 0.809$), wall chirality $\langle\gamma_5\rangle = +0.851 / -0.855$.
+  \item \textbf{Curvature mobility edge and Pillar~1 APE rescue:} Injecting UV holonomy disorder $\sigma_{\mathrm{UV}}$ reveals a crisp curvature mobility edge at $\sigma_{\mathrm{crit}} \approx 0.75$ on both $Q_5$ and live CDT above which chiral localization degrades. Applying Pillar~1 APE smearing ($t_{\mathrm{flow}} = 0 \to 32$ at $\sigma_{\mathrm{UV}} = 1.50$) rescues both curved geometries: on $Q_5$, $m_{\mathrm{res}}(L_5 = 16)$ plunges \textbf{$12{,}525\times$} from $7.27 \times 10^{-3} \to 5.81 \times 10^{-7}$ ($P_0: 0.15 \to 0.34$); on live 4D CDT, $m_{\mathrm{res}}(L_5 = 16)$ drops $3.7\times$ ($1.27 \times 10^{-2} \to 3.41 \times 10^{-3}$, and $5.0\times$ at $L_5 = 12$ from $4.42 \times 10^{-2} \to 8.83 \times 10^{-3}$; $P_0: 0.14 \to 0.27$), honestly capped at $\sim 3.4 \times 10^{-3}$ by residual $U(1)$ monopoles on the coarse $S^3 \times S^1$ slice.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig73_covariant_bochner_smearing_dipole_bipartite_and_5d_chiral_dwf.png}
+  \caption{Gap~2 quantum-gravity and Gate~2B chiral-fermion closure (\texttt{EXP-LP-065}, Module~68). Top: gauge-covariant APE smearing closing the covariant Bochner gap cleanly at $15\mathrm{k}$ ($m_{\mathrm{cov}} = 0.078, \alpha = 2.24$) with partial $30\mathrm{k}$ closure ($m = 0.096$--$0.129$) while crumpled local EDT stays gapped; manifold $k$-dipole MC ($\beta_{\mathrm{face}} = 2.5$) curing $\langle c_F \rangle$ dilution $3{,}284\times$ to $+0.0598$. Bottom: honest $S^3 \times S^1$ uniform-cylinder droplet relaxation check ($\mathrm{PR}_{\mathrm{seed}} = 0.214 \to 0.749$, $0$ ghosts, $G_N/a^2 = 0.710$) and live 5D Shamir domain-wall chiral zero modes at zero-knob $M_5^{\mathrm{sub}} = 0.468$ ($4.2$--$5.2$ orders of $m_{\mathrm{res}}$ decay on curved $S^4$ and live 4D CDT, APE-rescued past the $\sigma_{\mathrm{crit}} \approx 0.75$ curvature mobility edge).}
+  \label{fig:bochner_kdipole_dwf}
+\end{figure}
+
 \subsection{Black-Hole Horizon Entropy, Unitary Finite-Hilbert-Space Consistency Checks, and O1--O4 LIGO Ringdown/Echo Audits}
 \label{sec:bh_page_ligo}
 
