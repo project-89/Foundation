@@ -7840,10 +7840,25 @@ def _validate_program_impl(
                 errors.append(f"{label}: mine-import source metadata is incomplete")
             else:
                 git_rel = source.get("git_root_relative_path", "")
-                foundation_prefix = str(primary_worktree_root().relative_to(
-                    Path(run_git("rev-parse", "--show-toplevel", cwd=parent_mine_root())).resolve()
-                )).rstrip("/") + "/"
-                if git_rel.startswith(foundation_prefix):
+                forbidden_prefixes = {
+                    "foundation/",
+                    "06_intelligence/coherence_lattice/foundation/",
+                }
+                parent_git_root = run_git(
+                    "rev-parse", "--show-toplevel", cwd=parent_mine_root(), check=False
+                )
+                if parent_git_root:
+                    try:
+                        rel_prefix = str(
+                            primary_worktree_root().resolve().relative_to(
+                                Path(parent_git_root).resolve()
+                            )
+                        ).rstrip("/") + "/"
+                        if rel_prefix != "./":
+                            forbidden_prefixes.add(rel_prefix)
+                    except ValueError:
+                        pass
+                if any(git_rel.startswith(prefix) for prefix in forbidden_prefixes):
                     errors.append(f"{label}: mine-import illegally self-imports Foundation")
                 if (source.get("dirty_at_import") or not source.get("tracked")):
                     snapshot_path = source.get("snapshot_path")
