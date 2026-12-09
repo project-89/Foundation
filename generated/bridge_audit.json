@@ -1,19 +1,19 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2054,
-  "spine_law_strict": 429,
+  "standalone_mathematics": 2062,
+  "spine_law_strict": 431,
   "spine_conjunction_bundle": 137,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 15,
+  "eft_interface_bridged": 18,
   "controller": 130},
  "summary_by_rung":
- [{"total": 2876,
+ [{"total": 2882,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
-    "standalone_mathematics": 1815,
-    "spine_law_strict": 425,
+    "standalone_mathematics": 1819,
+    "spine_law_strict": 427,
     "spine_conjunction_bundle": 115,
     "scaffold": 39,
     "primitive_mention_only": 49,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 285,
+  {"total": 292,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 237,
+    "standalone_mathematics": 241,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 15,
+    "eft_interface_bridged": 18,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1251,7 +1251,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 285,
+ {"total": 292,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -1733,6 +1733,54 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.general_k_dipole_bipartite_chiral_and_maxwell_stiffness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 8,
+    "title":
+    "PART 1 (MOD 73) — CURVED-MANIFOLD 5D SHAMIR DWF RESIDUAL MASS DECAY (`C μ^{2 L_s}`), EXACT LOGARITHMIC `L_s` THRESHOLD, APE-SMEARING SPECTRAL-GAP STABILIZATION & `ℤ_2` CHIRALITY-PROJECTOR COUNTING (`2^5 = 32 = 16 + 16` AT EXTERNAL `n = 16`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Curved5DDWFDiscretePQQualityAndDerivedSubstrateBridge.curved_5d_dwf_residual_mass_ape_gap_and_so11_chirality_theorem"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 35,
+    "title":
+    "PART 4 (MOD 73) — ZERO-PIGGYBACKING `SubstrateSpec` MASTER BRIDGE (`α_F ∈ (1/12, 1/5)`, `Δ_dil > 5`, `ξ_K(700) ∈ (10, 30)`, `>15×` METRIC UNITARITY, `μ_sub ∈ (100/219, 100/172)` DWF DECAY & `w_sub < 1/5` WARPED PQ SUPPRESSION, `.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 35,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Curved5DDWFDiscretePQQualityAndDerivedSubstrateBridge.curved_dwf_pq_quality_and_tier1_shrunk_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 15,
+    "title":
+    "PART 2 (MOD 73) — DISCRETE MODULAR `ℤ_N` SELECTION (`N ∣ k ⇒ N ≤ 2m + k`), EXACT PHYSICAL-SCALE PQ QUALITY THRESHOLDS (`f_a = 10¹¹ ⇒ d ≥ 12`, `f_a = 10¹² ⇒ d ≥ 14`, `d = 15 < 10⁻¹⁶`) & 5D WARPED-THROAT PROTECTION (`w ≤ 10⁻³`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Curved5DDWFDiscretePQQualityAndDerivedSubstrateBridge.discrete_modular_zn_and_warped_throat_pq_quality_theorem"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 4,
+    "title":
+    "PART 3 (MOD 73) — TIER-1 BRIDGE SHRINKER (`Tier1ShrunkBridge S`, `17 → 13` NET DATA FIELDS): REPLACES 5 HIGGS-PORTAL DM FIELDS WITH MODULAR PQ AXION, IDENTIFIES `α_F, ξ_K, λ_K, Δ_dil` VIA `S`-ANSÄTZE & `weyl_per_gen = 16`",
+    "spine_conjuncts": 3,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "mathematics",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Curved5DDWFDiscretePQQualityAndDerivedSubstrateBridge.tier1_shrunk_bridge_structural_theorem"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 3,
     "title":
@@ -2369,6 +2417,42 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.rg_nonminimal_exponential_ceiling_and_conformal_invariance"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 18,
+    "title":
+    "PART 3 (MOD 74) — 5D BULK DIMENSIONAL-REDUCTION LIFTING (`1/g_{4D}² = N_5 / g_{5D}²`) ON `SubstrateSpec`: SINGLE-LAYER BREAKDOWN (`< 8`), EXACT `N_5* = 4` THRESHOLD & `SO(11)` GUT WINDOW (`N_5 = 5, 7`) (`.rooted`, `eft_interface_bridged`, ZERO PIGGYBACKING)",
+    "spine_conjuncts": 18,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LatticeTadpole5DBulkAndRGRunningLaw.lattice_5d_bulk_lifting_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 1 (MOD 74) — LEPAGE–MACKENZIE PLAQUETTE TADPOLE DRESSING (`α_V = α_0 / u_0⁴`), APE-SMEARING MONOTONICITY & 1-LOOP DASHEN–GROSS `MS̄` BREAKDOWN THRESHOLD",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LatticeTadpole5DBulkAndRGRunningLaw.lattice_tadpole_dressing_and_msbar_shift_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 2 (MOD 74) — 1-LOOP QED/GUT RG VACUUM-POLARIZATION SCREENING, EXACT SCALE TRANSITIVITY & QUANTITATIVE FLAT-CUTOFF OBSTRUCTION (`8 < Δ < 11`, `> 880 σ` AT `M_Z`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LatticeTadpole5DBulkAndRGRunningLaw.qed_rg_screening_transitivity_and_flat_cutoff_obstruction"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 9,
     "title":
@@ -4568,12 +4652,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 237,
+   "standalone_mathematics": 241,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 15,
+   "eft_interface_bridged": 18,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -4911,7 +4995,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3163,
+ "node_count": 3176,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 23,
    "title":
@@ -4931,6 +5015,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.bochner_dipole_and_5d_domain_wall_substrate_bridge"},
+  {"total_conjuncts": 35,
+   "title":
+   "PART 4 (MOD 73) — ZERO-PIGGYBACKING `SubstrateSpec` MASTER BRIDGE (`α_F ∈ (1/12, 1/5)`, `Δ_dil > 5`, `ξ_K(700) ∈ (10, 30)`, `>15×` METRIC UNITARITY, `μ_sub ∈ (100/219, 100/172)` DWF DECAY & `w_sub < 1/5` WARPED PQ SUPPRESSION, `.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 35,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.Curved5DDWFDiscretePQQualityAndDerivedSubstrateBridge.curved_dwf_pq_quality_and_tier1_shrunk_substrate_bridge"},
+  {"total_conjuncts": 4,
+   "title":
+   "PART 3 (MOD 73) — TIER-1 BRIDGE SHRINKER (`Tier1ShrunkBridge S`, `17 → 13` NET DATA FIELDS): REPLACES 5 HIGGS-PORTAL DM FIELDS WITH MODULAR PQ AXION, IDENTIFIES `α_F, ξ_K, λ_K, Δ_dil` VIA `S`-ANSÄTZE & `weyl_per_gen = 16`",
+   "spine_conjuncts": 3,
+   "rung": 2,
+   "root": "mathematics",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.Curved5DDWFDiscretePQQualityAndDerivedSubstrateBridge.tier1_shrunk_bridge_structural_theorem"},
   {"total_conjuncts": 7,
    "title":
    "PART 4 (MOD 64) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` BRIDGE FOR `S_5 ⊃ S_4 ⊃ A_4`, EWPT THROAT, HOLOGRAPHIC `B_holo` & SUPER-SPINODAL `Coherence Capital` PERCOLATION (`.rooted`, `eft_interface_bridged`, 7/7 = 100% CONJUNCT COVERAGE)",
@@ -4967,6 +5069,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.inflaton_rg_unitarity_and_seesaw_substrate_bridge"},
+  {"total_conjuncts": 18,
+   "title":
+   "PART 3 (MOD 74) — 5D BULK DIMENSIONAL-REDUCTION LIFTING (`1/g_{4D}² = N_5 / g_{5D}²`) ON `SubstrateSpec`: SINGLE-LAYER BREAKDOWN (`< 8`), EXACT `N_5* = 4` THRESHOLD & `SO(11)` GUT WINDOW (`N_5 = 5, 7`) (`.rooted`, `eft_interface_bridged`, ZERO PIGGYBACKING)",
+   "spine_conjuncts": 18,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LatticeTadpole5DBulkAndRGRunningLaw.lattice_5d_bulk_lifting_substrate_bridge"},
   {"total_conjuncts": 4,
    "title":
    "PART 4 (MOD 67) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` MASTER BRIDGE FOR `|S_5| = 120`, BULK `SO(10)` THROAT `B_holo`, GHOST-FREE `F(K)R` & SUPER-SPINODAL `Coherence Capital` PERCOLATION (`.rooted`, `eft_interface_bridged`, 4/4 = 100% COVERAGE)",
