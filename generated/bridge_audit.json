@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2062,
+  "standalone_mathematics": 2065,
   "spine_law_strict": 431,
   "spine_conjunction_bundle": 137,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 18,
+  "eft_interface_bridged": 19,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2882,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 292,
+  {"total": 296,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 241,
+    "standalone_mathematics": 244,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 18,
+    "eft_interface_bridged": 19,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1251,7 +1251,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 292,
+ {"total": 296,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -2681,6 +2681,54 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.NoBoundaryGenesisStarobinskyInflationAndReheating.starobinsky_plateau_slow_roll_efolds_and_planck_bounds"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 27,
+    "title":
+    "PART 4 (MOD 75) — STRICT ZERO-PIGGYBACKING SUBSTRATE-COUPLED `ContinuumUnpinningSpec` MASTER BRIDGE (`q_bulk = S.r_4D = 5`, `R²` ACTION BARRIER, `C_dS` INTERIOR, `μ_gap(S) ∈ (1/2, 1)` MOD-73 `L = 2 L_half` UNPINNING & JOINT BLOCKED TWO-CHANNEL PROTECTION, `.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 27,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.R2CurvatureStiffnessTriplePointAndCoarseBlockedChiralProtection.continuum_unpinning_and_coarse_blocking_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 19,
+    "title":
+    "PART 2 (MOD 75) — FIXED-PHYSICAL-VOLUME CONTINUUM SCALING (`N_4' = λ⁴ N_4`), SUB-HORIZON INERTIAL WINDOW EXPANSION (`W: 2 → 14` AT `λ = 3`) & TREE-LEVEL STAROBINSKY SCALARON MASS REGIME (`m_S² / M_Pl² < 1 ↔ c_S < α_{R²}`, 3-COUPLING CDT CONTEXT)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.R2CurvatureStiffnessTriplePointAndCoarseBlockedChiralProtection.extended_three_coupling_continuum_window_and_scalaron_theorem"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 3 (MOD 75) — PARAMETRIC 5D DWF MOBILITY-EDGE DOMINANCE (`L_s^* = 2 C_bulk / (μ² C_mob ρ_pin)`), BOLTZMANN `R²` UNPINNING & COARSE-BLOCKED FINITE-SAMPLE CHEBYSHEV TAIL SUPPRESSION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.R2CurvatureStiffnessTriplePointAndCoarseBlockedChiralProtection.mobility_edge_unpinning_and_coarse_blocking_chebyshev_theorem"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 9,
+    "title":
+    "PART 1 (MOD 75) — EXACT EQUILATERAL 4D REGGE `R²` STIFFNESS (`θ_4 ∈ (1.318, 1.319)`, `q_0 ∈ (4.76, 4.77)`), LINEAR-REGGE DIPOLE BLINDNESS VS. `R²` SENSITIVITY & HIGH-`q` SPIKE PENALTY (`> 300×` AT `q = 12`, `> 1000×` AT `q = 20`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.R2CurvatureStiffnessTriplePointAndCoarseBlockedChiralProtection.regge_r2_stiffness_dipole_sensitivity_and_spike_penalty_theorem"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 16,
     "title":
@@ -4652,12 +4700,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 241,
+   "standalone_mathematics": 244,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 18,
+   "eft_interface_bridged": 19,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -4995,7 +5043,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3176,
+ "node_count": 3180,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 23,
    "title":
@@ -5078,6 +5126,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LatticeTadpole5DBulkAndRGRunningLaw.lattice_5d_bulk_lifting_substrate_bridge"},
+  {"total_conjuncts": 27,
+   "title":
+   "PART 4 (MOD 75) — STRICT ZERO-PIGGYBACKING SUBSTRATE-COUPLED `ContinuumUnpinningSpec` MASTER BRIDGE (`q_bulk = S.r_4D = 5`, `R²` ACTION BARRIER, `C_dS` INTERIOR, `μ_gap(S) ∈ (1/2, 1)` MOD-73 `L = 2 L_half` UNPINNING & JOINT BLOCKED TWO-CHANNEL PROTECTION, `.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 27,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.R2CurvatureStiffnessTriplePointAndCoarseBlockedChiralProtection.continuum_unpinning_and_coarse_blocking_substrate_bridge"},
   {"total_conjuncts": 4,
    "title":
    "PART 4 (MOD 67) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` MASTER BRIDGE FOR `|S_5| = 120`, BULK `SO(10)` THROAT `B_holo`, GHOST-FREE `F(K)R` & SUPER-SPINODAL `Coherence Capital` PERCOLATION (`.rooted`, `eft_interface_bridged`, 4/4 = 100% COVERAGE)",
