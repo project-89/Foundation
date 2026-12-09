@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2048,
+  "standalone_mathematics": 2051,
   "spine_law_strict": 429,
   "spine_conjunction_bundle": 133,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 13,
+  "eft_interface_bridged": 14,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2872,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 277,
+  {"total": 281,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 231,
+    "standalone_mathematics": 234,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 13,
+    "eft_interface_bridged": 14,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1215,7 +1215,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 277,
+ {"total": 281,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -3026,6 +3026,54 @@
     "decl":
     "Foundation.Rung2.UnitaryPageCurveInformationRecoveryAndHorizonScrambling.unitary_page_curve_and_haar_formula"},
    {"uses_typed_bridge": false,
+    "total_conjuncts": 8,
+    "title":
+    "PART 1 (MOD 71) — EXACT 4D CDT DE SITTER `cos³` SCALING (`PR_t = (256 / (45 π²)) (T_univ / T)`), AJL ↔ GÖRLICH REPARAMETRIZATION, QUADRATIC VOLUME DRIFT & SAMPLE-COVARIANCE PSD TAUTOLOGY / RANK DEFICIENCY (`n ≤ d ⇒ det = 0`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Validated4DCDTDeSitterDropletQRCAndCovarianceRank.cdt_desitter_droplet_cos3_scaling_and_covariance_rank_theorem"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 2,
+    "title":
+    "PART 3 (MOD 71) — EXACT INVERTED-LAPLACIAN WHITE-NOISE CORRELATOR OBSTRUCTION: proves `B (σ² I) Bᵀ = σ² B²` and explicit `2 × 2` connected `L_reg(ε)⁻¹` generates strictly positive off-diagonal correlation `2 σ² (1 + ε) / (ε (2 + ε))² > 0` from exact zero-correlation white noise",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Validated4DCDTDeSitterDropletQRCAndCovarianceRank.inverted_laplacian_white_noise_correlator_obstruction"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 2 (MOD 71) — EXACT KLITGAARD–LOLL QUANTUM RICCI CURVATURE (QRC) GAUGE INVARIANCE (ZERO `L⁻¹`), `0 ≤ d̄/δ ≤ 3` BOUNDS & POSITIVE-CURVATURE CONTRACTION (`K_{m+1} < 1 < 3/2 = C_6`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Validated4DCDTDeSitterDropletQRCAndCovarianceRank.klitgaard_loll_qrc_invariance_and_positive_curvature_bounds"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 30,
+    "title":
+    "PART 4 (MOD 71) — EXACT AMOS–RICCATI SHARPENED `SubstrateSpec` PHASE-`C_dS` WINDOW (`2 < κ0_eff < 4`, `1/2 < Δ_eff < 1`), `Coherence Capital` BRACKETS & `H_osc_CDT = S_Gorlich` BRIDGE (`.rooted`, `eft_interface_bridged`, ZERO PIGGYBACKING)",
+    "spine_conjuncts": 30,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.Validated4DCDTDeSitterDropletQRCAndCovarianceRank.validated_cdt_substrate_amos_phase_cds_bridge"},
+   {"uses_typed_bridge": false,
     "total_conjuncts": 2,
     "title":
     "FAITHFUL Sp(2) AND SO(8) EMBEDDINGS OF ValleyDiracGroup: ValleyDiracGroup embeds injectively into both Sp2Subgroup (Sp(2) = USp(4) ⊂ SU(4)) and SO(8) (8D real orthogonal)",
@@ -4436,12 +4484,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 231,
+   "standalone_mathematics": 234,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 13,
+   "eft_interface_bridged": 14,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -4779,7 +4827,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3151,
+ "node_count": 3155,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 23,
    "title":
@@ -4897,4 +4945,13 @@
    "root": "rooted",
    "kind": "proven",
    "decl":
-   "Foundation.Rung2.UnifiedSpontaneousCPModularPQAxionNelsonBarrAndActiveBenchmark.active_benchmarkII_cosmology_and_unification_substrate_bridge"}]}
+   "Foundation.Rung2.UnifiedSpontaneousCPModularPQAxionNelsonBarrAndActiveBenchmark.active_benchmarkII_cosmology_and_unification_substrate_bridge"},
+  {"total_conjuncts": 30,
+   "title":
+   "PART 4 (MOD 71) — EXACT AMOS–RICCATI SHARPENED `SubstrateSpec` PHASE-`C_dS` WINDOW (`2 < κ0_eff < 4`, `1/2 < Δ_eff < 1`), `Coherence Capital` BRACKETS & `H_osc_CDT = S_Gorlich` BRIDGE (`.rooted`, `eft_interface_bridged`, ZERO PIGGYBACKING)",
+   "spine_conjuncts": 30,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.Validated4DCDTDeSitterDropletQRCAndCovarianceRank.validated_cdt_substrate_amos_phase_cds_bridge"}]}
