@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2051,
+  "standalone_mathematics": 2054,
   "spine_law_strict": 429,
   "spine_conjunction_bundle": 133,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 14,
+  "eft_interface_bridged": 15,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2872,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 281,
+  {"total": 285,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 234,
+    "standalone_mathematics": 237,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 14,
+    "eft_interface_bridged": 15,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1215,7 +1215,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 281,
+ {"total": 285,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -1817,6 +1817,54 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.DiamondEmergentMetric.diamond_bipartite_bloch_dispersion_relaxed_metric_limit_and_minkowski_instantiation"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 7,
+    "title":
+    "PART 2 (MOD 72) — EXACT CONTINUUM RG FLOW ALONG LINES OF CONSTANT PHYSICS (`N4₂/N4₁ = (g₂/g₁)²`), CONSTRUCTIVE UV LIMIT (`G_N/a² → +∞ ⟺ a/ℓ_Pl → 0⁺`), AJL CONTINUUM CONDITION (`k₁ → 0⁺`) & QUARTIC INERTIAL-WINDOW THEOREM (`465/100 · 6^(1/4) > 7`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.DirectionalQRCAnisotropyContinuumRGFlowAndInertialWindow.continuum_rg_flow_lines_of_constant_physics_theorem"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 10,
+    "title":
+    "PART 4 (MOD 72) — EXACT `SubstrateSpec` MICROSCOPIC COUPLING ANISOTROPY (`K_5D/K_4D ∈ (1.72, 2.19)`, 2-COMPONENT COUPLING VARIANCE `anisoPower ![K_5D, K_4D] = Δ_eff² ∈ (1/4, 1)`) & SUBSTRATE-ANCHORED `C_dS`–`C_b` CONTINUUM RG TRAJECTORY BRIDGE (`G_N/a² ↑`, `a/ℓ_Pl ↓ (1-s)^(γ/2)`, `.rooted`, `eft_interface_bridged`, ZERO PIGGYBACKING)",
+    "spine_conjuncts": 10,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.DirectionalQRCAnisotropyContinuumRGFlowAndInertialWindow.continuum_rg_trajectory_and_anisotropy_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 23,
+    "title":
+    "PART 1 (MOD 72) — EXACT TRACELESS QUADRUPOLE / SPIN-2 ANISOTROPY INVARIANCE, FOLIATED DIRECTIONAL QRC GAUGE INVARIANCE (ZERO `L⁻¹`) & ISOTROPIC `C_6 × C_6` (`15/8`) VS. ANISOTROPIC `C_6 × K_4` (`7/5 < 9/5`, `anisoPower = 1/25 > 0`) WITNESSES",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.DirectionalQRCAnisotropyContinuumRGFlowAndInertialWindow.directional_qrc_anisotropy_and_quadrupole_invariance_theorem"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 3 (MOD 72) — EXACT WITHIN-SLICE DETRENDED CORRELATOR BACKGROUND ANNIHILATION & SHUFFLED-NULL NONPOSITIVITY (`offDiagPairMean = -sliceVar / (m - 1) ≤ 0`, ZERO CROSS-SLICE NULL)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.DirectionalQRCAnisotropyContinuumRGFlowAndInertialWindow.within_slice_detrended_correlator_and_null_bias_theorem"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 4,
     "title":
@@ -4484,12 +4532,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 234,
+   "standalone_mathematics": 237,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 14,
+   "eft_interface_bridged": 15,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -4827,7 +4875,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3155,
+ "node_count": 3159,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 23,
    "title":
@@ -4856,6 +4904,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.Custodial5DHolographicUnificationQcdPercolationAndS5ModularFlavor.custodial_weakly_coupled_s5_modular_bridge"},
+  {"total_conjuncts": 10,
+   "title":
+   "PART 4 (MOD 72) — EXACT `SubstrateSpec` MICROSCOPIC COUPLING ANISOTROPY (`K_5D/K_4D ∈ (1.72, 2.19)`, 2-COMPONENT COUPLING VARIANCE `anisoPower ![K_5D, K_4D] = Δ_eff² ∈ (1/4, 1)`) & SUBSTRATE-ANCHORED `C_dS`–`C_b` CONTINUUM RG TRAJECTORY BRIDGE (`G_N/a² ↑`, `a/ℓ_Pl ↓ (1-s)^(γ/2)`, `.rooted`, `eft_interface_bridged`, ZERO PIGGYBACKING)",
+   "spine_conjuncts": 10,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.DirectionalQRCAnisotropyContinuumRGFlowAndInertialWindow.continuum_rg_trajectory_and_anisotropy_substrate_bridge"},
   {"total_conjuncts": 7,
    "title":
    "PART 4 (MOD 65) — STRICT `UnifiedPhysicsInterface.SubstrateSpec` BRIDGE FOR COLORED 4-DIPOLE (MELONIC `d`-DIPOLE) INVARIANCE, `Coherence Capital` MINISUPERSPACE STIFFNESS & LOCAL CLR MEASURE (`.rooted`, 100% CONJUNCT COVERAGE): wires `S.r_4D = 5`, `capital (R0 S.K_4D) S.K_4D`, and `vonMisesPotential` into Gate 1B + Gate 2B",
