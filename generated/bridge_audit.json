@@ -2,19 +2,19 @@
  {"unrooted": 310,
   "standalone_mathematics": 2054,
   "spine_law_strict": 429,
-  "spine_conjunction_bundle": 133,
+  "spine_conjunction_bundle": 137,
   "scaffold": 39,
   "primitive_mention_only": 49,
   "eft_interface_bridged": 15,
   "controller": 130},
  "summary_by_rung":
- [{"total": 2872,
+ [{"total": 2876,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
     "standalone_mathematics": 1815,
     "spine_law_strict": 425,
-    "spine_conjunction_bundle": 111,
+    "spine_conjunction_bundle": 115,
     "scaffold": 39,
     "primitive_mention_only": 49,
     "eft_interface_bridged": 0,
@@ -50,6 +50,42 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.AnalyticalBasinMLP.module14_nonvacuity_witness"},
+  {"total_conjuncts": 5,
+   "title":
+   "AMARI INVERSE-ENTROPY PRODUCT-OF-EXPERTS CONSENSUS & MONOTONE ENTROPY-COUPLED TEMPERATURE LAW (COUPLED VIA SCALAR DRIVE INJECTION INTO loheRHS / twoOscAmpQuat / twoOscMotherEnergy) - proves: (a) Amari e-flat PoE simplex positivity & unit sum, multiplicative-scale invariance, exact KL-centroid identity D_KL(q || p_PoE) = sum w_k D_KL(q || p_k) + log Z_PoE, partition contraction 0 < Z_PoE <= 1, and strict inequality Z_PoE < 1 under positively-weighted disagreement; (b) concrete V = 3, K = 2 witness (sharp [1/2, 1/4, 1/4] vs. non-uniform diffuse [1/4, 3/8, 3/8]) proving inverse-entropy weights strictly lower BOTH target-0 NLL and full-distribution expected KL divergence under sharp truth q = p_0 (while reversing on diffuse-favored outcomes 1, 2), driving loheRHS re -> 1; and (c) monotone entropy-coupled inverse temperature tau(H) from StrictMonoOn g and H_1 < H_2 preserving strict ordering, with a concrete witness straddling 0 < tau_diff < 1 < tau_cryst <= 4 that genuinely sharpens crystalline modes (> 1) and softens diffuse tails (< 1)",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.ArbitraryDepthLoheScopeStackAndMindLoopLaws.amari_fisher_precision_consensus_and_monotone_entropy_temperature_law"},
+  {"total_conjuncts": 11,
+   "title":
+   "ARBITRARY-DEPTH GAUGE-TWISTED LOHE NON-COLLAPSE & C4 LIQUID-CRYSTAL POISE PRESERVATION (BRIDGED TO MotherPrimitive.tangentProj AND S^3 loheRHS, PLUS twoOscAmpQuat / twoOscMotherEnergy COUPLING) - proves: (a) unit-sphere invariance ||z_i(tau)|| = 1 for all tau : Nat under sphereExpMapW30 built on MotherPrimitive.tangentProj, plus explicit S^3 bridge Phi(-loheRHS q g) = tangentProj (Phi q) (Phi g) on EuclideanSpace R (Fin 4); (b) exact global O(D) covariance for all Q^T Q = 1 (incl. det(reflect2W30) = -1 applied to the witness) across trajectory, affinities, softmax weights, PAS_K, and angular velocities; (c) N = 2 regime separation on the same loheTrajW30: un-anchored untwisted averaging (R = I, gamma = 0, 0 <= <z_0, z_1>) collapses geometrically to 0 and melts PAS_K -> 1/sqrt(2) for both oscillators, anchored orthonormal dynamics (gamma > 0, R = I) evolves non-stationarily yet preserves separation >= 2 sin(pi/4 - phi_cap) > 0 and uniform interior poise 1/sqrt(2) < anchoredPoiseFloorW30 <= PAS_K < 1 for BOTH oscillators and all tau, and transport-aligned twisted fixed points (R_01 z_1 = z_0, R_10 z_0 = z_1) remain stationary (loheTrajW30 ... tau = z_0) even at gamma = 0; and (d) general C4 poise bounds plus concrete D = 2 witnesses and upstream loheRHS coupling",
+   "spine_conjuncts": 2,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.ArbitraryDepthLoheScopeStackAndMindLoopLaws.arbitrary_depth_gauge_twisted_lohe_non_collapse_and_poise_preservation"},
+  {"total_conjuncts": 7,
+   "title":
+   "CLOSED MIND-LOOP REFLEXIVE QUESTIONING & ZERO-FORGETTING EPISTEMIC DESCENT (COUPLED VIA SCALAR DRIVE INJECTION INTO loheRHS / twoOscAmpQuat / twoOscMotherEnergy) - proves: (a) exact c > 0 scale-invariant and O(D)-invariant (incl. det(reflect2W30) = -1 applied to structured witness) speech-act trichotomy (Assert / Question / Abstain) driven by sepRatio, SO(d)_self strain, and Burg surprise I(z; P) = log(1 + z^T P z) with structured witnesses realizing all three acts; (b) exact Sherman-Morrison two-sided matrix-inverse identity smUpdate(P, z) = (Sigma + z z^T)^(-1), symmetry/PSD/PD preservation via PSD Cauchy-Schwarz, O(D) equivariance, global quadratic-form non-expansion v^T P v / (1 + s) <= v^T P_new v <= v^T P v with exact equality iff v^T P z = 0, and strict surprise contraction I(z; P_new) = log(1 + s/(1 + s)) < I(z; P); and (c) arbitrary n-fold iterated mind-loop recurrence contrasting ReafferentCut all-n invariance (I = log(1 + s) > 0) against uncut self-echo contraction s/(1 + n s) and asymptotic collapse I(z; P_n) -> 0 with all-n zero orthogonal drift, demonstrated on non-diagonal SPD P_0 = !![2, 1; 1, 2] with non-Euclidean-orthogonal u = ![-1, 2]",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.ArbitraryDepthLoheScopeStackAndMindLoopLaws.closed_mind_loop_reflexive_questioning_and_zero_forgetting_epistemic_descent"},
+  {"total_conjuncts": 9,
+   "title":
+   "COVARIANT SCOPE-STACK BINDING & INTERFERENCE-FREE n-LEVEL NESTING (NON-ABELIAN AMBIENT PUSH/PROJECT & O(D) ALGEBRA, COUPLED VIA SCALAR DRIVE INJECTION INTO loheRHS / twoOscAmpQuat / twoOscMotherEnergy) - proves: (a) exact push/pop reversibility, genuinely derived zero crosstalk from active-fiber support, single-push exact restoration for arbitrary multi-level outer operators M supported on fibers < L - 1, constructive arbitrary-depth n-fold push/pop restoration for ALL L >= 2, d >= 1, r < n <= L (restoring the exact (n - r)-deep substack with 0 error and alignment 1), and explicit non-commutativity R_push * P_rest != P_rest * R_push and [reflect4W30, shift] != 0; (b) strict quantitative separation over arbitrary positive-weighted flat superposition (conservation tradeoff inner^2 + outer^2 = 1, strict loss < 1, nonzero crosstalk > 0, plus exact loheRHS = 0 tie-freeze at equal weights) contrasted on a concrete L = 3, d = 3 (D = 9) 3-level distinct-(k, v0, v1) witness driving loheRHS re -> 1; and (c) exact global O(D) covariance applied explicitly to reflect4W30 (det = -1)",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.ArbitraryDepthLoheScopeStackAndMindLoopLaws.covariant_nonabelian_scope_stack_binding_and_interference_free_nesting"},
   {"total_conjuncts": 3,
    "title":
    "COST-BUDGET CLR: k̇ = η[R₀(k)c − 2μk] with μ = Σkc / 2Σ(k²/R₀) conserves Σ clrCost 1 (k) and lowers H = −Σ k cos Δφ jointly with the phases (deterministic; positive couplings; the budget stays a free number)",
@@ -4875,7 +4911,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3159,
+ "node_count": 3163,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 23,
    "title":
