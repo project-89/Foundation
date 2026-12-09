@@ -1,0 +1,84 @@
+# Coherence Lattice — Master Goal Checklist: From the Beginning of Time to Mind & Intelligence
+
+**Core Philosophy:** *No AI, No Neural Networks — All Physics, Mathematics, and Geometry.*  
+**Epistemic Standard:** *Always Lean to Start* (`0 sorry`, `[propext, Classical.choice, Quot.sound]`, independent adversarial R1/R2 referee `PASS (0B/0M/0m)`), followed by compiled physics/geometry verification with mandatory matched nulls and unforgiving reporting of kills/retirements.
+
+**Last Updated:** 2026-12-08 (Baseline: `foundation` `main` @ `89ce43380`, `3,155` Unified Lean 4 Nodes, `24` consecutive R2 PASS modules `48–71`, `14` `eft_interface_bridged` Rung-2 bridges).
+
+---
+
+## Rung 0 → Rung 1: Pre-Geometric Substrate, Time & Spacetime Emergence
+
+### Locked / Verified Foundations
+- [x] Zero-free-parameter Rung-0 substrate: `MotherPrimitive`, `Spine.clr` (`CLR`), `Coherence Capital`, Bessel ratio $R_0(K) = I_1(K)/I_0(K)$, and exact Amos–Riccati equilibrium brackets at $(r_{4\mathrm{D}}, r_{5\mathrm{D}}) = (5, 7)$ (`1.32 < K_4D < 1.50`, `2.59 < K_5D < 2.88`; Modules 60, 66, 71).
+- [x] Exact microscopic oscillator-to-4D-CDT Regge/Görlich action map: $S_{\mathrm{CDT}} + H_{\mathrm{osc}}(K_{4\mathrm{D}}, K_{5\mathrm{D}}) = S_{\mathrm{Gorlich}}$ yielding $(\kappa_{0,\mathrm{eff}} = +3.127, \Delta_{\mathrm{eff}} = +0.648)$ strictly inside the $2 < \kappa_0 < 4$, $\frac{1}{2} < \Delta < 1$ window (Modules 66, 71).
+- [x] Validated 4D CDT Monte Carlo engine (`4 × 10^{-16}` per-move detailed balance, `0` non-manifold $S^1/S^2/S^3$ links, `sl_t4_list` `num42s`) reproducing AJL 2008's $\cos^3$ de Sitter droplet (`R² > 0.99`, $K_4^c \approx 0.92$, hot-start = smooth-start convergence) and formalizing Klitgaard–Loll Quantum Ricci Curvature (QRC) + Sample-Covariance Rank Deficiency (`n_eff > d`) + Inverted-Laplacian White-Noise Obstruction (Module 71; `EXP-LP-069` in progress).
+
+### Outstanding Hard Problems
+- [ ] **Complete `EXP-LP-069` (In Progress):** Finalize AJL $N_4^{1/4}$ scaling collapse, converged $n_{\mathrm{eff}} > 100$ minisuperspace $C_{\mathrm{blob}}^{-1}$ ($k_1, G_N/a^2$), full $(5, 7)$ phase verdict at $(\kappa_0 = +3.127, \Delta = +0.648)$, non-$L^{-1}$ Klitgaard–Loll QRC de Sitter curvature + QRC–QRC two-point correlator vs. shuffled null, and Panel 1 M5 white-noise null test on covariant Bochner $\Delta_{\mathrm{cov}}^{-1}$.
+- [ ] **Genuine Non-$L^{-1}$ Massless Spin-2 Graviton Propagation:** Discover and verify a strictly coordinate/gauge-invariant, non-operator-inverted spin-2 two-point correlator on dynamical 4D triangulations that cleanly beats vertex-shuffled and Gaussian white-noise nulls (after `EXP-LP-067` retired BFS $L_G^{-1}$ Tier-D #18 and `EXP-LP-065` showed covariant Bochner smearing did not close the mass gap).
+- [ ] **True Continuum Limit & UV Fixed Point ($a \to 0$):** Drive 4D CDT toward the second-order $B$–$C_b$ / $C_b$–$C_{\mathrm{dS}}$ transition while tracking renormalization flow of physical $V_4$ and $G_N/a^2$ at large volume.
+- [ ] **Cosmological Constant & Bare $\kappa_{4,\mathrm{eff}} < 0$ Mechanism:** Understand whether a dynamical UV/IR relaxation mechanism explains the tuning from bare $K_{4,\mathrm{eff}} = -K_{5\mathrm{D}}/2 < 0$ to criticality and $\Lambda_{\mathrm{obs}} \sim 10^{-122} M_{\mathrm{Pl}}^4$ without ad hoc fine-tuning.
+- [ ] **Past Hypothesis & Real-Time Lorentzian Unitarity:** Derive why the cosmos starts in a low-entropy, high-coherence UV state and bridge Euclidean CDT droplets rigorously back to real-time Lorentzian unitarity and microscopic black-hole horizon entropy counting.
+
+---
+
+## Rung 1 → Rung 2: Standard Model, Flavor, Dark Matter & Cosmology
+
+### Locked / Verified Foundations
+- [x] Unified single-benchmark EFT closure (`Module 70` + `EXP-LP-068`, `21/21` PASS):
+  - **One single interior $S_4$ modulus** $\tau_* = -0.2004 + 1.3780 i$ with **zero explicit CP phases** simultaneously reproduces all 9 lepton observables ($\chi^2_\ell = 0.651$, $\sum m_\nu = 59.52\ \mathrm{meV} < 64.2\ \mathrm{meV}$ clearing DESI DR2 flat-$\Lambda$CDM, $\delta_{\mathrm{CP}}^\ell = 239.2^\circ$), all 6 quark masses + CKM ($\chi^2_{\mathrm{CKM}} = 2.46\times 10^{-22}$), and exact matter–antimatter sign lock ($\mathrm{Re}\,\tau_* < 0 \Rightarrow \varepsilon_1 = -8.27\times 10^{-6} < 0 \Rightarrow \eta_B = 6.12\times 10^{-10}$ via non-thermal inflaton decay surviving $9.6\times$ custodial dilution).
+  - **Modular PQ QCD axion** solves Strong CP ($\bar{\theta}_{\mathrm{tree}} = +1.266\ \mathrm{rad} \to 0$) and provides 100% DM at $f_a \in [6.9\times 10^{10}, 1.6\times 10^{12}]\ \mathrm{GeV}$ ($m_a \in [3.5, 83]\ \mu\mathrm{eV}$, testable at ADMX/MADMAX/ALPHA); Track 1B Nelson–Barr cleanly ruled out at 2-loop ($\Delta\bar{\theta}_{\mathrm{NB}}^{(2L)} = 1.17\times 10^{-8}$, $117\times$ nEDM).
+  - **`SO(11)` Spinor `32` & $f_H = 6.69\ \mathrm{TeV}$:** clears 1-loop + modular 2-loop Barr–Zee JILA EDM AND LEP $Z \to b\bar{b}$ (`0.080% ≪ 0.25%`) with 1 light 3rd-gen `32` perturbative to $M_{\mathrm{Pl}}$ (1st/2nd gen UV-localized) + LISA SNR `2.69e6`; `165` killed by Landau pole (`1.48e6 GeV`).
+  - **Inflation & Unitarity:** species-induced $\xi_K^{\mathrm{UV}} \in [10, 30]$ (`>15×` Metric reheating margin, $n_s = 0.9649, r = 0.00352$) + closed radiative corridor (`Module 69`, `EXP-LP-066`); retired perturbative 1-/2-loop RG generation of $\xi_K = 213$ and retired heavy thermal Higgs-portal WIMP `3.45–19.96 TeV` via official HEPData LZ 2024 `4.2 t·yr` (`EXP-LP-067`, Tier-D #19).
+
+### Outstanding Hard Problems
+- [ ] **Fold `Module 70 / EXP-LP-068` + `Module 71 / EXP-LP-069` into Paper 07 R8 & `site/` Sync:** Update manuscript, ledger, figures (`fig76`, `fig77`), and public site so all R7→R8 upgrades are unified and audited.
+- [ ] **Dynamical Substrate-to-EFT Emergence (Closing the `eft_interface_bridged` Gap):** Replace typed EFT inputs (`38–43` parameters wired to `SubstrateSpec`) by deriving the gauge group, modulus $\tau_*$, and Yukawa textures directly from coupled 4D/5D coherence-lattice dynamics.
+- [ ] **Full Dynamical Chiral Gauge Fermions on Curved 4D Triangulations:** Scale beyond the finite-lattice ($N \le 138$) 5D Shamir DWF localization prototype (`EXP-LP-065`) to large-volume dynamical curved 4D triangulations with live non-Abelian gauge fields and verified Ginsparg–Wilson / overlap chirality.
+- [ ] **Dynamical PQ Quality ($d \ge 12\text{--}15$) & Discrete Modular Protection:** Derive an exact discrete symmetry / warped-throat suppression protecting the modular PQ axion potential against Planck-suppressed gravitational operators to $d \ge 12\text{--}15$.
+- [ ] **Observational Falsification Pipeline (Tier B):** Track real-data experimental verdicts across DESI/Stage-IV lensing ($F(K)R$), ADMX/MADMAX/ALPHA axion haloscopes ($3.5\text{--}83\ \mu\mathrm{eV}$), LiteBIRD ($r \approx 0.0035$ & cosmic birefringence), LISA (custodial PT GW peak), DUNE/Hyper-K ($\delta_{\mathrm{CP}}^\ell \approx 239^\circ$), and ACME/JILA EDM.
+- [ ] **Analog-GR Hardware Bench Test (Tier A):** Fabricate and experimentally test the 4 watertight 3D-printable Zero-Kleinman analog-GR acoustic metamaterial models (`EXP-LP-025`).
+
+---
+
+## Rung 2 → Rung 3: Chemistry, Protein Folding & Origin of Life
+
+### Outstanding Hard Problems
+- [ ] **Deterministic Zero-NN Real PDB Protein Folding:** Fold real experimental PDB structures (starting from small benchmark folds like Trp-cage / Villin / BBA / Protein G and scaling to multi-domain proteins) purely via analytic coherence-lattice / geometric energy landscapes — zero neural networks, zero learned weights — achieving competitive RMSD/TM-score without stalling in kinetic traps.
+- [ ] **Analytic Biomolecular Binding, Allostery & Catalysis Geometry:** Extend the deterministic geometric folding engine to protein–ligand binding affinity, allosteric phase-coupling pathways, and enzyme active-site pre-organization.
+- [ ] **Origin of Life — Prebiotic Self-Replication & Error-Threshold Crossing:** Formalize in Lean 4 and simulate a driven, far-from-equilibrium chemical coherence network that spontaneously crosses the Eigen error threshold into self-maintaining autocatalytic template replication + metabolic energy harvesting + compartmentalization purely from coherence-capital / dissipation-selection physics.
+
+---
+
+## Rung 3 → Rung 4: Multiscale Biology, Morphogenesis & Embodied Agency
+
+### Outstanding Hard Problems
+- [ ] **Bioelectric & Morphogenetic Coherence Fields:** Bridge cellular-scale coupled-oscillator / bioelectric networks to robust macroscopic body-plan morphogenesis, target-morphology memory, and regeneration under perturbation.
+- [ ] **Closed-Loop Embodied Sensorimotor World Modeling (Zero-NN):** Build a pure-physics coupled-oscillator body that learns an internal predictive geometry of a dynamic physical environment from sparse, noisy, multi-modal sensory streams (vision/audio/proprioception) and executes closed-loop motor control with zero backpropagation.
+
+---
+
+## Rung 4 → Rung 5: Nervous Systems, Mind & General Intelligence (Zero-NN)
+
+### Locked / Active Baselines (Tracked in `OPEN_PROBLEMS.md` & `Rung0_Substrate`)
+- [x] Resonant Organism physical foundations (`MotherSpine`, `SpineOrganismBridge`, `unit0_phasor` mute-home rescue `d402`, acoustic synthesis/articulatory manifold, GoC measurement invariance & poise laws, zero-NN BCI brain-field reconstruction laws, continuous language-organism studies).
+
+### Outstanding Hard Problems
+- [ ] **Compositional Binding & Factorized Generalization (`G2` / Symbol–Geometry Duality):** Solve held-out compositional generalization in continuous oscillator dynamics (e.g., lifting from commutative $U(1)$ to non-Abelian $SU(2)$ coupling or shared factored rule manifolds) so variable binding, recursion, and counterfactual reasoning work without catastrophic interference.
+- [ ] **Unified Memory, Pacemaker, Delayed Reward & Depth Scaling (`L0–L4`, `64–256`-back):** Join `write_keys="none"` + pacemaker + physical delayed-reward eligibility traces (`L1–L4`) and resolve the empirical depth scaling law at long horizons.
+- [ ] **Continual Online Wake/Sleep Structural Learning:** Enable few-shot structural attractor formation and sleep-phase consolidation/pruning without forgetting prior manifolds or using gradient-descent replay buffers.
+- [ ] **Autonomous Multi-Hop Reasoning, Circulation & Goal Formation:** Achieve sustained multi-hop causal unfolding (`NonreciprocalFlow`, `BoundedNonsettling`) and intrinsic agency/attention/self-correction derived directly from coherence-capital (`GoC`) poise and clearing laws.
+- [ ] **Society of Coupled Organisms & Cross-Modal Awakening:** Couple multiple zero-NN resonant organisms and phase-encoded multimodal front-ends (audio, spatial/visual, symbolic) to test emergent division of labor, communication, and transfer.
+- [ ] **Falsifiable Geometry of Conscious Self-Modeling (Mind Bridge):** Formalize in Lean 4 the exact geometric/topological invariants distinguishing an integrated, causally self-modeling conscious manifold from fragmented or feed-forward dynamics — and validate those passive markers directly against real human neural perturbation data (EEG/MEG/iEEG/fMRI across wake, sleep, anesthesia, and PCI benchmarks) with matched shuffled/Gaussian nulls.
+
+---
+
+## Explicitly Retired Dead Ends (Do Not Reintroduce)
+- `CGAT` (`Melt = 0.33`, `[0.72, 0.85]`) — retired Nov 2025; replaced by zero-parameter `MotherPrimitive` + `Spine.clr` + `Coherence Capital`.
+- Legacy scalar-BKT `1/137.036`, rigid 4D crystal gravity (`A_4/B_4/F_4` birefringence), SPARC soliton EOS, classical local hidden-variable Bell models.
+- Minimal weight-2 $A_4$ neutrino branch ($\sum m_\nu = 151.4\ \mathrm{meV}$, ruled out at $5.2\sigma$ by DESI DR2; `EXP-LP-064`).
+- Perturbative 1-/2-loop RG generation of $\xi_K = 213$ from $|\xi_0| \le 1$ (`EXP-LP-066`).
+- BFS-gauge $L_G^{-1}$ $1/r^2$ spin-2 graviton evidence (white-noise/shuffled null artifact; `EXP-LP-067` Tier-D #18).
+- Heavy thermal Higgs-portal singlet DM window `3.45–19.96 TeV` (excluded by official HEPData LZ 2024 `4.2 t·yr`; `EXP-LP-067` Tier-D #19).
+- Track 1B Nelson–Barr (`117×` nEDM at 2-loop) & `SO(11)` `165` Landau pole (`1.48e6 GeV`; `EXP-LP-068`).
