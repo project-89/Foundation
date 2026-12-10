@@ -1,0 +1,875 @@
+\section{Archived Benchmarks and Historical Evolution}
+\label{app:archived_benchmarks}
+
+To keep Sections~\ref{sec:gravity_bh} and~\ref{sec:sm_uniqueness} focused on the active validated 4D CDT program and the Modular Two-Stage Living 5D $SU(5) \times S_4$ Benchmark while maintaining a complete, zero-deletion audit trail, this appendix preserves \emph{verbatim}---with every original section label, equation, table, figure, and inline numerical receipt intact---four pre-validation 4D simplicial-gravity and retired-correlator subsections from Section~\ref{sec:gravity_bh} (Sections~\ref{sec:4d_edt_cdt}--\ref{sec:bochner_kdipole_dwf_mod68}) and all seven historical particle-physics Benchmark~I and Benchmark~II subsections from Section~\ref{sec:sm_uniqueness} (Sections~\ref{subsec:generation_spectrum_uniqueness}--\ref{subsec:unified_gcp_pq_nb_mod70}).
+
+%==============================================================================
+% PART I: ARCHIVED PRE-VALIDATION GRAVITY & BIPARTITE PROTOTYPES (FROM SEC. 2)
+%==============================================================================
+
+\subsection{Non-Perturbative 4D Dynamical Triangulations (EDT \& CDT): Combinatorial Invariants and Archived Finite-Volume Measure Studies}
+\label{sec:4d_edt_cdt}
+
+The rigid-crystal obstruction of Section~\ref{sec:spin2_nogo} motivates background-free 4D simplicial quantum gravity---dynamical triangulations whose dual graphs are strictly 5-valent, matching the $z = 5$ local coordination of the $r_W = 4/5$ simplex-projector fermion at every 4-simplex. \emph{Regime-separation note:} General 4D triangulations have \emph{non-bipartite} dual graphs (for example, the minimal $S^4$ triangulation has dual graph $K_6$) containing odd closed loops around triangular hinges of length $q \ge 3$ (mean $q \approx 4.8$), breaking $\operatorname{Tr}(H^{1,3,5}) = 0$; Sections~\ref{sec:large_vol_bipartite_mod63}--\ref{sec:bochner_kdipole_dwf_mod68} study curved and live dynamical \emph{5-colored bipartite} 4D triangulations (Gates~2A and~2B-MC) and a finite-lattice ($N = 32, 138$) 5D Shamir domain-wall prototype (Gate~2B-DWF), while continuum chiral mirror decoupling on dynamical triangulations remains open. Likewise, the finite-volume ($N_4 \le 12{,}800$) global-$\ln\mathrm{PR}$ EDT and $\Delta = 0$ CDT runs of \texttt{EXP-LP-048} recorded below are \textbf{retired at large volume} (Section~\ref{sec:large_vol_bipartite_mod63}) and superseded by the quenched $(r_{4\mathrm{D}}, r_{5\mathrm{D}}) = (5, 7)$ foliated CDT parameterization of Section~\ref{sec:emergent_delta_mod66}. Modules~48 and~50 (\leanid{FourDimPachnerInvariantsAndCapitalAntiCollapse} and \leanid{FourDimCausalTriangulationsAndWickReggeAction}) formalize the combinatorial topology, Regge frustration, Wick rotation, and hub-suppression algebra tested in \texttt{EXP-LP-046} and \texttt{EXP-LP-048}.
+
+\subsubsection{Combinatorial Invariants, Regge Frustration, and the Vertex-Participation Bound}
+For any closed oriented 4D combinatorial pseudomanifold ($N_k$ denoting the number of $k$-simplices), \leanid{four_dim_pseudomanifold_dehn_sommerville_and_pachner_invariants} (Module~48) proves strict 5-valent dual regularity, the exact Dehn--Sommerville face relations, and Euler-characteristic invariance under all five 4D Pachner moves $(1,5), (5,1), (2,4), (4,2), (3,3)$:
+\begin{equation}
+  5 N_4 = 2 N_3,
+  \qquad
+  N_0 - N_1 + N_2 - N_3 + N_4 = \chi(M^4),
+  \qquad
+  2 N_1 - 3 N_2 + 4 N_3 - 5 N_4 = 0.
+  \label{eq:dehn_sommerville_4d}
+\end{equation}
+Theorem \leanid{four_dim_regge_dihedral_frustration_and_flat_ratio} proves that an equilateral Euclidean 4-simplex has dihedral angle $\theta_4 = \arccos(1/4) \approx 1.318116\,\mathrm{rad}$ around every triangular hinge, forcing non-integer flat coordination $q_2^{\mathrm{flat}} = 2\pi/\theta_4 \approx 4.7668$ and flat face ratio $N_2/N_4 = 10/q_2^{\mathrm{flat}} \approx 2.0978$.
+
+In standard 4D Euclidean dynamical triangulations (EDT), the bare Einstein--Regge action $S_{\mathrm{EDT}} = \kappa_4 N_4 - \kappa_2 N_2$ suffers the classic two-phase pathology: for small $\kappa_2$ it collapses into a \emph{crumpled} singular-hub phase, while for large $\kappa_2$ it fragments into a \emph{branched polymer} ($d_H = 2, d_S = 4/3$). Theorem \leanid{coherence_capital_hub_collapse_and_clr_hinge_window} (Module~48) records the elementary participation bound: since $\sum_v O_v = 5 N_4$, if the maximum vertex order has normalized incidence share $f \equiv O_{\max}/(5 N_4)$ (raw 4-simplex incidence fraction $f_4 \equiv O_{\max}/N_4 = 5 f$), then $\sum_v O_v^2 \ge O_{\max}^2$ gives
+\begin{equation}
+  \mathrm{PR}_{\mathrm{vert}} \;\equiv\; \frac{\bigl(\sum_v O_v\bigr)^2}{N_0 \sum_v O_v^2} \;\le\; \frac{1}{N_0 f^2} \;=\; \frac{25}{N_0 f_4^2},
+  \label{eq:hub_collapse_bound}
+\end{equation}
+which becomes restrictive in the crumpled singular-hub regime ($f_4 \gg 5/\sqrt{N_0}$, forcing $\mathrm{PR}_{\mathrm{vert}} \to 0$) while remaining non-restrictive ($> 1$) in uniform configurations. Plain EDT calibration on $S^4$ in \texttt{EXP-LP-046} (291/291 manifold-integrity checks passed; finite-sample detailed-balance ratios within $0.42\text{--}2.09\%$ across the five Pachner moves) reproduced both pathological phases: crumpled collapse at $\kappa_2 = 0$ ($\mathrm{PR}_{\mathrm{vert}} = 0.465$, $O_{\max}/N_4 = 0.241$, $d_H = 4.67 \pm 0.30$) and branched polymers at $\kappa_2 = 2.0$ ($d_H = 2.37 \pm 0.20$, $d_S(50) = 1.39$ vs.\ $4/3 = 1.333$).
+
+\subsubsection{Archived Global-\texorpdfstring{$\ln\mathrm{PR}$}{ln PR} Measure Study [RETIRED by Equilibrated Scaling in Table~\ref{tab:edt_bigvol}]}
+An earlier finite-volume study (\texttt{EXP-LP-048}) coupled the 4D triangulation to a non-local path-integral measure modification based on extensive Coherence Capital and \texttt{Spine.clr} hinge frustration (at fixed choices $r_{\mathrm{CLR}} = 6.7$, $\alpha_C^{\mathrm{ext}} = 0.5$, $\lambda_{\mathrm{CLR}} = 0.5$, $\kappa_2 = -1.0$),
+\begin{equation}
+  S_{\mathrm{tot}} \;=\; S_{\mathrm{EDT}} \;-\; \alpha_C^{\mathrm{ext}}\,N_4 \ln C_{\mathrm{vert}} \;+\; \lambda_{\mathrm{CLR}}\,S_{\mathrm{CLR}}(\{\varepsilon_t\}; r_{\mathrm{CLR}}),
+  \label{eq:edt_capital_clr_action}
+\end{equation}
+where $C_{\mathrm{vert}} \equiv \mathrm{PR}_{\mathrm{vert}}$ measures vertex-order uniformity and $S_{\mathrm{CLR}}(\{\varepsilon_t\}; r_{\mathrm{CLR}}) = \sum_t \bigl[V_{\mathrm{CLR}}(K_t) - I_{\mathrm{CLR}}(K_t)\cos\varepsilon_t\bigr]$ couples triangular deficit angles $\varepsilon_t$ to local CLR equilibria (analogous in motivation to local vertex-order measure terms $\beta \sum_v \ln O_v$~\cite{BrugmannMarinari1993} and triangle-order measure terms~\cite{Bilke1998,Laiho2017}, though the global logarithm $\ln C_{\mathrm{vert}}$ is non-local and does not admit a local transfer matrix).
+
+Across $N_4 = 800 \to 12{,}800$ (Table~\ref{tab:edt_bigvol}), this finite-volume ensemble maintained $\mathrm{PR}_{\mathrm{vert}} \in [0.962, 0.981]$ and yielded OLS finite-size scaling
+\begin{equation}
+  d_H^{\mathrm{FSS}} \;=\; 4.08 \pm 0.21,
+  \qquad
+  d_S^{\max}(N_4) \;=\; 3.015 \;\to\; 3.232 \;\to\; 3.326 \;\to\; 3.551 \;\to\; 3.625,
+  \label{eq:edt_fss_results}
+\end{equation}
+with model-dependent $N_4 \to \infty$ extrapolations $d_S^\infty = 4.24 \pm 0.07$ ($N_4^{-1/4}$, $\chi^2 \approx 16$ for 3 dof) or $4.14 \pm 0.20$ (free $\omega = 0.289 \pm 0.073$). Crucially, however, because Dehn--Sommerville on $S^4$ ($\chi = 2$) implies $N_2 = 2 N_4 + 2 N_0 - 4$, Table~\ref{tab:edt_bigvol}'s own equilibrated scaling already implies $N_0 \approx 35, 59, 103, 143, 269$ ($N_0 \propto N_4^{0.73}$): thus $\rho_0 \equiv N_0/N_4$ falls monotonically from $0.044 \to 0.021$, mean vertex order grows from $114 \to 241$, and $N_2/N_4$ drifts toward the kinematic floor $2$, retiring Eq.~\eqref{eq:edt_capital_clr_action} to Tier~D (whereas the larger $22.6\mathrm{k}\text{--}121.9\mathrm{k}$ EDT runs of \texttt{EXP-LP-060} in Section~\ref{sec:large_vol_bipartite_mod63} exhibited frozen vertex counts $N_0 \approx 155$ from stuck $(1,5)/(5,1)$ moves rather than an equilibrated thermodynamic limit).
+
+\begin{table}[htbp]
+\centering
+\caption{Archived finite-volume Euclidean 4D dynamical triangulation scaling ($S^4$, \texttt{EXP-LP-048}, fixed $\kappa_2 = -1.0, \alpha_C^{\mathrm{ext}} = 0.5, \lambda_{\mathrm{CLR}} = 0.5, r_{\mathrm{CLR}} = 6.7$) under the global-$\ln\mathrm{PR}$ measure term \textbf{[RETIRED, Tier~D]}. Here $\langle r_{\mathrm{dual}}\rangle$ denotes mean dual-graph geodesic distance; Dehn--Sommerville implies $N_0 \approx 35 \to 269$ ($N_0 \propto N_4^{0.73}$), establishing vertex-density collapse $\rho_0 = N_0/N_4 \to 0$ directly from these equilibrated runs.}
+\label{tab:edt_bigvol}
+\small
+\begin{tabular}{@{}rrrrccc@{}}
+\toprule
+\textbf{Target $N_4$} & $\langle N_4 \rangle$ & $\langle N_2/N_4 \rangle$ & $\langle O_{\max}/N_4 \rangle$ & $\mathrm{PR}_{\mathrm{vert}}$ & $\langle r_{\mathrm{dual}} \rangle$ & $d_S^{\max}$ \\
+\midrule
+800 & $796.0 \pm 2.2$ & $2.0829$ & $0.1853$ & $0.9811$ & $6.192$ & $3.015 \pm 0.011$ \\
+1,600 & $1{,}617.0 \pm 18.4$ & $2.0705$ & $0.1213$ & $0.9662$ & $7.410$ & $3.232 \pm 0.011$ \\
+3,200 & $3{,}251.0 \pm 4.8$ & $2.0621$ & $0.0700$ & $0.9617$ & $9.104$ & $3.326 \pm 0.021$ \\
+6,400 & $6{,}476.0 \pm 26.2$ & $2.0435$ & $0.0492$ & $0.9756$ & $10.086$ & $3.551 \pm 0.014$ \\
+12,800 & $12{,}981.0 \pm 34.4$ & $2.0411$ & $0.0300$ & $0.9697$ & $12.480$ & $3.625 \pm 0.017$ \\
+\midrule
+\multicolumn{7}{@{}>{\raggedright\arraybackslash}p{0.92\textwidth}@{}}{\footnotesize\textbf{Status [RETIRED]:} OLS $d_H^{\mathrm{FSS}} = 4.08 \pm 0.21$, $d_S^{\max} \le 3.625$, but $N_0 \propto N_4^{0.73}$ collapses ($\rho_0 \to 0$) at large volume (Section~\ref{sec:large_vol_bipartite_mod63}).} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{7-Move 4D CDT (\texorpdfstring{$S^1 \times S^3$}{S1 x S3}) Action and Archived \texorpdfstring{$\Delta \equiv 0$}{Delta = 0} Studies [RETIRED by \texttt{EXP-LP-060/062}]}
+To test Lorentzian causal foliation alongside Euclidean scaling, Module~50 (\leanid{FourDimCausalTriangulationsAndWickReggeAction}) formalizes the 4D Causal Dynamical Triangulation ($S^1 \times S^3$) framework of Ambj{\o}rn, Jurkiewicz, and Loll~\cite{AmbjornJurkiewiczLoll2004,AmbjornJurkiewiczLoll2005}:
+\begin{itemize}
+  \item \leanid{four_dim_cdt_combinatorial_reduction_moves_and_action} proves the exact 10-count reduction to $(N_0, N_4^{(4,1)}, N_4^{(3,2)})$, even parity, all 7 causal ergodicity moves, and the standard linear AJL Regge action
+  \begin{equation}
+    S_{\mathrm{CDT}} \;=\; -(\kappa_0 + 6\Delta)N_0 \;+\; (\kappa_4 + 2\Delta)N_4^{(4,1)} \;+\; (\kappa_4 + \Delta)N_4^{(3,2)},
+    \label{eq:ajl_cdt_action}
+  \end{equation}
+  matching both the AJL literature~\cite{AmbjornJurkiewiczLoll2004} and our simulation code directly.
+  \item \leanid{cdt4_wick_rotation_threshold_and_lorentzian_pos} evaluates the $6 \times 6$ Cayley--Menger determinants for $(4,1)$ and $(3,2)$ Lorentzian 4-simplices, proving the sharp Wick-rotation positivity threshold $\alpha_E > 7/12$.
+  \item \leanid{deSitter_volume_profile_dH4_scaling_and_minisuperspace_stationarity} and \leanid{cdt_coherence_capital_phase_separation} prove the continuum 4D de Sitter $S^4$ spatial-volume profile $V_3(\tau) = 2\pi^2 R^3 \cos^3(\tau/R)$ and its full-period temporal participation ratio
+  \begin{equation}
+    \mathrm{PR}_t^{\mathrm{dS}_4} \;=\; \frac{\bigl(\int_{-\pi/2}^{\pi/2} \cos^3 u\,du\bigr)^2}{\pi \int_{-\pi/2}^{\pi/2} \cos^6 u\,du} \;=\; \frac{256}{45\pi^2} \;\approx\; 0.576405.
+    \label{eq:pr_desitter_exact}
+  \end{equation}
+  We note that Eq.~\eqref{eq:pr_desitter_exact} assumes the $\cos^3$ blob fills all $T$ slices without a stalk; for a localized blob of width $w < T$ plus a minimal stalk on $S^1 \times S^3$, $\mathrm{PR}_t \approx 0.576\,w/T$, so testing de~Sitter droplet formation properly requires a free-width $\cos^3$ fit with $w \propto N_4^{1/4}$ scaling.
+\end{itemize}
+
+In the archived small-volume 7-move 4D CDT runs of \texttt{EXP-LP-048} (187/187 Module-50 integrity checks, Fig.~\ref{fig:cdt_ds4}), two finite-volume $\Delta = 0$ regimes were tested and subsequently retired by \texttt{EXP-LP-060} and \texttt{EXP-LP-062}: (1) at $(\kappa_0 = 2.2, \Delta = 0.0, T = 20, N_4^{(4,1)} \le 3{,}200)$, a small-volume profile gave $\mathrm{PR}_t = 0.558$ ($\cos^3$ $R^2 = 0.959$), which collapsed into Phase~B ($\mathrm{PR}_t = 0.260$ and $0.037$) at larger volumes in \texttt{EXP-LP-062/063}; and (2) adding the global-$\ln\mathrm{PR}$ Coherence Capital measure at deep Phase~B ($\kappa_0 = -4.0, \Delta = 0.0$) flattened the small-volume profile ($\mathrm{PR}_t = 0.990$, $d_S^{\max} = 3.32$), but collapsed in vertex density ($\rho_0 \to 0.0157$) at $N_4 = 83.6\mathrm{k}$ in \texttt{EXP-LP-060}. Both $\Delta \equiv 0$ global-$\ln\mathrm{PR}$ regimes are retired (Tier~D).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig56_4d_cdt_desitter_and_bigvol_ds4_showdown.png}
+  \caption{Archived finite-volume ($N_4 \le 12{,}800$) 4D dynamical triangulations benchmark (\texttt{EXP-LP-048}, Modules~48 and~50) \textbf{[RETIRED, Tier~D]}. The global-$\ln\mathrm{PR}$ EDT regime collapses in vertex density ($N_0 \propto N_4^{0.73}$ in Table~\ref{tab:edt_bigvol}), and the $\Delta \equiv 0$ CDT regime collapses up to $N_4 = 83.6\mathrm{k}$ in \texttt{EXP-LP-060} (Section~\ref{sec:large_vol_bipartite_mod63}); both are retired.}
+  \label{fig:cdt_ds4}
+\end{figure}
+
+\subsection{Large-Volume Anti-Collapse Kill, Raw Spin-2 Correlators, and Curved Bipartite 4D Fermions (Module~63, \texttt{EXP-LP-060})}
+\label{sec:large_vol_bipartite_mod63}
+
+The finite-volume vertex-density drift ($N_0/N_4: 0.044 \to 0.021$) flagged in Table~\ref{tab:edt_bigvol} prompted a large-volume stress test ($N_4$ up to $121.9\mathrm{k}$ in EDT and $83.6\mathrm{k}$ in CDT) paired with Lean~4 Module~63 (\leanid{Spin2GravitonCorrelatorAndBipartite4DTriangulation.lean}, \texttt{EXP-LP-060}, Fig.~\ref{fig:large_vol_graviton_bip}).
+
+\paragraph{Dehn--Sommerville counting identity and retirement of global-$\ln\mathrm{PR}$ EDT/CDT.}
+Because every 4-simplex has 5 vertices, mean vertex order satisfies the exact counting identity $\bar{o}_0 = 5 N_4 / N_0 = 5 / \rho_0$ (\leanid{edt_dehn_sommerville_vertex_density_anticollapse_criterion}, Module~63). Even a configuration with maximal vertex-order uniformity ($\mathrm{PR}_{\mathrm{vert}} = 1$) therefore suffers unbounded vertex-order divergence $\bar{o}_0 \to \infty$ whenever $\rho_0 \equiv N_0/N_4 \to 0$, driving $N_2/N_4 = 2 + 2\rho_0 - 4/N_4 \to 2$. Scaling \texttt{EXP-LP-048}'s global-$\ln\mathrm{PR}$ measure to $N_4 \le 121.9\mathrm{k}$ (EDT, 64/64 integrity checks) and $N_4 \le 83.6\mathrm{k}$ ($\Delta = 0$ CDT, 80/80 Module-50 checks) retired both regimes:
+\begin{itemize}
+  \item \textbf{Global-$\ln\mathrm{PR}$ 4D EDT (RETIRED via Table~\ref{tab:edt_bigvol}):} In \texttt{EXP-LP-060}'s larger EDT runs ($N_4 = 3.2\mathrm{k} \to 6.6\mathrm{k} \to 12.8\mathrm{k} \to 22.6\mathrm{k}$, and up to $121.9\mathrm{k}$), $N_0 = \rho_0 N_4 \approx 155\text{--}156$ remained nearly frozen ($\rho_0: 0.0484 \to 0.00686$)---differing from Table~\ref{tab:edt_bigvol}'s equilibrated $N_0 = 103 \to 269$ and indicating stuck $(1,5)/(5,1)$ vertex-creation moves rather than an equilibrated thermodynamic limit. The retirement of the non-local $\ln\mathrm{PR}$ EDT measure therefore rests on Table~\ref{tab:edt_bigvol}'s equilibrated $N_0 \propto N_4^{0.73}$ vertex-density collapse ($\rho_0 \to 0$) together with the non-locality of $\ln C_{\mathrm{vert}}$, rather than on the frozen $3.2\mathrm{k}\text{--}22.6\mathrm{k}$ and $68\mathrm{k}\text{--}122\mathrm{k}$ runs.
+  \item \textbf{Global-$\ln\mathrm{PR}$ $\Delta = 0$ 4D CDT (RETIRED):} From $N_4 = 4.8\mathrm{k} \to 83.6\mathrm{k}$, $\rho_0$ dropped monotonically from $0.0529 \to 0.0157$ ($\bar{o}_0: 94.5 \to 318.9$, log--log slope $-0.425$, $N_4^{-1/4}$ intercept $c_0 = -0.0202 < 0$, $d_H \approx 30.7$). Both finite-volume global-$\ln\mathrm{PR}$ regimes from \texttt{EXP-LP-048} are retired (Tier~D).
+  \item \textbf{Strictly-local soft-cap vs.\ pre-validation $\Delta = 0.6$ CDT:} Replacing the global logarithm by a strictly-local soft vertex-order cap stabilized $\rho_0 \to 0.0601$ ($\bar{o}_0 \to 83.1$) in EDT ($N_4 \le 102.9\mathrm{k}$) and $\rho_0 \to 0.0644$ ($\bar{o}_0 \to 77.7$) in $\Delta = 0$ CDT ($N_4 \le 51.5\mathrm{k}$), but dropped both into the branched-polymer universality class ($d_H = 1.84 \pm 0.21$ EDT, $2.12 \pm 0.23$ CDT; $d_S^\infty = 2.77$--$3.02$). By contrast, pre-validation 4D CDT at $\Delta = 0.6$ ($N_4 \le 58.4\mathrm{k}$, $\kappa_0 = 2.2$) stabilized $\rho_0 \to 0.0722$ ($\bar{o}_0 \to 69.2$) with an extrapolated $d_S^\infty = 3.986 \pm 0.496$ \textbf{[SUPERSEDED by the validated 7-move sampler in Sections~\ref{sec:validated_cdt_qrc_mod71}--\ref{sec:large_vol_spin2_rg_mod72}, where core-sourced $d_S^{\max} \le 3.17$ and $D_S(\infty)$ remains untested]}.
+\end{itemize}
+
+\paragraph{Raw curvature TT correlators and Gate~2A curved bipartite 4D fermions.}
+Using the exact $SO(4)$ transverse-traceless spin-2 projector verified in Module~63 (\leanid{spin2_propagator_tt_projector_and_polarization_degeneracy}; idempotency, trace, and transversality residuals $0.0$), \texttt{EXP-LP-060} compared raw traceless curvature correlators $G_{\mathrm{TT}}(r)$ against a flat 4-Diamond massless spin-2 control ($L = 8, N = 8{,}192$, returning biased finite-size fit $\alpha = 2.19 \pm 0.01, m = 0.048$). On live curved 4D triangulations ($N_4 \approx 12.9\mathrm{k}\text{--}14.8\mathrm{k}$), short-range polarization birefringence ($r = 1\text{--}4$) is $0.75\text{--}3.17\%$ ($1.20\%$ at $\Delta = 0.6$), whereas the raw curvature correlator decays steeply ($\alpha = 2.78\text{--}3.31$, $m = 0.30\text{--}0.40$).
+
+Simultaneously, \texttt{EXP-LP-060} verified \textbf{Gate~2A} on static curved 5-valent \emph{bipartite} 4D $S^4$ triangulations ($N_4 = 720, 1{,}200, 1{,}440$, $\chi = 2$). Module~63 (\leanid{bipartite_4d_triangulation_even_loops_and_odd_trace_vanishing} and the typed \leanid{eft_interface_bridged} theorem \leanid{bipartite_triangulation_substrate_bridge}, 7/7 conjuncts) proves that the 5-orthoplex boundary $\partial\beta^5 \cong S^4$ (dual to the 5-cube $Q_5$) is a simplicial 5-valent bipartite $S^4$ triangulation, forcing all closed dual walks to have even length, $\operatorname{Tr}(H^{2k+1}) \equiv 0$, and exact sublattice chirality $\{\Gamma_{\mathrm{sub}}, H\} = 0$. Direct numerical evaluation on three curved bipartite $S^4$ manifolds ($N_4 = 720, 1{,}200, 1{,}440$; Regge holonomy error $\le 2.0 \times 10^{-15}$, $0$ $w_2$ defects, $0$ odd loops) confirms $|\operatorname{Tr}(H^{1,3,5})| = 0.0$ and $\|\{\Gamma_{\mathrm{sub}}, H\}\| = 0.0$ identically (versus $|\operatorname{Tr}(H^3)| = 6{,}068\text{--}10{,}405$ and $|\operatorname{Tr}(H^5)| = 56{,}648\text{--}82{,}413$ on non-bipartite EDT/CDT controls), while preserving strictly positive induced $U(1)$ Maxwell stiffness
+\begin{equation}
+  c_F = +0.04045 \pm 0.00068 \; (720), \qquad +0.03919 \pm 0.00042 \; (1{,}200), \qquad +0.03884 \pm 0.00017 \; (1{,}440),
+  \label{eq:gate2a_cf}
+\end{equation}
+with positive stiffness across every even hinge-loop sector (at $N_4 = 1{,}440$: $c_F = +0.0482$ on $q = 4$, $+0.0293$ on $q = 6$, and $+0.0212$ on $q \ge 8$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig68_large_volume_4d_graviton_correlator_and_bipartite_fermions.png}
+  \caption{Large-volume 4D anti-collapse audit, raw curvature $G_{\mathrm{TT}}(r)$, and Gate~2A curved bipartite 4D fermions (\texttt{EXP-LP-060}, Module~63). Global-$\ln\mathrm{PR}$ EDT ($N_4 \le 121.9\mathrm{k}$, noting stuck $N_0 \approx 155$ across $3.2\text{--}22.6\mathrm{k}$ and $68\text{--}122\mathrm{k}$) and $\Delta = 0$ CDT ($N_4 \le 83.6\mathrm{k}$) collapse ($\rho_0 \to 0$) and are retired; strictly-local soft-cap yields branched polymers ($d_H = 1.84$--$2.12$), while pre-validation $\Delta = 0.6$ CDT gave extrapolated $d_S^\infty = 3.986 \pm 0.496$ \textbf{[superseded by Sections~\ref{sec:validated_cdt_qrc_mod71}--\ref{sec:large_vol_spin2_rg_mod72}]}. Curved bipartite $S^4$ triangulations ($N_4 = 720, 1{,}200, 1{,}440$) achieve $|\Tr(H^{1,3,5})| = 0$, $\|\{\Gamma_{\mathrm{sub}}, H\}\| = 0$, and $c_F = +0.0388$--$+0.0405 > 0$ across all even loop sectors.}
+  \label{fig:large_vol_graviton_bip}
+\end{figure}
+
+\subsection{Local Measure Scan, Minisuperspace \texorpdfstring{$C^{-1}$}{C\^{}-1}, Retired BFS \texorpdfstring{$L_G^{-1}$}{LG\^{}-1} Spin-2 Potential, and Live 5-Colored Bipartite MC (Module~65, \texttt{EXP-LP-062})}
+\label{sec:qg_boss_fight_mod65}
+
+Module~65 (\leanid{EinsteinHilbertMinisuperspacePropagatorAndLocal4DMeasure.lean}) and \texttt{EXP-LP-062} (Fig.~\ref{fig:qg_boss_fight}) executed four non-perturbative tests, whose conclusions are updated below by the null-test audit of \texttt{EXP-LP-067}:
+
+\begin{enumerate}
+  \item \textbf{Tested Local 4D EDT Points and $\Delta = 0$ Local-CLR CDT (Tier~D for Tested Region):} Scanning four strictly-local 4D EDT measure couplings $(\beta_{\mathrm{loc}} \in \{-1.0, -0.5\}, \lambda_{\mathrm{CLR}} \in \{0, 0.35\})$ (143/143 $S^4$ integrity checks) and scaling $(\beta_{\mathrm{loc}} = -0.5, \lambda_{\mathrm{CLR}} = 0, \kappa_2 = 0.4)$ from $N_4 = 4\mathrm{k} \to 32\mathrm{k}$ showed persistent crumpling ($d_H^{\mathrm{FSS}} = 7.10 \pm 0.12$, $N_0/N_4: 0.0712 \to 0.0508$, $\mathrm{PR}_{\mathrm{vert}}: 0.280 \to 0.156$). Because this four-point scan near $\kappa_2 = 0.4$ probes only a narrow region of the $(\kappa_2, \beta_{\mathrm{loc}})$ plane (and the mapping between our vertex-order parameter $\beta_{\mathrm{loc}}$ and Laiho et al.'s~\cite{Laiho2017} triangle-order $\beta$ parameter is not established), this retirement applies strictly to the tested coupling region rather than all possible local EDT measures. Adding strictly-local CLR or triangle measure weights to 4D CDT at $\Delta = 0$ ($T = 32$, 66/66 Module-50 checks) worsened Phase~B collapse ($\mathrm{PR}_t$ dropped from $0.260$ at bare $\Delta = 0$ to $0.035\text{--}0.145$; $0/8$ droplets). Within our tested actions, causal anisotropy $\Delta > 0$ is required to avoid Phase~B collapse.
+  \item \textbf{Minisuperspace Volume Covariance $C^{-1}$ (Unconverged Exploratory Diagnostic) and Unvalidated CDT Sampler:} Formalizing the 4D minisuperspace volume-fluctuation covariance $C_{tt'} = \langle \delta V_t \delta V_{t'}\rangle$ and its projected inverse $C^{-1}$~\cite{AmbjornGorlichJurkiewiczLoll2008} (\leanid{einstein_hilbert_minisuperspace_hessian_and_newton_G}, Module~65), \texttt{EXP-LP-062} evaluated an exploratory three-slice-difference stiffness diagnostic $\Gamma_{3\mathrm{SL}}$ across three volumes of 4D CDT at $(\kappa_0 = 2.2, \Delta = 0.6, T = 40$; $N_4 = 15.7\mathrm{k}, 30.5\mathrm{k}, 62.8\mathrm{k}$) plus Local-CLR CDT ($30.6\mathrm{k}$; Table~\ref{tab:qg_boss_fight}): raw point estimates were $\Gamma_{3\mathrm{SL}} = 22.4, 33.5, 28.8$ (and $30.1$ for Local-CLR). \emph{Four critical statistical and validation disclosures:} (i) because an empirical sample covariance matrix $C_{tt'}$ is positive semidefinite by construction, positive-definiteness of its projected inverse $C^{-1}$ is a mathematical tautology rather than a dynamical no-ghost test (confirmed by its holding even on Phase-B-collapsed Khronon runs); (ii) slice-volume autocorrelation times are long ($\tau_{\mathrm{int}} = 83\text{--}109$ samples in \texttt{EXP-LP-062}, and up to $113$ including \texttt{EXP-LP-063}, giving effective sample size $n_{\mathrm{eff}} = 5.6\text{--}8.4 < 40$), so inverting a 39-dimensional sample covariance matrix is \textbf{statistically underdetermined (rank-deficient / non-estimable without $\gtrsim 10\times$ longer runs)}---consequently, we omit naive error bars and treat $\Gamma_{3\mathrm{SL}}$ strictly as an unconverged exploratory diagnostic rather than a physical measurement or volume-scaling test; (iii) we likewise omit any frozen-factor $G_N/a^2$ proxy conversion (which is undefined on a broad cylinder profile lacking a calibrated AJL droplet width $s_0$); and (iv) whereas classic AJL~2008~\cite{AmbjornGorlichJurkiewiczLoll2008} at $(\kappa_0, \Delta) = (2.2, 0.6)$ exhibits a localized $\cos^3$ spatial-volume droplet with a minimal stalk (exact $\mathrm{PR}_t$ depends on droplet width relative to $T$ and was not tabulated by AJL), our $T = 40$ sampler yields a broad uniform cylinder ($\mathrm{PR}_t = 0.86\text{--}0.90$, Table~\ref{tab:qg_boss_fight}). Our earlier $T = 40$ sampler in \texttt{EXP-LP-062/063/065} therefore failed its positive control; Section~\ref{sec:validated_cdt_qrc_mod71} (\texttt{EXP-LP-069}, Module~71) subsequently diagnoses and resolves all four discrepancies (action convention, volume-fixing drift, $O(1)$ \texttt{sl\_t4\_list} bookkeeping, and nucleation timescale), validating the AJL $\cos^3$ droplet and achieving converged $n_{\mathrm{eff}} > 120 \gg T_{\mathrm{blob}} = 13$ $C_{\mathrm{blob}}^{-1}$ inversions.
+  \item \textbf{BFS-Gauge Poisson-Inverted $L_G^{-1}$ Spin-2 Potential [RETIRED by \texttt{EXP-LP-067} Null Test]:} In \texttt{EXP-LP-062} and \texttt{EXP-LP-063}, inverting the dual graph Laplacian $L_G \Phi_{ab} = Q_{ab}$ in BFS parallel-transport gauge on live 4D CDT yielded $\alpha_\Phi = 2.26 \pm 0.11$ ($30.5\mathrm{k}$, $m = 0.058 \pm 0.023$, $1.53\%$ birefringence) and $\alpha_\Phi = 2.18 \pm 0.08$ ($27.1\mathrm{k}$, $m = 0.038 \pm 0.017$, $1.21\%$ birefringence), whereas the gauge-covariant Bochner Laplacian $\Delta_{\mathrm{cov}}$ was gapped ($\alpha_{\mathrm{cov}} = 2.99 \pm 0.06, m = 0.262 \pm 0.016$). As demonstrated in Section~\ref{sec:bochner_kdipole_dwf_mod68} via \texttt{EXP-LP-067} Part~1 (run on three $14.1\mathrm{k}$ quenched-$(5,7)$ CDT configurations), vertex-shuffled and white-noise null sources reproduce $\alpha = 1.82\text{--}1.94$ (indistinguishable from live $2.01$ on those same $14.1\mathrm{k}$ graphs) because $SO(4)$ holonomy decorrelation manufactures an apparent $\sim 1/r^2$ slope out of a flat $L_G^{-2}$ response. \textbf{BFS-gauge $L_G^{-1}$ spin-2 $1/r^2$ evidence is therefore retired to Tier~D (Entry~18).}
+  \item \textbf{Live Dynamical 5-Colored Bipartite 4D Monte Carlo (Gate~2B-MC):} Module~65 (\leanid{local_4d_measure_and_colored_dipole_bipartite_invariance} and the typed \leanid{eft_interface_bridged} theorem \leanid{local_measure_and_dynamical_bipartite_dipole_substrate_bridge}, 7/7 conjuncts) formalizes Ferri--Gagliardi / Gur\u{a}u 4-dipole moves~\cite{FerriGagliardi1982,Gurau2011} on 5-colored bipartite 4D triangulations, proving preservation of bipartiteness, even dual loops, $\operatorname{Tr}(H^{2k+1}) \equiv 0$, and $\{\Gamma_{\mathrm{sub}}, H\} = 0$. In \texttt{EXP-LP-062}, live Monte Carlo passed finite-sample detailed-balance checks within $0.93\%$ max relative discrepancy (without error bars; 47/47 integrity checks): across 34/34 thermalized configurations ($N_4 = 184 \to 1{,}293$), $0$ odd loops and $0$ $w_2$ defects occurred, $|\operatorname{Tr}(H^{1,3,5})| = 0.0$, $\|\{\Gamma_{\mathrm{sub}}, H\}\| = 0.0$, and induced Maxwell stiffness remained positive per loop-length sector ($q = 2$: $+0.13$--$0.15$; $q = 4$: $+0.020$, compared with static curved $S^4$'s $+0.0482$ in \texttt{EXP-LP-060}; $q = 6$: $+0.002$--$0.006$). Unconstrained 2-switches merged $62$--$70\%$ of faces into long $q \ge 8$ loops, diluting global $\langle c_F \rangle$ to $\sim (2\text{--}3) \times 10^{-5}$; Section~\ref{sec:bochner_kdipole_dwf_mod68} tests a local face-length penalty $\beta_{\mathrm{face}} = 2.5$ to suppress this dilution.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of 4D triangulation audits (\texttt{EXP-LP-062}, \texttt{063}, \texttt{065}; Modules~65, 66, 68) on our unvalidated CDT sampler: exploratory minisuperspace diagnostic $\Gamma_{3\mathrm{SL}}$ (statistically underdetermined at $n_{\mathrm{eff}} = 5.6\text{--}8.4 < 40$; naive error bars and frozen $G_N/a^2$ proxies omitted), retired BFS-gauge $L_G^{-1}$ exponent $\alpha_\Phi$, and gapped covariant Bochner exponent $\alpha_{\mathrm{cov}}$ (noting the $16.1\mathrm{k}$ EDT $\alpha_{\mathrm{cov}}$ differs between \texttt{062}'s $2.90 \pm 0.03$ and \texttt{065}'s $2.781$ due to different seeds/fit setups).}
+\label{tab:qg_boss_fight}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Ensemble (Source) & $\langle N_4 \rangle$ & $\mathrm{PR}_t$ & Exploratory $\Gamma_{3\mathrm{SL}}$\textsuperscript{*} & $\alpha_\Phi$ ($L_G^{-1}$)\textsuperscript{\dag} & $m_\Phi$\textsuperscript{\dag} & Biref. & $\alpha_{\mathrm{cov}}$ ($\Delta_{\mathrm{cov}}^{-1}$) \\
+\midrule
+Local EDT $\kappa_2=0.4$ (\texttt{062}) & $16.1\mathrm{k}$ & --- & Crumpled ($d_H = 7.10 \pm 0.12$) & $2.89 \pm 0.04$ & $0.209$ & $2.2\%$ & $2.90 \pm 0.03$ \\
+CDT ($\kappa_0=2.2,\Delta=0.6$, \texttt{062}) & $15.7\text{--}62.8\mathrm{k}$ & $0.86\text{--}0.90$ & $22.4 / 33.5 / 28.8$ (unconv.) & $2.26 \pm 0.11$ & $0.058$ & $1.53\%$ & $2.99 \pm 0.06$ \\
+Local-CLR CDT ($\Delta=0.6$, \texttt{062}) & $30.6\mathrm{k}$ & $0.931$ & $30.1$ (unconv.) & $2.37 \pm 0.07$ & $0.067$ & $2.43\%$ & $2.88 \pm 0.04$ \\
+\midrule
+Quenched $(5,7)$ CDT (\texttt{063}) & $12.5\text{--}49.9\mathrm{k}$ & $0.78\text{--}0.93$ & $46.4 / 40.9 / 110.4$ (unconv.) & $2.18 \pm 0.08$ & $0.038$ & $1.21\%$ & $3.07 \pm 0.06$ \\
+Live Khronon ($\Delta_b=0$, \texttt{063}) & $31.9\text{--}37.8\mathrm{k}$ & $0.86\text{--}0.93$ & $20.3\text{--}31.6$ (unconv.) & --- & --- & --- & --- \\
+\bottomrule
+\multicolumn{8}{@{}l}{\scriptsize\textsuperscript{*}\textbf{Non-estimable / exploratory:} inverting a 39-dim covariance at $n_{\mathrm{eff}} = 5.6\text{--}8.4 < 40$ ($\tau_{\mathrm{int}} = 83\text{--}113$) is rank-deficient; $G_N/a^2$ proxy omitted.}\\
+\multicolumn{8}{@{}l}{\scriptsize\textsuperscript{\dag}\textbf{RETIRED (Tier~D \#18):} \texttt{EXP-LP-067} ($14.1\mathrm{k}$) shows shuffled ($1.94$) and white-noise ($1.82$) sources reproduce $\alpha_\Phi \approx 2$ via $SO(4)$ holonomy decorrelation.}
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig70_quantum_gravity_boss_fight_local_phase_eh_propagator_and_bipartite_mc.png}
+  \caption{4D triangulation audit (\texttt{EXP-LP-062}, Module~65). Top: crumpling at the tested local 4D EDT point $\kappa_2 = 0.4$ ($d_H = 7.10 \pm 0.12$) and $\Delta = 0$ local-CLR CDT ($\mathrm{PR}_t = 0.035$--$0.145$); exploratory minisuperspace diagnostic $\Gamma_{3\mathrm{SL}} = 22.4$--$33.5$ (statistically underdetermined at $n_{\mathrm{eff}} = 5.6\text{--}8.4 < 40$; $G_N/a^2$ proxy curves plotted in the archived figure are uncalibrated and not physical extractions). Bottom: BFS-gauge $L_G^{-1}$ potential $\Phi_{\mathrm{TT}}$ ($\alpha_\Phi = 2.26 \pm 0.11$, subsequently \textbf{retired} by \texttt{EXP-LP-067}'s white-noise null test in Fig.~\ref{fig:r5_referee_audit_067} of Section~\ref{sec:falsification}, vs.\ gapped covariant Bochner $\alpha_{\mathrm{cov}} = 2.99$) and live 5-colored bipartite 4-dipole MC certifying $|\Tr(H^{1,3,5})| = 0$ and $c_F(q) > 0$ on $34/34$ configurations.}
+  \label{fig:qg_boss_fight}
+\end{figure}
+
+
+\subsection{BFS \texorpdfstring{$L_G^{-1}$}{LG\^{}-1} Null-Test Kill, Open Covariant Bochner Gap, Manifold \texorpdfstring{$k$}{k}-Dipole MC, and Finite-Lattice 5D Shamir Prototype (Module~68, \texttt{EXP-LP-065}, \texttt{EXP-LP-067})}
+\label{sec:bochner_kdipole_dwf_mod68}
+
+Module~68 (\leanid{CovariantBochnerSmearingDipoleBipartiteAnd5DDomainWallChiral.lean}), together with \texttt{EXP-LP-065} (Fig.~\ref{fig:bochner_kdipole_dwf}) and the targeted null tests of \texttt{EXP-LP-067} Part~1 (plotted in Fig.~\ref{fig:r5_referee_audit_067}, Panel~A, Section~\ref{sec:falsification}) audit five quantum-gravity and chiral-fermion diagnostics, yielding one Tier-D retirement, one explicitly open gap, one controlled bipartite improvement, one unconverged droplet check, and one finite-lattice chiral prototype.
+
+\paragraph{Retirement of BFS-gauge $L_G^{-1}$ Poisson-inverted spin-2 $1/r^2$ evidence (\texttt{EXP-LP-067} Part~1, Tier~D \#18).}
+Because inverting the scalar graph Laplacian $L_G^{-1}$ on a short-range tensor source could return an effective Green's function or holonomy-decorrelated power law regardless of gravitational dynamics, \texttt{EXP-LP-067} Part~1 ran four controlled source tests on three live quenched-$(5,7)$ 4D CDT configurations ($\bar{N}_4 = 14{,}113$, $T = 40$, fit window $r \in [2, 11]$, Fig.~\ref{fig:r5_referee_audit_067}A in Section~\ref{sec:falsification}; noting that these null tests sit at $14.1\mathrm{k}$, whereas the retired \texttt{EXP-LP-062/063} slopes were measured at $27.1\mathrm{k}\text{--}30.5\mathrm{k}$):
+\begin{enumerate}
+  \item \textbf{Live physical $R_{\mathrm{TT}}$ with BFS $L_G^{-1}$ + $SO(4)$ holonomy transport:} $\alpha = 2.012 \pm 0.112$ ($\chi^2_{\mathrm{red}} = 1.10$, Yukawa $m \approx 0 \pm 0.024$).
+  \item \textbf{Vertex-shuffled null ($10\times$ random vertex permutations of $Q_{\mathrm{tree}}$):} $\alpha = 1.938 \pm 0.059$ ($\chi^2_{\mathrm{red}} = 1.07$, Yukawa $m \approx 0 \pm 0.012$); local-frame shuffles give $\alpha = 1.817 \pm 0.030$.
+  \item \textbf{Pure i.i.d.\ Gaussian white-noise TT source ($10\times$ per config):} $\alpha = 1.817 \pm 0.020$ (Yukawa $m \approx 0 \pm 0.006$).
+  \item \textbf{Global-frame control (no $SO(4)$ holonomy transport):} Both live $R_{\mathrm{TT}}$ ($\alpha = -0.011 \pm 0.101$) and white noise ($\alpha = -0.009 \pm 0.021$) are completely flat across $r \in [2, 11]$, matching the exact delta-source squared inverse $G_2(r) = L_G^{-2}\delta$ ($\alpha_{G_2} = -0.017$; single inverse $G_0(r) = L_G^{-1}\delta$ gives $\alpha_{G_0} = 0.272$, far from continuum 4D $r^{-2}$ and confirming finite-size dominance across $r \in [2, 11]$ at $N_4^{1/4} \approx 11.0$).
+\end{enumerate}
+The mechanism is transparent: $L_G^{-2}$ is nearly flat over $r \in [2, 11]$ on these finite 4D CDT graphs, and dressing a flat $L_G^{-2}$ correlator with $SO(4)$ holonomy transport along BFS paths manufactures an apparent $\sim 1/r^{1.8\text{--}2.0}$ decay even for pure white noise. Moreover, the raw curvature correlator falls as $\alpha_R = 2.83\text{--}3.14$ (not $6$), contradicting naive $\langle RR \rangle \sim r^{-6} \to r^{-2}$ scaling. \textbf{BFS-gauge $L_G^{-1}$ TT spin-2 $1/r^2$ evidence from \texttt{EXP-LP-062} and \texttt{EXP-LP-063} is therefore retired to Tier~D (Entry~18).}
+
+\paragraph{Gauge-covariant Bochner APE smearing: gap NOT closed (adverse volume trend and pending null test).}
+Theorem \leanid{covariant_bochner_holonomy_floor_and_ape_smearing} (Module~68, linked to the Rung-0 spine via \leanid{bochner_dipole_and_5d_domain_wall_substrate_bridge}, 3/3 conjuncts) proves the doubled holonomy mass floor $\langle \psi, \Delta_{\mathrm{cov}}\psi \rangle \ge (w_{\min}/L)\,\|(I - H_C)\psi_0\|^2$ around any $L$-cycle ($L \ge 3$; the direct reduction to \texttt{Spine.energy} uses a $d = 2$ unit-phasor identity rather than $SO(4)$) and proves $O(d)^N$ gauge covariance of 3-step APE staple smearing~\cite{Albanese1987APE} under polar projection $U_{ij}^{(t+1)} = \operatorname{Polar}\bigl[(1-\alpha)U_{ij}^{(t)} + \alpha \Sigma_{ij}^{(t)}\bigr]$ (assuming invertibility of the smeared link sum; the numerical runs below iterate to $t_{\mathrm{flow}} = 32$). Running APE flow ($t_{\mathrm{flow}} = 0 \to 32$, $\alpha_{\mathrm{APE}} = 0.4$, $5$ configurations per volume against $\tau_{\mathrm{int}} \approx 100$) on live quenched-$(5,7)$ CDT verifies $SO(4)^N$ gauge covariance (link error $1.55 \times 10^{-14}$, correlator error $1.39 \times 10^{-17}$), but \textbf{does not close the covariant Bochner mass gap}:
+\begin{itemize}
+  \item \textbf{Adverse volume trend ($15\mathrm{k} \to 30\mathrm{k}$):} At $15\mathrm{k}$ ($\bar{N}_4 = 14{,}522$, $r \in [2, 11]$), $t = 32$ reduces $m_{\mathrm{cov}}$ from $0.220 \pm 0.017$ to $0.0776 \pm 0.0090$ ($\alpha_{\mathrm{cov}} = 2.235 \pm 0.035$, $6.7\sigma$ above $2$, birefringence $0.72\%$). However, at $15\mathrm{k}$ the inverse gap $1/m_{\mathrm{cov}} = 12.9$ exceeds the linear extent $N_4^{1/4} \approx 11.0$ (consistent with finite-size dominance already revealed by $\alpha_{G_0} = 0.272$ above, making massless and gapped scaling indistinguishable), and the smearing radius ($\sim 4$ lattice steps at $t = 32$) sits inside the fit window $r \in [2, 11]$. Crucially, at $30\mathrm{k}$ ($\bar{N}_4 = 29{,}791$, $r \in [2, 12]$), the gap \emph{grows} instead of shrinking: at $t = 0$, $m_{\mathrm{cov}}$ rises $0.220 \to 0.255$ ($\alpha_{\mathrm{cov}}: 2.736 \to 2.984$); at $t = 8$ it reaches $m_{\mathrm{cov}} = 0.0956 \pm 0.0059$ ($\alpha_{\mathrm{cov}} = 2.355 \pm 0.024$); and at $t = 32$ it rises further to $m_{\mathrm{cov}} = 0.1290 \pm 0.0088$ ($\alpha_{\mathrm{cov}} = 2.465 \pm 0.034$)---$1.5\text{--}2.0\times$ above massless finite-size scaling ($0.078 \times 2^{-1/4} = 0.066$).
+  \item \textbf{Curvature-flattening and pending white-noise null caveats:} On equilateral triangulations, plaquette holonomy encodes deficit curvature; reducing $\bar{\theta}_{\mathrm{plaq}}$ from $1.427 \to 0.323$ flattens the connection and shrinks Module~68's holonomy floor by construction, whereas crumpled local EDT ($\bar{N}_4 = 16{,}084$) worsens under the same flow ($m_{\mathrm{cov}}: 0.177 \to 0.262$, $\alpha_{\mathrm{cov}}: 2.781 \to 3.160$). Moreover, as confirmed immediately below by the covariant Bochner white-noise null audit in \texttt{EXP-LP-069} (Section~\ref{sec:validated_cdt_qrc_mod71}, Module~71 Part~3), white noise passed through $\Delta_{\mathrm{cov}}^{-1}$ manufactures comparable power-law TT slopes ($\alpha_{\mathrm{white}} = 3.58$, $\alpha_{\mathrm{shuf}} = 3.87$, vs.\ live $3.97$; fit uncertainties not propagated), formally retiring bare $\Delta_{\mathrm{cov}}^{-1}$ TT slopes as independent graviton evidence (Tier~D \#21). Extracting a continuum massless spin-2 propagator on live 4D CDT therefore remains an \textbf{unresolved open frontier}.
+\end{itemize}
+
+\paragraph{Manifold-preserving $k$-dipole 5-colored bipartite 4D MC and $\langle c_F \rangle$ stabilization.}
+Theorem \leanid{general_k_dipole_bipartite_chiral_and_maxwell_stiffness} (Module~68) formalizes topology-preserving colored $k$-dipole moves ($1 \le k \le 4$) on 5-colored bipartite 4D triangulations together with a local plaquette-length penalty coupling $\beta_{\mathrm{face}}$ suppressing long faces ($q \ge 8$) and enforcing an analytical lower bound on $\langle c_F \rangle$. Live Metropolis MC in \texttt{EXP-LP-065} (finite-sample detailed-balance relative discrepancy $1.17\%$ without error bars; $28/28$ configurations certified with $100\%$ $S^2$ edge links, $0$ odd loops, $0$ $w_2$ defects, $|\Tr(H^{1,3,5})| = 0$, and anticommutator residual $0.0$) compares $\beta_{\mathrm{face}} = 0$ against $\beta_{\mathrm{face}} = 2.5$:
+\begin{equation}
+  \begin{aligned}
+    \beta_{\mathrm{face}} = 0\text{ (2-switch, }N_4 = 1{,}637\text{)}: &\quad p(q \le 6) = 0.354,\;\; q_{\max} = 1{,}137,\;\; \langle c_F \rangle = +0.00002 \pm 0.00001, \\
+    \beta_{\mathrm{face}} = 2.5\text{ ($k$-dipole, }N_4 = 1{,}535\text{)}: &\quad p(q \le 6) = 0.990,\;\; q_{\max} = 8,\;\; \langle c_F \rangle = +0.05980 \pm 0.00023,
+  \end{aligned}
+  \label{eq:kdipole_antidilution}
+\end{equation}
+holding $\langle c_F \rangle$ stable across $N_4 = 205 \to 477 \to 991 \to 1{,}535$ ($+0.05899 \to +0.05980$)---an order-of-magnitude gain of $\sim 3 \times 10^3\times$ over the uncertain $\beta_{\mathrm{face}} = 0$ baseline ($2 \pm 1 \times 10^{-5}$) and above Module~68's analytical floor $0.04421$. \emph{Three caveats:} (i) $\beta_{\mathrm{face}} = 2.5$ is an explicit added penalty coupling; (ii) with $c_F(q=2) \approx 0.14$ and $c_F(q=4) \approx 0.020$, $\langle c_F \rangle = +0.0598$ implies roughly one-third of faces are degenerate $q = 2$ hinges, and neither $d_H$ nor $d_S$ was measured on this small ($N_4 \le 1{,}535$) ensemble to exclude a melonic branched-polymer phase; and (iii) this bipartite ensemble is distinct from the foliated CDT ensemble, so no single configuration currently exhibits both non-collapsed 4D CDT volume profiles and exact bipartite chirality.
+
+\paragraph{$S^1 \times S^3$ droplet relaxation audit (non-convergence disclosure).}
+Testing whether quenched-$(5,7)$ strictly-simplicial $S^1 \times S^3$ CDT ($\kappa_{0,\mathrm{eff}} = +3.127, \Delta_{\mathrm{eff}} = +0.648$, $T = 40$) localizes into a stalk-pinched $\cos^3$ de~Sitter droplet, \texttt{EXP-LP-065} compared uniform starts ($16\mathrm{k}$: $\mathrm{PR}_t = 0.827 \pm 0.003$; $32\mathrm{k}$: $\mathrm{PR}_t = 0.921 \pm 0.005$) against a pinched droplet seed ($\mathrm{PR}_{\mathrm{seed}} = 0.214$). The droplet seed relaxed to $\mathrm{PR}_t = 0.749 \pm 0.008$ ($\cos^3$ fit $R^2 = 0.444$, peak/trough $1.67$, exploratory $\Gamma_{3\mathrm{SL}} = 53.5$). Crucially, the seeded and uniform $16\mathrm{k}$ runs in \texttt{EXP-LP-065} still disagreed by $9\sigma$ ($0.749 \pm 0.008$ vs.\ $0.827 \pm 0.003$) with non-uniform peak/trough $1.67$, exposing a sampler discrepancy resolved in Section~\ref{sec:validated_cdt_qrc_mod71} (\texttt{EXP-LP-069}, Module~71).
+
+\paragraph{Gate~2B-DWF finite-lattice ($N \in \{32, 138\}$) 5D Shamir chiral localization prototype.}
+Module~68 (\leanid{five_d_shamir_domain_wall_chiral_zero_mode_and_mobility_edge} and \leanid{bochner_dipole_and_5d_domain_wall_substrate_bridge}) formalizes Shamir's 5D domain-wall operator~\cite{Kaplan1992,Shamir1993} with bulk domain-wall height assigned by the modeling ansatz $r_{\mathrm{sub}} = K_{4\mathrm{D}}/K_{5\mathrm{D}} = 0.5322$:
+\begin{equation}
+  M_5^{\mathrm{sub}} \;\equiv\; 1 - \frac{K_{4\mathrm{D}}}{K_{5\mathrm{D}}} = 0.4678 \in (0, 1),
+  \qquad
+  \kappa_{\mathrm{sub}} = -\ln r_{\mathrm{sub}} = 0.6307.
+  \label{eq:m5_sub_dwf}
+\end{equation}
+Because any $0 < M_5 < 2$ localizes standard hypercubic Shamir domain-wall modes (with the $r_W = 4/5$ 4-Diamond window extending to $2.211$ in Section~\ref{sec:r45_fermion}), $M_5^{\mathrm{sub}} = 0.468$ is a non-discriminating modeling ansatz (distinct from $M_5 = 1.0$ in Eq.~\eqref{eq:route_dprime_r45}). Because positive curvature on $S^4$ forbids exact 4D Dirac zero modes by Lichnerowicz's theorem, we operationally define $m_{\mathrm{res}}(L_5)$ via the midpoint-to-wall axial overlap of the lowest wall-localized eigenmodes. Exact sparse 5D diagonalizations across $L_5 = 4 \to 16$ (\texttt{EXP-LP-065}, $\gamma_5 R_5$-Hermiticity $< 10^{-13}$) give a finite-lattice localization prototype:
+\begin{itemize}
+  \item \textbf{Flat torus $3^4$ code check ($N_{4\mathrm{D}} = 81$):} $m_{\mathrm{res}}(L_5 = 4 \to 16) = 8.21 \times 10^{-2} \to 4.14 \times 10^{-5}$, $\kappa = 0.632$ (checking the free Shamir identity $\kappa = -\ln(1 - M_5) = 0.631$), $\langle\gamma_5\rangle = \pm 1.000$.
+  \item \textbf{Small curved simplicial $S^4$ ($Q_5$, $N_{4\mathrm{D}} = 32$, $w_2 = 0$):} $m_{\mathrm{res}} = 1.83 \times 10^{-1} \to 1.16 \times 10^{-6}$ ($5.2$ orders, $\kappa = 0.996$, deviating $+58\%$ from $\kappa_{\mathrm{sub}}$), $\langle\gamma_5\rangle = +0.989 / -0.987$.
+  \item \textbf{Small 4D CDT configuration ($N_{4\mathrm{D}} = 138$, $w_2 = 0$):} $m_{\mathrm{res}} = 2.68 \times 10^{-1} \to 1.58 \times 10^{-5}$ ($4.2$ orders, $\kappa = 0.809$, deviating $+28\%$ from $\kappa_{\mathrm{sub}}$), $\langle\gamma_5\rangle = +0.851 / -0.855$.
+  \item \textbf{Injected-disorder test and APE smoothing:} Injecting synthetic UV holonomy disorder $\sigma_{\mathrm{UV}}$ on these $N \in \{32, 138\}$ graphs degrades localization above $\sigma_{\mathrm{crit}} \approx 0.75$; applying APE smearing ($t_{\mathrm{flow}} = 0 \to 32$ at $\sigma_{\mathrm{UV}} = 1.50$) removes the injected noise: on $Q_5$, $m_{\mathrm{res}}(L_5 = 16)$ falls $12{,}513\times$ from $7.27 \times 10^{-3} \to 5.81 \times 10^{-7}$ (falling below the clean $1.16\times 10^{-6}$ value because smearing alters the underlying geometry; zero-mode wall weight $P_0: 0.15 \to 0.34$); on the $138$-simplex CDT graph, $m_{\mathrm{res}}(L_5 = 16)$ drops $3.7\times$ ($1.27 \times 10^{-2} \to 3.41 \times 10^{-3}$, $P_0: 0.14 \to 0.27$), floored at $\sim 3.4 \times 10^{-3}$ by residual $U(1)$ monopoles.
+\end{itemize}
+\emph{Phenomenological scope caveat:} This prototype operates on tiny lattices ($N \in \{32, 138\}$), retains both walls as a vector-like pair (non-perturbative mirror decoupling remains open), and $4.2\text{--}5.2$ orders of suppression at $L_5 = 16$ leaves $\sim 17$ orders to reach $m_e/M_{\mathrm{Pl}}$ if the lattice cutoff sits near $M_{\mathrm{Pl}}$ (requiring $L_5 \approx 80$ at $\kappa \approx 0.63$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig73_covariant_bochner_smearing_dipole_bipartite_and_5d_chiral_dwf.png}
+  \caption{Covariant Bochner smearing, manifold $k$-dipole MC, $S^1\times S^3$ droplet relaxation, and finite-lattice 5D Shamir DWF prototype (\texttt{EXP-LP-065}, Module~68). Top: APE smearing reduces $m_{\mathrm{cov}}$ to $0.078$ at $15\mathrm{k}$ ($1/m = 12.9 > N_4^{1/4} \approx 11.0$) but rises to $0.096\text{--}0.129$ at $30\mathrm{k}$ (gap NOT closed; bare $\Delta_{\mathrm{cov}}^{-1}$ TT slope subsequently retired by the \texttt{EXP-LP-069} Bochner white-noise null audit); manifold $k$-dipole MC ($\beta_{\mathrm{face}} = 2.5$, $N_4 \le 1{,}535$) stabilizes $\langle c_F \rangle = +0.0598$ ($\sim 3\times 10^3\times$ above $\beta_{\mathrm{face}}=0$). Bottom: archived $S^1 \times S^3$ droplet relaxation ($\mathrm{PR}_{\mathrm{seed}} = 0.214 \to 0.749$ vs.\ uniform $0.827$, $9\sigma$ unconverged; resolved on the validated engine in Section~\ref{sec:validated_cdt_qrc_mod71}) and finite-lattice ($N \in \{32, 138\}$) 5D Shamir DWF localization prototype under modeling ansatz $M_5^{\mathrm{sub}} = 0.468$.}
+  \label{fig:bochner_kdipole_dwf}
+\end{figure}
+
+
+%==============================================================================
+% PART II: ARCHIVED BENCHMARKS I & II PARTICLE PHYSICS (FROM SEC. 3)
+%==============================================================================
+
+\subsection{One-Loop Supertrace Census and Benchmark Selection Across \texorpdfstring{$\mathbb{N}^4$}{N4}}\label{subsec:generation_spectrum_uniqueness}
+
+\paragraph{General $N_g$-generation beta functions, supertrace bookkeeping, and $N_g$-invariance of $B$.}
+In the minimal 15-Weyl SM gauge-matter sector, each chiral generation comprises $15$ Weyl fermions ($30$ real fermionic degrees of freedom, or $16$ Weyl / $32$ real degrees of freedom when right-handed neutrinos $\nu_R$ are counted below $M_U$), while the minimal SM bosonic sector contributes $28$ real degrees of freedom ($12 \times 2 = 24$ transverse gauge polarizations plus $4$ real Higgs components). Imposing four-dimensional gauge-matter supertrace closure $\mathrm{Str}[1] = n_B - n_F = 0$ (removing the leading quartic vacuum divergence of the gauge-matter sector; Module~43, \leanid{sm_actual_supertrace_nonzero}; Module~49, \leanid{witness_specPlanckAdjoint_exact}) by adding $n_3$ real $SU(2)_L$ scalar triplets $(1, 3)_0$, $n_8$ real $SU(3)_c$ scalar octets $(8, 1)_0$, and $n_1$ real gauge-singlet scalars $(1, 1)_0$---fragments of $SU(5)$ adjoint and singlet representations---imposes the linear Diophantine constraint over $(N_g, n_3, n_8, n_1) \in \mathbb{N}^4$:
+\begin{align}
+  28 + 3 n_3 + 8 n_8 + n_1 &= 30 N_g \qquad \text{(15-Weyl: } 3 n_3 + 8 n_8 + n_1 = 30 N_g - 28\text{)}, \label{eq:str1_15weyl} \\
+  28 + 3 n_3 + 8 n_8 + n_1 &= 32 N_g \qquad \text{(16-Weyl, $+N_g \nu_R$: } 3 n_3 + 8 n_8 + n_1 = 32 N_g - 28\text{)}. \label{eq:str1_16weyl}
+\end{align}
+At $N_g = 3$, Eqs.~\eqref{eq:str1_15weyl}--\eqref{eq:str1_16weyl} reduce to $3 n_3 + 8 n_8 + n_1 = 62$ and $3 n_3 + 8 n_8 + n_1 = 68$.
+
+\emph{Supertrace bookkeeping disclosure.} Because $n_1$ acts as a slack variable, $\mathrm{Str}[1] = 0$ constrains nothing beyond $3 n_3 + 8 n_8 \le 30 N_g - 28$ until the ad hoc cap $n_1 \le 2$ is imposed, and that cap shifts under $\pm 1$ degree of freedom. Specifically, Eqs.~\eqref{eq:str1_15weyl}--\eqref{eq:str1_16weyl} exclude: (i) the 2 helicities of the massless graviton (which shift $62 \to 60$, making $(7,5)$ impossible with $n_1 = -1$ and moving the closest survivor to $(3,6,4,10)+\mathrm{grav}$ at $M_{\mathrm{thr}} = 6.58\,\mathrm{TeV}$), the radion, the Goldberger--Wise scalar, the modular field $\tau$ (2 real scalars), composite top partners, and the holographic $N = 15$ CFT species; (ii) whenever 3 right-handed neutrinos $\nu_R$ are present (as in Benchmark~II's 3-RHN $S_4$ Type-I seesaw), Eq.~\eqref{eq:str1_16weyl} applies instead, where $n_1 \le 2$ selects $(3,9,5,1)$ at $M_{\mathrm{thr}} = 3.95\,\mathrm{EeV}$ rather than Witness~B---preserving Witness~B's gauge running requires relaxing $n_1 \le 2$ to $(3,7,5,7)$ (6 additional real scalar partners of $3\nu_R$); and (iii) any hidden bulk singlets added to lower $k/M_5$. Thus Eq.~\eqref{eq:str1_15weyl} is a \emph{conditional 15-Weyl gauge-matter ansatz} specific to Benchmark~I, not a complete gravitational-plus-bulk degree-of-freedom count.
+
+Above a common threshold scale $M_{\mathrm{thr}}$ where the real adjoint scalars enter the running (treating the triplets and octets as degenerate at a single effective threshold), the GUT-normalized one-loop gauge beta coefficients for arbitrary $N_g, n_3, n_8 \in \mathbb{N}$ are
+\begin{equation}
+  b_1(N_g) = \frac{4}{3} N_g + \frac{1}{10}, \qquad
+  b_2(N_g, n_3) = -\frac{43}{6} + \frac{4}{3} N_g + \frac{1}{3} n_3, \qquad
+  b_3(N_g, n_8) = -11 + \frac{4}{3} N_g + \frac{1}{2} n_8,
+  \label{eq:beta_gen}
+\end{equation}
+since real $(1,3)_0$ and $(8,1)_0$ scalars carry zero hypercharge ($\Delta b_1 = 0$) and Dynkin indices $T(\mathrm{adj}_{SU(2)}) = 2$, $T(\mathrm{adj}_{SU(3)}) = 3$, contributing $\Delta b_2 = \tfrac{1}{6} T(\mathrm{adj}_{SU(2)}) n_3 = \tfrac{1}{3} n_3$ and $\Delta b_3 = \tfrac{1}{6} T(\mathrm{adj}_{SU(3)}) n_8 = \tfrac{1}{2} n_8$. Because every chiral SM generation fills a complete $\mathbf{10} \oplus \mathbf{\bar{5}}$ multiplet of $SU(5)$, the generation shift $+\tfrac{4}{3} N_g$ cancels identically in every pairwise beta difference:
+\begin{equation}
+  b_2(N_g, n_3) - b_3(N_g, n_8) = \frac{115 + 10 n_3 - 15 n_8}{30}, \qquad
+  b_1(N_g) - b_2(N_g, n_3) = \frac{218 - 10 n_3}{30}.
+\end{equation}
+Since $218 \equiv 8 \pmod{10}$, the denominator never vanishes over $\mathbb{N}$ (Module~60, \leanid{ten_mul_nat_ne_218}), and the one-loop $SU(5)$ unification ratio is identically independent of $N_g$ (Module~60, \leanid{bRatioAdj_eq}; Module~61, \leanid{bRatioGen_ng_invariance}):
+\begin{equation}
+  B(N_g, n_3, n_8) \equiv \frac{b_2(N_g, n_3) - b_3(N_g, n_8)}{b_1(N_g) - b_2(N_g, n_3)}
+  = \frac{115 + 10 n_3 - 15 n_8}{218 - 10 n_3}.
+  \label{eq:bRatioGen}
+\end{equation}
+From PDG 2024 electroweak inputs at $M_Z = 91.1876\,\mathrm{GeV}$~\cite{PDG2024}---$\alpha_{\mathrm{em}}^{-1}(M_Z) = 127.951 \pm 0.009$, $\sin^2 \theta_W(M_Z) = 0.23122 \pm 0.00004$, and $\alpha_s(M_Z) = 0.1180 \pm 0.0009$---the GUT-normalized inverse couplings are $(\alpha_1^{-1}, \alpha_2^{-1}, \alpha_3^{-1})(M_Z) = (59.01970 \pm 0.00516,\, 29.58483 \pm 0.00552,\, 8.47458 \pm 0.06464)$, yielding the observed coupling-gap ratio
+\begin{equation}
+  B_{\mathrm{obs}}(M_Z) \equiv \frac{\alpha_2^{-1}(M_Z) - \alpha_3^{-1}(M_Z)}{\alpha_1^{-1}(M_Z) - \alpha_2^{-1}(M_Z)} = 0.71719 \pm 0.00223.
+  \label{eq:B_obs}
+\end{equation}
+Because the pure SM runs with $B_{\mathrm{SM}} = 115/218 \approx 0.52752 < B_{\mathrm{obs}}(M_Z)$, exact one-loop three-coupling unification at a scale $M_U > M_{\mathrm{thr}} > M_Z$ requires $B(N_g, n_3, n_8) > B_{\mathrm{obs}}(M_Z) = 0.71719$ (in our Lean one-loop census we impose the slightly stricter rational cut $B(N_g, n_3, n_8) > 0.7172 > B_{\mathrm{obs}}(M_Z)$; Module~49, \leanid{two_threshold_exact_B_match}). Note that imposing a fixed one-loop central-value cut before two-loop integration excludes near-boundary one-loop candidates such as $(3,5,3,23)$ ($B = 5/7 = 0.7143$, $1.3\sigma$ below $B_{\mathrm{obs}}$), so a complete two-loop error-banded census remains a useful refinement.
+
+\paragraph{Complete one-loop Diophantine and asymptotic-freedom classification across $\mathbb{N}^4$.}
+Combining Eqs.~\eqref{eq:str1_15weyl}--\eqref{eq:bRatioGen} with strict non-Abelian asymptotic freedom ($b_2(N_g, n_3) < 0$ and $b_3(N_g, n_8) < 0$) and the rational one-loop cut $B > 7172/10000$ yields an exact algebraic classification over all $N_g \in \mathbb{N}$ (Module~61, \leanid{generation_ceiling_singlet_wall_and_ng2_cp_necessity} and \leanid{joint_generation_spectrum_uniqueness_15weyl_and_16weyl}):
+\begin{itemize}
+  \item \textbf{$N_g \ge 6$ (asymptotic-freedom ceiling):} For every $N_g \ge 6$ and every $n_3 \in \mathbb{N}$, $b_2(N_g, n_3) \ge \tfrac{5}{6} + \tfrac{n_3}{3} > 0$. Even the pure SM ($n_3 = 0$) loses $SU(2)_L$ asymptotic freedom, leaving zero solutions in both the $15$-Weyl and $16$-Weyl sectors.
+  \item \textbf{$N_g = 5$ (one-loop unification no-go for all $n_1 \in \mathbb{N}$):} Requiring $b_2(5, n_3) = -\tfrac{1}{2} + \tfrac{n_3}{3} < 0$ forces $n_3 \le 1$, which bounds $B(5, n_3, n_8) \le B(5, 1, 0) = \tfrac{125}{208} \approx 0.6010 < 0.7172$. Hence $N_g = 5$ has zero one-loop unification solutions for any $n_1$.
+  \item \textbf{$N_g = 4$ (singlet-explosion wall):} Requiring $b_2(4, n_3) = -\tfrac{11}{6} + \tfrac{n_3}{3} < 0$ forces $n_3 \le 5$, and $B(4, n_3, n_8) > 0.7172$ further forces $n_8 \le 2$ and $3 n_3 + 8 n_8 \le 31$, implying
+  \begin{equation}
+    n_1 \ge 61 \quad (15\text{-Weyl: } 3 n_3 + 8 n_8 + n_1 = 92), \qquad
+    n_1 \ge 69 \quad (16\text{-Weyl: } 3 n_3 + 8 n_8 + n_1 = 100),
+  \end{equation}
+  yielding $6$ unconstrained solutions in each sector ($61 \le n_1 \le 83$ for $15$-Weyl, $69 \le n_1 \le 91$ for $16$-Weyl) and zero solutions for $n_1 \le 60$.
+  \item \textbf{$N_g = 0$ and $N_g = 1$ (exclusion):} $N_g = 0$ is impossible ($28 + 3 n_3 + 8 n_8 + n_1 \ge 28 > 0$). For $N_g = 1$, $3 n_3 + 8 n_8 + n_1 = 2$ (15-Weyl) forces $n_3 = n_8 = 0$, giving $B(1, 0, 0) = 115/218 \approx 0.5275 < 0.7172$ ($B \le 125/208 < 0.7172$ in $16$-Weyl).
+  \item \textbf{$N_g = 2$ (empirical necessity of $N_g \ge 3$):} Diophantine $\mathrm{Str}[1] = 0$, asymptotic freedom, and $B > 0.7172$ do \emph{not} exclude $N_g = 2$ at one loop: the $15$-Weyl equation $3 n_3 + 8 n_8 + n_1 = 32$ admits $14$ AF+$B$ solutions ($18$ in $16$-Weyl), including $(2, 5, 2, 1)$ ($B = 45/56 = 0.8036$). While Module~41 certifies the classic Kobayashi--Maskawa / Jarlskog identity~\cite{KobayashiMaskawa1973,Jarlskog1985} that the CKM quark CP phase count $(N_g - 1)(N_g - 2)/2$ vanishes for $N_g \le 2$ ($\forall U \in U(2),\, J(U) \equiv 0$, vs.\ $J(\mathrm{DFT}_3) = \sqrt{3}/18 \ne 0$ at $N_g = 3$), CP violation in Majorana neutrino, strong-CP, or scalar sectors can still occur at $N_g = 2$ (and baryogenesis in Section~\ref{sec:neutrinos_leptogenesis} proceeds via leptogenesis rather than CKM CP). We therefore treat $N_g \ge 3$ as an \textbf{empirical input} required by observed CKM quark CP violation and LEP $Z$-width measurements~\cite{LEP2006Zpole} (independently, all $14$ two-loop $N_g = 2$ solutions also fall below the Super-Kamiokande $M_U$ benchmark in Table~\ref{tab:gen_spectrum_47}).
+  \item \textbf{Conditional one-loop uniqueness under $N_g \ge 3$ and $n_1 \le 2$ (Benchmark~I only):} Imposing empirical $N_g \ge 3$ and minimal-singlet closure $n_1 \le 2$ in the $15$-Weyl sector collapses the infinite lattice $\mathbb{N}^4$ to a unique four-tuple (Module~60, \leanid{diophantine_uniqueness_witness_b_n1_le_2}; Module~61, \leanid{joint_generation_spectrum_uniqueness_15weyl_and_16weyl}):
+  \begin{equation}
+    \begin{aligned}
+      &N_g \ge 3 \;\wedge\; n_1 \le 2 \;\wedge\; 28 + 3 n_3 + 8 n_8 + n_1 = 30 N_g \\
+      &\quad \wedge\; b_2(N_g, n_3) < 0 \;\wedge\; b_3(N_g, n_8) < 0 \;\wedge\; B(N_g, n_3, n_8) > 0.7172 \\
+      &\quad \Longleftrightarrow\; (N_g, n_3, n_8, n_1) = (3, 7, 5, 1).
+    \end{aligned}
+    \label{eq:joint_uniqueness_N4}
+  \end{equation}
+  At $N_g = 3$ with $n_1 = 1$, $3 n_3 + 8 n_8 + 1 = 62$ has only two solutions in $\mathbb{N}^2$: \textbf{Witness~B} $(3, 7, 5, 1)$ ($b_2 = -\tfrac{5}{6}$, $b_3 = -\tfrac{9}{2}$, $B = \tfrac{55}{74} \approx 0.74324 > 0.7172$) and $(3, 15, 2, 1)$ ($b_2 = +\tfrac{11}{6} > 0$, non-AF). The sole AF solutions at $n_1 = 0$ and $n_1 = 2$ are $(3, 2, 7, 0)$ ($B = 0.1515$) and $(3, 4, 6, 2)$ ($B = 0.3652$). In the $16$-Weyl ($+3\nu_R$) companion relevant to Benchmark~II, $n_1 = 1$ selects $(3, 9, 5, 1)$ ($B = 65/64$, $M_{\mathrm{thr}} = 3.95\,\mathrm{EeV}$), whereas Witness~B's gauge running corresponds to the $n_1 = 7$ slice $(3, 7, 5, 7)$ (Module~60, \leanid{diophantine_classification_16weyl}).
+\end{itemize}
+
+\paragraph{One-loop scale lock, curved-4D Dynkin universality, and two-loop Machacek--Vaughn audit across all $47$ one-loop candidates.}
+For Witness~B $(3, 7, 5, 1)$ with a single degenerate threshold $M_{\mathrm{thr}}$, the two-stage one-loop running equations $\alpha_i^{-1}(M_U) = \alpha_i^{-1}(M_Z) - \tfrac{b_i^{\mathrm{SM}}}{2\pi} t_{\mathrm{thr}} - \tfrac{b_i^{\mathrm{adj}}}{2\pi} t_{\mathrm{gap}}$ form a nonsingular $2 \times 2$ linear system with exact Jacobian determinant (Module~60, \leanid{witness_b_unification_scales_uniquely_determined})
+\begin{equation}
+  \det J_{\mathrm{WB}} = (b_1^{\mathrm{SM}} - b_2^{\mathrm{SM}})\bigl(b_2^{\mathrm{adj}}(7) - b_3^{\mathrm{adj}}(5)\bigr) - \bigl(b_1^{\mathrm{adj}} - b_2^{\mathrm{adj}}(7)\bigr)(b_2^{\mathrm{SM}} - b_3^{\mathrm{SM}}) = \frac{116}{15} \ne 0.
+  \label{eq:det_116_15}
+\end{equation}
+Under this degenerate-threshold ansatz, the three measured gauge couplings $(\alpha_1, \alpha_2, \alpha_3)(M_Z)$ trade one-for-one against $(M_{\mathrm{thr}}, M_U, \alpha_U^{-1})$, with $M_Z < M_{\mathrm{thr}} < M_U$ holding iff $\tfrac{115}{218} < B_{\mathrm{obs}} < \tfrac{55}{74}$ and slope $\mathrm{d}\ln M_U / \mathrm{d}\ln M_{\mathrm{thr}} = -\tfrac{35}{74} < 0$. On curved 4D $S^4$ triangulations (\texttt{EXP-LP-047}, Module~49 \leanid{curved_foam_induced_stiffness_dynkin_universal}), the leading quadratic induced polarization $\Pi_2(G)/T(R)$ is identical across $U(1)$, $SU(2)_{\mathrm{fund}}$, $SU(3)_{\mathrm{fund}}$, and $SU(2)_{\mathrm{adj}}$ to $3.63 \times 10^{-10}$ (while $\mathcal{O}(g^4)$ terms split by representation: $\Pi_4/\Pi_2 = -0.1035, -0.0605, -0.0475, -0.1898$). As expected from group theory, $\Pi_2 \propto T(R)$ holds for any gauge-invariant regulator; ensuring universal $SU(5)$ bare couplings at $M_U$ still assumes that the split triplets and octets do not introduce large non-universal UV threshold corrections.
+
+\emph{Unconstrained $n_1 \ge 3$ and two-loop survival census.} Dropping minimal-singlet closure $n_1 \le 2$ leaves \textbf{47} one-loop AF + $B > 0.7172$ solutions across $\mathbb{N}^4$ in the 15-Weyl sector: $14$ at $N_g = 2$, $27$ at $N_g = 3$, and $6$ at $N_g = 4$. In \texttt{EXP-LP-047}, \texttt{EXP-LP-058}, and \texttt{EXP-LP-059}, we integrate the 4D two-loop Machacek--Vaughn~\cite{MachacekVaughn1983,MachacekVaughn1984,MachacekVaughn1985} gauge--Yukawa RGEs (including $y_{t,b,\tau}$ feedback and $\Delta B_{22} = \tfrac{28}{3} n_3$, $\Delta B_{33} = 21 n_8$) across all 47 candidates from PDG~2024 inputs at $M_Z$ (Table~\ref{tab:gen_spectrum_47}).
+
+\begin{table}[htbp]
+\centering
+\caption{Two-loop 4D Machacek--Vaughn~\cite{MachacekVaughn1983,MachacekVaughn1984,MachacekVaughn1985} PDG~2024~\cite{PDG2024} unification census across all 47 unconstrained one-loop AF ($b_2, b_3 < 0$) and $B > 0.7172$ solutions of the 15-Weyl $\mathrm{Str}[1] = 0$ equation $28 + 3 n_3 + 8 n_8 + n_1 = 30 N_g$ over $\mathbb{N}^4$, plus key 16-Weyl ($+3\nu_R$) slices (\texttt{EXP-LP-047}, \texttt{058}, \texttt{059}; Modules~60--61). Super-K benchmark uses $M_U \ge 5 \times 10^{15}\,\mathrm{GeV}$~\cite{SuperK2020}; EWPT and $\epsilon_K$ columns assume the identification $M_{\mathrm{thr}} \equiv \Lambda_{\mathrm{IR}}$.}
+\label{tab:gen_spectrum_47}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Sector / $(N_g, n_3, n_8, n_1)$ & \# & $B_{1\mathrm{L}}$ & $M_{\mathrm{thr}}$ [GeV] & $M_U$ [GeV] & $\alpha_U^{-1}$ & Super-K & Status ($M_{\mathrm{thr}} \equiv \Lambda_{\mathrm{IR}}$) \\
+\midrule
+$N_g = 0, 1$ & $0$ & $\le 0.528$ & --- & --- & --- & --- & Excluded ($28>0$ / $B < 0.7172$) \\
+$N_g = 2$ (all $14$) & $14$ & $0.77\text{--}1.82$ & $\ge 1.31 \times 10^6$ & $\le 9.47 \times 10^{14}$ & $45.7\text{--}46.5$ & 0/14 & Fail SK, LEP $N_\nu$, CKM CP \\
+\quad e.g.\ $(2, 5, 2, 1)$ & $(1)$ & $0.8036$ & $6.82 \times 10^6$ & $9.47 \times 10^{14}$ & $45.70$ & Fail & Max $M_U$ at $N_g = 2$ \\
+\midrule
+$N_g = 3$ (all $27$) & $27$ & $0.73\text{--}1.60$ & $6.6\!\times\!10^3\text{--}3.5\!\times\!10^{11}$ & $1.8\!\times\!10^{14}\text{--}4.2\!\times\!10^{17}$ & $35.4\text{--}40.5$ & \textbf{3/27} & 3 SK survivors below \\
+\quad \textbf{Witness~B $(3, 7, 5, 1)$} & $\mathbf{(1)}$ & $\mathbf{0.7432}$ & $\mathbf{2.23 \times 10^4}$ & $\mathbf{4.18 \times 10^{17}}$ & $\mathbf{35.37}$ & \textbf{Pass} & Benchmark~I (15-Weyl, $n_1 \le 2$); clears EWPT/$\epsilon_K$ \\
+\quad $(3, 7, 4, 9)$ & $(1)$ & $0.8446$ & $4.03 \times 10^7$ & $7.86 \times 10^{15}$ & $38.01$ & Pass & Disfavored: $40\,\mathrm{PeV}$ ($\Delta_{\mathrm{IR}}\!\sim\!10^{10}$) \\
+\quad $(3, 6, 4, 12)$ & $(1)$ & $0.7278$ & $6.58 \times 10^3$ & $8.29 \times 10^{16}$ & $36.44$ & Pass & $\chi^2 = 4.24$ vs.\ BF (SM $4.17$), $13.9\%$ $\epsilon_K$ \\
+\quad Other $24$ at $N_g = 3$ & $(24)$ & $0.77\text{--}1.60$ & $1.4\!\times\!10^6\text{--}3.5\!\times\!10^{11}$ & $1.8\!\times\!10^{14}\text{--}3.0\!\times\!10^{15}$ & $38.6\text{--}40.5$ & 0/24 & Below $5 \times 10^{15}\,\mathrm{GeV}$ SK cut \\
+\midrule
+$N_g = 4$ ($61 \le n_1 \le 83$) & $6$ & $0.77\text{--}0.98$ & $1.6\!\times\!10^6\text{--}2.7\!\times\!10^9$ & $2.2\!\times\!10^{14}\text{--}1.5\!\times\!10^{15}$ & $32.7\text{--}34.4$ & 0/6 & Fail SK ($M_U \le 0.30\times$ cut), LHC Higgs \\
+$N_g = 5, \ge 6$ & $0$ & $\le 0.601$ & --- & --- & --- & --- & Excluded ($B < 0.7172$ / AF) \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{16-Weyl ($+3\nu_R$) fixed-singlet slices at $N_g = 3$ ($3 n_3 + 8 n_8 + n_1 = 68$, relevant to Benchmark~II):}} \\
+\quad $(3, 9, 5, 1)$ [$n_1 = 1$] & $(1)$ & $1.0156$ & $3.95 \times 10^9$ & $5.87 \times 10^{15}$ & $38.20$ & Pass & Disfavored: $3.95\,\mathrm{EeV}$ threshold \\
+\quad $(3, 7, 5, 7)$ [$n_1 = 7$] & $(1)$ & $0.7432$ & $2.23 \times 10^4$ & $4.18 \times 10^{17}$ & $35.37$ & Pass & Same gauge RG as Witness~B (relaxes $n_1 \le 2$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:gen_spectrum_47} clarifies the exact selection logic:
+\begin{enumerate}
+  \item All $14$ $N_g = 2$ and all $6$ $N_g = 4$ candidates fall below the Super-Kamiokande $M_U = 5 \times 10^{15}\,\mathrm{GeV}$ 4D benchmark~\cite{SuperK2020} ($M_U \le 9.47 \times 10^{14}\,\mathrm{GeV}$ at $N_g = 2$, $M_U \le 1.51 \times 10^{15}\,\mathrm{GeV}$ at $N_g = 4$); $N_g = 2$ violates LEP $N_\nu$~\cite{LEP2006Zpole} and CKM CP, while $N_g = 4$ is independently excluded by LHC Higgs production/decay rates~\cite{PDG2024} (and LEP $N_\nu$ for a light $\nu_4$).
+  \item Among the $27$ candidates at $N_g = 3$, $24/27$ fall below $M_U = 5 \times 10^{15}\,\mathrm{GeV}$ (reaching up to $3.01 \times 10^{15}\,\mathrm{GeV}$, within a factor $1.7$ of the benchmark, so heavy GUT-threshold and $O(M_U/\bar{M}_{\mathrm{Pl}})$ gravitational operators make those eliminations soft rather than absolute). Exactly \textbf{3/27} candidates survive the two-loop Super-K cut: $(3, 7, 5, 1)$, $(3, 7, 4, 9)$, and $(3, 6, 4, 12)$.
+  \item Selecting \textbf{Witness~B $(3, 7, 5, 1)$} over $(3, 7, 4, 9)$ and $(3, 6, 4, 12)$ requires either minimal-singlet closure ($n_1 \le 2$ in 15-Weyl) or Benchmark~I's identification $M_{\mathrm{thr}} \equiv \Lambda_{\mathrm{IR}}$: $(3, 7, 4, 9)$ sits at $M_{\mathrm{thr}} = 40.3\,\mathrm{PeV}$ ($\Delta_{\mathrm{IR}} \sim 10^{10}$), while $(3, 6, 4, 12)$ ($M_{\mathrm{thr}} = 6.58\,\mathrm{TeV}$) has a lower $13.9\%$ anarchic $\epsilon_K$ survival (though in EWPT its $\chi^2 = 4.24$ vs.\ best fit is barely distinguishable from the SM point's $\chi^2 = 4.17$, and under the archived nominal $f_H = 2.2\,\mathrm{TeV}$ Benchmark~II scale $\Lambda_{\mathrm{IR}} = 4.4\,\mathrm{TeV}$ it sat closer to $\Lambda_{\mathrm{IR}}$ than $22.27\,\mathrm{TeV}$ did).
+\end{enumerate}
+For Witness~B $(3, 7, 5, 1)$, 4D two-loop Machacek--Vaughn running lifts the one-loop threshold ($1.97\,\mathrm{TeV}$) by $+1.053\,\mathrm{dex}$ ($\times 11.3$) to the central benchmark
+\begin{equation}
+  \begin{gathered}
+    M_{\mathrm{thr}} = 22.27\,\mathrm{TeV} \;\; (\text{central}; \;[16.1, 30.8]\,\mathrm{TeV}\text{ from }\pm 1\sigma\ \alpha_s,\;\text{UV threshold sensitive}), \\
+    M_U = 4.18 \times 10^{17}\,\mathrm{GeV} \; (83.5\times\text{ above }5\!\times\!10^{15}\,\mathrm{GeV}), \\
+    \alpha_U^{-1} = 35.37 \;\; (\max\alpha_i|_{>M_{\mathrm{thr}}} = 0.0674).
+  \end{gathered}
+  \label{eq:witness_b_2loop}
+\end{equation}
+\emph{Essential RG, 5D holographic, and multiplet-splitting caveats (\texttt{EXP-LP-047}, \texttt{067}):} Four limitations govern Eq.~\eqref{eq:witness_b_2loop}: (i) \emph{4D proxy vs.\ 5D holographic running}: integrating 4D Machacek--Vaughn equations for 13 decades above $\Lambda_{\mathrm{IR}}$ treats the Higgs and top as elementary and ignores KK gauge modes ($54.6\,\mathrm{TeV}$ in Archived Benchmark~I, $10.78\,\mathrm{TeV}$ in archived $f_H = 2.2\,\mathrm{TeV}$ Benchmark~II, and $32.8\,\mathrm{TeV}$ at $f_H = 6.69\,\mathrm{TeV}$) and composite top partners; in particular, in the archived $f_H = 2.2\,\mathrm{TeV}$ baseline $m_{\mathrm{KK}} = 10.78\,\mathrm{TeV} < M_{\mathrm{thr}} = 22.27\,\mathrm{TeV}$ invalidated pure 4D running already below $M_{\mathrm{thr}}$ (at $f_H = 6.69\,\mathrm{TeV}$, $m_{\mathrm{KK}} = 32.8\,\mathrm{TeV} > M_{\mathrm{thr}}$, though a self-consistent holographic Planck-brane running analysis~\cite{Pomarol2000,RandallSchwartz2001} remains an open calculation); (ii) \emph{Parametric sign and UV-threshold sensitivity (\texttt{EXP-LP-067} Part~4B)}: exact differentiation of Eq.~\eqref{eq:det_116_15} gives $\partial\ln M_{\mathrm{thr}}/\partial\alpha_3^{-1} = +4.01$ at 1-loop and $+5.01$ at 2-loop (equivalently $\partial\ln M_{\mathrm{thr}}/\partial\alpha_s = -287.9$ at 1-loop and $-359.6$ at 2-loop, moving $M_{\mathrm{thr}} = 30.76 \to 22.27 \to 16.10\,\mathrm{TeV}$ across $\alpha_s = 0.1171 \to 0.1180 \to 0.1189$). Because $M_U = 0.17\,\bar{M}_{\mathrm{Pl}}$, $O(1)$ GUT-threshold or gravitational dimension-5 shifts to $\alpha_i^{-1}$ can shift $M_{\mathrm{thr}}$ by $e^{\pm 4}$--$e^{\pm 5}$ (rendering $M_{\mathrm{thr}} = 22.27\,\mathrm{TeV}$ a central benchmark rather than a tightly controlled prediction), and distinct scales $M_3 \ne M_8$ open a one-parameter family; (iii) \emph{Doublet--triplet/adjoint splitting and warped proton decay}: keeping 7 triplets and 5 octets light at $10^{-13} M_U$ requires a multiplet-splitting mechanism, and in a warped orbifold GUT where KK $X/Y$ modes sit near $m_{\mathrm{KK}}$ ($10.78\,\mathrm{TeV}$ in archived $f_H = 2.2\,\mathrm{TeV}$ Benchmark~II; $32.8\,\mathrm{TeV}$ at $f_H = 6.69\,\mathrm{TeV}$), avoiding rapid proton decay requires an explicit baryon symmetry beyond high $M_U$; and (iv) \emph{Discrete flat-layer coarseness (Archived Benchmark~I dictionary only; superseded in R10 by $N_5 = 6/9$ in Sections~\ref{sec:four_diamond_matching_static_control_mod74}--\ref{sec:living_clifford_clr_showdown_mod76_77})}: in the archived flat-stack relation $\alpha_U^{-1} = \tfrac{2}{\pi} c_F N_5$ (cf.~\cite{DienesDudasGherghetta1999}), Witness~B required continuous $N_5^* = 34.901$ ($24\mathrm{D}$ bulk; $\alpha_{\mathrm{em}}^{-1}(M_Z) = 127.951, \sin^2\theta_W = 0.23122$ inputs), where rounding to integer $N_5 = 35$ misses $\alpha_{\mathrm{em}}^{-1}$ by $\approx 0.26$ ($10\%$ of the $2.64\text{--}2.70$ layer step, $+29.1\sigma$ at $M_Z$). In R10, this archived $N_5^* \approx 35$ stack relation is replaced by direct 4-Diamond Dashen--Gross matching at $N_5 = 6/9$ (Table~\ref{tab:geometry_map}).
+
+% ============================================================================
+\subsection{Flat-5D Casimir No-Go, Warped \texorpdfstring{$\mathrm{AdS}_5$}{AdS5} Goldberger--Wise Backreaction, and \texttt{Spine.clr} Boundary Corridors}\label{subsec:warped_gw_clr}
+
+\paragraph{Direct $r_W = 4/5$ flat-5D Casimir stabilization no-go.}
+Balancing a flat-5D bulk cosmological tension $\Lambda_5 L$ against the one-loop Casimir energy $C_5 / L^4$ of bulk $r_W = 4/5$ $4$-Diamond fermions on $S^1$, $V_{\mathrm{cas},5}(L) = \Lambda_5 L + C_5 / L^4$ ($\Lambda_5, C_5 > 0$), Module~53 (\leanid{casimir_5d_flat_unique_min}, \leanid{flat_casimir_hierarchy_tuning_nogo}) proves a global minimum at $L_{\mathrm{cas}} = (4 C_5 / \Lambda_5)^{1/5}$ with quintic scaling
+\begin{equation}
+  L_{\mathrm{cas}} \ge N_{\mathrm{target}} \;\Longleftrightarrow\; \frac{4 C_5}{\Lambda_5} \ge N_{\mathrm{target}}^5 \qquad \Longrightarrow \qquad
+  L_{\mathrm{cas}} \ge 35 \;\Longleftrightarrow\; \frac{4 C_5}{\Lambda_5} \ge 35^5 = 52{,}521{,}875.
+  \label{eq:flat_casimir_nogo}
+\end{equation}
+Direct lattice computation of the $r_W = 4/5$ $4$-Diamond transfer-matrix Casimir energy in \texttt{EXP-LP-051} (agreeing with $\ln\det$ to $1.08 \times 10^{-11}$, matching continuum $C_5^{\mathrm{Dirac,P}} = +3\zeta(5)/\pi^2 = +0.31519$ per Dirac mode, $C_5^{24\mathrm{D}} = 7.565$, to $0.29\%$ by $N_5 = 100$) sharpens this obstruction:
+\begin{itemize}
+  \item For massless periodic bulk fermions at $\Lambda_5 = 1$, $L_{\mathrm{cas}} = 1.978$ ($2.540$ per unit cell); reaching $N_5 = 35$ demands $\Lambda_5 = 5.761 \times 10^{-7}$ (ratio $4 C_5 / \Lambda_5 = 5.252 \times 10^7$, or $1/\Lambda_5 = 1.74 \times 10^6$).
+  \item For the massive $M_5 = 1$ Kaplan domain-wall bulk ($\gamma_{\mathrm{bulk}} = 0.7159$ grid minimum, $0.7314$ Casimir fit), exponential Yukawa suppression drives $\Lambda_5 = 2.649 \times 10^{-13}$ ($1/\Lambda_5 = 3.775 \times 10^{12}$).
+\end{itemize}
+Flat-5D Casimir stabilization is therefore strongly disfavored by naturalness as an origin of $N_5 \simeq 35$.
+
+\paragraph{Warped $\mathrm{AdS}_5$ Goldberger--Wise stabilization and coupled DFGK backreaction.}
+Embedding the $5\mathrm{D}$ bulk on a slice of $\mathrm{AdS}_5$, $\mathrm{d}s^2 = e^{-2 A(y)} \eta_{\mu\nu} \mathrm{d}x^\mu \mathrm{d}x^\nu - \mathrm{d}y^2$ with $A(y) = k y$ on $y \in [0, L]$~\cite{RandallSundrum1999}, replaces power-law Casimir tuning with the Goldberger--Wise (GW) mechanism~\cite{GoldbergerWise1999}. A bulk scalar $\Phi(y)$ of mass $m$ satisfies $\Phi'' - 4 k \Phi' - k^2 \varepsilon(4 + \varepsilon) \Phi = 0$, where $\varepsilon = \sqrt{4 + m^2/k^2} - 2 \approx m^2/(4 k^2)$, subject to UV and IR boundary values $\Phi(0) = v_0$ and $\Phi(L) = v_L$ ($0 < v_L < v_0$). Integrating by parts yields the exact on-shell potential in terms of $u \equiv e^{-k L}$ (Module~53, \leanid{gw_5d_bulk_ode_and_exact_potential}):
+\begin{equation}
+  V_{\mathrm{GW}}^{\mathrm{exact}}(u) = k \varepsilon v_0^2 + k \frac{(4 + 2\varepsilon)\, u^4 (v_L - v_0 u^\varepsilon)^2}{1 - u^{4 + 2\varepsilon}} - k \varepsilon u^4 v_L^2.
+  \label{eq:V_GW_exact}
+\end{equation}
+Dropping the UV offset and compensating $-k\varepsilon u^4 v_L^2$ by the RS1 IR brane-tension counterterm leaves $V_{\mathrm{GW}}^{\mathrm{lead}}(u) = c u^4 (v_L - v_0 u^\varepsilon)^2$, whose unique global minimum on $(0, 1)$ lies at (Module~53, \leanid{gw_leading_unique_global_min})
+\begin{equation}
+  u_{\mathrm{GW}} = \left(\frac{v_L}{v_0}\right)^{1/\varepsilon}, \qquad
+  k L_{\mathrm{GW}} = \frac{1}{\varepsilon} \ln\!\left(\frac{v_0}{v_L}\right), \qquad
+  \frac{\mathrm{d}^2 V_{\mathrm{GW}}^{\mathrm{lead}}}{\mathrm{d} u^2}\Big|_{u_{\mathrm{GW}}} = 2 c \varepsilon^2 v_L^2 u_{\mathrm{GW}}^2 > 0.
+  \label{eq:kL_GW}
+\end{equation}
+For $m/k = 1/2$ ($\varepsilon_{1/2} = (\sqrt{17}-4)/2 = 0.061553$) and $v_0 / v_L = 10$, Eq.~\eqref{eq:kL_GW} gives $k L_{\mathrm{lead}}^* = 37.408$ ($u^* = 5.67 \times 10^{-17}$), while the uncompensated potential~\eqref{eq:V_GW_exact} minimizes at $k L_{\mathrm{exact}}^* = 35.766$ ($u^* = 2.93 \times 10^{-16}$)---both inside the kernel-certified interval $35 < k L^* < 38$ (Module~53, \leanid{gw_O1_hits_N5_35_to_38}; verified to $3.39 \times 10^{-14}$ profile accuracy in \texttt{EXP-LP-051}).
+
+Solving the coupled $5\mathrm{D}$ Einstein--scalar DFGK superpotential system~\cite{DFGK2000} across $\beta_{\mathrm{back}} \equiv \kappa_5^2 v_0^2 / 6 \in [0, 0.30]$ (\texttt{EXP-LP-051}, residuals $\le 2.07 \times 10^{-15}$) shows that at $\beta_{\mathrm{back}} = 0.20$, $A(L^*)$ shifts from $37.4083$ to $37.3093$ ($\Delta A = -0.0990$, $-0.265\%$). For a small illustrative IR backreaction parameter $\beta_L \equiv \beta_{\mathrm{back}}(v_L/v_0)^2 = 0.01$, the radion mass scales as $m_{\mathrm{rad}} / \Lambda_{\mathrm{IR}} \approx 0.00711$: at Benchmark~I ($\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$) this gives $m_{\mathrm{rad}} \simeq 158\,\mathrm{GeV}$, while at the archived nominal Benchmark~II scale ($\Lambda_{\mathrm{IR}} = 4.4\,\mathrm{TeV}$, corresponding to $k L_{\bar{M}} = 33.95$ or $k L_{M_{\mathrm{Pl}}} = 35.56$; shifted to $m_{\mathrm{rad}} \simeq 95\,\mathrm{GeV}$ at $\Lambda_{\mathrm{IR}} = 13.39\,\mathrm{TeV}$, $k L_5 = 32.66$) it drops to $m_{\mathrm{rad}} \simeq 31\,\mathrm{GeV}$, requiring larger backreaction $\beta_L \gtrsim 0.1$ in all branches to lift the radion safely above LEP/LHC bounds. Crucially, for $v_0/v_L = 10$, even $\beta_L = 0.01$ corresponds to $\beta_{\mathrm{back}} = 1.0$, so $\beta_L \gtrsim 0.1$ lies well outside the DFGK backreaction range $\beta_{\mathrm{back}} \le 0.30$ actually solved in \texttt{EXP-LP-051}; obtaining a heavy radion without strong backreaction remains an open 5D gravity constraint (still well below $m_{G^{(1)}} = 3.8317\,\Lambda_{\mathrm{IR}}$).
+
+\paragraph{Warped Route D$'$ strong-coupling ($k/M_5 > 1$) obstruction.}
+While the bulk gauge integral scales linearly in $L$, $\alpha_U^{-1} \propto L$, the classical warped $\mathrm{AdS}_5$ Einstein--Hilbert integral saturates exponentially: $\bar{M}_{\mathrm{Pl}}^2 = (M_5^3 / k)(1 - e^{-2 k L}) \simeq M_5^3 / k$ (Module~53 Part~3 Hard Boundary; \texttt{EXP-LP-051}). At $k a = 1$ ($k L = 34.901$), this pushes the single-copy ($1\times 24\mathrm{D}$) lattice curvature ratio into the \textbf{strongly coupled 5D gravity regime}:
+\begin{equation}
+  \frac{k}{M_5} = 1.664 \quad (\text{heat-kernel } c_R^{\mathrm{HK}}), \qquad
+  \frac{k}{M_5} = 2.752 \quad (\text{TT-propagator } c_R^{\mathrm{TT}}),
+  \label{eq:warped_route_dp}
+\end{equation}
+and $k/M_5 \approx (\sqrt{8\pi})^{2/3} \approx 2.9$ at $k L_{M_{\mathrm{Pl}}} = 33.94$, exceeding $k \le M_5$. In the separate holographic large-$N$ AdS/CFT parameterization of Section~\ref{sec:ads5_gw}, $N^2 = 16\pi^2 (M_5/k)^3$ gives $k/M_5 = (16\pi^2 / N^2)^{1/3} = 0.889 < 1$ at $N = 15$ (marginally sub-unit, not weakly coupled), which is distinct from Eq.~\eqref{eq:warped_route_dp}'s single-copy lattice ratio: lowering Eq.~\eqref{eq:warped_route_dp} to $k/M_5 = 1$ requires multiplying bulk gauge-singlet species by $1.664^3 = 4.61\times$ (HK) to $2.752^3 = 20.85\times$ (TT), while reaching $k/M_5 = 0.889$ requires $6.56\times$ (HK) to $29.7\times$ (TT). Because classical GW/DFGK solutions and KK spectra are used outside strict perturbative 5D control here, the UV bulk-gravity curvature ratio $k/M_5$ remains an \textbf{open theoretical frontier}.
+
+\paragraph{\texttt{Spine.clr} coordination-number fixed points vs.\ the critical-brane corridor.}
+Using the Tur\'an/Amos Bessel sandwich~\eqref{eq:clr_sandwich} evaluated at the integer coordination numbers of a $4\mathrm{D}$ $4$-Diamond brane ($r_{4\mathrm{D}} = 5$) and a $5\mathrm{D}$ $4$-Diamond $\times \mathbb{Z}$ bulk ($r_{5\mathrm{D}} = 7$) in Eq.~\eqref{eq:clr_5_7} ($K_{4\mathrm{D}} = 1.474270$, $K_{5\mathrm{D}} = 2.770014$, $R_{\mathrm{coord}} \equiv K_{5\mathrm{D}}/K_{4\mathrm{D}} = 1.878906$, $\ln R_{\mathrm{coord}} = 0.630690$; von Mises KL divergences $D_{\mathrm{KL}} = 0.38586$ and $0.79119$), adopting the boundary-matching ansatz $v_0 / v_L \equiv K_{\mathrm{UV}} / K_{\mathrm{IR}}$ (treating the UV boundary as bulk-coordinated and the IR boundary as brane-coordinated) gives two distinct realizations of $k L \simeq 35\text{--}37$ (Fig.~\ref{fig:warped_gw}), neither of which is parameter-free:
+\begin{enumerate}
+  \item \emph{Coordination-number benchmark} ($R_{\mathrm{coord}} = 1.8789$, used in Tier-2 flavor below): hitting $k L_{\mathrm{eff}} = 34.901$ requires choosing a small bulk mass $m/k = 0.2695$ ($\varepsilon_{\mathrm{coord}} = 0.01807$).
+  \item \emph{Critical-brane $10\times$ corridor} ($K_{\mathrm{UV}} / K_{\mathrm{IR}} = 10$, hitting $k L_{\mathrm{GW}} = 37.41$ at $m/k = 1/2$, $\varepsilon_{1/2} = 0.06155$): starting from $K_{5\mathrm{D}} = 2.7700$, setting $K_{\mathrm{IR}} = K_{5\mathrm{D}}/10 = 0.2770$ requires tuning the non-integer IR coordination $r_{\mathrm{IR}} = 4.0382$ to within $0.96\%$ of the melt threshold $r_c = 4$.
+\end{enumerate}
+
+\paragraph{Explicit reconciliation of the four throat-thickness ($k L$) conventions.}
+Because $\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$ (or $v_{\mathrm{EW}}$) is compared against reduced or full Planck scales across different analyses, four distinct $k L$ values appear across our scripts (\texttt{EXP-LP-051}, \texttt{052}, \texttt{053}, \texttt{057}, \texttt{058}), spanning a factor of $\sim 160$ in warp scale:
+\begin{enumerate}
+  \item $k L_{\bar{M}} \equiv \ln(\bar{M}_{\mathrm{Pl}} / \Lambda_{\mathrm{IR}}) = 32.33$ (reduced Planck mass $\bar{M}_{\mathrm{Pl}} = 2.435 \times 10^{18}\,\mathrm{GeV}$, corresponding to $K_{\mathrm{UV}}/K_{\mathrm{IR}} = 7.31$ at $m/k = 1/2$);
+  \item $k L_{M_{\mathrm{Pl}}} \equiv \ln(M_{\mathrm{Pl}} / \Lambda_{\mathrm{IR}}) = 33.94$ (full Planck mass $M_{\mathrm{Pl}} = \sqrt{8\pi}\,\bar{M}_{\mathrm{Pl}}$, giving $T_{\mathrm{RS}} = 0.00846$ and $\sqrt{\chi^2} = 0.173\sigma / 0.334\sigma$);
+  \item $k L_{\mathrm{eff}} \equiv N_5^* = 34.901$ (the \textbf{archived Benchmark~I} bulk-layer convention matching Witness~B's $\alpha_U^{-1} = 35.371$---superseded in R10 by direct $N_5 = 6/9$ living-slab matching and $k L_1 = 14.84$ in Table~\ref{tab:geometry_map}---corresponding to $K_{\mathrm{UV}}/K_{\mathrm{IR}} = 8.57$ at $m/k = 1/2$, $T_{\mathrm{RS}} = 0.00870$, and $\sqrt{\chi^2} = 0.178\sigma / 0.345\sigma$); and
+  \item $k L_{\mathrm{GW}}(v_0/v_L = 10, m/k = 1/2) = 37.408$ (corresponding exactly to $K_{\mathrm{UV}}/K_{\mathrm{IR}} = 10.00$, warping $\bar{M}_{\mathrm{Pl}}$ down to $138\,\mathrm{GeV}$---or $692\,\mathrm{GeV}$ using full $M_{\mathrm{Pl}}$---rather than $22.27\,\mathrm{TeV}$).
+\end{enumerate}
+While several Lean~4 certificates in Modules~53--55 state inequalities for $k L \in [35, 38]$ (covering the GW corridor $[35.77, 37.41]$), the numerical Benchmark~I flavor and EWPT runs below use $k L_{\mathrm{eff}} = 34.901$ (just below $35$; the $+2.57$ offset above $k L_{\bar{M}} = 32.33$ corresponds to a factor of $13$ in warp scale and requires substantial UV/brane threshold shifts rather than a negligible $O(1)$ brane kinetic term). The $m/k = 1/2$ boundary-ratio corridor is $[8.57, 10.00]$ for $k L \in [34.901, 37.408]$ (or $[7.31, 10.00]$ down to $k L_{\bar{M}} = 32.33$), distinct from the discrete coordination ratio $R_{\mathrm{coord}} = 1.8789$ used in Tier-2 flavor. Thus $k L$ is parameterized by $O(1)$ boundary choices rather than uniquely locked without continuous sensitivity.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig59_5d_casimir_nogo_warped_gw_backreaction_and_clr_hierarchy.png}
+  \caption{Flat-5D Casimir no-go, warped $\mathrm{AdS}_5$ Goldberger--Wise stabilization with coupled DFGK backreaction, warped vs.\ flat Route~D$'$ gravitational audit ($k/M_5 = 1.66\text{--}2.75 > 1$), and the \texttt{Spine.clr} UV/IR coherence phase diagram (\texttt{EXP-LP-051}; Modules~53 and~60). Flat-5D Casimir stabilization requires $1/\Lambda_5 = 1.74 \times 10^6$ (massless, $4 C_5/\Lambda_5 = 5.25 \times 10^7$) to $3.78 \times 10^{12}$ (massive $M_5 = 1$), whereas warped $\mathrm{AdS}_5$ GW yields $k L^* \in [35.77, 37.41]$ at $m/k = 1/2, v_0/v_L = 10$ with $-0.265\%$ shift at $20\%$ DFGK backreaction.}
+  \label{fig:warped_gw}
+\end{figure}
+
+% ============================================================================
+\subsection{Quantized Warped Flavor Reparameterization, Anarchic CKM/Jarlskog, and RS-GIM / LFV Audit}\label{subsec:quantized_flavor_rsgim}
+
+\paragraph{Warped zero-mode localization, discrete $r_W = 4/5$ convergence, and cure of the flat-5D sign inversion.}
+In the warped $\mathrm{AdS}_5$ throat of dimensionless thickness $k L$, a bulk chiral fermion with bulk mass parameter $c$ ($c_L = +m_L/k$, $c_R = -m_R/k$) has zero-mode profile $\psi_0(y) \propto e^{(2 - c) k y}$~\cite{GrossmanNeubert2000,GherghettaPomarol2000,HuberShafi2001}. Performing the canonical normalization integral $\int_0^L e^{-3 k y} \psi_0(y)^2\,\mathrm{d}y$ (Module~54, \leanid{warped_ads5_fermion_zero_mode_and_flavor_hierarchy}) gives the universal IR-brane overlap squared:
+\begin{equation}
+  f_{\mathrm{IR}}^2(c, k L) \equiv \begin{cases}
+    \dfrac{1 - 2 c}{1 - e^{-(1 - 2 c) k L}}, & c \ne \tfrac{1}{2}, \\[8pt]
+    \dfrac{1}{k L}, & c = \tfrac{1}{2},
+  \end{cases}
+  \qquad
+  y_f^{\mathrm{4D}} = Y_* \, f_{\mathrm{IR}}(c_L, k L)\, f_{\mathrm{IR}}(c_R, k L),
+  \label{eq:fIRSq}
+\end{equation}
+which is positive, continuous across $c = 1/2$, strictly antitone in $c$, and satisfies the reflection law $f_{\mathrm{IR}}^2(1 - c, k L) = e^{-(1 - 2 c) k L} f_{\mathrm{IR}}^2(c, k L)$. For $k L = 34.90$ ($37.41$), $\Delta c = 0.7$ ($c = 0 \to 0.7$) spans $f_{\mathrm{IR}}^2(0)/f_{\mathrm{IR}}^2(0.7) = 2.89 \times 10^6$ ($7.88 \times 10^6$).
+
+Discretizing the warped $5\mathrm{D}$ Dirac operator on the $r_W = 4/5$ $4$-Diamond orbifold lattice at $k L = 36$ (\texttt{EXP-LP-052}, commutator $\|[D_4(0), \Gamma_5]\| = 1.26 \times 10^{-15}$) confirms chiral zero modes ($\lvert\lambda_0\rvert \le 1.4 \times 10^{-14}$) and second-order $\mathcal{O}((k a)^2)$ convergence of the Crank--Nicolson lattice profile to Eq.~\eqref{eq:fIRSq} (relative error at $c = 0.7$ drops from $-5.66\%$ at $N_5 = 36$ to $-0.091\%$ at $N_5 = 288$, refinement ratios $3.93, 3.98, 4.00$, vs.\ $-79.3\%$ for linear Shamir hopping). Against running PDG~2024 masses at $\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$ ($\alpha_s = 0.0674$; \texttt{EXP-LP-052} used 2-loop QCD-only $m_t = 122.0\,\mathrm{GeV}$, whereas full 2-loop SM electroweak+Yukawa running in \texttt{EXP-LP-067} Part~4B gives $m_t(22.27\,\mathrm{TeV}) = 130.94\,\mathrm{GeV}$ vs.\ QCD-only $122.30\,\mathrm{GeV}$, a $+7.1\%$ upward shift; $m_e = 4.78 \times 10^{-4}\,\mathrm{GeV}$, $m_{\nu_3} \simeq 0.05\,\mathrm{eV}$), the warped throat cures \texttt{EXP-LP-042}'s flat-5D bulk-Higgs sign inversion ($y_q/y_\ell = 0.315$ vs.\ running $m_t/m_\tau = 71.3$), accommodating the $12.4$-decade running fermion mass ladder using $\mathcal{O}(1)$ bulk masses $c_{q,\ell} \in [0.300, 0.688]$ at $Y_* = 2$ (or $[0.091, 0.768]$ at $Y_* = 1$) and $c_\nu \in [1.263, 1.377]$ for Dirac neutrinos (which belong to the 16-Weyl $\mathrm{Str}[1]$ count if present as light bulk states). We note that the anarchic lepton sector of Tables~\ref{tab:flavor_3tier}--\ref{tab:rsgim_7channel} belongs to Benchmark~I and is subsequently retired by JILA~2023 in Section~\ref{subsec:modular_custodial_r4}.
+
+\paragraph{$\varepsilon_{\mathrm{GW}}$-canceling discrete Froggatt--Nielsen reparameterization.}
+If the bulk fermion masses are parameterized around the conformal point in half-integer multiples $q_i \in \tfrac{1}{2}\mathbb{Z}$ of the GW anomalous dimension $\varepsilon_{\mathrm{GW}}$,
+\begin{equation}
+  c(q_i, \varepsilon_{\mathrm{GW}}) \equiv \frac{1}{2} + q_i\,\varepsilon_{\mathrm{GW}},
+  \label{eq:quantizedC}
+\end{equation}
+then evaluating Eq.~\eqref{eq:fIRSq} at $k L_{\mathrm{GW}} = \varepsilon_{\mathrm{GW}}^{-1} \ln R$ ($R \equiv K_{\mathrm{UV}}/K_{\mathrm{IR}}$) cancels both $\varepsilon_{\mathrm{GW}}$ and $k L_{\mathrm{GW}}$ algebraically (Module~60, \leanid{quantizedC_exponent_eps_cancellation}, \leanid{fIRSq_quantizedC_eq_eps_mul_fnProfile}, \leanid{epsilon_gw_cancellation_and_power_law_collapse}):
+\begin{equation}
+  (2 c(q, \varepsilon) - 1)\, k L_{\mathrm{GW}}(\varepsilon, R) = 2 q \ln R, \qquad
+  f_{\mathrm{IR}}^2\!\bigl(c(q, \varepsilon), k L_{\mathrm{GW}}(\varepsilon, R)\bigr) = \varepsilon \cdot \mathcal{F}_{\mathrm{FN}}(q, R),
+  \label{eq:eps_gw_cancel}
+\end{equation}
+where the $\varepsilon$-independent Froggatt--Nielsen profile is
+\begin{equation}
+  \mathcal{F}_{\mathrm{FN}}(q, R) \equiv \begin{cases}
+    \dfrac{2 q}{R^{2 q} - 1}, & q \ne 0, \\[8pt]
+    \dfrac{1}{\ln R}, & q = 0.
+  \end{cases}
+  \label{eq:fnProfile}
+\end{equation}
+Every profile ratio $f_{\mathrm{IR}}(c_1) / f_{\mathrm{IR}}(c_2) = \sqrt{\mathcal{F}_{\mathrm{FN}}(q_1, R) / \mathcal{F}_{\mathrm{FN}}(q_2, R)}$ is therefore independent of $\varepsilon_{\mathrm{GW}}$ and $k L_{\mathrm{GW}}$ (verified to $1.89 \times 10^{-14}$ in \texttt{EXP-LP-058}). Equation~\eqref{eq:quantizedC} is a \emph{discrete Froggatt--Nielsen ansatz} rather than a microscopic derivation: at $\varepsilon_{\mathrm{coord}} = 0.0181$, the charge step $\Delta c = 0.009$ spans $\sim 52$ grid points over $0.47$, acting as an effectively continuous grid (confirmed by matching the continuous-$c_i$ hit rates $15.20\%/40.15\%$ vs.\ $15.47\%/40.15\%$ in Table~\ref{tab:flavor_3tier}), alongside $\ge 54$ continuous $O(1)$ anarchic Yukawa entries.
+
+\paragraph{10,000-trial three-tier anarchic CKM/Jarlskog comparison and $SU(5)$ flavor obstructions.}
+We test three progressively constrained flavor tiers across $10{,}000$ independent anarchic $\mathcal{O}(1)$ complex 5D Yukawa draws ($|Y_{ij}| \in [0.5, 2.0]\,Y_*$) at Witness~B ($k L_{\mathrm{eff}} = 34.90$, $\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$), verifying CKM unitarity ($< 3.8 \times 10^{-15}$), five-quartet Jarlskog equality ($< 3.5 \times 10^{-16}$), rephasing invariance ($< 1.1 \times 10^{-16}$), and $|J| \le 1/(6\sqrt{3}) = 0.096225$ (Module~54, \leanid{ckm_unitarity_jarlskog_invariance_and_cp_hierarchy}). Table~\ref{tab:flavor_3tier} reports the comparison (\texttt{EXP-LP-052}, \texttt{EXP-LP-058}).
+
+\begin{table}[htbp]
+\centering
+\caption{Three-tier $10{,}000$-trial anarchic $\mathcal{O}(1)$ 5D Yukawa Monte Carlo comparison at Witness~B ($\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$, $k L_{\mathrm{eff}} = 34.90$; \texttt{EXP-LP-052}, \texttt{EXP-LP-058}; Modules~54, 60). Running targets at $22.3\,\mathrm{TeV}$: $m_\mu/m_s = 2.558$, $m_e/m_d = 0.243$, $m_b/m_\tau = 1.204$; PDG~2024 CKM: $|V_{us}| = 0.2250$, $|V_{cb}| = 0.0418$, $|V_{ub}| = 0.00369$, $|J| = 3.08 \times 10^{-5}$~\cite{PDG2024}.}
+\label{tab:flavor_3tier}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Flavor Tier / Configuration & Cont.\ $c_i$ & $|V_{us}|$ & $|V_{cb}|$ & $|V_{ub}|$ & $|J_{\mathrm{CKM}}|$ & CKM ($2\times$/$3\times$) & $m_\mu/m_s$ & $m_e/m_d$ & 9-Mass ($2\times$/$3\times$) \\
+\midrule
+PDG 2024 Target ($22.3\,\mathrm{TeV}$) & --- & $0.2250$ & $0.0418$ & $0.00369$ & $3.08\!\times\!10^{-5}$ & --- & $2.558$ & $0.243$ & --- \\
+\midrule
+\textbf{Baseline}: Cont.\ $c_i$ ($Y_* = 2$) & $15$ & $0.2209$ & $0.0355$ & $0.00657$ & $2.04\!\times\!10^{-5}$ & $15.5\% / 40.2\%$ & $2.56$ & $0.24$ & Fitted \\
+\midrule
+\textbf{Tier 1}: $SU(5)$ Lock ($R = 10$): & & & & & & & & & \\
+\quad $q_{10}=(3,1,-\tfrac{1}{2}), q_{\bar{5}}=(1,1,1)$ & $0$ & $0.0218$ & $0.1506$ & $0.00290$ & $3.82\!\times\!10^{-6}$ & $0.04\% / 0.61\%$ & $0.994$ & $1.014$ & $10.1\% / 23.0\%$ \\
+\quad Same, strict $Y_e = Y_d^T$ ($2\text{k}$) & $0$ & $0.0216$ & $0.1546$ & $0.00295$ & $3.79\!\times\!10^{-6}$ & $0.00\% / 0.40\%$ & $1.000$ & $1.000$ & $10.2\% / 23.6\%$ \\
+\quad Best $SU(5)$ + GJ rescaling\textsuperscript{*} & $0$ & $0.0562$ & $0.0594$ & $0.00298$ & $4.03\!\times\!10^{-6}$ & $1.51\% / 10.9\%$ & $2.736$ & $2.765$ & $48.7\% / 66.1\%$ \\
+\midrule
+\textbf{Tier 2}: $\tfrac{1}{2}\mathbb{Z}$ $U(1)_H$ Split-SM: & & & & & & & & & \\
+\quad $R = 10$ ($\varepsilon = 0.0660$) & $0$ & $0.1833$ & $0.0287$ & $0.00457$ & $8.59\!\times\!10^{-6}$ & $12.8\% / 32.7\%$ & $2.657$ & $0.460$ & $74.4\% / 92.4\%$ \\
+\quad \textbf{$R_{\mathrm{coord}} = 1.8789$} ($\varepsilon = 0.0181$) & $\mathbf{0}$ & $\mathbf{0.2039}$ & $\mathbf{0.0343}$ & $\mathbf{0.00601}$ & $\mathbf{1.65\!\times\!10^{-5}}$ & $\mathbf{15.2\% / 40.2\%}$ & $\mathbf{2.432}$ & $\mathbf{0.249}$ & $\mathbf{70.7\% / 91.4\%}$ \\
+\bottomrule
+\multicolumn{10}{@{}l}{\scriptsize\textsuperscript{*}Includes a uniform $\approx 2.75\times$ $SU(5)$-breaking Yukawa rescaling mimicking Georgi--Jarlskog for $m_\mu/m_s$, which still misses $m_e/m_d = 0.243$ by $11\times$.}
+\end{tabular}}
+\end{table}
+
+Two physical conclusions emerge from Table~\ref{tab:flavor_3tier}:
+\begin{enumerate}
+  \item \emph{$SU(5)$ multiplet-lock obstructions (Tier~1):} Locking $Q_i, u_i^c, e_i^c$ into a single $\mathbf{10}_i$ with $q_{10} = (3, 1, -1/2)$ at $R = 10$ certifies an up-quark span $> 10^5$ and flavor-flat $\mathbf{\bar{5}}$ PMNS anarchy ($98.7\%$ normal ordering, Module~60, \leanid{su5_multiplet_lock_ckm_pmns_and_witness_b_certificate}), but runs into two classic GUT obstructions: (i) $V_{us} \sim \sqrt{m_u/m_c}$ yields median $|V_{us}| = 0.0218$ ($10.3\times$ below PDG $0.2250$) and inverted relative to $|V_{cb}| = 0.1506$ ($0.04\%/0.61\%$ CKM hits); and (ii) strict $Y_e = Y_d^T$ enforces $m_\mu/m_s = m_e/m_d = 1.000$ (reproducing the Georgi--Jarlskog obstruction~\cite{GeorgiJarlskog1979}; even adding a common $\approx 2.75\times$ Yukawa factor in the third Tier-1 row fixes $m_\mu/m_s = 2.736$ only by pushing $m_e/m_d = 2.765$, $11\times$ above target).
+  \item \emph{Discrete split-SM accommodation (Tier~2):} Allowing $SU(5)$-broken bulk charges on a half-integer $U(1)_H$ grid ($q_i \in \tfrac{1}{2}\mathbb{Z}$, trading 15 continuous $c_i$ for 15 fitted discrete charges) resolves both obstructions. At $R_{\mathrm{coord}} = 1.8789$ ($\varepsilon_{\mathrm{coord}} = 0.01807$, integer charges $2q_Q = (17, 10, -22)$, $2q_u = (21, 4, -17)$, $2q_d = (18, 14, 12)$, $2q_L = (7, 7, 7)$, $2q_e = (30, 14, 4)$), the $10{,}000$-trial anarchic ensemble achieves $2\times/3\times$ CKM+Jarlskog compatibility rates of $15.20\% / 40.15\%$ (closely tracking the continuous-$c_i$ baseline's $15.47\% / 40.15\%$), with median $m_\mu/m_s = 2.432$ ($2.657$ at $R = 10$), $m_e/m_d = 0.249$, $70.7\% / 91.4\%$ mean $9$-fermion mass compatibility, and $97.0\%$ normal neutrino ordering. As noted in Section~\ref{sec:intro_roadmap}, a $15\%$ hit rate within $2\times$ demonstrates statistical \emph{accommodation} of flavor hierarchies rather than a zero-parameter derivation.
+\end{enumerate}
+
+\paragraph{RS-GIM flavor audit, the flat-lepton MEG~II 2025 pincer, and open dipole/triplet constraints.}
+Integrating out the Kaluza--Klein gluon tower ($m_{g^{(1)}} = 2.4500\,\Lambda_{\mathrm{IR}} = 54.56\,\mathrm{TeV}$ at Witness~B, $16.10\,\mathrm{TeV}$ at Top~$+\mathrm{grav}$, vs.\ $3.00\,\mathrm{TeV}$ in naive RS) induces tree-level $\Delta F = 2$ four-fermion operators dominated by $Q_4 = (\bar{s}_R^\alpha d_L^\alpha)(\bar{s}_L^\beta d_R^\beta)$~\cite{CsakiFalkowskiWeiler2008}. Because the flavor-universal part cancels under unitary rotations (Module~54, \leanid{gim_universal_piece_cancellation}, \leanid{rsC4_double_gim_profile_cancellation}),
+\begin{equation}
+  |C_4^{sd}(M_{\mathrm{KK}})| \sim \frac{g_s^2\, k L}{M_{\mathrm{KK}}^2} \bigl(f_{Q_1} f_{Q_2} f_{d_1} f_{d_2}\bigr)
+  = \frac{g_s^2\, k L}{M_{\mathrm{KK}}^2}\,\frac{2 m_d m_s}{v_{\mathrm{EW}}^2\, Y_*^2},
+  \label{eq:rs_gim_C4}
+\end{equation}
+giving Witness~B a $\approx 331\times$ tree-level FCNC suppression relative to a $3\,\mathrm{TeV}$ KK gluon (vs.\ $\approx 28.8\times$ for Top~$+\mathrm{grav}$). Conversely, one-loop Higgs/KK-fermion dipole operators driving $\mu \to e\gamma$ scale as $\mathrm{BR}(\mu \to e\gamma) \propto Y_*^4 / M_{\mathrm{KK}}^4$, creating an opposite-$Y_*$ flavor pincer.
+
+In \texttt{EXP-LP-052}, we evaluate five meson-mixing observables ($\epsilon_K$ [also reported via the UTfit $\mathrm{Im}\,C_4^{sd}$ parameterization], $\Delta m_K$, $B_d$, $B_s$, $D^0$) plus one-loop $\mu \to e\gamma$ across $10{,}000$ anarchic draws with NLO QCD RG running to $\mu = 2\,\mathrm{GeV}$ ($\eta_{1,4,5}^K = (0.663, 5.182, 0.814)$ at $54.6\,\mathrm{TeV}$), lattice bag parameters, and full-tower sums (enhancement $1.205\times$), benchmarked against UTfit~95\% CL~\cite{UTfit2023} and MEG~II~2024 ($\mathrm{BR}(\mu \to e\gamma) < 3.1 \times 10^{-13}$~\cite{MEGII2024}; Table~\ref{tab:rsgim_7channel}, Fig.~\ref{fig:flavor_rsgim}).
+
+\begin{table}[htbp]
+\centering
+\caption{RS-GIM flavor survival audit ($10{,}000$ anarchic trials, full KK-gluon tower, NLO QCD RG to $\mu = 2\,\mathrm{GeV}$, UTfit~95\% CL~\cite{UTfit2023}, and MEG~II~2024 $\mathrm{BR}(\mu \to e\gamma) < 3.1 \times 10^{-13}$~\cite{MEGII2024}; \texttt{EXP-LP-052}, Module~54). Entries report the percentage of anarchic draws passing each bound. Note that Tier-2 flavor-flat leptons ($2q_L = (7,7,7) \implies c_L = 0.563$) correspond to the \textbf{PMNS-flat} column, not the symmetric column; the updated MEG~II~2025 limit ($1.5 \times 10^{-13}$~\cite{MEGII2025}) tightens both $\mu \to e\gamma$ columns further.}
+\label{tab:rsgim_7channel}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Benchmark ($m_{g^{(1)}}$) & $Y_*$ & $\epsilon_K$ & $\mathrm{Im}\,C_4^{sd}$ & $\Delta m_K$ & $B_d$ & $B_s$ & $D^0$ ($M_{12}$/UTfit) & $\mu\!\to\!e\gamma$ (sym) & $\mu\!\to\!e\gamma$ (flat) \\
+\midrule
+Naive RS ($3.0\,\mathrm{TeV}$) & $1.0$ & $0.15\%$ & $0.36\%$ & $19.1\%$ & $19.5\%$ & $11.8\%$ & $2.9\% / 2.8\%$ & $0.02\%$ & $0.00\%$ \\
+ & $2.0$ & $0.47\%$ & $0.83\%$ & $50.6\%$ & $39.1\%$ & $25.8\%$ & $18.2\% / 9.4\%$ & $0.00\%$ & $0.00\%$ \\
+ & $3.0$ & $1.11\%$ & $1.84\%$ & $73.9\%$ & $40.7\%$ & $26.6\%$ & $37.3\% / 18.4\%$ & $0.00\%$ & $0.00\%$ \\
+\midrule
+Top $+\mathrm{grav}$ ($16.1\,\mathrm{TeV}$) & $1.0$ & $3.93\%$ & $8.46\%$ & $97.8\%$ & $98.5\%$ & $99.4\%$ & $75.8\% / 58.9\%$ & $5.78\%$ & $0.72\%$ \\
+ & $2.0$ & $13.8\%$ & $28.2\%$ & $100.0\%$ & $99.7\%$ & $100.0\%$ & $93.9\% / 87.4\%$ & $0.27\%$ & $0.09\%$ \\
+ & $3.0$ & $28.9\%$ & $52.5\%$ & $100.0\%$ & $99.6\%$ & $100.0\%$ & $98.3\% / 96.2\%$ & $0.10\%$ & $0.01\%$ \\
+\midrule
+\textbf{Witness~B ($54.6\,\mathrm{TeV}$)} & $1.0$ & $38.9\%$ & $67.2\%$ & $100.0\%$ & $100.0\%$ & $100.0\%$ & $99.5\% / 99.3\%$ & $82.9\%$ & $\mathbf{36.2\%}$ \\
+ & $\mathbf{2.0}$ & $\mathbf{81.9\%}$ & $\mathbf{97.4\%}$ & $\mathbf{100.0\%}$ & $\mathbf{100.0\%}$ & $\mathbf{100.0\%}$ & $\mathbf{100.0\% / 100.0\%}$ & $35.2\%$ & $\mathbf{4.82\%}$ \\
+ & $\mathbf{3.0}$ & $\mathbf{96.4\%}$ & $\mathbf{99.9\%}$ & $\mathbf{100.0\%}$ & $\mathbf{100.0\%}$ & $\mathbf{100.0\%}$ & $\mathbf{100.0\% / 100.0\%}$ & $8.92\%$ & $\mathbf{1.38\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:rsgim_7channel} shows that Witness~B ($m_{g^{(1)}} = 54.6\,\mathrm{TeV}$) strongly suppresses quark-sector FCNCs ($81.9\text{--}96.4\%$ $\epsilon_K$ survival at $Y_* = 2\text{--}3$, $97.4\text{--}99.9\%$ UTfit, $>99.9\%$ across $\Delta m_K, B_d, B_s, D^0$). \emph{Crucial flat-lepton MEG~II~2025 and EDM disclosures:}
+\begin{itemize}
+  \item \textbf{PMNS-flat leptons and MEG~II~2025:} Our headline Tier-2 lepton charges have $2q_L = (7,7,7)$, giving $c_L = 0.5 + 3.5 \times 0.01807 = 0.563$---which belongs to the \emph{PMNS-flat lepton column} ($36.2\% / 4.82\% / 1.38\%$ at $Y_* = 1/2/3$ under MEG~II~2024), \emph{not} the symmetric-lepton column ($82.9\% / 35.2\% / 8.92\%$). At $Y_* = 2$, joint $\epsilon_K \times$ MEG~II survival for PMNS-flat anarchic leptons is therefore only $\sim 4\%$ (not $\sim 29\%$). Furthermore, the updated \textbf{MEG~II~2025 bound} $\mathrm{BR}(\mu^+ \to e^+ \gamma) < 1.5 \times 10^{-13}$~\cite{MEGII2025} ($2.07\times$ tighter than~\cite{MEGII2024}) narrows the symmetric-lepton pincer to $Y_* \approx 1.3\text{--}1.5$ and places purely anarchic PMNS-flat leptons under strong pressure unless $Y_* \lesssim 1.2$ or modest lepton-sector flavor alignment / bulk-Higgs suppression is present. Complementary channels $\mu \to e$ conversion and $\mu \to 3e$ (scaling as $1/Y_*$) form the opposite jaw of the lepton pincer.
+  \item \textbf{Electron EDM kill ($10.5\times$ JILA~2023) and triplet/octet portals:} Scaling the unconstrained $Y_* = 2, \sin\phi = 0.5$ anarchic dipole rate to the flavor-diagonal electron EDM yields $|d_e| = 4.29 \times 10^{-29}\,e\,\mathrm{cm}$ even at Witness~B ($m_{\mathrm{KK}} = 54.56\,\mathrm{TeV}$), violating the JILA~2023 upper bound $|d_e| < 4.1 \times 10^{-30}\,e\,\mathrm{cm}$~\cite{Roussy2023JILA} by \textbf{$10.5\times$} (and by $268\times$ at custodial $f_H = 2.2\,\mathrm{TeV}$). As detailed in Section~\ref{subsec:modular_custodial_r4}, unconstrained anarchic 5D lepton CP phases are therefore \textbf{retired (Tier~D)}. Likewise, preventing the seven $SU(2)_L$ triplets from acquiring large Higgs-induced VEVs via $\mu H^\dagger \sigma^a H T^a$ while avoiding cosmological overclosure of stable $22\,\mathrm{TeV}$ triplets (Section~\ref{sec:dark_matter}) requires a \emph{softly broken} $\mathbb{Z}_2$ parity---small enough to keep induced triplet VEVs negligible in $T$, yet permitting prompt pre-BBN decay via higher-dimensional portals (and analogously for the five color octets).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig60_warped_fermion_flavor_ckm_jarlskog_and_rs_gim.png}
+  \caption{Warped $\mathrm{AdS}_5$ fermion zero-mode localization and $\mathcal{O}((k a)^2)$ lattice convergence, $10{,}000$-trial anarchic CKM and Jarlskog CP distributions, and RS-GIM flavor survival across Naive $3\,\mathrm{TeV}$ RS, Top~$+\mathrm{grav}$ ($16.1\,\mathrm{TeV}$), and Witness~B ($54.6\,\mathrm{TeV}$) (\texttt{EXP-LP-052}; Module~54). Witness~B suppresses quark FCNCs ($81.9\text{--}96.4\%$ $\epsilon_K$ at $Y_* = 2\text{--}3$, $100\%$ $\Delta m_K, B_d, B_s, D^0$) while placing anarchic $\mu \to e\gamma$---especially for PMNS-flat leptons---directly inside the live MEG~II~2025 pincer~\cite{MEGII2025}.}
+  \label{fig:flavor_rsgim}
+\end{figure}
+
+% ============================================================================
+\subsection{Non-Custodial EWPT Decoupling, Custodial \texorpdfstring{$\mathrm{MCHM}_5$}{MCHM5} Higgs Benchmark, and Little-Hierarchy Tuning}\label{subsec:ewpt_higgs_pareto}
+
+To keep bulk gauge structures consistent, we separate two distinct 5D Higgs setups below: (1) the \textbf{Benchmark~I conservative non-custodial IR-brane-Higgs setup} ($SU(2)_L \times U(1)_Y$ bulk gauge sector at $\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$), clearing EWPT by decoupling; and (2) the \textbf{archived custodial $SO(5)/SO(4)$ ($\mathrm{MCHM}_5$) pNGB Higgs setup}~\cite{AgasheContinoPomarol2005,ContinoDaRoldPomarol2007} (requiring a bulk $SO(5) \times U(1)_X$ extension, whose minimal simple grand-unified embedding was bulk $SO(11) \supset SO(6) \times SO(5)$ in Section~\ref{subsec:s4_so10_kahler_r5}, before living Pure-4D Mode~L2 minimal-thickness peeling disfavored bulk $SO(11)$ in Section~\ref{sec:living_clifford_clr_showdown_mod76_77} and returned the active R10 framework to non-custodial bulk $SU(5)$ in Sections~\ref{sec:living_su5_yukawa_tau_proton_mod78}--\ref{sec:constrained_proton_ewpo_075b}).
+
+\paragraph{1. Conservative non-custodial 5D Neumann Sturm--Liouville Green's functions and oblique $(S, T)$.}
+In a non-custodial $SU(2)_L \times U(1)_Y$ bulk gauge sector on $y \in [0, L]$ with UV-localized light fermions ($y = 0$) and an IR-brane-localized Higgs ($y = L$), integrating out the KK gauge tower ($x_1 = 2.4500, x_2 = 5.5670, \dots$) reduces to three exact closed-form Neumann Sturm--Liouville Green's functions (Module~55, \leanid{warped_ads5_gauge_greens_functions_and_oblique_bounds}, verified against $50$-mode numerical sums in \texttt{EXP-LP-053} to $3.55 \times 10^{-15}$):
+\begin{align}
+  G_{\mathrm{IR}}(k L) &= \int_0^{k L} k L\, e^{2(u - k L)} \left(\frac{u}{k L}\right)^2 \mathrm{d}u = \frac{k L}{2} - \frac{1}{2} + \frac{1 - e^{-2 k L}}{4 k L}, \nonumber \\
+  G_{\mathrm{UV,IR}}(k L) &= \int_0^{k L} k L\, e^{2(u - k L)} \frac{u}{k L}\!\left(\frac{u}{k L} - 1\right) \mathrm{d}u = -\frac{1}{4} + \frac{1 - e^{-2 k L}}{4 k L} - \frac{1}{4} e^{-2 k L}, \label{eq:greens_5d} \\
+  G_{\mathrm{UV,UV}}(k L) &= \int_0^{k L} k L\, e^{2(u - k L)} \left(\frac{u}{k L} - 1\right)^2 \mathrm{d}u = \frac{1 - e^{-2 k L}}{4 k L} - \frac{k L + 1}{2} e^{-2 k L}. \nonumber
+\end{align}
+At Witness~B ($k L_{\mathrm{eff}} = 34.901$), $G_{\mathrm{IR}} = 16.9576$, $G_{\mathrm{UV,IR}} = -0.24284$, and $G_{\mathrm{UV,UV}} = 0.007163$. This yields the tree-level universal BPRS~\cite{BarbieriPomarolRattazziStrumia2004} ($W = Y = (m_W^2 / \Lambda_{\mathrm{IR}}^2) G_{\mathrm{UV,UV}}(k L)$) and Peskin--Takeuchi~\cite{PeskinTakeuchi1992} $(S, T)$ oblique parameters:
+\begin{align}
+  S_{\mathrm{RS}}(k L, \Lambda_{\mathrm{IR}}) &= \frac{2\pi v_{\mathrm{EW}}^2}{\Lambda_{\mathrm{IR}}^2}\Bigl[1 - (2 k L + 1) e^{-2 k L}\Bigr] < \frac{2\pi v_{\mathrm{EW}}^2}{\Lambda_{\mathrm{IR}}^2}, \label{eq:S_RS} \\
+  T_{\mathrm{RS}}(k L, \Lambda_{\mathrm{IR}}) &= \frac{\pi v_{\mathrm{EW}}^2}{2 c_W^2 \Lambda_{\mathrm{IR}}^2}\, k L\bigl(1 - e^{-2 k L}\bigr) < \frac{\pi\, k L\, v_{\mathrm{EW}}^2}{2 c_W^2 \Lambda_{\mathrm{IR}}^2}. \label{eq:T_RS}
+\end{align}
+
+We evaluate Eqs.~\eqref{eq:S_RS}--\eqref{eq:T_RS} and the $Z \to b_L \bar{b}_L$ vertex shift against two correlated oblique reference fits---the PDG~2024 $U$-free fit~\cite{PDG2024} ($S_0 = -0.04 \pm 0.10, T_0 = 0.01 \pm 0.12, \rho = 0.93$) and the archived PDG~2022 fixed-$U = 0$ reference fit coded in \texttt{EXP-LP-053} ($S_0 = -0.01 \pm 0.07, T_0 = 0.04 \pm 0.06, \rho = 0.92$, in which the SM point $(0,0)$ itself sits at $\chi^2 = 4.17$ from best fit; using the updated PDG~2024 fixed-$U = 0$ fit $S_0 = -0.05 \pm 0.07, T_0 = 0.00 \pm 0.06, \rho = 0.93$ leaves Witness~B equally well inside $0.5\sigma$)---plus LEP $|\delta g_{b_L}/g_{b_L}| < 0.25\%$~\cite{LEP2006Zpole} (\texttt{EXP-LP-053}, Table~\ref{tab:ewpt_pareto}):
+\begin{itemize}
+  \item \textbf{Naive $3\,\mathrm{TeV}$ RS ($\Lambda_{\mathrm{IR}} = 1.220\,\mathrm{TeV}$ in \texttt{EXP-LP-053}, vs.\ $3.0/2.45 = 1.2245\,\mathrm{TeV}$):} $S = 0.256$, $T = 2.900$ ($W = Y = 3.11 \times 10^{-5}$), excluded at $\sqrt{\chi^2} = 59.3\sigma$ ($U$-free) to $114.8\sigma$ (tight $U=0$) from $(0,0)$ and $|\delta g_{b_L}/g_{b_L}| = 3.90\%$ ($15.6\times$ over LEP).
+  \item \textbf{Top $+\mathrm{grav}$ ($\Lambda_{\mathrm{IR}} = 6.575\,\mathrm{TeV}$, evaluated at $k L = 35.95$ in \texttt{EXP-LP-053}):} $S = 0.00881$, $T = 0.1029$ ($W = Y = 1.04 \times 10^{-6}$; audited in \texttt{EXP-LP-067} Part~4B, whereas $k L = 34.901$ gives $T = 0.0998$ and $W = Y = 1.07 \times 10^{-6}$). Relative to the tight $U=0$ best fit, $\chi^2 = 4.24$ ($\chi^2 = 4.17$ for the SM, $\Delta\chi^2 = 0.07$), so EWPT does not separate Top~$+\mathrm{grav}$ from the SM (the $4.08\sigma$ entry in Table~\ref{tab:ewpt_pareto} is measured relative to $(0,0)$, not best fit); LEP $Z b \bar{b}$ passes ($0.138\%$ benchmark / $0.056\%$ 5D).
+  \item \textbf{Benchmark~I Witness~B ($\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$, $k L_{\mathrm{eff}} = 34.901$):} Oblique decoupling suppresses shifts by $\approx 331\text{--}333\times$ relative to Naive RS (Module~55, \leanid{oblique_witness_b_vs_naive_certificate}), yielding
+  \begin{equation}
+    \begin{gathered}
+      S_{\mathrm{RS}} = 0.000768, \qquad
+      T_{\mathrm{RS}} = 0.00870, \qquad
+      W = Y = 9.33 \times 10^{-8}, \\
+      \left|\frac{\delta g_{b_L}}{g_{b_L}}\right| = 0.0117\% \;\; (21.4\times \text{below LEP}),
+    \end{gathered}
+  \end{equation}
+  with $\chi^2 = 2.89$ vs.\ the tight $U=0$ best fit ($\Delta\chi^2 = 1.35$ relative to Top~$+\mathrm{grav}$, and $0.178\sigma$ / $0.345\sigma$ from $(0,0)$) even without custodial $SU(2)_R$~\cite{AgasheDelgadoMaySundrum2003} and $P_{LR}$~\cite{AgasheContinoDaRoldPomarol2006} protection. Clearing EWPT at $m_{\mathrm{KK}} = 54.6\,\mathrm{TeV}$ is thus a decoupling consequence of the high IR scale.
+\end{itemize}
+
+\paragraph{2. Custodial $\mathrm{MCHM}_5$ PNGB Higgs benchmark ($m_h = 125.20\,\mathrm{GeV}$) and SM vacuum-instability cutoff.}
+In a separate custodial $SO(5)/SO(4)$ ($\mathrm{MCHM}_5$) warped $A_5$ Gauge--Higgs realization~\cite{AgasheContinoPomarol2005,ContinoDaRoldPomarol2007} with decay constant $f_H$ and misalignment angle $\theta = h/f_H$, the radiative two-harmonic potential $V(\theta) = -\alpha_H \sin^2\theta + \beta_H \sin^4\theta$ (Module~55, \leanid{pngb_higgs_potential_ewsb_mass_and_coupling_shifts}) breaks electroweak symmetry iff $0 < \alpha_H < 2\beta_H$, fixing $\xi_h \equiv \sin^2\theta_0 = v_{\mathrm{EW}}^2 / f_H^2 = \alpha_H/(2\beta_H)$, $m_h^2 = 8(\beta_H / f_H^4)\, v_{\mathrm{EW}}^2 (1 - \xi_h)$, and $\kappa_V = \sqrt{1 - \xi_h}$.
+
+In \texttt{EXP-LP-053}, integrating the UV-finite one-loop $\mathrm{MCHM}_5$ Coleman--Weinberg potential at Benchmark~I ($f_H = \Lambda_{\mathrm{IR}}/2 = 11.135\,\mathrm{TeV}$, $\xi_h = 4.890 \times 10^{-4}$) accommodates $m_h = 125.20 \pm 0.11\,\mathrm{GeV}$~\cite{PDG2024} (script value $125.25\,\mathrm{GeV}$, top-partner ratio $m_{T'}/f_H = 1.6091$, $m_{T'} = 17.92\,\mathrm{TeV}$, $m_\rho = 34.09\,\mathrm{TeV}$), giving $1 - \kappa_V = 0.0245\%$ (versus $0.0978\%$ at $f_H = 5.57\,\mathrm{TeV}$ and $0.150\%$ at $f_H = 4.50\,\mathrm{TeV}$). By contrast, at \textbf{Benchmark~II} ($f_H = 2.2\,\mathrm{TeV}$, $\Lambda_{\mathrm{IR}} = 4.4\,\mathrm{TeV}$, $\xi_h = 0.0125$, where \texttt{EXP-LP-061} switches to a lighter custodial top-partner benchmark $m_{T'}/f_H = 0.986 \Rightarrow m_{T'} = 2.17\,\mathrm{TeV}$ instead of Benchmark~I's CW ratio $1.609$), the Higgs coupling shift rises to \textbf{$1 - \kappa_V = 0.63\%$}---roughly $3.7\times$ above FCC-ee/CEPC $0.17\%$ sensitivity~\cite{FCCee2019}. Integrating the two-loop SM quartic RGE~\cite{Degrassi2012} shows that cutting off the 4D SM EFT at $\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$ (or $4.4\,\mathrm{TeV}$) intercepts the pure-SM metastability scale ($2.35 \times 10^{10}\,\mathrm{GeV}$) early:
+\begin{equation}
+  \lambda(\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}) = +0.06140 > 0 \qquad (+0.05995 \text{ at } m_t + 2\sigma).
+  \label{eq:lambda_stability}
+\end{equation}
+Because any new physics below $10^{10}\,\mathrm{GeV}$ avoids the pure-SM quartic zero crossing, Eq.~\eqref{eq:lambda_stability} checks 4D EFT stability below $\Lambda_{\mathrm{IR}}$ only; establishing full potential boundedness and perturbativity above $\Lambda_{\mathrm{IR}}$ with all 13 BSM scalar multiplets ($7\Sigma_3 + 5\Sigma_8 + 1 S$) remains an open calculation.
+
+\paragraph{Non-custodial scaling identity $T_{\mathrm{RS}} \cdot \Delta_{\mathrm{IR}}$ and little-hierarchy tuning ($0.012\%\text{--}0.049\%$).}
+In the non-custodial benchmark of Eq.~\eqref{eq:T_RS}, multiplying $T_{\mathrm{RS}} \propto v_{\mathrm{EW}}^2/\Lambda_{\mathrm{IR}}^2$ by the quadratic sensitivity $\Delta_{\mathrm{IR}} \equiv \Lambda_{\mathrm{IR}}^2 / v_{\mathrm{EW}}^2$ cancels $\Lambda_{\mathrm{IR}}$ and $v_{\mathrm{EW}}$ identically (Module~55, \leanid{obliqueT_RS_mul_deltaIR}, \leanid{obliqueS_RS_mul_deltaIR}; Module~60, \leanid{irreducible_noncustodial_pareto_wall}):
+\begin{align}
+  T_{\mathrm{RS}} \cdot \Delta_{\mathrm{IR}} &= \frac{\pi}{2 c_W^2}\, k L\bigl(1 - e^{-2 k L}\bigr) = 71.198 \;\; (c_W^2 = 0.77) \;\;\text{or}\;\; 71.31 \;\; (\text{PDG }\overline{\mathrm{MS}}), \nonumber \\
+  S_{\mathrm{RS}} \cdot \Delta_{\mathrm{IR}} &= 2\pi\bigl[1 - (2 k L + 1) e^{-2 k L}\bigr] = 6.283 \qquad (\text{at fixed } k L_{\mathrm{eff}} = 34.901),
+  \label{eq:T_Delta_invariant}
+\end{align}
+which scales logarithmically with $\Lambda_{\mathrm{IR}}$ only through $k L = \ln(k/\Lambda_{\mathrm{IR}})$. Enforcing $T_{\mathrm{RS}} \le 0.06$ without custodial symmetry therefore implies $\Delta_{\mathrm{IR}} \gtrsim 1{,}187$. In the Barbieri--Giudice convention~\cite{BarbieriGiudice1988} (Module~55, \leanid{deltaElem_div_deltaPNGB}), Witness~B at $\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$ carries a \textbf{little-hierarchy tuning} of
+\begin{equation}
+  \Delta_{\mathrm{IR}} = 8{,}181 \;\; (0.012\%\text{ tuning}), \qquad
+  \Delta_{\mathrm{PNGB}} = 2{,}045 \;\; (0.049\%\text{ at } f_H = \Lambda_{\mathrm{IR}}/2),
+  \label{eq:tuning_exact}
+\end{equation}
+improving to $\Delta_{\mathrm{PNGB}} = 511$ ($0.20\%$) at strong coupling $f_H = \Lambda_{\mathrm{IR}}/4$ (where $v_{\mathrm{EW}}^2/f_H^2 \approx 0.20\%$).
+
+Crucially, adding custodial $SO(4)$ symmetry~\cite{AgasheDelgadoMaySundrum2003} to suppress $T_{\mathrm{RS}}$ allows $\Lambda_{\mathrm{IR}}$ to drop to $3.5\,\mathrm{TeV}$ ($\Delta_{\mathrm{PNGB}} = 50.5$, $2.0\%$ tuning), only to run into the scale-invariant quark and lepton flavor walls (Table~\ref{tab:ewpt_pareto}, Fig.~\ref{fig:ewpt_higgs}): $\epsilon_K$ survival drops from $81.9\%$ to $4.0\%$ (the $50\%$ and $80\%$ $\epsilon_K$ contours sit at $\Lambda_{\mathrm{IR}} = 13.9\,\mathrm{TeV}$ and $21.6\,\mathrm{TeV}$, independent of custodial $SO(4)$), and MEG~II survival collapses to $0.03\%$. Subject to the $e^{\pm 4\text{--}5}$ UV-threshold sensitivity on $M_{\mathrm{thr}}$ disclosed in Section~\ref{subsec:generation_spectrum_uniqueness}, Witness~B's central $\Lambda_{\mathrm{IR}} \sim 22\,\mathrm{TeV}$ scale lies in the same multi-tens-of-TeV region where quark FCNCs and non-custodial EWPT decouple, at the price of a $0.012\%\text{--}0.049\%$ little hierarchy.
+
+\begin{table}[htbp]
+\centering
+\caption{Combined non-custodial vs.\ custodial $SO(4)$ EWPT ($k L_{\mathrm{eff}} = 34.901$, except Top~$+\mathrm{grav}$ evaluated at $k L = 35.95$ in \texttt{EXP-LP-053}; using $S_{\mathrm{RS}} = 2\pi v_{\mathrm{EW}}^2/\Lambda_{\mathrm{IR}}^2$, whereas Section~\ref{subsec:modular_custodial_r4} uses the $\mathrm{MCHM}_5$ coefficient $3\pi v_{\mathrm{EW}}^2/(2\Lambda_{\mathrm{IR}}^2)$), LEP $Z \to b_L \bar{b}_L$, little-hierarchy tuning, and flavor comparison (\texttt{EXP-LP-053}, \texttt{EXP-LP-058}; Modules~55, 60). Tight $U = 0$ (PDG~2022 reference) deviations from $(0,0)$ are shown as $\sqrt{\chi^2_{\mathrm{SM}}}$ ($\sigma_{2\mathrm{dof}}$); $\Delta_{\mathrm{PNGB}}$ is given for $f_H = \Lambda_{\mathrm{IR}}/2 \to \Lambda_{\mathrm{IR}}/4$; flavor survival is at $Y_* = 2$ (showing both symmetric and PMNS-flat MEG~II~2024 columns).}
+\label{tab:ewpt_pareto}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Benchmark & $\Lambda_{\mathrm{IR}}$ [TeV] & $S_{\mathrm{RS}}$ & $T_{\mathrm{RS}}$ & Tight $\sqrt{\chi^2_{\mathrm{SM}}}$ ($\sigma_{2\mathrm{dof}}$) & $|\delta g_{b_L}/g_{b_L}|$ & $\Delta_{\mathrm{IR}}$ & $\Delta_{\mathrm{PNGB}}$ & $\epsilon_K$ & MEG~II (sym / flat) \\
+\midrule
+Naive RS ($3\,\mathrm{TeV}$ $g^{(1)}$) & $1.22$ & $0.256$ & $2.900$ & $114.8\sigma$ ($114.8\sigma$) & $3.90\%$ & $24.6$ & $6.1 \to 1.5$ & $0.47\%$ & $0.00\% / 0.00\%$ \\
+Custodial $SO(4)$ Low & $3.50$ & $0.031$ & $0.000$ & Passes $T = 0$ & Protected & $202$ & $50.5 \to 12.6$ & $\mathbf{4.03\%}$ & $\mathbf{0.03\% / <\!0.01\%}$ \\
+Top $+\mathrm{grav}$ ($16.1\,\mathrm{TeV}$) & $6.58$ & $0.0088$ & $0.103$ & $4.08\sigma$ ($3.67\sigma$) & $0.138\%$ & $713$ & $178 \to 44.6$ & $13.8\%$ & $0.27\% / 0.09\%$ \\
+\textbf{Witness~B ($54.6\,\mathrm{TeV}$)} & $\mathbf{22.27}$ & $\mathbf{0.0008}$ & $\mathbf{0.0087}$ & $\mathbf{0.345\sigma}$ ($\mathbf{0.072\sigma}$) & $\mathbf{0.012\%}$ & $\mathbf{8181}$ & $\mathbf{2045 \to 511}$ & $\mathbf{81.9\%}$ & $\mathbf{35.2\% / 4.82\%}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig61_ewpt_oblique_st_higgs125_pngb_and_little_hierarchy.png}
+  \caption{5D Sturm--Liouville KK convergence and correlated $(S, T)$ ellipses, one-loop $\mathrm{MCHM}_5$ Coleman--Weinberg Higgs benchmark (computed at PDG~2022 $125.25\,\mathrm{GeV}$, matching PDG~2024 $125.20 \pm 0.11\,\mathrm{GeV}$ within $0.5\sigma$), two-loop SM Higgs quartic cutoff at $\Lambda_{\mathrm{IR}} = 22.27\,\mathrm{TeV}$ ($\lambda = +0.0614 > 0$), and the $T_{\mathrm{RS}} \cdot \Delta_{\mathrm{IR}} = 71.2$ non-custodial trade-off hyperbola (\texttt{EXP-LP-053}; Module~55).}
+  \label{fig:ewpt_higgs}
+\end{figure}
+
+% ============================================================================
+\subsection{JILA~2023 EDM Kill, Un-Embedded Custodial Bulk No-Go, and Archived \texorpdfstring{$A_4$}{A4} Baseline (Module~64, \texttt{EXP-LP-061})}\label{subsec:modular_custodial_r4}
+
+Two phenomenological walls uncovered above---the $10.5\times$ JILA~2023 electron EDM kill of unconstrained anarchic lepton phases and the $0.012\text{--}0.049\%$ little-hierarchy tuning at Benchmark~I---were tested in Lean~4 Module~64 (\leanid{Custodial5DHolographicUnificationQcdPercolationAndS5ModularFlavor.lean}) and \texttt{EXP-LP-061} (Fig.~\ref{fig:custodial_modular_r4}).
+
+\paragraph{Two retirements: anarchic lepton CP phases and un-embedded custodial bulk running.}
+First, across the anarchic 5D dipole scaling ($Y_* = 2, \sin\phi = 0.5$), the flavor-diagonal electron EDM reaches $|d_e| = 4.29 \times 10^{-29}\,e\,\mathrm{cm}$ at Benchmark~I ($m_{\mathrm{KK}} = 54.56\,\mathrm{TeV}$)---$10.46\times$ above the JILA~2023 limit $|d_e| < 4.1 \times 10^{-30}\,e\,\mathrm{cm}$~\cite{Roussy2023JILA}---and $1.10 \times 10^{-27}\,e\,\mathrm{cm}$ ($268\times$ JILA) at Benchmark~II ($f_H = 2.2\,\mathrm{TeV}$). Unconstrained anarchic 5D lepton CP phases are therefore \textbf{retired (Tier~D)}. Second, placing an un-embedded custodial $SU(2)_R$ or $SO(5) \times U(1)_X$ gauge group in the 5D bulk shifts the one-loop holographic unification ratio from $B = 0.7432$ to $B = 6.875$ ($SU(2)_R$, where $b_1 - b_2$ shrinks sharply) or $0.000$ ($SO(5)$), destroying two-loop gauge unification (zero solutions). Theorem \leanid{holographic_5d_running_and_qcd_weak_coupling_percolation} (Module~64) proves that filling complete unified multiplets is \emph{sufficient} to preserve $B_{\mathrm{holo}} = B_{\mathrm{4D,UV}}$ identically (note that accidental incomplete cancellations, such as $2$ color-octet Weyl fermions $+ 3$ $SU(2)_L$-triplet Weyl fermions $+ 5$ vector-like pairs of $(\mathbf{1},\mathbf{1})_1$ Weyl fermions giving $\Delta b = (4,4,4)$, also preserve $B$, so completeness is sufficient rather than strictly necessary). As established in Section~\ref{subsec:s4_so10_kahler_r5} via \texttt{EXP-LP-067} Part~4A, bulk $SO(10)$ hosts only Pati--Salam custodial $SO(4)$, whereas full $\mathrm{MCHM}_5$ $SU(3)_c \times SO(5) \times U(1)_X$ required bulk $SO(11) \supset SO(6) \times SO(5)$ (\textbf{archived:} bulk $SO(11)$ is subsequently collapsed by living \texttt{CliffordCLR} Mode~L2 peeling in Section~\ref{sec:living_clifford_clr_showdown_mod76_77}, leaving non-custodial bulk $SU(5)$ in Section~\ref{sec:living_su5_yukawa_tau_proton_mod78}).
+
+\paragraph{Archived $A_4 \subset S_5 = W(A_4)$ modular baseline [Conditionally Disfavored / Retired by \texttt{EXP-LP-064}].}
+The 4-Diamond spatial lattice carries Weyl point group $W(A_4) = S_5$ of order $120$. Crucially, \textbf{$S_5$ is not a finite modular group} (it is not $(2,3)$-generated, since an odd transposition and a 3-cycle cannot act transitively on 5 points, so $S_5$ is not a quotient of $PSL(2,\mathbb{Z})$); rather, its subgroups $A_4 \cong \Gamma_3$ and $S_4 \cong \Gamma_4$ are abstractly isomorphic to finite modular groups. Identifying a spatial Weyl subgroup with a generation-space modular group is an explicit model-building postulate (not derived from an internal torus). Module~64 (\leanid{four_diamond_s5_a4_modular_flavor_compression} and \leanid{custodial_weakly_coupled_s5_modular_bridge}, 7/7 conjuncts) formalizes the subgroup cardinalities $|S_5| = 120 \supset |S_4| = 24 \supset |A_4| = 12$, the $A_4 \cong \Gamma_3$ presentation, and Feruglio's weight-2 triplet identity $Y_2(\tau)^2 + 2 Y_1(\tau) Y_3(\tau) = 0$~\cite{Feruglio2017} ($6.75 \times 10^{-16}$).
+
+In \texttt{EXP-LP-061}, the minimal weight-2 $A_4$ Type-I seesaw (7 real lepton parameters + 13 real quark parameters including 1 explicit quark CP phase; $\chi^2_\ell = 2.798$, $\chi^2_{\mathrm{CKM}} = 0$ against target $J_{\mathrm{CKM}} = 3.12 \times 10^{-5}$ vs.\ PDG~2024 $3.08 \times 10^{-5}$) selected
+\begin{equation}
+  \tau_* = +0.0289 + 1.8162\,i,
+  \qquad
+  \sum m_\nu = 151.4\,\mathrm{meV},
+  \qquad
+  m_{\beta\beta} = 43.0\,\mathrm{meV}.
+  \label{eq:tau_star_modular}
+\end{equation}
+At the early archived Benchmark~II scale $f_H = 2.2\,\mathrm{TeV}$ ($\Lambda_{\mathrm{IR}} = 4.4\,\mathrm{TeV}$, $m_{\mathrm{KK}} = 10.78\,\mathrm{TeV}$, $m_{T'} = 2.17\,\mathrm{TeV}$; later lifted to $f_H = 6.693\,\mathrm{TeV}$ in \texttt{EXP-LP-068}; bare EW ratio $(11.135/2.2)^2 = 25.6\times$, excluding portal couplings from the 13 scalar multiplets at $M_{\mathrm{thr}} = 22.27\,\mathrm{TeV}$), Eq.~\eqref{eq:tau_star_modular} yielded $S_{\mathrm{tot}} = 0.0223$ (comprising $S_{\mathrm{tree}} = \frac{3\pi}{2}(v/\Lambda_{\mathrm{IR}})^2 = 0.0148$ plus 1-loop IR log/composite contributions), $T_{\mathrm{tot}} = +0.0138$ (against PDG~2022 tight $U=0$, $\chi^2 \approx 5.0$ vs.\ $5.99$, $p \approx 0.08$, a \emph{marginal} 95\% CL pass), $\varepsilon_K = 0.057\times$ bound (note that Table~\ref{tab:custodial_modular_benchmarks} and Table~\ref{tab:ewpt_pareto} use different $\Delta S = 2$ operator-normalization/matching prefactors differing by $\sim 5\times$, not merely the $1.205\times$ KK-tower sum; under Table~\ref{tab:ewpt_pareto}'s normalization, $S_4$ Branch~I below shifts from $0.099\times \to \sim 0.5\times$ while Branch~II shifts from $0.397\times \to \sim 2\times$ and fails at $f_H = 2.2\,\mathrm{TeV}$), $\mathrm{BR}(\mu \to e\gamma) = 4.66 \times 10^{-14}$, and $|d_e| = 0.89\times\text{ JILA~2023}$ (fixing $f_H = 2.2\,\mathrm{TeV}$ as the smallest scanned value clearing JILA for $A_4$). \textbf{Conditional Retirement (\texttt{EXP-LP-064}):} Minimal weight-2 $A_4$ ($\sum m_\nu = 151.4\,\mathrm{meV}$) sits inside unconstrained CPL bounds ($0.16\text{--}0.19\,\mathrm{eV}$), but is disfavored at $4.0\text{--}5.1\sigma$ along our fixed-$F(K_{\mathrm{DE}})R$ surrogate ($5.2\sigma$ in flat $\Lambda\mathrm{CDM}$) and suffers severe K\"ahler fragility ($\varepsilon_{\mathrm{crit}} < 0.005$); we therefore treat it as \textbf{conditionally disfavored / retired} and replace it first with $S_4 \cong \Gamma_4$ Branch~I (itself lifted to the $0$-CP-phase \texttt{EXP-LP-068} and living-$SU(5)$ \texttt{EXP-LP-074} solutions below).
+
+\begin{table}[htbp]
+\centering
+\caption{Custodial $SO(5)/SO(4)$ (Benchmark~II) vs.\ custodial Witness~B precision, flavor, and JILA~2023 EDM audit for the archived $A_4$ baseline (\texttt{EXP-LP-061}, Module~64; $A_4$ conditionally retired by \texttt{EXP-LP-064}). Note that $S_{\mathrm{tot}}, T_{\mathrm{tot}}$ include 1-loop IR log + composite top-partner shifts ($\chi^2 \approx 5.0$ vs.\ $5.99$, $p \approx 0.08$ at $2.2\,\mathrm{TeV}$), and the $\varepsilon_K$ column uses a $\sim 5\times$ looser $\Delta S = 2$ operator normalization than Table~\ref{tab:ewpt_pareto}.}
+\label{tab:custodial_modular_benchmarks}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Benchmark & $f_H$ / $\Lambda_{\mathrm{IR}}$ [TeV] & $m_{\mathrm{KK}}$ [TeV] & Bare $v^2/f_H^2$ & $S_{\mathrm{tot}}$ & $T_{\mathrm{tot}}$ & $\varepsilon_K$ (an.\ / mod.) & $\mathrm{BR}_{\mu e\gamma}$ (mod.) & $|d_e|/\mathrm{JILA}$ (an.) & $|d_e|/\mathrm{JILA}$ (mod.) \\
+\midrule
+Custodial $1.6\,\mathrm{TeV}$ & $1.6 / 3.2$ & $7.84$ & $2.37\%$ & $0.0418$ & $+0.0272$ & $3.75\times / 0.108\times$ & $1.67 \times 10^{-13}$ (Fail) & $506.8\times$ (Fail) & $1.68\times$ (Fail) \\
+Benchmark~II ($2.2\,\mathrm{TeV}$) & $2.2 / 4.4$ & $10.78$ & $1.25\%$ & $0.0223$ & $+0.0138$ & $1.98\times / 0.057\times$ & $4.66 \times 10^{-14}$ (Pass) & $268.0\times$ (Fail) & $0.89\times$ (Pass) \\
+Witness~B (custodial) & $11.1 / 22.3$ & $54.56$ & $0.049\%$ & $0.0009$ & $-0.0004$ & $0.077\times / 0.002\times$ & $7.11 \times 10^{-17}$ (Pass) & $10.46\times$ (Fail) & $0.035\times$ (Pass) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig69_custodial_5d_holographic_qcd_percolation_and_s5_modular_flavor.png}
+  \caption{Archived custodial 5D holographic unification, sub-unit $N = 15$ ($k/M_5 = 0.889$) percolation, and the archived $A_4 \subset S_5$ baseline (\texttt{EXP-LP-061}, Module~64; $A_4$ at $\sum m_\nu = 151.4\,\mathrm{meV}$ is retired by \texttt{EXP-LP-064}, and bulk $SO(11)$ custodial unification from \texttt{EXP-LP-067}/\texttt{068} is subsequently collapsed by living Mode~L2 peeling in Section~\ref{sec:living_clifford_clr_showdown_mod76_77}, Table~\ref{tab:geometry_map}).}
+  \label{fig:custodial_modular_r4}
+\end{figure}
+
+% ============================================================================
+\subsection{\texorpdfstring{$S_4 \cong \Gamma_4 \subset S_5$}{S4 = Gamma4 < S5} Lepton Compression, Complex K\"ahler EDM, Seesaw Pole, Strong CP, and Archived Bulk \texorpdfstring{$SO(11)$}{SO(11)} vs.\ \texorpdfstring{$SO(10)$}{SO(10)} Audit (Module~67, \texttt{EXP-LP-064}, \texttt{EXP-LP-067})}\label{subsec:s4_so10_kahler_r5}
+
+Module~67 (\leanid{S5ModularStabilizationBulkSO10AndFKRNeutrinoBounds.lean}), \texttt{EXP-LP-064} (Fig.~\ref{fig:s4_so10_kahler_r5}), and the verification audit \texttt{EXP-LP-067} Parts~3--4 (Fig.~\ref{fig:r5_referee_audit_067}, Panels~C--D) stress-test modular stabilization, complex K\"ahler EDM stability, seesaw-pole tuning, Strong CP, and bulk grand-unified group theory.
+
+\paragraph{DESI~DR2 surrogate audit of weight-2 $A_4$, high-scale SUSY disclosure, and $SL(2,\mathbb{Z})$ stabilization.}
+Evaluating our compressed DESI~DR2 BAO + Planck + Lensing surrogate likelihood along fixed $F(K_{\mathrm{DE}})R$ trajectories (Section~\ref{sec:dark_energy_voids}) disfavors weight-2 $A_4$ ($\sum m_\nu = 151.4\,\mathrm{meV}$) at $4.0\sigma$ ($\Delta\chi^2_{\mathrm{NO}} = 16.18$) in unscreened $F(K_{\mathrm{DE}})R$, $5.1\sigma$ in mild $F(K_{\mathrm{DE}})R$, and $5.2\sigma$ in flat $\Lambda\mathrm{CDM}$, compounded by K\"ahler fragility ($\varepsilon_{\mathrm{crit}} < 0.005$); we therefore conditionally retire $A_4$ (while noting in Section~\ref{sec:dark_energy_voids} that $151.4\,\mathrm{meV}$ sits inside unconstrained CPL $0.16\text{--}0.19\,\mathrm{eV}$).
+
+\emph{High-scale $\mathcal{N} = 1$ SUSY and pNGB-Yukawa matching disclosure:} Holomorphic modular Yukawas and the supergravity modulus potential $V(\tau)$~\cite{CveticFontIbanezLustQuevedo1991,NovichkovPenedoPetcov2022} require $\mathcal{N} = 1$ supersymmetry at the flavor scale, whereas Section~\ref{subsec:generation_spectrum_uniqueness} integrates non-SUSY Machacek--Vaughn RGEs below $M_U$ with a single Higgs, and a warped pNGB $A_5$ Higgs acquires Yukawas from bulk masses and brane mixings rather than a holomorphic $Y(\tau)$ superpotential. The flavor fits in \texttt{EXP-LP-064} are performed directly against $M_Z$-scale masses without RGE running from $M_{\mathrm{SUSY}} \sim M_U$; consistently combining high-scale SUSY breaking, warped pNGB Yukawas, $m_{3/2}$, $\tan\beta$, dilaton uplift, and RGE protection down to $M_{\mathrm{IR}}$ remains an explicit open UV task. Under this SUGRA framework, \leanid{sl2z_modular_spontaneous_cp_and_kahler_stability} (Module~67, linked via \leanid{s5_modular_so10_fkr_substrate_bridge}, 4/4 conjuncts) formalizes the CP-conserving loci ($\mathrm{Re}\,\tau \in \{0, \pm 1/2\}, |\tau| = 1$)~\cite{NovichkovPenedoPetcovTitov2019gCP}. Numerically (\texttt{EXP-LP-064} Part~1a), monomials $H(\tau) = (j - 1728)^{m/2} j^{n/3}$ lock only near $\tau = i, \omega, |\tau| = 1$, whereas a 1-parameter purely real potential $H(\tau) = 1 + c\,j(\tau)/1728$ locks onto the Branch~I boundary modulus at
+\begin{equation}
+  c = +0.009848 \;\Longrightarrow\; \tau_* = -0.50000 + 1.53302\,i.
+  \label{eq:sugra_tau_lock}
+\end{equation}
+For Branch~I ($\mathrm{Re}\,\tau_* = -1/2$ fixed by boundary CP), tuning $c = +0.009848$ to hit $\mathrm{Im}\,\tau_* = 1.53302$ is a 1:1 relabeling of $\mathrm{Im}\,\tau_*$, not a net parameter reduction; for Branch~II's interior point $\tau_* = -0.2004 + 1.3780\,i$, one real $c$ does not fix a two-dimensional interior locus, so Branch~II retains 18 real flavor parameters.
+
+\paragraph{$S_4 \cong \Gamma_4$ lepton compression ($7$ vs.\ $12$), CP-asymmetry \& Strong-CP disclosure, and seesaw pole.}
+Using the finite modular group $S_4 \cong \Gamma_4$~\cite{PenedoPetcov2019,Novichkov2019S4} (equivariance verified to $8.79 \times 10^{-15}$, weight-2 constraints to $1.01 \times 10^{-15}$) yields two 3-RHN Type-I seesaw realizations (Table~\ref{tab:s4_so10_r5}), audited rigorously in \texttt{EXP-LP-067} Part~3:
+\begin{itemize}
+  \item \textbf{$S_4$ Branch~I (explicit irrep/weight assignments, 7 lepton parameters, and CP asymmetry):} Continuous-parameter compression occurs \textbf{strictly in the lepton sector}. Assigning $L \sim \mathbf{3}$, $e^c \sim (\mathbf{1}', \mathbf{1}', \mathbf{1})$ coupling to $(Y_{\mathbf{3}'}^{(2)}, Y_{\mathbf{3}'}^{(4)}, Y_{\mathbf{3}}^{(4)})$ with flavor permutation $(0,2,1)$, and $N^c \sim \mathbf{3}'$ with $M_D \propto Y_{\mathbf{2}}^{(2)} + g_D Y_{\mathbf{3}'}^{(2)}$ and $M_R \propto M_{\mathbf{1}} + g_R Y_{\mathbf{2}}^{(2)}$, the \textbf{7 real lepton parameters} at fixed $\mathrm{Re}\,\tau_* = -1/2$ are: $\mathrm{Im}\,\tau_* = 1.5330$, charged-lepton real scales $(\alpha_e, \beta_e, \gamma_e) = (6.904 \times 10^{-4},\; 1.722,\; 0.2434)\,\mathrm{GeV}$, Dirac ratio $g_D = -0.4956$, Majorana ratio $g_R = -0.4904$, and seesaw scale $m_0 = 9.012\,\mathrm{meV}$. \textbf{Critical CP-asymmetry disclosure:} Generalized CP~\cite{NovichkovPenedoPetcovTitov2019gCP} is \emph{not} a global symmetry of the combined $S_4$ Branch~I model---lepton couplings are set real by hand ($0$ explicit lepton CP phases), whereas the quark sector at the same $\tau_*$ carries $1$ explicit CP phase to generate $J_{\mathrm{CKM}} \ne 0$. With real lepton couplings, the 7 inputs fit 9 measured PDG~2024 + NuFIT~6.0 lepton observables ($\chi^2_\ell = 0.902$, \textbf{$\mathrm{dof} = 2$}, of which $0.886$ comes from the $0.94\sigma$ $\delta_{\mathrm{CP}}^\ell$ pull alone, leaving $\chi^2 = 0.016$ across the 8 CP-even observables), giving
+  \begin{equation}
+    \sum m_\nu = 70.21\,\mathrm{meV}, \qquad
+    m_{\beta\beta} = 2.90\,\mathrm{meV}, \qquad
+    \delta_{\mathrm{CP}}^\ell = 180.0^\circ \;\; (0.94\sigma\text{ vs.\ NuFIT~6.0}).
+    \label{eq:s4_branch1_preds}
+  \end{equation}
+  In the quark sector at shared $\tau_*$, \textbf{10 real inputs} (including 1 explicit CP phase; 9 real inputs with 0 CP phases give $J_{\mathrm{CKM}} = 0$ and $\chi^2_{\mathrm{CKM}} = 432.6$) solve the 10 quark observables (6 masses + 4 CKM) exactly ($\chi^2_{\mathrm{CKM}} = 3.1 \times 10^{-16}$, \textbf{$\mathrm{dof} = 0$, zero compression}). Note that $\sum m_\nu = 70.21\,\mathrm{meV}$ exceeds the published DESI~DR2 flat-$\Lambda\mathrm{CDM}$ 95\% CL bound ($\approx 64.2\,\mathrm{meV}$~\cite{DESIDR2_2025}, sitting at $\Delta\chi^2_{\mathrm{NO}} = 2.05$, $\sim 1.4\sigma$ from the NO floor in our surrogate) while passing at $\Delta\chi^2_{\mathrm{NO}} = 0.62$ along our fixed-$F(K_{\mathrm{DE}})R$ surrogate. At $f_H = 2.2\,\mathrm{TeV}$ (inherited from the archived $A_4$ JILA gate; Branch~I's own $\varepsilon_K$/MEG~II gates bind near $0.7\text{--}1.05\,\mathrm{TeV}$), Branch~I gives $\mathrm{BR}(\mu \to e\gamma)/\mathrm{MEG~II} = 0.051\times$ and $\varepsilon_K = 0.099\times$ (or $\sim 0.5\times$ under Table~\ref{tab:ewpt_pareto}'s normalization). Eight Benchmark~II gates remain unevaluated: two-loop Barr--Zee electron EDM $d_e$ from the CP-violating quark / composite top-partner sector at $m_{T'} = 2.17\,\mathrm{TeV}$~\cite{PanicoRiembauVantalon2018} (not controlled by real lepton couplings), neutron EDM without a PQ axion, $\varepsilon'/\varepsilon$, modular $B_d/B_s/D^0$, $\mu \to e$ conversion, $\mu \to 3e$, $Z b\bar{b}$ under $P_{LR}$, and LHC reach for $m_{T'} = 2.17\,\mathrm{TeV}$.
+  \item \textbf{Exact seesaw-pole sensitivity (\texttt{EXP-LP-067} Part~3B):} The fitted right-handed Majorana parameter $g_R = -0.4904$ sits $2.07\%$ from an exact $\det(M_R) = 0$ pole at $g_R^{\mathrm{pole}} = -0.50079$ ($|\det M_R| = 2.51 \times 10^{-16}$, smallest singular value $0.0207$). Differentiating directly yields Barbieri--Giudice sensitivities
+  \begin{equation}
+    \begin{aligned}
+      \frac{\partial \ln \sum m_\nu}{\partial \ln g_R} &= +31.00, \qquad
+      \frac{\partial \ln m_{\nu_3}}{\partial \ln g_R} = +42.87 \\
+      &\bigl(\text{inverse sensitivity } 1/31 \approx 3.2\%,\;\text{pole proximity } 2.07\%\bigr).
+    \end{aligned}
+    \label{eq:seesaw_pole_tuning}
+  \end{equation}
+  \item \textbf{Strong CP exclusion of the bare fit and mandatory Peccei--Quinn axion (\texttt{EXP-LP-067} Part~3B):} Evaluating the explicit quark Yukawa matrices of the 10-parameter $S_4$ Branch~I fit yields $\arg\det M_u = -1.9938\,\mathrm{rad}$, $\arg\det M_d = +1.5708\,\mathrm{rad}$, and
+  \begin{equation}
+    \bar{\theta}_{\mathrm{tree}} = \arg\det(M_u M_d) = -0.4230\,\mathrm{rad} \;\; (|\bar{\theta}_{\mathrm{tree}}| = 24.24^\circ \;\approx\; 4.23 \times 10^9 \times 10^{-10}),
+    \label{eq:strong_cp_nonzero}
+  \end{equation}
+  whereas the 0-CP 9-parameter fit gives $|\bar{\theta}_{\mathrm{tree}}| < 10^{-15}$ but $J_{\mathrm{CKM}} = 0$. This exceeds the experimental neutron EDM limit $|\bar{\theta}| \lesssim 10^{-10}$~\cite{Abel2020nEDM} by $\sim 4.2 \times 10^9\times$ (and also violates paramagnetic-molecule EDM bounds via $\theta$-induced $e$--$N$ couplings), \textbf{ruling out the bare fit as it stands and ruling out Nelson--Barr} (which requires $\arg\det(M_u M_d) = 0$ at tree level and would therefore replace the fit). Consequently, \textbf{all EDM bounds in this paper (neutron EDM and JILA electron EDM) are explicitly conditional on a Peccei--Quinn QCD axion UV completion~\cite{PecceiQuinn1977}} (whose decay constant $f_a$ is counted in Table~\ref{tab:itemized_eft_inputs}).
+  \item \textbf{Complex Hermitian K\"ahler EDM audit and $\Delta\delta_{\mathrm{CP}}^\ell(\varepsilon)$ width (\texttt{EXP-LP-067} Part~3A, Fig.~\ref{fig:r5_referee_audit_067}C):} Conditional on PQ relaxation of $\bar{\theta}$ and neglecting the unevaluated two-loop top-partner Barr--Zee contribution, at $f_H = 2.2\,\mathrm{TeV}$ we have $|d_e|/\mathrm{JILA} = 536.1\,\sin\phi_e$, requiring $\sin\phi_e < 1.87 \times 10^{-3}$. Extending \texttt{EXP-LP-064}'s 10,500-draw K\"ahler audit~\cite{ChenRamosSanchezRatz2020} ($500$ Monte Carlo draws per $\varepsilon$ cell, where congruence preserves the pole-adjacent spectrum slightly past $\varepsilon = 0.0207$ for generic draws) separates three physical regimes:
+  \begin{enumerate}
+    \item \emph{Real symmetric $\delta K$ (in the $T^{-1}$ CP real basis; conditional on real lepton couplings + PQ):} the new leptonic contribution satisfies $|d_e^{\mathrm{lep}}|/\mathrm{JILA} < 10^{-9}$ and $\delta_{\mathrm{CP}}^\ell = 180.000^\circ$, with 50\% spectrum survival up to $\varepsilon_{\mathrm{crit}} = 0.0313$ ($6.3\times$ above archived $A_4$'s $< 0.005$ scan floor; joint complex-$\delta K$ survival $0.0205$ gives $4.1\times$).
+    \item \emph{Generic CP-violating complex Hermitian $\delta K$ (same-$K$ dipoles):} Under spectral-norm $\|\delta K\|_2 = \varepsilon$ normalization (where complex entries distribute norm across real and imaginary parts, yielding spectrum-only $\varepsilon_{\mathrm{crit}} = 0.0403$ vs.\ real-symmetric $0.0313$), the aligned weight-6 dipole $Y_{3'a}^{(6)}$ keeps $> 50\%$ JILA survival past $\varepsilon = 0.05$ (median $|d_e^{\mathrm{lep}}|/\mathrm{JILA} = 0.16\times$ at $\varepsilon = 0.01$, $0.56\times$ at $0.035$), whereas the misaligned weight-6 dipole $Y_{3'b}^{(6)}$ tightens the 50\% JILA bound to \textbf{$\varepsilon_{\mathrm{crit}}^{\mathrm{EDM}} = 0.0215$} (joint spectrum+EDM $\varepsilon_{\mathrm{crit}} = 0.0205$). Simultaneously, complex $\delta K$ broadens $\delta_{\mathrm{CP}}^\ell = 180^\circ$ by median $|\Delta\delta_{\mathrm{CP}}^\ell| = 0.65^\circ$ at $\varepsilon = 0.01$ ($1.70^\circ$ 95th percentile) up to $1.3^\circ$ near $\varepsilon_{\mathrm{crit}}^{\mathrm{EDM}} = 0.0215$ ($3.18^\circ$ at $\varepsilon = 0.05$, $8.40^\circ$ 95th percentile).
+    \item \emph{Independent non-universal KK $\delta K_R^{(\mathrm{dip})}$ (violating $S_4$ singlet diagonality of $e^c$):} Chiral $m_\tau/m_e$ enhancement yields median $|d_e^{\mathrm{lep}}|/\mathrm{JILA} = 3.73\times$ already at $\varepsilon = 10^{-4}$ and $297\times$ at $\varepsilon = 0.01$ (\textbf{$\varepsilon_{\mathrm{crit}} < 10^{-4}$}), establishing that exact $S_4$ singlet diagonality of $K_R$ plus PQ axion relaxation plus real lepton couplings are mandatory UV conditions ($25\text{--}50\times$ K\"ahler suppression $\varepsilon \lesssim 0.02$), not automatic outputs.
+  \end{enumerate}
+  \item \textbf{$S_4$ Branch~II (interior spontaneous CP, 18 parameters):} At $\tau_* = -0.2004 + 1.3780\,i$, Branch~II gives $\chi^2_\ell = 0.651$, $\sum m_\nu = 59.52\,\mathrm{meV}$, $m_{\beta\beta} = 1.47\,\mathrm{meV}$, $\delta_{\mathrm{CP}}^\ell = 239.2^\circ$ ($J_{\mathrm{lep}} = -0.0288$), MEG~II $0.135\times$, and $\varepsilon_K = 0.397\times$ ($\sim 2\times$ under Table~\ref{tab:ewpt_pareto}'s normalization), failing JILA~2023 at $f_H = 2.2\,\mathrm{TeV}$ by $7.41\times$ (requiring $f_H \ge 5.99\,\mathrm{TeV}$).
+\end{itemize}
+
+\paragraph{Group-theory correction: bulk $SO(11) \supset SO(6) \times SO(5)$ vs.\ $SO(10) \supset SO(6) \times SO(4)$, and complete 2-loop RGE / $M_{\mathrm{thr}}(\varepsilon_{\mathrm{BC}})$ table (\texttt{EXP-LP-067} Part~4).}
+An explicit Lie-algebraic audit in \texttt{EXP-LP-067} Part~4A (Fig.~\ref{fig:r5_referee_audit_067}, Panel~D) corrects an earlier group-theory misstatement: \textbf{$SU(3)_c \times SO(5) \times U(1)_X$ is \emph{not} a subgroup of $SO(10)$}. Inside $SO(10)$, the centralizer of the vector $SO(5)$ subgroup is $SO(5) \cong B_2$, whose root system contains zero $120^\circ$ equal-length root pairs and therefore contains no $SU(3)_c \cong A_2$ subalgebra (and no other embedding of $SO(5)$ in $SO(10)$ centralizes $SU(3)_c$, since a faithful real representation of $SU(3)$ requires dimension $\ge 6$). Consequently:
+\begin{itemize}
+  \item \textbf{Bulk $SO(10) \supset SO(6) \times SO(4)$} hosts only Pati--Salam custodial $SO(4) \cong SU(2)_L \times SU(2)_R$, with the Higgs as a bulk bidoublet inside $\mathbf{10}$ (not an $SO(5)/SO(4)$ pNGB; complete $\mathbf{10}, \mathbf{16}, \mathbf{45}$ carry universal SM Dynkin indices $1, 2, 8$ as checked in Module~67, \leanid{bulk_so10_custodial_embedding_and_proton_lifetime}).
+  \item \textbf{Archived Bulk $SO(11) \supset SO(6) \times SO(5)$ [Superseded by Section~\ref{sec:living_clifford_clr_showdown_mod76_77}]:} (cf.\ prior warped gauge--Higgs and composite $SO(11)$ grand-unification studies~\cite{FrigerioSerraVaragnolo2011,HosotaniYamatsu2015}) was the \textbf{minimal simple group containing $SO(10)$ with canonical hypercharge} that unifies $SU(3)_c \times SO(5) \times U(1)_X$ (note that $Sp(10)$ and $SU(7)$ also contain $SU(3)_c \times SO(5) \times U(1)$ without containing $SO(10)$); as shown in Section~\ref{sec:living_clifford_clr_showdown_mod76_77}, living Pure-4D Mode~L2 \texttt{CliffordCLR} minimal-thickness peeling subsequently disfavors bulk $SO(11)$, retiring it from the active R10 framework (Table~\ref{tab:geometry_map}). Exact weight-table decomposition in \texttt{EXP-LP-067} Part~4A verifies that complete $SO(11)$ multiplets carry \textbf{exact universal SM Dynkin indices} (with $\mathrm{Tr}\,Y = \mathrm{Tr}\,Y^3 = 0$), preserving 1-loop holographic unification identically:
+  \begin{equation}
+    \begin{aligned}
+      \mathbf{11} &= (\mathbf{6},\mathbf{1}) \oplus (\mathbf{1},\mathbf{5}) \;\Longrightarrow\; (T_3, T_2, T_1) = (1, 1, 1), \\
+      \mathbf{32} &= (\mathbf{4},\mathbf{4}) \oplus (\mathbf{\bar{4}},\mathbf{4}) \;\Longrightarrow\; (T_3, T_2, T_1) = (4, 4, 4), \\
+      \mathbf{55} &= (\mathbf{15},\mathbf{1}) \oplus (\mathbf{1},\mathbf{10}) \oplus (\mathbf{6},\mathbf{5}) \;\Longrightarrow\; (T_3, T_2, T_1) = (9, 9, 9),
+    \end{aligned}
+    \label{eq:so11_universal_dynkin}
+  \end{equation}
+  contrasting with the incomplete $\mathrm{MCHM}_5$ coset $(0, 1, 3/5)$ and bare $SO(5)$ adjoint $(0, 3, 9/5)$. \emph{Open $SO(11)$ model-building caveats:} Eq.~\eqref{eq:so11_universal_dynkin} is a subgroup/index check, not yet a complete 5D model. Under canonical hypercharge normalization inside $SO(6) \cong SU(4)$, $X = (B-L)/2$, so the $\mathrm{MCHM}_5$ quark representation $(\mathbf{3}, \mathbf{5})_{2/3}$ first appears inside $(\mathbf{15}, \mathbf{5}) \subset \mathbf{165}$ (Dynkin index $36$) rather than $\mathbf{11}, \mathbf{32}, \mathbf{55}$, whereas embedding fermions in the spinor $\mathbf{32}$ gives $\mathrm{MCHM}_4$ $SO(5)$ spinors lacking $P_{LR}$ $Z b_L \bar{b}_L$ protection. Specifying exact 5D orbifold boundary conditions, eliminating colored $A_5$ zero modes from $(\mathbf{6},\mathbf{5})$, and forbidding baryon-number violation from KK $(\mathbf{6},\mathbf{5})$ gauge bosons at $10.78\,\mathrm{TeV}$ (archived $f_H = 2.2\,\mathrm{TeV}$ baseline; $32.8\,\mathrm{TeV}$ at $f_H = 6.69\,\mathrm{TeV}$) remain open requirements (and Module~67 certifies the $SO(10)$ embedding, while Eq.~\eqref{eq:so11_universal_dynkin} rests on \texttt{EXP-LP-067} rather than a Lean module).
+\end{itemize}
+
+\emph{Warped proton-decay caveat and complete per-$b_{\mathrm{bulk}}$ / $M_{\mathrm{thr}}(\varepsilon_{\mathrm{BC}})$ table:} In a warped orbifold GUT, KK $X/Y$ and $(\mathbf{6},\mathbf{5})$ modes sit at $m_{\mathrm{KK}} \sim 10.78\,\mathrm{TeV}$ (archived $f_H = 2.2\,\mathrm{TeV}$ Benchmark~II; $32.8\,\mathrm{TeV}$ at $f_H = 6.69\,\mathrm{TeV}$), so avoiding rapid proton decay requires an explicit baryon symmetry (Section~\ref{subsec:generation_spectrum_uniqueness} caveat~iii). The $d = 6$ lifetimes in Table~\ref{tab:so11_rge_epsbc} are therefore \textbf{4D UV $M_{\mathrm{GUT}}$ benchmark rates only}, not dominant warped channels. Here $b_{\mathrm{bulk}}$ denotes a universal complete-multiplet beta shift $\Delta b_1 = \Delta b_2 = \Delta b_3 = b_{\mathrm{bulk}}$ turned on above an intermediate bulk scale $M_{\mathrm{bulk}} \equiv 10\,M_{\mathrm{thr}}$ (accounting for the $\frac{1}{2\pi}\ln(M_{\mathrm{GUT}}/10 M_{\mathrm{thr}}) \approx 4.5$ shift in $\alpha_{\mathrm{GUT}}^{-1}$ per unit $b_{\mathrm{bulk}}$). Table~\ref{tab:so11_rge_epsbc} reports the exact per-$b_{\mathrm{bulk}}$ perturbativity audit (flagging $b_{\mathrm{bulk}} = 6$ at $\alpha_{\mathrm{GUT}} = 0.1257 > 0.1$ as strongly coupled) and the exact $M_{\mathrm{thr}}(\varepsilon_{\mathrm{BC}})$ trajectory across orbifold boundary splittings $\Delta b_{\mathrm{BC}} = \varepsilon_{\mathrm{BC}}(3/5, 1, 0)$ (where $\varepsilon_{\mathrm{BC}}$ is an additional continuous input; $\varepsilon_{\mathrm{BC}} \le -0.10$ crosses $B_{\mathrm{obs}} = 0.71719$ and loses unification, $\varepsilon_{\mathrm{BC}} = -0.05$ drops $M_{\mathrm{thr}} = 4.19\,\mathrm{TeV}$ below Benchmark~II's $\Lambda_{\mathrm{IR}} = 4.4\,\mathrm{TeV}$ with $M_{\mathrm{GUT}} = 0.44\,\bar{M}_{\mathrm{Pl}}$, and $\varepsilon_{\mathrm{BC}} = +0.50$ pushes $M_{\mathrm{thr}}$ up to $108{,}659\,\mathrm{TeV}$ with 4D UV benchmark $\tau_p = 1.46 \times 10^{36}\,\mathrm{yr}$).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 2-loop universal-bulk RGE audit (archived bulk $SO(11)$ / $SO(10)$ benchmark; \texttt{EXP-LP-067} Part~4B, extending \texttt{EXP-LP-064}): per-$b_{\mathrm{bulk}}$ ($\Delta b_i = b_{\mathrm{bulk}}$ above $10\,M_{\mathrm{thr}}$) at $\varepsilon_{\mathrm{BC}} = 0$ (top) and $M_{\mathrm{thr}}(\varepsilon_{\mathrm{BC}})$ trajectory at $b_{\mathrm{bulk}} = 2$ (bottom). Proton lifetimes $\tau_p$ are \textbf{4D UV $M_{\mathrm{GUT}}$ $d=6$ benchmark rates only}; warped KK $X/Y$ exchange requires an explicit baryon symmetry.}
+\label{tab:so11_rge_epsbc}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Scan Slice & $M_{\mathrm{thr}}$ [TeV] & $M_{\mathrm{GUT}}$ [GeV] & $\alpha_{\mathrm{GUT}}^{-1}$ & $\alpha_{\mathrm{GUT}}$ & 4D UV $\tau_p$ [yr] & Status \\
+\midrule
+$b_{\mathrm{bulk}} = 0$, $\varepsilon_{\mathrm{BC}} = 0$ & $22.27$ & $4.18 \times 10^{17}$ & $35.37$ & $0.0283$ & $4.36 \times 10^{42}$ & Perturbative \\
+$b_{\mathrm{bulk}} = 2$, $\varepsilon_{\mathrm{BC}} = 0$ & $25.44$ & $4.54 \times 10^{17}$ & $26.30$ & $0.0380$ & $3.38 \times 10^{42}$ & Perturbative \\
+$b_{\mathrm{bulk}} = 4$, $\varepsilon_{\mathrm{BC}} = 0$ & $30.76$ & $5.25 \times 10^{17}$ & $17.21$ & $0.0581$ & $2.57 \times 10^{42}$ & Perturbative \\
+$b_{\mathrm{bulk}} = 6$, $\varepsilon_{\mathrm{BC}} = 0$ & $43.61$ & $7.20 \times 10^{17}$ & $7.96$ & $0.1257$ & $1.96 \times 10^{42}$ & \textbf{Strong ($\alpha > 0.1$)} \\
+\midrule
+$b_{\mathrm{bulk}} = 2$, $\varepsilon_{\mathrm{BC}} = -0.10$ & \multicolumn{5}{c}{No sub-Planck solution above $M_{\mathrm{IR}}$ ($B(\varepsilon_{\mathrm{BC}}) \le B_{\mathrm{obs}}$)} & Unification lost \\
+$b_{\mathrm{bulk}} = 2$, $\varepsilon_{\mathrm{BC}} = -0.05$ & $4.19$ & $1.08 \times 10^{18}$ & $25.02$ & $0.0400$ & $9.90 \times 10^{43}$ & Below $\Lambda_{\mathrm{IR}} = 4.4\,\mathrm{TeV}$ \\
+$b_{\mathrm{bulk}} = 2$, $\varepsilon_{\mathrm{BC}} = +0.10$ & $343.3$ & $1.36 \times 10^{17}$ & $28.08$ & $0.0356$ & $3.07 \times 10^{40}$ & Perturbative \\
+$b_{\mathrm{bulk}} = 2$, $\varepsilon_{\mathrm{BC}} = +0.30$ & $10{,}820$ & $2.90 \times 10^{16}$ & $30.33$ & $0.0330$ & $7.44 \times 10^{37}$ & Perturbative \\
+$b_{\mathrm{bulk}} = 2$, $\varepsilon_{\mathrm{BC}} = +0.50$ & $108{,}659$ & $1.06 \times 10^{16}$ & $31.80$ & $0.0314$ & $1.46 \times 10^{36}$ & Perturbative \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Head-to-head modular flavor, DESI~DR2 surrogate $F(K_{\mathrm{DE}})R$, precision ($f_H = 2.2\,\mathrm{TeV}$), and K\"ahler stability comparison (\texttt{EXP-LP-064}, \texttt{067}; Module~67). Minimal weight-2 $A_4$ is conditionally disfavored/retired; $S_4 \cong \Gamma_4$ Branch~I compresses the \textbf{lepton sector} ($7$ real inputs for $12$ physical, $\mathrm{dof} = 2$ vs.\ $9$ measured, real lepton couplings set by hand) while using $10$ quark inputs for $10$ observables ($\mathrm{dof} = 0$, $\bar{\theta}_{\mathrm{tree}} = -0.423\,\mathrm{rad}$, requiring a PQ axion; all EDM bounds are PQ-conditional and two-loop $T'$ Barr--Zee $d_e$ is unevaluated).}
+\label{tab:s4_so10_r5}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Modular Realization & Inputs ($\ell+q$) & $\chi^2_\ell$ & $\sum m_\nu$ [meV] & $m_{\beta\beta}$ [meV] & $\delta_{\mathrm{CP}}^\ell$ & $\Delta\chi^2_{\mathrm{NO}}$ ($F(K)R$ / $\Lambda$CDM) & JILA (PQ-cond.) / MEG~II & K\"ahler $\varepsilon_{\mathrm{crit}}$ & Verdict \\
+\midrule
+Weight-2 $A_4$ (\texttt{061}) & $7+13=20$ & $2.798$ & $151.4$ & $43.0$ & $266.5^\circ$ & $16.18$ ($4.0\sigma$) / $26.66$ ($5.2\sigma$) & $0.89\times / 0.31\times$ & $< 0.005$ & \textbf{Cond.\ Retired} \\
+\textbf{$S_4$ Branch~I (bdry)} & $\mathbf{7+10=17}$ & $\mathbf{0.902}$ & $\mathbf{70.2}$ & $\mathbf{2.90}$ & $\mathbf{180.0^\circ}$ & $\mathbf{0.62}$ / $\mathbf{2.05}$ & $<10^{-9}$ (PQ+real)$^* / 0.051\times$ & $0.0313 / 0.0215^*$ & \textbf{Cond.\ (Bench.~II)} \\
+$S_4$ Branch~II (int.) & $8+10=18$ & $0.651$ & $59.5$ & $1.47$ & $239.2^\circ$ & $0.05$ / $0.23$ & $7.41\times$ (Fail) / $0.135\times$ & $0.039\text{--}0.051$ & Needs $f_H \ge 6.0\,\mathrm{TeV}$ \\
+\bottomrule
+\multicolumn{10}{@{}l}{\scriptsize\textsuperscript{*}K\"ahler regimes (\texttt{EXP-LP-067} Part~3A): CP-even real $\delta K$ $\varepsilon_{\mathrm{crit}} = 0.0313$; complex $\delta K$ spectrum-only $0.0403$, misaligned $Y_{3'b}^{(6)}$ EDM $0.0215$ (joint $0.0205$); non-universal KK $\delta K_R^{(\mathrm{dip})}$ $< 10^{-4}$.}
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig72_s5_modular_bulk_so10_fkr_neutrino_and_kahler_audit.png}
+  \caption{$SL(2,\mathbb{Z})$ stabilization, $S_4 \cong \Gamma_4$ lepton compression ($7$ vs.\ $12$), 2-loop RGE / 4D UV $\tau_p$ scan, DESI~DR2 $F(K_{\mathrm{DE}})R$ surrogate audit, and 10,500-draw K\"ahler audit (\texttt{EXP-LP-064}, Module~67; updated by \texttt{EXP-LP-067} and \texttt{068} in Fig.~\ref{fig:unified_gcp_068}, with bulk $SO(11)$ subsequently archived by living Mode~L2 peeling in Sections~\ref{sec:living_clifford_clr_showdown_mod76_77}--\ref{sec:living_su5_yukawa_tau_proton_mod78}).}
+  \label{fig:s4_so10_kahler_r5}
+\end{figure}
+
+% ============================================================================
+\subsection{Unified Pure-gCP Interior \texorpdfstring{$S_4$}{S4} Benchmark, Modular PQ Axion vs.\ Nelson--Barr 2-Loop Kill, and Archived \texorpdfstring{$SO(11)$}{SO(11)} \texorpdfstring{$\mathbf{32}$}{32} vs.\ \texorpdfstring{$\mathbf{165}$}{165} Audit (Module~70, \texttt{EXP-LP-068})}\label{subsec:unified_gcp_pq_nb_mod70}
+
+Four unresolved Benchmark~II tensions remained after Section~\ref{subsec:s4_so10_kahler_r5}: (i) $S_4$ Branch~I broke generalized CP by hand (0 lepton CP phases, 1 explicit quark CP phase) while predicting $\sum m_\nu = 70.2\,\mathrm{meV} > 64.2\,\mathrm{meV}$ (DESI~DR2 flat-$\Lambda\mathrm{CDM}$) and zero boundary leptogenesis ($\varepsilon_1 \equiv 0$); (ii) the Strong-CP completion had not been adjudicated head-to-head between a modular Peccei--Quinn QCD axion~\cite{PecceiQuinn1977} (Track~1A) and a modular Nelson--Barr completion~\cite{Nelson1984,Barr1984} (Track~1B); (iii) 2-loop top-partner Barr--Zee electron EDM contributions~\cite{PanicoRiembauVantalon2018} had not been evaluated; and (iv) bulk $SO(11)$ matter embedding faced an acute dichotomy between non-$P_{LR}$ $\mathbf{32}$ ($T = 4$) and $P_{LR}$-protected $\mathbf{165}$ ($T = 36$). Lean~4 Module~70 (\leanid{UnifiedSpontaneousCPModularPQAxionNelsonBarrAndActiveBenchmark.lean}, 4 registered nodes including the first active Benchmark~II \leanid{ContinuumBridgeAssumptions} witness) and \texttt{EXP-LP-068} (21/21 assert gates passed, Fig.~\ref{fig:unified_gcp_068}) resolve all four questions quantitatively.
+
+\paragraph{Track~1A: One interior $S_4$ modulus $\tau_*$ with ZERO explicit CP phases in quarks or leptons.}
+Evaluating strictly weight-homogeneous $S_4 \cong \Gamma_4$ modular Yukawa textures (using weight-2 $\mathbf{3}'$, weight-6 $\mathbf{3}'_{a,b}$, and weight-8 $\mathbf{3}_{a,b}/\mathbf{3}'_{a,b}$ forms; weight-8 equivariance verified to $2.80\times 10^{-15}$) at ONE shared interior modulus under pure generalized CP (all Lagrangian couplings strictly real; \textbf{0 explicit CP phases} across both sectors) yields:
+\begin{align}
+  \tau_* &= -0.20040 + 1.37804\,i \quad (\mathrm{Re}\,\tau_* < 0), \nonumber \\
+  \text{Leptons (8 real, 0 CP)} &: \quad \chi^2_\ell = 0.651,\;\; \sum m_\nu = 59.52\,\mathrm{meV},\;\; m_{\beta\beta} = 1.47\,\mathrm{meV},\;\; \delta_{\mathrm{CP}}^\ell = 239.2^\circ, \nonumber \\
+  \text{Quarks (10 real, 0 CP)} &: \quad \chi^2_{\mathrm{CKM}} = 2.46\times 10^{-22},\;\; J_{\mathrm{CKM}} = 3.120\times 10^{-5},\;\; \bar{\theta}_{\mathrm{tree}} = +1.2661\,\mathrm{rad},
+  \label{eq:track1a_unified_tau}
+\end{align}
+with real lepton parameters $(g_D, g_R, m_0) = (2.9442, 1.2149, 0.7343\,\mathrm{meV})$ hitting $\sin^2\theta_{12} = 0.3093$, $\sin^2\theta_{13} = 0.02217$, $\sin^2\theta_{23} = 0.4699$, and $\delta_{\mathrm{CP}}^\ell = 239.2^\circ$ ($0.80\sigma$ vs.\ NuFIT~6.0), clearing DESI~DR2 flat-$\Lambda\mathrm{CDM}$ ($59.52 < 64.2\,\mathrm{meV}$), and with four real quark ratios $g = (-1.0859, -3.9831, +0.1451, +10.2699)$ plus 6 real mass scales hitting all 6 quark masses and $|V_{us}| = 0.2243, |V_{cb}| = 0.0422, |V_{ub}| = 0.00382, J_{\mathrm{CKM}} = 3.12\times 10^{-5}$ identically. Crucially, as demonstrated in Section~\ref{sec:neutrinos_leptogenesis}, the spontaneous sign $\mathrm{Re}\,\tau_* = -0.2004 < 0$ simultaneously fixes the sign correlation $\mathrm{sgn}(\eta_B)\cdot\mathrm{sgn}(\sin\delta_{\mathrm{CP}}^\ell)$: on the $-\tau_*$ vacuum ($\delta_{\mathrm{CP}}^\ell = 239.2^\circ$, $\sin\delta_{\mathrm{CP}}^\ell < 0$), the leptogenesis CP asymmetry is $\varepsilon_1 = -8.270\times 10^{-6} < 0$, yielding positive baryon asymmetry $\eta_B > 0$ with zero additional CP phases (whereas the degenerate CP-conjugate vacuum $+\tau_*$ reverses both signs).
+
+\paragraph{Modular PQ QCD axion (Track~1A) vs.\ Nelson--Barr 2-loop kill (Track~1B, Tier~D \#20).}
+Because Eq.~\eqref{eq:track1a_unified_tau} carries $\bar{\theta}_{\mathrm{tree}} = +1.2661\,\mathrm{rad}$ ($+72.54^\circ$), Module~70 Part~1 (\leanid{nelson_barr_strong_cp_dichotomy_and_complex_obstruction}) formalizes the exact tree-level Strong-CP dichotomy:
+\begin{itemize}
+  \item \textbf{Track~1A — Modular PQ QCD Axion (100\% CDM + Exact $\bar{\theta}_{\mathrm{eff}} = 0$, with $d \ge 12\text{--}15$ Quality Caveat; Archived Pre-Inflationary Band):} Module~70 Part~2 (\leanid{pq_axion_relaxation_misalignment_and_quality_bound}) proves exact dynamical relaxation $a_* = -\theta_0 f_a \Rightarrow \bar{\theta}_{\mathrm{eff}} = 0$ and $m_a^2 f_a^2 = \chi_{\mathrm{top}}$, unique misalignment decay constant $f_a^*(\theta_i)$~\cite{PreskillWiseWilczek1983}, and the Planck-suppressed PQ quality-problem bound~\cite{KamionkowskiMarchRussell1992}: at $f_a/\bar{M}_{\mathrm{Pl}} = 10^{-6}$ ($c_d = 1$), $d = 8$ gives $\Delta V_{\mathrm{PQ}}/\chi_{\mathrm{top}} = 10^{30}$ (violating the $10^{-10}$ nEDM ceiling by $O(10^{40}\times)$), $d = 14$ yields $10^{-6} > 10^{-10}$, and $\Delta\bar{\theta}_{\mathrm{PQ}} < 10^{-10} \iff d \ge 15$. Evaluating full anharmonic pre-inflationary misalignment across a free initial angle $\theta_i \in [0.5, 2.5]$ (\texttt{EXP-LP-068}, Fig.~\ref{fig:unified_gcp_068}A) gave the \textbf{archived pre-inflationary Benchmark~II band}
+  \begin{equation}
+    f_a \in [6.87\times 10^{10},\; 1.64\times 10^{12}]\,\mathrm{GeV}, \qquad
+    m_a \in [3.48,\; 82.95]\,\mu\mathrm{eV}, \qquad
+    d_{\min}(\bar{M}_{\mathrm{Pl}}) \in [12,\; 15],
+    \label{eq:pq_axion_band}
+  \end{equation}
+  which is \textbf{superseded in R10 by post-inflationary $N_{\mathrm{DW}} = 1$ axion cosmology} ($m_a \in [40, 450]\,\mu\mathrm{eV}$, $d_{\min} = 11\text{--}13$; Section~\ref{sec:dark_matter}) because $H_*/(2\pi) > M_{\mathrm{PQ}}$ restores PQ symmetry during inflation, while honestly disclosing that protecting $U(1)_{\mathrm{PQ}}$ against Planck-suppressed gravity operators to dimension $d \ge 11\text{--}13$ (or $12\text{--}15$ in the archived band) still requires an explicit discrete gauge symmetry or warped extra-dimensional localization.
+  \item \textbf{Track~1B — Modular Nelson--Barr Radiative Double Kill (RETIRED, Tier~D \#20):} Module~70 Part~1 proves the exact block-determinant identity $\det M_{\mathrm{NB}} = \det M_q \det M_Q \in \mathbb{R}$ (giving $\bar{\theta}_{\mathrm{tree}} = 0$ on the positive branch) alongside an explicit rank-2 ($m=3, n=2$) witness proving that non-removable cyclic CP phases survive all diagonal quark rephasings, while explicitly flagging radiative loops as a hard boundary. In \texttt{EXP-LP-068}, an exact $5\times 5$ pure-gCP modular Nelson--Barr construction at the same $\tau_*$ ($M_D = 10^6\,\mathrm{GeV}$, $\|B/M_D\|_2 = 3.88$, 13 real quark inputs + $M_D$) hits $\arg\det M_{\mathrm{NB}} = +1.41\times 10^{-17}\,\mathrm{rad}$, $\chi^2_{\mathrm{CKM}} = 4.10\times 10^{-12}$, and $\mathrm{Im}\,\mathrm{Tr}(Y_u^\dagger Y_u B^\dagger B) = 0.00$, \textbf{but is ruled out by radiative Strong-CP}: (i) irreducible 2-loop pure-Yukawa threshold shift reaches \textbf{$\Delta\bar{\theta}_{\mathrm{NB}}^{(2L)} = 1.17\times 10^{-8}$ ($117\times$ above nEDM~\cite{Abel2020nEDM})} at $g_\Sigma = \|B/M_D\|_2 = 3.88$ (requiring $g_\Sigma < 0.36$ and $\langle\Sigma\rangle/M_D > 10.8$), and (ii) 1-loop Higgs--$\Sigma$ portal loops require $\lambda_{H\Sigma} < 4.80\times 10^{-9}$ ($< 6.93\times 10^{-5}$ if $\mathbb{Z}_2$-quadratic). Track~1B also uses 4 more continuous parameters than Track~1A ($35$ vs.\ $31$; note that the tentative 1-parameter linear SUGRA reduction $31 \to 30$ is retired by \texttt{EXP-LP-071B} in Section~\ref{sec:four_diamond_matching_static_control_mod74}, before Living 5D $SU(5) \times S_4$ compresses the unified count cleanly to $30$ raw / $29$ K\"ahler in Section~\ref{sec:living_su5_yukawa_tau_proton_mod78}) and relies on the narrow $m_h/2$ funnel (whose Binder et al.~\cite{Binder2017} cBE kinetic-decoupling shift raises $\sigma_{\mathrm{SI}}$ by up to $1.34\times$, Fig.~\ref{fig:unified_gcp_068}B). \textbf{Track~1B Nelson--Barr is therefore retired (Tier~D Entry~20).}
+\end{itemize}
+
+\paragraph{Self-consistent $f_H = 6.69\,\mathrm{TeV}$ EDM lock and $SO(11)$ $\mathbf{32}$ vs.\ $\mathbf{165}$ Landau-pole synthesis (Tier~D \#20).}
+Computing BOTH 1-loop warped dipoles ($\sin\phi_e^{\mathrm{mod}} = 0.01382$) and 2-loop composite top-partner Barr--Zee diagrams~\cite{PanicoRiembauVantalon2018} ($\sin\phi_t^{\mathrm{mod}} = 0.02132$, $g(z_t) = 1.434$) on the exact interior $\tau_*$ benchmark (\texttt{EXP-LP-068} Parts~1A/3A, Fig.~\ref{fig:unified_gcp_068}D) yields $|d_e|/\mathrm{JILA} = 8.89\times$ at $f_H = 2.2\,\mathrm{TeV}$ ($7.41\times$ 1-loop $+ 1.18\times$ $T'$ Barr--Zee $+ 0.30\times$ SM Barr--Zee; or $77.0\times$ for generic $O(1)$ top-partner phases). Whereas naive $1/f_H^2$ rescaling from $8.89\times$ ($77.0\times$) would give $6.56\,\mathrm{TeV}$ ($19.3\,\mathrm{TeV}$), the logarithmic two-loop Barr--Zee loop function $g(z_{T'})$ grows with $m_{T'} \propto f_H$, lifting the self-consistent JILA~2023 root to:
+\begin{equation}
+  f_H^{\min}(\text{1L}) = 5.99\,\mathrm{TeV}, \qquad
+  f_H^{\min}(\text{1L + mod.\ BZ}) = \mathbf{6.69\,\mathrm{TeV}}, \qquad
+  f_H^{\min}(\text{1L + }O(1)\text{ BZ}) = 23.42\,\mathrm{TeV}.
+  \label{eq:fH_jila_self_consistent}
+\end{equation}
+Simultaneously, exact $SO(11)$ weight-table Dynkin integration (\texttt{EXP-LP-068} Part~3B, Fig.~\ref{fig:unified_gcp_068}D) resolves the $\mathbf{32}$ vs.\ $\mathbf{165}$ tension flagged in Section~\ref{subsec:s4_so10_kahler_r5}:
+\begin{itemize}
+  \item \textbf{Complete bulk $SO(11)$ $\mathbf{165}$ ($\Lambda^3$) Landau-Pole Kill (RETIRED, Tier~D \#20):} Although $\mathbf{165} \supset (\mathbf{15},\mathbf{5}) \supset (\mathbf{3},\mathbf{2},\mathbf{2})_{+2/3}$ provides exact $P_{LR}$ protection ($\delta g_{b_L}^{\mathrm{tree}} \equiv 0$, 1-loop $0.016\%$ at $2.2\,\mathrm{TeV}$), its universal Dynkin index $(T_3, T_2, T_1) = (36, 36, 36)$ drives a catastrophic gauge Landau pole at \textbf{$\mu_{\mathrm{Landau}} = 1.48\times 10^6\,\mathrm{GeV}$ ($10^{6.17}\,\mathrm{GeV}$)} for even a single Weyl $\mathbf{165}$ ($1.55\times 10^5\,\mathrm{GeV}$ for 1 Dirac; $7.88\times 10^4\,\mathrm{GeV}$ for 3 Weyl; keeping only the orbifold $(\mathbf{3},\mathbf{2},\mathbf{2})_{2/3}$ breaks universality to $(T_3, T_2, T_1) = (2, 3, 5)$). Complete bulk $SO(11)$ $\mathbf{165}$ is therefore \textbf{retired (Tier~D Entry~20)}.
+  \item \textbf{Minimal $SO(11)$ Spinor $\mathbf{32}$ at $f_H = 6.69\,\mathrm{TeV}$ [Archived Bulk Group; Superseded by Section~\ref{sec:living_clifford_clr_showdown_mod76_77}]:} Minimal $\mathbf{32}$ carries universal $(T_3, T_2, T_1) = (4, 4, 4)$, so 1 light 3rd-generation Weyl $\mathbf{32}$ ($b_{\mathrm{bulk}} = 8/3$; with 1st/2nd generations UV-localized per RS-GIM, since 3 light Weyl $\mathbf{32}$s hit a pole at $3.97\times 10^{12}\,\mathrm{GeV}$) remains \textbf{strictly perturbative to $M_{\mathrm{Pl}}$} ($\alpha_{1,2,3}^{-1}(M_{\mathrm{Pl}}) = 20.42, 21.53, 22.42$). Although $\mathbf{32}$ lacks $P_{LR}$ and fails LEP $Z \to b\bar{b}$ at $f_H = 2.2\,\mathrm{TeV}$ ($|\delta g_{b_L}/g_{b_L}| = 0.740\% > 0.25\%$, requiring $f_H \ge 3.79\,\mathrm{TeV}$), the JILA-mandated $f_H = 6.69\,\mathrm{TeV}$ suppresses \textbf{$|\delta g_{b_L}/g_{b_L}| = 0.080\% \ll 0.25\%$}, with $1 - \kappa_V = 0.068\%$, $\Lambda_{\mathrm{IR}} = 13.39\,\mathrm{TeV}$, archived runaway LISA $\mathrm{SNR} = 2.69\times 10^6$ \textbf{[superseded in R10 by coexistence deflagration $\mathrm{SNR} \le 1{,}120.5$, Section~\ref{sec:ads5_gw}]}, and honestly disclosed electroweak naturalness $0.135\%$ ($\Delta_{\mathrm{EW}} = 739$). Note that bulk $SO(11)$ is subsequently disfavored under living Pure-4D Mode~L2 minimal-thickness peeling in Section~\ref{sec:living_clifford_clr_showdown_mod76_77}, motivating the non-custodial bulk-$SU(5)$ audit of Sections~\ref{sec:living_su5_yukawa_tau_proton_mod78} and~\ref{sec:constrained_proton_ewpo_075b}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Head-to-head Track~1A (pure-gCP interior $\tau_*$ + modular PQ axion) vs.\ Track~1B (pure-gCP modular Nelson--Barr + $m_h/2$ funnel) audit at self-consistent $f_H = 6.69\,\mathrm{TeV}$ in archived bulk $SO(11)$ $\mathbf{32}$ (\texttt{EXP-LP-068}, Module~70, 21/21 assert gates passed; bulk $SO(11)$, pre-inflationary axion band, and runaway LISA SNR are archived/superseded in R10 by Sections~\ref{sec:living_clifford_clr_showdown_mod76_77}--\ref{sec:zero_susy_maass_mod80} and Section~\ref{sec:ads5_gw}). Track~1A uses $18$ flavor inputs ($31$ nominal / $39\text{--}44$ full union EFT vs.\ $34$ Majorana SM+$3\nu$+$\Lambda$CDM and $35$ nominal for Track~1B; active flavor compresses to $16$ holomorphic C2 [$37\text{--}42$ union], $17$ flat zero-SUSY \texttt{NH-1a} [$38\text{--}43$ union], or $18$ warped \texttt{NH-2} [$39\text{--}44$ union], Table~\ref{tab:itemized_eft_inputs}).}
+\label{tab:track1a_vs_1b}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Observable / Gate} & \textbf{Track~1A (PQ Axion — Archived Bench.~II)} & \textbf{Track~1B (Nelson--Barr — Retired)} & \textbf{Outcome} \\
+\midrule
+Explicit CP phases ($\ell + q$) & $0$ (pure gCP, one $\tau_* = -0.2004 + 1.3780\,i$) & $0$ (pure gCP, same $\tau_*$) & Tie (both $0$) \\
+Leptons / DESI~DR2 / $\delta_{\mathrm{CP}}^\ell$ & $\chi^2_\ell = 0.651$, $\sum m_\nu = 59.52\,\mathrm{meV} < 64.2$, $239.2^\circ$ & Identical & Tie (both pass) \\
+Quarks + CKM ($\chi^2$) & $10$ real inputs, $\chi^2_{\mathrm{CKM}} = 2.46\times 10^{-22}$ & $13$ real + $M_D$ ($14$ inputs), $\chi^2_{\mathrm{CKM}} = 4.10\times 10^{-12}$ & \textbf{Track~1A ($-4$p)} \\
+Strong CP ($|\bar{\theta}_{\mathrm{eff}}| < 10^{-10}$) & $\bar{\theta}_{\mathrm{eff}} \to 0$ (PQ axion; needs $d \ge 11\text{--}13$ R10) & Tree $1.4\times 10^{-17}$, \textbf{2L $1.17\times 10^{-8}$ ($117\times$ Kill)} & \textbf{Track~1A} \\
+Electron EDM (1L + mod.\ BZ) & Passes JILA at $f_H = 6.69\,\mathrm{TeV}$ & Identical ($+$ 1L portal $\lambda_{H\Sigma} < 4.8\times 10^{-9}$) & \textbf{Track~1A} \\
+Baryogenesis $\eta_B = 6.12\times 10^{-10}$ & $\mathrm{sgn}(\eta_B)\,\mathrm{sgn}(\sin\delta_{\mathrm{CP}})$ lock ($\varepsilon_1 = -8.27\times 10^{-6}$) & Identical & Tie (both pass) \\
+Dark Matter ($\Omega h^2 = 0.1200$) & PQ axion CDM (post-inf.\ R10, Sec.~\ref{sec:dark_matter}) & Narrow $m_h/2$ funnel (Binder cBE $+1.34\times$) & \textbf{Track~1A} \\
+Archived $SO(11)$ $Z\to b\bar{b}$ & $\mathbf{32}$ at $6.69\,\mathrm{TeV}$ ($0.080\%$, pert.\ to $M_{\mathrm{Pl}}$; $\mathbf{165}$ killed) & Identical & Bulk $SO(11)$ archived \\
+Thermal Exit ($N=15$, Archived) & $T_c' = 1.10\,\mathrm{TeV}$, runaway LISA $2.69\times 10^6$ [superseded] & Identical & Superseded (Sec.~\ref{sec:ads5_gw}) \\
+Flavor / Union Cont.\ Inputs & $\mathbf{18}$ flav.\ / $31$ nom.\ ($39\text{--}44$ union; C2 $16$ / $37\text{--}42$; \texttt{NH-1a} $17$ / $38\text{--}43$) & $22$ flav.\ / $35$ nom. & \textbf{Track~1A ($-4$p)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig76_unified_spontaneous_cp_pq_axion_nelson_barr_and_benchmarkII.png}
+  \caption{Unified pure-gCP spontaneous CP, modular PQ axion vs.\ Nelson--Barr audit, live leptogenesis, and archived bulk-$SO(11)$ Benchmark~II synthesis (\texttt{EXP-LP-068}, Module~70, 21/21 assert gates; \textbf{Panel~A pre-inflationary band, Panel~C $\Delta_{\mathrm{dil}}=9.61$ proxy, and Panel~D bulk-$SO(11)$/runaway-LISA entries are superseded in R10 by Figs.~\ref{fig:two_stage_unquenched_075}--\ref{fig:zero_susy_maass_076} and Section~\ref{sec:cosmology}}). \textbf{Panel~A:} Archived pre-inflationary Track~1A modular PQ QCD axion misalignment band ($m_a \in [3.48, 82.95]\,\mu\mathrm{eV}$, $f_a \in [6.87\times 10^{10}, 1.64\times 10^{12}]\,\mathrm{GeV}$, quality $d_{\min} \in [12, 15]$; superseded by R10 post-inflationary $N_{\mathrm{DW}} = 1$ axion DM in Section~\ref{sec:dark_matter}). \textbf{Panel~B:} Track~1B $m_h/2$ funnel Binder et al.~\cite{Binder2017} coupled Boltzmann (cBE vs.\ sBE) audit showing up to $1.34\times$ $\sigma_{\mathrm{SI}}$ shift against LZ~2024 and DARWIN/XLZD. \textbf{Panel~C:} Archived thermal vs.\ non-thermal $K \to N_1 N_1$ leptogenesis at shared interior $\tau_* = -0.2004 + 1.3780\,i$ linking $\mathrm{sgn}(\eta_B)\cdot\mathrm{sgn}(\sin\delta_{\mathrm{CP}}^\ell)$ across $M_1 \in [3.0, 10.5]\times 10^{12}\,\mathrm{GeV}$ at archived $\Delta_{\mathrm{dil}} = 9.61$ (superseded by exact coexistence $\Delta_{\mathrm{dil}}^{\mathrm{coex}} = 2.7543$ in Section~\ref{sec:neutrinos_leptogenesis}). \textbf{Panel~D:} Self-consistent $f_H = 6.69\,\mathrm{TeV}$ (1L + modular 2L Barr--Zee JILA threshold) in archived bulk $SO(11)$ $\mathbf{32}$ ($|\delta g_{b_L}/g_{b_L}| = 0.080\%$, perturbative to $M_{\mathrm{Pl}}$; complete bulk $\mathbf{165}$ hits a Landau pole at $1.48\times 10^6\,\mathrm{GeV}$; bulk $SO(11)$ subsequently archived by living Pure-4D Mode~L2 minimal-thickness peeling in Section~\ref{sec:living_clifford_clr_showdown_mod76_77}).}
+  \label{fig:unified_gcp_068}
+\end{figure}
+
