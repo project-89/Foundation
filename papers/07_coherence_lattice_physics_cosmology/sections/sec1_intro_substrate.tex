@@ -1,6 +1,68 @@
 \section{Introduction, Epistemic Architecture, and Coupled-Oscillator Substrate}
 \label{sec:intro}
 
+\paragraph{Paradigm proposal and invitation to falsify.}
+This monograph proposes and stress-tests an alternative physical interpretation of the vacuum: rather than viewing elementary particles as independent entities moving through passive empty space, we model space itself as a Planck-scale, dynamical (``living,'' $\dot{K}_e \neq 0$) network of coupled geometric oscillators unified in a single graded Clifford-algebra primitive (\leanid{CliffordMotherPrimitive}). Within this proposal, curved four-dimensional spacetime, gauge transport holonomies, and chiral matter (realized as topological boundary zero-modes of five-dimensional living slabs, replacing our earlier retired rigid-crystal Skyrmion knots while retaining classical knots in Tier-A analog hardware) are tested as emergent excitations governed by one proposed principle of joint free-coherence relaxation ($\dot{\mathcal{G}} = -\dot{\mathcal{C}} \le 0$, Section~\ref{sec:intro_substrate}). Because the proposal is ambitious, it is structured explicitly as an open challenge to the physics and formal-methods communities: every algebraic claim is backed by inspectable Lean~4 code, every numerical calculation is archived as a deterministic zero-neural-network script, our primary 5D gauge and flavor tests are evaluated head-to-head against static frozen controls ($\dot{K}_e = 0$), and every failed hypothesis uncovered along the way---35 formally retired pathways in total---is preserved rather than hidden. We invite independent readers to audit the formalizations, re-run the benchmarks, and falsify every surviving branch with the same rigor applied throughout this ledger. Table~\ref{tab:summary_of_results} summarizes the program's current empirical and theoretical standing across all sectors.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of results across the Coherence Lattice program, separating established living-versus-frozen 5D-slab results from systematics-limited, conditional, tensioned, open, and formally retired sectors.}
+\label{tab:summary_of_results}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}p{4.85cm} >{\raggedright\arraybackslash}p{4.65cm} >{\raggedright\arraybackslash}p{2.55cm} @{}}
+\toprule
+\textbf{Sector \& Test} & \textbf{Living / Active Result} & \textbf{Control / Reference} & \textbf{Status} \\
+\midrule
+\textbf{5D gauge survival} (\S\ref{sec:living_clifford_clr_showdown_mod76_77}, \S\ref{sec:two_stage_unquenched_mod79}) &
+  Living Mode~L2 raises minimum survival thickness to $14\text{--}15$ layers for $SO(10)$ (collapsing at $7$ and $13$ for $\kappa_f \le 0.20$; surviving at $\kappa_f = 0.24$) and $17\text{--}18$ for $SO(11)$ (collapsing at $8$), vs.\ $8\text{--}9$ for $SU(5)$. &
+  Static frozen control ($\dot{K}_e = 0$): $SU(5)$ survives from $N_5 = 6$, $SO(10)$ from $7$, and $SO(11)$ from $8$ layers without open-boundary collapse. &
+  \textbf{Established} (under Mode~L2 minimal thickness) \\
+\addlinespace[3pt]
+\textbf{5D fermion localization} (\S\ref{sec:living_su5_yukawa_tau_proton_mod78}, \S\ref{sec:zero_susy_maass_mod80}) &
+  Open-boundary stiffness relaxation amplifies domain-wall Yukawa hierarchies $221\times$ (map), $972\times$ (live MC), and $213\times$ (warped), equivalently narrowing the 3-generation bulk-mass span by $31\text{--}36\%$ to $0.672\text{--}0.731$ ($N_5 = 9$). &
+  Static uniform frozen slab ($\dot{K}_e = 0$) at matched thickness ($N_5 = 9$) and matched test masses: bulk-mass span $1.050$ ($1.44\text{--}1.56\times$ steeper). &
+  \textbf{Established} \\
+\addlinespace[3pt]
+\textbf{Zero-SUSY flavor ($SU(5)\times S_4$)} (\S\ref{sec:zero_susy_maass_mod80}) &
+  Non-holomorphic Maa\ss{} \texttt{NH-1a} (flat, 17 flavor inputs) and \texttt{NH-2} (warped, 18) fit 19 observables ($\chi^2 = 1.97$, 0 explicit CP phases; out-of-sample $\sum m_\nu = 59.65\,\mathrm{meV}$, $m_{\beta\beta} = 3.07\,\mathrm{meV}$), widening the CP coupling-ratio window $3.09\times$ at matched $y$ ($30.76\times$ raw); \emph{nominal} $30$ inputs ($17+13$) vs.\ \emph{full union EFT} $38\text{--}43$ (\texttt{NH-1a}) / $39\text{--}44$ (\texttt{NH-2}). &
+  Zero-SUSY leads because it requires no supersymmetry; both holomorphic controls fit better numerically (C1 $\chi^2=0.84$, $\mathrm{BIC}=50.89$; C2 $\chi^2=0.86$, $\mathrm{BIC}=47.97$, 16 flavor / $37\text{--}42$ union vs.\ \texttt{NH-1a} $\mathrm{BIC}=52.03$). Baseline: 34 Majorana SM+$\Lambda\mathrm{CDM}$. &
+  \textbf{Conditional} (lowest-product truncation; non-SUSY barrier stability open) \\
+\addlinespace[3pt]
+\textbf{5D gauge coupling $\alpha_{\mathrm{EM}}^{-1}(0)$} (\S\ref{sec:four_diamond_matching_static_control_mod74}--\S\ref{sec:two_stage_unquenched_mod79}) &
+  Infinite-$\xi$ zero-fermion living $SU(5)$ gives $135.90$ ($-0.83\%$); hopping-shifted 5D MC over $\kappa_f \in [0.12, 0.20]$ spans $130.92\text{--}147.13$ (explicitly distinguishing the $8.45\%$ Pure-4D vs.\ Full-Staple spread at fixed $\kappa_f = 0.20$ [$135.55$ vs.\ $147.13$] from the $11.8\%$ full sweep span across $\kappa_f$ and conventions). &
+  Static frozen $SU(5)$ $N_5 = 6$: $134.40$ ($-1.92\%$); CODATA $137.036$; all conversions conditional on the archived Witness-B desert ($\alpha_U^{-1} = 35.371$). &
+  \textbf{Inside systematics} \\
+\addlinespace[3pt]
+\textbf{Modular two-stage hierarchy} (\S\ref{sec:two_stage_unquenched_mod79}, \S\ref{sec:constrained_proton_ewpo_075b}) &
+  Distinct flat $N_5=9$ gauge slab ($\tau_p \sim 10^{41\text{--}43}\,\mathrm{yr}$) and mean-field warped $N_5^{\mathrm{self}} = 6$ PQ wall ($7.29\times 10^{11}\,\mathrm{GeV}$, warped \texttt{NH-2} $\tau_p \le 2.85\times 10^{36}\,\mathrm{yr}$) paired with $13.39\,\mathrm{TeV}$ confinement (Branch~A hypercolor vs.\ Branch~B holographic $L_2 = 17.81$ EWPO). &
+  Single full-throat RS1 $kL = 32.66$ retired without $U(1)_B$ ($277\text{--}361\times > 4\pi$); holomorphic EDM $f_H^{\min} = 5.99\text{--}9.25\,\mathrm{TeV}$ ($20.24$ anarchy). &
+  \textbf{Conditional} ($\times 19.5$ layer systematic; warped MC stability open) \\
+\addlinespace[3pt]
+\textbf{Post-inflationary axion DM} (\S\ref{sec:two_stage_unquenched_mod79}, \S\ref{sec:dark_matter}) &
+  Relic-matching $N_{\mathrm{DW}} = 1$ axion requires a 7-layer wall ($f_a = 3.75\times 10^{10}\,\mathrm{GeV} \Rightarrow m_a = 152.2\,\mu\mathrm{eV}$, $R_{\mathrm{top}} = 3.03$, $d_{\min} = 12$). &
+  The 6-layer PQ wall ($7.29\times 10^{11}\,\mathrm{GeV} \Rightarrow m_a \approx 7.8\,\mu\mathrm{eV}$, $19.5\times$ higher $f_a$) overproduces axion DM by $10.5\text{--}105\times$ (Tier~D \#32). &
+  \textbf{Open tension} ($N_5^{\mathrm{self}} = 6$ vs.\ $7$ wall mismatch) \\
+\addlinespace[3pt]
+\textbf{4D CDT gravity \& chiral fermions} (\S\ref{sec:gravity_bh}) &
+  Quenched/hand-steered $(5,7)$ droplets give $d_S^{\max} = 2.92$, $4.8\text{--}7.2\sigma$ short-range Ricci anisotropy (no massless spin-2 tail), global $w_2 = 0$ $\mathrm{Spin}(4)$ lifts, and $3.59\times$ $\mathrm{Riem}^2$ $m_{\mathrm{res}}$ reduction. &
+  AGJL $(2.2, 0.6)$ positive control: $a/\ell_{\mathrm{Pl}} = 1.30\text{--}1.94$ ($25\text{--}35\%$ estimator spread) and $d_S^{\max} = 3.17$ (turns over past $\sigma \approx 100$; $D_S(\infty)$ untested). &
+  \textbf{Open} (quenched CDT; continuum \& spin-2 open) \\
+\addlinespace[3pt]
+\textbf{CMB--leptogenesis \& LISA} (\S\ref{sec:cosmology}) &
+  Branch-B coexistence ($\Delta_{\mathrm{dil}} = 2.754$) closes joint CMB--leptogenesis ($\eta_B$ matched) and yields scanned LISA $\mathrm{SNR} \le 1{,}120$ (Branch~A small-$N$ hypercolor gives $\Delta_{\mathrm{dil}} \approx 1$, no LISA signal). &
+  ACT~DR6 $+$ Planck $+$ DESI $n_s = 0.9743 \pm 0.0034$: living inflaton sits $3.12\text{--}3.29\sigma$ below ACT-ext at $\xi_K^{\mathrm{UV}} = 20$. &
+  \textbf{Tension} ($>3\sigma$ ACT~DR6 $n_s$) \\
+\addlinespace[3pt]
+\textbf{Falsification archive} (\S\ref{sec:retired_ledger}, App.~\ref{app:exp_ledger}) &
+  3,203 Lean~4 declarations (572 files, 0 \texttt{sorry}, 313 Rung-2, 14/24 active bridges) and 71 flagship zero-NN scripts; 35 formally retired hypotheses (\#1--\#35) preserved openly. &
+  Explicitly separates algebraic machine proofs from unformalized numerics and retired pathways. &
+  \textbf{Archived / Inviting audit} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Why Unified Lattice and Emergent-Physics Programs Normally Fail}
 \label{sec:intro_motivation}
 
