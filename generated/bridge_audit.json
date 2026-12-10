@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2076,
+  "standalone_mathematics": 2079,
   "spine_law_strict": 431,
   "spine_conjunction_bundle": 137,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 21,
+  "eft_interface_bridged": 22,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2888,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 303,
+  {"total": 307,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 249,
+    "standalone_mathematics": 252,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 21,
+    "eft_interface_bridged": 22,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1251,7 +1251,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 303,
+ {"total": 307,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -1481,6 +1481,54 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.CenterSymmetryChiralDomainWallAndSu4Anomaly.su4_to_su3_u1_branching_sm_anomaly_uniqueness_and_jarlskog"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 9,
+    "title":
+    "PART 3 (MOD 78) — EXACT `A_4` CRYSTAL SYMMETRY BREAKING (`S_5 → S_4`), TERMWISE `SL(2, ℤ)` / CP EPSTEIN-ZETA INVARIANCE & 1D FIXED-`Im τ` SINGLE-HARMONIC MODULAR CP NO-GO VS. DOUBLE-WELL DESTABILIZATION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.CliffordSU5LivingSlabYukawaAndModularCrystalGeometry.a4_crystal_s5_to_s4_and_epstein_zeta_modular_cp_nogo"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 29,
+    "title":
+    "PART 1 (MOD 78) — CLIFFORD `SU(5)` EXTERIOR-GRADE MULTIPLET ARCHITECTURE (`32 = 16 + 16`), `sin²θ_W(GUT) = 3/8`, ANOMALY CANCELLATION, `Y_u` COMPRESSION (`9 → 6`), MINIMAL `5_H` LOCK & GEORGI–JARLSKOG `45_H` SPECTRAL/CHARPOLY TEXTURE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.CliffordSU5LivingSlabYukawaAndModularCrystalGeometry.clifford_su5_exterior_multiplet_and_georgi_jarlskog_yukawa"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 49,
+    "title":
+    "PART 4 (MOD 78) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `CliffordSU5LivingYukawaPackage` MASTER BRIDGE (`R_SU2 < R_0` NON-ABELIAN SOFTENING, 4-TIER LIVING DWF TRANSFER ORDERING, DOUBLE UNNORMALIZED HIERARCHY & LIVING-VS-FROZEN GEORGI–JARLSKOG `R_GJ` SHARPENING & MOD-77 SLAB EMBEDDING, `.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 49,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.CliffordSU5LivingSlabYukawaAndModularCrystalGeometry.clifford_su5_living_yukawa_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 12,
+    "title":
+    "PART 2 (MOD 78) — DISCRETE 5D SHAMIR DWF ZERO-MODE NORMALIZATION, `N_5 = 9` `> 2500×` HIERARCHY BRACKET & LIVING-SLAB (`dK/dt ≠ 0`) WALL-SOFTENING MODULATION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.CliffordSU5LivingSlabYukawaAndModularCrystalGeometry.living_5d_shamir_dwf_hierarchy_and_wall_softening_modulation"},
    {"uses_typed_bridge": true,
     "total_conjuncts": 23,
     "title":
@@ -4784,12 +4832,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 249,
+   "standalone_mathematics": 252,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 21,
+   "eft_interface_bridged": 22,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -5127,9 +5175,18 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3193,
+ "node_count": 3197,
  "eft_interface_bridged_nodes":
- [{"total_conjuncts": 23,
+ [{"total_conjuncts": 49,
+   "title":
+   "PART 4 (MOD 78) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `CliffordSU5LivingYukawaPackage` MASTER BRIDGE (`R_SU2 < R_0` NON-ABELIAN SOFTENING, 4-TIER LIVING DWF TRANSFER ORDERING, DOUBLE UNNORMALIZED HIERARCHY & LIVING-VS-FROZEN GEORGI–JARLSKOG `R_GJ` SHARPENING & MOD-77 SLAB EMBEDDING, `.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 49,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.CliffordSU5LivingSlabYukawaAndModularCrystalGeometry.clifford_su5_living_yukawa_substrate_bridge"},
+  {"total_conjuncts": 23,
    "title":
    "PART 3 (MOD 66) — STRICT `SubstrateSpec` ZERO-KNOB EMERGENT CAUSAL ANISOTROPY `Δ_eff = (K_5D - K_4D) / 2` BRIDGE (`.rooted`, 100% CONJUNCT COVERAGE): proves `S.K_4D < S.K_5D`, `0 < Δ_eff ∈ (7/40, 37/40)`, exact `H_osc_CDT = S_CDT`, and Rung-0 `Spine.energy` rooting",
    "spine_conjuncts": 23,
