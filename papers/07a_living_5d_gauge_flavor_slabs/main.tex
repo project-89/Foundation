@@ -1,0 +1,762 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[hyphens]{url}
+\usepackage[numbers,sort&compress]{natbib}
+
+\definecolor{linkblue}{HTML}{1B4965}
+\definecolor{citeblue}{HTML}{2C5F8A}
+\definecolor{urlslate}{HTML}{3D5A80}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=citeblue,
+  urlcolor=urlslate,
+  pdftitle={Living Five-Dimensional Gauge and Flavor Slabs on the A4 Root Lattice: Machine-Checked Foundations, Minimal-Thickness SU(5) Survival, and Zero-Supersymmetry Non-Holomorphic Modular Flavor},
+  pdfauthor={Michael Sharpe}
+]{hyperref}
+
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\-%
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M%
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z%
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\makeatother
+\newcommand{\codeid}[1]{{\footnotesize\nolinkurl{#1}}}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sgn}{sgn}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.2em}
+\emergencystretch=1.8em
+
+% Keep tables and figures snugly with their sections
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+
+% Compact PRD/JHEP-style bibliography
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{1.5pt plus 0.5pt}
+
+\title{\textbf{Living Five-Dimensional Gauge and Flavor Slabs on the $A_4$ Root Lattice:\\[0.15em]
+\large Machine-Checked Foundations, Minimal-Thickness $SU(5)$ Survival,\\
+and Zero-Supersymmetry Non-Holomorphic Modular Flavor}}
+
+\author{
+  Michael Sharpe\\[0.35em]
+  \small\textit{Project 89 / Green Loom Association}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We test a dynamical-lattice paradigm modeling the vacuum as a Planck-scale network of coupled geometric oscillators whose rotor phases and bond stiffnesses $K_e$ relax jointly along a non-increasing free-coherence Lyapunov functional. Motivated by emergent 4D gravity and cosmology, our primary controlled tests benchmark dynamical (``living,'' $\dot{K}_e \neq 0$) couplings against frozen controls ($\dot{K}_e = 0$) on 5D $A_4$ root-lattice gauge and flavor slabs. Core algebraic foundations are machine-checked in Lean~4---proving joint phase--coupling Lyapunov descent and Kirchhoff matrix-tree invariance for warped 1D chains, and formalizing Elitzur's theorem across $U(1)$, $SU(N)$, and $SO(N)$. On 5D slabs, living open-boundary relaxation raises minimum survival thickness to $14\text{--}15$ layers for $SO(10)$ and $17\text{--}18$ for $SO(11)$ (collapsing at frozen thresholds of $7$ and $8$) versus $8\text{--}9$ for $SU(5)$, and sharpens domain-wall fermion localization---amplifying Yukawa hierarchies $>200\times$ at matched bulk masses, equivalently narrowing the bulk-mass span $31\text{--}36\%$ ($0.67\text{--}0.73$ vs.\ $1.05$ frozen). Paired with zero-SUSY non-holomorphic modular forms, these living $SU(5)$ profiles widen the CP-breaking coupling-ratio window $3.09\times$ at matched modulus and fit 19 flavor observables ($\chi^2 = 1.97$, zero explicit CP phases; predicting $\sum m_\nu = 59.6\,\mathrm{meV}$) in 17 flat or 18 warped inputs. Major frontiers remain open---a 4D gravity continuum limit and spin-2 tail (triangulations remain quenched), slab-anisotropy origin, a $3.1\text{--}3.3\sigma$ ACT~DR6 spectral-index tension, and lowering the full combined parameter count below 34 (Standard Model plus $\Lambda\mathrm{CDM}$). Thirty-five refuted hypotheses are preserved in a falsification ledger inviting independent challenge.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+% ==============================================================================
+\section{Introduction, Living-Vacuum Proposal, and Summary of Results}
+\label{sec:intro}
+% ==============================================================================
+
+Standard lattice field theory treats the bare gauge coupling $\beta_e$ on every link or plaquette as an externally dialed static parameter ($\dot{K}_e = 0$). In this paper we test a dynamical-lattice (``living-lattice'') alternative in which the vacuum is modeled as a Planck-scale network of coupled geometric oscillators whose rotor degrees of freedom and bond stiffnesses $K_e$ relax jointly ($\dot{K}_e \neq 0$).
+
+The wider motivation for this paradigm spans emergent four-dimensional simplicial gravity~\cite{AmbjornJurkiewiczLoll2004,Loll2020Review} and early-to-late cosmology~\cite{Planck2018,ACTDR6,Louis2025ACTDR6}. Those broader sectors---together with the complete 3,203-declaration Lean~4 formal library and a 35-item Tier-D falsification ledger---are housed in our 175-page companion master verification archive~\cite{Sharpe2026Archive}. Here we present a self-contained study of the paradigm's primary controlled tests: benchmarking living ($\dot{K}_e \neq 0$) against static frozen ($\dot{K}_e = 0$) couplings on five-dimensional gauge and domain-wall fermion slabs built over the four-dimensional $A_4$ root lattice (the 4-Diamond).
+
+Open 5D slabs provide a direct differential test because their two 4D boundary walls ($s = 0$ and $s = N_5 - 1$) break transverse translational invariance. On a frozen lattice, missing exterior neighbors at the boundaries induce only a modest boundary-localized kinetic term (BLKT). On a living lattice, that boundary coordination deficit lowers local plaquette expectation values, which feeds back into the relaxation law $\dot{K}_e \neq 0$ and softens the wall couplings ($K_{\mathrm{wall}} < K_{\mathrm{bulk}}$). Two quantitative consequences follow, each accompanied by explicit caveats:
+\begin{enumerate}
+  \item \textbf{Minimal-thickness gauge-group separation.} For compact non-Abelian groups whose universal-slope Haar response $R_G(K)$ is non-concave, the mean-field fixed-point map possesses a first-order saddle-node bifurcation below an activation threshold $r_{\mathrm{act}}(G) < 4$. Under gauge-invariant touching-plaquette alignment (Mode~L2), boundary softening below a critical layer count $N_5^{\mathrm{crit}}(G)$ initiates layer-by-layer collapse ($K(s) \to 0$). Within Mode~L2, $SO(10)$ and $SO(11)$ collapse at their static reference thicknesses ($N_5 = 7$ and $8$) and require $14\text{--}15$ and $17\text{--}18$ layers to survive, whereas $SU(5)$ survives from $8\text{--}9$ layers.
+  \item \textbf{Domain-wall localization rescaling and zero-SUSY modular flavor.} Under an inter-slice stiffness-modulated transfer ansatz, softened living $SU(5)$ profiles steepen 5D Shamir domain-wall zero modes~\cite{Kaplan1992,Shamir1993}, amplifying Yukawa hierarchies by $>200\times$ at fixed test bulk masses ($221\times$ in the coupled 4D+wall map, $972\times$ in live 5D Monte Carlo, and $213\times$ on a warped self-terminating slab) and equivalently contracting the required three-generation bulk-mass span by $31\text{--}36\%$ ($0.67\text{--}0.73$ vs.\ $1.05$ frozen). Because $\sim 75\%$ of this contraction reflects uniform bulk softening, it is rescaling-degenerate with free continuous bulk masses. Paired with zero-supersymmetry non-holomorphic polyharmonic Maa\ss{} modular forms~\cite{BruinierFunke2004,QuDing2024NonHolo}, the living $SU(5) \times S_4$ flavor sector widens the CP-breaking coupling-ratio window by $3.09\times$ at matched modulus ($\mathrm{Im}\,\tau = 1.378$) and fits 19 quark, lepton, CKM, and neutrino observables ($\chi^2 = 1.97$, zero explicit CP phases) in 17 flat or 18 warped flavor inputs, yielding $\sum m_\nu = 59.65\,\mathrm{meV}$.
+\end{enumerate}
+
+Equally central are the negative results and limitations exposed by the same calculations: living 2-channel relaxation \emph{raises} the bare lattice anisotropy needed to prevent 5D bulk confinement ($\xi_c^{\mathrm{living}} \approx 6.5\text{--}7.5$ with fermion hopping shifts vs.\ the Voronoi geometric ratio $5.80$), and the coarse 4D/5D spacing ratio $a_{\mathrm{CDT}}/a_5 < 1$ runs in the opposite direction from the required coupling anisotropy $\xi_{\mathrm{lat}} > 1$; hopping-shifted 5D Monte Carlo conversions to $\alpha_{\mathrm{EM}}^{-1}(0)$ carry an $8.45\text{--}11.8\%$ systematic spread ($14.0\%$ including 1-channel controls) and remain conditional on the Route~A scale and Witness-B desert; the zero-SUSY modular vacuum has a shallow boundary barrier ($\Delta V_{\mathrm{bdry}} = 5.68 \times 10^{-8}$) whose radiative stability is open; holomorphic controls (\texttt{C1}, \texttt{C2}) yield slightly lower $\chi^2$ (statistically insignificant at $\Delta\chi^2 \approx 1.1$, $2\text{ dof}$) while zero-SUSY is preferred specifically for removing supersymmetry; and the full combined union EFT parameter count ($38\text{--}44$) exceeds the 34-parameter Majorana $\mathrm{SM} + \Lambda\mathrm{CDM}$ baseline.
+
+\paragraph{Organization of the paper.}
+Table~\ref{tab:concepts} defines every specialized term and symbol used in this paper before use, and Table~\ref{tab:results_summary} summarizes the main results, controls, and epistemic status. Section~\ref{sec:substrate} defines the living substrate and presents our three machine-checked Lean~4 algebraic foundations. Section~\ref{sec:static_control} constructs the static frozen ($\dot{K}_e = 0$) 5D $A_4$ gauge baseline, including the explicit 5D Wilson action, 2-loop matching, Witness-B desert, and UV scale-assignment reconciliation. Section~\ref{sec:living_gauge} benchmarks living versus frozen 5D gauge slabs, Clifford hopping traces, anisotropy hysteresis, $\alpha_{\mathrm{EM}}^{-1}(0)$ systematics, and the modular two-stage hierarchy. Section~\ref{sec:living_flavor} analyzes living domain-wall localization and zero-SUSY non-holomorphic $SU(5) \times S_4$ flavor. Section~\ref{sec:open_repro} reconciles nominal versus union parameter counts, catalogs open problems, and provides a compact reproducibility guide. Formal theorem names, script basenames, and assert-gate counts are collected cleanly in brief provenance paragraphs at the end of each section and in Table~\ref{tab:repro}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete concepts and notation guide. Every specialized term and symbol used in this paper is defined once here before use.}
+\label{tab:concepts}
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Term / Symbol} & \textbf{Definition and Physical Role} \\
+\midrule
+\codeid{CliffordMotherPrimitive} ($H_G^{\mathrm{Cl}}$) & Graded Clifford spin-rotor bond Hamiltonian $H_G^{\mathrm{Cl}} = -\sum_e K_e\,\frac{1}{d_R}\mathrm{Re}\Tr(U_e)$ (up to an additive shift $\sum_e K_e$ in fixed-$K$ evaluations), specializing to $U(1)$ ($\mathrm{Cl}_{0,2}$, Kuramoto) and $SU(2)$ ($\mathrm{Cl}_{0,3}$, quaternion) and generalizing to compact gauge groups $U(N), SU(N), SO(N)$. \\
+\codeid{CliffordCLR} ($\dot{K}_e \neq 0$) & Alignment-coupled Coherence-Lattice Relaxation $\dot{K}_e = \eta [c_e R_G(K_e) - 2K_e/r_e]$, with stiffness $K_e > 0$, coordination $r_e$, alignment observable $c_e \in [0,1]$, effective coordination $r_{\mathrm{eff}} = c_e r_e$, and universal-slope Haar response $R_G(K)$ ($R_G'(0) = 1/2$). \\
+Living vs.\ Frozen ($\dot{K}_e \neq 0$ vs.\ $\dot{K}_e = 0$) & \emph{Living} slabs iteratively adjust slice couplings $K_h(s), K_v(s)$ from slice-averaged plaquettes until stationary; \emph{frozen} controls hold $K_e(s) \equiv K_G^*(r_{5\mathrm{D}})$ uniform across all slices. \\
+Coherence capital $\mathcal{C}$ \& Lyapunov $\mathcal{G}$ & Free coherence capital $\mathcal{C}(\phi, K) = -\mathcal{G}(\phi, K) = \sum_e K_e\cos\Delta\phi_e - \sum_e U_r(K_e)$ with convex stiffness cost $U_r'(K) = 2K/[r R_0(K)]$; deterministic joint flow obeys $\dot{\mathcal{G}} = -\dot{\mathcal{C}} \le 0$. \\
+4-Diamond / $A_4$ root lattice & Bipartite 4D crystal dual to the $A_4$ root lattice ($z = 5$ in 4D; $r_{5\mathrm{D}} = 7$ interior, $6$ on open 5D walls), containing $10$ distinct 6-link chair-hexagons per 4D cell ($12$ touching each horizontal link; $120$ rooted oriented traversals). \\
+Mode~L2 vs.\ Mode~L1 alignment & \emph{Mode~L2} sets $c_e$ linearly to the average of touching plaquettes (Pure-4D: $12$ hexagons; Full-Staple: $12 + n_v$ hexagons plus vertical squares, $n_v = 2$ bulk, $1$ wall). \emph{Mode~L1} takes the per-link root $P^{1/6} > P$ as a sensitivity control. \\
+$\xi_{\mathrm{geom}}, \xi_{\mathrm{lat}}, \gamma_{\mathrm{CLR}}, b_{\mathrm{phys}}$ & Bare Wilson anisotropy parameter $\xi_{\mathrm{geom}}$ entering $\beta_v/\beta_h = \frac{25}{4 a_{\mathrm{eff}}^2}\xi_{\mathrm{geom}}^2$ ($\xi_{\mathrm{lat}} = \xi_{\mathrm{UV}}$ denotes the required lattice coupling anisotropy $\ge 6.5\text{--}7.5$); living stiffness ratio $\gamma_{\mathrm{CLR}} = K_h^{\mathrm{bulk}}/K_v^{\mathrm{bulk}}$; Voronoi geometric ratio $\xi = b_{\mathrm{phys}}^{1/4} = 5.80$ from 4D blocking scale $b_{\mathrm{phys}} = 1{,}132$. \\
+$c_{\mathrm{BC}}$, BLKT, Route~A/B & Orbifold UV boundary constant $c_{\mathrm{BC}} \in \{1, 2\}$ ($2$: link-centered reflection); open-boundary localized kinetic term (BLKT); UV scale anchors Route~A (warped $\mathrm{AdS}_5$ $a_5 M_{\mathrm{GUT}} = 1.114$ at $N_5 = 6$) vs.\ Route~B (4D CDT edge $a_{\mathrm{CDT}}/\ell_{\mathrm{Pl}} = 1.12\text{--}1.47$). \\
+$N_5^{\mathrm{crit}}$, $N_5^{\mathrm{self}}$, $\kappa_f$ & $N_5^{\mathrm{crit}}(G)$: minimum flat-slab thickness avoiding Mode~L2 collapse; $N_5^{\mathrm{self}}$: emergent warped $\mathrm{AdS}_5$ thickness ($kL_5 = 14.84$ at $N_5^{\mathrm{self}} = 6$); $\kappa_f$: bulk-fermion Wilson hopping parameter (free 5D critical threshold $\kappa_c^W = 1/7$). \\
+Witness-B desert (Benchmark~II) & Archived 2-loop gauge-unification spectrum~\cite{Sharpe2026Archive}: SM + $(n_3, n_8, n_1) = (7, 5, 1)$ electroweak triplets, color octets, and singlet at $M_{\mathrm{thr}} = 22.27\,\mathrm{TeV}$, giving $M_{\mathrm{GUT}} = 4.18 \times 10^{17}\,\mathrm{GeV}$ and $\alpha_U^{-1} = 35.371$. \\
+$R_{\mathrm{top}}$, $\Delta_{\mathrm{dil}}$, $c_1$, $y_{5,1}$ & Topological string/domain-wall axion enhancement $R_{\mathrm{top}}$; Stage-2 phase-transition entropy dilution $\Delta_{\mathrm{dil}} = 2.754$; first-generation $\mathbf{10}_1$ warped bulk localization $c_1$; first-generation $5_H$ Yukawa rescaling $y_{5,1}$. \\
+Polyharmonic Maa\ss{} forms & Non-holomorphic level-4 ($\Gamma_4 \simeq S_4$) modular multiplets $Y_{\mathbf{r}}^{(k)}(\tau)$ ($k \le 0$) annihilated by $\Delta_k = -y^2(\partial_x^2 + \partial_y^2) + iky(\partial_x + i\partial_y)$, enabling zero-SUSY flavor (\texttt{NH-1a/1b/2/0}) vs.\ holomorphic controls (\texttt{C1/C2}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of principal 5D-slab results, frozen controls, and wider context frontiers. Status labels follow a five-tier rubric: \emph{Established}, \emph{Inside systematics}, \emph{Conditional}, \emph{Open tension}, and \emph{Open}.}
+\label{tab:results_summary}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Sector \& Test} & \textbf{Living / Active Result} & \textbf{Frozen Control / Reference} & \textbf{Status} \\
+\midrule
+Algebraic foundations (Sec.~\ref{sec:substrate}) & Lean~4 proofs: deterministic joint descent, finite-group Elitzur orbit vanishing across $U(1)/SU(N)/SO(N)$, warped 1D Kirchhoff identities ($287$ theorems here; $3{,}203$ nodes in~\cite{Sharpe2026Archive}). & Zero \texttt{sorry}s, zero custom axioms (\codeid{[propext, Classical.choice, Quot.sound]}). & \textbf{Established} (1D uniform-cutoff scope; deterministic bulk descent) \\
+\addlinespace[2pt]
+Minimal-thickness gauge survival (Sec.~\ref{sec:living_gauge}) & Living Mode~L2: $SU(5)$ survives at $N_5^{\mathrm{crit}} = 8\text{--}9$; $SO(10)$ requires $14\text{--}15$, $SO(11)$ requires $17\text{--}18$ (collapsing at $7, 8$ for all $\kappa_f \le 0.24$; $SO(10)$ $N_5=13$ collapses for $\kappa_f \le 0.20$). & Static reference thicknesses $N_5^{\min} = 6$ ($SU(5)$), $7$ ($SO(10)$), $8$ ($SO(11)$) survive without boundary peeling. & \textbf{Established} (within Mode~L2 \& universal $s_G$; requires $\xi_{\mathrm{lat}} \ge 6.5\text{--}7.5$) \\
+\addlinespace[2pt]
+5D gauge coupling $\alpha_{\mathrm{EM}}^{-1}(0)$ (Sec.~\ref{sec:living_gauge}) & Idealized $\xi\to\infty$ Pure-4D $SU(5)$ $N_5=9$: $135.90$ ($-0.83\%$); hopping-shifted 5D MC ($\kappa_f \in [0.12, 0.20]$): $130.92\text{--}147.13$ ($8.49\%$ spread at $\kappa_f=0.12$, $8.45\%$ at $0.20$; $11.8\%$ 2-ch / $14.0\%$ incl.\ 1-ch). & Static frozen $SU(5)$ $N_5=6$: $134.40$ ($-1.92\%$, $1.29\%$ static floor); CODATA~2022 $137.036$; conditional on Route~A \& Witness-B. & \textbf{Inside systematics} ($8.45\text{--}14.0\%$ convention/sweep spread; scale tension open) \\
+\addlinespace[2pt]
+Living DWF Yukawa localization (Sec.~\ref{sec:living_flavor}) & Under $\lambda_s = \exp(-m\Delta_s/\kappa_{\mathrm{link}})$, living profiles amplify hierarchies $221\times$ (map), $972\times$ (5D MC), $213\times$ (warped $N_5^{\mathrm{self}}=6$) at fixed $m$; equivalently contract bulk-mass span $31\text{--}36\%$ ($0.672\text{--}0.731$ vs.\ $1.050$). & Static frozen uniform $N_5=9$ gives $9.50\times 10^4$ vs.\ $2.10\times 10^7$ (map) at fixed $m$; $\sim 75\%$ is bulk softening, degenerate with free bulk masses. & \textbf{Established} (at fixed $m$; rescaling-degenerate with free bulk masses) \\
+\addlinespace[2pt]
+Zero-SUSY Maa\ss{} $SU(5)\times S_4$ flavor (Sec.~\ref{sec:living_flavor}) & $V_{\mathrm{NH}}^{(-2)}$ widens CP band $3.09\times$ at $y=1.378$ ($11.38\%$ vs.\ $0.370\%$ = $30.76\times$ raw). \texttt{NH-1a} ($17$p, $0$ SUSY, $0$ CP phases): $\chi^2=1.97$, $\sum m_\nu = 59.65\,\mathrm{meV}$, $m_{\beta\beta}=3.07\,\mathrm{meV}$; \texttt{NH-2} ($18$p) $4\pi$ ceiling $2.85\times 10^{36}\,\mathrm{yr}$. & Zero-SUSY removes SUSY; holomorphic \texttt{C1}/\texttt{C2} ($\chi^2=0.84/0.86$) differ insignificantly ($\Delta\chi^2 \approx 1.1$, $2\text{ dof}$). \texttt{NH-0} ($16$p) fails ($\chi^2=239.3$). & \textbf{Conditional} (lowest-product truncation; $\Delta V \sim 5.7\times 10^{-8}$ stability open) \\
+\addlinespace[2pt]
+Two-stage PQ axion \& TeV hierarchy (Sec.~\ref{sec:living_gauge}) & Warped $N_5^{\mathrm{self}}=6$ sets $M_{\mathrm{PQ}} = 7.29\times 10^{11}\,\mathrm{GeV}$ (post-inflationary $N_{\mathrm{DW}}=1$); Stage-2 composite confinement hits $\Lambda_{\mathrm{IR}} = 13.39\,\mathrm{TeV}$. & Full throat $kL_5 = 32.66$ retired without $U(1)_B$ ($277\text{--}361\times > 4\pi$). Literal $N_5^{\mathrm{self}}=6$ overproduces DM; $N_5^{\mathrm{self}}=7$ hits $\Omega_{\mathrm{DM}} h^2 = 0.120$ ($m_a = 152.2\,\mu\mathrm{eV}$). & \textbf{Open tension} ($N_5^{\mathrm{self}}=6$ vs.\ $7$ discrete scale-vs-relic gap) \\
+\addlinespace[2pt]
+Parameter count, 4D gravity \& CMB (Sec.~\ref{sec:open_repro}) & Flavor compresses ($16\text{--}18 < 22$); nominal core $30$ vs.\ full union EFT $38\text{--}43$ (\texttt{NH-1a}) / $39\text{--}44$ (\texttt{NH-2}). Companion archive~\cite{Sharpe2026Archive}: quenched 4D CDT; $n_s = 0.9631\text{--}0.9637$. & Majorana $\mathrm{SM}+\Lambda\mathrm{CDM}$ baseline $= 34$; ACT~DR6+Planck+DESI $n_s$ tension $3.1\text{--}3.3\sigma$; 35 refuted hypotheses in Tier-D ledger. & \textbf{Open} (gravity continuum/spin-2, $\xi_{\mathrm{lat}}$ origin, union $< 34$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\clearpage
+
+% ==============================================================================
+\section{Living Substrate and Machine-Checked Algebraic Foundations}
+\label{sec:substrate}
+% ==============================================================================
+
+\subsection{The \texorpdfstring{\texttt{CliffordMotherPrimitive}}{CliffordMotherPrimitive} Hamiltonian}
+\label{subsec:mother_primitive}
+
+We formulate the microscopic substrate on a finite undirected bond graph $G = (V, E)$ equipped with vertex rotors valued in the spin group of a real Clifford algebra $\mathrm{Cl}_{0,q}$ (or its faithful representation for a compact gauge group $G$ of dimension $d_G$ in a representation $R$ of dimension $d_R$)~\cite{ChisholmFarwell1987,Furey2018EPJC}. To each oriented edge $e = (i \to j) \in E$ we assign a gauge transport element $U_e \in R(G)$ and a positive dynamical bond stiffness $K_e > 0$. The graded rotor Hamiltonian is
+\begin{equation}
+  H_G^{\mathrm{Cl}}(\{U_e\}, \{K_e\})
+  \;=\; -\sum_{e \in E} K_e \,\frac{1}{d_R}\,\mathrm{Re}\,\Tr(U_e)
+  \label{eq:mother_hamiltonian}
+\end{equation}
+(differing from $\sum_e K_e(1 - \frac{1}{d_R}\mathrm{Re}\Tr U_e)$ by an additive $\sum_e K_e$ constant at fixed $\{K_e\}$, while Eq.~\eqref{eq:mother_hamiltonian} is the exact canonical energy entering the joint phase--stiffness Lyapunov functional of Theorem~\ref{thm:lyapunov}). For $\mathrm{Cl}_{0,2} \cong \mathbb{H}$ restricted to $\mathrm{Spin}(2) \cong U(1)$, Eq.~\eqref{eq:mother_hamiltonian} reduces identically to the Kuramoto interaction $-\sum_e K_e \cos\Delta\phi_e$. For $\mathrm{Cl}_{0,3}$ restricted to $\mathrm{Spin}(3) \cong SU(2)$, it reduces identically to the unit-quaternion inner product $-\sum_e K_e\,\mathrm{Re}(q_i^{-1} U_e q_j)$. Under local vertex gauge transformations $U_e \mapsto g_{\mathrm{src}(e)} U_e g_{\mathrm{dst}(e)}^{-1}$, closed Wilson loops $W_\Box = \prod_{e \in \partial\Box} U_e$ are strictly invariant, whereas single open links without vertex matter fields transform covariantly.
+
+\subsection{Unified Alignment-Coupled \texorpdfstring{\texttt{CliffordCLR}}{CliffordCLR} Dynamics}
+\label{subsec:clifford_clr}
+
+On a living lattice, each bond stiffness evolves continuously according to the alignment-coupled Coherence-Lattice Relaxation (\texttt{CliffordCLR}) equation:
+\begin{equation}
+  \dot{K}_e \;=\; \eta \left[ c_e \, R_G(K_e) - \frac{2 K_e}{r_e} \right],
+  \qquad r_{\mathrm{eff}}(e) \;\equiv\; c_e \, r_e,
+  \label{eq:clifford_clr}
+\end{equation}
+where $\eta > 0$ is a uniform relaxation rate, $r_e$ is the geometric coordination number of link $e$, $c_e \in [0, 1]$ is a gauge-invariant local alignment observable, and $R_G(K)$ is the single-bond Haar expectation value normalized to a universal small-coupling slope $R_G'(0) = 1/2$. Letting $v_R \equiv \Var_{\mathrm{Haar}}(\mathrm{Re}\Tr U)$ denote the Haar variance of the real trace ($v_R = 1/2$ for $U(1)$ and fundamental $SU(N \ge 3)$; $v_R = 1$ for fundamental $SU(2)$ and vector $SO(N)$), the universal-slope rescaling is
+\begin{equation}
+  s_G \;\equiv\; \frac{\beta_G}{K} \;=\; \frac{d_R}{2 v_R},
+  \qquad
+  R_G(K) \;\equiv\; \frac{1}{d_R}\,\frac{\displaystyle\int_G d\mu_H(U)\,\mathrm{Re}\Tr(U)\,\exp\!\bigl(s_G K\,\mathrm{Re}\Tr U\bigr)}{\displaystyle\int_G d\mu_H(U)\,\exp\!\bigl(s_G K\,\mathrm{Re}\Tr U\bigr)}.
+  \label{eq:RG_universal}
+\end{equation}
+By construction, $R_G(0) = 0$, $R_G'(0) = s_G v_R / d_R = 1/2$, and $R_G(K) \to 1 - \frac{d_G}{2 d_R s_G K} + O(K^{-2})$ at large $K$. Every group therefore shares the linear activation threshold $r_c^{\mathrm{lin}} = 2 / R_G'(0) = 4$.
+
+\begin{table}[htbp]
+\centering
+\caption{Six-group \texttt{CliffordCLR} universal-slope parameters ($R_G'(0) = 1/2$, $r_c^{\mathrm{lin}} = 4$) from \texttt{EXP-LP-071D}. Concave $U(1)/SU(2)$ responses bifurcate continuously at $r_{\mathrm{act}} = 4$; non-concave higher-rank groups exhibit a first-order saddle-node bifurcation of the mean-field fixed-point map at $r_{\mathrm{act}}(G) < 4$.}
+\label{tab:six_group_clr}
+\footnotesize
+\begin{tabular}{@{} l c c c c c c c c @{}}
+\toprule
+\textbf{Group ($R$)} & $d_R$ & $d_G$ & $v_R$ & $s_G = \beta_G/K$ & \textbf{Mean-field bifurcation} & $r_{\mathrm{act}}(G)$ & $K_G^*(r=5)$ & $K_G^*(r=7)$ \\
+\midrule
+$U(1)$ (charge 1) & 1 & 1 & 0.5 & 1.0 & 2nd-order (concave) & 4.000 & 1.474 & 2.770 \\
+$SU(2)$ (fund.\ $\mathbf{2}$) & 2 & 3 & 1.0 & 1.0 & 2nd-order (concave) & 4.000 & 1.302 & 2.527 \\
+$SU(3)$ (fund.\ $\mathbf{3}$) & 3 & 8 & 0.5 & 3.0 & 1st-order saddle-node & 3.138 & 1.937 & 2.985 \\
+$SU(5)$ (fund.\ $\mathbf{5}$) & 5 & 24 & 0.5 & 5.0 & 1st-order saddle-node & 3.656 & 1.860 & 2.929 \\
+$SO(10)$ (vec.\ $\mathbf{10}$) & 10 & 45 & 1.0 & 5.0 & 1st-order saddle-node & 3.832 & 1.895 & 2.963 \\
+$SO(11)$ (vec.\ $\mathbf{11}$) & 11 & 55 & 1.0 & 5.5 & 1st-order saddle-node & 3.852 & 1.888 & 2.957 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nonlinear convexity splits the six gauge groups into two classes (Table~\ref{tab:six_group_clr}):
+\begin{itemize}
+  \item For $U(1)$ and $SU(2)$, $R_{U(1)}(K) = I_1(K)/I_0(K)$ and $R_{SU(2)}(K) = I_2(2K)/I_1(2K)$ are strictly concave on $(0,\infty)$ (with tight rational ratio bounds given by Amos~\cite{Amos1974}), so $R_G(K)/K$ decreases strictly from $1/2$ and the fixed point $R_G(K^*)/K^* = 2/r_{\mathrm{eff}}$ bifurcates continuously at $r_{\mathrm{act}} = 4$.
+  \item For $SU(N \ge 3)$ and $SO(N \ge 4)$, the unimodular determinant constraint ($\det U = 1$) introduces positive higher-order terms in the small-$K$ expansion of $R_G(K)$---entering at $O(K^2)$ for $SU(3)$ and $O(K^4)$ for $SU(5)$---creating a non-concave hump where $R_G(K)/K > 1/2$ before decaying. While each finite-$N$ single-link integral is analytic and the $N \to \infty$ Gross--Witten--Wadia (GWW) transition is third-order~\cite{GrossWitten1980,Wadia1980}, this non-concavity produces a \emph{first-order saddle-node bifurcation of the mean-field fixed-point map}~\eqref{eq:clifford_clr} at $r_{\mathrm{act}}(G) = 2 / \max_{K > 0}[R_G(K)/K] < 4$. Whenever $r_{\mathrm{eff}} = c_e r_e$ drops below $r_{\mathrm{act}}(G)$, the nontrivial fixed point disappears discontinuously and $K_e$ relaxes to $0$.
+\end{itemize}
+Note that the ordering $r_{\mathrm{act}}(SU(5)) = 3.656 < r_{\mathrm{act}}(SO(10)) = 3.832 < r_{\mathrm{act}}(SO(11)) = 3.852$ depends on the universal-slope normalization $s_G = d_R/(2 v_R)$ chosen to equalize linear thresholds; without it ($s_G = 1$), $r_c^{\mathrm{lin}} = 2 d_R / v_R \in \{20, 20, 22\}$ exceeds $r_{5\mathrm{D}} = 7$ and extinguishes all three GUT groups.
+
+\subsection{Three Machine-Checked Lean~4 Foundations}
+\label{subsec:lean_foundations}
+
+Three algebraic results underlie the constructions in Sections~\ref{sec:static_control}--\ref{sec:living_flavor} and are machine-checked in Lean~4~\cite{MouraUllrich2021} from only the standard kernel axioms (\codeid{propext}, \codeid{Classical.choice}, \codeid{Quot.sound}) with zero \texttt{sorry} placeholders.
+
+\begin{theorem}[Joint Phase--Coupling Lyapunov Descent]
+\label{thm:lyapunov}
+Let $G = (V, E)$ be a finite bond graph with uniform coordination $r > 0$, relaxation rate $\eta \ge 0$, rotor phases $\phi_i(t)$, and strictly positive bond stiffnesses $K_e(t) > 0$. Define the $U(1)$ rotor energy $H(\phi, K) = -\sum_{e \in E} K_e \cos\Delta\phi_e$ and convex stiffness cost $U_r(K)$ satisfying $U_r'(K) = \frac{2K}{r R_0(K)}$ with $R_0(K) = I_1(K)/I_0(K) > 0$. Along any differentiable trajectory satisfying joint gradient--CLR relaxation
+\begin{equation}
+  \dot{\phi}_i \;=\; -\frac{\partial H}{\partial \phi_i},
+  \qquad
+  \dot{K}_e \;=\; \eta\left[R_0(K_e)\cos\Delta\phi_e - \frac{2 K_e}{r}\right],
+\end{equation}
+the Lyapunov free energy $\mathcal{G}(\phi, K) \equiv -\mathcal{C}(\phi, K) = H(\phi, K) + \sum_{e \in E} U_r(K_e) = -\sum_{e \in E} K_e\cos\Delta\phi_e + \sum_{e \in E} U_r(K_e)$ obeys the exact dissipation identity
+\begin{equation}
+  \frac{d\mathcal{G}}{dt} \;=\; -\frac{d\mathcal{C}}{dt}
+  \;=\; -\sum_{i \in V}\left(\frac{\partial H}{\partial \phi_i}\right)^2
+  \;-\; \eta \sum_{e \in E} R_0(K_e)\left(U_r'(K_e) - \cos\Delta\phi_e\right)^2 \;\le\; 0.
+  \label{eq:lyapunov_descent}
+\end{equation}
+\end{theorem}
+
+\noindent\textit{Scope note.} Because $\partial H/\partial K_e = -\cos\Delta\phi_e$, the stiffness variation contributes $\sum_e (U_r'(K_e) - \cos\Delta\phi_e)\dot{K}_e = -\eta\sum_e R_0(K_e)(U_r'(K_e) - \cos\Delta\phi_e)^2 \le 0$. Theorem~\ref{thm:lyapunov} applies specifically to deterministic bulk $U(1)$ (and aligned $U(1)/SU(2)$) gradient flows. By contrast, the stochastic non-Abelian 5D gauge-slab runs of Section~\ref{sec:living_gauge} are not covered by a Lyapunov descent proof: they use an iterative slice-averaged self-consistency map that exhibits hysteresis and reduces at stationarity to an ordinary 5D lattice gauge theory with layer-dependent couplings $\beta_h(s), \beta_v(s)$.
+
+\begin{theorem}[Finite-Group Gauge-Orbit Vanishing Underlying Elitzur's Theorem and Mode~L2 Staples]
+\label{thm:elitzur}
+Let $e \in E$ be any open link ($\mathrm{src}(e) \neq \mathrm{dst}(e)$) on a lattice with a gauge-invariant Boltzmann weight $W(\{U\})$.
+\begin{enumerate}
+  \item \emph{Exact finite-group orbit vanishing:} Averaging over a finite local subgroup $\mathcal{S} \subset G$ acting at vertex $\mathrm{src}(e)$---namely $\{\pm 1\} \subset U(1)$, the center $\mathbb{Z}_N = \{\omega_N^k I_N\} \subset SU(N)$ for all $N \ge 2$, and the even-sign diagonal pair-flip subgroup $\{\mathrm{diag}(s_1,\dots,s_N) : s_a \in \{\pm 1\},\,\prod_a s_a = +1\} \subset SO(N)$ for all $N \ge 2$ (noting that odd $SO(2k+1)$ such as $SO(11)$ has trivial center)---annihilates the real trace of any single open link identically:
+  \begin{equation}
+    \frac{1}{|\mathcal{S}|} \sum_{g \in \mathcal{S}} W(U^g)\,\mathrm{Re}\Tr\bigl(U_e^g\bigr) \;=\; 0.
+  \end{equation}
+  \item \emph{Local gauge invariance of touching-plaquette staples (Mode~L2):} For every unitary ($U(N), SU(N)$) and orthogonal ($O(N), SO(N)$) configuration and every vertex gauge assignment $g_v$, both 4-link vertical squares $\frac{1}{d_R}\mathrm{Re}\Tr(U_1 U_2 U_3^\dagger U_4^\dagger)$ and 6-link $A_4$ hexagons $\frac{1}{d_R}\mathrm{Re}\Tr(U_1 U_2 U_3 U_4^\dagger U_5^\dagger U_6^\dagger)$ (written with links oriented sequentially around the hexagon; under uniform bipartite $A \to B$ link orientation the loop alternates $U_1 U_2^\dagger U_3 U_4^\dagger U_5 U_6^\dagger$) are strictly invariant. On the 5D $A_4 \times N_5$ slab, each horizontal link touches $12$ hexagons plus $n_v$ vertical squares ($n_v = 2$ bulk, $1$ wall), and each vertical link touches $5$ vertical squares.
+\end{enumerate}
+\end{theorem}
+
+\noindent\textit{Scope note.} Part~1 formalizes the exact finite-group algebraic orbit-vanishing identity ($\sum_{g \in \mathcal{S}} g = 0$) underlying Elitzur's theorem~\cite{Elitzur1975}; the infinite-volume external-source removal step is standard. Furthermore, while gauge-Higgs theories with vertex rotors admit gauge-invariant link bilinears $q_i^{-1} U_e q_j$~\cite{FradkinShenker1979} (as used in Theorem~\ref{thm:lyapunov}), our pure-gauge 5D Wilson slabs carry no vertex Higgs fields, motivating closed Wilson-loop observables for $c_e$. As noted in Table~\ref{tab:concepts}, Mode~L1 ($P^{1/6}$) is also gauge-invariant and is retained as an explicit sensitivity control rather than excluded by Theorem~\ref{thm:elitzur}.
+
+\begin{theorem}[Kirchhoff Matrix-Tree Invariance for Warped 1D Chains]
+\label{thm:kirchhoff}
+Let $L_N(w)$ be the $N \times N$ Neumann graph Laplacian of a weighted 1D chain with strictly positive link weights $w_0, \dots, w_{N-2} > 0$, and let $L_D(w_0^{\mathrm{UV}}, w) = L_N(w) + w_0^{\mathrm{UV}}\,e_0 e_0^T$ be the UV-Dirichlet Laplacian with boundary pinning $w_0^{\mathrm{UV}} = c_{\mathrm{BC}}/a_5^2 > 0$. Then:
+\begin{enumerate}
+  \item \emph{First Kirchhoff identity:} All $N$ principal $(N-1)\times(N-1)$ cofactors of $L_N(w)$ equal $\prod_{j=0}^{N-2} w_j$, so the nonzero Neumann eigenvalues $\{\lambda_1, \dots, \lambda_{N-1}\}$ satisfy $\prod_{j=1}^{N-1} \lambda_j = N \prod_{j=0}^{N-2} w_j$, giving
+  \begin{equation}
+    \sum_{j=1}^{N-1} \ln\sqrt{\frac{w_{j-1}}{\lambda_j}} \;=\; -\frac{1}{2}\ln N.
+    \label{eq:kirchhoff1}
+  \end{equation}
+  \item \emph{Second Kirchhoff identity:} $\det L_D(w_0^{\mathrm{UV}}, w) = w_0^{\mathrm{UV}}\prod_{j=0}^{N-2} w_j$, and dividing by the sum of principal minors cancels every bulk weight $w_j$ identically:
+  \begin{equation}
+    \frac{\det L_D(w_0^{\mathrm{UV}}, w)}{\sum_{k=0}^{N-1} \det L_N^{(k)}(w)}
+    \;=\; \frac{w_0^{\mathrm{UV}}}{N}
+    \;=\; \frac{c_{\mathrm{BC}}}{N a_5^2}
+    \;\equiv\; \bigl(M_{XY}^{\mathrm{eff}}\bigr)^2.
+    \label{eq:kirchhoff2}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\noindent\textit{Scope and regulator reconciliation.} Theorem~\ref{thm:kirchhoff} is proved constructively via \codeid{Matrix.det} for weighted 1D chains~\cite{Kirchhoff1847}. Crucially, the exact cancellation of the warp factors $w_j$ in Eqs.~\eqref{eq:kirchhoff1}--\eqref{eq:kirchhoff2} is specific to a \emph{uniform discrete lattice cutoff} lying above all $N$ transverse chain modes. In continuum warped $\mathrm{AdS}_5$ gauge theories~\cite{Pomarol2000,RandallSchwartz2001}, $kL$-dependent differential logarithms arise from imposing a position-dependent physical cutoff $\Lambda(y) = \Lambda_{\mathrm{UV}} e^{-ky}$ (equivalently integrating out modes above the local warped scale). On our discrete 5D slab, Eqs.~\eqref{eq:kirchhoff1}--\eqref{eq:kirchhoff2} govern the exact 1-loop discrete KK matching at fixed $N_5$ before continuum RG running below $M_{\mathrm{GUT}}$.
+
+\paragraph{Formal and numerical provenance.}
+Theorem~\ref{thm:lyapunov} is verified in \codeid{JointCoherenceAscent.lean} (\codeid{energy}, \codeid{freeCapital}, \codeid{joint\_descent}, \codeid{joint\_coherence\_ascent}, 7 theorems) and \codeid{SpineCoherenceAscent.lean} (4 theorems); Eq.~\eqref{eq:mother_hamiltonian} and $U(1)/SU(2)$ specialization in \codeid{CliffordMotherPrimitive.lean} (117 theorems); mean-field bifurcation bounds and Theorem~\ref{thm:kirchhoff} in Module~76 (\codeid{UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.lean}, 48 theorems); and Theorem~\ref{thm:elitzur} in Module~77 (\codeid{ElitzurPlaquetteAlignmentSelectionAndAnisotropicLivingSlab.lean}, 31 theorems). Table~\ref{tab:six_group_clr} comes from \codeid{exp\_lp071d} (\codeid{exp\_lp071d\_results.json}, 40/40 gates).
+
+% ==============================================================================
+\section{The Static Frozen Control (\texorpdfstring{$\dot{K}_e = 0$}{dK/dt = 0}) on the 5D \texorpdfstring{$A_4$}{A4} Root Lattice}
+\label{sec:static_control}
+% ==============================================================================
+
+Before activating $\dot{K}_e \neq 0$, we specify the full 5D $A_4 \times N_5$ lattice gauge action, 1- and 2-loop matching, Witness-B desert, and UV scale-assignment conventions on the static frozen control ($\dot{K}_e = 0$, $K_e(s) \equiv K_G^*(7)$ uniform on every slice).
+
+\subsection{Geometry of the 4-Diamond (\texorpdfstring{$A_4$}{A4} Root Dual) and 5D Wilson Action}
+\label{subsec:a4_geometry}
+
+Non-hypercubic four-dimensional lattices with higher rotational symmetry have a long history in lattice gauge theory~\cite{Celmaster1982,Creutz2008}. The four-dimensional $A_4$ root dual (the 4-Diamond~\cite{Creutz2008}) is a bipartite crystal of $A$ and $B$ sublattices linked by five unit nearest-neighbor simplex vectors $\delta_a \in \mathbb{R}^4$ ($a = 1, \dots, 5$) satisfying $\sum_{a=1}^5 \delta_a = 0$ and $\delta_a \cdot \delta_b = \frac{5}{4}\delta_{ab} - \frac{1}{4}$. Each 4D site has coordination $z = 5$, unit-cell volume $V_{\mathrm{cell}} = \frac{25\sqrt{5}}{16} \approx 3.4939$ (for $d_{\mathrm{nn}} = 1$), effective cell spacing $a_{\mathrm{eff}} = V_{\mathrm{cell}}^{1/4} \approx 1.3672$, and per-site spacing $a_{\mathrm{site}} = (V_{\mathrm{cell}}/2)^{1/4} \approx 1.1497$. Its bipartite Bloch dispersion $|f(k)|^2 = 25 - \frac{25}{4}k^2 + O(k^4)$ yields the continuum Laplacian slope $\lambda_-(k)/k^2 = 5/8$ (verified numerically to $2.5 \times 10^{-9}$).
+
+Stacking $N_5$ 4-Diamond slices along an open fifth dimension $s \in \{0, \dots, N_5 - 1\}$ raises interior site coordination to $r_{5\mathrm{D}} = 7$ while leaving boundary walls ($s = 0, N_5 - 1$) at $r_{\mathrm{wall}} = 6$. Each 4D unit cell contains $10$ distinct 6-link chair-hexagons ($10 \times 6 = 5 \times 12$ directed link incidences, i.e., $12$ hexagons touching each horizontal link and $120$ rooted oriented traversals per cell). Adjacent slices are joined by 4-link vertical squares ($n_v = 2$ touching each interior horizontal link, $1$ on each boundary wall, and $5$ touching each vertical link).
+
+The 5D gauge simulations in Sections~\ref{sec:static_control}--\ref{sec:living_gauge} evaluate the layer-dependent Wilson plaquette action over all horizontal 6-link hexagons $h \in \mathcal{H}_s$ in slice $s$ and vertical 4-link squares $\square \in \mathcal{Q}_{s, s+1}$ joining slices $s$ and $s + 1$,
+\begin{equation}
+  S_{5\mathrm{D}}
+  \;=\; \sum_{s=0}^{N_5 - 1} \beta_h(s) \sum_{h \in \mathcal{H}_s} \!\left(1 - \frac{1}{d_R}\,\mathrm{Re}\Tr U_h\right)
+  \;+\; \sum_{s=0}^{N_5 - 2} \beta_v(s) \sum_{\square \in \mathcal{Q}_{s, s+1}} \!\left(1 - \frac{1}{d_R}\,\mathrm{Re}\Tr U_\square\right),
+  \label{eq:S5D_wilson}
+\end{equation}
+with Boltzmann weight $e^{-S_{5\mathrm{D}}}$ and slice couplings mapped from $(K_h(s), K_v(s))$ plus leading fermion hopping shifts $(\Delta\beta_h, \Delta\beta_v)$ by
+\begin{equation}
+  \begin{aligned}
+    \beta_h(s) &= K_h(s) + \Delta\beta_h,
+    &\qquad
+    \beta_v(s) &= r_{vh}(\xi_{\mathrm{geom}})\,K_v(s) + \Delta\beta_v, \\
+    && r_{vh}(\xi_{\mathrm{geom}}) &\equiv \frac{25}{4\,a_{\mathrm{eff}}^2}\,\xi_{\mathrm{geom}}^2 \approx 3.3437\,\xi_{\mathrm{geom}}^2
+  \end{aligned}
+  \label{eq:K_to_beta}
+\end{equation}
+(where $K_v(s)$ is tied to $\sqrt{K_h(s)K_h(s+1)}$ in the 1-channel \codeid{1ch\_horiz} control). Expanding Eq.~\eqref{eq:S5D_wilson} in smooth 4D zero-mode gauge fields yields the exact tree-level 4D bare gauge coupling across the slab,
+\begin{equation}
+  \frac{1}{g_0^2} \;=\; \sqrt{5}\,\frac{T_R}{d_R}\sum_{s=0}^{N_5 - 1} K_h(s),
+  \qquad
+  \alpha_{\mathrm{bare}}^{-1} \;=\; \frac{4\pi}{g_0^2} \;=\; 4\pi\sqrt{5}\,\frac{T_R}{d_R}\sum_{s=0}^{N_5 - 1} K_h(s),
+  \label{eq:alpha_bare_sum}
+\end{equation}
+where $T_R = 1/2$ for fundamental $SU(N)$ ($d_R = N$) and $T_R = 1$ for vector $SO(N)$ ($d_R = N$). Equation~\eqref{eq:alpha_bare_sum} makes explicit why softening $K_h(s)$ raises $g_0^2 \propto (\sum_s K_h(s))^{-1}$ and why bare coupling scales linearly with the discrete slab thickness $N_5$.
+
+\subsection{1-Loop and 2-Loop Dashen--Gross Matching on \texorpdfstring{$A_4$}{A4}}
+\label{subsec:dashen_gross}
+
+Matching the bare lattice coupling $g_0^2$ to continuum $\overline{\mathrm{MS}}$ at scale $\mu$ follows the Dashen--Gross expansion~\cite{DashenGross1981,BrodskyLepageMackenzie1983,LepageMackenzie1993}:
+\begin{equation}
+  \frac{1}{g_{\overline{\mathrm{MS}}}^2(\mu)}
+  \;=\; \frac{1}{g_0^2} - c_{1,\mathrm{DG}}^{(A_4)}(G; \mu a_{\mathrm{eff}}) - c_{2,\mathrm{DG}}^{(A_4)}(G; \mu a_{\mathrm{eff}})\,g_0^2 + O(g_0^4).
+  \label{eq:dg_matching}
+\end{equation}
+At 1-loop, the 4-Diamond scalar tadpole obeys the closed 1D Bessel identity
+\begin{equation}
+  P_1^{(A_4)} \;=\; \int_0^\infty 20\,y\,I_0(2y)^5 K_0(10y)\,dy \;=\; 0.2803691376,
+\end{equation}
+confirmed by $L \in [16, 48]$ Brillouin Richardson extrapolation to $10^{-10}$ (against $P_1^{(\mathbb{Z}^4)} = 0.1549333902$). The plaquette tadpole coefficient is $c_{\mathrm{tad}}^{(A_4)}(G, R) = \frac{3\sqrt{5}}{20}\,C_2(R) \approx 0.335410\,C_2(R)$, and background-field evaluation gives $k_{\mathrm{BF}}^{(A_4)}(a_{\mathrm{eff}}) = 0.040040 \pm 0.000364$ ($k_{\mathrm{BF}}^{(A_4)}(d_{\mathrm{nn}}) = 0.025517$; reproducing $\mathbb{Z}^4$'s $0.044956$ to $7.7 \times 10^{-6}$), fixing the Lepage--Mackenzie~\cite{LepageMackenzie1993} BLM scale at $q_{\overline{\mathrm{MS}}}^* a_{\mathrm{eff}} = 2.3684$.
+
+At 2-loop order, our compiled-C Numerical Stochastic Perturbation Theory (NSPT)~\cite{DiRenzo2004NSPT} and Yang--Mills gradient-flow~\cite{Luscher2010Flow} engine (6 independent $L = 8$ replicas) anchored to $\mathbb{Z}^4$ L\"uscher--Weisz~\cite{LuscherWeisz1995} measures $r_{2,\mathrm{NT}}^{(A_4)} = +0.00099 \pm 0.00189$ (consistent with $\mathbb{Z}^4$'s $+0.00192$, $z = 0.50$). As compiled in Table~\ref{tab:static_matching}, mean-field tadpole improvement ($\alpha_{\mathrm{MF}}^{-1} = P_{\mathrm{MC}}\,\alpha_{\mathrm{bare}}^{-1}$) absorbs $>95\%$ of the 2-loop shift (reducing $d_2$ by $20\text{--}41\times$), leaving residual 2-loop shifts beyond $\alpha_{\mathrm{MF}}^{-1}$ of only $-0.115 \pm 0.151$ units of $\alpha_{\mathrm{GUT}}^{-1}$ for $SU(5)$ and $-0.587$ for $SO(10)$.
+
+\begin{table}[htbp]
+\centering
+\caption{1-loop and NSPT+GF 2-loop 4-Diamond ($A_4$, at $a_{\mathrm{eff}}$) Dashen--Gross matching constants and static frozen ($\dot{K}_e = 0$) 5D slab predictions under Route~A ($c_{\mathrm{BC}} = 2$, $+\mathrm{orb}$, Witness-B desert $\alpha_U^{-1} = 35.371$). Static $N_5^{\min}$ denotes the smallest discrete integer thickness reaching the bare Witness-B matching window at $K_G^*(7)$. Data from \texttt{EXP-LP-071D}, \texttt{071F}, and \texttt{073B}.}
+\label{tab:static_matching}
+\footnotesize
+\begin{tabular}{@{} l c c c c c c @{}}
+\toprule
+\textbf{Group} & $c_{1,\mathrm{DG}}^{(A_4)}$ & $c_{2,\mathrm{DG}}^{(A_4)}$ (NSPT+GF) & $\Lambda_{\overline{\mathrm{MS}}}/\Lambda_{\mathrm{lat}}^{(A_4)}$ & \textbf{Static $N_5^{\min}$} & $\alpha_{\mathrm{EM}}^{-1}(0)$ (Err) & $\sin^2\theta_W(M_Z)$ / $\alpha_s(M_Z)$ \\
+\midrule
+$SU(2)$ & 0.3316 & $0.0222 \pm 0.0076$ & 35.54 & --- & --- & --- \\
+$SU(3)$ & 0.5673 & $0.0719 \pm 0.0171$ & 58.69 & --- & --- & --- \\
+$SU(5)$ & 1.0052 & $0.2466 \pm 0.0474$ & 75.87 & 6 & $134.40$ ($-1.92\%$) & $0.23191$ / $0.1203$ \\
+$SO(10)$ & 1.8297 & $1.0153 \pm 0.1214$ & 137.68 & 7 & $115.73$ ($-15.55\%$) & $0.20791$ / $0.7149$ \\
+$SO(11)$ & 2.0374 & $1.2369 \pm 0.1537$ & 130.95 & 8 & Landau pole & IR pole $> M_Z$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Witness-B Desert, Boundary Counterterms, and UV Scale-Assignment Reconciliation}
+\label{subsec:static_baseline}
+
+Converting the matched 5D slab coupling $\alpha_{\overline{\mathrm{MS}},2\mathrm{L}}^{-1}$ to low-energy $\alpha_{\mathrm{EM}}^{-1}(0)$ (CODATA~2022 value $137.035999177(21)$~\cite{CODATA2022}; PDG~2024 electroweak inputs $\alpha^{-1}(M_Z) = 127.930(9)$ [$0.0070\%$ precision], $\sin^2\theta_W(M_Z) = 0.23122$, $\alpha_s(M_Z) = 0.1180$~\cite{PDG2024}) requires four explicit ingredients:
+\begin{enumerate}
+  \item \textbf{Archived Witness-B desert.} Below $M_{\mathrm{GUT}} = 4.18 \times 10^{17}\,\mathrm{GeV}$, all gauge-coupling conversions run downward with 2-loop RGEs~\cite{MachacekVaughn1983,MachacekVaughn1984,MachacekVaughn1985} through the Benchmark~II Witness-B spectrum~\cite{Sharpe2026Archive}: three Standard Model generations plus $n_3 = 7$ electroweak $SU(2)_L$ triplets, $n_8 = 5$ color $SU(3)_c$ octets, and $n_1 = 1$ singlet entering at $M_{\mathrm{thr}} = 22.27\,\mathrm{TeV}$ ($\Delta b_1 = 0$, $\Delta b_2 = 7/3$, $\Delta b_3 = 5/2$), fixing the unified coupling at $\alpha_U^{-1} = 35.371$.
+  \item \textbf{Direct live 5D open-wall BLKT.} Open boundaries induce a negative boundary-localized kinetic term~\cite{CarenaPontonTaitWagner2003}. Live 5D $SU(5)$ Monte Carlo at $N_5 = 6$ ($g_4^2 = 0.055$) measures $\Delta(\alpha^{-1})_{\mathrm{BLKT}} = -2.521 \pm 0.040$ ($\mathrm{NP}/\mathrm{1L} = 1.227 \pm 0.020$, matching our $SU(3)$-extrapolated $-2.530$ within $0.4\%$; shifting to $-2.612 \pm 0.045$ at $N_5 = 7$ and $-2.843 \pm 0.048$ at $N_5 = 8$). Transporting this weak-coupling measurement ($g_4^2 = 0.055$) to $g_4^2 \approx 0.25$ uses leading 1-loop/tadpole scaling; the unmeasured non-perturbative $O(g_4^2)$ correction is folded into our $1.16\%$ residual 5D KK+BLKT error budget.
+  \item \textbf{Osterwalder--Schrader (OS) reflection positivity and $c_{\mathrm{BC}}$.} Evaluating the transfer matrix on the $N_5 = 6$ slab~\cite{OsterwalderSchrader1973,OsterwalderSeiler1978} favors link-centered reflection ($c_{\mathrm{BC}} = 2$, placing $(+,+)$ SM and $(-,+)$ coset modes on the shared UV plane $s = -1/2$, preserving $2 N_5$ bipartite symmetry, and giving a positive semidefinite OS Gram matrix with $\min\lambda_{\mathrm{OS}} = -1.2 \times 10^{-16}$) over site-centered reflection ($c_{\mathrm{BC}} = 1$, a $0.64\%$ shift in $\alpha_{\mathrm{EM}}^{-1}(0)$).
+  \item \textbf{Static reference thickness $N_5^{\min}$.} On the static frozen slab ($K_h(s) \equiv K_G^*(7)$), Eq.~\eqref{eq:alpha_bare_sum} shows that $N_5$ is a free discrete integer controlling $\alpha_{\mathrm{bare}}^{-1}$. We define the static reference thickness $N_5^{\min}(G)$ as the smallest integer slab thickness whose bare coupling reaches the Witness-B matching window ($\alpha_{\mathrm{bare}}^{-1} \ge 49$, required to survive the $-11$ to $-23$ tadpole-plus-2-loop matching shift to $\alpha_U^{-1} = 35.371$): this gives $N_5^{\min} = 6$ for $SU(5)$ ($\alpha_{\mathrm{bare}}^{-1} = 49.38$), $7$ for $SO(10)$ ($58.28$), and $8$ for $SO(11)$ ($60.43$). All three frozen reference slabs survive without boundary peeling; $SU(5)$ $N_5 = 6$ gives $\alpha_{\mathrm{EM}}^{-1}(0) = 134.40$ ($-1.92\%$), $SO(10)$ $N_5 = 7$ gives $115.73$ ($-15.55\%$), and $SO(11)$ $N_5 = 8$ hits an IR QCD Landau pole above $M_Z$ (Table~\ref{tab:static_matching}). Combining the $1.16\%$ KK+BLKT budget with 2-loop/3-loop matching ($0.29\%, 0.02\%$) and slices-vs-links scale ambiguity ($0.51\%$) yields a static Route-A locked uncertainty floor of $1.29\%$ ($1.19\%$ at fixed scale), sharpened $4.7\times$ from 1-loop bare matching ($6.04\%$) yet still $184\times$ above PDG's $0.0070\%$ precision on $\alpha^{-1}(M_Z)$.
+\end{enumerate}
+
+\begin{remark}[UV scale-assignment reconciliation and open anisotropy tension]
+\label{rem:scale_assignment}
+Three distinct length scales appear across our 4D/5D analyses and must be reconciled explicitly rather than conflated:
+\begin{itemize}
+  \item \emph{Route~A 5D layer spacing $a_5$:} Fixing the 5D spacing from the Benchmark~II warped $\mathrm{AdS}_5$ EW/KK scale ($f_H = 6.69\,\mathrm{TeV}$, $k = 2.04 \times 10^{18}\,\mathrm{GeV}$, $kL_5 = 32.66$~\cite{RandallSundrum1999,Pomarol2000,RandallSchwartz2001}) gives $a_5 M_{\mathrm{GUT}} = 1.114$ at $N_5 = 6$ ($1/a_5 = 3.75 \times 10^{17}\,\mathrm{GeV}$).
+  \item \emph{Route~B 4D CDT edge spacing $a_{\mathrm{CDT}}$:} Live 4D CDT gravity simulations~\cite{Sharpe2026Archive} yield $a_{\mathrm{CDT}}/\ell_{\mathrm{Pl}} = 1.12\text{--}1.47$, corresponding to $a_{\mathrm{CDT}} M_{\mathrm{GUT}} = 0.038\text{--}0.050$ (full Planck) or $0.19\text{--}0.25$ (reduced Planck), i.e., $a_5$ is $4.4\text{--}29\times$ \emph{larger} than $a_{\mathrm{CDT}}$ ($a_{\mathrm{CDT}}/a_5 \approx 0.034\text{--}0.23 < 1$).
+  \item \emph{Required 5D Wilson coupling anisotropy $\xi_{\mathrm{lat}}$:} By contrast, deconfining the living 5D gauge slab (Section~\ref{subsec:hopping_anisotropy}) requires bare Wilson coupling anisotropy $\xi_{\mathrm{geom}} \equiv \xi_{\mathrm{lat}} \ge 6.5\text{--}7.5 > 1$ (simulated at $\xi_{\mathrm{geom}} = 20$ for RG matching).
+\end{itemize}
+Notice two direct consequences. First, identifying $\xi_{\mathrm{geom}}$ naively with the coarse geometric spacing ratio $a_{\mathrm{CDT}}/a_5 < 1$ points in the \emph{opposite} direction by a factor of $30\text{--}160$, while interpreting $\xi_{\mathrm{geom}} = a_{\mathrm{eff}}/a_5 \ge 7$ at $a_5 M_{\mathrm{GUT}} \approx 1$ would place $a_{\mathrm{eff}}$ below $M_{\mathrm{GUT}}$. Therefore, the vertical-locking ratio $\beta_v/\beta_h = r_{vh}\xi_{\mathrm{lat}}^2$ in Eq.~\eqref{eq:K_to_beta} \emph{cannot} originate from the coarse geometric ratio $a_{\mathrm{CDT}}/a_5$; it must be treated as an independent microscopic coupling anisotropy whose UV derivation remains open (Section~\ref{subsec:open_problems}, Problem~2). Second, because the single full throat ($kL_5 = 32.66$) is retired in Section~\ref{subsec:two_stage} when no $U(1)_B$ baryon symmetry is imposed, every Witness-B $\alpha_{\mathrm{EM}}^{-1}(0)$ entry in Tables~\ref{tab:static_matching} and~\ref{tab:rg_reconciliation} is conditional on adopting Route~A's $a_5$ anchor (which requires either orbifold $U(1)_B$ protection on the full throat or a future recomputation directly under the surviving two-stage geometry).
+\end{remark}
+
+\paragraph{Formal and numerical provenance.}
+Tadpole anti-screening and 1-loop Dashen--Gross relations are formalized in Module~74 (\codeid{LatticeTadpole5DBulkAndRGRunningLaw.lean}, 19 theorems). Exact Bessel tadpoles, 2-loop NSPT+GF matching, 5D BLKT measurements, and OS positivity audits come from \codeid{exp\_lp071d} (40/40 gates), \codeid{exp\_lp071e} (27/27), \codeid{exp\_lp071f} (13/13), and \codeid{exp\_lp073} (17/17).
+
+% ==============================================================================
+\section{Living versus Frozen 5D Gauge Slabs: Minimal-Thickness \texorpdfstring{$SU(5)$}{SU(5)} Survival and Hopping-Shift Systematics}
+\label{sec:living_gauge}
+% ==============================================================================
+
+We now activate the iterative living self-consistency dynamics ($\dot{K}_e \neq 0$) on the 5D $A_4 \times N_5$ Wilson lattice~\eqref{eq:S5D_wilson} and benchmark it against the frozen control of Section~\ref{sec:static_control}.
+
+\subsection{Pillar Result 1: Elitzur-Invariant Mode~L2 Staples and Minimal-Thickness \texorpdfstring{$SU(5)$}{SU(5)} Survival}
+\label{subsec:living_survival}
+
+In our 5D non-Abelian simulations, the living stiffness profiles $K_h(s), K_v(s)$ respond not to noisy instantaneous link fluctuations, but to \emph{slice-averaged plaquette expectation values} $\langle P_{4\mathrm{D}}(s)\rangle, \langle P_{5\mathrm{D}}(s)\rangle$ measured via Cabibbo--Marinari heatbath Monte Carlo on Eq.~\eqref{eq:S5D_wilson} and updated via Eq.~\eqref{eq:clifford_clr} until stationarity ($\max|\Delta K| < 7 \times 10^{-3}$). At stationarity, a surviving living slab is therefore an ordinary 5D lattice gauge theory whose layer-dependent couplings $\beta_h(s), \beta_v(s)$ are fixed self-consistently by the boundary-sensitive alignment observable
+\begin{equation}
+  c_e^{\mathrm{L2}}(s) \;=\;
+  \begin{cases}
+    \langle P_{4\mathrm{D}}(s)\rangle & \text{(Pure-4D Mode~L2, 12 touching hexagons)}, \\[4pt]
+    \dfrac{12\,\langle P_{4\mathrm{D}}(s)\rangle + n_v(s)\,\langle P_{5\mathrm{D}}(s)\rangle}{12 + n_v(s)} & \text{(Full-Staple Mode~L2, } n_v = 2\text{ bulk, } 1\text{ wall)}.
+  \end{cases}
+  \label{eq:mode_l2}
+\end{equation}
+Numerical checks on live 5D $SU(5)$ and $SO(10)$ configurations verify the algebraic orbit-vanishing identity of Theorem~\ref{thm:elitzur} to machine precision ($< 10^{-15}$, corroborated by Haar gauge-orbit sampling) and confirm that both Mode~L2 observables are local-gauge and center/pair-flip invariant to $< 10^{-15}$ (Fig.~\ref{fig:elitzur_anisotropy}, Panel~A). Taking the per-link root $c_e^{\mathrm{L1}} = \langle P_{4\mathrm{D}}\rangle^{1/6}$ (Mode~L1) is also gauge-invariant, but strictly overestimates alignment ($P^{1/6} > P$ on $(0,1)$); we track it as a sensitivity control alongside canonical linear Mode~L2.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig81_living_5d_clifford_clr_crystal_slab.png}
+  \caption{Living versus static frozen 5D $A_4 \times N_5$ \texttt{CliffordCLR} crystal slabs (\texttt{EXP-LP-073}). \textbf{(A)}~Direct live 5D $SU(5)$ plaquette profiles ($L = 4$) measuring the open-wall BLKT $\Delta(\alpha^{-1})_{\mathrm{BLKT}} = -2.521 \pm 0.040$ at $N_5 = 6$. \textbf{(B)}~Iterative relaxation trajectories $K(s,t)$: $SU(5)$ converges to a soft-walled slab while $SO(10)$ ($N_5 = 7$) and $SO(11)$ ($N_5 = 8$) undergo saddle-node peeling collapse to $K(s) \to 0$. \textbf{(C)}~Converged living $SU(5)$ profiles $K^*(s)$ exhibiting open-wall softening ($K_{\mathrm{wall}} < K_{\mathrm{bulk}} < K_{\mathrm{stat}}$). \textbf{(D)}~Autonomous IR-boundary pruning on a 12-layer warped $\mathrm{AdS}_5$ crystal ($kL_5 = 32.66$). \textbf{(E--F)}~Fixed-mode infinite-$\xi$ 3-coupling comparison and pre-hopping uncertainty ladder; finite-$\xi$ and hopping-shift convention systematics ($8.45\text{--}14.0\%$) appear in Figs.~\ref{fig:elitzur_anisotropy}--\ref{fig:unquenched_twostage}.}
+  \label{fig:living_slab_073}
+\end{figure}
+
+Under Mode~L2 living dynamics, boundary softening ($r_{\mathrm{wall}} = 6 < r_{\mathrm{bulk}} = 7$ and $\langle P_{4\mathrm{D}}^{\mathrm{wall}}\rangle < \langle P_{4\mathrm{D}}^{\mathrm{bulk}}\rangle$) lowers $K_{\mathrm{wall}}$, increasing $g_0^2$ via Eq.~\eqref{eq:alpha_bare_sum} and depressing $\langle P_{4\mathrm{D}}\rangle$ across the slab. Below a sharp critical thickness $N_5^{\mathrm{crit}}(G)$, boundary slices cross the mean-field saddle-node cliff $c_{\mathrm{wall}} \cdot 6 < r_{\mathrm{act}}(G)$, snap to $K = 0$, expose the adjacent interior layers as new walls, and peel inward until $K(s) = 0$ on every slice (Fig.~\ref{fig:living_slab_073}, Panel~B).
+
+\begin{table}[htbp]
+\centering
+\caption{Critical survival thicknesses $N_5^{\mathrm{crit}}(G)$ comparing static frozen ($\dot{K}_e = 0$) against living ($\dot{K}_e \neq 0$) 5D $A_4 \times N_5$ slabs across alignment modes and fermion hopping ($\kappa_f \in [0, 0.24]$). Verified in coupled 4D+wall maps and live compiled-C 5D Monte Carlo (\texttt{EXP-LP-073}, \texttt{073B}, \texttt{075}).}
+\label{tab:survival_thickness}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.6cm} c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Dynamics / Alignment Mode} & $SU(5)$ & $SO(10)$ & $SO(11)$ & \textbf{Behavior at Static Reference Thresholds ($6, 7, 8$)} \\
+\midrule
+Static Frozen Control ($\dot{K}_e = 0$) & 6 & 7 & 8 & All three reference slabs survive without wall peeling \\
+Living Mode~L1 (per-link $P^{1/6}$) & 6 & 8 & 10 & $SO(10)$ $N_5=7$ \& $SO(11)$ $N_5=8$ collapse; $SO(10)$ survives from $8$ (matches RG window at $9$) \\
+Living Mode~L2 (Full-Staple $12+n_v$) & \textbf{8} & \textbf{14} & \textbf{17} & $SO(10)$ ($7\text{--}13$) \& $SO(11)$ ($8\text{--}16$) collapse \\
+Living Mode~L2 (Pure-4D 12 hex) & \textbf{9} & \textbf{15} & \textbf{18} & $SO(10)$ ($7\text{--}14$) \& $SO(11)$ ($8\text{--}17$) collapse \\
+Hopping-Shifted L2 ($\kappa_f \le 0.20$) & \textbf{8--9} & \textbf{$\ge 14$} & \textbf{$\ge 17$} & $SO(10)$ $N_5=7, 13$ \& $SO(11)$ $N_5=8$ remain collapsed \\
+Hopping-Shifted L2 ($\kappa_f = 0.24$) & \textbf{8--9} & $13^\dagger$ & $\ge 17$ & $SO(10)$ $N_5=7$ \& $SO(11)$ $N_5=8$ still collapse; $N_5=13$ core survives$^\dagger$ \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+\parbox{\textwidth}{\scriptsize $^\dagger$At $SO(10)$ $N_5 = 13$, $\kappa_f = 0.24$ (above $\kappa_c^W = 1/7$), outer walls $s = 0, 12$ peel to $K = 0$, leaving an 11-layer interior core ($K_h = [0, 0.49, 1.40, 1.49, \dots]$) stabilized by Full-Staple vertical weight ($\langle P_{5\mathrm{D}}\rangle = 0.9873$); the interior-averaged $\langle P_{4\mathrm{D}}\rangle = 0.415 \pm 0.006$ includes the softened $s = 1, 11$ layers.}
+\end{table}
+
+Table~\ref{tab:survival_thickness} summarizes the resulting separation. Switching from Pure-4D to Full-Staple Mode~L2 shifts $N_5^{\mathrm{crit}}$ down by one layer across all three groups ($SU(5)$ $9 \to 8$, $SO(10)$ $15 \to 14$, $SO(11)$ $18 \to 17$; Fig.~\ref{fig:elitzur_anisotropy}, Panel~B) because stiffer vertical squares ($\langle P_{5\mathrm{D}}\rangle > \langle P_{4\mathrm{D}}\rangle$) partly cushion $c_{\mathrm{wall}}$. Live compiled-C 5D Monte Carlo at $\xi_{\mathrm{geom}} = 20$ and $L = 6$ cross-checks agree with the coupled map to $< 0.0007$ in plaquette values. Because $N_5$ remains a discrete integer input, Mode~L2 does not forbid $SO(10)$ or $SO(11)$ outright (they survive at $N_5 \ge 14\text{--}15$ and $17\text{--}18$), but it creates a wide minimal-thickness separation: at slab thicknesses $N_5 \in \{8, \dots, 13\}$, only $SU(5)$ survives. Adding bulk fermion hopping shifts up to $\kappa_f = 0.24$ still leaves $SO(10)$ $N_5 = 7$ and $SO(11)$ $N_5 = 8$ collapsed; at $SO(10)$ $N_5 = 13$, the slab collapses across all $\kappa_f \le 0.20$ and retains a surviving 11-layer interior core only at supercritical $\kappa_f = 0.24$, where the two outer walls peel to $K = 0$ and the deep interior survives via the Full-Staple weight $(12 P_{4\mathrm{D}} + 2 P_{5\mathrm{D}})/14$ with $P_{5\mathrm{D}} = 0.9873$ clearing $r_{\mathrm{act}} = 3.832$ (Table~\ref{tab:survival_thickness} footnote).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig81b_elitzur_mode_l2_and_living_anisotropy.png}
+  \caption{Elitzur invariance, Mode~L2 survival, and living anisotropy hysteresis (\texttt{EXP-LP-073B}). \textbf{(A)}~Machine-precision ($< 10^{-15}$) verification of the algebraic open-link orbit-vanishing identity and Mode~L2 touching-staple gauge invariance on 5D $SU(5)$ and $SO(10)$ configurations. \textbf{(B)}~Survival scan across $N_5 = 6\text{--}18$: Full-Staple shifts $N_5^{\mathrm{crit}}$ by $-1$ ($SU(5)$ $9 \to 8$, $SO(10)$ $15 \to 14$, $SO(11)$ $18 \to 17$), confirmed by live 5D C MC points. \textbf{(C)}~Pure-4D vs.\ Full-Staple 2-loop RG comparison at $c_{\mathrm{BC}} = 2$. \textbf{(D)}~Cold- vs.\ hot-start deconfinement hysteresis on $SU(5)$ $N_5 = 9$: static frozen survives at the Voronoi ratio $b_{\mathrm{phys}} = 1{,}132$ ($\xi = 5.80$), whereas zero-fermion living 2-channel Mode~L2 collapses at $\xi \le 5.80$ and requires $\xi_{\mathrm{geom}} \ge 8\text{--}10$. \textbf{(E)}~Converged living anisotropy $\gamma_{\mathrm{CLR}} = K_h^{\mathrm{bulk}}/K_v^{\mathrm{bulk}} = 0.638\text{--}0.739$ on surviving $SU(5)$ slabs (dashed line marks the non-surviving $N_5 = 6$ value $0.057$). \textbf{(F)}~Live 5D warped $\mathrm{AdS}_5$ measure showing IR damping ($\beta_v \propto e^{-2 k y_s}$) versus UV sheet locking.}
+  \label{fig:elitzur_anisotropy}
+\end{figure}
+
+\subsection{5D Clifford Hopping Traces, Anisotropy Hysteresis, and \texorpdfstring{$\alpha_{\mathrm{EM}}^{-1}(0)$}{alpha\_EM\textasciicircum(-1)(0)} Systematics}
+\label{subsec:hopping_anisotropy}
+
+As established in 5D lattice gauge theory~\cite{FuNielsen1984,EjiriKuboMurata2000,DimopoulosFarakosKoutsoumbas2002,IrgesKnechtli2007,deForcrandKurkelaPanero2010,KnechtliLuzRago2012,AlbertiIrgesKnechtliMoir2015}, an isotropic 5D gauge lattice ($\xi_{\mathrm{geom}} = 1$) at GUT coupling ($g_4^2 \approx 0.25$) lies in the bulk confined phase ($\langle P_{4\mathrm{D}}\rangle = 0.0595$ for static $SU(5)$); maintaining a layered 4D phase requires bare coupling anisotropy $\xi_{\mathrm{geom}} > \xi_c$. On $SU(5)$ $N_5 = 9$, the static frozen control deconfines at $\xi_c^{\mathrm{static}} \in [2.83, 3.5]$ and survives at the Voronoi ratio $b_{\mathrm{phys}} = 1{,}132 \Rightarrow \xi = 5.80$ (Fig.~\ref{fig:elitzur_anisotropy}, Panel~D).
+
+Activating 2-channel (\codeid{2ch\_Kh\_Kv}) Mode~L2 living dynamics \emph{raises} the zero-fermion spinodal threshold on $L = 4$ slabs to $\xi_c^{\mathrm{living}} \in (8, 10]$ (cold-start hysteresis edge; $10\text{--}15$ hot start for Pure-4D): horizontal wall and bulk softening ($K_h < K^*(7)$) weakens 4D plaquettes more than the modest living vertical stiffness ratio ($\gamma_{\mathrm{CLR}} = K_h^{\mathrm{bulk}}/K_v^{\mathrm{bulk}} = 0.638\text{--}0.739$, a $1.16\text{--}1.25\times$ boost on genuinely surviving $N_5 = 9$ slabs; Fig.~\ref{fig:elitzur_anisotropy}, Panel~E) strengthens them. Thus pure-gauge living relaxation neither self-deconfines from $\xi = 1$ nor survives at $\xi = 5.80$.
+
+To test whether dynamical 5D fermions narrow this anisotropy gap by reinforcing 4-link vertical squares over 6-link horizontal $A_4$ hexagons, we evaluate the $4 \times 4$ Euclidean Dirac hopping traces around every elementary loop (Fig.~\ref{fig:unquenched_twostage}, Panel~1). For Wilson hopping matrices $1 \pm \gamma_\mu$, every 4-link vertical square has trace $\Tr_{\mathrm{sq}} = -8$ (projector $-1/2$), while every one of the 120 rooted oriented 6-link $A_4$ hexagons obeys the universal law $\Tr_{\mathrm{hex}} = -16(1 - c)^3$ at $c = -1/4$:
+\begin{equation}
+  \Tr_{\mathrm{sq}} \;=\; -8,
+  \qquad
+  \Tr_{\mathrm{hex}} \;=\; -16\!\left(1 + \frac{1}{4}\right)^{\!3} \;=\; -\frac{125}{4} \;=\; -31.25
+  \qquad \bigl(\text{projector } -\tfrac{125}{256}\bigr),
+  \label{eq:clifford_traces}
+\end{equation}
+verified against direct numerical $\ln\det(I - \kappa_f H)$ evaluations to $< 2 \times 10^{-4}$. Including the fermion determinant sign yields strictly positive leading-order plaquette shifts:
+\begin{equation}
+  \Delta\beta_v \;=\; +16\,N N_f^{\mathrm{eff}}\,\kappa_f^4,
+  \qquad
+  \Delta\beta_h \;=\; +\frac{125}{2}\,N N_f^{\mathrm{eff}}\,\kappa_f^6,
+  \qquad
+  \frac{\Delta\beta_v}{\Delta\beta_h} \;=\; \frac{32}{125\,\kappa_f^2},
+  \label{eq:hopping_shifts}
+\end{equation}
+with free 5D Wilson critical hopping $\kappa_c^W = 1/7 \approx 0.1429$ (projector $\kappa_c^{\mathrm{proj}} = 2/7$). Two explicit caveats govern Eq.~\eqref{eq:hopping_shifts}: (i) we model the bulk fermion sea in the fundamental/vector representation using proxy flavor counts $N_f^{\mathrm{eff}} = 6$ for $SU(5)$, $3$ for $SO(10)$, and $6$ for $SO(11)$ (for $SU(5)$, three generations of $\mathbf{10} \oplus \bar{\mathbf{5}}$ actually carry Dynkin weight equivalent to $12$ fundamental flavors and $\Tr_{\mathbf{10}}(U)$ induces higher-representation plaquettes omitted in this proxy); and (ii) the perturbative bulk hopping parameter $\kappa_f$ is distinct from the supercritical domain-wall mass parameter $M_5$ of Section~\ref{sec:living_flavor}, where the leading hopping expansion does not converge.
+
+Coupling Eq.~\eqref{eq:hopping_shifts} into live 2-channel Mode~L2 5D Monte Carlo across $\kappa_f \in [0, 0.24]$ and $\xi_{\mathrm{geom}} \in [1, 20]$ ($L = 6$ vs.\ $L = 4$ finite-volume check $|\Delta P_{4\mathrm{D}}| = 0.00253$; Fig.~\ref{fig:unquenched_twostage}, Panels~2--3) lowers the cold-start hysteresis edge modestly from $\xi_c^{\mathrm{living}} \in (8, 10]$ to $\sim 6.5\text{--}7.5$ at $\kappa_f \le 0.20$---still above the Voronoi ratio $5.80$ (reached only at supercritical $\kappa_f = 0.24$, outside hopping convergence).
+
+\begin{table}[htbp]
+\centering
+\caption{Reconciliation of 1-channel (\texttt{073B}) versus 2-channel (\texttt{075}) quenched baselines and hopping-shifted 5D Monte Carlo gauge-coupling systematics on surviving $SU(5)$ $N_5 = 9$ slabs ($\xi = 20$, Route~A lock, $c_{\mathrm{BC}} = 2$, $+\mathrm{orb}$, Witness-B desert $\alpha_U^{-1} = 35.371$). Intermediate columns ($\langle P_{4\mathrm{D}}^{\mathrm{int}}\rangle$, $\alpha_{\overline{\mathrm{MS}},2\mathrm{L}}^{-1}$) allow hand verification of every conversion ($\alpha_{\mathrm{EM}}^{-1}(0) \approx 2.68\,\alpha_{\mathrm{bare}}^{-1} + 0.5$ on matched slabs). Statistical uncertainties on $L = 4$ plaquettes are $\pm 0.0004\text{--}0.0011$ (propagating to $\sim \pm 0.4$ in $\alpha_{\mathrm{bare}}^{-1}$ near the hysteresis edge). CODATA~2022 reference: $\alpha_{\mathrm{EM}}^{-1}(0) = 137.036$~\cite{CODATA2022}.}
+\label{tab:rg_reconciliation}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} c c c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Run / Convention} & $\kappa_f$ & $\alpha_{\mathrm{bare}}^{-1}$ & $P_{\mathrm{int}}$ & $\alpha_{\overline{\mathrm{MS}},2\mathrm{L}}^{-1}$ & $\alpha_{\mathrm{EM}}^{-1}(0)$ (Err) & $\sin^2\theta_W$ / $\alpha_s$ & \textbf{Systematics Note} \\
+\midrule
+Static Frozen $SU(5)$ $N_5 = 6$ & 0.00 & 49.38 & 0.7765 & 38.23 & 134.40 ($-1.92\%$) & 0.2319 / 0.1203 & Frozen control ($1.29\%$ floor) \\
+Idealized $\xi\to\infty$ Pure-4D & 0.00 & 50.42 & 0.7817 & 39.30 & 135.90 ($-0.83\%$) & 0.2324 / 0.1161 & Infinite-$\xi$ 4D+wall map (\texttt{073B}) \\
+\midrule
+Live 5D Pure-4D (\codeid{1ch}) & 0.00 & 47.48 & 0.7371 & 36.26 & 127.99 ($-6.60\%$) & 0.2234 / 0.1744 & $K_v$ tied to $K_h$ (\texttt{073B}) \\
+Live 5D Full-St.\ (\codeid{1ch}) & 0.00 & 52.61 & 0.7616 & 41.53 & 141.75 ($+3.44\%$) & 0.2385 / 0.0930 & $10.0\%$ 1-ch staple spread \\
+\midrule
+Live 5D Pure-4D (\codeid{2ch}) & 0.00 & 49.01 & 0.7500 & 37.84 & 132.09 ($-3.61\%$) & 0.2282 / 0.1384 & Dynamic $K_v > K_h$ lift ($+4.10$) \\
+Live 5D Full-St.\ (\codeid{2ch}) & 0.00 & 53.51 & 0.7695 & 42.46 & 144.17 ($+5.20\%$) & 0.2408 / 0.0859 & $8.82\%$ 2-ch quenched spread \\
+\midrule
+Live 5D Pure-4D (sub-$\kappa_c^W$) & 0.12 & 48.57 & 0.7462 & 37.39 & \textbf{130.92} ($-4.46\%$) & 0.2269 / 0.1471 & Perturbative ($\kappa_f < 1/7$)$^\dagger$ \\
+Live 5D Full-St.\ (sub-$\kappa_c^W$) & 0.12 & 52.91 & 0.7655 & 41.84 & \textbf{142.56} ($+4.03\%$) & 0.2393 / 0.0905 & \textbf{8.49\%} in-range staple spread \\
+Live 5D Pure-4D (near-$\kappa_c^W$) & 0.16 & 48.95 & 0.7493 & 37.78 & 131.93 ($-3.73\%$) & 0.2280 / 0.1396 & Screened $K + \Delta\beta_h$: $134.07$ \\
+Live 5D Full-St.\ (near-$\kappa_c^W$) & 0.16 & 52.63 & 0.7676 & 41.56 & 141.82 ($+3.49\%$) & 0.2385 / 0.0928 & Screened $K + \Delta\beta_h$: $143.95$ \\
+Live 5D Pure-4D ($> \kappa_c^W$) & 0.20 & 50.30 & 0.7642 & 39.16 & \textbf{135.55} ($-1.09\%$) & 0.2321 / 0.1179 & Extrapolated past $\kappa_c^W = 1/7$ \\
+Live 5D Full-St.\ ($> \kappa_c^W$) & 0.20 & 54.61 & 0.7862 & 43.58 & \textbf{147.13} ($+7.36\%$) & 0.2436 / 0.0786 & \textbf{8.45\%} spread (\textbf{11.8\%} 2-ch / \textbf{14.0\%} all) \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+\parbox{\textwidth}{\scriptsize $^\dagger$The slight $\kappa_f = 0.12$ downward fluctuation ($49.01 \to 48.57$ and $53.51 \to 52.91$, despite tiny positive $\Delta\beta_v \approx 0.10$, $\Delta\beta_h \approx 0.006$) reflects finite-volume $L = 4$ 2-channel re-equilibration noise ($\sim 0.4$ units in $\alpha_{\mathrm{bare}}^{-1}$) before larger $\kappa_f \ge 0.16$ shifts lift the trajectory cleanly.}
+\end{table}
+
+Table~\ref{tab:rg_reconciliation} reconciles our gauge-coupling determinations transparently across both channel conventions and the hopping sweep (Fig.~\ref{fig:unquenched_twostage}, Panel~4). Dynamic vertical locking (\codeid{2ch\_Kh\_Kv} in \texttt{EXP-LP-075}) shifts the quenched $\kappa_f = 0$ baseline upward relative to \codeid{1ch\_horiz} (\texttt{EXP-LP-073B}) by $+4.10$ units for Pure-4D ($127.99 \to 132.09$) and $+2.42$ units for Full-Staple ($141.75 \to 144.17$). Across all alignment and hopping conventions, CODATA $137.036$ is bracketed between Pure-4D and Full-Staple with large convention spreads: $10.0\%$ (1-channel, $\kappa_f = 0$), $8.82\%$ (2-channel, $\kappa_f = 0$), $8.49\%$ (strictly perturbative $\kappa_f = 0.12 \le \kappa_c^W$), and $8.45\%$ (extrapolated $\kappa_f = 0.20 > \kappa_c^W$). The 2-channel sweep across $\kappa_f \in [0.12, 0.20]$ spans $11.8\%$ ($130.92\text{--}147.13$), widening to $14.0\%$ ($127.99\text{--}147.13$) when the 1-channel baseline is included (and further if supercritical $\kappa_f = 0.24$, $151.04$, is included). We therefore classify the 5D gauge-coupling match as \textbf{Inside systematics} (conditional on Route~A and Witness-B; Remark~\ref{rem:scale_assignment}), not a precision determination of $\alpha_{\mathrm{EM}}^{-1}(0)$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig83_two_stage_living_pq_seesaw_and_unquenched_5d_slab.png}
+  \caption{5D Clifford hopping traces, hopping-shifted living 5D MC, and the modular two-stage hierarchy (\texttt{EXP-LP-075}). \textbf{(1)}~Hopping anisotropy law $\Delta\beta_v / \Delta\beta_h = 32/(125\kappa_f^2)$ from $4 \times 4$ Dirac traces ($\Tr_{\mathrm{sq}} = -8$, $\Tr_{\mathrm{hex}} = -125/4$), with free 5D Wilson threshold $\kappa_c^W = 1/7$. \textbf{(2--3)}~Live 2-channel Mode~L2 $SU(5)$ $N_5 = 9$ phase map and cold/hot hysteresis across $(\xi_{\mathrm{geom}}, \kappa_f)$ ($L = 6$ vs.\ $L = 4$ check $|\Delta P_{4\mathrm{D}}| = 0.0025$; $SO(10)$ $N_5 = 7$ and $SO(11)$ $N_5 = 8$ remain collapsed through $\kappa_f = 0.24$). \textbf{(4)}~Live 5D ($\xi = 20$) 2-loop downward RG comparison vs.\ CODATA $137.036$ across $\kappa_f \in [0, 0.24]$. \textbf{(5)}~Post-inflationary $N_{\mathrm{DW}} = 1$ QCD axion relic density comparing literal $N_5^{\mathrm{self}} = 6$ ($7.29 \times 10^{11}\,\mathrm{GeV}$, overproducing) against $M_{\mathrm{PQ}}/(2\pi)$ and $N_5^{\mathrm{self}} = 7$ ($3.75 \times 10^{10}\,\mathrm{GeV}$, $m_a = 152.2\,\mu\mathrm{eV}$). \textbf{(6)}~Stage-2 2-loop composite-Higgs running from $M_{\mathrm{PQ}}$ to $\Lambda_{\mathrm{IR}} = 13.39\,\mathrm{TeV}$.}
+  \label{fig:unquenched_twostage}
+\end{figure}
+
+\subsection{Modular Two-Stage Hierarchy Context}
+\label{subsec:two_stage}
+
+On a single warped $\mathrm{AdS}_5$ throat~\cite{RandallSundrum1999} spanning the full Planck-to-TeV hierarchy ($kL_5 = 32.66$), imposing the Super-Kamiokande proton-decay limit $\tau(p \to e^+\pi^0) > 2.4 \times 10^{34}\,\mathrm{yr}$~\cite{SuperK2020} without an extra baryon-number symmetry $U(1)_B$~\cite{Gopalakrishna2002WarpedProton,GoldbergerNomuraSmith2003,AgasheServant2004} forces the first-generation $\mathbf{10}_1$ bulk localization to $c_1 \ge 0.940$. Our constrained refit (\texttt{EXP-LP-075B}) shows that this drives dimensionless Yukawa couplings $277\text{--}361\times$ past the $4\pi$ perturbativity bound ($|c_{ij}|_{\max} = 3{,}483\text{--}4{,}534$, $\chi^2 > 9.0 \times 10^5$ when capped at $4\pi$), retiring the single full throat in the no-$U(1)_B$ ansatz.
+
+Instead, warped living relaxation motivates a \emph{modular two-stage hierarchy} (a separate configuration from the flat $N_5 = 9$ gauge slab; warped flavor self-termination has not yet been tested for $SO(10)$):
+\begin{itemize}
+  \item \textbf{Stage~1 (Living warped PQ/seesaw wall).} Starting from a 12-layer warped crystal with no hardcoded IR boundary, mean-field Mode~L2 \texttt{CliffordCLR} prunes the strongly coupled IR tail at $N_5^{\mathrm{self}} = 6$ ($kL_5 = 14.84$; Fig.~\ref{fig:living_slab_073}, Panel~D), yielding $M_{\mathrm{PQ}} = 7.292 \times 10^{11}\,\mathrm{GeV}$, which sits $3.24\times$ below the inflationary Gibbons--Hawking temperature $H_*/(2\pi) = 2.365 \times 10^{12}\,\mathrm{GeV}$ (post-inflationary $N_{\mathrm{DW}} = 1$ Peccei--Quinn breaking~\cite{PecceiQuinn1977}). A one-layer shift carries a $\times 19.5$ discrete systematic ($N_5^{\mathrm{self}} = 7 \Rightarrow 3.745 \times 10^{10}\,\mathrm{GeV}$).
+  \item \textbf{Stage~2 (Perturbative TeV composite confinement).} A confining hypercolor sector---such as $Sp(4)$ with 4 Weyl fundamentals ($\alpha_{\mathrm{UV}} = 0.0334$, preserving 1-loop $SU(5)$ unification via SM-neutral hypergluons and complete $SU(5)$-embedded hyperfermions) or $SU(4)/SU(3)_{\mathrm{TC}}$ ($\alpha_{\mathrm{UV}} \in [0.0287, 0.0626]$)~\cite{AgasheContinoPomarol2005,FrigerioSerraVaragnolo2011}---runs from $M_{\mathrm{PQ}}$ to $\Lambda_{\mathrm{IR}} = 13.39\,\mathrm{TeV}$ at 2-loop order (Fig.~\ref{fig:unquenched_twostage}, Panel~6).
+\end{itemize}
+An open tension persists in the post-inflationary axion relic abundance (Fig.~\ref{fig:unquenched_twostage}, Panel~5): Stage-2 TeV supercooling occurs at $T_c' \sim 0.4\text{--}1.0\,\mathrm{TeV} \gg T_{\mathrm{osc}} \sim 1\,\mathrm{GeV}$ and therefore does not dilute QCD axions. Setting $f_a = M_{\mathrm{PQ}} = 7.29 \times 10^{11}\,\mathrm{GeV}$ literally at $N_5^{\mathrm{self}} = 6$ overproduces dark matter by $10.5\text{--}105\times$, whereas $M_{\mathrm{PQ}}/(2\pi) = 1.16 \times 10^{11}\,\mathrm{GeV}$ ($m_a = 49.1\,\mu\mathrm{eV}$, $R_{\mathrm{top}} = 0.81$) or an unquenched-deepened $N_5^{\mathrm{self}} = 7$ wall ($3.75 \times 10^{10}\,\mathrm{GeV}$, $m_a = 152.2\,\mu\mathrm{eV}$) hits $\Omega_{\mathrm{DM}} h^2 = 0.120$ at $R_{\mathrm{top}} = 3.03$, inside the 2022--2025 post-inflationary string/domain-wall simulation window~\cite{Buschmann2022AMR,Saikawa2024Axion,Benabou2025AMR}. Reconciling $N_5^{\mathrm{self}} = 6$ with $7$ remains open.
+
+\paragraph{Formal and numerical provenance.}
+Mode~L1 vs.\ Mode~L2 overestimation and $A_4 \times N_5$ staple combinatorics are verified in Module~77 (31 theorems); $4\times 4$ Clifford traces, the universal 6-link loop law, and two-stage hierarchy bounds in Module~79 (\codeid{TwoStageLivingPQSeesawHierarchyAndUnquenched5DSlab.lean}, 15 theorems). Numerical datasets come from \codeid{exp\_lp073} (17/17 gates), \codeid{exp\_lp073b} (9/9), \codeid{exp\_lp075} (14/14), and \codeid{exp\_lp075b} (7/7 total gates; Part~1 covers proton decay).
+
+% ==============================================================================
+\section{Living Domain-Wall Localization and Zero-SUSY \texorpdfstring{$SU(5)\times S_4$}{SU(5) x S4} Modular Flavor}
+\label{sec:living_flavor}
+% ==============================================================================
+
+We now investigate how the living $SU(5)$ stiffness profile $K^*(s)$ interacts with 5D domain-wall fermion localization, zero-supersymmetry modular flavor symmetry, CP violation, and proton stability.
+
+\subsection{Pillar Result 2: Living Domain-Wall Localization Rescaling and Degeneracy Audit}
+\label{subsec:living_dwf}
+
+In a 5D $SU(5)$ Grand Unified Theory~\cite{GeorgiGlashow1974} embedded in the exterior grades of the Clifford spinor module ($\mathbf{10} \oplus \bar{\mathbf{5}} \oplus \mathbf{1}$), chiral 4D generations arise as zero modes of 5D Shamir domain-wall fermions~\cite{Kaplan1992,Shamir1993,GrossmanNeubert2000,GherghettaPomarol2000,HuberShafi2001}. To couple fermion localization to the living gauge-stiffness profile $K^*(s)$, we adopt the phenomenological inter-slice transfer ansatz implemented in \texttt{EXP-LP-074}, defining the geometric-mean link stiffness $\kappa_{\mathrm{link}}(s) \equiv \sqrt{K^*(s)\,K^*(s+1)} / K_{\mathrm{stat}}$ ($K_{\mathrm{stat}} = 2.929$) and the local exponential transfer factor
+\begin{equation}
+  \lambda_s(m) \;=\; \exp\!\left(-\frac{m\,\Delta_s}{\kappa_{\mathrm{link}}(s)}\right),
+  \qquad
+  \psi_L(s) \;\propto\; \prod_{j=0}^{s-1} \lambda_j(m),
+  \qquad
+  f_{\mathrm{IR}}(m) \;=\; \frac{|\psi_L(N_5 - 1)|}{\sqrt{\sum_{s=0}^{N_5 - 1} |\psi_L(s)|^2}},
+  \label{eq:living_dwf}
+\end{equation}
+with $\Delta_s = 1$ on flat slabs and $\Delta_s = k a_5$ on warped slabs. Whenever $K^*(s) < K_{\mathrm{stat}}$ (e.g., $K_{\mathrm{wall}} = 1.552$, $K_{\mathrm{bulk}} = 2.120$ in the map; $K_{\mathrm{wall}} = 1.426$, $K_{\mathrm{bulk}} = 1.992$ in live 5D MC), $\kappa_{\mathrm{link}}(s) < 1$ increases the effective decay exponent $m / \kappa_{\mathrm{link}}(s)$ on every step, steepening UV-localized ($m > 0$) wavefunctions while pinning IR-localized ($m < 0$) zero modes more tightly to the IR Higgs wall (Fig.~\ref{fig:dwf_holo_074}, Panel~C).
+
+Two mathematically equivalent expressions quantify this rescaling:
+\begin{itemize}
+  \item \textbf{Matched bulk-mass view (hierarchy amplification).} At fixed test bulk masses $(m_{\mathrm{UV}}, m_{\mathrm{IR}}) = (+0.75, -0.30)$ on flat $N_5 = 9$, Eq.~\eqref{eq:living_dwf} yields a static frozen Yukawa hierarchy $(f_{\mathrm{IR}}^{\mathrm{ir}}/f_{\mathrm{IR}}^{\mathrm{uv}})^2 = 9.495 \times 10^4$, which rises on the living Mode~L2 slab to $2.100 \times 10^7$ (\textbf{$221\times$}, 4D+wall map) and $9.229 \times 10^7$ (\textbf{$972\times$}, live 5D MC). On warped $N_5^{\mathrm{self}} = 6$ at $(+0.25, -0.15)$, living IR softening ($K_{\mathrm{IR}} = 1.006$) raises the ratio from $1.281 \times 10^3$ (static warped) to $2.728 \times 10^5$ (\textbf{$213\times$}).
+  \item \textbf{Matched physical-Yukawa view (bulk-mass span contraction).} Reproducing the physical 2-loop $M_{\mathrm{GUT}}$ quark and lepton hierarchies ($M_{\mathrm{GUT}} = 4.18 \times 10^{17}\,\mathrm{GeV}$, Fig.~\ref{fig:dwf_holo_074}, Panel~D)~\cite{MachacekVaughn1983,MachacekVaughn1984,MachacekVaughn1985} requires a three-generation $\mathbf{10}_a$ bulk-mass span $\Delta m_{10} = m_1 - m_3 = \mathbf{1.050}$ on the static frozen $N_5 = 9$ slab, contracting by \textbf{$31\text{--}36\%$} on the living slab to $\mathbf{0.729}$ (map; $0.731$ in \texttt{NH-1a}) and $\mathbf{0.672}$ (live 5D MC), and to $0.306$ on warped $N_5^{\mathrm{self}} = 6$.
+\end{itemize}
+
+\noindent\textit{Degeneracy and scope disclosure.} Two critical limitations must be stated plainly. First, because the mean inverse link stiffness on the $N_5 = 9$ living map is $\langle \kappa_{\mathrm{link}}^{-1}\rangle = 1.445$ ($1.050 / 1.445 = 0.727 \approx 0.729$), roughly $75\%$ of the localization sharpening comes from \emph{uniform bulk softening} ($K_{\mathrm{bulk}} = 2.120$ vs.\ $2.929$) rather than boundary-wall softening alone. Second, because the bulk masses $m_a$ are free continuous fit parameters, multiplying all localization exponents by $\langle \kappa_{\mathrm{link}}^{-1}\rangle$ is \emph{reparametrization-degenerate} with rescaling the bulk masses on a frozen slab: a frozen $N_5 = 9$ slab with $1.44\text{--}1.56\times$ steeper bulk masses reproduces the same 19-observable fit, and the specific factor $221\times$ depends on the chosen test masses $(+0.75, -0.30)$. Moreover, dividing the domain-wall mass by $\kappa_{\mathrm{link}}(s)$ in Eq.~\eqref{eq:living_dwf} is a phenomenological ansatz rather than a first-principles derivation from a coupled lattice fermion action. Genuine dynamical distinguishability between living and frozen profiles requires fixing bulk masses discretely (e.g., rational quantization) or probing higher KK profiles sensitive to the wall-to-bulk shape ratio $K_{\mathrm{wall}}/K_{\mathrm{bulk}}$.
+
+In the $SU(5)$ Yukawa sector itself, minimal $5_H$-only couplings enforce $Y_d = Y_e^T$ at $M_{\mathrm{GUT}}$ and are excluded at $\chi^2 > 3.4 \times 10^5$ (double ratio $(m_d/m_e)/(m_s/m_\mu) = 10.59 \neq 1$), confirming that the Georgi--Jarlskog $45_H$ operator~\cite{GeorgiJarlskog1979} plus a Cabibbo-scale $1\text{--}2$ down-sector mixing angle $\theta_{12}^{\mathrm{GJ}} \approx -0.23\text{ to }-0.26$ is required once symmetric $Y_u = Y_u^T$ is imposed (setting $\theta_{12}^{\mathrm{GJ}} = 0$ fails at $\chi^2 = 320.0$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig82_living_su5_yukawa_modular_tau_and_proton_decay.png}
+  \caption{Living 5D $SU(5)$ domain-wall localization and holomorphic baseline (\texttt{EXP-LP-074}). \textbf{(A--B)}~Zero-SUGRA holomorphic potential $V_{\mathrm{eff}}(\tau)$ driving 100/100 Poincar\'e flows to $\pm\tau_* = \pm 0.2004 + 1.3780\,i$, with a CP-breaking coupling-ratio band $\Delta R/R = 0.370\%$ at $y_* = 1.378$. \textbf{(C)}~Living Mode~L2 $N_5 = 9$ Shamir DWF profiles (solid) vs.\ static frozen $N_5 = 9$ (dashed): $221\times$ (map) / $972\times$ (5D MC) hierarchy rescaling at fixed $m$, equivalently contracting bulk-mass span by $31\text{--}36\%$. \textbf{(D)}~2-loop Yukawa running to $M_{\mathrm{GUT}} = 4.18 \times 10^{17}\,\mathrm{GeV}$. \textbf{(E)}~Flavor-compression comparison; bar heights show the historical nominal counts ($17+13=30$, $16+13=29$), reconciled against full union EFT totals ($37\text{--}44$, spanning \texttt{C2} through \texttt{NH-2}) in Table~\ref{tab:param_accounting}. \textbf{(F)}~Proton lifetime $\tau(p \to e^+\pi^0)$ vs.\ $c_1$; note that the full RS1 curve ($kL_5 = 32.66$) is retired without $U(1)_B$ (Section~\ref{subsec:two_stage}) and the archival Panel~F inset note on naive runaway LISA SNR ($2.69 \times 10^6$) was likewise retired in~\cite{Sharpe2026Archive}.}
+  \label{fig:dwf_holo_074}
+\end{figure}
+
+\subsection{Zero-Supersymmetry Non-Holomorphic Polyharmonic \texorpdfstring{Maa\ss{}}{Maass} Modular Forms}
+\label{subsec:maass_forms}
+
+Conventional holomorphic modular flavor models~\cite{Feruglio2017,PenedoPetcov2019,Novichkov2019S4,NovichkovPenedoPetcovTitov2019gCP,DingKing2024Review} use holomorphic forms of positive even weight $k \ge 2$, implicitly invoking $\mathcal{N} = 1$ supersymmetry to forbid non-holomorphic couplings. Stabilizing $\tau$ dynamically at $\mathrm{Im}\,\tau_* = 1.378$ via a holomorphic potential~\cite{CveticFontIbanezLustQuevedo1991,KobayashiOtsuka2020,NovichkovPenedoPetcov2022,LeedomRighiWestphal2023,KnappPerez2023} also suffers from severe $q$-suppression ($|q| = e^{-2\pi y_*} = 1.74 \times 10^{-4}$), compressing the interior CP-breaking coupling-ratio band to $\Delta R/R = 0.370\%$ (Fig.~\ref{fig:dwf_holo_074}, Panels~A--B).
+
+To eliminate supersymmetry, we adopt Qu and Ding's non-holomorphic polyharmonic Maa\ss{} modular forms~\cite{BruinierFunke2004,QuDing2024NonHolo,DingLuPetcovQu2025} at level $N = 4$ ($\Gamma_4 \simeq S_4$). Even-weight ($k \le 0$) polyharmonic Maa\ss{} multiplets $Y_{\mathbf{r}}^{(k)}(\tau)$ are annihilated by the weight-$k$ hyperbolic Laplacian in the Bruinier--Funke convention:
+\begin{equation}
+  \Delta_k Y_{\mathbf{r}}^{(k)}(\tau) \;=\; 0,
+  \qquad
+  \Delta_k \;\equiv\; -y^2\!\left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2}\right) + i k y\!\left(\frac{\partial}{\partial x} + i\frac{\partial}{\partial y}\right),
+  \qquad \tau = x + i y,
+  \label{eq:maass_laplacian}
+\end{equation}
+whose vertical zero-mode equation $(-y^2 \partial_y^2 - k y \partial_y) f(y) = 0$ yields the constant $1$ and the strictly non-holomorphic zero mode $y^{1-k}$ ($\bar{\partial}(y^{1-k}) \neq 0$ for all $k \le 0$). Because level-4 ($\Gamma_4$) forms expand in $q^{1/4} = e^{i\pi\tau/2}$, their non-zero Fourier-Whittaker modes decay as incomplete-Gamma polynomial tails $P_{|k|}(\pi n y)\,e^{-\pi n y}$ ($n \ge 1$, matching Fig.~\ref{fig:maass_076}, Panel~A), whereas $SL(2,\mathbb{Z})$-invariant level-1 combinations expand in $q = e^{2\pi i\tau}$ ($e^{-2\pi n y}$). Under $\gamma \in SL(2,\mathbb{Z})$, the physical norm $(2\,\mathrm{Im}\,\tau)^k \|Y_{\mathbf{r}}^{(k)}(\tau)\|^2$ is strictly invariant (verified across 50 random moduli to $\le 1.8 \times 10^{-15}$ for $S, T$ and $\le 1.7 \times 10^{-15}$ for $\mathrm{CP}: \tau \mapsto -\bar{\tau}$). Two structural caveats apply: (i) by Bruinier--Funke duality~\cite{BruinierFunke2004}, the level-4 harmonic space at $k \le 0$ has dimension $6$ spanning $\mathbf{1} \oplus \mathbf{2} \oplus \mathbf{3}'$, so $\mathbf{1}'$ and $\mathbf{3}$ appear only as real-analytic tensor products; and (ii) without SUSY, our effective Yukawa Lagrangian uses a lowest-product operator truncation rather than an all-orders EFT basis.
+
+For dynamical modulus stabilization, pure weight-$0$ invariants fail globally: under $V_{\mathrm{NH}}^{(0)}(\tau) = \ln(\mathrm{Im}\,\tau|\eta(\tau)|^4) + \lambda_{3'}\|Y_{\mathbf{3}'}^{(0)}\|^2 + \lambda_2\|Y_{\mathbf{2}}^{(0)}\|^2$, 100/100 Poincar\'e-metric gradient flows terminate on CP-conserving boundaries ($|\tau| = 1$ or $\mathrm{Re}\,\tau = \pm 1/2$). Moving to the phenomenological weight-$(-2)$ living potential
+\begin{equation}
+  V_{\mathrm{NH}}^{(-2)}(\tau)
+  \;=\; \ln\!\bigl(\mathrm{Im}\,\tau\,|\eta(\tau)|^4\bigr)
+  \;+\; \lambda_{3'}\,(2\,\mathrm{Im}\,\tau)^{-2}\bigl\|Y_{\mathbf{3}'}^{(-2)}(\tau)\bigr\|^2
+  \;+\; \lambda_2\,(2\,\mathrm{Im}\,\tau)^{-2}\bigl\|Y_{\mathbf{2}}^{(-2)}(\tau)\bigr\|^2
+  \label{eq:V_nh_m2}
+\end{equation}
+replaces pure exponential decay with polynomial Whittaker tails $P_2(\pi y)e^{-\pi y}/y^3$. Choosing $(\lambda_{3'}, \lambda_2) = (0.08966, 0.06697)$ ($R = \lambda_{3'}/\lambda_2 = 1.339$, a one-to-one reparametrization of $\tau_{\mathrm{NH1a}}$), 100/100 Poincar\'e flows ($53$ left, $47$ right, max residual $8.7 \times 10^{-6}$) converge to the degenerate global CP-breaking minima $\pm\tau_{\mathrm{NH1a}} = \pm 0.12453 + 1.09559\,i$ (Fig.~\ref{fig:maass_076}, Panel~B).
+
+At the matched modulus $\mathrm{Im}\,\tau = 1.378$ of the holomorphic baseline, $V_{\mathrm{NH}}^{(-2)}$ widens the interior CP-breaking coupling-ratio band by a factor of \textbf{$3.09\times$} ($1.143\%$ vs.\ $0.370\%$; Fig.~\ref{fig:maass_076}, Panel~C), expanding to \textbf{$11.38\%$} ($30.72\text{--}30.76\times$ raw widening) at the lower physical vacuum $\mathrm{Im}\,\tau = 1.096$. Two caveats remain open: the potential barrier against the $\mathrm{Re}\,\tau = 0$ CP-conserving axis is shallow ($\Delta V_{\mathrm{bdry}} = 5.68 \times 10^{-8}$), leaving radiative stability against non-SUSY loop corrections unproven; and degenerate $\pm\tau_{\mathrm{NH1a}}$ vacua require cosmological domain-wall safety (such as modulus relaxation prior to the end of inflation or a tiny explicit bias lifting the degeneracy).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig84_nonholomorphic_maass_zero_susy_living_su5_flavor.png}
+  \caption{Zero-SUSY non-holomorphic polyharmonic Maa\ss{} modular flavor on the living 5D $SU(5) \times S_4$ slab (\texttt{EXP-LP-076}, Module~80). \textbf{(A)}~Non-holomorphic zero modes $y^{1-k}$ versus level-4 Whittaker tails $P_2(\pi y)e^{-\pi y}/y^3$ and level-1 $q$-harmonics ($S, T, \mathrm{CP}$ errors $\le 1.8 \times 10^{-15}$). \textbf{(B)}~Zero-SUSY $V_{\mathrm{NH}}^{(-2)}(\tau)$: 100/100 Poincar\'e flows converge to $\pm\tau_{\mathrm{NH1a}} = \pm 0.1245 + 1.0956\,i$ ($\Delta V_{\mathrm{bdry}} = 5.68 \times 10^{-8}$). \textbf{(C)}~Interior CP-breaking coupling-ratio band $\Delta R/R$ vs.\ $\mathrm{Im}\,\tau$: $3.09\times$ wider at matched $y = 1.378$ and $11.38\%$ ($30.76\times$ raw, rounded ``31x'' in panel) at $\tau_{\mathrm{NH1a}}$ vs.\ $0.370\%$ holomorphic. \textbf{(D)}~2-loop low-scale pulls across all 19 observables for \texttt{NH-1a} ($17$p, $\chi^2 = 1.97$) and \texttt{NH-1b} ($18$p, $\chi^2 = 0.22$). \textbf{(E)}~Warped $N_5^{\mathrm{self}} = 6$ proton lifetime and NDA $4\pi$ perturbativity ceiling: \texttt{NH-2} reaches $2.85 \times 10^{36}\,\mathrm{yr}$ vs.\ holomorphic \texttt{C1+}$y_{5,1}$ at $1.07 \times 10^{35}\,\mathrm{yr}$. \textbf{(F)}~Comparison against 2025--2026 non-SUSY modular $SU(5)$ GUTs and 2-flavor leptogenesis inset ($\Delta_{\mathrm{dil}} = 2.754$).}
+  \label{fig:maass_076}
+\end{figure}
+
+\subsection{19-Observable Fit, Neutrino Predictions, and Proton-Decay Reach}
+\label{subsec:flavor_fit}
+
+We run the living 5D $SU(5) \times S_4$ Yukawa matrices from $M_{\mathrm{GUT}} = 4.18 \times 10^{17}\,\mathrm{GeV}$ to the electroweak and hadronic scales using numerical 2-loop RGEs~\cite{MachacekVaughn1983,MachacekVaughn1984,MachacekVaughn1985} and fit 19 observables (6 quark masses, 3 charged-lepton masses, 4 CKM observables including $J_{\mathrm{CKM}}$, and 6 NuFIT~6.0 normal-ordering neutrino oscillation observables~\cite{PDG2024,NuFIT6_2024}) with \emph{zero explicit CP phases}:
+\begin{itemize}
+  \item \textbf{Flat-slab flagship \texttt{NH-1a} (17 flavor inputs, $\mathrm{dof} = 2$).} On the living Mode~L2 $N_5 = 9$ profile ($m_{10} = [0.602, 0.382, -0.129]$, $m_{\bar{5}} = 0.366$, span $0.731$ vs.\ $1.050$ frozen) with strictly symmetric $Y_u = Y_u^T$ (exact to machine precision) and $|c_{ij}|_{\max} = 2.22$, \texttt{NH-1a} achieves $\chi^2 = \mathbf{1.973}$ ($\chi^2/\mathrm{dof} = 0.986$, $p = 0.37$, $\mathrm{AIC} = 35.97$, $\mathrm{BIC} = 52.03$; Fig.~\ref{fig:maass_076}, Panel~D). Its largest pull is $\delta_{\mathrm{CP}}^\ell = 254.1^\circ$ ($+1.24\sigma$ under the NuFIT~6.0 symmetrized $\pm 34^\circ$ uncertainty used in the fit, or $+1.62\sigma$ against the asymmetric upper error $+26^\circ$ on $212^\circ{}^{+26^\circ}_{-41^\circ}$). Its fitted solar angle $\sin^2\theta_{12} = 0.3086$ agrees with JUNO's inaugural measurement~\cite{JUNO2025First,PetcovTitov2026JUNO} at $-0.07\sigma$. Its out-of-sample neutrino mass observables are
+  \begin{equation}
+    \sum m_\nu \;=\; \mathbf{59.65\,\mathrm{meV}} \;<\; 64.2\,\mathrm{meV}\text{ (DESI DR2 flat }\Lambda\mathrm{CDM~\cite{DESIDR2_2025})},
+    \qquad
+    m_{\beta\beta} \;=\; \mathbf{3.07\,\mathrm{meV}}.
+  \end{equation}
+  Two physical qualifications are essential: (i) $\sum m_\nu = 59.65\,\mathrm{meV}$ sits just $0.9\,\mathrm{meV}$ above the $\sim 58.8\,\mathrm{meV}$ normal-ordering oscillation floor (a value generic to hierarchical normal-ordering models, and DESI's $64.2\,\mathrm{meV}$ limit assumes flat $\Lambda\mathrm{CDM}$ rather than dynamical dark energy); and (ii) $m_{\beta\beta} = 3.07\,\mathrm{meV}$ lies well below both KamLAND-Zen~\cite{KamLANDZen2024} and LEGEND-1000's projected $9\text{--}21\,\mathrm{meV}$ sensitivity range~\cite{LEGEND1000}, meaning that a positive $0\nu\beta\beta$ detection at LEGEND-1000 would \emph{falsify} \texttt{NH-1a} rather than confirm it.
+  \item \textbf{Extended flat branch \texttt{NH-1b} (18 inputs) and reduced control \texttt{NH-0} (16 inputs).} Freeing $\theta_{23}^{\mathrm{GJ}} = -0.031$ lowers $\chi^2$ to $0.223$ ($\mathrm{dof} = 1$, $\sum m_\nu = 59.72\,\mathrm{meV}$, $m_{\beta\beta} = 2.40\,\mathrm{meV}$). Conversely, removing the third antisymmetric $S_4$ Dirac coupling $g_D^a$ in the 16-parameter control \texttt{NH-0} fails at $\chi^2 = \mathbf{239.29}$, setting $17$ real inputs as the minimum parameter count within our tested lowest-product ansatz.
+  \item \textbf{Warped proton-decay branch \texttt{NH-2} (18 inputs, $\mathrm{dof} = 1$) vs.\ flat 5D KK sum.} On warped $N_5^{\mathrm{self}} = 6$ ($kL_5 = 14.84$), unconstrained \texttt{NH-1a} ($c_1 = 0.777$) yields $\tau(p \to e^+\pi^0) = 3.51 \times 10^{32}\,\mathrm{yr}$, excluded by Super-Kamiokande ($2.4 \times 10^{34}\,\mathrm{yr}$~\cite{SuperK2020}, using lattice matrix elements $W_0 = -0.131\,\mathrm{GeV}^2$~\cite{Aoki2017ProtonDecay,Yoo2022ProtonDecay}). Freeing $y_{5,1}$ (\texttt{NH-2}) creates an exact flat direction ($\Delta\chi^2 = 5.5 \times 10^{-13}$) along which $c_1$ can be dialed toward the UV brane: $|c_{ij}|_{\max} = 3.40$ at Super-K and $5.00$ at Hyper-Kamiokande ($1.0 \times 10^{35}\,\mathrm{yr}$~\cite{HyperK2018}), reaching a prior-dependent NDA $4\pi$ perturbativity ceiling of $\tau_p^{\max} = \mathbf{2.85 \times 10^{36}\,\mathrm{yr}}$ ($c_1 = 0.876$; Fig.~\ref{fig:maass_076}, Panel~E). Because of this flat direction, \texttt{NH-2} permits any $\tau_p$ across $[2.4 \times 10^{34}, 2.85 \times 10^{36}]\,\mathrm{yr}$ rather than predicting a single lifetime. On the flat living $N_5 = 9$ slab, summing the discrete 5D KK gauge-boson propagator gives $\tau(p \to e^+\pi^0) = 9.82 \times 10^{40}\text{--}1.87 \times 10^{41}\,\mathrm{yr}$ (\texttt{EXP-LP-075B}, using $K^*(s)/K_{\mathrm{stat}}$ vs.\ $K^*(s)/K_{\mathrm{bulk}}$; or $7.32 \times 10^{42}\,\mathrm{yr}$ under the UV-pinned \texttt{074} normalization in \texttt{EXP-LP-076}), far beyond experimental reach.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Head-to-head flavor and proton-decay comparison of zero-SUSY living 5D Maa\ss{} branches (\texttt{EXP-LP-076}), holomorphic living controls (\texttt{EXP-LP-074}/\texttt{075B}), and published 2025--2026 non-SUSY modular $SU(5)$ GUTs. Note that BIC at $n = 19, k = 16\text{--}18$ is outside its asymptotic regime and $\Delta\chi^2 \approx 1.1$ at $2\text{ dof}$ is statistically insignificant.}
+\label{tab:flavor_scorecard}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X c c c c c c c >{\raggedright\arraybackslash}p{2.9cm} @{}}
+\toprule
+\textbf{Model / Benchmark} & \textbf{SUSY?} & $N_{\mathrm{flav}}$ & \textbf{CP} & $\mathrm{dof}$ & $\chi^2_{19}$ & $\mathrm{BIC}$ & $\sum m_\nu$ & $\tau_p$ ($4\pi$ ceil.\ / KK, yr) \\
+\midrule
+\textbf{\texttt{NH-1a} (flat $N_5=9$, zero-SUSY)} & \textbf{No} & \textbf{17} & \textbf{0} & 2 & 1.97 & 52.03 & 59.65 & $9.8\text{--}18.7\times 10^{40}$ (KK) \\
+\textbf{\texttt{NH-2} (warped $N_5^{\mathrm{self}}=6$, zero-SUSY)} & \textbf{No} & \textbf{18} & \textbf{0} & 1 & 1.97 & 54.97 & 59.65 & $\le \mathbf{2.85 \times 10^{36}}$ ($4\pi$) \\
+\texttt{NH-1b} (flat $N_5=9$, $+\theta_{23}^{\mathrm{GJ}}$) & No & 18 & 0 & 1 & 0.22 & 53.22 & 59.72 & $9.8\text{--}18.7\times 10^{40}$ (KK) \\
+\texttt{NH-0} (16p zero-SUSY control) & No & 16 & 0 & 3 & 239.3 & 286.4 & --- & Excluded \\
+\midrule
+\texttt{C1} (holo living 5D, flat / warped+$y_{5,1}$) & Yes$^\dagger$ & 17 / 18 & 0 & 2 / 1 & 0.84 & 50.89 & 59.52 & $\le 1.07 \times 10^{35}$ ($4\pi$) \\
+\texttt{C2} (holo K\"ahler living 5D, flat / warped) & Yes$^\dagger$ & 16 / 17 & 0 & 3 / 2 & 0.86 & 47.97 & 59.52 & $\le 4.44 \times 10^{35}$ ($4\pi$) \\
+\midrule
+Zhang \& Reyimuaji (2026)~\cite{ZhangReyimuaji2026} & No & 20 & 6 & $-1$ & --- & --- & --- & 4D non-SUSY $S_4'\times SU(5)$ \\
+Loualidi et al.\ (2025)~\cite{LoualidiMiskaouiNasri2025} & No & 21 & $\ge 6$ & $-2$ & --- & --- & --- & 4D non-SUSY $A_4\times SU(5)$ \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+\parbox{\textwidth}{\scriptsize $^\dagger$Holomorphic superpotential assumption ($0.370\%$ CP-breaking band vs.\ $11.38\%$ in \texttt{NH-1a}). Units: $\sum m_\nu$ in $\mathrm{meV}$. Published 4D parameter counts reflect the real flavor inputs and explicit phases tabulated in~\cite{LoualidiMiskaouiNasri2025,ZhangReyimuaji2026}.}
+\end{table}
+
+Table~\ref{tab:flavor_scorecard} summarizes the comparison (Fig.~\ref{fig:maass_076}, Panel~F). Both holomorphic controls (\texttt{C1}, \texttt{C2}) yield slightly smaller $\chi^2$ ($0.84, 0.86$, $p = 0.66$) than \texttt{NH-1a} ($\chi^2 = 1.97$, $p = 0.37$), though $\Delta\chi^2 \approx 1.1$ at $2\text{ dof}$ is statistically insignificant and BIC at $n = 19, k = 16\text{--}18$ is only a heuristic indicator. Zero-SUSY \texttt{NH-1a}/\texttt{NH-2} is therefore selected on structural rather than statistical grounds: it removes supersymmetry, widens the CP-breaking window $3.09\times$ at matched modulus ($30.76\times$ raw), and lifts the warped $4\pi$ proton-decay ceiling by $27\times$ over \texttt{C1}+$y_{5,1}$. Relative to published 4D non-SUSY Maa\ss{} $SU(5)$ benchmarks~\cite{LoualidiMiskaouiNasri2025,ZhangReyimuaji2026} (20--21 flavor parameters and $\ge 6$ explicit CP phases), our living 5D constructions achieve over-constrained fits ($\mathrm{dof} = 2$ or $1$) in 17 flat or 18 warped inputs with zero explicit CP phases.
+
+\paragraph{Formal and numerical provenance.}
+Clifford exterior-grade $SU(5)$ counting, Georgi--Jarlskog bounds, and Shamir DWF localization identities are proved in Module~78 (\codeid{CliffordSU5LivingSlabYukawaAndModularCrystalGeometry.lean}, 30 theorems); hyperbolic Laplacian covariance, $SL(2,\mathbb{Z})$ physical norm invariance, and Whittaker tail suppression in Module~80 (\codeid{NonHolomorphicMaassModularFormsAndZeroSUSYLivingFlavor.lean}, 16 theorems). Numerical fits and proton-decay scans come from \codeid{exp\_lp074} (10/10 gates), \codeid{exp\_lp075b} (7/7), and \codeid{exp\_lp076} (5/5).
+
+% ==============================================================================
+\section{Parameter Accounting, Open Problems, and Reproducibility}
+\label{sec:open_repro}
+% ==============================================================================
+
+\subsection{Reconciled Continuous Parameter Accounting}
+\label{subsec:param_accounting}
+
+To avoid conflating flavor-sector compression with full-theory parsimony, Table~\ref{tab:param_accounting} reconciles the nominal core count ($30 = 17\text{ flavor} + 13\text{ SM/cosmo core}$ plotted in Fig.~\ref{fig:dwf_holo_074}, Panel~E) against the standalone active EFT ($36\text{--}39$ for \texttt{NH-1a}; $37\text{--}40$ for \texttt{NH-2}) and the full union EFT envelope across all benchmarks in~\cite{Sharpe2026Archive} (\textbf{$38\text{--}43$} for \texttt{NH-1a}; \textbf{$39\text{--}44$} for \texttt{NH-2}, or $37\text{--}42$ for holomorphic \texttt{C2} as noted in Fig.~\ref{fig:dwf_holo_074}, Panel~E), compared against Majorana $\mathrm{SM} + 3\nu + \Lambda\mathrm{CDM}$ ($34$ continuous inputs; Dirac $32$).
+
+\begin{table}[htbp]
+\centering
+\caption{Reconciled continuous EFT parameter accounting across our living 5D $SU(5)$ branches versus Majorana $\mathrm{SM} + 3\nu + \Lambda\mathrm{CDM}$ ($34$). Discrete choices ($N, N_5, N_g$), bare lattice controls ($\kappa_f, \xi_{\mathrm{UV}}$), and uncounted heavy UV quartics/portals are explicitly excluded from the continuous EFT count~\cite{Sharpe2026Archive}.}
+\label{tab:param_accounting}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{5.5cm} c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Sector} & \textbf{Continuous EFT Inputs} & \textbf{Standalone} & \textbf{Union$^\dagger$} & \textbf{Physical Payoff / Baseline Comparison} \\
+\midrule
+Flavor ($SU(5)\times S_4$) & \texttt{NH-1a} flat ($17$), \texttt{NH-2}/\texttt{NH-1b} ($18$); holo \texttt{C2}/\texttt{C1} ($16/17$) & 16 / 17 / 18 & 16 / 17 / 18 & \textbf{Flavor compression} ($16\text{--}18 < 22$ Maj., 0 CP phases) \\
+Modulus ($\tau_*$) & $V_{\mathrm{NH}}^{(-2)}$ couplings $(\lambda_{3'}, \lambda_2)$ & 0 & 0 & $1\colon 1$ relabeling of $(\mathrm{Re}\,\tau_*, \mathrm{Im}\,\tau_*)$ in Flavor \\
+Gauge / Unif. & $(M_{\mathrm{thr}}, M_U, \alpha_U)$ [$+$ BLKT for $0.007\%$] & 3--4 & 3--4 & Trades $1\colon 1$ for $(g_1, g_2, g_3)(M_Z)$ \\
+Stage-2 / EW & $v_{\mathrm{EW}}, m_h$, $\alpha_{\mathrm{UV}}$ (or $\kappa_{\mathrm{IR}}$), $f_H$ & 4 & 4 ($2^\dagger$) & Dynamical TeV composite scale $\Lambda_{\mathrm{IR}} = 13.39\,\mathrm{TeV}$ \\
+Boundary / BC & Flat-orbifold UV dial $\varepsilon_{\mathrm{BC}}$ (warped $c_1, y_{5,1}$ in Flavor) & 1 & 1 & Proton-decay reach ($2.85\times 10^{36}$ to $10^{41}\,\mathrm{yr}$) \\
+Strong CP (PQ) & Post-inflationary $N_{\mathrm{DW}}=1$ axion scale $f_a$ & 1 & 1 & Relaxes $\bar{\theta} \to 0$ ($N_5^{\mathrm{self}}=6$ vs.\ $7$ tension open) \\
+Percolation & Stage-2 trigger $c_{\mathrm{cond}}$ (Branch~B coexistence) & 1 & 1 & Exact $\Delta_{\mathrm{dil}} = 2.754$ dilution; optional LISA signal \\
+Inflation & $\lambda_P, \xi_K^{\mathrm{UV}}, \mu_0$ [$+y_N$ in non-thermal JP-A] & 3--4 & 3--4 & Starobinsky-like $r \approx 0.0038$; ACT $n_s$ tension \\
+Dark Matter & Auxiliary singlet $(m_S, \lambda_{HS})$ (Opt.~A: $0$; FIMP: $+2$) & 0 ($+2$) & 2 & Axion Opt.~A adds $0$; LZ~2024 excludes WIMP singlets~\cite{LZ2024} \\
+Leptogenesis & Right-handed scale $M_1$ (Bench.~I union: $+2$) & 1 & 3 & Spontaneous $\mathrm{sgn}(\eta_B)\,\mathrm{sgn}(\sin\delta_{\mathrm{CP}}^\ell) < 0$ \\
+Dark Energy & $V_0, \alpha_F, c_V, K_{\mathrm{DE},i}$ [$+g_{\phi\gamma}$] & 4--5 & 4--5 & Matches $w_0 w_a\mathrm{CDM}$ flexibility ($K_{\mathrm{DE}} \neq K$) \\
+Reionization & Optical depth $\tau_{\mathrm{reio}}$ & 1 & 1 & Standard astrophysical input \\
+\midrule
+\textbf{Exact Totals} & \textbf{Nominal core: $30$ (\texttt{NH-1a}) / $31$ (\texttt{NH-2})} & \textbf{36--39 / 37--40} & \textbf{40--43 / 41--44} & \textbf{Exceeds $34$ Maj.\ SM+$\Lambda\mathrm{CDM}$ ($38\text{--}44^\dagger$ incl.\ Bench.~I)} \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+\parbox{\textwidth}{\scriptsize $^\dagger$Fixing the active Stage-2 EW sector at $4$ inputs gives a strictly monotone union of $40\text{--}43$ (\texttt{NH-1a}) / $41\text{--}44$ (\texttt{NH-2}); the lower envelope $38\text{--}43$ / $39\text{--}44$ ($37\text{--}42$ for \texttt{C2}) reported in~\cite{Sharpe2026Archive} includes Benchmark~I's 2-input EW sector alongside the union DM/leptogenesis sectors.}
+\end{table}
+
+Table~\ref{tab:param_accounting} shows that while our living 5D $SU(5) \times S_4$ sector compresses flavor by $4\text{--}5$ continuous inputs ($17\text{--}18 < 22$ Majorana, zero explicit CP phases), incorporating dynamical inflation, reheating, strong-CP PQ relaxation, baryogenesis, composite TeV confinement, and dynamical dark energy brings the full union EFT to $38\text{--}44$ continuous parameters ($40\text{--}44$ at fixed 4-input Stage-2). Lowering the full combined count below $34$ remains open.
+
+\subsection{Open Problems and the 35-Item Falsification Ledger}
+\label{subsec:open_problems}
+
+Seven major frontiers remain open and provide concrete falsification targets:
+\begin{enumerate}
+  \item \textbf{4D simplicial gravity continuum limit and spin-2 tail.} In our companion 4D CDT simulations~\cite{Sharpe2026Archive,AmbjornJurkiewiczLoll2004,Loll2020Review}, triangulations remain quenched with respect to dynamical stiffness feedback; establishing an unquenched continuum limit and extracting the $1/r^2$ spin-2 graviton correlator tail remain open.
+  \item \textbf{UV dynamical origin of 5D slab anisotropy and scale reconciliation.} Living 2-channel Mode~L2 relaxation requires bare coupling anisotropy $\xi_{\mathrm{lat}} \ge 6.5\text{--}7.5$ (with hopping shifts) to avoid bulk confinement, exceeding the Voronoi ratio $5.80$ and pointing in the opposite direction from the coarse spacing ratio $a_{\mathrm{CDT}}/a_5 < 1$ (Remark~\ref{rem:scale_assignment}). Deriving $\xi_{\mathrm{lat}} \ge 7.5$ microscopically---and uniting gauge, flavor, and proton decay on a single consistent 5D geometry---remains open.
+  \item \textbf{Full unquenched pseudofermion determinants and self-consistent RG.} Replacing the fundamental-proxy hopping expansion (Eq.~\eqref{eq:hopping_shifts}) with dynamical 5D overlap/domain-wall pseudofermion determinants (including $\mathbf{10}$-representation plaquettes) and replacing the archived Witness-B desert with a fully self-consistent downward RGE is required to narrow the $8.45\text{--}14.0\%$ $\alpha_{\mathrm{EM}}^{-1}(0)$ systematic band.
+  \item \textbf{Radiative stability, operator completeness, and domain walls in zero-SUSY Maa\ss{} flavor.} Proving radiative stability of the shallow non-SUSY vacuum barrier ($\Delta V_{\mathrm{bdry}} = 5.68 \times 10^{-8}$), bounding higher-order real-analytic Maa\ss{} operators, and ensuring cosmological safety from $\pm\tau_{\mathrm{NH1a}}$ domain walls remain open.
+  \item \textbf{Discrete $N_5^{\mathrm{self}} = 6$ vs.\ $7$ post-inflationary axion tension.} Reconciling Stage-1 warped self-termination at $N_5^{\mathrm{self}} = 6$ ($M_{\mathrm{PQ}} = 7.29 \times 10^{11}\,\mathrm{GeV}$, overproducing axions literally) with the $N_5^{\mathrm{self}} = 7$ post-inflationary dark-matter sweet spot ($m_a = 152.2\,\mu\mathrm{eV}$) remains open (Section~\ref{subsec:two_stage}).
+  \item \textbf{ACT~DR6 spectral-index tension ($3.1\text{--}3.3\sigma$).} The companion living-vacuum inflation benchmark~\cite{Sharpe2026Archive} predicts $n_s = 0.9631\text{--}0.9637$ ($r = 0.0038\text{--}0.0039$), consistent with Planck~2018~\cite{Planck2018} within $0.4\sigma$ but in $3.13\text{--}3.29\sigma$ tension with ACT~DR6+Planck+DESI~\cite{ACTDR6,Louis2025ACTDR6}.
+  \item \textbf{Compressing the full union EFT below 34 parameters.} Removing auxiliary dark-energy and portal inputs so that the full unified theory sits below Majorana $\mathrm{SM} + \Lambda\mathrm{CDM}$ remains open (Table~\ref{tab:param_accounting}).
+\end{enumerate}
+
+Thirty-five previously tested hypotheses---including minimal $5_H$-only $SU(5)$, single-lattice modular CP breaking, full-throat warped $kL_5 = 32.66$ without $U(1)_B$, literal $N_5^{\mathrm{self}} = 6$ post-inflationary axions, naive runaway LISA signals, heavy WIMP-like singlets excluded by LUX-ZEPLIN (LZ~2024)~\cite{LZ2024}, and non-surviving flat-slab anisotropy ratios---have been formally falsified and preserved verbatim in the 35-item Tier-D falsification ledger of~\cite{Sharpe2026Archive}.
+
+\subsection{Reproducibility Guide}
+\label{subsec:repro}
+
+All Lean~4 modules, Python/C simulation scripts, and deterministic JSON receipts are publicly archived at \url{https://github.com/project-89/Foundation} (\codeid{v0.1.0-draft} release series, 287 theorems proved with zero \texttt{sorry}s across the 9 direct Lean modules and 142/142 automated assert gates passed across the 9 numerical scripts, embedded inside the 3,203-declaration corpus of~\cite{Sharpe2026Archive}). Table~\ref{tab:repro} indexes every artifact.
+
+\begin{table}[htbp]
+\centering
+\caption{Compact reproducibility index for Paper~07A. Python/C experiments live under \codeid{experiments/lattice\_physics/} (receipts in \codeid{results/}); Lean~4 modules live under \codeid{Foundation/} at \url{https://github.com/project-89/Foundation}.}
+\label{tab:repro}
+\scriptsize
+\renewcommand{\arraystretch}{0.86}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.8cm} c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Artifact (Script or Lean~4 Module)} & \textbf{Checks} & \textbf{Scope / Receipt Covered in Paper~07A} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Machine-Checked Lean~4 Formal Core (287 theorems/lemmas, 0 \texttt{sorry}s, 0 custom axioms)}} \\
+\codeid{Rung0\_Substrate/JointCoherenceAscent.lean} & 7 thms & Theorem~\ref{thm:lyapunov}: deterministic joint phase--coupling descent \\
+\codeid{Rung0\_Substrate/SpineCoherenceAscent.lean} & 4 thms & Spine free-coherence capital monotonicity \\
+\codeid{Rung0\_Substrate/CliffordMotherPrimitive.lean} & 117 thms & Graded rotor Hamiltonian $H_G^{\mathrm{Cl}}$, $U(1)/SU(2)$ specialization \\
+\codeid{Rung2\_Matter\_3D/LatticeTadpole5DBulkAndRGRunningLaw.lean} (M74) & 19 thms & Tadpole dressing, 1-loop Dashen--Gross matching, RG bounds \\
+\codeid{Rung2\_Matter\_3D/UnifiedAlignmentCliffordCLRLivingSlab...lean} (M76) & 48 thms & Mean-field bifurcation, Theorem~\ref{thm:kirchhoff} (1D Kirchhoff invariance) \\
+\codeid{Rung2\_Matter\_3D/ElitzurPlaquetteAlignmentSelection...lean} (M77) & 31 thms & Theorem~\ref{thm:elitzur} (finite-group orbit vanishing, Mode~L2 staples) \\
+\codeid{Rung2\_Matter\_3D/CliffordSU5LivingSlabYukawa...lean} (M78) & 30 thms & $SU(5)$ exterior grades, GJ $45_H$, living Shamir DWF bounds \\
+\codeid{Rung2\_Matter\_3D/TwoStageLivingPQSeesawHierarchy...lean} (M79) & 15 thms & $4\times 4$ Clifford traces, hopping anisotropy, two-stage bounds \\
+\codeid{Rung2\_Matter\_3D/NonHolomorphicMaassModularForms...lean} (M80) & 16 thms & Hyperbolic $\Delta_k$, $SL(2,\mathbb{Z})$ norms, Whittaker tail suppression \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Numerical Experiments and Compiled-C 5D Monte Carlo (142/142 total automated assert gates passed)}} \\
+\codeid{exp\_lp071d\_exact\_4diamond\_dashen\_gross...py} & 40/40 & $P_1^{(A_4)}$, 1-loop DG matching, 6-group \texttt{CliffordCLR} (\codeid{071d.json}) \\
+\codeid{exp\_lp071e\_2loop\_4diamond\_tadpole...py} & 27/27 & BLM matching, 5D Bloch/MC BLKT, Kirchhoff checks (\codeid{071e.json}) \\
+\codeid{exp\_lp071f\_uv\_scale\_lock\_and\_2loop...py} & 13/13 & Live C NSPT+GF $c_{2,\mathrm{DG}}^{(A_4)}$, Route~A/B lock (\codeid{071f.json}) \\
+\codeid{exp\_lp073\_living\_5d\_clifford\_clr\_crystal\_slab.py} & 17/17 & Live 5D $SU(5)$ BLKT, OS $c_{\mathrm{BC}}=2$, peeling (Fig.~\ref{fig:living_slab_073}) \\
+\codeid{exp\_lp073b\_elitzur\_mode\_l2\_and\_living\_anisotropy...py} & 9/9 & Elitzur MC, Full-Staple $N_5^{\mathrm{crit}}$, hysteresis (Fig.~\ref{fig:elitzur_anisotropy}) \\
+\codeid{exp\_lp074\_living\_5d\_su5\_yukawa\_textures...py} & 10/10 & Living DWF $221\times/972\times$, holo \texttt{C1}/\texttt{C2} controls (Fig.~\ref{fig:dwf_holo_074}) \\
+\codeid{exp\_lp075\_two\_stage\_living\_pq\_seesaw...py} & 14/14 & Clifford traces, 2ch hopping MC, Stage-1/2 (Fig.~\ref{fig:unquenched_twostage}) \\
+\codeid{exp\_lp075b\_constrained\_proton\_decay...py} & 7/7 & $kL=32.66$ retirement, flat $N_5=9$ KK sum, ACT $n_s$ scan \\
+\codeid{exp\_lp076\_nonholomorphic\_maass\_zero\_susy...py} & 5/5 & Zero-SUSY $V_{\mathrm{NH}}^{(-2)}$, \texttt{NH-1a}/\texttt{NH-2} fits (Fig.~\ref{fig:maass_076}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+From the repository root (\codeid{foundation/}), the formal and numerical verification chain---compiling embedded C99 kernels on the fly, checking all assert gates, writing JSON receipts, and regenerating figures---reproduces via four commands:
+{\scriptsize
+\begin{verbatim}
+lake build Foundation                                         # Verify all Lean 4 modules (0 sorry)
+python3 experiments/lattice_physics/exp_lp073b_elitzur_mode_l2_and_living_anisotropy_bootstrap.py
+python3 experiments/lattice_physics/exp_lp075_two_stage_living_pq_seesaw_and_unquenched_5d_slab.py
+python3 experiments/lattice_physics/exp_lp076_nonholomorphic_maass_zero_susy_living_su5_flavor.py
+\end{verbatim}
+}
+
+\paragraph{Acknowledgments and AI-assistance disclosure.}
+The author thanks the Project~89 and Green Loom Association community for critical feedback during the verification audits. In accordance with APS and JHEP editorial policies, large language model assistants were used during this project for Lean~4 proof drafting, numerical simulation code generation, adversarial manuscript auditing, and LaTeX formatting; all mathematical statements were machine-checked by the Lean~4 kernel, all numerical results were executed deterministically in standalone C99/Python pipelines, and the author takes full responsibility for the scientific content and conclusions.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
