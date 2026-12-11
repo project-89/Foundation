@@ -198,8 +198,8 @@ def make_fig02() -> None:
     fig, axes = plt.subplots(2, 2, figsize=(11.4, 7.7))
     fig.subplots_adjust(left=0.072, right=0.975, top=0.905, bottom=0.088, wspace=0.25, hspace=0.34)
     fig.suptitle(
-        "Transferred Living 5D $A_4 \\times N_5$ Slabs: Full 48-Epoch Multi-Seed Equilibration Through $\\xi = 17.66$",
-        fontsize=11.3, fontweight="bold", y=0.965,
+        "Transferred Living 5D $A_4 \\times N_5$ Slabs: 48/128/256-Epoch Multi-Seed Equilibration Through $\\xi = 17.66$",
+        fontsize=11.1, fontweight="bold", y=0.965,
     )
 
     p1c = d83["part1_dynamical_5d_pseudofermions"]["part1c_hmc_dressed_living_5d_slabs"]
@@ -260,7 +260,11 @@ def make_fig02() -> None:
     p4_128 = a4["SU5_conv_Pure4D_xi17.66_128ep"]
     ax.errorbar([17.66], [p4_128["inv_alpha_bare"]], yerr=[p4_128["inv_alpha_bare_se"]],
                 color="#0F766E", marker="s", ms=5.8, lw=1.6, capsize=2.5, zorder=6,
-                label="128-ep Pure-4D stat. ($44.95\\pm 0.40$)")
+                label="128-ep Pure-4D drift ($44.95\\pm 0.40$)")
+    f5_256_115 = a4["SU5_conv_xi11.50_256ep"]
+    ax.errorbar([11.50], [f5_256_115["inv_alpha_bare"]], yerr=[f5_256_115["inv_alpha_bare_se"]],
+                color=GREEN, marker="o", ms=5.5, lw=1.5, capsize=2.5, zorder=7,
+                label="256-ep $\\xi{=}11.5$ stat. ($44.84\\pm 0.20$)")
     f5_128_105 = a4["SU5_conv_xi10.50_128ep"]
     ax.errorbar([10.50], [f5_128_105["inv_alpha_bare"]], yerr=[f5_128_105["inv_alpha_bare_se"]],
                 color=CRIMSON, marker="X", ms=5.8, lw=1.5, capsize=2.5, zorder=6,
@@ -268,9 +272,9 @@ def make_fig02() -> None:
 
     ax.annotate("48/128-ep $P_3$: $48.36 / 48.63$\n($\\alpha_{\\mathrm{EM}}^{-1}=134.8 / 135.5$)", xy=(13.39, 48.36), xytext=(11.1, 56.2),
                 fontsize=6.7, color=NAVY, fontweight="bold", ha="center", arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.85))
-    ax.annotate("128-ep Pure-4D: $44.95$\n(staple shift $13.55\\%$)", xy=(17.66, 44.95), xytext=(15.0, 29.0),
-                fontsize=6.7, color="#0F766E", fontweight="bold", ha="center", arrowprops=dict(arrowstyle="->", color="#0F766E", lw=0.85))
-    ax.set_title("(b) Bare Coupling $\\alpha_{\\mathrm{bare}}^{-1}$: Full-5D vs. Pure-4D & 128-Ep Checks", fontweight="bold", pad=6)
+    ax.annotate("128-ep Pure-4D: $44.95$ (drift)\n(matched staple $\\geq 12.94\\%$)", xy=(17.66, 44.95), xytext=(14.9, 29.5),
+                fontsize=6.6, color="#0F766E", fontweight="bold", ha="center", arrowprops=dict(arrowstyle="->", color="#0F766E", lw=0.85))
+    ax.set_title("(b) Bare Coupling $\\alpha_{\\mathrm{bare}}^{-1}$: Full-5D vs. Pure-4D & 128/256-Ep", fontweight="bold", pad=6)
     ax.set_xlabel("Bare UV geometric aspect ratio $\\xi_{\\mathrm{geom}}$")
     ax.set_ylabel("Bare 4D coupling $\\alpha_{\\mathrm{bare}}^{-1}$ ($A_4$ norm)")
     ax.set_xlim(6.0, 18.4)
@@ -371,7 +375,7 @@ def make_fig03() -> None:
     v_deb = [mA[k]["xi_geom_bphys_580_debiased"] for k, _ in pts]
     v_283 = [mA[k]["xi_geom_bclear_283"] for k, _ in pts]
     ax.axhspan(9.60, 11.50, color=AMBER, alpha=0.20, label="Full-5D cliff / non-pert. $(9.60, 11.50)$")
-    ax.axhline(17.66, color=TEAL, ls="--", lw=1.15, label="Pure-4D 128-ep stat. ($17.66$)")
+    ax.axhline(17.66, color=TEAL, ls="--", lw=1.15, label="Pure-4D max tested ($17.66$, drift)")
     ax.bar(x - w, v_raw, w, color=NAVY, label="128k eq. ($\\rho_4=5.80$ unred.)")
     ax.bar(x, v_deb, w, color=TEAL, label="128k deb. ($\\rho_4=5.80$ unred.)")
     ax.bar(x + w, v_283, w, color="#94A3B8", label="Bare $b_{\\mathrm{clear}}$ ($\\rho_4=2.83$, fails)")
@@ -407,7 +411,7 @@ def make_fig03() -> None:
     ajl_vals = [rmap[k]["xi_580_plus20pct_AJL"] for k, _ in sel]
     cols = [GREEN if v >= 11.50 else (AMBER if v > 9.60 else CRIMSON) for v in nom_vals]
     ax.axvspan(9.60, 11.50, color=AMBER, alpha=0.20, label="Full-5D cliff / non-pert. $(9.60, 11.50)$")
-    ax.axvline(17.66, color=TEAL, ls="--", lw=1.1, label="Pure-4D 128-ep stat. ($17.66$)")
+    ax.axvline(17.66, color=TEAL, ls="--", lw=1.1, label="Pure-4D max tested ($17.66$, drift)")
     ax.barh(y, nom_vals, height=0.58, color=cols, alpha=0.88, label="Nominal $\\rho_4=5.80$ (unred. $\\ell_{\\mathrm{Pl}}$)")
     ax.scatter(ajl_vals, y, color=NAVY, marker="D", s=24, zorder=5, label="Uniform $+20\\%$ AJL stress")
     for i, (nv, av) in enumerate(zip(nom_vals, ajl_vals)):
@@ -618,8 +622,8 @@ def make_fig05() -> None:
     gs_top = GridSpec(1, 2, left=0.07, right=0.975, top=0.90, bottom=0.535, wspace=0.26)
     gs_bot = GridSpec(1, 2, left=0.215, right=0.975, top=0.435, bottom=0.08, wspace=0.56)
     fig.suptitle(
-        "Native 48/128-Epoch Living-Slab $\\alpha_{\\mathrm{EM}}^{-1}(0)$ Showdown, Joint Gauge Accuracy, and Audited Systematics",
-        fontsize=11.0, fontweight="bold", y=0.965,
+        "Native 48/128/256-Epoch Living-Slab $\\alpha_{\\mathrm{EM}}^{-1}(0)$ Showdown, Joint Gauge Accuracy, and Audited Systematics",
+        fontsize=10.8, fontweight="bold", y=0.965,
     )
 
     pd = audit["part_d_consistent_rge_and_showdown"]
@@ -628,46 +632,51 @@ def make_fig05() -> None:
     s4a_w6 = pd["S4A_consistent_confining_nW14_scan"]["ahc_1p0"]["warped_N6_b0_24over3_exact_plus_orb"]
     codata = 137.036
 
-    # (a) Full native perturbative stationary window [11.50, 17.66] (P4D vs measured P_h) + Pure-4D 128-ep + Warped S4A
+    # (a) Governing longest-run stationary perturbative window [11.50, 17.66] (P4D vs pert. P_h) + Pure-4D 128-ep + Warped S4A
     ax = fig.add_subplot(gs_top[0, 0])
     xi_tags = [
-        ("11.5", "SU5_conv_xi11.50"),
-        ("12.5", "SU5_conv_xi12.50"),
-        ("13.4\n($P_3$)", "SU5_conv_xi13.39"),
+        ("11.5\n(256 ep)", "SU5_conv_xi11.50_256ep"),
+        ("12.5\n(128 ep)", "SU5_conv_xi12.50_128ep"),
+        ("13.4\n(128 $P_3$)", "SU5_conv_xi13.39_128ep"),
         ("14.6", "SU5_conv_xi14.64"),
         ("16.2", "SU5_conv_xi16.20"),
-        ("17.7", "SU5_conv_xi17.66"),
+        ("17.7\n(128 ep)", "SU5_conv_xi17.66_128ep"),
         ("17.7\n(P4D 128)", "SU5_conv_Pure4D_xi17.66_128ep"),
     ]
     xb = np.arange(len(xi_tags) + 1)
     v_p4d = [cs[t]["down_P4d_plus_orb"]["inv_alpha_em_0"] for _, t in xi_tags] + [s4a_w6["inv_alpha_em_0"]]
-    v_phm = [cs[t]["down_Ph_meas_plus_orb"]["inv_alpha_em_0"] if cs[t]["down_Ph_meas_plus_orb"] else np.nan for _, t in xi_tags] + [np.nan]
+    # Exclude non-perturbative measured-P_h (alpha_s > 0.5 at xi=11.5) from solid perturbative diamonds
+    v_phm = [
+        cs[t]["down_Ph_meas_plus_orb"]["inv_alpha_em_0"]
+        if (cs[t]["down_Ph_meas_plus_orb"] and not cs[t]["nonpert_Ph_meas_as_gt_0p5"]) else np.nan
+        for _, t in xi_tags
+    ] + [np.nan]
     cols_a = [NAVY] * 6 + [TEAL, PURPLE]
 
     slab_q = sb["flat_pert_slab_quadrature_pct"] / 100.0
     w6_q = sb["warped_s4a_core_quadrature_pct"] / 100.0
-    ax.axhspan(codata * (1 - slab_q), codata * (1 + slab_q), color=SLATE, alpha=0.11, label=f"Flat pert. $\\pm {sb['flat_pert_slab_quadrature_pct']:.1f}\\%$ band")
+    ax.axhspan(codata * (1 - slab_q), codata * (1 + slab_q), color=SLATE, alpha=0.11, label=f"Flat pert. $\\geq\\pm {sb['flat_pert_slab_quadrature_pct']:.1f}\\%$ floor")
     ax.axhspan(codata * (1 - w6_q), codata * (1 + w6_q), color=PURPLE, alpha=0.14, label=f"Warped $\\pm {sb['warped_s4a_core_quadrature_pct']:.2f}\\%$ (W6 outside)")
     ax.axhline(codata, color="#0F172A", ls="--", lw=1.2, zorder=4, label="CODATA $137.036$")
     ax.bar(xb, v_p4d, width=0.56, color=cols_a, alpha=0.88, zorder=3, label="4D curve $P_{4\\mathrm{D}}(g_0^2)$ (+orb)")
-    ax.scatter(xb[:-1], v_phm[:-1], color=AMBER, marker="D", s=34, zorder=6, edgecolors="#1E293B", linewidths=0.5, label="Direct measured $P_h^{\\mathrm{mean}}$")
+    ax.scatter(xb[:-1], v_phm[:-1], color=AMBER, marker="D", s=34, zorder=6, edgecolors="#1E293B", linewidths=0.5, label="Pert. meas. $P_h^{\\mathrm{mean}}$ ($\\alpha_s\\leq 0.5$)")
     for i, v in enumerate(v_p4d):
         err = 100.0 * (v - codata) / codata
         y_txt = v + 0.9 if not (131.0 <= v <= 136.5) else 138.0
         ax.text(i, y_txt, f"{v:.1f}\n({err:+.1f}%)", ha="center", va="bottom", fontsize=5.9, fontweight="bold",
                 zorder=9, bbox=dict(facecolor="white", alpha=0.90, edgecolor="none", pad=0.4))
     ax.set_xticks(xb)
-    ax.set_xticklabels([l for l, _ in xi_tags] + ["W6\n($S_{4A}$)"], fontsize=6.4)
+    ax.set_xticklabels([l for l, _ in xi_tags] + ["W6\n($S_{4A}$)"], fontsize=6.1)
     ax.set_ylim(108, 174)
     ax.set_ylabel("Predicted $\\alpha_{\\mathrm{EM}}^{-1}(0)$ (+orb)")
-    ax.set_title("(a) Native Perturbative Window ($b_0{=}32/3$) vs. Warped $S_{4A}$ ($b_0{=}8$)", fontweight="bold", pad=6)
+    ax.set_title("(a) Governing Perturbative Window ($b_0{=}32/3$) vs. Warped $S_{4A}$ ($b_0{=}8$)", fontweight="bold", pad=6)
     ax.grid(True, axis="y")
-    ax.legend(loc="upper left", ncol=2, frameon=True, framealpha=0.92, fontsize=5.8)
+    ax.legend(loc="upper left", ncol=2, frameon=True, framealpha=0.92, fontsize=5.7)
 
-    # (b) Joint (sin^2 theta_W, alpha_s) trajectory across native pert. window vs Warped S4A
+    # (b) Joint (sin^2 theta_W, alpha_s) trajectory across governing stationary window vs Warped S4A
     ax = fig.add_subplot(gs_top[0, 1])
-    traj_tags = ["SU5_conv_xi11.50", "SU5_conv_xi12.50", "SU5_conv_xi13.39",
-                 "SU5_conv_xi14.64", "SU5_conv_xi16.20", "SU5_conv_xi17.66"]
+    traj_tags = ["SU5_conv_xi11.50_256ep", "SU5_conv_xi12.50_128ep", "SU5_conv_xi13.39_128ep",
+                 "SU5_conv_xi14.64", "SU5_conv_xi16.20", "SU5_conv_xi17.66_128ep"]
     s2_p4 = [cs[t]["down_P4d_plus_orb"]["sin2_thetaW_MZ"] for t in traj_tags]
     as_p4 = [cs[t]["down_P4d_plus_orb"]["alpha_s_MZ"] for t in traj_tags]
     s2_pm = [cs[t]["down_Ph_meas_plus_orb"]["sin2_thetaW_MZ"] for t in traj_tags[1:]]
@@ -675,12 +684,12 @@ def make_fig05() -> None:
 
     ax.axvline(0.23122, color=SLATE, ls=":", lw=0.9)
     ax.axhline(0.1180, color=SLATE, ls=":", lw=0.9)
-    ax.plot(s2_p4, as_p4, color=NAVY, lw=1.6, marker="o", ms=5.2, zorder=5, label="48-ep Full-5D $P_{4\\mathrm{D}}$ ($\\xi=11.5\\to 17.7$)")
-    ax.plot(s2_pm, as_pm, color=AMBER, lw=1.4, ls="--", marker="D", ms=4.5, zorder=5, label="48-ep Full-5D meas. $P_h$ ($\\xi=12.5\\to 17.7$)")
+    ax.plot(s2_p4, as_p4, color=NAVY, lw=1.6, marker="o", ms=5.2, zorder=5, label="Governing Full-5D $P_{4\\mathrm{D}}$ ($\\xi=11.5\\to 17.7$)")
+    ax.plot(s2_pm, as_pm, color=AMBER, lw=1.4, ls="--", marker="D", ms=4.5, zorder=5, label="Pert. meas. $P_h$ ($\\xi=12.5\\to 17.7$)")
     p4d_17 = cs["SU5_conv_Pure4D_xi17.66_128ep"]["down_P4d_plus_orb"]
-    ax.scatter([p4d_17["sin2_thetaW_MZ"]], [p4d_17["alpha_s_MZ"]], color=TEAL, marker="^", s=58, zorder=6, edgecolors="#1E293B", linewidths=0.5, label="128-ep Pure-4D $\\xi=17.7$")
+    ax.scatter([p4d_17["sin2_thetaW_MZ"]], [p4d_17["alpha_s_MZ"]], color=TEAL, marker="^", s=58, zorder=6, edgecolors="#1E293B", linewidths=0.5, label="128-ep Pure-4D $\\xi=17.7$ (drift)")
     ax.scatter([s4a_w6["sin2_thetaW_MZ"]], [s4a_w6["alpha_s_MZ"]], color=PURPLE, marker="X", s=68, zorder=6, edgecolors="#1E293B", linewidths=0.5, label="Warped $N_5{=}6$ ($S_{4A}, b_0{=}8$)")
-    ax.scatter([0.23122], [0.1180], color="#FACC15", marker="*", s=165, zorder=7, edgecolors="#0F172A", linewidths=0.8, label="PDG Target")
+    ax.scatter([0.23122], [0.1180], color="#FACC15", marker="*", s=165, zorder=7, edgecolors="#0F172A", linewidths=0.8, label="Adopted Target (0.23122, 0.1180)")
 
     ax.annotate("$\\xi=13.4$ ($P_3$)", xy=(s2_p4[2], as_p4[2]), xytext=(0.2266, 0.152),
                 fontsize=6.7, color=NAVY, fontweight="bold", arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.8))
@@ -692,43 +701,44 @@ def make_fig05() -> None:
                 bbox=dict(facecolor="white", alpha=0.80, edgecolor="none", pad=0.5),
                 arrowprops=dict(arrowstyle="->", color=PURPLE, lw=0.85))
     ax.set_xlim(0.2100, 0.2375)
-    ax.set_ylim(0.070, 0.268)
+    ax.set_ylim(0.070, 0.278)
     ax.set_xlabel("Electroweak mixing angle $\\sin^2\\theta_W(M_Z)$")
     ax.set_ylabel("Strong coupling $\\alpha_s(M_Z)$")
     ax.set_title("(b) Joint Electroweak & Strong Coupling Trajectory at $M_Z$", fontweight="bold", pad=6)
     ax.grid(True)
-    ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=6.0)
+    ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=5.8)
 
-    # (c) Native Audited Theory Systematic Budget (perturbative window [11.50, 17.66]; stored 1:1 in JSON!)
+    # (c) Native Audited Theory Systematic Budget (governing stationary window [11.50, 17.66]; stored 1:1 in JSON!)
     ax = fig.add_subplot(gs_bot[0, 0])
     sys_items = [
-        ("Flat UV-incl. quad. ($[11.5,17.7]$)", sb["flat_pert_uv_inclusive_quadrature_pct"], CRIMSON),
-        ("Flat slab-level quad.", sb["flat_pert_slab_quadrature_pct"], NAVY),
-        ("Staple def. (128-ep $\\xi=17.7$)", sb["flat_conv128_staple_def_xi17.66_pct"], AMBER),
-        ("Pert. $\\xi$-window half-width", sb["flat_pert_xi_window_halfwidth_pct"], "#EA580C"),
-        ("Tadpole $P_{4\\mathrm{D}}$ vs. meas. $P_h$", sb["flat_tadpole_P4d_vs_Ph_meas_xi13.39_pct"], "#D97706"),
-        ("UV $b_0^{\\mathrm{GUT}}$ half-width", sb["flat_uv_b0_halfwidth_pct"], "#7C3AED"),
-        ("Warped $S_{4A}$ UV-incl. (exceeded)", sb["warped_s4a_uv_inclusive_quadrature_pct"], PURPLE),
-        ("Warped $S_{4A}$ core quad. (exceeded)", sb["warped_s4a_core_quadrature_pct"], "#9333EA"),
-        ("Orbifold threshold ($S_{3b}$)", sb["flat_orbifold_threshold_pct"], GREEN),
-        ("Fermion $\\kappa_W \\leq 0.14$ envelope", sb["flat_quench_to_kW0140_noise_envelope_xi13.39_pct"], TEAL),
-        ("2-loop $A_4$ + NP BLKT floor", sb["floor_2l_A4_and_NP_BLKT_pct"], "#0F766E"),
-        ("Multi-seed MC SE ($\\xi=13.4$)", sb["flat_mc_seed_se_xi13.39_pct"], SLATE),
-        ("PDG $M_Z$ precision", sb["pdg_mz_precision_pct"], "#0F172A"),
+        ("Flat UV-incl. floor ($[11.5,17.7]$)", sb["flat_pert_uv_inclusive_quadrature_pct"], CRIMSON, True),
+        ("Flat slab-level floor", sb["flat_pert_slab_quadrature_pct"], NAVY, True),
+        ("Staple def. (128-ep matched)", sb["flat_conv128_matched_staple_def_xi17.66_pct"], AMBER, True),
+        ("Pert. $\\xi$-window half-width", sb["flat_pert_xi_window_halfwidth_pct"], "#EA580C", False),
+        ("Tadpole $P_{4\\mathrm{D}}$ vs. meas. $P_h$", sb["flat_tadpole_P4d_vs_Ph_meas_xi13.39_pct"], "#D97706", False),
+        ("UV $b_0^{\\mathrm{GUT}}$ half-width", sb["flat_uv_b0_halfwidth_pct"], "#7C3AED", False),
+        ("Warped $S_{4A}$ UV-incl. (exceeded)", sb["warped_s4a_uv_inclusive_quadrature_pct"], PURPLE, False),
+        ("Warped $S_{4A}$ core quad. (exceeded)", sb["warped_s4a_core_quadrature_pct"], "#9333EA", False),
+        ("Orbifold threshold ($S_{3b}$)", sb["flat_orbifold_threshold_pct"], GREEN, False),
+        ("Fermion $\\kappa_W \\leq 0.14$ envelope", sb["flat_quench_to_kW0140_noise_envelope_xi13.39_pct"], TEAL, False),
+        ("2-loop $A_4$ + NP BLKT floor", sb["floor_2l_A4_and_NP_BLKT_pct"], "#0F766E", False),
+        ("Multi-seed MC SE ($\\xi=13.4$)", sb["flat_mc_seed_se_xi13.39_pct"], SLATE, False),
+        ("PDG $M_Z$ precision", sb["pdg_mz_precision_pct"], "#0F172A", False),
     ]
     yc = np.arange(len(sys_items))
     vc = [v[1] for v in sys_items]
     ax.barh(yc, vc, height=0.64, color=[v[2] for v in sys_items], alpha=0.9)
     ax.set_xscale("log")
-    ax.set_xlim(0.003, 75.0)
-    for i, v in enumerate(vc):
-        txt = f"{v:.4f}%" if v < 0.1 else f"{v:.2f}%"
+    ax.set_xlim(0.003, 95.0)
+    for i, (_, v, _, is_lb) in enumerate(sys_items):
+        pref = "$\\geq$" if is_lb else ""
+        txt = f"{v:.4f}%" if v < 0.1 else f"{pref}{v:.2f}%"
         ax.text(v * 1.15, i, txt, va="center", ha="left", fontsize=6.4, fontweight="bold")
     ax.set_yticks(yc)
-    ax.set_yticklabels([v[0] for v in sys_items], fontsize=6.6)
+    ax.set_yticklabels([v[0] for v in sys_items], fontsize=6.5)
     ax.invert_yaxis()
     ax.set_xlabel("Fractional $\\alpha_{\\mathrm{EM}}^{-1}(0)$ uncertainty (%, log scale)")
-    ax.set_title("(c) Native Audited Budget vs. PDG ($386$–$2{,}319\\times$ Gap)", fontweight="bold", pad=6)
+    ax.set_title("(c) Native Audited Budget vs. PDG ($386$–$\\geq 2{,}248\\times$ Gap)", fontweight="bold", pad=6)
     ax.grid(True, axis="x")
 
     # (d) UV matching & confining S4A (exact b0=32/3 & 24/3) sensitivity shifts on native 48-ep P3

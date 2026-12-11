@@ -626,12 +626,15 @@ def main() -> None:
         ("SU5_conv_xi14.64", "SU(5)", 9, 14.64, 0.12, 1.98, 1.66, True, 48, "Full5D", [7114 + s for s in SEEDS_3]),
         ("SU5_conv_xi16.20", "SU(5)", 9, 16.20, 0.12, 1.98, 1.66, True, 48, "Full5D", [7117 + s for s in SEEDS_3]),
         ("SU5_conv_xi17.66", "SU(5)", 9, 17.66, 0.12, 1.98, 1.66, True, 48, "Full5D", [7118 + s for s in SEEDS_3]),
-        # --- 64-epoch & 128-epoch (3-seed) stationarity checks (R3-M3!) ---
+        # --- 64-epoch, 128-epoch, & 256-epoch (3-seed) stationarity checks (R3-M3 & R4-M1!) ---
         ("SU5_conv_xi10.50_64ep",  "SU(5)", 9, 10.50, 0.12, 1.98, 1.66, True, 64,  "Full5D", [7150]),
         ("SU5_conv_xi13.39_64ep",  "SU(5)", 9, 13.39, 0.12, 1.98, 1.66, True, 64,  "Full5D", [7151]),
         ("SU5_conv_xi10.50_128ep", "SU(5)", 9, 10.50, 0.12, 1.98, 1.66, True, 128, "Full5D", [7111 + s for s in SEEDS_3]),
         ("SU5_conv_xi11.50_128ep", "SU(5)", 9, 11.50, 0.12, 1.98, 1.66, True, 128, "Full5D", [7112 + s for s in SEEDS_3]),
+        ("SU5_conv_xi11.50_256ep", "SU(5)", 9, 11.50, 0.12, 1.98, 1.66, True, 256, "Full5D", [7112 + s for s in SEEDS_3]),
+        ("SU5_conv_xi12.50_128ep", "SU(5)", 9, 12.50, 0.12, 1.98, 1.66, True, 128, "Full5D", [7113 + s for s in SEEDS_3]),
         ("SU5_conv_xi13.39_128ep", "SU(5)", 9, 13.39, 0.12, 1.98, 1.66, True, 128, "Full5D", [7106 + s for s in SEEDS_3]),
+        ("SU5_conv_xi17.66_128ep", "SU(5)", 9, 17.66, 0.12, 1.98, 1.66, True, 128, "Full5D", [7118 + s for s in SEEDS_3]),
         # --- Sweeps-per-epoch discretization check at P3 xi=13.39 (R3-m7!) ---
         ("SU5_conv_xi13.39_2xSweeps", "SU(5)", 9, 13.39, 0.12, 1.98, 1.66, True, 48, "Full5D", [7106 + s for s in SEEDS_3]),
         # --- Native 48-epoch & 128-epoch Pure-4D cliff bracket (R3-M2 & R3-M3!) ---
@@ -724,17 +727,28 @@ def main() -> None:
         ph16_m, _ = _agg("P_h_mean_last16_mean")
         pv16_m, _ = _agg("P_v_mean_last16_mean")
 
-        # Formal deterministic stationarity test (R3-M3):
-        # Stationary Alive requires: all seeds alive, K_wall > K_peak (0.786),
-        # |slope_Kw_last16| <= max(0.0015, 2*slope_Kw_se), AND |ia - ia_last16| <= 2*max(ia_se, 0.15)
+        # Formal deterministic, SCATTER-INDEPENDENT stationarity test (R4-M1 & R4-m7!):
+        # Strict precedence order:
+        #   1. collapsed:        n_alive_seeds == 0
+        #   2. peeling:          K_wall <= K_PEAK_SU5 (0.786) OR slope_Kw_last16 < -0.005
+        #                        (takes precedence over drifting even when K_wall > 0.786)
+        #   3. stationary_alive: all seeds alive (n_alive_seeds == n_s), K_wall > 0.786,
+        #                        AND scatter-independent caps (no scaling with seed SE!):
+        #                          |slope_Kw_last16| <= 0.0015 / ep,
+        #                          |slope_inv_alpha_last16| <= 0.025 / ep,
+        #                          |inv_alpha_bare - inv_alpha_bare_last16_mean| <= 0.30
+        #   4. alive_drifting:   otherwise (alive, not peeling, fails >=1 stationarity cap).
+        # Policy: when multiple epoch horizons exist for the same (group, xi, alignment),
+        # the LONGEST run governs the physical classification!
         if n_alive_seeds == 0:
             stat_cls = "collapsed"
         elif kw_m <= K_PEAK_SU5 or sl_kw < -0.005:
             stat_cls = "peeling"
         elif (
             n_alive_seeds == n_s
-            and abs(sl_kw) <= max(0.0015, 2.0 * sl_kw_se)
-            and abs(ia_m - ia16_m) <= 2.0 * max(ia_se, 0.15)
+            and abs(sl_kw) <= 0.0015
+            and abs(sl_ia) <= 0.025
+            and abs(ia_m - ia16_m) <= 0.30
         ):
             stat_cls = "stationary_alive"
         else:
@@ -822,28 +836,48 @@ def main() -> None:
     p3_pool = d07b["part2_within_replica_fss_audit"]["128k_P3"]["pooled_mean_cov_078"]
     p3_with = d07b["part2_within_replica_fss_audit"]["128k_P3"]["within_centered_pooled_cov"]
 
-    # Pure-4D cliff: peeling at <=13.39, alive_drifting at 14.64 & 16.20 (48 ep), stationary_alive at 17.66 (128 ep)
+    # Longest-run-governs governing status for every Full-5D & Pure-4D xi (R4-M1!)
+    governing_full5d_tags = [
+        (9.60,  "SU5_conv_xi9.60"),
+        (10.50, "SU5_conv_xi10.50_128ep"),
+        (11.50, "SU5_conv_xi11.50_256ep"),
+        (12.50, "SU5_conv_xi12.50_128ep"),
+        (13.39, "SU5_conv_xi13.39_128ep"),
+        (14.64, "SU5_conv_xi14.64"),
+        (16.20, "SU5_conv_xi16.20"),
+        (17.66, "SU5_conv_xi17.66_128ep"),
+    ]
+    gov_stat_xis = [xi for xi, tg in governing_full5d_tags if a4_audit[tg]["stationarity_status"] == "stationary_alive"]
+    f5d_stat_min_xi = float(min(gov_stat_xis)) if gov_stat_xis else 13.39
+    f5d_stat_max_xi = float(max(gov_stat_xis)) if gov_stat_xis else 17.66
     p4d_lo_dead = 13.39
-    p4d_hi_stat = 17.66 if a4_audit["SU5_conv_Pure4D_xi17.66_128ep"]["stationarity_status"] == "stationary_alive" else 99.0
     p4d_1766_128_stat = a4_audit["SU5_conv_Pure4D_xi17.66_128ep"]["stationarity_status"]
-    f5d_1050_128_stat = a4_audit["SU5_conv_xi10.50_128ep"]["stationarity_status"]
-    f5d_1150_128_stat = a4_audit["SU5_conv_xi11.50_128ep"]["stationarity_status"]
-    print(f"  128-ep checks: Full5D 10.50={f5d_1050_128_stat}, Full5D 11.50={f5d_1150_128_stat}, Pure4D 17.66={p4d_1766_128_stat}", flush=True)
-    print(f"  Pure-4D cliff bracket: peeling <=13.39, drifting 14.64-16.20 (48ep), 128ep stationary >= {p4d_hi_stat:.2f}", flush=True)
+    p4d_hi_stat = 17.66 if p4d_1766_128_stat == "stationary_alive" else None
+    print(
+        f"  Governing longest-run checks: "
+        f"10.50(128)={a4_audit['SU5_conv_xi10.50_128ep']['stationarity_status']}, "
+        f"11.50(256)={a4_audit['SU5_conv_xi11.50_256ep']['stationarity_status']}, "
+        f"12.50(128)={a4_audit['SU5_conv_xi12.50_128ep']['stationarity_status']}, "
+        f"13.39(128)={a4_audit['SU5_conv_xi13.39_128ep']['stationarity_status']}, "
+        f"17.66(128)={a4_audit['SU5_conv_xi17.66_128ep']['stationarity_status']} | "
+        f"Pure4D 17.66(128)={p4d_1766_128_stat}",
+        flush=True,
+    )
+    print(f"  Verified stationary Full-5D window (longest-run-governs): [{f5d_stat_min_xi:.2f}, {f5d_stat_max_xi:.2f}]", flush=True)
 
     def _cliff_status_full5d_pert(xi_val: float) -> str:
-        # Perturbative Full-5D window: >= 11.50 (48ep stationary; 128ep gently settles 45.49->44.70); (9.60, 11.50) cliff/non-pert; <=9.60 peeling/dead
-        if xi_val >= 11.50:
-            return "clears_11p5_pert"
+        # Verified stationary perturbative Full-5D window (longest-run-governs, R4-M1!)
+        if xi_val >= f5d_stat_min_xi:
+            return f"clears_{f5d_stat_min_xi:.2f}_full5d_stat"
         if xi_val > 9.60:
-            return "cliff_or_nonpert_9p6_11p5"
+            return f"drifting_or_cliff_9p6_{f5d_stat_min_xi:.2f}"
         return "below_9p6_dead"
 
     def _cliff_status_pure4d(xi_val: float) -> str:
-        if xi_val >= p4d_hi_stat:
+        if p4d_hi_stat is not None and xi_val >= p4d_hi_stat:
             return "clears_pure4d_17p66_128ep_stat"
         if xi_val > p4d_lo_dead:
-            return "drifting_or_unres_pure4d_13p39_17p66"
+            return "drifting_or_unres_pure4d_gt13p39"
         return "below_pure4d_13p39_peeling"
 
     entries = [
@@ -879,8 +913,8 @@ def main() -> None:
             "xi_283_bclear": float(xi_283),
             "xi_29p07_unred_WitB": float(xi_2907),
             "clears_10p5_full5d_nominal": bool(xi_580 > 10.50),
-            "clears_11p5_full5d_pert_nominal": bool(xi_580 >= 11.50),
-            "clears_11p5_full5d_pert_AJL": bool(xi_ajl20 >= 11.50),
+            "clears_verified_full5d_stat_nominal": bool(xi_580 >= f5d_stat_min_xi),
+            "clears_verified_full5d_stat_AJL": bool(xi_ajl20 >= f5d_stat_min_xi),
             "cliff_status_full5d_pert_nominal": _cliff_status_full5d_pert(xi_580),
             "cliff_status_full5d_pert_AJL": _cliff_status_full5d_pert(xi_ajl20),
             "cliff_status_pure4d_nominal": _cliff_status_pure4d(xi_580),
@@ -963,10 +997,11 @@ def main() -> None:
     }
     max_coeff_diff_vs_084 = float(max(v for k, v in coeff_diffs.items() if k != "S3b_end_to_end_inv_alpha_top_diff"))
 
-    # Exact PDG 2024 vs PDG 2022 vs hybrid-2022/2024 check (R3-m10!):
-    # - Archived exp_lp084 hybrid: aEM^-1(MZ)=127.951 (PDG22), sin2W=0.23122 (PDG24), as=0.1180 (PDG24), mt=172.69 (PDG22)
-    # - Exact PDG 2024: aEM^-1(MZ)=127.930(8), sin2W=0.23122(3), as=0.1180(9), mt=172.57 GeV
-    # - Exact PDG 2022: aEM^-1(MZ)=127.951(9), sin2W=0.23121(4), as=0.1179(9), mt=172.69 GeV
+    # Exact PDG 2024 vs PDG 2022 vs archived hybrid EXP-LP-084 check (R3-m10 & R4-m5!):
+    # - Archived exp_lp084 adopted baseline: aEM^-1(MZ)=127.951(9) [PDG 2022], m_t=172.69 [PDG 2022],
+    #   alpha_s=0.1180(9) [PDG 2024], sin2W=0.23122(3) [adopted EXP-LP-084 target / PDG 2018-2020].
+    # - Exact PDG 2024: aEM^-1(MZ)=127.930(8), sin2W_MSbar(MZ)=0.23129(4), alpha_s=0.1180(9), m_t=172.57 GeV
+    # - Exact PDG 2022: aEM^-1(MZ)=127.951(9), sin2W_MSbar(MZ)=0.23121(4), alpha_s=0.1179(9), m_t=172.69 GeV
     def _run_s3b_inputs(ia_em_mz_v: float, s2w_v: float, as_v: float, mt_v: float):
         ia1 = (3.0 / 5.0) * ia_em_mz_v * (1.0 - s2w_v)
         ia2 = ia_em_mz_v * s2w_v
@@ -978,11 +1013,11 @@ def main() -> None:
         rge_v = PiecewiseRGE(make_segs_S3b(mu_v, m_t_lo=mt_v), y0_mt=y0, delta_mz_to_mt=DELTA_MZ_TO_MT, m_t_gev=mt_v)
         return mu_v, rge_v
 
-    mu_S3b_24, rge_S3b_24 = _run_s3b_inputs(127.930, 0.23122, 0.1180, 172.57)
+    mu_S3b_24, rge_S3b_24 = _run_s3b_inputs(127.930, 0.23129, 0.1180, 172.57)
     mu_S3b_22, rge_S3b_22 = _run_s3b_inputs(127.951, 0.23121, 0.1179, 172.69)
     pdg2024_shift = {
         "inputs_hybrid_084": {"inv_alpha_em_MZ": 127.951, "sin2_thetaW": 0.23122, "alpha_s": 0.1180, "m_t_GeV": 172.69},
-        "inputs_pdg2024": {"inv_alpha_em_MZ": 127.930, "sin2_thetaW": 0.23122, "alpha_s": 0.1180, "m_t_GeV": 172.57},
+        "inputs_pdg2024": {"inv_alpha_em_MZ": 127.930, "sin2_thetaW": 0.23129, "alpha_s": 0.1180, "m_t_GeV": 172.57},
         "inputs_pdg2022": {"inv_alpha_em_MZ": 127.951, "sin2_thetaW": 0.23121, "alpha_s": 0.1179, "m_t_GeV": 172.69},
         "S3b_hybrid_mu_U": mu_S3b, "S3b_pdg2024_mu_U": mu_S3b_24, "S3b_pdg2022_mu_U": mu_S3b_22,
         "S3b_hybrid_inv_alpha_U": rge_S3b.upward["inv_alpha_mean"],
@@ -1228,11 +1263,12 @@ def main() -> None:
               f"ahc(muU)={eng_b.upward['alpha_hc_top']:.4f} | "
               f"EXACT W6(b0=16/3) aEM={dn_w6_b16['inv_alpha_em_0']:.2f} s2w={dn_w6_b16['sin2_thetaW_MZ']:.5f} as={dn_w6_b16['alpha_s_MZ']:.4f}", flush=True)
 
-    # All spectra 4D dim-6 proton lifetimes stored explicitly (R3-m2!)
+    # All spectra 4D dim-6 proton lifetimes stored explicitly (R3-m2 & R4-m4!)
     s0_up_084 = d84["part1_active_two_stage_spectra"]["S0_WitnessB_Control"]
     s1_up_084 = d84["part1_active_two_stage_spectra"]["S1_PureSM_NeutralSp4"]
     s2a_up_084 = d84["part1_active_two_stage_spectra"]["S2a_SM_CompleteSU5_Sp4"]
     s3a_up_084 = d84["part1_active_two_stage_spectra"]["S3a_WarpedAdS5_PureSM"]
+    s4_up_084 = d84["part1_active_two_stage_spectra"]["S4_Unified_Sp4_55bar_TopPartner_Warped"]
     all_proton_lifetimes_4d_yr = {
         "S0_WitnessB": tau_p_4d(s0_up_084["mu_top_GeV"], s0_up_084["inv_alpha_mean"]),
         "S1_PureSM": tau_p_4d(s1_up_084["mu_top_GeV"], s1_up_084["inv_alpha_mean"]),
@@ -1242,18 +1278,21 @@ def main() -> None:
         "S3b_active_QD": tau_p_4d(mu_S3b, rge_S3b.upward["inv_alpha_mean"]),
         "S3b_alt_QU": tau_p_4d(mu_QU, rge_QU.upward["inv_alpha_mean"]),
         "S3b_alt_QUD": tau_p_4d(mu_QUD, rge_QUD.upward["inv_alpha_mean"]),
+        "S4_arch_084": tau_p_4d(s4_up_084["mu_top_GeV"], s4_up_084["inv_alpha_mean"]),
         "S4A_confining_ahc1": s4a_scan["ahc_1p0"]["tau_p_4D_yr"],
         "S4B_marginal_ahc015": s4b_scan["ahc_0p15"]["tau_p_4D_yr"],
     }
 
-    # --- COMPLETE CONVENTION-CLOSED 48/128-EPOCH DOWNWARD SHOWDOWN ON S3b (EXACT b0=32/3 PRIMARY + 31/3 PROXY!) ---
-    print("\n=== PART D2: Complete 48/128-Epoch Downward Showdown (Exact b0=32/3 Primary, P_4D vs P_h_mean) ===", flush=True)
+    # --- COMPLETE CONVENTION-CLOSED 48/128/256-EPOCH DOWNWARD SHOWDOWN ON S3b (EXACT b0=32/3 PRIMARY + 31/3 PROXY!) ---
+    print("\n=== PART D2: Complete 48/128/256-Epoch Downward Showdown (Exact b0=32/3 Primary, P_4D vs P_h_mean) ===", flush=True)
     conv_showdown = {}
     conv_tags = [
         "SU5_conv_xi9.60", "SU5_conv_xi10.50", "SU5_conv_xi11.50", "SU5_conv_xi12.50",
         "SU5_conv_xi13.39", "SU5_conv_xi14.64", "SU5_conv_xi16.20", "SU5_conv_xi17.66",
         "SU5_conv_xi10.50_64ep", "SU5_conv_xi13.39_64ep",
-        "SU5_conv_xi10.50_128ep", "SU5_conv_xi11.50_128ep", "SU5_conv_xi13.39_128ep", "SU5_conv_xi13.39_2xSweeps",
+        "SU5_conv_xi10.50_128ep", "SU5_conv_xi11.50_128ep", "SU5_conv_xi11.50_256ep",
+        "SU5_conv_xi12.50_128ep", "SU5_conv_xi13.39_128ep", "SU5_conv_xi17.66_128ep",
+        "SU5_conv_xi13.39_2xSweeps",
         "SU5_conv_Pure4D_xi13.39", "SU5_quench_Pure4D_xi13.39",
         "SU5_conv_Pure4D_xi14.64", "SU5_conv_Pure4D_xi16.20",
         "SU5_conv_Pure4D_xi17.66", "SU5_conv_Pure4D_xi17.66_128ep",
@@ -1304,6 +1343,8 @@ def main() -> None:
             "alpha_em_seed_se": float(aem_se),
             "landau_pole_P4d": (dn_curve_orb is None),
             "landau_pole_Ph_meas": (dn_meas_orb is None),
+            "nonpert_P4d_as_gt_0p5": bool(dn_curve_orb is None or dn_curve_orb["alpha_s_MZ"] > 0.5),
+            "nonpert_Ph_meas_as_gt_0p5": bool(dn_meas_orb is None or dn_meas_orb["alpha_s_MZ"] > 0.5),
         }
         s_p4 = (f"{dn_curve_orb['inv_alpha_em_0']:.2f} ({dn_curve_orb['err_alpha_em_0_pct']:+.2f}%, s2w={dn_curve_orb['sin2_thetaW_MZ']:.5f}, as={dn_curve_orb['alpha_s_MZ']:.4f})"
                 if dn_curve_orb else "LANDAU")
@@ -1363,31 +1404,53 @@ def main() -> None:
         uv_w = slab_uv(6, ia_w6_bare, P_w6, a5_mu, b0_g, b1_g)
         w6_s4a_orb[lbl] = {"inv_alpha_U_univ": uv_w["inv_alpha_U_univ"], "down_orb": eng_s4a_1.predict_downward(*uv_w["inv_alpha_U_plus_orb"])}
 
-    # --- NATIVE AUDITED SYSTEMATICS BUDGET OVER PERTURBATIVE STATIONARY WINDOW [11.50, 17.66] (R3-M3!) ---
-    pert_xis = ["SU5_conv_xi11.50", "SU5_conv_xi12.50", "SU5_conv_xi13.39",
-                "SU5_conv_xi14.64", "SU5_conv_xi16.20", "SU5_conv_xi17.66"]
+    # --- NATIVE AUDITED SYSTEMATICS BUDGET OVER VERIFIED STATIONARY PERTURBATIVE WINDOW (R4-M1!) ---
+    # Longest-run-governs: select every Full-5D xi whose longest run is stationary_alive AND perturbative (alpha_s <= 0.5)
+    pert_xis = [
+        tg for xi_v, tg in governing_full5d_tags
+        if a4_audit[tg]["stationarity_status"] == "stationary_alive"
+        and not conv_showdown[tg]["nonpert_P4d_as_gt_0p5"]
+    ]
+    pert_xis_vals = [float(a4_audit[tg]["xi"]) for tg in pert_xis]
     all_xis_with_1050 = ["SU5_conv_xi10.50"] + pert_xis
     pert_aem = [conv_showdown[t]["down_P4d_plus_orb"]["inv_alpha_em_0"] for t in pert_xis]
+    pert_aem_ph = [
+        conv_showdown[t]["down_Ph_meas_plus_orb"]["inv_alpha_em_0"]
+        for t in pert_xis
+        if not conv_showdown[t]["nonpert_Ph_meas_as_gt_0p5"]
+    ]
     all_aem = [conv_showdown[t]["down_P4d_plus_orb"]["inv_alpha_em_0"] for t in all_xis_with_1050]
     xi_win_half_pert_pct = 0.5 * (max(pert_aem) - min(pert_aem)) / INV_ALPHA_0 * 100.0
     xi_win_half_incl1050_pct = 0.5 * (max(all_aem) - min(all_aem)) / INV_ALPHA_0 * 100.0
 
-    # Native 128-ep / 48-ep staple definition (Pure-4D vs Full-5D at xi=17.66; 128-ep Pure-4D if alive!)
+    # Native MATCHED 128-ep staple definition (Full-5D 128-ep vs Pure-4D 128-ep at xi=17.66; R4-M1!)
     aem_full5d_p3 = conv_showdown["SU5_conv_xi13.39"]["down_P4d_plus_orb"]["inv_alpha_em_0"]
-    aem_full5d_1766 = conv_showdown["SU5_conv_xi17.66"]["down_P4d_plus_orb"]["inv_alpha_em_0"]
+    aem_full5d_p3_128 = conv_showdown["SU5_conv_xi13.39_128ep"]["down_P4d_plus_orb"]["inv_alpha_em_0"]
+    aem_full5d_1766_48 = conv_showdown["SU5_conv_xi17.66"]["down_P4d_plus_orb"]["inv_alpha_em_0"]
+    aem_full5d_1766_128 = conv_showdown["SU5_conv_xi17.66_128ep"]["down_P4d_plus_orb"]["inv_alpha_em_0"]
     aem_pure4d_1766_48 = conv_showdown["SU5_conv_Pure4D_xi17.66"]["down_P4d_plus_orb"]["inv_alpha_em_0"] if conv_showdown["SU5_conv_Pure4D_xi17.66"]["down_P4d_plus_orb"] else None
     aem_pure4d_1766_128 = conv_showdown["SU5_conv_Pure4D_xi17.66_128ep"]["down_P4d_plus_orb"]["inv_alpha_em_0"] if conv_showdown["SU5_conv_Pure4D_xi17.66_128ep"]["down_P4d_plus_orb"] else None
-    staple_conv48_xi1766_pct = (abs(aem_full5d_1766 - aem_pure4d_1766_48) / INV_ALPHA_0 * 100.0) if aem_pure4d_1766_48 is not None else None
-    staple_conv128_xi1766_pct = (abs(aem_full5d_1766 - aem_pure4d_1766_128) / INV_ALPHA_0 * 100.0) if aem_pure4d_1766_128 is not None else None
-    staple_use_pct = staple_conv128_xi1766_pct if staple_conv128_xi1766_pct is not None else staple_conv48_xi1766_pct
+    staple_conv48_xi1766_pct = (abs(aem_full5d_1766_48 - aem_pure4d_1766_48) / INV_ALPHA_0 * 100.0) if aem_pure4d_1766_48 is not None else None
+    staple_conv128_matched_xi1766_pct = (abs(aem_full5d_1766_128 - aem_pure4d_1766_128) / INV_ALPHA_0 * 100.0) if aem_pure4d_1766_128 is not None else None
+    staple_use_pct = staple_conv128_matched_xi1766_pct if staple_conv128_matched_xi1766_pct is not None else staple_conv48_xi1766_pct
 
-    # Exact tadpole plaquette shift across ALL 6 perturbative stationary points [11.50, 17.66] (R3-m1!)
+    # Exact tadpole plaquette shift across verified stationary perturbative points (excluding non-pert P_h alpha_s > 0.5!)
     tadpole_shifts_pert = {}
     for t in pert_xis:
-        d_p4 = conv_showdown[t]["down_P4d_plus_orb"]["inv_alpha_em_0"]
-        d_ph = conv_showdown[t]["down_Ph_meas_plus_orb"]["inv_alpha_em_0"]
-        tadpole_shifts_pert[t] = float(abs(d_p4 - d_ph) / INV_ALPHA_0 * 100.0)
-    tadpole_P_prescr_pct = tadpole_shifts_pert["SU5_conv_xi13.39"]
+        if not conv_showdown[t]["nonpert_Ph_meas_as_gt_0p5"]:
+            d_p4 = conv_showdown[t]["down_P4d_plus_orb"]["inv_alpha_em_0"]
+            d_ph = conv_showdown[t]["down_Ph_meas_plus_orb"]["inv_alpha_em_0"]
+            tadpole_shifts_pert[t] = float(abs(d_p4 - d_ph) / INV_ALPHA_0 * 100.0)
+    # Report tadpole shift at 48-ep P3 (benchmark) AND 128-ep P3
+    tadpole_P_prescr_48_pct = float(abs(
+        conv_showdown["SU5_conv_xi13.39"]["down_P4d_plus_orb"]["inv_alpha_em_0"]
+        - conv_showdown["SU5_conv_xi13.39"]["down_Ph_meas_plus_orb"]["inv_alpha_em_0"]
+    ) / INV_ALPHA_0 * 100.0)
+    tadpole_P_prescr_128_pct = float(abs(
+        conv_showdown["SU5_conv_xi13.39_128ep"]["down_P4d_plus_orb"]["inv_alpha_em_0"]
+        - conv_showdown["SU5_conv_xi13.39_128ep"]["down_Ph_meas_plus_orb"]["inv_alpha_em_0"]
+    ) / INV_ALPHA_0 * 100.0)
+    tadpole_P_prescr_pct = tadpole_P_prescr_128_pct
     tadpole_P_min_pct = float(min(tadpole_shifts_pert.values()))
     tadpole_P_max_pct = float(max(tadpole_shifts_pert.values()))
 
@@ -1460,8 +1523,10 @@ def main() -> None:
 
     sys_budget = {
         "pdg_mz_precision_pct": pdg_mz_pct,
-        "flat_pert_surviving_xi_window": [11.50, 17.66],
+        "governing_pert_stationary_tags": pert_xis,
+        "flat_pert_surviving_xi_window": [float(min(pert_xis_vals)), float(max(pert_xis_vals))],
         "flat_pert_aem_window_P4d": [float(min(pert_aem)), float(max(pert_aem))],
+        "flat_pert_aem_window_Ph_meas_pert": [float(min(pert_aem_ph)), float(max(pert_aem_ph))] if pert_aem_ph else [],
         "flat_pert_aem_err_window_pct": [
             float(100.0 * (min(pert_aem) - INV_ALPHA_0) / INV_ALPHA_0),
             float(100.0 * (max(pert_aem) - INV_ALPHA_0) / INV_ALPHA_0),
@@ -1469,9 +1534,12 @@ def main() -> None:
         "flat_pert_xi_window_halfwidth_pct": float(xi_win_half_pert_pct),
         "flat_incl1050_xi_window_halfwidth_pct": float(xi_win_half_incl1050_pct),
         "flat_conv48_staple_def_xi17.66_pct": float(staple_conv48_xi1766_pct) if staple_conv48_xi1766_pct is not None else None,
-        "flat_conv128_staple_def_xi17.66_pct": float(staple_conv128_xi1766_pct) if staple_conv128_xi1766_pct is not None else None,
+        "flat_conv128_matched_staple_def_xi17.66_pct": float(staple_conv128_matched_xi1766_pct) if staple_conv128_matched_xi1766_pct is not None else None,
+        "flat_staple_is_lower_bound": bool(p4d_1766_128_stat != "stationary_alive"),
         "flat_staple_used_in_quad_pct": float(staple_use_pct),
         "flat_arch075_staple_def_xi20_pct": flat_staple_075_pct,
+        "flat_tadpole_P4d_vs_Ph_meas_xi13.39_128ep_pct": float(tadpole_P_prescr_128_pct),
+        "flat_tadpole_P4d_vs_Ph_meas_xi13.39_48ep_pct": float(tadpole_P_prescr_48_pct),
         "flat_tadpole_P4d_vs_Ph_meas_xi13.39_pct": float(tadpole_P_prescr_pct),
         "flat_tadpole_P4d_vs_Ph_meas_pert_range_pct": [tadpole_P_min_pct, tadpole_P_max_pct],
         "flat_tadpole_shifts_by_xi_pct": tadpole_shifts_pert,
@@ -1502,11 +1570,12 @@ def main() -> None:
         "warped_s4a_uv_incl_ratio_vs_PDG": float(w6_s4a_uv_incl_quad_pct / pdg_mz_pct),
         "unquantified_structural_caveats": [
             "Finite 4D volume L=3 vs L>=6",
-            "UV cutoff regime a_4*mu_U in [4.01, 6.16] > pi",
+            f"UV cutoff regime a_4*mu_U in [{math.pi*min(pert_xis_vals)/9.0:.2f}, {math.pi*max(pert_xis_vals)/9.0:.2f}] > pi",
             "Discrete slice number N_5=9 (pm 1 slice shifts alpha_bare^-1 by ~pm 11-12%)",
         ],
     }
-    print(f"  Budget (exact b0=32/3, 24/3; pert [11.50,17.66]): flat slab={flat_pert_slab_quad_pct:.2f}%, UV-incl={flat_pert_uv_incl_quad_pct:.2f}% | "
+    print(f"  Budget (exact b0=32/3, 24/3; verified stat [{min(pert_xis_vals):.2f},{max(pert_xis_vals):.2f}]): "
+          f"flat slab={flat_pert_slab_quad_pct:.2f}%, UV-incl={flat_pert_uv_incl_quad_pct:.2f}% | "
           f"warped S4A core={w6_s4a_core_pct:.2f}%, UV-incl={w6_s4a_uv_incl_quad_pct:.2f}% ({w6_s4a_uv_incl_quad_pct/pdg_mz_pct:.0f}x PDG)", flush=True)
 
     # Consistent UNREDUCED Planck unit scale reconciliation (R3-M1 & R3-m6!)
@@ -1540,8 +1609,11 @@ def main() -> None:
         "ratio_P3deb_to_S3b": inv_a5_P3_deb / inv_a5_S3b,
         "a4_muU_P2_N9": math.pi * (5.80 / p2_pool["a_lPl_A2_eq"]) / 9.0,
         "a4_muU_P3_N9": math.pi * (5.80 / p3_pool["a_lPl_A2_eq"]) / 9.0,
-        "a4_muU_pert_window_N9": [math.pi * 11.50 / 9.0, math.pi * 17.66 / 9.0],
+        "a4_muU_pert_window_N9": [math.pi * min(pert_xis_vals) / 9.0, math.pi * max(pert_xis_vals) / 9.0],
         "a4_muU_full_window_10p5_N9": [math.pi * 10.50 / 9.0, math.pi * 17.66 / 9.0],
+        "verified_full5d_stat_min_xi": f5d_stat_min_xi,
+        "a5_over_lPl_full5d_stat_threshold_rho5p80": 5.80 / f5d_stat_min_xi,
+        "a5_over_lPl_full5d_stat_threshold_AJL20": 5.80 / (1.20 * f5d_stat_min_xi),
     }
 
     # Complete tracked SHA-256 table (including EXP-LP-072 & EXP-LP-075 engine sources per R3-m2/m12!)
@@ -1596,7 +1668,9 @@ def main() -> None:
         },
         "part_b_convention_closed_and_48ep_a4_audit": a4_audit,
         "part_c_route2_and_casimir": {
-            "pure4d_cliff_bracket_48ep": [p4d_lo_dead, p4d_hi_stat],
+            "verified_full5d_stationary_window": [f5d_stat_min_xi, f5d_stat_max_xi],
+            "pure4d_cliff_bracket_128ep": [p4d_lo_dead, p4d_hi_stat],
+            "pure4d_xi17p66_128ep_status": p4d_1766_128_stat,
             "conventions_table_18": route2_rows,
             "scale_reconciliation": scale_recon,
             "casimir_audit": casimir_audit,
