@@ -325,6 +325,7 @@ def analyze_pooled_vs_within_centered(m78, reps: list[dict]) -> dict:
     _, al_A2_w = gn_al(fp_w["k1_V3_A_2d"])
     _, al_A2_w_deb = gn_al(h_w * fp_w["k1_V3_A_2d"])
     _, al_B2_w = gn_al(fp_w["k1_V3_B_2d"])
+    _, al_B2_w_deb = gn_al(h_w * fp_w["k1_V3_B_2d"])
 
     regge = solve_bare_regge_alpha(reps[0]["kappa0"], reps[0]["delta"], float(np.mean([r["K4_crit"] for r in reps])), xi_mean)
     fac_bare_N4s0 = (1.0 + xi_mean) ** 0.5
@@ -372,6 +373,9 @@ def analyze_pooled_vs_within_centered(m78, reps: list[dict]) -> dict:
             "a_lPl_A2_bareC4_N4s0": al_A2_w * fac_bare_N4s0 if math.isfinite(al_A2_w) else float("nan"),
             "a_lPl_A2_deb_eq": al_A2_w_deb,
             "a_lPl_B2_eq": al_B2_w,
+            "a_lPl_B2_deb_eq": al_B2_w_deb,
+            "blob_slices": [int(x) for x in blob_idx],
+            "core_slices": [int(x) for x in core_20],
             "dAIC_4d_minus_2d": fp_w["dAIC_4d_minus_2d"],
         },
         "per_replica_summary": {
@@ -385,6 +389,46 @@ def analyze_pooled_vs_within_centered(m78, reps: list[dict]) -> dict:
         },
         "replicas": per_rep_clean,
     }
+
+
+def sanitize_json(obj):
+    if isinstance(obj, float):
+        return obj if math.isfinite(obj) else None
+    if isinstance(obj, dict):
+        return {k: sanitize_json(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [sanitize_json(v) for v in obj]
+    return obj
+
+
+def compute_bare_regge_benchmarks() -> dict:
+    d69 = json.loads((RES_DIR / "exp_lp069_results.json").read_text())
+    d70 = json.loads((RES_DIR / "exp_lp070_results.json").read_text())
+    ajl8 = d69["part1_ajl_positive_control"]["minisuperspace_T40_8k_cov"]
+    ajl96 = d70["part1_large_volume_cds"]["ajl_96k"]
+    coh8 = d69["part2_coherence_lattice_point"]["coh_T40_8k_cov"]
+    coh16 = d69["part2_coherence_lattice_point"]["coh_T60_16k"]
+    coh112 = d70["part1_large_volume_cds"]["coh57_112k"]
+    specs = [
+        ("ajl_8k_069_own_xi", "exp_lp069:ajl_T40_8k_cov (N4=18008)", 2.2, 0.6, float(ajl8["K4_crit"]), float(ajl8["N32_over_N41"]), True),
+        ("ajl_8k_069_K4_with_ajl362k_xi", "exp_lp069:ajl_T40_8k_cov K4_crit + AJL 2008 362k xi=(362-160)/160=1.2625", 2.2, 0.6, float(ajl8["K4_crit"]), 1.2625, True),
+        ("ajl_96k_070_own_xi", "exp_lp070:ajl_96k (N4=214863)", 2.2, 0.6, float(ajl96["K4_crit"]), float(ajl96["N32_over_N41"]), True),
+        ("coh57_8k_069_own_xi", "exp_lp069:coh_T40_8k_cov (N4=14948)", 3.1270655409674277, 0.6478721837015751, float(coh8["K4_crit"]), float(coh8["N32_over_N41"]), False),
+        ("coh57_16k_069_own_xi", "exp_lp069:coh_T60_16k (N4=30864)", 3.1270655409674277, 0.6478721837015751, float(coh16["K4_crit"]), float(coh16["N32_over_N41"]), False),
+        ("coh57_112k_070_own_xi", "exp_lp070:coh57_112k (N4=207878)", 3.1270655409674277, 0.6478721837015751, float(coh112["K4_crit"]), float(coh112["N32_over_N41"]), False),
+    ]
+    out = {}
+    for key, src, k0, delta, k4c, xi, is_ajl in specs:
+        res = solve_bare_regge_alpha(k0, delta, k4c, xi)
+        entry = {"source": src, "kappa0": k0, "delta": delta, "K4_crit": k4c, "xi": xi, **res}
+        if is_ajl:
+            gn = math.sqrt(res["C4_tilde_regge"]) * (0.7235 ** 2) / (3.0 * math.sqrt(6.0) * 0.038)
+            entry["ajl_closure_G_N_over_a2"] = gn
+            entry["ajl_closure_lPl_over_a"] = math.sqrt(gn)
+            entry["ajl_closure_a_over_lPl"] = 1.0 / math.sqrt(gn)
+            entry["ajl_closure_R_over_a_N41_160k"] = (3.0 * res["C4_tilde_regge"] * 160000.0 / (8.0 * math.pi ** 2)) ** 0.25
+        out[key] = entry
+    return out
 
 
 def main():
@@ -471,10 +515,11 @@ def main():
     final_out = {
         "script": "papers/07b_living_4d_simplicial_gravity/run_r3_within_replica_audit_07b.py",
         "elapsed_s": round(time.time() - t_start, 2),
+        "part0_bare_regge_solver_benchmarks": compute_bare_regge_benchmarks(),
         "part1_ds_batch_provenance_m10": ds_audit,
         "part2_within_replica_fss_audit": groups_out,
     }
-    OUT_PATH.write_text(json.dumps(final_out, indent=2))
+    OUT_PATH.write_text(json.dumps(sanitize_json(final_out), indent=2, allow_nan=False))
     print(f"\nSaved {OUT_PATH} in {final_out['elapsed_s']}s", flush=True)
 
 

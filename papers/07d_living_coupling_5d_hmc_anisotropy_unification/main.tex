@@ -1,0 +1,951 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[top=0.70in,bottom=0.70in,left=0.75in,right=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[hyphens]{url}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.}
+\makeatother
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citeblue,urlcolor=urlslate]{hyperref}
+
+\definecolor{linkblue}{HTML}{1B4965}
+\definecolor{citeblue}{HTML}{2C5F8A}
+\definecolor{urlslate}{HTML}{3D5A80}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.16em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.05}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.72}
+\emergencystretch=1.8em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\MSbar}{\overline{\mathrm{MS}}}
+\newcommand{\lPl}{\ell_{\mathrm{Pl}}}
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\Mplred}{M_{\mathrm{Pl,red}}}
+\newcommand{\MGUT}{M_{\mathrm{GUT}}}
+\newcommand{\MPQ}{M_{\mathrm{PQ}}}
+\newcommand{\LIR}{\Lambda_{\mathrm{IR}}}
+\newcommand{\Nself}{N_5^{\mathrm{self}}}
+\newcommand{\GeV}{\mathrm{GeV}}
+\newcommand{\TeV}{\mathrm{TeV}}
+\newcommand{\aEM}{\alpha_{\mathrm{EM}}}
+\newcommand{\aS}{\alpha_s}
+\newcommand{\aU}{\alpha_U}
+\newcommand{\ahc}{\alpha_{\mathrm{hc}}}
+\newcommand{\sW}{\sin^2\theta_W}
+\newcommand{\xigeom}{\xi_{\mathrm{geom}}}
+\newcommand{\xilat}{\xi_{\mathrm{lat}}}
+\newcommand{\xic}{\xi_c}
+\newcommand{\bVor}{b_{\mathrm{Vor}}}
+\newcommand{\kfree}{\kappa_c^{\mathrm{free}}}
+\newcommand{\kTI}{\kappa_c^{\mathrm{TI}}}
+\newcommand{\kint}{\kappa_c^{\mathrm{int}}}
+\newcommand{\DW}{D_W}
+\newcommand{\taup}{\tau(p \to e^+\pi^0)}
+\DeclareRobustCommand{\codeid}[1]{{\normalfont\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+
+\title{\textbf{The Living Coupling: Exact 5D Dynamical Pseudofermions, Sub-Planckian Slab Anisotropy, and Two-Stage Gauge Unification}}
+
+\author{Michael Sharpe\\[0.35em]
+\small\textit{Project 89 / Green Loom Association}}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We audit the dynamical coupling closure of a \emph{living} 5D lattice gauge theory---whose link couplings relax dynamically ($\dot{K}_e \neq 0$)---across dynamical fermions, ultraviolet anisotropy, and two-stage unification.
+Exact $N_f=6$ 5D $\SU(2)$ Hybrid Monte Carlo ($4^4\!\times\!4$, $40$ trajectories, acceptance $\ge 0.925$; self-tests $1.75\times 10^{-15}$ adjoint, $4.54\times 10^{-8}$ force) detects ordering ($+8.5\sigma,+8.0\sigma$ at $\kappa_P=0.24$) at $\bar{\eta}=1.82\pm 0.19$ over leading hopping ($\pm 0.21$ at $0.5$ corr.; reciprocity $[1.59,1.85]$; $\chi^2=12.45$, $4$ dof).
+Transferring onto $A_4\!\times\!N_5$ exposes a factor-$2$ Wilson projector mismatch in archived $16$-epoch slabs ($\kappa_W=0.20$).
+Convention-closed $48$- and $128$-epoch runs ($\kappa_W=0.12$, $3$ seeds) set Full-5D Cold $\SU(5)$ perturbative survival at $\xi\ge 11.50$ ($10.50$ drifts to a Landau pole by epoch $128$; Pure-4D stabilizes at $17.66$), collapse Hot starts, and kill $\SO(10)_{7,13}$ and $\SO(11)_8$ through $\xi=17.66$.
+Isotropic $\xi=1$ fails; $S^1/(\mathbb{Z}_2\!\times\!\mathbb{Z}_2')$ Casimir energy is repulsive untwisted ($+0.405$) and sign-ambiguous ($-0.118$ to $+0.144$, $L_5<a_4$) across parities.
+In unreduced Planck units, pairing free blocking $a_4/\lPl=5.80$ with Paper~07B's unequilibrated 4D CDT candidate leaves a $243\text{--}580\times$ scale gap ($a_4\mu_U=4.01\text{--}6.16>\pi$).
+Active two-loop running with vector-like $(Q,D)$ at $13.39\,\TeV$ and $A_5$ adjoints at $7.29\times 10^{11}\,\GeV$ cuts SM spread $5.1\times$ ($3.14\to 0.62$).
+With exact minimal-$\SU(5)$ UV running ($b_0^{\mathrm{GUT}}=32/3$), flat $N_5=9$ $\aEM^{-1}(0)$ spans $127.1\text{--}144.2$ ($\pm 15.9\text{--}16.3\%$); warped $6$-slice confining $\Sp(4)$ ($b_0^{\mathrm{GUT}}=8$) gives $129.01$ ($-5.85\%$, failing $\pm 2.72\text{--}3.13\%$, $+48\%$ $\aS$).
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+{\small\setlength{\parskip}{0pt}\vspace{-1.0em}\tableofcontents}
+\clearpage
+
+% ==============================================================================
+\section{Introduction and Summary of Results}
+\label{sec:intro}
+% ==============================================================================
+
+Five-dimensional non-Abelian lattice gauge theories on compact slabs and orbifolds~\cite{Wilson1974,FuNielsen1984,EjiriKuboMurata2000,DimopoulosFarakosKoutsoumbas2002,IrgesKnechtli2007,deForcrandKurkelaPanero2010,KnechtliLuzRago2012,AlbertiIrgesKnechtliMoir2015} offer a non-perturbative arena for extra-dimensional grand unification without supersymmetry~\cite{GeorgiGlashow1974,DienesDudasGherghetta1998,Pomarol2000,Kawamura2001,HallNomura2001,RandallSchwartz2001,GoldbergerRothstein2002,AgasheDelgadoSundrum2002}.
+In conventional lattice gauge theory, bare link couplings are static external parameters ($\dot{\beta}_e = 0$): one dials $\beta$ across a bulk transition externally and matches to a phenomenological four-dimensional desert.
+In the Coherence Lattice programme~\cite{Sharpe2026Archive,Sharpe2026Paper07A,Sharpe2026Paper07B,Sharpe2026Paper07C} (unpublished companion preprints of this four-paper quartet), the microscopic substrate is instead \emph{living}: every link coupling $K_e(t) \ge 0$ co-evolves with the gauge ensemble under alignment-coupled Coherence-Lattice Relaxation (\codeid{CliffordCLR}),
+\begin{equation}
+  \dot{K}_e \;=\; \eta_{\mathrm{CLR}}\!\left[\, c_e\, R_G(K_e) \;-\; \frac{2 K_e}{r_e} \,\right],
+  \qquad
+  r_{\mathrm{eff}} \;=\; c_e\, r_e,
+  \label{eq:clr_intro}
+\end{equation}
+where $\eta_{\mathrm{CLR}} > 0$ is the relaxation rate, $c_e \in [0,1]$ is the local gauge-invariant plaquette average touching link $e$, $R_G(K_e)$ is the exact finite-$N$ single-link group integral~\cite{BrowerRossiTan1981,Amos1974} (large-$N$ limits in~\cite{GrossWitten1980,Wadia1980}), and $r_e$ is the effective link coordination.
+Static or quenched lattices ($\dot{K}_e = 0$, $c_e \equiv 1$, or $\kappa = 0$) serve throughout strictly as baseline controls.
+
+The first three standalone papers of this quartet left three quantitative closures open:
+\begin{itemize}
+  \item \textbf{Paper~07A (Living 5D Gauge--Flavor Slabs)~\cite{Sharpe2026Paper07A}} studied 5D $A_4 \times N_5$ living slabs, finding that boundary-peeling dynamics selects $\SU(5)$ ($N_5 = 9$) over minimal $\SO(10)$ ($N_5 = 7$) and $\SO(11)$ ($N_5 = 8$) above a bare anisotropy threshold $\xic$. However, bulk fermions entered only via a truncated leading-order hopping expansion, bare UV anisotropy $\xigeom$ was dialed externally, and downward $\aEM^{-1}(0)$ matching used an archived tuned desert curve (\emph{Witness-B}, $M_{\mathrm{thr}} = 22.27\,\TeV$, $\MGUT = 4.18\times 10^{17}\,\GeV$).
+  \item \textbf{Paper~07B (Living 4D Simplicial Gravity)~\cite{Sharpe2026Paper07B}} analyzed 4D Causal Dynamical Triangulations (CDT)~\cite{AmbjornJurkiewiczLoll2004,AmbjornGorlichJurkiewiczLoll2008,AmbjornJordanJurkiewiczLoll2011,AmbjornGorlichJurkiewiczKreienbuehlLoll2014,AmbjornGizbertStudnicki2017Cb,Loll2020Review} along a near-critical $C_{\mathrm{dS}}\text{--}C_b$ trajectory (\emph{Route~\#2}) in \emph{unreduced} Planck units $\lPl = \sqrt{G_N} = \Mpl^{-1}$ ($\Mpl = 1.22089\times 10^{19}\,\GeV$), obtaining an \emph{unequilibrated sub-Planckian candidate} spacing $a/\lPl = 0.604$ ($P_2$, matched-window $128\mathrm{k}$ span $[0.40, 0.82]$) to $0.433$ ($P_3$, span $[0.328, 0.545]$), an explicit $C_b$ Binder caveat, and a possible $+20\%$ calibration offset relative to~\cite{AmbjornGorlichJurkiewiczLoll2008}.
+  \item \textbf{Paper~07C (Living Vacuum Cosmology)~\cite{Sharpe2026Paper07C}} found that on warped $\mathrm{AdS}_5$~\cite{RandallSundrum1999} a 1D $A_4$ mean-field living wall self-terminates at $\Nself = 6$ ($k L_1 = 14.844$, $\MPQ = 7.292\times 10^{11}\,\GeV$), anchored to a Stage-2 composite-Higgs scale $\LIR = 13.387\,\TeV$ ($f_H = 6.693\,\TeV$), and passes five cosmological gates via a 5D $\U(1)_{\mathrm{PQ}}$ Wilson-line axion (Branch~B4), without yet confronting warped $\Nself = 6$ against two-loop gauge unification and low-energy $(\aEM^{-1}(0), \sW(M_Z), \aS(M_Z))$~\cite{PDG2022,PDG2024,CODATA2022}.
+\end{itemize}
+
+This paper completes the four-paper quartet alongside the Master Verification Archive~\cite{Sharpe2026Archive}, auditing all three open closures with compiled-C HMC and heatbath Monte Carlo, two-loop Machacek--Vaughn RGEs~\cite{MachacekVaughn1983,MachacekVaughn1984,MachacekVaughn1985}, and Lean~4 formal checks~\cite{MouraUllrich2021}, with zero neural networks or black-box surrogates.
+Crucially, independent first-principles cross-checks exposed four non-trivial flaws in the archived exploratory scripts (\codeid{EXP-LP-072}, \codeid{EXP-LP-083}, and \codeid{EXP-LP-084}) that we quantify and repair transparently via a deterministic standalone audit (\codeid{run\_supplemental\_audit\_07d.py}):
+\begin{enumerate}
+  \item \textbf{Wilson-projector convention mismatch, $16$-epoch transient bias, and alignment-dependent cliffs in $A_4 \times N_5$ slabs.} Archived \codeid{EXP-LP-083} Part~1C evaluated an unhalved-projector hopping formula at $\kappa_W = 0.20$ (equivalent to half-projector $\kappa_P = 0.40$, above free critical $\kappa_{c,P}^{\mathrm{free}} = 2/7$) for only $16$ outer epochs. Full $48$- and $128$-epoch convention-closed runs ($\kappa_W = 0.12 \leftrightarrow \kappa_P = 0.24$; $3$ seeds on all alive/borderline points) show that Full-5D $\xi = 10.50$ still drifts downward at epoch $128$ ($42.14 \to 40.36$, hitting a QCD Landau pole), moving the Full-5D perturbative surviving window to $\xi \in [11.50, 17.66]$ (while Pure-4D alignment peels at $\xi = 13.39$, drifts across $14.64\text{--}16.20$, and stabilizes only at $\xi = 17.66$ by epoch $128$), collapse $L=3$ Hot starts, and kill $\SO(10)_{N_5=7,13}$ and $\SO(11)_{N_5=8}$ through $\xi = 17.66$ under both Full-5D and Pure-4D alignments.
+  \item \textbf{Reduced-vs.-unreduced Planck unit mixing in archived Mechanism~A.} Paper~07B's CDT spacings $a_5/\lPl$ use \emph{unreduced} $\lPl = \sqrt{G_N}$, whereas archived \codeid{EXP-LP-072}/\codeid{083} took $5.80$ from reduced $\Mplred / \MGUT^{\mathrm{WitB}}$ (mixing units by $\sqrt{8\pi} = 5.013$ and referencing the retired Witness-B scale). Enforcing uniform unreduced $\lPl = \sqrt{G_N}$ throughout turns $\rho_4 \equiv a_4/\lPl$ into a free UV blocking input: $\rho_4 = 2.83$ fails everywhere, $\rho_4 = 5.80$ ($a_4^{-1} = 2.105\times 10^{18}\,\GeV$) sets our tested benchmark window ($243\text{--}580\times$ UV scale gap; $a_4\mu_U = 4.01\text{--}6.16 > \pi$), whereas consistent unreduced Witness-B ($\rho_4 = 29.07$) or $S_{3b}$ ($\rho_4 = 545$) pushes $\xigeom$ far above our tested $\xi \le 17.66$ range.
+  \item \textbf{Factor-of-$2$ hypercolor multiplicity mismatch and $B_{\mathrm{hc}}$ bug in archived \codeid{EXP-LP-084} $S_{2a}$ and $S_4$.} Repairing both yields two self-consistent completions: confining $S_{4A}$ ($n_W = 14$, $b_{\mathrm{hc}} = +19/3$, $B_{\mathrm{hc}} = +14.5$, $\bar{\alpha}_U^{-1} = 22.40$) and marginal Banks--Zaks $S_{4B}$ ($n_W = 24$, $b_{\mathrm{hc}} = +3.0$, $B_{\mathrm{hc}} = -48.0$, $\bar{\alpha}_U^{-1} = 6.40$).
+  \item \textbf{Divergent epistemic verdicts for flat vs.\ warped $\aEM^{-1}(0)$ under exact minimal-$\SU(5)$ UV running.} Using exact derived $b_0^{\mathrm{GUT}} = 32/3$ ($S_{3b}$), flat $N_5 = 9$ spans $\aEM^{-1}(0) = 127.09\text{--}144.22$ ($-7.26\%$ to $+5.24\%$) across the perturbative Full-5D window $\xi \in [11.50, 17.66]$ and is \emph{systematics-limited} (\codeid{INSIDE\_SYSTEMATICS}: $\pm 15.92\%$ slab-level / $\pm 16.31\%$ UV-inclusive audited quadrature), whereas warped $\Nself = 6$ on confining $S_{4A}$ (exact $b_0^{\mathrm{GUT}} = 24/3 = 8$) lands at $129.01$ ($-5.85\%$), \emph{failing both its $\pm 2.72\%$ core ($2.15\times$) and $\pm 3.13\%$ UV-inclusive ($1.87\times$) bands} while overshooting $\aS(M_Z)$ by $+48.0\%$.
+\end{enumerate}
+
+Tables~\ref{tab:concepts} and~\ref{tab:epistemic} summarize our disambiguated notation and full epistemic ledger.
+
+\begin{table}[tbp]
+\centering
+\caption{Core physical concepts, conventions, and disambiguated notation used throughout Paper~07D.}
+\label{tab:concepts}
+\scriptsize
+\renewcommand{\arraystretch}{1.07}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.65cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Symbol & Quantity & Definition, convention, and role in this paper \\
+\midrule
+$K_e(t),\; c_e,\; \eta_{\mathrm{CLR}}$ & Living coupling, alignment, rate & Dynamic coupling evolving via $\dot{K}_e = \eta_{\mathrm{CLR}}[c_e R_G(K_e) - 2K_e/r_e]$; $c_e \in [0,1]$ is the local plaquette average ($c_e \equiv 1,\; \dot{K}_e = 0$ is the static control). \\
+$r_e,\; r_{\mathrm{eff}}$ & Link coordination & On $A_4 \times N_5$, $r_s = 5 + n_v$ with $n_v = 1$ on walls ($r_{\mathrm{wall}} = 6$) and $n_v = 2$ in bulk ($r_{\mathrm{bulk}} = 7$); $r_{\mathrm{eff}} = c_e r_e$ collapses discontinuously below $r_{\mathrm{act}}(\SU(5)) = 3.656$ ($K_{\mathrm{peak}} = 0.786$). \\
+$\DW,\; \Pi_\pm,\; \kappa_P, \kappa_W$ & 5D Wilson--Dirac \& hopping map & Half-projector HMC uses $\Pi_\pm(\mu) = \frac{1}{2}(I \pm \gamma_\mu)$ with $\kappa_P$ ($\kappa_{c,P}^{\mathrm{free}} = 1/5$ on $\mathbb{Z}^5$, $2/7$ on $A_4\times N_5$); standard unhalved Wilson convention uses $\kappa_W = \kappa_P / 2$ ($\kappa_{c,W}^{\mathrm{free}} = 1/10$ on $\mathbb{Z}^5$, $1/7$ on $A_4\times N_5$). \\
+$\kint,\; \kTI$ & Interacting vs.\ tadpole $\kappa_c$ & $\kint$ is the spectral pinch of $\sigma_{\min}(\DW)$ on 5D $\SU(2)$ backgrounds; $\kTI = \kfree / u_0$ with weighted link mean $u_0 = \frac{4}{5} P_h^{1/4} + \frac{1}{5} P_v^{1/4}$. \\
+$(\eta_h, \eta_v),\; \bar{\eta}$ & All-orders / LO HMC dressing & Ratios $\Delta\beta_{h,v}^{\mathrm{HMC}} / \Delta\beta_{\mathrm{LO}}$ ($\Delta\beta_{\mathrm{LO}} = 12\kappa_P^4$ for $N_f=6$ $\SU(2)$) from inverting the quenched $2\times 2$ Jacobian $J = \partial(P_h,P_v)/\partial(\beta_h,\beta_v)$; $\bar{\eta} = \frac{1}{2}(\eta_h+\eta_v)$. \\
+$K_{\mathrm{wall}},\; K_{\mathrm{bulk}},\; \alpha_{\mathrm{bare}}^{-1}$ & Living slab observables & $K_{\mathrm{wall}} = \frac{1}{2}(K_h(0)+K_h(N_5{-}1))$, $K_{\mathrm{bulk}} = \frac{1}{N_5-2}\sum_{s=1}^{N_5-2} K_h(s)$, and $\alpha_{\mathrm{bare}}^{-1} = 4\pi\sqrt{5}(T_R/d_R)\sum_{s=0}^{N_5-1} K_h(s)$ ($=\frac{2\pi}{\sqrt{5}}\sum K_h$ for $\SU(5)$), set to $0$ upon wall collapse. \\
+$\rho_4,\; \xigeom,\; \bVor$ & Unreduced blocking \& anisotropy & Consistent unreduced $\lPl = \sqrt{G_N} = \Mpl^{-1}$ ($\Mpl = 1.221\times 10^{19}\,\GeV$) throughout: free UV blocking input $\rho_4 \equiv a_4/\lPl$ ($2.83$ bare clearance $b_{\mathrm{clear}}=64$; $5.80$ benchmark $b_{\mathrm{phys}}=\rho_4^4=1{,}132$ at $a_5=\lPl$), $\xigeom = \rho_4/(a_5/\lPl)$, induced $\bVor = \xigeom^4$. \\
+$\chi_{\mathrm{Cas}}$ & 1-loop 5D Casimir coeff. & Coefficient in $a_4^4 V_{\mathrm{Cas}}(\xi) = \chi_{\mathrm{Cas}} \xi^4$ on $S^1/(\mathbb{Z}_2\times\mathbb{Z}_2')$ ($\chi_{\mathrm{Cas}} = \frac{3\zeta(5)}{128\pi^2 N_5^4}(N_F^{\mathrm{eff}} - N_B^{\mathrm{eff}})$). \\
+$\LIR,\; \MPQ$ & Fixed two-stage scales & Imported from Paper~07C: Stage-2 confinement $\LIR = 13.387\,\TeV$ ($f_H = 6.693\,\TeV$) and Stage-1 warped wall $\MPQ = 7.292\times 10^{11}\,\GeV$ ($\Nself = 6$, $k L_1 = 14.844$). \\
+$S_0, S_1, S_{2a}^{\mathrm{cons}}, S_{3a}, S_{3b}, S_{4A}, S_{4B}$ & Two-loop RGE spectra & $S_0$: Witness-B control; $S_1$: pure SM; $S_{2a}^{\mathrm{cons}}$: SM + $n_W=14$ $\Sp(4)$; $S_{3a}$: SM + $Q$; $S_{3b}$: SM + $(Q,D)$ + $A_5$ adjoints; $S_{4A}$: $S_{3b}$ + confining $\Sp(4)$ ($n_W=14$); $S_{4B}$: $S_{3b}$ + conformal $\Sp(4)$ ($n_W=24$). \\
+$b_i^{\mathrm{SM}};\; b_{\mathrm{hc}}, b_0^{\mathrm{GUT}}$ & Beta sign conventions & SM couplings follow $d\alpha_i^{-1}/d\ln\mu = -b_i/(2\pi)$ ($b_1=41/10, b_2=-19/6, b_3=-7$; $b_i<0$ asymptotically free), whereas unified $\SU(5)$ ($b_0^{\mathrm{GUT}}$) and $\Sp(4)$ ($b_{\mathrm{hc}}, B_{\mathrm{hc}}$) follow $d\alpha^{-1}/d\ln\mu = +b_0/(2\pi) + B_0\alpha/(8\pi^2)$ ($b_0>0$ asymptotically free); $S_{4A}$ ($n_W=14$): $b_{\mathrm{hc}}=19/3, B_{\mathrm{hc}}=+14.5$; $S_{4B}$ ($n_W=24$): $b_{\mathrm{hc}}=3, B_{\mathrm{hc}}=-48.0$. \\
+$A_4^{\mathrm{lat}}$ vs.\ $A_5$; $\Delta_{\mathrm{CDT}}$ & Lattice vs.\ gauge/CDT symbols & $A_4$ denotes the 4D root lattice (4-Diamond); $A_5$ denotes the 5th gauge component (adjoint scalars at $\MPQ$). $\Delta_{\mathrm{CDT}}$ is the 4D CDT triangulation asymmetry parameter (distinct from coupling shifts $\Delta\beta, \Delta_{\mathrm{orb}}$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Epistemic ledger of Paper~07D findings, separating formal/exact results, transferred/repaired calculations, systematics-limited predictions, failures/negative controls, and open frontiers.}
+\label{tab:epistemic}
+\scriptsize
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}p{4.30cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.45cm} @{}}
+\toprule
+Investigation & Quantitative result & Scope, caveat, and physical firewall & Epistemic status \\
+\midrule
+Lean~4 Mod.~84 algebraic core & $3$ nodes, $24$ bridge conjuncts, $0$ \texttt{sorry}, classical axioms only & Parts~1--2 certify elementary algebraic identities ($\det(\DW^\dagger\DW)=\|\det\DW\|^2$, $\kTI$ antitonicity, $\xigeom$ brackets, complete-$\SU(5)$ invariance, strict $\sW$ concavity); Part~3 is \codeid{eft\_interface\_bridged} with analytic witness & Established (Formal Lean~4) \\
+5D Wilson--Dirac $\kint$ & Free per.\ $0.2000$; open $0.2107$; smooth $0.2148\text{--}0.2214$ ($+2.4\%$ to $+4.8\%$ above $\kTI$); rough $\beta=1.5$: $0.3341$ ($+39.8\%$ above $\kTI$) & Single-configuration $L=2,N_5=6$ $\SU(2)$ spectra; open-wall mode sits in domain-wall band $1/5 < \kappa_P < 1/3$; not measured directly at HMC $(1.6,2.4)$ or on $A_4$ slabs & Established ($L=2$ $\SU(2)$ Spectrum) \\
+Exact $N_f=6$ 5D $\SU(2)$ HMC & $L=4,N_5=4$ ($40$ traj., acc.\ $\ge 0.925$); $\Delta P(0.24)$: $+8.49\sigma, +8.00\sigma$ ($7.998\sigma$); $\bar{\eta}=1.82\pm 0.19$ ($\rho=0.5$: $\pm 0.21$; recip.\ $[1.59,1.85]$) & $2^4\!\times\!4$ adj.\ $1.75\times 10^{-15}$, force $4.54\times 10^{-8}$; $\kappa_P=0.22$ finite-stat.\ dip yields constant-fit $\chi^2 = 12.45$ ($4$ dof, $p=0.014$); parity-doubled 5D spinors & Established (Exact $\SU(2)$ HMC) \\
+Full 48/128-ep $A_4\!\times\!N_5$ slabs & Full-5D Cold $\SU(5)$ pert.\ window $\xi\in[11.50,17.66]$ ($P_3$: $48.36\pm 0.18$ at 48 ep, $48.63\pm 0.18$ at 128 ep; $\xi=10.50$ drifts to $40.36$ Landau); Pure-4D peels at $13.39$, stabilizes at $17.66$ ($44.95\pm 0.40$, 128 ep); Hot \& $\SO(10)_{N_5=7,13}/\SO(11)_{N_5=8}$ all die & Corrects archived $16$-ep $\kappa_W=0.20$ ($\kappa_P=0.40$) mismatch; 5-pt $\kappa_W$ scan ($\chi^2=13.24$, 4 dof) shows slabs are quenched within MC noise at $\xi=13.39$; still transfers $\SU(2)$ $\eta$ onto $A_4$ ($L=3$) & Transferred / Repaired Proxy MC \\
+Isotropic $\xi=1$ \& 1-loop Casimir & $\xi=1$ collapses Cold \& Hot; untwisted 3-gen $\SU(5)$ Casimir $+0.405$ at $\xi=10$; full 4-parity $S^1/(\mathbb{Z}_2\!\times\!\mathbb{Z}_2')$ spans $-0.118$ to $+0.144$ & $\xi=1$ fails with fermions; continuum Casimir is UV-cutoff-dominated ($L_5/a_4 < 1$) and sign-ambiguous once orbifold matter parities $(p_5,p_{10})$ are included & Negative Control (Demoted) \\
+Route~\#2 $\xigeom = \rho_4/(a_5/\lPl)$ & Uniform unreduced $\lPl = \sqrt{G_N}$: $\rho_4=5.80$ ($a_4^{-1}=2.105\times 10^{18}\,\GeV$) clears Full-5D $11.50$ on $7/18$ rows ($4/18$ under $+20\%$ AJL) and Pure-4D $17.66$ on $1/18$; $\rho_4=2.83$ fails; unred.\ Wit-B ($29.07$) exceeds tested $\xi\le 17.66$ & Relies on Paper~07B's \emph{unequilibrated} CDT candidate ($P_2$ $[0.40,0.82]$, $P_3$ $[0.328,0.545]$), free UV input $\rho_4$, and $a_5$ identification; $243\text{--}580\times$ scale gap \& $a_4\mu_U=4.01\text{--}6.16>\pi$ & Model-Conditional Candidate \\
+Active 2-loop RGE ($S_{3b}, S_{4A}, S_{4B}$) & $S_{3b}$: $\mu_U=2.24\times 10^{16}\,\GeV$, $\bar{\alpha}_U^{-1}=35.69$, spread $0.62$ (vs.\ $(Q,U)$ $2.01$, $(Q,U,D)$ $4.35$); confining $S_{4A}$ ($n_W=14$): $22.40$, spread $0.74$; marginal $S_{4B}$ ($n_W=24$): $6.40$ & Zero tuned mass scales, but relies on discrete $(Q,D)$ choice and external warped-wall scales/adjoints; $S_{4A}$ repairs \codeid{EXP-LP-084} factor-of-2 \& $B_{\mathrm{hc}}$ bugs and confines at $\LIR$ ($\ahc(\mu_U)=0.033$) & Numerical ($S_{3b}$) / Phenom.\ ($S_{4A}, S_{4B}$) \\
+Flat $N_5=9$ $\aEM^{-1}(0)$ on $S_{3b}$ & Pert.\ Full-5D window $\xi\in[11.50,17.66]$ (exact $b_0^{\mathrm{GUT}}=32/3$) spans $127.09\text{--}144.22$ ($-7.26\%$ to $+5.24\%$); meas.\ $P_h$: $118.8\text{--}140.1$ ($\sW$ misses $-2.08\%$ where $\aEM$ matches) & Systematics-limited: native audited slab quad.\ $\pm 15.92\%$, UV-incl.\ $\pm 16.31\%$ (128-ep staple $13.55\%$, $\xi$-window $6.25\%$, tadpole $5.17\%$, $b_0^{\mathrm{GUT}}$ $3.41\%$) vs.\ $0.0070\%$ PDG; $L=3$, $a_4\mu_U>\pi$, $N_5=9$ unquantified & \codeid{INSIDE\_SYSTEMATICS} (Flat $N_5=9$) \\
+Warped $\Nself=6$ $\aEM^{-1}(0)$ & Confining $S_{4A}$ (exact $b_0^{\mathrm{GUT}}=8$): $129.01$ ($-5.85\%$), $\sW=0.2180$, $\aS=0.1746$ ($+48.0\%$); $S_0,S_1,S_{3b}$ Landau; $S_{4B}$ ($b_0=16/3$): $170.65$ ($+24.5\%$) & Exceeds its own $\pm 2.72\%$ core band ($2.15\times$) and $\pm 3.13\%$ UV-inclusive band ($1.87\times$) while overshooting $\aS(M_Z)$ by $+48\%$; needs $+17.6\%$ UV coupling lift ($19.04\to 22.40$) from direct $A_4$ warped MC & Fails Own Band (Warped $\Nself=6$) \\
+Native $\SU(5)$ $A_4$ HMC \& UV lock & $L\ge 6$ $\SU(5)$ $A_4$ HMC, equilibrated CDT $N_{4,1}\ge 256\mathrm{k}$, unified $a_5^{-1}$ coarse-blocking, direct $A_4$ warped MC & Required before lifting flat $\aEM^{-1}(0)$ out of systematics or rescuing warped $\Nself=6$ & Open Frontier \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Living Lattice Substrate and Machine-Checked Formal Backbone}
+\label{sec:substrate_lean}
+% ==============================================================================
+
+\subsection{The Living Lattice Equations (\codeid{CliffordMotherPrimitive} + \codeid{CliffordCLR})}
+
+All five-dimensional slab simulations in this study operate on $N_5$ copies of the four-dimensional $A_4$ root lattice (\emph{4-Diamond}, Voronoi dual coordination $r_{4\mathrm{D}} = 5$, with $12$ minimal $6$-link hexagonal plaquettes touching every horizontal link~\cite{Creutz2008,Sharpe2026Paper07A}) stacked along an open fifth dimension $s \in \{0, 1, \dots, N_5-1\}$ joined by $N_5 - 1$ layers of vertical $4$-link square plaquettes.
+Every link $e$ carries a dynamical real coupling $K_e(t) \ge 0$ evolving under~\eqref{eq:clr_intro}.
+
+For a compact gauge group $G \in \{\SU(N), \SO(N)\}$, the single-link mean-field response implemented in our solver (\codeid{EXP-LP-075} and \codeid{EXP-LP-083}) uses the group-normalized link weight $\exp\!\big(\beta_{\mathrm{scale}}(G)\, K\,\mathrm{Re}\,\mathrm{Tr}\,U\big)$:
+\begin{equation}
+  R_G(K) \;=\; \frac{1}{N\,\beta_{\mathrm{scale}}(G)}\,\frac{\partial}{\partial K} \ln \int_G dU\, \exp\!\Big(\beta_{\mathrm{scale}}(G)\, K\,\mathrm{Re}\,\mathrm{Tr}\,U\Big)
+  \;=\; \frac{1}{N}\big\langle \mathrm{Re}\,\mathrm{Tr}\,U \big\rangle_{b = \beta_{\mathrm{scale}}(G) K},
+  \label{eq:RG_def}
+\end{equation}
+where $\beta_{\mathrm{scale}}(\SU(N)) = N$ for complex fundamental $\SU(N \ge 3)$ ($\beta_{\mathrm{scale}}(\SU(5)) = 5$), whereas real orthogonal $\SO(N)$ and pseudoreal $\SU(2)$ carry the halved normalization $\beta_{\mathrm{scale}} = N/2$ ($1.0$ for $\SU(2)$, yielding $R_{\SU(2)}(K) = I_2(2K)/I_1(2K)$ since $\mathrm{Re}\,\mathrm{Tr}\,U = 2\cos\theta$; $5.0$ for $\SO(10)$, $5.5$ for $\SO(11)$), reflecting $\mathrm{Tr}(U) = \mathrm{Tr}(U^\dagger)$ in real/pseudoreal representations; finite-$N$ single-link integrals are evaluated via exact Toeplitz--Bessel determinants~\cite{BrowerRossiTan1981,Amos1974} (large-$N$ limits in~\cite{GrossWitten1980,Wadia1980}).
+At a fixed point $\dot{K}_e = 0$, equation~\eqref{eq:clr_intro} reads $R_G(K^*)/K^* = 2/r_{\mathrm{eff}}$ with $r_{\mathrm{eff}} = c_e r_e$.
+Under the exact weight~\eqref{eq:RG_def}, $R_{\SU(5)}(K)/K$ attains its unique maximum $2 / r_{\mathrm{act}}(\SU(5))$ with $r_{\mathrm{act}}(\SU(5)) = 3.656$ at $K_{\mathrm{peak}}(\SU(5)) = 0.786$.
+Whenever local gauge disorder lowers $c_e < r_{\mathrm{act}}(G)/r_e$, the deconfined branch $K_{\mathrm{hi}} > K_{\mathrm{peak}}$ annihilates in a saddle-node bifurcation and $K_e$ relaxes discontinuously to $K^* = 0$ (consistent with Elitzur's theorem~\cite{Elitzur1975}, since $c_e$ depends solely on gauge-invariant closed plaquettes).
+
+On the open 5D $A_4 \times N_5$ slab, interior slices ($0 < s < N_5-1$) connect to two adjacent vertical layers ($n_v = 2$, effective link coordination $r_s = 5 + n_v = 7$, frozen bulk limit $K_{\mathrm{CLR}}^*(r=7) = 2.93$), whereas boundary walls ($s = 0, N_5-1$) have $n_v = 1$ ($r_s = 6$).
+Denoting slice-averaged horizontal hexagonal and adjacent vertical square plaquettes by $P_{4\mathrm{D},s}$ and $P_{5\mathrm{D},s\pm}$, the two natural local-alignment prescriptions whose spread dominates our flat-slab systematic budget (Section~\ref{sec:systematics}) are
+\begin{equation}
+  c_s^{\mathrm{Pure4D}} \;=\; P_{4\mathrm{D},s},
+  \qquad
+  c_s^{\mathrm{Full5D}} \;=\; \frac{12\,P_{4\mathrm{D},s} + \sum_{\text{adj}} P_{5\mathrm{D}}}{12 + n_v},
+  \qquad
+  c_{v,s} \;=\; P_{5\mathrm{D},s}.
+  \label{eq:align_defs}
+\end{equation}
+The bare gauge couplings entering the layered 5D Wilson action on slice $s$ are
+\begin{equation}
+  \beta_{v,s} \;=\; r_{vh}^{\mathrm{iso}}\,\xigeom^2\, K_{v,s} \;+\; \Delta\beta_v^{\mathrm{ferm}},
+  \qquad
+  \beta_{h,s} \;=\; K_{h,s} \;+\; \Delta\beta_h^{\mathrm{ferm}},
+  \qquad
+  r_{vh}^{\mathrm{iso}} \;=\; \frac{3\sqrt{5}}{2\sqrt{2}} \;\approx\; 2.3717,
+  \label{eq:rvh_geom}
+\end{equation}
+where $r_{vh}^{\mathrm{iso}}$ is the exact $A_4$-hexagon to vertical-square plaquette area ratio at $a_4 = a_5$ and $\xigeom = a_4/a_5$.
+Following Paper~07A~\cite{Sharpe2026Paper07A}, the zero-mode 4D effective bare inverse gauge coupling of an open $N_5$-slice $A_4$ slab with surviving walls ($K_{\mathrm{wall}} > K_{\mathrm{cut}} = 0.08$) is
+\begin{equation}
+  \alpha_{\mathrm{bare}}^{-1} \;=\; 4\pi\sqrt{5}\,\frac{T_R}{d_R}\,\sum_{s=0}^{N_5-1} K_h(s)
+  \;\xrightarrow{\;\SU(5)\;}\; \frac{2\pi}{\sqrt{5}}\,\sum_{s=0}^{N_5-1} K_h(s),
+  \label{eq:alpha_bare_def}
+\end{equation}
+where $T_R = 1/2,\; d_R = 5$ for fundamental $\SU(5)$ ($T_R = 1,\; d_R = N$ for vector $\SO(N)$), and $\alpha_{\mathrm{bare}}^{-1}$ is set to $0$ when the slab collapses or its boundary walls peel dead ($K_{\mathrm{wall}} \le 0.08$).
+
+\subsection{Machine-Checked Lean~4 Module~84 Theorems and Epistemic Scope}
+
+We formalized the elementary algebraic inequalities, determinant positivity, complete-$\SU(5)$ RGE invariants, and Weinberg-angle concavity laws in Lean~4 Module~84 (\codeid{Foundation/Rung2\_Matter\_3D/\allowbreak Dynamical5D\allowbreak Pseudofermions\allowbreak Anisotropy\allowbreak OriginAnd\allowbreak SelfConsistent\allowbreak TwoStageRGE.lean}, $1{,}193$ lines, $0$ \codeid{sorry}, classical axioms \codeid{[propext, Classical.choice, Quot.sound]} only~\cite{MouraUllrich2021}; SHA-256 prefix \codeid{e386d3ab32dd240b}).
+To avoid overclaiming, we scope Module~84 strictly to its certified algebraic core: it verifies exact finite-dimensional matrix and one-loop RGE identities, \emph{not} the continuum Casimir factor, two-loop Machacek--Vaughn coefficients, or Monte Carlo scripts (where independent Python auditing caught the script bugs repaired in Sections~\ref{sec:slabs}--\ref{sec:rge}).
+Module~84 splits cleanly into two pure-mathematics parts (\codeid{root := .mathematics}) and one explicitly tagged effective-field-theory bridge (\codeid{root := .rooted}, \codeid{eft\_interface\_bridged}):
+
+\begin{theorem}[Determinant positivity, tadpole $\kappa_c$ antitonicity, and sub-Planckian anisotropy brackets; Lean~4 Mod.~84, Part~1]
+\label{thm:mod84_part1}
+The following three pure mathematical statements hold unconditionally:
+\begin{enumerate}
+  \item \textbf{Two-flavor Hermitian-squared determinant positivity} (\codeid{twoFlavorDet\_eq\_norm\_sq\_and\_pos}): For every invertible complex matrix $D \in M_n(\mathbb{C})$ ($\det D \neq 0$),
+  \begin{equation}
+    \det(D^\dagger D) \;=\; \|\det D\|^2 \;>\; 0,
+    \label{eq:det_pos}
+  \end{equation}
+  guaranteeing a strictly positive real measure for any even-flavor ($N_f = 2 n_{\mathrm{pf}}$) pseudofermion HMC action $\phi^\dagger (D^\dagger D)^{-1} \phi$ with zero sign problem.
+  \item \textbf{Tadpole critical hopping lift and strict antitonicity} (\codeid{tadpoleKappaC\_lift\_and\_strictAnti}): For $\kfree > 0$ and $0 < u_1 < u_2 < 1$, $\kTI(\kfree, u) = \kfree / u$ satisfies $\kfree < \kTI(\kfree, u_2) < \kTI(\kfree, u_1)$.
+  \item \textbf{Sub-Planckian geometric anisotropy biconditional and rational brackets} (\codeid{subplanckian\_geomUVAnisotropy\_and\_benchmark\_brackets}): For $a_{\mathrm{GUT}}, a_5, \xic > 0$, $\xigeom = a_{\mathrm{GUT}}/a_5 > \xic \iff a_5 < a_{\mathrm{GUT}}/\xic$, and the exact rational inequalities
+  \begin{equation}
+    \frac{5.8}{0.604} \;>\; 9.6,
+    \qquad
+    \frac{5.8}{0.433} \;>\; 13.3,
+    \qquad
+    \bVor(P_2) \;=\; \left(\frac{5.8}{0.604}\right)^{\!4} \;>\; 8{,}400
+    \label{eq:mod84_brackets}
+  \end{equation}
+  hold identically in $\mathbb{R}$. (These are pure arithmetic inequalities; as shown in Section~\ref{sec:slabs}, $5.8/0.604 = 9.603 > 9.6$ lies below both the Full-5D perturbative threshold $\xi \ge 11.50$ and the Pure-4D stationary threshold $\xi = 17.66$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Analytic sketch]
+For (1), $\det(D^\dagger D) = \det(D^\dagger)\det(D) = \overline{\det D}\,\det D = \|\det D\|^2 > 0$ for $\det D \neq 0$.
+For (2), $\kTI(\kfree, u_1) - \kTI(\kfree, u_2) = \kfree (u_2 - u_1)/(u_1 u_2) > 0$ and $u_2 < 1 \Rightarrow \kfree/u_2 > \kfree$.
+For (3), clearing positive denominators reduces the rational brackets to $5800 > 5798.4$, $5800 > 5758.9$, and $5.8^4 = 1131.6496 > 8400 \times 0.604^4 = 1117.9620$.
+\end{proof}
+
+\begin{theorem}[Complete-$\SU(5)$ differential invariance and strictly concave Weinberg-angle diminishing returns; Lean~4 Mod.~84, Part~2]
+\label{thm:mod84_part2}
+Let the piecewise one-loop two-stage inverse gauge coupling be
+\begin{equation}
+  \alpha_i^{-1}(M_Z) \;=\; \aU^{-1} + \frac{b_i}{2\pi} L_{\mathrm{low}} + \frac{b_i + \Delta b_{\mathrm{TC}}}{2\pi} L_{\mathrm{mid}} + \frac{b_i^{(5)}}{2\pi} L_w,
+  \label{eq:two_stage_1L}
+\end{equation}
+with $\aEM^{-1} = \frac{5}{3}\alpha_1^{-1} + \alpha_2^{-1}$ and $\sW = \alpha_2^{-1} / \aEM^{-1}$. Then:
+\begin{enumerate}
+  \item \textbf{Complete-$\SU(5)$ differential invariance} ({\small\codeid{two\_stage\_complete\_su5\_differential\_invariance\_and\_warped\_rge\_law}}): Adding a universal complete-$\SU(5)$ shift $\Delta b_{\mathrm{TC}}$ across $L_{\mathrm{mid}}$ leaves $(b_1-b_2)$, $(b_2-b_3)$, $(b_1-b_2)/(b_2-b_3)$, and $\alpha_1^{-1}(M_Z) - \alpha_2^{-1}(M_Z)$ strictly invariant, while shifting $\aEM^{-1}(M_Z)$ by
+  \begin{equation}
+    \Delta \aEM^{-1}(M_Z) \;=\; \frac{8}{3}\,\frac{\Delta b_{\mathrm{TC}}}{2\pi}\,L_{\mathrm{mid}}.
+    \label{eq:exact_tc_shift}
+  \end{equation}
+  \item \textbf{Universal uplift and strict concavity} (\codeid{sin2ThetaW\_universal\_shift\_and\_strict\_concavity}): At $\alpha_1^{-1} = \alpha_2^{-1} > 0$, $\sW = 3/8$. Whenever $\alpha_1^{-1} > \alpha_2^{-1} > 0$, any positive universal shift $x > 0$ raises $\sW$ strictly toward $3/8$ with diminishing marginal return under any prior universal lift $u > 0$:
+  \begin{equation}
+    0 \;<\; \Delta\sW(\alpha_1^{-1}+u,\alpha_2^{-1}+u; x) \;<\; \Delta\sW(\alpha_1^{-1},\alpha_2^{-1}; x),
+    \label{eq:sin2_concave}
+  \end{equation}
+  where $\Delta\sW(a_1,a_2;x) \equiv \sW(a_1+x,a_2+x) - \sW(a_1,a_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Analytic sketch]
+Uniform $\Delta b_{\mathrm{TC}}$ cancels from every difference $\alpha_i^{-1}-\alpha_j^{-1}$ and shifts $\aEM^{-1}$ by $(\frac{5}{3}+1)\frac{\Delta b_{\mathrm{TC}}}{2\pi}L_{\mathrm{mid}} = \frac{8}{3}\frac{\Delta b_{\mathrm{TC}}}{2\pi}L_{\mathrm{mid}}$.
+Setting $D_0 \equiv \frac{5}{3}(a_1 - a_2) > 0$ and $A_0 \equiv \frac{5}{3}a_1 + a_2 > 0$, shifting $a_i \mapsto a_i + x$ preserves $D_0$ and sends $A_0 \mapsto A_0 + \frac{8}{3}x$, giving
+\begin{equation}
+  \sW(a_1+x, a_2+x) \;=\; \frac{3}{8}\!\left(1 - \frac{D_0}{A_0 + \frac{8}{3}x}\right),
+  \qquad
+  \Delta\sW(a_1, a_2; x) \;=\; \frac{x\,D_0}{A_0\,(A_0 + \frac{8}{3}x)} \;>\; 0.
+  \label{eq:sin2_closed_form}
+\end{equation}
+Replacing $(a_1,a_2)$ by $(a_1+u,a_2+u)$ leaves $D_0$ fixed and strictly increases $A_0 \mapsto A_0 + \frac{8}{3}u > A_0$, strictly enlarging the denominator $A_0(A_0 + \frac{8}{3}x)$ and yielding~\eqref{eq:sin2_concave}.
+\end{proof}
+
+\begin{remark}[Epistemic status, exact field inventory, and analytic witness of Lean~4 Mod.~84 Part~3]
+\label{rem:mod84_bridge}
+The identical algebraic cancellation of Theorem~\ref{thm:mod84_part2}(1) applies whenever hypercolor preons run across $L_{\mathrm{mid}} + L_{\mathrm{high}}$ up to $\mu_U$ (as in $S_{4A}/S_{4B}$ of Section~\ref{sec:rge}), though Module~84 itself proves the formula over $L_{\mathrm{mid}}$.
+Part~3 of Module~84 (\codeid{Dynamical5DAnisotropy\allowbreak AndTwoStageRGEPackage}) parametrically bundles $23$ typed fields over any Rung-0 \codeid{SubstrateSpec} ($r_{4\mathrm{D}} = 5, r_{5\mathrm{D}} = 7$): two upstream sub-packages (\codeid{unq} from Mod.~79, \codeid{cdt} from Mod.~82), twelve real data parameters (\codeid{aGUTOverLPl}, $\xi$\codeid{\_c\_living}, $\kappa$\codeid{\_free}, \codeid{b1SM}, \codeid{b2SM}, $\Delta$\codeid{bTC}, \codeid{b5D\_1}, \codeid{b5D\_2}, \codeid{L\_low}, \codeid{L\_mid}, $\delta$\codeid{Orb1}, $\delta$\codeid{Orb2}), and nine positivity/ordering proof fields (\codeid{h\_aGUT\_pos}, \codeid{h\_}$\xi$\codeid{c\_below\_amos}, \codeid{h\_}$\kappa$\codeid{free\_pos}, \codeid{h\_}$\Delta$\codeid{bTC\_pos}, \codeid{h\_Lmid\_pos}, \codeid{h\_b5D\_em\_pos}, \codeid{h\_b5D\_2\_lt\_1}, \codeid{h\_ir2\_q\_pos}, \codeid{h\_diff\_ir\_pos}), proving $24$ coupled inequalities (\codeid{dynamical\_5d\_pseudofermions\_anisotropy\_origin\_and\_two\_stage\_rge\_bridge}).
+Because the bridge is parametric, it encodes \emph{none} of the superseded exploratory numbers ($\xic = 7$, $P_2$ survival, or archived $S_4$'s $B_{\mathrm{hc}} = -198$); its constructive non-vacuity witness (\codeid{canonical\_dynamical\_5d\_anisotropy\_and\_two\_stage\_rge\_instantiation}) instantiates analytic benchmark parameters (\codeid{aGUTOverLPl} $= 58/10$, $\xi$\codeid{\_c\_living} $= 10$ with certified Amos--Riccati spacing $< 1/2 \Rightarrow \xigeom > 11.6$, $\kappa$\codeid{\_free} $= 2/7$, \codeid{b1SM} $= 41/10$, \codeid{b2SM} $= -19/6$, $\Delta$\codeid{bTC} $= 2$, \codeid{b5D\_1} $= 41/10$, \codeid{b5D\_2} $= 1/10$, \codeid{L\_low} $= 5$, \codeid{L\_mid} $= 18$, $\delta$\codeid{Orb1} $= \delta$\codeid{Orb2} $= 0$).
+We disclose two metadata caveats transparently: (i)~the label \codeid{eft\_interface\_bridged} is free-text provenance metadata on a \codeid{kind := .proven} node (deductions are strictly conditional on the typed bridge hypotheses, and classical-axiom purity is enforced by the repository's \codeid{./foundationctl check --strict} harness rather than an in-paper \codeid{\#print axioms} log); and (ii)~the prose header comments and \codeid{NodeMeta} descriptions of Module~84 Parts~1--2 still quote archived \codeid{EXP-LP-083/084} exploratory summary strings (``\codeid{7/7 PASS}'', $\xi = 9.60$ Cold/Hot survival, $129.37$, and $10.48\%$), which are superseded by the audited results of Sections~\ref{sec:slabs}--\ref{sec:systematics}.
+The certified algebraic theorems themselves remain unaffected (checked numerically to $<1.2\times 10^{-13}$ and $<1.1\times 10^{-14}$ in \codeid{EXP-LP-083/084} Part~0).
+\end{remark}
+
+% ==============================================================================
+\section{Exact 5D Wilson--Dirac Spectrum and Dynamical \texorpdfstring{$N_f = 6$}{Nf = 6} \texorpdfstring{$\SU(2)$}{SU(2)} HMC}
+\label{sec:hmc}
+% ==============================================================================
+
+To test dynamical bulk fermions non-perturbatively beyond the leading hopping expansion~\cite{HasenfratzDeGrand1994}, \codeid{EXP-LP-083} Parts~1A--1B implement an exact 5D Euclidean Wilson--Dirac operator in the \emph{half-projector} convention ($\kappa_P = 2\kappa_W$ relative to standard unhalved Wilson hopping $\kappa_W$):
+\begin{equation}
+  (\DW \psi)(x) \;=\; \psi(x) \;-\; \sum_{\mu=0}^{4} \kappa_{P,\mu} \Big[\, \Pi_-(\mu)\, U_\mu(x)\,\psi(x+\hat{\mu}) \;+\; \Pi_+(\mu)\, U_\mu^\dagger(x-\hat{\mu})\,\psi(x-\hat{\mu}) \,\Big],
+  \label{eq:DW_op}
+\end{equation}
+where $\Pi_\pm(\mu) = \frac{1}{2}(I \pm \gamma_\mu)$ satisfy $\Pi_-(\mu)+\Pi_+(\mu) = I$, $\{\gamma_\mu, \gamma_\nu\} = 2\delta_{\mu\nu}$ for $\mu,\nu \in \{0,1,2,3,4\}$ ($\gamma_4 = \gamma_5$ Hermitian), and open boundary links crossing $s < 0$ or $s \ge N_5$ are dropped for open-wall runs.
+Because $\Pi_-(\mu) + \Pi_+(\mu) = I$, the free periodic zero-momentum eigenvalue on $\mathbb{Z}^5$ is $1 - 5\kappa_P$, giving $\kappa_{c,P}^{\mathrm{free}} = 1/5 = 0.20$.
+Notice an important odd-dimensional subtlety: in five Euclidean dimensions there is no sixth chirality matrix providing $\gamma_5$-hermiticity, so $\det(\DW^\dagger \DW) = |\det \DW|^2 > 0$ (Theorem~\ref{thm:mod84_part1}) describes a parity-doubled pair of inequivalent 5D irreducible Clifford representations ($\{\gamma_\mu\}$ and $\{-\gamma_\mu\}$) rather than two identical flavors.
+
+\subsection{Interacting Critical Hopping \texorpdfstring{$\kint(\beta,\xi)$}{kappa\_c\^{}int(beta,xi)} vs.\ Tadpole Improvement}
+
+On thermalized single-configuration $L = 2, N_5 = 6$ 5D $\SU(2)$ backgrounds (periodic in 4D; no ensemble error bars) spanning free periodic, free open-wall, weak isotropic ($\beta = 3.0$), anisotropic slab ($\beta_h = 2.2,\;\beta_v = 6.0$ and $\beta_h = 1.8,\;\beta_v = 10.0$), and rough strong-coupling ($\beta = 1.5$) regimes, we measure $\sigma_{\min}(\DW) = \sqrt{\lambda_{\min}(\DW^\dagger \DW)}$ across $\kappa_P \in [0.08, 0.28]$ via CG inverse iteration.
+The interacting pinch $\kint$ is extracted by linear zero-crossing regression of $\sigma_{\min}(\DW)$ over the last three scanned points satisfying $\sigma_{\min} > 0.04$ up to $\arg\min \sigma_{\min}$ (\codeid{exp\_lp083} lines 1417--1423) and compared against the Lepage--Mackenzie tadpole estimate $\kTI = \kfree / u_0$~\cite{LepageMackenzie1993} with weighted link factor $u_0 = \frac{4}{5} P_h^{1/4} + \frac{1}{5} P_v^{1/4}$ (Table~\ref{tab:kappa_c} and Figure~\ref{fig:hmc}(a--b)).
+Note that for the rough $\beta = 1.5$ ensemble, $\sigma_{\min}$ still equals $0.125$ at the top of the scan ($\kappa_P = 0.28$), so $\kint = 0.3341$ is a linear extrapolation beyond the scanned window rather than a bracketed zero crossing.
+
+\begin{table}[tbp]
+\centering
+\caption{Measured interacting 5D Wilson--Dirac critical hopping $\kint$ (half-projector $\kappa_P$ convention) vs.\ tadpole estimate $\kTI = \kfree / u_0$ with $u_0 = \frac{4}{5} P_h^{1/4} + \frac{1}{5} P_v^{1/4}$ on single-configuration $L = 2, N_5 = 6$ $\SU(2)$ backgrounds (\codeid{EXP-LP-083} Part~1A).}
+\label{tab:kappa_c}
+\scriptsize
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Ensemble ($L=2, N_5=6$) & BC & $\beta_h$ & $\beta_v$ & $P_h$ & $P_v$ & $u_0$ & $\kTI$ & $\kint$ & $(\kTI-\kint)/\kint$ \\
+\midrule
+Free unit periodic & Per. & $10^6$ & $10^6$ & $1.0000$ & $1.0000$ & $1.0000$ & $0.2000$ & $0.2000$ & $+0.00\%$ \\
+Free unit open-wall & Open & $10^6$ & $10^6$ & $1.0000$ & $1.0000$ & $1.0000$ & $0.2000$ & $0.2107$ & $-5.07\%$ \\
+Strong aniso.\ ($\beta_v=10$) & Per. & $1.8$ & $10.0$ & $0.8090$ & $0.9053$ & $0.9538$ & $0.2097$ & $0.2148$ & $-2.36\%$ \\
+Inter.\ aniso.\ ($\beta_v=6$) & Per. & $2.2$ & $6.0$ & $0.7947$ & $0.8626$ & $0.9481$ & $0.2110$ & $0.2210$ & $-4.55\%$ \\
+Weak isotropic ($\beta=3.0$) & Per. & $3.0$ & $3.0$ & $0.7872$ & $0.7846$ & $0.9418$ & $0.2124$ & $0.2214$ & $-4.08\%$ \\
+Rough isotropic ($\beta=1.5$) & Per. & $1.5$ & $1.5$ & $0.4849$ & $0.5109$ & $0.8367$ & $0.2390$ & $0.3341$ & $-28.46\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three structural observations follow from Table~\ref{tab:kappa_c}, together with two explicit limitations:
+\begin{enumerate}
+  \item \textbf{Free periodic exact zero and open-wall domain-wall band.} On the free periodic lattice, $\sigma_{\min}(\DW) = 1.59\times 10^{-16}$ at $\kappa_P = 0.200000$, confirming $\kappa_{c,P}^{\mathrm{free}} = 1/5$. With open fifth-dimension walls, the operator~\eqref{eq:DW_op} acts as a domain-wall fermion operator~\cite{Kaplan1992,Shamir1993}: exponentially localized boundary zero modes appear across the band $1/5 < \kappa_P < 1/3$ (with an exact zero at $\kappa_P = 1/4$). Thus the tabulated entry $\kint = 0.2107$ ($\kTI$ is $5.07\%$ below $\kint$, i.e.\ $\kint$ sits $5.34\%$ above $\kTI$) marks the finite-$N_5$ onset threshold where $\sigma_{\min}(\DW)$ enters the near-zero plateau ($3\text{--}5\times 10^{-6}$ for $\kappa_P \in [0.24, 0.26]$) rather than an isolated bulk pole.
+  \item \textbf{Smooth vs.\ rough coupling regimes.} On smooth deconfined backgrounds ($\beta = 3.0$ and anisotropic $\beta_v = 6, 10$), $\kTI$ tracks $\kint \in [0.2148, 0.2214]$ within $-2.4\%$ to $-4.5\%$ ($\kint$ lies $2.4\%\text{--}4.8\%$ above $\kTI$). On the rough $\beta = 1.5$ ensemble ($u_0 = 0.8367$), however, $\kTI = 0.2390$ underestimates $\kint = 0.3341$ by $-28.5\%$ ($\kint$ lies $39.8\%$ above $\kTI$).
+  \item \textbf{Disconnected scope limitation.} These $L = 2$ single-configuration checks serve strictly as a structural benchmark: $\kint$ was neither measured at the production HMC coupling $(1.6, 2.4)$ nor on the $A_4 \times N_5$ living slabs of Section~\ref{sec:slabs}, which evaluate hopping shifts at fixed $\kappa$.
+\end{enumerate}
+
+\subsection{Exact \texorpdfstring{$N_f = 6$}{Nf = 6} 5D \texorpdfstring{$\SU(2)$}{SU(2)} Sexton--Weingarten HMC and Jacobian Reciprocity Audit}
+
+To measure all-orders dynamical fermion ordering without hopping-expansion truncation, \codeid{EXP-LP-083} Part~1B executes exact compiled-C Sexton--Weingarten Hybrid Monte Carlo~\cite{Duane1987HMC,SextonWeingarten1992} on a periodic $L = 4, N_5 = 4$ hypercubic lattice ($1{,}024$ sites, $5{,}120$ links) at $(\beta_h, \beta_v) = (1.6, 2.4)$ with $n_{\mathrm{pf}} = 3$ independent pseudofermions ($N_f = 2 n_{\mathrm{pf}} = 6$, three parity-doubled pairs matching the $\SU(5)$ effective Dynkin weight $N_f^{\mathrm{eff}} = 6$).
+Algorithm self-tests on a separate $2^4 \times 4$ lattice verified exact adjoint symmetry ($|\langle \chi, \DW\psi\rangle - \langle \DW^\dagger \chi, \psi\rangle| / |\langle \chi, \DW\psi\rangle| = 1.75\times 10^{-15}$) and analytic molecular-dynamics force vs.\ central finite differences ($4.54\times 10^{-8}$).
+At each $\kappa_P \in \{0.00, 0.12, 0.16, 0.19, 0.22, 0.24\}$, we ran $12$ thermalization plus $40$ measurement unit-length trajectories (CG tolerance $10^{-10}$, $8$-block jackknife with $5$ trajectories per block, which implies an intrinsic $\sim 27\%$ statistical uncertainty on each quoted standard error; raw per-trajectory plaquette and $\Delta H$ histories were not archived in \codeid{exp\_lp083\_results.json}, so integrated autocorrelation times $\tau_{\mathrm{int}}$ and block SEs on $\langle e^{-\Delta H}\rangle$ cannot be reconstructed \emph{a posteriori} and remain an explicit short-run limitation).
+Metropolis acceptance remained in $[0.925, 1.000]$ and Creutz's ensemble-mean conservation identity~\cite{Creutz1988} satisfied $|\langle e^{-\Delta H}\rangle - 1| \le 0.039$ (CG iterations rose from $23.9$ to $199.8$).
+
+To invert plaquette shifts $(\Delta P_h, \Delta P_v) = (P_h(\kappa_P) - P_h(0),\, P_v(\kappa_P) - P_v(0))$ into effective coupling shifts $\Delta\boldsymbol{\beta}^{\mathrm{HMC}} = J^{-1} \Delta\mathbf{P}$, we calibrated the quenched $2\times 2$ response Jacobian $J_{ij} = \partial P_i / \partial \beta_j$ at $(\beta_h, \beta_v) = (1.6, 2.4)$ using one-sided finite differences ($\Delta\beta = +0.20, +0.40$):
+\begin{equation}
+  J \;=\;
+  \begin{pmatrix}
+    0.2336 & 0.0882 \\
+    0.0988 & 0.1247
+  \end{pmatrix},
+  \qquad
+  J^{-1} \;=\;
+  \begin{pmatrix}
+    6.11 & -4.32 \\
+    -4.84 & 11.44
+  \end{pmatrix},
+  \qquad
+  \det J \;=\; 0.02041,
+  \qquad
+  \mathrm{cond}(J) \;=\; 4.046.
+  \label{eq:hmc_jacobian}
+\end{equation}
+Under diagonal $\Sigma_{\Delta P} = \mathrm{diag}(\sigma_{\Delta P_h}^2, \sigma_{\Delta P_v}^2)$, $\Sigma_{\Delta\beta} = J^{-1}\Sigma_{\Delta P}(J^{-1})^T$ produces anti-correlation $\rho_{hv} \approx -0.85$ between $\Delta\beta_h^{\mathrm{HMC}}$ and $\Delta\beta_v^{\mathrm{HMC}}$, making $\bar{\eta} = \frac{1}{2}(\eta_h + \eta_v)$ tighter than $\eta_h$ or $\eta_v$ individually.
+In our half-projector convention, the leading $4$-link hopping shift for $N_f = 6$ $\SU(2)$ flavors is $\Delta\beta_{\mathrm{LO}} = N N_f \kappa_P^4 = 12 \kappa_P^4$.
+Table~\ref{tab:hmc_full} and Figure~\ref{fig:hmc}(c--d) present the full dataset.
+
+\begin{table}[tbp]
+\centering
+\caption{Exact $N_f = 6$ ($n_{\mathrm{pf}} = 3$) 5D $\SU(2)$ Sexton--Weingarten HMC results on $L = 4, N_5 = 4$ ($1{,}024$ sites, $\beta_h = 1.6, \beta_v = 2.4$, $12$ therm.\ + $40$ meas.\ trajectories, $8$-block jackknife) with propagated diagonal-$\Sigma_{\Delta P}$ errors (\codeid{EXP-LP-083} Part~1B and \codeid{supplemental\_audit\_07d.json} Part~A).}
+\label{tab:hmc_full}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}ccccccccccc@{}}
+\toprule
+$\kappa_P$ & $P_h$ & $P_v$ & $\Delta P_h$ ($Z_\sigma$) & $\Delta P_v$ ($Z_\sigma$) & $\Delta\beta_{\mathrm{LO}}$ & $\eta_h$ & $\eta_v$ & $\bar{\eta}$ ($Z_{>1}$) & Acc. & $\langle e^{-\Delta H}\rangle$ \\
+\midrule
+$0.00$ & $0.5533(18)$ & $0.6536(17)$ & $0$ & $0$ & $0$ & --- & --- & --- & $0.975$ & $0.999$ \\
+$0.12$ & $0.5519(09)$ & $0.6536(08)$ & $-0.0014(20)$ ($-0.7$) & $-0.0001(19)$ ($-0.0$) & $0.0025$ & $-3.3(59)$ & $+2.4(95)$ & $-0.5(27)$ ($-0.5$) & $1.000$ & $1.024$ \\
+$0.16$ & $0.5590(13)$ & $0.6612(17)$ & $+0.0056(22)$ ($+2.6$) & $+0.0076(24)$ ($+3.2$) & $0.0079$ & $+0.2(21)$ & $+7.6(37)$ & $+3.9(11)$ ($+2.6$) & $1.000$ & $0.998$ \\
+$0.19$ & $0.5620(17)$ & $0.6601(10)$ & $+0.0087(25)$ ($+3.5$) & $+0.0064(19)$ ($+3.3$) & $0.0156$ & $+1.62(111)$ & $+2.02(161)$ & $+1.82(45)$ ($+1.8$) & $1.000$ & $1.018$ \\
+$0.22$ & $0.5560(16)$ & $0.6592(21)$ & $+0.0026(24)$ ($+1.1$) & $+0.0056(27)$ ($+2.1$) & $0.0281$ & $-0.29(66)$ & $+1.82(116)$ & $+0.76(34)$ ($-0.7$) & $0.925$ & $0.995$ \\
+$0.24$ & $0.5758(20)$ & $0.6700(12)$ & $+0.0224(26)$ ($+8.5$) & $+0.0164(20)$ ($+8.0$) & $0.0398$ & $+1.66(46)$ & $+1.98(67)$ & $+1.82(19)$ ($+4.4$) & $0.950$ & $1.039$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four statistical and systematic diagnostics must accompany Table~\ref{tab:hmc_full} (\codeid{supplemental\_audit\_07d.json} Part~A):
+\begin{enumerate}
+  \item \textbf{High-significance ordering at $\kappa_P = 0.24$, null baseline at $\kappa_P = 0.12$, and the $\kappa_P = 0.22$ dip.} At $\kappa_P = 0.12$, $\Delta\beta_{\mathrm{LO}} = 0.00249$ lies below jackknife noise and $\Delta P_{h,v}$ are null-consistent. At $\kappa_P = 0.24$, dynamical pseudofermions produce clear positive ordering in both orientations: $\Delta P_h = +0.0224\pm 0.0026$ ($+8.49\sigma$) and $\Delta P_v = +0.0164\pm 0.0020$ ($+7.998\sigma$, rounding to $+8.00\sigma$), yielding $\bar{\eta}(0.24) = 1.82\pm 0.19$ ($+4.37\sigma$ above LO). However, on $40$ measurement trajectories, $\kappa_P = 0.22$ fluctuates downward in $P_h$ ($\bar{\eta} = 0.76\pm 0.34$, acceptance $0.925$).
+  \item \textbf{Constant-plateau $\chi^2$ test.} Fitting a single constant $\bar{\eta}$ across all five $\kappa_P > 0$ points yields weighted mean $1.644\pm 0.153$ with $\chi^2 = 12.45$ for $4$ degrees of freedom ($p = 0.0143$), driven primarily by the $\kappa_P = 0.22$ dip and $\kappa_P = 0.16$ overshoot ($3.88\pm 1.09$). Moreover, $\kappa_P = 0.19$ and $\kappa_P = 0.24$ are not statistically independent (both share the $\kappa_P = 0$ baseline and $J$), and at $\kappa_P = 0.19$ the individual components $\eta_h = 1.62\pm 1.11$ and $\eta_v = 2.02\pm 1.61$ are each within $0.6\sigma$ of LO ($\eta_v - \eta_h = 0.40 \pm 2.6$, consistent with isotropic dressing).
+  \item \textbf{Jacobian fluctuation--response reciprocity check.} For a Wilson action with $N_h = 6$ horizontal and $N_v = 4$ vertical plaquettes per site, exact fluctuation--response symmetry requires $N_h J_{hv} = N_v J_{vh}$, i.e.\ $J_{hv}/J_{vh} = 4/6 = 0.667$, whereas the finite-step one-sided calibration~\eqref{eq:hmc_jacobian} gives $J_{hv}/J_{vh} = 0.893$ (with unpropagated statistical error on $J$). Enforcing reciprocity via all three adjustments (fixing $J_{vh}$, fixing $J_{hv}$, or taking their geometric mean) shifts $\bar{\eta}(0.24)$ across $[1.59, 1.85]$ and flips the component ordering $\eta_v > \eta_h$ to $\eta_h > \eta_v$ in \emph{all three} variants (e.g.\ $\eta_h = 1.91, \eta_v = 1.79$ for fixed $J_{vh}$, and $\eta_h = 1.94, \eta_v = 1.23$ for fixed $J_{hv}$; we also note that \codeid{exp\_lp083\_results.json} clamped its diagnostic field \codeid{eta\_NP\_k016.h} to $1.0$, whereas Table~\ref{tab:hmc_full} reports the unclamped raw value $+0.2(21)$).
+  \item \textbf{Cross-plaquette correlation sensitivity.} Because $P_h$ and $P_v$ are measured on the same gauge configurations, positive covariance $\rho(P_h, P_v) > 0$ slightly widens the error on $\bar{\eta}$: at $\rho = 0.5$ ($\rho = 0.7$), $\bar{\eta}(0.24) = 1.82 \pm 0.21$ ($+3.96\sigma$ above LO) [$1.82 \pm 0.21$, $+3.83\sigma$]. Thus all-orders enhancement ($\bar{\eta} \sim 1.6\text{--}1.85$) is robust at $\kappa_P = 0.24$, while its $\kappa_P$-dependence and $(\eta_h, \eta_v)$ splitting require longer ($N_{\mathrm{traj}} \ge 400$) runs.
+\end{enumerate}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig01_5d_wilson_dirac_and_hmc_ordering.png}
+\caption{Exact 5D Wilson--Dirac spectrum and $N_f = 6$ $\SU(2)$ Sexton--Weingarten HMC results (\codeid{EXP-LP-083} Parts~1A--1B and \codeid{supplemental\_audit\_07d.json} Part~A). (a)~Exact lowest singular value $\sigma_{\min}(\DW)$ across six single-configuration $L=2,N_5=6$ ensembles. (b)~Measured $\kint$ vs.\ $\kTI = \kfree/u_0$ ($u_0 = \frac{4}{5} P_h^{1/4} + \frac{1}{5} P_v^{1/4}$). (c)~Exact HMC plaquette shifts $(\Delta P_h, \Delta P_v)$ on $L=4,N_5=4$ ($1{,}024$ sites, $8$-block jackknife), showing the $\kappa_P = 0.12$ baseline, $\kappa_P = 0.22$ finite-statistics dip, and $+8.49\sigma / +8.00\sigma$ ($7.998\sigma$) ordering at $\kappa_P = 0.24$. (d)~Effective coupling shifts $(\Delta\beta_h^{\mathrm{HMC}}, \Delta\beta_v^{\mathrm{HMC}})$ vs.\ $\Delta\beta_{\mathrm{LO}} = 12\kappa_P^4$, with inset $2^4\!\times\!4$ self-tests, reciprocity range, and constant-fit $\chi^2$.}
+\label{fig:hmc}
+\end{figure}
+
+% ==============================================================================
+\section{Transferred Living \texorpdfstring{$A_4 \times N_5$}{A4 x N5} Slabs: Convention Closure, 48-Epoch Equilibration, and Group Selection}
+\label{sec:slabs}
+% ==============================================================================
+
+\subsection{Explicit Transfer Firewall and Resolution of the Wilson Projector Mismatch}
+
+Native $N_f = 6$ HMC for $\SU(5)$, $\SO(10)$, and $\SO(11)$ on the non-orthogonal $6$-link $A_4 \times N_5$ lattice inside a multi-epoch \codeid{CliffordCLR} loop remains an open frontier (Section~\ref{sec:frontiers}).
+Accordingly, \codeid{EXP-LP-083} Part~1C transferred the $\SU(2)$ HMC dressing $(\eta_v, \eta_h)$ onto the compiled-C 4-Diamond ($A_4 \times N_5$) Cabibbo--Marinari heatbath+overrelaxation engine~\cite{CabibboMarinari1982} of \codeid{EXP-LP-075} ($L = 3$, $V_4 = 81$ unit cells/slice, Full-5D alignment $c_s^{\mathrm{Full5D}}$):
+\begin{equation}
+  \Delta\beta_v^{\mathrm{ferm}} \;=\; \eta_v\,\Delta\beta_{v,\mathrm{LO}}(G, \kappa_W),
+  \qquad
+  \Delta\beta_h^{\mathrm{ferm}} \;=\; \eta_h\,\Delta\beta_{h,\mathrm{LO}}(G, \kappa_W),
+  \label{eq:transfer_map}
+\end{equation}
+where the leading $A_4 \times N_5$ hopping terms in \codeid{EXP-LP-075} use \emph{unhalved} Wilson projectors $(I \pm \gamma_\mu)$ with parameter $\kappa_W = \kappa_P / 2$:
+\begin{equation}
+  \Delta\beta_{v,\mathrm{LO}} \;=\; 16\, N\, N_f^{\mathrm{eff}}\, \kappa_W^4 \;=\; N\, N_f^{\mathrm{eff}}\, \kappa_P^4,
+  \qquad
+  \Delta\beta_{h,\mathrm{LO}} \;=\; \frac{125}{2}\, N\, N_f^{\mathrm{eff}}\, \kappa_W^6 \;=\; \frac{125}{128}\, N\, N_f^{\mathrm{eff}}\, \kappa_P^6,
+  \label{eq:a4_hopping_exact}
+\end{equation}
+with effective three-generation Dynkin flavor weights $N_f^{\mathrm{eff}} = \sum_R T(R) / (2 T_{\mathrm{def}}) = 6, 3, 6$ for $\SU(5)$ ($3\times(\mathbf{10}+\bar{\mathbf{5}})$), $\SO(10)$ ($3\times\mathbf{16}$), and $\SO(11)$ ($3\times\mathbf{32}$), respectively.
+Four explicit proxy mismatches separate this transfer from direct $A_4$ $\SU(5)$ HMC: (i)~fundamental $\SU(2)$ vs.\ chiral GUT representations ($\mathbf{10}+\bar{\mathbf{5}}, \mathbf{16}, \mathbf{32}$); (ii)~periodic $N_5 = 4$ vs.\ open $N_5 = 7\text{--}13$; (iii)~plaquette scale $P \approx 0.55\text{--}0.67$ in HMC vs.\ $P_{5\mathrm{D}} \approx 0.99$ on anisotropic slabs; and (iv)~$\eta_h$ calibrated on $4$-link squares applied to $6$-link $A_4$ hexagons.
+
+Auditing~\eqref{eq:a4_hopping_exact} against Section~\ref{sec:hmc} uncovered two critical flaws in the archived $16$-epoch \codeid{EXP-LP-083} Part~1C runs:
+\begin{enumerate}
+  \item \textbf{Factor-of-$2$ Wilson projector mismatch.} Archived \codeid{EXP-LP-083} Part~1C passed $\kappa_W = 0.20$ directly into~\eqref{eq:a4_hopping_exact}, which corresponds to half-projector $\kappa_P = 0.40$---strictly \emph{above} the free $A_4 \times N_5$ critical hopping $\kappa_{c,P}^{\mathrm{free}} = 2/7 = 0.286$ ($\kappa_{c,W}^{\mathrm{free}} = 1/7 = 0.143$) and $16\times$ ($64\times$) larger in $\Delta\beta_v$ ($\Delta\beta_h$) than $\kappa_W = 0.10$ ($\kappa_P = 0.20$).
+  \item \textbf{Non-equilibrated $16$-epoch transients.} In the $16$-epoch archive, $\SU(5)$ at $\xi = 7.00$ ($K_{\mathrm{wall}} = 0.18\text{--}0.43$) and $\SO(10)_{N_5=13}$ at $\xi = 13.39$ ($K_{\mathrm{wall}} = 0.33$) ended strictly below the saddle-node floor $K_{\mathrm{peak}} = 0.786$, with steep negative slopes $dK_h/d(\text{epoch}) \in [-0.082, -0.041]$ showing ongoing collapse rather than equilibrium.
+\end{enumerate}
+
+\subsection{Full 48- and 128-Epoch Equilibration, Pure-4D Alignment Cliff, and Group Selection}
+
+To resolve both flaws from first principles---and eliminate premature single-step stopping bias---\codeid{run\_supplemental\_audit\_07d.py} Part~B executes $112$ full-epoch compiled-C $A_4 \times N_5$ runs ($L = 3$, $\eta_{\mathrm{CLR}}\Delta t = 2.00$ over $32$ Euler substeps, collapse cutoff $K_{\mathrm{cut}} = 0.08$, stop-on-total-collapse only, $6$ thermalization + $10$ measurement sweeps/epoch after $28/40$ initial sweeps, plus a doubled-sweeps $12/20$ check at $\xi = 13.39$).
+Alive, borderline, Hot ($\xi = 13.39, 17.66$), and $\SO(10)_{N_5=13}$ ($\xi = 17.66$) ensembles use $3$ independent seeds; clearly collapsing single-seed controls are marked explicitly ($n=1$) in Table~\ref{tab:a4_slabs}.
+To avoid subjective status labels, we apply a formal deterministic stationarity criterion across all $3$-seed runs: an ensemble is classified \textbf{Stat.\ Alive} iff (i)~$3/3$ seeds remain above $K_{\mathrm{peak}} = 0.786$, (ii)~the late-16 OLS wall slope satisfies $|\bar{s}_{K_w}| \le \max(0.0015,\, 2\,\mathrm{SE}(s_{K_w}))$, and (iii)~$|\alpha_{\mathrm{bare}}^{-1} - \langle\alpha_{\mathrm{bare}}^{-1}\rangle_{\mathrm{last16}}| \le 2\max(\mathrm{SE}, 0.15)$; ensembles with $K_{\mathrm{wall}} > 0.786$ failing (ii) or (iii) are labeled \textbf{Drifting}, and those with $K_{\mathrm{wall}} \le 0.786$ or $\bar{s}_{K_w} < -0.005$ are labeled \textbf{Peeling}.
+We further test stationarity to $128$ epochs ($3$ seeds) at Full-5D $\xi \in \{10.50, 11.50, 13.39\}$ and Pure-4D $\xi = 17.66$, bracket the Pure-4D alignment cliff across $\xi \in \{13.39, 14.64, 16.20, 17.66\}$, and verify Pure-4D group selection at $\xi = 17.66$ (Table~\ref{tab:a4_slabs} and Figure~\ref{fig:slabs}).
+Here the minimal slice counts $N_5 = 7, 8, 9$ follow Paper~07A's convention ($N_5$ is a discrete structural parameter scaling $\alpha_{\mathrm{bare}}^{-1}$ linearly via~\eqref{eq:alpha_bare_def}; $\pm 1$ slice shifts $\alpha_{\mathrm{bare}}^{-1}$ by $\sim\pm 11\text{--}12\%$).
+
+\begin{table}[tbp]
+\centering
+\caption{Living $A_4 \times N_5$ \codeid{CliffordCLR} Monte Carlo phase diagram ($L = 3$, $\eta_{\mathrm{CLR}}\Delta t = 2.00$, $K_{\mathrm{cut}} = 0.08$, Full-5D unless noted): $48$- and $128$-epoch convention-closed ($\kappa_W = 0.12 \leftrightarrow \kappa_P = 0.24$) and Quenched audits (\codeid{supplemental\_audit\_07d.json} Part~B; $3$-seed mean $\pm$ SE except single-seed collapsed controls marked $n=1$) vs.\ archived $16$-epoch over-dressed ($\kappa_W = 0.20$) controls (\codeid{EXP-LP-083} Part~1C). All $P_{4\mathrm{D}}/P_{5\mathrm{D}}$ entries report exact slice-averaged \codeid{P\_h\_mean}/\codeid{P\_v\_mean}; slopes are late-$16$ OLS $\pm$ seed SE.}
+\label{tab:a4_slabs}
+\scriptsize
+\setlength{\tabcolsep}{0.95pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Group / Ensemble & $N_5$ & $\xigeom$ & Ep.($n$) & Status (OLS $K_w$ slope) & $K_{\mathrm{wall}}$ & $K_{\mathrm{bulk}}$ & $P_{4\mathrm{D}}/P_{5\mathrm{D}}$ & $\alpha_{\mathrm{bare}}^{-1}$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Full 48- and 128-epoch convention-closed audit ($\kappa_W = 0.12 \leftrightarrow \kappa_P = 0.24$, $\eta_{v,h} = 1.98, 1.66$; Full-5D unless noted):}} \\
+$\SU(5)$ Conv.\ Cold & $9$ & $7,8,8.67$ & $28\text{--}44$(1) & Dead ($0/1$ alive) & $0.000$ & $0.000$ & $.00/.00\text{--}.245$ & $0.00$ \\
+$\SU(5)$ Conv.\ Cold & $9$ & $9.60$ & $48$(3) & Peeling ($-.0341(30)$) & $.273(57)$ & $1.522$ & $.543/.986$ & $31.48(135)$ \\
+$\SU(5)$ Conv.\ Cold & $9$ & $10.50$ & $48/128$(3) & Drift.\ ($-.0031/-.0021$) & $1.06/.932$ & $1.84/1.78$ & $.648/.989$ & $42.1/40.4$ \\
+$\SU(5)$ Conv.\ Cold & $9$ & $11.50$ & $48/128$(3) & Stat/Drf($+.0010/-.0024$) & $1.25/1.22$ & $1.96/1.93$ & $.682/.991$ & $45.5/44.7$ \\
+$\SU(5)$ Conv.\ Cold & $9$ & $12.50$ & $48$(3) & \textbf{Stat.} ($-.0005(12)$) & $1.353(09)$ & $2.018$ & $.704/.992$ & $47.29(23)$ \\
+$\SU(5)$ Conv.\ ($P_3$) & $9$ & $13.39$ & $48/128$(3) & \textbf{Stat.} ($-.0001/+.0004$) & $1.42/1.43$ & $2.05/2.06$ & $.715/.993$ & $48.4/48.6$ \\
+$\SU(5)$ $2\times$Sweeps & $9$ & $13.39$ & $48$(3) & \textbf{Stat.} ($+.0002(01)$) & $1.423(02)$ & $2.061$ & $.720/.993$ & $48.56(04)$ \\
+$\SU(5)$ Conv.\ Cold & $9$ & $14.64$ & $48$(3) & \textbf{Stat.} ($-.0010(07)$) & $1.488(08)$ & $2.105$ & $.733/.994$ & $49.76(19)$ \\
+$\SU(5)$ Conv.\ Cold & $9$ & $16.20$ & $48$(3) & \textbf{Stat.} ($-.0004(05)$) & $1.551(04)$ & $2.147$ & $.747/.995$ & $50.94(12)$ \\
+$\SU(5)$ Conv.\ Cold & $9$ & $17.66$ & $48$(3) & \textbf{Stat.} ($-.0001(10)$) & $1.600(06)$ & $2.180$ & $.758/.996$ & $51.86(15)$ \\
+$\SU(5)$ Pure-4D & $9$ & $13.39$ & $48$(3) & Peeling ($-.0084(15)$; L.) & $1.030(19)$ & $1.654$ & $.650/.993$ & $38.32(42)$ \\
+$\SU(5)$ Pure-4D & $9$ & $14.64$ & $48$(3) & Drift.\ ($-.0032(12)$; $\aS{\sim}1$) & $1.225(22)$ & $1.787$ & $.688/.994$ & $42.12(54)$ \\
+$\SU(5)$ Pure-4D & $9$ & $16.20$ & $48$(3) & Drift.\ ($-.0022(08)$) & $1.351(08)$ & $1.883$ & $.712/.995$ & $44.73(23)$ \\
+$\SU(5)$ Pure-4D & $9$ & $17.66$ & $48/128$(3) & Drf/\textbf{Stat}($-.0017/-.0007$) & $1.43/1.37$ & $1.95/1.90$ & $.731/.996$ & $46.4/45.0$ \\
+$\SU(5)$ Hot (Haar) & $9$ & $9.6\text{--}17.7$ & $25\text{--}46$(1,3) & \textbf{Dead} ($8/8$ seeds coll.) & $0.000$ & $0.000$ & $.00\text{--}.03/.00\text{--}.25$ & $0.00$ \\
+\midrule
+$\SU(5)$ Quench. & $9$ & $9.6,10.5$ & $48$(3) & Peeling ($-.0378,-.0055$) & $.094,.979$ & $1.32,1.79$ & $.452,.632/.99$ & $18.4,40.7$ \\
+$\SU(5)$ Quench. & $9$ & $13.39$ & $48$(3) & \textbf{Stat.} ($-.0004(09)$) & $1.411(06)$ & $2.050$ & $.714/.993$ & $48.25(15)$ \\
+$\SU(5)$ $\kappa_W{=}.140$ & $9$ & $13.39$ & $48$(3) & \textbf{Stat.} ($-.0003(01)$) & $1.434(06)$ & $2.073$ & $.725/.993$ & $48.84(15)$ \\
+\midrule
+$\SO(10)$ Full/P4D & $7$ & $14.6\text{--}17.7$ & $14\text{--}18$(1) & Dead ($4/4$ coll.) & $0.000$ & $0.000$ & $.00\text{--}.01/.00\text{--}.33$ & $0.00$ \\
+$\SO(10)$ Full/P4D & $13$ & $13.4\text{--}17.7$ & $29\text{--}48$(1,3) & \textbf{Dead} ($7/7$ seeds coll.) & $0.000$ & $0.000$ & $.01\text{--}.03/.16\text{--}.33$ & $0.00$ \\
+$\SO(11)$ Full/P4D & $8$ & $14.6\text{--}17.7$ & $12\text{--}16$(1) & Dead ($4/4$ coll.) & $0.000$ & $0.000$ & $.00\text{--}.01/.14\text{--}.425$ & $0.00$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Archived $16$-epoch over-dressed controls ($\kappa_W = 0.20 \leftrightarrow \kappa_P = 0.40$; \codeid{EXP-LP-083} Part~1C) + 48-ep check:}} \\
+$\SU(5)$ Arch.\ Cold & $9$ & $7.0,9.6$ & $16$(37,48) & $7.0$ dies ep $37$; $9.6$ over-dr. & $.427,1.24$ & $1.56,1.99$ & $.517,.686/.98$ & $33.1(0),46.2$ \\
+$\SU(5)$ Arch.\ C/H & $9$ & $13.39$ & $16$(1) & Cold alive; Hot Land. & $1.56/1.02$ & $2.19/1.71$ & $.756,.631/.993$ & $51.87/39.43$ \\
+$\SO(10)_{7,13},\SO(11)_8$ & $7,13,8$ & $9.6,13.4$ & $16$(36) & Dead ($N_5{=}13$ dies ep $36$) & $0,.33(0)$ & $.24,1.45(0)$ & $.004\text{--}.408/.99$ & $0,46.7(0)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:a4_slabs} and Figure~\ref{fig:slabs} establish five rigorously verified physical findings:
+\begin{enumerate}
+  \item \textbf{Formal stationarity and $128$-epoch tests separate the Full-5D perturbative window $\xi \in [11.50, 17.66]$ from the drifting cliff edge $\xi = 10.50$.} Under Full-5D alignment, every point $\xi \le 8.67$ collapses completely and $\xi = 9.60$ peels rapidly ($K_{\mathrm{wall}} = 0.273 < K_{\mathrm{peak}} = 0.786$, $\bar{s}_{K_w} = -0.0341$/epoch; transient $\alpha_{\mathrm{bare}}^{-1} = 18.4\text{--}31.5$ hits a QCD Landau pole). Crucially, running $\xi = 10.50$ to $128$ epochs ($3$ seeds) confirms that it was \emph{still drifting}: $K_{\mathrm{wall}}$ drops from $1.063\pm 0.008$ to $0.932\pm 0.023$ ($\bar{s}_{K_w} = -0.0021\pm 0.0008$) and $\alpha_{\mathrm{bare}}^{-1}$ drops from $42.14\pm 0.16$ (already non-perturbative $\aS(M_Z) = 1.07$, $P_h$ Landau pole) to $40.36\pm 0.25$ (Landau pole under both $P_{4\mathrm{D}}$ and $P_h$). By contrast, across $\xi \in [11.50, 17.66]$, all six $48$-epoch ensembles pass our formal \textbf{Stat.\ Alive} test with flat late-$16$ slopes ($-0.0010$ to $+0.0010$/epoch); at $128$ epochs, $\xi = 11.50$ shows a mild $-1.7\%$ settling ($45.49 \to 44.70\pm 0.04$, remaining perturbative at $\aS = 0.271$), while $P_3$ $\xi = 13.39$ remains rigorously \textbf{Stat.\ Alive} ($48.36\pm 0.18$ at $48$ ep, $48.56$ at $64$ ep, $48.63\pm 0.18$ at $128$ ep with $\bar{s}_{K_w} = +0.0004\pm 0.0008$; doubled-sweeps $12/20$ check gives $48.56\pm 0.04$, $+0.40\%$ in $\aEM^{-1}(0)$). We therefore adopt $\xi \in [11.50, 17.66]$ as the Full-5D perturbative surviving window (noting $\xi = 17.66$ is Mechanism~A's highest tested estimator, not an intrinsic upper slab cutoff).
+  \item \textbf{Pure-4D alignment shifts the survival cliff upward by $\sim 1.4\text{--}1.6\times$.} Because Pure-4D alignment omits the ordered vertical plaquettes ($c_s^{\mathrm{Pure4D}} < c_s^{\mathrm{Full5D}}$), $\SU(5)$ peels at $\xi = 13.39$ ($38.32\pm 0.42$, $\bar{s}_{K_w} = -0.0084$, Landau pole), drifts across $\xi = 14.64$ ($42.12\pm 0.54$, $\aS = 1.10$) and $16.20$ ($44.73\pm 0.23$, $\bar{s}_{K_w} = -0.0022$), and reaches formal \textbf{Stat.\ Alive} equilibrium only at $\xi = 17.66$ by epoch $128$ ($K_{\mathrm{wall}} = 1.374\pm 0.015$, $\alpha_{\mathrm{bare}}^{-1} = 44.95\pm 0.40$, $\bar{s}_{K_w} = -0.0007\pm 0.0008$; down from $46.35\pm 0.37$ at $48$ ep). Thus the cliff bracket $(9.60, 11.50)$ is specific to Full-5D alignment, whereas Pure-4D requires $\xi > 13.39$ (drifting across $14.64\text{--}16.20$, $128$-epoch stationary at $17.66$).
+  \item \textbf{Convention-closed slabs are quenched within MC noise at $\xi = 13.39$; $3$-seed SEs underestimate true scatter by $\sim 1.8\times$.} Across all five tested $\kappa_W \in \{0, 0.10, 0.12, 0.135, 0.140\}$ at $\xi = 13.39$ ($3$ seeds each), $\alpha_{\mathrm{bare}}^{-1} = \{48.25(15),\, 48.82(12),\, 48.36(18),\, 48.64(28),\, 48.84(15)\}$ is slightly non-monotonic, with a constant-fit $\chi^2 = 13.24$ for $4$ dof ($p = 0.0102$, Birge scale factor $1.82\times$; Figure~\ref{fig:slabs}(c)), and flat across $\eta \in \{1.0, 1.82, 2.5\}$ ($48.50(06), 48.36(18), 48.41(28)$). This demonstrates both that convention-closed $\kappa_W = 0.12$ ($\Delta\beta_h = 0.0093$, $\Delta\beta_v = 0.197$) is indistinguishable from quenched at $\xi = 13.39$ and that raw $3$-seed SEs underestimate true seed/autocorrelation scatter by nearly a factor of $2$; consequently, the $+1.15\%$ shift from $\kappa_W = 0$ to $0.140$ ($98\%\,\kappa_{c,W}^{\mathrm{free}}$) serves as an upper noise/fermion envelope rather than a detected signal, and the $48$-epoch difference at $\xi = 10.50$ ($40.71$ quenched vs.\ $42.14$ dressed, both drifting to Landau poles by epoch $128$) is hedged accordingly.
+  \item \textbf{Demotion of Hot-start attractor claim at $L = 3$.} Under convention-closed $\kappa_W = 0.12$, all $8/8$ Hot Haar seeds collapse completely at epochs $25\text{--}46$ across $\xi \in \{9.60, 13.39\,(3\text{ seeds}), 14.64, 17.66\,(3\text{ seeds})\}$. Surviving slabs are presently verified only from Cold starts.
+  \item \textbf{Group selection verified through $\xi = 17.66$ under both Full-5D and Pure-4D alignments.} Minimal $\SO(10)_{N_5=7}$ (ep $14\text{--}18$) and $\SO(11)_{N_5=8}$ (ep $12\text{--}16$) collapse rapidly across $\xi \in [14.64, 17.66]$, and thick $\SO(10)_{N_5=13}$ collapses across every tested point through $\xi = 17.66$: Full-5D epochs $29$ ($13.39$), $34$ ($14.64$), $41$ ($16.20$), and $3/3$ seeds at $[47, 48, 48]$ ($17.66$, $64$-epoch cap), plus Pure-4D epoch $32$ ($17.66$). Because $\SO(10)_{N_5=13}$'s collapse epoch climbs monotonically with $\xi$, survival could emerge at $\xi > 18$, above our tested range; across $\xi \in [11.50, 17.66]$, $\SU(5)_{N_5=9}$ is the unique surviving Cold group.
+\end{enumerate}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig02_living_5d_a4_slab_and_group_selection.png}
+\caption{Transferred living $A_4 \times N_5$ \codeid{CliffordCLR} slabs ($L = 3$): $48$- and $128$-epoch ($3$-seed, zero early stop) convention-closed ($\kappa_W = 0.12 \leftrightarrow \kappa_P = 0.24$) audit (\codeid{supplemental\_audit\_07d.json} Part~B) vs.\ $16$-epoch archived ($\kappa_W = 0.20$) controls (\codeid{EXP-LP-083} Part~1C). (a)~Wall stiffness $K_{\mathrm{wall}}(\xigeom)$ through $\xi = 17.66$ marking the Full-5D cliff/non-perturbative zone $(9.60, 11.50)$, the $16$-epoch transient $(5.80, 7.00]$, and collapsed $L=3$ Hot starts. (b)~$\alpha_{\mathrm{bare}}^{-1}$ comparing Full-5D ($48/128$-ep $P_3$: $48.36/48.63$; $128$-ep $\xi=10.5$ drifting to $40.36$ Landau) against the Pure-4D cliff bracket ($13.39$ peeling, $14.64\text{--}16.20$ drifting, $128$-ep stationary $44.95\pm 0.40$ at $\xi = 17.66 \Rightarrow 13.55\%$ staple shift). (c)~Equilibrated $\xi = 13.39$ five-point $\kappa_W$ and $\eta$ scan ($\chi^2 = 13.24$, $4$ dof, Birge $1.82\times$), showing non-monotonicity within MC scatter. (d)~Group selection through $\xi = 17.66$: $\SO(10)_{N_5=7,13}$ (3/3 seeds at $17.66$) and $\SO(11)_{N_5=8}$ all collapse.}
+\label{fig:slabs}
+\end{figure}
+
+% ==============================================================================
+\section{Microscopic Origin of Bare UV Anisotropy and Negative Controls}
+\label{sec:anisotropy}
+% ==============================================================================
+
+Because surviving Cold $\SU(5)$ slabs require $\xigeom \ge 11.50$ under Full-5D alignment (necessary $> 9.60$, with $10.50$ drifting to a Landau pole by epoch $128$) and $\xigeom > 13.39$ under Pure-4D alignment ($128$-epoch stationary at $17.66$), we evaluate three candidate mechanisms for bare UV anisotropy (\codeid{EXP-LP-083} Part~2 and \codeid{supplemental\_audit\_07d.json} Part~C), leading with the two negative controls that fail.
+
+\subsection{Two Negative Controls: Isotropic \texorpdfstring{$\xi = 1$}{xi = 1} Collapse and Sign-Ambiguous, Cutoff-Dominated 1-Loop Casimir Energy}
+
+\paragraph{Negative Control 1: Isotropic $\xi = 1$ collapses with dressed fermions.}
+Even under the over-dressed archived $\kappa_W = 0.20$ HMC shifts, isotropic $\xigeom = 1.00$ (and all $\xigeom \le 4.00$) collapses to $0/9$ alive slices from both Cold ($P_{4\mathrm{D}} = 0.0054$, $P_{5\mathrm{D}} = 0.0326$) and Hot ($P_{4\mathrm{D}} = 0.0045$, $P_{5\mathrm{D}} = 0.0321$) starts. Dynamical bulk fermions cannot eliminate the need for bare UV anisotropy.
+
+\paragraph{Negative Control 2: One-loop 3-generation $\SU(5)$ Casimir energy is repulsive untwisted, parity-dependent on $S^1/(\mathbb{Z}_2\times\mathbb{Z}_2')$, and UV-cutoff-dominated.}
+On a five-dimensional $S^1/(\mathbb{Z}_2\times\mathbb{Z}_2')$ orbifold interval~\cite{Kawamura2001,HallNomura2001,PontonPoppitz2001} of physical length $L_5 = N_5 a_5 = N_5 a_4 / \xi$ ($N_5 = 9$), the continuum one-loop Casimir energy density per 4D cell $a_4^4$ is
+\begin{equation}
+  a_4^4\, V_{\mathrm{Cas}}(\xi) \;=\; \chi_{\mathrm{Cas}}\,\xi^4,
+  \qquad
+  \chi_{\mathrm{Cas}} \;=\; \frac{3\,\zeta(5)}{128\pi^2 N_5^4}\,(N_F^{\mathrm{eff}} - N_B^{\mathrm{eff}}),
+  \label{eq:casimir}
+\end{equation}
+where the factor $128\pi^2$ reflects the orbifold interval normalization (matching \codeid{exp\_lp083} line 1893 identically).
+For untwisted $(+,+)$ boundary conditions with bulk $\SU(5)$ gauge fields ($N_B = 24 \times 3 = 72$) and three generations of bulk $\mathbf{10} + \bar{\mathbf{5}}$ fermions ($N_F = 3 \times 15 \times 4 = 180$), pure Yang--Mills ($N_F = 0$) is attractive ($\chi_{\mathrm{Cas}}^{\mathrm{YM}} = -2.7022\times 10^{-5}$, giving $-0.2702$ at $\xi = 10$), whereas adding three periodic fermion generations flips $N_F - N_B = +108 > 0$ to strict repulsion:
+\begin{equation}
+  \chi_{\mathrm{Cas}}^{\mathrm{untw}} \;=\; +4.0533\times 10^{-5},
+  \qquad
+  a_4^4\,V_{\mathrm{Cas}}^{\mathrm{untw}}(\xi) \;=\;
+  \begin{cases}
+    +0.3443 & (\xi = 9.6),\\
+    +0.4053 & (\xi = 10.0),\\
+    +1.3069 & (\xi = 13.4).
+  \end{cases}
+  \label{eq:casimir_vals}
+\end{equation}
+(A prose string inside \codeid{exp\_lp083\_results.json} carried a stale typo quoting $+0.039$ at $\xi = 10$, whereas the computed numeric field is $+0.40533$.)
+Under realistic $\SU(5) \to \mathrm{SM}$ $S^1/(\mathbb{Z}_2\times\mathbb{Z}_2')$ boundary conditions with brane parity $P = \mathrm{diag}(+,+,+,-,-)$~\cite{Kawamura2001,HallNomura2001,PontonPoppitz2001}, twisting the $12$ coset $X,Y$ gauge bosons by $(+,-)$ (weight $-15/16$) reduces $N_B^{\mathrm{eff}} = 36 - 36(15/16) = 2.25$ (which would yield $+0.6671$ at $\xi = 10$ if fermions stayed untwisted).
+Crucially, however, the same $S^1/(\mathbb{Z}_2\times\mathbb{Z}_2')$ parity splits bulk matter into untwisted $(+,+)/(-,-)$ and twisted $(+,-)/(-,+)$ components ($\bar{\mathbf{5}} \to 3 \oplus 2$, $\mathbf{10} \to 6 \oplus 4$, each twisted component weighted by $-15/16$).
+Across the four parity sign choices $(p_5, p_{10}) \in \{+,-\}^2$, the untwisted/twisted component counts $(n_{\mathrm{untw}}, n_{\mathrm{tw}}) \in \{(9,6), (8,7), (7,8), (6,9)\}$ yield $N_F^{\mathrm{eff}} - N_B^{\mathrm{eff}} \in \{+38.25, +15.00, -8.25, -31.50\}$, corresponding at $\xi = 10$ to $a_4^4 V_{\mathrm{Cas}}^{\mathrm{orb}}(10) \in \{+0.1436, +0.0563, -0.0310, -0.1182\}$ (\codeid{supplemental\_audit\_07d.json} Part~C; Figure~\ref{fig:aniso}(c)).
+Moreover, under the active orbifold matching of Section~\ref{sec:systematics}, $L_5/a_4 = N_5/\xi \le 0.78 < 1$ across $[11.50, 17.66]$, so continuum Casimir formulas are UV-cutoff-dominated rather than controlled EFT predictions.
+Because the untwisted potential is strictly repulsive while the fully orbifold-twisted potential is both sign-ambiguous (parity-assignment-dependent) and UV-cutoff-dominated, one-loop Casimir energy is demoted as a reliable mechanism for bare UV anisotropy.
+
+\subsection{Mechanism A: Consistent Unreduced Planck Units, Free UV Blocking \texorpdfstring{$\rho_4$}{rho\_4}, and Full-5D vs.\ Pure-4D Survival}
+
+The sole candidate mechanism that generates $\xigeom \gtrsim 11.5$ without dialing an external anisotropy parameter identifies the microscopic fifth-dimension spacing $a_5$ (an explicit modeling assumption, not derived from 5D simplicial gravity) with Paper~07B's 4D CDT simplex spacing, divided into a 4D coarse-blocked spacing $a_4$:
+\begin{equation}
+  \xigeom(\rho_4) \;=\; \frac{\rho_4}{a_5/\lPl},
+  \qquad
+  \rho_4 \;\equiv\; \frac{a_4}{\lPl},
+  \qquad
+  \bVor(\rho_4) \;=\; \xigeom(\rho_4)^4 \;=\; \frac{\rho_4^4}{(a_5/\lPl)^4}.
+  \label{eq:xi_geom_def}
+\end{equation}
+\textbf{Strict Planck-unit audit (resolving an archived unit-mixing flaw).}
+Paper~07B~\cite{Sharpe2026Paper07B} and Ambj\o{}rn et al.~\cite{AmbjornGorlichJurkiewiczLoll2008} define the Planck length strictly in \emph{unreduced} Newton units: $\lPl \equiv \sqrt{G_N} = \Mpl^{-1}$ ($\Mpl = 1.22089\times 10^{19}\,\GeV$, via $a_5/\lPl = (G_N/a_5^2)^{-1/2}$).
+We enforce this single unreduced convention uniformly throughout Paper~07D.
+Auditing archived \codeid{EXP-LP-072} and \codeid{EXP-LP-083} exposed an overlooked unit-mixing flaw: those scripts took the number $5.80$ from the \emph{reduced}-Planck to retired Witness-B ratio $\Mplred / \MGUT^{\mathrm{WitB}} = 2.435\times 10^{18}/(4.20\times 10^{17}) = 5.80$ (for which $b_{\mathrm{phys}} = 5.80^4 = 1{,}132$ four-simplices per cell holds only at $a_5 = \lPl$, whereas at sub-Planckian $a_5 < \lPl$ the induced Voronoi factor is $\bVor = \xigeom^4 = 1{,}132/(a_5/\lPl)^4$), and then divided $5.80$ directly by \emph{unreduced} $a_5/\lPl$!
+Once Witness-B is retired and uniform unreduced $\lPl = \sqrt{G_N}$ is enforced, $\rho_4 \equiv a_4/\lPl$ is a \textbf{free dimensionless UV coarse-blocking parameter}, with four sharply distinct benchmark regimes (\codeid{supplemental\_audit\_07d.json} Part~C):
+\begin{itemize}
+  \item \textbf{Minimal spike-clearing lower bound ($\rho_4 = 2.83$, $b_{\mathrm{clear}} = 64$, $a_4^{-1} = 4.31\times 10^{18}\,\GeV$):} yields $\xigeom \in [3.43, 8.62]$ across $P_2\text{--}P_3$, failing \emph{all $18/18$ rows} of Table~\ref{tab:route2_span}.
+  \item \textbf{Archived benchmark input ($\rho_4 = 5.80$, $a_4^{-1} = 2.105\times 10^{18}\,\GeV$ in consistent unreduced units):} reproduces Table~\ref{tab:route2_span}'s tested range $\xigeom \in [7.04, 17.66]$ across $P_2\text{--}P_3$ (where $\SU(5)$ group selection is verified). For any other $\rho_4$, every entry in Table~\ref{tab:route2_span} rescales linearly as $\xigeom(\rho_4) = (\rho_4/5.80)\,\xigeom(5.80)$.
+  \item \textbf{Consistent unreduced Witness-B ($\rho_4 = 5.80\sqrt{8\pi} = 29.07$, $a_4^{-1} = 4.20\times 10^{17}\,\GeV$) or active $S_{3b}$ ($\rho_4 = \Mpl/\mu_U = 545.5$, $a_4^{-1} = 2.24\times 10^{16}\,\GeV$):} pushes $\xigeom$ to $[35.3, 88.5]$ (even bulk $P_0$ reaches $22.6$) or $[662, 1{,}663]$---far above our tested $\xi \le 17.66$ window, where $\SO(10)_{N_5=13}$ survival is untested because its collapse epoch climbs with $\xi$.
+\end{itemize}
+At the tested benchmark $\rho_4 = 5.80$, Table~\ref{tab:route2_span} and Figure~\ref{fig:aniso} evaluate all $18$ non-redundant Paper~07B $128\mathrm{k}$ $A_2$-method conventions ($P_2$ ensemble span $[0.40, 0.82]$, exact $[0.396, 0.824]$; $P_3$ span $[0.328, 0.545]$; \codeid{r3\_within\_replica\_audit\_07b.json}, correcting an earlier $19$-line count that duplicated a summary row) against \emph{both} Full-5D and Pure-4D alignment thresholds:
+\begin{enumerate}
+  \item \textbf{Full-5D alignment ($\xigeom \ge 11.50 \iff a_5/\lPl \le 0.504$ for perturbative survival; necessary $> 9.60 \iff a_5/\lPl < 0.604$).} Bulk $P_0$ ($4.51\text{--}5.68$) and upper $P_2$ ($7.04\text{--}8.95$) fail cleanly; baseline pooled $P_2$ ($9.61$), within-centered $P_2$ ($10.66$), and both $P_3$ bare-Regge estimators ($10.65, 11.41$) sit inside the peeling/drifting/non-perturbative zone $(9.60, 11.50)$; \textbf{$7/18$ rows clear $11.50$ nominally} (four $P_3$ estimators $12.51\text{--}17.66$, debiased $P_2$ $14.24, 14.64$, and debiased $P_1$ $11.79$). Under uniform $+20\%$ AJL stress ($a_5/\lPl \le 0.420$), \textbf{$4/18$ rows clear $11.50$} (debiased $P_2$ and debiased $P_3$: $11.87\text{--}14.72$), while pooled $P_3$ ($11.17$), within-centered $P_3$ ($10.43$), and debiased $P_1$ ($9.82$) drop into $(9.60, 11.50)$.
+  \item \textbf{Pure-4D alignment (peeling $\le 13.39$, drifting $14.64\text{--}16.20$, $128$-epoch stationary at $17.66$).} Under Pure-4D alignment, $14/18$ rows fall at or below peeling ($13.39$, including baseline pooled $P_3$ at $13.41$, which sits right on the peeling edge); $3$ debiased rows ($14.24, 14.64, 16.20$) sit in the $48$-epoch drifting band; and \textbf{only $1/18$ row} (pooled-debiased $P_3$ at $17.66$, dropping to $14.72$ under $+20\%$ AJL stress) reaches $128$-epoch Pure-4D stationarity.
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\caption{All $18$ Paper~07B $128\mathrm{k}$ Route~\#2 $A_2$-method conventions in consistent \emph{unreduced} Planck units $\lPl = \sqrt{G_N}$ (\codeid{r3\_within\_replica\_audit\_07b.json} and \codeid{supplemental\_audit\_07d.json} Part~C) at benchmark blocking $\rho_4 \equiv a_4/\lPl = 5.80$ ($a_4^{-1} = 2.105\times 10^{18}\,\GeV$; rescale linearly as $\rho_4/5.80$ for other $\rho_4$), showing $\bVor = \xigeom^4$, uniform $+20\%$ AJL stress, bare-clearance $\rho_4 = 2.83$, Full-5D perturbative status (\textbf{Yes}: $\ge 11.50$; Cliff: $(9.60,11.50)$; No: $\le 9.60$), and Pure-4D status (\textbf{Yes}: $128$-ep stat.\ $\ge 17.66$; Drift.: $(13.39, 17.66)$; No: $\le 13.39$).}
+\label{tab:route2_span}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Paper~07B $128\mathrm{k}$ Estimator & $a_5/\lPl$ & $\xigeom(5.80)$ & $\bVor(5.80)$ & $+20\%$ AJL & $\xigeom(2.83)$ & Full-5D (nom./AJL) & Pure-4D (nom.) \\
+\midrule
+$P_0$ origin (bulk $C_{\mathrm{dS}}$, pooled eq.) & $1.286$ & $4.51$ & $414$ & $3.76$ & $2.20$ & No / No & No \\
+$P_0$ origin (bulk $C_{\mathrm{dS}}$, pooled deb.) & $1.021$ & $5.68$ & $1{,}042$ & $4.73$ & $2.77$ & No / No & No \\
+\midrule
+$P_1$ pooled eq. & $0.669$ & $8.67$ & $5{,}643$ & $7.22$ & $4.23$ & No / No & No \\
+$P_1$ pooled debiased & $0.492$ & $11.79$ & $19{,}302$ & $9.82$ & $5.75$ & \textbf{Yes} / Cliff & No \\
+\midrule
+$P_2$ upper edge (fixed-$\Delta_{\mathrm{CDT}}=0.6$) & $0.824$ & $7.04$ & $2{,}455$ & $5.87$ & $3.43$ & No / No & No \\
+$P_2$ bare-$C_4$ ($N_4 s_0$) & $0.737$ & $7.87$ & $3{,}834$ & $6.56$ & $3.84$ & No / No & No \\
+$P_2$ pooled bare-Regge & $0.719$ & $8.07$ & $4{,}238$ & $6.72$ & $3.94$ & No / No & No \\
+$P_2$ within-centered bare-Regge & $0.648$ & $8.95$ & $6{,}423$ & $7.46$ & $4.37$ & No / No & No \\
+$P_2$ baseline pooled eq.\ (\codeid{078/083}) & $0.604$ & $9.61$ & $8{,}517$ & $8.01$ & $4.69$ & Cliff (peels) / No & No \\
+$P_2$ within-centered eq. & $0.544$ & $10.66$ & $12{,}910$ & $8.88$ & $5.20$ & Cliff (drift) / No & No \\
+$P_2$ pooled debiased & $0.407$ & $14.24$ & $41{,}150$ & $11.87$ & $6.95$ & \textbf{Yes} / \textbf{Yes} & Drift. \\
+$P_2$ lower edge (within-centered deb.) & $0.396$ & $14.64$ & $45{,}878$ & $12.20$ & $7.14$ & \textbf{Yes} / \textbf{Yes} & Drift. \\
+\midrule
+$P_3$ within-centered bare-Regge & $0.545$ & $10.65$ & $12{,}859$ & $8.87$ & $5.20$ & Cliff (drift) / No & No \\
+$P_3$ pooled bare-Regge & $0.508$ & $11.41$ & $16{,}963$ & $9.51$ & $5.57$ & Cliff / No & No \\
+$P_3$ within-centered eq. & $0.464$ & $12.51$ & $24{,}512$ & $10.43$ & $6.11$ & \textbf{Yes} / Cliff & No \\
+$P_3$ baseline pooled eq.\ (\codeid{078/083}) & $0.433$ & $13.41$ & $32{,}334$ & $11.17$ & $6.54$ & \textbf{Yes} / Cliff & No (edge) \\
+$P_3$ within-centered debiased & $0.358$ & $16.20$ & $68{,}914$ & $13.50$ & $7.91$ & \textbf{Yes} / \textbf{Yes} & Drift. \\
+$P_3$ pooled debiased (\codeid{078/083}) & $0.328$ & $17.66$ & $97{,}276$ & $14.72$ & $8.62$ & \textbf{Yes} / \textbf{Yes} & \textbf{Yes} ($128$-ep) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Full Consistent Unreduced UV Scale-Gap Matrix ($243\text{--}580\times$) and Cutoff Regime]
+\label{rem:scale_gap}
+In consistent unreduced Planck units $\Mpl = 1.221\times 10^{19}\,\GeV$, Paper~07B's $a_5/\lPl = 0.604$ ($P_2$), $0.433$ ($P_3$), and $0.328$ (pooled-debiased $P_3$) imply literal trans-Planckian inverse spacings $a_5^{-1} = 2.02\times 10^{19}$, $2.82\times 10^{19}$, and $3.72\times 10^{19}\,\GeV$, while $\rho_4 = 5.80$ sets $a_4^{-1} = 2.105\times 10^{18}\,\GeV$.
+Meanwhile, Section~\ref{sec:systematics}'s orbifold lock $M_c = \pi/(N_5 a_5) = \mu_U$ sets $a_5^{-1} = 6.41\times 10^{16}\,\GeV$ ($S_{3b}, N_5=9$) and $8.33\times 10^{16}\,\GeV$ ($S_{4A}, N_5=6$; $8.22\times 10^{16}\,\GeV$ on archived $S_4$).
+Across baseline $P_2/P_3$ pairings, the absolute UV scale ratio spans $\mathbf{243\text{--}440\times}$ ($P_2/S_{4A} = 243\times$ [$P_2/S_4^{\mathrm{arch}} = 246\times$], $P_2/S_{3b} = 315\times$, $P_3/S_{4A} = 339\times$ [$P_3/S_4^{\mathrm{arch}} = 344\times$], and $P_3/S_{3b} = 440\times$), rising to $\mathbf{580\times}$ ($579.8$) at pooled-debiased $P_3$ ($0.328$) on $S_{3b}$ (\codeid{supplemental\_audit\_07d.json} Part~C).
+Mechanism~A therefore supplies only the dimensionless ratio $\xigeom = a_4/a_5$ under an uncomputed isotropic coarse-blocking factor $\lambda_{\mathrm{RG}} \sim (2.4\text{--}5.8)\times 10^2$.
+Moreover, under $a_5 \mu_U = \pi/N_5$, the 4D dimensionless matching scale $a_4 \mu_U = \pi\xi / 9$ equals $3.35$ ($P_2$) and $4.68$ ($P_3$), spanning $\mathbf{4.01\text{--}6.16}$ across the perturbative window $\xi \in [11.50, 17.66]$ ($3.67\text{--}6.16$ including $10.50$)---strictly exceeding the 4D Brillouin zone edge $\pi$ with $L_5/a_4 = 0.78\text{--}0.51 < 1$---meaning Section~\ref{sec:systematics}'s continuum KK and orbifold-threshold expressions operate in a UV-cutoff-sensitive regime rather than a controlled $a_4 \mu_U \ll 1$ continuum limit.
+\end{remark}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig03_uv_anisotropy_origin_and_controls.png}
+\caption{Microscopic origin of bare UV anisotropy and negative controls in consistent unreduced Planck units $\lPl = \sqrt{G_N}$ (\codeid{EXP-LP-083} Part~2 and \codeid{supplemental\_audit\_07d.json} Part~C). (a)~Route~\#2 $P_1\text{--}P_3$ vs.\ bulk $P_0$ and bare-clearance $\rho_4 = 2.83$ (fails everywhere) against both the Full-5D cliff/non-perturbative zone $(9.60, 11.50)$ and the Pure-4D $128$-epoch stationary line ($17.66$). (b)~Representative estimator breakdown across Paper~07B's $P_2$ $[0.40, 0.82]$ and $P_3$ $[0.328, 0.545]$ spans with uniform $+20\%$ AJL stress diamonds. (c)~Negative control: $S^1/(\mathbb{Z}_2\times\mathbb{Z}_2')$ one-loop 5D Casimir energy density~\eqref{eq:casimir} ($128\pi^2 N_5^4$ denominator), showing repulsive untwisted 3-generation $\SU(5)$ ($+0.405$ at $\xi=10$) vs.\ the full 4-parity gauge+matter orbifold band ($-0.118$ to $+0.144$, sign-ambiguous and cutoff-dominated). (d)~Sub-Planckian amplification $\xigeom$ and induced Voronoi blocking $\bVor = \xigeom^4$ marking the Full-5D perturbative ($\le 0.504$) and necessary ($< 0.604$) bounds.}
+\label{fig:aniso}
+\end{figure}
+
+% ==============================================================================
+\section{Retiring the Witness-B Desert via Self-Consistent Active Two-Loop RGEs}
+\label{sec:rge}
+% ==============================================================================
+
+We now retire Paper~07A's tuned Witness-B desert ($S_0$, $M_{\mathrm{thr}} = 22.27\,\TeV$, $\MGUT = 4.18\times 10^{17}\,\GeV$) to a numerical baseline control and integrate the coupled $8$-variable two-loop Machacek--Vaughn RGEs~\cite{MachacekVaughn1983,MachacekVaughn1984,MachacekVaughn1985}---$(g_1, g_2, g_3, y_t, y_b, y_\tau, \lambda_H, g_{\mathrm{hc}})$ via \codeid{DOP853} ($\mathrm{rtol}=10^{-11},\;\mathrm{atol}=10^{-13}$) with three-iteration Yukawa fixed-point matching---anchoring every intermediate threshold strictly to Paper~07C's fixed warped-wall scales $\LIR = 13.387\,\TeV$ and $\MPQ = 7.292\times 10^{11}\,\GeV$.
+Notice an explicit geometric separation: when the flat $N_5 = 9$ slab (whose sole intrinsic UV scale is $M_c = \mu_U$) is evolved downward on $S_{3b}$ in Section~\ref{sec:systematics}, it takes Paper~07C's warped-wall thresholds $(\LIR, \MPQ)$ and $(Q,D) + A_5$ matter spectrum as an external 4D IR benchmark.
+Low-energy electroweak inputs in \codeid{EXP-LP-084} form a hybrid PDG 2022/2024 $\MSbar$ baseline: $\aEM^{-1}(M_Z) = 127.951(9)$ and $m_t = 172.69\,\GeV$ from PDG 2022~\cite{PDG2022}, paired with $\sW(M_Z) = 0.23122(3)$ and $\aS(M_Z) = 0.1180(9)$ from PDG 2024~\cite{PDG2024} (vs.\ PDG 2022's $\sW(M_Z) = 0.23121(4)$ and $\aS(M_Z) = 0.1179(9)$).
+Switching uniformly to PDG 2024 ($\aEM^{-1}(M_Z) = 127.930(8)$, $\sW = 0.23122(3)$, $\aS = 0.1180(9)$, $m_t = 172.57\,\GeV$) shifts $S_{3b}$'s $\bar{\alpha}_U^{-1}$ by $-0.0072\%$ ($35.690 \to 35.687$, spread $0.621 \to 0.618$, $\mu_U = 2.24 \to 2.23\times 10^{16}\,\GeV$), while switching uniformly to PDG 2022 shifts $\bar{\alpha}_U^{-1}$ by $+0.0126\%$ ($35.694$, spread $0.613$; \codeid{supplemental\_audit\_07d.json} Part~D)---both completely negligible compared to our percent-level theory systematics.
+We also note an explicit EFT approximation: the SM Yukawas and elementary Higgs quartic are evolved above the compositeness scale $\LIR = 13.39\,\TeV$ as a two-loop proxy.
+
+\subsection{Active \texorpdfstring{$S_{3b}$}{S3b}, Discrete Multiplet Sensitivity (\texorpdfstring{$(Q,U)$}{(Q,U)}, \texorpdfstring{$(Q,U,D)$}{(Q,U,D)}), and Self-Consistent \texorpdfstring{$\Sp(4)$}{Sp(4)} Completions}
+
+Here SM gauge beta coefficients follow the standard IR-free sign convention $d\alpha_i^{-1}/d\ln\mu = -b_i/(2\pi)$ ($b_1 = 41/10, b_2 = -19/6, b_3 = -7$), whereas $\Sp(4)$ hypercolor ($b_{\mathrm{hc}}, B_{\mathrm{hc}}$) and unified $\SU(5)$ ($b_0^{\mathrm{GUT}}$) use the asymptotically-free sign convention $d\alpha^{-1}/d\ln\mu = +b_0/(2\pi) + B_0\alpha/(8\pi^2)$.
+First-principles Machacek--Vaughn auditing of \codeid{EXP-LP-084} confirmed machine-exact agreement ($0.0$ max array difference across all module-global SM, $\mathbf{5}\oplus\bar{\mathbf{5}}$, and $Q$ arrays, and $4.7\times 10^{-4}$ end-to-end $S_{3b}$ integration match; \codeid{supplemental\_audit\_07d.json} Part~D), while uncovering a factor-of-$2$ hypercolor multiplicity mismatch in archived $S_{2a}$ and $S_4$ plus an omitted $T(F) = 1/2$ factor in archived $S_4$'s $B_{\mathrm{hc}} = -198$:
+\begin{itemize}
+  \item One copy of a Weyl bifundamental $(\mathbf{4}, \mathbf{5}\oplus\bar{\mathbf{5}})$ of $\Sp(4) \times \SU(5)$ supplies $4$ Dirac $\mathbf{5}$'s on the SM side ($\Delta b_i^{\mathrm{SM}} = 4\times \frac{2}{3} = \frac{8}{3}$, $c_{\mathrm{hc,SM}} = 2 \cdot 4 \cdot C_2(\Sp(4)\,\mathbf{4}) = [10,10,10]$) and $10$ SM-charged Weyl fundamentals on the $\Sp(4)$ side. Adding $4$ additional Weyl fundamentals gives $n_W = 14$ total Weyl fundamentals of $\Sp(4)$ ($C_2(G)=3, C_2(F)=5/4, T(F)=1/2$):
+  \begin{equation}
+    b_{\mathrm{hc}}^{(14)} \;=\; \frac{11}{3}(3) - \frac{2}{3}(14)\!\left(\frac{1}{2}\right) \;=\; +\frac{19}{3},
+    \qquad
+    B_{\mathrm{hc}}^{(14)} \;=\; \frac{34}{3}(9) - 14\!\left(\frac{1}{2}\right)\!\left(10 + \frac{5}{2}\right) \;=\; +14.5,
+    \label{eq:sp4_14}
+  \end{equation}
+  with $c_{\mathrm{SM,hc}}^{(14)} = [1, 3, 8]$ and $g_*^{\Sp(4)} = 10\times 2 + 14\times 4\times 2\times \frac{7}{8} = 118$ relativistic degrees of freedom. Because $b_{\mathrm{hc}} > 0$ and $B_{\mathrm{hc}} > 0$, this theory has no Banks--Zaks zero and \emph{genuinely confines} at $\LIR = 13.39\,\TeV$ ($\ahc(\LIR) \in [0.5, \pi] \Rightarrow \ahc(\mu_U) \in [0.0319, 0.0334]$; initiating two-loop running at $\ahc(\LIR) = \pi$ is a non-perturbative IR matching benchmark, and the tight UV saturation across $[0.5, \pi]$ confirms UV insensitivity). Note that $14$ Weyl fundamentals carry global flavor symmetry $\SU(14) \to \Sp(14)$ (containing the minimal $\SU(4)/\Sp(4)$ composite-Higgs coset~\cite{BarnardGherghettaRay2014,FerrettiKarateev2014} within the $4$-preon subsector, which must carry electroweak charges rather than being strictly SM-neutral to bind into the Higgs doublet; treating them as SM-neutral here isolates the pure complete-$\SU(5)$ effect as a phenomenological benchmark).
+  \item Two copies of $(\mathbf{4}, \mathbf{5}\oplus\bar{\mathbf{5}})$ plus $4$ Weyl fundamentals give $n_W = 24$ ($g_*^{\Sp(4)} = 188$), with SM-side $\Delta b_i^{\mathrm{SM}} = \frac{16}{3}$, $c_{\mathrm{hc,SM}} = [20, 20, 20]$, and $\Sp(4)$-side $c_{\mathrm{SM,hc}} = [2, 6, 16]$,
+  \begin{equation}
+    b_{\mathrm{hc}}^{(24)} \;=\; 11 - \frac{24}{3} \;=\; +3.0,
+    \qquad
+    B_{\mathrm{hc}}^{(24)} \;=\; 102 - 24\!\left(\frac{1}{2}\right)\!\left(\frac{25}{2}\right) \;=\; -48.0,
+    \label{eq:sp4_24}
+  \end{equation}
+  which possesses a two-loop Banks--Zaks IR fixed point~\cite{BanksZaks1982} at $\ahc^* = -4\pi b_{\mathrm{hc}} / B_{\mathrm{hc}} = \pi/4 \approx 0.785$. Because the ladder chiral-symmetry-breaking estimate $\ahc^{\mathrm{crit}} \simeq \pi/(3 C_2(F)) \approx 0.838$ places the conformal window edge near $n_W^{\mathrm{crit}} \approx 23.7$, $n_W = 24$ sits \emph{marginally} near the conformal boundary rather than cleanly inside either phase.
+\end{itemize}
+Archived \codeid{EXP-LP-084} inadvertently mixed $\Delta b_{\mathrm{SM}} = 4/3$ with $n_W = 14$ in $S_{2a}$ (without re-optimizing $\mu_U$ from $S_1$), and $\Delta b_{\mathrm{SM}} = 8/3$ with $n_W = 24$ and $B_{\mathrm{hc}} = -198$ in $S_4$.
+We replace both with their exact self-consistent counterparts: $S_{2a}^{\mathrm{cons}}$ ($n_W = 14$), confining $S_{4A}$ ($n_W = 14$), and marginal Banks--Zaks $S_{4B}$ ($n_W = 24$).
+
+For the Stage-2 composite vector-like quarks at $\LIR = 13.39\,\TeV$~\cite{AgasheContinoPomarol2005,FrigerioSerraVaragnolo2011}, one Dirac doublet $Q = (\mathbf{3}, \mathbf{2}, 1/6)$ contributes exact Machacek--Vaughn one-loop $\Delta b_i^{(Q)} = (\frac{2}{15}, 2, \frac{4}{3})$ (from Dynkin sums $S_2 = (\frac{1}{5}, 3, 2)$ multiplied by $\frac{2}{3}$), one Dirac down-type singlet $D = (\mathbf{3}, \mathbf{1}, -1/3)$ adds $\Delta b_i^{(D)} = (\frac{4}{15}, 0, \frac{2}{3})$, and one Dirac up-type top partner $U = (\mathbf{3}, \mathbf{1}, +2/3)$ adds $\Delta b_i^{(U)} = (\frac{16}{15}, 0, \frac{2}{3})$.
+Thus $S_{3b}$ combines $(Q, D)$ at $\LIR$ ($\Delta b_i^{(Q,D)} = (\frac{2}{5}, 2, 2)$) with 5D $A_5$ real adjoint scalars $(\mathbf{1},\mathbf{3},0) \oplus (\mathbf{8},\mathbf{1},0)$ at $\MPQ$ ($\Delta b_i^{A_5} = (0, \frac{1}{3}, \frac{1}{2})$, $\Delta B_{ii} = \frac{7}{3} C_2(G_i)^2$).
+We note an explicit orbifold parity assumption: under the minimal $\SU(5) \to \mathrm{SM}$ $S^1/(\mathbb{Z}_2\times\mathbb{Z}_2')$ parity $P = \mathrm{diag}(+,+,+,-,-)$ used for $\Delta_{\mathrm{orb}}$, SM-adjoint $A_5$ components are $(-,-)$ odd (no massless zero mode), so retaining light $(\mathbf{1},\mathbf{3},0)\oplus(\mathbf{8},\mathbf{1},0)$ scalars at $\MPQ$ requires an additional Wilson-line or boundary-localized mechanism inherited from Paper~07C's Stage-1 wall rather than pure minimal $S^1/(\mathbb{Z}_2\times\mathbb{Z}_2')$ orbifold zero modes.
+Table~\ref{tab:spectra} and Figure~\ref{fig:rge} compare all active, alternative, and control spectra head-to-head.
+
+\begin{table}[tbp]
+\centering
+\caption{Head-to-head two-loop Machacek--Vaughn gauge unification across active, alternative VLQ, and self-consistent $\Sp(4)$ spectra (\codeid{EXP-LP-084} Part~1 and \codeid{supplemental\_audit\_07d.json} Part~D; all ten 4D dim-6 proton lifetimes $\tau_p^{\mathrm{4D}}$ stored verbatim in \codeid{all\_proton\_lifetimes\_4d\_yr}). Note: legacy JSON key \codeid{S3a\_WarpedAdS5\_PureSM} evaluates SM + composite $Q$. Targets: $\aEM^{-1}(0) = 137.036$, $\sW = 0.23122$, $\aS = 0.1180$.}
+\label{tab:spectra}
+\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Spectrum & $\mu_U$ ($\GeV$) & $\alpha_{1,2,3}^{-1}(\mu_U)$ & $\bar{\alpha}_U^{-1}$ & Spread (\%) & $\aEM^{-1}(0)$ & $\sW$ & $\aS$ & $\tau_p^{\mathrm{4D}}$ ($\mathrm{yr}$) \\
+\midrule
+$S_0$ Witness-B (arch.\ control) & $4.18\times 10^{17}$ & $[35.37,35.37,35.37]$ & $35.37$ & $0.00$ ($0.00\%$) & $137.036$ & $0.23122$ & $0.1180$ & $1.1\times 10^{42}$ \\
+$S_1$ Pure SM + neutral $\Sp(4)$ & $1.78\times 10^{14}$ & $[40.50,43.64,40.50]$ & $41.55$ & $3.14$ ($7.57\%$) & $136.663$ & $0.21539$ & $0.1047$ & $5.0\times 10^{28}$ (excl.) \\
+$S_{2a}^{\mathrm{cons}}$ SM + $\Sp(4)$ ($n_W=14$) & $2.42\times 10^{14}$ & $[29.76,33.04,29.76]$ & $30.85$ & $3.28$ ($10.6\%$) & --- & --- & --- & $9.3\times 10^{28}$ (excl.) \\
+$S_{3a}$ SM + composite $Q$ & $3.63\times 10^{15}$ & $[37.94,36.40,37.94]$ & $37.42$ & $1.54$ ($4.11\%$) & $137.217$ & $0.23891$ & $0.1257$ & $7.0\times 10^{33}$ (excl.) \\
+Alt.\ $S_{3b}^{(Q,U)}$: $(Q,U) + A_5$ & $2.15\times 10^{15}$ & $[33.84,35.84,33.84]$ & $34.51$ & $2.01$ ($5.82\%$) & --- & --- & --- & $7.3\times 10^{32}$ (excl.) \\
+Alt.\ $S_{3b}^{(Q,U,D)}$: $(Q,U,D) + A_5$ & $7.35\times 10^{15}$ & $[31.61,35.96,31.61]$ & $33.06$ & $4.35$ ($13.2\%$) & --- & --- & --- & $9.1\times 10^{34}$ \\
+\textbf{$S_{3b}$ Active $(Q,D) + A_5$} & $2.24\times 10^{16}$ & $[35.48,36.10,35.48]$ & $35.69$ & $0.62$ ($1.74\%$) & $136.964$ & $0.22812$ & $0.1152$ & $9.15\times 10^{36}$ \\
+\midrule
+\textbf{$S_{4A}$ Confining $\Sp(4)$ ($n_W=14$)} & $4.36\times 10^{16}$ & $[22.15,22.89,22.15]$ & $22.40$ & $0.74$ ($3.32\%$) & $136.946$ & $0.22759$ & $0.1148$ & $5.19\times 10^{37}$ \\
+\textbf{$S_{4B}$ Marginal $\Sp(4)$ ($n_W=24$)} & $3.06\times 10^{17}$ & $[5.99,7.22,5.99]$ & $6.40$ & $1.23$ ($19.1\%$) & --- & --- & --- & $1.0\times 10^{40}$ \\
+\emph{Arch.\ $S_4$ control ($B_{\mathrm{hc}}=-198$)} & $4.30\times 10^{16}$ & $[22.15,22.88,22.13]$ & $22.39$ & $0.75$ ($3.34\%$) & $136.945$ & $0.22759$ & $0.1148$ & $4.92\times 10^{37}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:spectra} and Table~\ref{tab:s4_scan} reveal three essential physical lessons:
+\begin{enumerate}
+  \item \textbf{Discrete multiplet selection in $S_{3b}$ (zero tuned scales, but not unique matter content).} While $S_{3b}$ locks $\LIR$ and $\MPQ$ with zero tuned mass scales and cuts pure-SM spread $5.1\times$ ($3.14 \to 0.62$, with tiny threshold sensitivity: varying $\LIR \pm 20\%$ or $\MPQ \pm 50\%$ moves $\bar{\alpha}_U^{-1}$ by $<0.06$ and spread across $0.60\text{--}0.64$), replacing the down-type singlet $D$ with the standard top-partner singlet $U = (\mathbf{3},\mathbf{1},+2/3)$ degrades unification to $\text{spread} = 2.01$ at $\mu_U = 2.15\times 10^{15}\,\GeV$ (excluded by Super-K proton decay at $7.3\times 10^{32}\,\mathrm{yr}$), and including both $(Q,U,D)$ widens the spread to $4.35$. Likewise $S_{3a}$ ($Q$ alone) sits at $\tau_p^{\mathrm{4D}} \approx 7\times 10^{33}\,\mathrm{yr}$, below Super-Kamiokande's $2.4\times 10^{34}\,\mathrm{yr}$ bound~\cite{SuperK2020}. Thus $S_{3b}$'s unification depends explicitly on selecting the discrete $(Q,D)$ multiplet.
+  \item \textbf{Self-consistent confining $S_{4A}$ vs.\ marginal $S_{4B}$.} Repairing the factor-of-$2$ mismatch in \codeid{EXP-LP-084} resolves the physical inconsistency of a perturbative Banks--Zaks sector confining at $\LIR$: confining $S_{4A}$ ($n_W = 14$, $B_{\mathrm{hc}} = +14.5$) genuinely confines at $\LIR$ with $\ahc(\LIR) \in [0.5, \pi]$, remains deeply perturbative at $\mu_U$ ($\ahc(\mu_U) = 0.032\text{--}0.033$), and reproduces $\bar{\alpha}_U^{-1} = 22.28\text{--}22.48$ ($\text{spread} = 0.743$) stably across a $6\times$ span in IR coupling (Table~\ref{tab:s4_scan}; the minor difference between archived $4.30\times 10^{16}$ and confining $S_{4A}$ $4.36\times 10^{16}$ traces to the corrected hypercolor evolution and Nelder--Mead tolerance). Conversely, consistent $n_W = 24$ ($S_{4B}$) sits marginally near the conformal boundary and drives $\bar{\alpha}_U^{-1}$ down to $6.40$ ($4.78$ at $\ahc = 0.50$), incompatible with warped $\Nself = 6$.
+  \item \textbf{Experimental compatibility (LHC VLQs, FCC-hh reach, and 4D proton decay).} ATLAS Run-2 ($140\,\mathrm{fb}^{-1}$) pair-production searches for both third-generation vector-like top/bottom partners ($T \to Wb$, $m_T \gtrsim 1.36\text{--}1.70\,\TeV$)~\cite{ATLAS2024TopVLQ} and light-quark-coupled VLQs~\cite{ATLAS2024VLQ} sit $\sim 8\times$ below $\LIR = 13.39\,\TeV$. At a $100\,\TeV$ hadron collider (FCC-hh~\cite{FCC2019CDR}), direct pair production reaches $m_{\mathrm{VLQ}} \sim 6\text{--}10\,\TeV$ while precision diboson/Higgs compositeness probes test $f_H \sim 7\,\TeV$ indirectly. Using the lattice QCD matrix element~\cite{Aoki2017ProtonDecay}, 4D dimension-6 proton lifetimes are $\taup \approx 9.15\times 10^{36}\,\mathrm{yr}$ ($S_{3b}$) and $5.19\times 10^{37}\,\mathrm{yr}$ ($S_{4A}$), well above Super-Kamiokande~\cite{SuperK2020} and Hyper-Kamiokande~\cite{HyperK2018} (distinct from warped bulk $X,Y$ exchange at $\MPQ$, which imposes $|c_{\mathrm{BLKT}}| \ge 3.40$ in Paper~07C).
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\caption{Self-consistent confining $S_{4A}$ ($n_W = 14, b_{\mathrm{hc}} = 19/3, B_{\mathrm{hc}} = +14.5$) across $\ahc(\LIR) \in [0.5, \pi]$ vs.\ marginal $S_{4B}$ ($n_W = 24, b_{\mathrm{hc}} = 3, B_{\mathrm{hc}} = -48.0$) (\codeid{supplemental\_audit\_07d.json} Part~D). Downward columns show Warped $\Nself = 6$ predictions (\codeid{+orb}) using exact minimal-$\SU(5)$ two-loop UV running $b_0^{\mathrm{GUT}} = 24/3 = 8$ ($b_1 = -100.0$, $S_{4A}$) and $16/3$ ($b_1 = -185.87$, $S_{4B}$); using the $23/3$ or archived $22/3$ proxies shifts $S_{4A}$ ($\ahc=1$) to $129.12$ ($+0.07\%$) or $129.34$ ($+0.24\%$), and $S_{4B}$ ($\ahc=0.15$) to $170.75$ or $169.14$ ($\sW = 0.25140$).}
+\label{tab:s4_scan}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Completion & $\ahc(\LIR)$ & $\ahc(\mu_U)$ & $\mu_U$ ($10^{16}\,\GeV$) & $\bar{\alpha}_U^{-1}$ & Spread & $\aEM^{-1}(0)$ & $\sW(M_Z)$ & $\aS(M_Z)$ \\
+\midrule
+$S_{4A}$ confining ($n_W=14$) & $0.50$ & $0.0319$ & $4.35$ & $22.48$ & $0.743$ & $128.81$ ($-6.00\%$) & $0.21771$ & $0.1769$ ($+49.9\%$) \\
+\textbf{$S_{4A}$ confining ($n_W=14$)} & $\mathbf{1.00}$ & $\mathbf{0.0329}$ & $\mathbf{4.36}$ & $\mathbf{22.40}$ & $\mathbf{0.743}$ & $\mathbf{129.01}$ ($\mathbf{-5.85\%}$) & $\mathbf{0.21796}$ & $\mathbf{0.1746}$ ($\mathbf{+48.0\%}$) \\
+$S_{4A}$ confining ($n_W=14$) & $2.00$ & $0.0333$ & $4.37$ & $22.32$ & $0.743$ & $129.20$ ($-5.72\%$) & $0.21819$ & $0.1725$ ($+46.2\%$) \\
+$S_{4A}$ confining ($n_W=14$) & $\pi$ & $0.0334$ & $4.38$ & $22.28$ & $0.743$ & $129.31$ ($-5.64\%$) & $0.21832$ & $0.1714$ ($+45.3\%$) \\
+\midrule
+$S_{4B}$ marginal ($n_W=24$) & $0.15$ & $0.0527$ & $30.63$ & $6.40$ & $1.226$ & $170.65$ ($+24.53\%$) & $0.25247$ & $0.0509$ ($-56.9\%$) \\
+$S_{4B}$ marginal ($n_W=24$) & $0.50$ & $0.0816$ & $45.98$ & $4.78$ & $1.346$ & $174.30$ ($+27.19\%$) & $0.25389$ & $0.0486$ ($-58.8\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig04_active_two_stage_rge_unification.png}
+\caption{Active two-stage two-loop Machacek--Vaughn gauge unification and strict $\sW$ concavity (\codeid{EXP-LP-084} Parts~0--1 and \codeid{supplemental\_audit\_07d.json} Part~D). (a)~Running of $\alpha_{1,2,3}^{-1}(\mu)$ for pure SM ($S_1$, dashed; spread $3.14$) vs.\ active $S_{3b}$ (solid; $(Q,D)$ at $\LIR = 13.39\,\TeV$ + $A_5$ adjoints at $\MPQ = 7.29\times 10^{11}\,\GeV$, spread $0.62$). (b)~Self-consistent confining $S_{4A}$ ($n_W = 14, B_{\mathrm{hc}} = +14.5$, $\bar{\alpha}_U^{-1} = 22.40$, $\ahc(\mu_U) = 0.033$) overlaid with warped $\Nself = 6$ ($\aU^{-1} = 19.04$ at exact minimal-$\SU(5)$ $b_0^{\mathrm{GUT}} = 8$). (c)~Unification spread and $(\bar{\alpha}_U^{-1})$ across all active, alternative VLQ ($(Q,U)$, $(Q,U,D)$), and self-consistent $\Sp(4)$ spectra. (d)~Exact strictly concave submodular $\sW$ law (Theorem~\ref{thm:mod84_part2}) confirming quenched $0.0268 >$ unquenched $0.0240$.}
+\label{fig:rge}
+\end{figure}
+
+% ==============================================================================
+\section{Direct Living-Slab \texorpdfstring{$\aEM^{-1}(0)$}{alpha\_EM\^{}(-1)(0)} Showdown and Audited Systematics}
+\label{sec:systematics}
+% ==============================================================================
+
+\subsection{Self-Contained Bare-to-\texorpdfstring{$\MSbar$}{MS-bar} Matching Chain}
+
+So that an outside reader can reconstruct every top-down prediction without consulting unpublished companion preprints, we record the exact five-step matching chain (\codeid{EXP-LP-084} Part~2, upgraded to exact minimal-$\SU(5)$ UV running in \codeid{supplemental\_audit\_07d.json} Part~D) and every imported calibration constant (from \codeid{EXP-LP-071E/071F/073/075}):
+\begin{enumerate}
+  \item \textbf{Tadpole improvement}~\cite{LepageMackenzie1993}: $\alpha_{\mathrm{MF}}^{-1} = P_{\mathrm{use}}\,\alpha_{\mathrm{bare}}^{-1}$. For flat $N_5 = 9$ slabs, \codeid{EXP-LP-084} sets $P_{\mathrm{use}} = P_{4\mathrm{D}}(g_0^2)$ ($g_0^2 = 4\pi / \alpha_{\mathrm{bare}}^{-1}$) from the 11-point 4D $A_4$ $\SU(5)$ calibration curve stored in \codeid{supplemental\_audit\_07d.json} ($g_0^2 \in \{0, 0.06, 0.12, 0.18, 0.2545, 0.32, 0.38, 0.44, 0.52, 0.65, 0.80\} \mapsto P_{4\mathrm{D}} \in \{1.000, 0.951, 0.900, 0.847, 0.776, 0.709, 0.642, 0.563, 0.215, 0.154, 0.119\}$). Because the 5D slab's own slice-averaged horizontal plaquette $P_h^{\mathrm{mean}}$ sits systematically below $P_{4\mathrm{D}}(g_0^2)$ (e.g.\ $0.715$ vs.\ $0.771$ at $\xi = 13.39$), Table~\ref{tab:showdown} reports \emph{both} prescriptions and Table~\ref{tab:systematics} adds the resulting $5.17\%$ tadpole-prescription systematic explicitly. For the warped $\Nself = 6$ wall, $P_{\mathrm{use}}$ is the $K$-weighted active-slice plaquette $P_{W6} = 0.7164$ with exact active sum $\sum_{s=0}^5 K_s = 10.476 \Rightarrow \alpha_{\mathrm{bare}}^{-1} = (2\pi/\sqrt{5})\times 10.476 = 29.44$ (matching~\eqref{eq:alpha_bare_def} identically).
+  \item \textbf{Two-loop $A_4$ residual matching}~\cite{DashenGross1981,BrodskyLepageMackenzie1983,LuscherWeisz1995}: $\alpha_{\MSbar,2\mathrm{L}}^{-1}(q_{\mathrm{MF}}^*/a_5) = \alpha_{\mathrm{MF}}^{-1} - 4\pi \delta_{2\mathrm{L}}^{A_4,\mathrm{res}} g_0^2$, with BLM scale $q_{\mathrm{MF}}^*/a_{\mathrm{eff}} = 2.3684$ and $\SU(5)$ two-loop residual $\delta_{2\mathrm{L}}^{A_4,\mathrm{res}} = 0.03603$.
+  \item \textbf{Exact minimal-$\SU(5)$ two-loop running down to $\mu_U$}: Evolution from $q_{\mathrm{MF}}^*/a_5$ to $\mu_U$ under the physical orbifold lock $M_c = \pi/(N_5 a_5) = \mu_U \implies a_5 \mu_U = \pi/N_5$ ($0.3491$ for $N_5 = 9$; $0.5236$ for $N_5 = 6$). Summing the exact minimal-$\SU(5)$ one- and two-loop coefficients above $\mu_U$---pure YM ($55/3$, $b_1 = 850/3$), $3$ SM generations ($-4$, $-2094/15$), real adjoint $A_5$ ($-5/6$, $-175/3$), one complex Higgs $\mathbf{5}$ ($-1/6$, $-97/15$), and one complete Dirac $\mathbf{10}\oplus\bar{\mathbf{5}}$ embedding $(Q,D)$ ($-8/3$, $-1396/15$)---yields exact primary values $(b_0^{\mathrm{GUT}}, b_1^{\mathrm{GUT}}) = (32/3, -14.13)$ for $S_{3b}$, $(24/3 = 8, -100.00)$ for $S_{4A}$ (subtracting $4$ Dirac $\mathbf{5}\oplus\bar{\mathbf{5}}$ hypermatter: $-8/3, -1288/15$), and $(16/3, -185.87)$ for $S_{4B}$ (all stored in \codeid{b1\_gut\_exact\_vs\_proxy}). Archived \codeid{EXP-LP-084} used proxy values $b_0 = 31/3$ ($S_{3b}$, implicitly adding $-1/3$ e.g.\ from a second Higgs pair) and $22/3$ ($S_4$) with linear $b_1$ proxy ($27.33$ at $31/3$ vs.\ $25.73$ for $\mathbf{5}\oplus\bar{\mathbf{5}}$); using the proxy values shifts $\aEM^{-1}(0)$ by only $+0.14\%$ on $S_{3b}$ ($+0.07\%$ for $23/3$ and $+0.24\%$ for $22/3$ on $S_{4A}$, Figure~\ref{fig:showdown}(d)).
+  \item \textbf{5D KK tower and non-perturbative BLKT shift}~\cite{GeorgiGrantHailu2001,CarenaPontonTaitWagner2003}: Addition of $\Delta_{\mathrm{KK}} + \Delta_{\mathrm{BLKT}}$ with $\Delta_{\mathrm{KK}} = \frac{7 C_2(\SU(5))}{8\pi} \ln N_5$ ($+3.060$ for $N_5=9$; $+2.495$ for $N_5=6$) and $\Delta_{\mathrm{BLKT}} = -4\pi \Delta c_1 C_2(F)\cdot(\mathrm{NP}/\mathrm{1L})$ ($-2.843$ for $N_5=9$ using the $N_5=8$ ceiling $\Delta c_1 = 0.06816,\; \mathrm{NP}/\mathrm{1L} = 1.383$; $-2.521$ for $N_5=6$ with $\Delta c_1 = 0.06812,\; \mathrm{NP}/\mathrm{1L} = 1.227$). Combining 4D logarithmic running above $M_c$ (step~3) with a separate $\Delta_{\mathrm{KK}}$ threshold introduces $\mathcal{O}(1\text{--}5\%)$ UV-matching sensitivity (quantified explicitly by our $b_0^{\mathrm{GUT}}$ and orbifold-lock scans, and folded into our UV-inclusive quadrature in Table~\ref{tab:systematics}).
+  \item \textbf{Differential orbifold threshold}: $\Delta_{\mathrm{orb},i} = -\frac{7}{4\pi}[C_2(\SU(5)) - C_2(G_i)] \ln(a_5 \mu_U \sqrt{N_5/2})$, yielding $(+0.837, +0.502, +0.335)$ for $N_5 = 9$ and $(+0.272, +0.163, +0.109)$ for $N_5 = 6$.
+\end{enumerate}
+The matched triple $(\alpha_1^{-1},\alpha_2^{-1},\alpha_3^{-1})(\mu_U)$ is then run downward to $M_Z$ and shifted to $q^2 = 0$ via $\Delta\aEM^{-1}(M_Z \to 0) = 9.0850$ plus two-loop scaling feedback~\cite{PDG2022,CODATA2022}.
+
+\subsection{Native 48/128-Epoch Flat \texorpdfstring{$N_5 = 9$}{N5 = 9} and Warped \texorpdfstring{$\Nself = 6$}{N5\^{}self = 6} Showdown}
+
+Table~\ref{tab:showdown} and Figure~\ref{fig:showdown}(a--b) propagate every native convention-closed ensemble downward on $S_{3b}$ using exact minimal-$\SU(5)$ UV running ($b_0^{\mathrm{GUT}} = 32/3, b_1 = -14.13$) under both $P_{4\mathrm{D}}(g_0^2)$ and direct measured $P_h^{\mathrm{mean}}$, alongside our $128$-epoch checks, Pure-4D cliff bracket, archived \codeid{EXP-LP-075/083} controls, and warped $\Nself = 6$ on $S_{4A}$ ($b_0^{\mathrm{GUT}} = 8$) and $S_{4B}$ ($b_0^{\mathrm{GUT}} = 16/3$).
+
+\begin{table}[tbp]
+\centering
+\caption{Top-down living-slab predictions for $(\aEM^{-1}(0), \sW(M_Z), \aS(M_Z))$ including differential orbifold thresholds (\codeid{+orb}) using exact minimal-$\SU(5)$ UV running ($b_0^{\mathrm{GUT}} = 32/3$ on $S_{3b}$, $24/3 = 8$ on $S_{4A}$, $16/3$ on $S_{4B}$; \codeid{supplemental\_audit\_07d.json} Part~D) and archived \codeid{EXP-LP-084} controls ($b_0 = 31/3$; $^*$denotes $S_{3b}$ value with $S_0$ and $S_1$ controls listed in the rightmost column). Targets: $\aEM^{-1}(0) = 137.036$, $\sW = 0.23122$, $\aS = 0.1180$.}
+\label{tab:showdown}
+\scriptsize
+\setlength{\tabcolsep}{1.0pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Living 5D Slab ($\alpha_{\mathrm{bare}}^{-1}$) & Spec. & $\aU^{-1}$ & $\aEM^{-1}(0)$ & $\Delta\aEM^{-1}$ & $\sW(M_Z)$ & $\aS(M_Z)$ & Meas.\ $P_h$ $\aEM^{-1}$ \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Native 48/128-ep audit ($\kappa_W = 0.12 \leftrightarrow \kappa_P = 0.24$, exact $b_0^{\mathrm{GUT}} = 32/3$; Full-5D unless noted):}} \\
+$\xi=9.60$ ($31.48$, peeling) & $S_{3b}$ & $16.32$ & \multicolumn{5}{c}{\emph{QCD Landau pole above $M_Z$ ($P_{4\mathrm{D}}$ and $P_h$)}} \\
+$\xi=10.50$ $48$-ep ($42.14$, dr.) & $S_{3b}$ & $27.69$ & $118.27$ & $-13.70\%$ & $0.20220$ & $1.0670$ & \emph{Landau} (128 ep: both) \\
+$\xi=11.50$ $48$-ep ($45.49\pm 0.19$) & $S_{3b}$ & $31.17$ & $127.09$ & $-7.26\%$ & $0.21453$ & $0.2217$ & $118.76$ ($-13.33\%$) \\
+$\xi=11.50$ $128$-ep ($44.70\pm 0.04$) & $S_{3b}$ & $30.35$ & $124.98$ & $-8.79\%$ & $0.21172$ & $0.2713$ & $116.78$ ($-14.78\%$) \\
+$\xi=12.50$ ($47.29\pm 0.23$) & $S_{3b}$ & $33.04$ & $131.92$ & $-3.73\%$ & $0.22063$ & $0.1568$ & $124.41$ ($-9.21\%$) \\
+\textbf{$P_3$ $\xi=13.39$ $48$-ep ($48.36\pm 0.18$)} & \textbf{$S_{3b}$} & $34.14$ & $\mathbf{134.80}$ & $\mathbf{-1.63\%}$ & $\mathbf{0.22405}$ & $\mathbf{0.1337}$ & $127.72$ ($-6.80\%$) \\
+\textbf{$P_3$ $\xi=13.39$ $128$-ep ($48.63\pm 0.18$)} & \textbf{$S_{3b}$} & $34.43$ & $\mathbf{135.53}$ & $\mathbf{-1.10\%}$ & $\mathbf{0.22490}$ & $\mathbf{0.1289}$ & $129.00$ ($-5.87\%$) \\
+\textbf{$\xi=14.64$ ($49.76\pm 0.19$)} & \textbf{$S_{3b}$} & $35.59$ & $\mathbf{138.56}$ & $\mathbf{+1.11\%}$ & $\mathbf{0.22831}$ & $\mathbf{0.1122}$ & $132.67$ ($-3.19\%$) \\
+$\xi=16.20$ ($50.94\pm 0.12$) & $S_{3b}$ & $36.80$ & $141.73$ & $+3.43\%$ & $0.23174$ & $0.0988$ & $136.85$ ($-0.13\%$) \\
+$\xi=17.66$ ($51.86\pm 0.15$) & $S_{3b}$ & $37.75$ & $144.22$ & $+5.24\%$ & $0.23431$ & $0.0904$ & $140.11$ ($+2.24\%$) \\
+Pure-4D $\xi=13.39$ ($38.32$) & $S_{3b}$ & $23.67$ & \multicolumn{5}{c}{\emph{QCD Landau pole above $M_Z$ ($P_{4\mathrm{D}}$ and $P_h$)}} \\
+Pure-4D $\xi=14.64$ ($42.12$, dr.) & $S_{3b}$ & $27.67$ & $118.21$ & $-13.74\%$ & $0.20211$ & $1.0973$ & \emph{Landau} \\
+Pure-4D $\xi=16.20$ ($44.73$, dr.) & $S_{3b}$ & $30.39$ & $125.08$ & $-8.72\%$ & $0.21185$ & $0.2685$ & $121.07$ ($-11.65\%$) \\
+Pure-4D $\xi=17.66$ $128$-ep ($44.95$) & $S_{3b}$ & $30.62$ & $125.65$ & $-8.31\%$ & $0.21262$ & $0.2532$ & $121.64$ ($-11.24\%$) \\
+Quenched $\xi=13.39$ ($48.25$) & $S_{3b}$ & $34.03$ & $134.51$ & $-1.84\%$ & $0.22371$ & $0.1357$ & $127.40$ ($-7.03\%$) \\
+$\kappa_W=0.140$ $\xi=13.39$ ($48.84$) & $S_{3b}$ & $34.64$ & $136.09$ & $-0.69\%$ & $0.22554$ & $0.1255$ & $129.88$ ($-5.22\%$) \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Archived controls (\codeid{EXP-LP-075} $L=4$, $18$-iter $\xi=20$ \& retracted \codeid{083} $16$-ep $\kappa_W=0.20$, $b_0=31/3$):}} \\
+075 Pure-4D $\xi=20$ ($49.01$) & $S_{3b}$ & $34.89^*$ & $136.75$ & $-0.21\%$ & $0.22626$ & $0.1217$ & $S_0$: $132.1$, $S_1$: $121.1$ \\
+075 Full-5D $\xi=20$ ($53.51$) & $S_{3b}$ & $39.51$ & $148.85$ & $+8.62\%$ & $0.23884$ & $0.0781$ & ($8.83\%$ vs.\ Pure-4D) \\
+083 $16$-ep $P_2$/$P_3$ ($\kappa_W=.20$) & $S_{3b}$ & $31.94/37.83$ & $129.09/144.45$ & $-5.80/+5.41\%$ & $.2171/.2345$ & $.189/.090$ & (Hot $P_3$: Landau) \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Warped $\Nself = 6$ single-wall B4 ($\sum K_s = 10.476 \Rightarrow \alpha_{\mathrm{bare}}^{-1} = 29.44$, $P_{W6} = 0.7164$):}} \\
+Warped $\Nself=6$ B4 wall ($29.44$) & $S_{0,1,3b}$ & $18.36\text{--}18.53$ & \multicolumn{5}{c}{\emph{QCD Landau pole above $M_Z$ on all three}} \\
+\textbf{Warped $\Nself=6$ ($b_0^{\mathrm{GUT}}=8$)} & \textbf{$S_{4A}$} & $19.04$ & $\mathbf{129.01}$ & $\mathbf{-5.85\%}$ & $0.21796$ & $0.1746$ & \emph{Fails $\pm 2.72\text{--}3.13\%$} \\
+Warped $\Nself=6$ ($b_0^{\mathrm{GUT}}=16/3$) & $S_{4B}$ & $19.76$ & $170.65$ & $+24.53\%$ & $0.25247$ & $0.0509$ & ($b_0=22/3$: $169.14$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:showdown} clarifies the sharp divergence between the flat and warped channels---and exposes the joint electroweak residual on both:
+\begin{itemize}
+  \item \textbf{Flat $N_5 = 9$ on $S_{3b}$ spans a broad systematics-limited window (\codeid{INSIDE\_SYSTEMATICS}) with an irreducible $\sim 2\%$ $\sW$ offset.} Excluding the drifting, non-perturbative $\xi = 10.50$ cliff edge ($\aS = 1.07$ at $48$ ep; Landau pole on both $P_{4\mathrm{D}}$ and $P_h$ by epoch $128$), the perturbative Full-5D window $\xi \in [11.50, 17.66]$ under $P_{4\mathrm{D}}(g_0^2)$ spans $\aEM^{-1}(0) = 127.09$ ($-7.26\%$, $\aS = 0.2217$) to $144.22$ ($+5.24\%$, $\aS = 0.0904$), straddling CODATA $137.036$ and $\aS = 0.1180$ between $\xi = 13.39$ ($134.80$ [$-1.63\%$] at $48$ ep; $135.53$ [$-1.10\%$] at $128$ ep) and $\xi = 14.64$ ($138.56$ [$+1.11\%$]). Using direct measured $P_h^{\mathrm{mean}}$ shifts predictions downward by $3.0\text{--}6.1\%$ across $[11.50, 17.66]$ ($118.76$ to $140.11$, landing at $\aEM^{-1}(0) = 136.85$ [$-0.13\%$] and $\aS = 0.1210$ at $\xi = 16.20$). Crucially, however, \emph{wherever $\aEM^{-1}(0)$ and $\aS(M_Z)$ match experiment, $\sW(M_Z)$ sits $\sim 2\%$ low} ($0.22641$ [$-2.08\%$] at $\xi = 16.20$ measured $P_h$, and $0.22405\text{--}0.22831$ across $\xi = 13.39\text{--}14.64$ under $P_{4\mathrm{D}}$, crossing PDG $\sW = 0.23122$ only between $\xi = 14.64$ and $16.20$ where $\aS$ has fallen to $0.099$)---directly reflecting $S_{3b}$'s irreducible $0.62$ ($1.74\%$) upward unification spread. Meanwhile, our $128$-epoch stationary Pure-4D control at $\xi = 17.66$ yields $125.65$ ($-8.31\%$, vs.\ $129.41$ at $48$ ep), setting a stationary native staple-definition shift of $13.55\%$ against Full-5D ($10.81\%$ at $48$ ep; $8.83\%$ on archived \codeid{EXP-LP-075}).
+  \item \textbf{Warped $\Nself = 6$ exceeds both its core and UV-inclusive bands and overshoots $\aS(M_Z)$ by $+48\%$.} On $S_0, S_1, S_{3b}$, the warped $\Nself = 6$ wall ($\aU^{-1} = 18.36\text{--}18.53$) hits a QCD Landau pole. On self-consistent confining $S_{4A}$ ($\ahc(\LIR) = 1.0$) with exact minimal-$\SU(5)$ $b_0^{\mathrm{GUT}} = 24/3 = 8$ ($b_1 = -100.0$), it yields $\aEM^{-1}(0) = 129.01$ ($-5.85\%$, range $-6.00\%$ to $-5.64\%$ over $\ahc(\LIR) \in [0.5, \pi]$; proxy $b_0 = 23/3$ gives $129.12$ [$-5.78\%$], archived $22/3$ gives $129.34$ [$-5.61\%$]), exceeding its $\pm 2.72\%$ core band by $2.15\times$ and its $\pm 3.13\%$ UV-inclusive band by $1.87\times$ (contradicting a stale verdict string in \codeid{exp\_lp084\_results.json} claiming ``within $\sim 1\text{--}4\%$ of CODATA''). Simultaneously, because $\aU^{-1} = 19.04$ lies $3.36$ units ($-15.0\%$) below $S_{4A}$'s upward target $22.40$, QCD asymptotic freedom amplifies this deficit into a $+48.0\%$ overshoot in $\aS(M_Z) = 0.1746$. Bringing warped $\Nself = 6$ into joint agreement with $\aS(M_Z) = 0.1180$ requires a $+17.6\%$ upward shift in $\aU^{-1}$ ($19.04 \to 22.40$) from direct non-perturbative $A_4$ warped Monte Carlo.
+\end{itemize}
+
+\subsection{Native Audited Systematics Budget and Precise Epistemic Classification}
+
+We define \codeid{INSIDE\_SYSTEMATICS} rigorously as \emph{systematics-limited}: the audited theory systematic envelope is orders of magnitude wider than experimental precision and contains the CODATA target (and the entire perturbative surviving $\xi$-window).
+Table~\ref{tab:systematics} replaces the retracted archived budget with our \textbf{native audited $48/128$-epoch budget} over the perturbative Full-5D window $\xi \in [11.50, 17.66]$ (exact $b_0^{\mathrm{GUT}} = 32/3, 24/3$), with every single row, ratio, and quadrature sum computed programmatically and stored verbatim in \codeid{supplemental\_audit\_07d.json} Part~D.
+Crucially, this budget is \emph{not exhaustive}: three unquantified structural uncertainties remain open for Section~\ref{sec:frontiers}---(i)~finite 4D lattice volume ($L = 3$ vs.\ $L \ge 6$), (ii)~UV-cutoff sensitivity in the $a_4 \mu_U = 4.01\text{--}6.16 > \pi$ regime, and (iii)~the discrete slice choice $N_5 = 9$ (varying $N_5$ by $\pm 1$ shifts $\alpha_{\mathrm{bare}}^{-1}$ by $\sim\pm 11\text{--}12\%$).
+
+\begin{table}[tbp]
+\centering
+\caption{Native audited $48/128$-epoch theory systematic budget for top-down $\aEM^{-1}(0)$ predictions over the perturbative Full-5D window $\xi \in [11.50, 17.66]$ (exact minimal-$\SU(5)$ $b_0^{\mathrm{GUT}} = 32/3$ flat, $8$ warped) vs.\ PDG $M_Z$ precision ($0.0070\%$), stored verbatim in \codeid{supplemental\_audit\_07d.json} Part~D. Three unquantified structural caveats ($L=3$ volume, $a_4\mu_U>\pi$ cutoff, discrete $N_5=9$) are noted in the text.}
+\label{tab:systematics}
+\scriptsize
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.55cm} c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+Audited systematic source & Flat $N_5=9$ ($S_{3b}$) & Warped $N_5=6$ ($S_{4A}$) & Origin / audit status (100\% native \& stored in JSON) \\
+\midrule
+Alignment staple def.\ ($c^{\mathrm{Pure4D}}$ vs.\ $c^{\mathrm{Full5D}}$) & $13.55\%$ & --- & $128$-ep stat.\ Pure-4D vs.\ Full-5D at $\xi=17.66$ ($48$-ep: $10.81\%$; $\xi=13.39$: Landau) \\
+Pert.\ $\xi$-window half-width ($[11.50, 17.66]$) & $6.25\%$ & --- & Half of $12.50\%$ pert.\ window ($127.09\text{--}144.22$; incl.\ drifting $10.50$: $9.47\%$) \\
+Tadpole plaquette ($P_{4\mathrm{D}}(g_0^2)$ vs.\ meas.\ $P_h$) & $5.17\%$ & --- & Native $48$-ep $P_3$ $\xi=13.39$ ($134.80 \to 127.72$; pert.\ range $3.0\text{--}6.1\%$) \\
+Warped wall $A_4$ MC disc.\ placeholder & --- & $2.50\%$ & Uncomputed floor for 1D $A_4$ MF vs.\ direct $A_4$ warped MC \\
+Orbifold differential threshold ($\pm\Delta_{\mathrm{orb}}$) & $1.37\%$ & $0.44\%$ & Exact $48$-ep $P_3$ ($1.367\%$) and $S_{4A}$ $b_0=8$ ($0.436\%$) \\
+Fermion $\kappa_W \le 0.140$ noise/shift envelope & $1.15\%$ & --- & $98\%\,\kappa_{c,W}^{\mathrm{free}}$ upper envelope ($134.51 \to 136.09$; $\kappa_W=.12$ LO vs.\ HMC: $0.28\%$) \\
+2-loop $A_4$ residual + NP BLKT floor & $0.97\%$ & $0.97\%$ & Imported calibration floor from \codeid{EXP-LP-071F/073} \\
+Multi-seed MC statistical SE ($3$ seeds) & $0.35\%$ & --- & Native $48$-ep $P_3$ (max over pert.\ window: $0.44\%$; Birge $1.82\times$ scatter caveat) \\
+\midrule
+\textbf{Native audited slab-level quadrature} & $\mathbf{15.92\%}$ & $\mathbf{2.72\%}$ & $2{,}264\times$ (flat) and $386\times$ (warped) wider than PDG (incl.\ $10.50$: $17.44\%$) \\
+\midrule
+UV $b_0^{\mathrm{GUT}}$ half-width ($22/3$ vs.\ $55/3$) & $3.41\%$ & --- & Full shift $-4.82\%$ to $+2.00\%$ on $48$-ep $P_3$ ($31/3$ proxy: $+0.14\%$) \\
+UV orbifold lock ($\pi/N_5 \to 2\pi/N_5$) & $0.92\%$ & $1.55\%$ & $2\pi/6$ shifts Warped $S_{4A}$ ($b_0=8$) $129.01 \to 126.89$ ($-7.41\%$) \\
+\midrule
+\textbf{UV-matching-inclusive quadrature} & $\mathbf{16.31\%}$ & $\mathbf{3.13\%}$ & $2{,}319\times$ (flat) and $445\times$ (warped) wider than PDG (incl.\ $10.50$: $17.80\%$) \\
+\midrule
+\emph{Additional native non-quadrature checks:} & & & \\
+Native $S_{3b}$ vs.\ $S_0$ ($P_3$); $2\times$-sweeps; $S_{4A}$ $\ahc$ & $3.26\%$; $0.40\%$ & $-0.15\%$ to $+0.21\%$ & Native $48$-ep $P_3$ $S_0$: $130.34$; $12/20$ sweeps: $135.34$; $S_{4A}$ spans $128.81\text{--}129.31$ \\
+PDG $\aEM^{-1}(M_Z)$ precision & \multicolumn{2}{c}{$0.0070\%$} & CODATA 2022 $\aEM^{-1}(0)$ uncertainty: $1.5\times 10^{-8}\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig05_living_slab_alpha_em_and_systematics.png}
+\caption{Native $48/128$-epoch living-slab $\aEM^{-1}(0)$ showdown, joint electroweak trajectory, and audited systematics (\codeid{supplemental\_audit\_07d.json} Part~D; exact minimal-$\SU(5)$ $b_0^{\mathrm{GUT}} = 32/3, 8$). (a)~Top-down $\aEM^{-1}(0)$ (\codeid{+orb}) across the perturbative Full-5D window $\xi \in [11.50, 17.66]$ under both $P_{4\mathrm{D}}(g_0^2)$ (bars) and measured $P_h^{\mathrm{mean}}$ (diamonds), plus $128$-ep stationary Pure-4D $\xi = 17.66$ ($125.7$) and Warped $\Nself = 6$ ($S_{4A}, b_0 = 8$ at $129.0$, exceeding both its $\pm 2.72\%$ core and $\pm 3.13\%$ UV-inclusive bands). (b)~Joint $(\sW(M_Z), \aS(M_Z))$ trajectory: $P_{4\mathrm{D}}$ crosses PDG $\aS$ between $\xi = 13.39$ and $14.64$ and crosses PDG $\sW$ only between $\xi = 14.64$ and $16.20$ ($\sim 2\%$ $\sW$ offset where $\aEM/\aS$ match), contrasted with the $+48.0\%$ $\aS$ overshoot on warped $S_{4A}$. (c)~Native audited budget ($16.31\%$ UV-incl., $15.92\%$ slab-level, $3.13\%/2.72\%$ warped vs.\ $0.0070\%$ PDG, $386\text{--}2{,}319\times$ gap). (d)~UV matching and confining $S_{4A}$ (exact $b_0=8$) sensitivity shifts.}
+\label{fig:showdown}
+\end{figure}
+
+% ==============================================================================
+\section{Open Frontiers, Falsification Matrix, and Reproducibility Provenance}
+\label{sec:frontiers}
+% ==============================================================================
+
+\subsection{Five Open Frontiers Required to Close the Living-Coupling Program}
+
+\begin{enumerate}
+  \item \textbf{Native full-$\SU(5)$ 5D HMC on $A_4 \times N_5$ ($L \ge 6$, $N_{\mathrm{traj}} \ge 400$).} Removing the hypercubic-$\SU(2) \to A_4\text{-}\SU(5)$ transfer proxy, measuring $\tau_{\mathrm{int}}$ and resolving the $\kappa_P = 0.22$ finite-statistics dip and Jacobian reciprocity offset, testing whether Hot-start nucleation succeeds at larger $L$, quantifying $L = 3 \to L \ge 6$ finite-volume effects, and adopting Wilson-flow scale setting~\cite{Luscher2010Flow} plus numerical stochastic perturbation theory~\cite{DiRenzo2004NSPT} are required to shrink the $13.55\%$ staple-definition and $5.17\%$ tadpole-plaquette systematics.
+  \item \textbf{Equilibrated large-volume 4D CDT ($N_{4,1} \ge 256\mathrm{k}$) with absolute AJL calibration and fixed $\rho_4$.} At the benchmark unreduced blocking $\rho_4 = 5.80$, Full-5D perturbative survival requires $a_5/\lPl \le 0.504$ ($\le 0.420$ under $+20\%$ AJL; necessary $< 0.604$), while Pure-4D $128$-epoch stationarity requires $a_5/\lPl \le 0.328$. Equilibrated multi-replica CDT ensembles resolving the $C_b$ Binder caveat---together with a first-principles derivation fixing $\rho_4$ after Witness-B retirement---will decisively test Mechanism~A.
+  \item \textbf{Isotropic UV coarse-blocking bridging the $243\text{--}580\times$ scale gap and continuum matching.} Deriving an aspect-ratio-preserving gravity--gauge coarse-blocking flow from $a_5^{-1} \sim 2\text{--}3.7\times 10^{19}\,\GeV$ down to $M_c$, and resolving the $a_4 \mu_U = 4.01\text{--}6.16 > \pi$ cutoff regime noted in Remark~\ref{rem:scale_gap}, remain open UV problems.
+  \item \textbf{Direct $A_4$ warped $\Nself = 6$ Monte Carlo and rescuing the $-5.9\%$ / $+48\%$ warped deficit.} Paper~07C's warped $\Nself = 6$ wall rests on 1D $A_4$ mean field and exceeds both its $\pm 2.72\%$ core ($2.15\times$) and $\pm 3.13\%$ UV-inclusive ($1.87\times$) $\aEM^{-1}(0)$ bands while overshooting $\aS(M_Z)$ by $+48.0\%$ on $S_{4A}$ (exact $b_0^{\mathrm{GUT}} = 8$). Direct non-perturbative $A_4$ warped Monte Carlo must test whether $\aU^{-1}$ shifts upward by $+17.6\%$ ($19.04 \to 22.40$), and whether the electroweak-charged Higgs preons of confining $\SU(14)/\Sp(14)$ ($\supset \SU(4)/\Sp(4)$) can be reconciled with Paper~07C's Stage-2 cosmology.
+  \item \textbf{Non-perturbative 5D orbifold thresholds and composite-sector UV completion.} Explaining the discrete $(Q,D)$ multiplet selection over $(Q,U)$, the boundary/Wilson-line origin of light $A_5$ adjoints at $\MPQ$ beyond minimal $S^1/(\mathbb{Z}_2\times\mathbb{Z}_2')$, the discrete slice choice $N_5 = 9$, and non-perturbative brane-localized kinetic terms are required to close $S_{3b}$'s residual $0.62$ ($1.74\%$) spread and its associated $\sim 2\%$ $\sW(M_Z)$ offset.
+\end{enumerate}
+
+\subsection{Falsification Matrix}
+
+Table~\ref{tab:falsification} converts these quantitative boundaries into sharp computational and experimental falsification criteria.
+
+\begin{table}[tbp]
+\centering
+\caption{Computational and experimental falsification criteria for Paper~07D.}
+\label{tab:falsification}
+\scriptsize
+\renewcommand{\arraystretch}{1.07}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.70cm} >{\raggedright\arraybackslash}p{2.65cm} >{\raggedright\arraybackslash}p{3.65cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Test / Probe & Observable & Paper~07D prediction / threshold & Decisive falsification criterion \\
+\midrule
+Native $\SU(5)$ $A_4$ HMC ($L \ge 6$) & All-orders $\bar{\eta}$ and alignment cliffs & $\bar{\eta} \approx 1.6\text{--}1.85$ ($\SU(2)$ proxy); Full-5D pert.\ $\ge 11.50$, Pure-4D stat.\ $17.66$; $\SO(10)_{7,13}/\SO(11)_8$ dead $\le 17.66$ & $\SU(5)_{N_5=9}$ collapsing at $\xi = 13.39$ (Full-5D) or minimal $\SO(10)/\SO(11)$ surviving falsifies group selection \\
+Equilibrated 4D CDT ($N_{4,1} \ge 256\mathrm{k}$) & Unreduced $a_5/\lPl$ along Route~\#2 & At $\rho_4=5.80$: Full-5D pert.\ $\le 0.504$ (nec.\ $< 0.604$); Pure-4D stat.\ $\le 0.328$ & Equilibrated $a_5/\lPl \ge 0.604$ (at $\rho_4=5.80$) decisively falsifies Mechanism~A \\
+Direct $A_4$ warped MC ($\Nself = 6$) & Active warped $\aU^{-1}$ on $S_{4A}$ ($b_0=8$) & Needs $+17.6\%$ lift ($19.04 \to 22.40$) to fix $-5.85\%$ $\aEM^{-1}$ \& $+48.0\%$ $\aS$ failures & Direct $A_4$ warped MC locking at $\aU^{-1} \le 19.5$ rules out single-wall B4 + $S_{4A}$ gauge closure \\
+$100\,\TeV$ hadron collider (FCC-hh~\cite{FCC2019CDR}) & Colored VLQs \& Higgs compositeness & $m_{Q,D} \approx \LIR = 13.39\,\TeV$ ($8\times$ above ATLAS~\cite{ATLAS2024TopVLQ,ATLAS2024VLQ}); $f_H = 6.69\,\TeV$ & Indirect electroweak/Higgs compositeness exclusion beyond $f_H > 10\,\TeV$ rules out the fixed-$\LIR$ $S_{3b}/S_{4A}$ scale \\
+Hyper-Kamiokande~\cite{HyperK2018} & $\taup$ (4D dim-6 vs.\ warped) & 4D dim-6: $9.15\times 10^{36}\,\mathrm{yr}$ ($S_{3b}$), $5.19\times 10^{37}\,\mathrm{yr}$ ($S_{4A}$) & Detection at $\tau_p \sim 10^{35}\,\mathrm{yr}$ excludes pure 4D dim-6 dominance (forcing warped bulk $X,Y$ mediation) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Reproducibility Guide and SHA-256 Provenance Ledger}
+
+Every figure in this paper is rendered programmatically from the JSON verification receipts, and every numeric table entry in Tables~\ref{tab:kappa_c}--\ref{tab:systematics} is cross-checked programmatically against those receipts.
+We disclose explicitly that the archived JSON files \codeid{exp\_lp083\_results.json} (whose internal ``\codeid{7/7 PASS}'' badge and verdict string cite the retracted $16$-epoch $\kappa_W = 0.20$ Cold/Hot assertions and clamp \codeid{eta\_NP\_k016.h} to $1.0$) and \codeid{exp\_lp084\_results.json} (whose verdict string overstates warped $\Nself=6$ accuracy)---alongside the prose \codeid{NodeMeta} summaries in Lean~4 Module~84 Parts~1--2---are preserved unmodified as historical audit artifacts; all repaired and authoritative Paper~07D values reside in our byte-deterministic \codeid{supplemental\_audit\_07d.json} (zero volatile runtime fields).
+Because this paper is part of a pre-release arXiv quartet prior to public deposit, no tagged public commit hash or Zenodo DOI exists yet; instead, Table~\ref{tab:provenance} pins every artifact verbatim by repository-relative path and 16-hex SHA-256 checksum across all $19$ tracked files (Lean~4 Module~84, four primary Python/C experiment scripts including the \codeid{EXP-LP-072} Voronoi and \codeid{EXP-LP-075} slab-engine sources, twelve JSON receipts, and both standalone Paper~07D scripts).
+
+\begin{table}[!htbp]
+\centering
+\caption{SHA-256 provenance and reproducibility ledger indexing all $19$ tracked artifacts: Lean~4 Module~84, four archived primary Python/C scripts, twelve JSON verification receipts, and both standalone Paper~07D scripts (all paths relative to repository root).}
+\label{tab:provenance}
+\scriptsize
+\renewcommand{\arraystretch}{1.01}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{6.90cm} >{\ttfamily\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Repository-relative artifact path & SHA-256 (16 hex) & Role in Paper~07D \\
+\midrule
+\codeid{Foundation/Rung2\_Matter\_3D/\allowbreak Dynamical5D\allowbreak Pseudofermions\allowbreak Anisotropy\allowbreak OriginAnd\allowbreak SelfConsistent\allowbreak TwoStageRGE.lean} & e386d3ab32dd240b & Lean~4 Mod.~84 ($1{,}193$ lines, $23$ bridge fields, $24$ conjuncts, $0$ \texttt{sorry}; Sec.~\ref{sec:substrate_lean}) \\
+\path{experiments/lattice_physics/exp_lp072_r2_cdt_continuum_triple_point_and_chiral_unpinning.py} & 3232f4e97dda34be & Archived \codeid{EXP-LP-072} 4D Voronoi blocking ($2.83$, $5.80$) source \\
+\path{experiments/lattice_physics/exp_lp075_two_stage_living_pq_seesaw_and_unquenched_5d_slab.py} & d48dd6a21a163e50 & Compiled-C $A_4 \times N_5$ living heatbath+OR slab engine source \\
+\path{experiments/lattice_physics/exp_lp083_dynamical_5d_pseudofermions_and_uv_anisotropy_origin.py} & 022385fbff13e297 & Archived \codeid{EXP-LP-083} C/Python HMC \& $16$-ep slab source \\
+\path{experiments/lattice_physics/exp_lp084_self_consistent_two_stage_rge_and_alpha_precision.py} & b42686531c00ff86 & Archived \codeid{EXP-LP-084} 2-loop RGE \& showdown source \\
+\midrule
+\path{experiments/lattice_physics/results/exp_lp083_results.json} & 0ba6fc1b3bcd7397 & Archived receipt (Parts~1A--1B exact $\SU(2)$ HMC; retracted $16$-ep 1C gates disclosed) \\
+\path{experiments/lattice_physics/results/exp_lp084_results.json} & 612b2d55f41d6691 & Archived receipt ($S_0\text{--}S_{3b}$ RGEs, 075 controls; retracted $S_4$ \& verdict disclosed) \\
+\path{papers/07d_living_coupling_5d_hmc_anisotropy_unification/supplemental_audit_07d.json} & 301b7956f6b03d79 & Authoritative deterministic audit: $48/128$-ep $A_4$, Pure-4D cliff, 4-parity Casimir, $S_{4A}/S_{4B}$, audited budget \\
+\path{papers/07b_living_4d_simplicial_gravity/r3_within_replica_audit_07b.json} & 76e6f7dae7c48a0e & Paper~07B matched-window $128\mathrm{k}$ $P_2$ $[0.40, 0.82]$ \& $P_3$ $[0.328, 0.545]$ spans \\
+\path{experiments/lattice_physics/results/exp_lp072_results.json} & 676965095ce40fc9 & Archived 4D Voronoi $b_{\mathrm{clear}} = 64$ ($2.83$) \& benchmark $5.80$ receipt \\
+\path{experiments/lattice_physics/results/exp_lp078_results.json} & b48f8743e861b591 & Route~\#2 4D CDT baseline spacings $P_0\text{--}P_3$ (Sec.~\ref{sec:anisotropy}) \\
+\path{experiments/lattice_physics/results/exp_lp075_results.json} & 12db0941757c1709 & Archived $L=4$, $18$-iter $\xi=20$ Pure-4D/Full-5D slabs (Secs.~\ref{sec:slabs}, \ref{sec:systematics}) \\
+\path{experiments/lattice_physics/results/exp_lp080_results.json} & aa96109e3d891861 & Cross-check of warped $\Nself=6$ single-wall B4 coupling profile (Sec.~\ref{sec:systematics}) \\
+\path{experiments/lattice_physics/results/exp_lp073_results.json} & 790a6744e0856fd3 & Warped $\Nself=6$ $K$-profile ($\sum K_s = 10.476$), $P_{4\mathrm{D}}(g_0^2)$ curve, NP BLKT ratios \\
+\path{experiments/lattice_physics/results/exp_lp073b_results.json} & 2c4d19677b3a53c3 & Witness-B $S_0$ control reference and flat $N_5=9$ baseline (Sec.~\ref{sec:rge}) \\
+\path{experiments/lattice_physics/results/exp_lp071e_results.json} & 708911cda4d36d41 & Scale-invariant BLM $q_{\mathrm{MF}}^*/a_{\mathrm{eff}} = 2.3684$ calibration on $A_4$ (Sec.~\ref{sec:systematics}) \\
+\path{experiments/lattice_physics/results/exp_lp071f_results.json} & d8158327af4da012 & Two-loop $A_4$ residual $\delta_{2\mathrm{L}}^{A_4,\mathrm{res}} = 0.03603$ and Route-A lock (Sec.~\ref{sec:systematics}) \\
+\midrule
+\path{papers/07d_living_coupling_5d_hmc_anisotropy_unification/run_supplemental_audit_07d.py} & 605da392c1a7d18a & Deterministically reproduces \path{supplemental_audit_07d.json} \\
+\path{papers/07d_living_coupling_5d_hmc_anisotropy_unification/make_figures_07d.py} & f834339eaca64c33 & Generates Figures~\ref{fig:hmc}--\ref{fig:showdown} ($300$-dpi RGB) from JSON receipts \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Data and code availability.}
+All Lean~4 formalization files (\path{Foundation/Rung2_Matter_3D/*.lean}), Python and compiled-C HMC/Monte Carlo scripts (\path{experiments/lattice_physics/exp_lp0*.py}), JSON verification receipts (\path{experiments/lattice_physics/results/exp_lp0*_results.json}), and standalone Paper~07D audit and figure scripts (\path{run_supplemental_audit_07d.py}, \path{make_figures_07d.py}) are archived in the Coherence Lattice Foundation repository accompanying the unpublished companion preprints~\cite{Sharpe2026Archive,Sharpe2026Paper07A,Sharpe2026Paper07B,Sharpe2026Paper07C} (a permanent Zenodo DOI and tagged commit hash will be assigned upon arXiv posting).
+
+\paragraph{Acknowledgments and AI-assistance disclosure.}
+All physical postulates, epistemic classifications, falsification criteria, and editorial judgments in this paper are the author's sole responsibility.
+No machine learning, neural networks, or black-box surrogate models appear in any physics calculation: every quantitative result follows from explicit differential equations, matrix inversions, Sexton--Weingarten HMC and Cabibbo--Marinari heatbath updates, two-loop Machacek--Vaughn RGE integration, and exact analytic geometry.
+Automated AI coding and proof-engineering assistants were used during software implementation, Lean~4 tactic verification, and manuscript typesetting/auditing, with every quantitative claim independently cross-checked against the raw JSON receipts and machine-checked Lean~4 build.
+
+\clearpage
+\bibliographystyle{unsrtnat}
+{\scriptsize\linespread{0.93}\selectfont
+\setlength{\bibsep}{0pt}
+\bibliography{references}
+}
+
+\end{document}
