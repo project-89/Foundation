@@ -1,0 +1,920 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\makeatletter
+\def\@listi{\leftmargin\leftmargini\parsep 0pt\topsep 2.5pt plus 1pt minus 1pt\itemsep 1.2pt plus 0.8pt minus 0.4pt}
+\let\@listI\@listi
+\makeatother
+\usepackage[hyphens]{url}
+\usepackage[numbers,sort&compress]{natbib}
+
+\definecolor{linkblue}{HTML}{1B4965}
+\definecolor{citeblue}{HTML}{2C5F8A}
+\definecolor{urlslate}{HTML}{3D5A80}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=citeblue,
+  urlcolor=urlslate,
+  pdftitle={The Living Spacetime Lattice: Dynamical Four-Dimensional Simplicial Gravity, a Sub-Planckian Candidate, and Horizon-Limited Directional Curvature Correlations},
+  pdfauthor={Michael Sharpe}
+]{hyperref}
+
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\-%
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M%
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z%
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\makeatother
+\newcommand{\codeid}[1]{{\footnotesize\normalfont\ttfamily\nolinkurl{#1}}}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sgn}{sgn}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.10em}
+\emergencystretch=1.8em
+
+% Keep tables and figures snugly with their sections
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+
+% Compact PRD/CQG-style bibliography
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{0pt}
+
+\title{\vspace{-1.4em}\textbf{The Living Spacetime Lattice: Dynamical Four-Dimensional Simplicial Gravity, a Sub-Planckian Candidate, and Horizon-Limited Directional Curvature Correlations}}
+
+\author{
+  Michael Sharpe\\[0.35em]
+  \small\textit{Project 89 / Green Loom Association}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We test a dynamical-lattice (``living,'' $\dot{K}_e \neq 0$) model of 4D simplicial quantum gravity whose spacelike and timelike stiffnesses relax self-consistently with local curvature alignment, against fixed-coupling (``quenched,'' $\dot{K}_e = 0$) Causal Dynamical Triangulations (CDT). Machine-checked Lean 4 theorems certify the CDT coupling map $(\kappa_0, \kappa_4, \Delta)$, negative-feedback stabilization (curvature variance lowers $K_{\mathrm{SL}}^*$ and raises $\Delta^{\mathrm{eff}}$), spectral-dimension bounds, and Binder cumulant identities. In living runs to 207k 4-simplices, simplicial-edge laws clamp $8/8$ and raw holonomy is subcritical, whereas per-link dihedral alignment on $(5,7)$ coordination converges $8/8$ in couplings across four starts to an interior fixed point at $(2.990,0.515)$ at 15k ($\Delta=0.505$--$0.508$ at 203k--207k), matching a fixed-$(2.990,0.515)$ quenched control in tail relaxation (slow coarsening). Along a quenched diagonal corridor (32k--128k), zero-mode-free 2-derivative estimators yield sub-Planckian candidates below $1$, but per-replica and within-replica covariance audits reveal non-stationary, seed-conditioned chains, inter-replica offsets, and low single-replica profile fits, precluding a continuum claim. Peak-slice sourcing removes spectral-dimension turnover to $\sigma=500$ on the 215k benchmark ($3.498$); 203k living and 210k quenched agree within one standard error (peak $\sigma\approx 332$--$338$). On quenched lattices, $w_2=0$ transport passes to 215k and Regge $R^2$ cuts pure-gravity residual mass $3.59\times$ at 30k. Smeared directional quantum Ricci correlators expose overlap inflation ($Z\to 81$ living, $82$--$108$ quenched) and a horizon limit ($R_{\mathrm{dS}}=5.27$ living, $5.63$--$5.98$ quenched). Longer equilibration, larger volumes, bare $\kappa_4$, and unitarity remain open.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+{\small\setlength{\parskip}{0pt}\renewcommand{\baselinestretch}{0.83}\selectfont\tableofcontents}
+\clearpage
+
+% ==============================================================================
+\section{Introduction, Living-Spacetime Proposal, and Summary of Results}
+\label{sec:intro}
+% ==============================================================================
+
+Lattice formulations of non-perturbative four-dimensional quantum gravity---most notably Regge calculus~\cite{Regge1961} and Causal Dynamical Triangulations (CDT)~\cite{AmbjornJurkiewiczLoll2004,AmbjornJurkiewiczLoll2005,AmbjornGorlichJurkiewiczLoll2008,AmbjornGorlichJurkiewiczLoll2008PRL,AmbjornGorlichJurkiewiczLoll2012,Loll2020Review,AmbjornLoll2026}---treat the bare gravitational couplings $(\kappa_0, \kappa_4, \Delta)$ as externally dialed static parameters ($\dot{K}_e = 0$). Within that quenched framework, four-dimensional CDT generates a semiclassical de Sitter phase ($C_{\mathrm{dS}}$) whose spatial three-volume profile fits $\cos^3(t/w)$ with Hausdorff dimension $d_H \approx 4$ and scale-dependent spectral dimension running from $D_S \approx 2$ at short diffusion times toward $D_S \approx 4$ at large scales~\cite{AmbjornJurkiewiczLoll2004,AmbjornJurkiewiczLoll2005,AmbjornGorlichJurkiewiczLoll2008,Gorlich2011}. Yet quenched CDT leaves open how bare couplings enter $C_{\mathrm{dS}}$ without fine-tuning, whether a second-order ultraviolet continuum limit ($a/\ell_{\mathrm{Pl}} \to 0$) is reached cleanly near the $B$--$C_b$--$C_{\mathrm{dS}}$ and $A$--$B$--$C_{\mathrm{dS}}$ triple-point region~\cite{AmbjornJordanJurkiewiczLoll2011,AmbjornJordanJurkiewiczLoll2012,AmbjornGorlichJurkiewiczKreienbuehlLoll2014,CoumbeGizbertStudnickiJurkiewicz2016,AmbjornGizbertStudnicki2017Cb,AmbjornCoumbe2017HigherOrder,AmbjornGizbertStudnicki2018Toroidal,AmbjornGizbertStudnicki2019UV,AmbjornGizbertStudnickiGorlichNemeth2024}, how domain-wall fermions with approximate chiral symmetry behave on fluctuating curved triangulations, and whether directional anisotropic curvature correlations (probed here through a directional quadrupole proxy) can be isolated without inverting a discrete Laplacian.
+
+In this paper we test a dynamical-lattice (``living-lattice,'' $\dot{K}_e \neq 0$) alternative in which four-dimensional simplicial spacetime is modeled as a foliated network of coupled geometric oscillators whose spacelike and timelike bond stiffnesses $(K_{\mathrm{SL}}, K_{\mathrm{TL}})$ relax self-consistently in response to local curvature alignment. This study is the gravitational companion to our five-dimensional gauge-and-flavor preprint~\cite{Sharpe2026Paper07A} and forms the self-contained simplicial-gravity synthesis of our broader verification archive~\cite{Sharpe2026Archive}.
+
+We maintain a strict separation between \textbf{living-coupling} ($\dot{K}_e \neq 0$) simulations and \textbf{quenched} ($\dot{K}_e = 0$) fixed-coupling simulations throughout: every living run is paired with matched quenched controls (including a fixed-attractor control at $(2.990, 0.515)$), and every quenched continuum, fermion, or curvature-correlator study is paired with explicit null and negative controls. To organize our two continuum-smoothing mechanisms clearly, we distinguish \emph{Route~\#1} (explicit Regge $R^2$ curvature-spike suppression, Section~\ref{sec:chiral_r2}) from \emph{Route~\#2} (the quenched diagonal $(+\delta\kappa_0, -\delta\Delta)$ corridor heading toward the $B$--$C_b$--$C_{\mathrm{dS}}$ / $A$--$B$--$C_{\mathrm{dS}}$ triple-point region, Section~\ref{sec:route2_fss}). Five core findings anchor the paper:
+\begin{enumerate}
+  \item \textbf{Formal algebraic guarantees and obstructions (Sec.~\ref{sec:formal_map}).} Machine-checked Lean~4 theorems~\cite{MouraUllrich2021} certify the injective linear map from phase-aligned living bond stiffnesses $(K_{\mathrm{SL}}, K_{\mathrm{TL}})$ to CDT/G\"orlich couplings $(\kappa_0, \kappa_4, \Delta)$, conditional curvature-alignment negative-feedback monotonicity, a conditional fourth-quadrant diagonal steering cone $\delta\Delta/\delta\kappa_0 \in (-1/2, -1/8)$, two-component blob+stalk spectral-dimension bounds, Challa--Landau--Binder cumulant identities~\cite{ChallaLandauBinder1986}, and smeared quantum Ricci curvature (QRC) monopole invariance alongside a quartic horizon discrimination bound.
+  \item \textbf{Genuine living 4D CDT ($\dot{K}_e \neq 0$) versus matched quenched controls (Sec.~\ref{sec:living_cdt}).} Simplicial-edge coordination feedback fails ($8/8$ boundary clamping) and raw full-holonomy alignment is subcritical ($c^{\mathrm{raw}} r < 4$) in a static phase census. By contrast, per-link dihedral alignment $\exp(-\Var(\varepsilon/q)/2)$ coupled to $(5,7)$ spacelike--timelike substrate coordination (\codeid{L\_Align\_57}) converges $8/8$ in couplings across four tested starting states (Phases~B, A, Uniform, and $(5,7)$) to a common interior coupling fixed point at $(\kappa_0^*, \Delta^*) = (2.990 \pm 0.004, 0.515 \pm 0.001)$ at $N_4 \approx 15\mathrm{k}$ ($N_{41} = 8\mathrm{k}$, with $2/8$ geometries passing $R^2_{\cos^3} > 0.94$ within 85 epochs), melting Phase~B $10.5\times$ and tracking without clamping through $30.4\mathrm{k}$, $61.2\mathrm{k}$, and $202.6\mathrm{k}\text{--}207.0\mathrm{k}$ ($\Delta^*: 0.515 \to 0.505\text{--}0.508$). Running the matched quenched control fixed at $(2.990, 0.515)$ separates coupling selection from geometric relaxation: \codeid{L\_Align\_57} steers couplings autonomously into the $C_{\mathrm{dS}}$ neighborhood via a nearly constant equilibrium map ($\kappa_0^* \approx 2.9\text{--}3.5, \Delta^* \approx 0.42\text{--}0.53$ across the four-phase census) while reproducing fixed-attractor tail relaxation without accelerating coarsening.
+  \item \textbf{Peak-slice spectral dimension $D_S(\sigma \to 500)$ (Sec.~\ref{sec:spectral_dim}).} Sourcing dual-graph random walks on the central three peak slices (Peak-3) removes the stalk-leakage turnover through $\sigma = 500$ on the $214.9\mathrm{k}$ Ambj\o{}rn--Jurkiewicz--Loll (AJL) $(2.2, 0.6)$ benchmark ($D_S(500) = 3.498 \pm 0.039$, asymptote $3.803 \pm 0.152$). At $61.2\mathrm{k}$, the living attractor matches the $[40,400]$ asymptote of a $209.8\mathrm{k}$ quenched $(5,7)$ droplet ($3.429 \pm 0.067$ versus $3.401 \pm 0.166$, though at distinct couplings and with living lagging quenched at $30\mathrm{k}$), while the $202.6\mathrm{k}$ living and $209.8\mathrm{k}$ quenched $(5,7)$ configurations agree within one standard error to $\sigma = 500$ (peak near $\sigma \approx 332\text{--}338$; disjoint triangulations and independent 16-batch distributions verified).
+  \item \textbf{Quenched Route~\#2 finite-size scaling ($32\mathrm{k} \to 128\mathrm{k}$), AJL calibration, and within-replica equilibration audit (Sec.~\ref{sec:route2_fss}).} Closing AJL~2008's published Eqs.~(6), (23), and~(49) reproduces $G_N/a^2 = 0.231$ ($\ell_{\mathrm{Pl}} = 0.481\,a$, $a/\ell_{\mathrm{Pl}} = 2.080$) within AJL's $\sim 6\%$ rounding precision in $R = 3.1\,a$ (reconciled with the bare-Regge solver at $\kappa_4 = K_4^{\mathrm{crit}} - \Delta$, which yields $\tilde\alpha = 0.5858, \ell_{\mathrm{Pl}} = 0.485\,a$), while our engine reproduces AJL within $\sim\pm 20\%$ like-for-like. Along the quenched diagonal corridor, pooled-mean zero-mode-free 2-derivative estimators reach sub-Planckian candidate spacings ($128\mathrm{k}$ $P_2$: $0.604$ equilateral / $0.719$ bare-Regge $\tilde\alpha = 0.611$; $P_3$: $0.433$ / $0.508$). However, our dedicated matched-window within-replica covariance, per-replica $R^2_{\cos^3}$, and hot-versus-seeded audit exposes severe non-stationarity: $14/18$ seeded replicas drift downward in $O_{\max}/N_4$ ($12/12$ in the four-group audit; $4/6$ upward at $64\mathrm{k}\text{--}128\mathrm{k}$ $P_2$), hot-uniform starts fail to match seeded profiles, $128\mathrm{k}$ $P_3$ pooled kurtosis ($\beta_2 = 1.46$ with $\mathrm{ddof}=1$, $1.47$ with $\mathrm{ddof}=0$) arises from inter-replica offsets across distinct $K_4^{\mathrm{crit}}$, single-replica fits fail ($k_1 < 0$) on $6/18$ (Method~A) and $7/18$ (Method~B, including $2/3$ at $128\mathrm{k}$ $P_2$) replicas, and only $1/18$ audited corridor replicas pass the $0.94$ single-trajectory de Sitter threshold ($0/3$ pass even $0.85$ at $128\mathrm{k}$ $P_2$ and $64\mathrm{k}$ $P_3$). We therefore demote Route~\#2 to an \emph{unequilibrated sub-Planckian candidate}.
+  \item \textbf{Quenched curved-4D fermions, Route~\#1 Regge $R^2$ unpinning, and horizon-limited directional QRC (Secs.~\ref{sec:chiral_r2}--\ref{sec:spin2_qrc}).} Discrete $\mathrm{Spin}(4)$ transport audits pass with $w_2 = 0$ and zero defects across up to $461{,}230$ hinges on $S^3\times S^1$; on a matched $30\mathrm{k}$ quenched pair, Regge $R^2$ stiffness ($\alpha_{R^2}^* = 0.12$) cuts pure-gravity domain-wall residual mass $3.59\times$ and clears $100\%$ of high-$q$ negative plaquettes at APE-10 (with mixed gauge-$m_{\mathrm{res}}$ impact), while Voronoi blocking clears $|\bar\varepsilon| \ge 3\,\mathrm{rad}$ spikes at $b_{\mathrm{clear}} = 64$. Across both living ($202.6\mathrm{k}$) and quenched ($209.8\mathrm{k}, 214.9\mathrm{k}$) configurations, smeared/Voronoi directional QRC~\cite{KlitgaardLoll2018a,KlitgaardLoll2018b,KlitgaardLoll2020} maintains $4.22 \times 10^{-15}$ spin-0 shift invariance, exposes naive $r \ge 5$ overlap inflation ($Z \to 80.7$ living, $82.2\text{--}108.3$ quenched), and shows that enforcing the strict 4D full outer-support non-overlap cut $r \ge 9 + 2R$ places all pairs beyond the horizon ($R_{\mathrm{dS}}^{\mathrm{QRC}} = 5.27$ living, $5.63\text{--}5.98$ quenched).
+\end{enumerate}
+
+\paragraph{Organization of the paper.}
+Table~\ref{tab:concepts} defines all symbols before use, and Table~\ref{tab:results_summary} summarizes our living and quenched results, controls, and epistemic status. Section~\ref{sec:formal_map} presents the living-lattice principle and machine-checked Lean~4 theorems. Section~\ref{sec:engine_controls} validates the 4D CDT engine, closes the AJL~2008 calibration, and documents our negative controls. Section~\ref{sec:living_cdt} benchmarks living ($\dot{K}_e \neq 0$) against quenched controls (including the fixed-attractor control). Section~\ref{sec:spectral_dim} analyzes dual-graph spectral dimension to $\sigma = 500$. Section~\ref{sec:route2_fss} executes quenched Route~\#2 finite-size scaling ($32\mathrm{k} \to 128\mathrm{k}$) with Gaussian-Binder and per-replica equilibration audits. Section~\ref{sec:chiral_r2} studies curved-4D domain-wall fermions, Route~\#1 Regge $R^2$ unpinning, and Voronoi blocking. Section~\ref{sec:spin2_qrc} audits smeared and Voronoi-blocked directional QRC. Section~\ref{sec:discussion} collects the falsification ledger, open frontiers, and reproducibility index.
+
+\begin{table}[htbp]
+\centering
+\caption{Concepts and notation guide. Symbols are disambiguated across diffusion time ($\sigma$), standard deviation ($\sigma_x$), curvature variance ($\varsigma^2$), Z-scores ($Z$), Pearson centered kurtosis ($\beta_2$), G\"orlich total-volume coupling ($K_4$), cosmological coupling ($\kappa_4$), and derivative orders ($2\partial, 4\partial$).}
+\label{tab:concepts}
+\scriptsize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Term / Symbol} & \textbf{Definition and Physical Role} \\
+\midrule
+Living vs.\ Quenched ($\dot{K}_e \neq 0$ vs.\ $\dot{K}_e = 0$) & \emph{Living} 4D CDT updates spacelike/timelike stiffnesses $(K_{\mathrm{SL}}, K_{\mathrm{TL}})$ dynamically from geometric alignment every epoch, feeding $(\kappa_0(t), \Delta(t))$ back into Pachner moves; \emph{quenched} runs freeze $(\kappa_0, \Delta)$ externally. \\
+\codeid{CliffordCLR} & Alignment-coupled Coherence-Lattice Relaxation $\dot{K}_e = \eta[c_e R_0(K_e) - 2K_e/r_e]$, with stiffness $K_e > 0$, bare coordination $r_e$, alignment factor $c_e \in (0,1]$, effective coordination $r_{\mathrm{eff}} = c_e r_e$, and $U(1)$ Haar response $R_0(K) = I_1(K)/I_0(K)$ ($r_c = 4$). \\
+Coherence capital $\mathcal{C}$ \& $\mathcal{G}$ & Equilibrium density $\mathcal{C}(K^*) = I_\phi \rho = R_0(K^*) K^* = 2(K^*)^2/r_{\mathrm{eff}}$ ($I_\phi \equiv R_0(K), \rho \equiv K$); bulk phase--stiffness dynamics descend Lyapunov free energy $\mathcal{G} = -\sum_e K_e \cos\Delta\phi_e + \sum_e U_{r_e}(K_e)$. \\
+CDT $f$-vector $(N_0, N_{41}, N_{32})$ & Counts of vertices ($N_0$), $(4,1)+(1,4)$ 4-simplices ($N_{41}$), and $(3,2)+(2,3)$ 4-simplices ($N_{32}$) in a closed foliated $S^3 \times S^1$ triangulation ($N_4 = N_{41} + N_{32}$, ratio $\xi = N_{32}/N_{41}$, time slices $T$). \\
+$(\kappa_0, \kappa_4, \Delta)$ \& $K_4$ & Bare gravitational coupling $\kappa_0$, cosmological coupling $\kappa_4$, causal asymmetry $\Delta$, and G\"orlich total-volume coupling $K_4 = \kappa_4 + \Delta$. Substrate $(r_{\mathrm{SL}}, r_{\mathrm{TL}}) = (5,7)$ maps to $(\kappa_0, \Delta) = (3.1271, 0.6479)$. \\
+$V_3(t)$, $\mathrm{PR}_t$, $O_{\max}/N_4$ & Spatial 3-volume $V_3(t) \equiv N_3(t) = N_{41}(t)/2$; temporal participation ratio $\mathrm{PR}_t = (\sum_t V_3(t))^2 / [T \sum_t V_3(t)^2]$; singular-vertex fraction $O_{\max}/N_4$ (vanishes in $C_{\mathrm{dS}}$, $\approx 0.40\text{--}0.45$ in Phase~B). \\
+\codeid{L\_Align\_57} vs.\ \codeid{L\_Coord\_*} & \codeid{L\_Align\_57}: living law coupling $(5,7)$ to per-link dihedral alignment $c = \exp(-\Var(\varepsilon/q)/2)$. Controls \codeid{L\_Coord\_Raw}, \codeid{L\_Coord\_Norm}, \codeid{L\_Align\_Simp} use simplicial edge coordinations directly. \\
+Route~\#1 \& Route~\#2 & Route~\#1: explicit Regge $R^2$ curvature-spike suppression (Sec.~\ref{sec:chiral_r2}). Route~\#2: quenched diagonal trajectory $(+\delta\kappa_0, -\delta\Delta)$ toward the $B$--$C_b$--$C_{\mathrm{dS}}$ / $A$--$B$--$C_{\mathrm{dS}}$ triple-point region ($P_0 \to P_5$: $\kappa_0 \in [3.127, 4.180]$, $\Delta \in [0.648, 0.000]$; Sec.~\ref{sec:route2_fss}). \\
+Method~A / Method~B & Dual-zero-mode-free minisuperspace kinetic estimators: Method~A fits off-diagonal $P = C_{\mathrm{blob}}^{-1}$ with explicit volume/COM modes $(c_{\mathrm{vol}}, c_{\mathrm{com}})$; Method~B projects $C_{\mathrm{blob}}$ onto $\Pi_\perp$ before inversion. \\
+$a/\ell_{\mathrm{Pl}}^{(2\partial)}$, $B_4$, $\beta_2$, $\mathrm{BC}$, $\chi$ & 2-derivative Planck spacing $a/\ell_{\mathrm{Pl}} = (G_N/a^2)^{-1/2}$; uncentered Binder cumulant $B_4 = 1 - \langle x^4\rangle/(3\langle x^2\rangle^2)$ ($\to 2/3$ as $\sigma_x/\mu \to 0^+$); Pearson centered kurtosis $\beta_2 = \mu_4/\sigma_x^4$; Sarle's bimodality $\mathrm{BC} = (\gamma_1^2+1)/\beta_2$ (threshold $5/9$); susceptibility $\chi = N_4 \Var(x)$. \\
+$D_S(\sigma)$ (Peak-3 vs.\ Core-40\%) & Spectral dimension from dual-graph non-lazy ($p_{\mathrm{rw}} = 1$) return probability $P(\sigma)$ launched on the central 3 peak slices (Peak-3), central 40\% of slices (Core-40\%), or uniformly across $N_4$. \\
+$\varepsilon_h$, $q_h$, $\alpha_{R^2}$, $b_{\mathrm{clear}}$ & Equilateral Regge deficit proxy $\varepsilon_h = 2\pi - q_h\theta_4$ ($\theta_4 = \arccos(1/4)$, flat $q_0 \approx 4.767$) on triangle hinge $h$; Regge $R^2$ coupling $\alpha_{R^2}$; Voronoi block size $b_{\mathrm{clear}}$ eliminating $|\bar\varepsilon| \ge 3\,\mathrm{rad}$. \\
+$w_2$, $m_{\mathrm{res}}(L_s)$, $\varepsilon_{\mathrm{GW}}$, APE & Second Stiefel--Whitney obstruction $w_2$; 5D Shamir domain-wall midpoint residual mass $m_{\mathrm{res}}$ ($L_{\mathrm{full}} = 2 L_s$ slices); 4D Ginsparg--Wilson violation $\varepsilon_{\mathrm{GW}}$; APE link smearing ($\alpha_{\mathrm{APE}} = 0.5$~\cite{Albanese1987APE}). \\
+QRC ($q_\delta$, $A_{\mathrm{sl}}$, $Q_{\mathrm{quad}}$) & Zero-$L^{-1}$ dual-graph Klitgaard--Loll quantum Ricci curvature $q_\delta = \bar d(S_x^\delta, S_{x'}^\delta)/\delta$, horizon radius $R_{\mathrm{dS}}^{\mathrm{QRC}}$, directional quadrupole proxy channels $A_{\mathrm{sl}}, Q_{\mathrm{quad}}$, smearing radius $R$, 4D dual-hop separation $r$, inner cut $r \ge 5 + 2R$, and strict outer-support cut $r \ge 9 + 2R$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of principal four-dimensional simplicial-gravity results, explicitly separating \textbf{[Living]} ($\dot{K}_e \neq 0$) from \textbf{[Quenched]} ($\dot{K}_e = 0$) simulations, paired with matched controls and epistemic status.}
+\label{tab:results_summary}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Sector \& Mode} & \textbf{Primary Result (Living / Quenched)} & \textbf{Control / Caveat} & \textbf{Status} \\
+\midrule
+Formal Lean~4 proofs [Algebraic] (Sec.~\ref{sec:formal_map}) & 288 theorems/lemmas across 9 modules (124 substrate + 164 gravity; \texttt{0 sorry}, \texttt{0} custom axioms) certifying CDT map, feedback monotonicity, cone, $D_S$ bounds, Binder dip, and QRC horizon law. & Conditional algebraic/analytic theorems only; non-perturbative Monte Carlo phase structure remains empirical. & \textbf{Established} (kernel-checked algebraic core) \\
+\addlinespace[2pt]
+4D CDT engine \& AJL calibration [Quenched] (Sec.~\ref{sec:engine_controls}) & DB err $\le 4.89\times 10^{-16}$, $0$ bad PL links, flat $T^4$ $D_S = 3.938\text{--}3.940$; AJL~2008 Eqs.~(6), (23), (49) formula closes ($0.231, 0.481\,a$); unbiased $35.4\mathrm{k}$ $k_1^{\mathrm{AJL}} = 0.0339\pm 0.0069$ vs.\ AJL's $0.038$. & Like-for-like engine $a/\ell_{\mathrm{Pl}} = 1.20$ vs.\ $1.524$ ($21\%$ low, $s_0$ broader); Bochner $\Delta_{\mathrm{cov}}^{-1}$ white-noise falsification ($\alpha_{TT}^{\mathrm{white}} = 3.58$); orthogonal RG scans show no contraction. & \textbf{Established} (formula closed; engine within $\sim\pm 20\%$) \\
+\addlinespace[2pt]
+Living 4D CDT ($\dot{K}_e \neq 0$) [Living] (Sec.~\ref{sec:living_cdt}) & \codeid{L\_Align\_57}: $8/8$ convergence in couplings across 4 starts (0 clamp) to $(2.990\pm 0.004, 0.515\pm 0.001)$ at $15\mathrm{k}$, melting Phase~B $10.5\times$; tracks without clamping to $30\mathrm{k}$, $61\mathrm{k}$, and $203\mathrm{k}\text{--}207\mathrm{k}$ ($d_H=3.93$, $O_{\max}/N_4 < 0.01$). & Simplicial-edge laws: $8/8$ clamp runaway; raw holonomy subcritical. Nearly constant equilibrium map ($\kappa_0^*\approx 2.9\text{--}3.5, \Delta^*\approx 0.42\text{--}0.53$); matched quenched $(2.990,0.515)$ melts Phase~B in $0\text{--}1$ ep.; coarsening slow. & \textbf{Established} (weak-variation coupling selection; coarsening slow) \\
+\addlinespace[2pt]
+Peak-slice spectral dimension [Living \& Quenched] (Sec.~\ref{sec:spectral_dim}) & Peak-3 removes turnover to $\sigma=500$ on $215\mathrm{k}$ AJL ($D_S(500)=3.498$, $a=3.803$); $61\mathrm{k}$ living matches $210\mathrm{k}$ quenched $(5,7)$ $[40,400]$ asymptote ($3.429$ vs.\ $3.401$). & Single config/ensemble; $30\mathrm{k}$ living lags quenched ($2.45$ vs.\ $2.78$); $203\mathrm{k}$ living matches $210\mathrm{k}$ quenched $(5,7)$ within 1 SE (peak $\sigma \approx 332\text{--}338$; disjoint graphs/batches verified); Core-40\% edges Peak-3 on quenched $(5,7)$. & \textbf{Established} (AJL monotone to 500; $(5,7)$ peak at $\sim 335$) \\
+\addlinespace[2pt]
+Route~\#2 continuum FSS ($32\mathrm{k}\to 128\mathrm{k}$) [Quenched] (Sec.~\ref{sec:route2_fss}) & Pooled-mean Method~A/B reach $128\mathrm{k}$ $P_2 = 0.604$ ($0.719$ bare-Regge $\tilde\alpha$), $P_3 = 0.433$ ($0.508$ bare-Regge); matched-window within-centering gives $P_2 = 0.544$ ($0.648$ Regge), $P_3 = 0.464$ ($0.545$ Regge). & Non-stationary, seed-conditioned chains ($14/18$ seeded $O_{\max}$ drift down [$12/12$ 4-group; $4/6$ up at $64\text{--}128\mathrm{k}$ $P_2$]; hot starts disagree); $128\mathrm{k}$ $P_3$ pooled $\beta_2=1.46/1.47$ is inter-replica offset; $1/18$ pass $R^2>0.94$ ($0/3$ pass $0.85$ at $128\mathrm{k}$ $P_2$); $6/18$ (A) and $7/18$ (B) single-rep $k_1<0$. & \textbf{Demoted: unequilibrated candidate} (non-stationary; not a continuum claim) \\
+\addlinespace[2pt]
+Curved-4D DWF, Route~\#1 $R^2$ \& Voronoi [Quenched] (Sec.~\ref{sec:chiral_r2}) & Machine-precision $w_2=0$ transport audit across $461{,}230$ hinges; $2.79\text{--}3.18$ dec pure-gravity $m_{\mathrm{res}}$ decay; $R^2$ ($\alpha_{R^2}=0.12$) cuts $30\mathrm{k}$ pure-gravity $m_{\mathrm{res}}$ $3.59\times$ and clears $100\%$ of high-$q$ neg-plaquettes at APE-10; Voronoi $b_{\mathrm{clear}}=64$. & $w_2=0$ is automatic on $S^3\times S^1$; single configs; adverse volume trend ($\max q: 22\to 44$); gauge $m_{\mathrm{res}} \approx 0.010\text{--}0.018$ ($50\text{--}90\%$ of $m_f$) shifts $1.15\times / 0.89\times$ under $R^2$. & \textbf{Established} (transport audit \& pure-gravity unpinning; gauge mixed) \\
+\addlinespace[2pt]
+Smeared \& Voronoi directional QRC [Living \& Quenched] (Sec.~\ref{sec:spin2_qrc}) & Machine-precision $4.22\times 10^{-15}$ spin-0 invariance; exposes naive $r\ge 5$ overlap artifact ($Z\to 80.7$ living, $82.2\text{--}108.3$ quenched); inner-cut $r\ge 5+2R$ retains peak single-bin $Z = 3.60\text{--}9.93$ at $R=1$. & 4D full outer-support non-overlap needs $r \ge 9+2R$, exceeding $R_{\mathrm{dS}}^{\mathrm{QRC}} = 5.27$ (living) and $5.63\text{--}5.98$ (quenched) even at $R=0$ (AJL $R=3$ drops to $Z=-25.0$ at $r=15$); detrending biases exponential AIC. & \textbf{Horizon-limited} (needs $N_4 \sim 3\times 10^7\text{--}10^8$ for $r \ge 9$ window) \\
+\addlinespace[2pt]
+Continuum limit, $\kappa_4$ \& unitarity (Sec.~\ref{sec:discussion}) & Living feedback stabilizes interior $(\kappa_0, \Delta)$ without clamping; conditional diagonal cone $(-1/2,-1/8)$ established algebraically. & Bare $\kappa_4$ still tuned numerically; no living arm along Route~\#2; $10\times$ thermalized LCP scaling ($256\mathrm{k}\text{--}512\mathrm{k}$), $N_4\sim 10^8$ QRC, and Lorentzian unitarity unresolved. & \textbf{Open} (five concrete falsification targets) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{The Living-Lattice Principle and Formal Four-Dimensional CDT Map}
+\label{sec:formal_map}
+% ==============================================================================
+
+\subsection{Microscopic Oscillator Action and Alignment-Coupled \texorpdfstring{\texttt{CliffordCLR}}{CliffordCLR}}
+\label{subsec:living_principle}
+
+Following our companion five-dimensional study~\cite{Sharpe2026Paper07A}, we model the microscopic vacuum as a network of coupled geometric oscillators governed by the bond Hamiltonian $H = -\sum_{e} K_e \cos\Delta\phi_e$ (the $U(1) \subset \mathrm{Cl}_{0,2}$ specialization of the graded rotor Hamiltonian \codeid{CliffordMotherPrimitive}). On a living lattice ($\dot{K}_e \neq 0$), each bond stiffness relaxes continuously according to the alignment-coupled Coherence-Lattice Relaxation (\codeid{CliffordCLR}) equation,
+\begin{equation}
+  \dot{K}_e \;=\; \eta\!\left[ c_e \, R_0(K_e) - \frac{2 K_e}{r_e} \right],
+  \qquad
+  r_{\mathrm{eff}}(e) \;\equiv\; c_e \, r_e,
+  \qquad
+  R_0(K) \;\equiv\; \frac{I_1(K)}{I_0(K)},
+  \label{eq:clr_u1}
+\end{equation}
+where $\eta > 0$ is the relaxation rate, $r_e$ is the channel coordination number, $c_e \in (0, 1]$ is a local geometric alignment factor, and $R_0(K)$ is the modified Bessel ratio ($R_0'(0) = 1/2$, strictly increasing and concave on $(0, \infty)$~\cite{Amos1974}). Defining the phase coherence $I_\phi \equiv R_0(K)$, stiffness density $\rho \equiv K$, and stiffness cost potential $U_r(K)$ via $U_r'(K) \equiv 2 K / [r R_0(K)]$, the joint deterministic bulk flow $\dot\phi_i = -\partial H/\partial\phi_i$ and $\dot K_e = -\eta R_0(K_e)[U_{r_e}'(K_e) - \cos\Delta\phi_e]$ descends the Lyapunov free energy $\mathcal{G}(\phi, K) = -\sum_e K_e \cos\Delta\phi_e + \sum_e U_{r_e}(K_e)$ monotonically by direct differentiation: $\dot{\mathcal{G}} = -\sum_i (\partial H/\partial\phi_i)^2 - \eta\sum_e R_0(K_e)[2K_e/(r_e R_0(K_e)) - \cos\Delta\phi_e]^2 \le 0$ for all $K_e > 0$ (formalized in \codeid{JointCoherenceAscent.lean}; see also~\cite{Sharpe2026Paper07A}). Note that this Lyapunov flow coincides with Eq.~\eqref{eq:clr_u1} only when $c_e = \cos\Delta\phi_e$; it does not cover the geometric dihedral-variance alignment $c_a = \exp(-\Var(\varepsilon_a/q)/2)$ used by \codeid{L\_Align\_57} in Section~\ref{sec:living_cdt}. At any positive equilibrium $K^* > 0$, Eq.~\eqref{eq:clr_u1} fixes $R_0(K^*)/K^* = 2/r_{\mathrm{eff}}$, which admits a unique positive root if and only if $r_{\mathrm{eff}} > r_c = 4$, defining the local equilibrium Coherence Capital density
+\begin{equation}
+  \mathcal{C}(K^*) \;=\; I_\phi \rho \;=\; R_0(K^*) K^* \;=\; \frac{2 (K^*)^2}{r_{\mathrm{eff}}}.
+  \label{eq:coherence_capital}
+\end{equation}
+
+On a closed foliated four-dimensional causal triangulation $\mathcal{T}$ of topology $S^3 \times S^1$ and $f$-vector $v = (N_0, N_{41}, N_{32})$ ($N_4 = N_{41} + N_{32}$, ratio $\xi \equiv N_{32}/N_{41}$), edges partition cleanly into $N_1^{\mathrm{SL}}$ spacelike links (inside fixed-$t$ spatial slices) and $N_1^{\mathrm{TL}}$ timelike links (connecting slices $t$ and $t+1$). By the closed foliated Dehn--Sommerville relations on $S^3 \times S^1$~\cite{Gorlich2011},
+\begin{equation}
+  N_1^{\mathrm{SL}} \;=\; N_0 + \frac{1}{2} N_{41},
+  \qquad
+  N_1^{\mathrm{TL}} \;=\; 2 N_0 + \frac{1}{2} N_{32}.
+  \label{eq:cdt_edge_identities}
+\end{equation}
+In the phase-aligned ($\cos\Delta\phi_e = 1$) saddle limit of the bond Hamiltonian, assigning dynamical stiffnesses $(K_{\mathrm{SL}}, K_{\mathrm{TL}})$ to spacelike and timelike links produces the microscopic oscillator energy $H_{\mathrm{osc}}(K_{\mathrm{SL}}, K_{\mathrm{TL}}; v) \equiv -(K_{\mathrm{SL}} N_1^{\mathrm{SL}} + K_{\mathrm{TL}} N_1^{\mathrm{TL}})$. (Integrating out unconstrained $U(1)$ bond phases at fixed $K_e$ replaces $-K_e$ with $-\ln I_0(K_e)$ per link; here we work directly with the phase-aligned action $H_{\mathrm{osc}}$.) Both our Lean~4 formalization (\codeid{FourDimCausalTriangulationsAndWickReggeAction.lean}) and our C99 Monte Carlo Boltzmann weight use the standard four-dimensional CDT Regge action~\cite{AmbjornGorlichJurkiewiczLoll2008,Gorlich2011}:
+\begin{align}
+  S_{\mathrm{CDT}}(\kappa_0, \kappa_4, \Delta; v)
+  &\;=\; -(\kappa_0 + 6\Delta) N_0 + (\kappa_4 + 2\Delta) N_{41} + (\kappa_4 + \Delta) N_{32} \nonumber\\
+  &\;=\; -(\kappa_0 + 6\Delta) N_0 + K_4 N_4 + \Delta N_{41}
+  \;\equiv\; S_{\mathrm{G\ddot{o}rlich}}(\kappa_0, K_4, \Delta; N_0, N_{41}, N_{32}),
+  \label{eq:cdt_action}
+\end{align}
+where $K_4 \equiv \kappa_4 + \Delta$ is the G\"orlich total-volume coupling. In our substrate baseline $(r_{\mathrm{SL}}, r_{\mathrm{TL}}) = (5, 7)$---corresponding to 4D bipartite $A_4$ coordination $r_{4\mathrm{D}} = 5$ and stacked 5D coordination $r_{5\mathrm{D}} = 7$~\cite{Sharpe2026Paper07A}---the frozen ($c \equiv 1$) equilibria are $K_{4\mathrm{D}}^* = 1.474270$ and $K_{5\mathrm{D}}^* = 2.770014$, which map directly into the CDT de Sitter phase under zero bare $(\kappa_{0,b}, \Delta_b) = (0, 0)$ (Theorem~\ref{thm:cdt_map}).
+
+\subsection{Machine-Checked Lean~4 Theorems for Living 4D Simplicial Gravity}
+\label{subsec:lean_theorems}
+
+Six conditional algebraic and analytic theorems anchor the simulations and diagnostics in Sections~\ref{sec:engine_controls}--\ref{sec:spin2_qrc}. All six are machine-checked in Lean~4 (\texttt{v4.31.0-rc1}, Mathlib revision \texttt{d568c8c0}~\cite{MouraUllrich2021}) using strictly the three standard kernel axioms (\codeid{propext}, \codeid{Classical.choice}, \codeid{Quot.sound}), with zero \texttt{sorry} placeholders and zero custom axioms.
+
+\begin{theorem}[Exact Living Microscopic-to-CDT/G\"orlich Map and Positive-Asymmetry Trichotomy]
+\label{thm:cdt_map}
+Let $v = (N_0, N_{41}, N_{32})$ satisfy Eq.~\eqref{eq:cdt_edge_identities}. For arbitrary living bond stiffnesses $(K_{\mathrm{SL}}, K_{\mathrm{TL}}) \in \mathbb{R}^2$ and bare couplings $(\kappa_{0,b}, \kappa_{4,b})$, adding the phase-aligned oscillator action $H_{\mathrm{osc}}(K_{\mathrm{SL}}, K_{\mathrm{TL}}; v) = -(K_{\mathrm{SL}} N_1^{\mathrm{SL}} + K_{\mathrm{TL}} N_1^{\mathrm{TL}})$ shifts the CDT action~\eqref{eq:cdt_action} via a unique injective linear map $\mathbb{R}^2 \to \mathbb{R}^3$,
+\begin{equation}
+  S_{\mathrm{CDT}}(\kappa_{0,b}, \kappa_{4,b}, 0; v) + H_{\mathrm{osc}}(K_{\mathrm{SL}}, K_{\mathrm{TL}}; v)
+  \;=\; S_{\mathrm{CDT}}\bigl(\kappa_{0,b} + \kappa_0^{\mathrm{eff}},\, \kappa_{4,b} + \kappa_4^{\mathrm{eff}},\, \Delta^{\mathrm{eff}}; v\bigr),
+\end{equation}
+with exact induced couplings and G\"orlich total-volume shift
+\begin{equation}
+  \kappa_0^{\mathrm{eff}} \;=\; 4 K_{\mathrm{SL}} - K_{\mathrm{TL}},
+  \qquad
+  \kappa_4^{\mathrm{eff}} \;=\; \frac{K_{\mathrm{SL}} - 2 K_{\mathrm{TL}}}{2},
+  \qquad
+  \Delta^{\mathrm{eff}} \;=\; \frac{K_{\mathrm{TL}} - K_{\mathrm{SL}}}{2},
+  \qquad
+  K_4^{\mathrm{eff}} \;=\; -\frac{K_{\mathrm{TL}}}{2}.
+  \label{eq:living_map}
+\end{equation}
+Moreover, for any positive \codeid{CliffordCLR} equilibria $(K_{\mathrm{SL}}^*, K_{\mathrm{TL}}^*)$ at effective coordinations $r_{\mathrm{SL,eff}} = c_{\mathrm{SL}} r_{\mathrm{SL}} > 4$ and $r_{\mathrm{TL,eff}} = c_{\mathrm{TL}} r_{\mathrm{TL}} > 4$:
+\begin{enumerate}
+  \item Combining the Amos lower bound $K/(\tfrac{1}{2}+\sqrt{K^2+\tfrac{9}{4}}) < R_0(K)$~\cite{Amos1974} with the Bessel--Riccati upper barrier $R_0(K) < K/\sqrt{K^2 + 4}$ yields the strict enclosure
+  \begin{equation}
+    \frac{1}{2}\sqrt{(r_{\mathrm{eff}} - 4)(r_{\mathrm{eff}} + 2)}
+    \;<\; K^* \;<\;
+    \frac{1}{2}\sqrt{(r_{\mathrm{eff}} - 4)(r_{\mathrm{eff}} + 4)},
+    \label{eq:amos_enclosure}
+  \end{equation}
+  inducing analytic brackets on $\kappa_0^{\mathrm{eff}}$, $\Delta^{\mathrm{eff}}$, $K_4^{\mathrm{eff}}$, and $\mathcal{C} = 2(K^*)^2/r_{\mathrm{eff}}$.
+  \item The causal asymmetry satisfies the exact sign trichotomy
+  \begin{equation}
+    \begin{aligned}
+      \Delta^{\mathrm{eff}} > 0 &\iff c_{\mathrm{SL}} r_{\mathrm{SL}} < c_{\mathrm{TL}} r_{\mathrm{TL}},
+      &\qquad
+      \Delta^{\mathrm{eff}} = 0 &\iff c_{\mathrm{SL}} r_{\mathrm{SL}} = c_{\mathrm{TL}} r_{\mathrm{TL}}, \\
+      \Delta^{\mathrm{eff}} < 0 &\iff c_{\mathrm{TL}} r_{\mathrm{TL}} < c_{\mathrm{SL}} r_{\mathrm{SL}}.
+    \end{aligned}
+    \label{eq:delta_trichotomy}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\noindent\textit{Instantiation and scope.} Choosing zero bare gravitational and asymmetry couplings $(\kappa_{0,b}, \Delta_b) = (0, 0)$ and inserting the frozen $(5, 7)$ equilibria ($K_{\mathrm{SL}} = 1.474270$, $K_{\mathrm{TL}} = 2.770014$) into Eq.~\eqref{eq:living_map} gives $(\kappa_0^{\mathrm{eff}}, \Delta^{\mathrm{eff}}) = (3.127066, 0.647872)$ without tuning $\kappa_0$ or $\Delta$. Because the image lies on the codimension-1 plane $\kappa_4^{\mathrm{eff}} = -(\kappa_0^{\mathrm{eff}} + 14\Delta^{\mathrm{eff}})/6 \approx -2.0329$, the bare cosmological coupling $\kappa_{4,b}$ is still tuned numerically in Monte Carlo simulations to maintain $K_4 \approx K_4^{\mathrm{crit}}$.
+
+\begin{theorem}[Conditional Curvature-Alignment Monotonicity and Diagonal Steering Cone]
+\label{thm:feedback_cone}
+Define the alignment map $c(\varsigma^2) = e^{-\varsigma^2/2}$, which sends $[0, \infty)$ strictly decreasingly onto $(0, 1]$. For positive equilibria $(K_{\mathrm{SL}}^*, K_{\mathrm{TL}}^*)$ of Eq.~\eqref{eq:clr_u1} with $r_{\mathrm{SL}} c(\varsigma_{\mathrm{SL}}^2) > 4$ and $r_{\mathrm{TL}} c(\varsigma_{\mathrm{TL}}^2) > 4$:
+\begin{enumerate}
+  \item \emph{Spatial-variance negative-feedback monotonicity:} Holding $(r_{\mathrm{SL}}, r_{\mathrm{TL}}, \varsigma_{\mathrm{TL}}^2)$ fixed, increasing the spatial variance parameter ($\varsigma_{\mathrm{SL},1}^2 < \varsigma_{\mathrm{SL},2}^2$) strictly lowers $K_{\mathrm{SL}}^*$, strictly \emph{increases} $\Delta^{\mathrm{eff}}$ (away from negative-$\Delta$ crumpling), and strictly \emph{decreases} $\kappa_0^{\mathrm{eff}}$ (away from large-$\kappa_0$ Phase~A). Whenever $\varsigma_{\mathrm{SL}}^2 \ge 2\ln(r_{\mathrm{SL}}/4)$, $c r_{\mathrm{SL}} \le 4$ forces $\dot{K}_{\mathrm{SL}} < 0$ for all $K_{\mathrm{SL}} > 0$.
+  \item \emph{Conditional fourth-quadrant diagonal cone:} Any transition combining reduced spatial variance ($\varsigma_{\mathrm{SL},2}^2 < \varsigma_{\mathrm{SL},1}^2$, so $\delta K_{\mathrm{SL}} > 0$) with increased timelike variance ($\varsigma_{\mathrm{TL},1}^2 < \varsigma_{\mathrm{TL},2}^2$, so $\delta K_{\mathrm{TL}} < 0$) maps into the fourth quadrant $\delta\kappa_0 > 0, \delta\Delta < 0$ with exact algebraic increments
+  \begin{equation}
+    \delta\kappa_0 \;=\; 4\,\delta K_{\mathrm{SL}} + |\delta K_{\mathrm{TL}}|,
+    \qquad
+    \delta\Delta \;=\; -\frac{\delta K_{\mathrm{SL}} + |\delta K_{\mathrm{TL}}|}{2},
+    \qquad
+    -\frac{1}{2} \;<\; \frac{\delta\Delta}{\delta\kappa_0} \;<\; -\frac{1}{8}.
+    \label{eq:route2_cone}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\noindent\textit{Scope note.} Both parts of Theorem~\ref{thm:feedback_cone} are conditional algebraic statements on equilibria of Eq.~\eqref{eq:clr_u1}. As verified in Sections~\ref{sec:living_cdt} and~\ref{sec:route2_fss}, our realized living law \codeid{L\_Align\_57} flows from $(3.127, 0.648)$ to $(2.990, 0.515)$ in the \emph{third} quadrant ($\delta K_{\mathrm{SL}} < 0, \delta K_{\mathrm{TL}} < 0$), and the quenched Route~\#2 corridor has local step slopes $\delta\Delta/\delta\kappa_0 = -0.704, -1.000, -0.231, -0.500, -0.385$ (mean $-0.688$ across $P_0 \to P_3$), so only the $P_2 \to P_3$ ($-0.231$) and $P_4 \to P_5$ ($-0.385$) segments lie strictly inside $(-1/2, -1/8)$ (with $P_3 \to P_4$ on the $-1/2$ boundary). Part~(2) is therefore a conditional theoretical mechanism not dynamically realized by \codeid{L\_Align\_57}.
+
+\begin{theorem}[Two-Component Blob+Stalk Spectral-Dimension Sandwich and Horizon Law]
+\label{thm:spectral_sandwich}
+Let $D_S(P; \sigma_1, \sigma_2) \equiv -2\,\frac{\ln P(\sigma_2) - \ln P(\sigma_1)}{\ln \sigma_2 - \ln \sigma_1}$ ($0 < \sigma_1 < \sigma_2$) denote the discrete two-point spectral-dimension estimator, and consider an asymptotic two-component return probability $P(\sigma) = w_b A_b \sigma^{-d_b/2} + w_s A_s \sigma^{-d_s/2}$ modeling diffusion launched inside a $d_b$-dimensional de Sitter blob contaminated by a $d_s$-dimensional stalk ($d_s < d_b$, $w_b, w_s, A_b, A_s > 0$). Setting $\rho_s(\sigma) \equiv \frac{w_s A_s}{w_b A_b}\,\sigma^{(d_b - d_s)/2}$:
+\begin{enumerate}
+  \item $D_S(P; \sigma_1, \sigma_2) = d_b - 2\,\frac{\ln[(1 + \rho_s(\sigma_2))/(1 + \rho_s(\sigma_1))]}{\ln\sigma_2 - \ln\sigma_1}$, obeying $d_s < D_S(P; \sigma_1, \sigma_2) < d_b$ for every $w_s > 0$.
+  \item For any fixed multiplicative step $\lambda > 1$, $\sigma \mapsto D_S(P; \sigma, \lambda\sigma)$ is \emph{strictly decreasing} in $\sigma > 0$, in contrast to the strictly increasing AJL~2005 rational form $a - b/(c + \sigma)$~\cite{AmbjornJurkiewiczLoll2005}. (On finite lattices, short-$\sigma$ discretization first drives an initial UV rise from $D_S \approx 2$, after which either stalk contamination or finite-volume saturation $P(\sigma) \to 1/N_4$ bends $D_S(\sigma)$ downward.)
+  \item Lowering the stalk-to-blob ratio $w_s/w_b$ by a factor $M > 1$ (peak-slice versus uniform sourcing) strictly raises $D_S$ at every $(\sigma_1, \sigma_2)$ and extends the blob--stalk crossover time $\sigma_\times = [w_b A_b / (w_s A_s)]^{2/(d_b - d_s)}$ by $M^{2/(d_b - d_s)}$ (linear $M$ for $d_b = 4, d_s = 2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Continuum Finite-Size Scaling, Challa--Landau--Binder Dip, and Crossover Floor]
+\label{thm:fss_binder}
+Let the minisuperspace Planck spacing be $a/\ell_{\mathrm{Pl}} = (G_N/a^2)^{-1/2}$ with $G_N/a^2 \propto k_1^{-1}$~\cite{AmbjornGorlichJurkiewiczLoll2008}, and let $B_4 = 1 - m_4 / (3 m_2^2)$ denote the uncentered fourth-order Binder cumulant~\cite{ChallaLandauBinder1986}.
+\begin{enumerate}
+  \item \emph{Power-law scaling vs.\ crossover floor:} Under power-law softening $k_1(N_4) = k_0 N_4^{-\alpha_{\mathrm{FSS}}}$ ($\alpha_{\mathrm{FSS}} > 0$), $a/\ell_{\mathrm{Pl}}(N_4) = (a_0/\ell_{\mathrm{Pl}}) N_4^{-\alpha_{\mathrm{FSS}}/2}$ (so $\mathrm{d}\ln(a/\ell_{\mathrm{Pl}})/\mathrm{d}\ln N_4 = -\alpha_{\mathrm{FSS}}/2$) contracts below any $\epsilon > 0$ for sufficiently large $N_4$, while critical susceptibility grows as $\chi(N_4) = \chi_0 N_4^{\gamma/(\nu d)}$. Conversely, if a first-order transition imposes a floor $k_1(N_4) = k_{\mathrm{floor}} + k_{\mathrm{amp}} N_4^{-\alpha_f}$ ($k_{\mathrm{floor}}, k_{\mathrm{amp}} > 0$), then $a/\ell_{\mathrm{Pl}}(N_4) > a_{\min}/\ell_{\mathrm{Pl}} > 0$ strictly for all $N_4$.
+  \item \emph{Finite-width unimodal Gaussian vs.\ exact two-state dip:} For a unimodal Gaussian of mean $\mu > 0$ and standard deviation $\sigma_x > 0$,
+  \begin{equation}
+    B_4^{\mathrm{Gauss}}(\mu, \sigma_x) \;=\; \frac{2}{3} - \frac{4\mu^2\sigma_x^2 + 2\sigma_x^4}{3(\mu^2 + \sigma_x^2)^2} \;<\; \frac{2}{3},
+    \label{eq:binder_gauss}
+  \end{equation}
+  approaching $2/3$ only as $\sigma_x/\mu \to 0^+$. For any two-state coexistence mixture with weights $(p, 1-p)$ ($0 < p < 1$) on separated modes $0 < x_1 < x_2$,
+  \begin{equation}
+    B_4(p; x_1, x_2) \;=\; \frac{2}{3} - \frac{p(1-p)(x_1^2 - x_2^2)^2}{3\bigl[p x_1^2 + (1-p) x_2^2\bigr]^2} \;<\; \frac{2}{3},
+    \label{eq:binder_two_state}
+  \end{equation}
+  attaining its unique global minimum $B_{4,\min}(x_1, x_2) = \frac{2}{3} - \frac{(x_1^2 - x_2^2)^2}{12 x_1^2 x_2^2}$ if and only if $p = p^* \equiv \frac{x_2^2}{x_1^2 + x_2^2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Smeared QRC Monopole Invariance, De-Noising, and Quartic Horizon Obstruction]
+\label{thm:smeared_qrc}
+Let $\{\mathcal{B}_b\}_{b=1}^{n_{\mathrm{blk}}}$ be any family of nonempty geodesic balls or Voronoi blocks within a spatial slice, and define the within-slice detrended blocked field $\tilde{f}_b = \bar{f}_b - \frac{1}{n_{\mathrm{blk}}}\sum_{b'} \bar{f}_{b'}$.
+\begin{enumerate}
+  \item \emph{Exact spin-0 monopole invariance and shuffled-null nonpositivity:} Shifting every site by a constant leaves $\tilde{f}_b$ identically unchanged ($\sum_b \tilde{f}_b = 0$), and for $n_{\mathrm{blk}} \ge 2$ the off-diagonal shuffled-null pair mean satisfies $\langle \tilde{f}_b \tilde{f}_{b'}\rangle_{b\neq b'} = -\Var(\bar{f})/(n_{\mathrm{blk}} - 1) \le 0$.
+  \item \emph{Independent-noise $\sqrt{M_{\mathrm{blk}}}$ lift:} Averaging $M_{\mathrm{blk}} > 1$ uncorrelated UV-noisy sites contracts noise variance as $\sigma_{\mathrm{UV}}^2 / M_{\mathrm{blk}}$ and lifts coherent signal-to-noise by $\sqrt{M_{\mathrm{blk}}}$, while leaving overlapping-support correlations contaminated whenever the operator supports intersect.
+  \item \emph{Local log-slope drift and quartic volume wall:} Define the two-point local log-slope $\alpha_{\mathrm{eff}}(r_1, r_2) \equiv -\frac{\ln[G(r_2)/G(r_1)]}{\ln(r_2/r_1)}$. A pure power law $A r^{-\alpha_0}$ has constant $\alpha_{\mathrm{eff}} \equiv \alpha_0$, whereas an exponential $A e^{-mr}$ obeys $\alpha_{\mathrm{eff}}(r_1, r_2) \in (m r_1, m r_2)$ and increases strictly across $r_1 < r_2 < r_3$. Matching slope $\alpha_0$ at $r_{\min}$ ($m r_{\min} = \alpha_0$) produces a drift exceeding $\delta\alpha$ across $r \in [r_{\min}, \kappa R_{\mathrm{dS}}]$ if and only if
+  \begin{equation}
+    \frac{R_{\mathrm{dS}}}{r_{\min}} \;>\; \frac{1 + \delta\alpha/\alpha_0}{\kappa}
+    \quad\Longleftrightarrow\quad
+    N_4 \;>\; \left[\frac{r_{\min}\bigl(1 + \delta\alpha/\alpha_0\bigr)}{\kappa\,c_R}\right]^4,
+    \label{eq:quartic_horizon}
+  \end{equation}
+  under the four-dimensional de Sitter scaling law $R_{\mathrm{dS}} = c_R N_4^{1/4}$ in lattice dual-hop units.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Inverted-Laplacian White-Noise Obstruction and Regge $R^2$ High-$q$ Penalty]
+\label{prop:bochner_r2}
+Two algebraic obstructions govern our numerical diagnostics:
+\begin{enumerate}
+  \item For any symmetric positive-definite lattice operator $L + \varepsilon_{\mathrm{IR}} I$ ($\varepsilon_{\mathrm{IR}} > 0$), applying $(L + \varepsilon_{\mathrm{IR}} I)^{-1}$ to uncorrelated white noise $\eta$ ($\mathbb{E}[\eta\eta^T] = \sigma_\eta^2 I$) induces a strictly nonzero long-range covariance $\sigma_\eta^2 (L + \varepsilon_{\mathrm{IR}} I)^{-2}$, confounding geometric correlations with the operator Green's function (proved on the $2 \times 2$ spectral block and verified numerically on 4D CDT Bochner operators in Section~\ref{subsec:bochner_rg}).
+  \item On equilateral 4D triangulations with dihedral angle $\theta_4 = \arccos(1/4) \approx 1.318116\,\mathrm{rad}$ and flat hinge coordination $q_0 = 2\pi/\theta_4 \approx 4.766792$, the linear Regge Einstein--Hilbert sum is blind to local curvature dipoles ($\sum_h \varepsilon_h = 0$ cancels equal-and-opposite spikes), whereas the quadratic Regge $R^2$ energy~\cite{HamberWilliams1984,Starobinsky1980,Stelle1977} $E_{R^2}(q) = (2\pi - q\theta_4)^2 / q = \theta_4^2 (q - q_0)^2 / q$ is strictly nonnegative, vanishes uniquely at $q = q_0$, and penalizes high-$q$ spikes strictly monotonically ($E_{R^2}(14)/E_{R^2}(5) \approx 560$, exceeding the formal rational lower bound $85$).
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Formal declaration map.}
+Our formal corpus separates into $124$ substrate theorems/lemmas (\codeid{JointCoherenceAscent.lean}, $7$; \codeid{CliffordMotherPrimitive.lean}, $117$) and $164$ four-dimensional simplicial-gravity theorems/lemmas across seven gravity modules ($288$ declarations total, zero \texttt{sorry}s, zero custom axioms; full untruncated paths in Table~\ref{tab:repro}). Mapping each statement directly to its Lean~4 file and declarations: Theorem~\ref{thm:cdt_map} maps to \codeid{living\_oscillator\_action\_eq\_cdt\_and\_gorlich}, \codeid{alignedCliffordCLR\_U1\_amos\_enclosure}, and \codeid{living\_cdt\_positive\_delta\_iff} in \codeid{Living4DCDTDynamicalCouplingsAndSpectralDimension.lean} (building on \codeid{S\_AJL08\_eq\_S\_CDT}, \codeid{R0\_lt\_amos\_upper}, and \codeid{amos\_lower\_lt\_R0} in \codeid{Validated4DCDTDeSitterDropletQRCAndCovarianceRank.lean}); Theorem~\ref{thm:feedback_cone} maps to \codeid{curvature\_alignment\_negative\_feedback\_stabilization} and \codeid{living\_clifford\_clr\_route2\_diagonal\_cone}; Theorem~\ref{thm:spectral_sandwich} maps to \codeid{spectralDimEst\_twoComp\_strict\_sandwich} and \codeid{spectralDimEst\_stalk\_turnover\_and\_horizon\_scaling}; Theorem~\ref{thm:fss_binder} maps to \codeid{fss\_second\_order\_uv\_scaling\_and\_continuum\_limit}, \codeid{gaussian\_unimodal\_binder\_two\_thirds\_limit}, \codeid{challa\_landau\_binder\_first\_order\_dip\_theorem}, and \codeid{crossover\_floor\_lattice\_spacing\_obstruction} in \codeid{LargeVolumeLiving4DCDTContinuumFSSAndSmearedSpin2QRC.lean}; Theorem~\ref{thm:smeared_qrc} maps to \codeid{smeared\_blocked\_monopole\_shift\_invariance\_and\_null\_nonpos}, \codeid{smeared\_uv\_noise\_contraction\_and\_snr\_lift}, and \codeid{power\_law\_vs\_exponential\_horizon\_separation\_theorem}; and Proposition~\ref{prop:bochner_r2} maps to \codeid{inverted\_laplacian\_white\_noise\_correlator\_obstruction} in \codeid{Validated4DCDTDeSitterDropletQRCAndCovarianceRank.lean} (part~1) and \codeid{regge\_r2\_stiffness\_dipole\_sensitivity\_and\_spike\_penalty\_theorem} in \codeid{R2CurvatureStiffnessTriplePointAndCoarseBlockedChiralProtection.lean} (part~2).
+
+% ==============================================================================
+\section{Validated 4D CDT Engine, AJL Calibration, and Negative Controls}
+\label{sec:engine_controls}
+% ==============================================================================
+
+Before activating living stiffness dynamics ($\dot{K}_e \neq 0$), we validate our compiled-C99 four-dimensional CDT Monte Carlo engine against combinatorial, detailed-balance, and AJL~2008 positive controls, close the AJL~2008 Newton-constant calibration, locate the zero-bare $(5, 7)$ substrate point inside the quenched phase diagram, and document two negative controls.
+
+\subsection{Ergodic Pachner Moves, Detailed Balance, and AJL~2008 Calibration Audit}
+\label{subsec:engine_validation}
+
+Our C99 engine implements all seven ergodic foliation-preserving 4D Pachner moves---$(2,8)$, $(8,2)$, $(4,6)$, $(6,4)$, $(2,4)$, $(4,2)$, and $(3,3)$~\cite{Pachner1991,Gorlich2011,BrunekreefGorlichLoll2023}---with quadratic volume fixing $\varepsilon_{\mathrm{vol}} (N_{41} - N_{41}^{\mathrm{target}})^2$ tuned via multi-round $K_4$ centering ($|\mu_{\mathrm{vol}}| < 0.015$) and \emph{zero slice-centering bias} during production. Four automated self-tests guard every suite:
+\begin{enumerate}
+  \item \textbf{Machine-precision reversibility and detailed balance:} Across $100{,}000$ accepted/proposed move cycles spanning all seven move types, maximum detailed-balance violation is $4.78 \times 10^{-16}$ (\codeid{exp\_lp069}), $4.77 \times 10^{-16}$ (\codeid{exp\_lp070}), $4.89 \times 10^{-16}$ (\codeid{exp\_lp077}), and $4.57 \times 10^{-16}$ (\codeid{exp\_lp078}), with $0.0$ cumulative action drift, $0$ irreversibilities, and $0$ Dehn--Sommerville ($N_2 = 2N_0 + 2N_4$) or adjacency-list violations.
+  \item \textbf{Strict PL-manifold link audit:} After $10^6$ Monte Carlo moves, every simplex, triangle, edge, and vertex is audited combinatorially across four independent test configurations: $(N_4, N_2, N_1, N_0) = (4{,}432,\, 9{,}596,\, 3{,}314,\, 366)$ in \codeid{exp\_lp069}, $(4{,}382,\, 9{,}488,\, 3{,}277,\, 362)$ in \codeid{exp\_lp070}, $(4{,}570,\, 9{,}892,\, 3{,}413,\, 376)$ in \codeid{exp\_lp077}, and $(N_4, N_0) = (3{,}710,\, 361)$ in \codeid{exp\_lp078}---all satisfying $N_2 = 2N_0 + 2N_4$ and $\chi_{\mathrm{Euler}} = 0$ identically with $0$ duplicate simplices and $0$ non-$S^1$ triangle links, non-$S^2$ edge links, or non-$S^3$ vertex links.
+  \item \textbf{Flat $T^4$ diffusion control:} On a flat $16^4$ periodic hypercubic torus ($N = 65{,}536$), our non-lazy ($p_{\mathrm{rw}} = 1$) random-walk kernel yields $D_S(\sigma) = 3.938\text{--}3.940$ across $\sigma \in [24, 40]$.
+  \item \textbf{AJL $(2.2, 0.6)$ hot-versus-smooth convergence and scaling:} At $T = 40$, $N_4 \approx 8.8\mathrm{k}$ ($N_{41} = 4\mathrm{k}$, $10^8$ thermalization moves on uniform start, $\approx 11{,}400$ moves/simplex), hot uniform and smooth triangulations with zero bias yield extended $\cos^3$ droplets ($R^2_{\cos^3} = 0.991848$ uniform vs.\ $0.996378$ smooth, $O_{\max}/N_4 = 0.0694$ vs.\ $0.0704$; Fig.~\ref{fig:engine_controls}, Panel~A). Their mean participation ratios ($\mathrm{PR}_t = 0.337 \pm 0.003$ vs.\ $0.355 \pm 0.002$) differ by a nominal $5\sigma$ SE, reflecting slow residual autocorrelation and a slight $0.27\%$ $K_4$-centering offset ($0.9208$ vs.\ $0.9183$). Scaling $N_4 \approx 8.7\mathrm{k} \to 18.1\mathrm{k} \to 36.8\mathrm{k} \to 73.1\mathrm{k}$ ($N_{41} = 4\mathrm{k} \to 32\mathrm{k}$) at $T = 60$ gives clean $\cos^3$ profiles ($R^2 = 0.977\text{--}0.998$; Fig.~\ref{fig:engine_controls}, Panel~B): over the full range, total-$N_4$ fits give $w \propto N_4^{0.278}$ and $A \propto N_4^{0.882}$ due to stalk dilution at $N_{41}=4\mathrm{k}$, whereas blob-volume fits ($w \propto V_{\mathrm{blob}}^{0.228}$, $A \propto V_{\mathrm{blob}}^{0.728}$) and the $8\mathrm{k}\to 32\mathrm{k}$ sub-range ($0.262 / 0.789$) sit close to 4D scaling ($0.250 / 0.750$).
+\end{enumerate}
+
+\paragraph{AJL~2008 calibration closure and bare-Regge $\tilde\alpha$ evaluation.}
+In Ambj\o{}rn--G\"orlich--Jurkiewicz--Loll (2008)~\cite{AmbjornGorlichJurkiewiczLoll2008} (Phys.\ Rev.\ D~78, 063544, Eqs.~(6), (15), (21), (23), and~(49)), the discrete minisuperspace kinetic action is $S_{\mathrm{discr}} = k_1^{\mathrm{AJL}} \sum_i [N_3(i+1) - N_3(i)]^2 / N_3(i)$ with $N_3(i) \equiv V_3(i) = N_{41}(i)/2$, giving the continuum identification
+\begin{equation}
+  \frac{G_N}{a^2}
+  \;=\; \frac{\sqrt{\tilde{C}_4(\tilde\alpha, \xi)}\,\tilde{s}_0^2}{3\sqrt{6}\,k_1^{\mathrm{AJL}}},
+  \qquad
+  \tilde{C}_4(\tilde\alpha, \xi) \;=\; C_4^{\mathrm{reg}}\!\left(\frac{\sqrt{8\tilde\alpha - 3}}{\sqrt{5}} + \xi\,\frac{\sqrt{12\tilde\alpha - 7}}{\sqrt{5}}\right),
+  \qquad
+  \tilde{s}_0 \;=\; s_0 (1+\xi)^{1/4},
+  \label{eq:GN_conventions}
+\end{equation}
+where $C_4^{\mathrm{reg}} = \sqrt{5}/96 \approx 0.0232924$, $\xi = N_{32}/N_{41}$, $s_0 \equiv w / N_4^{1/4}$, $\tilde\alpha > 7/12$ is the Euclidean timelike-to-spacelike squared edge-length ratio ($\tilde\alpha = 1$ at equilateral $\Delta = 0$), and our Gaussian precision matrix $P = C_{\mathrm{blob}}^{-1} \approx k_1^{(V_3)} M_1$ satisfies $k_1^{\mathrm{AJL}} = \frac{1}{2} k_1^{(V_3)} \equiv k_1^{(41)}$. Testing Eq.~\eqref{eq:GN_conventions} on AJL~2008's published inputs at $(\kappa_0, \Delta) = (2.2, 0.6)$ ($N_{41} = 160\mathrm{k}$, $N_4 = 362\mathrm{k}$, $\xi = 1.2625$, $s_0 = 0.59 \Rightarrow \tilde{s}_0 = 0.7235$, $k_1^{\mathrm{AJL}} = 0.038$): inverting $V_4 = \frac{8\pi^2}{3}R^4 = \tilde{C}_4 N_{41} a^4$ with AJL's rounded $R = 3.1\,a$ (good to $\sim 6\%$ in $R^4$) yields $\tilde{C}_4(\Delta=0.6) = 0.01519$ ($\tilde\alpha \approx 0.585$), closing
+\begin{equation}
+  \left(\frac{G_N}{a^2}\right)_{\!\mathrm{AJL\,08}}
+  \;=\; \frac{\sqrt{0.01519}\,(0.7235)^2}{3\sqrt{6}\,(0.038)}
+  \;=\; \mathbf{0.231}
+  \quad\Longrightarrow\quad
+  \ell_{\mathrm{Pl}} = \mathbf{0.481\,a},
+  \quad
+  \frac{a}{\ell_{\mathrm{Pl}}} = \mathbf{2.080},
+  \label{eq:ajl_closure}
+\end{equation}
+matching AJL~2008's published two-digit values ($G_N \approx 0.23\,a^2$, $\ell_{\mathrm{Pl}} \approx 0.48\,a$) within the $\sim 6\%$ rounding precision of $R = 3.1\,a$. Evaluating AJL's inputs instead in our simulation receipts' equilateral ($\tilde\alpha = 1$) normalization $\tilde{C}_4^{\mathrm{eq}} = C_4^{\mathrm{reg}}(1+\xi) = 0.0527$ gives the like-for-like equilateral benchmark $(G_N/a^2)_{\tilde\alpha=1}^{\mathrm{AJL}} = 0.430$, $(a/\ell_{\mathrm{Pl}})_{\tilde\alpha=1}^{\mathrm{AJL}} = \mathbf{1.524}$ (pure $\tilde{C}_4$ ratio $(0.0527/0.01519)^{1/4} = 1.365$). Comparing our two AJL $(2.2, 0.6)$ controls like-for-like shows engine agreement at the $\sim\pm 20\%$ level driven primarily by finite-volume profile-width ($s_0$) sensitivity:
+\begin{itemize}
+  \item \textbf{Pre-projection nearest-neighbor $P_{a,a+1}$ benchmark ($N_4 = 18.0\mathrm{k}$, $T=40$, 8 replicas, \codeid{exp\_lp069}):} $s_0 = 0.555$ ($\tilde{s}_0 = 0.680$), $k_1^{\mathrm{AJL}} = 0.0250 \pm 0.0052$ ($0.0224$ Hartlap-debiased, $h = 0.893$~\cite{Hartlap2007}, $n_{\mathrm{eff}} = 132.3$), giving raw $(a/\ell_{\mathrm{Pl}})_{\tilde\alpha=1} = 1.319 \pm 0.137$ ($1.5\sigma$ below $1.524$; Hartlap-debiased $1.247 \pm 0.130$, $2.1\sigma$ below $1.524$; or $1.80 \pm 0.19$ raw under $\tilde{C}_4 = 0.01519$).
+  \item \textbf{Dual-zero-mode-free Method~A $2\partial$ control ($N_4 = 35.4\mathrm{k}$, $T=60$, 4 replicas, \codeid{exp\_lp072b}):} $k_1^{\mathrm{AJL}} = k_1^{(V_3)}/2 = 0.0339 \pm 0.0069$ (within $0.6\sigma$ of AJL's $0.038$). However, using this run's own broadened profile width $s_0 = 0.714$ ($\tilde{s}_0 = 0.872$, stalk floor $v_{\mathrm{floor}} = 34.9$ vs.\ $15.9$) yields a like-for-like $(a/\ell_{\mathrm{Pl}})_{\tilde\alpha=1} = 1.200 \pm 0.119$ ($21\%$ below $1.524$), or $1.64 \pm 0.16$ under $\tilde{C}_4 = 0.01519$ ($2.7\sigma$ below $2.080$). Substituting AJL's published $\tilde{s}_0 = 0.7235$ yields $1.44 \pm 0.15$ ($\tilde\alpha=1$) and $1.97 \pm 0.20$ ($\tilde{C}_4 = 0.01519$), whereas substituting the narrower $s_0 = 0.516$ from the longer-equilibrated $36.8\mathrm{k}$ \codeid{exp\_lp069} run gives $2.27$ under $\tilde{C}_4 = 0.01519$. Thus $k_1^{\mathrm{AJL}}$ is reproduced closely, while $a/\ell_{\mathrm{Pl}} \propto 1/\tilde{s}_0$ remains sensitive at the $\pm 20\%$ level to finite-volume width estimation.
+\end{itemize}
+To evaluate the bare-Regge $\tilde\alpha$ convention quantitatively along the Route~\#2 corridor rather than assuming $\tilde\alpha = 1$, we solve the Wick-rotated bare Regge action of Ambj\o{}rn--Jurkiewicz--Loll (2005)~\cite{AmbjornJurkiewiczLoll2005PRD} (matching Eq.~\eqref{eq:cdt_action} using AJL's bare $\kappa_4 = K_4^{\mathrm{crit}} - \Delta$, since our C99 engine uses G\"orlich's total-volume coupling $K_4 = \kappa_4 + \Delta$) numerically in \codeid{run\_r3\_within\_replica\_audit\_07b.py}. At AJL $(2.2, 0.6)$ ($K_4^{\mathrm{crit}} = 0.92075 \Rightarrow \kappa_4 = 0.32075, \xi = 1.2625$), the solver yields $\tilde\alpha = 0.5858$ and $\tilde{C}_4 = 0.01578$ ($1.352\times$ vs.\ equilateral $0.05270$), closing Eq.~\eqref{eq:GN_conventions} to $G_N/a^2 = 0.236$, $\ell_{\mathrm{Pl}} = 0.485\,a$, and $R = 3.13\,a$---directly reconciled with AJL~2008's $R = 3.1\,a$ inversion ($\tilde\alpha \approx 0.585, \tilde{C}_4 = 0.01519$) and published two-digit values ($0.23, 0.48$). Applying the same $\kappa_4 = K_4^{\mathrm{crit}} - \Delta$ solver yields $\tilde\alpha = 0.5840$ at $(5,7)$ ($K_4^{\mathrm{crit}} = 0.9878 \Rightarrow \kappa_4 = 0.3399, \tilde{C}_4 = 0.01425$, factor $1.319\times$), $\tilde\alpha = 0.6112$ at $128\mathrm{k}$ $P_2 (3.72, 0.18, K_4^{\mathrm{crit}} = 1.0478 \Rightarrow \kappa_4 = 0.8678, \xi = 0.4904)$ ($\tilde{C}_4 = 0.01727$ vs.\ equilateral $0.03471$, factor $1.191\times$), and $\tilde\alpha = 0.6161$ at $128\mathrm{k}$ $P_3 (3.85, 0.15, K_4^{\mathrm{crit}} = 1.0600 \Rightarrow \kappa_4 = 0.9100, \xi = 0.3954)$ ($\tilde{C}_4 = 0.01705$ vs.\ equilateral $0.03250$, factor $1.175\times$). We therefore report equilateral $\tilde{C}_4^{\mathrm{eq}}$, bare-Regge $\tilde\alpha(\kappa_0, \kappa_4, \Delta)$, bare-$C_4^{\mathrm{reg}}$ ($N_4$-normalized $s_0$), and fixed-$\Delta = 0.6$ ($1.365\times$) spacings side by side in Section~\ref{sec:route2_fss}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_quenched_engine_and_orthogonal_obstruction.png}
+  \caption{Validated four-dimensional CDT engine, quenched baseline controls, and orthogonal RG scans. \textbf{(A)}~Zero-bias hot-uniform versus smooth-start convergence on quenched AJL $(2.2, 0.6)$ ($T = 40, N_4 \approx 8.8\mathrm{k}$, $N_{41} = 4\mathrm{k}$; inset shows $\cos^3$ profiles). \textbf{(B)}~Volume scaling across $N_{41} = 4\mathrm{k} \to 32\mathrm{k}$ ($N_4 = 8.7\mathrm{k} \to 73.1\mathrm{k}$, $T = 60$). \textbf{(C)}~Quenched Phase~B $(2.2, -0.4)$ and Phase~A $(4.8, 0.6)$ negative controls bracketing AJL $(2.2, 0.6)$ and $(5,7)$ $(3.1271, 0.6479)$ inside Phase~$C_{\mathrm{dS}}$. \textbf{(D)}~Bochner $(\Delta_{\mathrm{cov}} + \varepsilon_{\mathrm{IR}} I)^{-1}$ white-noise falsification: Gaussian white noise produces $\alpha_{TT}^{\mathrm{white}} = 3.58$ ($SO(4)$ gauge error $1.7 \times 10^{-16}$). \textbf{(E--F)}~Quenched single-volume orthogonal RG scans along Ray~A ($\Delta \downarrow$ toward the $B/C_b$ wall at $\Delta_c \approx -0.075$) and Ray~B ($\kappa_0 \uparrow$ toward Phase~A at $\kappa_{0,c} \approx 4.48$): $a/\ell_{\mathrm{Pl}}$ (equilateral $\tilde{C}_4^{\mathrm{eq}}$ convention) shows no contraction inside $C_{\mathrm{dS}}$.}
+  \label{fig:engine_controls}
+\end{figure}
+
+\subsection{Zero-Bare \texorpdfstring{$(5,7)$}{(5,7)} Point Inside Quenched Phase \texorpdfstring{$C_{\mathrm{dS}}$}{C\_dS}}
+\label{subsec:coh57_quenched}
+
+Evaluating our zero-bare substrate point $(\kappa_0, \Delta) = (3.1271, 0.6479)$ in quenched Monte Carlo ensembles from $N_4 = 7.2\mathrm{k}$ through $30.9\mathrm{k}$ ($4\times 10^7$ therm.\ + $5.6\times 10^7$ prod.\ moves) and $207.9\mathrm{k}$ (6 replicas at $T = 80$, $N_{41} = 112\mathrm{k}$, $5\times 10^7$ therm.\ + $4.5\times 10^7$ prod.\ moves/replica; Table~\ref{tab:quenched_controls}, Fig.~\ref{fig:engine_controls}, Panel~C) places it inside $C_{\mathrm{dS}}$:
+\begin{itemize}
+  \item Uniform and smooth $N_4 \approx 7.2\mathrm{k}$ starts form extended $\cos^3$ droplets ($R^2 = 0.99507 / 0.96619$; $0.996385$ at $30.9\mathrm{k}$ and $0.9794$ at $207.9\mathrm{k}$). To exclude any shared state behind the three \codeid{exp\_lp069} fits near $0.99638$, we audited their ensemble-averaged profiles directly: $8.8\mathrm{k}$ AJL smooth ($T=40, 2\times 120 = 240$ samples, $A = 223.4\pm 2.1, w = 5.40\pm 0.06, v_{\mathrm{fl}} = 14.7$, profile SHA-256 \codeid{befa34be7221}, $R^2 = 0.996378$), $18\mathrm{k}$ AJL ($T=40, 8\times 80 = 640$ samples, $A = 422.2\pm 4.1, w = 6.43\pm 0.07, v_{\mathrm{fl}} = 15.9$, SHA-256 \codeid{eb6c5cf8c092}, $R^2 = 0.996372$), and $30.9\mathrm{k}$ $(5,7)$ ($T=60, 140$ samples, $A = 786.5\pm 6.5, w = 6.72\pm 0.06, v_{\mathrm{fl}} = 24.8$, SHA-256 \codeid{47e5414dcc28}, $R^2 = 0.996385$) are completely independent profiles whose close $R^2$ values are coincidental.
+  \item The singular-vertex fraction decreases monotonically with volume: $O_{\max}/N_4 = 0.0676 \to 0.0534 \to 0.0451 \to 0.0159$ across $N_4 = 7.2\mathrm{k} \to 14.9\mathrm{k} \to 30.9\mathrm{k} \to 207.9\mathrm{k}$ (versus Phase~B's $0.4040$, $\mathrm{PR}_t = 0.031$).
+  \item The geodesic Hausdorff dimension climbs from $3.385 \pm 0.052$ ($7.2\mathrm{k}$) $\to 3.643 \pm 0.021$ ($14.9\mathrm{k}$) $\to 3.876 \pm 0.016$ ($30.9\mathrm{k}$) to $4.169 \pm 0.020$ at $207.9\mathrm{k}$ (an observed finite-size geodesic-shell overshoot above $4$, parallel to quenched AJL $214.9\mathrm{k}$ at $4.284 \pm 0.021$).
+  \item On the $T = 40$, $N_4 = 14.9\mathrm{k}$ ($N_{41}=8\mathrm{k}$, $480$ samples) covariance benchmark, $(5,7)$ yields $s_0 = 0.596$, $k_1^{\mathrm{AJL}} = 0.0200$ raw ($0.0177$ debiased), and $a/\ell_{\mathrm{Pl}} = 1.204$ ($\tilde{C}_4^{\mathrm{eq}}$) / $1.65$ (bare-$C_4^{\mathrm{reg}}$); across setups, $a/\ell_{\mathrm{Pl}}$ spans $1.120 \pm 0.091$ ($T=40, 14.8\mathrm{k}$) to $1.472 \pm 0.075$ ($T=60, 30.2\mathrm{k}$).
+\end{itemize}
+Ensemble-mean volumes of the two 6-replica large-volume runs are $N_4 = 207{,}878$ for $(5,7)$ and $214{,}863$ for AJL, whereas the single saved triangulations extracted for diffusion, fermion, and QRC measurements in Sections~\ref{sec:spectral_dim}, \ref{sec:chiral_r2}, and~\ref{sec:spin2_qrc} have exact snapshot sizes $N_4 = 209{,}778$ and $214{,}910$, respectively.
+
+\begin{table}[htbp]
+\centering
+\caption{Validated quenched ($\dot{K}_e = 0$) 4D CDT baseline controls, phase-boundary negative controls, and single-volume orthogonal RG scans from $(5,7)$ (\codeid{exp\_lp069} and \codeid{exp\_lp070}). All runs use zero slice-centering bias; $R^2_{\cos^3}$ is fitted to the ensemble-averaged (pooled) profile $\bar{V}_3(t)$; $a/\ell_{\mathrm{Pl}}$ uses equilateral $\tilde{C}_4^{\mathrm{eq}}$ convention unless noted.}
+\label{tab:quenched_controls}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} c c c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Quenched Ensemble / Scan} & $(\kappa_0, \Delta)$ & $N_4$ & $s_0^{(N_4)}$ & $O_{\max}/N_4$ & $R^2_{\cos^3}$ & $a/\ell_{\mathrm{Pl}}$ ($\tilde{C}_4^{\mathrm{eq}}$) & \textbf{Phase / Calibration Note} \\
+\midrule
+AJL 8-rep ($T=40, N_{41}=8\mathrm{k}$) & $(2.200, 0.600)$ & 18,008 & 0.555 & 0.0535 & 0.996372 & $1.319\pm 0.137^*$ & $C_{\mathrm{dS}}$; $1.5\sigma$ raw / $2.1\sigma$ deb.\ of $1.524$ \\
+AJL 4-rep ($T=60, N_{41}=16\mathrm{k}$) & $(2.200, 0.600)$ & 35,356 & 0.714 & 0.0314 & 0.98860 & $1.200\pm 0.119^\dagger$ & $C_{\mathrm{dS}}$; $21\%$ low ($k_1^{\mathrm{AJL}}=0.0339$) \\
+AJL large ($T=80, N_{41}=96\mathrm{k}$) & $(2.200, 0.600)$ & 214,863 & --- & 0.0184 & 0.9772 & --- & $C_{\mathrm{dS}}$; $d_H = 4.28 \pm 0.02$ \\
+Phase~B ($T=40, N_{41}=4\mathrm{k}$) & $(2.200, -0.400)$ & 4,461 & 0.086 & 0.4040 & --- & --- & Crumpled Phase~B ($\mathrm{PR}_t=0.031$) \\
+Phase~A ($T=40, N_{41}=4\mathrm{k}$) & $(4.800, 0.600)$ & 4,738 & 2.640 & 0.0520 & --- & --- & Branched Phase~A ($\mathrm{PR}_t=0.600$) \\
+\midrule
+$(5,7)$ ($T=40, N_{41}=8\mathrm{k}$) & $(3.127, 0.648)$ & 14,948 & 0.596 & 0.0534 & 0.99441 & $1.204$ ($1.65$ bare) & $C_{\mathrm{dS}}$; $k_1^{\mathrm{AJL}}=0.0200$ \\
+$(5,7)$ ($T=60, N_{41}=16\mathrm{k}$) & $(3.127, 0.648)$ & 30,864 & 0.507 & 0.0451 & 0.996385 & $1.472\pm 0.075^\ddagger$ & $C_{\mathrm{dS}}$; $d_H = 3.88 \pm 0.02$ \\
+$(5,7)$ large ($T=80, N_{41}=112\mathrm{k}$) & $(3.127, 0.648)$ & 207,878 & --- & 0.0159 & 0.9794 & --- & $C_{\mathrm{dS}}$; $d_H = 4.17 \pm 0.02$ \\
+\midrule
+Ray~A origin ($T=40, N_{41}=8\mathrm{k}$) & $(3.127, 0.648)$ & 14,826 & --- & 0.0556 & 0.9898 & $1.120 \pm 0.091$ & Orthogonal RG origin (8 ch.) \\
+Ray~A $\Delta = 0.45 / 0.25 / 0.10$ & $(3.127, \Delta)$ & 14.6--14.8k & --- & 0.061--0.063 & 0.989--0.995 & $1.56 / 1.51 / 1.39^\S$ & No contraction inside $C_{\mathrm{dS}}$ \\
+Ray~A $\Delta = 0.00$ & $(3.127, 0.000)$ & 14,413 & --- & 0.0644 & 0.9970 & $1.646 \pm 0.083$ & Rising $a/\ell_{\mathrm{Pl}}$ inside $C_{\mathrm{dS}}$ \\
+Ray~A $\Delta = -0.15$ & $(3.127, -0.150)$ & 8,618 & --- & 0.4348 & 1.0000 & $k_1^{\mathrm{raw}} < 0$ & Crumpled $B/C_b$ ($\Delta_c \approx -0.075$) \\
+Ray~B $\kappa_0 = 3.60$ & $(3.600, 0.648)$ & 13,026 & --- & 0.0604 & 0.9921 & $1.197 \pm 0.048$ & Single $+0.75\sigma$ interior $C_{\mathrm{dS}}$ pt \\
+Ray~B $\kappa_0 = 4.15$ & $(4.150, 0.648)$ & 10,677 & --- & 0.0557 & 0.9775 & $k_1^{\mathrm{raw}} < 0$ & \codeid{CROSSOVER} ($N_{32}/N_{41}=0.340$) \\
+Ray~B $\kappa_0 = 4.80$ & $(4.800, 0.648)$ & 8,886 & --- & 0.0540 & 0.9258 & $k_1^{\mathrm{raw}} < 0$ & Melted Phase~A ($\kappa_{0,c} \approx 4.48$) \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+\parbox{\textwidth}{\scriptsize $^*$Pre-projection nearest-neighbor $P_{a,a+1}$ estimator ($1.247$ Hartlap-debiased, $h=0.893$; $1.80 \pm 0.19$ under AJL's $\tilde{C}_4(\Delta=0.6)=0.01519$). $^\dagger$Method~A $2\partial$-only (\codeid{exp\_lp072b}); using AJL's $\tilde{s}_0=0.7235$ gives $1.44\pm 0.15$ ($\tilde\alpha=1$) and $1.97\pm 0.20$ ($\tilde{C}_4=0.01519$, $0.5\sigma$ of $2.080$). $^\ddagger$Matched 6-replica $T=60, N_{41}=16\mathrm{k}$ volume check ($N_4 = 30{,}223$, $20\mathrm{M}$ therm., $1.330$ debiased). $^\S$Exact Ray~A $\tilde{C}_4^{\mathrm{eq}}$ values: $1.565 \pm 0.167$ ($\Delta=0.45$), $1.514 \pm 0.085$ ($0.25$), $1.390 \pm 0.181$ ($0.10$).}
+\end{table}
+
+\subsection{Two Negative Controls: Bochner White-Noise Falsification and Orthogonal RG Scans}
+\label{subsec:bochner_rg}
+
+Two negative controls rule out naive routes to graviton correlators and continuum trajectories:
+\begin{enumerate}
+  \item \textbf{Bochner $(\Delta_{\mathrm{cov}} + \varepsilon_{\mathrm{IR}} I)^{-1}$ white-noise falsification (Fig.~\ref{fig:engine_controls}, Panel~D).} Testing the spin-2 transverse-traceless correlator via an inverted covariant Bochner Laplacian $(\Delta_{\mathrm{cov}} + \varepsilon_{\mathrm{IR}} I)^{-1}$ ($\varepsilon_{\mathrm{IR}} = 10^{-4}$, $SO(4)$ gauge invariance verified to $1.69 \times 10^{-16}$) confirms Proposition~\ref{prop:bochner_r2}(1): feeding \emph{pure uncorrelated Gaussian white noise} into the same operator produces an apparent power law with exponent $\alpha_{TT}^{\mathrm{white}} = 3.580$ across $r \in [2, 8]$, nearly matching vertex-shuffled Regge curvature ($\alpha_{TT}^{\mathrm{shuf}} = 3.874$) and CDT Regge curvature ($\alpha_{TT}^{\mathrm{CDT}} = 3.975$, amplitude ratio $6.75\times$; $8.95\times$ for the fourth-rank channel). We therefore retire inverted-Laplacian graviton estimators in favor of strictly zero-$L^{-1}$ Klitgaard--Loll QRC observables (Section~\ref{sec:spin2_qrc}).
+  \item \textbf{Single-volume orthogonal RG scans (Fig.~\ref{fig:engine_controls}, Panels~E--F; Table~\ref{tab:quenched_controls}).} Scanning orthogonally out of $(3.1271, 0.6479)$ at fixed $N_{41}=8\mathrm{k}$ ($N_4 \approx 13\text{--}15\mathrm{k}$, $T=40$, 8 chains $\times$ ($1.2\times 10^7$ therm.\ + $1.8\times 10^7$ prod.\ moves)) using our pre-projection covariance estimator shows no spacing contraction inside $C_{\mathrm{dS}}$: along Ray~A ($\Delta \downarrow$ at fixed $\kappa_0 = 3.1271$), $a/\ell_{\mathrm{Pl}}$ rises from $1.120 \pm 0.091$ to $1.565 \pm 0.167, 1.514 \pm 0.085, 1.390 \pm 0.181$, and $1.646 \pm 0.083$ ($\Delta = 0.45, 0.25, 0.10, 0.00$) before hitting a crumpling transition around $\Delta_c \approx -0.075$ (at $\Delta = -0.15$, $O_{\max}/N_4 = 0.4348$ and $R^2_{\cos^3} = 1.000$, resembling Phase~B). Along Ray~B ($\kappa_0 \uparrow$ at fixed $\Delta = 0.6479$), the sole interior $C_{\mathrm{dS}}$ point ($\kappa_0 = 3.60$) sits $+0.75\sigma$ above the origin ($1.197 \pm 0.048$) before entering crossover at $4.15$ and Phase~A at $\kappa_{0,c} \approx 4.48$ ($N_{32}/N_{41} = 0.109$). Because these orthogonal scans used a single small volume and the pre-projection estimator (explaining $k_1^{\mathrm{raw}} < 0$ past the boundaries), they are not directly commensurate with the zero-mode-free multi-volume Route~\#2 study in Section~\ref{sec:route2_fss} (heading toward the $B$--$C_b$--$C_{\mathrm{dS}}$ and $A$--$B$--$C_{\mathrm{dS}}$ triple-point region~\cite{AmbjornJordanJurkiewiczLoll2011,AmbjornJordanJurkiewiczLoll2012,AmbjornGorlichJurkiewiczKreienbuehlLoll2014,CoumbeGizbertStudnickiJurkiewicz2016,AmbjornGizbertStudnicki2017Cb,AmbjornCoumbe2017HigherOrder,AmbjornGizbertStudnicki2018Toroidal,AmbjornGizbertStudnicki2019UV,AmbjornGizbertStudnickiGorlichNemeth2024}, complementary to the Euclidean Dynamical Triangulations (EDT) literature~\cite{Laiho2017}, and demoted there to an unequilibrated candidate).
+\end{enumerate}
+
+\paragraph{Numerical provenance.}
+Engine self-tests, AJL~2008 controls, and the Bochner white-noise falsification come from \codeid{exp\_lp069} ($12/12$ automated gates passed); large-volume quenched droplets and orthogonal RG scans come from \codeid{exp\_lp070} ($11/12$ gates passed, with the sole unfired gate recording the physical horizon limit $R_{\mathrm{dS}}^{\mathrm{QRC}} = 5.71\text{--}5.97$ analyzed in Section~\ref{sec:spin2_qrc}).
+
+% ==============================================================================
+\section{Genuine Living 4D CDT (\texorpdfstring{$\dot{K}_e \neq 0$}{dK/dt != 0}) versus Matched Quenched Controls}
+\label{sec:living_cdt}
+% ==============================================================================
+
+We now activate dynamical coupling feedback ($\dot{K}_e \neq 0$), updating $(K_{\mathrm{SL}}, K_{\mathrm{TL}})$ after every epoch of Pachner moves via Eq.~\eqref{eq:clr_u1} and feeding $(\kappa_0(t), \Delta(t))$ from Theorem~\ref{thm:cdt_map} back into the Boltzmann weight, bounded only by a wide numerical clamp box $\kappa_0 \in [-4.0, +9.0]$, $\Delta \in [-1.5, +2.5]$. Because couplings evolve adaptively from the chain history, this defines an \emph{adaptive MCMC} process: detailed balance holds strictly within each fixed-coupling epoch, whereas existence and uniqueness of a joint stationary measure for the adaptive chain remain open.
+
+\subsection{Quenched Coordination Census, Alignment Definition, and Falsification of Naive Laws}
+\label{subsec:living_kills}
+
+To construct a geometric alignment observable on a foliated triangulation, we partition triangle hinges $h$ into \emph{spacelike} hinges (all three vertices on the same discrete time slice $t$) and \emph{timelike} hinges (vertices spanning adjacent slices $t, t+1$), and evaluate the equilateral Regge deficit proxy $\varepsilon_h = 2\pi - q_h \theta_4$ ($\theta_4 = \arccos(1/4)$) as a topological curvature measure (noting that true dihedral angles depart from $\theta_4$ when $\Delta \neq 0$). A preliminary four-point phase census at $N_4 \approx 9\text{--}18\mathrm{k}$ ($N_{41} = 8\mathrm{k}$, 3 replicas/point, $320\text{--}480\,N_{41}$ therm.\ moves; Fig.~\ref{fig:living_cdt_ds}, Panel~A) spanning Phase~B, Phase~A, and two $C_{\mathrm{dS}}$ points yields:
+\begin{itemize}
+  \item \textbf{Normalized edge coordinations} ($r_{\mathrm{SL,norm}} + r_{\mathrm{TL,norm}} = 12$): Phase~B $(9.49, 2.51)$, Phase~A $(7.48, 4.52)$, $C_{\mathrm{dS}}$ AJL $(4.93, 7.07)$, and $C_{\mathrm{dS}}$ $(5,7)$ $(5.55, 6.45)$.
+  \item \textbf{Per-link dihedral alignment} $c_a = \exp(-\Var(\varepsilon_a / q)/2)$: Phase~B $(0.9955, 0.8852)$, Phase~A $(0.9946, 0.8950)$, $C_{\mathrm{dS}}$ AJL $(0.9633, 0.9049)$, and $C_{\mathrm{dS}}$ $(5,7)$ $(0.9683, 0.9023)$.
+  \item \textbf{Raw full-holonomy alignment} $c_a^{\mathrm{raw}} = \exp(-\Var(\varepsilon_a)/2)$: Phase~B $(0.8714, 0.0086)$, Phase~A $(0.8771, 0.0496)$, $C_{\mathrm{dS}}$ AJL $(0.2081, 0.0994)$, and $C_{\mathrm{dS}}$ $(5,7)$ $(0.3151, 0.0862)$.
+\end{itemize}
+
+This census explains why four candidate dynamical feedback mechanisms fail:
+\begin{enumerate}
+  \item \textbf{Falsification of all three simplicial-edge coordination laws ($8/8$ boundary clamping).} We tested three laws that feed live simplicial edge ratios directly into Eq.~\eqref{eq:clr_u1}: \codeid{L\_Coord\_Raw} (raw ratios $r_a = N_1^a/N_0$, $c \equiv 1$), \codeid{L\_Coord\_Norm} (12-normalized $r_a = 12 N_1^a/(N_1^{\mathrm{SL}}+N_1^{\mathrm{TL}})$, $c \equiv 1$), and \codeid{L\_Align\_Simp} (12-normalized $r_a$ times per-link alignment $c_a$). Each law was run from four initial states spanning three CDT phases---deep Phase~B $(2.2, -0.2)$, Phase~A $(5.0, 0.6)$, a uniform Phase-A-like state $(5.4, 0.0)$, and $C_{\mathrm{dS}}$ $(5,7)$ $(3.127, 0.648)$ (2 replicas each = 8 trajectories/law, 85 epochs $\times 4 \times 10^5$ moves; Table~\ref{tab:living_laws}, Fig.~\ref{fig:living_cdt_ds}, Panel~B). Because $r_{\mathrm{SL,norm}} > r_{\mathrm{TL,norm}}$ in Phases~A and~B, Theorem~\ref{thm:cdt_map}'s trichotomy~\eqref{eq:delta_trichotomy} creates runaway positive feedback into negative $\Delta$: both \codeid{L\_Coord\_Norm} and \codeid{L\_Align\_Simp} hit the hard clamp $(\kappa_0, \Delta) = (+9.000, -1.500)$ in Phase~B on \textbf{$8/8$ trajectories} ($O_{\max}/N_4 = 0.455$). Under \codeid{L\_Coord\_Raw}, $6/6$ non-$(5,7)$ trajectories hit $(+9.000, -1.500)$, whereas $2/2$ $(5,7)$ starts---where raw $N_1^{\mathrm{TL}}/N_0 > N_1^{\mathrm{SL}}/N_0$ drives $K_{\mathrm{TL}} \gg 4 K_{\mathrm{SL}}$---run away to the opposite clamp $(-4.000, +2.314)$.
+  \item \textbf{Census-inferred subcritical extinction of raw full-holonomy alignment.} On $C_{\mathrm{dS}}$ droplets, raw holonomy alignment gives $c_{\mathrm{SL}}^{\mathrm{raw}} = 0.208\text{--}0.315$ and $c_{\mathrm{TL}}^{\mathrm{raw}} = 0.086\text{--}0.099$ ($\Var(\varepsilon_{\mathrm{SL}}) = 2.31\text{--}3.14$, $\Var(\varepsilon_{\mathrm{TL}}) = 4.62\text{--}4.90$). Multiplying by $(r_{\mathrm{SL}}, r_{\mathrm{TL}}) = (5, 7)$ puts $r_{\mathrm{eff}} < 2.2 \ll r_c = 4$, extinguishing both stiffnesses subcritically by Eq.~\eqref{eq:clr_u1} (inferred from the static census rather than a separate Monte Carlo trajectory).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_living_4d_cdt_attractor_and_spectral_dim.png}
+  \caption{Genuine living 4D CDT ($\dot{K}_e \neq 0$) coupling convergence, negative controls, and peak-slice spectral dimension $D_S(\sigma \to 400)$. \textbf{(A)}~Quenched coordination and per-link dihedral alignment census across four phase points (Phase~B, Phase~A, and two $C_{\mathrm{dS}}$ points). \textbf{(B)}~Living phase-space trajectories from four starting states: all three simplicial-edge laws suffer $8/8$ clamping runaway, whereas \codeid{L\_Align\_57} converges $8/8$ in couplings (zero clamping) to $(2.990, 0.515)$. \textbf{(C)}~Living \codeid{L\_Align\_57} versus quenched initial-coupling controls (85-epoch matched horizon): Phase-B melting ($O_{\max}/N_4: 0.445 \to 0.0423$, $10.5\times$) and autonomous stabilization of $\Delta(t)$. \textbf{(D)}~Peak-3 sourcing removes the $[40,400]$ stalk turnover on $210\mathrm{k}\text{--}215\mathrm{k}$ quenched droplets (Series~I). \textbf{(E--F)}~Finite-volume Peak-3 $D_S(\sigma \to 400)$ comparing $30\mathrm{k}\text{--}61\mathrm{k}$ living droplets against $31\mathrm{k}\text{--}215\mathrm{k}$ quenched controls.}
+  \label{fig:living_cdt_ds}
+\end{figure}
+
+\subsection{Four-Start \texorpdfstring{$8/8$}{8/8} Coupling Convergence of \texorpdfstring{\texttt{L\_Align\_57}}{L\_Align\_57} and Matched Quenched Attractor Control}
+\label{subsec:lalign57_attractor}
+
+After falsifying all three simplicial-edge laws, we adopted the surviving law \codeid{L\_Align\_57}, which holds bare substrate coordination fixed at $(r_{\mathrm{SL}}, r_{\mathrm{TL}}) = (5, 7)$ and updates $(K_{\mathrm{SL}}, K_{\mathrm{TL}})$ every epoch from live per-link dihedral alignment $c_a = \exp(-\Var(\varepsilon_a / q)/2)$. Because $\varepsilon_h / q_h = 2\pi / q_h - \theta_4$ is bounded for $q_h \ge 3$, $c_{\mathrm{TL}} \gtrsim 0.58$ ensures $7 c_{\mathrm{TL}} > 4$ on any triangulation (protecting the timelike channel from subcritical extinction). Note that across the full four-phase static census, \codeid{L\_Align\_57}'s algebraic equilibrium map compresses the entire four-phase alignment range into a narrow band ($\kappa_0^* \approx 2.9\text{--}3.5$, $\Delta^* \approx 0.42\text{--}0.53$), so its coupling selection operates as a weak-variation contraction map onto that interior neighborhood rather than a steep phase-sensitive feedback loop. Comparing \codeid{L\_Align\_57} against \emph{both} initial-phase quenched controls (\codeid{exp\_lp077}) and an 8-trajectory \textbf{matched quenched control fixed at the attractor $(2.990, 0.515)$} (\codeid{run\_r2\_controls\_07b.py}, identical pre-thermalized starting states, RNG seeds, and 85-epoch budget; Table~\ref{tab:living_laws}; Fig.~\ref{fig:living_cdt_ds}, Panels~B--C; Fig.~\ref{fig:living210k_qrc}, Panel~A) yields four measured conclusions:
+\begin{enumerate}
+  \item \textbf{Common $15\mathrm{k}$ coupling attractor across four starts ($8/8$, zero clamping).} At $N_4 \approx 15\mathrm{k}$ ($N_{41} = 8\mathrm{k}$, $T = 40$), all eight trajectories from the four tested starting states (Phase~B, Phase~A, Uniform, and $(5,7)$) converge in couplings with zero clamp hits to the same interior fixed point
+  \begin{equation}
+    \bigl(\kappa_0^*(15\mathrm{k}),\, \Delta^*(15\mathrm{k})\bigr) \;=\; \bigl(+2.990 \pm 0.004,\; +0.515 \pm 0.001\bigr),
+    \qquad
+    (K_{\mathrm{SL}}^*, K_{\mathrm{TL}}^*) \;=\; (1.340,\; 2.370).
+    \label{eq:living_attractor}
+  \end{equation}
+  Across the combined $16$ living and fixed-attractor 85-epoch trajectories, only $3/16$ geometries pass $R^2_{\cos^3} > 0.94$ ($2/8$ living $(5,7)$-started at $0.970$, plus $1/8$ fixed-attractor $(5,7)$-started at $0.951$), while non-droplet starts end at $R^2_{\cos^3} = 0.303\text{--}0.783$ (labeled \codeid{CROSSOVER} under \codeid{exp\_lp077}'s $0.94$ rule), and no long high-statistics quenched baseline was run at $(2.990, 0.515)$.
+  \item \textbf{Matched quenched $(2.990, 0.515)$ control separates coupling selection from geometric relaxation.} While the initial-phase quenched Phase-B control remains frozen at $(2.2, -0.2)$ ($O_{\max}/N_4 = 0.4452$), \codeid{L\_Align\_57} transports the couplings into the $C_{\mathrm{dS}}$ neighborhood and melts Phase~B $10.5\times$ within $\sim 20$ epochs ($O_{\max}/N_4 = 0.0423$, $R^2 = 0.518$; $0.0267$ at $31.1\mathrm{k}$). Our matched quenched control fixed at $(2.990, 0.515)$ (Table~\ref{tab:living_laws}) melts Phase~B immediately in epochs $0\text{--}1$ to $O_{\max}/N_4 = 0.0371$ ($R^2 = 0.537$, $d_H = 3.45$) and yields overlapping tail ranges across the two replicas per start (Phase~A: $0.0383$, individual $R^2 = 0.303, 0.709$, mean $0.506$; Uniform: $0.0359$, $R^2 = 0.579, 0.783$, mean $0.681$; $(5,7)$: $0.0525$, $R^2 = 0.888, 0.951$, mean $0.919$, $1/2$ $C_{\mathrm{dS}}$). This separates what \codeid{L\_Align\_57} accomplishes: it steers couplings autonomously into the $C_{\mathrm{dS}}$ neighborhood without external $(\kappa_0, \Delta)$ tuning, reproducing fixed-attractor tail relaxation without accelerating geometric coarsening beyond it. On $(5,7)$ starts, living $R^2_{\cos^3} = 0.970$ ($15\mathrm{k}$) and $0.936$ ($30.4\mathrm{k}$) exceed the short single-chain 85-/55-epoch matched-horizon quenched controls ($0.922, 0.919$, and $0.894$), \emph{not} the long multi-replica equilibrated baselines in Table~\ref{tab:quenched_controls} ($0.99441$ and $0.996385$).
+  \item \textbf{Volume scaling and finite-size attractor drift ($15\mathrm{k} \to 207\mathrm{k}$).} Scaling $N_4$ preserves zero clamping and local 4D geometry ($d_H = 3.92\text{--}3.93$, $O_{\max}/N_4 < 0.01$ at $203\mathrm{k}\text{--}207\mathrm{k}$), with gentle monotonic volume drift in $\Delta^*(N_4)$: $(2.990 \pm 0.004, 0.515 \pm 0.001)$ at $15\mathrm{k}$ $\to (2.996, 0.513)$ at $30.4\mathrm{k}$ $\to (2.994, 0.511)$ at $61.2\mathrm{k}$ $\to (3.0275 \pm 0.0029, 0.5049 \pm 0.0004)$ (smooth $(5,7)$ start, $N_4 = 202{,}626$) and $(3.0029 \pm 0.0037, 0.5083 \pm 0.0006)$ (hot $(2.55, 0.25)$ start, $N_4 = 207{,}042$). These two 55-epoch large-volume trajectories (each performing $55 \times 7.5 \times 10^5 = 4.125 \times 10^7$ attempted moves, or $\approx 200$ moves/simplex) still differ by $5.2\sigma$ in $\kappa_0$ and remain under-equilibrated globally.
+  \item \textbf{Slow unbiased coarsening at fixed epoch budget.} From $(5,7)$ starts, living $R^2_{\cos^3}$ decreases with volume ($0.970 \to 0.936 \to 0.762 \to 0.645$ from $15\mathrm{k} \to 203\mathrm{k}$) as attempted moves per simplex shrink under fixed epoch budgets, leaving the $30.4\mathrm{k}$ ($0.936$), $61.2\mathrm{k}$ ($0.762$), and $203\mathrm{k}\text{--}207\mathrm{k}$ ($\mathrm{PR}_t = 0.808 / 0.930$, $R^2 = 0.645 / 0.140$) runs below the strict $0.94$ single-droplet threshold. On a $32\mathrm{k}$ Phase-B coarsening check (75 epochs $\times 3.5 \times 10^5$ moves), a temporary 15-epoch center-of-mass potential---removed completely for the final 60 epochs---lifts mean $R^2_{\cos^3}$ from $0.264$ ($O_{\max}/N_4 = 0.022$) to $0.646$ ($O_{\max}/N_4 = 0.025$) at $(3.01, 0.51)$, confirming partial kinetic assistance while remaining short of single-droplet convergence.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Genuine living 4D CDT ($\dot{K}_e \neq 0$) five-law comparison at $N_4 \approx 15\mathrm{k}$ ($N_{41} = 8\mathrm{k}, T=40$, 2 replicas/start, 85 epochs $\times 4\times 10^5$ moves), exact matched quenched control fixed at $(2.990, 0.515)$ (\codeid{run\_r2\_controls\_07b.py}), and volume scaling of \codeid{L\_Align\_57} through $N_4 = 207\mathrm{k}$ (\codeid{exp\_lp077} and \codeid{exp\_lp078}).}
+\label{tab:living_laws}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.6cm} c c c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Law / Control Run} & \textbf{Start} & $N_4$ & $\kappa_0^{\mathrm{final}}$ & $\Delta^{\mathrm{final}}$ & $O_{\max}/N_4$ & $R^2_{\cos^3}$ & \textbf{Outcome / Clamp Status} \\
+\midrule
+Quenched initial ($85$ ep.) & Phase~B & 9.3k & 2.200 & $-0.200$ & 0.4452 & 1.000 & Trapped in Phase~B \\
+Quenched initial ($85$ ep.) & Phase~A & 8.8k & 5.000 & $+0.600$ & 0.0576 & 0.391 & Trapped in Phase~A \\
+Quenched initial ($85$ ep.) & $(5,7)$ & 15.0k & 3.127 & $+0.648$ & 0.0514 & 0.922 & Short-horizon $(5,7)$ baseline \\
+\codeid{L\_Coord\_Raw} ($N_{41}=8\mathrm{k}$) & 4 starts & --- & $+9.0/-4.0$ & $-1.5/+2.3$ & 0.455 / 0.033 & --- & \textbf{Falsified}: $8/8$ clamp runaway \\
+\codeid{L\_Coord\_Norm} ($N_{41}=8\mathrm{k}$) & 4 starts & --- & $+9.000$ & $-1.500$ & 0.455 & --- & \textbf{Falsified}: $8/8$ Phase-B clamp \\
+\codeid{L\_Align\_Simp} ($N_{41}=8\mathrm{k}$) & 4 starts & --- & $+9.000$ & $-1.500$ & 0.455 & --- & \textbf{Falsified}: $8/8$ Phase-B clamp \\
+\midrule
+Quenched at $(2.990, 0.515)$ & Phase~B & 15.3k & 2.990 & $+0.515$ & 0.0371 & 0.537 & Melts in ep.\ $0\text{--}1$; $d_H=3.45$ \\
+Quenched at $(2.990, 0.515)$ & Phase~A & 15.2k & 2.990 & $+0.515$ & 0.0383 & 0.506 & Escapes A ($0.303, 0.709$); $d_H=3.42$ \\
+Quenched at $(2.990, 0.515)$ & Uniform & 15.3k & 2.990 & $+0.515$ & 0.0359 & 0.681 & Matched tail ($0.579, 0.783$); $d_H=3.42$ \\
+Quenched at $(2.990, 0.515)$ & $(5,7)$ & 15.3k & 2.990 & $+0.515$ & 0.0525 & 0.919 & $1/2$ $C_{\mathrm{dS}}$ ($0.888, 0.951$); $d_H=3.59$ \\
+\midrule
+\codeid{L\_Align\_57} ($N_{41}=8\mathrm{k}$) & Phase~B & $\sim 15\mathrm{k}$ & 2.992 & $+0.515$ & 0.0423 & 0.518 & \textbf{0 clamp}; melts B in $\sim 20$ ep.\ ($10.5\times$) \\
+\codeid{L\_Align\_57} ($N_{41}=8\mathrm{k}$) & Phase~A & $\sim 15\mathrm{k}$ & 2.990 & $+0.515$ & 0.0355 & 0.713 & \textbf{0 clamp}; escapes Phase~A \\
+\codeid{L\_Align\_57} ($N_{41}=8\mathrm{k}$) & Uniform & $\sim 15\mathrm{k}$ & 2.990 & $+0.515$ & 0.0376 & 0.600 & \textbf{0 clamp}; same $15\mathrm{k}$ attractor \\
+\codeid{L\_Align\_57} ($N_{41}=8\mathrm{k}$) & $(5,7)$ & $\sim 15\mathrm{k}$ & 2.984 & $+0.516$ & 0.0445 & \textbf{0.970} & \textbf{0 clamp}; $2/2$ $C_{\mathrm{dS}}$ \\
+\midrule
+\codeid{L\_Align\_57} ($T=60$, 55 ep.) & $(5,7)$ & 30,410 & 2.996 & $+0.513$ & 0.0366 & 0.936 & \textbf{0 clamp}; short quenched $=0.894$ \\
+\codeid{L\_Align\_57} ($T=60$, 75 ep.) & Phase~B & 31,112 & 2.998 & $+0.513$ & 0.0267 & 0.513 & \textbf{0 clamp}; melts B ($d_H=3.59$) \\
+\codeid{L\_Align\_57} ($T=60$, 50 ep.) & $(5,7)$ & 61,188 & 2.994 & $+0.511$ & 0.0256 & 0.762 & \textbf{0 clamp}; $d_H=3.920$ \\
+Living $203\mathrm{k}$ smooth ($T=80$, 55 ep.) & $(5,7)$ & 202,626 & 3.0275 & $+0.5049$ & 0.0094 & 0.645 & \textbf{0 clamp}; $d_H=3.932$ (\codeid{CROSSOVER}$^\dagger$) \\
+Living $207\mathrm{k}$ hot ($T=80$, 55 ep.) & $(2.55,0.25)$ & 207,042 & 3.0029 & $+0.5083$ & 0.0077 & 0.140 & \textbf{0 clamp}; $d_H=3.926$ (\codeid{CROSSOVER}$^\dagger$) \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+\parbox{\textwidth}{\scriptsize $^\dagger$Both 55-epoch $203\mathrm{k}\text{--}207\mathrm{k}$ runs ($\approx 200$ attempted moves/simplex) remain multi-blob ($\mathrm{PR}_t = 0.808 / 0.930$) and differ by $5.2\sigma$ in $\kappa_0$ ($3.0275 \pm 0.0029$ vs.\ $3.0029 \pm 0.0037$), carrying the automated \codeid{CROSSOVER} label despite zero clamping, $O_{\max}/N_4 < 0.01$, and $d_H = 3.93$.}
+\end{table}
+
+\paragraph{Numerical provenance.}
+The quenched phase census, 40-run five-law comparison, and $30\mathrm{k}\text{--}61\mathrm{k}$ runs come from \codeid{exp\_lp077} ($4/4$ self-tests passed); the matched quenched $(2.990, 0.515)$ control comes from \codeid{run\_r2\_controls\_07b.py} (\codeid{supplemental\_controls\_07b.json}); and the $203\mathrm{k}\text{--}207\mathrm{k}$ living runs and $32\mathrm{k}$ coarsening check come from \codeid{exp\_lp078} Part~2 ($7/7$ gates passed).
+
+% ==============================================================================
+\section{Peak-Slice Spectral Dimension \texorpdfstring{$D_S(\sigma \to 500)$}{D\_S(sigma -> 500)}}
+\label{sec:spectral_dim}
+% ==============================================================================
+
+Random walks launched uniformly across a closed $S^3 \times S^1$ CDT triangulation---or across the central 40\% of slices (Core-40\%)---admit a nonzero weight $w_s > 0$ in the thin stalk, which by Theorem~\ref{thm:spectral_sandwich} bends $D_S(\sigma)$ downward at moderate diffusion time $\sigma$. We test this using exact non-lazy ($p_{\mathrm{rw}} = 1$) diffusion on the \textbf{5-regular dual graph of 4-simplices} of single saved configurations per ensemble (an explicit single-configuration limitation), comparing central 3-slice sourcing (Peak-3) against Core-40\% and Uniform sourcing across $N_4 = 30\mathrm{k} \to 215\mathrm{k}$ up to $\sigma = 400$ (Series~I, \codeid{exp\_lp077}) and $\sigma = 500$ (Series~II, \codeid{exp\_lp078}; 256 random sources in 16 batches in both series). We evaluate $D_S(\sigma)$ with the centered even-step stencil $-2[\ln P(\sigma+2)-\ln P(\sigma-2)]/\ln[(\sigma+2)/(\sigma-2)]$ (reaching $\sigma = 502$ for a 504-step walk) and fit the AJL~2005 curve $D_S(\sigma) = a - b/(c + \sigma)$~\cite{AmbjornJurkiewiczLoll2005} (canonical reference $a = 4.02, b = 119, c = 54$, giving $D_S(400) = 3.758$).
+
+\begin{table}[htbp]
+\centering
+\caption{Dual-graph non-lazy ($p_{\mathrm{rw}} = 1$) spectral dimension $D_S(\sigma)$ across single saved living and quenched 4D CDT configurations (256 sources / 16 batches in both Series~I, \codeid{exp\_lp077}, and Series~II, \codeid{exp\_lp078}). Flat $T^4$ ($16^4$) control gives $D_S = 3.938\text{--}3.940$.}
+\label{tab:spectral_dim}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.5cm} c c c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Droplet \& Sourcing} & $N_4$ & $D_S(40)$ & $D_S(200)$ & $D_S(400)$ & $D_S(500)$ & $\max D_S @ \sigma$ & \textbf{AJL Asymptote $a$ (Fit Range)} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Series I: $\sigma \to 400$ finite-size scan (\codeid{exp\_lp077}, 256 sources / 16 batches per config)}} \\
+Quenched AJL $35\mathrm{k}$ Peak-3 & 35,426 & 2.682 & 3.034 & $2.324\pm 0.029$ & --- & $3.057 @ 166$ & $3.230$ (pre) / $2.092$ ($[40,400]$) \\
+Quenched $(5,7)$ $31\mathrm{k}$ Peak-3 & 30,566 & 2.414 & 2.995 & $2.775\pm 0.071$ & --- & $3.017 @ 242$ & $3.306$ (pre) / $3.048$ ($[40,400]$) \\
+Living $30\mathrm{k}$ Peak-3 & 30,410 & 2.523 & 2.692 & $2.446\pm 0.066$ & --- & $2.696 @ 220$ & $2.766$ (pre) / $2.523$ ($[40,400]$) \\
+Living $61\mathrm{k}$ Peak-3 & 61,188 & 2.386 & 3.113 & $3.147\pm 0.043$ & --- & $3.220 @ 306$ & $3.607$ (pre) / $3.429\pm 0.067$ ($[40,400]$) \\
+Quenched $(5,7)$ $210\mathrm{k}$ Peak-3 & 209,778 & 2.419 & 2.944 & $3.111\pm 0.061$ & --- & $3.111 @ 400$ & $3.401\pm 0.166$ ($[40,400]$) \\
+Quenched $(5,7)$ $210\mathrm{k}$ Core-40\% / Unif. & 209,778 & 2.40 / 2.41 & 3.13 / 2.99 & $3.16 / 2.95$ & --- & $3.20@298$ / $3.04@276$ & $3.390 / 3.155$ ($[40,400]$) \\
+Quenched AJL $215\mathrm{k}$ Peak-3 & 214,910 & 2.616 & 3.354 & $3.518\pm 0.042$ & --- & $3.518 @ 400$ & $3.747\pm 0.101$ ($[40,400]$) \\
+Quenched AJL $215\mathrm{k}$ Core-40\% / Unif. & 214,910 & 2.73 / 2.67 & 3.31 / 2.87 & $3.49 / 2.44$ & --- & $3.49@400$ / $2.92@134$ & $3.842 / 2.045$ ($[40,400]$) \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Series II: Matched $203\mathrm{k}\text{--}215\mathrm{k}$ extension to $\sigma = 500$ (\codeid{exp\_lp078}, independent 256-source draw / 16 batches)}} \\
+Living $203\mathrm{k}$ Peak-3 (multi-blob) & 202,626 & 2.390 & 3.034 & $3.099\pm 0.067$ & $2.986\pm 0.063$ & $3.122 @ 332$ & $3.289\pm 0.130$ ($400$) / $3.192\pm 0.091$ ($500$) \\
+Living $203\mathrm{k}$ Core-40\% & 202,626 & 2.439 & 2.912 & $2.882\pm 0.059$ & $2.755\pm 0.045$ & $2.943 @ 280$ & $3.013\pm 0.085$ ($400$) / $2.957\pm 0.081$ ($500$) \\
+Quenched $(5,7)$ $210\mathrm{k}$ Peak-3 & 209,778 & 2.390 & 3.062 & $3.112\pm 0.069$ & $3.057\pm 0.069$ & $3.122 @ 338$ & $3.284\pm 0.120$ ($400$) / $3.218\pm 0.089$ ($500$) \\
+Quenched $(5,7)$ $210\mathrm{k}$ Core-40\% & 209,778 & 2.359 & 3.045 & $3.162\pm 0.094$ & $3.128\pm 0.080$ & $3.163 @ 382$ & $3.404\pm 0.176$ ($400$) / $3.327\pm 0.140$ ($500$) \\
+\textbf{Quenched AJL $215\mathrm{k}$ Peak-3} & 214,910 & 2.662 & 3.244 & $3.468\pm 0.048$ & $\mathbf{3.498\pm 0.039}$ & $\mathbf{3.498 @ 502}$ & $3.845\pm 0.168$ ($400$) / $\mathbf{3.803\pm 0.152}$ ($500$) \\
+Quenched AJL $215\mathrm{k}$ Core-40\% & 214,910 & 2.645 & 3.391 & $3.480\pm 0.083$ & $3.437\pm 0.058$ & $3.483 @ 368$ & $3.665\pm 0.144$ ($400$) / $3.606\pm 0.107$ ($500$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:spectral_dim}, Fig.~\ref{fig:living_cdt_ds} (Panels~D--F), and Fig.~\ref{fig:living210k_qrc} (Panel~B) support three balanced conclusions:
+\begin{enumerate}
+  \item \textbf{Peak-3 removes stalk turnover through $\sigma = 500$ on the $215\mathrm{k}$ AJL benchmark, with draw variance across series.} Uniform sourcing drops sharply on $215\mathrm{k}$ AJL ($D_S(400) = 2.436 \pm 0.125$, peaking at $\sigma = 134$) and Core-40\% turns over at $\sigma = 368$ in Series~II, whereas Peak-3 rises monotonically through $\sigma = 502$ ($D_S(500) = 3.4982 \pm 0.0390$, stencil endpoint $3.4983 @ 502$, asymptote $a_{40\text{--}500} = 3.803 \pm 0.152$, $R^2 = 0.9992$). Series~I and Series~II differ at $\sigma = 200$ by $1.5\text{--}2$ SE ($3.354$ vs.\ $3.244$ on AJL; $2.944$ vs.\ $3.062$ on $(5,7)$) because they used independent 256-source draws on the same saved triangulations. On the $210\mathrm{k}$ quenched $(5,7)$ droplet, Series~II resolves a gentle peak at $\sigma = 338$ ($D_S = 3.122$), and Core-40\% ($3.162, 3.128$, peak $382$) sits slightly \emph{above} Peak-3 ($3.112, 3.057$) within one standard error---showing that when stalk weight is small on a thick droplet, local spatial inhomogeneity on a single configuration can invert the subtle Peak-3 versus Core-40\% ordering.
+  \item \textbf{Volume-dependent living versus quenched comparison ($30\mathrm{k} \to 61\mathrm{k}$).} At $N_4 \approx 30\mathrm{k}$, the living droplet sits significantly \emph{below} quenched $(5,7)$ ($D_S(400) = 2.446 \pm 0.066$ vs.\ $2.775 \pm 0.071$, $\max D_S = 2.696$ vs.\ $3.017$). At $N_4 = 61{,}188$, the living attractor climbs to $\max D_S = 3.220 @ 306$ ($D_S(400) = 3.147 \pm 0.043$), matching the full $[40,400]$ asymptote of the $3.4\times$ larger $210\mathrm{k}$ quenched $(5,7)$ droplet ($3.429 \pm 0.067$ vs.\ $3.401 \pm 0.166$; pre-turnover fit $3.607$), though at distinct couplings ($(2.994, 0.511)$ vs.\ $(3.127, 0.648)$).
+  \item \textbf{Large-volume extension to $\sigma = 500$ (with geometry caveat and batch provenance).} In Series~II, the $202.6\mathrm{k}$ living configuration ($D_S(40) = 2.38999$, $\max D_S = 3.12234 @ 332$, $D_S(500) = 2.986 \pm 0.063$, $a_{40\text{--}500} = 3.192 \pm 0.091$) agrees within one standard error at every diffusion time with the $209.8\mathrm{k}$ quenched $(5,7)$ droplet ($D_S(40) = 2.39032$, $\max D_S = 3.12184 @ 338$, $D_S(500) = 3.057 \pm 0.069$, $a_{40\text{--}500} = 3.218 \pm 0.089$). To exclude any shared state behind the close mean coincidence at $\sigma = 40$ ($0.0003$) and peak ($0.0005$), we audited both saved graphs and all $16$ per-batch curves directly (\codeid{run\_r3\_within\_replica\_audit\_07b.py}): \codeid{living\_210k} (\codeid{nbr5} SHA-256 \codeid{0f47ed2cbd1d157c}, $N_4 = 202{,}626$, peak slice $44$, seed \codeid{78700}, first sources $[107368, 104457, 114659, 69908]$, 16-batch $D_S(40) \in [2.064, 2.718]$, batch SD $0.214$; $D_S(332) \in [2.713, 3.642]$, SD $0.275$) and \codeid{quenched\_coh57\_210k} (SHA-256 \codeid{753b64c953845eea}, $N_4 = 209{,}778$, peak slice $41$, seed \codeid{78719}, first sources $[163851, 187568, 140459, 194123]$, 16-batch $D_S(40) \in [2.134, 2.734]$, SD $0.197$; $D_S(332) \in [2.559, 3.614]$, SD $0.279$) are completely disjoint triangulations with independent source sets and wide batch spreads ($\sim 0.20\text{--}0.28$), showing the $0.0003$ mean difference is a coincidence not attributable to shared state. Both $(5,7)$-derived configurations peak near $\sigma \approx 332\text{--}338$ because their peak slices are shallower (saved snapshot $v_{3,\max} = 1{,}823$ for the multi-blob living configuration [tail mean $1{,}797$] and $3{,}178$ for quenched $(5,7)$, vs.\ $4{,}162$ for AJL, with lower $N_{32}/N_{41} \approx 0.84\text{--}0.88$ vs.\ AJL's $1.23$). Because the $202.6\mathrm{k}$ living snapshot is multi-blob ($\mathrm{PR}_t = 0.808$), it is not a geometry-matched single-droplet comparison, yet its local spectral flow remains intact.
+\end{enumerate}
+
+% ==============================================================================
+\section{Quenched Route \#2 Diagonal Continuum Finite-Size Scaling (\texorpdfstring{$32\mathrm{k} \to 128\mathrm{k}$}{32k -> 128k})}
+\label{sec:route2_fss}
+% ==============================================================================
+
+All finite-size scaling (FSS) runs in this section are \textbf{fixed-coupling (quenched, $\dot{K}_e = 0$)} Monte Carlo ensembles along the diagonal Route~\#2 corridor $(+\delta\kappa_0, -\delta\Delta)$ heading from $(3.127, 0.648)$ toward the $B$--$C_b$--$C_{\mathrm{dS}}$ and $A$--$B$--$C_{\mathrm{dS}}$ triple-point region~\cite{AmbjornJordanJurkiewiczLoll2011,AmbjornJordanJurkiewiczLoll2012,AmbjornCoumbe2017HigherOrder,AmbjornGizbertStudnicki2018Toroidal,AmbjornGizbertStudnicki2019UV}. Because our realized living law \codeid{L\_Align\_57} stabilizes near $(2.99, 0.51)$ rather than visiting $P_1\text{--}P_5$, probing the continuum corridor proceeds here on quenched ensembles.
+
+\subsection{Dual-Zero-Mode-Free Minisuperspace Estimators (Method~A and Method~B)}
+\label{subsec:zero_mode_free}
+
+Extracting the minisuperspace kinetic stiffness $k_1$ (and emergent four-derivative $R^2$ stiffness $k_2$) from $C_{ij} = \langle \delta V_3(t_i)\delta V_3(t_j)\rangle$ faces a severe zero-mode bias: fixing total volume $N_{41}$ and aligning the center of mass (COM) injects two global zero modes ($u_{\mathrm{vol}} \propto 1$, $u_{\mathrm{com}} \propto V_3'(t)$) into $P = C_{\mathrm{blob}}^{-1}$, biasing naive nearest-neighbor extraction of $k_1$ sharply negative even on zero-kinetic Phase-A controls. We eliminate both zero modes with two algebraically distinct estimators (\codeid{exp\_lp072b} and \codeid{exp\_lp078}):
+\begin{itemize}
+  \item \textbf{Method~A (Off-diagonal Wishart-GLS):} Fits all off-diagonal entries of $P = C_{\mathrm{blob}}^{-1}$ jointly to the $2\partial$ and $4\partial$ kinetic stencils plus explicit rank-1 projectors $c_{\mathrm{vol}} u_{\mathrm{vol}} u_{\mathrm{vol}}^T + c_{\mathrm{com}} u_{\mathrm{com}} u_{\mathrm{com}}^T$.
+  \item \textbf{Method~B ($\Pi_\perp$ subspace projection):} Projects $C_{\mathrm{blob}}$ onto the orthogonal complement $\Pi_\perp$ of $\mathrm{span}\{u_{\mathrm{vol}}, u_{\mathrm{com}}\}$ prior to inversion.
+\end{itemize}
+Figure~\ref{fig:route2_fss} (Panel~A) shows the validation benchmark from \codeid{exp\_lp072b}: on synthetic Phase-A null ($k_1 = 0$), synthetic $2\partial$ Einstein ($k_1 = 0.06$), synthetic $4\partial$ $R^2$ ($k_1 = 0.04, k_2 = 0.012$), and quenched Monte Carlo Phase-A ($N_{41} = 8\mathrm{k}, T=40$), naive $k_1^{\mathrm{raw}}$ suffers large negative biases ($-0.1126$, $-0.0445$, $-0.0023$, and $-0.0289 / -0.0073$ MC), whereas Method~A and Method~B eliminate the Phase-A bias ($k_1^{\mathrm{A}} = -0.0002 \pm 0.0011$ MC) and recover every synthetic target within $1\sigma$ (in \codeid{exp\_lp078} Self-Test~4a: $k_1^{\mathrm{A}} = 0.0457, k_1^{\mathrm{B}} = 0.0454$ vs.\ $0.0450$; $k_2^{\mathrm{A}} = 0.0119, k_2^{\mathrm{B}} = 0.0120$ vs.\ $0.0120$). A separate preliminary $8\mathrm{k}\to 16\mathrm{k}$ pilot (\codeid{exp\_lp072b}) at shifted coordinates ($(3.60, 0.35), (3.72, 0.15)$) saw sub-Planckian spacings ($0.467 \pm 0.149$ and $0.631 \pm 0.270$ at $8\mathrm{k}$) and is excluded from the matched $32\mathrm{k}\to 128\mathrm{k}$ FSS fits below.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_route2_continuum_fss_and_binder_audit.png}
+  \caption{Quenched dual-zero-mode-free estimator validation, pooled-mean Route~\#2 corridor FSS ($32\mathrm{k} \to 64\mathrm{k} \to 128\mathrm{k}$, \codeid{exp\_lp078}), and Binder cumulant audit (see Table~\ref{tab:within_replica_audit} for the matched-window within-replica-centered and per-replica re-analysis). \textbf{(A)}~Synthetic and Monte Carlo validation showing Method~A/B removing naive negative zero-mode bias. \textbf{(B)}~Pooled-mean $a/\ell_{\mathrm{Pl}}^{(2\partial)}$ (equilateral $\tilde{C}_4^{\mathrm{eq}}$ convention) across $P_0 \to P_5$: apparent drop at $P_2$ ($1.053 \to 0.710 \to 0.604$ pooled; $0.996 \to 0.602 \to 0.544$ matched-window within-centered) and non-monotonic $P_3$ ($0.433$ pooled vs.\ $0.464$ within-centered). \textbf{(C)}~Method~A/B LOO-jackknife $k_1$ cross-check ($z_{AB}^{(2\partial)} \le 1.36$) and $4\partial$ AIC comparison: pooled ($\Delta\mathrm{AIC}_{4\partial-2\partial} = -11.8$ at $P_2$, $-27.1$ at $P_3$) and within-centered ($-15.9, -26.8$) favor $k_2 > 0$, whereas per-replica values are mixed ($-2.7, +1.9, -4.9$ at $P_2$; $-9.1, +0.8, -1.0$ at $P_3$). \textbf{(D)}~Uncentered pooled Binder cumulant $B_4$ (tracking Eq.~\eqref{eq:binder_gauss} on $P_0\text{--}P_3$; only $P_5$ drops below Gaussian). \textbf{(E)}~Pooled susceptibilities $\chi_{O_{\max}}$ and $\chi_{N_{32}/N_{41}}$ at $P_0\text{--}P_3$ (dominated by inter-replica offsets at $128\mathrm{k}$ $P_3$). \textbf{(F)}~Geodesic Hausdorff dimension $d_H^{\mathrm{geo}} \to 3.82\text{--}3.92$ and $O_{\max}/N_4 \to 0.013\text{--}0.015$.}
+  \label{fig:route2_fss}
+\end{figure}
+
+\subsection{Three-Volume \texorpdfstring{$32\mathrm{k} \to 64\mathrm{k} \to 128\mathrm{k}$}{32k -> 64k -> 128k} Pooled Scaling and Within-Replica Equilibration Audit}
+\label{subsec:fss_128k}
+
+We simulate $48$ quenched replicas (3 replicas/point) across three tiers---$N_4 \approx 32\mathrm{k}$ ($T=80$), $64\mathrm{k}$ ($T=100$), and $128\mathrm{k}$ ($T=120$)---along $P_0\dots P_5$ from $(3.127, 0.648)$ to $(4.180, 0.000)$ ($P_0\text{--}P_3$ at all three tiers; $P_4, P_5$ at $32\mathrm{k}, 64\mathrm{k}$; $0$ combinatorial errors). Each replica grows using a temporary droplet seed (bias $0.22\text{--}0.30$), after which slice bias is turned \emph{permanently off} for $7\text{--}11$ zero-bias $K_4$-centering rounds ($45 N_{41}$ moves/round; each replica therefore runs at its own centered bare $K_4^{\mathrm{crit}}$) plus explicit zero-bias thermalization ($3.5\times 10^6 / 6\times 10^6 / 10^7$ moves)---totaling $280\text{--}440$ zero-bias pre-production moves/$N_4$---followed by $130 / 120 / 110$ measurements/replica spaced by $5.5\times 10^4 / 8.5\times 10^4 / 1.35\times 10^5$ moves (production windows shrinking with volume from $217 \to 157 \to 112$ moves/$N_4$, compared with $\approx 11{,}400$ moves/$N_4$ on the $8.8\mathrm{k}$ AJL hot-versus-smooth control). Importantly, in the primary \codeid{exp\_lp078} pipeline (Table~\ref{tab:route2_fss}), both the profile fit $R^2_{\cos^3}$ and the fluctuation covariance $C_{\mathrm{blob}} = \frac{1}{M-1}\sum_m (V_m - \bar V)(V_m - \bar V)^T$ are computed about the \textbf{replica-averaged (pooled) mean profile} $\bar V$, and within-chain autocorrelation $\tau_{\mathrm{int}}$ cannot detect inter-replica basin offsets (nominal pooled $n_{\mathrm{eff}} = 65.6\text{--}125.3$; full inverted $T_{\mathrm{blob}} \in [14, 37]$; $h = (n_{\mathrm{eff}} - T_{\mathrm{blob}} - 2)/(n_{\mathrm{eff}} - 1) \in [0.455, 0.785]$). Method~A and Method~B agree on the shared pooled matrices with $z_{AB}^{(2\partial)} = |k_{1,\mathrm{A}}^{(V_3)} - k_{1,\mathrm{B}}^{(V_3)}|/\sqrt{\mathrm{SE}_{\mathrm{A}}^2 + \mathrm{SE}_{\mathrm{B}}^2} \le 1.36$ ($1.42$ in $a/\ell_{\mathrm{Pl}}$ quadrature at $64\mathrm{k}$ $P_0$; erratic 3-replica SEs such as $128\mathrm{k}$ $P_1$'s $\pm 0.009$ vs.\ $\pm 0.186$ reflect $n_{\mathrm{rep}} = 3$). Note also that $32\mathrm{k}$ $P_0$ ($T=80$) has smaller $O_{\max}/N_4 = 0.0277$ than $30.9\mathrm{k}$ ($T=60$, $0.0451$ in Table~\ref{tab:quenched_controls}), plausibly because the larger time extent $T=80$ spreads volume more broadly.
+
+\begin{table}[htbp]
+\centering
+\caption{Pooled-mean quenched Route~\#2 diagonal FSS (\codeid{exp\_lp078} Part~1, $32\mathrm{k} \to 128\mathrm{k}$, 3 replicas/point). \textbf{Warning:} every pooled moment ($B_4$, $\beta_2$, $\mathrm{BC}$, $\chi$), pooled-profile $R^2_{\mathrm{pool}}$, and pooled-mean $C_{\mathrm{blob}}$ estimate below is subject to inter-replica offset contamination; see Table~\ref{tab:within_replica_audit} for the within-replica-centered and per-replica audit. Here $\beta_2$ uses \codeid{exp\_lp078}'s $\mathrm{ddof}=1$ denominator (see text for exact $\mathrm{ddof}=0$ equivalence).}
+\label{tab:route2_fss}
+\scriptsize
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabularx}{\textwidth}{@{} l c c c c c c c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Tier/Pt} & $O_{\max}/N_4$ & $s_0$ & $a/\ell_{\mathrm{Pl}}^{(2\partial)}$ (A) & (B) & $a_{\mathrm{deb}}$ / $h$ ($T_b$) & $B_4(O)$ & $B_4^{\mathrm{G}}$ & $\beta_2$ & $\mathrm{BC}$ & $R^2_{\mathrm{pool}}$ & \textbf{Ph$^\dagger$; $\chi_O$ / $\chi_{N_{32}}$} \\
+\midrule
+32k $P_0$ & 0.0277 & 0.578 & $1.170\pm 0.039$ & $1.167\pm 0.121$ & 1.021 / 0.76 (20) & 0.6538 & 0.6534 & 2.50 & 0.427 & 0.97 & $\mathrm{Pool}^{\mathrm{u}}$; 0.25 / 11.5 \\
+32k $P_1$ & 0.0268 & 0.594 & $0.820\pm 0.369$ & $0.785\pm 0.280$ & 0.719 / 0.77 (19) & 0.6532 & 0.6532 & 2.87 & 0.348 & 0.98 & $\mathrm{Pool}^{\mathrm{u}}$; 0.24 / 15.2 \\
+32k $P_2$ & 0.0256 & 0.470 & $1.053\pm 0.014$ & $1.028\pm 0.092$ & 0.898 / 0.73 (26) & 0.6553 & 0.6557 & 3.03 & 0.410 & 0.94 & Xov (0/3); 0.18 / 11.2 \\
+32k $P_3$ & 0.0237 & 0.647 & $0.617\pm 0.096$ & $0.522\pm 0.079$ & 0.525 / 0.72 (20) & 0.6497 & 0.6493 & 3.02 & 0.343 & 0.94 & Xov (0/3); 0.25 / 7.8 \\
+32k $P_4$ & 0.0316 & 0.524 & $0.504\pm 0.135$ & $0.507\pm 0.131$ & 0.441 / 0.77 (24) & 0.6334 & 0.6360 & 2.72 & 0.495 & 0.92 & $\mathrm{Pool}^{\mathrm{u}}$; 0.78 / 5.8 \\
+32k $P_5$ & 0.0379 & 0.594 & $0.229\pm 0.053$ & $0.216\pm 0.062$ & 0.202 / 0.78 (27) & \textbf{0.4777} & 0.5394 & 4.54 & 0.656 & 0.76 & Xov; 5.03 / 4.2 \\
+\midrule
+64k $P_0$ & 0.0266 & 0.496 & $1.191\pm 0.061$ & $1.449\pm 0.171$ & 0.946 / 0.63 (24) & 0.6528 & 0.6534 & 2.20 & 0.565 & 0.91 & $\mathrm{Pool}^{\mathrm{u}}$; 0.45 / 10.3 \\
+64k $P_1$ & 0.0214 & 0.539 & $0.821\pm 0.121$ & $0.818\pm 0.209$ & 0.656 / 0.64 (26) & 0.6510 & 0.6501 & 2.12 & 0.561 & 0.95 & $\mathrm{Pool}^{\mathrm{u}}$; 0.38 / 5.8 \\
+64k $P_2$ & 0.0200 & 0.662 & $0.710\pm 0.060$ & $0.635\pm 0.044$ & 0.542 / 0.58 (26) & 0.6573 & 0.6573 & 2.25 & 0.445 & 0.96 & Xov (1/3); 0.19 / 11.7 \\
+64k $P_3$ & 0.0186 & 0.596 & $0.672\pm 0.139$ & $0.509\pm 0.113$ & 0.545 / 0.66 (27) & 0.6106 & 0.6145 & 1.96 & 0.609 & 0.86 & \textbf{Xov (0/3)}; 0.96 / 9.6 \\
+64k $P_4$ & 0.0273 & 0.392 & $0.720\pm 0.162$ & $0.646\pm 0.202$ & 0.638 / 0.79 (14) & 0.6347 & 0.6319 & 2.05 & 0.580 & 0.95 & Xov; 1.29 / 15.7 \\
+64k $P_5$ & 0.0367 & 0.588 & $0.234\pm 0.111$ & $0.241\pm 0.016$ & 0.196 / 0.70 (19) & \textbf{0.4736} & 0.5205 & 2.57 & \textbf{0.768} & 0.89 & Xov; 11.0 / 2.4 \\
+\midrule
+128k $P_0$ & 0.0141 & 0.558 & $1.286\pm 0.381^*$ & $1.098\pm 0.307$ & 1.021 / 0.63 (37) & 0.6589 & 0.6588 & 2.20 & 0.455 & 0.89 & $\mathrm{Pool}^{\mathrm{u}}$; 0.15 / 14.8 \\
+128k $P_1$ & 0.0134 & 0.687 & $0.669\pm 0.009^*$ & $0.604\pm 0.186$ & 0.492 / 0.54 (34) & 0.6320 & 0.6313 & 1.77 & 0.568 & 0.89 & $\mathrm{Pool}^{\mathrm{u}}$; 0.66 / 12.2 \\
+\textbf{128k $P_2$} & 0.0137 & 0.745 & $0.604\pm 0.074^*$ & $0.613\pm 0.019$ & 0.407 / 0.45 (36) & 0.6375 & 0.6402 & 2.28 & 0.688 & 0.87 & \textbf{Xov (0/3)}; 0.51 / 7.9 \\
+\textbf{128k $P_3$} & 0.0152 & 0.690 & $0.433\pm 0.111^*$ & $0.481\pm 0.202$ & 0.328 / 0.58 (28) & 0.5923 & 0.5934 & \textbf{1.46} & \textbf{0.705} & 0.89 & \textbf{Xov (0/3)}; 1.83 / \textbf{87.6} \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+\parbox{\textwidth}{\scriptsize $^*$At $128\mathrm{k}$, pooled-mean spacings span equilateral ($P_2 = 0.604, P_3 = 0.433$), bare-Regge $\tilde\alpha = 0.611/0.616$ ($P_2 = 0.719, P_3 = 0.508$), bare-$C_4^{\mathrm{reg}}$ with $N_4$-normalized $s_0$ ($P_2 = 0.737, P_3 = 0.511$), and fixed-$\Delta=0.6$ ($P_2 = 0.824\pm 0.101, P_3 = 0.591\pm 0.152$). $^\dagger$Per-trajectory classification ($R^2 > 0.94$ per replica, matching Sec.~\ref{sec:living_cdt}) relabels all six audited $P_2, P_3$ ensembles as \codeid{Xov} (counts in parentheses show replicas passing $0.94$; $1/18$ total); the legacy $0.85$ pooled tag is dropped from phase classification, and $\mathrm{Pool}^{\mathrm{u}}$ marks the seven unaudited $P_0, P_1, P_4$ rows (four of which already have $R^2_{\mathrm{pool}} < 0.94$ and would almost certainly fail per-replica $0.94$). Mean $N_4$: $31.4\text{--}33.8\mathrm{k}$, $62.0\text{--}67.7\mathrm{k}$, $126.9\text{--}133.7\mathrm{k}$; $d_H^{\mathrm{geo}} = 3.82\text{--}3.92$ at $128\mathrm{k}$.}
+\end{table}
+
+To test directly whether pooling across non-stationary replicas distorted the apparent contraction and bimodality in Table~\ref{tab:route2_fss}, we reproduced all $18$ seeded replicas across $32\mathrm{k}, 64\mathrm{k}, 128\mathrm{k}$ at $P_2$ and $P_3$ bitwise identically (\codeid{run\_r3\_within\_replica\_audit\_07b.py}) and computed both the \emph{matched-window within-replica-centered pooled covariance} $C_{\mathrm{within}} = \frac{1}{M-R}\sum_{r=1}^R (V^{(r)} - \bar V^{(r)})^T(V^{(r)} - \bar V^{(r)})$---inverted on the \textbf{exact same connected blob window} ($T_{\mathrm{blob}}$ and core slice set) as $C_{\mathrm{pool}}$ to eliminate any window-size confound---and individual single-replica fits (Table~\ref{tab:within_replica_audit}). (The tiny $0.009$ kurtosis shift between \codeid{exp\_lp078}'s $\beta_2 = 1.457$ [$1.46$] and \codeid{run\_r2/r3}'s $1.466$ [$1.47$] at $128\mathrm{k}$ $P_3$, and $3.032$ vs.\ $3.047$ at $32\mathrm{k}$ $P_2$, reflects solely $\mathrm{ddof}=1$ vs.\ $\mathrm{ddof}=0$ in $\sigma_x$: $1.4655 \times (329/330)^2 = 1.4567$, confirming bitwise chain reproduction.)
+
+\begin{table}[htbp]
+\centering
+\caption{Matched-window within-replica-centered covariance ($C_{\mathrm{within}}$) versus pooled-mean ($C_{\mathrm{pool}}$) and per-replica audit across all $18$ bitwise-reproduced $P_2, P_3$ replicas (\codeid{run\_r3\_within\_replica\_audit\_07b.py}, identical $T_{\mathrm{blob}}$ and core slices for $C_{\mathrm{pool}}$ and $C_{\mathrm{within}}$). Reports $C_{\mathrm{within}}$ Method~A/B equilateral and Hartlap-debiased spacings, $(T_b, n_{\mathrm{eff}}, h)$, bare-Regge ($\kappa_4 = K_4^{\mathrm{crit}}-\Delta$) spacings and $\tilde\alpha$, individual per-replica Method~A and Method~B spacings (`${<}0$' denotes $k_1 < 0$), $R^2_{\cos^3}$ (pass counts against $0.94$ / $0.85$), $s_0^{(N_{41})}$, $\xi$, $K_4^{\mathrm{crit}}$, and per-replica $\mathrm{BC}$ ($\mathrm{ddof}=0$).}
+\label{tab:within_replica_audit}
+\scriptsize
+\setlength{\tabcolsep}{1.3pt}
+\begin{tabularx}{\textwidth}{@{} l c c c c >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Ens.} & \textbf{$C_{\mathrm{pool}}$ A} & \textbf{$C_{\mathrm{within}}$ A/B (deb)} & \textbf{$T_b, n_{\mathrm{eff}}, h$} & \textbf{Regge ($\tilde\alpha$)} & \textbf{Per-rep $a_{\mathrm{A}}$; $a_{\mathrm{B}}$} & \textbf{Per-rep $R^2$ ($>.94/\ge.85$); $s_0$; $\xi$; $K_4$; $\mathrm{BC}$} \\
+\midrule
+32k $P_2$ & $1.053\pm .014$ & .996/.963 (.840) & 26, 94.8, .71 & 1.187 (.611) & A: $1.42, .65, {<}0$; B: $1.05, {<}0, {<}0$ & $.876,.816,.885$ (0/3;\,2/3); $s_0$: .38,.48,.65; $\xi$: .51,.52,.49; $K_4$: 1.051,1.046,1.050; BC: .43,.46,.40 \\
+64k $P_2$ & $0.710\pm .060$ & .602/.650 (.486) & 26, 78.2, .65 & 0.718 (.611) & A: ${<}0, .64, 1.21$; B: $.73, .75, 1.02$ & $.947,.858,.828$ (1/3;\,2/3); $s_0$: .60,.55,.61; $\xi$: .50,.48,.49; $K_4$: 1.046,1.045,1.046; BC: .50,.42,.52 \\
+\textbf{128k $P_2$} & $0.604\pm .074$ & \textbf{.544/.509} (.396) & 36, 79.8, .53 & \textbf{0.648} (.611) & A: $.45, .55, .26$; B: $.39, \mathbf{{<}0, {<}0}$ & $.764,.789,.672$ (\textbf{0/3;\,0/3}); $s_0$: .95,.63,.86; $\xi$: .49,.49,.49; $K_4$: 1.047,1.049,1.048; BC: .37,.50,.37 \\
+\midrule
+32k $P_3$ & $0.617\pm .096$ & .471/.455 (.411) & 20, 89.3, .76 & 0.555 (.616) & A: ${<}0, .43, {<}0$; B: ${<}0, .34, {<}0$ & $.894,.803,.831$ (0/3;\,1/3); $s_0$: .63,.64,.60; $\xi$: .43,.43,.43; $K_4$: 1.062,1.062,1.064; BC: .44,.46,.42 \\
+64k $P_3$ & $0.672\pm .139$ & .681/.480 (.543) & 27, 77.8, .64 & 0.802 (.616) & A: $.50, {<}0, .59$; B: $.49, {<}0, .51$ & $.716,.797,.772$ (\textbf{0/3;\,0/3}); $s_0$: .89,.60,.56; $\xi$: .42,.42,.42; $K_4$: 1.063,1.063,1.062; BC: \textbf{.58,.61,.57} \\
+\textbf{128k $P_3$} & $0.433\pm .111$ & \textbf{.464/.404} (.358) & 28, 72.9, .60 & \textbf{0.545} (.616) & A: ${<}0, .53, .43$; B: $.70, .55, .38$ & $.884,.562,.656$ (\textbf{0/3;\,1/3}); $s_0$: .58,1.01,.71; $\xi$: .36,.41,.41; $K_4$: 1.055,1.064,1.061; BC: .38,.35,.50 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tables~\ref{tab:route2_fss}--\ref{tab:within_replica_audit} and Fig.~\ref{fig:route2_fss} force an unambiguous demotion of the Route~\#2 continuum claim to an \textbf{unequilibrated sub-Planckian candidate}:
+\begin{itemize}
+  \item \textbf{Bulk control $P_0 (3.127, 0.648)$:} Pooled $a/\ell_{\mathrm{Pl}}$ stays flat ($1.170 \to 1.191 \to 1.286$ raw; $1.021 \to 0.946 \to 1.021$ debiased; $\alpha_{\mathrm{FSS}} = -0.064 \pm 0.173$), consistent with volume-independent $k_1$ deep in a gapped phase.
+  \item \textbf{Matched-window within-replica centering, single-replica failures, and fragile scaling/AIC claims:} Evaluated on the identical connected blob window, removing inter-replica mean offsets via $C_{\mathrm{within}}$ shifts $a/\ell_{\mathrm{Pl}}^{(2\partial)}$ by $\pm 5\text{--}24\%$ across the six ensembles: at $P_2$, $C_{\mathrm{within}}$ steps from $0.996 \to 0.602 \to 0.544$ eq.\ ($1.187 \to 0.718 \to 0.648$ bare-Regge; Method~B $0.963 \to 0.650 \to 0.509$), flattening to a $10\%$ Method-A step from $64\mathrm{k} \to 128\mathrm{k}$; at $P_3$, $C_{\mathrm{within}}$ is non-monotonic and flat end-to-end ($0.471 \to 0.681 \to 0.464$ eq.; $0.555 \to 0.802 \to 0.545$ bare-Regge; Method~B $0.455 \to 0.480 \to 0.404$, with debiased $128\mathrm{k}$ $P_3$ at $0.358$). More severely, individual single-replica fits fail ($k_1 < 0$) on \textbf{$6/18$ replicas in Method~A}, \textbf{$7/18$ in Method~B} (including \textbf{$2/3$ at $128\mathrm{k}$ $P_2$}, where Method~B fails on replicas 1 and 2 despite positive Method~A estimates $0.45, 0.55, 0.26$), \textbf{$9/18$ in at least one method}, and show \textbf{$5/18$ A-versus-B sign disagreements}, with per-replica Hartlap factors dropping to $h = 0.21\text{--}0.22$ ($n_{\mathrm{eff}} \approx 28\text{--}55$ for $T_{\mathrm{blob}} = 16\text{--}34$) and $32\mathrm{k}$ $P_2$ Method~A spanning $[1.42, 0.65, k_1<0]$. Thus \codeid{exp\_lp078}'s tight LOO SE ($\pm 0.014$ at $32\mathrm{k}$ $P_2$, carrying $92\%$ of inverse-variance weight in $\Delta\mathrm{AIC} = -60.85$) dramatically understates true uncertainty; inflating that SE to $\pm 0.25$ cuts $\chi^2_{\mathrm{const}}$ from $63.85$ to $\sim 3.5$, eliminating any statistical preference for power-law scaling. Similarly, although pooled-mean ($\Delta\mathrm{AIC}_{4\partial-2\partial} = -11.82, -27.10$) and matched-window within-centered ($-15.90, -26.78$) fits favor $k_2 > 0$ at $128\mathrm{k}$ $P_2, P_3$, individual per-replica $\Delta\mathrm{AIC}_{4\partial-2\partial}$ values are mixed ($-2.7, +1.9, -4.9$ at $128\mathrm{k}$ $P_2$; $-9.1, +0.8, -1.0$ at $128\mathrm{k}$ $P_3$), precluding a consistent per-replica four-derivative claim. Across quantified conventions at $128\mathrm{k}$ $P_2$, the \emph{ensemble-level systematic span} is $a/\ell_{\mathrm{Pl}}^{(2\partial)} \in [0.40, 0.82]$ (from Hartlap-debiased $C_{\mathrm{within}}$ $0.396$ and pooled debiased $0.407$ through $C_{\mathrm{within}}$ eq.\ $0.544$, pooled eq.\ $0.604$, bare-Regge $0.648\text{--}0.719$, bare-$C_4^{\mathrm{reg}}$ [$N_4$-normalized $s_0$] $0.664\text{--}0.737$, to fixed-$\Delta=0.6$ $0.824$), while single-replica Method~A fits span $0.26\text{--}0.55$ ($0.12\text{--}0.32$ debiased) and Method~B fails on $2/3$ replicas---on top of our $\sim 20\%$ AJL calibration offset and unquantified non-stationarity.
+  \item \textbf{Single-replica $R^2_{\cos^3}$ collapse undercuts minisuperspace identification:} Every pooled $R^2_{\mathrm{pool}}$ in Table~\ref{tab:route2_fss} exceeds the largest individual replica $R^2_{\cos^3}$ for the same ensemble. Applying the uniform single-trajectory threshold $R^2_{\cos^3} > 0.94$ used for living runs passes only $1/18$ audited corridor replicas ($64\mathrm{k}$ $P_2$ rep~0 at $0.947$), and even \codeid{exp\_lp078}'s relaxed $0.85$ rule passes $0/3$ at $128\mathrm{k}$ $P_2$ ($0.672\text{--}0.789$), $0/3$ at $64\mathrm{k}$ $P_3$ ($0.716\text{--}0.797$), and $1/3$ at $128\mathrm{k}$ $P_3$ ($0.562, 0.656, 0.884$). Low single-replica $R^2$ directly weakens the de Sitter minisuperspace identification behind $G_N \propto \tilde{s}_0^2/k_1$.
+  \item \textbf{Demonstrated non-stationarity and fixed-coupling versus LCP caveat:} Across all $18$ audited corridor replicas, $14/18$ seeded chains drift downward in $O_{\max}/N_4$ between measurement halves---specifically $12/12$ in our four-group audit (\codeid{supplemental\_controls\_07b.json}, by $1\text{--}17\%$, sign-test $p \approx 5\times 10^{-4}$), whereas $4/6$ replicas at $64\mathrm{k}$ and $128\mathrm{k}$ $P_2$ drift upward ($+0.8\text{--}6.5\%$)---while $5/6$ hot-uniform starts drift upward (by up to $17\%$), $17/18$ seeded replicas drift upward in $\xi$ ($+0.1\text{--}7.5\%$), and $N_4$ spreads by up to $9\%$ across replicas ($32.6\mathrm{k}\text{--}35.5\mathrm{k}$ at $32\mathrm{k}$ $P_2$) because each replica tunes its own $K_4^{\mathrm{crit}}$. Furthermore, standard continuum limits follow Lines of Constant Physics (LCP) rather than fixed bare couplings~\cite{AmbjornGorlichJurkiewiczKreienbuehlLoll2014}.
+\end{itemize}
+
+\begin{remark}[Gaussian Binder check, inter-replica metastability, and incomplete hot-start equilibration]
+\label{rem:binder_caveat}
+Comparing uncentered $B_4(O_{\max}/N_4)$ in Table~\ref{tab:route2_fss} against Theorem~\ref{thm:fss_binder}'s finite-width Gaussian baseline $B_4^{\mathrm{G}}(\mu, \sigma_x)$ in Eq.~\eqref{eq:binder_gauss} shows that across $P_0\text{--}P_3$ at all three volumes, $B_4(O_{\max})$ matches $B_4^{\mathrm{G}}$ within $\le 0.004$ ($128\mathrm{k}$ $P_3$: $0.5923$ vs.\ $0.5934$), so uncentered $B_4$ softening tracks rising $\sigma_x/\mu$ rather than proven two-state coexistence; only $P_5 (4.18, 0.00)$ ($d_H = 2.86\text{--}3.16$) drops below $B_4^{\mathrm{G}}$ ($0.4777$ vs.\ $0.5394$ at $32\mathrm{k}$; $0.4736$ vs.\ $0.5205$ at $64\mathrm{k}$). Even for centered kurtosis $\beta_2$ and Sarle's $\mathrm{BC}$, bulk $64\mathrm{k}$ $P_0, P_1$ exceed $5/9$ ($\mathrm{BC} = 0.565, 0.561$). Our per-replica and hot-versus-seeded audits (\codeid{run\_r2\_controls\_07b.py}, \codeid{run\_r3\_within\_replica\_audit\_07b.py}) isolate two concrete causes:
+\begin{itemize}
+  \item \textbf{Inter-replica offsets at $128\mathrm{k}$ $P_3$ versus within-chain $\mathrm{BC} > 5/9$ at $64\mathrm{k}$ $P_3$:} At $128\mathrm{k}$ $P_3$, between-replica offsets carry $92\%$ of pooled $O_{\max}$ variance and $80\%$ of pooled $\xi$ variance, producing pooled $\beta_2 = 1.46$ ($\mathrm{ddof}=1$, $1.47$ $\mathrm{ddof}=0$) and $\chi_{N_{32}/N_{41}} = 87.6$; individually, all three replicas sit at distinct $K_4^{\mathrm{crit}}$ ($1.0547, 1.0638, 1.0615$) and $O_{\max}/N_4$ ($0.01975, 0.01106, 0.01468$) with $\mathrm{BC}$ below the $5/9$ threshold ($0.384, 0.353, 0.496$; note that $\mathrm{BC}$ on a drifting $\sim 110$-sample correlated chain is not a rigorous unimodality proof). Conversely, at $64\mathrm{k}$ $P_3$ \emph{all three} individual replicas exceed $5/9$ within a single chain ($\mathrm{BC} = 0.584, 0.611, 0.567$; $\beta_2 = 2.46, 1.89, 2.54$) while drifting $5.5\text{--}17.1\%$ downward in $O_{\max}$.
+  \item \textbf{Hot-uniform vs.\ droplet-seeded disagreement (no $128\mathrm{k}$ hot run performed):} On identical budgets, unbiased hot-uniform starts fail to match droplet-seeded profiles ($32\mathrm{k}$ $P_2$: hot $O_{\max}/N_4 = 0.0186$, $R^2 = 0.33\text{--}0.63$, $s_0^{(N_4)} = 1.40\text{--}1.69$ vs.\ seeded $0.0256$, $R^2 = 0.82\text{--}0.89$; $32\mathrm{k}$ $P_3$: hot $0.0183$, $R^2 = 0.27\text{--}0.35$ vs.\ seeded $0.0237$, $R^2 = 0.80\text{--}0.89$; $64\mathrm{k}$ $P_3$: hot $0.0122$, $R^2 = 0.50\text{--}0.68$ vs.\ seeded $0.0186$, $R^2 = 0.72\text{--}0.80$). No hot-started $128\mathrm{k}$ ensemble or full time-series autocorrelation test has yet been run.
+\end{itemize}
+In CDT on $S^3\times S^1$ topology, the $C_b$--$B$ boundary is second-order~\cite{AmbjornJordanJurkiewiczLoll2011,AmbjornJordanJurkiewiczLoll2012}, $C_{\mathrm{dS}}$--$C_b$ is higher-order~\cite{AmbjornCoumbe2017HigherOrder,AmbjornGizbertStudnicki2017Cb}, and $C_{\mathrm{dS}}$--$A$ is first-order, while toroidal $T^3\times S^1$ studies~\cite{AmbjornGizbertStudnicki2018Toroidal,AmbjornGizbertStudnicki2019UV} resolve a direct (most likely first-order) $B$--$C_{\mathrm{dS}}$ transition line bounded by the $B$--$C_b$--$C_{\mathrm{dS}}$ and $A$--$B$--$C_{\mathrm{dS}}$ triple points. Because stationarity is not established here and no dedicated $C_b$ order parameter beyond $O_{\max}/N_4$ was measured, we classify Route~\#2 as an \textbf{unequilibrated sub-Planckian candidate} requiring common-$K_4$ ensembles, $\ge 10\times$ longer zero-bias thermalization, and verified hot/cold LCP convergence across $64\mathrm{k}\text{--}512\mathrm{k}$.
+\end{remark}
+
+% ==============================================================================
+\section{Quenched Curved-4D Domain-Wall Fermions, Route \#1 Regge \texorpdfstring{$R^2$}{R\textasciicircum 2} Unpinning, and Coarse Blocking}
+\label{sec:chiral_r2}
+% ==============================================================================
+
+All fermion, gauge-smearing, Route~\#1 Regge $R^2$, and Voronoi coarse-blocking measurements in this section are evaluated on \textbf{single saved quenched ($\dot{K}_e = 0$) 4D CDT configurations} (\codeid{exp\_lp071} and \codeid{exp\_lp072}); hence no multi-configuration ensemble error bars are available, and fermion/gauge determinants remain quenched with respect to Pachner updates.
+
+\subsection{Discrete \texorpdfstring{$w_2 = 0$}{w\_2 = 0} Transport Audit and Curved 5D Shamir Domain-Wall Fermions}
+\label{subsec:w2_dwf}
+
+On closed $S^3 \times S^1$ manifolds---which are topologically parallelizable, so $w_2 = 0$ holds automatically in continuum topology---lifting the discrete $SO(4)$ dual-graph Levi-Civita frame transport $\Omega_e$ to $\mathrm{Spin}(4) \cong SU(2)_L \times SU(2)_R$ provides a strict algorithmic transport audit. Using spanning-tree $\mathbb{Z}_2$ gauge fixing (with $b_1 = 1$ leaving one free $\mathbb{Z}_2$ spin-structure sign around the periodic $S^1$ time loop, fixed to the periodic $+1$ trivial-holonomy structure; Dirac Clifford error $0.0$, $\mathrm{Spin}(4)$ conjugation error $1.05 \times 10^{-15}$), we audit three quenched configurations: $30.7\mathrm{k}$ $(5,7)$ ($67{,}204$ triangle hinges), $209.8\mathrm{k}$ $(5,7)$ ($456{,}958$ hinges), and $214.9\mathrm{k}$ AJL ($461{,}230$ hinges). All three pass with $0$ defects, $0$ direct plaquette lifting violations, frame orthogonality error $\le 6.70 \times 10^{-16}$, and loop-trace error $\le 6.66 \times 10^{-15}$ (Table~\ref{tab:chiral_voronoi}).
+
+Stacking $L_{\mathrm{full}} = 2 L_s$ copies of each curved 4D triangulation into a 5D Shamir domain-wall fermion operator~\cite{Kaplan1992,Shamir1993,FurmanShamir1995} ($M_5^* = 1.1$, bare mass $m_f = 0.02$, inducing a vector-like 4D overlap operator with approximate chiral symmetry; Wilson Hermiticity error $\le 7.5 \times 10^{-17}$, local $SU(2)/SU(3)$ gauge invariance $\le 8.2 \times 10^{-15}$) yields three findings (Fig.~\ref{fig:chiral_r2_voronoi}, Panels~A--B):
+\begin{enumerate}
+  \item \textbf{Topological wall inversion.} Moving from the trivial-phase null $M_5 = -0.5$ to supercritical $M_5^* = 1.1$ on the $209.8\mathrm{k}$ $(5,7)$ configuration flips the left-wall chirality expectation $\langle \gamma_5\rangle_{s=0}$ from $-0.716$ to $+0.102$ while lifting left-handed wall localization $P_L(0)$ by $13.5\times$ (Fig.~\ref{fig:chiral_r2_voronoi}, Panel~A).
+  \item \textbf{Pure-gravity $m_{\mathrm{res}}(L_s)$ decay and adverse volume trend.} Across $L_s = 2 \to 12$ ($L_{\mathrm{full}} = 4 \to 24$) in pure gravity, the midpoint residual mass drops by $2.79\text{--}3.18$ decades (exponential decay rates $\alpha_{\mathrm{DWF}}$ per $L_{\mathrm{full}}$ of $0.361, 0.323, 0.316$ on $30.7\mathrm{k}, 209.8\mathrm{k}, 214.9\mathrm{k}$; Fig.~\ref{fig:chiral_r2_voronoi}, Panel~B). On $30.7\mathrm{k}$, the 4D Ginsparg--Wilson violation~\cite{GinspargWilson1982,Neuberger1998} falls from $\varepsilon_{\mathrm{GW}}(L_s = 2) = 1.269 \times 10^{-1}$ to $1.402 \times 10^{-3}$ at $L_s = 10$. Two limitations stand out: (i) on $30.7\mathrm{k}$, $m_{\mathrm{res}}(12) = 1.153 \times 10^{-4}$ sits near its mobility-edge floor $1.017 \times 10^{-4}$; and (ii) the volume trend from $30.7\mathrm{k} \to 214.9\mathrm{k}$ is \emph{adverse}---$\alpha_{\mathrm{DWF}}$ slows ($0.361 \to 0.316$), $m_{\mathrm{res}}(12)$ increases $2.1\text{--}2.5\times$ ($1.15 \to 2.40 / 2.86 \times 10^{-4}$), and extreme curvature spikes grow ($\max q: 22 \to 44$).
+  \item \textbf{Curvature-pinned gauge dislocations under APE smearing.} Coupling quenched thermalized $SU(2)$ ($\beta = 1.4, 2.4$) and $SU(3)$ ($\beta = 4.2, 6.0$) Wilson gauge fields on the $30.7\mathrm{k}$ droplet, five steps of curved-manifold APE smearing ($\alpha_{\mathrm{APE}} = 0.5$~\cite{Albanese1987APE}) reduce mean plaquette roughness by $88.9\%$ ($0.668 \to 0.074$, $SU(2)$ $\beta=1.4$; $95.8\%$ by APE-10 to $0.028$) and $86.6\%$ ($0.693 \to 0.093$, $SU(3)$ $\beta=4.2$; $94.7\%$ by APE-10 to $0.037$), eliminate $>99.4\%$ of UV negative-plaquette dislocations, and cut $m_{\mathrm{res}}(L_s = 10)$ by $2.05\text{--}2.56\times$. Nevertheless, gauge-coupled $m_{\mathrm{res}}(10) = 0.010\text{--}0.018$ remains $50\text{--}90\%$ of bare $m_f = 0.02$, and a residual tail of negative plaquettes survives APE-10---$29$ for $SU(2)$ ($\beta = 2.4$) and $7$ for $SU(3)$ ($\beta = 6.0$)---pinned selectively on extreme high-$q$ hinges ($\langle q\rangle_{\mathrm{neg}} = 16.90$ and $19.71$, vs.\ lattice mean $\langle q\rangle = 4.57$).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_curved_chiral_dwf_r2_unpinning_and_voronoi.png}
+  \caption{Quenched curved-4D $w_2 = 0$ domain-wall fermions, Route~\#1 Regge $R^2$ unpinning, and Voronoi coarse blocking (\codeid{exp\_lp071} and \codeid{exp\_lp072}). \textbf{(A)}~Chiral wall inversion on the quenched $209.8\mathrm{k}$ $(5,7)$ triangulation ($w_2 = 0$ across $456{,}958$ hinges). \textbf{(B)}~Pure-gravity $m_{\mathrm{res}}(L_s)$ decay across three quenched configurations versus flat $T^4$. \textbf{(C)}~Regge $R^2$ stiffness $\alpha_{R^2}$ suppressing extreme hinge coordinations ($\max q$, $q_{99.9}$, $f(q\ge 10)$) and $\Var(\varepsilon_h)$. \textbf{(D)}~Pure-gravity $R^2$ unpinning ($\alpha_{R^2}^* = 0.12$) on the matched $30\mathrm{k}$ pair ($3.59\times$ $m_{\mathrm{res}}$ drop, $1.39\times$ $|H_W|$ lift). \textbf{(E)}~Quenched $SU(2)/SU(3)$ APE-10 comparison: $100\%$ elimination of high-$q$ negative plaquettes ($29 \to 1$; $7 \to 0$) with mixed gauge-$m_{\mathrm{res}}$ shifts ($1.15\times / 0.89\times$). \textbf{(F)}~Voronoi blocking: $\Var(\bar\varepsilon) \propto b^{-\gamma}$ ($\gamma \approx 0.88$), clearing $|\bar\varepsilon| \ge 3\,\mathrm{rad}$ at $b_{\mathrm{clear}} = 64$ ($0/7{,}140$ blocks, $\max|\bar\varepsilon| = 2.33\,\mathrm{rad}$, $a_{\mathrm{eff}}/a = 2.83$).}
+  \label{fig:chiral_r2_voronoi}
+\end{figure}
+
+\subsection{Route \#1 Regge \texorpdfstring{$R^2$}{R\textasciicircum 2} Chiral Unpinning and Geodesic Voronoi Coarse Blocking}
+\label{subsec:r2_unpinning_voronoi}
+
+Adding the quadratic Regge $R^2$ term $\alpha_{R^2} \sum_h (2\pi - q_h \theta_4)^2 / q_h$~\cite{HamberWilliams1984} (Proposition~\ref{prop:bochner_r2}(2)) directly into quenched 4D CDT Monte Carlo (\codeid{exp\_lp072}; Fig.~\ref{fig:chiral_r2_voronoi}, Panels~C--F; Table~\ref{tab:chiral_voronoi}) establishes two quantitative effects alongside a gauge-sector caveat:
+\begin{enumerate}
+  \item \textbf{Pure-gravity $R^2$ unpinning ($3.59\times$ on a matched $30\mathrm{k}$ pair) and $100\%$ high-$q$ clearance.} At $\alpha_{R^2}^* = 0.12$ ($N_4 = 28{,}680$, preserving $w_2 = 0$ and $0$ plaquette violations), $\max q$ drops from $22 \to 15$, the $q \ge 10$ tail halves ($1.49\% \to 0.73\%$), and $\Var(\varepsilon_h)$ falls from $4.498 \to 3.472\,\mathrm{rad}^2$. In pure gravity, this widens the Hermitian Wilson gap $|H_W|$ by $1.39\times$ ($0.1903 \to 0.2640$) and cuts $m_{\mathrm{res}}(L_s = 12)$ by \textbf{$3.59\times$} ($1.153 \times 10^{-4} \to 3.210 \times 10^{-5}$; floor $m_{\mathrm{floor}}$ drops $4.2\times$, $1.017 \times 10^{-4} \to 2.4 \times 10^{-5}$; Fig.~\ref{fig:chiral_r2_voronoi}, Panel~D). Coupled to quenched $SU(2)$ ($\beta = 2.4$) and $SU(3)$ ($\beta = 6.0$) fields at APE-10, $R^2$ eliminates \textbf{$100\%$ of high-$q$ curvature-pinned negative plaquettes}: $SU(2)$ drops from $29$ ($\langle q\rangle = 16.90$) to $1$ (at $q = 4$, $\varepsilon = +1.01\,\mathrm{rad}$, well below the $q \ge 10$ spike band), and $SU(3)$ drops from $7$ ($\langle q\rangle = 19.71$) to \textbf{$0$}. Bulk low-$q$ gauge fluctuations nevertheless still dominate gauge-coupled residual mass at these bare couplings: $R^2$ at APE-10 shifts $SU(2)$ $m_{\mathrm{res}}(10)$ by $1.15\times$ ($0.01202 \to 0.01048$) and $SU(3)$ by $0.89\times$ ($0.01601 \to 0.01804$; Fig.~\ref{fig:chiral_r2_voronoi}, Panel~E).
+  \item \textbf{Dual-graph Voronoi coarse blocking ($b_{\mathrm{clear}} = 64$).} Even at $\alpha_{R^2} = 0$, partitioning triangle hinges into geodesic Voronoi blocks of size $b$ contracts the blocked curvature variance as $\Var(\bar\varepsilon) \propto b^{-\gamma}$ with $\gamma = 0.884$ ($30.7\mathrm{k}$), $0.882$ ($209.8\mathrm{k}$), and $0.868$ ($28.7\mathrm{k}$ $R^2$, $R^2_{\mathrm{fit}} = 0.999$; Fig.~\ref{fig:chiral_r2_voronoi}, Panel~F). On the $209.8\mathrm{k}$ configuration, all $|\bar\varepsilon| \ge 3\,\mathrm{rad}$ spikes vanish across all $7{,}140$ blocks at $b_{\mathrm{clear}} = 64$ ($\max|\bar\varepsilon| = 2.33\,\mathrm{rad}$, versus $b_{\mathrm{clear}} = 32$ at $30\mathrm{k}$---confirming the volume-dependent rise of $b_{\mathrm{clear}}$). This corresponds to linear coarse-graining factor $a_{\mathrm{eff}}/a = 64^{1/4} = 2.83$, compared for reference against the benchmark ratio $M_{\mathrm{Pl}}/M_{\mathrm{GUT}} = 5.80$ ($b_{\mathrm{phys}} = 5.80^4 = 1{,}132$, corresponding to $M_{\mathrm{GUT}} = 4.20 \times 10^{17}\,\mathrm{GeV}$, or $b_{\mathrm{phys}} = 1{,}151$ at $4.18 \times 10^{17}\,\mathrm{GeV}$~\cite{Sharpe2026Paper07A}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Quenched curved-4D $w_2 = 0$ transport audit, Route~\#1 Regge $R^2$ unpinning ($30\mathrm{k}$ pair), $SU(2)/SU(3)$ APE-10 high-$q$ clearance, and Voronoi blocking (single configurations per row, \codeid{exp\_lp071} and \codeid{exp\_lp072}).}
+\label{tab:chiral_voronoi}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.2cm} c c c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Quenched Config ($\alpha_{R^2}$)} & \textbf{Hinges} & $w_2$/viol & $\max q$ & $\Var(\varepsilon)$ & $|H_W|$ gap & $m_{\mathrm{res}}(L_s=12)$ & \textbf{APE-10 High-$q$ / Voronoi $b_{\mathrm{clear}}$} \\
+\midrule
+$(5,7)$ $30.7\mathrm{k}$ ($\alpha_{R^2}=0$) & 67,204 & $0\,/\,0$ & 22 & 4.498 & 0.1903 & $1.153\times 10^{-4}$ & $SU(2)$: 29 ($\langle q\rangle=16.9$); $SU(3)$: 7 ($19.7$); $b_{\mathrm{clear}}=32$ \\
+\textbf{$(5,7)$ $28.7\mathrm{k}$ ($\alpha_{R^2}=0.12$)} & 62,824 & $0\,/\,0$ & \textbf{15} & \textbf{3.472} & \textbf{0.2640} & $\mathbf{3.210\times 10^{-5}}$ & \textbf{$3.59\times$ drop}; $SU(2)$: 1 ($q=4$); $SU(3)$: \textbf{0}; $b_{\mathrm{clear}}=32$ \\
+$(5,7)$ $209.8\mathrm{k}$ ($\alpha_{R^2}=0$) & 456,958 & $0\,/\,0$ & 44 & 4.807 & --- & $2.399\times 10^{-4}$ & $\gamma = 0.882$; $b_{\mathrm{clear}} = 64$ ($0/7{,}140$ blocks $\ge 3\,\mathrm{rad}$) \\
+AJL $214.9\mathrm{k}$ ($\alpha_{R^2}=0$) & 461,230 & $0\,/\,0$ & 32 & --- & --- & $2.855\times 10^{-4}$ & Exact $w_2 = 0$ across 461,230 hinges \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Smeared and Voronoi-Blocked Directional Quantum Ricci Curvature}
+\label{sec:spin2_qrc}
+% ==============================================================================
+
+Because inverted-Laplacian probes inject white-noise power laws (Section~\ref{subsec:bochner_rg}), we test strictly zero-$L^{-1}$ directional Klitgaard--Loll QRC~\cite{KlitgaardLoll2018a,KlitgaardLoll2018b,KlitgaardLoll2020,LollSilva2023,vanderDuinLoll2024} on the \textbf{5-regular dual graph of 4-simplices} of three single saved configurations: the living $202.6\mathrm{k}$ smooth-start snapshot ($N_4 = 202{,}626$), the quenched $(5,7)$ $209.8\mathrm{k}$ droplet ($209{,}778$), and the quenched AJL $214.9\mathrm{k}$ droplet ($214{,}910$).
+
+\subsection{Operator Support Geometry: Inner Cut vs.\ Strict 4D Full Outer-Support Cut}
+\label{subsec:qrc_overlap_kill}
+
+For every blob dual vertex $x$ (4-simplex), we evaluate the exact all-directions normalized dual-sphere distance $q_{\delta_0}(x, x') = \bar{d}(S_x^{\delta_0}, S_{x'}^{\delta_0})/\delta_0$ across all neighbors $x' \in S_x^{\delta_0}$ at base scale $\delta_0 = 2$ (dual hops). From the directional variance of $q_2(x, x')$ over spacelike and timelike directions we construct the positive-semidefinite directional quadrupole anisotropy proxy $A_{\mathrm{sl}}(x)$ (sensitive to traceless anisotropic curvature fluctuations, though not a rigorously projected continuum transverse-traceless Weyl tensor) and the spacelike--timelike quadrupole $Q_{\mathrm{quad}}(x)$, detrended within each spatial slice against $50$ within-slice shuffles. Pair correlations $G(r)$ are binned strictly by \emph{4D dual-graph BFS geodesic distance} $r$ (selecting equal-time pairs $t_v = t_u$ for the $\Delta t = 0$ channel, matching the 4D support bounds below), and every reported $Z$-score is the \emph{peak single-bin} Z-score $\max_{r \ge r_{\min}} [G(r) - \langle G_{\mathrm{shuf}}(r)\rangle]/\mathrm{SD}(G_{\mathrm{shuf}}(r))$. Across all three configurations, geodesic-ball smearing radii $R \in \{0, 1, 2, 3\}$ ($M_{\mathrm{blk}} \approx 1.0, 5.5, 16, 37$ dual vertices per within-slice ball), and Voronoi partitions ($b = 8, 24$), Theorem~\ref{thm:smeared_qrc}'s spin-0 monopole shift invariance holds to \textbf{$4.22 \times 10^{-15}$} (slice-detrending error $0.0$).
+
+Fitting the isotropic QRC profiles $q_\delta$ over $\delta \in [2, 10]$ fixes the effective de Sitter horizon radius in dual hops (Fig.~\ref{fig:living210k_qrc}, Panel~C):
+\begin{equation}
+  R_{\mathrm{dS}}^{\mathrm{QRC}} \;=\;
+  5.275\;(\text{living } 203\mathrm{k}),
+  \qquad
+  5.631\;(\text{quenched } (5,7)\;210\mathrm{k}),
+  \qquad
+  5.984\;(\text{quenched AJL } 215\mathrm{k}).
+  \label{eq:RdS_QRC}
+\end{equation}
+(Compare our earlier 6-configuration ensemble averages in \codeid{exp\_lp070}: $R_{\mathrm{dS}}^{\mathrm{QRC}} = 5.71$ for $(5,7)$ and $5.97$ for AJL, with bare $R = 0$ peak single-bin $Z = 6.59$ and $8.30$ versus single-configuration $Z = 9.90$ and $7.17$ here, reflecting configuration variance and the 50-shuffle noise floor.)
+
+\paragraph{Critical support-radius derivation.}
+Because $q_{\delta_0}(x, x')$ probes dual spheres $S_{x'}^{\delta_0}$ centered on $x' \in S_x^{\delta_0}$, the full support of the bare $\delta_0 = 2$ operator centered at $x$ is the \textbf{outer 4D dual ball $B(x, 2\delta_0) = B(x, 4)$}. Smearing over within-slice balls of radius $R$ enlarges each operator's inner sphere radius to $\delta_0 + R$ and its full outer support radius to $2\delta_0 + R = 4 + R$. Two distinct 4D separation cuts therefore govern operator disjointness:
+\begin{enumerate}
+  \item \textbf{Inner-sphere / smeared-ball cut $r \ge 2\delta_0 + 1 + 2R = 5 + 2R$:} Ensures that smearing balls $B(x, R)$ and inner spheres $S_x^2$ do not intersect, while still allowing outer spheres $S_{x'}^2$ to overlap for $5 + 2R \le r \le 8 + 2R$.
+  \item \textbf{Strict 4D full outer-support non-overlap cut $r \ge 4\delta_0 + 1 + 2R = 9 + 2R$:} Required to guarantee zero shared 4-simplices anywhere inside two smeared QRC operators.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_living_210k_ds500_and_smeared_spin2_qrc.png}
+  \caption{Large-volume $203\mathrm{k}\text{--}207\mathrm{k}$ living 4D CDT, Peak-3 $D_S(\sigma \to 500)$, and smeared/Voronoi directional QRC (\codeid{exp\_lp078}). \textbf{(A)}~Two $203\mathrm{k}\text{--}207\mathrm{k}$ living \codeid{L\_Align\_57} trajectories converging with zero clamping to $(3.028, 0.505)/(3.003, 0.508)$, plus $32\mathrm{k}$ Phase-B coarsening inset. \textbf{(B)}~Peak-3 $D_S(\sigma \to 500)$: living $203\mathrm{k}$ matches quenched $(5,7)$ $210\mathrm{k}$ within 1 SE (peak $\sigma \approx 332\text{--}338$) vs.\ monotonic AJL $215\mathrm{k}$ ($3.498 @ 502$, $a = 3.803$). \textbf{(C)}~Isotropic QRC profiles $q_\delta$ fixing $R_{\mathrm{dS}}^{\mathrm{QRC}} = 5.27$ (living) and $5.63\text{--}5.98$ (quenched) dual hops. \textbf{(D)}~Naive $r \ge 5$ overlap inflation ($Z \to 80.7$ living, $82.2\text{--}108.3$ quenched at $R=3$) vs.\ inner-cut $r \ge 5 + 2R$ ($Z = 3.60\text{--}9.93$ at $R=1$; strict full-support non-overlap requires $r \ge 9 + 2R$). \textbf{(E)}~Local log-slopes $\alpha_{\mathrm{eff}}(r)$: climbing on living $R=1$ ($3.80 \to 5.37 \to 7.53$) and non-monotonic on quenched $(5,7)$ $R=1$. \textbf{(F)}~Null-subtracted bare and Voronoi ($b=8$) correlator decay against an $r^{-4}$ reference guide and the $R_{\mathrm{dS}}^{\mathrm{QRC}}$ horizon band.}
+  \label{fig:living210k_qrc}
+\end{figure}
+
+Figure~\ref{fig:living210k_qrc} (Panel~D) and Table~\ref{tab:spin2_qrc} expose \emph{both} layers of overlap contamination:
+\begin{itemize}
+  \item Holding the naive bare cut $r \ge 5$ inflates the peak single-bin $Z$-score monotonically with smearing radius, surging to \textbf{$Z = 80.72$ (living $203\mathrm{k}$), $108.29$ (quenched $(5,7)$ $210\mathrm{k}$), and $82.22$ (quenched AJL $215\mathrm{k}$)} at $R = 3$---a pure smearing-ball overlap artifact.
+  \item Imposing the inner cut $r \ge 5 + 2R$ immediately collapses $R = 2, 3$ on both $(5,7)$-derived droplets ($Z = -6.10, -13.64$ living; $+0.75, -5.77$ quenched), leaving positive $R = 1$ ($r \ge 7$) signals at $Z = 9.93$ (living), $7.94$ (quenched $(5,7)$), and $3.60$ (AJL; all-pair 4D geodesic channel: $13.82, 10.37, 8.94$).
+  \item However, \emph{every} positive inner-cut signal---including $R = 0$ at $r = 5\text{--}8$, $R = 1$ at $r = 7\text{--}10$, Voronoi $b = 8$ at $r_{\mathrm{blk}} = 2$ ($Z = 4.95\text{--}6.97$, where vertex blocks are disjoint but their mean 4D separation $\approx 6.3$ hops still lies below $9$), and AJL's rising inner-cut $Z = 3.60 \to 3.98 \to 9.69$ at $R = 1 \to 3$ ($r \ge 11$)---still lies inside the \textbf{partial outer-support overlap zone $r < 9 + 2R$}. Inspecting the radial bins of AJL $R = 3$ yields $Z(r = 11..15) = +9.69, +7.60, +1.44, -9.89, \mathbf{-25.02}$: as soon as separation reaches the strict full-support threshold $r = 9 + 2R = 15$, the positive signal vanishes completely into antipodal detrending.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Smeared ($R = 0..3$) and Voronoi-blocked ($b = 8, 24$) equal-time ($\Delta t = 0$, binned by 4D dual-graph BFS distance $r$) directional quadrupole QRC ($A_{\mathrm{sl}}$) scorecard on single saved $203\mathrm{k}\text{--}215\mathrm{k}$ configurations (\codeid{exp\_lp078} Part~3). Contrasts naive $r \ge 5$, inner-ball cut $r_{\mathrm{in}} = 5 + 2R$, and strict 4D full outer-support cut $r_{\mathrm{full}} = 9 + 2R$; $Z$ is peak single-bin Z-score; max spin-0 shift error $= 4.22 \times 10^{-15}$.}
+\label{tab:spin2_qrc}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\textwidth}{@{} l c c c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Droplet / Filter} & $M_{\mathrm{blk}}$ & $Z_{\mathrm{naive}}$ ($r\ge 5$) & $r_{\mathrm{in}} / r_{\mathrm{full}}$ & $Z(r_{\mathrm{in}})$ & \textbf{Best AIC} & $\Delta\mathrm{AIC}_{r^{-4}-\mathrm{exp}}$ & \textbf{Free $\alpha$ / Local $\alpha_{\mathrm{eff}}(r)$ \& Full-Support Audit} \\
+\midrule
+Living $203\mathrm{k}$, $R=0$ & 1.00 & 12.36 & $5\,/\,9$ & 12.36 & exp & $+27.48$ & $\alpha=4.86$; climbs $3.46 \to 11.91$; $r_{\mathrm{full}}=9 > R_{\mathrm{dS}}$ \\
+Living $203\mathrm{k}$, $R=1$ & 5.46 & 33.23 & $7\,/\,11$ & 9.93 & exp & $+105.74$ & Positive only $r=7,8$; $Z(9)=-1.38$, $Z(11)=-11.57$ \\
+Living $203\mathrm{k}$, $R=2$ & 15.91 & 51.59 & $9\,/\,13$ & $-6.10$ & zero & $-2.00$ & Past horizon ($G < 0$ for all $r \ge 9$) \\
+Living $203\mathrm{k}$, $R=3$ & 36.37 & \textbf{80.72} & $11\,/\,15$ & $-13.64$ & zero & $-2.00$ & Naive $Z=80.7$ pure smearing-ball overlap \\
+\midrule
+Quenched $(5,7)$, $R=0$ & 1.00 & 9.90 & $5\,/\,9$ & 9.90 & exp & $+8.30$ & $\alpha=3.55$; steepens to $9.76$ \\
+Quenched $(5,7)$, $R=1$ & 5.46 & 21.02 & $7\,/\,11$ & 7.94 & exp & $+55.63$ & Non-monotone $4.53\to 4.45\to 3.45\to 6.37\to 13.06$; $Z(11)=-1.27$ \\
+Quenched $(5,7)$, $R=2$ & 15.88 & 40.12 & $9\,/\,13$ & $+0.75$ & zero & $-1.49$ & Strict climb $4.80 \to 6.14 \to 8.81 \to 14.92$ \\
+Quenched $(5,7)$, $R=3$ & 36.28 & \textbf{108.29} & $11\,/\,15$ & $-5.77$ & zero & $-2.00$ & Naive $Z=108.3$ pure smearing-ball overlap \\
+\midrule
+Quenched AJL, $R=0$ & 1.00 & 7.17 & $5\,/\,9$ & 7.17 & pow & $+12.86$ & $\alpha=2.35$ (free pow $\Delta\mathrm{AIC}=-3.07$; $r^{-4}$ loses) \\
+Quenched AJL, $R=1$ & 5.56 & 19.01 & $7\,/\,11$ & 3.60 & exp & $+2.06$ & $\alpha=4.30$; irregular/horizon-tight \\
+Quenched AJL, $R=2$ & 16.73 & 34.00 & $9\,/\,13$ & 3.98 & exp & $+23.52$ & $\alpha=9.89$; still inside $r < r_{\mathrm{full}} = 13$ \\
+Quenched AJL, $R=3$ & 39.07 & \textbf{82.22} & $11\,/\,15$ & 9.69 & exp & $+118.56$ & Partial outer overlap at $r=11$; $Z(15) = -25.02$ \\
+\midrule
+Voronoi $b=8$ (3 drops) & 8.00 & --- & $r_{\mathrm{blk}}=2$ & $4.95\text{--}6.97$ & zero/exp & --- & $\bar r \approx 6.3 < 9$; $r_{\mathrm{blk}}=3$ ($\bar r\approx 8.9$): $Z = -0.46, 1.89, 2.61$ \\
+Voronoi $b=24$ (3 drops) & 24.00 & --- & $r_{\mathrm{blk}}=2$ & $-0.16\text{--}1.94$ & zero & --- & Horizon-exhausted at $r_{\mathrm{blk}} \ge 2$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Local Log-Slope Drift, Curvature Scaling Target, and Quartic Horizon Wall}
+\label{subsec:qrc_horizon_verdict}
+
+In perturbative four-dimensional linearized gravity, a massless graviton propagator $\langle h(x)h(0)\rangle \sim G_N/r^2$ produces Riemann curvature--curvature correlations scaling as $\langle R(x)R(0)\rangle \sim G_N/r^6$ (since $R \sim \partial^2 h$), while $r^{-4}$ serves as a softer dimension-2 scalar/Ricci benchmark tested here alongside unconstrained power laws $A r^{-\alpha}$. Evaluating Theorem~\ref{thm:smeared_qrc}'s local log-slope diagnostic $\alpha_{\mathrm{eff}}(r)$ (Fig.~\ref{fig:living210k_qrc}, Panels~E--F) delivers a clear negative verdict:
+\begin{itemize}
+  \item On living $203\mathrm{k}$ at $R = 1$, $\alpha_{\mathrm{eff}}(r)$ climbs strictly ($3.80 \to 5.37 \to 7.53$ across $r = 5 \to 8$), with $r = 7, 8$ ($Z = 9.93, 4.05$) as the sole positive bins before crossing zero at $r = 9$ ($Z = -1.38$). Within-slice detrending enforces the zero-sum constraint $\sum_{b\neq b'} G(b, b') \le 0$ (Theorem~\ref{thm:smeared_qrc}(1)), forcing a large-$r$ zero crossing that biases unconstrained exponential-versus-$r^{-4}$ AIC comparisons (accounting for $\Delta\mathrm{AIC}_{r^{-4}-\mathrm{exp}} = +105.74$ on living $R = 1$ despite only two positive inner-cut bins).
+  \item On quenched $(5,7)$ $210\mathrm{k}$ at $R = 1$, $\alpha_{\mathrm{eff}}(r)$ dips non-monotonically before surging ($4.53 \to 4.45 \to 3.45 \to 6.37 \to 13.06$; at $R = 2$ it climbs strictly $4.80 \to 6.14 \to 8.81 \to 14.92$), and even on AJL $215\mathrm{k}$ at $R = 0$---where a free power law ($\alpha = 2.35$) edges exponential by $\Delta\mathrm{AIC} = -3.07$---the gentler $r^{-4}$ benchmark loses ($\Delta\mathrm{AIC}_{r^{-4}-\mathrm{exp}} = +12.86$), ruling out clean discrimination of steeper $r^{-6}$ graviton tails a fortiori.
+\end{itemize}
+Together with the strict 4D full-support bound $r_{\mathrm{full}} = 9 + 2R$, this illustrates Theorem~\ref{thm:smeared_qrc}'s quartic volume wall~\eqref{eq:quartic_horizon}: because $R_{\mathrm{dS}}^{\mathrm{QRC}} = 5.27\text{--}5.98$ dual hops is \emph{smaller} than $r_{\mathrm{full}} = 9$ even at $R = 0$, no strictly non-overlapping sub-horizon window exists at $N_4 \approx 210\mathrm{k}$. Because both $R_{\mathrm{dS}}^{\mathrm{QRC}}$ and $r_{\mathrm{full}}$ are purely combinatorial dual-graph hop lengths (unaffected by $a/\ell_{\mathrm{Pl}}$), opening a strict full-support sub-horizon window ($R_{\mathrm{dS}}^{\mathrm{QRC}} \gtrsim 20\text{--}25$ hops, $\sim 3.5\text{--}4.5\times$ larger) demands scaling triangulation volume quartically to $N_4 \sim 3.5^4 \times 210\mathrm{k} \approx 3 \times 10^7$--$10^8$ 4-simplices.
+
+% ==============================================================================
+\section{Discussion, Falsification Ledger, Open Frontiers, and Reproducibility}
+\label{sec:discussion}
+% ==============================================================================
+
+\subsection{Negative-Control and Falsification Ledger}
+\label{subsec:falsification_ledger}
+
+Every negative control, floor, and methodological artifact encountered in this study is preserved alongside the positive findings (feeding into the master negative-control ledger of~\cite{Sharpe2026Archive}):
+\begin{enumerate}
+  \item \textbf{Inverted-Laplacian Bochner graviton correlators (Falsified as standalone probe).} $(\Delta_{\mathrm{cov}} + \varepsilon_{\mathrm{IR}} I)^{-1}$ projects Gaussian white noise onto an $\alpha_{TT}^{\mathrm{white}} = 3.58$ power law (Section~\ref{subsec:bochner_rg}).
+  \item \textbf{Single-volume orthogonal RG scans from $(5,7)$ (No contraction observed).} Fixed-$\kappa_0$ Ray~A raises $a/\ell_{\mathrm{Pl}}$ before hitting Phase~$B/C_b$ ($\Delta_c \approx -0.075$); fixed-$\Delta$ Ray~B rests on one $+0.75\sigma$ interior point ($1.197 \pm 0.048$ vs.\ $1.120 \pm 0.091$) before melting into Phase~A ($\kappa_{0,c} \approx 4.48$) (Section~\ref{subsec:bochner_rg}).
+  \item \textbf{Simplicial-edge living laws (Falsified, $8/8$ clamp runaway).} \codeid{L\_Coord\_Raw}, \codeid{L\_Coord\_Norm}, and \codeid{L\_Align\_Simp} run away to hard boundary clamps on $100\%$ of trials (Section~\ref{subsec:living_kills}).
+  \item \textbf{Raw full-holonomy living alignment (Census-ruled subcritical).} Unnormalized $\exp(-\Var(\varepsilon)/2)$ yields $c^{\mathrm{raw}} = 0.086\text{--}0.315$, keeping $c^{\mathrm{raw}} r < 4$ throughout the static $C_{\mathrm{dS}}$ census.
+  \item \textbf{Living attractor drift, matched fixed-attractor equivalence, and slow coarsening (Bounded).} \codeid{L\_Align\_57} drifts gently in $\Delta^*$ ($0.515 \to 0.505\text{--}0.508$ from $15\mathrm{k}\to 207\mathrm{k}$), reproduces tail relaxation of the matched quenched $(2.990, 0.515)$ control without accelerating coarsening, and exhibits falling $R^2_{\cos^3}$ ($0.970 \to 0.645$) under fixed epoch budgets, leaving the $203\mathrm{k}\text{--}207\mathrm{k}$ runs multi-blob (Section~\ref{subsec:lalign57_attractor}).
+  \item \textbf{Spectral-dimension caveats ($30\mathrm{k}$ living lag and $203\mathrm{k}\text{--}210\mathrm{k}$ $(5,7)$ turnover).} At $30\mathrm{k}$, living ($D_S(400) = 2.45$) lags quenched $(5,7)$ ($2.78$); at $203\mathrm{k}\text{--}210\mathrm{k}$, living and quenched $(5,7)$ agree within 1 SE with a peak near $\sigma \approx 332\text{--}338$, and on quenched $(5,7)$ Core-40\% edges Peak-3 within 1 SE (Section~\ref{sec:spectral_dim}).
+  \item \textbf{Quenched Route~\#2 continuum candidate at $128\mathrm{k}$ (Demoted: non-stationary chains, pooling offset, low per-replica $R^2$).} Matched-window within-replica centering gives $P_2 = 0.544$ ($0.648$ bare-Regge) and flat/non-monotonic $P_3 = 0.471 \to 0.681 \to 0.464$ ($0.545$ bare-Regge); single-replica fits fail ($k_1 < 0$) on $6/18$ (Method~A) and $7/18$ (Method~B, including $2/3$ at $128\mathrm{k}$ $P_2$); $128\mathrm{k}$ $P_3$ pooled $\beta_2 = 1.46/1.47$ and $\chi_{N_{32}/N_{41}} = 87.6$ trace to inter-replica offsets across distinct $K_4^{\mathrm{crit}}$; $64\mathrm{k}$ $P_3$ exceeds $\mathrm{BC} > 5/9$ on all three chains; $14/18$ seeded $O_{\max}$ drift downward ($12/12$ in the four-group audit; $4/6$ upward at $64\mathrm{k}\text{--}128\mathrm{k}$ $P_2$; $5/6$ hot up) and hot starts fail to match seeded profiles; and only $1/18$ corridor replicas pass $R^2 > 0.94$ ($0/3$ pass $0.85$ at $128\mathrm{k}$ $P_2$) (Section~\ref{sec:route2_fss}).
+  \item \textbf{Curved-4D fermion volume trend and mixed gauge $R^2$ impact (Bounded / mixed).} Pure-gravity $m_{\mathrm{res}}(12)$ degrades $2.1\text{--}2.5\times$ from $30.7\mathrm{k}\to 215\mathrm{k}$ as $\max q$ grows ($22\to 44$); gauge-coupled $m_{\mathrm{res}}(10) = 0.010\text{--}0.018$ ($50\text{--}90\%$ of $m_f$) shifts only $1.15\times$ ($SU(2)$) and $0.89\times$ ($SU(3)$) under $R^2$ at APE-10 (Section~\ref{sec:chiral_r2}).
+  \item \textbf{Smeared directional QRC overlap artifacts and horizon limit (Falsified naive cut; horizon-limited).} Naive $r \ge 5$ inflates $Z \to 80.7$ (living) and $82.2\text{--}108.3$ (quenched); strict 4D full outer-support non-overlap requires $r \ge 9 + 2R > R_{\mathrm{dS}}^{\mathrm{QRC}} = 5.27\text{--}5.98$, precluding $r^{-4}$ or $r^{-6}$ discrimination at $203\mathrm{k}\text{--}215\mathrm{k}$ (Section~\ref{sec:spin2_qrc}).
+\end{enumerate}
+
+\subsection{Open Frontiers and Five Concrete Falsification Targets}
+\label{subsec:open_frontiers}
+
+\begin{table}[!tbp]
+\centering
+\caption{Complete reproducibility index under repository root \codeid{foundation/} (\url{https://github.com/project-89/Foundation}). Primary suites live in \codeid{experiments/lattice\_physics/} (receipts in \codeid{results/}); Lean~4 modules live in \codeid{Foundation/}; supplemental controls live in \codeid{papers/07b\_living\_4d\_simplicial\_gravity/}.}
+\label{tab:repro}
+\scriptsize
+\renewcommand{\codeid}[1]{{\scriptsize\normalfont\ttfamily\nolinkurl{#1}}}
+\renewcommand{\arraystretch}{0.83}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{8.6cm} c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Artifact (Untruncated Lean~4 Module or Script)} & \textbf{Checks} & \textbf{Scope (Runtime; Receipt SHA-256)} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Machine-Checked Lean~4 Formal Core (288 theorems/lemmas: 124 substrate + 164 gravity; \texttt{0 sorry}, \texttt{0} custom axioms)}} \\
+\codeid{Rung0\_Substrate/JointCoherenceAscent.lean} & 7 thms & Joint phase--coupling Lyapunov descent $\dot{\mathcal{G}} \le 0$ \\
+\codeid{Rung0\_Substrate/CliffordMotherPrimitive.lean} & 117 thms & Graded rotor Hamiltonian, $U(1)/SU(2)$ \codeid{CliffordCLR} \\
+\codeid{Rung2\_Matter\_3D/FourDimCausalTriangulationsAndWickReggeAction.lean} & 24 thms & Eqs.~\eqref{eq:cdt_edge_identities}--\eqref{eq:cdt_action}, closed $S^3\times S^1$ CDT/Regge identities \\
+\codeid{Rung2\_Matter\_3D/Validated4DCDTDeSitterDropletQRCAndCovarianceRank.lean} & 29 thms & $\cos^3$ scaling, rank-deficient cov, Amos/Riccati, Prop.~\ref{prop:bochner_r2}(1) \\
+\codeid{Rung2\_Matter\_3D/DirectionalQRCAnisotropyContinuumRGFlowAndInertialWindow.lean} & 20 thms & Traceless QRC invariance, detrending, quartic $R_{\mathrm{dS}}$ law \\
+\codeid{Rung2\_Matter\_3D/Curved5DDWFDiscretePQQualityAndDerivedSubstrateBridge.lean} & 31 thms & Shamir DWF geometric decay, APE gap lift, $(5,7)$ bridge \\
+\codeid{Rung2\_Matter\_3D/R2CurvatureStiffnessTriplePointAndCoarseBlockedChiralProtection.lean} & 25 thms & Prop.~\ref{prop:bochner_r2}(2): Regge $R^2$ spikes, chiral unpinning, blocking \\
+\codeid{Rung2\_Matter\_3D/Living4DCDTDynamicalCouplingsAndSpectralDimension.lean} & 21 thms & Thms.~\ref{thm:cdt_map}, \ref{thm:feedback_cone}(1), \ref{thm:spectral_sandwich} \\
+\codeid{Rung2\_Matter\_3D/LargeVolumeLiving4DCDTContinuumFSSAndSmearedSpin2QRC.lean} & 14 thms & Thms.~\ref{thm:feedback_cone}(2), \ref{thm:fss_binder}, \ref{thm:smeared_qrc} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Compiled-C99 / Python 4D CDT Numerical Suites (57/58 primary gates + supplemental controls; JSON SHA-256[:12]; Apple Silicon)}} \\
+\codeid{exp\_lp069\_validated\_4d\_cdt\_desitter\_droplet\_qrc\_and\_null\_tests.py} & 12/12 & Engine DB/PL, AJL~2008, $(5,7)$, Bochner (909\,s; \codeid{054fff285377}) \\
+\codeid{exp\_lp070\_large\_volume\_directional\_spin2\_qrc\_and\_rg\_flow.py} & 11/12$^\dagger$ & $210\mathrm{k}$ quenched droplets, bare QRC, Rays A/B (2,170\,s; \codeid{d8ef3dee991d}) \\
+\codeid{exp\_lp071\_live\_5d\_dwf\_chiral\_fermions\_on\_4d\_cdt\_droplets.py} & 12/12 & Exact $w_2=0$ ($461\mathrm{k}$ hinges), 5D DWF, APE (3,164\,s; \codeid{61f687047b6f}) \\
+\codeid{exp\_lp072\_r2\_cdt\_continuum\_triple\_point\_and\_chiral\_unpinning.py} & 6/6 & Regge $R^2$ sweep, $3.59\times$ unpinning, Voronoi (5,948\,s; \codeid{676965095ce4}) \\
+\codeid{exp\_lp072b\_zero\_mode\_free\_4deriv\_r2\_cdt\_continuum\_fss.py} & 5/5 & Method~A/B validation, AJL $35.4\mathrm{k}$, $8\mathrm{k}\to 16\mathrm{k}$ (1,787\,s; \codeid{29fa94456b2e}) \\
+\codeid{exp\_lp077\_living\_4d\_cdt\_vs\_quenched\_and\_peak\_slice\_ds.py} & 4/4 & 5-law living CDT ($8/8$ \codeid{L\_Align\_57}), $D_S(400)$ (1,098\,s; \codeid{d6f743be9c43}) \\
+\codeid{exp\_lp078\_large\_volume\_continuum\_fss\_living\_210k\_and\_smeared\_spin2\_qrc.py} & 7/7 & $32\mathrm{k}\to 128\mathrm{k}$ FSS, $203\text{--}207\mathrm{k}$ living, QRC (1,389\,s; \codeid{b48f8743e861}) \\
+\codeid{papers/07b\_living\_4d\_simplicial\_gravity/run\_r2\_controls\_07b.py} & 26 runs & Fixed-$(2.990,0.515)$ control + hot/seeded audit (826\,s; \codeid{5c3310a500b6}) \\
+\codeid{papers/07b\_living\_4d\_simplicial\_gravity/run\_r3\_within\_replica\_audit\_07b.py} & 18+2 runs & Matched-window $C_{\mathrm{within}}$ / per-rep FSS + $D_S$ (405\,s; \codeid{c63d2a09c408}) \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+\parbox{\textwidth}{\scriptsize $^\dagger$All 11 correctness, invariance, and convergence gates pass; the single unfired horizon-window gate records the physical $R_{\mathrm{dS}}^{\mathrm{QRC}}$ limit of Theorem~\ref{thm:smeared_qrc}.}
+\end{table}
+
+Five concrete, falsifiable targets define the next investigation phase:
+\begin{enumerate}
+  \item \textbf{$10\times$ longer zero-bias equilibration and $64\mathrm{k}\text{--}512\mathrm{k}$ LCP scaling.} Running $\ge 8$ independent hot- and cold-started replicas with $\ge 3{,}000$ zero-bias moves/$N_4$ along true Lines of Constant Physics (with a dedicated $C_b$ order parameter and double-Gaussian histogram fits) will decide whether $P_2/P_3$ contract continuously or hit a finite floor once inter-replica metastability is eliminated.
+  \item \textbf{Strictly non-overlapping directional QRC at $N_4 \sim 3 \times 10^7\text{--}10^8$.} Reaching $R_{\mathrm{dS}}^{\mathrm{QRC}} \gtrsim 20\text{--}25$ dual hops is strictly necessary under Eq.~\eqref{eq:quartic_horizon} to open a 4D outer-support-disjoint window $r \in [9, 20]$ free of detrending bias and capable of separating $r^{-4}$ or $r^{-6}$ tails from exponential decay.
+  \item \textbf{Dynamical removal of bare $\kappa_4$ tuning and living fourth-quadrant coupling.} Eliminating numerical $\kappa_4$ tuning, realizing a living feedback law that enters Theorem~\ref{thm:feedback_cone}'s fourth-quadrant cone dynamically, and unquenching gauge/fermion determinants (connecting to the UV anisotropy gap of~\cite{Sharpe2026Paper07A}) remain open.
+  \item \textbf{Lorentzian unitarity and higher-derivative ghost control.} Although $k_2 > 0$ is favored in pooled-mean ($\Delta\mathrm{AIC}_{4\partial-2\partial} = -11.8, -27.1$) and matched-window within-centered ($-15.9, -26.8$) fits at $128\mathrm{k}$ $P_2\text{--}P_3$---though not consistently per replica ($-2.7, +1.9, -4.9$ and $-9.1, +0.8, -1.0$)---our simulations operate in Wick-rotated Euclidean signature; establishing reflection positivity and confirming that higher-derivative $R^2$ terms~\cite{Starobinsky1980,Stelle1977,Buchbinder1992} remain ghost-free in the continuum limit remain open.
+  \item \textbf{Accelerating unbiased droplet coarsening and adaptive-MCMC stationarity.} Implementing parallel-tempering or cluster-exchange moves across living epochs will test whether unbiased \codeid{L\_Align\_57} flows at $203\mathrm{k}\text{--}207\mathrm{k}$ coalesce into single-blob $R^2_{\cos^3} > 0.94$ droplets and whether the adaptive chain admits a volume-stable stationary measure.
+\end{enumerate}
+
+\subsection{Reproducibility Guide}
+\label{subsec:repro}
+
+All Lean~4 proofs (Lean~\texttt{v4.31.0-rc1}, Mathlib revision \texttt{d568c8c0}), compiled-C99/Python simulation pipelines (\texttt{clang}/\texttt{gcc} on 10-core Apple Silicon \texttt{arm64}, 4--8 worker threads, runtimes $405\text{--}5{,}948\,\mathrm{s}$ per suite, deterministic seed bases \texttt{77100+}, \texttt{78100+}, and hot-start \texttt{88300--88517}), JSON receipts (12-character SHA-256 checksums indexed in Table~\ref{tab:repro}), and figure scripts are prepared for public release at \url{https://github.com/project-89/Foundation} under root \codeid{foundation/} (live pre-release working tree; no frozen release tag, public commit hash, or archival Zenodo DOI has yet been minted, and an immutable release tag and Zenodo archive will be minted upon camera-ready publication). Note that \codeid{exp\_lp078}'s tier-offset formula ($\texttt{seed} = \texttt{base} + 100 p + 17 r$ with $\texttt{base} = 78100, 78200, 78300$ for $32\mathrm{k}, 64\mathrm{k}, 128\mathrm{k}$) reuses seed triples \texttt{78400/78417/78434} across $32\mathrm{k}$ $P_3$ and $64\mathrm{k}$ $P_2$ and \texttt{78500/78517/78534} across $64\mathrm{k}$ $P_3$ and $128\mathrm{k}$ $P_2$; because paired ensembles run at distinct $(N_4, T, \kappa_0, \Delta)$, their Markov state-proposal streams diverge immediately, though future runs should use wider $+1000$ tier offsets for strict stream disjointness. Two legacy automated phase classifiers were used: (i) \codeid{exp\_lp077} ($15\mathrm{k}\text{--}61\mathrm{k}$ living flows, applied per trajectory) assigns Phase~A if $N_{32}/N_{41} < 0.25$ and $N_0/N_4 > 0.14$, Phase~B if $v_{3,\max}/V_{3,\mathrm{tot}} > 0.45$ and $O_{\max}/N_4 \ge 0.12$, Phase~$C_b$ if $O_{\max}/N_4 \ge 0.08$, Phase~$C_{\mathrm{dS}}$ if $R^2_{\cos^3} > 0.94$, $O_{\max}/N_4 < 0.08$, and $N_{32}/N_{41} > 0.35$, else \codeid{CROSSOVER}; (ii) \codeid{exp\_lp078} ($32\mathrm{k}\text{--}128\mathrm{k}$ pooled FSS and $203\mathrm{k}\text{--}207\mathrm{k}$ living) assigns Phase~B if $O_{\max}/N_4 > 0.14$ or ($N_{32}/N_{41} < 0.15$ and $v_{3,\max}/V_{3,\mathrm{tot}} > 0.30$), Phase~A if $N_{32}/N_{41} < 0.20$ and ($N_0/N_4 > 0.15$ or $R^2_{\cos^3} < 0.70$), Phase~$C_{\mathrm{dS}}$ if $R^2_{\cos^3} \ge 0.85$, $O_{\max}/N_4 < 0.10$, and $N_{32}/N_{41} \ge 0.25$, else \codeid{CROSSOVER}; in Tables~\ref{tab:route2_fss}--\ref{tab:within_replica_audit}, we drop the legacy $0.85$ pooled tag from phase classification, enforce the stricter per-trajectory $R^2 > 0.94$ criterion across all living runs and all six audited quenched $P_2, P_3$ ensembles, and mark the seven unaudited quenched $P_0, P_1, P_4$ rows as pooled-only, unaudited ($\mathrm{Pool}^{\mathrm{u}}$). Table~\ref{tab:repro} indexes every untruncated artifact.
+
+From the repository root \codeid{foundation/}, the formal verification chain, all simulation suites, supplemental controls, and the figure pipeline reproduce directly:
+{\scriptsize
+\begin{verbatim}
+lake build Foundation                                                       # Verify all Lean 4 modules (0 sorry)
+for s in experiments/lattice_physics/exp_lp0{69,70,71,72,72b,77,78}_*.py; do
+  python3 "$s"
+done
+python3 papers/07b_living_4d_simplicial_gravity/run_r2_controls_07b.py
+python3 papers/07b_living_4d_simplicial_gravity/run_r3_within_replica_audit_07b.py
+python3 papers/07b_living_4d_simplicial_gravity/make_figures_07b.py         # Regenerate Figs. 1-5 from JSONs
+\end{verbatim}
+}
+
+\paragraph{Data and code availability.}
+All Lean~4 proofs, C99/Python simulation pipelines, deterministic JSON receipts (checksummed in Table~\ref{tab:repro}), supplemental controls, and figure scripts will be made openly available upon publication at \url{https://github.com/project-89/Foundation} under \codeid{foundation/}, indexed in Table~\ref{tab:repro}. No proprietary datasets were used.
+
+\paragraph{Acknowledgments and AI-assistance disclosure.}
+The author thanks the Project~89 and Green Loom Association community for critical feedback during verification audits. In accordance with APS and IOP editorial policies, large language model assistants were used under author direction for mathematical exploration, Lean~4 proof drafting, numerical simulation code generation, adversarial manuscript auditing, and LaTeX formatting; every formal statement was independently machine-checked by the Lean~4 kernel, every numerical result was executed deterministically in standalone C99/Python pipelines, and the author takes full responsibility for the scientific content and conclusions.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
