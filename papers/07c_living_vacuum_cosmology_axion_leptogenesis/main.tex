@@ -1,0 +1,869 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[top=0.70in,bottom=0.70in,left=0.75in,right=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[hyphens]{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citeblue,urlcolor=urlslate]{hyperref}
+
+\definecolor{linkblue}{HTML}{1B4965}
+\definecolor{citeblue}{HTML}{2C5F8A}
+\definecolor{urlslate}{HTML}{3D5A80}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.18em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.06}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.72}
+\emergencystretch=1.8em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\Mplred}{M_{\mathrm{Pl,red}}}
+\newcommand{\MGUT}{M_{\mathrm{GUT}}}
+\newcommand{\MPQ}{M_{\mathrm{PQ}}}
+\newcommand{\LIR}{\Lambda_{\mathrm{IR}}}
+\newcommand{\Lmod}{\Lambda_{\mathrm{mod}}}
+\newcommand{\LQCD}{\Lambda_{\mathrm{QCD}}}
+\newcommand{\Nself}{N_5^{\mathrm{self}}}
+\newcommand{\Ndw}{N_{\mathrm{DW}}}
+\newcommand{\Rtop}{R_{\mathrm{top}}}
+\newcommand{\Ddil}{\Delta_{\mathrm{dil}}}
+\newcommand{\Kfour}{K_{4\mathrm{D}}}
+\newcommand{\Treh}{T_{\mathrm{reh}}}
+\newcommand{\Tnuc}{T_{\mathrm{nuc}}}
+\newcommand{\Tosc}{T_{\mathrm{osc}}}
+\newcommand{\dRG}{\delta_{\mathrm{RG}}}
+\newcommand{\Neff}{N_{\mathrm{eff}}}
+\newcommand{\etaB}{\eta_B}
+\newcommand{\Oma}{\Omega_a h^2}
+\newcommand{\OmDM}{\Omega_{\mathrm{DM}} h^2}
+\newcommand{\OmGW}{\Omega_{\mathrm{GW}} h^2}
+\newcommand{\taup}{\tau(p \to e^+\pi^0)}
+\newcommand{\TRS}{\mathcal{T}_{\mathcal{R}\mathcal{S}}}
+\newcommand{\MeV}{\mathrm{MeV}}
+\newcommand{\GeV}{\mathrm{GeV}}
+\newcommand{\TeV}{\mathrm{TeV}}
+\newcommand{\meV}{\mathrm{meV}}
+\newcommand{\ueV}{\mu\mathrm{eV}}
+
+\title{\textbf{The Living Vacuum: Single-Wall Wilson-Line Axion Dark Matter, Portal-RG Inflation, and Zero-Supersymmetry Leptogenesis}}
+
+\author{Michael Sharpe\\[0.35em]
+\small\textit{Project 89 / Green Loom Association}}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We analyze the cosmology of a \emph{living} 5D warped $\SU(5)$ gauge--scalar lattice---whose link couplings relax dynamically ($\dot{K}_e \neq 0$) toward plaquette equilibrium rather than staying frozen ($\dot{K}_e = 0$)---linking infrared wall termination, QCD axion dark matter, inflation, zero-SUSY leptogenesis, and TeV confinement.
+A machine-checked Lean~4 theorem shows stiff reheating ($w_{\mathrm{reh}}>1/3$) obeys a gravitational-wave BBN ceiling capping next-to-leading Starobinsky inflation at $n_s\le 0.9668$; numerical Bessel integration gives $n_s\le 0.9691$ ($-1.53\sigma$ below ACT DR6+Planck+DESI).
+Six live warped 5D $\SU(5)$ Monte Carlo ensembles on $\mathbb{Z}^4$ ($L=4,6$) show sharp cliffs without observed $L=4\to 6$ shift, yet end $+1/+2$ slices deeper than the $A_4$ mean-field depth ($N_5^{\mathrm{self}}=6$) needed for Super-K stability; $A_4$ Monte Carlo remains open.
+Across eight gates, warped $N_5=7$ ($268\times$ below Super-K), literal $N_5=6$ ($21\text{--}63\times$ overclosure), domain-wall bias vs.\ nEDM ($>1.4\times 10^7\times$), and holographic TeV dilution ($522\times$ early) fail, leaving a 5D $\U(1)_{\mathrm{PQ}}$ Wilson-line axion ($m_a=123\text{--}134\,\mu\mathrm{eV}$, unit coupling; five gates passed, PQ quality and relic proxy conditional).
+Without new dynamical fields, one-loop canonical Higgs-portal running (Jordan scale, $\xi_K=15$, self-consistent $\lambda_P=3.36\times 10^{-4}$, $w_{\mathrm{reh}}=0$) yields $n_s=0.9712$ ($0.9728$ prompt), $r=0.0061$.
+Three-flavor leptogenesis closes thermally at $M_1=1.94\times 10^{12}\,\mathrm{GeV}$ ($N_{\mathrm{CFT}}=15$) or $1.06\times 10^{12}\,\mathrm{GeV}$ (4D $\Sp(4)$, 48~dof), alongside electron-EDM alignment ($<2.6\%$), Coleman--Weinberg ($\Lambda_{\mathrm{mod}}\ge 3.16\text{--}8.41\times 10^{13}\,\mathrm{GeV}$), and $N_{\mathrm{CFT}}=15$ LISA forecasts ($\mathrm{SNR}=0.019\text{--}400$).
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+{\small\setlength{\parskip}{0pt}\vspace{-1.0em}\tableofcontents}
+\clearpage
+
+% ==============================================================================
+\section{Introduction and Summary of Results}
+\label{sec:intro}
+% ==============================================================================
+
+Cosmological extensions of grand unified extra dimensions frequently address each observational puzzle in a decoupled sector: an independent inflaton potential for the cosmic microwave background (CMB), a four-dimensional Peccei--Quinn (PQ) complex scalar with tuned Planck-suppressed operators for the strong-CP problem and dark matter, supersymmetric soft spectra or explicit CP-violating phases for baryogenesis, and a separate hidden sector for electroweak-scale gravitational waves.
+In the Coherence Lattice programme~\cite{Sharpe2026Archive,Sharpe2026Paper07A} (unpublished companion preprints of this research series), these sectors are tightly coupled because the microscopic lattice is \emph{living}: every link coupling $K_e(t)$ relaxes dynamically ($\dot{K}_e \neq 0$) toward an equilibrium set by the local gauge-invariant plaquette average $c_e \in [0,1]$, rather than remaining frozen at a static bare value ($\dot{K}_e = 0$, $c_e \equiv 1$).
+Static textbook lattices serve throughout this study strictly as baseline controls against which self-adjusting dynamics are benchmarked.
+
+In the companion study of five-dimensional gauge--flavor slabs~\cite{Sharpe2026Paper07A}, we showed that living alignment feedback on a warped $\mathrm{AdS}_5$ $\SU(5)$ background terminates the extra dimension autonomously via a discontinuous infrared coupling cliff at a discrete slice depth $\Nself = 6$ ($k L_1 = 14.844$, $\MPQ = 7.292 \times 10^{11}\,\GeV$) on the six-link $A_4$ lattice without an external Goldberger--Wise stabilizing potential, and that zero-supersymmetry non-holomorphic weight-$(-2)$ polyharmonic Maa\ss{} modular forms~\cite{QuDing2024NonHolo,BruinierFunke2004} stabilize the complex modulus at $\pm\tau = \pm 0.12453 + 1.09559\,i$ with zero explicit CP phases and $\chi^2 = 1.973$ across $19$ fermion and neutrino observables ($17$ flavor parameters, $\mathrm{dof} = 2$).
+The central question of the present paper is whether that same living-vacuum geometry survives the complete cosmological history from inflation through reheating, strong-CP relaxation, baryogenesis, TeV confinement, and dark-matter direct detection.
+
+Four recent observational and theoretical developments sharpen this test considerably:
+\begin{enumerate}
+  \item \textbf{Post-inflationary QCD axion dark matter vs.\ warped proton decay.} High-resolution lattice simulations of post-inflationary global axion strings report wide-ranging mass predictions---$m_a \in [40,180]\,\ueV$~\cite{Buschmann2022AMR}, $[95,450]\,\ueV$~\cite{Saikawa2024Axion}, $[45,65]\,\ueV$~\cite{Benabou2025AMR}, and $\gtrsim 500\,\ueV$~\cite{GorghettoHardyVilladoro2021}---generally favoring $f_a \sim (1\text{--}12)\times 10^{10}\,\GeV$. Under our anharmonic misalignment normalization (which yields $m_a^{\mathrm{mis}} = 58.8\,\ueV$, vs.\ $28(1)\,\ueV$ in~\cite{Borsanyi2016Axion}, a $2.4\times$ normalization spread explicitly tracked in Section~\ref{sec:single_wall}), a topological-defect enhancement $\Rtop \in [2,6]$ maps to $m_a \in [107,273]\,\ueV$. Yet placing a warped $\SU(5)$ wall at $\MPQ = 3.75\times 10^{10}\,\GeV$ ($\Nself=7$) violates Super-Kamiokande proton-decay limits~\cite{SuperK2020,HyperK2018}, whereas setting $f_a = \MPQ = 7.29\times 10^{11}\,\GeV$ ($\Nself=6$) severely overcloses dark matter.
+  \item \textbf{The ACT DR6 + Planck + DESI spectral-index shift.} Combining ACT DR6 with Planck and DESI BAO (\texttt{P-ACT-LB}) yields $n_s = 0.9743 \pm 0.0034$~\cite{Louis2025ACTDR6,Calabrese2025ACTDR6}, placing baseline Starobinsky-like living-vacuum inflation ($w_{\mathrm{reh}} = 0$, $n_s = 0.9631\text{--}0.9637$) $3.13\text{--}3.29\sigma$ below \texttt{P-ACT-LB}, while Planck 2018 alone prefers $n_s = 0.9649 \pm 0.0042$~\cite{Planck2018} (note that \texttt{P-ACT-LB} already incorporates Planck data, so the two datasets overlap).
+  \item \textbf{Zero-SUSY baryogenesis, dipole bounds, and radiative stability.} Removing supersymmetry eliminates squark/slepton loops but exposes the shallow weight-$(-2)$ Maa\ss{} CP-breaking barrier ($\Delta V_{\mathrm{bdry}} = 5.664 \times 10^{-8}$) to one-loop Coleman--Weinberg destabilization~\cite{ColemanWeinberg1973}, subjects TeV composite-Higgs couplings to the JILA 2023 electron EDM bound $|d_e| < 4.1\times 10^{-30}\,e\,\mathrm{cm}$~\cite{Roussy2023JILA} (improving on ACME~II~\cite{Andreev2018ACME}), and requires $\etaB^{\mathrm{obs}} = 6.12 \times 10^{-10}$ even under holographic entropy dilution $\Ddil = 2.7543$.
+  \item \textbf{Direct-detection elimination of perturbative heavy singlets.} The LZ 2024 ($4.2\,\mathrm{t\cdot yr}$) search~\cite{LZ2024,LZ2024HEPData} strengthens TeV spin-independent cross-section limits by $7.9\times$, closing both $100\%$ and subdominant thermal Higgs-portal singlet dark matter across the entire perturbative coupling regime $\lambda_{HS} \le 2\pi$ ($m_S \le 19.96\,\TeV$).
+\end{enumerate}
+
+We confront all four cosmological constraints simultaneously using machine-checked Lean~4 algebraic theorems~\cite{MouraUllrich2021}, compiled-C live warped 5D $\SU(5)$ Monte Carlo ensembles, full Bessel slow-roll and two-field hyperbolic integrators, a $3\times 3$ Hermitian density-matrix Boltzmann solver, direct zero-SUSY one-loop and two-loop Barr--Zee EDM calculations, and one-loop Coleman--Weinberg scans.
+Every excluded branch, scheme dependence, normalization spread, radiative collapse threshold, EDM misalignment ceiling, lattice-geometry offset, and open structural tension is stated explicitly beside the viable physics.
+
+Table~\ref{tab:notation} summarizes our notation (disambiguating oblique $T_{\mathrm{RS}}$ from multifield transfer $\TRS$, and dark matter DM from $3\times 3$ flavor density matrices), and Table~\ref{tab:summary} records the complete audit across all sectors with separated epistemic classifications: \emph{Formal (Lean~4)}, \emph{Numerical}, \emph{Model-conditional}, \emph{Falsified (retired)}, and \emph{Open}.
+
+\begin{table}[tbp]
+\centering
+\caption{Core concepts, physical quantities, and disambiguated notation used throughout this paper.}
+\label{tab:notation}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Symbol & Name & Physical meaning and canonical value / role \\
+\midrule
+$K_e(t),\; c_e$ & Living link coupling \& alignment & Dynamic coupling evolving via $\dot{K}_e = \eta [c_e R_G(K_e) - 2 K_e / r_e]$; $c_e \in [0,1]$ is the gauge-invariant average of plaquettes touching link $e$ ($r_e = 6$ plaquettes per link on the 4D $A_4$ lattice; static baseline freezes $\dot{K}_e=0,\;c_e\equiv 1$). \\
+$r_{\mathrm{eff}} = c_e r_e$ & Effective coordination & Alignment-dressed coordination; slice collapses discontinuously to $K^*=0$ once $r_{\mathrm{eff}} < r_{\mathrm{act}}(\SU(5)) = 3.656$ (threshold coupling $K_{\mathrm{peak}}=0.786$). \\
+$\Nself,\; \MPQ$ & Stage-1 wall depth \& IR scale & Active warped slices in Stage-1 $\SU(5)$ bulk before IR collapse; $A_4$ mean field with minimal bulk matter ($b_0 = 22/3$) gives $\Nself = 6$, $kL_1 = 5 k a_5 = 14.844$, $\MPQ = 7.292 \times 10^{11}\,\GeV$. \\
+$A_5,\; f_a^{(A_5)}$ & 5D Wilson-line gauge-axion & Zero-mode holonomy of a bulk $\U(1)_{\mathrm{PQ}}$ gauge field (no massless 4D $A_\mu$ or 4D radial PQ scalar); $f_a^{(A_5)} \simeq \MPQ / (\pi\sqrt{2 g_4^2 k L_1}) = 4.26\text{--}4.63 \times 10^{10}\,\GeV$ for $g_4 = 1.00\text{--}0.92$. \\
+$\Rtop$ & Topological axion ratio & Post-inflationary total-to-misalignment abundance ratio $\Omega_a^{\mathrm{tot}} / \Omega_a^{\mathrm{mis}}$; benchmarked against $\Rtop \in [2,6]$ as a phenomenological proxy for 5D compact-$A_5$ vortex decay. \\
+$\Kfour,\; \xi_K,\; \lambda_P,\; v_K$ & Inflaton vacuum, couplings \& IR portal scale & Dimensionless 4D living vacuum $\Kfour = 1.47427$ ($I_1/I_0 = 2K/5$), non-minimal coupling $\xi_K \in [10,30]$, Higgs-portal quartic $\lambda_P$, and phenomenological IR portal scale $v_K = 10^{14}\,\GeV$ setting perturbative $\Treh$. \\
+$H_{\mathrm{inf}},\; H_{\mathrm{PT}}$ & Inflation vs.\ Stage-2 Hubble rates & $H_{\mathrm{inf}} \sim 1.5\times 10^{13}\,\GeV$ is the inflationary Hubble scale; $H_{\mathrm{PT}}$ is the Stage-2 TeV transition Hubble rate entering LISA's $\beta/H_{\mathrm{PT}}$. \\
+$\tau_{\mathrm{NH\text{-}1a}},\; \Delta V_{\mathrm{bdry}}$ & Zero-SUSY Maa\ss{} vacuum \& CP barrier & Weight-$(-2)$ polyharmonic Maa\ss{} minimum $\pm\tau = \pm 0.12453 + 1.09559\,i$ with tree-level barrier $\Delta V_{\mathrm{bdry}} = 5.664 \times 10^{-8}$ above the CP-conserving fundamental-domain boundary. \\
+$T_{\mathrm{RS}},\; \TRS$ & Oblique $T$ vs.\ multifield transfer & $T_{\mathrm{RS}}$ denotes the warped-bulk Peskin--Takeuchi oblique $T$-parameter; $\TRS$ denotes the two-field isocurvature-to-adiabatic transfer function in Section~\ref{sec:act_dr6}. \\
+$\Ddil^{\mathrm{coex}},\; f_H$ & Stage-2 coexistence dilution \& Higgs scale & Mixed-phase entropy dilution $\Ddil^{\mathrm{coex}} = 2.7543$ in the holographic $N_{\mathrm{CFT}} = 15$ throat ($g_*^{\mathrm{hol}} = 2531.25$) at $\LIR = 13.387\,\TeV$ ($f_H = 6.693\,\TeV$, $m_{\mathrm{KK}} = 4.90 f_H = 32.80\,\TeV$); cf.\ minimal 4D $\Sp(4)+4W$ ($g_*^{\Sp(4)} = 48$, $\Ddil \approx 1$). \\
+$\tilde{K}^{(i)}_\alpha,\; \kappa_{\mathrm{spec}}$ & Flavored decay parameters \& washout efficiency & Flavored $N_i$ washout parameters $\tilde{K}^{(i)}_\alpha$ (distinct from lattice link coupling $K_e$); $\kappa_{\mathrm{spec}}$ is the spectator-washed efficiency in Proposition~\ref{prop:dm_washout} (distinct from dark matter, DM). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Summary of findings and separated epistemic status across all cosmological gates. Status distinguishes \emph{Formal (Lean~4)} (machine-checked algebraic inequalities given EFT hypotheses), \emph{Numerical} (verified numerical computations within stated schemes), \emph{Model-conditional} (viable subject to explicitly quantified parameter, lattice, or UV assumptions), \emph{Falsified (retired)}, and \emph{Open}.}
+\label{tab:summary}
+\scriptsize
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.65cm} >{\raggedright\arraybackslash}p{4.30cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.2cm} @{}}
+\toprule
+Sector / Test & Quantitative result & Physical interpretation / caveat & Status \\
+\midrule
+Live warped 5D $\SU(5)$ MC wall & $6/6$ $\mathbb{Z}^4$ runs ($L=4,6$, $10\text{--}18$ sweeps), $\Delta K \in [0.81,1.21]$, no observed $L=4\to 6$ shift & Shows sharp IR cliff on $\mathbb{Z}^4$, but $k L_1 = 17.3\text{--}18.0 > 16.22$ violates SK; $\Nself=6$ rests on $A_4$ 1D MF ($2.5\%$ above threshold) & Numerical ($\mathbb{Z}^4$) / Open ($A_4$ MC) \\
+Warped $\Nself=7$ ($b_0=6$) & $\tau_p^{\max}(4\pi) = 8.95\times 10^{31}\,\mathrm{yr}$ ($268\times$ below Super-K) & Excluded on unified warped throat; survives only if $\SU(5)$ $X,Y$ live on decoupled flat UV slab & Falsified (retired) \\
+$\Nself=6$ B0/B2/B3 branches & B0: $21\text{--}63\times$ DM ($\Rtop\in[2,6]$); B2: $1.4\text{--}5.0\times 10^7\times$ nEDM; B3: $522\times$ early & All three non-gauge $\Nself=6$ axion workarounds ruled out (B1 $49.1\,\ueV$ viable under~\cite{Benabou2025AMR} but needs $d_{\min}=13\text{--}14$) & Falsified (retired) \\
+\textbf{B4: $\Nself=6$ + 5D $A_5$ axion} & $f_a = 4.26\text{--}4.63\times 10^{10}\,\GeV$, $m_a = 123.1\text{--}133.8\,\ueV$ ($g_4=1.00, 0.92$) & Leading single-wall candidate (5 warped gates passed directly); PQ quality (no sub-cutoff PQ-charged states, uncomputed $S_{\mathrm{inst}}\gtrsim 143$) and 4D string proxy conditional; $2.4\times$ misalignment spread~\cite{Borsanyi2016Axion}; SK $|c|=3.40$ & Model-conditional \\
+Stiff $w_{\mathrm{reh}}=1$ reheating & Formal NLO Starobinsky: $n_s\le 0.9668$; Bessel $\xi_K=20$: $n_s\le 0.9691$ ($-1.53\sigma$ ACT) & Primordial GW BBN ceiling ($\Delta\Neff^{\mathrm{GW}}\le 0.285$); hypothetical ($w=0$ in minimal living scalar); cannot reach $1\sigma$ ACT alone & Formal (Lean~4) \& Numerical \\
+\textbf{1-Loop portal RG ($w_{\mathrm{reh}}=0$)} & $\xi_K=15$, self-cons.\ $\lambda_P=3.36\times 10^{-4}$ ($2.70\times 10^{-4}$ LO) $\Rightarrow n_s=0.9712,\;r=0.0061$, $17.9\times$ & No new dynamical fields; canonical $\lambda_K^{\mathrm{can}}=4\tilde{\lambda}_K$; Prescription~II scale; overlapping pulls ($-0.92\sigma$ \texttt{P-ACT-LB}, $+1.49\sigma$ Planck); reheating band $\Treh \in [1.8\times 10^{12}, 10^{15}]\,\GeV$ spans $n_s \in [0.9712, 0.9728]$ & Model-conditional \\
+Coupled $(K,\tau)$ turn & $n_s=0.9707$ at fixed $N_*=55$ ($\sim 0.9691$ at $52.7$), $r=0.00444$, $14.6\times$ & Independent hyperbolic turn; requires $c_{K\tau}\approx 0.05$; $14.6\times$ cutoff margin sits slightly below $15\times$ & Model-conditional \\
+3-Flavor density-matrix leptogenesis & $4.40\times$ $N_2$ boost $\Rightarrow$ thermal SM $M_1 = 1.937\times 10^{12}\,\GeV$ ($\Ddil=2.754$) or $1.060\times 10^{12}$ ($\Ddil=1$) & Self-cons.\ perturbative $\Treh=1.82\times 10^{12}\,\GeV$ ($v_K=10^{14}\,\GeV$); thermal $N_2$ needs $\Treh\gtrsim M_2$ ($4.1$ or $2.2\times 10^{12}\,\GeV$); phenomenological radion-dominated injection ($m_\sigma\ge 2M_1,\;z=12,\;\mathrm{BR}\ge 3.56\times 10^{-3}$) closes $M_1=\MPQ$ & Model-conditional \\
+Zero-SUSY Barr--Zee EDMs & Aligned $f_H^{\min}<0.10/0.23\,\TeV$; $k=-6$ misaligned $41.91\,\TeV$ ($38.4\times$ JILA) & With $Y_*=2,\;m_{\mathrm{KK}}=4.90 f_H$: constrains relative dipole misalignment to $<2.6\%$ ($\sin\phi_e < 0.016$) at $f_H=6.69\,\TeV$ & Numerical \\
+1-Loop non-SUSY CW stability & $(M_1/\Lmod)_{\max} = 0.0230$; $M_1=\Lmod$ boundary ratio $3.25\times 10^7\times$ ($2.87\times 10^{11}\times$ at cusp cutoff) & Forces UV modulus decoupling $\Lmod \ge 3.16\text{--}8.41\times 10^{13}\,\GeV \ll \Mplred$; finite-$T$ stability remains open & Formal (Lean~4) \& Numerical \\
+Stage-2 confinement, EWPO \& LISA & $T_{\mathrm{RS}}=0.0103$, $\Ddil^{\mathrm{coex}}=2.7543$ ($N_{\mathrm{CFT}}=15$), LISA $\mathrm{SNR}=0.019\text{--}400$ & EWPO passes ($0.14\%$ EW tuning); holographic $N_{\mathrm{CFT}}=15$ ($2531$ dof) vs.\ 4D $\Sp(4)+4W$ ($48$ dof, $\Ddil\approx 1$) and $v_w$ remain open & Open (dof \& $v_w$) \\
+Heavy thermal / subdominant singlets & LZ 2024 reopening $30.22\,\TeV > 19.96\,\TeV$ ($\lambda_{HS}=2\pi$); $f_{\mathrm{DM}}=10\%,1\%$ ruled out $1.6\text{--}35.6\times$ & Eliminates perturbative thermal singlets (strongly coupled $30\text{--}100\,\TeV$ open); 100\% DM via B4 $A_5$ axion (or 90\% axion + 10\% FIMP) & Falsified (pert.\ regime) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{The Living-Vacuum Cosmological Framework and Formal Lean~4 Theorems}
+\label{sec:framework}
+% ==============================================================================
+
+\subsection{Living Alignment-Coupled Warped 5D Slab and Non-Minimal Inflation}
+
+A coherence lattice consists of gauge-valued link variables $U_e \in G$ ($G = \SU(5)$ in the Stage-1 unified bulk~\cite{GeorgiGlashow1974}) coupled by positive dynamical link stiffnesses $K_e(t) > 0$.
+Unlike a static Wilson lattice with frozen bare couplings ($\dot{K}_e = 0$), the living lattice obeys the alignment-coupled relaxation law~\cite{Sharpe2026Archive,Sharpe2026Paper07A}:
+\begin{equation}
+  \dot{K}_e \;=\; \eta \left[\, c_e\, R_G(K_e) - \frac{2 K_e}{r_e} \,\right],
+  \qquad r_{\mathrm{eff}}(e) \;\equiv\; c_e\, r_e,
+  \label{eq:clr}
+\end{equation}
+where $\eta > 0$ is the relaxation rate, $r_e$ counts the number of elementary plaquettes sharing link $e$ ($r_e = 6$ in a 4D slice of the six-link $A_4$ root lattice), $R_G(K_e) = \partial_K \ln Z_G(K_e)$ is the single-link character ratio, and $c_e \in [0,1]$ is the gauge-invariant average of those touching plaquettes (the touching-staple alignment scheme), preserving Elitzur's theorem~\cite{Elitzur1975} while generalizing five-dimensional layer-phase dynamics~\cite{FuNielsen1984}.
+Non-trivial equilibria $K_e^* > 0$ exist only above the group activation threshold $r_{\mathrm{act}}(G) = \min_{K>0}[2K/R_G(K)]$.
+For $G = \SU(5)$ ($r_{\mathrm{act}}(\SU(5)) = 3.656$, threshold coupling $K_{\mathrm{peak}} = 0.786$), any infrared slice whose gauge coupling runs strong enough that $c_e r_e < 3.656$ collapses discontinuously to $K_e^* = 0$, pruning deeper infrared slices and forming a self-terminated Stage-1 slab of discrete depth $\Nself$~\cite{Sharpe2026Paper07A}.
+
+In the four-dimensional homogeneous cosmological sector, the scalar order parameter is the dimensionless link stiffness $K(x)$ associated with the single-link $\U(1)$ Bessel free energy $F_{\mathrm{Bessel}}(K) = K\, I_1(K) / I_0(K)$ at reference coordination $r_0 = 5$, whose equilibrium vacuum $\Kfour = 1.47427$ uniquely solves $I_1(K)/I_0(K) = 2K/5$~\cite{Sharpe2026Archive}.
+Using $\Mplred$ to define the dimension-two gravitational coupling variable $\Delta\mathcal{F}(K) \equiv \Mplred^2\,\Delta F(K)$ (with dimensionless $\Delta F(K) \equiv F_{\mathrm{Bessel}}(K) - F_{\mathrm{Bessel}}(\Kfour) \ge 0$ for $K \ge \Kfour$) and canonical scalar $\phi_K \equiv \Mplred (K - \Kfour)$ of mass dimension one, the Jordan-frame inflationary action in canonical quartic normalization is
+\begin{equation}
+  \mathcal{L}_J \;=\; \sqrt{-g}\,\left[\, \frac{\Mplred^2 + \xi_K\,\Delta\mathcal{F}(K)}{2}\, R
+  - \frac{1}{2} (\partial \phi_K)^2
+  - \frac{\lambda_K}{4}\,\Delta\mathcal{F}(K)^2 \,\right] + \mathcal{L}_{\mathrm{portal}},
+  \label{eq:jordan}
+\end{equation}
+where during inflation the UV portal operator $\mathcal{L}_{\mathrm{portal}}^{\mathrm{UV}} = -\frac{\lambda_P}{2}\,\Delta\mathcal{F}(K)\sum_{a=1}^{4} \Phi_a^2 = -\lambda_P\,\Delta\mathcal{F}(K)\,|H|^2$ gives the $n_P = 4$ real Higgs-sector modes field-dependent mass squared $M_H^2(K) = \lambda_P\,\Delta\mathcal{F}(K)$ and generates the one-loop quartic beta function below.
+(Evaluating both the inflationary one-loop tilt and $\chi \to HH$ reheating assumes four elementary or pre-composite Higgs-sector scalar degrees of freedom active at $10^{12}\text{--}10^{16}\,\GeV$, treating the Stage-2 composite-Higgs description at $\LIR = 13.4\,\TeV$ as an infrared effective theory.)
+Because $F'_{\mathrm{Bessel}}(\Kfour) = \Kfour[1 - (I_1(\Kfour)/I_0(\Kfour))^2] = 0.9616 > 0$, expanding around $K = \Kfour$ gives $\Delta F(K) = F'_{\mathrm{Bessel}}(\Kfour)\,\delta K + \mathcal{O}(\delta K^2)$ linearly in $\delta K = \phi_K / \Mplred$.
+Transforming to the Einstein frame rescales the vacuum kinetic term by $\mathcal{Z}_E(\Kfour) = 1 + \frac{3}{2}\xi_K^2 [F'_{\mathrm{Bessel}}(\Kfour)]^2 \simeq 1 + 1.387\,\xi_K^2$ ($\sqrt{\mathcal{Z}_E} = 17.69$ at $\xi_K = 15$, $23.58$ at $\xi_K = 20$), defining the canonical Einstein-frame fluctuation $\chi \equiv \sqrt{\mathcal{Z}_E(\Kfour)}\,\phi_K$ with physical mass $m_\chi = \sqrt{\lambda_K}\,\Mplred F'_{\mathrm{Bessel}}(\Kfour) / [2 \mathcal{Z}_E(\Kfour)]^{1/2} \simeq \sqrt{\lambda_K}\,\Mplred / (\sqrt{3}\,\xi_K)$ ($m_\chi = 3.09\text{--}3.11 \times 10^{13}\,\GeV$ at tree-level $\xi_K = 20, 15$, rising to $3.86 \times 10^{13}\,\GeV$ at the self-consistent RG-tilted $\xi_K = 15$ benchmark) and matter-like post-inflationary oscillations ($w_{\mathrm{reh}} = 0$).
+
+An explicit phenomenological caveat governs reheating and the link from $\mathcal{L}_{\mathrm{portal}}^{\mathrm{UV}}$ to $\Treh$:
+extrapolating $-\lambda_P\Delta\mathcal{F}(K)|H|^2$ literally down to $\Kfour$ yields a large trilinear $-\lambda_P (\Mplred F'/\sqrt{\mathcal{Z}_E})\,\chi|H|^2$ with coefficient $\Mplred F'/\sqrt{\mathcal{Z}_E} = 1.32\times 10^{17}\,\GeV$ (at $\xi_K = 15$), triggering rapid non-perturbative/prompt reheating ($\Treh \sim 10^{15}\,\GeV > m_\chi$) and an $\mathcal{O}(1)$ tree-level Higgs quartic threshold shift $|\Delta\lambda_H| = \lambda_P^2/\lambda_K = 4\pi^2 \dRG \approx 0.66$.
+Rather than matching dynamically onto $\mathcal{L}_{\mathrm{portal}}^{\mathrm{UV}}$---note also that even a quartic coupling $-\frac{\lambda_P}{2}\chi^2\sum\Phi_a^2$ enters broad parametric resonance ($q = \lambda_P A^2 / (4 m_\chi^2) \sim 5.6\times 10^2$ at initial amplitude $A \sim 10^{17}\,\GeV$)---the companion perturbative reheating benchmark~\cite{Sharpe2026Archive} postulates a separate phenomenological IR condensate portal $\mathcal{L}_{\mathrm{portal}}^{\mathrm{IR}} = -\frac{\lambda_P}{2} (v_K + \chi)^2 \sum_{a=1}^{4} \Phi_a^2$ with free parameter $v_K \equiv 10^{14}\,\GeV$ (replacing the UV trilinear coefficient $1.32\times 10^{17}\,\GeV$ by $2 v_K = 2\times 10^{14}\,\GeV$, a $661\times$ suppression, while inducing a standard-hierarchy-problem bare Higgs mass contribution $m_H^2 = \lambda_P v_K^2 \simeq (1.83\times 10^{12}\,\GeV)^2$ that must cancel against the UV bare mass to $\sim 4.7\times 10^{-21}$).
+Under $\mathcal{L}_{\mathrm{portal}}^{\mathrm{IR}}$, summing $\chi \to \Phi_a \Phi_a$ over $n_P = 4$ real Higgs modes gives perturbative width $\Gamma(\chi \to HH) = n_P \frac{\lambda_P^2 v_K^2}{8\pi m_\chi} = \frac{\lambda_P^2 v_K^2}{2\pi m_\chi}$ and reheating temperature
+\begin{equation}
+\begin{aligned}
+  \Treh &\;=\; \left(\frac{90}{\pi^2 g_*}\right)^{1/4} \sqrt{\Gamma(\chi \to HH)\,\Mplred} \\
+  &\;\simeq\; 1.82\times 10^{12}\,\GeV
+  \left(\frac{\lambda_P}{3.36\times 10^{-4}}\right)
+  \left(\frac{v_K}{10^{14}\,\GeV}\right)
+  \left(\frac{3.86\times 10^{13}\,\GeV}{m_\chi}\right)^{1/2}
+  \left(\frac{106.75}{g_*}\right)^{1/4},
+\end{aligned}
+  \label{eq:treh_portal}
+\end{equation}
+yielding $\Treh = 1.82\times 10^{12}\,\GeV$ and $|\Delta\lambda_H| = 2\lambda_P^2 v_K^2 / m_\chi^2 = 1.51\times 10^{-6} \ll \lambda_H$ at our self-consistent $\xi_K = 15$ benchmark (for comparison, the leading-order tree-quartic estimate $\lambda_P^{\mathrm{LO}} = 2.70\times 10^{-4},\;m_\chi = 3.11\times 10^{13}\,\GeV$ gives $1.63\times 10^{12}\,\GeV$, and the $\xi_K = 20,\;\lambda_P = 3.50\times 10^{-4}$ SM-plasma baseline gives $2.12\times 10^{12}\,\GeV$).
+Because $\Treh$ therefore depends on the uncomputed UV-to-IR portal matching and preheating efficiency, in Section~\ref{sec:act_dr6} we explicitly quote the entire reheating band from perturbative $\Treh = 1.82\times 10^{12}\,\GeV$ up to prompt reheating $\Treh \sim 10^{15}\,\GeV$.
+In the Einstein frame, Eq.~\eqref{eq:jordan} yields the Starobinsky--Higgs attractor plateau~\cite{Starobinsky1980,BezrukovShaposhnikov2008,KalloshLindeRoest2013},
+\begin{equation}
+  V_E(K) \;=\; \frac{(\lambda_K / 4)\,\Mplred^4\,\Delta F(K)^2}{\Omega(K)^4},
+  \qquad
+  \Omega^2(K) \;=\; 1 + \xi_K\,\Delta F(K).
+  \label{eq:einstein_plateau}
+\end{equation}
+With canonical quartic $\lambda_K = 4\tilde{\lambda}_K$ (where $\tilde{\lambda}_K \equiv V_0 \xi_K^2 / \Mplred^4$ is the plateau prefactor in~\cite{Sharpe2026Archive}), the one-loop beta function is $\beta_{\lambda_K} = \frac{1}{16\pi^2}(18\lambda_K^2 + 2 n_P \lambda_P^2 - 4 n_N y_N^4 + 4 n_N y_N^2 \lambda_K)$ for $n_P = 4$ real Higgs components and $n_N = 3$ Majorana neutrinos~\cite{Sharpe2026Archive}.
+
+Three quantitative bounds from the radiative inflation corridor~\cite{Sharpe2026Archive} establish the baseline:
+\begin{enumerate}
+  \item \textbf{Perturbative RG non-minimal ceiling and species corridor.} Starting from conformal invariance $\xi_K = 1/6$, perturbative two-loop running over $\Delta t \le 12$ e-folds below $\Mpl$ cannot lift $\xi_K$ above $19/6$. Species-induced curvature mixing on the unified bulk instead populates the moderate corridor $\xi_K \in [10, 30]$, where the vacuum Metric-formulation unitarity cutoff $\Lambda_U \equiv \Mplred / \xi_K$~\cite{Bezrukov2011Unitarity} maintains a $10.2\text{--}30.5\times$ margin above $V_E^{1/4}$ ($15.2\times$ at tree-level $\xi_K = 20$, $20.0\times$ at tree-level $\xi_K = 15$, and $17.9\times$ at RG-tilted $\xi_K = 15$).
+  \item \textbf{Vacuum-cutoff reheating bound.} Requiring the vacuum cutoff $\Lambda_U$ to exceed $V_0^{1/4}$ while matching $A_s = 2.10 \times 10^{-9}$ enforces $\tilde{\lambda}_K \le 1.062 \times 10^{-5}$---i.e., canonical $\lambda_K \le 4.248 \times 10^{-5}$---and $\xi_K \le 306.82$. While background-dependent cutoffs during inflation can exceed $\Lambda_U$~\cite{Bezrukov2011Unitarity}, this vacuum/reheating criterion disfavors Standard Model Higgs inflation ($\lambda_H \in [0.01,0.13]$) by $15.3\text{--}55.3\times$ in $\xi_H / \xi_K^{\max} = \sqrt{\lambda_H / \lambda_K^{\max}}$, whereas the living inflaton ($\lambda_K \sim 10^{-7}$) remains below $\Lambda_U$ throughout both inflation and reheating.
+  \item \textbf{Closed radiative portal window.} One-loop stability of canonical $\lambda_K = 4\tilde{\lambda}_K$ against $n_P = 4$ Higgs components and $n_N = 3$ Majorana neutrinos restricts $\lambda_P \in [3.76\times 10^{-5},\; 1.24\times 10^{-2}]$ (doubled relative to the $\tilde{\lambda}_K$ prefactor window $[1.88\times 10^{-5},\; 6.18\times 10^{-3}]$ of~\cite{Sharpe2026Archive}) and enforces $6 y_N^4 < n_P \lambda_P^2$, i.e., $y_N < (4/6)^{1/4}\sqrt{\lambda_P}$ ($0.100$ at the upper window edge and $0.0166$ at our self-consistent $\lambda_P = 3.36\times 10^{-4}$ benchmark; $0.0148$ at the LO value $2.70\times 10^{-4}$). Because $y_N$ lies well below this ceiling in our portal-dominated regime, its negative contribution to $\beta_{\lambda_K}$ is subdominant.
+\end{enumerate}
+
+\subsection{Machine-Checked Lean~4 Theorems and Epistemic Scope Boundaries}
+
+The algebraic inequalities structuring all four cosmological sectors were machine-checked in Lean~4~\cite{MouraUllrich2021} with zero \texttt{sorry} placeholders across five modules ($98$ theorems and lemmas, using solely Lean's classical axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; Table~\ref{tab:repro}).
+We state three governing theorems and one diagnostic proposition precisely, emphasizing that each formalizes an algebraic consequence of the stated effective-field-theory (EFT) hypotheses.
+
+\begin{theorem}[Wall-Depth Scaling and the $N_{\mathrm{DW}} > 1$ Bias-Quality Pinch]
+\label{thm:wall_pinch}
+Let a warped five-dimensional slab terminate at slice depth $N_5$ with inter-slice warp factor $e^{-k_{\mathrm{eff}}}$ ($k_{\mathrm{eff}} > 0$), scale $v_{\mathrm{PQ}}(N_5) = M_{\mathrm{UV}} e^{-k_{\mathrm{eff}} N_5}$ (corresponding to discrete indexing $M_{\mathrm{UV}} e^{-k a_5(N_5-1)}$ after absorbing one slice step into $M_{\mathrm{UV}}$), axion decay constant $f_a = v_{\mathrm{PQ}} / \Ndw$, topological susceptibility $\chi_{\mathrm{top}} > 0$, post-inflationary abundance $\Oma(N_5) = c_a \Rtop\, f_a^{p} / \Ddil$ ($p = 7/6$), and local Planck-operator shift $\Delta\bar{\theta}_d(N_5) = g_d v_{\mathrm{PQ}}^d / (\chi_{\mathrm{top}} M^{d-4})$.
+Then incrementing $N_5 \mapsto N_5 + 1$:
+\begin{enumerate}
+  \item strictly lowers $v_{\mathrm{PQ}}$ by $e^{-k_{\mathrm{eff}}}$, raises $m_a$ by $e^{k_{\mathrm{eff}}}$, lowers $\Oma$ by $e^{-p k_{\mathrm{eff}}}$, and suppresses $\Delta\bar{\theta}_d$ by $e^{-d k_{\mathrm{eff}}}$;
+  \item for any $\Ndw > 1$ model stabilized by an explicit bias potential $V_{\mathrm{bias}}$, simultaneous avoidance of domain-wall overclosure ($V_{\mathrm{bias}} \ge V_{\mathrm{bias}}^{\min}$) and preservation of the neutron EDM ceiling ($V_{\mathrm{bias}} < \theta_{\max}\chi_{\mathrm{top}}$) admits a solution if and only if $V_{\mathrm{bias}}^{\min} < \theta_{\max}\chi_{\mathrm{top}}$;
+  \item matching the $\Oma$ of an $\Ndw = 1,\;\Ddil = 1$ deeper wall $N_5+1$ on a shallower wall $N_5$ via $\Ddil \Ndw^p = e^{p k_{\mathrm{eff}}}$ leaves the deeper wall strictly superior in local Planck-operator PQ quality ($\Delta\bar{\theta}_d(N_5+1) < \Delta\bar{\theta}_d(N_5)$ for every $d \ge 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Stiff-Reheating Primordial GW Ceiling on $(n_s, r)$]
+\label{thm:stiff_gw}
+On a Starobinsky-class inflationary plateau with next-to-leading-order (NLO) observables $n_s^{\mathrm{NLO}}(N) = 1 - 2/N - 9/(2N^2)$ and $r^{\mathrm{NLO}}(N) = 12/N^2$ ($N > 0$), a hypothetical post-inflationary reheating epoch of constant equation of state $w_{\mathrm{reh}} \in (-1/3, 1]$ and energy-density ratio $R_T = (\rho_{\mathrm{end}}/\rho_{\mathrm{reh}})^{1/4} > 1$ shifts the CMB pivot e-fold number by
+\begin{equation}
+  \Delta N_*(w_{\mathrm{reh}}, R_T) \;=\; \frac{3 w_{\mathrm{reh}} - 1}{3(1 + w_{\mathrm{reh}})} \ln R_T.
+  \label{eq:deltaN}
+\end{equation}
+Stiff reheating ($w_{\mathrm{reh}} > 1/3$) strictly increases $n_s^{\mathrm{NLO}}$ and decreases $r^{\mathrm{NLO}}$, whereas matter-like reheating ($w_{\mathrm{reh}} < 1/3$) decreases $n_s^{\mathrm{NLO}}$.
+For a given radiation-era primordial tensor-mode plateau $\Omega_{\mathrm{GW}}^{\mathrm{rad}} h^2 = \frac{\Omega_r h^2}{24}\, \mathcal{G}_*\, P_t(k_{\mathrm{end}})$, where $\mathcal{G}_* = (g_*/3.36)(g_{*s0}/g_*)^{4/3} = 0.391$ and $P_t(k_{\mathrm{end}}) = (2/\pi^2) H_{\mathrm{end}}^2 / \Mplred^2$ gives $\Omega_{\mathrm{GW}}^{\mathrm{rad}} h^2 = 1.77 \times 10^{-18}$, the blue-tilted primordial gravitational-wave peak scales as $\Omega_{\mathrm{GW}}^{\mathrm{peak}} = c_w\,\Omega_{\mathrm{GW}}^{\mathrm{rad}}\, e^{4\Delta N_*}$ (with sharp-transition factor $c_1 = 4/\pi = 1.273$ at $w_{\mathrm{reh}} = 1$, where the peak and integrated bounds coincide).
+Enforcing the BBN/CMB radiation ceiling $\Omega_{\mathrm{GW}}^{\mathrm{peak}} \le \Omega_{\mathrm{GW}}^{\max}$ therefore imposes
+\begin{equation}
+  \Delta N_* \;\le\; \Delta N_*^{\max} \;=\; \frac{1}{4}\ln\!\left(\frac{\Omega_{\mathrm{GW}}^{\max}}{c_w\,\Omega_{\mathrm{GW}}^{\mathrm{rad}}}\right),
+  \quad
+  n_s^{\mathrm{NLO}} \;\le\; n_s^{\mathrm{NLO}}(N_0 + \Delta N_*^{\max}),
+  \quad
+  r^{\mathrm{NLO}} \;\ge\; r^{\mathrm{NLO}}(N_0 + \Delta N_*^{\max}).
+  \label{eq:gw_cap}
+\end{equation}
+\end{theorem}
+
+At $w_{\mathrm{reh}} = 1$ ($c_1 \Omega_{\mathrm{GW}}^{\mathrm{rad}} h^2 = 2.25 \times 10^{-18}$, $\Omega_{\mathrm{GW}}^{\max} h^2 = 1.601 \times 10^{-6}$, $\Delta N_*^{\max} = 6.82$, $N_* = 62.34$), the algebraic NLO formula in Theorem~\ref{thm:stiff_gw} gives $n_s^{\mathrm{NLO}} = 0.96676$ and $r^{\mathrm{NLO}} = 0.00309$, whereas the self-consistent numerical solution of the Bessel potential at $\xi_K = 20$ (including the implicit $r(N)$-dependence of $\Omega_{\mathrm{GW}}^{\mathrm{rad}}$, yielding $\Delta N_{\mathrm{reh}} = +6.83$) gives $n_s^{\max} = 0.96910$ and $r = 0.00276$ (Section~\ref{sec:act_dr6}).
+
+\begin{proposition}[Spectator-Washout Diagnostic Bound]
+\label{prop:dm_washout}
+For three-flavor leptogenesis with flavor projector weights $p_1 + p_2 + p_3 = 1$ ($p_\alpha \ge 0$), partial efficiencies satisfying $\kappa_\alpha \in [0, \kappa_{\mathrm{1flav}}]$, and non-negative $N_2$ spectator washout exponent $w_{N_2} \ge 0$, the spectator-washed efficiency $\kappa_{\mathrm{spec}} = (\sum_{\alpha=1}^3 p_\alpha \kappa_\alpha) e^{-w_{N_2}}$ satisfies $0 \le \kappa_{\mathrm{spec}} \le \kappa_{\mathrm{1flav}}$ with equality when $w_{N_2} = 0$ and $\kappa_\alpha = \kappa_{\mathrm{1flav}}$.
+\end{proposition}
+
+Proposition~\ref{prop:dm_washout} serves as a structural diagnostic rather than a bound obeyed by all flavored solutions: it proves that spectator washout alone can never raise $\etaB$ above the one-flavor baseline, isolating the two physical enhancements observed in Section~\ref{sec:leptogenesis}---weak-flavor escape ($\tilde{K}^{(1)}_e = 0.719 \ll \tilde{K}^{(1)}_{\mathrm{tot}} = 48.78$, which lifts $N_1$-only flavored evolution by $1.061\times$ at closure, relaxing the hypothesis $\kappa_\alpha \le \kappa_{\mathrm{1flav}}$) and explicit $N_2$ CP-violating decays ($4.40\times$ boost).
+
+\begin{theorem}[One-Loop Coleman--Weinberg Stability Threshold]
+\label{thm:cw_threshold}
+Let a non-supersymmetric modular potential exhibit a tree-level CP-breaking barrier $\Delta V_{\mathrm{bdry}} > 0$ between an interior minimum $\tau_*$ and the CP-conserving fundamental-domain boundary.
+For a one-loop Coleman--Weinberg perturbation bounded by $\delta V_{\mathrm{CW}}^{\max} = c_{\mathrm{CW}} g_{\mathrm{eff}}^4 / (64\pi^2)$ ($c_{\mathrm{CW}} > 0$), barrier preservation $\delta V_{\mathrm{CW}}^{\max} < \Delta V_{\mathrm{bdry}}$ holds if and only if
+\begin{equation}
+  g_{\mathrm{eff}} \;<\; g_{\mathrm{crit}}(\Delta V_{\mathrm{bdry}}, c_{\mathrm{CW}}) \;\equiv\; \left(\frac{64\pi^2 \Delta V_{\mathrm{bdry}}}{c_{\mathrm{CW}}}\right)^{1/4}.
+  \label{eq:gcrit}
+\end{equation}
+For the weight-$(-2)$ Maa\ss{} benchmark barrier ($\Delta V_{\mathrm{bdry}} = 5.664 \times 10^{-8}$, $c_{\mathrm{CW}} = 1$, matching the $5.68 \times 10^{-8}$ coarser-grid Lean benchmark), $g_{\mathrm{crit}} = 0.0773$ is rigorously bracketed by $1/20 < g_{\mathrm{crit}} < 1/10$.
+\end{theorem}
+
+\begin{remark}[Epistemic scope of formal Lean~4 proofs vs.\ numerical fits]
+\label{rem:lean_scope}
+The Lean~4 master bridge theorem (Table~\ref{tab:repro}, $35$ conjuncts across $74$ own data and proof fields plus two upstream packages) separates post-QCD axion dilution $\Delta_{\mathrm{dil,ax}}$ from post-leptogenesis baryon dilution $\Delta_{\mathrm{dil,lep}}$ and verifies non-vacuity via an analytic canonical instantiation on the flat $N_5 = 9$ slab and $\xi_K = 213$ witness.
+That canonical witness proves mathematical consistency of the combined inequality system; it is \emph{not} a formal proof of the warped $\Nself = 6, 7$ or $\xi_K = 15, 20$ numerical fits evaluated in Sections~\ref{sec:mc_wall}--\ref{sec:stage2_dm}.
+\end{remark}
+
+% ==============================================================================
+\section{Non-Perturbative Living Warped 5D Wall in Live Monte Carlo}
+\label{sec:mc_wall}
+% ==============================================================================
+
+A central test of autonomous infrared wall termination is whether the discontinuous coupling drop survives non-perturbative 5D $\SU(5)$ gauge fluctuations rather than smoothing into a crossover~\cite{EjiriKuboMurata2000,DimopoulosFarakosKoutsoumbas2002,IrgesKnechtli2007,deForcrandKurkelaPanero2010,KnechtliLuzRago2012,AlbertiIrgesKnechtliMoir2015}.
+We evaluate both the six-link $A_4$ 1D mean-field profile and six live compiled-C warped 5D $\SU(5)$ Cabibbo--Marinari heatbath Monte Carlo ensembles on hypercubic $\mathbb{Z}^4$ spatial slices, and explicitly expose the geometric gap between the two.
+
+\subsection{Two-Stage Geometry and Autonomous IR Termination Across Bulk Matter}
+
+Our unified bulk adopts a two-stage warped Randall--Sundrum geometry~\cite{RandallSundrum1999,Pomarol2000,RandallSchwartz2001} anchored at the UV curvature scale $k_{\mathrm{UV}} = 2.0402 \times 10^{18}\,\GeV$ (from the living 4D--5D matching in~\cite{Sharpe2026Paper07A}, with effective 4D unification anchor $\MGUT = 4.1755 \times 10^{17}\,\GeV$ entering the $\overline{\mathrm{MS}}$ running boundary $\alpha_{\mathrm{UV}}^{-1} = \alpha_{\mathrm{GUT}}^{-1} + \frac{b_0}{2\pi}\ln(k_{\mathrm{UV}}/\MGUT)$).
+We note transparently that $k_{\mathrm{UV}} / \Mplred = 0.838$ lies near the upper edge of semiclassical 5D gravity validity, where higher-curvature corrections can introduce $\mathcal{O}(10\text{--}30\%)$ uncertainties in warp factors.
+Across $11$ discrete inter-slice steps of length $k a_5 = k L_5 / 11 = 2.9689$, the full effective warp exponent $k L_5 = 32.6576$ links $k_{\mathrm{UV}}$ to the TeV confinement scale $\LIR = k_{\mathrm{UV}} e^{-k L_5} = 13.387\,\TeV$.
+In our two-stage construction, \textbf{Stage~1} is the living warped $\SU(5)$ bulk extending from $s = 0$ down to the last active slice $s = \Nself - 1$, setting the PQ/wall scale $\MPQ(\Nself) = k_{\mathrm{UV}} e^{-k a_5(\Nself - 1)}$; \textbf{Stage~2} replaces the pruned infrared $\SU(5)$ slices below $\MPQ$ with a strongly coupled $\Sp(4)$ sector running logarithmically down to $\LIR = 13.387\,\TeV$ (Section~\ref{sec:stage2_dm}).
+
+Scanning the one-loop bulk $\SU(5)$ $\beta$-coefficient $b_0$ on the six-link $A_4$ 1D mean-field profile under touching-staple living feedback yields sharp integer jumps in $\Nself$:
+\begin{itemize}
+  \item $b_0 = 31/3$ (pure 3-generation GUT): $\Nself = 4$, $k L_1 = 8.907$, $\MPQ = 2.764 \times 10^{14}\,\GeV$, $\Delta K = 1.235$.
+  \item $b_0 = 22/3$ (minimal unified bulk, zero added vector-like pairs): $\Nself = 6$, $k L_1 = 14.844$, $\MPQ = 7.292 \times 10^{11}\,\GeV$, $\Delta K = 1.006$, with $r_{\mathrm{eff}}(s=5) = 3.749$ clearing $r_{\mathrm{act}}(\SU(5)) = 3.656$ by $2.5\%$ before dropping to $3.421$ at $s=6$.
+  \item $b_0 = 20/3$ ($+1$ Dirac $\mathbf{5}+\bar{\mathbf{5}}$): $\Nself = 6$, $\MPQ = 7.292 \times 10^{11}\,\GeV$, $\Delta K = 1.118$.
+  \item $b_0 = 6.00$ ($+2$ Dirac $\mathbf{5}+\bar{\mathbf{5}}$): $\Nself = 7$, $k L_1 = 17.813$, $\MPQ = 3.745 \times 10^{10}\,\GeV$, $\Delta K = 1.004$, $r_{\mathrm{eff}} = 3.747 / 3.491$.
+  \item $b_0 = 16/3$ ($+3$ Dirac): $\Nself = 8$, $\MPQ = 1.924 \times 10^{9}\,\GeV$, $\Delta K = 0.906$; $b_0 = 14/3$ ($+4$ Dirac): $\Nself = 9$, $\MPQ = 9.880 \times 10^{7}\,\GeV$, $\Delta K = 0.871$.
+\end{itemize}
+Because one discrete slice step multiplies $\MPQ$, $f_a$, and $m_a$ by $e^{\pm k a_5} = 19.47\times$, because higher-curvature corrections at $k_{\mathrm{UV}}/\Mplred = 0.838$---whether a direct $10\text{--}30\%$ shift in $k_{\mathrm{UV}}$ (shifting $\MPQ, f_a, m_a$ by $10\text{--}30\%$ and $\taup \propto M_{\mathrm{wall}}^4$ by $1.5\text{--}2.9\times$) or a $5\text{--}7\%$ shift in the warp exponent $k L_1 = 14.844$ (shifting $\MPQ, f_a, m_a$ by $e^{0.74\text{--}1.04} \approx 2.1\text{--}2.8\times$ and $\taup \propto M_{\mathrm{wall}}^4$ by $19\text{--}65\times$, with a $3\times$ drop in $\MPQ$ cutting $\taup$ by $81\times$ and pushing Super-K $|c_{ij}|_{\max}$ from $3.40$ to $\approx 11.2$, near $4\pi$)---and because slice $s=5$ in the $b_0 = 22/3$ $A_4$ profile sits only $2.5\%$ above $r_{\mathrm{act}}$, all four-figure $\Nself = 6$ values quoted below represent fixed-parameter benchmark precision within the discrete $A_4$ anchor rather than UV-complete error bars.
+
+\subsection{Preliminary Live Compiled-C Warped 5D \texorpdfstring{$\SU(5)$}{SU(5)} Monte Carlo Ensembles}
+
+We executed six live 5D $\SU(5)$ Cabibbo--Marinari heatbath ensembles on hypercubic $L^4 \times N_5^{\mathrm{init}}$ lattices ($L = 4, 6$; four independent parallel replicas per run; $n_{\mathrm{therm}} = 14\text{--}16$ thermalization and $n_{\mathrm{meas}} = 16\text{--}18$ measurement sweeps at $L=4$, $n_{\mathrm{therm}} = 10$ and $n_{\mathrm{meas}} = 12$ at $L=6$) with $\mathrm{AdS}_5$-warped vertical couplings
+\begin{equation}
+  \beta_v(s) \;=\; \frac{\beta_h(s) + \beta_h(s+1)}{2}\, e^{-2 k a_5 (s + 1/2)},
+  \label{eq:warped_betav}
+\end{equation}
+and two live pruning epochs setting sub-threshold slices ($r_{\mathrm{eff}}^{\mathrm{MC}}(s) < r_{\mathrm{act}}$) to $\beta_h = 0$.
+Table~\ref{tab:mc_wall} and Figure~\ref{fig:mc_wall} present all six runs against matched $\mathbb{Z}^4$ and $A_4$ 1D mean-field profiles.
+
+\begin{table}[tbp]
+\centering
+\caption{Live compiled-C warped 5D $\SU(5)$ Cabibbo--Marinari heatbath Monte Carlo ensembles across warping $k a_5$, bulk $\beta$-coefficient $b_0$, and 4D volume $L^4$ ($4$ replicas per run, two pruning epochs). Note that the $\mathbb{Z}^4$ runs terminate at $k L_1^{\mathrm{MC}} = (N_5^{\mathrm{MC}}-1)\,k a_5 = 17.3\text{--}18.0$ for $b_0=22/3$, exceeding the Super-K warped proton-decay ceiling $k L_1 \le 16.221$.}
+\label{tab:mc_wall}
+\scriptsize
+\begin{tabular}{@{}l c c c c c c c c c@{}}
+\toprule
+Run configuration & $k a_5$ & $b_0$ & $L$ & $N_5^{\mathrm{MC}}$ & $k L_1^{\mathrm{MC}}$ & $N_5^{\mathrm{MF},\mathbb{Z}^4}$ & $N_5^{\mathrm{MF},A_4}$ & $\Delta N_5^{\mathrm{MC}-\mathbb{Z}^4}$ & $\Delta K_{\mathrm{MC}}$ \\
+\midrule
+Warping scan (low) & $2.00$ & $22/3$ & $4$ & $10$ & $18.00$ & $10$ & $8$ & $0$  & $1.142$ \\
+Warping scan (mid) & $2.47$ & $22/3$ & $4$ & $8$  & $17.29$ & $9$  & $7$ & $-1$ & $1.207$ \\
+Minimal bulk ($L=4$) & $2.97$ & $22/3$ & $4$ & $7$  & $17.81$ & $7$  & $6$ & $0$  & $1.160$ \\
+Minimal bulk ($L=6$) & $2.97$ & $22/3$ & $6$ & $7$  & $17.81$ & $7$  & $6$ & $0$  & $1.156$ \\
+$+2(\mathbf{5}+\bar{\mathbf{5}})$ ($L=4$) & $2.97$ & $6.00$ & $4$ & $9$  & $23.75$ & $9$  & $7$ & $0$  & $0.821$ \\
+$+2(\mathbf{5}+\bar{\mathbf{5}})$ ($L=6$) & $2.97$ & $6.00$ & $6$ & $9$  & $23.75$ & $9$  & $7$ & $0$  & $0.809$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig01_warped_5d_mc_wall.png}
+\caption{Living warped 5D $\SU(5)$ infrared wall termination. (a)~Autonomous IR wall depth $\Nself$ and scale $\MPQ$ vs.\ bulk $\beta$-coefficient $b_0$ on the six-link $A_4$ mean-field profile. (b)--(c)~Live compiled-C warped 5D $\SU(5)$ heatbath Monte Carlo equilibrium profiles $K^*(s)$ on $\mathbb{Z}^4$ slices at $L=6$ (solid steps) and $L=4$ (open circles, no observed $L=4\to 6$ shift) vs.\ matched $\mathbb{Z}^4$ and $A_4$ 1D mean-field predictions at $b_0 = 22/3$ and $b_0 = 6.00$. (d)~Measured horizontal plaquettes $\langle P_h(s)\rangle_{\mathrm{MC}}$ across $k a_5 \in \{2.00, 2.47, 2.97\}$ demonstrating the discontinuous bulk-transition cliff.}
+\label{fig:mc_wall}
+\end{figure}
+
+Three methodological conclusions and limitations emerge directly from Table~\ref{tab:mc_wall}:
+\begin{enumerate}
+  \item \textbf{Discontinuous bulk-transition cliff and preliminary volume check.} All six ensembles exhibit a discontinuous drop $\Delta K_{\mathrm{MC}} \in [0.809, 1.207] > K_{\mathrm{peak}} = 0.786$, driven by the first-order strong-to-weak-coupling bulk lattice transition of 4D $\SU(5)$ at $\beta_c \approx 16.7$ (a lattice GWW-like cliff; strictly, large-$N$ 2D Gross--Witten--Wadia~\cite{GrossWitten1980,Wadia1980} is third order in the continuum limit). Across these preliminary $10\text{--}18$ sweep runs, scaling the 4D volume by $(6/4)^4 = 5.06\times$ from $L=4$ to $L=6$ shows no observed shift in $N_5^{\mathrm{MC}}$ and $<1.5\%$ change in $\Delta K_{\mathrm{MC}}$; however, because a single-slice shift separates $N_5 = 6$ from $7$, longer chains, explicit error bars, autocorrelation times, and hysteresis tests near this first-order transition remain open.
+  \item \textbf{Effective 4D decoupling and input $\beta_h(s)$ scope.} Because the warped vertical weights $w_v(s) = e^{-2 k a_5 (s+1/2)}$ are strongly suppressed relative to $w_h = 6$---at $k a_5 = 2.97$, $w_v(0) = 0.051$ and $w_v(1) = 1.35 \times 10^{-4}$ (at $k a_5 = 2.00, 2.47$, $w_v(0) = 0.135, 0.085$)---adjacent slices decouple rapidly. The simulation therefore acts primarily as weakly coupled 4D $\SU(5)$ slices initialized from one-loop $\overline{\mathrm{MS}}$ running $\beta_h(s)$, and the $5/6$ agreement with the $\mathbb{Z}^4$ 1D mean-field curve (which is calibrated on the same 4D $\SU(5)$ plaquette curve) tests self-consistency of the two-epoch pruning dynamics rather than dynamical 5D renormalization from a single UV coupling. Formal autocorrelation, hysteresis, and $L > 6$ continuum-scaling checks remain open.
+  \item \textbf{Critical proton-decay consequence of the $\mathbb{Z}^4$-vs-$A_4$ offset.} On four-link $\mathbb{Z}^4$ squares ($g_0^2 \approx 0.60$ at $\beta_c \approx 16.7$) rather than six-link $A_4$ hexagons ($g_0^2 \approx 0.49$), the wall shifts deeper by $+1$ slice at $k a_5 = 2.47, 2.97$ ($b_0=22/3$) and by $+2$ slices at $k a_5 = 2.00$ ($b_0=22/3$) and $k a_5 = 2.97$ ($b_0=6.00$). Critically, all three $b_0 = 22/3$ $\mathbb{Z}^4$ runs yield $k L_1^{\mathrm{MC}} = 17.29\text{--}18.00$, which \emph{exceeds} the Super-Kamiokande warped proton-decay ceiling $k L_1 \le 16.221$ derived in Section~\ref{sec:single_wall}. Therefore, the viable $\Nself = 6$ ($k L_1 = 14.844$) benchmark is established here only within the $A_4$ 1D mean-field profile; direct Monte Carlo on the non-orthogonal $A_4$ root lattice is an essential open verification step (Section~\ref{sec:falsification}).
+\end{enumerate}
+
+% ==============================================================================
+\section{Single-Wall Unification: Eliminating Four Alternatives and Selecting the 5D Wilson-Line Gauge-Axion (B4)}
+\label{sec:single_wall}
+% ==============================================================================
+
+Because the Stage-1 warped $\SU(5)$ wall determines the infrared Peccei--Quinn (PQ)~\cite{PecceiQuinn1977} scale $\MPQ(\Nself)$ directly from geometry, post-inflationary axion dark matter~\cite{PreskillWiseWilczek1983,Borsanyi2016Axion}, warped fermion localization~\cite{GrossmanNeubert2000,GherghettaPomarol2000,HuberShafi2001}, and baryon-number violation~\cite{AgasheServant2004,Aoki2017ProtonDecay,Yoo2022ProtonDecay} are mutually constrained.
+We audit both wall depths ($\Nself = 6$ at $\MPQ = 7.292 \times 10^{11}\,\GeV$ and $\Nself = 7$ at $\MPQ = 3.745 \times 10^{10}\,\GeV$) across five axion realizations against eight physical gates: (1)~post-inflationary QCD axion dark matter, (2)~PQ quality and strong-CP stability ($\Delta\bar{\theta} < 10^{-10}$), (3)~warped 5D $\SU(5)$ proton decay, (4)~minimal bulk matter ($b_0 = 22/3$, zero added vector-like pairs), (5)~Stage-2 $\Sp(4)$ dimensional transmutation ($\alpha_{\mathrm{UV}} < 0.1$), (6)~non-custodial electroweak precision ($T_{\mathrm{RS}} < 0.12$), (7)~thermal chronology without disrupting LISA or baryogenesis, and (8)~leptogenesis closure (Section~\ref{sec:leptogenesis}).
+Standardized inputs are $\chi_{\mathrm{top}}^{1/4} = 75.5\,\MeV$ ($\chi_{\mathrm{top}} = 3.2493\times 10^{-5}\,\GeV^4$)~\cite{Borsanyi2016Axion}, mass-temperature scaling exponent $p_{\mathrm{QCD}} = 7/6$, Planck $\OmDM = 0.1200$~\cite{Planck2018}, Super-Kamiokande $\taup > 2.4 \times 10^{34}\,\mathrm{yr}$~\cite{SuperK2020} with lattice proton-decay matrix elements~\cite{Aoki2017ProtonDecay,Yoo2022ProtonDecay}, Hyper-Kamiokande 10-year sensitivity $1.0\times 10^{35}\,\mathrm{yr}$~\cite{HyperK2018}, and NDA Yukawa ceiling $|c_{ij}|_{\max} \le 4\pi = 12.566$.
+
+\paragraph{Explicit axion abundance normalization and literature spread.}
+In our benchmark calculation, the post-inflationary QCD axion abundance is parametrized as
+\begin{equation}
+  \Oma(f_a, \Rtop) \;=\; \frac{\Rtop\, c_{\mathrm{mis}}\,\langle\theta_i^2 f_{\mathrm{anh}}(\theta_i)\rangle}{\Ddil}\,
+  \left(\frac{f_a}{5.0\times 10^{11}\,\GeV}\right)^{7/6},
+  \label{eq:omega_mis}
+\end{equation}
+with $c_{\mathrm{mis}} = 0.1200$, anharmonic average $\langle\theta_i^2 f_{\mathrm{anh}}\rangle = 2.0606 \times (\pi^2/3) = 6.779$, and $m_a = \chi_{\mathrm{top}}^{1/2}/f_a$.
+For pure misalignment ($\Rtop = 1,\;\Ddil = 1$), Eq.~\eqref{eq:omega_mis} saturates $\OmDM = 0.1200$ at $f_a^{\mathrm{mis}} = 9.69\times 10^{10}\,\GeV$ ($m_a^{\mathrm{mis}} = 58.8\,\ueV$).
+By contrast, Bors\'anyi et al.'s lattice-QCD calculation~\cite{Borsanyi2016Axion} obtains $m_a^{\mathrm{mis}} = 28(1)\,\ueV$---a $2.4\times$ smaller misalignment abundance at fixed $f_a$.
+Furthermore, recent post-inflationary global-string simulations do not converge on a single narrow mass window: Gorghetto, Hardy, and Villadoro~\cite{GorghettoHardyVilladoro2021} extrapolate to $m_a \gtrsim 500\,\ueV$, Saikawa et al.~\cite{Saikawa2024Axion} find $95\text{--}450\,\ueV$, Buschmann et al.~\cite{Buschmann2022AMR} obtain $40\text{--}180\,\ueV$, and Benabou et al.~\cite{Benabou2025AMR} find $45\text{--}65\,\ueV$.
+We adopt $\Rtop \in [2,6]$ under Eq.~\eqref{eq:omega_mis} ($m_a \in [107,273]\,\ueV$, overlapping~\cite{Buschmann2022AMR,Saikawa2024Axion}) as our primary benchmark and explicitly track every branch under both the $2.4\times$ Bors\'anyi normalization and the narrower Benabou et al.\ $45\text{--}65\,\ueV$ window.
+
+\paragraph{Unified flavor model definition (\texttt{NH-1a} and its proton-decay rescaling \texttt{NH-2}).}
+All proton-decay, leptogenesis, and EDM audits in this paper evaluate the \emph{same} 17-parameter zero-SUSY $\SU(5)\times S_4$ flavor solution \texttt{NH-1a} ($\mathrm{dof} = 2$, $\chi^2 = 1.973$, unconstrained $|c_{ij}|_{\max} = 2.221$)~\cite{Sharpe2026Paper07A}.
+What we denote \texttt{NH-2} is not a separate flavor fit, but the one-parameter flavor-invariant embedding of \texttt{NH-1a} into the warped bulk: rescaling the first-generation $\mathbf{10}_1$ zero-mode amplitude $f_{10_1} \to \alpha f_{10_1}$ (by increasing its bulk mass $c_1$) while inversely rescaling $(y_{5_1}, b_{45_1}, c_{13}) \to \alpha^{-1}(y_{5_1}, b_{45_1}, c_{13})$ holds all $19$ fermion masses, mixings, $\chi^2 = 1.973$, and the neutrino/leptogenesis matrices strictly invariant while raising $\taup \propto \alpha^{-4}$.
+
+\subsection{Elimination of Four Alternatives}
+
+\paragraph{1. Warped $\Nself = 7$ (Branch A) --- Excluded by warped 5D $\SU(5)$ proton decay.}
+Adding two vector-like Dirac $(\mathbf{5}+\bar{\mathbf{5}})$ pairs lowers $b_0$ to $6.00$ and deepens the $A_4$ wall to $\Nself = 7$ ($k L_1 = 17.813$, $\MPQ = 3.745\times 10^{10}\,\GeV$).
+At $\Ndw = 1$, this yields $m_a = 152.2\,\ueV$ ($\Rtop = 3.033 \in [2,6]$), eases Planck-suppressed PQ quality to $d_{\min} = 12$ ($M_{\mathrm{Pl,red}}$) / $11$ ($M_{\mathrm{Pl,full}}$), and passes Stage-2 $\Sp(4)$ running ($\alpha_{\mathrm{UV}} = 0.0396$) and EWPO ($T_{\mathrm{RS}} = 0.0123$).
+However, if $\SU(5)$ $X,Y$ gauge bosons propagate in this same warped throat~\cite{Gopalakrishna2002WarpedProton,GoldbergerNomuraSmith2003}, clearing Super-Kamiokande within \texttt{NH-2} requires $|c_{ij}|_{\max} = 53.17 \gg 4\pi$ ($77.38$ for Hyper-Kamiokande).
+Even saturating $|c_{ij}|_{\max} = 4\pi$ yields $\tau_p^{\max}(4\pi) = 8.95 \times 10^{31}\,\mathrm{yr}$---$268\times$ below Super-Kamiokande (a strict $|c|\le 2$ refit fails at $\chi^2 = 3.07\times 10^5$).
+Super-Kamiokande enforces an absolute $4\pi$ warped wall-depth ceiling of $k L_{\mathrm{wall}} \le 16.221$ ($M_{\mathrm{wall}} \ge 1.840\times 10^{11}\,\GeV$).
+Branch~A survives only in the split architecture \emph{Branch~A-flat}, where $\SU(5)$ $X,Y$ gauge bosons live on a separate flat UV slab ($\tau_p \sim 1.32\times 10^{41}\,\mathrm{yr}$), sacrificing single-wall unification.
+
+\paragraph{2. Branch B0 ($\Nself = 6$ literal, $f_a = \MPQ$) and Branch B1 ($f_a = \MPQ / 2\pi$).}
+Returning to minimal $\Nself = 6$ ($k L_1 = 14.844 < 16.221$) restores proton stability, but setting $f_a = \MPQ = 7.292 \times 10^{11}\,\GeV$ ($m_a = 7.82\,\ueV$) in Branch~B0 overcloses post-inflationary dark matter by $10.5\times$ at pure misalignment ($\Rtop=1$) and by $21.1\text{--}63.2\times$ across $\Rtop \in [2,6]$ ($31.6\times$ at $\Rtop=3$), while requiring $d_{\min} = 14$ ($13$ full) against Planck-suppressed operators~\cite{KamionkowskiMarchRussell1992}.
+A $1/(2\pi)$ loop factor (Branch~B1, $f_a = 1.161\times 10^{11}\,\GeV$, $m_a = 49.1\,\ueV$) requires $\Rtop = 0.811 < 1$ under Eq.~\eqref{eq:omega_mis} (overclosing by $2.47\text{--}7.40\times$ for $\Rtop \in [2,6]$).
+Notably, under the $2.4\times$ Bors\'anyi normalization ($\Rtop \approx 1.9$) and the recent Benabou et al.\ AMR window $45\text{--}65\,\ueV$~\cite{Benabou2025AMR}, Branch~B1's $49.1\,\ueV$ mass is dark-matter viable; however, B1 remains burdened by $d_{\min} = 13\text{--}14$ Planck-operator tuning, which Branch~B4 avoids structurally.
+
+\paragraph{3. Branch B2 ($\Nself = 6$, $\Ndw \in \{2,3,4,6\}$ + bias $V_{\mathrm{bias}}$) --- Excluded by the bias-quality pinch.}
+Invoking multi-vacuum domain walls ($f_a = \MPQ/\Ndw$) triggers Theorem~\ref{thm:wall_pinch}: collapsing long-lived walls early enough to prevent overproduction of domain-wall-radiated axions ($\Omega_a^{\mathrm{DW}} h^2 \le 0.12$)~\cite{Hiramatsu2013DW} requires $V_{\mathrm{bias}} \ge 4.60 \times 10^{-8}\,\GeV^4$ ($\Ndw = 6$) to $1.64 \times 10^{-7}\,\GeV^4$ ($\Ndw = 2$), while even BBN collapse ($T_{\mathrm{ann}} > 5\,\MeV$) requires $V_{\mathrm{bias}} \ge (1.43\text{--}4.28)\times 10^{-13}\,\GeV^4$.
+Yet the neutron EDM limit~\cite{Abel2020nEDM} ($\Delta\bar{\theta} < 10^{-10}$) caps $V_{\mathrm{bias}} < 3.249 \times 10^{-15}\,\GeV^4$.
+The pinch window is closed by $1.41 \times 10^7\times$ ($\Ndw=6$) to $5.05 \times 10^7\times$ ($\Ndw=2$) (and $44\text{--}132\times$ from BBN alone), forcing $\bar{\theta} \ge (1.41\text{--}5.05) \times 10^{-3}$.
+
+\paragraph{4. Branch B3 ($\Nself = 6$ + entropy dilution) --- Excluded by thermal chronology.}
+Stage-2 confinement nucleates at $\Tnuc = 518.3\,\GeV$, whereas the $\Nself = 6$ QCD axion begins oscillating at $\Tosc = 0.994\,\GeV$---$522\times$ later, providing an axion dilution factor of $1.000$.
+Adding an ad-hoc sub-GeV dark phase transition supplying $31.6\times$ dilution combines with holographic Stage-2 dilution $\Ddil = 2.7543$ into $87.0\times$ total baryon dilution, driving required thermal SM leptogenesis to $M_1 = 6.12 \times 10^{13}\,\GeV$ on the 3-flavor density-matrix baseline ($2.86\times 10^{14}\,\GeV$ on the old 1-flavor baseline)---in either case exceeding the inflaton mass $m_\chi = 3.09\text{--}3.86 \times 10^{13}\,\GeV$---while shifting its gravitational-wave peak to $1.31 \times 10^{-7}\,\mathrm{Hz}$ (pulsar-timing band, outside LISA).
+
+\subsection{Leading Single-Wall Candidate: Branch B4 (\texorpdfstring{$\Nself = 6$ + 5D $\U(1)_{\mathrm{PQ}}$ Wilson-Line $A_5$}{N5=6 + 5D U(1)PQ Wilson-Line A5})}
+
+Identifying the QCD axion with the fifth component $A_5$ of a bulk 5D $\U(1)_{\mathrm{PQ}}$ gauge field (the Wilson-line gauge-axion~\cite{Choi2004Axion5D,CoxGherghettaNguyen2020}, with Dirichlet boundary conditions projecting out the massless 4D gauge mode $A_\mu$ and a 5D Chern--Simons coupling to $\SU(3)_c$) shifts $f_a$ below $\MPQ(\Nself = 6)$ geometrically.
+In the warped slice $y \in [0, L_1]$, the canonical 4D decay constant of the zero-mode holonomy $\theta_a(x) = g_5 \int_0^{L_1} dy\, A_5(x,y)$ is suppressed below $\MPQ = k_{\mathrm{UV}} e^{-k L_1}$ by $\pi\sqrt{2 g_4^2 k L_1}$:
+\begin{equation}
+  f_a^{(A_5)} \;=\; \frac{1}{2\pi}\sqrt{\frac{2k}{g_5^2 (e^{2 k L_1} - 1)}}
+  \;\simeq\; \frac{\MPQ}{\pi\sqrt{2\, g_4^2\, k L_1}},
+  \qquad g_4^2 \;\equiv\; \frac{g_5^2}{L_1} \;=\; \frac{g_5^2 k}{k L_1},
+  \label{eq:A5_fa}
+\end{equation}
+where $g_4$ is a dimensionless normalization of the 5D bulk coupling $g_5$ (not a physical 4D $\U(1)_{\mathrm{PQ}}$ gauge coupling, since $A_\mu$ has no zero mode).
+Standard 5D NDA perturbativity permits $g_5^2 k \lesssim 24\pi^3$ ($g_4 \lesssim 7$), while $\alpha_5 k \equiv g_5^2 k / (4\pi) = 1$ sets the intermediate unit-loop benchmark $g_4 = 0.920$.
+Evaluating Eq.~\eqref{eq:A5_fa} at $k L_1 = 14.844$ and $\MPQ = 7.292 \times 10^{11}\,\GeV$ yields:
+\begin{itemize}
+  \item \textbf{Axion mass and dark-matter closure ($\Ndw = 1$).} Under Eq.~\eqref{eq:omega_mis}, $\Rtop \in [2,6]$ maps directly to $g_4 \in [0.80, 2.04]$ ($m_a \in [107, 273]\,\ueV$). Specifically, $g_4 = 1.000$ ($g_5^2 k = 14.84$, $\MPQ/f_a = 17.12$) gives $f_a = 4.260 \times 10^{10}\,\GeV$, $m_a = 133.8\,\ueV$, $\Rtop = 2.610$; $g_4 = 0.920$ ($g_5^2 k = 4\pi$) gives $f_a = 4.630 \times 10^{10}\,\GeV$, $m_a = 123.1\,\ueV$, $\Rtop = 2.368$; and $g_4 = 1.250$ ($g_5^2 k = 23.19$) gives $f_a = 3.408 \times 10^{10}\,\GeV$, $m_a = 167.3\,\ueV$, $\Rtop = 3.386$.
+  \item \textbf{Proton decay, zero extra bulk matter, and EWPO.} Minimal $\Nself = 6$ uses $b_0 = 22/3$ with no extra bulk states, passes Stage-2 $\Sp(4)$ ($\alpha_{\mathrm{UV}} = 0.0334$) and EWPO ($T_{\mathrm{RS}} = 0.0103 < 0.12$), preserves \texttt{NH-1a}/\texttt{NH-2} ($\chi^2 = 1.973$), and clears Super-Kamiokande at $|c_{ij}|_{\max} = 3.40$ and Hyper-Kamiokande at $|c_{ij}|_{\max} = 5.00$, reaching a $4\pi$ ceiling of $\tau_p^{\max}(4\pi) = 2.85 \times 10^{36}\,\mathrm{yr}$.
+\end{itemize}
+
+\paragraph{Explicit caveats and cosmological conditions on Branch B4.}
+Four quantitative caveats govern Branch~B4 and must be stated transparently:
+\begin{enumerate}
+  \item \textbf{Absence of a 4D PQ scalar and Stage-1 thermal wall formation.} Unlike a 4D KSVZ/DFSZ model, a Wilson-line $A_5$ has \emph{no 4D radial PQ scalar $\Phi$ and no PQ-saxion}. Because the inflationary Hubble scale is $H_{\mathrm{inf}} \simeq 1.5\times 10^{13}\,\GeV$ ($H_{\mathrm{inf}}/(2\pi) = 2.36\times 10^{12}\,\GeV$ at baseline $r=0.0038$, rising to $3.0\times 10^{12}\,\GeV$ at $r=0.0061$) and $\Treh \sim 10^{12}\,\GeV \gtrsim \MPQ$, the Stage-1 infrared wall and its 4D confined EFT do not yet exist during inflation or early reheating; instead the wall condenses dynamically as the universe cools through $T_{\mathrm{wall}} \sim \MPQ$. Because $A_5$ is compact ($\theta_a \in [0, 2\pi)$) across causally disconnected Hubble patches at $T_{\mathrm{wall}}$, evaluating Branch~B4 against $\Rtop \in [2,6]$ from 4D global-string simulations is a \emph{phenomenological proxy} (with pure misalignment $\Rtop = 1$ as the model-independent floor). Moreover, any supercooling or entropy release during Stage-1 wall formation at $T \sim \MPQ$ has not yet been computed dynamically and remains an open frontier.
+  \item \textbf{5D PQ-quality UV assumption.} Although 5D $\U(1)_{\mathrm{PQ}}$ gauge invariance forbids local Planck-suppressed operators $\Phi^d/\Mpl^{d-4}$, non-local 5D Wilson-line instantons or loops of $\U(1)_{\mathrm{PQ}}$-charged bulk states generate $\Delta V_{\mathrm{PQ}} \sim \MPQ^4 e^{-S_{\mathrm{inst}}}$. Keeping $\Delta\bar{\theta} = \Delta V_{\mathrm{PQ}} / \chi_{\mathrm{top}} < 10^{-10}$ requires $S_{\mathrm{inst}} \gtrsim \ln(\MPQ^4 / (10^{-10}\chi_{\mathrm{top}})) = 142.6$~\cite{Choi2004Axion5D,CoxGherghettaNguyen2020}. Because $m_{\mathrm{ch}} L_1 \gtrsim 143$ at $k L_1 = 14.844$ corresponds to $m_{\mathrm{ch}} \gtrsim 9.6\,k_{\mathrm{UV}} \approx 2\times 10^{19}\,\GeV \approx 8\Mplred$ (above any 5D EFT cutoff), this condition amounts to the explicit UV assumption that \emph{no $\U(1)_{\mathrm{PQ}}$-charged bulk matter states exist below the 5D cutoff} and that quantum-gravitational 5D instantons (uncomputed here) satisfy $S_{\mathrm{inst}} \gtrsim 143$.
+  \item \textbf{Bulk coupling $g_4$, Bors\'anyi normalization, and the $45\text{--}65\,\ueV$ window.} Setting $g_4 = 0.591$ ($\alpha_{\mathrm{GUT}}^{-1} = 36.0$, $g_5^2 k = 5.18$) gives $f_a = 7.21 \times 10^{10}\,\GeV$, $m_a = 79.0\,\ueV$, and $\Rtop = 1.41 < 2$ under Eq.~\eqref{eq:omega_mis}, whereas under Bors\'anyi's $2.38\times$ lower misalignment normalization~\cite{Borsanyi2016Axion}, $g_4 = 0.591$ rises to $\Rtop \approx 3.4$ while $g_4 = 1.00$ ($133.8\,\ueV$) shifts to $\Rtop \approx 6.2$ (still inside both Buschmann $40\text{--}180\,\ueV$ and Saikawa $95\text{--}450\,\ueV$). Tracking the narrower Benabou et al.\ $45\text{--}65\,\ueV$ window~\cite{Benabou2025AMR} across all branches: because $m_a = 133.8\,g_4\,\ueV$ is independent of abundance normalization, B4 maps uniquely to $g_4 = 0.34\text{--}0.49$, where the required defect factor is $\Rtop = 0.73\text{--}1.12$ under Eq.~\eqref{eq:omega_mis} (mostly below the $\Rtop = 1$ misalignment floor in our normalization) vs.\ $\Rtop = 1.74\text{--}2.68$ under Bors\'anyi's normalization; B1 ($49.1\,\ueV$) sits directly inside the window (retaining $d_{\min} = 13\text{--}14$ tuning), while B0, B2, and B3 remain excluded.
+  \item \textbf{Proton-decay coupling strength.} Clearing Super-Kamiokande on warped $\Nself = 6$ requires $|c_{ij}|_{\max} = 3.40$, well below $4\pi = 12.57$ but moderately above strict $|c| \le 3.0$ (whose ceiling is $1.51 \times 10^{34}\,\mathrm{yr}$; a $|c|\le 2.0$ refit breaks down at $\chi^2 = 510.1$).
+\end{enumerate}
+
+Table~\ref{tab:eight_gate} and Figure~\ref{fig:single_wall} summarize the complete eight-gate comparison.
+
+\begin{table}[tbp]
+\centering
+\caption{Head-to-head comparison of single-wall and split-wall axion realizations across the eight physical gates enumerated in the text ($\Rtop^{\mathrm{req}}$ under Eq.~\eqref{eq:omega_mis}; multiply $\Rtop^{\mathrm{req}}$ by $\sim 2.38$ under~\cite{Borsanyi2016Axion}). Branch~B4 is the leading single-wall candidate: it passes Gates~3--7 directly, while Gates~1 (4D string proxy) and~2 (no sub-cutoff PQ-charged states, uncomputed $S_{\mathrm{inst}}\gtrsim 143$) remain conditional and Gate~8 (leptogenesis) is analyzed in Section~\ref{sec:leptogenesis}.}
+\label{tab:eight_gate}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.35cm} c c c >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Branch & $f_a\;[\GeV]$ & $m_a\;[\ueV]$ & $\Rtop^{\mathrm{req}}$ & PQ quality & Warped $\tau_p$ & Overall verdict \\
+\midrule
+\textbf{B4 ($\Nself=6$ + 5D $A_5$, $g_4=1.0$)} & $\mathbf{4.26\times 10^{10}}$ & $\mathbf{133.8}$ & $\mathbf{2.61}$ & \textbf{Cond.\ ($S_{\mathrm{inst}}\gtrsim 143$)} & \textbf{SK $|c|=3.40$, $4\pi=2.85\times 10^{36}$\,yr} & \textbf{Leading candidate:} 5 gates passed; PQ quality \& relic proxy conditional ($g_4\in[0.80,2.04]$) \\
+B4 ($g_4=0.92$, $\alpha_5 k=1$) & $4.63\times 10^{10}$ & $123.1$ & $2.37$ & Cond.\ (5D gauge) & Same as B4 & Viable ($g_5^2 k = 4\pi$; same caveats) \\
+B4 ($g_4=0.591$, $\alpha^{-1}=36$) & $7.21\times 10^{10}$ & $79.0$ & $1.41$ & Cond.\ (5D gauge) & Same as B4 & $\Rtop=1.41$ (Eq.~\ref{eq:omega_mis}); $\approx 3.4$ under~\cite{Borsanyi2016Axion} \\
+A (Warped $\Nself=7$) & $3.75\times 10^{10}$ & $152.2$ & $3.03$ & $d_{\min}=12$ ($11$) & $8.95\times 10^{31}$\,yr at $4\pi$ & Excluded ($268\times$ below Super-K) \\
+A-flat (split UV) & $3.75\times 10^{10}$ & $152.2$ & $3.03$ & $d_{\min}=12$ ($11$) & $1.32\times 10^{41}$\,yr (flat) & Split-bulk only (not single-wall) \\
+B1 ($\MPQ / 2\pi$) & $1.16\times 10^{11}$ & $49.1$ & $0.81$ & $d_{\min}=14$ ($13$) & Same as B4 & DM viable under~\cite{Benabou2025AMR}, but $d_{\min}=13\text{--}14$ tuning \\
+B0 (Literal $\MPQ$) & $7.29\times 10^{11}$ & $7.82$ & $0.095$ & $d_{\min}=14$ ($13$) & Same as B4 & Excluded ($21\text{--}63\times$ DM for $\Rtop\in[2,6]$) \\
+B2 ($\Ndw=2\text{--}6$) & $(1.2\text{--}3.6)\times 10^{11}$ & $15.6\text{--}46.9$ & --- & Pinch closed & Same as B4 & Excluded ($1.4\text{--}5.0\times 10^7\times$ above nEDM) \\
+B3 (Dilution) & $7.29\times 10^{11}$ & $7.82$ & --- & $d_{\min}=14$ & Same as B4 & Excluded ($522\times$ early; $87\times$ breaks leptog./LISA) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig02_single_wall_axion_unification.png}
+\caption{Eight-gate single-wall unification audit. (a)~Post-inflationary QCD axion relic density $\Oma(f_a)$ under Eq.~\eqref{eq:omega_mis} across $\Rtop \in [2,6]$, showing Branch~B4 ($g_4 = 0.92\text{--}1.00$, $123.1\text{--}133.8\,\ueV$) closing $\OmDM = 0.120$ while B0 overcloses by $21\text{--}63\times$ ($31.6\times$ at $\Rtop=3$). (b)~Domain-wall bias-quality pinch excluding Branch~B2 ($\Ndw = 2,3,4,6$) by $(1.4\text{--}5.0)\times 10^7\times$ against the neutron EDM ceiling. (c)~Zero-SUSY \texttt{NH-2} warped 5D $\SU(5)$ proton-decay lifetime vs.\ $|c_{ij}|_{\max}$, excluding warped $\Nself = 7$ by $268\times$ at $4\pi$ while $\Nself = 6$ clears Super-K ($|c|=3.40$) and Hyper-K ($|c|=5.00$). (d)~Compact eight-gate unification matrix.}
+\label{fig:single_wall}
+\end{figure}
+
+% ==============================================================================
+\section{Confronting the ACT DR6 + Planck + DESI Spectral-Index Tension}
+\label{sec:act_dr6}
+% ==============================================================================
+
+We evaluate the living-vacuum inflationary plateau against the combined ACT DR6 + Planck + DESI (\texttt{P-ACT-LB}) determination $n_s = 0.9743 \pm 0.0034$~\cite{Louis2025ACTDR6,Calabrese2025ACTDR6}, Planck 2018 alone $n_s = 0.9649 \pm 0.0042$~\cite{Planck2018}, the BICEP/Keck 2018 tensor bound $r < 0.036$ ($95\%$ CL)~\cite{BK18}, LiteBIRD's target sensitivity $\sigma(r) = 0.001$~\cite{LiteBIRD2023}, and the Planck+BAO+BBN dark-radiation ceiling $\Delta\Neff \le 0.285$ ($\OmGW \le 1.601 \times 10^{-6}$).
+Note that because \texttt{P-ACT-LB} already incorporates Planck data, reporting pulls relative to both \texttt{P-ACT-LB} and Planck-alone compares against overlapping likelihoods rather than independent measurements (while SPT-3G combinations without DESI tend to sit near intermediate values $n_s \approx 0.968\text{--}0.970$).
+
+With standard matter-dominated reheating ($w_{\mathrm{reh}} = 0$) at $\xi_K = 20$ under Eq.~\eqref{eq:treh_portal} ($v_K = 10^{14}\,\GeV$), our two tree-level baseline points~\cite{Sharpe2026Archive} sit $>3\sigma$ below \texttt{P-ACT-LB}:
+\begin{itemize}
+  \item \textbf{Big-bulk baseline} (holographic $g_*^{\mathrm{hol}} = 2531.25$, $\lambda_P = 7.0\times 10^{-5}$, $\Treh = 1.91\times 10^{11}\,\GeV$, $\Delta N_{\mathrm{PT}} = 0.6015$): $N_* = 52.07$, $n_s = 0.96313$ ($-3.29\sigma$ \texttt{P-ACT-LB}, $-0.42\sigma$ Planck), $r = 0.00388$, cutoff margin $15.1\times$.
+  \item \textbf{SM-plasma baseline} (SM $g_* = 106.75$, $\lambda_P = 3.50\times 10^{-4}$, $\Treh = 2.12\times 10^{12}\,\GeV$, $\Delta N_{\mathrm{PT}} = 0.3377$): $N_* = 52.87$, $n_s = 0.96367$ ($-3.13\sigma$ \texttt{P-ACT-LB}, $-0.29\sigma$ Planck), $r = 0.00377$, cutoff margin $15.2\times$.
+\end{itemize}
+We test three distinct physical mechanisms on the full Bessel living-vacuum Einstein potential.
+
+\subsection{Mechanism 1: Hypothetical Stiff / Kination Reheating (\texorpdfstring{$1/3 < w_{\mathrm{reh}} \le 1$}{1/3 < w <= 1}) and Its BBN GW Cap}
+
+Because the minimal living scalar oscillates quadratically near $\Kfour$ ($w_{\mathrm{reh}} = 0$), stiff reheating ($w_{\mathrm{reh}} > 1/3$) is tested here as a hypothetical post-inflationary equation-of-state benchmark.
+By Theorem~\ref{thm:stiff_gw}, raising $w_{\mathrm{reh}}$ above $1/3$ increases $N_*$ via Eq.~\eqref{eq:deltaN} and shifts $n_s$ blueward, while amplifying primordial inflationary gravitational waves by $e^{4\Delta N_*}$~\cite{FigueroaTanin2019}.
+Solving the full Bessel slow-roll equations self-consistently coupled to the Liddle--Leach reheating identity~\cite{LiddleLeach2003} at maximal kination ($w_{\mathrm{reh}} = 1$, $\xi_K = 20$) yields:
+\begin{itemize}
+  \item \textbf{Figueroa--Tanin BBN GW ceiling.} Enforcing $\Delta\Neff^{\mathrm{GW}} \le 0.285$ forces $\Treh \ge 3.135 \times 10^{6}\,\GeV$, capping $N_* \le 62.34$ ($\Delta N_{\mathrm{reh}} = +6.83$), $n_s^{\max} = 0.96910$ ($-1.53\sigma$ \texttt{P-ACT-LB}, $+1.00\sigma$ Planck), $r = 0.00276$, and cutoff margin $16.4\times$. Lowering $\xi_K$ to $15$ ($10$) raises $n_s^{\max}$ only slightly to $0.96928$ ($0.96981$, still $-1.32\sigma$ \texttt{P-ACT-LB}).
+  \item \textbf{Reheating-temperature contrast.} At $\Treh = 10^{12}\,\GeV$ ($w_{\mathrm{reh}}=1$), the uplift stalls at $N_* = 58.16$, $n_s = 0.96692$ ($-2.17\sigma$ \texttt{P-ACT-LB}). At non-thermal $\Treh = 10^8\,\GeV$, $n_s = 0.96854$ ($-1.70\sigma$, $\Delta\Neff^{\mathrm{GW}} = 0.0030$).
+\end{itemize}
+Thus even maximal kination cannot reach $1\sigma$ of \texttt{P-ACT-LB} without violating BBN.
+
+\subsection{Mechanism 2 (Primary Mechanism): One-Loop Portal RG Plateau (\texorpdfstring{$w_{\mathrm{reh}} = 0$}{w = 0}, No New Dynamical Fields)}
+
+With the canonical quartic normalization of Eq.~\eqref{eq:jordan} ($-\frac{\lambda_K}{4}\Delta\mathcal{F}^2$ with $\lambda_K = 4\tilde{\lambda}_K$ and $n_P = 4$ real Higgs modes), the Higgs-portal coupling $\lambda_P$---already inside the pre-existing canonical radiative corridor $[3.76\times 10^{-5},\; 1.24\times 10^{-2}]$---drives $\beta_{\lambda_K}^{\mathrm{portal}} = 8 \lambda_P^2 / (16\pi^2)$ at one loop.
+Adopting the Jordan-frame renormalization scale prescription (Prescription~II, where $\mu^2 \propto 1 + \Delta F$---noting that $\Delta F(K) \sim K - \frac{1}{2}$ linearly at large $K$, so $\ln\mu = \frac{1}{2}\ln(1 + \Delta F)$) induces a one-loop logarithmic tilt on the Einstein-frame plateau with no new dynamical fields:
+\begin{equation}
+  \hat{V}_E(K) \;=\; \frac{(\xi_0\, \Delta F)^2}{\left(1 + \xi(K)\,\Delta F\right)^2}
+  \Big[\, 1 + \dRG \ln(1 + \Delta F) \,\Big],
+  \qquad
+  \dRG \;=\; \frac{1}{2}\,\frac{\beta_{\lambda_K}^{\mathrm{portal}}}{\lambda_K}
+  \;=\; \frac{\lambda_P^2}{4\pi^2 \lambda_K}.
+  \label{eq:portal_rg}
+\end{equation}
+At $\xi_K = 15$ and standard matter-like reheating ($w_{\mathrm{reh}} = 0$, $g_* = 106.75$), matching $A_s = 2.10\times 10^{-9}$ at the tilted plateau ($\dRG = +0.01676$) fixes the canonical quartic to $\lambda_K(\dRG) = 1.704\times 10^{-7}$ ($m_\chi = 3.86\times 10^{13}\,\GeV$; cf.\ tree-level $\lambda_K^{(0)} = 1.102\times 10^{-7}$ and $m_\chi = 3.11\times 10^{13}\,\GeV$).
+Solving Eq.~\eqref{eq:portal_rg} self-consistently yields $\lambda_P^{\mathrm{sc}} = 3.36 \times 10^{-4}$ (with perturbative Eq.~\eqref{eq:treh_portal} reheating $\Treh = 1.82\times 10^{12}\,\GeV$ at $v_K = 10^{14}\,\GeV$ and $|\Delta\lambda_H| = 1.51\times 10^{-6}$; for comparison, inserting tree-level $\lambda_K^{(0)}$ gives the leading-order estimate $\lambda_P^{\mathrm{LO}} = 2.70 \times 10^{-4}$, $\Treh = 1.63\times 10^{12}\,\GeV$), producing our primary joint benchmark at reference $\Treh = 1.0\times 10^{12}\,\GeV$:
+\begin{equation}
+  N_* = 52.71, \quad
+  n_s = 0.97116\;(-0.92\sigma\;\text{\texttt{P-ACT-LB}},\; +1.49\sigma\;\text{Planck}), \quad
+  r = 0.00613, \quad
+  \frac{\Lambda_U}{V_*^{1/4}} = 17.94,
+  \label{eq:portal_winner}
+\end{equation}
+with $\alpha_s = -6.25 \times 10^{-4}$, $\Delta\Neff^{\mathrm{GW}} = 5.3 \times 10^{-12}$, and a $6\sigma$ tensor target ($r = 0.0061$) for LiteBIRD.
+Updating $\Treh$ from $1.0\times 10^{12}\,\GeV$ to the self-consistent perturbative value $1.82\times 10^{12}\,\GeV$ raises $N_*$ by $+0.20$ e-folds (lifting $n_s$ to $0.9713$); spanning the entire phenomenological reheating band up to prompt/non-perturbative reheating ($\Treh \sim 10^{15}\,\GeV$, Section~\ref{sec:framework}) shifts $N_*$ by up to $+2.3$ e-folds and moves $(n_s, r)$ from $(0.9712, 0.0061)$ to $\approx (0.9728, 0.0056)$ ($-0.4\sigma$ \texttt{P-ACT-LB}, $+1.9\sigma$ Planck), preserving the joint fit across the full reheating uncertainty.
+
+\paragraph{Canonical coupling check, scheme dependence, and parameter sensitivity.}
+Four technical qualifiers on Mechanism~2 must be stated explicitly:
+\begin{enumerate}
+  \item \textbf{Canonical $\lambda_K = 4\tilde{\lambda}_K$ reassessment of the SM-plasma baseline.} In the canonical normalization of Eq.~\eqref{eq:jordan}, the SM-plasma baseline ($\xi_K = 20,\;\lambda_P = 3.50\times 10^{-4},\;\lambda_K^{(0)} = 1.931\times 10^{-7}$) yields $\dRG = +0.01607$ at leading order ($n_s = 0.97177$ [$-0.74\sigma$ \texttt{P-ACT-LB}, $+1.64\sigma$ Planck], $r = 0.00603$, $\Lambda_U/V_*^{1/4} = 13.5\times$) and $\dRG^{\mathrm{sc}} = +0.01163$ self-consistently ($n_s = 0.96982$ [$-1.32\sigma$ \texttt{P-ACT-LB}, $+1.17\sigma$ Planck], $r = 0.00533$, $13.9\times$). Thus the SM-plasma baseline itself sits in the joint band under canonical normalization. Reaching the $+3.73\sigma$ Planck overshoot ($\dRG = +0.0643 \implies n_s = 0.98055,\;r = 0.01667$, where $\lambda_K(\dRG)$ rises $4.42\times$ above tree level) requires $\lambda_P^{\mathrm{LO}} = 7.0\times 10^{-4}$ at leading order or $\lambda_P^{\mathrm{sc}} = 1.47\times 10^{-3}$ self-consistently (self-consistently, $\lambda_P = 7.0\times 10^{-4}$ gives only $\dRG \approx 0.028$ and $n_s \approx 0.975$). The viable self-consistent canonical corridor at $\xi_K \approx 15$ is $\lambda_P \approx (2.6\text{--}4.2)\times 10^{-4}$.
+  \item \textbf{Renormalization-scale prescription.} The uplift in Eq.~\eqref{eq:portal_rg} relies on the Jordan-frame scale choice (Prescription~II, $\mu^2 \propto 1 + \Delta F$). Under Einstein-frame Prescription~I ($\mu^2 \propto (1+\Delta F)/\Omega^2$), the logarithm saturates on the plateau and the one-loop tilt vanishes; this scheme dependence is an intrinsic feature of non-minimally coupled scalar-tensor EFTs~\cite{Bezrukov2011Unitarity}.
+  \item \textbf{Parameter selection within the corridor.} Although no new dynamical fields are introduced (given the phenomenological reheating scale $v_K$), achieving both $n_s \approx 0.971$ and $\Lambda_U / V_*^{1/4} > 15\times$ selects $(\xi_K, \lambda_P^{\mathrm{sc}}) \approx (15, 3.36\times 10^{-4})$ rather than the $\xi_K = 20$ baseline (which sits at $13.5\text{--}13.9\times$).
+  \item \textbf{Planck tension at $n_s = 0.9743$.} Adding a running non-minimal slope $\xi(K) = \xi_0[1 + \gamma_\xi\ln(1+\Delta F)]$ with $\xi_0 = 15,\;\gamma_\xi = -0.01182$ reproduces the \texttt{P-ACT-LB} central value $n_s = 0.97430$ ($r = 0.00764$, margin $17.0\times$), standing $+2.24\sigma$ above Planck 2018 alone.
+\end{enumerate}
+
+\subsection{Mechanism 3: Independent Coupled 2-Field \texorpdfstring{$(K,\tau)$}{(K,tau)} Hyperbolic Multifield Dynamics}
+
+Because the zero-SUSY flavor vacuum contains the complex modular field $\tau = \tau_1 + i\tau_2$ on the hyperbolic Poincar\'e upper half-plane,
+\begin{equation}
+  G_{\phi\phi} = 1, \qquad
+  G_{\tau_1\tau_1} = G_{\tau_2\tau_2} = \frac{M_\tau^2}{2 \tau_2^2}, \qquad
+  \mathcal{R}_{\mathrm{fs}} = -\frac{4}{M_\tau^2},
+  \label{eq:hyperbolic}
+\end{equation}
+we integrated the covariant two-field background and Peterson--Tegmark~\cite{PetersonTegmark2011} slow-turn transfer equations across five trajectory regimes with $V(\phi,\tau) = V_E(\phi)[1 + c_{K\tau}\Delta V_{\mathrm{NH}}(\tau)] + \lambda_{\mathrm{mod}} V_0 \Delta V_{\mathrm{NH}}(\tau)$.
+Decoupled trajectories ($c_{K\tau} = 0$) remain red (stabilized $\tau$: $n_s = 0.96452$, $-2.88\sigma$; light decoupled $\tau$: $n_s = 0.96701$, $-2.14\sigma$).
+A mild cross-coupling (soft-turn regime: $M_\tau = 0.15\Mplred$, $\lambda_{\mathrm{mod}} = 0.01$, $c_{K\tau} = 0.05$) yields a smooth hyperbolic turn ($\eta_{\perp*} = 0.029$, isocurvature transfer $\TRS = 0.043$) giving $n_s = 0.97074$ ($-1.05\sigma$ \texttt{P-ACT-LB}, $+1.39\sigma$ Planck), $r = 0.00444$, and $|f_{\mathrm{NL}}^{\mathrm{loc}}| = 4.4 \times 10^{-5}$ at a fixed reference pivot $N_* = 55.0$.
+Two transparent qualifiers apply to this soft-turn regime: lowering $N_*$ from the fixed reference $55.0$ to the $w_{\mathrm{reh}} = 0$ reheating value $52.7$ shifts $n_s$ downward by $\sim 0.0016$ (to $\approx 0.9691$, $-1.5\sigma$ \texttt{P-ACT-LB}), and evaluating the vacuum cutoff margin directly from $r = 0.00444$ at $\xi_K = 20$ gives $\Lambda_U / V_*^{1/4} = 14.6\times$ (just below $15\times$).
+Stronger turns overshoot blueward ($c_{K\tau}=0.12 \implies n_s = 0.98987$) or collapse redward (displaced heavy turn: $n_s = 0.94070$, $r = 0.112$).
+We therefore treat the Prescription~II one-loop portal-RG plateau as the primary mechanism and the soft hyperbolic turn as a secondary multifield alternative.
+
+Table~\ref{tab:act_dr6} and Figure~\ref{fig:act_dr6} compile the complete comparison.
+
+\begin{table}[tbp]
+\centering
+\caption{Head-to-head comparison of CMB spectral-index mechanisms against \texttt{P-ACT-LB} ($0.9743 \pm 0.0034$), overlapping Planck 2018 ($0.9649 \pm 0.0042$), BK18 ($r<0.036$), BBN $\Delta\Neff^{\mathrm{GW}} \le 0.285$, and vacuum cutoff margin ($\Lambda_U / V_*^{1/4}$).}
+\label{tab:act_dr6}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.35cm} c c c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+Mechanism / Benchmark & $N_*$ & $n_s$ & $r$ & $\sigma_{\mathrm{ACT}}$ & $\sigma_{\mathrm{Plk}}$ & $\Lambda_U/V_*^{1/4}$ & Assessment \\
+\midrule
+Big-bulk baseline ($\xi_K=20, w=0$) & $52.07$ & $0.96313$ & $0.00388$ & $-3.29\sigma$ & $-0.42\sigma$ & $15.1\times$ & Tension ($>3\sigma$ ACT) \\
+SM-plasma baseline ($\xi_K=20, w=0$) & $52.87$ & $0.96367$ & $0.00377$ & $-3.13\sigma$ & $-0.29\sigma$ & $15.2\times$ & Tension ($>3\sigma$ ACT) \\
+M1: Stiff $w=1$, $\Treh=10^{12}\,\GeV$ & $58.16$ & $0.96692$ & $0.00315$ & $-2.17\sigma$ & $+0.48\sigma$ & $15.9\times$ & Still $>2\sigma$ ACT \\
+M1: Stiff $w=1$, $\Treh=10^{8}\,\GeV$ & $61.20$ & $0.96854$ & $0.00286$ & $-1.70\sigma$ & $+0.87\sigma$ & $16.3\times$ & $2\sigma$ non-thermal only \\
+M1: Stiff $w=1$ BBN GW cap & $62.34$ & $0.96910$ & $0.00276$ & $-1.53\sigma$ & $+1.00\sigma$ & $16.4\times$ & BBN ceiling ($>1\sigma$) \\
+\textbf{M2: 1-Loop Portal RG ($\xi_K=15,\;\lambda_P^{\mathrm{sc}}=3.36\times 10^{-4}$ [$2.70\times 10^{-4}$ LO], $w=0$)} & $\mathbf{52.71}$ & $\mathbf{0.97116}$ & $\mathbf{0.00613}$ & $\mathbf{-0.92\sigma}$ & $\mathbf{+1.49\sigma}$ & $\mathbf{17.9\times}$ & \textbf{Primary} (Prescr.~II; $n_s \le 0.9728$ prompt) \\
+M2: SM-plasma ($\xi_K=20,\;\lambda_P=3.5\times 10^{-4}$, LO) & $52.97$ & $0.97177$ & $0.00603$ & $-0.74\sigma$ & $+1.64\sigma$ & $13.5\times$ & Joint pass ($<15\times$ margin) \\
+M2: SM-plasma ($\xi_K=20,\;\lambda_P=3.5\times 10^{-4}$, sc.) & $52.97$ & $0.96982$ & $0.00533$ & $-1.32\sigma$ & $+1.17\sigma$ & $13.9\times$ & Self-cons.\ pass ($<15\times$) \\
+M2: Strong portal ($\xi_K=20,\;\lambda_P^{\mathrm{LO}}=7.0\times 10^{-4}$ [$1.47\times 10^{-3}$ sc.]) & $53.16$ & $0.98055$ & $0.01667$ & $+1.84\sigma$ & $+3.73\sigma$ & $10.5\times$ & Planck overshoot \\
+M2: Running $\xi_K$ ($\gamma_\xi=-0.0118$) & $52.75$ & $0.97430$ & $0.00764$ & $0.00\sigma$ & $+2.24\sigma$ & $17.0\times$ & ACT central; $+2.24\sigma$ Plk \\
+M3: 2-Field $(K,\tau)$ soft turn ($c_{K\tau}=0.05$) & $55.00^*$ & $0.97074$ & $0.00444$ & $-1.05\sigma$ & $+1.39\sigma$ & $14.6\times$ & Secondary ($^*$fixed $N_*=55$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig03_act_dr6_portal_rg_inflation.png}
+\caption{Confronting the ACT DR6 + Planck + DESI spectral-index shift. (a)~Master $(n_s,r)$ plane showing the tree-level baselines ($-3.29\sigma / -3.13\sigma$), the stiff $w=1$ BBN GW ceiling ($-1.53\sigma$), coupled $(K,\tau)$ hyperbolic soft turn ($-1.05\sigma$ at fixed $N_*=55$), running $\xi_K$ ($0.00\sigma$ ACT, $+2.24\sigma$ Planck), and the Prescription~II 1-loop portal-RG joint point ($\xi_K=15,\;w=0 \Rightarrow n_s=0.9712,\;r=0.0061$). (b)~Stiff reheating $n_s(\Treh)$ showing the Figueroa--Tanin BBN GW wall at $\Treh = 3.135\times 10^6\,\GeV$. (c)~Bessel 1-loop portal-RG curves in canonical normalization ($\lambda_K^{\mathrm{can}}=4\tilde{\lambda}_K$) at $\xi_K=15,20$, showing the $\xi_K=15$ joint point ($\lambda_P^{\mathrm{sc}}=3.36\times 10^{-4}$, LO $2.70\times 10^{-4}$), the $\xi_K=20,\;\lambda_P=3.5\times 10^{-4}$ benchmark ($n_s=0.9718$ LO / $0.9698$ sc.), and the $+3.7\sigma$ Planck overshoot ($\lambda_P^{\mathrm{LO}} = 7.0\times 10^{-4}$, $1.47\times 10^{-3}$ sc.). (d)~Hyperbolic turn rate $\eta_\perp(N)$ for two-field trajectories.}
+\label{fig:act_dr6}
+\end{figure}
+
+% ==============================================================================
+\section{Zero-SUSY 3-Flavor Density-Matrix Leptogenesis, Barr--Zee EDMs, and 1-Loop Radiative Stability}
+\label{sec:leptogenesis}
+% ==============================================================================
+
+The zero-supersymmetry flavor model \texttt{NH-1a}~\cite{Sharpe2026Paper07A,QuDing2024NonHolo,DingLuPetcovQu2025} extends the modular flavor framework~\cite{Feruglio2017,PenedoPetcov2019,Novichkov2019S4,NovichkovPenedoPetcovTitov2019gCP,DingKing2024Review} beyond holomorphic supersymmetric superpotentials by building all $\SU(5) \times S_4$ Yukawa and Majorana matrices from non-holomorphic weight-$(-2)$ polyharmonic Maa\ss{} modular forms~\cite{BruinierFunke2004} at the spontaneously CP-breaking vacuum $\tau_{\mathrm{NH\text{-}1a}} = 0.12453 + 1.09559\,i$ (compare modular stabilization analyses in~\cite{CveticFontIbanezLustQuevedo1991,KobayashiOtsuka2020,LeedomRighiWestphal2023,KnappPerez2023}) with zero explicit CP phases, achieving $\chi^2 = 1.973$ ($\mathrm{dof} = 2$) across $19$ observables (normal ordering, $\delta_{\mathrm{CP}} = 254.1^\circ$, $\sum m_\nu = 59.65\,\meV$, $m_{\beta\beta} = 3.07\,\meV$---below KamLAND-Zen~\cite{KamLANDZen2024}---and JUNO $\sin^2\theta_{12}$ pull $-0.07\sigma$~\cite{NuFIT6_2024,JUNO2025First,DESIDR2_2025}).
+We subject this zero-SUSY vacuum to three quantitative cosmological and radiative tests.
+
+\subsection{Full \texorpdfstring{$3\times 3$}{3x3} Hermitian Density-Matrix Leptogenesis (\texorpdfstring{$N_1 + N_2 + \Delta L = 2$}{N1 + N2 + Delta L = 2})}
+
+Earlier two-flavor analytic estimates of \texttt{NH-1a} placed thermal SM leptogenesis---satisfying the Sakharov conditions~\cite{Sakharov1967} above the Davidson--Ibarra bound~\cite{DavidsonIbarra2002}---at $M_1 = 9.048 \times 10^{12}\,\GeV$.
+Because the \texttt{NH-1a} right-handed neutrino spectrum is mildly hierarchical ($M_2/M_1 = 2.1123$, $M_3/M_1 = 5.7592$; the 18-parameter companion fit \texttt{NH-1b}---adding one $\theta_{23}$ Georgi--Jarlskog rotation with $\chi^2 = 0.223$, $\mathrm{dof}=1$~\cite{Sharpe2026Paper07A}---has $M_2/M_1 = 1.7057$), $N_1$ and $N_2$ operate in the transitional flavor-decoherence regime where $N_2$ decays and off-diagonal lepton flavor coherences are essential~\cite{BlanchetDiBariJonesMarzola2013,BuchmullerDiBariPlumacher2005}.
+
+We integrated the $3\times 3$ Hermitian density-matrix Boltzmann equations for $N_{N_1}(z)$, $N_{N_2}(z)$, and the flavored $B-L$ asymmetry matrix $N_{\alpha\beta}(z)$ ($z = M_1/T$) from thermal initial conditions at $z_0 = 0.03$:
+\begin{align}
+  \frac{d N_{N_i}}{dz} &\;=\; -D_i(z)\,\bigl(N_{N_i} - N_{N_i}^{\mathrm{eq}}(z)\bigr), \qquad i \in \{1,2\},
+  \label{eq:dm_ni} \\
+  \frac{d N_{\alpha\beta}}{dz} &\;=\; \sum_{i=1}^{2}\left[\, \epsilon^{(i)}_{\alpha\beta}\, D_i(z)\,\bigl(N_{N_i} - N_{N_i}^{\mathrm{eq}}\bigr)
+  - \frac{1}{2}\, W_i(z)\, \bigl\{P^{(i)},\, N\bigr\}_{\alpha\beta} \,\right]
+  - W_{\Delta L=2}(z)\, N_{\alpha\beta} - \Gamma^{\mathrm{dec}}_{\alpha\beta}(z)\, N_{\alpha\beta}.
+  \label{eq:dm_nab}
+\end{align}
+For \texttt{NH-1a}, the flavored $N_1$ and $N_2$ decay parameters are $\tilde{K}^{(1)}_{e,\mu,\tau} = (0.719,\; 28.20,\; 19.86)$ ($\tilde{K}^{(1)}_{\mathrm{tot}} = 48.78$) and $\tilde{K}^{(2)}_{e,\mu,\tau} = (2.10,\; 9.84,\; 0.422)$ ($\tilde{K}^{(2)}_{\mathrm{tot}} = 12.36$).
+At $M_1 = 1.937\times 10^{12}\,\GeV$ (scaling linearly with $M_1$), the diagonal CP asymmetries are $\epsilon^{(1)}_{e,\mu,\tau} = (-1.12,\; -9.63,\; +2.68)\times 10^{-6}$ ($\epsilon^{(1)}_{\mathrm{tot}} = -8.07\times 10^{-6}$; $-3.04\times 10^{-6}$ at $M_1 = \MPQ$) and $\epsilon^{(2)}_{e,\mu,\tau} = (+4.29,\; -10.68,\; -1.46)\times 10^{-6}$ ($\epsilon^{(2)}_{\mathrm{tot}} = -7.85\times 10^{-6}$), illustrating directly why the $N_2$-generated electron-flavor asymmetry survives $N_1$'s weak $\tilde{K}^{(1)}_e = 0.719$ washout.
+Equations~\eqref{eq:dm_ni}--\eqref{eq:dm_nab} include $N_1$ and $N_2$ decays, rank-one washout projectors $P^{(i)}_{\alpha\beta}$, $\Delta L = 2$ washout $W_{\Delta L=2}(z)$, smooth $\tau$ and $\mu$ Yukawa decoherence damping $\Gamma^{\mathrm{dec}}_{\alpha\beta}(z)$, and Stage-2 entropy dilution $\Ddil$ ($\etaB^{\mathrm{post}} = (0.009616 / \Ddil)\,\mathrm{Tr}\,N_{B-L}$~\cite{HarveyTurner1990,DOnofrio2014}).
+Numerical checks verify Hermiticity ($\|N - N^\dagger\| = 0.0$), projector idempotency ($1.1\times 10^{-16}$), and diagonal $\epsilon$ matching ($1.8\times 10^{-16}$).
+We note that $N_3$ decays ($M_3 = 5.76 M_1$), $\Delta L = 1$ scatterings, and thermal mass corrections are omitted here, carrying a standard $\sim 10\text{--}30\%$ theoretical uncertainty in $M_1$.
+
+Three quantitative results---and the reheating-temperature requirements---emerge:
+\begin{itemize}
+  \item \textbf{Mass-dependent $N_2$ enhancement and thermal SM closure.} Flavor-misaligned protection of the asymmetry produced by $N_2$ decays amplifies $\etaB^{\mathrm{post}}$ over $N_1$-only density-matrix evolution by a factor ranging from $2.06\times$ at $M_1 = \MPQ$ ($2.94\times$ over one-flavor) up to $4.401\times$ at closure ($4.671\times$ over one-flavor, where $N_1$-only flavored evolution exceeds one-flavor by $1.061\times$ due to $\tilde{K}^{(1)}_e = 0.719$). Under holographic dilution $\Ddil^{\mathrm{coex}} = 2.7543$, thermal SM ($g_* = 106.75$) closure sits at
+  \begin{equation}
+    M_1^{\mathrm{th,SM}}(\text{NH-1a}) \;=\; 1.937 \times 10^{12}\,\GeV,
+    \qquad M_2 = 4.092 \times 10^{12}\,\GeV,
+    \qquad M_3 = 1.116 \times 10^{13}\,\GeV,
+    \label{eq:lepto_M1}
+  \end{equation}
+  yielding $\etaB^{\mathrm{post}} = 6.120 \times 10^{-10}$ (for \texttt{NH-1b}, a $3.533\times$ $N_2$ boost gives $M_1 = 5.268 \times 10^{12}\,\GeV$). Under the minimal 4D $\Sp(4)+4W$ plasma count ($\Ddil \approx 1.0$, Section~\ref{sec:stage2_dm}), direct numerical integration of Eqs.~\eqref{eq:dm_ni}--\eqref{eq:dm_nab} yields thermal SM closure at $M_1 = 1.060 \times 10^{12}\,\GeV$ ($M_2 = 2.239 \times 10^{12}\,\GeV$; note that at $M_1 = \MPQ = 7.292\times 10^{11}\,\GeV$, $\Ddil = 1$ gives only $0.652\,\etaB^{\mathrm{obs}}$ because the $N_2$ boost decreases at lower $M_1$). In both cases $M_1 > \MPQ$ and $M_3 > 6\,\MPQ$ sit UV-ward of the Stage-1 wall, requiring right-handed neutrinos to reside in the bulk/UV rather than strictly on the $\Nself = 6$ IR wall.
+  \item \textbf{Reheating-temperature compatibility.} Because Eqs.~\eqref{eq:dm_ni}--\eqref{eq:dm_nab} assume thermal $N_1, N_2$ starting at $z_0 = 0.03$, unsuppressed $N_2$ production requires $\Treh \gtrsim M_2$ ($4.09 \times 10^{12}\,\GeV$ for $\Ddil = 2.754$, or $2.24 \times 10^{12}\,\GeV$ for $\Ddil = 1.0$). Perturbative reheating via Eq.~\eqref{eq:treh_portal} at our self-consistent $\xi_K = 15$ benchmark ($\lambda_P^{\mathrm{sc}} = 3.36\times 10^{-4}$, $m_\chi = 3.86\times 10^{13}\,\GeV$, $v_K = 10^{14}\,\GeV$) gives $\Treh = 1.82 \times 10^{12}\,\GeV$: this exceeds $M_1 = 1.06\times 10^{12}\,\GeV$ at $\Ddil = 1$ (leaving mild $M_2 / \Treh = 1.23$ suppression, removed for $v_K \gtrsim 1.23\times 10^{14}\,\GeV$---or $(1.2\text{--}1.4)\times 10^{14}\,\GeV$ across self-consistent/LO, shifting $N_*$ by $+0.27$ e-folds and $n_s$ by $+1.9\times 10^{-4}$), whereas full thermal $N_2$ production under holographic $\Ddil = 2.754$ requires $v_K \gtrsim 2.25\times 10^{14}\,\GeV$ ($(2.3\text{--}2.5)\times 10^{14}\,\GeV$ across self-consistent/LO) or prompt/preheating reheating ($\Treh > M_2 = 4.09\times 10^{12}\,\GeV$, shifting $N_*$ by $+0.47$ to $+2.3$ e-folds and $n_s$ by $+3.4\times 10^{-4}$ up to $0.9728$).
+  \item \textbf{Phenomenological non-thermal wall-radion injection at $M_1 = \MPQ(\Nself = 6)$.} Locking $M_1$ strictly to $\MPQ = 7.292 \times 10^{11}\,\GeV$ yields $\etaB^{\mathrm{post}} = 1.449 \times 10^{-10} = 0.2368\,\etaB^{\mathrm{obs}}$ under $\Ddil = 2.7543$. Because Branch~B4 contains no 4D PQ-saxion, non-thermal injection instead requires a heavier scalar mode $\sigma_{\mathrm{wall}}$ (e.g., an IR-wall radion above kinematic threshold $m_\sigma \ge 2 M_1 = 1.46\times 10^{12}\,\GeV$) decaying via $\sigma_{\mathrm{wall}} \to N_1 N_1$. With baryon-to-photon conversion $s/n_\gamma = 7.04$, a radion dominating the energy density at decay ($f = 1$, diluting the earlier thermal yield) gives $\etaB^{\mathrm{post}} \simeq 7.04\,\frac{28}{79}\frac{3}{4}\frac{T_\sigma}{m_\sigma}(2\,\mathrm{BR}\,|\epsilon^{(1)}_{\mathrm{tot}}|)/\Ddil$. Injecting $N_1$ at $z_{\mathrm{dec}} = M_1 / T_\sigma = 12$ ($T_\sigma = 6.08\times 10^{10}\,\GeV$) implies $T_\sigma / m_\sigma \le 1/(2 z_{\mathrm{dec}}) = 0.0417$ for $m_\sigma \ge 2 M_1$, enforcing $\mathrm{BR} \ge 3.56\times 10^{-3}$ (scaling linearly with $m_\sigma / (2 M_1)$, and rising to $6.1\times 10^{-3}$ if the radion carries only fraction $f = 0.5$ of the decay energy density; matched in the full $3\times 3$ density-matrix ODE by comoving injection $N_{N_1}^{\mathrm{init}} = 0.0608$ at $z = 12$ with $94\%$ efficiency $\implies \etaB^{\mathrm{post}} = 6.120 \times 10^{-10}$, requiring no $\Treh > M_2$ bound). We emphasize transparently that $m_\sigma$, its pre-decay abundance, and $\mathrm{BR}$ are phenomenological inputs not yet derived from a dynamical radion potential for the autonomous living wall. In the big-bulk $g_*^{\mathrm{hol}} = 2531.25$ history, non-thermal injection at $M_1 = 5.0\times 10^{12}\,\GeV$, $z_{\mathrm{in}} = 26.2$ likewise closes $\etaB^{\mathrm{post}} = 6.116 \times 10^{-10}$.
+\end{itemize}
+
+\subsection{Direct Zero-SUSY \texorpdfstring{\texttt{NH-1a}}{NH-1a} 1-Loop and 2-Loop Barr--Zee Electric Dipole Moments}
+
+Even with zero explicit CP phases and zero superpartners, the spontaneous vacuum phase $\mathrm{Re}\,\tau = 0.12453$ induces Yukawa phases entering warped KK one-loop dipole diagrams ($m_{\mathrm{KK}} = 2.45\,\LIR = 4.90\,f_H = 32.80\,\TeV$, bulk Yukawa scale $Y_* = 2.0$, so $Y_*^2 / m_{\mathrm{KK}}^2 = 1 / (6.00\,f_H^2)$) and composite-Higgs two-loop Barr--Zee diagrams ($m_{T'} = 6.605\,\TeV$ at $f_H = 6.693\,\TeV$)~\cite{BarrZee1990,PanicoRiembauVantalon2018}:
+\begin{equation}
+  \frac{d_e}{e} \;=\; \frac{m_e\, Y_*^2}{16\pi^2 m_{\mathrm{KK}}^2}\,\sin\phi_e
+  + \frac{\alpha_{\mathrm{em}}\, N_c Q_t^2\, m_e}{16\pi^3}\, c_{\gamma Z}\, \sin\phi_t\,
+  \left[\, \frac{g_{\mathrm{BZ}}(m_{T'}^2/m_h^2)}{m_{T'}^2}
+  + \frac{2}{f_H^2}\, g_{\mathrm{BZ}}(m_t^2/m_h^2) \,\right],
+  \label{eq:barrzee}
+\end{equation}
+where $g_{\mathrm{BZ}}(z)$ is the Barr--Zee pseudoscalar loop function, $c_{\gamma Z}$ incorporates photon and $Z$-boson exchange, and $\sin\phi_f \equiv \mathrm{Im}\,[U_L^\dagger C_f U_R]_{11} / |[U_L^\dagger Y_f U_R]_{11}|$ is extracted from the singular-value decomposition of the \texttt{NH-1a} Yukawa matrix $Y_f$ and the dimension-six electromagnetic dipole Wilson-coefficient matrix $C_f$ (summing quark EDMs, chromo-EDMs, and the Weinberg three-gluon operator for $d_n$).
+We compare four UV alignment regimes against JILA 2023 ($|d_e| < 4.1 \times 10^{-30}\,e\,\mathrm{cm}$)~\cite{Roussy2023JILA}, ACME~II ($1.1\times 10^{-29}\,e\,\mathrm{cm}$)~\cite{Andreev2018ACME}, and nEDM 2020 ($|d_n| < 1.8 \times 10^{-26}\,e\,\mathrm{cm}$)~\cite{Abel2020nEDM} (all well above the SM CKM floor $|d_e|^{\mathrm{SM}} \sim 10^{-38}\text{--}10^{-40}\,e\,\mathrm{cm}$):
+\begin{enumerate}
+  \item \textbf{Modular-aligned (\texttt{NH-1a}):} When $C_e, C_d$ share the same modular weights as $Y_e, Y_d$ (differing only by real row factors), $\sin\phi_e = 1.25 \times 10^{-16}$ and $\sin\phi_d = 9.78 \times 10^{-17}$ are numerical zeros; in $Y_u$, an $\mathcal{O}(1)$ real symmetric shift across the mixed-weight entries $(Y_{1'}^{(-12)},\dots,Y_{1'}^{(-4)})$ induces $\sin\phi_t = 2.19 \times 10^{-7}$ and $\sin\phi_u = 0.0336$. At $f_H = 6.693\,\TeV$, $|d_e| = 6.39 \times 10^{-36}\,e\,\mathrm{cm}$ ($1.56\times 10^{-6}\times$ JILA, hitting our $0.10\,\TeV$ lower scan floor; naive $1/f_H^2$ scaling reaches JILA at $\sim 8\,\GeV$, below $v_{\mathrm{EW}}$) and $|d_n| = 2.04 \times 10^{-29}\,e\,\mathrm{cm}$ ($f_H^{\min}(d_n) = 0.23\,\TeV$).
+  \item \textbf{Top-only misaligned ($Y_3'^{(-4)}$):} $\sin\phi_t = 0.3755$ lifts the two-loop Barr--Zee electron EDM to $f_H^{\min}(d_e) = 11.38\,\TeV$ ($2.67\times$ JILA at $6.69\,\TeV$), while $f_H^{\min}(d_n) = 1.22\,\TeV$.
+  \item \textbf{All-weight misaligned ($k=-6$ dipole, JILA pressure):} Shifting $C_e, C_d$ by modular weight $-2$ yields $\sin\phi_e = 0.6176$ and $\sin\phi_t = 0.3755$. At $f_H = 6.693\,\TeV$, Eq.~\eqref{eq:barrzee} gives a one-loop-dominated $|d_e| = 1.466\times 10^{-28} + 1.094\times 10^{-29} = 1.576 \times 10^{-28}\,e\,\mathrm{cm} = 38.43\times\,\text{JILA}$, pushing $f_H^{\min}(d_e) = 41.91\,\TeV$ ($f_H^{\min}(d_n) = 2.38\,\TeV$; compare generic $\mathcal{O}(1)$ anarchy at $42.87\times$ JILA, $44.90\,\TeV$).
+\end{enumerate}
+Keeping $f_H = 6.693\,\TeV$ ($m_{\mathrm{KK}} = 32.80\,\TeV$) viable against JILA 2023 therefore requires the UV composite-Higgs sector to preserve modular dipole alignment to better than $2.6\%$ ($\sin\phi_e < 0.016$; note that if the one-loop dipole were instead suppressed only by $f_H^{-2}$ rather than $Y_*^2/m_{\mathrm{KK}}^2$, this bound would tighten by $6\times$ to $\sin\phi_e < 0.0027$).
+
+\subsection{1-Loop Non-SUSY Coleman--Weinberg Stability of the \texorpdfstring{Maa\ss{}}{Maass} Barrier}
+
+Without supersymmetry, heavy Majorana neutrinos $N_{1,2,3}$ whose physical masses depend on $\tau$ generate a one-loop Coleman--Weinberg potential~\cite{ColemanWeinberg1973} competing against the tree-level Maa\ss{} CP-breaking barrier $\Delta V_{\mathrm{bdry}}^{\mathrm{tree}} = 5.664 \times 10^{-8}$.
+Defining the $\SL(2,\mathbb{Z})$-invariant dimensionless physical singular values $s_i^{\mathrm{phys}}(\tau) \equiv (2\,\mathrm{Im}\,\tau)^{-2} s_i(M_R(\tau))$ (verified invariant under $S$ and $T$ to $\le 4.1 \times 10^{-16}$, with $[s_1^{\mathrm{phys}}, s_2^{\mathrm{phys}}, s_3^{\mathrm{phys}}] = [0.1860, 0.3930, 1.0714]$ at $\tau_{\mathrm{NH\text{-}1a}}$), the physical RHN masses are $m_{R,i}(\tau) = M_0\, s_i^{\mathrm{phys}}(\tau)$ (so $M_1 = 0.1860\,M_0$).
+Using the $\overline{\mathrm{MS}}$ matching scale $\mu = M_0 (s_1^{\mathrm{phys}} s_2^{\mathrm{phys}} s_3^{\mathrm{phys}})^{1/3}$, the one-loop effective potential (with factor $-2/(64\pi^2) = -1/(32\pi^2)$ per two-component Majorana fermion) is
+\begin{equation}
+  V_{\mathrm{eff}}(\tau) \;=\; \Lmod^4\, \hat{V}_{\mathrm{NH}}^{(-2)}(\tau)
+  - \frac{1}{32\pi^2} \sum_{i=1}^{3} m_{R,i}(\tau)^4 \left[\ln\!\left(\frac{m_{R,i}(\tau)^2}{\mu^2}\right) - \frac{3}{2}\right].
+  \label{eq:cw_1loop}
+\end{equation}
+Scanning $45$ ratios $M_0 / \Lmod$ (plus a bosonic sign-flipped control) yields the collapse threshold
+\begin{equation}
+  \left(\frac{M_1}{\Lmod}\right)_{\max} \;=\; 0.0230
+  \qquad \left(\frac{M_0}{\Lmod} \le 0.124,\quad \frac{M_3}{\Lmod} \le 0.133\right),
+  \label{eq:cw_crit}
+\end{equation}
+above which the global minimum slides to the CP-conserving boundary $\mathrm{Re}\,\tau = 1/2$ (bosonic control collapses at $M_1/\Lmod = 0.0368$).
+Because the heaviest eigenvalue $M_3 = 5.76 M_1$ dominates the quartic $m_{R,i}^4$ sum, the single-scale algebraic bracket $(0.05, 0.10)$ of Theorem~\ref{thm:cw_threshold} sits between the lighter $M_2/\Lmod = 0.049$ and heavier $M_3/\Lmod = 0.133$ eigenvalues, while pulling the lightest ratio $M_1/\Lmod$ down to $0.0230$ (subject to $\mathcal{O}(10\text{--}20\%)$ $\overline{\mathrm{MS}}$ scheme dependence).
+At $M_1 = \Lmod$ ($M_3 = 5.76\,\Lmod$), the local CP-conserving boundary distortion $|V_{\mathrm{CW}}(0.5 + 1.096i) - V_{\mathrm{CW}}(\tau_*)| / \Delta V_{\mathrm{bdry}}^{\mathrm{tree}} = 3.25 \times 10^7$ (and $1.91 \times 10^6$ at $\tau = i$, rising to $2.87 \times 10^{11}$ at the cusp scan cutoff $\tau = 2.2i$), demonstrating that $\mathcal{O}(1)$-coupled RHNs at $\Lmod$ destroy spontaneous CP breaking completely.
+Equation~\eqref{eq:cw_crit} thus imposes concrete UV modulus decoupling bounds---all safely below $\Mplred = 2.435 \times 10^{18}\,\GeV$:
+\begin{itemize}
+  \item $M_1 = \MPQ(\Nself = 6) = 7.292 \times 10^{11}\,\GeV \implies \Lmod \ge 3.16 \times 10^{13}\,\GeV$ ($1.3\times 10^{-5}\Mplred$, right near $m_\chi = 3.09\text{--}3.86\times 10^{13}\,\GeV$).
+  \item $M_1 = 1.937 \times 10^{12}\,\GeV$ (3-flavor thermal SM) $\implies \Lmod \ge 8.41 \times 10^{13}\,\GeV$ ($3.5\times 10^{-5}\Mplred$).
+  \item $M_1 = \MPQ(\Nself = 7) \implies \Lmod \ge 1.63 \times 10^{12}\,\GeV$; old one-flavor $9.05\times 10^{12}\,\GeV \implies \Lmod \ge 3.93 \times 10^{14}\,\GeV$; top-quark loop at $\Lmod = 10^{15}\,\GeV$ is negligible ($2.5\times 10^{-47}\times \Delta V_{\mathrm{bdry}}$).
+\end{itemize}
+We note openly that finite-temperature RHN corrections ($\sim T^2 m_{R,i}(\tau)^2$ at $T \sim M_1$) can temporarily shift $\tau$ during leptogenesis if $\Lmod$ sits right near its zero-temperature floor; verifying dynamical thermal tracking of $\tau(T)$ (or sitting an order of magnitude above $\Lmod^{\min}$) remains an open check.
+
+Table~\ref{tab:edm_cw} and Figure~\ref{fig:lepto_edm_cw} summarize these constraints.
+
+\begin{table}[tbp]
+\centering
+\caption{Zero-SUSY \texttt{NH-1a} electric dipole moment bounds at $f_H = 6.693\,\TeV$ ($m_{\mathrm{KK}} = 32.80\,\TeV$, top) and 1-loop non-SUSY Coleman--Weinberg modulus decoupling bounds from $(M_1/\Lmod)_{\max} = 0.0230$ (bottom).}
+\label{tab:edm_cw}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.2cm} c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\multicolumn{6}{@{}l}{\textit{Panel A: Direct Zero-SUSY \texttt{NH-1a} 1-Loop ($m_{\mathrm{KK}}=4.90 f_H$) + 2-Loop Barr--Zee EDMs}} \\
+\midrule
+Dipole alignment regime & $\sin\phi_e$ & $\sin\phi_t$ & $f_H^{\min}(d_e)\;[\TeV]$ & $f_H^{\min}(d_n)\;[\TeV]$ & $|d_e|/\text{JILA}$ at $6.69\,\TeV$ \\
+\midrule
+Modular-aligned (\texttt{NH-1a}) & $1.25\times 10^{-16}$ & $2.19\times 10^{-7}$ & $<0.10^*$ & $0.23$ & $1.56 \times 10^{-6}$ ($^*$scan floor) \\
+Top-misaligned only ($Y_3'^{(-4)}$) & $1.25\times 10^{-16}$ & $0.3755$ & $11.38$ & $1.22$ & $2.67\times$ (JILA tension) \\
+All-weight misaligned ($k=-6$) & $0.6176$ & $0.3755$ & $41.91$ & $2.38$ & $38.43\times$ ($\Rightarrow <2.6\%$ bound) \\
+Generic $\mathcal{O}(1)$ anarchy & $0.6176$ & $1.0000$ & $44.90$ & $3.34$ & $42.87\times$ (ruled out) \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Panel B: 1-Loop Non-SUSY Coleman--Weinberg Stability of $\Delta V_{\mathrm{bdry}}^{\mathrm{tree}} = 5.664 \times 10^{-8}$}} \\
+\midrule
+RHN benchmark & $M_1\;[\GeV]$ & $M_3\;[\GeV]$ & $\Lmod^{\min}\;[\GeV]$ & $\Lmod^{\min}/\Mplred$ & Stability verdict \\
+\midrule
+$M_1 = \MPQ(\Nself = 6)$ (wall radion) & $7.292\times 10^{11}$ & $4.200\times 10^{12}$ & $3.16\times 10^{13}$ & $1.30\times 10^{-5}$ & Stable ($\Lmod \sim m_\chi$) \\
+3-Flavor thermal SM (\texttt{NH-1a}) & $1.937\times 10^{12}$ & $1.116\times 10^{13}$ & $8.41\times 10^{13}$ & $3.45\times 10^{-5}$ & Stable ($\ll \Mplred$) \\
+Old 1-flavor thermal SM & $9.048\times 10^{12}$ & $5.211\times 10^{13}$ & $3.93\times 10^{14}$ & $1.61\times 10^{-4}$ & Stable ($\ll \Mplred$) \\
+Naive $\mathcal{O}(1)$ ($M_1 = \Lmod$) & $\Lmod$ & $5.76\,\Lmod$ & --- & --- & Collapsed ($3.25\times 10^7\times$ local / $2.87\times 10^{11}\times$ cusp) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig04_leptogenesis_edm_cw_stability.png}
+\caption{Zero-SUSY leptogenesis, Barr--Zee EDMs, and 1-loop radiative stability. (a)~Full $3\times 3$ Hermitian density-matrix leptogenesis $\etaB/\etaB^{\mathrm{obs}}(M_1)$ for \texttt{NH-1a} ($N_1+N_2+\Delta L=2$) vs.\ $N_1$-only and 1-flavor baselines under $\Ddil = 2.754$. (b)~Real-time $z$-evolution $|N_{B-L}(z)|$ for thermal SM closure ($M_1 = 1.94\times 10^{12}\,\GeV$) and IR-wall radion injection at $z=12$, $M_1 = \MPQ(\Nself=6)$. (c)~Direct zero-SUSY \texttt{NH-1a} electron EDM $|d_e|(f_H)$ ($m_{\mathrm{KK}}=4.90 f_H$) across alignment regimes vs.\ JILA 2023 and projected molecular EDM reach, showing the $<2.6\%$ dipole misalignment bound at $f_H=6.69\,\TeV$. (d)~1-loop non-SUSY Coleman--Weinberg stability of $\Delta V_{\mathrm{bdry}}^{\mathrm{tree}} = 5.664 \times 10^{-8}$ showing collapse at $(M_1/\Lmod)_{\max} = 0.0230$.}
+\label{fig:lepto_edm_cw}
+\end{figure}
+
+% ==============================================================================
+\section{Stage-2 Confinement, Electroweak Precision, LISA Spread, and 100\% Dark-Matter Budget}
+\label{sec:stage2_dm}
+% ==============================================================================
+
+Below the Stage-1 wall ($\MPQ = 7.292\times 10^{11}\,\GeV$), dimensional transmutation in Stage~2 generates the TeV confinement scale $\LIR = 13.387\,\TeV$ ($f_H = \LIR/2 = 6.693\,\TeV$, composite-Higgs misalignment $\xi_{\mathrm{EW}} = v^2/f_H^2 = 1.353 \times 10^{-3}$).
+We note explicitly that this $f_H = 6.693\,\TeV$ scale (with top partner $m_{T'} = 6.605\,\TeV$) implies a residual electroweak tuning of $\xi_{\mathrm{EW}} \approx 0.14\%$ ($\Delta_{\mathrm{EW}} = \xi_{\mathrm{EW}}^{-1} \approx 739$).
+For a minimal 4D $\Sp(4)$ gauge sector with four Weyl fundamentals ($\SU(4)/\Sp(4)$ composite Higgs~\cite{AgasheContinoPomarol2005,FrigerioSerraVaragnolo2011}), two-loop running from $\MPQ(\Nself = 6)$ to $\LIR$ requires $\alpha_{\mathrm{UV}} = 0.0334$ (at $\alpha_{\mathrm{IR}} = \pi$; $0.0330$ at $\alpha_{\mathrm{IR}} = 1$).
+
+\subsection{Non-Custodial \texorpdfstring{$\SU(5)$}{SU(5)} Electroweak Precision Margin}
+
+Because the 5D bulk is minimal $\SU(5)$ without a custodial $\SO(4)$ gauge extension, electroweak precision observables (EWPO) at $f_H = 6.693\,\TeV$ provide a direct consistency check~\cite{PeskinTakeuchi1992,LEP2006Zpole,CarenaPontonTaitWagner2003,PDG2024}:
+\begin{itemize}
+  \item \textbf{Oblique $T_{\mathrm{RS}}$ and $S$ parameters:} $T_{\mathrm{RS}} = 0.01026$ using the truncated Stage-1 warp factor $k L_1 = 14.844$ ($8.6\%$ of the PDG bound $0.12$), and $T_{\mathrm{RS}} = 0.02257$ using the conservative full two-stage effective warp factor $k L_5 = \ln(k_{\mathrm{UV}}/\LIR) = 32.66$ ($18.8\%$ of bound). The brane and bulk $S$-parameters are $S_{\mathrm{brane}} = 0.00213$ ($2.1\%$ of $0.10$) and $S_{\mathrm{bulk}} = 0.00159$ (satisfying the asymptotic $4/3$ ratio).
+  \item \textbf{$Z \to b_L \bar{b}_L$ and Higgs couplings:} Non-custodial mixing yields $|\delta g_{b_L} / g_{b_L}| = 0.0132\%$ from Stage-1 KK exchange alone and $0.1050\%$ when conservatively combining the full $k L_5 = 32.66$ KK sum with a maximal composite-Higgs shift coefficient $c_{b_L} = 1$ ($42.0\%$ of the $0.25\%$ LEP bound). Higgs vector-boson coupling shifts are $1 - \kappa_V = 0.068\%$ ($1.4\%$ of the $5\%$ LHC bound).
+\end{itemize}
+
+\subsection{Holographic Coexistence Dilution vs.\ 4D \texorpdfstring{$\Sp(4)$}{Sp(4)} Count and LISA Spread}
+
+A structural tension must be stated openly regarding the Stage-2 thermal degrees of freedom.
+Our holographic Randall--Sundrum deconfinement thermodynamics~\cite{CreminelliNicolisRattazzi2002,vonHarlingServant2018} model the Stage-2 plasma using the large-$N$ AdS/CFT black-brane count $N_{\mathrm{CFT}} = 15$, giving $g_*^{\mathrm{hol}} = \frac{45}{4} N_{\mathrm{CFT}}^2 = 2531.25$ relativistic degrees of freedom.
+In this holographic bag-model limit, supercooling from $T_c' = 1101.7\,\GeV$ to $\Tnuc = 518.3\,\GeV$ yields latent-heat ratio $\alpha_{\mathrm{nuc}} = 6.519$ and naive instantaneous reheating temperature $T_{\mathrm{rh}}^{\mathrm{inst}} / T_c' = 1.719 > 1$.
+Because $T_{\mathrm{rh}}^{\mathrm{inst}} > T_c'$, the plasma enters a mixed-phase \emph{coexistence plateau} at $T = T_c'$ with initial deconfined fraction $f_0 = 0.2553$ until FRW expansion ($a_{\mathrm{end}}/a_{\mathrm{nuc}} = 1.8944$) completes conversion.
+Solving FRW energy conservation across this plateau yields the closed-form entropy dilution factor (with no additional elementary radiation bath, or $2.6817$ including elementary SM radiation):
+\begin{equation}
+  \Ddil^{\mathrm{coex}} \;=\; \left(\frac{a_{\mathrm{end}}}{a_{\mathrm{nuc}}}\right)^3
+  \frac{g_*^{\mathrm{SM}}\,(T_c')^3}{g_*^{\mathrm{hol}}\,\Tnuc^3}
+  \;=\; 2.7543,
+  \label{eq:coex_dil}
+\end{equation}
+verified against numerical FRW integration to $< 5\times 10^{-16}$ and shifting CMB e-folds by $\Delta N_{\mathrm{PT}} = 0.6015$ (big-bulk) or $0.3377$ (SM).
+
+By contrast, the minimal perturbative 4D $\Sp(4)$ gauge sector with four Weyl fundamentals used for the two-loop $\alpha_{\mathrm{UV}} = 0.0334$ transmutation count carries only $g_*^{\Sp(4)} = 10\times 2 + 16\times 2\times \frac{7}{8} = 48$ degrees of freedom ($g_*^{\mathrm{tot}} = 154.75$ with the SM).
+Under $48$ degrees of freedom rather than $2531.25$, the latent heat drops sharply, coexistence entropy dilution approaches $\Ddil \approx 1.0$, and the stochastic gravitational-wave amplitude is strongly reduced.
+Furthermore, while the holographic $N_{\mathrm{CFT}} = 15$ count is self-consistently populated in the big-bulk history, applying $\Ddil = 2.7543$ to the $g_* = 106.75$ SM thermal leptogenesis benchmark in Section~\ref{sec:leptogenesis} assumes late thermalization of the holographic sector and therefore acts as a conservative upper bound on $M_1$ (under the 48-dof 4D $\Sp(4)$ count with $\Ddil \approx 1$, direct numerical integration gives thermal closure at $M_1 = 1.060 \times 10^{12}\,\GeV$, $M_2 = 2.239 \times 10^{12}\,\GeV$).
+Reconciling the holographic large-$N$ dual count ($N_{\mathrm{CFT}} = 15$) with a minimal 4D UV-complete gauge theory ($48$ dof) remains an open theoretical problem.
+
+Even within the holographic $N_{\mathrm{CFT}} = 15$ limit, the coexistence plateau ($T_{\mathrm{rh}}^{\mathrm{inst}}/T_c' = 1.72 > 1$) invalidates the standard supercooled runaway gravitational-wave template ($v_w = 1$)~\cite{Espinosa2010,BodekerMoore2017,Caprini2020}, because reheating back to $T_c'$ builds pressure back-reaction that slows the bubble wall ($v_w \ll c_s$).
+Using the Robson--Cornish--Liu 4-year LISA sensitivity curve~\cite{LISA2017,RobsonCornishLiu2019} at $f_H = 6.693\,\TeV$, $\alpha_{\mathrm{nuc}} = 6.519$, the predicted signal-to-noise ratio spans over four orders of magnitude within the coexistence regime alone:
+\begin{itemize}
+  \item \textbf{Invalid runaway template} ($v_w = 1.0,\;\beta/H_{\mathrm{PT}} = 50$): $f_{\mathrm{pk}} = 10.58\,\mathrm{mHz}$, $\OmGW = 2.07\times 10^{-9}$, $\mathrm{SNR} = 56{,}095$ (overestimating the coexistence points below by $1.4\times 10^2$ to $3.0\times 10^6\times$).
+  \item \textbf{Moderate coexistence hybrid} ($v_w = 0.3,\;\beta/H_{\mathrm{PT}} = 50$): $f_{\mathrm{pk}} = 35.27\,\mathrm{mHz}$, $\OmGW = 2.09\times 10^{-10}$, $\mathrm{SNR} = 399.6$.
+  \item \textbf{Slow coexistence deflagration} ($v_w = 0.1,\;\beta/H_{\mathrm{PT}} = 100$): $f_{\mathrm{pk}} = 211.6\,\mathrm{mHz}$, $\OmGW = 1.44\times 10^{-12}$, $\mathrm{SNR} = 0.0186$ (undetectable; down to $1.8\times 10^{-4}$ at $v_w = 0.05$).
+\end{itemize}
+We therefore classify LISA detectability as \emph{Open}, contingent on both the true Stage-2 degree-of-freedom count and a hydrodynamic determination of $v_w$ and $\beta/H_{\mathrm{PT}}$.
+
+\subsection{LZ 2024 Elimination of Perturbative Heavy Singlets and the 100\% Dark-Matter Budget}
+
+Importing the official HEPData LZ 2024 ($4.2\,\mathrm{t\cdot yr}$) spin-independent limit~\cite{LZ2024,LZ2024HEPData} ($\sigma_{\mathrm{SI}} < 3.056 \times 10^{-47}\,\mathrm{cm}^2$ at $1008\,\GeV$, $7.92\times$ stronger than previous bounds) closes the perturbative thermal Higgs-portal real singlet window completely:
+\begin{enumerate}
+  \item \textbf{Perturbative thermal singlet exclusion.} At nucleon coupling $f_N = 0.30$ ($[0.26, 0.34]$), LZ 2024 pushes the thermal reopening mass to $m_S = 30.22\,\TeV$ ($22.47\text{--}39.18\,\TeV$)---strictly above both the partial-wave tree-level coupling limit $\lambda_{HS} = 4\pi/3$ ($13.39\,\TeV$) and the perturbative coupling ceiling $\lambda_{HS} = 2\pi$ ($19.96\,\TeV$, excluded by $1.49\times$). Above the perturbative regime, strongly coupled singlets between $30.2\,\TeV$ and the non-perturbative $s$-wave Griest--Kamionkowski unitarity ceiling ($\sim 100\,\TeV$)~\cite{GriestKamionkowski1990} remain formally open.
+  \item \textbf{Subdominant thermal singlets also excluded.} Under the canonical Higgs-portal interaction $\mathcal{L} \supset -\frac{1}{2}\lambda_{HS} S^2 |H|^2$ ($m_S \gg m_h$), the spin-independent cross section $\sigma_{\mathrm{SI}} = \lambda_{HS}^2 f_N^2 m_N^4 / (4\pi m_h^4 m_S^2)$ and total heavy-limit annihilation rate $\langle \sigma v \rangle \simeq \lambda_{HS}^2 / (16\pi m_S^2)$ both scale identically as $\lambda_{HS}^2 / m_S^2$ (matching $\lambda_{HS} = 2\pi$ at $m_S = 19.96\,\TeV$), so the effective direct-detection cross section
+  \begin{equation}
+    \sigma_{\mathrm{SI}}^{\mathrm{eff}} \;\equiv\; f_{\mathrm{DM}}\,\sigma_{\mathrm{SI}}
+    \;\simeq\; \frac{\sigma_{\mathrm{SI}}}{\langle \sigma v \rangle}\,\langle \sigma v \rangle_{\mathrm{th}},
+    \qquad
+    \frac{\sigma_{\mathrm{SI}}}{\langle \sigma v \rangle}
+    \;=\; \frac{4 f_N^2\, m_N^4}{m_h^4} \;=\; 1.137 \times 10^{-9},
+    \label{eq:singlet_inv}
+  \end{equation}
+  is asymptotically invariant under lowering the relic fraction $f_{\mathrm{DM}} = \Omega_S / \Omega_{\mathrm{DM}}$. Mild freeze-out logarithmic shifts strengthen the exclusion slightly: $f_{\mathrm{DM}} = 10\%$ ($1\%$) is ruled out by $30.4\times$ ($35.6\times$) at $1\,\TeV$ and by $1.62\times$ ($1.76\times$) at $19.96\,\TeV$.
+  \item \textbf{Zero-overcounting 100\% dark-matter budget.} Eliminating perturbative heavy thermal singlets leaves a clean dark-matter partition (Figure~\ref{fig:stage2_dm}):
+  \begin{itemize}
+    \item \emph{Option A (Primary):} $100\%$ Branch~B4 5D $A_5$ QCD axion ($m_a = 123.1\text{--}133.8\,\ueV$ at $g_4 = 0.92\text{--}1.00$), with any bulk scalar singlets decaying before BBN via slight $\mathbb{Z}_2$ breaking.
+    \item \emph{Option B (Alternative):} $90\%$ B4 $A_5$ axion + $10\%$ $\mathbb{Z}_2$-odd FIMP freeze-in singlet ($\lambda_{\mathrm{FIMP}} = 7.51\times 10^{-12}$, $\sigma_{\mathrm{SI}} = 4.97\times 10^{-65}\,\mathrm{cm}^2$, $18$ orders below LZ 2024 and deep below the xenon neutrino fog~\cite{OHare2021,DARWIN2016}; or the narrow resonant Higgs funnel $m_S \in [59.15, 62.63]\,\GeV$, $\min\sigma_{\mathrm{SI}} = 8.96\times 10^{-50}\,\mathrm{cm}^2$ at $62.5\,\GeV$).
+  \end{itemize}
+\end{enumerate}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig05_stage2_lisa_ewpo_dm_budget.png}
+\caption{Stage-2 gravitational waves, electroweak precision, and dark-matter closure. (a)~Holographic $N_{\mathrm{CFT}}=15$ sound-wave SGWB spectra at $f_H=6.69\,\TeV,\;\alpha=6.52$ vs.\ LISA 4-year instrumental noise, contrasting the invalid runaway template ($\mathrm{SNR}=56{,}095$), moderate coexistence hybrid ($\mathrm{SNR}=399.6$), and slow coexistence deflagration ($\mathrm{SNR}=0.019$). (b)~LISA 4-year SNR across wall velocity $v_w$ and $\beta/H_{\mathrm{PT}}$ in the coexistence regime. (c)~Official HEPData LZ 2024 elimination of $100\%$ and subdominant ($10\%,1\%$) thermal singlets below $\lambda_{HS}=2\pi$ ($19.96\,\TeV$). (d)~Non-custodial $\SU(5)$ EWPO headroom at $f_H=6.69\,\TeV$ and the zero-overcounting 100\% dark-matter partition.}
+\label{fig:stage2_dm}
+\end{figure}
+
+% ==============================================================================
+\section{Experimental Falsification Program, Open Frontiers, and Reproducibility Guide}
+\label{sec:falsification}
+% ==============================================================================
+
+\subsection{2026--2035 Experimental Falsification and Stress-Test Matrix}
+
+Table~\ref{tab:falsification} separates decisive experimental falsifiers of the living-vacuum cosmology from quantitative parameter-space stress tests over the coming decade.
+
+\begin{table}[tbp]
+\centering
+\caption{2026--2035 experimental test matrix separating decisive falsification criteria from quantitative parameter-space stress tests.}
+\label{tab:falsification}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}p{2.65cm} >{\raggedright\arraybackslash}p{3.55cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Experiment & Observable & Living-vacuum prediction & Test role \& outcome criterion \\
+\midrule
+LiteBIRD~\cite{LiteBIRD2023} & Tensor-to-scalar ratio $r$ & $r = 0.00613$ (portal-RG); $0.00444$ (soft turn) & \textbf{Decisive falsifier:} $r < 0.003$ ($3\sigma$) rules out the 1-loop portal-RG plateau \\
+Simons Obs.\ / ACT / SPT & Spectral index $n_s$ & $n_s = 0.97116$ ($w_{\mathrm{reh}}=0$, $\alpha_s = -6.25\times 10^{-4}$) & \textbf{Decisive falsifier:} convergence to $n_s < 0.966$ or $n_s > 0.977$ at $\sigma(n_s)<10^{-3}$ excludes the sweet spot \\
+LEGEND-1000~\cite{LEGEND1000} / DESI~\cite{DESIDR2_2025} & $m_{\beta\beta}$ and $\sum m_\nu$ (\texttt{NH-1a}) & Normal ordering: $m_{\beta\beta} = 3.07\,\meV$, $\sum m_\nu = 59.65\,\meV$ & \textbf{Decisive falsifier:} $m_{\beta\beta} > 10\,\meV$ or inverted ordering excludes \texttt{NH-1a} \\
+MADMAX~\cite{MADMAX2017} / ALPHA~\cite{ALPHA2023} & QCD axion mass $m_a$ & $123\text{--}134\,\ueV$ ($g_4=0.92\text{--}1.00$); full $g_4\in[0.80,2.04]$ spans $107\text{--}273\,\ueV$ (or $79\,\ueV$ under~\cite{Borsanyi2016Axion}) & \textbf{Benchmark falsifier:} null scan across $100\text{--}180\,\ueV$ rules out $g_4 \in [0.75, 1.35]$ (leaving stronger $g_4 > 1.35$ or Bors\'anyi $79\,\ueV$) \\
+Hyper-Kamiokande~\cite{HyperK2018} & Proton decay $\taup$ & $2.4\times 10^{34}\text{--}2.85\times 10^{36}\,\mathrm{yr}$ ($|c|=3.40\text{--}4\pi$ on $\Nself=6$) & \textbf{Stress test:} null at $10^{35}\,\mathrm{yr}$ pushes $|c_{ij}|_{\max} > 5.0$ toward strong coupling (does not kill up to $4\pi$) \\
+JILA~\cite{Roussy2023JILA} / ACME~\cite{Andreev2018ACME} & Electron EDM $|d_e|$ & $6.4\times 10^{-36}\,e\,\mathrm{cm}$ (aligned); up to $1.6\times 10^{-28}$ ($k=-6$) & \textbf{Stress test:} next-gen null at $3\times 10^{-31}\,e\,\mathrm{cm}$ tightens dipole alignment to $<0.2\%$ at $f_H=6.69\,\TeV$ \\
+LISA~\cite{LISA2017,Caprini2020} & Stage-2 SGWB & $f_{\mathrm{pk}} \approx 10\text{--}210\,\mathrm{mHz}$, $\mathrm{SNR} = 0.019\text{--}400$ ($N_{\mathrm{CFT}}=15$) & \textbf{Discovery / diagnostic:} detection in $20\text{--}60\,\mathrm{mHz}$ favors $N_{\mathrm{CFT}}\sim 15,\;v_w\sim 0.3$; null allows slow $v_w\lesssim 0.1$ or 4D $\Sp(4)$ $48$ dof \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Open Frontiers}
+
+Six concrete open problems define the immediate next stage of this programme:
+\begin{enumerate}
+  \item \textbf{Direct six-link $A_4$ 5D Monte Carlo with dynamical 5D RG.} Because our $\mathbb{Z}^4$ heatbath lands on $k L_1^{\mathrm{MC}} = 17.3\text{--}18.0 > 16.22$ (violating Super-Kamiokande), direct non-perturbative Monte Carlo on the non-orthogonal $A_4$ root lattice---running dynamically from a single UV coupling with autocorrelation and $L > 6$ scaling---is required to verify whether $\Nself = 6$ ($k L_1 = 14.84$) survives non-perturbatively.
+  \item \textbf{Stage-1 thermal wall-forming transition at $T \sim \MPQ$.} Since $H_{\mathrm{inf}} \sim 1.5\times 10^{13}\,\GeV \gg \MPQ$ and $\Treh \sim 10^{12}\,\GeV \gtrsim \MPQ$, computing the non-equilibrium condensation dynamics, compact-$A_5$ vortex radiation spectrum (testing the $\Rtop \in [2,6]$ proxy), and possible entropy release of the Stage-1 wall transition is essential.
+  \item \textbf{Reconciling Stage-2 degrees of freedom ($N_{\mathrm{CFT}} = 15$ vs.\ 4D $\Sp(4)+4W$) and coexistence wall velocity $v_w$.} Resolving whether the Stage-2 transition carries the holographic $2531$ dof ($\Ddil = 2.754$) or the minimal 4D $\Sp(4)+4W$ $48$ dof ($\Ddil \approx 1$), and computing $v_w$ and $\beta/H_{\mathrm{PT}}$ in the coexistence plateau, will simultaneously sharpen both thermal leptogenesis and LISA forecasts.
+  \item \textbf{Finite-temperature stability of $\tau_{\mathrm{NH\text{-}1a}}$ and UV origin of $\Lmod$, $v_K$, composite-Higgs matching, and dipole alignment.} Checking thermal RHN potentials ($\sim T^2 m_{R,i}^2$) during leptogenesis (noting also that prompt reheating at $\Treh \sim 10^{15}\,\GeV$ exceeds the zero-temperature $\Lmod$ floor $3.2\text{--}8.4\times 10^{13}\,\GeV$), deriving the UV-to-IR Higgs-portal matching and high-scale four-scalar vs.\ TeV composite-Higgs UV completion (and why $\Lmod^{\min}$ sits near $m_\chi = 3.09\text{--}3.86\times 10^{13}\,\GeV$), and preserving $<2.6\%$ dipole alignment remain open.
+  \item \textbf{5D $\U(1)_{\mathrm{PQ}}$ bulk coupling dynamics and UV PQ quality.} Explaining $g_4 \sim 0.6\text{--}1.3$ dynamically, ensuring no $\U(1)_{\mathrm{PQ}}$-charged bulk states exist below the 5D cutoff, and computing quantum-gravitational 5D instanton actions ($S_{\mathrm{inst}} \gtrsim 143$) will close the remaining UV assumptions of Branch~B4.
+  \item \textbf{Semiclassical gravity corrections at $k_{\mathrm{UV}} / \Mplred = 0.84$.} Quantifying higher-curvature corrections to the UV warp factor and matching $\LIR$ without the $0.14\%$ electroweak tuning remains an important UV-completion target.
+\end{enumerate}
+
+\subsection{Reproducibility Guide}
+
+Table~\ref{tab:repro} indexes the five Lean~4 modules and seven numerical scripts reproducing every formal theorem, table entry, and figure in this paper without proprietary dependencies.
+
+\begin{table}[tbp]
+\centering
+\caption{Reproducibility guide mapping each section to its paired Lean~4 formalization modules (0 \texttt{sorry}, classical axioms only) and numerical verification scripts.}
+\label{tab:repro}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{5.55cm} c >{\raggedright\arraybackslash}X @{}}
+\toprule
+Section & Formal Module / Script & Verified checks & Role in this paper \\
+\midrule
+Sec.~\ref{sec:framework} & \texttt{NoBoundaryGenesisStarobinsky...} (Mod.~57) & $19$ thms & Living-vacuum inflation \& reheating baseline \\
+Sec.~\ref{sec:framework} & \texttt{InflatonRGUnitarityNonMinimal...} (Mod.~69) & $18$ thms & Perturbative $\xi_K$ ceiling, vacuum cutoff $306.82$ \\
+Sec.~\ref{sec:framework},\ref{sec:stage2_dm} & \texttt{TwoStageLivingPQSeesaw...} (Mod.~79) & $15$ thms & Two-stage $\MPQ/\LIR$ hierarchy \& $\Sp(4)$ inversion \\
+Sec.~\ref{sec:leptogenesis} & \texttt{NonHolomorphicMaassModular...} (Mod.~80) & $16$ thms & Weight-$(-2)$ Maa\ss{} invariance \& zero-SUSY flavor \\
+Sec.~\ref{sec:framework}--\ref{sec:leptogenesis} & \texttt{LivingVacuumCosmologyUnified...} (Mod.~83) & $30$ thms, $35/35$ & Theorems~\ref{thm:wall_pinch}, \ref{thm:stiff_gw}, \ref{thm:cw_threshold}, Prop.~\ref{prop:dm_washout}; $74/74$ own fields rooted bridge \\
+\midrule
+Sec.~\ref{sec:framework} & \texttt{exp\_lp066} (radiative corridor) & All pass & $\xi_K\in[10,30]$, $\lambda_P$ window, $y_N$ ceiling \\
+Sec.~\ref{sec:stage2_dm} & \texttt{exp\_lp067} (HEPData LZ 2024 audit) & All pass & $30.22\,\TeV$ singlet reopening, FIMP, $m_h/2$ funnel \\
+Sec.~\ref{sec:stage2_dm} & \texttt{exp\_lp075b} (coexistence, EWPO, LISA, DM) & All pass & $\Ddil^{\mathrm{coex}}=2.7543$, EWPO, subdominant LZ kill \\
+Sec.~\ref{sec:leptogenesis} & \texttt{exp\_lp076} (zero-SUSY Maa\ss{} flavor) & All pass & $\tau_{\mathrm{NH\text{-}1a}}$, $\chi^2=1.973$, $\Delta V_{\mathrm{bdry}}$ \\
+Sec.~\ref{sec:mc_wall}--\ref{sec:single_wall} & \texttt{exp\_lp080} (8-gate single-wall audit) & $4/4$ pass & Warped $\Nself=6$ vs.\ $7$, B0--B4 head-to-head \\
+Sec.~\ref{sec:act_dr6} & \texttt{exp\_lp081} (ACT DR6 audit) & $4/4$ pass & Stiff BBN cap, 1-loop portal RG, 2-field $(K,\tau)$ \\
+Sec.~\ref{sec:mc_wall},\ref{sec:leptogenesis},\ref{sec:stage2_dm} & \texttt{exp\_lp082} (DM lepto, EDM, CW, 5D MC) & $4/4$ pass & $3\times 3$ ODE, Barr--Zee EDMs, 1-loop CW, $6/6$ C MC \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Data and code availability.}
+All Lean~4 formalization files (\path{Foundation/Rung2_Matter_3D/*.lean}), Python and compiled-C Monte Carlo scripts (\path{experiments/lattice_physics/exp_lp0*.py}), JSON verification receipts (\path{experiments/lattice_physics/results/exp_lp0*_results.json}), and the standalone figure-generation script (\path{make_figures_07c.py}) are archived in the Coherence Lattice Foundation repository accompanying the unpublished companion preprints~\cite{Sharpe2026Archive,Sharpe2026Paper07A} (a permanent Zenodo DOI and tagged commit hash will be assigned upon arXiv posting).
+
+\paragraph{Acknowledgments and AI-assistance disclosure.}
+All physical postulates, model selections, falsification criteria, and editorial judgments in this paper are the author's responsibility.
+No machine learning, neural networks, or black-box surrogate models appear in any physics calculation: every quantitative result follows from explicit differential equations, matrix diagonalizations, Cabibbo--Marinari Monte Carlo updates, and analytic EFT formulas.
+Automated AI coding and proof-engineering assistants were used during software implementation, Lean~4 tactic verification, and manuscript typesetting/auditing, with every quantitative claim independently cross-checked against the raw JSON receipts and machine-checked Lean~4 build.
+
+\bibliographystyle{unsrtnat}
+{\scriptsize
+\setlength{\bibsep}{0pt}
+\bibliography{references}
+}
+
+\end{document}
