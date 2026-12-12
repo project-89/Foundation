@@ -66,128 +66,163 @@ d76 = load_json("exp_lp076_results.json")
 d80 = load_json("exp_lp080_results.json")
 d81 = load_json("exp_lp081_results.json")
 d82 = load_json("exp_lp082_results.json")
+d85 = load_json("exp_lp085_results.json")
+d87 = load_json("exp_lp087_results.json")
 
 
 # ==============================================================================
-# FIGURE 1: Non-Perturbative Living Warped 5D Wall in Live SU(5) Monte Carlo
+# FIGURE 1: Non-Perturbative Living Warped 5D Wall in Direct A_4 vs Z^4 MC
 # ==============================================================================
 def make_fig01():
-    fig, axes = plt.subplots(2, 2, figsize=(13.6, 9.2), dpi=300)
-    fig.subplots_adjust(left=0.075, right=0.975, top=0.925, bottom=0.075, wspace=0.25, hspace=0.31)
+    fig, axes = plt.subplots(2, 2, figsize=(13.8, 9.4), dpi=300)
+    fig.subplots_adjust(left=0.072, right=0.975, top=0.922, bottom=0.072, wspace=0.25, hspace=0.33)
     fig.suptitle(
-        "Non-Perturbative Living Warped 5D SU(5) Wall: Autonomous IR Termination & Live Monte Carlo",
-        fontsize=12.8, fontweight="bold", y=0.975, color="#111111"
+        r"Non-Perturbative Living Warped 5D $\mathrm{SU}(5)$ Wall: Direct Six-Link $A_4$ vs. Frozen & $\mathbb{Z}^4$ Monte Carlo",
+        fontsize=12.4, fontweight="bold", y=0.975, color="#111111"
     )
 
-    # Panel (a): Autonomous b0 scan N_5^self and M_PQ
+    runs82 = {r["tag"]: r for r in d82["part4_live_warped_5d_mc_and_stage2_thermo"]["warped_5d_mc"]["live_warped_5D_MC_runs"]}
+    runs85 = {r["tag"]: r for r in d85["part1_direct_5d_a4_warped_mc"]["runs"]}
+
+    # Panel (a): Autonomous b0 scan N_5^self (A_4 MF vs direct A_4 MC confirmed points) and M_PQ
     ax = axes[0, 0]
     b0_scan = d80["part1_autonomous_living_warped_wall_scan"]["b0_scan"]
     b0_vals = [r["b0"] for r in b0_scan]
     n5_vals = [r["N5_self"] for r in b0_scan]
     mpq_vals = [r["M_PQ_GeV"] for r in b0_scan]
 
-    ax.plot(b0_vals, n5_vals, "-o", color=C_NAVY, lw=2.2, ms=7, label=r"Autonomous $N_5^{\mathrm{self}}$ ($A_4$ 1D MF)")
-    # Highlight b0=22/3 (N5=6) and b0=6.0 (N5=7)
-    ax.scatter([22/3], [6], s=145, color=C_GREEN, zorder=6, edgecolor="black", lw=1.0,
-               label=r"Benchmark II ($b_0=22/3 \Rightarrow N_5^{\mathrm{self}}=6$)")
-    ax.scatter([6.0], [7], s=145, color=C_RED, marker="D", zorder=6, edgecolor="black", lw=1.0,
-               label=r"$+2(\mathbf{5}+\bar{\mathbf{5}})$ ($b_0=6 \Rightarrow N_5^{\mathrm{self}}=7$)")
+    ax.plot(b0_vals, n5_vals, "-o", color=C_NAVY, lw=2.0, ms=6.0, label=r"$A_4$ 1D mean-field $N_5^{\mathrm{self}}(b_0)$")
+    # Overlay direct 6-link A_4 MC confirmed points (exact Delta N5 = 0!)
+    ax.scatter([22/3], [runs85["WitB_N6_L4_s1_Cold_Live"]["N5_self_MC"]], s=165, color=C_GREEN, zorder=7,
+               edgecolor="black", lw=1.0, label=r"Direct $A_4$ MC: $b_0=22/3 \Rightarrow N_5=6$ ($10/10$)")
+    ax.scatter([6.0], [runs85["WitB_b0_6p0_N7_L4_Live"]["N5_self_MC"]], s=135, color=C_RED, marker="D", zorder=7,
+               edgecolor="black", lw=1.0, label=r"Direct $A_4$ MC: $b_0=6.0 \Rightarrow N_5=7$ (SK-excl.)")
+    ax.scatter([8.0], [runs85["SlopeCtrl_b0_8p0_L4_Live"]["N5_self_MC"]], s=125, color=C_TEAL, marker="^", zorder=7,
+               edgecolor="black", lw=1.0, label=r"Direct $A_4$ MC: $b_0=8.0$ slope ctrl ($N_5=5$)")
+    ax.scatter([8.0], [runs85["Active_S4A_TrueUV_L4_Live"]["N5_self_MC"]], s=130, color=C_PURPLE, marker="s", zorder=7,
+               edgecolor="black", lw=1.0, label=r"Active $S_{4A}$ true UV ($\alpha_{\mathrm{UV}}^{-1}=27.3 \Rightarrow N_5=3$)")
 
-    ax.set_xlabel(r"5D bulk $SU(5)$ one-loop $\beta$-coefficient $b_0$")
+    ax.set_xlabel(r"5D bulk $\mathrm{SU}(5)$ one-loop $\beta$-coefficient $b_0$")
     ax.set_ylabel(r"Self-terminated alive slices $N_5^{\mathrm{self}}$", color=C_NAVY)
-    ax.set_ylim(3.2, 10.2)
+    ax.set_ylim(2.3, 10.3)
     ax.set_xlim(4.2, 10.8)
     ax.invert_xaxis()
     ax.grid(True)
 
     ax2 = ax.twinx()
-    ax2.semilogy(b0_vals, mpq_vals, "--s", color=C_AMBER, lw=1.6, ms=5.5, alpha=0.88, label=r"$M_{\mathrm{PQ}}(N_5^{\mathrm{self}})$ [GeV]")
+    ax2.semilogy(b0_vals, mpq_vals, "--s", color=C_AMBER, lw=1.5, ms=4.8, alpha=0.85, label=r"$M_{\mathrm{PQ}}(N_5^{\mathrm{self}})$ [GeV]")
     ax2.set_ylabel(r"IR wall scale $M_{\mathrm{PQ}}$ [GeV]", color=C_AMBER)
     ax2.tick_params(axis="y", colors=C_AMBER)
     ax2.set_ylim(3e7, 1e15)
 
-    ax.annotate(r"$7.29\times 10^{11}$ GeV", xy=(22/3, 6.0), xytext=(9.25, 7.2),
-                fontsize=8.6, color=C_GREEN, fontweight="bold",
+    ax.annotate(r"$7.29\times 10^{11}$ GeV", xy=(22/3, 6.0), xytext=(9.6, 6.85),
+                fontsize=8.3, color=C_GREEN, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.1))
-    ax.annotate(r"$3.75\times 10^{10}$ GeV", xy=(6.0, 7.0), xytext=(6.7, 8.7),
-                fontsize=8.6, color=C_RED, fontweight="bold",
+    ax.annotate(r"$3.75\times 10^{10}$ GeV", xy=(6.0, 7.0), xytext=(6.65, 8.75),
+                fontsize=8.3, color=C_RED, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.1))
 
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, loc="lower left", fontsize=7.9)
-    ax.set_title("(a) Autonomous IR Wall Depth vs. Bulk Matter ($b_0$)")
+    ax.legend(h1 + h2, l1 + l2, loc="lower left", fontsize=6.6, framealpha=0.95)
+    ax.set_title(r"(a) Autonomous IR Wall Depth vs. Bulk Matter ($b_0$)")
 
-    runs = d82["part4_live_warped_5d_mc_and_stage2_thermo"]["warped_5d_mc"]["live_warped_5D_MC_runs"]
-    run_by_tag = {r["tag"]: r for r in runs}
-
-    # Panel (b): b0=22/3 L=6 MC vs Z^4 MF vs A_4 MF
+    # Panel (b): Direct 6-link A_4 MC (N5=6) vs Frozen control (N5=10) vs Z^4 proxy (N5=7)
     ax = axes[0, 1]
-    r6 = run_by_tag["ka5_2p97_N6_L6"]
-    r4 = run_by_tag["ka5_2p97_N6_L4"]
-    s_idx = np.arange(len(r6["K_MC_by_s"]))
-    ax.step(s_idx, r6["K_MC_by_s"], where="mid", color=C_NAVY, lw=2.4,
-            label=rf"Live 5D MC ($L=6$, $N_5^{{\mathrm{{MC}}}}={r6['N5_self_MC']}$, $\Delta K={r6['edge_jump_DeltaK_MC']:.2f}$)")
-    ax.plot(s_idx, r4["K_MC_by_s"], "o", color=C_TEAL, ms=5.5, fillstyle="none", mew=1.5,
-            label=rf"Live 5D MC ($L=4$, $N_5^{{\mathrm{{MC}}}}={r4['N5_self_MC']}$, no $L$ shift)")
-    ax.plot(s_idx, r6["K_MF_Z4_by_s"], "--^", color=C_AMBER, lw=1.6, ms=5,
-            label=rf"Matched $\mathbb{{Z}}^4$ 1D MF ($N_5={r6['N5_self_MF_Z4']}$)")
-    ax.plot(s_idx, r6["K_MF_A4_by_s"], ":s", color=C_RED, lw=1.7, ms=5,
-            label=rf"$A_4$ 6-link 1D MF ($N_5={r6['N5_self_MF_A4']}$, $+1$ offset)")
-    ax.axhline(0.786, color=C_SLATE, ls="-.", lw=1.0, label=r"$K_{\mathrm{peak}} = 0.786$ (GWW threshold)")
+    r_a4_l4 = runs85["WitB_N6_L4_s1_Cold_Live"]
+    r_a4_hot = runs85["WitB_N6_L4_Hot_Live"]
+    r_a4_l3 = runs85["WitB_N6_L3_s1_Cold_Live"]
+    r_froz = runs85["WitB_N6_L4_Cold_FROZEN"]
+    r_z4_l6 = runs82["ka5_2p97_N6_L6"]
+
+    s_a4 = np.arange(len(r_a4_l4["K_MC_by_s"]))
+    s_z4 = np.arange(len(r_z4_l6["K_MC_by_s"]))
+
+    # Super-K shaded allowed region (N5<=6 => s<=5)
+    ax.axvspan(-0.4, 5.5, color="#E8F5E9", alpha=0.45, zorder=0)
+    ax.axvline(5.5, color=C_GREEN, ls="--", lw=1.2, zorder=2)
+    ax.text(5.42, 2.53, r"Super-K ceiling ($kL_1 \leq 16.22$)", ha="right", va="top",
+            fontsize=7.6, color=C_GREEN, fontweight="bold",
+            bbox=dict(facecolor="white", alpha=0.82, edgecolor="none", pad=1.0))
+
+    ax.step(s_a4, r_froz["K_MC_by_s"], where="mid", color=C_RED, ls="--", lw=2.0, zorder=3,
+            label=r"Frozen ($\dot{K}=0$): $N_5=10$ ($kL_1=26.7$, kill)")
+    ax.step(s_z4, r_z4_l6["K_MC_by_s"], where="mid", color=C_AMBER, ls="-.", lw=1.9, zorder=4,
+            label=r"$\mathbb{Z}^4$ proxy ($L=6$): $N_5=7$ ($kL_1=17.8$, kill)")
+    ax.step(s_a4, r_a4_l4["K_MC_by_s"], where="mid", color=C_NAVY, lw=2.5, zorder=6,
+            label=r"Direct $A_4$ MC ($L=4$ Cold): $N_5=6$ (PASS)")
+    ax.plot(s_a4, r_a4_hot["K_MC_by_s"], "o", color=C_TEAL, ms=5.6, fillstyle="none", mew=1.5, zorder=7,
+            label=r"Direct $A_4$ MC ($L=4$ Hot & $L=3$): $N_5=6$")
+    ax.plot(s_a4, r_a4_l3["K_MC_by_s"], "x", color=C_BLUE, ms=5.2, mew=1.3, zorder=7)
+    ax.plot(s_a4, r_a4_l4["K_MF_A4_by_s"], ":s", color=C_PURPLE, lw=1.5, ms=4.2, zorder=5,
+            label=r"$A_4$ 1D MF ($N_5=6$, exact $\Delta N_5=0$)")
+    ax.axhline(0.786, color=C_SLATE, ls=":", lw=1.0, zorder=2, label=r"$K_{\mathrm{peak}} = 0.786$ ($\mathrm{SU}(5)$)")
+
     ax.set_xlabel(r"Fifth-dimensional slice index $s$")
     ax.set_ylabel(r"Equilibrium coupling $K^*(s)$")
-    ax.set_xlim(-0.4, len(s_idx) - 0.6)
-    ax.set_ylim(-0.08, 2.35)
+    ax.set_xlim(-0.4, 9.4)
+    ax.set_ylim(-0.10, 3.18)
     ax.grid(True)
-    ax.legend(loc="lower left", fontsize=7.9)
-    ax.set_title(r"(b) Live Warped 5D MC Wall ($b_0=22/3$, $k a_5 = 2.97$)")
+    ax.legend(loc="lower left", fontsize=6.5, framealpha=0.95)
+    ax.set_title(r"(b) Direct $A_4$ Living Wall ($N_5{=}6$) vs. Frozen & $\mathbb{Z}^4$ ($b_0{=}22/3$)")
 
-    # Panel (c): b0=6.0 L=6 MC vs Z^4 MF vs A_4 MF
+    # Panel (c): Direct A_4 MC exact integer tracking across b0=6.0, b0=8.0 slope, and Active S_4A true-UV
     ax = axes[1, 0]
-    r7_6 = run_by_tag["ka5_2p97_N7_L6"]
-    r7_4 = run_by_tag["ka5_2p97_N7_L4"]
-    s7 = np.arange(len(r7_6["K_MC_by_s"]))
-    ax.step(s7, r7_6["K_MC_by_s"], where="mid", color=C_NAVY, lw=2.4,
-            label=rf"Live 5D MC ($L=6$, $N_5^{{\mathrm{{MC}}}}={r7_6['N5_self_MC']}$, $\Delta K={r7_6['edge_jump_DeltaK_MC']:.2f}$)")
-    ax.plot(s7, r7_4["K_MC_by_s"], "o", color=C_TEAL, ms=5.5, fillstyle="none", mew=1.5,
-            label=rf"Live 5D MC ($L=4$, $N_5^{{\mathrm{{MC}}}}={r7_4['N5_self_MC']}$, no $L$ shift)")
-    ax.plot(s7, r7_6["K_MF_Z4_by_s"], "--^", color=C_AMBER, lw=1.6, ms=5,
-            label=rf"Matched $\mathbb{{Z}}^4$ 1D MF ($N_5={r7_6['N5_self_MF_Z4']}$)")
-    ax.plot(s7, r7_6["K_MF_A4_by_s"], ":s", color=C_RED, lw=1.7, ms=5,
-            label=rf"$A_4$ 6-link 1D MF ($N_5={r7_6['N5_self_MF_A4']}$, $+2$ offset)")
-    ax.axhline(0.786, color=C_SLATE, ls="-.", lw=1.0, label=r"$K_{\mathrm{peak}} = 0.786$")
+    r_b6_l4 = runs85["WitB_b0_6p0_N7_L4_Live"]
+    r_b6_z4 = runs82["ka5_2p97_N7_L6"]
+    r_b8_sl = runs85["SlopeCtrl_b0_8p0_L4_Live"]
+    r_s4a_uv = runs85["Active_S4A_TrueUV_L4_Live"]
+
+    s_b6 = np.arange(len(r_b6_l4["K_MC_by_s"]))
+    s_b6z = np.arange(len(r_b6_z4["K_MC_by_s"]))
+    s_10 = np.arange(len(r_b8_sl["K_MC_by_s"]))
+
+    ax.step(s_b6z, r_b6_z4["K_MC_by_s"], where="mid", color=C_AMBER, ls="-.", lw=1.8, zorder=3,
+            label=r"$b_0=6.0$ $\mathbb{Z}^4$ proxy ($L=6$): $N_5=9$ ($+2$ artifact)")
+    ax.step(s_b6, r_b6_l4["K_MC_by_s"], where="mid", color=C_RED, lw=2.3, zorder=5,
+            label=r"$b_0=6.0$ Direct $A_4$ MC ($L=4$, dots: MF): $N_5=7$")
+    ax.plot(s_b6, r_b6_l4["K_MF_A4_by_s"], ":o", color=C_RED, lw=1.3, ms=4.0, alpha=0.8)
+    ax.step(s_10, r_b8_sl["K_MC_by_s"], where="mid", color=C_TEAL, lw=2.2, zorder=5,
+            label=r"$b_0=8.0$ WitB-UV slope ctrl: $N_5=5$ ($\Delta N_5=0$)")
+    ax.step(s_10, r_s4a_uv["K_MC_by_s"], where="mid", color=C_PURPLE, lw=2.4, zorder=6,
+            label=r"Active $S_{4A}$ true UV ($\alpha_{\mathrm{UV}}^{-1}=27.29, b_0=8$): $N_5=3$")
+    ax.axhline(0.786, color=C_SLATE, ls=":", lw=1.0, zorder=2, label=r"$K_{\mathrm{peak}} = 0.786$")
+
     ax.set_xlabel(r"Fifth-dimensional slice index $s$")
     ax.set_ylabel(r"Equilibrium coupling $K^*(s)$")
-    ax.set_xlim(-0.4, len(s7) - 0.6)
-    ax.set_ylim(-0.08, 2.35)
+    ax.set_xlim(-0.4, 10.4)
+    ax.set_ylim(-0.10, 3.05)
     ax.grid(True)
-    ax.legend(loc="lower left", fontsize=7.9)
-    ax.set_title(r"(c) Live Warped 5D MC Wall ($b_0=6.0$, $k a_5 = 2.97$)")
+    ax.legend(loc="upper right", fontsize=6.9, framealpha=0.95)
+    ax.set_title(r"(c) Direct $A_4$ Controls: Exact $\Delta N_5{=}0$ & Active $S_{4A}$ True-UV")
 
-    # Panel (d): Non-perturbative horizontal plaquette P_h^MC(s) across ka5 & L
+    # Panel (d): Measured 6-link hexagonal plaquette <P_hex(s)> across ka5, b0, Route-#2, and Frozen
     ax = axes[1, 1]
-    styles = [
-        ("ka5_2p00_N6_L4", C_PURPLE, "-o", r"$k a_5=2.00,\;b_0=22/3,\;L=4$ ($N_5^{\mathrm{MC}}=10$)"),
-        ("ka5_2p47_N6_L4", C_AMBER, "-s", r"$k a_5=2.47,\;b_0=22/3,\;L=4$ ($N_5^{\mathrm{MC}}=8$)"),
-        ("ka5_2p97_N6_L4", C_TEAL, "--^", r"$k a_5=2.97,\;b_0=22/3,\;L=4$ ($N_5^{\mathrm{MC}}=7$)"),
-        ("ka5_2p97_N6_L6", C_NAVY, "-D", r"$k a_5=2.97,\;b_0=22/3,\;L=6$ ($N_5^{\mathrm{MC}}=7$)"),
-        ("ka5_2p97_N7_L6", C_RED, "-v", r"$k a_5=2.97,\;b_0=6.00,\;L=6$ ($N_5^{\mathrm{MC}}=9$)"),
+    styles85 = [
+        ("WitB_N6_L4_Cold_FROZEN",    C_RED,    "--v", r"Frozen ($\dot{K}=0$): no cliff ($N_5=10$)"),
+        ("WitB_ka5_2p00_L3_Live",     C_PURPLE, "-o",  r"$k a_5=2.00,\;b_0=22/3$ ($N_5^{\mathrm{MC}}=8$)"),
+        ("WitB_ka5_2p47_L3_Live",     C_AMBER,  "-s",  r"$k a_5=2.47,\;b_0=22/3$ ($N_5^{\mathrm{MC}}=7$)"),
+        ("WitB_N6_L4_Route2P3_Live",  C_BLUE,   "-^",  r"$k a_5=2.97$, Route-#2 $P_3$ $\xi=13.4$ ($N_5=6$)"),
+        ("WitB_N6_L4_s1_Cold_Live",   C_NAVY,   "-D",  r"$k a_5=2.97$, $L=4$ Cold ($N_5^{\mathrm{MC}}=6$)"),
+        ("WitB_N6_L4_Hot_Live",       C_TEAL,   ":o",  r"$k a_5=2.97$, $L=4$ Hot ($N_5^{\mathrm{MC}}=6$)"),
+        ("Active_S4A_TrueUV_L4_Live", C_GREEN,  "-P",  r"Active $S_{4A}$ true UV ($N_5^{\mathrm{MC}}=3$)"),
     ]
-    for tag, col, fmt, lbl in styles:
-        rr = run_by_tag[tag]
-        sx = np.arange(len(rr["P_h_MC_by_s"]))
-        ax.errorbar(sx, rr["P_h_MC_by_s"], yerr=rr["P_h_se_by_s"], fmt=fmt, color=col,
-                    lw=1.7, ms=4.8, capsize=2.2, label=lbl)
-    ax.axhspan(0.0, 0.08, color="#F3E5E5", alpha=0.6)
-    ax.text(0.3, 0.025, "Pruned dead IR slices ($K^*=0,\\;\\beta_h=0$)", fontsize=8.4, color=C_RED)
+    for tag, col, fmt, lbl in styles85:
+        rr = runs85[tag]
+        sx = np.arange(len(rr["P4D_MC_by_s"]))
+        ax.errorbar(sx, rr["P4D_MC_by_s"], yerr=rr["P4D_MC_se_by_s"], fmt=fmt, color=col,
+                    lw=1.6, ms=4.5, capsize=2.0, label=lbl)
+    ax.axhspan(-0.02, 0.06, color="#F3E5E5", alpha=0.65)
+    ax.text(11.15, 0.072, "Pruned dead IR slices\n" + r"($K^*=0,\;\beta_{\mathrm{hex}}=0$)",
+            ha="right", va="bottom", fontsize=7.6, color=C_RED,
+            bbox=dict(facecolor="white", alpha=0.88, edgecolor="none", pad=0.8))
     ax.set_xlabel(r"Fifth-dimensional slice index $s$")
-    ax.set_ylabel(r"Measured horizontal plaquette $\langle P_h(s)\rangle_{\mathrm{MC}}$")
-    ax.set_ylim(-0.04, 0.86)
-    ax.set_xlim(-0.4, 11.5)
+    ax.set_ylabel(r"Measured 6-link plaquette $\langle P_{\mathrm{hex}}(s)\rangle_{\mathrm{MC}}$")
+    ax.set_ylim(-0.04, 1.24)
+    ax.set_xlim(-0.4, 11.4)
     ax.grid(True)
-    ax.legend(loc="upper right", fontsize=7.7)
-    ax.set_title("(d) Non-Perturbative Plaquette Cliff ($L=4$ vs. $L=6$)")
+    ax.legend(loc="upper right", fontsize=6.7, framealpha=0.95)
+    ax.set_title(r"(d) Direct $A_4$ Plaquette Cliff: Living vs. Frozen & Route-#2 UV Skin")
 
     out = FIG_DIR / "fig01_warped_5d_mc_wall.png"
     fig.savefig(out, dpi=300)
@@ -833,10 +868,197 @@ def make_fig05():
     print("Saved", out)
 
 
+# ==============================================================================
+# FIGURE 6: Unified Zero-Witness-B Two-Component Living Vacuum (UV Slab + Throat)
+# ==============================================================================
+def make_fig06():
+    fig, axes = plt.subplots(2, 2, figsize=(13.8, 9.4), dpi=300)
+    fig.subplots_adjust(left=0.072, right=0.930, top=0.922, bottom=0.072, wspace=0.28, hspace=0.33)
+    fig.suptitle(
+        r"Unified Two-Component Living Geometry: Flat $N_{\mathrm{UV}}=9$ UV Slab + Warped $\mathrm{AdS}_5$ IR Throat (Zero Witness-B)",
+        fontsize=12.2, fontweight="bold", y=0.975, color="#111111"
+    )
+
+    p1 = d87["part1_unified_19slice_a4_mc"]["runs"]
+    p2 = d87["part2_banach_fixed_point_and_unified_scorecard"]
+    p3 = d87["part3_gauge_leakage_vs_sequestering_audit"]
+    sc = p2["unified_07c_07d_scorecard"]
+
+    # Panel (a): Single 19-slice unified 5D A_4 MC profile (Living vs Frozen)
+    ax = axes[0, 0]
+    s_idx = np.arange(19)
+    k_l3_3s = np.mean([p1[f"Live19_SelfFed_L3_s{i}_Cold"]["K_all_19"] for i in (1, 2, 3)], axis=0)
+    k_l4 = np.array(p1["Live19_SelfFed_L4_Cold"]["K_all_19"])
+    k_b10 = np.array(p1["Live19_S3b_1x55bar_b0_10_L4"]["K_all_19"])
+    k_junc = np.array(p1["Live19_Junc_w1p00_L3"]["K_all_19"])
+    k_froz = np.array(p1["Frozen19_Control_L4"]["K_all_19"])
+
+    ax.axvspan(-0.5, 8.5, color="#EBF3FA", alpha=0.55, zorder=0)
+    ax.axvspan(8.5, 14.5, color="#EDF7ED", alpha=0.55, zorder=0)
+    ax.axvspan(14.5, 18.5, color="#FCEAEA", alpha=0.50, zorder=0)
+    ax.axvline(8.5, color="#222222", ls="--", lw=1.2, zorder=2)
+    ax.axvline(13.5, color=C_RED, ls=":", lw=1.2, zorder=2)
+    ax.axvline(14.5, color=C_GREEN, ls=":", lw=1.2, zorder=2)
+
+    ax.plot(s_idx, k_froz, "--s", color=C_GRAY, lw=1.7, ms=4.2, zorder=3,
+            label=r"Frozen ($\dot{K}=0,\;L=4$): $N_{\mathrm{th}}=10$ (SK-kill)")
+    ax.plot(s_idx, k_l3_3s, "-o", color=C_NAVY, lw=2.2, ms=4.6, zorder=5,
+            label=r"Min. $S_{3b}$ Self-Fed ($L=3$, 3-seed): $N_{\mathrm{th}}=5$")
+    ax.plot(s_idx, k_l4, "--^", color=C_TEAL, lw=1.7, ms=4.5, zorder=5,
+            label=r"Min. $S_{3b}$ Self-Fed ($L=4$): $N_{\mathrm{th}}=5$")
+    ax.plot(s_idx, k_b10, "-D", color=C_GREEN, lw=2.0, ms=4.6, zorder=6,
+            label=r"$S_{3b}+1(\mathbf{5}+\bar{\mathbf{5}})$ ($b_0=10,\;L=4$): $N_{\mathrm{th}}=6$")
+    ax.plot(s_idx, k_junc, ":v", color=C_PURPLE, lw=1.6, ms=4.0, zorder=4,
+            label=r"Junction $w_{\mathrm{junc}}=1.0$ ($\Delta\Sigma K_{\mathrm{UV}}=-0.50\%$)")
+
+    ax.annotate("Junction\n$s=8\\leftrightarrow 9$", xy=(8.5, 2.38), xytext=(6.2, 2.52),
+                fontsize=7.8, fontweight="bold", color="#222222", ha="center",
+                arrowprops=dict(arrowstyle="->", color="#222222", lw=0.9))
+    ax.text(16.5, 0.92, "Razor-sharp\nIR cliffs\n$b_0=32/3\\to 5$\n$b_0=10\\to 6$",
+            ha="center", va="center", fontsize=7.4, color=C_RED, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=C_RED, lw=0.8, alpha=0.92))
+    ax.set_xlabel("Unified 5th-dimension slice index $s$ (0\u20138: UV slab; 9\u201318: warped throat)")
+    ax.set_ylabel(r"Living coupling $K_h(s)$")
+    ax.set_xlim(-0.5, 18.5)
+    ax.set_ylim(-0.10, 3.22)
+    ax.grid(True)
+    ax.legend(loc="lower left", fontsize=6.7, framealpha=0.95)
+    ax.set_title(r"(a) Unified 19-Slice 5D $A_4$ MC Profile: Living vs. Frozen")
+
+    # Panel (b): Closed-Loop Banach Contraction Fixed Point M_PQ <-> (mu_U, alpha_U^-1)
+    ax = axes[0, 1]
+    tr_lo = p2["banach_low_pdg2024"]["trace"]
+    tr_hi = p2["banach_high_pdg2024"]["trace"]
+    it_x = np.arange(len(tr_lo) + 1)
+    m_lo = [tr_lo[0]["M_PQ_in_GeV"]] + [r["M_PQ_cont_out_GeV"] for r in tr_lo]
+    m_hi = [tr_hi[0]["M_PQ_in_GeV"]] + [r["M_PQ_cont_out_GeV"] for r in tr_hi]
+
+    ax.axhspan(2.0e11, 1.8e12, color="#DDF3E4", alpha=0.55, label=r"B4 axion DM window ($R_{\mathrm{top}}\in[2,6]$)")
+    ax.axhline(sc["paper_07c_cosmology_axion_sector"]["post_inflationary_H_inf_GeV"], color=C_RED, ls="--", lw=1.4,
+               label=r"$H_{\mathrm{postInf}}=6.42\times 10^{12}\,\mathrm{GeV}$ ceiling")
+    ax.axhline(sc["paper_07c_cosmology_axion_sector"]["minimal_S3b_refined2x_ka1p48_M_PQ_GeV"], color=C_TEAL, ls=":", lw=1.5,
+               label=r"$2\times$-refined MC ($ka_5=1.48$): $3.22\times 10^{12}$")
+    ax.axhline(sc["paper_07c_cosmology_axion_sector"]["b0_10_1x55bar_coarse_M_PQ_GeV"], color=C_GREEN, ls="-.", lw=1.4,
+               label=r"$b_0=10$ coarse $N_{\mathrm{th}}=6$: $7.29\times 10^{11}$")
+    ax.semilogy(it_x, m_lo, "-o", color=C_NAVY, lw=2.1, ms=5.5, zorder=6,
+                label=r"Min. $S_{3b}$ FP from $10^9\,\mathrm{GeV}$ ($|\rho|=0.090$)")
+    ax.semilogy(it_x, m_hi, "-s", color=C_AMBER, lw=1.9, ms=5.0, zorder=5,
+                label=r"Min. $S_{3b}$ FP from $10^{14}\,\mathrm{GeV}$")
+
+    fp_val = sc["paper_07c_cosmology_axion_sector"]["minimal_S3b_continuum_M_PQ_FP_GeV"]
+    ax.annotate(
+        f"Unique $S_{{3b}}$ Continuum FP\n"
+        f"$M_{{\\mathrm{{PQ}}}}^{{\\mathrm{{cont}}}} = 1.112\\times 10^{{12}}\\,\\mathrm{{GeV}}$\n"
+        f"$k_{{\\mathrm{{UV}}}}$-inv. err $< 3\\times 10^{{-15}}$",
+        xy=(4.0, fp_val), xytext=(3.65, 2.2e10), ha="center", va="center",
+        fontsize=7.6, color=C_NAVY, fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.35", fc="#EEF5FA", ec=C_NAVY, lw=0.9),
+        arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.1),
+    )
+    ax.set_xlabel("Closed-loop iteration $n$ (0: initial guess; 1\u20137: $S_{3b}$ 2-loop + throat)")
+    ax.set_ylabel(r"Emergent PQ / seesaw scale $M_{\mathrm{PQ}}$ [GeV]")
+    ax.set_xlim(-0.2, 7.2)
+    ax.set_ylim(5e8, 3.2e15)
+    ax.grid(True, which="both", alpha=0.55)
+    ax.legend(loc="upper right", fontsize=6.7, framealpha=0.95)
+    ax.set_title(r"(b) Closed-Loop Banach Fixed Point $M_{\mathrm{PQ}} \leftrightarrow (\mu_U,\alpha_U^{-1})$")
+
+    # Panel (c): Brutally Honest Gauge-Leakage Audit (w_th in [0, 1])
+    ax = axes[1, 0]
+    w_scan = p3["w_th_scan"]
+    ws = np.array([r["w_th"] for r in w_scan])
+    aem = np.array([r["inv_alpha_em_0"] for r in w_scan])
+    als = np.array([r["alpha_s_MZ"] for r in w_scan])
+
+    codata = 137.036
+    ax.axhspan(codata * (1 - 0.0272), codata * (1 + 0.0272), color="#DDF3E4", alpha=0.65, zorder=0)
+    ax.axhline(codata, color=C_GREEN, ls="--", lw=1.2, zorder=1)
+    l1, = ax.plot(ws, aem, "-o", color=C_NAVY, lw=2.2, ms=4.8, zorder=5,
+                  label=r"$\alpha_{\mathrm{EM}}^{-1}(0)$ vs. throat leakage $w_{\mathrm{th}}$")
+    ax.set_xlabel(r"Throat gauge zero-mode penetration weight $w_{\mathrm{th}}$ ($0$: sequestered; $1$: shared)")
+    ax.set_ylabel(r"$\alpha_{\mathrm{EM}}^{-1}(0)$ (Flat $N_{\mathrm{UV}}=9 + w_{\mathrm{th}}\cdot\mathrm{Throat}$)", color=C_NAVY)
+    ax.tick_params(axis="y", colors=C_NAVY)
+    ax.set_xlim(-0.03, 1.04)
+    ax.set_ylim(128, 232)
+    ax.grid(True)
+
+    ax2 = ax.twinx()
+    ax2.axhline(0.1180, color=C_RED, ls=":", lw=1.2, zorder=1)
+    l2, = ax2.plot(ws, als, "--s", color=C_RED, lw=1.8, ms=4.5, zorder=4,
+                   label=r"$\alpha_s(M_Z)$ (PDG target $0.1180$)")
+    ax2.set_ylabel(r"Strong coupling $\alpha_s(M_Z)$", color=C_RED)
+    ax2.tick_params(axis="y", colors=C_RED)
+    ax2.set_ylim(0.020, 0.195)
+
+    ax.annotate("Naive shared bulk $w_{\\mathrm{th}}=1$\nHARD FALSIFIED\n($\\alpha_{\\mathrm{EM}}^{-1}=206.03,\\;\\alpha_s=0.0291$)",
+                xy=(1.0, 206.03), xytext=(0.66, 217.0), ha="center", va="center",
+                fontsize=7.4, color=C_RED, fontweight="bold", zorder=10,
+                bbox=dict(boxstyle="round,pad=0.30", fc="#FFF5F5", ec=C_RED, lw=0.9),
+                arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.1))
+    ax.annotate("Sequestered / evanescent\n$w_{\\mathrm{th}}\\in[0,0.06]$ EM PASS\n($w=0.01$: $+0.10\\%$ EM, $+0.96\\%\\;\\alpha_s$)",
+                xy=(0.01, 137.18), xytext=(0.73, 160.0), ha="center", va="center",
+                fontsize=7.3, color=C_GREEN, fontweight="bold", zorder=10,
+                bbox=dict(boxstyle="round,pad=0.30", fc="#F0FDF4", ec=C_GREEN, lw=0.9),
+                arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.0, connectionstyle="arc3,rad=-0.10"))
+    ax.legend([l1, l2], [l1.get_label(), l2.get_label()], loc="upper left", fontsize=6.9, framealpha=0.96)
+    ax.set_title(r"(c) Brutally Honest Gauge-Leakage Audit ($w_{\mathrm{th}}=1$ Falsified)")
+
+    # Panel (d): Scale Separation & UV-Slab Proton-Decay Protection
+    ax = axes[1, 1]
+    cats = [
+        "Single-Wall\nActive $S_{4A}$",
+        "Legacy Wit-B\nWarped $N_5=6$",
+        "Frozen 19-Slice\nControl ($\\dot{K}=0$)",
+        "Two-Comp.\nLiving Vacuum",
+    ]
+    # Exact log10(M/GeV) scales from exp_lp085 & exp_lp087:
+    # Single-wall S4A: N5=3 -> kL1=5.938 -> M_wall=5.37e15 GeV (but Landau pole in QCD!)
+    # Legacy Wit-B: N5=6 -> M_PQ=7.292e11 GeV
+    # Frozen 19-sl: N_th=10 -> M_PQ=5.075e6 GeV
+    # Two-Comp FP: mu_U=2.165e16 GeV, M_PQ_cont=1.112e12 GeV
+    m_xy = [math.log10(2.0402116e18 * math.exp(-5.937738)), math.log10(7.29219e11),
+            math.log10(5.0746e6), math.log10(2.1648e16)]
+    m_pq = [math.log10(2.0402116e18 * math.exp(-5.937738)), math.log10(7.29219e11),
+            math.log10(5.0746e6), math.log10(1.1121e12)]
+    xb = np.arange(len(cats))
+    bw = 0.34
+    ax.axhspan(math.log10(2.0e11), math.log10(1.8e12), color="#DDF3E4", alpha=0.55,
+               label=r"B4 axion DM + $M_1$ window")
+    ax.axhline(math.log10(3.0e15), color=C_NAVY, ls="--", lw=1.3,
+               label=r"4D Super-K floor ($M_{X,Y}\gtrsim 3\times 10^{15}\,\mathrm{GeV}$)")
+    ax.bar(xb - bw / 2, m_xy, width=bw, color=C_NAVY, edgecolor="black", lw=0.7, alpha=0.90,
+           label=r"$\log_{10}(M_{X,Y}/\mathrm{GeV})$ (Proton decay)")
+    ax.bar(xb + bw / 2, m_pq, width=bw, color=C_GREEN, edgecolor="black", lw=0.7, alpha=0.88,
+           label=r"$\log_{10}(M_{\mathrm{PQ}}/\mathrm{GeV})$ (Axion / seesaw)")
+
+    badges = [
+        (0, m_xy[0] + 0.35, "KILL\n(Landau pole)", C_RED),
+        (1, m_xy[1] + 0.35, "LEGACY\n(Wit-B req.)", C_AMBER),
+        (2, m_xy[2] + 0.35, "KILL\n(Frozen $N_{\\mathrm{th}}=10$)", C_RED),
+        (3, m_xy[3] + 0.35, "PASS (0 Wit-B)\n$1.44\\times 10^{17}\\times$ boost", C_GREEN),
+    ]
+    for xi, yi, txt, col in badges:
+        ax.text(xi, yi, txt, ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=col)
+
+    ax.set_xticks(xb)
+    ax.set_xticklabels(cats, fontsize=8.0)
+    ax.set_ylabel(r"Energy scale $\log_{10}(M/\mathrm{GeV})$")
+    ax.set_ylim(4.0, 20.6)
+    ax.grid(True, axis="y")
+    ax.legend(loc="lower left", fontsize=6.9, framealpha=0.95)
+    ax.set_title(r"(d) Two-Component Scale Separation & UV-Slab Proton Protection")
+
+    out = FIG_DIR / "fig06_two_component_living_unification.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    print("Saved", out)
+
+
 if __name__ == "__main__":
     make_fig01()
     make_fig02()
     make_fig03()
     make_fig04()
     make_fig05()
-    print("ALL 5 FIGURES GENERATED SUCCESSFULLY.")
+    make_fig06()
+    print("ALL 6 FIGURES GENERATED SUCCESSFULLY.")

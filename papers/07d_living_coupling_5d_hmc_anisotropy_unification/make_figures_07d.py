@@ -26,6 +26,8 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 d83 = json.load(open(RESULTS_DIR / "exp_lp083_results.json"))
 d84 = json.load(open(RESULTS_DIR / "exp_lp084_results.json"))
+d85 = json.load(open(RESULTS_DIR / "exp_lp085_results.json"))
+d87 = json.load(open(RESULTS_DIR / "exp_lp087_results.json"))
 audit = json.load(open(PAPER_DIR / "supplemental_audit_07d.json"))
 
 # Palette (white-background PRD/JHEP publication identity)
@@ -630,9 +632,13 @@ def make_fig05() -> None:
     cs = pd["S3b_conv48_complete_showdown"]
     sb = pd["systematics_budget_complete"]
     s4a_w6 = pd["S4A_consistent_confining_nW14_scan"]["ahc_1p0"]["warped_N6_b0_24over3_exact_plus_orb"]
+    r85_rows = {r["name"]: r for r in d85["part3_paper07d_table11_S4A_showdown"]["showdown_rows"]}
+    r85_iso = r85_rows["Direct_A4_5D_MC_L4_3seed_Mean"]
+    r85_r2p3 = r85_rows["Direct_A4_5D_MC_L4_Route2P3"]
+    r85_r2p3u = r85_rows["Direct_A4_5D_MC_L4_R2P3_Unq19"]
     codata = 137.036
 
-    # (a) Governing longest-run stationary perturbative window [11.50, 17.66] (P4D vs pert. P_h) + Pure-4D 128-ep + Warped S4A
+    # (a) Governing longest-run stationary perturbative window [11.50, 17.66] vs Direct 5D A_4 Warped MC
     ax = fig.add_subplot(gs_top[0, 0])
     xi_tags = [
         ("11.5\n(256 ep)", "SU5_conv_xi11.50_256ep"),
@@ -643,37 +649,40 @@ def make_fig05() -> None:
         ("17.7\n(128 ep)", "SU5_conv_xi17.66_128ep"),
         ("17.7\n(P4D 128)", "SU5_conv_Pure4D_xi17.66_128ep"),
     ]
-    xb = np.arange(len(xi_tags) + 1)
-    v_p4d = [cs[t]["down_P4d_plus_orb"]["inv_alpha_em_0"] for _, t in xi_tags] + [s4a_w6["inv_alpha_em_0"]]
+    xb = np.arange(len(xi_tags) + 2)
+    v_p4d = (
+        [cs[t]["down_P4d_plus_orb"]["inv_alpha_em_0"] for _, t in xi_tags]
+        + [r85_iso["inv_alpha_EM0_orb"], r85_r2p3["inv_alpha_EM0_orb"]]
+    )
     # Exclude non-perturbative measured-P_h (alpha_s > 0.5 at xi=11.5) from solid perturbative diamonds
     v_phm = [
         cs[t]["down_Ph_meas_plus_orb"]["inv_alpha_em_0"]
         if (cs[t]["down_Ph_meas_plus_orb"] and not cs[t]["nonpert_Ph_meas_as_gt_0p5"]) else np.nan
         for _, t in xi_tags
-    ] + [np.nan]
-    cols_a = [NAVY] * 6 + [TEAL, PURPLE]
+    ] + [np.nan, np.nan]
+    cols_a = [NAVY] * 6 + [TEAL, PURPLE, GREEN]
 
     slab_q = sb["flat_pert_slab_quadrature_pct"] / 100.0
     w6_q = sb["warped_s4a_core_quadrature_pct"] / 100.0
     ax.axhspan(codata * (1 - slab_q), codata * (1 + slab_q), color=SLATE, alpha=0.11, label=f"Flat pert. $\\geq\\pm {sb['flat_pert_slab_quadrature_pct']:.1f}\\%$ floor")
-    ax.axhspan(codata * (1 - w6_q), codata * (1 + w6_q), color=PURPLE, alpha=0.14, label=f"Warped $\\pm {sb['warped_s4a_core_quadrature_pct']:.2f}\\%$ (W6 outside)")
+    ax.axhspan(codata * (1 - w6_q), codata * (1 + w6_q), color=PURPLE, alpha=0.14, label=f"Warped $\\pm {sb['warped_s4a_core_quadrature_pct']:.2f}\\%$ ($A_4$ Iso out)")
     ax.axhline(codata, color="#0F172A", ls="--", lw=1.2, zorder=4, label="CODATA $137.036$")
-    ax.bar(xb, v_p4d, width=0.56, color=cols_a, alpha=0.88, zorder=3, label="4D curve $P_{4\\mathrm{D}}(g_0^2)$ (+orb)")
-    ax.scatter(xb[:-1], v_phm[:-1], color=AMBER, marker="D", s=34, zorder=6, edgecolors="#1E293B", linewidths=0.5, label="Pert. meas. $P_h^{\\mathrm{mean}}$ ($\\alpha_s\\leq 0.5$)")
+    ax.bar(xb, v_p4d, width=0.58, color=cols_a, alpha=0.88, zorder=3, label="Flat $P_{4\\mathrm{D}}$ / Direct $A_4$ MC (+orb)")
+    ax.scatter(xb[:-2], v_phm[:-2], color=AMBER, marker="D", s=32, zorder=6, edgecolors="#1E293B", linewidths=0.5, label="Pert. meas. $P_h^{\\mathrm{mean}}$ ($\\alpha_s\\leq 0.5$)")
     for i, v in enumerate(v_p4d):
         err = 100.0 * (v - codata) / codata
-        y_txt = v + 0.9 if not (131.0 <= v <= 136.5) else 138.0
-        ax.text(i, y_txt, f"{v:.1f}\n({err:+.1f}%)", ha="center", va="bottom", fontsize=5.9, fontweight="bold",
-                zorder=9, bbox=dict(facecolor="white", alpha=0.90, edgecolor="none", pad=0.4))
+        y_txt = v + 0.9 if not (131.0 <= v <= 136.8) else 138.2
+        ax.text(i, y_txt, f"{v:.1f}\n({err:+.1f}%)", ha="center", va="bottom", fontsize=5.5, fontweight="bold",
+                zorder=9, bbox=dict(facecolor="white", alpha=0.90, edgecolor="none", pad=0.35))
     ax.set_xticks(xb)
-    ax.set_xticklabels([l for l, _ in xi_tags] + ["W6\n($S_{4A}$)"], fontsize=6.1)
-    ax.set_ylim(108, 174)
+    ax.set_xticklabels([l for l, _ in xi_tags] + ["$A_4$ Iso\n(W6)", "$A_4$ R2\n$P_3$(W6)"], fontsize=5.7)
+    ax.set_ylim(108, 175)
     ax.set_ylabel("Predicted $\\alpha_{\\mathrm{EM}}^{-1}(0)$ (+orb)")
-    ax.set_title("(a) Governing Perturbative Window ($b_0{=}32/3$) vs. Warped $S_{4A}$ ($b_0{=}8$)", fontweight="bold", pad=6)
+    ax.set_title("(a) Flat $N_5{=}9$ ($b_0{=}32/3$) vs. Direct $A_4$ Warped $S_{4A}$ ($b_0{=}8$)", fontweight="bold", pad=6)
     ax.grid(True, axis="y")
-    ax.legend(loc="upper left", ncol=2, frameon=True, framealpha=0.92, fontsize=5.7)
+    ax.legend(loc="upper left", ncol=2, frameon=True, framealpha=0.92, fontsize=5.5)
 
-    # (b) Joint (sin^2 theta_W, alpha_s) trajectory across governing stationary window vs Warped S4A
+    # (b) Joint (sin^2 theta_W, alpha_s) trajectory across governing stationary window vs Direct A_4 Warped S_4A
     ax = fig.add_subplot(gs_top[0, 1])
     traj_tags = ["SU5_conv_xi11.50_256ep", "SU5_conv_xi12.50_128ep", "SU5_conv_xi13.39_128ep",
                  "SU5_conv_xi14.64", "SU5_conv_xi16.20", "SU5_conv_xi17.66_128ep"]
@@ -684,29 +693,36 @@ def make_fig05() -> None:
 
     ax.axvline(0.23122, color=SLATE, ls=":", lw=0.9)
     ax.axhline(0.1180, color=SLATE, ls=":", lw=0.9)
-    ax.plot(s2_p4, as_p4, color=NAVY, lw=1.6, marker="o", ms=5.2, zorder=5, label="Governing Full-5D $P_{4\\mathrm{D}}$ ($\\xi=11.5\\to 17.7$)")
-    ax.plot(s2_pm, as_pm, color=AMBER, lw=1.4, ls="--", marker="D", ms=4.5, zorder=5, label="Pert. meas. $P_h$ ($\\xi=12.5\\to 17.7$)")
+    ax.plot(s2_p4, as_p4, color=NAVY, lw=1.6, marker="o", ms=5.0, zorder=5, label="Governing Full-5D $P_{4\\mathrm{D}}$ ($\\xi=11.5\\to 17.7$)")
+    ax.plot(s2_pm, as_pm, color=AMBER, lw=1.4, ls="--", marker="D", ms=4.3, zorder=5, label="Pert. meas. $P_h$ ($\\xi=12.5\\to 17.7$)")
     p4d_17 = cs["SU5_conv_Pure4D_xi17.66_128ep"]["down_P4d_plus_orb"]
-    ax.scatter([p4d_17["sin2_thetaW_MZ"]], [p4d_17["alpha_s_MZ"]], color=TEAL, marker="^", s=58, zorder=6, edgecolors="#1E293B", linewidths=0.5, label="128-ep Pure-4D $\\xi=17.7$ (drift)")
-    ax.scatter([s4a_w6["sin2_thetaW_MZ"]], [s4a_w6["alpha_s_MZ"]], color=PURPLE, marker="X", s=68, zorder=6, edgecolors="#1E293B", linewidths=0.5, label="Warped $N_5{=}6$ ($S_{4A}, b_0{=}8$)")
-    ax.scatter([0.23122], [0.1180], color="#FACC15", marker="*", s=165, zorder=7, edgecolors="#0F172A", linewidths=0.8, label="Adopted Target (0.23122, 0.1180)")
+    ax.scatter([p4d_17["sin2_thetaW_MZ"]], [p4d_17["alpha_s_MZ"]], color=TEAL, marker="^", s=56, zorder=6, edgecolors="#1E293B", linewidths=0.5, label="128-ep Pure-4D $\\xi=17.7$ (drift)")
+    ax.scatter([r85_iso["sin2W_MZ_orb"]], [r85_iso["alpha_s_MZ_orb"]], color=PURPLE, marker="X", s=70, zorder=6, edgecolors="#1E293B", linewidths=0.5, label="Direct $A_4$ Iso MC ($S_{4A}$, FALSIFIED)")
+    ax.scatter([r85_r2p3["sin2W_MZ_orb"], r85_r2p3u["sin2W_MZ_orb"]], [r85_r2p3["alpha_s_MZ_orb"], r85_r2p3u["alpha_s_MZ_orb"]],
+               color=GREEN, marker="P", s=64, zorder=7, edgecolors="#1E293B", linewidths=0.5, label="Direct $A_4$ R2-$P_3$ ($\\pm$Unq, WitB W6)")
+    ax.scatter([0.23122], [0.1180], color="#FACC15", marker="*", s=165, zorder=8, edgecolors="#0F172A", linewidths=0.8, label="Adopted Target (0.23122, 0.1180)")
 
-    ax.annotate("$\\xi=13.4$ ($P_3$)", xy=(s2_p4[2], as_p4[2]), xytext=(0.2266, 0.152),
-                fontsize=6.7, color=NAVY, fontweight="bold", arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.8))
-    ax.annotate("$\\xi=14.6$", xy=(s2_p4[3], as_p4[3]), xytext=(0.2286, 0.086),
-                fontsize=6.7, color=NAVY, fontweight="bold", arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.8))
-    ax.annotate("Warped $S_{4A}$ (exact $b_0{=}8$):\n$\\alpha_s = 0.1746$ ($+48.0\\%$)\n& fails $\\pm 2.72\\%$ / $\\pm 3.13\\%$",
-                xy=(s4a_w6["sin2_thetaW_MZ"], s4a_w6["alpha_s_MZ"]), xytext=(0.2255, 0.224),
-                fontsize=6.6, color=PURPLE, fontweight="bold", ha="center",
-                bbox=dict(facecolor="white", alpha=0.80, edgecolor="none", pad=0.5),
+    ax.annotate("$\\xi=13.4$ ($P_3$)", xy=(s2_p4[2], as_p4[2]), xytext=(0.2248, 0.157),
+                fontsize=6.3, color=NAVY, fontweight="bold", arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.8))
+    ax.annotate("$\\xi=14.6$", xy=(s2_p4[3], as_p4[3]), xytext=(0.2292, 0.082),
+                fontsize=6.3, color=NAVY, fontweight="bold", arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.8))
+    ax.annotate("Direct $A_4$ Iso ($b_0{=}8$):\n$\\alpha_U^{-1}=18.96\\leq 19.50$ FALSIFIED\n$\\alpha_s=0.1768$ ($+49.9\\%$)\nTrue $S_{4A}$ UV ($N_5{=}3$): Landau",
+                xy=(r85_iso["sin2W_MZ_orb"], r85_iso["alpha_s_MZ_orb"]), xytext=(0.2286, 0.224),
+                fontsize=6.1, color=PURPLE, fontweight="bold", ha="center",
+                bbox=dict(facecolor="white", alpha=0.88, edgecolor="#CBD5E1", lw=0.6, pad=1.8),
                 arrowprops=dict(arrowstyle="->", color=PURPLE, lw=0.85))
-    ax.set_xlim(0.2100, 0.2375)
+    ax.annotate("R2-$P_3$ UV skin\n(WitB W6: $0.119$)",
+                xy=(r85_r2p3["sin2W_MZ_orb"], r85_r2p3["alpha_s_MZ_orb"]), xytext=(0.2328, 0.153),
+                fontsize=6.1, color=GREEN, fontweight="bold", ha="center",
+                bbox=dict(facecolor="white", alpha=0.86, edgecolor="none", pad=0.6),
+                arrowprops=dict(arrowstyle="->", color=GREEN, lw=0.85))
+    ax.set_xlim(0.2100, 0.2378)
     ax.set_ylim(0.070, 0.278)
     ax.set_xlabel("Electroweak mixing angle $\\sin^2\\theta_W(M_Z)$")
     ax.set_ylabel("Strong coupling $\\alpha_s(M_Z)$")
     ax.set_title("(b) Joint Electroweak & Strong Coupling Trajectory at $M_Z$", fontweight="bold", pad=6)
     ax.grid(True)
-    ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=5.8)
+    ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=5.4)
 
     # (c) Native Audited Theory Systematic Budget (governing stationary window [11.50, 17.66]; stored 1:1 in JSON!)
     ax = fig.add_subplot(gs_bot[0, 0])
@@ -751,32 +767,210 @@ def make_fig05() -> None:
     s4a_05 = pd["S4A_consistent_confining_nW14_scan"]["ahc_0p5"]["warped_N6_b0_24over3_exact_plus_orb"]["inv_alpha_em_0"]
 
     sens_items = [
+        ("W6-$S_{4A}$: Direct $A_4$ R2-$P_3$ (WitB)", 100 * (r85_r2p3["inv_alpha_EM0_orb"] - base_w6) / codata, GREEN),
+        ("W6-$S_{4A}$: Direct $A_4$ Iso MC ($L{=}4$)", 100 * (r85_iso["inv_alpha_EM0_orb"] - base_w6) / codata, PURPLE),
         ("$S_{3b}$: $b_0^{\\mathrm{GUT}}$ $32/3\\to 55/3$ (YM)", 100 * (s3_uv["orb_pi_over_9__b0_55over3_pureYM"]["conv48_P3_down_orb"]["inv_alpha_em_0"] - base_p3) / codata, CRIMSON),
         ("$S_{3b}$: $b_0^{\\mathrm{GUT}}$ $32/3\\to 22/3$", 100 * (s3_uv["orb_pi_over_9__b0_22over3"]["conv48_P3_down_orb"]["inv_alpha_em_0"] - base_p3) / codata, AMBER),
         ("$S_{3b}$: $b_0^{\\mathrm{GUT}}$ $32/3\\to 31/3$ (084)", 100 * (s3_uv["orb_pi_over_9__b0_31over3_proxy"]["conv48_P3_down_orb"]["inv_alpha_em_0"] - base_p3) / codata, "#2563EB"),
         ("$S_{3b}$: Orbifold $\\pi/9 \\to 2\\pi/9$", 100 * (s3_uv["orb_2pi_over_9__b0_32over3_exact"]["conv48_P3_down_orb"]["inv_alpha_em_0"] - base_p3) / codata, NAVY),
-        ("W6-$S_{4A}$: Orbifold $\\pi/6 \\to 2\\pi/6$", 100 * (w6_orb["orb_2pi_over_6__b0_24over3_exact"]["down_orb"]["inv_alpha_em_0"] - base_w6) / codata, PURPLE),
+        ("W6-$S_{4A}$: Orbifold $\\pi/6 \\to 2\\pi/6$", 100 * (w6_orb["orb_2pi_over_6__b0_24over3_exact"]["down_orb"]["inv_alpha_em_0"] - base_w6) / codata, "#9333EA"),
         ("W6-$S_{4A}$: $b_0^{\\mathrm{GUT}}$ $8\\to 23/3$ (prx)", 100 * (w6_orb["orb_pi_over_6__b0_23over3_proxy"]["down_orb"]["inv_alpha_em_0"] - base_w6) / codata, TEAL),
-        ("W6-$S_{4A}$: $\\alpha_{\\mathrm{hc}}(\\Lambda_{\\mathrm{IR}})$ $1.0\\to\\pi$", 100 * (s4a_pi - base_w6) / codata, GREEN),
+        ("W6-$S_{4A}$: $\\alpha_{\\mathrm{hc}}(\\Lambda_{\\mathrm{IR}})$ $1.0\\to\\pi$", 100 * (s4a_pi - base_w6) / codata, "#0F766E"),
         ("W6-$S_{4A}$: $\\alpha_{\\mathrm{hc}}(\\Lambda_{\\mathrm{IR}})$ $1.0\\to 0.5$", 100 * (s4a_05 - base_w6) / codata, SLATE),
     ]
     yd = np.arange(len(sens_items))
     vd = [v[1] for v in sens_items]
     ax.axvline(0.0, color="#0F172A", lw=0.9)
-    ax.barh(yd, vd, height=0.58, color=[v[2] for v in sens_items], alpha=0.9)
+    ax.barh(yd, vd, height=0.60, color=[v[2] for v in sens_items], alpha=0.9)
     for i, v in enumerate(vd):
-        off = 0.14 if v >= 0 else -0.14
+        off = 0.16 if v >= 0 else -0.16
         ha = "left" if v >= 0 else "right"
-        ax.text(v + off, i, f"{v:+.2f}%", va="center", ha=ha, fontsize=6.6, fontweight="bold")
+        ax.text(v + off, i, f"{v:+.2f}%", va="center", ha=ha, fontsize=6.2, fontweight="bold")
     ax.set_yticks(yd)
-    ax.set_yticklabels([v[0] for v in sens_items], fontsize=6.7)
+    ax.set_yticklabels([v[0] for v in sens_items], fontsize=6.3)
     ax.invert_yaxis()
-    ax.set_xlim(-6.8, 3.3)
+    ax.set_xlim(-6.8, 7.6)
     ax.set_xlabel("Fractional shift $\\Delta\\alpha_{\\mathrm{EM}}^{-1}(0)/137.036$ (%)")
-    ax.set_title("(d) UV Matching & $S_{4A}$ (Exact $b_0{=}8$) Sensitivity", fontweight="bold", pad=6)
+    ax.set_title("(d) Direct $A_4$ MC & UV Matching Sensitivity", fontweight="bold", pad=6)
     ax.grid(True, axis="x")
 
     save_rgb(fig, "fig05_living_slab_alpha_em_and_systematics.png")
+
+
+# ==============================================================================
+# FIGURE 6: Unified Zero-Witness-B Two-Component Living Vacuum (UV Slab + Throat)
+# ==============================================================================
+def make_fig06() -> None:
+    fig, axes = plt.subplots(2, 2, figsize=(12.4, 8.6))
+    fig.subplots_adjust(left=0.072, right=0.930, top=0.915, bottom=0.075, wspace=0.29, hspace=0.34)
+    fig.suptitle(
+        "Unified Two-Component Living Geometry: Flat $N_{\\mathrm{UV}}=9$ UV Slab + Warped $\\mathrm{AdS}_5$ IR Throat (Zero Witness-B)",
+        fontsize=11.0, fontweight="bold", y=0.968,
+    )
+
+    p1 = d87["part1_unified_19slice_a4_mc"]["runs"]
+    p2 = d87["part2_banach_fixed_point_and_unified_scorecard"]
+    p3 = d87["part3_gauge_leakage_vs_sequestering_audit"]
+    sc = p2["unified_07c_07d_scorecard"]
+
+    # (a) Single 19-slice 5D A_4 MC profile (Living vs Frozen)
+    ax = axes[0, 0]
+    s_idx = np.arange(19)
+    k_l3_3s = np.mean([p1[f"Live19_SelfFed_L3_s{i}_Cold"]["K_all_19"] for i in (1, 2, 3)], axis=0)
+    k_l4 = np.array(p1["Live19_SelfFed_L4_Cold"]["K_all_19"])
+    k_b10 = np.array(p1["Live19_S3b_1x55bar_b0_10_L4"]["K_all_19"])
+    k_junc = np.array(p1["Live19_Junc_w1p00_L3"]["K_all_19"])
+    k_froz = np.array(p1["Frozen19_Control_L4"]["K_all_19"])
+
+    ax.axvspan(-0.5, 8.5, color="#EFF6FF", alpha=0.65, zorder=0)
+    ax.axvspan(8.5, 14.5, color="#ECFDF5", alpha=0.60, zorder=0)
+    ax.axvspan(14.5, 18.5, color="#FEF2F2", alpha=0.55, zorder=0)
+    ax.axvline(8.5, color="#0F172A", ls="--", lw=1.1, zorder=2)
+    ax.axvline(13.5, color=CRIMSON, ls=":", lw=1.1, zorder=2)
+    ax.axvline(14.5, color=GREEN, ls=":", lw=1.1, zorder=2)
+
+    ax.plot(s_idx, k_froz, "--s", color="#94A3B8", lw=1.6, ms=4.0, zorder=3,
+            label="Frozen ($\\dot{K}=0, L=4$): $N_{\\mathrm{th}}=10$ (SK-kill)")
+    ax.plot(s_idx, k_l3_3s, "-o", color=NAVY, lw=2.0, ms=4.3, zorder=5,
+            label="Min. $S_{3b}$ Self-Fed ($L=3$, 3-seed): $N_{\\mathrm{th}}=5$")
+    ax.plot(s_idx, k_l4, "--^", color=TEAL, lw=1.6, ms=4.2, zorder=5,
+            label="Min. $S_{3b}$ Self-Fed ($L=4$): $N_{\\mathrm{th}}=5$")
+    ax.plot(s_idx, k_b10, "-D", color=GREEN, lw=1.9, ms=4.3, zorder=6,
+            label="$S_{3b}+1(\\mathbf{5}+\\bar{\\mathbf{5}})$ ($b_0=10, L=4$): $N_{\\mathrm{th}}=6$")
+    ax.plot(s_idx, k_junc, ":v", color=PURPLE, lw=1.5, ms=3.8, zorder=4,
+            label="Junction $w_{\\mathrm{junc}}=1.0$ ($\\Delta\\Sigma K_{\\mathrm{UV}}=-0.50\\%$)")
+
+    ax.annotate("Junction\n$s=8\\leftrightarrow 9$", xy=(8.5, 2.38), xytext=(6.2, 2.52),
+                fontsize=7.1, fontweight="bold", color="#0F172A", ha="center",
+                arrowprops=dict(arrowstyle="->", color="#0F172A", lw=0.85))
+    ax.text(16.5, 0.92, "Razor-sharp\nIR cliffs\n$b_0=32/3\\to 5$\n$b_0=10\\to 6$",
+            ha="center", va="center", fontsize=6.9, color=CRIMSON, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.28", fc="white", ec=CRIMSON, lw=0.8, alpha=0.92))
+    ax.set_xlabel("Unified 5th-dim. slice $s$ (0\u20138: UV slab; 9\u201318: warped throat)")
+    ax.set_ylabel("Living coupling $K_h(s)$")
+    ax.set_xlim(-0.5, 18.5)
+    ax.set_ylim(-0.10, 3.24)
+    ax.grid(True)
+    ax.legend(loc="lower left", fontsize=6.1, frameon=True, framealpha=0.94)
+    ax.set_title("(a) Unified 19-Slice 5D $A_4$ MC Profile: Living vs. Frozen", fontweight="bold", pad=6)
+
+    # (b) Closed-Loop Banach Fixed Point
+    ax = axes[0, 1]
+    tr_lo = p2["banach_low_pdg2024"]["trace"]
+    tr_hi = p2["banach_high_pdg2024"]["trace"]
+    it_x = np.arange(len(tr_lo) + 1)
+    m_lo = [tr_lo[0]["M_PQ_in_GeV"]] + [r["M_PQ_cont_out_GeV"] for r in tr_lo]
+    m_hi = [tr_hi[0]["M_PQ_in_GeV"]] + [r["M_PQ_cont_out_GeV"] for r in tr_hi]
+
+    ax.axhspan(2.0e11, 1.8e12, color="#DCFCE7", alpha=0.60, label="Paper 07C B4 axion DM ($R_{\\mathrm{top}}\\in[2,6]$)")
+    ax.axhline(sc["paper_07c_cosmology_axion_sector"]["post_inflationary_H_inf_GeV"], color=CRIMSON, ls="--", lw=1.3,
+               label="$H_{\\mathrm{postInf}}=6.42\\times 10^{12}$ GeV ceiling")
+    ax.axhline(sc["paper_07c_cosmology_axion_sector"]["minimal_S3b_refined2x_ka1p48_M_PQ_GeV"], color=TEAL, ls=":", lw=1.4,
+               label="$2\\times$-refined MC ($ka_5=1.48$): $3.22\\times 10^{12}$")
+    ax.axhline(sc["paper_07c_cosmology_axion_sector"]["b0_10_1x55bar_coarse_M_PQ_GeV"], color=GREEN, ls="-.", lw=1.3,
+               label="$b_0=10$ coarse $N_{\\mathrm{th}}=6$: $7.29\\times 10^{11}$")
+    ax.semilogy(it_x, m_lo, "-o", color=NAVY, lw=2.0, ms=5.0, zorder=6,
+                label="Min. $S_{3b}$ FP from $10^9$ GeV ($|\\rho|=0.090$)")
+    ax.semilogy(it_x, m_hi, "-s", color=AMBER, lw=1.8, ms=4.6, zorder=5,
+                label="Min. $S_{3b}$ FP from $10^{14}$ GeV")
+
+    fp_val = sc["paper_07c_cosmology_axion_sector"]["minimal_S3b_continuum_M_PQ_FP_GeV"]
+    ax.annotate(
+        "Unique $S_{3b}$ Continuum FP\n$M_{\\mathrm{PQ}}^{\\mathrm{cont}}=1.112\\times 10^{12}$ GeV\n$k_{\\mathrm{UV}}$-inv. err $<3\\times 10^{-15}$",
+        xy=(4.0, fp_val), xytext=(3.65, 2.2e10), ha="center", va="center",
+        fontsize=6.9, color=NAVY, fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.30", fc="#EFF6FF", ec=NAVY, lw=0.85),
+        arrowprops=dict(arrowstyle="->", color=NAVY, lw=1.0),
+    )
+    ax.set_xlabel("Closed-loop iteration $n$ (0: guess; 1\u20137: $S_{3b}$ 2-loop + throat)")
+    ax.set_ylabel("Emergent PQ / seesaw scale $M_{\\mathrm{PQ}}$ (GeV)")
+    ax.set_xlim(-0.2, 7.2)
+    ax.set_ylim(5e8, 3.4e15)
+    ax.grid(True, which="both", alpha=0.55)
+    ax.legend(loc="upper right", fontsize=6.0, frameon=True, framealpha=0.94)
+    ax.set_title("(b) Closed-Loop Banach Fixed Point $M_{\\mathrm{PQ}} \\leftrightarrow (\\mu_U,\\alpha_U^{-1})$", fontweight="bold", pad=6)
+
+    # (c) Brutally Honest Gauge-Leakage Audit
+    ax = axes[1, 0]
+    w_scan = p3["w_th_scan"]
+    ws = np.array([r["w_th"] for r in w_scan])
+    aem = np.array([r["inv_alpha_em_0"] for r in w_scan])
+    als = np.array([r["alpha_s_MZ"] for r in w_scan])
+
+    codata = 137.036
+    ax.axhspan(codata * (1 - 0.0272), codata * (1 + 0.0272), color="#DCFCE7", alpha=0.65, zorder=0)
+    ax.axhline(codata, color=GREEN, ls="--", lw=1.1, zorder=1)
+    l1, = ax.plot(ws, aem, "-o", color=NAVY, lw=2.0, ms=4.5, zorder=5,
+                  label="$\\alpha_{\\mathrm{EM}}^{-1}(0)$ vs. throat leakage $w_{\\mathrm{th}}$")
+    ax.set_xlabel("Throat penetration weight $w_{\\mathrm{th}}$ ($0$: sequestered; $1$: shared bulk)")
+    ax.set_ylabel("$\\alpha_{\\mathrm{EM}}^{-1}(0)$ (Flat $N_{\\mathrm{UV}}=9 + w_{\\mathrm{th}}\\cdot\\mathrm{Throat}$)", color=NAVY)
+    ax.tick_params(axis="y", colors=NAVY)
+    ax.set_xlim(-0.03, 1.04)
+    ax.set_ylim(128, 232)
+    ax.grid(True)
+
+    ax2 = ax.twinx()
+    ax2.axhline(0.1180, color=CRIMSON, ls=":", lw=1.1, zorder=1)
+    l2, = ax2.plot(ws, als, "--s", color=CRIMSON, lw=1.7, ms=4.2, zorder=4,
+                   label="$\\alpha_s(M_Z)$ (PDG target $0.1180$)")
+    ax2.set_ylabel("Strong coupling $\\alpha_s(M_Z)$", color=CRIMSON)
+    ax2.tick_params(axis="y", colors=CRIMSON)
+    ax2.set_ylim(0.020, 0.195)
+
+    ax.annotate("Naive shared bulk $w_{\\mathrm{th}}=1$\nHARD FALSIFIED\n($\\alpha_{\\mathrm{EM}}^{-1}=206.03,\\;\\alpha_s=0.0291$)",
+                xy=(1.0, 206.03), xytext=(0.66, 217.0), ha="center", va="center",
+                fontsize=6.8, color=CRIMSON, fontweight="bold", zorder=10,
+                bbox=dict(boxstyle="round,pad=0.28", fc="#FEF2F2", ec=CRIMSON, lw=0.85),
+                arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=1.0))
+    ax.annotate("Sequestered / evanescent\n$w_{\\mathrm{th}}\\in[0,0.06]$ EM PASS\n($w=0.01$: $+0.10\\%$ EM, $+0.96\\%\\;\\alpha_s$)",
+                xy=(0.01, 137.18), xytext=(0.73, 160.0), ha="center", va="center",
+                fontsize=6.7, color=GREEN, fontweight="bold", zorder=10,
+                bbox=dict(boxstyle="round,pad=0.28", fc="#F0FDF4", ec=GREEN, lw=0.85),
+                arrowprops=dict(arrowstyle="->", color=GREEN, lw=0.95, connectionstyle="arc3,rad=-0.10"))
+    ax.legend([l1, l2], [l1.get_label(), l2.get_label()], loc="upper left", fontsize=6.3, frameon=True, framealpha=0.96)
+    ax.set_title("(c) Brutally Honest Gauge-Leakage Audit ($w_{\\mathrm{th}}=1$ Falsified)", fontweight="bold", pad=6)
+
+    # (d) Scale Separation & UV-Slab Proton-Decay Protection
+    ax = axes[1, 1]
+    cats = [
+        "Single-Wall\nActive $S_{4A}$",
+        "Legacy Wit-B\nWarped $N_5=6$",
+        "Frozen 19-Sl.\n($\\dot{K}=0$)",
+        "Two-Comp.\nLiving Vac.",
+    ]
+    m_xy = [math.log10(2.0402116e18 * math.exp(-5.937738)), math.log10(7.29219e11),
+            math.log10(5.0746e6), math.log10(2.1648e16)]
+    m_pq = [math.log10(2.0402116e18 * math.exp(-5.937738)), math.log10(7.29219e11),
+            math.log10(5.0746e6), math.log10(1.1121e12)]
+    xb = np.arange(len(cats))
+    bw = 0.34
+    ax.axhspan(math.log10(2.0e11), math.log10(1.8e12), color="#DCFCE7", alpha=0.60,
+               label="B4 axion DM + $M_1$ window")
+    ax.axhline(math.log10(3.0e15), color=NAVY, ls="--", lw=1.2,
+               label="4D Super-K floor ($M_{X,Y}\\gtrsim 3\\times 10^{15}$ GeV)")
+    ax.bar(xb - bw / 2, m_xy, width=bw, color=NAVY, edgecolor="#0F172A", lw=0.6, alpha=0.90,
+           label="$\\log_{10}(M_{X,Y}/\\mathrm{GeV})$ (Proton decay)")
+    ax.bar(xb + bw / 2, m_pq, width=bw, color=GREEN, edgecolor="#0F172A", lw=0.6, alpha=0.88,
+           label="$\\log_{10}(M_{\\mathrm{PQ}}/\\mathrm{GeV})$ (Axion / seesaw)")
+
+    badges = [
+        (0, m_xy[0] + 0.35, "KILL\n(Landau pole)", CRIMSON),
+        (1, m_xy[1] + 0.35, "LEGACY\n(Wit-B req.)", AMBER),
+        (2, m_xy[2] + 0.35, "KILL\n(Frozen $N_{\\mathrm{th}}=10$)", CRIMSON),
+        (3, m_xy[3] + 0.35, "PASS (0 Wit-B)\n$1.44\\times 10^{17}\\times$ boost", GREEN),
+    ]
+    for xi, yi, txt, col in badges:
+        ax.text(xi, yi, txt, ha="center", va="bottom", fontsize=6.7, fontweight="bold", color=col)
+
+    ax.set_xticks(xb)
+    ax.set_xticklabels(cats, fontsize=7.5)
+    ax.set_ylabel("Energy scale $\\log_{10}(M/\\mathrm{GeV})$")
+    ax.set_ylim(4.0, 20.8)
+    ax.grid(True, axis="y")
+    ax.legend(loc="lower left", fontsize=6.2, frameon=True, framealpha=0.94)
+    ax.set_title("(d) Two-Component Scale Separation & UV-Slab Proton Protection", fontweight="bold", pad=6)
+
+    save_rgb(fig, "fig06_two_component_living_unification.png")
 
 
 if __name__ == "__main__":
@@ -785,4 +979,5 @@ if __name__ == "__main__":
     make_fig03()
     make_fig04()
     make_fig05()
-    print("All 5 R2-revised publication figures generated successfully!")
+    make_fig06()
+    print("All 6 publication figures generated successfully!")

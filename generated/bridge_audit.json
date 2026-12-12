@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2105,
+  "standalone_mathematics": 2107,
   "spine_law_strict": 434,
   "spine_conjunction_bundle": 138,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 29,
+  "eft_interface_bridged": 30,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2904,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 328,
+  {"total": 331,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 266,
+    "standalone_mathematics": 268,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 29,
+    "eft_interface_bridged": 30,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1260,7 +1260,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 328,
+ {"total": 331,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -3383,6 +3383,42 @@
     "decl":
     "Foundation.Rung2.SupertraceCancellationSu5BRatioAndInducedAlphaAlgebra.sm_supertrace_and_split_multiplet_b_ratio_necessity"},
    {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 1 (MOD 87) — EXACT TWO-COMPONENT `k_UV`-INVARIANT `M_PQ` LAW & BANACH CONTRACTION FIXED-POINT THEOREM",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.TwoComponentLivingUVSlabWarpedThroatUnification.two_component_kuv_invariance_and_fixed_point_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 2 (MOD 87) — TWO-COMPONENT GAUGE-LEAKAGE SEQUESTERING, SUBMODULAR DAMPING & UV-SLAB PROTON-DECAY PROTECTION LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.TwoComponentLivingUVSlabWarpedThroatUnification.two_component_leakage_sequestering_and_proton_protection_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 12,
+    "title":
+    "PART 3 (MOD 87) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `TwoComponentLivingUnificationPackage` MASTER BRIDGE (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 12,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.TwoComponentLivingUVSlabWarpedThroatUnification.two_component_living_unification_substrate_bridge"},
+   {"uses_typed_bridge": false,
     "total_conjuncts": 13,
     "title":
     "PART 1 (MOD 79) — TWO-STAGE LIVING WARPED PQ/SEESAW HIERARCHY (`7.29 × 10¹¹ GeV`), POST-INFLATIONARY PQ CRITERION & STAGE-2 COMPOSITE TeV DIMENSIONAL TRANSMUTATION",
@@ -5093,12 +5129,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 266,
+   "standalone_mathematics": 268,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 29,
+   "eft_interface_bridged": 30,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -5436,7 +5472,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3234,
+ "node_count": 3237,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 49,
    "title":
@@ -5618,6 +5654,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.Spin2GravitonCorrelatorAndBipartite4DTriangulation.bipartite_triangulation_substrate_bridge"},
+  {"total_conjuncts": 12,
+   "title":
+   "PART 3 (MOD 87) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `TwoComponentLivingUnificationPackage` MASTER BRIDGE (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 12,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.TwoComponentLivingUVSlabWarpedThroatUnification.two_component_living_unification_substrate_bridge"},
   {"total_conjuncts": 53,
    "title":
    "PART 3 (MOD 79) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `TwoStageLivingUnquenchedSlabPackage` MASTER BRIDGE (UNQUENCHED `CliffordCLR` LIFT, HOPPING ANISOTROPY BOOST, `S`-COUPLED STAGE-1 POST-INFLATIONARY PQ/SEESAW WALL & STAGE-2 COMPOSITE TeV TRANSMUTATION, `.rooted`, `eft_interface_bridged`)",
