@@ -1,20 +1,20 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2100,
+  "standalone_mathematics": 2105,
   "spine_law_strict": 434,
-  "spine_conjunction_bundle": 137,
+  "spine_conjunction_bundle": 138,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 28,
+  "eft_interface_bridged": 29,
   "controller": 130},
  "summary_by_rung":
- [{"total": 2900,
+ [{"total": 2904,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
-    "standalone_mathematics": 1834,
+    "standalone_mathematics": 1837,
     "spine_law_strict": 430,
-    "spine_conjunction_bundle": 115,
+    "spine_conjunction_bundle": 116,
     "scaffold": 39,
     "primitive_mention_only": 49,
     "eft_interface_bridged": 0,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 325,
+  {"total": 328,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 264,
+    "standalone_mathematics": 266,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 28,
+    "eft_interface_bridged": 29,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -127,6 +127,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.CacheBurstinessPortalAndLoopClosure.symmetric_mahalanobis_online_insertion_budget_and_hub_suppression"},
+  {"total_conjuncts": 12,
+   "title":
+   "PART 4 (MOD 86) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `CliffordSpin10LivingSelectionPackage` MASTER BRIDGE (`J10`-FRUSTRATED COSET PEELING & `A_4` OPEN-WALL `SU(5)` SELECTION, `.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.CliffordSpin10SU5AndTrialityThreeGenerations.clifford_spin10_living_selection_substrate_bridge"},
   {"total_conjuncts": 3,
    "title":
    "SPINE-ROOTED CLR EQUILIBRIUM HESSIAN POSITIVITY: at any clrDrift η r c K = 0 (η,c,K > 0), r > 0 and V''(K) = (ηc/K)(2R₀(K) - K(1-R₀(K)²)) > 0",
@@ -1251,7 +1260,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 325,
+ {"total": 328,
   "nodes":
   [{"uses_typed_bridge": false,
     "total_conjuncts": 15,
@@ -1949,6 +1958,42 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.DiamondEmergentMetric.diamond_bipartite_bloch_dispersion_relaxed_metric_limit_and_minkowski_instantiation"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 13,
+    "title":
+    "PART 1 (MOD 85) — EXACT 6-LINK `A_4` VS. 4-LINK `ℤ⁴` PLAQUETTE DECAY, WARPED LIVING SELF-TERMINATION DEPTH & SUPER-K CEILING LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.DirectA4Warped5DSU5WallAndAlphaClosure.a4_vs_z4_warped_self_termination_and_superk_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 19,
+    "title":
+    "PART 3 (MOD 85) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `DirectA4Warped5DSU5WallPackage` MASTER BRIDGE (TRUE-`A_4` WARPED WALL & `S_4A` CLOSURE, `.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 19,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.DirectA4Warped5DSU5WallAndAlphaClosure.direct_a4_warped_5d_su5_wall_and_alpha_closure_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 13,
+    "title":
+    "PART 2 (MOD 85) — EXACT WARPED `SU(5)` QUADRATIC RESCUE/FALSIFICATION THRESHOLD & HYPERBOLIC `S_4A` IR `(α_s, α_EM)` DEFICIT LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.DirectA4Warped5DSU5WallAndAlphaClosure.warped_su5_quadratic_rescue_and_hyperbolic_s4a_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 7,
     "title":
@@ -5048,12 +5093,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 264,
+   "standalone_mathematics": 266,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 28,
+   "eft_interface_bridged": 29,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -5391,7 +5436,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3227,
+ "node_count": 3234,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 49,
    "title":
@@ -5447,6 +5492,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.Custodial5DHolographicUnificationQcdPercolationAndS5ModularFlavor.custodial_weakly_coupled_s5_modular_bridge"},
+  {"total_conjuncts": 19,
+   "title":
+   "PART 3 (MOD 85) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `DirectA4Warped5DSU5WallPackage` MASTER BRIDGE (TRUE-`A_4` WARPED WALL & `S_4A` CLOSURE, `.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 19,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.DirectA4Warped5DSU5WallAndAlphaClosure.direct_a4_warped_5d_su5_wall_and_alpha_closure_bridge"},
   {"total_conjuncts": 10,
    "title":
    "PART 4 (MOD 72) — EXACT `SubstrateSpec` MICROSCOPIC COUPLING ANISOTROPY (`K_5D/K_4D ∈ (1.72, 2.19)`, 2-COMPONENT COUPLING VARIANCE `anisoPower ![K_5D, K_4D] = Δ_eff² ∈ (1/4, 1)`) & SUBSTRATE-ANCHORED `C_dS`–`C_b` CONTINUUM RG TRAJECTORY BRIDGE (`G_N/a² ↑`, `a/ℓ_Pl ↓ (1-s)^(γ/2)`, `.rooted`, `eft_interface_bridged`, ZERO PIGGYBACKING)",
