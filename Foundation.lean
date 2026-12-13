@@ -254,6 +254,7 @@ import Foundation.Rung0_Substrate.SpineFamiliarity
 import Foundation.Rung0_Substrate.SpineEP
 import Foundation.Rung0_Substrate.SpineCoherenceAscent
 import Foundation.Rung0_Substrate.DrivenCoherenceAscent
+import Foundation.Rung0_Substrate.SharedResonance
 import Foundation.Rung0_Substrate.SpineDrive
 import Foundation.Rung0_Substrate.PermutationTest
 import Foundation.Rung0_Substrate.L1Law
