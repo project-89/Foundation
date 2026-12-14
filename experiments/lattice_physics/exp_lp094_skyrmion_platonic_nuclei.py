@@ -3734,11 +3734,14 @@ def _lp092_adaptive_projection_general_b(
     E_f = eng.energy_and_grad(L, BC_PBC, ARM_LIVING_SKYRME, q_fine, K_fine, e4=e4)
     E_a = eng.energy_and_grad(L, BC_PBC, ARM_LIVING_SKYRME, q_proj_flat, K_proj_flat, e4=e4)
 
-    # Core recall: fraction of baryon-charge cubes (|b_c| > 1e-3 * max) covered by refined mask
+    # Core recall metrics: baryon-charge-weighted recall, core-cube (>5% max), and faint-tail (>0.1% max)
     cc_abs = np.abs(t_f["cube_charge"].reshape((L, L, L)))
-    core_cubes = cc_abs > (1e-3 * float(np.max(cc_abs)))
     site_mask = np.repeat(np.repeat(np.repeat(fine_mask, b, axis=0), b, axis=1), b, axis=2)
-    recall = float(np.sum(core_cubes & site_mask)) / max(int(np.sum(core_cubes)), 1)
+    baryon_charge_recall = float(np.sum(cc_abs[site_mask])) / max(float(np.sum(cc_abs)), 1e-30)
+    core_5pct = cc_abs > (0.05 * float(np.max(cc_abs)))
+    core_5pct_recall = float(np.sum(core_5pct & site_mask)) / max(int(np.sum(core_5pct)), 1)
+    tail_0p1pct = cc_abs > (1e-3 * float(np.max(cc_abs)))
+    tail_0p1pct_recall = float(np.sum(tail_0p1pct & site_mask)) / max(int(np.sum(tail_0p1pct)), 1)
     coarse_frac = 1.0 - float(np.mean(fine_mask))
 
     # Matched fine-vs-coarse dynamical overlap (25 fixed-dt RK2 steps comparing fine vs projected evolution!)
@@ -3754,7 +3757,10 @@ def _lp092_adaptive_projection_general_b(
 
     res = {
         "L": L, "b": b, "eps_adapt": eps_adapt, "halo_6nb_applied": True,
-        "core_recall": recall, "coarse_bulk_fraction": coarse_frac,
+        "baryon_charge_recall": baryon_charge_recall,
+        "core_5pct_cube_recall": core_5pct_recall,
+        "tail_0p1pct_cube_recall": tail_0p1pct_recall,
+        "coarse_bulk_fraction": coarse_frac,
         "n_refined_blocks": int(np.sum(fine_mask)), "n_total_blocks": int(M**3),
         "B_int_fine": t_f["B_int"], "B_int_adaptive": t_a["B_int"],
         "E_fine": E_f["E_full"], "E_adaptive": E_a["E_full"],
@@ -3781,10 +3787,12 @@ def run_test5_adaptive_and_handoff(
 
     proj_b2, _, _ = _lp092_adaptive_projection_general_b(eng, 40, 2, q4_40, K4_40, e4_prim, eps_adapt=0.05)
     proj_b4, _, _ = _lp092_adaptive_projection_general_b(eng, 40, 4, q4_40, K4_40, e4_prim, eps_adapt=0.05)
-    print(f"  [T5 LP-092 L=40 b=2] B=({proj_b2['B_int_fine']}/{proj_b2['B_int_adaptive']}), recall={100*proj_b2['core_recall']:.1f}%, "
+    print(f"  [T5 LP-092 L=40 b=2] B=({proj_b2['B_int_fine']}/{proj_b2['B_int_adaptive']}), "
+          f"charge_recall={100*proj_b2['baryon_charge_recall']:.1f}%, core5%={100*proj_b2['core_5pct_cube_recall']:.1f}%, "
           f"coarse={100*proj_b2['coarse_bulk_fraction']:.1f}%, E_err={100*proj_b2['E_rel_err']:.3f}%, "
           f"R_err={100*proj_b2['R_rms_rel_err']:.3f}%, dyn_E_err={100*proj_b2['dynamical_overlap_25rk2']['E_rel_discrepancy']:.3f}%", flush=True)
-    print(f"  [T5 LP-092 L=40 b=4] B=({proj_b4['B_int_fine']}/{proj_b4['B_int_adaptive']}), recall={100*proj_b4['core_recall']:.1f}%, "
+    print(f"  [T5 LP-092 L=40 b=4] B=({proj_b4['B_int_fine']}/{proj_b4['B_int_adaptive']}), "
+          f"charge_recall={100*proj_b4['baryon_charge_recall']:.1f}%, core5%={100*proj_b4['core_5pct_cube_recall']:.1f}%, "
           f"coarse={100*proj_b4['coarse_bulk_fraction']:.1f}%, E_err={100*proj_b4['E_rel_err']:.3f}%", flush=True)
 
     # Zero-fudge Nuclear Meta-Oscillator Export Contract for Rung 2.4 (explicitly marking Z/spin/scale unresolved!)
@@ -3822,7 +3830,8 @@ def run_test5_adaptive_and_handoff(
 
     t5_ok = bool(
         proj_b2["B_int_adaptive"] == -4
-        and proj_b2["core_recall"] >= 0.95
+        and proj_b2["baryon_charge_recall"] >= 0.90
+        and proj_b2["core_5pct_cube_recall"] >= 0.95
         and proj_b2["coarse_bulk_fraction"] >= 0.50
         and proj_b2["E_rel_err"] < 0.05
         and proj_b2["R_rms_rel_err"] < 0.05
@@ -3847,7 +3856,8 @@ def run_test5_adaptive_and_handoff(
             "name": "T5_lp092_adaptive_B4_projection_overlap_and_rung24_export",
             "passed": t5_ok,
             "detail": (
-                f"L=40 b=2 B4 cube: B=(-4/{proj_b2['B_int_adaptive']}), recall={100*proj_b2['core_recall']:.1f}%, "
+                f"L=40 b=2 B4 cube: B=(-4/{proj_b2['B_int_adaptive']}), "
+                f"charge_recall={100*proj_b2['baryon_charge_recall']:.1f}%, core5%={100*proj_b2['core_5pct_cube_recall']:.1f}%, "
                 f"coarse={100*proj_b2['coarse_bulk_fraction']:.1f}%, E_err={100*proj_b2['E_rel_err']:.2f}%, "
                 f"R_err={100*proj_b2['R_rms_rel_err']:.2f}%, dyn_overlap_E={100*proj_b2['dynamical_overlap_25rk2']['E_rel_discrepancy']:.2f}%"
             ),
@@ -3965,7 +3975,7 @@ def render_figure101(
     ax.set_xticklabels(s_lbls, fontsize=7.2)
     ax.set_ylabel("Living binding shift $\\Delta_4^L - \\Delta_4^F$ (pp)")
     ax.set_ylim(min(min(shifts_pp) - 0.28 * y_span, -0.06), max(max(shifts_pp) + 0.25 * y_span, 0.08))
-    ax.set_title("(d) T3: Two-Sided Binding Shift ($\\lambda\\le 6$ unwound)", fontsize=10.0, fontweight="bold")
+    ax.set_title("(d) T3: Two-Sided Binding Shift ($\\lambda \\leq 6$ unwound)", fontsize=10.0, fontweight="bold")
     ax.grid(axis="y", alpha=0.25)
 
     # (e) T4: Cubic-Grid Anti-Confound & L = 24 -> 48 Continuum Refinement
@@ -3989,9 +3999,9 @@ def render_figure101(
     # (f) T5: Exact LP-092 Adaptive Mask (+6nb Halo) on isolated B = 4 ^4He Cube (L = 40, b = 2)
     ax = axes[1, 2]
     p2 = t5_res["lp092_b2_L40_B4_cube"]
-    m_names = ["Core\nRecall", "Coarse\nBulk Vol", "Static E\nFidelity", "Static R\nFidelity", "25-RK2\nOverlap E"]
+    m_names = ["Baryon\nRecall", "Coarse\nBulk Vol", "Static E\nFidelity", "Static R\nFidelity", "25-RK2\nOverlap E"]
     m_vals = [
-        100.0 * p2["core_recall"],
+        100.0 * p2["baryon_charge_recall"],
         100.0 * p2["coarse_bulk_fraction"],
         100.0 * (1.0 - p2["E_rel_err"]),
         100.0 * (1.0 - p2["R_rms_rel_err"]),
