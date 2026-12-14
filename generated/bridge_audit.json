@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2148,
+  "standalone_mathematics": 2152,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 35,
+  "eft_interface_bridged": 36,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 347,
+  {"total": 352,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 279,
+    "standalone_mathematics": 283,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 35,
+    "eft_interface_bridged": 36,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 347,
+ {"total": 352,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2792,6 +2792,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.Living4DCDTDynamicalCouplingsAndSpectralDimension.spectral_dimension_and_peak_slice_stalk_horizon_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 13,
+    "title":
+    "PART 5 (MOD 93) — STRICTLY IRREDUCIBLE `LivingSolitonEmergencePackage` BRIDGE & CONSTRUCTIVE COUPLED `U(1) ⊕ SU(2)` + SKYRME LYAPUNOV LAW (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 13,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.canonical_living_soliton_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 7,
+    "title":
+    "PART 4 (MOD 93) — POLYNOMIAL & `Cl(0,4)` CHORDAL QUARTICS, CONSTRUCTIVE KUHN DEGREE–ENERGY BOUND & `U(1)` VORTEX CLOSURE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.discrete_bivector_admissibility_and_vortex_closure_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 2 (MOD 93) — LIVING ENVELOPE DERRICK NO-GO & ZERO-PARAMETER STRICT OVERLAP BINDING LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.living_envelope_derrick_no_go_and_strict_overlap_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 3 (MOD 93) — LIVING SKYRME VIRIAL, VARIATIONAL MASS REDUCTION, DUAL RADIUS REGIMES & CORE ARREST",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.living_skyrme_virial_and_variational_mass_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 8,
+    "title":
+    "PART 1 (MOD 93) — UNIFIED `U(1) ⊕ SU(2)` TRACE `CliffordCLR` CONVEX COST & EQUILIBRIUM LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.unified_trace_clr_cost_and_equilibrium_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 6,
     "title":
@@ -5339,12 +5399,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 279,
+   "standalone_mathematics": 283,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 35,
+   "eft_interface_bridged": 36,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -5682,7 +5742,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3287,
+ "node_count": 3292,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -5828,6 +5888,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.Living4DCDTDynamicalCouplingsAndSpectralDimension.living_4d_cdt_dynamical_couplings_and_spectral_dimension_bridge"},
+  {"total_conjuncts": 13,
+   "title":
+   "PART 5 (MOD 93) — STRICTLY IRREDUCIBLE `LivingSolitonEmergencePackage` BRIDGE & CONSTRUCTIVE COUPLED `U(1) ⊕ SU(2)` + SKYRME LYAPUNOV LAW (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 13,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.canonical_living_soliton_substrate_bridge"},
   {"total_conjuncts": 12,
    "title":
    "PART 3 (MOD 91) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `LivingOrbifoldPrecisionUnificationPackage` MASTER BRIDGE (`.rooted`, `eft_interface_bridged`)",
