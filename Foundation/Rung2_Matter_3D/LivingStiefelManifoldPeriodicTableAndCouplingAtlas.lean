@@ -9,7 +9,7 @@
     - Module 92: Foundation/Rung2_Matter_3D/AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.lean
     - Module 93: Foundation/Rung2_Matter_3D/LivingHotSoupDerrickVirialAndSolitonEmergence.lean
     - Module 94: Foundation/Rung2_Matter_3D/LivingMultiNucleonPlatonicSkyrmionsAndBindingClosure.lean
-    - Companion Benchmark: experiments/lattice_physics/exp_lp095_periodic_table_stiefel_settling.py
+    - Planned Companion Benchmark: experiments/lattice_physics/exp_lp095_periodic_table_stiefel_settling.py
 
   Five load-bearing theorem parts (0 sorry, strictly [propext, Classical.choice, Quot.sound],
   0 native_decide, 0 set_option, 0 custom axioms, 0 warnings):
@@ -294,6 +294,31 @@ theorem horiz_stationary_iff_brillouin {M N : ℕ} {X : Matrix (Fin M) (Fin N) �
         = (1 - X * Xᴴ) * F * (X * (Xᴴ * X)) := by rw [hX, Matrix.mul_one, Matrix.mul_assoc]
       _ = ((1 - X * Xᴴ) * F * (X * Xᴴ)) * X := by simp [Matrix.mul_assoc]
       _ = 0 := by rw [h, Matrix.zero_mul]
+
+/-- **Strict-Positivity Brillouin Stationarity Corollary:** when `Ainv` is strictly positive
+definite (`∀ V ≠ 0, 0 < realFrob V (Ainv * V)`), horizontal preconditioned dissipation
+`-2 * realFrob (horizGrad X (F * X)) (Ainv * horizGrad X (F * X))` vanishes if and only if
+Brillouin projector stationarity `(1 - P) F P = 0` holds.
+(By contrast, the general nonincrease theorem only assumes quadratic-form nonnegativity
+`0 ≤ realFrob V (Ainv * V)`, which allows degenerate `Ainv = 0` to stall away from stationarity.) -/
+theorem horizPrecond_dissipation_zero_iff_brillouin {M N : ℕ}
+    {X : Matrix (Fin M) (Fin N) ℂ} (hX : Xᴴ * X = 1)
+    (F Ainv : Matrix (Fin M) (Fin M) ℂ)
+    (hApos : ∀ V : Matrix (Fin M) (Fin N) ℂ, V ≠ 0 → 0 < realFrob V (Ainv * V)) :
+    -2 * realFrob (horizGrad X (F * X)) (Ainv * horizGrad X (F * X)) = 0 ↔
+      (1 - stiefelProj X) * F * stiefelProj X = 0 := by
+  rw [← horiz_stationary_iff_brillouin hX F]
+  change -2 * realFrob (horizGrad X (F * X)) (Ainv * horizGrad X (F * X)) = 0 ↔
+    horizGrad X (F * X) = 0
+  constructor
+  · intro hdiss
+    by_contra hne
+    have hpos := hApos (horizGrad X (F * X)) hne
+    linarith
+  · intro hzero
+    rw [hzero, Matrix.mul_zero]
+    unfold realFrob
+    simp
 
 /-- Genuine nonlinear self-consistent electronic energy functional (Hartree–Fock / Kohn–Sham form):
 `E(h, L, X) = Re Tr(h P) + (1/2) Re Tr(Pᴴ L(P))` where `P = X Xᴴ`. -/
@@ -1492,7 +1517,9 @@ theorem canonical_living_atomic_stiefel_substrate_bridge
     (A : LivingAtomicStiefelPackage S P N_nuc) :
     (0 < S.η ∧ 0 < K_vac P.r_lat ∧ 0 < B_bag P.r_lat ∧
       StrictConvexOn ℝ (Icc 0 (s_melt P.r_lat)) (softeningExcess P.r_lat)) ∧
-    (0 ≤ derivedNuclearDeltaH A ∧
+    ((0 ≤ derivedNuclearDeltaH A ∧
+      (0 < richardsonErrBound N_nuc.p_fss N_nuc.eps_L N_nuc.eps_2L →
+        0 < derivedNuclearDeltaH A)) ∧
       ∀ {L E_L E_2L E_inf c_fv r_L r_2L : ℝ},
         0 < L →
         E_L = E_inf + c_fv * L ^ (-N_nuc.p_fss) + r_L →
@@ -1521,7 +1548,7 @@ theorem canonical_living_atomic_stiefel_substrate_bridge
          (generalAtomicEnergy h₁ W Y₁ - generalAtomicEnergy h₁ W X₁)| ≤
           derivedIonizationErrBound A) ∧
     (let γ_hi := subcriticalDecayRate S.η A.r_ext A.c_closed_hi;
-      0 < γ_hi ∧
+      0 ≤ A.c_closed_hi ∧ 0 < γ_hi ∧
       ∀ c ∈ Set.Icc (0 : ℝ) A.c_closed_hi,
         (∀ (K : ℝ → ℝ) (T : ℝ), 0 ≤ T →
           (∀ t ∈ Set.Icc 0 T, 0 < K t) →
@@ -1542,10 +1569,14 @@ theorem canonical_living_atomic_stiefel_substrate_bridge
   have hrich_nn : 0 ≤ richardsonErrBound N_nuc.p_fss N_nuc.eps_L N_nuc.eps_2L := h94.2.2.2.2.2.1
   have hδ_nn : 0 ≤ derivedNuclearDeltaH A :=
     mul_nonneg A.h_L_transfer_pos.le hrich_nn
+  have hδ_pos : 0 < richardsonErrBound N_nuc.p_fss N_nuc.eps_L N_nuc.eps_2L →
+      0 < derivedNuclearDeltaH A := fun hpos =>
+    mul_pos A.h_L_transfer_pos hpos
   obtain ⟨hclosed_dict, hopen_dict⟩ :=
     module92_interval_closed_vs_open_clr_dichotomy S.h_η_pos A.h_r_ext_pos
-  refine ⟨⟨S.h_η_pos, h94.1.1, h94.1.2.1, h94.2.2.1.1⟩, ⟨hδ_nn, ?_⟩,
-    hclosed_dict le_rfl A.h_closed_nonneg A.h_closed_subcrit, ?_⟩
+  have hcl := hclosed_dict le_rfl A.h_closed_nonneg A.h_closed_subcrit
+  refine ⟨⟨S.h_η_pos, h94.1.1, h94.1.2.1, h94.2.2.1.1⟩, ⟨⟨hδ_nn, hδ_pos⟩, ?_⟩,
+    ⟨A.h_closed_nonneg, hcl⟩, ?_⟩
   · intro L E_L E_2L E_inf c_fv r_L r_2L hL hEL hE2L hrL hr2L
       M h₁ h₂ hh₁ hh₂ hop W X₁ X₂ Y₁ Y₂ hX₁ hX₂ hY₁ hY₂ hmX₁ hmX₂ hmY₁ hmY₂
     have hrich : |richardsonEst N_nuc.p_fss E_L E_2L - E_inf| ≤
@@ -1600,10 +1631,15 @@ theorem hydrogen_B1_living_atomic_transfer
   · intro c hc
     exact (module92_interval_closed_vs_open_clr_dichotomy S.h_η_pos hr).2 hopen hc c ⟨hc, le_rfl⟩
 
-/-- **Non-Vacuous Nonzero-Error Canonical Rung-2.4 Witness (`^4He`, `B = 4, Z = 2, r_ext = 6`,
+/-- **Non-Vacuous Synthetic Nonzero-Error Canonical Rung-2.4 Witness (`B = 4, Z = 2, r_ext = 6`,
 `c_closed_hi = 1/3`, `c_open_lo = 5/6`, `L_transfer = 1/100`):**
-proves strictly positive certified bounds `δ_h = 9/350000`, `|δE₂| ≤ 9/175000 < 1/10000` Ha,
-and `|δIE₁| ≤ 27/350000 < 1/10000` Ha (meeting the `< 10⁻⁴` Ha discretization target). -/
+proves strictly positive certified uncertainty ceilings (`δ_h = 9/350000`, `B_E = 9/175000 < 1/10000`,
+`B_IE = 27/350000 < 1/10000`) AND exhibits a concrete synthetic `M = 2` non-vacuity realization
+(`W = 0`, `h₁ = 0`, `h₂ = δ_h • 1`, Richardson residuals `r_L = -1/100, r_2L = 1/1000`) passing
+through `canonical_living_atomic_stiefel_substrate_bridge` with strictly nonzero realized shifts
+`ΔE₂ = 9/175000` (saturating `B_E`) and `ΔIE₁ = -9/350000` (strictly within `B_IE`).
+(Scope note: this is a synthetic mathematical non-vacuity witness; physical helium accuracy
+remains an empirical measurement for the planned companion benchmark `EXP-LP-095`.) -/
 theorem canonical_living_atomic_stiefel_instantiation :
     ∃ (S : SubstrateSpec) (P : LivingSolitonEmergencePackage S)
       (N_nuc : LivingMultiNucleonPackage S P)
@@ -1614,7 +1650,28 @@ theorem canonical_living_atomic_stiefel_instantiation :
       derivedAtomicEnergyErrBound A = 9 / 175000 ∧
       derivedAtomicEnergyErrBound A < 1 / 10000 ∧
       derivedIonizationErrBound A = 27 / 350000 ∧
-      derivedIonizationErrBound A < 1 / 10000 := by
+      derivedIonizationErrBound A < 1 / 10000 ∧
+      (∃ (h₁ h₂ : Matrix (Fin 2) (Fin 2) ℂ)
+         (X₁ X₂ : Matrix (Fin 2) (Fin 2) ℂ)
+         (Y₁ Y₂ : Matrix (Fin 2) (Fin 1) ℂ),
+        h₁ᴴ = h₁ ∧ h₂ᴴ = h₂ ∧
+        X₁ᴴ * X₁ = 1 ∧ X₂ᴴ * X₂ = 1 ∧ Y₁ᴴ * Y₁ = 1 ∧ Y₂ᴴ * Y₂ = 1 ∧
+        (∀ v : Fin 2 → ℂ,
+          |quadFormRe (h₂ - h₁) v| ≤
+            (A.L_transfer * |richardsonEst N_nuc.p_fss (-1 / 100) (1 / 1000) - 0|) *
+              ∑ i : Fin 2, Complex.normSq (v i)) ∧
+        (∀ X : Matrix (Fin 2) (Fin 2) ℂ, Xᴴ * X = 1 →
+          generalAtomicEnergy h₁ (fun _ => 0) X₁ ≤ generalAtomicEnergy h₁ (fun _ => 0) X) ∧
+        (∀ X : Matrix (Fin 2) (Fin 2) ℂ, Xᴴ * X = 1 →
+          generalAtomicEnergy h₂ (fun _ => 0) X₂ ≤ generalAtomicEnergy h₂ (fun _ => 0) X) ∧
+        (∀ Y : Matrix (Fin 2) (Fin 1) ℂ, Yᴴ * Y = 1 →
+          generalAtomicEnergy h₁ (fun _ => 0) Y₁ ≤ generalAtomicEnergy h₁ (fun _ => 0) Y) ∧
+        (∀ Y : Matrix (Fin 2) (Fin 1) ℂ, Yᴴ * Y = 1 →
+          generalAtomicEnergy h₂ (fun _ => 0) Y₂ ≤ generalAtomicEnergy h₂ (fun _ => 0) Y) ∧
+        generalAtomicEnergy h₂ (fun _ => 0) X₂ - generalAtomicEnergy h₁ (fun _ => 0) X₁ = 9 / 175000 ∧
+        (generalAtomicEnergy h₂ (fun _ => 0) Y₂ - generalAtomicEnergy h₂ (fun _ => 0) X₂) -
+          (generalAtomicEnergy h₁ (fun _ => 0) Y₁ - generalAtomicEnergy h₁ (fun _ => 0) X₁) =
+            -(9 / 350000)) := by
   obtain ⟨S, P, N_nuc, hB4, hp3, hepsL, heps2L, hrich, _⟩ := canonical_living_multi_nucleon_instantiation
   let A : LivingAtomicStiefelPackage S P N_nuc :=
     { Z_atom := 2
@@ -1639,7 +1696,93 @@ theorem canonical_living_atomic_stiefel_instantiation :
   have hIE : derivedIonizationErrBound A = 27 / 350000 := by
     unfold derivedIonizationErrBound
     rw [hδ]; dsimp [A]; norm_num
-  exact ⟨S, P, N_nuc, A, hB4, rfl, rfl, hδ, by linarith, hE, by linarith, hIE, by linarith⟩
+  -- Concrete synthetic M = 2 realization with nonzero realized ΔE₂ and ΔIE₁
+  let δ : ℝ := 9 / 350000
+  let h₁ : Matrix (Fin 2) (Fin 2) ℂ := 0
+  let h₂ : Matrix (Fin 2) (Fin 2) ℂ := (δ : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)
+  let X₀ : Matrix (Fin 2) (Fin 2) ℂ := 1
+  let Y₀ : Matrix (Fin 2) (Fin 1) ℂ := Matrix.of fun i _ => if i.val = 0 then (1 : ℂ) else 0
+  have hh₁ : h₁ᴴ = h₁ := by simp [h₁]
+  have hh₂ : h₂ᴴ = h₂ := by
+    ext i j
+    by_cases hij : i = j
+    · subst hij; simp [h₂, Matrix.conjTranspose_apply]
+    · have hji : j ≠ i := Ne.symm hij
+      simp [h₂, Matrix.conjTranspose_apply, hij, hji]
+  have hX₀ : X₀ᴴ * X₀ = 1 := by simp [X₀]
+  have hY₀ : Y₀ᴴ * Y₀ = 1 := by
+    ext i j
+    fin_cases i; fin_cases j
+    simp [Y₀, Matrix.mul_apply, Matrix.conjTranspose_apply]
+  have hrich_val : A.L_transfer * |richardsonEst N_nuc.p_fss (-1 / 100) (1 / 1000) - 0| = δ := by
+    dsimp [A, δ]
+    rw [hp3]
+    unfold richardsonEst
+    norm_num
+  have hop : ∀ v : Fin 2 → ℂ,
+      |quadFormRe (h₂ - h₁) v| ≤
+        (A.L_transfer * |richardsonEst N_nuc.p_fss (-1 / 100) (1 / 1000) - 0|) *
+          ∑ i : Fin 2, Complex.normSq (v i) := by
+    intro v
+    rw [hrich_val]
+    have hq : quadFormRe (h₂ - h₁) v = δ * ∑ i : Fin 2, Complex.normSq (v i) := by
+      unfold quadFormRe
+      simp [h₁, h₂, Fin.sum_univ_two, Complex.normSq_apply, Complex.mul_re,
+        Complex.conj_re, Complex.conj_im]
+      ring
+    rw [hq, abs_of_nonneg (mul_nonneg (by norm_num [δ])
+      (Finset.sum_nonneg fun i _ => Complex.normSq_nonneg _))]
+  have hgen0 : ∀ {K : ℕ} (Zmat : Matrix (Fin 2) (Fin K) ℂ),
+      generalAtomicEnergy h₁ (fun _ => 0) Zmat = 0 := by
+    intro K Zmat
+    unfold generalAtomicEnergy realFrob
+    simp [h₁]
+  have hgen2 : ∀ {K : ℕ} (Zmat : Matrix (Fin 2) (Fin K) ℂ),
+      Zmatᴴ * Zmat = 1 → generalAtomicEnergy h₂ (fun _ => 0) Zmat = (K : ℝ) * δ := by
+    intro K Zmat hZ
+    unfold generalAtomicEnergy stiefelProj
+    rw [add_zero]
+    have hrf : realFrob h₂ (Zmat * Zmatᴴ) = δ * frobNormSq Zmat := by
+      rw [realFrob_eq_trace_re, frobNormSq_eq_sum_normSq]
+      have hmul : h₂ᴴ * (Zmat * Zmatᴴ) = (δ : ℂ) • (Zmat * Zmatᴴ) := by
+        rw [hh₂, Matrix.smul_mul, Matrix.one_mul]
+      rw [hmul, Matrix.trace_smul, smul_eq_mul, Complex.mul_re, Complex.ofReal_re,
+        Complex.ofReal_im, zero_mul, sub_zero]
+      have htr : ((Zmat * Zmatᴴ).trace).re =
+          ∑ i : Fin 2, ∑ j : Fin K, Complex.normSq (Zmat i j) := by
+        simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
+          Complex.re_sum, Complex.normSq_apply, Complex.mul_re, Complex.star_def,
+          Complex.conj_re, Complex.conj_im]
+        refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+      rw [htr]
+    have hfn : frobNormSq Zmat = (K : ℝ) := by
+      unfold frobNormSq
+      rw [realFrob_eq_trace_re, hZ]
+      simp [Matrix.trace, Matrix.diag]
+    rw [hrf, hfn]
+    ring
+  have hminX₁ : ∀ X : Matrix (Fin 2) (Fin 2) ℂ, Xᴴ * X = 1 →
+      generalAtomicEnergy h₁ (fun _ => 0) X₀ ≤ generalAtomicEnergy h₁ (fun _ => 0) X := by
+    intro X _; rw [hgen0, hgen0]
+  have hminX₂ : ∀ X : Matrix (Fin 2) (Fin 2) ℂ, Xᴴ * X = 1 →
+      generalAtomicEnergy h₂ (fun _ => 0) X₀ ≤ generalAtomicEnergy h₂ (fun _ => 0) X := by
+    intro X hX; rw [hgen2 X₀ hX₀, hgen2 X hX]
+  have hminY₁ : ∀ Y : Matrix (Fin 2) (Fin 1) ℂ, Yᴴ * Y = 1 →
+      generalAtomicEnergy h₁ (fun _ => 0) Y₀ ≤ generalAtomicEnergy h₁ (fun _ => 0) Y := by
+    intro Y _; rw [hgen0, hgen0]
+  have hminY₂ : ∀ Y : Matrix (Fin 2) (Fin 1) ℂ, Yᴴ * Y = 1 →
+      generalAtomicEnergy h₂ (fun _ => 0) Y₀ ≤ generalAtomicEnergy h₂ (fun _ => 0) Y := by
+    intro Y hY; rw [hgen2 Y₀ hY₀, hgen2 Y hY]
+  have hdE2 : generalAtomicEnergy h₂ (fun _ => 0) X₀ - generalAtomicEnergy h₁ (fun _ => 0) X₀ =
+      9 / 175000 := by
+    rw [hgen2 X₀ hX₀, hgen0]; norm_num [δ]
+  have hdIE1 : (generalAtomicEnergy h₂ (fun _ => 0) Y₀ - generalAtomicEnergy h₂ (fun _ => 0) X₀) -
+      (generalAtomicEnergy h₁ (fun _ => 0) Y₀ - generalAtomicEnergy h₁ (fun _ => 0) X₀) =
+      -(9 / 350000) := by
+    rw [hgen2 Y₀ hY₀, hgen2 X₀ hX₀, hgen0, hgen0]; norm_num [δ]
+  exact ⟨S, P, N_nuc, A, hB4, rfl, rfl, hδ, by linarith, hE, by linarith, hIE, by linarith,
+    ⟨h₁, h₂, X₀, X₀, Y₀, Y₀, hh₁, hh₂, hX₀, hX₀, hY₀, hY₀, hop,
+     hminX₁, hminX₂, hminY₁, hminY₂, hdE2, hdIE1⟩⟩
 
 end AtomicSubstrateBridge
 
@@ -1655,7 +1798,7 @@ def node_complex_stiefel_ascent_and_living_dielectric_lyapunov_law : NodeMeta :=
     imports := [
       "IMPORTED: Mod93.{bondFreeEnergy, e_vac, E_clr, K_vac, R_plus, R_plus_bounds, phiPlus, phiPlusSlope, phiPlus_hasDerivAt, clrDriftPlus, clrDriftPlus_eq_mobility_form}, Mod94.{softeningExcess, softeningExcess_zero, softeningExcess_pos}",
       "MODEL: complex Stiefel manifold St(N, M) = {X in C^{M x N} : X^H X = I_N}, projector P(X) = X X^H, real Frobenius pairing <A,B>_F = Re Tr(A^H B), Euclidean gradient stiefelGrad X G = G - X herm(X^H G), horizontal kinetic-metric direction horizPrecondDir Ainv X G = (1 - P) Ainv (1 - P) G, nonlinear self-consistent energy electronicEnergy h L X = Re Tr(h P) + (1/2) Re Tr(P^H L(P)), and variational living dielectric energy livingDielectricEnergy identifying K/K_vac with inverse permittivity eps^{-1}",
-      "SCOPE: proves exact U(N) gauge invariance of P(X), constructive HasDerivAt chain rule differentiating P(t) = X(t) X(t)^H directly (never assuming energy differentiability as a hypothesis), Euclidean Stiefel dissipation dE/dt = -2 ||stiefelGrad||_F^2 <= 0, horizontal positive-definite preconditioned dissipation dE/dt = -2 <(1-P)G, Ainv (1-P)G>_F <= 0 (matching Brillouin stationarity (1-P) F P = 0), exact Frozen vacuum reduction of livingDielectricEnergy, exact positive-mobility living CliffordCLR Lyapunov descent dU/dt <= 0, and exact equilibrium dielectric softening excess sum w_i u_* softeningExcess r s_i >= 0. Supporting Part 1 theorems proved separately in the same section: stiefelGrad_tangent, realFrob_stiefelGrad_eq_on_tangent, horizPrecondDir_horizontal, horizPrecondDir_tangent, horiz_stationary_iff_brillouin, electronicEnergy_hasDerivAt, livingDielectricEnergy_softening_excess. HARD BOUNDARY: empirical atomic settling convergence and continuum refinement scaling of living dielectric shifts are measured in EXP-LP-095"
+      "SCOPE: proves exact U(N) gauge invariance of P(X), constructive HasDerivAt chain rule differentiating P(t) = X(t) X(t)^H directly (never assuming energy differentiability as a hypothesis), Euclidean Stiefel dissipation dE/dt = -2 ||stiefelGrad||_F^2 <= 0, horizontal preconditioned nonincrease dE/dt = -2 <(1-P)G, Ainv (1-P)G>_F <= 0 under quadratic-form nonnegativity of Ainv (with separate strict-positivity corollary horizPrecond_dissipation_zero_iff_brillouin establishing zero dissipation iff Brillouin stationarity (1-P) F P = 0), exact Frozen vacuum reduction of livingDielectricEnergy, exact positive-mobility fixed-strain living CliffordCLR Lyapunov descent dU/dt <= 0, and exact equilibrium dielectric softening excess sum w_i u_* softeningExcess r s_i >= 0. Supporting Part 1 theorems proved separately in the same section: stiefelGrad_tangent, realFrob_stiefelGrad_eq_on_tangent, horizPrecondDir_horizontal, horizPrecondDir_tangent, horiz_stationary_iff_brillouin, horizPrecond_dissipation_zero_iff_brillouin, electronicEnergy_hasDerivAt, livingDielectricEnergy_softening_excess. HARD BOUNDARY: empirical atomic settling convergence and continuum refinement scaling of living dielectric shifts are planned empirical tests in EXP-LP-095"
     ],
     title := "PART 1 (MOD 95) — COMPLEX STIEFEL/GRASSMANN HORIZONTAL COHERENCE ASCENT & VARIATIONAL LIVING DIELECTRIC LYAPUNOV LAW",
     paper := "Foundation/Rung2_Matter_3D/LivingStiefelManifoldPeriodicTableAndCouplingAtlas.lean (Module 95, Part 1)" }
@@ -1666,7 +1809,7 @@ def node_bosonic_collapse_vs_stiefel_pauli_and_shell_counting_law : NodeMeta :=
     imports := [
       "IMPORTED: Mathlib.{Finset.sum_lt_sum, Finset.sum_bij, Fin.sum_univ_castSucc}",
       "MODEL: diagonal-eigenbasis single-particle energy eigEnergy lam X = sum_i lam_i sum_a |X_{i,a}|^2 for monotone lam : Fin M -> R, Bosonic unit-column constraint vs. Stiefel orthonormality X^H X = I_N, and separate representation-counting sequences so4ShellCap n = 2 sum_{l<n} (2l+1) and Madelung period lengths [2, 8, 8, 18, 18, 32, 32]",
-      "SCOPE: proves exact Bosonic collapse lower bound N * lam 0 <= eigEnergy lam X (attained by bosonGroundMat with zero marginal jump), elementary Ky Fan Stiefel Pauli lower bound sum_{k<N} lam k <= eigEnergy lam X (derived from 0 <= w_i <= 1 via orthogonal complement Q = 1 - P, attained by stiefelGroundMat), strict Bosonic-Stiefel separation for N > d_0, exact fixed-Hamiltonian chemical-potential shell cliff lam d_0 - lam 0 > 0 at N = d_0 + 1, and separate representation-counting identities so4ShellCap n = 2 n^2, 3 * so4CumulativeClosure n = n(n+1)(2n+1) (yielding 28 != 18 at n = 3 so bare SO(4) misses Argon), vs. Madelung cumulative closures [2, 10, 18, 36, 54, 86, 118]. HARD BOUNDARY: fixed-Hamiltonian shell cliffs are distinct from Z-varying experimental He->Li ionization steps, and screened Madelung inversions (K/Ca 4s < 3d) are tested empirically in EXP-LP-095"
+      "SCOPE: proves exact Bosonic collapse lower bound N * lam 0 <= eigEnergy lam X (attained by bosonGroundMat with zero marginal jump), elementary Ky Fan Stiefel Pauli lower bound sum_{k<N} lam k <= eigEnergy lam X (derived from 0 <= w_i <= 1 via orthogonal complement Q = 1 - P, attained by stiefelGroundMat), strict Bosonic-Stiefel separation for N > d_0, exact fixed-Hamiltonian chemical-potential shell cliff lam d_0 - lam 0 > 0 at N = d_0 + 1, and separate representation-counting identities so4ShellCap n = 2 n^2, 3 * so4CumulativeClosure n = n(n+1)(2n+1) (yielding 28 != 18 at n = 3 so bare SO(4) misses Argon), vs. Madelung cumulative closures [2, 10, 18, 36, 54, 86, 118]. HARD BOUNDARY: fixed-Hamiltonian shell cliffs are distinct from Z-varying experimental He->Li ionization steps, and screened Madelung inversions (K/Ca 4s < 3d) are planned empirical tests in EXP-LP-095"
     ],
     title := "PART 2 (MOD 95) — ELEMENTARY KY FAN BOSONIC-VS-STIEFEL PAULI SEPARATION & `SO(4)` VS. MADELUNG SHELL COUNTING",
     paper := "Foundation/Rung2_Matter_3D/LivingStiefelManifoldPeriodicTableAndCouplingAtlas.lean (Module 95, Part 2)" }
@@ -1677,7 +1820,7 @@ def node_isotropy_sp3_quartet_time_reversal_and_clr_dichotomy_law : NodeMeta :=
     imports := [
       "IMPORTED: Mod76.{alignedCliffordCLR_U1, alignedCliffordCLR_SU2, alignedCliffordCLR_U1_existsUnique_iff, alignedCliffordCLR_SU2_existsUnique_iff}, Mod92.{subcriticalDecayRate, closed_shell_exponential_decoupling_u1_su2}",
       "MODEL: O(3) rotation action on complete p-multiplet density, normalized 4x4 Hadamard matrix hadamardSp3Complex in U(4) and tetrahedral axes sp3Axis, gauge-invariant time-reversal spin-imbalance timeReversalImbalance N P P_TR = ||P - P_TR||_F^2 / (2N), and Module 92 interval-certified living CliffordCLR dynamics on subcritical [c_lo, c_hi] subset [0, 4/rEff) vs. supercritical (4/rEff, infty)",
-      "SCOPE: proves exact O(3) isotropy of complete p-multiplet density without an assumed addition theorem; exact U(4) unitarity of hadamardSp3Complex preserving ANY 4-state valence-quartet projector P_val = X_val X_val^H while giving unit tetrahedral axes u_a . u_b = -1/3 (a != b) and sum u_a = 0 (distinct from isolated neutral Carbon 1s^2 2s^2 2p^2); exact identity c_Theta = 1 - Re Tr(P^H P_TR)/N, range [0, 1], and vanishing iff P = P_TR; and complete Module 92 interval dichotomy combining uniform subcritical exponential severing (continuous + forward-Euler, strictly below Frozen) with supercritical existence and uniqueness of positive living equilibrium K_* > 0 for both U(1) and SU(2) (leaving c * rEff = 4 separate). HARD BOUNDARY: physical mapping from settled atomic subspaces and dipole polarizability to external alignment c_ext(Z) is measured without tuning in EXP-LP-095"
+      "SCOPE: proves exact O(3) isotropy of complete p-multiplet density without an assumed addition theorem; exact U(4) unitarity of hadamardSp3Complex preserving ANY 4-state valence-quartet projector P_val = X_val X_val^H while giving unit tetrahedral axes u_a . u_b = -1/3 (a != b) and sum u_a = 0 (distinct from isolated neutral Carbon 1s^2 2s^2 2p^2); exact identity c_Theta = 1 - Re Tr(P^H P_TR)/N, range [0, 1], and vanishing iff P = P_TR; and complete Module 92 interval dichotomy combining uniform subcritical exponential severing (continuous + forward-Euler, strictly below Frozen) with supercritical existence and uniqueness of positive living equilibrium K_* > 0 for both U(1) and SU(2) (leaving c * rEff = 4 separate). HARD BOUNDARY: physical mapping from settled atomic subspaces and dipole polarizability to external alignment c_ext(Z) is a planned non-tuned empirical test in EXP-LP-095"
     ],
     title := "PART 3 (MOD 95) — `O(3)` MULTIPLET ISOTROPY, `O(4)` HADAMARD `sp³` QUARTET, TIME-REVERSAL IMBALANCE & MODULE 92 INTERVAL CLR DICHOTOMY",
     paper := "Foundation/Rung2_Matter_3D/LivingStiefelManifoldPeriodicTableAndCouplingAtlas.lean (Module 95, Part 3)" }
@@ -1688,7 +1831,7 @@ def node_variational_nuclear_to_atomic_error_propagation_law : NodeMeta :=
     imports := [
       "IMPORTED: Mod95.Part1.{realFrob, stiefelProj}",
       "MODEL: general interacting N-electron Stiefel functional generalAtomicEnergy h W X = Re Tr(h P(X)) + W(P(X)) with arbitrary shared many-body interaction W(P) and operator-norm 1-body nuclear perturbation bound |<v, (h_2 - h_1) v>| <= delta ||v||^2",
-      "SCOPE: proves exact variational minimum perturbation bound |E_N(h_2) - E_N(h_1)| <= N * delta and first ionization energy transfer |IE_1(h_2) - IE_1(h_1)| <= (2N - 1) * delta for all 1 <= N (reducing to |delta IE_1(H)| <= delta at N = 1). Supporting Part 4 theorem proved separately: stiefel_one_body_perturbation_bound. HARD BOUNDARY: explicit physical nuclear-to-atomic potential transfer sensitivity L_transfer is supplied and tested in EXP-LP-095"
+      "SCOPE: proves exact variational minimum perturbation bound |E_N(h_2) - E_N(h_1)| <= N * delta and first ionization energy transfer |IE_1(h_2) - IE_1(h_1)| <= (2N - 1) * delta for all 1 <= N (reducing to |delta IE_1(H)| <= delta at N = 1). Supporting Part 4 theorem proved separately: stiefel_one_body_perturbation_bound. HARD BOUNDARY: explicit physical nuclear-to-atomic potential transfer sensitivity L_transfer is planned to be supplied and tested in EXP-LP-095"
     ],
     title := "PART 4 (MOD 95) — VARIATIONAL NUCLEAR-TO-ATOMIC ERROR PROPAGATION LAW (`|δE_N| ≤ N δ`, `|δIE₁| ≤ (2N - 1) δ`)",
     paper := "Foundation/Rung2_Matter_3D/LivingStiefelManifoldPeriodicTableAndCouplingAtlas.lean (Module 95, Part 4)" }
@@ -1699,7 +1842,7 @@ def node_canonical_living_atomic_stiefel_substrate_bridge : NodeMeta :=
     imports := [
       "IMPORTED: Mod62.{SubstrateSpec, canonicalSubstrate_exists}, Mod76.{alignedCliffordCLR_U1, alignedCliffordCLR_SU2, alignedCliffordCLR_U1_existsUnique_iff, alignedCliffordCLR_SU2_existsUnique_iff}, Mod92.{subcriticalDecayRate, closed_shell_exponential_decoupling_u1_su2}, Mod93.{LivingSolitonEmergencePackage, K_vac, B_bag}, Mod94.{LivingMultiNucleonPackage, softeningExcess, richardsonEst, richardsonErrBound, canonical_living_multi_nucleon_substrate_bridge, canonical_living_multi_nucleon_instantiation}, Mod95.Parts1-4",
       "MODEL: strictly irreducible (5 data / 6 proof fields) bridge package LivingAtomicStiefelPackage S P N_nuc parametrizing atomic number Z_atom >= 1, external probe coordination r_ext > 0, closed-shell upper alignment c_closed_hi in [0, 4/r_ext), open-valence lower alignment c_open_lo > 4/r_ext, and visible EFT nuclear-to-atomic transfer Lipschitz constant L_transfer > 0 over ANY Rung-0 SubstrateSpec S, Rung-2.2 LivingSolitonEmergencePackage S, and Rung-2.3 LivingMultiNucleonPackage S P",
-      "SCOPE: strictly zero-piggybacking rooted bridge (every leaf conjunct genuinely depends on S, P, N_nuc, or A) chaining Rung-0 SubstrateSpec S -> Rung-2.2/2.3 living softening & Richardson nuclear remainder -> Rung-2.4 variational atomic energy & ionization error ceilings (Z_atom * delta_h and (2 Z_atom - 1) * delta_h under explicit visible L_transfer hypothesis) -> Module 92 interval-certified closed-shell exponential severing (continuous + forward-Euler strictly below Frozen) and open-valence unique positive supercritical equilibrium (U(1) & SU(2)), witnessed non-vacuously with nonzero errors by canonical_living_atomic_stiefel_instantiation at ^4He (B = 4, Z = 2, r_ext = 6, L_transfer = 1/100: delta_h = 9/350000, |delta E_2| <= 9/175000 < 1e-4 Ha, |delta IE_1| <= 27/350000 < 1e-4 Ha), accompanied by the separate B = 1 Hydrogen theorem hydrogen_B1_living_atomic_transfer requiring no B >= 2 nuclear witness. HARD BOUNDARY (eft_interface_bridged): electric charge Z, fine-structure constant alpha, and nuclear-to-atomic length/energy conversion scale enter explicitly at the Rung 2.3 -> 2.4 interface and are tested empirically across Z = 1..118 in EXP-LP-095"
+      "SCOPE: strictly zero-piggybacking rooted bridge (every data/proof field of A strictly necessary for the exported conclusion, including closed-interval nonemptiness 0 <= c_closed_hi and conditional positivity 0 < richardsonErrBound -> 0 < derivedNuclearDeltaH) chaining Rung-0 SubstrateSpec S -> Rung-2.2/2.3 living softening & Richardson nuclear remainder -> Rung-2.4 variational atomic energy & ionization error ceilings (Z_atom * delta_h and (2 Z_atom - 1) * delta_h under explicit formal L_transfer input) -> Module 92 interval-certified closed-shell exponential severing (continuous + forward-Euler strictly below Frozen) and open-valence unique positive supercritical equilibrium (U(1) & SU(2)). Mathematical non-vacuity with both positive ceilings and realized nonzero errors (Delta E_2 = 9/175000, Delta IE_1 = -9/350000 on a synthetic M = 2 realization with h_1 = 0, h_2 = delta_h I, W = 0, r_L = -1/100, r_2L = 1/1000) is proved by canonical_living_atomic_stiefel_instantiation (B = 4, Z_atom = 2, r_ext = 6, L_transfer = 1/100: delta_h = 9/350000, B_E = 9/175000 < 1e-4, B_IE = 27/350000 < 1e-4), accompanied by the separate B = 1 Hydrogen theorem hydrogen_B1_living_atomic_transfer requiring no B >= 2 nuclear witness. HARD BOUNDARY (eft_interface_bridged): formal theorem inputs Z_atom and L_transfer are distinct from external physical electric charge identification, fine-structure constant alpha, and physical length/energy unit conversion scales; physical helium accuracy and Z = 1..118 atomic settling are planned empirical tests in EXP-LP-095"
     ],
     title := "PART 5 (MOD 95) — STRICTLY IRREDUCIBLE `LivingAtomicStiefelPackage` SUBSTRATE BRIDGE & NUCLEAR-TO-ATOMIC ERROR TRANSFER (`.rooted`, `eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingStiefelManifoldPeriodicTableAndCouplingAtlas.lean (Module 95, Part 5)" }
