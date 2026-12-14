@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-runtime-referee",
+  "at": "2026-12-14T23:49:33.311348Z",
+  "branch": "lean/steward-main-sync",
+  "commit": "99373d39c7e28c8daeb52e5a97eb338f106c4eb8",
+  "content_sha256": "db94a3de1c7f43a79d9cb8d53f6bc4f12fc4b2df643e463866a38075a69aaa52",
+  "id": "20261214T234933Z-FND-LEAN-MIND-BRIDGES-handoff-db94a3de1c7f",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20261214T234923Z-FND-LEAN-MIND-BRIDGES-referee-d96cd5811930.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Leave aggregate validation and inventory regeneration to the integrator."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20261214T234642Z-fresh-runtime-referee-40a16f76",
+    "status": "complete",
+    "summary": "D5 only. R1 design PASS on the conditional mathematics. Perfect agreement can coexist with decay. Disjoint support is caller supplied, reaching the cap need not give strict overshoot, and distinct-input collisions require a nonzero input. No packet or runtime promotion.",
+    "validation": [
+      "Compared the D5 blueprint, theorem statements, proofs, imported drift estimate and aggregate import with the supplied successful target log. No independent Lean invocation."
+    ]
+  },
+  "schema_version": 1
+}

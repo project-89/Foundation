@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-runtime-referee",
+  "at": "2026-12-14T23:49:23.665336Z",
+  "branch": "lean/steward-main-sync",
+  "commit": "99373d39c7e28c8daeb52e5a97eb338f106c4eb8",
+  "content_sha256": "d96cd581193036b75529b78460e1ed7992d32fd1cfedb7aff9286008d2f0bef4",
+  "id": "20261214T234923Z-FND-LEAN-MIND-BRIDGES-referee-d96cd5811930",
+  "kind": "referee",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 3254,
+    "independence": "Fresh procedural review of D5 only, no runtime or packet promotion",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/EP_RUNTIME_BRIDGE_D5_REVIEW.md",
+    "review_kind": "design",
+    "reviewed_commit": "99373d39c7e28c8daeb52e5a97eb338f106c4eb8",
+    "role": "referee",
+    "session": "20261214T234642Z-fresh-runtime-referee-40a16f76",
+    "sha256": "f0d8740657296a29ffeddbb546ef2b97486b92c23fe3edf21dc01d238ccbd9fa",
+    "summary": "D5 only. Conditional two-hop geometry, varying bistable_n3 growth and finite target attainment, channel collision and covariant erasure pass source review. Support provenance and sustained drive remain premises. No runtime or packet promotion.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
