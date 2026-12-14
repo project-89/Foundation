@@ -1,20 +1,20 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2115,
-  "spine_law_strict": 434,
-  "spine_conjunction_bundle": 138,
+  "standalone_mathematics": 2148,
+  "spine_law_strict": 436,
+  "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 34,
+  "eft_interface_bridged": 35,
   "controller": 130},
  "summary_by_rung":
- [{"total": 2904,
+ [{"total": 2938,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
-    "standalone_mathematics": 1837,
-    "spine_law_strict": 430,
-    "spine_conjunction_bundle": 116,
+    "standalone_mathematics": 1867,
+    "spine_law_strict": 432,
+    "spine_conjunction_bundle": 118,
     "scaffold": 39,
     "primitive_mention_only": 49,
     "eft_interface_bridged": 0,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 343,
+  {"total": 347,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 276,
+    "standalone_mathematics": 279,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 34,
+    "eft_interface_bridged": 35,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1036,6 +1036,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.UniversalCouplingManifold.universal_coupling_manifold_isometry_loheRHS_of_gram"},
+  {"total_conjuncts": 4,
+   "title":
+   "EDGE 25A (ANCHOR-GATED DUAL-TIMESCALE SYNC VS UNGATED DWELL ERASURE): under constant offset μ and noiseless matched anchors, ungated fast-EMA exponentially erases held thoughts ((1-λ)^t s → 0) with ghost rebound and crosses into instantaneous canonical CLR pruning (dK/dt < 0 at fixed K), while anchor-gated dual-timescale tracking achieves 0% dwell erasure, exact geometric drift contraction (1-λ_a)^{anchorCount} → 0 on arbitrary interleaved streams, and sustained supercritical instantaneous CLR survival (dK/dt > 0)",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.ZeroNNAnchorGatedRealtimeSyncLaws.anchor_gated_dual_timescale_sync_vs_dwell_erasure"},
+  {"total_conjuncts": 3,
+   "title":
+   "EDGE 24B (PHASE-TRACKED CANONICAL CLR COUPLING SURVIVAL VS FROZEN BRIDGE): frozen bridge undergoes cosine collapse and automatic canonical CLR pruning (dK/dt < 0 at c ≤ 0), while Adler phase tracking (η_φ > |Ω|) locks on (-π/2, π/2) with c* = √(1 - (Ω/η_φ)²), positive-hemisphere ODE Lyapunov descent, supercritical canonical CLR reinforcement (dK/dt > 0), and discrete causal lag beating frozen drift for all t ≥ 1",
+   "spine_conjuncts": 2,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.ZeroNNPhaseSpaceBrainManifoldCouplingLaws.phase_tracked_clr_coupling_survival_over_frozen_bridge"},
   {"total_conjuncts": 1,
    "title":
    "Kuramoto integral curves are UNIQUE (deterministic dynamics): two solutions of φ̇=−∇H agreeing at one time agree everywhere (ODE_solution_unique_univ) — ingredient (b), the determinism half of the flow group law",
@@ -1260,9 +1278,57 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 343,
+ {"total": 347,
   "nodes":
-  [{"uses_typed_bridge": false,
+  [{"uses_typed_bridge": true,
+    "total_conjuncts": 21,
+    "title":
+    "PART 4 (MOD 92) — STRICTLY IRREDUCIBLE `AdaptiveMetaOscillatorScalingPackage` BRIDGE & COMPOSED MICRO-TO-MACRO SHADOWING (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 21,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.adaptive_meta_oscillator_scaling_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 3 (MOD 92) — CLOSED-SHELL SELF-SEVERING, EQUILIBRIUM UNIQUENESS & BASIN-RETAINING LIVING `CliffordCLR` SHADOWING LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.closed_shell_decoupling_and_contractive_handoff_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 9,
+    "title":
+    "PART 1 (MOD 92) — EXACT COHERENCE CAPITAL & CLIFFORD BLOCK-ROTOR PARTITION + INTERFACE ALIGNMENT FIDELITY LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.coherence_capital_block_partition_and_rotor_alignment_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 8,
+    "title":
+    "PART 2 (MOD 92) — STRICT CONCAVITY OF `R_U1` & `R_SU2`, EXTENSIVE NO-GO, GEOMETRIC FIDELITY & KIRCHHOFF DISPERSION LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.oscillator_scaling_fidelity_and_extensive_nogo_law"},
+   {"uses_typed_bridge": false,
     "total_conjuncts": 15,
     "title":
     "SELF-CONSISTENT BARE-BKT CONTRACTION MAP (L ≤ 1/1000), UNIQUE BANACH FIXED POINT α_BKT_star WITH EXPLICIT GEOMETRIC RATE & TIGHT KERNEL ENCLOSURE 1 / α_BKT_star ∈ (137.031, 137.033) (structural definition; K_BKT imported, [H-STIFF] hypothesized)",
@@ -5273,12 +5339,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 276,
+   "standalone_mathematics": 279,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 34,
+   "eft_interface_bridged": 35,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -5616,9 +5682,18 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3249,
+ "node_count": 3287,
  "eft_interface_bridged_nodes":
- [{"total_conjuncts": 49,
+ [{"total_conjuncts": 21,
+   "title":
+   "PART 4 (MOD 92) — STRICTLY IRREDUCIBLE `AdaptiveMetaOscillatorScalingPackage` BRIDGE & COMPOSED MICRO-TO-MACRO SHADOWING (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 21,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.adaptive_meta_oscillator_scaling_substrate_bridge"},
+  {"total_conjuncts": 49,
    "title":
    "PART 4 (MOD 78) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `CliffordSU5LivingYukawaPackage` MASTER BRIDGE (`R_SU2 < R_0` NON-ABELIAN SOFTENING, 4-TIER LIVING DWF TRANSFER ORDERING, DOUBLE UNNORMALIZED HIERARCHY & LIVING-VS-FROZEN GEORGI–JARLSKOG `R_GJ` SHARPENING & MOD-77 SLAB EMBEDDING, `.rooted`, `eft_interface_bridged`)",
    "spine_conjuncts": 49,
