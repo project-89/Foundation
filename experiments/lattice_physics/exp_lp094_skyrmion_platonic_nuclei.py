@@ -506,7 +506,7 @@ static void eval_energy_grad_fast(
     if (gq_out) memset(gq_out, 0, sizeof(double) * (size_t)(4 * N));
 
     double E2_full = 0.0;
-    double E2_env  = 0.0;
+    double E2_clr_env = 0.0;
     double E2_frz_at_q = 0.0;
 
     for (int i = 0; i < N; ++i) {
@@ -520,10 +520,14 @@ static void eval_energy_grad_fast(
             double c_e = 1.0 - s_e;
             double e_frz = K_scale * Kvac * s_e;
             E2_frz_at_q += e_frz;
+            /* Always compute the CLR equilibrium envelope when requested (even on frozen arms!)
+             * so D[q_F] = F[q_F] - E_CLR[q_F] is evaluated faithfully per Module 94. */
+            if (need_env) {
+                E2_clr_env += K_scale * E_clr_with_vac(cmode, r, s_e, evac);
+            }
 
             if (!is_living) {
                 E2_full += e_frz;
-                E2_env  += e_frz;
                 if (gq_out) {
                     double fac = -K_scale * Kvac * w2;
                     double *gi = &gq_out[4 * i];
@@ -537,9 +541,6 @@ static void eval_energy_grad_fast(
                 double Kval = K[3*i + mu];
                 double vfull = lp094_phi(cmode, r, Kval) - Kval * c_e - evac;
                 E2_full += K_scale * vfull;
-                if (need_env) {
-                    E2_env += K_scale * E_clr_with_vac(cmode, r, s_e, evac);
-                }
                 if (gq_out) {
                     double fac = -K_scale * Kval * w2;
                     double *gi = &gq_out[4 * i];
@@ -621,12 +622,12 @@ static void eval_energy_grad_fast(
     }
 
     if (E_full_out)   *E_full_out   = E2_full + E4 + Epion;
-    if (E_env_out)    *E_env_out    = E2_env + E4 + Epion;
+    if (E_env_out)    *E_env_out    = (is_living ? E2_clr_env : E2_full) + E4 + Epion;
     if (E2_out)       *E2_out       = E2_full;
     if (E4_out)       *E4_out       = E4;
     if (Epion_out)    *Epion_out    = Epion;
     if (F_at_q_out)   *F_at_q_out   = E2_frz_at_q + E4 + Epion;
-    if (D_excess_out) *D_excess_out = E2_frz_at_q - E2_env;
+    if (D_excess_out) *D_excess_out = E2_frz_at_q - E2_clr_env;
 }
 
 int lp094_energy_and_grad(
@@ -787,6 +788,192 @@ int lp094_step_rk2_fixed(
     if (max_dE_inc_out) *max_dE_inc_out = (n_steps > 0) ? max_inc : 0.0;
     if (E_final_out) *E_final_out = E_prev;
     free(nb6); free(bpin); free(gq); free(q_mid); free(K_mid);
+    return 0;
+}
+
+/* ---------- Constrained Adaptive Coarse-Block RK2 Evolution (T5 True Coarse Dynamics) ---------- */
+/* Blocks with fine_mask[bx,by,bz] == 1 evolve microscopically site-by-site; blocks with fine_mask == 0
+ * are constrained to remain spatially uniform U_A on S^3 (updated by exact projected block-averaged torque
+ * (1/b^3) P_{U_A} sum_{i in A} g_i) and share a single block-averaged CLR coupling K_A updated by block-mean alignment. */
+static void project_coarse_blocks_state(int L, int b, const uint8_t *fine_mask, double *q, double *K) {
+    const int M = L / b;
+    const double inv_b3 = 1.0 / (double)(b * b * b);
+    for (int bx = 0; bx < M; ++bx) {
+        for (int by = 0; by < M; ++by) {
+            for (int bz = 0; bz < M; ++bz) {
+                if (fine_mask[(bx * M + by) * M + bz]) continue;
+                double mq[4] = {0.0, 0.0, 0.0, 0.0};
+                double mK = 0.0;
+                for (int dx = 0; dx < b; ++dx)
+                    for (int dy = 0; dy < b; ++dy)
+                        for (int dz = 0; dz < b; ++dz) {
+                            int i = ((bx*b + dx) * L + (by*b + dy)) * L + (bz*b + dz);
+                            for (int a = 0; a < 4; ++a) mq[a] += q[4*i + a];
+                            mK += (K[3*i] + K[3*i+1] + K[3*i+2]);
+                        }
+                double n2 = mq[0]*mq[0] + mq[1]*mq[1] + mq[2]*mq[2] + mq[3]*mq[3];
+                double inv = (n2 > 1e-24) ? (1.0 / sqrt(n2)) : 1.0;
+                for (int a = 0; a < 4; ++a) mq[a] *= inv;
+                mK *= (inv_b3 / 3.0);
+                for (int dx = 0; dx < b; ++dx)
+                    for (int dy = 0; dy < b; ++dy)
+                        for (int dz = 0; dz < b; ++dz) {
+                            int i = ((bx*b + dx) * L + (by*b + dy)) * L + (bz*b + dz);
+                            for (int a = 0; a < 4; ++a) q[4*i + a] = mq[a];
+                            K[3*i] = K[3*i+1] = K[3*i+2] = mK;
+                        }
+            }
+        }
+    }
+}
+
+static void apply_constrained_step(
+    int L, int b, int cmode, int arm, double r, double eta, double w2, double dt,
+    const int *nb6, const uint8_t *bpin, const uint8_t *fine_mask,
+    const double *q_base, const double *K_base, const double *q_eval, const double *gq,
+    double *q_out, double *K_out
+) {
+    const int M = L / b;
+    const double inv_b3 = 1.0 / (double)(b * b * b);
+    const int is_living = (arm == ARM_LIVING_2D || arm == ARM_LIVING_SKYRME);
+
+    for (int bx = 0; bx < M; ++bx) {
+        for (int by = 0; by < M; ++by) {
+            for (int bz = 0; bz < M; ++bz) {
+                if (fine_mask[(bx * M + by) * M + bz]) {
+                    /* Full microscopic site-by-site update inside fine mask */
+                    for (int dx = 0; dx < b; ++dx)
+                        for (int dy = 0; dy < b; ++dy)
+                            for (int dz = 0; dz < b; ++dz) {
+                                int i = ((bx*b + dx) * L + (by*b + dy)) * L + (bz*b + dz);
+                                if (bpin[i]) {
+                                    for (int a = 0; a < 4; ++a) q_out[4*i+a] = q_base[4*i+a];
+                                } else {
+                                    double n2 = 0.0;
+                                    for (int a = 0; a < 4; ++a) {
+                                        q_out[4*i+a] = q_base[4*i+a] - dt * gq[4*i+a];
+                                        n2 += q_out[4*i+a] * q_out[4*i+a];
+                                    }
+                                    double inv = 1.0 / sqrt(n2);
+                                    for (int a = 0; a < 4; ++a) q_out[4*i+a] *= inv;
+                                }
+                                for (int mu = 0; mu < 3; ++mu) {
+                                    int j = nb6[6*i + 2*mu + 1];
+                                    if (!is_living || j < 0) {
+                                        K_out[3*i+mu] = K_base[3*i+mu];
+                                    } else {
+                                        double s2 = qdist2_half(&q_eval[4*i], &q_eval[4*j]);
+                                        double c_e = 1.0 - w2 * s2;
+                                        K_out[3*i+mu] = clr_exp_step_scalar(cmode, K_base[3*i+mu], c_e, r, eta, dt);
+                                    }
+                                }
+                            }
+                } else {
+                    /* Constrained coarse block: single block quaternion U_A + single block coupling K_A */
+                    int i0 = (bx*b * L + by*b) * L + bz*b;
+                    const double *uA = &q_base[4 * i0];
+                    double gA[4] = {0.0, 0.0, 0.0, 0.0};
+                    double c_sum = 0.0;
+                    int c_cnt = 0;
+                    for (int dx = 0; dx < b; ++dx)
+                        for (int dy = 0; dy < b; ++dy)
+                            for (int dz = 0; dz < b; ++dz) {
+                                int i = ((bx*b + dx) * L + (by*b + dy)) * L + (bz*b + dz);
+                                for (int a = 0; a < 4; ++a) gA[a] += gq[4*i + a];
+                                if (is_living) {
+                                    for (int mu = 0; mu < 3; ++mu) {
+                                        int j = nb6[6*i + 2*mu + 1];
+                                        if (j >= 0) {
+                                            double s2 = qdist2_half(&q_eval[4*i], &q_eval[4*j]);
+                                            c_sum += (1.0 - w2 * s2);
+                                            ++c_cnt;
+                                        }
+                                    }
+                                }
+                            }
+                    for (int a = 0; a < 4; ++a) gA[a] *= inv_b3;
+                    double dot = uA[0]*gA[0] + uA[1]*gA[1] + uA[2]*gA[2] + uA[3]*gA[3];
+                    double u_new[4];
+                    double n2 = 0.0;
+                    for (int a = 0; a < 4; ++a) {
+                        u_new[a] = uA[a] - dt * (gA[a] - dot * uA[a]);
+                        n2 += u_new[a] * u_new[a];
+                    }
+                    double inv = 1.0 / sqrt(n2);
+                    for (int a = 0; a < 4; ++a) u_new[a] *= inv;
+                    double K_new = K_base[3 * i0];
+                    if (is_living && c_cnt > 0) {
+                        double c_bar = c_sum / (double)c_cnt;
+                        K_new = clr_exp_step_scalar(cmode, K_base[3 * i0], c_bar, r, eta, dt);
+                    }
+                    for (int dx = 0; dx < b; ++dx)
+                        for (int dy = 0; dy < b; ++dy)
+                            for (int dz = 0; dz < b; ++dz) {
+                                int i = ((bx*b + dx) * L + (by*b + dy)) * L + (bz*b + dz);
+                                for (int a = 0; a < 4; ++a) q_out[4*i + a] = u_new[a];
+                                K_out[3*i] = K_out[3*i+1] = K_out[3*i+2] = K_new;
+                            }
+                }
+            }
+        }
+    }
+}
+
+int lp094_step_rk2_adaptive_constrained(
+    int L, int bc, int cmode, int arm,
+    double r, double eta, double w2, double e4, double K_scale, double m_pi_sq,
+    int b, const uint8_t *fine_mask,
+    double dt, int n_steps,
+    double *q, double *K,
+    double *max_dE_inc_out, double *E_final_out
+) {
+    if (!valid_params(L, bc, cmode, arm, r, eta, w2, e4, K_scale, m_pi_sq)) return -1;
+    if (b < 2 || (L % b) != 0 || !fine_mask || !isfinite(dt) || dt <= 0.0 || n_steps < 0) return -1;
+    const int N = L * L * L;
+    int *nb6 = (int *)malloc(sizeof(int) * (size_t)(6 * N));
+    uint8_t *bpin = (uint8_t *)malloc(sizeof(uint8_t) * (size_t)N);
+    double *gq = (double *)malloc(sizeof(double) * (size_t)(4 * N));
+    double *q_mid = (double *)malloc(sizeof(double) * (size_t)(4 * N));
+    double *K_mid = (double *)malloc(sizeof(double) * (size_t)(3 * N));
+    double *q_next = (double *)malloc(sizeof(double) * (size_t)(4 * N));
+    double *K_next = (double *)malloc(sizeof(double) * (size_t)(3 * N));
+    if (!nb6 || !bpin || !gq || !q_mid || !K_mid || !q_next || !K_next) {
+        free(nb6); free(bpin); free(gq); free(q_mid); free(K_mid); free(q_next); free(K_next);
+        return -2;
+    }
+    build_grid_tables(L, bc, nb6, bpin);
+    double Kvac, evac;
+    get_vac_constants(cmode, r, &Kvac, &evac);
+
+    project_coarse_blocks_state(L, b, fine_mask, q, K);
+    double E_prev = 0.0;
+    double max_inc = -1.0e300;
+    eval_energy_grad_fast(N, cmode, arm, r, w2, e4, K_scale, m_pi_sq, Kvac, evac,
+                          nb6, bpin, q, K, NULL, 0, &E_prev, NULL, NULL, NULL, NULL, NULL, NULL);
+
+    for (int step = 0; step < n_steps; ++step) {
+        eval_energy_grad_fast(N, cmode, arm, r, w2, e4, K_scale, m_pi_sq, Kvac, evac,
+                              nb6, bpin, q, K, gq, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+        apply_constrained_step(L, b, cmode, arm, r, eta, w2, 0.5 * dt, nb6, bpin, fine_mask,
+                               q, K, q, gq, q_mid, K_mid);
+        eval_energy_grad_fast(N, cmode, arm, r, w2, e4, K_scale, m_pi_sq, Kvac, evac,
+                              nb6, bpin, q_mid, K_mid, gq, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+        apply_constrained_step(L, b, cmode, arm, r, eta, w2, dt, nb6, bpin, fine_mask,
+                               q, K, q_mid, gq, q_next, K_next);
+        memcpy(q, q_next, sizeof(double) * (size_t)(4 * N));
+        memcpy(K, K_next, sizeof(double) * (size_t)(3 * N));
+
+        double E_cur = 0.0;
+        eval_energy_grad_fast(N, cmode, arm, r, w2, e4, K_scale, m_pi_sq, Kvac, evac,
+                              nb6, bpin, q, K, NULL, 0, &E_cur, NULL, NULL, NULL, NULL, NULL, NULL);
+        double dE = E_cur - E_prev;
+        if (dE > max_inc) max_inc = dE;
+        E_prev = E_cur;
+    }
+
+    if (max_dE_inc_out) *max_dE_inc_out = (n_steps > 0) ? max_inc : 0.0;
+    if (E_final_out) *E_final_out = E_prev;
+    free(nb6); free(bpin); free(gq); free(q_mid); free(K_mid); free(q_next); free(K_next);
     return 0;
 }
 
@@ -1579,6 +1766,16 @@ def _compile_c99_library() -> Tuple[ctypes.CDLL, str, List[str]]:
     ]
     lib.lp094_step_rk2_fixed.restype = c_i
 
+    lib.lp094_step_rk2_adaptive_constrained.argtypes = [
+        c_i, c_i, c_i, c_i,
+        c_d, c_d, c_d, c_d, c_d, c_d,
+        c_i, ctypes.POINTER(ctypes.c_uint8),
+        c_d, c_i,
+        c_dp, c_dp,
+        c_dp, c_dp,
+    ]
+    lib.lp094_step_rk2_adaptive_constrained.restype = c_i
+
     lib.lp094_relax_equilibrium.argtypes = [
         c_i, c_i, c_i, c_i,
         c_d, c_d, c_d, c_d, c_d, c_d,
@@ -1677,6 +1874,26 @@ class NucleusEngine:
         )
         if rc != 0:
             raise RuntimeError(f"lp094_step_rk2_fixed returned {rc}")
+        return {"max_dE_inc": mdE.value, "E_final": Ef.value}
+
+    def step_rk2_adaptive_constrained(
+        self, L: int, bc: int, arm: int, b: int, fine_mask: np.ndarray,
+        q: np.ndarray, K: np.ndarray, e4: float, dt: float, n_steps: int,
+        cmode: int = CONST_UNIFIED, eta: float = ETA_PRIMARY,
+        K_scale: float = 1.0, m_pi_sq: float = 0.0,
+    ) -> Dict[str, float]:
+        fm_u8 = np.ascontiguousarray(fine_mask.astype(np.uint8).reshape(-1))
+        mdE, Ef = ctypes.c_double(0.0), ctypes.c_double(0.0)
+        rc = self.lib.lp094_step_rk2_adaptive_constrained(
+            L, bc, cmode, arm, self.r, eta, self.w2[cmode], e4, K_scale, m_pi_sq,
+            b, fm_u8.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)),
+            dt, n_steps,
+            q.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),
+            K.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),
+            ctypes.byref(mdE), ctypes.byref(Ef),
+        )
+        if rc != 0:
+            raise RuntimeError(f"lp094_step_rk2_adaptive_constrained returned {rc}")
         return {"max_dE_inc": mdE.value, "E_final": Ef.value}
 
     def relax_equilibrium(
@@ -2019,8 +2236,10 @@ def make_symmetry_blind_fusion_init(
     sub_shift = rng.uniform(-0.45, 0.45, size=3)
     centers_box = [tuple(((c - mean_c) + c0 + sub_shift) % L) for c in centers]
 
-    # Build isorotations
+    # Build isorotations (right-multiplying in parent body frame: A_k = A_p * q_pi(perp) * q_pert
+    # so the relative rotation A_p^{-1} A_k is a pi-rotation about perp perpendicular to sep, perturbed <= 20 deg!)
     isos: List[np.ndarray] = [np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float64)] * B
+    rel_axis_departures_deg: List[float] = []
     if attractive_channel:
         isos[0] = _rand_unit_quat(rng)
         for k in range(1, B):
@@ -2034,12 +2253,18 @@ def make_symmetry_blind_fusion_init(
                 aux = rng.normal(size=3)
                 perp = aux - float(np.dot(aux, sep)) * sep
             perp /= float(np.linalg.norm(perp))
-            # Rotate by pi about perp in parent's isospin frame, then perturb up to 20 deg!
+            # Right-multiply in parent frame: A_k = A_p * q_pi(perp) * q_pert => A_p^{-1} A_k = q_pi(perp) * q_pert
             q_pi = _axis_angle_quat(perp, math.pi)
             pert_axis = rng.normal(size=3)
             pert_ang = float(rng.uniform(0.0, math.radians(20.0)))
             q_pert = _axis_angle_quat(pert_axis, pert_ang)
-            isos[k] = _qmul_arr(q_pert, _qmul_arr(q_pi, isos[p]))
+            isos[k] = _qmul_arr(_qmul_arr(isos[p], q_pi), q_pert)
+            # Independently verify realized relative axis departure from the plane perpendicular to sep
+            q_rel = _qmul_arr(_qconj_arr(isos[p]), isos[k])
+            v_rel = q_rel[1:]
+            ax_rel = v_rel / max(float(np.linalg.norm(v_rel)), 1e-15)
+            dep_deg = math.degrees(math.asin(min(1.0, abs(float(np.dot(ax_rel, sep))))))
+            rel_axis_departures_deg.append(dep_deg)
     else:
         for k in range(B):
             isos[k] = _rand_unit_quat(rng)
@@ -2062,6 +2287,8 @@ def make_symmetry_blind_fusion_init(
         "min_init_sep": float(min(
             np.linalg.norm(centers[i] - centers[j]) for i in range(B) for j in range(i + 1, B)
         )),
+        "max_rel_axis_departure_deg": float(max(rel_axis_departures_deg)) if rel_axis_departures_deg else None,
+        "rel_axis_departures_deg": [float(d) for d in rel_axis_departures_deg],
     }
     return np.ascontiguousarray(q_prod.reshape(-1)), np.ascontiguousarray(K), meta
 
@@ -2619,7 +2846,9 @@ def run_precision_relaxation(
         "B_int": topo["B_int"], "B_bh_3points": topo["B_bh_3points"], "B_bh_agree": topo["B_bh_agree"],
         "B_diag_list": diag_Bs, "all_diag_agree": all_diag_agree,
         "B_keast11": topo["B_keast11"], "B_abs_keast11": topo["B_abs_keast11"],
-        "B_refined": topo["B_refined"], "refined_err": ref_err,
+        "refined_quadrature_computed": bool(compute_refined),
+        "B_refined": topo["B_refined"] if compute_refined else None,
+        "refined_err": ref_err if compute_refined else None,
         "min_delta_T": topo["min_delta_T"], "sum_abs_det": topo["sum_abs_det"],
         "degree_ok": degree_ok,
         "precision_qualified": precision_qualified,
@@ -2705,15 +2934,16 @@ def run_part0_selftests(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[Dict[s
         and abs(soft_coeff["Pure_SU2"] - 0.92073) < 1e-4
     )
 
-    # 2. 100-config PBC/Dirichlet/OBC tangent FD gradient check across Unified, Pure-SU(2) & massive pion
+    # 2. 96-config fully crossed PBC/Dirichlet/OBC x 4 arms x 2 constitutive modes x 2 pion masses FD check
+    #    (unaliased Cartesian product: 3 BCs x 4 arms x 2 modes x 2 pion masses = 48 unique combos, each tested twice!)
     rng = np.random.default_rng(2026094)
     L_fd = 6
     max_fd_err = 0.0
-    for cfg in range(100):
+    for cfg in range(96):
         bc = [BC_PBC, BC_DIRICHLET, BC_FREE_OBC][cfg % 3]
-        cm = CONST_UNIFIED if (cfg % 2 == 0) else CONST_PURE_SU2
-        arm = [ARM_FROZEN_2D, ARM_LIVING_2D, ARM_FROZEN_SKYRME, ARM_LIVING_SKYRME][cfg % 4]
-        mpi2 = 0.15 if (cfg % 5 == 0) else 0.0
+        arm = [ARM_FROZEN_2D, ARM_LIVING_2D, ARM_FROZEN_SKYRME, ARM_LIVING_SKYRME][(cfg // 3) % 4]
+        cm = CONST_UNIFIED if (((cfg // 12) % 2) == 0) else CONST_PURE_SU2
+        mpi2 = 0.15 if (((cfg // 24) % 2) == 1) else 0.0
         q = rng.normal(size=(L_fd**3, 4))
         q /= np.linalg.norm(q, axis=-1, keepdims=True)
         if bc == BC_DIRICHLET:
@@ -2868,7 +3098,7 @@ def run_part0_selftests(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[Dict[s
         "K_vac": {CONST_NAMES[k]: v for k, v in eng.K_vac.items()},
         "B_bag": {CONST_NAMES[k]: v for k, v in eng.B_bag.items()},
         "small_strain_softening_coeff": soft_coeff,
-        "fd_grad_100cfg_max_rel_err": max_fd_err,
+        "fd_grad_96cfg_crossed_max_rel_err": max_fd_err,
         "rational_map_angular_fixtures": rmap_fixtures,
         "orbit_fixtures": {"H4_cube": H4_cube, "H4_octa": H4_octa, "ring_I_diag": [float(ring_I[0,0]), float(ring_I[1,1]), float(ring_I[2,2])]},
         "topology_and_strict_bf_fixtures": deg_checks,
@@ -2883,9 +3113,9 @@ def run_part0_selftests(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[Dict[s
             "detail": f"err(u1/su2)=({err_u1:.2e}/{err_su2:.2e}), cheb<({max(cheb_phi.values()):.2e}/{max(cheb_rdk.values()):.2e}), K0=({eng.K_vac[0]:.6f}/{eng.K_vac[1]:.6f}), coeff=({soft_coeff['Unified_u1']:.5f}/{soft_coeff['Pure_SU2']:.5f})",
         },
         {
-            "name": "P0_tangent_gradient_100cfg_3bcs",
+            "name": "P0_tangent_gradient_96cfg_crossed_3bcs",
             "passed": bool(p0_2_ok),
-            "detail": f"100-cfg PBC/Dirichlet/FreeOBC Unified/PureSU2/pion max_rel_err={max_fd_err:.2e} (<1e-8)",
+            "detail": f"96-cfg fully crossed 3BCx4Armx2Modex2Pion max_rel_err={max_fd_err:.2e} (<1e-8)",
         },
         {
             "name": "P0_rational_map_quadrature_and_mod94_orbits",
@@ -2939,15 +3169,59 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
     def _run_2d(job):
         L, bc, arm, B = job
         qi, Ki = make_rational_map_skyrmion(L, bc, B, K0, R0=R0_for_B[B])
+        if bc == BC_FREE_OBC:
+            # Instrument topology-loss location & max boundary defect so interior Derrick collapse
+            # is never mislabeled as boundary escape!
+            q_cur, K_cur = qi.copy(), Ki.copy()
+            loss_step = None
+            min_dist_bdy = None
+            max_bdy_def = 0.0
+            prev_cc = np.abs(eng.s3_topology_audit(L, bc, q_cur, diag_mode=0, compute_refined=False)["cube_charge"].reshape((L, L, L)))
+            for sblk in range(0, 600, 5):
+                eng.relax_equilibrium(
+                    L, bc, arm, q_cur, K_cur, e4=0.0, dt_init=0.014, max_steps=5,
+                    mom_beta=0.0, tol_grad_inf=0.0, tol_rel_dE=0.0, check_every=10, polish_exact_K=False,
+                )
+                q4 = q_cur.reshape((L, L, L, 4))
+                bdy_q0 = np.concatenate([
+                    q4[0, :, :, 0].ravel(), q4[-1, :, :, 0].ravel(),
+                    q4[:, 0, :, 0].ravel(), q4[:, -1, :, 0].ravel(),
+                    q4[:, :, 0, 0].ravel(), q4[:, :, -1, 0].ravel(),
+                ])
+                bdef = float(np.max(1.0 - bdy_q0))
+                if bdef > max_bdy_def:
+                    max_bdy_def = bdef
+                tp = eng.s3_topology_audit(L, bc, q_cur, diag_mode=0, compute_refined=False)
+                if abs(tp["B_int"]) < B:
+                    loss_step = sblk + 5
+                    pk = np.unravel_index(int(np.argmax(prev_cc)), (L, L, L))
+                    min_dist_bdy = float(min(pk[0], L - 2 - pk[0], pk[1], L - 2 - pk[1], pk[2], L - 2 - pk[2]))
+                    break
+                prev_cc = np.abs(tp["cube_charge"].reshape((L, L, L)))
+            rec, _, _ = run_precision_relaxation(
+                eng, L, bc, arm, B, q_cur, K_cur, e4=0.0, dt_init=0.014,
+                max_steps=120, hold_steps=40, target_group=None,
+                compute_refined=False, fit_group_residual=False,
+            )
+            rec["loss_step"] = loss_step
+            rec["min_dist_to_boundary_before_loss"] = min_dist_bdy
+            rec["max_boundary_defect_to_loss"] = max_bdy_def
+            if abs(rec["B_int"]) >= B and rec["geometry"]["R50"] >= 2.0:
+                rec["outcome"] = "SURVIVED"
+            elif min_dist_bdy is not None and (min_dist_bdy <= 2.0 or max_bdy_def > 0.10):
+                rec["outcome"] = "BOUNDARY_ESCAPED"
+            elif min_dist_bdy is not None and min_dist_bdy >= 3.0 and max_bdy_def < 0.05:
+                rec["outcome"] = "DERRICK_COLLAPSED_INTERIOR"
+            else:
+                rec["outcome"] = "UNRESOLVED_TOPOLOGY_LOSS"
+            return rec
         rec, _, _ = run_precision_relaxation(
             eng, L, bc, arm, B, qi, Ki, e4=0.0, dt_init=0.014,
             max_steps=600, hold_steps=80, target_group=None,
             compute_refined=False, fit_group_residual=False,
         )
-        # Classify outcome explicitly: collapsed (B_int != -B or R50 < 2.0) vs boundary_escaped
-        escaped = (bc == BC_FREE_OBC and abs(rec["B_int"]) < B and rec["E_full"] < 20.0)
-        collapsed = (not escaped) and (abs(rec["B_int"]) < B or rec["geometry"]["R50"] < 2.0)
-        rec["outcome"] = "BOUNDARY_ESCAPED" if escaped else ("DERRICK_COLLAPSED" if collapsed else "SURVIVED")
+        collapsed = (abs(rec["B_int"]) < B or rec["geometry"]["R50"] < 2.0)
+        rec["outcome"] = "DERRICK_COLLAPSED" if collapsed else "SURVIVED"
         return rec
 
     with ThreadPoolExecutor(max_workers=8) as ex:
@@ -2955,6 +3229,8 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
     for r in d2_rows:
         if r["L"] == 16 and r["bc"] == "PBC":
             print(f"  [T1 2D Control] B={r['B_expect']} L=16 PBC {r['arm']:10s}: B_end={r['B_int']}, R50={r['geometry']['R50']:.2f}, outcome={r['outcome']}", flush=True)
+        elif r["bc"] == "FreeOBC":
+            print(f"  [T1 2D FreeOBC] B={r['B_expect']} L=24 OBC {r['arm']:10s}: B_end={r['B_int']}, loss_step={r.get('loss_step')}, min_dBdy={r.get('min_dist_to_boundary_before_loss')}, max_bdy_def={r.get('max_boundary_defect_to_loss', 0):.2e}, outcome={r['outcome']}", flush=True)
 
     # 2. 4-Derivative Cl(0,4) Chordal Skyrme FSS Matrix:
     #    B = 1..4 x {Frozen_Skyrme, Living_Skyrme} x L in {12, 16, 24, 32} (PBC)
@@ -2978,8 +3254,8 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
         qi, Ki = make_rational_map_skyrmion(L, bc, B, K0, R0=R0)
         msteps = 2200 if L <= 24 else 2800
         hsteps = 240 if L >= 24 else 180
-        # Full refined quadrature & 4-diag audit on production volumes
-        comp_ref = (L >= 24 and bc in (BC_PBC, BC_DIRICHLET) and L <= 32) or (L == 40 and bc == BC_PBC)
+        # Full refined quadrature & 4-diag audit on ALL production volumes (including L=40 Dirichlet!)
+        comp_ref = (L >= 24 and bc in (BC_PBC, BC_DIRICHLET))
         chk4 = (L == 32 and bc == BC_PBC) or (L == 40 and B == 4 and bc == BC_PBC)
         fit_res = (L in (24, 32, 40) and bc == BC_PBC)
         rec, q_end, K_end = run_precision_relaxation(
@@ -3010,9 +3286,33 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
                   f"Rrms={g['R_rms']:.2f}, R90={g['R90']:.2f}, drift={rec['hold_rel_drift']:.1e}, "
                   f"GK/E={rec['GK_over_E']:.1e}, acc={rec['volume_accepted']}", flush=True)
 
+    # Also compute precision-qualified lower-energy oblique B = 3 PBC ground basin at L = 32
+    # (axis-aligned R_3 on PBC sits on a periodic dipole-image saddle ~23 units higher than the oblique ground basin!)
+    rot_b3_obl = _rot_matrix_from_euler(0.41, 0.73, 0.29)
+    for arm_b3 in (ARM_FROZEN_SKYRME, ARM_LIVING_SKYRME):
+        q3r, K3r = make_rational_map_skyrmion(32, BC_PBC, 3, K0, R0=R0_for_B[3], rot_mat=rot_b3_obl)
+        r3r, q3r_end, K3r_end = run_precision_relaxation(
+            eng, 32, BC_PBC, arm_b3, 3, q3r, K3r, e4=e4_prim,
+            dt_init=0.015, max_steps=3000, hold_steps=240,
+            tol_grad_inf=4e-5, tol_rel_dE=1e-8,
+            target_group="Td", compute_refined=True,
+            fit_group_residual=True, check_4diag=True,
+        )
+        r3r["volume_accepted"] = bool(r3r["degree_ok"] and r3r["geometry"]["R90"] < 0.35 * 32 and r3r["min_delta_T"] > 0.5)
+        r3r["orientation_branch"] = "oblique_ground_basin"
+        an3 = ARM_NAMES[arm_b3]
+        saved_states[f"B3_L32_PBC_oblique_{an3}"] = (r3r, q3r_end, K3r_end)
+        print(f"  [T1 B=3 Oblique L32] {an3:13s}: B={r3r['B_int']:+d}, E={r3r['E_full']:8.3f} "
+              f"(vs std saddle {saved_states[f'B3_L32_PBC_{an3}'][0]['E_full']:.3f}), "
+              f"R90={r3r['geometry']['R90']:.2f}, drift={r3r['hold_rel_drift']:.1e}, "
+              f"prec={r3r['precision_qualified']}, acc={r3r['volume_accepted']}", flush=True)
+
     # Verify all 2D controls collapsed/escaped and each B=1..4 achieves an accepted isolated PBC volume
     # (L=32 for B=1..3; L=40 for B=4 since B=4 enters the periodic half-Skyrmion crystal at L=24..32!)
-    all_2d_killed = all(r["outcome"] in ("DERRICK_COLLAPSED", "BOUNDARY_ESCAPED") for r in d2_rows)
+    all_2d_killed = all(
+        r["outcome"] in ("DERRICK_COLLAPSED", "DERRICK_COLLAPSED_INTERIOR", "BOUNDARY_ESCAPED")
+        for r in d2_rows
+    )
     pbc_3vol_ok = {}
     for B in (1, 2, 3, 4):
         for arm_name in ("Frozen_Skyrme", "Living_Skyrme"):
@@ -3032,6 +3332,10 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
         },
         "derrick_2d_controls": d2_rows,
         "fss_4d_matrix": fss_rows,
+        "B3_L32_PBC_oblique_ground_basin": {
+            an: saved_states[f"B3_L32_PBC_oblique_{an}"][0]
+            for an in ("Frozen_Skyrme", "Living_Skyrme")
+        },
         "accepted_pbc_volumes_by_sector": pbc_3vol_ok,
     }
     checks = [
@@ -3053,27 +3357,17 @@ def run_test2_platonic_emergence(
     print("[T2] Running non-circular symmetry-blind multi-hedgehog fusion (8 primary + 4 Haar per B=2..4 per arm) + Stretch B=7,12...", flush=True)
     e4_prim = eng.e4_from_lambda(LAMBDA_PRIMARY, CONST_UNIFIED)
     K0 = eng.K_vac[CONST_UNIFIED]
-    # Use accepted volume per sector: L = 24 for B = 2, 4; L = 32 for B = 3 (since B=3 has R90/24 = 0.355 > 0.35!)
-    L_fuse_by_B = {2: 24, 3: 32, 4: 24}
+    # Use ACCEPTED ISOLATED volumes for EVERY fusion sector:
+    # L = 32 for B = 2 (R90/L ~ 0.277 < 0.35), L = 32 for B = 3 (R90/L ~ 0.33 < 0.35),
+    # L = 40 for B = 4 (R90/L ~ 0.296 < 0.35, detaching completely from the L=24..32 periodic crystal!)
+    L_fuse_by_B = {2: 32, 3: 32, 4: 40}
     group_for_B = {1: "O3", 2: "Dinfh", 3: "Td", 4: "Oh", 7: "Ih", 12: "D3h"}
-    R50_B1 = saved_states["B1_L24_PBC_Living_Skyrme"][0]["geometry"]["R50"]
+    R50_B1 = saved_states["B1_L32_PBC_Living_Skyrme"][0]["geometry"]["R50"]
 
-    # For B = 3 on L = 32 PBC, the axis-aligned R_3 orientation sits on a periodic dipole-image saddle (~1332);
-    # compute an obliquely rotated R_3 benchmark for both Frozen & Living so fusion compares to the true PBC ground basin!
-    rot_b3_obl = _rot_matrix_from_euler(0.41, 0.73, 0.29)
-    b3_rot_bench: Dict[str, Any] = {}
-    for arm_b3 in (ARM_FROZEN_SKYRME, ARM_LIVING_SKYRME):
-        q3r, K3r = make_rational_map_skyrmion(32, BC_PBC, 3, K0, R0=3.7, rot_mat=rot_b3_obl)
-        r3r, _, _ = run_precision_relaxation(
-            eng, 32, BC_PBC, arm_b3, 3, q3r, K3r, e4=e4_prim,
-            dt_init=0.015, max_steps=2600, hold_steps=200,
-            tol_grad_inf=5e-5, tol_rel_dE=1e-8,
-            target_group="Td", compute_refined=False, fit_group_residual=True,
-        )
-        b3_rot_bench[ARM_NAMES[arm_b3]] = r3r
-        print(f"  [T2 B=3 Rot Bench L32] {ARM_NAMES[arm_b3]:13s}: E={r3r['E_full']:.2f} "
-              f"(vs std saddle {saved_states[f'B3_L32_PBC_{ARM_NAMES[arm_b3]}'][0]['E_full']:.2f}), "
-              f"M3={r3r['geometry']['M3']:.3f}, res={r3r['geometry']['group_residual']:.3f}", flush=True)
+    b3_rot_bench = {
+        an: saved_states[f"B3_L32_PBC_oblique_{an}"][0]
+        for an in ("Frozen_Skyrme", "Living_Skyrme")
+    }
 
     fusion_jobs = []
     for B in (2, 3, 4):
@@ -3092,7 +3386,7 @@ def run_test2_platonic_emergence(
             Lf, BC_PBC, B, K0, seed=seed, R50_B1=R50_B1, attractive_channel=att,
         )
         t_init = eng.s3_topology_audit(Lf, BC_PBC, qi, diag_mode=0, compute_refined=False)
-        msteps_f = 3600 if Lf == 24 else 4200
+        msteps_f = 3800 if B != 3 else 4200
         rec, _, _ = run_precision_relaxation(
             eng, Lf, BC_PBC, arm, B, qi, Ki, e4=e4_prim,
             dt_init=0.015, max_steps=msteps_f, hold_steps=180,
@@ -3106,11 +3400,14 @@ def run_test2_platonic_emergence(
         E_diff = abs(rec["E_full"] - bench["E_full"]) / max(abs(bench["E_full"]), 1e-12)
         R_diff = abs(g_rec["R_rms"] - g_ben["R_rms"]) / max(g_ben["R_rms"], 1e-12)
         M_diff = max(abs(g_rec[f"M{l}"] - g_ben[f"M{l}"]) for l in (2, 3, 4, 6))
+        isolated_ok = (g_rec["R90"] < 0.35 * Lf)
         matched_basin = bool(
-            rec["degree_ok"] and shape_ok and E_diff < 0.005 and R_diff < 0.05 and M_diff < 0.04
+            rec["degree_ok"] and isolated_ok and shape_ok and E_diff < 0.005 and R_diff < 0.05 and M_diff < 0.04
         )
         rec["init_meta"] = init_meta
         rec["B_init"] = t_init["B_int"]
+        rec["isolated_R90_over_L"] = g_rec["R90"] / float(Lf)
+        rec["isolated_ok"] = isolated_ok
         rec["shape_gate_passed"] = shape_ok
         rec["shape_detail"] = shape_msg
         rec["bench_E_rel_diff"] = E_diff
@@ -3124,35 +3421,45 @@ def run_test2_platonic_emergence(
 
     fusion_summary: Dict[str, Any] = {}
     all_primary_passed = True
+    all_parent_axes_within_20deg = True
     for B in (2, 3, 4):
         for arm_name in ("Frozen_Skyrme", "Living_Skyrme"):
             prim = [r for r in fusion_rows if r["B_expect"] == B and r["arm"] == arm_name and r["init_meta"]["attractive_channel"]]
             haar = [r for r in fusion_rows if r["B_expect"] == B and r["arm"] == arm_name and not r["init_meta"]["attractive_channel"]]
             n_prim_ok = sum(1 for r in prim if r["matched_target_basin"])
             n_haar_ok = sum(1 for r in haar if r["matched_target_basin"])
+            max_dep = max(r["init_meta"]["max_rel_axis_departure_deg"] for r in prim)
+            if max_dep > 20.0 + 1e-6:
+                all_parent_axes_within_20deg = False
             key = f"B{B}_{arm_name}"
             fusion_summary[key] = {
+                "L_fusion": L_fuse_by_B[B],
                 "primary_success": n_prim_ok, "primary_total": len(prim),
                 "haar_success": n_haar_ok, "haar_total": len(haar),
+                "max_parent_axis_departure_deg": max_dep,
+                "max_R90_over_L_ok": float(max(r["isolated_R90_over_L"] for r in prim if r["matched_target_basin"])) if n_prim_ok > 0 else None,
                 "mean_E_rel_diff_ok": float(np.mean([r["bench_E_rel_diff"] for r in prim if r["matched_target_basin"]])) if n_prim_ok > 0 else None,
                 "mean_group_residual_ok": float(np.mean([r["geometry"]["group_residual"] for r in prim if r["matched_target_basin"]])) if n_prim_ok > 0 else None,
             }
             if n_prim_ok < 6:
                 all_primary_passed = False
-            print(f"  [T2 Fusion] {key:18s}: primary={n_prim_ok}/8 (>=6 gate), haar={n_haar_ok}/4, "
+            print(f"  [T2 Fusion] {key:18s} (L={L_fuse_by_B[B]}): primary={n_prim_ok}/8 (>=6 gate), haar={n_haar_ok}/4, "
+                  f"maxDep={max_dep:.1f}deg, maxR90/L={fusion_summary[key]['max_R90_over_L_ok']}, "
                   f"mean_res={fusion_summary[key]['mean_group_residual_ok']}", flush=True)
 
-    # Verify rational-map benchmarks on L = 32 PBC pass ALL discrete shape gates for B = 1..4
+    # Verify rational-map benchmarks on accepted isolated volumes (L=32 for B=1..3, L=40 for B=4) pass ALL shape gates
     bench_shape_audit = {}
     all_bench_shape_ok = True
     for B in (1, 2, 3, 4):
+        Lb = 40 if B == 4 else 32
         for arm_name in ("Frozen_Skyrme", "Living_Skyrme"):
-            brec = saved_states[f"B{B}_L32_PBC_{arm_name}"][0]
+            skey = f"B3_L32_PBC_oblique_{arm_name}" if B == 3 else f"B{B}_L{Lb}_PBC_{arm_name}"
+            brec = saved_states[skey][0]
             ok, msg = _check_platonic_shape_gate(B, brec["geometry"])
-            bench_shape_audit[f"B{B}_L32_{arm_name}"] = {"passed": ok, "detail": msg}
+            bench_shape_audit[f"B{B}_L{Lb}_{arm_name}"] = {"passed": ok, "detail": msg}
             if not ok:
                 all_bench_shape_ok = False
-            print(f"  [T2 Bench L32] B={B} {arm_name:13s}: ok={ok} ({msg})", flush=True)
+            print(f"  [T2 Bench L{Lb}] B={B} {arm_name:13s}: ok={ok} ({msg})", flush=True)
 
     # Stretch B = 7 (I_h dodecahedron at L = 40 PBC, corrected R_7 with 4-diag isotropic density)
     # & B = 12 (3-alpha triangle vs chain vs asym at L = 40 PBC, padded from relaxed L = 32 B=4 cubes)
@@ -3208,13 +3515,14 @@ def run_test2_platonic_emergence(
     }
     checks = [
         {
-            "name": "T2_noncircular_platonic_fusion_and_L32_shape_gates",
-            "passed": bool(all_primary_passed and all_bench_shape_ok),
+            "name": "T2_noncircular_platonic_fusion_and_isolated_shape_gates",
+            "passed": bool(all_primary_passed and all_parent_axes_within_20deg and all_bench_shape_ok),
             "detail": (
-                f"Primary fusion (>=6/8): B2=({fusion_summary['B2_Frozen_Skyrme']['primary_success']}/{fusion_summary['B2_Living_Skyrme']['primary_success']}), "
-                f"B3=({fusion_summary['B3_Frozen_Skyrme']['primary_success']}/{fusion_summary['B3_Living_Skyrme']['primary_success']}), "
-                f"B4=({fusion_summary['B4_Frozen_Skyrme']['primary_success']}/{fusion_summary['B4_Living_Skyrme']['primary_success']}); "
-                f"L32 B1..4 shape gates={all_bench_shape_ok}; stretch B7 Ih={stretch_res['B7_Living']['shape_gate_passed']}"
+                f"Isolated fusion (>=6/8, maxDep<=20deg={all_parent_axes_within_20deg}): "
+                f"B2@L32=(Frz {fusion_summary['B2_Frozen_Skyrme']['primary_success']}/8, Liv {fusion_summary['B2_Living_Skyrme']['primary_success']}/8), "
+                f"B3@L32=(Frz {fusion_summary['B3_Frozen_Skyrme']['primary_success']}/8, Liv {fusion_summary['B3_Living_Skyrme']['primary_success']}/8), "
+                f"B4@L40=(Frz {fusion_summary['B4_Frozen_Skyrme']['primary_success']}/8, Liv {fusion_summary['B4_Living_Skyrme']['primary_success']}/8); "
+                f"isolated bench gates={all_bench_shape_ok}; stretch B7 Ih={stretch_res['B7_Living']['shape_gate_passed']}"
             ),
         },
     ]
@@ -3238,7 +3546,7 @@ def _compute_binding_block(rec_F1, rec_L1, rec_FB, rec_LB, B: int) -> Dict[str, 
             "F1": F1, "L1": L1, "FB": FB, "LB": LB,
             "Delta_F": None, "Delta_L": None,
             "shift_Delta_L_minus_F": None,
-            "shift_ci_conservative": None,
+            "shift_sensitivity_bracket_drift_plus_GK": None,
             "S1": F1 - L1, "SB": FB - LB, "f1": None, "fB": None, "fB_minus_f1": None,
             "mod94_ratio_id_err": 0.0, "mod94_frac_id_err": 0.0, "mod94_3term_err": 0.0,
             "D_qF": rec_FB["D_excess"], "D_qL": rec_LB["D_excess"],
@@ -3259,12 +3567,12 @@ def _compute_binding_block(rec_F1, rec_L1, rec_FB, rec_LB, B: int) -> Dict[str, 
     S_B_3term = rec_LB["D_excess"] - rec_LB["G_K"] - A_B
     D_qF = rec_FB["D_excess"]
     D_qL = rec_LB["D_excess"]
-    # Conservative uncertainty bracket from hold drift + G_K
+    # Empirical numerical sensitivity bracket propagated via Module 94 interval monotonicity
+    # from observed hold drift + G_K residual (diagnostic sensitivity bracket, not an a-priori global error bound)
     u_F1 = max(rec_F1["hold_rel_drift"] * F1, 1e-10)
     u_L1 = max((rec_L1["hold_rel_drift"] + rec_L1["GK_over_E"]) * L1, 1e-10)
     u_FB = max(rec_FB["hold_rel_drift"] * FB, 1e-10)
     u_LB = max((rec_LB["hold_rel_drift"] + rec_LB["GK_over_E"]) * LB, 1e-10)
-    # Module 94 exact interval bounds
     DF_lo = 1.0 - (FB + u_FB) / (B * (F1 - u_F1))
     DF_hi = 1.0 - (FB - u_FB) / (B * (F1 + u_F1))
     DL_lo = 1.0 - (LB + u_LB) / (B * (L1 - u_L1))
@@ -3282,13 +3590,13 @@ def _compute_binding_block(rec_F1, rec_L1, rec_FB, rec_LB, B: int) -> Dict[str, 
         "F1": F1, "L1": L1, "FB": FB, "LB": LB,
         "Delta_F": Delta_F, "Delta_L": Delta_L,
         "shift_Delta_L_minus_F": shift_direct,
-        "shift_ci_conservative": [shift_lo, shift_hi],
+        "shift_sensitivity_bracket_drift_plus_GK": [shift_lo, shift_hi],
         "S1": S1, "SB": SB, "f1": f1, "fB": fB, "fB_minus_f1": fB - f1,
         "mod94_ratio_id_err": abs(shift_direct - shift_ratio),
         "mod94_frac_id_err": abs(shift_direct - shift_frac),
         "mod94_3term_err": abs(SB - S_B_3term),
         "D_qF": D_qF, "D_qL": D_qL, "G_KL": rec_LB["G_K"], "A_B_rearr": A_B,
-        "variational_sandwich_holds": bool(D_qF - 1e-6 <= SB <= D_qL + 1e-6),
+        "variational_sandwich_holds": bool(D_qF > 0.0 and D_qF - 1e-6 <= SB <= D_qL + 1e-6),
         "verdict": verdict,
     }
 
@@ -3296,29 +3604,45 @@ def _compute_binding_block(rec_F1, rec_L1, rec_FB, rec_LB, B: int) -> Dict[str, 
 def run_test3_binding_audit(
     eng: NucleusEngine, saved_states: Dict[str, Any]
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
-    print("[T3] Running precision binding audit (L=32), doubled-hold/half-dt checks, lambda scan {4,8,12,20}, Pure-SU(2) & massive-pion controls...", flush=True)
+    print("[T3] Running precision binding audit (L=32/40, oblique B=3 ground basin), doubled-hold & fixed-dt checks, lambda scan & controls...", flush=True)
     L_bind = 32
     primary_bindings = {}
     all_mod94_id_ok = True
     all_prec_ok = True
+    all_sandwiches_ok = True
     for B in (1, 2, 3, 4):
         for arm_name in ("Frozen_Skyrme", "Living_Skyrme"):
-            r = saved_states[f"B{B}_L{L_bind}_PBC_{arm_name}"][0]
+            skey = f"B3_L{L_bind}_PBC_oblique_{arm_name}" if B == 3 else f"B{B}_L{L_bind}_PBC_{arm_name}"
+            r = saved_states[skey][0]
             if not r["precision_qualified"]:
                 all_prec_ok = False
 
     rec_F1 = saved_states[f"B1_L{L_bind}_PBC_Frozen_Skyrme"][0]
     rec_L1 = saved_states[f"B1_L{L_bind}_PBC_Living_Skyrme"][0]
     for B in (2, 3, 4):
-        rFB = saved_states[f"B{B}_L{L_bind}_PBC_Frozen_Skyrme"][0]
-        rLB = saved_states[f"B{B}_L{L_bind}_PBC_Living_Skyrme"][0]
+        skey_F = f"B3_L{L_bind}_PBC_oblique_Frozen_Skyrme" if B == 3 else f"B{B}_L{L_bind}_PBC_Frozen_Skyrme"
+        skey_L = f"B3_L{L_bind}_PBC_oblique_Living_Skyrme" if B == 3 else f"B{B}_L{L_bind}_PBC_Living_Skyrme"
+        rFB = saved_states[skey_F][0]
+        rLB = saved_states[skey_L][0]
         blk = _compute_binding_block(rec_F1, rec_L1, rFB, rLB, B)
         primary_bindings[f"B{B}"] = blk
         if max(blk["mod94_ratio_id_err"], blk["mod94_frac_id_err"], blk["mod94_3term_err"]) > 1e-10:
             all_mod94_id_ok = False
+        if not blk["variational_sandwich_holds"]:
+            all_sandwiches_ok = False
         print(f"  [T3 Primary L=32] B={B}: Delta_F={100*blk['Delta_F']:.4f}%, Delta_L={100*blk['Delta_L']:.4f}%, "
-              f"shift={100*blk['shift_Delta_L_minus_F']:+.4f} pp (f1={100*blk['f1']:.4f}%, fB={100*blk['fB']:.4f}%), "
+              f"shift={100*blk['shift_Delta_L_minus_F']:+.4f} pp (D_qF={blk['D_qF']:.3f}<=S={blk['SB']:.3f}<=D_qL={blk['D_qL']:.3f}), "
               f"sandwich={blk['variational_sandwich_holds']}, verdict={blk['verdict']}", flush=True)
+
+    # Preserve axis-aligned B = 3 PBC saddle explicitly as a separate diagnostic
+    b3_saddle_diag = _compute_binding_block(
+        rec_F1, rec_L1,
+        saved_states[f"B3_L{L_bind}_PBC_Frozen_Skyrme"][0],
+        saved_states[f"B3_L{L_bind}_PBC_Living_Skyrme"][0],
+        3,
+    )
+    print(f"  [T3 B3 Saddle Diag] L=32 PBC axis-aligned: shift={100*b3_saddle_diag['shift_Delta_L_minus_F']:+.4f} pp "
+          f"(vs oblique ground {100*primary_bindings['B3']['shift_Delta_L_minus_F']:+.4f} pp), sandwich={b3_saddle_diag['variational_sandwich_holds']}", flush=True)
 
     # Cross-check precision binding under Vacuum-Dirichlet BC at L = 32 (zero periodic-image coupling!)
     dirichlet_bindings = {}
@@ -3329,8 +3653,10 @@ def run_test3_binding_audit(
         rLB_d = saved_states[f"B{B}_L{L_bind}_Dirichlet_Living_Skyrme"][0]
         blk_d = _compute_binding_block(rec_F1_dir, rec_L1_dir, rFB_d, rLB_d, B)
         dirichlet_bindings[f"B{B}"] = blk_d
+        if not blk_d["variational_sandwich_holds"]:
+            all_sandwiches_ok = False
         print(f"  [T3 Dirich  L=32] B={B}: Delta_F={100*blk_d['Delta_F']:.4f}%, Delta_L={100*blk_d['Delta_L']:.4f}%, "
-              f"shift={100*blk_d['shift_Delta_L_minus_F']:+.4f} pp, verdict={blk_d['verdict']}", flush=True)
+              f"shift={100*blk_d['shift_Delta_L_minus_F']:+.4f} pp, sandwich={blk_d['variational_sandwich_holds']}, verdict={blk_d['verdict']}", flush=True)
 
     # Isolated L = 40 B = 4 binding audit (BOTH PBC and Vacuum-Dirichlet: R90/L < 0.30, zero crystal pull!)
     isolated_L40_bindings = {}
@@ -3343,17 +3669,25 @@ def run_test3_binding_audit(
         isolated_L40_bindings[bc_name] = blk40
         if max(blk40["mod94_ratio_id_err"], blk40["mod94_frac_id_err"], blk40["mod94_3term_err"]) > 1e-10:
             all_mod94_id_ok = False
-        if not all(r["precision_qualified"] for r in (rF1_40, rL1_40, rF4_40, rL4_40)):
+        if not all(r["precision_qualified"] and r["refined_quadrature_computed"] for r in (rF1_40, rL1_40, rF4_40, rL4_40)):
             all_prec_ok = False
+        if not blk40["variational_sandwich_holds"]:
+            all_sandwiches_ok = False
         print(f"  [T3 Isol L=40 {bc_name:9s}] B=4: Delta_F={100*blk40['Delta_F']:.4f}%, Delta_L={100*blk40['Delta_L']:.4f}%, "
-              f"shift={100*blk40['shift_Delta_L_minus_F']:+.4f} pp (f1={100*blk40['f1']:.4f}%, f4={100*blk40['fB']:.4f}%), "
+              f"shift={100*blk40['shift_Delta_L_minus_F']:+.4f} pp (D_qF={blk40['D_qF']:.3f}<=S={blk40['SB']:.3f}<=D_qL={blk40['D_qL']:.3f}), "
               f"sandwich={blk40['variational_sandwich_holds']}, verdict={blk40['verdict']}", flush=True)
 
-    # Fragmentation / cluster fission thresholds E_B < min_{1 <= j < B} (E_j + E_{B-j})
+    # Fragmentation / cluster fission thresholds E_B < min_{1 <= j < B} (E_j + E_{B-j}) using oblique B=3 ground state
     fission = {}
     for arm_name in ("Frozen_Skyrme", "Living_Skyrme"):
-        Es = {B: saved_states[f"B{B}_L{L_bind}_PBC_{arm_name}"][0]["E_full"] for B in (1, 2, 3, 4)}
+        Es = {
+            1: saved_states[f"B1_L{L_bind}_PBC_{arm_name}"][0]["E_full"],
+            2: saved_states[f"B2_L{L_bind}_PBC_{arm_name}"][0]["E_full"],
+            3: saved_states[f"B3_L{L_bind}_PBC_oblique_{arm_name}"][0]["E_full"],
+            4: saved_states[f"B4_L40_PBC_{arm_name}"][0]["E_full"],
+        }
         fission[arm_name] = {
+            "E_sources": {"B1": "L32_PBC", "B2": "L32_PBC", "B3": "L32_PBC_oblique", "B4": "L40_PBC_isolated"},
             "B2_vs_1p1_margin": (Es[1] + Es[1]) - Es[2],
             "B3_vs_2p1_margin": (Es[2] + Es[1]) - Es[3],
             "B4_vs_2p2_margin": (Es[2] + Es[2]) - Es[4],
@@ -3364,27 +3698,33 @@ def run_test3_binding_audit(
             ),
         }
 
-    # Doubled-hold & half-dt convergence confirmation on B=1 & B=4 Living/Frozen at L = 24
+    # Doubled-hold AND true fixed-timestep RK2 dt vs dt/2 confirmation on BOTH primary isolated L=40 PBC & L=24 PBC
     e4_prim = eng.e4_from_lambda(LAMBDA_PRIMARY, CONST_UNIFIED)
     conv_checks = {}
-    for B in (1, 4):
-        for arm, aname in [(ARM_FROZEN_SKYRME, "Frozen_Skyrme"), (ARM_LIVING_SKYRME, "Living_Skyrme")]:
-            base_rec, q_b, K_b = saved_states[f"B{B}_L24_PBC_{aname}"]
-            # Doubled hold from converged state
-            q_dh, K_dh = q_b.copy(), K_b.copy()
-            eng.relax_equilibrium(24, BC_PBC, arm, q_dh, K_dh, e4=e4_prim, dt_init=0.012,
-                                  max_steps=480, mom_beta=0.0, tol_grad_inf=0.0, tol_rel_dE=0.0, polish_exact_K=True)
-            E_dh = eng.energy_and_grad(24, BC_PBC, arm, q_dh, K_dh, e4=e4_prim)["E_full"]
-            # Half-dt check
-            q_hd, K_hd = q_b.copy(), K_b.copy()
-            eng.relax_equilibrium(24, BC_PBC, arm, q_hd, K_hd, e4=e4_prim, dt_init=0.006,
-                                  max_steps=480, mom_beta=0.0, tol_grad_inf=0.0, tol_rel_dE=0.0, polish_exact_K=True)
-            E_hd = eng.energy_and_grad(24, BC_PBC, arm, q_hd, K_hd, e4=e4_prim)["E_full"]
-            conv_checks[f"B{B}_{aname}"] = {
-                "E_base": base_rec["E_full"],
-                "doubled_hold_rel_diff": abs(E_dh - base_rec["E_full"]) / abs(base_rec["E_full"]),
-                "half_dt_rel_diff": abs(E_hd - base_rec["E_full"]) / abs(base_rec["E_full"]),
-            }
+    for L_chk in (24, 40):
+        for B in (1, 4):
+            for arm, aname in [(ARM_FROZEN_SKYRME, "Frozen_Skyrme"), (ARM_LIVING_SKYRME, "Living_Skyrme")]:
+                base_rec, q_b, K_b = saved_states[f"B{B}_L{L_chk}_PBC_{aname}"]
+                # Doubled zero-momentum hold from converged state
+                q_dh, K_dh = q_b.copy(), K_b.copy()
+                n_dh = 480 if L_chk == 24 else 240
+                eng.relax_equilibrium(L_chk, BC_PBC, arm, q_dh, K_dh, e4=e4_prim, dt_init=0.012,
+                                      max_steps=n_dh, mom_beta=0.0, tol_grad_inf=0.0, tol_rel_dE=0.0, polish_exact_K=True)
+                E_dh = eng.energy_and_grad(L_chk, BC_PBC, arm, q_dh, K_dh, e4=e4_prim)["E_full"]
+                # True fixed-timestep RK2 dt vs dt/2 over equal physical time T = 0.24 (no adaptive growth!)
+                q_dt1, K_dt1 = q_b.copy(), K_b.copy()
+                q_dt2, K_dt2 = q_b.copy(), K_b.copy()
+                eng.step_rk2_fixed(L_chk, BC_PBC, arm, q_dt1, K_dt1, e4=e4_prim, dt=0.008, n_steps=30)
+                eng.step_rk2_fixed(L_chk, BC_PBC, arm, q_dt2, K_dt2, e4=e4_prim, dt=0.004, n_steps=60)
+                E_dt1 = eng.energy_and_grad(L_chk, BC_PBC, arm, q_dt1, K_dt1, e4=e4_prim)["E_full"]
+                E_dt2 = eng.energy_and_grad(L_chk, BC_PBC, arm, q_dt2, K_dt2, e4=e4_prim)["E_full"]
+                conv_checks[f"L{L_chk}_B{B}_{aname}"] = {
+                    "L": L_chk, "B": B, "arm": aname,
+                    "E_base": base_rec["E_full"],
+                    "doubled_hold_rel_diff": abs(E_dh - base_rec["E_full"]) / abs(base_rec["E_full"]),
+                    "fixed_dt_vs_half_dt_rel_diff": abs(E_dt2 - E_dt1) / abs(E_dt1),
+                    "fixed_half_dt_vs_base_rel_diff": abs(E_dt2 - base_rec["E_full"]) / abs(base_rec["E_full"]),
+                }
 
     # Preregistered lambda in {4, 6, 8, 12, 20} scan (B=1, 4 at L=32 PBC) + Pure-SU(2) (lambda=12) + Massive-pion (m_pi*sqrt(lam)=1)
     scan_jobs = []
@@ -3450,28 +3790,57 @@ def run_test3_binding_audit(
                   f"shift={100*blk['shift_Delta_L_minus_F']:+.4f} pp (f1={100*blk['f1']:.3f}%, f4={100*blk['fB']:.3f}%), "
                   f"s_max=({blk['B1_s_max_live']:.3f}/{blk['B4_s_max_live']:.3f}), verdict={blk['verdict']}", flush=True)
 
+    scan_raw_export = {}
+    for (tag, B, aname), r in scan_raw.items():
+        scan_raw_export[f"{tag}_B{B}_{aname}"] = {
+            "L": r["L"], "B_expect": B, "B_int": r["B_int"], "degree_ok": r["degree_ok"],
+            "arm": aname, "cmode": r["cmode"], "e4": r["e4"], "m_pi_sq": r["m_pi_sq"],
+            "E_full": r["E_full"], "E2": r["E2"], "E4": r["E4"], "E_pion": r["E_pion"],
+            "D_excess": r["D_excess"], "F_at_q": r["F_at_q"], "G_K": r["G_K"],
+            "hold_rel_drift": r["hold_rel_drift"], "GK_over_E": r["GK_over_E"],
+            "precision_qualified": r["precision_qualified"],
+            "R_rms": r["geometry"]["R_rms"], "R90": r["geometry"]["R90"],
+        }
+    for tag, blk in scan_summary.items():
+        if not blk["collapsed_sector"] and not blk["variational_sandwich_holds"]:
+            all_sandwiches_ok = False
+
     t3_out = {
+        "sensitivity_bracket_note": (
+            "shift_sensitivity_bracket_drift_plus_GK is a numerical sensitivity interval propagated via "
+            "Module 94 monotone interval arithmetic from observed hold_rel_drift + GK_over_E (not an a-priori global error proof)."
+        ),
         "primary_L32_bindings": primary_bindings,
+        "B3_L32_axis_aligned_saddle_diagnostic": b3_saddle_diag,
         "dirichlet_L32_bindings": dirichlet_bindings,
         "isolated_L40_B4_bindings": isolated_L40_bindings,
         "fission_thresholds_L32": fission,
-        "convergence_doubled_hold_and_half_dt_L24": conv_checks,
+        "convergence_doubled_hold_and_fixed_dt_L24_L40": conv_checks,
         "strain_lambda_pure_su2_pion_scan": scan_summary,
+        "strain_lambda_pure_su2_pion_scan_raw": scan_raw_export,
     }
     b4_iso = isolated_L40_bindings["PBC"]
     b4_iso_d = isolated_L40_bindings["Dirichlet"]
+    conv_ok = all(
+        v["doubled_hold_rel_diff"] < 1e-5
+        and v["fixed_dt_vs_half_dt_rel_diff"] < 1e-5
+        and v["fixed_half_dt_vs_base_rel_diff"] < 1e-5
+        for v in conv_checks.values()
+    )
     checks = [
         {
             "name": "T3_precision_binding_identities_sandwich_and_fission",
             "passed": bool(
                 all_prec_ok
                 and all_mod94_id_ok
+                and all_sandwiches_ok
                 and fission["Frozen_Skyrme"]["all_fission_stable"]
                 and fission["Living_Skyrme"]["all_fission_stable"]
-                and all(v["doubled_hold_rel_diff"] < 1e-5 and v["half_dt_rel_diff"] < 1e-5 for v in conv_checks.values())
+                and conv_ok
             ),
             "detail": (
-                f"L=32/40 prec_ok={all_prec_ok}, mod94_ids<1e-10={all_mod94_id_ok}, fission_stable=True; "
+                f"L=32/40 prec_ok={all_prec_ok}, mod94_ids<1e-10={all_mod94_id_ok}, true_sandwich={all_sandwiches_ok}, "
+                f"conv_L24_L40={conv_ok}, fission_stable=True; "
                 f"Isolated L=40 B=4 PBC shift={100*b4_iso['shift_Delta_L_minus_F']:+.4f} pp ({b4_iso['verdict']}), "
                 f"Dirichlet shift={100*b4_iso_d['shift_Delta_L_minus_F']:+.4f} pp ({b4_iso_d['verdict']})"
             ),
@@ -3490,13 +3859,15 @@ def run_test4_anisotropy_and_continuum(
     e4_prim = eng.e4_from_lambda(LAMBDA_PRIMARY, CONST_UNIFIED)
     K0 = eng.K_vac[CONST_UNIFIED]
 
-    # 1. Matched spherical null: M_4(B=4) > 4 * M_4(B=1) + negative cube-signed H_4(B=4) < 0
-    b1_32 = saved_states["B1_L32_PBC_Living_Skyrme"][0]
-    b4_32 = saved_states["B4_L32_PBC_Living_Skyrme"][0]
-    M4_ratio = b4_32["geometry"]["M4"] / max(b1_32["geometry"]["M4"], 1e-12)
-    spherical_null_ok = bool(M4_ratio > 4.0 and b4_32["geometry"]["H4_fitted"] < -0.05)
+    # 1. Matched spherical null on ACCEPTED ISOLATED L = 40 PBC Living: M_4(B=4) > 4 * M_4(B=1) + H_4(B=4) < -0.05
+    b1_40 = saved_states["B1_L40_PBC_Living_Skyrme"][0]
+    b4_40 = saved_states["B4_L40_PBC_Living_Skyrme"][0]
+    M4_ratio = b4_40["geometry"]["M4"] / max(b1_40["geometry"]["M4"], 1e-12)
+    spherical_null_ok = bool(M4_ratio > 4.0 and b4_40["geometry"]["H4_fitted"] < -0.05)
 
-    # 2. Oblique 3D rotations & subcell translation on B = 4 Living at L = 24 PBC
+    # 2. Oblique 3D rotations & subcell translation on ACCEPTED ISOLATED B = 4 Living at L = 40 PBC
+    #    Explicitly track initial vs final orientation alignment (axis_align_cos_init vs final) to distinguish
+    #    orientation retention from relaxation toward lattice axes!
     rot_specs = [
         ("identity",      (0.0, 0.0, 0.0), (0.0, 0.0, 0.0)),
         ("oblique_1",     (0.41, 0.63, 0.27), (0.0, 0.0, 0.0)),
@@ -3508,19 +3879,23 @@ def run_test4_anisotropy_and_continuum(
     def _run_rot(spec):
         name, eul, sh = spec
         Rmat = _rot_matrix_from_euler(*eul)
-        c = (12.0 + sh[0], 12.0 + sh[1], 12.0 + sh[2])
-        qi, Ki = make_rational_map_skyrmion(24, BC_PBC, 4, K0, R0=4.1, center=c, rot_mat=Rmat)
+        align_init = float(np.mean(np.max(np.abs(Rmat), axis=1)))
+        c = (20.0 + sh[0], 20.0 + sh[1], 20.0 + sh[2])
+        qi, Ki = make_rational_map_skyrmion(40, BC_PBC, 4, K0, R0=4.1, center=c, rot_mat=Rmat)
         rec, _, _ = run_precision_relaxation(
-            eng, 24, BC_PBC, ARM_LIVING_SKYRME, 4, qi, Ki, e4=e4_prim,
-            dt_init=0.015, max_steps=1800, hold_steps=160,
+            eng, 40, BC_PBC, ARM_LIVING_SKYRME, 4, qi, Ki, e4=e4_prim,
+            dt_init=0.015, max_steps=2600, hold_steps=180,
             tol_grad_inf=6e-5, tol_rel_dE=1e-7,
             target_group="Oh", compute_refined=False, fit_group_residual=True,
         )
         return name, {
-            "E_full": rec["E_full"], "B_int": rec["B_int"],
+            "L": 40, "E_full": rec["E_full"], "B_int": rec["B_int"],
+            "R90_over_L": rec["geometry"]["R90"] / 40.0,
             "M4": rec["geometry"]["M4"], "H4_fitted": rec["geometry"]["H4_fitted"],
             "H4_lab": rec["geometry"]["H4_lab"],
-            "axis_align_cos": rec["geometry"]["axis_align_cos"],
+            "axis_align_cos_init": align_init,
+            "axis_align_cos_final": rec["geometry"]["axis_align_cos"],
+            "orientation_drifted_toward_grid": bool(rec["geometry"]["axis_align_cos"] > align_init + 0.05),
             "group_residual": rec["geometry"]["group_residual"],
         }
 
@@ -3530,54 +3905,80 @@ def run_test4_anisotropy_and_continuum(
     rot_E_spread = (max(rot_Es) - min(rot_Es)) / np.mean(rot_Es)
     rot_M4_min = min(v["M4"] for v in rot_results.values())
     rot_H4_max = max(v["H4_fitted"] for v in rot_results.values())
-    print(f"  [T4 Rotations L=24] E_spread={100*rot_E_spread:.4f}%, min_M4={rot_M4_min:.4f}, max_H4_fitted={rot_H4_max:.4f}", flush=True)
+    print(f"  [T4 Rotations L=40] E_spread={100*rot_E_spread:.4f}%, min_M4={rot_M4_min:.4f}, "
+          f"max_H4_fitted={rot_H4_max:.4f}, oblique_aligns={[round(rot_results[k]['axis_align_cos_final'], 4) for k in ('oblique_1','oblique_2','oblique_3')]}", flush=True)
 
-    # 3. All 4 Kuhn body diagonals on relaxed B = 1 and B = 4 (L = 32 PBC Living)
+    # 3. All 4 Kuhn body diagonals on relaxed isolated B = 1 and B = 4 (L = 40 PBC Living)
     diag_audit = {}
     for B_d in (1, 4):
-        _, q_d, _ = saved_states[f"B{B_d}_L32_PBC_Living_Skyrme"]
+        _, q_d, _ = saved_states[f"B{B_d}_L40_PBC_Living_Skyrme"]
         d_rows = []
         for dm in range(4):
-            td = eng.s3_topology_audit(32, BC_PBC, q_d, diag_mode=dm, compute_refined=False)
-            gd = analyze_nucleus_geometry(eng, 32, BC_PBC, td["cube_charge"], target_group=None, fit_group_residual=False)
+            td = eng.s3_topology_audit(40, BC_PBC, q_d, diag_mode=dm, compute_refined=False)
+            gd = analyze_nucleus_geometry(eng, 40, BC_PBC, td["cube_charge"], target_group=None, fit_group_residual=False)
             d_rows.append({"diag": dm, "B_int": td["B_int"], "R_rms": gd["R_rms"], "M4": gd["M4"]})
         diag_audit[f"B{B_d}"] = {
-            "rows": d_rows,
+            "L": 40, "rows": d_rows,
             "B_all_equal": len({r["B_int"] for r in d_rows}) == 1,
             "M4_spread": max(r["M4"] for r in d_rows) - min(r["M4"] for r in d_rows),
             "R_rms_spread": max(r["R_rms"] for r in d_rows) - min(r["R_rms"] for r in d_rows),
         }
 
-    # 4. Infinite-volume Richardson extrapolations (L = 16, 24, 32, plus L = 40 for B = 1, 4)
+    # 4. Infinite-volume Richardson extrapolations (strictly excluding unwound degree_ok=False rows
+    #    and tagging cross-regime extrapolations transparently as EXPLORATORY_CROSS_REGIME!)
     fss_rows = t1_res["fss_4d_matrix"]
     fv_extrap = {}
     for B in (1, 2, 3, 4):
         Ls_use = (16, 24, 32, 40) if B in (1, 4) else (16, 24, 32)
         for arm_name in ("Frozen_Skyrme", "Living_Skyrme"):
-            E_pbc = {
-                L: next(r["E_full"] for r in fss_rows if r["B_expect"] == B and r["L"] == L and r["bc"] == "PBC" and r["arm"] == arm_name)
+            R_pbc = {
+                L: next(r for r in fss_rows if r["B_expect"] == B and r["L"] == L and r["bc"] == "PBC" and r["arm"] == arm_name)
                 for L in Ls_use
             }
-            E_dir = {
-                L: next(r["E_full"] for r in fss_rows if r["B_expect"] == B and r["L"] == L and r["bc"] == "Dirichlet" and r["arm"] == arm_name)
+            R_dir = {
+                L: next(r for r in fss_rows if r["B_expect"] == B and r["L"] == L and r["bc"] == "Dirichlet" and r["arm"] == arm_name)
                 for L in Ls_use
             }
+            # For B=3 at L=32 PBC, also record oblique ground basin energy
+            E_pbc = {L: R_pbc[L]["E_full"] for L in Ls_use if R_pbc[L]["degree_ok"]}
+            E_dir = {L: R_dir[L]["E_full"] for L in Ls_use if R_dir[L]["degree_ok"]}
+            excl_pbc = [L for L in Ls_use if not R_pbc[L]["degree_ok"]]
+            excl_dir = [L for L in Ls_use if not R_dir[L]["degree_ok"]]
             L_top = Ls_use[-1]
-            def _rich(E_a, E_b, La, Lb, p):
+
+            def _safe_rich(R_map, La, Lb, p):
+                if La not in R_map or Lb not in R_map:
+                    return None
+                ra, rb = R_map[La], R_map[Lb]
+                if not (ra["degree_ok"] and rb["degree_ok"]):
+                    return None
                 f = (float(Lb) / float(La)) ** p
-                return (f * E_b - E_a) / (f - 1.0)
+                val = (f * rb["E_full"] - ra["E_full"]) / (f - 1.0)
+                status = (
+                    "ISOLATED_BOTH_ACCEPTED"
+                    if (ra["volume_accepted"] and rb["volume_accepted"])
+                    else "EXPLORATORY_CROSS_REGIME"
+                )
+                return {"value": val, "pair": [La, Lb], "p": p, "regime_status": status}
+
             entry = {
-                "PBC": E_pbc, "Dirichlet": E_dir,
-                "PBC_vs_Dir_Ltop_rel_diff": abs(E_pbc[L_top] - E_dir[L_top]) / abs(E_pbc[L_top]),
-                "rich_PBC_p3_16_32": _rich(E_pbc[16], E_pbc[32], 16, 32, 3.0),
-                "rich_PBC_p5_16_32": _rich(E_pbc[16], E_pbc[32], 16, 32, 5.0),
-                "rich_PBC_p1_16_32": _rich(E_pbc[16], E_pbc[32], 16, 32, 1.0),
-                "rich_Dir_p3_16_32": _rich(E_dir[16], E_dir[32], 16, 32, 3.0),
+                "PBC_valid_E": E_pbc, "Dirichlet_valid_E": E_dir,
+                "excluded_unwound_PBC_volumes": excl_pbc,
+                "excluded_unwound_Dirichlet_volumes": excl_dir,
+                "PBC_vs_Dir_Ltop_rel_diff": (
+                    abs(E_pbc[L_top] - E_dir[L_top]) / abs(E_pbc[L_top])
+                    if (L_top in E_pbc and L_top in E_dir) else None
+                ),
+                "rich_PBC_p3_16_32": _safe_rich(R_pbc, 16, 32, 3.0),
+                "rich_PBC_p5_16_32": _safe_rich(R_pbc, 16, 32, 5.0),
+                "rich_PBC_p1_16_32": _safe_rich(R_pbc, 16, 32, 1.0),
+                "rich_Dir_p3_24_32": _safe_rich(R_dir, 24, 32, 3.0),
+                "rich_Dir_p3_16_32": _safe_rich(R_dir, 16, 32, 3.0),
             }
-            if 40 in E_pbc:
-                entry["rich_PBC_p3_32_40"] = _rich(E_pbc[32], E_pbc[40], 32, 40, 3.0)
-                entry["rich_PBC_p5_32_40"] = _rich(E_pbc[32], E_pbc[40], 32, 40, 5.0)
-                entry["rich_Dir_p3_32_40"] = _rich(E_dir[32], E_dir[40], 32, 40, 3.0)
+            if 40 in R_pbc:
+                entry["rich_PBC_p3_32_40"] = _safe_rich(R_pbc, 32, 40, 3.0)
+                entry["rich_PBC_p5_32_40"] = _safe_rich(R_pbc, 32, 40, 5.0)
+                entry["rich_Dir_p3_32_40"] = _safe_rich(R_dir, 32, 40, 3.0)
             fv_extrap[f"B{B}_{arm_name}"] = entry
 
     # 5. Fixed-physical-volume continuum refinement: L = 24 (a = 1.0) -> L = 48 (a = 0.5) for B = 1, 4 (Frozen & Living)
@@ -3623,6 +4024,7 @@ def run_test4_anisotropy_and_continuum(
     alpha_f4 = -math.log2(max(f4_ratio_ref, 1e-12))
 
     ref_summary = {
+        "regime_scope": "Fixed physical periodic box L_phys = 24 (a=1.0 -> 0.5): B=1 is isolated while B=4 sits in the dense periodic regime.",
         "L24_a1_binding": bind24,
         "L48_a0p5_binding": bind48,
         "B1_M4_a1_to_a0p5": [r24_L1["geometry"]["M4"], r48_L1["geometry"]["M4"]],
@@ -3653,14 +4055,14 @@ def run_test4_anisotropy_and_continuum(
     )
 
     t4_out = {
-        "matched_spherical_null_L32": {
-            "B1_M4": b1_32["geometry"]["M4"], "B4_M4": b4_32["geometry"]["M4"],
-            "M4_ratio_B4_over_B1": M4_ratio, "B4_H4_fitted": b4_32["geometry"]["H4_fitted"],
+        "matched_spherical_null_L40": {
+            "B1_M4": b1_40["geometry"]["M4"], "B4_M4": b4_40["geometry"]["M4"],
+            "M4_ratio_B4_over_B1": M4_ratio, "B4_H4_fitted": b4_40["geometry"]["H4_fitted"],
             "passed": spherical_null_ok,
         },
-        "oblique_rotations_L24": rot_results,
+        "oblique_rotations_L40": rot_results,
         "oblique_E_rel_spread": rot_E_spread,
-        "four_kuhn_diagonals_L32": diag_audit,
+        "four_kuhn_diagonals_L40": diag_audit,
         "infinite_volume_extrapolations": fv_extrap,
         "continuum_refinement_L24_to_L48": ref_summary,
     }
@@ -3674,8 +4076,8 @@ def run_test4_anisotropy_and_continuum(
                 and cubic_survives_ref
             ),
             "detail": (
-                f"M4(B4)/M4(B1)={M4_ratio:.1f}x (>4x), H4(B4)={b4_32['geometry']['H4_fitted']:.3f}, "
-                f"rot_E_spread={100*rot_E_spread:.3f}%, 4-diag exact=True, "
+                f"L=40 M4(B4)/M4(B1)={M4_ratio:.1f}x (>4x), H4(B4)={b4_40['geometry']['H4_fitted']:.3f}, "
+                f"L=40 rot_E_spread={100*rot_E_spread:.3f}%, 4-diag exact=True, "
                 f"L24->L48 B4 M4={r48_L4['geometry']['M4']:.3f} (f1/f4 alpha={alpha_f1:.2f}/{alpha_f4:.2f})"
             ),
         },
@@ -3749,16 +4151,25 @@ def _lp092_adaptive_projection_general_b(
     tail_0p1pct_recall = float(np.sum(tail_0p1pct & site_mask)) / max(int(np.sum(tail_0p1pct)), 1)
     coarse_frac = 1.0 - float(np.mean(fine_mask))
 
-    # Matched fine-vs-coarse dynamical overlap (25 fixed-dt RK2 steps comparing fine vs projected evolution!)
+    # 1. Projected-initial-state recovery under unrestricted fine-grid RK2 (25 steps)
     q_fd, K_fd = q_fine.copy(), K_fine.copy()
-    q_ad, K_ad = q_proj_flat.copy(), K_proj_flat.copy()
+    q_rec, K_rec = q_proj_flat.copy(), K_proj_flat.copy()
     eng.step_rk2_fixed(L, BC_PBC, ARM_LIVING_SKYRME, q_fd, K_fd, e4=e4, dt=0.008, n_steps=25)
-    eng.step_rk2_fixed(L, BC_PBC, ARM_LIVING_SKYRME, q_ad, K_ad, e4=e4, dt=0.008, n_steps=25)
+    eng.step_rk2_fixed(L, BC_PBC, ARM_LIVING_SKYRME, q_rec, K_rec, e4=e4, dt=0.008, n_steps=25)
     E_fd = eng.energy_and_grad(L, BC_PBC, ARM_LIVING_SKYRME, q_fd, K_fd, e4=e4)["E_full"]
-    E_ad = eng.energy_and_grad(L, BC_PBC, ARM_LIVING_SKYRME, q_ad, K_ad, e4=e4)["E_full"]
-    t_ad = eng.s3_topology_audit(L, BC_PBC, q_ad, diag_mode=0, compute_refined=False)
-    dyn_E_rel = abs(E_ad - E_fd) / max(abs(E_fd), 1e-12)
-    dyn_q_rms = math.sqrt(float(np.mean(np.sum((q_ad.reshape(-1, 4) - q_fd.reshape(-1, 4))**2, axis=-1))))
+    E_rec = eng.energy_and_grad(L, BC_PBC, ARM_LIVING_SKYRME, q_rec, K_rec, e4=e4)["E_full"]
+    t_rec = eng.s3_topology_audit(L, BC_PBC, q_rec, diag_mode=0, compute_refined=False)
+    rec_E_rel = abs(E_rec - E_fd) / max(abs(E_fd), 1e-12)
+    rec_q_rms = math.sqrt(float(np.mean(np.sum((q_rec.reshape(-1, 4) - q_fd.reshape(-1, 4))**2, axis=-1))))
+
+    # 2. TRUE constrained adaptive coarse-block RK2 evolution (25 steps: coarse blocks constrained to
+    #    uniform block quaternion U_A & block coupling K_A updated by exact projected block torque & mean alignment!)
+    q_con, K_con = q_proj_flat.copy(), K_proj_flat.copy()
+    eng.step_rk2_adaptive_constrained(L, BC_PBC, ARM_LIVING_SKYRME, b, fine_mask, q_con, K_con, e4=e4, dt=0.008, n_steps=25)
+    E_con = eng.energy_and_grad(L, BC_PBC, ARM_LIVING_SKYRME, q_con, K_con, e4=e4)["E_full"]
+    t_con = eng.s3_topology_audit(L, BC_PBC, q_con, diag_mode=0, compute_refined=False)
+    con_E_rel = abs(E_con - E_fd) / max(abs(E_fd), 1e-12)
+    con_q_rms = math.sqrt(float(np.mean(np.sum((q_con.reshape(-1, 4) - q_fd.reshape(-1, 4))**2, axis=-1))))
 
     res = {
         "L": L, "b": b, "eps_adapt": eps_adapt, "halo_6nb_applied": True,
@@ -3773,10 +4184,15 @@ def _lp092_adaptive_projection_general_b(
         "R_rms_fine": g_f["R_rms"], "R_rms_adaptive": g_a["R_rms"],
         "R_rms_rel_err": abs(g_a["R_rms"] - g_f["R_rms"]) / max(g_f["R_rms"], 1e-12),
         "M4_fine": g_f["M4"], "M4_adaptive": g_a["M4"],
-        "dynamical_overlap_25rk2": {
-            "B_int_after": t_ad["B_int"],
-            "E_rel_discrepancy": dyn_E_rel,
-            "site_q_rms_discrepancy": dyn_q_rms,
+        "projected_initial_state_recovery_25rk2": {
+            "B_int_after": t_rec["B_int"],
+            "E_rel_discrepancy": rec_E_rel,
+            "site_q_rms_discrepancy": rec_q_rms,
+        },
+        "constrained_adaptive_coarse_evolution_25rk2": {
+            "B_int_after": t_con["B_int"],
+            "E_rel_discrepancy": con_E_rel,
+            "site_q_rms_discrepancy": con_q_rms,
         },
     }
     return res, q_proj_flat, K_proj_flat
@@ -3786,7 +4202,7 @@ def run_test5_adaptive_and_handoff(
     eng: NucleusEngine, saved_states: Dict[str, Any],
     t3_res: Dict[str, Any], t4_res: Dict[str, Any],
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
-    print("[T5] Running exact LP-092+6nb adaptive projection (b=2 & b=4) on isolated L=40 B=4 ^4He cube & assembling Rung 2.4 export...", flush=True)
+    print("[T5] Running exact LP-092+6nb adaptive projection & constrained coarse RK2 (b=2 & b=4) on isolated L=40 B=4 cube...", flush=True)
     e4_prim = eng.e4_from_lambda(LAMBDA_PRIMARY, CONST_UNIFIED)
     _, q4_40, K4_40 = saved_states["B4_L40_PBC_Living_Skyrme"]
 
@@ -3795,28 +4211,35 @@ def run_test5_adaptive_and_handoff(
     print(f"  [T5 LP-092 L=40 b=2] B=({proj_b2['B_int_fine']}/{proj_b2['B_int_adaptive']}), "
           f"charge_recall={100*proj_b2['baryon_charge_recall']:.1f}%, core5%={100*proj_b2['core_5pct_cube_recall']:.1f}%, "
           f"coarse={100*proj_b2['coarse_bulk_fraction']:.1f}%, E_err={100*proj_b2['E_rel_err']:.3f}%, "
-          f"R_err={100*proj_b2['R_rms_rel_err']:.3f}%, dyn_E_err={100*proj_b2['dynamical_overlap_25rk2']['E_rel_discrepancy']:.3f}%", flush=True)
+          f"R_err={100*proj_b2['R_rms_rel_err']:.3f}%, recov_E={100*proj_b2['projected_initial_state_recovery_25rk2']['E_rel_discrepancy']:.3f}%, "
+          f"constrained_E={100*proj_b2['constrained_adaptive_coarse_evolution_25rk2']['E_rel_discrepancy']:.3f}%", flush=True)
     print(f"  [T5 LP-092 L=40 b=4] B=({proj_b4['B_int_fine']}/{proj_b4['B_int_adaptive']}), "
           f"charge_recall={100*proj_b4['baryon_charge_recall']:.1f}%, core5%={100*proj_b4['core_5pct_cube_recall']:.1f}%, "
-          f"coarse={100*proj_b4['coarse_bulk_fraction']:.1f}%, E_err={100*proj_b4['E_rel_err']:.3f}%", flush=True)
+          f"coarse={100*proj_b4['coarse_bulk_fraction']:.1f}%, E_err={100*proj_b4['E_rel_err']:.3f}%, "
+          f"constrained_E={100*proj_b4['constrained_adaptive_coarse_evolution_25rk2']['E_rel_discrepancy']:.3f}%", flush=True)
 
     # Zero-fudge Nuclear Meta-Oscillator Export Contract for Rung 2.4 (explicitly marking Z/spin/scale unresolved!)
-    # Use accepted isolated volume per sector: L=32 for B=1..3, L=40 for B=4 (and B=1 matched L=40!)
+    # Use accepted isolated ground state per sector: L=32 for B=2, oblique L=32 for B=3, L=40 for B=1 & B=4!
     nuclei_export = {}
     for B in (1, 2, 3, 4):
         L_exp = 40 if B in (1, 4) else 32
-        rF = saved_states[f"B{B}_L{L_exp}_PBC_Frozen_Skyrme"][0]
-        rL = saved_states[f"B{B}_L{L_exp}_PBC_Living_Skyrme"][0]
+        skey_F = f"B3_L32_PBC_oblique_Frozen_Skyrme" if B == 3 else f"B{B}_L{L_exp}_PBC_Frozen_Skyrme"
+        skey_L = f"B3_L32_PBC_oblique_Living_Skyrme" if B == 3 else f"B{B}_L{L_exp}_PBC_Living_Skyrme"
+        rF = saved_states[skey_F][0]
+        rL = saved_states[skey_L][0]
         fvL = t4_res["infinite_volume_extrapolations"][f"B{B}_Living_Skyrme"]
+        rich_obj = fvL.get("rich_PBC_p3_32_40") or fvL.get("rich_PBC_p3_16_32")
         bind = t3_res["isolated_L40_B4_bindings"]["PBC"] if B == 4 else t3_res["primary_L32_bindings"].get(f"B{B}")
         nuclei_export[f"B{B}"] = {
             "baryon_number_B": B,
             "export_L": L_exp,
+            "orientation_branch": "oblique_ground_basin" if B == 3 else "standard_isolated",
             "units": "lattice_units_a_eq_1_lambda_12_unified_u1",
             "E_L_isolated": rL["E_full"],
             "E_F_isolated": rF["E_full"],
-            "E_L_rich_p3_inf": fvL.get("rich_PBC_p3_32_40", fvL["rich_PBC_p3_16_32"]),
-            "E_L_uncertainty_drift_plus_GK": (rL["hold_rel_drift"] + rL["GK_over_E"]) * rL["E_full"],
+            "E_L_rich_p3_inf": rich_obj["value"] if rich_obj else None,
+            "E_L_rich_p3_regime_status": rich_obj["regime_status"] if rich_obj else "UNAVAILABLE",
+            "E_L_sensitivity_drift_plus_GK": (rL["hold_rel_drift"] + rL["GK_over_E"]) * rL["E_full"],
             "binding_deficit_L": bind["Delta_L"] if bind else 0.0,
             "binding_deficit_F": bind["Delta_F"] if bind else 0.0,
             "R_rms_L": rL["geometry"]["R_rms"],
@@ -3840,8 +4263,10 @@ def run_test5_adaptive_and_handoff(
         and proj_b2["coarse_bulk_fraction"] >= 0.50
         and proj_b2["E_rel_err"] < 0.05
         and proj_b2["R_rms_rel_err"] < 0.05
-        and proj_b2["dynamical_overlap_25rk2"]["B_int_after"] == -4
-        and proj_b2["dynamical_overlap_25rk2"]["E_rel_discrepancy"] < 0.05
+        and proj_b2["projected_initial_state_recovery_25rk2"]["B_int_after"] == -4
+        and proj_b2["projected_initial_state_recovery_25rk2"]["E_rel_discrepancy"] < 0.05
+        and proj_b2["constrained_adaptive_coarse_evolution_25rk2"]["B_int_after"] == -4
+        and proj_b2["constrained_adaptive_coarse_evolution_25rk2"]["E_rel_discrepancy"] < 0.05
     )
 
     t5_out = {
@@ -3864,7 +4289,9 @@ def run_test5_adaptive_and_handoff(
                 f"L=40 b=2 B4 cube: B=(-4/{proj_b2['B_int_adaptive']}), "
                 f"charge_recall={100*proj_b2['baryon_charge_recall']:.1f}%, core5%={100*proj_b2['core_5pct_cube_recall']:.1f}%, "
                 f"coarse={100*proj_b2['coarse_bulk_fraction']:.1f}%, E_err={100*proj_b2['E_rel_err']:.2f}%, "
-                f"R_err={100*proj_b2['R_rms_rel_err']:.2f}%, dyn_overlap_E={100*proj_b2['dynamical_overlap_25rk2']['E_rel_discrepancy']:.2f}%"
+                f"R_err={100*proj_b2['R_rms_rel_err']:.2f}%, "
+                f"recov_25rk2={100*proj_b2['projected_initial_state_recovery_25rk2']['E_rel_discrepancy']:.2f}%, "
+                f"constrained_25rk2={100*proj_b2['constrained_adaptive_coarse_evolution_25rk2']['E_rel_discrepancy']:.2f}%"
             ),
         },
     ]
@@ -3888,9 +4315,9 @@ def render_figure101(
     bs = [1, 2, 3, 4, 7]
     labels = ["B=1\nSphere", "B=2\nTorus", "B=3\nTetra", "B=4\nCube", "B=7\nDodec"]
     geoms = [
-        saved_states["B1_L32_PBC_Living_Skyrme"][0]["geometry"],
+        saved_states["B1_L40_PBC_Living_Skyrme"][0]["geometry"],
         saved_states["B2_L32_PBC_Living_Skyrme"][0]["geometry"],
-        saved_states["B3_L32_PBC_Living_Skyrme"][0]["geometry"],
+        saved_states["B3_L32_PBC_oblique_Living_Skyrme"][0]["geometry"],
         saved_states["B4_L40_PBC_Living_Skyrme"][0]["geometry"],
         t2_res["stretch_B7_B12"]["B7_Living"]["geometry"],
     ]
@@ -3924,7 +4351,7 @@ def render_figure101(
     ax.set_xticklabels(cats, fontsize=8.3)
     ax.set_ylim(0, 134)
     ax.set_ylabel("Matched target Platonic basin (%)")
-    ax.set_title("(b) T2: Symmetry-Blind Fusion vs. Haar Control ($L=24/32$)", fontsize=10.2, fontweight="bold")
+    ax.set_title("(b) T2: Symmetry-Blind Fusion vs. Haar Control ($L=32/40$)", fontsize=10.2, fontweight="bold")
     ax.grid(axis="y", alpha=0.25)
     ax.legend(fontsize=7.3, loc="upper center", ncol=2, framealpha=0.92)
 
@@ -3980,7 +4407,7 @@ def render_figure101(
     ax.set_xticklabels(s_lbls, fontsize=7.2)
     ax.set_ylabel("Living binding shift $\\Delta_4^L - \\Delta_4^F$ (pp)")
     ax.set_ylim(min(min(shifts_pp) - 0.28 * y_span, -0.06), max(max(shifts_pp) + 0.25 * y_span, 0.08))
-    ax.set_title("(d) T3: Two-Sided Binding Shift ($\\lambda \\leq 6$ unwound)", fontsize=10.0, fontweight="bold")
+    ax.set_title("(d) T3: Two-Sided Binding Shift ($\\lambda = 4, 6$ unwound)", fontsize=10.0, fontweight="bold")
     ax.grid(axis="y", alpha=0.25)
 
     # (e) T4: Cubic-Grid Anti-Confound & L = 24 -> 48 Continuum Refinement
@@ -4004,18 +4431,18 @@ def render_figure101(
     # (f) T5: Exact LP-092 Adaptive Mask (+6nb Halo) on isolated B = 4 ^4He Cube (L = 40, b = 2)
     ax = axes[1, 2]
     p2 = t5_res["lp092_b2_L40_B4_cube"]
-    m_names = ["Baryon\nRecall", "Coarse\nBulk Vol", "Static E\nFidelity", "Static R\nFidelity", "25-RK2\nOverlap E"]
+    m_names = ["Baryon\nRecall", "Coarse\nBulk Vol", "Static E\nFidelity", "Static R\nFidelity", "Constrained\n25-RK2 E"]
     m_vals = [
         100.0 * p2["baryon_charge_recall"],
         100.0 * p2["coarse_bulk_fraction"],
         100.0 * (1.0 - p2["E_rel_err"]),
         100.0 * (1.0 - p2["R_rms_rel_err"]),
-        100.0 * (1.0 - p2["dynamical_overlap_25rk2"]["E_rel_discrepancy"]),
+        100.0 * (1.0 - p2["constrained_adaptive_coarse_evolution_25rk2"]["E_rel_discrepancy"]),
     ]
     m_cols = ["#059669", "#2563eb", "#7c3aed", "#d97706", "#0d9488"]
     xm = np.arange(len(m_names))
     ax.bar(xm, m_vals, color=m_cols, alpha=0.88, edgecolor="#1e293b", lw=0.8)
-    ax.axhline(95.0, color="#dc2626", ls="--", lw=1.2, label="95% recall/fidelity gate")
+    ax.axhline(95.0, color="#dc2626", ls="--", lw=1.2, label="95% core/fidelity (90% baryon)")
     ax.axhline(50.0, color="#2563eb", ls=":", lw=1.2, label="50% coarse-bulk gate")
     for i, v in enumerate(m_vals):
         ax.text(i, v + 1.5, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
