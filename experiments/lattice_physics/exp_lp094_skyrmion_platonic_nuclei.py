@@ -3177,10 +3177,10 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
             min_dist_bdy = None
             max_bdy_def = 0.0
             prev_cc = np.abs(eng.s3_topology_audit(L, bc, q_cur, diag_mode=0, compute_refined=False)["cube_charge"].reshape((L, L, L)))
-            for sblk in range(0, 600, 5):
+            for sblk in range(0, 1200, 10):
                 eng.relax_equilibrium(
-                    L, bc, arm, q_cur, K_cur, e4=0.0, dt_init=0.014, max_steps=5,
-                    mom_beta=0.0, tol_grad_inf=0.0, tol_rel_dE=0.0, check_every=10, polish_exact_K=False,
+                    L, bc, arm, q_cur, K_cur, e4=0.0, dt_init=0.025, max_steps=10,
+                    mom_beta=0.80, tol_grad_inf=0.0, tol_rel_dE=0.0, check_every=20, polish_exact_K=False,
                 )
                 q4 = q_cur.reshape((L, L, L, 4))
                 bdy_q0 = np.concatenate([
@@ -3193,7 +3193,7 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
                     max_bdy_def = bdef
                 tp = eng.s3_topology_audit(L, bc, q_cur, diag_mode=0, compute_refined=False)
                 if abs(tp["B_int"]) < B:
-                    loss_step = sblk + 5
+                    loss_step = sblk + 10
                     pk = np.unravel_index(int(np.argmax(prev_cc)), (L, L, L))
                     min_dist_bdy = float(min(pk[0], L - 2 - pk[0], pk[1], L - 2 - pk[1], pk[2], L - 2 - pk[2]))
                     break
