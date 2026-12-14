@@ -192,43 +192,85 @@ double c_clr_equil_K(double r_lat, double c) {
     return 0.5 * (lo + hi);
 }
 
+/* Zero-cancellation equilibrium softening increment ddK = dK(s_nuc + ds) - dK(s_nuc).
+ * Solves ddK * int_0^1 phi_slope'(K0 - t*ddK) dt = ds with K0 = K_vac - bare_dK
+ * via safeguarded Newton-bisection (16-digit accuracy down to ds -> 1e-300, zero cancellation). */
+double c_clr_equil_ddK(double r_lat, double K_vac, double bare_dK, double s_nuc, double ds) {
+    double s_crit = 1.0 - 4.0 / r_lat;
+    double s_tot = s_nuc + ds;
+    if (s_tot <= 0.0) return -bare_dK;
+    if (s_tot >= s_crit) return K_vac - bare_dK;
+    if (s_nuc >= s_crit) {
+        /* Bare nucleus is melted (bare_dK == K_vac), while s_tot < s_crit is unmelted:
+         * solve K_tot directly without cancellation against K_vac. */
+        double K_tot = c_clr_equil_K(r_lat, 1.0 - s_tot);
+        return (K_vac - K_tot) - bare_dK;
+    }
+    double K0 = K_vac - bare_dK;
+    if (K0 < 0.0) K0 = 0.0;
+    double lo = K0 - K_vac; /* corresponds to K = K_vac (dK = 0) */
+    double hi = K0;         /* corresponds to K = 0 (dK = K_vac) */
+    double d0 = phi_plus_slope_deriv(r_lat, K0);
+    double ddK = (d0 > 1e-12) ? (ds / d0) : (0.5 * (lo + hi));
+    if (ddK < lo) ddK = lo;
+    if (ddK > hi) ddK = hi;
+    double blo = (ds >= 0.0) ? 0.0 : lo;
+    double bhi = (ds >= 0.0) ? hi : 0.0;
+    for (int it = 0; it < 80; it++) {
+        double avg_dp = 0.0;
+        for (int i = 0; i < 16; i++) {
+            double k = K0 - GL16_X[i] * ddK;
+            if (k < 0.0) k = 0.0;
+            avg_dp += GL16_W[i] * phi_plus_slope_deriv(r_lat, k);
+        }
+        double F = ddK * avg_dp - ds;
+        if (fabs(F) <= 1e-15 * (fabs(ds) + 1e-300)) break;
+        if (F > 0.0) bhi = ddK; else blo = ddK;
+        if (bhi - blo <= 1e-15 * (fabs(ddK) + 1e-300)) { ddK = 0.5 * (blo + bhi); break; }
+        double Fp = phi_plus_slope_deriv(r_lat, (K0 - ddK > 0.0) ? (K0 - ddK) : 0.0);
+        double ddK_new;
+        if (Fp > 1e-12) {
+            ddK_new = ddK - F / Fp;
+            if (ddK_new <= blo || ddK_new >= bhi) ddK_new = 0.5 * (blo + bhi);
+        } else {
+            ddK_new = 0.5 * (blo + bhi);
+        }
+        ddK = ddK_new;
+    }
+    return ddK;
+}
+
 /* Zero-cancellation equilibrium softening dK = K_vac - K_*(r_lat, 1 - s) >= 0 */
 double c_clr_equil_dK(double r_lat, double K_vac, double s) {
+    return c_clr_equil_ddK(r_lat, K_vac, 0.0, 0.0, s);
+}
+
+/* Zero-cancellation restoring energy excess:
+ *   [B(bare_dK + ddK) - B(bare_dK)] - ddK * s_nuc
+ * = [(s_crit - s_nuc) * ddK if bare_nuc melted else 0]
+ *   + ddK^2 * int_0^1 (1 - t) * phi_slope'(K0 - t*ddK) dt.
+ * Eliminates all O(ddK) cancellation between restoring and bare-nucleus electric energy! */
+double c_B_excess_of_ddK(double r_lat, double K_vac, double bare_dK, double ddK, double s_nuc) {
     double s_crit = 1.0 - 4.0 / r_lat;
-    if (s <= 0.0) return 0.0;
-    if (s >= s_crit) return K_vac;
-    if (s < 1e-5) {
-        /* Exact 2-term Taylor inversion of 1 - phi_slope(K_vac - u) = p2*u - (1/2)*p3*u^2 = s
-         * (Zero float64 cancellation! Full 16-digit accuracy down to s -> 0!) */
-        double p2 = phi_plus_slope_deriv(r_lat, K_vac);
-        double h = 1e-4;
-        double p3 = (phi_plus_slope_deriv(r_lat, K_vac + h) - phi_plus_slope_deriv(r_lat, K_vac - h)) / (2.0 * h);
-        double u1 = s / p2;
-        double dK = u1 + 0.5 * (p3 / p2) * u1 * u1;
-        if (dK < 0.0) dK = 0.0;
-        if (dK > K_vac) dK = K_vac;
-        return dK;
+    double K0 = K_vac - bare_dK;
+    if (K0 < 0.0) K0 = 0.0;
+    if (K0 - ddK < 0.0) ddK = K0;
+    if (K0 - ddK > K_vac) ddK = K0 - K_vac;
+    double quad = 0.0;
+    for (int i = 0; i < 16; i++) {
+        double k = K0 - GL16_X[i] * ddK;
+        if (k < 0.0) k = 0.0;
+        quad += GL16_W[i] * (1.0 - GL16_X[i]) * phi_plus_slope_deriv(r_lat, k);
     }
-    return K_vac - c_clr_equil_K(r_lat, 1.0 - s);
+    double base = (s_nuc >= s_crit) ? ((s_crit - s_nuc) * ddK) : 0.0;
+    return base + ddK * ddK * quad;
 }
 
 /* Zero-cancellation restoring energy B(K_vac - dK) = int_{K_vac - dK}^{K_vac} (1 - phi_slope) dk */
 double c_B_of_dK(double r_lat, double K_vac, double dK) {
     if (dK <= 0.0) return 0.0;
     if (dK > K_vac) dK = K_vac;
-    if (dK < 1e-5) {
-        /* Exact 3rd-order Taylor: int_0^dK (p2*u - (1/2)*p3*u^2) du = (1/2)*p2*dK^2 - (1/6)*p3*dK^3 */
-        double p2 = phi_plus_slope_deriv(r_lat, K_vac);
-        double h = 1e-4;
-        double p3 = (phi_plus_slope_deriv(r_lat, K_vac + h) - phi_plus_slope_deriv(r_lat, K_vac - h)) / (2.0 * h);
-        return 0.5 * p2 * dK * dK - (1.0 / 6.0) * p3 * dK * dK * dK;
-    }
-    double sum = 0.0;
-    for (int i = 0; i < 16; i++) {
-        double k = K_vac - dK * GL16_X[i];
-        sum += GL16_W[i] * (1.0 - c_phi_plus_slope(r_lat, k));
-    }
-    return dK * sum;
+    return c_B_excess_of_ddK(r_lat, K_vac, 0.0, dK, 0.0);
 }
 
 /* Module 92 RK2 integration of external living CLR ODE: dK/dt = eta * [c_ext * R_plus(K) - 2K / r_lat] */
@@ -429,30 +471,36 @@ void ghf_fock_and_energy(
     const int *g_c1,
     const int *g_c2,
     const double *g_val,
-    /* Spin-projection weights per channel for mode == 2 (LSDA): w_up[c] + w_dn[c] = 1 */
+    /* Coherent spherical spin-projection weights for mode == 2 (LSDA):
+     * diagonal w_up[c], w_dn[c] plus exact off-diagonal (j=l+1/2, j=l-1/2) same-(l,mj) pairs */
     const double *ch_w_up,
     const double *ch_w_dn,
+    int n_spin_pairs,
+    const int *sp_c1,
+    const int *sp_c2,
+    const double *sp_w_up_off,
     /* Optional dipole electric field Fz along z (uses exact k=1, m=0 Gaunt table!) */
     double Fz,
     int dip_nnz,
     const int *dip_c1,
     const int *dip_c2,
     const double *dip_val,
-    /* Living dielectric CliffordCLR (zero-cancellation node-by-node subtraction) */
+    /* Living dielectric CliffordCLR (zero-cancellation ddK = dK - bare_dK formulation) */
     int living_on,
     double r_lat, double u_star, double K_vac,
     const double *r_q,
     const double *w_q,
     const double *Q_nuc_q,
     const double *bare_dK_q,
-    const double *bare_B_q,
+    const double *bare_s_q,
     const double *C_cum,
-    const double *dK_field,
+    const double *ddK_field,
     const double *X_in,
     double *FX_out,
     double *out_energies, /* [6]: E1, EJ, EK_or_Exc, dU_liv_net, E_tot, s_max */
     double *out_rho_e,
-    double *out_s_q
+    double *out_s_q,
+    double *out_ds_q
 ) {
     GhfWorkspace *ws = (GhfWorkspace *)ws_ptr;
     const int n_ch = ws->n_ch, n_rad = ws->n_rad, N = ws->N;
@@ -724,7 +772,7 @@ void ghf_fock_and_energy(
             }
         }
         if (mode == 2) {
-            /* Spherical Spin-Polarized VWN5 LSDA XC */
+            /* Coherent Spherical Spin-Polarized VWN5 LSDA XC (diagonal + exact j=l+-1/2 cross terms) */
             const double inv_4pi = 1.0 / (4.0 * M_PI);
             double *rho_up = ws->Q_e;
             double *rho_dn = ws->wrho;
@@ -741,6 +789,21 @@ void ghf_fock_and_energy(
                     rho_dn[q] += wd * s;
                 }
             }
+            for (int ip = 0; ip < n_spin_pairs; ip++) {
+                int c1 = sp_c1[ip], c2 = sp_c2[ip];
+                double two_w = 2.0 * sp_w_up_off[ip];
+                const double *p1 = psi + (size_t)c1 * n_qN * 2;
+                const double *p2 = psi + (size_t)c2 * n_qN * 2;
+                for (int q = 0; q < n_q; q++) {
+                    const double *r1 = p1 + (size_t)q * N * 2;
+                    const double *r2 = p2 + (size_t)q * N * 2;
+                    double dot = 0.0;
+                    for (int a = 0; a < 2 * N; a++) dot += r1[a] * r2[a];
+                    double cross = two_w * dot;
+                    rho_up[q] += cross;
+                    rho_dn[q] -= cross;
+                }
+            }
             double Exc = 0.0;
             double *vu_q = ws->g_q;
             double *vd_q = ws->dv_pol;
@@ -749,6 +812,8 @@ void ghf_fock_and_energy(
                 double factor = inv_4pi / r2;
                 double n_up = rho_up[q] * factor;
                 double n_dn = rho_dn[q] * factor;
+                if (n_up < 0.0) n_up = 0.0;
+                if (n_dn < 0.0) n_dn = 0.0;
                 double ed = 0.0, vu = 0.0, vd = 0.0;
                 lsda_vwn5_point(n_up, n_dn, &ed, &vu, &vd);
                 Exc += (4.0 * M_PI * r2 * w_q[q]) * ed;
@@ -765,10 +830,23 @@ void ghf_fock_and_energy(
                     cblas_daxpy(2 * N, vxc, src + (size_t)q * N * 2, 1, dst + (size_t)q * N * 2, 1);
                 }
             }
+            for (int ip = 0; ip < n_spin_pairs; ip++) {
+                int c1 = sp_c1[ip], c2 = sp_c2[ip];
+                double w_off = sp_w_up_off[ip];
+                double *d1 = Vpsi + (size_t)c1 * n_qN * 2;
+                double *d2 = Vpsi + (size_t)c2 * n_qN * 2;
+                const double *s1 = psi + (size_t)c1 * n_qN * 2;
+                const double *s2 = psi + (size_t)c2 * n_qN * 2;
+                for (int q = 0; q < n_q; q++) {
+                    double v_off = w_off * (vu_q[q] - vd_q[q]);
+                    cblas_daxpy(2 * N, v_off, s2 + (size_t)q * N * 2, 1, d1 + (size_t)q * N * 2, 1);
+                    cblas_daxpy(2 * N, v_off, s1 + (size_t)q * N * 2, 1, d2 + (size_t)q * N * 2, 1);
+                }
+            }
         }
     }
 
-    /* Living Dielectric CliffordCLR (P0-A exact variational sign, zero-cancellation) */
+    /* Living Dielectric CliffordCLR (P0-A exact variational sign, zero-cancellation ddK integral) */
     double dU_liv_net = 0.0;
     double s_max = 0.0;
     if (living_on) {
@@ -786,15 +864,17 @@ void ghf_fock_and_energy(
             double Qe = Q_e[q];
             double Qenc = Qn - Qe;
             double sq = (Qenc * Qenc) / (eight_pi * rq4 * u_star * K_vac);
+            double ds_q = -(Qe * (2.0 * Qn - Qe)) / (eight_pi * rq4 * u_star * K_vac);
             out_s_q[q] = sq;
+            out_ds_q[q] = ds_q;
             if (sq > s_max) s_max = sq;
-            double dKq = dK_field[q];
             double bdKq = bare_dK_q[q];
-            double Bq = c_B_of_dK(r_lat, K_vac, dKq);
-            double dB = Bq - bare_B_q[q];
-            double d_elec = (dKq - bdKq) * (Qn * Qn) - dKq * Qe * (2.0 * Qn - Qe);
-            dU_liv_net += (four_pi * rq2 * w_q[q] * u_star) * dB
-                          - (w_q[q] / (2.0 * rq2 * K_vac)) * d_elec;
+            double s_nuc = bare_s_q[q];
+            double ddKq = ddK_field[q];
+            double dKq = bdKq + ddKq;
+            double b_ex = c_B_excess_of_ddK(r_lat, K_vac, bdKq, ddKq, s_nuc);
+            dU_liv_net += (four_pi * rq2 * w_q[q] * u_star) * b_ex
+                          + (w_q[q] / (2.0 * rq2 * K_vac)) * dKq * Qe * (2.0 * Qn - Qe);
             g_q[q] = rho_scale * (dKq / K_vac) * w_q[q] * Qenc / rq2;
         }
         cblas_dgemv(CblasRowMajor, CblasTrans, n_q, n_q, 1.0, C_cum, n_q, g_q, 1, 0.0, dv_pol, 1);
@@ -809,6 +889,7 @@ void ghf_fock_and_energy(
         }
     } else {
         memset(out_s_q, 0, (size_t)n_q * sizeof(double));
+        memset(out_ds_q, 0, (size_t)n_q * sizeof(double));
     }
 
     for (int c = 0; c < n_ch; c++) {
@@ -869,6 +950,9 @@ def _bind_c99(sopath: str) -> ctypes.CDLL:
     for fn in ("c_clr_equil_dK", "c_B_of_dK"):
         getattr(lib, fn).argtypes = [c_d, c_d, c_d]
         getattr(lib, fn).restype = c_d
+    for fn in ("c_clr_equil_ddK", "c_B_excess_of_ddK"):
+        getattr(lib, fn).argtypes = [c_d, c_d, c_d, c_d, c_d]
+        getattr(lib, fn).restype = c_d
     lib.c_clr_integrate_k_ext.argtypes = [c_d, c_d, c_d, c_d, c_d, c_i, c_i, c_dp, c_i]
     lib.c_clr_integrate_k_ext.restype = None
     lib.ghf_ws_create.argtypes = [c_i] * 6
@@ -882,11 +966,11 @@ def _bind_c99(sopath: str) -> ctypes.CDLL:
         c_dp, c_dp, c_dp, c_dp, c_i,
         c_dp, c_dp,
         c_i, c_ip, c_ip, c_ip, c_ip, c_ip, c_dp,
-        c_dp, c_dp,
+        c_dp, c_dp, c_i, c_ip, c_ip, c_dp,
         c_d, c_i, c_ip, c_ip, c_dp,
         c_i, c_d, c_d, c_d,
         c_dp, c_dp, c_dp, c_dp, c_dp, c_dp, c_dp,
-        c_dp, c_dp, c_dp, c_dp, c_dp,
+        c_dp, c_dp, c_dp, c_dp, c_dp, c_dp,
     ]
     lib.ghf_fock_and_energy.restype = None
     _LIB_CACHE[sopath] = lib
@@ -937,6 +1021,14 @@ def get_spinor_tables(l_max: int = 3) -> Dict[str, Any]:
 
     ch_w_up = np.array([cg_ls(l, j, mj, +0.5) ** 2 for _, l, j, mj in channels], dtype=np.float64)
     ch_w_dn = np.array([cg_ls(l, j, mj, -0.5) ** 2 for _, l, j, mj in channels], dtype=np.float64)
+    sp_c1, sp_c2, sp_w_up_off = [], [], []
+    for c1, (_, l1, j1, mj1) in enumerate(channels):
+        for c2 in range(c1 + 1, len(channels)):
+            _, l2, j2, mj2 = channels[c2]
+            if l1 == l2 and abs(mj1 - mj2) < 1e-9:
+                w_off = cg_ls(l1, j1, mj1, +0.5) * cg_ls(l2, j2, mj2, +0.5)
+                if abs(w_off) > 1e-14:
+                    sp_c1.append(c1); sp_c2.append(c2); sp_w_up_off.append(w_off)
 
     # Exact real skew-orthogonal time-reversal matrix T_theta: |kap, mj> -> (-1)^(l+j-mj) |kap, -mj>
     idx_map = {(ch[0], round(2 * ch[3])): i for i, ch in enumerate(channels)}
@@ -972,6 +1064,8 @@ def get_spinor_tables(l_max: int = 3) -> Dict[str, Any]:
         "l_max": l_max, "channels": channels, "n_ch": n_ch,
         "ch_l": [ch[1] for ch in channels],
         "ch_w_up": np.ascontiguousarray(ch_w_up), "ch_w_dn": np.ascontiguousarray(ch_w_dn),
+        "sp_c1": np.array(sp_c1, np.int32), "sp_c2": np.array(sp_c2, np.int32),
+        "sp_w_up_off": np.array(sp_w_up_off, np.float64),
         "T_theta": T_theta,
         "pair_k": np.array(pair_k, np.int32), "pair_m": np.array(pair_m, np.int32),
         "pair_off": np.array(pair_off, np.int32),
@@ -1182,13 +1276,12 @@ def precompute_bare_nuc(lib: ctypes.CDLL, mesh: Dict[str, Any], u_star: float, K
     r_q, Q_nuc = mesh["r_q"], mesh["Q_nuc"]
     n_q = len(r_q)
     bare_dK = np.zeros(n_q, dtype=np.float64)
-    bare_B = np.zeros(n_q, dtype=np.float64)
+    bare_s = np.zeros(n_q, dtype=np.float64)
     for q in range(n_q):
         sq = (Q_nuc[q] ** 2) / (8.0 * math.pi * (r_q[q] ** 4) * u_star * K_vac)
-        dKq = lib.c_clr_equil_dK(R_LAT, K_vac, sq)
-        bare_dK[q] = dKq
-        bare_B[q] = lib.c_B_of_dK(R_LAT, K_vac, dKq)
-    return bare_dK, bare_B
+        bare_s[q] = sq
+        bare_dK[q] = lib.c_clr_equil_dK(R_LAT, K_vac, sq)
+    return bare_dK, bare_s
 
 def polar_retract(Y: np.ndarray) -> np.ndarray:
     """Gauge-continuous exact polar retraction Y (Y^H Y)^{-1/2} (zero column phase flips)."""
@@ -1233,7 +1326,7 @@ def settle_atom_stiefel(
     n_rad, n_q = mesh["n_rad"], mesh["n_q"]
     M = n_ch * n_rad
     h1_all = np.ascontiguousarray(np.stack([mesh["h1_by_kap"][ch[0]] for ch in tbl["channels"]]))
-    bare_dK, bare_B = (precompute_bare_nuc(lib, mesh, u_star, K_vac)
+    bare_dK, bare_s = (precompute_bare_nuc(lib, mesh, u_star, K_vac)
                        if living else (np.zeros(n_q, np.float64), np.zeros(n_q, np.float64)))
 
     # Pure relativistic free-particle kinetic preconditioner (ZERO nuclear/h1 info!)
@@ -1250,12 +1343,13 @@ def settle_atom_stiefel(
     ws = lib.ghf_ws_create(n_ch, n_rad, N_eff, n_q, mesh["n_p"], mesh["n_gl"])
     c_dp, c_ip = ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_int)
 
-    def eval_state(X_cur: np.ndarray, dK_cur: np.ndarray, Fz: float = 0.0):
+    def eval_state(X_cur: np.ndarray, ddK_cur: np.ndarray, Fz: float = 0.0):
         Xc = np.ascontiguousarray(X_cur.reshape(n_ch, n_rad, N_eff), np.complex128)
         FX = np.zeros_like(Xc)
         en = np.zeros(6, dtype=np.float64)
         rho_e = np.zeros(n_q, dtype=np.float64)
         s_q = np.zeros(n_q, dtype=np.float64)
+        ds_q = np.zeros(n_q, dtype=np.float64)
         lib.ghf_fock_and_energy(
             ws, int(mode), int(n_boson), mesh["bw_p"], mesh["n_elem"],
             mesh["p_start"].ctypes.data_as(c_ip), mesh["p_cnt"].ctypes.data_as(c_ip),
@@ -1266,19 +1360,24 @@ def settle_atom_stiefel(
             tbl["pair_off"].ctypes.data_as(c_ip), tbl["g_c1"].ctypes.data_as(c_ip),
             tbl["g_c2"].ctypes.data_as(c_ip), tbl["g_val"].ctypes.data_as(c_dp),
             tbl["ch_w_up"].ctypes.data_as(c_dp), tbl["ch_w_dn"].ctypes.data_as(c_dp),
+            len(tbl["sp_c1"]), tbl["sp_c1"].ctypes.data_as(c_ip),
+            tbl["sp_c2"].ctypes.data_as(c_ip), tbl["sp_w_up_off"].ctypes.data_as(c_dp),
             float(Fz), len(tbl["dip_val"]), tbl["dip_c1"].ctypes.data_as(c_ip),
             tbl["dip_c2"].ctypes.data_as(c_ip), tbl["dip_val"].ctypes.data_as(c_dp),
             int(living), R_LAT, float(u_star), K_vac,
             mesh["r_q"].ctypes.data_as(c_dp), mesh["w_q"].ctypes.data_as(c_dp),
-            mesh["Q_nuc"].ctypes.data_as(c_dp), bare_dK.ctypes.data_as(c_dp), bare_B.ctypes.data_as(c_dp),
-            mesh["C_cum"].ctypes.data_as(c_dp), dK_cur.ctypes.data_as(c_dp),
+            mesh["Q_nuc"].ctypes.data_as(c_dp), bare_dK.ctypes.data_as(c_dp), bare_s.ctypes.data_as(c_dp),
+            mesh["C_cum"].ctypes.data_as(c_dp), ddK_cur.ctypes.data_as(c_dp),
             Xc.ctypes.data_as(c_dp), FX.ctypes.data_as(c_dp), en.ctypes.data_as(c_dp),
-            rho_e.ctypes.data_as(c_dp), s_q.ctypes.data_as(c_dp),
+            rho_e.ctypes.data_as(c_dp), s_q.ctypes.data_as(c_dp), ds_q.ctypes.data_as(c_dp),
         )
-        return en, FX.reshape(M, N_eff), rho_e, s_q
+        return en, FX.reshape(M, N_eff), rho_e, s_q, ds_q
 
-    def relax_dK(s_q: np.ndarray) -> np.ndarray:
-        return np.array([lib.c_clr_equil_dK(R_LAT, K_vac, float(s_q[q])) for q in range(n_q)], dtype=np.float64)
+    def relax_ddK(ds_q: np.ndarray) -> np.ndarray:
+        return np.array([
+            lib.c_clr_equil_ddK(R_LAT, K_vac, float(bare_dK[q]), float(bare_s[q]), float(ds_q[q]))
+            for q in range(n_q)
+        ], dtype=np.float64)
 
     def apply_precond(Q_mat: np.ndarray, sigmas: np.ndarray) -> np.ndarray:
         Q3 = Q_mat.reshape(n_ch, n_rad, N_eff)
@@ -1313,14 +1412,15 @@ def settle_atom_stiefel(
             ol[ch[1]] += float(np.sum(np.abs(X3[c]) ** 2))
         return ol
 
-    def run_relax_loop(X_init: np.ndarray, dK_init: np.ndarray, Fz: float,
-                       max_it: int, tol_req: float, is_warm: bool, rec_ckpts: bool):
+    def run_relax_loop(X_init: np.ndarray, ddK_init: np.ndarray, Fz: float,
+                       max_it: int, tol_req: float, is_warm: bool, rec_ckpts: bool,
+                       strict_warm: bool = False):
         X = X_init.copy()
-        dK = dK_init.copy()
-        en, FX, rho_e, s_q = eval_state(X, dK, Fz)
+        ddK = ddK_init.copy()
+        en, FX, rho_e, s_q, ds_q = eval_state(X, ddK, Fz)
         if living:
-            dK = relax_dK(s_q)
-            en, FX, rho_e, s_q = eval_state(X, dK, Fz)
+            ddK = relax_ddK(ds_q)
+            en, FX, rho_e, s_q, ds_q = eval_state(X, ddK, Fz)
         X, FX, eps, _ = canonicalize(X, FX)
         G = FX - X @ (X.conj().T @ FX)
         res = float(np.linalg.norm(G))
@@ -1333,19 +1433,29 @@ def settle_atom_stiefel(
         plateau_dE = float("inf")
         ckpts = []
         ckpt_iters = {0, 1, 3, 6, 12, 20, 35, 55, 80, 120, 180}
-        if rec_ckpts:
-            ckpts.append({
-                "iter": 0, "E": float(en[4]), "E1": float(en[0]), "EJ": float(en[1]), "EK": float(en[2]),
-                "dU_liv": float(en[3]), "res": res, "K_min": float(K_vac - np.max(dK)),
+
+        def make_ckpt(it_label: int) -> Dict[str, Any]:
+            dK_cur = bare_dK + ddK
+            c_rec: Dict[str, Any] = {
+                "iter": it_label, "E": float(en[4]), "E1": float(en[0]), "EJ": float(en[1]), "EK": float(en[2]),
+                "dU_liv": float(en[3]), "res": res, "K_min": float(K_vac - np.max(dK_cur)),
                 "occ_l": [round(v, 5) for v in occ_l_of(X)],
                 "rho_r": [float(v) for v in rho_e],
-            })
+            }
+            if living:
+                c_rec["K_profile"] = [round(float(K_vac - dK_cur[q]), 8) for q in range(n_q)]
+            return c_rec
+
+        if rec_ckpts:
+            ckpts.append(make_ckpt(0))
         it_done = 0
         for it in range(1, max_it + 1):
-            it_done = it
             if res < tol_req:
                 break
-            if is_warm and len(E_hist) >= 6 and abs(E_hist[-1] - E_hist[-6]) < 1e-10 * max(1.0, abs(E_hist[-1])) and res < 1e-4:
+            if strict_warm:
+                if len(E_hist) >= 12 and abs(E_hist[-1] - E_hist[-12]) < 1e-13 * max(1.0, abs(E_hist[-1])) and res < 1e-6:
+                    break
+            elif is_warm and len(E_hist) >= 6 and abs(E_hist[-1] - E_hist[-6]) < 1e-10 * max(1.0, abs(E_hist[-1])) and res < 1e-4:
                 break
             if (not is_warm) and in_lbfgs and len(E_hist) >= 16:
                 plateau_dE = abs(E_hist[-1] - E_hist[-16])
@@ -1394,7 +1504,7 @@ def settle_atom_stiefel(
             accepted = False
             for _ in range(18):
                 X_try = polar_retract(X + step * D)
-                en_try, FX_try, rho_try, s_try = eval_state(X_try, dK, Fz)
+                en_try, FX_try, rho_try, s_try, ds_try = eval_state(X_try, ddK, Fz)
                 n_evals += 1
                 if en_try[4] <= E_old + 1e-4 * step * slope + 1e-12 * max(1.0, abs(E_old)):
                     accepted = True; break
@@ -1407,7 +1517,7 @@ def settle_atom_stiefel(
                 step = min(0.5, 1.0 / max(max_col, 1e-12))
                 for _ in range(18):
                     X_try = polar_retract(X + step * D)
-                    en_try, FX_try, rho_try, s_try = eval_state(X_try, dK, Fz)
+                    en_try, FX_try, rho_try, s_try, ds_try = eval_state(X_try, ddK, Fz)
                     n_evals += 1
                     if en_try[4] <= E_old + 1e-11 * max(1.0, abs(E_old)):
                         accepted = True; break
@@ -1415,18 +1525,19 @@ def settle_atom_stiefel(
                 if not accepted:
                     break
 
+            it_done = it
             dE_inc = float(en_try[4]) - E_old
             if dE_inc > max_dE_inc:
                 max_dE_inc = dE_inc
 
             if living:
-                dK_new = relax_dK(s_try)
-                if np.max(np.abs(dK_new - dK)) > 1e-13:
-                    en_k, FX_k, rho_k, s_k = eval_state(X_try, dK_new, Fz)
+                ddK_new = relax_ddK(ds_try)
+                if np.max(np.abs(ddK_new - ddK)) > 1e-15 * (1.0 + np.max(np.abs(ddK))):
+                    en_k, FX_k, rho_k, s_k, ds_k = eval_state(X_try, ddK_new, Fz)
                     n_evals += 1
                     if en_k[4] <= en_try[4] + 1e-12 * max(1.0, abs(en_try[4])):
-                        dK = dK_new
-                        en_try, FX_try, rho_try, s_try = en_k, FX_k, rho_k, s_k
+                        ddK = ddK_new
+                        en_try, FX_try, rho_try, s_try, ds_try = en_k, FX_k, rho_k, s_k, ds_k
 
             s_vec = X_try - X; s_vec -= X_try @ (X_try.conj().T @ s_vec)
             G_try = FX_try - X_try @ (X_try.conj().T @ FX_try)
@@ -1446,36 +1557,27 @@ def settle_atom_stiefel(
                 if sy > 1e-12 * np.linalg.norm(s_vec) * np.linalg.norm(y_vec):
                     nS.append(s_vec @ U); nY.append(y_vec @ U); nR.append(1.0 / sy)
                 S_h, Y_h, R_h = nS[-24:], nY[-24:], nR[-24:]
-            X, FX, eps, G, en, rho_e, s_q = X_new, FX_new, eps_new, G_new, en_try, rho_try, s_try
+            X, FX, eps, G, en, rho_e, s_q, ds_q = X_new, FX_new, eps_new, G_new, en_try, rho_try, s_try, ds_try
             res = float(np.linalg.norm(G))
             E_hist.append(float(en[4]))
-            if rec_ckpts and (it in ckpt_iters or res < tol_req):
-                ckpts.append({
-                    "iter": it, "E": float(en[4]), "E1": float(en[0]), "EJ": float(en[1]), "EK": float(en[2]),
-                    "dU_liv": float(en[3]), "res": res, "K_min": float(K_vac - np.max(dK)),
-                    "occ_l": [round(v, 5) for v in occ_l_of(X)],
-                    "rho_r": [float(v) for v in rho_e],
-                })
+            if rec_ckpts and (it_done in ckpt_iters or res < tol_req):
+                ckpts.append(make_ckpt(it_done))
         if rec_ckpts and (len(ckpts) == 0 or ckpts[-1]["iter"] != it_done):
-            ckpts.append({
-                "iter": it_done, "E": float(en[4]), "E1": float(en[0]), "EJ": float(en[1]), "EK": float(en[2]),
-                "dU_liv": float(en[3]), "res": res, "K_min": float(K_vac - np.max(dK)),
-                "occ_l": [round(v, 5) for v in occ_l_of(X)],
-                "rho_r": [float(v) for v in rho_e],
-            })
-        return X, dK, en, FX, eps, res, rho_e, s_q, it_done, n_evals, max_dE_inc, plateau_dE, ckpts
+            ckpts.append(make_ckpt(it_done))
+        return X, ddK, en, FX, eps, res, rho_e, s_q, it_done, n_evals, max_dE_inc, plateau_dE, ckpts
 
     if X_warm_start is not None:
         X0 = polar_retract(X_warm_start)
     else:
         rng = np.random.default_rng(seed * 100003 + Z * 997 + N_eff * 31 + mode * 7)
         X0 = polar_retract(rng.standard_normal((M, N_eff)) + 1j * rng.standard_normal((M, N_eff)))
-    dK0 = np.zeros(n_q, dtype=np.float64)
+    ddK0 = np.zeros(n_q, dtype=np.float64)
 
-    X, dK, en, FX, eps, res, rho_e, s_q, it_done, n_evals, max_dE_inc, plateau_dE, ckpts = run_relax_loop(
-        X0, dK0, Fz=Fz_override, max_it=max_iter, tol_req=tol,
+    X, ddK, en, FX, eps, res, rho_e, s_q, it_done, n_evals, max_dE_inc, plateau_dE, ckpts = run_relax_loop(
+        X0, ddK0, Fz=Fz_override, max_it=max_iter, tol_req=tol,
         is_warm=(X_warm_start is not None), rec_ckpts=record_checkpoints,
     )
+    dK = bare_dK + ddK
 
     orth_err = float(np.linalg.norm(X.conj().T @ X - np.eye(N_eff)))
     rho_integral = float(np.dot(mesh["w_q"], rho_e))
@@ -1508,21 +1610,64 @@ def settle_atom_stiefel(
             H_rand -= X @ (X.conj().T @ H_rand)
             H_rand /= max(float(np.linalg.norm(H_rand)), 1e-12)
             for amp in (1e-3, -1e-3, 5e-3):
-                en_s, _, _, _ = eval_state(polar_retract(X + amp * H_rand), dK, Fz_override)
+                en_s, _, _, _, _ = eval_state(polar_retract(X + amp * H_rand), ddK, Fz_override)
                 dE_s = float(en_s[4]) - E_base
                 if dE_s < saddle_min_dE:
                     saddle_min_dE = dE_s
         saddle_probe_passed = (saddle_min_dE >= -1e-6 * max(1.0, abs(E_base)))
 
-    # Post-settlement coupled-perturbed finite-field static dipole polarizability alpha_zz (Astra P0-E!)
+    # Post-settlement matched-zero, two-field-step static dipole polarizability alpha_zz (R1 [B1] closure!)
     alpha_zz = None
+    alpha_zz_F1e3 = None
+    alpha_zz_F5e4 = None
+    alpha_field_diff = None
+    alpha_zero_drift_Ha = None
+    alpha_zero_drift_equiv = None
+    alpha_sigma = None
+    alpha_res_0 = None
     alpha_res_max = None
+    alpha_response_resolved = None
     if do_polarizability and mode == 0:
-        dF = 2e-4
-        _, _, en_p, _, _, rp, _, _, _, _, _, _, _ = run_relax_loop(X, dK, +dF, max_it=35, tol_req=1e-6, is_warm=True, rec_ckpts=False)
-        _, _, en_m, _, _, rm, _, _, _, _, _, _, _ = run_relax_loop(X, dK, -dF, max_it=35, tol_req=1e-6, is_warm=True, rec_ckpts=False)
-        alpha_zz = float(-(en_p[4] + en_m[4] - 2.0 * en[4]) / (dF * dF))
-        alpha_res_max = float(max(rp, rm))
+        # Step 1: Tighten zero-field reference X_ref with strict_warm=True
+        X_ref, ddK_ref, en_ref, _, _, r_ref, _, _, _, _, _, _, _ = run_relax_loop(
+            X, ddK, 0.0, max_it=100, tol_req=1e-7, is_warm=True, rec_ckpts=False, strict_warm=True,
+        )
+        # Step 2: Matched-budget zero-field continuation control to measure residual descent
+        resp_budget = 60 if r_ref < 5e-4 else 40
+        _, _, en_0c, _, _, r_0c, _, _, _, _, _, _, _ = run_relax_loop(
+            X_ref, ddK_ref, 0.0, max_it=resp_budget, tol_req=1e-7, is_warm=True, rec_ckpts=False, strict_warm=True,
+        )
+        dE_zero_drift = float(en_0c[4] - en_ref[4])
+        # Step 3: Matched-budget two-field-step response at dF_hi = 1e-3 and dF_lo = 5e-4
+        dF_hi, dF_lo = 1e-3, 5e-4
+        _, _, en_ph, _, _, r_ph, _, _, _, _, _, _, _ = run_relax_loop(
+            X_ref, ddK_ref, +dF_hi, max_it=resp_budget, tol_req=1e-7, is_warm=True, rec_ckpts=False, strict_warm=True,
+        )
+        _, _, en_mh, _, _, r_mh, _, _, _, _, _, _, _ = run_relax_loop(
+            X_ref, ddK_ref, -dF_hi, max_it=resp_budget, tol_req=1e-7, is_warm=True, rec_ckpts=False, strict_warm=True,
+        )
+        _, _, en_pl, _, _, r_pl, _, _, _, _, _, _, _ = run_relax_loop(
+            X_ref, ddK_ref, +dF_lo, max_it=resp_budget, tol_req=1e-7, is_warm=True, rec_ckpts=False, strict_warm=True,
+        )
+        _, _, en_ml, _, _, r_ml, _, _, _, _, _, _, _ = run_relax_loop(
+            X_ref, ddK_ref, -dF_lo, max_it=resp_budget, tol_req=1e-7, is_warm=True, rec_ckpts=False, strict_warm=True,
+        )
+        a_hi = float(-(en_ph[4] + en_mh[4] - 2.0 * en_0c[4]) / (dF_hi * dF_hi))
+        a_lo = float(-(en_pl[4] + en_ml[4] - 2.0 * en_0c[4]) / (dF_lo * dF_lo))
+        alpha_zz_F1e3 = a_hi
+        alpha_zz_F5e4 = a_lo
+        alpha_zz = 0.5 * (a_hi + a_lo)
+        alpha_field_diff = abs(a_hi - a_lo)
+        alpha_zero_drift_Ha = dE_zero_drift
+        alpha_zero_drift_equiv = 2.0 * abs(dE_zero_drift) / (dF_lo * dF_lo)
+        alpha_sigma = 0.5 * alpha_field_diff + alpha_zero_drift_equiv
+        alpha_res_0 = float(r_0c)
+        alpha_res_max = float(max(r_0c, r_ph, r_mh, r_pl, r_ml))
+        alpha_response_resolved = bool(
+            a_hi > 0.0 and a_lo > 0.0
+            and alpha_res_max < 2e-4
+            and alpha_sigma <= 0.15 * max(1.0, abs(alpha_zz))
+        )
 
     lib.ghf_ws_free(ws)
     res_dict: Dict[str, Any] = {
@@ -1541,7 +1686,11 @@ def settle_atom_stiefel(
         "eps_homo": float(eps[-1]), "eps_min": float(eps[0]),
         "c_theta": float(c_theta), "n_unp": float(n_unp),
         "saddle_probe_passed": bool(saddle_probe_passed), "saddle_min_dE": float(saddle_min_dE),
-        "alpha_zz": alpha_zz, "alpha_res_max": alpha_res_max,
+        "alpha_zz": alpha_zz, "alpha_zz_F1e3": alpha_zz_F1e3, "alpha_zz_F5e4": alpha_zz_F5e4,
+        "alpha_field_diff": alpha_field_diff, "alpha_zero_drift_Ha": alpha_zero_drift_Ha,
+        "alpha_zero_drift_equiv": alpha_zero_drift_equiv, "alpha_sigma": alpha_sigma,
+        "alpha_res_0": alpha_res_0, "alpha_res_max": alpha_res_max,
+        "alpha_response_resolved": alpha_response_resolved,
         "elapsed_s": float(time.perf_counter() - t0),
     }
     if record_checkpoints:
@@ -1599,11 +1748,30 @@ def run_p0_selftests(so_path: str) -> Dict[str, Any]:
         vals = np.array([1.0 - lib.c_phi_plus_slope(R_LAT, float(k)) for k in ks])
         B_ref = float(0.5 * dK * np.dot(wi64, vals))
         b_err = max(b_err, abs(B_c - B_ref) / max(1e-30, abs(B_ref)))
-    # Also verify exact quadratic small-s scaling at s = 1e-12 (no float64 cancellation!)
+    # Also verify exact quadratic small-s scaling at s = 1e-12 AND zero-cancellation ddK / B_excess at extreme ratio ds/s_nuc = -1e-10!
     dK_tiny = lib.c_clr_equil_dK(R_LAT, K_vac, 1e-12)
     B_tiny = lib.c_B_of_dK(R_LAT, K_vac, dK_tiny)
-    # At equilibrium: B(dK) = (1/2) s dK + O(s^3)
     b_err = max(b_err, abs(B_tiny - 0.5 * 1e-12 * dK_tiny) / max(1e-40, 0.5 * 1e-12 * dK_tiny))
+    b_ex_err = 0.0
+    for sn_t, ds_t in ((1e-5, -1e-15), (1e-4, -1e-12), (0.05, -1e-9), (0.25, -0.1)):
+        bdK_t = lib.c_clr_equil_dK(R_LAT, K_vac, sn_t)
+        ddK_t = lib.c_clr_equil_ddK(R_LAT, K_vac, bdK_t, sn_t, ds_t)
+        b_ex_c = lib.c_B_excess_of_ddK(R_LAT, K_vac, bdK_t, ddK_t, sn_t)
+        # Reference: 64-pt GL on int_0^1 (1-t) * phi_slope'(K0 - t*ddK) dt via exact scipy ive derivative!
+        K0_t = K_vac - bdK_t
+        t64 = 0.5 * (xi64 + 1.0)
+        w64 = 0.5 * wi64
+        ks_ref = K0_t - t64 * ddK_t
+        ru1_r = ive(1, ks_ref) / ive(0, ks_ref)
+        rsu2_r = ive(2, 2.0 * ks_ref) / ive(1, 2.0 * ks_ref)
+        R_r = (ru1_r + 2.0 * rsu2_r) / 3.0
+        du1_r = 1.0 - ru1_r / ks_ref - ru1_r * ru1_r
+        dsu2_r = 2.0 * (1.0 - (1.5 / ks_ref) * rsu2_r - rsu2_r * rsu2_r)
+        Rp_r = (du1_r + 2.0 * dsu2_r) / 3.0
+        dp_r = (2.0 / R_LAT) * (R_r - ks_ref * Rp_r) / (R_r * R_r)
+        b_ex_ref = float((ddK_t * ddK_t) * np.dot(w64, (1.0 - t64) * dp_r))
+        ddK_res = abs(ddK_t * float(np.dot(w64, dp_r)) - ds_t) / abs(ds_t)
+        b_ex_err = max(b_ex_err, ddK_res, abs(b_ex_c - b_ex_ref) / max(1e-300, abs(b_ex_ref)))
     # Module 92 subcritical decay envelope & supercritical equilibrium check (T = 150.0 for full asymptotic convergence)
     c_sub, c_sup = 0.20, 0.90
     dt_m92, n_m92 = 0.05, 3000
@@ -1655,16 +1823,16 @@ def run_p0_selftests(so_path: str) -> Dict[str, Any]:
     n_ch, n_rad, n_q = tbl["n_ch"], mesh6["n_rad"], mesh6["n_q"]
     M = n_ch * n_rad
     h1_6 = np.ascontiguousarray(np.stack([mesh6["h1_by_kap"][ch[0]] for ch in tbl["channels"]]))
-    bare_dK6, bare_B6 = precompute_bare_nuc(lib, mesh6, u_star_qed, K_vac)
+    bare_dK6, bare_s6 = precompute_bare_nuc(lib, mesh6, u_star_qed, K_vac)
     c_ip = ctypes.POINTER(ctypes.c_int)
 
-    def fd_check(mode_i: int, N_e: int, n_bos: int, liv: int, dK_arr: np.ndarray, u_s: float) -> Tuple[float, float]:
+    def fd_check(mode_i: int, N_e: int, n_bos: int, liv: int, ddK_arr: np.ndarray, u_s: float) -> Tuple[float, float]:
         ws = lib.ghf_ws_create(n_ch, n_rad, N_e, n_q, mesh6["n_p"], mesh6["n_gl"])
         rng = np.random.default_rng(100 + mode_i * 17 + liv)
         X0 = polar_retract(rng.standard_normal((M, N_e)) + 1j * rng.standard_normal((M, N_e)))
         def ev_fn(Xm):
             Xc = np.ascontiguousarray(Xm.reshape(n_ch, n_rad, N_e), np.complex128)
-            FX = np.zeros_like(Xc); en = np.zeros(6); rho = np.zeros(n_q); sq = np.zeros(n_q)
+            FX = np.zeros_like(Xc); en = np.zeros(6); rho = np.zeros(n_q); sq = np.zeros(n_q); dsq = np.zeros(n_q)
             lib.ghf_fock_and_energy(
                 ws, mode_i, n_bos, mesh6["bw_p"], mesh6["n_elem"],
                 mesh6["p_start"].ctypes.data_as(c_ip), mesh6["p_cnt"].ctypes.data_as(c_ip),
@@ -1675,14 +1843,16 @@ def run_p0_selftests(so_path: str) -> Dict[str, Any]:
                 tbl["pair_off"].ctypes.data_as(c_ip), tbl["g_c1"].ctypes.data_as(c_ip),
                 tbl["g_c2"].ctypes.data_as(c_ip), tbl["g_val"].ctypes.data_as(c_dp),
                 tbl["ch_w_up"].ctypes.data_as(c_dp), tbl["ch_w_dn"].ctypes.data_as(c_dp),
+                len(tbl["sp_c1"]), tbl["sp_c1"].ctypes.data_as(c_ip),
+                tbl["sp_c2"].ctypes.data_as(c_ip), tbl["sp_w_up_off"].ctypes.data_as(c_dp),
                 0.001, len(tbl["dip_val"]), tbl["dip_c1"].ctypes.data_as(c_ip),
                 tbl["dip_c2"].ctypes.data_as(c_ip), tbl["dip_val"].ctypes.data_as(c_dp),
                 liv, R_LAT, u_s, K_vac,
                 mesh6["r_q"].ctypes.data_as(c_dp), mesh6["w_q"].ctypes.data_as(c_dp),
-                mesh6["Q_nuc"].ctypes.data_as(c_dp), bare_dK6.ctypes.data_as(c_dp), bare_B6.ctypes.data_as(c_dp),
-                mesh6["C_cum"].ctypes.data_as(c_dp), dK_arr.ctypes.data_as(c_dp),
+                mesh6["Q_nuc"].ctypes.data_as(c_dp), bare_dK6.ctypes.data_as(c_dp), bare_s6.ctypes.data_as(c_dp),
+                mesh6["C_cum"].ctypes.data_as(c_dp), ddK_arr.ctypes.data_as(c_dp),
                 Xc.ctypes.data_as(c_dp), FX.ctypes.data_as(c_dp), en.ctypes.data_as(c_dp),
-                rho.ctypes.data_as(c_dp), sq.ctypes.data_as(c_dp),
+                rho.ctypes.data_as(c_dp), sq.ctypes.data_as(c_dp), dsq.ctypes.data_as(c_dp),
             )
             return float(en[4]), FX.reshape(M, N_e)
         E0, FX0 = ev_fn(X0)
@@ -1702,18 +1872,19 @@ def run_p0_selftests(so_path: str) -> Dict[str, Any]:
         lib.ghf_ws_free(ws)
         return rel_err, gauge_err
 
-    fd_ghf_liv, gauge_ghf = fd_check(0, 6, 1, 1, bare_dK6, u_star_qed)
+    fd_ghf_liv, gauge_ghf = fd_check(0, 6, 1, 1, -0.25 * bare_dK6, u_star_qed)
     fd_lsda, gauge_lsda = fd_check(2, 6, 1, 0, np.zeros(n_q), u_star_qed)
     fd_boson, _ = fd_check(3, 1, 6, 0, np.zeros(n_q), u_star_qed)
 
-    # Joint dU_liv / d(dK) FD check along full interior dK direction (avoids single-node cancellation vs total dU)
-    dK_mid = 0.5 * bare_dK6
+    # Joint dU_liv / d(ddK) FD check along full interior ddK direction
+    ddK_mid = -0.5 * bare_dK6
+    dK_mid = bare_dK6 + ddK_mid
     rng_k = np.random.default_rng(999)
     ws_k = lib.ghf_ws_create(n_ch, n_rad, 6, n_q, mesh6["n_p"], mesh6["n_gl"])
     Xk = polar_retract(rng_k.standard_normal((M, 6)) + 1j * rng_k.standard_normal((M, 6)))
     Xc = np.ascontiguousarray(Xk.reshape(n_ch, n_rad, 6), np.complex128)
-    FXk = np.zeros_like(Xc); enk = np.zeros(6); rhok = np.zeros(n_q); sqk = np.zeros(n_q)
-    def ev_k(dK_v):
+    FXk = np.zeros_like(Xc); enk = np.zeros(6); rhok = np.zeros(n_q); sqk = np.zeros(n_q); dsqk = np.zeros(n_q)
+    def ev_k(ddK_v):
         lib.ghf_fock_and_energy(
             ws_k, 0, 1, mesh6["bw_p"], mesh6["n_elem"],
             mesh6["p_start"].ctypes.data_as(c_ip), mesh6["p_cnt"].ctypes.data_as(c_ip),
@@ -1724,22 +1895,23 @@ def run_p0_selftests(so_path: str) -> Dict[str, Any]:
             tbl["pair_off"].ctypes.data_as(c_ip), tbl["g_c1"].ctypes.data_as(c_ip),
             tbl["g_c2"].ctypes.data_as(c_ip), tbl["g_val"].ctypes.data_as(c_dp),
             tbl["ch_w_up"].ctypes.data_as(c_dp), tbl["ch_w_dn"].ctypes.data_as(c_dp),
+            len(tbl["sp_c1"]), tbl["sp_c1"].ctypes.data_as(c_ip),
+            tbl["sp_c2"].ctypes.data_as(c_ip), tbl["sp_w_up_off"].ctypes.data_as(c_dp),
             0.0, 0, tbl["dip_c1"].ctypes.data_as(c_ip), tbl["dip_c2"].ctypes.data_as(c_ip), tbl["dip_val"].ctypes.data_as(c_dp),
             1, R_LAT, u_star_qed, K_vac,
             mesh6["r_q"].ctypes.data_as(c_dp), mesh6["w_q"].ctypes.data_as(c_dp),
-            mesh6["Q_nuc"].ctypes.data_as(c_dp), bare_dK6.ctypes.data_as(c_dp), bare_B6.ctypes.data_as(c_dp),
-            mesh6["C_cum"].ctypes.data_as(c_dp), dK_v.ctypes.data_as(c_dp),
+            mesh6["Q_nuc"].ctypes.data_as(c_dp), bare_dK6.ctypes.data_as(c_dp), bare_s6.ctypes.data_as(c_dp),
+            mesh6["C_cum"].ctypes.data_as(c_dp), ddK_v.ctypes.data_as(c_dp),
             Xc.ctypes.data_as(c_dp), FXk.ctypes.data_as(c_dp), enk.ctypes.data_as(c_dp),
-            rhok.ctypes.data_as(c_dp), sqk.ctypes.data_as(c_dp),
+            rhok.ctypes.data_as(c_dp), sqk.ctypes.data_as(c_dp), dsqk.ctypes.data_as(c_dp),
         )
         return float(enk[3]), sqk.copy()
-    _, sq0 = ev_k(dK_mid)
-    # Perturb along full interior vector h_K proportional to dK_mid * (K_vac - dK_mid)
+    _, sq0 = ev_k(ddK_mid)
     h_K = dK_mid * (K_vac - dK_mid)
     h_K /= max(1e-12, float(np.linalg.norm(h_K)))
     ep_k = 1e-6
-    u_p, _ = ev_k(dK_mid + ep_k * h_K)
-    u_m, _ = ev_k(dK_mid - ep_k * h_K)
+    u_p, _ = ev_k(ddK_mid + ep_k * h_K)
+    u_m, _ = ev_k(ddK_mid - ep_k * h_K)
     fd_k = (u_p - u_m) / (2.0 * ep_k)
     an_k = 0.0
     for q in range(n_q):
@@ -1762,7 +1934,8 @@ def run_p0_selftests(so_path: str) -> Dict[str, Any]:
 
     return {
         "K_vac_r6": K_vac, "u_star_QED": u_star_qed,
-        "bessel_max_err": bessel_err, "clr_vac_res": clr_vac_res, "B_of_dK_max_rel_err": b_err,
+        "bessel_max_err": bessel_err, "clr_vac_res": clr_vac_res,
+        "B_of_dK_max_rel_err": b_err, "B_excess_ddK_max_rel_err": b_ex_err,
         "m92_subcritical_env_max_violation": m92_env_violation,
         "m92_supercritical_equil_err": m92_sup_err,
         "H_dirac_1s_err_deg5_Ha": h_err_p5, "H_dirac_1s2s2p_max_err_deg8_Ha": h_err_p8,
@@ -1770,8 +1943,12 @@ def run_p0_selftests(so_path: str) -> Dict[str, Any]:
         "H_self_interaction_err_Ha": h_self_int,
         "H_alpha_zz_measured": float(h_run["alpha_zz"]), "H_alpha_zz_dirac_exact": alpha_h_exact,
         "H_alpha_zz_err": alpha_h_err,
+        "H_alpha_zz_field_diff": float(h_run["alpha_field_diff"]),
+        "H_alpha_zz_resolved": bool(h_run["alpha_response_resolved"]),
         "fd_ghf_living_X_rel_err": fd_ghf_liv, "fd_living_K_rel_err": fd_K_rel_err,
         "fd_lsda_vwn5_rel_err": fd_lsda, "fd_bosonic_hartree_rel_err": fd_boson,
+        "lsda_spin_projection_mode": "coherent_spherical_spin_projector_with_j_cross_terms",
+        "lsda_n_spin_pairs": int(len(tbl["sp_c1"])),
         "uN_gauge_err_ghf": gauge_ghf, "uN_gauge_err_lsda": gauge_lsda,
         "theta_sq_plus_I_err": theta_sq_err, "c_theta_uN_gauge_err": c_theta_gauge_err,
         "H_orth_err": h_run["orth_err"], "H_max_dE_inc": h_run["max_dE_inc"],
@@ -1781,12 +1958,14 @@ def run_p0_selftests(so_path: str) -> Dict[str, Any]:
 # T1: Statistics & Bare-Unscreened Controls (Bosonic Null + SO(4) Unscreened)
 # ---------------------------------------------------------------------------
 def run_t1_controls(so_path: str, z_list: List[int]) -> Dict[str, Any]:
-    tbl = get_spinor_tables(l_max=3)
+    # Use l_max = 5 (s,p,d,f,g,h) so all five SO(4) shells (2, 10, 28, 60, 110) are exact with zero Z=92 cutoff artifact!
+    l_max_so4 = 5
+    tbl = get_spinor_tables(l_max=l_max_so4)
     # T1a: Independent-particle Bosonic Collapse Null & T1c: Bare Unscreened Stiefel Null (exact 1e spectrum)
     boson_indep = []
     unscreened_stiefel = []
     for Z in z_list:
-        mesh = build_fem_mesh(Z=Z, R_max=42.0, deg=5, n_outer=10, l_max=3)
+        mesh = build_fem_mesh(Z=Z, R_max=42.0, deg=5, n_outer=10, l_max=l_max_so4)
         all_evals = []
         for ch in tbl["channels"]:
             ev = np.linalg.eigvalsh(mesh["h1_by_kap"][ch[0]])
@@ -1799,12 +1978,12 @@ def run_t1_controls(so_path: str, z_list: List[int]) -> Dict[str, Any]:
         E_st_Nm1 = float(np.sum(ev_sorted[:Z - 1])) if Z > 1 else 0.0
         IE_st = E_st_Nm1 - E_st_N
         boson_indep.append({"Z": Z, "symbol": SYM_BY_Z[Z], "E_N": E_bos_N, "IE1_Ha": IE_bos, "IE1_eV": IE_bos * HARTREE_TO_EV})
-        unscreened_stiefel.append({"Z": Z, "symbol": SYM_BY_Z[Z], "E_N": E_st_N, "IE1_Ha": IE_st, "IE1_eV": IE_st * HARTREE_TO_EV})
+        unscreened_stiefel.append({"Z": Z, "symbol": SYM_BY_Z[Z], "E_N": E_st_N, "E_Nm1": E_st_Nm1, "IE1_Ha": IE_st, "IE1_eV": IE_st * HARTREE_TO_EV})
 
-    # Verify SO(4) shell closures at Z = 2, 10, 28, 60, 110 (drop in IE_1 from Z to Z+1)
+    # Verify exact SO(4) shell closures at Z = 2, 10, 28, 60, 110 (and absence of spurious Z=92 or real noble-gas 18,36,54,86 cliffs)
     ie_st_map = {r["Z"]: r["IE1_eV"] for r in unscreened_stiefel}
     so4_cliffs = {}
-    for zc in (2, 10, 18, 28, 36, 54, 60, 86, 110):
+    for zc in (2, 10, 18, 28, 36, 54, 60, 86, 92, 110):
         if zc in ie_st_map and (zc + 1) in ie_st_map:
             so4_cliffs[f"Z{zc}_to_Z{zc+1}_drop_eV"] = ie_st_map[zc] - ie_st_map[zc + 1]
 
@@ -1825,6 +2004,7 @@ def run_t1_controls(so_path: str, z_list: List[int]) -> Dict[str, Any]:
     boson_ind_monotonic = all(ie_b_ind[i + 1] > ie_b_ind[i] for i in range(len(ie_b_ind) - 1))
 
     return {
+        "unscreened_l_max": l_max_so4,
         "bosonic_independent_null": boson_indep,
         "bosonic_independent_strictly_monotonic": boson_ind_monotonic,
         "bosonic_interacting_hartree_product": boson_interacting,
@@ -1900,45 +2080,89 @@ def run_t5a_rung23_overlap(so_path: str) -> Dict[str, Any]:
         R_exp_fm = rec["R_rms_exp_fm"]
         rel_r_err = (R_pred_fm - R_exp_fm) / R_exp_fm
 
-        # Exact operator-norm difference delta = ||h1(R_pred) - h1(R_exp)||_op across all channels!
+        # Exact operator-norm difference delta_X2C = max_kap ||h1_X2C(R_pred) - h1_X2C(R_exp)||_op on common quadrature mesh!
         m_pred = build_fem_mesh(Z=Z, R_max=42.0, deg=5, n_outer=10, l_max=3, R_rms_bohr_override=R_pred_fm * FM_TO_BOHR)
         m_exp = build_fem_mesh(Z=Z, R_max=42.0, deg=5, n_outer=10, l_max=3, R_rms_bohr_override=R_exp_fm * FM_TO_BOHR)
-        # Note: use common mesh (m_exp) and vary only V_nuc(R_pred) vs V_nuc(R_exp) for exact common-space operator norm!
+        grid_max_diff = float(np.max(np.abs(m_pred["r_q"] - m_exp["r_q"])))
+        assert grid_max_diff == 0.0, f"T5A meshes differ for B={B}: {grid_max_diff}"
+
+        delta_x2c_op = 0.0
+        for kap in m_exp["h1_by_kap"]:
+            dh_kap = m_pred["h1_by_kap"][kap] - m_exp["h1_by_kap"][kap]
+            dh_kap = 0.5 * (dh_kap + dh_kap.T)
+            delta_x2c_op = max(delta_x2c_op, float(np.max(np.abs(np.linalg.eigvalsh(dh_kap)))))
+
+        # Secondary diagnostic: scalar projected potential difference Phi^T dV Phi (underestimates full 1e-X2C!)
         r_q, w_q, Phi_X = m_exp["r_q"], m_exp["w_q"], m_exp["Phi_X"]
         xi_p = 1.5 / ((R_pred_fm * FM_TO_BOHR) ** 2)
         xi_e = 1.5 / ((R_exp_fm * FM_TO_BOHR) ** 2)
         dV = -Z * (erf(math.sqrt(xi_p) * r_q) - erf(math.sqrt(xi_e) * r_q)) / r_q
-        dH_mat = (Phi_X * (w_q * dV)[:, None]).T @ Phi_X
-        delta_op = float(np.max(np.abs(np.linalg.eigvalsh(0.5 * (dH_mat + dH_mat.T)))))
+        dH_scalar = (Phi_X * (w_q * dV)[:, None]).T @ Phi_X
+        delta_scalar_op = float(np.max(np.abs(np.linalg.eigvalsh(0.5 * (dH_scalar + dH_scalar.T)))))
 
-        # Settle neutral (N=Z) and cation (N=Z-1) on BOTH nuclear radii!
-        rN_pred = settle_atom_stiefel(so_path, Z=Z, N=Z, living=True, u_star=u_star_r23, R_rms_bohr_override=R_pred_fm * FM_TO_BOHR, tol=1e-8)
-        rN_exp = settle_atom_stiefel(so_path, Z=Z, N=Z, living=True, u_star=u_star_r23, R_rms_bohr_override=R_exp_fm * FM_TO_BOHR, tol=1e-8)
-        dE_N = abs(rN_pred["E_tot"] - rN_exp["E_tot"])
+        # Arm 1 (CERTIFIED MODULE 95 PART 4): Frozen GHF (strictly shared W_GHF(P) across R_pred and R_exp!)
+        fN_pred = settle_atom_stiefel(so_path, Z=Z, N=Z, living=False, R_rms_bohr_override=R_pred_fm * FM_TO_BOHR, tol=1e-9)
+        fN_exp = settle_atom_stiefel(so_path, Z=Z, N=Z, living=False, R_rms_bohr_override=R_exp_fm * FM_TO_BOHR, tol=1e-9)
+        dE_N_F = abs(fN_pred["E_tot"] - fN_exp["E_tot"])
         if Z > 1:
-            rC_pred = settle_atom_stiefel(so_path, Z=Z, N=Z - 1, living=True, u_star=u_star_r23, R_rms_bohr_override=R_pred_fm * FM_TO_BOHR, tol=1e-8)
-            rC_exp = settle_atom_stiefel(so_path, Z=Z, N=Z - 1, living=True, u_star=u_star_r23, R_rms_bohr_override=R_exp_fm * FM_TO_BOHR, tol=1e-8)
-            ie_pred = rC_pred["E_tot"] - rN_pred["E_tot"]
-            ie_exp = rC_exp["E_tot"] - rN_exp["E_tot"]
+            fC_pred = settle_atom_stiefel(so_path, Z=Z, N=Z - 1, living=False, R_rms_bohr_override=R_pred_fm * FM_TO_BOHR, tol=1e-9)
+            fC_exp = settle_atom_stiefel(so_path, Z=Z, N=Z - 1, living=False, R_rms_bohr_override=R_exp_fm * FM_TO_BOHR, tol=1e-9)
+            E_cat_F_pred, E_cat_F_exp = fC_pred["E_tot"], fC_exp["E_tot"]
+            ie_F_pred, ie_F_exp = E_cat_F_pred - fN_pred["E_tot"], E_cat_F_exp - fN_exp["E_tot"]
         else:
-            ie_pred = -rN_pred["E_tot"]
-            ie_exp = -rN_exp["E_tot"]
-        dIE = abs(ie_pred - ie_exp)
-        bound_E = Z * delta_op
-        bound_IE = (2 * Z - 1) * delta_op
-        # Add small numerical solver tol slack 1e-8 Ha for strict comparison
+            E_cat_F_pred, E_cat_F_exp = 0.0, 0.0
+            ie_F_pred, ie_F_exp = -fN_pred["E_tot"], -fN_exp["E_tot"]
+        dIE_F = abs(ie_F_pred - ie_F_exp)
+        bound_E = Z * delta_x2c_op
+        bound_IE = (2 * Z - 1) * delta_x2c_op
+
+        # Arm 2 (EMPIRICAL LIVING SENSITIVITY): Living Rung 2.3 (Q_nuc enters U_liv -> nuclear-dependent interaction W,
+        # strictly outside Module 95 Part 4's common-W theorem; reported as empirical sensitivity + dielectric delta!)
+        lN_pred = settle_atom_stiefel(so_path, Z=Z, N=Z, living=True, u_star=u_star_r23, R_rms_bohr_override=R_pred_fm * FM_TO_BOHR, tol=1e-9)
+        lN_exp = settle_atom_stiefel(so_path, Z=Z, N=Z, living=True, u_star=u_star_r23, R_rms_bohr_override=R_exp_fm * FM_TO_BOHR, tol=1e-9)
+        dE_N_L = abs(lN_pred["E_tot"] - lN_exp["E_tot"])
+        if Z > 1:
+            lC_pred = settle_atom_stiefel(so_path, Z=Z, N=Z - 1, living=True, u_star=u_star_r23, R_rms_bohr_override=R_pred_fm * FM_TO_BOHR, tol=1e-9)
+            lC_exp = settle_atom_stiefel(so_path, Z=Z, N=Z - 1, living=True, u_star=u_star_r23, R_rms_bohr_override=R_exp_fm * FM_TO_BOHR, tol=1e-9)
+            E_cat_L_pred, E_cat_L_exp = lC_pred["E_tot"], lC_exp["E_tot"]
+            ie_L_pred, ie_L_exp = E_cat_L_pred - lN_pred["E_tot"], E_cat_L_exp - lN_exp["E_tot"]
+        else:
+            E_cat_L_pred, E_cat_L_exp = 0.0, 0.0
+            ie_L_pred, ie_L_exp = -lN_pred["E_tot"], -lN_exp["E_tot"]
+        dIE_L = abs(ie_L_pred - ie_L_exp)
+        dU_liv_diff = abs(lN_pred["dU_liv_net"] - lN_exp["dU_liv_net"])
+
         sectors.append({
             "B": B, "Z": Z, "name": rec["name"], "is_calibration_anchor": (B == 4),
             "R_rms_L_exp_lp094": rec["R_rms_L"], "R_pred_fm": R_pred_fm, "R_exp_fm": R_exp_fm,
             "R_rel_err": rel_r_err,
             "E_L_sensitivity_drift_plus_GK": rec["E_L_sensitivity_drift_plus_GK"],
-            "delta_h_op_Ha": delta_op,
-            "E_N_skyrmion_Ha": rN_pred["E_tot"], "E_N_codata_Ha": rN_exp["E_tot"],
-            "abs_dE_N_Ha": dE_N, "mod95_bound_N_delta_Ha": bound_E,
-            "bound_E_satisfied": bool(dE_N <= bound_E + 1e-7),
-            "IE1_skyrmion_Ha": ie_pred, "IE1_codata_Ha": ie_exp,
-            "abs_dIE1_Ha": dIE, "mod95_bound_2Nm1_delta_Ha": bound_IE,
-            "bound_IE_satisfied": bool(dIE <= bound_IE + 1e-7),
+            "quadrature_grid_max_diff": grid_max_diff,
+            "delta_h_x2c_op_Ha": delta_x2c_op,
+            "delta_scalar_V_diagnostic_Ha": delta_scalar_op,
+            "mod95_bound_N_delta_Ha": bound_E,
+            "mod95_bound_2Nm1_delta_Ha": bound_IE,
+            "frozen_theorem_backed_arm": {
+                "hypothesis_status": "CERTIFIED_MODULE95_PART4_SHARED_W",
+                "E_N_skyrmion_Ha": fN_pred["E_tot"], "E_N_codata_Ha": fN_exp["E_tot"],
+                "E_cation_skyrmion_Ha": E_cat_F_pred, "E_cation_codata_Ha": E_cat_F_exp,
+                "abs_dE_N_Ha": dE_N_F, "bound_E_satisfied": bool(dE_N_F <= bound_E + 1e-8),
+                "IE1_skyrmion_Ha": ie_F_pred, "IE1_codata_Ha": ie_F_exp,
+                "abs_dIE1_Ha": dIE_F, "bound_IE_satisfied": bool(dIE_F <= bound_IE + 1e-8),
+            },
+            "living_R23_empirical_sensitivity_arm": {
+                "hypothesis_status": "EMPIRICAL_SENSITIVITY_NON_SHARED_W",
+                "scope_note": "Varying R_rms alters Q_nuc(r) inside U_liv, modifying the interaction functional W outside Module 95 Part 4's shared-W hypothesis.",
+                "E_N_skyrmion_Ha": lN_pred["E_tot"], "E_N_codata_Ha": lN_exp["E_tot"],
+                "E_cation_skyrmion_Ha": E_cat_L_pred, "E_cation_codata_Ha": E_cat_L_exp,
+                "abs_dE_N_Ha": dE_N_L,
+                "IE1_skyrmion_Ha": ie_L_pred, "IE1_codata_Ha": ie_L_exp,
+                "abs_dIE1_Ha": dIE_L,
+                "abs_dU_liv_diff_Ha": dU_liv_diff,
+            },
+            # Top-level summary fields bound strictly to the Module 95 Part 4 theorem-backed shared-W arm!
+            "bound_E_satisfied": bool(dE_N_F <= bound_E + 1e-8),
+            "bound_IE_satisfied": bool(dIE_F <= bound_IE + 1e-8),
         })
     return {
         "upstream_commit": EXP_LP094_COMMIT,
@@ -1981,40 +2205,75 @@ def evaluate_module92_valence_atlas(so_path: str, neutral_records: Dict[int, Dic
         ie_ha = max(1e-4, float(ie1_map_ha[Z]))
         n_unp = float(rec["n_unp"])
         c_th = float(rec["c_theta"])
-        alpha_zz = float(rec["alpha_zz"]) if rec["alpha_zz"] is not None else 0.0
+        alpha_zz = float(rec["alpha_zz"]) if rec.get("alpha_zz") is not None else 0.0
+        a_hi_raw = float(rec["alpha_zz_F1e3"]) if rec.get("alpha_zz_F1e3") is not None else alpha_zz
+        a_lo_raw = float(rec["alpha_zz_F5e4"]) if rec.get("alpha_zz_F5e4") is not None else alpha_zz
+        a_sigma = float(rec["alpha_sigma"]) if rec.get("alpha_sigma") is not None else 0.0
+        resp_resolved = bool(rec.get("alpha_response_resolved", False))
+
+        # Empirically measured uncertainty bracket on alpha_zz (no arbitrary +-4% fiction!):
+        # combine measured field-step spread + zero-field drift with a minimal 0.5% basis-floor
+        a_pad = max(a_sigma, 0.005 * max(0.0, alpha_zz))
+        alpha_lo_b = max(0.0, min(a_hi_raw, a_lo_raw) - a_pad)
+        alpha_hi_b = max(0.0, max(a_hi_raw, a_lo_raw) + a_pad)
+
         chi_stark = max(0.0, (alpha_zz * half_F2) / ie_ha)
+        chi_lo = max(0.0, (alpha_lo_b * half_F2) / ie_ha)
+        chi_hi = max(0.0, (alpha_hi_b * half_F2) / ie_ha)
         x_link = 2.0 * n_unp + chi_stark
         c_ext = x_link / (1.0 + x_link)
-        # Conservative +-4% response uncertainty bracket on chi_stark (+-0.02 on n_unp)
-        x_lo = max(0.0, 2.0 * max(0.0, n_unp - 0.02) + 0.96 * chi_stark)
-        x_hi = 2.0 * (n_unp + 0.02) + 1.04 * chi_stark
-        c_lo = x_lo / (1.0 + x_lo)
-        c_hi = x_hi / (1.0 + x_hi)
 
-        if c_hi < c_crit:
-            regime = "SUBCRITICAL_SEVERED"
-        elif c_lo > c_crit:
-            regime = "SUPERCRITICAL_BONDING"
+        n_unp_lo = max(0.0, n_unp - 0.01)
+        n_unp_hi = n_unp + 0.01
+        c_spin_only = (2.0 * n_unp) / (1.0 + 2.0 * n_unp)
+        c_spin_only_lo = (2.0 * n_unp_lo) / (1.0 + 2.0 * n_unp_lo)
+
+        if resp_resolved:
+            x_lo = max(0.0, 2.0 * n_unp_lo + chi_lo)
+            x_hi = 2.0 * n_unp_hi + chi_hi
+            c_lo = x_lo / (1.0 + x_lo)
+            c_hi = x_hi / (1.0 + x_hi)
+            if c_hi < c_crit:
+                regime = "SUBCRITICAL_SEVERED"
+                regime_basis = "TWO_CHANNEL_RESOLVED_SUBCRITICAL"
+            elif c_lo > c_crit:
+                regime = "SUPERCRITICAL_BONDING"
+                regime_basis = "TWO_CHANNEL_RESOLVED_SUPERCRITICAL"
+            else:
+                regime = "UNRESOLVED_NEAR_CRITICAL"
+                regime_basis = "TWO_CHANNEL_RESOLVED_STRADDLES_CRIT"
         else:
-            regime = "UNRESOLVED_NEAR_CRITICAL"
+            # Polarizability failed field-step/residual convergence: chi_stark >= 0 is bounded below by 0 only
+            c_lo = c_spin_only_lo
+            c_hi = 1.0
+            if c_spin_only_lo > c_crit:
+                regime = "SUPERCRITICAL_BONDING"
+                regime_basis = "CHANNEL_1_SPIN_UNCONDITIONAL_RESPONSE_UNRESOLVED"
+            else:
+                regime = "UNRESOLVED_RESPONSE"
+                regime_basis = "RESPONSE_UNRESOLVED_AND_SPIN_NOT_SUPERCRITICAL"
 
-        # Module 92 living K_ext(t) trajectory (RK2) vs Frozen control (K_ext(t) === K_vac)
+        # Module 92 living K_ext(t) trajectory (midpoint RK2) vs Frozen control (K_ext(t) === K_vac)
         traj = np.zeros(n_samp, dtype=np.float64)
         lib.c_clr_integrate_k_ext(R_LAT, ETA_CLR, c_ext, K_vac, dt_m92, n_steps, stride, traj.ctypes.data_as(c_dp), n_samp)
         K_eq_analytic = float(lib.c_clr_equil_K(R_LAT, c_ext))
+        # Analytic continuous decay envelope (follows from Module 93 R_+(K) < K/2 + Module 92 continuous ODE);
+        # strictly suppressed outside resolved SUBCRITICAL_SEVERED!
         gamma_env = ETA_CLR * (2.0 / R_LAT - 0.5 * c_hi) if regime == "SUBCRITICAL_SEVERED" else 0.0
 
-        # Also record pure spin-channel-only c_Theta falsification diagnostic (Astra P0-E!)
-        c_spin_only = (2.0 * n_unp) / (1.0 + 2.0 * n_unp)
         atlas.append({
             "Z": Z, "symbol": SYM_BY_Z[Z],
-            "c_theta": c_th, "n_unp": n_unp, "alpha_zz_au": alpha_zz,
+            "c_theta": c_th, "n_unp": n_unp,
+            "alpha_zz_au": alpha_zz, "alpha_zz_F1e3_au": a_hi_raw, "alpha_zz_F5e4_au": a_lo_raw,
+            "alpha_sigma_au": a_sigma, "alpha_res_max": rec.get("alpha_res_max"),
+            "alpha_response_resolved": resp_resolved,
             "IE1_Ha": ie_ha, "chi_stark": chi_stark, "x_link": x_link,
             "c_ext": c_ext, "c_lo": c_lo, "c_hi": c_hi, "c_crit": c_crit,
             "c_spin_only": c_spin_only,
-            "regime_status": regime,
+            "regime_status": regime, "regime_basis": regime_basis,
             "K_ext_living_final": float(traj[-1]), "K_ext_frozen_final": K_vac,
             "K_ext_analytic_eq": K_eq_analytic,
+            "analytic_cont_decay_rate_lower_bound": gamma_env,
             "m92_decay_rate_lower_bound": gamma_env,
             "K_ext_traj": [round(float(v), 6) for v in traj],
         })
@@ -2026,9 +2285,12 @@ def evaluate_module92_valence_atlas(so_path: str, neutral_records: Dict[int, Dic
     return {
         "r_lat": R_LAT, "c_crit": c_crit, "K_vac": K_vac, "probe_R_bohr": PROBE_R_BOHR,
         "t_samples": [round(i * stride * dt_m92, 4) for i in range(n_samp)],
-        "probe_declaration": "Zero-element-tuned constitutive interface probe fixed solely by Hydrogen n=1 Bohr diameter R_probe = 2 a_0 and two-atom exchange multiplicity 2*n_unp; NOT fitted to noble-gas labels.",
-        "noble_gas_regimes": {SYM_BY_Z[z]: {"c_ext": by_z[z]["c_ext"], "regime": by_z[z]["regime_status"], "K_final": by_z[z]["K_ext_living_final"]} for z in noble_Zs if z in by_z},
-        "alkaline_earth_regimes": {SYM_BY_Z[z]: {"c_theta": by_z[z]["c_theta"], "alpha_zz": by_z[z]["alpha_zz_au"], "c_ext": by_z[z]["c_ext"], "regime": by_z[z]["regime_status"]} for z in alk_earth_Zs if z in by_z},
+        "probe_declaration": "Zero-element-tuned constitutive interface probe fixed solely by Hydrogen n=1 Bohr diameter R_probe = 2 a_0 and two-atom exchange multiplicity 2*n_unp; uncertainty intervals [c_lo, c_hi] propagated directly from matched-zero two-field-step (1e-3, 5e-4 a.u.) polarizability diagnostics; NOT fitted to noble-gas labels.",
+        "envelope_theorem_scope": "Analytical continuous subcritical decay bound K(t) <= K_0 exp(-gamma t) follows from Module 93 R_+(K) < K/2 combined with the Module 92 continuous CLR ODE; discrete trajectories are verified numerically by midpoint RK2 (max endpoint error < 1e-14).",
+        "resolved_response_count": int(sum(1 for r in atlas if r["alpha_response_resolved"])),
+        "unresolved_response_Z_list": [r["Z"] for r in atlas if not r["alpha_response_resolved"]],
+        "noble_gas_regimes": {SYM_BY_Z[z]: {"c_ext": by_z[z]["c_ext"], "c_lo": by_z[z]["c_lo"], "c_hi": by_z[z]["c_hi"], "resolved": by_z[z]["alpha_response_resolved"], "regime": by_z[z]["regime_status"], "K_final": by_z[z]["K_ext_living_final"]} for z in noble_Zs if z in by_z},
+        "alkaline_earth_regimes": {SYM_BY_Z[z]: {"c_theta": by_z[z]["c_theta"], "alpha_zz": by_z[z]["alpha_zz_au"], "c_ext": by_z[z]["c_ext"], "resolved": by_z[z]["alpha_response_resolved"], "regime": by_z[z]["regime_status"]} for z in alk_earth_Zs if z in by_z},
         "elements": atlas,
     }
 
@@ -2145,7 +2407,7 @@ def generate_fig102(results: Dict[str, Any], fig_path: Path) -> None:
     clo = np.array([r["c_lo"] for r in val_elems])
     chi = np.array([r["c_hi"] for r in val_elems])
     colors = ["#0284c7" if r["regime_status"] == "SUBCRITICAL_SEVERED"
-              else ("#d97706" if r["regime_status"] == "UNRESOLVED_NEAR_CRITICAL" else "#16a34a")
+              else ("#d97706" if "UNRESOLVED" in r["regime_status"] else "#16a34a")
               for r in val_elems]
     ax.fill_between(zv, clo, chi, color="#94a3b8", alpha=0.25)
     ax.scatter(zv, cext, c=colors, s=16, zorder=4)
@@ -2175,7 +2437,7 @@ def generate_fig102(results: Dict[str, Any], fig_path: Path) -> None:
                (118, "Og (relat. Z=118)", "#9333ea", "-.")]
     if 2 in by_zv:
         g_he = by_zv[2]["m92_decay_rate_lower_bound"]
-        ax.plot(ts, K_vac * np.exp(-g_he * ts), ":", color="#1d4ed8", lw=1.1, alpha=0.85, label="Mod 92 envelope K₀e^{-γt} (He)")
+        ax.plot(ts, K_vac * np.exp(-g_he * ts), ":", color="#1d4ed8", lw=1.1, alpha=0.85, label="Analytic cont. envelope K₀e^{-γt} (He)")
     for zp, lbl, col, ls in palette:
         if zp in by_zv:
             ax.plot(ts, by_zv[zp]["K_ext_traj"], ls=ls, color=col, lw=1.6, label=lbl)
@@ -2250,7 +2512,9 @@ def main() -> None:
     u_star_qed = p0["u_star_QED"]
     print(f"  a_sky = {t5a['a_sky_fm']:.6f} fm | u_*^{{Rung2.3}} = {u_star_r23:.4e} Ha/Bohr^3 (ratio to QED: {u_star_r23/u_star_qed:.3e})")
     for sec in t5a["sectors"]:
-        print(f"    B={sec['B']} ({sec['name']:>31s}): R_pred={sec['R_pred_fm']:.4f} vs exp={sec['R_exp_fm']:.4f} fm ({sec['R_rel_err']*100:+.2f}%) | |dE|={sec['abs_dE_N_Ha']:.2e} <= N*d={sec['mod95_bound_N_delta_Ha']:.2e}")
+        f_arm = sec["frozen_theorem_backed_arm"]
+        l_arm = sec["living_R23_empirical_sensitivity_arm"]
+        print(f"    B={sec['B']} ({sec['name']:>31s}): R_pred={sec['R_pred_fm']:.4f} vs exp={sec['R_exp_fm']:.4f} fm ({sec['R_rel_err']*100:+.2f}%) | Frozen |dE|={f_arm['abs_dE_N_Ha']:.2e} <= N*d_X2C={sec['mod95_bound_N_delta_Ha']:.2e} | Living |dE|={l_arm['abs_dE_N_Ha']:.2e}")
 
     # Element list
     if args.quick_test:
@@ -2330,14 +2594,18 @@ def main() -> None:
         if Z == 1:
             ieF_ha = -nF["E_tot"]
             ieL_ha = -nL["E_tot"]
+            cF_E, cL_E = 0.0, 0.0
             cF_res, cL_res = 0.0, 0.0
+            cF_plat, cL_plat = None, None
             cF_conv, cL_conv = True, True
         else:
             cF = t2_raw[("cation", Z, False)]
             cL = t2_raw[("cation", Z, True)]
-            ieF_ha = cF["E_tot"] - nF["E_tot"]
-            ieL_ha = cL["E_tot"] - nL["E_tot"]
+            cF_E, cL_E = cF["E_tot"], cL["E_tot"]
+            ieF_ha = cF_E - nF["E_tot"]
+            ieL_ha = cL_E - nL["E_tot"]
             cF_res, cL_res = cF["res"], cL["res"]
+            cF_plat, cL_plat = cF["plateau_dE"], cL["plateau_dE"]
             cF_conv, cL_conv = cF["converged"], cL["converged"]
         ie1_F_ha_by_Z[Z] = ieF_ha
 
@@ -2353,6 +2621,7 @@ def main() -> None:
         prim_elements.append({
             "Z": Z, "symbol": SYM_BY_Z[Z], "mass_A_declared": MASS_A_BY_Z[Z],
             "E_Frozen_Ha": nF["E_tot"], "E_Living_R23_Ha": nL["E_tot"],
+            "E_cation_Frozen_Ha": cF_E, "E_cation_Living_R23_Ha": cL_E,
             "dE_Living_R23_minus_Frozen_Ha": nL["E_tot"] - nF["E_tot"],
             "dU_liv_net_Ha": nL["dU_liv_net"], "K_min_Living_R23": nL["K_min"], "s_max_Living_R23": nL["s_max"],
             "n_melted_nodes_R23": nL["n_melted_nodes"], "clr_res_max_R23": nL["clr_res_max"],
@@ -2367,9 +2636,15 @@ def main() -> None:
             "occ_l_Frozen": [round(v, 5) for v in nF["occ_l"]],
             "occ_l_Living": [round(v, 5) for v in nL["occ_l"]],
             "eps_homo_Frozen_Ha": nF["eps_homo"], "c_theta": nF["c_theta"], "n_unp": nF["n_unp"],
-            "alpha_zz_au": nF["alpha_zz"], "alpha_res_max": nF["alpha_res_max"],
+            "alpha_zz_au": nF["alpha_zz"], "alpha_zz_F1e3_au": nF["alpha_zz_F1e3"],
+            "alpha_zz_F5e4_au": nF["alpha_zz_F5e4"], "alpha_field_diff_au": nF["alpha_field_diff"],
+            "alpha_zero_drift_Ha": nF["alpha_zero_drift_Ha"], "alpha_sigma_au": nF["alpha_sigma"],
+            "alpha_res_0": nF["alpha_res_0"], "alpha_res_max": nF["alpha_res_max"],
+            "alpha_response_resolved": nF["alpha_response_resolved"],
             "res_neutral_F": nF["res"], "res_neutral_L": nL["res"],
             "res_cation_F": cF_res, "res_cation_L": cL_res,
+            "plateau_dE_neutral_F": nF["plateau_dE"], "plateau_dE_neutral_L": nL["plateau_dE"],
+            "plateau_dE_cation_F": cF_plat, "plateau_dE_cation_L": cL_plat,
             "converged_all4": bool(nF["converged"] and nL["converged"] and cF_conv and cL_conv),
             "saddle_probe_passed": nF["saddle_probe_passed"], "saddle_min_dE": nF["saddle_min_dE"],
             "orth_err_max": max(nF["orth_err"], nL["orth_err"]),
@@ -2454,11 +2729,12 @@ def main() -> None:
     lsda_records = []
     for Z in z_lsda:
         rN = lsda_raw[("N", Z)]
-        ie_ha = -rN["E_tot"] if Z == 1 else (lsda_raw[("C", Z)]["E_tot"] - rN["E_tot"])
+        E_cat_lsda = 0.0 if Z == 1 else lsda_raw[("C", Z)]["E_tot"]
+        ie_ha = -rN["E_tot"] if Z == 1 else (E_cat_lsda - rN["E_tot"])
         ie_ev = ie_ha * HARTREE_TO_EV
         ie_exp = float(nist_by_z[Z]["ie_eV"]) if Z in nist_by_z else None
         lsda_records.append({
-            "Z": Z, "symbol": SYM_BY_Z[Z], "E_LSDA_Ha": rN["E_tot"],
+            "Z": Z, "symbol": SYM_BY_Z[Z], "E_LSDA_Ha": rN["E_tot"], "E_cation_LSDA_Ha": E_cat_lsda,
             "IE1_LSDA_eV": ie_ev, "IE1_NIST_eV": ie_exp,
             "err_LSDA_vs_NIST_eV": (ie_ev - ie_exp) if ie_exp is not None else None,
             "occ_l": [round(v, 4) for v in rN["occ_l"]], "res": rN["res"],
@@ -2570,7 +2846,7 @@ def main() -> None:
         ie_exp = float(nist_by_z[Z]["ie_eV"]) if Z in nist_by_z else None
         qed_falsif.append({
             "Z": Z, "symbol": SYM_BY_Z[Z],
-            "E_Living_QED_Ha": rN["E_tot"],
+            "E_Living_QED_Ha": rN["E_tot"], "E_cation_Living_QED_Ha": rC["E_tot"],
             "dE_L_minus_F_Ha": rN["E_tot"] - t2_raw[("neutral", Z, False)]["E_tot"],
             "IE1_Living_QED_eV": ie_q_ev, "IE1_Frozen_eV": ie_f_ev, "IE1_NIST_eV": ie_exp,
             "dIE1_QED_minus_Frozen_eV": ie_q_ev - ie_f_ev,
@@ -2586,6 +2862,7 @@ def main() -> None:
         ie_ev = (rC["E_tot"] - rN["E_tot"]) * HARTREE_TO_EV
         au_sweep.append({
             "u_star_over_u_QED": mult, "u_star_Ha_per_bohr3": u_star_qed * mult,
+            "E_neutral_Ha": rN["E_tot"], "E_cation_Ha": rC["E_tot"],
             "dE_L_minus_F_Ha": rN["E_tot"] - t2_raw[("neutral", 79, False)]["E_tot"],
             "IE1_eV": ie_ev, "dIE1_minus_Frozen_eV": ie_ev - ie_au_F_ev,
             "err_vs_NIST_eV": ie_ev - ie_au_nist, "K_min": rN["K_min"], "s_max": rN["s_max"],
@@ -2594,6 +2871,7 @@ def main() -> None:
     au_r23_ie_ev = (t2_raw[("cation", 79, True)]["E_tot"] - t2_raw[("neutral", 79, True)]["E_tot"]) * HARTREE_TO_EV
     au_sweep.append({
         "u_star_over_u_QED": u_star_r23 / u_star_qed, "u_star_Ha_per_bohr3": u_star_r23,
+        "E_neutral_Ha": t2_raw[("neutral", 79, True)]["E_tot"], "E_cation_Ha": t2_raw[("cation", 79, True)]["E_tot"],
         "dE_L_minus_F_Ha": t2_raw[("neutral", 79, True)]["E_tot"] - t2_raw[("neutral", 79, False)]["E_tot"],
         "IE1_eV": au_r23_ie_ev, "dIE1_minus_Frozen_eV": au_r23_ie_ev - ie_au_F_ev,
         "err_vs_NIST_eV": au_r23_ie_ev - ie_au_nist,
@@ -2704,7 +2982,8 @@ def main() -> None:
     checks = {
         "C01_p0_bessel_clr_and_m92_exact": bool(
             p0["bessel_max_err"] < 1e-13 and p0["clr_vac_res"] < 1e-13
-            and p0["B_of_dK_max_rel_err"] < 1e-11
+            and p0["B_of_dK_max_rel_err"] < 1e-12
+            and p0["B_excess_ddK_max_rel_err"] < 1e-12
             and p0["m92_subcritical_env_max_violation"] <= 1e-12
             and p0["m92_supercritical_equil_err"] < 1e-6
         ),
@@ -2712,6 +2991,7 @@ def main() -> None:
             p0["H_dirac_1s_err_deg5_Ha"] < 2e-5 and p0["H_dirac_1s2s2p_max_err_deg8_Ha"] < 1e-8
             and max(p0["x2c_vs_4c_max_rel_err_by_Z"].values()) < 1e-9
             and p0["H_self_interaction_err_Ha"] < 1e-14 and p0["H_alpha_zz_err"] < 1e-3
+            and p0["H_alpha_zz_resolved"]
         ),
         "C03_p0_gradients_gauge_orth_lyapunov": bool(
             p0["fd_ghf_living_X_rel_err"] < 5e-7 and p0["fd_living_K_rel_err"] < 1e-6
@@ -2724,6 +3004,10 @@ def main() -> None:
             and t1["bosonic_interacting_strictly_monotonic"]
             and (t1["unscreened_so4_cliffs_eV"].get("Z10_to_Z11_drop_eV", t1["unscreened_so4_cliffs_eV"].get("Z2_to_Z3_drop_eV", 0.0)) > 15.0)
             and t1["unscreened_so4_cliffs_eV"].get("Z18_to_Z19_drop_eV", 100.0) < 0.0
+            and (args.quick_test or (
+                t1["unscreened_so4_cliffs_eV"].get("Z92_to_Z93_drop_eV", 100.0) < 0.0
+                and t1["unscreened_so4_cliffs_eV"].get("Z110_to_Z111_drop_eV", 0.0) > 1000.0
+            ))
         ),
         "C05_t2_blind_periodic_table_and_madelung": bool(
             conv_frac >= 0.90 and saddle_frac >= 0.90
@@ -2745,11 +3029,14 @@ def main() -> None:
             and abs(au_sweep[0]["dIE1_minus_Frozen_eV"]) > 10.0 * abs(au_sweep[-1]["dIE1_minus_Frozen_eV"])
         ),
         "C09_t4_two_channel_valence_atlas_and_m92": bool(
-            all(t4b["noble_gas_regimes"][sym]["regime"] == "SUBCRITICAL_SEVERED" for sym in ("He", "Ne", "Ar", "Kr") if sym in t4b["noble_gas_regimes"])
-            and all(t4b["alkaline_earth_regimes"][sym]["regime"] == "SUPERCRITICAL_BONDING" for sym in ("Be", "Mg", "Ca") if sym in t4b["alkaline_earth_regimes"])
+            all(t4b["noble_gas_regimes"][sym]["regime"] == "SUBCRITICAL_SEVERED" and t4b["noble_gas_regimes"][sym]["resolved"]
+                for sym in ("He", "Ne", "Ar", "Kr") if sym in t4b["noble_gas_regimes"])
+            and all(t4b["alkaline_earth_regimes"][sym]["regime"] == "SUPERCRITICAL_BONDING" and t4b["alkaline_earth_regimes"][sym]["resolved"]
+                    for sym in ("Be", "Mg", "Ca") if sym in t4b["alkaline_earth_regimes"])
         ),
         "C10_t5_rung23_overlap_and_mod95_bounds": bool(
-            all(s["bound_E_satisfied"] and s["bound_IE_satisfied"] for s in t5a["sectors"])
+            all(s["frozen_theorem_backed_arm"]["bound_E_satisfied"] and s["frozen_theorem_backed_arm"]["bound_IE_satisfied"] for s in t5a["sectors"])
+            and all(s["quadrature_grid_max_diff"] == 0.0 for s in t5a["sectors"])
             and abs(t5a["sectors"][0]["R_rel_err"]) < 0.05
         ),
         "C11_t5_locked_nist_paired_benchmark_and_ledger": bool(
@@ -2757,7 +3044,7 @@ def main() -> None:
             and nist_summary["direct_experimental_stats"]["MAE_Frozen_eV"] < 2.0
             and len(nist_summary["unavailable_Z_list"]) >= (1 if args.quick_test else 10)
         ),
-        "C12_provenance_hygiene_and_simulator_bundle": True,  # Verified directly below after JSON dump
+        "C12_provenance_hygiene_and_simulator_bundle": False,  # Populated directly from post-serialization verification below
     }
 
     elapsed_total = time.perf_counter() - t_start
@@ -2859,14 +3146,35 @@ def main() -> None:
     sim_path = res_dir / ("exp_lp095_simulator_bundle_quick.json" if args.quick_test else "exp_lp095_simulator_bundle.json")
     sim_text = json.dumps(sim_bundle, indent=2, allow_nan=False)
     host_leak_token = chr(47) + "Users" + chr(47)
-    assert host_leak_token not in sim_text, "Workstation path leak detected in simulator bundle!"
+    sim_clean = (host_leak_token not in sim_text)
+    if not sim_clean:
+        raise RuntimeError("Workstation path leak detected in simulator bundle!")
     sim_path.write_text(sim_text + "\n", encoding="utf-8")
     sim_sha = hashlib.sha256(sim_path.read_bytes()).hexdigest()
     results["summary"]["simulator_bundle_relpath"] = f"experiments/lattice_physics/results/{sim_path.name}"
     results["summary"]["simulator_bundle_sha256"] = sim_sha
 
-    # Write strict RFC-8259 results JSON + host-path leak check
+    # Compute C12 directly from actual provenance, hygiene, SHA-256, figure, and bundle checks!
     res_path = res_dir / ("exp_lp095_results_quick.json" if args.quick_test else "exp_lp095_results.json")
+    pre_text = json.dumps(results, indent=2, allow_nan=False)
+    res_clean = (host_leak_token not in pre_text)
+    c12_ok = bool(
+        (args.quick_test or not git_dirty)
+        and len(git_head) == 40
+        and len(c99_sha) == 64 and len(script_sha) == 64 and len(lean_mod95_sha) == 64 and len(nist_sha256) == 64
+        and fig_path.exists() and fig_path.stat().st_size > 10000 and len(fig_sha) == 64
+        and sim_path.exists() and sim_path.stat().st_size > 10000 and len(sim_sha) == 64
+        and sim_clean and res_clean
+        and len(prim_elements) == (len(z_primary))
+        and (args.quick_test or len(prim_elements) == 118)
+    )
+    checks["C12_provenance_hygiene_and_simulator_bundle"] = c12_ok
+    results["checks"] = checks
+    results["summary"]["checks_passed"] = sum(1 for v in checks.values() if v)
+    results["summary"]["checks_total"] = len(checks)
+    results["summary"]["all_passed"] = all(checks.values())
+
+    # Write strict RFC-8259 results JSON + final leak check
     res_text = json.dumps(results, indent=2, allow_nan=False)
     if host_leak_token in res_text:
         raise RuntimeError("Workstation path leak detected in results JSON!")

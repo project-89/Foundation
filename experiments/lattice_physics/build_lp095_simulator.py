@@ -212,7 +212,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
   <!-- TAB 3: LIVE JS PARITY & FROZEN-1e STIEFEL LAB -->
   <div class="tab-panel" id="tab-parity">
     <div class="notice info">
-      <b>Contract Points 3 &amp; 4 (Explicit Separation):</b> This lab runs <b>real JavaScript matrix arithmetic</b> on the exact stored spinor coefficients <code>X_C99</code>, basis <code>Phi_X</code>, and one-electron 1e-X2C Hamiltonian <code>h1_by_ch</code> to verify exact JS-vs-C99 numerical parity (<code>tol = 1e-10</code>), and lets you step a <b>live JS Frozen-Hamiltonian (1e-only) Stiefel polar-retracted gradient flow</b> (explicitly distinct from full interacting 2-electron GHF+CLR, which is replayed from locked C99 checkpoints in Tab 2).
+      <b>Contract Points 3 &amp; 4 (Explicit Separation):</b> This lab runs <b>real complex JavaScript matrix arithmetic</b> on the exact stored spinor coefficients <code>X_C99</code>, basis <code>Phi_X</code>, and one-electron 1e-X2C Hamiltonian <code>h1_by_ch</code> to verify exact JS-vs-C99 numerical parity (<code>tol = 1e-10</code>), and lets you step a <b>live JS Frozen-Hamiltonian (1e-only) complex Stiefel gradient flow initialized from genuine Box–Muller complex Haar-random frames with exact Hermitian Jacobi polar retraction <code>X(XᴴX)⁻¹/²</code></b> (explicitly distinct from full interacting 2-electron GHF+CLR, which is replayed from locked C99 checkpoints in Tab 2).
     </div>
     <div class="grid-2">
       <div class="card">
@@ -220,10 +220,10 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         <table id="parityTable"><thead><tr><th>Atom</th><th>Metric</th><th>JS Recomputed</th><th>Locked C99</th><th>|Diff|</th><th>Gate</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="card">
-        <h2>Live JS Frozen-1e Stiefel Gradient Stepper (dI/dt ≤ 0, Polar Retraction)</h2>
+        <h2>Live JS Frozen-1e Complex Stiefel Stepper (Haar X₀, Exact Polar Retraction, dI/dt ≤ 0)</h2>
         <div class="scrubber">
           <label><b>Atom:</b> <select id="liveAtomSelect"></select></label>
-          <button class="tab-btn" id="liveResetBtn" style="padding:4px 10px;">Reset Haar-Random X₀</button>
+          <button class="tab-btn" id="liveResetBtn" style="padding:4px 10px;">Reset Complex Haar X₀</button>
           <button class="tab-btn" id="liveStepBtn" style="padding:4px 10px;">Run +15 Live JS Steps</button>
         </div>
         <canvas id="liveCanvas" width="640" height="240"></canvas>
@@ -236,15 +236,15 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
   <div class="tab-panel" id="tab-controls">
     <div class="grid-2">
       <div class="card">
-        <h2>Genuine Rung 2.3 (EXP-LP-094) B = 1..4 Nuclear Overlap &amp; Module 95 Bounds</h2>
-        <table id="r23Table"><thead><tr><th>B</th><th>Nucleus</th><th>R_pred (fm)</th><th>R_exp (fm)</th><th>Err</th><th>|δE_N| ≤ Nδ</th><th>Status</th></tr></thead><tbody></tbody></table>
+        <h2>Genuine Rung 2.3 (EXP-LP-094) B = 1..4 Nuclear Overlap &amp; Module 95 Part 4 Bounds</h2>
+        <table id="r23Table"><thead><tr><th>B</th><th>Nucleus</th><th>R_pred (fm)</th><th>R_exp (fm)</th><th>Err</th><th>Frozen |δE_N| ≤ Nδ_X2C (Shared W)</th><th>Living |δE_N| (Empir.)</th><th>Status</th></tr></thead><tbody></tbody></table>
         <div id="r23Note" style="font-size:11.5px; color:var(--muted); margin-top:6px;"></div>
       </div>
       <div class="card">
-        <h2>Gold (Z = 79) Vacuum Stiffness Sweep — Spectroscopic Lower Bound on u_*</h2>
+        <h2>Gold (Z = 79) Vacuum Stiffness Sweep — Measured Sensitivity &amp; Melting Transition</h2>
         <table id="auSweepTable"><thead><tr><th>u_* / u_*^{QED}</th><th>ΔE(L−F) Ha</th><th>IE₁ (eV)</th><th>ΔIE₁ vs F</th><th>K_min</th><th>Melted</th></tr></thead><tbody></tbody></table>
         <div class="notice" style="margin-top:8px;">
-          <b>Direct Spectroscopic Falsification:</b> Naive electron-Compton vacuum melting (<code>u_* = u_*^{QED}</code>) crashes Gold's relativistic <code>6s¹</code> ionization energy by <b>−2.55 eV</b> below Frozen GHF (further from NIST 9.226 eV), proving <code>u_* ≥ 10⁸ u_*^{QED}</code> — exactly where our independently calibrated Rung 2.3 Skyrmion stiffness (<code>1.40 × 10¹⁰ u_*^{QED}</code>) naturally sits!
+          <b>Measured Stiffness Sensitivity &amp; Core-Melting Transition:</b> Naive electron-Compton stiffness (<code>u_* = u_*^{QED}</code>) melts 26 core nodes (<code>K_min = 0</code>) and shifts Gold's relativistic <code>6s¹</code> ionization energy by <b>−2.55 eV</b> relative to Frozen GHF (further from NIST 9.226 eV). Across the sampled logarithmic grid, core melting disappears between <code>10⁶ u_*^{QED}</code> (7 melted nodes, ΔIE₁ = −0.063 eV) and <code>10⁸ u_*^{QED}</code> (0 melted nodes, ΔIE₁ = −0.0016 eV), while our single-anchor Rung 2.3 Skyrmion stiffness (<code>1.40 × 10¹⁰ u_*^{QED}</code>) sits deeply in the unmelted regime (ΔIE₁ = −1.18 × 10⁻⁵ eV).
         </div>
       </div>
     </div>
@@ -409,7 +409,7 @@ function cellBg(Z, mode) {
   if (!e) return "#1a1728";
   if (mode === "regime" && v) {
     if (v.regime_status === "SUBCRITICAL_SEVERED") return "rgba(14,165,233,0.34)";
-    if (v.regime_status === "UNRESOLVED_NEAR_CRITICAL") return "rgba(245,158,11,0.34)";
+    if (v.regime_status.includes("UNRESOLVED")) return "rgba(245,158,11,0.34)";
     return "rgba(34,197,94,0.28)";
   }
   if (mode === "ie1") {
@@ -473,17 +473,23 @@ function renderElementDetail(Z) {
     drawKExtCanvas(null);
     return;
   }
-  const rCls = v.regime_status === "SUBCRITICAL_SEVERED" ? "b-sub" : (v.regime_status === "UNRESOLVED_NEAR_CRITICAL" ? "b-unr" : "b-sup");
+  const rCls = v.regime_status === "SUBCRITICAL_SEVERED" ? "b-sub" : (v.regime_status.includes("UNRESOLVED") ? "b-unr" : "b-sup");
   const nCls = e.nist_status === "DIRECT_EXPERIMENTAL" ? "b-sup" : (e.nist_status === "NIST_BRACKETED_EVALUATED" ? "b-unr" : "b-na");
+  const hasTraj = Boolean(BUNDLE.showcase_trajectories[String(Z)]);
+  const respOk = v.alpha_response_resolved !== false;
   badges.innerHTML = `
     <span class="badge ${rCls}">${v.regime_status}</span>
     <span class="badge ${nCls}">NIST: ${e.nist_status}</span>
     <span class="badge ${e.converged_all4 ? 'b-sup' : 'b-unr'}">${e.converged_all4 ? 'CONVERGED (4/4)' : 'RESIDUAL FLAGGED'}</span>
     <span class="badge ${e.saddle_probe_passed ? 'b-sup' : 'b-na'}">${e.saddle_probe_passed ? 'SADDLE PROBE OK' : 'SADDLE INSTABILITY'}</span>
+    <span class="badge ${respOk ? 'b-sup' : 'b-unr'}">${respOk ? 'α_zz RESOLVED' : 'α_zz UNRESOLVED'}</span>
+    <span class="badge ${hasTraj ? 'b-sup' : 'b-unr'}">${hasTraj ? 'TRAJECTORY REPLAY: STORED' : 'TRAJECTORY REPLAY: NOT STORED'}</span>
   `;
   const occ = e.occ_l_Frozen.map(x => x.toFixed(2)).join(", ");
   const nistTxt = e.IE1_NIST_eV === null ? "UNAVAILABLE (Z=109..118)" : `${e.IE1_NIST_eV.toFixed(4)} eV (${e.nist_ground_shells || ""})`;
   const errTxt = e.err_Frozen_vs_NIST_eV === null ? "UNAVAILABLE" : `${e.err_Frozen_vs_NIST_eV >= 0 ? "+" : ""}${e.err_Frozen_vs_NIST_eV.toFixed(4)} eV`;
+  const sigTxt = (e.alpha_sigma_au !== undefined && e.alpha_sigma_au !== null) ? ` ± ${e.alpha_sigma_au.toFixed(2)}` : "";
+  const alphaTxt = e.alpha_zz_au !== null ? `${e.alpha_zz_au.toFixed(2)}${sigTxt} a.u. (${respOk ? "resolved" : "UNRESOLVED"})` : "UNAVAILABLE";
   const items = [
     ["E_tot Frozen (1e-X2C GHF)", `${e.E_Frozen_Ha.toFixed(6)} Ha`],
     ["E_tot Living (u_*^{Rung2.3})", `${e.E_Living_R23_Ha.toFixed(6)} Ha`],
@@ -493,15 +499,25 @@ function renderElementDetail(Z) {
     ["Locked NIST ASD IE₁", nistTxt],
     ["GHF Residual vs NIST / Paired d_Z", `${errTxt} / ${e.paired_dZ_eV === null ? "N/A" : e.paired_dZ_eV.toExponential(2) + " eV"}`],
     ["Time-Reversal Spin Imbalance", `c_Θ = ${e.c_theta.toFixed(4)} (n_unp = ${e.n_unp.toFixed(3)})`],
-    ["Coupled-HF Polarizability α_zz", `${e.alpha_zz_au !== null ? e.alpha_zz_au.toFixed(2) + " a.u." : "UNAVAILABLE"}`],
+    ["Matched-Zero Two-Field α_zz", alphaTxt],
     ["Module 92 Probe c_ext [c_lo, c_hi]", `${v.c_ext.toFixed(4)} [${v.c_lo.toFixed(3)}, ${v.c_hi.toFixed(3)}] vs c_crit=0.667`],
     ["Stiefel Residual (N / Cat)", `${e.res_neutral_F.toExponential(2)} / ${e.res_cation_F.toExponential(2)}`],
     ["Orthogonality / ∫ρ dr Error", `${e.orth_err_max.toExponential(1)} / ${e.rho_integral_err.toExponential(1)}`],
   ];
   kv.innerHTML = items.map(([k, val]) => `<div class="kv"><div class="k">${k}</div><div class="v">${val}</div></div>`).join("");
-  warn.innerHTML = (e.IE1_NIST_eV === null)
-    ? `<div class="notice"><b>NIST ASD Coverage Boundary:</b> Z = ${Z} (${SYMBOLS[Z]}) has no ionization energy entry in the official NIST ASD database.</div>`
-    : (v.regime_status === "UNRESOLVED_NEAR_CRITICAL" ? `<div class="notice"><b>Criticality Boundary:</b> The uncertainty bracket [${v.c_lo.toFixed(3)}, ${v.c_hi.toFixed(3)}] straddles c_crit = 2/3. Module 92 exponential severing claim is suppressed.</div>` : "");
+  const notices = [];
+  if (!hasTraj) {
+    notices.push(`<b>Iteration Trajectory Replay NOT STORED:</b> Final settled C99 invariants are stored for all 118 elements; full per-iteration radial density &amp; stiffness trajectories are stored for the ${Object.keys(BUNDLE.showcase_trajectories).length} gold-dot showcase landmarks only (zero interpolated frames).`);
+  }
+  if (e.IE1_NIST_eV === null) {
+    notices.push(`<b>NIST ASD Coverage Boundary:</b> Z = ${Z} (${SYMBOLS[Z]}) has no ionization energy entry in the official NIST ASD database.`);
+  }
+  if (v.regime_status.includes("UNRESOLVED")) {
+    notices.push(`<b>Unresolved Criticality / Response:</b> Status <code>${v.regime_status}</code> (${v.regime_basis || ""}); interval [${v.c_lo.toFixed(3)}, ${v.c_hi.toFixed(3)}] does not cleanly separate from c_crit = 2/3. Analytic subcritical decay envelope is suppressed.`);
+  } else if (!respOk) {
+    notices.push(`<b>Channel-1 Spin Classification:</b> Finite-field polarizability did not meet strict two-field convergence, but Channel 1 alone (c_spin_only = ${v.c_spin_only.toFixed(3)} &gt; c_crit = 0.667) unconditionally places Z = ${Z} in SUPERCRITICAL_BONDING.`);
+  }
+  warn.innerHTML = notices.map(n => `<div class="notice">${n}</div>`).join("");
   drawKExtCanvas(v);
 }
 
@@ -540,7 +556,7 @@ function drawKExtCanvas(v) {
     ctx.stroke(); ctx.setLineDash([]);
   }
   // Measured C99 living K_ext(t)
-  ctx.strokeStyle = v.regime_status === "SUBCRITICAL_SEVERED" ? "#38bdf8" : (v.regime_status === "UNRESOLVED_NEAR_CRITICAL" ? "#f59e0b" : "#22c55e");
+  ctx.strokeStyle = v.regime_status === "SUBCRITICAL_SEVERED" ? "#38bdf8" : (v.regime_status.includes("UNRESOLVED") ? "#f59e0b" : "#22c55e");
   ctx.lineWidth = 2.6;
   ctx.beginPath();
   ts.forEach((t, i) => { if (i === 0) ctx.moveTo(px(t), py(traj[i])); else ctx.lineTo(px(t), py(traj[i])); });
@@ -548,14 +564,14 @@ function drawKExtCanvas(v) {
   // Labels
   ctx.fillStyle = "#e2e8f0"; ctx.font = "11.5px sans-serif";
   ctx.fillText(`Frozen Control K ≡ ${Kvac.toFixed(3)}`, padL + 8, py(Kvac) - 6);
-  ctx.fillText(`Living K_ext(t) → ${v.K_ext_living_final.toFixed(4)} (analytic eq=${v.K_ext_analytic_eq.toFixed(4)})`, padL + 8, padT + H - 8);
+  ctx.fillText(`Living K_ext(t) RK2 → ${v.K_ext_living_final.toFixed(4)} (analytic eq=${v.K_ext_analytic_eq.toFixed(4)})`, padL + 8, padT + H - 8);
   ctx.fillStyle = "#94a3b8"; ctx.fillText("Relaxation time t", padL + W / 2 - 40, cv.height - 8);
   document.getElementById("kExtNote").textContent =
     v.regime_status === "SUBCRITICAL_SEVERED"
-      ? `Module 92 certified exponential severing: K_ext(t) ≤ K_vac exp(-γ t) with γ ≥ ${v.m92_decay_rate_lower_bound.toFixed(4)} (amber dashed envelope).`
-      : (v.regime_status === "UNRESOLVED_NEAR_CRITICAL"
-          ? "Module 92 exponential severing envelope SUPPRESSED: alignment uncertainty interval straddles c_crit = 2/3."
-          : `Supercritical living bond capacity: K_ext(t) relaxes to unique positive equilibrium K_* = ${v.K_ext_analytic_eq.toFixed(4)} > 0.`);
+      ? `Analytic continuous subcritical decay bound (Module 93 R_+(K) < K/2 + Module 92 continuous ODE): K_ext(t) ≤ K_vac exp(-γ t), γ ≥ ${v.m92_decay_rate_lower_bound.toFixed(4)} (amber dashed), verified numerically by midpoint RK2.`
+      : (v.regime_status.includes("UNRESOLVED")
+          ? `Analytic continuous decay envelope SUPPRESSED (${v.regime_status}): uncertainty interval or response convergence does not clear c_crit = 2/3.`
+          : `Supercritical living bond capacity: midpoint RK2 K_ext(t) relaxes to unique positive equilibrium K_* = ${v.K_ext_analytic_eq.toFixed(4)} > 0.`);
 }
 
 // --- Tab 2: Showcase Settling Replay ---
@@ -617,66 +633,71 @@ function renderShowcaseFrame() {
   }
   ctx.stroke();
 
-  // Overlay Living K(r)/K_vac on right axis if Living arm
+  // Overlay per-checkpoint Living K(r)/K_vac on right axis (ZERO stale final-frame fallback on earlier checkpoints!)
   if (arm === "Living_R23") {
     const Kvac = BUNDLE.t4_m92_meta.K_vac;
-    const kMin = Math.min(...sh.K_profile_Living_R23) / Kvac;
-    const yLo = Math.min(0.998, kMin - 0.0005);
-    ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
-    ctx.beginPath(); let st2 = false;
-    for (let q = 0; q < logR.length; q++) {
-      if (logR[q] < xMin) continue;
-      const kr = sh.K_profile_Living_R23[q] / Kvac;
-      const yy = padT + H - ((kr - yLo) / Math.max(1e-6, 1.0 - yLo)) * H;
-      if (!st2) { ctx.moveTo(px(logR[q]), yy); st2 = true; } else ctx.lineTo(px(logR[q]), yy);
+    const kProf = ck.K_profile || (idx === ckpts.length - 1 ? sh.K_profile_Living_R23 : null);
+    if (kProf && kProf.length === logR.length) {
+      const kMin = Math.min(...kProf) / Kvac;
+      const yLo = Math.min(0.998, kMin - 0.0005);
+      ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); let st2 = false;
+      for (let q = 0; q < logR.length; q++) {
+        if (logR[q] < xMin) continue;
+        const kr = kProf[q] / Kvac;
+        const yy = padT + H - ((kr - yLo) / Math.max(1e-6, 1.0 - yLo)) * H;
+        if (!st2) { ctx.moveTo(px(logR[q]), yy); st2 = true; } else ctx.lineTo(px(logR[q]), yy);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#fda4af"; ctx.font = "10px monospace";
+      ctx.fillText("K/K_vac", padL + W + 4, padT + 10);
+      ctx.fillText(yLo.toFixed(4), padL + W + 4, padT + H);
+    } else {
+      ctx.fillStyle = "#f59e0b"; ctx.font = "10.5px monospace";
+      ctx.fillText("K(r) PROFILE NOT STORED FOR INTERMEDIATE CHECKPOINT", padL + 8, padT + 28);
     }
-    ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = "#fda4af"; ctx.font = "10px monospace";
-    ctx.fillText("K/K_vac", padL + W + 4, padT + 10);
-    ctx.fillText(yLo.toFixed(4), padL + W + 4, padT + H);
   }
   ctx.fillStyle = "#e2e8f0"; ctx.font = "11px sans-serif";
   ctx.fillText(`r·ρ(r) vs log₁₀(r / a₀) [shell peaks emerge from blind Haar noise]`, padL + 6, padT + 12);
   document.getElementById("rhoStats").textContent =
-    `E_tot = ${ck.E.toFixed(6)} Ha | res = ${ck.res.toExponential(2)} | K_min = ${ck.K_min.toFixed(5)} | Live ∫ρ(r)dr = ${nInt.toFixed(10)} vs N = ${sh.Z} (err = ${Math.abs(nInt - sh.Z).toExponential(1)})`;
+    `E_tot = ${ck.E.toFixed(6)} Ha | res = ${ck.res.toExponential(2)} | K_min = ${ck.K_min.toFixed(6)} | Live ∫ρ(r)dr = ${nInt.toFixed(10)} vs N = ${sh.Z} (err = ${Math.abs(nInt - sh.Z).toExponential(1)})`;
 
-  // Monopole 2D cross-sectional slice from exact locked rho(r) (zero procedural cartoons!)
+  // True physical monopole 2D cross-sectional density slice: rho_mono(r) = rho_radial(r) / (4*pi*r^2)
+  // Linearly resampled from locked FEM-GL quadrature nodes, displayed via monotonic log10(1 + rho_mono/rho_0) transform (ZERO r^2 hollow-center artifact!)
   const cc = document.getElementById("cloudCanvas"), cctx = cc.getContext("2d");
   const img = cctx.createImageData(cc.width, cc.height);
   const rMaxSlice = Math.min(8.0, Math.max(2.5, 6.0 / Math.cbrt(sh.Z) + 2.2));
-  // Precompute max log density for clean dynamic range
   const rArr = sh.r_q, rhoArr = ck.rho_r;
-  function interpRho3D(r) {
-    if (r <= rArr[0]) return rhoArr[0] / (4 * Math.PI * rArr[0] * rArr[0]);
+  const rhoMonoNodes = rArr.map((r, i) => Math.max(0.0, rhoArr[i] / (4 * Math.PI * r * r)));
+  function interpRhoMono(r) {
+    if (r <= rArr[0]) return rhoMonoNodes[0];
     if (r >= rArr[rArr.length - 1]) return 0.0;
     let lo = 0, hi = rArr.length - 1;
     while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (rArr[mid] <= r) lo = mid; else hi = mid; }
     const t = (r - rArr[lo]) / (rArr[hi] - rArr[lo]);
-    const rho1d = rhoArr[lo] * (1 - t) + rhoArr[hi] * t;
-    return rho1d / (4 * Math.PI * r * r);
+    return rhoMonoNodes[lo] * (1 - t) + rhoMonoNodes[hi] * t;
   }
-  const vals = new Float32Array(cc.width * cc.height);
-  let vmax = 1e-12;
+  const rhoPeak = Math.max(1e-12, ...rhoMonoNodes);
+  const rhoFloor = rhoPeak * 1e-5;
+  const logDenom = Math.log10(1.0 + rhoPeak / rhoFloor);
   for (let pyi = 0; pyi < cc.height; pyi++) {
     const zc = ((pyi / (cc.height - 1)) * 2 - 1) * rMaxSlice;
     for (let pxi = 0; pxi < cc.width; pxi++) {
       const xc = ((pxi / (cc.width - 1)) * 2 - 1) * rMaxSlice;
       const rr = Math.hypot(xc, zc);
-      const val = Math.pow(rr * rr * interpRho3D(rr), 0.38);
-      vals[pyi * cc.width + pxi] = val;
-      if (val > vmax) vmax = val;
+      const t = Math.min(1.0, Math.max(0.0, Math.log10(1.0 + interpRhoMono(rr) / rhoFloor) / logDenom));
+      const k = pyi * cc.width + pxi;
+      img.data[4 * k]     = Math.floor(15 + 240 * Math.pow(t, 1.35));
+      img.data[4 * k + 1] = Math.floor(25 + 205 * Math.pow(t, 0.85));
+      img.data[4 * k + 2] = Math.floor(55 + 200 * Math.pow(t, 0.55));
+      img.data[4 * k + 3] = 255;
     }
   }
-  for (let k = 0; k < vals.length; k++) {
-    const t = Math.min(1, vals[k] / vmax);
-    img.data[4 * k]     = Math.floor(15 + 240 * Math.pow(t, 1.5));
-    img.data[4 * k + 1] = Math.floor(25 + 195 * Math.pow(t, 0.85));
-    img.data[4 * k + 2] = Math.floor(55 + 200 * Math.pow(t, 0.55));
-    img.data[4 * k + 3] = 255;
-  }
   cctx.putImageData(img, 0, 0);
-  cctx.fillStyle = "#e2e8f0"; cctx.font = "10.5px monospace";
-  cctx.fillText(`r ≤ ${rMaxSlice.toFixed(1)} a₀ (monopole ρ)`, 6, 14);
+  cctx.fillStyle = "#e2e8f0"; cctx.font = "9.5px monospace";
+  cctx.fillText(`r≤${rMaxSlice.toFixed(1)}a₀ log₁₀(1+ρ_mono/ρ₀)`, 5, 13);
+  cctx.fillStyle = "#cbd5e1"; cctx.font = "8.5px monospace";
+  cctx.fillText(`resampled FEM-GL ρ_rad/(4πr²)`, 5, cc.height - 6);
 
   // Angular block bar chart
   const oc = document.getElementById("occCanvas"), octx = oc.getContext("2d");
@@ -746,100 +767,212 @@ function renderParityTable() {
   }
 }
 
-// Live JS Frozen-1e Stiefel Gradient Descent (Modified Gram-Schmidt / Polar Retraction on real 1e h1_by_ch!)
+// Live JS Frozen-1e Complex Stiefel Gradient Descent:
+// Genuine seeded Box-Muller complex Haar-random initialization + exact Hermitian Jacobi Polar Retraction X(X^H X)^{-1/2}!
 let liveState = null;
-function liveApplyH1(atom, X) {
+function liveApplyH1Complex(atom, Xr, Xi) {
   const { n_ch, n_rad, N, h1_by_ch } = atom;
-  const FX = Array.from({ length: n_ch * n_rad }, () => new Float64Array(N));
+  const M = n_ch * n_rad;
+  const FXr = Array.from({ length: M }, () => new Float64Array(N));
+  const FXi = Array.from({ length: M }, () => new Float64Array(N));
   let E = 0.0;
   for (let c = 0; c < n_ch; c++) {
     const hc = h1_by_ch[c], off = c * n_rad;
     for (let a = 0; a < N; a++) {
       for (let i = 0; i < n_rad; i++) {
-        let s = 0.0; const hrow = hc[i];
-        for (let j = 0; j < n_rad; j++) s += hrow[j] * X[off + j][a];
-        FX[off + i][a] = s;
-        E += X[off + i][a] * s;
+        let sr = 0.0, si = 0.0; const hrow = hc[i];
+        for (let j = 0; j < n_rad; j++) {
+          sr += hrow[j] * Xr[off + j][a];
+          si += hrow[j] * Xi[off + j][a];
+        }
+        FXr[off + i][a] = sr;
+        FXi[off + i][a] = si;
+        E += Xr[off + i][a] * sr + Xi[off + i][a] * si;
       }
     }
   }
-  return { E, FX };
+  return { E, FXr, FXi };
 }
-function liveOrthonormalize(X, M, N) {
-  const Q = X.map(row => new Float64Array(row));
-  for (let a = 0; a < N; a++) {
-    for (let b = 0; b < a; b++) {
-      let dot = 0.0;
-      for (let i = 0; i < M; i++) dot += Q[i][b] * Q[i][a];
-      for (let i = 0; i < M; i++) Q[i][a] -= dot * Q[i][b];
+// Exact Hermitian Jacobi eigendecomposition of N x N Hermitian Gram matrix -> Polar Retraction Y (Y^H Y)^{-1/2}
+function livePolarRetractComplex(Yr, Yi, M, N) {
+  const Gr = Array.from({ length: N }, () => new Float64Array(N));
+  const Gi = Array.from({ length: N }, () => new Float64Array(N));
+  for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) {
+    let re = 0.0, im = 0.0;
+    for (let i = 0; i < M; i++) {
+      re += Yr[i][a] * Yr[i][b] + Yi[i][a] * Yi[i][b];
+      im += Yr[i][a] * Yi[i][b] - Yi[i][a] * Yr[i][b];
     }
-    let nrm = 0.0;
-    for (let i = 0; i < M; i++) nrm += Q[i][a] * Q[i][a];
-    nrm = Math.sqrt(Math.max(nrm, 1e-30));
-    for (let i = 0; i < M; i++) Q[i][a] /= nrm;
+    Gr[a][b] = re; Gi[a][b] = im;
   }
-  return Q;
+  // Symmetrize exactly
+  for (let a = 0; a < N; a++) {
+    Gi[a][a] = 0.0;
+    for (let b = a + 1; b < N; b++) {
+      const re = 0.5 * (Gr[a][b] + Gr[b][a]);
+      const im = 0.5 * (Gi[a][b] - Gi[b][a]);
+      Gr[a][b] = re; Gr[b][a] = re;
+      Gi[a][b] = im; Gi[b][a] = -im;
+    }
+  }
+  // Complex Hermitian Jacobi rotations: V starts as I
+  const Vr = Array.from({ length: N }, (_, a) => { const r = new Float64Array(N); r[a] = 1.0; return r; });
+  const Vi = Array.from({ length: N }, () => new Float64Array(N));
+  for (let sweep = 0; sweep < 25; sweep++) {
+    let offNorm = 0.0;
+    for (let p = 0; p < N; p++) for (let q = p + 1; q < N; q++) {
+      const mag = Math.hypot(Gr[p][q], Gi[p][q]);
+      offNorm = Math.max(offNorm, mag);
+      if (mag < 1e-15) continue;
+      // Phase factor e^{i phi} = G_{pq} / |G_{pq}| so e^{-i phi} G_{pq} = |G_{pq}| (real >= 0)
+      const pr = Gr[p][q] / mag, pi = Gi[p][q] / mag;
+      const tau = (Gr[q][q] - Gr[p][p]) / (2.0 * mag);
+      const t = (tau >= 0 ? 1.0 : -1.0) / (Math.abs(tau) + Math.hypot(1.0, tau));
+      const c = 1.0 / Math.hypot(1.0, t);
+      const s = t * c;
+      // Unitary 2x2 J acting on (p, q): J = [[c, s*e^{i phi}], [-s*e^{-i phi}, c]] -> J^H G J
+      const sr = s * pr, si = s * pi; // s * e^{i phi}
+      // Left multiply G <- J^H G on rows p, q
+      for (let k = 0; k < N; k++) {
+        const gpr = Gr[p][k], gpi = Gi[p][k], gqr = Gr[q][k], gqi = Gi[q][k];
+        // row p: c * gp - s*e^{i phi} * gq  (wait: (J^H)_{p,q} = -s*e^{i phi}, (J^H)_{q,p} = +s*e^{-i phi})
+        Gr[p][k] = c * gpr - (sr * gqr - si * gqi);
+        Gi[p][k] = c * gpi - (sr * gqi + si * gqr);
+        Gr[q][k] = (sr * gpr + si * gpi) + c * gqr;
+        Gi[q][k] = (sr * gpi - si * gpr) + c * gqi;
+      }
+      // Right multiply G <- G J on cols p, q
+      for (let k = 0; k < N; k++) {
+        const gkp = Gr[k][p], gki = Gi[k][p], gkq = Gr[k][q], gkqi = Gi[k][q];
+        Gr[k][p] = c * gkp - (sr * gkq + si * gkqi);
+        Gi[k][p] = c * gki - (sr * gkqi - si * gkq);
+        Gr[k][q] = (sr * gkp - si * gki) + c * gkq;
+        Gi[k][q] = (sr * gki + si * gkp) + c * gkqi;
+      }
+      // Accumulate V <- V J on cols p, q
+      for (let k = 0; k < N; k++) {
+        const vkp = Vr[k][p], vki = Vi[k][p], vkq = Vr[k][q], vkqi = Vi[k][q];
+        Vr[k][p] = c * vkp - (sr * vkq + si * vkqi);
+        Vi[k][p] = c * vki - (sr * vkqi - si * vkq);
+        Vr[k][q] = (sr * vkp - si * vki) + c * vkq;
+        Vi[k][q] = (sr * vki + si * vkp) + c * vkqi;
+      }
+    }
+    if (offNorm < 1e-14) break;
+  }
+  // Build G^{-1/2} = V diag(ev^{-1/2}) V^H
+  const invSqrt = new Float64Array(N);
+  for (let k = 0; k < N; k++) invSqrt[k] = 1.0 / Math.sqrt(Math.max(Gr[k][k], 1e-30));
+  const Wr = Array.from({ length: N }, () => new Float64Array(N));
+  const Wi = Array.from({ length: N }, () => new Float64Array(N));
+  for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) {
+    let re = 0.0, im = 0.0;
+    for (let k = 0; k < N; k++) {
+      const w = invSqrt[k];
+      re += w * (Vr[a][k] * Vr[b][k] + Vi[a][k] * Vi[b][k]);
+      im += w * (Vi[a][k] * Vr[b][k] - Vr[a][k] * Vi[b][k]);
+    }
+    Wr[a][b] = re; Wi[a][b] = im;
+  }
+  const Xr = Array.from({ length: M }, () => new Float64Array(N));
+  const Xi = Array.from({ length: M }, () => new Float64Array(N));
+  for (let i = 0; i < M; i++) for (let b = 0; b < N; b++) {
+    let re = 0.0, im = 0.0;
+    for (let a = 0; a < N; a++) {
+      re += Yr[i][a] * Wr[a][b] - Yi[i][a] * Wi[a][b];
+      im += Yr[i][a] * Wi[a][b] + Yi[i][a] * Wr[a][b];
+    }
+    Xr[i][b] = re; Xi[i][b] = im;
+  }
+  return { Xr, Xi };
+}
+function liveHaarInit(atom, seedInit) {
+  const M = atom.n_ch * atom.n_rad, N = atom.N;
+  let state = (seedInit >>> 0) || 1;
+  const u01 = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return (state + 0.5) / 4294967296.0;
+  };
+  const gauss = () => {
+    const u1 = Math.max(1e-12, u01()), u2 = u01();
+    const r = Math.sqrt(-2.0 * Math.log(u1)), th = 2.0 * Math.PI * u2;
+    return [r * Math.cos(th), r * Math.sin(th)];
+  };
+  const Yr = Array.from({ length: M }, () => new Float64Array(N));
+  const Yi = Array.from({ length: M }, () => new Float64Array(N));
+  for (let i = 0; i < M; i++) for (let a = 0; a < N; a++) {
+    const [gr, gi] = gauss();
+    Yr[i][a] = gr; Yi[i][a] = gi;
+  }
+  return livePolarRetractComplex(Yr, Yi, M, N);
+}
+function liveOneStepComplex(atom, Xr, Xi) {
+  const M = atom.n_ch * atom.n_rad, N = atom.N;
+  const { E, FXr, FXi } = liveApplyH1Complex(atom, Xr, Xi);
+  // Horizontal gradient G = FX - X (X^H FX)
+  const Mr = Array.from({ length: N }, () => new Float64Array(N));
+  const Mi = Array.from({ length: N }, () => new Float64Array(N));
+  for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) {
+    let re = 0.0, im = 0.0;
+    for (let i = 0; i < M; i++) {
+      re += Xr[i][a] * FXr[i][b] + Xi[i][a] * FXi[i][b];
+      im += Xr[i][a] * FXi[i][b] - Xi[i][a] * FXr[i][b];
+    }
+    Mr[a][b] = re; Mi[a][b] = im;
+  }
+  const Dr = Array.from({ length: M }, () => new Float64Array(N));
+  const Di = Array.from({ length: M }, () => new Float64Array(N));
+  for (let c = 0; c < atom.n_ch; c++) {
+    const off = c * atom.n_rad;
+    for (let r = 0; r < atom.n_rad; r++) {
+      const i = off + r;
+      const diag = Math.max(1.0, Math.abs(atom.h1_by_ch[c][r][r]) + 1.0);
+      for (let a = 0; a < N; a++) {
+        let gr = FXr[i][a], gi = FXi[i][a];
+        for (let b = 0; b < N; b++) {
+          gr -= Xr[i][b] * Mr[b][a] - Xi[i][b] * Mi[b][a];
+          gi -= Xr[i][b] * Mi[b][a] + Xi[i][b] * Mr[b][a];
+        }
+        Dr[i][a] = -gr / diag;
+        Di[i][a] = -gi / diag;
+      }
+    }
+  }
+  let alpha = 0.8, bestXr = Xr, bestXi = Xi, bestE = E;
+  for (let ls = 0; ls < 16; ls++) {
+    const Yr = Array.from({ length: M }, (_, i) => {
+      const row = new Float64Array(N);
+      for (let a = 0; a < N; a++) row[a] = Xr[i][a] + alpha * Dr[i][a];
+      return row;
+    });
+    const Yi = Array.from({ length: M }, (_, i) => {
+      const row = new Float64Array(N);
+      for (let a = 0; a < N; a++) row[a] = Xi[i][a] + alpha * Di[i][a];
+      return row;
+    });
+    const { Xr: Xtr, Xi: Xti } = livePolarRetractComplex(Yr, Yi, M, N);
+    const { E: Etry } = liveApplyH1Complex(atom, Xtr, Xti);
+    if (Etry <= E + 1e-12) { bestXr = Xtr; bestXi = Xti; bestE = Etry; break; }
+    alpha *= 0.4;
+  }
+  return { Xr: bestXr, Xi: bestXi, E0: E, E1: bestE };
 }
 function liveReset() {
   const sym = document.getElementById("liveAtomSelect").value;
   const atom = BUNDLE.js_replay_parity_atoms[sym];
-  const M = atom.n_ch * atom.n_rad, N = atom.N;
-  // Deterministic PRNG seeded fresh
-  let seed = 1337 + atom.Z * 97;
-  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed / 4294967296) * 2 - 1; };
-  // Mild kinetic-weighted random start in lowest radial modes so 15 browser steps visibly descend!
-  let X = Array.from({ length: M }, () => new Float64Array(N));
-  for (let c = 0; c < atom.n_ch; c++) {
-    for (let r = 0; r < atom.n_rad; r++) {
-      const diag = Math.max(1.0, Math.abs(atom.h1_by_ch[c][r][r]));
-      const sc = 1.0 / Math.sqrt(diag);
-      for (let a = 0; a < N; a++) X[c * atom.n_rad + r][a] = rand() * sc;
-    }
-  }
-  X = liveOrthonormalize(X, M, N);
-  const { E } = liveApplyH1(atom, X);
-  liveState = { sym, atom, X, Ehist: [E], step: 0, maxInc: 0.0 };
+  const { Xr, Xi } = liveHaarInit(atom, 1337 + atom.Z * 97);
+  const { E } = liveApplyH1Complex(atom, Xr, Xi);
+  liveState = { sym, atom, Xr, Xi, Ehist: [E], step: 0, maxInc: 0.0 };
   drawLiveCanvas();
 }
 function liveStep(nSteps) {
   if (!liveState) liveReset();
   const { atom } = liveState;
-  const M = atom.n_ch * atom.n_rad, N = atom.N;
   for (let s = 0; s < nSteps; s++) {
-    const { E, FX } = liveApplyH1(atom, liveState.X);
-    // Horizontal gradient G = FX - X (X^T FX)
-    const M_occ = Array.from({ length: N }, () => new Float64Array(N));
-    for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) {
-      let d = 0.0; for (let i = 0; i < M; i++) d += liveState.X[i][a] * FX[i][b];
-      M_occ[a][b] = d;
-    }
-    const D = Array.from({ length: M }, () => new Float64Array(N));
-    for (let c = 0; c < atom.n_ch; c++) {
-      const off = c * atom.n_rad;
-      for (let r = 0; r < atom.n_rad; r++) {
-        const i = off + r;
-        const diag = Math.max(1.0, Math.abs(atom.h1_by_ch[c][r][r]) + 1.0);
-        for (let a = 0; a < N; a++) {
-          let g = FX[i][a];
-          for (let b = 0; b < N; b++) g -= liveState.X[i][b] * M_occ[b][a];
-          D[i][a] = -g / diag;
-        }
-      }
-    }
-    let alpha = 0.8, bestX = liveState.X, bestE = E;
-    for (let ls = 0; ls < 12; ls++) {
-      const Y = Array.from({ length: M }, (_, i) => {
-        const row = new Float64Array(N);
-        for (let a = 0; a < N; a++) row[a] = liveState.X[i][a] + alpha * D[i][a];
-        return row;
-      });
-      const Xtry = liveOrthonormalize(Y, M, N);
-      const { E: Etry } = liveApplyH1(atom, Xtry);
-      if (Etry <= E + 1e-12) { bestX = Xtry; bestE = Etry; break; }
-      alpha *= 0.4;
-    }
-    liveState.maxInc = Math.max(liveState.maxInc, bestE - E);
-    liveState.X = bestX; liveState.step += 1; liveState.Ehist.push(bestE);
+    const out = liveOneStepComplex(atom, liveState.Xr, liveState.Xi);
+    liveState.maxInc = Math.max(liveState.maxInc, out.E1 - out.E0);
+    liveState.Xr = out.Xr; liveState.Xi = out.Xi;
+    liveState.step += 1; liveState.Ehist.push(out.E1);
   }
   drawLiveCanvas();
 }
@@ -860,9 +993,9 @@ function drawLiveCanvas() {
   ctx.fillStyle = "#94a3b8"; ctx.font = "11px monospace";
   ctx.fillText(eMax.toFixed(2), 6, padT + 8);
   ctx.fillText(eMin.toFixed(2), 6, padT + H);
-  ctx.fillText(`Live JS Frozen-1e Step (0 → ${liveState.step})`, padL + W / 2 - 90, cv.height - 8);
+  ctx.fillText(`Live JS Complex Haar + Exact Polar Retraction Step (0 → ${liveState.step})`, padL + W / 2 - 150, cv.height - 8);
   document.getElementById("liveLog").textContent =
-    `${liveState.sym} Frozen-1e Live JS Step ${liveState.step}: E₁ = ${hist[hist.length - 1].toFixed(6)} Ha | max ΔE_inc = ${liveState.maxInc.toExponential(1)} (monotone dI/dt ≤ 0!)`;
+    `${liveState.sym} Frozen-1e Complex Haar Step ${liveState.step}: E₁ = ${hist[hist.length - 1].toFixed(6)} Ha | max ΔE_inc = ${liveState.maxInc.toExponential(1)} (monotone dI/dt ≤ 0!)`;
 }
 document.getElementById("liveResetBtn").onclick = liveReset;
 document.getElementById("liveStepBtn").onclick = () => liveStep(15);
@@ -871,16 +1004,22 @@ document.getElementById("liveAtomSelect").onchange = liveReset;
 // --- Tab 4: Controls, Rung 2.3 Overlap & Gold Stiffness Sweep ---
 function renderTab4() {
   const r23 = BUNDLE.t5_rung23_overlap;
-  document.querySelector("#r23Table tbody").innerHTML = r23.sectors.map(s => `
-    <tr>
-      <td>B=${s.B}</td><td>${s.name}</td><td>${s.R_pred_fm.toFixed(4)}</td><td>${s.R_exp_fm.toFixed(4)}</td>
-      <td>${(s.R_rel_err * 100).toFixed(2)}%</td>
-      <td>${s.abs_dE_N_Ha.toExponential(2)} ≤ ${s.mod95_bound_N_delta_Ha.toExponential(2)}</td>
-      <td><span class="badge ${s.bound_E_satisfied && s.bound_IE_satisfied ? 'b-sup' : 'b-na'}">${s.bound_E_satisfied ? 'PASS' : 'FAIL'}</span></td>
-    </tr>
-  `).join("");
+  document.querySelector("#r23Table tbody").innerHTML = r23.sectors.map(s => {
+    const fArm = s.frozen_theorem_backed_arm || s;
+    const lArm = s.living_R23_empirical_sensitivity_arm || null;
+    const ok = Boolean(fArm.bound_E_satisfied && fArm.bound_IE_satisfied);
+    return `
+      <tr>
+        <td>B=${s.B}</td><td>${s.name}</td><td>${s.R_pred_fm.toFixed(4)}</td><td>${s.R_exp_fm.toFixed(4)}</td>
+        <td>${(s.R_rel_err * 100).toFixed(2)}%</td>
+        <td>${fArm.abs_dE_N_Ha.toExponential(2)} ≤ ${s.mod95_bound_N_delta_Ha.toExponential(2)}</td>
+        <td>${lArm ? lArm.abs_dE_N_Ha.toExponential(2) : "—"}</td>
+        <td><span class="badge ${ok ? 'b-sup' : 'b-na'}">${ok ? 'CERTIFIED' : 'FAIL'}</span></td>
+      </tr>
+    `;
+  }).join("");
   document.getElementById("r23Note").textContent =
-    `Anchor: ${r23.calibration_anchor} → a_sky = ${r23.a_sky_fm.toFixed(6)} fm, u_*^{Rung2.3} = ${r23.u_star_Rung23_Ha_per_bohr3.toExponential(3)} Ha/Bohr³ (upstream EXP-LP-094 commit ${r23.upstream_commit.slice(0,10)}).`;
+    `Anchor: ${r23.calibration_anchor} → a_sky = ${r23.a_sky_fm.toFixed(6)} fm, u_*^{Rung2.3} = ${r23.u_star_Rung23_Ha_per_bohr3.toExponential(3)} Ha/Bohr³ (upstream EXP-LP-094 commit ${r23.upstream_commit.slice(0,10)}). Frozen arm satisfies exact Module 95 Part 4 shared-W 1e-X2C bounds; Living arm is separately reported as empirical non-shared-W sensitivity.`;
 
   document.querySelector("#auSweepTable tbody").innerHTML = BUNDLE.t4_gold_stiffness_sweep.map(r => `
     <tr>
@@ -997,8 +1136,141 @@ for (const zc of [2, 6, 10, 18, 79, 118]) {
   console.log(`[JS-vs-C99 M92 Z=${zc}] max_K_traj_diff=${maxD.toExponential(2)} => ${ok ? "PASS" : "FAIL"}`);
   if (!ok) allPass = false;
 }
+
+// Verify [M4] per-checkpoint K_profile matches ck.K_min across all living showcase frames
+let kProfChecked = 0, kProfMaxDiff = 0.0;
+for (const [zk, sh] of Object.entries(bundle.showcase_trajectories)) {
+  for (const ck of sh.checkpoints_Living_R23) {
+    if (!ck.K_profile) { allPass = false; console.log(`[M4 FAIL] Z=${zk} iter=${ck.iter} missing K_profile`); continue; }
+    const km = Math.min(...ck.K_profile);
+    kProfMaxDiff = Math.max(kProfMaxDiff, Math.abs(km - ck.K_min));
+    kProfChecked++;
+  }
+}
+const m4Ok = kProfChecked > 0 && kProfMaxDiff < 2e-8;
+console.log(`[M4 Per-Ckpt K(r)] frames=${kProfChecked} max_|min(K_prof)-K_min|=${kProfMaxDiff.toExponential(2)} => ${m4Ok ? "PASS" : "FAIL"}`);
+if (!m4Ok) allPass = false;
+
+// Verify [M5] true monopole density slice peaks strictly at r = 0 on settled Hydrogen (no hollow center!)
+const hSh = bundle.showcase_trajectories["1"];
+if (hSh) {
+  const ckF = hSh.checkpoints_Frozen[hSh.checkpoints_Frozen.length - 1];
+  const rArr = hSh.r_q, rhoArr = ckF.rho_r;
+  const rhoMonoNodes = rArr.map((r, i) => Math.max(0.0, rhoArr[i] / (4 * Math.PI * r * r)));
+  const rho0 = rhoMonoNodes[0];
+  let rho1 = 0.0;
+  for (let i = 0; i < rArr.length - 1; i++) {
+    if (rArr[i] <= 1.0 && rArr[i + 1] >= 1.0) {
+      const t = (1.0 - rArr[i]) / (rArr[i + 1] - rArr[i]);
+      rho1 = rhoMonoNodes[i] * (1 - t) + rhoMonoNodes[i + 1] * t;
+      break;
+    }
+  }
+  const m5Ok = rho0 > 5.0 * rho1;
+  console.log(`[M5 Monopole Slice H] rho_mono(0)=${rho0.toExponential(3)} > rho_mono(1a0)=${rho1.toExponential(3)} => ${m5Ok ? "PASS" : "FAIL"}`);
+  if (!m5Ok) allPass = false;
+}
+
+// Verify [M6] live JS complex Haar + exact Hermitian Jacobi polar retraction + monotone descent parity
+const htmlText = fs.readFileSync(process.argv[2], "utf8");
+const mFn = htmlText.match(/function liveApplyH1Complex[\s\S]*?function liveReset\(\)/);
+if (!mFn) { console.log("[M6 FAIL] Could not extract live complex Stiefel functions"); process.exit(1); }
+const liveCode = mFn[0].replace(/function liveReset\(\)$/, "");
+const liveMod = new Function(liveCode + "\nreturn { liveApplyH1Complex, livePolarRetractComplex, liveHaarInit, liveOneStepComplex };")();
+const liveOut = {};
+for (const [sym, atom] of Object.entries(bundle.js_replay_parity_atoms)) {
+  const M = atom.n_ch * atom.n_rad, N = atom.N;
+  let { Xr, Xi } = liveMod.liveHaarInit(atom, 1337 + atom.Z * 97);
+  // Check exact polar retraction orthogonality ||X^H X - I||_F < 1e-13
+  function orthOf(Ar, Ai) {
+    let sq = 0.0;
+    for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) {
+      let re = 0.0, im = 0.0;
+      for (let i = 0; i < M; i++) { re += Ar[i][a]*Ar[i][b] + Ai[i][a]*Ai[i][b]; im += Ar[i][a]*Ai[i][b] - Ai[i][a]*Ar[i][b]; }
+      if (a === b) re -= 1.0;
+      sq += re*re + im*im;
+    }
+    return Math.sqrt(sq);
+  }
+  const orth0 = orthOf(Xr, Xi);
+  let E0 = liveMod.liveApplyH1Complex(atom, Xr, Xi).E;
+  let maxInc = 0.0, Ecur = E0;
+  const hist = [E0];
+  for (let s = 0; s < 5; s++) {
+    const st = liveMod.liveOneStepComplex(atom, Xr, Xi);
+    maxInc = Math.max(maxInc, st.E1 - st.E0);
+    Xr = st.Xr; Xi = st.Xi; Ecur = st.E1;
+    hist.push(Ecur);
+  }
+  const orth5 = orthOf(Xr, Xi);
+  const ok = orth0 < 1e-13 && orth5 < 1e-13 && maxInc <= 1e-12 && Ecur < E0;
+  console.log(`[M6 Live JS Complex Haar+Polar ${sym}] E0=${E0.toFixed(6)}->E5=${Ecur.toFixed(6)} orth0=${orth0.toExponential(1)} orth5=${orth5.toExponential(1)} maxInc=${maxInc.toExponential(1)} => ${ok ? "PASS" : "FAIL"}`);
+  liveOut[sym] = { hist, orth5 };
+  if (!ok) allPass = false;
+}
+console.log("LIVE_PARITY_JSON:" + JSON.stringify(liveOut));
 process.exit(allPass ? 0 : 1);
 '''
+
+def _verify_live_js_vs_python(bobj: dict, js_live_out: dict) -> None:
+    """Independent NumPy reference of the exact live JS complex Haar + Polar Retraction stepper (M6 parity!)."""
+    import math as _m
+    import numpy as _np
+    for sym, atom in bobj["js_replay_parity_atoms"].items():
+        M = atom["n_ch"] * atom["n_rad"]
+        N = atom["N"]
+        state = (1337 + atom["Z"] * 97) & 0xFFFFFFFF
+        def u01():
+            nonlocal state
+            state = (state * 1664525 + 1013904223) & 0xFFFFFFFF
+            return (state + 0.5) / 4294967296.0
+        Y = _np.zeros((M, N), dtype=_np.complex128)
+        for i in range(M):
+            for a in range(N):
+                u1 = max(1e-12, u01()); u2 = u01()
+                r = _m.sqrt(-2.0 * _m.log(u1)); th = 2.0 * _m.pi * u2
+                Y[i, a] = r * _m.cos(th) + 1j * r * _m.sin(th)
+        def polar(A):
+            G = A.conj().T @ A
+            G = 0.5 * (G + G.conj().T)
+            ev, V = _np.linalg.eigh(G)
+            return A @ (V @ _np.diag(1.0 / _np.sqrt(_np.maximum(ev, 1e-30))) @ V.conj().T)
+        H1 = [_np.array(h, dtype=_np.float64) for h in atom["h1_by_ch"]]
+        n_rad = atom["n_rad"]
+        def apply_h(X):
+            FX = _np.zeros_like(X)
+            for c, hc in enumerate(H1):
+                FX[c * n_rad:(c + 1) * n_rad, :] = hc @ X[c * n_rad:(c + 1) * n_rad, :]
+            return float(_np.real(_np.vdot(X, FX))), FX
+        diag_inv = _np.zeros(M, dtype=_np.float64)
+        for c, hc in enumerate(H1):
+            for r in range(n_rad):
+                diag_inv[c * n_rad + r] = 1.0 / max(1.0, abs(hc[r, r]) + 1.0)
+        X = polar(Y)
+        E0, _ = apply_h(X)
+        py_hist = [E0]
+        for _ in range(5):
+            E, FX = apply_h(X)
+            G = FX - X @ (X.conj().T @ FX)
+            D = -G * diag_inv[:, None]
+            alpha = 0.8
+            bestX, bestE = X, E
+            for _ls in range(16):
+                Xtry = polar(X + alpha * D)
+                Etry, _ = apply_h(Xtry)
+                if Etry <= E + 1e-12:
+                    bestX, bestE = Xtry, Etry
+                    break
+                alpha *= 0.4
+            X = bestX
+            py_hist.append(bestE)
+        js_hist = js_live_out[sym]["hist"]
+        max_rel = max(abs(a - b) / max(1.0, abs(a)) for a, b in zip(py_hist, js_hist))
+        max_abs_fin = abs(py_hist[-1] - js_hist[-1])
+        ok = max_rel < 1e-12 and max_abs_fin < 1e-11
+        print(f"[M6 Live-Step JS-vs-Python {sym}] max_rel_err={max_rel:.2e} final_|dE|={max_abs_fin:.2e} across 5 steps => {'PASS' if ok else 'FAIL'}")
+        if not ok:
+            raise SystemExit(1)
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -1019,12 +1291,19 @@ def main() -> None:
     hsha = hashlib.sha256(out.read_bytes()).hexdigest()
     print(f"Built standalone Zero-Fake-Pixels simulator: {out.name} ({out.stat().st_size / 1024:.1f} KiB, sha256={hsha})")
 
-    # Verify JS-vs-C99 numerical parity via Node.js!
-    r = subprocess.run(["node", "-e", NODE_PARITY_HARNESS, str(bpath)], capture_output=True, text=True)
-    print(r.stdout.strip())
+    # Verify JS-vs-C99 static parity, M4 K_profile parity, M5 H monopole peak, and M6 live-step parity via Node.js!
+    r = subprocess.run(["node", "-e", NODE_PARITY_HARNESS, str(bpath), str(out)], capture_output=True, text=True)
+    js_live_out = None
+    for line in r.stdout.strip().splitlines():
+        if line.startswith("LIVE_PARITY_JSON:"):
+            js_live_out = json.loads(line[len("LIVE_PARITY_JSON:"):])
+        else:
+            print(line)
     if r.returncode != 0:
         print(r.stderr, file=sys.stderr)
         sys.exit(1)
+    if js_live_out is not None:
+        _verify_live_js_vs_python(bobj, js_live_out)
 
 if __name__ == "__main__":
     main()
