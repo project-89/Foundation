@@ -1242,7 +1242,7 @@ static double tet_solid_angle_refined(const double v[4][4]) {
         sub[3][0][c] = m[2][c]; sub[3][1][c] = m[4][c]; sub[3][2][c] = m[5][c]; sub[3][3][c] = v[3][c];
         sub[4][0][c] = m[0][c]; sub[4][1][c] = m[1][c]; sub[4][2][c] = m[2][c]; sub[4][3][c] = m[4][c];
         sub[5][0][c] = m[0][c]; sub[5][1][c] = m[1][c]; sub[5][2][c] = m[4][c]; sub[5][3][c] = m[3][c];
-        sub[6][0][c] = m[1][c]; sub[6][1][c] = m[2][c]; sub[6][2][c] = m[5][c]; sub[6][3][c] = m[4][c];
+        sub[6][0][c] = m[1][c]; sub[6][1][c] = m[2][c]; sub[6][2][c] = m[4][c]; sub[6][3][c] = m[5][c];
         sub[7][0][c] = m[1][c]; sub[7][1][c] = m[3][c]; sub[7][2][c] = m[5][c]; sub[7][3][c] = m[4][c];
     }
     double sum = 0.0;
@@ -2813,7 +2813,12 @@ def run_part0_selftests(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[Dict[s
         delta_T = t0["min_delta_T"]
         adm_lhs = 12.0 * (math.pi ** 2) * (delta_T ** 4) * abs(t0["B_int"])
         bf_rhs = 6.0 * (math.pi ** 2) * (delta_T ** 4) * math.sqrt(eng.kappa_live[CONST_UNIFIED] * e4_t) * abs(t0["B_int"])
-        ok_b = (t0["B_bh_agree"] and all(d == -B_t for d in diags) and adm_lhs <= t0["sum_abs_det"])
+        ok_b = (
+            t0["B_bh_agree"]
+            and all(d == -B_t for d in diags)
+            and abs(t0["B_refined"] - t0["B_int"]) < 0.005 * B_t
+            and adm_lhs <= t0["sum_abs_det"]
+        )
         all_deg_ok = all_deg_ok and ok_b
         bf_strict_ok = bf_strict_ok and (Et["E_full"] > bf_rhs)
         deg_checks[f"B{B_t}"] = {
@@ -3917,11 +3922,11 @@ def render_figure101(
         ax.text(i - 0.18, v + 2.0, f"{fs[keys[i]]['primary_success']}/8", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
     ax.set_xticks(xp)
     ax.set_xticklabels(cats, fontsize=8.3)
-    ax.set_ylim(0, 118)
+    ax.set_ylim(0, 134)
     ax.set_ylabel("Matched target Platonic basin (%)")
     ax.set_title("(b) T2: Symmetry-Blind Fusion vs. Haar Control ($L=24/32$)", fontsize=10.2, fontweight="bold")
     ax.grid(axis="y", alpha=0.25)
-    ax.legend(fontsize=7.6, loc="lower right")
+    ax.legend(fontsize=7.3, loc="upper center", ncol=2, framealpha=0.92)
 
     # (c) T3: Primary Isolated Living-vs-Frozen Binding Deficit Delta_B (L=32 B=2,3; isolated L=40 B=4 PBC & Dir)
     ax = axes[0, 2]
@@ -4016,11 +4021,11 @@ def render_figure101(
         ax.text(i, v + 1.5, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
     ax.set_xticks(xm)
     ax.set_xticklabels(m_names, fontsize=7.8)
-    ax.set_ylim(0, 114)
+    ax.set_ylim(0, 128)
     ax.set_ylabel("Score (%)")
     ax.set_title(f"(f) T5: LP-092+Halo on $B=4$ Cube ($L=40, b=2, B={p2['B_int_adaptive']}$)", fontsize=9.8, fontweight="bold")
     ax.grid(axis="y", alpha=0.25)
-    ax.legend(fontsize=7.6, loc="lower right")
+    ax.legend(fontsize=7.4, loc="upper center", ncol=2, framealpha=0.92)
 
     fig.suptitle(
         "EXP-LP-094 (Rung 2.3): Living Multi-Nucleon Platonic Skyrmions, Precision Binding Shift & Meta-Oscillator Export",
