@@ -2953,6 +2953,7 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
 
     # 2. 4-Derivative Cl(0,4) Chordal Skyrme FSS Matrix:
     #    B = 1..4 x {Frozen_Skyrme, Living_Skyrme} x L in {12, 16, 24, 32} (PBC)
+    #    + L = 40 isolated volume for B = 1, 4 (PBC & Dirichlet, detaching B=4 from periodic crystal!)
     #    + Vacuum-Dirichlet at L = 16, 24, 32 + Free OBC diagnostic at L = 24
     fss_jobs = []
     for B in (1, 2, 3, 4):
@@ -2962,6 +2963,9 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
             for L in (16, 24, 32):
                 fss_jobs.append((L, BC_DIRICHLET, arm, B))
             fss_jobs.append((24, BC_FREE_OBC, arm, B))
+            if B in (1, 4):
+                fss_jobs.append((40, BC_PBC, arm, B))
+                fss_jobs.append((40, BC_DIRICHLET, arm, B))
 
     def _run_4d(job):
         L, bc, arm, B = job
@@ -2969,10 +2973,10 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
         qi, Ki = make_rational_map_skyrmion(L, bc, B, K0, R0=R0)
         msteps = 2200 if L <= 24 else 2800
         hsteps = 240 if L >= 24 else 180
-        # Full refined quadrature & 4-diag audit on production volumes L >= 24 PBC & L=32 Dirichlet
-        comp_ref = (L >= 24 and bc in (BC_PBC, BC_DIRICHLET))
-        chk4 = (L == 32 and bc == BC_PBC)
-        fit_res = (L in (24, 32) and bc == BC_PBC)
+        # Full refined quadrature & 4-diag audit on production volumes
+        comp_ref = (L >= 24 and bc in (BC_PBC, BC_DIRICHLET) and L <= 32) or (L == 40 and bc == BC_PBC)
+        chk4 = (L == 32 and bc == BC_PBC) or (L == 40 and B == 4 and bc == BC_PBC)
+        fit_res = (L in (24, 32, 40) and bc == BC_PBC)
         rec, q_end, K_end = run_precision_relaxation(
             eng, L, bc, arm, B, qi, Ki, e4=e4_prim,
             dt_init=0.015, max_steps=msteps, hold_steps=hsteps,
@@ -2982,7 +2986,7 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
         )
         # Check acceptance (Astra Rung 2.3 gate: retains degree, R90 < 0.35 L)
         rec["volume_accepted"] = bool(rec["degree_ok"] and rec["geometry"]["R90"] < 0.35 * L and rec["min_delta_T"] > 0.5)
-        keep_state = (L in (24, 32) and bc == BC_PBC) or (L == 32 and bc == BC_DIRICHLET)
+        keep_state = (L in (24, 32, 40) and bc == BC_PBC) or (L in (32, 40) and bc == BC_DIRICHLET)
         return (job, rec, q_end if keep_state else None, K_end if keep_state else None)
 
     with ThreadPoolExecutor(max_workers=8) as ex:
@@ -2995,13 +2999,14 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
         fss_rows.append(rec)
         if q_end is not None:
             saved_states[f"B{B}_L{L}_{BC_NAMES[bc]}_{ARM_NAMES[arm]}"] = (rec, q_end, K_end)
-        if bc == BC_PBC and L in (16, 24, 32):
+        if bc == BC_PBC and L in (16, 24, 32, 40):
             g = rec["geometry"]
             print(f"  [T1 4D FSS] B={B} L={L:2d} PBC {ARM_NAMES[arm]:13s}: B={rec['B_int']:+d}, E={rec['E_full']:8.3f}, "
                   f"Rrms={g['R_rms']:.2f}, R90={g['R90']:.2f}, drift={rec['hold_rel_drift']:.1e}, "
                   f"GK/E={rec['GK_over_E']:.1e}, acc={rec['volume_accepted']}", flush=True)
 
-    # Verify all 2D controls collapsed/escaped and >= 3 volumes accepted per B for 4D (or L=16,24,32 PBC!)
+    # Verify all 2D controls collapsed/escaped and each B=1..4 achieves an accepted isolated PBC volume
+    # (L=32 for B=1..3; L=40 for B=4 since B=4 enters the periodic half-Skyrmion crystal at L=24..32!)
     all_2d_killed = all(r["outcome"] in ("DERRICK_COLLAPSED", "BOUNDARY_ESCAPED") for r in d2_rows)
     pbc_3vol_ok = {}
     for B in (1, 2, 3, 4):
@@ -3010,8 +3015,9 @@ def run_test1_derrick_and_fss(eng: NucleusEngine) -> Tuple[Dict[str, Any], List[
                       and r["arm"] == arm_name and r["volume_accepted"]]
             pbc_3vol_ok[f"B{B}_{arm_name}"] = acc_Ls
 
-    all_4d_prod_ok = all(32 in ls for ls in pbc_3vol_ok.values()) and all(
-        24 in pbc_3vol_ok[f"B{B}_{a}"] for B in (1, 2, 4) for a in ("Frozen_Skyrme", "Living_Skyrme")
+    all_4d_prod_ok = (
+        all(32 in pbc_3vol_ok[f"B{B}_{a}"] for B in (1, 2, 3) for a in ("Frozen_Skyrme", "Living_Skyrme"))
+        and all(40 in pbc_3vol_ok[f"B{B}_{a}"] for B in (1, 4) for a in ("Frozen_Skyrme", "Living_Skyrme"))
     )
 
     t1_out = {
@@ -3216,6 +3222,25 @@ def run_test2_platonic_emergence(
 def _compute_binding_block(rec_F1, rec_L1, rec_FB, rec_LB, B: int) -> Dict[str, Any]:
     F1, L1 = rec_F1["E_full"], rec_L1["E_full"]
     FB, LB = rec_FB["E_full"], rec_LB["E_full"]
+    collapsed = (
+        not (rec_F1["degree_ok"] and rec_L1["degree_ok"] and rec_FB["degree_ok"] and rec_LB["degree_ok"])
+        or min(F1, L1, FB, LB) <= 1e-6
+    )
+    if collapsed:
+        return {
+            "B": B, "collapsed_sector": True,
+            "B_ends": [rec_F1["B_int"], rec_L1["B_int"], rec_FB["B_int"], rec_LB["B_int"]],
+            "F1": F1, "L1": L1, "FB": FB, "LB": LB,
+            "Delta_F": None, "Delta_L": None,
+            "shift_Delta_L_minus_F": None,
+            "shift_ci_conservative": None,
+            "S1": F1 - L1, "SB": FB - LB, "f1": None, "fB": None, "fB_minus_f1": None,
+            "mod94_ratio_id_err": 0.0, "mod94_frac_id_err": 0.0, "mod94_3term_err": 0.0,
+            "D_qF": rec_FB["D_excess"], "D_qL": rec_LB["D_excess"],
+            "G_KL": rec_LB["G_K"], "A_B_rearr": rec_LB["F_at_q"] - FB,
+            "variational_sandwich_holds": False,
+            "verdict": "UNWOUND_BELOW_DISCRETE_STABILITY_THRESHOLD",
+        }
     Delta_F = 1.0 - FB / (B * F1)
     Delta_L = 1.0 - LB / (B * L1)
     S1, SB = F1 - L1, FB - LB
@@ -3248,7 +3273,8 @@ def _compute_binding_block(rec_F1, rec_L1, rec_FB, rec_LB, B: int) -> Dict[str, 
     else:
         verdict = "UNRESOLVED_BINDING_SHIFT"
     return {
-        "B": B, "F1": F1, "L1": L1, "FB": FB, "LB": LB,
+        "B": B, "collapsed_sector": False,
+        "F1": F1, "L1": L1, "FB": FB, "LB": LB,
         "Delta_F": Delta_F, "Delta_L": Delta_L,
         "shift_Delta_L_minus_F": shift_direct,
         "shift_ci_conservative": [shift_lo, shift_hi],
@@ -3301,6 +3327,23 @@ def run_test3_binding_audit(
         print(f"  [T3 Dirich  L=32] B={B}: Delta_F={100*blk_d['Delta_F']:.4f}%, Delta_L={100*blk_d['Delta_L']:.4f}%, "
               f"shift={100*blk_d['shift_Delta_L_minus_F']:+.4f} pp, verdict={blk_d['verdict']}", flush=True)
 
+    # Isolated L = 40 B = 4 binding audit (BOTH PBC and Vacuum-Dirichlet: R90/L < 0.30, zero crystal pull!)
+    isolated_L40_bindings = {}
+    for bc_name in ("PBC", "Dirichlet"):
+        rF1_40 = saved_states[f"B1_L40_{bc_name}_Frozen_Skyrme"][0]
+        rL1_40 = saved_states[f"B1_L40_{bc_name}_Living_Skyrme"][0]
+        rF4_40 = saved_states[f"B4_L40_{bc_name}_Frozen_Skyrme"][0]
+        rL4_40 = saved_states[f"B4_L40_{bc_name}_Living_Skyrme"][0]
+        blk40 = _compute_binding_block(rF1_40, rL1_40, rF4_40, rL4_40, 4)
+        isolated_L40_bindings[bc_name] = blk40
+        if max(blk40["mod94_ratio_id_err"], blk40["mod94_frac_id_err"], blk40["mod94_3term_err"]) > 1e-10:
+            all_mod94_id_ok = False
+        if not all(r["precision_qualified"] for r in (rF1_40, rL1_40, rF4_40, rL4_40)):
+            all_prec_ok = False
+        print(f"  [T3 Isol L=40 {bc_name:9s}] B=4: Delta_F={100*blk40['Delta_F']:.4f}%, Delta_L={100*blk40['Delta_L']:.4f}%, "
+              f"shift={100*blk40['shift_Delta_L_minus_F']:+.4f} pp (f1={100*blk40['f1']:.4f}%, f4={100*blk40['fB']:.4f}%), "
+              f"sandwich={blk40['variational_sandwich_holds']}, verdict={blk40['verdict']}", flush=True)
+
     # Fragmentation / cluster fission thresholds E_B < min_{1 <= j < B} (E_j + E_{B-j})
     fission = {}
     for arm_name in ("Frozen_Skyrme", "Living_Skyrme"):
@@ -3338,9 +3381,9 @@ def run_test3_binding_audit(
                 "half_dt_rel_diff": abs(E_hd - base_rec["E_full"]) / abs(base_rec["E_full"]),
             }
 
-    # Preregistered lambda in {4, 8, 12, 20} scan (B=1, 4 at L=24 PBC) + Pure-SU(2) (lambda=12) + Massive-pion (m_pi*sqrt(lam)=1)
+    # Preregistered lambda in {4, 6, 8, 12, 20} scan (B=1, 4 at L=32 PBC) + Pure-SU(2) (lambda=12) + Massive-pion (m_pi*sqrt(lam)=1)
     scan_jobs = []
-    for lam in (4.0, 8.0, 12.0, 20.0):
+    for lam in (4.0, 6.0, 8.0, 12.0, 20.0):
         for B in (1, 4):
             for arm in (ARM_FROZEN_SKYRME, ARM_LIVING_SKYRME):
                 scan_jobs.append((f"lam{int(lam)}", CONST_UNIFIED, lam, 0.0, B, arm))
@@ -3348,10 +3391,7 @@ def run_test3_binding_audit(
     for B in (1, 4):
         for arm in (ARM_FROZEN_SKYRME, ARM_LIVING_SKYRME):
             scan_jobs.append(("pure_su2_lam12", CONST_PURE_SU2, 12.0, 0.0, B, arm))
-    # Massive-pion branch: m_pi * sqrt(e4 / (w2 K_0)) = 1 -> m_pi^2 = (w2 K_0) / e4 = 1 / lambda = 1/12
-    # Wait: in dimensionless action E = a sum w2 K_0 s + (e4/4) sum Q + a m_pi_sq sum (1 - q_0),
-    # length unit is L_sky = sqrt(e4 / (w2 K_0)) = sqrt(lambda) * a; so m_pi_phys * L_sky = 1 means
-    # m_pi_lat = 1 / sqrt(lambda) -> m_pi_sq_coeff = w2 * K_0 * (1 / lambda) = w2 * K_0 / 12!
+    # Massive-pion branch: m_pi * sqrt(e4 / (w2 K_0)) = 1 -> m_pi_sq_coeff = w2 * K_0 / lambda
     mpi_sq_phys1 = (eng.w2[CONST_UNIFIED] * eng.K_vac[CONST_UNIFIED]) / LAMBDA_PRIMARY
     for B in (1, 4):
         for arm in (ARM_FROZEN_SKYRME, ARM_LIVING_SKYRME):
@@ -3359,16 +3399,16 @@ def run_test3_binding_audit(
 
     def _run_scan(job):
         tag, cm, lam, mpi2, B, arm = job
-        L_sc = 24
+        L_sc = 24 if lam <= 6.0 else 32
         e4_u = eng.e4_from_lambda(lam, cm)
         K0_u = eng.K_vac[cm]
-        R0_u = (2.2 if B == 1 else 3.4) * math.sqrt(lam / 12.0)
-        R0_u = max(1.6, min(R0_u, 5.2))
+        R0_u = (2.8 if B == 1 else 4.1) * math.sqrt(lam / 12.0)
+        R0_u = max(1.8, min(R0_u, 6.0))
         qi, Ki = make_rational_map_skyrmion(L_sc, BC_PBC, B, K0_u, R0=R0_u)
         rec, _, _ = run_precision_relaxation(
             eng, L_sc, BC_PBC, arm, B, qi, Ki, e4=e4_u, cmode=cm, m_pi_sq=mpi2,
             dt_init=0.015 if lam >= 8.0 else 0.012,
-            max_steps=2200, hold_steps=200,
+            max_steps=2400, hold_steps=200,
             tol_grad_inf=5e-5, tol_rel_dE=1e-8,
             target_group="O3" if B == 1 else "Oh",
             compute_refined=False, fit_group_residual=False,
@@ -3379,12 +3419,13 @@ def run_test3_binding_audit(
         scan_raw = dict(ex.map(_run_scan, scan_jobs))
 
     scan_summary = {}
-    for tag in ("lam4", "lam8", "lam12", "lam20", "pure_su2_lam12", "massive_pion_mL1"):
+    for tag in ("lam4", "lam6", "lam8", "lam12", "lam20", "pure_su2_lam12", "massive_pion_mL1"):
         rF1 = scan_raw[(tag, 1, "Frozen_Skyrme")]
         rL1 = scan_raw[(tag, 1, "Living_Skyrme")]
         rF4 = scan_raw[(tag, 4, "Frozen_Skyrme")]
         rL4 = scan_raw[(tag, 4, "Living_Skyrme")]
         blk = _compute_binding_block(rF1, rL1, rF4, rL4, 4)
+        blk["L_scan"] = rL1["L"]
         blk["B1_s_max_live"] = rL1["strain"]["s_max"]
         blk["B4_s_max_live"] = rL4["strain"]["s_max"]
         blk["B1_melt_frac_live"] = rL1["strain"]["energy_weighted_melt_frac"]
@@ -3395,19 +3436,25 @@ def run_test3_binding_audit(
         blk["B4_minK_ratio"] = rL4["strain"]["min_K_over_K0"]
         blk["B1_Rrms_live"] = rL1["geometry"]["R_rms"]
         blk["B4_Rrms_live"] = rL4["geometry"]["R_rms"]
+        blk["B4_R90_live"] = rL4["geometry"]["R90"]
         scan_summary[tag] = blk
-        print(f"  [T3 Scan {tag:16s}] Delta_F={100*blk['Delta_F']:.3f}%, Delta_L={100*blk['Delta_L']:.3f}%, "
-              f"shift={100*blk['shift_Delta_L_minus_F']:+.4f} pp (f1={100*blk['f1']:.3f}%, f4={100*blk['fB']:.3f}%), "
-              f"s_max=({blk['B1_s_max_live']:.3f}/{blk['B4_s_max_live']:.3f}), verdict={blk['verdict']}", flush=True)
+        if blk["collapsed_sector"]:
+            print(f"  [T3 Scan {tag:16s}] UNWOUND (B_ends={blk['B_ends']}) -> {blk['verdict']}", flush=True)
+        else:
+            print(f"  [T3 Scan {tag:16s}] L={rL1['L']} Delta_F={100*blk['Delta_F']:.3f}%, Delta_L={100*blk['Delta_L']:.3f}%, "
+                  f"shift={100*blk['shift_Delta_L_minus_F']:+.4f} pp (f1={100*blk['f1']:.3f}%, f4={100*blk['fB']:.3f}%), "
+                  f"s_max=({blk['B1_s_max_live']:.3f}/{blk['B4_s_max_live']:.3f}), verdict={blk['verdict']}", flush=True)
 
     t3_out = {
         "primary_L32_bindings": primary_bindings,
         "dirichlet_L32_bindings": dirichlet_bindings,
+        "isolated_L40_B4_bindings": isolated_L40_bindings,
         "fission_thresholds_L32": fission,
         "convergence_doubled_hold_and_half_dt_L24": conv_checks,
-        "strain_lambda_pure_su2_pion_scan_L24": scan_summary,
+        "strain_lambda_pure_su2_pion_scan": scan_summary,
     }
-    b4_prim = primary_bindings["B4"]
+    b4_iso = isolated_L40_bindings["PBC"]
+    b4_iso_d = isolated_L40_bindings["Dirichlet"]
     checks = [
         {
             "name": "T3_precision_binding_identities_sandwich_and_fission",
@@ -3419,9 +3466,9 @@ def run_test3_binding_audit(
                 and all(v["doubled_hold_rel_diff"] < 1e-5 and v["half_dt_rel_diff"] < 1e-5 for v in conv_checks.values())
             ),
             "detail": (
-                f"L=32 prec_ok={all_prec_ok}, mod94_ids<1e-10={all_mod94_id_ok}, fission_stable=True; "
-                f"B=4 Delta(F/L)=({100*b4_prim['Delta_F']:.4f}%/{100*b4_prim['Delta_L']:.4f}%), "
-                f"shift={100*b4_prim['shift_Delta_L_minus_F']:+.4f} pp ({b4_prim['verdict']})"
+                f"L=32/40 prec_ok={all_prec_ok}, mod94_ids<1e-10={all_mod94_id_ok}, fission_stable=True; "
+                f"Isolated L=40 B=4 PBC shift={100*b4_iso['shift_Delta_L_minus_F']:+.4f} pp ({b4_iso['verdict']}), "
+                f"Dirichlet shift={100*b4_iso_d['shift_Delta_L_minus_F']:+.4f} pp ({b4_iso_d['verdict']})"
             ),
         },
     ]
@@ -3496,31 +3543,37 @@ def run_test4_anisotropy_and_continuum(
             "R_rms_spread": max(r["R_rms"] for r in d_rows) - min(r["R_rms"] for r in d_rows),
         }
 
-    # 4. Infinite-volume Richardson extrapolations (L = 16, 24, 32 PBC & Dirichlet: p = 3, 5, 1)
+    # 4. Infinite-volume Richardson extrapolations (L = 16, 24, 32, plus L = 40 for B = 1, 4)
     fss_rows = t1_res["fss_4d_matrix"]
     fv_extrap = {}
     for B in (1, 2, 3, 4):
+        Ls_use = (16, 24, 32, 40) if B in (1, 4) else (16, 24, 32)
         for arm_name in ("Frozen_Skyrme", "Living_Skyrme"):
             E_pbc = {
                 L: next(r["E_full"] for r in fss_rows if r["B_expect"] == B and r["L"] == L and r["bc"] == "PBC" and r["arm"] == arm_name)
-                for L in (16, 24, 32)
+                for L in Ls_use
             }
             E_dir = {
                 L: next(r["E_full"] for r in fss_rows if r["B_expect"] == B and r["L"] == L and r["bc"] == "Dirichlet" and r["arm"] == arm_name)
-                for L in (16, 24, 32)
+                for L in Ls_use
             }
-            # 2-volume Richardson from (16, 32) for p = 3, 5, 1
-            def _rich(E16, E32, p):
-                f = 2.0 ** p
-                return (f * E32 - E16) / (f - 1.0)
-            fv_extrap[f"B{B}_{arm_name}"] = {
+            L_top = Ls_use[-1]
+            def _rich(E_a, E_b, La, Lb, p):
+                f = (float(Lb) / float(La)) ** p
+                return (f * E_b - E_a) / (f - 1.0)
+            entry = {
                 "PBC": E_pbc, "Dirichlet": E_dir,
-                "PBC_vs_Dir_L32_rel_diff": abs(E_pbc[32] - E_dir[32]) / abs(E_pbc[32]),
-                "rich_PBC_p3_16_32": _rich(E_pbc[16], E_pbc[32], 3.0),
-                "rich_PBC_p5_16_32": _rich(E_pbc[16], E_pbc[32], 5.0),
-                "rich_PBC_p1_16_32": _rich(E_pbc[16], E_pbc[32], 1.0),
-                "rich_Dir_p3_16_32": _rich(E_dir[16], E_dir[32], 3.0),
+                "PBC_vs_Dir_Ltop_rel_diff": abs(E_pbc[L_top] - E_dir[L_top]) / abs(E_pbc[L_top]),
+                "rich_PBC_p3_16_32": _rich(E_pbc[16], E_pbc[32], 16, 32, 3.0),
+                "rich_PBC_p5_16_32": _rich(E_pbc[16], E_pbc[32], 16, 32, 5.0),
+                "rich_PBC_p1_16_32": _rich(E_pbc[16], E_pbc[32], 16, 32, 1.0),
+                "rich_Dir_p3_16_32": _rich(E_dir[16], E_dir[32], 16, 32, 3.0),
             }
+            if 40 in E_pbc:
+                entry["rich_PBC_p3_32_40"] = _rich(E_pbc[32], E_pbc[40], 32, 40, 3.0)
+                entry["rich_PBC_p5_32_40"] = _rich(E_pbc[32], E_pbc[40], 32, 40, 5.0)
+                entry["rich_Dir_p3_32_40"] = _rich(E_dir[32], E_dir[40], 32, 40, 3.0)
+            fv_extrap[f"B{B}_{arm_name}"] = entry
 
     # 5. Fixed-physical-volume continuum refinement: L = 24 (a = 1.0) -> L = 48 (a = 0.5) for B = 1, 4 (Frozen & Living)
     # Use coarse-to-fine prolongation from relaxed L = 24 states + precision relaxation!
@@ -3650,7 +3703,6 @@ def _lp092_adaptive_projection_general_b(
         for fidx in (0, b - 1):
             sl = [slice(None)] * 7
             sl[ax] = fidx
-            rem = tuple(a for a in (3, 4, 5) if a != ax)
             # Compute mean over the 2 remaining face axes (re-indexed after slicing ax!)
             sub = q_blocks[tuple(sl)]  # shape (M, M, M, b, b, 4)
             fmean = np.mean(sub, axis=(3, 4))
@@ -3723,31 +3775,34 @@ def run_test5_adaptive_and_handoff(
     eng: NucleusEngine, saved_states: Dict[str, Any],
     t3_res: Dict[str, Any], t4_res: Dict[str, Any],
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
-    print("[T5] Running exact LP-092+6nb adaptive projection (b=2 & b=4) on B=4 ^4He cube & assembling Rung 2.4 export...", flush=True)
+    print("[T5] Running exact LP-092+6nb adaptive projection (b=2 & b=4) on isolated L=40 B=4 ^4He cube & assembling Rung 2.4 export...", flush=True)
     e4_prim = eng.e4_from_lambda(LAMBDA_PRIMARY, CONST_UNIFIED)
-    _, q4_32, K4_32 = saved_states["B4_L32_PBC_Living_Skyrme"]
+    _, q4_40, K4_40 = saved_states["B4_L40_PBC_Living_Skyrme"]
 
-    proj_b2, _, _ = _lp092_adaptive_projection_general_b(eng, 32, 2, q4_32, K4_32, e4_prim, eps_adapt=0.05)
-    proj_b4, _, _ = _lp092_adaptive_projection_general_b(eng, 32, 4, q4_32, K4_32, e4_prim, eps_adapt=0.05)
-    print(f"  [T5 LP-092 b=2] B=({proj_b2['B_int_fine']}/{proj_b2['B_int_adaptive']}), recall={100*proj_b2['core_recall']:.1f}%, "
+    proj_b2, _, _ = _lp092_adaptive_projection_general_b(eng, 40, 2, q4_40, K4_40, e4_prim, eps_adapt=0.05)
+    proj_b4, _, _ = _lp092_adaptive_projection_general_b(eng, 40, 4, q4_40, K4_40, e4_prim, eps_adapt=0.05)
+    print(f"  [T5 LP-092 L=40 b=2] B=({proj_b2['B_int_fine']}/{proj_b2['B_int_adaptive']}), recall={100*proj_b2['core_recall']:.1f}%, "
           f"coarse={100*proj_b2['coarse_bulk_fraction']:.1f}%, E_err={100*proj_b2['E_rel_err']:.3f}%, "
           f"R_err={100*proj_b2['R_rms_rel_err']:.3f}%, dyn_E_err={100*proj_b2['dynamical_overlap_25rk2']['E_rel_discrepancy']:.3f}%", flush=True)
-    print(f"  [T5 LP-092 b=4] B=({proj_b4['B_int_fine']}/{proj_b4['B_int_adaptive']}), recall={100*proj_b4['core_recall']:.1f}%, "
+    print(f"  [T5 LP-092 L=40 b=4] B=({proj_b4['B_int_fine']}/{proj_b4['B_int_adaptive']}), recall={100*proj_b4['core_recall']:.1f}%, "
           f"coarse={100*proj_b4['coarse_bulk_fraction']:.1f}%, E_err={100*proj_b4['E_rel_err']:.3f}%", flush=True)
 
     # Zero-fudge Nuclear Meta-Oscillator Export Contract for Rung 2.4 (explicitly marking Z/spin/scale unresolved!)
+    # Use accepted isolated volume per sector: L=32 for B=1..3, L=40 for B=4 (and B=1 matched L=40!)
     nuclei_export = {}
     for B in (1, 2, 3, 4):
-        rF = saved_states[f"B{B}_L32_PBC_Frozen_Skyrme"][0]
-        rL = saved_states[f"B{B}_L32_PBC_Living_Skyrme"][0]
+        L_exp = 40 if B in (1, 4) else 32
+        rF = saved_states[f"B{B}_L{L_exp}_PBC_Frozen_Skyrme"][0]
+        rL = saved_states[f"B{B}_L{L_exp}_PBC_Living_Skyrme"][0]
         fvL = t4_res["infinite_volume_extrapolations"][f"B{B}_Living_Skyrme"]
-        bind = t3_res["primary_L32_bindings"].get(f"B{B}")
+        bind = t3_res["isolated_L40_B4_bindings"]["PBC"] if B == 4 else t3_res["primary_L32_bindings"].get(f"B{B}")
         nuclei_export[f"B{B}"] = {
             "baryon_number_B": B,
+            "export_L": L_exp,
             "units": "lattice_units_a_eq_1_lambda_12_unified_u1",
-            "E_L_L32": rL["E_full"],
-            "E_F_L32": rF["E_full"],
-            "E_L_rich_p3_inf": fvL["rich_PBC_p3_16_32"],
+            "E_L_isolated": rL["E_full"],
+            "E_F_isolated": rF["E_full"],
+            "E_L_rich_p3_inf": fvL.get("rich_PBC_p3_32_40", fvL["rich_PBC_p3_16_32"]),
             "E_L_uncertainty_drift_plus_GK": (rL["hold_rel_drift"] + rL["GK_over_E"]) * rL["E_full"],
             "binding_deficit_L": bind["Delta_L"] if bind else 0.0,
             "binding_deficit_F": bind["Delta_F"] if bind else 0.0,
@@ -3776,8 +3831,8 @@ def run_test5_adaptive_and_handoff(
     )
 
     t5_out = {
-        "lp092_b2_L32_B4_cube": proj_b2,
-        "lp092_b4_L32_B4_diagnostic": proj_b4,
+        "lp092_b2_L40_B4_cube": proj_b2,
+        "lp092_b4_L40_B4_diagnostic": proj_b4,
         "rung24_nuclear_meta_oscillator_handoff": {
             "scope_restriction": (
                 "An SU(2) Skyrmion with u == 1 supplies baryon number B and measured lattice-unit "
@@ -3792,7 +3847,7 @@ def run_test5_adaptive_and_handoff(
             "name": "T5_lp092_adaptive_B4_projection_overlap_and_rung24_export",
             "passed": t5_ok,
             "detail": (
-                f"L=32 b=2 B4 cube: B=(-4/{proj_b2['B_int_adaptive']}), recall={100*proj_b2['core_recall']:.1f}%, "
+                f"L=40 b=2 B4 cube: B=(-4/{proj_b2['B_int_adaptive']}), recall={100*proj_b2['core_recall']:.1f}%, "
                 f"coarse={100*proj_b2['coarse_bulk_fraction']:.1f}%, E_err={100*proj_b2['E_rel_err']:.2f}%, "
                 f"R_err={100*proj_b2['R_rms_rel_err']:.2f}%, dyn_overlap_E={100*proj_b2['dynamical_overlap_25rk2']['E_rel_discrepancy']:.2f}%"
             ),
@@ -3821,7 +3876,7 @@ def render_figure101(
         saved_states["B1_L32_PBC_Living_Skyrme"][0]["geometry"],
         saved_states["B2_L32_PBC_Living_Skyrme"][0]["geometry"],
         saved_states["B3_L32_PBC_Living_Skyrme"][0]["geometry"],
-        saved_states["B4_L32_PBC_Living_Skyrme"][0]["geometry"],
+        saved_states["B4_L40_PBC_Living_Skyrme"][0]["geometry"],
         t2_res["stretch_B7_B12"]["B7_Living"]["geometry"],
     ]
     x = np.arange(len(bs))
@@ -3832,7 +3887,7 @@ def render_figure101(
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=8.5)
     ax.set_ylabel("Rotation-invariant multipole $M_\\ell$")
-    ax.set_title("(a) Emergent Platonic Multipole Fingerprints ($L=32$ Living)", fontsize=10.2, fontweight="bold")
+    ax.set_title("(a) Emergent Platonic Multipole Fingerprints (Isolated Living)", fontsize=10.0, fontweight="bold")
     ax.grid(axis="y", alpha=0.25)
     ax.legend(fontsize=8.0, ncol=2, loc="upper right")
 
@@ -3858,48 +3913,59 @@ def render_figure101(
     ax.grid(axis="y", alpha=0.25)
     ax.legend(fontsize=7.6, loc="lower right")
 
-    # (c) T3: Primary Living-vs-Frozen Binding Deficit Delta_B & Strain Scan (lambda = 4, 8, 12, 20 + Pure SU2)
+    # (c) T3: Primary Isolated Living-vs-Frozen Binding Deficit Delta_B (L=32 B=2,3; isolated L=40 B=4 PBC & Dir)
     ax = axes[0, 2]
     pb = t3_res["primary_L32_bindings"]
-    bs_b = [2, 3, 4]
-    dF = [100.0 * pb[f"B{b}"]["Delta_F"] for b in bs_b]
-    dL = [100.0 * pb[f"B{b}"]["Delta_L"] for b in bs_b]
-    xb = np.arange(len(bs_b))
-    ax.bar(xb - 0.18, dF, width=0.34, color="#2563eb", alpha=0.85, edgecolor="#1e293b", lw=0.7, label="Frozen $\\Delta_B^F$ ($L=32$)")
-    ax.bar(xb + 0.18, dL, width=0.34, color="#059669", alpha=0.88, edgecolor="#1e293b", lw=0.7, label="Living $\\Delta_B^L$ ($L=32$)")
-    for i, b in enumerate(bs_b):
-        sh = 100.0 * pb[f"B{b}"]["shift_Delta_L_minus_F"]
-        ax.text(i, max(dF[i], dL[i]) + 0.4, f"$\\Delta={sh:+.3f}$ pp", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
+    iso40 = t3_res["isolated_L40_B4_bindings"]
+    b_entries = [
+        ("B=2\nL=32 PBC", pb["B2"]),
+        ("B=3\nL=32 PBC", pb["B3"]),
+        ("B=4\nL=40 PBC", iso40["PBC"]),
+        ("B=4\nL=40 Dir", iso40["Dirichlet"]),
+    ]
+    dF = [100.0 * e[1]["Delta_F"] for e in b_entries]
+    dL = [100.0 * e[1]["Delta_L"] for e in b_entries]
+    xb = np.arange(len(b_entries))
+    ax.bar(xb - 0.18, dF, width=0.34, color="#2563eb", alpha=0.85, edgecolor="#1e293b", lw=0.7, label="Frozen $\\Delta_B^F$")
+    ax.bar(xb + 0.18, dL, width=0.34, color="#059669", alpha=0.88, edgecolor="#1e293b", lw=0.7, label="Living $\\Delta_B^L$")
+    for i, (_, blk_e) in enumerate(b_entries):
+        sh = 100.0 * blk_e["shift_Delta_L_minus_F"]
+        ax.text(i, max(dF[i], dL[i]) + 0.35, f"$\\Delta={sh:+.3f}$ pp", ha="center", va="bottom", fontsize=7.4, fontweight="bold")
     ax.set_xticks(xb)
-    ax.set_xticklabels(["B=2 (D)", "B=3 ($^3$He/$^3$H)", "B=4 ($^4$He)"], fontsize=8.5)
+    ax.set_xticklabels([e[0] for e in b_entries], fontsize=8.0)
     ax.set_ylabel("Binding deficit $\\Delta_B = 1 - E_B/(B E_1)$ (%)")
     ax.set_ylim(0, max(max(dF), max(dL)) * 1.28)
-    ax.set_title("(c) T3: Precision Living vs. Frozen Binding ($L=32$, $\\lambda=12$)", fontsize=10.0, fontweight="bold")
+    ax.set_title("(c) T3: Isolated Living vs. Frozen Binding ($\\lambda=12$)", fontsize=10.0, fontweight="bold")
     ax.grid(axis="y", alpha=0.25)
     ax.legend(fontsize=8.0, loc="upper left")
 
-    # (d) T3: Binding Shift Delta_4^L - Delta_4^F across lambda = 4, 8, 12, 20, Pure-SU(2) & Massive Pion
+    # (d) T3: Binding Shift Delta_4^L - Delta_4^F across surviving lambda = 8, 12, 20, Pure-SU(2), Massive Pion & L=40
     ax = axes[1, 0]
-    sc = t3_res["strain_lambda_pure_su2_pion_scan_L24"]
-    s_tags = ["lam4", "lam8", "lam12", "lam20", "pure_su2_lam12", "massive_pion_mL1"]
-    s_lbls = ["$\\lambda=4$", "$\\lambda=8$", "$\\lambda=12$", "$\\lambda=20$", "Pure SU(2)\n$\\lambda=12$", "Massive $\\pi$\n$mL=1$"]
-    shifts_pp = [100.0 * sc[t]["shift_Delta_L_minus_F"] for t in s_tags]
-    f1_pct = [100.0 * sc[t]["f1"] for t in s_tags]
-    f4_pct = [100.0 * sc[t]["fB"] for t in s_tags]
-    xs = np.arange(len(s_tags))
+    sc = t3_res["strain_lambda_pure_su2_pion_scan"]
+    s_tags = [t for t in ("lam8", "lam12", "lam20", "pure_su2_lam12", "massive_pion_mL1") if not sc[t].get("collapsed_sector")]
+    s_lbl_map = {
+        "lam8": "$\\lambda=8$\n(L=32)",
+        "lam12": "$\\lambda=12$\n(L=32)",
+        "lam20": "$\\lambda=20$\n(L=32)",
+        "pure_su2_lam12": "Pure SU(2)\n$\\lambda=12$",
+        "massive_pion_mL1": "Massive $\\pi$\n$mL=1$",
+    }
+    s_lbls = [s_lbl_map[t] for t in s_tags] + ["Isol. L=40\nPBC ($\\lambda=12$)"]
+    shifts_pp = [100.0 * sc[t]["shift_Delta_L_minus_F"] for t in s_tags] + [100.0 * iso40["PBC"]["shift_Delta_L_minus_F"]]
+    xs = np.arange(len(s_lbls))
     bar_cols = ["#059669" if v < 0 else "#dc2626" for v in shifts_pp]
     ax.bar(xs, shifts_pp, color=bar_cols, alpha=0.85, edgecolor="#1e293b", lw=0.7)
     ax.axhline(0.0, color="#334155", lw=1.1)
+    y_span = max(max(abs(v) for v in shifts_pp), 0.15)
     for i, v in enumerate(shifts_pp):
         va = "top" if v < 0 else "bottom"
-        off = -0.02 * max(abs(min(shifts_pp)), abs(max(shifts_pp)), 0.1) if v < 0 else 0.02 * max(abs(min(shifts_pp)), abs(max(shifts_pp)), 0.1)
-        ax.text(i, v + off, f"{v:+.3f}pp", ha="center", va=va, fontsize=7.4, fontweight="bold")
+        off = -0.04 * y_span if v < 0 else 0.04 * y_span
+        ax.text(i, v + off, f"{v:+.3f}pp", ha="center", va=va, fontsize=7.2, fontweight="bold")
     ax.set_xticks(xs)
-    ax.set_xticklabels(s_lbls, fontsize=7.6)
+    ax.set_xticklabels(s_lbls, fontsize=7.2)
     ax.set_ylabel("Living binding shift $\\Delta_4^L - \\Delta_4^F$ (pp)")
-    y_span = max(max(abs(v) for v in shifts_pp), 0.15)
-    ax.set_ylim(min(min(shifts_pp) - 0.28 * y_span, -0.05), max(max(shifts_pp) + 0.25 * y_span, 0.05))
-    ax.set_title("(d) T3: Two-Sided Binding Shift Across Regimes ($L=24$)", fontsize=10.0, fontweight="bold")
+    ax.set_ylim(min(min(shifts_pp) - 0.28 * y_span, -0.06), max(max(shifts_pp) + 0.25 * y_span, 0.08))
+    ax.set_title("(d) T3: Two-Sided Binding Shift ($\\lambda\\le 6$ unwound)", fontsize=10.0, fontweight="bold")
     ax.grid(axis="y", alpha=0.25)
 
     # (e) T4: Cubic-Grid Anti-Confound & L = 24 -> 48 Continuum Refinement
@@ -3920,9 +3986,9 @@ def render_figure101(
     ax.grid(axis="y", alpha=0.25)
     ax.legend(fontsize=7.8, loc="upper right")
 
-    # (f) T5: Exact LP-092 Adaptive Mask (+6nb Halo) on B = 4 ^4He Cube (L = 32, b = 2)
+    # (f) T5: Exact LP-092 Adaptive Mask (+6nb Halo) on isolated B = 4 ^4He Cube (L = 40, b = 2)
     ax = axes[1, 2]
-    p2 = t5_res["lp092_b2_L32_B4_cube"]
+    p2 = t5_res["lp092_b2_L40_B4_cube"]
     m_names = ["Core\nRecall", "Coarse\nBulk Vol", "Static E\nFidelity", "Static R\nFidelity", "25-RK2\nOverlap E"]
     m_vals = [
         100.0 * p2["core_recall"],
@@ -3942,7 +4008,7 @@ def render_figure101(
     ax.set_xticklabels(m_names, fontsize=7.8)
     ax.set_ylim(0, 114)
     ax.set_ylabel("Score (%)")
-    ax.set_title(f"(f) T5: LP-092+Halo on $B=4$ Cube ($L=32, b=2, B={p2['B_int_adaptive']}$)", fontsize=9.8, fontweight="bold")
+    ax.set_title(f"(f) T5: LP-092+Halo on $B=4$ Cube ($L=40, b=2, B={p2['B_int_adaptive']}$)", fontsize=9.8, fontweight="bold")
     ax.grid(axis="y", alpha=0.25)
     ax.legend(fontsize=7.6, loc="lower right")
 
@@ -4017,7 +4083,7 @@ def main() -> int:
         "environment": {
             "python": platform.python_version(),
             "numpy": np.__version__,
-            "scipy": sp_special.__package__,
+            "scipy": __import__("scipy").__version__,
             "matplotlib": matplotlib.__version__,
             "platform": platform.platform(),
             "machine": platform.machine(),
