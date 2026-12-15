@@ -1,0 +1,601 @@
+{
+  "experiment": "EXP-LP-098A",
+  "title": "Finkelstein-Rubinstein Z_2 Framed 2-Skyrmion Exchange, Positive Control & OS-Positive Alternating Transfer Audit",
+  "lean_module": "Foundation/Rung2_Matter_3D/LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.lean",
+  "lean_module_sha256": "72fbfe408b7f0c84a5335d4793f1664d110b5a017649f6d5866ce46afe5007e4",
+  "script_relpath": "experiments/lattice_physics/exp_lp098a_fr_exchange_and_os_transfer.py",
+  "script_sha256": "c985ff072eca4d866577e2dbaf349537ae06de6e70f203907685fdb438d6dc11",
+  "git_head": "d831ac36026371ea3c41fe24b7317c841f9dd284",
+  "git_worktree_dirty": false,
+  "constants": {
+    "R_LAT": 6.0,
+    "ETA_CLR": 1.0,
+    "K_VAC": 2.0253735107373956
+  },
+  "part_a1": {
+    "q8_comm_err": 0.0,
+    "so3_comm_err": 0.0,
+    "so3_neg1_err": 0.0,
+    "q8_scalar_chars": [
+      {
+        "chi_i": 1.0,
+        "chi_k": 1.0,
+        "chi_neg1": 1.0,
+        "hom_err": 0.0
+      },
+      {
+        "chi_i": 1.0,
+        "chi_k": -1.0,
+        "chi_neg1": 1.0,
+        "hom_err": 0.0
+      },
+      {
+        "chi_i": -1.0,
+        "chi_k": 1.0,
+        "chi_neg1": 1.0,
+        "hom_err": 0.0
+      },
+      {
+        "chi_i": -1.0,
+        "chi_k": -1.0,
+        "chi_neg1": 1.0,
+        "hom_err": 0.0
+      }
+    ],
+    "based_s3_homotopy": {
+      "max_unit_norm_err": 2.220446049250313e-16,
+      "max_s0_err": 0.0,
+      "max_s1_err": 1.2246467991473532e-16,
+      "max_t0_err": 2.220446049250313e-16,
+      "max_t1_err": 3.186282727631976e-16,
+      "spin_2pi_minus1_err": 1.2246467991473532e-16
+    },
+    "gamma_N_classification": {
+      "N2": {
+        "group_order": 8,
+        "n_characters": 4,
+        "n_FR_compatible": 2,
+        "n_spin_half_FR": 1,
+        "all_hom_ok": true,
+        "characters": [
+          {
+            "b_flip": false,
+            "b_swap": false,
+            "hom_ok": true,
+            "chi_flip0": 1,
+            "chi_swap01": 1,
+            "satisfies_FR_id": true,
+            "is_spin_half_FR": false
+          },
+          {
+            "b_flip": false,
+            "b_swap": true,
+            "hom_ok": true,
+            "chi_flip0": 1,
+            "chi_swap01": -1,
+            "satisfies_FR_id": false,
+            "is_spin_half_FR": false
+          },
+          {
+            "b_flip": true,
+            "b_swap": false,
+            "hom_ok": true,
+            "chi_flip0": -1,
+            "chi_swap01": 1,
+            "satisfies_FR_id": false,
+            "is_spin_half_FR": false
+          },
+          {
+            "b_flip": true,
+            "b_swap": true,
+            "hom_ok": true,
+            "chi_flip0": -1,
+            "chi_swap01": -1,
+            "satisfies_FR_id": true,
+            "is_spin_half_FR": true
+          }
+        ]
+      },
+      "N3": {
+        "group_order": 48,
+        "n_characters": 4,
+        "n_FR_compatible": 2,
+        "n_spin_half_FR": 1,
+        "all_hom_ok": true,
+        "characters": [
+          {
+            "b_flip": false,
+            "b_swap": false,
+            "hom_ok": true,
+            "chi_flip0": 1,
+            "chi_swap01": 1,
+            "satisfies_FR_id": true,
+            "is_spin_half_FR": false
+          },
+          {
+            "b_flip": false,
+            "b_swap": true,
+            "hom_ok": true,
+            "chi_flip0": 1,
+            "chi_swap01": -1,
+            "satisfies_FR_id": false,
+            "is_spin_half_FR": false
+          },
+          {
+            "b_flip": true,
+            "b_swap": false,
+            "hom_ok": true,
+            "chi_flip0": -1,
+            "chi_swap01": 1,
+            "satisfies_FR_id": false,
+            "is_spin_half_FR": false
+          },
+          {
+            "b_flip": true,
+            "b_swap": true,
+            "hom_ok": true,
+            "chi_flip0": -1,
+            "chi_swap01": -1,
+            "satisfies_FR_id": true,
+            "is_spin_half_FR": true
+          }
+        ]
+      }
+    },
+    "gate_A01_pass": true
+  },
+  "part_a2": {
+    "lattice_L": 29,
+    "disjoint_sep": 12.0,
+    "disjoint_R_cut": 5.5,
+    "path_A": {
+      "path": "Path_A_attractive_exchange",
+      "perm_sgn": -1,
+      "lifted_frame_flips": [
+        1,
+        1
+      ],
+      "chi_FR": -1,
+      "field_closure_max_err": 1.3218183103392464e-15,
+      "disjoint_product_comm_err": 0.0,
+      "max_frame_step_jump": 0.06939217050794093,
+      "baryon_degrees_sampled": [
+        2.0005490738286857,
+        2.000549358323251,
+        2.0005490738286857,
+        2.000549361527023,
+        2.0005490738286857
+      ],
+      "baryon_max_err_vs_2": 0.0005493615270228958,
+      "max_relQ_re_err": 1.1102230246251565e-16,
+      "max_perp_err": 1.7763568394002505e-15,
+      "E_frozen_sampled": [
+        543.6804325582468,
+        543.4955050919078,
+        543.6804325582466,
+        543.4955050919078,
+        543.6804325582466
+      ],
+      "E_living_sampled": [
+        463.0517177564749,
+        462.85529139405014,
+        463.0517177564749,
+        462.85529139405014,
+        463.0517177564749
+      ],
+      "E_frozen_rel_anisotropy": 0.00034018629176024874,
+      "E_living_rel_anisotropy": 0.00042427160972040035,
+      "living_lower_than_frozen": true
+    },
+    "path_B_control": {
+      "path": "Path_B_positive_control",
+      "perm_sgn": -1,
+      "lifted_frame_flips": [
+        -1,
+        1
+      ],
+      "chi_FR": 1,
+      "field_closure_max_err": 1.3065773236608868e-15,
+      "disjoint_product_comm_err": 0.0,
+      "max_frame_step_jump": 0.049082457045824715,
+      "baryon_degrees_sampled": [
+        2.0005490738286857,
+        2.0005493615270233,
+        2.0005490738286857,
+        2.000549358323251,
+        2.0005490738286857
+      ],
+      "baryon_max_err_vs_2": 0.0005493615270233398,
+      "max_relQ_re_err": 0.0,
+      "max_perp_err": 0.0,
+      "E_frozen_sampled": [
+        543.6804325582468,
+        543.495505091908,
+        543.6804325582468,
+        543.495505091908,
+        543.6804325582467
+      ],
+      "E_living_sampled": [
+        463.0517177564749,
+        462.8552913940502,
+        463.0517177564749,
+        462.85529139405014,
+        463.0517177564749
+      ],
+      "E_frozen_rel_anisotropy": 0.00034018629176003966,
+      "E_living_rel_anisotropy": 0.00042427160972040035,
+      "living_lower_than_frozen": true
+    },
+    "path_A2_double": {
+      "path": "Path_A2_double_exchange",
+      "perm_sgn": 1,
+      "lifted_frame_flips": [
+        1,
+        1
+      ],
+      "chi_FR": 1,
+      "field_closure_max_err": 1.8617401493052207e-15,
+      "disjoint_product_comm_err": 0.0,
+      "max_frame_step_jump": 0.06939217050794111,
+      "baryon_degrees_sampled": [
+        2.0005490738286857,
+        2.0005490738286857,
+        2.0005490738286857,
+        2.0005490738286857,
+        2.0005490738286857
+      ],
+      "baryon_max_err_vs_2": 0.0005490738286857422,
+      "max_relQ_re_err": 1.1102230246251565e-16,
+      "max_perp_err": 1.7763568394002505e-15,
+      "E_frozen_sampled": [
+        543.6804325582468,
+        543.6804325582466,
+        543.6804325582466,
+        543.6804325582466,
+        543.6804325582468
+      ],
+      "E_living_sampled": [
+        463.0517177564749,
+        463.0517177564749,
+        463.0517177564749,
+        463.0517177564749,
+        463.0517177564749
+      ],
+      "E_frozen_rel_anisotropy": 4.1821198966705976e-16,
+      "E_living_rel_anisotropy": 0.0,
+      "living_lower_than_frozen": true
+    },
+    "overlapping_interacting_comparison": {
+      "R_cut": 7.5,
+      "sep": 9.0,
+      "noncommuting_order_diff_max": 0.8482099958603769,
+      "B_initial": 2.0000793940948993,
+      "B_after_20_living_steps": 2.0000674714185145,
+      "B_after_20_frozen_steps": 2.0000725983798158,
+      "E_frozen_initial": 730.3594451884153,
+      "E_frozen_after_20_steps": 487.33955695500373,
+      "E_living_initial": 672.4792758460071,
+      "E_living_after_20_steps": 480.08153465600697,
+      "E_living_monotone_descent": true,
+      "E_frozen_monotone_descent": true,
+      "note": "Overlapping ordered quaternion products U1*U2 != U2*U1; compact disjoint supports certify exact loop closure while matched 20-step Frozen vs. Living relaxation demonstrates living CliffordCLR energy descent at B=2."
+    },
+    "cork_harland_rational_map": {
+      "attractive_resultant_winding": 1.0,
+      "attractive_FR_sign": -1,
+      "control_resultant_winding": 0.0,
+      "control_FR_sign": 1
+    },
+    "gate_A02_pass": true
+  },
+  "part_a3_a4": {
+    "arms": {
+      "frozen": {
+        "K_bond": [
+          2.0253735107373956,
+          2.0253735107373956
+        ],
+        "cond_el": [
+          1.0,
+          1.0
+        ],
+        "v_eff": [
+          -3.4499999999999997,
+          -2.3,
+          -1.15
+        ],
+        "single_particle_evals": [
+          -3.180135151141269,
+          -1.6578550901067368,
+          -0.6620097587519912
+        ],
+        "per_N": {
+          "N1": {
+            "N": 1,
+            "M": 6,
+            "wedge_dim": 6,
+            "gram_rel_err": 0.0,
+            "det_rel_err": 1.7025556250369996e-18,
+            "pauli_free_max": 0.0,
+            "pauli_int_max": 0.0,
+            "lam_min_free": 1.3470329938357644,
+            "lam_max_free": 4.18313438334889,
+            "lam_top_exact": 4.18313438334889,
+            "boson_lam_free": 4.18313438334889,
+            "free_degeneracy_mult": 2,
+            "free_ground_overlap": 0.9999999999999865,
+            "free_slater_rel_gap": 9.342241220450433e-15,
+            "E_fermi_free": -3.1801351511412697,
+            "E_boson_free": -3.1801351511412697,
+            "lam_min_int": 1.3470329938357644,
+            "lam_max_int_ED": 4.18313438334889,
+            "lam_slater_int": 4.183134383348889,
+            "E_ED_int": -3.1801351511412697,
+            "E_slater_int": -3.180135151141269,
+            "E_boson_int": -3.1801351511412697,
+            "E_corr_int": -4.440892098500626e-16,
+            "int_slater_fidelity": 1.0000000000000004,
+            "variational_bound_ok": true
+          },
+          "N2": {
+            "N": 2,
+            "M": 6,
+            "wedge_dim": 15,
+            "gram_rel_err": 6.763331436893234e-16,
+            "det_rel_err": 2.1388598768068846e-16,
+            "pauli_free_max": 0.0,
+            "pauli_int_max": 0.0,
+            "lam_min_free": 1.814497886482164,
+            "lam_max_free": 17.498613269155697,
+            "lam_top_exact": 17.4986132691557,
+            "boson_lam_free": 17.4986132691557,
+            "free_degeneracy_mult": 1,
+            "free_ground_overlap": 0.9999999999999989,
+            "free_slater_rel_gap": 1.2181697912243483e-15,
+            "E_fermi_free": -6.360270302282539,
+            "E_boson_free": -6.360270302282539,
+            "lam_min_int": 1.494809051921575,
+            "lam_max_int_ED": 10.185940534374572,
+            "lam_slater_int": 10.184468320056686,
+            "E_ED_int": -5.157796423264857,
+            "E_slater_int": -5.1574752134745045,
+            "E_boson_int": -5.157796423264857,
+            "E_corr_int": -0.0003212097903526612,
+            "int_slater_fidelity": 0.9997890237638399,
+            "variational_bound_ok": true
+          },
+          "N3": {
+            "N": 3,
+            "M": 6,
+            "wedge_dim": 20,
+            "gram_rel_err": 7.546001899650269e-16,
+            "det_rel_err": 2.17927120004736e-16,
+            "pauli_free_max": 0.0,
+            "pauli_int_max": 0.0,
+            "lam_min_free": 3.82609068648301,
+            "lam_max_free": 36.89796596307187,
+            "lam_top_exact": 36.89796596307189,
+            "boson_lam_free": 73.19905082713034,
+            "free_degeneracy_mult": 2,
+            "free_ground_overlap": 0.9999999999999991,
+            "free_slater_rel_gap": 9.628481099354146e-16,
+            "E_fermi_free": -8.018125392389276,
+            "E_boson_free": -9.540405453423809,
+            "lam_min_int": 2.0861539179573088,
+            "lam_max_int_ED": 11.307579311240977,
+            "lam_slater_int": 11.306451371283986,
+            "E_ED_int": -5.389940525297376,
+            "E_slater_int": -5.389718845821035,
+            "E_boson_int": -6.015205220091098,
+            "E_corr_int": -0.00022167947634166296,
+            "int_slater_fidelity": 0.9998380176933911,
+            "variational_bound_ok": true
+          },
+          "N4": {
+            "N": 4,
+            "M": 6,
+            "wedge_dim": 15,
+            "gram_rel_err": 1.9481290339052856e-15,
+            "det_rel_err": 4.551618522160049e-16,
+            "pauli_free_max": 0.0,
+            "pauli_int_max": 0.0,
+            "lam_min_free": 8.067780100627829,
+            "lam_max_free": 77.803873442464,
+            "lam_top_exact": 77.80387344246401,
+            "boson_lam_free": 306.20146634347196,
+            "free_degeneracy_mult": 1,
+            "free_ground_overlap": 0.9999999999999976,
+            "free_slater_rel_gap": 1.0958982441184709e-15,
+            "E_fermi_free": -9.675980482496012,
+            "E_boson_free": -12.720540604565079,
+            "lam_min_int": 2.144452237882346,
+            "lam_max_int_ED": 10.1640243939061,
+            "lam_slater_int": 10.144565627129841,
+            "E_ED_int": -5.153009923300341,
+            "E_slater_int": -5.1487514575835895,
+            "E_boson_int": -5.997679253501061,
+            "E_corr_int": -0.0042584657167514806,
+            "int_slater_fidelity": 0.996103104778816,
+            "variational_bound_ok": true
+          }
+        },
+        "addition_energies_fermi_int": [
+          -3.1801351511412697,
+          -1.9776612721235876,
+          -0.23214410203251923,
+          0.23693060199703542
+        ],
+        "addition_energies_boson_int": [
+          -3.1801351511412697,
+          -1.9776612721235876,
+          -0.8574087968262409,
+          0.017525966590037356
+        ],
+        "closed_shell_gap_N2_fermi": 1.7455171700910683,
+        "closed_shell_gap_N2_boson": 1.1202524752973466,
+        "pauli_jump_exceeds_boson": true
+      },
+      "living_clr": {
+        "K_bond": [
+          1.474043284795282,
+          1.876019353759881
+        ],
+        "cond_el": [
+          1.177483394603635,
+          1.063394637610674
+        ],
+        "v_eff": [
+          -3.208101562212991,
+          -2.2314423538790056,
+          -1.1499999999999997
+        ],
+        "single_particle_evals": [
+          -3.0031953961007956,
+          -1.717831923934016,
+          -0.7106838138288643
+        ],
+        "per_N": {
+          "N1": {
+            "N": 1,
+            "M": 6,
+            "wedge_dim": 6,
+            "gram_rel_err": 0.0,
+            "det_rel_err": 1.169273204322984e-16,
+            "pauli_free_max": 0.0,
+            "pauli_int_max": 0.0,
+            "lam_min_free": 1.3768629904646728,
+            "lam_max_free": 3.862976221613154,
+            "lam_top_exact": 3.862976221613154,
+            "boson_lam_free": 3.862976221613154,
+            "free_degeneracy_mult": 2,
+            "free_ground_overlap": 0.9999999999999984,
+            "free_slater_rel_gap": 1.8393660612888323e-15,
+            "E_fermi_free": -3.003195396100797,
+            "E_boson_free": -3.003195396100797,
+            "lam_min_int": 1.3768629904646728,
+            "lam_max_int_ED": 3.862976221613154,
+            "lam_slater_int": 3.8629762216131396,
+            "E_ED_int": -3.003195396100797,
+            "E_slater_int": -3.0031953961007885,
+            "E_boson_int": -3.003195396100797,
+            "E_corr_int": -8.43769498715119e-15,
+            "int_slater_fidelity": 0.9999999999999957,
+            "variational_bound_ok": true
+          },
+          "N2": {
+            "N": 2,
+            "M": 6,
+            "wedge_dim": 15,
+            "gram_rel_err": 3.181477102788833e-16,
+            "det_rel_err": 1.2314641256961367e-16,
+            "pauli_free_max": 0.0,
+            "pauli_int_max": 0.0,
+            "lam_min_free": 1.8957516945113404,
+            "lam_max_free": 14.922585288748628,
+            "lam_top_exact": 14.922585288748635,
+            "boson_lam_free": 14.922585288748637,
+            "free_degeneracy_mult": 1,
+            "free_ground_overlap": 0.9999999999999987,
+            "free_slater_rel_gap": 8.332670000001373e-16,
+            "E_fermi_free": -6.006390792201591,
+            "E_boson_free": -6.006390792201593,
+            "lam_min_int": 1.5645743077854786,
+            "lam_max_int_ED": 8.956120151329383,
+            "lam_slater_int": 8.95541604594113,
+            "E_ED_int": -4.8718602541828195,
+            "E_slater_int": -4.871685542351949,
+            "E_boson_int": -4.8718602541828195,
+            "E_corr_int": -0.00017471183087014452,
+            "int_slater_fidelity": 0.9998730285603409,
+            "variational_bound_ok": true
+          },
+          "N3": {
+            "N": 3,
+            "M": 6,
+            "wedge_dim": 20,
+            "gram_rel_err": 4.669387274696059e-16,
+            "det_rel_err": 3.4986052306268683e-16,
+            "pauli_free_max": 0.0,
+            "pauli_int_max": 0.0,
+            "lam_min_free": 4.106782183810518,
+            "lam_max_free": 32.32691685185207,
+            "lam_top_exact": 32.32691685185209,
+            "boson_lam_free": 57.64559213543025,
+            "free_degeneracy_mult": 2,
+            "free_ground_overlap": 0.9999999999999984,
+            "free_slater_rel_gap": 1.318794623718145e-15,
+            "E_fermi_free": -7.724222716135607,
+            "E_boson_free": -9.009586188302391,
+            "lam_min_int": 2.259989244857168,
+            "lam_max_int_ED": 10.194333655101826,
+            "lam_slater_int": 10.19373575350328,
+            "E_ED_int": -5.15962675982215,
+            "E_slater_int": -5.159496421809979,
+            "E_boson_int": -5.66796666750921,
+            "E_corr_int": -0.00013033801217154917,
+            "int_slater_fidelity": 0.9998947196763982,
+            "variational_bound_ok": true
+          },
+          "N4": {
+            "N": 4,
+            "M": 6,
+            "wedge_dim": 15,
+            "gram_rel_err": 1.7307598740825727e-15,
+            "det_rel_err": 4.969790960353951e-16,
+            "pauli_free_max": 0.0,
+            "pauli_int_max": 0.0,
+            "lam_min_free": 8.896555363286053,
+            "lam_max_free": 70.0300606714905,
+            "lam_top_exact": 70.03006067149047,
+            "boson_lam_free": 222.68355169997727,
+            "free_degeneracy_mult": 1,
+            "free_ground_overlap": 0.999999999999994,
+            "free_slater_rel_gap": 3.652651196085159e-15,
+            "E_fermi_free": -9.442054640069625,
+            "E_boson_free": -12.012781584403188,
+            "lam_min_int": 2.393265967878933,
+            "lam_max_int_ED": 9.3287284580922,
+            "lam_slater_int": 9.3076988776043,
+            "E_ED_int": -4.962441600589475,
+            "E_slater_int": -4.957426431096152,
+            "E_boson_int": -5.621386014067269,
+            "E_corr_int": -0.005015169493322702,
+            "int_slater_fidelity": 0.9950156757622076,
+            "variational_bound_ok": true
+          }
+        },
+        "addition_energies_fermi_int": [
+          -3.003195396100797,
+          -1.8686648580820227,
+          -0.2877665056393308,
+          0.1971851592326752
+        ],
+        "addition_energies_boson_int": [
+          -3.003195396100797,
+          -1.8686648580820227,
+          -0.7961064133263909,
+          0.04658065344194107
+        ],
+        "closed_shell_gap_N2_fermi": 1.5808983524426918,
+        "closed_shell_gap_N2_boson": 1.0725584447556318,
+        "pauli_jump_exceeds_boson": true
+      }
+    },
+    "gate_A03_pass": true,
+    "gate_A04_pass": true
+  },
+  "gates": {
+    "A01_algebra_homotopy_gammaN": true,
+    "A02_3d_framed_exchange_control_and_resultant": true,
+    "A03_os_transfer_gram_det_psd_pauli_free_overlap": true,
+    "A04_interacting_ed_vs_slater_variational_bound": true
+  },
+  "summary": {
+    "gates_passed": 4,
+    "gates_total": 4,
+    "all_passed": true,
+    "elapsed_seconds": 5.947466541998438
+  },
+  "figure_relpath": "experiments/lattice_physics/figures/fig108_exp_lp098a_fr_exchange_and_os_transfer.png",
+  "figure_sha256": "19644d2f9c734c0d938265b732acbccf80035563dff3d5f3405537e10941946e"
+}
