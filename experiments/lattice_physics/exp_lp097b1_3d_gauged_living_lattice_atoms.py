@@ -126,7 +126,7 @@ def k_eq_vec(s: np.ndarray) -> np.ndarray:
 
 
 def int_phi_tail_vec(K: np.ndarray) -> np.ndarray:
-    """Exact int_K^{K_vac} (1 - phi_slope(u)) du via CubicSpline antiderivative (< 1e-13 error)."""
+    """Exact int_K^{K_vac} (1 - phi_slope(u)) du via CubicSpline antiderivative (< 1e-11 accuracy)."""
     K_arr = np.clip(np.asarray(K, dtype=np.float64), 0.0, K_VAC)
     return np.maximum(0.0, _INT_0_TO_KVAC - _INT_FROM_0_SPL(K_arr))
 
@@ -175,44 +175,79 @@ def solve_poisson_dirichlet_dst1(rho: np.ndarray, a: float, lam3: Optional[np.nd
     return idstn(phi_hat, type=1, norm="ortho")
 
 
-def solve_poisson_open_monopole_3d(
-    rho: np.ndarray,
+def compute_open_monopole_harmonic_lift(
+    N: int,
     a: float,
     L_box: float,
     center: Tuple[float, float, float] = (0.0, 0.0, 0.0),
     lam3: Optional[np.ndarray] = None,
 ) -> np.ndarray:
     """
-    Solve exact 7-point 3D discrete lattice Gauss's law (-Delta_a) phi = 4 * pi * rho
-    with physical open-space Coulomb multipole boundary phi|_dOmega = Q / |r - r_c|
-    on the 6 faces of [-L/2, L/2]^3 (zero grounded-metal-box image artifact!).
-    For orthogonal transition densities (Q = 0), reduces identically to Dirichlet DST-I.
+    Precompute the exact discrete harmonic boundary lift b(x) solving (-Delta_a) b = 0 inside
+    with b|_dOmega = 1 / |r - r_c| on the 6 faces of [-L/2, L/2]^3.
+    """
+    if lam3 is None:
+        lam3 = dst1_3d_eigs(N, a)
+    rhs = np.zeros((N, N, N), dtype=np.float64)
+    inv_a2 = 1.0 / (a * a)
+    cs = -0.5 * L_box + np.arange(1, N + 1, dtype=np.float64) * a
+    cx, cy, cz = center
+    Y2, Z2 = np.meshgrid(cs - cy, cs - cz, indexing="ij")
+    X2, Z2b = np.meshgrid(cs - cx, cs - cz, indexing="ij")
+    X2c, Y2c = np.meshgrid(cs - cx, cs - cy, indexing="ij")
+    half = 0.5 * L_box
+    rhs[0, :, :] += inv_a2 / np.sqrt((-half - cx) ** 2 + Y2 ** 2 + Z2 ** 2)
+    rhs[-1, :, :] += inv_a2 / np.sqrt((half - cx) ** 2 + Y2 ** 2 + Z2 ** 2)
+    rhs[:, 0, :] += inv_a2 / np.sqrt(X2 ** 2 + (-half - cy) ** 2 + Z2b ** 2)
+    rhs[:, -1, :] += inv_a2 / np.sqrt(X2 ** 2 + (half - cy) ** 2 + Z2b ** 2)
+    rhs[:, :, 0] += inv_a2 / np.sqrt(X2c ** 2 + Y2c ** 2 + (-half - cz) ** 2)
+    rhs[:, :, -1] += inv_a2 / np.sqrt(X2c ** 2 + Y2c ** 2 + (half - cz) ** 2)
+    return idstn(dstn(rhs, type=1, norm="ortho") / lam3, type=1, norm="ortho")
+
+
+def solve_poisson_open_monopole_3d(
+    rho: np.ndarray,
+    a: float,
+    L_box: float,
+    center: Tuple[float, float, float] = (0.0, 0.0, 0.0),
+    lam3: Optional[np.ndarray] = None,
+    b_harm: Optional[np.ndarray] = None,
+) -> np.ndarray:
+    """
+    Exact 7-point discrete lattice Gauss solve (-Delta_a) phi = 4*pi*rho with open-space
+    monopole BC phi|_dOmega = Q / |r - r_c| (for linear external nuclear/dipole potentials).
     """
     N = rho.shape[0]
     if lam3 is None:
         lam3 = dst1_3d_eigs(N, a)
     Q = (a ** 3) * float(np.sum(rho))
-    rhs = 4.0 * math.pi * rho
-    if abs(Q) > 1e-14:
-        rhs = rhs.copy()
-        inv_a2 = 1.0 / (a * a)
-        cs = -0.5 * L_box + np.arange(1, N + 1, dtype=np.float64) * a
-        cx, cy, cz = center
-        Y2, Z2 = np.meshgrid(cs - cy, cs - cz, indexing="ij")
-        X2, Z2b = np.meshgrid(cs - cx, cs - cz, indexing="ij")
-        X2c, Y2c = np.meshgrid(cs - cx, cs - cy, indexing="ij")
-        half = 0.5 * L_box
-        # x = -L/2 and x = +L/2 faces
-        rhs[0, :, :] += inv_a2 * Q / np.sqrt((-half - cx) ** 2 + Y2 ** 2 + Z2 ** 2)
-        rhs[-1, :, :] += inv_a2 * Q / np.sqrt((half - cx) ** 2 + Y2 ** 2 + Z2 ** 2)
-        # y = -L/2 and y = +L/2 faces
-        rhs[:, 0, :] += inv_a2 * Q / np.sqrt(X2 ** 2 + (-half - cy) ** 2 + Z2b ** 2)
-        rhs[:, -1, :] += inv_a2 * Q / np.sqrt(X2 ** 2 + (half - cy) ** 2 + Z2b ** 2)
-        # z = -L/2 and z = +L/2 faces
-        rhs[:, :, 0] += inv_a2 * Q / np.sqrt(X2c ** 2 + Y2c ** 2 + (-half - cz) ** 2)
-        rhs[:, :, -1] += inv_a2 * Q / np.sqrt(X2c ** 2 + Y2c ** 2 + (half - cz) ** 2)
-    phi_hat = dstn(rhs, type=1, norm="ortho") / lam3
-    return idstn(phi_hat, type=1, norm="ortho")
+    phi_d = solve_poisson_dirichlet_dst1(rho, a, lam3)
+    if abs(Q) <= 1e-14:
+        return phi_d
+    if b_harm is None:
+        b_harm = compute_open_monopole_harmonic_lift(N, a, L_box, center, lam3)
+    return phi_d + Q * b_harm
+
+
+def solve_poisson_sym_open_3d(
+    rho: np.ndarray,
+    a: float,
+    L_box: float,
+    b_harm: np.ndarray,
+    lam3: np.ndarray,
+) -> np.ndarray:
+    """
+    Exact SYMMETRIC (reciprocal, G_sym = G_sym^T) open-space Coulomb Green operator for
+    variationally consistent electron-electron Hartree and Fock exchange:
+      G_sym(rho) = G_D(rho) + (1/2) * b_harm * (a^3 sum rho) + (1/2) * (a^3 sum b_harm * rho).
+    Guarantees exact derivative d/d(rho)[(1/2) <rho, G_sym rho>] = G_sym(rho) AND exact H
+    self-interaction cancellation (E_J(H) + E_K(H) == 0).
+    """
+    dV = a ** 3
+    Q = dV * float(np.sum(rho))
+    b_dot_rho = dV * float(np.sum(b_harm * rho))
+    phi_d = solve_poisson_dirichlet_dst1(rho, a, lam3)
+    return phi_d + 0.5 * Q * b_harm + 0.5 * b_dot_rho
 
 
 def apply_neg_laplacian_dirichlet(u: np.ndarray, a: float) -> np.ndarray:
@@ -766,7 +801,8 @@ def settle_3d_lattice_atom(
     else:
         raise ValueError(nuclear_mode)
 
-    phi_nuc = solve_poisson_open_monopole_3d(rho_nuc, a, L_box, center=(0.0, 0.0, 0.0), lam3=lam3)
+    b_harm = compute_open_monopole_harmonic_lift(N_grid, a, L_box, center=(0.0, 0.0, 0.0), lam3=lam3)
+    phi_nuc = solve_poisson_open_monopole_3d(rho_nuc, a, L_box, center=(0.0, 0.0, 0.0), lam3=lam3, b_harm=b_harm)
     V_nuc = -phi_nuc
 
     # Bare nuclear field strain (for reference-subtracted living dielectric shift matching LP095!)
@@ -834,8 +870,11 @@ def settle_3d_lattice_atom(
             rho_b = np.sum(Xb_c ** 2, axis=1) if n_beta > 0 else np.zeros(n3)
             rho_e = (rho_a + rho_b).reshape(N_grid, N_grid, N_grid)
 
-        phi_e = solve_poisson_open_monopole_3d(rho_e, a, L_box, center=(0.0, 0.0, 0.0), lam3=lam3)
-        V_H = phi_e  # Repulsive Hartree potential (+phi_e)
+        # Use exact reciprocal G_sym for variationally consistent Hartree & Fock exchange;
+        # use exact physical open-monopole phi_e_phys = G_D(rho_e) + Q_e * b_harm for the living
+        # electric field grad(phi_nuc - phi_e_phys) so boundary flux stays neutral at Q_nuc = Q_e!
+        phi_e_sym = solve_poisson_sym_open_3d(rho_e, a, L_box, b_harm=b_harm, lam3=lam3)
+        V_H = phi_e_sym  # Repulsive Hartree potential (exact variational derivative of 1/2 <rho, G_sym rho>)
 
         # Living dielectric reference-subtracted correction (smooth unmelted branch, first-order self-consistent)
         dU_liv = 0.0
@@ -843,7 +882,10 @@ def settle_3d_lattice_atom(
         s_max_liv = 0.0
         K_min_liv = K_VAC
         if living:
-            phi_tot = phi_nuc - phi_e
+            # Since a^3 sum(rho_e) = N_e is constant on St(N_e, M), grad(b_harm * Q_e) is fixed and
+            # delta(phi_tot) = -G_D(delta rho_e) -> exact adjoint V_liv = G_D(div_p / (4 pi))!
+            phi_e_phys = solve_poisson_open_monopole_3d(rho_e, a, L_box, center=(0.0, 0.0, 0.0), lam3=lam3, b_harm=b_harm)
+            phi_tot = phi_nuc - phi_e_phys
             stx, sty, stz = field_strains_from_phi(phi_tot)
             s_max_liv = float(max(np.max(stx), np.max(sty), np.max(stz)))
             Ktx = k_eq_vec(stx); Kty = k_eq_vec(sty); Ktz = k_eq_vec(stz)
@@ -901,7 +943,7 @@ def settle_3d_lattice_atom(
                     for j in range(i, n_o):
                         psi_j = X_blk[:, j].reshape(N_grid, N_grid, N_grid)
                         rho_ij = psi_i * psi_j
-                        K_ij = solve_poisson_open_monopole_3d(rho_ij, a, L_box, center=(0.0, 0.0, 0.0), lam3=lam3)
+                        K_ij = solve_poisson_sym_open_3d(rho_ij, a, L_box, b_harm=b_harm, lam3=lam3)
                         if i == j:
                             FX[:, i] -= (K_ij * psi_i).ravel()
                             E_K_b -= 0.5 * dV * float(np.sum(rho_ij * K_ij))
@@ -950,6 +992,30 @@ def settle_3d_lattice_atom(
         F_occ = 0.5 * (F_occ + F_occ.T)
         _, U_occ = np.linalg.eigh(F_occ)
         return X_blk @ U_occ, FX_blk @ U_occ
+
+    # Directional tangent finite-difference self-test on initial seeded frame (checks exact
+    # variational consistency of Fock = dE/dX for BOTH Frozen G_sym and Living V_liv!)
+    fd_grad_rel_err = None
+    if Z == 3 and N_grid == 24 and nuclear_mode == "lattice_coulomb" and not bosonic:
+        E0_fd, FXa0, FXb0, _ = eval_fock_and_energy(Xa, Xb)
+        rng_fd = np.random.default_rng(9701)
+        Ha_raw = rng_fd.standard_normal(Xa.shape) * env[:, None]
+        Hb_raw = rng_fd.standard_normal(Xb.shape) * env[:, None]
+        # Project onto Stiefel tangent space (X^T H + H^T X = 0)
+        def to_tangent(Xb_m: np.ndarray, H_m: np.ndarray) -> np.ndarray:
+            S_sym = 0.5 * dV * (Xb_m.T @ H_m + H_m.T @ Xb_m)
+            return H_m - Xb_m @ S_sym
+        Da = to_tangent(Xa, Ha_raw)
+        Db = to_tangent(Xb, Hb_raw)
+        nrm_d = math.sqrt(dV * (float(np.sum(Da * Da)) + float(np.sum(Db * Db))))
+        Da /= nrm_d; Db /= nrm_d
+        eps_fd = 1e-4
+        Ep, _, _, _ = eval_fock_and_energy(orth_col(Xa + eps_fd * Da), orth_col(Xb + eps_fd * Db))
+        Em, _, _, _ = eval_fock_and_energy(orth_col(Xa - eps_fd * Da), orth_col(Xb - eps_fd * Db))
+        dE_fd = (Ep - Em) / (2.0 * eps_fd)
+        # Note: E(X) has factor 2 in real variation dE = 2 * sum <FX, D> (since E is quadratic in X)
+        dE_an = 2.0 * dV * (float(np.sum(FXa0 * Da)) + float(np.sum(FXb0 * Db)))
+        fd_grad_rel_err = abs(dE_fd - dE_an) / max(1e-12, abs(dE_fd))
 
     E, FXa, FXb, diag = eval_fock_and_energy(Xa, Xb)
     Xa, FXa = canonicalize_occ(Xa, FXa)
@@ -1039,6 +1105,7 @@ def settle_3d_lattice_atom(
         "E_tot": E, "E_kin": diag["E_kin"], "E_nuc": diag["E_nuc"], "E_ee": diag["E_ee"],
         "dU_liv": diag["dU_liv"], "s_max": diag["s_max"], "K_min": diag["K_min"],
         "res": res, "iters": iters_done, "orth_err": orth_err_a,
+        "fd_grad_rel_err": fd_grad_rel_err,
         "alpha_orbitals": orbital_diags,
     }
 
@@ -1106,16 +1173,23 @@ def run_b1c_3d_lattice_atoms_and_wilson_dirac() -> Dict[str, Any]:
     li_fermion_32 = coulomb_refinement["Li"]["rows"][2]  # N = 32
 
     # Head-to-head Living vs. Frozen smooth-branch atomic shifts on He and Li (N = 24, L = 14.0, u_* = 500.0)
+    # Strictly SYMMETRIC convergence budgets (max_iter=450, tol=1e-6 for BOTH Frozen & Living!)
     living_vs_frozen_atoms = {}
     for sym, Z in [("He", 2), ("Li", 3)]:
-        r_frz = coulomb_refinement[sym]["rows"][1]  # N = 24
+        r_frz = coulomb_refinement[sym]["rows"][1]  # N = 24 (max_iter=450, tol=1e-6)
         r_liv = settle_3d_lattice_atom(
             Z=Z, N_grid=24, L_box=14.0, nuclear_mode="lattice_coulomb",
-            living=True, u_star=500.0, max_iter=70, tol=1e-6,
+            living=True, u_star=500.0, max_iter=450, tol=1e-6,
         )
         living_vs_frozen_atoms[sym] = {
             "E_frozen_Ha": r_frz["E_tot"],
             "E_living_Ha": r_liv["E_tot"],
+            "res_frozen": r_frz["res"],
+            "res_living": r_liv["res"],
+            "iters_frozen": r_frz["iters"],
+            "iters_living": r_liv["iters"],
+            "fd_grad_rel_err_frozen": r_frz["fd_grad_rel_err"],
+            "fd_grad_rel_err_living": r_liv["fd_grad_rel_err"],
             "dE_living_minus_frozen_Ha": r_liv["E_tot"] - r_frz["E_tot"],
             "dU_liv_net_Ha": r_liv["dU_liv"],
             "K_min": r_liv["K_min"],
@@ -1459,7 +1533,13 @@ def main() -> None:
         and li_cmp["fermionic_alpha_orbitals"][1]["even_parity_s_frac"] > 0.90
     )
     g_b1c_living_atoms = all(
-        lv["unmelted"] and lv["dU_liv_net_Ha"] > 0.0 and lv["dE_living_minus_frozen_Ha"] > 0.0
+        lv["unmelted"]
+        and lv["dU_liv_net_Ha"] > 0.0
+        and lv["dE_living_minus_frozen_Ha"] > 0.0
+        and lv["res_frozen"] < 1e-4
+        and lv["res_living"] < 1e-4
+        and (lv["fd_grad_rel_err_frozen"] is None or lv["fd_grad_rel_err_frozen"] < 1e-6)
+        and (lv["fd_grad_rel_err_living"] is None or lv["fd_grad_rel_err_living"] < 1e-6)
         for lv in b1c["living_vs_frozen_3D_atoms_smooth_branch"].values()
     )
     g_b1c_wilson_dirac = (
