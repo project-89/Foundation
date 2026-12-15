@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2193,
+  "standalone_mathematics": 2196,
   "spine_law_strict": 444,
   "spine_conjunction_bundle": 142,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 40,
+  "eft_interface_bridged": 41,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2973,
@@ -41,16 +41,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 39,
     "controller": 0}},
-  {"total": 5,
+  {"total": 9,
    "rung": 3,
    "by_semantic_tier":
    {"unrooted": 0,
-    "standalone_mathematics": 4,
+    "standalone_mathematics": 7,
     "spine_law_strict": 0,
     "spine_conjunction_bundle": 0,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 1,
+    "eft_interface_bridged": 2,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -5947,7 +5947,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3347,
+ "node_count": 3351,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6308,4 +6308,13 @@
    "root": "rooted",
    "kind": "proven",
    "decl":
-   "Foundation.Rung3.LivingPeptideCliffordRotorsAndKineticAnnealing.canonical_living_protein_folding_substrate_bridge"}]}
+   "Foundation.Rung3.LivingPeptideCliffordRotorsAndKineticAnnealing.canonical_living_protein_folding_substrate_bridge"},
+  {"total_conjuncts": 24,
+   "title":
+   "PART 4 (MOD 100) — STRICTLY IRREDUCIBLE `MultiScaleLivingFoldingPackage` EFT-INTERFACE BRIDGE (`rung := 3`)",
+   "spine_conjuncts": 24,
+   "rung": 3,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung3.MultiScaleBlockRotorCoarseToFineFolding.canonical_multiscale_living_folding_substrate_bridge"}]}
