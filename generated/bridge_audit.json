@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2164,
+  "standalone_mathematics": 2168,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 39,
+  "eft_interface_bridged": 40,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 367,
+  {"total": 372,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 295,
+    "standalone_mathematics": 299,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 39,
+    "eft_interface_bridged": 40,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 367,
+ {"total": 372,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2792,6 +2792,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.Living4DCDTDynamicalCouplingsAndSpectralDimension.spectral_dimension_and_peak_slice_stalk_horizon_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 4,
+    "title":
+    "PART 5 (MOD 98) — STRICTLY IRREDUCIBLE `LivingFRKogutSusskindBridgePackage` SUBSTRATE BRIDGE & `N = 2` WALL-REMOVAL SYNTHESIS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 4,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.canonical_living_fr_ks_periodic_table_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 4 (MOD 98) — COMPETING-BRANCH VARIATIONAL LEVEL-CROSSING CRITERION & DOUBLE-CROSSING COUNTEREXAMPLE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.competing_branch_variational_crossing_and_counterexample_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 17,
+    "title":
+    "PART 1 (MOD 98) — FINKELSTEIN–RUBINSTEIN `ℤ₂` SPIN-STATISTICS, FRAMED 2-SKYRMION EXCHANGE + CONTROL, BASED `S³` HOMOTOPY & OS-POSITIVE ALTERNATING TRANSFER",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.fr_spin_statistics_framed_exchange_and_os_alternating_transfer_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 17,
+    "title":
+    "PART 2 (MOD 98) — FIXED-DISPLACEMENT KOGUT–SUSSKIND DUAL LIVING ELECTROSTATICS, JENSEN ANTI-COLLAPSE & LIVING `CliffordCLR` REPULSION (WALL #2 RESOLVED)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.ks_fixed_displacement_dual_electrostatics_and_anti_collapse_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 2,
+    "title":
+    "PART 3 (MOD 98) — CONDITIONAL SKYRMION SYMMETRY–COULOMB VALLEY & NONLINEAR KS NUCLEAR-SENSITIVITY BOUND (`|ΔE_N| ≤ N (δ_X2C + δ_pol)`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.skyrmion_valley_and_nonlinear_ks_nuclear_sensitivity_law"},
    {"uses_typed_bridge": true,
     "total_conjuncts": 13,
     "title":
@@ -5579,12 +5639,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 295,
+   "standalone_mathematics": 299,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 39,
+   "eft_interface_bridged": 40,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -5922,7 +5982,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3307,
+ "node_count": 3312,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6068,6 +6128,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.Living4DCDTDynamicalCouplingsAndSpectralDimension.living_4d_cdt_dynamical_couplings_and_spectral_dimension_bridge"},
+  {"total_conjuncts": 4,
+   "title":
+   "PART 5 (MOD 98) — STRICTLY IRREDUCIBLE `LivingFRKogutSusskindBridgePackage` SUBSTRATE BRIDGE & `N = 2` WALL-REMOVAL SYNTHESIS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 4,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.canonical_living_fr_ks_periodic_table_substrate_bridge"},
   {"total_conjuncts": 13,
    "title":
    "PART 5 (MOD 93) — STRICTLY IRREDUCIBLE `LivingSolitonEmergencePackage` BRIDGE & CONSTRUCTIVE COUPLED `U(1) ⊕ SU(2)` + SKYRME LYAPUNOV LAW (`.rooted`, `eft_interface_bridged`)",
