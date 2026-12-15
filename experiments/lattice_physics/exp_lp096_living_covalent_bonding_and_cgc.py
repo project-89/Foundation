@@ -41,7 +41,7 @@ import numpy as np
 from numpy.polynomial.legendre import leggauss
 from scipy.fft import fftn, ifftn, dstn, idstn
 from scipy.integrate import solve_ivp
-from scipy.linalg import eigh
+from scipy.linalg import eigh, expm
 from scipy.special import erf, lpmv
 
 # ---------------------------------------------------------------------------
@@ -2074,12 +2074,37 @@ def build_basis(lib: ctypes.CDLL, bse_bases: Dict[str, Any], atom_Z: np.ndarray,
     }
 
 
+def _compute_intra_atomic_lowdin(
+    S: np.ndarray, Ptot: np.ndarray, basis: Dict[str, Any], n_atoms: int
+) -> Tuple[np.ndarray, np.ndarray]:
+    """Exact O(3)- & U(N)-invariant intra-atomically orthonormalized Lowdin density D_low_at
+    (handles Cartesian 6d shells cleanly; identical to S^{1/2} P S^{1/2} on 1s atoms)."""
+    n_ao = S.shape[0]
+    U_at = np.zeros((n_ao, n_ao), dtype=np.float64)
+    U_at_inv = np.zeros((n_ao, n_ao), dtype=np.float64)
+    for ai in range(n_atoms):
+        idx = np.where(basis["ao_atom"] == ai)[0]
+        if len(idx) == 0:
+            continue
+        S_aa = S[np.ix_(idx, idx)]
+        ev_a, vec_a = eigh(S_aa)
+        U_at[np.ix_(idx, idx)] = (vec_a * (1.0 / np.sqrt(ev_a))) @ vec_a.T
+        U_at_inv[np.ix_(idx, idx)] = (vec_a * np.sqrt(ev_a)) @ vec_a.T
+    S_at = 0.5 * (U_at @ S @ U_at + (U_at @ S @ U_at).T)
+    ev_sa, vec_sa = eigh(S_at)
+    keep_sa = ev_sa > 1e-10
+    S_at_sqrt = (vec_sa[:, keep_sa] * np.sqrt(ev_sa[keep_sa])) @ vec_sa[:, keep_sa].T
+    P_at = U_at_inv @ Ptot @ U_at_inv
+    D_low = S_at_sqrt @ P_at @ S_at_sqrt
+    return D_low, S_at
+
+
 def solve_scf(
     lib: ctypes.CDLL, atom_xyz: np.ndarray, atom_Z: np.ndarray, basis: Dict[str, Any],
     charge: int = 0, mult: int = 1, uhf: Optional[bool] = None,
-    tol: float = 1e-10, max_iter: int = 140, need_grad: bool = False,
+    tol: float = 1e-10, max_iter: int = 240, need_grad: bool = False,
     init_P: Optional[Tuple[np.ndarray, np.ndarray]] = None, cache_tol: float = 1e-13,
-    break_sym: bool = False,
+    break_sym: bool = False, require_converged: bool = True,
 ) -> Dict[str, Any]:
     atom_xyz = np.ascontiguousarray(atom_xyz, np.float64)
     atom_Z = np.ascontiguousarray(atom_Z, np.float64)
@@ -2139,10 +2164,12 @@ def solve_scf(
 
     err_norm = 1e9
     Fa = h.copy(); Fb = h.copy(); E_elec = 0.0
+    Fa_prev = None; Fb_prev = None
+    converged = False
     for it in range(max_iter):
         lib.c_build_jk_direct(
             handle, is_uhf, Pa.ctypes.data_as(_C_DP), Pb.ctypes.data_as(_C_DP),
-            J.ctypes.data_as(_C_DP), Ka.ctypes.data_as(_C_DP), Kb.ctypes.data_as(_C_DP), 1e-14,
+            J.ctypes.data_as(_C_DP), Ka.ctypes.data_as(_C_DP), Kb.ctypes.data_as(_C_DP), 1e-15,
         )
         if not is_uhf:
             Fa = h + J - Ka; Fb = Fa
@@ -2159,7 +2186,12 @@ def solve_scf(
             err_vec = np.concatenate([e_a.ravel(), e_b.ravel()])
         err_norm = float(np.linalg.norm(err_vec))
         if err_norm < tol and it > 0:
+            converged = True
             break
+
+        # Periodic DIIS reset if stalled near a spin-symmetry bifurcation
+        if it > 0 and it % 55 == 0 and err_norm > 1e-6:
+            diis_F.clear(); diis_e.clear()
 
         diis_F.append((Fa.copy(), Fb.copy()) if is_uhf else Fa.copy())
         diis_e.append(err_vec.copy())
@@ -2181,9 +2213,12 @@ def solve_scf(
                     Fa_use = sum(c * f[0] for c, f in zip(coef, diis_F))
                     Fb_use = sum(c * f[1] for c, f in zip(coef, diis_F))
             except np.linalg.LinAlgError:
-                Fa_use, Fb_use = Fa, Fb
+                Fa_use = 0.5 * (Fa + Fa_prev) if Fa_prev is not None else Fa
+                Fb_use = 0.5 * (Fb + Fb_prev) if Fb_prev is not None else Fb
         else:
-            Fa_use, Fb_use = Fa, Fb
+            Fa_use = 0.5 * (Fa + Fa_prev) if Fa_prev is not None else Fa
+            Fb_use = 0.5 * (Fb + Fb_prev) if Fb_prev is not None else Fb
+        Fa_prev = Fa.copy(); Fb_prev = Fb.copy()
 
         eps_a, Ca_t = eigh(W @ Fa_use @ W); Ca = W @ Ca_t
         Pa = np.ascontiguousarray(Ca[:, :n_a] @ Ca[:, :n_a].T) if n_a > 0 else np.zeros((n_ao, n_ao))
@@ -2193,15 +2228,156 @@ def solve_scf(
         else:
             eps_b, Cb, Pb = eps_a, Ca, Pa
 
-    eps_a, Ca_t = eigh(W @ Fa @ W); Ca = W @ Ca_t
-    Pa = np.ascontiguousarray(Ca[:, :n_a] @ Ca[:, :n_a].T) if n_a > 0 else np.zeros((n_ao, n_ao))
-    if is_uhf:
-        eps_b, Cb_t = eigh(W @ Fb @ W); Cb = W @ Cb_t
-        Pb = np.ascontiguousarray(Cb[:, :n_b] @ Cb[:, :n_b].T) if n_b > 0 else np.zeros((n_ao, n_ao))
-    else:
-        eps_b, Cb, Pb = eps_a, Ca, Pa
+    # Exact Grassmannian Direct Minimization (GDM-LBFGS on C -> C exp(K) with Armijo line search)
+    # fallback if bare DIIS oscillates near a HOMO-LUMO crossing or symmetry-degenerate open-shell state.
+    used_gdm = False
+    Ca_g = None; Cb_g = None
+    if not converged:
+        used_gdm = True
+        V_orth = evecs_S[:, keep] * (1.0 / np.sqrt(evals_S[keep]))
+        n_orth = V_orth.shape[1]
+        _, ua0 = eigh(V_orth.T @ Fa @ V_orth); Ca_g = V_orth @ ua0
+        Cb_g = (V_orth @ eigh(V_orth.T @ Fb @ V_orth)[1]) if is_uhf else Ca_g
 
-    Ptot = np.ascontiguousarray(Pa + Pb)
+        def _gdm_eval(Ca_in: np.ndarray, Cb_in: np.ndarray):
+            Pa_i = np.ascontiguousarray(Ca_in[:, :n_a] @ Ca_in[:, :n_a].T) if n_a > 0 else np.zeros((n_ao, n_ao))
+            Pb_i = (np.ascontiguousarray(Cb_in[:, :n_b] @ Cb_in[:, :n_b].T) if n_b > 0 else np.zeros((n_ao, n_ao))) if is_uhf else Pa_i
+            lib.c_build_jk_direct(
+                handle, is_uhf, Pa_i.ctypes.data_as(_C_DP), Pb_i.ctypes.data_as(_C_DP),
+                J.ctypes.data_as(_C_DP), Ka.ctypes.data_as(_C_DP), Kb.ctypes.data_as(_C_DP), 1e-15,
+            )
+            if not is_uhf:
+                Fa_i = h + J - Ka; Fb_i = Fa_i
+                P_i = 2.0 * Pa_i
+                E_i = float(np.sum(P_i * (h + 0.5 * (J - Ka))))
+                er_i = float(np.linalg.norm(W @ (Fa_i @ Pa_i @ S - S @ Pa_i @ Fa_i) @ W))
+            else:
+                Fa_i = h + J - Ka; Fb_i = h + J - Kb
+                E_i = float(0.5 * (np.sum((Pa_i + Pb_i) * h) + np.sum(Pa_i * Fa_i) + np.sum(Pb_i * Fb_i)))
+                ea_i = W @ (Fa_i @ Pa_i @ S - S @ Pa_i @ Fa_i) @ W
+                eb_i = W @ (Fb_i @ Pb_i @ S - S @ Pb_i @ Fb_i) @ W
+                er_i = float(np.linalg.norm(np.concatenate([ea_i.ravel(), eb_i.ravel()])))
+            return E_i, Fa_i, Fb_i, Pa_i, Pb_i, er_i
+
+        E_elec, Fa, Fb, Pa, Pb, err_norm = _gdm_eval(Ca_g, Cb_g)
+        # Canonicalize occ and virt subspaces once for exact orbital-energy preconditioning
+        ea_o, uao = eigh(Ca_g[:, :n_a].T @ Fa @ Ca_g[:, :n_a])
+        ea_v, uav = eigh(Ca_g[:, n_a:].T @ Fa @ Ca_g[:, n_a:])
+        Ca_g[:, :n_a] = Ca_g[:, :n_a] @ uao; Ca_g[:, n_a:] = Ca_g[:, n_a:] @ uav
+        scale_g = 2.0 if is_uhf else 4.0
+        ea_d = np.maximum(ea_v[:, None] - ea_o[None, :], 0.1)
+        if is_uhf:
+            eb_o, ubo = eigh(Cb_g[:, :n_b].T @ Fb @ Cb_g[:, :n_b])
+            eb_v, ubv = eigh(Cb_g[:, n_b:].T @ Fb @ Cb_g[:, n_b:])
+            Cb_g[:, :n_b] = Cb_g[:, :n_b] @ ubo; Cb_g[:, n_b:] = Cb_g[:, n_b:] @ ubv
+            eb_d = np.maximum(eb_v[:, None] - eb_o[None, :], 0.1)
+            H0_inv = np.concatenate([(1.0 / (scale_g * ea_d)).ravel(), (1.0 / (scale_g * eb_d)).ravel()])
+        else:
+            H0_inv = (1.0 / (scale_g * ea_d)).ravel()
+
+        s_hist: List[np.ndarray] = []; y_hist: List[np.ndarray] = []
+        na_sz = (n_orth - n_a) * n_a
+        for it_fb in range(260):
+            Ga = scale_g * (Ca_g[:, n_a:].T @ Fa @ Ca_g[:, :n_a])
+            if is_uhf:
+                Gb = scale_g * (Cb_g[:, n_b:].T @ Fb @ Cb_g[:, :n_b])
+                g_vec = np.concatenate([Ga.ravel(), Gb.ravel()])
+            else:
+                g_vec = Ga.ravel()
+            if err_norm < tol:
+                converged = True
+                it = max_iter + it_fb
+                break
+            q_v = g_vec.copy(); alphas_g: List[Tuple[float, float]] = []
+            for sv, yv in reversed(list(zip(s_hist, y_hist))):
+                rho = 1.0 / float(np.dot(yv, sv))
+                al = rho * float(np.dot(sv, q_v))
+                alphas_g.append((al, rho)); q_v = q_v - al * yv
+            r_v = H0_inv * q_v
+            for (sv, yv), (al, rho) in zip(zip(s_hist, y_hist), reversed(alphas_g)):
+                bt = rho * float(np.dot(yv, r_v)); r_v = r_v + sv * (al - bt)
+            d_vec = -r_v
+            slope = float(np.dot(g_vec, d_vec))
+            if slope >= 0.0:
+                s_hist.clear(); y_hist.clear()
+                d_vec = -H0_inv * g_vec; slope = float(np.dot(g_vec, d_vec))
+            dn = float(np.linalg.norm(d_vec))
+            if dn > 0.6:
+                d_vec *= (0.6 / dn); slope *= (0.6 / dn)
+            Da = d_vec[:na_sz].reshape(n_orth - n_a, n_a)
+            Db = d_vec[na_sz:].reshape(n_orth - n_b, n_b) if is_uhf else None
+            step_g = 1.0
+            for _ls in range(12):
+                Ka_m = np.zeros((n_orth, n_orth)); Ka_m[n_a:, :n_a] = step_g * Da; Ka_m[:n_a, n_a:] = -step_g * Da.T
+                Ca_n = Ca_g @ expm(Ka_m)
+                if is_uhf:
+                    Kb_m = np.zeros((n_orth, n_orth)); Kb_m[n_b:, :n_b] = step_g * Db; Kb_m[:n_b, n_b:] = -step_g * Db.T
+                    Cb_n = Cb_g @ expm(Kb_m)
+                else:
+                    Cb_n = Ca_n
+                E_n, Fa_n, Fb_n, Pa_n, Pb_n, er_n = _gdm_eval(Ca_n, Cb_n)
+                if E_n <= E_elec + 1e-4 * step_g * slope:
+                    break
+                step_g *= 0.5
+            Ga_n = scale_g * (Ca_n[:, n_a:].T @ Fa_n @ Ca_n[:, :n_a])
+            g_n = np.concatenate([Ga_n.ravel(), (scale_g * (Cb_n[:, n_b:].T @ Fb_n @ Cb_n[:, :n_b])).ravel()]) if is_uhf else Ga_n.ravel()
+            sv = step_g * d_vec; yv = g_n - g_vec
+            if float(np.dot(sv, yv)) > 1e-18:
+                s_hist.append(sv); y_hist.append(yv)
+                if len(s_hist) > 15:
+                    s_hist.pop(0); y_hist.pop(0)
+            Ca_g, Cb_g, E_elec, Fa, Fb, Pa, Pb, err_norm = Ca_n, Cb_n, E_n, Fa_n, Fb_n, Pa_n, Pb_n, er_n
+
+    # Synchronized canonical final state: canonicalize final orbitals, rebuild (Pa, Pb), and recompute
+    # exact matching (J, Ka, Kb, Fa, Fb, E_elec, err_norm) so energy & density NEVER desync!
+    if used_gdm and Ca_g is not None:
+        ea_o, uao = eigh(Ca_g[:, :n_a].T @ Fa @ Ca_g[:, :n_a]) if n_a > 0 else (np.zeros(0), np.zeros((0, 0)))
+        ea_v, uav = eigh(Ca_g[:, n_a:].T @ Fa @ Ca_g[:, n_a:]) if n_a < Ca_g.shape[1] else (np.zeros(0), np.zeros((0, 0)))
+        Ca = Ca_g.copy()
+        if n_a > 0: Ca[:, :n_a] = Ca_g[:, :n_a] @ uao
+        if n_a < Ca_g.shape[1]: Ca[:, n_a:] = Ca_g[:, n_a:] @ uav
+        eps_a = np.concatenate([ea_o, ea_v])
+        Pa = np.ascontiguousarray(Ca[:, :n_a] @ Ca[:, :n_a].T) if n_a > 0 else np.zeros((n_ao, n_ao))
+        if is_uhf and Cb_g is not None:
+            eb_o, ubo = eigh(Cb_g[:, :n_b].T @ Fb @ Cb_g[:, :n_b]) if n_b > 0 else (np.zeros(0), np.zeros((0, 0)))
+            eb_v, ubv = eigh(Cb_g[:, n_b:].T @ Fb @ Cb_g[:, n_b:]) if n_b < Cb_g.shape[1] else (np.zeros(0), np.zeros((0, 0)))
+            Cb = Cb_g.copy()
+            if n_b > 0: Cb[:, :n_b] = Cb_g[:, :n_b] @ ubo
+            if n_b < Cb_g.shape[1]: Cb[:, n_b:] = Cb_g[:, n_b:] @ ubv
+            eps_b = np.concatenate([eb_o, eb_v])
+            Pb = np.ascontiguousarray(Cb[:, :n_b] @ Cb[:, :n_b].T) if n_b > 0 else np.zeros((n_ao, n_ao))
+        else:
+            eps_b, Cb, Pb = eps_a, Ca, Pa
+    else:
+        eps_a, Ca_t = eigh(W @ Fa @ W); Ca = W @ Ca_t
+        Pa = np.ascontiguousarray(Ca[:, :n_a] @ Ca[:, :n_a].T) if n_a > 0 else np.zeros((n_ao, n_ao))
+        if is_uhf:
+            eps_b, Cb_t = eigh(W @ Fb @ W); Cb = W @ Cb_t
+            Pb = np.ascontiguousarray(Cb[:, :n_b] @ Cb[:, :n_b].T) if n_b > 0 else np.zeros((n_ao, n_ao))
+        else:
+            eps_b, Cb, Pb = eps_a, Ca, Pa
+    lib.c_build_jk_direct(
+        handle, is_uhf, Pa.ctypes.data_as(_C_DP), Pb.ctypes.data_as(_C_DP),
+        J.ctypes.data_as(_C_DP), Ka.ctypes.data_as(_C_DP), Kb.ctypes.data_as(_C_DP), 1e-15,
+    )
+    if not is_uhf:
+        Fa = h + J - Ka; Fb = Fa
+        Ptot = np.ascontiguousarray(2.0 * Pa)
+        E_elec = float(np.sum(Ptot * (h + 0.5 * (J - Ka))))
+        err_norm = float(np.linalg.norm(W @ (Fa @ Pa @ S - S @ Pa @ Fa) @ W))
+    else:
+        Fa = h + J - Ka; Fb = h + J - Kb
+        Ptot = np.ascontiguousarray(Pa + Pb)
+        E_elec = float(0.5 * (np.sum(Ptot * h) + np.sum(Pa * Fa) + np.sum(Pb * Fb)))
+        ea_f = W @ (Fa @ Pa @ S - S @ Pa @ Fa) @ W
+        eb_f = W @ (Fb @ Pb @ S - S @ Pb @ Fb) @ W
+        err_norm = float(np.linalg.norm(np.concatenate([ea_f.ravel(), eb_f.ravel()])))
+    converged = bool(converged and err_norm < max(tol * 10.0, 1e-10))
+    if require_converged and not converged:
+        lib.c_eri_handle_free(handle)
+        raise RuntimeError(
+            f"SCF failed to converge after {it + 1} iterations (err={err_norm:.3e}, tol={tol:.3e}, is_uhf={is_uhf})"
+        )
     Sz = 0.5 * (n_a - n_b)
     if is_uhf and n_b > 0 and n_a > 0:
         S_ab = Ca[:, :n_a].T @ S @ Cb[:, :n_b]
@@ -2239,27 +2415,12 @@ def solve_scf(
                 grad[i] += g_ij; grad[j] -= g_ij
 
     lib.c_eri_handle_free(handle)
-    # Intra-atomic orthonormalized Lowdin density D_low_at (exact O(3)- & U(N)-invariant
-    # even for Cartesian 6d shells, reducing identically to S^{1/2} P S^{1/2} on 1s atoms!)
-    n_at_tot = len(atom_Z)
-    U_at = np.zeros((n_ao, n_ao)); U_at_inv = np.zeros((n_ao, n_ao))
-    for ai in range(n_at_tot):
-        idx = np.where(basis["ao_atom"] == ai)[0]
-        S_aa = S[np.ix_(idx, idx)]
-        ev_a, vec_a = eigh(S_aa)
-        U_at[np.ix_(idx, idx)] = (vec_a * (1.0 / np.sqrt(ev_a))) @ vec_a.T
-        U_at_inv[np.ix_(idx, idx)] = (vec_a * np.sqrt(ev_a)) @ vec_a.T
-    S_at = 0.5 * (U_at @ S @ U_at + (U_at @ S @ U_at).T)
-    ev_sa, vec_sa = eigh(S_at)
-    keep_sa = ev_sa > 1e-10
-    S_at_sqrt = (vec_sa[:, keep_sa] * np.sqrt(ev_sa[keep_sa])) @ vec_sa[:, keep_sa].T
-    P_at = U_at_inv @ Ptot @ U_at_inv
-    D_low = S_at_sqrt @ P_at @ S_at_sqrt
+    D_low, S_at = _compute_intra_atomic_lowdin(S, Ptot, basis, len(atom_Z))
     return {
         "E": E_elec + E_nuc, "E_elec": E_elec, "E_nuc": E_nuc, "grad": grad,
         "S": S, "S_at": S_at, "h": h, "T_sqrt": T_sqrt, "W": W, "D_low": D_low, "Ptot": Ptot,
         "Pa": Pa, "Pb": Pb, "Ca": Ca, "Cb": Cb, "eps_a": eps_a, "eps_b": eps_b,
-        "S2": s2_val, "iters": it + 1, "err": err_norm, "n_a": n_a, "n_b": n_b,
+        "S2": s2_val, "iters": it + 1, "err": err_norm, "converged": converged, "n_a": n_a, "n_b": n_b,
     }
 
 
@@ -2323,7 +2484,7 @@ def solve_2e_fci_gaussian(
     nat_occ, nat_vec = eigh(gamma_mo)
     nat_occ = nat_occ[::-1]
     P_fci = np.ascontiguousarray(C @ gamma_mo @ C.T)
-    D_low_fci = rhf["T_sqrt"] @ P_fci @ rhf["T_sqrt"]
+    D_low_fci, _ = _compute_intra_atomic_lowdin(rhf["S"], P_fci, basis, len(atom_Z))
     # Exact spin-summed 2-RDM in chemists' notation (8-fold symmetrized so direct 2e gradient matches!):
     # E_2e = 0.5 * sum_{pqrs} Gamma_mo[p,q,r,s] * (pq|rs)
     Gamma_raw = 2.0 * np.einsum("ij,kl->ikjl", C_mat, C_mat)
@@ -2356,7 +2517,7 @@ def solve_2e_fci_gaussian(
         T_mat[j, i] = -t0[a] / math.sqrt(2.0)
     gamma_t_mo = 2.0 * (T_mat @ T_mat.T)
     P_trip = np.ascontiguousarray(C @ gamma_t_mo @ C.T)
-    D_low_trip = rhf["T_sqrt"] @ P_trip @ rhf["T_sqrt"]
+    D_low_trip, _ = _compute_intra_atomic_lowdin(rhf["S"], P_trip, basis, len(atom_Z))
     # Exact <S^2> check: for 2 electrons, S^2 = 1 - P_spatial_exchange, so <S^2> = 1 - Tr(Psi^T Psi) = 1 - sum_{ij} M_ij M_ji!
     s2_singlet = 1.0 - float(np.sum(C_mat * C_mat.T))
     s2_triplet = 1.0 - float(np.sum(T_mat * T_mat.T))
@@ -2493,6 +2654,7 @@ def solve_rhf_reciprocal_diatomic(
     diis_F: List[np.ndarray] = []; diis_e: List[np.ndarray] = []
     K_cur = 0.0; c_cur = 0.0; ng_cur = 0.0; nu_cur = 0.0; logI0 = 0.0
     F = h.copy(); E_bo = 0.0; E_clr = 0.0; I_tot = 0.0; err_norm = 1e9
+    converged = False
     for it in range(max_iter):
         Ptot = 2.0 * Pa
         ng_cur = float(Svg @ Ptot @ Svg); nu_cur = float(Svu @ Ptot @ Svu)
@@ -2511,6 +2673,7 @@ def solve_rhf_reciprocal_diatomic(
         err_mat = W @ (F @ Pa @ S - S @ Pa @ F) @ W
         err_norm = float(np.linalg.norm(err_mat))
         if err_norm < tol and it > 0:
+            converged = True
             break
         diis_F.append(F.copy()); diis_e.append(err_mat.ravel().copy())
         if len(diis_F) > 10:
@@ -2531,9 +2694,28 @@ def solve_rhf_reciprocal_diatomic(
         eps, Ct = eigh(W @ F_use @ W); C = W @ Ct
         Pa = np.ascontiguousarray(C[:, :n_occ] @ C[:, :n_occ].T)
 
+    # Synchronized canonical final state for reciprocal SCF
     eps, Ct = eigh(W @ F @ W); C = W @ Ct
     Pa = np.ascontiguousarray(C[:, :n_occ] @ C[:, :n_occ].T)
     Ptot = np.ascontiguousarray(2.0 * Pa)
+    ng_cur = float(Svg @ Ptot @ Svg); nu_cur = float(Svu @ Ptot @ Svu)
+    c_cur = g_s * max(0.0, ng_cur - nu_cur) / float(n_elec)
+    K_cur = float(lib.c_clr_equil(0, r_coord, c_cur))
+    logI0 = float(lib.c_log_I0(K_cur))
+    dF_link = (-Lambda * logI0 * M_c) if (ng_cur > nu_cur and K_cur > 0.0 and Lambda != 0.0) else np.zeros((n_ao, n_ao))
+    lib.c_build_jk_direct(
+        handle, 0, Pa.ctypes.data_as(_C_DP), Pa.ctypes.data_as(_C_DP),
+        J.ctypes.data_as(_C_DP), Ka.ctypes.data_as(_C_DP), Kb.ctypes.data_as(_C_DP), 1e-14,
+    )
+    F = h + dF_link + J - Ka
+    E_bo = float(np.sum(Ptot * (h + 0.5 * (J - Ka)))) + E_nuc
+    E_clr = Lambda * ((K_cur * K_cur) / r_coord - c_cur * logI0)
+    I_tot = E_bo + E_clr
+    err_norm = float(np.linalg.norm(W @ (F @ Pa @ S - S @ Pa @ F) @ W))
+    converged = bool(converged and err_norm < max(tol * 10.0, 1e-10))
+    if not converged:
+        lib.c_eri_handle_free(handle)
+        raise RuntimeError(f"Reciprocal RHF failed to converge (err={err_norm:.3e}, Lambda={Lambda})")
 
     grad = None
     if need_grad:
@@ -2567,7 +2749,7 @@ def solve_rhf_reciprocal_diatomic(
     lib.c_eri_handle_free(handle)
     return {
         "I_tot": I_tot, "E_bo": E_bo, "E_clr": E_clr, "c_AB": c_cur,
-        "K_star": K_cur, "grad": grad, "err": err_norm, "Lambda": Lambda,
+        "K_star": K_cur, "grad": grad, "err": err_norm, "converged": converged, "Lambda": Lambda,
     }
 
 
@@ -2895,12 +3077,91 @@ class ProlateFEMDVR:
                     eri[i, j, k, l_idx] = M_pq[pi, qi]
         return eri
 
+    @staticmethod
+    def _solve_rhf_m0(
+        h0: np.ndarray, eri0: np.ndarray, n_occ: int,
+        max_iter: int = 160, tol: float = 1e-11,
+    ) -> Dict[str, Any]:
+        """Converged Pulay-DIIS + damping closed-shell RHF in the orthonormal m=0 Sturmian subspace."""
+        _, v0 = eigh(h0)
+        C = v0[:, :n_occ].copy()
+        diis_F: List[np.ndarray] = []
+        diis_e: List[np.ndarray] = []
+        F_prev = None
+        E_prev = 0.0
+        dE = 1e9
+        orb_res = 1e9
+        converged = False
+        it = 0
+        for it in range(max_iter):
+            P = C @ C.T
+            if n_occ == 1:
+                J = np.einsum("ijkl,kl->ij", eri0, P)
+                F = h0 + J
+                E_elec = float(2.0 * np.sum(P * h0) + np.sum(P * J))
+            else:
+                J = np.einsum("ijkl,kl->ij", eri0, 2.0 * P)
+                K = np.einsum("ikjl,kl->ij", eri0, P)
+                F = h0 + J - K
+                E_elec = float(np.sum((2.0 * P) * (h0 + 0.5 * (J - K))))
+            err_mat = F @ P - P @ F
+            # Exact projected orbital residual ||(I - P) F C||_F (equals ||[F,P]||_F / sqrt(2))
+            orb_res = float(np.linalg.norm((np.eye(h0.shape[0]) - P) @ (F @ C)))
+            dE = abs(E_elec - E_prev) if it > 0 else 1e9
+            E_prev = E_elec
+            if orb_res < tol and dE < 1e-12 and it > 0:
+                converged = True
+                break
+            if it > 0 and it % 50 == 0 and orb_res > 1e-6:
+                diis_F.clear(); diis_e.clear()
+            diis_F.append(F.copy()); diis_e.append(err_mat.ravel().copy())
+            if len(diis_F) > 8:
+                diis_F.pop(0); diis_e.pop(0)
+            if len(diis_F) >= 2:
+                m = len(diis_F)
+                B = np.zeros((m + 1, m + 1)); B[-1, :-1] = -1.0; B[:-1, -1] = -1.0
+                for a in range(m):
+                    for b in range(m):
+                        B[a, b] = float(np.dot(diis_e[a], diis_e[b]))
+                rhs = np.zeros(m + 1); rhs[-1] = -1.0
+                try:
+                    co = np.linalg.solve(B, rhs)[:-1]
+                    F_use = sum(ci * fi for ci, fi in zip(co, diis_F))
+                except np.linalg.LinAlgError:
+                    F_use = 0.5 * (F + F_prev) if F_prev is not None else F
+            else:
+                F_use = 0.5 * (F + F_prev) if F_prev is not None else F
+            F_prev = F.copy()
+            _, vr = eigh(F_use)
+            C = vr[:, :n_occ].copy()
+
+        # Synchronized final canonical evaluation
+        P = C @ C.T
+        if n_occ == 1:
+            J = np.einsum("ijkl,kl->ij", eri0, P)
+            F = h0 + J
+            E_elec = float(2.0 * np.sum(P * h0) + np.sum(P * J))
+        else:
+            J = np.einsum("ijkl,kl->ij", eri0, 2.0 * P)
+            K = np.einsum("ikjl,kl->ij", eri0, P)
+            F = h0 + J - K
+            E_elec = float(np.sum((2.0 * P) * (h0 + 0.5 * (J - K))))
+        orb_res = float(np.linalg.norm((np.eye(h0.shape[0]) - P) @ (F @ C)))
+        converged = bool(converged and orb_res < max(tol * 10.0, 1e-10))
+        if not converged:
+            raise RuntimeError(f"Prolate m=0 RHF failed to converge (orb_res={orb_res:.3e}, n_occ={n_occ})")
+        return {
+            "E_elec": E_elec, "C": C, "P": P,
+            "orb_res": orb_res, "dE": float(dE), "iters": it + 1, "converged": converged,
+        }
+
     def solve_diatomic(
         self, system: str = "H2", n_keep_by_m: Tuple[int, ...] = (22, 12, 8),
         sturm_shift: float = 1.2, lib: Optional[ctypes.CDLL] = None,
     ) -> Dict[str, Any]:
-        """Solve H2+, H2 (RHF, spin-adapted 2e active-space CI singlet & triplet + fixed-1s c_AB),
-        or He2 (4e closed-shell RHF + fixed-1s c_AB) directly in real-space Prolate FEM-DVR!"""
+        """Solve H2+, H2 (converged DIIS RHF, spin-adapted 2e active-space CI singlet & triplet + fixed-1s c_AB),
+        or He2 (converged 4e closed-shell RHF + matched-subspace ghost-monomer HF exchange repulsion)
+        directly in real-space Prolate FEM-DVR!"""
         R = self.R
         if system == "H2plus":
             S0, T0, V0, _ = self.build_1e_blocks(0)
@@ -2910,6 +3171,7 @@ class ProlateFEMDVR:
         mos: List[Tuple[int, np.ndarray]] = []
         h_diag: List[float] = []
         psi_m0_grid: List[np.ndarray] = []
+        C_orth_m0 = None; Tm_m0 = None
         for m_abs, nk in enumerate(n_keep_by_m):
             if nk <= 0:
                 continue
@@ -2920,6 +3182,9 @@ class ProlateFEMDVR:
             S_sub = V_sub.T @ Sm @ V_sub; H_sub = V_sub.T @ Hm @ V_sub
             ev_sub, c_sub = eigh(H_sub, S_sub)
             C_orth = V_sub @ c_sub
+            if m_abs == 0:
+                C_orth_m0 = C_orth
+                Tm_m0 = Tm
             for k in range(nk):
                 C2d = C_orth[:, k].reshape(nx, ny)
                 if m_abs == 0:
@@ -2948,32 +3213,45 @@ class ProlateFEMDVR:
         g_s_ref = (2.0 * s_ref) / (1.0 + s_ref * s_ref)
 
         if system == "He2":
-            # 4-electron closed-shell RHF (2 occupied spatial orbitals in m=0 channel)
+            # 4-electron closed-shell RHF (2 occupied spatial orbitals in m=0 channel) via converged DIIS
             h0 = np.diag(h_diag[:n0]); eri0 = eri[:n0, :n0, :n0, :n0]
-            C = np.eye(n0)[:, :2]
-            for _ in range(60):
-                P = C @ C.T
-                J = np.einsum("ijkl,kl->ij", eri0, 2.0 * P)
-                K = np.einsum("ikjl,kl->ij", eri0, P)
-                ev_r, vec_r = eigh(h0 + J - K)
-                C = vec_r[:, :2]
-            P = C @ C.T; Ptot = 2.0 * P
-            J = np.einsum("ijkl,kl->ij", eri0, Ptot); K = np.einsum("ikjl,kl->ij", eri0, P)
-            E_rhf = float(np.sum(Ptot * (h0 + 0.5 * (J - K)))) + E_nuc
+            rhf_dim = self._solve_rhf_m0(h0, eri0, n_occ=2, max_iter=160, tol=1e-11)
+            Ptot = 2.0 * rhf_dim["P"]
+            E_rhf = float(rhf_dim["E_elec"] + E_nuc)
+
+            # Exact matched-subspace ghost-center monomers (ZA=2,ZB=0) and (ZA=0,ZB=2) in IDENTICAL m=0 Sturmian basis!
+            ix = slice(0, self.n_xi); iy = slice(0, self.n_nu)
+            M0x = self._asm_1d("xi", None, lambda x: np.ones_like(x))[ix, ix]
+            M1x = self._asm_1d("xi", None, lambda x: x)[ix, ix]
+            M0y = self._asm_1d("nu", None, lambda y: np.ones_like(y))[iy, iy]
+            M1y = self._asm_1d("nu", None, lambda y: y)[iy, iy]
+            Vpos_A = (R ** 2 / 4.0) * (self.ZA * np.kron(M1x, M0y) - self.ZA * np.kron(M0x, M1y))
+            Vpos_B = (R ** 2 / 4.0) * (self.ZB * np.kron(M1x, M0y) + self.ZB * np.kron(M0x, M1y))
+            H_A = 0.5 * (C_orth_m0.T @ (Tm_m0 - Vpos_A) @ C_orth_m0 + (C_orth_m0.T @ (Tm_m0 - Vpos_A) @ C_orth_m0).T)
+            H_B = 0.5 * (C_orth_m0.T @ (Tm_m0 - Vpos_B) @ C_orth_m0 + (C_orth_m0.T @ (Tm_m0 - Vpos_B) @ C_orth_m0).T)
+            rhf_gA = self._solve_rhf_m0(H_A, eri0, n_occ=1, max_iter=160, tol=1e-11)
+            rhf_gB = self._solve_rhf_m0(H_B, eri0, n_occ=1, max_iter=160, tol=1e-11)
+            dE_matched = float(E_rhf - (rhf_gA["E_elec"] + rhf_gB["E_elec"]))
+            dE_cont = float(E_rhf - 2.0 * LIT_REFS["He_HF_limit"])
+
             n_g = float(ov_g @ Ptot @ ov_g); n_u = float(ov_u @ Ptot @ ov_u)
             c_AB = g_s_ref * max(0.0, n_g - n_u) / 4.0
             K_star = float(lib.c_clr_equil(0, R_LAT, c_AB)) if lib is not None else 0.0
-            return {"E_RHF": E_rhf, "s_ref": s_ref, "n_g": n_g, "n_u": n_u, "c_AB": c_AB, "K_star": K_star}
+            return {
+                "E_RHF": E_rhf, "rhf_residual": rhf_dim["orb_res"], "rhf_dE": rhf_dim["dE"],
+                "rhf_iters": rhf_dim["iters"], "rhf_converged": rhf_dim["converged"],
+                "E_ghost_monomer_A": rhf_gA["E_elec"], "E_ghost_monomer_B": rhf_gB["E_elec"],
+                "ghost_sym_diff": abs(rhf_gA["E_elec"] - rhf_gB["E_elec"]),
+                "ghost_rhf_converged": bool(rhf_gA["converged"] and rhf_gB["converged"]),
+                "dE_matched_subspace_Ha": dE_matched,
+                "dE_vs_continuum_2He_Ha": dE_cont,
+                "s_ref": s_ref, "n_g": n_g, "n_u": n_u, "c_AB": c_AB, "K_star": K_star,
+            }
 
-        # H2: (a) RHF in m=0 compact Sturmians
+        # H2: (a) Converged DIIS RHF in m=0 compact Sturmians
         h0 = np.diag(h_diag[:n0]); eri0 = eri[:n0, :n0, :n0, :n0]
-        c_r = np.zeros(n0); c_r[0] = 1.0
-        for _ in range(50):
-            P0 = np.outer(c_r, c_r)
-            J0 = np.einsum("ijkl,kl->ij", eri0, P0)
-            _, vr = eigh(h0 + J0); c_r = vr[:, 0]
-        P0 = np.outer(c_r, c_r)
-        E_rhf = float(2.0 * np.sum(P0 * h0) + np.einsum("ij,kl,ijkl->", P0, P0, eri0)) + E_nuc
+        rhf_h2 = self._solve_rhf_m0(h0, eri0, n_occ=1, max_iter=160, tol=1e-11)
+        E_rhf = float(rhf_h2["E_elec"] + E_nuc)
 
         # (b) Spin-adapted 2-electron M_L=0 active-space CI (singlet + triplet)
         s_cfgs = [(i, j) for i in range(n_mo) for j in range(i, n_mo) if mos[i][0] + mos[j][0] == 0]
@@ -3019,7 +3297,9 @@ class ProlateFEMDVR:
         K_tr = float(lib.c_clr_equil(0, R_LAT, c_tr)) if lib is not None else 0.0
 
         return {
-            "E_RHF": E_rhf, "E_CI": E_ci, "E_Triplet": E_tr, "n_mo": n_mo, "n_cfg_s": ns, "n_cfg_t": nt,
+            "E_RHF": E_rhf, "rhf_residual": rhf_h2["orb_res"], "rhf_dE": rhf_h2["dE"],
+            "rhf_iters": rhf_h2["iters"], "rhf_converged": rhf_h2["converged"],
+            "E_CI": E_ci, "E_Triplet": E_tr, "n_mo": n_mo, "n_cfg_s": ns, "n_cfg_t": nt,
             "s_ref": s_ref, "g_s": g_s_ref, "nat_occ_top4": [float(x) for x in nat_occ[:4]],
             "n_g_ci": n_g_ci, "n_u_ci": n_u_ci, "c_CI": c_ci, "K_star_CI": K_ci,
             "n_g_tr": n_g_tr, "n_u_tr": n_u_tr, "c_Triplet": c_tr, "K_star_Triplet": K_tr,
@@ -3057,7 +3337,7 @@ def _ewald_nuc_pbc(atoms_xyz: List[np.ndarray], atoms_Z: List[float], L: float, 
 
 def solve_cubic_box_neutral(
     R_bond: float, L_box: float, h: float = 0.5, bc: str = "pbc",
-    system: str = "H2_singlet", alpha_nuc: float = 5.0, max_iter: int = 45,
+    system: str = "H2_singlet", alpha_nuc: float = 5.0, max_iter: int = 100,
 ) -> Dict[str, Any]:
     """Independent 3D cubic-box solver using IDENTICAL midpoint grid x_j = -L/2 + (j+0.5)h
     for BOTH PBC (3D FFT + exact alias-free analytic Ewald V_nuc) and OBC (DST-II + 2x padded
@@ -3229,9 +3509,11 @@ def solve_cubic_box_neutral(
                 "N_b": Nb, "N_el_err": abs(float(np.sum(rb)) * dVb - N_el),
                 "int_rho2": float(np.sum(rb * rb)) * dVb,
             }
+    grad_norm_final = math.sqrt(gnorm2)
     return {
         "E_raw": E_cur, "E_gb_corrected": E_cur + gb_shift, "gb_shift": gb_shift,
-        "grad_norm": math.sqrt(gnorm2), "iters": it + 1, "c_AB": c_AB, "cg": cg,
+        "grad_norm": grad_norm_final, "converged": bool(grad_norm_final < 1e-7),
+        "iters": it + 1, "c_AB": c_AB, "cg": cg,
     }
 
 # ===========================================================================
@@ -3276,7 +3558,7 @@ def _hess_disp_worker(args: Tuple[Any, ...]) -> Tuple[int, float, np.ndarray]:
     bse = load_bse_bases(Path(bse_path))
     bas = build_basis(lib, bse, atom_Z, basis_name)
     xp = xyz.copy(); a, d = divmod(k, 3); xp[a, d] += sgn * h_step
-    r = solve_scf(lib, xp, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-11, need_grad=True, init_P=init_P)
+    r = solve_scf(lib, xp, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-10, need_grad=True, init_P=init_P)
     return k, sgn, r["grad"].ravel()
 
 
@@ -3326,18 +3608,19 @@ def compute_hessian_internal(
 def optimize_min(
     lib: ctypes.CDLL, bse: Dict[str, Any], xyz0: np.ndarray, atom_Z: np.ndarray, basis_name: str,
     charge: int = 0, mult: int = 1, uhf: Optional[bool] = None,
-    max_steps: int = 35, gmax_tol: float = 1e-5, grms_tol: float = 3e-6, trust_r: float = 0.18,
-) -> Tuple[np.ndarray, Dict[str, Any], int]:
+    max_steps: int = 80, gmax_tol: float = 1e-5, grms_tol: float = 3e-6, trust_r: float = 0.18,
+) -> Tuple[np.ndarray, Dict[str, Any], int, bool]:
     bas = build_basis(lib, bse, atom_Z, basis_name)
     xyz = xyz0.copy(); n = len(atom_Z); ndof = 3 * n
-    res = solve_scf(lib, xyz, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-11, need_grad=True)
+    res = solve_scf(lib, xyz, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-10, need_grad=True)
     init_P = (res["Pa"], res["Pb"])
     H = 0.5 * np.eye(ndof)
-    step = 0
+    step = 0; converged = False
     for step in range(max_steps):
         g = res["grad"].ravel()
         gmax = float(np.max(np.abs(g))); grms = float(np.sqrt(np.mean(g * g)))
         if gmax < gmax_tol and grms < grms_tol:
+            converged = True
             break
         _, P_int = build_rigid_projector(xyz, np.ones(n))
         ev_P, vec_P = eigh(P_int); B = vec_P[:, ev_P > 0.5]
@@ -3350,18 +3633,20 @@ def optimize_min(
         nrm = float(np.linalg.norm(dx))
         if nrm > trust_r: dx *= (trust_r / nrm)
         xyz_new = xyz + dx.reshape(n, 3)
-        res_new = solve_scf(lib, xyz_new, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-11, need_grad=True, init_P=init_P)
+        res_new = solve_scf(lib, xyz_new, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-10, need_grad=True, init_P=init_P)
         if res_new["E"] > res["E"] + 1e-3:
             trust_r = max(0.03, 0.5 * trust_r)
             xyz_new = xyz + (0.4 * dx).reshape(n, 3)
-            res_new = solve_scf(lib, xyz_new, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-11, need_grad=True, init_P=init_P)
+            res_new = solve_scf(lib, xyz_new, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-10, need_grad=True, init_P=init_P)
         s = (xyz_new - xyz).ravel(); y = res_new["grad"].ravel() - g
         sy = float(np.dot(s, y))
         if sy > 1e-10:
             Hs = H @ s
             H = H + np.outer(y, y) / sy - np.outer(Hs, Hs) / max(float(np.dot(s, Hs)), 1e-12)
         xyz = xyz_new; res = res_new; init_P = (res["Pa"], res["Pb"])
-    return xyz, res, step + 1
+    g_fin = res["grad"].ravel()
+    converged = bool(float(np.max(np.abs(g_fin))) < gmax_tol and float(np.sqrt(np.mean(g_fin * g_fin))) < grms_tol)
+    return xyz, res, step + 1, converged
 
 
 def optimize_ts_baker(
@@ -3377,7 +3662,7 @@ def optimize_ts_baker(
     lib = get_c99_lib(so_path); bse = load_bse_bases(bse_path)
     bas = build_basis(lib, bse, atom_Z, basis_name)
     xyz = xyz0.copy(); n = len(atom_Z)
-    res = solve_scf(lib, xyz, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-11, need_grad=True)
+    res = solve_scf(lib, xyz, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-10, need_grad=True)
     init_P = (res["Pa"], res["Pb"])
     if H_init is not None:
         H = H_init.copy()
@@ -3420,7 +3705,7 @@ def optimize_ts_baker(
         nrm = float(np.linalg.norm(dx))
         if nrm > tr_use: dx *= (tr_use / nrm)
         xyz_new = xyz + dx.reshape(n, 3)
-        res_new = solve_scf(lib, xyz_new, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-11, need_grad=True, init_P=init_P)
+        res_new = solve_scf(lib, xyz_new, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-10, need_grad=True, init_P=init_P)
         g_new = res_new["grad"].ravel()
         # Bofill Hessian update (preserves negative curvature)
         s = dx; y = g_new - g; z = y - H @ s
@@ -3460,21 +3745,29 @@ def run_ci_neb(
     energies = [E_r] + [0.0] * n_inner + [E_p]
     ci_idx = (n_inner + 1) // 2
 
-    for it in range(n_steps):
-        grads = [None] * (n_inner + 2)
+    def _eval_inner_images(cur_imgs: List[np.ndarray]) -> Tuple[List[float], List[Optional[np.ndarray]]]:
+        en = [E_r] + [0.0] * n_inner + [E_p]
+        gr: List[Optional[np.ndarray]] = [None] * (n_inner + 2)
         if pool is not None:
-            tasks = [(so_path, str(bse_path), i, imgs[i], atom_Z, basis_name, charge, mult, uhf, None)
+            tasks = [(so_path, str(bse_path), i, cur_imgs[i], atom_Z, basis_name, charge, mult, uhf, None)
                      for i in range(1, n_inner + 1)]
             for idx, ei, gi in pool.map(_neb_img_worker, tasks):
-                energies[idx] = ei; grads[idx] = gi
+                en[idx] = ei; gr[idx] = gi
         else:
             for i in range(1, n_inner + 1):
-                ri = solve_scf(lib, imgs[i], atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-9, need_grad=True)
-                energies[i] = ri["E"]; grads[i] = ri["grad"]
+                ri = solve_scf(lib, cur_imgs[i], atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-9, need_grad=True)
+                en[i] = float(ri["E"]); gr[i] = ri["grad"]
+        return en, gr
+
+    for it in range(n_steps):
+        energies, grads = _eval_inner_images(imgs)
         ci_idx = 1 + int(np.argmax(energies[1:-1]))
+        # Synchronous update: freeze immutable snapshot so all tangents see identical coordinates!
+        imgs_snap = [im.copy() for im in imgs]
+        new_imgs = [im.copy() for im in imgs]
         for i in range(1, n_inner + 1):
-            # Improved Henkelman tangent
-            tp = imgs[i + 1] - imgs[i]; tm = imgs[i] - imgs[i - 1]
+            # Improved Henkelman tangent from immutable snapshot
+            tp = imgs_snap[i + 1] - imgs_snap[i]; tm = imgs_snap[i] - imgs_snap[i - 1]
             if energies[i + 1] > energies[i] > energies[i - 1]:
                 tau = tp
             elif energies[i + 1] < energies[i] < energies[i - 1]:
@@ -3503,76 +3796,242 @@ def run_ci_neb(
             step_vec = dt_step * vel[i]
             sn = float(np.linalg.norm(step_vec))
             if sn > 0.12: step_vec *= (0.12 / sn)
-            imgs[i] = imgs[i] + step_vec
+            new_imgs[i] = imgs_snap[i] + step_vec
+        imgs = new_imgs
 
-    return {"images": imgs, "energies": energies, "ci_index": ci_idx, "ci_xyz": imgs[ci_idx].copy(), "ci_E": energies[ci_idx]}
+    # Post-update synchronous evaluation so returned energies & ci_index match returned coords identically!
+    energies, _ = _eval_inner_images(imgs)
+    ci_idx = 1 + int(np.argmax(energies[1:-1]))
+    return {"images": imgs, "energies": energies, "ci_index": ci_idx, "ci_xyz": imgs[ci_idx].copy(), "ci_E": float(energies[ci_idx])}
+
+
+def _gs2_sphere_step(p_i: np.ndarray, g_i: np.ndarray, H_i: np.ndarray, radius: float) -> np.ndarray:
+    """Exact Gonzalez-Schlegel (1989) constrained quadratic minimum on the hypersphere ||p_new|| = radius:
+       (H_i - lam I) p_new = H_i p_i - g_i,  lam < min(eig(H_i))."""
+    ev, U = eigh(0.5 * (H_i + H_i.T))
+    w = U.T @ (H_i @ p_i - g_i)
+    lam_hi = float(ev[0])
+
+    def norm_fn(lam: float) -> float:
+        return float(np.linalg.norm(w / (ev - lam)))
+
+    if abs(w[0]) < 1e-14:
+        rem = ev[1:] - lam_hi
+        n_rem = float(np.linalg.norm(w[1:] / np.maximum(rem, 1e-14))) if len(ev) > 1 else 0.0
+        if n_rem < radius:
+            p_u = np.zeros_like(w)
+            if len(ev) > 1:
+                p_u[1:] = w[1:] / np.maximum(rem, 1e-14)
+            p_u[0] = math.sqrt(max(0.0, radius * radius - n_rem * n_rem))
+            if float(np.dot(U[:, 0], p_i)) < 0.0:
+                p_u[0] = -p_u[0]
+            return U @ p_u
+
+    eps = 1e-12
+    hi = lam_hi - eps
+    while norm_fn(hi) < radius and eps > 1e-16:
+        eps *= 0.1
+        hi = lam_hi - eps
+    span = max(1.0, float(np.linalg.norm(w)) / max(radius, 1e-8))
+    lo = lam_hi - span
+    while norm_fn(lo) > radius:
+        span *= 2.0
+        lo = lam_hi - span
+    for _ in range(70):
+        mid = 0.5 * (lo + hi)
+        if norm_fn(mid) > radius:
+            hi = mid
+        else:
+            lo = mid
+    lam = 0.5 * (lo + hi)
+    p_new = U @ (w / (ev - lam))
+    nrm = float(np.linalg.norm(p_new))
+    if nrm > 1e-15:
+        p_new *= (radius / nrm)
+    return p_new
+
+
+def _bofill_update_mw(H_in: np.ndarray, dq: np.ndarray, dg: np.ndarray) -> np.ndarray:
+    """Bofill symmetric Hessian update in mass-weighted coordinates (preserves negative curvature)."""
+    z = dg - H_in @ dq
+    sz = float(np.dot(dq, z)); s2 = float(np.dot(dq, dq)); z2 = float(np.dot(z, z))
+    if s2 > 1e-14 and z2 > 1e-18:
+        phi = (sz * sz) / (s2 * z2)
+        H_sr1 = np.outer(z, z) / sz if abs(sz) > 1e-12 else 0.0
+        H_psb = (np.outer(z, dq) + np.outer(dq, z)) / s2 - (sz / (s2 * s2)) * np.outer(dq, dq)
+        H_out = H_in + phi * H_sr1 + (1.0 - phi) * H_psb
+        return 0.5 * (H_out + H_out.T)
+    return H_in
 
 
 def _irc_branch_worker(args: Tuple[Any, ...]) -> Tuple[List[Dict[str, Any]], np.ndarray, bool]:
+    """Implicit Gonzalez-Schlegel second-order (GS2, 1989) constrained-hypersphere IRC integrator
+    in mass-weighted coordinates with Bofill-updated Hessian, inverting stiff orthogonal valley modes
+    (zero valley-wall ping-pong, strict downhill energy, exact per-image xyz_bohr)."""
     os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
-    (so_path, bse_path, direction, xyz_ts, ts_E, ts_Pa, ts_Pb, v_unit,
+    (so_path, bse_path, direction, xyz_ts, ts_E, ts_Pa, ts_Pb, ts_grad, H_ts_cart, v_unit,
      atom_Z, basis_name, masses, charge, mult, uhf, ds_mw, n_steps_side,
-     pair_break, pair_form, ring_atoms, wrong_spin_mult) = args
+     pair_break, pair_form, ring_atoms, wrong_spin_mult, ws_init_P) = args
     lib = get_c99_lib(so_path); bse = load_bse_bases(Path(bse_path))
     bas = build_basis(lib, bse, atom_Z, basis_name)
     n = len(atom_Z); sqm = np.repeat(np.sqrt(masses), 3); inv_sqm = 1.0 / sqm
+    if H_ts_cart is not None:
+        H_mw = (H_ts_cart * inv_sqm[:, None]) * inv_sqm[None, :]
+        H_mw = 0.5 * (H_mw + H_mw.T)
+    else:
+        H_mw = 0.15 * np.eye(3 * n)
 
-    def eval_pt(xyz_pt: np.ndarray, s_val: float, prev_P=None):
-        r = solve_scf(lib, xyz_pt, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-10, need_grad=True, init_P=prev_P)
+    ws_P_cur = ws_init_P
+
+    def _build_pt(xyz_pt: np.ndarray, s_val: float, r: Dict[str, Any]) -> Dict[str, Any]:
+        nonlocal ws_P_cur
         mb = pair_coherence_metrics(lib, r["D_low"], r["S"], bas, pair_break[0], pair_break[1])
         mf = pair_coherence_metrics(lib, r["D_low"], r["S"], bas, pair_form[0], pair_form[1])
-        pt = {
+        pt: Dict[str, Any] = {
             "s_mw": float(s_val), "E": float(r["E"]), "S2": float(r["S2"]),
             "scf_err": float(r["err"]), "g_norm": float(np.linalg.norm(r["grad"])),
             "r_break": float(np.linalg.norm(xyz_pt[pair_break[0]] - xyz_pt[pair_break[1]])),
             "r_form": float(np.linalg.norm(xyz_pt[pair_form[0]] - xyz_pt[pair_form[1]])),
+            "xyz_bohr": [[float(c) for c in row] for row in xyz_pt],
             "break": mb, "form": mf,
         }
         if ring_atoms is not None:
             pt["W6"] = pericyclic_loop6_trace(r["D_low"], bas, ring_atoms)
         if wrong_spin_mult is not None:
-            rw = solve_scf(lib, xyz_pt, atom_Z, bas, charge=charge, mult=wrong_spin_mult, uhf=True, tol=1e-8)
+            rw = solve_scf(lib, xyz_pt, atom_Z, bas, charge=charge, mult=wrong_spin_mult, uhf=True, tol=1e-8, init_P=ws_P_cur)
+            ws_P_cur = (rw["Pa"], rw["Pb"])
             pt["E_wrong_spin"] = float(rw["E"])
             pt["c_break_wrong_spin"] = pair_coherence_metrics(lib, rw["D_low"], rw["S"], bas, pair_break[0], pair_break[1])["c_AB"]
             pt["c_form_wrong_spin"] = pair_coherence_metrics(lib, rw["D_low"], rw["S"], bas, pair_form[0], pair_form[1])["c_AB"]
-        return pt, r
+        return pt
+
+    def _eval_scf(xyz_pt: np.ndarray, prev_P=None, tol: float = 1e-10) -> Dict[str, Any]:
+        return solve_scf(lib, xyz_pt, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=tol, need_grad=True, init_P=prev_P)
 
     pts: List[Dict[str, Any]] = []
-    step0 = direction * 0.06 * (v_unit * inv_sqm).reshape(n, 3)
-    xyz_cur = xyz_ts + step0
-    s_acc = direction * 0.06
-    p0, r_cur = eval_pt(xyz_cur, s_acc, prev_P=(ts_Pa, ts_Pb))
-    pts.append(p0)
-    monotone = (p0["E"] <= ts_E + 1e-6)
-    prev_E = p0["E"]
-    for _ in range(n_steps_side - 1):
-        g_mw = r_cur["grad"].ravel() * inv_sqm
-        gn = float(np.linalg.norm(g_mw))
-        if gn < 2e-5:
-            break
-        d1 = -g_mw / gn
-        xyz_mid = xyz_cur + (0.5 * ds_mw * d1 * inv_sqm).reshape(n, 3)
-        r_mid = solve_scf(lib, xyz_mid, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-8, need_grad=True, init_P=(r_cur["Pa"], r_cur["Pb"]))
-        g_mid = r_mid["grad"].ravel() * inv_sqm
-        gn_m = float(np.linalg.norm(g_mid))
-        d2 = (-g_mid / gn_m) if gn_m > 1e-8 else d1
-        step_cur = ds_mw
-        xyz_nxt = xyz_cur + (step_cur * d2 * inv_sqm).reshape(n, 3)
-        pt_n, r_nxt = eval_pt(xyz_nxt, s_acc + direction * step_cur, prev_P=(r_cur["Pa"], r_cur["Pb"]))
-        # Strict adaptive downhill backtracking along steepest descent (-g_mw) if RK2 overshoots a narrow valley wall!
-        for _bt in range(6):
-            if pt_n["E"] <= prev_E + 1e-9:
+    q_cur = xyz_ts.ravel() * sqm
+    E_cur = float(ts_E)
+    g_cur_mw = ts_grad.ravel() * inv_sqm
+    prev_P = (ts_Pa, ts_Pb)
+    s_acc = 0.0
+    monotone = True
+    v_dir = direction * v_unit
+
+    for step in range(n_steps_side):
+        if step == 0:
+            t_vec = v_dir.copy()
+        else:
+            gn = float(np.linalg.norm(g_cur_mw))
+            if gn < 5e-5:
                 break
-            step_cur *= 0.5
-            xyz_nxt = xyz_cur + (step_cur * d1 * inv_sqm).reshape(n, 3)
-            pt_n, r_nxt = eval_pt(xyz_nxt, s_acc + direction * step_cur, prev_P=(r_cur["Pa"], r_cur["Pb"]))
-        if pt_n["E"] > prev_E + 1e-6:
+            t_vec = -g_cur_mw / gn
+
+        accepted = False
+        rad_try = 0.5 * ds_mw
+        best_q = q_cur; best_r = None
+        for _shrink in range(3):
+            q_piv = q_cur + rad_try * t_vec
+            q_trial = q_cur + (2.0 * rad_try) * t_vec
+            r_tr = _eval_scf((q_trial * inv_sqm).reshape(n, 3), prev_P=prev_P, tol=1e-10)
+            g_tr_mw = r_tr["grad"].ravel() * inv_sqm
+            H_mw = _bofill_update_mw(H_mw, q_trial - q_cur, g_tr_mw - g_cur_mw)
+            cand_q, cand_r = q_trial, r_tr
+
+            _, P_int = build_rigid_projector((q_piv * inv_sqm).reshape(n, 3), masses)
+            ev_P, vec_P = eigh(P_int); B = vec_P[:, ev_P > 0.5]
+            for _micro in range(5):
+                p = q_trial - q_piv
+                g_tr_mw = r_tr["grad"].ravel() * inv_sqm
+                p_i = B.T @ p
+                p_nrm = float(np.linalg.norm(p_i))
+                if p_nrm < 1e-12:
+                    break
+                g_i = B.T @ g_tr_mw
+                g_perp = g_i - (float(np.dot(g_i, p_i)) / (p_nrm * p_nrm)) * p_i
+                if float(np.linalg.norm(g_perp)) < max(3e-4, 0.04 * float(np.linalg.norm(g_i))) and r_tr["E"] <= E_cur + 1e-8:
+                    break
+                H_i = B.T @ H_mw @ B
+                p_new_i = _gs2_sphere_step(p_i, g_i, H_i, rad_try)
+                dp_i = p_new_i - p_i
+                if float(np.linalg.norm(dp_i)) > 0.7 * rad_try:
+                    p_cand = p_i + (0.7 * rad_try / float(np.linalg.norm(dp_i))) * dp_i
+                    p_new_i = p_cand * (rad_try / float(np.linalg.norm(p_cand)))
+                q_next = q_piv + B @ p_new_i
+                if float(np.dot(q_next - q_cur, t_vec)) <= 0.15 * rad_try:
+                    break
+                r_next = _eval_scf((q_next * inv_sqm).reshape(n, 3), prev_P=(r_tr["Pa"], r_tr["Pb"]), tol=1e-10)
+                H_mw = _bofill_update_mw(H_mw, q_next - q_trial, r_next["grad"].ravel() * inv_sqm - g_tr_mw)
+                if r_next["E"] < cand_r["E"]:
+                    cand_q, cand_r = q_next, r_next
+                q_trial, r_tr = q_next, r_next
+                if r_next["E"] <= E_cur + 1e-8 and float(np.linalg.norm(dp_i)) < 1e-3:
+                    break
+
+            if cand_r["E"] <= E_cur + 1e-6:
+                best_q, best_r = cand_q, cand_r
+                accepted = True
+                break
+            rad_try *= 0.5
+
+        if not accepted or best_r is None:
+            break
+        step_len = float(np.linalg.norm(best_q - q_cur))
+        s_acc += direction * step_len
+        xyz_new = (best_q * inv_sqm).reshape(n, 3)
+        pt_n = _build_pt(xyz_new, s_acc, best_r)
+        if pt_n["E"] > E_cur + 1e-6:
             monotone = False
-        s_acc += direction * step_cur
-        prev_E = pt_n["E"]
-        xyz_cur = xyz_nxt; r_cur = r_nxt
         pts.append(pt_n)
-    return pts, xyz_cur, monotone
+        q_cur = best_q
+        E_cur = float(best_r["E"])
+        g_cur_mw = best_r["grad"].ravel() * inv_sqm
+        prev_P = (best_r["Pa"], best_r["Pb"])
+
+    return pts, (q_cur * inv_sqm).reshape(n, 3), monotone
+
+
+def _integrate_clr_path_continuous(
+    lib: ctypes.CDLL, s_g: np.ndarray, cb_g: np.ndarray, cf_g: np.ndarray,
+    Kb0: float, Kf0: float, tau_scale: float, nuc_seed: float = 0.02, n_sub: int = 80,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """Continuous linearly-interpolated c(t) 4th-order Runge-Kutta integration of U(1) CliffordCLR
+    with exact segment traversal time T_seg = tau_scale * |ds| (ZERO artificial time floor).
+    Supercritical nucleation seed (nuc_seed) is an explicitly disclosed external modeling choice
+    required to leave the exact invariant K = 0 unstable fixed point when c(t) crosses 2/3."""
+    Kb_o = np.zeros_like(s_g, dtype=np.float64)
+    Kf_o = np.zeros_like(s_g, dtype=np.float64)
+    Kb_o[0] = float(Kb0); Kf_o[0] = float(Kf0)
+    R_fn = lib.c_R_U1
+    inv_r2 = 2.0 / R_LAT
+    c_crit = 2.0 / 3.0
+
+    def _rk4_seg(K_init: float, c0: float, c1: float, T_seg: float) -> float:
+        if T_seg <= 0.0:
+            return K_init
+        K = float(K_init)
+        dt = T_seg / float(n_sub)
+        dc = (c1 - c0) / float(n_sub)
+        for step in range(n_sub):
+            c_a = c0 + step * dc
+            c_m = c_a + 0.5 * dc
+            c_b = c_a + dc
+            if (c_a > c_crit or c_m > c_crit or c_b > c_crit) and K < nuc_seed:
+                K = nuc_seed
+            k1 = ETA_CLR * (c_a * float(R_fn(K)) - inv_r2 * K)
+            K2 = max(0.0, K + 0.5 * dt * k1)
+            k2 = ETA_CLR * (c_m * float(R_fn(K2)) - inv_r2 * K2)
+            K3 = max(0.0, K + 0.5 * dt * k2)
+            k3 = ETA_CLR * (c_m * float(R_fn(K3)) - inv_r2 * K3)
+            K4 = max(0.0, K + dt * k3)
+            k4 = ETA_CLR * (c_b * float(R_fn(K4)) - inv_r2 * K4)
+            K = max(0.0, K + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4))
+        return K
+
+    for ii in range(1, len(s_g)):
+        T_seg = tau_scale * abs(float(s_g[ii] - s_g[ii - 1]))
+        Kb_o[ii] = _rk4_seg(Kb_o[ii - 1], float(cb_g[ii - 1]), float(cb_g[ii]), T_seg)
+        Kf_o[ii] = _rk4_seg(Kf_o[ii - 1], float(cf_g[ii - 1]), float(cf_g[ii]), T_seg)
+    return Kb_o, Kf_o
 
 
 def run_mass_weighted_irc(
@@ -3583,12 +4042,14 @@ def run_mass_weighted_irc(
     pair_break: Tuple[int, int] = (0, 1), pair_form: Tuple[int, int] = (1, 2),
     ring_atoms: Optional[List[int]] = None,
     wrong_spin_mult: Optional[int] = None,
+    H_ts_cart: Optional[np.ndarray] = None,
     pool: Optional[ProcessPoolExecutor] = None,
 ) -> Dict[str, Any]:
     """Mass-weighted forward & backward IRC integration from a certified index-1 TS using
-    damped predictor-corrector steepest descent in mass-weighted coordinates q_mw = sqrt(m) * x,
-    recording exact electronic BO energy, <S^2>, SCF residual, pair coherence observables
-    (c, K_*, B^W, g(s)), optional 6-cycle W_6, and matched living/frozen/null trajectories!"""
+    implicit Gonzalez-Schlegel second-order (GS2) constrained-hypersphere optimization with
+    Bofill-updated mass-weighted Hessian in q_mw = sqrt(m) * x, recording exact electronic BO
+    energy, <S^2>, SCF residual, pair coherence observables (c, K_*, B^W, g(s)), optional
+    6-cycle W_6, and matched living/frozen/null trajectories!"""
     lib = get_c99_lib(so_path); bse = load_bse_bases(bse_path)
     bas = build_basis(lib, bse, atom_Z, basis_name)
     r_ts = solve_scf(lib, xyz_ts, atom_Z, bas, charge=charge, mult=mult, uhf=uhf, tol=1e-10, need_grad=True)
@@ -3599,21 +4060,24 @@ def run_mass_weighted_irc(
         "scf_err": float(r_ts["err"]), "g_norm": float(np.linalg.norm(r_ts["grad"])),
         "r_break": float(np.linalg.norm(xyz_ts[pair_break[0]] - xyz_ts[pair_break[1]])),
         "r_form": float(np.linalg.norm(xyz_ts[pair_form[0]] - xyz_ts[pair_form[1]])),
+        "xyz_bohr": [[float(c) for c in row] for row in xyz_ts],
         "break": mb_ts, "form": mf_ts,
     }
     if ring_atoms is not None:
         ts_pt["W6"] = pericyclic_loop6_trace(r_ts["D_low"], bas, ring_atoms)
+    ws_ts_P = None
     if wrong_spin_mult is not None:
         rw = solve_scf(lib, xyz_ts, atom_Z, bas, charge=charge, mult=wrong_spin_mult, uhf=True, tol=1e-8)
+        ws_ts_P = (rw["Pa"], rw["Pb"])
         ts_pt["E_wrong_spin"] = float(rw["E"])
         ts_pt["c_break_wrong_spin"] = pair_coherence_metrics(lib, rw["D_low"], rw["S"], bas, pair_break[0], pair_break[1])["c_AB"]
         ts_pt["c_form_wrong_spin"] = pair_coherence_metrics(lib, rw["D_low"], rw["S"], bas, pair_form[0], pair_form[1])["c_AB"]
 
     v_unit = v_imag_mw / float(np.linalg.norm(v_imag_mw))
     b_tasks = [
-        (so_path, str(bse_path), d, xyz_ts, ts_pt["E"], r_ts["Pa"], r_ts["Pb"], v_unit,
+        (so_path, str(bse_path), d, xyz_ts, ts_pt["E"], r_ts["Pa"], r_ts["Pb"], r_ts["grad"], H_ts_cart, v_unit,
          atom_Z, basis_name, masses, charge, mult, uhf, ds_mw, n_steps_side,
-         pair_break, pair_form, ring_atoms, wrong_spin_mult)
+         pair_break, pair_form, ring_atoms, wrong_spin_mult, ws_ts_P)
         for d in (-1.0, +1.0)
     ]
     if pool is not None:
@@ -3631,10 +4095,21 @@ def run_mass_weighted_irc(
         mono_bwd, mono_fwd = mono_fwd, mono_bwd
 
     irc_pts = list(reversed(bwd_pts)) + [ts_pt] + fwd_pts
-    # Integrate actual time-dependent Living CliffordCLR ODE along the continuous IRC (and matched Frozen!)
-    # Match relaxation horizon dt_per_image = 4.0 (physical adiabatic corridor relaxation) vs Frozen (dK/dt = 0)
+    # Compute exact mass-weighted consecutive tangent cosines across stored IRC images
+    sqm = np.repeat(np.sqrt(masses), 3)
+    q_list = [np.asarray(p["xyz_bohr"], np.float64).ravel() * sqm for p in irc_pts]
+    tangents = []
+    for ii in range(len(q_list) - 1):
+        dq = q_list[ii + 1] - q_list[ii]
+        nrm = float(np.linalg.norm(dq))
+        if nrm > 1e-12:
+            tangents.append(dq / nrm)
+    cos_vals = [float(np.clip(np.dot(tangents[i], tangents[i + 1]), -1.0, 1.0)) for i in range(len(tangents) - 1)]
+    min_tan_cos = float(min(cos_vals)) if cos_vals else 1.0
+    max_turn_deg = float(math.degrees(math.acos(max(-1.0, min(1.0, min_tan_cos)))))
+    n_tan_rev = int(sum(1 for c in cos_vals if c < 0.0))
+
     s_arr = np.array([p["s_mw"] for p in irc_pts])
-    E_arr = np.array([p["E"] for p in irc_pts])
     cb_arr = np.array([p["break"]["c_AB"] for p in irc_pts])
     cf_arr = np.array([p["form"]["c_AB"] for p in irc_pts])
     Kb_star = np.array([p["break"]["K_star"] for p in irc_pts])
@@ -3644,40 +4119,47 @@ def run_mass_weighted_irc(
     BWb_arr = np.array([p["break"]["BW"] for p in irc_pts])
     BWf_arr = np.array([p["form"]["BW"] for p in irc_pts])
 
-    # Integrate ACTUAL time-dependent Living CliffordCLR ODE (c_clr_rk4) along the continuous IRC:
-    # (1) Physical Born-Oppenheimer adiabatic timescale (tau_BO = 500.0, nuclear/electronic scale separation
-    #     with tiny vacuum nucleation seed 0.02 on supercritical c > 2/3), forward & time-reversed for hysteresis!
-    # (2) Slow non-adiabatic hysteresis arm (tau_slow = 20.0)
-    # (3) Matched Frozen control (dK/dt = 0: K(s) === K(s_0), rewiring flux Phi === 0 identically!)
-    def _integrate_clr_path(s_g: np.ndarray, cb_g: np.ndarray, cf_g: np.ndarray,
-                            Kb0: float, Kf0: float, tau_scale: float) -> Tuple[np.ndarray, np.ndarray]:
-        Kb_o = np.zeros_like(s_g); Kf_o = np.zeros_like(s_g)
-        Kb_o[0] = Kb0; Kf_o[0] = Kf0
-        for ii in range(1, len(s_g)):
-            T_seg = tau_scale * max(abs(s_g[ii] - s_g[ii - 1]), 0.05)
-            kb_in = max(Kb_o[ii - 1], 0.02) if cb_g[ii] > 2.0 / 3.0 else Kb_o[ii - 1]
-            kf_in = max(Kf_o[ii - 1], 0.02) if cf_g[ii] > 2.0 / 3.0 else Kf_o[ii - 1]
-            Kb_o[ii] = float(lib.c_clr_rk4(0, ETA_CLR, R_LAT, float(cb_g[ii]), kb_in, T_seg, 80))
-            Kf_o[ii] = float(lib.c_clr_rk4(0, ETA_CLR, R_LAT, float(cf_g[ii]), kf_in, T_seg, 80))
-        return Kb_o, Kf_o
-
-    Kb_liv, Kf_liv = _integrate_clr_path(s_arr, cb_arr, cf_arr, float(Kb_star[0]), float(Kf_star[0]), 500.0)
-    Kb_rev_r, Kf_rev_r = _integrate_clr_path(s_arr[::-1], cb_arr[::-1], cf_arr[::-1], float(Kb_star[-1]), float(Kf_star[-1]), 500.0)
+    # Primary continuous c(t) Living CliffordCLR integration (tau=500, nuc_seed=0.02) + matched reverse!
+    Kb_liv, Kf_liv = _integrate_clr_path_continuous(lib, s_arr, cb_arr, cf_arr, float(Kb_star[0]), float(Kf_star[0]), 500.0, 0.02)
+    Kb_rev_r, Kf_rev_r = _integrate_clr_path_continuous(lib, s_arr[::-1], cb_arr[::-1], cf_arr[::-1], float(Kb_star[-1]), float(Kf_star[-1]), 500.0, 0.02)
     Kb_rev, Kf_rev = Kb_rev_r[::-1], Kf_rev_r[::-1]
-    Kb_slow, Kf_slow = _integrate_clr_path(s_arr, cb_arr, cf_arr, float(Kb_star[0]), float(Kf_star[0]), 20.0)
 
-    # Matched Frozen control (dK/dt = 0: K stays fixed at reactant initial values!)
+    # Matched-tau hysteresis (tau=20 fwd vs tau=20 rev!) & explicit seed/timescale sensitivity matrix!
+    clr_sensitivity_rows = []
+    hyst_area_by_tau: Dict[str, float] = {}
+    for tau_v, seed_v in [(20.0, 0.02), (100.0, 0.02), (500.0, 0.02), (500.0, 1e-2), (500.0, 1e-4), (500.0, 1e-6)]:
+        kb_f, kf_f = _integrate_clr_path_continuous(lib, s_arr, cb_arr, cf_arr, float(Kb_star[0]), float(Kf_star[0]), tau_v, seed_v)
+        kb_rr, kf_rr = _integrate_clr_path_continuous(lib, s_arr[::-1], cb_arr[::-1], cf_arr[::-1], float(Kb_star[-1]), float(Kf_star[-1]), tau_v, seed_v)
+        kb_b, kf_b = kb_rr[::-1], kf_rr[::-1]
+        pf = np.abs(np.gradient(kb_f, s_arr)) + np.abs(np.gradient(kf_f, s_arr))
+        pb = np.abs(np.gradient(kb_b, s_arr)) + np.abs(np.gradient(kf_b, s_arr))
+        ps = 0.5 * (pf + pb)
+        h_area = float(np.trapezoid(np.abs(kb_f - kb_b) + np.abs(kf_f - kf_b), s_arr))
+        if abs(seed_v - 0.02) < 1e-12:
+            hyst_area_by_tau[f"tau_{int(tau_v)}"] = h_area
+        clr_sensitivity_rows.append({
+            "tau": tau_v, "nuc_seed": seed_v,
+            "s_peak_phi_living": float(s_arr[int(np.argmax(pf))]),
+            "s_peak_phi_sym": float(s_arr[int(np.argmax(ps))]),
+            "max_phi_living": float(np.max(pf)),
+            "hyst_area_matched_tau": h_area,
+        })
+
+    # Matched Frozen control (dK/dt = 0: K stays fixed at reactant initial values -> Phi === 0 identically!)
     Kb_frz = np.full_like(s_arr, Kb_liv[0])
     Kf_frz = np.full_like(s_arr, Kf_liv[0])
 
-    # Causal Living Corridor Rewiring Flux Phi_liv(s) = |dK_b/ds| + |dK_f/ds| (identically 0 on Frozen!)
-    # and Living Hysteresis Loop Area H_area = int (|K_fwd - K_rev|) ds (identically 0 on Frozen & Instantaneous K_*!)
+    # All 6 matched derivative-flux observables using identical |dX_b/ds| + |dX_f/ds| definition!
     phi_liv = np.abs(np.gradient(Kb_liv, s_arr)) + np.abs(np.gradient(Kf_liv, s_arr))
     phi_rev = np.abs(np.gradient(Kb_rev, s_arr)) + np.abs(np.gradient(Kf_rev, s_arr))
     phi_sym = 0.5 * (phi_liv + phi_rev)
+    phi_inst = np.abs(np.gradient(Kb_star, s_arr)) + np.abs(np.gradient(Kf_star, s_arr))
+    phi_geom = np.abs(np.gradient(gb_arr, s_arr)) + np.abs(np.gradient(gf_arr, s_arr))
+    phi_bw = np.abs(np.gradient(BWb_arr, s_arr)) + np.abs(np.gradient(BWf_arr, s_arr))
     phi_frz = np.abs(np.gradient(Kb_frz, s_arr)) + np.abs(np.gradient(Kf_frz, s_arr))
-    hyst_area_bo = float(np.trapezoid(np.abs(Kb_liv - Kb_rev) + np.abs(Kf_liv - Kf_rev), s_arr))
-    hyst_area_slow = float(np.trapezoid(np.abs(Kb_slow - Kb_rev) + np.abs(Kf_slow - Kf_rev), s_arr))
+
+    hyst_area_bo = hyst_area_by_tau["tau_500"]
+    hyst_area_slow = hyst_area_by_tau["tau_20"]
 
     for idx, p in enumerate(irc_pts):
         p["K_break_living"] = float(Kb_liv[idx])
@@ -3687,6 +4169,9 @@ def run_mass_weighted_irc(
         p["K_min_frozen"] = float(min(Kb_frz[idx], Kf_frz[idx]))
         p["phi_rewiring_living"] = float(phi_liv[idx])
         p["phi_rewiring_sym"] = float(phi_sym[idx])
+        p["phi_inst_Kstar"] = float(phi_inst[idx])
+        p["phi_geom_gs"] = float(phi_geom[idx])
+        p["phi_raw_BW"] = float(phi_bw[idx])
         p["phi_rewiring_frozen"] = float(phi_frz[idx])
 
     def _find_crossover_s(a: np.ndarray, b: np.ndarray, s_grid: np.ndarray) -> Optional[float]:
@@ -3700,76 +4185,113 @@ def run_mass_weighted_irc(
     def _peak_loc_s(y: np.ndarray, s_grid: np.ndarray) -> float:
         return float(s_grid[int(np.argmax(y))])
 
-    s_cross_liv = _find_crossover_s(Kb_liv, Kf_liv, s_arr)
-    s_cross_inst = _find_crossover_s(Kb_star, Kf_star, s_arr)
-    s_cross_geom = _find_crossover_s(gb_arr, gf_arr, s_arr)
-    s_cross_bw = _find_crossover_s(BWb_arr, BWf_arr, s_arr)
-    s_cross_frz = _find_crossover_s(Kb_frz, Kf_frz, s_arr)
+    def _null_stats(sig: np.ndarray) -> Dict[str, float]:
+        s_pk = _peak_loc_s(sig, s_arr)
+        abs_pk = abs(s_pk)
+        rng = np.random.default_rng(20261215)
+        n_img = len(s_arr)
+        exact_unif_mean = float(np.mean(np.abs(s_arr)))
+        exact_unif_p = float(np.mean(np.abs(s_arr) <= abs_pk + 1e-12))
+        shuf_errs = [abs(float(s_arr[int(np.argmax(sig[rng.permutation(n_img)]))])) for _ in range(200)]
+        block_errs: List[float] = []
+        b_sz = max(3, n_img // 5)
+        for k_sh in range(1, n_img):
+            block_errs.append(abs(float(s_arr[int(np.argmax(np.roll(sig, k_sh)))])))
+        for _ in range(40):
+            blocks = [sig[i : i + b_sz] for i in range(0, n_img, b_sz)]
+            rng.shuffle(blocks)
+            block_errs.append(abs(float(s_arr[int(np.argmax(np.concatenate(blocks)))])))
+        blk_p = float(np.mean(np.array(block_errs) <= abs_pk + 1e-12))
+        return {
+            "s_peak": s_pk, "abs_s_peak": abs_pk, "max_val": float(np.max(sig)),
+            "exact_uniform_null_mean_abs_s": exact_unif_mean,
+            "exact_uniform_perm_p_val": exact_unif_p,
+            "shuffled_null_mean_abs_s": float(np.mean(shuf_errs)),
+            "smooth_block_null_mean_abs_s": float(np.mean(block_errs)),
+            "smooth_block_empirical_p_val": blk_p,
+        }
 
-    min_liv = np.minimum(Kb_liv, Kf_liv)
-    min_inst = np.minimum(Kb_star, Kf_star)
-    min_frz = np.minimum(Kb_frz, Kf_frz)
-    min_geom = np.minimum(gb_arr, gf_arr)
-    min_bw = np.minimum(BWb_arr, BWf_arr)
-
-    # Primary TS localization observable: causal Living Rewiring Flux phi_liv (and |W6| for pericyclic 6-ring!)
-    loc_signal = np.array([abs(p["W6"]) for p in irc_pts]) if ring_atoms is not None else phi_liv
-    loc_signal_name = "abs_W6_loop_plus_phi_liv" if ring_atoms is not None else "phi_rewiring_living"
-
-    # Shuffled (200 perms) and Smooth Block-Shuffled (circular shifts + contiguous block perms) null distributions!
-    rng = np.random.default_rng(20261215)
-    shuf_errs: List[float] = []
-    n_img = len(s_arr)
-    for _ in range(200):
-        perm = rng.permutation(n_img)
-        shuf_errs.append(abs(float(s_arr[int(np.argmax(loc_signal[perm]))])))
-    block_errs: List[float] = []
-    b_sz = max(3, n_img // 5)
-    for k_sh in range(1, n_img):
-        rolled = np.roll(loc_signal, k_sh)
-        block_errs.append(abs(float(s_arr[int(np.argmax(rolled))])))
-    for _ in range(40):
-        blocks = [loc_signal[i : i + b_sz] for i in range(0, n_img, b_sz)]
-        rng.shuffle(blocks)
-        reord = np.concatenate(blocks)
-        block_errs.append(abs(float(s_arr[int(np.argmax(reord))])))
+    # HOMOGENEOUS primary signal across ALL 6 reaction paths (NO R4 W6 swap!)
+    prim_stats = _null_stats(phi_liv)
+    flux_comparators = {
+        "phi_rewiring_living": prim_stats,
+        "phi_rewiring_sym": _null_stats(phi_sym),
+        "phi_inst_Kstar": _null_stats(phi_inst),
+        "phi_geom_gs": _null_stats(phi_geom),
+        "phi_raw_BW": _null_stats(phi_bw),
+        "phi_rewiring_frozen": {
+            "s_peak": None, "abs_s_peak": None, "max_val": float(np.max(phi_frz)),
+            "note": "Zero-response control (dK/dt = 0 -> Phi_frozen === 0 identically; no identifiable peak).",
+        },
+    }
+    w6_topology = None
+    if ring_atoms is not None:
+        w6_arr = np.array([abs(p["W6"]) for p in irc_pts])
+        w6_topology = {
+            **_null_stats(w6_arr),
+            "observable_scope": "electronic_density_topology_observable_shared_by_frozen_and_diagnostic_arms",
+        }
 
     s_span = float(s_arr[-1] - s_arr[0])
+    dE_r = float((ts_pt["E"] - irc_pts[0]["E"]) * HA_TO_KCAL)
+    dE_p = float((ts_pt["E"] - irc_pts[-1]["E"]) * HA_TO_KCAL)
+    end_g_max = max(float(irc_pts[0]["g_norm"]), float(irc_pts[-1]["g_norm"]))
+    pathway_scope = "connected_to_min_basin" if end_g_max < 1e-3 else "local_downhill_irc_segment"
+
     return {
+        "integrator": "gonzalez_schlegel_gs2_bofill",
         "n_images": len(irc_pts),
         "s_span_mw": s_span,
+        "pathway_scope": pathway_scope,
         "monotone_reactant": bool(mono_bwd),
         "monotone_product": bool(mono_fwd),
+        "min_consecutive_tangent_cos": min_tan_cos,
+        "max_consecutive_turn_deg": max_turn_deg,
+        "n_tangent_reversals": n_tan_rev,
         "E_ts": float(ts_pt["E"]),
         "E_irc_reactant": float(irc_pts[0]["E"]),
         "E_irc_product": float(irc_pts[-1]["E"]),
+        "dE_drop_reactant_kcal": dE_r,
+        "dE_drop_product_kcal": dE_p,
         "r_break_reactant": float(irc_pts[0]["r_break"]),
         "r_form_reactant": float(irc_pts[0]["r_form"]),
         "r_break_product": float(irc_pts[-1]["r_break"]),
         "r_form_product": float(irc_pts[-1]["r_form"]),
         "max_scf_err": float(max(p["scf_err"] for p in irc_pts)),
         "ts_localization": {
-            "primary_signal_name": loc_signal_name,
-            "s_peak_primary_living": _peak_loc_s(loc_signal, s_arr),
-            "s_peak_phi_living": _peak_loc_s(phi_liv, s_arr),
-            "s_peak_phi_sym": _peak_loc_s(phi_sym, s_arr),
-            "max_phi_living": float(np.max(phi_liv)),
+            "primary_signal_name": "phi_rewiring_living",
+            "s_peak_primary_living": prim_stats["s_peak"],
+            "s_peak_phi_living": prim_stats["s_peak"],
+            "s_peak_phi_sym": flux_comparators["phi_rewiring_sym"]["s_peak"],
+            "max_phi_living": prim_stats["max_val"],
             "max_phi_frozen": float(np.max(phi_frz)),
-            "living_hysteresis_area_BO": hyst_area_bo,
-            "living_hysteresis_area_slow": hyst_area_slow,
-            "s_cross_living": s_cross_liv,
-            "s_cross_inst": s_cross_inst,
-            "s_cross_geom": s_cross_geom,
-            "s_cross_bw": s_cross_bw,
-            "s_cross_frozen": s_cross_frz,
-            "s_peak_minK_living": _peak_loc_s(min_liv, s_arr),
-            "s_peak_minK_inst": _peak_loc_s(min_inst, s_arr),
-            "s_peak_min_geom": _peak_loc_s(min_geom, s_arr),
-            "s_peak_min_bw": _peak_loc_s(min_bw, s_arr),
-            "peak_minK_living_val": float(np.max(min_liv)),
-            "peak_minK_frozen_range": float(np.max(min_frz) - np.min(min_frz)),
-            "shuffled_null_mean_abs_s": float(np.mean(shuf_errs)),
-            "smooth_block_null_mean_abs_s": float(np.mean(block_errs)),
+            "living_hysteresis_area_BO_tau500": hyst_area_bo,
+            "living_hysteresis_area_slow_tau20": hyst_area_slow,
+            "living_hysteresis_area_by_tau": hyst_area_by_tau,
+            "s_cross_living": _find_crossover_s(Kb_liv, Kf_liv, s_arr),
+            "s_cross_inst": _find_crossover_s(Kb_star, Kf_star, s_arr),
+            "s_cross_geom": _find_crossover_s(gb_arr, gf_arr, s_arr),
+            "s_cross_bw": _find_crossover_s(BWb_arr, BWf_arr, s_arr),
+            "s_cross_frozen": _find_crossover_s(Kb_frz, Kf_frz, s_arr),
+            "s_peak_minK_living": _peak_loc_s(np.minimum(Kb_liv, Kf_liv), s_arr),
+            "s_peak_minK_inst": _peak_loc_s(np.minimum(Kb_star, Kf_star), s_arr),
+            "s_peak_min_geom": _peak_loc_s(np.minimum(gb_arr, gf_arr), s_arr),
+            "s_peak_min_bw": _peak_loc_s(np.minimum(BWb_arr, BWf_arr), s_arr),
+            "shuffled_null_mean_abs_s": prim_stats["shuffled_null_mean_abs_s"],
+            "smooth_block_null_mean_abs_s": prim_stats["smooth_block_null_mean_abs_s"],
+            "exact_uniform_perm_p_val": prim_stats["exact_uniform_perm_p_val"],
+            "smooth_block_empirical_p_val": prim_stats["smooth_block_empirical_p_val"],
+            "flux_comparators": flux_comparators,
+            "pericyclic_electronic_W6_topology": w6_topology,
+        },
+        "clr_sensitivity": {
+            "modeling_disclosure": (
+                "Continuous linearly interpolated c(t) RK4 with exact T_seg = tau * |ds| (no segment time floor). "
+                "Because K = 0 is an exact invariant unstable fixed point of K_dot = eta [c R_U1(K) - 2K/r], "
+                "the supercritical vacuum-nucleation seed nuc_seed (default 0.02 when c(t) > 2/3) is an external "
+                "modeling choice required to nucleate forming channels (consistent with Module 96 L1299)."
+            ),
+            "rows": clr_sensitivity_rows,
         },
         "xyz_end_reactant": xyz_bwd.tolist(),
         "xyz_end_product": xyz_fwd.tolist(),
@@ -3812,8 +4334,8 @@ def _indep_laplace_eri(a, la, A, b, lb, B, c, lc, C, d, ld, D):
 
 
 def run_p0_selftests(so_path: str, bse_path: Path) -> Dict[str, Any]:
-    """Run P01-P10 & P12 independent numerical, symmetry, derivative, FCI, reciprocal,
-    CLR ODE, and Debye angular-average verification gates."""
+    """Run P01-P12 complete hard numerical, symmetry, derivative, FCI, reciprocal,
+    CLR ODE, Boys-Bernardi CP / Prolate DIIS RHF, and Debye angular-average verification gates."""
     import mpmath as mp
     t0 = time.perf_counter()
     lib = get_c99_lib(so_path); bse = load_bse_bases(bse_path)
@@ -3926,10 +4448,30 @@ def run_p0_selftests(so_path: str, bse_path: Path) -> Dict[str, Any]:
         lambda r: eval_fixed_ref_diatomic_coherence(
             lib, solve_scf(lib, np.array([[0., 0., 0.], [0., 0., r]]), Z_h2, bas_h2_sto)["S"],
             np.zeros((2, 2)), c1s_sto, 2.0)["g_s"] - 2.0 / 3.0, 1.8, 2.6)
-    # Coulson-Fischer point where broken-symmetry UHF drops strictly below RHF:
-    r_cf_crit = _bisect_r(
-        lambda r: (solve_scf(lib, np.array([[0., 0., 0.], [0., 0., r]]), Z_h2, bas_h2_sto, uhf=True, break_sym=True)["E"]
-                   - solve_scf(lib, np.array([[0., 0., 0.], [0., 0., r]]), Z_h2, bas_h2_sto)["E"]) + 1e-10, 2.0, 2.4)
+    # Exact Coulson-Fischer RHF -> UHF triplet-instability curvature (Seeger-Pople 1977):
+    # lambda_CF(R) = (eps_u - eps_g) - (gg|uu) - (gu|gu) == 0 (exact root = 2.179694788 bohr!)
+    def _cf_stability_eig(r: float) -> float:
+        xyz_r = np.array([[0., 0., 0.], [0., 0., r]], np.float64)
+        rhf_r = solve_scf(lib, xyz_r, Z_h2, bas_h2_sto, tol=1e-13)
+        C_r = rhf_r["Ca"]
+        eri_r = np.zeros((2, 2, 2, 2), dtype=np.float64)
+        lib.c_build_eri_tensor(
+            xyz_r.ctypes.data_as(_C_DP), bas_h2_sto["n_shells"],
+            bas_h2_sto["sh_atom"].ctypes.data_as(_C_IP), bas_h2_sto["sh_L"].ctypes.data_as(_C_IP),
+            bas_h2_sto["sh_ao0"].ctypes.data_as(_C_IP), bas_h2_sto["sh_p0"].ctypes.data_as(_C_IP),
+            bas_h2_sto["sh_np"].ctypes.data_as(_C_IP), bas_h2_sto["prim_exp"].ctypes.data_as(_C_DP),
+            bas_h2_sto["prim_coef"].ctypes.data_as(_C_DP), 2, eri_r.ctypes.data_as(_C_DP),
+        )
+        g_mo = np.einsum("pi,qj,rk,sl,pqrs->ijkl", C_r, C_r, C_r, C_r, eri_r)
+        return float((rhf_r["eps_a"][1] - rhf_r["eps_a"][0]) - g_mo[0, 0, 1, 1] - g_mo[0, 1, 0, 1])
+
+    r_cf_crit = _bisect_r(_cf_stability_eig, 2.0, 2.4)
+    # Cross-check that broken-symmetry UHF sits strictly below RHF just above R_CF and collapses below R_CF
+    r_uhf_above = solve_scf(lib, np.array([[0., 0., 0.], [0., 0., r_cf_crit + 0.03]]), Z_h2, bas_h2_sto, uhf=True, break_sym=True, tol=1e-12)
+    r_rhf_above = solve_scf(lib, np.array([[0., 0., 0.], [0., 0., r_cf_crit + 0.03]]), Z_h2, bas_h2_sto, tol=1e-12)
+    r_uhf_below = solve_scf(lib, np.array([[0., 0., 0.], [0., 0., r_cf_crit - 0.03]]), Z_h2, bas_h2_sto, uhf=True, break_sym=True, tol=1e-12)
+    r_rhf_below = solve_scf(lib, np.array([[0., 0., 0.], [0., 0., r_cf_crit - 0.03]]), Z_h2, bas_h2_sto, tol=1e-12)
+    cf_bracket_ok = bool(r_uhf_above["E"] < r_rhf_above["E"] - 1e-7 and abs(r_uhf_below["E"] - r_rhf_below["E"]) < 1e-9)
     p05_diffs = {
         "S01": abs(float(fci_h2["S"][0, 1]) - 0.659318205805),
         "E_RHF": abs(fci_h2["E_RHF"] - (-1.116714325176)),
@@ -3944,8 +4486,9 @@ def run_p0_selftests(so_path: str, bse_path: Path) -> Dict[str, Any]:
     out["P05_astra_anchor_diffs"] = p05_diffs
     out["P05_three_distinct_thresholds_bohr"] = {
         "R_FCI_c_2over3": r_fci_crit, "R_CF_RHF_UHF": r_cf_crit, "R_geom_g_2over3": r_geom_crit,
+        "cf_stability_residual": abs(_cf_stability_eig(r_cf_crit)), "cf_bracket_verified": cf_bracket_ok,
     }
-    out["P05_pass"] = bool(max(p05_diffs.values()) < 1e-9 and r_fci_crit < r_cf_crit < r_geom_crit)
+    out["P05_pass"] = bool(max(p05_diffs.values()) < 1e-9 and r_fci_crit < r_cf_crit < r_geom_crit and cf_bracket_ok)
 
     # P06: Continuum & atomic limits (H2+ Prolate FEM-DVR R=2.0, H self-interaction, He & C 3P HF limits)
     h2p_dvr = ProlateFEMDVR(2.0, 1.0, 1.0, L_box=24.0, deg=6, bc="dirichlet").solve_diatomic("H2plus")
@@ -4066,6 +4609,31 @@ def run_p0_selftests(so_path: str, bse_path: Path) -> Dict[str, Any]:
         for v in clr_checks.values()
     ))
 
+    # P11: Boys-Bernardi He2 CP (ghost symmetry, R->inf zero BSSE, R=6 positive HF exchange repulsion)
+    #      + Converged Prolate FEM-DVR DIIS RHF on stretched H2 (R=6) & matched-subspace Prolate He2 (R=6)!
+    Z_he2 = np.array([2.0, 2.0]); bas_he2_dp = build_basis(lib, bse, Z_he2, "6-31G(d,p)")
+    xyz_he6 = np.array([[0., 0., 0.], [0., 0., 6.0]], np.float64)
+    xyz_he50 = np.array([[0., 0., 0.], [0., 0., 50.0]], np.float64)
+    r_he6_dim = solve_scf(lib, xyz_he6, Z_he2, bas_he2_dp, tol=1e-12)
+    r_he6_gA = solve_scf(lib, xyz_he6, np.array([2.0, 0.0]), bas_he2_dp, tol=1e-12)
+    r_he6_gB = solve_scf(lib, xyz_he6, np.array([0.0, 2.0]), bas_he2_dp, tol=1e-12)
+    dE_he6_cp = float(r_he6_dim["E"] - (r_he6_gA["E"] + r_he6_gB["E"]))
+    r_he50_gA = solve_scf(lib, xyz_he50, np.array([2.0, 0.0]), bas_he2_dp, tol=1e-12)
+    bsse_inf = abs(float(r_he50_gA["E"] - r_He_631["E"]))
+    p_h2_r6 = ProlateFEMDVR(6.0, 1.0, 1.0, L_box=32.0, deg=6, bc="dirichlet", l_mult_max=12).solve_diatomic("H2", n_keep_by_m=(20,), sturm_shift=1.0, lib=lib)
+    p_he2_r6 = ProlateFEMDVR(6.0, 2.0, 2.0, L_box=24.0, deg=6, bc="dirichlet", l_mult_max=12).solve_diatomic("He2", n_keep_by_m=(22,), sturm_shift=3.5, lib=lib)
+    out["P11_he2_631Gdp_R6_CP_uHa"] = dE_he6_cp * 1e6
+    out["P11_he2_ghost_sym_err"] = abs(float(r_he6_gA["E"] - r_he6_gB["E"]))
+    out["P11_he2_R50_bsse_err"] = bsse_inf
+    out["P11_prolate_H2_R6_E_RHF"] = p_h2_r6["E_RHF"]
+    out["P11_prolate_H2_R6_rhf_res"] = p_h2_r6["rhf_residual"]
+    out["P11_prolate_He2_R6_dE_matched_uHa"] = p_he2_r6["dE_matched_subspace_Ha"] * 1e6
+    out["P11_pass"] = bool(
+        dE_he6_cp > 0.0 and abs(r_he6_gA["E"] - r_he6_gB["E"]) < 1e-13 and bsse_inf < 1e-12
+        and p_h2_r6["rhf_converged"] and p_h2_r6["rhf_residual"] < 1e-11 and p_h2_r6["E_RHF"] < -0.82
+        and p_he2_r6["rhf_converged"] and p_he2_r6["dE_matched_subspace_Ha"] > 0.0
+    )
+
     # P12 (Debye angular-average positivity check against independent 3D spherical Lebedev/GL quadrature!)
     R_pts = np.array([[0.0, 0.0, 0.0], [1.4, 0.3, -0.5], [-0.9, 1.1, 0.8]], np.float64)
     f_pts = np.array([8.0, 1.0, 1.0], np.float64)
@@ -4098,7 +4666,7 @@ def run_p0_selftests(so_path: str, bse_path: Path) -> Dict[str, Any]:
     out["all_p0_passed"] = bool(
         out["P01_pass"] and out["P02_pass"] and out["P03_pass"] and out["P04_pass"]
         and out["P05_pass"] and out["P06_pass"] and out["P07_pass"] and out["P08_pass"]
-        and out["P09_pass"] and out["P10_pass"] and out["P12_debye_pass"]
+        and out["P09_pass"] and out["P10_pass"] and out["P11_pass"] and out["P12_debye_pass"]
     )
     return out
 
@@ -4203,9 +4771,22 @@ def _t0_settle_worker(args: Tuple[Any, ...]) -> Dict[str, Any]:
         "elapsed_s": float(r["elapsed_s"]),
     }
     if export_fine:
+        r_ang = r_qf * BOHR_A
+        w_ang = w_qf * BOHR_A
+        rho_3d_ang = rho_f / (4.0 * math.pi * (r_ang ** 2) * BOHR_A)
+        # Independent check of 3D Angstrom normalization and Debye integral identity:
+        # 4*pi * sum(w_ang * r_ang^2 * rho_3d_ang * sinc(k * r_ang)) == f_k!
+        kr = np.outer(R3D_K_GRID, r_ang)
+        sinc_kr = np.where(np.abs(kr) < 1e-8, 1.0 - (kr ** 2) / 6.0, np.sin(kr) / np.where(np.abs(kr) < 1e-8, 1.0, kr))
+        fk_3d_ang = (4.0 * math.pi) * (sinc_kr @ (w_ang * (r_ang ** 2) * rho_3d_ang))
+        f0_3d_ang = float(4.0 * math.pi * np.sum(w_ang * (r_ang ** 2) * rho_3d_ang))
         rec["r_q_bohr"] = [float(v) for v in r_qf]
         rec["w_q_bohr"] = [float(v) for v in w_qf]
         rec["rho_rad_per_bohr"] = [float(v) for v in rho_f]
+        rec["r_q_angstrom"] = [float(v) for v in r_ang]
+        rec["w_q_angstrom"] = [float(v) for v in w_ang]
+        rec["rho_3d_per_angstrom3"] = [float(v) for v in rho_3d_ang]
+        rec["rho_3d_angstrom_recon_err"] = float(max(abs(f0_3d_ang - f0_f.value), np.max(np.abs(fk_3d_ang - fk_f))))
     return rec
 
 
@@ -4236,7 +4817,9 @@ def run_t0_r3d_form_factor_export(
     if str(lp95_dir) not in sys.path:
         sys.path.insert(0, str(lp95_dir))
     import exp_lp095_periodic_table_stiefel_settling as lp95_mod
-    wk_data = json.loads(wk95_path.read_text(encoding="utf-8"))["elements"]
+    wk_json = json.loads(wk95_path.read_text(encoding="utf-8"))
+    wk_data = wk_json["elements"]
+    wk_bonded = wk_json.get("bonded_comparators", {})
     wk_sha = hashlib.sha256(wk95_path.read_bytes()).hexdigest()
     lp95_script = lp95_dir / "exp_lp095_periodic_table_stiefel_settling.py"
     lp95_sha = hashlib.sha256(lp95_script.read_bytes()).hexdigest()
@@ -4272,7 +4855,7 @@ def run_t0_r3d_form_factor_export(
 
     # Organize exported bundle & evaluate all Astra §6 gates!
     elements_out: Dict[str, Any] = {}
-    max_norm_err = 0.0; min_rho_all = 1e9; max_quad_err = 0.0
+    max_norm_err = 0.0; min_rho_all = 1e9; max_quad_err = 0.0; max_rho3d_recon_err = 0.0
     max_deg_drift_normZ = 0.0; max_rmax_drift_normZ = 0.0; max_rep_spread_normZ = 0.0
     nr_H_row = [r for r in rows if r["Z"] == 1 and r["rel_mode"] == "nr"][0]
     f_H_free = 16.0 / ((4.0 + (R3D_K_GRID * BOHR_A) ** 2) ** 2)
@@ -4298,6 +4881,7 @@ def run_t0_r3d_form_factor_export(
             max_norm_err = max(max_norm_err, norm_err)
             min_rho_all = min(min_rho_all, fin["min_rho"])
             max_quad_err = max(max_quad_err, fin["fine_vs_ultrafine_quad_err"])
+            max_rho3d_recon_err = max(max_rho3d_recon_err, fin["rho_3d_angstrom_recon_err"])
 
             # Degree refinement drift (deg=6->8 or 5->8 normalized by Z)
             prev_deg = 6 if (6 in degs) else 5
@@ -4318,9 +4902,13 @@ def run_t0_r3d_form_factor_export(
 
             wk_max_diff = float(np.max(np.abs(fk_fin - f_wk)))
             wk_mae = float(np.mean(np.abs(fk_fin - f_wk)))
+            _omit_arrs = ("r_q_bohr", "w_q_bohr", "rho_rad_per_bohr", "r_q_angstrom", "w_q_angstrom", "rho_3d_per_angstrom3")
             elem_blk[arm_name] = {
                 "f_0": fin["f0"], "f_k": fin["f_k"],
                 "r_q_bohr": fin["r_q_bohr"], "w_q_bohr": fin["w_q_bohr"], "rho_rad_per_bohr": fin["rho_rad_per_bohr"],
+                "r_q_angstrom": fin["r_q_angstrom"], "w_q_angstrom": fin["w_q_angstrom"],
+                "rho_3d_per_angstrom3": fin["rho_3d_per_angstrom3"],
+                "rho_3d_angstrom_recon_err": fin["rho_3d_angstrom_recon_err"],
                 "deg": fin["deg"], "R_max_bohr": fin["R_max"], "n_outer": fin["n_outer"], "l_max": fin["l_max"],
                 "seed": fin["seed"], "E_tot_Ha": fin["E_tot"],
                 "electronic_residual": fin["res"], "plateau_dE": fin["plateau_dE"],
@@ -4329,9 +4917,10 @@ def run_t0_r3d_form_factor_export(
                 "raw_deg2_vs_fine_quad_diff": fin["raw_vs_fine_quad_diff"],
                 "fine_vs_ultrafine_quad_err": fin["fine_vs_ultrafine_quad_err"],
                 "deg_drift_normZ": deg_drift, "rmax_drift_normZ": rmax_drift, "replicate_spread_normZ": rep_spread,
+                "wk95_label": wk_el.get("wk95_label", sym),
                 "wk95_f_k": [float(v) for v in f_wk], "wk95_mae": wk_mae, "wk95_max_abs_diff": wk_max_diff,
-                "refinement_rows": [{k: v for k, v in rr.items() if k not in ("r_q_bohr", "w_q_bohr", "rho_rad_per_bohr")} for rr in prim],
-                "replicate_rows": [{k: v for k, v in rr.items() if k not in ("r_q_bohr", "w_q_bohr", "rho_rad_per_bohr")} for rr in reps],
+                "refinement_rows": [{k: v for k, v in rr.items() if k not in _omit_arrs} for rr in prim],
+                "replicate_rows": [{k: v for k, v in rr.items() if k not in _omit_arrs} for rr in reps],
                 "status": "PASS_CONVERGED",
             }
         # Living vs Frozen max form-factor shift
@@ -4341,11 +4930,20 @@ def run_t0_r3d_form_factor_export(
             elem_blk["free_H_analytic_f_k"] = [float(v) for v in f_H_free]
             elem_blk["x2c_H_vs_free_H_max_diff"] = float(np.max(np.abs(np.array(elem_blk["living"]["f_k"]) - f_H_free)))
             elem_blk["nr_H_vs_free_H_max_diff"] = nr_H_vs_free_max
+            if "H_ITC2006_SDS" in wk_bonded:
+                hb = wk_bonded["H_ITC2006_SDS"]
+                f_itc = np.full_like(R3D_K_GRID, float(hb["c"]))
+                for am, bm in zip(hb["a"], hb["b"]):
+                    f_itc += float(am) * np.exp(-float(bm) * (s_cryst ** 2))
+                elem_blk["itc2006_sds_bonded_H_f_k"] = [float(v) for v in f_itc]
+                elem_blk["x2c_H_vs_itc2006_sds_max_diff"] = float(np.max(np.abs(np.array(elem_blk["living"]["f_k"]) - f_itc)))
         elements_out[str(Z)] = elem_blk
         summary_table[sym] = {
             "Z": Z, "f0_err": elem_blk["living"]["normalization_residual"],
             "f_kmax_liv": elem_blk["living"]["f_k"][-1], "f_kmax_wk95": float(f_wk[-1]),
-            "wk95_mae": elem_blk["living"]["wk95_mae"], "liv_frz_max": liv_frz_diff,
+            "wk95_label": wk_el.get("wk95_label", sym),
+            "wk95_mae": elem_blk["living"]["wk95_mae"], "wk95_max_abs_diff": elem_blk["living"]["wk95_max_abs_diff"],
+            "liv_frz_max": liv_frz_diff,
             "quad_err": elem_blk["living"]["fine_vs_ultrafine_quad_err"],
             "deg_drift_normZ": elem_blk["living"]["deg_drift_normZ"],
             "rmax_drift_normZ": elem_blk["living"]["rmax_drift_normZ"],
@@ -4362,12 +4960,15 @@ def run_t0_r3d_form_factor_export(
             **provenance,
             "lp095_script_sha256": lp95_sha,
             "lp095_c99_kernel_sha256": lp95_c_sha,
+            "wk95_table_file": f"experiments/lattice_physics/data/{wk95_path.name}",
             "wk95_table_sha256": wk_sha,
             "u_star_Ha_per_bohr3": U_STAR_RUNG23_HA_PER_BOHR3,
             "basis_and_density_model": f"LP095 1e-X2C finite-Gaussian-nucleus open-Robin FEM-GHF (deg={final_deg}, R_max={final_rmax} a0), exported on deg+22 GL quadrature",
         },
         "convention": {
-            "charge": 0, "density": "radial_number_per_bohr",
+            "charge": 0,
+            "density_bohr": "rho_rad_per_bohr (electrons / bohr; int_0^Rmax rho_rad(r) dr = Z)",
+            "density_angstrom": "rho_3d_per_angstrom3 = rho_rad_per_bohr / (4*pi * r_angstrom^2 * bohr_A) (electrons / Angstrom^3; 4*pi * int r_A^2 rho_3d(r_A) dr_A = Z)",
             "momentum": "4pi_sin_theta_over_lambda", "k_unit": "angstrom^-1",
             "bohr_A": BOHR_A, "sinc": "sin(x)/x",
         },
@@ -4378,6 +4979,9 @@ def run_t0_r3d_form_factor_export(
     out_ff_path.parent.mkdir(parents=True, exist_ok=True)
     out_ff_path.write_text(json.dumps(ff_bundle, indent=2, allow_nan=False), encoding="utf-8")
     ff_sha = hashlib.sha256(out_ff_path.read_bytes()).hexdigest()
+    out_ff_path.with_suffix(out_ff_path.suffix + ".sha256").write_text(
+        f"{ff_sha}  {out_ff_path.name}\n", encoding="utf-8"
+    )
 
     # Self-test the R3D adapter (including repeated atoms and missing-element rejection!)
     fk_t, f0_t = load_r3d_form_factors(out_ff_path, [6, 1, 1, 1, 17, 53], arm="living")
@@ -4390,6 +4994,7 @@ def run_t0_r3d_form_factor_export(
 
     t0_passed = bool(
         max_norm_err < 1e-9 and min_rho_all >= -1e-13 and max_quad_err < 1e-8
+        and max_rho3d_recon_err < 1e-12
         and max_deg_drift_normZ < 1e-4 and max_rmax_drift_normZ < 1e-5
         and max_rep_spread_normZ < 1e-5 and nr_H_vs_free_max < 1e-7
         and adapter_ok and adapter_reject_ok
@@ -4398,11 +5003,14 @@ def run_t0_r3d_form_factor_export(
         "passed": t0_passed, "export_sha256": ff_sha, "n_settlements": len(rows),
         "max_norm_err": max_norm_err, "min_rho_rad": min_rho_all,
         "max_fine_vs_ultrafine_quad_err": max_quad_err,
+        "max_rho3d_angstrom_recon_err": max_rho3d_recon_err,
         "max_deg_drift_normZ": max_deg_drift_normZ,
         "max_rmax_drift_normZ": max_rmax_drift_normZ,
         "max_replicate_spread_normZ": max_rep_spread_normZ,
         "nr_H_vs_free_H_max_err": nr_H_vs_free_max,
-        "x2c_H_vs_free_H_rel_shift": elements_out["1"]["x2c_H_vs_free_H_max_diff"],
+        "x2c_H_vs_free_H_max_abs_diff": elements_out["1"]["x2c_H_vs_free_H_max_diff"],
+        "x2c_H_vs_wk95_Hiso_max_abs_diff": elements_out["1"]["living"]["wk95_max_abs_diff"],
+        "x2c_H_vs_itc2006_sds_max_abs_diff": elements_out["1"].get("x2c_H_vs_itc2006_sds_max_diff"),
         "adapter_verified": bool(adapter_ok and adapter_reject_ok),
         "summary_by_element": summary_table,
         "elapsed_s": time.perf_counter() - t0,
@@ -4425,7 +5033,7 @@ def _t1a_prolate_worker(args: Tuple[Any, ...]) -> Dict[str, Any]:
 def _t1b_cubic_worker(args: Tuple[Any, ...]) -> Dict[str, Any]:
     os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
     R_bond, L_box, h, bc, system = args
-    res = solve_cubic_box_neutral(R_bond, L_box, h=h, bc=bc, system=system, alpha_nuc=5.0, max_iter=45)
+    res = solve_cubic_box_neutral(R_bond, L_box, h=h, bc=bc, system=system, alpha_nuc=5.0, max_iter=100)
     res.update({"R_bond": R_bond, "L_box": L_box, "h": h, "bc": bc, "system": system})
     return res
 
@@ -4464,15 +5072,17 @@ def run_t1_diatomics_and_cubic(
     for R in R_dvr_h2:
         L_use = 32.0 if R >= 4.0 else 24.0
         prolate_tasks.append((so_path, "h2_curve", "H2", R, 1.0, 1.0, L_use, 6, "dirichlet", 12, (22, 12, 8), 1.2))
-    # (d) He2 real-space 4e repulsion curve R = 1.4 .. 5.0 a0
-    R_dvr_he2 = [1.4, 2.5, 4.5] if quick else [1.4, 1.8, 2.2, 3.0, 4.0, 5.0]
+    # (d) He2 real-space 4e HF exchange repulsion curve R = 1.4 .. 6.0 a0 + orbital-space convergence at R=6!
+    R_dvr_he2 = [1.4, 2.5, 4.5, 6.0] if quick else [1.4, 1.8, 2.2, 3.0, 4.0, 5.0, 6.0]
     for R in R_dvr_he2:
         prolate_tasks.append((so_path, "he2_curve", "He2", R, 2.0, 2.0, 24.0, 6, "dirichlet", 12, (22,), 3.5))
+    if not quick:
+        prolate_tasks.append((so_path, "he2_r6_conv", "He2", 6.0, 2.0, 2.0, 24.0, 6, "dirichlet", 12, (48,), 3.5))
 
     prolate_rows = list(pool.map(_t1a_prolate_worker, prolate_tasks))
 
-    # --- T1A.2: Gaussian basis ladder (STO-3G, 6-31G, 6-31G(d,p)) + 3 causal arms ---
-    R_gauss = [0.8, 1.0, 1.2, 1.4, 1.6, 2.0, 2.5, 3.5, 5.0] if quick else [
+    # --- T1A.2: Gaussian basis ladder (STO-3G, 6-31G, 6-31G(d,p)) + Boys-Bernardi CP + continuous UHF ---
+    R_gauss = [0.8, 1.0, 1.2, 1.4, 1.6, 2.0, 2.5, 3.5, 5.0, 6.0] if quick else [
         0.6, 0.8, 1.0, 1.2, 1.3, 1.4, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 3.0, 3.5, 4.0, 5.0, 6.0
     ]
     Z_h2 = np.array([1.0, 1.0]); Z_he2 = np.array([2.0, 2.0])
@@ -4485,19 +5095,30 @@ def run_t1_diatomics_and_cubic(
         E_H_atom = solve_scf(lib, np.array([[0., 0., 0.]]), np.array([1.0]), build_basis(lib, bse, np.array([1.0]), bname), mult=2, uhf=True)["E"]
         E_He_atom = solve_scf(lib, np.array([[0., 0., 0.]]), np.array([2.0]), build_basis(lib, bse, np.array([2.0]), bname), mult=1)["E"]
 
+        # Track broken-symmetry UHF continuously from dissociation (R_max -> R_min) so Coulson-Fischer
+        # bifurcation (e.g., R=2.2 bohr) converges cleanly to < 1e-11!
+        uhf_by_R: Dict[float, Dict[str, Any]] = {}
+        prev_uhf_P = None
+        for R in reversed(R_gauss):
+            xyz = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, R]], np.float64)
+            ru = solve_scf(lib, xyz, Z_h2, bas_h2, uhf=True, break_sym=(prev_uhf_P is None),
+                           tol=1e-11, max_iter=240, init_P=prev_uhf_P)
+            uhf_by_R[R] = ru
+            prev_uhf_P = (ru["Pa"], ru["Pb"]) if ru["S2"] > 1e-4 else None
+
         h2_pts = []; he2_pts = []
         for R in R_gauss:
             xyz = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, R]], np.float64)
             fci = solve_2e_fci_gaussian(lib, xyz, Z_h2, bas_h2)
-            uhf_bs = solve_scf(lib, xyz, Z_h2, bas_h2, uhf=True, break_sym=True, tol=1e-11)
+            uhf_bs = uhf_by_R[R]
             coh_s = eval_fixed_ref_diatomic_coherence(lib, fci["S"], fci["P_fci"], c1s_H, 2.0)
             coh_t = eval_fixed_ref_diatomic_coherence(lib, fci["S"], fci["P_trip"], c1s_H, 2.0)
             svd_s = pair_coherence_metrics(lib, fci["D_low_fci"], fci["S"], bas_h2, 0, 1)
-            # Time-integrated Living CLR diagnostic from matched positive K_init = 0.5 over T = 40 vs Frozen (K = 0.5)!
             K_liv_s = float(lib.c_clr_rk4(0, ETA_CLR, R_LAT, coh_s["c_AB"], 0.5, 40.0, 800))
             K_liv_t = float(lib.c_clr_rk4(0, ETA_CLR, R_LAT, coh_t["c_AB"], 0.5, 40.0, 800))
             h2_pts.append({
                 "R": R, "E_RHF": fci["E_RHF"], "E_UHF_bs": uhf_bs["E"], "UHF_S2": uhf_bs["S2"],
+                "UHF_err": uhf_bs["err"], "UHF_converged": uhf_bs["converged"],
                 "E_FCI": fci["E_FCI"], "E_Triplet": fci["E_Triplet"],
                 "nat_occ_top2": [float(fci["nat_occ"][0]), float(fci["nat_occ"][1])],
                 "c_ref_singlet": coh_s["c_AB"], "K_star_singlet": coh_s["K_star"], "K_living_T40_singlet": K_liv_s,
@@ -4506,21 +5127,27 @@ def run_t1_diatomics_and_cubic(
                 "K_frozen_ctrl": 0.5,
             })
             r_he = solve_scf(lib, xyz, Z_he2, bas_he2, tol=1e-11)
+            r_he_gA = solve_scf(lib, xyz, np.array([2.0, 0.0]), bas_he2, tol=1e-11)
+            r_he_gB = solve_scf(lib, xyz, np.array([0.0, 2.0]), bas_he2, tol=1e-11)
+            dE_raw = float(r_he["E"] - 2.0 * E_He_atom)
+            dE_cp = float(r_he["E"] - (r_he_gA["E"] + r_he_gB["E"]))
+            bsse = float((r_he_gA["E"] + r_he_gB["E"]) - 2.0 * E_He_atom)
             coh_he = eval_fixed_ref_diatomic_coherence(lib, r_he["S"], r_he["Ptot"], c1s_He, 4.0)
             K_liv_he = float(lib.c_clr_rk4(0, ETA_CLR, R_LAT, coh_he["c_AB"], 0.5, 40.0, 800))
             he2_pts.append({
-                "R": R, "E_RHF": r_he["E"], "dE_vs_2He_Ha": r_he["E"] - 2.0 * E_He_atom,
+                "R": R, "E_RHF": r_he["E"],
+                "dE_raw_vs_2He_Ha": dE_raw, "dE_CP_Ha": dE_cp, "bsse_Ha": bsse,
+                "E_He_ghost_A": r_he_gA["E"], "ghost_sym_diff": abs(r_he_gA["E"] - r_he_gB["E"]),
                 "c_ref": coh_he["c_AB"], "K_star": coh_he["K_star"], "K_living_T40": K_liv_he,
             })
         gauss_curves[bname] = {"E_H_atom": E_H_atom, "E_He_atom": E_He_atom, "H2": h2_pts, "He2": he2_pts}
 
-    # --- T1A.3: Explicit 3-Arm Causal Sweep (Frozen vs Living_Diagnostic vs Living_Reciprocal Lambda in {0, 0.01, 0.05}) ---
+    # --- T1A.3: Explicit 3-Arm Causal Sweep (Matched RHF Frozen vs Living_Diagnostic vs Living_Reciprocal) ---
     bas_h2_dp = build_basis(lib, bse, Z_h2, "6-31G(d,p)")
     c1s_H_dp = get_atomic_1s_ref_vec(lib, bse, 1, "6-31G(d,p)")
     E_H_dp = gauss_curves["6-31G(d,p)"]["E_H_atom"]
     reciprocal_arms = {}
     for lam in (0.0, 0.01, 0.05):
-        # Optimize exact equilibrium bond length R_e(Lambda) using analytical gradient (1D Newton/secant!)
         R_cur = 1.38
         for _ in range(18):
             r_eval = solve_rhf_reciprocal_diatomic(lib, np.array([[0., 0., 0.], [0., 0., R_cur]]), Z_h2, bas_h2_dp, c1s_H_dp, Lambda=lam, need_grad=True)
@@ -4531,7 +5158,6 @@ def run_t1_diatomics_and_cubic(
             h_cur = (float(r_p["grad"][1, 2]) - g_cur) / 1e-3
             R_cur = max(0.8, min(2.2, R_cur - g_cur / max(h_cur, 0.05)))
         r_eq = solve_rhf_reciprocal_diatomic(lib, np.array([[0., 0., 0.], [0., 0., R_cur]]), Z_h2, bas_h2_dp, c1s_H_dp, Lambda=lam, need_grad=True)
-        # Scan curve at key separations for plotting
         curve_lam = []
         for R in ([1.0, 1.2, 1.38, 1.6, 2.2, 3.5] if quick else [0.8, 1.0, 1.2, 1.3, 1.38, 1.5, 1.7, 2.0, 2.5, 3.5, 5.0]):
             rp = solve_rhf_reciprocal_diatomic(lib, np.array([[0., 0., 0.], [0., 0., R]]), Z_h2, bas_h2_dp, c1s_H_dp, Lambda=lam)
@@ -4542,8 +5168,24 @@ def run_t1_diatomics_and_cubic(
             "c_eq": r_eq["c_AB"], "K_star_eq": r_eq["K_star"], "grad_res": abs(float(r_eq["grad"][1, 2])),
             "curve": curve_lam,
         }
+    lam0 = reciprocal_arms["Lambda_0.00"]
+    K_diag_eq = float(lib.c_clr_rk4(0, ETA_CLR, R_LAT, lam0["c_eq"], 0.5, 40.0, 800))
+    three_arm_matched = {
+        "eft_scope_note": "Lambda is an external EFT reciprocal coupling hypothesis (Module 96 Part 4); Frozen and Living_Diagnostic share the exact unmodified BO RHF Hamiltonian (Lambda=0).",
+        "Arm_1_RHF_Frozen": {
+            "Lambda_Ha": 0.0, "R_eq_bohr": lam0["R_eq_bohr"], "E_bo_eq_Ha": lam0["E_bo_eq_Ha"],
+            "I_eq_Ha": lam0["E_bo_eq_Ha"], "D_e_Ha": lam0["D_e_Ha"], "K_fixed": 0.5, "dK_dt": 0.0,
+        },
+        "Arm_2_RHF_Living_Diagnostic": {
+            "Lambda_Ha": 0.0, "R_eq_bohr": lam0["R_eq_bohr"], "E_bo_eq_Ha": lam0["E_bo_eq_Ha"],
+            "I_eq_Ha": lam0["E_bo_eq_Ha"], "D_e_Ha": lam0["D_e_Ha"],
+            "c_eq": lam0["c_eq"], "K_star_eq": lam0["K_star_eq"], "K_living_T40": K_diag_eq,
+        },
+        "Arm_3_RHF_Living_Reciprocal_0.01": {k: v for k, v in reciprocal_arms["Lambda_0.01"].items() if k != "curve"},
+        "Arm_3_RHF_Living_Reciprocal_0.05": {k: v for k, v in reciprocal_arms["Lambda_0.05"].items() if k != "curve"},
+    }
 
-    # Verify T1A summary metrics & acceptance gates
+    # Verify T1A summary metrics & acceptance gates (aligned identically with G06, G07, G08!)
     h2p_vol = [r for r in prolate_rows if r["tag"] == "h2plus_vol"]
     h2_vol = [r for r in prolate_rows if r["tag"] == "h2_vol"]
     h2_m_best = [r for r in prolate_rows if r["tag"] == ("h2_vol" if quick else "h2_m3")][-1]
@@ -4553,14 +5195,25 @@ def run_t1_diatomics_and_cubic(
     r_v0 = [r for r in h2_vol if r["L_box"] == vol_L_prev and r["bc"] == "dirichlet"][0]
     h2_vol_drift_E = abs(r_v1["E_CI"] - r_v0["E_CI"])
     h2_vol_drift_c = abs(r_v1["c_CI"] - r_v0["c_CI"])
+    h2p_best_err = abs(h2p_vol[-1]["E_tot"] - LIT_REFS["H2plus_R2"])
+    all_prolate_rhf_conv = all(r.get("rhf_converged", True) for r in prolate_rows if r["system"] in ("H2", "He2"))
+    all_gauss_uhf_conv = all(p["UHF_converged"] for b in gauss_curves.values() for p in b["H2"])
+
     max_trip_c = max(p["c_ref_triplet"] for b in gauss_curves.values() for p in b["H2"])
     max_he2_c = max(p["c_ref"] for b in gauss_curves.values() for p in b["He2"])
-    min_he2_dE = min(p["dE_vs_2He_Ha"] for b in gauss_curves.values() for p in b["He2"])
+    min_he2_raw_dE = min(p["dE_raw_vs_2He_Ha"] for b in gauss_curves.values() for p in b["He2"])
+    min_he2_cp_dE = min(p["dE_CP_Ha"] for b in gauss_curves.values() for p in b["He2"])
+    prolate_he2_rows = [r for r in prolate_rows if r["system"] == "He2"]
+    min_he2_prolate_matched_dE = min(r["dE_matched_subspace_Ha"] for r in prolate_he2_rows)
     t1a = {
         "prolate_rows": prolate_rows,
         "gaussian_basis_ladder": gauss_curves,
         "causal_three_arm_reciprocal_sweep": reciprocal_arms,
+        "three_arm_matched_comparison": three_arm_matched,
+        "all_prolate_rhf_converged": bool(all_prolate_rhf_conv),
+        "all_gaussian_uhf_converged": bool(all_gauss_uhf_conv),
         "pachucki_benchmark_R14011": {
+            "H2plus_R2_best_err_Ha": h2p_best_err,
             "E_CI_best_prolate": h2_m_best["E_CI"], "E_RHF_prolate": h2_m_best["E_RHF"],
             "E_Pachucki_exact": LIT_REFS["H2_Pachucki_R14011"],
             "diff_vs_Pachucki_Ha": h2_m_best["E_CI"] - LIT_REFS["H2_Pachucki_R14011"],
@@ -4568,24 +5221,33 @@ def run_t1_diatomics_and_cubic(
             "largest_two_volume_drift_c": h2_vol_drift_c,
         },
         "all_R_pauli_covalency_check": {
+            "hf_exchange_scope_note": (
+                "Positive He2 interaction energy is scoped strictly to Hartree-Fock exchange repulsion. "
+                "Raw finite-Gaussian 6-31G / 6-31G(d,p) dip slightly negative at R=6 a0 due to finite-basis BSSE; "
+                "both Boys-Bernardi CP Gaussian and matched-subspace Prolate FEM-DVR HF interaction energies remain strictly > 0."
+            ),
             "H2_singlet_eq_c_631Gdp": [p["c_ref_singlet"] for p in gauss_curves["6-31G(d,p)"]["H2"] if abs(p["R"] - 1.4) < 0.05][0],
             "H2_singlet_eq_K_631Gdp": [p["K_star_singlet"] for p in gauss_curves["6-31G(d,p)"]["H2"] if abs(p["R"] - 1.4) < 0.05][0],
             "H2_triplet_max_c_all_R_all_bases": max_trip_c,
             "He2_max_c_all_R_all_bases": max_he2_c,
-            "He2_min_dE_vs_2He_Ha": min_he2_dE,
+            "He2_min_raw_dE_vs_2He_Ha": min_he2_raw_dE,
+            "He2_min_CP_dE_all_R_all_bases_Ha": min_he2_cp_dE,
+            "He2_min_prolate_matched_subspace_dE_Ha": min_he2_prolate_matched_dE,
         },
         "elapsed_s": time.perf_counter() - t0,
     }
     t1a["passed"] = bool(
-        abs(h2p_vol[-1]["E_tot"] - LIT_REFS["H2plus_R2"]) < 1e-6
+        h2p_best_err < 1e-6
         and abs(h2_m_best["E_CI"] - LIT_REFS["H2_Pachucki_R14011"]) < 2.0e-3
         and h2_vol_drift_E < 1e-5 and h2_vol_drift_c < 1e-3
+        and all_prolate_rhf_conv and all_gauss_uhf_conv
         and t1a["all_R_pauli_covalency_check"]["H2_singlet_eq_c_631Gdp"] > 2.0 / 3.0
-        and max_trip_c < 0.5 and max_he2_c < 0.5 and min_he2_dE > 0.0
+        and max_trip_c < 0.5 and max_he2_c < 0.5
+        and min_he2_cp_dE > 0.0 and min_he2_prolate_matched_dE > 0.0
         and reciprocal_arms["Lambda_0.05"]["R_eq_bohr"] < reciprocal_arms["Lambda_0.00"]["R_eq_bohr"]
     )
 
-    # --- T1B: Independent 3D Cubic-Box Neutral Diatomic PBC vs OBC (L=16, 24, 32) + b=2,4,8 ---
+    # --- T1B: Independent 3D Cubic-Box Neutral Diatomic PBC vs OBC (L=16, 24, 32) + b=1,2,4,8 ---
     t1b_0 = time.perf_counter()
     Ls_cubic = [16.0, 24.0] if quick else [16.0, 24.0, 32.0]
     cubic_tasks = []
@@ -4595,15 +5257,18 @@ def run_t1_diatomics_and_cubic(
                 cubic_tasks.append((1.4, L, 0.5, bc, sys_n))
     cubic_rows = list(pool.map(_t1b_cubic_worker, cubic_tasks))
     by_key = {(r["system"], r["L_box"], r["bc"]): r for r in cubic_rows}
+    all_cubic_conv = all(r["converged"] for r in cubic_rows)
     pbc_vs_obc_summary = []
     for L in Ls_cubic:
         h2s_p = by_key[("H2_singlet", L, "pbc")]; h2s_o = by_key[("H2_singlet", L, "obc")]
         hat_p = by_key[("H_atom", L, "pbc")]; hat_o = by_key[("H_atom", L, "obc")]
         h2t_p = by_key[("H2_triplet", L, "pbc")]; h2t_o = by_key[("H2_triplet", L, "obc")]
         he2_p = by_key[("He2", L, "pbc")]; he2_o = by_key[("He2", L, "obc")]
-        # Note: for H_atom (no E_K term) vs H2_singlet (2e E_K with -alpha_M/L), GB-corrected D_e matches OBC!
         De_pbc_gb = 2.0 * hat_p["E_gb_corrected"] - h2s_p["E_gb_corrected"]
         De_obc = 2.0 * hat_o["E_raw"] - h2s_o["E_raw"]
+        L_rows = [r for r in cubic_rows if r["L_box"] == L]
+        cg_b8_all = max(r["cg"]["8"]["N_el_err"] for r in L_rows if "8" in r["cg"])
+        cg_b1248_all = max(b_blk["N_el_err"] for r in L_rows for b_blk in r["cg"].values())
         pbc_vs_obc_summary.append({
             "L_box": L, "N_grid": int(round(L / 0.5)),
             "H2_singlet_E_PBC_raw": h2s_p["E_raw"], "H2_singlet_E_PBC_GB": h2s_p["E_gb_corrected"],
@@ -4613,18 +5278,27 @@ def run_t1_diatomics_and_cubic(
             "c_H2_singlet_PBC": h2s_p["c_AB"], "c_H2_singlet_OBC": h2s_o["c_AB"],
             "c_H2_triplet_PBC": h2t_p["c_AB"], "c_H2_triplet_OBC": h2t_o["c_AB"],
             "c_He2_PBC": he2_p["c_AB"], "c_He2_OBC": he2_o["c_AB"],
-            "cg_b8_max_Nel_err": max(h2s_p["cg"]["8"]["N_el_err"], h2s_o["cg"]["8"]["N_el_err"], he2_p["cg"]["8"]["N_el_err"]),
+            "cg_b8_max_Nel_err": cg_b8_all,
+            "cg_all_systems_b1248_max_Nel_err": cg_b1248_all,
+            "all_L_rows_converged": bool(all(r["converged"] for r in L_rows)),
         })
     fin_c = pbc_vs_obc_summary[-1]
     t1b = {
+        "obc_kernel_scope_note": (
+            "2L-padded Rozzi (2006) spherical-cutoff (R_c=L) Fourier kernel is exact for localized densities "
+            "whose support diameter is <= L; arbitrary cube-supported densities of diameter sqrt(3)*L require "
+            "3L padding (independently verified < 1.4e-9 Ha shift on these localized molecular densities)."
+        ),
+        "all_cubic_rows_converged": bool(all_cubic_conv),
         "rows": cubic_rows,
         "pbc_vs_obc_summary": pbc_vs_obc_summary,
         "elapsed_s": time.perf_counter() - t1b_0,
         "passed": bool(
-            fin_c["PBC_GB_vs_OBC_E_diff"] < 1e-3 and fin_c["De_PBC_vs_OBC_diff"] < 1e-3
+            all_cubic_conv
+            and fin_c["PBC_GB_vs_OBC_E_diff"] < 1e-3 and fin_c["De_PBC_vs_OBC_diff"] < 1e-3
             and fin_c["c_H2_singlet_PBC"] > 2.0 / 3.0 and fin_c["c_H2_singlet_OBC"] > 2.0 / 3.0
             and fin_c["c_H2_triplet_PBC"] < 0.5 and fin_c["c_He2_PBC"] < 0.5
-            and fin_c["cg_b8_max_Nel_err"] < 1e-12
+            and fin_c["cg_all_systems_b1248_max_Nel_err"] < 1e-12
         ),
     }
     return t1a, t1b
@@ -4683,17 +5357,19 @@ def run_t2_reaction_ladder(
     neb_hd = run_ci_neb(so_path, bse_path, xyz_hd_r, xyz_hd_p, Z_hd, "6-31G(d,p)", mult=2, uhf=True, n_inner=5, n_steps=12, pool=pool)
     ts_hd, r_ts_hd, _, nst_hd = optimize_ts_baker(so_path, bse_path, neb_hd["ci_xyz"], Z_hd, "6-31G(d,p)", m_hd, mult=2, uhf=True, pool=pool)
     cert_hd = _certify_dual_h_ts(so_path, bse_path, ts_hd, r_ts_hd, Z_hd, "6-31G(d,p)", m_hd, 0, 2, True, pool)
-    _, r_h2_eq, _ = optimize_min(lib, bse, np.array([[0., 0., -0.7], [0., 0., 0.7]]), np.array([1.0, 1.0]), "6-31G(d,p)")
+    _, r_h2_eq, st_h2_eq, conv_h2_eq = optimize_min(lib, bse, np.array([[0., 0., -0.7], [0., 0., 0.7]]), np.array([1.0, 1.0]), "6-31G(d,p)", max_steps=80)
     r_D_sep = solve_scf(lib, np.array([[0., 0., 0.]]), np.array([1.0]), build_basis(lib, bse, np.array([1.0]), "6-31G(d,p)"), mult=2, uhf=True)
     irc_hd = run_mass_weighted_irc(so_path, bse_path, ts_hd, cert_hd["v_imag_mw"], Z_hd, "6-31G(d,p)", m_hd,
-                                   mult=2, uhf=True, ds_mw=0.22, n_steps_side=n_irc,
-                                   pair_break=(0, 1), pair_form=(1, 2), wrong_spin_mult=4, pool=pool)
+                                   mult=2, uhf=True, ds_mw=0.25, n_steps_side=(7 if quick else 12),
+                                   pair_break=(0, 1), pair_form=(1, 2), wrong_spin_mult=4,
+                                   H_ts_cart=cert_hd["H_ts"], pool=pool)
     out["R1_H2_plus_D"] = {
         "basis": "6-31G(d,p)", "method": "UHF doublet (m_H, m_H, m_D)",
-        "ci_neb_ci_E": neb_hd["ci_E"], "rfo_steps": nst_hd,
+        "ci_neb_ci_E": neb_hd["ci_E"], "ci_neb_ci_xyz_bohr": neb_hd["ci_xyz"].tolist(), "rfo_steps": nst_hd,
         "R12_TS_bohr": float(np.linalg.norm(ts_hd[1] - ts_hd[0])),
         "R23_TS_bohr": float(np.linalg.norm(ts_hd[2] - ts_hd[1])),
         "barrier_kcal": float((r_ts_hd["E"] - (r_h2_eq["E"] + r_D_sep["E"])) * HA_TO_KCAL),
+        "fragment_H2_opt": {"steps": st_h2_eq, "gmax": float(np.max(np.abs(r_h2_eq["grad"]))), "converged": conv_h2_eq},
         "lit_QMC_barrier_kcal": LIT_REFS["H2D_QMC_barrier_kcal"],
         "lit_QMC_R_bohr": LIT_REFS["H2D_QMC_R_bohr"],
         "hessian_cert": {k: v for k, v in cert_hd.items() if k not in ("v_imag_mw", "H_ts")},
@@ -4705,15 +5381,16 @@ def run_t2_reaction_ladder(
     # -------------------------------------------------------------------------
     print("  [T2/R2-NEG] Equilibrium FHF- negative control (6-31+G(d,p))...", flush=True)
     Z_fhf = np.array([9.0, 1.0, 9.0]); m_fhf = np.array([ATOMIC_MASSES[9], ATOMIC_MASSES[1], ATOMIC_MASSES[9]])
-    xyz_fhf, r_fhf, _ = optimize_min(lib, bse, np.array([[0., 0., -2.15], [0., 0., 0.], [0., 0., 2.15]]), Z_fhf, "6-31+G(d,p)", charge=-1)
+    xyz_fhf, r_fhf, st_fhf, conv_fhf = optimize_min(lib, bse, np.array([[0., 0., -2.15], [0., 0., 0.], [0., 0., 2.15]]), Z_fhf, "6-31+G(d,p)", charge=-1, max_steps=80)
     h_fhf = compute_hessian_internal(so_path, bse_path, xyz_fhf, Z_fhf, "6-31+G(d,p)", m_fhf, charge=-1, init_P=(r_fhf["Pa"], r_fhf["Pb"]), pool=pool)
     out["R2_NEG_FHF_minus_single_well"] = {
         "basis": "6-31+G(d,p)", "R_FF_bohr": float(np.linalg.norm(xyz_fhf[2] - xyz_fhf[0])),
         "R_FH_bohr": float(np.linalg.norm(xyz_fhf[1] - xyz_fhf[0])),
         "E_min": float(r_fhf["E"]), "gmax": float(np.max(np.abs(r_fhf["grad"]))),
+        "opt_steps": st_fhf, "opt_converged": conv_fhf,
         "n_rigid": h_fhf["n_rigid"], "n_imag": h_fhf["n_imag"],
         "freqs_cm1": [float(x) for x in h_fhf["freqs_cm1"]],
-        "single_well_confirmed": bool(h_fhf["n_imag"] == 0 and float(np.max(np.abs(r_fhf["grad"]))) < 1e-5),
+        "single_well_confirmed": bool(h_fhf["n_imag"] == 0 and conv_fhf),
     }
 
     # -------------------------------------------------------------------------
@@ -4737,17 +5414,20 @@ def run_t2_reaction_ladder(
         ts_mal, r_ts_mal, nst_mal = ts_mal_1, r_mal_1, nst_mal_1
     cert_mal = _certify_dual_h_ts(so_path, bse_path, ts_mal, r_ts_mal, Z_mal, bas_mal_target, m_mal, 0, 1, None, pool)
     xyz_mal_min0 = ts_mal.copy(); xyz_mal_min0[5, 0] -= 0.40
-    min_mal, r_min_mal, _ = optimize_min(lib, bse, xyz_mal_min0, Z_mal, bas_mal_target, max_steps=30, gmax_tol=5e-5, grms_tol=1.5e-5)
-    # Demonstrate CI-NEB between the two symmetric Cs tautomers in 6-31G (parallel across images!):
+    min_mal, r_min_mal, st_mal_min, conv_mal_min = optimize_min(lib, bse, xyz_mal_min0, Z_mal, bas_mal_target, max_steps=80, gmax_tol=1e-5, grms_tol=3e-6)
+    # Demonstrate synchronous CI-NEB between the two symmetric Cs tautomers in 6-31G (parallel across images!):
     min_mal_prod = min_mal.copy(); min_mal_prod[:, 0] *= -1.0; min_mal_prod = min_mal_prod[[4, 3, 2, 1, 0, 5, 6, 8, 7]]
     neb_mal = run_ci_neb(so_path, bse_path, min_mal, min_mal_prod, Z_mal, "6-31G", n_inner=3, n_steps=8, pool=pool)
     irc_mal = run_mass_weighted_irc(so_path, bse_path, ts_mal, cert_mal["v_imag_mw"], Z_mal, bas_mal_target, m_mal,
-                                    ds_mw=0.14, n_steps_side=n_irc, pair_break=(0, 5), pair_form=(4, 5), wrong_spin_mult=3, pool=pool)
+                                    ds_mw=0.16, n_steps_side=(7 if quick else 11), pair_break=(0, 5), pair_form=(4, 5),
+                                    wrong_spin_mult=3, H_ts_cart=cert_mal["H_ts"], pool=pool)
     out["R2_Malonaldehyde"] = {
-        "basis": bas_mal_target, "rfo_steps": nst_mal, "ci_neb_631G_ci_E": neb_mal["ci_E"],
+        "basis": bas_mal_target, "rfo_steps": nst_mal,
+        "ci_neb_631G_ci_E": neb_mal["ci_E"], "ci_neb_631G_ci_xyz_bohr": neb_mal["ci_xyz"].tolist(),
         "R_OO_TS_ang": float(np.linalg.norm(ts_mal[4] - ts_mal[0]) * BOHR_A),
         "R_OH_TS_ang": float(np.linalg.norm(ts_mal[5] - ts_mal[0]) * BOHR_A),
         "barrier_kcal": float((r_ts_mal["E"] - r_min_mal["E"]) * HA_TO_KCAL),
+        "min_opt": {"steps": st_mal_min, "gmax": float(np.max(np.abs(r_min_mal["grad"]))), "converged": conv_mal_min},
         "lit_CCSDT_barrier_kcal": LIT_REFS["Malonaldehyde_CCSDT_barrier_kcal"],
         "E_min": float(r_min_mal["E"]),
         "hessian_cert": {k: v for k, v in cert_mal.items() if k not in ("v_imag_mw", "H_ts")},
@@ -4771,18 +5451,24 @@ def run_t2_reaction_ladder(
         [0., 0., 0.], [1.94, 0., -0.68], [-0.97, 1.68, -0.68], [-0.97, -1.68, -0.68],
         [0., 0., -6.3], [0., 0., 3.38],
     ])
-    c_sn2, r_c_sn2, _ = optimize_min(lib, bse, xyz_sn2_c0, Z_sn2, "6-31+G(d,p)", charge=-1, max_steps=30, gmax_tol=5e-5, grms_tol=1.5e-5)
+    c_sn2, r_c_sn2, st_c_sn2, conv_c_sn2 = optimize_min(lib, bse, xyz_sn2_c0, Z_sn2, "6-31+G(d,p)", charge=-1, max_steps=80, gmax_tol=1e-5, grms_tol=3e-6)
     Z_mcl = np.array([6., 1., 1., 1., 17.])
-    _, r_mcl, _ = optimize_min(lib, bse, c_sn2[[0, 1, 2, 3, 5]], Z_mcl, "6-31+G(d,p)", charge=0, max_steps=20, gmax_tol=5e-5, grms_tol=1.5e-5)
+    _, r_mcl, st_mcl, conv_mcl = optimize_min(lib, bse, c_sn2[[0, 1, 2, 3, 5]], Z_mcl, "6-31+G(d,p)", charge=0, max_steps=80, gmax_tol=1e-5, grms_tol=3e-6)
     r_cl_ion = solve_scf(lib, np.array([[0., 0., 0.]]), np.array([17.0]), build_basis(lib, bse, np.array([17.0]), "6-31+G(d,p)"), charge=-1)
+    # Gonzalez-Schlegel GS2 mass-weighted arc step (0.55 amu^1/2 a0) so heavy Cl atoms (sqrt(m)=5.95) descend ~15 kcal/mol cleanly!
     irc_sn2 = run_mass_weighted_irc(so_path, bse_path, ts_sn2, cert_sn2["v_imag_mw"], Z_sn2, "6-31+G(d,p)", m_sn2,
-                                    charge=-1, ds_mw=0.14, n_steps_side=n_irc, pair_break=(0, 5), pair_form=(0, 4), wrong_spin_mult=3, pool=pool)
+                                    charge=-1, ds_mw=0.55, n_steps_side=(7 if quick else 10), pair_break=(0, 5), pair_form=(0, 4),
+                                    wrong_spin_mult=3, H_ts_cart=cert_sn2["H_ts"], pool=pool)
     out["R3_SN2_Cl_CH3Cl"] = {
         "basis": "6-31+G(d,p)", "rfo_steps": nst_sn2,
         "R_CCl_TS_bohr": float(np.linalg.norm(ts_sn2[4] - ts_sn2[0])),
         "complexation_well_kcal": float((r_c_sn2["E"] - (r_mcl["E"] + r_cl_ion["E"])) * HA_TO_KCAL),
         "central_barrier_kcal": float((r_ts_sn2["E"] - r_c_sn2["E"]) * HA_TO_KCAL),
         "overall_barrier_kcal": float((r_ts_sn2["E"] - (r_mcl["E"] + r_cl_ion["E"])) * HA_TO_KCAL),
+        "fragment_opts": {
+            "complex": {"steps": st_c_sn2, "gmax": float(np.max(np.abs(r_c_sn2["grad"]))), "converged": conv_c_sn2},
+            "CH3Cl": {"steps": st_mcl, "gmax": float(np.max(np.abs(r_mcl["grad"]))), "converged": conv_mcl},
+        },
         "lit_CCSDT_central_kcal": LIT_REFS["SN2_Cl_CH3Cl_CCSDT_central_kcal"],
         "lit_CCSDT_overall_kcal": LIT_REFS["SN2_Cl_CH3Cl_CCSDT_overall_kcal"],
         "hessian_cert": {k: v for k, v in cert_sn2.items() if k not in ("v_imag_mw", "H_ts")},
@@ -4813,32 +5499,60 @@ def run_t2_reaction_ladder(
     else:
         ts_da, r_ts_da, nst_da = ts_da_1, r_da_1, nst_da1
     cert_da = _certify_dual_h_ts(so_path, bse_path, ts_da, r_ts_da, Z_da, bas_da_target, m_da, 0, 1, None, pool)
-    # Separated s-cis 1,3-butadiene (10 atoms: C0..C3, H6..H11) + ethylene (6 atoms: C4..C5, H12..H15)
+    # Separated 1,3-butadiene conformers (s-trans global ground state AND gauche s-cis local min) + ethylene
+    # Optimized tightly (max_steps=80, gmax<1e-5) and verified with internal Hessians (n_imag == 0)!
     Z_but = np.array([6., 6., 6., 6., 1., 1., 1., 1., 1., 1.])
+    m_but = np.array([ATOMIC_MASSES[int(z)] for z in Z_but])
     Z_eth = np.array([6., 6., 1., 1., 1., 1.])
-    xyz_but_opt, r_but, _ = optimize_min(lib, bse, ts_da[[0, 1, 2, 3, 6, 7, 8, 9, 10, 11]], Z_but, bas_da_target, max_steps=20, gmax_tol=5e-5, grms_tol=1.5e-5)
-    xyz_eth_opt, r_eth, _ = optimize_min(lib, bse, ts_da[[4, 5, 12, 13, 14, 15]], Z_eth, bas_da_target, max_steps=18, gmax_tol=5e-5, grms_tol=1.5e-5)
+    m_eth = np.array([ATOMIC_MASSES[int(z)] for z in Z_eth])
+    xyz_but_trans0 = np.array([
+        [-1.83, -0.58, 0.0], [-0.73,  0.16, 0.0], [ 0.73, -0.16, 0.0], [ 1.83,  0.58, 0.0],
+        [-0.89,  1.23, 0.0], [ 0.89, -1.23, 0.0], [-2.82, -0.14, 0.0], [-1.75, -1.66, 0.0],
+        [ 2.82,  0.14, 0.0], [ 1.75,  1.66, 0.0],
+    ]) * ANG_TO_BOHR
+    xyz_but_gauche0 = np.array([
+        [-1.40, -0.35,  0.30], [-0.70, -1.48, -0.15], [ 0.70, -1.48,  0.15], [ 1.40, -0.35, -0.30],
+        [-1.22, -2.42, -0.35], [ 1.22, -2.42,  0.35], [-2.38, -0.25,  0.00], [-1.15,  0.35,  1.05],
+        [ 2.38, -0.25,  0.00], [ 1.15,  0.35, -1.05],
+    ]) * ANG_TO_BOHR
+    xyz_but_trans, r_but_trans, st_bt, conv_bt = optimize_min(lib, bse, xyz_but_trans0, Z_but, bas_da_target, max_steps=80, gmax_tol=1e-5, grms_tol=3e-6)
+    xyz_but_gauche, r_but_gauche, st_bg, conv_bg = optimize_min(lib, bse, xyz_but_gauche0, Z_but, bas_da_target, max_steps=80, gmax_tol=1e-5, grms_tol=3e-6)
+    xyz_eth_opt, r_eth, st_eth, conv_eth = optimize_min(lib, bse, ts_da[[4, 5, 12, 13, 14, 15]], Z_eth, bas_da_target, max_steps=80, gmax_tol=1e-5, grms_tol=3e-6)
+    h_but_trans = compute_hessian_internal(so_path, bse_path, xyz_but_trans, Z_but, bas_da_target, m_but, h_step=0.002, init_P=(r_but_trans["Pa"], r_but_trans["Pb"]), pool=pool)
+    h_but_gauche = compute_hessian_internal(so_path, bse_path, xyz_but_gauche, Z_but, bas_da_target, m_but, h_step=0.002, init_P=(r_but_gauche["Pa"], r_but_gauche["Pb"]), pool=pool)
+    h_eth = compute_hessian_internal(so_path, bse_path, xyz_eth_opt, Z_eth, bas_da_target, m_eth, h_step=0.002, init_P=(r_eth["Pa"], r_eth["Pb"]), pool=pool)
     # IRC in bas_da_target tracking forming C1-C6 (0, 5) vs breaking C1=C2 (0, 1) + exact 6-cycle W6([0,1,2,3,4,5])!
     irc_da = run_mass_weighted_irc(so_path, bse_path, ts_da, cert_da["v_imag_mw"], Z_da, bas_da_target, m_da,
-                                   ds_mw=0.14, n_steps_side=(7 if quick else 10),
-                                   pair_break=(0, 1), pair_form=(0, 5), ring_atoms=[0, 1, 2, 3, 4, 5], pool=pool)
+                                   ds_mw=0.28, n_steps_side=(6 if quick else 10),
+                                   pair_break=(0, 1), pair_form=(0, 5), ring_atoms=[0, 1, 2, 3, 4, 5],
+                                   H_ts_cart=cert_da["H_ts"], pool=pool)
     # Single-point 6-31G(d,p)//6-31G(d) barrier & W6 sensitivity check (full run):
     da_dp_sp = None
     if not quick:
         bas_da_dp = build_basis(lib, bse, Z_da, "6-31G(d,p)")
         r_da_ts_dp = solve_scf(lib, ts_da, Z_da, bas_da_dp, tol=1e-10)
-        r_but_dp = solve_scf(lib, xyz_but_opt, Z_but, build_basis(lib, bse, Z_but, "6-31G(d,p)"), tol=1e-10)
+        r_but_t_dp = solve_scf(lib, xyz_but_trans, Z_but, build_basis(lib, bse, Z_but, "6-31G(d,p)"), tol=1e-10)
+        r_but_g_dp = solve_scf(lib, xyz_but_gauche, Z_but, build_basis(lib, bse, Z_but, "6-31G(d,p)"), tol=1e-10)
         r_eth_dp = solve_scf(lib, xyz_eth_opt, Z_eth, build_basis(lib, bse, Z_eth, "6-31G(d,p)"), tol=1e-10)
         da_dp_sp = {
-            "barrier_kcal_631Gdp_sp": float((r_da_ts_dp["E"] - (r_but_dp["E"] + r_eth_dp["E"])) * HA_TO_KCAL),
+            "barrier_vs_s_trans_631Gdp_sp_kcal": float((r_da_ts_dp["E"] - (r_but_t_dp["E"] + r_eth_dp["E"])) * HA_TO_KCAL),
+            "barrier_vs_gauche_631Gdp_sp_kcal": float((r_da_ts_dp["E"] - (r_but_g_dp["E"] + r_eth_dp["E"])) * HA_TO_KCAL),
             "W6_TS_631Gdp": pericyclic_loop6_trace(r_da_ts_dp["D_low"], bas_da_dp, [0, 1, 2, 3, 4, 5]),
         }
     out["R4_Diels_Alder"] = {
         "basis": bas_da_target, "rfo_steps": nst_da,
         "R_C1C6_TS_ang": float(np.linalg.norm(ts_da[0] - ts_da[5]) * BOHR_A),
         "R_C4C5_TS_ang": float(np.linalg.norm(ts_da[3] - ts_da[4]) * BOHR_A),
-        "barrier_kcal": float((r_ts_da["E"] - (r_but["E"] + r_eth["E"])) * HA_TO_KCAL),
-        "lit_CCSDT_barrier_kcal": LIT_REFS["DielsAlder_CCSDT_barrier_kcal"],
+        "barrier_vs_s_trans_ground_state_kcal": float((r_ts_da["E"] - (r_but_trans["E"] + r_eth["E"])) * HA_TO_KCAL),
+        "barrier_vs_gauche_cis_conformer_kcal": float((r_ts_da["E"] - (r_but_gauche["E"] + r_eth["E"])) * HA_TO_KCAL),
+        "conformer_dE_gauche_minus_trans_kcal": float((r_but_gauche["E"] - r_but_trans["E"]) * HA_TO_KCAL),
+        "lit_CCSDT_barrier_vs_s_trans_kcal": LIT_REFS["DielsAlder_CCSDT_barrier_kcal"],
+        "reference_convention_note": "Guner/Houk literature CCSD(T) barrier (~24.5 kcal/mol) is referenced to separated ground-state s-trans 1,3-butadiene + ethylene; both s-trans and gauche minima are certified index-0.",
+        "fragment_certifications": {
+            "butadiene_s_trans": {"E": float(r_but_trans["E"]), "steps": st_bt, "gmax": float(np.max(np.abs(r_but_trans["grad"]))), "converged": conv_bt, "n_imag": h_but_trans["n_imag"], "lowest_freq_cm1": float(h_but_trans["freqs_cm1"][0])},
+            "butadiene_gauche": {"E": float(r_but_gauche["E"]), "steps": st_bg, "gmax": float(np.max(np.abs(r_but_gauche["grad"]))), "converged": conv_bg, "n_imag": h_but_gauche["n_imag"], "lowest_freq_cm1": float(h_but_gauche["freqs_cm1"][0])},
+            "ethylene": {"E": float(r_eth["E"]), "steps": st_eth, "gmax": float(np.max(np.abs(r_eth["grad"]))), "converged": conv_eth, "n_imag": h_eth["n_imag"], "lowest_freq_cm1": float(h_eth["freqs_cm1"][0])},
+        },
         "W6_TS": pericyclic_loop6_trace(r_ts_da["D_low"], build_basis(lib, bse, Z_da, bas_da_target), [0, 1, 2, 3, 4, 5]),
         "W6_irc_reactant": float(irc_da["images"][0]["W6"]),
         "W6_irc_product": float(irc_da["images"][-1]["W6"]),
@@ -4871,12 +5585,13 @@ def run_t2_reaction_ladder(
     cert_am1 = _certify_dual_h_ts(so_path, bse_path, ts1_am, r_ts1_am, Z_am, bas_am_target, m_am, 0, 1, None, pool)
     # Separated HCOOH (5 atoms: C, O1, O2, Hc, Hoh) + NH3 (4 atoms: N, H6, H7, H8) & products HCONH2 + H2O:
     Z_fa = np.array([6., 8., 8., 1., 1.]); Z_nh3 = np.array([7., 1., 1., 1.])
-    _, r_fa, _ = optimize_min(lib, bse, ts1_am[[0, 1, 2, 3, 4]], Z_fa, bas_am_target, max_steps=22, gmax_tol=5e-5, grms_tol=1.5e-5)
-    _, r_nh3, _ = optimize_min(lib, bse, ts1_am[[5, 6, 7, 8]], Z_nh3, bas_am_target, max_steps=20, gmax_tol=5e-5, grms_tol=1.5e-5)
+    _, r_fa, st_fa, conv_fa = optimize_min(lib, bse, ts1_am[[0, 1, 2, 3, 4]], Z_fa, bas_am_target, max_steps=80, gmax_tol=1e-5, grms_tol=3e-6)
+    _, r_nh3, st_nh3, conv_nh3 = optimize_min(lib, bse, ts1_am[[5, 6, 7, 8]], Z_nh3, bas_am_target, max_steps=80, gmax_tol=1e-5, grms_tol=3e-6)
     irc_am1 = run_mass_weighted_irc(so_path, bse_path, ts1_am, cert_am1["v_imag_mw"], Z_am, bas_am_target, m_am,
-                                    ds_mw=0.14, n_steps_side=(7 if quick else 11), pair_break=(5, 6), pair_form=(0, 5), pool=pool)
+                                    ds_mw=0.24, n_steps_side=(6 if quick else 10), pair_break=(5, 6), pair_form=(0, 5),
+                                    H_ts_cart=cert_am1["H_ts"], pool=pool)
 
-    # Step 2 dehydration TS2 (full run):
+    # Step 2 dehydration TS2 (full run — dual-h certified index-1 saddle; IRC branch omitted by design):
     ts2_block = None
     if not quick:
         xyz_ts2_0 = np.array([
@@ -4890,6 +5605,7 @@ def run_t2_reaction_ladder(
         ts2_block = {
             "rfo_steps": nst_am2, "R_CO_leaving_ang": float(np.linalg.norm(ts2_am[2] - ts2_am[0]) * BOHR_A),
             "barrier_vs_sep_kcal": float((r_ts2_am["E"] - (r_fa["E"] + r_nh3["E"])) * HA_TO_KCAL),
+            "irc_note": "Dual-h index-1 saddle certified without IRC branch.",
             "hessian_cert": {k: v for k, v in cert_am2.items() if k not in ("v_imag_mw", "H_ts")},
         }
 
@@ -4897,7 +5613,10 @@ def run_t2_reaction_ladder(
     Z_fm = np.array([6., 8., 7., 1., 1., 1.])
     bas_fm = build_basis(lib, bse, Z_fm, "6-31G(d,p)")
     xyz_fm0 = np.array([[0., 0., 0.], [0., 1.21, 0.], [1.35, -0.10, 0.], [-0.95, -0.55, 0.], [1.85, 0.76, 0.], [1.85, -0.96, 0.]]) * ANG_TO_BOHR
-    xyz_fm_eq, r_fm_eq, _ = optimize_min(lib, bse, xyz_fm0, Z_fm, "6-31G(d,p)", max_steps=25)
+    xyz_fm_eq, r_fm_eq, st_fm, conv_fm = optimize_min(lib, bse, xyz_fm0, Z_fm, "6-31G(d,p)", max_steps=80)
+    # Out-of-plane p_z AO indices (normal to planar O-C-N frame lying in z=0) for explicit symmetry-resolved pi character!
+    pz_C = np.array([int(bas_fm["sh_ao0"][si]) + 2 for si in range(bas_fm["n_shells"]) if bas_fm["sh_atom"][si] == 0 and bas_fm["sh_L"][si] == 1], dtype=int)
+    pz_N = np.array([int(bas_fm["sh_ao0"][si]) + 2 for si in range(bas_fm["n_shells"]) if bas_fm["sh_atom"][si] == 2 and bas_fm["sh_L"][si] == 1], dtype=int)
     ax_cn = xyz_fm_eq[2] - xyz_fm_eq[0]; ax_cn /= float(np.linalg.norm(ax_cn)); orig_n = xyz_fm_eq[2]
     K_ax = np.array([[0., -ax_cn[2], ax_cn[1]], [ax_cn[2], 0., -ax_cn[0]], [-ax_cn[1], ax_cn[0], 0.]])
     torsion_scan = []
@@ -4909,24 +5628,39 @@ def run_t2_reaction_ladder(
         rw = solve_scf(lib, xw, Z_fm, bas_fm, tol=1e-11)
         m_cn = pair_coherence_metrics(lib, rw["D_low"], rw["S"], bas_fm, 0, 2)
         m_co = pair_coherence_metrics(lib, rw["D_low"], rw["S"], bas_fm, 0, 1)
+        D_pz_cn = rw["D_low"][np.ix_(pz_C, pz_N)]
+        pz_sv1 = float(np.linalg.svd(D_pz_cn, compute_uv=False)[0])
+        pz_frob = float(np.linalg.norm(D_pz_cn))
         torsion_scan.append({
             "omega_deg": deg, "dE_rot_kcal": float((rw["E"] - r_fm_eq["E"]) * HA_TO_KCAL),
-            "BW_CN": m_cn["BW"], "b1_sig_CN": m_cn["b1"], "b2_pi_CN": m_cn["b2"],
-            "c_CN": m_cn["c_AB"], "K_star_CN": m_cn["K_star"], "BW_CO": m_co["BW"], "b2_pi_CO": m_co["b2"],
+            "BW_CN": m_cn["BW"], "b1_sv1_CN": m_cn["b1"], "b2_sv2_proxy_CN": m_cn["b2"],
+            "b_pi_pz_sv1_CN": pz_sv1, "b_pi_pz_frob_CN": pz_frob,
+            "c_CN": m_cn["c_AB"], "K_star_CN": m_cn["K_star"], "BW_CO": m_co["BW"], "b2_sv2_CO": m_co["b2"],
         })
     out["R5_Amide_Peptide_Surrogate"] = {
         "scope_note": "Minimal formamide surrogate (HCOOH + NH3 -> HCONH2 + H2O); no amino-acid stereochemistry or full polypeptide backbone.",
         "basis": bas_am_target, "ts1_rfo_steps": nst_am1,
         "ts1_R_CN_ang": float(np.linalg.norm(ts1_am[5] - ts1_am[0]) * BOHR_A),
         "ts1_barrier_vs_sep_kcal": float((r_ts1_am["E"] - (r_fa["E"] + r_nh3["E"])) * HA_TO_KCAL),
+        "fragment_opts": {
+            "HCOOH": {"steps": st_fa, "gmax": float(np.max(np.abs(r_fa["grad"]))), "converged": conv_fa},
+            "NH3": {"steps": st_nh3, "gmax": float(np.max(np.abs(r_nh3["grad"]))), "converged": conv_nh3},
+        },
         "ts1_hessian_cert": {k: v for k, v in cert_am1.items() if k not in ("v_imag_mw", "H_ts")},
         "ts1_irc": irc_am1,
         "ts2_dehydration": ts2_block,
         "formamide_level4_torsion_631Gdp": {
+            "channel_labeling_note": (
+                "b2_sv2_proxy_CN is the ordered second singular value sigma_2(D_CN), which tracks secondary C-N "
+                "bonding/conjugation but mixes orbital symmetry character by omega=90 deg. Explicit symmetry-resolved "
+                "out-of-plane C(p_z)-N(p_z) character (orthogonal to the O-C-N plane) is reported separately as b_pi_pz_sv1_CN."
+            ),
+            "opt_steps": st_fm, "opt_converged": conv_fm,
             "R_CN_eq_ang": float(np.linalg.norm(xyz_fm_eq[2] - xyz_fm_eq[0]) * BOHR_A),
             "R_CO_eq_ang": float(np.linalg.norm(xyz_fm_eq[1] - xyz_fm_eq[0]) * BOHR_A),
             "rigid_rot_barrier_90deg_kcal": torsion_scan[-1]["dE_rot_kcal"],
-            "b2_pi_drop_0_to_90": torsion_scan[0]["b2_pi_CN"] - torsion_scan[-1]["b2_pi_CN"],
+            "b2_sv2_drop_0_to_90": torsion_scan[0]["b2_sv2_proxy_CN"] - torsion_scan[-1]["b2_sv2_proxy_CN"],
+            "b_pi_pz_sv1_drop_0_to_90": torsion_scan[0]["b_pi_pz_sv1_CN"] - torsion_scan[-1]["b_pi_pz_sv1_CN"],
             "scan": torsion_scan,
         },
     }
@@ -4957,9 +5691,11 @@ def run_t2_reaction_ladder(
     mB_f = pair_coherence_metrics(lib, rB["D_low"], rB["S"], bas_ch, 0, 4)
     mB_b = pair_coherence_metrics(lib, rB["D_low"], rB["S"], bas_ch, 0, 3)
     irc_chA = run_mass_weighted_irc(so_path, bse_path, tsA, certA["v_imag_mw"], Z_ch, bas_ch_target, m_ch,
-                                    charge=-1, ds_mw=0.18, n_steps_side=(8 if quick else 11), pair_break=(0, 5), pair_form=(0, 4), pool=pool)
+                                    charge=-1, ds_mw=0.45, n_steps_side=(6 if quick else 10), pair_break=(0, 5), pair_form=(0, 4),
+                                    H_ts_cart=certA["H_ts"], pool=pool)
     out["R6_Asym_F_CH2FCl_Selectivity"] = {
         "basis": bas_ch_target,
+        "electronic_energy_scope_note": "ddE_ChB_minus_ChA_kcal is an electronic Born-Oppenheimer saddle energy difference (no ZPE/thermal/solvent corrections).",
         "ddE_ChB_minus_ChA_kcal": float((rB["E"] - rA["E"]) * HA_TO_KCAL),
         "ChA_CCl_disp": {
             "E_ts": float(rA["E"]), "rfo_steps": nstA,
@@ -4970,11 +5706,12 @@ def run_t2_reaction_ladder(
         "ChB_CF_exch": {
             "E_ts": float(rB["E"]), "rfo_steps": nstB,
             "c_form_CF": mB_f["c_AB"], "c_break_CF": mB_b["c_AB"],
+            "irc_note": "Dual-h index-1 saddle certified without IRC branch.",
             "hessian_cert": {k: v for k, v in certB.items() if k not in ("v_imag_mw", "H_ts")},
         },
     }
 
-    # Aggregate reaction-ladder certification & null-comparison summary!
+    # Aggregate reaction-ladder certification, directional IRC fidelity & homogeneous comparator scoreboard!
     all_ts_certs = [
         ("R1_H2_plus_D", cert_hd["certified_index1"]),
         ("R2_Malonaldehyde", cert_mal["certified_index1"]),
@@ -4987,15 +5724,19 @@ def run_t2_reaction_ladder(
     if ts2_block is not None:
         all_ts_certs.append(("R5_Amide_TS2", ts2_block["hessian_cert"]["certified_index1"]))
 
-    # Compare Living min(K) TS localization error vs Shuffled & Smooth-Block-Shuffled nulls across IRCs
     irc_list = [
         ("R1_H2_plus_D", irc_hd), ("R2_Malonaldehyde", irc_mal), ("R3_SN2_Cl_CH3Cl", irc_sn2),
         ("R4_Diels_Alder", irc_da), ("R5_Amide_TS1", irc_am1), ("R6_ChA_CCl", irc_chA),
     ]
-    liv_beats_shuf = 0; liv_beats_block = 0; liv_beats_frozen = 0; irc_monotone_all = 0
+    liv_beats_shuf = 0; liv_beats_block = 0; liv_beats_frozen = 0
+    irc_monotone_all = 0; total_tan_reversals = 0
     loc_summary = {}
+    comp_names = ["phi_rewiring_living", "phi_rewiring_sym", "phi_inst_Kstar", "phi_geom_gs", "phi_raw_BW"]
+    comp_agg = {cn: {"beats_shuffled_count": 0, "beats_smooth_block_count": 0, "abs_s_list": []} for cn in comp_names}
+
     for rname, irc in irc_list:
         loc = irc["ts_localization"]
+        comps = loc["flux_comparators"]
         e_liv = abs(loc["s_peak_primary_living"])
         e_shuf = loc["shuffled_null_mean_abs_s"]
         e_blk = loc["smooth_block_null_mean_abs_s"]
@@ -5005,29 +5746,73 @@ def run_t2_reaction_ladder(
             liv_beats_frozen += 1
         if irc["monotone_reactant"] and irc["monotone_product"]:
             irc_monotone_all += 1
+        total_tan_reversals += int(irc["n_tangent_reversals"])
+        for cn in comp_names:
+            cblk = comps[cn]
+            if cblk["abs_s_peak"] < cblk["shuffled_null_mean_abs_s"]:
+                comp_agg[cn]["beats_shuffled_count"] += 1
+            if cblk["abs_s_peak"] < cblk["smooth_block_null_mean_abs_s"]:
+                comp_agg[cn]["beats_smooth_block_count"] += 1
+            comp_agg[cn]["abs_s_list"].append(float(cblk["abs_s_peak"]))
         loc_summary[rname] = {
-            "primary_signal": loc["primary_signal_name"],
-            "abs_s_peak_primary_living": e_liv,
-            "abs_s_peak_phi_living": abs(loc["s_peak_phi_living"]),
-            "abs_s_peak_phi_sym": abs(loc["s_peak_phi_sym"]),
-            "abs_s_cross_living": None if loc["s_cross_living"] is None else abs(loc["s_cross_living"]),
-            "abs_s_peak_minK_inst": abs(loc["s_peak_minK_inst"]),
+            "primary_signal": "phi_rewiring_living",
+            "pathway_scope": irc["pathway_scope"],
+            "dE_drop_reactant_kcal": irc["dE_drop_reactant_kcal"],
+            "dE_drop_product_kcal": irc["dE_drop_product_kcal"],
+            "min_consecutive_tangent_cos": irc["min_consecutive_tangent_cos"],
+            "max_consecutive_turn_deg": irc["max_consecutive_turn_deg"],
+            "n_tangent_reversals": irc["n_tangent_reversals"],
+            "abs_s_peak_phi_living": e_liv,
+            "abs_s_peak_phi_sym": float(comps["phi_rewiring_sym"]["abs_s_peak"]),
+            "abs_s_peak_phi_inst_Kstar": float(comps["phi_inst_Kstar"]["abs_s_peak"]),
+            "abs_s_peak_phi_geom_gs": float(comps["phi_geom_gs"]["abs_s_peak"]),
+            "abs_s_peak_phi_raw_BW": float(comps["phi_raw_BW"]["abs_s_peak"]),
             "max_phi_living": loc["max_phi_living"],
             "max_phi_frozen": loc["max_phi_frozen"],
-            "living_hysteresis_area_BO": loc["living_hysteresis_area_BO"],
+            "living_hysteresis_area_BO_tau500": loc["living_hysteresis_area_BO_tau500"],
+            "living_hysteresis_area_slow_tau20": loc["living_hysteresis_area_slow_tau20"],
             "shuffled_null_mean_abs_s": e_shuf, "smooth_block_null_mean_abs_s": e_blk,
+            "exact_uniform_perm_p_val": loc["exact_uniform_perm_p_val"],
+            "smooth_block_empirical_p_val": loc["smooth_block_empirical_p_val"],
             "monotone_both_sides": bool(irc["monotone_reactant"] and irc["monotone_product"]),
         }
+
+    comparator_scoreboard = {
+        cn: {
+            "beats_shuffled_count": comp_agg[cn]["beats_shuffled_count"],
+            "beats_smooth_block_count": comp_agg[cn]["beats_smooth_block_count"],
+            "mean_abs_s_peak": float(np.mean(comp_agg[cn]["abs_s_list"])),
+        }
+        for cn in comp_names
+    }
+    comparator_scoreboard["phi_rewiring_frozen"] = {
+        "max_phi_all_6": float(max(irc["ts_localization"]["max_phi_frozen"] for _, irc in irc_list)),
+        "note": "Zero-response control (dK/dt = 0 -> Phi_frozen === 0 identically on all 6 reactions).",
+    }
 
     out["summary"] = {
         "all_ts_index1_certified": {k: bool(v) for k, v in all_ts_certs},
         "n_ts_certified": sum(1 for _, v in all_ts_certs if v),
         "n_ts_total": len(all_ts_certs),
+        "saddles_without_irc_branches": ["R5_Amide_TS2", "R6_ChB_CF"],
         "n_irc_monotone_both_sides": irc_monotone_all,
+        "total_irc_tangent_reversals": total_tan_reversals,
         "fhf_negative_control_single_well": out["R2_NEG_FHF_minus_single_well"]["single_well_confirmed"],
+        "homogeneous_primary_observable": "phi_rewiring_living",
         "liv_beats_shuffled_count": liv_beats_shuf,
         "liv_beats_smooth_block_count": liv_beats_block,
         "liv_beats_frozen_count": liv_beats_frozen,
+        "comparator_scoreboard": comparator_scoreboard,
+        "r4_separate_electronic_W6_topology": irc_da["ts_localization"]["pericyclic_electronic_W6_topology"],
+        "causal_honesty_note": (
+            "Primary localization uses one homogeneous observable (phi_rewiring_living) across all 6 IRCs. "
+            "Living CLR flux beats Frozen (Phi === 0) on 6/6 reactions and beats shuffled & smooth-block means on >=5/6, "
+            "while instantaneous phi_inst_Kstar and raw electronic phi_raw_BW localize more sharply than finite-rate "
+            "living CLR flux due to physical relaxation lag/hysteresis. Single-path permutation tail probabilities are "
+            "descriptive localization benchmarks, not individual p<0.01 tests. R4 |W6| is reported separately as an "
+            "electronic-density topology observable shared by Frozen and Diagnostic arms. Energetic living causality "
+            "is tested separately via Living_Reciprocal (Lambda > 0) in T1A/G08."
+        ),
         "ts_localization_summary": loc_summary,
         "dft_irc_and_program4b_handoff_note": "External hybrid-DFT IRC archive confrontation and Program 4B N=1,011 molecular transfer evaluation are explicitly sealed as cross-repo handoff EXP-LP-096E (zero fabricated DFT IRCs).",
     }
@@ -5035,10 +5820,12 @@ def run_t2_reaction_ladder(
     out["passed"] = bool(
         all(v for _, v in all_ts_certs)
         and irc_monotone_all == len(irc_list)
+        and total_tan_reversals == 0
         and out["R2_NEG_FHF_minus_single_well"]["single_well_confirmed"]
-        and out["R5_Amide_Peptide_Surrogate"]["formamide_level4_torsion_631Gdp"]["b2_pi_drop_0_to_90"] > 0.10
+        and out["R5_Amide_Peptide_Surrogate"]["formamide_level4_torsion_631Gdp"]["b2_sv2_drop_0_to_90"] > 0.10
+        and out["R5_Amide_Peptide_Surrogate"]["formamide_level4_torsion_631Gdp"]["b_pi_pz_sv1_drop_0_to_90"] > 0.15
         and out["R6_Asym_F_CH2FCl_Selectivity"]["ddE_ChB_minus_ChA_kcal"] > 10.0
-        and liv_beats_shuf >= 5 and liv_beats_block >= 5 and liv_beats_frozen >= 5
+        and liv_beats_shuf >= 5 and liv_beats_block >= 5 and liv_beats_frozen == 6
     )
     return out
 
@@ -5107,19 +5894,19 @@ def generate_fig103(results: Dict[str, Any], fig_path: Path) -> str:
     ax.axhline(0.5, color="#999999", ls=":", lw=1.0, label="Pauli ceiling c = 1/2")
     ax2 = ax.twinx()
     ax2.plot(R_g, K_s, "-", color="#08306b", lw=1.4, alpha=0.85, label="K_liv(T=40): H₂ Singlet")
-    ax2.plot(R_g, K_t, "--", color="#ff7f0e", lw=1.2, label="K_liv(T=40): Triplet/He₂ → 0")
+    ax2.plot(R_g, K_t, "--", color="#ff7f0e", lw=1.2, label="K_liv(T=40): H₂ Triplet → 0")
+    ax2.plot(R_g, K_he, ":", color="#8c564b", marker="x", ms=3.0, lw=1.2, label="K_liv(T=40): He₂ → 0")
     ax2.axhline(0.5, color="#bbbbbb", ls="-.", lw=1.0, label="Frozen control K ≡ 0.5")
-    ax.set_xlim(0.6, 5.5); ax.set_ylim(-0.04, 1.05); ax2.set_ylim(-0.1, 2.4)
+    ax.set_xlim(0.6, 5.5); ax.set_ylim(-0.04, 1.08); ax2.set_ylim(-0.1, 2.55)
     ax.set_xlabel("Internuclear Separation R (a₀)"); ax.set_ylabel("Alignment c_AB")
     ax2.set_ylabel("Living Coupling K (T = 40)", color="#08306b")
     ax.set_title("B. Living Bridge Ignition vs. Pauli Exponential Severing")
     ax.grid(alpha=0.25)
     h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=6.8, framealpha=0.9)
+    ax.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=6.4, framealpha=0.92)
 
-    # --- Panel C: T0 10-Element R3D Form Factors f^Z(k)/Z vs Waasmaier-Kirfel 1995 ---
+    # --- Panel C: T0 10-Element R3D Form Factors f^Z(k)/Z vs Waasmaier-Kirfel 1995 (Hiso) ---
     ax = axes[0, 2]
-    t0_d = results["T0_r3d_form_factors"]
     ff_json = json.loads(Path(results["provenance"]["r3d_ff_export_abs_tmp"]).read_text(encoding="utf-8"))
     k_g = np.array(ff_json["k_grid"])
     cmap = plt.cm.viridis(np.linspace(0.05, 0.92, len(R3D_10_ELEMENTS)))
@@ -5130,65 +5917,78 @@ def generate_fig103(results: Dict[str, Any], fig_path: Path) -> str:
         ax.plot(k_g, fk_l, "-", color=col, lw=1.4, label=f"{SYM_BY_Z[Z]} (Z={Z})")
         ax.plot(k_g[::4], fk_w[::4], "o", color=col, ms=3.0, mfc="none")
     ax.set_xscale("log"); ax.set_xlabel("Momentum Transfer k (Å⁻¹)"); ax.set_ylabel("Normalized Form Factor f_Z(k) / Z")
-    ax.set_title("C. T0 10-Element R3D Form Factors (Solid: LP096, ○: WK95)")
+    ax.set_title("C. T0 10-Element R3D Form Factors (Solid: LP096, ○: WK95 Hiso)")
     ax.grid(alpha=0.25, which="both"); ax.legend(ncol=2, fontsize=6.9, loc="lower left", framealpha=0.9)
 
-    # --- Panel D: Continuous Mass-Weighted IRCs — Living Corridor Rewiring Flux Phi_liv(s) vs Frozen ---
+    # --- Panel D: Homogeneous Living Rewiring Flux Phi_liv(s) Across ALL 6 Reactions vs Frozen ---
     ax = axes[1, 0]
     t2 = results["T2_reactions"]
-    for key, subk, col, lbl in [
-        ("R1_H2_plus_D", "irc", "#1f77b4", "R1: H₂ + D (UHF 6-31G(d,p))"),
-        ("R2_Malonaldehyde", "irc", "#2ca02c", "R2: Malonaldehyde PT"),
-        ("R3_SN2_Cl_CH3Cl", "irc", "#d62728", "R3: Cl⁻ + CH₃Cl S_N2"),
-        ("R5_Amide_Peptide_Surrogate", "ts1_irc", "#ff7f0e", "R5: Amide TS1 (N–H/C–N)"),
-    ]:
-        irc = t2[key][subk]["images"]
+    panel_d_specs = [
+        ("R1_H2_plus_D", ["irc"], "#1f77b4", "R1: H₂+D"),
+        ("R2_Malonaldehyde", ["irc"], "#2ca02c", "R2: Malon. PT"),
+        ("R3_SN2_Cl_CH3Cl", ["irc"], "#d62728", "R3: Cl⁻+CH₃Cl"),
+        ("R4_Diels_Alder", ["irc"], "#9467bd", "R4: Diels–Alder"),
+        ("R5_Amide_Peptide_Surrogate", ["ts1_irc"], "#ff7f0e", "R5: Amide TS1"),
+        ("R6_Asym_F_CH2FCl_Selectivity", ["ChA_CCl_disp", "irc"], "#17becf", "R6: F⁻+CH₂FCl"),
+    ]
+    for key, path_keys, col, lbl in panel_d_specs:
+        blk = t2[key]
+        for pk in path_keys:
+            blk = blk[pk]
+        irc = blk["images"]
         s_v = np.array([p["s_mw"] for p in irc])
         s_norm = s_v / max(float(np.max(np.abs(s_v))), 1e-9)
         phi = np.array([p["phi_rewiring_living"] for p in irc])
         phi_n = phi / max(float(np.max(phi)), 1e-9)
-        ax.plot(s_norm, phi_n, "-o", color=col, ms=3.0, label=lbl)
-    ax.axhline(0.0, color="#888888", ls="-.", lw=1.1, label="Frozen control (dK/dt = 0 -> Φ ≡ 0)")
-    ax.axvline(0.0, color="#222222", ls="--", lw=1.1, label="Certified Index-1 TS (s = 0)")
-    ax.set_xlabel("Normalized Mass-Weighted IRC s / s_max"); ax.set_ylabel("Normalized Living Rewiring Flux Φ_liv(s)")
-    ax.set_title("D. Living Corridor Rewiring Flux Peaks Near Certified TS")
-    ax.grid(alpha=0.25); ax.legend(loc="upper right", fontsize=6.6, framealpha=0.9)
+        ax.plot(s_norm, phi_n, "-o", color=col, ms=2.6, lw=1.35, label=lbl)
+    ax.axhline(0.0, color="#888888", ls="-.", lw=1.1, label="Frozen (Φ ≡ 0)")
+    ax.axvline(0.0, color="#222222", ls="--", lw=1.1, label="Certified TS (s=0)")
+    ax.set_ylim(-0.06, 1.42)
+    ax.set_xlabel("Normalized Mass-Weighted IRC s / s_max"); ax.set_ylabel("Normalized Living Flux Φ_liv(s)")
+    ax.set_title("D. Homogeneous Living Flux Φ_liv(s) Across All 6 IRCs")
+    ax.grid(alpha=0.25); ax.legend(loc="upper center", ncol=2, fontsize=6.4, framealpha=0.92)
 
-    # --- Panel E: Diels-Alder 6-Cycle Pericyclic Loop W6(s) + Asymmetric F-+CH2FCl Selectivity ---
+    # --- Panel E: Diels-Alder Electronic 6-Cycle Loop |W6(s)| + Asymmetric F-+CH2FCl Selectivity ---
     ax = axes[1, 1]
     irc_da = t2["R4_Diels_Alder"]["irc"]["images"]
     s_da = np.array([p["s_mw"] for p in irc_da])
     w6_da = np.array([abs(p["W6"]) for p in irc_da])
     e_da = (np.array([p["E"] for p in irc_da]) - min(p["E"] for p in irc_da)) * HA_TO_KCAL
-    ax.plot(s_da, w6_da, "-s", color="#9467bd", ms=3.8, label="|W₆| = |Tr(D₁₂D₂₃D₃₄D₄₅D₅₆D₆₁)|")
+    ax.plot(s_da, w6_da, "-s", color="#9467bd", ms=3.5, label="Electronic |W₆| = |Tr(D₁₂…D₆₁)|")
     ax2 = ax.twinx()
     ax2.plot(s_da, e_da, "--", color="#e377c2", lw=1.4, label="ΔE_BO along IRC (kcal/mol)")
     ax.axvline(0.0, color="#222222", ls="--", lw=1.0)
+    ax.set_ylim(0.0, float(np.max(w6_da)) * 1.38)
+    ax2.set_ylim(0.0, max(float(np.max(e_da)), 1.0) * 1.38)
     ax.set_xlabel("Mass-Weighted IRC s (amu¹/² a₀)"); ax.set_ylabel("Gauge-Invariant 6-Cycle |W₆|", color="#9467bd")
     ax2.set_ylabel("Relative Energy ΔE (kcal/mol)", color="#c51b8a")
     ddE_r6 = t2["R6_Asym_F_CH2FCl_Selectivity"]["ddE_ChB_minus_ChA_kcal"]
-    ax.set_title(f"E. Diels–Alder Loop |W₆| & Asym. F⁻+CH₂FCl (ΔΔE‡=+{ddE_r6:.1f})")
+    ax.set_title(f"E. Diels–Alder |W₆| & Asym. F⁻+CH₂FCl (ΔΔE‡=+{ddE_r6:.1f} kcal/mol)")
     ax.grid(alpha=0.25)
     h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=7.0, framealpha=0.9)
+    ax.legend(h1 + h2, l1 + l2, loc="upper center", fontsize=6.8, framealpha=0.92)
 
-    # --- Panel F: Peptide-Bond Doorway to Rung 3.0 (Formamide omega = 0 -> 90 deg) ---
+    # --- Panel F: Peptide-Bond Surrogate (Formamide omega = 0 -> 90 deg, explicit p_z + sigma_2 proxy) ---
     ax = axes[1, 2]
     f_scan = t2["R5_Amide_Peptide_Surrogate"]["formamide_level4_torsion_631Gdp"]["scan"]
     om = np.array([p["omega_deg"] for p in f_scan])
     dE_rot = np.array([p["dE_rot_kcal"] for p in f_scan])
-    b2_pi = np.array([p["b2_pi_CN"] for p in f_scan])
-    b1_sig = np.array([p["b1_sig_CN"] for p in f_scan])
-    ax.plot(om, dE_rot, "-o", color="#d62728", ms=4.5, label="Rotational Barrier ΔE(ω) (kcal/mol)")
+    b2_sv2 = np.array([p["b2_sv2_proxy_CN"] for p in f_scan])
+    b_pz = np.array([p["b_pi_pz_sv1_CN"] for p in f_scan])
+    b1_sig = np.array([p["b1_sv1_CN"] for p in f_scan])
+    ax.plot(om, dE_rot, "-o", color="#d62728", ms=4.2, label="Rigid Barrier ΔE(ω) (kcal/mol)")
     ax2 = ax.twinx()
-    ax2.plot(om, b2_pi, "-s", color="#1f77b4", ms=4.2, label="C–N π-Conjugation b₂(π)")
-    ax2.plot(om, b1_sig, "--^", color="#2ca02c", ms=3.5, label="C–N σ-Bond b₁(σ)")
+    ax2.plot(om, b_pz, "-D", color="#08306b", ms=4.0, label="Out-of-plane C(p_z)–N(p_z) σ₁")
+    ax2.plot(om, b2_sv2, "-s", color="#1f77b4", ms=3.8, label="C–N σ₂(D_CN) (π-proxy)")
+    ax2.plot(om, b1_sig, "--^", color="#2ca02c", ms=3.4, label="C–N σ₁(D_CN) (σ-bond)")
+    ax.set_ylim(-1.0, float(np.max(dE_rot)) * 1.28)
+    ax2.set_ylim(0.15, 1.18)
     ax.set_xlabel("Amide Peptide Dihedral ω (deg)"); ax.set_ylabel("ΔE_rot (kcal/mol)", color="#d62728")
     ax2.set_ylabel("Löwdin Channel Singular Values", color="#1f77b4")
-    ax.set_title("F. Rung 3.0 Doorway: Formamide Planar π-Coherence vs. ω")
+    ax.set_title("F. Formamide Surrogate: Out-of-Plane p_z & σ₂(D_CN) vs. ω")
     ax.grid(alpha=0.25)
     h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, loc="center left", fontsize=7.0, framealpha=0.9)
+    ax.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=6.5, framealpha=0.92)
 
     fig.suptitle("EXP-LP-096 (Rung 2.5): Living Covalent Bonding, Audited 10-Element R3D Form Factors & Coherence-Guided Chemistry",
                  fontsize=12.0, fontweight="bold", y=0.99)
@@ -5212,9 +6012,9 @@ def _git_provenance(repo_root: Path) -> Dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="EXP-LP-096 (Rung 2.5): Living Covalent Bonding & CGC")
     parser.add_argument("--quick-test", action="store_true", help="Fast smoke test verifying all tracks end-to-end")
-    parser.add_argument("--workers", type=int, default=6, help="Number of parallel worker processes")
+    parser.add_argument("--workers", type=int, default=4, help="Number of parallel worker processes (default 4)")
     parser.add_argument("--out-dir", type=str, default=None, help="Output directory (defaults to results/ + figures/)")
-    parser.add_argument("--data-dir", type=str, default=None, help="Directory holding bse_pople_basis_v1.json & waasmaier_kirfel_1995.json")
+    parser.add_argument("--data-dir", type=str, default=None, help="Directory holding bse_pople_basis_v1.json & waasmaier_kirfel_1995_v2.json")
     parser.add_argument("--lp95-dir", type=str, default=None, help="Directory holding exp_lp095_periodic_table_stiefel_settling.py")
     args = parser.parse_args()
 
@@ -5225,7 +6025,7 @@ def main() -> None:
     data_dir = Path(args.data_dir) if args.data_dir else (script_dir / "data")
     lp95_dir = Path(args.lp95_dir) if args.lp95_dir else script_dir
     bse_path = data_dir / "bse_pople_basis_v1.json"
-    wk95_path = data_dir / "waasmaier_kirfel_1995.json"
+    wk95_path = data_dir / "waasmaier_kirfel_1995_v2.json"
 
     if args.out_dir:
         out_root = Path(args.out_dir)
@@ -5255,7 +6055,7 @@ def main() -> None:
             "driver_sha256": script_sha,
             "c99_kernel_sha256": c99_sha,
             "bse_pople_basis_v1_sha256": bse_sha,
-            "waasmaier_kirfel_1995_sha256": wk95_sha,
+            "waasmaier_kirfel_1995_v2_sha256": wk95_sha,
             "pre_run_bundle_sha256": pre_run_bundle_sha,
             "relative_outputs": {
                 "results_json": "experiments/lattice_physics/results/exp_lp096_results.json",
@@ -5283,22 +6083,27 @@ def main() -> None:
             t2_res = run_t2_reaction_ladder(so_path, bse_path, pool, quick=args.quick_test)
             print(f"      T2 passed={t2_res['passed']} ({t2_res['elapsed_s']:.1f}s) | TS certified={t2_res['summary']['n_ts_certified']}/{t2_res['summary']['n_ts_total']} | FHF- single-well={t2_res['summary']['fhf_negative_control_single_well']} | Liv>Shuf={t2_res['summary']['liv_beats_shuffled_count']}/6 | Liv>Blk={t2_res['summary']['liv_beats_smooth_block_count']}/6", flush=True)
 
-        # Hard Acceptance Gates (G01 - G12)
+        # Hard Acceptance Gates (G01 - G12) — aligned identically with internal track predicates!
         gates = {
             "G01_P01_P04_integrals_symmetry_stiefel": bool(p0_res["P01_pass"] and p0_res["P02_pass"] and p0_res["P03_pass"] and p0_res["P04_pass"]),
             "G02_P05_P06_astra_anchors_and_atomic_limits": bool(p0_res["P05_pass"] and p0_res["P06_pass"]),
             "G03_P07_P09_analytical_gradients_E3_UN_FCI_spin": bool(p0_res["P07_pass"] and p0_res["P08_pass"] and p0_res["P09_pass"]),
-            "G04_P10_P12_CLR_RK4_and_Debye_positivity": bool(p0_res["P10_pass"] and p0_res["P12_debye_pass"]),
+            "G04_P10_P12_CLR_RK4_BoysBernardi_ProlateRHF_Debye": bool(p0_res["P10_pass"] and p0_res["P11_pass"] and p0_res["P12_debye_pass"]),
             "G05_T0_R3D_10elem_form_factors_and_quadrature": bool(t0_res["passed"]),
-            "G06_T1A_Prolate_FEMDVR_H2plus_H2_Pachucki_vol": bool(
-                abs(t1a_res["pachucki_benchmark_R14011"]["diff_vs_Pachucki_Ha"]) < 2.0e-3
+            "G06_T1A_Prolate_FEMDVR_H2plus_H2_Pachucki_vol_and_RHF_conv": bool(
+                t1a_res["pachucki_benchmark_R14011"]["H2plus_R2_best_err_Ha"] < 1e-6
+                and abs(t1a_res["pachucki_benchmark_R14011"]["diff_vs_Pachucki_Ha"]) < 2.0e-3
                 and t1a_res["pachucki_benchmark_R14011"]["largest_two_volume_drift_E_Ha"] < 1e-5
+                and t1a_res["pachucki_benchmark_R14011"]["largest_two_volume_drift_c"] < 1e-3
+                and t1a_res["all_prolate_rhf_converged"]
+                and t1a_res["all_gaussian_uhf_converged"]
             ),
-            "G07_T1A_all_R_singlet_bridge_vs_triplet_He2_Pauli": bool(
+            "G07_T1A_all_R_singlet_bridge_vs_triplet_He2_CP_HF_repulsion": bool(
                 t1a_res["all_R_pauli_covalency_check"]["H2_singlet_eq_c_631Gdp"] > 2.0 / 3.0
                 and t1a_res["all_R_pauli_covalency_check"]["H2_triplet_max_c_all_R_all_bases"] < 0.5
                 and t1a_res["all_R_pauli_covalency_check"]["He2_max_c_all_R_all_bases"] < 0.5
-                and t1a_res["all_R_pauli_covalency_check"]["He2_min_dE_vs_2He_Ha"] > 0.0
+                and t1a_res["all_R_pauli_covalency_check"]["He2_min_CP_dE_all_R_all_bases_Ha"] > 0.0
+                and t1a_res["all_R_pauli_covalency_check"]["He2_min_prolate_matched_subspace_dE_Ha"] > 0.0
             ),
             "G08_T1A_three_arm_reciprocal_variational_causality": bool(
                 t1a_res["causal_three_arm_reciprocal_sweep"]["Lambda_0.05"]["R_eq_bohr"]
@@ -5306,19 +6111,21 @@ def main() -> None:
                 and t1a_res["causal_three_arm_reciprocal_sweep"]["Lambda_0.05"]["D_e_Ha"]
                 > t1a_res["causal_three_arm_reciprocal_sweep"]["Lambda_0.00"]["D_e_Ha"]
             ),
-            "G09_T1B_3D_cubic_PBC_vs_OBC_and_b248_coarse_graining": bool(t1b_res["passed"]),
-            "G10_T2_all_claimed_TS_index1_certified_and_FHF_neg_ctrl": bool(
+            "G09_T1B_3D_cubic_PBC_vs_OBC_and_b1248_coarse_graining": bool(t1b_res["passed"]),
+            "G10_T2_all_claimed_TS_index1_certified_IRC_fidelity_and_FHF": bool(
                 t2_res["summary"]["n_ts_certified"] == t2_res["summary"]["n_ts_total"]
                 and t2_res["summary"]["n_irc_monotone_both_sides"] == 6
+                and t2_res["summary"]["total_irc_tangent_reversals"] == 0
                 and t2_res["summary"]["fhf_negative_control_single_well"]
             ),
-            "G11_T2_Living_IRC_beats_Frozen_Shuffled_and_Block_nulls": bool(
+            "G11_T2_Living_Flux_Homogeneous_Localization_vs_Frozen_and_Nulls": bool(
                 t2_res["summary"]["liv_beats_shuffled_count"] >= 5
                 and t2_res["summary"]["liv_beats_smooth_block_count"] >= 5
-                and t2_res["summary"]["liv_beats_frozen_count"] >= 5
+                and t2_res["summary"]["liv_beats_frozen_count"] == 6
             ),
-            "G12_T2_peptide_bond_doorway_and_asym_chemoselectivity": bool(
-                t2_res["R5_Amide_Peptide_Surrogate"]["formamide_level4_torsion_631Gdp"]["b2_pi_drop_0_to_90"] > 0.10
+            "G12_T2_peptide_bond_surrogate_and_asym_chemoselectivity": bool(
+                t2_res["R5_Amide_Peptide_Surrogate"]["formamide_level4_torsion_631Gdp"]["b2_sv2_drop_0_to_90"] > 0.10
+                and t2_res["R5_Amide_Peptide_Surrogate"]["formamide_level4_torsion_631Gdp"]["b_pi_pz_sv1_drop_0_to_90"] > 0.15
                 and t2_res["R6_Asym_F_CH2FCl_Selectivity"]["ddE_ChB_minus_ChA_kcal"] > 10.0
             ),
         }
@@ -5349,6 +6156,9 @@ def main() -> None:
         payload = json.dumps(results, indent=2, allow_nan=False)
         res_json_path.write_text(payload, encoding="utf-8")
         res_sha = hashlib.sha256(res_json_path.read_bytes()).hexdigest()
+        res_json_path.with_suffix(res_json_path.suffix + ".sha256").write_text(
+            f"{res_sha}  {res_json_path.name}\n", encoding="utf-8"
+        )
 
         print(f"\n=== EXP-LP-096 COMPLETE: {n_pass}/{len(gates)} GATES PASSED (all_passed={all_passed}) in {results['total_elapsed_s']:.1f}s ===", flush=True)
         for gk, gv in gates.items():
