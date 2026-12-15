@@ -96,12 +96,12 @@ C99_KERNEL_SRC = r"""
  * ============================================================================ */
 void bessel_logI0_R0(double K, double *out_logI0, double *out_R0) {
     double ak = fabs(K);
-    if (ak <= 12.0) {
+    if (ak <= 22.0) {
         double h = 0.5 * ak;
         double h2 = h * h;
         double term0 = 1.0, sum0_m1 = 0.0;
         double term1 = 1.0, sum1 = 1.0;
-        for (int n = 1; n <= 36; ++n) {
+        for (int n = 1; n <= 60; ++n) {
             double dn = (double)n;
             term0 *= h2 / (dn * dn);
             sum0_m1 += term0;
@@ -114,14 +114,16 @@ void bessel_logI0_R0(double K, double *out_logI0, double *out_R0) {
         *out_logI0 = log1p(sum0_m1);
         *out_R0 = (K >= 0.0) ? (I1 / I0) : -(I1 / I0);
     } else {
+        /* Asymptotic expansion: e^{-K} I_nu(K) ~ (2 pi K)^{-1/2} sum (-1)^n prod(4 nu^2 - (2j-1)^2) / (n! (8K)^n)
+         * For nu=0: -(0 - m^2) = +m^2; for nu=1: -(4 - m^2) = +(m^2 - 4). */
         double inv8k = 1.0 / (8.0 * ak);
         double s0 = 1.0, t0 = 1.0;
         double s1 = 1.0, t1 = 1.0;
-        for (int n = 1; n <= 12; ++n) {
+        for (int n = 1; n <= 16; ++n) {
             double m = (double)(2 * n - 1);
             t0 *= (m * m) * inv8k / (double)n;
             s0 += t0;
-            t1 *= (4.0 - m * m) * inv8k / (double)n;
+            t1 *= (m * m - 4.0) * inv8k / (double)n;
             s1 += t1;
         }
         double pref = 1.0 / sqrt(2.0 * M_PI * ak);
@@ -2083,7 +2085,7 @@ def run_selftests(lib: ctypes.CDLL, pdbs: Dict[str, Dict[str, Any]], pdb_verify:
     }
 
     # P03: Exact Bessel log I_0 & R_U1 precision vs scipy + Variational Dominance check
-    ks_test = [1e-8, 1e-4, 0.05, 0.5, 1.5, 4.0, 11.9, 12.1, 20.0, 30.0]
+    ks_test = [1e-8, 1e-4, 0.05, 0.5, 1.5, 4.0, 12.0, 21.9, 22.1, 30.0, 50.0]
     max_lI0_err = 0.0
     max_R0_err = 0.0
     for kv in ks_test:
@@ -2115,13 +2117,16 @@ def run_selftests(lib: ctypes.CDLL, pdbs: Dict[str, Dict[str, Any]], pdb_verify:
 
     # P04: Exact Module 99 Part 3 Squared-Rate Exponential Barrier Collapse & Cooperative Ignition
     eta_t, r_t, lam_t, K0_t = 1.0, 6.0, 22.0, 1.80
-    n_st, dt_t = 2000, 0.01
-    t_grid = np.arange(n_st + 1, dtype=np.float64) * dt_t
     sub_rows = []
     max_bound_ratio = 0.0
     max_slope_rel_err = 0.0
     for c_trap in [0.10, 0.30, 0.50, 0.60]:
         gamma = eta_t * (2.0 / r_t - 0.5 * c_trap)
+        # Integrate to 7.0 e-foldings so K reaches the small-K asymptotic tail (K < 0.01)
+        T_end = 7.0 / gamma
+        n_st = 4000
+        dt_t = T_end / n_st
+        t_grid = np.arange(n_st + 1, dtype=np.float64) * dt_t
         K_tr = np.zeros(n_st + 1, dtype=np.float64)
         B_tr = np.zeros(n_st + 1, dtype=np.float64)
         lib.run_scalar_clr_ode(
@@ -2134,29 +2139,25 @@ def run_selftests(lib: ctypes.CDLL, pdbs: Dict[str, Dict[str, Any]], pdb_verify:
         ratios = B_tr / np.maximum(bound, 1e-300)
         mr = float(np.max(ratios))
         max_bound_ratio = max(max_bound_ratio, mr)
-        # Asymptotic log slope over late tail where K < 0.05 (so log I0(K) ~ K^2/4 and R_U1(K) ~ K/2!)
-        mask = (K_tr < 0.05) & (B_tr > 1e-240)
-        if np.sum(mask) >= 10:
-            slope = float(np.polyfit(t_grid[mask], np.log(B_tr[mask]), 1)[0])
-        else:
-            slope = float((math.log(B_tr[-1]) - math.log(B_tr[n_st // 2])) / (t_grid[-1] - t_grid[n_st // 2]))
+        mask = (K_tr < 0.02) & (B_tr > 1e-240)
+        slope = float(np.polyfit(t_grid[mask], np.log(B_tr[mask]), 1)[0])
         rel_err = abs(slope - (-2.0 * gamma)) / (2.0 * gamma)
         max_slope_rel_err = max(max_slope_rel_err, rel_err)
         sub_rows.append({
-            "c_trap": c_trap, "gamma": gamma, "B_frozen": float(B_tr[0]),
+            "c_trap": c_trap, "gamma": gamma, "T_end": T_end, "B_frozen": float(B_tr[0]),
             "B_final": float(B_tr[-1]), "max_bound_ratio": mr,
             "asymptotic_slope": slope, "expected_minus_2gamma": -2.0 * gamma,
             "slope_rel_err": rel_err,
         })
-    # Cooperative ignition test: c_bare = 0.55 (< 2/3) decays -> 0; c_coop = 0.90 (> 2/3) converges to K_* from {0.01, 0.5, 4.0}
+    # Cooperative ignition test: c_coop = 0.90 (> 2/3) globally attracts from {0.01, 0.50, 4.00}
     c_coop = 0.90
     Kstar_coop = float(lib.solve_clr_Kstar(r_t, c_coop))
     coop_errs = []
     for kinit in [0.01, 0.50, 4.00]:
-        K_tr = np.zeros(8001, dtype=np.float64); B_tr = np.zeros(8001, dtype=np.float64)
+        K_tr = np.zeros(12001, dtype=np.float64); B_tr = np.zeros(12001, dtype=np.float64)
         lib.run_scalar_clr_ode(
             ctypes.c_double(eta_t), ctypes.c_double(r_t), ctypes.c_double(c_coop),
-            ctypes.c_double(kinit), 8000, ctypes.c_double(0.02),
+            ctypes.c_double(kinit), 12000, ctypes.c_double(0.02),
             K_tr.ctypes.data_as(ctypes.c_void_p), B_tr.ctypes.data_as(ctypes.c_void_p),
             ctypes.c_double(lam_t),
         )
@@ -2167,7 +2168,7 @@ def run_selftests(lib: ctypes.CDLL, pdbs: Dict[str, Dict[str, Any]], pdb_verify:
         "max_slope_rel_err": max_slope_rel_err,
         "cooperative_Kstar": Kstar_coop,
         "cooperative_global_attr_max_err": max(coop_errs),
-        "passed": (max_bound_ratio <= 1.0 + 1e-11 and max_slope_rel_err < 1e-2 and max(coop_errs) < 1e-9),
+        "passed": (max_bound_ratio <= 1.0 + 1e-11 and max_slope_rel_err < 1e-3 and max(coop_errs) < 1e-11),
     }
 
     # P05-P08: Kabsch SVD, TM-score SE(3), b=1,2,4 block-centroid conservation & Structural Zero-Go Audit
