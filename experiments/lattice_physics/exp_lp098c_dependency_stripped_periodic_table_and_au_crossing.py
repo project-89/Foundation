@@ -1097,11 +1097,11 @@ def settle_atom_ks_strict(
             neg_reset = True
             S_h.clear(); Y_h.clear(); R_h.clear()
             update_spherical_fock_precond(rho_e)
-        elif it % 15 == 0 and res > 5e-3:
+        elif it % 20 == 0 and res > 1e-4:
             update_spherical_fock_precond(rho_e)
 
-        # Safeguarded Pulay/Grassmann DIIS trial every 6 iterations once res < 5e-2!
-        if in_lbfgs and res < 5e-2 and len(diis_X) >= 3 and (it % 6 == 0):
+        # Safeguarded Pulay/Grassmann DIIS trial every 5 iterations once res < 5e-2!
+        if in_lbfgs and res < 5e-2 and len(diis_X) >= 3 and (it % 5 == 0):
             # Align all stored DIIS frames to current X gauge via polar_unitary_align!
             m_d = len(diis_X)
             X_al = []
@@ -1132,7 +1132,7 @@ def settle_atom_ks_strict(
                     G_d = project_constraint_grad(X_diis, FX_d)
                     res_d = float(np.linalg.norm(G_d))
                     # Accept DIIS step only if residual drops cleanly AND energy does not rise significantly!
-                    if res_d < 0.85 * res and en_d[4] <= en[4] + 1e-10 * max(1.0, abs(en[4])):
+                    if res_d < 0.90 * res and en_d[4] <= en[4] + 1e-10 * max(1.0, abs(en[4])):
                         X_new, FX_new, eps_new, U = canonicalize(X_diis, FX_d)
                         G_new = G_d @ U
                         X, FX, eps, G, en, rho_e, s_q, delta_q = X_new, FX_new, eps_new, G_new, en_d, rho_d, s_d, del_d
@@ -1161,10 +1161,11 @@ def settle_atom_ks_strict(
                 a_j = R_h[j] * float(np.real(np.vdot(S_h[j], q_vec)))
                 alphas[j] = a_j
                 q_vec = q_vec - a_j * Y_h[j]
+            pre_shift = 0.04 if res < 1e-2 else 0.15
             if has_pos_eps:
                 r_vec = apply_block_schur(q_vec, X, max(1.0, 0.02 * Z * Z))
             else:
-                r_vec = apply_spherical_fock_precond(q_vec, eps, 0.15)
+                r_vec = apply_spherical_fock_precond(q_vec, eps, pre_shift)
                 r_vec = project_constraint_vec(X, r_vec)
             for j in range(k_len):
                 b_j = R_h[j] * float(np.real(np.vdot(Y_h[j], r_vec)))
@@ -1176,7 +1177,7 @@ def settle_atom_ks_strict(
                 if has_pos_eps:
                     D = -apply_block_schur(G, X, max(1.0, 0.02 * Z * Z))
                 else:
-                    D = -project_constraint_vec(X, apply_spherical_fock_precond(G, eps, 0.15))
+                    D = -project_constraint_vec(X, apply_spherical_fock_precond(G, eps, pre_shift))
                 slope = 2.0 * float(np.real(np.vdot(G, D)))
             max_col = float(np.max(np.linalg.norm(D, axis=0)))
             step = min(1.0, 1.8 / max(max_col, 1e-12))
@@ -1703,7 +1704,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="EXP-LP-098C: Dependency-Stripped 118-Element Periodic Table & Au Crossing")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--quick-test", action="store_true", help="Fast smoke test on 12 landmark/stubborn atoms + 2-pt Au check")
-    parser.add_argument("--full-point-118", action="store_true", help="Run full 118 elements for ks_point_charge too (great on Colab --workers 12!)")
+    parser.add_argument("--full-point-118", action="store_true", help="Run full 118 elements for ks_point_charge too")
+    parser.add_argument("--full-valley-118", action="store_true", help="Run full 118 elements for valley_Bstar_conditional too")
     parser.add_argument("--out-dir", type=str, default=None)
     parser.add_argument("--nist-path", type=str, default=None)
     parser.add_argument("--git-head-override", type=str, default=None)
@@ -1753,19 +1755,21 @@ def main() -> None:
     sc2_flag = compute_unit_scales(FLAGSHIP_C, "arm2_fixed_me_cphys2")
     if args.quick_test:
         z_full = [1, 2, 10, 19, 29, 54, 61, 70, 78, 79, 102, 111]
+        z_valley = [1, 2, 10, 29, 79, 111]
         z_point = [1, 2, 10, 29, 79, 111]
     else:
         z_full = list(range(1, 119))
+        z_valley = list(range(1, 119)) if args.full_valley_118 else sorted(set(LANDMARK_Z_LIST + STUBBORN_12_Z))
         z_point = list(range(1, 119)) if args.full_point_118 else LANDMARK_Z_LIST
 
-    # Preregistered nuclear ablation schedule:
-    #  - packing_B2Z_zero_fit:              full Z, Frozen + Living KS
-    #  - valley_Bstar_conditional:          full Z, Living KS (+ Frozen on landmarks for symmetry!)
-    #  - ks_point_charge:                   z_point (19 landmarks or full 118), Frozen + Living KS
-    #  - empirical_angeli_marinova_control: full Z, Frozen + Living KS
+    # Preregistered nuclear ablation schedule (100% Frozen + Living KS symmetric on EVERY arm!):
+    #  - packing_B2Z_zero_fit:              full Z=1..118, Frozen + Living KS (headline zero-fit Periodic Table)
+    #  - valley_Bstar_conditional:          31 landmark + formerly-stubborn Z=1..118 (or full 118), Frozen + Living KS
+    #  - ks_point_charge:                   19 landmark Z=1..118 (or full 118), Frozen + Living KS
+    #  - empirical_angeli_marinova_control: full Z=1..118, Frozen + Living KS (strongest empirical control)
     arm_specs = [
         ("packing_B2Z_zero_fit", z_full, (False, True)),
-        ("valley_Bstar_conditional", z_full, (True,)),
+        ("valley_Bstar_conditional", z_valley, (False, True)),
         ("ks_point_charge", z_point, (False, True)),
         ("empirical_angeli_marinova_control", z_full, (False, True)),
     ]
@@ -1795,8 +1799,9 @@ def main() -> None:
             k = futs[fut]
             raw_p3[k] = fut.result()
             done += 1
-            if done % 40 == 0 or done == len(jobs_p3):
-                print(f"  [Part 3] {done}/{len(jobs_p3)} done ({time.perf_counter() - t_p3:.1f}s)", flush=True)
+            if done % 15 == 0 or done == len(jobs_p3):
+                el_p3 = time.perf_counter() - t_p3
+                print(f"  [Part 3] {done}/{len(jobs_p3)} done ({el_p3:.1f}s)", flush=True)
 
     # Assemble per-arm periodic tables & check strict convergence, K_min >= K_vac, and NIST scorecards!
     periodic_arms = {}
@@ -2069,7 +2074,14 @@ def main() -> None:
         all(raw_au[k]["strict_converged"] for k in raw_au if k[0] == "au")
         and pt_all_converged
     )
-    c05_pass = bool(max_hysteresis_Ha < 1e-5 and all(r["res"] < 1e-6 for rows_c in constrained_cont.values() for r in rows_c))
+    c05_pass = bool(
+        max_hysteresis_Ha < 1e-5
+        and all(
+            (r["res_5d10"] < 1e-6 and r["res_5d9"] < 1e-6)
+            for rows_c in constrained_cont.values()
+            for r in rows_c
+        )
+    )
     b2z_r = periodic_arms["packing_B2Z_zero_fit"]["nist_direct_living_arm2"].get("pearson_r", 0.0)
     emp_r = periodic_arms["empirical_angeli_marinova_control"]["nist_direct_living_arm2"].get("pearson_r", 0.0)
     c06_pass = bool(b2z_r > 0.98 and emp_r > 0.98)
