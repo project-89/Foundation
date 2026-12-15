@@ -1,39 +1,47 @@
 /-
   Foundation/Rung3_Biology/LivingPeptideCliffordRotorsAndKineticAnnealing.lean
-  (Module 99 — Rung 3.0: Exact SE(3)-Invariant Peptide-Plane `Cl^+(3,0) ≅ Spin(3)` Rotor
-   Kinematics & Level-3 Amide Planarity Transfer, Coupled Living Polypeptide Lyapunov
-   Descent & Variational Dominance Over Frozen Controls, Exact Kinetic-Trap Exponential
-   Self-Annealing & Cooperative Helix/Sheet Ignition, SE(3)-Invariant Kabsch-RMSD /
-   TM-Score / Block-Centroid Laws, and Strictly Irreducible `LivingProteinFoldingPackage`
-   Substrate Bridge)
+  (Module 99 — Rung 3.0: Exact SE(3)-Invariant Peptide-Plane `Cl^+(3,0) ≅ ℍ` / Unit-Quaternion
+   `Spin(3)` Rotor Kinematics & Stipulated Amide Planarity Confinement, Coupled Living Polypeptide
+   Lyapunov Descent & Variational Dominance Over Frozen Controls, Conditional Squared-Rate
+   Exponential Unbinding-Barrier Suppression & Cooperative Ignition, SE(3)-Invariant Post-Alignment
+   RMSD / TM-Score / Block-Centroid Laws, and Strictly Irreducible `LivingProteinFoldingPackage`
+   EFT-Interface Bridge)
 
   Strictly aligned with:
     - Module 76: Foundation/Rung2_Matter_3D/UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.lean
     - Module 92: Foundation/Rung2_Matter_3D/AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.lean
     - Module 96: Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean
     - Upstream:  Foundation/Upstream/QuaternionSU2.lean, Foundation/Rung0_Substrate/Bessel.lean
-    - Companion Benchmark: experiments/lattice_physics/exp_lp099_living_pdb_protein_folding.py
+    - Prospective Companion Benchmark (to be implemented):
+      experiments/lattice_physics/exp_lp099_living_pdb_protein_folding.py
 
   Five load-bearing theorem parts (0 sorry, strictly [propext, Classical.choice, Quot.sound],
   0 native_decide, 0 set_option, 0 custom axioms, 0 warnings):
-    Part 1 (`.mathematics`): Exact `Cl^+(3,0) ≅ Spin(3)` Quaternion Adjoint Action on `ℝ³`,
+    Part 1 (`.mathematics`): Exact `Cl^+(3,0) ≅ ℍ` Quaternion Adjoint Action on `ℝ³` (with unit
+            quaternions `Spin(3) = {q ∈ ℍ : normSq q = 1}` acting by `SO(3)` rotations),
             SE(3) Invariance of Polypeptide Inter-Residue Distances, Relative Peptide-Plane
-            Rotors, Directional H-Bond Dipoles & Radial Alignments, plus Level-3 -> Level-4
-            Formamide Amide `ω`-Planarity Confinement.
+            Rotors, Directional H-Bond Dipoles & Radial Alignments, plus Stipulated Amide
+            `ω`-Planarity Confinement (`|sin(δ/2)| ≤ √(E / V₀)` for any `V₀ > 0`).
     Part 2 (`.mathematics`): Exact Modified-Bessel Log-Partition Bounds
             `0 < log I₀(K) < K² / 4` (`K > 0`), Constructive `HasDerivAt` Coupled
-            Conformational + Living `CliffordCLR` Lyapunov Descent (`dF/dt ≤ 0`), and Exact
-            Variational Lower-Envelope Dominance of Living Equilibrium Over Any Frozen `K₀ ≥ 0`.
-    Part 3 (`.mathematics`): Exact Kinetic-Trap Escape & Contact Self-Annealing Law
-            (Permanent Frozen Pinning `Λ c_trap log I₀(K₀) > 0` vs. Living Double-Exponential
-            Barrier Collapse `≤ (Λ c_trap / 4) K₀² exp(-2 γ_trap T) → 0`) and Exact
-            Cooperative Secondary-Structure (`α`-Helix / `β`-Sheet) Ignition Amplification.
+            Conformational + Living `CliffordCLR` Lyapunov Descent (`dF/dt ≤ 0`, under supplied
+            directional-derivative hypotheses), and Exact Variational Lower-Envelope Dominance
+            of Living Equilibrium Over Any Nonnegative Frozen Coupling `K₀ ≥ 0`.
+    Part 3 (`.mathematics`): Exact Conditional Contact Unbinding-Barrier Suppression &
+            Cooperative Supercritical Ignition Law (Positive Constant Frozen Unbinding Energy
+            `Λ c_trap log I₀(K₀) > 0` vs. Living Squared-Rate Exponential Upper Bound
+            `0 ≤ contactUnpinBarrier Λ c_trap (K T) ≤ (Λ c_trap / 4) K₀² exp(-2 γ_trap T) → 0`
+            for positive solutions `K(t) > 0`, and Subcritical Decay vs. Supercritical Positive-
+            Trajectory Attraction Under Cooperative Alignment Boost `δ_coop > 0`).
     Part 4 (`.mathematics`): Exact `SE(3)`-Invariant `Cα`-RMSD & Zhang–Skolnick `TM-score`
-            Metric Guarantees (`0 < TM ≤ 1`, `TM = 1 ↔` exact rigid congruence) plus Exact
-            Level-3 -> Level-4 `b`-Residue Block Centroid Conservation.
+            Post-Alignment Metric Guarantees (`0 < TM ≤ 1`, `TM = 1 ↔ X = Y` after an externally
+            supplied alignment; no Kabsch optimization formalized) plus Exact `b`-Residue Block
+            Centroid Conservation.
     Part 5 (`.rooted`, `rung := 3`, `eft_interface_bridged`): Strictly Irreducible
-            `LivingProteinFoldingPackage` Substrate Bridge (`4` data / `6` proof fields)
-            chaining Rung 0 -> Rung 2.5 -> Rung 3.0 with Non-Vacuous Canonical Witness.
+            `LivingProteinFoldingPackage` EFT-Interface Bridge (`4` data / `6` proof fields, with
+            `V_amide > 0` supplied as an independent calibrated EFT stiffness input) layering
+            Rung-3.0 guarantees over the inherited Rung 0 -> Rung 2.5 chain with Non-Vacuous
+            Canonical Witness.
 -/
 
 import Foundation.Rung2_Matter_3D.LivingCovalentBondingAndReactionPathwayGeometry
@@ -68,8 +76,8 @@ open Foundation.Rung2.LivingCovalentBondingAndReactionPathwayGeometry
 noncomputable section
 
 /-! ##########################################################################################
-    PART 1 — EXACT `SE(3)`-INVARIANT PEPTIDE-PLANE `Cl^+(3,0) ≅ Spin(3)` ROTOR KINEMATICS
-             & LEVEL-3 -> LEVEL-4 FORMAMIDE AMIDE PLANARITY TRANSFER
+    PART 1 — EXACT `SE(3)`-INVARIANT PEPTIDE-PLANE `Cl^+(3,0) ≅ ℍ` / UNIT-QUATERNION `Spin(3)`
+             ROTOR KINEMATICS & STIPULATED AMIDE `ω`-PLANARITY CONFINEMENT
     ########################################################################################## -/
 
 section PeptideCliffordRotors
@@ -87,9 +95,10 @@ def quatEmbed3 (v : Fin 3 → ℝ) : ℍ :=
 def quatVec3 (q : ℍ) : Fin 3 → ℝ :=
   ![q.imI, q.imJ, q.imK]
 
-/-- Exact `Cl^+(3,0) ≅ Spin(3)` sandwich (adjoint) action of a rotor `q ∈ ℍ` on `v ∈ ℝ³`:
-`R_q(v) = vec(q · embed(v) · q*)`. For unit rotors `normSq q = 1`, this is an exact `SO(3)`
-rotation with spin double-cover `R_{-q} = R_q`. -/
+/-- Exact `Cl^+(3,0) ≅ ℍ` sandwich (adjoint) action of a quaternion `q ∈ ℍ` on `v ∈ ℝ³`:
+`R_q(v) = vec(q · embed(v) · q*)`. On the unit-quaternion subgroup `Spin(3) = {q ∈ ℍ : normSq q = 1}`,
+this preserves inner products and norms and satisfies sign invariance `R_{-q} = R_q`
+(the full surjective double-cover isomorphism `Spin(3)/{±1} ≅ SO(3)` is not formalized here). -/
 def quatAct3 (q : ℍ) (v : Fin 3 → ℝ) : Fin 3 → ℝ :=
   quatVec3 (q * quatEmbed3 v * star q)
 
@@ -157,7 +166,8 @@ theorem quatAct3_one (v : Fin 3 → ℝ) : quatAct3 (1 : ℍ) v = v := by
   | 1 => rw [quatAct3_one_apply]; simp
   | 2 => rw [quatAct3_two_apply]; simp
 
-/-- Spin double-cover identity: `q` and `-q` induce the exact same `SO(3)` rotation on `ℝ³`. -/
+/-- Sign-invariance identity: `q` and `-q` induce the exact same adjoint action on `ℝ³`
+(`R_{-q} = R_q`, without formalizing the full surjective double-cover theorem `Spin(3)/{±1} ≅ SO(3)`). -/
 theorem quatAct3_neg (q : ℍ) (v : Fin 3 → ℝ) : quatAct3 (-q) v = quatAct3 q v := by
   funext i
   match i with
@@ -213,9 +223,9 @@ theorem quatRelRotor_left_inv {g : ℍ} (hg : Quaternion.normSq g = 1) (qᵢ q�
     _ = star qᵢ * 1 * qⱼ := by rw [hgs]
     _ = star qᵢ * qⱼ := by rw [mul_one]
 
-/-- Level-3 -> Level-4 Formamide/peptide-bond `ω`-torsion planarity potential around the trans
-peptide minimum `ω = π`: `V_ω(ω) = (V₀ / 2) * (1 + cos ω)` (calibrated from Rung 2.5 Formamide
-rotational barrier `V₀ > 0`). -/
+/-- Stipulated trans-amide `ω`-torsion planarity potential around `ω = π`:
+`V_ω(ω) = (V₀ / 2) * (1 + cos ω)` for any positive stiffness input `V₀ > 0`
+(externally calibrated in `EXP-LP-099` from the Rung-2.5 Formamide rotational scan). -/
 def amideOmegaPotential (V₀ ω : ℝ) : ℝ :=
   (V₀ / 2) * (1 + Real.cos ω)
 
@@ -259,15 +269,16 @@ theorem amide_omega_planarity_bound {V₀ : ℝ} (hV₀ : 0 < V₀) :
     rwa [Real.sqrt_sq_eq_abs] at h1
   exact ⟨hpi, hnn, hsin, hconf⟩
 
-/-- **PART 1 HEADLINE THEOREM — Exact `SE(3)`-Invariant Peptide-Plane `Cl^+(3,0) ≅ Spin(3)`
-Kinematics & Level-3 -> Level-4 Amide Planarity Transfer:**
-Under any global rigid motion `(g, t) ∈ Spin(3) × ℝ³` (`normSq g = 1`), transforming a polypeptide
-chain `(Rᵢ, qᵢ) ↦ (R_g(Rᵢ) + t, g · qᵢ)` leaves identically invariant:
+/-- **PART 1 HEADLINE THEOREM — Exact `SE(3)`-Invariant Peptide-Plane `Cl^+(3,0) ≅ ℍ` /
+Unit-Quaternion `Spin(3)` Kinematics & Stipulated Amide Planarity Confinement:**
+Under any global rigid motion `(g, t)` with unit quaternion `g ∈ Spin(3) ⊂ ℍ` (`normSq g = 1`),
+transforming a polypeptide chain `(Rᵢ, qᵢ) ↦ (R_g(Rᵢ) + t, g · qᵢ)` leaves identically invariant:
 1. every inter-residue squared distance `sqDist3`,
 2. every relative peptide-plane rotor `qᵢ* qⱼ`,
 3. every directional backbone H-bond dipole alignment `⟨R_{qᵢ} d, R_{qⱼ} a⟩`,
 4. every donor-to-acceptor radial alignment `⟨R_{qᵢ} d, Rⱼ - Rᵢ⟩`,
-and enforces the exact Level-3 Formamide `ω`-planarity confinement `|sin(δ/2)| ≤ √(E / V₀)`. -/
+and for any positive stiffness input `V₀ > 0` enforces the trans-amide `ω`-planarity confinement
+`|sin(δ/2)| ≤ √(E / V₀)`. -/
 theorem peptide_chain_SE3_invariance_and_amide_planarity
     {N : ℕ} (R : Fin N → Fin 3 → ℝ) (q : Fin N → ℍ)
     (d_loc a_loc : Fin N → Fin 3 → ℝ)
@@ -498,12 +509,16 @@ theorem edgeClrPotential_unique_min_supercrit {η r c Kstar : ℝ}
 
 /-- **PART 2 HEADLINE THEOREM — Constructive Coupled Conformational + Living `CliffordCLR`
 Lyapunov Descent & Variational Dominance Over Frozen Controls:**
-1. Along any differentiable trajectory `(x(t), K(t))` obeying overdamped conformational gradient
-   flow `ẋᵢ = -μᵢ gᵢ` (`μᵢ ≥ 0`) and living `CliffordCLR` `K̇ₑ = alignedCliffordCLR_U1 ηₑ rₑ cₑ(x) Kₑ`
-   (`ηₑ > 0, Λₑ > 0`), the exact coupled free-energy derivative is
-   `dF/dt = -∑ᵢ μᵢ gᵢ² - ∑ₑ (Λₑ / ηₑ) K̇ₑ² ≤ 0` (strictly `< 0` whenever out of equilibrium);
-2. At every conformation `x`, the living `CliffordCLR` equilibrium `K_*(x)` strictly dominates
-   every non-equilibrium frozen static coupling `K₀ ≥ 0`: `F(x, K_*(x)) ≤ F(x, K₀)` with strict
+1. Along any trajectory `(x(t), K(t))` satisfying the supplied directional-derivative hypotheses
+   `HasDerivAt (U_geom ∘ x) (∑ᵢ gUᵢ dxᵢ) t` and `HasDerivAt (cₑ ∘ x) (∑ᵢ gcₑᵢ dxᵢ) t` with
+   `dxᵢ = -μᵢ gTotᵢ` (`μᵢ ≥ 0`, without separately assuming `HasDerivAt (x · i) (dx i) t` or
+   identifying `gU, gc` as partial derivatives) together with living `CliffordCLR`
+   `HasDerivAt (K · e) (alignedCliffordCLR_U1 ηₑ rₑ cₑ(x t) (K t e)) t` (`ηₑ > 0, Λₑ > 0`),
+   the exact coupled free-energy derivative is
+   `dF/dt = -∑ᵢ μᵢ gTotᵢ² - ∑ₑ (Λₑ / ηₑ) dKₑ² ≤ 0`, and is strictly `< 0` whenever either
+   `(∃ i, 0 < μᵢ ∧ gTotᵢ ≠ 0)` (active mobility with nonzero total force) or `(∃ e, dKₑ ≠ 0)`;
+2. At every conformation `x`, the minimizing living `CliffordCLR` equilibrium `K_*(x)` dominates
+   every nonnegative frozen static coupling `K₀ ≥ 0`: `F(x, K_*(x)) ≤ F(x, K₀)`, with strict
    inequality whenever `∃ e, K₀ e ≠ K_* e`. -/
 theorem living_polypeptide_lyapunov_and_variational_dominance
     {d m : ℕ}
@@ -637,37 +652,39 @@ theorem living_polypeptide_lyapunov_and_variational_dominance
 end LivingPolypeptideLyapunov
 
 /-! ##########################################################################################
-    PART 3 — EXACT KINETIC-TRAP SELF-ANNEALING & COOPERATIVE SECONDARY-STRUCTURE IGNITION
-             (LIVING `dK/dt ≠ 0` VS. FROZEN `dK/dt = 0`)
+    PART 3 — CONDITIONAL UNBINDING-BARRIER SUPPRESSION (SQUARED-RATE EXPONENTIAL UPPER BOUND)
+             & COOPERATIVE SUPERCRITICAL IGNITION (LIVING `dK/dt ≠ 0` VS. FROZEN `dK/dt = 0`)
     ########################################################################################## -/
 
 section KineticTrapAnnealingAndCooperativity
 
-/-- Exact contact unbinding (unpinning) energy barrier `Λ · c · log I₀(K)` required to detach
-a contact from alignment `c` to `0` at fixed coupling `K`. -/
+/-- Exact contact unbinding energy `Λ · c · log I₀(K)` required to detach a contact from
+alignment `c` to `0` at fixed coupling `K`. -/
 def contactUnpinBarrier (Λ c K : ℝ) : ℝ :=
   Λ * c * Real.log (I0 K)
 
-/-- **Frozen Static Trap Pinning:** under Frozen dynamics (`K(t) ≡ K₀ > 0`), any frustrated
-non-native contact with `c_trap > 0` carries a strictly positive, time-invariant unbinding barrier
-`Λ c_trap log I₀(K₀) > 0` for all `t ≥ 0`. -/
+/-- **Positive Constant Frozen Unbinding Energy:** at any fixed positive coupling `K₀ > 0` and
+positive alignment `c_trap > 0`, `contactUnpinBarrier Λ c_trap K₀ = Λ c_trap log I₀(K₀) > 0`
+(an energetic positivity fact only; actual dynamical conformational trapping is not formalized
+here). -/
 theorem frozen_static_trap_barrier_pos {Λ c_trap K₀ : ℝ}
     (hΛ : 0 < Λ) (hc : 0 < c_trap) (hK₀ : 0 < K₀) :
     0 < contactUnpinBarrier Λ c_trap K₀ :=
   mul_pos (mul_pos hΛ hc) (log_I0_pos hK₀)
 
-/-- **PART 3 HEADLINE THEOREM A — Exact Living `CliffordCLR` Kinetic-Trap Exponential
-Self-Annealing Law:**
-For any subcritical geometrically frustrated non-native contact (`0 ≤ c_trap`, `c_trap · r < 4`)
-with positive relaxation rate `η > 0`, coordination `r > 0`, and coupling scale `Λ > 0`:
+/-- **PART 3 HEADLINE THEOREM A — Conditional Living `CliffordCLR` Squared-Rate Exponential
+Unbinding-Barrier Suppression Law:**
+For any subcritical constant alignment (`0 ≤ c_trap`, `c_trap · r < 4`) with `η > 0, r > 0, Λ > 0`:
 1. `γ_trap = subcriticalDecayRate η r c_trap = η (2/r - c_trap/2) > 0`;
-2. Every positive living trajectory `K(t)` on `[0, T]` (`T ≥ 0`) obeys
-   `K(T) ≤ K(0) exp(-γ_trap T)` AND its unbinding barrier collapses at **twice** the exponential
-   rate: `0 ≤ contactUnpinBarrier Λ c_trap (K T) ≤ (Λ c_trap / 4) K(0)² exp(-2 γ_trap T)`;
-3. Every global positive living trajectory on `[0, ∞)` anneals its trap barrier to `0`
-   (`Tendsto (fun t => contactUnpinBarrier Λ c_trap (K t)) atTop (nhds 0)`), whereas any matched
-   Frozen twin (`K ≡ K(0) > 0`, `c_trap > 0`) remains permanently pinned at
-   `contactUnpinBarrier Λ c_trap (K 0) > 0`. -/
+2. Conditional on any positive solution `K(t) > 0` of `alignedCliffordCLR_U1 η r c_trap` on
+   `[0, T]` (`T ≥ 0`; global ODE existence is hypothesized, not proved here),
+   `K(T) ≤ K(0) exp(-γ_trap T)` AND the unbinding energy obeys the single-exponential upper bound
+   with doubled decay rate `2 γ_trap`:
+   `0 ≤ contactUnpinBarrier Λ c_trap (K T) ≤ (Λ c_trap / 4) K(0)² exp(-2 γ_trap T)`;
+3. Conditional on any global positive solution `K(t) > 0` on `[0, ∞)`,
+   `Tendsto (fun t => contactUnpinBarrier Λ c_trap (K t)) atTop (nhds 0)`.
+(Note: this proves unbinding-barrier suppression along positive constant-alignment CLR trajectories;
+actual 3D conformational trap escape is tested empirically in `EXP-LP-099`.) -/
 theorem living_kinetic_trap_annealing_law {η r Λ c_trap : ℝ}
     (hη : 0 < η) (hr : 0 < r) (hΛ : 0 < Λ)
     (hc0 : 0 ≤ c_trap) (hsub : c_trap * r < 4) :
@@ -741,15 +758,16 @@ theorem living_kinetic_trap_annealing_law {η r Λ c_trap : ℝ}
       exact (hfinite K t ht (fun s hs => hKp s hs.1) (fun s hs => hKd s hs.1)).2.2
   exact ⟨hγ_pos, hfinite, htend⟩
 
-/-- **PART 3 HEADLINE THEOREM B — Cooperative Secondary-Structure (`α`-Helix / `β`-Sheet) Ignition
-Amplification Law:**
-If an isolated backbone H-bond has subcritical alignment `0 ≤ c_bare` (`c_bare · r < 4`), while
-cooperative neighboring dipole/backbone alignment boosts it by `δ_coop > 0` across the threshold
-(`4 < (c_bare + δ_coop) · r`), then:
-1. the isolated H-bond severs exponentially (`K_iso(T) ≤ K_iso(0) exp(-γ_bare T)` with `γ_bare > 0`);
-2. the cooperative helix/sheet H-bond possesses a unique positive equilibrium `K_* > 0` that
-   globally attracts every positive trajectory AND locks in a strictly positive stabilization depth
-   `0 < -Λ * edgeClrPotential r (c_bare + δ_coop) K_*`. -/
+/-- **PART 3 HEADLINE THEOREM B — Conditional Cooperative Alignment Threshold & Supercritical
+Positive-Trajectory Attraction Law:**
+If a bare constant alignment is subcritical (`0 ≤ c_bare`, `c_bare · r < 4`), while an additive
+cooperative boost `δ_coop > 0` crosses the supercritical threshold (`4 < (c_bare + δ_coop) · r`),
+then (conditional on positive solutions `K(t) > 0`, noting that `K ≡ 0` is always a stationary
+point `alignedCliffordCLR_U1 η r c 0 = 0`):
+1. at `c_bare`, any positive trajectory on `[0, T]` obeys `K(T) ≤ K(0) exp(-γ_bare T)` (`γ_bare > 0`);
+2. at `c_bare + δ_coop`, there exists a unique positive equilibrium `K_* > 0` with strictly
+   positive stabilization depth `0 < -Λ * edgeClrPotential r (c_bare + δ_coop) K_*` that attracts
+   every global positive solution `K(t) > 0` on `[0, ∞)`. -/
 theorem cooperative_secondary_structure_ignition_law {η r Λ c_bare δ_coop : ℝ}
     (hη : 0 < η) (hr : 0 < r) (hΛ : 0 < Λ)
     (hc0 : 0 ≤ c_bare) (hbare_sub : c_bare * r < 4)
@@ -781,14 +799,18 @@ theorem cooperative_secondary_structure_ignition_law {η r Λ c_bare δ_coop : �
   intro K' hK'
   exact hKs_uniq K' ⟨hK'.1, hK'.2.1⟩
 
-/-- **PART 3 COMBINED HEADLINE THEOREM — Exact Living Kinetic-Trap Double-Exponential
-Self-Annealing, Permanent Frozen Pinning & Cooperative Secondary-Structure Ignition:**
-Packages (1) permanent positive Frozen pinning `0 < contactUnpinBarrier Λ c_trap K₀` (`c_trap > 0, K₀ > 0`),
-(2) Living double-exponential barrier collapse `≤ (Λ c_trap / 4) K(0)² exp(-2 γ_trap T) → 0`
-on any subcritical frustrated non-native contact (`0 ≤ c_trap`, `c_trap · r < 4`), and
-(3) cooperative helix/sheet ignition (`c_bare · r < 4 < (c_bare + δ_coop) · r`) separating
-exponentially severing isolated H-bonds from globally attractive cooperative H-bonds with
-strictly positive stabilization depth. -/
+/-- **PART 3 COMBINED HEADLINE THEOREM — Conditional Living Unbinding-Barrier Suppression
+(Squared-Rate Exponential Upper Bound), Positive Constant Frozen Unbinding Energy & Cooperative
+Supercritical Positive-Trajectory Attraction:**
+Packages (1) positive constant Frozen unbinding energy `0 < contactUnpinBarrier Λ c_trap K₀`
+(`c_trap > 0, K₀ > 0`), (2) Living squared-rate exponential upper bound
+`0 ≤ contactUnpinBarrier Λ c_trap (K T) ≤ (Λ c_trap / 4) K(0)² exp(-2 γ_trap T) → 0` conditional
+on positive constant-alignment solutions `K(t) > 0` (`0 ≤ c_trap`, `c_trap · r < 4`), and
+(3) cooperative threshold separation (`c_bare · r < 4 < (c_bare + δ_coop) · r`) between
+subcritical exponential decay and supercritical positive-trajectory attraction to a unique
+`K_* > 0` with positive stabilization depth (noting `K ≡ 0` remains stationary; actual 3D
+conformational escape and physical secondary-structure folding are tested prospectively in
+`EXP-LP-099`). -/
 theorem living_kinetic_trap_annealing_and_cooperative_ignition_law
     {η r Λ : ℝ} (hη : 0 < η) (hr : 0 < r) (hΛ : 0 < Λ) :
     (∀ {c_trap K₀ : ℝ}, 0 < c_trap → 0 < K₀ → 0 < contactUnpinBarrier Λ c_trap K₀) ∧
@@ -847,13 +869,14 @@ def blockCentroid {B b : ℕ} (R : Fin (B * b) → Fin 3 → ℝ) (a : Fin B) (k
     have hj : j.val < b := j.isLt
     nlinarith⟩ k) / (b : ℝ)
 
-/-- **PART 4 HEADLINE THEOREM — Exact `SE(3)` Invariance & Characterization of `RMSD²` and
-`TM-score`, plus Exact `b`-Residue Block-Centroid Conservation:**
-1. Simultaneous rigid motion `(g, t) ∈ Spin(3) × ℝ³` (`normSq g = 1`) preserves both `rmsdSq` and
-   `tmScore` identically;
-2. For `N > 0`, `0 ≤ rmsdSq X Y` with `rmsdSq X Y = 0 ↔ X = Y`;
-3. For `N > 0, d₀ > 0`, `0 < tmScore d₀ X Y ≤ 1`, and `tmScore d₀ X Y = 1 ↔ X = Y`
-   (hence rigid-aligned `TM = 1 ↔` exact rigid congruence);
+/-- **PART 4 HEADLINE THEOREM — Exact `SE(3)` Invariance & Post-Alignment Characterization of
+`RMSD²` and `TM-score`, plus Exact `b`-Residue Block-Centroid Conservation:**
+1. Simultaneous rigid motion `(g, t)` with unit quaternion `g ∈ Spin(3) ⊂ ℍ` (`normSq g = 1`)
+   preserves both `rmsdSq` and `tmScore` identically;
+2. For `N > 0`, `0 ≤ rmsdSq X Y` with `rmsdSq X Y = 0 ↔ X = Y` (point-by-point identity after an
+   externally supplied rigid alignment; no Kabsch optimization is formalized here);
+3. For `N > 0, d₀ > 0`, `0 < tmScore d₀ X Y ≤ 1`, and `tmScore d₀ X Y = 1 ↔ X = Y` (likewise
+   characterizing equality after an externally supplied rigid alignment);
 4. For `B > 0, b > 0`, the mean of the `B` coarse-grained `b`-residue block centroids equals the
    exact fine-chain center of mass `(1 / (B b)) ∑ Rₖ`. -/
 theorem rmsd_tmscore_SE3_and_block_centroid_law
@@ -986,10 +1009,13 @@ end KabschTMScoreAndCoarseGraining
 
 section ProteinFoldingSubstrateBridge
 
-/-- Strictly irreducible Rung-3.0 protein-folding bridge package over any Rung 0 -> 2.5 chain
+/-- Strictly irreducible Rung-3.0 protein-folding EFT-interface package over any Rung 0 -> 2.5 chain
 `(S, P, N_nuc, A, C)`. Contains exactly `4` data fields (`V_amide, c_trap_hi, c_nat_lo, Λ_fold`)
 and `6` proof fields (`h_V_amide_pos, h_trap_pos, h_trap_subcrit, h_nat_supercrit, h_nat_le_one,
-h_Λ_pos`), every single one strictly required by `canonical_living_protein_folding_substrate_bridge`. -/
+h_Λ_pos`), every single one strictly required by `canonical_living_protein_folding_substrate_bridge`.
+Note on scope: `V_amide` and `Λ_fold` are independent positive EFT stiffness/energy inputs layered
+on top of the inherited chain `(S, P, N_nuc, A, C)` (not algebraically derived from `C`'s fields),
+while `c_trap_hi` and `c_nat_lo` are threshold-constrained by `A.r_ext`. -/
 structure LivingProteinFoldingPackage
     {S : SubstrateSpec}
     {P : LivingSolitonEmergencePackage S}
@@ -1008,21 +1034,23 @@ structure LivingProteinFoldingPackage
   h_Λ_pos : 0 < Λ_fold
 
 /-- **PART 5 HEADLINE THEOREM (`root := .rooted`, `rung := 3`, `eft_interface_bridged`):**
-Chains Rung 0 `SubstrateSpec S` -> Rung 2.2/2.3/2.4 living vacuum & atomic error ceiling ->
-Rung 2.5 living covalent ignition & Pauli severing (`C : LivingCovalentPackage A`) ->
-Rung 3.0 living polypeptide folding guarantees:
+Layers four strictly irreducible Rung-3.0 EFT inputs `(V_amide, c_trap_hi, c_nat_lo, Λ_fold)` over
+any inherited Rung 0 -> 2.5 chain `(S, P, N_nuc, A, C)` and exports:
 1. Inherited Rung 0 -> 2.5 chain (`η > 0`, `K_vac > 0`, `B_bag > 0`, `derivedNuclearDeltaH ≥ 0`,
    covalent ignition window `0 < C.sMin < 1`, `0 < C.bMin ≤ 1`, and Pauli severing rate `γ_pauli > 0`);
-2. Level-3 -> Level-4 Formamide amide planarity confinement (`V_amide > 0`,
-   `amideOmegaPotential V_amide π = 0`, `|sin(δ/2)| ≤ √(E / V_amide)`);
-3. Supercritical native contact window `c ∈ [F.c_nat_lo, 1]` with `0 < F.c_nat_lo ≤ 1`, unique
-   positive `U(1)` `CliffordCLR` equilibrium `K_* > 0`, global asymptotic attraction, and strictly
-   positive native stabilization depth `0 < -F.Λ_fold * edgeClrPotential A.r_ext c K_*`;
-4. Non-empty subcritical misfolded kinetic-trap self-annealing window `c ∈ [0, F.c_trap_hi]` with
-   `0 < F.c_trap_hi` and `γ_trap = subcriticalDecayRate S.η A.r_ext F.c_trap_hi > 0`:
-   - permanent positive Frozen pinning barrier `0 < contactUnpinBarrier F.Λ_fold c K₀` (`c > 0, K₀ > 0`),
-   - double-exponential Living barrier collapse
-     `0 ≤ contactUnpinBarrier F.Λ_fold c (K T) ≤ (F.Λ_fold * c / 4) K(0)² exp(-2 γ_trap T) → 0`. -/
+2. Trans-amide `ω`-planarity confinement from the independent EFT stiffness input `F.V_amide > 0`
+   (`amideOmegaPotential F.V_amide π = 0`, `|sin(δ/2)| ≤ √(E / F.V_amide)`);
+3. Supercritical contact window `c ∈ [F.c_nat_lo, 1]` (`0 < F.c_nat_lo ≤ 1`) with unique positive
+   `U(1)` `CliffordCLR` equilibrium `K_* > 0`, positive-trajectory attraction (`K(t) > 0`; `K ≡ 0`
+   is stationary), and strictly positive stabilization depth
+   `0 < -F.Λ_fold * edgeClrPotential A.r_ext c K_*`;
+4. Non-empty subcritical window `c ∈ [0, F.c_trap_hi]` (`0 < F.c_trap_hi`,
+   `γ_trap = subcriticalDecayRate S.η A.r_ext F.c_trap_hi > 0`):
+   - positive constant Frozen unbinding energy `0 < contactUnpinBarrier F.Λ_fold c K₀` (`c > 0, K₀ > 0`),
+   - conditional squared-rate exponential Living unbinding-barrier upper bound
+     `0 ≤ contactUnpinBarrier F.Λ_fold c (K T) ≤ (F.Λ_fold * c / 4) K(0)² exp(-2 γ_trap T) → 0`
+     for positive solutions `K(t) > 0` (global ODE existence hypothesized; 3D conformational escape
+     is targeted prospectively in `EXP-LP-099`). -/
 theorem canonical_living_protein_folding_substrate_bridge
     (S : SubstrateSpec)
     (P : LivingSolitonEmergencePackage S)
@@ -1148,10 +1176,10 @@ def node_peptide_chain_SE3_invariance_and_amide_planarity : NodeMeta :=
     rung := 3, kind := .proven, root := .mathematics,
     imports := [
       "IMPORTED: Upstream.QuaternionSU2, MolecularFieldGeometry.{sqNorm3, sqDist3}",
-      "MODEL: Cl^+(3,0) ~= Spin(3) quaternion sandwich action quatAct3 q v = vec(q embed(v) q*), polypeptide frame chain (R_i, q_i) transformed by global rigid motion (g, t) with normSq g = 1, and Level-3 -> Level-4 Formamide trans-amide potential V_omega(omega) = (V_0/2)(1 + cos omega)",
-      "SCOPE: proves exact SE(3) invariance of inter-residue squared distances, relative peptide-plane rotors q_i* q_j, directional H-bond dipole alignments, and donor-to-acceptor radial alignments, plus amide omega-planarity confinement |sin(delta/2)| <= sqrt(E / V_0) around omega = pi (with companion Part-1 lemmas quatAct3_dot, quatAct3_sqNorm3, quatAct3_neg, quatAct3_mul proving norm/inner-product preservation, spin double-cover, and left group action). HARD BOUNDARY: empirical polypeptide sidechain packing and PDB folding trajectories are targeted by EXP-LP-099"
+      "MODEL: Cl^+(3,0) ~= H quaternion sandwich action quatAct3 q v = vec(q embed(v) q*) restricted to unit quaternions Spin(3) = {q in H : normSq q = 1}, polypeptide frame chain (R_i, q_i) transformed by global rigid motion (g, t) with normSq g = 1, and stipulated trans-amide potential V_omega(omega) = (V_0/2)(1 + cos omega) for any positive stiffness input V_0 > 0",
+      "SCOPE: proves exact SE(3) invariance of inter-residue squared distances, relative peptide-plane rotors q_i* q_j, directional H-bond dipole alignments, and donor-to-acceptor radial alignments, plus amide omega-planarity confinement |sin(delta/2)| <= sqrt(E / V_0) around omega = pi (with companion Part-1 lemmas quatAct3_dot, quatAct3_sqNorm3, quatAct3_neg, quatAct3_mul proving norm/inner-product preservation, sign invariance R_{-q} = R_q without formalizing the full double-cover isomorphism Spin(3)/{+-1} ~= SO(3), and left group action). HARD BOUNDARY: empirical polypeptide sidechain packing and PDB folding trajectories are targeted prospectively in EXP-LP-099"
     ],
-    title := "PART 1 (MOD 99) — EXACT `SE(3)`-INVARIANT PEPTIDE-PLANE `Cl^+(3,0) ≅ Spin(3)` ROTOR KINEMATICS & LEVEL-3 AMIDE PLANARITY TRANSFER",
+    title := "PART 1 (MOD 99) — EXACT `SE(3)`-INVARIANT PEPTIDE-PLANE `Cl^+(3,0) ≅ ℍ` / `Spin(3)` ROTOR KINEMATICS & STIPULATED AMIDE PLANARITY CONFINEMENT",
     paper := "Foundation/Rung3_Biology/LivingPeptideCliffordRotorsAndKineticAnnealing.lean (Module 99, Part 1)" }
 
 def node_living_polypeptide_lyapunov_and_variational_dominance : NodeMeta :=
@@ -1159,8 +1187,8 @@ def node_living_polypeptide_lyapunov_and_variational_dominance : NodeMeta :=
     rung := 3, kind := .proven, root := .mathematics,
     imports := [
       "IMPORTED: Rung0.Bessel.{I0, I1, R0, I0_pos, I1_pos, hasDerivAt_log_I0}, Rung0.SettledLattice.{R0_lt_half}, Mod76.{alignedCliffordCLR_U1, R_U1_div_id_strictAntiOn}",
-      "MODEL: coupled finite-residue living polypeptide free energy F(x, K) = U_geom(x) + sum_e Lambda_e (K_e^2 / r_e - c_e(x) log I_0(K_e)) under overdamped conformational gradient flow and living U(1) CliffordCLR dK_e/dt = alignedCliffordCLR_U1 eta_e r_e c_e(x) K_e",
-      "SCOPE: proves constructive HasDerivAt coupled Lyapunov dissipation dF/dt = -sum_i mu_i g_i^2 - sum_e (Lambda_e / eta_e) (dK_e/dt)^2 <= 0 (strictly < 0 out of equilibrium) and strict variational dominance F(x, K_*(x)) < F(x, K_0) over any non-equilibrium frozen static coupling K_0 >= 0 (using companion Part-2 lemmas log_I0_pos, log_I0_lt_sq_div_four, edgeClrPotential_unique_min_subcrit, edgeClrPotential_unique_min_supercrit). HARD BOUNDARY: finite-step numerical discretization and multi-basin folding trajectories are empirical targets for EXP-LP-099"
+      "MODEL: coupled finite-residue living polypeptide free energy F(x, K) = U_geom(x) + sum_e Lambda_e (K_e^2 / r_e - c_e(x) log I_0(K_e)) under supplied trajectory directional-derivative hypotheses HasDerivAt (U_geom o x) (sum_i gU_i dx_i) t and HasDerivAt (c_e o x) (sum_i gc_{e,i} dx_i) t with dx_i = -mu_i gTot_i (mu_i >= 0) and living U(1) CliffordCLR dK_e/dt = alignedCliffordCLR_U1 eta_e r_e c_e(x) K_e",
+      "SCOPE: proves constructive HasDerivAt coupled Lyapunov dissipation dF/dt = -sum_i mu_i gTot_i^2 - sum_e (Lambda_e / eta_e) (dK_e/dt)^2 <= 0 (strictly < 0 whenever either an active-mobility coordinate satisfies 0 < mu_i and gTot_i != 0 or some edge has dK_e != 0; does not require HasDerivAt (x . i) (dx i) t or identify gU, gc as spatial partial derivatives) and strict variational dominance F(x, K_*(x)) < F(x, K_0) over any non-equilibrium nonnegative frozen coupling K_0 >= 0 (using companion Part-2 lemmas log_I0_pos, log_I0_lt_sq_div_four, edgeClrPotential_unique_min_subcrit, edgeClrPotential_unique_min_supercrit). HARD BOUNDARY: finite-step numerical discretization and multi-basin folding trajectories are targeted prospectively in EXP-LP-099"
     ],
     title := "PART 2 (MOD 99) — COUPLED LIVING POLYPEPTIDE LYAPUNOV DESCENT & VARIATIONAL DOMINANCE OVER FROZEN STATIC COUPLINGS",
     paper := "Foundation/Rung3_Biology/LivingPeptideCliffordRotorsAndKineticAnnealing.lean (Module 99, Part 2)" }
@@ -1170,10 +1198,10 @@ def node_living_kinetic_trap_annealing_and_cooperativity : NodeMeta :=
     rung := 3, kind := .proven, root := .mathematics,
     imports := [
       "IMPORTED: Mod76.{alignedCliffordCLR_U1, alignedCliffordCLR_U1_existsUnique_iff}, Mod92.{subcriticalDecayRate}, Mod95.{module92_interval_closed_vs_open_clr_dichotomy}, Mod96.{alignedCliffordCLR_U1_global_attraction}",
-      "MODEL: contact unpinning barrier Lambda * c * log I_0(K) comparing Frozen static couplings K(t) == K_0 > 0 against Living CliffordCLR dK/dt != 0 on subcritical frustrated non-native traps (c_trap * r < 4) vs. cooperative supercritical secondary-structure H-bonds (4 < (c_bare + delta_coop) * r)",
-      "SCOPE: proves permanent positive Frozen trap pinning 0 < Lambda * c_trap * log I_0(K_0) vs. Living double-exponential unpinning barrier collapse 0 <= Lambda * c_trap * log I_0(K(T)) <= (Lambda * c_trap / 4) * K_0^2 * exp(-2 * gamma_trap * T) -> 0 (gamma_trap = eta * (2/r - c_trap/2) > 0), together with cooperative helix/sheet ignition proving isolated subcritical H-bonds sever exponentially while cooperative registers ignite globally to K_* > 0 with positive stabilization depth. HARD BOUNDARY: quantitative living-vs-frozen RMSD/TM-score gain on real PDB sequences is an empirical hypothesis tested in EXP-LP-099"
+      "MODEL: contact unbinding energy Lambda * c * log I_0(K) comparing fixed positive coupling K_0 > 0 against positive constant-alignment solutions K(t) > 0 of living U(1) CliffordCLR on subcritical alignments (c_trap * r < 4) vs. cooperatively boosted supercritical alignments (4 < (c_bare + delta_coop) * r)",
+      "SCOPE: proves positive constant Frozen unbinding energy 0 < Lambda * c_trap * log I_0(K_0) vs. conditional Living squared-rate exponential upper bound 0 <= Lambda * c_trap * log I_0(K(T)) <= (Lambda * c_trap / 4) * K_0^2 * exp(-2 * gamma_trap * T) -> 0 (gamma_trap = eta * (2/r - c_trap/2) > 0, single-exponential decay with doubled exponent 2*gamma_trap along hypothesized positive solutions K(t) > 0), together with cooperative threshold separation where bare subcritical positive trajectories decay exponentially while boosted supercritical positive trajectories converge to a unique K_* > 0 with positive stabilization depth (global ODE existence is hypothesized, and K == 0 remains stationary since alignedCliffordCLR_U1 eta r c 0 = 0). HARD BOUNDARY: actual 3D conformational trap escape, dynamical unpinning, physical secondary-structure formation, and quantitative living-vs-frozen RMSD/TM-score gain on real PDB sequences are empirical hypotheses targeted prospectively in EXP-LP-099"
     ],
-    title := "PART 3 (MOD 99) — EXACT LIVING KINETIC-TRAP DOUBLE-EXPONENTIAL SELF-ANNEALING & COOPERATIVE HELIX/SHEET IGNITION LAW",
+    title := "PART 3 (MOD 99) — CONDITIONAL LIVING SQUARED-RATE EXPONENTIAL UNBINDING-BARRIER SUPPRESSION & COOPERATIVE IGNITION LAW",
     paper := "Foundation/Rung3_Biology/LivingPeptideCliffordRotorsAndKineticAnnealing.lean (Module 99, Part 3)" }
 
 def node_rmsd_tmscore_SE3_and_block_centroid_law : NodeMeta :=
@@ -1181,21 +1209,21 @@ def node_rmsd_tmscore_SE3_and_block_centroid_law : NodeMeta :=
     rung := 3, kind := .proven, root := .mathematics,
     imports := [
       "IMPORTED: Mod99.Part1.{quatAct3, quatAct3_sqNorm3, quatAct3_sub}, MolecularFieldGeometry.{sqNorm3, sqDist3, sqDist3_nonneg}",
-      "MODEL: mean-squared C_alpha deviation rmsdSq, Zhang-Skolnick TM-score kernel tmScore d_0 X Y = (1/N) sum_i 1/(1 + sqDist3(X_i, Y_i)/d_0^2), and Level-3 -> Level-4 b-residue block centroid blockCentroid",
-      "SCOPE: proves exact SE(3) invariance of both rmsdSq and tmScore under simultaneous Spin(3) x R^3 rigid motion, exact nonnegativity and rmsdSq = 0 <-> X = Y, exact bounds 0 < tmScore <= 1 and tmScore = 1 <-> X = Y (characterizing exact rigid-aligned congruence), and exact fine-to-coarse center-of-mass conservation across B blocks of b residues. HARD BOUNDARY: empirical Kabsch SVD solver accuracy and real PDB fold scores are verified numerically in EXP-LP-099"
+      "MODEL: mean-squared C_alpha deviation rmsdSq, Zhang-Skolnick TM-score kernel tmScore d_0 X Y = (1/N) sum_i 1/(1 + sqDist3(X_i, Y_i)/d_0^2), and b-residue block centroid blockCentroid",
+      "SCOPE: proves exact SE(3) invariance of both rmsdSq and tmScore under simultaneous unit-quaternion Spin(3) x R^3 rigid motion, exact nonnegativity and rmsdSq = 0 <-> X = Y, exact bounds 0 < tmScore <= 1 and tmScore = 1 <-> X = Y (characterizing point-by-point identity after an externally supplied rigid alignment; no Kabsch optimization is formalized here), and exact fine-to-coarse center-of-mass conservation across B blocks of b residues. HARD BOUNDARY: Kabsch SVD optimal rigid alignment and real PDB fold scores are targeted for prospective numerical verification in EXP-LP-099"
     ],
-    title := "PART 4 (MOD 99) — EXACT `SE(3)`-INVARIANT `Cα`-RMSD, ZHANG–SKOLNICK `TM-SCORE` & `b`-RESIDUE BLOCK-CENTROID CONSERVATION",
+    title := "PART 4 (MOD 99) — EXACT `SE(3)`-INVARIANT POST-ALIGNMENT `Cα`-RMSD, ZHANG–SKOLNICK `TM-SCORE` & `b`-RESIDUE BLOCK-CENTROID CONSERVATION",
     paper := "Foundation/Rung3_Biology/LivingPeptideCliffordRotorsAndKineticAnnealing.lean (Module 99, Part 4)" }
 
 def node_canonical_living_protein_folding_substrate_bridge : NodeMeta :=
   { decl := ``canonical_living_protein_folding_substrate_bridge,
     rung := 3, kind := .proven, root := .rooted,
     imports := [
-      "IMPORTED: Mod62.{SubstrateSpec}, Mod76.{alignedCliffordCLR_U1, alignedCliffordCLR_U1_existsUnique_iff}, Mod92.{subcriticalDecayRate}, Mod93.{LivingSolitonEmergencePackage, K_vac, B_bag}, Mod94.{LivingMultiNucleonPackage}, Mod95.{LivingAtomicStiefelPackage, derivedNuclearDeltaH, module92_interval_closed_vs_open_clr_dichotomy}, Mod96.{LivingCovalentPackage, alignedCliffordCLR_U1_global_attraction, canonical_living_covalent_bonding_substrate_bridge, canonical_living_covalent_instantiation}, Mod99.Parts1-4",
-      "MODEL: strictly irreducible (4 data / 6 proof fields) Rung-3.0 bridge package LivingProteinFoldingPackage C parametrizing inherited Formamide amide stiffness V_amide > 0, positive subcritical trap ceiling c_trap_hi in (0, 4/r_ext), supercritical native floor c_nat_lo in (4/r_ext, 1], and living contact scale Lambda_fold > 0 over ANY Rung 0..2.5 chain (S, P, N_nuc, A, C)",
-      "SCOPE: strictly zero-piggybacking rooted bridge chaining Rung-0 SubstrateSpec S -> Rung-2.2..2.5 living vacuum, atomic & covalent guarantees -> Rung-3.0 amide planarity confinement, native supercritical U(1) CliffordCLR global ignition with strictly positive stabilization depth, and double-exponential kinetic-trap unpinning barrier collapse vs. permanent Frozen static pinning across the non-empty trap window (0, c_trap_hi]. Non-vacuity proved by canonical_living_protein_folding_instantiation (r_ext = 6, V_amide = 24, c_trap_hi = 1/2, c_nat_lo = 5/6, Lambda_fold = 1, gamma_trap = S.eta/12). HARD BOUNDARY (eft_interface_bridged): mapping 1D amino-acid sequences and 3D backbone/sidechain geometries to living contact alignments c_e(x) and coupling scales Lambda_e is an external physical EFT model tested prospectively without native contacts against real RCSB PDB folds in EXP-LP-099"
+      "IMPORTED: Mod62.{SubstrateSpec}, Mod76.{alignedCliffordCLR_U1, alignedCliffordCLR_U1_existsUnique_iff}, Mod92.{subcriticalDecayRate}, Mod93.{LivingSolitonEmergencePackage, K_vac, B_bag}, Mod94.{LivingMultiNucleonPackage}, Mod95.{LivingAtomicStiefelPackage, derivedNuclearDeltaH, module92_interval_closed_vs_open_clr_dichotomy}, Mod96.{LivingCovalentPackage, alignedCliffordCLR_U1_global_attraction, canonical_living_covalent_bonding_substrate_bridge, canonical_living_covalent_instantiation}, Mod99.Parts1-3",
+      "MODEL: strictly irreducible (4 data / 6 proof fields) Rung-3.0 EFT-interface package LivingProteinFoldingPackage C layering four folding-scale EFT inputs — independent positive trans-amide stiffness V_amide > 0 (not algebraically derived from C; externally calibrated from Level-3 Formamide EXP-LP-096), positive subcritical ceiling c_trap_hi in (0, 4/r_ext), supercritical floor c_nat_lo in (4/r_ext, 1], and positive energy scale Lambda_fold > 0 — over ANY Rung 0..2.5 chain (S, P, N_nuc, A, C)",
+      "SCOPE: rooted EFT-interface bridge (eft_interface_bridged; all 10 package fields strictly necessary for the stated bridge, with C supplying inherited Rung-2.5 covalent/Pauli guarantees in Conjunct 1 and A.r_ext constraining c_trap_hi and c_nat_lo) exporting Rung-3.0 trans-amide planarity confinement from the independent EFT input V_amide, supercritical U(1) CliffordCLR positive-trajectory attraction with positive stabilization depth on [c_nat_lo, 1], and conditional squared-rate exponential Living unbinding-barrier upper bound (exp(-2*gamma_trap*T) -> 0 along positive solutions) vs. positive constant Frozen unbinding energy on (0, c_trap_hi]. Non-vacuity proved by canonical_living_protein_folding_instantiation (r_ext = 6, V_amide = 24, c_trap_hi = 1/2, c_nat_lo = 5/6, Lambda_fold = 1, gamma_trap = S.eta/12). HARD BOUNDARY (eft_interface_bridged): V_amide and Lambda_fold are independent EFT inputs (not derived from C), global ODE existence is hypothesized for positive trajectories (K == 0 is stationary), unbinding-barrier suppression does not itself prove 3D conformational trap escape, and mapping 1D amino-acid sequences and 3D geometries to c_e(x) and Lambda_e is an external physical EFT model targeted prospectively without native contacts against real RCSB PDB folds in EXP-LP-099"
     ],
-    title := "PART 5 (MOD 99) — STRICTLY IRREDUCIBLE `LivingProteinFoldingPackage` SUBSTRATE BRIDGE (`Rung 0 → 2.5 → 3.0`, `.rooted`, `eft_interface_bridged`)",
+    title := "PART 5 (MOD 99) — STRICTLY IRREDUCIBLE `LivingProteinFoldingPackage` EFT-INTERFACE BRIDGE (`Rung 0 → 2.5 → 3.0`, `.rooted`, `eft_interface_bridged`)",
     paper := "Foundation/Rung3_Biology/LivingPeptideCliffordRotorsAndKineticAnnealing.lean (Module 99, Part 5)" }
 
 end RegisteredNodes
