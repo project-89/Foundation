@@ -19,7 +19,7 @@ Strictly aligned with:
   - Planned Companion Experiments: `EXP-LP-098A`, `EXP-LP-098B`, `EXP-LP-098C`.
 
 Five load-bearing theorem parts (`0 sorry`, strictly `[propext, Classical.choice, Quot.sound]`,
-`0 native_decide`, `0 set_option`, `0` custom axioms, `0` warnings, zero global instances):
+`0 native_decide`, `0 set_option`, `0` custom axioms, `0` warnings, zero user-defined global instances):
   1. **Part 1 (`.mathematics`) — Finkelstein–Rubinstein `ℤ₂` Spin-Statistics & OS-Positive
      Alternating Slater / Karlin–McGregor Transfer Operator**
      (`fr_spin_statistics_framed_exchange_and_os_alternating_transfer_law`):
@@ -28,19 +28,22 @@ Five load-bearing theorem parts (`0 sorry`, strictly `[propext, Classical.choice
        `∀ χ : H →* ℂˣ, χ(-1) = 1` (proving the spinorial sign lives on the covering-space /
        spinor representation, not a 1D character of `Q₈`);
      - Explicit continuous framed 2-Skyrmion attractive-channel exchange path (`h_A(t) = exp(k π t / 2)`,
-       `g_A(t) = exp(-j π t / 2)`) closing with signed-permutation holonomy `χ_FR = -1` while
-       preserving perpendicular relative orientation at every `t`, paired with the **positive control**
-       (`h_B(t) = exp(i π t / 2), g_B = 1`) swapping the exact same centers with lifted holonomy `+1`;
+       `g_A(t) = exp(-j π t / 2)`, proved `Continuous pathA` with `d ≠ 0 → x₁(0) ≠ x₂(0)`) closing
+       with signed-permutation holonomy `g_A = spSwap 0 1` (`frChar g_A = -1`) while preserving
+       perpendicular relative orientation at every `t`, paired with the **positive control**
+       (`h_B(t) = exp(i π t / 2), g_B = 1`, proved `Continuous pathB`) swapping the exact same centers
+       with lifted holonomy `g_B = spMul (spFlip 0) (spSwap 0 1)` (`frChar g_B = +1`);
      - Explicit continuous based `S³` null-homotopy `H : ℝ × ℝ → unitary ℍ` contracting `spinZQuat(4π t)`
        to `1` while keeping `H(s, 0) = H(s, 1) = 1`, alongside `(spinZQuat (2π)).1 = -1 ≠ 1`;
-     - Exact 4-character classification of the signed-permutation group `Γ_N = (ℤ₂)^N ⋊ S_N` (`N ≥ 2`),
-       and reduction from 4 → 2 choices under the explicit FR identification (`frameFlip = swap`),
-       uniquely forcing `χ = χ_FR` once spin-1/2 (`frameFlip = -1`) is chosen;
+     - Exact 4-character classification (with distinctness) of the signed-permutation group
+       `Γ_N = (ℤ₂)^N ⋊ S_N` (`N ≥ 2`), intermediate reduction from 4 → 2 choices under the explicit
+       FR identification (`frameFlip = swap`), uniquely forcing `χ = χ_FR` once spin-1/2
+       (`frameFlip = -1`) is chosen;
      - Exact OS Gram factorization, PSD reflection positivity (including symmetric diagonal weights
        `Dᴴ T_FR D ⪰ 0`), Karlin–McGregor determinant formula `T_FR x y = (1/N!) det[K(x_a, y_b)]`,
        Pauli vanishing on coincident spin-orbital tuples, vanishing for `N > M`, and exact top
-       eigenvalue `∏_{a < N} λ_a` attained by `slaterDet` (strictly `< λ₁^N` iff `N` exceeds the
-       multiplicity of `λ₁`).
+       eigenvalue `∏_{a < N} μ_a` attained by `slaterDet` (strictly `< μ_0^N` iff `N` exceeds the
+       multiplicity of `μ_0`, for strictly positive weights `∀ k, 0 < μ k`).
   2. **Part 2 (`.mathematics`) — Fixed-Displacement Kogut–Susskind Dual Living Electrostatics &
      Complete Destruction of No-Go Wall #2**
      (`ks_fixed_displacement_dual_electrostatics_and_anti_collapse_law`):
@@ -53,16 +56,19 @@ Five load-bearing theorem parts (`0 sorry`, strictly `[propext, Classical.choice
        analytic sandwich `k max(1, s^{1/3}) ≤ K_ks r s ≤ (r/2)(1 + s^{1/3})` and
        `(2 k² / r) s / (1 + s^{1/3}) ≤ F_ks r s ≤ min(k s, (3/2) k s^{2/3})`;
      - Exact `C¹` derivative `F_ks'(s) = k² / K_ks(r, s)`, concavity in `s` + exact positive
-       reference-subtracted screening shift (`ΔU_KS ≥ 0`, `> 0` under strict screening), AND
-       simultaneous strict convexity of `x ↦ h_ks(x) = u_* F_ks(2π x² / (u_* k))` in flux `f`;
+       reference-subtracted screening shift (`ΔU_KS ≥ 0`, strictly `> 0` whenever `∃ e, 0 < w e ∧ s_tot e < s_nuc e`),
+       AND simultaneous strict convexity of `x ↦ h_ks(x) = u_* F_ks(2π x² / (u_* k))` in flux `f`;
      - Ultra-clean **Jensen Disjoint-Cut Global Lower Bound** (`U_graph ≥ d A h_ks(Q / A) > 0`
        independent of `a`) AND **Simple-Filament `Ω(a^{-2/3})` Blowup (`→ +∞` as `a → 0⁺`)**,
        completely demolishing No-Go Wall #2 for this fixed-displacement constitutive model;
-     - Radial point-charge field bound `|E_ks(D)| ≤ min(|D|, (8π u_* k)^{1/3} |D|^{1/3})`, finite
-       radial potential & energy majorant, exact `U_point(Q) = |Q|^{3/2} U_point(1)` &
-       `φ_Q(0) = (3/2) U_point(Q) / Q` scaling, AND living `CliffordCLR` ODE (`dK/dt ≠ 0`) exact
-       Lyapunov descent (`≤ 0`, `< 0` off equilibrium) with strictly positive repulsion drift for
-       `0 < K < K_vac r` and opposing initial drift `+η R_+(k) s > 0` at `K = K_vac r`!
+     - Radial point-charge field bound `|E_ks(D)| ≤ min(|D|, (8π u_* k)^{1/3} |D|^{1/3})`, exact
+       integrable radial potential majorant `3 (8π u_* k |Q|)^{1/3} R^{1/3}`, certified
+       `IntervalIntegrable` finite-radius KS radial self-energy on `0..R` with dominated upper bound
+       and exact finite-radius rescaling `U_rad(Q; √|Q| X) = |Q|^{3/2} U_rad(1; X)` (infinite-domain
+       `R → ∞` convergence and `φ_Q(0) = 3 U_point(Q)/(2Q)` are tested numerically in planned `EXP-LP-098B`),
+       AND living `CliffordCLR` ODE (`dK/dt ≠ 0`) exact Lyapunov descent (`≤ 0`, `< 0` off equilibrium)
+       with strictly positive repulsion drift for `0 < K < K_vac r` and opposing initial drift
+       `+η R_+(k) s > 0` at `K = K_vac r`!
   3. **Part 3 (`.mathematics`) — Conditional Skyrmion Symmetry–Coulomb Valley Minimizer &
      Nonlinear KS Nuclear-Sensitivity Bound (`|ΔE_N| ≤ N (δ_X2C + δ_pol)`)**
      (`skyrmion_valley_and_nonlinear_ks_nuclear_sensitivity_law`):
@@ -71,9 +77,10 @@ Five load-bearing theorem parts (`0 sorry`, strictly `[propext, Classical.choice
        excess `B_*(Z) / (2 Z) = √(1 + β x_*² / 4)`;
      - Exact 1-Lipschitz dielectric field law `0 ≤ E_ks(D₂) - E_ks(D₁) ≤ D₂ - D₁` (proved purely
        from monotonicity of `D(E) = (K_eq/k) E`, zero `C²` calculus needed!) yielding exact
-       quadrature perturbation bound `|ΔU_corr(X)| ≤ N δ_pol`, total-energy bound
-       `|E₂^* - E₁^*| ≤ N (δ_X2C + δ_pol)`, ionization bound `|IE₂ - IE₁| ≤ (2N - 1)(δ_X2C + δ_pol)`,
-       and radial point-vs-finite KS potential bound `6 (8π u_* k Z)^{1/3} R_c^{1/3}`.
+       quadrature perturbation bound `|ΔU_corr(X)| ≤ N δ_pol`, explicitly composed total-energy bound
+       `|E_tot2(x₂) - E_tot1(x₁)| ≤ N (δ_X2C + δ_pol)` and neutral-plus-cation ionization bound
+       `|IE₂ - IE₁| ≤ (2 N - 1) (δ_X2C + δ_pol)`, plus radial point-vs-finite KS potential bound
+       `6 (8π u_* k Z)^{1/3} R_c^{1/3}`.
   4. **Part 4 (`.mathematics`) — Competing-Branch Variational Level-Crossing Criterion &
      Double-Crossing Counterexample**
      (`competing_branch_variational_crossing_and_counterexample_law`):
@@ -85,11 +92,15 @@ Five load-bearing theorem parts (`0 sorry`, strictly `[propext, Classical.choice
      (`canonical_living_fr_ks_periodic_table_substrate_bridge`):
      - Wires Rung-0 `SubstrateSpec S`, Rung-2.2 `LivingSolitonEmergencePackage S`, and
        `LivingFRKogutSusskindBridgePackage S P` (`a_lat > 0, u_star > 0`, 4/4 own fields strictly
-       load-bearing) into `3/3` genuine spine-reaching conjuncts: (1) FR `Γ_N` reduction →
-       OS-positive `T_FR` → Slater 1-RDM neutrality → unique fixed-displacement KS minimizer &
-       opposing initial living CLR drifts (`K̇_direct < 0 < K̇_KS`) + KS Lyapunov descent;
-       (2) disjoint-cut anti-collapse + simple-filament blowup; (3) signed KS screening shift +
-       nonlinear KS nuclear-sensitivity bound — witnessed non-vacuously at `N = 2, M = 3, r_lat = 6`!
+       load-bearing) into `5/5` top-level spine-reaching conjuncts coupling shared `(S, P, B)`
+       parameters: (1) FR `Γ_N` character reduction + PSD OS-positive `T_FR` (with coincident-tuple
+       Pauli vanishing) + Slater 1-RDM charge neutrality + conditional on a Poisson solution `φ`,
+       unique fixed-displacement KS minimizer, opposing initial living CLR drifts
+       (`K̇_direct < 0 < K̇_KS`), and KS Lyapunov `HasDerivAt ≤ 0` (`< 0` for nonzero flux);
+       (2) disjoint-cut anti-collapse + simple-filament `Ω(a^{-2/3})` lower bound; (3) signed KS
+       screening shift; and (4) nonlinear KS nuclear-sensitivity bound — witnessed non-vacuously at
+       `N = 2, M = 3, r_lat = 6` with a genuinely nonzero alternating transfer (`T_FR (0,1) (0,1) = 1/2`,
+       `T_FR *ᵥ slaterDet X = slaterDet X`) and explicit initial tangent `K_lin` (`U̇_KS(0) < 0`)!
 -/
 
 import Mathlib
@@ -270,6 +281,10 @@ theorem framed_two_skyrmion_exchange_and_positive_control (d : ℝ) :
     let pathB := fun t : ℝ =>
       (framedAction 1 (quatExpI (Real.pi * t)) x1_0 q1_0,
        framedAction 1 (quatExpI (Real.pi * t)) x2_0 q2_0)
+    -- Non-degeneracy for d ≠ 0 and full path continuity
+    (d ≠ 0 → x1_0 ≠ x2_0) ∧
+    Continuous pathA ∧
+    Continuous pathB ∧
     -- Path A endpoints & relative perpendicular attractive-channel preservation
     (pathA 0 = ((x1_0, q1_0), (x2_0, q2_0))) ∧
     ((pathA 1).1.1 = x2_0 ∧ (pathA 1).2.1 = x1_0 ∧
@@ -283,6 +298,49 @@ theorem framed_two_skyrmion_exchange_and_positive_control (d : ℝ) :
     ((pathB 1).1.1 = x2_0 ∧ (pathB 1).2.1 = x1_0 ∧
      (pathB 1).1.2 = qNegOne * q2_0 ∧ (pathB 1).2.2 = q1_0) := by
   intro x1_0 x2_0 q1_0 q2_0 pathA pathB
+  have hdistinct : d ≠ 0 → x1_0 ≠ x2_0 := by
+    intro hd heq
+    have h1 := congrFun heq 1
+    simp [x1_0, x2_0] at h1
+    exact hd (by linarith)
+  have hcont_expK : Continuous (fun t : ℝ => quatExpK (Real.pi * t)) := by
+    refine Continuous.subtype_mk ?_ _
+    have hfun : (fun t : ℝ => (⟨Real.cos (Real.pi * t / 2), 0, 0, Real.sin (Real.pi * t / 2)⟩ : ℍ)) =
+        fun t : ℝ => Real.cos (Real.pi * t / 2) • (1 : ℍ) + Real.sin (Real.pi * t / 2) • qK.1 := by
+      ext t <;> simp [qK]
+    rw [hfun]; fun_prop
+  have hcont_expJ : Continuous (fun t : ℝ => quatExpJ (-(Real.pi * t))) := by
+    refine Continuous.subtype_mk ?_ _
+    have hfun : (fun t : ℝ => (⟨Real.cos (-(Real.pi * t) / 2), 0, Real.sin (-(Real.pi * t) / 2), 0⟩ : ℍ)) =
+        fun t : ℝ => Real.cos (-(Real.pi * t) / 2) • (1 : ℍ) + Real.sin (-(Real.pi * t) / 2) • qJ.1 := by
+      ext t <;> simp [qJ]
+    rw [hfun]; fun_prop
+  have hcont_expI : Continuous (fun t : ℝ => quatExpI (Real.pi * t)) := by
+    refine Continuous.subtype_mk ?_ _
+    have hfun : (fun t : ℝ => (⟨Real.cos (Real.pi * t / 2), Real.sin (Real.pi * t / 2), 0, 0⟩ : ℍ)) =
+        fun t : ℝ => Real.cos (Real.pi * t / 2) • (1 : ℍ) + Real.sin (Real.pi * t / 2) • qI.1 := by
+      ext t <;> simp [qI]
+    rw [hfun]; fun_prop
+  have hcont_action : ∀ (g h : ℝ → unitary ℍ) (x : Fin 3 → ℝ) (q : unitary ℍ),
+      Continuous g → Continuous h → Continuous (fun t => framedAction (g t) (h t) x q) := by
+    intro g h x q hg hh
+    unfold framedAction
+    refine Continuous.prodMk ?_ ?_
+    · refine continuous_pi fun μ => ?_
+      have hre : Continuous (fun t => (h t).1.re) := Quaternion.continuous_re.comp (continuous_subtype_val.comp hh)
+      have himI : Continuous (fun t => (h t).1.imI) := Quaternion.continuous_imI.comp (continuous_subtype_val.comp hh)
+      have himJ : Continuous (fun t => (h t).1.imJ) := Quaternion.continuous_imJ.comp (continuous_subtype_val.comp hh)
+      have himK : Continuous (fun t => (h t).1.imK) := Quaternion.continuous_imK.comp (continuous_subtype_val.comp hh)
+      fin_cases μ <;>
+        (simp only [quatToSO3, quatToSO3Mat, Matrix.mulVec, dotProduct, Fin.sum_univ_three];
+         fun_prop)
+    · exact (hg.mul continuous_const).mul hh.inv
+  have hcontA : Continuous pathA :=
+    (hcont_action _ _ x1_0 q1_0 hcont_expJ hcont_expK).prodMk
+      (hcont_action _ _ x2_0 q2_0 hcont_expJ hcont_expK)
+  have hcontB : Continuous pathB :=
+    (hcont_action _ _ x1_0 q1_0 continuous_const hcont_expI).prodMk
+      (hcont_action _ _ x2_0 q2_0 continuous_const hcont_expI)
   have hExpK0 : quatExpK 0 = 1 := by
     apply Subtype.ext; ext <;> simp [quatExpK]
   have hExpJ0 : quatExpJ 0 = 1 := by
@@ -393,7 +451,7 @@ theorem framed_two_skyrmion_exchange_and_positive_control (d : ℝ) :
     · apply Subtype.ext
       change (1 : ℍ) * qI.1 * star qI.1 = (1 : ℍ)
       ext <;> simp [qI]
-  exact ⟨hA0, hA1, hAperp, hB0, hB1⟩
+  exact ⟨hdistinct, hcontA, hcontB, hA0, hA1, hAperp, hB0, hB1⟩
 
 /-- Auxiliary unit-quaternion family `u(s, t) = cos(π s / 2) spinZQuat(4π t) + sin(π s / 2) j`
 used for the explicit continuous based `S³` null-homotopy of the `4π` spinor loop. -/
@@ -1281,6 +1339,9 @@ theorem fr_spin_statistics_framed_exchange_and_os_alternating_transfer_law :
       let pathB := fun t : ℝ =>
         (framedAction 1 (quatExpI (Real.pi * t)) x1_0 q1_0,
          framedAction 1 (quatExpI (Real.pi * t)) x2_0 q2_0)
+      (d ≠ 0 → x1_0 ≠ x2_0) ∧
+      Continuous pathA ∧
+      Continuous pathB ∧
       (pathA 0 = ((x1_0, q1_0), (x2_0, q2_0))) ∧
       ((pathA 1).1.1 = x2_0 ∧ (pathA 1).2.1 = x1_0 ∧
        (pathA 1).1.2 = q2_0 ∧ (pathA 1).2.2 = q1_0) ∧
@@ -1290,7 +1351,9 @@ theorem fr_spin_statistics_framed_exchange_and_os_alternating_transfer_law :
         relQ.re = 0 ∧ relQ.imI * sep 0 + relQ.imJ * sep 1 + relQ.imK * sep 2 = 0) ∧
       (pathB 0 = ((x1_0, q1_0), (x2_0, q2_0))) ∧
       ((pathB 1).1.1 = x2_0 ∧ (pathB 1).2.1 = x1_0 ∧
-       (pathB 1).1.2 = qNegOne * q2_0 ∧ (pathB 1).2.2 = q1_0)) ∧
+       (pathB 1).1.2 = qNegOne * q2_0 ∧ (pathB 1).2.2 = q1_0) ∧
+      frChar (spSwap (0 : Fin 2) 1) = -1 ∧
+      frChar (spMul (spFlip (0 : Fin 2)) (spSwap (0 : Fin 2) 1)) = 1) ∧
     (Continuous spin4piHomotopy ∧
       (∀ t : ℝ, spin4piHomotopy (0, t) = spinZQuat (4 * Real.pi * t)) ∧
       (∀ t : ℝ, spin4piHomotopy (1, t) = 1) ∧
@@ -1300,9 +1363,16 @@ theorem fr_spin_statistics_framed_exchange_and_os_alternating_transfer_law :
     (∀ {N : ℕ} (hN : 2 ≤ N),
       let i0 : Fin N := ⟨0, by omega⟩
       let i1 : Fin N := ⟨1, by omega⟩
+      (∀ b₁ b₂ b₁' b₂',
+        (∀ g : SignedPerm N, signedPermChar b₁ b₂ g = signedPermChar b₁' b₂' g) →
+        b₁ = b₁' ∧ b₂ = b₂') ∧
       (∀ χ : SignedPerm N → ℂ, χ (spOne N) = 1 →
         (∀ g h, χ (spMul g h) = χ g * χ h) →
         ∃ b_flip b_swap : Bool, ∀ g : SignedPerm N, χ g = signedPermChar b_flip b_swap g) ∧
+      (∀ χ : SignedPerm N → ℂ, χ (spOne N) = 1 →
+        (∀ g h, χ (spMul g h) = χ g * χ h) →
+        χ (spFlip i0) = χ (spSwap i0 i1) →
+        (∀ g, χ g = signedPermChar false false g) ∨ (∀ g, χ g = frChar g)) ∧
       (∀ χ : SignedPerm N → ℂ, χ (spOne N) = 1 →
         (∀ g h, χ (spMul g h) = χ g * χ h) →
         χ (spFlip i0) = χ (spSwap i0 i1) →
@@ -1310,6 +1380,9 @@ theorem fr_spin_statistics_framed_exchange_and_os_alternating_transfer_law :
         ∀ g : SignedPerm N, χ g = frChar g)) ∧
     ((∀ (N : ℕ) {Ω κ : Type} [Fintype Ω] [DecidableEq Ω] [Fintype κ]
         (lam : κ → ℝ), (∀ α, 0 ≤ lam α) → ∀ (f : κ → Ω → ℂ),
+        let A_N := osFeatureMat (fun α : Fin N → κ => ∏ p : Fin N, lam (α p))
+          (fun α (x : Config N Ω) => ∏ p : Fin N, f (α p) (x p))
+        frTwistedOSTransfer N lam f = (A_N * antisymProj N Ω)ᴴ * (A_N * antisymProj N Ω) ∧
         (frTwistedOSTransfer N lam f).PosSemidef ∧
         (∀ w : Config N Ω → ℂ,
           ((Matrix.diagonal w)ᴴ * frTwistedOSTransfer N lam f * Matrix.diagonal w).PosSemidef)) ∧
@@ -1321,17 +1394,38 @@ theorem fr_spin_statistics_framed_exchange_and_os_alternating_transfer_law :
       (∀ (N : ℕ) {Ω κ : Type} [Fintype Ω] [DecidableEq Ω] [Fintype κ]
         (lam : κ → ℝ) (f : κ → Ω → ℂ) (x y : Config N Ω),
         ((∃ a b : Fin N, a ≠ b ∧ x a = x b) ∨ (∃ a b : Fin N, a ≠ b ∧ y a = y b)) →
-        frTwistedOSTransfer N lam f x y = 0)) := by
+        frTwistedOSTransfer N lam f x y = 0) ∧
+      (∀ (M N : ℕ) (μ : Fin M → ℝ),
+        let eDiag : Fin M → Fin M → ℂ := fun k j => if j = k then 1 else 0
+        (M < N → frTwistedOSTransfer N μ eDiag = 0) ∧
+        (∀ (hNM : N ≤ M), (∀ k, 0 ≤ μ k) → Antitone μ →
+          let X₀ := stdStiefelFrame M N
+          let lamTop : ℝ := ∏ a : Fin N, μ ⟨a.1, lt_of_lt_of_le a.2 hNM⟩
+          X₀ᴴ * X₀ = 1 ∧
+          frTwistedOSTransfer N μ eDiag *ᵥ slaterDet X₀ = (lamTop : ℂ) • slaterDet X₀ ∧
+          (∀ ψ : Wave N (Fin M),
+            (dotProduct (star ψ) (frTwistedOSTransfer N μ eDiag *ᵥ ψ)).re ≤
+              lamTop * (dotProduct (star ψ) ψ).re) ∧
+          (∀ (hM0 : 0 < M), (∀ k, 0 < μ k) →
+            (lamTop < (μ ⟨0, hM0⟩) ^ N ↔
+              ∃ a : Fin N, μ ⟨a.1, lt_of_lt_of_le a.2 hNM⟩ < μ ⟨0, hM0⟩))))) := by
+  have hholA : frChar (spSwap (0 : Fin 2) 1) = -1 := by
+    have h01 : (0 : Fin 2) ≠ 1 := by decide
+    simp [frChar, signedPermChar, spSwap, spPure, boolSignC, permSignC_swap h01]
+  have hholB : frChar (spMul (spFlip (0 : Fin 2)) (spSwap (0 : Fin 2) 1)) = 1 := by
+    have hfl : frChar (spFlip (0 : Fin 2)) = -1 := by
+      simp [frChar, signedPermChar, spFlip, boolSignC, permSignC_one]
+    rw [frChar, signedPermChar_mul true true]
+    change frChar (spFlip (0 : Fin 2)) * frChar (spSwap (0 : Fin 2) 1) = 1
+    rw [hfl, hholA]; norm_num
   refine ⟨q8_commutator_and_scalar_char_no_go,
-    framed_two_skyrmion_exchange_and_positive_control,
+    fun d => let h := framed_two_skyrmion_exchange_and_positive_control d
+      ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
+       h.2.2.2.2.2.2.2, hholA, hholB⟩,
     spinZQuat_4pi_based_null_homotopy,
-    fun hN => ⟨(signedPerm_four_char_classification_and_fr_reduction hN).2.2.1,
-      (signedPerm_four_char_classification_and_fr_reduction hN).2.2.2.2⟩,
-    ⟨fun N Ω κ _ _ _ lam hlam f =>
-        let h := fr_twisted_os_transfer_and_pauli_ground_state_law.1 N lam hlam f
-        ⟨h.2.1, h.2.2⟩,
-      fr_twisted_os_transfer_and_pauli_ground_state_law.2.1,
-      fr_twisted_os_transfer_and_pauli_ground_state_law.2.2.1⟩⟩
+    fun hN => let h := signedPerm_four_char_classification_and_fr_reduction hN
+      ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩,
+    fr_twisted_os_transfer_and_pauli_ground_state_law⟩
 
 end FRSpinStatisticsAndOSTransfer
 
@@ -2967,16 +3061,19 @@ theorem ks_jensen_disjoint_cut_lower_bound_and_filament_blowup {r uStar : ℝ}
 def E_ks_field (r uStar D : ℝ) : ℝ :=
   (K_vac r / K_ks r (D ^ 2 / (8 * Real.pi * uStar * K_vac r))) * D
 
-/-- **Radial Point-Charge Finite Field Majorant, Exact `Q^{3/2}` Scaling & Living `CliffordCLR`
-ODE (`dK/dt ≠ 0`) Repulsion and Lyapunov Law:**
-1. **Born–Infeld-like Field Bound & Integrable Point-Charge Potential:**
+/-- **Radial Point-Charge Field Bound, Integrable Potential & Finite-Radius Self-Energy Majorant,
+Exact Finite-Radius `Q^{3/2}` Rescaling & Living `CliffordCLR` ODE (`dK/dt ≠ 0`) Repulsion and Lyapunov Law:**
+1. **Born–Infeld-like Field Bound & Integrable Point-Charge Potential Majorant:**
    `|E_ks_field r uStar D| ≤ min |D| ((8π u_* K_vac r)^{1/3} |D|^{1/3})` for ALL `D : ℝ`,
-   giving the exact finite radial point-charge potential bound
+   giving the exact finite radial potential majorant
    `∫_0^R (8π u_* k |Q|)^{1/3} ρ^{-2/3} dρ = 3 (8π u_* k |Q|)^{1/3} R^{1/3} < ∞`;
-2. **Exact Radial `Q^{3/2}` Self-Energy & Potential-Energy Identity:**
-   for any `R_max > 0` and `Q ≠ 0`, under the exact radial change of variables `ρ = √|Q| x`,
-   the radial point-charge self-energy on `(0, √|Q| X]` scales as `|Q|^{3/2}` and satisfies
-   `U_rad(Q; √|Q| X) = |Q|^{3/2} U_rad(1; X)`;
+2. **Certified Finite-Radius Radial Self-Energy Integrability & Exact Finite-Radius `Q^{3/2}` Rescaling:**
+   for any `Q ≠ 0` and `R > 0`, the radial KS energy density
+   `ρ ↦ 4π ρ² u_* F_ks r ((Q / ρ²)² / (8π u_* k))` is provably `IntervalIntegrable` on `0..R`
+   (bounded above by `C_maj ρ^{-2/3}`, so the finite-radius integral is genuinely finite and bounded
+   by `3 C_maj R^{1/3}`), and under `ρ = √|Q| x` satisfies the exact finite-radius rescaling
+   `U_rad(Q; √|Q| X) = |Q|^{3/2} U_rad(1; X)` for all `X ≥ 0` (infinite-domain `R → ∞` convergence
+   and `φ_Q(0) = 3 U_point(Q)/(2Q)` are tested numerically in planned `EXP-LP-098B`);
 3. **Living `CliffordCLR` ODE (`dK/dt ≠ 0`) Repulsion from `0` & Exact Fixed-Flux Lyapunov Descent:**
    - `ksClrDrift η r s K = -η R_+(K) ksStatFunc r s K`;
    - **Zero-Melting Repulsion:** for EVERY `0 < K < K_vac r` and EVERY `s ≥ 0`, `ksClrDrift η r s K > 0`
@@ -2984,8 +3081,8 @@ ODE (`dK/dt ≠ 0`) Repulsion and Lyapunov Law:**
    - **Opposing Initial Living Drift vs. Module 97:** at `K = K_vac r`,
      `ksClrDrift η r s (K_vac r) = +η R_+(K_vac r) s` (`> 0` whenever `s > 0`, exact opposite sign
      to Module 97's direct-strain `-η R_+(K_vac r) s < 0`!);
-   - **Exact Lyapunov Descent:** for ANY differentiable coupling trajectory `K : E → ℝ → ℝ` solving
-     `K̇_e(t₀) = ksClrDrift η r (s_e) (K_e(t₀))` with `K_e(t₀) > 0`,
+   - **Exact Lyapunov Descent:** for ANY differentiable coupling map `K : E → ℝ → ℝ` satisfying
+     `K̇_e(t₀) = ksClrDrift η r (s_e) (K_e(t₀))` with `K_e(t₀) > 0` at `t₀`,
      `HasDerivAt (fun τ => ksGraphEnergy r a u_* f (fun e => K e τ)) (-∑_e a³ u_* η R_+(K_e(t₀)) (ksStatFunc r (s_e) (K_e(t₀)))²) t₀`,
      which is `≤ 0` unconditionally and strictly `< 0` whenever `∃ e, K_e(t₀) ≠ K_ks r (s_e)`! -/
 theorem ks_point_charge_finiteness_and_living_clr_lyapunov {r uStar η : ℝ}
@@ -2996,14 +3093,21 @@ theorem ks_point_charge_finiteness_and_living_clr_lyapunov {r uStar η : ℝ}
     (∀ (Q R : ℝ), 0 < R →
       ∫ ρ in (0 : ℝ)..R, (8 * Real.pi * uStar * K_vac r) ^ (1 / 3 : ℝ) * (|Q| / ρ ^ 2) ^ (1 / 3 : ℝ) =
         3 * (8 * Real.pi * uStar * K_vac r * |Q|) ^ (1 / 3 : ℝ) * R ^ (1 / 3 : ℝ)) ∧
-    (∀ (Q X : ℝ), Q ≠ 0 → 0 ≤ X →
-      (∫ ρ in (0 : ℝ)..(Real.sqrt |Q| * X),
-        4 * Real.pi * ρ ^ 2 * uStar *
-          F_ks r ((Q / ρ ^ 2) ^ 2 / (8 * Real.pi * uStar * K_vac r))) =
-      |Q| ^ (3 / 2 : ℝ) *
-        (∫ x in (0 : ℝ)..X,
-          4 * Real.pi * x ^ 2 * uStar *
-            F_ks r ((1 / x ^ 2) ^ 2 / (8 * Real.pi * uStar * K_vac r)))) ∧
+    ((∀ (Q R : ℝ), 0 < R →
+        let g := fun ρ : ℝ => 4 * Real.pi * ρ ^ 2 * uStar *
+          F_ks r ((Q / ρ ^ 2) ^ 2 / (8 * Real.pi * uStar * K_vac r))
+        let C_maj := 6 * Real.pi * uStar * K_vac r *
+          (Q ^ 2 / (8 * Real.pi * uStar * K_vac r)) ^ (2 / 3 : ℝ)
+        IntervalIntegrable g MeasureTheory.volume 0 R ∧
+        (∫ ρ in (0 : ℝ)..R, g ρ) ≤ 3 * C_maj * R ^ (1 / 3 : ℝ)) ∧
+      (∀ (Q X : ℝ), Q ≠ 0 → 0 ≤ X →
+        (∫ ρ in (0 : ℝ)..(Real.sqrt |Q| * X),
+          4 * Real.pi * ρ ^ 2 * uStar *
+            F_ks r ((Q / ρ ^ 2) ^ 2 / (8 * Real.pi * uStar * K_vac r))) =
+        |Q| ^ (3 / 2 : ℝ) *
+          (∫ x in (0 : ℝ)..X,
+            4 * Real.pi * x ^ 2 * uStar *
+              F_ks r ((1 / x ^ 2) ^ 2 / (8 * Real.pi * uStar * K_vac r))))) ∧
     (∀ (s K : ℝ), 0 < K →
       ksClrDrift η r s K = -(η * R_plus K) * ksStatFunc r s K) ∧
     (∀ (s K : ℝ), 0 ≤ s → 0 < K → K < K_vac r → 0 < ksClrDrift η r s K) ∧
@@ -3100,7 +3204,76 @@ theorem ks_point_charge_finiteness_and_living_clr_lyapunov {r uStar η : ℝ}
     rw [hrp, Real.zero_rpow (by norm_num)]
     have h13 : -(2 / 3 : ℝ) + 1 = 1 / 3 := by norm_num
     rw [h13]; ring
-  -- 3. Exact Q^{3/2} radial energy scaling via change of variables ρ = √|Q| x
+  -- 3a. Certified IntervalIntegrable + dominated upper bound for finite-radius KS radial energy
+  have hint_rad : ∀ (Q R : ℝ), 0 < R →
+      let g := fun ρ : ℝ => 4 * Real.pi * ρ ^ 2 * uStar *
+        F_ks r ((Q / ρ ^ 2) ^ 2 / (8 * Real.pi * uStar * K_vac r))
+      let C_maj := 6 * Real.pi * uStar * K_vac r *
+        (Q ^ 2 / (8 * Real.pi * uStar * K_vac r)) ^ (2 / 3 : ℝ)
+      IntervalIntegrable g MeasureTheory.volume 0 R ∧
+      (∫ ρ in (0 : ℝ)..R, g ρ) ≤ 3 * C_maj * R ^ (1 / 3 : ℝ) := by
+    intro Q R hR g C_maj
+    have henv := ks_envelope_deriv_concavity_convexity_and_screening hr hu
+    have hF_cont : ContinuousOn (F_ks r) (Ici 0) := fun s hs => (henv.2.1 s hs).continuousWithinAt
+    have hg_cont : ContinuousOn g (Ioi 0) := by
+      have harg_cont : ContinuousOn (fun ρ : ℝ => (Q / ρ ^ 2) ^ 2 / (8 * Real.pi * uStar * K_vac r)) (Ioi 0) :=
+        ((continuousOn_const.div (continuousOn_pow 2) fun ρ hρ => (sq_pos_of_pos (Set.mem_Ioi.mp hρ)).ne').pow 2).div_const _
+      have hcomp : ContinuousOn (fun ρ : ℝ => F_ks r ((Q / ρ ^ 2) ^ 2 / (8 * Real.pi * uStar * K_vac r))) (Ioi 0) :=
+        hF_cont.comp harg_cont fun ρ _ => Set.mem_Ici.mpr (by positivity [Real.pi_pos])
+      exact (((continuousOn_const.mul (continuousOn_pow 2)).mul continuousOn_const).mul hcomp)
+    have hg_meas : MeasureTheory.AEStronglyMeasurable g (MeasureTheory.volume.restrict (Set.uIoc 0 R)) :=
+      (hg_cont.mono (by rw [Set.uIoc_of_le hR.le]; exact Set.Ioc_subset_Ioi_self)).aestronglyMeasurable
+        measurableSet_uIoc
+    have hg_bounds : ∀ ρ : ℝ, 0 < ρ → 0 ≤ g ρ ∧ g ρ ≤ C_maj * ρ ^ (-(2 / 3 : ℝ)) := by
+      intro ρ hρ
+      set sρ := (Q / ρ ^ 2) ^ 2 / (8 * Real.pi * uStar * K_vac r)
+      have hsρ : 0 ≤ sρ := by dsimp [sρ]; positivity [Real.pi_pos]
+      have hF_nn : 0 ≤ F_ks r sρ := by
+        have hlow := (hspec.1 sρ hsρ).2.2.2.2.2.2.2.1
+        have h1p : 0 < 1 + sρ ^ (1 / 3 : ℝ) := by have := Real.rpow_nonneg hsρ (1 / 3 : ℝ); linarith
+        have : 0 ≤ (2 * (K_vac r) ^ 2 / r) * (sρ / (1 + sρ ^ (1 / 3 : ℝ))) := by positivity
+        linarith
+      have hF_up := (hspec.1 sρ hsρ).2.2.2.2.2.2.2.2.2
+      refine ⟨by dsimp [g]; positivity [Real.pi_pos], ?_⟩
+      have hs_eq : sρ = (Q ^ 2 / (8 * Real.pi * uStar * K_vac r)) / ρ ^ 4 := by
+        dsimp [sρ]; field_simp [hρ.ne', Real.pi_ne_zero, hu.ne', hk.ne']
+      have hs23 : sρ ^ (2 / 3 : ℝ) = (Q ^ 2 / (8 * Real.pi * uStar * K_vac r)) ^ (2 / 3 : ℝ) / ρ ^ (8 / 3 : ℝ) := by
+        rw [hs_eq, Real.div_rpow (by positivity [Real.pi_pos]) (pow_nonneg hρ.le 4)]
+        have hρ83 : (ρ ^ 4) ^ (2 / 3 : ℝ) = ρ ^ (8 / 3 : ℝ) := by
+          rw [← Real.rpow_natCast, ← Real.rpow_mul hρ.le]; norm_num
+        rw [hρ83]
+      have hρ_comb : ρ ^ 2 / ρ ^ (8 / 3 : ℝ) = ρ ^ (-(2 / 3 : ℝ)) := by
+        have h2 : ρ ^ 2 = ρ ^ (2 : ℝ) := (Real.rpow_natCast ρ 2).symm
+        rw [h2, ← Real.rpow_sub hρ]; norm_num
+      calc g ρ = 4 * Real.pi * ρ ^ 2 * uStar * F_ks r sρ := rfl
+        _ ≤ 4 * Real.pi * ρ ^ 2 * uStar * ((3 / 2 : ℝ) * K_vac r * sρ ^ (2 / 3 : ℝ)) :=
+            mul_le_mul_of_nonneg_left hF_up (by positivity [Real.pi_pos])
+        _ = 6 * Real.pi * uStar * K_vac r * (Q ^ 2 / (8 * Real.pi * uStar * K_vac r)) ^ (2 / 3 : ℝ) *
+              (ρ ^ 2 / ρ ^ (8 / 3 : ℝ)) := by rw [hs23]; ring
+        _ = C_maj * ρ ^ (-(2 / 3 : ℝ)) := by rw [hρ_comb]
+    have hmaj_int : IntervalIntegrable (fun ρ : ℝ => C_maj * ρ ^ (-(2 / 3 : ℝ))) MeasureTheory.volume 0 R :=
+      (intervalIntegral.intervalIntegrable_rpow' (by norm_num : -(1 : ℝ) < -(2 / 3 : ℝ))).const_mul C_maj
+    have hg_int : IntervalIntegrable g MeasureTheory.volume 0 R := by
+      refine hmaj_int.mono_fun' hg_meas ?_
+      filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_uIoc] with ρ hρ
+      rw [Set.uIoc_of_le hR.le] at hρ
+      rw [Real.norm_eq_abs, abs_of_nonneg (hg_bounds ρ hρ.1).1]
+      exact (hg_bounds ρ hρ.1).2
+    have hmaj_eval : ∫ ρ in (0 : ℝ)..R, C_maj * ρ ^ (-(2 / 3 : ℝ)) = 3 * C_maj * R ^ (1 / 3 : ℝ) := by
+      rw [intervalIntegral.integral_const_mul]
+      have hrp := integral_rpow (a := (0 : ℝ)) (b := R) (r := -(2 / 3 : ℝ)) (Or.inl (by norm_num))
+      rw [hrp, Real.zero_rpow (by norm_num)]
+      have h13 : -(2 / 3 : ℝ) + 1 = 1 / 3 := by norm_num
+      rw [h13]; ring
+    have hg_le : ∫ ρ in (0 : ℝ)..R, g ρ ≤ 3 * C_maj * R ^ (1 / 3 : ℝ) := by
+      rw [← hmaj_eval]
+      refine intervalIntegral.integral_mono_ae_restrict hR.le hg_int hmaj_int ?_
+      filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Icc] with ρ hρ
+      rcases hρ.1.eq_or_lt with rfl | hρ_pos
+      · dsimp [g]; simp
+      · exact (hg_bounds ρ hρ_pos).2
+    exact ⟨hg_int, hg_le⟩
+  -- 3b. Exact finite-radius Q^{3/2} radial energy scaling via change of variables ρ = √|Q| x
   have hscale_Q : ∀ (Q X : ℝ), Q ≠ 0 → 0 ≤ X →
       (∫ ρ in (0 : ℝ)..(Real.sqrt |Q| * X),
         4 * Real.pi * ρ ^ 2 * uStar *
@@ -3184,7 +3357,7 @@ theorem ks_point_charge_finiteness_and_living_clr_lyapunov {r uStar η : ℝ}
     refine ⟨heq, fun hs => ?_⟩
     rw [heq]
     exact mul_pos (mul_pos hη (R_plus_bounds hk).1) hs
-  refine ⟨hfield, hint_pot, hscale_Q, hmob, hrepel, hinit, ?_⟩
+  refine ⟨hfield, hint_pot, ⟨hint_rad, hscale_Q⟩, hmob, hrepel, hinit, ?_⟩
   intro E _ a ha f K t₀ hKp hKode s_e
   have hedge_deriv : ∀ e : E,
       HasDerivAt (fun τ => 2 * Real.pi * K_vac r * (f e) ^ 2 / (a * K e τ) +
@@ -3304,6 +3477,13 @@ theorem ks_fixed_displacement_dual_electrostatics_and_anti_collapse_law {r uStar
      (∀ (Q R : ℝ), 0 < R →
         ∫ ρ in (0 : ℝ)..R, (8 * Real.pi * uStar * K_vac r) ^ (1 / 3 : ℝ) * (|Q| / ρ ^ 2) ^ (1 / 3 : ℝ) =
           3 * (8 * Real.pi * uStar * K_vac r * |Q|) ^ (1 / 3 : ℝ) * R ^ (1 / 3 : ℝ)) ∧
+     (∀ (Q R : ℝ), 0 < R →
+        let g := fun ρ : ℝ => 4 * Real.pi * ρ ^ 2 * uStar *
+          F_ks r ((Q / ρ ^ 2) ^ 2 / (8 * Real.pi * uStar * K_vac r))
+        let C_maj := 6 * Real.pi * uStar * K_vac r *
+          (Q ^ 2 / (8 * Real.pi * uStar * K_vac r)) ^ (2 / 3 : ℝ)
+        IntervalIntegrable g MeasureTheory.volume 0 R ∧
+        (∫ ρ in (0 : ℝ)..R, g ρ) ≤ 3 * C_maj * R ^ (1 / 3 : ℝ)) ∧
      (∀ (Q X : ℝ), Q ≠ 0 → 0 ≤ X →
         (∫ ρ in (0 : ℝ)..(Real.sqrt |Q| * X),
           4 * Real.pi * ρ ^ 2 * uStar *
@@ -3333,7 +3513,7 @@ theorem ks_fixed_displacement_dual_electrostatics_and_anti_collapse_law {r uStar
     fun {V E} _ _ src dst {a} ha => ks_graph_strict_joint_convexity_and_unique_min src dst hr ha hu,
     ⟨h3.2.1, h3.2.2.2.1, h3.2.2.2.2.2.2.1, h3.2.2.2.2.1, h3.2.2.2.2.2.1⟩,
     ⟨h4.2.1, h4.2.2.1, h4.2.2.2⟩,
-    ⟨h5.1, h5.2.1, h5.2.2.1, h5.2.2.2.2.1, fun s => (h5.2.2.2.2.2.1 s).1, h5.2.2.2.2.2.2⟩⟩
+    ⟨h5.1, h5.2.1, h5.2.2.1.1, h5.2.2.1.2, h5.2.2.2.2.1, fun s => (h5.2.2.2.2.2.1 s).1, h5.2.2.2.2.2.2⟩⟩
 
 end FixedDisplacementKogutSusskindElectrostatics
 
@@ -3628,10 +3808,28 @@ theorem ks_nonlinear_nuclear_sensitivity_law {r uStar : ℝ} (hr : 4 < r) (hu : 
       let U_corr := fun Q_n : Fin J → ℝ =>
         ∑ j : Fin J, w j * (quadPolTerm r uStar (R j) (Q_n j) - quadPolTerm r uStar (R j) (Q_n j - Q_e j))
       |U_corr Q_n2 - U_corr Q_n1| ≤ N * δ_pol) ∧
-    (∀ {α : Type} (E₁ E₂ : α → ℝ) (x₁ x₂ : α) (Δ : ℝ),
-      (∀ x, E₁ x₁ ≤ E₁ x) → (∀ x, E₂ x₂ ≤ E₂ x) →
-      (∀ x, |E₂ x - E₁ x| ≤ Δ) →
-      |E₂ x₂ - E₁ x₁| ≤ Δ) ∧
+    (∀ {α β : Type} {I J : ℕ} (w R Q_n1 Q_n2 : Fin J → ℝ) (C : Matrix (Fin J) (Fin I) ℝ)
+      (N δ_X2C δ_pol : ℝ)
+      (ρ_N : α → Fin I → ℝ) (E_x2c1 E_x2c2 : α → ℝ) (x₁ x₂ : α)
+      (ρ_cat : β → Fin I → ℝ) (E_cat_x2c1 E_cat_x2c2 : β → ℝ) (y₁ y₂ : β),
+      (∀ j, 0 ≤ w j) → (∀ j, 0 < R j) →
+      (∀ i : Fin I, ∑ j : Fin J, w j * |C j i| * |Q_n2 j - Q_n1 j| / (R j) ^ 2 ≤ δ_pol) →
+      (∀ x i, 0 ≤ ρ_N x i) → (∀ x, ∑ i : Fin I, ρ_N x i = N) →
+      (∀ x, |E_x2c2 x - E_x2c1 x| ≤ N * δ_X2C) →
+      (∀ y i, 0 ≤ ρ_cat y i) → (∀ y, ∑ i : Fin I, ρ_cat y i = N - 1) →
+      (∀ y, |E_cat_x2c2 y - E_cat_x2c1 y| ≤ (N - 1) * δ_X2C) →
+      let U_corr_fn := fun (Q_n : Fin J → ℝ) (ρ : Fin I → ℝ) =>
+        ∑ j : Fin J, w j *
+          (quadPolTerm r uStar (R j) (Q_n j) -
+           quadPolTerm r uStar (R j) (Q_n j - ∑ i : Fin I, C j i * ρ i))
+      let E_tot1 := fun x => E_x2c1 x + U_corr_fn Q_n1 (ρ_N x)
+      let E_tot2 := fun x => E_x2c2 x + U_corr_fn Q_n2 (ρ_N x)
+      let E_cat1 := fun y => E_cat_x2c1 y + U_corr_fn Q_n1 (ρ_cat y)
+      let E_cat2 := fun y => E_cat_x2c2 y + U_corr_fn Q_n2 (ρ_cat y)
+      (∀ x, E_tot1 x₁ ≤ E_tot1 x) → (∀ x, E_tot2 x₂ ≤ E_tot2 x) →
+      (∀ y, E_cat1 y₁ ≤ E_cat1 y) → (∀ y, E_cat2 y₂ ≤ E_cat2 y) →
+      |E_tot2 x₂ - E_tot1 x₁| ≤ N * (δ_X2C + δ_pol) ∧
+      |(E_cat2 y₂ - E_tot2 x₂) - (E_cat1 y₁ - E_tot1 x₁)| ≤ (2 * N - 1) * (δ_X2C + δ_pol)) ∧
     (∀ (Z R_c : ℝ), 0 ≤ Z → 0 < R_c →
       (∀ (ρ Q₁ Q₂ : ℝ), 0 < ρ → |Q₁| ≤ Z → |Q₂| ≤ Z →
         |E_ks_field r uStar (Q₂ / ρ ^ 2) - E_ks_field r uStar (Q₁ / ρ ^ 2)| ≤
@@ -3909,15 +4107,46 @@ theorem ks_nonlinear_nuclear_sensitivity_law {r uStar : ℝ} (hr : 4 < r) (hu : 
             Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hδ i) (hρ i)
         _ = N * δ_pol := by rw [← Finset.sum_mul, hρsum]
     exact le_trans hsum_abs hswap
-  -- 4 & 5. Variational ground-state perturbation + Radial point-vs-finite KS potential bound
-  refine ⟨hinv, hElip, hquad, ?_, ?_⟩
-  · intro α E₁ E₂ x₁ x₂ Δ h1 h2 hΔ
+  -- 4 & 5. Composed total-energy & ionization perturbation + Radial point-vs-finite KS potential bound
+  have hvar : ∀ {α : Type} (E₁ E₂ : α → ℝ) (x₁ x₂ : α) (Δ : ℝ),
+      (∀ x, E₁ x₁ ≤ E₁ x) → (∀ x, E₂ x₂ ≤ E₂ x) →
+      (∀ x, |E₂ x - E₁ x| ≤ Δ) →
+      |E₂ x₂ - E₁ x₁| ≤ Δ := by
+    intro α E₁ E₂ x₁ x₂ Δ h1 h2 hΔ
     have ha1 := abs_le.mp (hΔ x₁)
     have ha2 := abs_le.mp (hΔ x₂)
     rw [abs_le]
-    constructor
-    · linarith [h1 x₂]
-    · linarith [h2 x₁]
+    exact ⟨by linarith [h1 x₂], by linarith [h2 x₁]⟩
+  refine ⟨hinv, hElip, hquad, ?_, ?_⟩
+  · intro α β I J w R Q_n1 Q_n2 C N δ_X2C δ_pol ρ_N E_x2c1 E_x2c2 x₁ x₂
+      ρ_cat E_cat_x2c1 E_cat_x2c2 y₁ y₂ hw hR hδ hρN hρNsum hX2CN hρC hρCsum hX2CC
+      U_corr_fn E_tot1 E_tot2 E_cat1 E_cat2 hmin1 hmin2 hminC1 hminC2
+    have hdiffN : ∀ x : α, |E_tot2 x - E_tot1 x| ≤ N * (δ_X2C + δ_pol) := by
+      intro x
+      have hpol := hquad w R Q_n1 Q_n2 C (ρ_N x) N δ_pol hw hR (hρN x) (hρNsum x) hδ
+      have hx2 := hX2CN x
+      have hrew : E_tot2 x - E_tot1 x = (E_x2c2 x - E_x2c1 x) +
+          (U_corr_fn Q_n2 (ρ_N x) - U_corr_fn Q_n1 (ρ_N x)) := by dsimp [E_tot1, E_tot2]; ring
+      rw [hrew]
+      have htri := abs_add_le (E_x2c2 x - E_x2c1 x) (U_corr_fn Q_n2 (ρ_N x) - U_corr_fn Q_n1 (ρ_N x))
+      linarith
+    have hdiffC : ∀ y : β, |E_cat2 y - E_cat1 y| ≤ (N - 1) * (δ_X2C + δ_pol) := by
+      intro y
+      have hpol := hquad w R Q_n1 Q_n2 C (ρ_cat y) (N - 1) δ_pol hw hR (hρC y) (hρCsum y) hδ
+      have hx2 := hX2CC y
+      have hrew : E_cat2 y - E_cat1 y = (E_cat_x2c2 y - E_cat_x2c1 y) +
+          (U_corr_fn Q_n2 (ρ_cat y) - U_corr_fn Q_n1 (ρ_cat y)) := by dsimp [E_cat1, E_cat2]; ring
+      rw [hrew]
+      have htri := abs_add_le (E_cat_x2c2 y - E_cat_x2c1 y) (U_corr_fn Q_n2 (ρ_cat y) - U_corr_fn Q_n1 (ρ_cat y))
+      linarith
+    have hEN := hvar E_tot1 E_tot2 x₁ x₂ (N * (δ_X2C + δ_pol)) hmin1 hmin2 hdiffN
+    have hEC := hvar E_cat1 E_cat2 y₁ y₂ ((N - 1) * (δ_X2C + δ_pol)) hminC1 hminC2 hdiffC
+    refine ⟨hEN, ?_⟩
+    have hIE_rew : (E_cat2 y₂ - E_tot2 x₂) - (E_cat1 y₁ - E_tot1 x₁) =
+        (E_cat2 y₂ - E_cat1 y₁) - (E_tot2 x₂ - E_tot1 x₁) := by ring
+    rw [hIE_rew]
+    have htri := abs_sub (E_cat2 y₂ - E_cat1 y₁) (E_tot2 x₂ - E_tot1 x₁)
+    linarith
   · intro Z R_c hZ hRc
     have hpt := (ks_point_charge_finiteness_and_living_clr_lyapunov hr hu one_pos).1
     constructor
@@ -3976,10 +4205,28 @@ theorem skyrmion_valley_and_nonlinear_ks_nuclear_sensitivity_law :
         let U_corr := fun Q_n : Fin J → ℝ =>
           ∑ j : Fin J, w j * (quadPolTerm r uStar (R j) (Q_n j) - quadPolTerm r uStar (R j) (Q_n j - Q_e j))
         |U_corr Q_n2 - U_corr Q_n1| ≤ N * δ_pol) ∧
-      (∀ {α : Type} (E₁ E₂ : α → ℝ) (x₁ x₂ : α) (Δ : ℝ),
-        (∀ x, E₁ x₁ ≤ E₁ x) → (∀ x, E₂ x₂ ≤ E₂ x) →
-        (∀ x, |E₂ x - E₁ x| ≤ Δ) →
-        |E₂ x₂ - E₁ x₁| ≤ Δ) ∧
+      (∀ {α β : Type} {I J : ℕ} (w R Q_n1 Q_n2 : Fin J → ℝ) (C : Matrix (Fin J) (Fin I) ℝ)
+        (N δ_X2C δ_pol : ℝ)
+        (ρ_N : α → Fin I → ℝ) (E_x2c1 E_x2c2 : α → ℝ) (x₁ x₂ : α)
+        (ρ_cat : β → Fin I → ℝ) (E_cat_x2c1 E_cat_x2c2 : β → ℝ) (y₁ y₂ : β),
+        (∀ j, 0 ≤ w j) → (∀ j, 0 < R j) →
+        (∀ i : Fin I, ∑ j : Fin J, w j * |C j i| * |Q_n2 j - Q_n1 j| / (R j) ^ 2 ≤ δ_pol) →
+        (∀ x i, 0 ≤ ρ_N x i) → (∀ x, ∑ i : Fin I, ρ_N x i = N) →
+        (∀ x, |E_x2c2 x - E_x2c1 x| ≤ N * δ_X2C) →
+        (∀ y i, 0 ≤ ρ_cat y i) → (∀ y, ∑ i : Fin I, ρ_cat y i = N - 1) →
+        (∀ y, |E_cat_x2c2 y - E_cat_x2c1 y| ≤ (N - 1) * δ_X2C) →
+        let U_corr_fn := fun (Q_n : Fin J → ℝ) (ρ : Fin I → ℝ) =>
+          ∑ j : Fin J, w j *
+            (quadPolTerm r uStar (R j) (Q_n j) -
+             quadPolTerm r uStar (R j) (Q_n j - ∑ i : Fin I, C j i * ρ i))
+        let E_tot1 := fun x => E_x2c1 x + U_corr_fn Q_n1 (ρ_N x)
+        let E_tot2 := fun x => E_x2c2 x + U_corr_fn Q_n2 (ρ_N x)
+        let E_cat1 := fun y => E_cat_x2c1 y + U_corr_fn Q_n1 (ρ_cat y)
+        let E_cat2 := fun y => E_cat_x2c2 y + U_corr_fn Q_n2 (ρ_cat y)
+        (∀ x, E_tot1 x₁ ≤ E_tot1 x) → (∀ x, E_tot2 x₂ ≤ E_tot2 x) →
+        (∀ y, E_cat1 y₁ ≤ E_cat1 y) → (∀ y, E_cat2 y₂ ≤ E_cat2 y) →
+        |E_tot2 x₂ - E_tot1 x₁| ≤ N * (δ_X2C + δ_pol) ∧
+        |(E_cat2 y₂ - E_tot2 x₂) - (E_cat1 y₁ - E_tot1 x₁)| ≤ (2 * N - 1) * (δ_X2C + δ_pol)) ∧
       (∀ (Z R_c : ℝ), 0 ≤ Z → 0 < R_c →
         (∫ ρ in (0 : ℝ)..R_c,
           2 * (8 * Real.pi * uStar * K_vac r * Z) ^ (1 / 3 : ℝ) * ρ ^ (-(2 / 3 : ℝ))) =
@@ -4107,11 +4354,13 @@ section RootedLivingFRKSBridge
 
 /-- Strictly irreducible Rung-2.4C substrate bridge package (`2` own data / `2` own proof fields —
 every single field strictly load-bearing and pairwise non-subsumed) wiring ANY Rung-0
-`SubstrateSpec S` and Rung-2.2 `LivingSolitonEmergencePackage S` (`P`) into the end-to-end
-FR `Γ_N` spin-1/2 reduction → OS-positive alternating transfer `T_FR` → Slater 1-RDM neutrality →
-unique fixed-displacement KS minimizer & opposing initial living `CliffordCLR` drifts
-(`K̇_direct < 0 < K̇_KS`) + KS Lyapunov descent → disjoint-cut global anti-collapse & filament
-`Ω(a^{-2/3})` blowup → signed KS screening shift & nonlinear KS nuclear-sensitivity chain. -/
+`SubstrateSpec S` and Rung-2.2 `LivingSolitonEmergencePackage S` (`P`) into a shared-parameter
+`5/5` rooted bundle: (1) FR `Γ_N` spin-1/2 character reduction + PSD OS-positive alternating
+transfer `T_FR` (with coincident-tuple Pauli vanishing) + Slater 1-RDM charge neutrality +
+conditional on a supplied Poisson solution `φ`, unique fixed-displacement KS minimizer, opposing
+initial living `CliffordCLR` drifts (`K̇_direct < 0 < K̇_KS`), and KS Lyapunov `HasDerivAt ≤ 0`;
+(2) disjoint-cut global anti-collapse; (3) simple-filament `Ω(a^{-2/3})` lower bound; (4) signed KS
+screening shift; and (5) finite-quadrature nonlinear KS nuclear-sensitivity bound. -/
 structure LivingFRKogutSusskindBridgePackage
     (S : SubstrateSpec)
     (P : LivingSolitonEmergencePackage S) where
@@ -4121,30 +4370,32 @@ structure LivingFRKogutSusskindBridgePackage
   h_u_pos : 0 < u_star
 
 /-- **HEADLINE PART 5 (`.rooted`, `eft_interface_bridged`) — STRICTLY IRREDUCIBLE
-`LivingFRKogutSusskindBridgePackage` SUBSTRATE BRIDGE:**
-every conjunct genuinely couples `(S, P, B)` with zero dead fields, zero piggybacking, and zero
-positivity echoes:
-1. **FR `Γ_N` Reduction → OS-Positive `T_FR` → Slater 1-RDM Neutrality → Unique Fixed-Displacement
-   KS Minimizer & Opposing Initial Living `CliffordCLR` Drifts + Lyapunov Descent:**
+`LivingFRKogutSusskindBridgePackage` SUBSTRATE BRIDGE (`5/5` SPINE-REACHING CONJUNCTS):**
+every top-level conjunct genuinely couples `(S, P, B)` with zero dead fields, zero piggybacking,
+and zero positivity echoes (honestly distinguishing shared-parameter coupling from conditional
+hypotheses on supplied `f_os`, `X`, and `φ`):
+1. **FR `Γ_N` Reduction, OS-Positive `T_FR` (+ Pauli Vanishing), Slater 1-RDM Neutrality &
+   Conditional Fixed-Displacement KS Minimizer / Opposing Initial Living CLR Drifts / Lyapunov Descent:**
    for any `2 ≤ N`, any finite graph `(Fin M, E, src, dst)`, any FR character `χ` on `Γ_N` with
    `χ(flip 0) = χ(swap 0 1) = -1`, any single-particle OS kernel `K = osKernel lam f` (`lam ≥ 0`),
    any Slater frame `X ∈ St(N, M)`, and nuclear charges `Z_site` with `∑ Z_site = N`:
-   - `χ = frChar`, `T_FR = frTwistedOSTransfer N lam f` is PSD and vanishes on coincident tuples;
+   - `χ = frChar`, `T_FR = frTwistedOSTransfer N lam f` is PSD AND vanishes on coincident tuples;
    - `q v = Z_site v - (stiefelProj X v v).re` satisfies `∑ v, q v = 0`;
-   - given any Poisson solution `φ` with vacuum resistance `4π / B.a_lat`, there exists a UNIQUE
-     global fixed-displacement KS minimizer `(f_KS, K_KS)` with `K_KS ≥ K_vac P.r_lat`, AND at the
-     Thomson flux `f_*` and `K = K_vac P.r_lat`, the direct-strain and fixed-displacement living
-     `CliffordCLR` drifts have **EXACT OPPOSITE SIGNS** (`-S.η R_+(k) s_*` vs. `+S.η R_+(k) s_*`),
-     while any living KS CLR trajectory `K(t)` has exact `HasDerivAt` Lyapunov derivative `≤ 0`
-     (strictly `< 0` whenever `∃ e, f_* e ≠ 0`);
-2. **Disjoint-Cut Global Anti-Collapse Lower Bound:**
+   - conditional on any supplied Poisson solution `φ` with vacuum resistance `4π / B.a_lat`, there
+     exists a UNIQUE global fixed-displacement KS minimizer `(f_KS, K_KS)` with `K_KS ≥ K_vac P.r_lat`,
+     at the Thomson flux `f_*` and `K = K_vac P.r_lat` the direct-strain and fixed-displacement
+     living `CliffordCLR` drifts have **EXACT OPPOSITE SIGNS** (`-S.η R_+(k) s_*` vs. `+S.η R_+(k) s_*`),
+     and any differentiable coupling map `K` matching `ksClrDrift` at `t = 0` has exact `HasDerivAt`
+     Lyapunov derivative `≤ 0` (strictly `< 0` whenever `∃ e, f_* e ≠ 0`);
+2. **Disjoint-Cut Global Anti-Collapse & Simple-Filament `Ω(a^{-2/3})` Lower Bound:**
    for any `m` pairwise disjoint cuts with area `≤ A`, flux `≥ |Q|`, and thickness `m * B.a_lat ≥ d`,
    `ksGraphEnergy P.r_lat B.a_lat B.u_star f K ≥ d * A * h_ks P.r_lat B.u_star (Q / A)` (`> 0` for
-   `Q ≠ 0`);
-3. **Signed KS Screening Shift & Nonlinear KS Nuclear-Sensitivity Bound (`|ΔU_corr| ≤ N δ_pol`):**
-   for screened strains `0 ≤ s_tot e ≤ s_nuc e`, the reference-subtracted KS screening shift is
-   `≥ 0` (strictly `> 0` under strict screening), AND for any two radial nuclear charge profiles on
-   a common quadrature mesh, `|U_corr Q_n2 - U_corr Q_n1| ≤ N * δ_pol`! -/
+   `Q ≠ 0`), AND any simple filament of distinct edges carrying `|f e| ≥ |Q| > 0` with physical length
+   `S.card * B.a_lat ≥ d` obeys the `Ω(d |Q|^{4/3} a^{-2/3})` lower bound;
+3. **Signed KS Screening Shift:** for screened strains `0 ≤ s_tot e ≤ s_nuc e`, the reference-subtracted
+   KS screening shift is `≥ 0` (strictly `> 0` whenever `∃ e, s_tot e < s_nuc e`);
+4. **Nonlinear KS Nuclear-Sensitivity Bound (`|ΔU_corr| ≤ N δ_pol`):** for any two radial nuclear
+   charge profiles on a common quadrature mesh, `|U_corr Q_n2 - U_corr Q_n1| ≤ N * δ_pol`! -/
 theorem canonical_living_fr_ks_periodic_table_substrate_bridge
     (S : SubstrateSpec)
     (P : LivingSolitonEmergencePackage S)
@@ -4160,6 +4411,9 @@ theorem canonical_living_fr_ks_periodic_table_substrate_bridge
       let q : Fin M → ℝ := fun v => Z_site v - (stiefelProj X v v).re
       (∀ g, χ g = frChar g) ∧
       (frTwistedOSTransfer N lam f_os).PosSemidef ∧
+      (∀ x y : Config N (Fin M),
+        ((∃ a b : Fin N, a ≠ b ∧ x a = x b) ∨ (∃ a b : Fin N, a ≠ b ∧ y a = y b)) →
+        frTwistedOSTransfer N lam f_os x y = 0) ∧
       (∑ v : Fin M, q v = 0) ∧
       ∀ (φ : Fin M → ℝ),
         (∀ x, graphDiv src dst (fun e => (4 * Real.pi / B.a_lat)⁻¹ * graphGrad src dst φ e) x = q x) →
@@ -4188,16 +4442,23 @@ theorem canonical_living_fr_ks_periodic_table_substrate_bridge
           -∑ e : E, B.a_lat ^ 3 * B.u_star * S.η * R_plus (K_vac P.r_lat) * (s_star e) ^ 2 ≤ 0 ∧
           ((∃ e : E, f_star e ≠ 0) →
             -∑ e : E, B.a_lat ^ 3 * B.u_star * S.η * R_plus (K_vac P.r_lat) * (s_star e) ^ 2 < 0))) ∧
-    (∀ {E : Type} [Fintype E] [DecidableEq E] {m : ℕ} {A d Q : ℝ},
-      0 < A → 0 < d →
-      ∀ (C : Fin m → Finset E),
-      (∀ j, (C j).Nonempty) → (∀ j₁ j₂, j₁ ≠ j₂ → Disjoint (C j₁) (C j₂)) →
-      (∀ j, ((C j).card : ℝ) * B.a_lat ^ 2 ≤ A) → d ≤ (m : ℝ) * B.a_lat →
-      ∀ (σ : Fin m → E → ℝ) (f K : E → ℝ),
-      (∀ j, ∀ e ∈ C j, |σ j e| ≤ 1) → (∀ j, |Q| ≤ |∑ e ∈ C j, σ j e * f e|) →
-      (∀ e, 0 < K e) →
-      d * A * h_ks P.r_lat B.u_star (Q / A) ≤ ksGraphEnergy P.r_lat B.a_lat B.u_star f K ∧
-      (Q ≠ 0 → 0 < d * A * h_ks P.r_lat B.u_star (Q / A))) ∧
+    ((∀ {E : Type} [Fintype E] [DecidableEq E] {m : ℕ} {A d Q : ℝ},
+        0 < A → 0 < d →
+        ∀ (C : Fin m → Finset E),
+        (∀ j, (C j).Nonempty) → (∀ j₁ j₂, j₁ ≠ j₂ → Disjoint (C j₁) (C j₂)) →
+        (∀ j, ((C j).card : ℝ) * B.a_lat ^ 2 ≤ A) → d ≤ (m : ℝ) * B.a_lat →
+        ∀ (σ : Fin m → E → ℝ) (f K : E → ℝ),
+        (∀ j, ∀ e ∈ C j, |σ j e| ≤ 1) → (∀ j, |Q| ≤ |∑ e ∈ C j, σ j e * f e|) →
+        (∀ e, 0 < K e) →
+        d * A * h_ks P.r_lat B.u_star (Q / A) ≤ ksGraphEnergy P.r_lat B.a_lat B.u_star f K ∧
+        (Q ≠ 0 → 0 < d * A * h_ks P.r_lat B.u_star (Q / A))) ∧
+      (∀ {E : Type} [Fintype E] {d Q : ℝ}, 0 < d → Q ≠ 0 →
+        ∀ (S_fil : Finset E), d ≤ (S_fil.card : ℝ) * B.a_lat → ∀ (f K : E → ℝ),
+        (∀ e ∈ S_fil, |Q| ≤ |f e|) → (∀ e, 0 < K e) →
+        d * (2 * (K_vac P.r_lat) ^ 2 / P.r_lat) * (2 * Real.pi * Q ^ 2 / K_vac P.r_lat) /
+          (B.a_lat ^ 2 + (2 * Real.pi * Q ^ 2 / (B.u_star * K_vac P.r_lat)) ^ (1 / 3 : ℝ) *
+            B.a_lat ^ (2 / 3 : ℝ)) ≤
+          ksGraphEnergy P.r_lat B.a_lat B.u_star f K)) ∧
     ((∀ {E : Type} [Fintype E] (s_nuc s_tot : E → ℝ),
         (∀ e, 0 ≤ s_tot e) → (∀ e, s_tot e ≤ s_nuc e) →
         0 ≤ ∑ e : E, B.a_lat ^ 3 * B.u_star *
@@ -4226,6 +4487,7 @@ theorem canonical_living_fr_ks_periodic_table_substrate_bridge
   · intro M N hN E κ _ _ _ χ hχ1 hχm hχfr hχneg lam hlam f_os src dst X hX Z_site hZsum q
     have hfr := (signedPerm_four_char_classification_and_fr_reduction hN).2.2.2.2 χ hχ1 hχm hχfr hχneg
     have hpsd := (fr_twisted_os_transfer_and_pauli_ground_state_law.1 N lam hlam f_os).2.1
+    have hpauli := fr_twisted_os_transfer_and_pauli_ground_state_law.2.2.1 N lam f_os
     have htrP : ∑ v : Fin M, (stiefelProj X v v).re = (N : ℝ) := by
       have h1 : (stiefelProj X).trace = (Xᴴ * X).trace := Matrix.trace_mul_comm X Xᴴ
       rw [hX] at h1
@@ -4233,7 +4495,7 @@ theorem canonical_living_fr_ks_periodic_table_substrate_bridge
       simpa [Matrix.trace, Matrix.diag, Complex.re_sum] using hre
     have hneut : ∑ v : Fin M, q v = 0 := by
       dsimp [q]; rw [Finset.sum_sub_distrib, hZsum, htrP, sub_self]
-    refine ⟨hfr, hpsd, hneut, ?_⟩
+    refine ⟨hfr, hpsd, hpauli, hneut, ?_⟩
     intro φ hpois f_star s_star
     have huniq := (ks_graph_strict_joint_convexity_and_unique_min src dst hr4 B.h_a_pos B.h_u_pos).2
       q ⟨f_star, hpois⟩
@@ -4280,9 +4542,12 @@ theorem canonical_living_fr_ks_periodic_table_substrate_bridge
       rw [hK0 e₀]
       exact ((K_ks_and_F_ks_spec_and_sandwich hr4).1 (s_star e₀) hspos.le).2.2.2.1 hspos |>.ne
     exact hlyap.2.2 ⟨e₀, hK_ne⟩
-  · intro E _ _ m A d Q hA hd C hCne hCdisj harea hthick σ f K hσ hQ hK
-    exact (ks_jensen_disjoint_cut_lower_bound_and_filament_blowup hr4 B.h_u_pos).2.1
-      B.h_a_pos hA hd C hCne hCdisj harea hthick σ f K hσ hQ hK
+  · refine ⟨fun hA hd C hCne hCdisj harea hthick σ f K hσ hQ hK =>
+        (ks_jensen_disjoint_cut_lower_bound_and_filament_blowup hr4 B.h_u_pos).2.1
+          B.h_a_pos hA hd C hCne hCdisj harea hthick σ f K hσ hQ hK,
+      fun hd hQ S_fil hlen f K hfQ hK =>
+        (ks_jensen_disjoint_cut_lower_bound_and_filament_blowup hr4 B.h_u_pos).2.2.1
+          B.h_a_pos hd hQ S_fil hlen f K hfQ hK⟩
   · refine ⟨fun s_nuc s_tot hst hscr => ?_, fun w R Q1 Q2 C ρ N δ hw hR hρ hρsum hδ => ?_⟩
     · have h := (ks_envelope_deriv_concavity_convexity_and_screening hr4 B.h_u_pos).2.2.2.2.2.1
         (fun _ => B.a_lat ^ 3) s_nuc s_tot (fun _ => pow_nonneg B.h_a_pos.le 3) hst hscr
@@ -4291,19 +4556,23 @@ theorem canonical_living_fr_ks_periodic_table_substrate_bridge
         w R Q1 Q2 C ρ N δ hw hR hρ hρsum hδ
 
 /-- **Concrete Non-Vacuous `N = 2, M = 3` Witness (`r_lat = 6, a_lat = 1/2, u_star = 1`):**
-exercises the genuine `N = 2` FR `Γ_2` exchange leaf (`frChar (spSwap 0 1) = -1`), a non-vanishing
-`M = 3 ≥ N = 2` Slater frame `X = stdStiefelFrame 3 2 ∈ St(2, 3)` with nuclear charge
-`Z_site = ![0, 1, 1]` giving nonzero neutral dipole `q = ![-1, 0, +1]` on the 2-edge chain
-`0 → 1 → 2` (2 disjoint 1-edge cuts!), exact Thomson flux `f_* = ![-1, -1]`, **strictly opposing
-initial living `CliffordCLR` drifts** (`K̇_direct < 0 < K̇_KS`), an explicit KS CLR trajectory
-`K_lin` with strictly negative Lyapunov derivative `U̇_KS(0) < 0`, AND a strictly positive
-disjoint-cut anti-collapse lower bound `> 0`! -/
+exercises the genuine `N = 2` FR `Γ_2` exchange leaf (`frChar (spSwap 0 1) = -1`), a **genuinely
+nonzero** alternating OS transfer matrix `T_FR` built from the 3 coordinate features `eDiag`
+(`T_FR (0, 1) (0, 1) = 1/2 ≠ 0` and `T_FR *ᵥ slaterDet X = slaterDet X` with `X = stdStiefelFrame 3 2`),
+nuclear charge `Z_site = ![0, 1, 1]` giving nonzero neutral dipole `q = ![-1, 0, +1]` on the 2-edge
+chain `0 → 1 → 2` (2 disjoint 1-edge cuts!), exact Thomson flux `f_* = ![-1, -1]`, **strictly opposing
+initial living `CliffordCLR` drifts** (`K̇_direct < 0 < K̇_KS`), an **explicit initial tangent witness**
+`K_lin` satisfying the CLR derivative and strictly negative Lyapunov derivative `U̇_KS(0) < 0` at
+`t = 0` (not claiming an interval ODE solution), AND a strictly positive disjoint-cut anti-collapse
+lower bound `> 0`! -/
 theorem canonical_living_fr_ks_periodic_table_instantiation :
     ∃ (S : SubstrateSpec) (P : LivingSolitonEmergencePackage S)
       (B : LivingFRKogutSusskindBridgePackage S P),
       P.r_lat = 6 ∧ B.a_lat = 1 / 2 ∧ B.u_star = 1 ∧
       let src : Fin 2 → Fin 3 := fun e => if e = 0 then 0 else 1
       let dst : Fin 2 → Fin 3 := fun e => if e = 0 then 1 else 2
+      let eDiag : Fin 3 → Fin 3 → ℂ := fun k j => if j = k then 1 else 0
+      let cfg01 : Config 2 (Fin 3) := fun p => if p = 0 then (0 : Fin 3) else 1
       let X : Matrix (Fin 3) (Fin 2) ℂ := stdStiefelFrame 3 2
       let Z_site : Fin 3 → ℝ := fun v => if v = 0 then 0 else 1
       let φ : Fin 3 → ℝ := fun v => if v = 0 then -(16 * Real.pi) else if v = 1 then -(8 * Real.pi) else 0
@@ -4313,6 +4582,8 @@ theorem canonical_living_fr_ks_periodic_table_instantiation :
       let K_lin : Fin 2 → ℝ → ℝ := fun e t =>
         K_vac P.r_lat + t * ksClrDrift S.η P.r_lat (s_star e) (K_vac P.r_lat)
       frChar (spSwap (0 : Fin 2) 1) = -1 ∧
+      frTwistedOSTransfer 2 (fun _ : Fin 3 => 1) eDiag cfg01 cfg01 = (1 / 2 : ℂ) ∧
+      frTwistedOSTransfer 2 (fun _ : Fin 3 => 1) eDiag *ᵥ slaterDet X = (1 : ℂ) • slaterDet X ∧
       Xᴴ * X = 1 ∧
       (∑ v : Fin 3, Z_site v = ((2 : ℕ) : ℝ)) ∧
       (∀ x, graphDiv src dst f_star x = q x) ∧
@@ -4333,6 +4604,8 @@ theorem canonical_living_fr_ks_periodic_table_instantiation :
       h_u_pos := by norm_num }
   let src : Fin 2 → Fin 3 := fun e => if e = 0 then 0 else 1
   let dst : Fin 2 → Fin 3 := fun e => if e = 0 then 1 else 2
+  let eDiag : Fin 3 → Fin 3 → ℂ := fun k j => if j = k then 1 else 0
+  let cfg01 : Config 2 (Fin 3) := fun p => if p = 0 then (0 : Fin 3) else 1
   let X : Matrix (Fin 3) (Fin 2) ℂ := stdStiefelFrame 3 2
   let Z_site : Fin 3 → ℝ := fun v => if v = 0 then 0 else 1
   let φ : Fin 3 → ℝ := fun v => if v = 0 then -(16 * Real.pi) else if v = 1 then -(8 * Real.pi) else 0
@@ -4344,9 +4617,22 @@ theorem canonical_living_fr_ks_periodic_table_instantiation :
   have hfr_swap : frChar (spSwap (0 : Fin 2) 1) = -1 := by
     have h01 : (0 : Fin 2) ≠ 1 := by decide
     simp [frChar, signedPermChar, spSwap, spPure, boolSignC, permSignC_swap h01]
-  have hX : Xᴴ * X = 1 :=
-    ((fr_twisted_os_transfer_and_pauli_ground_state_law.2.2.2 3 2 (fun _ => 1)).2
-      (by omega) (fun _ => zero_le_one) (fun _ _ _ => le_rfl)).1
+  have hdiag_spec := (fr_twisted_os_transfer_and_pauli_ground_state_law.2.2.2 3 2 (fun _ => 1)).2
+    (by omega) (fun _ => zero_le_one) (fun _ _ _ => le_rfl)
+  have hX : Xᴴ * X = 1 := hdiag_spec.1
+  have hT_slater : frTwistedOSTransfer 2 (fun _ : Fin 3 => 1) eDiag *ᵥ slaterDet X =
+      (1 : ℂ) • slaterDet X := by
+    simpa [eDiag, X] using hdiag_spec.2.1
+  have hT_01 : frTwistedOSTransfer 2 (fun _ : Fin 3 => 1) eDiag cfg01 cfg01 = (1 / 2 : ℂ) := by
+    rw [fr_twisted_os_transfer_and_pauli_ground_state_law.2.1]
+    have hK : ∀ i j : Fin 3, osKernel (fun _ : Fin 3 => (1 : ℝ)) eDiag i j = if i = j then 1 else 0 := by
+      intro i j
+      fin_cases i <;> fin_cases j <;> simp [osKernel, eDiag]
+    have hdet : (Matrix.of fun a b : Fin 2 => osKernel (fun _ : Fin 3 => (1 : ℝ)) eDiag (cfg01 a) (cfg01 b)).det = 1 := by
+      rw [Matrix.det_fin_two]
+      simp [cfg01, hK]
+    rw [hdet]
+    norm_num
   have hZ : ∑ v : Fin 3, Z_site v = ((2 : ℕ) : ℝ) := by
     simp [Z_site, Fin.sum_univ_three]
     norm_num
@@ -4371,10 +4657,10 @@ theorem canonical_living_fr_ks_periodic_table_instantiation :
       frChar (spSwap (⟨0, by omega⟩ : Fin 2) ⟨1, by omega⟩) := by
     rw [hfr_id]
     exact hfr_swap.symm
-  have hpart1 := (hbridge.1 (M := 3) (N := 2) (by omega) (E := Fin 2) (κ := Fin 1)
+  have hpart1 := (hbridge.1 (M := 3) (N := 2) (by omega) (E := Fin 2) (κ := Fin 3)
     frChar (signedPermChar_one true true) (signedPermChar_mul true true)
     hfr_eq hfr_id
-    (fun _ => 1) (fun _ => zero_le_one) (fun _ _ => 1) src dst X hX Z_site hZ).2.2.2 φ hpois
+    (fun _ => 1) (fun _ => zero_le_one) eDiag src dst X hX Z_site hZ).2.2.2.2 φ hpois
   have hopp : ∀ e : Fin 2, clrDriftPlus S.η P.r_lat (1 - s_star e) (K_vac P.r_lat) < 0 ∧
       0 < ksClrDrift S.η P.r_lat (s_star e) (K_vac P.r_lat) := fun e =>
     (hpart1.2.1 e).2.2 (by change f_star e ≠ 0; rw [hf_val e]; norm_num)
@@ -4390,7 +4676,7 @@ theorem canonical_living_fr_ks_periodic_table_instantiation :
   have hlyap_neg := hlyap.2.2 ⟨0, by change f_star 0 ≠ 0; rw [hf_val 0]; norm_num⟩
   -- Two disjoint 1-edge cuts C 0 = {0}, C 1 = {1}, A = 1/4, d = 1, Q = -1
   let C : Fin 2 → Finset (Fin 2) := fun j => {j}
-  have hcut := hbridge.2.1 (m := 2) (A := 1 / 4) (d := 1) (Q := -1) (by norm_num) (by norm_num) C
+  have hcut := hbridge.2.1.1 (m := 2) (A := 1 / 4) (d := 1) (Q := -1) (by norm_num) (by norm_num) C
     (fun j => Finset.singleton_nonempty j)
     (fun j₁ j₂ hne => Finset.disjoint_singleton.mpr hne)
     (fun j => by simp [C, B]; norm_num)
@@ -4399,8 +4685,8 @@ theorem canonical_living_fr_ks_periodic_table_instantiation :
     (fun _ _ _ => by norm_num)
     (fun j => by simp [C, hf_val j])
     (fun _ => K_vac_pos P.h_r_gt_four)
-  exact ⟨S, P, B, hr6, rfl, rfl, hfr_swap, hX, hZ, hpois, hf_val, hopp, hlyap.1, hlyap_neg,
-    hcut.2 (by norm_num), hcut.1⟩
+  exact ⟨S, P, B, hr6, rfl, rfl, hfr_swap, hT_01, hT_slater, hX, hZ, hpois, hf_val, hopp,
+    hlyap.1, hlyap_neg, hcut.2 (by norm_num), hcut.1⟩
 
 end RootedLivingFRKSBridge
 
@@ -4416,7 +4702,7 @@ def node_fr_spin_statistics_framed_exchange_and_os_alternating_transfer_law : No
     imports := [
       "IMPORTED: Mod36.{quatToSO3, quatToSO3Mat, quatToSO3_kernel_and_fibers, spinZQuat}, Mod40.{osKernel}, Mod97.{osFeatureMat, osKernelN, permMat, antisymProj, sectorProj_properties, slaterDet, slaterDet_antisym_pauli_and_unitary_cov}, Mathlib.{Equiv.Perm.isConj_swap, Equiv.Perm.swap_induction_on', Matrix.det_apply', Finset.orderEmbOfFin}",
       "MODEL: unit-quaternion Q_8 lifts qI/qJ/qK inside unitary H = SU(2), simultaneous spatial/isorotation framedAction (g, h) (x, q) = (R(h) x, g q h^{-1}), based S^3 homotopy spin4piHomotopy, signed-permutation group SignedPerm N = (Z_2)^N rtimes S_N with four characters signedPermChar, and alternating OS transfer matrix frTwistedOSTransfer N lam f = P_alt * Z_N * P_alt",
-      "SCOPE: proves (1) Q_8 -> V_4 commutator qK * qI * qK^{-1} * qI^{-1} = -1 in ker(quatToSO3) with projected SO(3) commutation, plus the adversarial scalar-character no-go (every 1D homomorphism H ->* C^* on any subgroup containing qI, qK sends -1 to +1); (2) explicit continuous framed 2-Skyrmion attractive-channel exchange path A preserving perpendicular relative orientation with signed-permutation holonomy -1, paired with positive control path B swapping the exact same centers with lifted holonomy +1; (3) explicit continuous based S^3 null-homotopy contracting spinZQuat(4 pi t) to 1 with fixed endpoints while spinZQuat(2 pi) = -1 != 1; (4) exact 4-character classification of Gamma_N (N >= 2) and reduction 4 -> 2 -> 1 under the explicit FR identification flip = swap and spin-1/2 condition flip = -1; and (5) exact OS Gram factorization, PSD reflection positivity (including symmetric diagonal weights D^H T_FR D), Karlin-McGregor determinant formula (N!)^{-1} det[K(x_a, y_b)], Pauli vanishing on coincident spin-orbital tuples, vanishing for M < N, and exact diagonal top eigenvalue prod_{a < N} mu_a attained by slaterDet (strictly < mu_0^N iff N exceeds the multiplicity of mu_0). HARD BOUNDARY: shrinks the finite-particle scalar exchange-sector choice to one topological Z_2 superselection bit conditional on the continuum FR identification (exchange ~ 2 pi rotation); does not derive the continuum FR homotopy on the unconstrained lattice (S^3)^{L^3} or electron-soliton identification; planned numerical companion: EXP-LP-098A"
+      "SCOPE: proves directly in the registered headline (1) Q_8 -> V_4 commutator qK * qI * qK^{-1} * qI^{-1} = -1 in ker(quatToSO3) with projected SO(3) commutation, plus the adversarial scalar-character no-go (every 1D homomorphism H ->* C^* on any subgroup containing qI, qK sends -1 to +1); (2) explicit continuous framed 2-Skyrmion attractive-channel exchange path A (proved Continuous pathA, distinct centers for d != 0, preserving perpendicular relative orientation at all t) with signed-permutation holonomy frChar(spSwap 0 1) = -1, paired with positive control path B (proved Continuous pathB) swapping the exact same centers with lifted holonomy frChar(spMul (spFlip 0) (spSwap 0 1)) = +1; (3) explicit continuous based S^3 null-homotopy contracting spinZQuat(4 pi t) to 1 with fixed endpoints while spinZQuat(2 pi) = -1 != 1; (4) exact 4-character classification & distinctness of Gamma_N (N >= 2), intermediate 4 -> 2 reduction under flip = swap, and unique reduction to frChar under spin-1/2 (flip = -1); and (5) exact OS Gram factorization, PSD reflection positivity (including symmetric diagonal weights D^H T_FR D), Karlin-McGregor determinant formula (N!)^{-1} det[K(x_a, y_b)], Pauli vanishing on coincident spin-orbital tuples, vanishing for M < N, and exact diagonal top eigenvalue prod_{a < N} mu_a attained by slaterDet (strictly < mu_0^N iff exists a, mu_a < mu_0, assuming M > 0 and strictly positive weights forall k, 0 < mu k). HARD BOUNDARY: shrinks the finite-particle scalar exchange-sector choice to one topological Z_2 superselection bit conditional on the continuum FR identification (exchange ~ 2 pi rotation); does not derive the continuum FR homotopy on the unconstrained lattice (S^3)^{L^3} or electron-soliton identification; planned numerical companion: EXP-LP-098A"
     ],
     title := "PART 1 (MOD 98) — FINKELSTEIN–RUBINSTEIN `ℤ₂` SPIN-STATISTICS, FRAMED 2-SKYRMION EXCHANGE + CONTROL, BASED `S³` HOMOTOPY & OS-POSITIVE ALTERNATING TRANSFER",
     paper := "Foundation/Rung2_Matter_3D/LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.lean (Module 98, Part 1)" }
@@ -4425,9 +4711,9 @@ def node_ks_fixed_displacement_dual_electrostatics_and_anti_collapse_law : NodeM
   { decl := ``ks_fixed_displacement_dual_electrostatics_and_anti_collapse_law,
     rung := 2, kind := .proven, root := .mathematics,
     imports := [
-      "IMPORTED: Mod93.{R_plus, R_plus_bounds, R_plus_deriv_and_curvature_bounds, phiPlusSlope, phiPlusSlope_strictMonoOn, phiPlusSlope_gt_linear, phiPlus, phiPlus_hasDerivAt, phiPlus_strictConvexOn, phiPlus_coercive, bondFreeEnergy, K_eq, K_eq_spec, K_eq_eq_of_slope, K_vac, K_vac_pos, e_vac, B_bag_pos, E_clr, E_clr_le_bondFreeEnergy}, Mod97.{graphDiv, edgeStrain}, Mathlib.{IsCompact.exists_isMinOn, ConvexOn.map_sum_le, integral_rpow, intervalIntegral.integral_comp_mul_left}",
+      "IMPORTED: Mod93.{R_plus, R_plus_bounds, R_plus_deriv_and_curvature_bounds, phiPlusSlope, phiPlusSlope_strictMonoOn, phiPlusSlope_gt_linear, phiPlus, phiPlus_hasDerivAt, phiPlus_strictConvexOn, phiPlus_coercive, bondFreeEnergy, K_eq, K_eq_spec, K_eq_eq_of_slope, K_vac, K_vac_pos, e_vac, B_bag_pos, E_clr, E_clr_le_bondFreeEnergy}, Mod97.{graphDiv, edgeStrain}, Mathlib.{IsCompact.exists_isMinOn, ConvexOn.map_sum_le, integral_rpow, intervalIntegral.intervalIntegrable_rpow', intervalIntegral.integral_comp_mul_left}",
       "MODEL: fixed-displacement classical Hamiltonian living electrostatic energy ksGraphEnergy r a u_* f K = sum_e [2 pi K_vac f_e^2 / (a K_e) + a^3 u_* g_vac(r, K_e)] (permittivity eps = K / K_vac), equilibrium coupling K_ks r s >= K_vac r, equilibrium envelope F_ks r s, softening excess ksSofteningExcess r s, reduced flux-density energy h_ks r u_* x, electric field E_ks_field, and living CliffordCLR driving drift ksClrDrift",
-      "SCOPE: completely eliminates Module 97's No-Go Wall #2 for the fixed-displacement constitutive model with zero new substrate parameters: proves (1) exact two-sided analytic sandwich k max(1, s^{1/3}) <= K_ks <= (r/2)(1 + s^{1/3}) and (2 k^2 / r) s / (1 + s^{1/3}) <= F_ks <= min(k s, (3/2) k s^{2/3}); (2) exact negative-strain Legendre-Fenchel dual linking F_ks directly to Module 93's E_clr(r, -E^2 / (8 pi u_* k)); (3) strict joint convexity and global existence/uniqueness of (f_*, K_*) on {graphDiv f = q} x (0, infty)^E with K_* >= K_vac (zero melting); (4) exact C^1 derivative F_ks'(s) = k^2 / K_ks, strict concavity in s + exact positive screening shift (Delta U_KS > 0), and simultaneous strict convexity of h_ks in flux f; (5) Jensen disjoint-cut a-independent global lower bound U_graph >= d A h_ks(Q / A) > 0 AND simple-filament Omega(d |Q|^{4/3} a^{-2/3}) -> +infty blowup as a -> 0+; and (6) Born-Infeld-like point-charge field bound |E_ks(D)| <= min(|D|, (8 pi u_* k)^{1/3} |D|^{1/3}), finite radial potential & exact Q^{3/2} scaling, and living CliffordCLR ODE (dK/dt != 0) repulsion from 0 (ksClrDrift > 0 on (0, K_vac)) + exact Lyapunov descent <= 0. HARD BOUNDARY: applies to classical continuous-flux fixed-displacement electrostatics with constitutive law eps = K / K_vac; Module 97's No-Go Wall #2 remains valid for the original capped direct-strain model; independent Cartesian edge couplings retain continuum cubic anisotropy relative to the isotropic radial model; planned numerical companion: EXP-LP-098B"
+      "SCOPE: completely eliminates Module 97's No-Go Wall #2 for the fixed-displacement constitutive model with zero new substrate parameters: proves directly in the registered headline (1) exact two-sided analytic sandwich k max(1, s^{1/3}) <= K_ks <= (r/2)(1 + s^{1/3}) and (2 k^2 / r) s / (1 + s^{1/3}) <= F_ks <= min(k s, (3/2) k s^{2/3}); (2) exact negative-strain Legendre-Fenchel dual linking F_ks directly to Module 93's E_clr(r, -E^2 / (8 pi u_* k)); (3) strict joint convexity and global existence/uniqueness of (f_*, K_*) on {graphDiv f = q} x (0, infty)^E with K_* >= K_vac (zero melting); (4) exact C^1 derivative F_ks'(s) = k^2 / K_ks, strict concavity in s, reference-subtracted screening shift Delta U_KS >= 0 (strictly > 0 whenever exists e, 0 < w e and s_tot e < s_nuc e), and simultaneous strict convexity of h_ks in flux f; (5) Jensen disjoint-cut a-independent global lower bound U_graph >= d A h_ks(Q / A) > 0 AND simple-filament Omega(d |Q|^{4/3} a^{-2/3}) -> +infty blowup as a -> 0+; and (6) Born-Infeld-like point-charge field bound |E_ks(D)| <= min(|D|, (8 pi u_* k)^{1/3} |D|^{1/3}), integrable radial potential majorant 3 (8 pi u_* k |Q|)^{1/3} R^{1/3}, certified IntervalIntegrable finite-radius radial self-energy on 0..R with dominated upper bound and exact finite-radius rescaling U_rad(Q; sqrt(|Q|) X) = |Q|^{3/2} U_rad(1; X) (infinite-domain R -> infty convergence and phi_Q(0) = 3 U_point(Q)/(2 Q) are left to planned numerical verification), and living CliffordCLR ODE (dK/dt != 0) repulsion from 0 (ksClrDrift > 0 on (0, K_vac)) + exact Lyapunov HasDerivAt <= 0 (< 0 off equilibrium). HARD BOUNDARY: applies to classical continuous-flux fixed-displacement electrostatics with constitutive law eps = K / K_vac; Module 97's No-Go Wall #2 remains valid for the original capped direct-strain model; independent Cartesian edge couplings retain continuum cubic anisotropy relative to the isotropic radial model; planned numerical companion: EXP-LP-098B"
     ],
     title := "PART 2 (MOD 98) — FIXED-DISPLACEMENT KOGUT–SUSSKIND DUAL LIVING ELECTROSTATICS, JENSEN ANTI-COLLAPSE & LIVING `CliffordCLR` REPULSION (WALL #2 RESOLVED)",
     paper := "Foundation/Rung2_Matter_3D/LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.lean (Module 98, Part 2)" }
@@ -4438,7 +4724,7 @@ def node_skyrmion_valley_and_nonlinear_ks_nuclear_sensitivity_law : NodeMeta :=
     imports := [
       "IMPORTED: Mod93.{K_eq, K_eq_monotone, K_vac, K_vac_pos}, Mod98.Part2.{K_ks, F_ks, ksSofteningExcess, E_ks_field, ks_exact_negative_strain_dual, ks_envelope_deriv_concavity_convexity_and_screening}, Mathlib.{exists_hasDerivAt_eq_slope, intermediate_value_Icc, integral_rpow}",
       "MODEL: continuous fixed-Z symmetry-Coulomb functional skyrmionValleyEnergy c_s c_C Z B = c_s (B - 2 Z)^2 / B + c_C Z^2 B^{-1/3} (recast via x = B^{1/3} as x^6 = Z^2 (4 + beta x^2)), inverse constitutive map D_ks_of_E, and radial quadrature polarization term quadPolTerm",
-      "SCOPE: proves (1) existence, uniqueness, B_*(Z) > 2 Z, strict Z-monotonicity, and strictly increasing neutron-excess ratio B_*(Z)/(2 Z) = sqrt(1 + beta x_*^2 / 4) for the continuous fixed-Z symmetry-Coulomb minimizer; (2) exact 1-Lipschitz KS dielectric field law 0 <= E_ks(D_2) - E_ks(D_1) <= D_2 - D_1 (proved purely via 1-strong monotonicity of D_ks_of_E without C^2 calculus); (3) exact finite-quadrature nonlinear dielectric perturbation bound |U_corr(Q_n2) - U_corr(Q_n1)| <= N delta_pol upgrading Module 95 Part 4 to nucleus-dependent nonlinear KS dielectrics (giving |Delta E_N| <= N (delta_X2C + delta_pol)); and (4) radial point-vs-finite KS potential bound 6 (8 pi u_* k Z)^{1/3} R_c^{1/3}. HARD BOUNDARY: skyrmionValleyEnergy is a conditional continuous Maxwell-Coulomb nuclear model (physical nuclear stability additionally requires bulk/surface/pairing energies, integer B, and an independent derivation of c_s and the baryon-to-charge radius calibration); planned numerical companion: EXP-LP-098C"
+      "SCOPE: proves directly in the registered headline (1) existence, uniqueness, B_*(Z) > 2 Z, strict Z-monotonicity, and strictly increasing neutron-excess ratio B_*(Z)/(2 Z) = sqrt(1 + beta x_*^2 / 4) for the continuous fixed-Z symmetry-Coulomb minimizer; (2) exact 1-Lipschitz KS dielectric field law 0 <= E_ks(D_2) - E_ks(D_1) <= D_2 - D_1 (proved purely via 1-strong monotonicity of D_ks_of_E without C^2 calculus); (3) exact finite-quadrature nonlinear dielectric perturbation bound |U_corr(Q_n2) - U_corr(Q_n1)| <= N delta_pol AND its explicit composition with uniform neutral (N) and cation (N - 1) X2C bounds into total-energy |E_tot2(x_2) - E_tot1(x_1)| <= N (delta_X2C + delta_pol) and ionization |IE_2 - IE_1| <= (2 N - 1) (delta_X2C + delta_pol); and (4) radial point-vs-finite KS potential majorant integral 6 (8 pi u_* k Z)^{1/3} R_c^{1/3}. HARD BOUNDARY: skyrmionValleyEnergy is a conditional continuous Maxwell-Coulomb nuclear model (physical nuclear stability additionally requires bulk/surface/pairing energies, integer B, and an independent derivation of c_s and the baryon-to-charge radius calibration); planned numerical companion: EXP-LP-098C"
     ],
     title := "PART 3 (MOD 98) — CONDITIONAL SKYRMION SYMMETRY–COULOMB VALLEY & NONLINEAR KS NUCLEAR-SENSITIVITY BOUND (`|ΔE_N| ≤ N (δ_X2C + δ_pol)`)",
     paper := "Foundation/Rung2_Matter_3D/LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.lean (Module 98, Part 3)" }
@@ -4459,8 +4745,8 @@ def node_canonical_living_fr_ks_periodic_table_substrate_bridge : NodeMeta :=
     rung := 2, kind := .proven, root := .rooted,
     imports := [
       "IMPORTED: Mod62.{SubstrateSpec, canonicalSubstrate_exists}, Mod93.{LivingSolitonEmergencePackage, canonical_living_soliton_instantiation, R_plus, R_plus_bounds, phiPlusSlope, clrDriftPlus, clrDriftPlus_eq_mobility_form, K_eq_spec, K_vac, K_vac_pos}, Mod95.{stiefelProj}, Mod97.{graphDiv, graphGrad, edgeStrain}, Mod98.Parts1-3",
-      "MODEL: strictly irreducible (2 own data / 2 own proof fields: a_lat > 0, u_star > 0) bridge package LivingFRKogutSusskindBridgePackage S P wiring Rung-0 SubstrateSpec S and Rung-2.2 LivingSolitonEmergencePackage S into the FR Gamma_N spin-1/2 reduction -> OS-positive alternating transfer T_FR -> Slater 1-RDM charge neutrality -> unique fixed-displacement KS minimizer & opposing initial living CliffordCLR drifts (Kdot_direct < 0 < Kdot_KS) + KS Lyapunov descent -> disjoint-cut anti-collapse -> signed KS screening shift & nonlinear KS nuclear-sensitivity chain",
-      "SCOPE: strictly zero-piggybacking, zero-dead-field rooted bridge (4/4 own fields strictly load-bearing, zero positivity echoes) deriving from (S, P, B): (1) FR Gamma_N reduction to frChar, PSD OS-positive T_FR, exact Slater 1-RDM neutrality sum_v q_v = 0, unique global fixed-displacement KS minimizer (f_KS, K_KS) with K_KS >= K_vac(P.r_lat), exact opposing initial living CliffordCLR drifts (-S.eta R_+(k) s_* < 0 < +S.eta R_+(k) s_* when f_* != 0), and exact KS Lyapunov descent <= 0 (< 0 whenever exists e, f_* e != 0); (2) disjoint-cut a-independent global anti-collapse lower bound d A h_ks(Q / A) <= ksGraphEnergy (> 0 for Q != 0); and (3) signed KS screening shift >= 0 (> 0 under strict screening) plus exact finite-quadrature nonlinear nuclear sensitivity |U_corr(Q_n2) - U_corr(Q_n1)| <= N delta_pol. Non-vacuity is constructively witnessed at N = 2, M = 3, r_lat = 6, a_lat = 1/2, u_star = 1 by canonical_living_fr_ks_periodic_table_instantiation (exercising frChar(swap 0 1) = -1, stdStiefelFrame 3 2, nonzero dipole q = ![-1, 0, +1] on a 2-edge chain, opposing initial living drifts, explicit trajectory K_lin with Udot_KS(0) < 0, and strictly positive 2-cut lower bound). HARD BOUNDARY (eft_interface_bridged): explicitly retains (a) FR covering-space identification, nontrivial Z_2 sector selection, and electron-soliton identification; (b) classical continuous-flux constitutive identification eps = K / K_vac and electrical unit scale; (c) conditional nuclear packing/symmetry-energy parameters and helium length/energy calibrations; and (d) PDG-conditioned upstream alpha_EM matching, X2C reduction, HF/correlation boundary, and finite numerical resolution targeted by planned companion experiments EXP-LP-098A/B/C"
+      "MODEL: strictly irreducible (2 own data / 2 own proof fields: a_lat > 0, u_star > 0) bridge package LivingFRKogutSusskindBridgePackage S P wiring Rung-0 SubstrateSpec S and Rung-2.2 LivingSolitonEmergencePackage S into a shared-parameter 5/5 rooted bundle covering FR Gamma_N reduction, OS-positive alternating transfer T_FR (+ Pauli vanishing), Slater 1-RDM neutrality, conditional fixed-displacement KS minimizer & opposing initial living CLR drifts + KS Lyapunov HasDerivAt, disjoint-cut anti-collapse, simple-filament Omega(a^{-2/3}) lower bound, signed KS screening shift, and nonlinear KS nuclear sensitivity",
+      "SCOPE: strictly zero-piggybacking, zero-dead-field rooted bridge (4/4 own fields strictly load-bearing, 5/5 top-level spine-reaching conjuncts, zero positivity echoes) deriving from shared (S, P, B) parameters: (1) FR Gamma_N reduction to frChar, PSD OS-positive T_FR with coincident-tuple Pauli vanishing, exact Slater 1-RDM neutrality sum_v q_v = 0, and conditional on a supplied Poisson solution phi, unique global fixed-displacement KS minimizer (f_KS, K_KS) with K_KS >= K_vac(P.r_lat), exact opposing initial living CliffordCLR drifts (-S.eta R_+(k) s_* < 0 < +S.eta R_+(k) s_* when f_* != 0), and exact KS Lyapunov HasDerivAt <= 0 (< 0 whenever exists e, f_* e != 0); (2) disjoint-cut a-independent global anti-collapse lower bound d A h_ks(Q / A) <= ksGraphEnergy (> 0 for Q != 0); (3) simple-filament Omega(d |Q|^{4/3} a^{-2/3}) lower bound; (4) signed KS screening shift >= 0 (> 0 whenever exists e, s_tot e < s_nuc e); and (5) exact finite-quadrature nonlinear nuclear sensitivity |U_corr(Q_n2) - U_corr(Q_n1)| <= N delta_pol. Non-vacuity is constructively witnessed at N = 2, M = 3, r_lat = 6, a_lat = 1/2, u_star = 1 by canonical_living_fr_ks_periodic_table_instantiation (exercising frChar(swap 0 1) = -1, a genuinely nonzero alternating transfer T_FR (0,1) (0,1) = 1/2 with T_FR *ᵥ slaterDet X = slaterDet X for X = stdStiefelFrame 3 2, nonzero dipole q = ![-1, 0, +1] on a 2-edge chain, opposing initial living drifts, explicit initial tangent witness K_lin with Udot_KS(0) < 0 at t = 0, and strictly positive 2-cut lower bound). HARD BOUNDARY (eft_interface_bridged): character reduction, OS transfer PSD, Slater neutrality, and Poisson-conditional KS minimization share (S, P, B) without deriving X from f_os or proving graph connectivity without phi; explicitly retains (a) FR covering-space identification, nontrivial Z_2 sector selection, and electron-soliton identification; (b) classical continuous-flux constitutive identification eps = K / K_vac and electrical unit scale; (c) conditional nuclear packing/symmetry-energy parameters and helium length/energy calibrations; and (d) PDG-conditioned upstream alpha_EM matching, X2C reduction, HF/correlation boundary, and finite numerical resolution targeted by planned companion experiments EXP-LP-098A/B/C"
     ],
     title := "PART 5 (MOD 98) — STRICTLY IRREDUCIBLE `LivingFRKogutSusskindBridgePackage` SUBSTRATE BRIDGE & `N = 2` WALL-REMOVAL SYNTHESIS (`.rooted`, `eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.lean (Module 98, Part 5)" }
