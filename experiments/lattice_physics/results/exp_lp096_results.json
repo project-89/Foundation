@@ -1,25 +1,27 @@
 {
   "schema": "exp_lp096_results_v1",
   "provenance": {
-    "foundation_commit": "0a9167e814c3577f2082e5734222973612ae669d",
+    "foundation_commit": "b4184221a75180444588eb0c5d76ff007c489527",
     "git_branch": "exp/rung25-living-covalent-bonding-and-cgc",
     "git_worktree_dirty": false,
     "mode": "full_confirmatory",
     "workers": 4,
     "platform": "macOS-15.6.1-arm64-arm-64bit",
     "python_version": "3.11.2",
-    "driver_sha256": "aa7d606ed41a5d9636466632772eaa1240672ab55535e57699f6a79b6eca6ca5",
+    "driver_sha256": "415a1b2edd8177bc55fdf979d42cb65455288d687e439284be8538b9b5fd9c17",
     "c99_kernel_sha256": "efe7cba95bc70d6ef77d1b8989750fcb6140a18e65ac8b53536bee196198b8dc",
     "bse_pople_basis_v1_sha256": "644da4c9f2347a766c65ea13daf7f3e89a46c0f86a5bd9c3bb20552136ad149e",
     "waasmaier_kirfel_1995_v2_sha256": "e1bc4474bed6d0e7684e805feaf12243ec0940f8e589e26d3c2c176a5347bd10",
-    "pre_run_bundle_sha256": "5902afdd6b7bbd7d5aaa47d229f6965487ec6a445526fb5e67c2b685c86814fa",
+    "pre_run_bundle_sha256": "acf3cecbe25bfccbdd0dc623fb8ce23a4027de5df3df8394c0b5ab4fe51a81f3",
     "relative_outputs": {
       "results_json": "experiments/lattice_physics/results/exp_lp096_results.json",
       "r3d_form_factors_json": "experiments/lattice_physics/results/exp_lp096_r3d_10elem_form_factors.json",
       "figure_png": "experiments/lattice_physics/figures/fig103_living_covalent_bonding_and_cgc.png"
     },
+    "t2_reused_from_audited_results_sha256": "9911eef7a5e806a914526ef8c49f5835a98dfd8b207c9f5950a77f98daf7d514",
+    "t2_reused_from_audited_commit": "0a9167e814c3577f2082e5734222973612ae669d",
     "fig103_sha256": "e89570b62900dc9fd2a5a167a23e6cabb47b3ae1a2f5a1985a8ca854840d7e5b",
-    "r3d_ff_export_sha256": "d68facce004ef4ab9dc29212c56a5efc895417240edf10bc0734139b494f9a0c"
+    "r3d_ff_export_sha256": "070adb72b410e7263fd62a9b30aa28003ca1f4481d3859a3066191fffc24c8eb"
   },
   "gates": {
     "G01_P01_P04_integrals_symmetry_stiefel": true,
@@ -129,12 +131,12 @@
     "P12_debye_sph_avg_max_err": 3.979039320256561e-13,
     "P12_debye_min_val": 65.73203589726872,
     "P12_debye_pass": true,
-    "elapsed_s": 4.061039084001095,
+    "elapsed_s": 3.1084192499984056,
     "all_p0_passed": true
   },
   "T0_r3d_form_factors": {
     "passed": true,
-    "export_sha256": "d68facce004ef4ab9dc29212c56a5efc895417240edf10bc0734139b494f9a0c",
+    "export_sha256": "070adb72b410e7263fd62a9b30aa28003ca1f4481d3859a3066191fffc24c8eb",
     "n_settlements": 147,
     "max_norm_err": 7.602807272633072e-13,
     "min_rho_rad": 1.5359149556112642e-19,
@@ -146,7 +148,7 @@
     "nr_H_vs_free_H_max_err": 4.7611880174547316e-08,
     "x2c_H_vs_free_H_max_abs_diff": 1.82293231361097e-05,
     "x2c_H_vs_wk95_Hiso_max_abs_diff": 0.0001780532386548156,
-    "x2c_H_vs_itc2006_sds_max_abs_diff": null,
+    "x2c_H_vs_itc2006_sds_max_abs_diff": 0.0886069324823972,
     "adapter_verified": true,
     "summary_by_element": {
       "H": {
@@ -154,7 +156,7 @@
         "f0_err": 0.0,
         "f_kmax_liv": 0.08070819089684268,
         "f_kmax_wk95": 0.0806065205962807,
-        "wk95_label": "H",
+        "wk95_label": "Hiso",
         "wk95_mae": 3.85807077686919e-05,
         "wk95_max_abs_diff": 0.0001780532386548156,
         "liv_frz_max": 3.425038030968608e-14,
@@ -300,7 +302,7 @@
         "electronic_residual": 0.0009196653743819876
       }
     },
-    "elapsed_s": 468.5875501670089
+    "elapsed_s": 446.10032354200666
   },
   "T1A_diatomics": {
     "prolate_rows": [
@@ -4191,7 +4193,7 @@
       "He2_min_CP_dE_all_R_all_bases_Ha": 2.8446860209641045e-06,
       "He2_min_prolate_matched_subspace_dE_Ha": 1.2827202698240114e-05
     },
-    "elapsed_s": 26.027566667005885,
+    "elapsed_s": 23.602495040991926,
     "passed": true
   },
   "T1B_cubic_pbc_obc": {
@@ -5125,7 +5127,7 @@
         "all_L_rows_converged": true
       }
     ],
-    "elapsed_s": 30.199926417000825,
+    "elapsed_s": 28.21164833298826,
     "passed": true
   },
   "T2_reactions": {
@@ -11017,8 +11019,7 @@
       "barrier_vs_s_trans_ground_state_kcal": 45.03422397892078,
       "barrier_vs_gauche_cis_conformer_kcal": 41.99622215476032,
       "conformer_dE_gauche_minus_trans_kcal": 3.0380018241604576,
-      "lit_CCSDT_barrier_vs_s_trans_kcal": 24.5,
-      "reference_convention_note": "Guner/Houk literature CCSD(T) barrier (~24.5 kcal/mol) is referenced to separated ground-state s-trans 1,3-butadiene + ethylene; both s-trans and gauche minima are certified index-0.",
+      "reference_convention_note": "Guner et al. (2003) J. Phys. Chem. A 107, 11445, Table 9, rxn 7 recommends a 0 K activation enthalpy DeltaH_ddagger(0 K) = 23.3 +/- 2.0 kcal/mol referenced to separated ground-state s-trans 1,3-butadiene + ethylene. Our computed 45.03 kcal/mol (6-31G(d)) / 45.27 kcal/mol (6-31G(d,p)//6-31G(d)) is the uncorrected RHF electronic barrier DeltaE_ddagger_el (no ZPE or electron correlation); both s-trans and gauche minima are certified index-0.",
       "fragment_certifications": {
         "butadiene_s_trans": {
           "E": -154.91965404392005,
@@ -13949,7 +13950,8 @@
             "phi_rewiring_frozen": 0.0
           }
         ]
-      }
+      },
+      "lit_Guner2003_dH0_vs_s_trans_kcal": 23.3
     },
     "R5_Amide_Peptide_Surrogate": {
       "scope_note": "Minimal formamide surrogate (HCOOH + NH3 -> HCONH2 + H2O); no amino-acid stereochemistry or full polypeptide backbone.",
@@ -18124,5 +18126,5 @@
     "elapsed_s": 7568.273920333013,
     "passed": true
   },
-  "total_elapsed_s": 8098.49840195899
+  "total_elapsed_s": 502.34415633400204
 }
