@@ -382,8 +382,8 @@ double c_ks_G_diff(double r_lat, double K_vac, double s_t, double ds_nt) {
             double du_node = (four_pi * rq2 * w_q[q] * u_star) * gdiff;
             double g_node = rho_scale * frac_q * w_q[q] * Qenc / rq2;
             if (living_on == 2) {
-                /* Subtract exact linear bare-nucleus KS shift already folded into V_nuc^{KS} in h1_X2C!
-                 * Here bare_dK_q[q] holds dv_bare_ks[q] = V_nuc^{KS}(r_q) - (-Z/r_q) >= 0 (strictly < Z/r_q)! */
+                /* Subtract exact discrete bare-nucleus KS linearization v_disc = C_cum^T[w*(delta_n/(k+delta_n))*Z/r^2]
+                 * so living_mode == 2 has exact zero O(rho_e) quadrature-mismatch residual while V_nuc^{KS} sits in h1_X2C! */
                 du_node -= w_q[q] * rho_scale * out_rho_e[q] * bare_dK_q[q];
             }
             dU_liv_net += du_node;
@@ -691,10 +691,19 @@ def build_fem_mesh_clean(
                 acc_dv += int_dv_y_interval(1.0 / float(r_q[q + 1]), 1.0 / float(r_q[q]))
                 dv_bare_ks[q] = acc_dv
             V_nuc = (-float(Z) / r_q) + dv_bare_ks
-            # Store dv_bare_ks in bare_delta_n for C99 living_mode == 2 exact subtraction!
-            bare_delta_n[:] = dv_bare_ks
+            # Gate C01/C03 P1-2 exact discrete bare linearization subtraction:
+            # Keep the exact continuum KS-regularized nuclear potential V_nuc^{KS} in h1_X2C,
+            # while subtracting the EXACT discrete linearization of the C99 polarization functional
+            # at rho_e = 0:  v_disc = C_cum^T [ w * (delta_n/(K_vac+delta_n)) * Z / r^2 ].
+            # This guarantees ZERO spurious O(rho_e) quadrature-mismatch term on the production mesh!
+            g_bare_disc = np.zeros(n_q, dtype=np.float64)
             for q in range(n_q):
-                bare_s_n[q] = (float(Z) ** 2) / (8.0 * math.pi * (float(r_q[q]) ** 4) * u_star * K_vac)
+                rq = float(r_q[q])
+                sq = (float(Z) ** 2) / (8.0 * math.pi * (rq ** 4) * u_star * K_vac)
+                bare_s_n[q] = sq
+                dn = float(lib.c_ks_delta(R_LAT, K_vac, sq))
+                g_bare_disc[q] = (dn / (K_vac + dn)) * float(w_q[q]) * float(Z) / (rq * rq)
+            bare_delta_n[:] = C_cum.T @ g_bare_disc
         else:
             V_nuc = -float(Z) / r_q
     else:
@@ -1281,9 +1290,11 @@ def settle_atom_ks_strict(
         k_lbl = f"kap_{ch[0]}"
         occ_by_kap[k_lbl] = occ_by_kap.get(k_lbl, 0.0) + val
 
-    # Optional occupied-virtual local stability probe (Gate C04/C05!)
+    # Optional local intra-subspace probe + targeted unconstrained release probe (Gate C04/C05 P1-4!)
     saddle_min_dE = None
     saddle_stable = None
+    unconstrained_release_min_dE = None
+    unconstrained_locally_stationary = bool(res_unconstrained < 1e-5)
     if do_saddle_probe:
         rng_s = np.random.default_rng(seed * 7919 + Z * 257 + 31)
         E_base = float(en[4])
@@ -1299,7 +1310,19 @@ def settle_atom_ks_strict(
                 if dE_s < min_dE:
                     min_dE = dE_s
         saddle_min_dE = min_dE
-        saddle_stable = bool(min_dE >= -1e-6 * max(1.0, abs(E_base)))
+        saddle_stable = bool(min_dE >= -1e-6)
+        # If l-block constrained, explicitly release the constraint along -G_unconstrained
+        # (targeted occupied-virtual transfer direction!) to diagnose whether the branch is an
+        # unconstrained stationary basin or rolls downhill when constraints are lifted.
+        if l_col_slices is not None and res_unconstrained > 1e-12:
+            dir_u = -G_unconstrained / res_unconstrained
+            min_du = 0.0
+            for amp_u in (1e-4, 1e-3, 5e-3):
+                en_u, _, _, _, _ = eval_state(polar_retract(X + amp_u * dir_u))
+                du_val = float(en_u[4]) - E_base
+                if du_val < min_du:
+                    min_du = du_val
+            unconstrained_release_min_dE = min_du
 
     lib.ghf_ws_free(ws)
     K_min = float(K_vac + np.min(delta_q)) if living_ks else K_vac
@@ -1322,7 +1345,9 @@ def settle_atom_ks_strict(
         "occ_l": [float(v) for v in occ_l],
         "occ_by_kap": occ_by_kap,
         "x2c_max_rel_err": mesh["x2c_max_rel_err"],
-        "saddle_min_dE": saddle_min_dE, "saddle_stable": saddle_stable,
+        "intra_subspace_probe_min_dE": saddle_min_dE, "intra_subspace_probe_ok": saddle_stable,
+        "unconstrained_release_min_dE": unconstrained_release_min_dE,
+        "unconstrained_locally_stationary": unconstrained_locally_stationary,
         "elapsed_s": float(time.perf_counter() - t0),
     }
     if return_X:
@@ -1351,6 +1376,7 @@ def _worker_au_chain(kw: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
     l_cnts = kw["l_cnts"]
     au_nuc_model = kw["au_nuc_model"]
     do_saddle = kw["do_saddle"]
+    edges_override = kw.get("edges_override", None)
     out_by_id: Dict[str, Dict[str, Any]] = {}
     X_prev = None
     for entry in alpha_seq:
@@ -1362,6 +1388,7 @@ def _worker_au_chain(kw: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
             X_init_override=X_prev,
             init_au_branch=(br_name if X_prev is None else None),
             constrained_l_counts=l_cnts, do_saddle_probe=do_saddle, return_X=True,
+            edges_override=edges_override,
         )
         X_prev = r.pop("X_final")
         r.pop("mesh", None)
@@ -1471,20 +1498,70 @@ def run_c03_kernel_and_fd_selftests(so_path: str) -> Dict[str, Any]:
             "K_max": float(K_vac + np.max(dq0)) if liv else K_vac,
         }
 
-    # Check exact non-double-counting on Hydrogen (Z=1, N=1) for ks_point_charge vs stress u_* = 1e6:
-    # Compare total KS energy when V_nuc_KS is in h1 (living_mode=2) vs bare -Z/r in h1 (living_mode=1)!
-    # In non-relativistic limit they match identically; in X2C they differ only by O(alpha^2 * dV_KS) relativistic coupling!
-    r_h_m1 = settle_atom_ks_strict(so_path, Z=1, N=1, c_light=FLAGSHIP_C, nuclear_model="ks_point_charge",
-                                   living_ks=True, u_star=sc2["u_star_r23"], fm_to_bohr=sc2["fm_to_bohr"], tol=1e-9)
+    # 3. P1-2 exact zero-density projected Fock linear-operator check at Z=118:
+    # Verifies ZERO spurious O(rho_e) quadrature-mismatch linear potential in living_mode == 2!
+    mesh118 = build_fem_mesh_clean(
+        lib=lib, Z=118, c_light=FLAGSHIP_C, nuclear_model="ks_point_charge",
+        fm_to_bohr=sc2["fm_to_bohr"], u_star=sc2["u_star_r23"], K_vac=K_vac, living_ks=True,
+    )
+    n_rad118, n_q118 = mesh118["n_rad"], mesh118["n_q"]
+    h1_118 = np.ascontiguousarray(np.stack([mesh118["h1_by_kap"][ch[0]] for ch in tbl["channels"]]))
+    ws118 = lib.ghf_ws_create(n_ch, n_rad118, 1, n_q118, mesh118["n_p"], mesh118["n_gl"])
+    amp_z = 1e-7
+    X_tiny = np.zeros((n_ch, n_rad118, 1), dtype=np.complex128)
+    X_tiny[0, 0, 0] = amp_z
+    FX_m2 = np.zeros_like(X_tiny); en_m2 = np.zeros(6)
+    FX_m0 = np.zeros_like(X_tiny); en_m0 = np.zeros(6)
+    rho_m2 = np.zeros(n_q118); sq_m2 = np.zeros(n_q118); dq_m2 = np.zeros(n_q118)
+    ddk_118 = np.zeros(n_q118, dtype=np.float64)
+    for lm_chk, FX_chk, en_chk in ((2, FX_m2, en_m2), (0, FX_m0, en_m0)):
+        lib.ghf_fock_and_energy(
+            ws118, 0, 1, mesh118["bw_p"], mesh118["n_elem"],
+            mesh118["p_start"].ctypes.data_as(c_ip), mesh118["p_cnt"].ctypes.data_as(c_ip),
+            mesh118["Phi_X"].ctypes.data_as(c_dp), mesh118["Phi_Xw"].ctypes.data_as(c_dp),
+            mesh118["Phi_P_proj"].ctypes.data_as(c_dp), mesh118["Phi_P_eval"].ctypes.data_as(c_dp),
+            mesh118["p_stride"], mesh118["L_pois_all"].ctypes.data_as(c_dp), h1_118.ctypes.data_as(c_dp),
+            len(tbl["pair_k"]), tbl["pair_k"].ctypes.data_as(c_ip), tbl["pair_m"].ctypes.data_as(c_ip),
+            tbl["pair_off"].ctypes.data_as(c_ip), tbl["g_c1"].ctypes.data_as(c_ip),
+            tbl["g_c2"].ctypes.data_as(c_ip), tbl["g_val"].ctypes.data_as(c_dp),
+            tbl["ch_w_up"].ctypes.data_as(c_dp), tbl["ch_w_dn"].ctypes.data_as(c_dp),
+            len(tbl["sp_c1"]), tbl["sp_c1"].ctypes.data_as(c_ip),
+            tbl["sp_c2"].ctypes.data_as(c_ip), tbl["sp_w_up_off"].ctypes.data_as(c_dp),
+            0.0, len(tbl["dip_val"]), tbl["dip_c1"].ctypes.data_as(c_ip),
+            tbl["dip_c2"].ctypes.data_as(c_ip), tbl["dip_val"].ctypes.data_as(c_dp),
+            lm_chk, R_LAT, float(sc2["u_star_r23"]), K_vac,
+            mesh118["r_q"].ctypes.data_as(c_dp), mesh118["w_q"].ctypes.data_as(c_dp),
+            mesh118["Q_nuc"].ctypes.data_as(c_dp), mesh118["bare_delta_n"].ctypes.data_as(c_dp),
+            mesh118["bare_s_n"].ctypes.data_as(c_dp), mesh118["C_cum"].ctypes.data_as(c_dp),
+            ddk_118.ctypes.data_as(c_dp),
+            X_tiny.ctypes.data_as(c_dp), FX_chk.ctypes.data_as(c_dp), en_chk.ctypes.data_as(c_dp),
+            rho_m2.ctypes.data_as(c_dp), sq_m2.ctypes.data_as(c_dp), dq_m2.ctypes.data_as(c_dp),
+        )
+    z118_zero_density_linear_res = float(np.linalg.norm(FX_m2 - FX_m0) / amp_z)
+    lib.ghf_ws_free(ws118)
+
+    # 4. Actual Hydrogen (Z=1, N=1) mode-2 vs frozen bare-point comparison at physical u_* AND stress u_* = 1e6!
+    r_h_m2_phys = settle_atom_ks_strict(so_path, Z=1, N=1, c_light=FLAGSHIP_C, nuclear_model="ks_point_charge",
+                                        living_ks=True, u_star=sc2["u_star_r23"], fm_to_bohr=sc2["fm_to_bohr"], tol=1e-9)
+    r_h_frz_phys = settle_atom_ks_strict(so_path, Z=1, N=1, c_light=FLAGSHIP_C, nuclear_model="ks_point_charge",
+                                         living_ks=False, u_star=sc2["u_star_r23"], fm_to_bohr=sc2["fm_to_bohr"], tol=1e-9)
+    r_h_m2_stress = settle_atom_ks_strict(so_path, Z=1, N=1, c_light=FLAGSHIP_C, nuclear_model="ks_point_charge",
+                                          living_ks=True, u_star=1.0e6, fm_to_bohr=sc2["fm_to_bohr"], tol=1e-9)
 
     return {
         "K_vac": K_vac,
         "max_c99_hankel_bessel_rel_err": max_bessel_err,
         "fd_checks": fd_results,
-        "H_ks_point_charge_E_tot": r_h_m1["E_tot"],
-        "H_ks_point_charge_K_max": r_h_m1["K_max"],
-        "H_ks_point_charge_K_min": r_h_m1["K_min"],
-        "all_fd_lt_1e7": all(v["rel_err"] < 1e-7 for v in fd_results.values()),
+        "z118_point_zero_density_linear_residual_Ha": z118_zero_density_linear_res,
+        "H_ks_point_charge_E_tot": r_h_m2_phys["E_tot"],
+        "H_frozen_point_charge_E_tot": r_h_frz_phys["E_tot"],
+        "H_ks_point_minus_frozen_Ha": r_h_m2_phys["E_tot"] - r_h_frz_phys["E_tot"],
+        "H_ks_point_dU_ks_residual_phys_Ha": r_h_m2_phys["dU_ks_net"],
+        "H_ks_point_stress_u1e6_E_tot": r_h_m2_stress["E_tot"],
+        "H_ks_point_stress_u1e6_dU_ks_residual_Ha": r_h_m2_stress["dU_ks_net"],
+        "H_ks_point_charge_K_max": r_h_m2_phys["K_max"],
+        "H_ks_point_charge_K_min": r_h_m2_phys["K_min"],
+        "all_fd_lt_1e8": all(v["rel_err"] < 1e-8 for v in fd_results.values()),
     }
 
 
@@ -1629,7 +1706,7 @@ def make_figure(res: Dict[str, Any], fig_path: Path) -> None:
     zs_n = [r["Z"] for r in p_b2z if r["IE1_NIST_eV"] is not None]
     ie_n = [r["IE1_NIST_eV"] for r in p_b2z if r["IE1_NIST_eV"] is not None]
     ax.plot(zs_n, ie_n, "-", color="#ffe66d", lw=1.3, alpha=0.75, label="NIST ASD (Z=1..108)")
-    ax.plot(zs, ie_liv, "-", color="#4ecdc4", lw=1.6, label="EXP-LP-098C: KS Living + B=2Z (Zero Emp. Radii, Zero CODATA)")
+    ax.plot(zs, ie_liv, "-", color="#4ecdc4", lw=1.6, label="EXP-LP-098C: KS Living + B=2Z (No Per-Z Nuclear Table; c=135.975)")
     for ng in (2, 10, 18, 36, 54, 86, 118):
         if ng in zs:
             ax.axvline(ng, color="#6d8299", ls=":", lw=0.7)
@@ -1666,9 +1743,10 @@ def make_figure(res: Dict[str, Any], fig_path: Path) -> None:
     ax.set_title("C. Strict 118/118 Convergence (Including All 12 Formerly Stubborn Z>=61)")
     ax.legend(facecolor="#1e2732", edgecolor="#3a4b5c", labelcolor="#eef6fc", fontsize=8.0)
 
-    # Panel 4: Au (Z=79) Competing-Basin Crossing Delta E = E(5d^9 6s^2) - E(5d^10 6s^1) Across Paper 07D Band
+    # Panel 4: Au (Z=79) Competing-Basin Audit Delta E = E(5d^9 6s^2) - E(5d^10 6s^1) Across Paper 07D Band
     ax = axes[1, 1]
-    au_cont = res["parts"]["au_crossing_audit"]["constrained_continuation"]
+    au_aud = res["parts"]["au_crossing_audit"]
+    au_cont = au_aud["constrained_continuation"]
     for key_lbl, col, mk in [
         ("arm1_fixed_au_living", "#4ecdc4", "o-"),
         ("arm2_fixed_me_cphys2_living", "#ff9f43", "s--"),
@@ -1677,13 +1755,17 @@ def make_figure(res: Dict[str, Any], fig_path: Path) -> None:
         rows_c = au_cont.get(key_lbl, [])
         if rows_c:
             cs = [r["c_light"] for r in rows_c]
-            dEs = [(r["E_5d9_6s2"] - r["E_5d10_6s1"]) * HA_TO_EV_CODATA for r in rows_c]
+            dEs = [r["dE_5d9_minus_5d10_eV"] for r in rows_c]
             ax.plot(cs, dEs, mk, lw=2.0, color=col, label=key_lbl.replace("_", " "))
     ax.axhline(0.0, color="#ffffff", lw=1.0, alpha=0.7)
     ax.axvline(FLAGSHIP_C, color="#ffe66d", ls="-.", lw=1.2, label="Flagship S_3c (135.975)")
     ax.set_xlabel("Paper 07D Upstream Inverse Fine-Structure Constant 1/α_EM(0)")
-    ax.set_ylabel("E(5d⁹ 6s²) − E(5d¹⁰ 6s¹)  (eV, >0 ⇒ 5d¹⁰ 6s¹ Ground)")
-    ax.set_title("D. Wall #4 Resolved: Au Competing-Basin Crossing Across Paper 07D Band")
+    ax.set_ylabel("E(5d⁹ 6s²) − E(5d¹⁰ 6s¹)  (arm-native eV, >0 ⇒ 5d¹⁰ 6s¹)")
+    if au_aud.get("crossing_resolved", False):
+        c_x = au_aud.get("crossing_c_est_arm2_living")
+        ax.set_title(f"D. Au Competing-Basin Crossing Resolved (c* ≈ {c_x:.2f})")
+    else:
+        ax.set_title("D. Au Competing-Basin Audit: Single Unconstrained Basin / No Crossing")
     ax.legend(facecolor="#1e2732", edgecolor="#3a4b5c", labelcolor="#eef6fc", fontsize=7.6)
 
     fig.suptitle(
@@ -1706,6 +1788,8 @@ def main() -> None:
     parser.add_argument("--quick-test", action="store_true", help="Fast smoke test on 12 landmark/stubborn atoms + 2-pt Au check")
     parser.add_argument("--full-point-118", action="store_true", help="Run full 118 elements for ks_point_charge too")
     parser.add_argument("--full-valley-118", action="store_true", help="Run full 118 elements for valley_Bstar_conditional too")
+    parser.add_argument("--full-empirical-118", action="store_true", help="Run full 118 elements for empirical_angeli_marinova_control too")
+    parser.add_argument("--checkpoint-dir", type=str, default=None, help="Optional external directory for atomic per-job resume checkpoints (keyed by script SHA-256)")
     parser.add_argument("--out-dir", type=str, default=None)
     parser.add_argument("--nist-path", type=str, default=None)
     parser.add_argument("--git-head-override", type=str, default=None)
@@ -1737,12 +1821,43 @@ def main() -> None:
 
     print(f"=== EXP-LP-098C START ({'QUICK-TEST' if args.quick_test else 'CONFIRMATORY'}) | workers={args.workers} ===", flush=True)
     lib, so_path, c99_sha, backend = compile_ks_c99()
+    script_sha = sha256_file(script_path)
+    ckpt_root: Optional[Path] = None
+    if args.checkpoint_dir:
+        ckpt_root = Path(args.checkpoint_dir).resolve() / f"sha_{script_sha[:16]}"
+        ckpt_root.mkdir(parents=True, exist_ok=True)
+        print(f"[CKPT] Atomic resume cache active at {ckpt_root.name}", flush=True)
+
+    def _ckpt_path(tag: str, key: Any) -> Optional[Path]:
+        if ckpt_root is None:
+            return None
+        kh = hashlib.sha256(json.dumps([tag, key], sort_keys=True, default=str).encode("utf-8")).hexdigest()[:24]
+        return ckpt_root / f"{tag}_{kh}.json"
+
+    def _ckpt_load(tag: str, key: Any) -> Optional[Any]:
+        p = _ckpt_path(tag, key)
+        if p is not None and p.exists():
+            try:
+                return json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                return None
+        return None
+
+    def _ckpt_save(tag: str, key: Any, val: Any) -> None:
+        p = _ckpt_path(tag, key)
+        if p is None:
+            return
+        tmp = p.with_suffix(".tmp")
+        tmp.write_text(json.dumps(val), encoding="utf-8")
+        os.replace(tmp, p)
+
     print(f"[C99-KS] Compiled strictly (-Werror, {backend}) | sha256={c99_sha[:16]}", flush=True)
 
     # --- Part 1 (Gate C03): C99 Hankel Bessel vs mpmath + Exact Tangent FD Self-Tests ---
     print("\n--- [Part 1 / C03] C99 Hankel Bessel (K=100..1e12) & Tangent FD Checks (Modes 0, 1, 2) ---", flush=True)
     c03_self = run_c03_kernel_and_fd_selftests(so_path)
-    print(f"  Hankel Bessel max err={c03_self['max_c99_hankel_bessel_rel_err']:.2e} | FD errs="
+    print(f"  Hankel Bessel max err={c03_self['max_c99_hankel_bessel_rel_err']:.2e} | "
+          f"Z118 zero-rho lin res={c03_self['z118_point_zero_density_linear_residual_Ha']:.2e} | FD errs="
           + ", ".join(f"{k}:{v['rel_err']:.2e}" for k, v in c03_self["fd_checks"].items()), flush=True)
 
     # --- Part 2 (Gate C01): EXP-LP-094 B=1..4 Light-Nuclei Overlap & Module 98 Nonlinear KS Bound ---
@@ -1753,26 +1868,59 @@ def main() -> None:
     # --- Part 3 (Gates C01, C02, C03, C06): Nuclear Ablation Matrix at Paper 07D Flagship c = 135.975 ---
     sc1_flag = compute_unit_scales(FLAGSHIP_C, "arm1_fixed_au")
     sc2_flag = compute_unit_scales(FLAGSHIP_C, "arm2_fixed_me_cphys2")
+    matched_31 = sorted(set(LANDMARK_Z_LIST + STUBBORN_12_Z))
     if args.quick_test:
         z_full = [1, 2, 10, 19, 29, 54, 61, 70, 78, 79, 102, 111]
         z_valley = [1, 2, 10, 29, 79, 111]
+        z_emp = [1, 2, 10, 29, 79, 111]
         z_point = [1, 2, 10, 29, 79, 111]
     else:
         z_full = list(range(1, 119))
-        z_valley = list(range(1, 119)) if args.full_valley_118 else sorted(set(LANDMARK_Z_LIST + STUBBORN_12_Z))
+        z_valley = list(range(1, 119)) if args.full_valley_118 else matched_31
+        z_emp = list(range(1, 119)) if args.full_empirical_118 else matched_31
         z_point = list(range(1, 119)) if args.full_point_118 else LANDMARK_Z_LIST
 
     # Preregistered nuclear ablation schedule (100% Frozen + Living KS symmetric on EVERY arm!):
-    #  - packing_B2Z_zero_fit:              full Z=1..118, Frozen + Living KS (headline zero-fit Periodic Table)
-    #  - valley_Bstar_conditional:          31 landmark + formerly-stubborn Z=1..118 (or full 118), Frozen + Living KS
+    #  - packing_B2Z_zero_fit:              full Z=1..118, Frozen + Living KS (headline zero-per-Z-table Periodic Table)
+    #  - valley_Bstar_conditional:          31 matched landmark+stubborn Z=1..118 (or full 118), Frozen + Living KS
     #  - ks_point_charge:                   19 landmark Z=1..118 (or full 118), Frozen + Living KS
-    #  - empirical_angeli_marinova_control: full Z=1..118, Frozen + Living KS (strongest empirical control)
+    #  - empirical_angeli_marinova_control: 31 matched landmark+stubborn Z=1..118 (or full 118), Frozen + Living KS
     arm_specs = [
         ("packing_B2Z_zero_fit", z_full, (False, True)),
         ("valley_Bstar_conditional", z_valley, (False, True)),
         ("ks_point_charge", z_point, (False, True)),
-        ("empirical_angeli_marinova_control", z_full, (False, True)),
+        ("empirical_angeli_marinova_control", z_emp, (False, True)),
     ]
+    arm_dep_manifests = {
+        "packing_B2Z_zero_fit": {
+            "per_element_empirical_nuclear_table": False,
+            "nuclear_radius_prescription": "B = 2Z, R_rms = r_0 * (2Z)^{1/3}, r_0 = R_rms(^4He)/4^{1/3}",
+            "upstream_c_light": FLAGSHIP_C, "upstream_c_provenance": "Paper 07D S_3c flagship (PDG-matched downward RGE)",
+            "material_scale_anchor": "Single ^4He Skyrmion calibration (R_rms, m) entering u_* and r_0",
+            "energy_unit_conversion": "Arm 2: CODATA Ha->eV scaled by (c_CODATA/c)^2; conversion-only fixed-a.u. diagnostic also reported",
+        },
+        "valley_Bstar_conditional": {
+            "per_element_empirical_nuclear_table": False,
+            "nuclear_radius_prescription": "Module 98 Part 3 continuous fixed-Z symmetry-Coulomb valley B_*(Z) with textbook a_A=23.7 MeV",
+            "upstream_c_light": FLAGSHIP_C, "upstream_c_provenance": "Paper 07D S_3c flagship (PDG-matched downward RGE)",
+            "material_scale_anchor": "Single ^4He Skyrmion calibration entering u_* and r_0 + independent nuclear symmetry coefficient c_s=23.7 MeV",
+            "energy_unit_conversion": "Arm 2: CODATA Ha->eV scaled by (c_CODATA/c)^2",
+        },
+        "ks_point_charge": {
+            "per_element_empirical_nuclear_table": False,
+            "nuclear_radius_prescription": "Zero nuclear radius input; finite KS-regularized point potential V_nuc^{KS}(r) in 1e-X2C + exact discrete bare-linearization residual subtraction",
+            "upstream_c_light": FLAGSHIP_C, "upstream_c_provenance": "Paper 07D S_3c flagship (PDG-matched downward RGE)",
+            "material_scale_anchor": "Single ^4He Skyrmion calibration entering material scale u_* only (zero element nuclear radii)",
+            "energy_unit_conversion": "Arm 2: CODATA Ha->eV scaled by (c_CODATA/c)^2",
+        },
+        "empirical_angeli_marinova_control": {
+            "per_element_empirical_nuclear_table": True,
+            "nuclear_radius_prescription": "Empirical A(Z) + Angeli-Marinova R_rms control",
+            "upstream_c_light": FLAGSHIP_C, "upstream_c_provenance": "Paper 07D S_3c flagship (PDG-matched downward RGE)",
+            "material_scale_anchor": "Single ^4He calibration for u_* + empirical A(Z)/R_rms table",
+            "energy_unit_conversion": "Arm 2: CODATA Ha->eV scaled by (c_CODATA/c)^2",
+        },
+    }
     jobs_p3 = []
     for arm_name, z_list, liv_flags in arm_specs:
         for Z in sorted(z_list, reverse=True):
@@ -1789,19 +1937,29 @@ def main() -> None:
                         seed=0, max_iter=800, tol=1e-6,
                     )))
 
-    print(f"\n--- [Part 3 / C01-C03, C06] Running {len(jobs_p3)} Strict KS/Frozen Atomic Solves (workers={args.workers}) ---", flush=True)
     raw_p3: Dict[Any, Dict[str, Any]] = {}
+    todo_p3 = []
+    for key, kw in jobs_p3:
+        cached = _ckpt_load("p3", key)
+        if cached is not None:
+            raw_p3[key] = cached
+        else:
+            todo_p3.append((key, kw))
+    print(f"\n--- [Part 3 / C01-C03, C06] {len(jobs_p3)} Strict KS/Frozen Solves ({len(raw_p3)} cached, {len(todo_p3)} to run, workers={args.workers}) ---", flush=True)
     t_p3 = time.perf_counter()
-    with ProcessPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(_worker_ks, kw): key for key, kw in jobs_p3}
-        done = 0
-        for fut in as_completed(futs):
-            k = futs[fut]
-            raw_p3[k] = fut.result()
-            done += 1
-            if done % 15 == 0 or done == len(jobs_p3):
-                el_p3 = time.perf_counter() - t_p3
-                print(f"  [Part 3] {done}/{len(jobs_p3)} done ({el_p3:.1f}s)", flush=True)
+    if todo_p3:
+        with ProcessPoolExecutor(max_workers=args.workers) as ex:
+            futs = {ex.submit(_worker_ks, kw): key for key, kw in todo_p3}
+            done = len(raw_p3)
+            for fut in as_completed(futs):
+                k = futs[fut]
+                val = fut.result()
+                raw_p3[k] = val
+                _ckpt_save("p3", k, val)
+                done += 1
+                if done % 15 == 0 or done == len(jobs_p3):
+                    el_p3 = time.perf_counter() - t_p3
+                    print(f"  [Part 3] {done}/{len(jobs_p3)} done ({el_p3:.1f}s)", flush=True)
 
     # Assemble per-arm periodic tables & check strict convergence, K_min >= K_vac, and NIST scorecards!
     periodic_arms = {}
@@ -1847,7 +2005,7 @@ def main() -> None:
                 "E_Living_KS_Ha": nL["E_tot"], "E_Frozen_Ha": nF["E_tot"] if nF else None,
                 "dU_ks_net_Ha": nL["dU_ks_net"], "K_min": nL["K_min"], "K_max": nL["K_max"],
                 "IE1_Living_KS_Ha": ieL_ha, "IE1_Living_KS_Arm2_eV": ieL_ha * sc2_flag["ha_to_ev"],
-                "IE1_Living_KS_Arm1_eV": ieL_ha * sc1_flag["ha_to_ev"],
+                "IE1_Living_KS_FixedAuConvOnly_eV": ieL_ha * sc1_flag["ha_to_ev"],
                 "IE1_Frozen_Arm2_eV": (ieF_ha * sc2_flag["ha_to_ev"]) if ieF_ha is not None else None,
                 "IE1_NIST_eV": ie_nist, "nist_direct": nist_dir,
                 "occ_l_Living": [round(v, 5) for v in nL["occ_l"]],
@@ -1857,29 +2015,78 @@ def main() -> None:
             })
         rows_dir = [r for r in els if r["nist_direct"]]
         rows_all = [r for r in els if r["IE1_NIST_eV"] is not None]
+        rows_m31_dir = [r for r in rows_dir if r["Z"] in matched_31]
+        rows_m19_dir = [r for r in rows_dir if r["Z"] in LANDMARK_Z_LIST]
         periodic_arms[arm_name] = {
             "n_elements": len(z_list),
+            "dependency_manifest": arm_dep_manifests[arm_name],
             "n_strict_converged": n_strict_ok,
             "n_legacy_g02_converged": n_legacy_ok,
             "max_residual": max(r["res_max_all4"] for r in els),
             "nist_direct_living_arm2": summarize_nist(rows_dir, "IE1_Living_KS_Arm2_eV"),
-            "nist_direct_living_arm1": summarize_nist(rows_dir, "IE1_Living_KS_Arm1_eV"),
+            "nist_direct_living_fixed_au_conv_only": summarize_nist(rows_dir, "IE1_Living_KS_FixedAuConvOnly_eV"),
             "nist_all_living_arm2": summarize_nist(rows_all, "IE1_Living_KS_Arm2_eV"),
             "nist_direct_frozen_arm2": summarize_nist(rows_dir, "IE1_Frozen_Arm2_eV") if has_frozen else None,
+            "nist_all_frozen_arm2": summarize_nist(rows_all, "IE1_Frozen_Arm2_eV") if has_frozen else None,
+            "matched_31_nist_direct_living_arm2": summarize_nist(rows_m31_dir, "IE1_Living_KS_Arm2_eV"),
+            "matched_31_nist_direct_frozen_arm2": summarize_nist(rows_m31_dir, "IE1_Frozen_Arm2_eV") if has_frozen else None,
+            "matched_19_nist_direct_living_arm2": summarize_nist(rows_m19_dir, "IE1_Living_KS_Arm2_eV"),
+            "matched_19_nist_direct_frozen_arm2": summarize_nist(rows_m19_dir, "IE1_Frozen_Arm2_eV") if has_frozen else None,
             "elements": els,
         }
         print(f"  Arm {arm_name:34s}: strict={n_strict_ok}/{len(z_list)}, "
               f"NIST_dir r={periodic_arms[arm_name]['nist_direct_living_arm2'].get('pearson_r', 0):.4f}, "
               f"MAE(Arm2)={periodic_arms[arm_name]['nist_direct_living_arm2'].get('MAE_eV', 0):.3f} eV", flush=True)
 
-    # --- Part 4 (Gates C04 & C05): 140-Attempt Au Competing-Basin Audit + Continuation + Pt Recheck ---
+    # Quantitative shell-topology scorecard on headline packing_B2Z_zero_fit (P1-5!)
+    p_by_z = {r["Z"]: r for r in periodic_arms["packing_B2Z_zero_fit"]["elements"]}
+    noble_cliffs = {}
+    for z_ng, z_alk in [(2, 3), (10, 11), (18, 19), (36, 37), (54, 55), (86, 87)]:
+        if z_ng in p_by_z and z_alk in p_by_z:
+            noble_cliffs[f"{lp95.SYM_BY_Z[z_ng]}->{lp95.SYM_BY_Z[z_alk]}"] = {
+                "IE_ng_living_eV": p_by_z[z_ng]["IE1_Living_KS_Arm2_eV"],
+                "IE_alk_living_eV": p_by_z[z_alk]["IE1_Living_KS_Arm2_eV"],
+                "drop_living_eV": p_by_z[z_ng]["IE1_Living_KS_Arm2_eV"] - p_by_z[z_alk]["IE1_Living_KS_Arm2_eV"],
+                "drop_frozen_eV": p_by_z[z_ng]["IE1_Frozen_Arm2_eV"] - p_by_z[z_alk]["IE1_Frozen_Arm2_eV"],
+                "peak_ok": bool(p_by_z[z_ng]["IE1_Living_KS_Arm2_eV"] > p_by_z[z_alk]["IE1_Living_KS_Arm2_eV"]),
+            }
+    shell_scorecard = {
+        "noble_gas_to_alkali_cliffs": noble_cliffs,
+        "all_noble_cliffs_positive": all(v["peak_ok"] for v in noble_cliffs.values()),
+        "madelung_K_Z19_occ_l_living": p_by_z[19]["occ_l_Living"] if 19 in p_by_z else None,
+        "madelung_Ca_Z20_occ_l_living": p_by_z[20]["occ_l_Living"] if 20 in p_by_z else None,
+        "madelung_4s_before_3d_K_Ca": bool(
+            (19 in p_by_z and abs(p_by_z[19]["occ_l_Living"][0] - 7.0) < 0.15 and abs(p_by_z[19]["occ_l_Living"][2] - 0.0) < 0.15)
+            and (20 not in p_by_z or (abs(p_by_z[20]["occ_l_Living"][0] - 8.0) < 0.15 and abs(p_by_z[20]["occ_l_Living"][2] - 0.0) < 0.15))
+        ),
+        "coinage_metals_occ_l_living": {
+            lp95.SYM_BY_Z[zc]: p_by_z[zc]["occ_l_Living"] for zc in (29, 47, 79) if zc in p_by_z
+        },
+        "og_Z118_closed_7p6_living": bool(
+            118 not in p_by_z or (
+                abs(p_by_z[118]["occ_l_Living"][0] - 14.0) < 0.15
+                and abs(p_by_z[118]["occ_l_Living"][1] - 36.0) < 0.15
+                and abs(p_by_z[118]["occ_l_Living"][2] - 40.0) < 0.15
+                and abs(p_by_z[118]["occ_l_Living"][3] - 28.0) < 0.15
+            )
+        ),
+    }
+
+    # --- Part 4 (Gates C04 & C05): 140-Attempt Au Competing-Basin Audit + Shared-Mesh Continuation + Pt Recheck ---
     alpha_band = [UPSTREAM_ALPHA_5PT[0], UPSTREAM_ALPHA_5PT[3], UPSTREAM_ALPHA_5PT[4]] if args.quick_test else UPSTREAM_ALPHA_5PT
     haar_seeds = [0, 1] if args.quick_test else [0, 1, 2, 3, 4]
     au_nuc_model = "packing_B2Z_zero_fit"
-    tbl3 = lp95.get_spinor_tables(3)
     K_vac = float(lib.c_clr_equil_K(R_LAT, 1.0))
 
-    print(f"\n--- [Part 4 / C04-C05] Au Competing-Basin Matrix ({len(alpha_band)} alphas x 2 arms x 2 F/L x {2 + len(haar_seeds)} starts) + Pt Recheck ---", flush=True)
+    # P1-4: Build ONE common shared radial FEM edge array across the entire 5-point Au band
+    # so warm-starts X_prev in forward/backward continuation live on the EXACT SAME basis!
+    r_au_max = max(
+        compute_nuclear_radius_bohr(79, au_nuc_model, compute_unit_scales(e["c_light"], at)["fm_to_bohr"], e["c_light"])[0]
+        for e in alpha_band for at in ("arm1_fixed_au", "arm2_fixed_me_cphys2")
+    )
+    au_shared_edges = np.concatenate(([0.0, max(2.0 * r_au_max, 1e-4)], np.geomspace(max(10.0 * r_au_max, 5e-4), 42.0, 11)))
+
+    print(f"\n--- [Part 4 / C04-C05] Au Competing-Basin Matrix ({len(alpha_band)} alphas x 2 arms x 2 F/L x {2 + len(haar_seeds)} starts, shared FEM mesh) + Pt Recheck ---", flush=True)
     au_jobs = []
     for entry in alpha_band:
         aid = entry["id"]
@@ -1887,24 +2094,23 @@ def main() -> None:
         for arm_tag in ("arm1_fixed_au", "arm2_fixed_me_cphys2"):
             sc = compute_unit_scales(c_val, arm_tag)
             for liv in (False, True):
-                # 1. Targeted 5d10 6s1 unconstrained (built inside worker — zero pickle bloat!)
                 au_jobs.append((("au", aid, arm_tag, liv, "tgt_5d10_6s1"), dict(
                     so_path=so_path, Z=79, N=79, c_light=c_val, nuclear_model=au_nuc_model,
                     living_ks=liv, u_star=sc["u_star_r23"], fm_to_bohr=sc["fm_to_bohr"],
                     seed=0, max_iter=700, tol=1e-7, init_au_branch="5d10_6s1", do_saddle_probe=True,
+                    edges_override=au_shared_edges,
                 )))
-                # 2. Targeted 5d9 6s2 unconstrained
                 au_jobs.append((("au", aid, arm_tag, liv, "tgt_5d9_6s2"), dict(
                     so_path=so_path, Z=79, N=79, c_light=c_val, nuclear_model=au_nuc_model,
                     living_ks=liv, u_star=sc["u_star_r23"], fm_to_bohr=sc["fm_to_bohr"],
                     seed=0, max_iter=700, tol=1e-7, init_au_branch="5d9_6s2", do_saddle_probe=True,
+                    edges_override=au_shared_edges,
                 )))
-                # 3. 5 fixed Haar-random blind starts
                 for sd in haar_seeds:
                     au_jobs.append((("au", aid, arm_tag, liv, f"haar_{sd}"), dict(
                         so_path=so_path, Z=79, N=79, c_light=c_val, nuclear_model=au_nuc_model,
                         living_ks=liv, u_star=sc["u_star_r23"], fm_to_bohr=sc["fm_to_bohr"],
-                        seed=sd, max_iter=700, tol=1e-7,
+                        seed=sd, max_iter=700, tol=1e-7, edges_override=au_shared_edges,
                     )))
 
     # Pt (Z=78) upper-endpoint recheck (c = 143.69813753490894, both arms, Frozen & Living)
@@ -1919,7 +2125,7 @@ def main() -> None:
                     seed=0, max_iter=800, tol=1e-6,
                 )))
 
-    # Basis-order uncertainty check (deg=7 vs deg=5) for Au competing branches at endpoints!
+    # Basis-order uncertainty check (deg=7 vs deg=5) for Au competing branches at endpoints on shared mesh!
     for idx_ep in (0, -1):
         c_ep = alpha_band[idx_ep]["c_light"]
         sc_ep = compute_unit_scales(c_ep, "arm2_fixed_me_cphys2")
@@ -1928,22 +2134,33 @@ def main() -> None:
                 so_path=so_path, Z=79, N=79, c_light=c_ep, nuclear_model=au_nuc_model,
                 living_ks=True, u_star=sc_ep["u_star_r23"], fm_to_bohr=sc_ep["fm_to_bohr"],
                 deg=7, max_iter=600, tol=1e-7, init_au_branch=br_name, constrained_l_counts=l_cnts,
+                edges_override=au_shared_edges,
             )))
 
     raw_au: Dict[Any, Dict[str, Any]] = {}
+    todo_au = []
+    for key, kw in au_jobs:
+        cached = _ckpt_load("p4", key)
+        if cached is not None:
+            raw_au[key] = cached
+        else:
+            todo_au.append((key, kw))
     t_p4 = time.perf_counter()
-    with ProcessPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(_worker_ks, kw): key for key, kw in au_jobs}
-        done = 0
-        for fut in as_completed(futs):
-            k = futs[fut]
-            raw_au[k] = fut.result()
-            done += 1
-            if done % 20 == 0 or done == len(au_jobs):
-                print(f"  [Part 4] {done}/{len(au_jobs)} Au/Pt solves done ({time.perf_counter() - t_p4:.1f}s)", flush=True)
+    if todo_au:
+        with ProcessPoolExecutor(max_workers=args.workers) as ex:
+            futs = {ex.submit(_worker_ks, kw): key for key, kw in todo_au}
+            done = len(raw_au)
+            for fut in as_completed(futs):
+                k = futs[fut]
+                val = fut.result()
+                raw_au[k] = val
+                _ckpt_save("p4", k, val)
+                done += 1
+                if done % 15 == 0 or done == len(au_jobs):
+                    print(f"  [Part 4] {done}/{len(au_jobs)} Au/Pt solves done ({time.perf_counter() - t_p4:.1f}s)", flush=True)
 
-    # Constrained bidirectional continuation across the 5-point band (parallelized across 16 chains!):
-    print("  [Part 4B] Running 16 parallel constrained bidirectional continuation chains (forward & backward)...", flush=True)
+    # Constrained bidirectional continuation across the 5-point band on shared radial mesh (16 chains)!
+    print("  [Part 4B] Running 16 parallel shared-mesh constrained bidirectional continuation chains...", flush=True)
     chain_jobs = []
     for arm_tag in ("arm1_fixed_au", "arm2_fixed_me_cphys2"):
         for liv in (False, True):
@@ -1951,27 +2168,42 @@ def main() -> None:
                 chain_jobs.append(((arm_tag, liv, br_name, "fwd"), dict(
                     so_path=so_path, alpha_seq=list(alpha_band), arm_tag=arm_tag, liv=liv,
                     br_name=br_name, l_cnts=l_cnts, au_nuc_model=au_nuc_model, do_saddle=True,
+                    edges_override=au_shared_edges,
                 )))
                 chain_jobs.append(((arm_tag, liv, br_name, "bwd"), dict(
                     so_path=so_path, alpha_seq=list(reversed(alpha_band)), arm_tag=arm_tag, liv=liv,
                     br_name=br_name, l_cnts=l_cnts, au_nuc_model=au_nuc_model, do_saddle=False,
+                    edges_override=au_shared_edges,
                 )))
     raw_chains: Dict[Any, Dict[str, Dict[str, Any]]] = {}
+    todo_chains = []
+    for key, kw in chain_jobs:
+        cached = _ckpt_load("p4c", key)
+        if cached is not None:
+            raw_chains[key] = cached
+        else:
+            todo_chains.append((key, kw))
     t_4b = time.perf_counter()
-    with ProcessPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(_worker_au_chain, kw): key for key, kw in chain_jobs}
-        for fut in as_completed(futs):
-            raw_chains[futs[fut]] = fut.result()
+    if todo_chains:
+        with ProcessPoolExecutor(max_workers=args.workers) as ex:
+            futs = {ex.submit(_worker_au_chain, kw): key for key, kw in todo_chains}
+            for fut in as_completed(futs):
+                k = futs[fut]
+                val = fut.result()
+                raw_chains[k] = val
+                _ckpt_save("p4c", k, val)
     print(f"  [Part 4B] All 16 continuation chains finished ({time.perf_counter() - t_4b:.1f}s)", flush=True)
 
     constrained_cont: Dict[str, List[Dict[str, Any]]] = {}
     max_hysteresis_Ha = 0.0
+    all_chains_fwd_bwd_conv = True
     for arm_tag in ("arm1_fixed_au", "arm2_fixed_me_cphys2"):
         for liv in (False, True):
             key_c = f"{arm_tag}_{'living' if liv else 'frozen'}"
             rows_c = []
             for entry in alpha_band:
                 aid = entry["id"]
+                sc_c = compute_unit_scales(entry["c_light"], arm_tag)
                 rf10 = raw_chains[(arm_tag, liv, "5d10_6s1", "fwd")][aid]
                 rb10 = raw_chains[(arm_tag, liv, "5d10_6s1", "bwd")][aid]
                 rf9 = raw_chains[(arm_tag, liv, "5d9_6s2", "fwd")][aid]
@@ -1979,21 +2211,29 @@ def main() -> None:
                 hyst10 = abs(rf10["E_tot"] - rb10["E_tot"])
                 hyst9 = abs(rf9["E_tot"] - rb9["E_tot"])
                 max_hysteresis_Ha = max(max_hysteresis_Ha, hyst10, hyst9)
+                if max(rf10["res"], rb10["res"], rf9["res"], rb9["res"]) >= 1e-6:
+                    all_chains_fwd_bwd_conv = False
                 dE_ha = rf9["E_tot"] - rf10["E_tot"]
                 rows_c.append({
                     "id": aid, "c_light": entry["c_light"],
+                    "ha_to_ev_arm_native": sc_c["ha_to_ev"],
                     "E_5d10_6s1": rf10["E_tot"], "E_5d9_6s2": rf9["E_tot"],
-                    "dE_5d9_minus_5d10_Ha": dE_ha, "dE_5d9_minus_5d10_eV": dE_ha * HA_TO_EV_CODATA,
+                    "dE_5d9_minus_5d10_Ha": dE_ha,
+                    "dE_5d9_minus_5d10_eV": dE_ha * sc_c["ha_to_ev"],
                     "hysteresis_5d10_Ha": hyst10, "hysteresis_5d9_Ha": hyst9,
-                    "res_5d10": rf10["res"], "res_5d9": rf9["res"],
+                    "res_5d10_fwd": rf10["res"], "res_5d10_bwd": rb10["res"],
+                    "res_5d9_fwd": rf9["res"], "res_5d9_bwd": rb9["res"],
                     "res_unconstrained_5d10": rf10["res_unconstrained"],
                     "res_unconstrained_5d9": rf9["res_unconstrained"],
-                    "stable_5d10": rf10["saddle_stable"], "stable_5d9": rf9["saddle_stable"],
+                    "unconstrained_release_dE_5d10": rf10["unconstrained_release_min_dE"],
+                    "unconstrained_release_dE_5d9": rf9["unconstrained_release_min_dE"],
+                    "intra_subspace_probe_ok_5d10": rf10["intra_subspace_probe_ok"],
+                    "intra_subspace_probe_ok_5d9": rf9["intra_subspace_probe_ok"],
                     "occ_by_kap_5d10": rf10["occ_by_kap"], "occ_by_kap_5d9": rf9["occ_by_kap"],
                 })
             constrained_cont[key_c] = rows_c
 
-    # Summarize unconstrained 140-attempt Au matrix & evaluate crossing criterion (Gate C05)
+    # Summarize unconstrained 140-attempt Au matrix & strictly adjudicate competing-basin crossing (P0-1!)
     au_unconstrained_summary = {}
     for entry in alpha_band:
         aid = entry["id"]
@@ -2007,7 +2247,8 @@ def main() -> None:
                     starts_out[st_lbl] = {
                         "E_tot": r["E_tot"], "res": r["res"], "strict_converged": r["strict_converged"],
                         "branch": classify_au_branch(r["occ_l"]), "occ_l": [round(v, 4) for v in r["occ_l"]],
-                        "occ_by_kap": r["occ_by_kap"], "saddle_stable": r["saddle_stable"],
+                        "occ_by_kap": r["occ_by_kap"],
+                        "intra_subspace_probe_ok": r["intra_subspace_probe_ok"],
                     }
                 best_lbl = min(starts_out, key=lambda k: starts_out[k]["E_tot"])
                 au_unconstrained_summary[aid]["arms"][ak] = {
@@ -2016,34 +2257,67 @@ def main() -> None:
                     "global_best_E_Ha": starts_out[best_lbl]["E_tot"],
                     "tgt_5d10_survived": (starts_out["tgt_5d10_6s1"]["branch"] == "5d10_6s1"),
                     "tgt_5d9_survived": (starts_out["tgt_5d9_6s2"]["branch"] == "5d9_6s2"),
+                    "both_unconstrained_basins_survived": (
+                        starts_out["tgt_5d10_6s1"]["branch"] == "5d10_6s1"
+                        and starts_out["tgt_5d9_6s2"]["branch"] == "5d9_6s2"
+                    ),
                     "starts": starts_out,
                 }
 
-    # Check deg=7 vs deg=5 basis uncertainty on dE at endpoints
+    # Check deg=7 vs deg=5 basis uncertainty AND convergence on dE at endpoints
     deg7_unc = {}
+    deg7_all_conv = True
     for idx_ep in (0, -1):
         aid = alpha_band[idx_ep]["id"]
         r10_7 = raw_au[("au_deg7", aid, "5d10_6s1")]
         r9_7 = raw_au[("au_deg7", aid, "5d9_6s2")]
+        if not (r10_7["strict_converged"] and r9_7["strict_converged"]):
+            deg7_all_conv = False
         dE_7 = r9_7["E_tot"] - r10_7["E_tot"]
         dE_5 = [r for r in constrained_cont["arm2_fixed_me_cphys2_living"] if r["id"] == aid][0]["dE_5d9_minus_5d10_Ha"]
-        deg7_unc[aid] = {"dE_deg5_Ha": dE_5, "dE_deg7_Ha": dE_7, "basis_diff_Ha": abs(dE_7 - dE_5)}
+        deg7_unc[aid] = {
+            "dE_deg5_Ha": dE_5, "dE_deg7_Ha": dE_7, "basis_diff_Ha": abs(dE_7 - dE_5),
+            "res_5d10_deg7": r10_7["res"], "res_5d9_deg7": r9_7["res"],
+            "both_deg7_converged": bool(r10_7["strict_converged"] and r9_7["strict_converged"]),
+        }
 
-    # Evaluate genuine crossing status: sign reversal of dE = E(5d9) - E(5d10) across band > 10x uncertainty!
+    # P0-1 strict crossing adjudication:
+    #   1. Locked uncertainty multiplier = 10x unc_max on BOTH bracketing endpoints.
+    #   2. Separate constrained continuation quality from unconstrained competing-basin survival!
+    #   3. crossing_resolved == True ONLY if constrained continuation is converged & hysteresis-free,
+    #      dE reverses sign across endpoints by > 10x unc_max, AND BOTH unconstrained basins survive at
+    #      both bracketing endpoints! Otherwise preserve honest single-basin / absent-crossing verdict!
     a2l_rows = constrained_cont["arm2_fixed_me_cphys2_living"]
     dE_lo = a2l_rows[0]["dE_5d9_minus_5d10_Ha"]
     dE_hi = a2l_rows[-1]["dE_5d9_minus_5d10_Ha"]
     unc_max = max(max_hysteresis_Ha, max(v["basis_diff_Ha"] for v in deg7_unc.values()), 1e-6)
-    crossing_resolved = bool((dE_lo < -5.0 * unc_max and dE_hi > 5.0 * unc_max) or (dE_lo > 5.0 * unc_max and dE_hi < -5.0 * unc_max))
-    # Linear interpolation of crossing c_* if crossing_resolved
-    c_cross_est = None
-    if crossing_resolved:
+    UNC_MULT = 10.0
+    constrained_sign_reversal_10x = bool(
+        (dE_lo < -UNC_MULT * unc_max and dE_hi > UNC_MULT * unc_max)
+        or (dE_lo > UNC_MULT * unc_max and dE_hi < -UNC_MULT * unc_max)
+    )
+    id_lo, id_hi = alpha_band[0]["id"], alpha_band[-1]["id"]
+    unc_lo_arm2_liv = au_unconstrained_summary[id_lo]["arms"]["arm2_fixed_me_cphys2_living"]
+    unc_hi_arm2_liv = au_unconstrained_summary[id_hi]["arms"]["arm2_fixed_me_cphys2_living"]
+    both_basins_survive_at_brackets = bool(
+        unc_lo_arm2_liv["both_unconstrained_basins_survived"]
+        and unc_hi_arm2_liv["both_unconstrained_basins_survived"]
+    )
+    continuation_quality_ok = bool(
+        max_hysteresis_Ha < 1e-5 and all_chains_fwd_bwd_conv and deg7_all_conv
+    )
+    crossing_resolved = bool(
+        continuation_quality_ok and constrained_sign_reversal_10x and both_basins_survive_at_brackets
+    )
+    c_cross_constrained_est = None
+    if constrained_sign_reversal_10x:
         for i_r in range(len(a2l_rows) - 1):
             y0, y1 = a2l_rows[i_r]["dE_5d9_minus_5d10_Ha"], a2l_rows[i_r + 1]["dE_5d9_minus_5d10_Ha"]
             if y0 * y1 <= 0.0:
                 c0, c1 = a2l_rows[i_r]["c_light"], a2l_rows[i_r + 1]["c_light"]
-                c_cross_est = c0 + (-y0) * (c1 - c0) / (y1 - y0)
+                c_cross_constrained_est = c0 + (-y0) * (c1 - c0) / (y1 - y0)
                 break
+    c_cross_est = c_cross_constrained_est if crossing_resolved else None
 
     pt_recheck = {
         f"{arm_tag}_{'living' if liv else 'frozen'}_{nmod_pt}": {
@@ -2066,7 +2340,8 @@ def main() -> None:
     )
     c03_pass = bool(
         c03_self["max_c99_hankel_bessel_rel_err"] < 1e-13
-        and c03_self["all_fd_lt_1e7"]
+        and c03_self["all_fd_lt_1e8"]
+        and c03_self["z118_point_zero_density_linear_residual_Ha"] < 1e-10
         and (not any_K_below_vac)
     )
     n_au_attempts = len([k for k in raw_au if k[0] == "au"])
@@ -2074,33 +2349,33 @@ def main() -> None:
         all(raw_au[k]["strict_converged"] for k in raw_au if k[0] == "au")
         and pt_all_converged
     )
-    c05_pass = bool(
-        max_hysteresis_Ha < 1e-5
-        and all(
-            (r["res_5d10"] < 1e-6 and r["res_5d9"] < 1e-6)
-            for rows_c in constrained_cont.values()
-            for r in rows_c
-        )
-    )
+    # C05 certifies rigorous continuation & adjudication quality (forward+backward+deg7 converged,
+    # zero hysteresis, shared mesh); crossing_resolved is reported separately & strictly!
+    c05_pass = bool(continuation_quality_ok)
     b2z_r = periodic_arms["packing_B2Z_zero_fit"]["nist_direct_living_arm2"].get("pearson_r", 0.0)
     emp_r = periodic_arms["empirical_angeli_marinova_control"]["nist_direct_living_arm2"].get("pearson_r", 0.0)
-    c06_pass = bool(b2z_r > 0.98 and emp_r > 0.98)
+    c06_pass = bool(
+        b2z_r > 0.98 and emp_r > 0.98
+        and shell_scorecard["all_noble_cliffs_positive"]
+        and shell_scorecard["madelung_4s_before_3d_K_Ca"]
+        and shell_scorecard["og_Z118_closed_7p6_living"]
+    )
 
     gates = {
         "C01_zero_hidden_empirical_and_mod98_nonlinear_ks_bound": c01_pass,
         "C02_strict_residual_convergence_zero_plateau": c02_pass,
-        "C03_ks_K_ge_Kvac_hankel_bessel_and_fd_checks": c03_pass,
+        "C03_ks_K_ge_Kvac_hankel_bessel_zero_rho_and_fd_lt_1e8": c03_pass,
         "C04_au_competing_basin_matrix_and_pt_endpoint": c04_pass,
-        "C05_au_branch_continuation_and_crossing_resolution": c05_pass,
-        "C06_nist_scorecard_across_all_arms_and_controls": c06_pass,
+        "C05_au_shared_mesh_continuation_and_adjudication_quality": c05_pass,
+        "C06_nist_and_shell_scorecard_across_arms_and_controls": c06_pass,
     }
     res: Dict[str, Any] = {
         "experiment": "EXP-LP-098C",
-        "title": "Dependency-Stripped 118-Element Periodic Table, Strict Convergence & Au Competing-Basin Crossing Audit",
+        "title": "Dependency-Stripped 118-Element Periodic Table, Strict Convergence & Au Competing-Basin Audit",
         "lean_module": "Foundation/Rung2_Matter_3D/LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.lean",
         "lean_module_sha256": mod98_sha,
         "script_relpath": str(script_path.relative_to(repo_root)) if script_path.is_relative_to(repo_root) else script_path.name,
-        "script_sha256": sha256_file(script_path),
+        "script_sha256": script_sha,
         "c99_ks_sha256": c99_sha,
         "blas_backend": backend,
         "git_head": git_head, "git_worktree_dirty": git_dirty,
@@ -2108,25 +2383,38 @@ def main() -> None:
         "provenance_disclosure": (
             "Paper 07D upstream alpha_EM^{-1}(0) band (125.974..143.698, flagship 135.975) comes from "
             "locked EXP-LP-090/091 receipts whose downward RGE running uses PDG-conditioned matching and "
-            "a fixed QED offset. Nuclear packing_B2Z_zero_fit eliminates all empirical Z>2 nuclear tables "
-            "and uses a single ^4He length/mass scale calibration (explicitly disclosing algebraic R_{4,lat} "
-            "cancellation in r_0 = R_{4,phys}/4^{1/3}); ks_point_charge eliminates all nuclear radius parameters."
+            "a fixed QED offset. All Living arms inherit the single ^4He Skyrmion calibration (R_rms, m) "
+            "through the material scale u_* (and r_0 = R_rms(^4He)/4^{1/3} for packing/valley, explicitly "
+            "disclosing algebraic R_{4,lat} cancellation). Arm 2 energy conversions use CODATA Ha->eV scaled "
+            "by (c_CODATA/c)^2; Arm 1 uses fixed atomic units. Per-element empirical nuclear tables (Z=1..118) "
+            "are completely eliminated in packing_B2Z_zero_fit, valley_Bstar_conditional, and ks_point_charge "
+            "(which eliminates all nuclear radius parameters while retaining ^4He-calibrated u_*)."
         ),
         "parts": {
             "c03_kernel_selftests": c03_self,
             "lp094_light_nuclei_nonlinear_ks_bound": lp094_overlap,
             "periodic_table_arms": periodic_arms,
+            "shell_scorecard": shell_scorecard,
             "signed_screening_violations": signed_screening_violations,
             "any_K_below_Kvac": any_K_below_vac,
             "au_crossing_audit": {
                 "n_au_unconstrained_attempts": n_au_attempts,
+                "au_shared_edges_bohr": [float(x) for x in au_shared_edges],
                 "unconstrained_matrix": au_unconstrained_summary,
                 "constrained_continuation": constrained_cont,
                 "max_bidirectional_hysteresis_Ha": max_hysteresis_Ha,
+                "all_chains_fwd_bwd_converged": all_chains_fwd_bwd_conv,
                 "deg7_basis_uncertainty": deg7_unc,
+                "deg7_all_converged": deg7_all_conv,
+                "continuation_quality_ok": continuation_quality_ok,
+                "uncertainty_multiplier_locked": UNC_MULT,
+                "unc_max_Ha": unc_max,
                 "dE_endpoint_lo_Ha": dE_lo,
                 "dE_endpoint_hi_Ha": dE_hi,
+                "constrained_sign_reversal_10x": constrained_sign_reversal_10x,
+                "both_unconstrained_basins_survive_at_brackets": both_basins_survive_at_brackets,
                 "crossing_resolved": crossing_resolved,
+                "crossing_c_est_constrained_only": c_cross_constrained_est,
                 "crossing_c_est_arm2_living": c_cross_est,
                 "pt_upper_endpoint_recheck": pt_recheck,
                 "pt_all_strict_converged": pt_all_converged,
