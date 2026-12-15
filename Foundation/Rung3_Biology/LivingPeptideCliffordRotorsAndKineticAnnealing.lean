@@ -225,7 +225,8 @@ theorem quatRelRotor_left_inv {g : ℍ} (hg : Quaternion.normSq g = 1) (qᵢ q�
 
 /-- Stipulated trans-amide `ω`-torsion planarity potential around `ω = π`:
 `V_ω(ω) = (V₀ / 2) * (1 + cos ω)` for any positive stiffness input `V₀ > 0`
-(externally calibrated in `EXP-LP-099` from the Rung-2.5 Formamide rotational scan). -/
+(with prospective external calibration in `EXP-LP-099` informed by the `EXP-LP-096` Level-4
+Formamide torsional scan). -/
 def amideOmegaPotential (V₀ ω : ℝ) : ℝ :=
   (V₀ / 2) * (1 + Real.cos ω)
 
@@ -684,7 +685,7 @@ For any subcritical constant alignment (`0 ≤ c_trap`, `c_trap · r < 4`) with 
 3. Conditional on any global positive solution `K(t) > 0` on `[0, ∞)`,
    `Tendsto (fun t => contactUnpinBarrier Λ c_trap (K t)) atTop (nhds 0)`.
 (Note: this proves unbinding-barrier suppression along positive constant-alignment CLR trajectories;
-actual 3D conformational trap escape is tested empirically in `EXP-LP-099`.) -/
+actual 3D conformational trap escape is targeted prospectively for empirical testing in `EXP-LP-099`.) -/
 theorem living_kinetic_trap_annealing_law {η r Λ c_trap : ℝ}
     (hη : 0 < η) (hr : 0 < r) (hΛ : 0 < Λ)
     (hc0 : 0 ≤ c_trap) (hsub : c_trap * r < 4) :
@@ -1220,7 +1221,7 @@ def node_canonical_living_protein_folding_substrate_bridge : NodeMeta :=
     rung := 3, kind := .proven, root := .rooted,
     imports := [
       "IMPORTED: Mod62.{SubstrateSpec}, Mod76.{alignedCliffordCLR_U1, alignedCliffordCLR_U1_existsUnique_iff}, Mod92.{subcriticalDecayRate}, Mod93.{LivingSolitonEmergencePackage, K_vac, B_bag}, Mod94.{LivingMultiNucleonPackage}, Mod95.{LivingAtomicStiefelPackage, derivedNuclearDeltaH, module92_interval_closed_vs_open_clr_dichotomy}, Mod96.{LivingCovalentPackage, alignedCliffordCLR_U1_global_attraction, canonical_living_covalent_bonding_substrate_bridge, canonical_living_covalent_instantiation}, Mod99.Parts1-3",
-      "MODEL: strictly irreducible (4 data / 6 proof fields) Rung-3.0 EFT-interface package LivingProteinFoldingPackage C layering four folding-scale EFT inputs — independent positive trans-amide stiffness V_amide > 0 (not algebraically derived from C; externally calibrated from Level-3 Formamide EXP-LP-096), positive subcritical ceiling c_trap_hi in (0, 4/r_ext), supercritical floor c_nat_lo in (4/r_ext, 1], and positive energy scale Lambda_fold > 0 — over ANY Rung 0..2.5 chain (S, P, N_nuc, A, C)",
+      "MODEL: strictly irreducible (4 data / 6 proof fields) Rung-3.0 EFT-interface package LivingProteinFoldingPackage C layering four folding-scale EFT inputs — independent positive trans-amide stiffness V_amide > 0 (not algebraically derived from C; with prospective external calibration informed by the EXP-LP-096 Level-4 Formamide torsional scan), positive subcritical ceiling c_trap_hi in (0, 4/r_ext), supercritical floor c_nat_lo in (4/r_ext, 1], and positive energy scale Lambda_fold > 0 — over ANY Rung 0..2.5 chain (S, P, N_nuc, A, C)",
       "SCOPE: rooted EFT-interface bridge (eft_interface_bridged; all 10 package fields strictly necessary for the stated bridge, with C supplying inherited Rung-2.5 covalent/Pauli guarantees in Conjunct 1 and A.r_ext constraining c_trap_hi and c_nat_lo) exporting Rung-3.0 trans-amide planarity confinement from the independent EFT input V_amide, supercritical U(1) CliffordCLR positive-trajectory attraction with positive stabilization depth on [c_nat_lo, 1], and conditional squared-rate exponential Living unbinding-barrier upper bound (exp(-2*gamma_trap*T) -> 0 along positive solutions) vs. positive constant Frozen unbinding energy on (0, c_trap_hi]. Non-vacuity proved by canonical_living_protein_folding_instantiation (r_ext = 6, V_amide = 24, c_trap_hi = 1/2, c_nat_lo = 5/6, Lambda_fold = 1, gamma_trap = S.eta/12). HARD BOUNDARY (eft_interface_bridged): V_amide and Lambda_fold are independent EFT inputs (not derived from C), global ODE existence is hypothesized for positive trajectories (K == 0 is stationary), unbinding-barrier suppression does not itself prove 3D conformational trap escape, and mapping 1D amino-acid sequences and 3D geometries to c_e(x) and Lambda_e is an external physical EFT model targeted prospectively without native contacts against real RCSB PDB folds in EXP-LP-099"
     ],
     title := "PART 5 (MOD 99) — STRICTLY IRREDUCIBLE `LivingProteinFoldingPackage` EFT-INTERFACE BRIDGE (`Rung 0 → 2.5 → 3.0`, `.rooted`, `eft_interface_bridged`)",
