@@ -126,8 +126,19 @@ FLAGSHIP_C = 135.97480814428855
 
 # 19 Preregistered Relativistic & Periodic Shell Landmarks
 LANDMARK_Z_LIST: List[int] = [1, 2, 3, 6, 10, 18, 19, 20, 21, 29, 36, 47, 54, 78, 79, 80, 86, 103, 118]
-# Symmetric Frozen + Living K_ext polarizability probe set (all 7 noble gases + key alkalis/alkaline-earths/coinage)
-ATLAS_PROBE_Z_SET = {1, 2, 3, 4, 6, 10, 11, 12, 18, 19, 20, 21, 29, 36, 47, 54, 78, 79, 80, 86, 103, 118}
+# Symmetric Frozen + Living K_ext polarizability probe set (all 7 noble gases + 6 core landmarks)
+ATLAS_PROBE_Z_SET = {1, 2, 3, 6, 10, 18, 19, 20, 36, 54, 79, 86, 118}
+
+
+def is_au_5d10_6s1(occ_l: List[float]) -> bool:
+    """Strict Au (Z=79) [Xe] 4f^14 5d^10 6s^1 shell gate: aggregate (s,p,d,f) = (11,24,30,14),
+    explicitly rejecting the competing 5d^9 6s^2 configuration (12,24,29,14)."""
+    return (
+        abs(occ_l[0] - 11.0) < 0.15
+        and abs(occ_l[1] - 24.0) < 0.15
+        and abs(occ_l[2] - 30.0) < 0.15
+        and abs(occ_l[3] - 14.0) < 0.15
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -412,23 +423,23 @@ def make_figure(out_data: Dict[str, Any], fig_path: Path) -> None:
     ax = axes[0, 0]
     els = out_data["parts"]["flagship_S3c_periodic_table"]["elements"]
     zs = [r["Z"] for r in els]
-    ie_arm1 = [r["IE1_Living_Arm1_eV"] for r in els]
+    ie_arm2_fixedha = [r["IE1_Living_Arm2_at_HaCODATA_eV"] for r in els]
     ie_arm2 = [r["IE1_Living_Arm2_eV"] for r in els]
     zs_n = [r["Z"] for r in els if r["IE1_NIST_eV"] is not None]
     ie_n = [r["IE1_NIST_eV"] for r in els if r["IE1_NIST_eV"] is not None]
     ax.plot(zs_n, ie_n, "k-", lw=1.2, alpha=0.65, label="NIST ASD (Z=1..108)")
-    ax.plot(zs, ie_arm1, "-", color="#2563eb", lw=1.6, label="S_3c Living c=135.975 (Arm 1: fixed a.u.)")
-    ax.plot(zs, ie_arm2, "--", color="#dc2626", lw=1.2, alpha=0.85, label="S_3c Living c=135.975 (Arm 2: fixed m_e c^2)")
+    ax.plot(zs, ie_arm2_fixedha, "-", color="#2563eb", lw=1.6, label="S_3c Living c=135.975 (Ha_CODATA unit diagnostic)")
+    ax.plot(zs, ie_arm2, "--", color="#dc2626", lw=1.2, alpha=0.85, label="S_3c Living c=135.975 (Arm 2: true fixed m_e c^2)")
     for ng_z in (2, 10, 18, 36, 54, 86, 118):
         if ng_z in zs:
             ax.axvline(ng_z, color="#94a3b8", ls=":", lw=0.7)
     ax.set_xlabel("Atomic Number Z")
     ax.set_ylabel("First Ionization Energy IE_1 (eV)")
     ax.set_title("A. Blind Zero-CODATA Periodic Table at Paper 07D Flagship c = 135.975")
-    ax.legend(fontsize=7.6, loc="upper right")
+    ax.legend(fontsize=7.3, loc="upper right")
     ax.grid(True, alpha=0.25)
 
-    # Panel B: Relativistic Gold (Au Z=79) & Oganesson (Og Z=118) IE_1 Across Full Paper 07D Band
+    # Panel B: Relativistic Gold (Au Z=79) & Oganesson (Og Z=118) IE_1 Across Full Paper 07D Band (Independent Arm 1 & Arm 2!)
     ax = axes[0, 1]
     band = out_data["parts"]["paper07d_band_landmark_sweep"]["by_alpha"]
     x_c = []
@@ -438,28 +449,27 @@ def make_figure(out_data: Dict[str, Any], fig_path: Path) -> None:
             by_z = {r["Z"]: r for r in entry["landmarks"]}
             if 79 in by_z:
                 x_c.append(entry["c_light"])
-                au_ie_arm1.append(by_z[79]["IE1_Living_Arm1_eV"])
-                au_ie_arm2.append(by_z[79]["IE1_Living_Arm2_eV"])
+                au_ie_arm1.append(by_z[79]["Arm1_fixed_au"]["IE1_Living_eV"])
+                au_ie_arm2.append(by_z[79]["Arm2_fixed_me_cphys2"]["IE1_Living_eV"])
                 if 118 in by_z:
-                    og_ie_arm1.append(by_z[118]["IE1_Living_Arm1_eV"])
+                    og_ie_arm1.append(by_z[118]["Arm1_fixed_au"]["IE1_Living_eV"])
     if x_c:
-        ax.plot(x_c, au_ie_arm1, "o-", color="#d97706", lw=2.2, label="Au (Z=79) Arm 1 (fixed a.u.)")
-        ax.plot(x_c, au_ie_arm2, "s--", color="#dc2626", lw=1.8, label="Au (Z=79) Arm 2 (fixed m_e c^2)")
+        ax.plot(x_c, au_ie_arm1, "o-", color="#d97706", lw=2.2, label="Au (Z=79) Arm 1 (independent fixed a.u.)")
+        ax.plot(x_c, au_ie_arm2, "s--", color="#dc2626", lw=1.8, label="Au (Z=79) Arm 2 (independent fixed m_e c^2)")
         if len(og_ie_arm1) == len(x_c):
-            ax.plot(x_c, og_ie_arm1, "^-", color="#7c3aed", lw=2.0, label="Og (Z=118) Arm 1 (fixed a.u.)")
-    # Plot NR control horizontal reference for Au
+            ax.plot(x_c, og_ie_arm1, "^-", color="#7c3aed", lw=2.0, label="Og (Z=118) Arm 1 (independent fixed a.u.)")
     nr_entry = [e for e in band if e["rel_mode"] == "nr"]
     if nr_entry:
         nr_by_z = {r["Z"]: r for r in nr_entry[0]["landmarks"]}
         if 79 in nr_by_z:
-            ax.axhline(nr_by_z[79]["IE1_Living_Arm1_eV"], color="#6b7280", ls=":", lw=1.5,
-                       label=f"Au Non-Relativistic (c=∞): {nr_by_z[79]['IE1_Living_Arm1_eV']:.2f} eV")
+            ax.axhline(nr_by_z[79]["Arm1_fixed_au"]["IE1_Living_eV"], color="#6b7280", ls=":", lw=1.5,
+                       label=f"Au Non-Relativistic (c=∞): {nr_by_z[79]['Arm1_fixed_au']['IE1_Living_eV']:.2f} eV")
     ax.axvline(FLAGSHIP_C, color="#059669", ls="-.", lw=1.3, label="Flagship S_3c (135.975)")
-    ax.axvline(C_CODATA, color="#111827", ls=":", lw=1.0, label="CODATA control (137.036)")
+    ax.axvline(C_CODATA, color="#111827", ls=":", lw=1.0, label="Target-conditioned control (137.036)")
     ax.set_xlabel(r"Living-Slab Inverse Fine-Structure Constant $\alpha_{\rm EM}^{-1}(0)$")
     ax.set_ylabel("First Ionization Energy IE_1 (eV)")
-    ax.set_title("B. Relativistic Au & Og Stability Across Paper 07D Band [125.97, 143.70]")
-    ax.legend(fontsize=7.3, loc="best")
+    ax.set_title("B. Independent Arm 1 & Arm 2 Relativistic Au/Og Across Paper 07D Band")
+    ax.legend(fontsize=7.0, loc="best")
     ax.grid(True, alpha=0.3)
 
     # Panel C: Symmetric Frozen vs. Living Noble-Gas Valence Coupling c_ext(Z) at Flagship S_3c
@@ -484,8 +494,12 @@ def make_figure(out_data: Dict[str, Any], fig_path: Path) -> None:
     ax = axes[1, 1]
     du_vals = [max(1e-16, r["dU_liv_net_Arm2_Ha"]) for r in els]
     ax.semilogy(zs, du_vals, "o-", ms=2.5, lw=1.6, color="#059669", label=r"$\Delta U_{\rm net}(Z) > 0$ (S_3c, Arm 2 $u_* \propto c^5$)")
-    du_arm1 = [max(1e-16, r["dU_liv_net_Arm1_Ha"]) for r in els]
-    ax.semilogy(zs, du_arm1, "--", lw=1.2, color="#2563eb", alpha=0.8, label=r"$\Delta U_{\rm net}(Z)$ (Arm 1 fixed a.u.)")
+    # Overlay independent Arm 1 solved landmarks at S_3c!
+    s3c_band = [e for e in band if e["id"] == "S3c_flagship_xi13p39_livHN"]
+    if s3c_band:
+        zs_lm = [r["Z"] for r in s3c_band[0]["landmarks"]]
+        du_lm1 = [max(1e-16, r["Arm1_fixed_au"]["dU_liv_net_Ha"]) for r in s3c_band[0]["landmarks"]]
+        ax.semilogy(zs_lm, du_lm1, "s", ms=4.0, color="#2563eb", label=r"Independent Arm 1 $\Delta U_{\rm net}(Z)$ (19 landmarks)")
     ax.set_xlabel("Atomic Number Z")
     ax.set_ylabel(r"Net Living Dielectric Shift $\Delta U_{\rm net}$ (Hartree, log)")
     ax.set_title("D. Living CliffordCLR Screening Shift Across Z = 1..118 (All Unmelted)")
@@ -625,24 +639,20 @@ def main() -> None:
         nist_rec = nist_by_z.get(Z)
         ie_nist = float(nist_rec["ie_eV"]) if nist_rec is not None else None
         nist_direct = bool(nist_rec["is_experimental_direct"]) if nist_rec is not None else False
-        # Note: Arm 1 living shift at fixed u_*_codata is approximated to <1e-5 by (u_*_arm2 / u_*_arm1) scaling
-        # in the linear weak-strain regime, and also computed directly on all 19 landmarks in Part 2!
         dU_arm2 = nL["dU_liv_net"]
-        dU_arm1_approx = dU_arm2 * (sc2_flag["u_star_r23"] / sc1_flag["u_star_r23"])
 
         flagship_elements.append({
             "Z": Z, "symbol": lp95.SYM_BY_Z[Z],
-            "E_Frozen_Ha": nF["E_tot"], "E_Living_Ha": nL["E_tot"],
-            "dE_Living_minus_Frozen_Ha": nL["E_tot"] - nF["E_tot"],
+            "E_Frozen_Arm2_Ha": nF["E_tot"], "E_Living_Arm2_Ha": nL["E_tot"],
+            "dE_Living_minus_Frozen_Arm2_Ha": nL["E_tot"] - nF["E_tot"],
             "dU_liv_net_Arm2_Ha": dU_arm2,
-            "dU_liv_net_Arm1_Ha": dU_arm1_approx,
             "K_min_Living": nL["K_min"], "s_max_Living": nL["s_max"],
             "n_melted_nodes": nL["n_melted_nodes"],
-            "IE1_Frozen_Ha": ieF_ha, "IE1_Living_Ha": ieL_ha,
-            "IE1_Frozen_Arm1_eV": ieF_ha * sc1_flag["ha_to_ev"],
-            "IE1_Living_Arm1_eV": ieL_ha * sc1_flag["ha_to_ev"],
+            "IE1_Frozen_Arm2_Ha": ieF_ha, "IE1_Living_Arm2_Ha": ieL_ha,
             "IE1_Frozen_Arm2_eV": ieF_ha * sc2_flag["ha_to_ev"],
             "IE1_Living_Arm2_eV": ieL_ha * sc2_flag["ha_to_ev"],
+            "IE1_Frozen_Arm2_at_HaCODATA_eV": ieF_ha * sc1_flag["ha_to_ev"],
+            "IE1_Living_Arm2_at_HaCODATA_eV": ieL_ha * sc1_flag["ha_to_ev"],
             "IE1_NIST_eV": ie_nist, "nist_direct": nist_direct,
             "occ_l_Frozen": [round(v, 5) for v in nF["occ_l"]],
             "occ_l_Living": [round(v, 5) for v in nL["occ_l"]],
@@ -662,21 +672,21 @@ def main() -> None:
     rows_direct = [r for r in flagship_elements if r["nist_direct"]]
     rows_all_nist = [r for r in flagship_elements if r["IE1_NIST_eV"] is not None]
     nist_flagship = {
-        "direct_Arm1_Frozen": summarize_nist(rows_direct, "IE1_Frozen_Arm1_eV"),
-        "direct_Arm1_Living": summarize_nist(rows_direct, "IE1_Living_Arm1_eV"),
         "direct_Arm2_Frozen": summarize_nist(rows_direct, "IE1_Frozen_Arm2_eV"),
         "direct_Arm2_Living": summarize_nist(rows_direct, "IE1_Living_Arm2_eV"),
-        "all_Z1_108_Arm1_Living": summarize_nist(rows_all_nist, "IE1_Living_Arm1_eV"),
+        "direct_Arm2_at_HaCODATA_Living": summarize_nist(rows_direct, "IE1_Living_Arm2_at_HaCODATA_eV"),
         "all_Z1_108_Arm2_Living": summarize_nist(rows_all_nist, "IE1_Living_Arm2_eV"),
+        "all_Z1_108_Arm2_at_HaCODATA_Living": summarize_nist(rows_all_nist, "IE1_Living_Arm2_at_HaCODATA_eV"),
     }
-    print(f"  Flagship S_3c NIST Direct (N={nist_flagship['direct_Arm1_Living']['count']}): "
-          f"r={nist_flagship['direct_Arm1_Living']['pearson_r']:.4f} | "
-          f"Arm1 MAE={nist_flagship['direct_Arm1_Living']['MAE_eV']:.3f} eV (bias={nist_flagship['direct_Arm1_Living']['signed_bias_eV']:+.3f}) | "
-          f"Arm2 MAE={nist_flagship['direct_Arm2_Living']['MAE_eV']:.3f} eV (bias={nist_flagship['direct_Arm2_Living']['signed_bias_eV']:+.3f})", flush=True)
+    print(f"  Flagship S_3c NIST Direct (N={nist_flagship['direct_Arm2_Living']['count']}): "
+          f"r={nist_flagship['direct_Arm2_Living']['pearson_r']:.4f} | "
+          f"Arm2 MAE={nist_flagship['direct_Arm2_Living']['MAE_eV']:.3f} eV (bias={nist_flagship['direct_Arm2_Living']['signed_bias_eV']:+.3f}) | "
+          f"HaCODATA-unit MAE={nist_flagship['direct_Arm2_at_HaCODATA_Living']['MAE_eV']:.3f} eV", flush=True)
 
-    # --- Part 2: Full Paper 07D 6-Point Systematic Band + Stress Controls on 19 Landmarks ---
+    # --- Part 2: TRUE Independent Dual-Arm (Arm 1 Fixed-a.u. AND Arm 2 Fixed-m_e c_phys^2)
+    #             Across ALL 5 Upstream Paper 07D Points + Target-Conditioned Control + Stress Controls ---
     z_band = [1, 2, 3, 10, 18, 19, 20] if args.quick_test else LANDMARK_Z_LIST
-    print(f"\n--- [Part 2] Paper 07D Full Band + Stress Controls ({len(ALPHA_PORTFOLIO)} alphas x {len(z_band)} landmarks) ---", flush=True)
+    print(f"\n--- [Part 2] Independent Dual-Arm Paper 07D Band + Controls ({len(ALPHA_PORTFOLIO)} alphas x {len(z_band)} landmarks) ---", flush=True)
     jobs_p2 = []
     for entry in ALPHA_PORTFOLIO:
         aid = entry["id"]
@@ -684,31 +694,34 @@ def main() -> None:
         rmode = entry["rel_mode"]
         sc1 = compute_unit_scales(c_val, "arm1_fixed_au")
         sc2 = compute_unit_scales(c_val, "arm2_fixed_me_cphys2")
-        for Z in sorted(z_band, reverse=True):
-            # Restrict c=100 stress control strictly to Z < 100!
-            if math.isfinite(c_val) and Z >= c_val:
-                continue
-            # Reuse flagship Part 1 results directly for S3c_flagship_xi13p39_livHN!
-            if aid == "S3c_flagship_xi13p39_livHN" and Z in z_flagship:
-                continue
-            for living in (False, True):
-                jobs_p2.append((
-                    (aid, "N", Z, living),
-                    dict(
-                        so_path=so_path, Z=Z, N=Z, c_light=c_val,
-                        living=living, u_star=sc2["u_star_r23"], fm_to_bohr=sc2["fm_to_bohr"],
-                        seed=0, rel_mode=rmode, max_iter=320, tol=1e-6,
-                    ),
-                ))
-                if Z > 1:
+        arms_identical = (rmode == "nr") or (math.isfinite(c_val) and abs(c_val - C_CODATA) < 1e-12)
+        arm_specs = [("arm1", sc1)] if arms_identical else [("arm1", sc1), ("arm2", sc2)]
+        for arm_tag, sc_use in arm_specs:
+            for Z in sorted(z_band, reverse=True):
+                # Restrict c=100 stress control strictly to Z < 100!
+                if math.isfinite(c_val) and Z >= c_val:
+                    continue
+                # Reuse exact Part 1 Arm 2 solves for flagship S_3c ONLY (never cross-reuse Arm 1!)
+                if aid == "S3c_flagship_xi13p39_livHN" and arm_tag == "arm2" and Z in z_flagship:
+                    continue
+                for living in (False, True):
                     jobs_p2.append((
-                        (aid, "C", Z, living),
+                        (aid, arm_tag, "N", Z, living),
                         dict(
-                            so_path=so_path, Z=Z, N=Z - 1, c_light=c_val,
-                            living=living, u_star=sc2["u_star_r23"], fm_to_bohr=sc2["fm_to_bohr"],
+                            so_path=so_path, Z=Z, N=Z, c_light=c_val,
+                            living=living, u_star=sc_use["u_star_r23"], fm_to_bohr=sc_use["fm_to_bohr"],
                             seed=0, rel_mode=rmode, max_iter=320, tol=1e-6,
                         ),
                     ))
+                    if Z > 1:
+                        jobs_p2.append((
+                            (aid, arm_tag, "C", Z, living),
+                            dict(
+                                so_path=so_path, Z=Z, N=Z - 1, c_light=c_val,
+                                living=living, u_star=sc_use["u_star_r23"], fm_to_bohr=sc_use["fm_to_bohr"],
+                                seed=0, rel_mode=rmode, max_iter=320, tol=1e-6,
+                            ),
+                        ))
 
     p2_raw: Dict[Any, Dict[str, Any]] = {}
     t_p2 = time.perf_counter()
@@ -729,69 +742,90 @@ def main() -> None:
         rmode = entry["rel_mode"]
         sc1 = compute_unit_scales(c_val, "arm1_fixed_au")
         sc2 = compute_unit_scales(c_val, "arm2_fixed_me_cphys2")
+        arms_identical = (rmode == "nr") or (math.isfinite(c_val) and abs(c_val - C_CODATA) < 1e-12)
         lm_rows = []
+
+        def extract_arm(Z_q: int, arm_tag: str, sc_use: Dict[str, float]) -> Dict[str, Any]:
+            if aid == "S3c_flagship_xi13p39_livHN" and arm_tag == "arm2" and Z_q in z_flagship:
+                nF = p1_raw[("N", Z_q, False)]
+                nL = p1_raw[("N", Z_q, True)]
+                cF = None if Z_q == 1 else p1_raw[("C", Z_q, False)]
+                cL = None if Z_q == 1 else p1_raw[("C", Z_q, True)]
+            else:
+                tag_eff = "arm1" if arms_identical else arm_tag
+                nF = p2_raw[(aid, tag_eff, "N", Z_q, False)]
+                nL = p2_raw[(aid, tag_eff, "N", Z_q, True)]
+                cF = None if Z_q == 1 else p2_raw[(aid, tag_eff, "C", Z_q, False)]
+                cL = None if Z_q == 1 else p2_raw[(aid, tag_eff, "C", Z_q, True)]
+            ieF_ha = -nF["E_tot"] if Z_q == 1 else (cF["E_tot"] - nF["E_tot"])
+            ieL_ha = -nL["E_tot"] if Z_q == 1 else (cL["E_tot"] - nL["E_tot"])
+            return {
+                "E_Frozen_Ha": nF["E_tot"], "E_Living_Ha": nL["E_tot"],
+                "dU_liv_net_Ha": nL["dU_liv_net"], "K_min_Living": nL["K_min"],
+                "IE1_Frozen_Ha": ieF_ha, "IE1_Living_Ha": ieL_ha,
+                "IE1_Frozen_eV": ieF_ha * sc_use["ha_to_ev"],
+                "IE1_Living_eV": ieL_ha * sc_use["ha_to_ev"],
+                "occ_l_Living": [round(v, 5) for v in nL["occ_l"]],
+                "converged": bool(nF["converged"] and nL["converged"] and (Z_q == 1 or (cF["converged"] and cL["converged"]))),
+            }
+
         for Z in z_band:
             if math.isfinite(c_val) and Z >= c_val:
                 continue
-            if aid == "S3c_flagship_xi13p39_livHN" and Z in z_flagship:
-                nF = p1_raw[("N", Z, False)]
-                nL = p1_raw[("N", Z, True)]
-                cF = None if Z == 1 else p1_raw[("C", Z, False)]
-                cL = None if Z == 1 else p1_raw[("C", Z, True)]
-            else:
-                nF = p2_raw[(aid, "N", Z, False)]
-                nL = p2_raw[(aid, "N", Z, True)]
-                cF = None if Z == 1 else p2_raw[(aid, "C", Z, False)]
-                cL = None if Z == 1 else p2_raw[(aid, "C", Z, True)]
-            ieF_ha = -nF["E_tot"] if Z == 1 else (cF["E_tot"] - nF["E_tot"])
-            ieL_ha = -nL["E_tot"] if Z == 1 else (cL["E_tot"] - nL["E_tot"])
+            a1 = extract_arm(Z, "arm1", sc1)
+            a2 = extract_arm(Z, "arm2", sc2)
             nist_rec = nist_by_z.get(Z)
             ie_nist = float(nist_rec["ie_eV"]) if nist_rec is not None else None
             lm_rows.append({
                 "Z": Z, "symbol": lp95.SYM_BY_Z[Z],
-                "E_Frozen_Ha": nF["E_tot"], "E_Living_Ha": nL["E_tot"],
-                "dU_liv_net_Ha": nL["dU_liv_net"], "K_min_Living": nL["K_min"],
-                "IE1_Frozen_Ha": ieF_ha, "IE1_Living_Ha": ieL_ha,
-                "IE1_Living_Arm1_eV": ieL_ha * sc1["ha_to_ev"],
-                "IE1_Living_Arm2_eV": ieL_ha * sc2["ha_to_ev"],
                 "IE1_NIST_eV": ie_nist,
-                "occ_l_Living": [round(v, 5) for v in nL["occ_l"]],
-                "converged": bool(nF["converged"] and nL["converged"] and (Z == 1 or (cF["converged"] and cL["converged"]))),
+                "Arm1_fixed_au": a1,
+                "Arm2_fixed_me_cphys2": a2,
+                "arm2_minus_arm1_E_Living_Ha": a2["E_Living_Ha"] - a1["E_Living_Ha"],
+                "arm2_minus_arm1_dU_liv_Ha": a2["dU_liv_net_Ha"] - a1["dU_liv_net_Ha"],
             })
 
-        by_z_lm = {r["Z"]: r for r in lm_rows}
-        madelung_k = (19 not in by_z_lm) or (abs(by_z_lm[19]["occ_l_Living"][0] - 7.0) < 0.05 and by_z_lm[19]["occ_l_Living"][2] < 0.05)
-        madelung_ca = (20 not in by_z_lm) or (by_z_lm[20]["occ_l_Living"][0] > 7.5 and by_z_lm[20]["occ_l_Living"][2] < 0.05)
-        au_shell = (79 not in by_z_lm) or (abs(by_z_lm[79]["occ_l_Living"][3] - 14.0) < 0.05 and by_z_lm[79]["occ_l_Living"][2] > 28.5)
-        og_shell = (118 not in by_z_lm) or (
-            abs(by_z_lm[118]["occ_l_Living"][0] - 14.0) < 0.05
-            and abs(by_z_lm[118]["occ_l_Living"][1] - 36.0) < 0.05
-            and abs(by_z_lm[118]["occ_l_Living"][2] - 40.0) < 0.05
-            and abs(by_z_lm[118]["occ_l_Living"][3] - 28.0) < 0.05
-        )
-        nist_arm1 = summarize_nist(lm_rows, "IE1_Living_Arm1_eV")
-        nist_arm2 = summarize_nist(lm_rows, "IE1_Living_Arm2_eV")
+        def check_shells_for_arm(arm_key: str) -> Dict[str, bool]:
+            by_z_lm = {r["Z"]: r[arm_key] for r in lm_rows}
+            return {
+                "madelung_K_4s1": (19 not in by_z_lm) or (abs(by_z_lm[19]["occ_l_Living"][0] - 7.0) < 0.05 and by_z_lm[19]["occ_l_Living"][2] < 0.05),
+                "madelung_Ca_4s2": (20 not in by_z_lm) or (by_z_lm[20]["occ_l_Living"][0] > 7.5 and by_z_lm[20]["occ_l_Living"][2] < 0.05),
+                "Au_5d10_6s1": (79 not in by_z_lm) or is_au_5d10_6s1(by_z_lm[79]["occ_l_Living"]),
+                "Og_7p6_closed": (118 not in by_z_lm) or (
+                    abs(by_z_lm[118]["occ_l_Living"][0] - 14.0) < 0.05
+                    and abs(by_z_lm[118]["occ_l_Living"][1] - 36.0) < 0.05
+                    and abs(by_z_lm[118]["occ_l_Living"][2] - 40.0) < 0.05
+                    and abs(by_z_lm[118]["occ_l_Living"][3] - 28.0) < 0.05
+                ),
+            }
+
+        sh1 = check_shells_for_arm("Arm1_fixed_au")
+        sh2 = check_shells_for_arm("Arm2_fixed_me_cphys2")
+        nist_arm1 = summarize_nist([{"IE1_NIST_eV": r["IE1_NIST_eV"], "v": r["Arm1_fixed_au"]["IE1_Living_eV"]} for r in lm_rows], "v")
+        nist_arm2 = summarize_nist([{"IE1_NIST_eV": r["IE1_NIST_eV"], "v": r["Arm2_fixed_me_cphys2"]["IE1_Living_eV"]} for r in lm_rows], "v")
         band_results.append({
             "id": aid,
             "c_light": c_val if math.isfinite(c_val) else None,
             "rel_mode": rmode,
             "role": entry["role"],
             "provenance": entry["provenance"],
+            "arms_independently_solved": not arms_identical,
             "scales_Arm1": sc1,
             "scales_Arm2": sc2,
             "landmarks": lm_rows,
-            "shell_invariants": {
-                "madelung_K_4s1": madelung_k,
-                "madelung_Ca_4s2": madelung_ca,
-                "Au_5d10_6s1": au_shell,
-                "Og_7p6_closed": og_shell,
-            },
+            "shell_invariants_Arm1": sh1,
+            "shell_invariants_Arm2": sh2,
             "nist_landmarks_Arm1": nist_arm1,
             "nist_landmarks_Arm2": nist_arm2,
         })
-        au_str = f"Au IE1(A1/A2)={by_z_lm[79]['IE1_Living_Arm1_eV']:.3f}/{by_z_lm[79]['IE1_Living_Arm2_eV']:.3f} eV" if 79 in by_z_lm else "Au=N/A"
+        by_z_au = {r["Z"]: r for r in lm_rows}
+        au_str = (
+            f"Au IE1(A1/A2)={by_z_au[79]['Arm1_fixed_au']['IE1_Living_eV']:.3f}/{by_z_au[79]['Arm2_fixed_me_cphys2']['IE1_Living_eV']:.3f} eV "
+            f"occ={by_z_au[79]['Arm2_fixed_me_cphys2']['occ_l_Living']}"
+            if 79 in by_z_au else "Au=N/A"
+        )
         print(f"  {aid:28s} (c={str(round(c_val, 3)) if math.isfinite(c_val) else 'inf':>7s}): "
-              f"K/Ca/Au/Og={int(madelung_k)}/{int(madelung_ca)}/{int(au_shell)}/{int(og_shell)} | "
+              f"A1={int(all(sh1.values()))} A2={int(all(sh2.values()))} | "
               f"{au_str} | MAE(A1/A2)={nist_arm1['MAE_eV']:.3f}/{nist_arm2['MAE_eV']:.3f} eV", flush=True)
 
     # --- Preregistered Acceptance Gates (7/7) ---
@@ -810,7 +844,7 @@ def main() -> None:
     g03_shells = (
         (19 not in by_z_f or (abs(by_z_f[19]["occ_l_Living"][0] - 7.0) < 0.05 and by_z_f[19]["occ_l_Living"][2] < 0.05))
         and (20 not in by_z_f or (by_z_f[20]["occ_l_Living"][0] > 7.5 and by_z_f[20]["occ_l_Living"][2] < 0.05))
-        and (79 not in by_z_f or (abs(by_z_f[79]["occ_l_Living"][3] - 14.0) < 0.05 and by_z_f[79]["occ_l_Living"][2] > 28.5))
+        and (79 not in by_z_f or is_au_5d10_6s1(by_z_f[79]["occ_l_Living"]))
         and (118 not in by_z_f or (
             abs(by_z_f[118]["occ_l_Living"][0] - 14.0) < 0.05
             and abs(by_z_f[118]["occ_l_Living"][1] - 36.0) < 0.05
@@ -818,7 +852,6 @@ def main() -> None:
             and abs(by_z_f[118]["occ_l_Living"][3] - 28.0) < 0.05
         ))
     )
-    # Noble-gas honest K_ext check (symmetric on Frozen AND Living!)
     def noble_check(atlas_obj: Dict[str, Any]) -> bool:
         ng = atlas_obj["noble_gas_regimes"]
         sub_ok = all(ng[s]["regime"] == "SUBCRITICAL_SEVERED" for s in ("He", "Ne", "Ar", "Kr") if s in ng)
@@ -827,36 +860,45 @@ def main() -> None:
 
     g04_atlas = noble_check(atlas_F) and noble_check(atlas_L)
     g05_nist = (
-        nist_flagship["direct_Arm1_Living"]["pearson_r"] > 0.98
-        and nist_flagship["direct_Arm1_Living"]["MAE_eV"] < 1.5
+        nist_flagship["direct_Arm2_Living"]["pearson_r"] > 0.98
         and nist_flagship["direct_Arm2_Living"]["MAE_eV"] < 1.5
+        and nist_flagship["direct_Arm2_at_HaCODATA_Living"]["MAE_eV"] < 1.5
     )
     g06_living_unmelted = all(
         r["K_min_Living"] > 1.5 and r["n_melted_nodes"] == 0 and r["dU_liv_net_Arm2_Ha"] > 0.0
         for r in flagship_elements
     )
-    # Physical Paper 07D band [125.974, 143.698]: all 6 physical X2C entries preserve Madelung/Au/Og shell topology!
-    phys_band = [b for b in band_results if b["rel_mode"] == "x2c" and b["c_light"] is not None and b["c_light"] >= 120.0]
-    g07_band = all(
-        all(b["shell_invariants"].values()) and all(r["converged"] for r in b["landmarks"])
-        for b in phys_band
+    # Strictly evaluate the 5 independent upstream Paper 07D transfer points (EXCLUDING target-conditioned 137.036 control!)
+    upstream_5 = [b for b in band_results if b["role"] in (
+        "band_lower_endpoint", "band_mid_low_univ", "route2_P2_actual",
+        "flagship_out_of_atomic_sample", "band_upper_endpoint",
+    )]
+    g07_band = (
+        len(upstream_5) == 5
+        and all(
+            b["arms_independently_solved"]
+            and all(b["shell_invariants_Arm1"].values())
+            and all(b["shell_invariants_Arm2"].values())
+            and all(r["Arm1_fixed_au"]["converged"] and r["Arm2_fixed_me_cphys2"]["converged"] for r in b["landmarks"])
+            for b in upstream_5
+        )
     )
 
     checks = {
         "G01_p0_flagship_dirac_x2c_codata_parity_and_mod97_lipschitz": g01_p0,
         "G02_flagship_S3c_full_stiefel_convergence_and_orthogonality": g02_conv,
-        "G03_flagship_S3c_madelung_Au_Og_shell_topology": g03_shells,
+        "G03_flagship_S3c_madelung_strict_Au5d10_6s1_Og_shell_topology": g03_shells,
         "G04_flagship_S3c_symmetric_frozen_and_living_noble_gas_atlas": g04_atlas,
-        "G05_flagship_S3c_nist_correlation_and_dual_arm_mae": g05_nist,
+        "G05_flagship_S3c_nist_correlation_and_arm2_mae": g05_nist,
         "G06_flagship_S3c_all_elements_living_unmelted_positive_dU": g06_living_unmelted,
-        "G07_paper07d_6point_band_shell_topology_invariance": g07_band,
+        "G07_paper07d_5point_upstream_band_dual_arm_invariance": g07_band,
     }
 
     elapsed = time.perf_counter() - t0
     out_data: Dict[str, Any] = {
         "experiment": "EXP-LP-097B2",
         "title": "Locked Paper 07D Living-Slab alpha_EM Band Transfer into the 118-Element Stiefel Periodic Table (Zero Hard-Coded CODATA)",
-        "mode": "quick_test" if args.quick_test else "full_Z1_118_plus_6point_band_confirmatory",
+        "mode": "quick_test" if args.quick_test else "full_Z1_118_flagship_Arm2_plus_dual_arm_5point_band_confirmatory",
         "lean_module": "Foundation/Rung2_Matter_3D/LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.lean",
         "honest_provenance_disclosure": (
             "Paper 07D (EXP-LP-090/091) downward running uses PDG-conditioned matching and a fixed QED offset; "
