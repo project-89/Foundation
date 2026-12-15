@@ -3,13 +3,13 @@
   "title": "3D Gauged U(1) Living Lattice -> Continuum Atoms (H, He, Li), No-Go Wall #2 & 3D Wilson-Dirac Audit",
   "lean_module": "Foundation/Rung2_Matter_3D/LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.lean",
   "environment": {
-    "git_head": "33ecfbcd7d8190f50f938c53edaeda6403ca43b6",
+    "git_head": "7f21a5a61b1cb013beb15ffe8799e63b48f9e788",
     "git_worktree_dirty": false,
     "script_relpath": "experiments/lattice_physics/exp_lp097b1_3d_gauged_living_lattice_atoms.py",
-    "script_sha256": "e4da799ee42bf5d94e049864e382172def13e0aad8ecd0c907783813ed3f8110",
+    "script_sha256": "eb65cb5c6ceacc072ac3316f53a3358dedcf7b22b91c87bd3f6cbd82ac59f6db",
     "lean_mod97_sha256": "dbd1a10cd6f4a90cc510b2dc1cf81a802acdd81b5661c12ff4991eecb02ac8c3",
     "workers": 1,
-    "elapsed_seconds": 94.20885566600191
+    "elapsed_seconds": 65.1422337499971
   },
   "parts": {
     "b1a_gauge_and_electrostatics": {
@@ -122,15 +122,15 @@
           {
             "N": 12,
             "a": 1.2307692307692308,
-            "gauged_E_cross": -0.2523606407041971,
-            "gauged_E_cross_ratio_to_open_cont": 1.0103277079366846,
+            "gauged_E_cross": -0.25236064070419717,
+            "gauged_E_cross_ratio_to_open_cont": 1.0103277079366848,
             "ungauged_sharedK_overlap": 0.005303794881959571
           },
           {
             "N": 16,
             "a": 0.9411764705882353,
-            "gauged_E_cross": -0.25132886966897455,
-            "gauged_E_cross_ratio_to_open_cont": 1.0061970048990672,
+            "gauged_E_cross": -0.25132886966897444,
+            "gauged_E_cross_ratio_to_open_cont": 1.0061970048990667,
             "ungauged_sharedK_overlap": 0.0032436325882292563
           },
           {
@@ -143,15 +143,15 @@
           {
             "N": 32,
             "a": 0.48484848484848486,
-            "gauged_E_cross": -0.2501667891418316,
-            "gauged_E_cross_ratio_to_open_cont": 1.0015446068383,
+            "gauged_E_cross": -0.25016678914183155,
+            "gauged_E_cross_ratio_to_open_cont": 1.0015446068382998,
             "ungauged_sharedK_overlap": 0.000924548956507424
           },
           {
             "N": 48,
             "a": 0.32653061224489793,
-            "gauged_E_cross": -0.24995384657678493,
-            "gauged_E_cross_ratio_to_open_cont": 1.0006920896903588,
+            "gauged_E_cross": -0.24995384657678502,
+            "gauged_E_cross_ratio_to_open_cont": 1.000692089690359,
             "ungauged_sharedK_overlap": 0.0004253476742721655
           }
         ],
@@ -178,7 +178,7 @@
             "ratio_to_open_cont": 0.785555682992748
           }
         ],
-        "gauged_power_law_slope": 0.0029738787110471414,
+        "gauged_power_law_slope": 0.0029738787110465095,
         "ungauged_power_law_slope": 1.9511380621498466
       }
     },
@@ -551,22 +551,23 @@
               "bosonic": false,
               "living": false,
               "E_tot": -0.40393866490439195,
-              "E_kin": 0.29831402929297907,
-              "E_nuc": -0.702252694197371,
-              "E_ee": 0.0,
+              "E_kin": 0.29831402929297934,
+              "E_nuc": -0.7022526941973712,
+              "E_ee": -5.551115123125783e-17,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 2.366158660728401e-07,
+              "res": 2.3661586627064452e-07,
               "iters": 25,
-              "orth_err": 0.0,
+              "orth_err": 4.440892098500626e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.40393866490439184,
+                  "eps_Ha": -0.40393866490439195,
                   "mean_r_bohr": 1.811726661731961,
-                  "even_parity_s_frac": 0.9999999999999946,
+                  "even_parity_s_frac": 0.999999999999995,
                   "n_radial_nodes": 0
                 }
               ]
@@ -586,14 +587,15 @@
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 4.463780597232302e-07,
+              "res": 4.463780597484293e-07,
               "iters": 25,
-              "orth_err": 4.440892098500626e-16,
+              "orth_err": 2.220446049250313e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.38869607820569263,
+                  "eps_Ha": -0.38869607820569274,
                   "mean_r_bohr": 1.8923669728831012,
                   "even_parity_s_frac": 0.9999999999999973,
                   "n_radial_nodes": 0
@@ -608,22 +610,23 @@
               "nuclear_mode": "gaussian",
               "bosonic": false,
               "living": false,
-              "E_tot": -0.38244982742003153,
-              "E_kin": 0.26874412445279017,
-              "E_nuc": -0.6511939518728217,
-              "E_ee": -2.7755575615628914e-17,
+              "E_tot": -0.3824498274200315,
+              "E_kin": 0.2687441244527904,
+              "E_nuc": -0.6511939518728218,
+              "E_ee": -5.551115123125783e-17,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 2.1395808995360597e-07,
+              "res": 2.1395808989496916e-07,
               "iters": 31,
-              "orth_err": 1.1102230246251565e-15,
+              "orth_err": 8.881784197001252e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.3824498274200325,
-                  "mean_r_bohr": 1.9280866201384563,
+                  "eps_Ha": -0.38244982742003236,
+                  "mean_r_bohr": 1.9280866201384559,
                   "even_parity_s_frac": 1.0,
                   "n_radial_nodes": 0
                 }
@@ -644,23 +647,24 @@
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 8.411700969393036e-07,
+              "res": 8.411700970637664e-07,
               "iters": 28,
-              "orth_err": 2.3314683517128287e-15,
+              "orth_err": 2.1094237467877974e-15,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.3781826762771261,
-                  "mean_r_bohr": 1.9531586294055936,
-                  "even_parity_s_frac": 0.9999999999999992,
+                  "eps_Ha": -0.37818267627712626,
+                  "mean_r_bohr": 1.9531586294055934,
+                  "even_parity_s_frac": 0.9999999999999993,
                   "n_radial_nodes": 0
                 }
               ]
             }
           ],
-          "E_richardson_a2": -0.37464081073244315,
-          "converging_step_ratio": 0.6831539893820875
+          "E_richardson_a2": -0.3746408107324432,
+          "converging_step_ratio": 0.6831539893820725
         },
         "He": {
           "sigma_nuc_bohr": 0.5,
@@ -673,23 +677,24 @@
               "nuclear_mode": "gaussian",
               "bosonic": false,
               "living": false,
-              "E_tot": -1.768348950753869,
-              "E_kin": 0.9295629867115831,
-              "E_nuc": -3.365308395886977,
-              "E_ee": 0.6673964584215248,
+              "E_tot": -1.7683489683125735,
+              "E_kin": 0.929576054993407,
+              "E_nuc": -3.3653276244949675,
+              "E_ee": 0.6674026011889869,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 8.681285182140252e-07,
-              "iters": 29,
-              "orth_err": 4.440892098500626e-16,
+              "res": 8.234533894451361e-07,
+              "iters": 30,
+              "orth_err": 9.992007221626409e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.5504762475987299,
-                  "mean_r_bohr": 1.4386060556478355,
-                  "even_parity_s_frac": 0.9999999999985446,
+                  "eps_Ha": -0.5504731842318741,
+                  "mean_r_bohr": 1.4385896880359823,
+                  "even_parity_s_frac": 0.9999999999995617,
                   "n_radial_nodes": 0
                 }
               ]
@@ -702,23 +707,24 @@
               "nuclear_mode": "gaussian",
               "bosonic": false,
               "living": false,
-              "E_tot": -1.6993192746178143,
-              "E_kin": 0.8950753192687299,
-              "E_nuc": -3.2250203201810246,
-              "E_ee": 0.6306257262944804,
+              "E_tot": -1.6993192953230198,
+              "E_kin": 0.8950841174913904,
+              "E_nuc": -3.2250332193639526,
+              "E_ee": 0.6306298065495421,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 3.033847352595424e-07,
-              "iters": 33,
-              "orth_err": 4.440892098500626e-16,
+              "res": 8.431875302098337e-07,
+              "iters": 32,
+              "orth_err": 6.661338147750939e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.534346774307204,
-                  "mean_r_bohr": 1.4912633619893576,
-                  "even_parity_s_frac": 0.9999999999999986,
+                  "eps_Ha": -0.5343447446834622,
+                  "mean_r_bohr": 1.4912495279091071,
+                  "even_parity_s_frac": 0.9999999999999957,
                   "n_radial_nodes": 0
                 }
               ]
@@ -731,23 +737,24 @@
               "nuclear_mode": "gaussian",
               "bosonic": false,
               "living": false,
-              "E_tot": -1.6640069034027534,
-              "E_kin": 0.8628084189593106,
-              "E_nuc": -3.138984727948931,
-              "E_ee": 0.6121694055868672,
+              "E_tot": -1.664006926149681,
+              "E_kin": 0.8628154611806321,
+              "E_nuc": -3.1389951524614172,
+              "E_ee": 0.612172765131104,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 1.6514689311180737e-07,
+              "res": 2.1470320349971917e-07,
               "iters": 37,
-              "orth_err": 1.1102230246251565e-15,
+              "orth_err": 9.992007221626409e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.5259187507864672,
-                  "mean_r_bohr": 1.5243284002673219,
-                  "even_parity_s_frac": 0.9999999999999998,
+                  "eps_Ha": -0.5259170823021059,
+                  "mean_r_bohr": 1.5243153010833337,
+                  "even_parity_s_frac": 1.0,
                   "n_radial_nodes": 0
                 }
               ]
@@ -760,30 +767,31 @@
               "nuclear_mode": "gaussian",
               "bosonic": false,
               "living": false,
-              "E_tot": -1.6399688335521636,
-              "E_kin": 0.8408276761039812,
-              "E_nuc": -3.080647285503474,
-              "E_ee": 0.5998507758473293,
+              "E_tot": -1.6399688578491807,
+              "E_kin": 0.8408333540672788,
+              "E_nuc": -3.080655813636592,
+              "E_ee": 0.5998536017201327,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 7.050681231874602e-07,
+              "res": 7.336263481889432e-07,
               "iters": 34,
-              "orth_err": 7.771561172376096e-16,
+              "orth_err": 8.881784197001252e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.5200590280387305,
-                  "mean_r_bohr": 1.5480669414637995,
-                  "even_parity_s_frac": 0.9999999999999852,
+                  "eps_Ha": -0.5200576272910326,
+                  "mean_r_bohr": 1.5480545211024845,
+                  "even_parity_s_frac": 0.9999999999999856,
                   "n_radial_nodes": 0
                 }
               ]
             }
           ],
-          "E_richardson_a2": -1.6200165027081912,
-          "converging_step_ratio": 0.6807265845783075
+          "E_richardson_a2": -1.6200165282918295,
+          "converging_step_ratio": 0.6807265800406663
         },
         "Li": {
           "sigma_nuc_bohr": 0.5,
@@ -796,31 +804,32 @@
               "nuclear_mode": "gaussian",
               "bosonic": false,
               "living": false,
-              "E_tot": -3.7833411132248194,
-              "E_kin": 1.7795157780851367,
-              "E_nuc": -7.17251966743673,
-              "E_ee": 1.609662776126774,
+              "E_tot": -3.783345502074147,
+              "E_kin": 1.7800870894887155,
+              "E_nuc": -7.173883958784351,
+              "E_ee": 1.6104513672214877,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 4.932619384475506e-05,
+              "res": 4.9092227106436566e-05,
               "iters": 450,
-              "orth_err": 6.575137324215152e-16,
+              "orth_err": 2.2259460462081724e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -1.0269471268441546,
-                  "mean_r_bohr": 1.1350891491171287,
-                  "even_parity_s_frac": 0.9996280704101265,
+                  "eps_Ha": -1.0266686085423893,
+                  "mean_r_bohr": 1.1352071151116507,
+                  "even_parity_s_frac": 0.9996264231044316,
                   "n_radial_nodes": 0
                 },
                 {
                   "spin": "alpha",
                   "idx": 1,
-                  "eps_Ha": -0.1522112370927311,
-                  "mean_r_bohr": 3.122297079907409,
-                  "even_parity_s_frac": 4.675479523485498e-24,
+                  "eps_Ha": -0.15207967084214705,
+                  "mean_r_bohr": 3.116864430946417,
+                  "even_parity_s_frac": 2.340883962593325e-24,
                   "n_radial_nodes": 1
                 }
               ]
@@ -833,31 +842,32 @@
               "nuclear_mode": "gaussian",
               "bosonic": false,
               "living": false,
-              "E_tot": -3.637132991477771,
-              "E_kin": 1.7418183676372425,
-              "E_nuc": -6.89456095962619,
-              "E_ee": 1.5156096005111768,
+              "E_tot": -3.6371381776594354,
+              "E_kin": 1.74231227613744,
+              "E_nuc": -6.895813901575977,
+              "E_ee": 1.5163634477791015,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 5.502450733716149e-06,
+              "res": 4.66485887430942e-06,
               "iters": 450,
-              "orth_err": 1.4926375021582432e-15,
+              "orth_err": 1.333210611931408e-15,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.9995264581975462,
-                  "mean_r_bohr": 1.1606055718913577,
-                  "even_parity_s_frac": 0.9999530363995057,
+                  "eps_Ha": -0.9992541948586875,
+                  "mean_r_bohr": 1.1607380732054577,
+                  "even_parity_s_frac": 0.9999533736931596,
                   "n_radial_nodes": 0
                 },
                 {
                   "spin": "alpha",
                   "idx": 1,
-                  "eps_Ha": -0.14217962011299742,
-                  "mean_r_bohr": 3.3189452514183624,
-                  "even_parity_s_frac": 7.406578905254681e-21,
+                  "eps_Ha": -0.14203796311259317,
+                  "mean_r_bohr": 3.3130925824934767,
+                  "even_parity_s_frac": 3.820140955006088e-21,
                   "n_radial_nodes": 1
                 }
               ]
@@ -870,32 +880,33 @@
               "nuclear_mode": "gaussian",
               "bosonic": false,
               "living": false,
-              "E_tot": -3.5493012791466017,
-              "E_kin": 1.67927913756255,
-              "E_nuc": -6.7030371203643355,
-              "E_ee": 1.4744567036551839,
+              "E_tot": -3.5493064572512587,
+              "E_kin": 1.679753711388496,
+              "E_nuc": -6.704237177057552,
+              "E_ee": 1.4751770084177964,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 4.033296752749086e-06,
+              "res": 3.3861320631054387e-06,
               "iters": 450,
-              "orth_err": 2.6740183089530955e-15,
+              "orth_err": 6.680695272330757e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.9765220151959937,
-                  "mean_r_bohr": 1.1943291571010417,
-                  "even_parity_s_frac": 0.9997754627742284,
+                  "eps_Ha": -0.9762635211916579,
+                  "mean_r_bohr": 1.194460386533083,
+                  "even_parity_s_frac": 0.9997747793632128,
                   "n_radial_nodes": 0
                 },
                 {
                   "spin": "alpha",
                   "idx": 1,
-                  "eps_Ha": -0.14223692953423842,
-                  "mean_r_bohr": 3.334915095602067,
-                  "even_parity_s_frac": 2.5433596746486913e-22,
-                  "n_radial_nodes": 6
+                  "eps_Ha": -0.14210100838169598,
+                  "mean_r_bohr": 3.3291813214792985,
+                  "even_parity_s_frac": 3.2448064923615473e-22,
+                  "n_radial_nodes": 7
                 }
               ]
             },
@@ -907,38 +918,39 @@
               "nuclear_mode": "gaussian",
               "bosonic": false,
               "living": false,
-              "E_tot": -3.489571419970217,
-              "E_kin": 1.635645761459509,
-              "E_nuc": -6.572382262066561,
-              "E_ee": 1.4471650806368346,
+              "E_tot": -3.4895765799562013,
+              "E_kin": 1.6361071642554035,
+              "E_nuc": -6.57354508413448,
+              "E_ee": 1.4478613399228757,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 3.5939633015555134e-06,
+              "res": 3.1357463551270524e-06,
               "iters": 450,
-              "orth_err": 2.3000360040029198e-15,
+              "orth_err": 2.889313206568443e-15,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.960541912208704,
-                  "mean_r_bohr": 1.2192302037791631,
-                  "even_parity_s_frac": 0.999719560874471,
+                  "eps_Ha": -0.9602928283197898,
+                  "mean_r_bohr": 1.2193608775985618,
+                  "even_parity_s_frac": 0.9997187088084026,
                   "n_radial_nodes": 0
                 },
                 {
                   "spin": "alpha",
                   "idx": 1,
-                  "eps_Ha": -0.1423403557765612,
-                  "mean_r_bohr": 3.3452126250644905,
-                  "even_parity_s_frac": 8.722682334697507e-17,
+                  "eps_Ha": -0.14220950623386452,
+                  "mean_r_bohr": 3.3395667629011547,
+                  "even_parity_s_frac": 7.687001275242121e-17,
                   "n_radial_nodes": 3
                 }
               ]
             }
           ],
-          "E_richardson_a2": -3.4399938158215257,
-          "converging_step_ratio": 0.680048897955825
+          "E_richardson_a2": -3.43999896076846,
+          "converging_step_ratio": 0.6800490417069968
         }
       },
       "lattice_coulomb_refinement_vs_lp095": {
@@ -954,28 +966,29 @@
               "nuclear_mode": "lattice_coulomb",
               "bosonic": false,
               "living": false,
-              "E_tot": -0.43387591140699294,
-              "E_kin": 0.34209568646655913,
+              "E_tot": -0.433875911406993,
+              "E_kin": 0.3420956864665591,
               "E_nuc": -0.7759715978735521,
               "E_ee": 0.0,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 6.361954660243846e-07,
+              "res": 6.361954660557786e-07,
               "iters": 21,
-              "orth_err": 2.220446049250313e-16,
+              "orth_err": 1.1102230246251565e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
                   "eps_Ha": -0.4338759114069928,
-                  "mean_r_bohr": 1.696502676838616,
-                  "even_parity_s_frac": 0.9999999999980687,
+                  "mean_r_bohr": 1.6965026768386167,
+                  "even_parity_s_frac": 0.9999999999980689,
                   "n_radial_nodes": 0
                 }
               ],
-              "err_vs_lp095_nr_Ha": 0.06612110753497552,
-              "rel_err_vs_lp095_nr": 0.13224300351808654
+              "err_vs_lp095_nr_Ha": 0.06612110753497547,
+              "rel_err_vs_lp095_nr": 0.13224300351808643
             },
             {
               "Z": 1,
@@ -985,28 +998,29 @@
               "nuclear_mode": "lattice_coulomb",
               "bosonic": false,
               "living": false,
-              "E_tot": -0.46297742148097515,
-              "E_kin": 0.40506225066852825,
+              "E_tot": -0.4629774214809749,
+              "E_kin": 0.40506225066852847,
               "E_nuc": -0.8680396721495034,
               "E_ee": 0.0,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 7.85355333568063e-08,
+              "res": 7.85355332861156e-08,
               "iters": 26,
-              "orth_err": 6.661338147750939e-16,
+              "orth_err": 4.440892098500626e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.4629774214809748,
-                  "mean_r_bohr": 1.5998902640927821,
-                  "even_parity_s_frac": 1.0000000000000002,
+                  "eps_Ha": -0.4629774214809745,
+                  "mean_r_bohr": 1.5998902640927808,
+                  "even_parity_s_frac": 1.0,
                   "n_radial_nodes": 0
                 }
               ],
-              "err_vs_lp095_nr_Ha": 0.037019597460993314,
-              "rel_err_vs_lp095_nr": 0.07403963635489184
+              "err_vs_lp095_nr_Ha": 0.037019597460993536,
+              "rel_err_vs_lp095_nr": 0.07403963635489229
             },
             {
               "Z": 1,
@@ -1016,28 +1030,29 @@
               "nuclear_mode": "lattice_coulomb",
               "bosonic": false,
               "living": false,
-              "E_tot": -0.47652054722949344,
-              "E_kin": 0.4376041113217426,
+              "E_tot": -0.4765205472294932,
+              "E_kin": 0.4376041113217428,
               "E_nuc": -0.914124658551236,
               "E_ee": 0.0,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 5.071456071740516e-07,
+              "res": 5.07145607205218e-07,
               "iters": 31,
               "orth_err": 6.661338147750939e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.47652054722949333,
-                  "mean_r_bohr": 1.560380682821292,
+                  "eps_Ha": -0.4765205472294932,
+                  "mean_r_bohr": 1.5603806828212916,
                   "even_parity_s_frac": 0.9999999999999996,
                   "n_radial_nodes": 0
                 }
               ],
-              "err_vs_lp095_nr_Ha": 0.023476471712475022,
-              "rel_err_vs_lp095_nr": 0.046953223365517285
+              "err_vs_lp095_nr_Ha": 0.023476471712475244,
+              "rel_err_vs_lp095_nr": 0.04695322336551773
             },
             {
               "Z": 1,
@@ -1047,32 +1062,33 @@
               "nuclear_mode": "lattice_coulomb",
               "bosonic": false,
               "living": false,
-              "E_tot": -0.48820720236442106,
-              "E_kin": 0.4676681547735728,
-              "E_nuc": -0.9558753571379939,
+              "E_tot": -0.48820720236442083,
+              "E_kin": 0.4676681547735725,
+              "E_nuc": -0.9558753571379933,
               "E_ee": 0.0,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 1.4631673475930862e-07,
+              "res": 1.463167348729171e-07,
               "iters": 25,
-              "orth_err": 2.9976021664879227e-15,
+              "orth_err": 3.3306690738754696e-15,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.48820720236442117,
-                  "mean_r_bohr": 1.528630430958908,
-                  "even_parity_s_frac": 1.0000000000000002,
+                  "eps_Ha": -0.488207202364421,
+                  "mean_r_bohr": 1.5286304309589074,
+                  "even_parity_s_frac": 0.9999999999999999,
                   "n_radial_nodes": 0
                 }
               ],
-              "err_vs_lp095_nr_Ha": 0.011789816577547407,
-              "rel_err_vs_lp095_nr": 0.023579773740442594
+              "err_vs_lp095_nr_Ha": 0.01178981657754763,
+              "rel_err_vs_lp095_nr": 0.02357977374044304
             }
           ],
-          "E_extrap_linear_a": -0.5123109285802093,
-          "extrap_rel_err_vs_lp095_nr": 0.024627966111274074
+          "E_extrap_linear_a": -0.512310928580209,
+          "extrap_rel_err_vs_lp095_nr": 0.02462796611127341
         },
         "He": {
           "lp095_nr_ref_Ha": -2.8616706634946407,
@@ -1086,28 +1102,29 @@
               "nuclear_mode": "lattice_coulomb",
               "bosonic": false,
               "living": false,
-              "E_tot": -1.9598365537768199,
-              "E_kin": 1.1003595222912,
-              "E_nuc": -3.794152080118823,
-              "E_ee": 0.7339560040508035,
+              "E_tot": -1.9598365632161316,
+              "E_kin": 1.1003695930788373,
+              "E_nuc": -3.794166577258096,
+              "E_ee": 0.7339604209631272,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 1.6288516059684937e-07,
+              "res": 1.6470775411820967e-07,
               "iters": 32,
               "orth_err": 2.220446049250313e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.6129402748915934,
-                  "mean_r_bohr": 1.3184627071887585,
-                  "even_parity_s_frac": 0.9999999999999581,
+                  "eps_Ha": -0.6129380711563511,
+                  "mean_r_bohr": 1.3184534473873615,
+                  "even_parity_s_frac": 0.9999999999999565,
                   "n_radial_nodes": 0
                 }
               ],
-              "err_vs_lp095_nr_Ha": 0.9018341097178209,
-              "rel_err_vs_lp095_nr": 0.31514252189191855
+              "err_vs_lp095_nr_Ha": 0.9018341002785091,
+              "rel_err_vs_lp095_nr": 0.3151425185933867
             },
             {
               "Z": 2,
@@ -1117,28 +1134,29 @@
               "nuclear_mode": "lattice_coulomb",
               "bosonic": false,
               "living": false,
-              "E_tot": -2.266295456691748,
-              "E_kin": 1.552747091673603,
-              "E_nuc": -4.658443981906155,
-              "E_ee": 0.8394014335408035,
+              "E_tot": -2.2662954603312704,
+              "E_kin": 1.5527513146331744,
+              "E_nuc": -4.658449742777602,
+              "E_ee": 0.8394029678131572,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 1.2461447491201674e-07,
+              "res": 1.6100043859480874e-07,
               "iters": 26,
-              "orth_err": 2.220446049250313e-16,
+              "orth_err": 4.440892098500626e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.7134470435868212,
-                  "mean_r_bohr": 1.147143440057589,
-                  "even_parity_s_frac": 0.9999999999999993,
+                  "eps_Ha": -0.7134462775047734,
+                  "mean_r_bohr": 1.147140950045167,
+                  "even_parity_s_frac": 0.9999999999999989,
                   "n_radial_nodes": 0
                 }
               ],
-              "err_vs_lp095_nr_Ha": 0.5953752068028928,
-              "rel_err_vs_lp095_nr": 0.2080516162806195
+              "err_vs_lp095_nr_Ha": 0.5953752031633703,
+              "rel_err_vs_lp095_nr": 0.20805161500880212
             },
             {
               "Z": 2,
@@ -1148,28 +1166,29 @@
               "nuclear_mode": "lattice_coulomb",
               "bosonic": false,
               "living": false,
-              "E_tot": -2.4448897669859746,
-              "E_kin": 1.8753134525952078,
-              "E_nuc": -5.218117297033832,
-              "E_ee": 0.8979140774526493,
+              "E_tot": -2.444889769164675,
+              "E_kin": 1.875315791500105,
+              "E_nuc": -5.218120398697686,
+              "E_ee": 0.8979148380329065,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 3.2003259242834114e-07,
+              "res": 4.112973403479626e-07,
               "iters": 32,
-              "orth_err": 2.220446049250313e-16,
+              "orth_err": 1.2212453270876722e-15,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.7734878448394374,
-                  "mean_r_bohr": 1.068577672864126,
-                  "even_parity_s_frac": 1.0,
+                  "eps_Ha": -0.773487465632274,
+                  "mean_r_bohr": 1.0685765690326219,
+                  "even_parity_s_frac": 0.9999999999999998,
                   "n_radial_nodes": 0
                 }
               ],
-              "err_vs_lp095_nr_Ha": 0.4167808965086661,
-              "rel_err_vs_lp095_nr": 0.14564250940032977
+              "err_vs_lp095_nr_Ha": 0.4167808943299658,
+              "rel_err_vs_lp095_nr": 0.14564250863899117
             },
             {
               "Z": 2,
@@ -1179,32 +1198,33 @@
               "nuclear_mode": "lattice_coulomb",
               "bosonic": false,
               "living": false,
-              "E_tot": -2.628817692839979,
-              "E_kin": 2.2635129650858374,
-              "E_nuc": -5.847996524604616,
-              "E_ee": 0.9556658666787996,
+              "E_tot": -2.628817694161663,
+              "E_kin": 2.263514019115904,
+              "E_nuc": -5.84799788760213,
+              "E_ee": 0.9556661743245626,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 6.088546075677328e-07,
+              "res": 6.477350624615855e-07,
               "iters": 27,
-              "orth_err": 2.220446049250313e-16,
+              "orth_err": 2.7755575615628914e-15,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -0.8365758114101708,
-                  "mean_r_bohr": 0.9999610245017102,
-                  "even_parity_s_frac": 0.9999999999999996,
+                  "eps_Ha": -0.836575662580857,
+                  "mean_r_bohr": 0.9999605956569665,
+                  "even_parity_s_frac": 0.9999999999999999,
                   "n_radial_nodes": 0
                 }
               ],
-              "err_vs_lp095_nr_Ha": 0.23285297065466182,
-              "rel_err_vs_lp095_nr": 0.08136959071674038
+              "err_vs_lp095_nr_Ha": 0.23285296933297772,
+              "rel_err_vs_lp095_nr": 0.08136959025488287
             }
           ],
-          "E_extrap_linear_a": -3.008169039913862,
-          "extrap_rel_err_vs_lp095_nr": 0.051193304068162464
+          "E_extrap_linear_a": -3.008169039467951,
+          "extrap_rel_err_vs_lp095_nr": 0.05119330391234044
         },
         "Li": {
           "lp095_nr_ref_Ha": -7.432731192115087,
@@ -1218,36 +1238,37 @@
               "nuclear_mode": "lattice_coulomb",
               "bosonic": false,
               "living": false,
-              "E_tot": -4.218765006029396,
-              "E_kin": 2.079931589757007,
-              "E_nuc": -8.044234570660086,
-              "E_ee": 1.7455379748736826,
+              "E_tot": -4.218768953203044,
+              "E_kin": 2.0805822146396835,
+              "E_nuc": -8.045727580201794,
+              "E_ee": 1.7463764123590653,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 8.3602098097572e-05,
+              "res": 8.303291918775324e-05,
               "iters": 450,
-              "orth_err": 8.046714788167077e-16,
+              "orth_err": 3.513200763137328e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -1.1791311004152363,
-                  "mean_r_bohr": 1.039571284797796,
-                  "even_parity_s_frac": 0.9996671419260508,
+                  "eps_Ha": -1.1788284441952424,
+                  "mean_r_bohr": 1.0396583865112423,
+                  "even_parity_s_frac": 0.9996656487657422,
                   "n_radial_nodes": 0
                 },
                 {
                   "spin": "alpha",
                   "idx": 1,
-                  "eps_Ha": -0.15695785496403625,
-                  "mean_r_bohr": 2.9914939128015803,
-                  "even_parity_s_frac": 1.1813970109601799e-16,
+                  "eps_Ha": -0.15684140375540598,
+                  "mean_r_bohr": 2.9863702063215696,
+                  "even_parity_s_frac": 6.422810384540179e-17,
                   "n_radial_nodes": 1
                 }
               ],
-              "err_vs_lp095_nr_Ha": 3.213966186085691,
-              "rel_err_vs_lp095_nr": 0.4324071600349524
+              "err_vs_lp095_nr_Ha": 3.2139622389120426,
+              "rel_err_vs_lp095_nr": 0.4324066289820263
             },
             {
               "Z": 3,
@@ -1257,36 +1278,37 @@
               "nuclear_mode": "lattice_coulomb",
               "bosonic": false,
               "living": false,
-              "E_tot": -5.096039450164795,
-              "E_kin": 2.951265688492084,
-              "E_nuc": -9.827098904650446,
-              "E_ee": 1.7797937659935665,
+              "E_tot": -5.096046564826933,
+              "E_kin": 2.9518457947905246,
+              "E_nuc": -9.828441632433588,
+              "E_ee": 1.7805492728161303,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 8.899222330449929e-07,
-              "iters": 178,
-              "orth_err": 1.339037544314658e-15,
+              "res": 9.596662529242799e-07,
+              "iters": 175,
+              "orth_err": 7.455550748747339e-16,
+              "fd_grad_rel_err": 4.058680164209562e-09,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -1.5919480976121705,
-                  "mean_r_bohr": 0.8181480940336177,
-                  "even_parity_s_frac": 0.9999999999999967,
+                  "eps_Ha": -1.5917319743813014,
+                  "mean_r_bohr": 0.8181392400137544,
+                  "even_parity_s_frac": 0.9999999999999958,
                   "n_radial_nodes": 0
                 },
                 {
                   "spin": "alpha",
                   "idx": 1,
-                  "eps_Ha": -0.15705659374976833,
-                  "mean_r_bohr": 3.84359368346278,
-                  "even_parity_s_frac": 0.9999999999985655,
+                  "eps_Ha": -0.15682279255603299,
+                  "mean_r_bohr": 3.8374917461161604,
+                  "even_parity_s_frac": 0.9999999999974499,
                   "n_radial_nodes": 1
                 }
               ],
-              "err_vs_lp095_nr_Ha": 2.3366917419502915,
-              "rel_err_vs_lp095_nr": 0.3143786155524015
+              "err_vs_lp095_nr_Ha": 2.336684627288154,
+              "rel_err_vs_lp095_nr": 0.3143776583454268
             },
             {
               "Z": 3,
@@ -1296,36 +1318,37 @@
               "nuclear_mode": "lattice_coulomb",
               "bosonic": false,
               "living": false,
-              "E_tot": -5.681577810626786,
-              "E_kin": 3.7816272244770683,
-              "E_nuc": -11.393575115398603,
-              "E_ee": 1.9303700802947485,
+              "E_tot": -5.681583970754049,
+              "E_kin": 3.782169846579392,
+              "E_nuc": -11.394817448433603,
+              "E_ee": 1.9310636311001612,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 8.712529172929743e-07,
+              "res": 8.69629980177235e-07,
               "iters": 115,
-              "orth_err": 1.1360888468474402e-15,
+              "orth_err": 5.030370835818172e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -1.8046033635342005,
-                  "mean_r_bohr": 0.7336442331979879,
-                  "even_parity_s_frac": 0.9999999999999979,
+                  "eps_Ha": -1.8043903466287217,
+                  "mean_r_bohr": 0.7336381998482563,
+                  "even_parity_s_frac": 1.0000000000000007,
                   "n_radial_nodes": 0
                 },
                 {
                   "spin": "alpha",
                   "idx": 1,
-                  "eps_Ha": -0.1664564904659227,
-                  "mean_r_bohr": 3.7432126174437896,
-                  "even_parity_s_frac": 0.9999999999998477,
+                  "eps_Ha": -0.1662653311873755,
+                  "mean_r_bohr": 3.737817972032721,
+                  "even_parity_s_frac": 0.9999999999998438,
                   "n_radial_nodes": 1
                 }
               ],
-              "err_vs_lp095_nr_Ha": 1.751153381488301,
-              "rel_err_vs_lp095_nr": 0.2356002573247891
+              "err_vs_lp095_nr_Ha": 1.7511472213610375,
+              "rel_err_vs_lp095_nr": 0.23559942854098082
             },
             {
               "Z": 3,
@@ -1335,40 +1358,41 @@
               "nuclear_mode": "lattice_coulomb",
               "bosonic": false,
               "living": false,
-              "E_tot": -6.362367867351914,
-              "E_kin": 4.968788637545655,
-              "E_nuc": -13.425377854852028,
-              "E_ee": 2.0942213499544597,
+              "E_tot": -6.362373193728319,
+              "E_kin": 4.969298054653869,
+              "E_nuc": -13.426527572932336,
+              "E_ee": 2.0948563245501477,
               "dU_liv": 0.0,
               "s_max": 0.0,
               "K_min": 2.0253735107373956,
-              "res": 9.833429697439536e-07,
-              "iters": 100,
-              "orth_err": 4.124250235608883e-16,
+              "res": 5.319709775015511e-07,
+              "iters": 101,
+              "orth_err": 7.063423358524342e-16,
+              "fd_grad_rel_err": null,
               "alpha_orbitals": [
                 {
                   "spin": "alpha",
                   "idx": 0,
-                  "eps_Ha": -2.0578117541196117,
-                  "mean_r_bohr": 0.6575866612199505,
-                  "even_parity_s_frac": 1.0000000000000024,
+                  "eps_Ha": -2.0576040199886036,
+                  "mean_r_bohr": 0.6575828002168902,
+                  "even_parity_s_frac": 1.0000000000000009,
                   "n_radial_nodes": 0
                 },
                 {
                   "spin": "alpha",
                   "idx": 1,
-                  "eps_Ha": -0.1759268832149349,
-                  "mean_r_bohr": 3.641600977936764,
-                  "even_parity_s_frac": 0.999999999999958,
+                  "eps_Ha": -0.17577033716454668,
+                  "mean_r_bohr": 3.636844751558607,
+                  "even_parity_s_frac": 0.999999999999969,
                   "n_radial_nodes": 1
                 }
               ],
-              "err_vs_lp095_nr_Ha": 1.0703633247631732,
-              "rel_err_vs_lp095_nr": 0.14400673145541087
+              "err_vs_lp095_nr_Ha": 1.0703579983867675,
+              "rel_err_vs_lp095_nr": 0.14400601484448172
             }
           ],
-          "E_extrap_linear_a": -7.7664973593474915,
-          "extrap_rel_err_vs_lp095_nr": 0.04490491565018199
+          "E_extrap_linear_a": -7.766500966112752,
+          "extrap_rel_err_vs_lp095_nr": 0.044905400904547775
         }
       },
       "box_size_fss_Li_fixed_a0p5": [
@@ -1380,31 +1404,32 @@
           "nuclear_mode": "lattice_coulomb",
           "bosonic": false,
           "living": false,
-          "E_tot": -5.299049284223724,
-          "E_kin": 3.403111245425325,
-          "E_nuc": -10.64116093681831,
-          "E_ee": 1.93900040716926,
+          "E_tot": -5.299062944633814,
+          "E_kin": 3.4041260136525278,
+          "E_nuc": -10.643320597986866,
+          "E_ee": 1.9401316397005242,
           "dU_liv": 0.0,
           "s_max": 0.0,
           "K_min": 2.0253735107373956,
-          "res": 9.459786140617513e-07,
-          "iters": 195,
-          "orth_err": 1.5897815428220946e-15,
+          "res": 9.88152608734837e-07,
+          "iters": 196,
+          "orth_err": 2.243208725131491e-16,
+          "fd_grad_rel_err": null,
           "alpha_orbitals": [
             {
               "spin": "alpha",
               "idx": 0,
-              "eps_Ha": -1.6396815963801594,
-              "mean_r_bohr": 0.7787930834319983,
-              "even_parity_s_frac": 0.9999999999999951,
+              "eps_Ha": -1.6395208182534453,
+              "mean_r_bohr": 0.7787763357429294,
+              "even_parity_s_frac": 0.9999999999999953,
               "n_radial_nodes": 0
             },
             {
               "spin": "alpha",
               "idx": 1,
-              "eps_Ha": -0.11751784561813758,
-              "mean_r_bohr": 3.219869714483438,
-              "even_parity_s_frac": 0.9999999999981068,
+              "eps_Ha": -0.11689286289384936,
+              "mean_r_bohr": 3.213838835648223,
+              "even_parity_s_frac": 0.999999999997986,
               "n_radial_nodes": 1
             }
           ]
@@ -1417,31 +1442,32 @@
           "nuclear_mode": "lattice_coulomb",
           "bosonic": false,
           "living": false,
-          "E_tot": -5.346002033381432,
-          "E_kin": 3.274566526088003,
-          "E_nuc": -10.456988453268501,
-          "E_ee": 1.8364198937990652,
+          "E_tot": -5.346008010185332,
+          "E_kin": 3.275080648628152,
+          "E_nuc": -10.458182261718425,
+          "E_ee": 1.8370936029049414,
           "dU_liv": 0.0,
           "s_max": 0.0,
           "K_min": 2.0253735107373956,
-          "res": 9.93111780665515e-07,
-          "iters": 137,
-          "orth_err": 1.667363476238569e-15,
+          "res": 9.212069409545897e-07,
+          "iters": 138,
+          "orth_err": 7.046754967172204e-16,
+          "fd_grad_rel_err": null,
           "alpha_orbitals": [
             {
               "spin": "alpha",
               "idx": 0,
-              "eps_Ha": -1.6848980602661259,
-              "mean_r_bohr": 0.7799412538608893,
-              "even_parity_s_frac": 0.9999999999999978,
+              "eps_Ha": -1.684690006920195,
+              "mean_r_bohr": 0.7799345381184304,
+              "even_parity_s_frac": 0.9999999999999991,
               "n_radial_nodes": 0
             },
             {
               "spin": "alpha",
               "idx": 1,
-              "eps_Ha": -0.1636340447878397,
-              "mean_r_bohr": 3.8613291352527854,
-              "even_parity_s_frac": 0.9999999999993772,
+              "eps_Ha": -0.1634510667713929,
+              "mean_r_bohr": 3.8557325390783435,
+              "even_parity_s_frac": 0.9999999999994764,
               "n_radial_nodes": 1
             }
           ]
@@ -1454,31 +1480,32 @@
           "nuclear_mode": "lattice_coulomb",
           "bosonic": false,
           "living": false,
-          "E_tot": -5.354774816061228,
-          "E_kin": 3.239381095587123,
-          "E_nuc": -10.393510832741288,
-          "E_ee": 1.799354921092937,
+          "E_tot": -5.354777066398096,
+          "E_kin": 3.2395980168111804,
+          "E_nuc": -10.394035569797577,
+          "E_ee": 1.7996604865883001,
           "dU_liv": 0.0,
           "s_max": 0.0,
           "K_min": 2.0253735107373956,
-          "res": 6.825970867617135e-07,
-          "iters": 154,
-          "orth_err": 1.4465448248294123e-15,
+          "res": 9.582898972475683e-07,
+          "iters": 155,
+          "orth_err": 2.634631594335472e-16,
+          "fd_grad_rel_err": null,
           "alpha_orbitals": [
             {
               "spin": "alpha",
               "idx": 0,
-              "eps_Ha": -1.7018388593859826,
-              "mean_r_bohr": 0.7802633647345993,
-              "even_parity_s_frac": 0.999999999999999,
+              "eps_Ha": -1.7017240789938384,
+              "mean_r_bohr": 0.7802608984657903,
+              "even_parity_s_frac": 0.9999999999999982,
               "n_radial_nodes": 0
             },
             {
               "spin": "alpha",
               "idx": 1,
-              "eps_Ha": -0.1721633979628201,
-              "mean_r_bohr": 4.194154932607683,
-              "even_parity_s_frac": 0.9999999999994318,
+              "eps_Ha": -0.17211454309685043,
+              "mean_r_bohr": 4.1907829654530495,
+              "even_parity_s_frac": 0.9999999999995548,
               "n_radial_nodes": 1
             }
           ]
@@ -1486,45 +1513,57 @@
       ],
       "bosonic_vs_fermionic_Li_3D_N32": {
         "N_grid": 32,
-        "E_Li_bosonic_1s3_Ha": -6.456527040675209,
-        "E_Li_fermionic_1s2_2s1_Ha": -5.681577810626786,
-        "fermion_minus_boson_Ha": 0.7749492300484233,
+        "E_Li_bosonic_1s3_Ha": -6.456527042944206,
+        "E_Li_fermionic_1s2_2s1_Ha": -5.681583970754049,
+        "fermion_minus_boson_Ha": 0.7749430721901565,
         "fermionic_alpha_orbitals": [
           {
             "spin": "alpha",
             "idx": 0,
-            "eps_Ha": -1.8046033635342005,
-            "mean_r_bohr": 0.7336442331979879,
-            "even_parity_s_frac": 0.9999999999999979,
+            "eps_Ha": -1.8043903466287217,
+            "mean_r_bohr": 0.7336381998482563,
+            "even_parity_s_frac": 1.0000000000000007,
             "n_radial_nodes": 0
           },
           {
             "spin": "alpha",
             "idx": 1,
-            "eps_Ha": -0.1664564904659227,
-            "mean_r_bohr": 3.7432126174437896,
-            "even_parity_s_frac": 0.9999999999998477,
+            "eps_Ha": -0.1662653311873755,
+            "mean_r_bohr": 3.737817972032721,
+            "even_parity_s_frac": 0.9999999999998438,
             "n_radial_nodes": 1
           }
         ]
       },
       "living_vs_frozen_3D_atoms_smooth_branch": {
         "He": {
-          "E_frozen_Ha": -2.266295456691748,
-          "E_living_Ha": -2.26569213565175,
-          "dE_living_minus_frozen_Ha": 0.0006033210399980504,
-          "dU_liv_net_Ha": 0.0006032800917656144,
-          "K_min": 2.0245828049339907,
-          "s_max": 0.00021514941891292552,
+          "E_frozen_Ha": -2.2662954603312704,
+          "E_living_Ha": -2.2656921392942233,
+          "res_frozen": 1.6100043859480874e-07,
+          "res_living": 1.6117130566769246e-07,
+          "iters_frozen": 26,
+          "iters_living": 26,
+          "fd_grad_rel_err_frozen": null,
+          "fd_grad_rel_err_living": null,
+          "dE_living_minus_frozen_Ha": 0.0006033210370470776,
+          "dU_liv_net_Ha": 0.0006032807752762942,
+          "K_min": 2.0245828064183087,
+          "s_max": 0.00021514901506539743,
           "unmelted": true
         },
         "Li": {
-          "E_frozen_Ha": -5.096039450164795,
-          "E_living_Ha": -5.09277549061099,
-          "dE_living_minus_frozen_Ha": 0.003263959553805762,
-          "dU_liv_net_Ha": 0.0032619809492911793,
-          "K_min": 2.0238128546069807,
-          "s_max": 0.0004246183595002819,
+          "E_frozen_Ha": -5.096046564826933,
+          "E_living_Ha": -5.092784206550364,
+          "res_frozen": 9.596662529242799e-07,
+          "res_living": 1.7087170025305707e-07,
+          "iters_frozen": 175,
+          "iters_living": 162,
+          "fd_grad_rel_err_frozen": 4.058680164209562e-09,
+          "fd_grad_rel_err_living": 4.04056443440082e-08,
+          "dE_living_minus_frozen_Ha": 0.003262358276568733,
+          "dU_liv_net_Ha": 0.0032620734197996255,
+          "K_min": 2.0238137696901926,
+          "s_max": 0.00042436942572352605,
           "unmelted": true
         }
       },
@@ -1627,7 +1666,7 @@
         },
         "honest_relativistic_resolution_check": {
           "H_exact_rel_shift_S3c_Ha": -6.760904496805331e-06,
-          "H_3D_48cube_discretization_err_Ha": 0.011792797635578944,
+          "H_3D_48cube_discretization_err_Ha": 0.011792797635579166,
           "uniform_48cube_resolves_H_rel_shift": false,
           "honest_disclosure": "Uniform 48^3 Cartesian grid discretization error (~1e-2 Ha) exceeds Hydrogen's 6.76e-6 Ha relativistic shift by >1000x; resolving atomic relativistic fine structure quantitatively requires graded radial FEM / 1e-X2C (EXP-LP-095 / EXP-LP-097B2), while the 3D uniform lattice establishes O(a^0) gauged Coulomb persistence, Pauli 2s node emergence, and Wilson-Dirac 7-doubler elimination."
         }
@@ -1648,8 +1687,8 @@
     "checks_passed": 8,
     "checks_total": 8,
     "all_passed": true,
-    "elapsed_seconds": 94.20885566600191,
+    "elapsed_seconds": 65.1422337499971,
     "figure_relpath": "experiments/lattice_physics/figures/fig104_exp_lp097b1_3d_gauged_living_lattice_atoms.png",
-    "figure_sha256": "6111bffcbeba09405840e41243ebf43f623e89d9f0485acbbbe1ce94fb526880"
+    "figure_sha256": "18562c5b17702274964bf05aeeeb3698a4e4e0a29fcad0f2409cbeddff238440"
   }
 }
