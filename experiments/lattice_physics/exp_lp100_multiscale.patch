@@ -1,0 +1,112 @@
+--- lp099.c
++++ lp100.c
+@@ -1303,4 +1303,5 @@
+  *    STRUCTURALLY ZERO-GO: takes ONLY (N, aa, P, ...), initializes straight rod phi=psi=omega=pi! */
+ int run_blind_pt_fold(
++    int schedule, int *blocks,
+     int N, const int *aa, const PhysParams *P,
+     int mode, double K_init, uint64_t seed,
+@@ -1383,5 +1384,21 @@
+                 int idx = 1 + (int)(rng_u64(&rng) % (uint64_t)(N - 1));
+                 double uk = rng_u01(&rng);
+-                if (uk < 0.45) {
++                /* 0 = LP099, 1 = strictly single-site pivots, 2 = multiscale.
++                 * Replace half of the pivot slots, with no extra candidate energy calls.
++                 * The additive torus proposals have symmetric increments. They are
++                 * torsion pivots, not the Cartesian chord motion of Part 1. */
++                int stage = 3 * sw / n_sweeps;
++                int b = (schedule == 2 && mv % 2 == 0 && stage < 2) ? 4 >> stage : 0;
++                if (b) {
++                    blocks[b/2 - 1]++;
++                    int start = 1 + (int)(rng_u64(&rng) % (uint64_t)(N - b));
++                    double sd = (0.15 + 0.55 * sqrt(T / T_hi)) / sqrt((double)b);
++                    double dp = sd * rng_normal(&rng);
++                    double ds = sd * rng_normal(&rng);
++                    for (int j = start; j < start + b; ++j) {
++                        phi_t[j] = wrap_pi(phi_t[j] + dp);
++                        psi_t[j] = wrap_pi(psi_t[j] + ds);
++                    }
++                } else if (uk < 0.45) {
+                     double sd = 0.15 + 0.55 * sqrt(T / T_hi);
+                     phi_t[idx] = wrap_pi(phi_t[idx] + sd * rng_normal(&rng));
+@@ -1394,6 +1411,8 @@
+                     phi_t[idx]  = wrap_pi(phi_t[idx]  + d1);
+                     psi_t[idx]  = wrap_pi(psi_t[idx]  - d1);
+-                    phi_t[idx2] = wrap_pi(phi_t[idx2] + d2);
+-                    psi_t[idx2] = wrap_pi(psi_t[idx2] - d2);
++                    if (schedule != 1) {
++                        phi_t[idx2] = wrap_pi(phi_t[idx2] + d2);
++                        psi_t[idx2] = wrap_pi(psi_t[idx2] - d2);
++                    }
+                 } else {
+                     phi_t[idx] = (2.0 * rng_u01(&rng) - 1.0) * M_PI;
+@@ -1404,4 +1423,5 @@
+                 double dE = E_prop - Es[r];
+                 if (dE <= 0.0 || rng_u01(&rng) < exp(-beta * dE)) {
++                    if (b) blocks[b/2 + 1]++;
+                     memcpy(ph, phi_t, (size_t)N * sizeof(double));
+                     memcpy(ps, psi_t, (size_t)N * sizeof(double));
+@@ -1457,5 +1477,5 @@
+             fw++;
+         }
+-        /* Detailed-balance replica exchange: log_acc = (beta_cold - beta_hot) * (E_cold - E_hot) */
++        /* Detailed-balance replica exchange: unclipped log ratio = (beta_cold - beta_hot) * (E_cold - E_hot) */
+         int parity = sw & 1;
+         for (int r = parity; r < n_rep - 1; r += 2) {
+@@ -1531,7 +1551,26 @@
+ }
+
+-/* D. Controlled Frustrated Kinetic-Trap Benchmark (T3A — Module 99 Part 3)
+- *    Cleanly separates initially subcritical edges that STAY subcritical from those that REACTIVATE! */
++/* D. Kink benchmark. Legacy edge counts are endpoint diagnostics only. */
++/* On disjoint groups of four, M = I + P2 + 2 P4 in stage 0, I + P2 in
++ * stage 1. The orthogonal decomposition gives eigenvalues 1, 2 and 4
++ * (stage 1: 1, 2 and 2). Apply sqrt(M) to the same Gaussian draws.
++ * Partial terminal groups and the fixed first phi use the identity. */
++void lp100_project(double *v, int n, int stage, int noise) {
++    if (stage >= 2) return;
++    double a = noise ? sqrt(2.0) - 1.0 : 1.0;
++    double b = stage == 0 ? (noise ? 2.0 - sqrt(2.0) : 2.0) : 0.0;
++    for (int i = 0; i + 3 < n; i += 4) {
++        double lo = (v[i] + v[i+1]) * 0.5;
++        double hi = (v[i+2] + v[i+3]) * 0.5;
++        double common = b * (lo + hi) * 0.5;
++        v[i]   += a * lo + common;
++        v[i+1] += a * lo + common;
++        v[i+2] += a * hi + common;
++        v[i+3] += a * hi + common;
++    }
++}
++
+ int run_trap_escape(
++    int multiscale,
+     int N, const int *aa, const PhysParams *P,
+     int mode, double K_init, uint64_t seed,
+@@ -1607,4 +1646,15 @@
+             fw++;
+         }
++        int stage = multiscale ? 3 * st / n_steps : 2;
++        double zph[N], zps[N], zom[N];
++        for (int i = 0; i < N; ++i) {
++            if (i >= 1) zph[i] = rng_normal(&rng);
++            zps[i] = rng_normal(&rng);
++            if (i >= 1 && P->live_omega) zom[i] = rng_normal(&rng);
++        }
++        lp100_project(g_phi+1, N-1, stage, 0);
++        lp100_project(g_psi, N, stage, 0);
++        lp100_project(zph+1, N-1, stage, 1);
++        lp100_project(zps, N, stage, 1);
+         double g2 = 0.0;
+         for (int i = 0; i < N; ++i) {
+@@ -1616,8 +1666,8 @@
+         double sc = (gn * dt_ang > max_ang) ? (max_ang / (gn * dt_ang)) : 1.0;
+         for (int i = 0; i < N; ++i) {
+-            if (i >= 1) phi[i] = wrap_pi(phi[i] - dt_ang * sc * g_phi[i] + sig * rng_normal(&rng));
+-            psi[i] = wrap_pi(psi[i] - dt_ang * sc * g_psi[i] + sig * rng_normal(&rng));
++            if (i >= 1) phi[i] = wrap_pi(phi[i] - dt_ang * sc * g_phi[i] + sig * zph[i]);
++            psi[i] = wrap_pi(psi[i] - dt_ang * sc * g_psi[i] + sig * zps[i]);
+             if (i >= 1 && P->live_omega)
+-                omega[i] = wrap_pi(omega[i] - 0.25 * dt_ang * sc * g_omg[i] + 0.5 * sig * rng_normal(&rng));
++                omega[i] = wrap_pi(omega[i] - 0.25 * dt_ang * sc * g_omg[i] + 0.5 * sig * zom[i]);
+         }
+         if (mode == 0) step_clr_rk4(M, edges, c_arr, P->eta_clr, dt_clr, 0.16, K);
