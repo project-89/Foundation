@@ -1055,7 +1055,7 @@ def run_b1c_3d_lattice_atoms_and_wilson_dirac() -> Dict[str, Any]:
         for N in (16, 24, 32, 48):
             r = settle_3d_lattice_atom(
                 Z=Z, N_grid=N, L_box=14.0, nuclear_mode="gaussian", sigma_nuc=0.50,
-                max_iter=250, tol=1e-6,
+                max_iter=450, tol=1e-6,
             )
             rows.append(r)
         e16, e24, e32, e48 = [r["E_tot"] for r in rows]
@@ -1078,7 +1078,7 @@ def run_b1c_3d_lattice_atoms_and_wilson_dirac() -> Dict[str, Any]:
         for N in (16, 24, 32, 48):
             r = settle_3d_lattice_atom(
                 Z=Z, N_grid=N, L_box=14.0, nuclear_mode="lattice_coulomb",
-                max_iter=250, tol=1e-6,
+                max_iter=450, tol=1e-6,
             )
             r["err_vs_lp095_nr_Ha"] = r["E_tot"] - LP095_NR_REF_HA[sym]
             r["rel_err_vs_lp095_nr"] = abs(r["E_tot"] - LP095_NR_REF_HA[sym]) / abs(LP095_NR_REF_HA[sym])
@@ -1098,7 +1098,7 @@ def run_b1c_3d_lattice_atoms_and_wilson_dirac() -> Dict[str, Any]:
     # Box-size FSS check on Li at matched spacing a = 0.5 (N = 20, 28, 36 -> L = 10.5, 14.5, 18.5)
     box_fss_li = []
     for N_f, L_f in [(20, 10.5), (28, 14.5), (36, 18.5)]:
-        r = settle_3d_lattice_atom(Z=3, N_grid=N_f, L_box=L_f, nuclear_mode="lattice_coulomb", max_iter=250, tol=1e-6)
+        r = settle_3d_lattice_atom(Z=3, N_grid=N_f, L_box=L_f, nuclear_mode="lattice_coulomb", max_iter=450, tol=1e-6)
         box_fss_li.append(r)
 
     # 3D Lattice Bosonic Li (1s^3) collapse vs. Fermionic Li (1s^2 2s^1) at N = 32, L = 14.0
