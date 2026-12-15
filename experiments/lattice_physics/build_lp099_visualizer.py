@@ -175,8 +175,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="stat"><div class="k">Frame Metric</div><div class="v" id="stMetric">—</div></div>
       <div class="stat"><div class="k">T1A Native RMSD</div><div class="v" id="stT1Rmsd">—</div></div>
       <div class="stat"><div class="k">T1B Funnel Z</div><div class="v" id="stT1Z">—</div></div>
-      <div class="stat"><div class="k">T2 Living Best</div><div class="v" id="stT2Liv">—</div></div>
-      <div class="stat"><div class="k">T2 Frozen-Hi Med</div><div class="v" id="stT2Frz">—</div></div>
+      <div class="stat"><div class="k">T2 Living Best / Med</div><div class="v" id="stT2Liv">—</div></div>
+      <div class="stat"><div class="k">T2 Frozen-Hi Best / Med</div><div class="v" id="stT2Frz">—</div></div>
+      <div class="stat"><div class="k">T2 Living E-Sel / n_sup</div><div class="v" id="stT2LivEsel">—</div></div>
+      <div class="stat"><div class="k">T2 Frozen-Hi E-Sel / n_sup</div><div class="v" id="stT2FrzEsel">—</div></div>
     </div>
 
     <label style="margin-top:12px;">Cα-RMSD Trajectory (Å)</label>
@@ -247,8 +249,10 @@ function onSelectionChange() {
   document.getElementById("seqBox").textContent = `${p.pdb_id} (${p.N} res, ${p.method}): ${p.seq}`;
   document.getElementById("stT1Rmsd").textContent = `${p.summary.t1_rmsd.toFixed(2)} Å (TM ${p.summary.t1_tm.toFixed(2)})`;
   document.getElementById("stT1Z").textContent = `${p.summary.t1_z.toFixed(2)}σ (#${p.summary.t1_rank}/33)`;
-  document.getElementById("stT2Liv").textContent = `${p.summary.t2_liv_best.toFixed(2)} Å (ann ${(100*p.summary.t2_liv_fann).toFixed(0)}%)`;
-  document.getElementById("stT2Frz").textContent = `${p.summary.t2_frz_med.toFixed(2)} Å (jam ${p.summary.t2_frz_nsup.toFixed(0)})`;
+  document.getElementById("stT2Liv").textContent = `${p.summary.t2_liv_best.toFixed(2)} / ${p.summary.t2_liv_med.toFixed(2)} Å`;
+  document.getElementById("stT2Frz").textContent = `${p.summary.t2_frz_best.toFixed(2)} / ${p.summary.t2_frz_med.toFixed(2)} Å`;
+  document.getElementById("stT2LivEsel").textContent = `${p.summary.t2_liv_esel.toFixed(2)} Å (n=${p.summary.t2_liv_nsup.toFixed(1)})`;
+  document.getElementById("stT2FrzEsel").textContent = `${p.summary.t2_frz_esel.toFixed(2)} Å (jam=${p.summary.t2_frz_nsup.toFixed(1)})`;
   document.getElementById("spark2Label").textContent =
     tr.startsWith("t3a_") ? "Subcritical Trap Unbinding Barrier B_trap(t) (kcal/mol)" : "Coupled Free Energy F(t) (kcal/mol)";
   render();
@@ -305,12 +309,13 @@ function render() {
   const fr = track.frames[fi];
   frameLabel.textContent = `${fi + 1} / ${track.frames.length}`;
   document.getElementById("stRmsd").textContent = `${fr.rmsd.toFixed(2)} Å`;
+  const phaseTag = fr.phase ? ` [${fr.phase}]` : "";
   if (tr.startsWith("t3a_")) {
     document.getElementById("stMetric").textContent = `B=${fr.B_trap.toFixed(2)} | K=${fr.K_trap.toFixed(3)}`;
-    document.getElementById("frameInfo").textContent = `Trap barrier B=${fr.B_trap.toFixed(2)} kcal/mol · ⟨K_trap⟩=${fr.K_trap.toFixed(3)}`;
+    document.getElementById("frameInfo").textContent = `Trap barrier B=${fr.B_trap.toFixed(2)} kcal/mol · ⟨K_trap⟩=${fr.K_trap.toFixed(3)}${phaseTag}`;
   } else {
     document.getElementById("stMetric").textContent = `F=${fr.E.toFixed(1)} | n_sup=${fr.n_sup}`;
-    document.getElementById("frameInfo").textContent = `Free energy F=${fr.E.toFixed(2)} kcal/mol · Supercritical contacts=${fr.n_sup}`;
+    document.getElementById("frameInfo").textContent = `Free energy F=${fr.E.toFixed(2)} kcal/mol · Evolved supercritical contacts=${fr.n_sup}${phaseTag}`;
   }
 
   const W = canvas.width, H = canvas.height;
@@ -451,10 +456,14 @@ def main() -> None:
                 "contacts": t1["native_living_contacts"],
             },
             "t2_living": {
+                "selection_rule": t2_vis["living"]["selection_rule"],
+                "seed": t2_vis["living"]["seed"],
                 "frames": t2_vis["living"]["frames"],
                 "contacts": t2_vis["living"]["contacts"],
             },
             "t2_frozen": {
+                "selection_rule": t2_vis["frozen_hi"]["selection_rule"],
+                "seed": t2_vis["frozen_hi"]["seed"],
                 "frames": t2_vis["frozen_hi"]["frames"],
                 "contacts": t2_vis["frozen_hi"]["contacts"],
             },
@@ -478,8 +487,13 @@ def main() -> None:
                 "t1_z": t1["T1B_fair_decoy_funnel"]["living"]["z_score"],
                 "t1_rank": t1["T1B_fair_decoy_funnel"]["living"]["rank"],
                 "t2_liv_best": t2_sum["living"]["best_rmsd_ang"],
-                "t2_liv_fann": t2_sum["living"]["mean_frac_annealed"],
+                "t2_liv_med": t2_sum["living"]["median_rmsd_ang"],
+                "t2_liv_esel": t2_sum["living"]["energy_selected_rmsd_ang"],
+                "t2_liv_nsup": t2_sum["living"]["median_n_supercrit"],
+                "t2_liv_fsub": t2_sum["living"]["mean_frac_subcrit_engaged_annealed"],
+                "t2_frz_best": t2_sum["frozen_hi"]["best_rmsd_ang"],
                 "t2_frz_med": t2_sum["frozen_hi"]["median_rmsd_ang"],
+                "t2_frz_esel": t2_sum["frozen_hi"]["energy_selected_rmsd_ang"],
                 "t2_frz_nsup": t2_sum["frozen_hi"]["median_n_supercrit"],
             },
             "tracks": tracks,
