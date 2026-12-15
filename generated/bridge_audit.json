@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2189,
+  "standalone_mathematics": 2193,
   "spine_law_strict": 444,
   "spine_conjunction_bundle": 142,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 39,
+  "eft_interface_bridged": 40,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2973,
@@ -40,6 +40,17 @@
     "scaffold": 0,
     "primitive_mention_only": 0,
     "eft_interface_bridged": 39,
+    "controller": 0}},
+  {"total": 5,
+   "rung": 3,
+   "by_semantic_tier":
+   {"unrooted": 0,
+    "standalone_mathematics": 4,
+    "spine_law_strict": 0,
+    "spine_conjunction_bundle": 0,
+    "scaffold": 0,
+    "primitive_mention_only": 0,
+    "eft_interface_bridged": 1,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -5936,7 +5947,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3342,
+ "node_count": 3347,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6288,4 +6299,13 @@
    "root": "rooted",
    "kind": "proven",
    "decl":
-   "Foundation.Rung2.Validated4DCDTDeSitterDropletQRCAndCovarianceRank.validated_cdt_substrate_amos_phase_cds_bridge"}]}
+   "Foundation.Rung2.Validated4DCDTDeSitterDropletQRCAndCovarianceRank.validated_cdt_substrate_amos_phase_cds_bridge"},
+  {"total_conjuncts": 17,
+   "title":
+   "PART 5 (MOD 99) — STRICTLY IRREDUCIBLE `LivingProteinFoldingPackage` SUBSTRATE BRIDGE (`Rung 0 → 2.5 → 3.0`, `.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 17,
+   "rung": 3,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung3.LivingPeptideCliffordRotorsAndKineticAnnealing.canonical_living_protein_folding_substrate_bridge"}]}
