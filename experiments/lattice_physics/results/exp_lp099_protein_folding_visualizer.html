@@ -108,8 +108,8 @@
       <option value="t1_native">T1A: Native-Basin Living Relaxation</option>
       <option value="t2_living">T2: Blind Ab-Initio — Living (dK/dt ≠ 0)</option>
       <option value="t2_frozen">T2: Blind Ab-Initio — Frozen-Hi (dK/dt = 0)</option>
-      <option value="t3a_living">T3A: Kinetic-Trap Escape — Living (dK/dt ≠ 0)</option>
-      <option value="t3a_frozen">T3A: Kinetic-Trap Pinned — Frozen-Hi (dK/dt = 0)</option>
+      <option value="t3a_living">T3A: Kinetic-Trap Suppression — Living (dK/dt ≠ 0)</option>
+      <option value="t3a_frozen">T3A: Kinetic-Trap Fixed-K — Frozen-Hi (dK/dt = 0)</option>
     </select>
 
     <label for="frameSlider">Trajectory Frame: <span id="frameLabel">0 / 0</span></label>
@@ -203,7 +203,8 @@ function initUI() {
     `Git HEAD: ${DATA.provenance.git_head.slice(0, 12)} (dirty=${DATA.provenance.git_worktree_dirty})<br/>` +
     `C99 SHA256: ${DATA.provenance.c99_source_sha256.slice(0, 16)}…<br/>` +
     `PDB SHA256: ${DATA.provenance.pdb_dataset_sums_sha256.slice(0, 16)}…<br/>` +
-    `JSON SHA256: ${DATA.results_sha256.slice(0, 16)}…`;
+    `JSON SHA256: ${DATA.results_sha256.slice(0, 16)}…<br/>` +
+    `Notes: Evolved K exported directly from C99; T3A tracks endpoint subcritical suppression; T2 engagement is pooled cold-replica.`;
   onSelectionChange();
 }
 
