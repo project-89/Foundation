@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2160,
+  "standalone_mathematics": 2164,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 38,
+  "eft_interface_bridged": 39,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 362,
+  {"total": 367,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 291,
+    "standalone_mathematics": 295,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 38,
+    "eft_interface_bridged": 39,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 362,
+ {"total": 367,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2948,6 +2948,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingMultiNucleonPlatonicSkyrmionsAndBindingClosure.platonic_point_group_orbit_selection_rules"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 3,
+    "title":
+    "PART 5 (MOD 97) — STRICTLY IRREDUCIBLE `LivingOSFermionicAtomicBridgePackage` SUBSTRATE BRIDGE & DUAL NO-GO SYNTHESIS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 3,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.canonical_living_os_fermionic_atomic_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 3 (MOD 97) — COMPACT `U(1)` LIVING LATTICE GAUGE, THOMSON PRINCIPLE, FLUX-CONCENTRATION NO-GO WALL & WILSON–DIRAC DOUBLER LIFT",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.compact_u1_thomson_flux_nogo_and_dirac_doublers_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 2 (MOD 97) — GENERAL-`M` CAR FOCK SPACE, EXACT 1-BODY & 2-BODY SLATER–CONDON RECOVERY OF MODULE 95 & VARIATIONAL BOUNDS",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.general_car_slater_condon_module95_recovery_and_variational_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 1 (MOD 97) — MANY-BODY OS REFLECTION POSITIVITY, `S_N` 1D-CHARACTER DICHOTOMY & UNSIGNED-BOSONIC TRANSFER NO-GO WALL",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.many_body_os_character_dichotomy_and_unsigned_no_go_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 4 (MOD 97) — EXACT RELATIVISTIC DIRAC `1s` `α_EM`-BAND MONOTONICITY, CONCAVITY, LIPSCHITZ BOUND & UNIT-CONVERSION SCALING",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.relativistic_dirac1s_alpha_band_and_unit_scaling_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 7,
     "title":
@@ -5519,12 +5579,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 291,
+   "standalone_mathematics": 295,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 38,
+   "eft_interface_bridged": 39,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -5862,7 +5922,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3302,
+ "node_count": 3307,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6035,6 +6095,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingMultiNucleonPlatonicSkyrmionsAndBindingClosure.canonical_living_multi_nucleon_substrate_bridge"},
+  {"total_conjuncts": 3,
+   "title":
+   "PART 5 (MOD 97) — STRICTLY IRREDUCIBLE `LivingOSFermionicAtomicBridgePackage` SUBSTRATE BRIDGE & DUAL NO-GO SYNTHESIS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 3,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.canonical_living_os_fermionic_atomic_substrate_bridge"},
   {"total_conjuncts": 9,
    "title":
    "PART 5 (MOD 95) — STRICTLY IRREDUCIBLE `LivingAtomicStiefelPackage` SUBSTRATE BRIDGE & NUCLEAR-TO-ATOMIC ERROR TRANSFER (`.rooted`, `eft_interface_bridged`)",
