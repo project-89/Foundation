@@ -4,8 +4,8 @@
   "lean_module": "Foundation/Rung2_Matter_3D/LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.lean",
   "lean_module_sha256": "72fbfe408b7f0c84a5335d4793f1664d110b5a017649f6d5866ce46afe5007e4",
   "script_relpath": "experiments/lattice_physics/exp_lp098b_ks_electrostatics_and_3d_row1_row2_atoms.py",
-  "script_sha256": "4a9ff19f4f91ae80b6ba5c85117a07d8dac51dfe94835297d05becf8c890574a",
-  "git_head": "065d6476dc182aed5eb33e49a33ece9d86016968",
+  "script_sha256": "0876f62f4fc6ff645b2ce479bbfdb23a909bf32137de52d6d467c1193f9acece",
+  "git_head": "ee2c691a27e298677bdf0114e4e304099c2e722d",
   "git_worktree_dirty": false,
   "mode": "confirmatory",
   "constants": {
@@ -1883,36 +1883,208 @@
     "L_box_main": 12.0,
     "a_main": 0.46153846153846156,
     "u_star_living": 50.0,
-    "spin_partition_tournament": {
+    "spin_selection_note": "All neutral (Z=1..10), cation (Z=2..10), and matched-box Ne/Na spin partitions are selected purely by minimum converged variational energy across algorithmically enumerated collinear M_S = (n_alpha - n_beta)/2 sectors in BOTH Frozen and Coupled KS Living arms with equal budgets (zero hardcoded element spin lookup). Collinear UHF populations diagnose M_S ordering rather than pure S^2 total-spin eigenstates.",
+    "spin_partition_tournament_frozen": {
+      "H": {
+        "Z": 1,
+        "candidates": [
+          {
+            "n_alpha": 1,
+            "n_beta": 0,
+            "M_S": 0.5,
+            "E_tot": -0.5998365283307012,
+            "res": 9.331890780380031e-07,
+            "iters": 23,
+            "converged": true,
+            "oh_n_A1g": 0.9999999999997677,
+            "oh_n_T1u": 1.3597391801262257e-13
+          }
+        ],
+        "winner": [
+          1,
+          0
+        ],
+        "winner_M_S": 0.5,
+        "expected_hund_ms": [
+          1,
+          0
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "He": {
+        "Z": 2,
+        "candidates": [
+          {
+            "n_alpha": 1,
+            "n_beta": 1,
+            "M_S": 0.0,
+            "E_tot": -4.718088110188969,
+            "res": 8.17750717492728e-07,
+            "iters": 23,
+            "converged": true,
+            "oh_n_A1g": 1.9999999999998979,
+            "oh_n_T1u": 8.893660687622099e-14
+          },
+          {
+            "n_alpha": 2,
+            "n_beta": 0,
+            "M_S": 1.0,
+            "E_tot": -3.8935020991965,
+            "res": 9.378395957632131e-07,
+            "iters": 41,
+            "converged": true,
+            "oh_n_A1g": 1.9999999999977112,
+            "oh_n_T1u": 1.4178011176732285e-12
+          }
+        ],
+        "winner": [
+          1,
+          1
+        ],
+        "winner_M_S": 0.0,
+        "expected_hund_ms": [
+          1,
+          1
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "Li": {
+        "Z": 3,
+        "candidates": [
+          {
+            "n_alpha": 2,
+            "n_beta": 1,
+            "M_S": 0.5,
+            "E_tot": -13.75978384387528,
+            "res": 7.108306445199756e-07,
+            "iters": 38,
+            "converged": true,
+            "oh_n_A1g": 2.99999999999816,
+            "oh_n_T1u": 1.7603517609833509e-12
+          },
+          {
+            "n_alpha": 3,
+            "n_beta": 0,
+            "M_S": 1.5,
+            "E_tot": -10.190809087386107,
+            "res": 8.713670073448971e-07,
+            "iters": 343,
+            "converged": true,
+            "oh_n_A1g": 1.9985109592611507,
+            "oh_n_T1u": 0.9999995310268419
+          }
+        ],
+        "winner": [
+          2,
+          1
+        ],
+        "winner_M_S": 0.5,
+        "expected_hund_ms": [
+          2,
+          1
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "Be": {
+        "Z": 4,
+        "candidates": [
+          {
+            "n_alpha": 2,
+            "n_beta": 2,
+            "M_S": 0.0,
+            "E_tot": -26.27068720197856,
+            "res": 7.59033832753823e-07,
+            "iters": 53,
+            "converged": true,
+            "oh_n_A1g": 3.999999999999443,
+            "oh_n_T1u": 3.687872335252333e-13
+          },
+          {
+            "n_alpha": 3,
+            "n_beta": 1,
+            "M_S": 1.0,
+            "E_tot": -26.033816044064743,
+            "res": 7.330689469474254e-07,
+            "iters": 133,
+            "converged": true,
+            "oh_n_A1g": 2.998605968725708,
+            "oh_n_T1u": 0.9999995723166797
+          },
+          {
+            "n_alpha": 4,
+            "n_beta": 0,
+            "M_S": 2.0,
+            "E_tot": -18.212248356205272,
+            "res": 9.249223006492676e-07,
+            "iters": 494,
+            "converged": true,
+            "oh_n_A1g": 1.9991589076657665,
+            "oh_n_T1u": 1.9999999361406315
+          }
+        ],
+        "winner": [
+          2,
+          2
+        ],
+        "winner_M_S": 0.0,
+        "expected_hund_ms": [
+          2,
+          2
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
       "B": {
         "Z": 5,
         "candidates": [
           {
             "n_alpha": 3,
             "n_beta": 2,
+            "M_S": 0.5,
             "E_tot": -40.79458082127019,
             "res": 6.803038801501859e-07,
+            "iters": 54,
+            "converged": true,
             "oh_n_A1g": 3.998617875586885,
             "oh_n_T1u": 0.9999999999958926
           },
           {
             "n_alpha": 4,
             "n_beta": 1,
+            "M_S": 1.5,
             "E_tot": -40.36407655285896,
             "res": 7.912529376157677e-07,
+            "iters": 91,
+            "converged": true,
             "oh_n_A1g": 2.999173325763838,
             "oh_n_T1u": 1.9999999400720818
+          },
+          {
+            "n_alpha": 5,
+            "n_beta": 0,
+            "M_S": 2.5,
+            "E_tot": -27.796087577237202,
+            "res": 8.931447529057906e-07,
+            "iters": 79,
+            "converged": true,
+            "oh_n_A1g": 2.000000000000039,
+            "oh_n_T1u": 2.999999999999909
           }
         ],
         "winner": [
           3,
           2
         ],
-        "expected_hund": [
+        "winner_M_S": 0.5,
+        "expected_hund_ms": [
           3,
           2
         ],
-        "matches_hund": true
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
       },
       "C": {
         "Z": 6,
@@ -1920,24 +2092,33 @@
           {
             "n_alpha": 3,
             "n_beta": 3,
-            "E_tot": -57.020873532108226,
-            "res": 1.794092856779245e-05,
-            "oh_n_A1g": 3.995927983939537,
-            "oh_n_T1u": 1.9995751473437162
+            "M_S": 0.0,
+            "E_tot": -57.020873534276454,
+            "res": 9.546643744015962e-07,
+            "iters": 460,
+            "converged": true,
+            "oh_n_A1g": 3.995927988117101,
+            "oh_n_T1u": 1.999575125189855
           },
           {
             "n_alpha": 4,
             "n_beta": 2,
+            "M_S": 1.0,
             "E_tot": -57.040456459337356,
             "res": 7.340149705169359e-07,
+            "iters": 75,
+            "converged": true,
             "oh_n_A1g": 3.9986578112320865,
             "oh_n_T1u": 1.9999996914855358
           },
           {
             "n_alpha": 5,
             "n_beta": 1,
+            "M_S": 2.0,
             "E_tot": -56.466727994870105,
             "res": 9.351335397647825e-07,
+            "iters": 81,
+            "converged": true,
             "oh_n_A1g": 3.0000000000000506,
             "oh_n_T1u": 2.9999999999997753
           }
@@ -1946,11 +2127,13 @@
           4,
           2
         ],
-        "expected_hund": [
+        "winner_M_S": 1.0,
+        "expected_hund_ms": [
           4,
           2
         ],
-        "matches_hund": true
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
       },
       "N": {
         "Z": 7,
@@ -1958,29 +2141,48 @@
           {
             "n_alpha": 4,
             "n_beta": 3,
+            "M_S": 0.5,
             "E_tot": -75.0326705043584,
             "res": 9.57253780436715e-07,
+            "iters": 99,
+            "converged": true,
             "oh_n_A1g": 3.992773895911124,
             "oh_n_T1u": 2.9996961747617275
           },
           {
             "n_alpha": 5,
             "n_beta": 2,
+            "M_S": 1.5,
             "E_tot": -75.07641201419062,
             "res": 7.886945792265689e-07,
+            "iters": 51,
+            "converged": true,
             "oh_n_A1g": 4.000000000000024,
             "oh_n_T1u": 2.999999999999955
+          },
+          {
+            "n_alpha": 6,
+            "n_beta": 1,
+            "M_S": 2.5,
+            "E_tot": -74.13608213032903,
+            "res": 7.152144340090148e-07,
+            "iters": 42,
+            "converged": true,
+            "oh_n_A1g": 3.999999999999823,
+            "oh_n_T1u": 3.0000000000000053
           }
         ],
         "winner": [
           5,
           2
         ],
-        "expected_hund": [
+        "winner_M_S": 1.5,
+        "expected_hund_ms": [
           5,
           2
         ],
-        "matches_hund": true
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
       },
       "O": {
         "Z": 8,
@@ -1988,29 +2190,48 @@
           {
             "n_alpha": 4,
             "n_beta": 4,
+            "M_S": 0.0,
             "E_tot": -94.88155499115055,
             "res": 8.542016112224097e-07,
+            "iters": 108,
+            "converged": true,
             "oh_n_A1g": 3.990726971129754,
             "oh_n_T1u": 3.9997348153972543
           },
           {
             "n_alpha": 5,
             "n_beta": 3,
+            "M_S": 1.0,
             "E_tot": -94.90119220034433,
             "res": 9.360041469985177e-07,
+            "iters": 187,
+            "converged": true,
             "oh_n_A1g": 3.9969501071292495,
             "oh_n_T1u": 3.9997926389747125
+          },
+          {
+            "n_alpha": 6,
+            "n_beta": 2,
+            "M_S": 2.0,
+            "E_tot": -94.75691187264869,
+            "res": 8.45629735279196e-07,
+            "iters": 51,
+            "converged": true,
+            "oh_n_A1g": 4.999999999999842,
+            "oh_n_T1u": 3.000000000000132
           }
         ],
         "winner": [
           5,
           3
         ],
-        "expected_hund": [
+        "winner_M_S": 1.0,
+        "expected_hund_ms": [
           5,
           3
         ],
-        "matches_hund": true
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
       },
       "F": {
         "Z": 9,
@@ -2018,37 +2239,559 @@
           {
             "n_alpha": 5,
             "n_beta": 4,
+            "M_S": 0.5,
             "E_tot": -116.79965334612601,
             "res": 9.982705278637538e-07,
+            "iters": 79,
+            "converged": true,
             "oh_n_A1g": 3.99439192773786,
             "oh_n_T1u": 4.999764703944547
           },
           {
             "n_alpha": 6,
             "n_beta": 3,
+            "M_S": 1.5,
             "E_tot": -116.5369623423132,
             "res": 8.83264745624692e-07,
+            "iters": 85,
+            "converged": true,
             "oh_n_A1g": 4.992606925538324,
             "oh_n_T1u": 3.999768490625963
+          },
+          {
+            "n_alpha": 7,
+            "n_beta": 2,
+            "M_S": 2.5,
+            "E_tot": -115.94607469294446,
+            "res": 7.441851296809668e-07,
+            "iters": 156,
+            "converged": true,
+            "oh_n_A1g": 4.996726419341183,
+            "oh_n_T1u": 3.9999971052573797
           }
         ],
         "winner": [
           5,
           4
         ],
-        "expected_hund": [
+        "winner_M_S": 0.5,
+        "expected_hund_ms": [
           5,
           4
         ],
-        "matches_hund": true
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "Ne": {
+        "Z": 10,
+        "candidates": [
+          {
+            "n_alpha": 5,
+            "n_beta": 5,
+            "M_S": 0.0,
+            "E_tot": -140.8994023371374,
+            "res": 7.893411672860607e-07,
+            "iters": 80,
+            "converged": true,
+            "oh_n_A1g": 4.000000000000007,
+            "oh_n_T1u": 5.999999999999971
+          },
+          {
+            "n_alpha": 6,
+            "n_beta": 4,
+            "M_S": 1.0,
+            "E_tot": -140.5091675762306,
+            "res": 8.107286855993296e-07,
+            "iters": 80,
+            "converged": true,
+            "oh_n_A1g": 4.987067233749567,
+            "oh_n_T1u": 4.999743764979888
+          },
+          {
+            "n_alpha": 7,
+            "n_beta": 3,
+            "M_S": 2.0,
+            "E_tot": -139.7415319614346,
+            "res": 9.93756854057831e-07,
+            "iters": 150,
+            "converged": true,
+            "oh_n_A1g": 4.980276277265491,
+            "oh_n_T1u": 4.999706055533834
+          }
+        ],
+        "winner": [
+          5,
+          5
+        ],
+        "winner_M_S": 0.0,
+        "expected_hund_ms": [
+          5,
+          5
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
       }
     },
+    "spin_partition_tournament_living": {
+      "H": {
+        "Z": 1,
+        "candidates": [
+          {
+            "n_alpha": 1,
+            "n_beta": 0,
+            "M_S": 0.5,
+            "E_tot": -0.5842272977320979,
+            "res": 2.394258279103715e-07,
+            "iters": 24,
+            "converged": true,
+            "oh_n_A1g": 0.9999999999999846,
+            "oh_n_T1u": 1.085711368199256e-14
+          }
+        ],
+        "winner": [
+          1,
+          0
+        ],
+        "winner_M_S": 0.5,
+        "expected_hund_ms": [
+          1,
+          0
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "He": {
+        "Z": 2,
+        "candidates": [
+          {
+            "n_alpha": 1,
+            "n_beta": 1,
+            "M_S": 0.0,
+            "E_tot": -4.088173948379751,
+            "res": 4.4535011671634047e-07,
+            "iters": 25,
+            "converged": true,
+            "oh_n_A1g": 1.9999999999999771,
+            "oh_n_T1u": 1.854357523452878e-14
+          },
+          {
+            "n_alpha": 2,
+            "n_beta": 0,
+            "M_S": 1.0,
+            "E_tot": -3.3232159196576916,
+            "res": 7.087552791400678e-07,
+            "iters": 44,
+            "converged": true,
+            "oh_n_A1g": 1.9999999999973948,
+            "oh_n_T1u": 2.422140509608669e-12
+          }
+        ],
+        "winner": [
+          1,
+          1
+        ],
+        "winner_M_S": 0.0,
+        "expected_hund_ms": [
+          1,
+          1
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "Li": {
+        "Z": 3,
+        "candidates": [
+          {
+            "n_alpha": 2,
+            "n_beta": 1,
+            "M_S": 0.5,
+            "E_tot": -10.990905209926684,
+            "res": 7.40270310195776e-07,
+            "iters": 49,
+            "converged": true,
+            "oh_n_A1g": 2.9999999999955875,
+            "oh_n_T1u": 3.9157193148215945e-12
+          },
+          {
+            "n_alpha": 3,
+            "n_beta": 0,
+            "M_S": 1.5,
+            "E_tot": -8.100885030889604,
+            "res": 7.323413190555768e-07,
+            "iters": 130,
+            "converged": true,
+            "oh_n_A1g": 1.9982796800874478,
+            "oh_n_T1u": 0.9999999989400262
+          }
+        ],
+        "winner": [
+          2,
+          1
+        ],
+        "winner_M_S": 0.5,
+        "expected_hund_ms": [
+          2,
+          1
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "Be": {
+        "Z": 4,
+        "candidates": [
+          {
+            "n_alpha": 2,
+            "n_beta": 2,
+            "M_S": 0.0,
+            "E_tot": -19.798350164952392,
+            "res": 8.881863325823782e-07,
+            "iters": 44,
+            "converged": true,
+            "oh_n_A1g": 3.99999999999537,
+            "oh_n_T1u": 4.424809371841683e-12
+          },
+          {
+            "n_alpha": 3,
+            "n_beta": 1,
+            "M_S": 1.0,
+            "E_tot": -19.59135923371688,
+            "res": 5.122070782704244e-07,
+            "iters": 111,
+            "converged": true,
+            "oh_n_A1g": 2.998392334740381,
+            "oh_n_T1u": 0.9999999999981459
+          },
+          {
+            "n_alpha": 4,
+            "n_beta": 0,
+            "M_S": 2.0,
+            "E_tot": -13.878980670365376,
+            "res": 9.523451613954532e-07,
+            "iters": 159,
+            "converged": true,
+            "oh_n_A1g": 1.9989479755651152,
+            "oh_n_T1u": 1.9999999067395455
+          }
+        ],
+        "winner": [
+          2,
+          2
+        ],
+        "winner_M_S": 0.0,
+        "expected_hund_ms": [
+          2,
+          2
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "B": {
+        "Z": 5,
+        "candidates": [
+          {
+            "n_alpha": 3,
+            "n_beta": 2,
+            "M_S": 0.5,
+            "E_tot": -29.39297841309782,
+            "res": 7.72172688745726e-07,
+            "iters": 152,
+            "converged": true,
+            "oh_n_A1g": 3.9981286081290857,
+            "oh_n_T1u": 0.999999999998553
+          },
+          {
+            "n_alpha": 4,
+            "n_beta": 1,
+            "M_S": 1.5,
+            "E_tot": -29.042838704081447,
+            "res": 7.900838856934402e-07,
+            "iters": 175,
+            "converged": true,
+            "oh_n_A1g": 2.998969407240197,
+            "oh_n_T1u": 1.999999913652775
+          },
+          {
+            "n_alpha": 5,
+            "n_beta": 0,
+            "M_S": 2.5,
+            "E_tot": -20.692691819379327,
+            "res": 7.327785801550796e-07,
+            "iters": 59,
+            "converged": true,
+            "oh_n_A1g": 2.0000000000000537,
+            "oh_n_T1u": 2.999999999999907
+          }
+        ],
+        "winner": [
+          3,
+          2
+        ],
+        "winner_M_S": 0.5,
+        "expected_hund_ms": [
+          3,
+          2
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "C": {
+        "Z": 6,
+        "candidates": [
+          {
+            "n_alpha": 3,
+            "n_beta": 3,
+            "M_S": 0.0,
+            "E_tot": -39.79583409759131,
+            "res": 8.621423571031323e-07,
+            "iters": 264,
+            "converged": true,
+            "oh_n_A1g": 3.9946782147650657,
+            "oh_n_T1u": 1.999589714460704
+          },
+          {
+            "n_alpha": 4,
+            "n_beta": 2,
+            "M_S": 1.0,
+            "E_tot": -39.815211983759816,
+            "res": 9.79591648673267e-07,
+            "iters": 81,
+            "converged": true,
+            "oh_n_A1g": 3.9982675392430647,
+            "oh_n_T1u": 1.9999991673802648
+          },
+          {
+            "n_alpha": 5,
+            "n_beta": 1,
+            "M_S": 2.0,
+            "E_tot": -39.375327953510165,
+            "res": 9.891058949074293e-07,
+            "iters": 43,
+            "converged": true,
+            "oh_n_A1g": 3.0000000000003206,
+            "oh_n_T1u": 2.9999999999996128
+          }
+        ],
+        "winner": [
+          4,
+          2
+        ],
+        "winner_M_S": 1.0,
+        "expected_hund_ms": [
+          4,
+          2
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "N": {
+        "Z": 7,
+        "candidates": [
+          {
+            "n_alpha": 4,
+            "n_beta": 3,
+            "M_S": 0.5,
+            "E_tot": -51.27396041599317,
+            "res": 9.370519645594383e-07,
+            "iters": 125,
+            "converged": true,
+            "oh_n_A1g": 3.9915518737770075,
+            "oh_n_T1u": 2.999684107618254
+          },
+          {
+            "n_alpha": 5,
+            "n_beta": 2,
+            "M_S": 1.5,
+            "E_tot": -51.31839782756494,
+            "res": 9.514326081495182e-07,
+            "iters": 63,
+            "converged": true,
+            "oh_n_A1g": 4.000000000000098,
+            "oh_n_T1u": 2.9999999999998095
+          },
+          {
+            "n_alpha": 6,
+            "n_beta": 1,
+            "M_S": 2.5,
+            "E_tot": -50.52560671601264,
+            "res": 6.534897488464854e-07,
+            "iters": 37,
+            "converged": true,
+            "oh_n_A1g": 3.9999999999993987,
+            "oh_n_T1u": 3.0000000000000506
+          }
+        ],
+        "winner": [
+          5,
+          2
+        ],
+        "winner_M_S": 1.5,
+        "expected_hund_ms": [
+          5,
+          2
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "O": {
+        "Z": 8,
+        "candidates": [
+          {
+            "n_alpha": 4,
+            "n_beta": 4,
+            "M_S": 0.0,
+            "E_tot": -63.95372448231045,
+            "res": 7.559347915396482e-07,
+            "iters": 109,
+            "converged": true,
+            "oh_n_A1g": 3.990838355684139,
+            "oh_n_T1u": 3.9997177841633125
+          },
+          {
+            "n_alpha": 5,
+            "n_beta": 3,
+            "M_S": 1.0,
+            "E_tot": -63.97582377438161,
+            "res": 9.346393716499361e-07,
+            "iters": 134,
+            "converged": true,
+            "oh_n_A1g": 3.99684371540321,
+            "oh_n_T1u": 3.9997924151588324
+          },
+          {
+            "n_alpha": 6,
+            "n_beta": 2,
+            "M_S": 2.0,
+            "E_tot": -63.79558584265568,
+            "res": 8.070143537693093e-07,
+            "iters": 62,
+            "converged": true,
+            "oh_n_A1g": 4.999999999999466,
+            "oh_n_T1u": 3.0000000000002913
+          }
+        ],
+        "winner": [
+          5,
+          3
+        ],
+        "winner_M_S": 1.0,
+        "expected_hund_ms": [
+          5,
+          3
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "F": {
+        "Z": 9,
+        "candidates": [
+          {
+            "n_alpha": 5,
+            "n_beta": 4,
+            "M_S": 0.5,
+            "E_tot": -78.09428613910269,
+            "res": 7.894213946244684e-07,
+            "iters": 66,
+            "converged": true,
+            "oh_n_A1g": 3.9952474825966124,
+            "oh_n_T1u": 4.999774440712079
+          },
+          {
+            "n_alpha": 6,
+            "n_beta": 3,
+            "M_S": 1.5,
+            "E_tot": -77.80422626964189,
+            "res": 8.717355694538786e-07,
+            "iters": 94,
+            "converged": true,
+            "oh_n_A1g": 4.993275502761487,
+            "oh_n_T1u": 3.9997835906202246
+          },
+          {
+            "n_alpha": 7,
+            "n_beta": 2,
+            "M_S": 2.5,
+            "E_tot": -77.18751418477854,
+            "res": 8.966866318226236e-07,
+            "iters": 114,
+            "converged": true,
+            "oh_n_A1g": 4.996339942592118,
+            "oh_n_T1u": 3.9999970965871614
+          }
+        ],
+        "winner": [
+          5,
+          4
+        ],
+        "winner_M_S": 0.5,
+        "expected_hund_ms": [
+          5,
+          4
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      },
+      "Ne": {
+        "Z": 10,
+        "candidates": [
+          {
+            "n_alpha": 5,
+            "n_beta": 5,
+            "M_S": 0.0,
+            "E_tot": -93.79367963912807,
+            "res": 8.659107963361318e-07,
+            "iters": 48,
+            "converged": true,
+            "oh_n_A1g": 4.000000000000014,
+            "oh_n_T1u": 5.999999999999944
+          },
+          {
+            "n_alpha": 6,
+            "n_beta": 4,
+            "M_S": 1.0,
+            "E_tot": -93.39052504989417,
+            "res": 9.66378213262127e-07,
+            "iters": 77,
+            "converged": true,
+            "oh_n_A1g": 4.9906034899647045,
+            "oh_n_T1u": 4.999767094093848
+          },
+          {
+            "n_alpha": 7,
+            "n_beta": 3,
+            "M_S": 2.0,
+            "E_tot": -92.62217715313544,
+            "res": 9.16753691590589e-07,
+            "iters": 132,
+            "converged": true,
+            "oh_n_A1g": 4.982381106501535,
+            "oh_n_T1u": 4.999735799056823
+          }
+        ],
+        "winner": [
+          5,
+          5
+        ],
+        "winner_M_S": 0.0,
+        "expected_hund_ms": [
+          5,
+          5
+        ],
+        "matches_hund_ms": true,
+        "all_candidates_converged": true
+      }
+    },
+    "hund_all_5_open_shells_won_frozen": true,
+    "hund_all_5_open_shells_won_living": true,
     "hund_all_5_open_shells_won": true,
     "elements_H_to_Ne": [
       {
         "Z": 1,
         "symbol": "H",
-        "spin_partition": [
+        "spin_partition_frozen": [
+          1,
+          0
+        ],
+        "spin_partition_living": [
           1,
           0
         ],
@@ -2081,7 +2824,11 @@
       {
         "Z": 2,
         "symbol": "He",
-        "spin_partition": [
+        "spin_partition_frozen": [
+          1,
+          1
+        ],
+        "spin_partition_living": [
           1,
           1
         ],
@@ -2114,7 +2861,11 @@
       {
         "Z": 3,
         "symbol": "Li",
-        "spin_partition": [
+        "spin_partition_frozen": [
+          2,
+          1
+        ],
+        "spin_partition_living": [
           2,
           1
         ],
@@ -2147,7 +2898,11 @@
       {
         "Z": 4,
         "symbol": "Be",
-        "spin_partition": [
+        "spin_partition_frozen": [
+          2,
+          2
+        ],
+        "spin_partition_living": [
           2,
           2
         ],
@@ -2180,7 +2935,11 @@
       {
         "Z": 5,
         "symbol": "B",
-        "spin_partition": [
+        "spin_partition_frozen": [
+          3,
+          2
+        ],
+        "spin_partition_living": [
           3,
           2
         ],
@@ -2213,7 +2972,11 @@
       {
         "Z": 6,
         "symbol": "C",
-        "spin_partition": [
+        "spin_partition_frozen": [
+          4,
+          2
+        ],
+        "spin_partition_living": [
           4,
           2
         ],
@@ -2246,7 +3009,11 @@
       {
         "Z": 7,
         "symbol": "N",
-        "spin_partition": [
+        "spin_partition_frozen": [
+          5,
+          2
+        ],
+        "spin_partition_living": [
           5,
           2
         ],
@@ -2279,7 +3046,11 @@
       {
         "Z": 8,
         "symbol": "O",
-        "spin_partition": [
+        "spin_partition_frozen": [
+          5,
+          3
+        ],
+        "spin_partition_living": [
           5,
           3
         ],
@@ -2312,7 +3083,11 @@
       {
         "Z": 9,
         "symbol": "F",
-        "spin_partition": [
+        "spin_partition_frozen": [
+          5,
+          4
+        ],
+        "spin_partition_living": [
           5,
           4
         ],
@@ -2345,7 +3120,11 @@
       {
         "Z": 10,
         "symbol": "Ne",
-        "spin_partition": [
+        "spin_partition_frozen": [
+          5,
+          5
+        ],
+        "spin_partition_living": [
           5,
           5
         ],
@@ -2380,21 +3159,50 @@
       "N_grid": 29,
       "L_box": 14.0,
       "a": 0.4666666666666667,
-      "IE1_Ne_Ha": 0.566219238547319,
-      "IE1_Na_Ha": 0.18618809794125468,
-      "IE1_Ne_eV": 15.407610400020316,
-      "IE1_Na_eV": 5.066436247485324,
-      "Na_oh_n_A1g": 4.9999999999999165,
-      "Na_oh_n_T1u": 6.000000000000012,
-      "Na_3s1_shell_ok": true
+      "frozen": {
+        "IE1_Ne_Ha": 0.566219238547319,
+        "IE1_Na_Ha": 0.18618809794125468,
+        "IE1_Ne_eV": 15.407610400020316,
+        "IE1_Na_eV": 5.066436247485324,
+        "Ne_winner": [
+          5,
+          5
+        ],
+        "Na_winner": [
+          6,
+          5
+        ],
+        "Na_oh_n_A1g": 4.9999999999999165,
+        "Na_oh_n_T1u": 6.000000000000012,
+        "Na_3s1_shell_ok": true
+      },
+      "living": {
+        "IE1_Ne_Ha": 0.564661265235614,
+        "IE1_Na_Ha": 0.1769794762255401,
+        "IE1_Ne_eV": 15.365215786474568,
+        "IE1_Na_eV": 4.8158568851858226,
+        "Ne_winner": [
+          5,
+          5
+        ],
+        "Na_winner": [
+          6,
+          5
+        ],
+        "Na_oh_n_A1g": 4.999999999999537,
+        "Na_oh_n_T1u": 6.000000000000181,
+        "Na_3s1_shell_ok": true
+      }
     },
     "he_peak_ok": true,
     "ne_peak_ok": true,
     "all_oh_shells_match": true,
     "all_living_unmelted": true,
+    "all_winners_converged": true,
+    "all_tournament_competitors_converged": true,
     "all_converged": true,
     "resolution_audit": {
-      "core_resolution_disclosure": "On a uniform 3D Cartesian lattice with a ~ 0.39-0.47 a_0, Z*a > 1 for Z >= 3 (1s radius 1/Z = 0.10 a_0 for Ne). Odd-grid 1-site point nuclei preserve the sharp Coulomb s-wave cusp required for 2s < 2p atomic shell ordering, Hund's rule, and periodic ionization peaks, while exhibiting expected uniform-grid Watson 1-site core over-binding until a << 1/(2Z). Even-grid 8-voxel flat-core nuclei conversely under-bind and can invert 2s/2p on coarse grids. Shell topology emergence is therefore audited separately from continuum core binding accuracy (addressed by adaptive radial FEM in EXP-LP-098C).",
+      "core_resolution_disclosure": "On a uniform 3D Cartesian lattice with a ~ 0.39-0.47 a_0, Z*a > 1 for Z >= 3 (1s radius 1/Z = 0.10 a_0 for Ne). Odd-grid 1-site point nuclei preserve the sharp Coulomb s-wave cusp required for 2s < 2p atomic shell ordering, Hund M_S ordering, and periodic ionization peaks, while exhibiting expected uniform-grid Watson 1-site core over-binding until a << 1/(2Z). Even-grid 8-voxel flat-core nuclei conversely under-bind and can invert 2s/2p on coarse grids. Shell topology emergence is therefore audited separately from continuum core binding accuracy (addressed by adaptive radial FEM in EXP-LP-098C).",
       "odd_vs_even": {
         "He": {
           "N_odd_1site": 25,
@@ -2502,8 +3310,8 @@
     "gates_passed": 7,
     "gates_total": 7,
     "all_passed": true,
-    "elapsed_seconds": 183.4099545420031
+    "elapsed_seconds": 273.647640124982
   },
   "figure_relpath": "experiments/lattice_physics/figures/fig109_exp_lp098b_ks_electrostatics_and_3d_row1_row2_atoms.png",
-  "figure_sha256": "54435d96ef0995e0a040436cc9167d2ba2d0753924115f68bfb424549e029882"
+  "figure_sha256": "aa3e3ecacd7e807307afcca5713b2a313e75b2085db2dd9595eae9f34545d228"
 }
