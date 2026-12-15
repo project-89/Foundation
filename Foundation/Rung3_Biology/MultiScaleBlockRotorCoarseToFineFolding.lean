@@ -10,7 +10,7 @@
     - Module 92: Foundation/Rung2_Matter_3D/AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.lean
     - Module 96: Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean
     - Module 99: Foundation/Rung3_Biology/LivingPeptideCliffordRotorsAndKineticAnnealing.lean
-    - Prospective Companion Benchmark (to be implemented):
+    - Prospective companion benchmark:
       experiments/lattice_physics/exp_lp100_multiscale_living_protein_folding.py
 
   Four load-bearing theorem parts (0 sorry, strictly [propext, Classical.choice, Quot.sound],
@@ -24,8 +24,8 @@
             `Fin B₄ → Fin 2 → Fin 2 → ℝ`) Satisfying Symmetry, Idempotence, Nesting `P₄ ∘ P₂ = P₄`,
             3-Scale Orthogonal Pythagoras Decomposition, Strict SPD Multi-Scale Preconditioner
             `M(w₂, w₄) = I + w₂ P₂ + w₄ P₄`, and Constructive `HasDerivAt` Coupled Multi-Scale
-            Living `CliffordCLR` Lyapunov Descent (`dF/dt ≤ 0`, strictly exceeding single-residue
-            dissipation on block-coherent gradients).
+            Living `CliffordCLR` Lyapunov Descent (`dF/dt ≤ 0`, with extra dissipation when
+            `μ > 0` and a nonzero gradient projection has positive weight).
     Part 3 (`.mathematics`): Exact Coherent `b`-Block Motif Nucleation Speedup `(1 / p)^(b - 1)`
             (`b = 2 → 1/p`, `b = 4 → (1/p)³`), Exact Multi-Scale Collective-Mode Exponential
             Relaxation Speedup `exp(-2 μ (w₂ + w₄) κ T) < 1`, and Joint Pairing with Module 99
@@ -144,7 +144,7 @@ def mhAccept (β E_old E_new : ℝ) : ℝ :=
   min 1 (Real.exp (-β * (E_new - E_old)))
 
 /-- Exact two-replica parallel-tempering swap acceptance probability for cold inverse temperature
-`β_c` and hot inverse temperature `β_h` (`log acc = (β_c - β_h) * (E_c - E_h)`). -/
+`β_c` and hot inverse temperature `β_h` (`log acc = min 0 ((β_c - β_h) * (E_c - E_h))`). -/
 def ptSwapAccept (β_c β_h E_c E_h : ℝ) : ℝ :=
   min 1 (Real.exp ((β_c - β_h) * (E_c - E_h)))
 
@@ -175,9 +175,8 @@ theorem mh_detailed_balance (β E_x E_y q_xy : ℝ) :
       _ = Real.exp (-β * E_y) * (q_xy * 1) := by ring
 
 /-- Exact two-replica parallel-tempering detailed balance under `ptSwapAccept β_c β_h E_c E_h`:
-swapping `(E_c, E_h) ↔ (E_h, E_c)` preserves the joint Boltzmann product
-`exp(-β_c E_c - β_h E_h)` identically, and accepts unconditionally (`= 1`) whenever `β_c > β_h`
-and the hot replica has lower energy `E_h ≤ E_c`. -/
+The forward and reverse Boltzmann fluxes agree after weighting each by its swap acceptance
+probability. The swap is accepted with probability one if `β_h < β_c` and `E_h ≤ E_c`. -/
 theorem pt_swap_detailed_balance (β_c β_h E_c E_h : ℝ) :
     Real.exp (-β_c * E_c - β_h * E_h) * ptSwapAccept β_c β_h E_c E_h =
       Real.exp (-β_c * E_h - β_h * E_c) * ptSwapAccept β_c β_h E_h E_c ∧
@@ -432,7 +431,8 @@ def coupledMultiScaleFreeEnergy {B₄ M : ℕ}
 Under supplied trajectory directional-derivative hypotheses for `U_geom ∘ x` and `c_edge e ∘ x`
 along the multi-scale SPD-preconditioned living flow
 `dx = -μ • M(w₂, w₄) gTot` (`μ ≥ 0, w₂ ≥ 0, w₄ ≥ 0`) coupled to living `U(1)` `CliffordCLR`
-`dK_e/dt = alignedCliffordCLR_U1 η_e r_e c_e(x(t)) K_e(t)`:
+`dK_e/dt = alignedCliffordCLR_U1 η_e r_e c_e(x(t)) K_e(t)`. Physical coordination is
+positive. The formal identity also allows Lean's totalized division at `r_e = 0`.
 1. **Exact Constructive `HasDerivAt` Dissipation Law:**
    `dF/dt = -μ (‖gTot‖² + w₂ ‖P₂ gTot‖² + w₄ ‖P₄ gTot‖²) - ∑_e (Λ_e / η_e) (dK_e/dt)² ≤ 0`;
 2. **Strict Multi-Scale Amplification Over Single-Residue Flow (`w₂ = w₄ = 0`):**
@@ -760,18 +760,18 @@ structure MultiScaleLivingFoldingPackage
   h_κ_pos : 0 < κ_mode
 
 /-- **PART 4 HEADLINE THEOREM (`root := .rooted`, `rung := 3`, `eft_interface_bridged`):**
-Layers Rung-3.1 multi-scale (`b = 2, 4`) guarantees over any inherited Rung 0 -> Rung 3.0 chain
-`(S, P, N_nuc, A, C, F, MS)`:
-1. Inherited Rung 0 -> Rung 3.0 chain (`η > 0`, `K_vac > 0`, `B_bag > 0`, `derivedNuclearDeltaH ≥ 0`,
-   covalent window, amide planarity `F.V_amide > 0`, supercritical native ignition `F.c_nat_lo`,
-   and positive subcritical trap decay rate `γ_trap > 0`);
-2. Strict multi-scale SPD spectral hierarchy `1 < 1 + MS.w₂ < 1 + MS.w₂ + MS.w₄` ensuring
-   exact coupled living Lyapunov descent with strictly amplified block-coherent dissipation;
-3. Strict coherent motif nucleation speedup `1 < 1 / MS.p_motif < (1 / MS.p_motif)³`
-   for `b = 2` and `b = 4` block moves over independent single-residue proposals;
-4. Strict collective-mode exponential speedup `exp(-2 (MS.w₂ + MS.w₄) MS.κ_mode T) < 1` for all
-   `T > 0` paired with Module 99's squared-rate subcritical trap-barrier collapse over
-   `c ∈ [0, F.c_trap_hi]`. -/
+For any inherited chain `(S, P, N_nuc, A, C, F)` and package `MS`, this bridge exports
+1. Selected bounds from Module 99 including positive `η`, `K_vac`, `B_bag`, `V_amide`,
+   `Λ_fold`, `c_trap_hi` and trap decay rate, `derivedNuclearDeltaH ≥ 0` and `0 < c_nat_lo ≤ 1`.
+2. Positive weights, `1 < 1 + w₂ < 1 + w₂ + w₄` and the lower bound `‖g‖² ≤ ⟨g,Mg⟩`.
+3. For `0 < p < 1`, the motif model inequalities `p⁴ < p² < p` and `1 < 1/p < (1/p)³`.
+4. For `κ_mode > 0` and `T > 0`, the factor `exp(-2 (w₂ + w₄) κ_mode T) < 1`.
+5. For constant `c ∈ [0, F.c_trap_hi]` and a positive living CLR trajectory on `[0,T]`,
+   a nonnegative contact barrier bounded above by `(Λ_fold c / 4) K(0)² exp(-2 γ_trap T)`.
+
+Module 99 separately supplies the covalent window and native equilibrium, attraction and
+stabilization results. Part 2 separately proves the derivative identity and strict dissipation
+comparison under its trajectory, mobility and projection hypotheses. -/
 theorem canonical_multiscale_living_folding_substrate_bridge
     (S : SubstrateSpec)
     (P : LivingSolitonEmergencePackage S)
@@ -875,7 +875,7 @@ def node_chordal_crankshaft_zero_lever_arm_and_detailed_balance : NodeMeta :=
     imports := [
       "IMPORTED: Mod99.{quatAct3, quatAct3_sqNorm3}, MolecularFieldGeometry.{sqNorm3, sqDist3}",
       "MODEL: Cl^+(3,0) ~= H axis-angle unit rotor axisRotor n alpha = cos(alpha/2) + sin(alpha/2) n around unit chord axis n (sqNorm3 n = 1, R i1 - R i0 = L n), crankshaftBlockMove rotating strictly interior sites i0 < m < i1 while fixing anchors and exterior sites (m <= i0 or i1 <= m), plus Metropolis-Hastings mhAccept and two-replica parallel-tempering ptSwapAccept",
-      "SCOPE: proves exact Spin(3) normalization, chord-axis fixpoint preservation, exact zero downstream lever-arm displacement on all exterior/anchor sites, exact preservation of all interior pairwise squared distances and anchor bond lengths, and exact Boltzmann detailed balance for symmetric block proposals and two-replica parallel-tempering swaps (including unconditional acceptance when beta_h < beta_c and E_h <= E_c). HARD BOUNDARY: finite-step dihedral-space proposals and real PDB trajectories are tested prospectively in EXP-LP-100"
+      "SCOPE: proves exact Spin(3) normalization, chord-axis fixpoint preservation, exact zero downstream lever-arm displacement on all exterior/anchor sites, exact preservation of all interior pairwise squared distances and anchor bond lengths, and exact Boltzmann detailed balance for symmetric block proposals and two-replica parallel-tempering swaps (including unconditional acceptance when beta_h < beta_c and E_h <= E_c). HARD BOUNDARY: finite-step dihedral-space proposals and real PDB trajectories are prospective EXP-LP-100 questions"
     ],
     title := "PART 1 (MOD 100) — EXACT `Cl^+(3,0) ≅ ℍ` CHORDAL CRANKSHAFT ZERO-LEVER-ARM BLOCK ROTORS & DETAILED BALANCE",
     paper := "Foundation/Rung3_Biology/MultiScaleBlockRotorCoarseToFineFolding.lean (Module 100, Part 1)" }
@@ -886,7 +886,7 @@ def node_multiscale_spd_precond_living_lyapunov_descent : NodeMeta :=
     imports := [
       "IMPORTED: Rung0.Bessel.{I0, R0, hasDerivAt_log_I0}, Mod76.{alignedCliffordCLR_U1}, Mod99.{edgeClrPotential}",
       "MODEL: nested b = 2 and b = 4 orthogonal averaging projectors projB2, projB4 on HierVec B4 = Fin B4 -> Fin 2 -> Fin 2 -> R, multi-scale SPD preconditioner M(w2, w4) = I + w2 P2 + w4 P4 (w2, w4 >= 0), and coupled living polypeptide free energy F(x, K) under supplied trajectory directional-derivative hypotheses along dx = -mu M(w2, w4) gTot coupled to living U(1) CliffordCLR dK_e/dt",
-      "SCOPE: proves symmetry, idempotence, nesting P4 o P2 = P2 o P4 = P4, 3-scale orthogonal Pythagoras decomposition, constructive HasDerivAt coupled Lyapunov dissipation dF/dt = -mu (||gTot||^2 + w2 ||P2 gTot||^2 + w4 ||P4 gTot||^2) - sum_e (Lambda_e / eta_e) (dK_e)^2 <= 0, strict amplification over single-residue flow (w2 = w4 = 0) on block-coherent gradients, and exact eigenvalues (1 + w2 + w4) on P4-coherent and (1 + w2) on (P2 - P4)-coherent modes. HARD BOUNDARY: empirical folding convergence on non-convex PDB landscapes is tested prospectively in EXP-LP-100"
+      "SCOPE: proves symmetry, idempotence, nesting P4 o P2 = P2 o P4 = P4, 3-scale orthogonal Pythagoras decomposition, constructive HasDerivAt coupled Lyapunov dissipation dF/dt = -mu (||gTot||^2 + w2 ||P2 gTot||^2 + w4 ||P4 gTot||^2) - sum_e (Lambda_e / eta_e) (dK_e)^2 <= 0, strict amplification over single-residue flow (w2 = w4 = 0) when mu > 0 and either (w2 > 0 and P2 gTot != 0) or (w4 > 0 and P4 gTot != 0), and exact eigenvalues (1 + w2 + w4) on P4-coherent and (1 + w2) on (P2 - P4)-coherent modes. HARD BOUNDARY: empirical folding convergence on non-convex PDB landscapes is a prospective EXP-LP-100 question"
     ],
     title := "PART 2 (MOD 100) — HIERARCHICAL `b = 2, 4` SPD PRECONDITIONER & COUPLED MULTI-SCALE LIVING LYAPUNOV DESCENT",
     paper := "Foundation/Rung3_Biology/MultiScaleBlockRotorCoarseToFineFolding.lean (Module 100, Part 2)" }
@@ -897,7 +897,7 @@ def node_multiscale_nucleation_and_relaxation_speedup_bounds : NodeMeta :=
     imports := [
       "IMPORTED: Mod92.{subcriticalDecayRate}, Mod99.{contactUnpinBarrier, living_kinetic_trap_annealing_law}",
       "MODEL: independent single-residue vs coherent b-block motif hit probability (p^b vs p for p in (0, 1), b >= 2), linear exponential decay E_m'(t) = -2 mu (1 + w2 + w4) kappa E_m(t) vs single-residue E_s'(t) = -2 mu kappa E_s(t) on block-coherent modes, paired with Module 99 constant-alignment subcritical living CliffordCLR trap-barrier decay",
-      "SCOPE: proves exact coherent b-block nucleation speedup p / p^b = (1/p)^(b - 1) > 1 (1/p for b = 2, (1/p)^3 for b = 4), exact collective-mode exponential suppression E_m(T)/E_s(T) = exp(-2 mu (w2 + w4) kappa T) < 1 for E(0) > 0, T > 0, w2 + w4 > 0, and simultaneous squared-rate subcritical trap-barrier upper bound <= (Lambda c / 4) K(0)^2 exp(-2 gamma_trap T). HARD BOUNDARY: non-quadratic folding barriers and empirical PDB RMSD gains are benchmarked prospectively in EXP-LP-100"
+      "SCOPE: proves exact coherent b-block nucleation speedup p / p^b = (1/p)^(b - 1) > 1 (1/p for b = 2, (1/p)^3 for b = 4), exact collective-mode exponential suppression E_m(T)/E_s(T) = exp(-2 mu (w2 + w4) kappa T) < 1 for E_m(0) = E_s(0) > 0, mu > 0, kappa > 0, T > 0, w2 + w4 > 0, and simultaneous squared-rate subcritical trap-barrier upper bound <= (Lambda c / 4) K(0)^2 exp(-2 gamma_trap T). HARD BOUNDARY: non-quadratic folding barriers and empirical PDB RMSD gains are prospective EXP-LP-100 questions"
     ],
     title := "PART 3 (MOD 100) — COHERENT `b = 2, 4` BLOCK NUCLEATION & COLLECTIVE-MODE RELAXATION SPEEDUP BOUNDS",
     paper := "Foundation/Rung3_Biology/MultiScaleBlockRotorCoarseToFineFolding.lean (Module 100, Part 3)" }
@@ -908,7 +908,7 @@ def node_canonical_multiscale_living_folding_substrate_bridge : NodeMeta :=
     imports := [
       "IMPORTED: Mod99.{LivingProteinFoldingPackage, canonical_living_protein_folding_substrate_bridge, canonical_living_protein_folding_instantiation}",
       "MODEL: strictly irreducible MultiScaleLivingFoldingPackage F (4 data fields w2, w4, p_motif, kappa_mode and 5 proof fields) layered over any inherited Rung 0 -> Rung 3.0 chain (S, P, N_nuc, A, C, F)",
-      "SCOPE: exports inherited Rung 0 -> Rung 3.0 stability/ignition/trap-collapse chain together with strict multi-scale SPD spectral hierarchy 1 < 1 + w2 < 1 + w2 + w4, coherent b = 2, 4 nucleation speedup 1 < 1/p_motif < (1/p_motif)^3, strict collective-mode exponential speedup exp(-2 (w2 + w4) kappa_mode T) < 1, and paired squared-rate subcritical trap-barrier collapse; non-vacuous canonical witness at w2 = 1, w4 = 2, p_motif = 1/6, kappa_mode = 1 gives eigenvalues 2 and 4 and nucleation speedups 6x and 216x. HARD BOUNDARY: w2, w4, p_motif, kappa_mode are independent positive multi-scale EFT/algorithmic interface parameters; real PDB blind folding performance is benchmarked in EXP-LP-100"
+      "SCOPE: exports selected Mod99 scalar bounds (positive eta, K_vac, B_bag, V_amide, Lambda_fold, c_trap_hi and decay rate, nonnegative derivedNuclearDeltaH, 0 < c_nat_lo <= 1), positive weights, 1 < 1 + w2 < 1 + w2 + w4, ||g||^2 <= <g,Mg>, motif inequalities p^4 < p^2 < p and 1 < 1/p < (1/p)^3 for 0 < p < 1, exp(-2 (w2 + w4) kappa_mode T) < 1 for kappa_mode,T > 0, and a nonnegative barrier bounded by (Lambda_fold c / 4) K(0)^2 exp(-2 gamma_trap T) for constant c in [0,c_trap_hi] along positive CLR trajectories on [0,T]. Mod99 separately gives the covalent window and native equilibrium, attraction and stabilization. Part 2 separately gives conditional Lyapunov descent and strict amplification. The canonical instantiation separately witnesses 2, 4, 6 and 216. HARD BOUNDARY: the four interface parameters are model inputs. Blind folding performance is a prospective EXP-LP-100 question."
     ],
     title := "PART 4 (MOD 100) — STRICTLY IRREDUCIBLE `MultiScaleLivingFoldingPackage` EFT-INTERFACE BRIDGE (`rung := 3`)",
     paper := "Foundation/Rung3_Biology/MultiScaleBlockRotorCoarseToFineFolding.lean (Module 100, Part 4)" }
