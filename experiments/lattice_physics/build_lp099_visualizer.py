@@ -254,14 +254,15 @@ function onSelectionChange() {
   render();
 }
 
-function project(pt, cx, cy, scale) {
+function project(pt, cx, cy, scale, maxR) {
   const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
   const cp = Math.cos(pitch), sp = Math.sin(pitch);
   const x1 = pt[0] * cyaw - pt[2] * syaw;
   const z1 = pt[0] * syaw + pt[2] * cyaw;
   const y2 = pt[1] * cp - z1 * sp;
   const z2 = pt[1] * sp + z1 * cp;
-  const persp = 65.0 / (65.0 - z2);
+  const camDist = Math.max(45.0, 3.2 * maxR);
+  const persp = camDist / (camDist - z2);
   return { x: cx + x1 * scale * persp, y: cy - y2 * scale * persp, z: z2, s: persp };
 }
 
@@ -322,8 +323,8 @@ function render() {
   const scale = (Math.min(W, H) * 0.37 / maxR) * zoom;
   const cx = W * 0.5, cy = H * 0.52;
 
-  const pNat = nat.map(pt => project(pt, cx, cy, scale));
-  const pCur = coords.map(pt => project(pt, cx, cy, scale));
+  const pNat = nat.map(pt => project(pt, cx, cy, scale, maxR));
+  const pCur = coords.map(pt => project(pt, cx, cy, scale, maxR));
 
   // 1. Experimental RCSB PDB Ghost Backbone
   if (chkGhost.checked) {
