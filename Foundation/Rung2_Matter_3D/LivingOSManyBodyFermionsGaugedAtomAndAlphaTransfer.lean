@@ -601,11 +601,13 @@ theorem unsigned_transfer_exchange_penalty {N : ℕ} {Ω : Type*} [Fintype Ω] [
 
 /-- **NO-GO WALL #1 (Zero-Perron–Frobenius Bosonic Ground-State Selection):**
 for ANY real `S_N`-covariant transfer matrix `T` with uniform strictly positive floor `0 < m ≤ T x y`,
-EVERY maximal-eigenvalue eigenvector `v` of `T` MUST be strictly Bosonic (`S_N`-symmetric):
-`∀ σ, permMat σ *ᵥ v = v` (and `antisymProj *ᵥ v = 0` for `2 ≤ N`).
-(Honest scope: applies in the counting-space `ℓ²` norm to strictly positive entrywise real
-`S_N`-covariant kernels; disconnected spin blocks require restricting to an irreducible block or
-primitive positive power, and signed excited sectors still coexist.) -/
+EVERY eigenvector `v` of `T` whose real eigenvalue `lamMax` satisfies the global counting-`ℓ²`
+Rayleigh variational upper bound `hmax` (`∀ w, Re ⟨w, T w⟩ ≤ lamMax ‖w‖²` — e.g. any real symmetric
+strictly positive `S_N`-covariant kernel with maximal eigenvalue `lamMax`) MUST be strictly Bosonic
+(`S_N`-symmetric): `∀ σ, permMat σ *ᵥ v = v` (and `antisymProj *ᵥ v = 0` for `2 ≤ N`).
+(Honest scope: requires the explicit Rayleigh bound `hmax` in the counting-space `ℓ²` norm together
+with entrywise strict positivity and `S_N`-covariance; disconnected spin blocks require restricting
+to an irreducible block or primitive positive power, and signed excited sectors still coexist.) -/
 theorem unsigned_transfer_ground_state_is_bosonic {N : ℕ} {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
     (T : Matrix (Config N Ω) (Config N Ω) ℝ) {m : ℝ} (hm : 0 < m)
     (hT : ∀ x y, m ≤ T x y)
@@ -1001,8 +1003,10 @@ theorem general_car_fock_and_free_trace {M : ℕ} :
 
 /-! ### 2B. Exact Slater-Determinant Map `St(N, M) → Λ^N(ℂ^M)` & Cauchy–Binet Overlap -/
 
-/-- Exact normalized Slater-determinant embedding `St(N, M) → Λ^N(ℂ^M)`:
-`(slaterDet X)(i) = (1 / √(N!)) * det (fun p q => X (i p) q)`. -/
+/-- Exact normalized Slater-determinant map `St(N, M) → Λ^N(ℂ^M)`:
+`(slaterDet X)(i) = (1 / √(N!)) * det (fun p q => X (i p) q)`.
+(Not injective on raw `St(N, M)` because `slaterDet (X * Q) = det Q • slaterDet X`, so right `SU(N)`
+orbits map to the same normalized wavefunction; injectivity holds only modulo the quotient.) -/
 def slaterDet {M N : ℕ} (X : Matrix (Fin M) (Fin N) ℂ) (i : Fin N → Fin M) : ℂ :=
   ((Real.sqrt (N.factorial : ℝ) : ℝ) : ℂ)⁻¹ * (X.submatrix i id).det
 
@@ -3035,9 +3039,10 @@ theorem canonical_living_os_fermionic_atomic_substrate_bridge
 constructs a concrete `LivingOSFermionicAtomicBridgePackage S P` over `canonical_living_soliton_instantiation`
 (`r_lat = 6`), a Slater frame `X = !![1; 0] ∈ St(1, 2)`, nuclear charge `Z_site = ![0, 1]` giving
 nonzero neutral dipole `q = ![-1, +1]`, exact Thomson flux `f_* 0 = -1 ≠ 0`, strictly negative
-initial living `CliffordCLR` drift `K̇_0(0) < 0` (vs. Frozen `0`), strictly negative initial
-fixed-source free-energy derivative `U̇_live(0) < 0`, AND concrete filament bag bound
-`(1 / 8) * B_bag 6`! -/
+initial living `CliffordCLR` drift `K̇_0(0) < 0` (vs. Frozen `0`), an explicit initial-slope CLR
+trajectory `K_lin` with strictly negative fixed-source free-energy Lyapunov derivative `U̇_live(0) < 0`,
+AND a matching-source filament `filamentFlux [((0 : Fin 1), true)] (-1)` whose divergence equals `q`
+identically while satisfying the constructive `O(a²)` bag ceiling `(1 / 8) * B_bag 6`! -/
 theorem canonical_living_os_fermionic_atomic_instantiation :
     ∃ (S : SubstrateSpec) (P : LivingSolitonEmergencePackage S)
       (B : LivingOSFermionicAtomicBridgePackage S P),
@@ -3050,14 +3055,22 @@ theorem canonical_living_os_fermionic_atomic_instantiation :
       let q : Fin 2 → ℝ := fun v => Z_site v - (stiefelProj X v v).re
       let f_star : Fin 1 → ℝ := fun e => (4 * Real.pi / B.a_lat)⁻¹ * graphGrad src dst φ e
       let s_star : Fin 1 → ℝ := fun e => edgeStrain B.a_lat B.u_star (K_vac P.r_lat) (f_star e)
+      let K_lin : Fin 1 → ℝ → ℝ := fun e t =>
+        K_vac P.r_lat + t * clrDriftPlus S.η P.r_lat (1 - s_star e) (K_vac P.r_lat)
+      let f_fil : Fin 1 → ℝ := filamentFlux [((0 : Fin 1), true)] (-1)
       Xᴴ * X = 1 ∧
       (∑ v : Fin 2, Z_site v = (1 : ℝ)) ∧
       (∀ x, graphDiv src dst f_star x = q x) ∧
       f_star 0 = -1 ∧
       clrDriftPlus S.η P.r_lat (1 - s_star 0) (K_vac P.r_lat) < 0 ∧
+      HasDerivAt
+        (fun t => livingDielectricEnergy P.r_lat B.u_star (fun _ => B.a_lat ^ 3) s_star
+          (fun e => K_lin e t))
+        (-∑ e : Fin 1, B.a_lat ^ 3 * B.u_star * S.η * R_plus (K_vac P.r_lat) * (s_star e) ^ 2) 0 ∧
+      (-∑ e : Fin 1, B.a_lat ^ 3 * B.u_star * S.η * R_plus (K_vac P.r_lat) * (s_star e) ^ 2) < 0 ∧
       IsValidPath src dst 0 1 [((0 : Fin 1), true)] ∧
-      livingElectricEnergy P.r_lat B.a_lat B.u_star (filamentFlux [((0 : Fin 1), true)] 1) ≤
-        (1 / 8 : ℝ) * B_bag 6 := by
+      (∀ x, graphDiv src dst f_fil x = q x) ∧
+      livingElectricEnergy P.r_lat B.a_lat B.u_star f_fil ≤ (1 / 8 : ℝ) * B_bag 6 := by
   obtain ⟨S, P, hr6, _, _, _, _⟩ := canonical_living_soliton_instantiation
   let B : LivingOSFermionicAtomicBridgePackage S P :=
     { a_lat := 1 / 2
@@ -3069,37 +3082,58 @@ theorem canonical_living_os_fermionic_atomic_instantiation :
   let X : Matrix (Fin 2) (Fin 1) ℂ := Matrix.of fun i _ => if i = 0 then 1 else 0
   let Z_site : Fin 2 → ℝ := fun v => if v = 0 then 0 else 1
   let φ : Fin 2 → ℝ := fun v => if v = 0 then -(8 * Real.pi) else 0
+  let q : Fin 2 → ℝ := fun v => Z_site v - (stiefelProj X v v).re
+  let f_star : Fin 1 → ℝ := fun e => (4 * Real.pi / B.a_lat)⁻¹ * graphGrad src dst φ e
+  let s_star : Fin 1 → ℝ := fun e => edgeStrain B.a_lat B.u_star (K_vac P.r_lat) (f_star e)
+  let K_lin : Fin 1 → ℝ → ℝ := fun e t =>
+    K_vac P.r_lat + t * clrDriftPlus S.η P.r_lat (1 - s_star e) (K_vac P.r_lat)
   have hX : Xᴴ * X = 1 := by
     ext i j; fin_cases i; fin_cases j
     simp [X, Matrix.mul_apply, Matrix.conjTranspose_apply]
   have hZ : ∑ v : Fin 2, Z_site v = ((1 : ℕ) : ℝ) := by simp [Z_site, Fin.sum_univ_two]
-  have hf0 : (4 * Real.pi / B.a_lat)⁻¹ * graphGrad src dst φ 0 = -1 := by
-    dsimp [B, graphGrad, src, dst, φ]
+  have hf0 : f_star 0 = -1 := by
+    dsimp [f_star, B, graphGrad, src, dst, φ]
     have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
     field_simp [hpi]; ring
-  have hpois : ∀ x : Fin 2,
-      graphDiv src dst (fun e => (4 * Real.pi / B.a_lat)⁻¹ * graphGrad src dst φ e) x =
-        Z_site x - (stiefelProj X x x).re := by
+  have hpois : ∀ x : Fin 2, graphDiv src dst f_star x = q x := by
     intro x
     fin_cases x
-    · simp only [graphDiv, Fin.sum_univ_one, src, dst, hf0]
+    · simp only [graphDiv, Fin.sum_univ_one, src, dst, hf0, q]
       simp [Z_site, stiefelProj, X, Matrix.mul_apply, Matrix.conjTranspose_apply]
-    · simp only [graphDiv, Fin.sum_univ_one, src, dst, hf0]
+    · simp only [graphDiv, Fin.sum_univ_one, src, dst, hf0, q]
       simp [Z_site, stiefelProj, X, Matrix.mul_apply, Matrix.conjTranspose_apply]
   have hbridge := canonical_living_os_fermionic_atomic_substrate_bridge S P B
   have hpart1 := (hbridge.1 src dst X hX Z_site hZ).2 φ hpois
-  have hdrift_neg : clrDriftPlus S.η P.r_lat
-      (1 - edgeStrain B.a_lat B.u_star (K_vac P.r_lat)
-        ((4 * Real.pi / B.a_lat)⁻¹ * graphGrad src dst φ 0))
-      (K_vac P.r_lat) < 0 :=
-    (hpart1.2.1 0).2 (by dsimp only; rw [hf0]; norm_num)
+  have hdrift_neg : clrDriftPlus S.η P.r_lat (1 - s_star 0) (K_vac P.r_lat) < 0 :=
+    (hpart1.2.1 0).2 (by change f_star 0 ≠ 0; rw [hf0]; norm_num)
+  have hK0 : ∀ e : Fin 1, K_lin e 0 = K_vac P.r_lat := fun e => by simp [K_lin]
+  have hKode : ∀ e : Fin 1,
+      HasDerivAt (K_lin e) (clrDriftPlus S.η P.r_lat (1 - s_star e) (K_lin e 0)) 0 := by
+    intro e
+    rw [hK0 e]
+    have h1 := (hasDerivAt_const (0 : ℝ) (K_vac P.r_lat)).add
+      ((hasDerivAt_id (0 : ℝ)).mul_const (clrDriftPlus S.η P.r_lat (1 - s_star e) (K_vac P.r_lat)))
+    convert h1 using 1
+    ring
+  have hlyap := hpart1.2.2 K_lin hK0 hKode
+  have hlyap_neg :
+      (-∑ e : Fin 1, B.a_lat ^ 3 * B.u_star * S.η * R_plus (K_vac P.r_lat) * (s_star e) ^ 2) < 0 :=
+    hlyap.2.2 ⟨0, by change f_star 0 ≠ 0; rw [hf0]; norm_num⟩
   have hpath : IsValidPath src dst 0 1 [((0 : Fin 1), true)] :=
     IsValidPath.cons (v₁ := 1) rfl rfl (IsValidPath.nil 1)
-  have hbag := (hbridge.2.1 src dst 1 hpath (1 / 2) (by dsimp [B]; norm_num)).2.2
+  have hfil := hbridge.2.1 src dst (-1) hpath (1 / 2) (by dsimp [B]; norm_num)
+  have hfil_div : ∀ x : Fin 2,
+      graphDiv src dst (filamentFlux [((0 : Fin 1), true)] (-1)) x = q x := by
+    intro x
+    rw [hfil.1 x]
+    fin_cases x <;>
+      simp [dipoleCharge, q, Z_site, stiefelProj, X, Matrix.mul_apply, Matrix.conjTranspose_apply]
+  have hbag := hfil.2.2
   have hbag_eval : (1 / 2 : ℝ) * B.u_star * B_bag P.r_lat * B.a_lat ^ 2 = (1 / 8 : ℝ) * B_bag 6 := by
     rw [hr6]; dsimp [B]; ring
   rw [hbag_eval] at hbag
-  exact ⟨S, P, B, hr6, rfl, rfl, hX, by simp only [Nat.cast_one] at hZ; exact hZ, hpois, hf0, hdrift_neg, hpath, hbag⟩
+  exact ⟨S, P, B, hr6, rfl, rfl, hX, by simp only [Nat.cast_one] at hZ; exact hZ,
+    hpois, hf0, hdrift_neg, hlyap.1, hlyap_neg, hpath, hfil_div, hbag⟩
 
 end RootedLivingOSAtomicBridge
 
@@ -3115,7 +3149,7 @@ def node_many_body_os_character_dichotomy_and_unsigned_no_go_law : NodeMeta :=
     imports := [
       "IMPORTED: Mod40.{osKernel, osForm, os_reflection_positivity_and_tensor_factorization}, Mathlib.{Equiv.Perm.isConj_swap, Equiv.Perm.swap_induction_on', Matrix.PosSemidef.conjTranspose_mul_mul_same}",
       "MODEL: N-particle product OS kernel osKernelN N lam f on Config N Omega = Fin N -> Omega, feature Gram matrix osFeatureMat, left unitary S_N permutation representation permMat, symmetric/antisymmetric orthogonal projectors symProj/antisymProj, and counting-space l^2 modulus wave absWave",
-      "SCOPE: proves exact N-particle OS reflection positivity, Gram isometry osForm = <A F, A G> (surjectivity onto full mode space requires a rank hypothesis), exact S_N commutation with osKernelN, exact S_N 1D-character dichotomy (N >= 2: every 1D character equals chi_+ = 1 or chi_- = sign; higher-dimensional irreps exist for N >= 3), Hermiticity/idempotence/mutual orthogonality/POS preservation of sectorProj, quantitative unsigned-transfer exchange penalty 2 m ||psi||^2 <= <|psi|, T |psi|> - Re <psi, T psi>, and zero-Perron-Frobenius Bosonic ground-state selection for every strictly positive real S_N-covariant transfer matrix T (No-Go Wall #1). Supporting Part 1 theorems proved separately: osFeatureMat_conjTranspose_mul, osForm_eq_feature_inner, osKernelN_apply_eq_prod, sectorProj_properties, absWave_sym_of_antisym, unsigned_transfer_exchange_penalty. HARD BOUNDARY: applies in counting l^2 norm to entrywise strictly positive S_N-covariant real kernels; disconnected spin blocks require restricting to an irreducible block or primitive positive power, signed excited sectors coexist, and physical selection of fermionic statistics (Grassmann grading or FR pi_1(Q_B) = Z_2 deck representation) remains an explicit structural input"
+      "SCOPE: proves exact N-particle OS reflection positivity, exact Gram factorization osForm = <A F, A G> (inducing a Hilbert-space isometry on the OS quotient by ker A, surjective onto the full mode space under a rank hypothesis), exact S_N commutation with osKernelN, exact S_N 1D-character dichotomy (N >= 2: every 1D character equals chi_+ = 1 or chi_- = sign; higher-dimensional irreps exist for N >= 3), Hermiticity/idempotence/mutual orthogonality/POS preservation of sectorProj, quantitative unsigned-transfer exchange penalty 2 m ||psi||^2 <= <|psi|, T |psi|> - Re <psi, T psi>, and zero-Perron-Frobenius Bosonic ground-state selection for every strictly positive real S_N-covariant transfer matrix T and eigenvector v whose eigenvalue lamMax satisfies the global counting-l^2 Rayleigh upper bound hmax (forall w, Re <w, T w> <= lamMax ||w||^2, e.g. real symmetric kernels; No-Go Wall #1). Supporting Part 1 theorems proved separately: osFeatureMat_conjTranspose_mul, osForm_eq_feature_inner, osKernelN_apply_eq_prod, sectorProj_properties, absWave_sym_of_antisym, unsigned_transfer_exchange_penalty. HARD BOUNDARY: applies in counting l^2 norm to entrywise strictly positive S_N-covariant real kernels satisfying the explicit Rayleigh variational bound hmax; disconnected spin blocks require restricting to an irreducible block or primitive positive power, signed excited sectors coexist, and physical selection of fermionic statistics (Grassmann grading or FR pi_1(Q_B) = Z_2 deck representation) remains an explicit structural input"
     ],
     title := "PART 1 (MOD 97) — MANY-BODY OS REFLECTION POSITIVITY, `S_N` 1D-CHARACTER DICHOTOMY & UNSIGNED-BOSONIC TRANSFER NO-GO WALL",
     paper := "Foundation/Rung2_Matter_3D/LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.lean (Module 97, Part 1)" }
@@ -3125,7 +3159,7 @@ def node_general_car_slater_condon_module95_recovery_and_variational_law : NodeM
     rung := 2, kind := .proven, root := .mathematics,
     imports := [
       "IMPORTED: Mod86.{createOp, annihOp, numberOp}, Mod93.{E_clr, K_vac}, Mod94.{softeningExcess, softeningExcess_hasDerivAt, softeningExcess_deriv_nonneg, softeningExcess_deriv_pos}, Mod95.{realFrob, stiefelProj, electronicEnergy, stiefelMinEnergy, stiefelGroundMat, stiefel_ky_fan_lower_bound}, Mathlib.{Matrix.det_one_add_mul_comm, Matrix.det_updateRow_add, Finset.prod_one_add}",
-      "MODEL: general-M Jordan-Wigner CAR Fock space FockSpaceM M = Finset (Fin M) -> C, normalized Slater-determinant embedding slaterDet : St(N, M) -> Wave N (Fin M), many-body oneBodyOp h + twoBodyOp W, and induced Hartree-Fock linear operator hartreeFockL W",
+      "MODEL: general-M Jordan-Wigner CAR Fock space FockSpaceM M = Finset (Fin M) -> C, normalized Slater-determinant map slaterDet : St(N, M) -> Wave N (Fin M) (invariant on right SU(N) orbits, injective only modulo the corresponding quotient), many-body oneBodyOp h + twoBodyOp W, and induced Hartree-Fock linear operator hartreeFockL W",
       "SCOPE: proves exact general-M CAR anticommutators, adjointness createOpM_adjoint_annihOpM, M = 5 specialization matching Module 86, idempotent occupation exclusion N_k^2 = N_k, free second-quantized Fock trace sum_s prod_{k in s} mu_k = prod_k (1 + mu_k); exact antisymmetry, Pauli vanishing, M < N vanishing, U(N) determinant-phase covariance, and Cauchy-Binet/Lowdin overlap <slaterDet X, slaterDet Y> = det(X^H Y) (unit norm on St(N, M)); exact 1-body and 2-body Slater-Condon theorems via Weinstein-Aronszajn matrix-unit mixed differences recovering Module 95's electronicEnergy h (hartreeFockL W) X identically (with proven Hermiticity preservation and Frobenius self-adjointness of hartreeFockL W); Rayleigh-Ritz variational ceiling E_0 <= E_HF and exact non-interacting saturation at W = 0; plus separately proved living_unsubtracted_ordering_and_reference_subtracted_screening_sign establishing both unsubtracted E_clr <= K_vac s and reference-subtracted screening sign Delta U_net >= 0 (matching EXP-LP-095). Supporting Part 2 theorems proved separately: createOpM_five_eq_mod86, createOpM_adjoint_annihOpM, slaterDet_antisym_pauli_and_unitary_cov, slaterDet_norm_one_on_stiefel, slater_condon_one_body, slater_condon_two_body, rayleigh_ritz_ceiling_and_free_saturation, living_unsubtracted_ordering_and_reference_subtracted_screening_sign. HARD BOUNDARY: derives St(N, M) and Hartree-Fock conditionally within the antisymmetric sector; correlation energy E_corr = E_0 - E_HF <= 0 and nonlinear LSDA/Dirac-no-pair functionals remain outside single-Slater mean field"
     ],
     title := "PART 2 (MOD 97) — GENERAL-`M` CAR FOCK SPACE, EXACT 1-BODY & 2-BODY SLATER–CONDON RECOVERY OF MODULE 95 & VARIATIONAL BOUNDS",
@@ -3137,7 +3171,7 @@ def node_compact_u1_thomson_flux_nogo_and_dirac_doublers_law : NodeMeta :=
     imports := [
       "IMPORTED: CliffordMotherPrimitive.{traceCl02, complexToCl02, cliffordBond, cliffordBond_cl02_eq_matrixBond}, Mod40.{IsValidPath, stepSrc, stepDst}, Mod93.{E_clr, E_clr_zero, E_clr_bounds, E_clr_concaveOn, K_vac, K_eq, K_eq_continuous, B_bag}, Mod94.{softeningExcess, softeningExcess_zero, softeningExcess_nonneg, softeningExcess_hasDerivAt}",
       "MODEL: compact U(1) covariant hopping bond u1CovariantBond descending directly from cliffordBond traceCl02, Wilson path holonomy u1WilsonPath, discrete graph divergence/gradient (graphDiv, graphGrad), fixed-positive-dielectric Thomson energy thomsonEnergy R f, unrestricted living electric energy livingElectricEnergy r a uStar f, 1D filament flux filamentFlux p Q, 3D lattice Laplacian symbol latLaplacianSymbol, and 3D Brillouin-zone corner Dirac/Wilson symbols",
-      "SCOPE: proves exact U(1) specialization and local U(1)^V gauge invariance of covariant hopping and Wilson holonomies; exact discrete summation by parts and closed-graph global neutrality sum_x (B f)_x = 0; exact fixed-positive-dielectric Thomson variational principle (uniqueness of optimal flux f_* and dual energy (1/2) sum q_x phi_x); No-Go Wall #2 (unrestricted living electric flux-concentration obstruction: routing charge Q along a 1D edge path p of length p.length * a <= C satisfies exact discrete Gauss's law while costing <= C u_* B_bag a^2 -> 0 as a -> 0); exact 3D lattice Laplacian plane-wave continuum limit latLaplacianSymbol a k -> ||k||^2 contrasted with smooth ungauged shared-K_e O(a^2) overlap attenuation (proved in frozen_coulomb_symbol_persistence_vs_ungauged_a_sq); and exact 3D naive lattice Dirac 8-corner doubling vs. Wilson-Dirac 7-doubler mass lift >= 2 r_W. Supporting Part 3 theorems proved separately: u1_covariant_bond_and_wilson_gauge_invariance, graphDiv_adjoint_and_global_neutrality, fixed_dielectric_thomson_principle, graphDiv_filamentFlux, living_electric_flux_concentration_no_go, frozen_coulomb_symbol_persistence_vs_ungauged_a_sq, lattice_dirac_8_doublers_and_wilson_lift. HARD BOUNDARY: flux-concentration no-go applies to unrestricted equilibrium minimization with concentrated sources and bounded E_clr <= B_bag; continuum Coulomb persistence on a living lattice requires staying on the smooth unmelted branch or adding explicit UV regularization (gradient stiffness |nabla K|^2 or K_min > 0); full 3D interacting lattice Green-function convergence and finite-time dynamics are tested empirically in EXP-LP-097B1"
+      "SCOPE: proves exact U(1) specialization and local U(1)^V gauge invariance of covariant hopping and Wilson holonomies (proved for arbitrary complex links under unitary site transformations, specializing to compact unit-modulus U(1) links); exact discrete summation by parts and closed-graph global neutrality sum_x (B f)_x = 0; exact fixed-positive-dielectric Thomson variational principle (uniqueness of optimal flux f_* and dual energy (1/2) sum q_x phi_x); No-Go Wall #2 (unrestricted living electric flux-concentration obstruction: routing charge Q along a 1D edge path p of length p.length * a <= C satisfies exact discrete Gauss's law while costing <= C u_* B_bag a^2 -> 0 as a -> 0); exact 3D lattice Laplacian plane-wave continuum limit latLaplacianSymbol a k -> ||k||^2 (whose reciprocal gives 1 / ||k||^2 for k != 0 by continuity) contrasted with smooth ungauged shared-K_e O(a^2) overlap attenuation (proved in frozen_coulomb_symbol_persistence_vs_ungauged_a_sq); and exact 3D naive lattice Dirac 8-corner doubling vs. Wilson-Dirac 7-doubler mass lift >= 2 r_W. Supporting Part 3 theorems proved separately: u1_covariant_bond_and_wilson_gauge_invariance, graphDiv_adjoint_and_global_neutrality, fixed_dielectric_thomson_principle, graphDiv_filamentFlux, living_electric_flux_concentration_no_go, frozen_coulomb_symbol_persistence_vs_ungauged_a_sq, lattice_dirac_8_doublers_and_wilson_lift. HARD BOUNDARY: flux-concentration no-go applies to unrestricted equilibrium minimization with concentrated sources and bounded E_clr <= B_bag; continuum Coulomb persistence on a living lattice requires staying on the smooth unmelted branch or adding explicit UV regularization (gradient stiffness |nabla K|^2 or K_min > 0); full 3D interacting lattice Green-function convergence and finite-time dynamics are targeted by planned companion numerical experiments (EXP-LP-097B1)"
     ],
     title := "PART 3 (MOD 97) — COMPACT `U(1)` LIVING LATTICE GAUGE, THOMSON PRINCIPLE, FLUX-CONCENTRATION NO-GO WALL & WILSON–DIRAC DOUBLER LIFT",
     paper := "Foundation/Rung2_Matter_3D/LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.lean (Module 97, Part 3)" }
@@ -3148,7 +3182,7 @@ def node_relativistic_dirac1s_alpha_band_and_unit_scaling_law : NodeMeta :=
     imports := [
       "IMPORTED: Mathlib.{Real.hasDerivAt_sqrt, strictMonoOn_of_deriv_pos, exists_hasDerivAt_eq_slope}",
       "MODEL: exact rationalized relativistic Dirac 1s Hartree binding energy dirac1sHartree Z c = -Z^2 / (1 + sqrt(1 - (Z/c)^2)) for 0 < Z < c = alpha_EM^{-1}, rest-mass fraction dirac1sRestFrac, exact derivative dirac1sDeriv, and fixed physical electron rest-mass/Compton-length unit-conversion scaling",
-      "SCOPE: proves exact rationalization dirac1sHartree Z c = c^2 * dirac1sRestFrac Z c, strict deepening below non-relativistic -Z^2/2, exact HasDerivAt, strict monotonicity and strict concavity in c = alpha_EM^{-1} on (Z, infty), uniform interval Lipschitz bound on [c_lo, c_hi] controlled by dirac1sDeriv Z c_lo, and exact fixed-m_e c_phys^2 unit scaling (Ha(c) = m_phys / c^2, a_0(c) = c * lam_C, energy-density factor (m_phys / lam_C^3) / c^5). HARD BOUNDARY: applies to the exact hydrogenic 1s Dirac energy and dimensional unit-conversion algebra; many-electron ionization-energy monotonicity and Z = 1..118 shell topology across Paper 07D's locked alpha_EM^{-1} band are empirical tests in EXP-LP-097B2, and upstream Paper 07D matching retains PDG-conditioned inputs"
+      "SCOPE: proves exact rationalization dirac1sHartree Z c = c^2 * dirac1sRestFrac Z c, strict deepening below non-relativistic -Z^2/2, exact HasDerivAt, strict monotonicity and strict concavity in c = alpha_EM^{-1} on (Z, infty), uniform interval Lipschitz bound on [c_lo, c_hi] controlled by dirac1sDeriv Z c_lo, and exact fixed-m_e c_phys^2 unit scaling (Ha(c) = m_phys / c^2, a_0(c) = c * lam_C, energy-density factor (m_phys / lam_C^3) / c^5). HARD BOUNDARY: applies to the exact hydrogenic 1s Dirac energy and dimensional unit-conversion algebra; many-electron ionization-energy monotonicity and Z = 1..118 shell topology across Paper 07D's locked alpha_EM^{-1} band are targeted by planned companion numerical experiments (EXP-LP-097B2), and upstream Paper 07D matching retains PDG-conditioned inputs"
     ],
     title := "PART 4 (MOD 97) — EXACT RELATIVISTIC DIRAC `1s` `α_EM`-BAND MONOTONICITY, CONCAVITY, LIPSCHITZ BOUND & UNIT-CONVERSION SCALING",
     paper := "Foundation/Rung2_Matter_3D/LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.lean (Module 97, Part 4)" }
@@ -3159,7 +3193,7 @@ def node_canonical_living_os_fermionic_atomic_substrate_bridge : NodeMeta :=
     imports := [
       "IMPORTED: Mod62.{SubstrateSpec, canonicalSubstrate_exists}, Mod93.{LivingSolitonEmergencePackage, canonical_living_soliton_instantiation, R_plus, R_plus_bounds, phiPlusSlope, clrDriftPlus, clrDriftPlus_eq_mobility_form, K_eq_spec, K_vac, K_vac_pos, B_bag}, Mod94.{softeningExcess}, Mod95.{stiefelProj, livingDielectricEnergy, livingDielectricEnergy_clr_lyapunov}, Mod97.Parts1-3",
       "MODEL: strictly irreducible (2 own data / 2 own proof fields: a_lat > 0, u_star > 0) bridge package LivingOSFermionicAtomicBridgePackage S P wiring Rung-0 SubstrateSpec S and Rung-2.2 LivingSolitonEmergencePackage S into the Slater 1-RDM -> neutral site charge -> Thomson flux -> initial living CliffordCLR drift & free-energy Lyapunov descent -> simultaneous constructive O(a^2) flux-concentration bag obstruction -> reference-subtracted living screening shift chain",
-      "SCOPE: strictly zero-piggybacking, zero-dead-field rooted bridge (4/4 own fields strictly load-bearing, zero positivity echoes) deriving from (S, P, B): (1) exact Slater 1-RDM global charge neutrality sum_v q_v = 0, exact frozen-vacuum Thomson optimality for resistance 4 pi / a_lat, and exact strictly negative initial living CliffordCLR drift Kdot_e(0) = -S.eta * R_+(K_vac(P.r_lat)) * s_e(f_* e) < 0 whenever f_* e != 0 (vs. 0 on Frozen); (2) exact fixed-source living dielectric Lyapunov descent HasDerivAt U_live = -sum_e a_lat^3 u_star S.eta R_+(K_vac) s_e^2 < 0; (3) simultaneous constructive O(a^2) filament bag obstruction <= C u_star B_bag(P.r_lat) a_lat^2; and (4) exact signed reference-subtracted screening shift >= 0 (strictly > 0 under strict screening). Non-vacuity is constructively witnessed by canonical_living_os_fermionic_atomic_instantiation (r_lat = 6, a_lat = 1/2, u_star = 1, M = 2, N = 1 dipole with f_* 0 = -1 != 0, strictly negative living drift, and filament ceiling (1/8) B_bag 6). HARD BOUNDARY (eft_interface_bridged): conditional on fermionic exchange statistics (No-Go Wall #1) and unmelted/regularized living branch selection (No-Go Wall #2); physical electron correlation, relativistic no-pair reduction, nuclear tables beyond B = 4, and first-principles zero-PDG derivation of alpha_EM remain open frontiers tested numerically in EXP-LP-097"
+      "SCOPE: strictly zero-piggybacking, zero-dead-field rooted bridge (4/4 own fields strictly load-bearing, zero positivity echoes) deriving from (S, P, B): (1) exact Slater 1-RDM global charge neutrality sum_v q_v = 0, exact frozen-vacuum Thomson optimality for resistance 4 pi / a_lat, and exact initial living CliffordCLR drift Kdot_e(0) = -S.eta * R_+(K_vac(P.r_lat)) * s_e(f_* e) (< 0 whenever f_* e != 0, vs. 0 on Frozen); (2) exact fixed-source living dielectric Lyapunov descent HasDerivAt U_live = -sum_e a_lat^3 u_star S.eta R_+(K_vac) s_e^2 <= 0 unconditionally, with < 0 whenever exists e, f_* e != 0; (3) simultaneous constructive O(a^2) filament bag obstruction <= C u_star B_bag(P.r_lat) a_lat^2; and (4) exact signed reference-subtracted screening shift >= 0 (strictly > 0 under strict screening). Non-vacuity is constructively witnessed by canonical_living_os_fermionic_atomic_instantiation (r_lat = 6, a_lat = 1/2, u_star = 1, M = 2, N = 1 dipole with f_* 0 = -1 != 0, strictly negative living drift, explicit trajectory K_lin with strict Lyapunov descent Udot_live(0) < 0, and matching-source filament f_fil = filamentFlux [((0 : Fin 1), true)] (-1) satisfying graphDiv f_fil = q and bag ceiling (1/8) B_bag 6). HARD BOUNDARY (eft_interface_bridged): conditional on fermionic exchange statistics (No-Go Wall #1) and unmelted/regularized living branch selection (No-Go Wall #2); physical electron correlation, relativistic no-pair reduction, nuclear tables beyond B = 4, and first-principles zero-PDG derivation of alpha_EM remain open frontiers targeted by planned companion numerical experiments (EXP-LP-097)"
     ],
     title := "PART 5 (MOD 97) — STRICTLY IRREDUCIBLE `LivingOSFermionicAtomicBridgePackage` SUBSTRATE BRIDGE & DUAL NO-GO SYNTHESIS (`.rooted`, `eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.lean (Module 97, Part 5)" }
