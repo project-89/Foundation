@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2181,
+  "standalone_mathematics": 2185,
   "spine_law_strict": 444,
   "spine_conjunction_bundle": 142,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 37,
+  "eft_interface_bridged": 38,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2973,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 357,
+  {"total": 362,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 287,
+    "standalone_mathematics": 291,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 37,
+    "eft_interface_bridged": 38,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1292,7 +1292,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 357,
+ {"total": 362,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2962,6 +2962,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingMultiNucleonPlatonicSkyrmionsAndBindingClosure.platonic_point_group_orbit_selection_rules"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 7,
+    "title":
+    "PART 2 (MOD 95) — ELEMENTARY KY FAN BOSONIC-VS-STIEFEL PAULI SEPARATION & `SO(4)` VS. MADELUNG SHELL COUNTING",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingStiefelManifoldPeriodicTableAndCouplingAtlas.bosonic_collapse_vs_stiefel_pauli_and_shell_counting_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 9,
+    "title":
+    "PART 5 (MOD 95) — STRICTLY IRREDUCIBLE `LivingAtomicStiefelPackage` SUBSTRATE BRIDGE & NUCLEAR-TO-ATOMIC ERROR TRANSFER (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 9,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingStiefelManifoldPeriodicTableAndCouplingAtlas.canonical_living_atomic_stiefel_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 1 (MOD 95) — COMPLEX STIEFEL/GRASSMANN HORIZONTAL COHERENCE ASCENT & VARIATIONAL LIVING DIELECTRIC LYAPUNOV LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingStiefelManifoldPeriodicTableAndCouplingAtlas.complex_stiefel_ascent_and_living_dielectric_lyapunov_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 8,
+    "title":
+    "PART 3 (MOD 95) — `O(3)` MULTIPLET ISOTROPY, `O(4)` HADAMARD `sp³` QUARTET, TIME-REVERSAL IMBALANCE & MODULE 92 INTERVAL CLR DICHOTOMY",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingStiefelManifoldPeriodicTableAndCouplingAtlas.isotropy_sp3_quartet_time_reversal_and_clr_dichotomy_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 2,
+    "title":
+    "PART 4 (MOD 95) — VARIATIONAL NUCLEAR-TO-ATOMIC ERROR PROPAGATION LAW (`|δE_N| ≤ N δ`, `|δIE₁| ≤ (2N - 1) δ`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingStiefelManifoldPeriodicTableAndCouplingAtlas.variational_nuclear_to_atomic_error_propagation_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 4,
     "title":
@@ -5473,12 +5533,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 287,
+   "standalone_mathematics": 291,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 37,
+   "eft_interface_bridged": 38,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -5816,7 +5876,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3332,
+ "node_count": 3337,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -5989,6 +6049,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingMultiNucleonPlatonicSkyrmionsAndBindingClosure.canonical_living_multi_nucleon_substrate_bridge"},
+  {"total_conjuncts": 9,
+   "title":
+   "PART 5 (MOD 95) — STRICTLY IRREDUCIBLE `LivingAtomicStiefelPackage` SUBSTRATE BRIDGE & NUCLEAR-TO-ATOMIC ERROR TRANSFER (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 9,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingStiefelManifoldPeriodicTableAndCouplingAtlas.canonical_living_atomic_stiefel_substrate_bridge"},
   {"total_conjuncts": 11,
    "title":
    "PART 3 (MOD 88) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `LivingU1SequesteredVacuumPackage` MASTER BRIDGE (`.rooted`, `eft_interface_bridged`)",
