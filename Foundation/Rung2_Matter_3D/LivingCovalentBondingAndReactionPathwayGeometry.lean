@@ -853,15 +853,22 @@ lemma hlCoherence_strictMonoOn : StrictMonoOn hlCoherence (Set.Icc (0 : ℝ) 1) 
 - Four-electron `He₂` (`N_pair = 4`, `0 ≤ n_g ≤ 2`, `0 ≤ n_u`): `c_AB < 1/2` STRICTLY at ALL `R`!
 - Polarized two-electron triplet (`N_pair = 2`, `0 ≤ n_g ≤ 1`, `0 ≤ n_u`): `c_AB < 1/2` STRICTLY!
 - Minimal 2-orbital triplet `(1, 1)` and `He₂` `(2, 2)`: `c_AB = 0` AND `B^W = 0` identically!
-- Heitler–London singlet (`b = g(s)`): `c_AB = g(s)²`, `B^W = g(s)²`; at `s = 3/4`, `c_AB = 576/625 > 2/3`.
+- Heitler–London singlet (`n_g = (1+s)²/(1+s²)`, `n_u = (1-s)²/(1+s²)`, exact total occupation
+  `n_g + n_u = 2`, `0 ≤ n_u`, `n_g ≤ 2`, `(n_g - n_u)/2 = g(s)`): both `c_AB = g(s)²` AND
+  `B^W = g(s)²`; at `s = 3/4`, `c_AB = 576/625 > 2/3`.
 - Dissociation limit: `|c_AB| ≤ 2s` for all `0 ≤ b ≤ 1`, so `s → 0⁺ ⟹ c_AB → 0` uniformly. -/
 theorem two_center_covalency_all_R_guarantees :
     (wibergTwoCenter 2 0 = 1 ∧
      (∀ α β : ℝ, wibergTwoCenter (2 * α ^ 2) (2 * β ^ 2) = (α ^ 2 - β ^ 2) ^ 2) ∧
      wibergTwoCenter 1 1 = 0 ∧
      wibergTwoCenter 2 2 = 0 ∧
-     ∀ s : ℝ, wibergTwoCenter (2 * (1 + s) / (1 + s ^ 2)) (2 * (1 - s) / (1 + s ^ 2)) =
-       (hlCoherence s) ^ 2) ∧
+     ∀ s : ℝ,
+       let n_g := (1 + s) ^ 2 / (1 + s ^ 2)
+       let n_u := (1 - s) ^ 2 / (1 + s ^ 2)
+       n_g + n_u = 2 ∧
+       (n_g - n_u) / 2 = hlCoherence s ∧
+       wibergTwoCenter n_g n_u = (hlCoherence s) ^ 2 ∧
+       (0 ≤ s → twoCenterMeasuredCoherence s n_g n_u 2 = (hlCoherence s) ^ 2)) ∧
     (∀ {s b : ℝ}, 0 ≤ s → s < 1 → 0 ≤ b → b ≤ 1 →
       0 ≤ twoCenterCoherence s b ∧ twoCenterCoherence s b < 1 ∧
       twoCenterCoherence s b ≤ 2 * s) ∧
@@ -878,9 +885,19 @@ theorem two_center_covalency_all_R_guarantees :
   · intro α β; unfold wibergTwoCenter; ring
   · unfold wibergTwoCenter; norm_num
   · unfold wibergTwoCenter; norm_num
-  · intro s; unfold wibergTwoCenter hlCoherence
+  · intro s n_g n_u
     have hden : (1 + s ^ 2 : ℝ) ≠ 0 := by positivity
-    field_simp [hden]; ring
+    have hsum : n_g + n_u = 2 := by dsimp [n_g, n_u]; field_simp [hden]; ring
+    have hdiff : (n_g - n_u) / 2 = hlCoherence s := by
+      dsimp [n_g, n_u]; unfold hlCoherence; field_simp [hden]; ring
+    have hwib : wibergTwoCenter n_g n_u = (hlCoherence s) ^ 2 := by
+      unfold wibergTwoCenter; rw [hdiff]
+    refine ⟨hsum, hdiff, hwib, fun hs0 => ?_⟩
+    unfold twoCenterMeasuredCoherence twoCenterCoherence
+    have hsub : n_g - n_u = 2 * hlCoherence s := by linarith
+    have hnn : 0 ≤ n_g - n_u := by
+      rw [hsub]; unfold hlCoherence; positivity
+    rw [max_eq_left hnn, hdiff]; ring
   · intro s b hs0 hs1 hb0 hb1
     obtain ⟨hg0, hg1⟩ := hlCoherence_bounds hs0 hs1
     refine ⟨mul_nonneg hg0 hb0, ?_, ?_⟩
@@ -920,13 +937,20 @@ theorem two_center_covalency_all_R_guarantees :
   · unfold twoCenterCoherence hlCoherence
     norm_num
 
-/-- Exact 2-state even-singlet CI stabilization, Heitler–London exchange splitting, 4-electron
-one-body Pauli wall, and short-range nuclear-repulsion Coulomb lower bound. -/
+/-- Exact 2-state even-singlet CI stabilization (including explicit derivation of the ground
+eigenvector occupation imbalance `2 α² - 2 β² = 2 (B - A) / D > 0` from any normalized eigenstate
+of `[[A, V], [V, B]]`), Heitler–London exchange splitting, 4-electron one-body Pauli wall, and
+short-range divergence of the analytic Coulomb lower-bound expression
+`Z_A Z_B / R - N (Z_A + Z_B)² / 2 → +∞` as `R → 0⁺` (which bounds the molecular Coulomb energy from
+below once the external hydrogenic kinetic-plus-attraction lower bound is supplied). -/
 theorem two_center_ci_hl_pauli_and_coulomb_wall :
     (∀ {A B V T : ℝ}, A < B → V ≠ 0 →
       let D := Real.sqrt ((B - A) ^ 2 + 4 * V ^ 2)
       let E_minus := (A + B - D) / 2
-      E_minus < A ∧ 0 < 2 * (B - A) / D ∧ (A < T → E_minus < T)) ∧
+      E_minus < A ∧ 0 < 2 * (B - A) / D ∧ (A < T → E_minus < T) ∧
+      (∀ α β : ℝ, α ^ 2 + β ^ 2 = 1 →
+        A * α + V * β = E_minus * α → V * α + B * β = E_minus * β →
+        2 * α ^ 2 - 2 * β ^ 2 = 2 * (B - A) / D)) ∧
     (∀ {s H_d H_x : ℝ}, 0 ≤ s → s < 1 →
       (H_d - H_x) / (1 - s ^ 2) - (H_d + H_x) / (1 + s ^ 2) =
         2 * (s ^ 2 * H_d - H_x) / (1 - s ^ 4) ∧
@@ -944,7 +968,23 @@ theorem two_center_ci_hl_pauli_and_coulomb_wall :
         _ < D := Real.sqrt_lt_sqrt (sq_nonneg _) (by linarith)
     have hDpos : 0 < D := lt_trans hBA hDgt
     have hEm : E_minus < A := by dsimp [E_minus]; linarith
-    refine ⟨hEm, div_pos (by linarith) hDpos, fun hAT => lt_trans hEm hAT⟩
+    refine ⟨hEm, div_pos (by linarith) hDpos, fun hAT => lt_trans hEm hAT, ?_⟩
+    intro α β hnorm he1 he2
+    have hsub : B * β ^ 2 - A * α ^ 2 = E_minus * (β ^ 2 - α ^ 2) := by
+      have h1 : A * α ^ 2 + V * α * β = E_minus * α ^ 2 := by
+        calc A * α ^ 2 + V * α * β = (A * α + V * β) * α := by ring
+          _ = (E_minus * α) * α := by rw [he1]
+          _ = E_minus * α ^ 2 := by ring
+      have h2 : V * α * β + B * β ^ 2 = E_minus * β ^ 2 := by
+        calc V * α * β + B * β ^ 2 = (V * α + B * β) * β := by ring
+          _ = (E_minus * β) * β := by rw [he2]
+          _ = E_minus * β ^ 2 := by ring
+      linarith
+    have hmul : D * (α ^ 2 - β ^ 2) = B - A := by
+      dsimp [E_minus] at hsub
+      nlinarith [hnorm, hsub]
+    rw [eq_div_iff hDpos.ne']
+    linarith
   · intro s H_d H_x hs0 hs1
     have h1m : 0 < 1 - s ^ 2 := by nlinarith
     have h1p : 0 < 1 + s ^ 2 := by positivity
@@ -1329,7 +1369,11 @@ theorem two_center_pauli_covalency_and_clr_attraction_law :
       twoCenterMeasuredCoherence s 2 2 4 = 0) ∧
     (∀ {A B V T : ℝ}, A < B → V ≠ 0 →
       let D := Real.sqrt ((B - A) ^ 2 + 4 * V ^ 2)
-      (A + B - D) / 2 < A ∧ 0 < 2 * (B - A) / D ∧ (A < T → (A + B - D) / 2 < T)) ∧
+      let E_minus := (A + B - D) / 2
+      E_minus < A ∧ 0 < 2 * (B - A) / D ∧ (A < T → E_minus < T) ∧
+      (∀ α β : ℝ, α ^ 2 + β ^ 2 = 1 →
+        A * α + V * β = E_minus * α → V * α + B * β = E_minus * β →
+        2 * α ^ 2 - 2 * β ^ 2 = 2 * (B - A) / D)) ∧
     (∀ {ε_g ε_u : ℝ}, ε_g < ε_u → 0 < 2 * ε_g + 2 * ε_u - 4 * ε_g) ∧
     (∀ {η r c Kstar : ℝ}, 0 < η → 0 < r → 0 < c → 0 < Kstar →
       alignedCliffordCLR_U1 η r c Kstar = 0 →
@@ -2495,7 +2539,8 @@ lemma livingCovalentPackage_pos_bounds
 
 /-- **HEADLINE PART 5 (`.rooted`, `eft_interface_bridged`) — STRICTLY IRREDUCIBLE
 `LivingCovalentPackage` SUBSTRATE BRIDGE:**
-every field of `(S, P, N_nuc, A, C)` is load-bearing and exports:
+every field of `C : LivingCovalentPackage A` (2 data + 5 proof fields) is load-bearing over
+the inherited Rung-0/2.2/2.3/2.4 chain `(S, P, N_nuc, A)` and exports:
 1. Inherited Rung-0/2.2/2.3/2.4 living vacuum & certified nuclear-to-atomic error ceiling
    (`0 < S.η`, `0 < K_vac`, `0 < B_bag`, `0 ≤ derivedNuclearDeltaH A`);
 2. Physical nonempty two-center covalent ignition window `0 < C.sMin < 1`, `0 < C.bMin ≤ 1`
@@ -2629,7 +2674,11 @@ theorem hydrogen_dimer_B1_living_covalent_bridge
       (∃! K_U1 : ℝ, 0 < K_U1 ∧ alignedCliffordCLR_U1 S.η r_ext c K_U1 = 0 ∧
         ∀ K : ℝ → ℝ, (∀ t ≥ 0, 0 < K t) →
           (∀ t ≥ 0, HasDerivAt K (alignedCliffordCLR_U1 S.η r_ext c (K t)) t) →
-          Tendsto K atTop (nhds K_U1))) ∧
+          Tendsto K atTop (nhds K_U1)) ∧
+      (∃! K_SU2 : ℝ, 0 < K_SU2 ∧ alignedCliffordCLR_SU2 S.η r_ext c K_SU2 = 0 ∧
+        ∀ K : ℝ → ℝ, (∀ t ≥ 0, 0 < K t) →
+          (∀ t ≥ 0, HasDerivAt K (alignedCliffordCLR_SU2 S.η r_ext c (K t)) t) →
+          Tendsto K atTop (nhds K_SU2))) ∧
     (let γ_pauli := subcriticalDecayRate S.η r_ext (1 / 2 : ℝ);
       0 < γ_pauli ∧
       ∀ {s n_g n_u : ℝ}, 0 ≤ s → s < 1 → 0 ≤ n_g → n_g ≤ 1 → 0 ≤ n_u →
@@ -2675,10 +2724,17 @@ theorem hydrogen_dimer_B1_living_covalent_bridge
     have hc_lt1 : c < 1 :=
       (two_center_covalency_all_R_guarantees.2.1 (le_trans hs0 hs_ge) hs_lt
         (le_trans hb_pos.le hb_ge) hb_le).2.1
-    obtain ⟨K1, ⟨hK1p, hK1e⟩, hK1u⟩ := (hH.2 c hc_ge).1
-    exact ⟨hc_ge, hc_lt1, ⟨K1, ⟨hK1p, hK1e, fun K hKp hKd =>
-      (alignedCliffordCLR_U1_global_attraction S.h_η_pos hr (lt_of_lt_of_le hc_pos hc_ge)
-        hK1p hK1e K hKp hKd).2⟩, fun K' hK' => hK1u K' ⟨hK'.1, hK'.2.1⟩⟩⟩
+    obtain ⟨hU1_eu, hSU2_eu⟩ := hH.2 c hc_ge
+    obtain ⟨K1, ⟨hK1p, hK1e⟩, hK1u⟩ := hU1_eu
+    obtain ⟨K2, ⟨hK2p, hK2e⟩, hK2u⟩ := hSU2_eu
+    have hc_pos' : 0 < c := lt_of_lt_of_le hc_pos hc_ge
+    exact ⟨hc_ge, hc_lt1,
+      ⟨K1, ⟨hK1p, hK1e, fun K hKp hKd =>
+        (alignedCliffordCLR_U1_global_attraction S.h_η_pos hr hc_pos'
+          hK1p hK1e K hKp hKd).2⟩, fun K' hK' => hK1u K' ⟨hK'.1, hK'.2.1⟩⟩,
+      ⟨K2, ⟨hK2p, hK2e, fun K hKp hKd =>
+        (alignedCliffordCLR_SU2_global_attraction S.h_η_pos hr hc_pos'
+          hK2p hK2e K hKp hKd).2⟩, fun K' hK' => hK2u K' ⟨hK'.1, hK'.2.1⟩⟩⟩
   · dsimp only
     set γ_pauli := subcriticalDecayRate S.η r_ext (1 / 2 : ℝ)
     have hsub : (1 / 2 : ℝ) * r_ext < 4 := by linarith
@@ -2701,7 +2757,7 @@ theorem canonical_living_covalent_instantiation :
       (N_nuc : LivingMultiNucleonPackage S P)
       (A : LivingAtomicStiefelPackage S P N_nuc)
       (C : LivingCovalentPackage A),
-      A.r_ext = 6 ∧ C.sMin = 3 / 4 ∧ C.bMin = 9 / 10 ∧
+      A.r_ext = 6 ∧ A.c_open_lo = 5 / 6 ∧ C.sMin = 3 / 4 ∧ C.bMin = 9 / 10 ∧
       twoCenterCoherence C.sMin C.bMin = 108 / 125 ∧
       subcriticalDecayRate S.η A.r_ext (1 / 2 : ℝ) = S.η / 12 ∧
       0 < subcriticalDecayRate S.η A.r_ext (1 / 2 : ℝ) := by
@@ -2734,7 +2790,7 @@ theorem canonical_living_covalent_instantiation :
     dsimp [A_can, subcriticalDecayRate]; ring
   have hγp : 0 < subcriticalDecayRate S.η A_can.r_ext (1 / 2 : ℝ) := by
     rw [hγ]; exact div_pos S.h_η_pos (by norm_num)
-  exact ⟨S, P, N_nuc, A_can, C_can, rfl, rfl, rfl, hcoh, hγ, hγp⟩
+  exact ⟨S, P, N_nuc, A_can, C_can, rfl, rfl, rfl, rfl, hcoh, hγ, hγp⟩
 
 end CovalentSubstrateBridge
 
@@ -2750,7 +2806,7 @@ def node_lowdin_metric_stiefel_ascent_and_bond_gauge_law : NodeMeta :=
     imports := [
       "IMPORTED: Mod95.Part1.{realFrob, frobNormSq, stiefelProj, horizGrad, horizPrecondDir, electronicEnergy, fockOp, electronicEnergy_hasDerivAt, horizPrecond_dissipation_zero_iff_brillouin}, MolecularFieldGeometry.{sqNorm3_orth_invariant}",
       "MODEL: Hermitian positive-definite overlap metric S > 0 on C^{M x M}, constructive spectral Löwdin factors T = S^{1/2} and W = S^{-1/2}, generalized Stiefel constraint X^H S X = I_N, moving-basis metric transport X_tr = -(1/2) S^{-1} S' X, nonorthogonal Mayer index B^M_{AB} = Re Tr[(maskA (PS) maskB)(maskB (PS) maskA)], Löwdin-orthogonalized Wiberg index B^W_{AB} = ||maskA D maskB||_F^2 >= 0, and GHF Pauli-decomposed spin-resolved bond index B_0 + sum_{k=1}^3 B_k",
-      "SCOPE: proves exact Löwdin isometry X^H S X = I <-> (T X)^H (T X) = I, projector identities P S P = P, (P S)^2 = P S, D^2 = D, metric pairing isometry, constructive HasDerivAt generalized horizontal coherence ascent dE/dt = -2 <G, A^{-1} G>_F <= 0 (vanishing iff generalized Roothaan stationarity F X = S X (X^H F X) when A^{-1} > 0), exact moving-basis orthogonality differential X'^H S X + X^H S' X + X^H S X' = 0 with metric-transport restoration (proved in moving_basis_metric_transport_law), U(N) invariance of both Mayer and Wiberg indices (bond_order_unitary_invariance_and_nonneg), concrete S > 0 negative Mayer witness separating Mayer from nonnegative Wiberg, and exact O(3) spin-quantization-axis invariance of the GHF spin-resolved Wiberg bond index. HARD BOUNDARY: finite-basis electronic convergence and empirical molecular settling are tested in EXP-LP-096"
+      "SCOPE: proves exact Löwdin isometry X^H S X = I <-> (T X)^H (T X) = I, projector identities P S P = P, (P S)^2 = P S, D^2 = D, metric pairing isometry, constructive HasDerivAt generalized horizontal coherence ascent dE/dt = -2 <G, A^{-1} G>_F <= 0 (vanishing iff generalized Roothaan stationarity F X = S X (X^H F X) when A^{-1} > 0), exact moving-basis orthogonality differential X'^H S X + X^H S' X + X^H S X' = 0 with metric-transport restoration (proved in moving_basis_metric_transport_law), U(N) invariance of both Mayer and Wiberg indices (bond_order_unitary_invariance_and_nonneg), concrete S > 0 negative Mayer witness separating Mayer from nonnegative Wiberg, and exact O(3) spin-quantization-axis invariance of the GHF spin-resolved Wiberg bond index. HARD BOUNDARY: finite-basis electronic convergence and empirical molecular settling are targeted by the paired companion benchmark EXP-LP-096"
     ],
     title := "PART 1 (MOD 96) — GENERALIZED LÖWDIN STIEFEL COHERENCE ASCENT, MOVING-BASIS METRIC TRANSPORT & GAUGE-INVARIANT MAYER/WIBERG/GHF BOND LAW",
     paper := "Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean (Module 96, Part 1)" }
@@ -2760,8 +2816,8 @@ def node_two_center_pauli_covalency_and_clr_attraction_law : NodeMeta :=
     rung := 2, kind := .proven, root := .mathematics,
     imports := [
       "IMPORTED: Mod76.{R_U1, R_SU2, alignedCliffordCLR_U1, alignedCliffordCLR_SU2, R_U1_div_id_strictAntiOn, R_SU2_div_id_strictAntiOn}",
-      "MODEL: parameter-free two-center overlap coherence g(s) = 2s/(1+s^2), measured covalency c_AB = g(s) * max(n_g - n_u, 0) / N_pair, exact two-center Wiberg index ((n_g - n_u)/2)^2, 2x2 even-singlet CI block, Heitler-London singlet-triplet splitting, 4e one-body Pauli wall + nuclear repulsion lower bound, and Bregman/KL Lyapunov functional clrBregmanV K_* K = K - K_* - K_* log(K/K_*) for constant-c supercritical CliffordCLR",
-      "SCOPE: proves all-separation bounds for distinct centers (0 <= s < 1): 0 <= c_AB < 1 for general 0 <= b <= 1, strict c_AB < 1/2 for ALL 4-electron He_2 states (0 <= n_g <= 2) and ALL polarized 2-electron triplet states (0 <= n_g <= 1), exact c_AB = 0 and B^W = 0 for minimal triplet (1,1) and He_2 (2,2), c_AB = g(s)^2 for Heitler-London singlet (576/625 > 2/3 at s = 3/4), uniform dissociation c_AB <= 2s -> 0, exact 2-state CI stabilization E_- < A and n_g - n_u > 0, exact HL splitting sign condition E_S < E_T <-> s^2 H_d > H_x, 4e Pauli wall 2(eps_u - eps_g) > 0 and short-range Coulomb divergence as R -> 0+ (explicitly NOT claiming universal absence of weak physical He_2 dispersion binding), AND the NEW global asymptotic attraction theorem proving strict Bregman Lyapunov descent and Tendsto K atTop (nhds K_*) for EVERY global positive solution of constant-c supercritical U(1) and SU(2) CliffordCLR (noting K(0)=0, c*r=4, and time-varying c(t) exceptions). Supporting theorems proved separately: two_center_covalency_all_R_guarantees, two_center_ci_hl_pauli_and_coulomb_wall, alignedCliffordCLR_U1_global_attraction, alignedCliffordCLR_SU2_global_attraction. HARD BOUNDARY: physical multi-basis bonding curves and living-vs-frozen reaction feedback are empirical tests in EXP-LP-096"
+      "MODEL: parameter-free two-center overlap coherence g(s) = 2s/(1+s^2), measured covalency c_AB = g(s) * max(n_g - n_u, 0) / N_pair, exact two-center Wiberg index ((n_g - n_u)/2)^2, normalized Heitler-London occupations n_{g,u} = (1 +/- s)^2/(1 + s^2) (n_g + n_u = 2), 2x2 even-singlet CI block with explicit ground-eigenvector occupation imbalance, Heitler-London singlet-triplet splitting, 4e one-body Pauli wall + analytic short-range nuclear-repulsion expression Z_A Z_B / R - N(Z_A + Z_B)^2 / 2, and Bregman/KL Lyapunov functional clrBregmanV K_* K = K - K_* - K_* log(K/K_*) for constant-c supercritical CliffordCLR",
+      "SCOPE: proves all-separation bounds for distinct centers (0 <= s < 1): 0 <= c_AB < 1 for general 0 <= b <= 1, strict c_AB < 1/2 for ALL 4-electron He_2 states (0 <= n_g <= 2) and ALL polarized 2-electron triplet states (0 <= n_g <= 1), exact c_AB = 0 and B^W = 0 for minimal triplet (1,1) and He_2 (2,2), exact normalized Heitler-London occupations n_{g,u} = (1 +/- s)^2/(1+s^2) yielding n_g + n_u = 2 and c_AB = B^W = g(s)^2 (576/625 > 2/3 at s = 3/4), uniform dissociation c_AB <= 2s -> 0, exact 2-state CI stabilization E_- < A with explicit normalized-eigenvector proof 2 alpha^2 - 2 beta^2 = 2(B-A)/D > 0, exact HL splitting sign condition E_S < E_T <-> s^2 H_d > H_x, 4e Pauli wall 2(eps_u - eps_g) > 0 and divergence of the analytic Coulomb lower-bound expression Z_A Z_B / R - N(Z_A+Z_B)^2/2 -> +inf as R -> 0+ (explicitly NOT proving a molecular-energy inequality without an external hydrogenic bound and NOT claiming universal absence of weak physical He_2 dispersion binding), AND the NEW global asymptotic attraction theorem proving strict Bregman Lyapunov descent and Tendsto K atTop (nhds K_*) for EVERY global positive solution of constant-c supercritical U(1) and SU(2) CliffordCLR (noting K(0)=0, c*r=4, and time-varying c(t) exceptions). Supporting theorems proved separately: two_center_covalency_all_R_guarantees, two_center_ci_hl_pauli_and_coulomb_wall, alignedCliffordCLR_U1_global_attraction, alignedCliffordCLR_SU2_global_attraction. HARD BOUNDARY: physical multi-basis bonding curves and living-vs-frozen reaction feedback are prospective empirical tests targeted by EXP-LP-096"
     ],
     title := "PART 2 (MOD 96) — TWO-CENTER PAULI COVALENCY SEPARATION, CI/HL/PAULI WALL & GLOBAL `CliffordCLR` EQUILIBRIUM ATTRACTION LAW",
     paper := "Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean (Module 96, Part 2)" }
@@ -2772,7 +2828,7 @@ def node_continuous_corridor_rewiring_loop_and_saddle_law : NodeMeta :=
     imports := [
       "IMPORTED: Mod95.Part1.{realFrob, stiefelProj, electronicEnergy, fockOp, electronicEnergy_hasDerivAt}, Mod96.Part1.{moving_basis_metric_transport_law}",
       "MODEL: continuous reaction corridors a(s), b(s) on [0,1], complex 6-cycle pericyclic coherence loop W_6 = prod_{j=0}^5 z_j and multi-orbital matrix trace Tr(A_0 ... A_5), generalized stationary electronic energy with moving overlap S(t) and Pulay energy-weighted density W_E = X (X^H F X) X^H, and internal-coordinate symmetric Hessian H = H^T with one negative mode v and transverse positivity",
-      "SCOPE: proves interior crossover existence (IVT) and uniqueness under StrictAntiOn(a - b), exact weaker-corridor identity min(a,b) = (a+b-|a-b|)/2 <= (a+b)/2 attaining its maximum C/2 at crossover when a+b=C alongside explicit witness a=1-s, b=s refuting naive global nonincrease; local U(1) telescoping gauge invariance, orientation reversal W_6 -> star W_6, AM-GM bound ||W_6|| <= ((sum ||z_j||)/6)^6, and multi-orbital unitary trace invariance (pericyclic_loop6_gauge_reversal_and_amgm); constructive HasDerivAt generalized Hellmann-Feynman + Pulay derivative dE/dt = Re Tr(h' P) - Re Tr(W_E S') (generalized_hellmann_feynman_pulay_law); and coordinate-free exact index-1 saddle certification proving NO 2-dimensional negative-semidefinite subspace exists (index_one_saddle_law). HARD BOUNDARY: empirical CI-NEB saddle discovery, numerical Hessian index verification, and IRC connectivity across the 5-reaction ladder are tested in EXP-LP-096"
+      "SCOPE: proves interior crossover existence (IVT) and uniqueness under StrictAntiOn(a - b), exact weaker-corridor identity min(a,b) = (a+b-|a-b|)/2 <= (a+b)/2 attaining its maximum C/2 at crossover when a+b=C alongside explicit witness a=1-s, b=s refuting naive global nonincrease; local U(1) telescoping gauge invariance, orientation reversal W_6 -> star W_6, AM-GM bound ||W_6|| <= ((sum ||z_j||)/6)^6, and multi-orbital unitary trace invariance (pericyclic_loop6_gauge_reversal_and_amgm); constructive HasDerivAt generalized Hellmann-Feynman + Pulay derivative dE/dt = Re Tr(h' P) - Re Tr(W_E S') (generalized_hellmann_feynman_pulay_law); and coordinate-free exact index-1 saddle certification proving NO 2-dimensional negative-semidefinite subspace exists (index_one_saddle_law). HARD BOUNDARY: empirical CI-NEB saddle discovery, numerical Hessian index verification, and IRC connectivity across the 5-reaction ladder are prospective empirical targets for EXP-LP-096"
     ],
     title := "PART 3 (MOD 96) — CONTINUOUS CORRIDOR REWIRING, COMPLEX 6-CYCLE PERICYCLIC LOOP INVARIANT, PULAY GRADIENT & EXACT INDEX-1 SADDLE LAW",
     paper := "Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean (Module 96, Part 3)" }
@@ -2783,7 +2839,7 @@ def node_radial_form_factor_debye_E3_psd_and_transfer_law : NodeMeta :=
     imports := [
       "IMPORTED: MolecularFieldGeometry.{sqNorm3, sqDist3, sqNorm3_orth_invariant, sqDist3_orth_translate_invariant, orth_det_eq_one_or_neg_one}",
       "MODEL: unified finite nonnegative radial measure form factor f(mu, k) = integral sinc(k r) d mu(r), discrete Gauss-Legendre quadrature form factor quadFormFactor, and 3D molecular Debye scattering intensity debyeSpectrum R f k = sum_{a,b} f_a f_b sinc(k ||R_a - R_b||_2)",
-      "SCOPE: proves f(0) = Z, evenness f(-k) = f(k), bound |f(k)| <= Z for BOTH general finite nonnegative radial measures and discrete GL quadratures, exact L^1 quadrature stability |f_1(k) - f_2(k)| <= sum w_q |rho_1 - rho_2|, exact E(3) rigid-motion invariance of debyeSpectrum via MolecularFieldGeometry, ZERO-ASSUMPTION CONSTRUCTIVE 3D BALL-INTEGRAL PROOF OF DEBYE POSITIVITY 0 <= debyeSpectrum R f k for all k in R, all R, and all real f (via explicit Householder alignment in O(3), Fubini slice disk areas, exact antiderivative, and derivative J'(t) = 4 pi t^2 I(t) >= 0 from monotonicity of J), and exact molecular spectral transfer uncertainty ceiling |I(R,f,k) - I(R,g,k)| <= 2 (sum Z_a) (sum eps_a). HARD BOUNDARY: empirical 10-element R3D atomic radial settlements and Waasmaier-Kirfel comparisons are executed and audited in EXP-LP-096"
+      "SCOPE: proves f(0) = Z, evenness f(-k) = f(k), bound |f(k)| <= Z for BOTH general finite nonnegative radial measures and discrete GL quadratures, exact L^1 quadrature stability |f_1(k) - f_2(k)| <= sum w_q |rho_1 - rho_2|, exact E(3) rigid-motion invariance of debyeSpectrum via MolecularFieldGeometry, ZERO-ASSUMPTION CONSTRUCTIVE 3D BALL-INTEGRAL PROOF OF DEBYE POSITIVITY 0 <= debyeSpectrum R f k for all k in R, all R, and all real f (via explicit Householder alignment in O(3), Fubini slice disk areas, exact antiderivative, and derivative J'(t) = 4 pi t^2 I(t) >= 0 from monotonicity of J), and exact molecular spectral transfer uncertainty ceiling |I(R,f,k) - I(R,g,k)| <= 2 (sum Z_a) (sum eps_a). HARD BOUNDARY: empirical 10-element R3D atomic radial settlements and Waasmaier-Kirfel comparisons are prospective numerical targets for the companion benchmark EXP-LP-096"
     ],
     title := "PART 4 (MOD 96) — RADIAL-TO-DEBYE ATOMIC FORM-FACTOR LAW, `E(3)` INVARIANCE, CONSTRUCTIVE 3D DEBYE POSITIVITY & `L¹` SPECTRAL TRANSFER",
     paper := "Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean (Module 96, Part 4)" }
@@ -2794,7 +2850,7 @@ def node_canonical_living_covalent_bonding_substrate_bridge : NodeMeta :=
     imports := [
       "IMPORTED: Mod62.{SubstrateSpec}, Mod76.{alignedCliffordCLR_U1, alignedCliffordCLR_SU2}, Mod92.{subcriticalDecayRate}, Mod93.{LivingSolitonEmergencePackage, K_vac, B_bag}, Mod94.{LivingMultiNucleonPackage}, Mod95.{LivingAtomicStiefelPackage, derivedNuclearDeltaH, module92_interval_closed_vs_open_clr_dichotomy, canonical_living_atomic_stiefel_substrate_bridge, canonical_living_atomic_stiefel_instantiation, hydrogen_B1_living_atomic_transfer}, Mod96.Parts1-4",
       "MODEL: strictly irreducible (2 data / 5 proof fields) covalent bridge package LivingCovalentPackage A parametrizing physical distinct-center overlap floor sMin in [0, 1), bonding fraction floor bMin <= 1, supercritical open-margin c_open_lo * (1 + sMin^2) <= 2 * sMin * bMin, and uniform Pauli severing coordination ceiling A.r_ext < 8 over ANY Rung-0..2.4 chain (S, P, N_nuc, A)",
-      "SCOPE: strictly zero-piggybacking rooted bridge (every field of C strictly necessary) chaining Rung-0 SubstrateSpec S -> Rung-2.2/2.3/2.4 living vacuum & atomic error ceiling -> Rung-2.5 physical nonempty two-center covalent ignition window [sMin, 1) x [bMin, 1] with unique positive supercritical equilibrium K_* > 0 AND global asymptotic attraction (U(1) & SU(2)) -> uniform all-separation Pauli & inherited closed-shell exponential severing with positive rates gamma_pauli = S.eta*(2/r_ext - 1/4) > 0 and gamma_joint > 0 on [0, max c_closed_hi (1/2)] (covering all 4e He_2 and polarized 2e triplet states at every separation). Non-vacuity proved by canonical_living_covalent_instantiation (r_ext = 6, c_open_lo = 5/6, sMin = 3/4, bMin = 9/10, cMin = 108/125, gamma_pauli = S.eta/12), accompanied by separate B = 1 Hydrogen dimer theorem hydrogen_dimer_B1_living_covalent_bridge requiring no fictitious B >= 2 nuclear witness. HARD BOUNDARY (eft_interface_bridged): mapping settled multi-center densities to living corridor alignment c_AB and any reciprocal electronic-CLR coupling scale Lambda_e are external EFT hypotheses empirically tested in EXP-LP-096"
+      "SCOPE: strictly zero-piggybacking rooted bridge (every field of C strictly necessary) chaining Rung-0 SubstrateSpec S -> Rung-2.2/2.3/2.4 living vacuum & atomic error ceiling -> Rung-2.5 physical nonempty two-center covalent ignition window [sMin, 1) x [bMin, 1] with unique positive supercritical equilibrium K_* > 0 AND global asymptotic attraction (U(1) & SU(2)) -> uniform all-separation Pauli & inherited closed-shell exponential severing with positive rates gamma_pauli = S.eta*(2/r_ext - 1/4) > 0 and gamma_joint > 0 on [0, max c_closed_hi (1/2)] (covering all 4e He_2 and polarized 2e triplet states at every separation). Non-vacuity proved by canonical_living_covalent_instantiation (r_ext = 6, c_open_lo = 5/6, sMin = 3/4, bMin = 9/10, cMin = 108/125, gamma_pauli = S.eta/12), accompanied by separate B = 1 Hydrogen dimer theorem hydrogen_dimer_B1_living_covalent_bridge (exporting both U(1) and SU(2) supercritical equilibrium + global attraction) requiring no fictitious B >= 2 nuclear witness. HARD BOUNDARY (eft_interface_bridged): mapping settled multi-center densities to living corridor alignment c_AB and any reciprocal electronic-CLR coupling scale Lambda_e are external EFT hypotheses to be tested prospectively in EXP-LP-096"
     ],
     title := "PART 5 (MOD 96) — STRICTLY IRREDUCIBLE `LivingCovalentPackage` SUBSTRATE BRIDGE, `B = 1` HYDROGEN DIMER PATH & GLOBAL CLR ATTRACTION (`.rooted`, `eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean (Module 96, Part 5)" }
