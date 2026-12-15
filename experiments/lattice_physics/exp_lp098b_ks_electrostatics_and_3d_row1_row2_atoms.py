@@ -1072,8 +1072,8 @@ def run_b04_dynamical_clr_healing() -> Dict[str, Any]:
             d_norm = math.sqrt(float(np.sum(dx * dx) + np.sum(dy * dy) + np.sum(dz * dz)))
             if d_norm < 1e-10:
                 break
-            # Exact positivity-preserving exponential / adaptive-dt step along true CLR drift dK/dt:
-            # First find largest safe dt so K + dt * dK > 0.1 * K everywhere (no clipping!)
+            # Exact positivity-preserving safeguarded explicit Euler step along true CLR drift dK/dt:
+            # First find largest safe dt so K + dt * dK > 0 everywhere (no clipping!)
             dt = 0.8
             for K_b, d_b in ((Kx, dx), (Ky, dy), (Kz, dz)):
                 neg = d_b < 0.0
@@ -1122,7 +1122,8 @@ def run_b04_dynamical_clr_healing() -> Dict[str, Any]:
             "_K_final": (Kx, Ky, Kz), "_f_final": (fx, fy, fz),
         }
 
-    tr_vac = run_trajectory(K_VAC, max_steps=160)
+    # Use identical step cap for both vacuum and melted trajectories (symmetric budget!)
+    tr_vac = run_trajectory(K_VAC, max_steps=220)
     tr_melt = run_trajectory(1e-4, max_steps=220)
     K_diff_12 = max(float(np.max(np.abs(tr_vac["_K_final"][i] - tr_melt["_K_final"][i]))) for i in range(3))
     f_diff_12 = max(float(np.max(np.abs(tr_vac["_f_final"][i] - tr_melt["_f_final"][i]))) for i in range(3))
@@ -1718,10 +1719,23 @@ EXPECTED_OH = {
     1: (1, 0), 2: (2, 0), 3: (3, 0), 4: (4, 0), 5: (4, 1),
     6: (4, 2), 7: (4, 3), 8: (4, 4), 9: (4, 5), 10: (4, 6), 11: (5, 6),
 }
-HUND_SPIN_PARTITIONS = {
+EXPECTED_HUND_MS_PARTITIONS = {
     1: (1, 0), 2: (1, 1), 3: (2, 1), 4: (2, 2), 5: (3, 2),
     6: (4, 2), 7: (5, 2), 8: (5, 3), 9: (5, 4), 10: (5, 5), 11: (6, 5),
 }
+
+
+def feasible_ms_partitions(N_elec: int, max_extra_unpaired: int = 2) -> List[Tuple[int, int]]:
+    """
+    Algorithmic collinear M_S = (n_alpha - n_beta)/2 sector enumeration with zero element-specific hardcoding.
+    Enumerates from minimum-M_S paired sector n_lo = ceil(N/2) up to min(N, n_lo + max_extra_unpaired).
+    Note: collinear UHF (n_alpha, n_beta) populations probe M_S energy ordering (not pure S^2 eigenstates).
+    """
+    if N_elec <= 0:
+        return []
+    n_lo = (N_elec + 1) // 2
+    n_hi = min(N_elec, n_lo + max_extra_unpaired)
+    return [(na, N_elec - na) for na in range(n_lo, n_hi + 1)]
 
 
 def run_b06_tangent_fd_audit() -> Dict[str, Any]:
@@ -1748,120 +1762,170 @@ def run_b06_tangent_fd_audit() -> Dict[str, Any]:
 def run_b07_row1_row2_3d_atoms(workers: int = 2, quick: bool = False) -> Dict[str, Any]:
     """
     Gate B07: Blind 3D Cartesian Stiefel Hartree-Fock across ALL of Row 1 + Row 2 (H..Ne + Na):
-      1. Open-shell spin-partition tournament on B, C, N, O, F (equal budgets -> discovers Hund's rule!).
-      2. Full matched Frozen vs. Coupled KS Living sweep across H..Ne (N=24, L=12.0, u_*=50.0) + Na peak
-         comparison at matched spacing (N=28, L=14.0 for Ne & Na).
-      3. Odd/even grid parity check (N=23 vs N=24 on He, C, Ne) & finer heavy-row anchor (N=32 on C, O, Ne).
+      1. Algorithmic collinear M_S spin-partition tournament across ALL neutral (Z=1..10) & cation (Z=2..10)
+         atoms in BOTH Frozen and Coupled KS Living arms (equal budgets, strict convergence required on
+         EVERY ranked competitor; zero hardcoded element spin tables!). Neutral and cation ground states
+         are selected purely by minimum converged variational energy.
+      2. Matched-spacing odd-grid Ne vs Na peak comparison (N=29, L=14.0) in BOTH Frozen and Coupled KS
+         Living arms with algorithmic M_S selection.
+      3. Odd/even grid parity check (N=24 vs N=25 on He, C, Ne) & finer heavy-row anchor (N=31 on C, O, Ne).
     """
     # Primary odd-grid 1-site point nucleus preserves the sharp Coulomb s-wave nuclear cusp
     # (essential for 2s < 2p atomic shell ordering; even-grid 8-voxel flat-core control is explicitly
     # audited below to demonstrate the physical box-well 2s/2p inversion contrast!).
     N_main = 19 if quick else 25
     L_main = 12.0
-    max_it = 250 if quick else 350
+    max_it = 400 if quick else 650
     u_star_liv = 50.0  # resolvable coupled KS dielectric stress (K_max > K_vac, strictly unmelted)
 
-    # 1. Open-shell spin-partition comparison on B, C, N, O, F (Frozen, equal budgets!)
-    # Compare competing feasible partitions without hardcoding Hund's rule!
-    spin_candidates = {
-        5: [(3, 2), (4, 1)],           # B: doublet vs quartet
-        6: [(3, 3), (4, 2), (5, 1)],   # C: singlet vs triplet (Hund) vs quintet
-        7: [(4, 3), (5, 2)],           # N: doublet vs quartet (Hund)
-        8: [(4, 4), (5, 3)],           # O: singlet vs triplet (Hund)
-        9: [(5, 4), (6, 3)],           # F: doublet (Hund) vs quartet
-    }
-    spin_jobs = []
-    for Z_s, parts in spin_candidates.items():
-        for na, nb in parts:
-            spin_jobs.append((("spin", Z_s, na, nb), dict(
-                Z=Z_s, n_alpha=na, n_beta=nb, N_grid=N_main, L_box=L_main,
-                living_ks=False, seed=0, max_iter=max_it, tol=1e-6,
-            )))
-
-    # 2. Primary Row 1 + Row 2 neutral & cation jobs (Frozen & Coupled KS Living, matched starts & budgets!)
+    # 1. Primary Row 1 + Row 2 neutral & cation algorithmic M_S tournament (Frozen & Coupled KS Living!)
+    # Every feasible collinear M_S partition in feasible_ms_partitions(N) is solved with equal budgets!
     main_jobs = []
     for Z in range(1, 11):
-        na, nb = HUND_SPIN_PARTITIONS[Z]
         for liv in (False, True):
-            main_jobs.append((("N", Z, liv), dict(
-                Z=Z, n_alpha=na, n_beta=nb, N_grid=N_main, L_box=L_main,
-                living_ks=liv, u_star=u_star_liv, seed=0, max_iter=max_it, tol=1e-6,
-            )))
+            for na, nb in feasible_ms_partitions(Z, max_extra_unpaired=2):
+                main_jobs.append((("N", Z, liv, na, nb), dict(
+                    Z=Z, n_alpha=na, n_beta=nb, N_grid=N_main, L_box=L_main,
+                    living_ks=liv, u_star=u_star_liv, seed=0, max_iter=max_it, tol=1e-6,
+                )))
             if Z > 1:
-                c_na, c_nb = HUND_SPIN_PARTITIONS[Z - 1]
-                main_jobs.append((("C", Z, liv), dict(
-                    Z=Z, n_alpha=c_na, n_beta=c_nb, N_grid=N_main, L_box=L_main,
+                for c_na, c_nb in feasible_ms_partitions(Z - 1, max_extra_unpaired=2):
+                    main_jobs.append((("C", Z, liv, c_na, c_nb), dict(
+                        Z=Z, n_alpha=c_na, n_beta=c_nb, N_grid=N_main, L_box=L_main,
+                        living_ks=liv, u_star=u_star_liv, seed=0, max_iter=max_it, tol=1e-6,
+                    )))
+
+    # 2. Matched-spacing odd-grid Ne vs Na ionization peak check (L = 14.0, N = 29 -> same a ≈ 0.467!)
+    # Run BOTH Frozen AND Coupled KS Living with algorithmic M_S enumeration!
+    N_na = 23 if quick else 29
+    L_na = 14.0
+    na_jobs = []
+    for Z_b in (10, 11):
+        for liv in (False, True):
+            for na, nb in feasible_ms_partitions(Z_b, max_extra_unpaired=1):
+                na_jobs.append((("na_box", Z_b, "N", liv, na, nb), dict(
+                    Z=Z_b, n_alpha=na, n_beta=nb, N_grid=N_na, L_box=L_na,
+                    living_ks=liv, u_star=u_star_liv, seed=0, max_iter=max_it, tol=1e-6,
+                )))
+            for c_na, c_nb in feasible_ms_partitions(Z_b - 1, max_extra_unpaired=1):
+                na_jobs.append((("na_box", Z_b, "C", liv, c_na, c_nb), dict(
+                    Z=Z_b, n_alpha=c_na, n_beta=c_nb, N_grid=N_na, L_box=L_na,
                     living_ks=liv, u_star=u_star_liv, seed=0, max_iter=max_it, tol=1e-6,
                 )))
 
-    # 3. Matched-spacing odd-grid Ne vs Na ionization peak check (L = 14.0, N = 29 -> same a ≈ 0.467 as L=12, N=25!)
-    N_na = 23 if quick else 29
-    L_na = 14.0
-    na_jobs = [
-        (("na_box", 10, "N"), dict(Z=10, n_alpha=5, n_beta=5, N_grid=N_na, L_box=L_na, living_ks=False, seed=0, max_iter=max_it, tol=1e-6)),
-        (("na_box", 10, "C"), dict(Z=10, n_alpha=5, n_beta=4, N_grid=N_na, L_box=L_na, living_ks=False, seed=0, max_iter=max_it, tol=1e-6)),
-        (("na_box", 11, "N"), dict(Z=11, n_alpha=6, n_beta=5, N_grid=N_na, L_box=L_na, living_ks=False, seed=0, max_iter=max_it, tol=1e-6)),
-        (("na_box", 11, "C"), dict(Z=11, n_alpha=5, n_beta=5, N_grid=N_na, L_box=L_na, living_ks=False, seed=0, max_iter=max_it, tol=1e-6)),
-    ]
-
-    # 4. Odd vs even grid comparison (N_even = N_main - 1 on He, C, Ne) & finer heavy-row odd anchor (N_fine on C, O, Ne)
-    N_even = N_main - 1
-    N_fine = 25 if quick else 31
-    res_jobs = []
-    for Z_r in (2, 6, 10):
-        na, nb = HUND_SPIN_PARTITIONS[Z_r]
-        res_jobs.append((("even", Z_r), dict(Z=Z_r, n_alpha=na, n_beta=nb, N_grid=N_even, L_box=L_main, living_ks=False, seed=0, max_iter=max_it, tol=1e-6)))
-    for Z_r in (6, 8, 10):
-        na, nb = HUND_SPIN_PARTITIONS[Z_r]
-        res_jobs.append((("fine", Z_r), dict(Z=Z_r, n_alpha=na, n_beta=nb, N_grid=N_fine, L_box=L_main, living_ks=False, seed=0, max_iter=max_it, tol=1e-6)))
-
-    all_jobs = spin_jobs + main_jobs + na_jobs + res_jobs
+    # 3. Odd vs even grid comparison (N_even = N_main - 1 on He, C, Ne) & finer heavy-row odd anchor (N_fine on C, O, Ne)
+    # Uses the tournament-selected Frozen winner after main_jobs (or closed/open winning partitions on He/C/O/Ne)
+    all_stage1 = main_jobs + na_jobs
     raw: Dict[Any, Dict[str, Any]] = {}
     t_s = time.perf_counter()
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        futs = {ex.submit(_worker_settle, kw): key for key, kw in all_jobs}
+        futs = {ex.submit(_worker_settle, kw): key for key, kw in all_stage1}
         done = 0
         for fut in as_completed(futs):
             k = futs[fut]
             raw[k] = fut.result()
             done += 1
-            if done % 10 == 0 or done == len(all_jobs):
-                print(f"  [B07] {done}/{len(all_jobs)} 3D solves done ({time.perf_counter() - t_s:.1f}s)", flush=True)
+            if done % 15 == 0 or done == len(all_stage1):
+                print(f"  [B07-S1] {done}/{len(all_stage1)} 3D tournament solves done ({time.perf_counter() - t_s:.1f}s)", flush=True)
 
-    # Assemble open-shell Hund tournament results
-    spin_tournament = {}
-    hund_all_won = True
-    for Z_s, parts in spin_candidates.items():
+    # Select winning neutral & cation M_S partitions PURELY from converged tournament competitors!
+    def pick_winner(keys: List[Any]) -> Tuple[Dict[str, Any], List[Dict[str, Any]], bool]:
         entries = []
-        for na, nb in parts:
-            r = raw[("spin", Z_s, na, nb)]
-            entries.append({"n_alpha": na, "n_beta": nb, "E_tot": r["E_tot"], "res": r["res"],
-                            "oh_n_A1g": r["oh_n_A1g"], "oh_n_T1u": r["oh_n_T1u"]})
-        best = min(entries, key=lambda e: e["E_tot"])
-        expected = HUND_SPIN_PARTITIONS[Z_s]
-        won = (best["n_alpha"], best["n_beta"]) == expected
-        if not won:
-            hund_all_won = False
-        spin_tournament[SYM_ROW12[Z_s]] = {
-            "Z": Z_s, "candidates": entries, "winner": [best["n_alpha"], best["n_beta"]],
-            "expected_hund": list(expected), "matches_hund": won,
-        }
+        all_c = True
+        for k in keys:
+            r = raw[k]
+            if not r["converged"]:
+                all_c = False
+            entries.append({
+                "n_alpha": r["n_alpha"], "n_beta": r["n_beta"],
+                "M_S": 0.5 * (r["n_alpha"] - r["n_beta"]),
+                "E_tot": r["E_tot"], "res": r["res"], "iters": r["iters"],
+                "converged": r["converged"],
+                "oh_n_A1g": r["oh_n_A1g"], "oh_n_T1u": r["oh_n_T1u"],
+            })
+        conv_keys = [k for k in keys if raw[k]["converged"]]
+        pool = conv_keys if conv_keys else keys
+        best_k = min(pool, key=lambda kk: raw[kk]["E_tot"])
+        return raw[best_k], entries, all_c
 
-    # Assemble Row 1 + Row 2 elements table (Frozen vs Coupled KS Living)
+    # Assemble neutral & cation winners in BOTH Frozen and Coupled KS Living
+    winners_N: Dict[Tuple[int, bool], Dict[str, Any]] = {}
+    winners_C: Dict[Tuple[int, bool], Dict[str, Any]] = {}
+    spin_tournament_frozen: Dict[str, Any] = {}
+    spin_tournament_living: Dict[str, Any] = {}
+    all_competitors_conv = True
+    hund_all_won_frozen = True
+    hund_all_won_living = True
+
+    for Z in range(1, 11):
+        for liv in (False, True):
+            n_keys = [("N", Z, liv, na, nb) for na, nb in feasible_ms_partitions(Z, max_extra_unpaired=2)]
+            wN, entN, okN = pick_winner(n_keys)
+            winners_N[(Z, liv)] = wN
+            if not okN:
+                all_competitors_conv = False
+            exp_ms = EXPECTED_HUND_MS_PARTITIONS[Z]
+            won_ms = (wN["n_alpha"], wN["n_beta"]) == exp_ms
+            if Z in (5, 6, 7, 8, 9) and (not won_ms):
+                if liv:
+                    hund_all_won_living = False
+                else:
+                    hund_all_won_frozen = False
+            t_rec = {
+                "Z": Z, "candidates": entN,
+                "winner": [wN["n_alpha"], wN["n_beta"]],
+                "winner_M_S": 0.5 * (wN["n_alpha"] - wN["n_beta"]),
+                "expected_hund_ms": list(exp_ms),
+                "matches_hund_ms": won_ms,
+                "all_candidates_converged": okN,
+            }
+            if liv:
+                spin_tournament_living[SYM_ROW12[Z]] = t_rec
+            else:
+                spin_tournament_frozen[SYM_ROW12[Z]] = t_rec
+            if Z > 1:
+                c_keys = [("C", Z, liv, na, nb) for na, nb in feasible_ms_partitions(Z - 1, max_extra_unpaired=2)]
+                wC, _, okC = pick_winner(c_keys)
+                winners_C[(Z, liv)] = wC
+                if not okC:
+                    all_competitors_conv = False
+
+    # Stage 2: Odd vs even grid comparison & finer heavy-row odd anchor using tournament-selected M_S winners!
+    N_even = N_main - 1
+    N_fine = 25 if quick else 31
+    res_jobs = []
+    for Z_r in (2, 6, 10):
+        w_frz = winners_N[(Z_r, False)]
+        res_jobs.append((("even", Z_r), dict(
+            Z=Z_r, n_alpha=w_frz["n_alpha"], n_beta=w_frz["n_beta"],
+            N_grid=N_even, L_box=L_main, living_ks=False, seed=0, max_iter=max_it, tol=1e-6,
+        )))
+    for Z_r in (6, 8, 10):
+        w_frz = winners_N[(Z_r, False)]
+        res_jobs.append((("fine", Z_r), dict(
+            Z=Z_r, n_alpha=w_frz["n_alpha"], n_beta=w_frz["n_beta"],
+            N_grid=N_fine, L_box=L_main, living_ks=False, seed=0, max_iter=max_it, tol=1e-6,
+        )))
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(_worker_settle, kw): key for key, kw in res_jobs}
+        for fut in as_completed(futs):
+            raw[futs[fut]] = fut.result()
+
+    # Assemble Row 1 + Row 2 elements table (Frozen vs Coupled KS Living) strictly from tournament winners!
     elements = []
     all_oh_ok = True
     all_living_unmelted = True
-    all_conv = True
+    all_winners_conv = True
     for Z in range(1, 11):
-        nF = raw[("N", Z, False)]
-        nL = raw[("N", Z, True)]
+        nF = winners_N[(Z, False)]
+        nL = winners_N[(Z, True)]
         if Z == 1:
             ieF = -nF["E_tot"]
             ieL = -nL["E_tot"]
             cF_ok, cL_ok = True, True
         else:
-            cF = raw[("C", Z, False)]
-            cL = raw[("C", Z, True)]
+            cF = winners_C[(Z, False)]
+            cL = winners_C[(Z, True)]
             ieF = cF["E_tot"] - nF["E_tot"]
             ieL = cL["E_tot"] - nL["E_tot"]
             cF_ok, cL_ok = cF["converged"], cL["converged"]
@@ -1873,11 +1937,12 @@ def run_b07_row1_row2_3d_atoms(workers: int = 2, quick: bool = False) -> Dict[st
         if not (nL["K_min"] >= K_VAC - 1e-9 and nL["K_max"] > K_VAC + 1e-6):
             all_living_unmelted = False
         if not (nF["converged"] and nL["converged"] and cF_ok and cL_ok):
-            all_conv = False
+            all_winners_conv = False
         ref_e = EXACT_NR_HF_REF_HA[Z]
         elements.append({
             "Z": Z, "symbol": SYM_ROW12[Z],
-            "spin_partition": list(HUND_SPIN_PARTITIONS[Z]),
+            "spin_partition_frozen": [nF["n_alpha"], nF["n_beta"]],
+            "spin_partition_living": [nL["n_alpha"], nL["n_beta"]],
             "E_frozen_Ha": nF["E_tot"], "E_living_ks_Ha": nL["E_tot"],
             "dE_living_minus_frozen_Ha": nL["E_tot"] - nF["E_tot"],
             "dU_ks_Ha": nL["dU_ks"], "K_min_living": nL["K_min"], "K_max_living": nL["K_max"],
@@ -1892,24 +1957,51 @@ def run_b07_row1_row2_3d_atoms(workers: int = 2, quick: bool = False) -> Dict[st
             "iters_frozen": nF["iters"], "iters_living": nL["iters"],
         })
 
-    # Matched-box Ne vs Na peak & Na 3s^1 O_h check
-    ne_N_b = raw[("na_box", 10, "N")]; ne_C_b = raw[("na_box", 10, "C")]
-    na_N_b = raw[("na_box", 11, "N")]; na_C_b = raw[("na_box", 11, "C")]
-    ie_ne_box = ne_C_b["E_tot"] - ne_N_b["E_tot"]
-    ie_na_box = na_C_b["E_tot"] - na_N_b["E_tot"]
-    na_shell_ok = (abs(na_N_b["oh_n_A1g"] - 5.0) < 0.08 and abs(na_N_b["oh_n_T1u"] - 6.0) < 0.08)
+    # Matched-box Ne vs Na peak & Na 3s^1 O_h check in BOTH Frozen AND Coupled KS Living!
+    na_box_out: Dict[str, Any] = {"N_grid": N_na, "L_box": L_na, "a": L_na / (N_na + 1)}
+    na_shell_ok = True
+    ne_gt_na_ok = True
+    for liv in (False, True):
+        lbl = "living" if liv else "frozen"
+        ne_N, _, ok1 = pick_winner([("na_box", 10, "N", liv, na, nb) for na, nb in feasible_ms_partitions(10, 1)])
+        ne_C, _, ok2 = pick_winner([("na_box", 10, "C", liv, na, nb) for na, nb in feasible_ms_partitions(9, 1)])
+        na_N, _, ok3 = pick_winner([("na_box", 11, "N", liv, na, nb) for na, nb in feasible_ms_partitions(11, 1)])
+        na_C, _, ok4 = pick_winner([("na_box", 11, "C", liv, na, nb) for na, nb in feasible_ms_partitions(10, 1)])
+        if not (ok1 and ok2 and ok3 and ok4):
+            all_competitors_conv = False
+        ie_ne_b = ne_C["E_tot"] - ne_N["E_tot"]
+        ie_na_b = na_C["E_tot"] - na_N["E_tot"]
+        sh_ok = (abs(na_N["oh_n_A1g"] - 5.0) < 0.08 and abs(na_N["oh_n_T1u"] - 6.0) < 0.08)
+        if not sh_ok:
+            na_shell_ok = False
+        if not (ie_ne_b > ie_na_b):
+            ne_gt_na_ok = False
+        if liv and not (na_N["K_min"] >= K_VAC - 1e-9 and na_N["K_max"] > K_VAC + 1e-6):
+            all_living_unmelted = False
+        na_box_out[lbl] = {
+            "IE1_Ne_Ha": ie_ne_b, "IE1_Na_Ha": ie_na_b,
+            "IE1_Ne_eV": ie_ne_b * 27.211386245988, "IE1_Na_eV": ie_na_b * 27.211386245988,
+            "Ne_winner": [ne_N["n_alpha"], ne_N["n_beta"]],
+            "Na_winner": [na_N["n_alpha"], na_N["n_beta"]],
+            "Na_oh_n_A1g": na_N["oh_n_A1g"], "Na_oh_n_T1u": na_N["oh_n_T1u"],
+            "Na_3s1_shell_ok": sh_ok,
+        }
 
-    # Check shell peaks: He peak (He > H and He > Li) AND Ne peak (Ne > F and Ne > Na)
-    ie_by_z = {e["Z"]: e["IE1_frozen_Ha"] for e in elements}
-    he_peak_ok = (ie_by_z[2] > ie_by_z[1] and ie_by_z[2] > ie_by_z[3])
-    ne_peak_ok = (ie_by_z[10] > ie_by_z[9] and ie_ne_box > ie_na_box)
+    # Check shell peaks in BOTH Frozen & Living: He peak (He > H and He > Li) AND Ne peak (Ne > F and Ne > Na)
+    ie_f_by_z = {e["Z"]: e["IE1_frozen_Ha"] for e in elements}
+    ie_l_by_z = {e["Z"]: e["IE1_living_ks_Ha"] for e in elements}
+    he_peak_ok = (
+        ie_f_by_z[2] > ie_f_by_z[1] and ie_f_by_z[2] > ie_f_by_z[3]
+        and ie_l_by_z[2] > ie_l_by_z[1] and ie_l_by_z[2] > ie_l_by_z[3]
+    )
+    ne_peak_ok = (ie_f_by_z[10] > ie_f_by_z[9] and ie_l_by_z[10] > ie_l_by_z[9] and ne_gt_na_ok)
 
     # Odd/even & finer heavy-row resolution audit
     resolution_audit = {
         "core_resolution_disclosure": (
             "On a uniform 3D Cartesian lattice with a ~ 0.39-0.47 a_0, Z*a > 1 for Z >= 3 "
             "(1s radius 1/Z = 0.10 a_0 for Ne). Odd-grid 1-site point nuclei preserve the sharp "
-            "Coulomb s-wave cusp required for 2s < 2p atomic shell ordering, Hund's rule, and "
+            "Coulomb s-wave cusp required for 2s < 2p atomic shell ordering, Hund M_S ordering, and "
             "periodic ionization peaks, while exhibiting expected uniform-grid Watson 1-site core "
             "over-binding until a << 1/(2Z). Even-grid 8-voxel flat-core nuclei conversely under-bind "
             "and can invert 2s/2p on coarse grids. Shell topology emergence is therefore audited "
@@ -1917,19 +2009,19 @@ def run_b07_row1_row2_3d_atoms(workers: int = 2, quick: bool = False) -> Dict[st
         ),
         "odd_vs_even": {
             SYM_ROW12[Z_r]: {
-                "N_odd_1site": N_main, "E_odd_1site": raw[("N", Z_r, False)]["E_tot"],
+                "N_odd_1site": N_main, "E_odd_1site": winners_N[(Z_r, False)]["E_tot"],
                 "N_even_8cell": N_even, "E_even_8cell": raw[("even", Z_r)]["E_tot"],
-                "oh_odd_1site": [raw[("N", Z_r, False)]["oh_n_A1g"], raw[("N", Z_r, False)]["oh_n_T1u"]],
+                "oh_odd_1site": [winners_N[(Z_r, False)]["oh_n_A1g"], winners_N[(Z_r, False)]["oh_n_T1u"]],
                 "oh_even_8cell": [raw[("even", Z_r)]["oh_n_A1g"], raw[("even", Z_r)]["oh_n_T1u"]],
             }
             for Z_r in (2, 6, 10)
         },
         "fine_heavy_row_anchor": {
             SYM_ROW12[Z_r]: {
-                "N_coarse": N_main, "a_coarse": L_main / (N_main + 1), "E_coarse": raw[("N", Z_r, False)]["E_tot"],
+                "N_coarse": N_main, "a_coarse": L_main / (N_main + 1), "E_coarse": winners_N[(Z_r, False)]["E_tot"],
                 "N_fine": N_fine, "a_fine": L_main / (N_fine + 1), "E_fine": raw[("fine", Z_r)]["E_tot"],
                 "exact_cont_nr_hf_Ha": EXACT_NR_HF_REF_HA[Z_r],
-                "rel_err_coarse": abs(raw[("N", Z_r, False)]["E_tot"] - EXACT_NR_HF_REF_HA[Z_r]) / abs(EXACT_NR_HF_REF_HA[Z_r]),
+                "rel_err_coarse": abs(winners_N[(Z_r, False)]["E_tot"] - EXACT_NR_HF_REF_HA[Z_r]) / abs(EXACT_NR_HF_REF_HA[Z_r]),
                 "rel_err_fine": abs(raw[("fine", Z_r)]["E_tot"] - EXACT_NR_HF_REF_HA[Z_r]) / abs(EXACT_NR_HF_REF_HA[Z_r]),
                 "oh_fine": [raw[("fine", Z_r)]["oh_n_A1g"], raw[("fine", Z_r)]["oh_n_T1u"]],
             }
@@ -1937,6 +2029,8 @@ def run_b07_row1_row2_3d_atoms(workers: int = 2, quick: bool = False) -> Dict[st
         },
     }
 
+    all_conv = bool(all_winners_conv and all_competitors_conv)
+    hund_all_won = bool(hund_all_won_frozen and hund_all_won_living)
     gate_b07 = (
         all_conv
         and all_oh_ok
@@ -1949,20 +2043,26 @@ def run_b07_row1_row2_3d_atoms(workers: int = 2, quick: bool = False) -> Dict[st
     return {
         "N_grid_main": N_main, "L_box_main": L_main, "a_main": L_main / (N_main + 1),
         "u_star_living": u_star_liv,
-        "spin_partition_tournament": spin_tournament,
+        "spin_selection_note": (
+            "All neutral (Z=1..10), cation (Z=2..10), and matched-box Ne/Na spin partitions are selected "
+            "purely by minimum converged variational energy across algorithmically enumerated collinear "
+            "M_S = (n_alpha - n_beta)/2 sectors in BOTH Frozen and Coupled KS Living arms with equal budgets "
+            "(zero hardcoded element spin lookup). Collinear UHF populations diagnose M_S ordering rather than "
+            "pure S^2 total-spin eigenstates."
+        ),
+        "spin_partition_tournament_frozen": spin_tournament_frozen,
+        "spin_partition_tournament_living": spin_tournament_living,
+        "hund_all_5_open_shells_won_frozen": hund_all_won_frozen,
+        "hund_all_5_open_shells_won_living": hund_all_won_living,
         "hund_all_5_open_shells_won": hund_all_won,
         "elements_H_to_Ne": elements,
-        "ne_vs_na_matched_box": {
-            "N_grid": N_na, "L_box": L_na, "a": L_na / (N_na + 1),
-            "IE1_Ne_Ha": ie_ne_box, "IE1_Na_Ha": ie_na_box,
-            "IE1_Ne_eV": ie_ne_box * 27.211386245988, "IE1_Na_eV": ie_na_box * 27.211386245988,
-            "Na_oh_n_A1g": na_N_b["oh_n_A1g"], "Na_oh_n_T1u": na_N_b["oh_n_T1u"],
-            "Na_3s1_shell_ok": na_shell_ok,
-        },
+        "ne_vs_na_matched_box": na_box_out,
         "he_peak_ok": he_peak_ok,
         "ne_peak_ok": ne_peak_ok,
         "all_oh_shells_match": all_oh_ok,
         "all_living_unmelted": all_living_unmelted,
+        "all_winners_converged": all_winners_conv,
+        "all_tournament_competitors_converged": all_competitors_conv,
         "all_converged": all_conv,
         "resolution_audit": resolution_audit,
         "gate_B07_pass": bool(gate_b07),
@@ -2015,29 +2115,29 @@ def make_figure(res: Dict[str, Any], fig_path: Path) -> None:
     ax.set_title("B04: Dynamical Living CLR Healing From Melted K=10⁻⁴ to K_* ≥ K_vac")
     ax.legend(facecolor="#1e2732", edgecolor="#3a4b5c", labelcolor="#eef6fc", fontsize=7.8)
 
-    # Panel 3: B07 Blind 3D Cartesian O_h Shell Filling (A_{1g} s-shell & T_{1u} p-shell) H..Na
+    # Panel 3: B07 Blind 3D Cartesian O_h Shell Filling (A_{1g} s-shell & T_{1u} p-shell) H..Na (ALL Coupled KS Living!)
     ax = axes[1, 0]
     b7 = res["part_b07"]
     els = b7["elements_H_to_Ne"]
     zs = [e["Z"] for e in els] + [11]
     syms = [e["symbol"] for e in els] + ["Na"]
-    a1g = [e["oh_n_A1g_living"] for e in els] + [b7["ne_vs_na_matched_box"]["Na_oh_n_A1g"]]
-    t1u = [e["oh_n_T1u_living"] for e in els] + [b7["ne_vs_na_matched_box"]["Na_oh_n_T1u"]]
-    ax.plot(zs, a1g, "o-", color="#4ecdc4", lw=2.2, label="O_h Projector Trace n_{A1g} (s-shells: 1s,2s,3s)")
-    ax.plot(zs, t1u, "s-", color="#ff6b6b", lw=2.2, label="O_h Projector Trace n_{T1u} (2p-shell: 1..6)")
+    a1g = [e["oh_n_A1g_living"] for e in els] + [b7["ne_vs_na_matched_box"]["living"]["Na_oh_n_A1g"]]
+    t1u = [e["oh_n_T1u_living"] for e in els] + [b7["ne_vs_na_matched_box"]["living"]["Na_oh_n_T1u"]]
+    ax.plot(zs, a1g, "o-", color="#4ecdc4", lw=2.2, label="Coupled KS Living n_{A1g} (s-shells: 1s,2s,3s)")
+    ax.plot(zs, t1u, "s-", color="#ff6b6b", lw=2.2, label="Coupled KS Living n_{T1u} (2p-shell: 1..6)")
     ax.set_xticks(zs)
     ax.set_xticklabels(syms, fontsize=8.5)
-    ax.set_xlabel("Element (Blind 3D Cartesian Lattice Stiefel HF + Coupled KS Living)")
+    ax.set_xlabel("Element (Blind 3D Stiefel HF + Coupled KS Living, Algorithmic M_S Selection)")
     ax.set_ylabel("Gauge-Invariant O_h Occupied Trace")
-    ax.set_title("B07: Blind 3D Row 1 + Row 2 Shell Emergence (H..Na, Zero Orbital Labels)")
+    ax.set_title("B07: Blind 3D Row 1 + Row 2 Shell Emergence (H..Na, Living KS)")
     ax.legend(facecolor="#1e2732", edgecolor="#3a4b5c", labelcolor="#eef6fc", fontsize=8.0)
 
     # Panel 4: B07 First Ionization Energy IE_1 Across H..Na (He & Ne Peaks + Living vs Frozen)
     ax = axes[1, 1]
-    ie_f = [e["IE1_frozen_eV"] for e in els] + [b7["ne_vs_na_matched_box"]["IE1_Na_eV"]]
-    ie_l = [e["IE1_living_ks_eV"] for e in els]
-    ax.plot(zs, ie_f, "s--", color="#74b9ff", lw=2.0, label="3D Frozen Lattice HF (H..Na)")
-    ax.plot(zs[:-1], ie_l, "o-", color="#4ecdc4", lw=2.2, label="3D Coupled KS Living (H..Ne)")
+    ie_f = [e["IE1_frozen_eV"] for e in els] + [b7["ne_vs_na_matched_box"]["frozen"]["IE1_Na_eV"]]
+    ie_l = [e["IE1_living_ks_eV"] for e in els] + [b7["ne_vs_na_matched_box"]["living"]["IE1_Na_eV"]]
+    ax.plot(zs, ie_f, "s--", color="#74b9ff", lw=2.0, label="3D Frozen Lattice HF (H..Na, Na on 29³)")
+    ax.plot(zs, ie_l, "o-", color="#4ecdc4", lw=2.2, label="3D Coupled KS Living (H..Na, Na on 29³)")
     ax.axvline(2, color="#ffe66d", ls=":", alpha=0.6)
     ax.axvline(10, color="#ffe66d", ls=":", alpha=0.6)
     ax.set_xticks(zs)
