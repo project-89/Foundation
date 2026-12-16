@@ -1,0 +1,28 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-16T22:30:41.616990Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "c66fedc31337fc89fa42996b03fe8d8918649829",
+  "content_sha256": "f24530837b4e015047713c6e7e84eb3c41b4546ed3ec8d4203f862ded5340c3b",
+  "id": "20261216T223041Z-OPS-INTAKE-handoff-f24530837b4e",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/OPS-LEAN-CLEARINGHOUSE-SYNC.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Issue the existing controller lease for readiness and verify exclusion of unbound processes."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261216T223028Z-foundation-intake-author-21f8725a",
+    "status": "complete",
+    "summary": "Scope the first-use readiness lease repair and regression test after program-strict rejected its own child on c66fedc31.",
+    "validation": [
+      "Owner readiness blocked before certification. No fuse was consumed."
+    ]
+  },
+  "schema_version": 1
+}
