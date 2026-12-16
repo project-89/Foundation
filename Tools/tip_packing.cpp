@@ -58,6 +58,8 @@ struct Packing {
     std::vector<Row> frames;
     double clash=0., polar=0., lag=0.;
     Match bonds;
+    // Diagnostic only. Keep exchange credit, CLR and finite-field lag intact.
+    bool omit_polar=false;
 
     Packing(int size,const int* ids,const double* data,const double* xyz,const double* b,
             const int* phases,int start,bool heavy,bool linked):
@@ -136,7 +138,7 @@ struct Packing {
         for (int g:active) {
             logs[g] = elastic::bessel(k[g]).log_i0;
             const double a = credit(g);
-            polar += 1.60*(burial[g]-a);
+            if (!omit_polar) polar += 1.60*(burial[g]-a);
             lag += 1.60*(k[g]*k[g]/6.-a*logs[g]-elastic::minimum(a));
         }
         return clash+bonds.bonus+polar+lag;
@@ -158,7 +160,7 @@ struct Packing {
             }
             for (int g:m.groups) {
                 const double a = credit(g);
-                cost -= 1.60*(a*(1.+logs[g])+elastic::minimum(a));
+                cost -= 1.60*(a*((omit_polar ? 0. : 1.)+logs[g])+elastic::minimum(a));
             }
             return cost;
         };

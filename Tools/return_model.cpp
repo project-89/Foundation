@@ -35,7 +35,15 @@ Proposal change(const Trial& t,Hinge h,double theta) {
     return {fit::moved(x,delta),std::move(updated)};
 }
 
-void step(Trial& t,int mode,int slot,double before,double* receipt,double* log) {
+// Optional solvent response. The parent search uses the original fixed fields.
+struct Response {
+    virtual double partial(const Trial&,const Chain&)=0;
+    virtual double evaluate(const Trial&,const Chain&)=0;
+    virtual void commit(Trial&)=0;
+    virtual ~Response()=default;
+};
+void step(Trial& t,int mode,int slot,double before,double* receipt,double* log,
+          Response* response=nullptr) {
     const auto options=windows(t,mode);
     const int count=std::min({windows(t,1).size(),windows(t,2).size(),windows(t,3).size()});
     if (!count) throw std::domain_error("empty window list");
@@ -52,6 +60,10 @@ void step(Trial& t,int mode,int slot,double before,double* receipt,double* log) 
         double diff=internal(a.angle)-internal(b.angle);
         for (int i=0;i<t.n;++i) for (int j=0;j<=HYD;++j)
             diff+=dot(force[i][j],a.x[i][j]-b.x[i][j]);
+        if (response) {
+            const double plus=response->partial(t,a.x);
+            diff+=plus-response->partial(t,b.x);
+        }
         const double slope=diff/(2.*eps);
         if (!std::isfinite(slope)) throw std::domain_error("tangent");
         // Predict change at a linearized common Cartesian and angular cap.
@@ -75,8 +87,10 @@ void step(Trial& t,int mode,int slot,double before,double* receipt,double* log) 
         auto q=change(t,pick,amount);
         const double peak=fit::peak(t.p->frames,q.x);
         if (peak>.4 || !crank::allowed(t.initial,t.angles,q.angle)) continue;
-        const double score=fit::evaluate(*t.p,q.x,t.rule)+(internal(q.angle)-t.ref);
+        const double external=response ? response->evaluate(t,q.x) : fit::evaluate(*t.p,q.x,t.rule);
+        const double score=external+(internal(q.angle)-t.ref);
         if (!(score<before-1.e-10)) continue;
+        if (response) response->commit(t);
         t.install(q.x,q.angle);
         if (std::abs(t.energy()-score)>1.e-7) throw std::domain_error("step rebuild");
         log[2]=amount;

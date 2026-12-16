@@ -21,8 +21,8 @@ ARMS = {f"{name}_{law}":(3,mode,law=="live") for mode,name in enumerate(MODES,1)
         for law in ("fixed","live")}
 
 
-def library(work):
-    lib = load(work,"return_model.cpp")
+def library(work,source="return_model.cpp"):
+    lib = load(work,source)
     i,p = ct.c_int,ct.c_void_p
     lib.funnel_offset.argtypes = [i]+[p]*6
     lib.funnel_offset.restype = i
@@ -65,28 +65,32 @@ def predict(lib,springs,item):
     return dict(initial=t,arms=rows,starts=start_choices(rows),neutral=neutral)
 
 
-def choose(rows,fixtures):
+def choose(rows,fixtures,arms=ARMS):
     # Fixture order is randomized independently of the arms. Exact ties
     # keep the first index for export and receive half credit when graded.
     def score(i,arm):
         row = rows[i]
         return row["arms"][arm][row["starts"][arm]]["score"]
-    picks = {arm:[min(pair,key=lambda i:score(i,arm)) for pair in fixtures] for arm in ARMS}
+    picks = {arm:[min(pair,key=lambda i:score(i,arm)) for pair in fixtures] for arm in arms}
     picks["neutral"] = [min(pair,key=lambda i:rows[i]["neutral"]["score"]) for pair in fixtures]
     return picks
 
 
-def run(scratch,source,dest):
+def run(scratch,source,dest,*,build=library,worker=predict,arms=ARMS):
     raw = checked(Path(source))
     packet = json.loads(gzip.decompress(raw))
     require(set(packet)=={"springs","items","fixtures"},"inference schema")
     fixtures = packet["fixtures"]
     require(all(len(x)==2 for x in fixtures) and
             sorted(i for x in fixtures for i in x)==list(range(len(packet["items"]))),"pair schedule")
-    lib = library(Path(scratch))
+    lib = build(Path(scratch))
     springs = np.array(packet["springs"],float)
     with ThreadPoolExecutor(4) as pool:
-        rows = list(pool.map(lambda x:predict(lib,springs,x),packet["items"]))
+        rows = []
+        for row in pool.map(lambda x:worker(lib,springs,x),packet["items"]):
+            rows.append(row)
+            if len(rows)%12==0:
+                print("anonymous cases",len(rows),flush=True)
     folder = Path(dest)
     shards = []
     for j in range(4):
@@ -94,7 +98,7 @@ def run(scratch,source,dest):
         save(folder/f"trajectories-{j}.json.gz",body)
         shards.append(digest(body))
     save(folder/"choices.json.gz",pack(dict(input_sha256=digest(raw),shards=shards,
-                                          choices=choose(rows,fixtures))))
+                                          choices=choose(rows,fixtures,arms))))
 
 
 if __name__=="__main__":

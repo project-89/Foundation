@@ -40,11 +40,11 @@ def _replay(bb, i, j, theta):
     return out
 
 
-def verify(aa, t, r, motion, springs):
+def verify(aa, t, r, motion, springs, *, endpoint=funnel_contacts.verify):
     """Recompute intermediate geometry and check the ledger against the descent trace."""
     aa, springs = np.asarray(aa), np.asarray(springs, float)
     n, m = len(aa), 3*len(aa)-2
-    errors = funnel_contacts.verify(aa, t, r, 3, springs)
+    errors = endpoint(aa, t, r, 3, springs)
     ledger, steps, trace = (np.asarray(r[k], float) for k in ("moves", "steps", "trace"))
     require(motion in (1, 2, 3, 4) and ledger.shape == (4, 12+12*n) and
             steps.shape == (4, 3) and trace.shape == (97,) and

@@ -47,7 +47,8 @@ std::vector<Pose> current(const Packing& p,const Chain& frame) {
 
 // Exact trial cost for fixed conformer labels and field, including newly
 // formed contacts and hard angular transitions missed by the local model.
-double evaluate(const Packing& p,const Chain& x,int rule) {
+double evaluate(const Packing& p,const Chain& x,int rule,const double* fields=nullptr) {
+    if (!fields) fields=p.burial;
     auto a=current(p,x);
     Vec free(3*p.n,1.);
     double cost=0.;
@@ -60,8 +61,8 @@ double evaluate(const Packing& p,const Chain& x,int rule) {
         }
     }
     for (int g:p.active) {
-        const double e=std::min(p.burial[g],1.-free[g]);
-        cost+=1.60*(p.burial[g]-e+p.k[g]*p.k[g]/6.-e*p.logs[g]-elastic::minimum(e));
+        const double e=std::min(fields[g],1.-free[g]);
+        cost+=1.60*((p.omit_polar ? 0. : fields[g]-e)+p.k[g]*p.k[g]/6.-e*p.logs[g]-elastic::minimum(e));
     }
     return cost;
 }
@@ -79,7 +80,7 @@ Chain gradient(const Packing& p,int rule) {
     Vec adj(3*p.n);
     for (int g:p.active) {
         double e=1.-p.remaining[g];
-        if (e<p.burial[g]) adj[g]=-1.60*(1.+p.logs[g]-
+        if (e<p.burial[g]) adj[g]=-1.60*((p.omit_polar ? 0. : 1.)+p.logs[g]-
             elastic::bessel(elastic::optimal_k(e)).log_i0)*p.remaining[g];
     }
     std::vector<std::vector<Adj>> neighbors(p.n);
@@ -122,6 +123,7 @@ struct Trial {
     int rule;
     Vec angles,initial;
     double ref;
+    double background_change=0.;
     std::unique_ptr<Packing> p;
 
     Trial(int size,const int* ids,const double* params,const double* xyz,const double* fields,
@@ -132,7 +134,7 @@ struct Trial {
         if (rule) restrict_grid(*p,rule);
     }
     double change() const {return internal(aa,spring,angles)-ref;}
-    double energy() {return p->full()+change();}
+    double energy() {return p->full()+change()+background_change;}
 
     void install(const Chain& x,const Vec& next) {
         Vec xyz;
@@ -140,6 +142,7 @@ struct Trial {
         for (auto& r:x) for (auto v:r) xyz.insert(xyz.end(),{v.x,v.y,v.z});
         auto other=std::make_unique<Packing>(n,aa,data,xyz.data(),burial,nullptr,0,true,false);
         if (rule) restrict_grid(*other,rule);
+        other->omit_polar=p->omit_polar;
         other->k=p->k;
         other->state=p->state;
         p=std::move(other);
