@@ -1408,6 +1408,7 @@ NUCLEAR POTENTIAL `u_*`-CONTINUITY & ACTUAL FINITE-MESH MANY-ELECTRON VARIATIONA
    - neutral–cation ionization energies obey `|IE₂ - IE₁| ≤ (2 N - 1) (δ_h + δ_pol)`. -/
 theorem ks_sharper_lipschitz_pairwise_potential_and_finite_mesh_plateau_law {r : ℝ} (hr : 4 < r) :
     (0 < ksGamma r ∧ ksGamma r < 1 ∧
+      (∀ K : ℝ, K_vac r ≤ K → ksGamma r * K_vac r / K ^ 2 ≤ phiPlusSlopeDeriv r K) ∧
       ∀ s₁ s₂ : ℝ, 0 ≤ s₁ → s₁ ≤ s₂ →
         0 ≤ ksFrac r s₂ - ksFrac r s₁ ∧
         ksFrac r s₂ - ksFrac r s₁ ≤ (s₂ - s₁) / ksGamma r) ∧
@@ -1458,74 +1459,164 @@ theorem ks_sharper_lipschitz_pairwise_potential_and_finite_mesh_plateau_law {r :
         (∀ x, E_tot1 x₁ ≤ E_tot1 x) → (∀ x, E_tot2 x₂ ≤ E_tot2 x) →
         (∀ y, E_cat1 y₁ ≤ E_cat1 y) → (∀ y, E_cat2 y₂ ≤ E_cat2 y) →
         |E_tot2 x₂ - E_tot1 x₁| ≤ N * (δ_h + δ_pol) ∧
-        |(E_cat2 y₂ - E_tot2 x₂) - (E_cat1 y₁ - E_tot1 x₁)| ≤ (2 * N - 1) * (δ_h + δ_pol))) := by
+        |(E_cat2 y₂ - E_tot2 x₂) - (E_cat1 y₁ - E_tot1 x₁)| ≤ (2 * N - 1) * (δ_h + δ_pol))) ∧
+    (∀ {M N : ℕ} {α β : Type} [Nonempty α] [Nonempty β] {I J : ℕ} {u₁ u₂ : ℝ} (subBare : Bool)
+      (h₁ h₂ : Matrix (Fin M) (Fin M) ℂ) (w R Q_n M_N M_cat : Fin J → ℝ)
+      (C : Matrix (Fin J) (Fin I) ℝ) (δ_h δ_pol : ℝ)
+      (frame_N : α → Matrix (Fin M) (Fin N) ℂ) (ρ_N : α → Fin I → ℝ) (E_2e_N : α → ℝ)
+      (frame_cat : β → Matrix (Fin M) (Fin (N - 1)) ℂ) (ρ_cat : β → Fin I → ℝ) (E_2e_cat : β → ℝ),
+      1 ≤ N → 0 < u₁ → 0 < u₂ →
+      (∀ x, (frame_N x)ᴴ * frame_N x = 1) →
+      (∀ y, (frame_cat y)ᴴ * frame_cat y = 1) →
+      (∀ v : Fin M → ℂ,
+        |(dotProduct (star v) ((h₂ - h₁) *ᵥ v)).re| ≤ δ_h * ∑ a : Fin M, Complex.normSq (v a)) →
+      (∀ j, 0 ≤ w j) → (∀ j, 0 < R j) →
+      (∀ x i, 0 ≤ ρ_N x i) → (∀ x, ∑ i : Fin I, ρ_N x i = (N : ℝ)) →
+      (∀ j i, |Q_n j| + (N : ℝ) * |C j i| ≤ M_N j) → (∀ j, |Q_n j| ≤ M_N j) →
+      (∀ y i, 0 ≤ ρ_cat y i) → (∀ y, ∑ i : Fin I, ρ_cat y i = ((N : ℝ) - 1)) →
+      (∀ j i, |Q_n j| + ((N : ℝ) - 1) * |C j i| ≤ M_cat j) → (∀ j, |Q_n j| ≤ M_cat j) →
+      (∀ i : Fin I,
+        |u₁⁻¹ - u₂⁻¹| / (8 * Real.pi * K_vac r * ksGamma r) *
+          ∑ j : Fin J, w j * |C j i| / (R j) ^ 6 * ((M_N j) ^ 3 + |Q_n j| ^ 3) ≤ δ_pol) →
+      (∀ i : Fin I,
+        |u₁⁻¹ - u₂⁻¹| / (8 * Real.pi * K_vac r * ksGamma r) *
+          ∑ j : Fin J, w j * |C j i| / (R j) ^ 6 * ((M_cat j) ^ 3 + |Q_n j| ^ 3) ≤ δ_pol) →
+      let E_tot1 := fun x => (((frame_N x)ᴴ * h₁ * frame_N x).trace).re + E_2e_N x +
+        ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_N x)
+      let E_tot2 := fun x => (((frame_N x)ᴴ * h₂ * frame_N x).trace).re + E_2e_N x +
+        ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_N x)
+      let E_cat1 := fun y => (((frame_cat y)ᴴ * h₁ * frame_cat y).trace).re + E_2e_cat y +
+        ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_cat y)
+      let E_cat2 := fun y => (((frame_cat y)ᴴ * h₂ * frame_cat y).trace).re + E_2e_cat y +
+        ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_cat y)
+      (BddBelow (Set.range E_tot1) → BddBelow (Set.range E_tot2) →
+        |sInf (Set.range E_tot2) - sInf (Set.range E_tot1)| ≤ (N : ℝ) * (δ_h + δ_pol)) ∧
+      (∀ x₁ x₂ y₁ y₂,
+        (∀ x, E_tot1 x₁ ≤ E_tot1 x) → (∀ x, E_tot2 x₂ ≤ E_tot2 x) →
+        (∀ y, E_cat1 y₁ ≤ E_cat1 y) → (∀ y, E_cat2 y₂ ≤ E_cat2 y) →
+        |E_tot2 x₂ - E_tot1 x₁| ≤ (N : ℝ) * (δ_h + δ_pol) ∧
+        |(E_cat2 y₂ - E_tot2 x₂) - (E_cat1 y₁ - E_tot1 x₁)| ≤ (2 * (N : ℝ) - 1) * (δ_h + δ_pol))) := by
+  have hvar : ∀ {α β : Type} [Nonempty α] [Nonempty β] {I J : ℕ} {u₁ u₂ : ℝ} (subBare : Bool)
+      (w R Q_n M_N M_cat : Fin J → ℝ) (C : Matrix (Fin J) (Fin I) ℝ)
+      (N δ_h δ_pol : ℝ)
+      (ρ_N : α → Fin I → ℝ) (E_x2c1 E_x2c2 E_2e_N : α → ℝ)
+      (ρ_cat : β → Fin I → ℝ) (E_cat_x2c1 E_cat_x2c2 E_2e_cat : β → ℝ),
+      0 < u₁ → 0 < u₂ →
+      (∀ j, 0 ≤ w j) → (∀ j, 0 < R j) →
+      (∀ x i, 0 ≤ ρ_N x i) → (∀ x, ∑ i : Fin I, ρ_N x i = N) →
+      (∀ j i, |Q_n j| + N * |C j i| ≤ M_N j) → (∀ j, |Q_n j| ≤ M_N j) →
+      (∀ x, |E_x2c2 x - E_x2c1 x| ≤ N * δ_h) →
+      (∀ y i, 0 ≤ ρ_cat y i) → (∀ y, ∑ i : Fin I, ρ_cat y i = N - 1) →
+      (∀ j i, |Q_n j| + (N - 1) * |C j i| ≤ M_cat j) → (∀ j, |Q_n j| ≤ M_cat j) →
+      (∀ y, |E_cat_x2c2 y - E_cat_x2c1 y| ≤ (N - 1) * δ_h) →
+      (∀ i : Fin I,
+        |u₁⁻¹ - u₂⁻¹| / (8 * Real.pi * K_vac r * ksGamma r) *
+          ∑ j : Fin J, w j * |C j i| / (R j) ^ 6 * ((M_N j) ^ 3 + |Q_n j| ^ 3) ≤ δ_pol) →
+      (∀ i : Fin I,
+        |u₁⁻¹ - u₂⁻¹| / (8 * Real.pi * K_vac r * ksGamma r) *
+          ∑ j : Fin J, w j * |C j i| / (R j) ^ 6 * ((M_cat j) ^ 3 + |Q_n j| ^ 3) ≤ δ_pol) →
+      let E_tot1 := fun x => E_x2c1 x + E_2e_N x + ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_N x)
+      let E_tot2 := fun x => E_x2c2 x + E_2e_N x + ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_N x)
+      let E_cat1 := fun y => E_cat_x2c1 y + E_2e_cat y + ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_cat y)
+      let E_cat2 := fun y => E_cat_x2c2 y + E_2e_cat y + ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_cat y)
+      (∀ x, |E_tot2 x - E_tot1 x| ≤ N * (δ_h + δ_pol)) ∧
+      (BddBelow (Set.range E_tot1) → BddBelow (Set.range E_tot2) →
+        |sInf (Set.range E_tot2) - sInf (Set.range E_tot1)| ≤ N * (δ_h + δ_pol)) ∧
+      (∀ x₁ x₂ y₁ y₂,
+        (∀ x, E_tot1 x₁ ≤ E_tot1 x) → (∀ x, E_tot2 x₂ ≤ E_tot2 x) →
+        (∀ y, E_cat1 y₁ ≤ E_cat1 y) → (∀ y, E_cat2 y₂ ≤ E_cat2 y) →
+        |E_tot2 x₂ - E_tot1 x₁| ≤ N * (δ_h + δ_pol) ∧
+        |(E_cat2 y₂ - E_tot2 x₂) - (E_cat1 y₁ - E_tot1 x₁)| ≤ (2 * N - 1) * (δ_h + δ_pol)) := by
+    intro α β _ _ I J u₁ u₂ subBare w R Q_n M_N M_cat C N δ_h δ_pol
+      ρ_N E_x2c1 E_x2c2 E_2e_N ρ_cat E_cat_x2c1 E_cat_x2c2 E_2e_cat
+      hu₁ hu₂ hw hR hρN hρNsum hMN hMN0 hX2CN hρcat hρcatsum hMcat hMcat0 hX2Ccat hδN hδcat
+      E_tot1 E_tot2 E_cat1 E_cat2
+    have hN_unif : ∀ x : α, |E_tot2 x - E_tot1 x| ≤ N * (δ_h + δ_pol) := by
+      intro x
+      have hpol := ksFiniteMeshPolEnergy_u_bound hr hu₁ hu₂ subBare w R Q_n M_N C (ρ_N x) N δ_pol
+        hw hR (hρN x) (hρNsum x) hMN hMN0 hδN
+      have hdiff : E_tot2 x - E_tot1 x = (E_x2c2 x - E_x2c1 x) +
+          (ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_N x) -
+           ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_N x)) := by
+        dsimp [E_tot1, E_tot2]; ring
+      rw [hdiff]
+      calc |(E_x2c2 x - E_x2c1 x) +
+              (ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_N x) -
+               ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_N x))|
+          ≤ |E_x2c2 x - E_x2c1 x| +
+            |ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_N x) -
+             ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_N x)| := abs_add_le _ _
+        _ ≤ N * δ_h + N * δ_pol := add_le_add (hX2CN x) hpol
+        _ = N * (δ_h + δ_pol) := by ring
+    have hcat_unif : ∀ y : β, |E_cat2 y - E_cat1 y| ≤ (N - 1) * (δ_h + δ_pol) := by
+      intro y
+      have hpol := ksFiniteMeshPolEnergy_u_bound hr hu₁ hu₂ subBare w R Q_n M_cat C (ρ_cat y) (N - 1)
+        δ_pol hw hR (hρcat y) (hρcatsum y) hMcat hMcat0 hδcat
+      have hdiff : E_cat2 y - E_cat1 y = (E_cat_x2c2 y - E_cat_x2c1 y) +
+          (ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_cat y) -
+           ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_cat y)) := by
+        dsimp [E_cat1, E_cat2]; ring
+      rw [hdiff]
+      calc |(E_cat_x2c2 y - E_cat_x2c1 y) +
+              (ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_cat y) -
+               ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_cat y))|
+          ≤ |E_cat_x2c2 y - E_cat_x2c1 y| +
+            |ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_cat y) -
+             ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_cat y)| := abs_add_le _ _
+        _ ≤ (N - 1) * δ_h + (N - 1) * δ_pol := add_le_add (hX2Ccat y) hpol
+        _ = (N - 1) * (δ_h + δ_pol) := by ring
+    refine ⟨hN_unif,
+      fun hb1 hb2 => abs_sInf_range_sub_le E_tot1 E_tot2 (N * (δ_h + δ_pol)) hb1 hb2 hN_unif, ?_⟩
+    intro x₁ x₂ y₁ y₂ hx₁ hx₂ hy₁ hy₂
+    have hminN : |E_tot2 x₂ - E_tot1 x₁| ≤ N * (δ_h + δ_pol) := by
+      have h1 : E_tot2 x₂ - E_tot1 x₁ ≤ E_tot2 x₁ - E_tot1 x₁ := by linarith [hx₂ x₁]
+      have h2 : E_tot1 x₁ - E_tot2 x₂ ≤ E_tot1 x₂ - E_tot2 x₂ := by linarith [hx₁ x₂]
+      have hb1 := (abs_le.mp (hN_unif x₁)).2
+      have hb2 := (abs_le.mp (hN_unif x₂)).1
+      exact abs_le.mpr ⟨by linarith, by linarith⟩
+    have hminCat : |E_cat2 y₂ - E_cat1 y₁| ≤ (N - 1) * (δ_h + δ_pol) := by
+      have h1 : E_cat2 y₂ - E_cat1 y₁ ≤ E_cat2 y₁ - E_cat1 y₁ := by linarith [hy₂ y₁]
+      have h2 : E_cat1 y₁ - E_cat2 y₂ ≤ E_cat1 y₂ - E_cat2 y₂ := by linarith [hy₁ y₂]
+      have hb1 := (abs_le.mp (hcat_unif y₁)).2
+      have hb2 := (abs_le.mp (hcat_unif y₂)).1
+      exact abs_le.mpr ⟨by linarith, by linarith⟩
+    refine ⟨hminN, ?_⟩
+    have hre : (E_cat2 y₂ - E_tot2 x₂) - (E_cat1 y₁ - E_tot1 x₁) =
+        (E_cat2 y₂ - E_cat1 y₁) - (E_tot2 x₂ - E_tot1 x₁) := by ring
+    rw [hre]
+    calc |(E_cat2 y₂ - E_cat1 y₁) - (E_tot2 x₂ - E_tot1 x₁)|
+        ≤ |E_cat2 y₂ - E_cat1 y₁| + |E_tot2 x₂ - E_tot1 x₁| := abs_sub _ _
+      _ ≤ (N - 1) * (δ_h + δ_pol) + N * (δ_h + δ_pol) := add_le_add hminCat hminN
+      _ = (2 * N - 1) * (δ_h + δ_pol) := by ring
   refine ⟨⟨(ksGamma_bounds hr).1, (ksGamma_bounds hr).2,
+      fun K hK => phiPlusSlopeDeriv_ge_gamma_inv_sq hr hK,
       fun s₁ s₂ hs₁ h12 => ksFrac_sharper_lipschitz hr hs₁ h12⟩,
     ⟨fun u₁ u₂ D hu₁ hu₂ => E_ks_field_pairwise_u_bound hr hu₁ hu₂,
      fun u Z R hu hZ hR => ksSofteningPot_integrable_and_bounds hr hu hZ hR,
      fun u₁ u₂ Z R hu₁ hu12 hZ hR => ksSofteningPot_pairwise_diff_bounds hr hu₁ hu12 hZ hR⟩,
-    fun h₁ h₂ X δ_h hX hop => stiefel_one_electron_trace_perturbation h₁ h₂ X δ_h hX hop, ?_⟩
-  intro α β _ _ I J u₁ u₂ subBare w R Q_n M_N M_cat C N δ_h δ_pol
-    ρ_N E_x2c1 E_x2c2 E_2e_N ρ_cat E_cat_x2c1 E_cat_x2c2 E_2e_cat
-    hu₁ hu₂ hw hR hρN hρNsum hMN hMN0 hX2CN hρcat hρcatsum hMcat hMcat0 hX2Ccat hδN hδcat
-    E_tot1 E_tot2 E_cat1 E_cat2
-  have hN_unif : ∀ x : α, |E_tot2 x - E_tot1 x| ≤ N * (δ_h + δ_pol) := by
-    intro x
-    have hpol := ksFiniteMeshPolEnergy_u_bound hr hu₁ hu₂ subBare w R Q_n M_N C (ρ_N x) N δ_pol
-      hw hR (hρN x) (hρNsum x) hMN hMN0 hδN
-    have hdiff : E_tot2 x - E_tot1 x = (E_x2c2 x - E_x2c1 x) +
-        (ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_N x) -
-         ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_N x)) := by
-      dsimp [E_tot1, E_tot2]; ring
-    rw [hdiff]
-    calc |(E_x2c2 x - E_x2c1 x) +
-            (ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_N x) -
-             ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_N x))|
-        ≤ |E_x2c2 x - E_x2c1 x| +
-          |ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_N x) -
-           ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_N x)| := abs_add_le _ _
-      _ ≤ N * δ_h + N * δ_pol := add_le_add (hX2CN x) hpol
-      _ = N * (δ_h + δ_pol) := by ring
-  have hcat_unif : ∀ y : β, |E_cat2 y - E_cat1 y| ≤ (N - 1) * (δ_h + δ_pol) := by
+    fun h₁ h₂ X δ_h hX hop => stiefel_one_electron_trace_perturbation h₁ h₂ X δ_h hX hop,
+    hvar, ?_⟩
+  intro M N α β _ _ I J u₁ u₂ subBare h₁ h₂ w R Q_n M_N M_cat C δ_h δ_pol
+    frame_N ρ_N E_2e_N frame_cat ρ_cat E_2e_cat hN1 hu₁ hu₂ hfrN hfrCat hop hw hR
+    hρN hρNsum hMN hMN0 hρcat hρcatsum hMcat hMcat0 hδN hδcat
+  have htrN : ∀ x : α,
+      |(((frame_N x)ᴴ * h₂ * frame_N x).trace).re - (((frame_N x)ᴴ * h₁ * frame_N x).trace).re| ≤
+        (N : ℝ) * δ_h :=
+    fun x => stiefel_one_electron_trace_perturbation h₁ h₂ (frame_N x) δ_h (hfrN x) hop
+  have htrCat : ∀ y : β,
+      |(((frame_cat y)ᴴ * h₂ * frame_cat y).trace).re -
+          (((frame_cat y)ᴴ * h₁ * frame_cat y).trace).re| ≤
+        ((N : ℝ) - 1) * δ_h := by
     intro y
-    have hpol := ksFiniteMeshPolEnergy_u_bound hr hu₁ hu₂ subBare w R Q_n M_cat C (ρ_cat y) (N - 1)
-      δ_pol hw hR (hρcat y) (hρcatsum y) hMcat hMcat0 hδcat
-    have hdiff : E_cat2 y - E_cat1 y = (E_cat_x2c2 y - E_cat_x2c1 y) +
-        (ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_cat y) -
-         ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_cat y)) := by
-      dsimp [E_cat1, E_cat2]; ring
-    rw [hdiff]
-    calc |(E_cat_x2c2 y - E_cat_x2c1 y) +
-            (ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_cat y) -
-             ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_cat y))|
-        ≤ |E_cat_x2c2 y - E_cat_x2c1 y| +
-          |ksFiniteMeshPolEnergy r u₂ subBare w R Q_n C (ρ_cat y) -
-           ksFiniteMeshPolEnergy r u₁ subBare w R Q_n C (ρ_cat y)| := abs_add_le _ _
-      _ ≤ (N - 1) * δ_h + (N - 1) * δ_pol := add_le_add (hX2Ccat y) hpol
-      _ = (N - 1) * (δ_h + δ_pol) := by ring
-  refine ⟨hN_unif,
-    fun hb1 hb2 => abs_sInf_range_sub_le E_tot1 E_tot2 (N * (δ_h + δ_pol)) hb1 hb2 hN_unif, ?_⟩
-  intro x₁ x₂ y₁ y₂ hx₁ hx₂ hy₁ hy₂
-  have hminN : |E_tot2 x₂ - E_tot1 x₁| ≤ N * (δ_h + δ_pol) := by
-    have h1 : E_tot2 x₂ - E_tot1 x₁ ≤ E_tot2 x₁ - E_tot1 x₁ := by linarith [hx₂ x₁]
-    have h2 : E_tot1 x₁ - E_tot2 x₂ ≤ E_tot1 x₂ - E_tot2 x₂ := by linarith [hx₁ x₂]
-    have hb1 := (abs_le.mp (hN_unif x₁)).2
-    have hb2 := (abs_le.mp (hN_unif x₂)).1
-    exact abs_le.mpr ⟨by linarith, by linarith⟩
-  have hminCat : |E_cat2 y₂ - E_cat1 y₁| ≤ (N - 1) * (δ_h + δ_pol) := by
-    have h1 : E_cat2 y₂ - E_cat1 y₁ ≤ E_cat2 y₁ - E_cat1 y₁ := by linarith [hy₂ y₁]
-    have h2 : E_cat1 y₁ - E_cat2 y₂ ≤ E_cat1 y₂ - E_cat2 y₂ := by linarith [hy₁ y₂]
-    have hb1 := (abs_le.mp (hcat_unif y₁)).2
-    have hb2 := (abs_le.mp (hcat_unif y₂)).1
-    exact abs_le.mpr ⟨by linarith, by linarith⟩
-  refine ⟨hminN, ?_⟩
-  have hre : (E_cat2 y₂ - E_tot2 x₂) - (E_cat1 y₁ - E_tot1 x₁) =
-      (E_cat2 y₂ - E_cat1 y₁) - (E_tot2 x₂ - E_tot1 x₁) := by ring
-  rw [hre]
-  calc |(E_cat2 y₂ - E_cat1 y₁) - (E_tot2 x₂ - E_tot1 x₁)|
-      ≤ |E_cat2 y₂ - E_cat1 y₁| + |E_tot2 x₂ - E_tot1 x₁| := abs_sub _ _
-    _ ≤ (N - 1) * (δ_h + δ_pol) + N * (δ_h + δ_pol) := add_le_add hminCat hminN
-    _ = (2 * N - 1) * (δ_h + δ_pol) := by ring
+    have h := stiefel_one_electron_trace_perturbation h₁ h₂ (frame_cat y) δ_h (hfrCat y) hop
+    rwa [Nat.cast_sub hN1, Nat.cast_one] at h
+  have hres := hvar subBare w R Q_n M_N M_cat C (N : ℝ) δ_h δ_pol
+    ρ_N (fun x => (((frame_N x)ᴴ * h₁ * frame_N x).trace).re)
+    (fun x => (((frame_N x)ᴴ * h₂ * frame_N x).trace).re) E_2e_N
+    ρ_cat (fun y => (((frame_cat y)ᴴ * h₁ * frame_cat y).trace).re)
+    (fun y => (((frame_cat y)ᴴ * h₂ * frame_cat y).trace).re) E_2e_cat
+    hu₁ hu₂ hw hR hρN hρNsum hMN hMN0 htrN hρcat hρcatsum hMcat hMcat0 htrCat hδN hδcat
+  exact ⟨hres.2.1, hres.2.2⟩
 
 end SharperKSLipschitzAndFiniteMeshPlateau
 
@@ -1992,15 +2083,18 @@ piggybacking, zero positivity echoes):
    `|sInf E_tot2 - sInf E_tot1| ≤ N (δ_h + δ_pol)`, `|E_tot2 x₂ - E_tot1 x₁| ≤ N (δ_h + δ_pol)`,
    and `|IE₂ - IE₁| ≤ (2 N - 1) (δ_h + δ_pol)`;
 3. **Buckingham-Π Invariance Anchored to `B.u_hi` + Top-Down `Sp(4)`/`S_3c` Coupling Transfer into
-   `uStarAU`:** proves simultaneous rescaling preserves `uStarAU = B.u_hi` and dimensionless
-   `IE_Z / IE_H` while scaling SI energy by `λ`, AND proves that strictly increasing either the
-   `Sp(4)` ladder multiplicity `n_W` (via `twoLoopConfLog`) or the IR misalignment `t_3` strictly
-   increases `alphaOSInvFullSM` (and strictly pushes `uStarAU` strictly above `B.u_hi` when
-   anchored at the lower point `B.u_hi` with `C_QCD, Lam_QCD > 0`);
-4. **Living-Manifold Stiefel Trace Perturbation + Complex Grassmann Hessian Descent:** couples
-   Hermitian 1-electron X2C trace stability across `(B.u_lo, B.u_hi)` and positive living
-   `CliffordCLR` drift at `B.u_lo` with exact horizontal `grassmannHess` and inexact Newton
-   descent `< 0` on the same orthonormal frame `X ∈ St(N, M)`. -/
+   `uStarAU`:** proves simultaneous rescaling preserves `uStarAU = B.u_hi`, scales SI atomic
+   energy homogeneously by `λ`, and leaves dimensionless `IE_Z / IE_H` invariant, AND proves that
+   increasing the `Sp(4)` ladder multiplicity `n_W` (`n1 ≤ n2 ≤ 16`) and/or the IR misalignment
+   `t_3` (`t_3a ≤ t_3b`, with `n1 < n2 ∨ t_3a < t_3b`) strictly increases `alphaOSInvFullSM`,
+   strictly decreases `s3cDownwardA3`, and strictly pushes `uStarAU` above `B.u_hi`;
+4. **Living KS-Potential-Shifted Stiefel Trace Stability + Complex Grassmann Hessian Descent:**
+   for any base Hermitian matrix `h_base` shifted by the living KS nuclear softening diagonal
+   `V_KS(u) = diag(ksSofteningPot P.r_lat u Z (R_orb a))` on `R_orb a ≥ R_min > 0`, proves
+   directly from `(P, B)` (with ZERO free `δ_h` hypothesis!) that the 1-electron Stiefel trace
+   difference across `B.u_lo < B.u_hi` is bounded by `N * δ_KS(P, B, Z, R_min)`, AND proves exact
+   horizontal tangency and inexact Newton descent `< 0` for the living-KS-shifted Hamiltonian
+   `h_KS B.u_hi` on `X ∈ St(N, M)`. -/
 theorem canonical_living_conditional_alpha_plateau_substrate_bridge
     (S : SubstrateSpec) (P : LivingSolitonEmergencePackage S)
     (B : LivingConditionalAlphaPlateauBridgePackage S P) :
@@ -2021,47 +2115,56 @@ theorem canonical_living_conditional_alpha_plateau_substrate_bridge
         ksSofteningPot P.r_lat B.u_lo Z R - ksSofteningPot P.r_lat B.u_hi Z R ≤
           Z ^ 3 / (40 * Real.pi * K_vac P.r_lat * ksGamma P.r_lat * R ^ 5) *
             (B.u_lo⁻¹ - B.u_hi⁻¹))) ∧
-    -- Conjunct 5: Actual finite-mesh many-electron variational u_*-plateau across B.u_lo < B.u_hi
-    (∀ {α β : Type} [Nonempty α] [Nonempty β] {I J : ℕ} (subBare : Bool)
-      (w R Q_n M_N M_cat : Fin J → ℝ) (C : Matrix (Fin J) (Fin I) ℝ)
-      (N δ_h δ_pol : ℝ)
-      (ρ_N : α → Fin I → ℝ) (E_x2c1 E_x2c2 E_2e_N : α → ℝ)
-      (ρ_cat : β → Fin I → ℝ) (E_cat_x2c1 E_cat_x2c2 E_2e_cat : β → ℝ),
+    -- Conjunct 5: Actual finite-mesh many-electron variational u_*-plateau across B.u_lo < B.u_hi (Stiefel-trace X2C specialized)
+    (∀ {M N : ℕ} {α β : Type} [Nonempty α] [Nonempty β] {I J : ℕ} (subBare : Bool)
+      (h_lo h_hi : Matrix (Fin M) (Fin M) ℂ) (w R Q_n M_N M_cat : Fin J → ℝ)
+      (C : Matrix (Fin J) (Fin I) ℝ) (δ_h δ_pol : ℝ)
+      (frame_N : α → Matrix (Fin M) (Fin N) ℂ) (ρ_N : α → Fin I → ℝ) (E_2e_N : α → ℝ)
+      (frame_cat : β → Matrix (Fin M) (Fin (N - 1)) ℂ) (ρ_cat : β → Fin I → ℝ) (E_2e_cat : β → ℝ),
+      1 ≤ N →
+      (∀ x, (frame_N x)ᴴ * frame_N x = 1) →
+      (∀ y, (frame_cat y)ᴴ * frame_cat y = 1) →
+      (∀ v : Fin M → ℂ,
+        |(dotProduct (star v) ((h_hi - h_lo) *ᵥ v)).re| ≤ δ_h * ∑ a : Fin M, Complex.normSq (v a)) →
       (∀ j, 0 ≤ w j) → (∀ j, 0 < R j) →
-      (∀ x i, 0 ≤ ρ_N x i) → (∀ x, ∑ i : Fin I, ρ_N x i = N) →
-      (∀ j i, |Q_n j| + N * |C j i| ≤ M_N j) → (∀ j, |Q_n j| ≤ M_N j) →
-      (∀ x, |E_x2c2 x - E_x2c1 x| ≤ N * δ_h) →
-      (∀ y i, 0 ≤ ρ_cat y i) → (∀ y, ∑ i : Fin I, ρ_cat y i = N - 1) →
-      (∀ j i, |Q_n j| + (N - 1) * |C j i| ≤ M_cat j) → (∀ j, |Q_n j| ≤ M_cat j) →
-      (∀ y, |E_cat_x2c2 y - E_cat_x2c1 y| ≤ (N - 1) * δ_h) →
+      (∀ x i, 0 ≤ ρ_N x i) → (∀ x, ∑ i : Fin I, ρ_N x i = (N : ℝ)) →
+      (∀ j i, |Q_n j| + (N : ℝ) * |C j i| ≤ M_N j) → (∀ j, |Q_n j| ≤ M_N j) →
+      (∀ y i, 0 ≤ ρ_cat y i) → (∀ y, ∑ i : Fin I, ρ_cat y i = ((N : ℝ) - 1)) →
+      (∀ j i, |Q_n j| + ((N : ℝ) - 1) * |C j i| ≤ M_cat j) → (∀ j, |Q_n j| ≤ M_cat j) →
       (∀ i : Fin I,
         (B.u_lo⁻¹ - B.u_hi⁻¹) / (8 * Real.pi * K_vac P.r_lat * ksGamma P.r_lat) *
           ∑ j : Fin J, w j * |C j i| / (R j) ^ 6 * ((M_N j) ^ 3 + |Q_n j| ^ 3) ≤ δ_pol) →
       (∀ i : Fin I,
         (B.u_lo⁻¹ - B.u_hi⁻¹) / (8 * Real.pi * K_vac P.r_lat * ksGamma P.r_lat) *
           ∑ j : Fin J, w j * |C j i| / (R j) ^ 6 * ((M_cat j) ^ 3 + |Q_n j| ^ 3) ≤ δ_pol) →
-      let E_tot1 := fun x => E_x2c1 x + E_2e_N x + ksFiniteMeshPolEnergy P.r_lat B.u_lo subBare w R Q_n C (ρ_N x)
-      let E_tot2 := fun x => E_x2c2 x + E_2e_N x + ksFiniteMeshPolEnergy P.r_lat B.u_hi subBare w R Q_n C (ρ_N x)
-      let E_cat1 := fun y => E_cat_x2c1 y + E_2e_cat y + ksFiniteMeshPolEnergy P.r_lat B.u_lo subBare w R Q_n C (ρ_cat y)
-      let E_cat2 := fun y => E_cat_x2c2 y + E_2e_cat y + ksFiniteMeshPolEnergy P.r_lat B.u_hi subBare w R Q_n C (ρ_cat y)
+      let E_tot1 := fun x => (((frame_N x)ᴴ * h_lo * frame_N x).trace).re + E_2e_N x +
+        ksFiniteMeshPolEnergy P.r_lat B.u_lo subBare w R Q_n C (ρ_N x)
+      let E_tot2 := fun x => (((frame_N x)ᴴ * h_hi * frame_N x).trace).re + E_2e_N x +
+        ksFiniteMeshPolEnergy P.r_lat B.u_hi subBare w R Q_n C (ρ_N x)
+      let E_cat1 := fun y => (((frame_cat y)ᴴ * h_lo * frame_cat y).trace).re + E_2e_cat y +
+        ksFiniteMeshPolEnergy P.r_lat B.u_lo subBare w R Q_n C (ρ_cat y)
+      let E_cat2 := fun y => (((frame_cat y)ᴴ * h_hi * frame_cat y).trace).re + E_2e_cat y +
+        ksFiniteMeshPolEnergy P.r_lat B.u_hi subBare w R Q_n C (ρ_cat y)
       (BddBelow (Set.range E_tot1) → BddBelow (Set.range E_tot2) →
-        |sInf (Set.range E_tot2) - sInf (Set.range E_tot1)| ≤ N * (δ_h + δ_pol)) ∧
+        |sInf (Set.range E_tot2) - sInf (Set.range E_tot1)| ≤ (N : ℝ) * (δ_h + δ_pol)) ∧
       (∀ x₁ x₂ y₁ y₂,
         (∀ x, E_tot1 x₁ ≤ E_tot1 x) → (∀ x, E_tot2 x₂ ≤ E_tot2 x) →
         (∀ y, E_cat1 y₁ ≤ E_cat1 y) → (∀ y, E_cat2 y₂ ≤ E_cat2 y) →
-        |E_tot2 x₂ - E_tot1 x₁| ≤ N * (δ_h + δ_pol) ∧
-        |(E_cat2 y₂ - E_tot2 x₂) - (E_cat1 y₁ - E_tot1 x₁)| ≤ (2 * N - 1) * (δ_h + δ_pol))) ∧
+        |E_tot2 x₂ - E_tot1 x₁| ≤ (N : ℝ) * (δ_h + δ_pol) ∧
+        |(E_cat2 y₂ - E_tot2 x₂) - (E_cat1 y₁ - E_tot1 x₁)| ≤ (2 * (N : ℝ) - 1) * (δ_h + δ_pol))) ∧
     -- Conjunct 6: Buckingham-Pi invariance anchored to B.u_hi + top-down Sp(4)/S_3c transfer into uStarAU
     (∀ {C_QCD Lam_QCD m_phys alpha lam : ℝ} (IE_Z IE_H : ℝ → ℝ → ℝ),
       0 < C_QCD → 0 < Lam_QCD → 0 < lam → 0 < m_phys → 0 < alpha →
       uStarAU C_QCD Lam_QCD m_phys alpha = B.u_hi →
       uStarAU C_QCD (lam * Lam_QCD) (lam * m_phys) alpha = B.u_hi ∧
+      atomicEnergySI (lam * m_phys) alpha C_QCD (lam * Lam_QCD) IE_Z =
+        lam * atomicEnergySI m_phys alpha C_QCD Lam_QCD IE_Z ∧
       (IE_H alpha B.u_hi ≠ 0 →
         atomicEnergySI (lam * m_phys) alpha C_QCD (lam * Lam_QCD) IE_Z /
           atomicEnergySI (lam * m_phys) alpha C_QCD (lam * Lam_QCD) IE_H =
         IE_Z alpha B.u_hi / IE_H alpha B.u_hi) ∧
       (∀ (x1U x2U x3U t_1 n1 n2 x_U x_IR t_3a t_3b L_e L_mu L_tau L_u L_d L_s L_c L_b L_t L_W : ℝ),
-        n1 < n2 → n2 ≤ 16 → 0 < x_IR → x_IR < x_U → t_3a ≤ t_3b →
+        n1 ≤ n2 → n2 ≤ 16 → 0 < x_IR → x_IR < x_U → t_3a ≤ t_3b → (n1 < n2 ∨ t_3a < t_3b) →
         let t_hc1 := twoLoopConfLog (sp4B0 n1) (sp4B1 n1) x_U x_IR
         let t_hc2 := twoLoopConfLog (sp4B0 n2) (sp4B1 n2) x_U x_IR
         let A_a := alphaOSInvFullSM (s3cDownwardAEM x1U x2U t_1 t_hc1 t_3a)
@@ -2072,21 +2175,24 @@ theorem canonical_living_conditional_alpha_plateau_substrate_bridge
         A_a < A_b ∧
         s3cDownwardA3 x3U t_1 t_hc2 t_3b < s3cDownwardA3 x3U t_1 t_hc1 t_3a ∧
         B.u_hi < uStarAU C_QCD Lam_QCD m_phys A_b⁻¹)) ∧
-    -- Conjunct 7: Living Stiefel X2C trace stability + Complex Grassmann Hessian descent
-    (∀ {M N : ℕ} (X YX DY_D D : Matrix (Fin M) (Fin N) ℂ)
-      (h_lo h_hi : Matrix (Fin M) (Fin M) ℂ) (δ_h : ℝ),
+    -- Conjunct 7: Living KS-potential-shifted Stiefel trace stability + Complex Grassmann Hessian descent
+    (∀ {M N : ℕ} (h_base : Matrix (Fin M) (Fin M) ℂ) (R_orb : Fin M → ℝ) (Z R_min : ℝ)
+      (X D : Matrix (Fin M) (Fin N) ℂ),
+      0 < Z → 0 < R_min → (∀ a : Fin M, R_min ≤ R_orb a) →
       Xᴴ * X = 1 → Xᴴ * D = 0 →
-      (∀ v : Fin M → ℂ,
-        |(dotProduct (star v) ((h_hi - h_lo) *ᵥ v)).re| ≤ δ_h * ∑ a : Fin M, Complex.normSq (v a)) →
-      |((Xᴴ * h_hi * X).trace).re - ((Xᴴ * h_lo * X).trace).re| ≤ (N : ℝ) * δ_h ∧
-      0 < ksClrDrift S.η P.r_lat (1 / (8 * Real.pi * B.u_lo * K_vac P.r_lat)) (K_vac P.r_lat) ∧
-      Xᴴ * grassmannHess X YX DY_D D = 0 ∧
-      (∀ (p H_p r_res : Matrix (Fin M) (Fin N) ℂ) (m θ : ℝ),
-        0 < m → 0 ≤ θ → θ < 1 → H_p = -(horizGrad X YX) + r_res →
+      let h_KS := fun u : ℝ => h_base +
+        Matrix.diagonal (fun a : Fin M => (ksSofteningPot P.r_lat u Z (R_orb a) : ℂ))
+      let δ_KS : ℝ :=
+        Z ^ 3 / (40 * Real.pi * K_vac P.r_lat * ksGamma P.r_lat * R_min ^ 5) * (B.u_lo⁻¹ - B.u_hi⁻¹)
+      |((Xᴴ * h_KS B.u_hi * X).trace).re - ((Xᴴ * h_KS B.u_lo * X).trace).re| ≤ (N : ℝ) * δ_KS ∧
+      Xᴴ * grassmannHess X (h_KS B.u_hi * X) (h_KS B.u_hi * D) D = 0 ∧
+      (∀ (p r_res : Matrix (Fin M) (Fin N) ℂ) (m θ : ℝ),
+        let G_hi := horizGrad X (h_KS B.u_hi * X)
+        let H_p := grassmannHess X (h_KS B.u_hi * X) (h_KS B.u_hi * p) p
+        0 < m → 0 ≤ θ → θ < 1 → H_p = -G_hi + r_res →
         m * frobNormSq p ≤ realFrob p H_p →
         frobNormSq r_res ≤ (θ * m) ^ 2 * frobNormSq p →
-        realFrob (horizGrad X YX) p ≤ -((1 - θ) * m) * frobNormSq p ∧
-          (p ≠ 0 → realFrob (horizGrad X YX) p < 0))) := by
+        realFrob G_hi p ≤ -((1 - θ) * m) * frobNormSq p ∧ (p ≠ 0 → realFrob G_hi p < 0))) := by
   have hr4 : 4 < P.r_lat := P.h_r_gt_four
   have hk : 0 < K_vac P.r_lat := K_vac_pos hr4
   have hu_hi_pos : 0 < B.u_hi := lt_trans B.h_u_lo_pos B.h_u_lt
@@ -2120,15 +2226,15 @@ theorem canonical_living_conditional_alpha_plateau_substrate_bridge
           ksClrDrift S.η P.r_lat s_lo (K_vac P.r_lat) := by
         rw [hd_hi, hd_lo]
         exact mul_lt_mul_of_pos_left hs_lt (mul_pos S.h_η_pos hRp)
-      have hlip := hpart2.1.2.2 s_hi s_lo hs_hi_pos.le hs_lt.le
+      have hlip := hpart2.1.2.2.2 s_hi s_lo hs_hi_pos.le hs_lt.le
       have hpf := hpart2.2.1.1 B.u_lo B.u_hi D B.h_u_lo_pos hu_hi_pos
       rw [abs_of_pos hinv_pos] at hpf
       exact ⟨hs_hi_pos, hs_lt, hd_hi_pos, hd_lt, hlip.1, hlip.2, hpf⟩
     · intro Z R hZ hR
       exact hpart2.2.1.2.2 B.u_lo B.u_hi Z R B.h_u_lo_pos B.h_u_lt hZ hR
-  · intro α β _ _ I J subBare w R Q_n M_N M_cat C N δ_h δ_pol
-      ρ_N E_x2c1 E_x2c2 E_2e_N ρ_cat E_cat_x2c1 E_cat_x2c2 E_2e_cat
-      hw hR hρN hρNsum hMN hMN0 hX2CN hρcat hρcatsum hMcat hMcat0 hX2Ccat hδN hδcat
+  · intro M N α β _ _ I J subBare h_lo h_hi w R Q_n M_N M_cat C δ_h δ_pol
+      frame_N ρ_N E_2e_N frame_cat ρ_cat E_2e_cat hN1 hfrN hfrCat hop hw hR
+      hρN hρNsum hMN hMN0 hρcat hρcatsum hMcat hMcat0 hδN hδcat
     have hδN' : ∀ i : Fin I,
         |B.u_lo⁻¹ - B.u_hi⁻¹| / (8 * Real.pi * K_vac P.r_lat * ksGamma P.r_lat) *
           ∑ j : Fin J, w j * |C j i| / (R j) ^ 6 * ((M_N j) ^ 3 + |Q_n j| ^ 3) ≤ δ_pol := by
@@ -2137,34 +2243,39 @@ theorem canonical_living_conditional_alpha_plateau_substrate_bridge
         |B.u_lo⁻¹ - B.u_hi⁻¹| / (8 * Real.pi * K_vac P.r_lat * ksGamma P.r_lat) *
           ∑ j : Fin J, w j * |C j i| / (R j) ^ 6 * ((M_cat j) ^ 3 + |Q_n j| ^ 3) ≤ δ_pol := by
       intro i; rw [abs_of_pos hinv_pos]; exact hδcat i
-    have h2b := hpart2.2.2.2 subBare w R Q_n M_N M_cat C N δ_h δ_pol
-      ρ_N E_x2c1 E_x2c2 E_2e_N ρ_cat E_cat_x2c1 E_cat_x2c2 E_2e_cat
-      B.h_u_lo_pos hu_hi_pos hw hR hρN hρNsum hMN hMN0 hX2CN hρcat hρcatsum hMcat hMcat0 hX2Ccat
-      hδN' hδcat'
-    exact ⟨h2b.2.1, h2b.2.2⟩
+    exact hpart2.2.2.2.2 subBare h_lo h_hi w R Q_n M_N M_cat C δ_h δ_pol
+      frame_N ρ_N E_2e_N frame_cat ρ_cat E_2e_cat hN1 B.h_u_lo_pos hu_hi_pos hfrN hfrCat hop
+      hw hR hρN hρNsum hMN hMN0 hρcat hρcatsum hMcat hMcat0 hδN' hδcat'
   · intro C_QCD Lam_QCD m_phys alpha lam IE_Z IE_H hC hLam hlam hm halpha hu_eq
     have hinv := hpart3.1 hlam hm.ne' (C_QCD := C_QCD) (Lam_QCD := Lam_QCD) (alpha := alpha)
-    have hrat := (hpart3.2.2.1 IE_Z IE_Z IE_H hlam hm halpha (C_QCD := C_QCD) (Lam_QCD := Lam_QCD)).2
+    have hscale_rat := hpart3.2.2.1 IE_Z IE_Z IE_H hlam hm halpha (C_QCD := C_QCD) (Lam_QCD := Lam_QCD)
+    have hscale := hscale_rat.1
+    have hrat := hscale_rat.2
     rw [hu_eq] at hinv hrat
-    refine ⟨hinv, hrat, ?_⟩
+    refine ⟨hinv, hscale, hrat, ?_⟩
     intro x1U x2U x3U t_1 n1 n2 x_U x_IR t_3a t_3b L_e L_mu L_tau L_u L_d L_s L_c L_b L_t L_W
-      hn12 hn2 hxIR hx ht3 t_hc1 t_hc2 A_a A_b hAa_eq
-    have hthc_lt : t_hc1 < t_hc2 := hpart1.2.2.2.1 hn12 hn2 hxIR hx
-    have hstep1 := (hpart1.2.2.2.2.2.2 x1U x2U x3U t_1 L_e L_mu L_tau L_u L_d L_s L_c L_b L_t L_W).1
-      t_hc1 t_hc2 t_3a hthc_lt
-    have hA_le : alphaOSInvFullSM (s3cDownwardAEM x1U x2U t_1 t_hc2 t_3a)
-        L_e L_mu L_tau L_u L_d L_s L_c L_b L_t L_W ≤ A_b ∧
-        s3cDownwardA3 x3U t_1 t_hc2 t_3b ≤ s3cDownwardA3 x3U t_1 t_hc2 t_3a := by
-      rcases ht3.eq_or_lt with rfl | ht3_lt
-      · exact ⟨le_rfl, le_rfl⟩
+      hn12 hn2 hxIR hx ht3 hstrict t_hc1 t_hc2 A_a A_b hAa_eq
+    have hA_A3 : A_a < A_b ∧
+        s3cDownwardA3 x3U t_1 t_hc2 t_3b < s3cDownwardA3 x3U t_1 t_hc1 t_3a := by
+      rcases hstrict with hn_lt | ht3_lt
+      · have hthc_lt : t_hc1 < t_hc2 := hpart1.2.2.2.1 hn_lt hn2 hxIR hx
+        have hstep1 := (hpart1.2.2.2.2.2.2 x1U x2U x3U t_1 L_e L_mu L_tau L_u L_d L_s L_c L_b L_t L_W).1
+          t_hc1 t_hc2 t_3a hthc_lt
+        rcases ht3.eq_or_lt with rfl | ht3_lt'
+        · exact hstep1
+        · have hstep2 := (hpart1.2.2.2.2.2.2 x1U x2U x3U t_1 L_e L_mu L_tau L_u L_d L_s L_c L_b L_t L_W).2.1
+            t_hc2 t_3a t_3b ht3_lt'
+          exact ⟨lt_trans hstep1.1 hstep2.1, lt_trans hstep2.2 hstep1.2⟩
       · have hstep2 := (hpart1.2.2.2.2.2.2 x1U x2U x3U t_1 L_e L_mu L_tau L_u L_d L_s L_c L_b L_t L_W).2.1
           t_hc2 t_3a t_3b ht3_lt
-        exact ⟨hstep2.1.le, hstep2.2.le⟩
-    have hA_lt : A_a < A_b := lt_of_lt_of_le hstep1.1 hA_le.1
-    have hA3_lt : s3cDownwardA3 x3U t_1 t_hc2 t_3b < s3cDownwardA3 x3U t_1 t_hc1 t_3a :=
-      lt_of_le_of_lt hA_le.2 hstep1.2
+        rcases hn12.eq_or_lt with rfl | hn_lt
+        · exact hstep2
+        · have hthc_lt : t_hc1 < t_hc2 := hpart1.2.2.2.1 hn_lt hn2 hxIR hx
+          have hstep1 := (hpart1.2.2.2.2.2.2 x1U x2U x3U t_1 L_e L_mu L_tau L_u L_d L_s L_c L_b L_t L_W).1
+            t_hc1 t_hc2 t_3a hthc_lt
+          exact ⟨lt_trans hstep1.1 hstep2.1, lt_trans hstep2.2 hstep1.2⟩
     have hAa_pos : 0 < A_a := by rw [hAa_eq]; exact inv_pos.mpr halpha
-    have hpow5 : A_a ^ 5 < A_b ^ 5 := pow_lt_pow_left₀ hA_lt hAa_pos.le (by norm_num)
+    have hpow5 : A_a ^ 5 < A_b ^ 5 := pow_lt_pow_left₀ hA_A3.1 hAa_pos.le (by norm_num)
     have hfac_pos : 0 < C_QCD * (Lam_QCD / m_phys) ^ 4 := by positivity
     have hu_lt : B.u_hi < uStarAU C_QCD Lam_QCD m_phys A_b⁻¹ := by
       rw [← hu_eq]
@@ -2177,18 +2288,74 @@ theorem canonical_living_conditional_alpha_plateau_substrate_bridge
         rw [inv_pow, div_inv_eq_mul]
       rw [h1, h2]
       exact mul_lt_mul_of_pos_left hpow5 hfac_pos
-    exact ⟨hA_lt, hA3_lt, hu_lt⟩
-  · intro M N X YX DY_D D h_lo h_hi δ_h hX hD hop
-    have htr := hpart2.2.2.1 h_lo h_hi X δ_h hX hop
-    have hs1 : 0 < 1 / (8 * Real.pi * B.u_lo * K_vac P.r_lat) := by
-      have := B.h_u_lo_pos; positivity [Real.pi_pos]
-    have hdr := (hlyap_lo (1 / (8 * Real.pi * B.u_lo * K_vac P.r_lat))).2 hs1
-    refine ⟨htr, hdr, hpart4.1 X YX DY_D D hX hD,
-      fun p H_p r_res m θ hm hθ0 hθ1 heq hcurv hres =>
-        hpart4.2.2.2.1 (horizGrad X YX) p H_p r_res m θ hm hθ0 hθ1 heq hcurv hres⟩
+    exact ⟨hA_A3.1, hA_A3.2, hu_lt⟩
+  · intro M N h_base R_orb Z R_min X D hZ hRmin hRge hX hD h_KS δ_KS
+    have hop_KS : ∀ v : Fin M → ℂ,
+        |(dotProduct (star v) ((h_KS B.u_hi - h_KS B.u_lo) *ᵥ v)).re| ≤
+          δ_KS * ∑ a : Fin M, Complex.normSq (v a) := by
+      intro v
+      have hdiff_mat : h_KS B.u_hi - h_KS B.u_lo =
+          Matrix.diagonal (fun a : Fin M =>
+            ((ksSofteningPot P.r_lat B.u_hi Z (R_orb a) -
+              ksSofteningPot P.r_lat B.u_lo Z (R_orb a)) : ℂ)) := by
+        dsimp [h_KS]
+        ext a b
+        by_cases hab : a = b
+        · subst hab; simp
+        · simp [hab]
+      rw [hdiff_mat]
+      have hsum_eq : (dotProduct (star v)
+            (Matrix.diagonal (fun a : Fin M =>
+              ((ksSofteningPot P.r_lat B.u_hi Z (R_orb a) -
+                ksSofteningPot P.r_lat B.u_lo Z (R_orb a)) : ℂ)) *ᵥ v)).re =
+          ∑ a : Fin M, (ksSofteningPot P.r_lat B.u_hi Z (R_orb a) -
+              ksSofteningPot P.r_lat B.u_lo Z (R_orb a)) * Complex.normSq (v a) := by
+        simp only [dotProduct, Matrix.mulVec_diagonal, Pi.star_apply, Complex.re_sum]
+        refine Finset.sum_congr rfl fun a _ => ?_
+        have hmul : star (v a) * ((((ksSofteningPot P.r_lat B.u_hi Z (R_orb a) : ℝ) : ℂ) -
+              ((ksSofteningPot P.r_lat B.u_lo Z (R_orb a) : ℝ) : ℂ)) * v a) =
+            (((ksSofteningPot P.r_lat B.u_hi Z (R_orb a) -
+              ksSofteningPot P.r_lat B.u_lo Z (R_orb a)) : ℝ) : ℂ) * (star (v a) * v a) := by
+          push_cast; ring
+        rw [hmul, Complex.re_ofReal_mul]
+        congr 1
+        simp only [Complex.normSq_apply, Complex.mul_re, Complex.star_def, Complex.conj_re, Complex.conj_im]
+        ring
+      rw [hsum_eq, Finset.mul_sum]
+      calc |∑ a : Fin M, (ksSofteningPot P.r_lat B.u_hi Z (R_orb a) -
+              ksSofteningPot P.r_lat B.u_lo Z (R_orb a)) * Complex.normSq (v a)|
+          ≤ ∑ a : Fin M, |(ksSofteningPot P.r_lat B.u_hi Z (R_orb a) -
+              ksSofteningPot P.r_lat B.u_lo Z (R_orb a)) * Complex.normSq (v a)| :=
+            Finset.abs_sum_le_sum_abs _ _
+        _ ≤ ∑ a : Fin M, δ_KS * Complex.normSq (v a) := by
+            refine Finset.sum_le_sum fun a _ => ?_
+            rw [abs_mul, abs_of_nonneg (Complex.normSq_nonneg _), abs_sub_comm]
+            have hRa : 0 < R_orb a := lt_of_lt_of_le hRmin (hRge a)
+            have hpb := hpart2.2.1.2.2 B.u_lo B.u_hi Z (R_orb a) B.h_u_lo_pos B.h_u_lt hZ hRa
+            rw [abs_of_pos hpb.1]
+            have hpow5 : R_min ^ 5 ≤ (R_orb a) ^ 5 := pow_le_pow_left₀ hRmin.le (hRge a) 5
+            have hgam_pos : 0 < ksGamma P.r_lat := hpart2.1.1
+            have hden_le : 40 * Real.pi * K_vac P.r_lat * ksGamma P.r_lat * R_min ^ 5 ≤
+                40 * Real.pi * K_vac P.r_lat * ksGamma P.r_lat * (R_orb a) ^ 5 := by
+              have hfac : 0 < 40 * Real.pi * K_vac P.r_lat * ksGamma P.r_lat := by
+                positivity [Real.pi_pos]
+              nlinarith
+            have hcoef_le : Z ^ 3 / (40 * Real.pi * K_vac P.r_lat * ksGamma P.r_lat * (R_orb a) ^ 5) ≤
+                Z ^ 3 / (40 * Real.pi * K_vac P.r_lat * ksGamma P.r_lat * R_min ^ 5) :=
+              div_le_div_of_nonneg_left (by positivity) (by positivity [Real.pi_pos]) hden_le
+            have hbound_a : ksSofteningPot P.r_lat B.u_lo Z (R_orb a) -
+                ksSofteningPot P.r_lat B.u_hi Z (R_orb a) ≤ δ_KS := by
+              dsimp [δ_KS]
+              exact le_trans hpb.2 (mul_le_mul_of_nonneg_right hcoef_le hinv_pos.le)
+            exact mul_le_mul_of_nonneg_right hbound_a (Complex.normSq_nonneg _)
+    have htr := hpart2.2.2.1 (h_KS B.u_lo) (h_KS B.u_hi) X δ_KS hX hop_KS
+    refine ⟨htr, hpart4.1 X (h_KS B.u_hi * X) (h_KS B.u_hi * D) D hX hD,
+      fun p r_res m θ hm hθ0 hθ1 heq hcurv hres =>
+        hpart4.2.2.2.1 (horizGrad X (h_KS B.u_hi * X)) p
+          (grassmannHess X (h_KS B.u_hi * X) (h_KS B.u_hi * p) p) r_res m θ hm hθ0 hθ1 heq hcurv hres⟩
 
 /-- **Concrete Non-Vacuous Constructive Witness (`r_lat = 6, u_lo = 1, u_hi = 2, Z = 1, R = 1,
-`Sp(4)` `n_W = 8 < 10`, and explicit `2 × 1` Complex Grassmann Newton & Steihaug–Toint step):**
+`Sp(4)` `n_W = 8 < 10`, and two cleanly separated `2 × 1` Complex Grassmann Hermitian models):**
 Simultaneously exercises:
 1. Shared living substrate `(S, P, B)` with `P.r_lat = 6, B.u_lo = 1, B.u_hi = 2`, `0 < ksGamma 6 < 1`,
    strictly positive ordered living `CliffordCLR` drifts `0 < K̇(u_hi) < K̇(u_lo)`, and strictly
@@ -2196,10 +2363,15 @@ Simultaneously exercises:
    `0 < ΔV_1(1) - ΔV_2(1) ≤ 1 / (80π K_vac(6) ksGamma(6))`;
 2. Positive `Sp(4)` `n_W = 10` 2-loop confinement log `0 < t_hc(10)` and strict ladder ordering
    `t_hc(8) < t_hc(10)` at `(x_U, x_IR) = (34, 1)`;
-3. Explicit `2 × 1` complex Grassmann witness `X = !![1; 0]`, `D = !![0; 1]`, `Y_X = !![1; 1]`,
-   `DY_D = !![0; 3]` certifying `grassmannHess = !![0; 2]` (non-vanishing curvature shift
-   `3 - 1 = 2`), exact Newton descent `realFrob G p = -1/2 < 0` for `p = !![0; -(1/2)]`, AND
-   explicit negative-curvature Steihaug–Toint boundary step `τ_* = 1` with `q(1) = -3/2 < 0 = q(0)`! -/
+3. **Model A (SPD Newton witness at `X = !![1; 0]` with `h_pos = !![1, 1; 1, 3]`):**
+   certifies `grassmannHess X (h_pos * X) (h_pos * D) D = !![0; 2]` (non-vanishing curvature
+   shift `3 - 1 = 2`), exact Newton equation `H_A(p) = -G_A` (`r = 0, θ = 0, m = 2`) with
+   `2 * frobNormSq p ≤ realFrob p (H_A p)`, and strict descent `realFrob G_A p = -1/2 < 0`;
+4. **Model B (Indefinite / saddle Steihaug–Toint witness at `X = !![1; 0]` with
+   `h_neg = !![2, 1; 1, 1]`):** certifies `H_B(d_neg) = grassmannHess X (h_neg * X) (h_neg * d_neg) d_neg = !![0; 1]`
+   (negative curvature `realFrob d_neg (H_B d_neg) = -1 < 0` created by the Grassmann curvature
+   shift `-d_neg (Xᴴ h_neg X)`!), descent `realFrob G_B d_neg = -1 < 0`, boundary achievement
+   `frobNormSq (0 + 1 • d_neg) = 1²`, and strict decrease `q_B(1) = -3/2 < 0 = q_B(0)`! -/
 theorem canonical_living_conditional_alpha_plateau_instantiation :
     ∃ (S : SubstrateSpec) (P : LivingSolitonEmergencePackage S)
       (B : LivingConditionalAlphaPlateauBridgePackage S P),
@@ -2215,19 +2387,28 @@ theorem canonical_living_conditional_alpha_plateau_instantiation :
       twoLoopConfLog (sp4B0 8) (sp4B1 8) 34 1 < twoLoopConfLog (sp4B0 10) (sp4B1 10) 34 1 ∧
       (let X : Matrix (Fin 2) (Fin 1) ℂ := !![1; 0]
        let D : Matrix (Fin 2) (Fin 1) ℂ := !![0; 1]
-       let YX : Matrix (Fin 2) (Fin 1) ℂ := !![1; 1]
-       let DY_D : Matrix (Fin 2) (Fin 1) ℂ := !![0; 3]
+       let h_pos : Matrix (Fin 2) (Fin 2) ℂ := !![1, 1; 1, 3]
        let p : Matrix (Fin 2) (Fin 1) ℂ := !![0; (-(1 / 2 : ℝ) : ℂ)]
+       let G_A := horizGrad X (h_pos * X)
+       let H_A_D := grassmannHess X (h_pos * X) (h_pos * D) D
+       let H_A_p := grassmannHess X (h_pos * X) (h_pos * p) p
+       let h_neg : Matrix (Fin 2) (Fin 2) ℂ := !![2, 1; 1, 1]
        let d_neg : Matrix (Fin 2) (Fin 1) ℂ := !![0; -1]
-       let H_neg : Matrix (Fin 2) (Fin 1) ℂ := !![0; 1]
+       let G_B := horizGrad X (h_neg * X)
+       let H_B_d := grassmannHess X (h_neg * X) (h_neg * d_neg) d_neg
        Xᴴ * X = 1 ∧ Xᴴ * D = 0 ∧
-       grassmannHess X YX DY_D D = !![0; 2] ∧
-       realFrob (horizGrad X YX) p = -(1 / 2 : ℝ) ∧
-       realFrob (horizGrad X YX) p < 0 ∧
+       H_A_D = !![0; 2] ∧
+       H_A_p = -G_A + 0 ∧
+       (2 : ℝ) * frobNormSq p ≤ realFrob p H_A_p ∧
+       realFrob G_A p = -(1 / 2 : ℝ) ∧
+       realFrob G_A p < 0 ∧
+       H_B_d = !![0; 1] ∧
+       realFrob d_neg H_B_d < 0 ∧
+       realFrob (G_B + 0) d_neg < 0 ∧
        frobNormSq ((0 : Matrix (Fin 2) (Fin 1) ℂ) + ((1 : ℝ) : ℂ) • d_neg) = (1 : ℝ) ^ 2 ∧
-       grassmannQuadModel (horizGrad X YX) ((0 : Matrix (Fin 2) (Fin 1) ℂ) + ((1 : ℝ) : ℂ) • d_neg)
-         ((0 : Matrix (Fin 2) (Fin 1) ℂ) + ((1 : ℝ) : ℂ) • H_neg) <
-         grassmannQuadModel (horizGrad X YX) 0 0) := by
+       grassmannQuadModel G_B ((0 : Matrix (Fin 2) (Fin 1) ℂ) + ((1 : ℝ) : ℂ) • d_neg)
+         ((0 : Matrix (Fin 2) (Fin 1) ℂ) + ((1 : ℝ) : ℂ) • H_B_d) <
+         grassmannQuadModel G_B 0 0) := by
   obtain ⟨S, P, hr6, _, _, _, _⟩ := canonical_living_soliton_instantiation
   let B : LivingConditionalAlphaPlateauBridgePackage S P :=
     { u_lo := 1
@@ -2257,11 +2438,10 @@ theorem canonical_living_conditional_alpha_plateau_instantiation :
     hpart1.2.2.2.1 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   let X : Matrix (Fin 2) (Fin 1) ℂ := !![1; 0]
   let D : Matrix (Fin 2) (Fin 1) ℂ := !![0; 1]
-  let YX : Matrix (Fin 2) (Fin 1) ℂ := !![1; 1]
-  let DY_D : Matrix (Fin 2) (Fin 1) ℂ := !![0; 3]
+  let h_pos : Matrix (Fin 2) (Fin 2) ℂ := !![1, 1; 1, 3]
   let p : Matrix (Fin 2) (Fin 1) ℂ := !![0; (-(1 / 2 : ℝ) : ℂ)]
+  let h_neg : Matrix (Fin 2) (Fin 2) ℂ := !![2, 1; 1, 1]
   let d_neg : Matrix (Fin 2) (Fin 1) ℂ := !![0; -1]
-  let H_neg : Matrix (Fin 2) (Fin 1) ℂ := !![0; 1]
   have hX : Xᴴ * X = 1 := by
     ext i j; fin_cases i; fin_cases j
     simp [X, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two]
@@ -2271,40 +2451,87 @@ theorem canonical_living_conditional_alpha_plateau_instantiation :
   have hP_val : stiefelProj X = !![1, 0; 0, 0] := by
     ext i j; fin_cases i <;> fin_cases j <;>
       simp [stiefelProj, X, Matrix.mul_apply, Matrix.conjTranspose_apply]
-  have hXY_val : Xᴴ * YX = !![1] := by
-    ext i j; fin_cases i; fin_cases j
-    simp [X, YX, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two]
-  have hG_val : horizGrad X YX = !![0; 1] := by
-    unfold horizGrad; rw [hP_val]
+  -- Model A (SPD): h_pos = !![1, 1; 1, 3]
+  have hposX : h_pos * X = !![1; 1] := by
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [YX, Matrix.mul_apply, Fin.sum_univ_two]
-  have hHess_val : grassmannHess X YX DY_D D = !![0; 2] := by
-    unfold grassmannHess; rw [hP_val, hXY_val]
+      simp [h_pos, X, Matrix.mul_apply, Fin.sum_univ_two]
+  have hposD : h_pos * D = !![1; 3] := by
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [DY_D, D, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [h_pos, D, Matrix.mul_apply, Fin.sum_univ_two]
+  have hposp : h_pos * p = !![(-(1 / 2 : ℝ) : ℂ); (-(3 / 2 : ℝ) : ℂ)] := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [h_pos, p, Matrix.mul_apply, Fin.sum_univ_two]
     norm_num
-  have hGp : realFrob (horizGrad X YX) p = -(1 / 2 : ℝ) := by
-    rw [hG_val]
-    simp [realFrob, p, Fin.sum_univ_two]
-  have hGp_neg : realFrob (horizGrad X YX) p < 0 := by rw [hGp]; norm_num
+  have hXY_A : Xᴴ * (h_pos * X) = !![1] := by
+    rw [hposX]; ext i j; fin_cases i; fin_cases j
+    simp [X, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two]
+  have hG_A : horizGrad X (h_pos * X) = !![0; 1] := by
+    unfold horizGrad; rw [hP_val, hposX]
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two]
+  have hH_A_D : grassmannHess X (h_pos * X) (h_pos * D) D = !![0; 2] := by
+    unfold grassmannHess; rw [hP_val, hposD, hXY_A]
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [D, Matrix.mul_apply, Fin.sum_univ_two]
+    norm_num
+  have hH_A_p : grassmannHess X (h_pos * X) (h_pos * p) p = !![0; -1] := by
+    unfold grassmannHess; rw [hP_val, hposp, hXY_A]
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [p, Matrix.mul_apply, Fin.sum_univ_two]
+    norm_num
+  have hNewton_eq : grassmannHess X (h_pos * X) (h_pos * p) p = -(horizGrad X (h_pos * X)) + 0 := by
+    rw [hH_A_p, hG_A]; ext i j; fin_cases i <;> fin_cases j <;> simp
+  have hCurv_A : (2 : ℝ) * frobNormSq p ≤ realFrob p (grassmannHess X (h_pos * X) (h_pos * p) p) := by
+    rw [hH_A_p]
+    unfold frobNormSq realFrob
+    simp [p, Fin.sum_univ_two]
+  have hGp_A : realFrob (horizGrad X (h_pos * X)) p = -(1 / 2 : ℝ) := by
+    rw [hG_A]; simp [realFrob, p, Fin.sum_univ_two]
+  have hGp_A_neg : realFrob (horizGrad X (h_pos * X)) p < 0 := by rw [hGp_A]; norm_num
+  -- Model B (indefinite / saddle): h_neg = !![2, 1; 1, 1]
+  have hnegX : h_neg * X = !![2; 1] := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [h_neg, X, Matrix.mul_apply, Fin.sum_univ_two]
+  have hnegd : h_neg * d_neg = !![-1; -1] := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [h_neg, d_neg, Matrix.mul_apply, Fin.sum_univ_two]
+  have hXY_B : Xᴴ * (h_neg * X) = !![2] := by
+    rw [hnegX]; ext i j; fin_cases i; fin_cases j
+    simp [X, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two]
+  have hG_B : horizGrad X (h_neg * X) = !![0; 1] := by
+    unfold horizGrad; rw [hP_val, hnegX]
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two]
+  have hH_B_d : grassmannHess X (h_neg * X) (h_neg * d_neg) d_neg = !![0; 1] := by
+    unfold grassmannHess; rw [hP_val, hnegd, hXY_B]
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [d_neg, Matrix.mul_apply, Fin.sum_univ_two]
+    norm_num
+  have hCurv_B : realFrob d_neg (grassmannHess X (h_neg * X) (h_neg * d_neg) d_neg) < 0 := by
+    rw [hH_B_d]; unfold realFrob; simp [d_neg, Fin.sum_univ_two]
+  have hDesc_B : realFrob (horizGrad X (h_neg * X) + 0) d_neg < 0 := by
+    rw [add_zero, hG_B]; unfold realFrob; simp [d_neg, Fin.sum_univ_two]
   have hbdry : frobNormSq ((0 : Matrix (Fin 2) (Fin 1) ℂ) + ((1 : ℝ) : ℂ) • d_neg) = (1 : ℝ) ^ 2 := by
     simp [frobNormSq, realFrob, d_neg, Fin.sum_univ_two]
-  have hq_dec : grassmannQuadModel (horizGrad X YX)
+  have hq_dec : grassmannQuadModel (horizGrad X (h_neg * X))
       ((0 : Matrix (Fin 2) (Fin 1) ℂ) + ((1 : ℝ) : ℂ) • d_neg)
-      ((0 : Matrix (Fin 2) (Fin 1) ℂ) + ((1 : ℝ) : ℂ) • H_neg) <
-      grassmannQuadModel (horizGrad X YX) 0 0 := by
-    rw [hG_val]
+      ((0 : Matrix (Fin 2) (Fin 1) ℂ) + ((1 : ℝ) : ℂ) •
+        grassmannHess X (h_neg * X) (h_neg * d_neg) d_neg) <
+      grassmannQuadModel (horizGrad X (h_neg * X)) 0 0 := by
+    rw [hG_B, hH_B_d]
     have hval1 : grassmannQuadModel (!![0; 1] : Matrix (Fin 2) (Fin 1) ℂ)
         ((0 : Matrix (Fin 2) (Fin 1) ℂ) + ((1 : ℝ) : ℂ) • d_neg)
-        ((0 : Matrix (Fin 2) (Fin 1) ℂ) + ((1 : ℝ) : ℂ) • H_neg) = -(3 / 2 : ℝ) := by
+        ((0 : Matrix (Fin 2) (Fin 1) ℂ) + ((1 : ℝ) : ℂ) • (!![0; 1] : Matrix (Fin 2) (Fin 1) ℂ)) =
+        -(3 / 2 : ℝ) := by
       unfold grassmannQuadModel realFrob
-      simp [d_neg, H_neg, Fin.sum_univ_two]
+      simp [d_neg, Fin.sum_univ_two]
       norm_num
     have hval0 : grassmannQuadModel (!![0; 1] : Matrix (Fin 2) (Fin 1) ℂ) 0 0 = 0 := by
       unfold grassmannQuadModel realFrob; simp
     rw [hval1, hval0]; norm_num
   refine ⟨S, P, B, hr6, rfl, rfl, hbr.1.1, hbr.1.2.1, ?_, ?_, hpot.1, hpot_ub,
-    hsp4_pos, hsp4_lt, hX, hD, hHess_val, hGp, hGp_neg, hbdry, hq_dec⟩
+    hsp4_pos, hsp4_lt, hX, hD, hH_A_D, hNewton_eq, hCurv_A, hGp_A, hGp_A_neg,
+    hH_B_d, hCurv_B, hDesc_B, hbdry, hq_dec⟩
   · simpa using hD1.2.2.1
   · simpa using hD1.2.2.2.1
 
@@ -2333,7 +2560,7 @@ def node_ks_sharper_lipschitz_pairwise_potential_and_finite_mesh_plateau_law : N
     imports := [
       "IMPORTED: Mod93.{R_plus, R_plus_deriv, R_plus_deriv2, R_plus_bounds, R_plus_deriv_and_curvature_bounds, R_plus_div_id_strictAntiOn, phiPlusSlope, phiPlusSlopeDeriv, phiPlusSlope_hasDerivAt, K_eq_spec, K_vac, K_vac_pos}, Mod98.{ksStatFunc, K_ks, F_ks, ksSofteningExcess, E_ks_field, quadPolTerm, K_ks_and_F_ks_spec_and_sandwich, ks_envelope_deriv_concavity_convexity_and_screening}, Mathlib.{monotoneOn_of_deriv_nonneg, integrableOn_Ioi_rpow_of_lt, integral_Ioi_rpow_of_lt, exists_hasDerivAt_eq_slope}",
       "MODEL: vacuum response elasticity ksGamma r = 1 - k R'_+(k) / R_+(k) in (0, 1), softening fraction ksFrac r s = 1 - k / K_ks(r, s), infinite-domain KS nuclear softening potential ksSofteningPot r u Z R, and actual finite-mesh polarization energy ksFiniteMeshPolEnergy (including optional point-mode discrete bare-linearization subtraction subBare)",
-      "SCOPE: proves directly in the registered headline (1) Phi''_+(r, K) >= gamma k / K^2 for K >= k and sharper KS response Lipschitz law 0 <= ksFrac r s_2 - ksFrac r s_1 <= (s_2 - s_1) / ksGamma r; (2) exact pairwise field continuity |E_ks(u_2, D) - E_ks(u_1, D)| <= |D|^3 / (8 pi k gamma) * |u_1^{-1} - u_2^{-1}|, certified IntegrableOn nuclear softening potential 0 <= Delta V_u(R) <= min(Z / R, Z^3 / (40 pi k gamma u R^5)), and strict pairwise separation 0 < Delta V_{u_1}(R) - Delta V_{u_2}(R) <= Z^3 / (40 pi k gamma R^5) * (u_1^{-1} - u_2^{-1}); (3) exact Hermitian Stiefel 1-electron X2C trace perturbation bound |Re Tr(X^H h_2 X) - Re Tr(X^H h_1 X)| <= N delta_h; and (4) the Actual Finite-Mesh Many-Electron Variational u_*-Plateau Bound derived directly from the constituent X2C, u-independent E_2e, nonlinear KS U_corr, and optional point-mode discrete bare-linearization subtraction terms, yielding |sInf E_tot2 - sInf E_tot1| <= N (delta_h + delta_pol), attained-minimizer bound <= N (delta_h + delta_pol), and neutral-cation ionization bound |IE_2 - IE_1| <= (2 N - 1) (delta_h + delta_pol). HARD BOUNDARY: pointwise potential convergence for R > 0 does not yield uniform sup-norm convergence through R = 0 (continuum convergence requires near-origin density control); variational bounds apply to global infima/minimizers rather than arbitrary stationary points; finite-mesh resolution across u_* in 10^{12}..10^{27} is audited numerically in planned companion experiment EXP-LP-099B"
+      "SCOPE: proves directly in the registered headline (1) Phi''_+(r, K) >= gamma k / K^2 for K >= k and sharper KS response Lipschitz law 0 <= ksFrac r s_2 - ksFrac r s_1 <= (s_2 - s_1) / ksGamma r; (2) exact pairwise field continuity |E_ks(u_2, D) - E_ks(u_1, D)| <= |D|^3 / (8 pi k gamma) * |u_1^{-1} - u_2^{-1}|, certified IntegrableOn nuclear softening potential 0 <= Delta V_u(R) <= min(Z / R, Z^3 / (40 pi k gamma u R^5)), and strict pairwise separation 0 < Delta V_{u_1}(R) - Delta V_{u_2}(R) <= Z^3 / (40 pi k gamma R^5) * (u_1^{-1} - u_2^{-1}); (3) exact Hermitian Stiefel 1-electron X2C trace perturbation bound |Re Tr(X^H h_2 X) - Re Tr(X^H h_1 X)| <= N delta_h; and (4-5) both the general constituent finite-mesh many-electron variational u_*-plateau bound AND its Stiefel-trace-specialized corollary directly discharging the neutral (N) and cation (N - 1) X2C trace bounds from (3), combined with u-independent E_2e, nonlinear KS U_corr, and optional point-mode discrete bare-linearization subtraction, yielding |sInf E_tot2 - sInf E_tot1| <= N (delta_h + delta_pol), attained-minimizer bound <= N (delta_h + delta_pol), and neutral-cation ionization bound |IE_2 - IE_1| <= (2 N - 1) (delta_h + delta_pol). HARD BOUNDARY: pointwise potential convergence for R > 0 does not yield uniform sup-norm convergence through R = 0 (continuum convergence requires near-origin density control); variational bounds apply to global infima/minimizers rather than arbitrary stationary points; finite-mesh resolution across u_* in 10^{12}..10^{27} is audited numerically in planned companion experiment EXP-LP-099B"
     ],
     title := "PART 2 (MOD 99) — SHARPER KS RESPONSE LIPSCHITZ LAW, PAIRWISE NUCLEAR POTENTIAL `u_*`-CONTINUITY & ACTUAL FINITE-MESH MANY-ELECTRON `u_*`-PLATEAU BOUND",
     paper := "Foundation/Rung2_Matter_3D/LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.lean (Module 99, Part 2)" }
@@ -2366,7 +2593,7 @@ def node_canonical_living_conditional_alpha_plateau_substrate_bridge : NodeMeta 
     imports := [
       "IMPORTED: Mod62.{SubstrateSpec}, Mod91.{b1_SM..db3_L}, Mod93.{LivingSolitonEmergencePackage, canonical_living_soliton_instantiation, R_plus, K_vac, K_vac_pos}, Mod95.{realFrob, frobNormSq, stiefelProj, horizGrad}, Mod97.{dirac1sRestFrac, dirac1sHartree}, Mod98.{E_ks_field, ksClrDrift, quadPolTerm, ks_point_charge_finiteness_and_living_clr_lyapunov}, Mod99.Parts1-4",
       "MODEL: strictly irreducible (2 own data / 2 own proof fields: 0 < u_lo < u_hi) bridge package LivingConditionalAlphaPlateauBridgePackage S P wiring Rung-0 SubstrateSpec S and Rung-2.2 LivingSolitonEmergencePackage S across 7/7 spine-reaching conjuncts",
-      "SCOPE: strictly zero-piggybacking, zero-dead-field rooted bridge (4/4 own fields strictly load-bearing, 7/7 top-level spine-reaching conjuncts in BRIDGE_AUDIT) deriving from shared (S, P, B) parameters: (1-4) vacuum elasticity 0 < ksGamma P.r_lat < 1, strictly positive ordered living CliffordCLR initial restoration drifts 0 < Kdot(u_hi) < Kdot(u_lo), sharper KS response Lipschitz & pairwise field bound, and strict infinite-domain nuclear potential softening separation 0 < Delta V_{u_lo}(R) - Delta V_{u_hi}(R) <= Z^3 / (40 pi k gamma R^5) * (u_lo^{-1} - u_hi^{-1}); (5) actual finite-mesh many-electron variational u_*-plateau across B.u_lo < B.u_hi covering X2C, u-independent E_2e, nonlinear KS U_corr, and optional point-mode discrete bare-linearization subtraction (|sInf E_tot2 - sInf E_tot1| <= N (delta_h + delta_pol), |Delta E_N| <= N (delta_h + delta_pol), |Delta IE| <= (2 N - 1) (delta_h + delta_pol)); (6) Buckingham-Pi invariance anchored to B.u_hi for dimensionless IE_Z / IE_H directly coupled to top-down Sp(4)/S_3c perturbations (increasing n_W and/or t_3 strictly raises alpha_OS^{-1}(0), lowers alpha_3^{-1}(M_Z), and pushes uStarAU strictly above B.u_hi); and (7) living Stiefel 1-electron X2C trace perturbation stability coupled with positive living CliffordCLR drift at B.u_lo, exact horizontal complex Grassmann Hessian, and inexact Newton descent on the same orthonormal frame X. Non-vacuity is constructively witnessed at r_lat = 6, u_lo = 1, u_hi = 2, Z = 1, R = 1, Sp(4) n_W = 8 < 10, and an explicit 2x1 Grassmann Newton + Steihaug-Toint step by canonical_living_conditional_alpha_plateau_instantiation. HARD BOUNDARY (eft_interface_bridged): explicitly retains (a) UV hypercolor boundary convention alpha_hc(mu_U) = alpha_U, strong-coupling marker alpha_hc(Lambda_IR), SM-singlet vs Higgs-capable representation status, IR misalignment t_3, and nonperturbative hadronic vacuum polarization; (b) constitutive identification C_QCD = 1 linking Lambda_QCD^4 to u_* and the single external dimensional anchor required for SI units; (c) Finkelstein-Rubinstein spin-statistics and X2C/Hartree-Fock electronic reduction; and (d) finite-mesh resolution, centered-FD Hessian truncation, and global multi-start basin selection audited numerically in planned companion experiments EXP-LP-099A/B/C"
+      "SCOPE: strictly zero-piggybacking, zero-dead-field rooted bridge (4/4 own fields strictly load-bearing, 7/7 top-level spine-reaching conjuncts in BRIDGE_AUDIT) deriving from shared (S, P, B) parameters: (1-4) vacuum elasticity 0 < ksGamma P.r_lat < 1, strictly positive ordered living CliffordCLR initial restoration drifts 0 < Kdot(u_hi) < Kdot(u_lo), sharper KS response Lipschitz & pairwise field bound, and strict infinite-domain nuclear potential softening separation 0 < Delta V_{u_lo}(R) - Delta V_{u_hi}(R) <= Z^3 / (40 pi k gamma R^5) * (u_lo^{-1} - u_hi^{-1}); (5) Stiefel-trace-specialized finite-mesh many-electron variational u_*-plateau across B.u_lo < B.u_hi directly discharging neutral (N) and cation (N - 1) X2C trace bounds together with u-independent E_2e, nonlinear KS U_corr, and optional point-mode discrete bare-linearization subtraction (|sInf E_tot2 - sInf E_tot1| <= N (delta_h + delta_pol), |Delta E_N| <= N (delta_h + delta_pol), |Delta IE| <= (2 N - 1) (delta_h + delta_pol)); (6) Buckingham-Pi invariance anchored to B.u_hi (preserving uStarAU = B.u_hi, scaling SI atomic energy by lam, and preserving dimensionless IE_Z / IE_H) directly coupled to top-down Sp(4)/S_3c perturbations (increasing n_W and/or t_3 with n1 <= n2 <= 16, t_3a <= t_3b, and n1 < n2 or t_3a < t_3b strictly raises alpha_OS^{-1}(0), lowers alpha_3^{-1}(M_Z), and pushes uStarAU strictly above B.u_hi); and (7) living KS-potential-shifted Stiefel 1-electron trace stability (constructing h_KS(u) = h_base + diag(ksSofteningPot P.r_lat u Z (R_orb a)) directly from (P, B) with zero free delta_h premise!) coupled with exact horizontal complex Grassmann Hessian and inexact Newton descent for the same living Hamiltonian h_KS(B.u_hi). Non-vacuity is constructively witnessed at r_lat = 6, u_lo = 1, u_hi = 2, Z = 1, R = 1, Sp(4) n_W = 8 < 10, and two cleanly separated 2x1 Hermitian Grassmann models (SPD Newton h_pos = !![1,1;1,3] and saddle negative-curvature Steihaug-Toint h_neg = !![2,1;1,1]) by canonical_living_conditional_alpha_plateau_instantiation. HARD BOUNDARY (eft_interface_bridged): explicitly retains (a) UV hypercolor boundary convention alpha_hc(mu_U) = alpha_U, strong-coupling marker alpha_hc(Lambda_IR), SM-singlet vs Higgs-capable representation status, IR misalignment t_3, and nonperturbative hadronic vacuum polarization; (b) constitutive identification C_QCD = 1 linking Lambda_QCD^4 to u_* and the single external dimensional anchor required for SI units; (c) Finkelstein-Rubinstein spin-statistics and X2C/Hartree-Fock electronic reduction; and (d) finite-mesh resolution, centered-FD Hessian truncation, and global multi-start basin selection audited numerically in planned companion experiments EXP-LP-099A/B/C"
     ],
     title := "PART 5 (MOD 99) — STRICTLY IRREDUCIBLE `LivingConditionalAlphaPlateauBridgePackage` SUBSTRATE BRIDGE & CONSTRUCTIVE WITNESS (`.rooted`, `eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.lean (Module 99, Part 5)" }
