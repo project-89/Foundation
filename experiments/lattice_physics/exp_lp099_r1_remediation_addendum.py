@@ -143,6 +143,9 @@ def run_r1_p1_3_exact_lean_ksgamma(lib, K_vac: float) -> Dict[str, Any]:
         if s_val <= 0:
             return mp.mpf(0)
         f = lambda d: mp_phi_plus_slope(K_vac_mp + d) - 1 - (K_vac_mp * K_vac_mp * s_val) / ((K_vac_mp + d) ** 2)
+        if s_val >= mp.mpf(1):
+            d0 = mp.mpf(float(lib.c_ks_delta(R_LAT, K_vac, float(s_val))))
+            return mp.findroot(f, (d0 * mp.mpf("0.9999"), d0 * mp.mpf("1.0001")), solver="anderson")
         d_hi = max(mp.mpf("1e-12"), 2 * s_val / (ks_gamma_lean_mp / K_vac_mp) + mp.mpf(R_LAT) * (1 + s_val ** (mp.mpf(1) / 3)))
         while f(d_hi) < 0:
             d_hi *= 2
