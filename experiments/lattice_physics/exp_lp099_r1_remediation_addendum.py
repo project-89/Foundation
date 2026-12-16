@@ -278,6 +278,28 @@ def _worker_solve_basic(kw: Dict[str, Any]) -> Dict[str, Any]:
     return c99.solve_atom_strict_newton(**kw)
 
 
+def _make_aufbau_X(mesh: Dict[str, Any], tbl: Dict[str, Any], occ_by_l: List[int]) -> np.ndarray:
+    """Construct exact orthonormal 1-body Aufbau eigenstate determinant for target l-shell occupancies."""
+    n_ch, n_rad = tbl["n_ch"], mesh["n_rad"]
+    N = sum(occ_by_l)
+    X = np.zeros((n_ch * n_rad, N), dtype=np.complex128)
+    col = 0
+    for l_val, target in enumerate(occ_by_l):
+        if target == 0:
+            continue
+        cands = []
+        for ci, ch in enumerate(tbl["channels"]):
+            if ch[1] == l_val:
+                w, v = np.linalg.eigh(mesh["h1_by_kap"][ch[0]])
+                for k in range(min(target, len(w))):
+                    cands.append((float(w[k]), ci, v[:, k]))
+        cands.sort(key=lambda x: x[0])
+        for _, ci, vec in cands[:target]:
+            X[ci * n_rad:(ci + 1) * n_rad, col] = vec
+            col += 1
+    return lp98c.polar_retract(X)
+
+
 def _solve_copper_plateau_clean(so_path: str, c_light: float, K_vac: float, u_h1_099bc: float, u_h2_pdg22: float, u_he4_legacy: float) -> Dict[str, Any]:
     """
     R1-3 (P1-4): Clean lowest-energy Copper (`Z=29`, `Cu+ 3d^10`) 16-decade u_*-plateau
@@ -312,16 +334,25 @@ def _solve_copper_plateau_clean(so_path: str, c_light: float, K_vac: float, u_h1
         r.pop("X_final", None); r.pop("mesh", None)
         return r, X_cur
 
-    # 1. Find true lowest-energy strictly converged Pure Coulomb Frozen basins (3 blind starts, all strictly polished!)
+    # 1. Find true lowest-energy strictly converged Pure Coulomb Frozen basins:
+    #    Include BOTH blind random start AND explicit 1-body Aufbau starts (3d^9 4s^2 / 3d^10 4s^1 for Cu,
+    #    3d^9 4s^1 / 3d^10 for Cu+), selecting strictly by lowest converged E_tot (zero occupation hardcoding!).
+    mesh_cu_frz = b99.build_qr_x2c_point_mesh(lib, 29, c_light, 1e22, K_vac, "pure_coulomb_frozen", edges_cu, deg=5)
     frz_n_polished = []
+    for s in (0, 1):
+        rn0 = b99.settle_qr_point_atom(so_path, 29, 29, c_light, 1e22, "pure_coulomb_frozen", edges_cu, deg=5, seed=s, max_iter=350, return_X=True)
+        frz_n_polished.append(_strict_polish(29, 29, 1e22, "pure_coulomb_frozen", edges_cu, rn0["X_final"]))
+    for occ_n in ([8, 12, 9, 0], [7, 12, 10, 0]):
+        X0_n = _make_aufbau_X(mesh_cu_frz, tbl, occ_n)
+        frz_n_polished.append(_strict_polish(29, 29, 1e22, "pure_coulomb_frozen", edges_cu, X0_n))
+
     frz_c_polished = []
-    for s in (0, 1, 2):
-        rn0 = b99.settle_qr_point_atom(so_path, 29, 29, c_light, 1e22, "pure_coulomb_frozen", edges_cu, deg=5, seed=s, max_iter=500, return_X=True)
-        rn_p, Xn_p = _strict_polish(29, 29, 1e22, "pure_coulomb_frozen", edges_cu, rn0["X_final"])
-        frz_n_polished.append((rn_p, Xn_p))
-        rc0 = b99.settle_qr_point_atom(so_path, 29, 28, c_light, 1e22, "pure_coulomb_frozen", edges_cu, deg=5, seed=s, max_iter=500, return_X=True)
-        rc_p, Xc_p = _strict_polish(29, 28, 1e22, "pure_coulomb_frozen", edges_cu, rc0["X_final"])
-        frz_c_polished.append((rc_p, Xc_p))
+    for s in (0, 1):
+        rc0 = b99.settle_qr_point_atom(so_path, 29, 28, c_light, 1e22, "pure_coulomb_frozen", edges_cu, deg=5, seed=s, max_iter=350, return_X=True)
+        frz_c_polished.append(_strict_polish(29, 28, 1e22, "pure_coulomb_frozen", edges_cu, rc0["X_final"]))
+    for occ_c in ([7, 12, 9, 0], [6, 12, 10, 0]):
+        X0_c = _make_aufbau_X(mesh_cu_frz, tbl, occ_c)
+        frz_c_polished.append(_strict_polish(29, 28, 1e22, "pure_coulomb_frozen", edges_cu, X0_c))
 
     frz_n, X_fn = min([pair for pair in frz_n_polished if pair[0]["strict_converged"]], key=lambda pair: pair[0]["E_tot"])
     frz_c, X_fc = min([pair for pair in frz_c_polished if pair[0]["strict_converged"]], key=lambda pair: pair[0]["E_tot"])
@@ -476,13 +507,28 @@ def main() -> None:
                 so_path=so_path, Z=Z_v, N=N_v, c_light=c_hybrid_099bc, u_star=u_h2_consistent_pdg22,
                 nuclear_model="ks_point_charge", living_ks=True, seed=0, deg=5, l_max=3,
             )))
-    # 2. Matched multi-start deg=7 on Cu (Z=29, seed=0,1,2) so both 3d^10 ground and 3d^9 4s^1 excited basins are compared!
+    # 2. Matched multi-start + closed-shell 3d^10 Aufbau start on deg=7 Cu (Z=29), selecting strictly by lowest E_tot!
+    edges_cu_d7 = b99.make_core_resolving_edges(29, u_h1_099bc, K_vac, core_frac=0.05, n_core=4, n_outer=16)
+    mesh_cu_d7 = b99.build_qr_x2c_point_mesh(lib, 29, c_hybrid_099bc, u_h1_099bc, K_vac, "living_ks_full", edges_cu_d7, deg=7)
+    tbl_main = lp95.get_spinor_tables(3)
+    X0_cu_d7_3d10 = _make_aufbau_X(mesh_cu_d7, tbl_main, [6, 12, 10, 0])
+    X0_cu_d7_3d10_4s1 = _make_aufbau_X(mesh_cu_d7, tbl_main, [7, 12, 10, 0])
     for s_v in (0, 1, 2):
         for kind, N_v in (("N", 29), ("C", 28)):
-            jobs.append((("cu_d7", s_v, kind), dict(
+            jobs.append((("cu_d7", f"seed_{s_v}", kind), dict(
                 so_path=so_path, Z=29, N=N_v, c_light=c_hybrid_099bc, u_star=u_h1_099bc,
                 nuclear_model="ks_point_charge", living_ks=True, seed=s_v, deg=7, l_max=3,
             )))
+    jobs.append((("cu_d7", "aufbau_3d10_4s1", "N"), dict(
+        so_path=so_path, Z=29, N=29, c_light=c_hybrid_099bc, u_star=u_h1_099bc,
+        nuclear_model="ks_point_charge", living_ks=True, seed=0, deg=7, l_max=3,
+        X_init_override=X0_cu_d7_3d10_4s1,
+    )))
+    jobs.append((("cu_d7", "aufbau_3d10", "C"), dict(
+        so_path=so_path, Z=29, N=28, c_light=c_hybrid_099bc, u_star=u_h1_099bc,
+        nuclear_model="ks_point_charge", living_ks=True, seed=0, deg=7, l_max=3,
+        X_init_override=X0_cu_d7_3d10,
+    )))
     # 3. Also run deg=7 H (Z=1) at u_h1_099bc for exact ratio denominator
     jobs.append((("h_d7", 0, "N"), dict(
         so_path=so_path, Z=1, N=1, c_light=c_hybrid_099bc, u_star=u_h1_099bc,
@@ -523,10 +569,12 @@ def main() -> None:
     h2_sens_rows.sort(key=lambda r: r["Z"])
     max_h1_h2_shift = max(r["abs_diff_dimless"] for r in h2_sens_rows)
 
-    # Assemble P2-5 matched multi-start deg=5 vs deg=7 Copper basin comparison
+    # Assemble P2-5 matched multi-start + Aufbau deg=5 vs deg=7 Copper basin comparison
     ie_h_d7 = -float(res_map[("h_d7", 0, "N")]["E_tot"])
-    cu_d7_n_cands = [res_map[("cu_d7", s, "N")] for s in (0, 1, 2)]
-    cu_d7_c_cands = [res_map[("cu_d7", s, "C")] for s in (0, 1, 2)]
+    cu_d7_n_keys = ["seed_0", "seed_1", "seed_2", "aufbau_3d10_4s1"]
+    cu_d7_c_keys = ["seed_0", "seed_1", "seed_2", "aufbau_3d10"]
+    cu_d7_n_cands = [res_map[("cu_d7", k, "N")] for k in cu_d7_n_keys]
+    cu_d7_c_cands = [res_map[("cu_d7", k, "C")] for k in cu_d7_c_keys]
     cu_d7_n_best = min([r for r in cu_d7_n_cands if r["strict_converged"]], key=lambda r: r["E_tot"])
     cu_d7_c_best = min([r for r in cu_d7_c_cands if r["strict_converged"]], key=lambda r: r["E_tot"])
     r_cu_d7_ground = float((cu_d7_c_best["E_tot"] - cu_d7_n_best["E_tot"]) / ie_h_d7)
@@ -610,11 +658,11 @@ def main() -> None:
         "deg7_multistart_ground_Cu_ratio": r_cu_d7_ground,
         "matched_ground_basin_abs_diff_deg5_vs_deg7": float(cu_ground_d5_vs_d7_diff),
         "deg7_Cu_plus_3d10_occ_l": [round(v, 5) for v in cu_d7_c_best["occ_l"]],
-        "deg7_Cu_plus_all3_seeds": [
-            {"seed": s, "E_tot": float(res_map[("cu_d7", s, "C")]["E_tot"]),
-             "res": float(res_map[("cu_d7", s, "C")]["res"]),
-             "occ_l": [round(v, 4) for v in res_map[("cu_d7", s, "C")]["occ_l"]]}
-            for s in (0, 1, 2)
+        "deg7_Cu_plus_all_starts": [
+            {"start": k, "E_tot": float(res_map[("cu_d7", k, "C")]["E_tot"]),
+             "res": float(res_map[("cu_d7", k, "C")]["res"]),
+             "occ_l": [round(v, 4) for v in res_map[("cu_d7", k, "C")]["occ_l"]]}
+            for k in cu_d7_c_keys
         ],
     }
 
