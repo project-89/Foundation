@@ -1,20 +1,20 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2298,
-  "spine_law_strict": 447,
-  "spine_conjunction_bundle": 143,
+  "standalone_mathematics": 2311,
+  "spine_law_strict": 451,
+  "spine_conjunction_bundle": 145,
   "scaffold": 39,
   "primitive_mention_only": 49,
   "eft_interface_bridged": 40,
   "controller": 130},
  "summary_by_rung":
- [{"total": 3082,
+ [{"total": 3101,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
-    "standalone_mathematics": 1997,
-    "spine_law_strict": 443,
-    "spine_conjunction_bundle": 121,
+    "standalone_mathematics": 2010,
+    "spine_law_strict": 447,
+    "spine_conjunction_bundle": 123,
     "scaffold": 39,
     "primitive_mention_only": 49,
     "eft_interface_bridged": 0,
@@ -219,6 +219,22 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.CorrelatedByzantineFrontierAndHeadroomStability.headroom_lag_bounds_and_continuous_hbar_oscillator_stability"},
+  {"total_conjuncts": 2,
+   "title":
+   "Simultaneous bulk Euler steps preserve a strong rectangle without clipping",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.DirectionalCapture.invariant"},
+  {"total_conjuncts": 2,
+   "title":
+   "Exact line derivatives of the reduced phase and strength equations",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.DirectionalCapture.linearization"},
   {"total_conjuncts": 8,
    "title":
    "BIDIRECTIONAL CHIRAL RING SWITCHING VS STATIC ORIENTATION TRAP & SPINE DISSIPATION LEDGER (SPINE CHIRAL RING ROOTING): on ZMod N (N >= 3), any fixed unit step suffers a mirror target requiring N - 1 steps while sign reversal hits in 1 step, bidirectional choice hits every target in <= floor(N/2) steps, and mid-walk switching at tick k arrives at the mirror target at tick 2k + 1; welded to Spine.canonPhaseFlow on chiralRingCoupling (for g > 0, non-stall iff not (m+1) | 2q, antisymmetric under exogenous q -> -q, reciprocalRingCoupling stalls at 0); strictly one-signed sigma(t) matches static alpha0 identically on ZMod N and up to strictly monotone time reparametrization of the tangential wall-sweep coordinate on SLPlane straight-wall dynamics; rooting thermoMargin at the exact Spine ChiralRing Lyapunov dissipation rate W = -d/dt(ringEnergy) >= 0 reproduces the n_carved <= 1 or I_phi = 0 tautology (for 0 < n_carved, 0 <= I_phi <= 1) across all ring states while yielding multi-floor violation (-log 6 < 0) on zero-dissipation rigidly rotating twisted states and strict satisfaction (> 0) on non-rigid pulse states at T_act = 1, n_carved = 6, I_phi = 1, C_0 = 0 whenever g >= 1",
@@ -5955,7 +5971,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3456,
+ "node_count": 3475,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
