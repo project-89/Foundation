@@ -1,0 +1,791 @@
+{
+  "experiment": "EXP-LP-099_R1_REMEDIATION",
+  "title": "R1 Remediation & Verification Addendum for EXP-LP-099A/B/C (Rung 2.4D)",
+  "lean_module": "Foundation/Rung2_Matter_3D/LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.lean",
+  "lean_module_sha256": "614f55868d785a81c85f6de4daacce063e171ce75e8ec5251bf47533bd66460d",
+  "script_relpath": "experiments/lattice_physics/exp_lp099_r1_remediation_addendum.py",
+  "script_sha256": "ae2138e84a712065dda917798893898ad978949bbec331951ac7e72899bb852a",
+  "c99_kernel_sha256": "124628d3a35d5e19bcf055cc700ff7e8c5a90f0020b2522e5a2910c5966ae508",
+  "backend": "macOS-Accelerate",
+  "git_head": "5d732112d37bf516ba9b56fb8acfd40bed9abec6",
+  "git_worktree_dirty": false,
+  "elapsed_s": 541.0611100196838,
+  "locked_receipts_preserved": {
+    "exp_lp099a_results_updated_pdg2024": "3db15a451f8e32e4927c58055ceedc5d4867f2b7a3b3422b84b7584b75af7d74",
+    "exp_lp099b_results_untouched": "1e87dd88930eccfc650623195aa1c3f30d5f261b89dc4e7c28df7fb1211e4e29",
+    "exp_lp099c_results_untouched": "efb9758ac921085bf458d7ecb58281021681b859c3e19650f15e1819c5eb4c7f",
+    "exp_lp094_results_read_only": "0852e007231fbb21952d3eda1ebf3b143eeae5a6f3a60efa095485dc7473737c"
+  },
+  "remediations": {
+    "P1_2_hybrid_provenance_and_u_star_sensitivity": {
+      "passed": true,
+      "hybrid_benchmark_disclosure": "Locked confirmatory EXP-LP-099B (eef7f0c58) and EXP-LP-099C (cc7af924d) used the archived PDG2022-had5 H2 coupling c=135.549055 paired with H1-proxy u_*=1.035116e+22 from prior EXP-LP-099A commit a76795630 (sha256 f140513a...). Exact consistent H2 at c=135.549055 gives u_*^H2=1.059361e+22 (+2.3423%), and updated PDG2024 EXP-LP-099A (commit 089924da9) gives c_H2=135.572758 and u_*^H2=1.060287e+22. Direct sensitivity at fixed c confirms shifting u_* from H1 to consistent H2 shifts dimensionless IE_Z/IE_H by at most 4.120e-06 across Z=1..118.",
+      "prior_099a_commit": "a76795630",
+      "prior_099a_sha256_used_by_099b_099c": "f140513a43cd7f59554e50675b3c2b88f54d243a67d7148c4d951ccd514da418",
+      "updated_099a_sha256_pdg2024": "3db15a451f8e32e4927c58055ceedc5d4867f2b7a3b3422b84b7584b75af7d74",
+      "c_hybrid_099BC": 135.54905458620604,
+      "u_star_H1_099BC": 1.0351156987721341e+22,
+      "u_star_H2_consistent_PDG22_exact": 1.059360807269211e+22,
+      "c_H2_PDG24_updated_099A": 135.57275757979735,
+      "u_star_H2_consistent_PDG24_updated_099A": 1.0602873650324988e+22,
+      "max_dimless_shift_uH1_to_uH2": 4.120129717954946e-06,
+      "sensitivity_rows": [
+        {
+          "Z": 1,
+          "symbol": "H",
+          "IE_ratio_locked_099C_uH1": 1.0,
+          "IE_ratio_consistent_uH2": 1.0,
+          "abs_diff_dimless": 0.0,
+          "strict_uH2": true
+        },
+        {
+          "Z": 10,
+          "symbol": "Ne",
+          "IE_ratio_locked_099C_uH1": 1.439251947058208,
+          "IE_ratio_consistent_uH2": 1.439251947017236,
+          "abs_diff_dimless": 4.09718925453717e-11,
+          "strict_uH2": true
+        },
+        {
+          "Z": 29,
+          "symbol": "Cu",
+          "IE_ratio_locked_099C_uH1": 0.5124969057490913,
+          "IE_ratio_consistent_uH2": 0.512496907180605,
+          "abs_diff_dimless": 1.431513685368202e-09,
+          "strict_uH2": true
+        },
+        {
+          "Z": 79,
+          "symbol": "Au",
+          "IE_ratio_locked_099C_uH1": 0.5715232934143493,
+          "IE_ratio_consistent_uH2": 0.5715234538981493,
+          "abs_diff_dimless": 1.6048380002686713e-07,
+          "strict_uH2": true
+        },
+        {
+          "Z": 118,
+          "symbol": "Og",
+          "IE_ratio_locked_099C_uH1": 0.5529868863536345,
+          "IE_ratio_consistent_uH2": 0.5529827662239165,
+          "abs_diff_dimless": 4.120129717954946e-06,
+          "strict_uH2": true
+        }
+      ]
+    },
+    "P1_3_exact_lean_ksGamma_50digit_certificate": {
+      "passed": true,
+      "K_vac_50dps": "2.0253735107373954902",
+      "ksGamma_Lean_exact": 0.5511438563983504,
+      "ksGamma_over_Kvac_reported_in_099B": 0.2721196132350376,
+      "ratio_factor_Kvac": 2.0253735107373956,
+      "identity_err_ksGamma_vs_Kvac_phi_deriv": 0.0,
+      "curvature_headline_min_margin": 2.811104319398316e-17,
+      "max_ksFrac_lipschitz_ratio": 1.0000000000000004,
+      "pairwise_exact_lean_bounds": [
+        {
+          "Z": 1,
+          "R": 0.0001,
+          "u1": 1e+21,
+          "u2": 1e+23,
+          "dv_u1": 0.000712885471699746,
+          "dv_u2": 7.128859194762962e-06,
+          "diff": 0.0007057566125049831,
+          "exact_lean_bound": 0.0007057570647593035,
+          "ratio_diff_over_exact_lean_bound": 0.9999993591926415,
+          "strictly_below_1": true
+        },
+        {
+          "Z": 29,
+          "R": 0.0005,
+          "u1": 1e+21,
+          "u2": 1e+23,
+          "dv_u1": 0.005563699186217844,
+          "dv_u2": 5.563703888634801e-05,
+          "diff": 0.005508062147331496,
+          "exact_lean_bound": 0.00550806689677269,
+          "ratio_diff_over_exact_lean_bound": 0.9999991377299363,
+          "strictly_below_1": true
+        },
+        {
+          "Z": 79,
+          "R": 0.002,
+          "u1": 1e+20,
+          "u2": 1e+22,
+          "dv_u1": 0.0010983764878068154,
+          "dv_u2": 1.0983767569151366e-05,
+          "diff": 0.0010873927202376642,
+          "exact_lean_bound": 0.0010873929920370696,
+          "ratio_diff_over_exact_lean_bound": 0.999999750044917,
+          "strictly_below_1": true
+        },
+        {
+          "Z": 118,
+          "R": 0.005,
+          "u1": 1e+21,
+          "u2": 1e+23,
+          "dv_u1": 3.748142028239384e-06,
+          "dv_u2": 3.74814203348434e-08,
+          "diff": 3.710660607904541e-06,
+          "exact_lean_bound": 3.710660613201946e-06,
+          "ratio_diff_over_exact_lean_bound": 0.9999999985723822,
+          "strictly_below_1": true
+        }
+      ]
+    },
+    "P1_4_copper_lowest_energy_3d10_plateau_helium_segregated": {
+      "passed": true,
+      "ground_basin_verified_Cu_plus_3d10": true,
+      "helium_strictly_segregated_from_continuation": true,
+      "frozen_ground_Cu": {
+        "E_N_Ha": -1653.562218964288,
+        "E_C_Ha": -1653.3059669809604,
+        "IE_Cu_over_IE_H": 0.5124970337578769,
+        "occ_N": [
+          7.99972,
+          11.99944,
+          9.00028,
+          0.00056
+        ],
+        "occ_C": [
+          6.0,
+          12.0,
+          10.0,
+          0.0
+        ],
+        "res_N": 8.980058042923816e-07,
+        "res_C": 4.649606311037086e-07
+      },
+      "corridor_1e21_1e23_span_3d10_ground": 3.585119054960728e-07,
+      "full_16dec_1e12_1e27_span_3d10_ground": 0.008330680941748825,
+      "qcd_H1_vs_H2_diff": 1.431513685368202e-09,
+      "qcd_H1_vs_He4_segregated_diff": 1.7905630944614614e-07,
+      "clean_16_decades": {
+        "1e27": {
+          "u_star": 1e+27,
+          "E_N_Ha": -1653.562218618142,
+          "E_C_Ha": -1653.30596663506,
+          "IE_Ha": 0.2562519830819383,
+          "IE_Cu_over_IE_H": 0.5124970332666425,
+          "res_N": 9.049141439014117e-07,
+          "res_C": 4.2782419047137027e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e26": {
+          "u_star": 1e+26,
+          "E_N_Ha": -1653.5622178989672,
+          "E_C_Ha": -1653.3059659163666,
+          "IE_Ha": 0.25625198260058824,
+          "IE_Cu_over_IE_H": 0.5124970323039468,
+          "res_N": 9.226881988415921e-07,
+          "res_C": 4.7385877479649884e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e25": {
+          "u_star": 1e+25,
+          "E_N_Ha": -1653.562215682624,
+          "E_C_Ha": -1653.3059637015092,
+          "IE_Ha": 0.25625198111470127,
+          "IE_Cu_over_IE_H": 0.5124970293322226,
+          "res_N": 8.771935214938872e-07,
+          "res_C": 8.250844296717379e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e24": {
+          "u_star": 1e+24,
+          "E_N_Ha": -1653.5622088589237,
+          "E_C_Ha": -1653.3059568824583,
+          "IE_Ha": 0.25625197646536435,
+          "IE_Cu_over_IE_H": 0.5124970200337804,
+          "res_N": 8.28409580194353e-07,
+          "res_C": 1.0369915427309862e-08,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e23": {
+          "u_star": 1e+23,
+          "E_N_Ha": -1653.5621878619736,
+          "E_C_Ha": -1653.305935899775,
+          "IE_Ha": 0.2562519621985757,
+          "IE_Cu_over_IE_H": 0.512496991500949,
+          "res_N": 7.638064814892145e-07,
+          "res_C": 5.253262286244301e-08,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e22": {
+          "u_star": 1e+22,
+          "E_N_Ha": -1653.5621232558062,
+          "E_C_Ha": -1653.3058713375426,
+          "IE_Ha": 0.25625191826361515,
+          "IE_Cu_over_IE_H": 0.5124969036331986,
+          "res_N": 7.141055709367728e-07,
+          "res_C": 2.155150994116677e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e21": {
+          "u_star": 1e+21,
+          "E_N_Ha": -1653.5619242901041,
+          "E_C_Ha": -1653.305672507166,
+          "IE_Ha": 0.2562517829380795,
+          "IE_Cu_over_IE_H": 0.5124966329890435,
+          "res_N": 6.512012784850618e-07,
+          "res_C": 7.578281006020433e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e20": {
+          "u_star": 1e+20,
+          "E_N_Ha": -1653.5613120455755,
+          "E_C_Ha": -1653.305060679046,
+          "IE_Ha": 0.25625136652956826,
+          "IE_Cu_over_IE_H": 0.5124958001934532,
+          "res_N": 6.025141068538408e-07,
+          "res_C": 5.282499168574523e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e19": {
+          "u_star": 1e+19,
+          "E_N_Ha": -1653.559431078498,
+          "E_C_Ha": -1653.303180991276,
+          "IE_Ha": 0.25625008722204257,
+          "IE_Cu_over_IE_H": 0.5124932416452018,
+          "res_N": 6.020374049274126e-07,
+          "res_C": 9.2987230347812e-08,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e18": {
+          "u_star": 1e+18,
+          "E_N_Ha": -1653.5536567269285,
+          "E_C_Ha": -1653.2974105668818,
+          "IE_Ha": 0.2562461600466577,
+          "IE_Cu_over_IE_H": 0.512485387503421,
+          "res_N": 7.157295494705332e-07,
+          "res_C": 2.853953628598795e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e17": {
+          "u_star": 1e+17,
+          "E_N_Ha": -1653.5359741643456,
+          "E_C_Ha": -1653.2797400295751,
+          "IE_Ha": 0.25623413477046597,
+          "IE_Cu_over_IE_H": 0.5124613375988865,
+          "res_N": 7.171054885591422e-07,
+          "res_C": 8.734765814688525e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e16": {
+          "u_star": 1e+16,
+          "E_N_Ha": -1653.482054817372,
+          "E_C_Ha": -1653.2258573466577,
+          "IE_Ha": 0.25619747071436905,
+          "IE_Cu_over_IE_H": 0.512388011499903,
+          "res_N": 5.790190445409191e-07,
+          "res_C": 4.1602332047773814e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e15": {
+          "u_star": 1000000000000000.0,
+          "E_N_Ha": -1653.3188676599882,
+          "E_C_Ha": -1653.0627811272602,
+          "IE_Ha": 0.2560865327279771,
+          "IE_Cu_over_IE_H": 0.5121661417552996,
+          "res_N": 6.288999389800503e-07,
+          "res_C": 9.564011382407096e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e14": {
+          "u_star": 100000000000000.0,
+          "E_N_Ha": -1652.8314681856095,
+          "E_C_Ha": -1652.5757128442744,
+          "IE_Ha": 0.2557553413350888,
+          "IE_Cu_over_IE_H": 0.5115037781142737,
+          "res_N": 5.576396355387012e-07,
+          "res_C": 6.42155157059358e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e13": {
+          "u_star": 10000000000000.0,
+          "E_N_Ha": -1651.4090434890202,
+          "E_C_Ha": -1651.1542538192432,
+          "IE_Ha": 0.2547896697769829,
+          "IE_Cu_over_IE_H": 0.5095724931590895,
+          "res_N": 7.041864438506907e-07,
+          "res_C": 2.1728851160697532e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "1e12": {
+          "u_star": 1000000000000.0,
+          "E_N_Ha": -1647.4204427339566,
+          "E_C_Ha": -1647.1683562210835,
+          "IE_Ha": 0.2520865128731202,
+          "IE_Cu_over_IE_H": 0.5041663523248937,
+          "res_N": 9.516561272023592e-07,
+          "res_C": 1.775077542211486e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99971,
+            11.99944,
+            9.00029,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        }
+      },
+      "standalone_reference_points": {
+        "u_star_QCD_H1": {
+          "u_star": 1.0351156987721341e+22,
+          "E_N_Ha": -1653.5621248545872,
+          "E_C_Ha": -1653.3058729352656,
+          "IE_Ha": 0.25625191932158486,
+          "IE_Cu_over_IE_H": 0.5124969057490913,
+          "res_N": 8.212510763276194e-07,
+          "res_C": 1.8136945065031344e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "u_star_QCD_H2": {
+          "u_star": 1.059360807269211e+22,
+          "E_N_Ha": -1653.5621259121358,
+          "E_C_Ha": -1653.3058739920984,
+          "IE_Ha": 0.2562519200373572,
+          "IE_Cu_over_IE_H": 0.512496907180605,
+          "res_N": 8.213689342920804e-07,
+          "res_C": 1.8261647594491803e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        },
+        "u_star_He4_legacy_segregated": {
+          "u_star": 1.7254362332062847e+21,
+          "E_N_Ha": -1653.561993251836,
+          "E_C_Ha": -1653.3057414220448,
+          "IE_Ha": 0.2562518297911538,
+          "IE_Cu_over_IE_H": 0.5124967266927819,
+          "res_N": 9.855109351405148e-07,
+          "res_C": 3.219416932978005e-07,
+          "strict_both": true,
+          "occ_N": [
+            7.99972,
+            11.99944,
+            9.00028,
+            0.00056
+          ],
+          "occ_C": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "P1_5_matched_L32_lp094_nuclear_comparison": {
+      "passed": true,
+      "box_size_matched_L": 32,
+      "pion_mass_definition_citation": "experiments/lattice_physics/exp_lp094_skyrmion_platonic_nuclei.py:3739-3747",
+      "pion_mass_definition": "m_pi * sqrt(e4 / (w2 * K_0)) = 1 (Skyrme strain length scale = 1, NOT box length L=32)",
+      "matched_L32_records": {
+        "massless_lam12_B1_Frozen": {
+          "key": "lam12_B1_Frozen_Skyrme",
+          "L": 32,
+          "B": 1,
+          "arm": "Frozen_Skyrme",
+          "m_pi_sq": 0.0,
+          "R_rms": 4.4715148789594155,
+          "R90": 6.689544077411839,
+          "R90_over_L": 0.20904825241911998,
+          "precision_qualified": true
+        },
+        "massless_lam12_B1_Living": {
+          "key": "lam12_B1_Living_Skyrme",
+          "L": 32,
+          "B": 1,
+          "arm": "Living_Skyrme",
+          "m_pi_sq": 0.0,
+          "R_rms": 4.438642261137801,
+          "R90": 6.5383484157892,
+          "R90_over_L": 0.2043233879934125,
+          "precision_qualified": true
+        },
+        "massless_lam12_B4_Frozen": {
+          "key": "lam12_B4_Frozen_Skyrme",
+          "L": 32,
+          "B": 4,
+          "arm": "Frozen_Skyrme",
+          "m_pi_sq": 0.0,
+          "R_rms": 10.39270024678976,
+          "R90": 13.88344337691482,
+          "R90_over_L": 0.43385760552858815,
+          "precision_qualified": true
+        },
+        "massless_lam12_B4_Living": {
+          "key": "lam12_B4_Living_Skyrme",
+          "L": 32,
+          "B": 4,
+          "arm": "Living_Skyrme",
+          "m_pi_sq": 0.0,
+          "R_rms": 10.194803534311077,
+          "R90": 13.592277219068187,
+          "R90_over_L": 0.42475866309588084,
+          "precision_qualified": true
+        },
+        "massive_pion_B1_Frozen": {
+          "key": "massive_pion_mL1_B1_Frozen_Skyrme",
+          "L": 32,
+          "B": 1,
+          "arm": "Frozen_Skyrme",
+          "m_pi_sq": 0.11252075059652349,
+          "R_rms": 2.936776985806208,
+          "R90": 4.330127018922202,
+          "R90_over_L": 0.1353164693413188,
+          "precision_qualified": true
+        },
+        "massive_pion_B1_Living": {
+          "key": "massive_pion_mL1_B1_Living_Skyrme",
+          "L": 32,
+          "B": 1,
+          "arm": "Living_Skyrme",
+          "m_pi_sq": 0.11252075059652349,
+          "R_rms": 2.912437776241143,
+          "R90": 4.330127019256558,
+          "R90_over_L": 0.13531646935176744,
+          "precision_qualified": true
+        },
+        "massive_pion_B4_Frozen": {
+          "key": "massive_pion_mL1_B4_Frozen_Skyrme",
+          "L": 32,
+          "B": 4,
+          "arm": "Frozen_Skyrme",
+          "m_pi_sq": 0.11252075059652349,
+          "R_rms": 5.421361928474278,
+          "R90": 7.262919523166974,
+          "R90_over_L": 0.22696623509896793,
+          "precision_qualified": true
+        },
+        "massive_pion_B4_Living": {
+          "key": "massive_pion_mL1_B4_Living_Skyrme",
+          "L": 32,
+          "B": 4,
+          "arm": "Living_Skyrme",
+          "m_pi_sq": 0.11252075059652349,
+          "R_rms": 5.38747127342123,
+          "R90": 7.262919523158427,
+          "R90_over_L": 0.22696623509870084,
+          "precision_qualified": true
+        }
+      },
+      "two_point_exponents_B1_to_B4": {
+        "matched_L32_massless_Living": 0.5998218154352407,
+        "matched_L32_massless_Frozen": 0.6083674821875444,
+        "matched_L32_massive_pion_Living": 0.44369052223245414,
+        "matched_L32_massive_pion_Frozen": 0.44221080508782096,
+        "unmatched_L40_massless_Living_ref": 0.485676754287548
+      },
+      "finite_volume_caveat": "At matched L=32, massless B=4 has severe box squeezing R90/L=0.424759 > 0.35 (inflating its two-point exponent to 0.599822 vs 0.485677 at L=40 where R90/L=0.2966), whereas massive-pion L=32 B=4 contracts cleanly inside the box (R90/L=0.226966, p=0.443691). Thus BOTH the matched-L32 comparison (0.600 -> 0.444) and the L40 massless comparison (0.486 -> 0.444) show reduced swelling with massive pions, while still far above B^(1/3) nuclear volume saturation."
+    },
+    "P2_5_matched_multistart_deg5_vs_deg7_Cu_ground_basin": {
+      "passed": true,
+      "locked_099C_C07_status_preserved": "FAIL (single-seed deg=7 Cu+ landed in excited 3d^9 4s^1 basin)",
+      "deg5_multistart_ground_Cu_ratio": 0.5124969058246854,
+      "deg7_multistart_ground_Cu_ratio": 0.512517806629563,
+      "matched_ground_basin_abs_diff_deg5_vs_deg7": 2.0900804877599377e-05,
+      "deg7_Cu_plus_3d10_occ_l": [
+        6.0,
+        12.0,
+        10.0,
+        0.0
+      ],
+      "deg7_Cu_plus_all_starts": [
+        {
+          "start": "seed_0",
+          "E_tot": -1653.2856936155085,
+          "res": 3.137931722397185e-07,
+          "occ_l": [
+            6.9998,
+            11.9995,
+            9.0002,
+            0.0005
+          ]
+        },
+        {
+          "start": "seed_1",
+          "E_tot": -1653.285693612515,
+          "res": 4.971909018163667e-07,
+          "occ_l": [
+            6.9998,
+            11.9995,
+            9.0002,
+            0.0005
+          ]
+        },
+        {
+          "start": "seed_2",
+          "E_tot": -1653.2856936153694,
+          "res": 4.0866956339028586e-07,
+          "occ_l": [
+            6.9998,
+            11.9995,
+            9.0002,
+            0.0005
+          ]
+        },
+        {
+          "start": "aufbau_3d10",
+          "E_tot": -1653.3062611895598,
+          "res": 3.9715411680609704e-07,
+          "occ_l": [
+            6.0,
+            12.0,
+            10.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "P2_1_to_4_audited_precision_qualifiers": {
+      "passed": true,
+      "P2_1_099A_h1_denominators_and_eq10p27": {
+        "s2_top_note": "Leading O(alpha) expansion of PDG Eq. 10.27 (excludes higher-order O(alpha*alpha_s) QCD corrections)",
+        "a03_n_valid_H1_proxy": 27,
+        "a03_n_total": 36,
+        "a04_t3_s3c_n_valid_H1_proxy": 15,
+        "a04_t3_s3c_n_total": 17,
+        "a04_hc_n_valid_H1_proxy": 6,
+        "a04_hc_n_total": 9
+      },
+      "P2_2_099B_B04_B05_og_differential_discretization": {
+        "locked_B04_B05_status_preserved": "FAIL (Au deg5 vs deg7 absolute diff 7.454e-4 > 3.333e-4 on n_outer=12)",
+        "Og_1e21_vs_1e23_differential_deg5_vs_deg7": 2.06145072711994e-06,
+        "qualification": "Og differential corridor shift between deg=5 and deg=7 is 2.061e-6 (not universally < 1e-6)."
+      },
+      "P2_3_099B_B06_scale_covariance_qualifier": {
+        "locked_B06_status_preserved": "FAIL (Cu IE_Z/IE_H diff 1.737e-7 > 1e-8 at solver tol=1e-6; algebraic=2.03e-16, energy_scale=9.86e-14)",
+        "qualification": "B06 tested single-seed Cu (3d^9 4s^1 cation) under L-BFGS termination near tol=1e-6 (~1.38e-6 on Cu+)."
+      },
+      "P2_4_099C_C03_trigger_scope_and_Tm_note": {
+        "ks_point_charge_n_audited_IE_trigger": 26,
+        "packing_B2Z_n_audited_IE_trigger": 15,
+        "Tm_Z69_ks_point_common_basin": true,
+        "Tm_Z69_ks_point_dIE_ratio": 2.813678121771357e-06,
+        "Tm_Z69_ks_point_res_max_all4": 7.34608376069271e-07,
+        "Tm_Z69_ks_point_occ_N": [
+          11.83581,
+          24.17377,
+          20.99016,
+          12.00026
+        ],
+        "Tm_Z69_ks_point_occ_C": [
+          11.84218,
+          23.99996,
+          20.15782,
+          12.00004
+        ],
+        "qualification": "C03 triggered multi-start on |dIE_Living - dIE_Frozen| > 1e-4, non-common occ_l, or res >= 1e-6 (not total-energy KS shift); Tm converged to a common mixed open-shell basin on Living and Frozen."
+      }
+    }
+  },
+  "all_remediations_passed": true
+}
