@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EXP-LP-100 · Blind structure benchmark</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#172d3d;font:15px/1.4 system-ui,sans-serif}
+main{margin:auto;max-width:1180px;padding:24px 3vw}header{border-top:4px solid #00655a;padding-top:12px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.04em}h2,summary{font-size:17px;font-weight:700}
+p{font-size:14px;color:#425566;margin:3px 0 8px}small{font-weight:750;color:#00655a;letter-spacing:.12em}
+section,details{background:white;border:1px solid #d7dede;border-radius:12px;padding:14px 18px;margin:12px 0}
+.scroll{overflow-x:auto}table{width:100%;min-width:900px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:3px 7px;white-space:nowrap;text-align:right;border-bottom:1px solid #e4e9ec}
+th:first-child{text-align:left;position:sticky;left:0;background:white}thead th{font-size:13px;color:#435669}
+th:nth-child(2){font-weight:500;text-align:center}td:nth-child(2){width:160px}
+tr>:nth-child(3){color:#00655a;background:#edf8f6;font-weight:700}tr>:nth-child(4){color:#a63e00}
+tr>:nth-child(5){color:#5546a4}u{text-underline-offset:3px;text-decoration-thickness:2px}
+svg{display:block;margin:auto}summary{cursor:pointer}details section{border:0;padding:0;margin:15px 0 0}
+.kinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:12px}
+.kinks div{border-top:1px solid #ced9da;padding-top:6px}.kinks span{font-size:13px;display:flex;align-items:center;
+justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums;line-height:1.8}
+.kinks svg{margin:0 0 0 auto}.kinks b{min-width:38px;text-align:right}
+@media print{body{background:white}main{padding:0}section{break-inside:avoid}.scroll{overflow:visible}
+table{min-width:0;font-size:11px}thead th{font-size:10px}td,th{padding:2px}details{break-before:page}}
+</style><main>
+    <header><small>EXP-LP-100 &nbsp; / &nbsp; FIXED BENCHMARK</small><h1>Blind structure benchmark</h1>
+    <p>Each plot compares multiscale Living, the original Living sampler and the matched K=0 control.
+    Underlines mark the best unrounded value across all eight arms for each target.</p></header>
+    <section><h2 id="selected_rmsd">Energy-selected Cα RMSD · Å ↓</h2><p>Each arm picks its lowest internal energy. Lower RMSD means a closer match to the reference.</p>
+    <div class="scroll"><table aria-labelledby="selected_rmsd"><thead><tr><th scope="col">Target</th>
+    <th scope="col">4.08 ⟶ 13.23</th><th scope="col">● Multi</th><th scope="col">■ Legacy</th><th scope="col">◆ K=0</th><th scope="col">Single</th><th scope="col">Legacy K=0</th><th scope="col">Frozen Hi</th><th scope="col">Frozen DM</th><th scope="col">Shuffled</th></tr></thead>
+    <tbody><tr><th scope="row">1LE1</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="31.88" cy="5" r="4" fill="#00655a"/>
+    <rect x="12.07" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M5.00 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>5.86</td><td>4.78</td><td>4.08</td><td>5.89</td><td>4.11</td><td><u>3.56</u></td><td>4.37</td><td>4.58</td></tr><tr><th scope="row">1L2Y</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="13.44" cy="5" r="4" fill="#00655a"/>
+    <rect x="3.92" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M25.31 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>4.64</td><td>4.24</td><td>5.42</td><td><u>4.12</u></td><td>6.24</td><td>5.38</td><td>6.26</td><td>6.08</td></tr><tr><th scope="row">1FSD</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="50.84" cy="5" r="4" fill="#00655a"/>
+    <rect x="78.44" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M44.00 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>7.12</td><td>9.18</td><td><u>6.66</u></td><td>7.26</td><td>7.57</td><td>7.05</td><td>7.05</td><td>7.49</td></tr><tr><th scope="row">1VII</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="62.39" cy="5" r="4" fill="#00655a"/>
+    <rect x="41.11" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M87.91 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>7.88</td><td><u>6.70</u></td><td>9.58</td><td>8.02</td><td>8.51</td><td>7.50</td><td>7.57</td><td>9.32</td></tr><tr><th scope="row">1CRN</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="104.88" cy="5" r="4" fill="#00655a"/>
+    <rect x="99.68" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M109.86 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>10.70</td><td>10.59</td><td>11.03</td><td>8.79</td><td>10.70</td><td>9.35</td><td><u>8.75</u></td><td>11.04</td></tr><tr><th scope="row">1PGB</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="143.00" cy="5" r="4" fill="#00655a"/>
+    <rect x="128.72" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M133.49 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>13.23</td><td>12.52</td><td>12.60</td><td>12.10</td><td>10.40</td><td><u>8.96</u></td><td>11.13</td><td>11.61</td></tr></tbody></table></div></section>
+    <section><h2 id="best_energy">Minimum common energy · kcal/mol ↓</h2><p>Final structures are rescored with the same living objective. This minimum can come from a different run than the structure above.</p>
+    <div class="scroll"><table aria-labelledby="best_energy"><thead><tr><th scope="col">Target</th>
+    <th scope="col">-41.58 ⟶ 2.42</th><th scope="col">● Multi</th><th scope="col">■ Legacy</th><th scope="col">◆ K=0</th><th scope="col">Single</th><th scope="col">Legacy K=0</th><th scope="col">Frozen Hi</th><th scope="col">Frozen DM</th><th scope="col">Shuffled</th></tr></thead>
+    <tbody><tr><th scope="row">1LE1</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="53.36" cy="5" r="4" fill="#00655a"/>
+    <rect x="61.63" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M94.97 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td><u>-26.16</u></td><td>-22.41</td><td>-12.89</td><td>-25.00</td><td>-12.38</td><td>-13.56</td><td>-25.36</td><td>-23.48</td></tr><tr><th scope="row">1L2Y</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="47.10" cy="5" r="4" fill="#00655a"/>
+    <rect x="32.02" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M92.95 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>-28.15</td><td><u>-31.85</u></td><td>-13.54</td><td>-31.17</td><td>-13.05</td><td>-15.78</td><td>-25.51</td><td>-15.83</td></tr><tr><th scope="row">1FSD</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="40.46" cy="5" r="4" fill="#00655a"/>
+    <rect x="1.50" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M65.22 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>-30.27</td><td><u>-41.58</u></td><td>-22.38</td><td>-40.69</td><td>-22.89</td><td>15.95</td><td>-40.47</td><td>-26.49</td></tr><tr><th scope="row">1VII</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="34.71" cy="5" r="4" fill="#00655a"/>
+    <rect x="48.11" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M41.10 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td><u>-32.11</u></td><td>-26.72</td><td>-30.07</td><td>-24.16</td><td>-30.61</td><td>69.49</td><td>-21.35</td><td>-1.57</td></tr><tr><th scope="row">1CRN</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="69.88" cy="5" r="4" fill="#00655a"/>
+    <rect x="80.70" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M50.46 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>-20.89</td><td>-16.33</td><td>-27.08</td><td>-29.28</td><td><u>-33.14</u></td><td>159.45</td><td>-13.79</td><td>28.78</td></tr><tr><th scope="row">1PGB</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="143.00" cy="5" r="4" fill="#00655a"/>
+    <rect x="113.62" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M87.76 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>2.42</td><td>-5.83</td><td>-15.19</td><td>-2.76</td><td><u>-16.86</u></td><td>82.76</td><td>20.13</td><td>5.32</td></tr></tbody></table></div></section>
+    <section><h2>Five-residue kink recovery</h2><p>Each filled mark counts a paired trial where multiscale Living finished closer to the reference than the named control.</p>
+    <div class="kinks"><div><strong>1LE1</strong><span>vs Legacy<svg width="106" height="10" aria-hidden="true">
+    <path d="M0 5h106" stroke="#dfe6e8" stroke-width="9" stroke-dasharray="7 2"/>
+    <path d="M0 5h81" stroke="#a63e00" stroke-width="9" stroke-dasharray="7 2"/>
+    </svg><b>9/12</b></span><span>vs Frozen Hi<svg width="106" height="10" aria-hidden="true">
+    <path d="M0 5h106" stroke="#dfe6e8" stroke-width="9" stroke-dasharray="7 2"/>
+    <path d="M0 5h99" stroke="#475f75" stroke-width="9" stroke-dasharray="7 2"/>
+    </svg><b>11/12</b></span></div><div><strong>1L2Y</strong><span>vs Legacy<svg width="106" height="10" aria-hidden="true">
+    <path d="M0 5h106" stroke="#dfe6e8" stroke-width="9" stroke-dasharray="7 2"/>
+    <path d="M0 5h54" stroke="#a63e00" stroke-width="9" stroke-dasharray="7 2"/>
+    </svg><b>6/12</b></span><span>vs Frozen Hi<svg width="106" height="10" aria-hidden="true">
+    <path d="M0 5h106" stroke="#dfe6e8" stroke-width="9" stroke-dasharray="7 2"/>
+    <path d="M0 5h27" stroke="#475f75" stroke-width="9" stroke-dasharray="7 2"/>
+    </svg><b>3/12</b></span></div><div><strong>1FSD</strong><span>vs Legacy<svg width="106" height="10" aria-hidden="true">
+    <path d="M0 5h106" stroke="#dfe6e8" stroke-width="9" stroke-dasharray="7 2"/>
+    <path d="M0 5h36" stroke="#a63e00" stroke-width="9" stroke-dasharray="7 2"/>
+    </svg><b>4/12</b></span><span>vs Frozen Hi<svg width="106" height="10" aria-hidden="true">
+    <path d="M0 5h106" stroke="#dfe6e8" stroke-width="9" stroke-dasharray="7 2"/>
+    <path d="M0 5h36" stroke="#475f75" stroke-width="9" stroke-dasharray="7 2"/>
+    </svg><b>4/12</b></span></div><div><strong>1VII</strong><span>vs Legacy<svg width="106" height="10" aria-hidden="true">
+    <path d="M0 5h106" stroke="#dfe6e8" stroke-width="9" stroke-dasharray="7 2"/>
+    <path d="M0 5h54" stroke="#a63e00" stroke-width="9" stroke-dasharray="7 2"/>
+    </svg><b>6/12</b></span><span>vs Frozen Hi<svg width="106" height="10" aria-hidden="true">
+    <path d="M0 5h106" stroke="#dfe6e8" stroke-width="9" stroke-dasharray="7 2"/>
+    <path d="M0 5h45" stroke="#475f75" stroke-width="9" stroke-dasharray="7 2"/>
+    </svg><b>5/12</b></span></div></div></section>
+    <details><summary>Energy-selected GDT and oracle RMSD</summary>
+    <section><h2 id="selected_gdt">Energy-selected GDT · fraction ↑</h2><p>Higher is better. The score averages fractions within 1, 2, 4 and 8 Å after a single Kabsch alignment.</p>
+    <div class="scroll"><table aria-labelledby="selected_gdt"><thead><tr><th scope="col">Target</th>
+    <th scope="col">0.040 ⟶ 0.458</th><th scope="col">● Multi</th><th scope="col">■ Legacy</th><th scope="col">◆ K=0</th><th scope="col">Single</th><th scope="col">Legacy K=0</th><th scope="col">Frozen Hi</th><th scope="col">Frozen DM</th><th scope="col">Shuffled</th></tr></thead>
+    <tbody><tr><th scope="row">1LE1</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="74.25" cy="5" r="4" fill="#00655a"/>
+    <rect x="112.00" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M143.00 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>0.250</td><td>0.375</td><td><u>0.458</u></td><td>0.250</td><td><u>0.458</u></td><td>0.458</td><td>0.438</td><td>0.354</td></tr><tr><th scope="row">1L2Y</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="136.12" cy="5" r="4" fill="#00655a"/>
+    <rect x="112.00" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M94.87 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td><u>0.438</u></td><td>0.375</td><td>0.312</td><td><u>0.438</u></td><td>0.287</td><td>0.300</td><td>0.275</td><td>0.312</td></tr><tr><th scope="row">1FSD</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="71.30" cy="5" r="4" fill="#00655a"/>
+    <rect x="47.17" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M86.03 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>0.241</td><td>0.179</td><td>0.286</td><td>0.286</td><td>0.223</td><td>0.250</td><td><u>0.304</u></td><td>0.277</td></tr><tr><th scope="row">1VII</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="53.62" cy="5" r="4" fill="#00655a"/>
+    <rect x="73.04" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M32.99 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>0.188</td><td><u>0.257</u></td><td>0.125</td><td>0.174</td><td>0.174</td><td>0.160</td><td>0.222</td><td>0.188</td></tr><tr><th scope="row">1CRN</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="27.61" cy="5" r="4" fill="#00655a"/>
+    <rect x="47.43" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M32.99 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>0.109</td><td>0.179</td><td>0.125</td><td>0.163</td><td>0.109</td><td>0.087</td><td><u>0.179</u></td><td>0.103</td></tr><tr><th scope="row">1PGB</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="5.00" cy="5" r="4" fill="#00655a"/>
+    <rect x="4.45" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M13.84 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>0.040</td><td>0.049</td><td>0.067</td><td>0.040</td><td>0.112</td><td><u>0.161</u></td><td>0.062</td><td>0.080</td></tr></tbody></table></div></section>
+    <section><h2 id="best_rmsd">Oracle minimum Cα RMSD · Å ↓</h2><p>This retrospective selection uses the reference structure. It measures the closest sampled candidate.</p>
+    <div class="scroll"><table aria-labelledby="best_rmsd"><thead><tr><th scope="col">Target</th>
+    <th scope="col">3.55 ⟶ 10.21</th><th scope="col">● Multi</th><th scope="col">■ Legacy</th><th scope="col">◆ K=0</th><th scope="col">Single</th><th scope="col">Legacy K=0</th><th scope="col">Frozen Hi</th><th scope="col">Frozen DM</th><th scope="col">Shuffled</th></tr></thead>
+    <tbody><tr><th scope="row">1LE1</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="27.67" cy="5" r="4" fill="#00655a"/>
+    <rect x="1.50" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M9.79 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>4.64</td><td>3.55</td><td>3.78</td><td><u>3.25</u></td><td>3.72</td><td>3.56</td><td>3.91</td><td>4.43</td></tr><tr><th scope="row">1L2Y</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="11.71" cy="5" r="4" fill="#00655a"/>
+    <rect x="8.29" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M35.32 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>3.87</td><td>3.88</td><td>5.01</td><td>3.84</td><td>4.21</td><td><u>3.06</u></td><td>4.47</td><td>4.49</td></tr><tr><th scope="row">1FSD</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="56.36" cy="5" r="4" fill="#00655a"/>
+    <rect x="55.10" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M59.61 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>6.03</td><td>6.14</td><td>6.19</td><td>6.71</td><td>6.96</td><td><u>5.28</u></td><td>5.56</td><td>5.29</td></tr><tr><th scope="row">1VII</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="88.09" cy="5" r="4" fill="#00655a"/>
+    <rect x="66.84" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M64.70 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>7.56</td><td>6.70</td><td>6.43</td><td><u>6.31</u></td><td>7.07</td><td>6.44</td><td>7.57</td><td>7.59</td></tr><tr><th scope="row">1CRN</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="126.08" cy="5" r="4" fill="#00655a"/>
+    <rect x="95.17" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M122.39 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>9.40</td><td><u>8.07</u></td><td>9.22</td><td>8.79</td><td>9.57</td><td>8.09</td><td>8.28</td><td>8.54</td></tr><tr><th scope="row">1PGB</th><td><svg width="148" height="24" aria-hidden="true" viewBox="0 0 148 24">
+    <path d="M5 12h138M5 8v8M143 8v8" stroke="#bcc9cd"/>
+    <circle cx="143.00" cy="5" r="4" fill="#00655a"/>
+    <rect x="127.64" y="8.5" width="7" height="7" fill="#a63e00"/>
+    <path d="M135.51 15l4 4-4 4-4-4Z" fill="#5546a4"/></svg></td><td>10.21</td><td>9.64</td><td>9.85</td><td>11.45</td><td>10.28</td><td><u>8.96</u></td><td>10.17</td><td>10.45</td></tr></tbody></table></div></section></details>
+    </main></html>
