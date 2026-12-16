@@ -2,10 +2,27 @@
 
 #include "elastic_contacts.hpp"
 #include <cmath>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 
 namespace exchange {
+
+// The inherited quintic can round a few ulps beyond its flat endpoint.
+// Project only roundoff-sized excursions and give the flat branch zero slope.
+inline env::Gate fraction(env::Gate v) {
+    if (!(v.value>=-1.e-12 && v.value<=1.+1.e-12))
+        throw std::domain_error("exchange switch outside unit range");
+    if (v.value<0.) return {0.,0.};
+    if (v.value>1.) return {1.,0.};
+    return v;
+}
+inline env::Gate rise(double x,double lo,double hi) {
+    return fraction(env::rising(x,lo,hi));
+}
+inline env::Gate fall(double x,double lo,double hi) {
+    return fraction(env::falling(x,lo,hi));
+}
 
 struct Group {
     int i, slot, anchor;
@@ -50,18 +67,18 @@ inline elastic::EdgeValue gate(const Chain& x, Group a, Group b) {
     const V u = r/d, na = va/la, nb = vb/lb;
     const double ca = dot(na,u), cb = -dot(nb,u);
     const auto angle = [](int slot, double c) {
-        return slot==OXY ? env::rising(c,.15,.50) : env::rising(c,.35,.80);
+        return slot==OXY ? rise(c,.15,.50) : rise(c,.35,.80);
     };
     const auto ha = angle(a.slot,ca), hb = angle(b.slot,cb);
     if (ha.value==0. || hb.value==0.) return {};
 
     double radial, slope;
     if (backbone) {
-        const auto lo = env::rising(d,1.20,1.65), hi = env::falling(d,2.25,3.60);
+        const auto lo = rise(d,1.20,1.65), hi = fall(d,2.25,3.60);
         radial = lo.value*hi.value;
         slope = lo.slope*hi.value+lo.value*hi.slope;
     } else {
-        const auto sw = env::falling(d,d0+1.2,last);
+        const auto sw = fall(d,d0+1.2,last);
         const double inv = 1./elastic::square(1.55);
         const double bell = std::exp(-.5*elastic::square(d-d0)*inv);
         radial = bell*sw.value;

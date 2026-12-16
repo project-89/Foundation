@@ -55,7 +55,7 @@ struct Ledger {
         for (int j=0;j<static_cast<int>(x.size());++j) if (std::abs(a.i-j)>=3) {
             V v=x[j][CA]-x[a.i][a.slot];
             const double d2=dot(v,v);
-            if (d2<10.5*10.5) s+=env::falling(std::sqrt(d2),5.5,10.5).value;
+            if (d2<10.5*10.5) s+=fall(std::sqrt(d2),5.5,10.5).value;
         }
         return s/(6.+s);
     }
@@ -90,7 +90,7 @@ struct Ledger {
                 const double d2=dot(v,v);
                 if (d2<=5.5*5.5 || d2>=10.5*10.5) continue;
                 const double d=std::sqrt(d2);
-                const auto t=v*(ds*env::falling(d,5.5,10.5).slope/d);
+                const auto t=v*(ds*fall(d,5.5,10.5).slope/d);
                 g[j][CA]+=t;
                 g[a.i][a.slot]-=t;
             }

@@ -1,6 +1,6 @@
 ---
 doc_id: foundation-hydration-exchange-protocol-001
-version: 1.0.0
+version: 1.0.1
 last_updated: 2026-12-16
 status: locked
 author: Codex
@@ -30,6 +30,16 @@ elsewhere, or a closer shape might still have too much crowding and strain.
 We will check both explanations before drawing conclusions.
 
 ## Technical Details & Receipts
+
+### Numerical amendment before any choices or grades
+
+The first attempt at `2adbf0232` halted before producing a candidate file.
+A nearly perfect directional gate rounded to 1.0000000000000002. The amended
+exchange switches project only excursions up to 1e−12 into [0,1], setting
+the slope to zero on the flat branch. Larger excursions still fail.
+The original control code, endpoint domain check, experimental arms, budgets,
+measurements and decisions are unchanged. The complete run starts again
+from a clean commit. The first source manifest and failure record are retained.
 
 ### Data and sealing
 

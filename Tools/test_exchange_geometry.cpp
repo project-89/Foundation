@@ -112,6 +112,12 @@ void probe(Group a, Group b, double d, double p, double q) {
 
 int main() {
     inventory();
+    const double endpoint=.9999999979;
+    check(exchange::rise(endpoint,0.,1.).value<=1. &&
+          exchange::fall(endpoint,0.,1.).value>=0., "quintic rounding");
+    const double ulp=std::nextafter(1.,2.)-1.;
+    check(exchange::fraction({1.+ulp,ulp}).value==1. &&
+          exchange::fraction({-ulp,ulp}).slope==0., "unit interval endpoints");
     const Group h{3,HYD,NIT,true,false,.55}, o{0,OXY,CAR,false,true,1.38};
     const Group s{3,SC,CA,true,true,1.5}, tip{0,TIP,CB,true,true,1.8};
     const Group accept{0,SC,CA,false,true,1.4}, donor{3,TIP,CB,true,false,1.7};
