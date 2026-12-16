@@ -312,6 +312,17 @@ def build_matched_qr_x2c_mesh(
 # ---------------------------------------------------------------------------
 # Phase 1 (L-BFGS + Grassmann DIIS) & Phase 2 (Grassmann Truncated-Newton CG)
 # ---------------------------------------------------------------------------
+def safe_polar_unitary_align(A: np.ndarray) -> np.ndarray:
+    """Closest unitary matrix U minimizing ||X_k U - X_ref||_F, immune to Apple Accelerate zgesdd SVD bugs."""
+    G = A.conj().T @ A
+    G = 0.5 * (G + G.conj().T)
+    ev, U = np.linalg.eigh(G)
+    if float(np.min(ev)) > 1e-12:
+        return A @ (U @ np.diag(1.0 / np.sqrt(ev)) @ U.conj().T)
+    U_s, _, Vh_s = np.linalg.svd(A, full_matrices=False)
+    return U_s @ Vh_s
+
+
 def _make_slater_fock_precond_fn(mesh: Dict[str, Any], tbl: Dict[str, Any]):
     L0_p = mesh["L_pois_all"][0]
     ch_kap = [ch[0] for ch in tbl["channels"]]
@@ -445,20 +456,20 @@ def run_lbfgs_phase(
 
         if in_lbfgs and res < 5e-2 and len(diis_X) >= 3 and (it % 5 == 0):
             if max_evals is None or n_evals + 1 <= max_evals:
-                m_d = len(diis_X)
-                X_al, G_al = [], []
-                for Xk, Gk in zip(diis_X, diis_G):
-                    Uk = lp98c.polar_unitary_align(Xk.conj().T @ X)
-                    X_al.append(Xk @ Uk)
-                    G_al.append(Gk @ Uk)
-                B = np.zeros((m_d + 1, m_d + 1), dtype=np.float64)
-                for i_d in range(m_d):
-                    for j_d in range(i_d, m_d):
-                        v = float(np.real(np.vdot(G_al[i_d], G_al[j_d])))
-                        B[i_d, j_d] = v; B[j_d, i_d] = v
-                B[:m_d, m_d] = -1.0; B[m_d, :m_d] = -1.0
-                rhs_d = np.zeros(m_d + 1, dtype=np.float64); rhs_d[m_d] = -1.0
                 try:
+                    m_d = len(diis_X)
+                    X_al, G_al = [], []
+                    for Xk, Gk in zip(diis_X, diis_G):
+                        Uk = safe_polar_unitary_align(Xk.conj().T @ X)
+                        X_al.append(Xk @ Uk)
+                        G_al.append(Gk @ Uk)
+                    B = np.zeros((m_d + 1, m_d + 1), dtype=np.float64)
+                    for i_d in range(m_d):
+                        for j_d in range(i_d, m_d):
+                            v = float(np.real(np.vdot(G_al[i_d], G_al[j_d])))
+                            B[i_d, j_d] = v; B[j_d, i_d] = v
+                    B[:m_d, m_d] = -1.0; B[m_d, :m_d] = -1.0
+                    rhs_d = np.zeros(m_d + 1, dtype=np.float64); rhs_d[m_d] = -1.0
                     scale_B = max(1e-24, float(np.max(np.abs(np.diag(B[:m_d, :m_d])))))
                     B_reg = B.copy()
                     for i_d in range(m_d):
@@ -774,6 +785,8 @@ def solve_atom_strict_newton(
     r0_fm_legacy: Optional[float] = None,
     ckpt_json_path: Optional[Path] = None,
     ckpt_npz_path: Optional[Path] = None,
+    reverify_old_json: Optional[Path] = None,
+    reverify_old_npz: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Full 2-phase strict solver: Phase 1 L-BFGS+DIIS -> Phase 2 Grassmann Truncated-Newton CG polish."""
     if ckpt_json_path is not None and ckpt_json_path.exists():
@@ -816,6 +829,69 @@ def solve_atom_strict_newton(
     h1_all = np.ascontiguousarray(np.stack([mesh["h1_by_kap"][ch[0]] for ch in tbl["channels"]]))
     living_mode = 0 if (not living_ks) else (2 if nuclear_model == "ks_point_charge" else 1)
     ws = lib.ghf_ws_create(n_ch, n_rad, N, mesh["n_q"], mesh["n_p"], mesh["n_gl"])
+
+    # Independent fresh C99 re-evaluation of pre-existing orbital from clean commit 97ec37861 (if supplied)
+    if reverify_old_json is not None and reverify_old_npz is not None and reverify_old_json.exists() and reverify_old_npz.exists():
+        try:
+            old_rec = json.loads(reverify_old_json.read_text(encoding="utf-8"))
+            X_old = np.load(reverify_old_npz)["X_final"]
+            if (
+                X_old.shape == (M, N)
+                and old_rec.get("Z") == Z and old_rec.get("N") == N
+                and old_rec.get("nuclear_model") == nuclear_model
+                and bool(old_rec.get("living_ks")) == bool(living_ks)
+                and abs(float(old_rec.get("c_light", 0.0)) - float(c_light)) < 1e-12
+                and abs(float(old_rec.get("u_star", 0.0)) - float(u_star)) / max(abs(u_star), 1.0) < 1e-12
+                and int(old_rec.get("deg", -1)) == int(deg)
+            ):
+                en, FX, rho_e, s_q, delta_q = b99.eval_c99_state(lib, ws, mesh, tbl, h1_all, X_old, living_mode, u_star, K_vac)
+                G_f = FX - X_old @ (X_old.conj().T @ FX)
+                res_f = float(np.linalg.norm(G_f))
+                orth_f = float(np.linalg.norm(X_old.conj().T @ X_old - np.eye(N)))
+                e_diff = abs(float(en[4]) - float(old_rec["E_tot"]))
+                if res_f < tol and orth_f < 1e-11 and e_diff < 1e-11 * max(1.0, abs(float(en[4]))):
+                    X3 = X_old.reshape(n_ch, n_rad, N)
+                    occ_l = [0.0] * (l_max + 1)
+                    for ci, ch in enumerate(tbl["channels"]):
+                        occ_l[ch[1]] += float(np.sum(np.abs(X3[ci]) ** 2))
+                    lib.ghf_ws_free(ws)
+                    K_min = float(K_vac + np.min(delta_q)) if living_mode > 0 else K_vac
+                    K_max = float(K_vac + np.max(delta_q)) if living_mode > 0 else K_vac
+                    rec = {
+                        "Z": Z, "symbol": lp95.SYM_BY_Z.get(Z, f"Z{Z}"), "N": N,
+                        "c_light": float(c_light), "u_star": float(u_star),
+                        "nuclear_model": nuclear_model, "R_rms_bohr": mesh["R_rms"],
+                        "living_ks": bool(living_ks), "living_mode": int(living_mode),
+                        "seed": seed, "deg": deg, "E_tot": float(en[4]),
+                        "E1": float(en[0]), "EJ": float(en[1]), "EK": float(en[2]),
+                        "dU_ks_net": float(en[3]), "s_max": float(en[5]),
+                        "K_vac": K_vac, "K_min": K_min, "K_max": K_max,
+                        "n_below_Kvac": int(np.sum(delta_q < -1e-14)) if living_mode > 0 else 0,
+                        "res": res_f, "strict_converged": bool(res_f < 1e-6),
+                        "orth_err": orth_f, "x2c_max_rel_err": float(mesh["x2c_max_rel_err"]),
+                        "lbfgs_iters": int(old_rec["lbfgs_iters"]), "lbfgs_evals": int(old_rec["lbfgs_evals"]),
+                        "newton_attempted": bool(old_rec["newton_attempted"]),
+                        "newton_outer_iters": int(old_rec["newton_outer_iters"]),
+                        "newton_evals": int(old_rec["newton_evals"]),
+                        "newton_neg_curv_hits": int(old_rec["newton_neg_curv_hits"]),
+                        "total_evals": int(old_rec["total_evals"]),
+                        "occ_l": [float(v) for v in occ_l],
+                        "termination_reason": str(old_rec["termination_reason"]),
+                        "reverified_fresh_c99": True,
+                        "reval_E_diff_Ha": float(e_diff),
+                        "elapsed_s": float(old_rec["elapsed_s"]),
+                    }
+                    if ckpt_npz_path is not None:
+                        tmp_npz = ckpt_npz_path.with_suffix(".tmp.npz")
+                        np.savez_compressed(tmp_npz, X_final=X_old)
+                        os.replace(tmp_npz, ckpt_npz_path)
+                    if ckpt_json_path is not None:
+                        tmp = ckpt_json_path.with_suffix(".tmp")
+                        tmp.write_text(json.dumps(sanitize_json(rec), allow_nan=False), encoding="utf-8")
+                        os.replace(tmp, ckpt_json_path)
+                    return rec
+        except Exception:
+            pass
 
     if X_init_override is not None:
         X0 = lp98c.polar_retract(X_init_override)
@@ -1073,6 +1149,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=7)
     parser.add_argument("--ckpt-dir", type=str, default=None)
+    parser.add_argument("--reverify-ckpt-dir", type=str, default=None,
+                        help="Optional directory of prior clean-HEAD orbitals to independently re-evaluate fresh via C99")
     args = parser.parse_args()
 
     t0 = time.time()
@@ -1122,6 +1200,18 @@ def main() -> None:
         kh = hashlib.sha256((bundle_hash + "|" + tag).encode("utf-8")).hexdigest()[:24]
         return ckpt_root / f"{tag}_{kh}.json", ckpt_root / f"{tag}_{kh}.npz"
 
+    reverify_root = Path(args.reverify_ckpt_dir).resolve() if args.reverify_ckpt_dir else None
+
+    def find_reverify_pair(tag: str) -> Tuple[Optional[Path], Optional[Path]]:
+        if reverify_root is None or not reverify_root.exists():
+            return None, None
+        hits = sorted(reverify_root.glob(f"{tag}_*.json"))
+        if not hits:
+            return None, None
+        jp = hits[0]
+        npz = jp.with_suffix(".npz")
+        return (jp, npz) if npz.exists() else (None, None)
+
     print(f"=== EXP-LP-099C: Grassmann Truncated-Newton Strict 118/118 Periodic Table (workers={args.workers}) ===", flush=True)
     print(f"  Backend: {backend} | K_vac={K_vac:.8f} | c_clean_99A={C_CLEAN_99A:.6f} | u*_QCD={U_STAR_QCD_99A:.3e}", flush=True)
     print(f"  Bundle digest: {bundle_hash[:16]} | Atomic ckpt root: {ckpt_root.name}", flush=True)
@@ -1147,12 +1237,14 @@ def main() -> None:
                 for kind, N_val in (("N", Z_val), ("C", Z_val - 1)):
                     tag = f"s0_{nmod}_{'L' if liv else 'F'}_Z{Z_val:03d}_{kind}_d5"
                     jp, npz = ckpt_paths(tag)
+                    rv_j, rv_n = find_reverify_pair(tag)
                     jobs_s0.append(((nmod, liv, Z_val, kind), dict(
                         so_path=so_path, Z=Z_val, N=N_val, c_light=C_CLEAN_99A, u_star=U_STAR_QCD_99A,
                         nuclear_model=nmod, living_ks=liv, seed=0, deg=5, l_max=3,
                         fm_to_bohr_legacy=(fm_to_bohr_legacy if nmod == "packing_B2Z_zero_fit" else None),
                         r0_fm_legacy=(r0_fm_legacy if nmod == "packing_B2Z_zero_fit" else None),
                         ckpt_json_path=jp, ckpt_npz_path=npz,
+                        reverify_old_json=rv_j, reverify_old_npz=rv_n,
                     )))
 
     raw_s0: Dict[Any, Dict[str, Any]] = {}
@@ -1544,6 +1636,8 @@ def main() -> None:
         "C06_atomic_bundle_checkpoint_provenance": {
             "passed": bool(c06_pass),
             "bundle_sha256": bundle_hash,
+            "n_reverified_fresh_c99_orbitals": int(sum(1 for v in raw_s0.values() if v.get("reverified_fresh_c99"))),
+            "max_reval_E_diff_Ha": float(max([v.get("reval_E_diff_Ha", 0.0) for v in raw_s0.values()] or [0.0])),
         },
         "C07_deg_refinement_and_leave_stragglers_out": {
             "passed": bool(c07_pass),
