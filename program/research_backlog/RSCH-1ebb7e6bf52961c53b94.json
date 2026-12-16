@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "1ebb7e6bf52961c53b94955f7e0b2b27410cf0fb0a554b43263c8786957bf41d",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "2930d145157cea8ff59bfe6cd0bdfdfc2915d6d0ba98c311bf874d9d4924cb6f",
+      "hypothesis_id": "LMHYP-0011"
+    }
+  ],
+  "priority": "P2",
+  "proposal_id": "RSCH-1ebb7e6bf52961c53b94",
+  "risks": [
+    "An external branch schedule, extra work or a readout of an already committed action can imitate internal projection.",
+    "Prediction without causal action, or protein contact reorganization without a goal, cannot establish planning.",
+    "Weakly modulated contacts can identify the stronger partner without evaluating any future."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "agency",
+  "submitted_at": "2026-12-16T17:49:45.883917Z",
+  "submitted_by": {
+    "actor": "codex-minkowski",
+    "commit": "5f14e0ef082cd7a111caa21d10e917b32a524310",
+    "provider": "openai",
+    "tree": "205e4b44978392c3a39b53abbe3c3de9df34efdb"
+  },
+  "success_criteria": [
+    "Precommit held-out changes in transition structure and goal separately. Test predictions of both action consequences from precommit signals on matched present cues and full local strength controls.",
+    "Remove or reroute one genuine continuation while matching timing, effort and depth. Compare against a sham, frozen couplings, same-depth replay, immediate strength and an external rollout diagnostic.",
+    "Track whether the intervention changes the sole committed action and later world consequence. Report supplied clocks, supplied alternatives and nulls separately from self-generated effects."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/BidirectionalPlanningLandscape.lean",
+    "Tools/ControlledResponse.lean",
+    "docs/audits/prospective-dynamics/README.md",
+    "experiments/lm_core/organism/studies/d452_opus_proof_thought_n2_archive_language/REPORT_ADDENDUM.md",
+    "program/research_backlog/RSCH-2495c58b0faa543c8127.json"
+  ],
+  "suggested_write_paths": [],
+  "summary": "Test whether evolving couplings generate a signal about the consequences of alternative actions before acting. Hold the present local strengths and immediate rewards fixed while changing a reachable continuation. Separate memory, observable response, causal steering and goal-dependent planning. The companion folding question concerns physical contact exchange without a goal. The standalone calculation also proves why direct strength comparison can imitate foresight.",
+  "title": "Can boundary motion forecast a changed consequence before commitment?",
+  "work_kind": "architectural"
+}
