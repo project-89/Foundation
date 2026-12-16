@@ -84,6 +84,24 @@ class ProgramValidationTests(unittest.TestCase):
             ])
             self.assertEqual(tool.call_args.args[0][13], "--cache-source")
 
+    def test_first_readiness_issues_a_lease_only_to_bound_checks(self):
+        spec = importlib.util.spec_from_file_location("review_gate", ROOT / "ci/review_gate.py")
+        gate = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gate)
+        with tempfile.TemporaryDirectory() as directory:
+            common = Path(directory)
+            control = common / gate.CONTROL_DIRECTORY
+            control.mkdir(mode=0o700)
+            with gate.exclusive_control_lock(control), mock.patch.object(
+                CTL, "git_common_dir", return_value=common
+            ), mock.patch.dict(os.environ, {}, clear=True):
+                self.assertFalse((control / ".active.json").exists())
+                env = gate.readiness_environment(control, ROOT, "TEST-PACKET", "a" * 40)
+                with self.assertRaisesRegex(CTL.ProgramError, "sealed"):
+                    CTL.enforce_single_use_review_lease()
+                with mock.patch.dict(os.environ, env):
+                    CTL.enforce_single_use_review_lease()
+
     def test_active_review_lease_seals_only_its_private_run_root(self):
         with tempfile.TemporaryDirectory() as directory:
             common = Path(directory) / "common"

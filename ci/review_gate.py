@@ -1143,6 +1143,19 @@ def _python_binding(python: Path) -> dict[str, Any]:
     }
 
 
+def readiness_environment(root: Path, repo: Path, packet_id: str, candidate: str) -> dict[str, str]:
+    """Bind owner checks to the worktree protected by the held controller lock."""
+    nonce = sha256_bytes(os.urandom(32))
+    publish_active_lease(
+        root,
+        review_id=f"readiness-{packet_id}",
+        candidate=candidate,
+        run_root=repo,
+        nonce=nonce,
+    )
+    return sanitize_environment({"FOUNDATION_REVIEW_LEASE_NONCE": nonce})
+
+
 def run_readiness(args: argparse.Namespace) -> int:
     repo = args.repo.resolve()
     if not repo.is_dir() or repo.is_symlink():
@@ -1202,7 +1215,7 @@ def run_readiness(args: argparse.Namespace) -> int:
             except ReviewGateError as exc:
                 blockers.append(_blocker("python_unavailable", str(exc)))
         if not blockers and runtime is not None:
-            environment = sanitize_environment()
+            environment = readiness_environment(root, repo, packet_id, candidate)
             commands = readiness_commands(repo, Path(runtime["path"]))
             for index, (name, argv) in enumerate(commands):
                 print(f"== Bundle-owner readiness: {name} ==", flush=True)
