@@ -4,12 +4,12 @@
   "lean_module": "Foundation/Rung2_Matter_3D/LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.lean",
   "lean_module_sha256": "614f55868d785a81c85f6de4daacce063e171ce75e8ec5251bf47533bd66460d",
   "script_relpath": "experiments/lattice_physics/exp_lp099_r1_remediation_addendum.py",
-  "script_sha256": "ae2138e84a712065dda917798893898ad978949bbec331951ac7e72899bb852a",
+  "script_sha256": "ea09ca38e567c2af79bef727eadf8e874b0a7d8b804ff2662a59689e622a992b",
   "c99_kernel_sha256": "124628d3a35d5e19bcf055cc700ff7e8c5a90f0020b2522e5a2910c5966ae508",
   "backend": "macOS-Accelerate",
-  "git_head": "5d732112d37bf516ba9b56fb8acfd40bed9abec6",
+  "git_head": "ec22efc4fb7362268dc7125213e5bace268fb50d",
   "git_worktree_dirty": false,
-  "elapsed_s": 541.0611100196838,
+  "elapsed_s": 553.0014410018921,
   "locked_receipts_preserved": {
     "exp_lp099a_results_updated_pdg2024": "3db15a451f8e32e4927c58055ceedc5d4867f2b7a3b3422b84b7584b75af7d74",
     "exp_lp099b_results_untouched": "1e87dd88930eccfc650623195aa1c3f30d5f261b89dc4e7c28df7fb1211e4e29",
@@ -19,16 +19,36 @@
   "remediations": {
     "P1_2_hybrid_provenance_and_u_star_sensitivity": {
       "passed": true,
-      "hybrid_benchmark_disclosure": "Locked confirmatory EXP-LP-099B (eef7f0c58) and EXP-LP-099C (cc7af924d) used the archived PDG2022-had5 H2 coupling c=135.549055 paired with H1-proxy u_*=1.035116e+22 from prior EXP-LP-099A commit a76795630 (sha256 f140513a...). Exact consistent H2 at c=135.549055 gives u_*^H2=1.059361e+22 (+2.3423%), and updated PDG2024 EXP-LP-099A (commit 089924da9) gives c_H2=135.572758 and u_*^H2=1.060287e+22. Direct sensitivity at fixed c confirms shifting u_* from H1 to consistent H2 shifts dimensionless IE_Z/IE_H by at most 4.120e-06 across Z=1..118.",
+      "hybrid_benchmark_disclosure": "Locked confirmatory EXP-LP-099B (eef7f0c58) and EXP-LP-099C (cc7af924d) used the archived historical Delta_alpha_had^(5)(M_Z)=0.02766 H2 coupling c=135.549055 paired with H1-proxy u_*=1.035116e+22 from prior EXP-LP-099A commit a76795630 (sha256 f140513a...). Exact consistent H2 at historical 0.02766 gives c=135.549055 and u_*^H2=1.059361e+22 (+2.3423%); PDG 2022 (0.02768) gives c=135.551843 and u_*^H2=1.059470e+22; updated PDG 2024 EXP-LP-099A (0.02783, commit 089924da9) gives c=135.572758 and u_*^H2=1.060287e+22. Direct sensitivity at fixed c=135.549055 confirms shifting u_* from H1 to consistent H2 shifts dimensionless IE_Z/IE_H by at most 4.120130e-06 among the five tested elements {H, Ne, Cu(3d^10), Au, Og}.",
       "prior_099a_commit": "a76795630",
       "prior_099a_sha256_used_by_099b_099c": "f140513a43cd7f59554e50675b3c2b88f54d243a67d7148c4d951ccd514da418",
       "updated_099a_sha256_pdg2024": "3db15a451f8e32e4927c58055ceedc5d4867f2b7a3b3422b84b7584b75af7d74",
-      "c_hybrid_099BC": 135.54905458620604,
-      "u_star_H1_099BC": 1.0351156987721341e+22,
-      "u_star_H2_consistent_PDG22_exact": 1.059360807269211e+22,
-      "c_H2_PDG24_updated_099A": 135.57275757979735,
-      "u_star_H2_consistent_PDG24_updated_099A": 1.0602873650324988e+22,
-      "max_dimless_shift_uH1_to_uH2": 4.120129717954946e-06,
+      "hadronic_h2_provenance_table": {
+        "historical_0p02766_locked_099BC": {
+          "delta_alpha_had5": 0.02766,
+          "c_H2": 135.54905458620604,
+          "u_star_H1_proxy_used_by_099BC": 1.0351156987721341e+22,
+          "u_star_H2_consistent": 1.059360807269211e+22
+        },
+        "pdg_2022_0p02768": {
+          "delta_alpha_had5": 0.02768,
+          "c_H2": 135.55184274349142,
+          "u_star_H2_consistent": 1.059469763619889e+22
+        },
+        "pdg_2024_0p02783_updated_099A": {
+          "delta_alpha_had5": 0.02783,
+          "c_H2": 135.57275757979735,
+          "u_star_H2_consistent": 1.0602873650324988e+22
+        }
+      },
+      "tested_elements_scope": [
+        1,
+        10,
+        29,
+        79,
+        118
+      ],
+      "max_dimless_shift_uH1_to_uH2_among_5_tested": 4.120129717954946e-06,
       "sensitivity_rows": [
         {
           "Z": 1,
@@ -80,7 +100,9 @@
       "ratio_factor_Kvac": 2.0253735107373956,
       "identity_err_ksGamma_vs_Kvac_phi_deriv": 0.0,
       "curvature_headline_min_margin": 2.811104319398316e-17,
-      "max_ksFrac_lipschitz_ratio": 1.0000000000000004,
+      "max_ksFrac_lipschitz_ratio_50dps": "0.99999999999999997544",
+      "max_ksFrac_lipschitz_ratio_50dps_le_1": true,
+      "max_ksFrac_lipschitz_ratio_float64_c99": 1.0000000000000004,
       "pairwise_exact_lean_bounds": [
         {
           "Z": 1,
@@ -766,8 +788,11 @@
         "qualification": "B06 tested single-seed Cu (3d^9 4s^1 cation) under L-BFGS termination near tol=1e-6 (~1.38e-6 on Cu+)."
       },
       "P2_4_099C_C03_trigger_scope_and_Tm_note": {
+        "c03_trigger_implementation_citation": "experiments/lattice_physics/exp_lp099c_grassmann_newton_strict_118_periodic_table.py:1278",
+        "c03_ie_discrepancy_threshold_Ha": 0.001,
         "ks_point_charge_n_audited_IE_trigger": 26,
         "packing_B2Z_n_audited_IE_trigger": 15,
+        "Tm_Z69_ks_point_initial_seed0_IE_discrepancy_Ha": 0.002450204,
         "Tm_Z69_ks_point_common_basin": true,
         "Tm_Z69_ks_point_dIE_ratio": 2.813678121771357e-06,
         "Tm_Z69_ks_point_res_max_all4": 7.34608376069271e-07,
@@ -783,7 +808,7 @@
           20.15782,
           12.00004
         ],
-        "qualification": "C03 triggered multi-start on |dIE_Living - dIE_Frozen| > 1e-4, non-common occ_l, or res >= 1e-6 (not total-energy KS shift); Tm converged to a common mixed open-shell basin on Living and Frozen."
+        "qualification": "Locked C03 triggered multi-start on |IE_Living - IE_Frozen| > 1e-3 Ha (line 1278), non-common occ_l (>0.05), or res >= 1e-6 (plus the 14 preregistered stragglers), not on total-energy KS shift; Tm (Z=69) had an initial seed-0 IE discrepancy of 0.002450204 Ha that C03 resolved to a common mixed open-shell basin on Living and Frozen (dIE_ratio=2.814e-6)."
       }
     }
   },
