@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-12-16T04:05:55.825601Z",
+  "branch": "lean/steward-main-sync",
+  "commit": "b0d3b21965ead3458a57f0ffe7f825b6d267e5c1",
+  "content_sha256": "517fb06b095c86ea74d662a3eeb75948c3f742c35b534bdeb3b84f196684e107",
+  "id": "20261216T040555Z-FND-LEAN-MIND-BRIDGES-handoff-517fb06b095c",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "For any runtime comparison, establish its mapping to the discrete update and record both first passage and retention."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261216T035722Z-codex-sol-93f45533",
+    "status": "complete",
+    "summary": "Can a bond grow through interruptions? It can when gains compensate for losses. Equal average support can lead to growth or decay because each pulse acts on what survived the preceding gaps. Reversing the pulses can give a temporary crossing even when the bond eventually fades. This suggests measuring both first passage and time above the threshold in future tests.",
+    "validation": [
+      "PROVEN (Lean 4) for the discrete bistable_n3 update with nonnegative drive. Seven Rung 0 results cover prefix and block budgets, full gaps, equal-mean and order counterexamples, worst-case retention and the exact last safe gap. No runtime, recall or continuous-time claim.",
+      "Targeted and full Lake builds and gen_views passed. All 3347 prior entries preserved. All seven new theorems passed the axiom check. Tested exact threshold equality, a cap at target and complete loss at the step-size boundary."
+    ]
+  },
+  "schema_version": 1
+}
