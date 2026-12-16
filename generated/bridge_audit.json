@@ -1,20 +1,20 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2367,
-  "spine_law_strict": 476,
-  "spine_conjunction_bundle": 146,
+  "standalone_mathematics": 2395,
+  "spine_law_strict": 483,
+  "spine_conjunction_bundle": 148,
   "scaffold": 39,
   "primitive_mention_only": 49,
   "eft_interface_bridged": 40,
   "controller": 130},
  "summary_by_rung":
- [{"total": 3183,
+ [{"total": 3220,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
-    "standalone_mathematics": 2066,
-    "spine_law_strict": 472,
-    "spine_conjunction_bundle": 124,
+    "standalone_mathematics": 2094,
+    "spine_law_strict": 479,
+    "spine_conjunction_bundle": 126,
     "scaffold": 39,
     "primitive_mention_only": 49,
     "eft_interface_bridged": 0,
@@ -769,6 +769,22 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.PathHazardThoughtTransitiveConsolidationAndPolarityLaws.polarity_blind_quotient_impossibility_and_external_semantic_question_separation"},
+  {"total_conjuncts": 2,
+   "title":
+   "Antipodal phases have zero torque even on the unequal paw and alignment lowers the threshold",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.PawConnectivityThreshold.antipodal"},
+  {"total_conjuncts": 1,
+   "title":
+   "Individual aligned CLR rest at common cost forces equal hub strengths",
+   "spine_conjuncts": 0,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.PawConnectivityThreshold.individual_rest"},
   {"total_conjuncts": 4,
    "title":
    "SPINE-ROOTED SHARED HUB FOR LOHE: zero-holonomy O(4) maps factor through a hub U (unique up to global O(4)); by O(4)-equivariance of loheRHS on S³, hub charts and pairwise maps intertwine loheRHS, and R-related states agree in hub coordinates",
@@ -5979,7 +5995,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3557,
+ "node_count": 3594,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
