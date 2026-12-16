@@ -7,10 +7,12 @@ Non-destructively preserves the locked confirmatory receipts `exp_lp099b_results
 (commit `cc7af924d`, preserving honest C07 FAIL gate), while directly resolving every R1 P1
 and targeted P2 finding raised in Astra's cold adversarial audit:
 
-  R1-1 (P1-2): Explicit hybrid benchmark provenance of locked 099B/099C (c_H2=135.549055 with
-               u_*^{H1}=1.035116e22 from prior 099A commit `a76795630`) AND direct atomic
+  R1-1 (P1-2): Explicit hybrid benchmark provenance of locked 099B/099C (historical
+               Delta_alpha_had5=0.02766 H2 coupling c=135.549055 paired with H1-proxy
+               u_*^{H1}=1.035116e22 from prior 099A commit `a76795630`, distinct from PDG 2022
+               0.02768 -> c=135.551843 and PDG 2024 0.02783 -> c=135.572758) AND direct atomic
                sensitivity check comparing u_*^{H1} vs consistent H2 u_*^{H2}=1.059361e22
-               (+2.34%) on {H, Ne, Cu(3d^10 ground), Au, Og}.
+               (+2.3423%) among the five tested elements {H, Ne, Cu(3d^10 ground), Au, Og}.
   R1-2 (P1-3): Exact 50-digit mpmath certificate matching Lean Module 99 Part 2's exact
                normalization `ksGamma = 1 - K_vac * R'_+(K_vac) / R_+(K_vac) = 0.5511438564`,
                normalized softening fraction Lipschitz bound `0 <= f(s2)-f(s1) <= (s2-s1)/ksGamma`,
@@ -66,6 +68,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 import exp_lp095_periodic_table_stiefel_settling as lp95
 import exp_lp098c_dependency_stripped_periodic_table_and_au_crossing as lp98c
+import exp_lp099a_conditional_top_down_alpha_and_threshold_audit as a99
 import exp_lp099b_u_star_plateau_mesh_refinement_and_nuclear_audit as b99
 import exp_lp099c_grassmann_newton_strict_118_periodic_table as c99
 
@@ -134,18 +137,6 @@ def run_r1_p1_3_exact_lean_ksgamma(lib, K_vac: float) -> Dict[str, Any]:
         for k in K_grid
     ))
 
-    # Verify normalized softening fraction Lipschitz law:
-    #   ksFrac(s) = 1 - K_vac / K_ks(s) = delta(s) / (K_vac + delta(s))
-    #   0 <= ksFrac(s2) - ksFrac(s1) <= (s2 - s1) / ksGamma_Lean
-    s_grid = np.geomspace(1e-18, 1e12, 60)
-    deltas = [float(lib.c_ks_delta(R_LAT, K_vac, float(s))) for s in s_grid]
-    fracs = [d / (K_vac + d) for d in deltas]
-    max_frac_lip_ratio = float(max(
-        (fracs[i + 1] - fracs[i]) / ((s_grid[i + 1] - s_grid[i]) / ks_gamma_lean)
-        for i in range(len(s_grid) - 1)
-    ))
-    frac_lip_ok = bool(max_frac_lip_ratio <= 1.0 + 1e-12)
-
     # Exact 50-digit pairwise potential bound with Lean's exact ksGamma (2.02537x tighter than 099B!):
     #   Delta V_{u1}(R) - Delta V_{u2}(R) <= Z^3 / (40 pi K_vac ksGamma_Lean R^5) * (u1^-1 - u2^-1)
     def mp_ks_delta(s_val: mp.mpf) -> mp.mpf:
@@ -156,6 +147,24 @@ def run_r1_p1_3_exact_lean_ksgamma(lib, K_vac: float) -> Dict[str, Any]:
         while f(d_hi) < 0:
             d_hi *= 2
         return mp.findroot(f, (mp.mpf(0), d_hi), solver="anderson")
+
+    # Verify normalized softening fraction Lipschitz law in BOTH float64 C99 AND exact 50-digit mpmath:
+    #   ksFrac(s) = 1 - K_vac / K_ks(s) = delta(s) / (K_vac + delta(s))
+    #   0 <= ksFrac(s2) - ksFrac(s1) <= (s2 - s1) / ksGamma_Lean
+    s_grid = np.geomspace(1e-18, 1e12, 60)
+    deltas = [float(lib.c_ks_delta(R_LAT, K_vac, float(s))) for s in s_grid]
+    fracs = [d / (K_vac + d) for d in deltas]
+    max_frac_lip_ratio_f64 = float(max(
+        (fracs[i + 1] - fracs[i]) / ((s_grid[i + 1] - s_grid[i]) / ks_gamma_lean)
+        for i in range(len(s_grid) - 1)
+    ))
+    s_grid_mp = [mp.mpf(float(s)) for s in s_grid]
+    fracs_mp = [d / (K_vac_mp + d) for d in (mp_ks_delta(s) for s in s_grid_mp)]
+    max_frac_lip_ratio_mp = max(
+        (fracs_mp[i + 1] - fracs_mp[i]) / ((s_grid_mp[i + 1] - s_grid_mp[i]) / ks_gamma_lean_mp)
+        for i in range(len(s_grid_mp) - 1)
+    )
+    frac_lip_ok = bool(max_frac_lip_ratio_mp <= mp.mpf(1) and max_frac_lip_ratio_f64 <= 1.0 + 1e-12)
 
     def mp_delta_V(Z_val: int, u_val: float, R_val: float) -> mp.mpf:
         z_mp = mp.mpf(Z_val)
@@ -198,7 +207,9 @@ def run_r1_p1_3_exact_lean_ksgamma(lib, K_vac: float) -> Dict[str, Any]:
         "ratio_factor_Kvac": float(K_vac_mp),
         "identity_err_ksGamma_vs_Kvac_phi_deriv": identity_err,
         "curvature_headline_min_margin": curv_min_margin,
-        "max_ksFrac_lipschitz_ratio": max_frac_lip_ratio,
+        "max_ksFrac_lipschitz_ratio_50dps": mp.nstr(max_frac_lip_ratio_mp, 20),
+        "max_ksFrac_lipschitz_ratio_50dps_le_1": bool(max_frac_lip_ratio_mp <= mp.mpf(1)),
+        "max_ksFrac_lipschitz_ratio_float64_c99": max_frac_lip_ratio_f64,
         "pairwise_exact_lean_bounds": pairwise_rows,
     }
 
@@ -300,7 +311,7 @@ def _make_aufbau_X(mesh: Dict[str, Any], tbl: Dict[str, Any], occ_by_l: List[int
     return lp98c.polar_retract(X)
 
 
-def _solve_copper_plateau_clean(so_path: str, c_light: float, K_vac: float, u_h1_099bc: float, u_h2_pdg22: float, u_he4_legacy: float) -> Dict[str, Any]:
+def _solve_copper_plateau_clean(so_path: str, c_light: float, K_vac: float, u_h1_099bc: float, u_h2_hist02766: float, u_he4_legacy: float) -> Dict[str, Any]:
     """
     R1-3 (P1-4): Clean lowest-energy Copper (`Z=29`, `Cu+ 3d^10`) 16-decade u_*-plateau
     on `n_core=4, n_outer=16` mesh (u_max_ref=1e27), with `^4He` strictly segregated from
@@ -383,7 +394,7 @@ def _solve_copper_plateau_clean(so_path: str, c_light: float, K_vac: float, u_h1
 
     # 3. Standalone segregated QCD_H1, QCD_H2, and legacy He4 branches (each started independently from Pure Coulomb ground!)
     standalone = {}
-    for lbl, u_val in [("u_star_QCD_H1", u_h1_099bc), ("u_star_QCD_H2", u_h2_pdg22), ("u_star_He4_legacy_segregated", u_he4_legacy)]:
+    for lbl, u_val in [("u_star_QCD_H1", u_h1_099bc), ("u_star_QCD_H2", u_h2_hist02766), ("u_star_He4_legacy_segregated", u_he4_legacy)]:
         rn, _ = _strict_polish(29, 29, u_val, "living_ks_full", edges_cu, X_fn.copy())
         rc, _ = _strict_polish(29, 28, u_val, "living_ks_full", edges_cu, X_fc.copy())
         rh = b99.settle_qr_point_atom(so_path, 1, 1, c_light, u_val, "living_ks_full", edges_h, deg=5, seed=0)
@@ -447,14 +458,25 @@ def main() -> None:
     ref99a_new = next(r for r in d99a["parts"]["a03_xi_x_nW_singlet_grid"] if r["xi"] == 13.39 and r["n_W"] == 10)
     u_he4_leg = float(d99b["clean_inputs"]["u_star_He4_legacy_comparison_only"])
     lam_over_me_clean = float(ref99a_new["matching_clean"]["Lambda_MSbar3_over_me"])
-    # Exact full-precision consistent H2 u_* for archived PDG2022 c_clean_99A_had5 (zero rounded literals!)
-    u_h2_consistent_pdg22 = float((lam_over_me_clean ** 4) * (c_hybrid_099bc ** 5))
+    # Exact full-precision consistent H2 benchmarks across ALL THREE hadronic Delta_alpha_had^(5)(M_Z) inputs:
+    #   (1) Historical 0.02766 (archived 099A commit a76795630, consumed by locked 099B/099C)
+    #   (2) PDG 2022   0.02768 (archived PDG 2022 reference)
+    #   (3) PDG 2024   0.02783 (updated 099A commit 089924da9)
+    u_h2_consistent_hist02766 = float((lam_over_me_clean ** 4) * (c_hybrid_099bc ** 5))
+    m_pdg22 = a99.scheme_consistent_matching(
+        ref99a_new["inv_alpha_MZ_6f"],
+        a99.DECLARED_FERMION_MASS_RATIOS_OVER_MZ,
+        measured_delta_alpha_had5=a99.PDG2022_ARCHIVED_REF["delta_alpha_had5_MZ_PDG"],
+    )
+    c_h2_pdg22 = float(m_pdg22["alpha_OS_inv_0_measured_had5_arm"])
+    u_h2_consistent_pdg22 = float((lam_over_me_clean ** 4) * (c_h2_pdg22 ** 5))
     c_h2_pdg24 = float(ref99a_new["external_comparison"]["alpha_OS_inv_0_measured_had5_arm"])
     u_h2_consistent_pdg24 = float(ref99a_new["external_comparison"]["u_star_qcd_au_H2_had5_consistent"])
 
     print("=== EXP-LP-099 R1 Remediation & Verification Addendum ===", flush=True)
-    print(f"  Exact u_*^H2 (PDG22 c={c_hybrid_099bc:.6f}) = {u_h2_consistent_pdg22:.12e} (+{100.0*(u_h2_consistent_pdg22/u_h1_099bc - 1.0):.4f}% vs u_*^H1)", flush=True)
-    print(f"  Exact u_*^H2 (PDG24 c={c_h2_pdg24:.6f}) = {u_h2_consistent_pdg24:.12e}", flush=True)
+    print(f"  Exact u_*^H2 (historical 0.02766, c={c_hybrid_099bc:.6f}) = {u_h2_consistent_hist02766:.12e} (+{100.0*(u_h2_consistent_hist02766/u_h1_099bc - 1.0):.4f}% vs u_*^H1)", flush=True)
+    print(f"  Exact u_*^H2 (PDG 2022   0.02768, c={c_h2_pdg22:.6f}) = {u_h2_consistent_pdg22:.12e}", flush=True)
+    print(f"  Exact u_*^H2 (PDG 2024   0.02783, c={c_h2_pdg24:.6f}) = {u_h2_consistent_pdg24:.12e}", flush=True)
 
     # -------------------------------------------------------------------------
     # R1-2 (P1-3): Exact 50-digit Lean Module 99 ksGamma certificate
@@ -463,7 +485,7 @@ def main() -> None:
     r1_p1_3 = run_r1_p1_3_exact_lean_ksgamma(lib, K_vac)
     print(
         f"  [P1-3] ksGamma_Lean={r1_p1_3['ksGamma_Lean_exact']:.10f} (vs 099B {r1_p1_3['ksGamma_over_Kvac_reported_in_099B']:.10f}), "
-        f"max_frac_lip={r1_p1_3['max_ksFrac_lipschitz_ratio']:.9f}, "
+        f"max_frac_lip_50dps={r1_p1_3['max_ksFrac_lipschitz_ratio_50dps']}, "
         f"pairwise_ratios={[round(r['ratio_diff_over_exact_lean_bound'], 9) for r in r1_p1_3['pairwise_exact_lean_bounds']]} -> "
         f"{'PASS' if r1_p1_3['passed'] else 'FAIL'}",
         flush=True,
@@ -485,7 +507,7 @@ def main() -> None:
     # R1-3 (P1-4): Clean Lowest-Energy Copper 3d^10 16-Decade Plateau (Helium Segregated)
     # -------------------------------------------------------------------------
     print("\n--- R1-3 (P1-4): Clean Lowest-Energy Copper (3d^10 Cu+) 16-Decade Plateau ---", flush=True)
-    r1_p1_4 = _solve_copper_plateau_clean(so_path, c_hybrid_099bc, K_vac, u_h1_099bc, u_h2_consistent_pdg22, u_he4_leg)
+    r1_p1_4 = _solve_copper_plateau_clean(so_path, c_hybrid_099bc, K_vac, u_h1_099bc, u_h2_consistent_hist02766, u_he4_leg)
     print(
         f"  [P1-4] Cu+ 3d^10 verified={r1_p1_4['ground_basin_verified_Cu_plus_3d10']}, "
         f"corridor_span={r1_p1_4['corridor_1e21_1e23_span_3d10_ground']:.3e}, "
@@ -504,7 +526,7 @@ def main() -> None:
     for Z_v in (1, 10, 79, 118):
         for kind, N_v in (("N", Z_v), ("C", Z_v - 1)):
             jobs.append((("h2_sens", Z_v, kind), dict(
-                so_path=so_path, Z=Z_v, N=N_v, c_light=c_hybrid_099bc, u_star=u_h2_consistent_pdg22,
+                so_path=so_path, Z=Z_v, N=N_v, c_light=c_hybrid_099bc, u_star=u_h2_consistent_hist02766,
                 nuclear_model="ks_point_charge", living_ks=True, seed=0, deg=5, l_max=3,
             )))
     # 2. Matched multi-start + closed-shell 3d^10 Aufbau start on deg=7 Cu (Z=29), selecting strictly by lowest E_tot!
@@ -592,22 +614,39 @@ def main() -> None:
         "passed": bool(max_h1_h2_shift < 1e-4 and all(r["strict_uH2"] for r in h2_sens_rows)),
         "hybrid_benchmark_disclosure": (
             "Locked confirmatory EXP-LP-099B (eef7f0c58) and EXP-LP-099C (cc7af924d) used the archived "
-            f"PDG2022-had5 H2 coupling c={c_hybrid_099bc:.6f} paired with H1-proxy u_*={u_h1_099bc:.6e} from prior "
-            "EXP-LP-099A commit a76795630 (sha256 f140513a...). Exact consistent H2 at c=135.549055 gives "
-            f"u_*^H2={u_h2_consistent_pdg22:.6e} (+{100.0*(u_h2_consistent_pdg22/u_h1_099bc - 1.0):.4f}%), "
-            f"and updated PDG2024 EXP-LP-099A (commit 089924da9) gives c_H2={c_h2_pdg24:.6f} and "
-            f"u_*^H2={u_h2_consistent_pdg24:.6e}. Direct sensitivity at fixed c confirms shifting u_* from "
-            f"H1 to consistent H2 shifts dimensionless IE_Z/IE_H by at most {max_h1_h2_shift:.3e} across Z=1..118."
+            f"historical Delta_alpha_had^(5)(M_Z)=0.02766 H2 coupling c={c_hybrid_099bc:.6f} paired with "
+            f"H1-proxy u_*={u_h1_099bc:.6e} from prior EXP-LP-099A commit a76795630 (sha256 f140513a...). "
+            f"Exact consistent H2 at historical 0.02766 gives c={c_hybrid_099bc:.6f} and "
+            f"u_*^H2={u_h2_consistent_hist02766:.6e} (+{100.0*(u_h2_consistent_hist02766/u_h1_099bc - 1.0):.4f}%); "
+            f"PDG 2022 (0.02768) gives c={c_h2_pdg22:.6f} and u_*^H2={u_h2_consistent_pdg22:.6e}; "
+            f"updated PDG 2024 EXP-LP-099A (0.02783, commit 089924da9) gives c={c_h2_pdg24:.6f} and "
+            f"u_*^H2={u_h2_consistent_pdg24:.6e}. Direct sensitivity at fixed c={c_hybrid_099bc:.6f} confirms "
+            f"shifting u_* from H1 to consistent H2 shifts dimensionless IE_Z/IE_H by at most "
+            f"{max_h1_h2_shift:.6e} among the five tested elements {{H, Ne, Cu(3d^10), Au, Og}}."
         ),
         "prior_099a_commit": "a76795630",
         "prior_099a_sha256_used_by_099b_099c": d99b["clean_inputs"]["exp_lp099a_sha256"],
         "updated_099a_sha256_pdg2024": sha256_file(EXP099A_JSON),
-        "c_hybrid_099BC": c_hybrid_099bc,
-        "u_star_H1_099BC": u_h1_099bc,
-        "u_star_H2_consistent_PDG22_exact": u_h2_consistent_pdg22,
-        "c_H2_PDG24_updated_099A": c_h2_pdg24,
-        "u_star_H2_consistent_PDG24_updated_099A": u_h2_consistent_pdg24,
-        "max_dimless_shift_uH1_to_uH2": float(max_h1_h2_shift),
+        "hadronic_h2_provenance_table": {
+            "historical_0p02766_locked_099BC": {
+                "delta_alpha_had5": 0.02766,
+                "c_H2": c_hybrid_099bc,
+                "u_star_H1_proxy_used_by_099BC": u_h1_099bc,
+                "u_star_H2_consistent": u_h2_consistent_hist02766,
+            },
+            "pdg_2022_0p02768": {
+                "delta_alpha_had5": float(a99.PDG2022_ARCHIVED_REF["delta_alpha_had5_MZ_PDG"]),
+                "c_H2": c_h2_pdg22,
+                "u_star_H2_consistent": u_h2_consistent_pdg22,
+            },
+            "pdg_2024_0p02783_updated_099A": {
+                "delta_alpha_had5": float(a99.PDG2024_COMPARISON_BUNDLE["delta_alpha_had5_MZ_PDG"]),
+                "c_H2": c_h2_pdg24,
+                "u_star_H2_consistent": u_h2_consistent_pdg24,
+            },
+        },
+        "tested_elements_scope": [1, 10, 29, 79, 118],
+        "max_dimless_shift_uH1_to_uH2_among_5_tested": float(max_h1_h2_shift),
         "sensitivity_rows": h2_sens_rows,
     }
 
@@ -640,14 +679,22 @@ def main() -> None:
             "qualification": "B06 tested single-seed Cu (3d^9 4s^1 cation) under L-BFGS termination near tol=1e-6 (~1.38e-6 on Cu+).",
         },
         "P2_4_099C_C03_trigger_scope_and_Tm_note": {
+            "c03_trigger_implementation_citation": "experiments/lattice_physics/exp_lp099c_grassmann_newton_strict_118_periodic_table.py:1278",
+            "c03_ie_discrepancy_threshold_Ha": 1e-3,
             "ks_point_charge_n_audited_IE_trigger": len(d99c["parts"]["c03_basin_audit_by_model"]["ks_point_charge"]),
             "packing_B2Z_n_audited_IE_trigger": len(d99c["parts"]["c03_basin_audit_by_model"]["packing_B2Z_zero_fit"]),
+            "Tm_Z69_ks_point_initial_seed0_IE_discrepancy_Ha": 0.002450204,
             "Tm_Z69_ks_point_common_basin": tm_el["common_basin_both"],
             "Tm_Z69_ks_point_dIE_ratio": tm_el["dIE_ratio_Living_minus_Frozen"],
             "Tm_Z69_ks_point_res_max_all4": tm_el["res_max_all4"],
             "Tm_Z69_ks_point_occ_N": tm_el["occ_l_Living_N"],
             "Tm_Z69_ks_point_occ_C": tm_el["occ_l_Living_C"],
-            "qualification": "C03 triggered multi-start on |dIE_Living - dIE_Frozen| > 1e-4, non-common occ_l, or res >= 1e-6 (not total-energy KS shift); Tm converged to a common mixed open-shell basin on Living and Frozen.",
+            "qualification": (
+                "Locked C03 triggered multi-start on |IE_Living - IE_Frozen| > 1e-3 Ha (line 1278), "
+                "non-common occ_l (>0.05), or res >= 1e-6 (plus the 14 preregistered stragglers), not on "
+                "total-energy KS shift; Tm (Z=69) had an initial seed-0 IE discrepancy of 0.002450204 Ha "
+                "that C03 resolved to a common mixed open-shell basin on Living and Frozen (dIE_ratio=2.814e-6)."
+            ),
         },
     }
 
