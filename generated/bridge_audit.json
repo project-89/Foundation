@@ -1,20 +1,20 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2311,
-  "spine_law_strict": 451,
-  "spine_conjunction_bundle": 145,
+  "standalone_mathematics": 2325,
+  "spine_law_strict": 460,
+  "spine_conjunction_bundle": 146,
   "scaffold": 39,
   "primitive_mention_only": 49,
   "eft_interface_bridged": 40,
   "controller": 130},
  "summary_by_rung":
- [{"total": 3101,
+ [{"total": 3125,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
-    "standalone_mathematics": 2010,
-    "spine_law_strict": 447,
-    "spine_conjunction_bundle": 123,
+    "standalone_mathematics": 2024,
+    "spine_law_strict": 456,
+    "spine_conjunction_bundle": 124,
     "scaffold": 39,
     "primitive_mention_only": 49,
     "eft_interface_bridged": 0,
@@ -597,6 +597,14 @@
    "root": "spine",
    "kind": "proven",
    "decl": "Foundation.Rung0.LivingDirectionalTransport.free_gauge"},
+  {"total_conjuncts": 4,
+   "title":
+   "The rotating triangle has three moving links and work exactly cancels internal production",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.LivingGaugeTriangle.steady_accounting"},
   {"total_conjuncts": 4,
    "title":
    "MODULE 15 COMPREHENSIVE NON-VACUITY WITNESS (ALL PARTS 1–4 + CYCLING S² SUBSPACE SPLIT + loheRHS WELD): concrete κ=1/4, ε=5/2, δ=10 depth-100 bound (constant step_c := fun _ _ => 0), non-collapsing 4-concept period-4 cycling unit-sphere S² subspace-split retrieval (exported margin ≥ 28/65 at every depth L) + rank-1 projection witness, unit-anchor S³ loheRHS weld with all 3 drive terms and tangent projections nonzero (‖L‖²=949/2500, tangent-line dE/dt=-949/2500) + T=5 frozen-bath invariance + barycentric bias reversal at γ_mean=1/2, 2-probe pool strict uniqueness & dominance, and n=2 u+v and (u,v) inseparability + Theorem 4b(a) scores (+4, +4, -4, -4)",
@@ -5971,7 +5979,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3475,
+ "node_count": 3499,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
