@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2168,
+  "standalone_mathematics": 2172,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 40,
+  "eft_interface_bridged": 41,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 372,
+  {"total": 377,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 299,
+    "standalone_mathematics": 303,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 40,
+    "eft_interface_bridged": 41,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 372,
+ {"total": 377,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2792,6 +2792,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.Living4DCDTDynamicalCouplingsAndSpectralDimension.spectral_dimension_and_peak_slice_stalk_horizon_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 3 (MOD 99) — BUCKINGHAM-Π SCALE INVARIANCE OF `u_*^{au}` & DIMENSIONLESS `IE_Z / IE_H` + DIMENSIONAL-ANCHOR NO-GO THEOREM",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.buckingham_pi_uStar_invariance_and_dimensional_anchor_nogo_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 7,
+    "title":
+    "PART 5 (MOD 99) — STRICTLY IRREDUCIBLE `LivingConditionalAlphaPlateauBridgePackage` SUBSTRATE BRIDGE & CONSTRUCTIVE WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 7,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.canonical_living_conditional_alpha_plateau_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 4 (MOD 99) — EXACT COMPLEX GRASSMANN HESSIAN CURVATURE, `U(N)` COVARIANCE, INEXACT NEWTON DESCENT & STEIHAUG–TOINT TRUST-REGION BOUNDARY LEMMA",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.complex_grassmann_hessian_inexact_newton_and_steihaug_boundary_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 7,
+    "title":
+    "PART 1 (MOD 99) — CONDITIONAL TOP-DOWN 2-LOOP `Sp(4)` CONFINEMENT, 3-STAGE `S_3c` RUNNING, EXACT 1-LOOP `MS̄(M_Z) → OS(0)` QED MATCHING & THRESHOLD UNDERDETERMINATION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.conditional_top_down_sp4_confinement_s3c_qed_matching_and_underdetermination_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 8,
+    "title":
+    "PART 2 (MOD 99) — SHARPER KS RESPONSE LIPSCHITZ LAW, PAIRWISE NUCLEAR POTENTIAL `u_*`-CONTINUITY & ACTUAL FINITE-MESH MANY-ELECTRON `u_*`-PLATEAU BOUND",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.ks_sharper_lipschitz_pairwise_potential_and_finite_mesh_plateau_law"},
    {"uses_typed_bridge": true,
     "total_conjuncts": 5,
     "title":
@@ -5639,12 +5699,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 299,
+   "standalone_mathematics": 303,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 40,
+   "eft_interface_bridged": 41,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -5982,7 +6042,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3312,
+ "node_count": 3317,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6128,6 +6188,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.Living4DCDTDynamicalCouplingsAndSpectralDimension.living_4d_cdt_dynamical_couplings_and_spectral_dimension_bridge"},
+  {"total_conjuncts": 7,
+   "title":
+   "PART 5 (MOD 99) — STRICTLY IRREDUCIBLE `LivingConditionalAlphaPlateauBridgePackage` SUBSTRATE BRIDGE & CONSTRUCTIVE WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 7,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.canonical_living_conditional_alpha_plateau_substrate_bridge"},
   {"total_conjuncts": 5,
    "title":
    "PART 5 (MOD 98) — STRICTLY IRREDUCIBLE `LivingFRKogutSusskindBridgePackage` SUBSTRATE BRIDGE & `N = 2` WALL-REMOVAL SYNTHESIS (`.rooted`, `eft_interface_bridged`)",
