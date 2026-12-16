@@ -127,12 +127,12 @@ def summarize(pairs,cases):
                           for f in (min,fmean,max)] for idx,k in enumerate(("near","far"))})
 
 
-def grade(folder):
+def grade(folder,*,panel_audit=audit_panel):
     packet = unpack(folder/"choices.json.gz")
     inputs,labels = [unpack(folder/(name+".json.gz")) for name in ("inputs","labels")]
     require(digest(checked(folder/"inputs.json.gz"))==packet["input_sha256"]==
             labels["input_sha256"],"input pin")
-    groups = audit_panel(folder,inputs,labels)
+    groups = panel_audit(folder,inputs,labels)
     rows = [None]*len(inputs["items"])
     for j,sha in enumerate(packet["shards"]):
         raw = checked(folder/f"trajectories-{j}.json.gz")
