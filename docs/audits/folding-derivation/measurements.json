@@ -1,0 +1,101 @@
+{
+  "LP094_to_LP096": {
+    "copied_lattice_values": 16,
+    "helium_scale_Ha_per_bohr3": 1.8221738221130044e+21,
+    "neutral_atomic_form_factors": 10
+  },
+  "LP096_to_LP099": {
+    "LP096_endpoint_decrease_percent": {
+      "K_star_CN": 0.23179766110844602,
+      "b_pi_pz_sv1_CN": 49.75938754449307,
+      "c_CN": 0.11314947910496809
+    },
+    "formamide_kcal_per_mol": [
+      {
+        "degrees": 0,
+        "scan": 1.0700935161988241e-10,
+        "scan_minus_surrogate": 1.0700935161988241e-10,
+        "surrogate": 0.0
+      },
+      {
+        "degrees": 15,
+        "scan": 1.4957616863735181,
+        "scan_minus_surrogate": 0.6478549899584192,
+        "surrogate": 0.847906696415099
+      },
+      {
+        "degrees": 30,
+        "scan": 5.683322640553071,
+        "scan_minus_surrogate": 2.349479295021297,
+        "surrogate": 3.3338433455317737
+      },
+      {
+        "degrees": 45,
+        "scan": 11.67503590956785,
+        "scan_minus_surrogate": 4.386638436650565,
+        "surrogate": 7.288397472917285
+      },
+      {
+        "degrees": 60,
+        "scan": 18.044844276356898,
+        "scan_minus_surrogate": 5.602771526356909,
+        "surrogate": 12.442072749999989
+      },
+      {
+        "degrees": 75,
+        "scan": 23.00188284925725,
+        "scan_minus_surrogate": 4.558228125759435,
+        "surrogate": 18.443654723497815
+      },
+      {
+        "degrees": 90,
+        "scan": 24.884145472264667,
+        "scan_minus_surrogate": -2.773532514765975e-08,
+        "surrogate": 24.884145499999992
+      }
+    ]
+  },
+  "LP099_reference_started_selected_contacts": {
+    "1crn": {
+      "below_example_5_over_6": 6,
+      "exported": 37
+    },
+    "1fsd": {
+      "below_example_5_over_6": 3,
+      "exported": 21
+    },
+    "1l2y": {
+      "below_example_5_over_6": 2,
+      "exported": 15
+    },
+    "1le1": {
+      "below_example_5_over_6": 1,
+      "exported": 6
+    },
+    "1pgb": {
+      "below_example_5_over_6": 2,
+      "exported": 46
+    },
+    "1vii": {
+      "below_example_5_over_6": 1,
+      "exported": 29
+    }
+  },
+  "LP100_recorded_gates": {
+    "G08_legacy_base": false,
+    "G08_matched_base": false,
+    "decoy_discrimination": true,
+    "kink_escape": false,
+    "long_best_energy": false,
+    "long_selected_geometry": false,
+    "zero_polish_violations": true
+  },
+  "sha256": {
+    "exp_lp094_results.json": "0852e007231fbb21952d3eda1ebf3b143eeae5a6f3a60efa095485dc7473737c",
+    "exp_lp095_results.json": "e6fee14325a917e65cb696aebbe6a29370d41724e6c4f1e7f36acbe5095b0003",
+    "exp_lp096_r3d_10elem_form_factors.json": "070adb72b410e7263fd62a9b30aa28003ca1f4481d3859a3066191fffc24c8eb",
+    "exp_lp096_results.json": "7e1dedaec4c6fd8b357059ebd6c50dc7dc46fcf716c4f1ad2d3866a462c5adcd",
+    "exp_lp099_results.json": "ac4b97f9c3dab95f053363c1275457f81e10f4d374e6dacf2ebaf58d8f155b97",
+    "exp_lp100_results.json": "6ad35ff461c9ec13b7b55a0521302a189f9895d192ac799c863de45fc8e46237"
+  }
+}
