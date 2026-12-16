@@ -11,11 +11,26 @@
       "kind": "reference-law",
       "path": "Foundation/Rung0_Substrate/JointCoherenceAscent.lean",
       "status": "present"
+    },
+    {
+      "kind": "formal-scope",
+      "path": "docs/geometry_of_number/README.md",
+      "status": "present"
     }
   ],
   "formalization": {
     "certs": [],
-    "lean_decls": []
+    "lean_decls": [
+      "Foundation.GeometryOfNumber.clifford_product_table",
+      "Foundation.GeometryOfNumber.matrix_product_table",
+      "Foundation.GeometryOfNumber.product_ascent",
+      "Foundation.GeometryOfNumber.product_ascent_nonneg",
+      "Foundation.GeometryOfNumber.product_clr",
+      "Foundation.GeometryOfNumber.product_half_weight",
+      "Foundation.GeometryOfNumber.tableCapital_derivative",
+      "Foundation.GeometryOfNumber.tableCapital_eq_freeCapital",
+      "Foundation.GeometryOfNumber.triEnergy_phase_gradient"
+    ]
   },
   "id": "FND-ARITHMETIC-PRODUCT",
   "lane": "foundation",
