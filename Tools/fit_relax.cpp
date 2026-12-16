@@ -134,6 +134,18 @@ struct Trial {
     double change() const {return internal(aa,spring,angles)-ref;}
     double energy() {return p->full()+change();}
 
+    void install(const Chain& x,const Vec& next) {
+        Vec xyz;
+        xyz.reserve(24*n);
+        for (auto& r:x) for (auto v:r) xyz.insert(xyz.end(),{v.x,v.y,v.z});
+        auto other=std::make_unique<Packing>(n,aa,data,xyz.data(),burial,nullptr,0,true,false);
+        if (rule) restrict_grid(*other,rule);
+        other->k=p->k;
+        other->state=p->state;
+        p=std::move(other);
+        angles=next;
+    }
+
     void step(double before,double* receipt) {
         const int m=3*n-2;
         Vec q=direction(p->frames,gradient(*p,rule),angles,aa,spring);
@@ -163,15 +175,7 @@ struct Trial {
             if (distance>.4) continue;
             const double value=evaluate(*p,x,rule)+(internal(aa,spring,next)-ref);
             if (!(value<before-1.e-10)) continue;
-            Vec xyz;
-            xyz.reserve(24*n);
-            for (auto& r:x) for (auto v:r) xyz.insert(xyz.end(),{v.x,v.y,v.z});
-            auto other=std::make_unique<Packing>(n,aa,data,xyz.data(),burial,nullptr,0,true,false);
-            if (rule) restrict_grid(*other,rule);
-            other->k=p->k;
-            other->state=p->state;
-            p=std::move(other);
-            angles=next;
+            install(x,next);
             receipt[1]=distance;
             receipt[2]=before-value;
             if (std::abs(value-energy())>1.e-7) throw std::domain_error("rebuild");
@@ -179,14 +183,15 @@ struct Trial {
         }
     }
 
-    void run(bool mobile,bool living,double* trace,double* steps) {
+    template<typename Propose>
+    void sweeps(bool living,double* trace,double* steps,Propose propose) {
         trace[0]=energy();
         for (int s=0;s<32;++s) {
             if (s%2) for (auto it=p->moves.rbegin();it!=p->moves.rend();++it) p->turn(*it,s);
             else for (const auto& move:p->moves) p->turn(move,s);
             double* out=trace+1+3*s;
             out[0]=energy();
-            if (mobile && s%8==3) step(out[0],steps+3*(s/8));
+            if (s%8==3) propose(s/8,out[0],steps+3*(s/8));
             out[1]=energy();
             if (living) for (int g:p->active) {
                 double& k=p->k[g];
@@ -196,7 +201,45 @@ struct Trial {
             out[2]=energy();
         }
     }
+    void run(bool mobile,bool living,double* trace,double* steps) {
+        sweeps(living,trace,steps,[&](int,double before,double* receipt){
+            if (mobile) step(before,receipt);
+        });
+    }
 };
+
+inline int output(Trial& trial,double* values,int* state,double* positions,char* names,
+                  double* field,double* bb,double* angles,double* hits) {
+    const int n=trial.n;
+    const int* aa=trial.aa;
+    auto& p=*trial.p;
+    values[0]=p.clash; values[1]=p.polar; values[2]=trial.change(); values[3]=p.lag;
+    std::copy(trial.angles.begin(),trial.angles.end(),angles);
+    for (int i=0;i<n;++i) {
+        state[i]=p.state[i];
+        for (int j=0;j<=OXY;++j) {
+            V v=p.frames[i][j];
+            double* w=bb+12*i+3*j;
+            w[0]=v.x; w[1]=v.y; w[2]=v.z;
+        }
+        int slot=10*i;
+        auto atoms=tips::build(p.frames[i],aa[i],state[i]);
+        if (atoms.size()>10) return 301;
+        for (const auto& a:atoms) {
+            if (a.name.size()>=5) return 302;
+            std::memcpy(names+5*slot,a.name.c_str(),a.name.size()+1);
+            double* v=positions+3*slot++;
+            v[0]=a.pos.x; v[1]=a.pos.y; v[2]=a.pos.z;
+        }
+    }
+    for (int g:p.active) {
+        field[2*g]=1.-p.remaining[g];
+        field[2*g+1]=p.k[g];
+    }
+    for (auto& e:p.edges) for (auto h:e.get(p.state).contacts)
+        hits[3*n*h.g+h.h]=1.-h.free;
+    return 0;
+}
 } // namespace fit
 
 extern "C" int fit_run(int n,const int* aa,const double* data,const double* xyz,const double* fields,
@@ -206,32 +249,6 @@ extern "C" int fit_run(int n,const int* aa,const double* data,const double* xyz,
     try {
         fit::Trial trial(n,aa,data,xyz,fields,spring,initial,start,gated);
         trial.run(mobile,living,trace,steps);
-        auto& p=*trial.p;
-        values[0]=p.clash; values[1]=p.polar; values[2]=trial.change(); values[3]=p.lag;
-        std::copy(trial.angles.begin(),trial.angles.end(),angles);
-        for (int i=0;i<n;++i) {
-            state[i]=p.state[i];
-            for (int j=0;j<=OXY;++j) {
-                V v=p.frames[i][j];
-                double* w=bb+12*i+3*j;
-                w[0]=v.x; w[1]=v.y; w[2]=v.z;
-            }
-            int slot=10*i;
-            auto atoms=tips::build(p.frames[i],aa[i],state[i]);
-            if (atoms.size()>10) return 301;
-            for (const auto& a:atoms) {
-                if (a.name.size()>=5) return 302;
-                std::memcpy(names+5*slot,a.name.c_str(),a.name.size()+1);
-                double* v=positions+3*slot++;
-                v[0]=a.pos.x; v[1]=a.pos.y; v[2]=a.pos.z;
-            }
-        }
-        for (int g:p.active) {
-            field[2*g]=1.-p.remaining[g];
-            field[2*g+1]=p.k[g];
-        }
-        for (auto& e:p.edges) for (auto h:e.get(p.state).contacts)
-            hits[3*n*h.g+h.h]=1.-h.free;
-        return 0;
+        return fit::output(trial,values,state,positions,names,field,bb,angles,hits);
     } catch (const std::exception&) { return 400; }
 }

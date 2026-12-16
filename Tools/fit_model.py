@@ -45,7 +45,7 @@ def load(work,source="fit_relax.cpp"):
     return lib
 
 
-def solve(lib,aa,data,springs,t,start,variant):
+def solve(lib,aa,data,springs,t,start,variant,*,detail=None):
     n = len(aa)
     xyz = np.ascontiguousarray(pose(aa,t))
     theta = angles(t["bb"])
@@ -62,7 +62,13 @@ def solve(lib,aa,data,springs,t,start,variant):
     require(aa.dtype==np.int32 and data.shape==(n,9) and springs.shape==(3,) and
             theta.shape==(6*n-2,) and all(v.dtype==np.float64 for v in inputs[1:]) and
             all(v.flags.c_contiguous for v in inputs+outputs),"fit layout")
-    code = lib.fit_run(n,*(v.ctypes.data for v in inputs),start,*variant,*(v.ctypes.data for v in outputs))
+    run = lib.fit_run
+    if detail is not None:
+        require(detail.shape==(4,12+12*n) and detail.dtype==np.float64 and detail.flags.c_contiguous,
+                "motion ledger")
+        run = lib.return_run
+        outputs.append(detail)
+    code = run(n,*(v.ctypes.data for v in inputs),start,*variant,*(v.ctypes.data for v in outputs))
     require(code==0,f"fit error {code}")
     clash,polar,change,lag = values.tolist()
     require(abs(sum(values)-trace[-1])<1.e-7 and np.max(np.diff(trace))<=1.e-8,"descent")
