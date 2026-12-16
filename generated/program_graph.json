@@ -1928,7 +1928,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 2565,
+  "event_count": 2570,
   "living_mind_intake_record_count": 3,
   "packets": [
     {
@@ -2217,6 +2217,17 @@
       "claim_ids": [
         "OPS-CONTROL-INTEGRITY"
       ],
+      "id": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "proposed",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
       "id": "OPS-PHASE51-FINAL-INTEGRATION",
       "lane": "operations",
       "prerequisites": [],
@@ -2280,7 +2291,7 @@
       "lane": "physics",
       "prerequisites": [],
       "priority": "P0",
-      "stage": "proposed",
+      "stage": "retired",
       "work_kind": "formal"
     },
     {

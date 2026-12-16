@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-16T22:28:22.339731Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "687fdadccc87dcf9486009010976e70d83ffe949",
+  "content_sha256": "cf0086d32ff8ea546f89165148f853808e0eb64772e64a78c04aa8828d9192e6",
+  "id": "20261216T222822Z-OPS-LEAN-CLEARINGHOUSE-SYNC-handoff-cf0086d32ff8",
+  "kind": "handoff",
+  "packet": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Refresh declaration map, run owner readiness and obtain independent gate attestation before local cutover."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261216T222616Z-lean-steward-ee1a44f1",
+    "status": "complete",
+    "summary": "Applied the two authorized WIP limits after the fluid tracker retirement. The predecessor Lean sources, registry and proof status are preserved.",
+    "validation": [
+      "Native gen_views returned 3638 nodes, zero sorry and allowlist only. Registry and bridge audits match fb86ad59d byte for byte."
+    ]
+  },
+  "schema_version": 1
+}
