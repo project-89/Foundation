@@ -1,6 +1,8 @@
 # Rung 2 → Rung 3 Bridge: Adaptive Oscillator Resolution, Lattice-Size Scaling, Emergent Atoms & Living Chemistry
 
-**Date:** 2026-12-13  
+**Date:** 2026-12-13
+
+**Last updated** 2026-12-15 · Rung 3.1 benchmark and review
 **Status:** OFFICIAL ARCHITECTURE & PREREGISTRATION SPECIFICATION (Folded into `ROADMAP_BEGINNING_TO_MIND.md`)  
 **Position in Master Spine:** Sits directly between **Rung 1 → Rung 2** (Fundamental Spacetime, 5D Living Gauge/Flavor Slabs & Cosmology — Papers `07A–07D`, Modules `0–91`, `EXP-LP-070..091`) and **Rung 3.0** (Deterministic Zero-NN Real PDB Protein Folding & Origin of Life).  
 **Core Philosophy:** *No AI, No Neural Networks — All Physics, Mathematics, and Geometry — ALWAYS ON A LIVING LATTICE (`dK/dt ≠ 0`).*  
@@ -54,7 +56,7 @@ Every single sub-rung (`Rung 2.1` through `Rung 2.5`) MUST clear all applicable 
 
 ---
 
-## 3. The Multi-Resolution Living Lattice Ladder (Rung 2.0 → Rung 3.0)
+## 3. The Multi-Resolution Living Lattice Ladder (Rung 2.0 → Rung 3.1)
 
 | Sub-Rung | Scale | What One "Oscillator" Is | What Emerges Under Living `CliffordCLR` (`dK/dt ≠ 0`) | Required Size Scaling | Current Status |
 |---|---|---|---|---|---|
@@ -65,6 +67,7 @@ Every single sub-rung (`Rung 2.1` through `Rung 2.5`) MUST clear all applicable 
 | **Rung 2.4** | $\sim 0.5\text{–}2\,\text{\AA}$ | Nuclear meta-oscillator + Pauli-excluded spinor shells | Periodic table shells ($2, 8, 18, 32$), Li $2s$ jump, C $sp^3$, open coupling capacity ($Z = 1\text{–}118$) | Radial/grid cutoff convergence to $<10^{-4}$ Hartree | **Built (Module 95 + `EXP-LP-095`, Astra R2 scientific closure)** |
 | **Rung 2.5** | $\sim 1\text{–}10\,\text{\AA}$ | Atomic valence meta-oscillators with finite coupling budget | Spontaneous $\mathrm{H}_2$ living bond, 10-element `R3D` form factors, living `CGC` vs. GS2 IRCs, Formamide gateway | Prolate FEM-DVR + Boys–Bernardi CP + 3D cubic `L=16..32` | **Built (Module 96 + `EXP-LP-096`, Astra R2 scientific closure)** |
 | **Rung 3.0** | $\sim 10\text{–}100\,\text{\AA}$ | Level-4 peptide Clifford-rotor & living contact meta-oscillators | Deterministic Zero-NN / Zero-Gō Real RCSB PDB Protein Folding (`1LE1..1PGB + 2GB1`), strain-matched funnel, trap coupling suppression | Chain length $N = 12 \to 56$, Debye $\lambda_D = 5..100\,\text{\AA}$, `b=1,2,4` CG blocks | **Built (Module 99 + `EXP-LP-099`, honest `11/12`, Astra R2 `0B/2M/0m` closure; $N \ge 36$ coarse-to-fine sampling handed to Rung 3.1)** |
+| **Rung 3.1** | Same panel | Living torsion pivots and hierarchical mobility | Matched multiscale comparison | `b = 2, 4`, six sequences, seven references | [Benchmark complete, blind gains unconfirmed](../experiments/lattice_physics/exp-lp100-results.md) |
 
 ---
 
@@ -168,4 +171,27 @@ Every single sub-rung (`Rung 2.1` through `Rung 2.5`) MUST clear all applicable 
     2. **Astra R2 History-Classification Disclosures (Locked `ac4b97f9...` Receipt Preserved Unchanged):**
        - *`M4` (Pooled vs. Selected-Trajectory Engagement):* `frac_subcrit_engaged_annealed` in `ac4b97f9...` pools engagement across the two coldest PT replica slots (`11,732` edge observations); Astra's independent selected-trajectory instrumentation (`6,820` observations) confirms annealing means still exceed **`99.87%` on every target**.
        - *`M6` (Endpoint Subcriticality vs. Continuous Subcriticality):* `T3A` `stay_sub` (and Panel C's `"stay-subcrit <K>"`) measures endpoint subcriticality (`332` edge observations across Living runs = `40` continuously subcritical [`1L2Y: 1, 1FSD: 16, 1VII: 23`, `1LE1: 0`] + `292` transiently crossing above $c_{\mathrm{crit}}$ before returning subcritical); coupled conformational RMSD escape from 5-residue central kinks is statistically tied (`6, 4, 6, 4` out of `12` paired wins) and open.
-    3. **Open Frontiers Handed Directly to Rung 3.1:** (i) **`G08` $N \ge 36$ extended-rod steric-relaxation frontier** (`Base-No-CLR (K=0)` beats Living on post-hoc `E_rescore_living` for `1VII, 1CRN, 1PGB` under 120–180 sweep single-residue PT, motivating coarse-to-fine `b = 2, 4` block-rotor meta-oscillator sampling); (ii) general blind RMSD dominance (`Frozen-DM` hits `2.96 Å` on `1LE1`, `Frozen-Hi` `4.71 Å` on `1FSD`, $N \ge 36$ blind RMSD `6.70–9.64 Å`) and `1FSD`'s non-native blind compact basin (`-41.58` vs. native `-34.91 kcal/mol`).
+    3. **Open Frontiers Handed Directly to Rung 3.1:** (i) **`G08` $N \ge 36$ extended-rod steric-relaxation frontier** (`Base-No-CLR (K=0)` beats Living on post-hoc `E_rescore_living` for `1VII, 1CRN, 1PGB` after 120–180 sweeps of the original mixed-pivot PT, motivating coarse-to-fine `b = 2, 4` block-rotor meta-oscillator sampling); (ii) general blind RMSD dominance (`Frozen-DM` hits `2.96 Å` on `1LE1`, `Frozen-Hi` `4.71 Å` on `1FSD`, $N \ge 36$ blind RMSD `6.70–9.64 Å`) and `1FSD`'s non-native blind compact basin (`-41.58` vs. native `-34.91 kcal/mol`).
+
+## Rung 3.1 · What collective motion changed
+
+The new search improved the minimum common energy on 1VII while returning a structure
+farther from the experimental reference. All three long targets had worse energy-selected
+RMSD and GDT than the original Living sampler. The 1CRN and 1PGB minimum common energies
+still lost to both K=0 controls. The 1LE1 oracle RMSD and GDT thresholds also failed.
+Only one of 48 multiscale kink trials improved by more than 0.5 Å over the initial kink.
+
+[Module 100](../Foundation/Rung3_Biology/MultiScaleBlockRotorCoarseToFineFolding.lean)
+establishes conditional results for chord rotations, symmetric proposals, projection
+operators and living CLR descent. The optimizer uses torsion pivots in blind search and
+the projected drift and noise in kink recovery. LP099 already included adjacent twists.
+LP100 therefore compared against both LP099 and a strict single-site pivot control.
+
+The [seven decisions](../experiments/lattice_physics/exp-lp100-preregistration.md) were
+fixed before the two runs at `4a6eed2b9`. Only shared decoy recognition and final polish
+descent passed. The [full report](../experiments/lattice_physics/exp-lp100-results.md)
+records the failed comparisons, the [eight-arm chart](../experiments/lattice_physics/results/exp_lp100_comparison.html)
+and the [raw rows](../experiments/lattice_physics/results/exp_lp100_results.json).
+The two JSON files had identical SHA-256
+`6ad35ff461c9ec13b7b55a0521302a189f9895d192ac799c863de45fc8e46237`.
+The earlier LP099 result remains unchanged.
