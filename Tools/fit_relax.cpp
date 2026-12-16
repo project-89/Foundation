@@ -1,7 +1,7 @@
 // Use the prior packing grid, proposal order, exchange law and pair masks.
 // Rebuild those tables after each accepted joint move. No reference geometry.
 #include "fit_hinges.hpp"
-#include "fit_cone.hpp"
+#include "proton_profile.hpp"
 #include "tip_packing.cpp"
 #include <memory>
 
@@ -11,25 +11,27 @@ using tips::Indices;
 struct Pose {
     tips::Body body;
     Geometry cone;
+    V pin;
 };
 inline Pose pose(const Row& r,int i,int a,int s) {
     auto atoms=tips::build(r,a,s);
-    return {tips::body(r,i,a,atoms,{},true),geometry(r,i,a,atoms)};
+    return {tips::body(r,i,a,atoms,{},true),geometry(r,i,a,atoms),proton::anchor(a,r,atoms)};
 }
-inline tips::PairData pair(const Pose& a,const Pose& b,bool strict) {
-    return strict ? measure(a.body,b.body,a.cone,b.cone) : tips::measure(a.body,b.body);
+inline tips::PairData pair(const Pose& a,const Pose& b,int rule) {
+    if (rule>=2) return proton::measure(a.body,b.body,a.cone,b.cone,a.pin,b.pin,rule==3);
+    return rule ? measure(a.body,b.body,a.cone,b.cone) : tips::measure(a.body,b.body);
 }
 
 // An eligible gated contact is always in the old support. The cached move
 // masks may thus overestimate the affected groups, never underestimate them.
-void restrict_grid(Packing& p) {
+void restrict_grid(Packing& p,int rule) {
     std::vector<std::vector<Pose>> grid(p.n);
     for (int i=0;i<p.n;++i) for (int s=0;s<p.counts[i];++s)
         grid[i].push_back(pose(p.frames[i],i,p.aa[i],s));
     for (auto& e:p.edges) for (int k=0;k<int(e.table.size());++k) {
         auto& list=e.table[k].contacts;
         if (list.empty()) continue;
-        const auto d=pair(grid[e.i][k/e.width],grid[e.j][k%e.width],true);
+        const auto d=pair(grid[e.i][k/e.width],grid[e.j][k%e.width],rule);
         list.clear();
         for (int u=0;u<3;++u) for (int v=0;v<3;++v)
             if (d.h[u][v]>0.) list.push_back({3*e.i+u,3*e.j+v,1.-d.h[u][v]});
@@ -45,12 +47,12 @@ std::vector<Pose> current(const Packing& p,const Chain& frame) {
 
 // Exact trial cost for fixed conformer labels and field, including newly
 // formed contacts and hard angular transitions missed by the local model.
-double evaluate(const Packing& p,const Chain& x,bool strict) {
+double evaluate(const Packing& p,const Chain& x,int rule) {
     auto a=current(p,x);
     Vec free(3*p.n,1.);
     double cost=0.;
     for (int i=0;i<p.n;++i) for (int j=i+1;j<p.n;++j) {
-        auto d=pair(a[i],a[j],strict);
+        auto d=pair(a[i],a[j],rule);
         cost+=d.clash;
         for (int u=0;u<3;++u) for (int v=0;v<3;++v) if (d.h[u][v]>0.) {
             free[3*i+u]*=1.-d.h[u][v];
@@ -72,7 +74,7 @@ struct Adj {
 // Differentiate the current smooth pieces with a sparse local stencil.
 // A saturated site contributes zero slope. Discontinuities are handled
 // by the exact acceptance test, not by treating this proposal as a proof.
-Chain gradient(const Packing& p,bool strict) {
+Chain gradient(const Packing& p,int rule) {
     auto poses=current(p,p.frames);
     Vec adj(3*p.n);
     for (int g:p.active) {
@@ -98,7 +100,7 @@ Chain gradient(const Packing& p,bool strict) {
             auto r=pose(row,i,p.aa[i],p.state[i]);
             double cost=0.;
             for (auto& w:neighbors[i]) {
-                auto d=w.i==i ? pair(r,poses[w.j],strict) : pair(poses[w.i],r,strict);
+                auto d=w.i==i ? pair(r,poses[w.j],rule) : pair(poses[w.i],r,rule);
                 cost+=d.clash;
                 for (int u=0;u<3;++u) for (int v2=0;v2<3;++v2)
                     cost+=w.weights[u][v2]*d.h[u][v2];
@@ -117,24 +119,24 @@ struct Trial {
     int n;
     const int* aa;
     const double *data,*burial,*spring;
-    bool strict;
+    int rule;
     Vec angles,initial;
     double ref;
     std::unique_ptr<Packing> p;
 
     Trial(int size,const int* ids,const double* params,const double* xyz,const double* fields,
-          const double* stiff,const double* torsions,int start,bool gated):
-        n(size),aa(ids),data(params),burial(fields),spring(stiff),strict(gated),
+          const double* stiff,const double* torsions,int start,int gated):
+        n(size),aa(ids),data(params),burial(fields),spring(stiff),rule(gated),
         angles(torsions,torsions+6*n-2),initial(angles),ref(internal(aa,spring,angles)),
         p(new Packing(n,aa,data,xyz,burial,nullptr,start,true,false)) {
-        if (strict) restrict_grid(*p);
+        if (rule) restrict_grid(*p,rule);
     }
     double change() const {return internal(aa,spring,angles)-ref;}
     double energy() {return p->full()+change();}
 
     void step(double before,double* receipt) {
         const int m=3*n-2;
-        Vec q=direction(p->frames,gradient(*p,strict),angles,aa,spring);
+        Vec q=direction(p->frames,gradient(*p,rule),angles,aa,spring);
         double alpha=1.;
         for (int j=0;j<int(q.size());++j) {
             if (!std::isfinite(q[j])) throw std::domain_error("nonfinite proposal");
@@ -159,13 +161,13 @@ struct Trial {
             Chain x=moved(p->frames,delta);
             double distance=peak(p->frames,x);
             if (distance>.4) continue;
-            const double value=evaluate(*p,x,strict)+(internal(aa,spring,next)-ref);
+            const double value=evaluate(*p,x,rule)+(internal(aa,spring,next)-ref);
             if (!(value<before-1.e-10)) continue;
             Vec xyz;
             xyz.reserve(24*n);
             for (auto& r:x) for (auto v:r) xyz.insert(xyz.end(),{v.x,v.y,v.z});
             auto other=std::make_unique<Packing>(n,aa,data,xyz.data(),burial,nullptr,0,true,false);
-            if (strict) restrict_grid(*other);
+            if (rule) restrict_grid(*other,rule);
             other->k=p->k;
             other->state=p->state;
             p=std::move(other);

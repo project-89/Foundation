@@ -16,7 +16,7 @@ int main() {
     Chain chain;
     build_chain(n,x.data()+m,x.data(),lengths.data(),reach.data(),phases.data(),chain);
     for (const Row& r:chain) for (V v:r) xyz.insert(xyz.end(),{v.x,v.y,v.z});
-    for (bool gated:{false,true}) {
+    for (int gated:{0,1,2,3}) {
         fit::Trial model(n,aa,data.data(),xyz.data(),b.data(),springs,x.data(),1,gated);
         auto& p=*model.p;
         const double before=model.energy();

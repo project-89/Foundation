@@ -33,9 +33,9 @@ def previous(kind):
     return json.loads(gzip.decompress(data))
 
 
-def load(work):
+def load(work,source="fit_relax.cpp"):
     path = work/"fit.so"
-    subprocess.run(["clang++",*FLAGS,str(HERE/"fit_relax.cpp"),"-o",str(path)],check=True)
+    subprocess.run(["clang++",*FLAGS,str(HERE/source),"-o",str(path)],check=True)
     lib = ct.CDLL(str(path))
     i,p = ct.c_int,ct.c_void_p
     lib.fit_run.argtypes = [i]+[p]*6+[i]*4+[p]*10
