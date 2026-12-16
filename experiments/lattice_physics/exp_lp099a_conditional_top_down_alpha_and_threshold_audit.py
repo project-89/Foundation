@@ -152,10 +152,10 @@ C_SM_HC_4EW = np.array([0.3, 1.5, 0.0], dtype=np.float64)
 C2_SU5 = 5.0
 C2_SM_VEC = np.array([0.0, 2.0, 3.0], dtype=np.float64)
 
-# Exact minimal SU(5) UV 1-loop & 2-loop beta coefficients above mu_U
+# Exact minimal SU(5) UV 1-loop & 2-loop beta coefficients above mu_U (Machacek-Vaughn Eqs. I.5-I.7)
 B0_GUT = {
-    "S1_PureSM": 43.0 / 3.0,            # 3 gens + 1 H_5 (no extra Dirac 10+5bar)
-    "S3b_QD_A5": 32.0 / 3.0,            # 3 gens + 1 H_5 + 1 A_5 + 1 Dirac(10+5bar)
+    "S1_PureSM": 85.0 / 6.0,            # 3 gens + 1 complex H_5: 55/3 - 4 - 1/6 = 85/6
+    "S3b_QD_A5": 32.0 / 3.0,            # 3 gens + 1 H_5 + 1 real A_5 + 1 Dirac(10+5bar)
     "S3c_ZeroA5_Split55bar": 23.0 / 2.0, # 3 gens + 1 H_5 + 0 A_5 + 1 Dirac(10+5bar)
     "S3d_Spin10_10H": 21.0 / 2.0,       # 3 gens + 2 H_5 + 1 A_5 + 1 Dirac(10+5bar)
     "CaseC1_Custodial_4EW_2D_elemH": 61.0 / 6.0,   # S3c + 2 Dirac(5+5bar)
@@ -163,7 +163,7 @@ B0_GUT = {
     "CaseC4_Charged_4x55bar": 53.0 / 6.0,          # S3c + 4 Dirac(5+5bar)
 }
 B1_GUT = {
-    "S1_PureSM": 137.0,                 # 850/3 - 2094/15 - 97/15 = 2055/15 = 137
+    "S1_PureSM": 2059.0 / 15.0,         # 850/3 - 2094/15 - 97/15 = 2059/15
     "S3b_QD_A5": -212.0 / 15.0,
     "S3c_ZeroA5_Split55bar": 663.0 / 15.0,
     "S3d_Spin10_10H": -309.0 / 15.0,
@@ -173,18 +173,23 @@ B1_GUT = {
 }
 
 # Explicit external comparison/reference bundle (NEVER fed into the clean downward solver!)
+# Exact PDG 2024 Electroweak Review (Sec. 10.2.2) values:
 PDG2024_COMPARISON_BUNDLE = {
     "M_Z_GeV": 91.1876,
     "inv_alpha_OS_0": 137.035999177,
-    "inv_alpha_MSbar_MZ_5f": 127.951,
+    "inv_alpha_MSbar_MZ_5f": 127.930,     # PDG 2024 Sec. 10.2.2 (was 127.951 in PDG 2022)
     "sin2_thetaW_MSbar_MZ_5f_PDG": 0.23129,
     "sin2_thetaW_MSbar_MZ_ND_6f_PDG": 0.23147,
     "alpha_s_MZ_5f_PDG": 0.1180,
-    "delta_alpha_had5_MZ_PDG": 0.02766,  # PDG 2024 measured hadronic dispersion
+    "delta_alpha_had5_MZ_PDG": 0.02783,   # PDG 2024 Sec. 10.2.2 (was 0.02768 in PDG 2022)
     "SuperK_tau_p_yr": 2.4e34,
     "HyperK_tau_p_yr": 1.0e35,
     "JILA_t3_conditioned_ref": 4.989,     # Empirically conditioned via EXP-LP-068 (contains alpha_EM(0) leakage!)
     "m_e_GeV_CODATA": 0.00051099895069,
+}
+PDG2022_ARCHIVED_REF = {
+    "inv_alpha_MSbar_MZ_5f": 127.951,
+    "delta_alpha_had5_MZ_PDG": 0.02768,
 }
 
 # Declared dimensionless fermion mass ratios m_f / M_Z (EXPLICIT external inputs; NOT derived by Maass fit!)
@@ -392,18 +397,30 @@ def slab_uv_match_clean(
     d_kk = (7.0 * C2_SU5 / (8.0 * math.pi)) * math.log(float(N5))
     d_blkt = -4.0 * math.pi * uv_bundle["delta_c1_open_minus_per_N8"] * 2.4 * uv_bundle["su5_np_over_1l_N8"]
 
+    c4_uv_continuity_err = 0.0
     if coupled_hc is not None:
-        # Coupled SU(5) x Sp(4) 2-loop running from q_MF/a5_MU down to mu_U=1
-        ia_no5d, _ = run_gut_2loop_coupled_c4(
-            inv_aMS,
-            inv_aMS / coupled_hc["r_hc_UV"],
-            uv_bundle["q_MF_star_over_aeff"] / a5_MU,
-            1.0,
-            b0_gut, b1_gut,
-            coupled_hc["b0_hc"], coupled_hc["b1_hc"],
-            coupled_hc.get("c_hc_to_5", 10.0),
-            coupled_hc.get("c_5_to_hc", 24.0),
+        # Enforce the declared UV matching boundary alpha_hc(mu_U) = r_hc_UV / inv_alpha_U_univ
+        # continuously across q_MF/a5_MU -> mu_U=1 via exact brentq shooting (zero reset discontinuity!).
+        mu_start = uv_bundle["q_MF_star_over_aeff"] / a5_MU
+        r_uv_target = coupled_hc["r_hc_UV"]
+
+        def _shoot_resid(inv_ahc_qmf: float) -> float:
+            ia5_end, iahc_end = run_gut_2loop_coupled_c4(
+                inv_aMS, inv_ahc_qmf, mu_start, 1.0,
+                b0_gut, b1_gut, coupled_hc["b0_hc"], coupled_hc["b1_hc"],
+                coupled_hc.get("c_hc_to_5", 10.0), coupled_hc.get("c_5_to_hc", 24.0),
+            )
+            ia_u_cand = ia5_end + d_kk + d_blkt
+            return iahc_end - (ia_u_cand / r_uv_target)
+
+        guess = inv_aMS / r_uv_target
+        inv_ahc_qmf_sol = float(brentq(_shoot_resid, max(2.0, 0.3 * guess), 3.0 * guess, xtol=1e-13, rtol=1e-13))
+        ia_no5d, inv_ahc_muU = run_gut_2loop_coupled_c4(
+            inv_aMS, inv_ahc_qmf_sol, mu_start, 1.0,
+            b0_gut, b1_gut, coupled_hc["b0_hc"], coupled_hc["b1_hc"],
+            coupled_hc.get("c_hc_to_5", 10.0), coupled_hc.get("c_5_to_hc", 24.0),
         )
+        c4_uv_continuity_err = abs(inv_ahc_muU - ((ia_no5d + d_kk + d_blkt) / r_uv_target))
     else:
         ia_no5d = run_gut_2loop_clean(inv_aMS, uv_bundle["q_MF_star_over_aeff"] / a5_MU, 1.0, b0_gut, b1_gut)
 
@@ -421,6 +438,7 @@ def slab_uv_match_clean(
         "inv_alpha_U_univ": float(ia_u),
         "d_orb": [float(x) for x in d_orb],
         "inv_alpha_U_vec": [float(ia_u + d_orb[i]) for i in range(3)],
+        "c4_uv_continuity_err": float(c4_uv_continuity_err),
     }
 
 
@@ -722,7 +740,8 @@ def scheme_consistent_matching(
     inv_as_5f = ia_mz_6f[2] - (1.0 / (3.0 * math.pi)) * ln_mt_pole_over_MZ
     alpha_s_5f = (1.0 / inv_as_5f) if inv_as_5f > 0.0 else float("nan")
 
-    # 2. Exact PDG Eq. 10.27 weak mixing angle top-decoupled conversion (5f vs 6f ND):
+    # 2. Leading O(alpha) expansion of PDG Eq. 10.27 weak mixing angle top-decoupled conversion (5f vs 6f ND;
+    #    pure EW leading log, excluding higher-order O(alpha * alpha_s) QCD corrections):
     #    s^2_5(M_Z) = s^2_ND(M_Z) - (alpha_EM(M_Z) / pi) * (1/3 - (8/9) s^2_ND) * ln(m_t_msbar / M_Z)
     #    (Report both MSbar m_t and pole m_t so convention choice is transparent!)
     ds2_top_msbar = -(1.0 / (A_6f * math.pi)) * (1.0 / 3.0 - (8.0 / 9.0) * s2_ND) * ln_mt_msbar_over_MZ
@@ -971,6 +990,7 @@ def evaluate_clean_point(
         "r_hc_UV": float(r_hc_UV),
         "inv_alpha_U_univ": float(ia_U),
         "inv_alpha_U_vec": uv["inv_alpha_U_vec"],
+        "c4_uv_continuity_err": float(uv["c4_uv_continuity_err"]),
         "kL_1": float(kL_1),
         "uplift_used": float(uplift),
         "a4_muU_over_pi": float(xi / 9.0),
@@ -1011,6 +1031,8 @@ def attach_external_diagnostics(row: dict[str, Any], pdg: dict[str, float], mass
     m_had5 = scheme_consistent_matching(row["inv_alpha_MZ_6f"], mass_ratios, measured_delta_alpha_had5=pdg["delta_alpha_had5_MZ_PDG"])
     a_proxy = mc["alpha_OS_inv_0_1l_perturbative_proxy"]
     a_had5 = m_had5["alpha_OS_inv_0_measured_had5_arm"]
+    lam_over_me = mc["Lambda_MSbar3_over_me"]
+    u_star_qcd_h2 = ((lam_over_me ** 4) * (a_had5 ** 5)) if (not math.isnan(lam_over_me) and a_had5 is not None) else float("nan")
 
     out["external_comparison"] = {
         "mu_U_GeV_dim_diag": float(mu_U_GeV),
@@ -1025,6 +1047,7 @@ def attach_external_diagnostics(row: dict[str, Any], pdg: dict[str, float], mass
         "err_alpha_s_5f_vs_PDG_pct": float(100.0 * (mc["alpha_s_5f_top_decoupled"] - pdg["alpha_s_MZ_5f_PDG"]) / pdg["alpha_s_MZ_5f_PDG"]),
         "err_A_5f_vs_PDG_MZ_pct": float(100.0 * (mc["A_MZ_5f_top_decoupled"] - pdg["inv_alpha_MSbar_MZ_5f"]) / pdg["inv_alpha_MSbar_MZ_5f"]),
         "alpha_OS_inv_0_measured_had5_arm": float(a_had5),
+        "u_star_qcd_au_H2_had5_consistent": float(u_star_qcd_h2),
         "err_alpha_OS_0_proxy_vs_CODATA_pct": float(100.0 * (a_proxy - pdg["inv_alpha_OS_0"]) / pdg["inv_alpha_OS_0"]),
         "err_alpha_OS_0_had5_vs_CODATA_pct": float(100.0 * (a_had5 - pdg["inv_alpha_OS_0"]) / pdg["inv_alpha_OS_0"]),
         "Lambda_MSbar3_GeV_dim_diag": float(mc["qcd_scale"]["Lambda_MSbar3_exact_over_MZ"] * pdg["M_Z_GeV"]) if mc["qcd_scale"]["valid"] else float("nan"),
@@ -1252,25 +1275,36 @@ def main() -> None:
     err_s2_top = abs(j10["matching_clean"]["s2_5f_PDG_Eq10p27"] - (j10["matching_clean"]["s2_ND_6f"] + j10["matching_clean"]["ds2_top_msbar"]))
     expected_as5 = 1.0 / ((1.0 / j10["matching_clean"]["alpha_s_6f"]) - (1.0 / (3.0 * math.pi)) * math.log(DECLARED_FERMION_MASS_RATIOS_OVER_MZ["m_t_pole_over_MZ"]))
     err_as5 = abs(j10["matching_clean"]["alpha_s_5f_top_decoupled"] - expected_as5)
-    # PDG 2024 benchmark inversion check: construct ia_mz_6f with A_5f = 127.951, s2_ND = 0.23147, as_5f = 0.1180
+    # PDG 2024 (127.930, 0.02783) AND PDG 2022 archived (127.951, 0.02768) benchmark inversion checks!
     d_top_ref = (4.0 / (9.0 * math.pi)) * (-2.0 * math.log(DECLARED_FERMION_MASS_RATIOS_OVER_MZ["m_t_pole_over_MZ"]))
-    A6_pdg_ref = PDG2024_COMPARISON_BUNDLE["inv_alpha_MSbar_MZ_5f"] - d_top_ref
     s2_nd_ref = PDG2024_COMPARISON_BUNDLE["sin2_thetaW_MSbar_MZ_ND_6f_PDG"]
-    ia2_ref = A6_pdg_ref * s2_nd_ref
-    ia1_ref = (3.0 / 5.0) * (A6_pdg_ref - ia2_ref)
     ia3_ref = (1.0 / PDG2024_COMPARISON_BUNDLE["alpha_s_MZ_5f_PDG"]) + (1.0 / (3.0 * math.pi)) * math.log(DECLARED_FERMION_MASS_RATIOS_OVER_MZ["m_t_pole_over_MZ"])
-    pdg_inv_check = scheme_consistent_matching(
-        [ia1_ref, ia2_ref, ia3_ref], DECLARED_FERMION_MASS_RATIOS_OVER_MZ,
-        measured_delta_alpha_had5=PDG2024_COMPARISON_BUNDLE["delta_alpha_had5_MZ_PDG"],
+
+    def _check_pdg_inv(a5_val: float, dh5_val: float) -> tuple[float, float]:
+        A6_r = a5_val - d_top_ref
+        ia2_r = A6_r * s2_nd_ref
+        ia1_r = (3.0 / 5.0) * (A6_r - ia2_r)
+        chk = scheme_consistent_matching([ia1_r, ia2_r, ia3_ref], DECLARED_FERMION_MASS_RATIOS_OVER_MZ, measured_delta_alpha_had5=dh5_val)
+        v = float(chk["alpha_OS_inv_0_measured_had5_arm"])
+        return v, abs(v - PDG2024_COMPARISON_BUNDLE["inv_alpha_OS_0"])
+
+    pdg2024_inv_val, pdg2024_inv_err = _check_pdg_inv(
+        PDG2024_COMPARISON_BUNDLE["inv_alpha_MSbar_MZ_5f"],
+        PDG2024_COMPARISON_BUNDLE["delta_alpha_had5_MZ_PDG"],
     )
-    pdg_to_codata_inv_err = abs(pdg_inv_check["alpha_OS_inv_0_measured_had5_arm"] - PDG2024_COMPARISON_BUNDLE["inv_alpha_OS_0"])
-    a05_pass = (err_w_fin < 1e-14) and (err_zero_dc < 1e-12) and (err_s2_top < 1e-14) and (err_as5 < 1e-14) and (pdg_to_codata_inv_err < 0.01)
+    pdg2022_inv_val, pdg2022_inv_err = _check_pdg_inv(
+        PDG2022_ARCHIVED_REF["inv_alpha_MSbar_MZ_5f"],
+        PDG2022_ARCHIVED_REF["delta_alpha_had5_MZ_PDG"],
+    )
+    a05_pass = (
+        (err_w_fin < 1e-14) and (err_zero_dc < 1e-12) and (err_s2_top < 1e-14)
+        and (err_as5 < 1e-14) and (pdg2024_inv_err < 0.01) and (pdg2022_inv_err < 0.01)
+    )
     print(
         f"  [A05] d_W_fin={mb['d_W_finite_minus_1_over_6pi']:.6f} (err={err_w_fin:.1e}), "
         f"zero_top_dc_err={err_zero_dc:.1e}, d_lep_2l={mb['d_leptons_2l_Baikov']:+.5f}, "
-        f"PDG->CODATA_inv={pdg_inv_check['alpha_OS_inv_0_measured_had5_arm']:.4f} (err={pdg_to_codata_inv_err:.4f}), "
-        f"Lambda_MSbar3={j10['external_comparison']['Lambda_MSbar3_GeV_dim_diag']:.4f} GeV vs "
-        f"mu_Landau={j10['external_comparison']['mu_Landau3_GeV_dim_diag']:.4f} GeV -> {'PASS' if a05_pass else 'FAIL'}",
+        f"PDG2024->CODATA={pdg2024_inv_val:.4f} (err={pdg2024_inv_err:.4f}), "
+        f"PDG2022->CODATA={pdg2022_inv_val:.4f} (err={pdg2022_inv_err:.4f}) -> {'PASS' if a05_pass else 'FAIL'}",
         flush=True,
     )
 
@@ -1296,30 +1330,35 @@ def main() -> None:
     valid_t3 = [r for r in t3_sweep_s3c_nw10 if r["valid"]]
     valid_hc = [r for r in hc_boundary_sweep if r["valid"]]
 
-    def envelope(rows_in: list[dict]) -> dict[str, Any]:
+    def envelope(rows_in: list[dict], total_n: int) -> dict[str, Any]:
         if not rows_in:
-            return {"n_valid": 0}
+            return {"n_valid": 0, "n_total": total_n, "n_valid_H1_proxy": 0}
         a_prx = [r["matching_clean"]["alpha_OS_inv_0_1l_perturbative_proxy"] for r in rows_in if not math.isnan(r["matching_clean"]["alpha_OS_inv_0_1l_perturbative_proxy"])]
         a_h5 = [r["external_comparison"]["alpha_OS_inv_0_measured_had5_arm"] for r in rows_in]
         s2_5 = [r["matching_clean"]["s2_5f_PDG_Eq10p27"] for r in rows_in]
         as_5 = [r["matching_clean"]["alpha_s_5f_top_decoupled"] for r in rows_in]
         tp = [r["external_comparison"]["tau_p_at_MXY_living_yr"] for r in rows_in]
-        ustar = [r["matching_clean"]["u_star_qcd_au_C_QCD_1_hyp"] for r in rows_in if not math.isnan(r["matching_clean"]["u_star_qcd_au_C_QCD_1_hyp"])]
+        ustar_h1 = [r["matching_clean"]["u_star_qcd_au_C_QCD_1_hyp"] for r in rows_in if not math.isnan(r["matching_clean"]["u_star_qcd_au_C_QCD_1_hyp"])]
+        ustar_h2 = [r["external_comparison"]["u_star_qcd_au_H2_had5_consistent"] for r in rows_in if not math.isnan(r["external_comparison"]["u_star_qcd_au_H2_had5_consistent"])]
         return {
             "n_valid": len(rows_in),
+            "n_total": total_n,
+            "n_valid_H1_proxy": len(a_prx),
             "alpha_OS_inv_0_proxy_range": [float(min(a_prx)), float(max(a_prx))] if a_prx else None,
             "alpha_OS_inv_0_had5_range": [float(min(a_h5)), float(max(a_h5))],
             "s2_5f_range": [float(min(s2_5)), float(max(s2_5))],
             "alpha_s_5f_range": [float(min(as_5)), float(max(as_5))],
             "tau_p_living_yr_range": [float(min(tp)), float(max(tp))],
-            "u_star_qcd_au_range": [float(min(ustar)), float(max(ustar))] if ustar else None,
+            "u_star_qcd_au_H1_range": [float(min(ustar_h1)), float(max(ustar_h1))] if ustar_h1 else None,
+            "u_star_qcd_au_H2_range": [float(min(ustar_h2)), float(max(ustar_h2))] if ustar_h2 else None,
         }
 
-    env_xi_nw = envelope(valid_xi_nw)
-    env_t3 = envelope(valid_t3)
-    env_hc = envelope(valid_hc)
+    env_xi_nw = envelope(valid_xi_nw, len(xi_x_nw_grid))
+    env_t3 = envelope(valid_t3, len(t3_sweep_s3c_nw10))
+    env_hc = envelope(valid_hc, len(hc_boundary_sweep))
+    max_c4_cont_err = max(r["c4_uv_continuity_err"] for r in all_rows if r["sector"] == "CaseC4_Charged_4x55bar_Consistent")
 
-    a03_pass = (len(xi_x_nw_grid) == 36) and (len(null_showdown_all_xi) == 60)
+    a03_pass = (len(xi_x_nw_grid) == 36) and (len(null_showdown_all_xi) == 60) and (max_c4_cont_err < 1e-11)
     a04_pass = (len(t3_sweep_s3c_nw10) == 17) and (len(hc_boundary_sweep) == 9)
     a06_pass = all(
         ("uv_cutoff_safe_a4_muU_le_pi" in r and "generates_ew_higgs" in r and "valid" in r)
@@ -1346,6 +1385,7 @@ def main() -> None:
             "passed": bool(a03_pass),
             "n_xi_x_nW_rows": len(xi_x_nw_grid),
             "n_sector_and_null_rows": len(null_showdown_all_xi),
+            "case_C4_max_uv_boundary_continuity_err": float(max_c4_cont_err),
         },
         "A04_threshold_and_boundary_sensitivity": {
             "passed": bool(a04_pass),
@@ -1358,9 +1398,12 @@ def main() -> None:
             "finite_W_term_err": float(err_w_fin),
             "zero_top_double_counting_err": float(err_zero_dc),
             "s2_top_eq10p27_err": float(err_s2_top),
+            "s2_top_note": "Leading O(alpha) expansion of PDG Eq. 10.27 (excludes higher-order O(alpha*alpha_s) QCD corrections)",
             "alpha_s_5f_err": float(err_as5),
-            "pdg_127p951_to_codata_inv_value": float(pdg_inv_check["alpha_OS_inv_0_measured_had5_arm"]),
-            "pdg_to_codata_inv_err": float(pdg_to_codata_inv_err),
+            "pdg2024_127p930_to_codata_inv_value": float(pdg2024_inv_val),
+            "pdg2024_to_codata_inv_err": float(pdg2024_inv_err),
+            "pdg2022_127p951_to_codata_inv_value": float(pdg2022_inv_val),
+            "pdg2022_to_codata_inv_err": float(pdg2022_inv_err),
         },
         "A06_physical_viability_flags_all_rows": {
             "passed": bool(a06_pass),
