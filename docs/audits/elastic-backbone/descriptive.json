@@ -1,0 +1,442 @@
+{
+  "chemistry": {
+    "elastic": {
+      "1crn": {
+        "different_phases": 24,
+        "different_starts": 16,
+        "margins": [
+          -7.7691884970154215,
+          44.49557139335354
+        ]
+      },
+      "1pgb": {
+        "different_phases": 24,
+        "different_starts": 15,
+        "margins": [
+          35.1415591783734,
+          65.91702608525328
+        ]
+      },
+      "1vii": {
+        "different_phases": 24,
+        "different_starts": 20,
+        "margins": [
+          -6.346877987138258,
+          10.057494087801146
+        ]
+      }
+    },
+    "rigid": {
+      "1crn": {
+        "different_phases": 24,
+        "different_starts": 15,
+        "margins": [
+          -28.915517980381107,
+          14.233663272412677
+        ]
+      },
+      "1pgb": {
+        "different_phases": 24,
+        "different_starts": 14,
+        "margins": [
+          -61.110637291485865,
+          -22.61341747262128
+        ]
+      },
+      "1vii": {
+        "different_phases": 24,
+        "different_starts": 18,
+        "margins": [
+          -16.40459944765624,
+          1.3860338376262007
+        ]
+      }
+    }
+  },
+  "displacement": {
+    "free_elastic": {
+      "far_o": {
+        "along": 0.5762519038882085,
+        "correction_rms": 1.8610846464482809,
+        "cosine": 0.7627998510332262,
+        "improved": 63,
+        "n": 96,
+        "residual_rms": 1.5931308166859055,
+        "target_rms": 2.463566855904704
+      },
+      "openings": {
+        "along": 0.07782144425792559,
+        "correction_rms": 0.8310961780129771,
+        "cosine": 0.21016288672466057,
+        "improved": 300,
+        "n": 582,
+        "residual_rms": 2.2235510983842337,
+        "target_rms": 2.244440122932454
+      }
+    },
+    "frozen": {
+      "far_o": {
+        "along": 0.8755849827605915,
+        "correction_rms": 2.5873377896316057,
+        "cosine": 0.833699469663764,
+        "improved": 58,
+        "n": 96,
+        "residual_rms": 1.461281932976839,
+        "target_rms": 2.463566855904704
+      },
+      "openings": {
+        "along": 0.0981645761573352,
+        "correction_rms": 1.1705456458984307,
+        "cosine": 0.18822376910306277,
+        "improved": 308,
+        "n": 582,
+        "residual_rms": 2.3278054512303443,
+        "target_rms": 2.244440122932454
+      }
+    },
+    "living": {
+      "far_o": {
+        "along": 0.549121798846156,
+        "correction_rms": 1.7673599680421501,
+        "cosine": 0.7654344830446541,
+        "improved": 63,
+        "n": 96,
+        "residual_rms": 1.589749974310643,
+        "target_rms": 2.463566855904704
+      },
+      "openings": {
+        "along": 0.07225764606186273,
+        "correction_rms": 0.8131689385300545,
+        "cosine": 0.19943944280884865,
+        "improved": 314,
+        "n": 582,
+        "residual_rms": 2.22951962247836,
+        "target_rms": 2.244440122932454
+      }
+    },
+    "local_frozen": {
+      "far_o": {
+        "along": 0.4788459191380246,
+        "correction_rms": 1.668091347559197,
+        "cosine": 0.7071968433861787,
+        "improved": 61,
+        "n": 96,
+        "residual_rms": 1.743359921693582,
+        "target_rms": 2.463566855904704
+      },
+      "openings": {
+        "along": 0.04798207868689144,
+        "correction_rms": 0.5485780229016046,
+        "cosine": 0.19631282714706486,
+        "improved": 302,
+        "n": 582,
+        "residual_rms": 2.203412982080076,
+        "target_rms": 2.244440122932454
+      }
+    },
+    "signed_elastic": {
+      "far_o": {
+        "along": 0.6403971614104704,
+        "correction_rms": 2.203386870671215,
+        "cosine": 0.7160164392672853,
+        "improved": 62,
+        "n": 96,
+        "residual_rms": 1.7750288913867052,
+        "target_rms": 2.463566855904704
+      },
+      "openings": {
+        "along": 0.058716490344313,
+        "correction_rms": 1.0560679602622365,
+        "cosine": 0.12478898306301037,
+        "improved": 296,
+        "n": 582,
+        "residual_rms": 2.3582241232510173,
+        "target_rms": 2.244440122932454
+      }
+    }
+  },
+  "selection": {
+    "1crn": {
+      "across": {
+        "n": 192,
+        "right": 37,
+        "ties": 0
+      },
+      "closest": 20,
+      "closest_by_score": 23,
+      "closest_costs": {
+        "burial": -29.48063399749101,
+        "clash": 29.87131493739345,
+        "disulfide": -12.947143844787362,
+        "extension": 0.0,
+        "hb": -4.777415254971533,
+        "side": -20.817765958181212,
+        "spring": 1.4585097201411978,
+        "torsion": 194.85701514037964
+      },
+      "closest_generator": "frozen_hi",
+      "closest_rms": 7.970830212095284,
+      "generators": {
+        "base": {
+          "median_clash": 1.444420985738137,
+          "median_rms": 10.704834312612878,
+          "median_torsion": 5.498077652415267,
+          "ordering": {
+            "n": 28,
+            "right": 22,
+            "ties": 0
+          }
+        },
+        "frozen_hi": {
+          "median_clash": 44.72274020763255,
+          "median_rms": 8.725881773751585,
+          "median_torsion": 146.887076182888,
+          "ordering": {
+            "n": 28,
+            "right": 16,
+            "ties": 0
+          }
+        },
+        "multi": {
+          "median_clash": 1.4008287266898933,
+          "median_rms": 10.17051445699911,
+          "median_torsion": 18.054703357077447,
+          "ordering": {
+            "n": 28,
+            "right": 11,
+            "ties": 0
+          }
+        }
+      },
+      "mean_far_minus_near": {
+        "burial": 2.701381929910784,
+        "clash": -17.068904934119065,
+        "disulfide": 5.675804354151063,
+        "extension": 0.001123379350142946,
+        "hb": 0.5209838751175958,
+        "side": 4.632816925781134,
+        "spring": -0.49717978630345766,
+        "torsion": -57.26554838263493
+      },
+      "median_rms": 9.928721908329091,
+      "pair_count": 276,
+      "probe_costs": {
+        "burial": -22.386647578505304,
+        "clash": 1.0058698454863233,
+        "disulfide": -7.588652951605901,
+        "extension": 0.0,
+        "hb": -46.274520236144326,
+        "side": -6.095045276779203,
+        "spring": 0.5321571465039677,
+        "torsion": 2.519963279816969
+      },
+      "selected": 9,
+      "selected_by_distance": 6,
+      "selected_costs": {
+        "burial": -26.12744651099962,
+        "clash": 1.3016470035960745,
+        "disulfide": -2.259132364953512,
+        "extension": 0.0,
+        "hb": -0.12892177361776508,
+        "side": -15.117244936412504,
+        "spring": 0.9519878403101047,
+        "torsion": 7.5878063642032805
+      },
+      "selected_generator": "base",
+      "selected_rms": 9.15997947332032,
+      "within": {
+        "n": 84,
+        "right": 49,
+        "ties": 0
+      }
+    },
+    "1pgb": {
+      "across": {
+        "n": 192,
+        "right": 65,
+        "ties": 0
+      },
+      "closest": 20,
+      "closest_by_score": 20,
+      "closest_costs": {
+        "burial": -22.256611159713138,
+        "clash": 22.06668837095418,
+        "disulfide": 0.0,
+        "extension": 0.0,
+        "hb": -3.0276870025613487,
+        "side": -18.518943870373505,
+        "spring": 1.280205183736051,
+        "torsion": 112.13886231446797
+      },
+      "closest_generator": "frozen_hi",
+      "closest_rms": 9.081229214018625,
+      "generators": {
+        "base": {
+          "median_clash": 0.959650158527576,
+          "median_rms": 12.15014633330589,
+          "median_torsion": 7.225824447327735,
+          "ordering": {
+            "n": 28,
+            "right": 13,
+            "ties": 0
+          }
+        },
+        "frozen_hi": {
+          "median_clash": 19.55421281888622,
+          "median_rms": 10.772491787858426,
+          "median_torsion": 117.26538835817097,
+          "ordering": {
+            "n": 28,
+            "right": 18,
+            "ties": 0
+          }
+        },
+        "multi": {
+          "median_clash": 0.9659755731639164,
+          "median_rms": 12.03599665858684,
+          "median_torsion": 31.906846286953673,
+          "ordering": {
+            "n": 28,
+            "right": 8,
+            "ties": 0
+          }
+        }
+      },
+      "mean_far_minus_near": {
+        "burial": 2.374150478378575,
+        "clash": -4.984505353588528,
+        "disulfide": 0.0,
+        "extension": 0.23681843197898364,
+        "hb": 0.8424755089117604,
+        "side": 1.5826769488896792,
+        "spring": -0.19030292296181728,
+        "torsion": -23.580764960440206
+      },
+      "median_rms": 11.643288571932029,
+      "pair_count": 276,
+      "probe_costs": {
+        "burial": -19.50966210691291,
+        "clash": 0.8822522067015147,
+        "disulfide": 0.0,
+        "extension": 0.0,
+        "hb": -61.81856600850564,
+        "side": -10.43252009242822,
+        "spring": 1.3081982000102108,
+        "torsion": -1.206179280864852
+      },
+      "selected": 15,
+      "selected_by_distance": 19,
+      "selected_costs": {
+        "burial": -16.85820191510948,
+        "clash": 1.9264034240952101,
+        "disulfide": 0.0,
+        "extension": 0.003190869689156312,
+        "hb": -0.1572686146772483,
+        "side": -15.003129352676115,
+        "spring": 0.9340968592746941,
+        "torsion": 4.295457732657165
+      },
+      "selected_generator": "base",
+      "selected_rms": 12.57347592509906,
+      "within": {
+        "n": 84,
+        "right": 39,
+        "ties": 0
+      }
+    },
+    "1vii": {
+      "across": {
+        "n": 192,
+        "right": 42,
+        "ties": 0
+      },
+      "closest": 19,
+      "closest_by_score": 24,
+      "closest_costs": {
+        "burial": -19.93465918168638,
+        "clash": 31.65717828773514,
+        "disulfide": 0.0,
+        "extension": 0.0,
+        "hb": -10.188440913691736,
+        "side": -16.077643260928582,
+        "spring": 1.4952740991906506,
+        "torsion": 116.77987908079855
+      },
+      "closest_generator": "frozen_hi",
+      "closest_rms": 6.382506038639299,
+      "generators": {
+        "base": {
+          "median_clash": 2.020782091086952,
+          "median_rms": 9.070542238220444,
+          "median_torsion": -2.735682986861115,
+          "ordering": {
+            "n": 28,
+            "right": 12,
+            "ties": 0
+          }
+        },
+        "frozen_hi": {
+          "median_clash": 19.37186039242043,
+          "median_rms": 7.577918472842341,
+          "median_torsion": 94.57953241727586,
+          "ordering": {
+            "n": 28,
+            "right": 3,
+            "ties": 0
+          }
+        },
+        "multi": {
+          "median_clash": 1.1702343429541386,
+          "median_rms": 8.20870635583829,
+          "median_torsion": 14.694788317543665,
+          "ordering": {
+            "n": 28,
+            "right": 13,
+            "ties": 0
+          }
+        }
+      },
+      "mean_far_minus_near": {
+        "burial": 0.3667335932479904,
+        "clash": -6.175110302989609,
+        "disulfide": 0.0,
+        "extension": -0.002052914099827085,
+        "hb": 2.001412837552738,
+        "side": 1.1197958317452097,
+        "spring": -0.3036150677862613,
+        "torsion": -29.217629747059597
+      },
+      "median_rms": 8.459108428287266,
+      "pair_count": 276,
+      "probe_costs": {
+        "burial": -12.052172153286453,
+        "clash": 1.168345770301184,
+        "disulfide": 0.0,
+        "extension": 0.0,
+        "hb": -38.56027798865269,
+        "side": -9.280820006762454,
+        "spring": 4.165417045577881,
+        "torsion": 5.506835318365729
+      },
+      "selected": 13,
+      "selected_by_distance": 24,
+      "selected_costs": {
+        "burial": -18.954670131613526,
+        "clash": 1.5280016660428721,
+        "disulfide": 0.0,
+        "extension": 0.0,
+        "hb": -0.1633901088721223,
+        "side": -16.623113072432666,
+        "spring": 0.16190045764913813,
+        "torsion": -4.943906737429355
+      },
+      "selected_generator": "base",
+      "selected_rms": 10.205106527846995,
+      "within": {
+        "n": 84,
+        "right": 28,
+        "ties": 0
+      }
+    }
+  }
+}
