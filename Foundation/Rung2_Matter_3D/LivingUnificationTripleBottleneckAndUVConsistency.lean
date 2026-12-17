@@ -1096,7 +1096,7 @@ structure UnificationCandidate where
   A_max : ℝ
 
 /-- Complete typed viability predicate spanning all six physical obligations:
-    (1) stationary positive living geometry (`2 ≤ N5`, positive stiffnesses),
+    (1) stationary positive living geometry (`2 ≤ N5`, positive stiffnesses, positive `ξ`, `C_loop`, `tau_p_bound`),
     (2) flat UV Brillouin-zone cutoff `ξ ≤ N5` and 5D NDA clearance `C_loop N5 / (6π A_bare) ≤ 1`,
     (3) admissible threshold ordering `0 ≤ p < h`, `0 ≤ u`, positive bare/matched couplings,
     (4) composite Higgs doublet existence (`1 ≤ n_H_doublets`) without elementary double-counting,
@@ -1104,6 +1104,7 @@ structure UnificationCandidate where
     (6) low-energy matched coupling consistency `A_U ≤ A_max`. -/
 def Viable (c : UnificationCandidate) : Prop :=
   2 ≤ c.N5 ∧ 0 < c.C_G ∧ 0 < c.Kw ∧ 0 < c.Kb ∧ 0 < c.Kv0 ∧
+  0 < c.xi ∧ 0 < c.C_loop ∧ 0 < c.tau_p_bound ∧
   c.xi ≤ (c.N5 : ℝ) ∧
   c.C_loop * (c.N5 : ℝ) / (6 * Real.pi * slabBareInvAlpha c.C_G c.N5 c.Kw c.Kb) ≤ 1 ∧
   0 ≤ c.p_efold ∧ c.p_efold < c.h_efold ∧ 0 ≤ c.u_efold ∧
@@ -1115,7 +1116,8 @@ def Viable (c : UnificationCandidate) : Prop :=
 
 /-- Branch-specific typed exclusion certificates + finite-catalogue exhaustive elimination. -/
 theorem not_viable_of_cutoff_fail (c : UnificationCandidate) (h : (c.N5 : ℝ) < c.xi) :
-    ¬ Viable c := fun hv => by linarith [hv.2.2.2.2.2.1]
+    ¬ Viable c := by
+  rintro ⟨_, _, _, _, _, _, _, _, hcut, _⟩; linarith
 
 theorem not_viable_of_empty_slab_interval (c : UnificationCandidate)
     {w_star b_star δ_star ξ_min : ℝ}
@@ -1123,37 +1125,37 @@ theorem not_viable_of_empty_slab_interval (c : UnificationCandidate)
     (hxi : ξ_min ≤ c.xi)
     (hempty : flatSlabThicknessCap c.C_G w_star b_star δ_star c.A_max < ξ_min) :
     ¬ Viable c := by
-  intro hv
-  have hN := hv.1
-  have hCG := hv.2.1
-  have hxiN : ξ_min ≤ (c.N5 : ℝ) := le_trans hxi hv.2.2.2.2.2.1
-  have hAU := hv.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  rintro ⟨hN, hCG, _, _, _, _, _, _, hcut, _, _, _, _, _, _, _, _, _, hAU⟩
   exact flatSlab_empty_interval_nonexistence hCG hb hempty c.N5 c.Kw c.Kb c.Δ_U
-    hN hw hkb hδ hxiN hAU
+    hN hw hkb hδ (le_trans hxi hcut) hAU
 
 theorem not_viable_of_zero_higgs (c : UnificationCandidate) (h : c.n_H_doublets = 0) :
-    ¬ Viable c := fun hv => by
-  have h1 := hv.2.2.2.2.2.2.2.2.2.2.2.2.1
-  omega
+    ¬ Viable c := by
+  rintro ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hH, _⟩; omega
 
 theorem not_viable_of_elem_double_count (c : UnificationCandidate)
-    (h : ¬ c.no_elem_H_double_count) : ¬ Viable c :=
-  fun hv => h hv.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    (h : ¬ c.no_elem_H_double_count) : ¬ Viable c := by
+  rintro ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hndc, _⟩; exact h hndc
 
 theorem not_viable_of_proton_fail (c : UnificationCandidate) (h : c.tau_p < c.tau_p_bound) :
-    ¬ Viable c := fun hv => by
-  linarith [hv.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1]
+    ¬ Viable c := by
+  rintro ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, htp, _⟩; linarith
 
 theorem not_viable_of_nda_fail (c : UnificationCandidate)
     (h : 1 < c.C_loop * (c.N5 : ℝ) / (6 * Real.pi * slabBareInvAlpha c.C_G c.N5 c.Kw c.Kb)) :
-    ¬ Viable c := fun hv => by
-  linarith [hv.2.2.2.2.2.2.1]
+    ¬ Viable c := by
+  rintro ⟨_, _, _, _, _, _, _, _, _, hnda, _⟩; linarith
+
+theorem not_viable_of_matched_coupling_excess (c : UnificationCandidate)
+    (h : c.A_max < slabMatchedInvAlpha c.C_G c.N5 c.Kw c.Kb c.Δ_U) :
+    ¬ Viable c := by
+  rintro ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hAU⟩; linarith
 
 /-- **Part 4 Consolidated Headline Theorem (Registered `NodeMeta`, `root := .mathematics`):**
-Packages all branch-specific exclusion certificates together with finite-catalogue exhaustive
-elimination: any finite catalogue `cat : List UnificationCandidate` whose members each admit one
-certified blocker (`cutoff`, `empty_slab_interval`, `zero_higgs`, `elem_double_count`,
-`proton_fail`, or `nda_fail`) contains zero `Viable` members. -/
+Packages all branch-specific exclusion certificates (`cutoff`, `empty_slab_interval`, `zero_higgs`,
+`elem_double_count`, `proton_fail`, `nda_fail`, and `matched_coupling_excess`) together with
+finite-catalogue exhaustive elimination under the explicit six-way disjunction (`cutoff`,
+`zero_higgs`, `elem_double_count`, `proton_fail`, `nda_fail`, or direct `matched_coupling_excess`). -/
 theorem triple_bottleneck_typed_exclusion_certificate_law :
     (∀ c : UnificationCandidate, (c.N5 : ℝ) < c.xi → ¬ Viable c) ∧
     (∀ c : UnificationCandidate, ∀ w_star b_star δ_star ξ_min : ℝ,
@@ -1186,7 +1188,7 @@ theorem triple_bottleneck_typed_exclusion_certificate_law :
   · exact not_viable_of_elem_double_count c h3
   · exact not_viable_of_proton_fail c h4
   · exact not_viable_of_nda_fail c h5
-  · intro hv; linarith [hv.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2]
+  · exact not_viable_of_matched_coupling_excess c h6
 
 end TypedExclusionCertificate
 
@@ -1235,24 +1237,24 @@ lemma sum_unqLivingKhProfile {S : SubstrateSpec} (P : TwoStageLivingUnquenchedSl
     linarith
   simpa [slabLayerSum] using hsplit
 
-/-- Strictly irreducible bridge package (`2` own data / `2` own proof fields: `0 < a5` and
-    `0 < h_scale`) coupling Module 79's living unquenched slab `P` directly into the Centennial
-    flat-slab feasibility, charged-matter squeeze, warped non-suppression, grounded-chain Green
-    inverse, strict Rayleigh bound, and proton-exchange cancellation theorems! -/
+/-- Strictly irreducible bridge package (`1` own data / `1` own proof field: `0 < a5`) coupling
+    Module 79's living unquenched slab `P` directly into the Centennial flat-slab feasibility,
+    warped non-suppression, grounded-chain Green inverse, strict Rayleigh bound, strictly positive
+    physical exchange mass & proton-exchange cancellation, and slab-coupled `C5` charged-matter
+    squeeze exclusion! -/
 structure LivingUnificationTripleBottleneckBridgePackage
     (S : SubstrateSpec) (P : TwoStageLivingUnquenchedSlabPackage S) where
   a5 : ℝ
-  h_scale : ℝ
   h_a5_pos : 0 < a5
-  h_scale_pos : 0 < h_scale
 
 /-- Living `N5`-slice 5D→4D bare coupling conversion factor `4 π √5 / normRatio` for Module 79's slab. -/
 def unqLivingCG {S : SubstrateSpec} (P : TwoStageLivingUnquenchedSlabPackage S) : ℝ :=
   4 * Real.pi * Real.sqrt 5 / P.slab.normRatio
 
 /-- **Part 5 Rooted Mother-Primitive Substrate Bridge (`root := .rooted`, `eft_interface_bridged`):**
-Zero-piggybacking, zero-dead-field rooted bridge deriving from shared `(S, P, B)` parameters across
-**19/19 flattened spine-reaching conjuncts (6 grouped blocks)**:
+Zero-piggybacking, zero-dead-field rooted bridge (`2/2` own fields strictly load-bearing,
+**20/20 flattened spine-reaching conjuncts across 5 grouped blocks**) where EVERY conclusion
+genuinely depends mathematically on `(S, P, B)`:
 1. **Living `CliffordCLR` Wall/Bulk/Vertical Ordering & Stationarity (from Mod 79):**
    `0 < KWallU1Unq < KhBulkU1Unq < KvBulkU1Unq < S.K_5D`, exact `SU(2)` ordering, and exact
    `HasDerivAt = 0` stationarity on wall, bulk, and vertical living channels;
@@ -1263,16 +1265,18 @@ Zero-piggybacking, zero-dead-field rooted bridge deriving from shared `(S, P, B)
 3. **Exact Warped Horizontal Non-Suppression on the Living Substrate Profile (from Mod 77):**
    for any positive vertical warp `w_s > 0`, `warpedHorizSum P.slab.N5 w (unqLivingKhProfile P) = slabLayerSum P.slab.N5 P.KWallU1Unq P.KhBulkU1Unq`
    and `(P.slab.N5 : ℝ) * P.KWallU1Unq ≤ warpedHorizSum ...`;
-4. **Exact Grounded-Chain Green Inverse, Strict Variational Rayleigh Improvement & Exact
-   Proton-Exchange Cancellation on the Actual Living `(KWallU1Unq, KhBulkU1Unq, KvBulkU1Unq)`
-   Profile (`a5 = B.a5`):**
+4. **Exact Grounded-Chain Green Inverse, Strict Variational Rayleigh Improvement, Strict Physical
+   Exchange-Mass Positivity (requiring `0 < B.a5`), & Exact Proton-Exchange Cancellation on the
+   Actual Living `(KWallU1Unq, KhBulkU1Unq, KvBulkU1Unq)` Profile:**
    - `D * G = 1 ∧ G * D = 1` with grounding `w_0 = 2 * KvBulkU1Unq` and bulk links `KvBulkU1Unq`,
    - Constructive `u` achieving `groundedQuadD / groundedQuadH < 2 * KvBulkU1Unq / sumKh_live`,
+   - Strict positivity `0 < livingOrbifoldXYMass / B.a5` and `0 < 4 * KvBulkU1Unq^2 * C_G^2 / B.a5^4`,
    - Exact horizontal-softening cancellation `(livingOrbifoldXYMass / B.a5)^4 * (A_bare_live)^2 = 4 * KvBulkU1Unq^2 * C_G^2 / B.a5^4`;
-5. **Exact Centennial `C5` vs `C1` Charged-Matter Squeeze at `B.h_scale`:**
-   for any `(X1, X2, X3, u)` realizing `reconH X1 X2 X3 u = B.h_scale`, `A_U^{C5} - A_U^{C1} = -(4/3) * B.h_scale < 0`;
-6. **Universal Substrate-Coupled `C4` Zero-Doublet Non-Viability:**
-   any `C4` (`5 ⊕ 5̄`) candidate built on the substrate's actual living slab `(S, P)` satisfies `¬ Viable` via exterior-square zero-doublet exclusion. -/
+5. **Slab-Coupled `C5` Charged-Matter Squeeze & Matched-Coupling Non-Viability:**
+   whenever the living slab's actual matched coupling `A_U_live = livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec + Δ_U`
+   sits at or above the `C1`-composite coupling `reconAU (4/3) X1 X2 X3 u` with `0 < reconH`,
+   `A_U_live` strictly exceeds `reconAU (8/3) X1 X2 X3 u` by at least `+(4/3) * reconH > 0`,
+   rendering every `C5` candidate on the living slab `(S, P)` with `A_max = reconAU (8/3)` non-viable! -/
 theorem canonical_living_unification_triple_bottleneck_substrate_bridge
     (S : SubstrateSpec) (h_r4 : S.r_4D = 5) (h_r5 : S.r_5D = 7)
     (P : TwoStageLivingUnquenchedSlabPackage S)
@@ -1297,7 +1301,7 @@ theorem canonical_living_unification_triple_bottleneck_substrate_bridge
       warpedHorizSum P.slab.N5 w (unqLivingKhProfile P) =
         slabLayerSum P.slab.N5 P.KWallU1Unq P.KhBulkU1Unq ∧
       (P.slab.N5 : ℝ) * P.KWallU1Unq ≤ warpedHorizSum P.slab.N5 w (unqLivingKhProfile P)) ∧
-    -- (4) Grounded-chain Green inverse, strict Rayleigh bound & exact proton-exchange cancellation
+    -- (4) Grounded-chain Green inverse, strict Rayleigh bound, strict M_eff > 0 & proton cancellation
     (groundedChainMat P.slab.N5 (2 * P.KvBulkU1Unq) (fun _ => P.KvBulkU1Unq) *
         groundedChainGreen P.slab.N5 (2 * P.KvBulkU1Unq) (fun _ => P.KvBulkU1Unq) = 1 ∧
       groundedChainGreen P.slab.N5 (2 * P.KvBulkU1Unq) (fun _ => P.KvBulkU1Unq) *
@@ -1306,21 +1310,28 @@ theorem canonical_living_unification_triple_bottleneck_substrate_bridge
         groundedQuadD P.slab.N5 (2 * P.KvBulkU1Unq) (fun _ => P.KvBulkU1Unq) u /
           groundedQuadH P.slab.N5 (unqLivingKhProfile P) u <
           (2 * P.KvBulkU1Unq) / (∑ s ∈ Finset.range P.slab.N5, unqLivingKhProfile P s)) ∧
+      0 < livingOrbifoldXYMass P.slab.N5 (unqLivingKhProfile P) P.KvBulkU1Unq / B.a5 ∧
+      0 < 4 * P.KvBulkU1Unq ^ 2 * (unqLivingCG P) ^ 2 / B.a5 ^ 4 ∧
       (livingOrbifoldXYMass P.slab.N5 (unqLivingKhProfile P) P.KvBulkU1Unq / B.a5) ^ 4 *
         (livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec) ^ 2 =
         4 * P.KvBulkU1Unq ^ 2 * (unqLivingCG P) ^ 2 / B.a5 ^ 4) ∧
-    -- (5) Exact C5 charged-matter squeeze at B.h_scale & substrate-coupled C4 non-viability
-    (∀ X1 X2 X3 u : ℝ, reconH X1 X2 X3 u = B.h_scale →
-      reconAU (8 / 3) X1 X2 X3 u - reconAU (4 / 3) X1 X2 X3 u = -(4 / 3) * B.h_scale ∧
-      reconAU (8 / 3) X1 X2 X3 u < reconAU (4 / 3) X1 X2 X3 u) ∧
-    (∀ Δ_U xi C_loop h_e p_e u_e tau_p tau_b A_max : ℝ, ∀ no_dc : Prop,
-      ¬ Viable { N5 := P.slab.N5, C_G := unqLivingCG P,
-                 Kw := P.KWallU1Unq, Kb := P.KhBulkU1Unq, Kv0 := P.KvBulkU1Unq,
-                 Δ_U := Δ_U, xi := xi, C_loop := C_loop,
-                 h_efold := h_e, p_efold := p_e, u_efold := u_e,
-                 n_H_doublets := (smWedge2 repC4).countP isColorSingletWeakDoublet,
-                 no_elem_H_double_count := no_dc,
-                 tau_p := tau_p, tau_p_bound := tau_b, A_max := A_max }) := by
+    -- (5) Living-slab-coupled C5 charged-matter squeeze overshoot & matched-coupling exclusion
+    (∀ X1 X2 X3 u Δ_U : ℝ,
+      0 < reconH X1 X2 X3 u →
+      reconAU (4 / 3) X1 X2 X3 u ≤
+        livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec + Δ_U →
+      reconAU (8 / 3) X1 X2 X3 u + (4 / 3) * reconH X1 X2 X3 u ≤
+        livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec + Δ_U ∧
+      reconAU (8 / 3) X1 X2 X3 u <
+        livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec + Δ_U ∧
+      (∀ xi C_loop h_e p_e u_e tau_p tau_b : ℝ, ∀ n_H : ℕ, ∀ no_dc : Prop,
+        ¬ Viable { N5 := P.slab.N5, C_G := unqLivingCG P,
+                   Kw := P.KWallU1Unq, Kb := P.KhBulkU1Unq, Kv0 := P.KvBulkU1Unq,
+                   Δ_U := Δ_U, xi := xi, C_loop := C_loop,
+                   h_efold := h_e, p_efold := p_e, u_efold := u_e,
+                   n_H_doublets := n_H, no_elem_H_double_count := no_dc,
+                   tau_p := tau_p, tau_p_bound := tau_b,
+                   A_max := reconAU (8 / 3) X1 X2 X3 u })) := by
   set C_G : ℝ := unqLivingCG P
   set Kh_live : ℕ → ℝ := unqLivingKhProfile P
   have h79 := two_stage_living_unquenched_slab_substrate_bridge S h_r4 h_r5 P
@@ -1355,7 +1366,7 @@ theorem canonical_living_unification_triple_bottleneck_substrate_bridge
     have heq := livingSlabFull4DInvAlpha_eq_slabBareInvAlpha S P.toUnquenchedLivingSlabSpec
       hKB_pos.ne' P.KWallU1Unq
     simpa [TwoStageLivingUnquenchedSlabPackage.toUnquenchedLivingSlabSpec, C_G, unqLivingCG] using heq
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   -- (1) Living CliffordCLR ordering & stationarity
   · exact ⟨hKW_pos, hKW_lt_KB, hKB_lt_KV, hKV_lt_K5,
       h79.1.2.2.2.2.2.2.2.1, h79.1.2.2.2.2.2.2.2.2.1,
@@ -1373,43 +1384,56 @@ theorem canonical_living_unification_triple_bottleneck_substrate_bridge
   · intro w hw
     have hwp := warpedHorizSum_eq_and_linear_floor P.slab.N5 w Kh_live hw
     exact ⟨hwp.1.trans hsum_eq, hwp.2 P.KWallU1Unq hKh_ge_W⟩
-  -- (4) Grounded-chain Green inverse, strict Rayleigh bound & exact proton-exchange cancellation
+  -- (4) Grounded-chain Green inverse, strict Rayleigh bound, strict M_eff > 0 & proton cancellation
   · have h2KV_pos : 0 < 2 * P.KvBulkU1Unq := by linarith
     have hinv := groundedChainMat_mul_green P.slab.N5 (2 * P.KvBulkU1Unq) (fun _ => P.KvBulkU1Unq)
       h2KV_pos.ne' (fun _ _ => hKV_pos.ne')
     have hray := groundedChain_rayleigh_constant_and_strict_improvement P.slab.N5 hN2
       (2 * P.KvBulkU1Unq) (fun _ => P.KvBulkU1Unq) Kh_live h2KV_pos (fun _ _ => hKV_pos) hKh_pos
+    have hMeff_pos : 0 < livingOrbifoldXYMass P.slab.N5 Kh_live P.KvBulkU1Unq / B.a5 := by
+      unfold livingOrbifoldXYMass
+      exact div_pos (Real.sqrt_pos.mpr (div_pos h2KV_pos hsum_pos)) B.h_a5_pos
+    have hRHS_pos : 0 < 4 * P.KvBulkU1Unq ^ 2 * C_G ^ 2 / B.a5 ^ 4 := by
+      have ha4 : 0 < B.a5 ^ 4 := pow_pos B.h_a5_pos 4
+      positivity
     have hcancel := proton_exchange_horizontal_softening_cancellation P.slab.N5 Kh_live
       P.KvBulkU1Unq C_G B.a5 hKV_pos hsum_pos B.h_a5_pos.ne'
     have hbare_rew : livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec =
         C_G * ∑ s ∈ Finset.range P.slab.N5, Kh_live s := by
       rw [hbare_eq, hsum_eq]; unfold slabBareInvAlpha; rfl
     rw [← hbare_rew] at hcancel
-    exact ⟨hinv.1, hinv.2, hray.2, hcancel⟩
-  -- (5) Exact C5 charged-matter squeeze at B.h_scale
-  · intro X1 X2 X3 u hH
+    exact ⟨hinv.1, hinv.2, hray.2, hMeff_pos, hRHS_pos, hcancel⟩
+  -- (5) Living-slab-coupled C5 charged-matter squeeze overshoot & matched-coupling exclusion
+  · intro X1 X2 X3 u Δ_U hH_pos hC1_le
     have hsq := (compS3c_C5_and_charged_matter_squeeze X1 X2 X3 u).2
-    rw [hH] at hsq
-    exact ⟨hsq, by linarith [B.h_scale_pos]⟩
-  -- (6) Substrate-coupled C4 zero-doublet non-viability on the actual living slab (S, P)
-  · intro Δ_U xi C_loop h_e p_e u_e tau_p tau_b A_max no_dc
-    exact not_viable_of_zero_higgs _ exterior_square_C4_vs_C5_exact.2.2.1
+    have hgap : reconAU (8 / 3) X1 X2 X3 u + (4 / 3) * reconH X1 X2 X3 u ≤
+        livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec + Δ_U := by linarith
+    have hlt : reconAU (8 / 3) X1 X2 X3 u <
+        livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec + Δ_U := by linarith
+    refine ⟨hgap, hlt, fun xi C_loop h_e p_e u_e tau_p tau_b n_H no_dc => ?_⟩
+    apply not_viable_of_matched_coupling_excess
+    change reconAU (8 / 3) X1 X2 X3 u <
+      slabMatchedInvAlpha (unqLivingCG P) P.slab.N5 P.KWallU1Unq P.KhBulkU1Unq Δ_U
+    unfold slabMatchedInvAlpha
+    rw [← hbare_eq]
+    exact hlt
 
 /-- **Concrete Non-Vacuous Constructive Witness (Module 100):**
 Instantiates `(S, P, B)` from Module 79's canonical unquenched living slab (`r_4D = 5, r_5D = 7,
-N5 = 9, a5 = 1, h_scale = 3`), simultaneously witnessing:
+N5 = 9, a5 = 1`), simultaneously witnessing:
 1. Real living `CliffordCLR` ordering `0 < KWallU1Unq < KhBulkU1Unq < KvBulkU1Unq < S.K_5D` and
-   living-below-frozen coupling on the `N5 = 9` slab;
+   strictly positive physical orbifold exchange mass `0 < M_eff` & proton-exchange scale;
 2. Exact 9-slice grounded-chain Green inverse `D * G = 1`, strict variational Rayleigh
    improvement, and exact horizontal-softening cancellation in `M_eff^4 · A_bare^2`;
-3. Strict `C5` vs `C1` charged-matter squeeze `A_U^{C5} - A_U^{C1} = -4 < 0` at `h = 3`;
-4. Certified finite-catalogue exclusion (`∀ c ∈ cat, ¬ Viable c`) of three canonical blocked
-   representatives (`N5 = 9, ξ = 13.39` cutoff-blocked; `C4` zero-Higgs-blocked; `C1`
-   Super-K-proton-blocked)! -/
+3. Slab-coupled `C5` charged-matter overshoot exclusion: whenever `reconAU (4/3) ≤ A_bare_live`
+   with `0 < reconH`, `reconAU (8/3) < A_bare_live`;
+4. Explicit three-wall blocked representatives (`c_cutoff` failing `N5 < xi`, `c_c4` failing
+   `n_H_doublets = 0`, and `c_c1` failing `tau_p < tau_p_bound` — each with `A_max = 200` on the
+   14-slice representatives so every blocker is cleanly disjoint and exported in the theorem!). -/
 theorem canonical_living_unification_triple_bottleneck_instantiation :
     ∃ (S : SubstrateSpec) (P : TwoStageLivingUnquenchedSlabPackage S)
       (B : LivingUnificationTripleBottleneckBridgePackage S P),
-      S.r_4D = 5 ∧ S.r_5D = 7 ∧ P.slab.N5 = 9 ∧ B.a5 = 1 ∧ B.h_scale = 3 ∧
+      S.r_4D = 5 ∧ S.r_5D = 7 ∧ P.slab.N5 = 9 ∧ B.a5 = 1 ∧
       0 < P.KWallU1Unq ∧ P.KWallU1Unq < P.KhBulkU1Unq ∧
       P.KhBulkU1Unq < P.KvBulkU1Unq ∧ P.KvBulkU1Unq < S.K_5D ∧
       groundedChainMat P.slab.N5 (2 * P.KvBulkU1Unq) (fun _ => P.KvBulkU1Unq) *
@@ -1418,38 +1442,41 @@ theorem canonical_living_unification_triple_bottleneck_instantiation :
         groundedQuadD P.slab.N5 (2 * P.KvBulkU1Unq) (fun _ => P.KvBulkU1Unq) u /
           groundedQuadH P.slab.N5 (unqLivingKhProfile P) u <
           (2 * P.KvBulkU1Unq) / (∑ s ∈ Finset.range P.slab.N5, unqLivingKhProfile P s)) ∧
+      0 < livingOrbifoldXYMass P.slab.N5 (unqLivingKhProfile P) P.KvBulkU1Unq / B.a5 ∧
       (livingOrbifoldXYMass P.slab.N5 (unqLivingKhProfile P) P.KvBulkU1Unq / B.a5) ^ 4 *
         (livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec) ^ 2 =
-        4 * P.KvBulkU1Unq ^ 2 * (4 * Real.pi * Real.sqrt 5 / P.slab.normRatio) ^ 2 / B.a5 ^ 4 ∧
-      (∀ X1 X2 X3 u : ℝ, reconH X1 X2 X3 u = 3 →
-        reconAU (8 / 3) X1 X2 X3 u - reconAU (4 / 3) X1 X2 X3 u = -4) ∧
-      (∃ cat : List UnificationCandidate, cat.length = 3 ∧ ∀ c ∈ cat, ¬ Viable c) := by
+        4 * P.KvBulkU1Unq ^ 2 * (unqLivingCG P) ^ 2 / B.a5 ^ 4 ∧
+      (∀ X1 X2 X3 u : ℝ, 0 < reconH X1 X2 X3 u →
+        reconAU (4 / 3) X1 X2 X3 u ≤ livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec →
+        reconAU (8 / 3) X1 X2 X3 u < livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec) ∧
+      (∃ c1 c2 c3 : UnificationCandidate,
+        (c1.N5 : ℝ) < c1.xi ∧ c2.n_H_doublets = 0 ∧ c3.tau_p < c3.tau_p_bound ∧
+        ∀ c ∈ ([c1, c2, c3] : List UnificationCandidate), ¬ Viable c) := by
   obtain ⟨S, P, hr4, hr5, hN5, _⟩ := canonical_two_stage_living_unquenched_slab_instantiation
   let B : LivingUnificationTripleBottleneckBridgePackage S P :=
     { a5 := 1
-      h_scale := 3
-      h_a5_pos := by norm_num
-      h_scale_pos := by norm_num }
+      h_a5_pos := by norm_num }
   have hbr := canonical_living_unification_triple_bottleneck_substrate_bridge S hr4 hr5 P B
   -- Three canonical blocked representatives matching the three walls of EXP-LP-099A
+  -- (A_max := 200 on 14-slice c_c4 and c_c1 avoids overlapping bare-coupling failure!)
   let c_cutoff : UnificationCandidate :=
-    { N5 := 9, C_G := 4 * Real.pi * Real.sqrt 5 / P.slab.normRatio,
+    { N5 := 9, C_G := unqLivingCG P,
       Kw := P.KWallU1Unq, Kb := P.KhBulkU1Unq, Kv0 := P.KvBulkU1Unq, Δ_U := 0,
       xi := 1339 / 100, C_loop := 5, h_efold := 5, p_efold := 1, u_efold := 4 / 5,
       n_H_doublets := 2, no_elem_H_double_count := True,
-      tau_p := 10 ^ 35, tau_p_bound := 24 * 10 ^ 33, A_max := 40 }
+      tau_p := 10 ^ 35, tau_p_bound := 24 * 10 ^ 33, A_max := 200 }
   let c_c4 : UnificationCandidate :=
-    { N5 := 14, C_G := 4 * Real.pi * Real.sqrt 5 / P.slab.normRatio,
+    { N5 := 14, C_G := unqLivingCG P,
       Kw := P.KWallU1Unq, Kb := P.KhBulkU1Unq, Kv0 := P.KvBulkU1Unq, Δ_U := 0,
       xi := 1339 / 100, C_loop := 5, h_efold := 5, p_efold := 1, u_efold := 4 / 5,
       n_H_doublets := 0, no_elem_H_double_count := True,
-      tau_p := 10 ^ 35, tau_p_bound := 24 * 10 ^ 33, A_max := 40 }
+      tau_p := 10 ^ 35, tau_p_bound := 24 * 10 ^ 33, A_max := 200 }
   let c_c1 : UnificationCandidate :=
-    { N5 := 14, C_G := 4 * Real.pi * Real.sqrt 5 / P.slab.normRatio,
+    { N5 := 14, C_G := unqLivingCG P,
       Kw := P.KWallU1Unq, Kb := P.KhBulkU1Unq, Kv0 := P.KvBulkU1Unq, Δ_U := 0,
       xi := 1339 / 100, C_loop := 5, h_efold := 5, p_efold := 1, u_efold := 4 / 5,
       n_H_doublets := 1, no_elem_H_double_count := True,
-      tau_p := 10 ^ 28, tau_p_bound := 24 * 10 ^ 33, A_max := 40 }
+      tau_p := 10 ^ 28, tau_p_bound := 24 * 10 ^ 33, A_max := 200 }
   have hcat : ∀ c ∈ ([c_cutoff, c_c4, c_c1] : List UnificationCandidate), ¬ Viable c := by
     apply triple_bottleneck_typed_exclusion_certificate_law.2.2.2.2.2.2
     intro c hc
@@ -1458,14 +1485,13 @@ theorem canonical_living_unification_triple_bottleneck_instantiation :
     · left; dsimp [c_cutoff]; norm_num
     · right; left; rfl
     · right; right; right; left; dsimp [c_c1]; norm_num
-  refine ⟨S, P, B, hr4, hr5, hN5, rfl, rfl,
+  refine ⟨S, P, B, hr4, hr5, hN5, rfl,
     hbr.1.1, hbr.1.2.1, hbr.1.2.2.1, hbr.1.2.2.2.1,
-    hbr.2.2.2.1.1, hbr.2.2.2.1.2.2.1, hbr.2.2.2.1.2.2.2, ?_,
-    ⟨[c_cutoff, c_c4, c_c1], rfl, hcat⟩⟩
-  intro X1 X2 X3 u hH
-  have hsq := (hbr.2.2.2.2.1 X1 X2 X3 u hH).1
-  dsimp [B] at hsq
-  linarith
+    hbr.2.2.2.1.1, hbr.2.2.2.1.2.2.1, hbr.2.2.2.1.2.2.2.1, hbr.2.2.2.1.2.2.2.2.2, ?_,
+    ⟨c_cutoff, c_c4, c_c1, by dsimp [c_cutoff]; norm_num, rfl, by dsimp [c_c1]; norm_num, hcat⟩⟩
+  intro X1 X2 X3 u hH hC1
+  have h5 := hbr.2.2.2.2 X1 X2 X3 u 0 hH (by simpa using hC1)
+  simpa using h5.2.1
 
 end RootedLivingTripleBottleneckBridge
 
@@ -1492,7 +1518,7 @@ def node_exterior_square_representation_betas_and_gut_matching_law : NodeMeta :=
     imports := [
       "IMPORTED: Mathlib.{List.countP, List.flatMap, norm_num}",
       "MODEL: exact finite SU(3)_c x SU(2)_L x U(1)_Y irreducible representation algebra (SU3Irrep, SU2Irrep, SMIrrep, smTensor, smWedge2) for repC4 = 5 + 5bar and repC5 = (5 + 5bar) + 2*1, exact gauge-only 1-loop/2-loop beta functions oneLoopBeta/twoLoopBetaDiag, and canonical Pati-Salam patiSalamA1 and Flipped SU(5) flippedSU5A1 hypercharge matching",
-      "SCOPE: proves directly in the registered headline (1) exact exterior-square decomposition dim(wedge^2 V_C4) = 45 with 0 color-singlet weak doublets vs dim(wedge^2 V_C5) = 66 (even 12-dim UV matter, 65 real pNGBs after symplectic trace removal) supplying 4 chiral (1,2)_{+-1/2} doublet irreps (= 2 complex doublets, 8 real d.o.f.) and 4 chiral color-triplet irreps (= 2 complex triplets, 12 real d.o.f.), plus explicit custodial hypercharge-spectrum obstruction (C5 doublets carry Y = +-1/2 and singlets carry Y = 0, distinct from custodial SU(4)/Sp(4)); (2) exact C5 hyperfermion increment (8/3, 8/3, 8/3) and post-H_2-removal net increment (77/30, 5/2, 8/3); (3) exact rational 1-loop/2-loop gauge-only beta fixtures for C5 (UV/IR), Ferretti M8 (4F + 6A_2), minimal Pati-Salam G_422, and minimal Flipped SU(5) x U(1)_X; (4) exact Pati-Salam A_1 = (3/5) A_R + (2/5) A_4 and Flipped SU(5) A_1 = (A_5 + 24 A_X) / 25 matching identities; and (5) impossibility of canceling elementary -H_2 differential running with any positive color-triplet pNGB threshold. HARD BOUNDARY: representation counting does NOT certify custodial vacuum alignment, color-preserving vacuum stability, or collider viability of colored pNGBs, which are audited separately in planned companion experiments EXP-LP-100A/B"
+      "SCOPE: proves directly in the registered headline (1) exact finite-channel dimensions and counts for smWedge2: dim(V_C4) = 10, dim(wedge^2 V_C4) = 45 with 0 color-singlet weak doublets vs dim(V_C5) = 12 (even), dim(wedge^2 V_C5) = 66 (65 real pNGBs after trace removal) with 4 chiral (1,2)_{+-1/2} doublet irreps (= 2 complex doublets, 8 real d.o.f.) and 4 chiral color-triplet irreps (= 2 complex triplets, 12 real d.o.f.), plus C5 hypercharge predicates (all weak doublets carry y6 != 0 and all SM singlets carry y6 = 0; full multiset permutation equivalence and custodial comparator are outside this headline); (2) exact C5 hyperfermion increment (8/3, 8/3, 8/3) and post-H_2-removal net increment (77/30, 5/2, 8/3); (3) exact rational 1-loop gauge-only beta fixtures for C5 (UV/IR), Ferretti M8 (4F + 6A_2), minimal Pati-Salam G_422, and minimal Flipped SU(5) x U(1)_X, plus 2-loop Sp(4) diagonal fixtures for C5 and M8; (4) exact Pati-Salam A_1 = (3/5) A_R + (2/5) A_4 and Flipped SU(5) A_1 = (A_5 + 24 A_X) / 25 matching identities; and (5) exact k = -1 universality biconditional showing no nonnegative color-triplet pNGB threshold cancels elementary -H_2 differential running. HARD BOUNDARY: channel counting does NOT certify custodial vacuum alignment, color-preserving vacuum stability, or collider viability of colored pNGBs, which are audited separately in planned companion experiments EXP-LP-100A/B"
     ],
     title := "PART 2 (MOD 100) — EXACT `∧²(5 ⊕ 5̄ ⊕ 2·1)` REPRESENTATION DECOMPOSITION, BETA FIXTURES & PATI–SALAM / FLIPPED `SU(5)` MATCHING",
     paper := "Foundation/Rung2_Matter_3D/LivingUnificationTripleBottleneckAndUVConsistency.lean (Module 100, Part 2)" }
@@ -1513,8 +1539,8 @@ def node_triple_bottleneck_typed_exclusion_certificate_law : NodeMeta :=
     rung := 2, kind := .proven, root := .mathematics,
     imports := [
       "IMPORTED: Mod100.Part1.{slabBareInvAlpha, slabMatchedInvAlpha, flatSlabThicknessCap, flatSlab_empty_interval_nonexistence}",
-      "MODEL: typed unification candidate record UnificationCandidate and six-obligation physical viability predicate Viable (geometry, cutoff + NDA, threshold ordering, Higgs doublets + zero double-counting, proton lifetime, matched-coupling envelope)",
-      "SCOPE: proves directly in the registered headline exact branch-specific non-viability certificates for UV cutoff failure, empty flat-slab thickness interval, zero Higgs doublets, elementary Higgs double-counting, proton-lifetime failure, and 5D NDA failure, together with finite-catalogue exhaustive elimination (every member of any certified blocked catalogue satisfies ¬ Viable c). HARD BOUNDARY: exclusion applies strictly to candidates satisfying the explicitly declared hypotheses of each branch and makes no unproved claim outside the certified family"
+      "MODEL: typed unification candidate record UnificationCandidate and six-obligation positive-domain physical viability predicate Viable (positive geometry/xi/C_loop/tau_p_bound, cutoff + NDA, threshold ordering, Higgs doublets + zero double-counting, proton lifetime, matched-coupling envelope)",
+      "SCOPE: proves directly in the registered headline exact branch-specific non-viability certificates for UV cutoff failure, empty flat-slab thickness interval, zero Higgs doublets, elementary Higgs double-counting, proton-lifetime failure, and 5D NDA failure, together with finite-catalogue exhaustive elimination under the explicit six-way disjunction (cutoff failure, zero Higgs doublets, elementary double-counting, proton failure, 5D NDA failure, or direct matched-coupling excess c.A_max < slabMatchedInvAlpha). HARD BOUNDARY: exclusion applies strictly to candidates satisfying the explicitly declared hypotheses of each branch and makes no unproved claim outside the certified family"
     ],
     title := "PART 4 (MOD 100) — TYPED `Viable` PREDICATE & TRIPLE-BOTTLENECK EXCLUSION CERTIFICATES",
     paper := "Foundation/Rung2_Matter_3D/LivingUnificationTripleBottleneckAndUVConsistency.lean (Module 100, Part 4)" }
@@ -1524,8 +1550,8 @@ def node_canonical_living_unification_triple_bottleneck_substrate_bridge : NodeM
     rung := 2, kind := .proven, root := .rooted,
     imports := [
       "IMPORTED: Mod62.{SubstrateSpec}, Mod76.{livingSlabFull4DInvAlphaU1, livingSlabFull4DInvAlpha_eq_layer_sum}, Mod77.{warped_ads5_yang_mills_measure_identity}, Mod79.{TwoStageLivingUnquenchedSlabPackage, two_stage_living_unquenched_slab_substrate_bridge, canonical_two_stage_living_unquenched_slab_instantiation}, Mod91.{livingOrbifoldXYMass}, Mod100.Parts1-4",
-      "MODEL: strictly irreducible (2 own data / 2 own proof fields: 0 < a5, 0 < h_scale) rooted bridge package LivingUnificationTripleBottleneckBridgePackage S P wiring Rung-0 SubstrateSpec S and Module 79's living unquenched CliffordCLR slab P across 19/19 flattened spine-reaching conjuncts (6 grouped blocks)",
-      "SCOPE: strictly zero-piggybacking, zero-dead-field rooted bridge (4/4 own fields strictly load-bearing, 19/19 flattened spine-reaching conjuncts across 6 grouped blocks in BRIDGE_AUDIT) deriving from shared (S, P, B) parameters: (1) alignment-driven living CliffordCLR wall/bulk/vertical ordering 0 < KWallU1Unq < KhBulkU1Unq < KvBulkU1Unq < S.K_5D, exact SU(2) ordering, and gradient stationarity HasDerivAt = 0; (2) exact layer-sum bare coupling identity, living-below-frozen ordering, and flat-slab thickness ceiling on P.slab.N5; (3) exact warped horizontal non-suppression and linear wall floor on the actual living slab profile unqLivingKhProfile P; (4) exact grounded-chain Green inverse D * G = 1 & G * D = 1, constructive strict variational Rayleigh improvement < 2 KvBulkU1Unq / sumKh_live, and exact horizontal-softening proton-exchange cancellation (M_eff)^4 * (A_bare_live)^2 = 4 KvBulkU1Unq^2 C_G^2 / B.a5^4 on the substrate's actual living equilibria; (5) exact C5 vs C1 charged-matter squeeze -(4/3) B.h_scale < 0; and (6) universal non-viability of any C4 (5 + 5bar) candidate built on the actual living slab (S, P) via exterior-square zero-doublet exclusion. Non-vacuity is constructively witnessed at r_4D = 5, r_5D = 7, N5 = 9, a5 = 1, h_scale = 3 together with a 3-element certified blocked catalogue by canonical_living_unification_triple_bottleneck_instantiation. HARD BOUNDARY (eft_interface_bridged): explicitly retains (a) finite-N_5 non-Abelian SU(5)/SU(4)/SU(2) HMC phase diagrams and stationary survival thresholds as empirical inputs; (b) 2-loop, Yukawa, and strong-sector matching residuals; (c) custodial vacuum alignment and colored-pNGB collider phenomenology; and (d) self-consistent eigenmode proton-exchange amplitudes audited numerically in planned companion experiments EXP-LP-100A/B"
+      "MODEL: strictly irreducible (1 own data / 1 own proof field: 0 < a5) rooted bridge package LivingUnificationTripleBottleneckBridgePackage S P wiring Rung-0 SubstrateSpec S and Module 79's living unquenched CliffordCLR slab P across 20/20 flattened spine-reaching conjuncts (5 grouped blocks)",
+      "SCOPE: strictly zero-piggybacking, zero-dead-field rooted bridge (2/2 own fields strictly load-bearing, 20/20 flattened spine-reaching conjuncts across 5 grouped blocks in BRIDGE_AUDIT) deriving with genuine mathematical dependence on shared (S, P, B) parameters: (1) alignment-driven living CliffordCLR wall/bulk/vertical ordering 0 < KWallU1Unq < KhBulkU1Unq < KvBulkU1Unq < S.K_5D, exact SU(2) ordering, and gradient stationarity HasDerivAt = 0; (2) exact layer-sum bare coupling identity, living-below-frozen ordering, and flat-slab thickness ceiling on P.slab.N5; (3) exact warped horizontal non-suppression and linear wall floor on the actual living slab profile unqLivingKhProfile P; (4) exact grounded-chain Green inverse D * G = 1 & G * D = 1, constructive strict variational Rayleigh improvement < 2 KvBulkU1Unq / sumKh_live, strictly positive physical orbifold exchange mass 0 < livingOrbifoldXYMass / B.a5 and proton-exchange scale 0 < 4 KvBulkU1Unq^2 C_G^2 / B.a5^4 (genuinely requiring 0 < B.a5), and exact horizontal-softening proton-exchange cancellation (M_eff)^4 * (A_bare_live)^2 = 4 KvBulkU1Unq^2 C_G^2 / B.a5^4 on the substrate's actual living equilibria; and (5) living-slab-coupled C5 charged-matter squeeze overshoot and matched-coupling non-viability whenever the actual living slab matched coupling sits at or above reconAU (4/3) with 0 < reconH. Non-vacuity is constructively witnessed at r_4D = 5, r_5D = 7, N5 = 9, a5 = 1 together with three explicitly certified distinct-wall blocked representatives (cutoff, zero-Higgs, proton) by canonical_living_unification_triple_bottleneck_instantiation. HARD BOUNDARY (eft_interface_bridged): explicitly retains (a) finite-N_5 non-Abelian SU(5)/SU(4)/SU(2) HMC phase diagrams and stationary survival thresholds as empirical inputs; (b) 2-loop, Yukawa, and strong-sector matching residuals; (c) custodial vacuum alignment and colored-pNGB collider phenomenology; and (d) self-consistent eigenmode proton-exchange amplitudes audited numerically in planned companion experiments EXP-LP-100A/B"
     ],
     title := "PART 5 (MOD 100) — STRICTLY IRREDUCIBLE `LivingUnificationTripleBottleneckBridgePackage` SUBSTRATE BRIDGE & CONSTRUCTIVE WITNESS (`.rooted`, `eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingUnificationTripleBottleneckAndUVConsistency.lean (Module 100, Part 5)" }
