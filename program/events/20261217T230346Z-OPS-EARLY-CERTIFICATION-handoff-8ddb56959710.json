@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-17T23:03:46.140439Z",
+  "branch": "ops/early-certification-checks",
+  "commit": "02bd6b09963d7f956242f3ac9572f8c932c6d4b8",
+  "content_sha256": "8ddb56959710df868ca79199be576852e1339df086049aea2857bf137407dd4d",
+  "id": "20261217T230346Z-OPS-EARLY-CERTIFICATION-handoff-8ddb56959710",
+  "kind": "handoff",
+  "packet": "OPS-EARLY-CERTIFICATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Review draft for integration. Preserve the failed predecessor receipt and require fresh independent certification on a new candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T230231Z-lean-steward-9fb5b4ee",
+    "status": "complete",
+    "summary": "Check root and descendant timeouts during owner diagnostics. Use an audited sparse checkout for the root wrapper and verify child termination and stream completion within the existing test contract.",
+    "validation": [
+      "Owner smoke 85 passed. Review gate and track routing 24 passed. No independent certification or cutover."
+    ]
+  },
+  "schema_version": 1
+}
