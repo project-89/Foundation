@@ -278,11 +278,11 @@ class Phase45ContinuousTimeOpaqueAuditTests(unittest.TestCase):
 
     def test_historical_umbrella_custody_is_rebound_exactly(self) -> None:
         expected = {
-            "bytes": 11970,
-            "git_blob_oid": "dc1e0640e7e858455e41bf0170c617fbea913913",
+            "bytes": 36401,
+            "git_blob_oid": "53cbed59a62646ca64fe36b582ac058160a26cc4",
             "path": "Foundation.lean",
             "sha256":
-                "bc0751ad84aa9389d6b069afb7253b9fb7a678d2aac61188b9c21d6a27574f92",
+                "6efe8abdb1e1b340fff5e60a180c1e1bf6682724cd664f9ff8cb40c8c01707ee",
         }
         for path in (PHASE43_MANIFEST_PATH, PHASE44_MANIFEST_PATH):
             manifest = AUDIT.read_canonical_json(path)

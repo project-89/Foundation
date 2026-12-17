@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import errno
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -10,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -328,6 +330,37 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
     def test_checker_rejects_candidate_path_without_a_lean_module_name(self) -> None:
         with self.assertRaisesRegex(ValueError, "qualified Lean module"):
             CHECKER.lean_module("Foundation/not-a-module.lean")
+
+    def test_darwin_exited_writer_requires_absent_group(self) -> None:
+        process = mock.Mock(pid=1234)
+        process.poll.return_value = 0
+        denied = PermissionError(errno.EPERM, "denied")
+        with mock.patch.object(sys, "platform", "darwin"), mock.patch.object(
+            os, "killpg", side_effect=[denied, ProcessLookupError()]
+        ) as kill:
+            CHECKER._stop_diagnostic_group(process)
+        process.poll.assert_called_once_with()
+        self.assertEqual(kill.call_args_list, [
+            mock.call(process.pid, signal.SIGKILL), mock.call(process.pid, 0)
+        ])
+
+    def test_diagnostic_permission_denial_stays_fatal_for_live_group(self) -> None:
+        for platform, status, error, calls in [
+            ("darwin", None, errno.EPERM, 1),  # live writer
+            ("darwin", 0, errno.EPERM, 2),     # surviving descendant
+            ("darwin", 0, errno.EACCES, 1),
+            ("linux", 0, errno.EPERM, 1),
+        ]:
+            with self.subTest(platform=platform, status=status, error=error):
+                process = mock.Mock(pid=1234)
+                process.poll.return_value = status
+                denied = PermissionError(error, "denied")
+                with mock.patch.object(sys, "platform", platform), mock.patch.object(
+                    os, "killpg", side_effect=[denied, None]
+                ) as kill, self.assertRaises(PermissionError) as caught:
+                    CHECKER._stop_diagnostic_group(process)
+                self.assertIs(caught.exception, denied)
+                self.assertEqual(kill.call_count, calls)
 
     def test_bounded_run_stops_diagnostic_flood(self) -> None:
         with self.assertRaisesRegex(SystemExit, "diagnostic output exceeded"):
