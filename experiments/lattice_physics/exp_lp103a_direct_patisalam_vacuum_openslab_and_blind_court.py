@@ -163,13 +163,13 @@ def _exact_chiR_rational_certificate(mu2: sp.Rational, lam1: sp.Rational, lam2: 
     subs_vac = {phi[k]: (sp.sqrt(2 * v2) if k == 0 else sp.Integer(0)) for k in range(16)}
     grad = []
     for k in range(16):
-        sub_k = {phi[m]: val for m, val in subs_vac.items() if m != k}
+        sub_k = {phi[m]: subs_vac[phi[m]] for m in range(16) if m != k}
         v_1d = sp.expand(V.subs(sub_k))
         grad.append(sp.expand(sp.diff(v_1d, phi[k]).subs(phi[k], subs_vac[phi[k]])))
     H = sp.zeros(16, 16)
     for i in range(16):
         for j in range(i, 16):
-            sub_ij = {phi[m]: val for m, val in subs_vac.items() if m != i and m != j}
+            sub_ij = {phi[m]: subs_vac[phi[m]] for m in range(16) if m != i and m != j}
             v_2d = sp.expand(V.subs(sub_ij))
             val = sp.expand(sp.diff(v_2d, phi[i], phi[j]).subs({phi[i]: subs_vac[phi[i]], phi[j]: subs_vac[phi[j]]}))
             H[i, j] = val
