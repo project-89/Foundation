@@ -86,6 +86,8 @@ namespace Foundation.Rung2.LivingCasimirBudgetCyclicUnificationAndHyperchargeObs
 
 open scoped BigOperators Matrix
 open Foundation.Meta
+open Foundation.Bessel (I0_pos I1_pos)
+open Foundation.Rung0.CliffordMotherPrimitive (R_U1 R_U1_eq_R0)
 open Foundation.Rung2.UnifiedPhysicsInterface (SubstrateSpec)
 open Foundation.Rung2.UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds
 open Foundation.Rung2.TwoStageLivingPQSeesawHierarchyAndUnquenched5DSlab
@@ -741,7 +743,7 @@ section Part5RootedBridge
 /-- Strictly irreducible (zero dead fields, zero piggybacks) bridge package over Module 79's
     `TwoStageLivingUnquenchedSlabPackage S`. Carries ONLY the three linearized plaquette-feedback
     parameters `(α_c, χ_K, s_K)` needed to evaluate the living susceptibility gain directly on
-    the substrate's actual wall equilibrium `P.KWallU1Unq`. -/
+    the substrate's actual wall response `R_U1 P.KWallU1Unq` (`= I_1(K_w)/I_0(K_w)`). -/
 structure LivingCasimirBudgetCyclicBridgePackage
     (S : SubstrateSpec) (P : TwoStageLivingUnquenchedSlabPackage S) where
   α_c : ℝ
@@ -750,7 +752,7 @@ structure LivingCasimirBudgetCyclicBridgePackage
   h_αc_pos : 0 < α_c
   h_χK_pos : 0 < χ_K
   h_sK_pos : 0 < s_K
-  h_fb_lt_one : livingFeedbackLoopGain α_c χ_K P.KWallU1Unq s_K < 1
+  h_fb_lt_one : livingFeedbackLoopGain α_c χ_K (R_U1 P.KWallU1Unq) s_K < 1
 
 /-- **Part 5 Headline Rooted Bridge (`.rooted`, `eft_interface_bridged`):**
 Wires Rung 0 `SubstrateSpec S` and Module 79's living unquenched `CliffordCLR` slab `P`
@@ -764,7 +766,7 @@ directly across:
 4. Exact `Z_3` cyclic visible coupling equality (`A_1 = A_2 = A_3`) instantiated on the
    substrate's actual `SU(4)`-normalized living layer sum;
 5. Exact living susceptibility gain `G_liv > 1 = G_frozen_profile` and strict amplification
-   `δP_frz < δP_liv` evaluated on the substrate's actual wall equilibrium `P.KWallU1Unq`
+   `δP_frz < δP_liv` evaluated on the substrate's actual wall Bessel response `R_U1 P.KWallU1Unq`
    (genuinely consuming every single field of `B`!). -/
 theorem canonical_living_casimir_budget_cyclic_unification_substrate_bridge
     (S : SubstrateSpec) (hr4 : S.r_4D = 5) (hr5 : S.r_5D = 7)
@@ -798,17 +800,20 @@ theorem canonical_living_casimir_budget_cyclic_unification_substrate_bridge
         (slabBareInvAlpha (substrateCG geomA4 (1 / 2) 4) P.slab.N5 P.KWallU1Unq P.KhBulkU1Unq) =
       slabBareInvAlpha (substrateCG geomA4 (1 / 2) 4) P.slab.N5 P.KWallU1Unq P.KhBulkU1Unq ∧
      0 < slabBareInvAlpha (substrateCG geomA4 (1 / 2) 4) P.slab.N5 P.KWallU1Unq P.KhBulkU1Unq) ∧
-    -- (5) Exact living susceptibility gain G_liv > 1 on the substrate's actual wall equilibrium P.KWallU1Unq
-    (0 < livingFeedbackLoopGain B.α_c B.χ_K P.KWallU1Unq B.s_K ∧
-     1 < livingSusceptibilityGain (livingFeedbackLoopGain B.α_c B.χ_K P.KWallU1Unq B.s_K) ∧
+    -- (5) Exact living susceptibility gain G_liv > 1 on the substrate's actual wall response R_U1 P.KWallU1Unq
+    (0 < livingFeedbackLoopGain B.α_c B.χ_K (R_U1 P.KWallU1Unq) B.s_K ∧
+     1 < livingSusceptibilityGain (livingFeedbackLoopGain B.α_c B.χ_K (R_U1 P.KWallU1Unq) B.s_K) ∧
      ∀ (δP_frz δP_liv δK_liv : ℝ),
        0 < δP_frz →
-       B.s_K * δK_liv = B.α_c * P.KWallU1Unq * δP_liv →
+       B.s_K * δK_liv = B.α_c * R_U1 P.KWallU1Unq * δP_liv →
        δP_liv = δP_frz + B.χ_K * δK_liv →
        δP_frz < δP_liv ∧
-       δP_liv / δP_frz = livingSusceptibilityGain (livingFeedbackLoopGain B.α_c B.χ_K P.KWallU1Unq B.s_K)) := by
+       δP_liv / δP_frz = livingSusceptibilityGain (livingFeedbackLoopGain B.α_c B.χ_K (R_U1 P.KWallU1Unq) B.s_K)) := by
   have h79 := two_stage_living_unquenched_slab_substrate_bridge S hr4 hr5 P
   have hKw_pos : 0 < P.KWallU1Unq := P.h_KWallU1Unq_pos
+  have hRw_pos : 0 < R_U1 P.KWallU1Unq := by
+    rw [R_U1_eq_R0]
+    exact div_pos (I1_pos P.KWallU1Unq hKw_pos) (I0_pos P.KWallU1Unq)
   have hKw_lt_Kb : P.KWallU1Unq < P.KhBulkU1Unq := h79.1.2.1
   have hKb_lt_Kv : P.KhBulkU1Unq < P.KvBulkU1Unq := h79.1.2.2.1
   have hKv_lt_K5 : P.KvBulkU1Unq < S.K_5D := h79.1.2.2.2.1
@@ -832,9 +837,9 @@ theorem canonical_living_casimir_budget_cyclic_unification_substrate_bridge
     exact div_pos (by positivity [Real.pi_pos]) P.slab.h_normRatio_pos
   have hbare_pos : 0 < livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec := by
     rw [hbare_eq]; unfold slabBareInvAlpha; exact mul_pos hCG_u1_pos hlayer_pos
-  have hfb_pos : 0 < livingFeedbackLoopGain B.α_c B.χ_K P.KWallU1Unq B.s_K := by
+  have hfb_pos : 0 < livingFeedbackLoopGain B.α_c B.χ_K (R_U1 P.KWallU1Unq) B.s_K := by
     unfold livingFeedbackLoopGain
-    exact div_pos (mul_pos (mul_pos B.h_αc_pos B.h_χK_pos) hKw_pos) B.h_sK_pos
+    exact div_pos (mul_pos (mul_pos B.h_αc_pos B.h_χK_pos) hRw_pos) B.h_sK_pos
   refine ⟨⟨hKw_pos, hKw_lt_Kb, hKb_lt_Kv, hKv_lt_K5, hstat_w⟩, ?_, ?_, ?_, ?_⟩
   -- (2) Casimir budget on substrate bare coupling
   · refine ⟨hbare_pos, fun C2R δ_max hC2 hδm => ?_⟩
@@ -859,43 +864,47 @@ theorem canonical_living_casimir_budget_cyclic_unification_substrate_bridge
     refine ⟨by unfold patiSalamA1; ring, ?_⟩
     unfold slabBareInvAlpha
     exact mul_pos hCG4_pos hlayer_pos
-  -- (5) Living susceptibility gain G_liv > 1 on actual wall equilibrium P.KWallU1Unq
-  · have hG_gt : 1 < livingSusceptibilityGain (livingFeedbackLoopGain B.α_c B.χ_K P.KWallU1Unq B.s_K) := by
+  -- (5) Living susceptibility gain G_liv > 1 on actual wall response R_U1 P.KWallU1Unq
+  · have hG_gt : 1 < livingSusceptibilityGain (livingFeedbackLoopGain B.α_c B.χ_K (R_U1 P.KWallU1Unq) B.s_K) := by
       unfold livingSusceptibilityGain
-      have h1m : 0 < 1 - livingFeedbackLoopGain B.α_c B.χ_K P.KWallU1Unq B.s_K := by linarith [B.h_fb_lt_one]
+      have h1m : 0 < 1 - livingFeedbackLoopGain B.α_c B.χ_K (R_U1 P.KWallU1Unq) B.s_K := by linarith [B.h_fb_lt_one]
       exact (one_lt_div h1m).mpr (by linarith)
     refine ⟨hfb_pos, hG_gt, fun δP_frz δP_liv δK_liv hfrz hclr hpl => ?_⟩
-    have hamp := living_linear_response_amplification B.α_c B.χ_K P.KWallU1Unq B.s_K
+    have hamp := living_linear_response_amplification B.α_c B.χ_K (R_U1 P.KWallU1Unq) B.s_K
       δP_frz δP_liv δK_liv B.h_sK_pos hfb_pos B.h_fb_lt_one hfrz hclr hpl
     exact ⟨hamp.2.2.1, hamp.2.2.2.2⟩
 
 /-- **Concrete Non-Vacuous Constructive Witness (Module 101):**
 Instantiates `(S, P, B)` from Module 79's canonical unquenched living slab (`r_4D = 5, r_5D = 7,
-N5 = 9`) with explicit linearized feedback `(α_c = 1, χ_K = 1, s_K = 2 * P.KWallU1Unq)` yielding
-exact feedback loop gain `L_fb = 1/2` and exact living susceptibility gain **`G_liv = 2 > 1`**,
-while simultaneously exporting the canonical Trinification center-parity exclusion of `(1,2,0)`
-and exact rank-20 skew-symmetric mass-kernel characterization at `m = 1`! -/
+N5 = 9`) with explicit linearized feedback `(α_c = 1, χ_K = 1, s_K = 2 * R_U1 P.KWallU1Unq)`
+using the actual Bessel response `R_U1 P.KWallU1Unq`, yielding exact feedback loop gain
+`L_fb = 1/2` and exact living susceptibility gain **`G_liv = 2 > 1`**, while simultaneously
+exporting the canonical Trinification center-parity exclusion of `(1,2,0)` and exact rank-20
+skew-symmetric mass-kernel characterization at `m = 1`! -/
 theorem canonical_living_casimir_budget_cyclic_unification_instantiation :
     ∃ (S : SubstrateSpec) (P : TwoStageLivingUnquenchedSlabPackage S)
       (B : LivingCasimirBudgetCyclicBridgePackage S P),
       S.r_4D = 5 ∧ S.r_5D = 7 ∧ P.slab.N5 = 9 ∧
       0 < P.KWallU1Unq ∧ P.KWallU1Unq < P.KhBulkU1Unq ∧
       P.KhBulkU1Unq < P.KvBulkU1Unq ∧ P.KvBulkU1Unq < S.K_5D ∧
-      livingFeedbackLoopGain B.α_c B.χ_K P.KWallU1Unq B.s_K = 1 / 2 ∧
-      livingSusceptibilityGain (livingFeedbackLoopGain B.α_c B.χ_K P.KWallU1Unq B.s_K) = 2 ∧
+      livingFeedbackLoopGain B.α_c B.χ_K (R_U1 P.KWallU1Unq) B.s_K = 1 / 2 ∧
+      livingSusceptibilityGain (livingFeedbackLoopGain B.α_c B.χ_K (R_U1 P.KWallU1Unq) B.s_K) = 2 ∧
       slabBareInvAlpha (substrateCG geomZ4 (1 / 2) 5) P.slab.N5 P.KWallU1Unq P.KhBulkU1Unq <
         slabBareInvAlpha (substrateCG geomA4 (1 / 2) 5) P.slab.N5 P.KWallU1Unq P.KhBulkU1Unq ∧
       (∀ W : List TrinFundFactor, ¬ IsTrinTensorWeight W (0, 1)) ∧
       (∀ v : Fin 24 → ℝ, (rank20HyperflavorMassMat 1).mulVec v = 0 ↔ ∀ i : Fin 24, 4 ≤ i.1 → v i = 0) := by
   obtain ⟨S, P, hr4, hr5, hN5, _⟩ := canonical_two_stage_living_unquenched_slab_instantiation
   have hKw_pos : 0 < P.KWallU1Unq := P.h_KWallU1Unq_pos
-  have hfb_half : livingFeedbackLoopGain 1 1 P.KWallU1Unq (2 * P.KWallU1Unq) = 1 / 2 := by
+  have hRw_pos : 0 < R_U1 P.KWallU1Unq := by
+    rw [R_U1_eq_R0]
+    exact div_pos (I1_pos P.KWallU1Unq hKw_pos) (I0_pos P.KWallU1Unq)
+  have hfb_half : livingFeedbackLoopGain 1 1 (R_U1 P.KWallU1Unq) (2 * R_U1 P.KWallU1Unq) = 1 / 2 := by
     unfold livingFeedbackLoopGain
-    field_simp [hKw_pos.ne']
+    field_simp [hRw_pos.ne']
   let B : LivingCasimirBudgetCyclicBridgePackage S P :=
     { α_c := 1
       χ_K := 1
-      s_K := 2 * P.KWallU1Unq
+      s_K := 2 * R_U1 P.KWallU1Unq
       h_αc_pos := by norm_num
       h_χK_pos := by norm_num
       h_sK_pos := by linarith
@@ -923,7 +932,7 @@ def node_universal_living_casimir_budget_and_substrate_geometry_law : NodeMeta :
     imports := [
       "IMPORTED: Mod100.Part1.{slabMatchedInvAlpha, flatSlab_thickness_upper_cap}, Mathlib.{Real.pi_pos, Real.sqrt_pos}",
       "MODEL: 4D lattice substrate invariant record LatticeSubstrateGeom (r_4D, f, rho) specialized to four-diamond A_4 (geomA4), hypercubic Z^4 (geomZ4), and 24-cell D_4 (geomD4), locked-limit Casimir budget prefactor casimirBudgetPrefactor = pi * rho * f / 3, continuum prefactor substrateCG = 4 pi (rho/6) (T_R/d_R), lockedPlaquetteDeficit, and Casimir definitions casimirSUNFund / casimirSONVec",
-      "SCOPE: proves directly in the registered headline (1) exact Casimir budget prefactors 3 pi sqrt(5) / 5 (A_4), pi (Z^4), and 11 pi / 8 (D_4); (2) exact locked-limit identity delta * A_bare = (pi rho f / 3) * C_2(R) and lower bound (pi rho f / (3 delta_max)) * C_2(R) <= A_bare whenever delta <= delta_max; (3) exact Z^4-over-A_4 coupling-lump ratio 1 / sqrt(5) < 1 at equal (T_R/d_R, K); (4) exact Casimir hierarchy SU(2)=3/4 < SU(3)=4/3 < SU(4)=15/8 < SU(5)=12/5 < SU(6)=35/12 < SO(10)=9/2; and (5) generalized substrate thickness upper cap N <= 2 + ((A_max - delta_*) / substrateCG - 2 w_*) / b_*. HARD BOUNDARY: finite-N_5 non-Abelian survival cliffs delta_max and substrate matching constants on Z^4/D_4 are empirical lattice inputs audited in companion experiment EXP-LP-101B"
+      "SCOPE: proves directly in the registered headline (1) exact Casimir budget prefactors 3 pi sqrt(5) / 5 (A_4), pi (Z^4), and 11 pi / 8 (D_4); (2) exact locked-limit identity delta * A_bare = (pi rho f / 3) * C_2(R) and lower bound (pi rho f / (3 delta_max)) * C_2(R) <= A_bare whenever delta <= delta_max; (3) exact Z^4-over-A_4 coupling-lump ratio 1 / sqrt(5) < 1 at equal (T_R/d_R, K); (4) exact Casimir hierarchy SU(2)=3/4 < SU(3)=4/3 < SU(4)=15/8 < SU(5)=12/5 < SU(6)=35/12 < SO(10)=9/2; and (5) generalized substrate thickness upper cap N <= 2 + ((A_max - delta_*) / substrateCG - 2 w_*) / b_*. HARD BOUNDARY: finite-N_5 non-Abelian survival cliffs delta_max and substrate matching constants on A_4 and Z^4 are empirical lattice inputs audited in companion experiment EXP-LP-101B (D_4 is analytic-only in EXP-LP-101A)"
     ],
     title := "PART 1 (MOD 101) — UNIVERSAL LIVING CASIMIR BUDGET LAW & SUBSTRATE GEOMETRY INVARIANTS (`A_4`, `Z^4`, `D_4`)",
     paper := "Foundation/Rung2_Matter_3D/LivingCasimirBudgetCyclicUnificationAndHyperchargeObstructions.lean (Module 101, Part 1)" }
@@ -965,9 +974,9 @@ def node_canonical_living_casimir_budget_cyclic_unification_substrate_bridge : N
   { decl := ``canonical_living_casimir_budget_cyclic_unification_substrate_bridge,
     rung := 2, kind := .proven, root := .rooted,
     imports := [
-      "IMPORTED: Mod62.{SubstrateSpec}, Mod76.{livingSlabFull4DInvAlphaU1, livingSlabFull4DInvAlpha_eq_layer_sum}, Mod79.{TwoStageLivingUnquenchedSlabPackage, two_stage_living_unquenched_slab_substrate_bridge, canonical_two_stage_living_unquenched_slab_instantiation}, Mod100.{slabBareInvAlpha, unqLivingCG, patiSalamA1}, Mod101.Parts1-4",
-      "MODEL: strictly irreducible (3 own data / 4 own proof fields: alpha_c, chi_K, s_K > 0 and L_fb(P.KWallU1Unq) < 1) rooted bridge package LivingCasimirBudgetCyclicBridgePackage S P wiring Rung-0 SubstrateSpec S and Module 79's living unquenched CliffordCLR slab P across Casimir budget, Z^4/A_4 lump reduction, cyclic SU(4)^3 equality, and living susceptibility gain",
-      "SCOPE: strictly zero-piggybacking, zero-dead-field rooted bridge deriving with genuine mathematical dependence on shared (S, P, B) parameters: (1) alignment-driven living CliffordCLR wall/bulk/vertical ordering 0 < KWallU1Unq < KhBulkU1Unq < KvBulkU1Unq < S.K_5D and wall gradient stationarity HasDerivAt = 0; (2) exact A_4 Casimir budget identity and lower bound on the substrate's actual bare coupling livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec; (3) exact Z^4-over-A_4 geometric lump ratio 1 / sqrt(5) < 1 on the substrate's actual living layer sum; (4) exact Z_3 cyclic SU(4)^3 visible coupling equality and positivity on the substrate's actual living layer sum; and (5) exact living susceptibility gain 1 < G_liv and strict response amplification dP_frz < dP_liv evaluated at the substrate's actual wall equilibrium P.KWallU1Unq (requiring every field of B). Non-vacuity is constructively witnessed at r_4D = 5, r_5D = 7, N5 = 9, L_fb = 1/2, G_liv = 2 together with canonical Trinification exclusion of (1,2,0) and exact rank-20 skew-symmetric mass kernel at m = 1 by canonical_living_casimir_budget_cyclic_unification_instantiation. HARD BOUNDARY (eft_interface_bridged): explicitly retains (a) gauge-invariant Yukawa realization of the rank-20 SU(4)^3 mass kernel; (b) non-Abelian Z^4 and A_4 finite-N_5 Monte Carlo survival thresholds and nonlinear susceptibility gains; and (c) full precision matching residuals as empirical obligations audited in companion experiments EXP-LP-101A/B"
+      "IMPORTED: Mod62.{SubstrateSpec}, Mod72.{R_U1, R_U1_eq_R0}, Mod76.{livingSlabFull4DInvAlphaU1, livingSlabFull4DInvAlpha_eq_slabBareInvAlpha}, Mod79.{TwoStageLivingUnquenchedSlabPackage, two_stage_living_unquenched_slab_substrate_bridge, canonical_two_stage_living_unquenched_slab_instantiation}, Mod100.{slabBareInvAlpha, unqLivingCG, patiSalamA1}, Mod101.Parts1-4",
+      "MODEL: strictly irreducible (3 own data / 4 own proof fields: alpha_c, chi_K, s_K > 0 and L_fb(R_U1 P.KWallU1Unq) < 1) rooted bridge package LivingCasimirBudgetCyclicBridgePackage S P wiring Rung-0 SubstrateSpec S and Module 79's living unquenched CliffordCLR slab P across Casimir budget, Z^4/A_4 lump reduction, cyclic SU(4)^3 equality, and living susceptibility gain evaluated on the actual Bessel response R_U1 P.KWallU1Unq",
+      "SCOPE: strictly zero-piggybacking, zero-dead-field rooted bridge deriving with genuine mathematical dependence on shared (S, P, B) parameters: (1) alignment-driven living CliffordCLR wall/bulk/vertical ordering 0 < KWallU1Unq < KhBulkU1Unq < KvBulkU1Unq < S.K_5D and wall gradient stationarity HasDerivAt = 0; (2) exact A_4 Casimir budget identity and lower bound on the substrate's actual bare coupling livingSlabFull4DInvAlphaU1 S P.toUnquenchedLivingSlabSpec; (3) exact Z^4-over-A_4 geometric lump ratio 1 / sqrt(5) < 1 on the substrate's actual living layer sum; (4) exact Z_3 cyclic SU(4)^3 visible coupling equality and positivity on the substrate's actual living layer sum; and (5) exact living susceptibility gain 1 < G_liv and strict response amplification dP_frz < dP_liv evaluated on the substrate's actual wall Bessel response R_U1 P.KWallU1Unq (requiring every field of B). Non-vacuity is constructively witnessed at r_4D = 5, r_5D = 7, N5 = 9, s_K = 2 * R_U1 P.KWallU1Unq, L_fb = 1/2, G_liv = 2 together with canonical Trinification exclusion of (1,2,0) and exact rank-20 skew-symmetric mass kernel at m = 1 by canonical_living_casimir_budget_cyclic_unification_instantiation. HARD BOUNDARY (eft_interface_bridged): explicitly retains (a) gauge-invariant Yukawa realization of the rank-20 SU(4)^3 mass kernel; (b) non-Abelian Z^4 and A_4 finite-N_5 Monte Carlo survival thresholds and nonlinear susceptibility gains; and (c) full precision matching residuals as empirical obligations audited in companion experiments EXP-LP-101A/B"
     ],
     title := "PART 5 (MOD 101) — STRICTLY IRREDUCIBLE `LivingCasimirBudgetCyclicBridgePackage` SUBSTRATE BRIDGE & CONSTRUCTIVE WITNESS (`.rooted`, `eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingCasimirBudgetCyclicUnificationAndHyperchargeObstructions.lean (Module 101, Part 5)" }
