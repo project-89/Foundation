@@ -839,6 +839,8 @@ def _build_blind_xi6_hypercolor_catalogue(
                     primary_rows.append({
                         "arm": arm_nm, "model": mod_nm,
                         "N5_SU4": n4, "N5_SU2": n4, "N5_Sp4": nh, "xi_geom": 6.0,
+                        "t_break": float(t_br),
+                        "A_uv_4_L_R_h": [float(A4_v), float(A2_v), float(A2_v), float(Ah_v)],
                         "source_SU4": s4_tag, "source_SU2": s2_tag, "source_Sp4": sh_tag,
                         "uv_cutoff_safe_all_factors": bool(6.0 <= min(n4, nh)),
                         "hypercolor_anchor_type": "gaussian_closure_NON_MC_pre_104B",
@@ -855,7 +857,9 @@ def _build_blind_xi6_hypercolor_catalogue(
         rg = exp103a._run_patisalam_2loop_clean(b_u, B_u, b_ir, B_ir, b_sm, B_sm, A4_v, A4_v, A4_v, Ah_v, float(r["t_break"]), 4.0)
         cf_eq_weak_rows.append({
             "arm": r["arm"], "model": r["model"], "N5_SU4": r["N5_SU4"], "N5_Sp4": r["N5_Sp4"],
-            "t_break": r["t_break"], "source_SU4": r["source_SU4"], "source_Sp4": r["source_Sp4"],
+            "t_break": float(r["t_break"]),
+            "A_uv_4_L_R_h": [float(A4_v), float(A4_v), float(A4_v), float(Ah_v)],
+            "source_SU4": r["source_SU4"], "source_Sp4": r["source_Sp4"],
             **rg,
         })
 
@@ -1030,16 +1034,15 @@ def run_part_a3_hopping_and_blind_court(
     cf_by_pair = {}
     for n4, nh in [(7, 7), (8, 7), (8, 8)]:
         sub = [r for r in cf_scored if r["N5_SU4"] == n4 and r["N5_Sp4"] == nh]
+        valid_as = [r["pdg_eval"]["alpha_s_5f"] for r in sub if r["pdg_eval"]]
         cf_by_pair[f"N4_{n4}_Nh_{nh}"] = {
             "n_rows": len(sub),
+            "n_valid": len(valid_as),
             "sin2_passes": sum(1 for r in sub if r["pdg_eval"] and r["pdg_eval"]["pass_sin2_thetaW"]),
             "alpha_s_passes": sum(1 for r in sub if r["pdg_eval"] and r["pdg_eval"]["pass_alpha_s"]),
             "inv_alpha_0_passes": sum(1 for r in sub if r["pdg_eval"] and r["pdg_eval"]["pass_inv_alpha_0"]),
             "joint_all3_passes": sum(1 for r in sub if r["pdg_eval"] and r["pdg_eval"]["within_all3_tol"]),
-            "alpha_s_range": [
-                min(r["pdg_eval"]["alpha_s_5f"] for r in sub if r["pdg_eval"]),
-                max(r["pdg_eval"]["alpha_s_5f"] for r in sub if r["pdg_eval"]),
-            ],
+            "alpha_s_range": ([min(valid_as), max(valid_as)] if valid_as else None),
         }
 
     # Independent recomputation verification directly from serialized primary_24_rows JSON
@@ -1189,18 +1192,20 @@ def make_figure(a1: dict, a2: dict, a3: dict) -> None:
     t2_vals = []
     for key, _ in pairs:
         n4 = int(key.split("_")[1]); nh = int(key.split("_")[3])
-        r0 = [r["pdg_eval"]["alpha_s_5f"] for r in cf_rows if r["N5_SU4"] == n4 and r["N5_Sp4"] == nh and r["model"] == "PS_chiR" and r["t_break"] == 0.0 and r["pdg_eval"]][0]
-        r2 = [r["pdg_eval"]["alpha_s_5f"] for r in cf_rows if r["N5_SU4"] == n4 and r["N5_Sp4"] == nh and r["model"] == "PS_chiR" and r["t_break"] == 2.0 and r["pdg_eval"]][0]
-        t0_vals.append(r0); t2_vals.append(r2)
+        r0s = [r["pdg_eval"]["alpha_s_5f"] for r in cf_rows if r["N5_SU4"] == n4 and r["N5_Sp4"] == nh and r["model"] == "PS_chiR" and r["t_break"] == 0.0 and r["pdg_eval"]]
+        r2s = [r["pdg_eval"]["alpha_s_5f"] for r in cf_rows if r["N5_SU4"] == n4 and r["N5_Sp4"] == nh and r["model"] == "PS_chiR" and r["t_break"] == 2.0 and r["pdg_eval"]]
+        t0_vals.append(r0s[0] if r0s else 0.0)
+        t2_vals.append(r2s[0] if r2s else 0.0)
     ax.bar(xd - w / 2, t0_vals, w, color="#4C78A8", label="A_L=A_R=A_4, t_break=0 (PS_chiR)")
     ax.bar(xd + w / 2, t2_vals, w, color="#B279A2", label="A_L=A_R=A_4, t_break=2 (PS_chiR)")
     ax.axhspan(ext["alpha_s_MZ_5f"] - ext["alpha_s_tol_theory"], ext["alpha_s_MZ_5f"] + ext["alpha_s_tol_theory"],
                color="#54A24B", alpha=0.22, label=f"PDG 2024 α_s band ({ext['alpha_s_MZ_5f']:.3f}±{ext['alpha_s_tol_theory']:.3f})")
     ax.axhline(ext["alpha_s_MZ_5f"], color="black", ls="--", lw=1.0)
+    ymax_d = max(t0_vals + t2_vals + [0.2]) * 1.32
     for i, (v0, v2) in enumerate(zip(t0_vals, t2_vals)):
-        ax.text(i - w / 2, v0 + 0.008, f"{v0:.3f}", ha="center", fontsize=8, fontweight="bold")
-        ax.text(i + w / 2, v2 + 0.008, f"{v2:.3f}", ha="center", fontsize=8)
-    ax.set_ylim(0, max(t0_vals + t2_vals) * 1.28)
+        ax.text(i - w / 2, v0 + 0.008, (f"{v0:.3f}" if v0 > 0 else "pole"), ha="center", fontsize=8, fontweight="bold")
+        ax.text(i + w / 2, v2 + 0.008, (f"{v2:.3f}" if v2 > 0 else "pole"), ha="center", fontsize=8)
+    ax.set_ylim(0, ymax_d)
     ax.set_xticks(xd); ax.set_xticklabels([lbl for _, lbl in pairs], fontsize=8.5)
     ax.set_ylabel("5-flavor α_s(M_Z) [equal-weak counterfactual]")
     ax.set_title("A3: Hypercolor Thickness Effect on Strong Coupling (Pre-MC Sp(4))")
