@@ -4,15 +4,15 @@
   "lean_module": "Foundation/Rung2_Matter_3D/LivingHypercolorRunningDiscreteRelaxationAndCurvatureExcess.lean",
   "lean_module_sha256": "27c671d3a1da1a5649de3037f417ac31ba7710270f80ed90e2a7d334dc6f4085",
   "script_relpath": "experiments/lattice_physics/exp_lp104b_native_sp4_L4_calibration_and_16block_curvature_excess.py",
-  "script_sha256": "12f314d441afb2a3889b031eca6c69d1a70bdceb88ac039f0143a67b87d2dd2c",
-  "git_head": "44ec466d1c55996fd363a91f3793aaf4c9b25e04",
+  "script_sha256": "f78760d4703a04c2906fa98ebcabe3569074435609749c18e863dcf1a31870ed",
+  "git_head": "2bfc02c05f6d157ad52bb6fdc2c28bf17cb130d5",
   "git_worktree_dirty": false,
-  "elapsed_s": 1178.5684339160216,
+  "elapsed_s": 1264.807450207998,
   "locked_input_sha256s": {
     "exp_lp071d_results.json": "7ff8be064a57ebfdf4a7d8a91d04a1529f859264be8faa3d8560f4a028b4683e",
     "exp_lp103a_results.json": "bbb488ead89739bb1e32c4218bbb9163e1f11abb7a9f6404f8cdc622737775d3",
     "exp_lp103b_results.json": "10ad30f369c9d1c39de50e3861dae105e9052938012736a3fbc3f03b4d74f06f",
-    "exp_lp104a_results.json": "11909cc6614f87533b948bcc9df48db0c8002dd31eafe69bbeb46156246b5947"
+    "exp_lp104a_results.json": "707789403c3a990f0f5d810772081347ce94f1e9ad07c9b9a7acfc3dd0438114"
   },
   "verdicts": {
     "audit_integrity": "AUDIT_PASS",
@@ -45,7 +45,7 @@
   "all_gates_passed": true,
   "parts": {
     "b0_sp4_and_philox_unit_self_tests": {
-      "elapsed_s": 2.298077916027978,
+      "elapsed_s": 5.105359999986831,
       "G1_sp4_algebra_and_heatbath_pass": true,
       "G2_sp4_gauge_polar_flow_and_equipartition_pass": true,
       "sp4_algebra_rank": 10,
@@ -157,7 +157,7 @@
       }
     },
     "b1_native_sp4_L4_calibration_and_thickness": {
-      "elapsed_s": 270.5332756250282,
+      "elapsed_s": 376.9983127079904,
       "sp4_4d_L4_ladder_cold": [
         {
           "group": "Sp(4)",
@@ -945,10 +945,12 @@
       "paired_thickness_difference_N8_minus_N7": {
         "diff_P0": 7.550378834528146,
         "se_P0": 0.31955580049122445,
+        "se_P0_independent_rung_starts": 0.2964339573638709,
         "se_P0_independent_quadrature": 0.30098128907140775,
         "n_boot_valid_P0": 1000,
         "diff_flow": 7.26133648608274,
         "se_flow": 0.2883859864641039,
+        "se_flow_independent_rung_starts": 0.30860826916751194,
         "se_flow_independent_quadrature": 0.3143210871289679,
         "n_boot_valid_flow": 1000
       },
@@ -1150,7 +1152,7 @@
       ]
     },
     "b2_16block_philox_curvature_excess_and_compliance": {
-      "elapsed_s": 875.0189164999756,
+      "elapsed_s": 833.7125214170082,
       "design": {
         "L": 3,
         "N5": 7,
@@ -2442,5 +2444,5 @@
     }
   },
   "figure_relpath": "experiments/lattice_physics/figures/fig123_exp_lp104b_native_sp4_L4_and_16block_curvature.png",
-  "figure_sha256": "80e63557a7e83cf87da02f5e98a55d5c456fcaaff1cede2c4e6fa983ccfe622f"
+  "figure_sha256": "86bb000820d01f5c0ff51f67beb103f8ba1ce6e8eebc826390e2595c8ae33785"
 }
