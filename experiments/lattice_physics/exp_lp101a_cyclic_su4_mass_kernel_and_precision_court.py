@@ -193,7 +193,7 @@ def compute_part_a0_casimir_and_clr(exp075_mod) -> dict[str, Any]:
             return 0.0
         sp = GROUP_TABLE[gname]
         if sp["family"] == "SO":
-            return float(exp075_mod._R_SON_mp(sp["N"], sp["beta_scale"] * K))
+            return float(exp075_mod._R_SO_even_mp(sp["N"], sp["beta_scale"] * K))
         return float(exp075_mod._R_SUN_mp(sp["N"], sp["beta_scale"] * K))
 
     # Verify Module 101 Part 1 exact substrate prefactors & Z^4/A_4 ratio

@@ -878,7 +878,7 @@ class MultiGroupCLRSolver101:
             return 0.0
         sp = GROUPS[gn]
         if sp["family"] == "SO":
-            return float(self._exp075._R_SON_mp(sp["N"], sp["beta_scale"] * K))
+            return float(self._exp075._R_SO_even_mp(sp["N"], sp["beta_scale"] * K))
         return float(self._exp075._R_SUN_mp(sp["N"], sp["beta_scale"] * K))
 
     def R_fast(self, gn: str, K: float) -> float:
