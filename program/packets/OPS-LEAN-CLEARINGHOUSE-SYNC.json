@@ -34,7 +34,8 @@
     "Ensure first-run readiness binds its own check processes to the active worktree lease under the controller lock. Keep all certification checks and fuse rules intact.",
     "After the red review of 3f4d42a6c, preserve the exact historical replay digest for all 42 reservations and exercise the nonancestor rejection using reachable Git history. Remove dependence on a live private journal and a dangling commit without weakening either test.",
     "Following the red review of 0ac7774e5, refresh exact live source bindings while retaining all audit and formula assertions. Handle macOS process-group denial only after confirming the child exited and the group is gone. Keep the publisher runtime identity check intact.",
-    "Require both hostile builds to succeed, each injected fault to produce its intended diagnostic and counts, and both restored checks to pass. Preserve the interrupted review of 5049c6ac3 and require a fresh independent transaction with sufficient time to finish."
+    "Require both hostile builds to succeed, each injected fault to produce its intended diagnostic and counts, and both restored checks to pass. Preserve the interrupted review of 5049c6ac3 and require a fresh independent transaction with sufficient time to finish.",
+    "After the red review of c6b73067b, verify cache ordering through both hostile entry points and their shared helper. Require default-mode cache rejection to stop before any build or source mutation. Retain existing timing and file-permission requirements."
   ],
   "title": "Local integration of the verified Steward lineage and clearinghouse limits",
   "work_kind": "operations",
@@ -110,6 +111,7 @@
     "experiments/lm_core/reconciliation/target_causal_two_step_clr_joint_process_opaque_audit.json",
     "experiments/lm_core/reconciliation/target_causal_two_step_opaque_audit.json",
     "experiments/lm_core/tests/test_formal_candidate.py",
+    "experiments/lm_core/tests/test_lean_cache.py",
     "experiments/lm_core/tests/test_size_parametric_star_chain_joint_process_continuous_time_completion_opaque_audit.py",
     "experiments/lm_core/tests/test_size_parametric_star_chain_joint_process_local_polynomial_completion_opaque_audit.py",
     "generated/BRIDGE_AUDIT.md",
