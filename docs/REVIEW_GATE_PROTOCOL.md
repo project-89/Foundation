@@ -3,6 +3,37 @@
 The final integration review is a transaction, not a command to rerun until it
 turns green. Bundle preparation is a separate, repeatable owner responsibility.
 
+## Ordinary change verification
+
+Use the branch point with the intended integration base. The plan includes
+committed changes, staged and unstaged edits, and non-ignored new files.
+A rename contributes both paths. An unknown path or empty diff selects all
+three tracks. A missing base stops selection.
+
+```bash
+python3 -B ci/verify_tracks.py --base main --plan
+python3 -B ci/verify_tracks.py --base main
+```
+
+For focused development, use `--track math`, `--track governance` or
+`--track living-mind` in place of `--base main`.
+
+| Track | Coverage | Prerequisites |
+| --- | --- | --- |
+| Mathematics | Offline cache check, library build, audit tool compilation, axiom and dependency checks, registry and bridge report comparison | Elan and pinned Mathlib. Run `python3 ci/lean_cache.py acquire` once with network access. Stage intentional view changes first. |
+| Research governance | Review controller tests, strict program and rendered views, hypotheses, backlog, declaration map, historical and permissions tests | Full Git history and the certificate Python environment |
+| Living Mind | Exact publisher runtime preflight, status, runtime suite, numerical certificates | Full Git history, certificate Python and the pinned research runtime in the Git common directory |
+
+Pull requests run the selected tracks in separate jobs. Changes to shared
+controllers select both research tracks. Shared CI changes select all three.
+The selected checks give feedback on a change. Cross-track checks such as
+Living Mind source bindings to Lean files still run during owner readiness
+and integration. A successful track grants no review receipt or cutover.
+
+Pushes to main keep the entire positive suite and all negative controls.
+Scheduled and release builds retain the separate source rebuild workflow.
+Independent certification still requires the single-use transaction below.
+
 ## Quick diagnosis
 
 From the candidate root with the certification Python and intended temporary
