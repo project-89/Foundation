@@ -955,8 +955,9 @@ def run_part_a3_hopping_and_blind_court(
         "all_equal_sweeps": len({(r["total_hb_per_field"], r["total_meas_per_field"]) for r in living_hop.values()}) == 1,
         "all_stationary_alive": all(r["stationarity_status"] == "stationary_alive" for r in living_hop.values()),
         "sp4_2dirac_reference_hopping": {
-            "db_h": 62.5 * 4.0 * (kappa_W ** 6),
-            "db_v": 16.0 * 4.0 * (kappa_W ** 4),
+            "db_h": 2.0 * 62.5 * (2.0 * 2.0) * (kappa_W ** 6),
+            "db_v": 2.0 * 16.0 * (2.0 * 2.0) * (kappa_W ** 4),
+            "note": "Action -(beta/4) Re Tr_4 multiplies delta_beta by N/2 = 2 relative to SU(2) -(beta/2) Re Tr_2 for N_f=2 Dirac fundamentals.",
         },
     }
 
@@ -1197,19 +1198,19 @@ def make_figure(a1: dict, a2: dict, a3: dict) -> None:
         t0_vals.append(r0s[0] if r0s else 0.0)
         t2_vals.append(r2s[0] if r2s else 0.0)
     ax.bar(xd - w / 2, t0_vals, w, color="#4C78A8", label="A_L=A_R=A_4, t_break=0 (PS_chiR)")
-    ax.bar(xd + w / 2, t2_vals, w, color="#B279A2", label="A_L=A_R=A_4, t_break=2 (PS_chiR)")
+    ax.bar(xd + w / 2, [v if v > 0 else 0.055 for v in t2_vals], w, color="#B279A2", label="A_L=A_R=A_4, t_break=2 (PS_chiR)")
     ax.axhspan(ext["alpha_s_MZ_5f"] - ext["alpha_s_tol_theory"], ext["alpha_s_MZ_5f"] + ext["alpha_s_tol_theory"],
-               color="#54A24B", alpha=0.22, label=f"PDG 2024 α_s band ({ext['alpha_s_MZ_5f']:.3f}±{ext['alpha_s_tol_theory']:.3f})")
+               color="#54A24B", alpha=0.25, label=f"PDG 2024 α_s band ({ext['alpha_s_MZ_5f']:.3f}±{ext['alpha_s_tol_theory']:.3f})")
     ax.axhline(ext["alpha_s_MZ_5f"], color="black", ls="--", lw=1.0)
-    ymax_d = max(t0_vals + t2_vals + [0.2]) * 1.32
+    ax.set_yscale("log")
+    ax.set_ylim(0.05, 18.0)
     for i, (v0, v2) in enumerate(zip(t0_vals, t2_vals)):
-        ax.text(i - w / 2, v0 + 0.008, (f"{v0:.3f}" if v0 > 0 else "pole"), ha="center", fontsize=8, fontweight="bold")
-        ax.text(i + w / 2, v2 + 0.008, (f"{v2:.3f}" if v2 > 0 else "pole"), ha="center", fontsize=8)
-    ax.set_ylim(0, ymax_d)
+        ax.text(i - w / 2, v0 * 1.16, (f"{v0:.3f}" if v0 > 0 else "pole"), ha="center", fontsize=8, fontweight="bold")
+        ax.text(i + w / 2, (v2 * 1.16 if v2 > 0 else 0.062), (f"{v2:.3f}" if v2 > 0 else "pole"), ha="center", fontsize=8)
     ax.set_xticks(xd); ax.set_xticklabels([lbl for _, lbl in pairs], fontsize=8.5)
-    ax.set_ylabel("5-flavor α_s(M_Z) [equal-weak counterfactual]")
+    ax.set_ylabel("5-flavor α_s(M_Z) [log scale, eq-weak cf]")
     ax.set_title("A3: Hypercolor Thickness Effect on Strong Coupling (Pre-MC Sp(4))")
-    ax.legend(fontsize=7.3, loc="upper left", framealpha=0.92)
+    ax.legend(fontsize=7.3, loc="upper right", framealpha=0.92)
     ax.grid(axis="y", alpha=0.25)
 
     fig.tight_layout()
