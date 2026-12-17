@@ -1,0 +1,24 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-17T23:02:15.167734Z",
+  "branch": "ops/early-certification-checks",
+  "commit": "4bc1e91512e774418eff0df892b6c7c19c56a385",
+  "content_sha256": "f1c6db0edf645172f977d87415eb3b25931f429eb88ddf0576d34f06056d5b8c",
+  "id": "20261217T230215Z-OPS-EARLY-CERTIFICATION-handoff-f1c6db0edf64",
+  "kind": "handoff",
+  "packet": "OPS-EARLY-CERTIFICATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Use the existing sparse repository fixture and retain the original timeout and deadline."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T230213Z-lean-steward-b6c87cc9",
+    "status": "complete",
+    "summary": "Scoped the existing root timeout test to isolate archive overhead and add early coverage.",
+    "validation": []
+  },
+  "schema_version": 1
+}
