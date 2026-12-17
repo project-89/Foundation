@@ -976,9 +976,10 @@ def run_part_a2_clr_and_openslab_matching(d071d: dict, d100b: dict) -> dict[str,
         }
 
     # Method 2 (SU(2) 15x15 noncommuting): preregistered M=12 + explicit M=8 refinement check!
-    m2_su2_M12 = _eval_heavy_noncomm_su2(lam_sets_open_per, t_list=(0.04, 0.06, 0.08), M=12)
+    # Use t_list=(0.10, 0.14, 0.18) to avoid float64 cancellation in S_cl = 6 sin^4(t/2) while keeping O(t^6) < 1e-8.
+    m2_su2_M12 = _eval_heavy_noncomm_su2(lam_sets_open_per, t_list=(0.10, 0.14, 0.18), M=12)
     m2_su2_M8_check = _eval_heavy_noncomm_su2(
-        {"SU2_N8_xi6.0__open": lam_sets_open_per["SU2_N8_xi6.0__open"]}, t_list=(0.04, 0.06, 0.08), M=8
+        {"SU2_N8_xi6.0__open": lam_sets_open_per["SU2_N8_xi6.0__open"]}, t_list=(0.10, 0.14, 0.18), M=8
     )
 
     # Method 1 (magnetic strip L1=(16,24,32), M34=12, M12=24) for all SU(2) targets + SU(4) N8
@@ -1470,7 +1471,12 @@ def run_part_a3_blind_court_and_diagnostics(d100b: dict, a1: dict, a2: dict) -> 
         if not rg["valid"]:
             return 1e6
         ev = _eval_pdg(rg["A_IR_6f_clean"])
-        return (ev["err_sin2_thetaW"] / 0.001) ** 2 + (ev["err_alpha_s"] / 0.003) ** 2 + (ev["err_inv_alpha_0"] / 1.0) ** 2
+        # Exact tolerance-normalized L-infinity objective tests whether any equal-weak point lies inside the 3-tol box
+        return max(
+            abs(ev["err_sin2_thetaW"]) / ext["sin2_thetaW_tol_theory"],
+            abs(ev["err_alpha_s"]) / ext["alpha_s_tol_theory"],
+            abs(ev["err_inv_alpha_0"]) / ext["inv_alpha_0_tol_theory"],
+        )
 
     opt_eq = minimize(_obj_eq, [38.05, 37.49], method="Nelder-Mead", options={"xatol": 1e-4, "fatol": 1e-8})
     rg_e = _run_patisalam_2loop_clean(b_chiR, B_chiR, b_ir, B_ir, b_sm, B_sm, A4_n8, opt_eq.x[0], opt_eq.x[0], opt_eq.x[1], 0.0, 4.0)
