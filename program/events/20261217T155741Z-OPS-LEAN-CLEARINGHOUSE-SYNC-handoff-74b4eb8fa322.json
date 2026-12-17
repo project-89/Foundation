@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-17T15:57:41.888504Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "a959ee10d2fc79e6b0b4852b21e090a282735e7b",
+  "content_sha256": "74b4eb8fa32227c57c4e1232689701d598657e761d61fb9bb3b3f107e56f47b5",
+  "id": "20261217T155741Z-OPS-LEAN-CLEARINGHOUSE-SYNC-handoff-74b4eb8fa322",
+  "kind": "handoff",
+  "packet": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Complete owner checks including real negative probes and submit the new candidate to a fresh independent reviewer before any guarded local cutover."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T155619Z-lean-steward-49cc97dd",
+    "status": "complete",
+    "summary": "Require specific Lean faults, successful builds and successful restoration in the negative harnesses. Document how to keep the review controller alive for the entire single-use transaction.",
+    "validation": [
+      "Both scripts passed nine isolated scenarios apiece, including unrelated analyzer errors and cleanup failures. No changes to the analyzer, proof files, review controller or prior review records."
+    ]
+  },
+  "schema_version": 1
+}
