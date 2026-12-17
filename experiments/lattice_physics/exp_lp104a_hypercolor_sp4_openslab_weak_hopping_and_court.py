@@ -493,10 +493,14 @@ def _eval_heavy_noncomm_sp4(
 
 
 def _solve_sp4_gaussian_slab_full(N5: int, xi: float, s4_sp4: float, rvh_iso: float) -> dict[str, Any]:
-    """Self-consistent 1-loop Gaussian-plaquette profile for USp(4)=Sp(4) (NON-MC pre-104B anchor),
-    returning full Kh/Kv profiles for exact two-method open-slab matching.
+    """Self-consistent 1-loop axial-gauge Gaussian-plaquette profile for USp(4)=Sp(4) (NON-MC pre-104B anchor),
+    using exact rank-(5*N5 - 2) horizontal+vertical equipartition:
+      1 - P_{4,s} = (3 d_G / (20 K_{h,s})) sum_m v_{s,m}^2 <d_0 / (d_0 + lambda_m)>
+      1 - P_{5,e} = (d_G / (10 w_e)) [2 + 3 sum_{m>0} U_{e,m}^2 <lambda_m / (d_0 + lambda_m)>]
+    with w_e = rvh * K_{v,e} and orthonormal weighted-incidence singular vectors U_{e,m},
+    so E_cell = sum_s 10 K_{h,s}(1 - P_{4,s}) + sum_e 5 w_e(1 - P_{5,e}) == (d_G / 2) * (5 N5 - 2).
     """
-    C_F, C_A = 5.0 / 4.0, 3.0
+    d_G = 10.0
     CG = math.pi * math.sqrt(5.0) / 2.0
     rvh = rvh_iso * (xi ** 2)
     Kh = np.full(N5, 2.3, dtype=np.float64)
@@ -507,39 +511,69 @@ def _solve_sp4_gaussian_slab_full(N5: int, xi: float, s4_sp4: float, rvh_iso: fl
     z = np.exp(2j * math.pi * (g4 @ exp071d.DELTA_INT_A4.T))
     d0 = 25.0 - np.abs(np.sum(z, axis=1)) ** 2
 
-    # Fast accurate cubic-spline lookup for R_{Sp(4)}(K) matching 35-digit Toeplitz-Hankel
+    # Piecewise-linear lookup table (601 knots on [0, 6]) for R_{Sp(4)}(K) matching 35-digit Toeplitz-Hankel
     ks_grid = np.linspace(0.0, 6.0, 601)
     rs_grid = np.array([float(exp103a._R_sp4_mp35(k)) for k in ks_grid], dtype=np.float64)
 
     def R_sp4_fast(k: float) -> float:
         return float(np.interp(k, ks_grid, rs_grid))
 
-    for _ in range(80):
-        P4 = np.zeros(N5, dtype=np.float64)
-        P5 = np.zeros(N5 - 1, dtype=np.float64)
-        _, ev_o, vec_o = exp102a._build_slab_D(Kh, Kv, rvh, periodic=False)
-        f_lam = np.array([1.0 if lam < 1e-12 else float(np.mean(d0 / (d0 + lam))) for lam in ev_o])
+    def _eval_plaquettes(Kh_v: np.ndarray, Kv_v: np.ndarray):
+        _, ev_o, vec_o = exp102a._build_slab_D(Kh_v, Kv_v, rvh, periodic=False)
+        f_h = np.array([1.0 if lam < 1e-12 else float(np.mean(d0 / (d0 + lam))) for lam in ev_o])
+        f_v = 1.0 - f_h  # <lambda_m / (d_0 + lambda_m)>; 0 for zero mode m=0
+        P4_v = np.zeros(N5, dtype=np.float64)
         for s in range(N5):
-            inv_k_eff = float(np.sum((vec_o[s, :] ** 2) * f_lam) / Kh[s])
-            P4[s] = max(0.05, 1.0 - (3.0 / 20.0) * 10.0 * inv_k_eff)
-        for s in range(N5 - 1):
-            bv = rvh * Kv[s]
-            P5[s] = max(0.10, 1.0 - 0.25 * 10.0 / (2.0 * bv))
+            inv_k_eff = float(np.sum((vec_o[s, :] ** 2) * f_h) / Kh_v[s])
+            P4_v[s] = max(0.05, 1.0 - (3.0 * d_G / 20.0) * inv_k_eff)
+        ws = rvh * Kv_v
+        # Weighted incidence singular vectors U_{e,m} = sqrt(w_e / lambda_m) * (v_{e+1,m}/sqrt(Kh_{e+1}) - v_{e,m}/sqrt(Kh_e))
+        U = np.zeros((N5 - 1, N5 - 1), dtype=np.float64)
+        inv_sqrt_Kh = 1.0 / np.sqrt(Kh_v)
+        for m in range(1, N5):
+            lam = float(ev_o[m])
+            diff_v = vec_o[1:, m] * inv_sqrt_Kh[1:] - vec_o[:-1, m] * inv_sqrt_Kh[:-1]
+            U[:, m - 1] = np.sqrt(ws / lam) * diff_v
+        u_orth_err = float(np.max(np.abs(U.T @ U - np.eye(N5 - 1)))) if N5 > 1 else 0.0
+        P5_v = np.zeros(N5 - 1, dtype=np.float64)
+        for e in range(N5 - 1):
+            trans_wt = float(np.sum((U[e, :] ** 2) * f_v[1:]))
+            P5_v[e] = max(0.10, 1.0 - (d_G / (10.0 * ws[e])) * (2.0 + 3.0 * trans_wt))
+        e_cell = float(np.sum(10.0 * Kh_v * (1.0 - P4_v)) + np.sum(5.0 * ws * (1.0 - P5_v)))
+        req_e = 0.5 * d_G * float(5 * N5 - 2)
+        return P4_v, P5_v, e_cell, req_e, u_orth_err
+
+    for _ in range(160):
+        P4, P5, _, _, _ = _eval_plaquettes(Kh, Kv)
+        Kh_new = np.zeros(N5, dtype=np.float64)
+        Kv_new = np.zeros(N5 - 1, dtype=np.float64)
         for s in range(N5):
             r_eff = 6.0 if (s == 0 or s == N5 - 1) else 7.0
             c_s = (12.0 * P4[0] + P5[0]) / 13.0 if s == 0 else (
                 (12.0 * P4[-1] + P5[-1]) / 13.0 if s == N5 - 1 else (12.0 * P4[s] + P5[s - 1] + P5[s]) / 14.0
             )
-            Kh[s] = float(brentq(lambda k: c_s * R_sp4_fast(k) - 2.0 * k / r_eff, 0.05, 6.0))
+            Kh_new[s] = float(brentq(lambda k: c_s * R_sp4_fast(k) - 2.0 * k / r_eff, 0.05, 6.0))
         for s in range(N5 - 1):
             r_v = 6.5 if (s == 0 or s == N5 - 2) else 7.0
-            Kv[s] = float(brentq(lambda k: P5[s] * R_sp4_fast(k) - 2.0 * k / r_v, 0.05, 6.0))
+            Kv_new[s] = float(brentq(lambda k: P5[s] * R_sp4_fast(k) - 2.0 * k / r_v, 0.05, 6.0))
+        err_fp = max(float(np.max(np.abs(Kh_new - Kh))), float(np.max(np.abs(Kv_new - Kv))))
+        Kh, Kv = Kh_new, Kv_new
+        if err_fp < 1e-13:
+            break
 
+    P4_fin, P5_fin, e_cell_fin, req_e_fin, u_orth_err_fin = _eval_plaquettes(Kh, Kv)
     A_bare = CG * float(np.sum(Kh))
     return {
-        "N5": N5, "xi_geom": xi, "method": "exploratory_1loop_gaussian_plaquette_closure_NON_MC",
+        "N5": N5, "xi_geom": xi, "method": "exploratory_1loop_axial_gauge_gaussian_plaquette_closure_NON_MC",
         "K_h_profile": [float(x) for x in Kh],
         "K_v_profile": [float(x) for x in Kv],
+        "P4_profile": [float(x) for x in P4_fin],
+        "P5_profile": [float(x) for x in P5_fin],
+        "wall_vertical_deficit": float(1.0 - P5_fin[0]),
+        "gaussian_energy_per_cell": e_cell_fin,
+        "required_gaussian_energy_per_cell": req_e_fin,
+        "gaussian_energy_abs_err": abs(e_cell_fin - req_e_fin),
+        "U_orthonorm_err": u_orth_err_fin,
         "A_bare": A_bare,
         "shift_4D_Sp4": s4_sp4,
     }
@@ -650,6 +684,24 @@ def run_part_a2_sp4_character_and_two_method_matching(a1: dict, d100b: dict) -> 
             "xi_1e4_decoupling_T_open": float(m1_inf["T_total"]),
             "max_zero_mode_vec_err": max_zm_err,
             "max_mt_ratio_rel_err": max_mt_err,
+            "sp4_gaussian_equipartition_checks": {
+                "N5_8": {
+                    "wall_vertical_deficit": sp4_n8["wall_vertical_deficit"],
+                    "gaussian_energy_per_cell": sp4_n8["gaussian_energy_per_cell"],
+                    "required_gaussian_energy_per_cell": sp4_n8["required_gaussian_energy_per_cell"],
+                    "gaussian_energy_abs_err": sp4_n8["gaussian_energy_abs_err"],
+                    "U_orthonorm_err": sp4_n8["U_orthonorm_err"],
+                },
+                "N5_7": {
+                    "wall_vertical_deficit": sp4_n7["wall_vertical_deficit"],
+                    "gaussian_energy_per_cell": sp4_n7["gaussian_energy_per_cell"],
+                    "required_gaussian_energy_per_cell": sp4_n7["required_gaussian_energy_per_cell"],
+                    "gaussian_energy_abs_err": sp4_n7["gaussian_energy_abs_err"],
+                    "U_orthonorm_err": sp4_n7["U_orthonorm_err"],
+                },
+                "max_gaussian_energy_abs_err": max(sp4_n8["gaussian_energy_abs_err"], sp4_n7["gaussian_energy_abs_err"]),
+                "max_U_orthonorm_err": max(sp4_n8["U_orthonorm_err"], sp4_n7["U_orthonorm_err"]),
+            },
         },
         "two_method_sp4_openslab_M12": {
             "generator_herm_err": m2_m12["generator_herm_err"],
@@ -1031,8 +1083,11 @@ def run_part_a3_hopping_and_blind_court(
     l4_scored, _ = _score_list(cat_orig["segregated_L4_visible_diagnostics"])
     hop_scored, _ = _score_list(cat_orig["segregated_weak_hopping_diagnostics"])
 
-    # Breakdown by (N5_SU4, N5_Sp4) pair for counterfactual A_L = A_R = A_4!
+    # Breakdown by (N5_SU4, N5_Sp4) pair for counterfactual A_L = A_R = A_4 (both 24-row mapped & 12 unique physical rows!)
     cf_by_pair = {}
+    cf_unique_12_by_pair = {}
+    cf_unique_12_rows = [r for r in cf_scored if r["arm"] == "chiral_d4_two_field"]
+    _, cf_unique_12_cnt = _score_list([r for r in cat_orig["counterfactual_equal_weak_24_rows"] if r["arm"] == "chiral_d4_two_field"])
     for n4, nh in [(7, 7), (8, 7), (8, 8)]:
         sub = [r for r in cf_scored if r["N5_SU4"] == n4 and r["N5_Sp4"] == nh]
         valid_as = [r["pdg_eval"]["alpha_s_5f"] for r in sub if r["pdg_eval"]]
@@ -1044,6 +1099,17 @@ def run_part_a3_hopping_and_blind_court(
             "inv_alpha_0_passes": sum(1 for r in sub if r["pdg_eval"] and r["pdg_eval"]["pass_inv_alpha_0"]),
             "joint_all3_passes": sum(1 for r in sub if r["pdg_eval"] and r["pdg_eval"]["within_all3_tol"]),
             "alpha_s_range": ([min(valid_as), max(valid_as)] if valid_as else None),
+        }
+        sub_u = [r for r in cf_unique_12_rows if r["N5_SU4"] == n4 and r["N5_Sp4"] == nh]
+        valid_as_u = [r["pdg_eval"]["alpha_s_5f"] for r in sub_u if r["pdg_eval"]]
+        cf_unique_12_by_pair[f"N4_{n4}_Nh_{nh}"] = {
+            "n_unique_physical_rows": len(sub_u),
+            "n_valid": len(valid_as_u),
+            "sin2_passes": sum(1 for r in sub_u if r["pdg_eval"] and r["pdg_eval"]["pass_sin2_thetaW"]),
+            "alpha_s_passes": sum(1 for r in sub_u if r["pdg_eval"] and r["pdg_eval"]["pass_alpha_s"]),
+            "inv_alpha_0_passes": sum(1 for r in sub_u if r["pdg_eval"] and r["pdg_eval"]["pass_inv_alpha_0"]),
+            "joint_all3_passes": sum(1 for r in sub_u if r["pdg_eval"] and r["pdg_eval"]["within_all3_tol"]),
+            "alpha_s_range": ([min(valid_as_u), max(valid_as_u)] if valid_as_u else None),
         }
 
     # Independent recomputation verification directly from serialized primary_24_rows JSON
@@ -1092,6 +1158,8 @@ def run_part_a3_hopping_and_blind_court(
         "primary_24_pass_counts": prim_cnt,
         "counterfactual_equal_weak_24_pass_counts": cf_cnt,
         "counterfactual_equal_weak_by_thickness_pair": cf_by_pair,
+        "counterfactual_equal_weak_12_unique_physical_pass_counts": cf_unique_12_cnt,
+        "counterfactual_equal_weak_12_unique_by_thickness_pair": cf_unique_12_by_pair,
         "recomputation_max_abs_err": max_recomp_err,
         "primary_24_rows_clean": cat_orig["primary_24_rows"],
         "primary_24_rows_posthoc_pdg": prim_scored,
@@ -1275,6 +1343,8 @@ def main() -> None:
             and abs(lim["xi_1e4_decoupling_T_open"]) < 1e-3
             and lim["max_zero_mode_vec_err"] < 1e-12
             and lim["max_mt_ratio_rel_err"] < 1e-12
+            and lim["sp4_gaussian_equipartition_checks"]["max_gaussian_energy_abs_err"] < 1e-11
+            and lim["sp4_gaussian_equipartition_checks"]["max_U_orthonorm_err"] < 1e-12
         ),
         "G5_two_method_sp4_openslab_M12_and_block_validation": bool(
             tm["generator_herm_err"] < 1e-14
