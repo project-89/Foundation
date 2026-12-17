@@ -44,8 +44,9 @@ SUITES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("negative", ("bash", "ci/negative_test.sh")),
     ("rung-negative", ("bash", "ci/rung_negative_test.sh")),
 )
-PREFLIGHT_NAMES = ("lean-cache",)
+PREFLIGHT_NAMES = ("review-smoke", "lean-cache")
 READINESS_CHECK_NAMES = (
+    "review-smoke",
     "program-strict",
     "program-views",
     "formal-map",
@@ -1044,8 +1045,13 @@ def run_streamed(
     }
 
 
+def smoke_command(python: Path) -> tuple[str, ...]:
+    return (str(python), "-I", "-B", "ci/review_smoke.py")
+
+
 def preflight_commands(repo: Path, python: Path) -> tuple[tuple[str, tuple[str, ...]], ...]:
     return (
+        ("review-smoke", (*smoke_command(python), "--quick")),
         (
             "lean-cache",
             (
@@ -1058,6 +1064,7 @@ def preflight_commands(repo: Path, python: Path) -> tuple[tuple[str, tuple[str, 
 
 def readiness_commands(repo: Path, python: Path) -> tuple[tuple[str, tuple[str, ...]], ...]:
     return (
+        ("review-smoke", smoke_command(python)),
         ("program-strict", ("./foundationctl", "check", "--strict")),
         ("program-views", ("./foundationctl", "render", "--check")),
         (
@@ -1084,32 +1091,25 @@ def readiness_commands(repo: Path, python: Path) -> tuple[tuple[str, tuple[str, 
     )
 
 
-def run_preflight(
+def run_preflight_check(
     repo: Path,
-    python: Path,
+    command: tuple[str, tuple[str, ...]],
     log_directory: Path,
     identity: Mapping[str, Any],
     lease_nonce: str,
-) -> list[dict[str, Any]]:
-    rows: list[dict[str, Any]] = []
-    environment = sanitize_environment(
-        {"FOUNDATION_REVIEW_LEASE_NONCE": lease_nonce}
+) -> dict[str, Any]:
+    name, argv = command
+    print(f"== Review preflight: {name} ==", flush=True)
+    row = run_streamed(
+        repo=repo,
+        argv=argv,
+        log_path=log_directory / f"preflight-{name}.log",
+        environment=sanitize_environment({"FOUNDATION_REVIEW_LEASE_NONCE": lease_nonce}),
+        expected_identity=identity,
     )
-    for name, argv in preflight_commands(repo, python):
-        print(f"== Review preflight: {name} ==", flush=True)
-        row = run_streamed(
-            repo=repo,
-            argv=argv,
-            log_path=log_directory / f"preflight-{name}.log",
-            environment=environment,
-            expected_identity=identity,
-        )
-        rows.append({"name": name, **row})
-        if row["exit_status"] != 0:
-            raise ReviewGateError(
-                f"review preflight failed before the one-shot fuse: {name}"
-            )
-    return rows
+    if row["exit_status"] != 0:
+        raise ReviewGateError(f"review preflight failed before the one-shot fuse: {name}")
+    return {"name": name, **row}
 
 
 def _new_readiness_run_root(root: Path, packet_id: str, candidate: str) -> Path:
@@ -1513,12 +1513,15 @@ def run_review(args: argparse.Namespace) -> int:
         logs.mkdir(mode=0o700)
         telemetry.mkdir(mode=0o700)
         positive = create_detached_worktree(repo, run_root, "positive", candidate)
-        cache = clone_cache(source_cache, positive)
         identity = require_exact_detached_candidate(positive, candidate, candidate_tree)
         python = resolve_cert_python(positive, args.python)
-        preflight = run_preflight(
-            positive, python, logs, identity, lease_nonce
-        )
+        smoke, lean_cache = preflight_commands(positive, python)
+        # The reviewer can have a different umask, temp volume or runtime.
+        # Reject those mismatches before copying the large Lean cache.
+        preflight = [run_preflight_check(positive, smoke, logs, identity, lease_nonce)]
+        cache = clone_cache(source_cache, positive)
+        identity = require_exact_detached_candidate(positive, candidate, candidate_tree)
+        preflight.append(run_preflight_check(positive, lean_cache, logs, identity, lease_nonce))
         # Re-resolve every authority immediately before spending the fuse.
         if git_text(repo, "rev-parse", "refs/heads/main") != expected_main:
             raise ReviewGateError("main moved during review preflight")

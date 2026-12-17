@@ -3,6 +3,32 @@
 The final integration review is a transaction, not a command to rerun until it
 turns green. Bundle preparation is a separate, repeatable owner responsibility.
 
+## Quick diagnosis
+
+From the candidate root with the certification Python and intended temporary
+volume, run either command without taking the review lock or spending a fuse.
+
+```bash
+python3 -I -B ci/review_smoke.py --quick
+python3 -I -B ci/review_smoke.py
+```
+
+The quick check probes the publisher runtime, temporary file permissions and
+minimum disk reserve. It discovers both test suites, checks that the recorder
+accepts every ID, and verifies that the historical Foundation tests still
+appear in order. It also runs focused checks for Lean source bindings, cache
+ordering, committed source ancestry and bounded checker output.
+
+The default command adds the frozen coordination replay, both hostile scripts
+with a stand-in for Lake, and the descendant timeout regression. Owner readiness
+runs this command first. The reviewer repeats the quick check in the detached
+checkout before cloning the Lean cache. This catches differences in runtime,
+file creation permissions and temporary storage between the two launches.
+
+These diagnostics leave formal readiness and certification mandatory. A pass
+cannot predict disk growth, later load, a process lifetime limit, or failures
+that occur only during the full build or measured test run.
+
 ## Owner-side readiness
 
 Before requesting an independent review, the bundle owner runs:
@@ -37,7 +63,7 @@ tree. It:
 1. requires the invoking worktree to be clean at the exact candidate and the
    candidate to descend from the expected `main`;
 2. creates private detached positive and hostile worktrees;
-3. COW-clones the declared Lean cache, rejects shared inodes, verifies every
+3. repeats the quick check, then COW-clones the declared Lean cache, rejects shared inodes, verifies every
    regular file and symlink target, and runs the official offline cache check;
 4. requires and authenticates the exact green owner-readiness receipt, then
    verifies the reviewer-provided Lean cache before consuming the fuse;
