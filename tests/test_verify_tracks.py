@@ -11,6 +11,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ci"))
 import verify_tracks as tracks
+import check_math_views as views
 
 
 class VerificationTracks(unittest.TestCase):
@@ -26,6 +27,15 @@ class VerificationTracks(unittest.TestCase):
         self.assertEqual(tracks.select(["Tools/OpaqueDefinitionAudit.lean"]), ["math", "living-mind"])
         for paths in ([], ["unknown"], ["ci/check.sh"], ["program/x", ".github/workflows/foundation-ci.yml"]):
             self.assertEqual(tracks.select(paths), list(tracks.TRACKS))
+
+    def test_proof_handoff_metadata_does_not_start_experiments(self):
+        handoff = ["Foundation/New.lean", "Foundation.lean", *tracks.VIEWS,
+                   "program/events/decision.json", "generated/program_graph.json",
+                   "generated/program_status.md", *tracks.GOVERNANCE_VIEWS]
+        self.assertEqual(tracks.select(handoff), ["math", "governance"])
+        for change in ("experiments/lm_core/organism/model.py", "program/living_mind/work_registry.json",
+                       "experiments/lm_core/reconciliation/formal_map/build_formal_declaration_map.py"):
+            self.assertEqual(tracks.select([*handoff, change]), list(tracks.TRACKS))
 
     def test_real_git_rename_local_edits_and_unknown_base(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -61,13 +71,67 @@ class VerificationTracks(unittest.TestCase):
         self.assertIn(("lake", "--no-cache", "build"), commands)
         self.assertLess(next(i for i, c in enumerate(commands) if "ci/lean_cache.py" in c),
                         commands.index(("lake", "--no-cache", "build")))
-        self.assertIn("Tools/GenViews.lean", commands[-2])
-        self.assertEqual(commands[-1], ("git", "diff", "--exit-code", "--", *tracks.VIEWS))
-        self.assertFalse(any("unittest" in cmd for cmd in commands))
+        self.assertEqual(commands[-1], ("lake", "env", sys.executable, "-I", "-S", "ci/check_math_views.py"))
+        warm = tracks.commands("math", native=True)
+        self.assertEqual(warm[:-2], commands[:-1])
+        self.assertEqual(warm[-2], ("lake", "--no-cache", "build", "gen_views"))
+        self.assertEqual(warm[-1], (*commands[-1], "--native"))
+        self.assertEqual(tracks.VIEWS, tuple("generated/" + name for name in views.REPORTS))
+        for cmd in warm:
+            for unrelated in ("experiments/", "certs/", "unittest", "foundationctl", "researchctl"):
+                self.assertNotIn(unrelated, " ".join(cmd))
+
+    def test_compiled_imports_must_cover_the_source_tree(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "Foundation").mkdir()
+            (root / "Foundation/Included.lean").touch()
+            with mock.patch.object(views.subprocess, "check_output",
+                                   return_value="module Foundation.Included\n"):
+                views.check_imports(root, root)
+                (root / "Foundation/Orphan.lean").touch()
+                with self.assertRaisesRegex(SystemExit, "Foundation.Orphan"):
+                    views.check_imports(root, root)
+
+    def test_stale_reports_fail_without_writing_to_checkout(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "AXIOM_ALLOWLIST.txt").write_text("propext\n")
+            (root / "generated").mkdir()
+            for name in views.REPORTS:
+                (root / "generated" / name).write_bytes(b"original\n")
+            for stale in (*views.REPORTS, None):
+                with self.subTest(stale=stale), tempfile.TemporaryDirectory() as tmp:
+                    command = [sys.executable, "-I", "-S", "-c",
+                               "from pathlib import Path\n"
+                               "assert Path('AXIOM_ALLOWLIST.txt').read_text() == 'propext\\n'\n"
+                               f"for name in {views.REPORTS!r}:\n"
+                               f"    data = b'changed' if name == {stale!r} else b'original\\n'\n"
+                               "    (Path('generated') / name).write_bytes(data)"]
+                    if stale:
+                        with self.assertRaisesRegex(SystemExit, stale):
+                            views.check_reports(root, Path(tmp), command)
+                    else:
+                        views.check_reports(root, Path(tmp), command)
+                    for name in views.REPORTS:
+                        self.assertEqual((root / "generated" / name).read_bytes(), b"original\n")
+
+    def test_research_tracks_do_not_build_lean(self):
+        for track in ("governance", "living-mind"):
+            for command in tracks.commands(track):
+                self.assertNotIn(command[0], ("lake", "lean"))
+                self.assertNotIn("ci/lean_cache.py", command)
+        for command in tracks.commands("governance"):
+            self.assertNotIn("run_exact_python", " ".join(command))
+            self.assertNotIn("ci/run_living_mind_unittest.py", command)
+        workflow = (ROOT / ".github/workflows/foundation-ci.yml").read_text()
+        self.assertNotIn("cache-dependency-path: requirements-certs.txt", workflow)
+        self.assertIn("if: matrix.track == 'living-mind' || matrix.track == 'integration'\n"
+                      "        run: python -m pip install --requirement requirements-certs.txt", workflow)
 
     def test_failed_cache_stops_before_build(self):
         with mock.patch.object(tracks.subprocess, "run") as run:
-            run.side_effect = [None, None, subprocess.CalledProcessError(1, "cache")]
+            run.side_effect = [None, subprocess.CalledProcessError(1, "cache")]
             with self.assertRaises(subprocess.CalledProcessError):
                 tracks.run("math")
             self.assertEqual(run.call_args.args[0][-2:], ("ci/lean_cache.py", "verify"))

@@ -14,7 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 TRACKS = ("math", "governance", "living-mind")
 VIEWS = ("generated/registry.yaml", "generated/bridge_audit.json", "generated/BRIDGE_AUDIT.md")
 MATH_INPUTS = ("Foundation.lean", "lean-toolchain", "lakefile.toml", "lake-manifest.json",
-               "AXIOM_ALLOWLIST.txt", *VIEWS)
+               "AXIOM_ALLOWLIST.txt", "ci/check_math_views.py", *VIEWS)
+# These exact outputs are checked by foundationctl render and the formal map
+# builder. A routine proof handoff refreshes them without changing a runtime.
+GOVERNANCE_VIEWS = (
+    "generated/living_mind_status.md",
+    "generated/living_mind_inventory.json",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+    "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+)
 SHARED_CONTROLS = ("researchctl", "foundationctl", "governancectl", "foundation-hermes-adapter",
                    "ci/review_gate.py", "ci/review_smoke.py")
 SHARED_AREAS = ("experiments/lm_core/command_center/", "experiments/lm_core/reconciliation/",
@@ -29,6 +38,8 @@ def select(paths):
             selected.update(("math", "living-mind"))
         elif path in MATH_INPUTS or path.startswith(("Foundation/", "Tools/")):
             selected.add("math")
+        elif path in GOVERNANCE_VIEWS:
+            selected.add("governance")
         elif path in SHARED_CONTROLS or path.startswith(SHARED_AREAS):
             selected.update(("governance", "living-mind"))
         elif path.startswith(("program/", "tests/", "generated/program_", "docs/referee_transcripts/")):
@@ -53,18 +64,18 @@ def changed_paths(base, repo=ROOT):
     return {os.fsdecode(path) for path in names.split(b"\0") if path}
 
 
-def commands(track):
+def commands(track, *, native=False):
     if track == "math":
-        # Refuse to overwrite uncommitted reports. Compare against the index again
-        # after regeneration so stale committed outputs fail on a clean checkout.
+        # Refresh a warm native executable through Lake before using it. A
+        # checkout with only oleans can run the same source without C builds.
         return [
             ("git", "ls-files", "--error-unmatch", "--", *VIEWS),
-            ("git", "diff", "--exit-code", "--", *VIEWS),
             (PYTHON, "-I", "-S", "ci/lean_cache.py", "verify"),
             ("lake", "--no-cache", "build"),
             ("lake", "env", "lean", "Tools/OpaqueDefinitionAudit.lean"),
-            ("lake", "env", "lean", "--run", "Tools/GenViews.lean"),
-            ("git", "diff", "--exit-code", "--", *VIEWS),
+            *([("lake", "--no-cache", "build", "gen_views")] if native else []),
+            ("lake", "env", PYTHON, "-I", "-S", "ci/check_math_views.py",
+             *(["--native"] if native else [])),
         ]
     if track == "governance":
         return [
@@ -94,7 +105,8 @@ def commands(track):
 
 def run(track):
     start = time.monotonic()
-    for argv in commands(track):
+    native = track == "math" and (ROOT / ".lake/build/bin/gen_views").is_file()
+    for argv in commands(track, native=native):
         print(f"[{track}] {' '.join(argv)}", flush=True)
         before = time.monotonic()
         subprocess.run(argv, check=True, cwd=ROOT, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})

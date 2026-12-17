@@ -95,16 +95,26 @@ for c in world.cues("A"):
     print(f"cue {c}: answered {r.action}, correct {world.rule[c]}, home {r.register}")
 ```
 
-### 2. Verify the Lean 4 Library & Anti-Drift Gates
+### 2. Verify the mathematics
+
+The math check needs Git, Python 3.11 or later with its standard library, and
+Lean through Elan. You can run it without the experiment packages, research
+runtime, or coordination history.
 
 ```sh
 elan toolchain install $(cat lean-toolchain)
-python3 ci/lean_cache.py acquire          # fetch pinned Mathlib cache
-python3 ci/lean_cache.py verify           # offline rehash preflight
-lake --no-cache build                     # compile Foundation/, Foundation.lean, and Tools/
-lake --no-cache exe gen_views && git diff --exit-code generated/registry.yaml
-./foundationctl check --strict
+python3 ci/lean_cache.py acquire          # once per pinned Mathlib cache
+python3 -I -S ci/verify_tracks.py --track math
 ```
+
+This checks the cache offline, compiles the library, checks that every source
+module enters the import graph, audits axioms and proof dependencies, and
+compares the registry and both bridge reports without overwriting them.
+
+For other changes, preview the affected checks with
+`python3 ci/verify_tracks.py --base main --plan`. Omit `--plan` to run them.
+The [verification guide](docs/REVIEW_GATE_PROTOCOL.md#ordinary-change-verification)
+describes the governance and Living Mind tracks and the full integration review.
 
 ---
 

@@ -5,6 +5,16 @@ turns green. Bundle preparation is a separate, repeatable owner responsibility.
 
 ## Ordinary change verification
 
+For a proof change, install the pinned Lean toolchain through Elan and run
+`python3 ci/lean_cache.py acquire` once per dependency cache. The following
+commands run each track independently from the repository root.
+
+```bash
+python3 -I -S ci/verify_tracks.py --track math
+python3 ci/verify_tracks.py --track governance
+python3 ci/verify_tracks.py --track living-mind
+```
+
 Use the branch point with the intended integration base. The plan includes
 committed changes, staged and unstaged edits, and non-ignored new files.
 A rename contributes both paths. An unknown path or empty diff selects all
@@ -15,16 +25,24 @@ python3 -B ci/verify_tracks.py --base main --plan
 python3 -B ci/verify_tracks.py --base main
 ```
 
-For focused development, use `--track math`, `--track governance` or
-`--track living-mind` in place of `--base main`.
-
 | Track | Coverage | Prerequisites |
 | --- | --- | --- |
-| Mathematics | Offline cache check, library build, audit tool compilation, axiom and dependency checks, registry and bridge report comparison | Elan and pinned Mathlib. Run `python3 ci/lean_cache.py acquire` once with network access. Stage intentional view changes first. |
-| Research governance | Review controller tests, strict program and rendered views, hypotheses, backlog, declaration map, historical and permissions tests | Full Git history and the certificate Python environment |
+| Mathematics | Offline cache check, library build, audit tool compilation, import coverage, axiom and dependency checks, registry and bridge report comparison | Git, Python 3.11+ standard library, Elan and pinned Mathlib |
+| Research governance | Review controller tests, strict program and rendered views, hypotheses, backlog, declaration map, historical and permissions tests | Full Git history and Python 3.11+ |
 | Living Mind | Exact publisher runtime preflight, status, runtime suite, numerical certificates | Full Git history, certificate Python and the pinned research runtime in the Git common directory |
 
-Pull requests run the selected tracks in separate jobs. Changes to shared
+The math track asks Lean which modules the library actually imports. It checks
+the working tree against reports generated in a temporary directory. A warm
+native `gen_views` is rebuilt through Lake before use. On a checkout without
+that executable the checker runs the same Lean source in the interpreter.
+To update stale reports intentionally, run `lake --no-cache exe gen_views`
+and inspect the diff. Missing cache receipts stop the check before compilation.
+
+Pull requests run the selected tracks in separate jobs. A proof and its
+registry and bridge reports select mathematics. A handoff event or regenerated
+program inventory and formal declaration map also select governance. Changes
+to the underlying Living Mind records or the map builder still select Living
+Mind as well. Changes to shared
 controllers select both research tracks. Shared CI changes select all three.
 The selected checks give feedback on a change. Cross-track checks such as
 Living Mind source bindings to Lean files still run during owner readiness
