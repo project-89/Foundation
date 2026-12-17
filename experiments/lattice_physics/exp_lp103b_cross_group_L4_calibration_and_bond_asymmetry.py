@@ -324,8 +324,8 @@ def _c99_step_sun(
 
 def run_part_b0_self_tests() -> dict[str, Any]:
     t0 = time.perf_counter()
-    tab3 = exp102b.build_a4_tables(3)
-    tab4 = exp102b.build_a4_tables(4)
+    tab3 = exp102b._build_a4_index_tables(3)
+    tab4 = exp102b._build_a4_index_tables(4)
     out_by_group = {}
 
     for gname, N in [("SU(2)", 2), ("SU(4)", 4)]:
@@ -664,7 +664,7 @@ def _run_5d_L4_slab_with_zm(
 
 def run_part_b1_cross_group_L4(clr: exp100b.MultiGroupCLRSolver, d103a: dict) -> dict[str, Any]:
     t0 = time.perf_counter()
-    tables4 = exp102b.build_a4_tables(4)
+    tables4 = exp102b._build_a4_index_tables(4)
     s4_dict = d103a["parts"]["a2_chiral_sp4_clr_and_two_method_openslab_matching"]["four_dim_matching_shifts_A4_and_Z4"]["A4_aeff"]
     s4_su4 = float(s4_dict["SU(4)"])
     s4_su2 = float(s4_dict["SU(2)"])
