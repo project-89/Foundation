@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2176,
+  "standalone_mathematics": 2180,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 42,
+  "eft_interface_bridged": 43,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 382,
+  {"total": 387,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 307,
+    "standalone_mathematics": 311,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 42,
+    "eft_interface_bridged": 43,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 382,
+ {"total": 387,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2792,6 +2792,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.Living4DCDTDynamicalCouplingsAndSpectralDimension.spectral_dimension_and_peak_slice_stalk_horizon_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 13,
+    "title":
+    "PART 5 (MOD 101) — STRICTLY IRREDUCIBLE `LivingCasimirBudgetCyclicBridgePackage` SUBSTRATE BRIDGE & CONSTRUCTIVE WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 13,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingCasimirBudgetCyclicUnificationAndHyperchargeObstructions.canonical_living_casimir_budget_cyclic_unification_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 8,
+    "title":
+    "PART 2 (MOD 101) — CANONICAL TRINIFICATION `SU(3)³ ⋊ Z₃` CENTER-PARITY NO-GO & EXOTIC SQUEEZE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingCasimirBudgetCyclicUnificationAndHyperchargeObstructions.canonical_trinification_center_parity_nogo_and_exotic_squeeze_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 13,
+    "title":
+    "PART 3 (MOD 101) — CYCLIC `SU(4)³ ⋊ Z₃ × Sp(4)_h` EQUALITY, EXACT BETAS & RANK-20 MASS-KERNEL CERTIFICATE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingCasimirBudgetCyclicUnificationAndHyperchargeObstructions.cyclic_su4_cubed_equality_betas_and_rank20_mass_kernel_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 4 (MOD 101) — LIVING SUSCEPTIBILITY GAIN `G_liv > 1` & PROFILE-MATCHED FROZEN SEPARATION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingCasimirBudgetCyclicUnificationAndHyperchargeObstructions.living_susceptibility_gain_and_profile_frozen_separation_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 17,
+    "title":
+    "PART 1 (MOD 101) — UNIVERSAL LIVING CASIMIR BUDGET LAW & SUBSTRATE GEOMETRY INVARIANTS (`A_4`, `Z^4`, `D_4`)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingCasimirBudgetCyclicUnificationAndHyperchargeObstructions.universal_living_casimir_budget_and_substrate_geometry_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 4,
     "title":
@@ -5759,12 +5819,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 307,
+   "standalone_mathematics": 311,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 42,
+   "eft_interface_bridged": 43,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -6102,7 +6162,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3322,
+ "node_count": 3327,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6248,6 +6308,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.Living4DCDTDynamicalCouplingsAndSpectralDimension.living_4d_cdt_dynamical_couplings_and_spectral_dimension_bridge"},
+  {"total_conjuncts": 13,
+   "title":
+   "PART 5 (MOD 101) — STRICTLY IRREDUCIBLE `LivingCasimirBudgetCyclicBridgePackage` SUBSTRATE BRIDGE & CONSTRUCTIVE WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 13,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingCasimirBudgetCyclicUnificationAndHyperchargeObstructions.canonical_living_casimir_budget_cyclic_unification_substrate_bridge"},
   {"total_conjuncts": 7,
    "title":
    "PART 5 (MOD 99) — STRICTLY IRREDUCIBLE `LivingConditionalAlphaPlateauBridgePackage` SUBSTRATE BRIDGE & CONSTRUCTIVE WITNESS (`.rooted`, `eft_interface_bridged`)",
