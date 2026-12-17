@@ -1,0 +1,28 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-17T18:11:08.961829Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "cd84240b85159e34890ac9cc43ad6e9c3d8f22a8",
+  "content_sha256": "2c67aed5057d84758b5e9104e6664ee7ee219fbd59aae56ea20992270d16d874",
+  "id": "20261217T181108Z-OPS-INTAKE-handoff-2c67aed5057d",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/OPS-LEAN-CLEARINGHOUSE-SYNC.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Run the exact Living Mind test corpus on the repaired candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T181106Z-foundation-intake-author-603548be",
+    "status": "complete",
+    "summary": "Scope the timeout test to use its existing real Git fixture. Keep all deadlines and signal, stream and process assertions unchanged.",
+    "validation": [
+      "Measured 1.50 s setup in the full checkout and 0.56 s in the fixture with comparable 3.43 s relay."
+    ]
+  },
+  "schema_version": 1
+}
