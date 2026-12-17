@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-17T22:29:16.515984Z",
+  "branch": "docs/open-foundation",
+  "commit": "3efbe1677002f1f43a875ad6a094ed195797ea10",
+  "content_sha256": "c9318e34aefa7920bd37f5e3fa9f908fd4b6530f5f718a674c24a0fb7ce0f864",
+  "id": "20261217T222916Z-OPS-OPEN-RESEARCH-handoff-c9318e34aefa",
+  "kind": "handoff",
+  "packet": "OPS-OPEN-RESEARCH",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Use the documentation commit independently of generated custody records during reviewed integration. Preserve full public research history."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T222452Z-lean-steward-4ab99ac9",
+    "status": "complete",
+    "summary": "Give visitors a route from the Intelligence Conjecture to a conditional Lean result, a working reward-learning demonstration, its limits and the historical record. Document participation and the separate research runtime.",
+    "validation": [
+      "The pinned Python 3.11 environment with NumPy, SciPy and Numba reproduced all six demonstration answers and matched the reference on both short implementation checks. Checked 67 local link targets, including ten anchors, plus five companion paths and four site pages."
+    ]
+  },
+  "schema_version": 1
+}
