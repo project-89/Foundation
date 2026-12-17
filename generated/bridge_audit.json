@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2180,
+  "standalone_mathematics": 2184,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 43,
+  "eft_interface_bridged": 44,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 387,
+  {"total": 392,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 311,
+    "standalone_mathematics": 315,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 43,
+    "eft_interface_bridged": 44,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 387,
+ {"total": 392,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2852,6 +2852,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingCasimirBudgetCyclicUnificationAndHyperchargeObstructions.universal_living_casimir_budget_and_substrate_geometry_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 3 (MOD 102) — KERNEL-CERTIFIED GLOBAL STRICT CONVEXITY OF `T(x) = x / R_U1(x)` FOR ALL `x > 0`",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingChiralObstructionOpenSlabMatchingAndSignedConvexGain.bessel_inverse_response_global_strict_convexity_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 11,
+    "title":
+    "PART 5 (MOD 102) — STRICTLY IRREDUCIBLE `LivingChiralOpenSlabSignedGainBridgePackage` SUBSTRATE BRIDGE & WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 11,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingChiralObstructionOpenSlabMatchingAndSignedConvexGain.canonical_living_chiral_openslab_signed_gain_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 13,
+    "title":
+    "PART 1 (MOD 102) — CYCLIC `SU(4)³` CHIRAL DETERMINANT ANOMALY & CORNER-VACUUM OBSTRUCTIONS",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingChiralObstructionOpenSlabMatchingAndSignedConvexGain.cyclic_su4_chiral_determinant_anomaly_and_corner_vacuum_obstruction_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 4 (MOD 102) — SIGNED NONLINEAR LIVING GAIN HIERARCHY (`G(-h) > G(0) > G(+h) > G(+2h) > 1`) & CONCAVITY COUNTEREXAMPLE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingChiralObstructionOpenSlabMatchingAndSignedConvexGain.nonlinear_signed_living_gain_and_concavity_counterexample_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 2 (MOD 102) — WEIGHTED OPEN-VS-PERIODIC MATRIX-TREE KK RATIO & OPEN AXIAL-GAUGE MATCHING",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingChiralObstructionOpenSlabMatchingAndSignedConvexGain.open_vs_periodic_weighted_matrix_tree_kk_matching_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 4,
     "title":
@@ -5819,12 +5879,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 311,
+   "standalone_mathematics": 315,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 43,
+   "eft_interface_bridged": 44,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -6162,7 +6222,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3327,
+ "node_count": 3332,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6317,6 +6377,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingCasimirBudgetCyclicUnificationAndHyperchargeObstructions.canonical_living_casimir_budget_cyclic_unification_substrate_bridge"},
+  {"total_conjuncts": 11,
+   "title":
+   "PART 5 (MOD 102) — STRICTLY IRREDUCIBLE `LivingChiralOpenSlabSignedGainBridgePackage` SUBSTRATE BRIDGE & WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 11,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingChiralObstructionOpenSlabMatchingAndSignedConvexGain.canonical_living_chiral_openslab_signed_gain_substrate_bridge"},
   {"total_conjuncts": 7,
    "title":
    "PART 5 (MOD 99) — STRICTLY IRREDUCIBLE `LivingConditionalAlphaPlateauBridgePackage` SUBSTRATE BRIDGE & CONSTRUCTIVE WITNESS (`.rooted`, `eft_interface_bridged`)",
