@@ -2,15 +2,15 @@
   "experiment": "EXP-LP-103B",
   "title": "Non-Perturbative L=4 Cross-Group/Cross-Thickness Open-Slab Calibration & 12-Block Paired Living-Bond Asymmetry / Compliance / Tangent-Linear Ablation",
   "lean_module": "Foundation/Rung2_Matter_3D/LivingDirectPatiSalamRadiativeSplittingAndTwoCurvatureAsymmetry.lean",
-  "lean_module_sha256": "2ebb99d66098ae17baa3d6cc8a764919c065e0894d172267c153e3489c4c535a",
+  "lean_module_sha256": "1189f21b8b44db4b23456f1cb9a713109e6a360cefad13a88d5c5ad44c610e65",
   "script_relpath": "experiments/lattice_physics/exp_lp103b_cross_group_L4_calibration_and_bond_asymmetry.py",
-  "script_sha256": "e1fc5ec473a42c2f4d65e3ce0c70c15a95f0d2495389aa6437c014468741722c",
-  "git_head": "1b717b2dcdc6836e3634129d5af2a234e6f04429",
+  "script_sha256": "e6fcf2e0633bae9c4646f2faa8ab3ef530ae446a6053d0d69409d2b5c761e483",
+  "git_head": "013c0e476ce88ce195f74b67770853233af3ea36",
   "git_worktree_dirty": false,
-  "elapsed_s": 430.22971379198134,
+  "elapsed_s": 388.2190658749896,
   "locked_input_sha256s": {
     "exp_lp071d_results.json": "7ff8be064a57ebfdf4a7d8a91d04a1529f859264be8faa3d8560f4a028b4683e",
-    "exp_lp103a_results.json": "e67ceaad1121676b79126655a6965767291c5270a1e4bc52fd72a32ceda39f6e"
+    "exp_lp103a_results.json": "bbb488ead89739bb1e32c4218bbb9163e1f11abb7a9f6404f8cdc622737775d3"
   },
   "verdicts": {
     "audit_integrity": "AUDIT_PASS",
@@ -49,7 +49,7 @@
   "all_gates_passed": true,
   "parts": {
     "b0_cross_group_unit_self_tests": {
-      "elapsed_s": 1.9992031249566935,
+      "elapsed_s": 1.8631449999520555,
       "by_group": {
         "SU(2)": {
           "py_vs_c99_hex_plaq_err": 7.771561172376096e-16,
@@ -88,7 +88,7 @@
       "all_b0_tests_pass": true
     },
     "b1_cross_group_L4_openslab_calibration": {
-      "elapsed_s": 200.9384315420175,
+      "elapsed_s": 161.01854049996473,
       "su2_4d_L4_ladder_cold": [
         {
           "N": 2,
@@ -1398,16 +1398,20 @@
       "nonpert_electroweak_color_gap_N8_xi6": {
         "A_MSbar_Chiral_N8_P0": 48.498658873715655,
         "A_MSbar_SU4_N8_P0": 37.964608008252064,
+        "directly_calibrated_lattice_gap_P0": 4.785977626375697,
+        "directly_calibrated_lattice_gap_flow": 5.12619684213459,
+        "shared_1loop_4D_scheme_conversion_s2_minus_s4": 5.748073239087898,
         "gap_P0": 10.534050865463591,
         "gap_P0_se": 0.3832353525703669,
         "gap_flow": 10.874270081222491,
         "gap_flow_se": 0.41232341677917617,
-        "ref_103A_1loop_gap": 10.688278173713634
+        "ref_103A_1loop_gap": 10.688278173713634,
+        "classification": "Non-perturbative lattice calibration with shared perturbative 1-loop 4D scheme conversion (gap_MSbar = directly_calibrated_lattice_gap + shared_1loop_4D_scheme_conversion_s2_minus_s4); bootstrap SE captures Monte Carlo and 4D ladder statistics only and excludes perturbative scheme-conversion systematics."
       },
       "note_on_ps_matter_doublets": "All primary B1 calibrations are pure-gauge (kappa_W=0); for Pati-Salam matter, the weak sector carries 8 Dirac-equivalent doublets (including custodial hyperfermions) vs 6 in historical SU(2)-only runs, so leading-hopping kappa_W=0.12 is run only on SU(4) and explicitly labeled."
     },
     "b2_paired_12block_bond_asymmetry_compliance_and_ablation": {
-      "elapsed_s": 211.24928379204357,
+      "elapsed_s": 210.83659908303525,
       "design": {
         "L": 3,
         "N5": 7,
@@ -1442,8 +1446,8 @@
           "dK_plus": 0.04550685693301715,
           "dc_minus": -0.014663752123112115,
           "dc_plus": 0.011682414952850708,
-          "dT_minus": -0.05633712550328338,
-          "dT_plus": 0.046177556729072734,
+          "dT_minus": -0.05631512019447079,
+          "dT_plus": 0.0461855964499863,
           "dP_liv_minus": -0.01588084391184554,
           "dP_liv_plus": 0.01265175694329602,
           "dP_frz_minus": -0.009444571389040821,
@@ -1473,28 +1477,29 @@
           "p_one_sided_student_t": 0.7232304193273071,
           "p_holm": 0.7232304193273071,
           "significant_at_0p05_holm": false,
-          "note": "Strictly non-circular (uses measured c_wall=(12 P4_w + P5_w)/13, never F(K)); locked as a distinct verdict from H1."
+          "note": "Strictly non-circular (uses measured c_wall=(12 P4_w + P5_w)/13, never F(K)); delta-method Student-t_{n-1} inference is an asymptotic small-sample approximation; locked as a distinct verdict from H1."
         },
         "tangent_linear_dynamical_ablation_Fpp_eq_0": {
-          "D_T_mean": 0.010159568774210648,
-          "D_T_se": 0.0033384951344555113,
-          "t_stat": 3.0431581790720843,
-          "p_one_sided_student_t": 0.005591664883844495,
-          "ratio_abs_dTm_over_dTp": 1.220010964066757,
-          "M_lin_minus": 3.786593350754828,
-          "M_lin_plus": 3.9419105415070894,
-          "M_lin_diff": -0.15531719075226125,
+          "ablation_equation": "dK/dt = eta * R(K) * [c - F_lin(K)] (retains state-dependent mobility R(K); isolates constitutive curvature F''(K) -> 0 alone)",
+          "D_T_mean": 0.010129523744484484,
+          "D_T_se": 0.0033298300514981284,
+          "t_stat": 3.0420542753907505,
+          "p_one_sided_student_t": 0.005602701388947818,
+          "ratio_abs_dTm_over_dTp": 1.219322137702684,
+          "M_lin_minus": 3.7855871257256437,
+          "M_lin_plus": 3.9423344152595936,
+          "M_lin_diff": -0.1567472895339499,
           "excess_nonlinear_minus_linear_D_K_minus_D_T": {
-            "mean": 0.0009624741603416753,
-            "se": 0.001185869333804469,
-            "t_stat": 0.8116190653601739,
-            "p_one_sided_student_t": 0.21711085173690356,
+            "mean": 0.0009925191900678383,
+            "se": 0.0011777147585682562,
+            "t_stat": 0.8427500656223756,
+            "p_one_sided_student_t": 0.20865811004858698,
             "n_blocks_positive": 11
           }
         },
         "module103_part4_fractional_attenuation_check": {
           "frac_asym_living_bond_K": 0.10889470331401552,
-          "frac_asym_tangent_linear_bond_T": 0.09910354841839467,
+          "frac_asym_tangent_linear_bond_T": 0.09882393095475261,
           "frac_asym_gain_ratio_G": 0.02118858203689098,
           "bond_exceeds_gain_attenuation_observed": true,
           "nonlinear_exceeds_tangent_linear_observed": true
@@ -1509,8 +1514,8 @@
           "dK_plus": 0.04518691678386542,
           "dc_minus": -0.014383607262236253,
           "dc_plus": 0.011809734448045209,
-          "dT_minus": -0.05512796458316501,
-          "dT_plus": 0.04580479370149363,
+          "dT_minus": -0.05510215785435846,
+          "dT_plus": 0.045822263321951995,
           "dP_liv_minus": -0.015578104137413729,
           "dP_liv_plus": 0.012789584084385427,
           "dP_frz_minus": -0.009311079364602959,
@@ -1540,28 +1545,29 @@
           "p_one_sided_student_t": 0.16592132169194226,
           "p_holm": 0.16592132169194226,
           "significant_at_0p05_holm": false,
-          "note": "Strictly non-circular (uses measured c_wall=(12 P4_w + P5_w)/13, never F(K)); locked as a distinct verdict from H1."
+          "note": "Strictly non-circular (uses measured c_wall=(12 P4_w + P5_w)/13, never F(K)); delta-method Student-t_{n-1} inference is an asymptotic small-sample approximation; locked as a distinct verdict from H1."
         },
         "tangent_linear_dynamical_ablation_Fpp_eq_0": {
-          "D_T_mean": 0.009323170881671375,
-          "D_T_se": 0.0025349249492800444,
-          "t_stat": 3.677888327352371,
-          "p_one_sided_student_t": 0.001819600319138577,
-          "ratio_abs_dTm_over_dTp": 1.203541379149741,
-          "M_lin_minus": 3.808219388157822,
-          "M_lin_plus": 3.8687863896339847,
-          "M_lin_diff": -0.06056700147616256,
+          "ablation_equation": "dK/dt = eta * R(K) * [c - F_lin(K)] (retains state-dependent mobility R(K); isolates constitutive curvature F''(K) -> 0 alone)",
+          "D_T_mean": 0.009279894532406463,
+          "D_T_se": 0.002529700311962526,
+          "t_stat": 3.668377036016246,
+          "p_one_sided_student_t": 0.0018500455254265725,
+          "ratio_abs_dTm_over_dTp": 1.2025193401557874,
+          "M_lin_minus": 3.8071133084591353,
+          "M_lin_plus": 3.8698889499378972,
+          "M_lin_diff": -0.06277564147876191,
           "excess_nonlinear_minus_linear_D_K_minus_D_T": {
-            "mean": 0.001219171231899389,
-            "se": 0.0007542603246886066,
-            "t_stat": 1.6163799049124308,
-            "p_one_sided_student_t": 0.06715240898533414,
+            "mean": 0.0012624475811643017,
+            "se": 0.0007501051562995488,
+            "t_stat": 1.6830274669651155,
+            "p_one_sided_student_t": 0.06025152584553505,
             "n_blocks_positive": 11
           }
         },
         "module103_part4_fractional_attenuation_check": {
           "frac_asym_living_bond_K": 0.10446632606118586,
-          "frac_asym_tangent_linear_bond_T": 0.09237011888030869,
+          "frac_asym_tangent_linear_bond_T": 0.09194894976107816,
           "frac_asym_gain_ratio_G": 0.027257438400636973,
           "bond_exceeds_gain_attenuation_observed": true,
           "nonlinear_exceeds_tangent_linear_observed": true
@@ -1576,8 +1582,8 @@
           "dK_plus": 0.04550685693301715,
           "dc_minus": -0.014663752123112115,
           "dc_plus": 0.011682414952850708,
-          "dT_minus": -0.05633712550328338,
-          "dT_plus": 0.046177556729072734,
+          "dT_minus": -0.05631512019447079,
+          "dT_plus": 0.0461855964499863,
           "dP_liv_minus": -0.01588084391184554,
           "dP_liv_plus": 0.01265175694329602,
           "dP_frz_minus": -0.009444571389040821,
@@ -1607,28 +1613,29 @@
           "p_one_sided_student_t": 0.7232304193273071,
           "p_holm": 0.7232304193273071,
           "significant_at_0p05_holm": false,
-          "note": "Strictly non-circular (uses measured c_wall=(12 P4_w + P5_w)/13, never F(K)); locked as a distinct verdict from H1."
+          "note": "Strictly non-circular (uses measured c_wall=(12 P4_w + P5_w)/13, never F(K)); delta-method Student-t_{n-1} inference is an asymptotic small-sample approximation; locked as a distinct verdict from H1."
         },
         "tangent_linear_dynamical_ablation_Fpp_eq_0": {
-          "D_T_mean": 0.010159568774210648,
-          "D_T_se": 0.0033384951344555113,
-          "t_stat": 3.0431581790720843,
-          "p_one_sided_student_t": 0.005591664883844495,
-          "ratio_abs_dTm_over_dTp": 1.220010964066757,
-          "M_lin_minus": 3.786593350754828,
-          "M_lin_plus": 3.9419105415070894,
-          "M_lin_diff": -0.15531719075226125,
+          "ablation_equation": "dK/dt = eta * R(K) * [c - F_lin(K)] (retains state-dependent mobility R(K); isolates constitutive curvature F''(K) -> 0 alone)",
+          "D_T_mean": 0.010129523744484484,
+          "D_T_se": 0.0033298300514981284,
+          "t_stat": 3.0420542753907505,
+          "p_one_sided_student_t": 0.005602701388947818,
+          "ratio_abs_dTm_over_dTp": 1.219322137702684,
+          "M_lin_minus": 3.7855871257256437,
+          "M_lin_plus": 3.9423344152595936,
+          "M_lin_diff": -0.1567472895339499,
           "excess_nonlinear_minus_linear_D_K_minus_D_T": {
-            "mean": 0.0009624741603416753,
-            "se": 0.001185869333804469,
-            "t_stat": 0.8116190653601739,
-            "p_one_sided_student_t": 0.21711085173690356,
+            "mean": 0.0009925191900678383,
+            "se": 0.0011777147585682562,
+            "t_stat": 0.8427500656223756,
+            "p_one_sided_student_t": 0.20865811004858698,
             "n_blocks_positive": 11
           }
         },
         "module103_part4_fractional_attenuation_check": {
           "frac_asym_living_bond_K": 0.10889470331401552,
-          "frac_asym_tangent_linear_bond_T": 0.09910354841839467,
+          "frac_asym_tangent_linear_bond_T": 0.09882393095475261,
           "frac_asym_gain_ratio_G": 0.02118858203689098,
           "bond_exceeds_gain_attenuation_observed": true,
           "nonlinear_exceeds_tangent_linear_observed": true
@@ -1641,7 +1648,7 @@
           "all_living_stationary": true,
           "sweeps_match": true,
           "D_K_tail16": 0.023364097069858758,
-          "D_T_tail16": 0.021540763423828047,
+          "D_T_tail16": 0.021512309484470915,
           "L0_status": "stationary_alive",
           "Lm_status": "stationary_alive",
           "Lp_status": "stationary_alive"
@@ -1652,7 +1659,7 @@
           "all_living_stationary": true,
           "sweeps_match": true,
           "D_K_tail16": -0.004764975173852104,
-          "D_T_tail16": -0.006513842909933842,
+          "D_T_tail16": -0.006493871944296181,
           "L0_status": "stationary_alive",
           "Lm_status": "stationary_alive",
           "Lp_status": "stationary_alive"
@@ -1663,7 +1670,7 @@
           "all_living_stationary": true,
           "sweeps_match": true,
           "D_K_tail16": -0.002612519212436215,
-          "D_T_tail16": -0.004732787417746076,
+          "D_T_tail16": -0.004663608301499478,
           "L0_status": "stationary_alive",
           "Lm_status": "stationary_alive",
           "Lp_status": "stationary_alive"
@@ -1674,7 +1681,7 @@
           "all_living_stationary": true,
           "sweeps_match": true,
           "D_K_tail16": 0.015720913236581202,
-          "D_T_tail16": 0.014008903525596361,
+          "D_T_tail16": 0.013927124132064428,
           "L0_status": "stationary_alive",
           "Lm_status": "stationary_alive",
           "Lp_status": "stationary_alive"
@@ -1685,7 +1692,7 @@
           "all_living_stationary": true,
           "sweeps_match": true,
           "D_K_tail16": 0.03333894646234015,
-          "D_T_tail16": 0.03118500872674357,
+          "D_T_tail16": 0.031054967395226507,
           "L0_status": "stationary_alive",
           "Lm_status": "stationary_alive",
           "Lp_status": "stationary_alive"
@@ -1696,7 +1703,7 @@
           "all_living_stationary": true,
           "sweeps_match": true,
           "D_K_tail16": 0.003332889089634028,
-          "D_T_tail16": 0.0017439818252891204,
+          "D_T_tail16": 0.0016287058695301226,
           "L0_status": "stationary_alive",
           "Lm_status": "stationary_alive",
           "Lp_status": "stationary_alive"
@@ -1707,7 +1714,7 @@
           "all_living_stationary": true,
           "sweeps_match": true,
           "D_K_tail16": 0.006272545684208319,
-          "D_T_tail16": 0.004602714019894094,
+          "D_T_tail16": 0.004599293951506045,
           "L0_status": "stationary_alive",
           "Lm_status": "stationary_alive",
           "Lp_status": "stationary_alive"
@@ -1718,7 +1725,7 @@
           "all_living_stationary": true,
           "sweeps_match": true,
           "D_K_tail16": 0.0026645788167913853,
-          "D_T_tail16": 0.01445585362190882,
+          "D_T_tail16": 0.014342283503712805,
           "L0_status": "stationary_alive",
           "Lm_status": "stationary_alive",
           "Lp_status": "stationary_alive"
@@ -1729,7 +1736,7 @@
           "all_living_stationary": true,
           "sweeps_match": true,
           "D_K_tail16": 0.014116312889790539,
-          "D_T_tail16": 0.012259104203763416,
+          "D_T_tail16": 0.012202781541061025,
           "L0_status": "stationary_alive",
           "Lm_status": "stationary_alive",
           "Lp_status": "stationary_alive"
@@ -1740,7 +1747,7 @@
           "all_living_stationary": true,
           "sweeps_match": true,
           "D_K_tail16": 1.970680976248751e-05,
-          "D_T_tail16": -0.001965001079946793,
+          "D_T_tail16": -0.0019623018206353926,
           "L0_status": "stationary_alive",
           "Lm_status": "stationary_alive",
           "Lp_status": "stationary_alive"
@@ -1751,7 +1758,7 @@
           "all_living_stationary": true,
           "sweeps_match": true,
           "D_K_tail16": 0.023083169987596408,
-          "D_T_tail16": 0.018286590475958153,
+          "D_T_tail16": 0.018302492524184366,
           "L0_status": "stationary_alive",
           "Lm_status": "stationary_alive",
           "Lp_status": "stationary_alive"
@@ -1762,7 +1769,7 @@
           "all_living_stationary": true,
           "sweeps_match": true,
           "D_K_tail16": 0.018928849554352922,
-          "D_T_tail16": 0.017043536875172904,
+          "D_T_tail16": 0.017104108598488654,
           "L0_status": "stationary_alive",
           "Lm_status": "stationary_alive",
           "Lp_status": "stationary_alive"
@@ -1771,5 +1778,5 @@
     }
   },
   "figure_relpath": "experiments/lattice_physics/figures/fig121_exp_lp103b_cross_group_L4_and_bond_asymmetry.png",
-  "figure_sha256": "b5a5f9e0a48a86f1904074fc7aeb7b25dbb233af1fc850cace92729163b1f58b"
+  "figure_sha256": "4211bbb75d5c248cdd2cab517f243c8b5cff850b31914918f9980c426de2423c"
 }
