@@ -51,7 +51,7 @@ FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, str(REPO_ROOT / "experiments" / "lattice_physics"))
 import exp_lp071d_exact_4diamond_dashen_gross_and_clifford_clr_groups as exp071d  # noqa: E402
-import exp_lp073_native_a4_su5_hmc_tadpole_and_kk_factorization as exp073  # noqa: E402
+import exp_lp073_living_5d_clifford_clr_crystal_slab as exp073  # noqa: E402
 import exp_lp075_two_stage_living_pq_seesaw_and_unquenched_5d_slab as exp075  # noqa: E402
 import exp_lp099a_conditional_top_down_alpha_and_threshold_audit as exp099a  # noqa: E402
 import exp_lp101a_cyclic_su4_mass_kernel_and_precision_court as exp101a  # noqa: E402
