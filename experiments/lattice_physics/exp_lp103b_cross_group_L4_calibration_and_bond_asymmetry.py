@@ -31,16 +31,19 @@ Parts:
               Living PG Cold/Hot, Profile-Frozen Cold, Uniform-Frozen Cold).
         Directly tests the non-perturbative heavy shift A_eq,lat - A_bare against EXP-LP-103A's
         exact 1-loop T_open (zero circularity with shift_4D!) via joint ladder+5D bootstrap resampling,
-        and directly extracts the non-perturbative electroweak-color gap A_MSbar(Chiral N8) - A_MSbar(SU4 N8).
+        and directly extracts the electroweak-color gap (non-perturbative lattice calibration plus
+        shared perturbative 1-loop 4D scheme conversion).
   - B2: Preregistered 12-block paired living-bond asymmetry & non-circular compliance audit at
         L=3, N_5=7, xi=6.5, h=+-0.075 (72 baseline + 40 continuation epochs, fixed 16-epoch primary
         tail + 24-epoch & stationary-only sensitivities, exact matched sweeps across all 9 cloned arms:
-        Living {L_0, L_-, L_+}, Profile-Frozen {F_0, F_-, F_+}, and Dynamical Tangent-Linearized
-        F_lin {L_lin0, L_lin-, L_lin+} where F''=0 identically).
+        Living {L_0, L_-, L_+}, Profile-Frozen {F_0, F_-, F_+}, and Curvature-Only Tangent-Linearized
+        F_lin {T_0, T_-, T_+} with dK/dt = eta * R(K) * [c - F_lin(K)] retaining state-dependent
+        mobility R(K) so ONLY constitutive curvature F''=0 is ablated).
         Strictly separates Primary H1 (direct paired living wall-bond asymmetry 2 K_0 - K_- - K_+ > 0)
         from Secondary H2 (non-circular measured compliance contrast M_- - M_+ > 0 using exact
         c_wall = (12 P_h_wall + P_v_wall)/13 with full shared-baseline ratio-of-means covariance),
-        applying Holm-Bonferroni correction across {H1, H2} using exact Student-t_11.
+        applying Holm-Bonferroni correction across {H1, H2} using Student-t_11 (exact for H1;
+        asymptotic delta-method small-sample approximation for H2).
 """
 
 from __future__ import annotations
@@ -776,10 +779,13 @@ def run_part_b1_cross_group_L4(clr: exp100b.MultiGroupCLRSolver, d103a: dict) ->
             ),
         }
 
-    # Non-perturbative electroweak-color gap on N_5=8, xi=6.0 (Chiral d=4 minus SU(4))
+    # Non-perturbative lattice calibration + shared 1-loop 4D scheme conversion gap on N_5=8, xi=6.0 (Chiral d=4 minus SU(4))
     su4_c = runs["L4_SU4_N8_xi6_Liv_PG_Cold"]["nonpert_calibration"]
     ch_c = runs["L4_Chiral_N8_xi6_Liv_PG_Cold"]["nonpert_calibration"]
     su2_c = runs["L4_SU2_N4_xi6_Liv_PG_Cold"]["nonpert_calibration"]
+    lat_gap_p0 = float(ch_c["from_P0"]["A_eq_4D_lat"] - su4_c["from_P0"]["A_eq_4D_lat"])
+    lat_gap_pf = float(ch_c["from_P0_flow"]["A_eq_4D_lat"] - su4_c["from_P0_flow"]["A_eq_4D_lat"])
+    shared_s4_conv = float(s4_su2 - s4_su4)
     gap_p0 = ch_c["A_MSbar_P0"] - su4_c["A_MSbar_P0"]
     gap_pf = ch_c["A_MSbar_flow"] - su4_c["A_MSbar_flow"]
     gap_se_p0 = math.hypot(ch_c["from_P0"]["se_joint"], su4_c["from_P0"]["se_joint"])
@@ -812,9 +818,18 @@ def run_part_b1_cross_group_L4(clr: exp100b.MultiGroupCLRSolver, d103a: dict) ->
         "nonpert_electroweak_color_gap_N8_xi6": {
             "A_MSbar_Chiral_N8_P0": ch_c["A_MSbar_P0"],
             "A_MSbar_SU4_N8_P0": su4_c["A_MSbar_P0"],
+            "directly_calibrated_lattice_gap_P0": lat_gap_p0,
+            "directly_calibrated_lattice_gap_flow": lat_gap_pf,
+            "shared_1loop_4D_scheme_conversion_s2_minus_s4": shared_s4_conv,
             "gap_P0": gap_p0, "gap_P0_se": gap_se_p0,
             "gap_flow": gap_pf, "gap_flow_se": gap_se_pf,
             "ref_103A_1loop_gap": float(d103a["parts"]["a2_chiral_sp4_clr_and_two_method_openslab_matching"]["conditional_casimir_gap_audit_SU4_N8_xi6"]["living_chiral_gap_A2_minus_A4"]),
+            "classification": (
+                "Non-perturbative lattice calibration with shared perturbative 1-loop 4D scheme conversion "
+                "(gap_MSbar = directly_calibrated_lattice_gap + shared_1loop_4D_scheme_conversion_s2_minus_s4); "
+                "bootstrap SE captures Monte Carlo and 4D ladder statistics only and excludes perturbative "
+                "scheme-conversion systematics."
+            ),
         },
         "note_on_ps_matter_doublets": "All primary B1 calibrations are pure-gauge (kappa_W=0); for Pati-Salam matter, the weak sector carries 8 Dirac-equivalent doublets (including custodial hyperfermions) vs 6 in historical SU(2)-only runs, so leading-hopping kappa_W=0.12 is run only on SU(4) and explicitly labeled.",
     }
@@ -906,27 +921,31 @@ def _run_su4_b2_arm(
                 Kv_n[s] = k if k > K_cut else 0.0
             Kh, Kv = Kh_n, Kv_n
         elif mode == "living_tangent_linear":
-            # Exact dynamical tangent-linearized F_lin(K) = c0 + f0*(K - K0) control (F'' == 0 identically!)
+            # Exact curvature-only tangent-linearized control (P1.2 fix):
+            # dK/dt = eta * R(K) * [c - F_lin(K)], F_lin(K) = c0 + f0 * (K - K0),
+            # retaining the exact state-dependent mobility prefactor R(K) so ONLY constitutive
+            # curvature F''(K) -> 0 is ablated while relaxation kinetics remain identical to living!
             assert lin_params is not None
+            alive_h = Kh > K_cut
+            alive_v = np.array([bool(alive_h[s] and alive_h[s + 1] and Kv[s] > K_cut) for s in range(n_vert)])
             dt = eta_dt / 32.0
             Kh_n = np.zeros(N5, dtype=np.float64)
             for s in range(N5):
-                if Kh[s] <= K_cut:
+                if not alive_h[s]:
                     continue
                 num, den = 12.0 * P4s[s], 12.0
-                if s > 0:
+                if s > 0 and alive_v[s - 1]:
                     num += P5s[s - 1]; den += 1.0
-                if s < n_vert:
+                if s < n_vert and alive_v[s]:
                     num += P5s[s]; den += 1.0
                 c_s = num / den
                 k0 = float(lin_params["Kh0"][s])
                 c0 = float(lin_params["ch0"][s])
                 f0 = float(lin_params["fh0"][s])
-                R0 = float(lin_params["Rh0"][s])
                 k = float(Kh[s])
                 for _ in range(32):
                     F_lin = c0 + f0 * (k - k0)
-                    k = max(0.0, k + dt * R0 * (c_s - F_lin))
+                    k = max(0.0, k + dt * clr.R_fast("SU(4)", k) * (c_s - F_lin))
                 Kh_n[s] = k if k > K_cut else 0.0
             Kv_n = np.zeros(n_vert, dtype=np.float64)
             for s in range(n_vert):
@@ -936,11 +955,10 @@ def _run_su4_b2_arm(
                 k0 = float(lin_params["Kv0"][s])
                 c0 = float(lin_params["cv0"][s])
                 f0 = float(lin_params["fv0"][s])
-                R0 = float(lin_params["Rv0"][s])
                 k = float(Kv[s])
                 for _ in range(32):
                     F_lin = c0 + f0 * (k - k0)
-                    k = max(0.0, k + dt * R0 * (c_v - F_lin))
+                    k = max(0.0, k + dt * clr.R_fast("SU(4)", k) * (c_v - F_lin))
                 Kv_n[s] = k if k > K_cut else 0.0
             Kh, Kv = Kh_n, Kv_n
 
@@ -1032,7 +1050,8 @@ def _run_one_b2_block(clr: exp100b.MultiGroupCLRSolver, block_idx: int) -> dict[
         and abs(exp100b.ols_slope(base_ia[-16:])) <= 0.12
     )
 
-    # Exact tangent-linearization parameters (c0 = F(K0), f0 = F'(K0), R0 = R(K0)) at cloned baseline state!
+    # Exact tangent-linearization parameters (c0 = F(K0), f0 = F'(K0)) at cloned baseline state;
+    # state-dependent mobility R(K) is retained dynamically in _run_su4_b2_arm to isolate F''(K) -> 0 alone.
     def _F_su4(r_eff: float, k: float) -> float:
         return (2.0 * k) / (r_eff * clr.R_fast("SU(4)", k))
 
@@ -1193,9 +1212,14 @@ def _analyze_b2_window(blocks: list[dict], win_key: str, label: str) -> dict[str
             "M_minus": M_minus, "M_plus": M_plus, "delta_M": dM, "delta_M_se": dM_se,
             "t_stat": t_H2, "p_one_sided_student_t": p_H2_1s, "p_holm": p_holm["H2"],
             "significant_at_0p05_holm": bool(p_holm["H2"] < 0.05),
-            "note": "Strictly non-circular (uses measured c_wall=(12 P4_w + P5_w)/13, never F(K)); locked as a distinct verdict from H1.",
+            "note": (
+                "Strictly non-circular (uses measured c_wall=(12 P4_w + P5_w)/13, never F(K)); "
+                "delta-method Student-t_{n-1} inference is an asymptotic small-sample approximation; "
+                "locked as a distinct verdict from H1."
+            ),
         },
         "tangent_linear_dynamical_ablation_Fpp_eq_0": {
+            "ablation_equation": "dK/dt = eta * R(K) * [c - F_lin(K)] (retains state-dependent mobility R(K); isolates constitutive curvature F''(K) -> 0 alone)",
             "D_T_mean": DT_mean, "D_T_se": DT_se, "t_stat": t_DT, "p_one_sided_student_t": p_DT_1s,
             "ratio_abs_dTm_over_dTp": float(abs(np.mean(dTm)) / abs(np.mean(dTp))),
             "M_lin_minus": M_lin_m, "M_lin_plus": M_lin_p, "M_lin_diff": M_lin_m - M_lin_p,
@@ -1303,10 +1327,12 @@ def make_figure(b1: dict, b2: dict) -> None:
     ax.bar(x, d_p0, w, yerr=e_p0, capsize=4, color="#F58518", label="Non-pert L=4 (P₀ hex)")
     ax.bar(x + w, d_pf, w, yerr=e_pf, capsize=4, color="#54A24B", label="Non-pert L=4 (Wilson flow)")
     ax.axhline(0.0, color="black", ls="--", lw=1.1, label="Zero-heavy naive baseline")
+    min_a = min(t_pred + [d - e for d, e in zip(d_p0, e_p0)] + [d - e for d, e in zip(d_pf, e_pf)])
+    ax.set_ylim(min_a * 1.32, 1.4)
     ax.set_xticks(x); ax.set_xticklabels([lbl for lbl, _ in slabs], fontsize=8.5)
     ax.set_ylabel("Heavy KK shift ΔA = A_eq,4D,lat − A_bare")
     ax.set_title("B1: Non-Perturbative L=4 Heavy KK Shift vs 1-Loop T_open")
-    ax.legend(fontsize=7.5, loc="lower right")
+    ax.legend(fontsize=7.4, loc="lower right", framealpha=0.92)
     ax.grid(axis="y", alpha=0.25)
 
     # Panel B: Non-Perturbative A_MSbar Across Living vs Profile-Frozen vs Uniform-Frozen Controls
@@ -1324,18 +1350,19 @@ def make_figure(b1: dict, b2: dict) -> None:
     ax.bar(xg, v_prf, w, color="#72B7B2", label="Profile-Frozen (dK/dt = 0)")
     ax.bar(xg + w, v_uni, w, color="#BAB0AC", label="Uniform-Frozen (dK/dt = 0)")
     for i, vl in enumerate(v_liv):
-        ax.text(i - w, vl + 1.2, f"{vl:.1f}", ha="center", fontsize=8, fontweight="bold")
+        ax.text(i - w, vl + 1.4, f"{vl:.1f}", ha="center", fontsize=8, fontweight="bold")
+    ax.set_ylim(0, max(v_liv + v_prf + v_uni) * 1.32)
     ax.set_xticks(xg); ax.set_xticklabels([g[0] for g in groups], fontsize=8.5)
-    ax.set_ylabel("Non-perturbative A_MSbar (Wilson flow, L=4)")
-    ax.set_title("B1: L=4 Non-Perturbative A_MSbar & Electroweak–Color Gap")
-    ax.legend(fontsize=7.5, loc="upper right")
+    ax.set_ylabel("Calibrated A_MSbar (Wilson flow + 1-loop 4D)")
+    ax.set_title("B1: L=4 Calibrated A_MSbar & Electroweak–Color Gap")
+    ax.legend(fontsize=7.4, loc="upper left", framealpha=0.92)
     ax.grid(axis="y", alpha=0.25)
 
-    # Panel C: Paired 12-Block Direct Living-Bond Asymmetry (Nonlinear vs Tangent-Linear Ablation)
+    # Panel C: Paired 12-Block Direct Living-Bond Asymmetry (Nonlinear vs Curvature-Only Tangent-Linear Ablation)
     ax = axes[1, 0]
     p16 = b2["primary_all12_tail16"]
     m = p16["means"]
-    cats_b = ["Living (F'' > 0)\n|ΔK(−h)| vs |ΔK(+h)|", "Tangent-Lin (F'' = 0)\n|ΔK(−h)| vs |ΔK(+h)|"]
+    cats_b = ["Living (F'' > 0)\n|ΔK(−h)| vs |ΔK(+h)|", "Curvature-Ablated (F''=0, R(K))\n|ΔK(−h)| vs |ΔK(+h)|"]
     xb = np.arange(2)
     wb = 0.32
     neg_v = [abs(m["dK_minus"]), abs(m["dT_minus"])]
@@ -1343,22 +1370,23 @@ def make_figure(b1: dict, b2: dict) -> None:
     ax.bar(xb - wb / 2, neg_v, wb, color="#E45756", label="Pull h = −0.075 (toward cliff)")
     ax.bar(xb + wb / 2, pos_v, wb, color="#4C78A8", label="Push h = +0.075 (away from cliff)")
     for i in range(2):
-        ax.text(i - wb / 2, neg_v[i] + 0.0015, f"{neg_v[i]:.4f}", ha="center", fontsize=8)
-        ax.text(i + wb / 2, pos_v[i] + 0.0015, f"{pos_v[i]:.4f}", ha="center", fontsize=8)
+        ax.text(i - wb / 2, neg_v[i] + 0.0018, f"{neg_v[i]:.4f}", ha="center", fontsize=8)
+        ax.text(i + wb / 2, pos_v[i] + 0.0018, f"{pos_v[i]:.4f}", ha="center", fontsize=8)
+    ax.set_ylim(0, max(neg_v + pos_v) * 1.36)
     ax.set_xticks(xb); ax.set_xticklabels(cats_b, fontsize=8.5)
     ax.set_ylabel("Mean wall bond displacement |ΔK_wall|")
     ax.set_title(
         f"B2 (H1): 12-Block Paired Bond Asymmetry (t₁₁={p16['H1_primary_paired_bond_asymmetry']['t_stat']:.2f}, "
         f"p_Holm={p16['H1_primary_paired_bond_asymmetry']['p_holm']:.4f})"
     )
-    ax.legend(fontsize=7.8, loc="upper right")
+    ax.legend(fontsize=7.6, loc="upper right", framealpha=0.92)
     ax.grid(axis="y", alpha=0.25)
 
     # Panel D: Non-Circular Compliance (H2) & Module 103 Fractional Attenuation (Bond vs Gain)
     ax = axes[1, 1]
     fa = p16["module103_part4_fractional_attenuation_check"]
     h2 = p16["H2_secondary_noncircular_compliance_contrast"]
-    labs_d = ["Living bond\nfrac. asym.", "Tangent-lin bond\nfrac. asym.", "Gain ratio G\nfrac. asym."]
+    labs_d = ["Living bond\nfrac. asym.", "Curvature-ablated\nbond frac. asym.", "Gain ratio G\nfrac. asym."]
     vals_d = [
         100.0 * fa["frac_asym_living_bond_K"],
         100.0 * fa["frac_asym_tangent_linear_bond_T"],
@@ -1367,7 +1395,8 @@ def make_figure(b1: dict, b2: dict) -> None:
     cols_d = ["#E45756", "#F58518", "#4C78A8"]
     ax.bar(np.arange(3), vals_d, width=0.52, color=cols_d)
     for i, vd in enumerate(vals_d):
-        ax.text(i, vd + 0.4, f"{vd:.2f}%", ha="center", fontsize=8.5, fontweight="bold")
+        ax.text(i, vd + 0.45, f"{vd:.2f}%", ha="center", fontsize=8.5, fontweight="bold")
+    ax.set_ylim(min(0.0, min(vals_d) - 1.5), max(vals_d) * 1.30)
     ax.axhline(0.0, color="black", lw=0.9)
     ax.set_xticks(np.arange(3)); ax.set_xticklabels(labs_d, fontsize=8.5)
     ax.set_ylabel("Signed fractional asymmetry (%)")

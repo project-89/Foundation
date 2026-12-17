@@ -30,22 +30,27 @@ living, self-adjusting 5D `CliffordCLR` coupled-oscillator lattice (`dK/dt ≠ 0
      for each `SU(2)`, `4` even Weyl fundamentals for `Sp(4)_h`) and broken gauge Goldstone
      accounting (`15 + 3 - 8 - 1 = 9`, leaving `16 - 9 = 7 = 1 + 6` massive modes);
    - **Exact Single-Scalar Rank-One Vacuum Decomposition (`χ_R`):**
-     `V_χ(x, y) - (-λ v⁴) = λ (x + y - v²)² - 2 λ₂ x y` for `λ = λ₁ + λ₂ > 0, λ₂ < 0`,
+     `V_χ(x, y) - (-λ v⁴) = λ (x + y - v²)² - 2 λ₂ x y` for `λ = λ₁ + λ₂ > 0, λ₂ < 0`
+     (proved in companion theorem `chiRankPotential_exact_decomposition`),
      proving every global minimum on `x, y ≥ 0` is strictly rank-1 (`(v², 0)` or `(0, v²)`)
      with strictly positive radial (`4 λ v²`) and color-triplet (`-2 λ₂ v²`) squared masses
      and ZERO unwanted flat directions (contrasting Module 102's cyclic `M4b` corner vacuum);
    - **Exact LR-Symmetric Pair (`χ_L ⊕ χ_R`) Global Sufficient Condition:**
-     under `a + min 0 b - (|c| + |d|)/2 > 2 λ`, proves `V_LR ≥ -λ v⁴` globally with exact
-     spontaneous LR breaking to the two disconnected rank-1 vacua and strictly positive
-     cross-sector masses `(a - 2λ) v² > 0` and `(a + b - 2λ) v² > 0`.
+     under `a + min 0 b - (|c| + |d|)/2 > 2 λ`, proves `V_LR ≥ -λ v⁴` globally with strictly
+     positive cross-sector masses `(a - 2λ) v² > 0` and `(a + b - 2λ) v² > 0` (and full
+     equality characterization to the two disconnected rank-1 vacua in companion theorem
+     `chiLR_sufficient_global_spontaneous_lr_breaking`).
 
 2. **Part 2 (`chiral_block_trace_unequal_weinberg_and_casimir_gap_law`, `.mathematics`):**
-   - Exact `4 × 4` block-diagonal chiral Dirac link trace identity
-     `(1/4) tr(fromBlocks qL 0 0 qR) = (1/2) ((1/2) tr qL + (1/2) tr qR)`, halving each `SU(2)`
-     block's bare Wilson coupling (`β_eff = K / 2`) and equalizing `C_G(eff) = (1/2) C_G(SU(2)) = C_G(SU(4))`
-     universally across every 4D lattice substrate `G ∈ {A_4, Z^4, D_4}`;
-   - Independent-block Haar variance algebra `E[u²] = 1/8` fixing the `R'(0) = 1/2` source factor
-     `4 K u = 2 K c_L + 2 K c_R` (factorizing the single-link Boltzmann weight into `SU(2)_L × SU(2)_R`);
+   - Exact `4 × 4` block-diagonal real-matrix chiral trace identity
+     `(1/4) tr(fromBlocks qL 0 0 qR) = (1/2) ((1/2) tr qL + (1/2) tr qR)` for
+     `qL, qR : Matrix (Fin 2) (Fin 2) ℝ`, halving each `SU(2)` block's bare Wilson coupling
+     (`β_eff = K / 2`) and equalizing `C_G(eff) = (1/2) C_G(SU(2)) = C_G(SU(4))` universally
+     across every 4D lattice substrate `G ∈ {A_4, Z^4, D_4}`;
+   - Independent-block Haar variance arithmetic (assuming independent-block Haar second-moment
+     inputs `E[c_L²] = E[c_R²] = 1/4, E[c_L c_R] = 0`, verified numerically in `EXP-LP-103A`)
+     giving `E[u²] = 1/8` and fixing the `R'(0) = 1/2` source factor `4 K u = 2 K c_L + 2 K c_R`
+     (factorizing the single-link Boltzmann weight into `SU(2)_L × SU(2)_R`);
    - Exact unequal-weak Pati–Salam Weinberg matching `s_W² = A_L / (A_L + A_R + (2/3) A_4)` and
      equal-weak `3/8` monotonicity `s_W² = 3/8 + (3/8)(A_2 - A_4)/(3 A_2 + A_4)` (including
      `2 A_4 < A_2 → 3/7 < s_W²`);
@@ -382,8 +387,10 @@ theorem chiLR_sufficient_global_spontaneous_lr_breaking
 /-- **Part 1 Headline Theorem (`.mathematics`):**
 Direct Pati–Salam `SU(4)_C × SU(2)_L × SU(2)_R × Sp(4)_h` 1-loop beta accounting (AF for `χ_R`
 and `χ_L ⊕ χ_R`, loss of `SU(2)_R` AF for `Δ_R`), ordinary perturbative & Witten anomaly clearance,
-exact rank-1 single-scalar (`χ_R`) global minimum with positive masses and zero flat directions,
-and exact LR-symmetric (`χ_L ⊕ χ_R`) global spontaneous LR-breaking condition. -/
+exact rank-1 single-scalar (`χ_R`) global minimum with positive masses and zero flat directions
+(via companion decomposition `chiRankPotential_exact_decomposition`), and exact LR-symmetric
+(`χ_L ⊕ χ_R`) global lower bound with positive cross-sector masses (with full equality
+characterization in companion theorem `chiLR_sufficient_global_spontaneous_lr_breaking`). -/
 theorem direct_pati_salam_betas_anomalies_and_rank_one_vacuum_law :
     (psBeta4ChiR = -(31 : ℚ) / 3 ∧ psBeta2LChiR = -2 ∧ psBeta2RChiR = -(4 : ℚ) / 3 ∧ psBetaHBase = -(29 : ℚ) / 3) ∧
     (psBeta4LRChi = -10 ∧ psBeta2LLRChi = -(4 : ℚ) / 3 ∧ psBeta2RLRChi = -(4 : ℚ) / 3) ∧
@@ -580,9 +587,11 @@ theorem conditional_same_profile_radiative_casimir_gap
     linarith
 
 /-- **Part 2 Headline Theorem (`.mathematics`):**
-Unified `d = 4` chiral block-trace halving & substrate-universal `C_G` equalization, independent-block
-Haar variance source factorization, unequal-weak Pati–Salam Weinberg matching & `3/8` monotonicity,
-and exact conditional same-profile radiative Casimir gap (`A_2 - A_4 > shift4D_SU2 - shift4D_SU4 > 0`). -/
+Unified `d = 4` real-matrix chiral block-trace halving & substrate-universal `C_G` equalization,
+independent-block Haar variance arithmetic (assuming independent-block second-moment inputs
+`E[c_L²] = E[c_R²] = 1/4, E[c_L c_R] = 0`) and source factorization, unequal-weak Pati–Salam
+Weinberg matching & `3/8` monotonicity, and exact conditional same-profile radiative Casimir gap
+(`A_2 - A_4 > shift4D_SU2 - shift4D_SU4 > 0`). -/
 theorem chiral_block_trace_unequal_weinberg_and_casimir_gap_law :
     (∀ (G : LatticeSubstrateGeom) (K : ℝ) (qL qR : Matrix (Fin 2) (Fin 2) ℝ),
       chiralBlockNormTrace qL qR = ((qL.trace / 2) + (qR.trace / 2)) / 2 ∧
@@ -1145,7 +1154,7 @@ def substrateWallCurvature (S : SubstrateSpec) (P : TwoStageLivingUnquenchedSlab
 /-- **Part 5 Headline Theorem (`.rooted`, `eft_interface_bridged`):**
     Wires Rung 0 `SubstrateSpec S` (`r_4D = 5, r_5D = 7`) and Module 79's living unquenched
     `CliffordCLR` slab `P` directly to:
-    (1) Module 79's living wall/bulk/vertical ordering & `HasDerivAt = 0` equilibrium stationarity;
+    (1) Module 79's living wall/bulk/vertical and unquenched-vs-quenched coupling ordering;
     (2) exact wall fixed-point alignment `eqAlignmentU1 (r_5D - 1) P.KWallU1Unq = cHorizWall P.P4Unq P.P5Unq`
         discharged directly from `P.h_eq_WallU1Unq`;
     (3) exact kernel-certified first & second derivatives `HasDerivAt` and strict positivity
@@ -1226,8 +1235,10 @@ theorem canonical_living_direct_ps_compliance_two_curvature_bridge
     exact ⟨h.2.2.2.2.1.1, h.2.2.2.2.1.2, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
 
 /-- Constructive non-vacuous witness instantiating `LivingComplianceTwoCurvatureBridgePackage`
-    directly on Module 79's canonical unquenched 5D living slab with explicit displaced wall
-    couplings `(K₀/2, 3K₀/2, 2K₀)` and conditional local plaquette jet witness `(p = f_W/2, q = -f_W)`. -/
+    directly on Module 79's canonical unquenched 5D living slab with explicit physical displaced wall
+    couplings `(K₀/2, 3K₀/2, 7K₀/4)` (so all displaced equilibrium alignments remain strictly in `(0, 1)`,
+    since `F(7K₀/4) ≈ 0.9434 < 1` at Module 79's `K₀ ≈ 1.1156`) and conditional local plaquette jet
+    witness `(p = f_W/2, q = -f_W)`. -/
 theorem canonical_living_direct_ps_compliance_two_curvature_instantiation :
     ∃ (S : SubstrateSpec) (P : TwoStageLivingUnquenchedSlabPackage S)
       (B : LivingComplianceTwoCurvatureBridgePackage S P),
@@ -1251,7 +1262,7 @@ theorem canonical_living_direct_ps_compliance_two_curvature_instantiation :
   let B : LivingComplianceTwoCurvatureBridgePackage S P :=
     { K_neg := P.KWallU1Unq / 2
       K_pos := (3 / 2) * P.KWallU1Unq
-      K_pos2 := 2 * P.KWallU1Unq
+      K_pos2 := (7 / 4) * P.KWallU1Unq
       h_Kneg_pos := by linarith
       h_Kneg_lt_Kw := by linarith
       h_Kw_lt_Kpos := by linarith
@@ -1278,7 +1289,7 @@ def node_direct_pati_salam_betas_anomalies_and_rank_one_vacuum_law : NodeMeta :=
     imports := [
       "IMPORTED: Mathlib.{norm_num, ring, linarith, nlinarith, abs_mul, min_le_left, min_le_right}",
       "MODEL: exact 1-loop rational betas for Direct Pati-Salam SU(4)_C x SU(2)_L x SU(2)_R x Sp(4)_h across breaking sectors chi_R=(4,1,2), chi_L+chi_R, and Delta_R=(10,1,3); anomaly/Goldstone counts; singular-value scalar potential chiRankPotential and full LR-symmetric chiLRPotential",
-      "SCOPE: proves directly in the registered headline (1) exact 1-loop betas (-31/3,-2,-4/3,-29/3) for chi_R, (-10,-4/3,-4/3,-29/3) for chi_L+chi_R, and (-23/3,-2,+14/3,-29/3) for Delta_R (loss of SU(2)_R AF); (2) exact cubic and Witten-even anomaly multiplicities plus 9 eaten Goldstones; (3) exact single-scalar chi_R rank-1 global minimum characterization V - (-lam v^4) = lam (x+y-v^2)^2 - 2 lam2 x y with strictly positive radial and color-triplet masses and zero unwanted flat modes; and (4) exact LR-symmetric sufficient global stability inequality a + min(0,b) - (|c|+|d|)/2 > 2 lam forcing spontaneous LR breaking with positive cross-sector masses. HARD BOUNDARY: breaking-sector and ordinary perturbative/Witten anomaly mathematics only; elementary-fermion Yukawa portals, quark-lepton mass splitting, dim-5 baryon/meson operators, and cosmological LR domain walls remain open physics obligations audited in EXP-LP-103A"
+      "SCOPE: proves directly in the registered headline (1) exact 1-loop betas (-31/3,-2,-4/3,-29/3) for chi_R, (-10,-4/3,-4/3,-29/3) for chi_L+chi_R, and (-23/3,-2,+14/3,-29/3) for Delta_R (loss of SU(2)_R AF); (2) exact cubic and Witten-even anomaly multiplicities plus 9 eaten Goldstones; (3) exact single-scalar chi_R rank-1 global minimum iff characterization with strictly positive radial and color-triplet masses and zero unwanted flat modes (with explicit algebraic completion-of-squares in companion theorem chiRankPotential_exact_decomposition); and (4) exact LR-symmetric sufficient global lower bound a + min(0,b) - (|c|+|d|)/2 > 2 lam with positive cross-sector masses (and full equality characterization to the two disconnected rank-1 vacua in companion theorem chiLR_sufficient_global_spontaneous_lr_breaking). HARD BOUNDARY: breaking-sector and ordinary perturbative/Witten anomaly mathematics only; elementary-fermion Yukawa portals, quark-lepton mass splitting, dim-5 baryon/meson operators, and cosmological LR domain walls remain open physics obligations audited in EXP-LP-103A"
     ],
     title := "PART 1 (MOD 103) — DIRECT PATI–SALAM 1-LOOP BETAS, ANOMALIES & EXACT RANK-ONE VACUUM STABILITY",
     paper := "Foundation/Rung2_Matter_3D/LivingDirectPatiSalamRadiativeSplittingAndTwoCurvatureAsymmetry.lean (Module 103, Part 1)" }
@@ -1287,9 +1298,9 @@ def node_chiral_block_trace_unequal_weinberg_and_casimir_gap_law : NodeMeta :=
   { decl := ``chiral_block_trace_unequal_weinberg_and_casimir_gap_law,
     rung := 2, kind := .proven, root := .mathematics,
     imports := [
-      "IMPORTED: Mod101.{LatticeSubstrateGeom, substrateCG}, Mathlib.{Matrix.fromBlocks, Matrix.trace_fromBlocks, field_simp, ring, positivity}",
-      "MODEL: 4x4 block-diagonal chiral trace chiralBlockNormTrace, unequal-weak Pati-Salam mixing psSin2ThetaW, and generic 4D 1-loop matching shift4DLatticeMSbar",
-      "SCOPE: proves directly in the registered headline (1) exact block-diagonal trace halving (1/4) tr(diag(qL,qR)) = (1/2)((1/2)tr qL + (1/2)tr qR) and substrate-universal C_G equalization (1/2) C_G(SU(2)) = C_G(SU(4)) on every 4D lattice G; (2) independent-block Haar variance E[u^2] = 1/8 fixing the R'(0)=1/2 source factorization 4 K u = 2 K cL + 2 K cR; (3) exact unequal-weak Pati-Salam mixing s_W^2 = A_L/(A_L+A_R+(2/3)A_4), equal-weak 3/8 monotonicity, and 2 A_4 < A_2 => 3/7 < s_W^2; and (4) exact conditional same-profile radiative Casimir gap T_2 = (1/2) T_4 - (1/10) T_{4,tad}, ordering shift4D(SU(4)) < shift4D(Sp(4)) < shift4D(SU(2)) < 0, and A_2 - A_4 > 4 pi ((9/8) kappa1 + 2 kBF) > 0 at equal bare coupling when T_4, T_{4,tad} < 0. HARD BOUNDARY: shared chiral bond is a declared constitutive hypothesis and the Casimir gap is conditional on equal bare coupling and negative SU(4) heavy shifts; independently living profiles, Z^4/A_4 Monte Carlo couplings, and full 2-loop RG precision closure are audited in EXP-LP-103A/B"
+      "IMPORTED: Mod101.{LatticeSubstrateGeom, substrateCG}, Mathlib.{Matrix.fromBlocks, Matrix.trace, Fintype.sum_sum_type, field_simp, ring, positivity}",
+      "MODEL: real 4x4 block-diagonal chiral trace chiralBlockNormTrace over Matrix (Fin 2) (Fin 2) R, unequal-weak Pati-Salam mixing psSin2ThetaW, and generic 4D 1-loop matching shift4DLatticeMSbar",
+      "SCOPE: proves directly in the registered headline (1) exact real-matrix block-diagonal trace halving (1/4) tr(diag(qL,qR)) = (1/2)((1/2)tr qL + (1/2)tr qR) and substrate-universal C_G equalization (1/2) C_G(SU(2)) = C_G(SU(4)) on every 4D lattice G; (2) independent-block Haar variance arithmetic (assuming independent-block second-moment inputs E[cL^2]=E[cR^2]=1/4, E[cL cR]=0) fixing E[u^2]=1/8 and the R'(0)=1/2 source factorization 4 K u = 2 K cL + 2 K cR; (3) exact unequal-weak Pati-Salam mixing s_W^2 = A_L/(A_L+A_R+(2/3)A_4), equal-weak 3/8 monotonicity, and 2 A_4 < A_2 => 3/7 < s_W^2; and (4) exact conditional same-profile radiative Casimir gap T_2 = (1/2) T_4 - (1/10) T_{4,tad}, ordering shift4D(SU(4)) < shift4D(Sp(4)) < shift4D(SU(2)) < 0, and A_2 - A_4 > 4 pi ((9/8) kappa1 + 2 kBF) > 0 at equal bare coupling when T_4, T_{4,tad} < 0. HARD BOUNDARY: shared chiral bond is a declared constitutive hypothesis, Haar moments are assumed inputs (verified numerically in EXP-LP-103A), and the Casimir gap is conditional on equal bare coupling and negative SU(4) heavy shifts; independently living profiles, Z^4/A_4 Monte Carlo couplings, and full 2-loop RG precision closure are audited in EXP-LP-103A/B"
     ],
     title := "PART 2 (MOD 103) — CHIRAL BLOCK-TRACE NORMALIZATION, UNEQUAL WEINBERG MATCHING & CONDITIONAL CASIMIR GAP",
     paper := "Foundation/Rung2_Matter_3D/LivingDirectPatiSalamRadiativeSplittingAndTwoCurvatureAsymmetry.lean (Module 103, Part 2)" }

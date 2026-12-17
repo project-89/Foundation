@@ -1277,9 +1277,12 @@ def _build_blind_direct_ps_catalogue(
         m1 = _eval_heavy_magnetic_strip_sun(ev_o[1:], C_A=C_A, C_F=C_F, L1_list=(16, 24), M34=10, M12=16)
         return float(rec["inv_alpha_bare"]) + s4 + m1["T_total"]
 
-    # Cache exact A_MSbar for all stationary cutoff-eligible SU(4) & SU(2) slabs
-    su4_cache = {}
-    su2_cache = {}
+    # Cache exact A_MSbar for all stationary cutoff-eligible PRIMARY UNQUENCHED (kappa_W=0.12) SU(4) & SU(2) slabs,
+    # strictly segregating quenched (kappa_W=0) controls and rejecting duplicate primary keys (P1.1).
+    su4_cache: dict[tuple[int, float], tuple[str, float]] = {}
+    su2_cache: dict[tuple[int, float], tuple[str, float]] = {}
+    quenched_su4_cache: dict[tuple[int, float], tuple[str, float]] = {}
+    quenched_su2_cache: dict[tuple[int, float], tuple[str, float]] = {}
     for tag, rec in scans.items():
         if rec.get("stationarity_status") != "stationary_alive":
             continue
@@ -1287,13 +1290,38 @@ def _build_blind_direct_ps_catalogue(
             continue
         if tag.endswith("_s2"):
             continue
-        if rec["group"] == "SU(4)" and rec["xi_geom"] <= rec["N5"]:
-            su4_cache[(rec["N5"], float(rec["xi_geom"]))] = (tag, _exact_msbar_from_rec(rec, 4.0, 15.0 / 8.0, s4_su4))
-        elif rec["group"] == "SU(2)" and rec["xi_geom"] <= rec["N5"]:
-            su2_cache[(rec["N5"], float(rec["xi_geom"]))] = (tag, _exact_msbar_from_rec(rec, 2.0, 0.75, s4_su2))
+        if rec["xi_geom"] > rec["N5"]:
+            continue
+        key = (int(rec["N5"]), float(rec["xi_geom"]))
+        kw = float(rec.get("kappa_W", 0.0))
+        is_quenched = bool(tag.endswith("_Quench") or kw == 0.0)
+        if rec["group"] == "SU(4)":
+            val = (tag, _exact_msbar_from_rec(rec, 4.0, 15.0 / 8.0, s4_su4))
+            if is_quenched:
+                if key in quenched_su4_cache:
+                    raise RuntimeError(f"Duplicate quenched SU(4) key {key}: {quenched_su4_cache[key][0]} vs {tag}")
+                quenched_su4_cache[key] = val
+            elif abs(kw - 0.12) < 1e-12:
+                if key in su4_cache:
+                    raise RuntimeError(f"Duplicate primary unquenched SU(4) key {key}: {su4_cache[key][0]} vs {tag}")
+                su4_cache[key] = val
+            else:
+                raise RuntimeError(f"Unclassified SU(4) matter prescription kappa_W={kw} for {tag}")
+        elif rec["group"] == "SU(2)":
+            val = (tag, _exact_msbar_from_rec(rec, 2.0, 0.75, s4_su2))
+            if is_quenched:
+                if key in quenched_su2_cache:
+                    raise RuntimeError(f"Duplicate quenched SU(2) key {key}: {quenched_su2_cache[key][0]} vs {tag}")
+                quenched_su2_cache[key] = val
+            elif abs(kw - 0.12) < 1e-12:
+                if key in su2_cache:
+                    raise RuntimeError(f"Duplicate primary unquenched SU(2) key {key}: {su2_cache[key][0]} vs {tag}")
+                su2_cache[key] = val
+            else:
+                raise RuntimeError(f"Unclassified SU(2) matter prescription kappa_W={kw} for {tag}")
 
-    # Cache chiral d=4 slabs (using M1 exact open-slab from A2!)
-    chiral_cache = {}
+    # Cache chiral d=4 slabs (pure-gauge living two-field L=3 slabs using M1 exact open-slab from A2; reject duplicates!)
+    chiral_cache: dict[tuple[int, float], tuple[str, float]] = {}
     for nm, rec in a2["two_field_living_chiral_slabs_L3"].items():
         if nm.endswith("_Hot") or rec["stationarity_status"] != "stationary_alive":
             continue
@@ -1301,11 +1329,14 @@ def _build_blind_direct_ps_catalogue(
             A2_ms = float(a2["two_method_su2_openslab_M12"]["by_slab"][nm]["A_MSbar_SU2"])
         else:
             A2_ms = _exact_msbar_from_rec(rec, 2.0, 0.75, s4_su2)
-        chiral_cache[(rec["N5"], float(rec["xi_geom"]))] = (nm, A2_ms)
+        key = (int(rec["N5"]), float(rec["xi_geom"]))
+        if key in chiral_cache:
+            raise RuntimeError(f"Duplicate chiral primary key {key}: {chiral_cache[key][0]} vs {nm}")
+        chiral_cache[key] = (nm, A2_ms)
 
-    # 1. Primary blind cutoff-eligible catalogue (xi <= N5 for ALL gauge factors!)
+    # 1. Primary blind cutoff-eligible catalogue (xi <= N5 for ALL gauge factors; strictly unquenched native slabs)
     blind_rows = []
-    # Arm 1: Equal-N5 native fundamental SU(4) + SU(2)
+    # Arm 1: Equal-N5 native fundamental SU(4) + SU(2) (both unquenched kappa_W=0.12)
     for key in sorted(set(su4_cache.keys()) & set(su2_cache.keys())):
         N5, xi = key
         t4, A4 = su4_cache[key]
@@ -1316,11 +1347,13 @@ def _build_blind_direct_ps_catalogue(
                 blind_rows.append({
                     "arm": "native_equal_N5_fundamental",
                     "model": model_nm, "N5_SU4": N5, "N5_SU2": N5, "xi_geom": xi,
-                    "source_SU4": t4, "source_SU2": t2, "uv_cutoff_safe": True,
+                    "source_SU4": t4, "source_SU2": t2,
+                    "matter_prescription": "SU4_kappaW_0p12__SU2_kappaW_0p12_historical_6doublets",
+                    "uv_cutoff_safe": True,
                     **res,
                 })
 
-    # Arm 2: Equal-N5 unified d=4 chiral SU(2)_L x SU(2)_R + SU(4)
+    # Arm 2: Equal-N5 unified d=4 chiral SU(2)_L x SU(2)_R (pure-gauge L=3 living) + SU(4) (kappa_W=0.12)
     for key in sorted(set(su4_cache.keys()) & set(chiral_cache.keys())):
         N5, xi = key
         t4, A4 = su4_cache[key]
@@ -1331,9 +1364,37 @@ def _build_blind_direct_ps_catalogue(
                 blind_rows.append({
                     "arm": "chiral_d4_equal_N5_two_field",
                     "model": model_nm, "N5_SU4": N5, "N5_SU2": N5, "xi_geom": xi,
-                    "source_SU4": t4, "source_SU2": t2, "uv_cutoff_safe": True,
+                    "source_SU4": t4, "source_SU2": t2,
+                    "matter_prescription": "SU4_kappaW_0p12__Chiral_d4_pure_gauge_kappaW_0",
+                    "uv_cutoff_safe": True,
                     **res,
                 })
+
+    # 1b. Explicitly segregated quenched (kappa_W=0) controls (NEVER overwrite primary rows)
+    quenched_controls = []
+    for key, (t4q, A4q) in sorted(quenched_su4_cache.items()):
+        if key in su2_cache:
+            t2p, A2p = su2_cache[key]
+            res = _run_patisalam_2loop_clean(b_chiR, B_chiR, b_ir, B_ir, b_sm, B_sm, A4q, A2p, A2p, A4q, 0.0, 4.0)
+            quenched_controls.append({
+                "arm": "segregated_quenched_SU4_ctrl", "model": "PS_chiR",
+                "N5": key[0], "xi_geom": key[1], "source_SU4": t4q, "source_SU2": t2p, **res,
+            })
+        if key in chiral_cache:
+            t2c, A2c = chiral_cache[key]
+            res = _run_patisalam_2loop_clean(b_chiR, B_chiR, b_ir, B_ir, b_sm, B_sm, A4q, A2c, A2c, A4q, 0.0, 4.0)
+            quenched_controls.append({
+                "arm": "segregated_quenched_SU4_with_chiral_ctrl", "model": "PS_chiR",
+                "N5": key[0], "xi_geom": key[1], "source_SU4": t4q, "source_SU2": t2c, **res,
+            })
+    for key, (t2q, A2q) in sorted(quenched_su2_cache.items()):
+        if key in su4_cache:
+            t4p, A4p = su4_cache[key]
+            res = _run_patisalam_2loop_clean(b_chiR, B_chiR, b_ir, B_ir, b_sm, B_sm, A4p, A2q, A2q, A4p, 0.0, 4.0)
+            quenched_controls.append({
+                "arm": "segregated_quenched_SU2_ctrl", "model": "PS_chiR",
+                "N5": key[0], "xi_geom": key[1], "source_SU4": t4p, "source_SU2": t2q, **res,
+            })
 
     # 2. Explicitly segregated mechanism controls (thin-slab N5(2) in {3,4} at xi=6 > N5, plus equal-coupling control)
     A4_n8 = float(a2["conditional_casimir_gap_audit_SU4_N8_xi6"]["A4_MSbar_N8"])
@@ -1355,7 +1416,43 @@ def _build_blind_direct_ps_catalogue(
             "uv_cutoff_safe_unified_xi": safe, **res,
         })
 
-    return {"blind_cutoff_eligible_rows": blind_rows, "segregated_mechanism_controls": mech_controls}
+    # 3. Clean counterfactual replay on every primary blind row with A_L = A_R = A_4 (retaining A_4, A_h=A_4, model, t_br)
+    eq_counterfactual_rows = []
+    model_betas = {"PS_chiR": (b_chiR, B_chiR), "PS_chiL_chiR": (b_LR, B_LR)}
+    for r in blind_rows:
+        A4_row = float(r["A_uv_4_L_R_h"][0])
+        Ah_row = float(r["A_uv_4_L_R_h"][3])
+        b_u, B_u = model_betas[r["model"]]
+        res_eq = _run_patisalam_2loop_clean(b_u, B_u, b_ir, B_ir, b_sm, B_sm, A4_row, A4_row, A4_row, Ah_row, float(r["t_break"]), 4.0)
+        eq_counterfactual_rows.append({
+            "arm": r["arm"], "model": r["model"], "N5": r["N5_SU4"], "xi_geom": r["xi_geom"],
+            "t_break": r["t_break"], "source_SU4": r["source_SU4"], "source_SU2_replaced": r["source_SU2"],
+            **res_eq,
+        })
+
+    prescription_audit = {
+        "duplicate_primary_keys_rejected": True,
+        "primary_su4_tags": sorted(v[0] for v in su4_cache.values()),
+        "primary_su2_tags": sorted(v[0] for v in su2_cache.values()),
+        "primary_chiral_tags": sorted(v[0] for v in chiral_cache.values()),
+        "segregated_quenched_tags": sorted(
+            [v[0] for v in quenched_su4_cache.values()] + [v[0] for v in quenched_su2_cache.values()]
+        ),
+        "historical_su2_doublet_note": (
+            "Native EXP-LP-100B unquenched (kappa_W=0.12) SU(2) slabs used the historical 3-generation "
+            "N_f=6 Dirac-equivalent doublet approximation (omitting the 2 custodial hyperfermion Dirac-equivalent "
+            "doublets that bring Direct Pati-Salam weak matter to 8 doublets); chiral_d4_equal_N5_two_field "
+            "uses pure-gauge (kappa_W=0) two-field living L=3 chiral slabs paired with unquenched SU(4) slabs."
+        ),
+    }
+
+    return {
+        "blind_cutoff_eligible_rows": blind_rows,
+        "equalized_weak_color_counterfactual_rows": eq_counterfactual_rows,
+        "segregated_quenched_controls": quenched_controls,
+        "segregated_mechanism_controls": mech_controls,
+        "matter_prescription_audit": prescription_audit,
+    }
 
 
 def run_part_a3_blind_court_and_diagnostics(d100b: dict, a1: dict, a2: dict) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -1401,28 +1498,75 @@ def run_part_a3_blind_court_and_diagnostics(d100b: dict, a1: dict, a2: dict) -> 
         s2 = float(m["s2_5f_PDG_Eq10p27"])
         als = float(m["alpha_s_5f_top_decoupled"])
         a0 = float(m["alpha_OS_inv_0_measured_had5_arm"])
+        pass_s2 = bool(abs(s2 - ext["sin2_thetaW_MSbar_MZ_5f"]) <= ext["sin2_thetaW_tol_theory"])
+        pass_als = bool(abs(als - ext["alpha_s_MZ_5f"]) <= ext["alpha_s_tol_theory"])
+        pass_a0 = bool(abs(a0 - ext["inv_alpha_OS_0"]) <= ext["inv_alpha_0_tol_theory"])
         return {
             "sin2_thetaW_5f": s2, "alpha_s_5f": als, "inv_alpha_OS_0": a0,
             "err_sin2_thetaW": s2 - ext["sin2_thetaW_MSbar_MZ_5f"],
             "err_alpha_s": als - ext["alpha_s_MZ_5f"],
             "err_inv_alpha_0": a0 - ext["inv_alpha_OS_0"],
-            "within_all3_tol": bool(
-                abs(s2 - ext["sin2_thetaW_MSbar_MZ_5f"]) <= ext["sin2_thetaW_tol_theory"]
-                and abs(als - ext["alpha_s_MZ_5f"]) <= ext["alpha_s_tol_theory"]
-                and abs(a0 - ext["inv_alpha_OS_0"]) <= ext["inv_alpha_0_tol_theory"]
-            ),
+            "pass_sin2_thetaW": pass_s2,
+            "pass_alpha_s": pass_als,
+            "pass_inv_alpha_0": pass_a0,
+            "within_all3_tol": bool(pass_s2 and pass_als and pass_a0),
         }
 
     pdg_blind = []
     n_blind_pass = 0
+    locked_s2_pass = 0
+    locked_als_pass = 0
+    locked_a0_pass = 0
+    chiral_gaps = []
+    native_gaps = []
     for r in cat_orig["blind_cutoff_eligible_rows"]:
         ev = _eval_pdg(r["A_IR_6f_clean"]) if r["valid"] else None
-        if ev and ev["within_all3_tol"]:
-            n_blind_pass += 1
+        if ev:
+            if ev["within_all3_tol"]:
+                n_blind_pass += 1
+            if ev["pass_sin2_thetaW"]:
+                locked_s2_pass += 1
+            if ev["pass_alpha_s"]:
+                locked_als_pass += 1
+            if ev["pass_inv_alpha_0"]:
+                locked_a0_pass += 1
+        gap_val = float(r["A_uv_4_L_R_h"][1] - r["A_uv_4_L_R_h"][0])
+        if r["arm"] == "chiral_d4_equal_N5_two_field":
+            chiral_gaps.append(gap_val)
+        elif r["arm"] == "native_equal_N5_fundamental":
+            native_gaps.append(gap_val)
         pdg_blind.append({
             "arm": r["arm"], "model": r["model"], "N5": r["N5_SU4"], "xi_geom": r["xi_geom"],
+            "source_SU4": r["source_SU4"], "source_SU2": r["source_SU2"],
             "t_break": r.get("t_break"), "valid": r["valid"], "A_uv_4_L_R_h": r.get("A_uv_4_L_R_h"),
+            "A2_minus_A4": gap_val,
             "t_hc": r.get("t_hc"), "pdg_eval": ev,
+        })
+
+    # Counterfactual A_L = A_R = A_4 evaluation (isolates radiative gap vs independent strong-coupling/hypercolor mismatch!)
+    eq_cf_s2_pass = 0
+    eq_cf_als_pass = 0
+    eq_cf_a0_pass = 0
+    eq_cf_joint_pass = 0
+    for r in cat_orig["equalized_weak_color_counterfactual_rows"]:
+        ev = _eval_pdg(r["A_IR_6f_clean"]) if r["valid"] else None
+        if ev:
+            if ev["pass_sin2_thetaW"]:
+                eq_cf_s2_pass += 1
+            if ev["pass_alpha_s"]:
+                eq_cf_als_pass += 1
+            if ev["pass_inv_alpha_0"]:
+                eq_cf_a0_pass += 1
+            if ev["within_all3_tol"]:
+                eq_cf_joint_pass += 1
+
+    pdg_quenched = []
+    for r in cat_orig["segregated_quenched_controls"]:
+        ev = _eval_pdg(r["A_IR_6f_clean"]) if r["valid"] else None
+        pdg_quenched.append({
+            "arm": r["arm"], "N5": r["N5"], "xi_geom": r["xi_geom"],
+            "source_SU4": r["source_SU4"], "source_SU2": r["source_SU2"],
+            "valid": r["valid"], "A_uv_4_L_R_h": r.get("A_uv_4_L_R_h"), "pdg_eval": ev,
         })
 
     pdg_mech = []
@@ -1432,6 +1576,37 @@ def run_part_a3_blind_court_and_diagnostics(d100b: dict, a1: dict, a2: dict) -> 
             "arm": r["arm"], "N5_SU2_desc": r["N5_SU2_desc"], "valid": r["valid"],
             "A_uv_4_L_R_h": r.get("A_uv_4_L_R_h"), "t_hc": r.get("t_hc"), "pdg_eval": ev,
         })
+
+    chiral_gap_min = float(min(chiral_gaps))
+    chiral_gap_max = float(max(chiral_gaps))
+    native_gap_min = float(min(native_gaps))
+    native_gap_max = float(max(native_gaps))
+    failure_decomp = {
+        "n_primary_blind_rows": len(pdg_blind),
+        "chiral_arm_A2_minus_A4_range": [chiral_gap_min, chiral_gap_max],
+        "native_arm_A2_minus_A4_range": [native_gap_min, native_gap_max],
+        "locked_primary_catalogue_pass_counts": {
+            "sin2_thetaW": locked_s2_pass,
+            "alpha_s": locked_als_pass,
+            "inv_alpha_0": locked_a0_pass,
+            "joint_all3": n_blind_pass,
+        },
+        "equalized_AL_AR_eq_A4_counterfactual_pass_counts": {
+            "sin2_thetaW": eq_cf_s2_pass,
+            "alpha_s": eq_cf_als_pass,
+            "inv_alpha_0": eq_cf_a0_pass,
+            "joint_all3": eq_cf_joint_pass,
+        },
+        "causal_diagnosis": (
+            f"Two independent obstructions block blind closure: (1) radiative electroweak-color splitting "
+            f"(chiral arm A_2 - A_4 in [{chiral_gap_min:+.3f}, {chiral_gap_max:+.3f}], native arm in "
+            f"[{native_gap_min:+.3f}, {native_gap_max:+.3f}]) pushes sin^2 theta_W above tolerance "
+            f"({locked_s2_pass}/{len(pdg_blind)} passes); and (2) an independently unresolved strong-coupling / "
+            f"hypercolor (A_h = A_4) mismatch — even when A_L = A_R = A_4 is imposed by hand across all {len(pdg_blind)} "
+            f"rows, sin^2 theta_W passes rise to {eq_cf_s2_pass}/{len(pdg_blind)}, yet alpha_s passes remain "
+            f"{eq_cf_als_pass}/{len(pdg_blind)} and joint passes remain {eq_cf_joint_pass}/{len(pdg_blind)}."
+        ),
+    }
 
     # 3. Exploratory USp(4) Gaussian-closure hypercolor slab diagnostic (NON-MC!)
     rvh_iso = float(exp101a.SUBSTRATE_GEOMS["A4"]["ratio_vh_iso"])
@@ -1498,8 +1673,11 @@ def run_part_a3_blind_court_and_diagnostics(d100b: dict, a1: dict, a2: dict) -> 
         "elapsed_s": elapsed,
         "blind_cutoff_eligible_count": len(pdg_blind),
         "blind_cutoff_eligible_pass_all3_count": n_blind_pass,
+        "matter_prescription_audit": cat_orig["matter_prescription_audit"],
+        "blind_failure_causal_decomposition": failure_decomp,
         "blind_cutoff_eligible_rows_clean": cat_orig["blind_cutoff_eligible_rows"],
         "posthoc_pdg_blind_rows": pdg_blind,
+        "segregated_quenched_controls_pdg": pdg_quenched,
         "segregated_mechanism_controls_pdg": pdg_mech,
         "exploratory_sp4_gaussian_closure_NON_MC": sp4_diag,
         "posthoc_continuous_inverse_fit_diagnostics_NOT_BLIND": {
@@ -1512,7 +1690,15 @@ def run_part_a3_blind_court_and_diagnostics(d100b: dict, a1: dict, a2: dict) -> 
                 "A2": float(opt_eq.x[0]), "Ah": float(opt_eq.x[1]),
                 "pdg_eval": ev_e,
             },
-            "scientific_interpretation": "Demonstrates a narrow continuous RG target window exists near A_2 ~ A_4 ~ 38, A_h ~ 37.1-37.5, proving that failure of all blind living slabs is a conditional living-slab radiative-splitting obstruction (A_2 - A_4 >= +9.6 to +10.8), NOT a universal continuum impossibility.",
+            "scientific_interpretation": (
+                f"Demonstrates a narrow continuous RG target window exists near A_2 ~ A_4 ~ 38 with shifted "
+                f"hypercolor A_h ~ 37.1-37.5, proving that failure of all {len(pdg_blind)} blind living slabs "
+                f"is NOT a universal continuum impossibility, but reflects TWO independently demonstrated living-slab "
+                f"obstructions: (1) radiative electroweak-color splitting (chiral A_2 - A_4 in "
+                f"[{chiral_gap_min:+.3f}, {chiral_gap_max:+.3f}]) blocking sin^2 theta_W, and (2) an independent "
+                f"strong-coupling/hypercolor mismatch (A_h = A_4 leaving {eq_cf_als_pass}/{len(pdg_blind)} alpha_s passes "
+                f"even when A_L = A_R = A_4 is imposed)."
+            ),
         },
     }, leak_cert
 
@@ -1546,12 +1732,13 @@ def make_figure(a1: dict, a2: dict, a3: dict) -> None:
     ax.bar(x, massive, bottom=goldstones, color="#54A24B", label="Strictly massive modes (m² > 0)")
     ax.bar(x, extra_flat, bottom=np.array(goldstones) + np.array(massive), color="#E45756", label="Unwanted flat modes")
     for i, ef in enumerate(extra_flat):
-        ax.text(i, goldstones[i] + massive[i] + ef + 0.5, f"flat={ef}", ha="center", fontsize=8.5, fontweight="bold")
+        ax.text(i, goldstones[i] + massive[i] + ef + 0.6, f"flat={ef}", ha="center", fontsize=8.5, fontweight="bold")
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=8.5)
+    ax.set_ylim(0, 44.0)
     ax.set_ylabel("Real scalar degrees of freedom")
     ax.set_title("A1: Exact Rational Direct Pati–Salam Vacuum Court")
-    ax.legend(fontsize=8, loc="upper left")
+    ax.legend(fontsize=7.8, loc="upper left", framealpha=0.92)
     ax.grid(axis="y", alpha=0.25)
 
     # Panel B: Two-Method Open-Slab Matching & Radiative Casimir Gap (A_2 vs A_4 on N_5=8)
@@ -1573,12 +1760,13 @@ def make_figure(a1: dict, a2: dict, a3: dict) -> None:
     ax.bar(xp + w / 2, msbars, w, color="#F58518", edgecolor="#8C3B00", label="Matched A_MSbar(1/a_eff)")
     ax.axhspan(37.5, 40.5, color="#54A24B", alpha=0.18, label="Post-hoc RG target band (~38–40)")
     for i, m in enumerate(msbars):
-        ax.text(i + w / 2, m + 1.8, f"{m:.1f}", ha="center", fontsize=8, fontweight="bold")
+        ax.text(i + w / 2, m + 2.2, f"{m:.1f}", ha="center", fontsize=8, fontweight="bold")
     ax.set_xticks(xp)
     ax.set_xticklabels(cats, fontsize=7.8)
+    ax.set_ylim(0, max(max(bares), max(msbars)) * 1.30)
     ax.set_ylabel("Inverse gauge coupling A = 4π/g²")
     ax.set_title("A2: Exact Open-Slab Matching & Irreducible Casimir Gap (ξ=6)")
-    ax.legend(fontsize=7.5, loc="upper left")
+    ax.legend(fontsize=7.4, loc="upper left", framealpha=0.92)
     ax.grid(axis="y", alpha=0.25)
 
     # Panel C: Blind Direct Pati-Salam Court vs PDG 2024 (sin^2 theta_W vs alpha_OS^-1(0))
@@ -1614,7 +1802,8 @@ def make_figure(a1: dict, a2: dict, a3: dict) -> None:
     ax.set_xlabel("sin²θ_W(M_Z, 5f)")
     ax.set_ylabel("α_OS⁻¹(0) [H2 had5]")
     ax.set_title("A3: Zero-Leakage Direct Pati–Salam Blind Court (0/Blind Pass)")
-    ax.legend(fontsize=7.2, loc="upper left")
+    ax.margins(x=0.08, y=0.22)
+    ax.legend(fontsize=7.1, loc="upper left", framealpha=0.92)
     ax.grid(alpha=0.25)
 
     # Panel D: Exact 35-digit Multi-Group Character Responses (SU(2), USp(4), SU(4))
@@ -1712,6 +1901,11 @@ def main() -> None:
         ),
         "G8_blind_catalogue_complete_and_diagnostic_window_verified": bool(
             a3["blind_cutoff_eligible_count"] >= 20
+            and a3["matter_prescription_audit"]["duplicate_primary_keys_rejected"]
+            and all(
+                (not r["source_SU4"].endswith("_Quench")) and (not r["source_SU2"].endswith("_Quench"))
+                for r in a3["blind_cutoff_eligible_rows_clean"]
+            )
             and a3["posthoc_continuous_inverse_fit_diagnostics_NOT_BLIND"]["unequal_weak_target"]["pdg_eval"]["within_all3_tol"]
             and a3["posthoc_continuous_inverse_fit_diagnostics_NOT_BLIND"]["equal_weak_target"]["pdg_eval"]["within_all3_tol"]
         ),
@@ -1740,7 +1934,7 @@ def main() -> None:
             "direct_ps_vacuum_verdict": "PASS_ZERO_FLAT_MODES__FLAVOR_AND_BARYON_INCOMPLETE",
             "openslab_su2_chiral_matching_verdict": "TWO_METHOD_M12_EXACT_AGREEMENT__IRREDUCIBLE_CASIMIR_GAP_CONFIRMED",
             "blind_precision_verdict": (
-                f"FAIL_ALL_{a3['blind_cutoff_eligible_count']}_BLIND_CUTOFF_ELIGIBLE_ROWS__CONDITIONAL_RADIATIVE_GAP_WALL"
+                f"FAIL_ALL_{a3['blind_cutoff_eligible_count']}_BLIND_CUTOFF_ELIGIBLE_ROWS__RADIATIVE_GAP_AND_STRONG_HYPERCOLOR_MISMATCH"
                 if a3["blind_cutoff_eligible_pass_all3_count"] == 0
                 else f"PASS_{a3['blind_cutoff_eligible_pass_all3_count']}_OF_{a3['blind_cutoff_eligible_count']}"
             ),
