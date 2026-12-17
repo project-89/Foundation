@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-17T00:20:31.249095Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "7500c24d9e0ed21954b271eb2a7a6a94ec2a816a",
+  "content_sha256": "233052d42de5342b749d5525a4c952ebce264fc659696a25c91aae177404d80a",
+  "id": "20261217T002031Z-OPS-LEAN-CLEARINGHOUSE-SYNC-handoff-233052d42de5",
+  "kind": "handoff",
+  "packet": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Refresh the committed projection, check owner readiness and require a fresh independent review of the new candidate before guarded local cutover."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T001927Z-lean-steward-9a190d52",
+    "status": "complete",
+    "summary": "Restored portable regression inputs after the red review of 3f4d42a6c. The earlier attestation, live coordination store and all production checks are preserved.",
+    "validation": [
+      "All four focused tests passed. The 42-operation journal matched its original digest and nine formal cutovers. The committed source is accepted today and rejected at its parent specifically for ancestry. Both lease tests passed."
+    ]
+  },
+  "schema_version": 1
+}
