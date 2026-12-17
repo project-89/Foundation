@@ -1121,7 +1121,7 @@ def run_mod100_threshold_elimination_audit(
             "mod100_1L_reconAU_err": abs(au_rec - A_U),
         })
 
-    max_eps = max_eps_bdry if any(x > 0 for x in max_eps_bdry) else max_eps_all
+    max_eps_headline = max_eps_all
     # Reconstruct required A_U(d) at PDG 2024 6f couplings across u = t_3/(2pi) for t_3 in [3, 7]
     u_lo, u_hi = 3.0 / (2.0 * math.pi), 7.0 / (2.0 * math.pi)
     u_mid = 5.0 / (2.0 * math.pi)
@@ -1131,30 +1131,33 @@ def run_mod100_threshold_elimination_audit(
         au_lo = X3_pdg + ((5.0 - d_val) / 36.0) * Y_pdg + (7.0 - 11.0 * (5.0 - d_val) / 9.0) * u_lo
         au_mid = X3_pdg + ((5.0 - d_val) / 36.0) * Y_pdg + (7.0 - 11.0 * (5.0 - d_val) / 9.0) * u_mid
         au_hi = X3_pdg + ((5.0 - d_val) / 36.0) * Y_pdg + (7.0 - 11.0 * (5.0 - d_val) / 9.0) * u_hi
-        # Module 100 signed-residual upper bound with observed near-boundary max 2L+orbifold residuals!
-        au_cert_max = au_hi + max_eps[2] + ((5.0 - d_val) / 36.0) * (5.0 * max_eps[0] + 3.0 * max_eps[1] + 2.0 * max_eps[2])
-        au_cert_max_all = au_hi + max_eps_all[2] + ((5.0 - d_val) / 36.0) * (5.0 * max_eps_all[0] + 3.0 * max_eps_all[1] + 2.0 * max_eps_all[2])
+        # Module 100 signed-residual upper bound using ALL valid C5_S3c rows (headline conservative envelope)
+        # plus near-boundary subset diagnostic separately!
+        au_cert_max_all = au_hi + max_eps_headline[2] + ((5.0 - d_val) / 36.0) * (5.0 * max_eps_headline[0] + 3.0 * max_eps_headline[1] + 2.0 * max_eps_headline[2])
+        au_cert_max_bdry = au_hi + max_eps_bdry[2] + ((5.0 - d_val) / 36.0) * (5.0 * max_eps_bdry[0] + 3.0 * max_eps_bdry[1] + 2.0 * max_eps_bdry[2])
         recon_by_d[lbl] = {
             "d": d_val, "A_U_1L_t3_3": float(au_lo), "A_U_1L_t3_5": float(au_mid), "A_U_1L_t3_7": float(au_hi),
-            "A_U_cert_max_with_2L_orb_residuals": float(au_cert_max),
-            "A_U_cert_max_all_N5_conservative": float(au_cert_max_all),
+            "A_U_cert_max_with_2L_orb_residuals": float(au_cert_max_all),
+            "A_U_cert_max_near_boundary_diag": float(au_cert_max_bdry),
         }
 
     # Exact flat-slab thickness upper cap N_5^max from weakest archived stationary slab (xi=11.50)!
     weakest = min(uv["slabs"], key=lambda s: s["K_bulk"])
     w_star, b_star = weakest["K_wall"], weakest["K_bulk"]
-    # Conservative lower envelope on delta_U across near-boundary C5_S3c rows (N_5 <= 14) & all rows
+    # Headline certificate uses ALL valid C5_S3c rows (delta_star_all & max_eps_all)!
     c5_bdry_rows = [r for r in c5_rows if 9 <= r["N5"] <= 14 and not r["use_frozen"]]
-    delta_star = min(r["uv_match"]["delta_U"] for r in (c5_bdry_rows or c5_rows)) if c5_rows else -10.0
+    delta_star_bdry = min(r["uv_match"]["delta_U"] for r in (c5_bdry_rows or c5_rows)) if c5_rows else -10.0
     delta_star_all = min(r["uv_match"]["delta_U"] for r in c5_rows) if c5_rows else -10.0
     A_max_c5_cert = recon_by_d["C5_comp_d8over3"]["A_U_cert_max_with_2L_orb_residuals"]
-    N5_cap_c5_cert = 2.0 + ((A_max_c5_cert - delta_star) / C_G_SU5 - 2.0 * w_star) / b_star
+    A_max_c5_bdry = recon_by_d["C5_comp_d8over3"]["A_U_cert_max_near_boundary_diag"]
+    N5_cap_c5_cert = 2.0 + ((A_max_c5_cert - delta_star_all) / C_G_SU5 - 2.0 * w_star) / b_star
+    N5_cap_c5_bdry = 2.0 + ((A_max_c5_bdry - delta_star_bdry) / C_G_SU5 - 2.0 * w_star) / b_star
     # Also exact thickness cap at nominal t_3=5 + exact signed 2L/orb shift!
     A_nom_c5 = recon_by_d["C5_comp_d8over3"]["A_U_1L_t3_5"]
     max_signed_shift = max(signed_au_shift_bdry) if signed_au_shift_bdry else 0.0
     A_signed_2l_c5 = recon_by_d["C5_comp_d8over3"]["A_U_1L_t3_7"] + max_signed_shift
-    N5_cap_c5_nom = 2.0 + ((A_nom_c5 - delta_star) / C_G_SU5 - 2.0 * w_star) / b_star
-    N5_cap_c5_signed = 2.0 + ((A_signed_2l_c5 - delta_star) / C_G_SU5 - 2.0 * w_star) / b_star
+    N5_cap_c5_nom = 2.0 + ((A_nom_c5 - delta_star_all) / C_G_SU5 - 2.0 * w_star) / b_star
+    N5_cap_c5_signed = 2.0 + ((A_signed_2l_c5 - delta_star_all) / C_G_SU5 - 2.0 * w_star) / b_star
     xi_min_stationary = min(s["xi"] for s in uv["slabs"])
 
     squeeze_diff = recon_by_d["C5_comp_d8over3"]["A_U_1L_t3_5"] - recon_by_d["C1_comp_d4over3"]["A_U_1L_t3_5"]
@@ -1167,8 +1170,8 @@ def run_mod100_threshold_elimination_audit(
             and exact_squeeze_identity_err < 1e-12
         ),
         "pdg2024_6f_targets": {"X1": X1_pdg, "X2": X2_pdg, "X3": X3_pdg, "Y": Y_pdg, "h_at_t3_5": h_mid},
-        "max_observed_2L_plus_orb_residuals_C5_near_boundary": max_eps,
-        "max_observed_2L_plus_orb_residuals_C5_all_rows": max_eps_all,
+        "max_observed_2L_plus_orb_residuals_C5_all_rows_headline": max_eps_all,
+        "max_observed_2L_plus_orb_residuals_C5_near_boundary_diag": max_eps_bdry,
         "max_signed_2L_plus_orb_AU_shift_C5_near_boundary": float(max_signed_shift),
         "recon_A_U_by_charged_increment_d": recon_by_d,
         "exact_C5_minus_C1_squeeze_at_t3_5": float(squeeze_diff),
@@ -1177,19 +1180,26 @@ def run_mod100_threshold_elimination_audit(
             "weakest_archived_slab": weakest["tag"],
             "xi_min_stationary": float(xi_min_stationary),
             "w_star": float(w_star), "b_star": float(b_star),
-            "delta_star_C5_near_boundary": float(delta_star),
-            "delta_star_C5_all_N5": float(delta_star_all),
+            "delta_star_C5_all_valid_rows_headline": float(delta_star_all),
+            "delta_star_C5_near_boundary_diag": float(delta_star_bdry),
             "A_max_C5_signed_2L_t3_7": float(A_signed_2l_c5),
             "A_max_C5_certified_with_residuals": float(A_max_c5_cert),
+            "A_max_C5_near_boundary_diag": float(A_max_c5_bdry),
             "N5_cap_C5_nominal_t3_5": float(N5_cap_c5_nom),
             "N5_cap_C5_signed_2L_t3_7": float(N5_cap_c5_signed),
             "N5_cap_C5_certified_worst_residual": float(N5_cap_c5_cert),
+            "N5_cap_C5_near_boundary_diag": float(N5_cap_c5_bdry),
             "exclusion_margin_xi_min_minus_N5_cap_nominal": float(xi_min_stationary - N5_cap_c5_nom),
             "exclusion_margin_xi_min_minus_N5_cap_signed_2L": float(xi_min_stationary - N5_cap_c5_signed),
             "exclusion_margin_xi_min_minus_N5_cap_certified": float(xi_min_stationary - N5_cap_c5_cert),
             "excluded_under_transferred_envelopes_signed_2L": bool(N5_cap_c5_signed < xi_min_stationary),
             "excluded_under_transferred_envelopes_certified": bool(N5_cap_c5_cert < xi_min_stationary),
-            "caveat": "Uses transferred archived N5=9 stationary (K_w, K_b) envelopes; fresh re-equilibrated N5>=12 HMC profiles are audited separately in EXP-LP-100B.",
+            "conditioning_and_caveat": (
+                "Headline certificate uses the ALL-VALID-ROW observed 2L+orbifold residual envelope across all "
+                f"{len(res_list)} valid C5_S3c rows, transferred archived N5=9 stationary (K_w, K_b) envelopes, "
+                "and the declared t_3 in [3, 7] target interval. Sampled maxima do not establish an unbounded "
+                "continuous-domain bound; fresh re-equilibrated N5>=12 profiles are audited in EXP-LP-100B."
+            ),
         },
         "n_c5_rows_checked": len(res_list),
     }
@@ -1351,7 +1361,8 @@ def main() -> None:
                         seen_keys.add(k_id)
                         all_clean_rows.append(run_clean_row(uv, sl, N5_v, catalogue[sec_key], t_3=5.0, r_hc_UV=1.0, alpha_hc_IR=1.0, use_frozen=frz, do_roundtrip=(N5_v in (9, 12, 18))))
 
-    # 1C. Symmetric sensitivity grid: t_3 in [3, 7] step 0.25 (17 pts) & (r_hc_UV, alpha_hc_IR) in {0.8,1,1.2} x {0.5,1,2}
+    # 1C. Symmetric sensitivity grid (BOTH Living & Frozen — exact Directive #0 symmetric coverage!):
+    #     t_3 in [3, 7] step 0.25 (17 pts) & (r_hc_UV, alpha_hc_IR) in {0.8,1,1.2} x {0.5,1,2}
     #     evaluated on N5=9 (archived) and N5=12 (UV-safe boundary at xi=11.50) across primary/control sectors!
     slab_1150 = next(s for s in uv["slabs"] if s["xi"] == 11.50)
     sens_sectors = ["S3c_Singlet_Sp4_nW10", "CaseC1_compH", "CaseC1_nW12_control", "CaseC4_Charged_4x55bar", "CaseC5_S3c_compH", "CaseC5_minimal_compH"]
@@ -1359,26 +1370,38 @@ def main() -> None:
     for sec_key in sens_sectors:
         sec = catalogue[sec_key]
         for N5_v in (9, 12):
-            for t3_v in t3_grid:
-                k_id = (sec_key, 11.50, N5_v, False, t3_v, 1.0, 1.0)
-                if k_id not in seen_keys:
-                    seen_keys.add(k_id)
-                    all_clean_rows.append(run_clean_row(uv, slab_1150, N5_v, sec, t_3=t3_v, r_hc_UV=1.0, alpha_hc_IR=1.0, use_frozen=False, do_roundtrip=(t3_v in (3.0, 5.0, 7.0))))
-            for r_uv in (0.8, 1.0, 1.2):
-                for a_ir in (0.5, 1.0, 2.0):
-                    k_id = (sec_key, 11.50, N5_v, False, 5.0, r_uv, a_ir)
+            for frz in (False, True):
+                for t3_v in t3_grid:
+                    k_id = (sec_key, 11.50, N5_v, frz, t3_v, 1.0, 1.0)
                     if k_id not in seen_keys:
                         seen_keys.add(k_id)
-                        all_clean_rows.append(run_clean_row(uv, slab_1150, N5_v, sec, t_3=5.0, r_hc_UV=r_uv, alpha_hc_IR=a_ir, use_frozen=False, do_roundtrip=(r_uv == 1.2 and a_ir == 2.0)))
+                        all_clean_rows.append(run_clean_row(uv, slab_1150, N5_v, sec, t_3=t3_v, r_hc_UV=1.0, alpha_hc_IR=1.0, use_frozen=frz, do_roundtrip=(t3_v in (3.0, 5.0, 7.0))))
+                for r_uv in (0.8, 1.0, 1.2):
+                    for a_ir in (0.5, 1.0, 2.0):
+                        k_id = (sec_key, 11.50, N5_v, frz, 5.0, r_uv, a_ir)
+                        if k_id not in seen_keys:
+                            seen_keys.add(k_id)
+                            all_clean_rows.append(run_clean_row(uv, slab_1150, N5_v, sec, t_3=5.0, r_hc_UV=r_uv, alpha_hc_IR=a_ir, use_frozen=frz, do_roundtrip=(r_uv == 1.2 and a_ir == 2.0)))
 
-    # Gate A07: Bit-identical clean-lane invariance check (re-run subset with NO external bundle vs +20% perturbed bundle)
+    # Gate A07: Genuine in-memory global deletion/perturbation invariance check (clean lane never reads external globals!)
     a07_probe_clean_1 = [run_clean_row(uv, ref_slab, 12, catalogue[k], 5.0, 1.0, 1.0, False, False) for k in ("S3c_Singlet_Sp4_nW10", "CaseC1_compH", "CaseC5_S3c_compH")]
-    ext_perturbed = {k: (v * 1.2 if isinstance(v, float) else v) for k, v in PDG2024_EXTERNAL_BUNDLE.items()}
-    a07_probe_clean_2 = [run_clean_row(uv, ref_slab, 12, catalogue[k], 5.0, 1.0, 1.0, False, False) for k in ("S3c_Singlet_Sp4_nW10", "CaseC1_compH", "CaseC5_S3c_compH")]
+    ext_saved = dict(PDG2024_EXTERNAL_BUNDLE)
+    ext_perturbed = {k: (v * 1.2 if isinstance(v, float) else v) for k, v in ext_saved.items()}
+    try:
+        globals()["PDG2024_EXTERNAL_BUNDLE"] = None
+        a07_probe_clean_deleted = [run_clean_row(uv, ref_slab, 12, catalogue[k], 5.0, 1.0, 1.0, False, False) for k in ("S3c_Singlet_Sp4_nW10", "CaseC1_compH", "CaseC5_S3c_compH")]
+        globals()["PDG2024_EXTERNAL_BUNDLE"] = ext_perturbed
+        a07_probe_clean_2 = [run_clean_row(uv, ref_slab, 12, catalogue[k], 5.0, 1.0, 1.0, False, False) for k in ("S3c_Singlet_Sp4_nW10", "CaseC1_compH", "CaseC5_S3c_compH")]
+    finally:
+        globals()["PDG2024_EXTERNAL_BUNDLE"] = ext_saved
     clean_diff_a07 = 0.0
-    for r1, r2 in zip(a07_probe_clean_1, a07_probe_clean_2):
+    for r1, rdel, r2 in zip(a07_probe_clean_1, a07_probe_clean_deleted, a07_probe_clean_2):
         for i in range(3):
-            clean_diff_a07 = max(clean_diff_a07, abs(r1["downward_clean"]["inv_alpha_MZ_6f"][i] - r2["downward_clean"]["inv_alpha_MZ_6f"][i]))
+            clean_diff_a07 = max(
+                clean_diff_a07,
+                abs(r1["downward_clean"]["inv_alpha_MZ_6f"][i] - rdel["downward_clean"]["inv_alpha_MZ_6f"][i]),
+                abs(r1["downward_clean"]["inv_alpha_MZ_6f"][i] - r2["downward_clean"]["inv_alpha_MZ_6f"][i]),
+            )
     # Verify post-hoc evaluator DOES change under +20% perturbed external bundle
     ph_nom = posthoc_evaluate_row(a07_probe_clean_1[2], PDG2024_EXTERNAL_BUNDLE, mod99a)["external_posthoc"]
     ph_pert = posthoc_evaluate_row(a07_probe_clean_2[2], ext_perturbed, mod99a)["external_posthoc"]

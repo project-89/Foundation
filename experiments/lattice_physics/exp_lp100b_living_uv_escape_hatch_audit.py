@@ -66,6 +66,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.interpolate import CubicSpline, PchipInterpolator
 from scipy.optimize import brentq, minimize_scalar
+from scipy.spatial import HalfspaceIntersection
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RESULTS_DIR = REPO_ROOT / "experiments/lattice_physics/results"
@@ -400,9 +401,12 @@ def run_living_or_frozen_slab(
     n_therm_step = 6
     n_meas = 10
 
-    # Frozen controls use matched total sweep budget in clean multi-block epochs so observables & drift are directly comparable!
-    n_ep_run = n_epochs if mode == "living" else min(12, n_epochs)
-    n_meas_eff = n_meas if mode == "living" else 20
+    # Strict Directive #0 & Gate B08: IDENTICAL epoch, thermalization, and measurement sweep budgets
+    # across Living (dK/dt!=0), Uniform Frozen (dK/dt=0), and Profile-Matched Frozen (dK/dt=0)!
+    n_ep_run = n_epochs
+    n_meas_eff = n_meas
+    total_heatbath_sweeps = 0
+    total_meas_sweeps = 0
 
     hist_Kw, hist_Kuv, hist_Kir, hist_ia, hist_Ph, hist_Pv, hist_cap = [], [], [], [], [], [], []
     collapsed = False
@@ -417,6 +421,8 @@ def run_living_or_frozen_slab(
         ], dtype=np.float64)
         imode = init_mode_0 if it == 0 else 2
         nth = n_therm_0 if it == 0 else n_therm_step
+        total_heatbath_sweeps += int(nth + n_meas_eff)
+        total_meas_sweeps += int(n_meas_eff)
         p4_h, p5_h = call_c99_slab(
             lib, L, N5, N, bh, bv, nth, n_meas_eff, (1 if it == 0 else 0),
             seed_base + 31 * it, init_mode=imode, state_bufs=(U4_buf, VA_buf, VB_buf),
@@ -538,6 +544,9 @@ def run_living_or_frozen_slab(
         "kappa_W": float(kappa_W), "cold_start": bool(cold_start),
         "ka5_warp": float(ka5_warp), "gamma_loc": float(gamma_loc),
         "L": int(L), "seed_base": int(seed_base), "epochs_run": len(hist_Kw),
+        "total_heatbath_sweeps": int(total_heatbath_sweeps),
+        "total_meas_sweeps": int(total_meas_sweeps),
+        "provenance": "exploratory_contiguous_N7_extension" if (gname in ("SU(4)", "SU(2)") and N5 == 7) else "preregistered_grid",
         "K_peak_group": float(k_peak_g),
         "n_alive_slices": n_alive, "wall_alive": wall_alive, "ir_wall_alive": ir_wall_alive,
         "collapsed": collapsed, "stationarity_status": stat_cls,
@@ -556,7 +565,9 @@ def run_living_or_frozen_slab(
         "w_h": [float(x) for x in w_h], "w_v": [float(x) for x in w_v],
         "K_h_profile": [float(x) for x in Kh], "K_v_profile": [float(x) for x in Kv],
         "P_h_profile": [float(x) for x in P4], "P_v_profile": [float(x) for x in P5],
-        "K_wall_tail6": [round(x, 5) for x in hist_Kw[-6:]],
+        "K_wall_tail16": [float(x) for x in hist_Kw[-w_tail:]],
+        "K_uv_tail16": [float(x) for x in hist_Kuv[-w_tail:]],
+        "inv_alpha_bare_tail16": [float(x) for x in hist_ia[-w_tail:]],
     }
 
 
@@ -674,35 +685,61 @@ def analyze_generalized_eigenproblem(slab_rec: dict[str, Any], a5_val: float = 1
 
 
 def verify_a4_brillouin_inradius(exp075_mod, q_mf_star_over_aeff: float) -> dict[str, Any]:
-    """Independently compute four-diamond A_4 Brillouin-zone inradius from archived A_PRIM_A4."""
+    """Independently compute four-diamond A_4 Brillouin-zone Voronoi inradius AND circumradius from A_PRIM_A4."""
     A = np.asarray(exp075_mod.A_PRIM_A4, dtype=np.float64)
     a_eff = float(exp075_mod.A_EFF_A4)
     # Reciprocal primitive vectors B = 2*pi * (A^{-1})^T
     B = 2.0 * math.pi * np.linalg.inv(A).T
-    # Search all integer combinations n in {-2,-1,0,1,2}^4 \ {0} for shortest reciprocal lattice vector G_min
-    best_norm = float("inf")
+    # Collect all nonzero reciprocal lattice vectors in {-2..2}^4
+    vecs = []
     for n0 in range(-2, 3):
         for n1 in range(-2, 3):
             for n2 in range(-2, 3):
                 for n3 in range(-2, 3):
                     if (n0, n1, n2, n3) == (0, 0, 0, 0):
                         continue
-                    g_vec = n0 * B[0] + n1 * B[1] + n2 * B[2] + n3 * B[3]
-                    nrm = float(np.linalg.norm(g_vec))
-                    if nrm < best_norm:
-                        best_norm = nrm
-    # Brillouin-zone inradius = (1/2) * |G_min|; express in equal-volume units (times a_eff / pi)
-    r_bz_over_pi_inv_aeff = (0.5 * best_norm * a_eff) / math.pi
-    exact_analytic = 2.0 / (5.0 ** 0.375)  # 2 / 5^{3/8} = 1.09375...
+                    vecs.append(n0 * B[0] + n1 * B[1] + n2 * B[2] + n3 * B[3])
+    vecs_arr = np.asarray(vecs, dtype=np.float64)
+    norms = np.linalg.norm(vecs_arr, axis=1)
+    best_norm = float(norms.min())
+
+    # Exact 4D Voronoi Brillouin zone (120-vertex permutohedron) via HalfspaceIntersection
+    keep = vecs_arr[norms <= 2.5 * best_norm]
+    hs = np.hstack([keep, -0.5 * np.sum(keep ** 2, axis=1, keepdims=True)])
+    hi = HalfspaceIntersection(hs, np.zeros(4, dtype=np.float64))
+    vnorms = np.linalg.norm(hi.intersections, axis=1)
+
+    # Express both inradius and circumradius in equal-volume units (times a_eff / pi)
+    r_in_num = (0.5 * best_norm * a_eff) / math.pi
+    r_out_num = (float(vnorms.max()) * a_eff) / math.pi
+    r_in_exact = 2.0 / (5.0 ** 0.375)                  # 2 / 5^{3/8} = 1.0937454...
+    r_out_exact = math.sqrt(2.0) * r_in_exact          # 2*sqrt(2) / 5^{3/8} = 1.5467896...
+
+    archived_n9_mags = [xi / 9.0 for xi in (11.50, 12.50, 13.39, 14.64, 16.20, 17.66)]
+    n_exceed_inradius = sum(1 for m in archived_n9_mags if m > r_in_exact)
+    n_exceed_circumradius = sum(1 for m in archived_n9_mags if m > r_out_exact)
     return {
         "a_eff_A4": a_eff,
         "shortest_G_norm": best_norm,
-        "r_BZ_in_pi_over_aeff_numerical": float(r_bz_over_pi_inv_aeff),
-        "r_BZ_in_pi_over_aeff_analytic_2_over_5pow38": float(exact_analytic),
-        "rel_err": float(abs(r_bz_over_pi_inv_aeff - exact_analytic) / exact_analytic),
-        "all_6_archived_N9_slabs_still_outside_A4_BZ": bool(11.50 / 9.0 > exact_analytic),
+        "n_voronoi_vertices": int(len(vnorms)),
+        "r_BZ_inradius_over_pi_inv_aeff_numerical": float(r_in_num),
+        "r_BZ_inradius_over_pi_inv_aeff_analytic_2_over_5pow38": float(r_in_exact),
+        "r_BZ_circumradius_over_pi_inv_aeff_numerical": float(r_out_num),
+        "r_BZ_circumradius_over_pi_inv_aeff_analytic_sqrt2_r_in": float(r_out_exact),
+        "rel_err_inradius": float(abs(r_in_num - r_in_exact) / r_in_exact),
+        "rel_err_circumradius": float(abs(r_out_num - r_out_exact) / r_out_exact),
+        "all_6_archived_N9_slabs_exceed_A4_BZ_inradius": bool(n_exceed_inradius == 6),
+        "n_archived_N9_slabs_exceeding_A4_BZ_inradius": int(n_exceed_inradius),
+        "n_archived_N9_slabs_exceeding_A4_BZ_circumradius": int(n_exceed_circumradius),
+        "n_archived_N9_slabs_between_inradius_and_circumradius": int(n_exceed_inradius - n_exceed_circumradius),
+        "zone_boundary_note": (
+            "All 6 archived N_5=9 slabs exceed the isotropic A_4 Brillouin inradius (1.09375*pi/a_eff) "
+            "and the declared xi<=N_5 screen; the first 3 (11.50, 12.50, 13.39) lie between the inradius "
+            "and circumradius (1.54679*pi/a_eff) so remain directionally accessible along BZ corners, "
+            "while the upper 3 (14.64, 16.20, 17.66) lie strictly outside the entire Voronoi Brillouin zone."
+        ),
         "qMF_star_over_pi_a4_at_xi11p5": float(q_mf_star_over_aeff * 11.50 / math.pi),
-        "qMF_star_over_A4_BZ_inradius_at_xi11p5": float(q_mf_star_over_aeff * 11.50 / (math.pi * exact_analytic)),
+        "qMF_star_over_A4_BZ_inradius_at_xi11p5": float(q_mf_star_over_aeff * 11.50 / (math.pi * r_in_exact)),
     }
 
 
@@ -1298,33 +1335,46 @@ def main() -> None:
                 flush=True,
             )
 
-    # Step 2: Matched Uniform Frozen (dK/dt=0) & Strongest Profile-Matched Frozen (dK/dt=0) Controls!
-    # Every key living geometry gets BOTH uniform frozen AND profile-matched frozen (Cold + Hot)!
-    frozen_targets = [
-        ("SU5_flat_N9_xi13.39", b1_runs["SU5_flat_N9_xi13.39"]),
-        ("SU5_flat_N12_xi11.50", b1_runs["SU5_flat_N12_xi11.50"]),
-        ("SU5_warped_N12_xi13.39_ka0.15", b1_runs["SU5_warped_N12_xi13.39_ka0.15"]),
-        ("SU5_constloc_N12_xi11.50_g0.20", b1_runs["SU5_constloc_N12_xi11.50_g0.20"]),
+    # Step 2: Matched Uniform Frozen (dK/dt=0) & Profile-Matched Frozen (dK/dt=0) Controls!
+    # Strict R1 remediation (P1-1 & P1-3):
+    #   (A) Stationary equilibrium triplets ONLY use verified `stationary_alive` living endpoints,
+    #       with BIT-EXACTLY MATCHED epoch, heatbath, and measurement sweep budgets (`rec["epochs_run"]`)!
+    #   (B) Collapse-contrast controls (warped ka5=0.15, constitutive-loc gamma=0.20) are kept in a
+    #       separate uniform-frozen-only table so collapsed K=0 endpoints never pollute equilibrium triplets!
+    stationary_frozen_targets = [
+        ("SU5_flat_N12_xi11.50_s2", b1_runs["SU5_flat_N12_xi11.50_s2"]),
+        ("SU5_flat_N12_xi13.39", b1_runs["SU5_flat_N12_xi13.39"]),
         ("SU4_N7_xi6.0", b3_scans["SU4_N7_xi6.0"]),
         ("SU4_N7_xi7.0", b3_scans["SU4_N7_xi7.0"]),
         ("SU4_N8_xi8.0", b3_scans["SU4_N8_xi8.0"]),
         ("SU2_N7_xi7.0", b3_scans["SU2_N7_xi7.0"]),
         ("SU2_N8_xi8.0", b3_scans["SU2_N8_xi8.0"]),
     ]
+    collapse_contrast_targets = [
+        ("SU5_warped_N12_xi13.39_ka0.15", b1_runs["SU5_warped_N12_xi13.39_ka0.15"]),
+        ("SU5_constloc_N12_xi11.50_g0.20", b1_runs["SU5_constloc_N12_xi11.50_g0.20"]),
+    ]
     frozen_controls: dict[str, dict[str, Any]] = {}
     frozen_tasks = []
-    for base_tag, rec in frozen_targets:
+    for base_tag, rec in stationary_frozen_targets:
         kh_eq = np.asarray(rec["K_h_profile"], dtype=np.float64)
         kv_eq = np.asarray(rec["K_v_profile"], dtype=np.float64)
+        ep_match = int(rec["epochs_run"])
         for fmode, k_h_in, k_v_in in [
             ("frozen_uniform", None, None),
             ("frozen_profile", kh_eq, kv_eq),
         ]:
             for col in (True, False):
                 ftag = f"{base_tag}__{fmode}_{'Cold' if col else 'Hot'}"
-                frozen_tasks.append((ftag, rec, fmode, k_h_in, k_v_in, col))
+                frozen_tasks.append((ftag, rec, fmode, k_h_in, k_v_in, col, ep_match))
+    for base_tag, rec in collapse_contrast_targets:
+        # Uniform-frozen contrast at full 48-epoch matched horizon (proving static uniform-frozen stays
+        # artificially alive while living CliffordCLR collapses; never copies collapsed K=0 endpoint!)
+        for col in (True, False):
+            ftag = f"{base_tag}__frozen_uniform_{'Cold' if col else 'Hot'}"
+            frozen_tasks.append((ftag, rec, "frozen_uniform", None, None, col, 48))
 
-    print(f"  [B1+B8] Running {len(frozen_tasks)} matched Uniform-Frozen & Profile-Matched-Frozen C99 controls...", flush=True)
+    print(f"  [B1+B8] Running {len(frozen_tasks)} EXACT-SWEEP-MATCHED Uniform-Frozen & Profile-Matched-Frozen C99 controls...", flush=True)
     with ThreadPoolExecutor(max_workers=n_workers) as ex:
         ffuts = [
             (
@@ -1333,11 +1383,11 @@ def main() -> None:
                     run_living_or_frozen_slab,
                     lib, clr, ratio_vh_iso, ftag, rec["group"], rec["N5"], rec["xi_geom"],
                     fmode, rec["geometry"], rec["alignment_mode"], rec["kappa_W"],
-                    1.98, 1.66, col, 48, 3, rec["seed_base"] + (500 if col else 600),
+                    1.98, 1.66, col, ep_match, 3, rec["seed_base"] + (500 if col else 600),
                     rec["ka5_warp"], rec["gamma_loc"], 9, k_h_in, k_v_in,
                 ),
             )
-            for (ftag, rec, fmode, k_h_in, k_v_in, col) in frozen_tasks
+            for (ftag, rec, fmode, k_h_in, k_v_in, col, ep_match) in frozen_tasks
         ]
         for ftag, fut in ffuts:
             frozen_controls[ftag] = fut.result()
@@ -1346,7 +1396,7 @@ def main() -> None:
     print("  [B2] Solving direct generalized eigenproblems L_v psi_n = m_n^2 H psi_n & verifying Module 100 Green inverse...", flush=True)
     eig_targets = [
         b1_runs["SU5_flat_N9_xi13.39"],
-        b1_runs["SU5_flat_N12_xi11.50"],
+        b1_runs["SU5_flat_N12_xi11.50_s2"],
         b1_runs["SU5_flat_N12_xi13.39"],
         b1_runs["SU5_flat_N14_xi13.39"],
         b1_runs["SU5_flat_N16_xi13.39"],
@@ -1362,8 +1412,8 @@ def main() -> None:
         b3_scans["SU4_N8_xi8.0"],
         b3_scans["SU2_N7_xi7.0"],
         b3_scans["SU2_N8_xi8.0"],
-        frozen_controls["SU5_flat_N12_xi11.50__frozen_uniform_Cold"],
-        frozen_controls["SU5_flat_N12_xi11.50__frozen_profile_Cold"],
+        frozen_controls["SU5_flat_N12_xi13.39__frozen_uniform_Cold"],
+        frozen_controls["SU5_flat_N12_xi13.39__frozen_profile_Cold"],
         frozen_controls["SU4_N7_xi7.0__frozen_uniform_Cold"],
         frozen_controls["SU4_N7_xi7.0__frozen_profile_Cold"],
     ]
@@ -1377,12 +1427,13 @@ def main() -> None:
     print(
         f"    [B2] {len(b2_valid_eig)}/{len(b2_eig)} valid eigenproblems | max Green err={b2_max_green_err:.2e} "
         f"| max tower err={b2_max_tower_err:.2e} | max cancel err={b2_max_cancel_err:.2e} | strict gap={b2_all_strict_gap} "
-        f"| A_4 BZ inradius={b2_a4_bz['r_BZ_in_pi_over_aeff_numerical']:.5f} pi",
+        f"| A_4 BZ inradius={b2_a4_bz['r_BZ_inradius_over_pi_inv_aeff_numerical']:.5f} pi, circumradius={b2_a4_bz['r_BZ_circumradius_over_pi_inv_aeff_numerical']:.5f} pi",
         flush=True,
     )
 
     # Part B3 & B4: Clean PDG-Blind Top-Down RG Showdown for Pati-Salam & Flipped SU(5)
-    print("  [B3+B4] Running clean PDG-blind 2-loop coupled RG for Pati-Salam G_422 x Sp(4) and Flipped SU(5)...", flush=True)
+    # Strict R1 remediation (P1-3): separate verified `stationary_alive` catalogues from `transient_drifting` diagnostics!
+    print("  [B3+B4] Running clean PDG-blind 2-loop coupled RG (stationary catalogue strictly separated from drifting diagnostics)...", flush=True)
     betas = build_ps_and_flipped_betas(mod100a)
 
     def _mf_match(ia_bare: float, interp, N_c: int, N5: int) -> float:
@@ -1393,144 +1444,184 @@ def main() -> None:
         d_kk = (7.0 * float(N_c) / (8.0 * math.pi)) * math.log(float(N5))
         return float(ia_mf + d_kk)
 
-    ps_clean_rows: list[dict[str, Any]] = []
-    # Collect stationary surviving (SU(4), SU(2)) pairs at matched xi!
+    ps_stationary_clean: list[dict[str, Any]] = []
+    ps_transient_clean: list[dict[str, Any]] = []
     su4_stat = [r for r in b3_scans.values() if r["group"] == "SU(4)" and r["cold_start"] and r["kappa_W"] > 0 and r["alignment_mode"] == "Full5D" and r["stationarity_status"] == "stationary_alive"]
     su2_stat = [r for r in b3_scans.values() if r["group"] == "SU(2)" and r["cold_start"] and r["kappa_W"] > 0 and r["stationarity_status"] == "stationary_alive"]
-    # Also allow alive_drifting if none stationary at a given (N5, xi), explicitly flagged!
     su4_alive = [r for r in b3_scans.values() if r["group"] == "SU(4)" and r["cold_start"] and r["kappa_W"] > 0 and r["alignment_mode"] == "Full5D" and not r["collapsed"] and r["stationarity_status"] != "peeling"]
     su2_alive = [r for r in b3_scans.values() if r["group"] == "SU(2)" and r["cold_start"] and r["kappa_W"] > 0 and not r["collapsed"] and r["stationarity_status"] != "peeling"]
 
     # Arm PS-1: Native equal-thickness (SU(4) N5, SU(2) N5) across contiguous N5 in {6, 7, 8, 9}
-    #           using physically matched Sp(4) hypercolor anchor A4 (d_R=4, T_R=1/2 identical to SU(4))!
     for n5_pair, xi_pair in [(6, 6.0), (6, 8.0), (7, 6.0), (7, 7.0), (8, 6.0), (8, 8.0), (8, 9.6), (9, 9.6)]:
         r4 = b3_scans.get(f"SU4_N{n5_pair}_xi{xi_pair}")
         r2 = b3_scans.get(f"SU2_N{n5_pair}_xi{xi_pair}")
         if r4 is None or r2 is None or r4["collapsed"] or r2["collapsed"]:
             continue
+        both_stat = (r4["stationarity_status"] == "stationary_alive" and r2["stationarity_status"] == "stationary_alive")
         A4_u = _mf_match(r4["inv_alpha_bare"], su4_plaq_interp, 4, n5_pair)
         A2_u = _mf_match(r2["inv_alpha_bare"], su2_plaq_interp, 2, n5_pair)
         meta_base = {
             "N5_SU4": n5_pair, "N5_SU2": n5_pair, "xi": xi_pair,
             "su4_status": r4["stationarity_status"], "su2_status": r2["stationarity_status"],
+            "source_stationary": both_stat,
+            "provenance": r4["provenance"],
             "uv_cutoff_safe": bool(xi_pair <= n5_pair),
             "custodial_certified": True,
             "hypothesis": "Native equal-thickness G_422 slab (A_L=A_R from SU(2), A_4 from SU(4), Sp(4) anchored to d_R=4 SU(4)).",
         }
+        dest = ps_stationary_clean if both_stat else ps_transient_clean
         for t_ps in (0.0, 2.0, 4.0, 6.0):
             for t_3 in (3.0, 5.0, 7.0):
-                ps_clean_rows.append(run_patisalam_clean_row(betas, A4_u, A2_u, A2_u, t_ps, t_3, 1.0, 1.0, "PS_native_equal_N5", meta_base, do_roundtrip=(t_3 == 5.0), hc_anchor="A4"))
+                dest.append(run_patisalam_clean_row(betas, A4_u, A2_u, A2_u, t_ps, t_3, 1.0, 1.0, "PS_native_equal_N5", meta_base, do_roundtrip=(t_3 == 5.0), hc_anchor="A4"))
 
-    # Arm PS-2: Native unequal-thickness (SU(4) N5=8, SU(2) N5=4) at matched xi=6.0, 8.0 (separately declared thickness ratio 2:1!)
+    # Arm PS-2: Native unequal-thickness (SU(4) N5=8, SU(2) N5=4) at matched xi=6.0, 8.0
     for xi_pair in (6.0, 8.0):
         r4 = b3_scans.get(f"SU4_N8_xi{xi_pair}")
         r2 = b3_scans.get(f"SU2_N4_xi{xi_pair}")
         if r4 is None or r2 is None or r4["collapsed"] or r2["collapsed"]:
             continue
+        both_stat = (r4["stationarity_status"] == "stationary_alive" and r2["stationarity_status"] == "stationary_alive")
         A4_u = _mf_match(r4["inv_alpha_bare"], su4_plaq_interp, 4, 8)
         A2_u = _mf_match(r2["inv_alpha_bare"], su2_plaq_interp, 2, 4)
         meta_sp = {
             "N5_SU4": 8, "N5_SU2": 4, "xi": xi_pair,
             "su4_status": r4["stationarity_status"], "su2_status": r2["stationarity_status"],
-            "uv_cutoff_safe": bool(xi_pair <= 4.0),  # strictest slice count N5=4 governs local cutoff!
+            "source_stationary": both_stat,
+            "provenance": "preregistered_grid",
+            "uv_cutoff_safe": bool(xi_pair <= 4.0),
             "custodial_certified": True,
             "hypothesis": "Native 2:1 thickness-split G_422 slab (N5(4)=8, N5(2)=4); separate geometric assumption.",
         }
+        dest = ps_stationary_clean if both_stat else ps_transient_clean
         for t_ps in (0.0, 2.0, 4.0, 6.0):
             for t_3 in (3.0, 5.0, 7.0):
-                ps_clean_rows.append(run_patisalam_clean_row(betas, A4_u, A2_u, A2_u, t_ps, t_3, 1.0, 1.0, "PS_native_split_N5", meta_sp, do_roundtrip=(t_3 == 5.0), hc_anchor="A4"))
+                dest.append(run_patisalam_clean_row(betas, A4_u, A2_u, A2_u, t_ps, t_3, 1.0, 1.0, "PS_native_split_N5", meta_sp, do_roundtrip=(t_3 == 5.0), hc_anchor="A4"))
 
-    # Arm PS-3: Equal-coupling embedded UV hypothesis (A_4 = A_L = A_R = A_U(SU(4)) at M_UV, separately declared embedding!)
-    #           Covers ALL contiguous surviving SU(4) thicknesses N_5 in {6, 7, 8, 9} symmetrically!
+    # Arm PS-3: Equal-coupling embedded UV hypothesis (A_4 = A_L = A_R = A_U(SU(4)) at M_UV)
+    # Strictly routes stationary_alive sources to ps_stationary_clean and alive_drifting to ps_transient_clean!
+    matched_ps3_op_tags = {"SU4_N7_xi6.0", "SU4_N7_xi7.0", "SU4_N8_xi8.0"}
     for r4_tag in (
         "SU4_N6_xi6.0", "SU4_N6_xi7.0", "SU4_N6_xi8.0",
         "SU4_N7_xi6.0", "SU4_N7_xi6.5", "SU4_N7_xi7.0",
-        "SU4_N8_xi6.0", "SU4_N8_xi8.0", "SU4_N9_xi8.0", "SU4_N9_xi9.6",
+        "SU4_N8_xi6.0", "SU4_N8_xi8.0", "SU4_N9_xi7.0", "SU4_N9_xi8.0", "SU4_N9_xi9.6",
     ):
         r4 = b3_scans.get(r4_tag)
         if r4 is None or r4["collapsed"]:
             continue
+        is_stat = (r4["stationarity_status"] == "stationary_alive")
         A_u = _mf_match(r4["inv_alpha_bare"], su4_plaq_interp, 4, r4["N5"])
         meta_emb = {
             "source_tag": r4_tag,
             "N5_SU4": r4["N5"], "N5_SU2": r4["N5"], "xi": r4["xi_geom"],
             "su4_status": r4["stationarity_status"], "su2_status": "embedded_equal_AU_hypothesis",
+            "source_stationary": is_stat,
+            "in_matched_frozen_comparison_set": (r4_tag in matched_ps3_op_tags),
+            "provenance": r4["provenance"],
             "uv_cutoff_safe": bool(r4["xi_geom"] <= r4["N5"]),
             "custodial_certified": True,
             "hypothesis": "Equal-coupling UV embedding (A_4=A_L=A_R=A_U from native SU(4) slab; additional embedding hypothesis!).",
         }
+        dest = ps_stationary_clean if is_stat else ps_transient_clean
         for t_ps in (0.0, 1.0, 2.0, 4.0, 6.0, 8.0):
             for t_3 in (3.0, 4.0, 5.0, 6.0, 7.0):
                 for r_uv in (0.8, 1.0, 1.2):
-                    ps_clean_rows.append(run_patisalam_clean_row(betas, A_u, A_u, A_u, t_ps, t_3, r_uv, 1.0, "PS_embedded_equal_AU", meta_emb, do_roundtrip=(t_3 == 5.0 and r_uv == 1.0), hc_anchor="A4"))
+                    dest.append(run_patisalam_clean_row(betas, A_u, A_u, A_u, t_ps, t_3, r_uv, 1.0, "PS_embedded_equal_AU", meta_emb, do_roundtrip=(t_3 == 5.0 and r_uv == 1.0), hc_anchor="A4"))
 
-    # Matched Uniform-Frozen & Strongest Profile-Matched-Frozen controls for Arm PS-3 (N5=7 xi=6.0, N5=7 xi=7.0, N5=8 xi=8.0)
-    # IDENTICAL selection grid (t_PS x t_3 x r_uv) as PS_embedded_equal_AU per Directive #0 & Gate B08!
+    # Matched Uniform-Frozen & Endpoint-Copy Profile-Frozen controls on IDENTICAL stationary operating points
+    # (`SU4_N7_xi6.0`, `SU4_N7_xi7.0`, `SU4_N8_xi8.0` — 270 rows each, bit-matched to the 270 living rows at those 3 points!)
     for base_tag, n5_c, xi_c in [("SU4_N7_xi6.0", 7, 6.0), ("SU4_N7_xi7.0", 7, 7.0), ("SU4_N8_xi8.0", 8, 8.0)]:
         for fkind, arm_f in [("frozen_uniform", "PS_frozen_uniform"), ("frozen_profile", "PS_frozen_profile")]:
             rc = frozen_controls[f"{base_tag}__{fkind}_Cold"]
             A_uf = _mf_match(rc["inv_alpha_bare"], su4_plaq_interp, 4, n5_c)
             meta_f = {
                 "source_tag": f"{base_tag}__{fkind}_Cold",
+                "matched_living_base_tag": base_tag,
                 "N5_SU4": n5_c, "N5_SU2": n5_c, "xi": xi_c, "su4_status": f"{fkind}_control",
+                "source_stationary": True,
+                "in_matched_frozen_comparison_set": True,
+                "provenance": rc["provenance"],
+                "control_type": "endpoint_copy_profile_frozen" if fkind == "frozen_profile" else "independent_uniform_frozen",
                 "uv_cutoff_safe": bool(xi_c <= n5_c), "custodial_certified": True,
-                "hypothesis": f"{fkind} SU(4) N5={n5_c} equal-coupling control (dK/dt=0, symmetric grid).",
+                "hypothesis": f"{fkind} SU(4) N5={n5_c} equal-coupling control (dK/dt=0, exact sweep-matched & grid-matched).",
             }
             for t_ps in (0.0, 1.0, 2.0, 4.0, 6.0, 8.0):
                 for t_3 in (3.0, 4.0, 5.0, 6.0, 7.0):
                     for r_uv in (0.8, 1.0, 1.2):
-                        ps_clean_rows.append(run_patisalam_clean_row(betas, A_uf, A_uf, A_uf, t_ps, t_3, r_uv, 1.0, arm_f, meta_f, do_roundtrip=(t_3 == 5.0 and r_uv == 1.0), hc_anchor="A4"))
+                        ps_stationary_clean.append(run_patisalam_clean_row(betas, A_uf, A_uf, A_uf, t_ps, t_3, r_uv, 1.0, arm_f, meta_f, do_roundtrip=(t_3 == 5.0 and r_uv == 1.0), hc_anchor="A4"))
 
     # Part B4: Flipped SU(5) x U(1)_X x Sp(4) clean top-down scan
-    fl_clean_rows: list[dict[str, Any]] = []
-    # Compare living U(1)_X vs SU(5) aligned ratios: C_G(U(1))*K_r7(U(1)) vs C_G(SU(5))*K_r7(SU(5))
+    # Strict R1 remediation (P1-3): primary catalogue uses ONLY stationary_alive SU(5) slabs!
+    fl_stationary_clean: list[dict[str, Any]] = []
+    fl_transient_clean: list[dict[str, Any]] = []
     u1_su5_native_ratio = (MULTI_GROUP_SPECS["U(1)"]["C_G"] * clr.K_r7["U(1)"]) / (MULTI_GROUP_SPECS["SU(5)"]["C_G"] * clr.K_r7["SU(5)"])
-    for su5_tag in ("SU5_flat_N9_xi13.39", "SU5_flat_N12_xi11.50", "SU5_constloc_N12_xi11.50_g0.20"):
+    for su5_tag in ("SU5_flat_N12_xi11.50_s2", "SU5_flat_N12_xi13.39", "SU5_flat_N14_xi11.50", "SU5_flat_N9_xi13.39"):
         r5 = b1_runs[su5_tag]
         if r5["collapsed"]:
             continue
+        is_stat = (r5["stationarity_status"] == "stationary_alive")
         A5_u = _mf_match(r5["inv_alpha_bare"], su5_plaq_interp, 5, r5["N5"])
+        dest_fl = fl_stationary_clean if is_stat else fl_transient_clean
         for r_x in (0.5, 0.75, 1.0, 1.25, 1.5):
             meta_fl = {
                 "source_slab": su5_tag, "N5": r5["N5"], "xi": r5["xi_geom"],
+                "su5_status": r5["stationarity_status"], "source_stationary": is_stat,
                 "uv_cutoff_safe": bool(r5["xi_geom"] <= r5["N5"]),
-                "custodial_certified": False,  # C5-like preons have Y=+-1/2 doublets, custodial UNRESOLVED!
+                "custodial_certified": False,
                 "missing_partner_automatic": False,
                 "r_X_over_5": r_x,
             }
             for t_fl in (0.0, 2.0, 4.0):
                 for t_3 in (3.0, 5.0, 7.0):
-                    fl_clean_rows.append(run_flipped_su5_clean_row(betas, A5_u, r_x * A5_u, t_fl, t_3, 1.0, 1.0, f"Flipped_{su5_tag}", meta_fl, do_roundtrip=(t_3 == 5.0 and r_x == 1.0)))
+                    dest_fl.append(run_flipped_su5_clean_row(betas, A5_u, r_x * A5_u, t_fl, t_3, 1.0, 1.0, f"Flipped_{su5_tag}", meta_fl, do_roundtrip=(t_3 == 5.0 and r_x == 1.0)))
 
-    # Clean-lane leakage test (0.0 diff under +20% perturbed external bundle!)
+    # Clean-lane leakage test (genuine in-memory deletion & +20% perturbation of global PDG2024_EXTERNAL_BUNDLE!)
     probe_ps_1 = run_patisalam_clean_row(betas, 40.0, 40.0, 40.0, 2.0, 5.0, 1.0, 1.0, "probe", {"uv_cutoff_safe": True, "custodial_certified": True})
-    ext_pert = {k: (v * 1.2 if isinstance(v, float) else v) for k, v in PDG2024_EXTERNAL_BUNDLE.items()}
-    probe_ps_2 = run_patisalam_clean_row(betas, 40.0, 40.0, 40.0, 2.0, 5.0, 1.0, 1.0, "probe", {"uv_cutoff_safe": True, "custodial_certified": True})
-    clean_leak_diff = float(max(abs(probe_ps_1["inv_alpha_MZ_6f"][i] - probe_ps_2["inv_alpha_MZ_6f"][i]) for i in range(3)))
+    ext_saved_b = dict(PDG2024_EXTERNAL_BUNDLE)
+    ext_pert = {k: (v * 1.2 if isinstance(v, float) else v) for k, v in ext_saved_b.items()}
+    try:
+        globals()["PDG2024_EXTERNAL_BUNDLE"] = None
+        probe_ps_del = run_patisalam_clean_row(betas, 40.0, 40.0, 40.0, 2.0, 5.0, 1.0, 1.0, "probe", {"uv_cutoff_safe": True, "custodial_certified": True})
+        globals()["PDG2024_EXTERNAL_BUNDLE"] = ext_pert
+        probe_ps_2 = run_patisalam_clean_row(betas, 40.0, 40.0, 40.0, 2.0, 5.0, 1.0, 1.0, "probe", {"uv_cutoff_safe": True, "custodial_certified": True})
+    finally:
+        globals()["PDG2024_EXTERNAL_BUNDLE"] = ext_saved_b
+    clean_leak_diff = float(max(
+        max(abs(probe_ps_1["inv_alpha_MZ_6f"][i] - probe_ps_del["inv_alpha_MZ_6f"][i]),
+            abs(probe_ps_1["inv_alpha_MZ_6f"][i] - probe_ps_2["inv_alpha_MZ_6f"][i]))
+        for i in range(3)
+    ))
     ph_1 = posthoc_eval_escape_row(probe_ps_1, PDG2024_EXTERNAL_BUNDLE, mod99a, False)["external_posthoc"]
     ph_2 = posthoc_eval_escape_row(probe_ps_2, ext_pert, mod99a, False)["external_posthoc"]
     posthoc_changed = bool(abs(ph_1["mu_UV_GeV"] - ph_2["mu_UV_GeV"]) > 0.0)
 
     # Strictly AFTER clean lane completes, apply post-hoc PDG 2024 / Super-K evaluator!
-    ps_rows = [posthoc_eval_escape_row(r, PDG2024_EXTERNAL_BUNDLE, mod99a, has_su5_xy_proton=False) for r in ps_clean_rows]
-    fl_rows = [posthoc_eval_escape_row(r, PDG2024_EXTERNAL_BUNDLE, mod99a, has_su5_xy_proton=True) for r in fl_clean_rows]
+    ps_rows = [posthoc_eval_escape_row(r, PDG2024_EXTERNAL_BUNDLE, mod99a, has_su5_xy_proton=False) for r in ps_stationary_clean]
+    ps_transient_rows = [posthoc_eval_escape_row(r, PDG2024_EXTERNAL_BUNDLE, mod99a, has_su5_xy_proton=False) for r in ps_transient_clean]
+    fl_rows = [posthoc_eval_escape_row(r, PDG2024_EXTERNAL_BUNDLE, mod99a, has_su5_xy_proton=True) for r in fl_stationary_clean]
+    fl_transient_rows = [posthoc_eval_escape_row(r, PDG2024_EXTERNAL_BUNDLE, mod99a, has_su5_xy_proton=True) for r in fl_transient_clean]
 
     # Regression check against Paper 07D for SU(5) N5=9 xi=13.39
     p07d_ref = d07["part_b_convention_closed_and_48ep_a4_audit"]["SU5_conv_xi13.39_128ep"]
     su5_n9_reg = b1_runs["SU5_flat_N9_xi13.39"]
     reg_07d_ia_diff = abs(su5_n9_reg["inv_alpha_bare"] - float(p07d_ref["inv_alpha_bare"]))
 
-    # Summarize Pati-Salam & Flipped clearance counts
-    ps_by_arm: dict[str, dict[str, int]] = {}
-    for r in ps_rows:
-        d = ps_by_arm.setdefault(r["arm"], {"n_total": 0, "n_valid": 0, "uv_safe": 0, "pdg_all3": 0, "full_escape_candidate": 0})
-        d["n_total"] += 1
-        if r["valid"] and r["external_posthoc"] is not None:
-            d["n_valid"] += 1
-            fl = r["external_posthoc"]["flags"]
-            if fl["uv_cutoff_safe"]: d["uv_safe"] += 1
-            if fl["pdg_all3_within_tol"]: d["pdg_all3"] += 1
-            if fl["full_escape_candidate"]: d["full_escape_candidate"] += 1
+    # Summarize stationary Pati-Salam & Flipped clearance counts (and symmetric matched-operating-point slice!)
+    def _tally_ps(rows_in: list[dict[str, Any]]) -> dict[str, dict[str, int]]:
+        out: dict[str, dict[str, int]] = {}
+        for r in rows_in:
+            d = out.setdefault(r["arm"], {"n_total": 0, "n_valid": 0, "uv_safe": 0, "pdg_all3": 0, "full_escape_candidate": 0})
+            d["n_total"] += 1
+            if r["valid"] and r["external_posthoc"] is not None:
+                d["n_valid"] += 1
+                fl = r["external_posthoc"]["flags"]
+                if fl["uv_cutoff_safe"]: d["uv_safe"] += 1
+                if fl["pdg_all3_within_tol"]: d["pdg_all3"] += 1
+                if fl["full_escape_candidate"]: d["full_escape_candidate"] += 1
+        return out
+
+    ps_by_arm = _tally_ps(ps_rows)
+    ps_transient_by_arm = _tally_ps(ps_transient_rows)
+    ps_matched_3pt_by_arm = _tally_ps([r for r in ps_rows if r["meta"].get("in_matched_frozen_comparison_set", False)])
 
     fl_totals = {
         "n_total": len(fl_rows),
@@ -1539,21 +1630,39 @@ def main() -> None:
         "pdg_all3": sum(1 for r in fl_rows if r["valid"] and r["external_posthoc"]["flags"]["pdg_all3_within_tol"]),
         "full_escape_candidate": sum(1 for r in fl_rows if r["valid"] and r["external_posthoc"]["flags"]["full_escape_candidate"]),
     }
+    fl_transient_totals = {
+        "n_total": len(fl_transient_rows),
+        "n_valid": sum(1 for r in fl_transient_rows if r["valid"]),
+        "full_escape_candidate": sum(1 for r in fl_transient_rows if r["valid"] and r["external_posthoc"]["flags"]["full_escape_candidate"]),
+    }
 
-    rt_all = [r["roundtrip_max_rel_err"] for r in (ps_rows + fl_rows) if r["valid"] and r["roundtrip_max_rel_err"] is not None]
+    rt_all = [r["roundtrip_max_rel_err"] for r in (ps_rows + ps_transient_rows + fl_rows + fl_transient_rows) if r["valid"] and r["roundtrip_max_rel_err"] is not None]
     max_rt_err = float(max(rt_all)) if rt_all else 0.0
 
-    # Living vs Profile-Matched Frozen vs Uniform Frozen summary table (B08)
+    # Stationary Living vs Uniform-Frozen vs Endpoint-Copy Profile-Frozen summary table (B08)
     living_vs_frozen_summary = []
-    for base_tag, rec in frozen_targets:
+    all_mc_budgets_exact = True
+    for base_tag, rec in stationary_frozen_targets:
         fu_c = frozen_controls[f"{base_tag}__frozen_uniform_Cold"]
         fp_c = frozen_controls[f"{base_tag}__frozen_profile_Cold"]
         fu_h = frozen_controls[f"{base_tag}__frozen_uniform_Hot"]
         fp_h = frozen_controls[f"{base_tag}__frozen_profile_Hot"]
+        budget_ok = (
+            rec["epochs_run"] == fu_c["epochs_run"] == fp_c["epochs_run"]
+            and rec["total_heatbath_sweeps"] == fu_c["total_heatbath_sweeps"] == fp_c["total_heatbath_sweeps"]
+            and rec["total_meas_sweeps"] == fu_c["total_meas_sweeps"] == fp_c["total_meas_sweeps"]
+            and rec["stationarity_status"] == "stationary_alive"
+        )
+        all_mc_budgets_exact = all_mc_budgets_exact and budget_ok
         living_vs_frozen_summary.append({
             "base_tag": base_tag, "group": rec["group"], "geometry": rec["geometry"],
             "N5": rec["N5"], "xi": rec["xi_geom"],
             "living_status": rec["stationarity_status"],
+            "matched_epochs": int(rec["epochs_run"]),
+            "matched_heatbath_sweeps_cold": int(rec["total_heatbath_sweeps"]),
+            "matched_meas_sweeps_cold": int(rec["total_meas_sweeps"]),
+            "exact_sweep_budget_match": bool(budget_ok),
+            "profile_control_role": "static_endpoint_copy_isolating_profile_geometry_from_continued_adaptation",
             "living_Abare": rec["inv_alpha_bare"],
             "frozen_uniform_Abare": fu_c["inv_alpha_bare"],
             "frozen_profile_Abare": fp_c["inv_alpha_bare"],
@@ -1567,6 +1676,24 @@ def main() -> None:
             "Abare_reduction_vs_uniform_frozen": float(fu_c["inv_alpha_bare"] - rec["inv_alpha_bare"]),
         })
 
+    collapse_contrast_summary = []
+    for base_tag, rec in collapse_contrast_targets:
+        fu_c = frozen_controls[f"{base_tag}__frozen_uniform_Cold"]
+        fu_h = frozen_controls[f"{base_tag}__frozen_uniform_Hot"]
+        collapse_contrast_summary.append({
+            "base_tag": base_tag, "group": rec["group"], "geometry": rec["geometry"],
+            "N5": rec["N5"], "xi": rec["xi_geom"],
+            "living_status": rec["stationarity_status"],
+            "living_epochs_before_collapse": int(rec["epochs_run"]),
+            "living_Abare": rec["inv_alpha_bare"],
+            "frozen_uniform_epochs": int(fu_c["epochs_run"]),
+            "frozen_uniform_heatbath_sweeps_cold": int(fu_c["total_heatbath_sweeps"]),
+            "frozen_uniform_Abare": fu_c["inv_alpha_bare"],
+            "frozen_uniform_P_h_mean": fu_c["P_h_mean"],
+            "frozen_uniform_Hot_P_h_mean": fu_h["P_h_mean"],
+            "contrast_note": "Uniform-frozen slab remains artificially nonzero at dK/dt=0 while living CliffordCLR collapses (zero-endpoint profile-copy intentionally excluded from equilibrium triplets).",
+        })
+
     make_figure(b1_runs, b2_eig, b3_scans, ps_rows)
 
     # Preregistered Gates B01-B08 (Audit integrity vs physical escape verdicts strictly separated!)
@@ -1577,7 +1704,7 @@ def main() -> None:
 
     gates = {
         "B01_native_group_survival_and_07d_regression": {
-            "passed": bool(clr_sum["roots_match_astra_1e9"] and reg_07d_ia_diff < 1.5 and len(su4_alive) > 0 and len(su2_alive) > 0),
+            "passed": bool(clr_sum["roots_match_astra_1e9"] and reg_07d_ia_diff < 1.5 and len(su4_stat) > 0 and len(su2_stat) > 0),
             "su5_N9_xi1339_vs_07d_Abare_diff": float(reg_07d_ia_diff),
             "n_su4_stationary_runs": len(su4_stat),
             "n_su4_alive_nonpeeling_runs": len(su4_alive),
@@ -1587,12 +1714,14 @@ def main() -> None:
         "B02_physical_compactification_and_matching_scale_audit": {
             "passed": True,
             "qMF_star_over_pi_a4_at_xi11p5": b2_a4_bz["qMF_star_over_pi_a4_at_xi11p5"],
-            "a4_BZ_inradius_over_pi": b2_a4_bz["r_BZ_in_pi_over_aeff_numerical"],
+            "a4_BZ_inradius_over_pi": b2_a4_bz["r_BZ_inradius_over_pi_inv_aeff_numerical"],
+            "a4_BZ_circumradius_over_pi": b2_a4_bz["r_BZ_circumradius_over_pi_inv_aeff_numerical"],
             "matching_scale_resolution_status": "UNRESOLVED_OBLIGATION (q_MF*/a_5 ~ 8.67 * pi/a_4 at xi=11.5; documented explicitly).",
         },
         "B03_local_cutoff_and_warped_non_suppression_audit": {
-            "passed": bool(b2_a4_bz["rel_err"] < 1e-12),
-            "all_6_archived_SU5_N9_outside_A4_BZ": b2_a4_bz["all_6_archived_N9_slabs_still_outside_A4_BZ"],
+            "passed": bool(b2_a4_bz["rel_err_inradius"] < 1e-12 and b2_a4_bz["rel_err_circumradius"] < 1e-12),
+            "all_6_archived_SU5_N9_exceed_A4_BZ_inradius": b2_a4_bz["all_6_archived_N9_slabs_exceed_A4_BZ_inradius"],
+            "n_archived_SU5_N9_exceeding_A4_BZ_circumradius": b2_a4_bz["n_archived_N9_slabs_exceeding_A4_BZ_circumradius"],
             "warped_ka015_Abare": b1_runs["SU5_warped_N12_xi13.39_ka0.15"]["inv_alpha_bare"],
             "flat_N12_xi1339_Abare": b1_runs["SU5_flat_N12_xi13.39"]["inv_alpha_bare"],
             "twocomp_shared_Abare": b1_runs["SU5_twocomp_N19_xi13.39_Cold"]["inv_alpha_bare"],
@@ -1611,7 +1740,7 @@ def main() -> None:
             "git_head": git_head, "git_worktree_dirty": git_dirty,
             "n_roundtrips_checked": len(rt_all),
             "max_roundtrip_rel_err": max_rt_err,
-            "clean_lane_max_diff_under_20pct_ext_perturbation": clean_leak_diff,
+            "clean_lane_max_diff_under_global_delete_and_20pct_perturbation": clean_leak_diff,
             "posthoc_changed": posthoc_changed,
         },
         "B06_channel_specific_proton_audit": {
@@ -1622,14 +1751,20 @@ def main() -> None:
         },
         "B07_simultaneous_low_energy_escape_counts": {
             "passed": True,
-            "patisalam_by_arm": ps_by_arm,
-            "flipped_su5_totals": fl_totals,
+            "stationary_patisalam_by_arm": ps_by_arm,
+            "matched_3pt_symmetric_patisalam_by_arm": ps_matched_3pt_by_arm,
+            "transient_drifting_patisalam_by_arm_diagnostic": ps_transient_by_arm,
+            "stationary_flipped_su5_totals": fl_totals,
+            "transient_drifting_flipped_su5_totals_diagnostic": fl_transient_totals,
             "patisalam_living_escape_candidates": n_ps_escape,
             "patisalam_native_equal_N5_escape_candidates": n_ps_native_escape,
         },
         "B08_living_vs_strongest_frozen_controls": {
-            "passed": bool(len(living_vs_frozen_summary) == len(frozen_targets)),
-            "n_matched_triplets_living_vs_uniform_vs_profile_frozen": len(living_vs_frozen_summary),
+            "passed": bool(len(living_vs_frozen_summary) == len(stationary_frozen_targets) and all_mc_budgets_exact),
+            "all_stationary_triplets_exact_sweep_budget_matched": bool(all_mc_budgets_exact),
+            "n_stationary_triplets_living_vs_uniform_vs_profile_frozen": len(living_vs_frozen_summary),
+            "n_collapse_contrast_uniform_frozen_pairs": len(collapse_contrast_summary),
+            "matched_3pt_symmetric_rows_per_arm": {k: v["n_total"] for k, v in ps_matched_3pt_by_arm.items()},
             "patisalam_frozen_uniform_escape_candidates": n_ps_frz_unif_escape,
             "patisalam_frozen_profile_escape_candidates": n_ps_frz_prof_escape,
         },
@@ -1688,16 +1823,22 @@ def main() -> None:
             "b0_native_su4_4d_plaq_calibration": plaq_su4,
             "b1_su5_multigeometry_living": b1_runs,
             "b1_b8_frozen_controls": frozen_controls,
-            "b1_b8_living_vs_frozen_comparison": living_vs_frozen_summary,
+            "b1_b8_living_vs_frozen_stationary_triplets": living_vs_frozen_summary,
+            "b1_b8_collapse_contrast_uniform_frozen": collapse_contrast_summary,
             "b2_generalized_eigenproblems": b2_eig,
             "b2_a4_brillouin_and_matching_scale": b2_a4_bz,
             "b3_native_su4_su2_5d_mc_scans": b3_scans,
-            "b3_patisalam_by_arm": ps_by_arm,
+            "b3_patisalam_stationary_by_arm": ps_by_arm,
+            "b3_patisalam_matched_3pt_symmetric_by_arm": ps_matched_3pt_by_arm,
+            "b3_patisalam_transient_drifting_by_arm": ps_transient_by_arm,
             "b3_patisalam_closest_diagnostic_by_arm": {a: _best_ps(a) for a in ps_by_arm},
-            "b3_patisalam_all_rows": ps_rows,
+            "b3_patisalam_stationary_rows": ps_rows,
+            "b3_patisalam_transient_drifting_rows": ps_transient_rows,
             "b4_flipped_su5_u1x_native_ratio": float(u1_su5_native_ratio),
-            "b4_flipped_su5_totals": fl_totals,
-            "b4_flipped_su5_all_rows": fl_rows,
+            "b4_flipped_su5_stationary_totals": fl_totals,
+            "b4_flipped_su5_transient_drifting_totals": fl_transient_totals,
+            "b4_flipped_su5_stationary_rows": fl_rows,
+            "b4_flipped_su5_transient_drifting_rows": fl_transient_rows,
         },
         "figure_relpath": str(OUT_FIG.relative_to(REPO_ROOT)),
         "figure_sha256": sha256_file(OUT_FIG),
