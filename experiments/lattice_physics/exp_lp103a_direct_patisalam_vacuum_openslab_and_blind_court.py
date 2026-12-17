@@ -161,8 +161,19 @@ def _exact_chiR_rational_certificate(mu2: sp.Rational, lam1: sp.Rational, lam2: 
     V = sp.expand(-mu2 * trM + lam1 * trM ** 2 + lam2 * trM2)
 
     subs_vac = {phi[k]: (sp.sqrt(2 * v2) if k == 0 else sp.Integer(0)) for k in range(16)}
-    grad = [sp.simplify(sp.diff(V, phi[k]).subs(subs_vac)) for k in range(16)]
-    H = sp.Matrix(16, 16, lambda i, j: sp.simplify(sp.diff(V, phi[i], phi[j]).subs(subs_vac)))
+    grad = []
+    for k in range(16):
+        sub_k = {phi[m]: val for m, val in subs_vac.items() if m != k}
+        v_1d = sp.expand(V.subs(sub_k))
+        grad.append(sp.expand(sp.diff(v_1d, phi[k]).subs(phi[k], subs_vac[phi[k]])))
+    H = sp.zeros(16, 16)
+    for i in range(16):
+        for j in range(i, 16):
+            sub_ij = {phi[m]: val for m, val in subs_vac.items() if m != i and m != j}
+            v_2d = sp.expand(V.subs(sub_ij))
+            val = sp.expand(sp.diff(v_2d, phi[i], phi[j]).subs({phi[i]: subs_vac[phi[i]], phi[j]: subs_vac[phi[j]]}))
+            H[i, j] = val
+            H[j, i] = val
 
     # Gauge tangent matrix G (16 x 18): delta chi = i (T_4 chi - chi T_2)
     # Factor out sqrt(2*v2) cleanly so entries lie in Q (same column space & rank!)
@@ -226,60 +237,50 @@ def _exact_chiLR_rational_certificate(
     chiR = sp.Matrix(4, 2, lambda a, i: (phiR[4 * a + 2 * i] + sp.I * phiR[4 * a + 2 * i + 1]) / rt2)
     chiR_d = sp.Matrix(2, 4, lambda i, a: (phiR[4 * a + 2 * i] - sp.I * phiR[4 * a + 2 * i + 1]) / rt2)
 
-    ML = chiL_d * chiL
-    MR = chiR_d * chiR
-    xL = sp.expand(ML[0, 0] + ML[1, 1])
-    xR = sp.expand(MR[0, 0] + MR[1, 1])
-    VL = -mu2 * xL + lam1 * xL ** 2 + lam2 * sp.expand((ML * ML).trace())
-    VR = -mu2 * xR + lam1 * xR ** 2 + lam2 * sp.expand((MR * MR).trace())
-
-    # Cross terms: a xL xR + b ||chiL^dag chiR||_F^2 + 2 Re(c det(chiL^dag chiR) + d det[chiL, chiR])
-    # Note: both determinants are degree-2 in chiL and degree-2 in chiR, and we include them explicitly!
-    C_LR = chiL_d * chiR
-    frob2 = sp.expand((C_LR.H * C_LR).trace()) if False else sp.expand(
-        sum(
-            (chiL_d * chiR)[i, j] * (chiR_d * chiL)[j, i]
-            for i in range(2)
-            for j in range(2)
-        )
-    )
-    det_cross = C_LR[0, 0] * C_LR[1, 1] - C_LR[0, 1] * C_LR[1, 0]
-    det_cross_conj = (
-        (chiR_d * chiL)[0, 0] * (chiR_d * chiL)[1, 1]
-        - (chiR_d * chiL)[0, 1] * (chiR_d * chiL)[1, 0]
-    )
-    # 4x4 block [chiL | chiR]
-    B4 = sp.Matrix(4, 4, lambda r, k: chiL[r, k] if k < 2 else chiR[r, k - 2])
-    B4_conj = sp.Matrix(4, 4, lambda r, k: (
-        (phiL[4 * r + 2 * k] - sp.I * phiL[4 * r + 2 * k + 1]) / rt2
-        if k < 2
-        else (phiR[4 * r + 2 * (k - 2)] - sp.I * phiR[4 * r + 2 * (k - 2) + 1]) / rt2
-    ))
-    det_blk = B4.det()
-    det_blk_conj = B4_conj.det()
-
-    V_LR = (
-        VL
-        + VR
-        + a_c * xL * xR
-        + b_c * frob2
-        + c_c * (det_cross + det_cross_conj)
-        + d_c * (det_blk + det_blk_conj)
-    )
-
     # Evaluate at LR-breaking vacuum chi_L = 0, chi_R = diag(sqrt(v2), 0) => R0 = sqrt(2*v2)
     subs_vac = {phiL[k]: sp.Integer(0) for k in range(16)}
     for k in range(16):
         subs_vac[phiR[k]] = sp.sqrt(2 * v2) if k == 0 else sp.Integer(0)
 
-    # Differentiate cleanly: keep only terms up to quadratic order in perturbations (exact for Hessian!)
-    # Because V_LR is a polynomial, exact sympy diff + subs is fast when differentiating term-by-term.
-    grad = [sp.simplify(sp.diff(V_LR, v).subs(subs_vac)) for v in all_phi]
+    # Evaluate exact gradient & Hessian via 1-var / 2-var exact restriction (identically equal to full partial
+    # derivatives at subs_vac, while avoiding symbolic expression blowup on 32-variable 4x4 determinants!).
+    def _eval_V_sub(sub_map: dict) -> sp.Expr:
+        cL = chiL.subs(sub_map)
+        cLd = chiL_d.subs(sub_map)
+        cR = chiR.subs(sub_map)
+        cRd = chiR_d.subs(sub_map)
+        mL = cLd * cL
+        mR = cRd * cR
+        xl = mL[0, 0] + mL[1, 1]
+        xr = mR[0, 0] + mR[1, 1]
+        vl = -mu2 * xl + lam1 * xl ** 2 + lam2 * (mL * mL).trace()
+        vr = -mu2 * xr + lam1 * xr ** 2 + lam2 * (mR * mR).trace()
+        clr = cLd * cR
+        crl = cRd * cL
+        f2 = sum(clr[ii, jj] * crl[jj, ii] for ii in range(2) for jj in range(2))
+        dc = clr[0, 0] * clr[1, 1] - clr[0, 1] * clr[1, 0]
+        dcc = crl[0, 0] * crl[1, 1] - crl[0, 1] * crl[1, 0]
+        b4 = sp.Matrix(4, 4, lambda r, k: cL[r, k] if k < 2 else cR[r, k - 2])
+        b4c = sp.Matrix(4, 4, lambda r, k: cLd[k, r] if k < 2 else cRd[k - 2, r])
+        db = b4.det()
+        dbc = b4c.det()
+        return sp.expand(vl + vr + a_c * xl * xr + b_c * f2 + c_c * (dc + dcc) + d_c * (db + dbc))
+
+    grad = []
+    for k in range(32):
+        sub_k = {all_phi[m]: subs_vac[all_phi[m]] for m in range(32) if m != k}
+        v_1d = _eval_V_sub(sub_k)
+        grad.append(sp.expand(sp.diff(v_1d, all_phi[k]).subs(all_phi[k], subs_vac[all_phi[k]])))
     H = sp.zeros(32, 32)
     for i in range(32):
-        d1 = sp.diff(V_LR, all_phi[i])
         for j in range(i, 32):
-            val = sp.simplify(sp.diff(d1, all_phi[j]).subs(subs_vac))
+            sub_ij = {all_phi[m]: subs_vac[all_phi[m]] for m in range(32) if m != i and m != j}
+            v_2d = _eval_V_sub(sub_ij)
+            val = sp.expand(
+                sp.diff(v_2d, all_phi[i], all_phi[j]).subs(
+                    {all_phi[i]: subs_vac[all_phi[i]], all_phi[j]: subs_vac[all_phi[j]]}
+                )
+            )
             H[i, j] = val
             H[j, i] = val
 
