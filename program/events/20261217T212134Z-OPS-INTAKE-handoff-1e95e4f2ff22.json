@@ -1,0 +1,29 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-17T21:21:34.523007Z",
+  "branch": "ops/early-certification-checks",
+  "commit": "f3a38261477d6239084df1a8993783161d90fcb3",
+  "content_sha256": "1e95e4f2ff22663f3520867df58435b27f703bacd8f425bc86fe24f60ea2b50e",
+  "id": "20261217T212134Z-OPS-INTAKE-handoff-1e95e4f2ff22",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20261217T212133Z-OPS-EARLY-CERTIFICATION-decision-23cdbebde57b.json",
+      "?? program/packets/OPS-EARLY-CERTIFICATION.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Measure the checks and verify pre-fuse failure handling."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T212133Z-foundation-intake-author-e527483f",
+    "status": "complete",
+    "summary": "Scope the requested early certification checks independently of the current clearinghouse candidate.",
+    "validation": [
+      "No changes to the active candidate or its evidence."
+    ]
+  },
+  "schema_version": 1
+}

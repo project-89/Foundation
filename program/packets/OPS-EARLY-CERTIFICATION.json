@@ -1,0 +1,55 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [],
+  "claim_ids": [
+    "OPS-CONTROL-INTEGRITY"
+  ],
+  "history": [
+    {
+      "actor": "foundation-intake-author",
+      "at": "2026-12-17T21:21:33.655269Z",
+      "event_id": "20261217T212133Z-OPS-EARLY-CERTIFICATION-decision-23cdbebde57b",
+      "initial": true,
+      "reason": "Detect inexpensive certification failures before the owner waits for full validation or a reviewer spends a single-use attempt.",
+      "stage": "scout"
+    }
+  ],
+  "id": "OPS-EARLY-CERTIFICATION",
+  "lane": "operations",
+  "next_action": "Validate early failure detection on an isolated branch while the preceding integration is under review.",
+  "objective": "Detect inexpensive certification failures before the owner waits for full validation or a reviewer spends a single-use attempt.",
+  "prerequisites": [],
+  "priority": "P0",
+  "roles": {
+    "author": "lean-steward",
+    "integrator": "lean-steward",
+    "orchestrator": "michael",
+    "referee": "fresh-readiness-referee",
+    "scout": "lean-steward"
+  },
+  "stage": "scout",
+  "success_criteria": [
+    "Reconcile discovered test names with the official timing recorder and immutable baseline without running the full suite.",
+    "Surface runtime, storage, permissions, source binding and harness failures early. Preserve all existing owner checks, full suite requirements and independent certification."
+  ],
+  "title": "Early certification checks for the local clearinghouse",
+  "work_kind": "operations",
+  "write_scope": [
+    "ci/review_gate.py",
+    "ci/review_smoke.py",
+    "docs/REVIEW_GATE_PROTOCOL.md",
+    "docs/referee_transcripts/EARLY_CERTIFICATION.md",
+    "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+    "experiments/lm_core/tests/test_review_gate.py",
+    "generated/living_mind_inventory.json",
+    "generated/living_mind_status.md",
+    "generated/program_graph.json",
+    "generated/program_status.md",
+    "program/events/*-OPS-EARLY-CERTIFICATION-*.json",
+    "program/events/*-OPS-INTAKE-handoff-*.json",
+    "program/events/20261217T212133Z-OPS-EARLY-CERTIFICATION-decision-23cdbebde57b.json",
+    "program/packets/OPS-EARLY-CERTIFICATION.json"
+  ]
+}
