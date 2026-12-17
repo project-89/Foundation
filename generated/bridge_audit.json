@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2188,
+  "standalone_mathematics": 2191,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 45,
+  "eft_interface_bridged": 47,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 397,
+  {"total": 402,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 319,
+    "standalone_mathematics": 322,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 45,
+    "eft_interface_bridged": 47,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 397,
+ {"total": 402,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -3152,6 +3152,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.unified_trace_clr_cost_and_equilibrium_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4 (MOD 104) — IRREDUCIBLE `.rooted` LIVING-WALL DISCRETE RELAXATION & CURVATURE-EXCESS BRIDGE (`eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingHypercolorRunningDiscreteRelaxationAndCurvatureExcess.canonical_living_wall_relaxation_and_curvature_excess_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 5 (MOD 104) — KERNEL-CERTIFIED PHYSICAL-ALIGNMENT `(0, 1)` WITNESS & STRICT WALL CURVATURE EXCESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingHypercolorRunningDiscreteRelaxationAndCurvatureExcess.canonical_physical_alignment_witness_and_wall_curvature_excess"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 3 (MOD 104) — EXACT `q`-INDEPENDENT CURVATURE-EXCESS COEFFICIENT & CUBIC CLIFF AMPLIFICATION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingHypercolorRunningDiscreteRelaxationAndCurvatureExcess.curvature_excess_coefficient_and_cliff_amplification_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 2 (MOD 104) — EXACT DISCRETE TANGENT-RELAXATION ENDPOINT IDENTITY & CONDITIONAL FINITE-HORIZON COMPLIANCE BIAS",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingHypercolorRunningDiscreteRelaxationAndCurvatureExcess.discrete_tangent_relaxation_and_endpoint_compliance_bias_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 10,
+    "title":
+    "PART 1 (MOD 104) — HYPERCOLOR–COLOR 1-LOOP RG MONOTONICITY, SYMPLECTIC BETA/WITTEN ACCOUNTING & CASIMIR SIGN INVERSION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingHypercolorRunningDiscreteRelaxationAndCurvatureExcess.hypercolor_color_rg_monotonicity_and_casimir_sign_inversion_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 6,
     "title":
@@ -5939,12 +5999,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 319,
+   "standalone_mathematics": 322,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 45,
+   "eft_interface_bridged": 47,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -6282,7 +6342,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3337,
+ "node_count": 3342,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6482,6 +6542,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingHotSoupDerrickVirialAndSolitonEmergence.canonical_living_soliton_substrate_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4 (MOD 104) — IRREDUCIBLE `.rooted` LIVING-WALL DISCRETE RELAXATION & CURVATURE-EXCESS BRIDGE (`eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingHypercolorRunningDiscreteRelaxationAndCurvatureExcess.canonical_living_wall_relaxation_and_curvature_excess_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 5 (MOD 104) — KERNEL-CERTIFIED PHYSICAL-ALIGNMENT `(0, 1)` WITNESS & STRICT WALL CURVATURE EXCESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingHypercolorRunningDiscreteRelaxationAndCurvatureExcess.canonical_physical_alignment_witness_and_wall_curvature_excess"},
   {"total_conjuncts": 12,
    "title":
    "PART 3 (MOD 91) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `LivingOrbifoldPrecisionUnificationPackage` MASTER BRIDGE (`.rooted`, `eft_interface_bridged`)",
