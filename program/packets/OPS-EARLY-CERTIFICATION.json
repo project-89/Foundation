@@ -37,6 +37,8 @@
   "work_kind": "operations",
   "write_scope": [
     ".github/workflows/foundation-ci.yml",
+    "README.md",
+    "ci/check_math_views.py",
     "ci/review_gate.py",
     "ci/review_smoke.py",
     "ci/verify_tracks.py",
