@@ -1,0 +1,24 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-17T21:49:06.223242Z",
+  "branch": "ops/early-certification-checks",
+  "commit": "6ccbef097a792c5cdc0082ec8feacad2fbce69f5",
+  "content_sha256": "d0013ae8d59704bf1157bb6f60892b8fefe2cf8575bf282c4ba82b5d7990e42b",
+  "id": "20261217T214906Z-OPS-EARLY-CERTIFICATION-handoff-d0013ae8d597",
+  "kind": "handoff",
+  "packet": "OPS-EARLY-CERTIFICATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Implement and exercise verification routing on the draft."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T214830Z-lean-steward-7a9e456b",
+    "status": "complete",
+    "summary": "Scoped separate verification tracks for ordinary changes while retaining full certification at integration.",
+    "validation": []
+  },
+  "schema_version": 1
+}
