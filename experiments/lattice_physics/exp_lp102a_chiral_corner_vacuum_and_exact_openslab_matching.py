@@ -1004,12 +1004,13 @@ def _build_blind_exact_openslab_catalogue(
     rvh_iso = float(exp101a.SUBSTRATE_GEOMS["A4"]["ratio_vh_iso"])
 
     betas = d101a["parts"]["a2_rational_betas_trinification_and_rg"]["exact_rational_betas"]
-    b_uv = np.array([float(x) for x in betas["cyclic_SU4_cubed_M4_Z8_6i"]["b"]], dtype=np.float64)
-    B_uv = np.array([[float(x) for x in row] for row in betas["cyclic_SU4_cubed_M4_Z8_6i"]["B"]], dtype=np.float64)
-    b_sm_hc = np.array([float(x) for x in betas["SM_plus_4EW_Sp4h"]["b"]], dtype=np.float64)
-    B_sm_hc = np.array([[float(x) for x in row] for row in betas["SM_plus_4EW_Sp4h"]["B"]], dtype=np.float64)
-    b_sm1H = np.array([float(x) for x in betas["SM_plus_1H"]["b"]], dtype=np.float64)
-    B_sm1H = np.array([[float(x) for x in row] for row in betas["SM_plus_1H"]["B"]], dtype=np.float64)
+    _f = lambda x: float(Fraction(str(x)))
+    b_uv = np.array([_f(x) for x in betas["cyclic_SU4_cubed_M4_Z8_6i"]["b"]], dtype=np.float64)
+    B_uv = np.array([[_f(x) for x in row] for row in betas["cyclic_SU4_cubed_M4_Z8_6i"]["B"]], dtype=np.float64)
+    b_sm_hc = np.array([_f(x) for x in betas["SM_plus_4EW_Sp4h"]["b"]], dtype=np.float64)
+    B_sm_hc = np.array([[_f(x) for x in row] for row in betas["SM_plus_4EW_Sp4h"]["B"]], dtype=np.float64)
+    b_sm1H = np.array([_f(x) for x in betas["SM_plus_1H"]["b"]], dtype=np.float64)
+    B_sm1H = np.array([[_f(x) for x in row] for row in betas["SM_plus_1H"]["B"]], dtype=np.float64)
 
     anchors = exp101a._build_blind_su4_stationary_anchors(d100b)
     scans = d100b["parts"]["b3_native_su4_su2_5d_mc_scans"]
@@ -1137,10 +1138,11 @@ def run_part_a3_revised_precision_and_convexity(
         })
 
     betas = d101a["parts"]["a2_rational_betas_trinification_and_rg"]["exact_rational_betas"]
-    b_sm_hc = np.array([float(x) for x in betas["SM_plus_4EW_Sp4h"]["b"]], dtype=np.float64)
-    B_sm_hc = np.array([[float(x) for x in row] for row in betas["SM_plus_4EW_Sp4h"]["B"]], dtype=np.float64)
-    b_sm1H = np.array([float(x) for x in betas["SM_plus_1H"]["b"]], dtype=np.float64)
-    B_sm1H = np.array([[float(x) for x in row] for row in betas["SM_plus_1H"]["B"]], dtype=np.float64)
+    _f = lambda x: float(Fraction(str(x)))
+    b_sm_hc = np.array([_f(x) for x in betas["SM_plus_4EW_Sp4h"]["b"]], dtype=np.float64)
+    B_sm_hc = np.array([[_f(x) for x in row] for row in betas["SM_plus_4EW_Sp4h"]["B"]], dtype=np.float64)
+    b_sm1H = np.array([_f(x) for x in betas["SM_plus_1H"]["b"]], dtype=np.float64)
+    B_sm1H = np.array([[_f(x) for x in row] for row in betas["SM_plus_1H"]["B"]], dtype=np.float64)
     bench_compare = {}
     for label, A_uv in [
         ("new_exact_openslab_profile_only", a2["final_non_double_counted_anchors_at_1_over_aeff"]["profile_only_pure_gauge_Wilson"]["A_MSbar_1_over_aeff"]),
