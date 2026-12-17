@@ -1346,7 +1346,7 @@ def main() -> None:
     head, dirty = git_info()
 
     exp075_mod = load_module_ro("exp075_ro_101b", EXP075_PY)
-    lib_a4 = exp075_mod.compile_c_engine()
+    lib_a4 = exp075_mod.compile_c_engine(Path(tempfile.mkdtemp(prefix="exp101b_a4_")))
     lib_z4 = compile_z4_c99_lib()
     clr = MultiGroupCLRSolver101(exp075_mod)
     exp100b_data = json.loads(EXP100B_JSON.read_text())
