@@ -4,6 +4,30 @@
 Lean 4 derivation chain from core oscillator primitives alongside a small,
 continuous Resonant Organism that learns and acts in phase dynamics.**
 
+## Geometry of Number · Riemann and Euler
+
+**Can perfect agreement hide a difference?** Give each number a clock and
+represent multiplication by adding turns. With every hand at midnight, every
+true product fits, but so does every wrong answer.
+
+**HYPOTHESIS** · Riemann asks how bonds that strengthen and weaken can retain
+history after the hands reset, and which nudges reveal it. Euler asks which
+products distinguish inventories that agree on every fact shown so far.
+Could a symbol that looks like a basic ingredient be another symbol's square?
+
+**PROVEN (Lean 4)** · In a finite example, asking for a square can distinguish
+two such inventories. The local proofs are conditional and await Foundation
+integration. Which histories we can recover with limited, noisy probes remains open.
+
+Start with the [bond energy](Foundation/Rung0_Substrate/MotherPrimitive.lean),
+its [connection to phase dynamics](Foundation/Rung0_Substrate/MotherSpine.lean)
+and the [living bond law](Foundation/Rung0_Substrate/Spine.lean). From the
+Coherence Lattice root, see `docs/GEOMETRY_OF_NUMBER.md` and the notebook,
+proof inventory and research plan in `platonic-manifolds/docs/geometry_of_number/`
+(`README.md`, `LEAN.md`, `PROGRAM.md`).
+
+## Foundation at a glance
+
 This repository holds three coupled lines of pure-physics, math, and geometry work
 ("No AI, No Neural Networks, All Physics, Math & Geometry") under one anti-drift
 discipline:
