@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-17T21:52:49.329389Z",
+  "branch": "ops/early-certification-checks",
+  "commit": "05bae2613f1212b075c2674f91cdd12338fa91d2",
+  "content_sha256": "667bc0fc9f49b0ef373421c2c6a39cc280e7d89a94df3e0d379edeb18505f42b",
+  "id": "20261217T215249Z-OPS-EARLY-CERTIFICATION-handoff-667bc0fc9f49",
+  "kind": "handoff",
+  "packet": "OPS-EARLY-CERTIFICATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Validate the three tracks on provisioned runners before integration. Preserve the predecessor review."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T214941Z-lean-steward-a05c1eb5",
+    "status": "complete",
+    "summary": "Select verification tracks from the merge base and local edits. Keep main integration, release, forensic schedule and single-use certification unchanged.",
+    "validation": [
+      "Eight routing tests and 56 controller, Lean cache and runtime custody tests passed. The standalone audit tool typechecked. No certification requested."
+    ]
+  },
+  "schema_version": 1
+}
