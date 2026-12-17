@@ -33,7 +33,8 @@
     "Bind independent review to the exact local candidate and require the single-use gate before guarded main cutover.",
     "Ensure first-run readiness binds its own check processes to the active worktree lease under the controller lock. Keep all certification checks and fuse rules intact.",
     "After the red review of 3f4d42a6c, preserve the exact historical replay digest for all 42 reservations and exercise the nonancestor rejection using reachable Git history. Remove dependence on a live private journal and a dangling commit without weakening either test.",
-    "Following the red review of 0ac7774e5, refresh exact live source bindings while retaining all audit and formula assertions. Handle macOS process-group denial only after confirming the child exited and the group is gone. Keep the publisher runtime identity check intact."
+    "Following the red review of 0ac7774e5, refresh exact live source bindings while retaining all audit and formula assertions. Handle macOS process-group denial only after confirming the child exited and the group is gone. Keep the publisher runtime identity check intact.",
+    "Require both hostile builds to succeed, each injected fault to produce its intended diagnostic and counts, and both restored checks to pass. Preserve the interrupted review of 5049c6ac3 and require a fresh independent transaction with sufficient time to finish."
   ],
   "title": "Local integration of the verified Steward lineage and clearinghouse limits",
   "work_kind": "operations",
@@ -60,8 +61,12 @@
     "Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean",
     "Foundation/Rung3_Biology/LivingPeptideCliffordRotorsAndKineticAnnealing.lean",
     "ROADMAP_BEGINNING_TO_MIND.md",
+    "ci/negative_probe.sh",
+    "ci/negative_test.sh",
     "ci/review_gate.py",
+    "ci/rung_negative_test.sh",
     "docs/EP_RUNTIME_BRIDGE_D5_REVIEW.md",
+    "docs/REVIEW_GATE_PROTOCOL.md",
     "docs/RUNG_2_TO_3_META_OSCILLATOR_BRIDGE_2026-12-13.md",
     "docs/referee_transcripts/LEAN_CLEARINGHOUSE_SYNC.md",
     "experiments/lattice_physics/build_lp096_visualizer.py",
@@ -146,6 +151,7 @@
     "program/packets/PHY-FLUID-MIGRATION.json",
     "program/policy.json",
     "tests/fixtures/release-journal.json.xz",
-    "tests/test_foundationctl.py"
+    "tests/test_foundationctl.py",
+    "tests/test_foundationctl_negative_probes.py"
   ]
 }
