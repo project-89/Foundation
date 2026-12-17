@@ -1,0 +1,28 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-17T02:56:32.358788Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "0ac7774e5e60e3c8aab4ea7a7f3b7187476620b2",
+  "content_sha256": "5a99a529c8570fd33ad135bbf5d237d741380c1d415a9fa694cd89d83faf068f",
+  "id": "20261217T025632Z-OPS-INTAKE-handoff-5a99a529c857",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/OPS-LEAN-CLEARINGHOUSE-SYNC.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Repair the source bindings and checker, verify the restored publisher runtime and run owner checks before independent certification."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T025631Z-foundation-intake-author-96123df4",
+    "status": "complete",
+    "summary": "Scope the authorized live source fingerprint refresh and macOS diagnostic overflow handling following the red integration review of 0ac7774e5.",
+    "validation": [
+      "The 9 declaration inventories matched. Temporary copies passed 88 focused tests. No claim, scientific evidence or stage changes."
+    ]
+  },
+  "schema_version": 1
+}
