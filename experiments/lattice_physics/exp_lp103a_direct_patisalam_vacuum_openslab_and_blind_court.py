@@ -243,12 +243,15 @@ def _exact_chiLR_rational_certificate(
         subs_vac[phiR[k]] = sp.sqrt(2 * v2) if k == 0 else sp.Integer(0)
 
     # Evaluate exact gradient & Hessian via 1-var / 2-var exact restriction (identically equal to full partial
-    # derivatives at subs_vac, while avoiding symbolic expression blowup on 32-variable 4x4 determinants!).
-    def _eval_V_sub(sub_map: dict) -> sp.Expr:
-        cL = chiL.subs(sub_map)
-        cLd = chiL_d.subs(sub_map)
-        cR = chiR.subs(sub_map)
-        cRd = chiR_d.subs(sub_map)
+    # derivatives at subs_vac, while staying 100% exact rational sympy and finishing in ~2 seconds).
+    vac_vals = [sp.Integer(0)] * 16 + [sp.sqrt(2 * v2)] + [sp.Integer(0)] * 15
+
+    def _eval_V_active(active: tuple[int, ...]) -> sp.Expr:
+        vals = [all_phi[m] if m in active else vac_vals[m] for m in range(32)]
+        cL = sp.Matrix(4, 2, lambda a, i: (vals[4 * a + 2 * i] + sp.I * vals[4 * a + 2 * i + 1]) / rt2)
+        cLd = sp.Matrix(2, 4, lambda i, a: (vals[4 * a + 2 * i] - sp.I * vals[4 * a + 2 * i + 1]) / rt2)
+        cR = sp.Matrix(4, 2, lambda a, i: (vals[16 + 4 * a + 2 * i] + sp.I * vals[16 + 4 * a + 2 * i + 1]) / rt2)
+        cRd = sp.Matrix(2, 4, lambda i, a: (vals[16 + 4 * a + 2 * i] - sp.I * vals[16 + 4 * a + 2 * i + 1]) / rt2)
         mL = cLd * cL
         mR = cRd * cR
         xl = mL[0, 0] + mL[1, 1]
@@ -268,17 +271,15 @@ def _exact_chiLR_rational_certificate(
 
     grad = []
     for k in range(32):
-        sub_k = {all_phi[m]: subs_vac[all_phi[m]] for m in range(32) if m != k}
-        v_1d = _eval_V_sub(sub_k)
-        grad.append(sp.expand(sp.diff(v_1d, all_phi[k]).subs(all_phi[k], subs_vac[all_phi[k]])))
+        v_1d = _eval_V_active((k,))
+        grad.append(sp.expand(sp.diff(v_1d, all_phi[k]).subs(all_phi[k], vac_vals[k])))
     H = sp.zeros(32, 32)
     for i in range(32):
         for j in range(i, 32):
-            sub_ij = {all_phi[m]: subs_vac[all_phi[m]] for m in range(32) if m != i and m != j}
-            v_2d = _eval_V_sub(sub_ij)
+            v_2d = _eval_V_active((i, j))
             val = sp.expand(
                 sp.diff(v_2d, all_phi[i], all_phi[j]).subs(
-                    {all_phi[i]: subs_vac[all_phi[i]], all_phi[j]: subs_vac[all_phi[j]]}
+                    {all_phi[i]: vac_vals[i], all_phi[j]: vac_vals[j]}
                 )
             )
             H[i, j] = val
@@ -582,7 +583,7 @@ def _eval_heavy_magnetic_strip_sun(
                 for im, lam in enumerate(lams):
                     lam_f = float(lam)
                     vB = float(np.sum(np.log(ev_p + lam_f))) / L1
-                    v0 = float(np.mean(2.0 * math.log(lam_f) + 3.0 * math.log(denom0 + lam_f)))
+                    v0 = float(np.mean(2.0 * math.log(lam_f) + 3.0 * np.log(denom0 + lam_f)))
                     dg[im] += wt * (vB - v0)
                     tad_frac[im] += wt * float(np.mean(denom0 / (denom0 + lam_f)))
         dg /= float(M34 * M34)
