@@ -1168,56 +1168,45 @@ def run_part_a3_revised_precision_and_convexity(
     mp.mp.dps = 35
     r_wall = mp.mpf("6")
 
-    def R_mp(gname: str, x: mp.mpf) -> mp.mpf:
-        if gname == "U(1)":
-            return mp.besseli(1, x) / mp.besseli(0, x)
-        N = int(gname[3:-1])
-        return mp.mpf(exp075._R_SUN_mp(N, float(x))) if False else _R_SUN_mp_exact(N, x)
+    def _R_SUN_mp35(N: int, b: mp.mpf) -> mp.mpf:
+        """Exact 35-digit SU(N) single-link character response (winding sum over q in Z, matching exp075)."""
+        if N == 2:
+            return mp.besseli(2, 2 * b) / mp.besseli(1, 2 * b)
+        cache: dict[int, mp.mpf] = {}
 
-    def _R_SUN_mp_exact(N: int, b: mp.mpf) -> mp.mpf:
-        # Exact 35-digit Toeplitz determinant ratio for SU(N): <Re Tr U>/N = (1/(2N)) d/db log det[I_{j-k}(2b)]
-        # Wait: verify convention with exp075._R_SUN_mp(N, b) (which uses 2*b or b)!
-        # Let's match exp075._R_SUN_mp directly:
-        def det_Z(z: mp.mpf) -> mp.mpf:
-            M = mp.matrix(N, N)
-            for i in range(N):
-                for j in range(N):
-                    M[i, j] = mp.besseli(abs(i - j), z)
-            return mp.det(M)
-        # In exp075._R_SUN_mp(N, K): argument of besseli is 2*K? Let's call exp075._R_SUN_mp directly at 35 dps!
-        return mp.mpf(0)
-
-    # Use exp075's exact _R_SUN_mp directly (wait: exp075._R_SUN_mp returns float! Implement exact mp.mpf version matching exp075 to 1e-15!)
-    def _R_SUN_mp35(N: int, K: mp.mpf) -> mp.mpf:
-        # Check exp075._R_SUN_mp formula: in SU(N) single-link integral with action 2*K*ReTr(U), Z(K) = det[I_{i-j}(2K)]
-        # Wait: check whether exp075 uses 2*K or 2*N*K! Test against exp075._R_SUN_mp(4, 1.38) below!
-        z = 2 * K
         def I(k: int) -> mp.mpf:
-            return mp.besseli(abs(k), z)
-        M = mp.matrix([[I(i - j) for j in range(N)] for i in range(N)])
-        dM = mp.matrix([[mp.mpf("0.5") * (I(i - j - 1) + I(i - j + 1)) for j in range(N)] for i in range(N)])
-        # d/dz log det M = Tr(M^{-1} dM), and R = (1/N) d/dz log det M
-        Minv = M ** (-1)
-        tr = mp.fsum(Minv[i, j] * dM[j, i] for i in range(N) for j in range(N))
-        return tr / N
+            ak = abs(k)
+            if ak not in cache:
+                cache[ak] = mp.besseli(ak, b)
+            return cache[ak]
 
-    # Verify exact agreement with exp075._R_SUN_mp(4, 1.38)
-    r4_ref = float(exp075._R_SUN_mp(4, 1.38))
-    r4_test = float(_R_SUN_mp35(4, mp.mpf("1.38")))
-    # In exp075, what argument does _R_SUN_mp use? Check ratio!
-    if abs(r4_test - r4_ref) > 1e-12:
-        # Try z = 2*N*K (or check exact factor from exp075)
-        def _R_SUN_mp35(N: int, K: mp.mpf) -> mp.mpf:
-            z = 2 * N * K
-            def I(k: int) -> mp.mpf:
-                return mp.besseli(abs(k), z)
-            M = mp.matrix([[I(i - j) for j in range(N)] for i in range(N)])
-            dM = mp.matrix([[mp.mpf("0.5") * (I(i - j - 1) + I(i - j + 1)) for j in range(N)] for i in range(N)])
-            Minv = M ** (-1)
-            tr = mp.fsum(Minv[i, j] * dM[j, i] for i in range(N) for j in range(N))
-            return tr / N
-        r4_test = float(_R_SUN_mp35(4, mp.mpf("1.38")))
-    assert abs(r4_test - r4_ref) < 1e-13, f"R_SU4 mismatch: {r4_test} vs {r4_ref}"
+        tot_Z = mp.mpf(0)
+        tot_dZ = mp.mpf(0)
+        for q_abs in range(0, 35):
+            qs = [0] if q_abs == 0 else [q_abs, -q_abs]
+            max_term = mp.mpf(0)
+            for q in qs:
+                M = mp.matrix([[I(j - k + q) for k in range(N)] for j in range(N)])
+                dM = mp.matrix(
+                    [[mp.mpf("0.5") * (I(j - k + q - 1) + I(j - k + q + 1)) for k in range(N)] for j in range(N)]
+                )
+                detM = mp.det(M)
+                max_term = max(max_term, abs(detM))
+                if abs(detM) == 0:
+                    continue
+                tot_Z += detM
+                Minv = M ** (-1)
+                tr = mp.fsum(Minv[i, l] * dM[l, i] for i in range(N) for l in range(N))
+                tot_dZ += detM * tr
+            if q_abs > 1 and max_term < mp.mpf("1e-30") * abs(tot_Z):
+                break
+        return (tot_dZ / tot_Z) / N
+
+    # Verify exact 15-digit agreement with exp075._R_SUN_mp at SU(4) K = 1.38
+    b_scale_su4 = mp.mpf(str(exp101a.GROUP_TABLE["SU(4)"]["beta_scale"]))
+    r4_ref = float(exp075._R_SUN_mp(4, float(b_scale_su4) * 1.38))
+    r4_test = float(_R_SUN_mp35(4, b_scale_su4 * mp.mpf("1.38")))
+    assert abs(r4_test - r4_ref) < 1e-14, f"R_SU4 mismatch: {r4_test} vs {r4_ref}"
 
     def F_mp(gname: str, K: mp.mpf) -> mp.mpf:
         if gname == "U(1)":
@@ -1225,8 +1214,8 @@ def run_part_a3_revised_precision_and_convexity(
         elif gname == "Counterexample_K_over_1pK":
             R = K / (1 + K)
         else:
-            N = int(gname[3:-1])
-            R = _R_SUN_mp35(N, K)
+            sp_g = exp101a.GROUP_TABLE[gname]
+            R = _R_SUN_mp35(int(sp_g["N"]), mp.mpf(str(sp_g["beta_scale"])) * K)
         return (2 * K) / (r_wall * R)
 
     convexity_table = {}
