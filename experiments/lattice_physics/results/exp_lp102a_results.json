@@ -2,12 +2,12 @@
   "experiment": "EXP-LP-102A",
   "title": "Cyclic SU(4)^3 Chiral & Corner-Vacuum Obstructions, Two-Method Exact Open-Slab 1-Loop Matching & Convexity Audit",
   "lean_module": "Foundation/Rung2_Matter_3D/LivingChiralObstructionOpenSlabMatchingAndSignedConvexGain.lean",
-  "lean_module_sha256": "e7b8056a5be326d9b16db6c62958750593b72c0487bde03cb4dba029fb620f82",
+  "lean_module_sha256": "0ede7d762a5e8e4bcdccb7e04e7d710da3bb969f51f673deb3e4eece901c451e",
   "script_relpath": "experiments/lattice_physics/exp_lp102a_chiral_corner_vacuum_and_exact_openslab_matching.py",
-  "script_sha256": "40d0b7b8f243ad8420bb72b065fd537bd9b0ec2b08a226d43bf1b20fd6320431",
-  "git_head": "217105962baf52d6630ed3db308e97c9f7a0c608",
+  "script_sha256": "f58986bbca7d8c99bae5c32d01c8d99f87dcc9ef772e0317a1a8d335f816b4a8",
+  "git_head": "1e04b4f980f467f35ba009b12a4a3a3e207dfe3d",
   "git_worktree_dirty": false,
-  "elapsed_s": 28.237286999996286,
+  "elapsed_s": 12.993358499952592,
   "locked_input_sha256s": {
     "exp_lp071d_results.json": "7ff8be064a57ebfdf4a7d8a91d04a1529f859264be8faa3d8560f4a028b4683e",
     "exp_lp071f_results.json": "d8158327af4da01296887e9425edb6af182fffd46c04688cc47d13a2ca66b2f5",
@@ -34,8 +34,8 @@
   "clean_lane_zero_leakage": {
     "n_blind_stationary_anchors_tested": 10,
     "n_full_uv_catalogue_rows_tested_tbreak_0_and_2": 20,
-    "max_diff_on_bundle_deletion": 0.0,
-    "max_diff_on_20pct_perturbation": 0.0,
+    "max_diff_on_live_bundle_deletion": 0.0,
+    "max_diff_on_live_bundle_20pct_perturbation": 0.0,
     "strict_zero_leakage": true
   },
   "parts": {
@@ -1209,7 +1209,8 @@
         }
       },
       "convexity_audit_F_G_r6_35dps": {
-        "all_physical_groups_F_double_prime_pos": true,
+        "scope_qualification": "Global StrictConvexOn (0, oo) is kernel-certified ONLY for U(1) in Module 102 Part 3; non-Abelian SU(2)..SU(5) positivity is verified strictly on the sampled stable upper-branch domain (K > K_peak), whereas SU(4) and SU(5) exhibit F'' < 0 on the unstable lower branch K < K_peak.",
+        "all_sampled_upper_branch_physical_F_double_prime_pos": true,
         "by_group": {
           "U(1)": [
             {
@@ -1391,11 +1392,25 @@
               "F_double_prime": 0.0
             }
           ]
+        },
+        "unstable_lower_branch_K0p3_probe": {
+          "SU(4)": {
+            "K": 0.3,
+            "F": 0.6329051943666162,
+            "F_prime": -0.18662559823061162,
+            "F_double_prime": -0.15013464186744097
+          },
+          "SU(5)": {
+            "K": 0.3,
+            "F": 0.656594126077319,
+            "F_prime": -0.08978966658854959,
+            "F_double_prime": -0.41993360645179517
+          }
         }
       },
       "revised_precision_verdict": "FAIL_ALL_20_BLIND_ROWS_AT_EXACT_OPENSLAB_ANCHOR"
     }
   },
   "figure_relpath": "experiments/lattice_physics/figures/fig118_exp_lp102a_chiral_matching_and_convexity.png",
-  "figure_sha256": "7e3150eeadbde46bfde3c4e1c18f12027f2a85369d06355d08a247eaaf4bee64"
+  "figure_sha256": "aaa98a9465c3b6bb0bf8c22ddd616edb76d0bd2b77bcb01746fc798858dda17c"
 }
