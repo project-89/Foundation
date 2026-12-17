@@ -1138,9 +1138,13 @@ theorem u1_bessel_strict_signed_living_gain_hierarchy
   exact ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
 /-- **Part 4 Consolidated Headline Theorem (`root := .mathematics`):**
-    Combines the concavity counterexample, exact nonlinear closed-loop secant-gain algebra,
-    exact zero-amplitude reduction to Module 101, general strictly convex signed hierarchy, and
-    unconditional `U(1)` Bessel signed living-gain hierarchy `G(-h) > G(0) > G(+h) > G(+2h) > 1`. -/
+    Exports directly: (1) the affine concavity counterexample `R_lin(K) = K/(1+K)`, (2) the exact
+    algebraic zero-amplitude identity matching Module 101's `livingSusceptibilityGain` (not itself
+    a topological limit statement), and (3) the unconditional `U(1)` Bessel signed living-gain
+    hierarchy `1 < G(K_pos2) < G(K_pos) < G(0) < G(K_neg)` under explicit ordered positive
+    couplings `0 < K_neg < K0 < K_pos < K_pos2` and `0 < αχ < D_neg`. The general convex-function
+    hierarchy (`strict_signed_living_gain_hierarchy`) and closed-loop displacement algebra
+    (`closed_loop_signed_displacement_gain`) are proved as companion lemmas above. -/
 theorem nonlinear_signed_living_gain_and_concavity_counterexample_law :
     (∀ r K0 K1 K2 αχ : ℝ, 0 < r → 0 < K0 → 0 < K1 → 0 < K2 → K1 ≠ K0 → K2 ≠ K0 →
       anchoredSecant (fun K => 2 * K / (r * concaveCounterexampleR K)) K0 K1 = 2 / r ∧
@@ -1423,7 +1427,7 @@ def node_bessel_inverse_response_global_strict_convexity_law : NodeMeta :=
     imports := [
       "IMPORTED: Rung0.CliffordMotherPrimitive.{R_U1, R_U1_eq_R0}, Rung0.BesselTuran.{R0, R0_lt_half}, Mod92.{R_U1_deriv, R_U1_deriv_bounds, hasDerivAt_R_U1_deriv}, Mathlib.{strictConvexOn_of_deriv2_pos, exists_deriv_eq_slope}",
       "MODEL: inverse Bessel response invResponseU1 x = x / R_U1 x, Riccati first derivative invResponseU1Deriv x = (x^2 + 2T - T^2)/x, scaled second derivative invResponseU1W x = 2x - (2T - 1)U, and living CLR equilibrium alignment eqAlignmentU1 r K = 2K / (r * R_U1 K)",
-      "SCOPE: proves directly in the registered headline for EVERY x > 0 (1) 2 < T(x); (2) exact Riccati derivative HasDerivAt T U x and global bounds 0 < U(x) < 1; (3) exact second derivative HasDerivAt U (W/x) x and global strict positivity 0 < W(x) (hence 0 < T''(x) for every x > 0) via zero-crossing barrier; and (4) global StrictConvexOn R (Ioi 0) on both invResponseU1 and eqAlignmentU1 r for every r > 0. HARD BOUNDARY: kernel-certified for the U(1) Bessel response R_U1 = I_1/I_0; non-Abelian SU(N) strict convexity of F_G(K) = 2K/(r R_G(K)) is verified numerically in EXP-LP-102A/B"
+      "SCOPE: proves directly in the registered headline for EVERY x > 0 (1) 2 < T(x); (2) exact Riccati derivative HasDerivAt T U x and global bounds 0 < U(x) < 1; (3) exact second derivative HasDerivAt U (W/x) x and global strict positivity 0 < W(x) (hence 0 < T''(x) for every x > 0) via zero-crossing barrier; and (4) global StrictConvexOn R (Ioi 0) on both invResponseU1 and eqAlignmentU1 r for every r > 0. HARD BOUNDARY: global strict convexity on (0, oo) is kernel-certified ONLY for the U(1) Bessel response R_U1 = I_1/I_0; non-Abelian SU(2)..SU(5) positivity of F_G''(K) is verified numerically only on the sampled stable upper-branch domain (K > K_peak) in EXP-LP-102A (SU(4)/SU(5) have F'' < 0 on the unstable lower branch K < K_peak)"
     ],
     title := "PART 3 (MOD 102) — KERNEL-CERTIFIED GLOBAL STRICT CONVEXITY OF `T(x) = x / R_U1(x)` FOR ALL `x > 0`",
     paper := "Foundation/Rung2_Matter_3D/LivingChiralObstructionOpenSlabMatchingAndSignedConvexGain.lean (Module 102, Part 3)" }
@@ -1434,7 +1438,7 @@ def node_nonlinear_signed_living_gain_and_concavity_counterexample_law : NodeMet
     imports := [
       "IMPORTED: Part3.{strictConvexOn_eqAlignmentU1, hasDerivAt_eqAlignmentU1}, Mod101.Part4.{livingFeedbackLoopGain, livingSusceptibilityGain}, Mathlib.{StrictConvexOn.secant_strict_mono, StrictConvexOn.slope_lt_deriv_of_hasDerivAt, StrictConvexOn.deriv_lt_slope_of_hasDerivAt}",
       "MODEL: anchoredSecant F K0 K, closed-loop nonlinear gain secantLivingGain D (alpha*chi) = D / (D - alpha*chi), and strictly concave counterexample concaveCounterexampleR K = K / (1 + K)",
-      "SCOPE: proves directly in the registered headline (1) exact counterexample showing strict concavity of R alone is insufficient (R_lin = K/(1+K) yields affine 2(1+K)/r and amplitude-independent gain); (2) exact zero-amplitude limit reduction of secantLivingGain (s_K/R_*) (alpha*chi) to Module 101's livingSusceptibilityGain; and (3) unconditional U(1) Bessel signed living-gain hierarchy 1 < G(K_pos2) < G(K_pos) < G(0) < G(K_neg) for any stable-branch couplings 0 < K_neg < K0 < K_pos < K_pos2 with 0 < alpha*chi < D_neg. HARD BOUNDARY: scalar smooth-branch closed-loop theorem; finite-volume stochastic 5D SU(4) signed response, cliff-proximity control, and living peeling/collapse rates are empirical obligations audited in EXP-LP-102B"
+      "SCOPE: proves directly in the registered headline (1) exact counterexample showing strict concavity of R alone is insufficient (R_lin = K/(1+K) yields affine 2(1+K)/r and amplitude-independent gain); (2) exact algebraic zero-amplitude identity secantLivingGain (s_K/R_*) (alpha*chi) = livingSusceptibilityGain (Module 101); and (3) unconditional U(1) Bessel signed living-gain hierarchy 1 < G(K_pos2) < G(K_pos) < G(0) < G(K_neg) under explicit ordered positive couplings 0 < K_neg < K0 < K_pos < K_pos2 and 0 < alpha*chi < D_neg (the general strictly convex hierarchy and closed-loop displacement algebra are proved as companion lemmas in Part 4). HARD BOUNDARY: scalar smooth-branch closed-loop theorem; finite-volume stochastic 5D SU(4) signed response, cliff-proximity control, and living peeling/collapse rates are empirical obligations audited in EXP-LP-102B"
     ],
     title := "PART 4 (MOD 102) — SIGNED NONLINEAR LIVING GAIN HIERARCHY (`G(-h) > G(0) > G(+h) > G(+2h) > 1`) & CONCAVITY COUNTEREXAMPLE",
     paper := "Foundation/Rung2_Matter_3D/LivingChiralObstructionOpenSlabMatchingAndSignedConvexGain.lean (Module 102, Part 4)" }

@@ -49,7 +49,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.interpolate import PchipInterpolator
-from scipy.stats import norm as scipy_norm
+from scipy.stats import norm as scipy_norm, t as scipy_t
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT_REL = Path(__file__).resolve().relative_to(REPO_ROOT).as_posix()
@@ -989,6 +989,8 @@ def _paired_ratio_diff_test(x1: np.ndarray, y1: np.ndarray, x2: np.ndarray, y2: 
     z = diff / se if se > 1e-15 else 0.0
     p_one_sided = float(scipy_norm.sf(z))  # H1: G1 > G2
     p_two_sided = float(2.0 * scipy_norm.sf(abs(z)))
+    p_one_sided_t = float(scipy_t.sf(z, df=max(1, n - 1)))
+    p_two_sided_t = float(2.0 * scipy_t.sf(abs(z), df=max(1, n - 1)))
     # Also exact paired sign count of block-level G1_s > G2_s (only where both y1_s, y2_s have expected sign)
     g1_s = x1 / y1
     g2_s = x2 / y2
@@ -1003,6 +1005,9 @@ def _paired_ratio_diff_test(x1: np.ndarray, y1: np.ndarray, x2: np.ndarray, y2: 
         "z_stat": z,
         "p_one_sided_norm": p_one_sided,
         "p_two_sided_norm": p_two_sided,
+        "student_t_df": max(1, n - 1),
+        "p_one_sided_student_t": p_one_sided_t,
+        "p_two_sided_student_t": p_two_sided_t,
         "n_blocks_G1_gt_G2": n_pos,
         "p_one_sided_exact_sign": p_sign_one_sided,
     }
@@ -1010,8 +1015,15 @@ def _paired_ratio_diff_test(x1: np.ndarray, y1: np.ndarray, x2: np.ndarray, y2: 
 
 def _unpaired_ratio_diff_test(st1: dict, st2: dict) -> dict:
     diff = float(st1["G"] - st2["G"])
-    se = math.hypot(float(st1["G_se"]), float(st2["G_se"]))
+    se1 = float(st1["G_se"])
+    se2 = float(st2["G_se"])
+    n1 = int(st1["n"])
+    n2 = int(st2["n"])
+    se = math.hypot(se1, se2)
     z = diff / se if se > 1e-15 else 0.0
+    v1, v2 = se1 * se1, se2 * se2
+    denom_w = (v1 * v1) / max(1, n1 - 1) + (v2 * v2) / max(1, n2 - 1)
+    df_welch = ((v1 + v2) ** 2) / denom_w if denom_w > 1e-30 else float(max(1, n1 + n2 - 2))
     return {
         "G1": float(st1["G"]),
         "G2": float(st2["G"]),
@@ -1020,17 +1032,25 @@ def _unpaired_ratio_diff_test(st1: dict, st2: dict) -> dict:
         "z_stat": z,
         "p_one_sided_norm": float(scipy_norm.sf(z)),
         "p_two_sided_norm": float(2.0 * scipy_norm.sf(abs(z))),
+        "welch_t_df": float(df_welch),
+        "p_one_sided_welch_t": float(scipy_t.sf(z, df=df_welch)),
+        "p_two_sided_welch_t": float(2.0 * scipy_t.sf(abs(z), df=df_welch)),
     }
 
 
 def _measure_collective_loop_matrix(
-    clr: exp100b.MultiGroupCLRSolver, xi_geom: float, base_state: dict, seed0: int
+    clr: exp100b.MultiGroupCLRSolver, xi_geom: float, base_state: dict, seed0: int, n_reps: int = 4
 ) -> dict:
     """
-    Directly measure the 7x7 frozen susceptibility matrix dc_i/dK_j on the equilibrated living
-    profile at xi_geom, construct Astra's exact collective feedback loop matrix
-      L = diag[R_i / (2/r_i - c_i R'_i)] (dc/dK),
-    and compute its spectral radius rho(L) and predicted collective wall gain [(I - L)^{-1} e_wall].
+    Directly measure the COMPLETE coupled 7x7 reflection-symmetric living Jacobian dc_a/dK_b
+    on the equilibrated living profile at xi_geom, spanning ALL 7 reflection-symmetric living
+    degrees of freedom:
+      - 4 horizontal slice groups: h0={0,6} (r=6), h1={1,5} (r=7), h2={2,4} (r=7), h3={3} (r=7)
+      - 3 vertical link groups:    v0={0,5} (r=6.5), v1={1,4} (r=7), v2={2,3} (r=7)
+    Constructs the complete coupled 7x7 collective feedback loop matrix
+      L_{7x7}[a, b] = [R_a / (2/r_a - c_a* R'_a)] (dc_a / dK_b),
+    its horizontal-only 4x4 subblock L_{hh}, replicate-level Jacobians & spectral radii, and
+    multiplicity-weighted ([2, 2, 1]/5) bulk & wall small-signal amplification predictions.
     """
     N5 = 7
     Kh0 = base_state["Kh"].copy()
@@ -1039,16 +1059,31 @@ def _measure_collective_loop_matrix(
     VA_0 = base_state["VA"].copy()
     VB_0 = base_state["VB"].copy()
     rvh = RVH_ISO_A4 * (xi_geom ** 2)
-    dK = 0.06  # clean high-SNR finite difference on frozen background
+    dK_h = 0.06
+    dK_v = 0.06
 
-    # 4 symmetry-distinct slice sets: {0,6}, {1,5}, {2,4}, {3}
-    sym_sets = [[0, 6], [1, 5], [2, 4], [3]]
+    # 7 reflection-symmetric living groups: 0..3 horizontal Kh, 4..6 vertical Kv (entering bv = rvh * Kv)
+    sym_groups = [
+        ("h", [0, 6], dK_h),
+        ("h", [1, 5], dK_h),
+        ("h", [2, 4], dK_h),
+        ("h", [3], dK_h),
+        ("v", [0, 5], dK_v),
+        ("v", [1, 4], dK_v),
+        ("v", [2, 3], dK_v),
+    ]
 
     def _run_dc_job(job):
         g_idx, sgn, rep = job
+        kind, idxs, step_k = sym_groups[g_idx]
         Kh_p = Kh0.copy()
-        for s in sym_sets[g_idx]:
-            Kh_p[s] += sgn * dK
+        Kv_p = Kv0.copy()
+        if kind == "h":
+            for s in idxs:
+                Kh_p[s] += sgn * step_k
+        else:
+            for s in idxs:
+                Kv_p[s] += sgn * step_k
         U4_c = U4_0.copy()
         VA_c = VA_0.copy()
         VB_c = VB_0.copy()
@@ -1056,8 +1091,8 @@ def _measure_collective_loop_matrix(
         p4_hist = []
         for ep in range(16):
             P4, P5 = _c99_step_su4(
-                3, N5, Kh_p, rvh * Kv0, 6, 10, (1 if ep == 0 else 0),
-                seed0 + g_idx * 10000 + (0 if sgn > 0 else 5000) + rep * 100 + ep,
+                3, N5, Kh_p, rvh * Kv_p, 6, 10, (1 if ep == 0 else 0),
+                seed0 + g_idx * 20000 + (0 if sgn > 0 else 10000) + rep * 100 + ep,
                 2, U4_c, VA_c, VB_c,
             )
             if ep >= 4:
@@ -1068,63 +1103,144 @@ def _measure_collective_loop_matrix(
                     (12.0 * P4s[1] + P5s[0] + P5s[1]) / 14.0,
                     (12.0 * P4s[2] + P5s[1] + P5s[2]) / 14.0,
                     (12.0 * P4s[3] + P5s[2] + P5s[3]) / 14.0,
+                    P5s[0],
+                    P5s[1],
+                    P5s[2],
                 ], dtype=np.float64)
                 c_hist.append(c_vec)
                 p4_hist.append(P4s[:4])
-        return g_idx, sgn, np.mean(c_hist, axis=0), np.mean(p4_hist, axis=0)
+        return g_idx, sgn, rep, np.mean(c_hist, axis=0), np.mean(p4_hist, axis=0)
 
-    jobs = [(g_idx, sgn, rep) for g_idx in range(4) for sgn in (+1, -1) for rep in range(2)]
+    jobs = [(g_idx, sgn, rep) for g_idx in range(7) for sgn in (+1, -1) for rep in range(n_reps)]
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
         outs = list(ex.map(_run_dc_job, jobs))
 
-    # Build 4x4 reduced symmetric Jacobian dc_i / dK_group_j and dP4_i / dK_group_j
-    dc_dK = np.zeros((4, 4), dtype=np.float64)
-    dP4_dK = np.zeros((4, 4), dtype=np.float64)
-    for g_idx in range(4):
-        cp = np.mean([o[2] for o in outs if o[0] == g_idx and o[1] > 0], axis=0)
-        cm = np.mean([o[2] for o in outs if o[0] == g_idx and o[1] < 0], axis=0)
-        pp = np.mean([o[3] for o in outs if o[0] == g_idx and o[1] > 0], axis=0)
-        pm = np.mean([o[3] for o in outs if o[0] == g_idx and o[1] < 0], axis=0)
-        dc_dK[:, g_idx] = (cp - cm) / (2.0 * dK)
-        dP4_dK[:, g_idx] = (pp - pm) / (2.0 * dK)
+    # Index outputs by (g_idx, sgn, rep)
+    out_map = {(o[0], o[1], o[2]): (o[3], o[4]) for o in outs}
 
-    # Diagonal CLR slope factor R_i / (2/r_i - c_i R'_i) at the equilibrated profile
-    r_vec = np.array([6.0, 7.0, 7.0, 7.0], dtype=np.float64)
-    K_sym = np.array([0.5 * (Kh0[0] + Kh0[6]), 0.5 * (Kh0[1] + Kh0[5]), 0.5 * (Kh0[2] + Kh0[4]), Kh0[3]], dtype=np.float64)
-    diag_fac = np.zeros(4, dtype=np.float64)
+    # Diagonal CLR slope factor R_a / (2/r_a - c_a* R'_a) for all 7 reflection-symmetric living coordinates
+    r_vec = np.array([6.0, 7.0, 7.0, 7.0, 6.5, 7.0, 7.0], dtype=np.float64)
+    K_sym = np.array([
+        0.5 * (Kh0[0] + Kh0[6]),
+        0.5 * (Kh0[1] + Kh0[5]),
+        0.5 * (Kh0[2] + Kh0[4]),
+        Kh0[3],
+        0.5 * (Kv0[0] + Kv0[5]),
+        0.5 * (Kv0[1] + Kv0[4]),
+        0.5 * (Kv0[2] + Kv0[3]),
+    ], dtype=np.float64)
+    diag_fac = np.zeros(7, dtype=np.float64)
     eps_k = 1e-4
-    for i in range(4):
+    for i in range(7):
         Ri = float(clr.R_fast("SU(4)", K_sym[i]))
         Rpi = (float(clr.R_fast("SU(4)", K_sym[i] + eps_k)) - float(clr.R_fast("SU(4)", K_sym[i] - eps_k))) / (2.0 * eps_k)
         ci = 2.0 * K_sym[i] / (r_vec[i] * Ri)  # exact fixed-point alignment c_i*
         s_i = 2.0 / r_vec[i] - ci * Rpi
         diag_fac[i] = Ri / s_i
 
-    L_mat = diag_fac[:, None] * dc_dK
-    eigs_L = np.linalg.eigvals(L_mat)
-    rho_L = float(np.max(np.abs(eigs_L)))
-    # Predicted small-signal collective amplification under uniform horizontal source h on all slices:
-    # Frozen displacement: y_i = sum_j (dP4_i/dK_j) h  (unit vector e = [1,1,1,1] in symmetric basis)
-    # Living displacement: dK = (I - L)^{-1} diag_fac (dc/dh) h => x = y + (dP4/dK) dK
-    # Using uniform source e_u = [1,1,1,1], dc/dh = dc_dK @ e_u, y = dP4_dK @ e_u:
-    e_u = np.ones(4, dtype=np.float64)
-    y_u = dP4_dK @ e_u
-    if rho_L < 0.999:
-        dK_u = np.linalg.solve(np.eye(4) - L_mat, L_mat @ e_u)
-        x_u = y_u + dP4_dK @ dK_u
-        G_wall_pred = float(x_u[0] / y_u[0]) if abs(y_u[0]) > 1e-12 else None
-        G_bulk_pred = float(np.mean(x_u[1:]) / np.mean(y_u[1:])) if abs(np.mean(y_u[1:])) > 1e-12 else None
+    # Build replicate-level 7x7 Jacobians & loop matrices (stored in receipt for full sampling-noise transparency!)
+    dc_dK_reps = []
+    dP4_dK_reps = []
+    rho_7x7_reps = []
+    rho_4x4_hh_reps = []
+    L00_reps = []
+    for rep in range(n_reps):
+        dc_r = np.zeros((7, 7), dtype=np.float64)
+        dp_r = np.zeros((4, 7), dtype=np.float64)
+        for g_idx in range(7):
+            step_k = sym_groups[g_idx][2]
+            cp, pp = out_map[(g_idx, +1, rep)]
+            cm, pm = out_map[(g_idx, -1, rep)]
+            dc_r[:, g_idx] = (cp - cm) / (2.0 * step_k)
+            dp_r[:, g_idx] = (pp - pm) / (2.0 * step_k)
+        L_r = diag_fac[:, None] * dc_r
+        dc_dK_reps.append(dc_r)
+        dP4_dK_reps.append(dp_r)
+        rho_7x7_reps.append(float(np.max(np.abs(np.linalg.eigvals(L_r)))))
+        rho_4x4_hh_reps.append(float(np.max(np.abs(np.linalg.eigvals(L_r[:4, :4])))))
+        L00_reps.append(float(L_r[0, 0]))
+
+    dc_dK_7x7 = np.mean(dc_dK_reps, axis=0)
+    dP4_dK_4x7 = np.mean(dP4_dK_reps, axis=0)
+    L_mat_7x7 = diag_fac[:, None] * dc_dK_7x7
+    L_mat_4x4_hh = L_mat_7x7[:4, :4]
+
+    eigs_7x7 = np.linalg.eigvals(L_mat_7x7)
+    rho_L_7x7 = float(np.max(np.abs(eigs_7x7)))
+    rho_L_4x4_hh = float(np.max(np.abs(np.linalg.eigvals(L_mat_4x4_hh))))
+
+    # Jackknife SE on spectral radius from leave-one-replicate-out mean Jacobians (eliminates upward eigenvalue bias!)
+    jk_rhos_7x7 = []
+    jk_rhos_4x4 = []
+    if n_reps >= 2:
+        for drop in range(n_reps):
+            dc_loo = np.mean([dc_dK_reps[r] for r in range(n_reps) if r != drop], axis=0)
+            L_loo = diag_fac[:, None] * dc_loo
+            jk_rhos_7x7.append(float(np.max(np.abs(np.linalg.eigvals(L_loo)))))
+            jk_rhos_4x4.append(float(np.max(np.abs(np.linalg.eigvals(L_loo[:4, :4])))))
+        jk_arr7 = np.asarray(jk_rhos_7x7, dtype=np.float64)
+        jk_arr4 = np.asarray(jk_rhos_4x4, dtype=np.float64)
+        rho_7x7_jk_se = float(math.sqrt(((n_reps - 1) / n_reps) * float(np.sum((jk_arr7 - np.mean(jk_arr7)) ** 2))))
+        rho_4x4_jk_se = float(math.sqrt(((n_reps - 1) / n_reps) * float(np.sum((jk_arr4 - np.mean(jk_arr4)) ** 2))))
     else:
-        G_wall_pred, G_bulk_pred = None, None
+        rho_7x7_jk_se, rho_4x4_jk_se = 0.0, 0.0
+
+    # Exact coupled 7D linear-response prediction under uniform horizontal source e_h = [1,1,1,1,0,0,0]
+    # Exact bulk multiplicity weights on slices {1,5}, {2,4}, {3} are [2, 2, 1] / 5!
+    e_h7 = np.array([1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0], dtype=np.float64)
+    w_bulk = np.array([2.0, 2.0, 1.0], dtype=np.float64) / 5.0
+    y_u = dP4_dK_4x7 @ e_h7
+    y_bulk = float(w_bulk @ y_u[1:])
+
+    if rho_L_7x7 < 0.999:
+        dK_7 = np.linalg.solve(np.eye(7) - L_mat_7x7, L_mat_7x7 @ e_h7)
+        x_7 = y_u + dP4_dK_4x7 @ dK_7
+        G_wall_pred_7x7 = float(x_7[0] / y_u[0]) if abs(y_u[0]) > 1e-12 else None
+        G_bulk_pred_7x7 = float((w_bulk @ x_7[1:]) / y_bulk) if abs(y_bulk) > 1e-12 else None
+    else:
+        G_wall_pred_7x7, G_bulk_pred_7x7 = None, None
+
+    e_h4 = np.ones(4, dtype=np.float64)
+    dP4_hh = dP4_dK_4x7[:, :4]
+    if rho_L_4x4_hh < 0.999:
+        dK_4 = np.linalg.solve(np.eye(4) - L_mat_4x4_hh, L_mat_4x4_hh @ e_h4)
+        x_4 = y_u + dP4_hh @ dK_4
+        G_wall_pred_4x4_hh = float(x_4[0] / y_u[0]) if abs(y_u[0]) > 1e-12 else None
+        G_bulk_pred_4x4_hh = float((w_bulk @ x_4[1:]) / y_bulk) if abs(y_bulk) > 1e-12 else None
+    else:
+        G_wall_pred_4x4_hh, G_bulk_pred_4x4_hh = None, None
+
     return {
         "xi_geom": xi_geom,
-        "K_sym_base": K_sym.tolist(),
-        "diag_R_over_sK": diag_fac.tolist(),
-        "dc_dK_4x4": dc_dK.tolist(),
-        "L_mat_4x4": L_mat.tolist(),
-        "spectral_radius_rho_L": rho_L,
-        "G_wall_pred_small_signal": G_wall_pred,
-        "G_bulk_pred_small_signal": G_bulk_pred,
+        "n_reps": n_reps,
+        "coord_labels_7": ["h0_{0,6}", "h1_{1,5}", "h2_{2,4}", "h3_{3}", "v0_{0,5}", "v1_{1,4}", "v2_{2,3}"],
+        "r_vec_7": r_vec.tolist(),
+        "bulk_multiplicity_weights": w_bulk.tolist(),
+        "K_sym_base_7": K_sym.tolist(),
+        "diag_R_over_sK_7": diag_fac.tolist(),
+        "dc_dK_7x7": dc_dK_7x7.tolist(),
+        "dP4_dK_4x7": dP4_dK_4x7.tolist(),
+        "L_mat_7x7": L_mat_7x7.tolist(),
+        "L_mat_4x4_hh": L_mat_4x4_hh.tolist(),
+        "max_abs_L_hv_vert_to_horiz": float(np.max(np.abs(L_mat_7x7[:4, 4:]))),
+        "max_abs_L_vh_horiz_to_vert": float(np.max(np.abs(L_mat_7x7[4:, :4]))),
+        "max_abs_L_vv_vert_to_vert": float(np.max(np.abs(L_mat_7x7[4:, 4:]))),
+        "spectral_radius_rho_L_7x7": rho_L_7x7,
+        "spectral_radius_rho_L_7x7_jk_se": rho_7x7_jk_se,
+        "spectral_radius_rho_L_4x4_hh": rho_L_4x4_hh,
+        "spectral_radius_rho_L_4x4_hh_jk_se": rho_4x4_jk_se,
+        "L_wall_diag_00": float(L_mat_7x7[0, 0]),
+        "L_wall_diag_00_se": float(np.std(L00_reps, ddof=1) / math.sqrt(n_reps)) if n_reps > 1 else 0.0,
+        "G_wall_pred_small_signal_7x7": G_wall_pred_7x7,
+        "G_bulk_pred_small_signal_7x7": G_bulk_pred_7x7,
+        "G_wall_pred_small_signal_4x4_hh": G_wall_pred_4x4_hh,
+        "G_bulk_pred_small_signal_4x4_hh": G_bulk_pred_4x4_hh,
+        "replicate_diagnostics": {
+            "rho_7x7_per_rep": rho_7x7_reps,
+            "rho_4x4_hh_per_rep": rho_4x4_hh_reps,
+            "L00_per_rep": L00_reps,
+            "dc_dK_7x7_per_rep": [m.tolist() for m in dc_dK_reps],
+        },
     }
 
 
@@ -1361,22 +1477,34 @@ def run_part_b2_signed_living_gain(clr: exp100b.MultiGroupCLRSolver) -> dict:
             sum_80["by_amplitude"][hk]["wall_all_blocks"],
         )
 
-    # Holm-Bonferroni multiplicity correction across the 5 primary confirmatory directional contrasts
-    primary_pvals = [
+    def _holm_adjust(p_pairs):
+        sorted_p = sorted(p_pairs, key=lambda kv: kv[1])
+        m = len(sorted_p)
+        tbl = {}
+        running_max = 0.0
+        for rank, (name, p_raw) in enumerate(sorted_p):
+            p_adj = min(1.0, max(running_max, p_raw * (m - rank)))
+            running_max = p_adj
+            tbl[name] = {"p_raw_one_sided": float(p_raw), "p_holm_adjusted": float(p_adj), "pass_0p05": bool(p_adj < 0.05)}
+        return tbl
+
+    # Holm-Bonferroni multiplicity correction across the 5 primary confirmatory directional contrasts (normal + small-sample t sensitivity!)
+    primary_pvals_norm = [
         ("xi6p5_signed_asym_0p075", sum_65["paired_contrasts"]["signed_asymmetry_G_minus_0.075_minus_G_plus_0.075"]["p_one_sided_norm"]),
         ("xi6p5_signed_asym_0p0375", sum_65["paired_contrasts"]["signed_asymmetry_G_minus_0.0375_minus_G_plus_0.0375"]["p_one_sided_norm"]),
         ("xi6p5_pos_comp_0p075_vs_0p15", sum_65["paired_contrasts"]["positive_compression_G_0p075_minus_G_0p15"]["p_one_sided_norm"]),
         ("xi6p5_vs_xi8p0_at_plus_0p075", proximity_contrasts["xi6p5_minus_xi8p0_at_h+0.0750"]["p_one_sided_norm"]),
         ("xi6p5_vs_xi8p0_at_minus_0p075", proximity_contrasts["xi6p5_minus_xi8p0_at_h-0.0750"]["p_one_sided_norm"]),
     ]
-    sorted_p = sorted(primary_pvals, key=lambda kv: kv[1])
-    m = len(sorted_p)
-    holm_table = {}
-    running_max = 0.0
-    for rank, (name, p_raw) in enumerate(sorted_p):
-        p_adj = min(1.0, max(running_max, p_raw * (m - rank)))
-        running_max = p_adj
-        holm_table[name] = {"p_raw_one_sided": float(p_raw), "p_holm_adjusted": float(p_adj), "pass_0p05": bool(p_adj < 0.05)}
+    primary_pvals_t = [
+        ("xi6p5_signed_asym_0p075", sum_65["paired_contrasts"]["signed_asymmetry_G_minus_0.075_minus_G_plus_0.075"]["p_one_sided_student_t"]),
+        ("xi6p5_signed_asym_0p0375", sum_65["paired_contrasts"]["signed_asymmetry_G_minus_0.0375_minus_G_plus_0.0375"]["p_one_sided_student_t"]),
+        ("xi6p5_pos_comp_0p075_vs_0p15", sum_65["paired_contrasts"]["positive_compression_G_0p075_minus_G_0p15"]["p_one_sided_student_t"]),
+        ("xi6p5_vs_xi8p0_at_plus_0p075", proximity_contrasts["xi6p5_minus_xi8p0_at_h+0.0750"]["p_one_sided_welch_t"]),
+        ("xi6p5_vs_xi8p0_at_minus_0p075", proximity_contrasts["xi6p5_minus_xi8p0_at_h-0.0750"]["p_one_sided_welch_t"]),
+    ]
+    holm_table = _holm_adjust(primary_pvals_norm)
+    holm_table_t = _holm_adjust(primary_pvals_t)
 
     elapsed = time.perf_counter() - t0
     g65_m075 = sum_65["by_amplitude"]["-0.0750"]["wall_all_blocks"]
@@ -1393,9 +1521,9 @@ def run_part_b2_signed_living_gain(clr: exp100b.MultiGroupCLRSolver) -> dict:
         f"+0.15={g65_p150['G']:.3f}±{g65_p150['G_se']:.3f}\n"
         f"     SU(4) xi=8.0 wall G(h): -0.075={g80_m075['G']:.3f}±{g80_m075['G_se']:.3f}, "
         f"+0.075={g80_p075['G']:.3f}±{g80_p075['G_se']:.3f} | "
-        f"rho(L): xi6.5={loop_65['spectral_radius_rho_L']:.3f} (Gpred={loop_65['G_wall_pred_small_signal']:.3f}), "
-        f"xi7.0={loop_70['spectral_radius_rho_L']:.3f} (Gpred={loop_70['G_wall_pred_small_signal']:.3f}), "
-        f"xi8.0={loop_80['spectral_radius_rho_L']:.3f} (Gpred={loop_80['G_wall_pred_small_signal']:.3f})",
+        f"rho(L_7x7): xi6.5={loop_65['spectral_radius_rho_L_7x7']:.3f}±{loop_65['spectral_radius_rho_L_7x7_jk_se']:.3f} (Gpred={loop_65['G_wall_pred_small_signal_7x7']:.3f}), "
+        f"xi7.0={loop_70['spectral_radius_rho_L_7x7']:.3f}±{loop_70['spectral_radius_rho_L_7x7_jk_se']:.3f} (Gpred={loop_70['G_wall_pred_small_signal_7x7']:.3f}), "
+        f"xi8.0={loop_80['spectral_radius_rho_L_7x7']:.3f}±{loop_80['spectral_radius_rho_L_7x7_jk_se']:.3f} (Gpred={loop_80['G_wall_pred_small_signal_7x7']:.3f})",
         flush=True,
     )
     return {
@@ -1404,6 +1532,7 @@ def run_part_b2_signed_living_gain(clr: exp100b.MultiGroupCLRSolver) -> dict:
         "collective_loop_matrix_L": {"xi_6.5": loop_65, "xi_7.0": loop_70, "xi_8.0": loop_80},
         "fixed_group_proximity_contrasts": proximity_contrasts,
         "holm_bonferroni_primary_contrasts": holm_table,
+        "holm_bonferroni_small_sample_t_sensitivity": holm_table_t,
     }
 
 
@@ -1485,27 +1614,28 @@ def make_figure_119(b1: dict, b2: dict) -> str:
     ax.axvline(0.0, color="#64748b", ls=":", lw=1.0)
     ax.set_xlabel("Signed Horizontal Source Perturbation $h$", color="#e2e8f0", fontsize=9.5)
     ax.set_ylabel("Control-Adjusted Living Wall Gain $G_{\\rm wall}(h)$", color="#e2e8f0", fontsize=9.5)
-    ax.set_title("B2: Signed Saddle-Node Asymmetry $G(-h) > G(0) > G(+h)$", color="#f8fafc", fontsize=10.5, fontweight="bold")
+    ax.set_title("B2: Signed Multi-Amplitude Living Gain $G_{\\rm wall}(h)$ & Cliff Proximity", color="#f8fafc", fontsize=10.5, fontweight="bold")
     ax.legend(fontsize=7.6, facecolor="#0f172a", edgecolor="#475569", labelcolor="#e2e8f0", loc="upper right")
 
-    # Panel 4: Collective Loop Matrix Spectral Radius rho(L) & Small-Signal Prediction vs Observed G(0)
+    # Panel 4: Complete Coupled 7x7 Collective Loop Matrix rho(L_7x7) & Small-Signal Prediction vs Observed G(0)
     ax = axes[1, 1]
     xis = [6.5, 7.0, 8.0]
     x_i = np.arange(3)
     g_obs = [b2["by_xi"][f"xi_{x}"]["small_signal_G0_midpoint_extrap"] for x in xis]
-    g_pred = [b2["collective_loop_matrix_L"][f"xi_{x}"]["G_wall_pred_small_signal"] for x in xis]
-    rhos = [b2["collective_loop_matrix_L"][f"xi_{x}"]["spectral_radius_rho_L"] for x in xis]
+    g_pred = [b2["collective_loop_matrix_L"][f"xi_{x}"]["G_wall_pred_small_signal_7x7"] for x in xis]
+    rhos = [b2["collective_loop_matrix_L"][f"xi_{x}"]["spectral_radius_rho_L_7x7"] for x in xis]
+    rhos_se = [b2["collective_loop_matrix_L"][f"xi_{x}"]["spectral_radius_rho_L_7x7_jk_se"] for x in xis]
     ax.bar(x_i - 0.18, g_obs, width=0.34, color="#10b981", label="Observed $G_{\\rm wall}(h\\to 0)$ midpoint")
-    ax.bar(x_i + 0.18, g_pred, width=0.34, color="#38bdf8", label="Predicted $[(I-\\mathcal{L})^{-1}]$ from $\\partial c/\\partial K$")
+    ax.bar(x_i + 0.18, g_pred, width=0.34, color="#38bdf8", label="Predicted $[(I-\\mathcal{L}_{7\\times 7})^{-1}]$ (coupled $K_h,K_v$)")
     ax.axhline(1.0, color="#94a3b8", ls="--", lw=1.0)
     ax2 = ax.twinx()
-    ax2.plot(x_i, rhos, "-D", color="#f59e0b", lw=2.0, ms=7, label="Spectral radius $\\rho(\\mathcal{L})$")
-    ax2.set_ylabel("Collective Spectral Radius $\\rho(\\mathcal{L})$", color="#f59e0b", fontsize=9.5)
+    ax2.errorbar(x_i, rhos, yerr=rhos_se, fmt="-D", color="#f59e0b", lw=2.0, ms=7, capsize=4, label="Coupled $\\rho(\\mathcal{L}_{7\\times 7}) \\pm {\\rm SE}$")
+    ax2.set_ylabel("Coupled Spectral Radius $\\rho(\\mathcal{L}_{7\\times 7})$", color="#f59e0b", fontsize=9.5)
     ax2.tick_params(colors="#f59e0b", labelsize=8.5)
     ax.set_xticks(x_i)
     ax.set_xticklabels([f"ξ = {x}\n({'near cliff' if x==6.5 else ('mid' if x==7.0 else 'far ctrl')})" for x in xis], color="#e2e8f0", fontsize=8.5)
     ax.set_ylabel("Small-Signal Living Amplification $G(0)$", color="#e2e8f0", fontsize=9.5)
-    ax.set_title("B2: Fixed-Group Cliff Proximity & Collective Loop Matrix $\\mathcal{L}$", color="#f8fafc", fontsize=10.5, fontweight="bold")
+    ax.set_title("B2: Fixed-Group Cliff Proximity & Coupled $7\\times 7$ Loop Matrix $\\mathcal{L}$", color="#f8fafc", fontsize=10.5, fontweight="bold")
     l1, lb1 = ax.get_legend_handles_labels()
     l2, lb2 = ax2.get_legend_handles_labels()
     ax.legend(l1 + l2, lb1 + lb2, loc="upper right", fontsize=7.5, facecolor="#0f172a", edgecolor="#475569", labelcolor="#e2e8f0")
@@ -1579,8 +1709,12 @@ def main() -> None:
             and pg_c["stationarity_status"] in ("stationary_alive", "alive_drifting")
             and pg_h["stationarity_status"] in ("stationary_alive", "alive_drifting")
         ),
-        "B04_collective_loop_matrix_L_finite_and_subcritical": bool(
-            all(0.0 < b2["collective_loop_matrix_L"][k]["spectral_radius_rho_L"] < 1.0 for k in ("xi_6.5", "xi_7.0", "xi_8.0"))
+        "B04_collective_loop_matrix_L7x7_coupled_finite_and_subcritical": bool(
+            all(
+                0.0 < b2["collective_loop_matrix_L"][k]["spectral_radius_rho_L_7x7"] < 1.0
+                and 0.0 < b2["collective_loop_matrix_L"][k]["spectral_radius_rho_L_4x4_hh"] < 1.0
+                for k in ("xi_6.5", "xi_7.0", "xi_8.0")
+            )
         ),
         "B05_signed_multi_amplitude_all_frozen_denominators_high_snr": bool(all_b2_denoms_resolved),
         "B06_all_xi6p5_xi7p0_xi8p0_paired_ratios_finite_and_resolved": bool(
@@ -1607,8 +1741,8 @@ def main() -> None:
     g65_p075 = s65["by_amplitude"]["+0.0750"]["wall_all_blocks"]["G"]
     g65_p150 = s65["by_amplitude"]["+0.1500"]["wall_all_blocks"]["G"]
     g80_p075 = s80["by_amplitude"]["+0.0750"]["wall_all_blocks"]["G"]
-    rho65 = b2["collective_loop_matrix_L"]["xi_6.5"]["spectral_radius_rho_L"]
-    rho80 = b2["collective_loop_matrix_L"]["xi_8.0"]["spectral_radius_rho_L"]
+    rho65 = b2["collective_loop_matrix_L"]["xi_6.5"]["spectral_radius_rho_L_7x7"]
+    rho80 = b2["collective_loop_matrix_L"]["xi_8.0"]["spectral_radius_rho_L_7x7"]
 
     flow_pg_c = pg_c["nonpert_calibration"]["A_MSbar_4D_conv_from_P0_flow"]
     phys_outcomes = {
@@ -1632,8 +1766,9 @@ def main() -> None:
         "B2_xi6p5_signed_asymmetry_G_minus_gt_G_plus_at_0p0375": bool(g65_m037 > g65_p037),
         "B2_xi6p5_positive_compression_0p0375_gt_0p075_gt_0p15": bool(g65_p037 > g65_p075 > g65_p150 > 1.0),
         "B2_fixed_group_proximity_xi6p5_gt_xi8p0_at_0p075": bool(g65_p075 > g80_p075),
-        "B2_collective_rho_L_near_cliff_gt_far_cliff": bool(rho65 > rho80),
-        "B2_holm_sig_count_at_0p05": int(sum(1 for v in b2["holm_bonferroni_primary_contrasts"].values() if v["pass_0p05"])),
+        "B2_collective_rho_L7x7_near_cliff_gt_far_cliff": bool(rho65 > rho80),
+        "B2_holm_sig_count_at_0p05_norm": int(sum(1 for v in b2["holm_bonferroni_primary_contrasts"].values() if v["pass_0p05"])),
+        "B2_holm_sig_count_at_0p05_small_sample_t": int(sum(1 for v in b2["holm_bonferroni_small_sample_t_sensitivity"].values() if v["pass_0p05"])),
     }
 
     elapsed = time.perf_counter() - t0

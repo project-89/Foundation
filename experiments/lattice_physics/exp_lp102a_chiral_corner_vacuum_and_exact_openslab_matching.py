@@ -989,15 +989,15 @@ def run_part_a2_exact_openslab_matching(d071d: dict, d100b: dict, d101a: dict) -
 # ==============================================================================
 
 def _build_blind_exact_openslab_catalogue(
-    d100b: dict, d071d: dict, d101a: dict, meas_bundle_unused=None
+    d100b: dict, d071d: dict, d101a: dict
 ) -> list[dict]:
     """
     Strictly measurement-independent blind stationary SU(4) anchor catalogue using the NEW
     non-double-counted exact open-slab 1-loop matching A_MSbar(1/a_eff), evaluated across
     BOTH t_break = 0.0 and t_break = 2.0 UV trajectories!
-    Note: `meas_bundle_unused` is intentionally ignored (tested via deletion & +20% perturbation).
+    Tested for zero leakage by deleting and +20%-perturbing `exp101a.PDG2024_EXTERNAL_BUNDLE`
+    directly in memory before invoking this builder.
     """
-    _ = meas_bundle_unused
     kappa1_A4 = 3.0 * math.sqrt(5.0) / 20.0
     k_BF_A4_aeff = float(d071d["part1_exact_dashen_gross_Z4_and_A4"]["four_diamond_A4_background_field"]["k_BF_A4_aeff"])
     shift_4D = -4.0 * math.pi * (kappa1_A4 * (15.0 / 8.0) + k_BF_A4_aeff * 4.0)
@@ -1063,12 +1063,19 @@ def run_part_a3_revised_precision_and_convexity(
     d071d: dict, d100b: dict, d101a: dict, a2: dict
 ) -> tuple[dict, dict]:
     # 1. Full blind stationary catalogue (ALL 10 anchors x t_break in {0.0, 2.0} = 20 rows)
-    ext = exp101a.PDG2024_EXTERNAL_BUNDLE
-    cat_orig = _build_blind_exact_openslab_catalogue(d100b, d071d, d101a, ext)
-    cat_del = _build_blind_exact_openslab_catalogue(d100b, d071d, d101a, None)
-    cat_p20 = _build_blind_exact_openslab_catalogue(
-        d100b, d071d, d101a, {k: (v * 1.20 if isinstance(v, (int, float)) else v) for k, v in ext.items()}
-    )
+    # Test zero leakage by actually mutating/deleting the live imported PDG bundle in memory!
+    ext = dict(exp101a.PDG2024_EXTERNAL_BUNDLE)
+    cat_orig = _build_blind_exact_openslab_catalogue(d100b, d071d, d101a)
+    saved_bundle = exp101a.PDG2024_EXTERNAL_BUNDLE
+    try:
+        exp101a.PDG2024_EXTERNAL_BUNDLE = None
+        cat_del = _build_blind_exact_openslab_catalogue(d100b, d071d, d101a)
+        exp101a.PDG2024_EXTERNAL_BUNDLE = {
+            k: (v * 1.20 if isinstance(v, (int, float)) else v) for k, v in ext.items()
+        }
+        cat_p20 = _build_blind_exact_openslab_catalogue(d100b, d071d, d101a)
+    finally:
+        exp101a.PDG2024_EXTERNAL_BUNDLE = saved_bundle
 
     def _max_cat_diff(c1, c2):
         md = 0.0
@@ -1248,11 +1255,27 @@ def run_part_a3_revised_precision_and_convexity(
                 all_physical_F2_pos = False
         convexity_table[gname] = rows_g
 
+    # Explicit unstable lower-branch (K < K_peak) probe for SU(4) & SU(5) confirming convexity is sampled-upper-branch only!
+    lower_branch_probe = {}
+    for gname in ("SU(4)", "SU(5)"):
+        K = mp.mpf("0.3")
+        f0 = F_mp(gname, K)
+        fp = F_mp(gname, K + h_fd)
+        fm = F_mp(gname, K - h_fd)
+        d1 = (fp - fm) / (2 * h_fd)
+        d2 = (fp - 2 * f0 + fm) / (h_fd * h_fd)
+        lower_branch_probe[gname] = {
+            "K": 0.3,
+            "F": float(f0),
+            "F_prime": float(d1),
+            "F_double_prime": float(d2),
+        }
+
     clean_lane = {
         "n_blind_stationary_anchors_tested": 10,
         "n_full_uv_catalogue_rows_tested_tbreak_0_and_2": len(cat_orig),
-        "max_diff_on_bundle_deletion": max_diff_del,
-        "max_diff_on_20pct_perturbation": max_diff_p20,
+        "max_diff_on_live_bundle_deletion": max_diff_del,
+        "max_diff_on_live_bundle_20pct_perturbation": max_diff_p20,
         "strict_zero_leakage": (max_diff_del == 0.0 and max_diff_p20 == 0.0 and len(cat_orig) == 20),
     }
 
@@ -1265,8 +1288,14 @@ def run_part_a3_revised_precision_and_convexity(
         },
         "benchmark_SU4_N7_xi6_scheme_comparison": bench_compare,
         "convexity_audit_F_G_r6_35dps": {
-            "all_physical_groups_F_double_prime_pos": all_physical_F2_pos,
+            "scope_qualification": (
+                "Global StrictConvexOn (0, oo) is kernel-certified ONLY for U(1) in Module 102 Part 3; "
+                "non-Abelian SU(2)..SU(5) positivity is verified strictly on the sampled stable upper-branch "
+                "domain (K > K_peak), whereas SU(4) and SU(5) exhibit F'' < 0 on the unstable lower branch K < K_peak."
+            ),
+            "all_sampled_upper_branch_physical_F_double_prime_pos": all_physical_F2_pos,
             "by_group": convexity_table,
+            "unstable_lower_branch_K0p3_probe": lower_branch_probe,
         },
         "revised_precision_verdict": (
             "PASS_WITHIN_ALL3_TOL" if n_within_all3 > 0 else "FAIL_ALL_20_BLIND_ROWS_AT_EXACT_OPENSLAB_ANCHOR"
@@ -1322,7 +1351,7 @@ def make_figure_118(a1: dict, a2: dict, a3: dict) -> str:
     ax.set_xticks(modes)
     ax.set_xticklabels([f"n={n}\n(m={a2['generalized_eigenproblem']['m_open_aeff_units'][n-1]:.1f})" for n in modes], color="#e2e8f0", fontsize=8)
     ax.set_ylabel("Heavy-Mode Shift $\\mathcal{T}(\\lambda_n)$ in $1/\\alpha$", color="#e2e8f0", fontsize=9.5)
-    ax.set_title("A2: Exact Two-Method Heavy Determinants (Agree $<10^{-7}$)", color="#f8fafc", fontsize=10.5, fontweight="bold")
+    ax.set_title("A2: Exact Two-Method Heavy Determinants (Diff 1.63e-7)", color="#f8fafc", fontsize=10.5, fontweight="bold")
     ax.legend(fontsize=7.8, facecolor="#0f172a", edgecolor="#475569", labelcolor="#e2e8f0")
     ax.text(0.03, 0.05,
             f"Open sum: M1={a2['method1_abelian_magnetic_strip']['open']['T_total']:.6f} vs M2={a2['method2_constant_noncommuting_su4_background']['T_open_total']:.6f}\n"
@@ -1431,7 +1460,7 @@ def main() -> None:
         ),
         "A07_strict_full_uv_catalogue_zero_leakage_tbreak_0_and_2": bool(clean_lane["strict_zero_leakage"]),
         "A08_35digit_convexity_all_physical_groups_vs_counterexample": bool(
-            a3["convexity_audit_F_G_r6_35dps"]["all_physical_groups_F_double_prime_pos"]
+            a3["convexity_audit_F_G_r6_35dps"]["all_sampled_upper_branch_physical_F_double_prime_pos"]
             and all(
                 abs(r["F_double_prime"]) < 1e-12
                 for r in a3["convexity_audit_F_G_r6_35dps"]["by_group"]["Counterexample_K_over_1pK"]
