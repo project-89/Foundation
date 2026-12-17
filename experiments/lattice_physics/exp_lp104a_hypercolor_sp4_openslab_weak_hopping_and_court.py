@@ -32,6 +32,7 @@ Parts:
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import math
 import subprocess
@@ -66,15 +67,23 @@ OUT_JSON = RESULTS_DIR / "exp_lp104a_results.json"
 OUT_SHA = RESULTS_DIR / "exp_lp104a_results.json.sha256"
 OUT_FIG = FIGURES_DIR / "fig122_exp_lp104a_hypercolor_sp4_matching_and_hopping.png"
 
-sys.path.insert(0, str(EXP_DIR))
-import exp_lp071d_a4_background_field_matching as exp071d
-import exp_lp075_unquenched_5d_fermion_hopping_and_two_stage_rg as exp075
-import exp_lp099a_scheme_consistent_rg_and_matching_audit as exp099a
-import exp_lp100a_su4_su2_clr_and_patisalam_rg as exp100a
-import exp_lp100b_living_uv_escape_hatch_audit as exp100b
-import exp_lp101a_casimir_budget_cyclic_unification_and_hypercharge_audit as exp101a
-import exp_lp102a_chiral_corner_vacuum_and_exact_openslab_matching as exp102a
-import exp_lp103a_direct_patisalam_vacuum_openslab_and_blind_court as exp103a
+def _load_module(name: str, relpath: str):
+    path = REPO_ROOT / relpath
+    spec = importlib.util.spec_from_file_location(name, str(path))
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+exp103a = _load_module("exp103a_104a", "experiments/lattice_physics/exp_lp103a_direct_patisalam_vacuum_openslab_and_blind_court.py")
+exp071d = exp103a.exp071d
+exp075 = exp103a.exp075
+exp099a = exp103a.exp099a
+exp100a = exp103a.exp100a
+exp100b = exp103a.exp100b
+exp101a = exp103a.exp101a
+exp102a = exp103a.exp102a
 
 
 def sha256_file(path: Path) -> str:
