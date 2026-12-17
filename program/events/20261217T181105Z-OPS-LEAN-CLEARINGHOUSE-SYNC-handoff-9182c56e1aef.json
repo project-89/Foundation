@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-17T18:11:05.040358Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "562d401d1d20bf5de513c0adb03a1b3abddd2734",
+  "content_sha256": "9182c56e1aef6949c6ac1175e1ecb357eaea7b9c2a0e996a644b45585139f02e",
+  "id": "20261217T181105Z-OPS-LEAN-CLEARINGHOUSE-SYNC-handoff-9182c56e1aef",
+  "kind": "handoff",
+  "packet": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Use the observer suite's existing isolated repository fixture to keep the unchanged timeout specific to process cleanup."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T180912Z-lean-steward-d71e9029",
+    "status": "complete",
+    "summary": "Check both wrappers and actual default-mode verification order, retaining forensic coverage.",
+    "validation": [
+      "All 38 shell scenarios and nine cache tests passed. Retention permissions passed under normal umask. Isolated the timeout failure to repository inspection overhead."
+    ]
+  },
+  "schema_version": 1
+}
