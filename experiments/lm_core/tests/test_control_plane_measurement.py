@@ -853,6 +853,9 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         )
 
     def test_timeout_kills_setsid_descendant_holding_pipe(self) -> None:
+        # Keep the cleanup deadline independent of the growing event archive.
+        # The sparse fixture retains the real audit history and observer checks.
+        repo = self.new_repository()
         temporary = self.new_temporary()
         pid_path = temporary / "descendant-pid"
         descendant = (
@@ -870,6 +873,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
             [str(PYTHON), "-c", root, str(pid_path)],
             label="fixture-timeout",
             timeout=0.35,
+            repo=repo,
         )
         started = time.monotonic()
         completed = subprocess.run(
