@@ -51,7 +51,8 @@ appear in order. It also runs focused checks for Lean source bindings, cache
 ordering, committed source ancestry and bounded checker output.
 
 The default command adds the frozen coordination replay, both hostile scripts
-with a stand-in for Lake, and the descendant timeout regression. Owner readiness
+with a stand-in for Lake, and the root and descendant timeout tests. Both
+timeout tests use sparse checkouts with the real audit history. Owner readiness
 runs this command first. The reviewer repeats the quick check in the detached
 checkout before cloning the Lean cache. This catches differences in runtime,
 file creation permissions and temporary storage between the two launches.

@@ -80,6 +80,7 @@ FAST = (
 OWNER = (
     "test_foundationctl.ProgramValidationTests.test_real_frozen_release_bus_replays_all_cutover_and_42_reservations",
     "test_foundationctl.NegativeProbeTests.test_only_the_intended_rejection_and_clean_restoration_pass",
+    "test_control_plane_measurement.ControlPlaneMeasurementTests.test_timeout_returns_124_and_cleans_root",
     "test_control_plane_measurement.ControlPlaneMeasurementTests.test_timeout_kills_setsid_descendant_holding_pipe",
 )
 
