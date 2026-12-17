@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2184,
+  "standalone_mathematics": 2188,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 44,
+  "eft_interface_bridged": 45,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 392,
+  {"total": 397,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 315,
+    "standalone_mathematics": 319,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 44,
+    "eft_interface_bridged": 45,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 392,
+ {"total": 397,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2972,6 +2972,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.ks_sharper_lipschitz_pairwise_potential_and_finite_mesh_plateau_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 5 (MOD 103) — STRICTLY IRREDUCIBLE `LivingComplianceTwoCurvatureBridgePackage` SUBSTRATE BRIDGE & WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingDirectPatiSalamRadiativeSplittingAndTwoCurvatureAsymmetry.canonical_living_direct_ps_compliance_two_curvature_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 2 (MOD 103) — CHIRAL BLOCK-TRACE NORMALIZATION, UNEQUAL WEINBERG MATCHING & CONDITIONAL CASIMIR GAP",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingDirectPatiSalamRadiativeSplittingAndTwoCurvatureAsymmetry.chiral_block_trace_unequal_weinberg_and_casimir_gap_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 3 (MOD 103) — CONFOUNDER-FREE SECANT BOND-COMPLIANCE HIERARCHY & DECREASING-CONVEX COUNTEREXAMPLE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingDirectPatiSalamRadiativeSplittingAndTwoCurvatureAsymmetry.confounder_free_secant_compliance_hierarchy_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 17,
+    "title":
+    "PART 1 (MOD 103) — DIRECT PATI–SALAM 1-LOOP BETAS, ANOMALIES & EXACT RANK-ONE VACUUM STABILITY",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingDirectPatiSalamRadiativeSplittingAndTwoCurvatureAsymmetry.direct_pati_salam_betas_anomalies_and_rank_one_vacuum_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 2,
+    "title":
+    "PART 4 (MOD 103) — EXACT TWO-CURVATURE DIVIDED-DIFFERENCE IDENTITIES & STRICT FRACTIONAL ATTENUATION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingDirectPatiSalamRadiativeSplittingAndTwoCurvatureAsymmetry.two_curvature_divided_difference_and_fractional_attenuation_law"},
    {"uses_typed_bridge": true,
     "total_conjuncts": 5,
     "title":
@@ -5879,12 +5939,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 315,
+   "standalone_mathematics": 319,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 44,
+   "eft_interface_bridged": 45,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -6222,7 +6282,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3332,
+ "node_count": 3337,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6395,6 +6455,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.canonical_living_conditional_alpha_plateau_substrate_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 5 (MOD 103) — STRICTLY IRREDUCIBLE `LivingComplianceTwoCurvatureBridgePackage` SUBSTRATE BRIDGE & WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingDirectPatiSalamRadiativeSplittingAndTwoCurvatureAsymmetry.canonical_living_direct_ps_compliance_two_curvature_bridge"},
   {"total_conjuncts": 5,
    "title":
    "PART 5 (MOD 98) — STRICTLY IRREDUCIBLE `LivingFRKogutSusskindBridgePackage` SUBSTRATE BRIDGE & `N = 2` WALL-REMOVAL SYNTHESIS (`.rooted`, `eft_interface_bridged`)",
