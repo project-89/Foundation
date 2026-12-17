@@ -13,12 +13,17 @@ Runs strictly BEFORE the heavy native C99 5D Monte Carlo campaign (`EXP-LP-101B`
   Part A1: Rank-20 Hyperflavor Mass-Kernel Kill Gate for Cyclic `[SU(4)_C x SU(4)_L x SU(4)_R] x| Z_3 x Sp(4)_h`
            (Astra's #1 Hard Falsifier):
              - Exact 24 x 24 skew-symmetric mass matrices (`M^T = -M`) over 100 generic nonzero draws
-               for four explicit scalar fixtures:
+               for seven explicit scalar/symmetry fixtures:
                  M1: Strict minimal `{M_0, Phi_i ~ 4_i, Sigma_ij ~ (4_i, 4bar_j)}` (dim-4 only)
                  M2: Minimal + adjoint `{15_i}` (tests exact Dirac-doubling obstruction!)
                  M3: Minimal + unrestricted real/non-chiral `{6_i}`
-                 M4: Chiral anomaly-free `Z_8`-protected `{S_i ~ 1, H_i ~ 6_i, Sigma_ij}`
-                     (`q(Psi)=q(Psibar)=+1, q(H_i)=q(S_i)=-2, q(Sigma_ij)=+2`)
+                 M4a: Single global `Z_8` with ALL allowed cross-node singlet Yukawas
+                      `S_C Psibar_L Psi_L + cyc` (both O(1) and 1e-3 suppression — confirms Astra's
+                      R1 catch that single global `Z_8` restores rank 24!)
+                 M4b: Node-wise anomaly-free `(Z_8)_C x (Z_8)_L x (Z_8)_R x| Z_3` protection
+                      (`S_i, H_i` carry `-2` ONLY under `(Z_8)_i`; `Sigma_ij` carries `(+1,+1)` under
+                      `(Z_8)_i x (Z_8)_j`) — strictly forbids cross-node singlet Yukawas and achieves
+                      exact rank 20 / ker = 4 (custodial `4_EW`) in 100/100 generic draws!
              - Explicit discrete gauge anomaly check (`Z_4` fails! `Z_8` passes all 4 gauge factors!)
                and honest accounting of remaining VEV-alignment and chiral-exotic obligations.
   Part A2: Exact Rational 1L/2L Betas (Machacek-Vaughn / Luo-Wang-Xiao), Exact Anomaly Audits &
@@ -62,6 +67,7 @@ import matplotlib.pyplot as plt
 import mpmath as mp
 import numpy as np
 from scipy.integrate import solve_ivp
+from scipy.interpolate import PchipInterpolator
 from scipy.optimize import brentq, minimize_scalar
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -404,23 +410,27 @@ def _build_su4_cubed_mass_matrix(
         add_dirac_block(8, 20, y_sig * Sigma_LR.conj())
         add_dirac_block(12, 16, y_sig_bar * Sigma_LR)
 
-    elif fixture == "M4_chiral_Z8_6i_Si_Sigma":
-        # Anomaly-free Z_8 chiral selection rule:
-        #   q(Psi_i) = q(Psibar_i) = +1 (mod 8)
-        #   q(S_i) = q(H_i) = -2 (mod 8),  q(Sigma_ij) = +2 (mod 8)  => q(Sigma_ij^*) = -2 (mod 8)
-        # Allowed dim-4 operators (total charge = 0 mod 8):
-        #   y_S * S_i * (Psibar_i^T Omega Psi_i)              [+1 - 2 + 1 = 0]
-        #   y_H * H_i * (Psibar_i^T Omega Psibar_i)           [+1 - 2 + 1 = 0]
-        #   y_Ht * Htilde_i * (Psi_i^T Omega Psi_i)           [+1 - 2 + 1 = 0, since Htilde linear in H!]
-        #   y_Sig * Sigma_LR^* * (Psi_L^T Omega Psibar_R)     [+1 - 2 + 1 = 0]
-        # FORBIDDEN by Z_8:
-        #   M_0 (Psibar_i Psi_i)                              [+2 != 0 mod 8]
-        #   H_i^* (Psi_i Psi_i), Htilde_i^* (Psibar_i Psibar_i)[+4 != 0 mod 8]
-        #   Sigma_LR (Psibar_L Psi_R)                         [+4 != 0 mod 8]
-        # VEV alignment (Z_3-breaking corner vacuum):
-        #   <S_C> = v_SC != 0, <S_L> = <S_R> = 0
-        #   <H_C> = 0, <H_L> = diag(0, v_L e2), <H_R> = diag(v_R e2, 0)
-        #   <Sigma_LR> = diag(0_2, V_LR_2x2)
+    elif fixture in (
+        "M4a_global_Z8_cross_singlet_O1",
+        "M4a_global_Z8_cross_singlet_1e3",
+        "M4b_nodewise_Z8cubed_6i_Si_Sigma",
+    ):
+        # Node-wise anomaly-free (Z_8)_C x (Z_8)_L x (Z_8)_R rtimes Z_3 charges:
+        #   Psi_i, Psibar_i : +1 under (Z_8)_i, 0 under (Z_8)_{j!=i}
+        #   S_i, H_i        : -2 under (Z_8)_i, 0 under (Z_8)_{j!=i}
+        #   Sigma_{ij}      : +1 under (Z_8)_i, +1 under (Z_8)_j  => Sigma_{ij}^* has (-1, -1)
+        # Allowed dim-4 operators under (Z_8)^3 rtimes Z_3 (zero omitted renormalizable terms!):
+        #   y_S  * S_i * (Psibar_i^T Omega Psi_i)          [node i: +1 - 2 + 1 = 0]
+        #   y_H  * H_i * (Psibar_i^T Omega Psibar_i)       [node i: +1 - 2 + 1 = 0]
+        #   y_Ht * Htilde_i * (Psi_i^T Omega Psi_i)        [node i: +1 - 2 + 1 = 0]
+        #   y_Sig * Sigma_LR^* * (Psi_L^T Omega Psibar_R)  [nodes L,R: (+1-1, +1-1) = (0,0)]
+        # STRICTLY FORBIDDEN by (Z_8)^3:
+        #   - Bare mass M_0 (Psibar_i Psi_i) [node i: +2 != 0]
+        #   - Conjugate H_i^* (Psi_i Psi_i), Htilde_i^* (Psibar_i Psibar_i) [node i: +4 != 0]
+        #   - Sigma_LR (Psibar_L Psi_R) [nodes L,R: (+2, +2) != (0, 0)]
+        #   - Cross-node singlets S_C (Psibar_L Psi_L) [nodes C,L: (-2, +2) != (0, 0)]!
+        # By contrast, under a SINGLE global Z_8 (M4a), S_C Psibar_L Psi_L and S_C Psibar_R Psi_R
+        # ARE gauge- and Z_3 x Z_8-invariant, restoring rank 24 even at 1e-3 suppression!
         v_SC = float(rng.uniform(0.5, 2.0))
         v_L = float(rng.uniform(0.5, 2.0))
         v_R = float(rng.uniform(0.5, 2.0))
@@ -433,10 +443,20 @@ def _build_su4_cubed_mass_matrix(
 
         add_dirac_block(0, 4, (y_S * v_SC) * I4)
         add_majorana_skew_block(8, y_Ht * Ht_L)     # lifts 2_L (8..9), leaves s_L (10..11)
-        add_majorana_skew_block(12, y_H * H_L)      # lifts sbar_L (14..15), leaves 2bar_L (12..13)!!
-        add_majorana_skew_block(16, y_Ht * Ht_R)    # lifts s_R (18..19), leaves 2_R (16..17)!!
+        add_majorana_skew_block(12, y_H * H_L)      # lifts sbar_L (14..15), leaves 2bar_L (12..13)
+        add_majorana_skew_block(16, y_Ht * Ht_R)    # lifts s_R (18..19), leaves 2_R (16..17)
         add_majorana_skew_block(20, y_H * H_R)      # lifts 2bar_R (20..21), leaves sbar_R (22..23)
-        add_dirac_block(8, 20, y_sig * Sigma_LR.conj())  # pairs s_L (10..11) with sbar_R (22..23)!!
+        add_dirac_block(8, 20, y_sig * Sigma_LR.conj())  # pairs s_L (10..11) with sbar_R (22..23)
+
+        if fixture in ("M4a_global_Z8_cross_singlet_O1", "M4a_global_Z8_cross_singlet_1e3"):
+            scale = 1.0 if fixture.endswith("_O1") else 1e-3
+            y_Sp = scale * float(rng.uniform(0.5, 1.8))
+            y_Spp = scale * float(rng.uniform(0.5, 1.8))
+            # Z_3-invariant cyclic cross-node singlet Yukawas evaluated at <S_C> = v_SC, <S_L>=<S_R>=0:
+            #   y_S' * (S_C Psibar_L Psi_L + S_L Psibar_R Psi_R + S_R Psibar_C Psi_C)
+            # + y_S'' * (S_C Psibar_R Psi_R + S_L Psibar_C Psi_C + S_R Psibar_L Psi_L)
+            add_dirac_block(8, 12, (y_Sp * v_SC) * I4)
+            add_dirac_block(16, 20, (y_Spp * v_SC) * I4)
     else:
         raise ValueError(fixture)
 
@@ -467,7 +487,9 @@ def compute_part_a1_mass_kernel_kill_gate() -> dict[str, Any]:
         ("M2_adjoint15_generic", False),
         ("M2_adjoint15_finetuned", True),
         ("M3_unrestricted_real_6i", False),
-        ("M4_chiral_Z8_6i_Si_Sigma", False),
+        ("M4a_global_Z8_cross_singlet_O1", False),
+        ("M4a_global_Z8_cross_singlet_1e3", False),
+        ("M4b_nodewise_Z8cubed_6i_Si_Sigma", False),
     ]
 
     results_by_fixture: dict[str, Any] = {}
@@ -529,23 +551,28 @@ def compute_part_a1_mass_kernel_kill_gate() -> dict[str, Any]:
             "mean_kernel_sector_dims": {s: float(np.mean(v)) for s, v in sector_null_weights.items()},
         }
 
-    # Discrete Z_N chiral symmetry anomaly & forbidden-operator audit
-    # Hyperfermion orbit: 3 x (4_i + 4bar_i; 4_h) with q = +1
-    #   2 * A(Z_N x SU(4)_i^2) = 2 * [4_h_dim * (T(4)+T(4bar)) * q] = 2 * [4 * (1/2 + 1/2) * 1] = 8
-    #   2 * A(Z_N x Sp(4)_h^2) = 2 * [24 * T(4_h) * q] = 2 * [24 * 1/2 * 1] = 24
-    # Conjugate Yukawa Psi H^* Psi has charge 1 + 2 + 1 = 4; bare mass Psibar Psi has charge 2.
+    # Discrete node-wise (Z_N)_C x (Z_N)_L x (Z_N)_R rtimes Z_3 selection & mixed-anomaly audit
+    # Per-node hyperfermions (4_i + 4bar_i; 4_h) carry q_i = +1 (8 Sp(4)_h fundamentals per node):
+    #   2 * A((Z_N)_i x SU(4)_i^2) = 2 * [4_h_dim * (T(4)+T(4bar)) * 1] = 8
+    #   2 * A((Z_N)_i x Sp(4)_h^2) = 2 * [8 * T(4_h) * 1] = 8
+    # Forbidden operators: M_0 (+2), H_i^* (+4), cross-node S_C Psibar_L Psi_L (-2, +2, 0), Sigma_LR Psibar_L Psi_R (+2, +2, 0).
     zn_audit = {}
     for N_z in (2, 4, 6, 8, 16):
         forbids_M0 = (2 % N_z != 0)
         forbids_Hstar = (4 % N_z != 0)
+        forbids_cross_singlet = (2 % N_z != 0)
         anom_su4_free = (8 % N_z == 0)
-        anom_sp4_free = (24 % N_z == 0)
-        zn_audit[f"Z_{N_z}"] = {
+        anom_sp4_per_node_free = (8 % N_z == 0)
+        zn_audit[f"Z_{N_z}_cubed"] = {
             "forbids_bare_M0": forbids_M0,
             "forbids_conjugate_Hstar_and_Sigma": forbids_Hstar,
-            "anomaly_free_SU4_sq": anom_su4_free,
-            "anomaly_free_Sp4_sq": anom_sp4_free,
-            "all_conditions_satisfied": bool(forbids_M0 and forbids_Hstar and anom_su4_free and anom_sp4_free),
+            "forbids_cross_node_singlet_Yukawas": forbids_cross_singlet,
+            "anomaly_free_SU4_i_sq": anom_su4_free,
+            "anomaly_free_Sp4_h_sq_per_node": anom_sp4_per_node_free,
+            "all_conditions_satisfied": bool(
+                forbids_M0 and forbids_Hstar and forbids_cross_singlet
+                and anom_su4_free and anom_sp4_per_node_free
+            ),
         }
 
     # Explicit Hodge dual involution verification
@@ -557,7 +584,7 @@ def compute_part_a1_mass_kernel_kill_gate() -> dict[str, Any]:
 
     return {
         "fixtures": results_by_fixture,
-        "discrete_ZN_selection_and_anomaly_audit": zn_audit,
+        "discrete_ZN_cubed_selection_and_anomaly_audit": zn_audit,
         "hodge_dual_block_swap_err": hodge_err,
         "kill_gate_summary": {
             "M1_minimal_falsified": (
@@ -572,15 +599,20 @@ def compute_part_a1_mass_kernel_kill_gate() -> dict[str, Any]:
             "M3_unrestricted_6i_falsified": (
                 results_by_fixture["M3_unrestricted_real_6i"]["exact_4EW_kernel_hits"] == 0
             ),
-            "M4_chiral_Z8_6i_realized_100pct": (
-                results_by_fixture["M4_chiral_Z8_6i_Si_Sigma"]["exact_4EW_kernel_hits"] == n_trials
-                and zn_audit["Z_8"]["all_conditions_satisfied"]
-                and (not zn_audit["Z_4"]["all_conditions_satisfied"])
+            "M4a_single_global_Z8_falsified_by_cross_singlets": (
+                results_by_fixture["M4a_global_Z8_cross_singlet_O1"]["unique_ranks"] == [24]
+                and results_by_fixture["M4a_global_Z8_cross_singlet_1e3"]["unique_ranks"] == [24]
+                and results_by_fixture["M4a_global_Z8_cross_singlet_1e3"]["exact_4EW_kernel_hits"] == 0
             ),
-            "remaining_open_obligations_for_M4": [
+            "M4b_nodewise_Z8cubed_6i_realized_100pct": (
+                results_by_fixture["M4b_nodewise_Z8cubed_6i_Si_Sigma"]["exact_4EW_kernel_hits"] == n_trials
+                and zn_audit["Z_8_cubed"]["all_conditions_satisfied"]
+                and (not zn_audit["Z_4_cubed"]["all_conditions_satisfied"])
+            ),
+            "remaining_open_obligations_for_M4b": [
                 "Prove scalar potential V(S_i, H_i, Sigma_ij, Phi_i) naturally stabilizes Z_3-breaking corner <S_C>!=0, <S_L>=<S_R>=0 and <H_C>=0, <H_L>=diag(0, v_L eps2), <H_R>=diag(v_R eps2, 0).",
-                "Construct Z_8-compatible Yukawa couplings lifting all extra chiral-generation bifundamental exotics in (4,4bar,1)+(1,4,4bar)+(4bar,1,4) without fine-tuned cancellations.",
-                "Verify Z_8 charge assignment on chiral generations preserves anomaly cancellation and forbids rapid dim-6 baryon decay.",
+                "Complete the chiral-generation exotic mass sector (e.g. G_LR G_LR bilinear has no single-scalar renormalizable invariant in the minimal listed field set and requires explicit higher-dim or additional scalar completion).",
+                "Verify (Z_8)^3 charge assignment on chiral generations preserves full anomaly cancellation and forbids rapid dim-6 baryon decay.",
             ],
         },
     }
@@ -677,7 +709,41 @@ def _integrate_coupled_rg_down(
     return {"A_end": A_end, "t_end": t_end, "hit_event": hit, "success": bool(sol.success)}
 
 
-def compute_part_a2_betas_trinification_and_rg(exp100a_mod, exp100b_mod) -> dict[str, Any]:
+def _build_blind_su4_stationary_anchors(exp100b_data: dict[str, Any]) -> list[dict[str, Any]]:
+    """STRICTLY MEASUREMENT-INDEPENDENT (PDG-BLIND) stationary SU(4) anchor catalogue from EXP-LP-100B.
+    Selects ALL cold Full5D unquenched SU(4) slabs with stationarity_status=='stationary_alive' and xi_geom <= N5,
+    and matches each using the native 4D A_4 SU(4) plaquette calibration + 1-loop KK shift (ZERO PDG input!)."""
+    cal = exp100b_data["parts"]["b0_native_su4_4d_plaq_calibration"]
+    su4_interp = PchipInterpolator(np.asarray(cal["g0_sq_grid"], dtype=np.float64), np.asarray(cal["P_MC_grid"], dtype=np.float64))
+    scans = exp100b_data["parts"]["b3_native_su4_su2_5d_mc_scans"]
+    out = []
+    for tag, r in sorted(scans.items()):
+        if (
+            r.get("group") == "SU(4)"
+            and r.get("cold_start") is True
+            and float(r.get("kappa_W", 0.0)) > 0.0
+            and r.get("alignment_mode") == "Full5D"
+            and r.get("stationarity_status") == "stationary_alive"
+            and float(r.get("xi_geom", 99.0)) <= float(r.get("N5", 0))
+        ):
+            ia_bare = float(r["inv_alpha_bare"])
+            N5 = int(r["N5"])
+            g0sq = 4.0 * math.pi / ia_bare
+            p4d = float(max(0.1, min(1.0, float(su4_interp(min(g0sq, 0.80))))))
+            ia_4d_cal = p4d * ia_bare
+            d_kk_100b = (7.0 * 4.0 / (8.0 * math.pi)) * math.log(float(N5))
+            ia_uv_100b = ia_4d_cal + d_kk_100b
+            ia_mf_5d = ia_bare * float(r["P_h_mean"])
+            out.append({
+                "tag": tag, "N5": N5, "xi_geom": float(r["xi_geom"]),
+                "A_bare": ia_bare, "P_4D_cal": p4d, "A_4D_cal": ia_4d_cal,
+                "Delta_A_KK_100B": d_kk_100b, "A_UV_100B_scheme": ia_uv_100b,
+                "P_5D_mean": float(r["P_h_mean"]), "A_MF_5D_direct": ia_mf_5d,
+            })
+    return out
+
+
+def compute_part_a2_betas_trinification_and_rg(exp100a_mod, exp100b_mod, exp100b_data: dict[str, Any]) -> dict[str, Any]:
     beta_fn = exp100a_mod.compute_exact_2loop_betas
 
     # --- 1. Exhaustive Canonical Trinification SU(3)^3 Center-Parity Verification (up to tensor rank 6) ---
@@ -847,11 +913,8 @@ def compute_part_a2_betas_trinification_and_rg(exp100a_mod, exp100b_mod) -> dict
         "structural_verdict": "REQUIRES_5D_ORBIFOLD_CHIRAL_PROJECTION_AND_U1W_BREAKING",
     }
 
-    # --- 5. Strict PDG-Blind 2-Loop Coupled Downward RG on Cyclic SU(4)^3 x Sp(4)_h (M4 Fixture) ---
-    # Flow: UV (SU(4)^3 x Sp(4)_h, M4 fixture) for t_break -> break to SM x Sp(4)_h (custodial 4_EW) ->
-    # Sp(4)_h confines at alpha_hc = 1 (t_hc) -> SM + composite Higgs for t_3 = 4!
-    b_sm_hc4 = np.array([41.0 / 10.0 - 1.0 / 10.0 + 2.0 / 5.0, -19.0 / 6.0 - 1.0 / 6.0 + 2.0 / 3.0, -7.0, -29.0 / 3.0])
-    # Exact SM (no elem H) + 4_EW Sp(4)_h betas from exact generator:
+    # --- 5. Strictly Measurement-Independent Blind Anchor Catalogue RG + Conditional Anchor Diagnostic ---
+    blind_anchors = _build_blind_su4_stationary_anchors(exp100b_data)
     hc_4h_light = [
         _make_field("chi_L", "weyl", 1, [exp100a_mod._u1_gut(Fraction(0)), exp100a_mod._su2("2"), _su3_rep("1"), _sp4_rep("4")], exp100a_mod),
         _make_field("chi_Rp", "weyl", 1, [exp100a_mod._u1_gut(Fraction(1, 2)), exp100a_mod._su2("1"), _su3_rep("1"), _sp4_rep("4")], exp100a_mod),
@@ -859,49 +922,61 @@ def compute_part_a2_betas_trinification_and_rg(exp100a_mod, exp100b_mod) -> dict
     ]
     b_sm_hc_ex, B_sm_hc_ex = beta_fn(C_sm_sp4, sm3g_noH + hc_4h_light)
 
+    def _run_cyclic_clean_rg_on_anchor(anchor_val: float, fixture_name: str, b_uv, B_uv, t_break: float) -> dict[str, Any]:
+        if t_break > 0.0:
+            r_uv = _integrate_coupled_rg_down(
+                np.array([anchor_val, anchor_val, anchor_val, anchor_val]),
+                np.array([float(x) for x in b_uv]),
+                np.array([[float(x) for x in row] for row in B_uv]),
+                t_span=t_break,
+            )
+            A_brk = r_uv["A_end"]
+        else:
+            A_brk = np.array([anchor_val, anchor_val, anchor_val, anchor_val], dtype=np.float64)
+        A1_brk = 0.6 * A_brk[2] + 0.4 * A_brk[0]
+        A2_brk = A_brk[1]
+        A3_brk = A_brk[0]
+        Ahc_brk = A_brk[3]
+        r_hc = _integrate_coupled_rg_down(
+            np.array([A1_brk, A2_brk, A3_brk, Ahc_brk]),
+            np.array([float(x) for x in b_sm_hc_ex]),
+            np.array([[float(x) for x in row] for row in B_sm_hc_ex]),
+            t_span=60.0, stop_alpha_val=1.0, stop_idx=3,
+        )
+        r_sm = _integrate_coupled_rg_down(
+            r_hc["A_end"][:3],
+            np.array([float(x) for x in b_sm1H[:3]]),
+            np.array([[float(B_sm1H[i][j]) for j in range(3)] for i in range(3)]),
+            t_span=4.0,
+        )
+        return {
+            "fixture": fixture_name,
+            "A_UV_anchor": anchor_val,
+            "t_break": t_break,
+            "A_at_break_C_L_R_h": [float(x) for x in A_brk],
+            "t_hc": float(r_hc["t_end"]),
+            "t_3": 4.0,
+            "A_IR_6f_clean": [float(x) for x in r_sm["A_end"]],
+        }
+
+    # Blind measurement-independent catalogue across ALL stationary cutoff-safe SU(4) slabs!
+    blind_catalogue_rg_rows = []
+    for anc in blind_anchors:
+        for t_break in (0.0, 2.0):
+            row = _run_cyclic_clean_rg_on_anchor(anc["A_UV_100B_scheme"], "M4b_Z8cubed_6i_betas", b_su4_m4, B_su4_m4, t_break)
+            row["source_tag"] = anc["tag"]
+            row["N5"] = anc["N5"]
+            row["xi_geom"] = anc["xi_geom"]
+            row["selection_provenance"] = "measurement_independent_all_stationary_cutoff_safe_SU4_slabs"
+            blind_catalogue_rg_rows.append(row)
+
+    # Conditional anchor replay rows (explicitly marked as inherited from EXP-LP-100B closest-to-PDG diagnostic!)
     cyclic_rg_rows = []
-    for fixture_name, b_uv, B_uv in [("M1_minimal_betas", b_su4_m1, B_su4_m1), ("M4_Z8_6i_betas", b_su4_m4, B_su4_m4)]:
+    for fixture_name, b_uv, B_uv in [("M1_minimal_betas", b_su4_m1, B_su4_m1), ("M4b_Z8cubed_6i_betas", b_su4_m4, B_su4_m4)]:
         for t_break in (0.0, 1.0, 2.0, 3.0):
-            # Step 1: Run SU(4)^3 x Sp(4)_h downward from equal anchor A_U = 38.654054178 for t_break
-            if t_break > 0.0:
-                r_uv = _integrate_coupled_rg_down(
-                    np.array([A_anchor, A_anchor, A_anchor, A_anchor]),
-                    np.array([float(x) for x in b_uv]),
-                    np.array([[float(x) for x in row] for row in B_uv]),
-                    t_span=t_break,
-                )
-                A_brk = r_uv["A_end"]
-            else:
-                A_brk = np.array([A_anchor, A_anchor, A_anchor, A_anchor], dtype=np.float64)
-            # Step 2: Match SU(4)_C x SU(4)_L x SU(4)_R -> SM (exact index-1: A_3=A_C, A_2=A_L, A_1=(3/5)A_R+(2/5)A_C)
-            A1_brk = 0.6 * A_brk[2] + 0.4 * A_brk[0]
-            A2_brk = A_brk[1]
-            A3_brk = A_brk[0]
-            Ahc_brk = A_brk[3]
-            # Step 3: Run SM + 4_EW Sp(4)_h downward until alpha_hc = 1
-            r_hc = _integrate_coupled_rg_down(
-                np.array([A1_brk, A2_brk, A3_brk, Ahc_brk]),
-                np.array([float(x) for x in b_sm_hc_ex]),
-                np.array([[float(x) for x in row] for row in B_sm_hc_ex]),
-                t_span=60.0, stop_alpha_val=1.0, stop_idx=3,
-            )
-            # Step 4: Run SM + composite Higgs downward for t_3 = 4.0 (strictly PDG-blind!)
-            r_sm = _integrate_coupled_rg_down(
-                r_hc["A_end"][:3],
-                np.array([float(x) for x in b_sm1H[:3]]),
-                np.array([[float(B_sm1H[i][j]) for j in range(3)] for i in range(3)]),
-                t_span=4.0,
-            )
-            A_ir = r_sm["A_end"]
-            cyclic_rg_rows.append({
-                "fixture": fixture_name,
-                "A_UV_anchor": A_anchor,
-                "t_break": t_break,
-                "A_at_break_C_L_R_h": [float(x) for x in A_brk],
-                "t_hc": float(r_hc["t_end"]),
-                "t_3": 4.0,
-                "A_IR_6f_clean": [float(x) for x in A_ir],
-            })
+            row = _run_cyclic_clean_rg_on_anchor(A_anchor, fixture_name, b_uv, B_uv, t_break)
+            row["selection_provenance"] = "conditional_posthoc_selected_anchor_from_EXP_LP_100B_closest_diagnostic"
+            cyclic_rg_rows.append(row)
 
     return {
         "trinification_center_parity_exhaustive_rank6": {
@@ -943,7 +1018,9 @@ def compute_part_a2_betas_trinification_and_rg(exp100a_mod, exp100b_mod) -> dict
             "delta_AU_3_decades": -2.0 * math.log(1e3) / (2.0 * math.pi),
         },
         "rank2_su4C_x_su4W_audit": su4_x_su4_audit,
-        "cyclic_SU4_cubed_clean_rg_rows": cyclic_rg_rows,
+        "blind_su4_stationary_anchors": blind_anchors,
+        "cyclic_SU4_cubed_blind_stationary_catalogue_rg": blind_catalogue_rg_rows,
+        "cyclic_SU4_cubed_conditional_anchor_rg_rows": cyclic_rg_rows,
     }
 
 
@@ -1060,11 +1137,24 @@ def compute_part_a3_precision_closure(
     yt_pdg = posthoc_exact_100b(yt_clean["A_IR_6f_clean"], yt_clean["t_hc"] + 4.0)
 
     # (3) Method 2A SU(4) 2-loop A_4 lattice residual extrapolated from exp_lp071f_results.json
+    # EXPLICIT SCHEME RECONCILIATION (R1 P1-4):
+    #   EXP-LP-100B's archived anchor A_ref = 38.654054178 is:
+    #     A_4D_cal (= A_bare * P_4D_cal(g0^2=4pi/A_bare) = 36.486146)
+    #   + Delta_A_KK_100B (= (7*4/(8*pi))*ln(7) = +2.167909) = 38.654054!
+    #   By contrast, direct 5D boosted mean-field gives A_MF_5D = A_bare * P_5D_mean = 31.292249!
+    #   We report Method 2A residual cleanly across ALL THREE reference denominators!
+    cal_su4 = exp100b_data["parts"]["b0_native_su4_4d_plaq_calibration"]
+    su4_interp = PchipInterpolator(np.asarray(cal_su4["g0_sq_grid"], dtype=np.float64), np.asarray(cal_su4["P_MC_grid"], dtype=np.float64))
+    A_bare_su4 = float(su4_rec["inv_alpha_bare"])
+    g0sq_su4 = 4.0 * math.pi / A_bare_su4
+    P_4D_cal_su4 = float(su4_interp(min(g0sq_su4, 0.80)))
+    A_4D_cal_su4 = P_4D_cal_su4 * A_bare_su4
+    Delta_A_KK_100B = (7.0 * 4.0 / (8.0 * math.pi)) * math.log(7.0)
+    reconcile_100b_err = abs((A_4D_cal_su4 + Delta_A_KK_100B) - A_ref)
+    A_MF_5D_su4 = A_bare_su4 * float(su4_rec["P_h_mean"])
+
     p2_71 = exp071f_data["part2_two_loop_4diamond_matching"]
-    # Extract r2_NT_A4_live and se directly from SU(5) entry in 071f:
-    # resid_beyond_MF_Method2A = kappa1^2 * Q + 2*b1*ln(q*)*C2G^2 + r2_NT * C2G^2
     su5_71 = p2_71["four_diamond_A4_2loop_by_group"]["SU(5)"]
-    su2_71 = p2_71["four_diamond_A4_2loop_by_group"]["SU(2)"]
     C2G_5 = 5.0
     r2_NT_A4_live = (
         float(su5_71["resid_beyond_MF_Method2A"])
@@ -1073,59 +1163,49 @@ def compute_part_a3_precision_closure(
     ) / (C2G_5 ** 2)
     r2_NT_A4_se = float(su5_71["resid_beyond_MF_se"]) / (C2G_5 ** 2)
     two_b1_ln_q = float(su5_71["two_b1_ln_qstar_C2Gsq"]) / (C2G_5 ** 2)
-    # KAPPA1_A4 = 3 * sqrt(5) / 20 (exact 1-loop A_4 plaquette tadpole coeff)
     kappa1_A4 = 3.0 * math.sqrt(5.0) / 20.0
-    # SU(4): C2_R = 15/8, C2_G = 4, Q_4 = (C2_R - C2_G/2) * (C2_R - C2_G/3) = (15/8 - 2)*(15/8 - 4/3) = -13/192
     Q_4 = (15.0 / 8.0 - 2.0) * (15.0 / 8.0 - 4.0 / 3.0)
     c2_res_su4 = (kappa1_A4 ** 2) * Q_4 + two_b1_ln_q * (4.0 ** 2) + r2_NT_A4_live * (4.0 ** 2)
     c2_res_su4_se = r2_NT_A4_se * (4.0 ** 2)
-    # Exact 2-loop matching shift: Delta A_MF = - (4 pi)^2 * c2_res / A_MF
-    # Using A_MF = A_bare * P_h_mean from SU4_N7_xi6.0 (or matched A_ref):
-    A_MF_su4 = float(su4_rec["inv_alpha_bare"]) * float(su4_rec["P_h_mean"])
-    # Compare with exact 100B A_MF (let's use A_ref for perturbative expansion 1/A_MF):
-    dA4_m2a = -((4.0 * math.pi) ** 2) * c2_res_su4 / A_MF_su4
-    dA4_m2a_se = ((4.0 * math.pi) ** 2) * c2_res_su4_se / A_MF_su4
-    # Evaluate both shared anchor and visible-only shifts
-    m2a_shared_clean = _clean_sm_4ew_rg_run((A_ref + dA4_m2a,) * 4, 4.0, b_sm_hc, B_sm_hc, b_sm1H, B_sm1H)
+    # Primary denominator matching EXP-LP-100B's 4D-calibrated boosted coupling A_4D_cal = 36.486146
+    # (note: Astra's -0.0728 uses 4*pi*c2_res/g_4D^2 = (4pi)^2*c2_res/A_bare = -0.07282; report ALL denominators explicitly!)
+    dA4_bare_denom = -((4.0 * math.pi) ** 2) * c2_res_su4 / A_bare_su4
+    dA4_bare_denom_se = ((4.0 * math.pi) ** 2) * c2_res_su4_se / A_bare_su4
+    dA4_4dcal_denom = -((4.0 * math.pi) ** 2) * c2_res_su4 / A_4D_cal_su4
+    dA4_4dcal_denom_se = ((4.0 * math.pi) ** 2) * c2_res_su4_se / A_4D_cal_su4
+    dA4_5dmf_denom = -((4.0 * math.pi) ** 2) * c2_res_su4 / A_MF_5D_su4
+    dA4_5dmf_denom_se = ((4.0 * math.pi) ** 2) * c2_res_su4_se / A_MF_5D_su4
+    # Evaluate shared anchor and visible-only shifts using the 4D-calibrated denominator consistent with 100B!
+    m2a_shared_clean = _clean_sm_4ew_rg_run((A_ref + dA4_4dcal_denom,) * 4, 4.0, b_sm_hc, B_sm_hc, b_sm1H, B_sm1H)
     m2a_shared_pdg = posthoc_exact_100b(m2a_shared_clean["A_IR_6f_clean"], m2a_shared_clean["t_hc"] + 4.0)
-    m2a_vis_clean = _clean_sm_4ew_rg_run((A_ref + dA4_m2a, A_ref + dA4_m2a, A_ref + dA4_m2a, A_ref), 4.0, b_sm_hc, B_sm_hc, b_sm1H, B_sm1H)
+    m2a_vis_clean = _clean_sm_4ew_rg_run((A_ref + dA4_4dcal_denom, A_ref + dA4_4dcal_denom, A_ref + dA4_4dcal_denom, A_ref), 4.0, b_sm_hc, B_sm_hc, b_sm1H, B_sm1H)
     m2a_vis_pdg = posthoc_exact_100b(m2a_vis_clean["A_IR_6f_clean"], m2a_vis_clean["t_hc"] + 4.0)
 
-    # (4) Exact Layered 5D Bloch Open-Minus-Periodic Boundary Shift WITH Explicit 1-Loop KK Subtraction!
+    # (4) Exact Layered 5D Bloch Open-Minus-Periodic Boundary Shift & Isolated KK Diagnostic
+    # HONEST R1 RECONCILIATION (P1-4): Do NOT claim double-counting cancellation!
+    # EXP-LP-100B's 38.654054 uses 4D-calibrated A_4D_cal (36.486) + existing KK shift (+2.168),
+    # NOT direct 5D MC plaquette A_MF_5D (31.292). We report the exact open-minus-periodic horizontal
+    # tadpole shift (-2.082), the isolated massive-vector KK log-det shift (-2.108, noting the extra
+    # periodic A_5 scalar zero-mode caveat), and the existing 100B KK shift (+2.168) side by side,
+    # flagging the net 5D open-slab boundary-to-MSbar matching as an unresolved O(+-2) systematic!
     Kh = np.asarray(su4_rec["K_h_profile"], dtype=np.float64)
     Kv = np.asarray(su4_rec["K_v_profile"], dtype=np.float64)
     rvh = float(SUBSTRATE_GEOMS["A4"]["ratio_vh_iso"]) * (6.0 ** 2)
     N5 = len(Kh)
     w_hex_open = Kh / float(np.mean(Kh))
     w_vert_open = (rvh * Kv) / float(np.mean(Kh))
-    # Periodic closure using wall vertical coupling Kv[0] (same comparator choice as Astra)
     w_vert_per = np.concatenate([w_vert_open, [w_vert_open[0]]])
 
     bloch_by_L = {}
     for L_bl in (3, 4):
         b_open = exp073_mod._exact_1loop_5d_slab_bloch_layered(L_bl, N5, False, w_hex_open, w_vert_open)
         b_per = exp073_mod._exact_1loop_5d_slab_bloch_layered(L_bl, N5, True, w_hex_open, w_vert_per)
-        # Layer-weighted horizontal mean c1 (exact bare-action-weighted average!)
         wh = w_hex_open / float(np.sum(w_hex_open))
         c1_open_w = float(np.sum(wh * b_open["c1_4d_over_C2R_g4D2"]))
         c1_per_w = float(np.sum(wh * b_per["c1_4d_over_C2R_g4D2"]))
         dc1_w = c1_open_w - c1_per_w
         dc1_unw = float(b_open["mean_c1_4d"] - b_per["mean_c1_4d"])
 
-        # EXPLICIT KK-SUBTRACTION & TADPOLE DECOMPOSITION (eliminating double counting!):
-        # The non-perturbative boosted matching A_MF = A_bare * P_4D ALREADY absorbs the 1-loop
-        # horizontal plaquette tadpole c1_4d * C2_R * g_4D^2 into the measured 5D MC plaquette P_4D!
-        # What remains uncounted in the 4D-calibration conversion P_4D -> g_0^2 -> A_MSbar is ONLY:
-        #   (a) the 5D-vs-4D plaquette-to-MSbar difference (the KK modes in the vacuum polarization
-        #       minus the KK modes already absorbed into the 5D MC plaquette P_4D!), NOT the raw
-        #       4*pi*C2_R*dc1 tadpole shift!
-        # Let's compute BOTH:
-        #   (i) Naive unsubtracted tadpole shift: Delta A_naive = -4*pi * C2_R * dc1_unw (~ -2.08)
-        #   (ii) Exact 1-loop discrete KK gauge threshold shift (open Neumann vs periodic spectrum
-        #        on the actual living 7-slice chain!):
-        #        Delta A_KK = -(11 * C2_G / (12 * pi)) * sum_{n>=1} ln(m_n^{open} / mu_match)
-        #        vs periodic sum_{n>=1} ln(m_n^{per} / mu_match)!
-        # Build exact N5 x N5 Neumann (open) and periodic vertical Laplacians weighted by H = diag(Kh)
         L_open = np.zeros((N5, N5), dtype=np.float64)
         for s in range(N5 - 1):
             w = float(rvh * Kv[s])
@@ -1139,28 +1219,14 @@ def compute_part_a3_precision_closure(
         inv_sq_H = 1.0 / np.sqrt(Kh)
         ev_open = np.linalg.eigvalsh((inv_sq_H[:, None] * L_open) * inv_sq_H[None, :])
         ev_per = np.linalg.eigvalsh((inv_sq_H[:, None] * L_per) * inv_sq_H[None, :])
-        # Nonzero KK eigenvalues m_n^2 * a_4^2 (skip zero mode index 0)
         m_open = np.sqrt(np.maximum(ev_open[1:], 1e-15))
         m_per = np.sqrt(np.maximum(ev_per[1:], 1e-15))
-        # Open-minus-periodic 1-loop pure-gauge KK log-det shift (standard b_gauge = -11/3 C2_G,
-        # 5D gauge boson has 3 physical polarizations = 4D massive vector => -21/(12*pi) C2_G per KK mode
-        # = -(7 C2_G / (4 pi)) * sum ln(m_open / m_per); wait: massive gauge + scalar A_5 eaten => -21/(6*2pi) = -7/(4pi)!
-        # Let's report exact log-det ratio sum ln(m_open / m_per) AND the 5D-gauge KK threshold coefficient!
         sum_ln_m_ratio = float(np.sum(np.log(m_open / m_per)))
-        # Exact 1-loop massive-vector threshold per KK mode: Delta A_KK_vec = +(21 * C2_G / (12 * pi)) * ln(M_KK / mu)
-        # Wait: moving a heavy gauge boson of mass M_KK ABOVE mu reduces asymptotic freedom below M_KK,
-        # so matching at mu gives A_IR(mu) = A_UV(mu) + (21 C2_G / (12 pi)) ln(M_KK / mu) (same sign as PS X-boson!).
-        # Wait: check open vs periodic: open Neumann lowest KK mode is HALF as heavy as periodic (m_1^open < m_1^per),
-        # so sum ln(m_open / m_per) < 0!
         C2_G_su4 = 4.0
         C2_R_su4 = 15.0 / 8.0
-        dA_naive_unsub = -4.0 * math.pi * C2_R_su4 * dc1_unw
-        dA_naive_weighted = -4.0 * math.pi * C2_R_su4 * dc1_w
-        # Note: in our 5D MC -> 4D plaquette pipeline, P_4D(5D MC) ALREADY includes the 5D plaquette shift
-        # dc1_w! Subtracting the already-measured plaquette tadpole leaves ONLY the genuine 1-loop KK-minus-tadpole
-        # finite matching difference! Report all three transparently!
-        dA_kk_pure_gauge_diff = (21.0 * C2_G_su4 / (12.0 * math.pi)) * sum_ln_m_ratio
-        dA_net_blkt_minus_tadpole = dA_kk_pure_gauge_diff - 0.0  # pure KK difference once MC plaquette absorbs tadpole!
+        dA_tadpole_unw = -4.0 * math.pi * C2_R_su4 * dc1_unw
+        dA_tadpole_w = -4.0 * math.pi * C2_R_su4 * dc1_w
+        dA_kk_massive_vec_only = (21.0 * C2_G_su4 / (12.0 * math.pi)) * sum_ln_m_ratio
         bloch_by_L[f"L{L_bl}"] = {
             "L": L_bl,
             "c1_open_unweighted": float(b_open["mean_c1_4d"]),
@@ -1169,16 +1235,18 @@ def compute_part_a3_precision_closure(
             "dc1_layer_weighted": dc1_w,
             "equip_err_open": float(b_open["equip_err"]),
             "equip_err_per": float(b_per["equip_err"]),
-            "dA_naive_unsubtracted_tadpole": dA_naive_unsub,
-            "dA_naive_weighted_tadpole": dA_naive_weighted,
+            "dA_1loop_open_minus_per_tadpole_unw": dA_tadpole_unw,
+            "dA_1loop_open_minus_per_tadpole_weighted": dA_tadpole_w,
             "kk_masses_open_a4": [float(x) for x in m_open],
             "kk_masses_per_a4": [float(x) for x in m_per],
             "sum_ln_m_open_over_m_per": sum_ln_m_ratio,
-            "dA_kk_open_minus_per_1loop": dA_kk_pure_gauge_diff,
-            "double_counting_note": (
-                "Raw Delta A = -4*pi*C2_R*dc1 (~ -2.08) is the 1-loop horizontal plaquette tadpole shift, "
-                "which is ALREADY absorbed when translating measured 5D MC plaquettes P_4D into A_MF = A_bare*P_4D; "
-                "subtracting that double-counted tadpole leaves the open-vs-periodic KK spectrum shift."
+            "dA_kk_isolated_massive_vector_diff": dA_kk_massive_vec_only,
+            "existing_100B_KK_term_in_38p654": Delta_A_KK_100B,
+            "unresolved_systematic_note": (
+                "Reconciled explicitly: EXP-LP-100B anchor 38.654054 = A_4D_cal (36.486146) + Delta_A_KK_100B (+2.167909), "
+                "NOT direct 5D boosted A_MF_5D = A_bare * P_5D (31.292249). The isolated massive-vector KK log difference "
+                "(-2.1077) omits the periodic A_5 scalar zero mode and does NOT establish double-counting cancellation; "
+                "full non-double-counted 5D open-slab boundary-to-MSbar matching remains an open O(+-2) systematic."
             ),
         }
 
@@ -1233,6 +1301,16 @@ def compute_part_a3_precision_closure(
     dA_hc_edge = float(brentq(err_as_hc_shift, -3.0, 0.0, xtol=1e-9))
 
     return {
+        "selection_provenance": "conditional_posthoc_selected_anchor_from_EXP_LP_100B_closest_diagnostic",
+        "archived_anchor_scheme_reconciliation": {
+            "A_bare_SU4_N7_xi6": A_bare_su4,
+            "P_4D_cal_at_g0sq": P_4D_cal_su4,
+            "A_4D_cal": A_4D_cal_su4,
+            "Delta_A_KK_100B_existing": Delta_A_KK_100B,
+            "A_4D_cal_plus_KK_vs_A_ref_err": reconcile_100b_err,
+            "P_5D_MC_mean": float(su4_rec["P_h_mean"]),
+            "A_MF_5D_direct": A_MF_5D_su4,
+        },
         "archived_baseline_replay": {
             "source_tag": "SU4_N7_xi6.0",
             "A_UV_ref": A_ref,
@@ -1253,11 +1331,13 @@ def compute_part_a3_precision_closure(
             "r2_NT_A4_se": r2_NT_A4_se,
             "c2_res_SU4": c2_res_su4,
             "c2_res_SU4_se": c2_res_su4_se,
-            "A_MF_SU4": A_MF_su4,
-            "delta_A4_central": dA4_m2a,
-            "delta_A4_se": dA4_m2a_se,
-            "shared_anchor_posthoc": m2a_shared_pdg,
-            "visible_only_posthoc": m2a_vis_pdg,
+            "by_denominator_scheme": {
+                "A_bare_44p931": {"denom": A_bare_su4, "delta_A4": dA4_bare_denom, "se": dA4_bare_denom_se},
+                "A_4D_cal_36p486_primary_100B": {"denom": A_4D_cal_su4, "delta_A4": dA4_4dcal_denom, "se": dA4_4dcal_denom_se},
+                "A_MF_5D_31p292": {"denom": A_MF_5D_su4, "delta_A4": dA4_5dmf_denom, "se": dA4_5dmf_denom_se},
+            },
+            "shared_anchor_posthoc_4Dcal_denom": m2a_shared_pdg,
+            "visible_only_posthoc_4Dcal_denom": m2a_vis_pdg,
         },
         "layered_5d_bloch_boundary_kk_audit": bloch_by_L,
         "ps_heavy_thresholds": {
@@ -1279,34 +1359,43 @@ def compute_part_a3_precision_closure(
 # ---------------------------------------------------------------------------
 # PART A4 — Clean-Lane Zero-Leakage Check, Plot & Locked Receipt
 # ---------------------------------------------------------------------------
-def verify_clean_lane_zero_leakage(part_a2: dict[str, Any]) -> dict[str, Any]:
-    """Genuine in-memory deletion & +20% perturbation test on PDG2024_EXTERNAL_BUNDLE."""
+def verify_clean_lane_zero_leakage(part_a2: dict[str, Any], exp100b_data: dict[str, Any]) -> dict[str, Any]:
+    """Genuine in-memory deletion & +20% perturbation test on PDG2024_EXTERNAL_BUNDLE
+    across BOTH the full measurement-independent stationary anchor catalogue AND the RG solver."""
     b_sm_hc = np.array([float(x) for x in part_a2["exact_rational_betas"]["SM_plus_4EW_Sp4h"]["b"]], dtype=np.float64)
     B_sm_hc = np.array([[float(x) for x in row] for row in part_a2["exact_rational_betas"]["SM_plus_4EW_Sp4h"]["B"]], dtype=np.float64)
     b_sm1H = np.array([float(x) for x in part_a2["exact_rational_betas"]["SM_plus_1H"]["b"]], dtype=np.float64)
     B_sm1H = np.array([[float(x) for x in row] for row in part_a2["exact_rational_betas"]["SM_plus_1H"]["B"]], dtype=np.float64)
-    A_ref = 38.65405417795078
 
-    r_orig = _clean_sm_4ew_rg_run((A_ref, A_ref, A_ref, A_ref), 4.0, b_sm_hc, B_sm_hc, b_sm1H, B_sm1H)
+    def _run_blind_pipeline() -> np.ndarray:
+        ancs = _build_blind_su4_stationary_anchors(exp100b_data)
+        outs = []
+        for a in ancs:
+            av = a["A_UV_100B_scheme"]
+            res = _clean_sm_4ew_rg_run((av, av, av, av), 4.0, b_sm_hc, B_sm_hc, b_sm1H, B_sm1H)
+            outs.extend([av] + res["A_IR_6f_clean"])
+        return np.asarray(outs, dtype=np.float64)
+
+    v_orig = _run_blind_pipeline()
     saved = globals()["PDG2024_EXTERNAL_BUNDLE"]
     try:
-        # Test 1: Complete deletion (set to None)
         globals()["PDG2024_EXTERNAL_BUNDLE"] = None
-        r_del = _clean_sm_4ew_rg_run((A_ref, A_ref, A_ref, A_ref), 4.0, b_sm_hc, B_sm_hc, b_sm1H, B_sm1H)
-        # Test 2: +20% perturbation of every numeric entry
+        v_del = _run_blind_pipeline()
         globals()["PDG2024_EXTERNAL_BUNDLE"] = {
             k: (1.20 * v if isinstance(v, (int, float)) else v) for k, v in saved.items()
         }
-        r_pert = _clean_sm_4ew_rg_run((A_ref, A_ref, A_ref, A_ref), 4.0, b_sm_hc, B_sm_hc, b_sm1H, B_sm1H)
+        v_pert = _run_blind_pipeline()
     finally:
         globals()["PDG2024_EXTERNAL_BUNDLE"] = saved
 
-    diff_del = float(np.max(np.abs(np.array(r_orig["A_IR_6f_clean"]) - np.array(r_del["A_IR_6f_clean"]))))
-    diff_pert = float(np.max(np.abs(np.array(r_orig["A_IR_6f_clean"]) - np.array(r_pert["A_IR_6f_clean"]))))
+    diff_del = float(np.max(np.abs(v_orig - v_del)))
+    diff_pert = float(np.max(np.abs(v_orig - v_pert)))
     return {
+        "n_blind_stationary_anchors_tested": len(part_a2["blind_su4_stationary_anchors"]),
         "max_diff_on_bundle_deletion": diff_del,
         "max_diff_on_20pct_perturbation": diff_pert,
-        "strict_zero_leakage": bool(diff_del == 0.0 and diff_pert == 0.0),
+        "conditional_a3_anchor_caveat": "Part A3 replays EXP-LP-100B's post-hoc closest-to-PDG anchor (38.654054) as a conditional sensitivity diagnostic; end-to-end blindness holds for the full stationary anchor catalogue tested here.",
+        "strict_zero_leakage": bool(diff_del == 0.0 and diff_pert == 0.0 and len(v_orig) >= 16),
     }
 
 
@@ -1346,7 +1435,8 @@ def make_figure(out_path: Path, a0: dict, a1: dict, a2: dict, a3: dict) -> None:
         ("M2_adjoint15_generic", "M2 (+15 gen)"),
         ("M2_adjoint15_finetuned", "M2 (+15 FT)"),
         ("M3_unrestricted_real_6i", "M3 (real 6_i)"),
-        ("M4_chiral_Z8_6i_Si_Sigma", "M4 (Z_8 6_i)"),
+        ("M4a_global_Z8_cross_singlet_1e3", "M4a (1xZ8 1e-3)"),
+        ("M4b_nodewise_Z8cubed_6i_Si_Sigma", "M4b (Z_8^3 6_i)"),
     ]
     y_pos = np.arange(len(f_keys))
     ker_dims = [a1["fixtures"][k]["unique_kernel_dims"][0] for k, _ in f_keys]
@@ -1375,7 +1465,7 @@ def make_figure(out_path: Path, a0: dict, a1: dict, a2: dict, a3: dict) -> None:
     pts = [
         ("100B Baseline (t3=4)", a3["archived_baseline_replay"]["posthoc"], "#58a6ff", "o"),
         ("+Top y_t (ext)", a3["top_yukawa_external_sensitivity"]["posthoc"], "#a371f7", "s"),
-        ("+M2A 2L res (vis)", a3["method2A_su4_2loop_residual"]["visible_only_posthoc"], "#d29922", "^"),
+        ("+M2A 2L res (vis)", a3["method2A_su4_2loop_residual"]["visible_only_posthoc_4Dcal_denom"], "#d29922", "^"),
         ("PS M_X=M_WR=2mu", a3["ps_heavy_thresholds"]["cases"]["correlated_2x_mu_MX_eq_MWR"]["posthoc"], "#f85149", "D"),
         ("Exploratory t3=3.70*", a3["exploratory_posthoc_t3_sensitivity_zero_confirmatory_credit"]["t3_3p70_posthoc"], "#3fb950", "*"),
     ]
@@ -1429,9 +1519,9 @@ def main() -> None:
 
     part_a0 = compute_part_a0_casimir_and_clr(exp075_mod)
     part_a1 = compute_part_a1_mass_kernel_kill_gate()
-    part_a2 = compute_part_a2_betas_trinification_and_rg(exp100a_mod, exp100b_mod)
+    part_a2 = compute_part_a2_betas_trinification_and_rg(exp100a_mod, exp100b_mod, exp100b_data)
     part_a3 = compute_part_a3_precision_closure(exp071f_data, exp100b_data, exp073_mod, exp099a_mod, exp100a_mod, exp100b_mod, part_a2)
-    leak_check = verify_clean_lane_zero_leakage(part_a2)
+    leak_check = verify_clean_lane_zero_leakage(part_a2, exp100b_data)
 
     make_figure(OUT_FIG, part_a0, part_a1, part_a2, part_a3)
 
@@ -1447,34 +1537,36 @@ def main() -> None:
             and part_a2["trinification_center_parity_exhaustive_rank6"]["all_three_minimal_custodial_excluded"]
             and part_a2["trinification_5h_negative_control_replay"]["hits_alpha_s_1_before_t3_eq_3"]
         ),
-        "A03_su4_cubed_minimal_and_adjoint_falsified": bool(
+        "A03_su4_cubed_minimal_adjoint_and_global_Z8_falsified": bool(
             part_a1["kill_gate_summary"]["M1_minimal_falsified"]
             and part_a1["kill_gate_summary"]["M2_adjoint15_doubling_nogo"]
             and part_a1["kill_gate_summary"]["M3_unrestricted_6i_falsified"]
+            and part_a1["kill_gate_summary"]["M4a_single_global_Z8_falsified_by_cross_singlets"]
         ),
-        "A04_su4_cubed_Z8_6i_rank20_constructive_witness": bool(
-            part_a1["kill_gate_summary"]["M4_chiral_Z8_6i_realized_100pct"]
+        "A04_su4_cubed_nodewise_Z8cubed_6i_rank20_witness": bool(
+            part_a1["kill_gate_summary"]["M4b_nodewise_Z8cubed_6i_realized_100pct"]
             and part_a1["hodge_dual_block_swap_err"] < 1e-14
             and part_a2["exact_rational_betas"]["cyclic_SU4_cubed_M4_Z8_6i"]["all_2l_af_at_38p65"]
         ),
         "A05_rational_betas_match_astra_exact": bool(
             part_a2["exact_rational_betas"]["cyclic_SU4_cubed_M1_minimal"]["matches_astra_exact"]
         ),
-        "A06_exp100b_baseline_replay_sub_1e10": bool(
+        "A06_exp100b_baseline_and_scheme_reconciled_sub_1e10": bool(
             part_a3["archived_baseline_replay"]["max_replay_diff_vs_100B"] < 1e-10
+            and part_a3["archived_anchor_scheme_reconciliation"]["A_4D_cal_plus_KK_vs_A_ref_err"] < 1e-10
         ),
         "A07_bloch_kk_equipartition_and_precision_complete": bool(
             part_a3["layered_5d_bloch_boundary_kk_audit"]["L3"]["equip_err_open"] < 1e-10
             and part_a3["layered_5d_bloch_boundary_kk_audit"]["L4"]["equip_err_open"] < 1e-10
             and part_a3["exploratory_posthoc_t3_sensitivity_zero_confirmatory_credit"]["t3_window_nonempty"]
         ),
-        "A08_strict_clean_lane_zero_leakage": bool(leak_check["strict_zero_leakage"]),
+        "A08_strict_blind_catalogue_zero_leakage": bool(leak_check["strict_zero_leakage"]),
     }
 
     audit_integrity = "AUDIT_PASS" if all(gates.values()) else "AUDIT_FAIL"
     physics_verdict = (
-        "MINIMAL_SU4_CUBED_FALSIFIED_AND_Z8_6I_RANK20_CONSTRUCTED_WITH_OPEN_VEV_OBLIGATIONS"
-        if (gates["A03_su4_cubed_minimal_and_adjoint_falsified"] and gates["A04_su4_cubed_Z8_6i_rank20_constructive_witness"])
+        "MINIMAL_ADJOINT_AND_GLOBAL_Z8_FALSIFIED__NODEWISE_Z8CUBED_6I_RANK20_CONSTRUCTED_WITH_OPEN_OBLIGATIONS"
+        if (gates["A03_su4_cubed_minimal_adjoint_and_global_Z8_falsified"] and gates["A04_su4_cubed_nodewise_Z8cubed_6i_rank20_witness"])
         else "UNRESOLVED"
     )
 

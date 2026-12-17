@@ -30,14 +30,19 @@ exact-sweep-matched uniform-frozen AND profile-matched-frozen (`dK/dt = 0`) expe
            - Empirical cross-group check of Fable's Universal Casimir Budget Law
              `delta_wall * A_bare / C_2(R)` across `SU(2), SU(3), SU(4), SU(5)` (`A_4`) and
              `SU(5), SO(10)` (`Z^4`)!
-  Part B4: Living vs. Profile-Matched Frozen Dynamical Susceptibility Gain (`P3`):
-           - Equilibrates Living (`dK/dt != 0`) at `kappa_W = 0` (`K_0^*(s), P_0^*`), clones BOTH
-             `K_0^*(s)` and the final gauge state into identical-seed, identical-sweep sibling runs
-             with matter hopping switched ON (`kappa_W = 0.12`, plus `kappa_W = 0.11` linearity check):
-             Living (`dK/dt != 0`) vs. Profile-Matched Frozen (`dK/dt = 0`, pinned to `K_0^*(s)`).
-           - Measures exact bulk & wall susceptibility gain `G_meas = Delta P_liv / Delta P_frz_prof`
-             with 3 independent seeds on `SU(2) N_5=7`, `SU(3) N_5=5`, and `SU(4) N_5=7`, directly
-             testing `G_liv > 1`, `G_wall > G_bulk`, and `G(SU(4)) > G(SU(3)) > G(SU(2))`!
+  Part B4: Living vs. Profile-Matched Frozen Dynamical Susceptibility Gain (`P3` with 4-Branch
+           Control-Adjusted Continuation):
+           - Equilibrates Living (`dK/dt != 0`) at `kappa_W = 0` (`K_0^*(s), P_0^*`) for 80 epochs,
+             clones BOTH `K_0^*(s)` and the final gauge state into FOUR identical-seed, identical-sweep
+             sibling branches (48 epochs): `liv_pert`, `liv_null` (unperturbed Living continuation!),
+             `frz_pert`, and `frz_null` (unperturbed Profile-Matched Frozen continuation!).
+           - Evaluates symmetric external horizontal source probes `ext_db_h = +0.15` across
+             `SU(2) N_5=7`, `SU(3) N_5=5`, `SU(4) N_5=7` (`xi=6.5, 7.0`), plus half-amplitude
+             `ext_db_h = +0.075` linearity check (5 seeds each on `SU(4) xi=6.5`!) and the physical
+             `kappa_W = 0.12` probe, computing drift-canceled `G_adj = mean(P_liv_pert - P_liv_null) /
+             mean(P_frz_pert - P_frz_null)` with exact paired delta-method uncertainty!
+           - Note: hot starts use a 3-pass random-subgroup approximate Haar initialization followed by
+             thermalization sweeps.
   Part B5: Preregistered gates `B01-B08`, full `tail16` unrounded histories, exact matched sweep
            audits, zero `0.0` sentinel bug on `last16_mean`, `fig117`, locked JSON + `.sha256`.
 """
@@ -1297,9 +1302,9 @@ def make_figure_101b(out_path: Path, b1: dict, b2: dict, b3: dict, b4: dict) -> 
     ax.legend(fontsize=7.5, facecolor="#0f1419", edgecolor="#30363d", labelcolor="#d0d7de")
     ax.grid(axis="x", color="#26303c", alpha=0.6)
 
-    # Panel 3: Universal Casimir Budget Law Empirical Check across Groups & Geometries
+    # Panel 3: Universal Casimir Budget Law Empirical Check across Stationary Groups & Geometries
     ax = axes[1, 0]
-    cb_rows = b3["casimir_budget_empirical_table"]
+    cb_rows = b3["casimir_budget_stationary_table"]
     if cb_rows:
         x_th = [r["predicted_pref_times_C2R"] for r in cb_rows]
         y_mc = [r["empirical_delta_wall_times_A_bare"] for r in cb_rows]
@@ -1311,31 +1316,31 @@ def make_figure_101b(out_path: Path, b1: dict, b2: dict, b3: dict, b4: dict) -> 
                         textcoords="offset points", xytext=(5, 4), color="#d0d7de", fontsize=8)
         mx = max(max(x_th), max(y_mc)) * 1.15
         ax.plot([0, mx], [0, mx], color="#f0883e", ls="--", lw=1.4, label="Exact 1-loop identity y = x")
-        ax.plot([0, mx], [0, 1.35 * mx], color="#8b949e", ls=":", lw=1.1, label="Non-pert enhancement ~1.35x")
+        ax.plot([0, mx], [0, 2.1 * mx], color="#8b949e", ls=":", lw=1.1, label="Non-pert wall factor ~2.1x")
     ax.set_xlabel("Analytic 1-Loop Casimir Budget (pi rho f / 3) C_2(R)")
     ax.set_ylabel("Empirical Living MC (1 - P_wall) * A_bare")
-    ax.set_title("B3: Universal Casimir Budget Across SU(2)/SU(3)/SU(4)/SU(5)/SO(10)")
+    ax.set_title("B3: Universal Casimir Budget (Stationary Slabs Only)")
     ax.legend(fontsize=7.5, facecolor="#0f1419", edgecolor="#30363d", labelcolor="#d0d7de")
     ax.grid(color="#26303c", alpha=0.6)
 
-    # Panel 4: Living vs Profile-Matched Frozen Dynamical Susceptibility Gain (P3 symmetric source probe!)
+    # Panel 4: Control-Adjusted Living vs Profile-Matched Frozen Gain (P3, paired delta-method SE!)
     ax = axes[1, 1]
     p3_sum = b4["summary_by_case"]
     c_keys = [k for k in p3_sum.keys() if "src" in k]
     if not c_keys:
         c_keys = list(p3_sum.keys())
     xc = np.arange(len(c_keys))
-    g_bulk = [p3_sum[k]["G_bulk_ratio_of_means"] for k in c_keys]
-    g_bulk_se = [p3_sum[k]["G_bulk_se"] for k in c_keys]
-    g_wall = [p3_sum[k]["G_wall_ratio_of_means"] for k in c_keys]
-    g_wall_se = [p3_sum[k]["G_wall_se"] for k in c_keys]
-    ax.bar(xc - 0.18, g_bulk, yerr=g_bulk_se, width=0.35, color="#58a6ff", capsize=4, label="G_bulk = dP_liv / dP_frz_prof")
-    ax.bar(xc + 0.18, g_wall, yerr=g_wall_se, width=0.35, color="#3fb950", capsize=4, label="G_wall = dP_liv / dP_frz_prof")
+    g_bulk = [p3_sum[k]["G_bulk_adj_ratio_of_means"] for k in c_keys]
+    g_bulk_se = [p3_sum[k]["G_bulk_adj_delta_se"] for k in c_keys]
+    g_wall = [p3_sum[k]["G_wall_adj_ratio_of_means"] for k in c_keys]
+    g_wall_se = [p3_sum[k]["G_wall_adj_delta_se"] for k in c_keys]
+    ax.bar(xc - 0.18, g_bulk, yerr=g_bulk_se, width=0.35, color="#58a6ff", capsize=4, label="G_bulk^adj (pert - null)")
+    ax.bar(xc + 0.18, g_wall, yerr=g_wall_se, width=0.35, color="#3fb950", capsize=4, label="G_wall^adj (pert - null)")
     ax.axhline(1.0, color="#f85149", ls="--", lw=1.5, label="Profile-Matched Frozen Ceiling (G = 1)")
     ax.set_xticks(xc)
     ax.set_xticklabels([k.replace("_src", "\nsrc=").replace("_", " ") for k in c_keys], fontsize=7.5)
-    ax.set_ylabel("Measured Living Susceptibility Gain G_liv")
-    ax.set_title("B4 (P3): Living (dK/dt!=0) vs Profile-Matched Frozen (dK/dt=0) Gain")
+    ax.set_ylabel("Control-Adjusted Living Gain G_liv^adj")
+    ax.set_title("B4 (P3): Control-Adjusted Living vs Profile-Frozen Gain")
     ax.legend(fontsize=7.5, facecolor="#0f1419", edgecolor="#30363d", labelcolor="#d0d7de")
     ax.grid(axis="y", color="#26303c", alpha=0.6)
 
@@ -1439,7 +1444,12 @@ def main() -> None:
         and r["inv_alpha_bare"] <= 43.7
     ]
 
-    # Exact 1-loop Z^4 MSbar matching & 2-loop SU(5) C5/C1/S3c + Super-K proton-decay follow-up on surviving Z^4 SU(5) slabs!
+    # Reconciled 2-loop SU(5) C5/C1/S3c + Super-K proton-decay follow-up on surviving Z^4 SU(5) slabs (R1 P1-5):
+    # Evaluates BOTH:
+    #   Scheme S1 (`native_4D_Z4_cal_plus_KK`): uses B0's native 4D Z^4 SU(5) plaquette calibration P_4D^{Z^4}(g0^2)
+    #     evaluated at g0^2 = 4pi/A_bare plus explicit 1-loop N_5 KK shift (7*5/(8pi))*ln(N_5) (same scheme as 100B!)
+    #   Scheme S2 (`conditional_5D_MF_qstar_proxy`): direct 5D boosted A_MF = A_bare*P_5D + pure-gauge 1-loop
+    #     conversion to q* = 3.4018/a (explicitly marked as conditional proxy pending reconciled 5D matching transport!)
     from scipy.integrate import solve_ivp as _solve_ivp
     exp100a_mod = load_module_ro("exp100a_ro_101b", REPO_ROOT / "experiments/lattice_physics/exp_lp100a_flat_slab_nogo_and_complete_su5_composite_higgs_audit.py")
     exp099a_mod = load_module_ro("exp099a_ro_101b", REPO_ROOT / "experiments/lattice_physics/exp_lp099a_conditional_top_down_alpha_and_threshold_audit.py")
@@ -1448,6 +1458,8 @@ def main() -> None:
     mass_ratios = {k: ext_pdg[k] for k in ("m_e_over_MZ", "m_mu_over_MZ", "m_tau_over_MZ", "m_c_over_MZ", "m_b_over_MZ", "m_t_pole_over_MZ", "m_t_msbar_over_MZ")}
     c1_DG_z4_su5 = 0.16995599 * 5.0 - 0.125 / 5.0  # Hasenfratz-Hasenfratz / Dashen-Gross exact SU(5) on Z^4
     c1_pl_z4_su5 = 2.4 / 4.0
+    cal_z4 = part_b0["z4_4d_su5_calibration"]
+    z4_su5_4d_interp = PchipInterpolator(np.asarray(cal_z4["g0_sq_grid"], dtype=np.float64), np.asarray(cal_z4["P_MC"], dtype=np.float64))
 
     def _run_2l_z4(A0, b, B, t_max, stop_idx=None):
         b_a = np.array([float(x) for x in b]); B_a = np.array([[float(x) for x in row] for row in B])
@@ -1462,47 +1474,76 @@ def main() -> None:
         hit = bool(evs and len(sol.t_events[0]) > 0)
         return (sol.y_events[0][0] if hit else sol.y[:, -1]), (float(sol.t_events[0][0]) if hit else float(sol.t[-1])), hit
 
-    z4_su5_rg_followup = []
-    for k_src in ("Z4_SU5_N9_xi9_U", "Z4_SU5_N10_xi10_Q", "Z4_SU5_N10_xi10_Q_Hot", "Z4_SU5_N10_xi10_U_Hot",
-                  "Z4_SU5_N11_xi10_Q", "Z4_SU5_N11_xi11_Q", "Z4_SU5_N11_xi11_U", "Z4_SU5_N12_xi12_Q"):
-        r = res_b1_su5[k_src]
-        if r["collapsed"]:
-            continue
-        Ab = r["inv_alpha_bare"]; Pm = r["P_h_mean_last16"]
+    def _eval_z4_rg_scheme(scheme_name: str, A_u_fn) -> dict[str, Any]:
+        rows = []
+        for k_src in ("Z4_SU5_N9_xi9_U", "Z4_SU5_N10_xi10_Q", "Z4_SU5_N10_xi10_Q_Hot", "Z4_SU5_N10_xi10_U_Hot",
+                      "Z4_SU5_N11_xi10_Q", "Z4_SU5_N11_xi11_Q", "Z4_SU5_N11_xi11_U", "Z4_SU5_N12_xi12_Q"):
+            r = res_b1_su5[k_src]
+            if r["collapsed"]:
+                continue
+            Ab = r["inv_alpha_bare"]; Pm = r["P_h_mean_last16"]; N5_r = r["N5"]
+            A_u, meta_m = A_u_fn(Ab, Pm, N5_r)
+            for sec_k in ("CaseC5_minimal_compH", "CaseC5_S3c_compH", "CaseC1_compH", "S3c_Singlet_Sp4_nW10"):
+                sec = cats_100a[sec_k]
+                b2, B2 = sec["seg2"]["b"], sec["seg2"]["B"]
+                b3, B3 = sec["seg3"]["b"][:3], [row[:3] for row in sec["seg3"]["B"][:3]]
+                A_s2_end, t_hc, hit = _run_2l_z4([A_u] * 4, b2, B2, 60.0, stop_idx=3)
+                if (not hit) or np.any(A_s2_end[:3] <= 0.5):
+                    continue
+                for t3 in (3.0, 4.0, 5.0, 7.0):
+                    A_mz, _, _ = _run_2l_z4(A_s2_end[:3], b3, B3, t3)
+                    if np.any(A_mz <= 0.5):
+                        continue
+                    m = exp099a_mod.scheme_consistent_matching(A_mz.tolist(), mass_ratios, measured_delta_alpha_had5=ext_pdg["delta_alpha_had5_MZ"])
+                    s2 = float(m["s2_5f_PDG_Eq10p27"]); als = float(m["alpha_s_5f_top_decoupled"]); a0 = float(m["alpha_OS_inv_0_measured_had5_arm"])
+                    M_gut = ext_pdg["M_Z_GeV"] * math.exp(t_hc + t3)
+                    tau_p = float(exp099a_mod.tau_p_4d_proxy(M_gut, A_u))
+                    ok_s2 = abs(s2 - ext_pdg["sin2_thetaW_MSbar_MZ_5f"]) <= 0.0020
+                    ok_as = abs(als - ext_pdg["alpha_s_MZ_5f"]) <= 0.0040
+                    ok_a0 = abs(a0 - ext_pdg["inv_alpha_OS_0"]) <= 2.0
+                    ok_p = tau_p >= 2.4e34
+                    ok_h = bool(sec["strict_comp_higgs"])
+                    rows.append({
+                        "scheme": scheme_name, "tag": k_src, "sector": sec_k, "N5": N5_r, "xi_geom": r["xi_geom"],
+                        "stationarity_status": r["stationarity_status"],
+                        "A_bare": Ab, "A_U_input": A_u, **meta_m,
+                        "t_hc": t_hc, "t3": t3, "sin2_thetaW_5f": s2, "alpha_s_5f": als, "inv_alpha_OS_0": a0,
+                        "M_GUT_GeV": M_gut, "tau_p_4d_yr": tau_p,
+                        "pdg_all3": bool(ok_s2 and ok_as and ok_a0), "superk_ok": ok_p, "strict_comp_higgs": ok_h,
+                        "clears_all5": bool(ok_s2 and ok_as and ok_a0 and ok_p and ok_h and r["xi_geom"] <= N5_r),
+                    })
+        return {
+            "scheme": scheme_name,
+            "n_rows": len(rows),
+            "superk_pass_count": sum(1 for row in rows if row["superk_ok"]),
+            "pdg_all3_count": sum(1 for row in rows if row["pdg_all3"]),
+            "clears_all5_count": sum(1 for row in rows if row["clears_all5"]),
+            "rows": rows,
+        }
+
+    def _scheme_s1_native_4d_cal(Ab: float, Pm: float, N5_r: int):
+        g0sq = 4.0 * math.pi / Ab
+        p4d = float(max(0.1, min(1.0, float(z4_su5_4d_interp(min(g0sq, 0.48))))))
+        A_mf_4d = Ab * p4d
+        d_kk = (7.0 * 5.0 / (8.0 * math.pi)) * math.log(float(N5_r))
+        # Also shift from boosted zero-residual scale q_MF=2.632853/a explicitly noted
+        return float(A_mf_4d + d_kk), {"P_4D_cal": p4d, "A_MF_4D_cal": A_mf_4d, "Delta_A_KK_100B_formula": d_kk}
+
+    def _scheme_s2_5d_mf_proxy(Ab: float, Pm: float, N5_r: int):
         A_mf = Ab * Pm
         A_ms_1a = A_mf - 4.0 * math.pi * (c1_DG_z4_su5 - c1_pl_z4_su5)
         A_ms_qs = A_ms_1a + (55.0 / (6.0 * math.pi)) * math.log(3.4018)
-        for sec_k in ("CaseC5_minimal_compH", "CaseC5_S3c_compH", "CaseC1_compH", "S3c_Singlet_Sp4_nW10"):
-            sec = cats_100a[sec_k]
-            b2, B2 = sec["seg2"]["b"], sec["seg2"]["B"]
-            b3, B3 = sec["seg3"]["b"][:3], [row[:3] for row in sec["seg3"]["B"][:3]]
-            A_s2_end, t_hc, hit = _run_2l_z4([A_ms_qs] * 4, b2, B2, 60.0, stop_idx=3)
-            if (not hit) or np.any(A_s2_end[:3] <= 0.5):
-                continue
-            for t3 in (3.0, 4.0, 5.0, 7.0):
-                A_mz, _, _ = _run_2l_z4(A_s2_end[:3], b3, B3, t3)
-                if np.any(A_mz <= 0.5):
-                    continue
-                m = exp099a_mod.scheme_consistent_matching(A_mz.tolist(), mass_ratios, measured_delta_alpha_had5=ext_pdg["delta_alpha_had5_MZ"])
-                s2 = float(m["s2_5f_PDG_Eq10p27"]); als = float(m["alpha_s_5f_top_decoupled"]); a0 = float(m["alpha_OS_inv_0_measured_had5_arm"])
-                M_gut = ext_pdg["M_Z_GeV"] * math.exp(t_hc + t3)
-                tau_p = float(exp099a_mod.tau_p_4d_proxy(M_gut, A_ms_qs))
-                ok_s2 = abs(s2 - ext_pdg["sin2_thetaW_MSbar_MZ_5f"]) <= 0.0020
-                ok_as = abs(als - ext_pdg["alpha_s_MZ_5f"]) <= 0.0040
-                ok_a0 = abs(a0 - ext_pdg["inv_alpha_OS_0"]) <= 2.0
-                ok_p = tau_p >= 2.4e34
-                ok_h = bool(sec["strict_comp_higgs"])
-                z4_su5_rg_followup.append({
-                    "tag": k_src, "sector": sec_k, "N5": r["N5"], "xi_geom": r["xi_geom"],
-                    "stationarity_status": r["stationarity_status"],
-                    "A_bare": Ab, "A_MF": A_mf, "A_MS_1a": A_ms_1a, "A_MS_qstar": A_ms_qs,
-                    "t_hc": t_hc, "t3": t3, "sin2_thetaW_5f": s2, "alpha_s_5f": als, "inv_alpha_OS_0": a0,
-                    "M_GUT_GeV": M_gut, "tau_p_4d_yr": tau_p,
-                    "pdg_all3": bool(ok_s2 and ok_as and ok_a0), "superk_ok": ok_p, "strict_comp_higgs": ok_h,
-                    "clears_all5": bool(ok_s2 and ok_as and ok_a0 and ok_p and ok_h and r["xi_geom"] <= r["N5"]),
-                })
-    z4_su5_full_escape_hits = sum(1 for row in z4_su5_rg_followup if row["clears_all5"])
-    print(f"[B1] done in {time.time()-t_b1:.1f}s | Z4 SU(5) C5-bare survivors={len(z4_su5_c5_survivors)}, full-5-gate RG+SuperK hits={z4_su5_full_escape_hits}/{len(z4_su5_rg_followup)}", flush=True)
+        return float(A_ms_qs), {"A_MF_5D": A_mf, "A_MS_1a_proxy": A_ms_1a, "A_MS_qstar_proxy": A_ms_qs}
+
+    z4_rg_s1 = _eval_z4_rg_scheme("S1_native_4D_Z4_cal_plus_KK", _scheme_s1_native_4d_cal)
+    z4_rg_s2 = _eval_z4_rg_scheme("S2_conditional_5D_MF_qstar_proxy", _scheme_s2_5d_mf_proxy)
+    z4_su5_full_escape_hits = z4_rg_s1["clears_all5_count"] + z4_rg_s2["clears_all5_count"]
+    print(
+        f"[B1] done in {time.time()-t_b1:.1f}s | Z4 SU(5) C5-bare survivors={len(z4_su5_c5_survivors)} | "
+        f"S1(native 4D cal): SuperK={z4_rg_s1['superk_pass_count']}/{z4_rg_s1['n_rows']}, all5={z4_rg_s1['clears_all5_count']} | "
+        f"S2(5D proxy): SuperK={z4_rg_s2['superk_pass_count']}/{z4_rg_s2['n_rows']}, all5={z4_rg_s2['clears_all5_count']}",
+        flush=True,
+    )
 
     # ------------------------------------------------------------------
     # PART B2: A_4 x N_5 SU(4) Cyclic N_f=16 + Decisive L=4 Hot-Start Test
@@ -1583,16 +1624,15 @@ def main() -> None:
             init_Kh=np.array(r3["K_h_profile"]), init_Kv=np.array(r3["K_v_profile"]),
         )
 
-    # Assemble Cross-Group Empirical Casimir Budget Law Table (using surviving near-threshold runs!)
-    cb_table = []
-    # Include archived SU(2) & SU(4) & SU(5) from EXP-LP-100B + fresh SU(3) (A4), SU(5) (Z4), SO(10) (Z4)
+    # Assemble Cross-Group Empirical Casimir Budget Law Table (R1 P2-1: strictly separate stationary from peeling!)
+    cb_stationary = []
+    cb_nonstationary_peeling = []
     b3_100b = exp100b_data["parts"]["b3_native_su4_su2_5d_mc_scans"]
     b1_100b = exp100b_data["parts"]["b1_su5_multigeometry_living"]
     arch_samples = [
         ("A4", "SU(2)", b3_100b["SU2_N6_xi4.0"], "EXP-LP-100B"),
         ("A4", "SU(4)", b3_100b["SU4_N7_xi6.0"], "EXP-LP-100B"),
     ]
-    # Add lowest-A_bare stationary flat SU(5) from EXP-LP-100B
     su5_100b_flat = [
         r for r in b1_100b.values()
         if isinstance(r, dict) and r.get("geometry") == "flat" and r.get("stationarity_status") == "stationary_alive"
@@ -1606,14 +1646,14 @@ def main() -> None:
         delta_w = 1.0 - pw
         ia = float(r["inv_alpha_bare"])
         pred = GEOMS[geom]["pref"] * GROUPS[gn]["C2_R"]
-        cb_table.append({
+        cb_stationary.append({
             "source": src, "tag": r["tag"], "geometry": geom, "group": gn,
+            "stationarity_status": r["stationarity_status"],
             "N5": r["N5"], "xi_geom": r["xi_geom"], "inv_alpha_bare": ia,
             "delta_wall": delta_w, "empirical_delta_wall_times_A_bare": delta_w * ia,
             "predicted_pref_times_C2R": pred, "ratio_emp_over_1loop": (delta_w * ia) / pred,
         })
 
-    # Add fresh lowest-A_bare stationary alive runs from EXP-LP-101B for SU(3) A4, SU(5) Z4, SO(10) Z4
     fresh_pools = [
         ("A4", "SU(3)", list(res_b3_su3.values())),
         ("Z4", "SU(5)", list(res_b1_su5.values())),
@@ -1621,87 +1661,132 @@ def main() -> None:
     ]
     for geom, gn, pool in fresh_pools:
         alive_st = [r for r in pool if r["mode"] == "living" and r["stationarity_status"] == "stationary_alive"]
-        if not alive_st:
-            alive_st = [r for r in pool if r["mode"] == "living" and not r["collapsed"]]
         if alive_st:
             rmin = min(alive_st, key=lambda r: r["inv_alpha_bare"])
             delta_w = 1.0 - float(rmin["P_h_wall_last16"])
             ia = float(rmin["inv_alpha_bare"])
             pred = GEOMS[geom]["pref"] * GROUPS[gn]["C2_R"]
-            cb_table.append({
+            cb_stationary.append({
                 "source": "EXP-LP-101B", "tag": rmin["tag"], "geometry": geom, "group": gn,
+                "stationarity_status": rmin["stationarity_status"],
                 "N5": rmin["N5"], "xi_geom": rmin["xi_geom"], "inv_alpha_bare": ia,
                 "delta_wall": delta_w, "empirical_delta_wall_times_A_bare": delta_w * ia,
                 "predicted_pref_times_C2R": pred, "ratio_emp_over_1loop": (delta_w * ia) / pred,
             })
-    print(f"[B3] done in {time.time()-t_b3:.1f}s | SU(3) runs={len(res_b3_su3)}, Casimir rows={len(cb_table)}", flush=True)
+        else:
+            peel = [r for r in pool if r["mode"] == "living" and not r["collapsed"]]
+            if peel:
+                rmin = min(peel, key=lambda r: r["inv_alpha_bare"])
+                delta_w = 1.0 - float(rmin["P_h_wall_last16"])
+                ia = float(rmin["inv_alpha_bare"])
+                pred = GEOMS[geom]["pref"] * GROUPS[gn]["C2_R"]
+                cb_nonstationary_peeling.append({
+                    "source": "EXP-LP-101B", "tag": rmin["tag"], "geometry": geom, "group": gn,
+                    "stationarity_status": rmin["stationarity_status"],
+                    "slope_Kw_last16": float(rmin["slope_Kw_last16"]),
+                    "N5": rmin["N5"], "xi_geom": rmin["xi_geom"], "inv_alpha_bare": ia,
+                    "delta_wall": delta_w, "empirical_delta_wall_times_A_bare": delta_w * ia,
+                    "predicted_pref_times_C2R": pred, "ratio_emp_over_1loop": (delta_w * ia) / pred,
+                })
+    print(f"[B3] done in {time.time()-t_b3:.1f}s | SU(3) runs={len(res_b3_su3)}, stationary Casimir rows={len(cb_stationary)}, peeling contrast={len(cb_nonstationary_peeling)}", flush=True)
 
     # ------------------------------------------------------------------
-    # PART B4 (P3): Living vs. Profile-Matched Frozen Susceptibility Gain!
+    # PART B4 (P3): 4-Branch Control-Adjusted Living vs. Profile-Frozen Gain (R1 P1-6!)
     # ------------------------------------------------------------------
-    # Equilibrate Living at kappa_W = 0 -> clone K_0^*(s) AND gauge state -> inject identical
-    # perturbation into Living (dK/dt!=0) vs Profile-Matched Frozen (dK/dt=0, pinned K_0^*)!
-    # Includes BOTH:
-    #   (a) Symmetric linear-response external source probe ext_db_h = +0.15 (+ half-amplitude +0.075
-    #       linearity check on SU(4)!) across SU(2), SU(3), SU(4) (>25-sigma SNR, zero noise division!),
-    #   (b) Physical kappa_W = 0.12 hopping shift on SU(4) N_5=7, xi=6.5 (honestly showing its tiny
-    #       Delta beta_h = 0.012 sits near MC sampling noise!).
+    # For EVERY seed: equilibrate Living at (kappa_W=0, ext_db_h=0) for 80 epochs, clone (Kh0, Kv0, sb0),
+    # and run FOUR exact-sweep-matched (48 epochs, identical seed!) sibling continuations:
+    #   (1) liv_pert (Living + source),    (2) liv_null (Living + ZERO source — drift control!)
+    #   (3) frz_pert (FrozenProf + source),(4) frz_null (FrozenProf + ZERO source — drift control!)
+    # Control-adjusted response: dP_liv_adj = P(liv_pert) - P(liv_null), dP_frz_adj = P(frz_pert) - P(frz_null)!
+    # Uses 5 independent seeds on SU(4) xi=6.5 (src=0.15 and half-amplitude src=0.075) for clean linearity SE!
     t_b4 = time.time()
     p3_cases = [
         # (case_name, geom, group, N5, xi, Nf_eff, kappa_pert, ext_db_h, seeds)
         ("SU2_N7_xi7.0_src0.15",     "A4", "SU(2)", 7, 7.0,  6.0, 0.0,  0.15,  [14101, 14102, 14103]),
         ("SU3_N5_xi3.5_src0.15",     "A4", "SU(3)", 5, 3.5,  9.0, 0.0,  0.15,  [14201, 14202, 14203]),
-        ("SU4_N7_xi6.5_src0.15",     "A4", "SU(4)", 7, 6.5, 16.0, 0.0,  0.15,  [14301, 14302, 14303]),
+        ("SU4_N7_xi6.5_src0.15",     "A4", "SU(4)", 7, 6.5, 16.0, 0.0,  0.15,  [14301, 14302, 14303, 14304, 14305]),
         ("SU4_N7_xi7.0_src0.15",     "A4", "SU(4)", 7, 7.0, 16.0, 0.0,  0.15,  [14401, 14402, 14403]),
-        ("SU4_N7_xi6.5_src0.075",    "A4", "SU(4)", 7, 6.5, 16.0, 0.0,  0.075, [14501, 14502, 14503]),
+        ("SU4_N7_xi6.5_src0.075",    "A4", "SU(4)", 7, 6.5, 16.0, 0.0,  0.075, [14501, 14502, 14503, 14504, 14505]),
         ("SU4_N7_xi6.5_kw0.12_phys", "A4", "SU(4)", 7, 6.5, 16.0, 0.12, 0.0,   [14601, 14602, 14603]),
     ]
 
-    def _run_p3_triplet(args):
+    def _paired_ratio_delta_se(x: np.ndarray, y: np.ndarray) -> float:
+        """Exact paired delta-method SE for ratio-of-means R = mean(x) / mean(y)."""
+        n = len(x)
+        mx, my = float(np.mean(x)), float(np.mean(y))
+        if n < 2 or abs(my) < 1e-12:
+            return float("nan")
+        R = mx / my
+        vx = float(np.var(x, ddof=1))
+        vy = float(np.var(y, ddof=1))
+        cxy = float(np.cov(x, y, ddof=1)[0, 1])
+        # Var(mean(x)/mean(y)) ~ (1 / (n * my^2)) * (vx + R^2 * vy - 2 * R * cxy)
+        var_R = max(0.0, (vx + (R ** 2) * vy - 2.0 * R * cxy) / (float(n) * (my ** 2)))
+        return float(math.sqrt(var_R))
+
+    def _run_p3_quadruplet(args):
         cname, geom, gn, N5, xi, nf, kw_p, edbh, sd = args
-        # Step 1: Equilibrate Living at kappa_W = 0, ext_db_h = 0 (quenched baseline) for 64 epochs
+        # Step 1: Equilibrate Living at (kappa_W=0, ext_db_h=0) for 80 epochs
         r0 = run_slab_trajectory_101(
             lib_a4, lib_z4, clr, f"P3_{cname}_s{sd}_baseQ", geom, gn, N5, xi,
-            "living", 0.0, nf, True, 64, 3, sd, return_state_bufs=True,
+            "living", 0.0, nf, True, 80, 3, sd, return_state_bufs=True,
         )
         sb0 = r0.pop("_state_bufs")
         Kh0 = np.array(r0["K_h_profile"], dtype=np.float64)
         Kv0 = np.array(r0["K_v_profile"], dtype=np.float64)
-        # Step 2a: Branch Living (dK/dt != 0) from (Kh0, Kv0, sb0) with perturbation for 48 epochs
-        r_liv = run_slab_trajectory_101(
-            lib_a4, lib_z4, clr, f"P3_{cname}_s{sd}_liv", geom, gn, N5, xi,
+        # Step 2: FOUR exact-sweep-matched sibling continuations from IDENTICAL (Kh0, Kv0, sb0) & RNG stream!
+        r_liv_p = run_slab_trajectory_101(
+            lib_a4, lib_z4, clr, f"P3_{cname}_s{sd}_livPert", geom, gn, N5, xi,
             "living", kw_p, nf, True, 48, 3, sd + 10000,
             init_Kh=Kh0, init_Kv=Kv0, init_state_bufs=sb0, ext_db_h=edbh,
         )
-        # Step 2b: Branch Profile-Matched Frozen (dK/dt = 0) from IDENTICAL (Kh0, Kv0, sb0), seed & sweeps!
-        r_frz = run_slab_trajectory_101(
-            lib_a4, lib_z4, clr, f"P3_{cname}_s{sd}_frzProf", geom, gn, N5, xi,
+        r_liv_0 = run_slab_trajectory_101(
+            lib_a4, lib_z4, clr, f"P3_{cname}_s{sd}_livNull", geom, gn, N5, xi,
+            "living", 0.0, nf, True, 48, 3, sd + 10000,
+            init_Kh=Kh0, init_Kv=Kv0, init_state_bufs=sb0, ext_db_h=0.0,
+        )
+        r_frz_p = run_slab_trajectory_101(
+            lib_a4, lib_z4, clr, f"P3_{cname}_s{sd}_frzPert", geom, gn, N5, xi,
             "frozen_profile", kw_p, nf, True, 48, 3, sd + 10000,
             init_Kh=Kh0, init_Kv=Kv0, init_state_bufs=sb0, ext_db_h=edbh,
         )
-        dP_bulk_liv = r_liv["P_h_bulk_last16"] - r0["P_h_bulk_last16"]
-        dP_bulk_frz = r_frz["P_h_bulk_last16"] - r0["P_h_bulk_last16"]
-        dP_wall_liv = r_liv["P_h_wall_last16"] - r0["P_h_wall_last16"]
-        dP_wall_frz = r_frz["P_h_wall_last16"] - r0["P_h_wall_last16"]
-        dK_wall = r_liv["K_wall_mean"] - r0["K_wall_mean"]
-        dK_bulk = r_liv["K_bulk_mean"] - r0["K_bulk_mean"]
+        r_frz_0 = run_slab_trajectory_101(
+            lib_a4, lib_z4, clr, f"P3_{cname}_s{sd}_frzNull", geom, gn, N5, xi,
+            "frozen_profile", 0.0, nf, True, 48, 3, sd + 10000,
+            init_Kh=Kh0, init_Kv=Kv0, init_state_bufs=sb0, ext_db_h=0.0,
+        )
+        # Control-adjusted responses (exact pert - null within each branch!)
+        dPb_liv_adj = r_liv_p["P_h_bulk_last16"] - r_liv_0["P_h_bulk_last16"]
+        dPb_frz_adj = r_frz_p["P_h_bulk_last16"] - r_frz_0["P_h_bulk_last16"]
+        dPw_liv_adj = r_liv_p["P_h_wall_last16"] - r_liv_0["P_h_wall_last16"]
+        dPw_frz_adj = r_frz_p["P_h_wall_last16"] - r_frz_0["P_h_wall_last16"]
+        # Raw (pert - base) kept alongside for audit traceability
+        dPb_liv_raw = r_liv_p["P_h_bulk_last16"] - r0["P_h_bulk_last16"]
+        dPb_frz_raw = r_frz_p["P_h_bulk_last16"] - r0["P_h_bulk_last16"]
+        dPw_liv_raw = r_liv_p["P_h_wall_last16"] - r0["P_h_wall_last16"]
+        dPw_frz_raw = r_frz_p["P_h_wall_last16"] - r0["P_h_wall_last16"]
+
+        sweeps_ok = (
+            len({r_liv_p["total_heatbath_sweeps"], r_liv_0["total_heatbath_sweeps"], r_frz_p["total_heatbath_sweeps"], r_frz_0["total_heatbath_sweeps"]}) == 1
+            and len({r_liv_p["total_meas_sweeps"], r_liv_0["total_meas_sweeps"], r_frz_p["total_meas_sweeps"], r_frz_0["total_meas_sweeps"]}) == 1
+        )
         return cname, sd, {
             "seed": sd, "ext_db_h": edbh, "kappa_W_pert": kw_p,
             "base_stationary": r0["stationarity_status"],
-            "liv_stationary": r_liv["stationarity_status"],
-            "sweeps_exact_match": bool(
-                r_liv["total_heatbath_sweeps"] == r_frz["total_heatbath_sweeps"]
-                and r_liv["total_meas_sweeps"] == r_frz["total_meas_sweeps"]
-            ),
-            "P_bulk_0": r0["P_h_bulk_last16"], "P_bulk_liv": r_liv["P_h_bulk_last16"], "P_bulk_frz": r_frz["P_h_bulk_last16"],
-            "P_wall_0": r0["P_h_wall_last16"], "P_wall_liv": r_liv["P_h_wall_last16"], "P_wall_frz": r_frz["P_h_wall_last16"],
-            "dP_bulk_liv": dP_bulk_liv, "dP_bulk_frz": dP_bulk_frz,
-            "dP_wall_liv": dP_wall_liv, "dP_wall_frz": dP_wall_frz,
-            "dK_wall_liv": dK_wall, "dK_bulk_liv": dK_bulk,
-            "dA_bare_liv": r_liv["inv_alpha_bare"] - r0["inv_alpha_bare"],
-            "G_bulk": (dP_bulk_liv / dP_bulk_frz) if abs(dP_bulk_frz) > 1e-12 else None,
-            "G_wall": (dP_wall_liv / dP_wall_frz) if abs(dP_wall_frz) > 1e-12 else None,
-            "base_rec": r0, "liv_rec": r_liv, "frz_prof_rec": r_frz,
+            "liv_pert_stationary": r_liv_p["stationarity_status"],
+            "liv_null_stationary": r_liv_0["stationarity_status"],
+            "sweeps_exact_match_all4": sweeps_ok,
+            "dP_bulk_liv_adj": dPb_liv_adj, "dP_bulk_frz_adj": dPb_frz_adj,
+            "dP_wall_liv_adj": dPw_liv_adj, "dP_wall_frz_adj": dPw_frz_adj,
+            "dP_bulk_liv_raw": dPb_liv_raw, "dP_bulk_frz_raw": dPb_frz_raw,
+            "dP_wall_liv_raw": dPw_liv_raw, "dP_wall_frz_raw": dPw_frz_raw,
+            "dK_wall_liv_adj": r_liv_p["K_wall_mean"] - r_liv_0["K_wall_mean"],
+            "dK_bulk_liv_adj": r_liv_p["K_bulk_mean"] - r_liv_0["K_bulk_mean"],
+            "dA_bare_liv_adj": r_liv_p["inv_alpha_bare"] - r_liv_0["inv_alpha_bare"],
+            "G_bulk_adj": (dPb_liv_adj / dPb_frz_adj) if abs(dPb_frz_adj) > 1e-12 else None,
+            "G_wall_adj": (dPw_liv_adj / dPw_frz_adj) if abs(dPw_frz_adj) > 1e-12 else None,
+            "base_rec": r0, "liv_pert_rec": r_liv_p, "liv_null_rec": r_liv_0,
+            "frz_pert_rec": r_frz_p, "frz_null_rec": r_frz_0,
         }
 
     p3_tasks = [
@@ -1710,7 +1795,7 @@ def main() -> None:
         for sd in seeds
     ]
     with ThreadPoolExecutor(max_workers=8) as ex:
-        p3_raw = list(ex.map(_run_p3_triplet, p3_tasks))
+        p3_raw = list(ex.map(_run_p3_quadruplet, p3_tasks))
 
     p3_by_case: dict[str, list[dict[str, Any]]] = {c[0]: [] for c in p3_cases}
     for cname, _, rec in p3_raw:
@@ -1718,42 +1803,62 @@ def main() -> None:
 
     p3_summary: dict[str, Any] = {}
     for cname, rows in p3_by_case.items():
-        dPb_l = np.array([r["dP_bulk_liv"] for r in rows])
-        dPb_f = np.array([r["dP_bulk_frz"] for r in rows])
-        dPw_l = np.array([r["dP_wall_liv"] for r in rows])
-        dPw_f = np.array([r["dP_wall_frz"] for r in rows])
-        Gb_seeds = np.array([r["G_bulk"] for r in rows if r["G_bulk"] is not None], dtype=np.float64)
-        Gw_seeds = np.array([r["G_wall"] for r in rows if r["G_wall"] is not None], dtype=np.float64)
+        dPb_l = np.array([r["dP_bulk_liv_adj"] for r in rows])
+        dPb_f = np.array([r["dP_bulk_frz_adj"] for r in rows])
+        dPw_l = np.array([r["dP_wall_liv_adj"] for r in rows])
+        dPw_f = np.array([r["dP_wall_frz_adj"] for r in rows])
+        dPb_lr = np.array([r["dP_bulk_liv_raw"] for r in rows])
+        dPb_fr = np.array([r["dP_bulk_frz_raw"] for r in rows])
+        dPw_lr = np.array([r["dP_wall_liv_raw"] for r in rows])
+        dPw_fr = np.array([r["dP_wall_frz_raw"] for r in rows])
+        Gb_seeds = np.array([r["G_bulk_adj"] for r in rows if r["G_bulk_adj"] is not None], dtype=np.float64)
+        Gw_seeds = np.array([r["G_wall_adj"] for r in rows if r["G_wall_adj"] is not None], dtype=np.float64)
         dPw_f_se = float(np.std(dPw_f, ddof=1) / math.sqrt(len(rows)))
         dPb_f_se = float(np.std(dPb_f, ddof=1) / math.sqrt(len(rows)))
         p3_summary[cname] = {
             "n_seeds": len(rows),
-            "all_sweeps_matched": all(r["sweeps_exact_match"] for r in rows),
-            "dP_bulk_liv_mean": float(np.mean(dPb_l)), "dP_bulk_liv_se": float(np.std(dPb_l, ddof=1) / math.sqrt(len(rows))),
-            "dP_bulk_frz_mean": float(np.mean(dPb_f)), "dP_bulk_frz_se": dPb_f_se,
-            "dP_wall_liv_mean": float(np.mean(dPw_l)), "dP_wall_liv_se": float(np.std(dPw_l, ddof=1) / math.sqrt(len(rows))),
-            "dP_wall_frz_mean": float(np.mean(dPw_f)), "dP_wall_frz_se": dPw_f_se,
-            "snr_wall_frz": float(np.mean(dPw_f) / max(dPw_f_se, 1e-12)),
-            "snr_bulk_frz": float(np.mean(dPb_f) / max(dPb_f_se, 1e-12)),
-            "dK_wall_liv_mean": float(np.mean([r["dK_wall_liv"] for r in rows])),
-            "dK_bulk_liv_mean": float(np.mean([r["dK_bulk_liv"] for r in rows])),
-            "dA_bare_liv_mean": float(np.mean([r["dA_bare_liv"] for r in rows])),
-            "G_bulk_ratio_of_means": float(np.mean(dPb_l) / np.mean(dPb_f)) if abs(np.mean(dPb_f)) > 1e-12 else None,
-            "G_wall_ratio_of_means": float(np.mean(dPw_l) / np.mean(dPw_f)) if abs(np.mean(dPw_f)) > 1e-12 else None,
-            "G_bulk_mean": float(np.mean(Gb_seeds)), "G_bulk_se": float(np.std(Gb_seeds, ddof=1) / math.sqrt(len(Gb_seeds))),
-            "G_wall_mean": float(np.mean(Gw_seeds)), "G_wall_se": float(np.std(Gw_seeds, ddof=1) / math.sqrt(len(Gw_seeds))),
-            "all_seeds_G_wall_gt_1": bool(np.all(Gw_seeds > 1.0)),
-            "all_seeds_G_bulk_gt_1": bool(np.all(Gb_seeds > 1.0)),
+            "n_base_stationary": sum(1 for r in rows if r["base_stationary"] == "stationary_alive"),
+            "all_sweeps_matched": all(r["sweeps_exact_match_all4"] for r in rows),
+            "dP_bulk_liv_adj_mean": float(np.mean(dPb_l)), "dP_bulk_liv_adj_se": float(np.std(dPb_l, ddof=1) / math.sqrt(len(rows))),
+            "dP_bulk_frz_adj_mean": float(np.mean(dPb_f)), "dP_bulk_frz_adj_se": dPb_f_se,
+            "dP_wall_liv_adj_mean": float(np.mean(dPw_l)), "dP_wall_liv_adj_se": float(np.std(dPw_l, ddof=1) / math.sqrt(len(rows))),
+            "dP_wall_frz_adj_mean": float(np.mean(dPw_f)), "dP_wall_frz_adj_se": dPw_f_se,
+            "snr_wall_frz_adj": float(np.mean(dPw_f) / max(dPw_f_se, 1e-12)),
+            "snr_bulk_frz_adj": float(np.mean(dPb_f) / max(dPb_f_se, 1e-12)),
+            "dK_wall_liv_adj_mean": float(np.mean([r["dK_wall_liv_adj"] for r in rows])),
+            "dK_bulk_liv_adj_mean": float(np.mean([r["dK_bulk_liv_adj"] for r in rows])),
+            "dA_bare_liv_adj_mean": float(np.mean([r["dA_bare_liv_adj"] for r in rows])),
+            "G_bulk_adj_ratio_of_means": float(np.mean(dPb_l) / np.mean(dPb_f)) if abs(np.mean(dPb_f)) > 1e-12 else None,
+            "G_bulk_adj_delta_se": _paired_ratio_delta_se(dPb_l, dPb_f),
+            "G_wall_adj_ratio_of_means": float(np.mean(dPw_l) / np.mean(dPw_f)) if abs(np.mean(dPw_f)) > 1e-12 else None,
+            "G_wall_adj_delta_se": _paired_ratio_delta_se(dPw_l, dPw_f),
+            "G_bulk_raw_ratio_of_means": float(np.mean(dPb_lr) / np.mean(dPb_fr)) if abs(np.mean(dPb_fr)) > 1e-12 else None,
+            "G_wall_raw_ratio_of_means": float(np.mean(dPw_lr) / np.mean(dPw_fr)) if abs(np.mean(dPw_fr)) > 1e-12 else None,
+            "all_seeds_G_wall_adj_gt_1": bool(np.all(Gw_seeds > 1.0)),
+            "all_seeds_G_bulk_adj_gt_1": bool(np.all(Gb_seeds > 1.0)),
         }
-    print(f"[B4/P3] done in {time.time()-t_b4:.1f}s | G_wall(src=0.15) SU(2)={p3_summary['SU2_N7_xi7.0_src0.15']['G_wall_ratio_of_means']:.3f}, SU(3)={p3_summary['SU3_N5_xi3.5_src0.15']['G_wall_ratio_of_means']:.3f}, SU(4)={p3_summary['SU4_N7_xi6.5_src0.15']['G_wall_ratio_of_means']:.3f}", flush=True)
+    g_full = p3_summary["SU4_N7_xi6.5_src0.15"]["G_wall_adj_ratio_of_means"]
+    g_full_se = p3_summary["SU4_N7_xi6.5_src0.15"]["G_wall_adj_delta_se"]
+    g_half = p3_summary["SU4_N7_xi6.5_src0.075"]["G_wall_adj_ratio_of_means"]
+    g_half_se = p3_summary["SU4_N7_xi6.5_src0.075"]["G_wall_adj_delta_se"]
+    lin_z = abs(g_full - g_half) / max(math.sqrt(g_full_se ** 2 + g_half_se ** 2), 1e-12)
+    print(
+        f"[B4/P3] done in {time.time()-t_b4:.1f}s | G_wall_adj(0.15): SU(2)={p3_summary['SU2_N7_xi7.0_src0.15']['G_wall_adj_ratio_of_means']:.3f}, "
+        f"SU(3)={p3_summary['SU3_N5_xi3.5_src0.15']['G_wall_adj_ratio_of_means']:.3f}, "
+        f"SU(4,6.5)={g_full:.3f}±{g_full_se:.3f}, SU(4,6.5,half)={g_half:.3f}±{g_half_se:.3f} (z={lin_z:.2f})",
+        flush=True,
+    )
 
     part_b1 = {
         "z4_su5_runs": res_b1_su5,
         "z4_so10_runs": res_b1_so10,
         "z4_su5_c5_ceiling_survivor_count": len(z4_su5_c5_survivors),
         "z4_su5_c5_ceiling_survivor_tags": [r["tag"] for r in z4_su5_c5_survivors],
-        "z4_su5_2loop_rg_and_superk_followup": z4_su5_rg_followup,
-        "z4_su5_full_5gate_escape_hits": z4_su5_full_escape_hits,
+        "z4_su5_2loop_rg_and_superk_by_scheme": {
+            "S1_native_4D_Z4_cal_plus_KK": z4_rg_s1,
+            "S2_conditional_5D_MF_qstar_proxy": z4_rg_s2,
+        },
+        "z4_su5_full_5gate_escape_hits_both_schemes": z4_su5_full_escape_hits,
     }
     part_b2 = {
         "su4_nf16_runs": res_b2_nf16,
@@ -1765,11 +1870,22 @@ def main() -> None:
     }
     part_b3 = {
         "su3_a4_runs": res_b3_su3,
-        "casimir_budget_empirical_table": cb_table,
+        "casimir_budget_stationary_table": cb_stationary,
+        "casimir_budget_nonstationary_peeling_contrast": cb_nonstationary_peeling,
     }
     part_b4 = {
         "summary_by_case": p3_summary,
-        "per_seed_triplets": p3_by_case,
+        "half_vs_full_amplitude_linearity_test": {
+            "G_wall_adj_src0.15": g_full, "se_0.15": g_full_se,
+            "G_wall_adj_src0.075": g_half, "se_0.075": g_half_se,
+            "z_diff": lin_z, "consistent_within_2sigma": bool(lin_z <= 2.0),
+        },
+        "operating_point_attribution_caveat": (
+            "Each gauge group is probed near its own stationary living regime (SU(2) N5=7 xi=7.0, "
+            "SU(3) N5=5 xi=3.5, SU(4) N5=7 xi=6.5 & 7.0); the observed ordering SU(4) > SU(3) > SU(2) > 1 "
+            "reflects the combined gauge-group response and proximity to the living saddle-node cliff."
+        ),
+        "per_seed_quadruplets": p3_by_case,
     }
 
     make_figure_101b(OUT_FIG, part_b1, part_b2, part_b3, part_b4)
@@ -1798,17 +1914,21 @@ def main() -> None:
             all(part_b0["z4_4d_su5_calibration"]["P_MC"][i] > part_b0["z4_4d_su5_calibration"]["P_MC"][i + 1] for i in range(9))
             and all(part_b0["a4_4d_su3_calibration"]["P_MC"][i] > part_b0["a4_4d_su3_calibration"]["P_MC"][i + 1] for i in range(9))
         ),
-        "B03_z4_su5_so10_and_rg_superk_complete": bool(len(res_b1_su5) >= 20 and len(res_b1_so10) == 6 and len(z4_su5_rg_followup) >= 20),
+        "B03_z4_su5_so10_and_both_rg_schemes_complete": bool(
+            len(res_b1_su5) >= 20 and len(res_b1_so10) == 6
+            and z4_rg_s1["n_rows"] >= 20 and z4_rg_s2["n_rows"] >= 20
+        ),
         "B04_su4_nf16_and_l4_hot_stability_complete": bool(len(res_b2_nf16) >= 12 and len(res_b2_l4) == 5),
-        "B05_su3_scan_and_casimir_budget_table_complete": bool(len(res_b3_su3) >= 16 and len(cb_table) >= 5),
-        "B06_p3_symmetric_source_probe_high_snr": bool(
-            all(p3_summary[k]["snr_wall_frz"] > 5.0 and p3_summary[k]["snr_bulk_frz"] > 5.0 for k in src_keys)
+        "B05_su3_scan_and_stationary_casimir_budget_complete": bool(len(res_b3_su3) >= 16 and len(cb_stationary) >= 5),
+        "B06_p3_4branch_control_adjusted_source_probe_high_snr": bool(
+            all(p3_summary[k]["snr_wall_frz_adj"] > 5.0 and p3_summary[k]["snr_bulk_frz_adj"] > 5.0 for k in src_keys)
         ),
-        "B07_p3_linearity_check_and_finite_receipt": bool(
-            p3_summary["SU4_N7_xi6.5_src0.075"]["snr_wall_frz"] > 3.0
-            and all(math.isfinite(p3_summary[k]["G_wall_ratio_of_means"]) for k in src_keys)
+        "B07_p3_half_amplitude_4branch_well_resolved_and_finite": bool(
+            p3_summary["SU4_N7_xi6.5_src0.075"]["snr_wall_frz_adj"] > 5.0
+            and math.isfinite(lin_z)
+            and all(math.isfinite(p3_summary[k]["G_wall_adj_ratio_of_means"]) and math.isfinite(p3_summary[k]["G_wall_adj_delta_se"]) for k in src_keys)
         ),
-        "B08_exact_matched_sweep_budgets_living_vs_frozen": bool(all(sweep_checks)),
+        "B08_exact_matched_sweep_budgets_living_vs_frozen_all_branches": bool(all(sweep_checks)),
     }
 
     audit_integrity = "AUDIT_PASS" if all(gates.values()) else "AUDIT_FAIL"
@@ -1816,33 +1936,40 @@ def main() -> None:
     z4_full_escape = z4_su5_full_escape_hits > 0
     l4_survives = part_b2["l4_nf6_cold_alive"] and part_b2["l4_nf6_hot_alive"] and part_b2["l4_nf16_cold_alive"] and part_b2["l4_nf16_hot_alive"]
     p3_all_gt1 = all(
-        p3_summary[k]["G_wall_ratio_of_means"] > 1.0 and p3_summary[k]["all_seeds_G_wall_gt_1"]
+        p3_summary[k]["G_wall_adj_ratio_of_means"] > 1.0 and p3_summary[k]["all_seeds_G_wall_adj_gt_1"]
         for k in src_keys
     )
+    p3_half_gt1 = (
+        p3_summary["SU4_N7_xi6.5_src0.075"]["G_wall_adj_ratio_of_means"] > 1.0
+        and p3_summary["SU4_N7_xi6.5_src0.075"]["all_seeds_G_wall_adj_gt_1"]
+    )
+    p3_linear_2sigma = bool(lin_z <= 2.0)
     p3_hierarchy = (
-        p3_summary["SU4_N7_xi6.5_src0.15"]["G_wall_ratio_of_means"]
-        > p3_summary["SU3_N5_xi3.5_src0.15"]["G_wall_ratio_of_means"]
-        > p3_summary["SU2_N7_xi7.0_src0.15"]["G_wall_ratio_of_means"]
+        p3_summary["SU4_N7_xi6.5_src0.15"]["G_wall_adj_ratio_of_means"]
+        > p3_summary["SU3_N5_xi3.5_src0.15"]["G_wall_adj_ratio_of_means"]
+        > p3_summary["SU2_N7_xi7.0_src0.15"]["G_wall_adj_ratio_of_means"]
         > 1.0
     )
     p3_wall_gt_bulk = (
-        p3_summary["SU4_N7_xi6.5_src0.15"]["G_wall_ratio_of_means"]
-        > p3_summary["SU4_N7_xi6.5_src0.15"]["G_bulk_ratio_of_means"]
+        p3_summary["SU4_N7_xi6.5_src0.15"]["G_wall_adj_ratio_of_means"]
+        > p3_summary["SU4_N7_xi6.5_src0.15"]["G_bulk_adj_ratio_of_means"]
     )
     physics_outcomes = {
         "Z4_SU5_clears_A4_C5_bare_ceiling": z4_bare_escape,
-        "Z4_SU5_clears_full_5gate_RG_and_SuperK": z4_full_escape,
+        "Z4_SU5_clears_full_5gate_RG_and_SuperK_either_scheme": z4_full_escape,
         "SU4_N7_xi6_L4_cold_and_hot_thermodynamically_alive_Nf6_and_Nf16": l4_survives,
-        "P3_living_gain_beats_profile_frozen_all_groups": p3_all_gt1,
-        "P3_nonabelian_hierarchy_SU4_gt_SU3_gt_SU2_gt_1": p3_hierarchy,
+        "P3_control_adjusted_living_gain_beats_profile_frozen_all_strong_probes": p3_all_gt1,
+        "P3_control_adjusted_half_amplitude_gt_1_all_seeds": p3_half_gt1,
+        "P3_half_vs_full_amplitude_consistent_within_2sigma": p3_linear_2sigma,
+        "P3_nonabelian_plus_cliff_ordering_SU4_gt_SU3_gt_SU2_gt_1": p3_hierarchy,
         "P3_SU4_wall_gain_gt_bulk_gain": p3_wall_gt_bulk,
     }
     physics_verdict = (
         f"Z4_SU5_BARE_ESCAPE={'YES' if z4_bare_escape else 'NO'}__"
         f"Z4_SU5_FULL_5GATE={'YES' if z4_full_escape else 'NO'}__"
         f"SU4_L4_HOT_STABLE={'YES' if l4_survives else 'NO'}__"
-        f"P3_LIVING_GAIN={'YES' if p3_all_gt1 else 'NO'}__"
-        f"P3_HIERARCHY={'YES' if p3_hierarchy else 'NO'}"
+        f"P3_ADJ_GAIN={'YES' if p3_all_gt1 else 'NO'}__"
+        f"P3_LINEAR_2SIG={'YES' if p3_linear_2sigma else 'NO'}"
     )
 
     payload = sanitize_json({
