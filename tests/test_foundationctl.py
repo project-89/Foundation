@@ -4,6 +4,7 @@ import hashlib
 import importlib.machinery
 import importlib.util
 import json
+import lzma
 import os
 import subprocess
 import shutil
@@ -888,10 +889,15 @@ class ProgramValidationTests(unittest.TestCase):
         errors = CTL.living_mind_source_object_errors(escaped, "source")
         self.assertTrue(any("normalized and repository-relative" in error for error in errors), errors)
 
-        nonancestor = copy.deepcopy(source)
-        nonancestor["commit"] = "19f151f1fd743aad6904515b578b59190f1c9ae4"
-        errors = CTL.living_mind_source_object_errors(nonancestor, "source")
-        self.assertTrue(any("not in HEAD ancestry" in error for error in errors), errors)
+        # The exact blob is valid today but was outside its parent's history.
+        # Both commits remain reachable in a fresh checkout.
+        self.assertEqual(CTL.living_mind_source_object_errors(source, "source"), [])
+        parent = CTL.run_git("rev-parse", source["commit"] + "^")
+        with mock.patch.object(CTL, "validation_head", return_value=parent):
+            errors = CTL.living_mind_source_object_errors(source, "source")
+        self.assertEqual(errors, [
+            "source: source commit is not in HEAD ancestry; import an on-branch snapshot first"
+        ])
 
     def test_living_mind_import_git_proof_recomputes_commit_tree_and_blob(self):
         with tempfile.TemporaryDirectory() as tmp_text:
@@ -3276,21 +3282,26 @@ class ProgramValidationTests(unittest.TestCase):
             ("ee05555620176965fd84200745b4d8504f138ba83ba7ad4b3f78565bedb76ad6", "LMWORK-0022"),
             ("f190690ea7a692b8cde7e303b55da6485e520b5bb84e8aaea402a6197fa82620", "LMFORMAL-0009"),
         )
-        source_home = CTL.coord_home()
+        # Frozen August 2026 lm-release journal from the original coordination
+        # store. Values are UTF-8 file contents. Operations and contexts are
+        # byte-exact. Only the session worktree paths have been anonymized.
+        fixture = ROOT / "tests/fixtures/release-journal.json.xz"
+        with lzma.open(fixture, "rt", encoding="utf-8") as stream:
+            files = json.load(stream)
         with tempfile.TemporaryDirectory() as tmp_text:
             home = Path(tmp_text)
-            for operation_id, _work_id in expected:
-                source_operation = source_home / "operations" / f"{operation_id}.json"
-                operation = CTL.read_json(source_operation)
-                destination = home / "operations" / source_operation.name
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(source_operation, destination)
 
-                session_id = operation["session_id"]
-                source_session = source_home / "sessions" / f"{session_id}.json"
-                destination_session = home / "sessions" / source_session.name
-                destination_session.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(source_session, destination_session)
+            def restore(directory, key):
+                name = f"{key}.json"
+                self.assertEqual(Path(name).name, name)
+                destination = home / directory / name
+                destination.parent.mkdir(exist_ok=True)
+                destination.write_bytes(files[f"{directory}/{name}"].encode("utf-8"))
+                return destination
+
+            for operation_id, _work_id in expected:
+                operation = CTL.read_json(restore("operations", operation_id))
+                restore("sessions", operation["session_id"])
 
                 claim_write = next(
                     row
@@ -3299,11 +3310,7 @@ class ProgramValidationTests(unittest.TestCase):
                     and row["path"].startswith("work_claims/")
                 )
                 pre_claim = json.loads(claim_write["preimage"])
-                context_sha256 = pre_claim["context_sha256"]
-                source_context = source_home / "contexts" / f"{context_sha256}.json"
-                destination_context = home / "contexts" / source_context.name
-                destination_context.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(source_context, destination_context)
+                restore("contexts", pre_claim["context_sha256"])
 
             reservations = CTL._validated_release_work_reservations(home)
             self.assertEqual(
