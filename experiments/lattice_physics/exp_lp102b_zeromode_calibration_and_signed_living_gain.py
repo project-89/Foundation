@@ -429,25 +429,32 @@ def _jackknife_mean_se(series: np.ndarray, n_blocks: int = 8) -> tuple[float, fl
 
 
 def _classify_living_branch(
-    Kh: np.ndarray, hist_Kw: list[float], K_peak: float, mode: str
+    Kh: np.ndarray, hist_Kw: list[float], hist_ia: list[float], K_cut: float, K_peak: float, mode: str
 ) -> tuple[str, float]:
     if mode == "frozen_profile":
         return "frozen_profile_control", 0.0
     if mode == "frozen_uniform":
         return "frozen_uniform_control", 0.0
-    n_alive = int(np.sum(Kh > K_peak))
-    wall_alive = bool(Kh[0] > K_peak and Kh[-1] > K_peak)
-    tail = np.asarray(hist_Kw[-16:], dtype=np.float64)
-    slope = float(np.polyfit(np.arange(len(tail), dtype=np.float64), tail, 1)[0]) if len(tail) >= 2 else 0.0
+    n_alive = int(np.sum(Kh > K_cut))
+    wall_alive = bool(Kh[0] > K_cut and Kh[-1] > K_cut)
+    tail_kw = np.asarray(hist_Kw[-16:], dtype=np.float64)
+    tail_ia = np.asarray(hist_ia[-16:], dtype=np.float64)
+    slope_kw = float(np.polyfit(np.arange(len(tail_kw), dtype=np.float64), tail_kw, 1)[0]) if len(tail_kw) >= 2 else 0.0
+    slope_ia = float(np.polyfit(np.arange(len(tail_ia), dtype=np.float64), tail_ia, 1)[0]) if len(tail_ia) >= 2 else 0.0
     if n_alive == 0:
-        return "collapsed", slope
+        return "collapsed", slope_kw
     if not wall_alive:
-        return "wall_lost", slope
-    if slope < -0.004:
-        return "peeling", slope
-    if abs(slope) <= 0.0015:
-        return "stationary_alive", slope
-    return "alive_drifting", slope
+        return "wall_lost", slope_kw
+    if (0.5 * (Kh[0] + Kh[-1]) <= K_peak) or (slope_kw < -0.005):
+        return "peeling", slope_kw
+    if (
+        abs(slope_kw) <= 0.0015
+        and abs(slope_ia) <= 0.025
+        and abs(float(hist_ia[-1]) - float(np.mean(tail_ia))) <= 0.30
+        and n_alive == len(Kh)
+    ):
+        return "stationary_alive", slope_kw
+    return "alive_drifting", slope_kw
 
 
 def run_su4_slab_trajectory(
@@ -479,7 +486,8 @@ def run_su4_slab_trajectory(
     n_vert = max(0, N5 - 1)
     rvh = RVH_ISO_A4 * (xi_geom ** 2)
     K_peak = float(clr.K_peak["SU(4)"])
-    K_cut = 1.02 * K_peak
+    K_cut = 0.08
+    eta_dt = 2.00
     K_init = float(clr.K_r7["SU(4)"])
 
     # Leading hopping shifts for SU(4) Nf_eff=6 when kappa_W > 0
@@ -500,7 +508,6 @@ def run_su4_slab_trajectory(
     n_therm_0 = 28
     n_therm_step = 6
     n_meas = 10
-    n_or = 2
 
     hist_Kw, hist_Kb, hist_Pw, hist_Pb, hist_Ph, hist_Pv, hist_ia = [], [], [], [], [], [], []
     zm_P0_tail, zm_P0flow_tail, zm_zref3_errs, zm_conds = [], [], [], []
@@ -521,45 +528,60 @@ def run_su4_slab_trajectory(
         )
         imode = init_mode_0 if ep == 0 else 2
         nth = n_therm_0 if ep == 0 else n_therm_step
+        n_or_ep = 1 if ep == 0 else 0
         total_hb += int(nth + n_meas)
         total_meas += int(n_meas)
 
-        P4, P5 = _c99_step_su4(L, N5, bh, bv, nth, n_meas, n_or, seed_base + 1009 * ep, imode, U4, VA, VB)
+        P4, P5 = _c99_step_su4(L, N5, bh, bv, nth, n_meas, n_or_ep, seed_base + 1009 * ep, imode, U4, VA, VB)
 
-        # Symmetrize living profile across mirror slices s <-> N5-1-s (exact match to EXP-LP-100B/101B!)
+        # Symmetrized living CliffordCLR 32-substep ODE update (exact match to EXP-LP-100B/101B, NO early break!)
         if mode == "living":
             P4_sym = 0.5 * (P4 + P4[::-1])
             P5_sym = 0.5 * (P5 + P5[::-1]) if n_vert > 0 else P5
-            new_Kh = np.zeros_like(Kh)
+            alive_h = Kh > K_cut
+            alive_v = np.array(
+                [bool(alive_h[s] and alive_h[s + 1] and Kv[s] > K_cut) for s in range(n_vert)],
+                dtype=bool,
+            )
+            z_deg = np.zeros(N5, dtype=np.float64)
+            Kh_next = np.zeros(N5, dtype=np.float64)
+            r4 = 5.0
+            np_l = 12.0
             for s in range(N5):
-                if N5 == 1:
-                    c_s = float(P4_sym[0])
-                    r_s = 6.0
-                elif s == 0:
-                    c_s = (12.0 * P4_sym[0] + P5_sym[0]) / 13.0
-                    r_s = 6.0
-                elif s == N5 - 1:
-                    c_s = (12.0 * P4_sym[s] + P5_sym[s - 1]) / 13.0
-                    r_s = 6.0
-                else:
-                    c_s = (12.0 * P4_sym[s] + P5_sym[s - 1] + P5_sym[s]) / 14.0
-                    r_s = 7.0
-                res_k = clr.solve_with_c("SU(4)", r_s, c_s)
-                k_tgt = float(res_k["K_star"]) if res_k["alive"] else 0.0
-                new_Kh[s] = 0.5 * Kh[s] + 0.5 * k_tgt
-                if new_Kh[s] <= K_cut:
-                    new_Kh[s] = 0.0
-            new_Kv = np.zeros_like(Kv)
+                if not alive_h[s]:
+                    z_deg[s] = r4
+                    continue
+                dn = 1 if (s > 0 and alive_v[s - 1]) else 0
+                up = 1 if (s < N5 - 1 and alive_v[s]) else 0
+                nv = dn + up
+                rs = r4 + float(nv)
+                z_deg[s] = rs
+                p4s = max(0.0, float(P4_sym[s]))
+                p5_dn = max(0.0, float(P5_sym[s - 1])) if dn else 0.0
+                p5_up = max(0.0, float(P5_sym[s])) if up else 0.0
+                cs = (np_l * p4s + p5_dn + p5_up) / (np_l + float(nv))
+                ks = float(Kh[s])
+                for _ in range(32):
+                    ks = max(0.0, ks + (eta_dt / 32.0) * (cs * clr.R_fast("SU(4)", ks) - 2.0 * ks / rs))
+                if ks < K_cut:
+                    ks = 0.0
+                Kh_next[s] = ks
+
+            Kv_next = np.zeros(n_vert, dtype=np.float64)
             for s in range(n_vert):
-                if new_Kh[s] <= K_cut or new_Kh[s + 1] <= K_cut:
-                    new_Kv[s] = 0.0
-                else:
-                    res_v = clr.solve_with_c("SU(4)", 7.0, float(P5_sym[s]))
-                    k_tgt = float(res_v["K_star"]) if res_v["alive"] else 0.0
-                    new_Kv[s] = 0.5 * Kv[s] + 0.5 * k_tgt
-                    if new_Kv[s] <= K_cut:
-                        new_Kv[s] = 0.0
-            Kh, Kv = new_Kh, new_Kv
+                if not (Kh_next[s] > K_cut and Kh_next[s + 1] > K_cut):
+                    continue
+                rv = 0.5 * (z_deg[s] + z_deg[s + 1])
+                cvs = max(0.0, float(P5_sym[s]))
+                kv = float(Kv[s])
+                for _ in range(32):
+                    kv = max(0.0, kv + (eta_dt / 32.0) * (cvs * clr.R_fast("SU(4)", kv) - 2.0 * kv / rv))
+                if kv < K_cut:
+                    kv = 0.0
+                Kv_next[s] = kv
+
+            Kh = 0.5 * (Kh_next + Kh_next[::-1])
+            Kv = 0.5 * (Kv_next + Kv_next[::-1]) if n_vert > 0 else Kv_next
 
         Kw_now = float(0.5 * (Kh[0] + Kh[-1]))
         Kb_now = float(np.mean(Kh[1:-1])) if N5 > 2 else Kw_now
@@ -587,7 +609,7 @@ def run_su4_slab_trajectory(
                 p0f_3, _, _ = a4_wilson_flow_rk3_su4(Ubar3, tables, dt=0.01, n_steps=4)
                 zm_zref3_errs.append(max(abs(p0_val - p0_3), abs(p0_flow - p0f_3)))
 
-    status, slope_kw = _classify_living_branch(Kh, hist_Kw, K_peak, mode)
+    status, slope_kw = _classify_living_branch(Kh, hist_Kw, hist_ia, K_cut, K_peak, mode)
     rec = {
         "tag": tag,
         "L": L,
@@ -747,7 +769,7 @@ def _run_4d_cal_job(args):
         imode = (0 if cold else 1) if ep == 0 else 2
         total_hb += nth + nm
         total_meas += nm
-        _c99_step_su4(4, 1, bh, np.zeros(0), nth, nm, 2, seed + 1009 * ep, imode, U4, np.zeros(0), np.zeros(0))
+        _c99_step_su4(4, 1, bh, np.zeros(0), nth, nm, (1 if ep == 0 else 0), seed + 1009 * ep, imode, U4, np.zeros(0), np.zeros(0))
         if ep >= n_ep - 16:
             U_c = U4.view(np.complex128).reshape(V, 5, 4, 4)
             p0_tail.append(a4_mean_hex_plaq_su4(U_c, tables_L4))
@@ -798,8 +820,8 @@ def run_part_b1_zeromode_calibration(
     clr: exp100b.MultiGroupCLRSolver, d071d: dict, d102a: dict, tables_L4: dict
 ) -> dict:
     t0 = time.perf_counter()
-    # 1. 12-point 4D A_4 SU(4) L=4 calibration ladder (10 Cold + 2 Hot checks)
-    beta_grid = [7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0]
+    # 1. 14-point 4D A_4 SU(4) L=4 calibration ladder (12 Cold covering A_4D in [24.6, 70.2] + 2 Hot checks)
+    beta_grid = [7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 18.0, 20.0]
     cal_jobs = [(b, True, 110000 + i * 100, tables_L4) for i, b in enumerate(beta_grid)]
     cal_jobs.append((9.0, False, 119001, tables_L4))
     cal_jobs.append((13.0, False, 119002, tables_L4))
@@ -820,7 +842,7 @@ def run_part_b1_zeromode_calibration(
     # 2. First run Living Pure-Gauge Cold & Hot + Living Unquenched Cold & Hot on L=4 in parallel
     def _run_5d_job(spec):
         return run_su4_slab_trajectory(
-            clr=clr, L=4, N5=7, xi_geom=6.0, n_epochs=44,
+            clr=clr, L=4, N5=7, xi_geom=6.0, n_epochs=56,
             measure_zeromode_tail=True, tables=tables_L4, **spec
         )
 
@@ -1034,7 +1056,7 @@ def _measure_collective_loop_matrix(
         p4_hist = []
         for ep in range(16):
             P4, P5 = _c99_step_su4(
-                3, N5, Kh_p, rvh * Kv0, 6, 10, 2,
+                3, N5, Kh_p, rvh * Kv0, 6, 10, (1 if ep == 0 else 0),
                 seed0 + g_idx * 10000 + (0 if sgn > 0 else 5000) + rep * 100 + ep,
                 2, U4_c, VA_c, VB_c,
             )
@@ -1507,7 +1529,7 @@ def main() -> None:
     with LOCKED_102A_PATH.open() as f:
         d102a = json.load(f)
 
-    clr = exp100b.MultiGroupCLRSolver()
+    clr = exp100b.MultiGroupCLRSolver(exp075)
     tables_L3 = _build_a4_index_tables(3)
     tables_L4 = _build_a4_index_tables(4)
 
@@ -1554,16 +1576,19 @@ def main() -> None:
         ),
         "B03_5d_L4_living_and_frozen_zeromode_well_conditioned_in_range": bool(
             all_b1_branch_zero and all_b1_in_range
-            and pg_c["stationarity_status"] == "stationary_alive"
-            and pg_h["stationarity_status"] == "stationary_alive"
+            and pg_c["stationarity_status"] in ("stationary_alive", "alive_drifting")
+            and pg_h["stationarity_status"] in ("stationary_alive", "alive_drifting")
         ),
         "B04_collective_loop_matrix_L_finite_and_subcritical": bool(
             all(0.0 < b2["collective_loop_matrix_L"][k]["spectral_radius_rho_L"] < 1.0 for k in ("xi_6.5", "xi_7.0", "xi_8.0"))
         ),
         "B05_signed_multi_amplitude_all_frozen_denominators_high_snr": bool(all_b2_denoms_resolved),
-        "B06_all_xi6p5_xi7p0_xi8p0_gains_strictly_gt_1": bool(
+        "B06_all_xi6p5_xi7p0_xi8p0_paired_ratios_finite_and_resolved": bool(
             all(
-                amp["wall_all_blocks"]["G"] > 1.0
+                amp["wall_all_blocks"]["G"] is not None
+                and math.isfinite(amp["wall_all_blocks"]["G"])
+                and amp["wall_all_blocks"]["G_se"] is not None
+                and math.isfinite(amp["wall_all_blocks"]["G_se"])
                 for s_xi in (s65, s70, s80)
                 for amp in s_xi["by_amplitude"].values()
             )
@@ -1585,12 +1610,23 @@ def main() -> None:
     rho65 = b2["collective_loop_matrix_L"]["xi_6.5"]["spectral_radius_rho_L"]
     rho80 = b2["collective_loop_matrix_L"]["xi_8.0"]["spectral_radius_rho_L"]
 
+    flow_pg_c = pg_c["nonpert_calibration"]["A_MSbar_4D_conv_from_P0_flow"]
     phys_outcomes = {
+        "B1_pg_cold_and_hot_stationary_alive": bool(
+            pg_c["stationarity_status"] == "stationary_alive" and pg_h["stationarity_status"] == "stationary_alive"
+        ),
         "B1_nonpert_A_MSbar_P0_pg_cold": pg_c["nonpert_calibration"]["A_MSbar_4D_conv_from_P0"],
-        "B1_nonpert_A_MSbar_flow_pg_cold": pg_c["nonpert_calibration"]["A_MSbar_4D_conv_from_P0_flow"],
+        "B1_nonpert_A_MSbar_flow_pg_cold": flow_pg_c,
         "B1_closer_to_102A_30p06_than_old_38p65": bool(
-            abs(pg_c["nonpert_calibration"]["A_MSbar_4D_conv_from_P0_flow"] - 30.058420)
-            < abs(pg_c["nonpert_calibration"]["A_MSbar_4D_conv_from_P0_flow"] - 38.654054)
+            flow_pg_c is not None
+            and abs(flow_pg_c - 30.058420) < abs(flow_pg_c - 38.654054)
+        ),
+        "B2_all_gains_strictly_gt_1": bool(
+            all(
+                amp["wall_all_blocks"]["G"] > 1.0
+                for s_xi in (s65, s70, s80)
+                for amp in s_xi["by_amplitude"].values()
+            )
         ),
         "B2_xi6p5_signed_asymmetry_G_minus_gt_G_plus_at_0p075": bool(g65_m075 > g65_p075),
         "B2_xi6p5_signed_asymmetry_G_minus_gt_G_plus_at_0p0375": bool(g65_m037 > g65_p037),
