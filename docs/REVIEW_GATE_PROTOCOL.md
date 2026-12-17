@@ -57,9 +57,21 @@ attestation records.
 
 The negative harnesses internally run the analyzer once against their injected
 counterexample and once after restoration. Those two phases are the definition
-of one hostile-suite invocation; they are not retries.
+of one hostile-suite invocation. Both builds must succeed. The injected run
+must exit 1 with the named fault and matching violation counts, and the restored
+run must succeed. A build failure or an unrelated analyzer error fails the suite.
 
 ## Invocation
+
+Before consuming the fuse, check the lifetime of the process that will run the
+controller. Budget for cache verification, the full positive suite, a second
+cache clone and both hostile suites including restoration. A previous two-hour
+job limit interrupted the last suite. Choose a durable local terminal session
+that can finish the whole transaction even if a client disconnects. Keep the
+controller in the foreground of that session and retain its exit status and log.
+Reconnect to the same session to collect the result. Never launch a second
+controller for the candidate. Only the controller's green attestation permits
+cutover.
 
 From the clean candidate worktree:
 

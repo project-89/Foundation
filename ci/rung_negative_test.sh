@@ -3,31 +3,14 @@
 # registered at a LOWER rung than a node it transitively DEPENDS ON MUST make gen_views exit
 # non-zero (a "cross-rung leak"). If this ever PASSES the gate, the rung gate is broken.
 # Run from foundation/:  bash ci/rung_negative_test.sh   (self-cleaning; restores the repo on exit)
-set -uo pipefail
+set -euo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 cd "$(dirname "$0")/.."
 
-case "${FOUNDATION_LEAN_BUILD_MODE:-default}" in
-  default)
-    python3 -I -S ci/lean_cache.py --repo "$PWD" verify || exit $?
-    ;;
-  forensic-rebuild)
-    ;;
-  *)
-    echo "FAIL: FOUNDATION_LEAN_BUILD_MODE must be default or forensic-rebuild" >&2
-    exit 42
-    ;;
-esac
-
-cleanup() {
-  rm -f Foundation/RungNegTest.lean
-  [ -f Foundation.lean.rungnegbak ] && mv Foundation.lean.rungnegbak Foundation.lean
-  lake --no-cache build Foundation >/dev/null 2>&1 || true
-  lake env lean --run Tools/GenViews.lean >/dev/null 2>&1 || true   # regenerate clean registry
-}
-trap cleanup EXIT
-
-cat > Foundation/RungNegTest.lean <<'EOF'
+source ci/negative_probe.sh
+run_negative_probe RungNegTest \
+  'RUNG LEAK: node Foundation.RungNegTest.leaky (rung 0) depends on Foundation.Rung2.bravais_rank_bound (rung 2 > 0)' \
+  '0 proven node(s) violate the axiom gate; 1 cross-rung leak(s); 0 root-flag violation(s).' <<'EOF'
 import Mathlib
 import Foundation.Meta
 import Foundation.Rung2_Matter_3D.BravaisBound
@@ -43,14 +26,4 @@ def node_leaky : NodeMeta :=
   { decl := ``leaky, rung := 0, kind := .proven, root := .mathematics, title := "NEGATIVE TEST (rung leak)", paper := "" }
 end Foundation.RungNegTest
 EOF
-cp Foundation.lean Foundation.lean.rungnegbak
-printf 'import Foundation.RungNegTest\n' >> Foundation.lean
-
-lake --no-cache build Foundation.RungNegTest Foundation >/dev/null 2>&1 || true
-if lake env lean --run Tools/GenViews.lean; then
-  echo "RUNG NEGATIVE TEST FAILED: the gate did NOT reject a cross-rung leak — the gate is broken!"
-  exit 1
-else
-  echo "RUNG NEGATIVE TEST PASS ✓ — gen_views correctly turned RED on a cross-rung leak."
-  exit 0
-fi
+echo "RUNG NEGATIVE TEST PASS ✓ — gen_views correctly turned RED on a cross-rung leak."
