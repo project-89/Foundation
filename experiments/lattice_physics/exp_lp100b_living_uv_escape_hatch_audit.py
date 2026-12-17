@@ -775,12 +775,15 @@ def run_patisalam_clean_row(
     A4_uv: float, AL_uv: float, AR_uv: float,
     t_PS: float, t_3: float, r_hc_UV: float, alpha_hc_IR: float,
     arm_label: str, meta: dict[str, Any], do_roundtrip: bool = False,
+    hc_anchor: str = "A4",
 ) -> dict[str, Any]:
-    """Strictly PDG-blind 2-loop coupled Pati-Salam G_422 x Sp(4) -> SM+4_EW -> SM top-down run."""
+    """Strictly PDG-blind 2-loop coupled Pati-Salam G_422 x Sp(4) -> SM+4_EW -> SM top-down run.
+    Default hc_anchor='A4' reflects identical d_R=4, T_R=1/2 CliffordCLR C_G normalization of Sp(4) and SU(4).
+    """
     if min(A4_uv, AL_uv, AR_uv) <= 0.0:
         return {"arm": arm_label, "meta": meta, "valid": False, "failure_reason": "non_positive_uv"}
-    # Hypercolor initialized at UV scale relative to A_L (symmetric choice r_hc_UV / A_L_uv)
-    ahc_uv = r_hc_UV / AL_uv
+    anchor_A = A4_uv if hc_anchor == "A4" else AL_uv
+    ahc_uv = r_hc_UV / anchor_A
     y0 = np.array([
         math.sqrt(4.0 * math.pi / A4_uv),
         math.sqrt(4.0 * math.pi / AL_uv),
@@ -877,6 +880,7 @@ def run_patisalam_clean_row(
     return {
         "arm": arm_label, "meta": meta, "valid": True, "failure_reason": None,
         "A4_uv": float(A4_uv), "AL_uv": float(AL_uv), "AR_uv": float(AR_uv),
+        "r_hc_UV": float(r_hc_UV), "alpha_hc_IR": float(alpha_hc_IR), "hc_anchor": hc_anchor,
         "t_PS": float(t_PS), "t_hc": float(t_hc), "t_3": float(t_3), "t_total": float(t_hc + t_3),
         "A_at_MPS": {"A4": float(A4_m), "AL": float(AL_m), "AR": float(AR_m), "A1": float(A1_m)},
         "inv_alpha_MZ_6f": ia_mz,
@@ -989,6 +993,7 @@ def run_flipped_su5_clean_row(
     return {
         "arm": arm_label, "meta": meta, "valid": True, "failure_reason": None,
         "A5_uv": float(A5_uv), "AX_uv": float(AX_uv), "ratio_AX_over_A5": float(AX_uv / A5_uv),
+        "r_hc_UV": float(r_hc_UV), "alpha_hc_IR": float(alpha_hc_IR),
         "t_fl": float(t_fl), "t_hc": float(t_hc), "t_3": float(t_3), "t_total": float(t_hc + t_3),
         "t_u1x_1loop_pole_above_uv": float(t_u1x_pole_above_uv),
         "inv_alpha_MZ_6f": ia_mz,
@@ -1106,7 +1111,13 @@ def make_figure(
 
     # Panel 3: Pati-Salam Top-Down Clean Predictions vs PDG 2024
     ax = axes[2]
-    colors = {"PS_native_equal_N5": "tab:blue", "PS_native_split_N5": "tab:orange", "PS_embedded_equal_AU": "tab:green", "PS_frozen_uniform": "tab:gray"}
+    colors = {
+        "PS_native_equal_N5": "tab:blue",
+        "PS_native_split_N5": "tab:orange",
+        "PS_embedded_equal_AU": "tab:green",
+        "PS_frozen_uniform": "tab:gray",
+        "PS_frozen_profile": "tab:purple",
+    }
     plotted = set()
     for r in ps_rows:
         if not r["valid"] or r["external_posthoc"] is None:
@@ -1116,14 +1127,15 @@ def make_figure(
         lbl = arm if arm not in plotted else None
         plotted.add(arm)
         mk = "*" if ep["flags"]["full_escape_candidate"] else "o"
-        sz = 120 if ep["flags"]["full_escape_candidate"] else 35
-        ax.scatter(ep["s2_5f_PDG_Eq10p27"], ep["alpha_OS_inv_0_H2_had5"], s=sz, marker=mk, alpha=0.8, color=colors.get(arm, "tab:purple"), label=lbl)
+        sz = 135 if ep["flags"]["full_escape_candidate"] else 30
+        ec = "gold" if ep["flags"]["full_escape_candidate"] else "none"
+        ax.scatter(ep["s2_5f_PDG_Eq10p27"], ep["alpha_OS_inv_0_H2_had5"], s=sz, marker=mk, alpha=0.85, color=colors.get(arm, "tab:purple"), edgecolors=ec, linewidths=0.8, label=lbl, zorder=(6 if ep["flags"]["full_escape_candidate"] else 3))
     ax.axvline(PDG2024_EXTERNAL_BUNDLE["sin2_thetaW_MSbar_MZ_5f"], color="crimson", ls="--", lw=1.2)
     ax.axhline(PDG2024_EXTERNAL_BUNDLE["inv_alpha_OS_0"], color="crimson", ls="--", lw=1.2)
     ax.set_xlabel("sin²θ_W(M_Z, 5f)")
     ax.set_ylabel("α_OS⁻¹(0) [H2 had5]")
     ax.set_title("B3: Pati-Salam G_422 × Sp(4) Top-Down Showdown")
-    ax.legend(fontsize=7.2, loc="best")
+    ax.legend(fontsize=7.0, loc="best")
     ax.grid(alpha=0.25)
 
     fig.tight_layout()
@@ -1204,7 +1216,7 @@ def main() -> None:
     ]
 
     living_jobs_b3 = [
-        # --- Native Living 5D SU(4) survival scans across N_5 in {6, 8, 9} & xi in [4.0, 11.5] ---
+        # --- Native Living 5D SU(4) survival scans across contiguous N_5 in {6, 7, 8, 9} & xi in [4.0, 11.5] ---
         ("SU4_N6_xi4.0",   "SU(4)", 6, 4.0,  "living", "flat", "Full5D", 0.12, True,  48, 9401, 0.0, 0.0),
         ("SU4_N6_xi5.0",   "SU(4)", 6, 5.0,  "living", "flat", "Full5D", 0.12, True,  48, 9402, 0.0, 0.0),
         ("SU4_N6_xi6.0",   "SU(4)", 6, 6.0,  "living", "flat", "Full5D", 0.12, True,  48, 9403, 0.0, 0.0),
@@ -1212,6 +1224,17 @@ def main() -> None:
         ("SU4_N6_xi8.0",   "SU(4)", 6, 8.0,  "living", "flat", "Full5D", 0.12, True,  48, 9405, 0.0, 0.0),
         ("SU4_N6_xi9.6",   "SU(4)", 6, 9.6,  "living", "flat", "Full5D", 0.12, True,  48, 9406, 0.0, 0.0),
         ("SU4_N6_xi6.0_Hot", "SU(4)", 6, 6.0, "living", "flat", "Full5D", 0.12, False, 48, 9407, 0.0, 0.0),
+        # Contiguous N_5 = 7 SU(4) scans (96 epochs for rigorous stationarity right across the physical window!)
+        ("SU4_N7_xi5.0",        "SU(4)", 7, 5.0,  "living", "flat", "Full5D", 0.12, True,  48, 9441, 0.0, 0.0),
+        ("SU4_N7_xi6.0",        "SU(4)", 7, 6.0,  "living", "flat", "Full5D", 0.12, True,  96, 9442, 0.0, 0.0),
+        ("SU4_N7_xi6.0_s2",     "SU(4)", 7, 6.0,  "living", "flat", "Full5D", 0.12, True,  96, 19442, 0.0, 0.0),
+        ("SU4_N7_xi6.5",        "SU(4)", 7, 6.5,  "living", "flat", "Full5D", 0.12, True,  96, 9443, 0.0, 0.0),
+        ("SU4_N7_xi7.0",        "SU(4)", 7, 7.0,  "living", "flat", "Full5D", 0.12, True,  96, 9444, 0.0, 0.0),
+        ("SU4_N7_xi7.0_s2",     "SU(4)", 7, 7.0,  "living", "flat", "Full5D", 0.12, True,  96, 19444, 0.0, 0.0),
+        ("SU4_N7_xi7.0_Hot",    "SU(4)", 7, 7.0,  "living", "flat", "Full5D", 0.12, False, 96, 9445, 0.0, 0.0),
+        ("SU4_N7_xi7.0_Quench", "SU(4)", 7, 7.0,  "living", "flat", "Full5D", 0.00, True,  96, 9446, 0.0, 0.0),
+        ("SU4_N7_xi7.0_Coord5D","SU(4)", 7, 7.0,  "living", "flat", "Coord5D",0.12, True,  96, 9447, 0.0, 0.0),
+        ("SU4_N7_xi7.0_Pure4D", "SU(4)", 7, 7.0,  "living", "flat", "Pure4D", 0.12, True,  96, 9448, 0.0, 0.0),
         ("SU4_N8_xi5.0",   "SU(4)", 8, 5.0,  "living", "flat", "Full5D", 0.12, True,  48, 9411, 0.0, 0.0),
         ("SU4_N8_xi6.0",   "SU(4)", 8, 6.0,  "living", "flat", "Full5D", 0.12, True,  48, 9412, 0.0, 0.0),
         ("SU4_N8_xi7.0",   "SU(4)", 8, 7.0,  "living", "flat", "Full5D", 0.12, True,  48, 9413, 0.0, 0.0),
@@ -1234,6 +1257,8 @@ def main() -> None:
         ("SU2_N6_xi4.0",   "SU(2)", 6, 4.0,  "living", "flat", "Full5D", 0.12, True,  48, 9511, 0.0, 0.0),
         ("SU2_N6_xi6.0",   "SU(2)", 6, 6.0,  "living", "flat", "Full5D", 0.12, True,  48, 9512, 0.0, 0.0),
         ("SU2_N6_xi8.0",   "SU(2)", 6, 8.0,  "living", "flat", "Full5D", 0.12, True,  48, 9513, 0.0, 0.0),
+        ("SU2_N7_xi6.0",   "SU(2)", 7, 6.0,  "living", "flat", "Full5D", 0.12, True,  48, 9541, 0.0, 0.0),
+        ("SU2_N7_xi7.0",   "SU(2)", 7, 7.0,  "living", "flat", "Full5D", 0.12, True,  48, 9542, 0.0, 0.0),
         ("SU2_N8_xi4.0",   "SU(2)", 8, 4.0,  "living", "flat", "Full5D", 0.12, True,  48, 9521, 0.0, 0.0),
         ("SU2_N8_xi6.0",   "SU(2)", 8, 6.0,  "living", "flat", "Full5D", 0.12, True,  48, 9522, 0.0, 0.0),
         ("SU2_N8_xi8.0",   "SU(2)", 8, 8.0,  "living", "flat", "Full5D", 0.12, True,  48, 9523, 0.0, 0.0),
@@ -1280,7 +1305,10 @@ def main() -> None:
         ("SU5_flat_N12_xi11.50", b1_runs["SU5_flat_N12_xi11.50"]),
         ("SU5_warped_N12_xi13.39_ka0.15", b1_runs["SU5_warped_N12_xi13.39_ka0.15"]),
         ("SU5_constloc_N12_xi11.50_g0.20", b1_runs["SU5_constloc_N12_xi11.50_g0.20"]),
+        ("SU4_N7_xi6.0", b3_scans["SU4_N7_xi6.0"]),
+        ("SU4_N7_xi7.0", b3_scans["SU4_N7_xi7.0"]),
         ("SU4_N8_xi8.0", b3_scans["SU4_N8_xi8.0"]),
+        ("SU2_N7_xi7.0", b3_scans["SU2_N7_xi7.0"]),
         ("SU2_N8_xi8.0", b3_scans["SU2_N8_xi8.0"]),
     ]
     frozen_controls: dict[str, dict[str, Any]] = {}
@@ -1329,10 +1357,15 @@ def main() -> None:
         b1_runs["SU5_constloc_N12_xi11.50_g0.10"],
         b1_runs["SU5_constloc_N12_xi11.50_g0.20"],
         b1_runs["SU5_constloc_N12_xi11.50_g0.35"],
+        b3_scans["SU4_N7_xi6.0"],
+        b3_scans["SU4_N7_xi7.0"],
         b3_scans["SU4_N8_xi8.0"],
+        b3_scans["SU2_N7_xi7.0"],
         b3_scans["SU2_N8_xi8.0"],
         frozen_controls["SU5_flat_N12_xi11.50__frozen_uniform_Cold"],
         frozen_controls["SU5_flat_N12_xi11.50__frozen_profile_Cold"],
+        frozen_controls["SU4_N7_xi7.0__frozen_uniform_Cold"],
+        frozen_controls["SU4_N7_xi7.0__frozen_profile_Cold"],
     ]
     b2_eig = [analyze_generalized_eigenproblem(rec) for rec in eig_targets]
     b2_valid_eig = [e for e in b2_eig if e["valid"]]
@@ -1368,8 +1401,9 @@ def main() -> None:
     su4_alive = [r for r in b3_scans.values() if r["group"] == "SU(4)" and r["cold_start"] and r["kappa_W"] > 0 and r["alignment_mode"] == "Full5D" and not r["collapsed"] and r["stationarity_status"] != "peeling"]
     su2_alive = [r for r in b3_scans.values() if r["group"] == "SU(2)" and r["cold_start"] and r["kappa_W"] > 0 and not r["collapsed"] and r["stationarity_status"] != "peeling"]
 
-    # Arm PS-1: Native equal-thickness (SU(4) N5=8, SU(2) N5=8) & (N5=6, N5=6) at matched xi (strictly native!)
-    for n5_pair, xi_pair in [(6, 6.0), (6, 8.0), (8, 6.0), (8, 8.0), (8, 9.6), (9, 9.6)]:
+    # Arm PS-1: Native equal-thickness (SU(4) N5, SU(2) N5) across contiguous N5 in {6, 7, 8, 9}
+    #           using physically matched Sp(4) hypercolor anchor A4 (d_R=4, T_R=1/2 identical to SU(4))!
+    for n5_pair, xi_pair in [(6, 6.0), (6, 8.0), (7, 6.0), (7, 7.0), (8, 6.0), (8, 8.0), (8, 9.6), (9, 9.6)]:
         r4 = b3_scans.get(f"SU4_N{n5_pair}_xi{xi_pair}")
         r2 = b3_scans.get(f"SU2_N{n5_pair}_xi{xi_pair}")
         if r4 is None or r2 is None or r4["collapsed"] or r2["collapsed"]:
@@ -1381,11 +1415,11 @@ def main() -> None:
             "su4_status": r4["stationarity_status"], "su2_status": r2["stationarity_status"],
             "uv_cutoff_safe": bool(xi_pair <= n5_pair),
             "custodial_certified": True,
-            "hypothesis": "Native equal-thickness G_422 slab (A_L = A_R from SU(2), A_4 from SU(4))",
+            "hypothesis": "Native equal-thickness G_422 slab (A_L=A_R from SU(2), A_4 from SU(4), Sp(4) anchored to d_R=4 SU(4)).",
         }
         for t_ps in (0.0, 2.0, 4.0, 6.0):
             for t_3 in (3.0, 5.0, 7.0):
-                ps_clean_rows.append(run_patisalam_clean_row(betas, A4_u, A2_u, A2_u, t_ps, t_3, 1.0, 1.0, "PS_native_equal_N5", meta_base, do_roundtrip=(t_3 == 5.0)))
+                ps_clean_rows.append(run_patisalam_clean_row(betas, A4_u, A2_u, A2_u, t_ps, t_3, 1.0, 1.0, "PS_native_equal_N5", meta_base, do_roundtrip=(t_3 == 5.0), hc_anchor="A4"))
 
     # Arm PS-2: Native unequal-thickness (SU(4) N5=8, SU(2) N5=4) at matched xi=6.0, 8.0 (separately declared thickness ratio 2:1!)
     for xi_pair in (6.0, 8.0):
@@ -1404,15 +1438,21 @@ def main() -> None:
         }
         for t_ps in (0.0, 2.0, 4.0, 6.0):
             for t_3 in (3.0, 5.0, 7.0):
-                ps_clean_rows.append(run_patisalam_clean_row(betas, A4_u, A2_u, A2_u, t_ps, t_3, 1.0, 1.0, "PS_native_split_N5", meta_sp, do_roundtrip=(t_3 == 5.0)))
+                ps_clean_rows.append(run_patisalam_clean_row(betas, A4_u, A2_u, A2_u, t_ps, t_3, 1.0, 1.0, "PS_native_split_N5", meta_sp, do_roundtrip=(t_3 == 5.0), hc_anchor="A4"))
 
     # Arm PS-3: Equal-coupling embedded UV hypothesis (A_4 = A_L = A_R = A_U(SU(4)) at M_UV, separately declared embedding!)
-    for r4_tag in ("SU4_N6_xi6.0", "SU4_N8_xi6.0", "SU4_N8_xi8.0", "SU4_N9_xi8.0", "SU4_N9_xi9.6"):
+    #           Covers ALL contiguous surviving SU(4) thicknesses N_5 in {6, 7, 8, 9} symmetrically!
+    for r4_tag in (
+        "SU4_N6_xi6.0", "SU4_N6_xi7.0", "SU4_N6_xi8.0",
+        "SU4_N7_xi6.0", "SU4_N7_xi6.5", "SU4_N7_xi7.0",
+        "SU4_N8_xi6.0", "SU4_N8_xi8.0", "SU4_N9_xi8.0", "SU4_N9_xi9.6",
+    ):
         r4 = b3_scans.get(r4_tag)
         if r4 is None or r4["collapsed"]:
             continue
         A_u = _mf_match(r4["inv_alpha_bare"], su4_plaq_interp, 4, r4["N5"])
         meta_emb = {
+            "source_tag": r4_tag,
             "N5_SU4": r4["N5"], "N5_SU2": r4["N5"], "xi": r4["xi_geom"],
             "su4_status": r4["stationarity_status"], "su2_status": "embedded_equal_AU_hypothesis",
             "uv_cutoff_safe": bool(r4["xi_geom"] <= r4["N5"]),
@@ -1422,19 +1462,24 @@ def main() -> None:
         for t_ps in (0.0, 1.0, 2.0, 4.0, 6.0, 8.0):
             for t_3 in (3.0, 4.0, 5.0, 6.0, 7.0):
                 for r_uv in (0.8, 1.0, 1.2):
-                    ps_clean_rows.append(run_patisalam_clean_row(betas, A_u, A_u, A_u, t_ps, t_3, r_uv, 1.0, "PS_embedded_equal_AU", meta_emb, do_roundtrip=(t_3 == 5.0 and r_uv == 1.0)))
+                    ps_clean_rows.append(run_patisalam_clean_row(betas, A_u, A_u, A_u, t_ps, t_3, r_uv, 1.0, "PS_embedded_equal_AU", meta_emb, do_roundtrip=(t_3 == 5.0 and r_uv == 1.0), hc_anchor="A4"))
 
-    # Matched Uniform-Frozen control for Arm PS-3 (N5=8, xi=8.0)
-    r4_frz = frozen_controls["SU4_N8_xi8.0__frozen_uniform_Cold"]
-    A_u_frz = _mf_match(r4_frz["inv_alpha_bare"], su4_plaq_interp, 4, 8)
-    meta_frz = {
-        "N5_SU4": 8, "N5_SU2": 8, "xi": 8.0, "su4_status": "frozen_uniform_control",
-        "uv_cutoff_safe": True, "custodial_certified": True,
-        "hypothesis": "Uniform frozen SU(4) N5=8 equal-coupling control (dK/dt=0).",
-    }
-    for t_ps in (0.0, 2.0, 4.0, 6.0):
-        for t_3 in (3.0, 5.0, 7.0):
-            ps_clean_rows.append(run_patisalam_clean_row(betas, A_u_frz, A_u_frz, A_u_frz, t_ps, t_3, 1.0, 1.0, "PS_frozen_uniform", meta_frz, do_roundtrip=(t_3 == 5.0)))
+    # Matched Uniform-Frozen & Strongest Profile-Matched-Frozen controls for Arm PS-3 (N5=7 xi=6.0, N5=7 xi=7.0, N5=8 xi=8.0)
+    # IDENTICAL selection grid (t_PS x t_3 x r_uv) as PS_embedded_equal_AU per Directive #0 & Gate B08!
+    for base_tag, n5_c, xi_c in [("SU4_N7_xi6.0", 7, 6.0), ("SU4_N7_xi7.0", 7, 7.0), ("SU4_N8_xi8.0", 8, 8.0)]:
+        for fkind, arm_f in [("frozen_uniform", "PS_frozen_uniform"), ("frozen_profile", "PS_frozen_profile")]:
+            rc = frozen_controls[f"{base_tag}__{fkind}_Cold"]
+            A_uf = _mf_match(rc["inv_alpha_bare"], su4_plaq_interp, 4, n5_c)
+            meta_f = {
+                "source_tag": f"{base_tag}__{fkind}_Cold",
+                "N5_SU4": n5_c, "N5_SU2": n5_c, "xi": xi_c, "su4_status": f"{fkind}_control",
+                "uv_cutoff_safe": bool(xi_c <= n5_c), "custodial_certified": True,
+                "hypothesis": f"{fkind} SU(4) N5={n5_c} equal-coupling control (dK/dt=0, symmetric grid).",
+            }
+            for t_ps in (0.0, 1.0, 2.0, 4.0, 6.0, 8.0):
+                for t_3 in (3.0, 4.0, 5.0, 6.0, 7.0):
+                    for r_uv in (0.8, 1.0, 1.2):
+                        ps_clean_rows.append(run_patisalam_clean_row(betas, A_uf, A_uf, A_uf, t_ps, t_3, r_uv, 1.0, arm_f, meta_f, do_roundtrip=(t_3 == 5.0 and r_uv == 1.0), hc_anchor="A4"))
 
     # Part B4: Flipped SU(5) x U(1)_X x Sp(4) clean top-down scan
     fl_clean_rows: list[dict[str, Any]] = []
@@ -1525,9 +1570,10 @@ def main() -> None:
     make_figure(b1_runs, b2_eig, b3_scans, ps_rows)
 
     # Preregistered Gates B01-B08 (Audit integrity vs physical escape verdicts strictly separated!)
-    n_ps_escape = sum(v["full_escape_candidate"] for k, v in ps_by_arm.items() if k != "PS_frozen_uniform")
+    n_ps_escape = sum(v["full_escape_candidate"] for k, v in ps_by_arm.items() if k not in ("PS_frozen_uniform", "PS_frozen_profile"))
     n_ps_native_escape = ps_by_arm.get("PS_native_equal_N5", {}).get("full_escape_candidate", 0)
-    n_ps_frz_escape = ps_by_arm.get("PS_frozen_uniform", {}).get("full_escape_candidate", 0)
+    n_ps_frz_unif_escape = ps_by_arm.get("PS_frozen_uniform", {}).get("full_escape_candidate", 0)
+    n_ps_frz_prof_escape = ps_by_arm.get("PS_frozen_profile", {}).get("full_escape_candidate", 0)
 
     gates = {
         "B01_native_group_survival_and_07d_regression": {
@@ -1584,15 +1630,20 @@ def main() -> None:
         "B08_living_vs_strongest_frozen_controls": {
             "passed": bool(len(living_vs_frozen_summary) == len(frozen_targets)),
             "n_matched_triplets_living_vs_uniform_vs_profile_frozen": len(living_vs_frozen_summary),
-            "patisalam_frozen_uniform_escape_candidates": n_ps_frz_escape,
+            "patisalam_frozen_uniform_escape_candidates": n_ps_frz_unif_escape,
+            "patisalam_frozen_profile_escape_candidates": n_ps_frz_prof_escape,
         },
     }
 
     audit_pass = all(g["passed"] for g in gates.values())
     if n_ps_native_escape > 0:
-        physics_verdict = "LIVING_ADVANTAGE" if (n_ps_frz_escape == 0) else "ESCAPE_CANDIDATE"
+        physics_verdict = "LIVING_ADVANTAGE" if (n_ps_frz_unif_escape == 0 and n_ps_frz_prof_escape == 0) else "ESCAPE_CANDIDATE"
     elif n_ps_escape > 0:
-        physics_verdict = "CONDITIONAL_ESCAPE_CANDIDATE_EMBEDDED_OR_SPLIT_HYPOTHESIS"
+        physics_verdict = (
+            "CONDITIONAL_ESCAPE_CANDIDATE_EMBEDDED_LIVING_BEATS_UNIFORM_FROZEN"
+            if n_ps_frz_unif_escape == 0
+            else "CONDITIONAL_ESCAPE_CANDIDATE_EMBEDDED_OR_SPLIT_HYPOTHESIS"
+        )
     else:
         physics_verdict = "FINITE_CATALOGUE_NULL"
 
