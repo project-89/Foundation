@@ -82,7 +82,6 @@ LOCKED_071D = RESULTS_DIR / "exp_lp071d_results.json"
 LOCKED_103A = RESULTS_DIR / "exp_lp103a_results.json"
 
 MAX_WORKERS = min(8, os.cpu_count() or 4)
-RVH_ISO_A4 = 5.0 / (2.0 * math.sqrt(5.0))
 CG_SU4_A4 = math.pi * math.sqrt(5.0) / 2.0
 CG_SU2_A4 = math.pi * math.sqrt(5.0)
 CG_CHIRAL_A4 = math.pi * math.sqrt(5.0) / 2.0
@@ -100,6 +99,7 @@ def _load_module(name: str, relpath: str):
 exp075 = _load_module("exp075_103b", "experiments/lattice_physics/exp_lp075_two_stage_living_pq_seesaw_and_unquenched_5d_slab.py")
 exp100b = _load_module("exp100b_103b", "experiments/lattice_physics/exp_lp100b_living_uv_escape_hatch_audit.py")
 exp102b = _load_module("exp102b_103b", "experiments/lattice_physics/exp_lp102b_zeromode_calibration_and_signed_living_gain.py")
+RVH_ISO_A4 = float(exp102b.RVH_ISO_A4)  # exact 5^(3/4) = 3.343701524882110 (single source of truth!)
 
 _TMPDIR = tempfile.TemporaryDirectory()
 _C99_LIB = exp075.compile_c_engine(Path(_TMPDIR.name))
@@ -607,11 +607,11 @@ def _run_5d_L4_slab_with_zm(
                 if not alive_h[s]:
                     continue
                 r_eff = 5.0 + (1.0 if (s > 0 and alive_v[s - 1]) else 0.0) + (1.0 if (s < n_vert and alive_v[s]) else 0.0)
-                num, den = 12.0 * P4s[s], 12.0
+                num, den = 12.0 * max(0.0, float(P4s[s])), 12.0
                 if s > 0 and alive_v[s - 1]:
-                    num += P5s[s - 1]; den += 1.0
+                    num += max(0.0, float(P5s[s - 1])); den += 1.0
                 if s < n_vert and alive_v[s]:
-                    num += P5s[s]; den += 1.0
+                    num += max(0.0, float(P5s[s])); den += 1.0
                 c_s = num / den
                 k = float(Kh[s])
                 for _ in range(32):
@@ -622,7 +622,7 @@ def _run_5d_L4_slab_with_zm(
                 if not (Kh_next[s] > K_cut and Kh_next[s + 1] > K_cut and Kv[s] > K_cut):
                     continue
                 r_v = 6.5 if (s == 0 or s == n_vert - 1) else 7.0
-                c_v = float(P5s[s])
+                c_v = max(0.0, float(P5s[s]))
                 k = float(Kv[s])
                 for _ in range(32):
                     k = max(0.0, k + dt * (c_v * clr.R_fast(g_clr, k) - 2.0 * k / r_v))
@@ -635,8 +635,14 @@ def _run_5d_L4_slab_with_zm(
     stationary = bool(alive_all and abs(slope_kw) <= 0.004 and abs(slope_ia) <= 0.12)
     p0_arr = np.array(p0_tail, dtype=np.float64)
     pf_arr = np.array(pf_tail, dtype=np.float64)
-    p0_m, p0_se = exp102b._jackknife_mean_se(p0_arr, n_blocks=8)
-    pf_m, pf_se = exp102b._jackknife_mean_se(pf_arr, n_blocks=8)
+    if len(p0_arr) >= 8:
+        p0_m, p0_se = exp102b._jackknife_mean_se(p0_arr, n_blocks=8)
+        pf_m, pf_se = exp102b._jackknife_mean_se(pf_arr, n_blocks=8)
+    else:
+        p0_m = float(np.mean(p0_arr)) if len(p0_arr) > 0 else float("nan")
+        p0_se = float("nan")
+        pf_m = float(np.mean(pf_arr)) if len(pf_arr) > 0 else float("nan")
+        pf_se = float("nan")
     return {
         "tag": tag, "family": family, "two_independent_fields": two_field,
         "N5": N5, "xi_geom": xi_geom, "uv_cutoff_safe": bool(xi_geom <= N5),
