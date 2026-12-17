@@ -877,7 +877,7 @@ def _c99_step_su4_cbrng(
 # ==============================================================================
 
 class Sp4CLRSolver:
-    """Fast cubic-spline lookup for 35-digit Toeplitz-Hankel USp(4) R_{Sp(4)}(K) with R'(0)=1/2."""
+    """Piecewise-linear lookup table (1601 knots on [0, 8]) for 35-digit Toeplitz-Hankel USp(4) R_{Sp(4)}(K) with R'(0)=1/2."""
     def __init__(self) -> None:
         self.ks = np.linspace(0.0, 8.0, 1601)
         self.rs = np.array([float(exp103a._R_sp4_mp35(k)) for k in self.ks], dtype=np.float64)
@@ -1449,11 +1449,13 @@ def _invert_ladder_block_bootstrap(
 def _paired_ladder_diff_block_bootstrap(
     samps_a: np.ndarray, samps_b: np.ndarray, ladder: list[dict], sample_key: str, n_boot: int, seed: int
 ) -> dict[str, Any]:
-    """Paired circular block-bootstrap (block length 2) sharing the EXACT same 4D ladder draw across slabs A & B."""
+    """Paired circular block-bootstrap (block length 2) sharing the EXACT same 4D ladder draw across slabs A & B.
+    Reports both synchronized-rung starts and independent-rung starts (since 4D ladder rungs are independently seeded).
+    """
     rng = np.random.default_rng(seed)
     xs = np.array([r["A_lat"] for r in ladder], dtype=np.float64)
     lad_mat = np.array([r[sample_key] for r in ladder], dtype=np.float64)
-    m_l = lad_mat.shape[1]
+    n_k, m_l = lad_mat.shape
     m_a, m_b = len(samps_a), len(samps_b)
     blen = 2
 
@@ -1463,7 +1465,7 @@ def _paired_ladder_diff_block_bootstrap(
         idx = np.concatenate([(s + np.arange(blen)) % m_len for s in starts])
         return arr[..., idx]
 
-    diffs = []
+    diffs_sync = []
     for _ in range(n_boot):
         yl_b = np.mean(_blk_sample(lad_mat, m_l), axis=1)
         if not np.all(np.diff(yl_b) > 0.0):
@@ -1471,10 +1473,31 @@ def _paired_ladder_diff_block_bootstrap(
         ya_b = float(np.mean(_blk_sample(samps_a, m_a)))
         yb_b = float(np.mean(_blk_sample(samps_b, m_b)))
         if yl_b[0] <= ya_b <= yl_b[-1] and yl_b[0] <= yb_b <= yl_b[-1]:
-            diffs.append(float(np.interp(ya_b, yl_b, xs) - np.interp(yb_b, yl_b, xs)))
+            diffs_sync.append(float(np.interp(ya_b, yl_b, xs) - np.interp(yb_b, yl_b, xs)))
+
+    rng_ind = np.random.default_rng(seed + 1000)
+    diffs_ind = []
+    for _ in range(n_boot):
+        n_blks_l = m_l // blen
+        yl_b = np.empty(n_k, dtype=np.float64)
+        for k in range(n_k):
+            starts = rng_ind.integers(0, m_l, size=n_blks_l)
+            idx = np.concatenate([(s + np.arange(blen)) % m_l for s in starts])
+            yl_b[k] = float(np.mean(lad_mat[k, idx]))
+        if not np.all(np.diff(yl_b) > 0.0):
+            continue
+        st_a = rng_ind.integers(0, m_a, size=m_a // blen)
+        ya_b = float(np.mean(samps_a[np.concatenate([(s + np.arange(blen)) % m_a for s in st_a])]))
+        st_b = rng_ind.integers(0, m_b, size=m_b // blen)
+        yb_b = float(np.mean(samps_b[np.concatenate([(s + np.arange(blen)) % m_b for s in st_b])]))
+        if yl_b[0] <= ya_b <= yl_b[-1] and yl_b[0] <= yb_b <= yl_b[-1]:
+            diffs_ind.append(float(np.interp(ya_b, yl_b, xs) - np.interp(yb_b, yl_b, xs)))
+
     return {
-        "se_paired_shared_ladder_boot": float(np.std(diffs, ddof=1)) if len(diffs) >= 2 else float("nan"),
-        "n_boot_valid": len(diffs),
+        "se_paired_shared_ladder_boot": float(np.std(diffs_sync, ddof=1)) if len(diffs_sync) >= 2 else float("nan"),
+        "se_paired_independent_rung_starts_boot": float(np.std(diffs_ind, ddof=1)) if len(diffs_ind) >= 2 else float("nan"),
+        "n_boot_valid": len(diffs_sync),
+        "n_boot_valid_indep_rungs": len(diffs_ind),
     }
 
 
@@ -1644,9 +1667,13 @@ def run_part_b1_native_sp4_L4(
         "ladder_strictly_monotone_flow": mono_pf,
         "five_dim_L4_sp4_runs": runs,
         "paired_thickness_difference_N8_minus_N7": {
-            "diff_P0": diff_n8_n7_p0, "se_P0": diff_se_p0, "se_P0_independent_quadrature": diff_se_p0_quad,
+            "diff_P0": diff_n8_n7_p0, "se_P0": diff_se_p0,
+            "se_P0_independent_rung_starts": pair_p0["se_paired_independent_rung_starts_boot"],
+            "se_P0_independent_quadrature": diff_se_p0_quad,
             "n_boot_valid_P0": pair_p0["n_boot_valid"],
-            "diff_flow": diff_n8_n7_pf, "se_flow": diff_se_pf, "se_flow_independent_quadrature": diff_se_pf_quad,
+            "diff_flow": diff_n8_n7_pf, "se_flow": diff_se_pf,
+            "se_flow_independent_rung_starts": pair_pf["se_paired_independent_rung_starts_boot"],
+            "se_flow_independent_quadrature": diff_se_pf_quad,
             "n_boot_valid_flow": pair_pf["n_boot_valid"],
         },
         "native_L4_Sp4_vs_locked_103B_L4_SU4_N8": {
@@ -2198,7 +2225,10 @@ def make_figure(b1: dict, b2: dict) -> None:
     ax.bar(xb, vals_b, width=0.52, color=[c for _, _, c in bars_b])
     ax.axhspan(37.1, 37.5, color="gold", alpha=0.35, label="103A diagnostic A_h window (~37.1–37.5)")
     for i, vb in enumerate(vals_b):
-        ax.text(i, vb + 1.4, f"{vb:.2f}", ha="center", fontsize=8.3, fontweight="bold")
+        if 33.0 <= vb <= 37.2:
+            ax.text(i, vb - 4.5, f"{vb:.2f}", ha="center", va="top", color="white", fontsize=8.4, fontweight="bold")
+        else:
+            ax.text(i, vb + 1.6, f"{vb:.2f}", ha="center", fontsize=8.3, fontweight="bold")
     ax.set_ylim(0, max(vals_b) * 1.28)
     ax.set_xticks(xb); ax.set_xticklabels([l for l, _, _ in bars_b], fontsize=8.3)
     ax.set_ylabel("Calibrated A_MSbar (L=4 Wilson flow + 1-loop 4D)")
@@ -2221,7 +2251,7 @@ def make_figure(b1: dict, b2: dict) -> None:
     ax.set_xticks(b_ids); ax.set_xticklabels([str(i) for i in b_ids], fontsize=7.8)
     ax.set_xlabel("Independent Philox4x32-10 paired block index (n = 16)")
     ax.set_ylabel("Curvature excess D_L − D_T (tail 32)")
-    ax.set_title(f"B2 (H1): Pure Curvature Excess (t₁₅={h1['t_stat']:.2f}, p_Holm={h1['p_holm']:.5f})")
+    ax.set_title(f"B2 (H1): Pure Curvature Excess (t₁₅={h1['t_stat']:.2f}, p_Holm={h1['p_holm']:.1e})")
     ax.legend(fontsize=7.8, loc="upper right", framealpha=0.92)
     ax.grid(axis="y", alpha=0.25)
 
@@ -2250,7 +2280,7 @@ def make_figure(b1: dict, b2: dict) -> None:
     ax.set_xticks(xd); ax.set_xticklabels([l for l, _ in wins], fontsize=8.3)
     ax.set_ylabel("Compliance contrast ΔM")
     h3 = p32["H3_did_compliance_mL_minus_mT"]
-    ax.set_title(f"B2 (H2/H3): Compliance DiD = {h3['m_L_minus_m_T']:+.4f}±{h3['se_delta_8x8']:.4f} (p_Holm={h3['p_holm']:.5f})")
+    ax.set_title(f"B2 (H2/H3): Compliance DiD = {h3['m_L_minus_m_T']:+.4f}±{h3['se_delta_8x8']:.4f} (p_Holm={h3['p_holm']:.1e})")
     ax.legend(fontsize=7.3, loc="upper left", framealpha=0.92)
     ax.grid(axis="y", alpha=0.25)
 
