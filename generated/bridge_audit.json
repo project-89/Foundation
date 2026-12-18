@@ -1,20 +1,20 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2135,
+  "standalone_mathematics": 2138,
   "spine_law_strict": 442,
-  "spine_conjunction_bundle": 145,
+  "spine_conjunction_bundle": 146,
   "scaffold": 39,
   "primitive_mention_only": 49,
   "eft_interface_bridged": 30,
   "controller": 130},
  "summary_by_rung":
- [{"total": 2947,
+ [{"total": 2951,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
-    "standalone_mathematics": 1865,
+    "standalone_mathematics": 1868,
     "spine_law_strict": 438,
-    "spine_conjunction_bundle": 123,
+    "spine_conjunction_bundle": 124,
     "scaffold": 39,
     "primitive_mention_only": 49,
     "eft_interface_bridged": 0,
@@ -500,6 +500,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.HeteroscedasticFisherAndUnsupervisedFiber.verifier_free_self_consistency_purity_and_disagreement_law"},
+  {"total_conjuncts": 4,
+   "title":
+   "Kelvin-Voigt inertial living CliffordCLR law: O(D) + cone curvature invariance, interior quartic glide damping, and cliff-free viscoelastic corner softening",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.InertialLivingTrajectoryReadout.kelvin_voigt_inertial_living_clifford_clr_law"},
   {"total_conjuncts": 2,
    "title":
    "Bulk CLR positivity invariance: |c|≤1, η≥0, r>0, k(0)>0 ⇒ k(t) ≥ k(0)e^{−η(1+2/r)t} > 0 on [0,T] (discharges hpos of joint_coherence_ascent)",
@@ -5531,7 +5540,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3280,
+ "node_count": 3284,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 49,
    "title":
