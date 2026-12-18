@@ -7,6 +7,7 @@ run_negative_probe() (
   local source="Foundation/$module.lean" backup="Foundation.lean.$module.bak"
   local output status=0
 
+  printf '[%s] Checking the build environment\n' "$module" >&2
   case "${FOUNDATION_LEAN_BUILD_MODE:-default}" in
     default) python3 -I -S ci/lean_cache.py --repo "$PWD" verify ;;
     forensic-rebuild) ;;
@@ -25,7 +26,9 @@ run_negative_probe() (
     trap - EXIT
     rm -f "$source"
     mv "$backup" Foundation.lean
+    printf '[%s] Sources restored. Rebuilding the clean library\n' "$module" >&2
     lake --no-cache build Foundation >/dev/null
+    printf '[%s] Checking the restored library\n' "$module" >&2
     lake env lean --run Tools/GenViews.lean
     exit "$result"
   }
@@ -34,8 +37,10 @@ run_negative_probe() (
   trap restore_probe EXIT
   cat > "$source"
   printf 'import Foundation.%s\n' "$module" >> Foundation.lean
+  printf '[%s] Building the injected counterexample\n' "$module" >&2
   lake --no-cache build "Foundation.$module" Foundation >/dev/null
 
+  printf '[%s] Checking for the expected rejection\n' "$module" >&2
   output=$(lake env lean --run Tools/GenViews.lean 2>&1) || status=$?
   printf '%s\n' "$output"
   if [[ "$status" != 1 ]] || ! grep -Fxq "$diagnostic" <<< "$output" ||

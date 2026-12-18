@@ -84,6 +84,20 @@ A result that changes our minds is worth preserving. In [study d313](experiments
 
 **PROVEN (Lean 4)** and **ALGEBRAIC IDENTITY** describe mathematical evidence. **MEASURED (Audited)** and **PRELIMINARY / EXPLORATORY** distinguish kinds of experimental evidence. **HYPOTHESIS** marks a proposal. **FALSIFIED / RETIRED** keeps rejected ideas visible. Historical notes describe the state of knowledge when written. Check the linked evidence and later corrections before citing a claim.
 
+## Find your way around
+
+| If you want to… | Start here |
+| --- | --- |
+| Understand the research direction | [Vision](VISION.md) · [Roadmap](ROADMAP_BEGINNING_TO_MIND.md) · [Open problems](OPEN_PROBLEMS.md) |
+| See what is established today | [Proof registry](generated/registry.yaml) · [Program status](generated/program_status.md) · [Living Mind status](generated/living_mind_status.md) |
+| Reproduce or challenge a result | [Experiments](experiments/README.md) · [Numerical checks](certs/) · [Papers](papers/) · [Contributing](CONTRIBUTING.md) |
+| Follow a review | [Research decisions](program/events/) · [Review collections](docs/reviews/) · [Wave 30 transcripts](reviews/) |
+
+The [June scaffold ledger](SCAFFOLD_STATUS.md) and [July synthesis](STATE.md)
+are historical snapshots from 2026. Older research records link to these paths.
+For current counts, use the generated reports above, including when an older
+guide quotes a different total.
+
 ## Take part
 
 Bring a proof, a failed reproduction, a question or a clearer explanation. [Open an issue](https://github.com/project-89/Foundation/issues/new) or [submit a change](CONTRIBUTING.md). To find collaborators across projects, visit [Coherence Lattice](https://coherence.greenloom.org/contribute/).

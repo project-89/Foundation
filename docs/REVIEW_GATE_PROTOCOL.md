@@ -149,6 +149,14 @@ Reconnect to the same session to collect the result. Never launch a second
 controller for the candidate. Only the controller's green attestation permits
 cutover.
 
+Record the session name, review ID, output directory and exit-file path before
+launch. If the client stops, check the original session and the controller PID
+from the fuse together with `review-status`. A missing exit file alone cannot
+distinguish an active run from an interruption. Reconnect to a live controller.
+If it is gone and there is no attestation, preserve the interrupted run and
+its logs. The last probe message identifies the phase reached, including
+restoration. A positive-suite pass alone never authorizes a cutover.
+
 From the clean candidate worktree:
 
 ```bash
