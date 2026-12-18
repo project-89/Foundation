@@ -1785,6 +1785,11 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 row for row in fixture_registry["work_items"] if row["id"] == "LMWORK-0015"
             )
             fixture_work["queue_state"] = "ready"
+            # The copied registry may already reserve the infrastructure slot
+            # for a submitted study. Give this handshake its own slot in the
+            # disposable clone, preserving every existing submission.
+            fixture_registry["concurrency_limits"][fixture_work["concurrency_group"]] += 1
+            fixture_registry["resource_limits"][fixture_work["resource_class"]] += 1
             fixture_work["allowed_command_ids"] = sorted({
                 *fixture_work["allowed_command_ids"],
                 "LM-EXECUTOR-CANARY",

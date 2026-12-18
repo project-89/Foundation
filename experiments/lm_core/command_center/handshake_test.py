@@ -88,7 +88,7 @@ async def handshake(launcher: Path, exercise_broker: bool) -> dict[str, object]:
                     "work_claim", {"idempotency_key": "mcp-handshake-claim"}
                 )
                 if claim_result.is_error:
-                    raise RuntimeError("work_claim failed across MCP")
+                    raise RuntimeError(f"work_claim failed across MCP: {claim_result.content!r}")
                 claim = structured_result(claim_result)
                 run_result = await session.call_tool(
                     "registered_run",
