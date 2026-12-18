@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2191,
+  "standalone_mathematics": 2194,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 47,
+  "eft_interface_bridged": 49,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 402,
+  {"total": 407,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 322,
+    "standalone_mathematics": 325,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 47,
+    "eft_interface_bridged": 49,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 402,
+ {"total": 407,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -3368,6 +3368,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.relativistic_dirac1s_alpha_band_and_unit_scaling_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 2 (MOD 105) — GLOBAL ABELIAN THIRD-DERIVATIVE NEGATIVITY (`T''' < 0`) & MONOTONE COMPLIANCE/CURVATURE LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingPatiSalamParityObstructionAndCliffAmplificationLaw.abelian_global_third_derivative_negativity_and_monotone_compliance_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4 (MOD 105) — IRREDUCIBLE `.rooted` MULTI-REGIME LIVING-WALL CLIFF-APPROACH BRIDGE (`eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingPatiSalamParityObstructionAndCliffAmplificationLaw.canonical_living_wall_cliff_approach_monotone_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 5 (MOD 105) — KERNEL-CERTIFIED PHYSICAL-ALIGNMENT `(0, 1)` MULTI-REGIME CLIFF WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingPatiSalamParityObstructionAndCliffAmplificationLaw.canonical_physical_alignment_multiregime_cliff_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 3 (MOD 105) — NORMALIZED CURVATURE-EXCESS IDENTITY (`C_0 · Γ`) & CROSS-REGIME CLIFF ORDERING",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingPatiSalamParityObstructionAndCliffAmplificationLaw.normalized_curvature_excess_identity_and_cliff_ordering_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 1 (MOD 105) — PATI–SALAM LINEAR ELIMINATION & ROBUST INTEGER PARITY OBSTRUCTION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingPatiSalamParityObstructionAndCliffAmplificationLaw.patisalam_linear_elimination_and_robust_parity_obstruction_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 7,
     "title":
@@ -5999,12 +6059,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 322,
+   "standalone_mathematics": 325,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 47,
+   "eft_interface_bridged": 49,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -6342,7 +6402,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3342,
+ "node_count": 3347,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6587,6 +6647,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingOSManyBodyFermionsGaugedAtomAndAlphaTransfer.canonical_living_os_fermionic_atomic_substrate_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4 (MOD 105) — IRREDUCIBLE `.rooted` MULTI-REGIME LIVING-WALL CLIFF-APPROACH BRIDGE (`eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingPatiSalamParityObstructionAndCliffAmplificationLaw.canonical_living_wall_cliff_approach_monotone_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 5 (MOD 105) — KERNEL-CERTIFIED PHYSICAL-ALIGNMENT `(0, 1)` MULTI-REGIME CLIFF WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingPatiSalamParityObstructionAndCliffAmplificationLaw.canonical_physical_alignment_multiregime_cliff_witness"},
   {"total_conjuncts": 9,
    "title":
    "PART 5 (MOD 95) — STRICTLY IRREDUCIBLE `LivingAtomicStiefelPackage` SUBSTRATE BRIDGE & NUCLEAR-TO-ATOMIC ERROR TRANSFER (`.rooted`, `eft_interface_bridged`)",
