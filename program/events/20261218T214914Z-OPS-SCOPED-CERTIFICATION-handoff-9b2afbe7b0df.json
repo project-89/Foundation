@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-18T21:49:14.056540Z",
+  "branch": "ops/scoped-foundation-certification",
+  "commit": "3c9fb5ffa31ccbef2b64eef099ff988ed3110eec",
+  "content_sha256": "9b2afbe7b0df6b5be921e1d21566429e8c2e4dc2706ba082a70c64fb6e711ea7",
+  "id": "20261218T214914Z-OPS-SCOPED-CERTIFICATION-handoff-9b2afbe7b0df",
+  "kind": "handoff",
+  "packet": "OPS-SCOPED-CERTIFICATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-6.3-astra",
+    "next_actions": [
+      "Use a fresh exact candidate, owner readiness, independent review, external scratch and a reviewer task that stays connected through the entire single-use certification."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261218T214904Z-lean-steward-8739c160",
+    "status": "complete",
+    "summary": "Documented the preflight interruption and corrected the launch procedure. Require the independent reviewer to remain active through controller completion. Preserve the initial checkout and its evidence.",
+    "validation": [
+      "The first launcher ended during cache preparation after the smoke check. Confirmed no live controller or lock, no candidate or review fuse, no attestation or cutover. No code, policy rules, tests or proof inputs changed."
+    ]
+  },
+  "schema_version": 1
+}
