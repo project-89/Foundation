@@ -12,11 +12,18 @@
       "initial": true,
       "reason": "PI-authorized local integration of the Steward lineage through fb86ad59d with the fluid tracker retirement and clearinghouse capacity change. Preserve all previous science boundaries.",
       "stage": "proposed"
+    },
+    {
+      "actor": "lean-steward",
+      "at": "2026-12-18T21:39:55.521589Z",
+      "event_id": "20261218T213955Z-OPS-LEAN-CLEARINGHOUSE-SYNC-transition-2427dc57c057",
+      "reason": "The preceding integration finished. Independent review clearinghouse-sync-a96824191-r8 passed each required suite once and its guarded cutover installed a96824191b9683ea942e79f3073e70a2426042f7. Local main and the published main tracking ref agree. Close only the delivered operations tracker before the next independent integration.",
+      "stage": "retired"
     }
   ],
   "id": "OPS-LEAN-CLEARINGHOUSE-SYNC",
   "lane": "operations",
-  "next_action": "Reconcile the public main revision with the documentation and verification branches. Require exact owner readiness and independent certification before local cutover and a fast-forward publication of that same commit.",
+  "next_action": "Retain the R8 certification, logs and cutover evidence as the record of the published release.",
   "objective": "PI-authorized local integration of the Steward lineage through fb86ad59d with the fluid tracker retirement and clearinghouse capacity change. Preserve all previous science boundaries.",
   "prerequisites": [],
   "priority": "P0",
@@ -26,7 +33,7 @@
     "orchestrator": "michael",
     "referee": "fresh-clearinghouse-referee"
   },
-  "stage": "proposed",
+  "stage": "retired",
   "success_criteria": [
     "Require the inherited paths to retain their verified source bytes, with the formal index and generated views regenerated as needed.",
     "Keep the weighted-gradient claim and carrier unchanged while recording the authorized retirement. Increase only the formal and total active packet limits.",
