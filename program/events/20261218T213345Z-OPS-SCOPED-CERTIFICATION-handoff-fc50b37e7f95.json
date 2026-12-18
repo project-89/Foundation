@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-18T21:33:45.028585Z",
+  "branch": "ops/scoped-foundation-certification",
+  "commit": "4eaedb3e1ec732fd6a3c9fe01f97c9c4de98ff35",
+  "content_sha256": "fc50b37e7f95f8580e2584d5e48d41a6769b140823b99268720d9e1cf2ae0ced",
+  "id": "20261218T213345Z-OPS-SCOPED-CERTIFICATION-handoff-fc50b37e7f95",
+  "kind": "handoff",
+  "packet": "OPS-SCOPED-CERTIFICATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-6.3-astra",
+    "next_actions": [
+      "Use full independent certification to install the controller and establish the first reusable base. Preserve earlier review evidence."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261218T212607Z-lean-steward-e7c4d900",
+    "status": "complete",
+    "summary": "Bound independent review to the certified base and exact changed paths. Guides, navigation, math and organism studies receive focused checks. Unknown, mixed, control and policy changes keep full review. Updated CI and the contributor protocol.",
+    "validation": [
+      "48 focused tests passed, including an isolated documentation cutover with no cache or research runtime, retry and drift rejection. Both planners select full verification for this policy update. No live certification consumed."
+    ]
+  },
+  "schema_version": 1
+}
