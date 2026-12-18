@@ -16,8 +16,8 @@ import Foundation.Rung2_Matter_3D.LivingLocalizedCurvatureYukawaGreenAndOpticalM
 # Module 108 — Unpinned Two-Body Living Attraction, Weak Equivalence Principle (WEP)
 # Dichotomy, & Screened-vs-Conserved-Budget Massless Limit + Anti-Collapse Core Barrier
 
-Closes Pinned Living-Gravity Open Target 1 (`Rung 2.13`, `EXP-LP-108`) and establishes the
-formal mathematical architecture for Open Target 2 (`Rung 2.14`) directly on top of Rung-0
+Formalizes the Lean 4 backbone for Pinned Living-Gravity Open Target 1 (`Rung 2.13`, `EXP-LP-108`)
+and the finite-graph algebraic foundation for Open Target 2 (`Rung 2.14`) directly on top of Rung-0
 `SubstrateSpec` (`CliffordCLR`) and Module 107's finite-graph living M-matrix bowl:
 
 1. **Part 1 (`living_two_body_variational_binding_reciprocity_and_attraction_law`,
@@ -758,9 +758,10 @@ theorem screening_spinodal_dichotomy_conserved_budget_massless_and_core_barrier_
       L.IsSymm →
       (∀ v, 0 ≤ dotProduct v (L.mulVec v)) →
       (∀ v, IsZeroMean v → v ≠ 0 → 0 < dotProduct v (L.mulVec v)) →
-      0 < m_sq → s ≠ 0 →
+      0 < m_sq → s ≠ 0 → IsZeroMean u₀ →
       L.mulVec u₀ = s →
       (m_sq • (1 : Matrix ι ι ℝ) + L).mulVec u_m = s →
+      (∀ v₀ : ι → ℝ, IsZeroMean v₀ → L.mulVec v₀ = s → v₀ = u₀) ∧
       dotProduct s u₀ - dotProduct s u_m =
         dotProduct (u₀ - u_m) (L.mulVec (u₀ - u_m)) + m_sq * dotProduct u_m u_m ∧
       dotProduct s u₀ - dotProduct s u_m = m_sq * dotProduct u₀ u_m ∧
@@ -783,7 +784,19 @@ theorem screening_spinodal_dichotomy_conserved_budget_massless_and_core_barrier_
     · dsimp only [m_sq, χ_unif]; field_simp [hp₁.ne', hδ.ne']
     · intro δ₂ hδ₂ hlt
       exact one_div_lt_one_div_of_lt hδ₂ hlt
-  · intro L s u₀ u_m m_sq hLsym hLpsd _hLfied hm hs hu₀ hu_m
+  · intro L s u₀ u_m m_sq hLsym hLpsd hLfied hm hs hzm_u₀ hu₀ hu_m
+    have huniq : ∀ v₀ : ι → ℝ, IsZeroMean v₀ → L.mulVec v₀ = s → v₀ = u₀ := by
+      intro v₀ hzm_v₀ hv₀
+      by_contra hne
+      have hdiff_ne : v₀ - u₀ ≠ 0 := sub_ne_zero.mpr hne
+      have hdiff_zm : IsZeroMean (v₀ - u₀) := by
+        simp only [IsZeroMean, Pi.sub_apply, Finset.sum_sub_distrib]
+        rw [hzm_v₀, hzm_u₀, sub_self]
+      have hLdiff : L.mulVec (v₀ - u₀) = 0 := by
+        rw [Matrix.mulVec_sub, hv₀, hu₀, sub_self]
+      have hpos := hLfied (v₀ - u₀) hdiff_zm hdiff_ne
+      rw [hLdiff, dotProduct_zero] at hpos
+      exact lt_irrefl 0 hpos
     have hLe : L.mulVec (u₀ - u_m) = m_sq • u_m := by
       rw [Matrix.mulVec_sub, hu₀]
       have h1 : m_sq • u_m + L.mulVec u_m = s := by
@@ -822,7 +835,7 @@ theorem screening_spinodal_dichotomy_conserved_budget_massless_and_core_barrier_
       have h1 := hLpsd (u₀ - u_m)
       have h2 := mul_pos hm hnorm_pos
       linarith [hid1]
-    exact ⟨hid1, hid2, hstrict⟩
+    exact ⟨huniq, hid1, hid2, hstrict⟩
   · intro f P S u Δ_core hP hdom hzero hcore hΔ
     exact exterior_core_clamped_maximum_principle hP hdom hzero hcore hΔ
 
@@ -986,7 +999,7 @@ theorem canonical_living_two_body_wep_and_massless_bridge
         μ₁ μ₂ m₀ (Kq 1) (Kq 2 - Kq 1) hμ₁ hμ₂ hm₀ hKmid hKgrad
       exact ⟨hmix.2.2.1, hmix.2.2.2.2⟩
   · intro m_sq hm u_m
-    obtain ⟨hLsym, _, _, hLpsd, hLfied, _, hLdip, hnorm⟩ := threeShellLaplacian_props
+    obtain ⟨hLsym, _, _, hLpsd, hLfied, hzm_dip, hLdip, hnorm⟩ := threeShellLaplacian_props
     have hsolve : (m_sq • (1 : Matrix (Fin 3) (Fin 3) ℝ) + threeShellLaplacian).mulVec u_m =
         dipoleSource3 := by
       dsimp only [u_m]
@@ -1005,7 +1018,7 @@ theorem canonical_living_two_body_wep_and_massless_bridge
       simp [dipoleSource3] at this
     have hstrict := (screening_spinodal_dichotomy_conserved_budget_massless_and_core_barrier_law.2.1
       threeShellLaplacian dipoleSource3 dipoleSource3 u_m m_sq
-      hLsym hLpsd hLfied hm hdip_ne hLdip hsolve).2.2
+      hLsym hLpsd hLfied hm hdip_ne hzm_dip hLdip hsolve).2.2.2
     exact ⟨hsolve, hdot, hstrict⟩
   · intro u Δ_core hΔ hu0 hzero
     have hPnn : ∀ i j : Fin 3, 0 ≤ ((3 / 4 : ℝ) • threeShellT) i j := by
@@ -1102,7 +1115,7 @@ def node_canonical_living_two_body_wep_and_massless_bridge : NodeMeta :=
     imports := [
       "IMPORTED: Mod62.{SubstrateSpec}, Mod76.{alignedCliffordCLR_U1}, Mod107.{threeShellT, threeShellG_half, threeShellG_threeQ, coreSource3, outerSource3, canonical_living_three_shell_spatial_bowl_and_optical_bridge}, Part1.{twoBodyBindingEnergy}, Part2.{restFreeFallAccel, eotvosParam}, Part3.{exterior_core_clamped_maximum_principle}",
       "MODEL: 3-shell reflecting living CliffordCLR chain at cubic r = 6, vacuum c_inf = 5/6 (matching S.K_4D), feedback rho in {1/2, 3/4}, and coupled 3-node Laplacian L_3 = 2(I - threeShellT) on dipole source s_dip = (1, 0, -1)",
-      "SCOPE: wires Rung-0 SubstrateSpec S (S.r_4D = 5) directly to (1) exact living two-body binding hierarchy V_int(3/4) = -36/55 < V_int(1/2) = -2/15 < 0 vs exact 0 on disjoint Local-CLR; (2) living 3-shell equilibria K_threeQ with nonlinear super-additive midpoint deepening and exact WEP universality (eta = 0) across geometric species vs strictly positive Eotvos violation (eta > 0) for bare-mass-admixed probes in the exact same living bowl; (3) exact conserved-budget massless deepening 2 > 2/(1 + m^2) on L_3 for all m^2 > 0; and (4) strict core-clamped exterior anti-collapse barrier u_1, u_2 < Delta_core. HARD BOUNDARY (eft_interface_bridged): constructive 3-shell EFT interface bridge; live 3D unpinned wavepacket two-body attraction, WEP species tests, and conserved-budget 1/r scaling are audited empirically in EXP-LP-108"
+      "SCOPE: wires Rung-0 SubstrateSpec S (S.r_4D = 5) directly to (1) exact living two-body binding hierarchy V_int(3/4) = -36/55 < V_int(1/2) = -2/15 < 0 vs exact 0 on disjoint Local-CLR; (2) living 3-shell equilibria K_threeQ with nonlinear super-additive midpoint deepening and exact WEP universality (eta = 0) across geometric species vs strictly positive Eotvos violation (eta > 0) for bare-mass-admixed probes in the exact same living bowl; (3) exact conserved-budget massless deepening 2 > 2/(1 + m^2) on L_3 for all m^2 > 0; and (4) strict core-clamped exterior anti-collapse barrier u_1, u_2 < Delta_core. HARD BOUNDARY (eft_interface_bridged): constructive 3-shell EFT interface bridge; live 3D unpinned wavepacket two-body attraction, continuing-CLR Galileo WEP tests, and conserved-budget sub-fold anti-collapse rescue + potential deepening are audited empirically in EXP-LP-108, while continuum 1/r radial scaling and massless horizon trapping remain reserved for Rung 2.14 (EXP-LP-109)"
     ],
     title := "PART 4A (MOD 108) — `.rooted` 3-SHELL LIVING TWO-BODY, WEP & MASSLESS-LAPLACIAN BRIDGE (`eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingTwoBodyAttractionEquivalencePrincipleAndMasslessLimit.lean (Module 108, Part 4)" }
