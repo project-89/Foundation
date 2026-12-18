@@ -1928,7 +1928,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 2592,
+  "event_count": 2597,
   "living_mind_intake_record_count": 3,
   "packets": [
     {
@@ -2233,6 +2233,17 @@
       "prerequisites": [],
       "priority": "P0",
       "stage": "proposed",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
+      "id": "OPS-OPEN-RESEARCH",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "scout",
       "work_kind": "operations"
     },
     {

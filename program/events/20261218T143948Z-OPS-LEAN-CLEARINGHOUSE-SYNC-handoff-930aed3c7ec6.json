@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-18T14:39:48.870531Z",
+  "branch": "release/open-foundation-20261218",
+  "commit": "6d25db7b6a0a459fc17999c73cdb9a96a6262b09",
+  "content_sha256": "930aed3c7ec6199b49e8b71b549ceac8d6a584fbeeb3fbf0892419d07a22ea71",
+  "id": "20261218T143948Z-OPS-LEAN-CLEARINGHOUSE-SYNC-handoff-930aed3c7ec6",
+  "kind": "handoff",
+  "packet": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Check the exact public candidate for owner readiness. Require a fresh independent green certification before local cutover and fast-forward publication."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261218T143855Z-lean-steward-ac04b14c",
+    "status": "complete",
+    "summary": "Merge the public main and contributor guide histories with the independently runnable verification tracks and verified Lean library. Refresh the program views from the combined work records.",
+    "validation": [
+      "All 68 local documentation links including 11 anchors verified. Public site and companion links checked without sign-in. Library, registry, bridge reports and track implementation byte-identical to the math-verified 24ef3d367 revision."
+    ]
+  },
+  "schema_version": 1
+}
