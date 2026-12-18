@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-18T21:40:15.310677Z",
+  "branch": "ops/scoped-foundation-certification",
+  "commit": "364f8d9792a0fa31cd71d58bf027901b41a275bb",
+  "content_sha256": "6f7c1b3a68ba667181b5e8ec70b3436f574dcd0efbe4576af0290ac8d4ddcf24",
+  "id": "20261218T214015Z-OPS-LEAN-CLEARINGHOUSE-SYNC-handoff-6f7c1b3a68ba",
+  "kind": "handoff",
+  "packet": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-6.3-astra",
+    "next_actions": [
+      "Retain the prior review records and certify new changes separately."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261218T213928Z-lean-steward-45db7165",
+    "status": "complete",
+    "summary": "Closed the prior release operations record following its completed independent review and cutover.",
+    "validation": [
+      "Checked R8 green attestation digest 9e7d6bd3cd466659b1ffa2d0a04ec3ed26afe2d6d83ed1fb0bab051ffd777209 and matching main commit a96824191."
+    ]
+  },
+  "schema_version": 1
+}
