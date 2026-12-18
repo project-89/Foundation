@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2194,
+  "standalone_mathematics": 2197,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 49,
+  "eft_interface_bridged": 51,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 407,
+  {"total": 412,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 325,
+    "standalone_mathematics": 328,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 49,
+    "eft_interface_bridged": 51,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 407,
+ {"total": 412,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -3308,6 +3308,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingMultiNucleonPlatonicSkyrmionsAndBindingClosure.platonic_point_group_orbit_selection_rules"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 3 (MOD 106) — BOUNDARY-WALL PARITY CONSERVATION/FLIP & `S¹/ℤ₂` HALF-STEP REPRESENTABILITY",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingMultiSliceCurvatureDecompositionAndBoundaryParityLaw.boundary_wall_parity_conservation_flip_and_orbifold_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4 (MOD 106) — `.rooted` 2-NODE LIVING-WALL + BULK FEEDBACK BRIDGE (`eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingMultiSliceCurvatureDecompositionAndBoundaryParityLaw.canonical_living_wall_bulk_two_node_feedback_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 5 (MOD 106) — KERNEL-CERTIFIED PHYSICAL-ALIGNMENT 2-NODE FEEDBACK WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingMultiSliceCurvatureDecompositionAndBoundaryParityLaw.canonical_physical_alignment_two_node_feedback_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 2 (MOD 106) — GENERAL `Fintype` MULTI-SLICE CURVATURE DECOMPOSITION & M-MATRIX GAIN LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingMultiSliceCurvatureDecompositionAndBoundaryParityLaw.finite_multislice_living_curvature_decomposition_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 1 (MOD 106) — 2-NODE COUPLED LIVING CURVATURE DECOMPOSITION (`L/W/B/T`) & GAIN MONOTONICITY",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingMultiSliceCurvatureDecompositionAndBoundaryParityLaw.two_node_living_curvature_decomposition_and_gain_monotonicity_law"},
    {"uses_typed_bridge": true,
     "total_conjuncts": 3,
     "title":
@@ -6059,12 +6119,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 325,
+   "standalone_mathematics": 328,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 49,
+   "eft_interface_bridged": 51,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -6402,7 +6462,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3347,
+ "node_count": 3352,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6638,6 +6698,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingMultiNucleonPlatonicSkyrmionsAndBindingClosure.canonical_living_multi_nucleon_substrate_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4 (MOD 106) — `.rooted` 2-NODE LIVING-WALL + BULK FEEDBACK BRIDGE (`eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingMultiSliceCurvatureDecompositionAndBoundaryParityLaw.canonical_living_wall_bulk_two_node_feedback_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 5 (MOD 106) — KERNEL-CERTIFIED PHYSICAL-ALIGNMENT 2-NODE FEEDBACK WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingMultiSliceCurvatureDecompositionAndBoundaryParityLaw.canonical_physical_alignment_two_node_feedback_witness"},
   {"total_conjuncts": 3,
    "title":
    "PART 5 (MOD 97) — STRICTLY IRREDUCIBLE `LivingOSFermionicAtomicBridgePackage` SUBSTRATE BRIDGE & DUAL NO-GO SYNTHESIS (`.rooted`, `eft_interface_bridged`)",
