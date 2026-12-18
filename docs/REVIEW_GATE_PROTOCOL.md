@@ -177,6 +177,15 @@ Reconnect to the same session to collect the result. Never launch a second
 controller for the candidate. Only the controller's green attestation permits
 cutover.
 
+When an agent launches the terminal, check who owns its lifetime. Some hosts
+reap detached children when the launching task finishes. Keep the independent
+review task active through the wrapper's exit and the final attestation. A
+successful terminal launch or smoke check gives no assurance that the cache
+copy or review finished. During preflight there may be no fuse yet. Check the
+terminal, the controller process and the shared lock together. The diagnostic
+lease alone can outlive the process. Preserve an interrupted checkout and its
+logs even if the interruption happened before the fuse was written.
+
 Record the session name, review ID, output directory and exit-file path before
 launch. If the client stops, check the original session and the controller PID
 from the fuse together with `review-status`. A missing exit file alone cannot
