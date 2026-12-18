@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2200,
+  "standalone_mathematics": 2203,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 53,
+  "eft_interface_bridged": 55,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 417,
+  {"total": 422,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 331,
+    "standalone_mathematics": 334,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 53,
+    "eft_interface_bridged": 55,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 417,
+ {"total": 422,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -3608,6 +3608,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingStiefelManifoldPeriodicTableAndCouplingAtlas.variational_nuclear_to_atomic_error_propagation_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4A (MOD 108) — `.rooted` 3-SHELL LIVING TWO-BODY, WEP & MASSLESS-LAPLACIAN BRIDGE (`eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingTwoBodyAttractionEquivalencePrincipleAndMasslessLimit.canonical_living_two_body_wep_and_massless_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 108) — NON-VACUOUS LIVING TWO-BODY & WEP WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingTwoBodyAttractionEquivalencePrincipleAndMasslessLimit.canonical_living_two_body_wep_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 1 (MOD 108) — LIVING TWO-BODY VARIATIONAL BINDING, RECIPROCITY & ALL-ORDERS ENVELOPE ATTRACTION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingTwoBodyAttractionEquivalencePrincipleAndMasslessLimit.living_two_body_variational_binding_reciprocity_and_attraction_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 3 (MOD 108) — SCREENING-VS-SPINODAL TRADEOFF, CONSERVED-BUDGET MASSLESS LAPLACIAN & CORE BARRIER",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingTwoBodyAttractionEquivalencePrincipleAndMasslessLimit.screening_spinodal_dichotomy_conserved_budget_massless_and_core_barrier_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 2 (MOD 108) — WEAK EQUIVALENCE PRINCIPLE UNIVERSALITY & BARE-MASS EÖTVÖS DICHOTOMY",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingTwoBodyAttractionEquivalencePrincipleAndMasslessLimit.weak_equivalence_principle_geometric_universality_and_eotvos_dichotomy"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 4,
     "title":
@@ -6179,12 +6239,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 331,
+   "standalone_mathematics": 334,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 53,
+   "eft_interface_bridged": 55,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -6522,7 +6582,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3357,
+ "node_count": 3362,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6830,6 +6890,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingStiefelManifoldPeriodicTableAndCouplingAtlas.canonical_living_atomic_stiefel_substrate_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4A (MOD 108) — `.rooted` 3-SHELL LIVING TWO-BODY, WEP & MASSLESS-LAPLACIAN BRIDGE (`eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingTwoBodyAttractionEquivalencePrincipleAndMasslessLimit.canonical_living_two_body_wep_and_massless_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 108) — NON-VACUOUS LIVING TWO-BODY & WEP WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingTwoBodyAttractionEquivalencePrincipleAndMasslessLimit.canonical_living_two_body_wep_witness"},
   {"total_conjuncts": 11,
    "title":
    "PART 3 (MOD 88) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `LivingU1SequesteredVacuumPackage` MASTER BRIDGE (`.rooted`, `eft_interface_bridged`)",

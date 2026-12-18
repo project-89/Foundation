@@ -171,6 +171,19 @@ so you know the exact baselines and controls.
      4. **Standard Model supertrace $\mathrm{Str}[1] = -62$ & gauge-coupling split** —
         closing matter-content cancellation and electroweak/strong coupling
         splitting from first principles without retired rep-split shortcuts.
+     5. **Pinned Living-Gravity Open Targets (`Rung 2.13–2.15`, post-`Module 107` / `EXP-LP-107A/B` Lean Audit):**
+        While the formal Lean 4 spine (`3,357` nodes across `607` files) already
+        certifies continuum linearized Einstein/Bianchi/PPN $\gamma = +1$
+        (`Module 37`), Regge–Schläfli & $SL(2,\mathbb{C}) \twoheadrightarrow SO^+(1,3)$
+        (`Module 38` + `Module 46` Bridge 7), Lieb–Robinson light cones
+        (`Module 39` + `Module 46` Bridge 6), rooted `Coherence Capital` BH
+        entropy and unitary Page curves (`Modules 51–52`), and living 3D
+        localized curvature bowls + wave refraction/Shapiro delay
+        (`Module 107` + `EXP-LP-107A/B`), three core living-lattice gravity
+        targets remain explicitly pinned (mirrored in [`ROADMAP_BEGINNING_TO_MIND.md`](ROADMAP_BEGINNING_TO_MIND.md)):
+        - **Target 1 (`Rung 2.13`, `Module 108` + `EXP-LP-108`) — Unpinned Dynamical Two-Body Attraction & Weak Equivalence Principle (WEP):** currently `0` Lean theorems across the repository; prove and simulate unpinned mobile matter pulling unpinned mobile matter via a shared living `CliffordCLR` bowl and verify WEP universality across geometric species vs. bare-mass Eötvös violation.
+        - **Target 2 (`Rung 2.14`, `Module 109` + `EXP-LP-109`) — Protected Massless Long-Range $1/r$ Reach & Stable Localized One-Way Horizon Without Global Vacuum Collapse:** resolve local living-CLR Yukawa screening vs. spinodal global $K \to 0$ collapse via conserved Coherence-Budget / shift-symmetric zero-mode protection and localized core saturation.
+        - **Target 3 (`Rung 2.15`, `Module 110` + `EXP-LP-110`) — Living-Lattice Bridge to Shear-Free Fluid Spin-2 Tensor Gravity & Dynamical PPN $\gamma = +1$:** connect live 3D curved wave dynamics past `Module 47`'s fixed-grid solid-shear obstruction into dynamically remeshed/fluid tensor modes generating equal time+space curvature ($\Psi = \Phi$, $2\times$ lensing) and massless $h_+/h_\times$ gravitational waves dynamically from living `CliffordCLR`.
    - *Tier A hardware & Tier B observational frontiers:*
      - **Tier A:** physically fabricate and bench-test the 4 watertight
        3D-printable Zero-Kleinman analog-GR acoustic metamaterial `.STL` models
