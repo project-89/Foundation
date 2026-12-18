@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-EXP-LP-110 R2 — Rung 2.15A (Target 3A — Formal & Coupled Fluid-EFT + Living-Bath Verification):
+EXP-LP-110 R2b — Rung 2.15A (Target 3A — Formal & Coupled Fluid-EFT + Living-Bath Verification):
 Living-Lattice Coupled Fluid Spin-2 Tensor Gravity, Exact vDVZ Discontinuity,
 True Outgoing Deflection Angle & Fixed-Receiver Shapiro Arrival Delay Past Closest Approach,
 Non-Truncated 3D Quadrupole Polarization Transport with Nonzero-Trace Flanagan-Hughes TT Extraction,
@@ -38,22 +38,24 @@ R1 locked receipt preserved intact at `results/exp_lp110_r1_results.json`):
     epochs x 6 sweeps), measuring exact Module 47 Bessel Coherence Capital F_Bessel(K) = <K R_0(K)>,
     gated by explicit stationarity convergence (< 3% late-warmup drift) PLUS a factorial K_init-
     invariance check (K_init = 1.35 vs 1.80 at beta=0.7765 converging to the same stationary F_WARM).
-  - P1-4 (D2 True Outgoing Deflection Angle & Fixed-Receiver Shapiro Arrival Delay Past Closest Approach):
+  - P1-4 (D2 True Outgoing Deflection Angle & Common Fixed-Receiver Shapiro Arrival Delay Past Closest Approach):
     Upgraded to L = 32 with the optical wavepacket launched at x_0 = -6.0 and propagated ALL THE WAY
-    PAST closest approach (x = 0) to x_f ~ +6.0, measuring (i) true outgoing asymptotic deflection
-    angle theta_defl = atan2(v_y_out, v_x_out) after x = +3.0, AND (ii) true fixed-receiver Shapiro
-    arrival-time delay Delta_t_Shapiro = t_cross(x = +4.5) - t_cross_Frozen(x = +4.5) (Will Sec. 4.1).
+    PAST closest approach (x = 0) to x_f ~ +5.5, measuring using the common source-centered physical
+    centroid cx directly (closing Astra R2 receiver-offset P1): (i) true outgoing asymptotic deflection
+    angle theta_defl = atan2(v_y_out, v_x_out) over cx in [+2.0, +5.0], AND (ii) true common-receiver
+    Shapiro arrival-time delay Delta_t_Shapiro = t_cross(cx = +4.0) - t_cross_Frozen(cx = +4.0) (Will Sec. 4.1).
   - P1-5 (D1 Synchronized Bath Histories, True d omega / d k Group Velocity, Shear-Derived m_solid^2,
-    & Exact Taylor Energy Factor):
+    & Exact Taylor Energy Lower Bounds):
     Synchronizes identical paired live bath history across all wavevectors k_n (n = 0..3), computes
     true physical group velocity d omega / d k (differentiating wrt k, not 2 sin(k/2)), derives
     m_solid^2 directly from the measured star shear modulus (2 dE_solid_hp / eps^2) / (8 K_vac)
-    (and identically m_fluid^2 = 0 from measured dE_fluid_hp), and states exact Taylor energy bounds
-    (1/2) Q_fixed = 32 J_0 eps^2 (h_+) and 64 J_0 eps^2 (h_x) matching Module 47's E''(0) = Q_fixed.
+    (and identically m_fluid^2 = 0 from measured dE_fluid_hp), and states exact Module 47 NNN Taylor
+    lower bounds (1/2) Q_fixed >= 32 J_0 eps^2 (h_+) and >= 64 J_0 eps^2 (h_x) matching Module 47's
+    E''(0) = Q_fixed (with unrelaxed 4-NN + 6-NNN cross shear having total leading coefficient 96 J_0 eps^2).
 
 Preregistered Primary Hypotheses (`n = 16` independent blocks, exact one-sided sign test + Holm-Bonferroni
-at `alpha = 0.05`; virgin Philox namespaces: `0x215B` confirmatory R2 vs `0x215F` pilot R2, strictly
-disjoint from R1 `0x215A / 0x215E` and all prior rungs `107A..109`):
+at `alpha = 0.05`; virgin Philox namespaces: `0x215C` confirmatory R2b vs `0x215F` pilot, strictly
+disjoint from R1 `0x215A / 0x215E`, R2a `0x215B`, and all prior rungs `107A..109`):
   - H1: Module 47 Star Shear Energy (32/64 J_0 eps^2) vs Analytic Remeshing & Synchronized-Bath Gapless vs Shear-Derived Gapped Spin-2 Dispersion
   - H2: Dynamical Zero-IC PPN gamma=+1 vs vDVZ (gamma=1/2) & Scalar (gamma=0): True Outgoing Deflection Angle & Fixed-Receiver Shapiro Arrival Delay Past Closest Approach
   - H3: Non-Truncated 3D Spin-2 Transport, Nonzero-Trace Flanagan-Hughes P_TT Extraction, & Unconfounded Stationary Thermal Planck Breathing
@@ -95,8 +97,8 @@ OUT_FIG = FIGURES_DIR / "fig132_exp_lp110_3d_living_fluid_spin2_gravity_and_ppn_
 
 MAX_WORKERS = 8
 
-# Strictly disjoint R2 Philox namespaces (R1 was 0x215A/0x215E; prior rungs 0x212B..0x214F)
-PHILOX_110_R2_CONFIRMATORY_NS = 0x215B
+# Strictly disjoint R2b Philox namespace (R1 was 0x215A/0x215E, R2a was 0x215B, pilot 0x215F; prior rungs 0x212B..0x214F)
+PHILOX_110_R2_CONFIRMATORY_NS = 0x215C
 PHILOX_110_R2_PILOT_NS = 0x215F
 
 N_BLOCKS_DEFAULT = 16
@@ -960,11 +962,12 @@ int run_d2_adm_probe_3d(int L, const double *I_site, const double *J6_base, cons
     double H0 = fcc_hamiltonian_3d(L, phi, pmom, I_site, J6, m0_sq, N2, x_ref, y_ref, z_ref, &cx0, &cy0, &cz0, NULL, NULL);
     double W_metric = 0.0;
 
-    /* Trajectory tracking relative to source at x = 0 (packet starts at x_origin_rel = -6.0) */
-    double prev_t = 0.0, prev_x = x_origin_rel;
+    /* Common source-centered physical coordinate cx directly (closing Astra R2 receiver-offset P1!) */
+    (void)x_origin_rel;
+    double prev_t = 0.0, prev_x = cx0;
     double t_cross = -1.0;
     int crossed = 0;
-    /* Ordinary least-squares accumulators for outgoing (t, x(t), y(t)) past x_out_min */
+    /* Ordinary least-squares accumulators for outgoing (t, cx(t), cy(t)) past x_out_min */
     double sum_1 = 0.0, sum_t = 0.0, sum_tt = 0.0, sum_x = 0.0, sum_tx = 0.0, sum_y = 0.0, sum_ty = 0.0;
 
     fcc_force_3d(L, phi, I_site, J6, m0_sq, N2, force);
@@ -990,10 +993,8 @@ int run_d2_adm_probe_3d(int L, const double *I_site, const double *J6_base, cons
         if (sample_every > 0 && (((st + 1) % sample_every) == 0 || st == n_steps - 1)) {
             double t_now = (double)(st + 1) * dt;
             double cx = 0.0, cy = 0.0, cz = 0.0;
-            /* Use instantaneous x_ref updated gently? Wait: packet travels from x=-6 to x=+6 on L=32 ->
-               with x_ref = source center (c = 16.0), packet stays in [-6, +6] << +-16 (10 sites from seam!). */
             fcc_hamiltonian_3d(L, phi, pmom, I_site, J6, m0_sq, N2, x_ref, y_ref, z_ref, &cx, &cy, &cz, NULL, NULL);
-            double x_abs = x_origin_rel + (cx - cx0);
+            double x_abs = cx;
             if (!crossed && prev_x < x_rec_target && x_abs >= x_rec_target) {
                 double frac = (x_rec_target - prev_x) / (x_abs - prev_x + 1e-30);
                 t_cross = prev_t + frac * (t_now - prev_t);
@@ -1023,7 +1024,7 @@ int run_d2_adm_probe_3d(int L, const double *I_site, const double *J6_base, cons
     out_stats[3] = work_err;
     out_stats[4] = t_cross;
     out_stats[5] = theta_out;
-    out_stats[6] = x_origin_rel + (cxf - cx0); /* final x relative to mass at x=0 */
+    out_stats[6] = cxf; /* common source-centered final x relative to mass at x=0 */
     out_stats[7] = live_bath_on ? (bath.total_dK_abs / (double)(bath.updates > 0 ? bath.updates : 1)) : 0.0;
     out_stats[8] = sum_1; /* number of outgoing samples in fit window */
 
@@ -2168,7 +2169,7 @@ def make_figure(res: dict[str, Any]) -> None:
     ax.grid(True, axis="y"); ax.legend(fontsize=7.8, loc="upper right")
 
     fig.suptitle(
-        "EXP-LP-110 R2 (Rung 2.15A / Target 3A) — Coupled Fluid Spin-2 Gravity, True Outgoing PPN $\\gamma=+1$, & Stationary Living Breathing",
+        "EXP-LP-110 R2b (Rung 2.15A / Target 3A) — Coupled Fluid Spin-2 Gravity, True Outgoing PPN $\\gamma=+1$, & Stationary Living Breathing",
         fontsize=12.2, fontweight="bold", y=0.985,
     )
     plt.tight_layout(rect=[0, 0, 1, 0.955])
@@ -2218,7 +2219,7 @@ def verify_from_saved_json(json_path: Path, expected_sha_path: Path | None = Non
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="EXP-LP-110 R2 (Rung 2.15A / Target 3A)")
+    parser = argparse.ArgumentParser(description="EXP-LP-110 R2b (Rung 2.15A / Target 3A)")
     parser.add_argument("--pilot", action="store_true", help="Run pilot calibration (n=4, ns=0x215F)")
     parser.add_argument("--allow-dirty", action="store_true", help="Allow dirty git tree (pilot only)")
     parser.add_argument("--blocks", type=int, default=None, help="Override block count")
@@ -2253,10 +2254,10 @@ def main() -> None:
                 k = make_philox_key(ns, p_id, blk, arm)
                 used_keys.add(k)
                 key_total += 1
-    prior_ns = {0x212C, 0x212B, 0x213A, 0x213B, 0x214A, 0x214B, 0x214D, 0x214E, 0x214F, 0x215A, 0x215E}
+    prior_ns = {0x212C, 0x212B, 0x213A, 0x213B, 0x214A, 0x214B, 0x214D, 0x214E, 0x214F, 0x215A, 0x215B, 0x215E}
     g1_pass = (len(used_keys) == key_total and ns not in prior_ns and (is_pilot or not ginfo["git_dirty"]))
 
-    print(f"=== EXP-LP-110 R2 ({'PILOT' if is_pilot else 'CONFIRMATORY'}, n={n_blocks}, ns=0x{ns:04X}) ===", flush=True)
+    print(f"=== EXP-LP-110 R2b ({'PILOT' if is_pilot else 'CONFIRMATORY'}, n={n_blocks}, ns=0x{ns:04X}) ===", flush=True)
     print(f"Git HEAD: {ginfo['git_head']} (dirty={ginfo['git_dirty']})", flush=True)
 
     d0 = run_d0_mpmath_audit()
@@ -2355,11 +2356,12 @@ def main() -> None:
     }
 
     payload: dict[str, Any] = {
-        "experiment": "EXP-LP-110-R2",
+        "experiment": "EXP-LP-110-R2b",
         "rung": "2.15A",
         "target": "Pinned Living-Gravity Target 3A — Formal & Coupled Fluid Spin-2 EFT + Living-Bath Verification (Target 3B Microscopic Emergence Explicitly Open)",
         "mode": "pilot" if is_pilot else "confirmatory",
         "archived_r1_receipt": "experiments/lattice_physics/results/exp_lp110_r1_results.json",
+        "archived_r2a_receipt": "experiments/lattice_physics/results/exp_lp110_r2a_results.json",
         "provenance": {
             "git_head": ginfo["git_head"],
             "git_dirty": ginfo["git_dirty"],
@@ -2384,7 +2386,7 @@ def main() -> None:
             "d4_L": D4_L, "d4_h_amp": D4_H_AMP, "d4_scalar_psi": D4_SCALAR_PSI, "d4_dt": D4_DT,
         },
         "scope_boundary": {
-            "certified_target_3a": "Lean 4 Module 110 linearized fluid-EFT uniqueness/vDVZ/6-NNN-FCC/Planck-breathing spine + EXP-LP-110 R2 verification of zero-IC dynamical PPN gamma=+1 (true outgoing deflection angle & fixed-receiver Shapiro arrival delay past closest approach), non-truncated 3D spin-2 transport with nonzero-trace Flanagan-Hughes P_TT extraction, unconfounded stationary living thermal Planck-stiffness amplification (h ~ 1/F_lat), and 3D one-way directional LIGO optical transport analogue on a live dK/dt != 0 bath.",
+            "certified_target_3a": "Lean 4 Module 110 linearized fluid-EFT uniqueness/vDVZ/6-NNN-FCC/Planck-breathing spine + EXP-LP-110 R2b verification of zero-IC dynamical PPN gamma=+1 (true outgoing deflection angle & common fixed-receiver Shapiro arrival delay past closest approach), non-truncated 3D spin-2 transport with nonzero-trace Flanagan-Hughes P_TT extraction, unconfounded stationary living thermal Planck-stiffness amplification (h ~ 1/F_lat), and 3D one-way directional LIGO optical transport analogue on a live dK/dt != 0 bath.",
             "open_target_3b": "Microscopic dynamical emergence of fluid remeshing zero modes, equal spatial/temporal curvature (Psi = Phi), and massless spin-2 wave equations directly from microscopic CliffordCLR without prescribing linearized fluid-EFT equations remains HONESTLY OPEN (confirmed transparently by built-in Static-Bath vs. Living-Bath causal-isolation ablations in D2 and D4).",
             "outside_scope": "Full nonlinear strong-field Einstein field equations G_{mu nu} = 8 pi G T_{mu nu} (binary black-hole mergers), reflective Michelson phase interferometry, and non-perturbative 4D CDT continuum limits.",
         },
