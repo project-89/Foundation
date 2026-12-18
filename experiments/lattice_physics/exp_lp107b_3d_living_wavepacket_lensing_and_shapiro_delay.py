@@ -383,10 +383,14 @@ static void advance_live_clr_epoch(int L, double beta, double K_inf, double c_in
     }
 }
 
-/* Exact O_h cubic projection of L^3 x 3 edge depression field dK[L^3 * 3] into out[L^3 * 3] */
-static void project_oh_3d(int L, const double *in, double *out) {
+/* Exact O_h cubic projection of L^3 x 3 edge depression field dK[L^3 * 3] into out[L^3 * 3].
+   Spatial lookup maps dst coordinate c[p[i]] -> src_i, so dst bond direction d maps to src_d = inv_perms[p][d]! */
+void project_oh_3d(int L, const double *in, double *out) {
     static const int perms[6][3] = {
         {0, 1, 2}, {0, 2, 1}, {1, 0, 2}, {1, 2, 0}, {2, 0, 1}, {2, 1, 0}
+    };
+    static const int inv_perms[6][3] = {
+        {0, 1, 2}, {0, 2, 1}, {1, 0, 2}, {2, 0, 1}, {1, 2, 0}, {2, 1, 0}
     };
     int Nb = 3 * L * L * L;
     memset(out, 0, (size_t)Nb * sizeof(double));
@@ -405,7 +409,7 @@ static void project_oh_3d(int L, const double *in, double *out) {
                                     int rz = sz ? ((d == 2) ? (L - 1 - z) : ((L - z) % L)) : z;
                                     int c[3] = {rx, ry, rz};
                                     int src_x = c[p0], src_y = c[p1], src_z = c[p2];
-                                    int src_d = perms[p][d];
+                                    int src_d = inv_perms[p][d];
                                     int src_s = (src_x * L + src_y) * L + src_z;
                                     out[3 * dst_s + d] += in[3 * src_s + src_d];
                                 }
@@ -1093,6 +1097,9 @@ def get_c_lib():
     ci = ctypes.c_int
     cd = ctypes.c_double
 
+    lib.project_oh_3d.argtypes = [ci, dp, dp]
+    lib.project_oh_3d.restype = None
+
     lib.run_quarter_verlet.argtypes = [
         ci, ci, ci, dp, dp, dp, dp, dp, cd, cd, ci, ci, ip,
         dp, dp, dp, dp, dp, dp, dp, dp, dp,
@@ -1488,6 +1495,54 @@ def run_part_b0_fixtures(in_107a_json: Path, in_107a_npz: Path, clean_tree: bool
     born_syn_dT_err = abs(born_t["dT_born"] - dT_nl_t) / max(abs(dT_nl_t), 1e-12)
     born_syn_da_err = abs(born_t["dalpha_born"] - da_nl_t) / max(abs(da_nl_t), 1e-12)
 
+    # Exact C99 O_h projection verification against Python reference on:
+    # (a) centered 6-bond source star (MUST preserve star identically with zero exterior leak!),
+    # (b) random L=8 3D edge field vs reference Python O_h projection,
+    # (c) actual native L=24 near raw mean map vs stored 107A O_h-projected map in NPZ.
+    def _ref_py_oh(field: np.ndarray, L_r: int) -> np.ndarray:
+        arr = field.reshape(L_r, L_r, L_r, 3)
+        idx_n = (L_r - np.arange(L_r)) % L_r
+        idx_n1 = (L_r - 1 - np.arange(L_r)) % L_r
+        acc = np.zeros_like(arr)
+        for p in ((0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)):
+            ap = np.transpose(arr, (p[0], p[1], p[2], 3))[:, :, :, list(p)]
+            for sx in (0, 1):
+                for sy in (0, 1):
+                    for sz in (0, 1):
+                        out = np.empty_like(ap)
+                        for d in range(3):
+                            sl = ap[:, :, :, d]
+                            if sx:
+                                sl = np.take(sl, idx_n1 if d == 0 else idx_n, axis=0)
+                            if sy:
+                                sl = np.take(sl, idx_n1 if d == 1 else idx_n, axis=1)
+                            if sz:
+                                sl = np.take(sl, idx_n1 if d == 2 else idx_n, axis=2)
+                            out[:, :, :, d] = sl
+                        acc += out
+        return (acc / 48.0).reshape(-1)
+
+    L_oh = 8
+    star8 = np.ascontiguousarray(make_star_mask(L_oh, 1.0), dtype=np.float64)
+    star8_c = np.zeros_like(star8)
+    lib.project_oh_3d(L_oh, star8.ctypes.data_as(dp), star8_c.ctypes.data_as(dp))
+    c_oh_star_err = float(np.max(np.abs(star8_c - star8)))
+
+    rng_oh = np.random.default_rng(107002)
+    rand8 = np.ascontiguousarray(rng_oh.standard_normal(3 * L_oh**3), dtype=np.float64)
+    rand8_c = np.zeros_like(rand8)
+    lib.project_oh_3d(L_oh, rand8.ctypes.data_as(dp), rand8_c.ctypes.data_as(dp))
+    c_oh_vs_py_rand_err = float(np.max(np.abs(rand8_c - _ref_py_oh(rand8, L_oh))))
+
+    c_oh_vs_107a_npz_err = 0.0
+    if in_107a_npz.exists():
+        npz_chk = np.load(in_107a_npz)
+        raw24 = np.ascontiguousarray(npz_chk["L24_near_chA_h0p001_dK_mean_raw"].reshape(-1), dtype=np.float64)
+        sym24_ref = npz_chk["L24_near_chA_h0p001_dK_mean_sym"].reshape(-1)
+        sym24_c = np.zeros_like(raw24)
+        lib.project_oh_3d(24, raw24.ctypes.data_as(dp), sym24_c.ctypes.data_as(dp))
+        c_oh_vs_107a_npz_err = float(np.max(np.abs(sym24_c - sym24_ref)))
+
     ns_disjoint = bool(PHILOX_107B_NAMESPACE not in (0x107A, 0x212C))
     g1_fix_ok = bool(ok_107a_json and ok_107a_npz and replay_exact and ns_disjoint and len(mod107_sha) == 64)
     g1_ok = bool(g1_fix_ok and clean_tree)
@@ -1498,10 +1553,12 @@ def run_part_b0_fixtures(in_107a_json: Path, in_107a_npz: Path, clean_tree: bool
         and local_vs_frozen_full_err < 1e-15
         and full_vs_quarter_err < 1e-15
         and born_syn_dT_err < 0.02 and born_syn_da_err < 0.02
+        and c_oh_star_err < 1e-15 and c_oh_vs_py_rand_err < 1e-15 and c_oh_vs_107a_npz_err < 1e-15
     )
     print(f"[B0] done in {time.perf_counter()-t0:.2f}s | G1={g1_ok} (clean={clean_tree}, fix={g1_fix_ok}) G2={g2_ok} | "
           f"focus={verlet_focus_rel_err:.2e} par={max(par_froz,par_loc,par_bowl):.2e} srcE={max(src_froz,src_loc,src_bowl):.2e} "
-          f"loc_vs_froz={local_vs_frozen_full_err:.2e} fq={full_vs_quarter_err:.2e} born_syn=({born_syn_dT_err*100:.3f}%,{born_syn_da_err*100:.3f}%)",
+          f"loc_vs_froz={local_vs_frozen_full_err:.2e} fq={full_vs_quarter_err:.2e} oh_c=({c_oh_star_err:.1e},{c_oh_vs_py_rand_err:.1e},{c_oh_vs_107a_npz_err:.1e}) "
+          f"born_syn=({born_syn_dT_err*100:.3f}%,{born_syn_da_err*100:.3f}%)",
           flush=True)
     return {
         "elapsed_s": time.perf_counter() - t0,
@@ -1516,6 +1573,9 @@ def run_part_b0_fixtures(in_107a_json: Path, in_107a_npz: Path, clean_tree: bool
         "max_source_bond_energy": max(src_froz, src_loc, src_bowl),
         "local_clr_core_vs_frozen_full_err": local_vs_frozen_full_err,
         "full_vs_quarter_bowl_err": full_vs_quarter_err,
+        "c_oh_star_preserve_err": c_oh_star_err,
+        "c_oh_vs_python_rand_err": c_oh_vs_py_rand_err,
+        "c_oh_vs_107a_npz_err": c_oh_vs_107a_npz_err,
         "deterministic_replay_bit_exact": replay_exact,
         "synthetic_born_vs_nonlinear_dT_rel_err": born_syn_dT_err,
         "synthetic_born_vs_nonlinear_dalpha_rel_err": born_syn_da_err,
