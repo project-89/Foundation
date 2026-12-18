@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-18T21:08:50.523184Z",
+  "branch": "docs/foundation-research-map",
+  "commit": "0d477191b5f6b2208b9a73c1b89167b730d05017",
+  "content_sha256": "c69333be45d081a3dfc5fe96047533e18f9de19b8ad87002dd74658da96f7d9f",
+  "id": "20261218T210850Z-OPS-RESEARCH-MAP-handoff-c69333be45d0",
+  "kind": "handoff",
+  "packet": "OPS-RESEARCH-MAP",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-6.3-astra",
+    "next_actions": [
+      "Prepare independent integration review of the research map and discovery tools. Update the parent handbook link alongside a future pin advance."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261218T210725Z-lean-steward-34038272",
+    "status": "complete",
+    "summary": "Isolated the moved-guide agent test from an unrelated submitted infrastructure reservation in its disposable clone. Added claim diagnostics.",
+    "validation": [
+      "The four reservation, scope and identity tests passed. Production work records and resource limits remain byte-identical to main. The agent workflow uses an isolated hash-locked environment."
+    ]
+  },
+  "schema_version": 1
+}
