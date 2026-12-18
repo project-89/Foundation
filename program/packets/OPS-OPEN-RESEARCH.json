@@ -1,0 +1,53 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [],
+  "claim_ids": [
+    "OPS-CONTROL-INTEGRITY"
+  ],
+  "history": [
+    {
+      "actor": "foundation-intake-author",
+      "at": "2026-12-17T22:24:48.514676Z",
+      "event_id": "20261217T222448Z-OPS-OPEN-RESEARCH-decision-a67310756928",
+      "initial": true,
+      "reason": "Explain the Foundation research mission, scope of the evidence and paths for open collaboration while preserving the historical record.",
+      "stage": "scout"
+    }
+  ],
+  "id": "OPS-OPEN-RESEARCH",
+  "lane": "operations",
+  "next_action": "Prepare the public README and participation guide on a local branch and check links and examples before integration.",
+  "objective": "Explain the Foundation research mission, scope of the evidence and paths for open collaboration while preserving the historical record.",
+  "prerequisites": [],
+  "priority": "P0",
+  "roles": {
+    "author": "lean-steward",
+    "integrator": "lean-steward",
+    "orchestrator": "michael",
+    "referee": "fresh-open-research-referee",
+    "scout": "lean-steward"
+  },
+  "stage": "scout",
+  "success_criteria": [
+    "Explain the hypothesis separately from the formal and empirical evidence and give reproducible starting points.",
+    "Provide direct contribution routes for people and agents. Preserve original research, licenses, history and release authority."
+  ],
+  "title": "Foundation public research introduction and contribution guide",
+  "work_kind": "operations",
+  "write_scope": [
+    "CONTRIBUTING.md",
+    "README.md",
+    "docs/referee_transcripts/OPEN_RESEARCH.md",
+    "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+    "generated/living_mind_inventory.json",
+    "generated/living_mind_status.md",
+    "generated/program_graph.json",
+    "generated/program_status.md",
+    "program/events/*-OPS-INTAKE-handoff-*.json",
+    "program/events/*-OPS-OPEN-RESEARCH-*.json",
+    "program/events/20261217T222448Z-OPS-OPEN-RESEARCH-decision-a67310756928.json",
+    "program/packets/OPS-OPEN-RESEARCH.json"
+  ]
+}
