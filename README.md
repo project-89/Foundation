@@ -4,9 +4,9 @@
 
 Foundation is the mathematical backbone and open laboratory of [Coherence Lattice](https://coherence.greenloom.org/). We study networks of oscillators whose connections change as they interact. An experience can end, the oscillators can fall quiet, and the pattern of connections can still change how the network responds next time. We want to know when that trace becomes useful knowledge, when it disappears, and what it costs to keep.
 
-**[3,637 machine-checked results in Lean 4](generated/registry.yaml)** underpin the search. A result about a single connection can become a premise in a proof about a whole network. Lean checks each inference, so researchers working on memory, geometry or molecular structure can see exactly which assumptions they share and where their models diverge.
+The [Lean 4 library](generated/registry.yaml) contains **3,637 machine-checked proofs**. A result about a single connection can become a premise in a proof about a whole network. Lean checks each inference, so researchers working on memory, geometry or molecular structure can see exactly which assumptions they share and where their models diverge.
 
-The [experimental record](experiments/README.md) is the other reason this repository is large. We keep the questions, runnable models, comparisons, raw results, independent reviews and failed attempts together. You can follow an idea from its first equation to the experiment that made us reconsider it.
+The [experimental record](experiments/README.md) shows what happened when we put those ideas to the test. We keep the questions, runnable models, comparisons, raw results, independent reviews and failed attempts together. You can follow an idea from its first equation to the experiment that made us reconsider it.
 
 [Explore the experiments](#explore-the-experiments) · [Check a proof](#check-a-proof) · [Run a learning experiment](#teach-an-oscillator-network) · [Open problems](OPEN_PROBLEMS.md) · [Contribute](CONTRIBUTING.md)
 
@@ -131,4 +131,4 @@ guide quotes a different total.
 
 Bring a proof, a failed reproduction, a question or a clearer explanation. [Open an issue](https://github.com/project-89/Foundation/issues/new) or [submit a change](CONTRIBUTING.md). To find collaborators across projects, visit [Coherence Lattice](https://coherence.greenloom.org/contribute/).
 
-[Research methods](docs/METHODOLOGY.md) · [Stewardship](docs/governance/STEWARDSHIP.md) · [Agent guide](AGENTS.md) · [Licenses](LICENSE) · [Cite Foundation](CITATION.cff)
+[Mission](https://coherence.greenloom.org/mission/) · [Research methods](docs/METHODOLOGY.md) · [Stewardship](docs/governance/STEWARDSHIP.md) · [Agent guide](AGENTS.md) · [Licenses](LICENSE) · [Cite Foundation](CITATION.cff)

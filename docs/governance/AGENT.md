@@ -27,7 +27,7 @@ relevant scientific controls here rather than loading every historical scar.*
 > distilled *judgment* (recurring traps, synthesis insights, roadmap, how to work with Michael). The
 > facts live in `git HEAD` + `generated/` + `program/`; that letter preserves judgment across contexts.
 
-> **→ Then run `./foundationctl status` and `./foundationctl sessions`.** `STATE.md` is the compact
+> **→ Then run `./foundationctl status` and `./foundationctl sessions`.** [The archived state](../archive/STATE.md) is the compact
 > scientific synthesis; `program/` is the machine-checked claim/work/architecture graph; chat sessions
 > are never the only copy of a decision. Before writing, claim one packet and a non-overlapping path
 > lease from a branch/worktree. Full protocol: [`program/README.md`](../../program/README.md).
@@ -226,8 +226,8 @@ Authoritative sources, in order. **When prose and the compiler disagree, the com
    one expensive certification attempt.
 2. Read **`generated/registry.yaml`**, `generated/program_status.md`, and the assigned packet/claims.
    These are the compiled proof ledger and machine-checked work graph.
-3. For Living Mind work, read **`LIVING_MIND.md`** and follow its authority
-   order. Read **`STATE.md`** only as dated synthesis, never as authority over
+3. For Living Mind work, read [Living Mind](../research/LIVING_MIND.md) and follow its authority
+   order. Read [the July synthesis](../archive/STATE.md) only as dated synthesis, never as authority over
    machine records.
 4. **`docs/COHERENCE_FIRST_FOUNDATION.md`** — the axiomatic spine (two primitives, the substrate axioms,
    the one proven law, the constant-to-rung map, the epistemic ledger). If you read one theory file, this.
@@ -304,12 +304,9 @@ Thermal-MC vs Kuramoto/PLM regime (K_bulk≈2.1 not 1.6 — a category error tha
 
 ## §6. Kernel state + methodology verdict (verify against disk)
 
-> **Historical snapshot note (2026-12-05):** The `189`-node breakdown below is
-> preserved verbatim from the July 2026 reconciliation arc; live compiled status
-> (currently **3,022 nodes** = 3,021 `proven` + 1 `.assumed` `K_BKT`, zero
-> `sorry`, rung-clean) lives in [`generated/registry.yaml`](../../generated/registry.yaml).
-> To regenerate views at 3,000+ nodes, run the compiled native binary
-> `lake --no-cache exe gen_views` rather than interpreted `lake env lean --run`.
+> This section preserves the July 2026 reconciliation. For current counts,
+> assumptions and axiom dependencies, see the [compiled registry](../../generated/registry.yaml).
+> Regenerate it with the native command `lake --no-cache exe gen_views`.
 
 **KERNEL (July 2026 baseline):** **189 nodes**, `node_count: 189`, allowlist
 `{propext, Classical.choice, Quot.sound}` (some nodes use a 2-axiom subset — legal), **no `sorry`**,
