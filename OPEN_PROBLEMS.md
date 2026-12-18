@@ -180,7 +180,7 @@ so you know the exact baselines and controls.
        (`0.61–0.63` `E=12, N=0` cosmic birefringence). Both positive
        constructions and sharp no-go theorems are welcome.
 
-2. **Candidate Dynamical Markers on Scaled Oscillator Substrates (`STEWARDSHIP.md`, untested hypothesis).**
+2. **Candidate Dynamical Markers on Scaled Oscillator Substrates ([stewardship](docs/governance/STEWARDSHIP.md), untested hypothesis).**
    Once scaled continuous organisms exist, implement passive, non-invasive
    instruments measuring candidate shape/trajectory observables—loop closure,
    holonomy/curvature, proximity to structural transitions, and causal

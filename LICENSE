@@ -31,7 +31,7 @@ matching rule below wins:
 4. **Executable code, simulations, certificates, tests, and tooling — `AGPL-3.0-only`**
    ([`LICENSES/AGPL-3.0-only.txt`](LICENSES/AGPL-3.0-only.txt)):
    - All executable source code and scripts (`*.py`, `*.rs`, `*.sh`, `*.js`,
-     `requirements-certs.txt`, `foundationctl`, `researchctl`, `governancectl`,
+     `certs/requirements-certs.txt`, `foundationctl`, `researchctl`, `governancectl`,
      `foundation-hermes-adapter`) across `experiments/`, `certs/`, `ci/`,
      `tests/`, `.claude/`, `.github/`, and any scripts under `docs/` or `papers/`.
 
@@ -66,4 +66,4 @@ that you have the right to contribute it.
 ## Third-Party Dependencies
 
 External dependencies (Lean 4 and Mathlib pinned in `lake-manifest.json`,
-Python packages in `requirements-certs.txt`) remain under their own licenses.
+Python packages in `certs/requirements-certs.txt`) remain under their own licenses.

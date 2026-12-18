@@ -25,10 +25,10 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: requirements-certs.txt
+          cache-dependency-path: certs/requirements-certs.txt
 
       - name: Install certificate runtime
-        run: python -m pip install --requirement requirements-certs.txt
+        run: python -m pip install --requirement certs/requirements-certs.txt
 
       - name: Install Lean toolchain
         run: |

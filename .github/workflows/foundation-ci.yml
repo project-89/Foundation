@@ -62,7 +62,7 @@ jobs:
 
       - name: Install certificate runtime
         if: matrix.track == 'living-mind' || matrix.track == 'integration'
-        run: python -m pip install --requirement requirements-certs.txt
+        run: python -m pip install --requirement certs/requirements-certs.txt
 
       - name: Install Lean toolchain
         if: matrix.track == 'math' || matrix.track == 'integration'

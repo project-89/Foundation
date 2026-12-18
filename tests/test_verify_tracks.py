@@ -125,9 +125,9 @@ class VerificationTracks(unittest.TestCase):
             self.assertNotIn("run_exact_python", " ".join(command))
             self.assertNotIn("ci/run_living_mind_unittest.py", command)
         workflow = (ROOT / ".github/workflows/foundation-ci.yml").read_text()
-        self.assertNotIn("cache-dependency-path: requirements-certs.txt", workflow)
+        self.assertNotIn("cache-dependency-path: certs/requirements-certs.txt", workflow)
         self.assertIn("if: matrix.track == 'living-mind' || matrix.track == 'integration'\n"
-                      "        run: python -m pip install --requirement requirements-certs.txt", workflow)
+                      "        run: python -m pip install --requirement certs/requirements-certs.txt", workflow)
 
     def test_failed_cache_stops_before_build(self):
         with mock.patch.object(tracks.subprocess, "run") as run:

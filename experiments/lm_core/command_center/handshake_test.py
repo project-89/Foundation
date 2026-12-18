@@ -122,7 +122,7 @@ async def handshake(launcher: Path, exercise_broker: bool) -> dict[str, object]:
                 if formal_check_result.is_error:
                     raise RuntimeError("formal_candidate_check failed across MCP")
                 formal_check = structured_result(formal_check_result)
-                path_text = "LIVING_MIND.md"
+                path_text = "docs/research/LIVING_MIND.md"
                 read_result = await session.call_tool(
                     "source_read",
                     {"path": path_text, "start_line": 1, "end_line": 1000},

@@ -6126,7 +6126,7 @@ def living_mind_work_registry_validation_errors(
                     errors.append(f"{work_label}.{field}: {exc}")
         if packet is not None:
             for scope in write_scopes:
-                if not packet_scope_allows(scope, packet.get("write_scope", [])):
+                if not packet_scope_allows(LM_RELOCATED_FILES.get(scope, scope), packet.get("write_scope", [])):
                     errors.append(f"{work_label}: write scope {scope!r} escapes packet {packet_id}")
         for control_path in LM_BROKER_RELEASE_PATHS:
             if control_path not in write_scopes:
@@ -7059,7 +7059,7 @@ def living_mind_formal_submission_binding_errors(
                 ):
                     errors.append(f"{event_label}: historical formal work authority mismatch")
                 else:
-                    candidate_scopes = living_mind_worker_write_scope(historical_work)
+                    candidate_scopes = living_mind_worker_write_scope(historical_work, historical=True)
                     prefixes = raw_profile["candidate_prefixes"]
                     suffix = raw_profile["candidate_suffix"]
                     if any(
@@ -8419,7 +8419,7 @@ def living_mind_formal_frontier(context: dict[str, Any]) -> dict[str, Any]:
 RENDER_AUTHORITY_PATHS = (
     "Foundation",
     "Foundation.lean",
-    "LIVING_MIND.md",
+    "docs/research/LIVING_MIND.md",
     "ci/check.sh",
     "experiments/lm_core",
     "foundationctl",
@@ -8844,7 +8844,7 @@ def _living_mind_inventory(
         categories.setdefault(path_text, set()).add(category)
 
     for path_text in (
-        "LIVING_MIND.md",
+        "docs/research/LIVING_MIND.md",
         "foundationctl",
         "ci/check.sh",
         "tests/test_foundationctl.py",
@@ -9669,7 +9669,24 @@ def scopes_overlap(left: str, right: str) -> bool:
     return left == right or left.startswith(right + "/") or right.startswith(left + "/")
 
 
-def living_mind_worker_write_scope(work: dict[str, Any]) -> list[str]:
+# The immutable work registry and old release receipts name the original paths.
+# Translate only exact document names when deriving current access. Never rewrite
+# requests, committed handles, or a directory prefix supplied by a worker.
+LM_RELOCATED_FILES = {
+    "AGENT.md": "docs/governance/AGENT.md",
+    "LIVING_MIND.md": "docs/research/LIVING_MIND.md",
+    "requirements-certs.txt": "certs/requirements-certs.txt",
+}
+
+
+def living_mind_source_scopes(work: dict[str, Any]) -> list[str]:
+    return [LM_RELOCATED_FILES.get(scope, scope)
+            for scope in work.get("read_scope", []) + work.get("write_scope", [])]
+
+
+def living_mind_worker_write_scope(
+    work: dict[str, Any], *, historical: bool = False
+) -> list[str]:
     """Project a worker's source lease from the immutable historical scope.
 
     Work records continue to name the journal destinations required for a
@@ -9677,6 +9694,8 @@ def living_mind_worker_write_scope(work: dict[str, Any]) -> list[str]:
     worker session, and are removed without rewriting historical records.
     """
     scopes = [checked_living_mind_scope(value) for value in work.get("write_scope", [])]
+    if not historical:
+        scopes = [LM_RELOCATED_FILES.get(scope, scope) for scope in scopes]
     # Intake remains in the session lease so the broker can publish it, while
     # living_mind_worker_reserved_path() independently forbids worker patches
     # anywhere under program/living_mind.  Release paths are removed because
@@ -10676,8 +10695,8 @@ def living_mind_work_context(
         ],
     }
     input_paths = {
-        "AGENT.md",
-        "LIVING_MIND.md",
+        "docs/governance/AGENT.md",
+        "docs/research/LIVING_MIND.md",
         "experiments/lm_core/mechanisms.json",
         "experiments/lm_core/command_center/mcp_server.py",
         "experiments/lm_core/command_center/PHASE3_EXECUTION_SCHEDULING_CONTRACT_2026-08-10.md",
@@ -11299,6 +11318,12 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
             if isinstance(authority_commit, str) and commit_exists(authority_commit)
             else None
         )
+        # Validate each reservation against the names at its authority commit.
+        old_layout = (
+            isinstance(source_packet, dict)
+            and "LIVING_MIND.md" in source_packet.get("write_scope", [])
+        )
+        release_scopes = living_mind_worker_write_scope(pre_work, historical=old_layout)
         try:
             claim_started = parse_time(pre_claim["started_at"])
             claim_ended = parse_time(response["ended_at"])
@@ -11395,7 +11420,7 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
             or pre_claim.get("expires_at") != source_session.get("expires_at")
             or any(
                 not session_covers(source_session, scoped_path)
-                for scoped_path in living_mind_worker_write_scope(pre_work)
+                for scoped_path in release_scopes
             )
             or event.get("branch") != source_session.get("branch")
             or not base_ancestor
@@ -11423,7 +11448,7 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
                     pre_claim.get("resource_class")
                     != pre_work.get("resource_class")
                     or pre_claim.get("worker_write_scope")
-                    != living_mind_worker_write_scope(pre_work)
+                    != release_scopes
                     or context_bundle.get("worker_write_scope")
                     != pre_claim.get("worker_write_scope")
                 )
@@ -12426,9 +12451,7 @@ def build_living_mind_intake_record(
     if proposal.get("provenance_label") not in LM_INTAKE_PROVENANCE_LABELS:
         raise ProgramError("intake proposal has an unsupported provenance_label")
     source_path = checked_living_mind_scope(str(proposal.get("source_path", "")))
-    if not work_scope_allows(
-        source_path, work.get("read_scope", []) + work.get("write_scope", [])
-    ):
+    if not work_scope_allows(source_path, living_mind_source_scopes(work)):
         raise ProgramError("intake source is outside the registered work scope")
     if any(
         source_path == owned_path or source_path.startswith(f"{owned_path}/")
@@ -13695,7 +13718,7 @@ def living_mind_source_read(
     else:
         assert path_text is not None
         path_text = checked_living_mind_scope(path_text)
-        if not work_scope_allows(path_text, work.get("read_scope", []) + work.get("write_scope", [])):
+        if not work_scope_allows(path_text, living_mind_source_scopes(work)):
             raise ProgramError(f"source path is outside work scope: {path_text}")
         path = unaliased_worktree_path(path_text)
         if not path.is_file():
@@ -13755,7 +13778,7 @@ def living_mind_source_search(
         raise ProgramError("search query contains control characters")
     if not 1 <= max_results <= 500:
         raise ProgramError("max_results must be in [1, 500]")
-    scopes = work.get("read_scope", []) + work.get("write_scope", [])
+    scopes = living_mind_source_scopes(work)
     if path_text is not None:
         path_text = checked_living_mind_scope(path_text)
         if not work_scope_allows(path_text, scopes):
@@ -14382,7 +14405,7 @@ def durable_formal_request_authority_errors(
     ):
         errors.append("historical formal work authority mismatch")
     else:
-        candidate_scopes = living_mind_worker_write_scope(historical_work)
+        candidate_scopes = living_mind_worker_write_scope(historical_work, historical=True)
         prefixes = raw_profile["candidate_prefixes"]
         suffix = raw_profile["candidate_suffix"]
         if any(

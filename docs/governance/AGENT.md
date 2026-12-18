@@ -1,10 +1,10 @@
 # AGENT.md — Operating Protocol for the Coherence-First Foundation
 
-> Start with [AGENTS.md](AGENTS.md) for the shared standards and working commands.
-> Search the [experiment registry](experiments/registry.json) using the
-> [experiment guide](experiments/README.md). This handbook preserves historical
+> Start with [AGENTS.md](../../AGENTS.md) for the shared standards and working commands.
+> Search the [experiment registry](../../experiments/registry.json) using the
+> [experiment guide](../../experiments/README.md). This handbook preserves historical
 > baselines, including the July ledger in §6. Consult the
-> [compiled registry](generated/registry.yaml) for current formal counts.
+> [compiled registry](../../generated/registry.yaml) for current formal counts.
 
 *This is the full Foundation governance and scientific-method checklist. Read it
 in full for authority, formal-registry, evidence-promotion, or control-plane
@@ -12,25 +12,25 @@ work. For one ordinary toy, engineering, or focused formal experiment, read the
 routing block below and follow the shorter Research agent guide; consult the
 relevant scientific controls here rather than loading every historical scar.*
 
-> **Living Mind work has one doorway:** read [`LIVING_MIND.md`](LIVING_MIND.md)
+> **Living Mind work has one doorway:** read [`LIVING_MIND.md`](../research/LIVING_MIND.md)
 > before searching, designing, or reporting. It routes each question to its
 > authoritative machine source and to the all-ref discovery audit. A negative
 > search of one checkout is not a Foundation-wide finding.
 
 > **Ordinary experiments have a shorter doorway:** read
-> [`experiments/lm_core/RESEARCH_AGENT_GUIDE.md`](experiments/lm_core/RESEARCH_AGENT_GUIDE.md)
+> [`experiments/lm_core/RESEARCH_AGENT_GUIDE.md`](../../experiments/lm_core/RESEARCH_AGENT_GUIDE.md)
 > and use `researchctl`. Toy, engineering, and focused formal work do not require
 > studying activation recovery, the legacy MCP broker, or authority-epoch design.
 > Those are control-plane maintenance concerns, not experiment prerequisites.
 
-> **→ Then read [`docs/HANDOFF_JUDGMENT_2026-07-06.md`](docs/HANDOFF_JUDGMENT_2026-07-06.md)** — the
+> **→ Then read [`docs/HANDOFF_JUDGMENT_2026-07-06.md`](../HANDOFF_JUDGMENT_2026-07-06.md)** — the
 > distilled *judgment* (recurring traps, synthesis insights, roadmap, how to work with Michael). The
 > facts live in `git HEAD` + `generated/` + `program/`; that letter preserves judgment across contexts.
 
 > **→ Then run `./foundationctl status` and `./foundationctl sessions`.** `STATE.md` is the compact
 > scientific synthesis; `program/` is the machine-checked claim/work/architecture graph; chat sessions
 > are never the only copy of a decision. Before writing, claim one packet and a non-overlapping path
-> lease from a branch/worktree. Full protocol: [`program/README.md`](program/README.md).
+> lease from a branch/worktree. Full protocol: [`program/README.md`](../../program/README.md).
 
 ---
 
@@ -221,7 +221,7 @@ Authoritative sources, in order. **When prose and the compiler disagree, the com
 
 1. Run **`./foundationctl check --strict`**, `status`, and `sessions`; inspect exact `git HEAD`.
    Final integration review must use the fused detached transaction in
-   [`docs/REVIEW_GATE_PROTOCOL.md`](docs/REVIEW_GATE_PROTOCOL.md). Never rerun
+   [`docs/REVIEW_GATE_PROTOCOL.md`](../REVIEW_GATE_PROTOCOL.md). Never rerun
    `ci/check.sh` by hand until it turns green: one review id and candidate get
    one expensive certification attempt.
 2. Read **`generated/registry.yaml`**, `generated/program_status.md`, and the assigned packet/claims.
@@ -307,7 +307,7 @@ Thermal-MC vs Kuramoto/PLM regime (K_bulk≈2.1 not 1.6 — a category error tha
 > **Historical snapshot note (2026-12-05):** The `189`-node breakdown below is
 > preserved verbatim from the July 2026 reconciliation arc; live compiled status
 > (currently **3,022 nodes** = 3,021 `proven` + 1 `.assumed` `K_BKT`, zero
-> `sorry`, rung-clean) lives in [`generated/registry.yaml`](generated/registry.yaml).
+> `sorry`, rung-clean) lives in [`generated/registry.yaml`](../../generated/registry.yaml).
 > To regenerate views at 3,000+ nodes, run the compiled native binary
 > `lake --no-cache exe gen_views` rather than interpreted `lake env lean --run`.
 

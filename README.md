@@ -77,8 +77,8 @@ A result that changes our minds is worth preserving. In [study d313](experiments
 
 | Question | Where to look |
 | --- | --- |
-| What follows from the equations? | [Lean library](Foundation.lean) · [Clifford formulation](Foundation/Rung0_Substrate/CliffordMotherPrimitive.lean) · [Architecture](ARCHITECTURE.md) |
-| What can an organism learn? | [Living Mind](LIVING_MIND.md) · [Results and failures](experiments/lm_core/organism/RESULTS.md) · [Experiments](experiments/README.md) |
+| What follows from the equations? | [Lean library](Foundation.lean) · [Clifford formulation](Foundation/Rung0_Substrate/CliffordMotherPrimitive.lean) · [Architecture](docs/architecture/ARCHITECTURE.md) |
+| What can an organism learn? | [Living Mind](docs/research/LIVING_MIND.md) · [Results and failures](experiments/lm_core/organism/RESULTS.md) · [Experiments](experiments/README.md) |
 | How far do the models reach in physics? | [Lattice physics](experiments/lattice_physics/README.md) · [A geometry theorem](Foundation/Rung2_Matter_3D/LivingStiefelManifoldPeriodicTableAndCouplingAtlas.lean) · [Its separate simulation](experiments/lattice_physics/exp_lp095_periodic_table_stiefel_settling.py) · [Recorded output](experiments/lattice_physics/results/exp_lp095_results.json) |
 | What changed, and why? | [Research decisions](program/events/) · [Work in progress](generated/program_status.md) · [Corrections](docs/ERRATA_2026-07-09.md) · [Document index](docs/INDEX.md) |
 
@@ -88,13 +88,13 @@ A result that changes our minds is worth preserving. In [study d313](experiments
 
 | If you want to… | Start here |
 | --- | --- |
-| Understand the research direction | [Vision](VISION.md) · [Roadmap](ROADMAP_BEGINNING_TO_MIND.md) · [Open problems](OPEN_PROBLEMS.md) |
+| Understand the research direction | [Vision](VISION.md) · [Roadmap](docs/roadmap/ROADMAP_BEGINNING_TO_MIND.md) · [Open problems](OPEN_PROBLEMS.md) |
 | See what is established today | [Proof registry](generated/registry.yaml) · [Program status](generated/program_status.md) · [Living Mind status](generated/living_mind_status.md) |
 | Find a study, control or failed run | [Search experiments](experiments/README.md#search-the-registry) · [Experiment registry](experiments/registry.json) · [Agent guide](AGENTS.md) |
 | Reproduce or challenge a result | [Experiments](experiments/README.md) · [Numerical checks](certs/) · [Papers](papers/) · [Contributing](CONTRIBUTING.md) |
 | Follow a review | [Research decisions](program/events/) · [Review collections](docs/reviews/) · [Wave 30 transcripts](reviews/) |
 
-The [June scaffold ledger](SCAFFOLD_STATUS.md) and [July synthesis](STATE.md)
+The [June scaffold ledger](docs/archive/SCAFFOLD_STATUS.md) and [July synthesis](docs/archive/STATE.md)
 are historical snapshots from 2026. Older research records link to these paths.
 For current counts, use the generated reports above, including when an older
 guide quotes a different total.
@@ -103,4 +103,4 @@ guide quotes a different total.
 
 Bring a proof, a failed reproduction, a question or a clearer explanation. [Open an issue](https://github.com/project-89/Foundation/issues/new) or [submit a change](CONTRIBUTING.md). To find collaborators across projects, visit [Coherence Lattice](https://coherence.greenloom.org/contribute/).
 
-[Research methods](docs/METHODOLOGY.md) · [Stewardship](STEWARDSHIP.md) · [Agent guide](AGENTS.md) · [Licenses](LICENSE) · [Cite Foundation](CITATION.cff)
+[Research methods](docs/METHODOLOGY.md) · [Stewardship](docs/governance/STEWARDSHIP.md) · [Agent guide](AGENTS.md) · [Licenses](LICENSE) · [Cite Foundation](CITATION.cff)

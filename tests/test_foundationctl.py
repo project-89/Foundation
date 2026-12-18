@@ -3235,6 +3235,25 @@ class ProgramValidationTests(unittest.TestCase):
                     CTL._validated_release_work_reservations(home), []
                 )
 
+    def test_relocated_research_guides_preserve_exact_worker_scope(self):
+        work = {
+            "read_scope": ["AGENT.md", "requirements-certs.txt", "other/AGENT.md"],
+            "write_scope": ["LIVING_MIND.md"],
+        }
+        original = copy.deepcopy(work)
+        live = CTL.living_mind_source_scopes(work)
+        self.assertEqual(live, [
+            "docs/governance/AGENT.md", "certs/requirements-certs.txt",
+            "other/AGENT.md", "docs/research/LIVING_MIND.md",
+        ])
+        writes = CTL.living_mind_worker_write_scope(work)
+        self.assertEqual(writes, ["docs/research/LIVING_MIND.md"])
+        for other in ("LIVING_MIND.md", "docs/research/other.md", "docs/governance/AGENT.md"):
+            self.assertFalse(CTL.work_scope_allows(other, writes))
+        self.assertEqual(CTL.living_mind_worker_write_scope(work, historical=True),
+                         ["LIVING_MIND.md"])
+        self.assertEqual(work, original)
+
     def test_real_frozen_release_bus_replays_all_cutover_and_42_reservations(self):
         """The exact pre-repair journal remains a permanent compatibility test."""
 
@@ -7497,11 +7516,11 @@ class ProgramValidationTests(unittest.TestCase):
         receipt_id = "future-receipt"
         artifact = {
             "kind": "fixture",
-            "path": "AGENT.md",
+            "path": "docs/governance/AGENT.md",
             "repo": "foundation",
             "status": "present",
-            "sha256": CTL.sha256_file(CTL.ROOT / "AGENT.md"),
-            "bytes": (CTL.ROOT / "AGENT.md").stat().st_size,
+            "sha256": CTL.sha256_file(CTL.ROOT / "docs/governance/AGENT.md"),
+            "bytes": (CTL.ROOT / "docs/governance/AGENT.md").stat().st_size,
             "commit": head,
             "receipt_event_id": receipt_id,
             "gate_role": "freeze_candidate",
@@ -7514,7 +7533,7 @@ class ProgramValidationTests(unittest.TestCase):
             "commit": head,
             "payload": {
                 "kind": "fixture",
-                "path": "AGENT.md",
+                "path": "docs/governance/AGENT.md",
                 "repo": "foundation",
                 "sha256": artifact["sha256"],
                 "bytes": artifact["bytes"],
@@ -7563,9 +7582,9 @@ class ProgramValidationTests(unittest.TestCase):
 
     def test_committed_bytes_are_the_artifact_identity(self):
         head = CTL.run_git("rev-parse", "HEAD")
-        committed = CTL.committed_file_bytes(head, "AGENT.md")
+        committed = CTL.committed_file_bytes(head, "docs/governance/AGENT.md")
         self.assertIsNotNone(committed)
-        self.assertEqual(committed, (ROOT / "AGENT.md").read_bytes())
+        self.assertEqual(committed, (ROOT / "docs/governance/AGENT.md").read_bytes())
 
     def test_parent_mine_root_is_worktree_stable(self):
         self.assertEqual(CTL.primary_worktree_root(), CTL.git_common_dir().parent)
@@ -9104,7 +9123,7 @@ class ProgramValidationTests(unittest.TestCase):
             step = architecture["organs"][0]["experiment_ladder"][0]
             step["status"] = "complete"
             step["evidence_class"] = "machine_checked"
-            step["artifacts"] = ["AGENT.md"]
+            step["artifacts"] = ["docs/governance/AGENT.md"]
 
         rejected("path-only terminal evidence", fake_terminal_path, "closure receipt is not typed")
 
@@ -9329,7 +9348,7 @@ class ProgramValidationTests(unittest.TestCase):
                 packet="FND-LEAN-MIND-BRIDGES",
                 session="session-test",
                 source="source.txt",
-                destination="AGENT.md",
+                destination="docs/governance/AGENT.md",
                 source_snapshot=None,
                 claim="LM-BODY-RECIPROCAL",
                 transformation="object split and re-tier",

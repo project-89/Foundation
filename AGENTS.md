@@ -1,7 +1,7 @@
 # Foundation guide for agents and collaborators
 
 Start here for the mathematics, research records and experiments in Foundation.
-Read the [operating protocol](AGENT.md) for governance, formal verification,
+Read the [operating protocol](docs/governance/AGENT.md) for governance, formal verification,
 evidence promotion and control-plane work. See [Contributing](CONTRIBUTING.md)
 for the public contribution process.
 
@@ -42,9 +42,9 @@ leaves older revisions, other repositories and unindexed file contents open.
 | Who owns a claim or packet? | [Program records and events](program/README.md), [current status](generated/program_status.md) |
 | Which studies failed or were held? | [Organism results](experiments/lm_core/organism/RESULTS.md), [ledger](experiments/lm_core/organism/LEDGER.md), [physics record](experiments/lattice_physics/README.md) |
 | Which Living Mind evidence has credit? | [Work registry](program/living_mind/work_registry.json), [evidence](program/living_mind/evidence.json), [inventory](generated/living_mind_inventory.json), [status](generated/living_mind_status.md) |
-| Where are the numerical checks? | [Certificates](certs/) and [architecture](ARCHITECTURE.md) |
+| Where are the numerical checks? | [Certificates](certs/) and [architecture](docs/architecture/ARCHITECTURE.md) |
 
-For Living Mind, begin with [LIVING_MIND.md](LIVING_MIND.md) and the
+For Living Mind, begin with [LIVING_MIND.md](docs/research/LIVING_MIND.md) and the
 [research agent guide](experiments/lm_core/RESEARCH_AGENT_GUIDE.md).
 Include the [historical all-ref audit](experiments/lm_core/audit/FOUNDATION_LIVING_MIND_ALL_REF_AUDIT_2026-08-06.md)
 in the prior-art sweep. Write the study's `PRIOR_ART.md` before registration.
@@ -59,8 +59,7 @@ controls alongside the living law. Start from [MotherPrimitive](Foundation/Rung0
 and [MotherSpine](Foundation/Rung0_Substrate/MotherSpine.lean). The matrix
 bond energy specializes to the phase model at dimension one and the frame
 model at dimension two. Check the precise hypotheses of each bridge.
-Identify the
-applicable specialization, including transport, `CliffordMotherPrimitive`,
+Identify the applicable specialization, including transport, `CliffordMotherPrimitive`,
 `CliffordCLR` and Coherence Capital where relevant.
 
 Preserve the parent evidence labels exactly. Keep premise, scope, local status
@@ -90,7 +89,7 @@ Follow the parent's research sequence and the applicable local protocol.
 - Work from Foundation's Git root. Check the active branch, status and scope first.
   For managed work, run `./foundationctl check --strict`, `./foundationctl status`
   and `./foundationctl sessions`. Reserve nonoverlapping paths and record a handoff
-  under [the operating protocol](AGENT.md). Keep peer checkouts read-only.
+  under [the operating protocol](docs/governance/AGENT.md). Keep peer checkouts read-only.
 - Route shared mathematical requests and verified proof handoffs through the
   parent's `docs/FOUNDATION_LEAN_CLEARINGHOUSE_PROTOCOL.md`. Keep application
   glue with the domain owner. Keep worktrees outside the parent checkout.
@@ -118,8 +117,8 @@ verify with `./foundationctl render --check`. Integration still requires the
 
 ## Standing rules and known errata
 
-1. **Directive #0 — Symmetric selection budgets & strongest nulls ([`AGENT.md`](AGENT.md) §0):** Never tune a mechanism while holding its control untuned. State every arm's selection budget before running, name and run the strongest plausible null, and preserve negative results, nulls, and refutations on equal footing with positives.
-2. **Verify before asserting ([`AGENT.md`](AGENT.md) §5):** Confirm a file exists and read the actual artifact/data before citing paths, numbers, or claims. Never round `FRONTIER`, `EMPIRICAL`, or `IMPORTED` up to `PROVEN`.
+1. **Directive #0 — Symmetric selection budgets & strongest nulls ([`AGENT.md`](docs/governance/AGENT.md) §0):** Never tune a mechanism while holding its control untuned. State every arm's selection budget before running, name and run the strongest plausible null, and preserve negative results, nulls, and refutations on equal footing with positives.
+2. **Verify before asserting ([`AGENT.md`](docs/governance/AGENT.md) §5):** Confirm a file exists and read the actual artifact/data before citing paths, numbers, or claims. Never round `FRONTIER`, `EMPIRICAL`, or `IMPORTED` up to `PROVEN`.
 3. **Never delete experiments, raw data, or historical archives:** Keep all experiment scripts, raw receipts, negative custody logs, and historical files intact for traceability.
 4. **Zero local-path leaks:** Never commit absolute workstation or home-directory paths into tracked code, docs, or JSON artifacts; always use repository-relative paths.
 5. **Known errata & retired mechanisms (`Tier D`) — inherit, never repeat ([`docs/ERRATA_2026-07-09.md`](docs/ERRATA_2026-07-09.md), [`experiments/lattice_physics/README.md`](experiments/lattice_physics/README.md)):**
@@ -128,12 +127,12 @@ verify with `./foundationctl render --check`. Integration still requires the
    - **Nov 2025 `CGAT` (`Melt=0.33`, hardcoded `[0.72, 0.85]`) is RETIRED** — use zero-free-parameter `Spine.clr` + `Coherence Capital` (or smooth $C^1$ Stuart–Landau poise in Living Mind).
    - `T = 0` Equilibrium Propagation is Scellier–Bengio; our kernel-certified identity (`FiniteTempEP.lean`) is **finite-$T$ Gibbs EP** (conditional on Gibbs settling, not runtime conformance).
    - Separate the three rails and four physics tiers: (i) formal finite-$T$ EP / CLR math, (ii) Resonant Organism / Living Mind empirical capability, and (iii) 3D/4D lattice physics & emergent gravity (Candidate Framework, keeping **Tier A** metamaterials, **Tier B** real astrophysical data, **Tier C** speculative vacuum nulls, and **Tier D** retired paths strictly separated). Evidence for one never grants credit to another.
-6. **Root archive files:** [`STATE.md`](STATE.md) (July 2026 snapshot) and [`SCAFFOLD_STATUS.md`](SCAFFOLD_STATUS.md) (June 2026 honesty ledger) remain in the repository root because `program/` references them. Read them strictly as historical archives, never as live status.
+6. **Historical archives.** [`STATE.md`](docs/archive/STATE.md) (July 2026 snapshot) and [`SCAFFOLD_STATUS.md`](docs/archive/SCAFFOLD_STATUS.md) (June 2026 honesty ledger) live in `docs/archive/`. Older events retain the paths in use at the recorded commit. Read them strictly as historical archives, never as live status.
 
 ---
 
 ## Further reading
 
-- **Overview & Direction:** [`README.md`](README.md) · [`VISION.md`](VISION.md) · [`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md) · [`STEWARDSHIP.md`](STEWARDSHIP.md)
-- **Governance & Judgment:** [`AGENT.md`](AGENT.md) · [`LIVING_MIND.md`](LIVING_MIND.md) · [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`docs/HANDOFF_JUDGMENT_2026-07-06.md`](docs/HANDOFF_JUDGMENT_2026-07-06.md)
+- **Overview & Direction:** [`README.md`](README.md) · [`VISION.md`](VISION.md) · [`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md) · [`STEWARDSHIP.md`](docs/governance/STEWARDSHIP.md)
+- **Governance & Judgment:** [`AGENT.md`](docs/governance/AGENT.md) · [`LIVING_MIND.md`](docs/research/LIVING_MIND.md) · [`ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md) · [`docs/HANDOFF_JUDGMENT_2026-07-06.md`](docs/HANDOFF_JUDGMENT_2026-07-06.md)
 - **Indexes:** [`experiments/README.md`](experiments/README.md) · [`docs/INDEX.md`](docs/INDEX.md) · [`docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md)

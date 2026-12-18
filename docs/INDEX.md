@@ -1,14 +1,9 @@
 # `docs/INDEX.md` — Categorized Index of `foundation/docs/`
 
-> **Authority rule:** `docs/` holds theory spines, blueprints, errata, preregistrations,
-> and adversarial review records — it is **not** a parallel status ledger. Live formal
-> proof status lives in [`../generated/registry.yaml`](../generated/registry.yaml)
-> (**3,022** Lean 4 nodes across **532** files, zero `sorry`), control-plane status in
-> [`../generated/program_status.md`](../generated/program_status.md), and agent
-> orientation in [`../AGENTS.md`](../AGENTS.md).
->
-> All **300 indexed top-level files** (plus this `INDEX.md`) and **14 subdirectories** in `docs/` remain in place so
-> existing citations and `program/` references never break.
+See the [documentation map](README.md) for research, architecture, governance
+and historical archives. Check [compiled declarations](../generated/registry.yaml)
+and [program records](../generated/program_status.md) for current status.
+Agents should start with [AGENTS.md](../AGENTS.md).
 
 ---
 

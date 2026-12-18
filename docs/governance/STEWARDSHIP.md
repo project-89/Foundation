@@ -29,7 +29,7 @@ comes next.
 > Lean library and `program/` claim records.** It has **no** Lean proof node
 > and **no** measurement in this repository. In particular, scale invariance is
 > a *proposed* hypothesis only (`FND-SCALE-SUBSTRATE-INVARIANCE` is `FRONTIER`
-> in [`generated/program_status.md`](generated/program_status.md)).
+> in [`generated/program_status.md`](../../generated/program_status.md)).
 
 We are building toward a continuously coupled, self-timing, multi-sensory
 resonant substrate whose operating dynamics—phase-locked ensembles, slow
@@ -65,7 +65,7 @@ tiny and completely transparent.
    remote network interaction must offer its Corresponding Source to those
    network users. *(Plain limits: AGPL does not govern private internal runs or
    independent clean-room reimplementations of mathematical equations published
-   under `Apache-2.0` or `CC-BY-4.0`; see [`LICENSE`](LICENSE).)* Formal Lean
+   under `Apache-2.0` or `CC-BY-4.0`; see [`LICENSE`](../../LICENSE).)* Formal Lean
    mathematics remains **Apache-2.0** so mathematical laws stay universally
    checkable.
 

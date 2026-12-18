@@ -1,6 +1,6 @@
 # Foundation Research Control Plane
 
-For Living Mind work, [`../LIVING_MIND.md`](../LIVING_MIND.md) is the stable
+For Living Mind work, [`../LIVING_MIND.md`](../docs/research/LIVING_MIND.md) is the stable
 human doorway. The validated records in this directory remain authoritative;
 the doorway only routes readers to them and never duplicates their status.
 
@@ -315,6 +315,6 @@ in that order. For a standalone clone:
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-certs.txt
+.venv/bin/python -m pip install -r certs/requirements-certs.txt
 bash ci/check.sh
 ```

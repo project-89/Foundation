@@ -3,7 +3,7 @@
 *What this research program is trying to discover, stated at full ambition and
 full honesty at the same time. Read [`README.md`](README.md) for current
 verified status, [`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md) for live gaps, and
-[`STEWARDSHIP.md`](STEWARDSHIP.md) for our transparency and welfare commitments.*
+[`STEWARDSHIP.md`](docs/governance/STEWARDSHIP.md) for our transparency and welfare commitments.*
 
 ---
 

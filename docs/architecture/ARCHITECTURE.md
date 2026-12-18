@@ -238,8 +238,8 @@ DAG remains the index.
 the Lean 4 project (`Foundation/`, 532 files, 3,022 registered nodes, zero `sorry`,
 zero custom axioms), generated registry (`generated/registry.yaml`), rung-leak &
 root-flag gates (`Tools/GenViews.lean`), standalone `certs/`, and `program/` control
-graph are all live. See [`README.md`](README.md), [`AGENTS.md`](AGENTS.md), and
-[`generated/program_status.md`](generated/program_status.md) for live status.*
+graph are all live. See [`README.md`](../../README.md), [`AGENTS.md`](../../AGENTS.md), and
+[`generated/program_status.md`](../../generated/program_status.md) for live status.*
 
 - [x] Architecture defined (this doc)
 - [x] Grounding: mathlib-only spine pinned, CI anti-drift design, kernel node Lean statements

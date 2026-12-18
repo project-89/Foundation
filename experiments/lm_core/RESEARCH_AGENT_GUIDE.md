@@ -183,8 +183,8 @@ radius is different.
 
 | Entry point | Read when | Status |
 |---|---|---|
-| [`AGENT.md`](../../AGENT.md) | Starting any Foundation task. | Repository-wide operating rules. |
-| [`LIVING_MIND.md`](../../LIVING_MIND.md) | Locating authoritative Living Mind state and credit. | Canonical human doorway. |
+| [`AGENT.md`](../../docs/governance/AGENT.md) | Starting any Foundation task. | Repository-wide operating rules. |
+| [`LIVING_MIND.md`](../../docs/research/LIVING_MIND.md) | Locating authoritative Living Mind state and credit. | Canonical human doorway. |
 | This guide | Designing or running an ordinary experiment. | Canonical experimental workflow. |
 | `./researchctl intake` | Saving or triaging a research insight before execution scope exists. | Canonical inert research inbox. |
 | [`RESEARCH_RUNTIME.md`](RESEARCH_RUNTIME.md) | Operating details, limits, receipts, and recovery. | Current runtime reference. |

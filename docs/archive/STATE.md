@@ -2,16 +2,9 @@
 
 > **Historical archive note (2026-12-05):** This file preserves the July 2026
 > synthesis snapshot (189 Lean nodes, early `LM-HELLO` and `N2` steering runs)
-> for historical traceability and `program/` reference integrity. For current
-> status (**3,022** Lean nodes across 532 files, `MotherPrimitive`/`MotherSpine`,
-> Resonant Organism results through `DESIGN 11.440` / `d463`, and Lattice
-> Physics `EXP-LP-001`–`045`), start at [`AGENTS.md`](AGENTS.md),
-> [`README.md`](README.md), [`VISION.md`](VISION.md),
-> [`experiments/lm_core/organism/RESULTS.md`](experiments/lm_core/organism/RESULTS.md),
-> [`experiments/lattice_physics/README.md`](experiments/lattice_physics/README.md),
-> [`LIVING_MIND.md`](LIVING_MIND.md), and the auto-generated views in
-> [`generated/`](generated/). The prose below is retained as historical record
-> and never overrides machine records.
+> for historical traceability and `program/` reference integrity. For current status, follow the [agent guide](../../AGENTS.md),
+> the [compiled registry](../../generated/registry.yaml) and the
+> [program records](../../generated/program_status.md).
 
 Last reconciled: 2026-07-17. This is navigational memory, not machine truth.
 When prose disagrees, trust exact `git HEAD`, `generated/registry.yaml`,
@@ -562,7 +555,7 @@ cherry-pick. This hardening is not the final OPS release: the integrated payload
 still needs its immutable manifest, exact full CI and fresh software review.
 
 The original pre-integration Fable bytes are preserved at
-`/Users/parzival/workspace/oneirocom/project89/foundation-recovery/2026-07-11-pre-integration-6ddb7c3/`.
+`foundation-recovery/2026-07-11-pre-integration-6ddb7c3/`.
 Never erase that recovery snapshot while reconciling the primary checkout.
 
 ## Session protocol

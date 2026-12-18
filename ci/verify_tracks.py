@@ -44,7 +44,7 @@ def select(paths):
             selected.update(("governance", "living-mind"))
         elif path.startswith(("program/", "tests/", "generated/program_", "docs/referee_transcripts/")):
             selected.add("governance")
-        elif path.startswith(("experiments/", "certs/")) or path == "LIVING_MIND.md":
+        elif path.startswith(("experiments/", "certs/")) or path == "docs/research/LIVING_MIND.md":
             selected.add("living-mind")
         else:
             # Shared CI, new top-level areas and unknown files fail towards more checks.

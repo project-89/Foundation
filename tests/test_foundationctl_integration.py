@@ -1432,7 +1432,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 repo,
                 "./foundationctl", "record-import",
                 "--packet", "FND-LEAN-MIND-BRIDGES", "--session", session_a,
-                "--source", f"{repo.name}/AGENT.md", "--destination", "AGENT.md",
+                "--source", f"{repo.name}/docs/governance/AGENT.md", "--destination", "docs/governance/AGENT.md",
                 "--transformation", "self import attempt",
             )
             self.assertEqual(self_import.returncode, 2)
@@ -1831,6 +1831,8 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 "isolated disposable fixture exercises the clean-main launch gate",
             ]
             for path in work["write_scope"]:
+                if path == "LIVING_MIND.md":
+                    path = "docs/research/LIVING_MIND.md"
                 start_args.extend(("--path", path))
             session_id = run(repo, *start_args, expect=0).stdout.splitlines()[0]
             context = json.loads(
@@ -1920,7 +1922,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 self.assertIs(broker["formal_check"]["credit"], False)
                 self.assertGreaterEqual(broker["search"]["match_count"], 1)
                 self.assertEqual(
-                    broker["patch"]["targets"], ["LIVING_MIND.md"]
+                    broker["patch"]["targets"], ["docs/research/LIVING_MIND.md"]
                 )
                 released = broker["release"]
             else:

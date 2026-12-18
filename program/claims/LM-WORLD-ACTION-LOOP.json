@@ -16,7 +16,7 @@
   "depends_on": [],
   "formalization": {"lean_decls": [], "certs": []},
   "evidence": [
-    {"kind": "state", "path": "STATE.md", "status": "present"}
+    {"kind": "state", "path": "docs/archive/STATE.md", "status": "present"}
   ],
   "strongest_falsifier": "A replayed observation stream or open-loop policy matches the closed-loop agent, showing that action consequences are not being used.",
   "next_obligation": "Build a two-action environment with frozen transition dynamics, causal action interventions, viability feedback, and open-loop/replay controls."

@@ -33,7 +33,7 @@ Use a POSIX shell and Python 3.11. The README example uses NumPy and Numba. The 
 ```sh
 python3 -m venv .foundation/venv
 . .foundation/venv/bin/activate
-python3 -m pip install -r requirements-certs.txt numba==0.64.0
+python3 -m pip install -r certs/requirements-certs.txt numba==0.64.0
 ```
 
 Run [Teach an oscillator network](README.md#teach-an-oscillator-network). Keep the training and evaluation random streams separate. For a small implementation check, compare the packaged organism with its earlier research implementation.
@@ -67,7 +67,7 @@ During development, build a single module first, for example `lake --no-cache bu
 
 ## Make a fair comparison
 
-Read the [research methodology](docs/METHODOLOGY.md) and [operating protocol](AGENT.md) before designing a new study.
+Read the [research methodology](docs/METHODOLOGY.md) and [operating protocol](docs/governance/AGENT.md) before designing a new study.
 
 1. Name the state, how the bonds change, the quantity being measured and any external work. Label fixed bonds as a frozen control.
 2. Choose the best competing explanation you can find. Give each arm the same tuning budget and access to information. Separate development data from held-out evaluation.
@@ -80,7 +80,7 @@ If you find sensitive material, contact the maintainers privately without postin
 
 Keep each pull request focused. Link the relevant claim, study or theorem, state what changed, list the checks you ran and identify anything you could not verify. Explain which conclusions the evidence supports and where it stops. If an agent helped, describe its contribution and how the result was checked.
 
-**For maintainers and project agents** · Read [AGENTS.md](AGENTS.md), [AGENT.md](AGENT.md) and the [program protocol](program/README.md) before working in a managed checkout. Use the assigned work packet and path lease. For governed Living Mind work, begin at [LIVING_MIND.md](LIVING_MIND.md). Independent integration review follows the [review protocol](docs/REVIEW_GATE_PROTOCOL.md).
+**For maintainers and project agents** · Read [AGENTS.md](AGENTS.md), [AGENT.md](docs/governance/AGENT.md) and the [program protocol](program/README.md) before working in a managed checkout. Use the assigned work packet and path lease. For governed Living Mind work, begin at [LIVING_MIND.md](docs/research/LIVING_MIND.md). Independent integration review follows the [review protocol](docs/REVIEW_GATE_PROTOCOL.md).
 
 **Reproduction limits** · Some historical studies refer to local archives. The full publisher tests also require a separately provisioned [research runtime](experiments/lm_core/run_exact_python.sh) in the shared Git directory. The small example and Lean instructions above do not require that runtime. Report missing dependencies with the failing command and revision. Never substitute a different runtime and claim an exact replay.
 

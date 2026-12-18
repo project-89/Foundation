@@ -9,14 +9,14 @@ them, the machine record wins and the prose is stale.
 
 The institutional boundary and staged rollout are specified in the
 non-authoritative
-[`Hermes–Psyche–Foundation Research Collective design`](docs/HERMES_PSYCHE_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md).
+[`Hermes–Psyche–Foundation Research Collective design`](../HERMES_PSYCHE_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md).
 It is an implementation brief, not a second ledger: Psyche may preserve
 person-scoped meaning, Hermes may coordinate attempts, and Foundation alone
 owns research identity, review, credit, and integration truth.
 
 Ordinary bounded research now enters through the provider-neutral
-[`researchctl`](researchctl) runtime and the concise
-[`Research agent guide`](experiments/lm_core/RESEARCH_AGENT_GUIDE.md). It can
+[`researchctl`](../../researchctl) runtime and the concise
+[`Research agent guide`](../../experiments/lm_core/RESEARCH_AGENT_GUIDE.md). It can
 register a small manifest, schedule nonconflicting work, execute one exact
 top-level experiment command in an isolated worktree, preserve a receipt, and
 seal a single-command Candidate. This operational ability is not scientific
@@ -27,7 +27,7 @@ The coordination bus is an application-level custody guardrail, not
 cryptographic or host-level proof of authorship. Live sessions and activity are
 never scientific evidence. Durable v2 questions, scopes, dependencies, roles,
 commands, Reviews, and Decisions live under
-[`program/living_mind/work_objects/`](program/living_mind/work_objects/). The
+[`program/living_mind/work_objects/`](../../program/living_mind/work_objects/). The
 legacy registry remains frozen compatibility history rather than the ordinary
 experiment front door.
 
@@ -61,7 +61,7 @@ authority: context bundles omit its prose, bind it by digest, and report any
 referenced work states so a completed task cannot be revived by a stale sentence.
 
 The legacy local stdio MCP facade is documented at
-[`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md).
+[`experiments/lm_core/command_center/README.md`](../../experiments/lm_core/command_center/README.md).
 Its fixed tools broker bounded reads, literal search, text patches,
 source-bound creditless intake, a journaled creditless work submission,
 `registered_run`, and a creditless formal-candidate seal/receipt lookup. They
@@ -91,7 +91,7 @@ over the same manifests and status—not as a second research ledger.
 ## Purpose and boundaries
 
 The north star is the machine-readable `north_star` and capability ladder in
-[`program/architecture/living_mind.json`](program/architecture/living_mind.json).
+[`program/architecture/living_mind.json`](../../program/architecture/living_mind.json).
 Do not copy that vision into a second prose specification: this doorway explains
 how to work on it, while the architecture record defines what is being built.
 
@@ -111,17 +111,17 @@ merely by being repeated in prose. Three separations are load-bearing:
 
 | Location | Role and authority boundary |
 |---|---|
-| [`program/architecture/living_mind.json`](program/architecture/living_mind.json) | North star, organs, interfaces, clocks, dependencies, ablations, and capability rungs. |
-| [`Foundation/`](Foundation/) and [`generated/registry.yaml`](generated/registry.yaml) | Lean source and the compiled formal registry. The generated registry, not prose or source-file counting, determines formal status. |
-| [`certs/`](certs/) | Standalone numeric and empirical certificates that rederive bounded claims from pinned inputs. |
-| [`experiments/lm_core/`](experiments/lm_core/) | The deterministic modular development rig, preregistrations, raw development artifacts, controls, and local compatibility instruments. |
-| [`program/living_mind/evidence.json`](program/living_mind/evidence.json) | Content-addressed evidence-to-architecture edges, including negative, correcting, superseding, and retracting evidence. |
-| [`program/living_mind/work_registry.json`](program/living_mind/work_registry.json) | Registered questions, dependencies, scopes, stop conditions, concurrency class, and command profiles. |
-| [`program/claims/`](program/claims/), [`program/packets/`](program/packets/), and [`program/events/`](program/events/) | Exact claims, lifecycle authority, immutable receipts, reviews, decisions, transitions, and handoffs. See [`program/README.md`](program/README.md). |
-| [`program/imports/living_mind/`](program/imports/living_mind/) | Non-promoting custody for exact historical or external Git objects. |
-| [`program/repositories.json`](program/repositories.json) | Sovereign Git roots and component identities. A checkout path or missed local search is not repository identity. |
-| [`generated/living_mind_status.md`](generated/living_mind_status.md) and [`generated/living_mind_inventory.json`](generated/living_mind_inventory.json) | Disposable current views generated from machine truth; never edit them directly. |
-| [`foundationctl`](foundationctl) and [`ci/check.sh`](ci/check.sh) | The command surface and full anti-drift gate. |
+| [`program/architecture/living_mind.json`](../../program/architecture/living_mind.json) | North star, organs, interfaces, clocks, dependencies, ablations, and capability rungs. |
+| [`Foundation/`](../../Foundation/) and [`generated/registry.yaml`](../../generated/registry.yaml) | Lean source and the compiled formal registry. The generated registry, not prose or source-file counting, determines formal status. |
+| [`certs/`](../../certs/) | Standalone numeric and empirical certificates that rederive bounded claims from pinned inputs. |
+| [`experiments/lm_core/`](../../experiments/lm_core/) | The deterministic modular development rig, preregistrations, raw development artifacts, controls, and local compatibility instruments. |
+| [`program/living_mind/evidence.json`](../../program/living_mind/evidence.json) | Content-addressed evidence-to-architecture edges, including negative, correcting, superseding, and retracting evidence. |
+| [`program/living_mind/work_registry.json`](../../program/living_mind/work_registry.json) | Registered questions, dependencies, scopes, stop conditions, concurrency class, and command profiles. |
+| [`program/claims/`](../../program/claims/), [`program/packets/`](../../program/packets/), and [`program/events/`](../../program/events/) | Exact claims, lifecycle authority, immutable receipts, reviews, decisions, transitions, and handoffs. See [`program/README.md`](../../program/README.md). |
+| [`program/imports/living_mind/`](../../program/imports/living_mind/) | Non-promoting custody for exact historical or external Git objects. |
+| [`program/repositories.json`](../../program/repositories.json) | Sovereign Git roots and component identities. A checkout path or missed local search is not repository identity. |
+| [`generated/living_mind_status.md`](../../generated/living_mind_status.md) and [`generated/living_mind_inventory.json`](../../generated/living_mind_inventory.json) | Disposable current views generated from machine truth; never edit them directly. |
+| [`foundationctl`](../../foundationctl) and [`ci/check.sh`](../../ci/check.sh) | The command surface and full anti-drift gate. |
 
 ## Rigor and credit ladder
 
@@ -169,7 +169,7 @@ certificates do not necessarily traverse experiment-specific execution steps.
 ## Active mathematical and experimental frontier
 
 The durable design queue for the unified living system lives at
-[`experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md`](experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md).
+[`experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md`](../../experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md).
 It separates observables, objectives, constraints, currents, ports, and budgets;
 records the still-open PAS/NPD/Shannon/Fiedler/CLR/vortex/directed-flow bridges;
 and defines the small-file contract for parallel Lean exploration. It is a
@@ -177,7 +177,7 @@ design queue, never a status ledger. Registered work, compiled Lean, evidence,
 and lifecycle records remain the only sources of authority.
 
 Ideas that must be preserved without becoming work or evidence live in
-[`program/living_mind/intake.json`](program/living_mind/intake.json). The
+[`program/living_mind/intake.json`](../../program/living_mind/intake.json). The
 broker derives their source commit/tree/blob, span hashes, recorder identity,
 and immutable zero-credit ceiling. The Nursery Growth Gate proposal is the
 first acceptance case for that seam; its source remains an unadjudicated design
@@ -188,9 +188,9 @@ implementation task. Each append rereads the live ledger and receipt set under
 the shared lock before allocating an ID. Intake therefore remains available to
 future workers without letting an old launch context overwrite a newer idea.
 
-[`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) is legacy background for the wider
+[`docs/METHODOLOGY.md`](../METHODOLOGY.md) is legacy background for the wider
 program, not the current Living Mind operating procedure. This doorway and the
-[`Research agent guide`](experiments/lm_core/RESEARCH_AGENT_GUIDE.md) are the
+[`Research agent guide`](../../experiments/lm_core/RESEARCH_AGENT_GUIDE.md) are the
 ordinary operating entry points. The command-center contract is the low-level
 authority/MCP reference; machine records remain authoritative over every prose
 view.
@@ -236,49 +236,49 @@ For recovery, inspect journaled command-center operations with
 `foundationctl lm-operation-reconcile`. Never infer ownership from a quiet
 terminal or clean worktree: consult `foundationctl sessions` and the active
 claim. The complete provider-neutral session and lifecycle protocol lives in
-[`program/README.md`](program/README.md).
+[`program/README.md`](../../program/README.md).
 
 ## Read in this order
 
 1. **Vision and mechanism topology:**
-   [`program/architecture/living_mind.json`](program/architecture/living_mind.json)
+   [`program/architecture/living_mind.json`](../../program/architecture/living_mind.json)
    defines the north star, organs, interfaces, clocks, dependencies, ablations,
    and experiment rungs. It is the only architecture namespace.
-2. **Formal mathematics:** [`generated/registry.yaml`](generated/registry.yaml)
+2. **Formal mathematics:** [`generated/registry.yaml`](../../generated/registry.yaml)
    is generated from compiled Lean declarations. It decides what is proved,
    assumed, empirical, numeric, or frontier; prose never upgrades it.
 3. **Evidence ledger:**
-   [`program/living_mind/evidence.json`](program/living_mind/evidence.json)
+   [`program/living_mind/evidence.json`](../../program/living_mind/evidence.json)
    binds evidence to the architecture. An artifact that is merely found in Git
    or mentioned in a document has no credit until it has an accepted edge here.
 4. **Historical custody and reconciliation:**
-   [`program/imports/living_mind/`](program/imports/living_mind/) preserves exact
+   [`program/imports/living_mind/`](../../program/imports/living_mind/) preserves exact
    off-main and external Git objects inside Foundation without granting them
    authority. The current corrected reconciliation, its reproducible builder,
    and its scope report live under
-   [`experiments/lm_core/reconciliation/`](experiments/lm_core/reconciliation/).
+   [`experiments/lm_core/reconciliation/`](../../experiments/lm_core/reconciliation/).
    Imported bytes are evidence to adjudicate, never promotion by relocation.
 5. **Formal declaration crosswalk:**
-   [`experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json`](experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json)
+   [`experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json`](../../experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json)
    accounts for every registered Lean declaration and records only mechanically
    supported claim, organ, and frontier links. An unlinked theorem remains a
    theorem; it does not silently become a Living Mind capability claim.
-6. **Claims and lifecycle:** [`program/claims/`](program/claims/) defines exact
-   claims; [`program/packets/`](program/packets/) and
-   [`program/events/`](program/events/) record authorization, custody, review,
+6. **Claims and lifecycle:** [`program/claims/`](../../program/claims/) defines exact
+   claims; [`program/packets/`](../../program/packets/) and
+   [`program/events/`](../../program/events/) record authorization, custody, review,
    and transitions. These layers do not borrow authority from one another.
 7. **Executable development bench:**
-   [`experiments/lm_core/README.md`](experiments/lm_core/README.md) describes the
+   [`experiments/lm_core/README.md`](../../experiments/lm_core/README.md) describes the
    modular rig. Its local mechanism registry and evidence ledger are
    development instruments, not the program-wide authority.
 8. **Generated current views:**
-   [`generated/living_mind_status.md`](generated/living_mind_status.md) and
-   [`generated/living_mind_inventory.json`](generated/living_mind_inventory.json)
+   [`generated/living_mind_status.md`](../../generated/living_mind_status.md) and
+   [`generated/living_mind_inventory.json`](../../generated/living_mind_inventory.json)
    are disposable renderings of the sources above. Regenerate them; never hand
    repair them.
 9. **Historical discovery audit:**
-   [`experiments/lm_core/audit/FOUNDATION_LIVING_MIND_ALL_REF_AUDIT_2026-08-06.md`](experiments/lm_core/audit/FOUNDATION_LIVING_MIND_ALL_REF_AUDIT_2026-08-06.md)
-   and its [`manifest.json`](experiments/lm_core/audit/manifest.json) inventory
+   [`experiments/lm_core/audit/FOUNDATION_LIVING_MIND_ALL_REF_AUDIT_2026-08-06.md`](../../experiments/lm_core/audit/FOUNDATION_LIVING_MIND_ALL_REF_AUDIT_2026-08-06.md)
+   and its [`manifest.json`](../../experiments/lm_core/audit/manifest.json) inventory
    off-main and dangling work. Discovery is creditless: the audit is a map of
    the heap, not a promotion ceremony.
 
