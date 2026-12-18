@@ -16,9 +16,11 @@ controls across ALL FOUR gauge-invariant 5D boundary topologies:
   2. Periodic S^1 (`periodic_5d=1`, N_5 in {5,6,7,8}, N_5 vertical links, w=(1,...,1), r=(7,...,7))
   3. 1-Wall Site-Link Quotient (M in {11,13,15} odd cover, N_q=(M+1)/2 sites, w=(1/2,1,...,1),
      r=(7,7,...,7,6), effective volume N_eff=M/2, NO false frozen-link bulk feedback)
-  4. S^1/Z_2 Orbifold (locked canonical Irges-Knechtli restricted quotient action:
+  4. S^1/Z_2 Orbifold (trivial gauge twist P = +1, unbroken gauge group on the geometric quotient;
+     Irges-Knechtli horizontal fixed-site weight w = 1/2 [hep-lat/0411018 eqs. 4.8-4.14]:
      Site-Site for even covers M in {10,12,14,16} with w=(1/2,1,...,1,1/2), r=(7,...,7);
-     Site-Link for odd covers M in {11,13,15} with w=(1/2,1,...,1), r=(7,...,7,6)).
+     Site-Link odd-cover extension for M in {11,13,15} with w=(1/2,1,...,1), r=(7,...,7,6),
+     no frozen-link bulk feedback at the link-cut end).
 
 Preregistered Gates (Astra Rung 2.11 Co-Design G1-G8):
   - G1: Clean commit check, predecessor digest verification (103A-105B + Mod106), disjoint seeds,
@@ -122,6 +124,94 @@ exp075 = exp105a.exp075
 MAX_WORKERS = min(8, os.cpu_count() or 4)
 RVH_ISO_A4 = float(exp102b.RVH_ISO_A4)
 CG_A4_D4 = math.pi * math.sqrt(5.0) / 2.0  # C_G for SU(4), Sp(4), and Chiral_d4 (SU(2)/2)
+
+
+def make_disjoint_seed(stage_id: int, job_id: int, field_idx: int, ep: int) -> int:
+    """Bit-partitioned 64-bit seed generator guaranteeing zero overlap across all A0/A1/A2 jobs,
+    chiral fields (0, 1), and epochs (0..71).
+    Layout: [prefix 0x106A (16b) << 44] | [stage (4b) << 40] | [job (20b) << 20] | [field (8b) << 12] | [ep (12b)].
+    """
+    assert 0 <= stage_id < 16 and 0 <= job_id < (1 << 20) and 0 <= field_idx < 256 and 0 <= ep < 4096
+    return (0x106A << 44) | (stage_id << 40) | (job_id << 20) | (field_idx << 12) | ep
+
+
+def _build_a1_job_specs() -> list[tuple[int, str, str, str, int, float, str, bool]]:
+    """Deterministic job table for A1 (148 equalized 72-epoch L=3 runs, unique job_id 0..147)."""
+    jobs = []
+    jid = 0
+    for fam in ("SU4", "Chiral_d4", "Sp4"):
+        for xi in (5.0, 6.0):
+            for N5 in (5, 6, 7, 8):
+                for mode in ("living", "frozen_uniform"):
+                    tag = f"L3_{fam}_per_N{N5}_xi{int(xi)}_{'Liv' if mode=='living' else 'Frz'}_Cold"
+                    jobs.append((jid, tag, fam, "periodic", N5, xi, mode, True))
+                    jid += 1
+            for M in range(10, 17):
+                topo = "site_site" if (M % 2 == 0) else "site_link"
+                for mode in ("living", "frozen_uniform"):
+                    tag = f"L3_{fam}_{topo}_M{M}_xi{int(xi)}_{'Liv' if mode=='living' else 'Frz'}_Cold"
+                    jobs.append((jid, tag, fam, topo, M, xi, mode, True))
+                    jid += 1
+    for fam in ("SU4", "Chiral_d4"):
+        for xi in (5.0, 6.0):
+            for topo, param in [("periodic", 6), ("site_link", 11), ("site_link", 13), ("site_site", 14)]:
+                tag = f"L3_{fam}_{topo}_P{param}_xi{int(xi)}_Liv_Hot"
+                jobs.append((jid, tag, fam, topo, param, xi, "living", False))
+                jid += 1
+    return jobs
+
+
+def _build_a2_job_specs() -> list[tuple[int, str, str, str, int, float, str, bool]]:
+    """Deterministic job table for A2 (18 native L=4 V=256 runs, unique job_id 0..17)."""
+    raw = [
+        ("L4_Chiral_per_N5_xi6_Liv", "Chiral_d4", "periodic", 5, 6.0, "living", True),
+        ("L4_Chiral_per_N6_xi6_Liv", "Chiral_d4", "periodic", 6, 6.0, "living", True),
+        ("L4_Chiral_per_N7_xi6_Liv", "Chiral_d4", "periodic", 7, 6.0, "living", True),
+        ("L4_Chiral_per_N6_xi6_Frz", "Chiral_d4", "periodic", 6, 6.0, "frozen_uniform", True),
+        ("L4_SU4_per_N6_xi6_Liv",    "SU4",       "periodic", 6, 6.0, "living", True),
+        ("L4_SU4_per_N7_xi6_Liv",    "SU4",       "periodic", 7, 6.0, "living", True),
+        ("L4_SU4_per_N6_xi6_Frz",    "SU4",       "periodic", 6, 6.0, "frozen_uniform", True),
+        ("L4_Sp4_per_N6_xi6_Liv",    "Sp4",       "periodic", 6, 6.0, "living", True),
+        ("L4_Sp4_per_N7_xi6_Liv",    "Sp4",       "periodic", 7, 6.0, "living", True),
+        ("L4_Sp4_per_N6_xi6_Frz",    "Sp4",       "periodic", 6, 6.0, "frozen_uniform", True),
+        ("L4_Chiral_site_link_M11_xi6_Liv", "Chiral_d4", "site_link", 11, 6.0, "living", True),
+        ("L4_Chiral_site_link_M11_xi6_Frz", "Chiral_d4", "site_link", 11, 6.0, "frozen_uniform", True),
+        ("L4_Chiral_site_site_M14_xi6_Liv", "Chiral_d4", "site_site", 14, 6.0, "living", True),
+        ("L4_Chiral_site_site_M14_xi6_Frz", "Chiral_d4", "site_site", 14, 6.0, "frozen_uniform", True),
+        ("L4_SU4_site_link_M13_xi6_Liv",    "SU4",       "site_link", 13, 6.0, "living", True),
+        ("L4_SU4_site_link_M13_xi6_Frz",    "SU4",       "site_link", 13, 6.0, "frozen_uniform", True),
+        ("L4_Sp4_site_link_M11_xi6_Liv",    "Sp4",       "site_link", 11, 6.0, "living", True),
+        ("L4_Sp4_site_link_M11_xi6_Frz",    "Sp4",       "site_link", 11, 6.0, "frozen_uniform", True),
+    ]
+    return [(idx, *row) for idx, row in enumerate(raw)]
+
+
+def verify_global_seed_disjointness() -> dict[str, Any]:
+    """Enumerate EVERY epoch/field C99 RNG seed across A0, A1 (148x72), and A2 (18x56) and assert 0 collisions."""
+    all_seeds: list[int] = []
+    # A0 seeds (stage 0, job_ids 0..11)
+    for j in range(12):
+        all_seeds.append(make_disjoint_seed(0, j, 0, 0))
+    # A1 seeds (stage 1, 148 jobs x 72 epochs x {1 or 2} fields)
+    for jid, _, fam, *_ in _build_a1_job_specs():
+        n_f = 2 if fam == "Chiral_d4" else 1
+        for f_i in range(n_f):
+            for ep in range(72):
+                all_seeds.append(make_disjoint_seed(1, jid, f_i, ep))
+    # A2 seeds (stage 2, 18 jobs x 56 epochs x {1 or 2} fields)
+    for jid, _, fam, *_ in _build_a2_job_specs():
+        n_f = 2 if fam == "Chiral_d4" else 1
+        for f_i in range(n_f):
+            for ep in range(56):
+                all_seeds.append(make_disjoint_seed(2, jid, f_i, ep))
+    n_total = len(all_seeds)
+    n_unique = len(set(all_seeds))
+    return {
+        "total_epoch_field_seeds": n_total,
+        "unique_epoch_field_seeds": n_unique,
+        "n_collisions": n_total - n_unique,
+        "disjoint_pass": bool(n_total == n_unique),
+    }
 
 
 def sha256_file(path: Path) -> str:
@@ -454,7 +544,7 @@ def run_part_a0_checks(d103a: dict) -> dict[str, Any]:
     V2 = tables2["V"]
     g2_details = {}
     g2_ok = True
-    for gname, N, is_sp4 in [("SU2", 2, False), ("SU4", 4, False), ("Sp4", 4, True)]:
+    for g_idx, (gname, N, is_sp4) in enumerate([("SU2", 2, False), ("SU4", 4, False), ("Sp4", 4, True)]):
         msz = 2 * N * N
         # (a) Periodic S^1 (N5=4, periodic_5d=1, 4 vertical links wrapping s=3 -> 0!)
         N5 = 4
@@ -466,8 +556,8 @@ def run_part_a0_checks(d103a: dict) -> dict[str, Any]:
         step_fn = (lambda b_h, b_v, nt, nm, sd, im, u, va, vb: _c99_step_sp4_topo(2, N5, 1, b_h, b_v, nt, nm, 0, sd, im, u, va, vb)) if is_sp4 else (
             lambda b_h, b_v, nt, nm, sd, im, u, va, vb: _c99_step_sun_topo(2, N5, 1, N, b_h, b_v, nt, nm, 0, sd, im, u, va, vb)
         )
-        # Generate nontrivial thermalized periodic configuration
-        step_fn(bh, bv, 8, 2, 106010 + N + (100 if is_sp4 else 0), 1, U4, VA, VB)
+        # Generate nontrivial thermalized periodic configuration with dedicated A0 disjoint seed
+        step_fn(bh, bv, 8, 2, make_disjoint_seed(0, 4 * g_idx + 0, 0, 0), 1, U4, VA, VB)
         # Measure plaquettes BEFORE gauge transform (0 therm, 1 meas with 0 updates? No: compute directly via _project & plaquettes!)
         # Actually measure via direct numpy plaquette evaluation including seam v=N5-1!
         def _direct_plaqs_periodic(u_b, va_b, vb_b):
@@ -519,9 +609,9 @@ def run_part_a0_checks(d103a: dict) -> dict[str, Any]:
         VAq = np.zeros((N5 - 1) * V2 * msz, dtype=np.float64)
         VBq = np.zeros((N5 - 1) * V2 * msz, dtype=np.float64)
         if is_sp4:
-            _c99_step_sp4_topo(2, N5, 0, bh_q, bv_q, 6, 2, 0, 106200, 1, U4q, VAq, VBq)
+            _c99_step_sp4_topo(2, N5, 0, bh_q, bv_q, 6, 2, 0, make_disjoint_seed(0, 4 * g_idx + 2, 0, 0), 1, U4q, VAq, VBq)
         else:
-            _c99_step_sun_topo(2, N5, 0, N, bh_q, bv_q, 6, 2, 0, 106200 + N, 1, U4q, VAq, VBq)
+            _c99_step_sun_topo(2, N5, 0, N, bh_q, bv_q, 6, 2, 0, make_disjoint_seed(0, 4 * g_idx + 2, 0, 0), 1, U4q, VAq, VBq)
         U4q_g, VAq_g, VBq_g = _apply_random_5d_gauge_transform_topo(U4q, VAq, VBq, tables2, N5, N, is_sp4, 0, 106250 + N + (50 if is_sp4 else 0))
         Qq0, stq0 = _project_periodic_or_quotient_zeromode(U4q, VAq, VBq, bh_q, tables2, N5, N, is_sp4, 0, z_ref=0)
         Qqg, _ = _project_periodic_or_quotient_zeromode(U4q_g, VAq_g, VBq_g, bh_q, tables2, N5, N, is_sp4, 0, z_ref=0)
@@ -583,16 +673,18 @@ def run_part_a0_checks(d103a: dict) -> dict[str, Any]:
     _, ev_dec, _ = build_weighted_quotient_D(Kh_a, Kv_a[:4], np.array([0.5, 1.0, 1.0, 1.0, 1.0]), 0.0, False)
     decoupling_err = float(np.max(np.abs(ev_dec)))
 
-    g1_ok = bool(sidecars_ok and bool(mod106_sha) and parity_fixtures_ok)
+    seed_disjoint = verify_global_seed_disjointness()
+    g1_ok = bool(sidecars_ok and bool(mod106_sha) and parity_fixtures_ok and seed_disjoint["disjoint_pass"])
     g3_ok = bool(len(spec_cases) == 14 and max_spec_err < 1e-13 and max_zm_err < 1e-14 and periodic_seam_kv_err < 1e-14 and periodic_asym_zm_err < 1e-14 and decoupling_err == 0.0)
     elapsed = time.perf_counter() - t0
-    print(f"[A0] done in {elapsed:.1f}s | G1={g1_ok} G2={g2_ok} G3={g3_ok} | 14-case max_spec_err={max_spec_err:.2e} periodic_seam_err={periodic_seam_kv_err:.2e}", flush=True)
+    print(f"[A0] done in {elapsed:.1f}s | G1={g1_ok} G2={g2_ok} G3={g3_ok} | seeds={seed_disjoint['unique_epoch_field_seeds']}/{seed_disjoint['total_epoch_field_seeds']} (coll={seed_disjoint['n_collisions']}) 14-case max_spec_err={max_spec_err:.2e}", flush=True)
     return {
         "elapsed_s": elapsed,
         "G1_pass": g1_ok, "G2_pass": g2_ok, "G3_pass": g3_ok,
         "mod106_lean_sha256": mod106_sha,
         "predecessor_sidecars_verified": sidecars_ok,
         "predecessor_digests": pred_digests,
+        "global_seed_disjointness": seed_disjoint,
         "parity_exact_fraction_fixtures": {
             "pass": parity_fixtures_ok, "k2_min_dist": str(k2_min_d), "Delta": str(Delta_q),
             "k1_sol": [l_1w, r_1w], "k1_err_S": str(err_S_1w), "k1_err_D": str(err_D_1w),
@@ -615,13 +707,15 @@ def run_part_a0_checks(d103a: dict) -> dict[str, Any]:
 def _run_5d_topo_slab(
     clr: exp100b.MultiGroupCLRSolver, sp4_clr: exp104b.Sp4CLRSolver,
     L: int, family: str, topo: str, param: int, xi_geom: float,
-    mode: str, cold_start: bool, seed_base: int, n_epochs: int,
+    mode: str, cold_start: bool, stage_id: int, job_id: int, n_epochs: int,
     s4_shift: float, tables_L: dict | None = None,
     init_Kh: np.ndarray | None = None, init_Kv: np.ndarray | None = None,
     do_zm_l4: bool = False,
 ) -> dict[str, Any]:
-    """Unified genuine 5D gauge-invariant living/frozen runner for Periodic S^1, Site-Site, Site-Link.
-    Applies exact Irges-Knechtli orbit weights w_s consistently across action (beta_hex[s] = w_s*scale*Kh[s]),
+    """Unified genuine 5D gauge-invariant living/frozen runner for Periodic S^1, Site-Site, Site-Link
+    (trivial gauge twist P = +1 geometric quotient with Irges-Knechtli horizontal fixed-site weights
+    w = 1/2 and odd-cover Site-Link extension with open link-cut end r = 6).
+    Applies orbit weights w_s consistently across action (beta_hex[s] = w_s*scale*Kh[s]),
     bare coupling (C_G * sum w_s Kh[s]), lifted alignment c_s, weighted quotient Hessian, and L=4 zero-mode projection.
     """
     sp = topology_spec(topo, param)
@@ -655,9 +749,10 @@ def _run_5d_topo_slab(
         VA_B = np.zeros(n_vert * V * msz, dtype=np.float64)
         VB_B = np.zeros(n_vert * V * msz, dtype=np.float64)
 
-    # Exact-matched sweep schedule across cold/hot and living/frozen! (Fixing 103B's 926 vs 918 hot/cold mismatch!)
+    # Exact-matched sweep schedule: L=3 uses n_therm_0=32 -> 1,178 HB sweeps (matching inherited 105A Open 2-Wall!),
+    # L=4 uses n_therm_0=28 -> 918 HB sweeps (matching 103B/104B/105B cold runs!).
     init_mode_0 = 0 if cold_start else 1
-    n_therm_0 = 28
+    n_therm_0 = 32 if L == 3 else 28
     hist_Kmin, hist_ia, hist_Ph = [], [], []
     p0_tail, pf_tail, wind_tail, cut_diff_tail = [], [], [], []
     min_sv_all = 1e9; bfail_all = 0; total_hb = 0
@@ -671,13 +766,15 @@ def _run_5d_topo_slab(
         imode = init_mode_0 if ep == 0 else 2
         nth = n_therm_0 if ep == 0 else 6
         total_hb += nth + 10
+        seed_f0 = make_disjoint_seed(stage_id, job_id, 0, ep)
 
         if is_sp4:
-            P4, P5 = _c99_step_sp4_topo(L, N_q, periodic_5d, bh, bv, nth, 10, (1 if ep == 0 else 0), seed_base + 31 * ep, imode, U4_A, VA_A, VB_A)
+            P4, P5 = _c99_step_sp4_topo(L, N_q, periodic_5d, bh, bv, nth, 10, (1 if ep == 0 else 0), seed_f0, imode, U4_A, VA_A, VB_A)
         else:
-            P4_A, P5_A = _c99_step_sun_topo(L, N_q, periodic_5d, N, bh, bv, nth, 10, (1 if ep == 0 else 0), seed_base + 31 * ep, imode, U4_A, VA_A, VB_A)
+            P4_A, P5_A = _c99_step_sun_topo(L, N_q, periodic_5d, N, bh, bv, nth, 10, (1 if ep == 0 else 0), seed_f0, imode, U4_A, VA_A, VB_A)
             if two_field:
-                P4_B, P5_B = _c99_step_sun_topo(L, N_q, periodic_5d, N, bh, bv, nth, 10, (1 if ep == 0 else 0), seed_base + 800003 + 37 * ep, imode, U4_B, VA_B, VB_B)
+                seed_f1 = make_disjoint_seed(stage_id, job_id, 1, ep)
+                P4_B, P5_B = _c99_step_sun_topo(L, N_q, periodic_5d, N, bh, bv, nth, 10, (1 if ep == 0 else 0), seed_f1, imode, U4_B, VA_B, VB_B)
                 P4 = 0.5 * (P4_A + P4_B); P5 = 0.5 * (P5_A + P5_B)
             else:
                 P4, P5 = P4_A, P5_A
@@ -832,48 +929,26 @@ def run_part_a1_L3_topologies(
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
     fam_s4 = {"SU4": float(s4_map["SU(4)"]), "Chiral_d4": float(s4_map["SU(2)"]), "Sp4": float(s4_map["Sp(4)"])}
+    jobs = _build_a1_job_specs()
 
-    jobs = []
-    seed_i = 1063000
-    for fam in ("SU4", "Chiral_d4", "Sp4"):
-        for xi in (5.0, 6.0):
-            # 1. Periodic S^1: N5 in {5, 6, 7, 8} (Living Cold + Uniform-Frozen Cold)
-            for N5 in (5, 6, 7, 8):
-                for mode in ("living", "frozen_uniform"):
-                    seed_i += 1009
-                    tag = f"L3_{fam}_per_N{N5}_xi{int(xi)}_{'Liv' if mode=='living' else 'Frz'}_Cold"
-                    jobs.append((tag, fam, "periodic", N5, xi, mode, True, seed_i))
-            # 2. Irges-Knechtli S^1/Z_2 Orbifold (Site-Site even 10,12,14,16 + Site-Link odd 11,13,15)
-            for M in range(10, 17):
-                topo = "site_site" if (M % 2 == 0) else "site_link"
-                for mode in ("living", "frozen_uniform"):
-                    seed_i += 1009
-                    tag = f"L3_{fam}_{topo}_M{M}_xi{int(xi)}_{'Liv' if mode=='living' else 'Frz'}_Cold"
-                    jobs.append((tag, fam, topo, M, xi, mode, True, seed_i))
-    # Hot-start sensitivity checks on core orbifold & periodic points (exact-matched 72 epochs!)
-    for fam in ("SU4", "Chiral_d4"):
-        for xi in (5.0, 6.0):
-            for topo, param in [("periodic", 6), ("site_link", 11), ("site_link", 13), ("site_site", 14)]:
-                seed_i += 1009
-                tag = f"L3_{fam}_{topo}_P{param}_xi{int(xi)}_Liv_Hot"
-                jobs.append((tag, fam, topo, param, xi, "living", False, seed_i))
-
-    print(f"[A1] running {len(jobs)} equalized 72-epoch L=3 topology simulations on {MAX_WORKERS} workers ...", flush=True)
+    print(f"[A1] running {len(jobs)} equalized 72-epoch (1,178 HB) L=3 topology simulations on {MAX_WORKERS} workers ...", flush=True)
     runs: dict[str, dict] = {}
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
         futs = [
-            (j[0], ex.submit(_run_5d_topo_slab, clr, sp4_clr, 3, j[1], j[2], j[3], j[4], j[5], j[6], j[7], 72, fam_s4[j[1]]))
+            (j[1], ex.submit(_run_5d_topo_slab, clr, sp4_clr, 3, j[2], j[3], j[4], j[5], j[6], j[7], 1, j[0], 72, fam_s4[j[2]]))
             for j in jobs
         ]
         for tag, fut in futs:
             runs[tag] = fut.result()
 
-    all_sweeps_match = len({r["total_hb_sweeps"] for r in runs.values()}) == 1
+    sweeps_set = {r["total_hb_sweeps"] for r in runs.values()}
+    all_sweeps_match = (sweeps_set == {1178})
     stat_counts = {}
     for r in runs.values():
         stat_counts[r["stationarity_status"]] = stat_counts.get(r["stationarity_status"], 0) + 1
 
     # Explicitly measure living vs uniform-frozen bare wall deficit on Site-Link (1 open-like end s=N_q-1) vs Site-Site (0 open ends)
+    # Collapsed anchors explicitly record None (never conflated with 0.0!)
     wall_deficit_diag = {}
     for fam in ("SU4", "Chiral_d4", "Sp4"):
         for xi in (5, 6):
@@ -882,22 +957,25 @@ def run_part_a1_L3_topologies(
             r_liv_12 = runs[f"L3_{fam}_site_site_M12_xi{xi}_Liv_Cold"]
             r_liv_14 = runs[f"L3_{fam}_site_site_M14_xi{xi}_Liv_Cold"]
             kh_l = r_liv_13["K_h_profile"]; kh_f = r_frz_13["K_h_profile"]
-            delta_wall_liv_bare = CG_A4_D4 * (kh_l[len(kh_l) // 2] - kh_l[-1])
+            liv_alive = bool(r_liv_13["all_bonds_alive"])
+            delta_wall_liv_bare = (CG_A4_D4 * (kh_l[len(kh_l) // 2] - kh_l[-1])) if liv_alive else None
             delta_wall_frz_bare = CG_A4_D4 * (kh_f[len(kh_f) // 2] - kh_f[-1])
             wall_deficit_diag[f"{fam}_xi{xi}"] = {
-                "liv_site_link_M13_Kh_mid": kh_l[len(kh_l) // 2],
-                "liv_site_link_M13_Kh_open_end": kh_l[-1],
-                "liv_site_link_M13_Kh_fixed_site": kh_l[0],
+                "liv_site_link_M13_status": r_liv_13["stationarity_status"],
+                "liv_site_link_M13_Kh_mid": (kh_l[len(kh_l) // 2] if liv_alive else None),
+                "liv_site_link_M13_Kh_open_end": (kh_l[-1] if liv_alive else None),
+                "liv_site_link_M13_Kh_fixed_site": (kh_l[0] if liv_alive else None),
                 "liv_open_end_bare_deficit": delta_wall_liv_bare,
                 "frz_open_end_bare_deficit": delta_wall_frz_bare,
                 "liv_M12_M13_M14_A_MSbar": [r_liv_12["A_MSbar_M1"], r_liv_13["A_MSbar_M1"], r_liv_14["A_MSbar_M1"]],
             }
 
     elapsed = time.perf_counter() - t0
-    print(f"[A1] done in {elapsed:.1f}s | {len(runs)} runs | sweeps_match={all_sweeps_match} | status={stat_counts}", flush=True)
+    print(f"[A1] done in {elapsed:.1f}s | {len(runs)} runs | sweeps={sorted(sweeps_set)} match_105A={all_sweeps_match} | status={stat_counts}", flush=True)
     return {
         "elapsed_s": elapsed,
         "n_runs": len(runs),
+        "total_hb_sweeps_L3": 1178,
         "all_sweeps_exact_matched": all_sweeps_match,
         "stationarity_counts": stat_counts,
         "living_vs_frozen_wall_deficit_diagnostic": wall_deficit_diag,
@@ -965,33 +1043,12 @@ def run_part_a2_native_L4(
     lad_su4 = b1_103["su4_4d_L4_ladder_cold"]
     lad_sp4 = d104b["parts"]["b1_native_sp4_L4_calibration_and_thickness"]["sp4_4d_L4_ladder_cold"]
 
-    l4_specs = [
-        # Periodic S^1 at L=4, xi=6.0 (Living Cold + Uniform-Frozen Cold)
-        ("L4_Chiral_per_N5_xi6_Liv", "Chiral_d4", "periodic", 5, 6.0, "living", True, 1068001),
-        ("L4_Chiral_per_N6_xi6_Liv", "Chiral_d4", "periodic", 6, 6.0, "living", True, 1068002),
-        ("L4_Chiral_per_N7_xi6_Liv", "Chiral_d4", "periodic", 7, 6.0, "living", True, 1068003),
-        ("L4_Chiral_per_N6_xi6_Frz", "Chiral_d4", "periodic", 6, 6.0, "frozen_uniform", True, 1068004),
-        ("L4_SU4_per_N6_xi6_Liv",    "SU4",       "periodic", 6, 6.0, "living", True, 1068011),
-        ("L4_SU4_per_N7_xi6_Liv",    "SU4",       "periodic", 7, 6.0, "living", True, 1068012),
-        ("L4_SU4_per_N6_xi6_Frz",    "SU4",       "periodic", 6, 6.0, "frozen_uniform", True, 1068013),
-        ("L4_Sp4_per_N6_xi6_Liv",    "Sp4",       "periodic", 6, 6.0, "living", True, 1068021),
-        ("L4_Sp4_per_N7_xi6_Liv",    "Sp4",       "periodic", 7, 6.0, "living", True, 1068022),
-        ("L4_Sp4_per_N6_xi6_Frz",    "Sp4",       "periodic", 6, 6.0, "frozen_uniform", True, 1068023),
-        # Direct Irges-Knechtli S^1/Z_2 quotients at L=4, xi=6.0 (key M=11, 13, 14 covers!)
-        ("L4_Chiral_site_link_M11_xi6_Liv", "Chiral_d4", "site_link", 11, 6.0, "living", True, 1068101),
-        ("L4_Chiral_site_link_M11_xi6_Frz", "Chiral_d4", "site_link", 11, 6.0, "frozen_uniform", True, 1068102),
-        ("L4_Chiral_site_site_M14_xi6_Liv", "Chiral_d4", "site_site", 14, 6.0, "living", True, 1068103),
-        ("L4_Chiral_site_site_M14_xi6_Frz", "Chiral_d4", "site_site", 14, 6.0, "frozen_uniform", True, 1068104),
-        ("L4_SU4_site_link_M13_xi6_Liv",    "SU4",       "site_link", 13, 6.0, "living", True, 1068111),
-        ("L4_SU4_site_link_M13_xi6_Frz",    "SU4",       "site_link", 13, 6.0, "frozen_uniform", True, 1068112),
-        ("L4_Sp4_site_link_M11_xi6_Liv",    "Sp4",       "site_link", 11, 6.0, "living", True, 1068121),
-        ("L4_Sp4_site_link_M11_xi6_Frz",    "Sp4",       "site_link", 11, 6.0, "frozen_uniform", True, 1068122),
-    ]
+    l4_specs = _build_a2_job_specs()
     print(f"[A2] running {len(l4_specs)} native L=4 (V=256) periodic & quotient runs on {MAX_WORKERS} workers ...", flush=True)
     runs: dict[str, dict] = {}
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
         futs = [
-            (sp[0], ex.submit(_run_5d_topo_slab, clr, sp4_clr, 4, sp[1], sp[2], sp[3], sp[4], sp[5], sp[6], sp[7], 56, fam_s4[sp[1]], tables4, None, None, True))
+            (sp[1], ex.submit(_run_5d_topo_slab, clr, sp4_clr, 4, sp[2], sp[3], sp[4], sp[5], sp[6], sp[7], 2, sp[0], 56, fam_s4[sp[2]], tables4, None, None, True))
             for sp in l4_specs
         ]
         for tag, fut in futs:
@@ -1341,56 +1398,194 @@ def _score_vectorized_pdg(
 # PART A3 — BLIND ZERO-LEAKAGE COURTS & B=999 PHASE-SHIFTED LOOK-ELSEWHERE NULL
 # ==============================================================================
 
-def _safe_median_step(vals: list[float | None], fallback: float) -> float:
-    fin = [float(v) for v in vals if (v is not None and math.isfinite(float(v)))]
-    if len(fin) >= 2:
-        diffs = np.diff(fin)
-        pos = diffs[diffs > 0.0]
-        if len(pos) > 0:
-            return float(np.median(pos))
-    return float(fallback)
+def _active_index_normalized_step(
+    A_map: dict[int, float | None],
+    param_to_neff: dict[int, float],
+    xi_val: float,
+    use_elig: bool,
+    unit_index_step: int,
+    fallback: float,
+) -> tuple[float, str]:
+    """Compute the median index-normalized positive single-step coupling spacing strictly inside
+    the active opportunity subset (`elig` or `all`), using surviving anchors only.
+    Normalizing by `(k2 - k1) / unit_index_step` prevents collapsed intermediate anchors from
+    silently doubling or tripling the null phase window width.
+    """
+    active_keys = [k for k in sorted(A_map.keys()) if (not use_elig or param_to_neff[k] >= xi_val)]
+    pts = [(k, float(A_map[k])) for k in active_keys if (A_map[k] is not None and math.isfinite(float(A_map[k])))]
+    if len(pts) >= 2:
+        norm_steps = [
+            (a2 - a1) / ((k2 - k1) / float(unit_index_step))
+            for (k1, a1), (k2, a2) in zip(pts[:-1], pts[1:])
+            if (k2 > k1)
+        ]
+        pos = [s for s in norm_steps if s > 0.0]
+        if pos:
+            return float(np.median(pos)), "active_index_normalized_median"
+    return float(fallback), "fallback_insufficient_surviving_anchors"
 
 
 def _to_float_or_nan(v: float | None) -> float:
     return float("nan") if v is None else float(v)
 
 
+def _extract_anchor(rec: dict, a_key: str, stationary_only: bool) -> tuple[float | None, str]:
+    st = str(rec["stationarity_status"])
+    raw_a = rec.get(a_key)
+    if st == "stationary_alive" and raw_a is not None and math.isfinite(float(raw_a)):
+        return float(raw_a), st
+    if (not stationary_only) and st == "alive_drifting" and raw_a is not None and math.isfinite(float(raw_a)):
+        return float(raw_a), st
+    return None, st
+
+
+def _get_topo_maps_from_runs(
+    r_a1: dict, r105_anc: dict, topo_name: str, xi_i: int, liv: bool, stationary_only: bool = True
+) -> dict[str, Any]:
+    """Uniform anchor extraction across ALL 4 topologies preserving the full prespecified
+    parameter grid (never silently dropping collapsed or drifting anchors from denominators!).
+    Under primary `stationary_only=True`, only `stationary_alive` anchors enter finite RG;
+    `collapsed` and `alive_drifting` anchors map to `None` with explicit failure statuses.
+    """
+    msuf = "Liv" if liv else "Frz"
+    A4_m: dict[int, float | None] = {}; S4_m: dict[int, str] = {}
+    A2_m: dict[int, float | None] = {}; S2_m: dict[int, str] = {}
+    Ah_m: dict[int, float | None] = {}; Sh_m: dict[int, str] = {}
+    if topo_name == "open_2wall":
+        keys = (6, 7, 8, 9)
+        p2n = {N5: float(N5) for N5 in keys}
+        unit_step = 1
+        for N5 in keys:
+            A4_m[N5], S4_m[N5] = _extract_anchor(r105_anc[f"SU4_xi{xi_i}_N{N5}_Cold"], "A_MSbar_matched", stationary_only)
+            A2_m[N5], S2_m[N5] = _extract_anchor(r105_anc[f"Chiral_xi{xi_i}_N{N5}_Cold"], "A_MSbar_matched", stationary_only)
+            Ah_m[N5], Sh_m[N5] = _extract_anchor(r105_anc[f"Sp4_xi{xi_i}_N{N5}_Cold"], "A_MSbar_matched", stationary_only)
+    elif topo_name == "periodic_S1":
+        keys = (5, 6, 7, 8)
+        p2n = {N5: float(N5) for N5 in keys}
+        unit_step = 1
+        for N5 in keys:
+            A4_m[N5], S4_m[N5] = _extract_anchor(r_a1[f"L3_SU4_per_N{N5}_xi{xi_i}_{msuf}_Cold"], "A_MSbar_M1", stationary_only)
+            A2_m[N5], S2_m[N5] = _extract_anchor(r_a1[f"L3_Chiral_d4_per_N{N5}_xi{xi_i}_{msuf}_Cold"], "A_MSbar_M1", stationary_only)
+            Ah_m[N5], Sh_m[N5] = _extract_anchor(r_a1[f"L3_Sp4_per_N{N5}_xi{xi_i}_{msuf}_Cold"], "A_MSbar_M1", stationary_only)
+    elif topo_name == "one_wall_site_link":
+        keys = (11, 13, 15)
+        p2n = {M: 0.5 * M for M in keys}
+        unit_step = 2
+        for M in keys:
+            A4_m[M], S4_m[M] = _extract_anchor(r_a1[f"L3_SU4_site_link_M{M}_xi{xi_i}_{msuf}_Cold"], "A_MSbar_M1", stationary_only)
+            A2_m[M], S2_m[M] = _extract_anchor(r_a1[f"L3_Chiral_d4_site_link_M{M}_xi{xi_i}_{msuf}_Cold"], "A_MSbar_M1", stationary_only)
+            Ah_m[M], Sh_m[M] = _extract_anchor(r_a1[f"L3_Sp4_site_link_M{M}_xi{xi_i}_{msuf}_Cold"], "A_MSbar_M1", stationary_only)
+    elif topo_name == "orbifold_S1_Z2":
+        keys = tuple(range(10, 17))
+        p2n = {M: 0.5 * M for M in keys}
+        unit_step = 1
+        for M in keys:
+            tstr = "site_site" if (M % 2 == 0) else "site_link"
+            A4_m[M], S4_m[M] = _extract_anchor(r_a1[f"L3_SU4_{tstr}_M{M}_xi{xi_i}_{msuf}_Cold"], "A_MSbar_M1", stationary_only)
+            A2_m[M], S2_m[M] = _extract_anchor(r_a1[f"L3_Chiral_d4_{tstr}_M{M}_xi{xi_i}_{msuf}_Cold"], "A_MSbar_M1", stationary_only)
+            Ah_m[M], Sh_m[M] = _extract_anchor(r_a1[f"L3_Sp4_{tstr}_M{M}_xi{xi_i}_{msuf}_Cold"], "A_MSbar_M1", stationary_only)
+    else:
+        raise ValueError(topo_name)
+    has_drifting = any(
+        s == "alive_drifting"
+        for sm in (S4_m, S2_m, Sh_m)
+        for s in sm.values()
+    )
+    return {
+        "A4_map": A4_m, "A2_map": A2_m, "Ah_map": Ah_m,
+        "S4_map": S4_m, "S2_map": S2_m, "Sh_map": Sh_m,
+        "param_to_neff": p2n, "unit_index_step": unit_step,
+        "xi_val": float(xi_i), "stationary_only": stationary_only,
+        "has_any_alive_drifting_anchor": has_drifting,
+    }
+
+
 def _build_unique_grid_arrays(
-    A4_map: dict[int, float | None], A2_map: dict[int, float | None], Ah_map: dict[int, float | None],
-    param_to_neff: dict[int, float], xi_val: float,
+    tmap: dict[str, Any],
     fallback_steps: tuple[float, float, float] = (3.5, 3.6, 3.5),
 ) -> dict[str, Any]:
     """Build exact unique physical opportunity arrays (merging identical t_break=0 models while
-    preserving both weak orientations (pL, pR), failed/collapsed anchors as unsuccessful
-    opportunities, and explicit xi <= N_eff cutoff flags)."""
+    preserving both weak orientations (pL, pR), collapsed and drifting anchors as explicit
+    unsuccessful opportunities, and explicit xi <= N_eff cutoff flags)."""
+    A4_map = tmap["A4_map"]; A2_map = tmap["A2_map"]; Ah_map = tmap["Ah_map"]
+    S4_map = tmap["S4_map"]; S2_map = tmap["S2_map"]; Sh_map = tmap["Sh_map"]
+    param_to_neff = tmap["param_to_neff"]; xi_val = float(tmap["xi_val"])
+    unit_step = int(tmap["unit_index_step"])
+
     p4s = sorted(A4_map.keys()); p2s = sorted(A2_map.keys()); phs = sorted(Ah_map.keys())
-    A4_l, AL_l, AR_l, Ah_l, mod_l, tbr_l, elig_l, keys_l = [], [], [], [], [], [], [], []
+    A4_l, AL_l, AR_l, Ah_l, mod_l, tbr_l, elig_l, afail_l, keys_l = [], [], [], [], [], [], [], [], []
     mt_specs = [(0, 0.0, "t0_merged"), (0, 2.0, "PS_chiR_t2"), (1, 2.0, "PS_chiL_chiR_t2")]
     for p4 in p4s:
         for pL in p2s:
             for pR in p2s:
                 for ph in phs:
                     elig = bool(min(param_to_neff[p4], param_to_neff[pL], param_to_neff[pR], param_to_neff[ph]) >= xi_val)
-                    a4v, aLv, aRv, ahv = _to_float_or_nan(A4_map[p4]), _to_float_or_nan(A2_map[pL]), _to_float_or_nan(A2_map[pR]), _to_float_or_nan(Ah_map[ph])
+                    avals = (A4_map[p4], A2_map[pL], A2_map[pR], Ah_map[ph])
+                    sts = (S4_map[p4], S2_map[pL], S2_map[pR], Sh_map[ph])
+                    if any(v is None for v in avals):
+                        if any(s == "collapsed" for s in sts):
+                            afail = 1  # anchor_collapsed
+                        elif any(s == "alive_drifting" for s in sts):
+                            afail = 2  # anchor_alive_drifting
+                        else:
+                            afail = 1
+                    else:
+                        afail = 0
+                    a4v, aLv, aRv, ahv = _to_float_or_nan(avals[0]), _to_float_or_nan(avals[1]), _to_float_or_nan(avals[2]), _to_float_or_nan(avals[3])
                     for mi, tb, ml in mt_specs:
                         A4_l.append(a4v); AL_l.append(aLv); AR_l.append(aRv); Ah_l.append(ahv)
-                        mod_l.append(mi); tbr_l.append(tb); elig_l.append(elig)
+                        mod_l.append(mi); tbr_l.append(tb); elig_l.append(elig); afail_l.append(afail)
                         keys_l.append((p4, pL, pR, ph, ml))
+    step_e4, src_e4 = _active_index_normalized_step(A4_map, param_to_neff, xi_val, True,  unit_step, fallback_steps[0])
+    step_e2, src_e2 = _active_index_normalized_step(A2_map, param_to_neff, xi_val, True,  unit_step, fallback_steps[1])
+    step_eh, src_eh = _active_index_normalized_step(Ah_map, param_to_neff, xi_val, True,  unit_step, fallback_steps[2])
+    step_a4, src_a4 = _active_index_normalized_step(A4_map, param_to_neff, xi_val, False, unit_step, fallback_steps[0])
+    step_a2, src_a2 = _active_index_normalized_step(A2_map, param_to_neff, xi_val, False, unit_step, fallback_steps[1])
+    step_ah, src_ah = _active_index_normalized_step(Ah_map, param_to_neff, xi_val, False, unit_step, fallback_steps[2])
     return {
         "A4": np.array(A4_l, dtype=np.float64), "AL": np.array(AL_l, dtype=np.float64),
         "AR": np.array(AR_l, dtype=np.float64), "Ah": np.array(Ah_l, dtype=np.float64),
         "mod": np.array(mod_l, dtype=np.int32), "tbr": np.array(tbr_l, dtype=np.float64),
-        "elig": np.array(elig_l, dtype=bool), "keys": keys_l,
-        "step_A4": _safe_median_step([A4_map[k] for k in p4s], fallback_steps[0]),
-        "step_A2": _safe_median_step([A2_map[k] for k in p2s], fallback_steps[1]),
-        "step_Ah": _safe_median_step([Ah_map[k] for k in phs], fallback_steps[2]),
+        "elig": np.array(elig_l, dtype=bool), "anchor_fail": np.array(afail_l, dtype=np.int32),
+        "keys": keys_l,
+        "stationary_only": bool(tmap["stationary_only"]),
+        "unit_index_step": unit_step,
+        "steps_elig": (step_e4, step_e2, step_eh),
+        "step_sources_elig": (src_e4, src_e2, src_eh),
+        "steps_all": (step_a4, step_a2, step_ah),
+        "step_sources_all": (src_a4, src_a2, src_ah),
     }
+
+
+def _tally_failure_reasons(st: np.ndarray, anchor_fail: np.ndarray, mask: np.ndarray | None = None) -> dict[str, int]:
+    s = st if mask is None else st[mask]
+    af = anchor_fail if mask is None else anchor_fail[mask]
+    fail_reasons: dict[str, int] = {}
+    for code in np.unique(s):
+        ci = int(code)
+        if ci == 0:
+            continue
+        if ci == 1:
+            m1 = (s == 1)
+            n_col = int(np.sum(m1 & (af == 1)))
+            n_drf = int(np.sum(m1 & (af == 2)))
+            n_pos = int(np.sum(m1 & (af == 0)))
+            if n_col > 0:
+                fail_reasons["anchor_collapsed"] = n_col
+            if n_drf > 0:
+                fail_reasons["anchor_alive_drifting"] = n_drf
+            if n_pos > 0:
+                fail_reasons["non_positive_uv"] = n_pos
+        else:
+            fail_reasons[STATUS_MAP[ci]] = int(np.sum(s == ci))
+    return fail_reasons
 
 
 def _summarize_court_eval(grid: dict, st: np.ndarray, sc: dict, betas: dict, ext: dict, verify_dop853: bool = False) -> dict[str, Any]:
     """Summarize both eligible-only (primary!) and all-grid (diagnostic) unique physical counts,
     optionally cross-verifying ALL passing & near-boundary rows (z_max <= 1.25) with exact SciPy DOP853!"""
     elig = grid["elig"]
+    afail = grid["anchor_fail"]
     n_opp_all = len(st)
     n_opp_elig = int(np.sum(elig))
     valid_all = (st == 0)
@@ -1435,11 +1630,8 @@ def _summarize_court_eval(grid: dict, st: np.ndarray, sc: dict, betas: dict, ext
     n_val_elig = int(np.sum(valid_elig))
     n_val_all  = int(np.sum(valid_all))
 
-    # Actual RG failure reasons (fixing 105A's 'reason' vs 'failure_reason' P2!)
-    fail_reasons = {}
-    for code in np.unique(st):
-        if code != 0:
-            fail_reasons[STATUS_MAP[int(code)]] = int(np.sum(st == code))
+    fail_reasons_all = _tally_failure_reasons(st, afail, None)
+    fail_reasons_elig = _tally_failure_reasons(st, afail, elig)
 
     tri_rows = []
     for idx in np.where(n_pass_eff == 3)[0]:
@@ -1455,6 +1647,8 @@ def _summarize_court_eval(grid: dict, st: np.ndarray, sc: dict, betas: dict, ext
     min_ze = float(np.min(z_max_eff[elig])) if n_opp_elig > 0 else float("inf")
     min_za = float(np.min(z_max_eff))
     return {
+        "anchor_policy": "stationary_only" if grid["stationary_only"] else "including_alive_drifting",
+        "physical_matching_resolved": bool(n_val_elig > 0),
         "n_unique_opportunities_all": n_opp_all,
         "n_unique_opportunities_eligible": n_opp_elig,
         "n_valid_all": n_val_all, "n_valid_eligible": n_val_elig,
@@ -1465,7 +1659,8 @@ def _summarize_court_eval(grid: dict, st: np.ndarray, sc: dict, betas: dict, ext
         "T_rate_all": (tri_all / n_opp_all) if n_opp_all > 0 else 0.0,
         "min_z_max_eligible": (min_ze if math.isfinite(min_ze) else None),
         "min_z_max_all": (min_za if math.isfinite(min_za) else None),
-        "rg_failure_reasons": fail_reasons,
+        "rg_failure_reasons": fail_reasons_all,
+        "rg_failure_reasons_eligible": fail_reasons_elig,
         "dop853_boundary_rechecked": dop_rechecked,
         "dop853_class_mismatches": dop_mismatch,
         "triple_hit_rows": tri_rows,
@@ -1507,46 +1702,14 @@ def run_part_a3_courts_and_look_elsewhere(
     c99_rg_valid_ok = bool(status_exact == n_val_t and max_s2_err < 1e-7 and max_as_err < 1e-7 and max_a0_err < 1e-5)
     print(f"[A3] C99 vs DOP853 validation ({n_val_t} pts): status={status_exact}/{n_val_t} max_err(s2={max_s2_err:.2e}, as={max_as_err:.2e}, a0={max_a0_err:.2e})", flush=True)
 
-    # 2. Extract calibrated A_MSbar anchor maps for all 4 topologies x {xi=5, xi=6} x {Living, Uniform-Frozen}
+    # 2. Extract calibrated A_MSbar anchor maps uniformly across ALL 4 topologies x {xi=5, xi=6} x {Living, Uniform-Frozen}
     r_a1 = a1["runs"]
-    # Locked 105A Open 2-Wall anchors (L=3, 72 epochs) for Open 2-Wall baseline
     a2_105 = d105a["parts"]["a2_thin_chiral_living_slabs_and_matching" if "a2_thin_chiral_living_slabs_and_matching" in d105a["parts"] else "a2_thin_chiral_living_slabs_gaussian_energy_and_two_method"]
     r105_anc = a2_105["equalized_L3_living_72ep_anchors"]
 
-    def _get_topo_maps(topo_name: str, xi_i: int, liv: bool):
-        msuf = "Liv" if liv else "Frz"
-        if topo_name == "open_2wall":
-            # Only Living available directly in locked 105A anchors (plus frozen uniform diagnostic for Chiral)
-            A4_m, A2_m, Ah_m, p2n = {}, {}, {}, {}
-            for N5 in (6, 7, 8, 9):
-                r4 = r105_anc[f"SU4_xi{xi_i}_N{N5}_Cold"]
-                rc = r105_anc[f"Chiral_xi{xi_i}_N{N5}_Cold"]
-                rh = r105_anc[f"Sp4_xi{xi_i}_N{N5}_Cold"]
-                if r4["stationarity_status"] == "stationary_alive": A4_m[N5] = float(r4["A_MSbar_matched"])
-                if rc["stationarity_status"] == "stationary_alive": A2_m[N5] = float(rc["A_MSbar_matched"])
-                if rh["stationarity_status"] == "stationary_alive": Ah_m[N5] = float(rh["A_MSbar_matched"])
-                p2n[N5] = float(N5)
-            return A4_m, A2_m, Ah_m, p2n
-        elif topo_name == "periodic_S1":
-            A4_m = {N5: r_a1[f"L3_SU4_per_N{N5}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for N5 in (5, 6, 7, 8)}
-            A2_m = {N5: r_a1[f"L3_Chiral_d4_per_N{N5}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for N5 in (5, 6, 7, 8)}
-            Ah_m = {N5: r_a1[f"L3_Sp4_per_N{N5}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for N5 in (5, 6, 7, 8)}
-            return A4_m, A2_m, Ah_m, {N5: float(N5) for N5 in (5, 6, 7, 8)}
-        elif topo_name == "one_wall_site_link":
-            A4_m = {M: r_a1[f"L3_SU4_site_link_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for M in (11, 13, 15)}
-            A2_m = {M: r_a1[f"L3_Chiral_d4_site_link_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for M in (11, 13, 15)}
-            Ah_m = {M: r_a1[f"L3_Sp4_site_link_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for M in (11, 13, 15)}
-            return A4_m, A2_m, Ah_m, {M: 0.5 * M for M in (11, 13, 15)}
-        elif topo_name == "orbifold_S1_Z2":
-            A4_m = {M: r_a1[f"L3_SU4_{'site_site' if M%2==0 else 'site_link'}_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for M in range(10, 17)}
-            A2_m = {M: r_a1[f"L3_Chiral_d4_{'site_site' if M%2==0 else 'site_link'}_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for M in range(10, 17)}
-            Ah_m = {M: r_a1[f"L3_Sp4_{'site_site' if M%2==0 else 'site_link'}_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for M in range(10, 17)}
-            return A4_m, A2_m, Ah_m, {M: 0.5 * M for M in range(10, 17)}
-        raise ValueError(topo_name)
-
     # 3. Live-memory zero-leakage byte-identical test on the full Orbifold S^1/Z_2 clean RG output!
-    A4_o6, A2_o6, Ah_o6, p2n_o6 = _get_topo_maps("orbifold_S1_Z2", 6, True)
-    grid_o6 = _build_unique_grid_arrays(A4_o6, A2_o6, Ah_o6, p2n_o6, 6.0)
+    tmap_o6 = _get_topo_maps_from_runs(r_a1, r105_anc, "orbifold_S1_Z2", 6, True, stationary_only=True)
+    grid_o6 = _build_unique_grid_arrays(tmap_o6)
 
     def _clean_cat_digest(g):
         s_o, a1_o, a2_o, a3_o, _ = _eval_batch_clean_c99(betas, g["A4"], g["AL"], g["AR"], g["Ah"], g["mod"], g["tbr"])
@@ -1567,18 +1730,18 @@ def run_part_a3_courts_and_look_elsewhere(
         for m, ob in saved_b: setattr(m, "PDG2024_EXTERNAL_BUNDLE", ob)
     zero_leak_ok = bool(d_orig == d_del == d_p20)
 
-    # 4. Score all physical (phase = 0) courts across topologies x xi x {Living, Frozen}
+    # 4. Score all physical (phase = 0) courts under UNIFORM PRIMARY stationary_only=True policy
+    #    PLUS segregated sensitivity courts for any court containing alive_drifting anchors!
     courts: dict[str, dict] = {}
+    courts_drifting_sens: dict[str, dict] = {}
     grids_cache: dict[tuple[str, int, bool], dict] = {}
     for topo in ("open_2wall", "periodic_S1", "one_wall_site_link", "orbifold_S1_Z2"):
         for xi_i in (5, 6):
             for liv in (True, False):
                 if topo == "open_2wall" and (not liv):
                     continue
-                A4m, A2m, Ahm, p2n = _get_topo_maps(topo, xi_i, liv)
-                if not (A4m and A2m and Ahm):
-                    continue
-                g = _build_unique_grid_arrays(A4m, A2m, Ahm, p2n, float(xi_i))
+                tmap = _get_topo_maps_from_runs(r_a1, r105_anc, topo, xi_i, liv, stationary_only=True)
+                g = _build_unique_grid_arrays(tmap)
                 grids_cache[(topo, xi_i, liv)] = g
                 st_b, ia1_b, ia2_b, ia3_b, _ = _eval_batch_clean_c99(betas, g["A4"], g["AL"], g["AR"], g["Ah"], g["mod"], g["tbr"])
                 sc = _score_vectorized_pdg(st_b, ia1_b, ia2_b, ia3_b, ext)
@@ -1586,10 +1749,17 @@ def run_part_a3_courts_and_look_elsewhere(
                 courts[key] = _summarize_court_eval(g, st_b, sc, betas, ext, verify_dop853=True)
                 print(
                     f"  [Court {key:28s}] elig={courts[key]['n_unique_opportunities_eligible']:4d} "
-                    f"tri_elig={courts[key]['triple_hits_eligible']:2d} (all={courts[key]['triple_hits_all']:2d}) "
-                    f"min_z_elig={courts[key]['min_z_max_eligible']} (all={courts[key]['min_z_max_all']})",
+                    f"val={courts[key]['n_valid_eligible']:4d} tri_elig={courts[key]['triple_hits_eligible']:2d} "
+                    f"(all={courts[key]['triple_hits_all']:2d}) min_z_elig={courts[key]['min_z_max_eligible']} "
+                    f"(resolved={courts[key]['physical_matching_resolved']})",
                     flush=True,
                 )
+                if tmap["has_any_alive_drifting_anchor"]:
+                    tmap_s = _get_topo_maps_from_runs(r_a1, r105_anc, topo, xi_i, liv, stationary_only=False)
+                    g_s = _build_unique_grid_arrays(tmap_s)
+                    st_s, ia1_s, ia2_s, ia3_s, _ = _eval_batch_clean_c99(betas, g_s["A4"], g_s["AL"], g_s["AR"], g_s["Ah"], g_s["mod"], g_s["tbr"])
+                    sc_s = _score_vectorized_pdg(st_s, ia1_s, ia2_s, ia3_s, ext)
+                    courts_drifting_sens[key] = _summarize_court_eval(g_s, st_s, sc_s, betas, ext, verify_dop853=True)
 
     # 5. Native L=4 non-perturbative single-point orbifold check at M=(13, 11, 14, 11) (Living Cold Flow vs Frozen)
     l4_orb_check = {}
@@ -1621,9 +1791,11 @@ def run_part_a3_courts_and_look_elsewhere(
     #    at BOTH xi=5 (100% cutoff-eligible!) and xi=6 (eligible-only AND all-grid!), for BOTH Living & Frozen!
     B_NULL = 999
     rng_null = np.random.default_rng(1062026)
-    # Draw common uniform fractions u in [-0.5, +0.5] of each grid's OWN step (so shift = u * step in [-step/2, +step/2])!
-    # Wait: for orbifold, step IS already Delta/2 (the half-step!), so shifting uniformly across [-step/2, +step/2]
-    # tiles the exact fundamental Voronoi cell of the grid origin with zero overlap and zero gaps!
+    # Draw common uniform fractions u in [-0.5, +0.5] of each active subset's own index-normalized
+    # median single-step spacing (so shift = u * step in [-step/2, +step/2]).
+    # Note: on living S^1/Z_2 orbifold ladders, the even-odd wall-deficit produces a nonuniform
+    # alternating sawtooth (~1.4 even->odd vs ~6.0 odd->even), so this tiles a characteristic
+    # single-step phase window around the physical origin rather than an exact uniform Voronoi cell.
     u4_ind = rng_null.uniform(-0.5, 0.5, size=(B_NULL, 4))
     u4_shw = u4_ind.copy()
     u4_shw[:, 2] = u4_shw[:, 1]  # phi_R == phi_L (shared weak-sector phase!)
@@ -1633,10 +1805,12 @@ def run_part_a3_courts_and_look_elsewhere(
         A4_0, AL_0, AR_0, Ah_0 = g["A4"][mask], g["AL"][mask], g["AR"][mask], g["Ah"][mask]
         mod_0, tbr_0 = g["mod"][mask], g["tbr"][mask]
         n_opp = len(A4_0)
-        s4, s2, sh = g["step_A4"], g["step_A2"], g["step_Ah"]
+        s4, s2, sh = g["steps_elig"] if use_elig else g["steps_all"]
+        src4, src2, srch = g["step_sources_elig"] if use_elig else g["step_sources_all"]
         # Observed (phase = 0)
         st0, a10, a20, a30, _ = _eval_batch_clean_c99(betas, A4_0, AL_0, AR_0, Ah_0, mod_0, tbr_0)
         sc0 = _score_vectorized_pdg(st0, a10, a20, a30, ext)
+        n_val_0 = int(np.sum(st0 == 0))
         T_obs = float(np.sum(sc0["n_pass"] == 3)) / n_opp
         hits_obs = int(np.sum(sc0["n_pass"] == 3))
         zmin_obs = float(np.min(sc0["z_max"]))
@@ -1659,7 +1833,12 @@ def run_part_a3_courts_and_look_elsewhere(
         fin_z = zmin_draws[np.isfinite(zmin_draws)]
         return {
             "n_opportunities": n_opp,
+            "n_valid_obs": n_val_0,
+            "physical_matching_resolved": bool(n_val_0 > 0),
             "B": B_NULL,
+            "step_policy": "active_subset_index_normalized_median_surviving_stationary_anchors",
+            "used_steps_A4_A2_Ah": [float(s4), float(s2), float(sh)],
+            "used_step_sources_A4_A2_Ah": [src4, src2, srch],
             "hits_obs": hits_obs,
             "T_obs": T_obs,
             "zmin_obs": zmin_obs if math.isfinite(zmin_obs) else None,
@@ -1670,6 +1849,7 @@ def run_part_a3_courts_and_look_elsewhere(
             "p_emp_T_ge_obs": p_ge,
             "p_emp_zmin_le_obs": p_z_le,
             "hits_draws_raw": hits_draws.tolist(),
+            "zmin_draws_raw": [(float(z) if math.isfinite(float(z)) else None) for z in zmin_draws],
         }
 
     print(f"[A3] running B={B_NULL} paired phase-shifted look-elsewhere nulls (20 jobs on {MAX_WORKERS} threads) ...", flush=True)
@@ -1708,7 +1888,8 @@ def run_part_a3_courts_and_look_elsewhere(
         r_ind = null_results[lbl]["indep_4axis"]
         r_shw = null_results[lbl]["shared_weak_phiL_eq_phiR"]
         print(
-            f"  [Null {lbl:32s}] obs={r_ind['hits_obs']:2d} (T={r_ind['T_obs']:.5f}) | "
+            f"  [Null {lbl:32s}] steps={[round(x,2) for x in r_ind['used_steps_A4_A2_Ah']]} "
+            f"obs={r_ind['hits_obs']:2d} (T={r_ind['T_obs']:.5f}) | "
             f"4axis: mean={r_ind['mean_hits_null']:.2f}, P(any)={r_ind['any_hit_prob_null']:.3f}, p={r_ind['p_emp_T_ge_obs']:.4f} | "
             f"shWeak: mean={r_shw['mean_hits_null']:.2f}, P(any)={r_shw['any_hit_prob_null']:.3f}, p={r_shw['p_emp_T_ge_obs']:.4f}",
             flush=True,
@@ -1726,6 +1907,7 @@ def run_part_a3_courts_and_look_elsewhere(
             diff = hl - hf
             obs_diff = rl[nk]["T_obs"] - rf[nk]["T_obs"]
             paired_contrasts[base][nk] = {
+                "living_physical_matching_resolved": bool(rl[nk]["physical_matching_resolved"]),
                 "obs_T_liv_minus_frz": obs_diff,
                 "null_mean_T_liv_minus_frz": float(np.mean(diff)),
                 "frac_null_liv_gt_frz": float(np.mean(diff > 0.0)),
@@ -1751,6 +1933,7 @@ def run_part_a3_courts_and_look_elsewhere(
     elapsed = time.perf_counter() - t0
     return {
         "elapsed_s": elapsed,
+        "primary_anchor_policy": "uniform_stationary_only_with_full_prespecified_denominators",
         "c99_vs_dop853_validation": {
             "n_test_pts": n_val_t, "status_exact_matches": status_exact,
             "max_s2_err": max_s2_err, "max_as_err": max_as_err, "max_a0_err": max_a0_err,
@@ -1761,6 +1944,7 @@ def run_part_a3_courts_and_look_elsewhere(
             "sha256_orig": d_orig, "sha256_del": d_del, "sha256_p20": d_p20,
         },
         "courts_all_topologies": courts,
+        "courts_including_drifting_sensitivity": courts_drifting_sens,
         "native_L4_orbifold_M13_11_14_11_check": l4_orb_check,
         "phase_shifted_look_elsewhere_B999": null_results,
         "paired_living_vs_frozen_phase_contrasts": paired_contrasts,
@@ -1769,28 +1953,159 @@ def run_part_a3_courts_and_look_elsewhere(
 
 
 # ==============================================================================
-# G8 — INDEPENDENT SERIALIZED RELOAD RECOMPUTATION
+# G8 — INDEPENDENT SERIALIZED RELOAD RECOMPUTATION (FULL COURT + PHASE COVERAGE)
 # ==============================================================================
 
 def verify_g8_from_serialized_json(json_path: Path) -> dict[str, Any]:
     data = json.loads(json_path.read_text())
+    d103a = json.loads(LOCKED_103A.read_text())
+    d105a = json.loads(LOCKED_105A.read_text())
+    betas = _build_rg_betas(d103a)
+    ext = dict(exp101a.PDG2024_EXTERNAL_BUNDLE)
+
+    r_a1 = data["parts"]["a1_L3_living_vs_frozen_periodic_and_orbifold_runs"]["runs"]
+    a2_105 = d105a["parts"]["a2_thin_chiral_living_slabs_and_matching" if "a2_thin_chiral_living_slabs_and_matching" in d105a["parts"] else "a2_thin_chiral_living_slabs_gaussian_energy_and_two_method"]
+    r105_anc = a2_105["equalized_L3_living_72ep_anchors"]
     a3 = data["parts"]["a3_blind_courts_and_look_elsewhere"]
-    nulls = a3["phase_shifted_look_elsewhere_B999"]
+
     max_err = 0.0
+
+    # 1. Independently re-evaluate ALL primary (stationary_only) AND sensitivity courts from serialized A1 + 105A runs
+    courts_ok = True
+    sens_ok = True
+    grids_re: dict[tuple[str, int, bool], dict] = {}
+    for topo in ("open_2wall", "periodic_S1", "one_wall_site_link", "orbifold_S1_Z2"):
+        for xi_i in (5, 6):
+            for liv in (True, False):
+                if topo == "open_2wall" and (not liv):
+                    continue
+                key = f"{topo}_xi{xi_i}_{'Liv' if liv else 'Frz'}"
+                tmap = _get_topo_maps_from_runs(r_a1, r105_anc, topo, xi_i, liv, stationary_only=True)
+                g = _build_unique_grid_arrays(tmap)
+                grids_re[(topo, xi_i, liv)] = g
+                st_b, ia1_b, ia2_b, ia3_b, _ = _eval_batch_clean_c99(betas, g["A4"], g["AL"], g["AR"], g["Ah"], g["mod"], g["tbr"])
+                sc = _score_vectorized_pdg(st_b, ia1_b, ia2_b, ia3_b, ext)
+                rec = _summarize_court_eval(g, st_b, sc, betas, ext, verify_dop853=True)
+                stored = a3["courts_all_topologies"].get(key)
+                if stored is None:
+                    courts_ok = False
+                    continue
+                for fld in (
+                    "anchor_policy", "physical_matching_resolved",
+                    "n_unique_opportunities_all", "n_unique_opportunities_eligible",
+                    "n_valid_all", "n_valid_eligible",
+                    "triple_hits_eligible", "triple_hits_all",
+                    "rg_failure_reasons", "rg_failure_reasons_eligible",
+                ):
+                    if rec[fld] != stored.get(fld):
+                        courts_ok = False
+                for zf in ("min_z_max_eligible", "min_z_max_all"):
+                    if (rec[zf] is None) != (stored.get(zf) is None):
+                        courts_ok = False
+                    elif rec[zf] is not None:
+                        diff_z = abs(float(rec[zf]) - float(stored[zf]))
+                        max_err = max(max_err, diff_z)
+                        if diff_z > 1e-11:
+                            courts_ok = False
+                if tmap["has_any_alive_drifting_anchor"]:
+                    tmap_s = _get_topo_maps_from_runs(r_a1, r105_anc, topo, xi_i, liv, stationary_only=False)
+                    g_s = _build_unique_grid_arrays(tmap_s)
+                    st_s, ia1_s, ia2_s, ia3_s, _ = _eval_batch_clean_c99(betas, g_s["A4"], g_s["AL"], g_s["AR"], g_s["Ah"], g_s["mod"], g_s["tbr"])
+                    sc_s = _score_vectorized_pdg(st_s, ia1_s, ia2_s, ia3_s, ext)
+                    rec_s = _summarize_court_eval(g_s, st_s, sc_s, betas, ext, verify_dop853=True)
+                    st_sens = a3.get("courts_including_drifting_sensitivity", {}).get(key)
+                    if st_sens is None:
+                        sens_ok = False
+                    else:
+                        for fld in ("n_unique_opportunities_eligible", "n_valid_eligible", "triple_hits_eligible", "triple_hits_all"):
+                            if rec_s[fld] != st_sens.get(fld):
+                                sens_ok = False
+
+    # 2. Independently verify ALL phase-null active step widths, hit ranks, AND zmin ranks from serialized raw draws
+    nulls = a3["phase_shifted_look_elsewhere_B999"]
     ranks_ok = True
+    steps_ok = True
     for lbl, blk in nulls.items():
+        # Parse lbl: f"{topo}_xi{xi_i}_{'Liv' if liv else 'Frz'}_{'elig' if use_e else 'all'}"
+        parts_xi = lbl.rsplit("_xi", 1)
+        topo_l = parts_xi[0]
+        rest = parts_xi[1].split("_")
+        xi_l = int(rest[0]); liv_l = (rest[1] == "Liv"); use_el = (rest[2] == "elig")
+        g_l = grids_re[(topo_l, xi_l, liv_l)]
+        exp_steps = g_l["steps_elig"] if use_el else g_l["steps_all"]
         for nk in ("indep_4axis", "shared_weak_phiL_eq_phiR"):
             d = blk[nk]
+            for sv_re, sv_st in zip(exp_steps, d["used_steps_A4_A2_Ah"]):
+                de = abs(float(sv_re) - float(sv_st))
+                max_err = max(max_err, de)
+                if de > 1e-12:
+                    steps_ok = False
             arr = np.array(d["hits_draws_raw"], dtype=np.float64)
+            z_raw = np.array([float("inf") if (v is None) else float(v) for v in d["zmin_draws_raw"]], dtype=np.float64)
+            z_obs = float("inf") if (d["zmin_obs"] is None) else float(d["zmin_obs"])
             B = int(d["B"]); n_opp = int(d["n_opportunities"])
             T_arr = arr / n_opp
             T_obs = float(d["hits_obs"]) / n_opp
             p_rec = float((1 + np.sum(T_arr >= T_obs - 1e-15)) / (B + 1))
-            max_err = max(max_err, abs(p_rec - float(d["p_emp_T_ge_obs"])), abs(float(np.mean(arr)) - float(d["mean_hits_null"])))
-            if abs(p_rec - float(d["p_emp_T_ge_obs"])) > 1e-12:
+            pz_rec = float((1 + np.sum(z_raw <= z_obs + 1e-15)) / (B + 1))
+            fin_z = z_raw[np.isfinite(z_raw)]
+            med_z_rec = float(np.median(fin_z)) if len(fin_z) > 0 else None
+            errs = [
+                abs(p_rec - float(d["p_emp_T_ge_obs"])),
+                abs(pz_rec - float(d["p_emp_zmin_le_obs"])),
+                abs(float(np.mean(arr)) - float(d["mean_hits_null"])),
+                abs(float(np.mean(T_arr)) - float(d["mean_T_null"])),
+                abs(float(np.mean(arr > 0)) - float(d["any_hit_prob_null"])),
+            ]
+            if (med_z_rec is None) != (d["median_zmin_null"] is None):
                 ranks_ok = False
-    # Independently re-score all stored triple_hit_rows using exp099a / PDG tolerances
-    ext = dict(exp101a.PDG2024_EXTERNAL_BUNDLE)
+            elif med_z_rec is not None:
+                errs.append(abs(med_z_rec - float(d["median_zmin_null"])))
+            max_err = max(max_err, max(errs))
+            if max(errs) > 1e-12:
+                ranks_ok = False
+
+    # 3. Independently verify paired Living-vs-Frozen phase contrasts & best-of-3 topologies multiplicity
+    paired_ok = True
+    for base, pblk in a3["paired_living_vs_frozen_phase_contrasts"].items():
+        rl = nulls[f"{base}_Liv_elig"]; rf = nulls[f"{base}_Frz_elig"]
+        for nk in ("indep_4axis", "shared_weak_phiL_eq_phiR"):
+            B = int(rl[nk]["B"])
+            hl = np.array(rl[nk]["hits_draws_raw"], dtype=np.float64) / rl[nk]["n_opportunities"]
+            hf = np.array(rf[nk]["hits_draws_raw"], dtype=np.float64) / rf[nk]["n_opportunities"]
+            diff = hl - hf
+            obs_diff = float(rl[nk]["T_obs"]) - float(rf[nk]["T_obs"])
+            st_p = pblk[nk]
+            pe = max(
+                abs(obs_diff - float(st_p["obs_T_liv_minus_frz"])),
+                abs(float(np.mean(diff)) - float(st_p["null_mean_T_liv_minus_frz"])),
+                abs(float(np.mean(diff > 0.0)) - float(st_p["frac_null_liv_gt_frz"])),
+                abs(float((1 + np.sum(diff >= obs_diff - 1e-15)) / (B + 1)) - float(st_p["p_emp_diff_ge_obs"])),
+            )
+            max_err = max(max_err, pe)
+            if pe > 1e-12:
+                paired_ok = False
+
+    best3_ok = True
+    top3_keys = ["periodic_S1_xi5_Liv_elig", "one_wall_site_link_xi5_Liv_elig", "orbifold_S1_Z2_xi5_Liv_elig"]
+    for nk, st_b3 in a3["best_of_3_topologies_xi5_multiplicity"].items():
+        B = int(nulls[top3_keys[0]][nk]["B"])
+        obs_max_T = max(float(nulls[k][nk]["T_obs"]) for k in top3_keys)
+        null_max_T = np.maximum.reduce([
+            np.array(nulls[k][nk]["hits_draws_raw"], dtype=np.float64) / nulls[k][nk]["n_opportunities"]
+            for k in top3_keys
+        ])
+        b3e = max(
+            abs(obs_max_T - float(st_b3["obs_max_T_across_3_topos"])),
+            abs(float(np.mean(null_max_T)) - float(st_b3["null_mean_max_T"])),
+            abs(float(np.mean(null_max_T > 0.0)) - float(st_b3["null_any_hit_prob_across_3_topos"])),
+            abs(float((1 + np.sum(null_max_T >= obs_max_T - 1e-15)) / (B + 1)) - float(st_b3["p_emp_best_of_3"])),
+        )
+        max_err = max(max_err, b3e)
+        if b3e > 1e-12:
+            best3_ok = False
+
+    # 4. Independently re-score all stored triple_hit_rows using PDG tolerances
     re_tri_ok = True
     for ckey, cval in a3["courts_all_topologies"].items():
         n_el = sum(1 for r in cval["triple_hit_rows"] if r["cutoff_eligible"])
@@ -1805,10 +2120,17 @@ def verify_g8_from_serialized_json(json_path: Path) -> dict[str, Any]:
             max_err = max(max_err, abs(z_re - float(r["z_max"])))
             if z_re > 1.0 + 1e-9:
                 re_tri_ok = False
+
+    g8_pass = bool(courts_ok and sens_ok and steps_ok and ranks_ok and paired_ok and best3_ok and re_tri_ok and max_err < 1e-11)
     return {
-        "G8_pass": bool(ranks_ok and re_tri_ok and max_err < 1e-11),
+        "G8_pass": g8_pass,
         "max_recomputation_abs_diff": max_err,
-        "all_phase_ranks_reproduced": ranks_ok,
+        "all_primary_courts_reproduced": courts_ok,
+        "all_sensitivity_courts_reproduced": sens_ok,
+        "all_active_steps_reproduced": steps_ok,
+        "all_phase_hit_and_zmin_ranks_reproduced": ranks_ok,
+        "all_paired_contrasts_reproduced": paired_ok,
+        "all_best_of_3_reproduced": best3_ok,
         "all_triple_scores_reproduced": re_tri_ok,
     }
 
@@ -1874,18 +2196,20 @@ def make_figure_126(a1: dict, a2: dict, a3: dict, d105a: dict) -> None:
         ("orbifold_S1_Z2_xi5_Frz", "$S^1/\\mathbb{Z}_2$\n$\\xi=5$ Frz"),
         ("orbifold_S1_Z2_xi6_Liv", "$S^1/\\mathbb{Z}_2$\n$\\xi=6$ Liv"),
     ]
-    z_el = [cts[k]["min_z_max_eligible"] for k, _ in c_keys]
+    z_el = [(cts[k]["min_z_max_eligible"] if cts[k]["min_z_max_eligible"] is not None else np.nan) for k, _ in c_keys]
     tri_el = [cts[k]["triple_hits_eligible"] for k, _ in c_keys]
     cols_c = ["#2ca02c" if t > 0 else "#4c78a8" for t in tri_el]
     xc = np.arange(len(c_keys))
-    ax.bar(xc, z_el, color=cols_c, alpha=0.88, edgecolor="#222222", lw=0.7)
+    ax.bar(xc, [0.0 if np.isnan(z) else z for z in z_el], color=cols_c, alpha=0.88, edgecolor="#222222", lw=0.7)
     ax.axhline(1.0, color="#d62728", ls="--", lw=1.4, label="Triple-Pass Threshold ($z_{\\max} \\leq 1$)")
     for i, (zv, tv) in enumerate(zip(z_el, tri_el)):
-        ax.annotate(f"z={zv:.2f}\n({tv} hit)", (i, zv), textcoords="offset points", xytext=(0, 4), ha="center", fontsize=7.5, fontweight="bold")
+        lbl_z = f"z={zv:.2f}\n({tv} hit)" if not np.isnan(zv) else "unres.\n(0 hit)"
+        ax.annotate(lbl_z, (i, 0.0 if np.isnan(zv) else zv), textcoords="offset points", xytext=(0, 4), ha="center", fontsize=7.5, fontweight="bold")
     ax.set_xticks(xc); ax.set_xticklabels([lb for _, lb in c_keys], fontsize=7.6)
-    ax.set_title("(C) Eligible Courts: Best Worst-Observable Error $z_{\\max}$", fontsize=9.8)
+    ax.set_title("(C) Eligible Courts (Stationary-Only): Best Error $z_{\\max}$", fontsize=9.8)
     ax.set_ylabel("Minimum $z_{\\max}$ (Eligible $\\xi \\leq N_{\\mathrm{eff}}$)")
-    ax.set_ylim(0, max(z_el) * 1.25)
+    fin_z_el = [z for z in z_el if not np.isnan(z)]
+    ax.set_ylim(0, (max(fin_z_el) if fin_z_el else 2.0) * 1.25)
     ax.grid(axis="y", alpha=0.25); ax.legend(fontsize=7.8, loc="upper right")
 
     # Panel D: B=999 Directive #0 Phase-Shifted Look-Elsewhere Distribution (Orbifold xi=5 Eligible: Living vs Frozen)
@@ -1946,7 +2270,11 @@ def main() -> None:
     g3_ok = bool(a0["G3_pass"])
     g4_ok = bool(a1["all_sweeps_exact_matched"] and a1["n_runs"] > 0)
     g5_ok = bool(a2["all_polar_branch_failures_zero"] and a2["all_living_runs_strictly_interior_flow"])
-    g6_ok = bool(len(a3["courts_all_topologies"]) >= 12 and all(v["dop853_class_mismatches"] == 0 for v in a3["courts_all_topologies"].values()))
+    g6_ok = bool(
+        len(a3["courts_all_topologies"]) == 14
+        and all(v["dop853_class_mismatches"] == 0 for v in a3["courts_all_topologies"].values())
+        and all(v["dop853_class_mismatches"] == 0 for v in a3["courts_including_drifting_sensitivity"].values())
+    )
     g7_ok = bool(a3["zero_leakage_live_memory_certificate"]["byte_identical"] and a3["c99_vs_dop853_validation"]["pass"])
 
     payload = {
