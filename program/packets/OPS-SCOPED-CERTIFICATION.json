@@ -12,11 +12,18 @@
       "initial": true,
       "reason": "Bind independent review to the affected checks, reusing certified unchanged inputs and retaining full coverage for the controller and the pending navigation migration.",
       "stage": "scout"
+    },
+    {
+      "actor": "lean-steward",
+      "at": "2026-12-18T21:41:01.018795Z",
+      "event_id": "20261218T214101Z-OPS-SCOPED-CERTIFICATION-transition-79c31e0da91d",
+      "reason": "Submit the research guide migration and scoped verification policy for full, independent review against the published R8 release. Include both sides of each file move and the previous release tracker closure.",
+      "stage": "proposed"
     }
   ],
   "id": "OPS-SCOPED-CERTIFICATION",
   "lane": "operations",
-  "next_action": "Exercise focused and fallback routes in isolated fixtures before full independent certification.",
+  "next_action": "Certify the exact clean tree with all suites before a guarded local main cutover. Preserve the active parent checkout and pins.",
   "objective": "Bind independent review to the affected checks, reusing certified unchanged inputs and retaining full coverage for the controller and the pending navigation migration.",
   "prerequisites": [],
   "priority": "P0",
@@ -27,7 +34,7 @@
     "referee": "fresh-certification-policy-referee",
     "scout": "lean-steward"
   },
-  "stage": "scout",
+  "stage": "proposed",
   "success_criteria": [
     "Make scoped review exact across readiness, detached checks, receipts and cutover.",
     "Keep full certification mandatory for shared verification changes, mixed risk and releases."
