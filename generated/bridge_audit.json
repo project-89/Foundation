@@ -1,20 +1,20 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2141,
+  "standalone_mathematics": 2144,
   "spine_law_strict": 442,
-  "spine_conjunction_bundle": 147,
+  "spine_conjunction_bundle": 148,
   "scaffold": 39,
   "primitive_mention_only": 49,
   "eft_interface_bridged": 30,
   "controller": 130},
  "summary_by_rung":
- [{"total": 2955,
+ [{"total": 2959,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
-    "standalone_mathematics": 1871,
+    "standalone_mathematics": 1874,
     "spine_law_strict": 438,
-    "spine_conjunction_bundle": 125,
+    "spine_conjunction_bundle": 126,
     "scaffold": 39,
     "primitive_mention_only": 49,
     "eft_interface_bridged": 0,
@@ -571,6 +571,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.JointCoherenceConvergenceUC.joint_dissipation_tendsto_zero_unconditional"},
+  {"total_conjuncts": 4,
+   "title":
+   "Unified living Language-to-Vocal CliffordCLR law: Spine.clr-rooted quartic glide damping and passive waveguide conservation for unseen-text trajectories",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.LanguageVocalManifoldAlignment.living_language_to_vocal_clifford_clr_law"},
   {"total_conjuncts": 4,
    "title":
    "FINITE-CONTRAST NOISY-RIVAL-HEAD-START HALTING ON TWOOSCAMPQUAT (LOHERHS) VS. PREMATURE C_MIN = 0 AND EVERY FIXED HORIZON TAU_FIX <= TAU_BAR: EXACT CROSSOVER TRICHOTOMY, ZERO-ORACLE BLIND LEADERCONTRAST STOPPING, EXACT 2*TAU_CROSS < TAU_HALT <-> PCRIT < 1/2 <-> 1 - R_1/R_2 < C_MIN EQUIVALENCES, EQUAL-WEIGHT (P = 1/2) DICHOTOMY & SHARP WEIGHTED-MIXTURE DOMINANCE (LOHERHS ROOTING + Wave 21 runnerUpContrast & contrastHaltTime, twoOscMotherEnergy; cures d442 M1 + M2 / LM-4) - proves: (a) under true drives h_2 < h_1 (Delta = h_1 - h_2 > 0) and noisy rival head-start 0 < r_1 < r_2, twoOscAmpQuat obeys exact loheRHS ODE & strict twoOscMotherEnergy dissipation with exact crossover trichotomy at tau_cross = log(r_2/r_1)/Delta > 0 (re < imI iff tau < tau_cross; premature c_min = 0 commits WRONG at tau = 0; runnerUpContrast = 0 at tau_cross and increases strictly monotonically to 1 for all tau > tau_cross with zero double-lighting trough); (b) rivalContrast peaks at tau = 0 with value 1 - r_1/r_2 and decreases strictly to 0 at tau_cross, proving exact two-way equivalences 2*tau_cross < tau_halt <-> pCrit < 1/2 <-> 1 - r_1/r_2 < c_min <-> r_2/r_1 < 1/(1 - c_min) (with exact misfire converse at c_min <= 1 - r_1/r_2), and under 1 - r_1/r_2 < c_min < 1 the zero-oracle blind leaderContrast NEVER triggers falsely on [0, tau_cross] and obeys c_min <= leaderContrast <-> tau_halt <= tau for all tau >= 0 (committing CORRECT at tau_halt = contrastHaltTime); (c) on Easy/Hard mixtures (0 < Delta_hard < Delta_easy), proves equal-weight (p = 1/2) raw-argmax correctness at tau_bar(1/2) (tau_cross(hard) < tau_bar(1/2), so re > imI) alongside universal p in (0, 1) confidence-contrast dominance (tau_e < tau_bar(p) < tau_h so leaderContrast < c_min on [0, tau_bar(p)]), AND exact sharp weighted-mixture iff tau_bar(p) < tau_cross(hard) <-> (1 - p)*(Delta_hard/Delta_easy) + p < pCrit (impossible for p >= pCrit; achievable for 0 < p < pCrit once Delta_easy > Delta_hard*(1 - p)/(pCrit - p)) simultaneously dominating BOTH c_min = 0 (wrong on Easy & Hard) AND every fixed horizon 0 <= tau_fix <= tau_bar (rival still leads on Hard); and (d) exact rational witness p = 1/4, r_1 = 1, r_2 = 3, c_min = 3/4, Delta_easy = 10, Delta_hard = 1 (tau_bar(1/4) = (13/40)*log 12 < log 3 = tau_cross(hard) < (11/20)*log 12 = tau_bar(1/2) < log 12 = tau_halt(hard))",
@@ -5549,7 +5558,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3288,
+ "node_count": 3292,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 49,
    "title":
