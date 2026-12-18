@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2203,
+  "standalone_mathematics": 2206,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 55,
+  "eft_interface_bridged": 57,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 422,
+  {"total": 427,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 334,
+    "standalone_mathematics": 337,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 55,
+    "eft_interface_bridged": 57,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 422,
+ {"total": 427,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -3272,6 +3272,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingLocalizedCurvatureYukawaGreenAndOpticalMetricLaw.two_source_nonlinear_superadditive_deepening_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4A (MOD 109) — `.rooted` LIVING MASSLESS DIFFUSIVE-FLUX & TRANSONIC HORIZON BRIDGE (`eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingMasslessScaleInvariantGravityAndOneWayHorizonLaw.canonical_living_massless_flux_and_one_way_horizon_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 109) — NON-VACUOUS LIVING MASSLESS & ONE-WAY HORIZON WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingMasslessScaleInvariantGravityAndOneWayHorizonLaw.canonical_living_massless_horizon_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 1 (MOD 109) — FIXED-SCALE CONSERVED-BUDGET SCREENING NO-GO & CAHN–HILLIARD DICHOTOMY",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingMasslessScaleInvariantGravityAndOneWayHorizonLaw.fixed_scale_conserved_budget_screening_and_cahn_hilliard_dichotomy"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 2 (MOD 109) — GAUSS-LAW DIFFUSIVE-FLUX MASSLESS `1/r` PROTECTION, PAULI–VILLARS & LIVING `G_N` AMPLIFICATION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingMasslessScaleInvariantGravityAndOneWayHorizonLaw.gauss_law_diffusive_flux_massless_pauli_villars_and_living_G_amplification_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 3 (MOD 109) — PAINLEVÉ–GULLSTRAND LIVING TRANSONIC ONE-WAY HORIZON & DEEP OPTICAL TRAP LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingMasslessScaleInvariantGravityAndOneWayHorizonLaw.painleve_gullstrand_living_transonic_one_way_horizon_and_optical_trap_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 6,
     "title":
@@ -6239,12 +6299,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 334,
+   "standalone_mathematics": 337,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 55,
+   "eft_interface_bridged": 57,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -6582,7 +6642,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3362,
+ "node_count": 3367,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6818,6 +6878,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingLocalizedCurvatureYukawaGreenAndOpticalMetricLaw.canonical_three_shell_living_bowl_witness"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4A (MOD 109) — `.rooted` LIVING MASSLESS DIFFUSIVE-FLUX & TRANSONIC HORIZON BRIDGE (`eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingMasslessScaleInvariantGravityAndOneWayHorizonLaw.canonical_living_massless_flux_and_one_way_horizon_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 109) — NON-VACUOUS LIVING MASSLESS & ONE-WAY HORIZON WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingMasslessScaleInvariantGravityAndOneWayHorizonLaw.canonical_living_massless_horizon_witness"},
   {"total_conjuncts": 12,
    "title":
    "PART 3 (MOD 91) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `LivingOrbifoldPrecisionUnificationPackage` MASTER BRIDGE (`.rooted`, `eft_interface_bridged`)",
