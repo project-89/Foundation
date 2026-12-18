@@ -1175,7 +1175,8 @@ def run_part_a0_fixtures(clean_tree: bool) -> dict[str, Any]:
     #    - Stage 0: 3 slots (0: slice test, 1: replay test, 2: zero-src test)
     #    - Stage 1: 3*14*8 + 3*8 = 360 uniform calibration jobs
     #    - Stage 2: 5 independent equilibrium covariance/cumulant jobs
-    #    - Stage 3: 6*16 (L12 primary) + 2*16 (amp sens) + 3*8 (direct/step/sweep) + 2*16 (L8) + 4*16 (L16) = 248 unique jobs
+    #    - Stage 3: 6*16 (L12 primary) + 2*16 (amp sens) + 6*8 (direct h0/h0.001/h0.004, crn h0.004, step, sweep)
+    #               + 2*16 (L8) + 4*16 (L16) = 272 unique jobs
     #      (Note: L12_near_chA_h0p001_tangent intentionally pairs its 16 block keys with L12_near_chA_h0p001 for exact CRN.)
     #    - Stage 4: 3*16 = 48 unique block keys (run_idx*100 + b for run_idx in {0,1,2}; matched corners & tangent share within block)
     #    - Stage 5: 10 forward (0..9) + 10 reverse (20..29) + 6 bisection (50..55) = 26 jobs
@@ -1187,7 +1188,7 @@ def run_part_a0_fixtures(clean_tree: bool) -> dict[str, Any]:
         actual_keys.append(make_philox_key(1, jid, 0))
     for jid in range(5):
         actual_keys.append(make_philox_key(2, jid, 0))
-    for jid in range(248):
+    for jid in range(272):
         actual_keys.append(make_philox_key(3, jid, 0))
     for run_idx in range(3):
         for b in range(16):
@@ -1258,7 +1259,7 @@ def run_part_a1_uniform_fold_calibration() -> dict[str, Any]:
 
     for L in (8, 12, 16):
         n_rep = 8
-        n_meas = 300 if L <= 12 else 200
+        n_meas = 500
         jobs = []
         for ti, tv in enumerate(t_grid):
             for rep in range(n_rep):
@@ -1269,7 +1270,7 @@ def run_part_a1_uniform_fold_calibration() -> dict[str, Any]:
         def _worker(job):
             ti, tv, rep, k0, k1 = job
             cm, cp, vs = ctypes.c_double(), ctypes.c_double(), ctypes.c_double()
-            lib.run_uniform_xy_calib(L, tv, 250, n_meas, 2, 2, k0, k1, ctypes.byref(cm), ctypes.byref(cp), ctypes.byref(vs), None)
+            lib.run_uniform_xy_calib(L, tv, 250, n_meas, 3, 2, k0, k1, ctypes.byref(cm), ctypes.byref(cp), ctypes.byref(vs), None)
             return ti, float(cm.value), float(cp.value), float(vs.value)
 
         by_ti: dict[int, list[tuple[float, float, float]]] = {i: [] for i in range(len(t_grid))}
@@ -1299,24 +1300,31 @@ def run_part_a1_uniform_fold_calibration() -> dict[str, Any]:
                 "g_fold": g_fold, "drift_gap": drift_gap,
             })
 
-        # Method 1: Covariance zero-crossing of g_fold(t)
-        t_fold_cov = None
+        # Method 1: Covariance zero-crossing of g_fold(t) — smooth quadratic on trough window [0.88, 0.98] + raw linear bracket
+        t_fold_cov_lin = None
         for a, b in zip(curve[:-1], curve[1:]):
             if a["g_fold"] <= 0.0 < b["g_fold"]:
                 frac = -a["g_fold"] / (b["g_fold"] - a["g_fold"])
-                t_fold_cov = a["t"] + frac * (b["t"] - a["t"])
+                t_fold_cov_lin = a["t"] + frac * (b["t"] - a["t"])
                 break
-        # Method 2: Direct quadratic minimum of beta_eq(t) around its grid minimum
-        bi = int(np.argmin([row["beta_eq"] for row in curve]))
-        if 0 < bi < len(curve) - 1:
-            t1, t2, t3 = curve[bi - 1]["t"], curve[bi]["t"], curve[bi + 1]["t"]
-            b1, b2, b3 = curve[bi - 1]["beta_eq"], curve[bi]["beta_eq"], curve[bi + 1]["beta_eq"]
-            coef = np.polyfit([t1, t2, t3], [b1, b2, b3], 2)
-            t_fold_min = float(-coef[1] / (2.0 * coef[0])) if coef[0] > 0 else t2
+        trough_pts = [r for r in curve if 0.88 <= r["t"] <= 0.98]
+        t_tr = np.array([r["t"] for r in trough_pts], dtype=np.float64)
+        g_tr = np.array([r["g_fold"] for r in trough_pts], dtype=np.float64)
+        g_coef = np.polyfit(t_tr, g_tr, 2)
+        g_roots = [float(rt.real) for rt in np.roots(g_coef) if abs(rt.imag) < 1e-9 and 0.88 <= rt.real <= 0.98]
+        t_fold_cov = g_roots[0] if g_roots else t_fold_cov_lin
+
+        # Method 2: Direct inverse-variance weighted quadratic minimum of beta_eq(t) over trough window [0.88, 0.98]
+        b_tr = np.array([r["beta_eq"] for r in trough_pts], dtype=np.float64)
+        b_se = np.array([max(r["t"] * r["c_se"] / (r["K_eq"] ** 2 * r["Fp_eq"]), 1e-6) for r in trough_pts], dtype=np.float64)
+        coef = np.polyfit(t_tr, b_tr, 2, w=1.0 / b_se)
+        if coef[0] > 0.0:
+            t_fold_min = float(-coef[1] / (2.0 * coef[0]))
             beta_fold_min = float(np.polyval(coef, t_fold_min))
         else:
-            t_fold_min = curve[bi]["t"]
-            beta_fold_min = curve[bi]["beta_eq"]
+            bi = int(np.argmin(b_tr))
+            t_fold_min = float(t_tr[bi])
+            beta_fold_min = float(b_tr[bi])
 
         # Interpolate K_fold and beta_fold_cov at t_fold_cov
         t_arr = np.array([r["t"] for r in curve])
@@ -1334,6 +1342,7 @@ def run_part_a1_uniform_fold_calibration() -> dict[str, Any]:
         results_by_L[f"L{L}"] = {
             "L": L,
             "t_fold_cov": t_fold_cov,
+            "t_fold_cov_linear_bracket": t_fold_cov_lin,
             "t_fold_direct_min": t_fold_min,
             "K_fold": K_fold,
             "beta_fold_cov": beta_fold_cov,
@@ -1354,7 +1363,7 @@ def run_part_a1_uniform_fold_calibration() -> dict[str, Any]:
             def _w_lg(rep):
                 k0, k1 = make_philox_key(1, job_counter + rep, 0)
                 cm, cp, vs = ctypes.c_double(), ctypes.c_double(), ctypes.c_double()
-                lib.run_uniform_xy_calib(L_lg, tv, 220, 120, 2, 2, k0, k1, ctypes.byref(cm), ctypes.byref(cp), ctypes.byref(vs), None)
+                lib.run_uniform_xy_calib(L_lg, tv, 220, 250, 3, 2, k0, k1, ctypes.byref(cm), ctypes.byref(cp), ctypes.byref(vs), None)
                 return float(cm.value), float(cp.value), float(vs.value)
             with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
                 reps = list(ex.map(_w_lg, range(8)))
@@ -1399,8 +1408,8 @@ def run_part_a2_microscopic_predictions(a1: dict) -> dict[str, Any]:
         (12, "far",  0.001, 2400),
         (12, "mid",  0.001, 2400),
         (12, "near", 0.001, 3200),
-        (16, "far",  0.001, 1400),
-        (16, "near", 0.001, 1800),
+        (16, "far",  0.001, 2400),
+        (16, "near", 0.001, 2800),
     ]
     for L, rname, h, n_snaps in specs_cov:
         op = a1["by_L"][f"L{L}"]["operating_points"][rname]
@@ -1557,7 +1566,7 @@ def run_part_a3_production_and_fss(a1: dict, a2: dict) -> tuple[dict[str, Any], 
     N_BLOCKS = 16
     N_EPOCHS = 1200
     N_DISCARD = 600
-    SWEEPS_EP = 8
+    SWEEPS_EP = 6
     ETA_DT = 2.0
 
     spec8  = build_shell_readout_spec(8,  max_shell=4)
@@ -1609,19 +1618,24 @@ def run_part_a3_production_and_fss(a1: dict, a2: dict) -> tuple[dict[str, Any], 
     print(f"[A3 L12_near_chA_tangent] core={arms['L12_near_chA_h0p001_tangent']['shell_stats']['core']['mean']*1e3:.4f} "
           f"sh1={arms['L12_near_chA_h0p001_tangent']['shell_stats']['shell_1']['mean']*1e3:.4f} (x1e-3)", flush=True)
 
-    # 3. Direct un-variated cross-check (mode=2), Step-halving (eta_dt=1.0, 2x epochs), & Doubled-sweeps (16 sw/ep) at L=12 near Ch A
+    # 3. Adiabatic direct un-variated cross-check (mode=2 at eta_dt=0.25, 48 sw/ep, T_burn=250: h=0, h=0.001, h=0.004 + CRN h=0.004),
+    #    plus Step-halving (eta_dt=1.0, 2x epochs), & Doubled-sweeps (12 sw/ep) at L=12 near Ch A
     sens_checks: dict[str, Any] = {}
-    for sname, smode, sep, sdisc, ssw, seta, nblk in [
-        ("direct_unvariated", 2, 1600, 800, 12, 2.0, 8),
-        ("step_halving_eta1", 0, 2400, 1200, 8, 1.0, 8),
-        ("doubled_sweeps_16", 0, 1200, 600, 16, 2.0, 8),
+    for sname, h_s, smode, sep, sdisc, ssw, seta, nblk in [
+        ("direct_unvariated_h0",      0.0,   2, 2000, 1000, 48, 0.25, 8),
+        ("direct_unvariated_h0p001",  0.001, 2, 2000, 1000, 48, 0.25, 8),
+        ("direct_unvariated_h0p004",  0.004, 2, 2000, 1000, 48, 0.25, 8),
+        ("crn_h0p004",                0.004, 0, 1200,  600,  6, 2.0,  8),
+        ("step_halving_eta1",         0.001, 0, 2400, 1200,  6, 1.0,  8),
+        ("doubled_sweeps_12",         0.001, 0, 1200,  600, 12, 2.0,  8),
     ]:
-        res = _run_paired_blocks(12, op12_near, make_star_mask(12, (0, 0, 0), 0.001), smode, 0,
+        src_s = np.zeros(3 * 12**3, dtype=np.float64) if h_s == 0.0 else make_star_mask(12, (0, 0, 0), h_s)
+        res = _run_paired_blocks(12, op12_near, src_s, smode, 0,
                                  nblk, sep, sdisc, ssw, seta, 3, jid, spec12)
         jid += nblk
         sens_checks[sname] = res
-        print(f"[A3 sens {sname:18s}] sh1={res['shell_stats']['shell_1']['mean']*1e3:.4f}+/-{res['shell_stats']['shell_1']['se']*1e3:.4f} "
-              f"sh2={res['shell_stats']['shell_2']['mean']*1e3:.4f} (x1e-3)", flush=True)
+        print(f"[A3 sens {sname:24s}] alive={res['all_stationary_alive']} sh1={res['shell_stats']['shell_1']['mean']*1e3:+.4f}+/-{res['shell_stats']['shell_1']['se']*1e3:.4f} "
+              f"sh2={res['shell_stats']['shell_2']['mean']*1e3:+.4f} (x1e-3)", flush=True)
 
     # 4. Finite-Volume Scaling: L=8 (far, near, Ch A) & L=16 (far, near, Ch A + Ch B)
     for L_fss, sp_fss, ep_fss, disc_fss in ((8, spec8, 1200, 600), (16, spec16, 1200, 600)):
@@ -2086,7 +2100,7 @@ def make_figure_128(a1: dict, a2: dict, a3: dict, a4: dict, a5: dict) -> None:
     ax.errorbar(rs, yA, yerr=eA, fmt="o-", lw=2.0, capsize=3, color="#1f77b4", label="Channel A Living ($W=I$, 16 blocks)")
     ax.plot(rs, pA, "x--", lw=1.6, ms=7, color="#d62728", label="Indep. 3$\\times$3 Microscopic Green (Ch A)")
     ax.errorbar(rs, yB, yerr=eB, fmt="s-", lw=1.8, capsize=3, color="#2ca02c", label="Channel B Touching-Star ($W_{11}$)")
-    ax.axhline(0.0, color="#7f7f7f", ls=":", lw=1.3, label="Frozen & Local/Diag Controls ($\\equiv 0$)")
+    ax.plot([], [], color="#7f7f7f", ls=":", lw=1.3, label="Frozen & Local/Diag Controls ($\\equiv 0$, off log scale)")
     ax.set_yscale("log")
     ax.set_title("(A) Exterior Living Bowl $\\Delta K(r)$ ($L=12$, Near $t=0.96$, $h=10^{-3}$)", fontsize=9.8)
     ax.set_xlabel("Exterior Shell Radius $r$ (lattice sites, source bonds excluded)")
@@ -2199,11 +2213,22 @@ def main() -> None:
     s1_base = near_A["shell_stats"]["shell_1"]["mean"]
     s1_se   = near_A["shell_stats"]["shell_1"]["se"]
     sens = a3["sensitivities_L12_near_chA"]
-    s1_dir = sens["direct_unvariated"]["shell_stats"]["shell_1"]["mean"]
-    s1_dir_se = sens["direct_unvariated"]["shell_stats"]["shell_1"]["se"]
+    d0 = sens["direct_unvariated_h0"]
+    d1 = sens["direct_unvariated_h0p001"]
+    d4 = sens["direct_unvariated_h0p004"]
+    c4 = sens["crn_h0p004"]
+    s1_dir_diff = d1["shell_stats"]["shell_1"]["mean"] - d0["shell_stats"]["shell_1"]["mean"]
+    s1_dir_se = math.hypot(d1["shell_stats"]["shell_1"]["se"], d0["shell_stats"]["shell_1"]["se"])
+    s1_d4_diff = d4["shell_stats"]["shell_1"]["mean"] - d0["shell_stats"]["shell_1"]["mean"]
+    s1_d4_se = math.hypot(d4["shell_stats"]["shell_1"]["se"], d0["shell_stats"]["shell_1"]["se"])
+    s1_c4 = c4["shell_stats"]["shell_1"]["mean"]
+    s1_c4_se = c4["shell_stats"]["shell_1"]["se"]
     s1_h1 = sens["step_halving_eta1"]["shell_stats"]["shell_1"]["mean"]
-    s1_sw = sens["doubled_sweeps_16"]["shell_stats"]["shell_1"]["mean"]
-    direct_agree = bool(abs(s1_dir - s1_base) <= 2.5 * math.hypot(s1_se, s1_dir_se))
+    s1_sw = sens["doubled_sweeps_12"]["shell_stats"]["shell_1"]["mean"]
+    direct_alive = bool(d0["all_stationary_alive"] and d1["all_stationary_alive"] and d4["all_stationary_alive"])
+    direct_agree_h0p001 = bool(abs(s1_dir_diff - s1_base) <= 2.5 * math.hypot(s1_se, s1_dir_se))
+    direct_agree_h0p004 = bool(abs(s1_d4_diff - s1_c4) <= 2.5 * math.hypot(s1_c4_se, s1_d4_se))
+    direct_agree = bool(direct_alive and direct_agree_h0p001 and direct_agree_h0p004)
     step_within_10pct = bool(abs(s1_h1 - s1_base) / s1_base <= 0.10 and abs(s1_sw - s1_base) / s1_base <= 0.10)
     min_snr_13 = min(near_A["shell_stats"][f"shell_{i}"]["snr"] for i in (1, 2, 3))
     g5_ok = bool(
@@ -2238,6 +2263,14 @@ def main() -> None:
         },
         "g5_diagnostics": {
             "min_snr_L12_near_chA_shells_1_3": min_snr_13,
+            "direct_unvariated_all_alive": direct_alive,
+            "direct_unvariated_h0p001_diff": s1_dir_diff,
+            "direct_unvariated_h0p001_se": s1_dir_se,
+            "direct_unvariated_h0p001_agree_2p5se": direct_agree_h0p001,
+            "direct_unvariated_h0p004_diff": s1_d4_diff,
+            "direct_unvariated_h0p004_se": s1_d4_se,
+            "crn_h0p004_shell1": s1_c4,
+            "direct_unvariated_h0p004_agree_2p5se": direct_agree_h0p004,
             "direct_unvariated_agree_2p5se": direct_agree,
             "step_halving_rel_diff": abs(s1_h1 - s1_base) / s1_base,
             "doubled_sweeps_rel_diff": abs(s1_sw - s1_base) / s1_base,
