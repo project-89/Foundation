@@ -21,6 +21,10 @@ class VerificationTracks(unittest.TestCase):
         self.assertEqual(tracks.select(["program/policy.json", "tests/test_foundationctl.py"]), ["governance"])
         self.assertEqual(tracks.select(["experiments/lm_core/organism/model.py"]), ["living-mind"])
 
+    def test_relocated_living_mind_guide_and_certificate_runtime(self):
+        for path in ("docs/research/LIVING_MIND.md", "certs/requirements-certs.txt"):
+            self.assertEqual(tracks.select([path]), ["living-mind"])
+
     def test_mixed_and_uncertain_changes(self):
         self.assertEqual(tracks.select(["Foundation.lean", "program/events/a.json"]), ["math", "governance"])
         self.assertEqual(tracks.select(["foundationctl"]), ["governance", "living-mind"])

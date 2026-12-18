@@ -1,20 +1,48 @@
 # Foundation · The search for a law of intelligence
 
-**What changes in a physical system when it learns something it can use tomorrow?**
+**Can the same physics that organizes matter also explain how a system learns, remembers and changes its mind?**
 
-Imagine teaching a machine to recognize a bird by its call. The bird goes quiet. The machine returns to rest. What has to stay different inside it for the next call to mean something? And can you carry that experience to another computer without starting over?
+Foundation is the mathematical backbone and open laboratory of [Coherence Lattice](https://coherence.greenloom.org/). We study networks of oscillators whose connections change as they interact. An experience can end, the oscillators can fall quiet, and the pattern of connections can still change how the network responds next time. We want to know when that trace becomes useful knowledge, when it disappears, and what it costs to keep.
 
-Our aim is a machine that learns throughout your life, runs on hardware you own and leaves you in control of what it remembers. Foundation is where we work out the mathematics, build experiments and keep the record of what happened, including the ideas we had to give up.
+**[3,637 machine-checked results in Lean 4](generated/registry.yaml)** underpin the search. A result about a single connection can become a premise in a proof about a whole network. Lean checks each inference, so researchers working on memory, geometry or molecular structure can see exactly which assumptions they share and where their models diverge.
 
-[Mission](https://coherence.greenloom.org/mission/) · [Try an experiment](#teach-an-oscillator-network) · [Check a proof](#check-a-proof) · [Find an open question](OPEN_PROBLEMS.md) · [Contribute](CONTRIBUTING.md)
+The [experimental record](experiments/README.md) is the other reason this repository is large. We keep the questions, runnable models, comparisons, raw results, independent reviews and failed attempts together. You can follow an idea from its first equation to the experiment that made us reconsider it.
+
+[Explore the experiments](#explore-the-experiments) · [Check a proof](#check-a-proof) · [Run a learning experiment](#teach-an-oscillator-network) · [Open problems](OPEN_PROBLEMS.md) · [Contribute](CONTRIBUTING.md)
 
 ## The conjecture
 
-**HYPOTHESIS** · The same physical principles that organize matter might help explain how a mind acquires, preserves and revises knowledge. We call this the [Intelligence Conjecture](https://coherence.greenloom.org/INTELLIGENCE_CONJECTURE.md).
+**HYPOTHESIS** · We call our proposed organizing principle **Coherence Ascent**. Picture clocks connected by adjustable links. The clocks pull on each other. Their relative timing strengthens or weakens the links, changing how strongly they pull next time. We call this feedback a **living lattice**. The physical model uses no neural networks. Holding the links fixed gives us a control for testing what their ability to change contributes.
 
-We start with oscillators, like the hands of clocks, connected by bonds. Each clock influences how its neighbors turn. Their relative timing changes the strengths of the bonds, which then shape the next movement. This feedback is what we mean by a **living lattice**. The models use physical dynamics without neural networks in the substrate. Freezing the bonds gives us a control for testing what their motion contributes.
+Coordination has a price. A stronger link can help two clocks move together, but maintaining it costs more. We can [prove under specific conditions](#check-a-proof) that the network's weighted agreement minus that cost never decreases. A roomful of clocks can still agree on the wrong time. Whether a network learns anything useful requires a test with an answer independent of its own agreement.
 
-Our proposed principle is **Coherence Ascent**. A connection can help neighbors move together, but maintaining it costs something. Under specific conditions we can prove that the network's weighted agreement, after subtracting that cost, never decreases. Whether a change helps the system answer a new question is a separate experiment. A roomful of clocks can agree and all tell the wrong time.
+Our [long-term aim](VISION.md) is a machine that learns throughout your life, runs on hardware you own and leaves you in control of what it remembers. The [Intelligence Conjecture](https://coherence.greenloom.org/INTELLIGENCE_CONJECTURE.md) sets out the larger scientific question.
+
+## What a proof buys us
+
+Imagine three clocks ticking together and a fourth nearly opposite them, connected to the group by one weak link. Can the group bring the outsider back into time before the link fades?
+
+**PROVEN (Lean 4)** · In [a four-clock model](Foundation/Rung0_Substrate/FullPawCapture.lean#L875), the weak link tends to zero under the local learning rule for the specified starting conditions. Keeping the total strength fixed also fails on its own. Temporarily redistributing that same budget to protect connectivity buys enough time for the clocks to draw closer. Once the support is removed, the original local rule keeps the link alive and all four clocks synchronize.
+
+The proof builds on [which link matters most](Foundation/Rung0_Substrate/PawFiedlerRedistribution.lean), [how to redistribute strength without creating it](Foundation/Rung0_Substrate/MetricPawAscent.lean), and [when a weak link starts growing](Foundation/Rung0_Substrate/PawConnectivityThreshold.lean). You can inspect the exact starting conditions and update rules. Whether this mechanism helps a larger system retain a rare experience remains open.
+
+## Explore the experiments
+
+Pick a question. The links lead to the study materials, including controls and counterexamples. Each result has its own scope and evidence level.
+
+| Research question | Where to start |
+| --- | --- |
+| **Learning from reward** · Can a network discover the right action from a noisy cue and a reward alone? | [Run the example below](#teach-an-oscillator-network) · [Organism studies](experiments/lm_core/organism/studies/) · [Results and failures](experiments/lm_core/organism/RESULTS.md) |
+| **Memory and replay** · Can we reproduce a saved organism's decisions before changing what it remembers? | [Replay protocol and code](experiments/lm_core/organism/studies/d1225_replay/replay.py) · [Follow-up report](experiments/lm_core/organism/studies/d1225_replay/followup_report.txt) |
+| **Binding** · Can a network settle into a pattern that satisfies several relationships at once? | [Constraint experiment](experiments/ep_kuramoto/binding_by_relaxation.py) · [Comparison against a reservoir](experiments/ep_kuramoto/binding_reservoir_null_results.json) |
+| **Learning across time** · Can noise help a later error tell us which earlier connection to change? | [Learning experiment](experiments/ep_vehicle/basin_credit_test.py) · [Recorded results](experiments/ep_vehicle/basin_credit_results_full.json) |
+| **Persistent structure** · After an external drive stops, what traces remain in a lattice? | [Driven lattice experiments and fixed-link controls](experiments/lm_core/theory/driven_lattice/README.md) |
+| **Waves and materials** · How do equations for wave motion translate into a structure we can fabricate? | [Acoustic lattice design and geometry checks](experiments/lattice_physics/exp_lp025_zero_kleinman_analog_gr_cad.py) · [Physics ledger](experiments/lattice_physics/README.md) |
+| **Chemical bonding** · What changes when the bonds in a molecular model can adjust during a reaction? | [Formal model](Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean) · [Simulation](experiments/lattice_physics/exp_lp096_living_covalent_bonding_and_cgc.py) · [Results](experiments/lattice_physics/results/exp_lp096_results.json) |
+| **Protein folding** · How well do simulated folds match measured structures when the model receives only the sequence? | [Peptide geometry](Foundation/Rung3_Biology/LivingPeptideCliffordRotorsAndKineticAnnealing.lean) · [Blind tests](experiments/lattice_physics/exp_lp099_living_pdb_protein_folding.py) · [Results including the failed G08 check](experiments/lattice_physics/results/exp_lp099_results.json#L101509) |
+
+**Search the [experiment registry](experiments/README.md#search-the-registry)** by study identifier, filename or registered question. For example, run `python3 -I -S scripts/experiments.py --search d313` from the repository root to find a [claim withheld after a control failed](#read-the-research-record). The search uses Git and Python and runs no experiments.
+
 
 ## Geometry of Number · Riemann and Euler
 
@@ -34,7 +62,7 @@ The theorem concerns a finite graph of unit-amplitude oscillators with the same 
 - **Explore it** · The [interactive proof explorer](https://coherence.greenloom.org/lean/) offers another route through the mathematics. Its published snapshot may differ from your checkout.
 - **Verify it** · Follow the [Lean build instructions](CONTRIBUTING.md#verify-the-mathematics). The [compiled registry](generated/registry.yaml) records each declaration, status and axiom basis. The [bridge audit](generated/BRIDGE_AUDIT.md) describes its relationship to the underlying laws.
 
-The registry at revision `24ef3d367` records **3,638 entries**, including **3,637 proven** and [one imported value](Foundation/Rung1_EM_2D/Critical.lean). The registry reports zero proof placeholders and only the [allowlisted axioms](AXIOM_ALLOWLIST.txt). Use the registry at your revision for current totals.
+The [registry](generated/registry.yaml) lists **3,638 entries**. Lean checked 3,637 proofs, and [one imported value](Foundation/Rung1_EM_2D/Critical.lean) is explicitly marked as assumed. The audit found no `sorry` placeholders and only the [standard allowlisted axioms](AXIOM_ALLOWLIST.txt). The larger conjecture remains open.
 
 ## Teach an oscillator network
 
@@ -80,7 +108,7 @@ A result that changes our minds is worth preserving. In [study d313](experiments
 | What follows from the equations? | [Lean library](Foundation.lean) · [Clifford formulation](Foundation/Rung0_Substrate/CliffordMotherPrimitive.lean) · [Architecture](docs/architecture/ARCHITECTURE.md) |
 | What can an organism learn? | [Living Mind](docs/research/LIVING_MIND.md) · [Results and failures](experiments/lm_core/organism/RESULTS.md) · [Experiments](experiments/README.md) |
 | How far do the models reach in physics? | [Lattice physics](experiments/lattice_physics/README.md) · [A geometry theorem](Foundation/Rung2_Matter_3D/LivingStiefelManifoldPeriodicTableAndCouplingAtlas.lean) · [Its separate simulation](experiments/lattice_physics/exp_lp095_periodic_table_stiefel_settling.py) · [Recorded output](experiments/lattice_physics/results/exp_lp095_results.json) |
-| What changed, and why? | [Research decisions](program/events/) · [Work in progress](generated/program_status.md) · [Corrections](docs/ERRATA_2026-07-09.md) · [Document index](docs/INDEX.md) |
+| What changed, and why? | [Research decisions](program/events/) · [Work in progress](generated/program_status.md) · [Corrections](docs/ERRATA_2026-07-09.md) · [Documentation map](docs/README.md) |
 
 **PROVEN (Lean 4)** and **ALGEBRAIC IDENTITY** describe mathematical evidence. **MEASURED (Audited)** and **PRELIMINARY / EXPLORATORY** distinguish kinds of experimental evidence. **HYPOTHESIS** marks a proposal. **FALSIFIED / RETIRED** keeps rejected ideas visible. Historical notes describe the state of knowledge when written. Check the linked evidence and later corrections before citing a claim.
 
@@ -95,7 +123,7 @@ A result that changes our minds is worth preserving. In [study d313](experiments
 | Follow a review | [Research decisions](program/events/) · [Review collections](docs/reviews/) · [Wave 30 transcripts](reviews/) |
 
 The [June scaffold ledger](docs/archive/SCAFFOLD_STATUS.md) and [July synthesis](docs/archive/STATE.md)
-are historical snapshots from 2026. Older research records link to these paths.
+are historical snapshots from 2026. Older research records cite their original root paths.
 For current counts, use the generated reports above, including when an older
 guide quotes a different total.
 

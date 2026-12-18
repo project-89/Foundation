@@ -1,6 +1,6 @@
 # Foundation Research Control Plane
 
-For Living Mind work, [`../LIVING_MIND.md`](../docs/research/LIVING_MIND.md) is the stable
+For Living Mind work, [`../docs/research/LIVING_MIND.md`](../docs/research/LIVING_MIND.md) is the stable
 human doorway. The validated records in this directory remain authoritative;
 the doorway only routes readers to them and never duplicates their status.
 

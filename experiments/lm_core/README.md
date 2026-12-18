@@ -3,7 +3,7 @@
 Status: **development scaffold**. This directory grants no claim, capability,
 packet promotion, or architecture-rung credit.
 
-Program-wide Living Mind status lives at [`../../LIVING_MIND.md`](../../docs/research/LIVING_MIND.md),
+Program-wide Living Mind status lives at [`../../docs/research/LIVING_MIND.md`](../../docs/research/LIVING_MIND.md),
 not in this directory. This README describes the bench and its implementation
 boundary only.
 
