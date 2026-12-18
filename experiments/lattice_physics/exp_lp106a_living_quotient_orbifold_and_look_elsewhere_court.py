@@ -1672,7 +1672,7 @@ def run_part_a3_courts_and_look_elsewhere(
             "hits_draws_raw": hits_draws.tolist(),
         }
 
-    print(f"[A3] running B={B_NULL} paired phase-shifted look-elsewhere nulls (4-axis & shared-weak) ...", flush=True)
+    print(f"[A3] running B={B_NULL} paired phase-shifted look-elsewhere nulls (20 jobs on {MAX_WORKERS} threads) ...", flush=True)
     null_results: dict[str, dict] = {}
     null_specs = [
         ("orbifold_S1_Z2", 5, True,  True),  # Primary eligible S^1/Z_2 test (xi=5, ALL M=10..16 eligible!)
@@ -1686,12 +1686,25 @@ def run_part_a3_courts_and_look_elsewhere(
         ("one_wall_site_link", 5, True,  True),
         ("one_wall_site_link", 5, False, True),
     ]
+    # Pre-compile C99 RG library serially before spawning 8 worker threads!
+    _get_rg_c_lib()
+    null_jobs = []
     for topo, xi_i, liv, use_e in null_specs:
         g = grids_cache[(topo, xi_i, liv)]
         lbl = f"{topo}_xi{xi_i}_{'Liv' if liv else 'Frz'}_{'elig' if use_e else 'all'}"
-        r_ind = _run_phase_null_for_grid(g, u4_ind, use_e)
-        r_shw = _run_phase_null_for_grid(g, u4_shw, use_e)
-        null_results[lbl] = {"indep_4axis": r_ind, "shared_weak_phiL_eq_phiR": r_shw}
+        null_results[lbl] = {}
+        null_jobs.append((lbl, "indep_4axis", g, u4_ind, use_e))
+        null_jobs.append((lbl, "shared_weak_phiL_eq_phiR", g, u4_shw, use_e))
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+        futs_n = [(lbl, nk, ex.submit(_run_phase_null_for_grid, g, ud, ue)) for lbl, nk, g, ud, ue in null_jobs]
+        for lbl, nk, fut in futs_n:
+            null_results[lbl][nk] = fut.result()
+
+    for topo, xi_i, liv, use_e in null_specs:
+        lbl = f"{topo}_xi{xi_i}_{'Liv' if liv else 'Frz'}_{'elig' if use_e else 'all'}"
+        r_ind = null_results[lbl]["indep_4axis"]
+        r_shw = null_results[lbl]["shared_weak_phiL_eq_phiR"]
         print(
             f"  [Null {lbl:32s}] obs={r_ind['hits_obs']:2d} (T={r_ind['T_obs']:.5f}) | "
             f"4axis: mean={r_ind['mean_hits_null']:.2f}, P(any)={r_ind['any_hit_prob_null']:.3f}, p={r_ind['p_emp_T_ge_obs']:.4f} | "
