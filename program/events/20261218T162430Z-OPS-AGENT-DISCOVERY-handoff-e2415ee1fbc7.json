@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-18T16:24:30.851431Z",
+  "branch": "docs/agent-experiment-discovery",
+  "commit": "40de60673749d4276d660137a9ff64078b63be69",
+  "content_sha256": "e2415ee1fbc78bdc7db1e4258e371e511e676f46663c23490d3271a139b3f209",
+  "id": "20261218T162430Z-OPS-AGENT-DISCOVERY-handoff-e2415ee1fbc7",
+  "kind": "handoff",
+  "packet": "OPS-AGENT-DISCOVERY",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Review and integrate separately after release certification. Keep parent pins unchanged."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261218T161903Z-lean-steward-e5f0285d",
+    "status": "complete",
+    "summary": "Added a read-only experiment registry and search, pointed the agent guides to source records and parent standards, preserved historical research files.",
+    "validation": [
+      "Five focused tests passed, coverage and relative links checked, parent guides compared. No experiments or Lean builds run."
+    ]
+  },
+  "schema_version": 1
+}

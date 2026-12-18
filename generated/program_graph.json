@@ -1928,7 +1928,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 2598,
+  "event_count": 2601,
   "living_mind_intake_record_count": 3,
   "packets": [
     {
@@ -2179,6 +2179,17 @@
       "priority": "P0",
       "stage": "built_referee_blocked",
       "work_kind": "empirical"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
+      "id": "OPS-AGENT-DISCOVERY",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P1",
+      "stage": "scout",
+      "work_kind": "operations"
     },
     {
       "claim_ids": [
