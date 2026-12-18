@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2197,
+  "standalone_mathematics": 2200,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 51,
+  "eft_interface_bridged": 53,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 412,
+  {"total": 417,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 328,
+    "standalone_mathematics": 331,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 51,
+    "eft_interface_bridged": 53,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 412,
+ {"total": 417,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -3212,6 +3212,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingHypercolorRunningDiscreteRelaxationAndCurvatureExcess.hypercolor_color_rg_monotonicity_and_casimir_sign_inversion_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4A (MOD 107) — `.rooted` 3-SHELL LIVING SPATIAL BOWL, RANGE GROWTH & FINITE SUPER-ADDITIVITY BRIDGE (`eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingLocalizedCurvatureYukawaGreenAndOpticalMetricLaw.canonical_living_three_shell_spatial_bowl_and_optical_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 107) — NON-VACUOUS 3-SHELL LIVING-BOWL WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingLocalizedCurvatureYukawaGreenAndOpticalMetricLaw.canonical_three_shell_living_bowl_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 3 (MOD 107) — DISCRETE OPTICAL METRIC, SHAPIRO DELAY, RADIAL LENSING SIGN & 3D DISPERSION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingLocalizedCurvatureYukawaGreenAndOpticalMetricLaw.discrete_optical_metric_shapiro_delay_lensing_and_dispersion_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 1 (MOD 107) — FINITE-GRAPH M-MATRIX LOCALIZED BOWL, MONOTONICITY & SCREENED-POISSON LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingLocalizedCurvatureYukawaGreenAndOpticalMetricLaw.finite_graph_mmatrix_localized_bowl_and_screened_poisson_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 1,
+    "title":
+    "PART 2 (MOD 107) — TWO-SOURCE NONLINEAR SUPER-ADDITIVE DEEPENING & THERMAL-CURVATURE SPLIT",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingLocalizedCurvatureYukawaGreenAndOpticalMetricLaw.two_source_nonlinear_superadditive_deepening_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 6,
     "title":
@@ -6119,12 +6179,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 328,
+   "standalone_mathematics": 331,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 51,
+   "eft_interface_bridged": 53,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -6462,7 +6522,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3352,
+ "node_count": 3357,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -6680,6 +6740,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingHypercolorRunningDiscreteRelaxationAndCurvatureExcess.canonical_physical_alignment_witness_and_wall_curvature_excess"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4A (MOD 107) — `.rooted` 3-SHELL LIVING SPATIAL BOWL, RANGE GROWTH & FINITE SUPER-ADDITIVITY BRIDGE (`eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingLocalizedCurvatureYukawaGreenAndOpticalMetricLaw.canonical_living_three_shell_spatial_bowl_and_optical_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 107) — NON-VACUOUS 3-SHELL LIVING-BOWL WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingLocalizedCurvatureYukawaGreenAndOpticalMetricLaw.canonical_three_shell_living_bowl_witness"},
   {"total_conjuncts": 12,
    "title":
    "PART 3 (MOD 91) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `LivingOrbifoldPrecisionUnificationPackage` MASTER BRIDGE (`.rooted`, `eft_interface_bridged`)",
