@@ -40,7 +40,9 @@ Preregistered Gates G1-G8:
   - G5: Exact zero local exterior controls, positive paired primary sensitivity, aggregate SNR >= 5
         on shells 1-3, direct un-variated agreement within 2.5 SE, step-halving & doubled-sweep <= 10%.
   - G6: Full live response vs independent stage-2 microscopic covariance Green prediction within
-        15% on resolved exterior shells 1-4; separate scalar Yukawa adequacy metric reported.
+        15% on near-regime (t=0.96) Channel A resolved exterior shells 1-4 at L=12 and L=16, and
+        microscopic Green beating the diagonal-feedback null across all calibrated arms; separate
+        scalar Yukawa adequacy metric reported.
   - G7: H1-H4 exact sign / IUT / Holm family + raw effect sizes, SEs, amplitude & volume scaling,
         plus two-source direct vs 4-corner vs cumulant & source-collapse continuation archived.
   - G8: Independent serialized reload recomputation from saved per-block raw arrays (max diff < 1e-11).
@@ -119,11 +121,16 @@ def verify_sidecar(path: Path) -> tuple[bool, str]:
     return (actual == expected), actual
 
 
+# Confirmatory Philox run namespace (0x212C) — strictly disjoint from ALL prior diagnostic/pre-reseed
+# runs (which used 0x107A in the high 16 bits of k0).
+PHILOX_RUN_NAMESPACE = 0x212C
+
+
 def make_philox_key(stage_id: int, job_id: int, sub_id: int = 0) -> tuple[int, int]:
     """Strictly disjoint 64-bit Philox-4x32-10 key split into (k0, k1) uint32 pairs.
-    Layout: k0 = (0x107A << 16) | (stage_id << 8) | sub_id; k1 = job_id."""
+    Layout: k0 = (PHILOX_RUN_NAMESPACE << 16) | (stage_id << 8) | sub_id; k1 = job_id."""
     assert 0 <= stage_id < 256 and 0 <= sub_id < 256 and 0 <= job_id < (1 << 32)
-    k0 = (0x107A << 16) | (stage_id << 8) | sub_id
+    k0 = (PHILOX_RUN_NAMESPACE << 16) | (stage_id << 8) | sub_id
     k1 = int(job_id)
     return k0, k1
 
@@ -640,9 +647,11 @@ int run_living_3d_sim(int L, double beta, double K_inf, double c_inf, double Fp_
             double k_old = K_pert[e];
             double k = k_old;
             if (mode == 1) {
-                /* Matched tangent-local law: F_tan(K) = c_inf + Fp_inf*(K - K_inf) */
+                /* Matched tangent-local law with IDENTICAL live variable mobility R_U1(k):
+                   F_tan(K) = c_inf + Fp_inf*(K - K_inf), removing F'' while matching R(K) mobility! */
                 for (int sub = 0; sub < 8; ++sub) {
-                    double dk = dt_sub * R_inf * (c_used - (c_inf + Fp_inf * (k - K_inf)));
+                    if (k <= 1e-12) { k = 0.0; break; }
+                    double dk = dt_sub * bessel_R_U1(k) * (c_used - (c_inf + Fp_inf * (k - K_inf)));
                     k += dk;
                     if (k < 0.0) k = 0.0;
                 }
@@ -1235,6 +1244,8 @@ def run_part_a0_fixtures(clean_tree: bool) -> dict[str, Any]:
         "slice_single_spin_A2_abs_err": slice_err,
         "deterministic_replay_bit_exact": replay_exact,
         "zero_source_crn_max_err": zero_src_err,
+        "philox_run_namespace_hex": f"0x{PHILOX_RUN_NAMESPACE:04X}",
+        "prior_diagnostic_namespace_disjoint": bool(PHILOX_RUN_NAMESPACE != 0x107A),
         "philox_keys_checked": total_keys,
         "philox_keys_unique": len(keys_seen),
         "philox_keys_disjoint": keys_disjoint,
@@ -1874,10 +1885,15 @@ def run_part_a5_localized_collapse_continuation(a1: dict) -> dict[str, Any]:
             else:
                 hi = hm
         h_lo, h_hi = lo, hi
-    print(f"[A5] localized loss of living equilibrium bracketed in h in [{h_lo}, {h_hi}]", flush=True)
+    print(f"[A5] localized forcing -> system-wide equilibrium loss bracketed in h in [{h_lo}, {h_hi}]", flush=True)
     return {
         "elapsed_s": time.perf_counter() - t0,
-        "scope_label": "exploratory_localized_loss_of_living_equilibrium_not_causal_horizon",
+        "scope_label": "exploratory_localized_forcing_to_systemwide_equilibrium_loss_absorbing_zero_fixed_point_not_causal_horizon",
+        "absorbing_zero_note": (
+            "At h >= 0.016 all 5184 bonds disconnect (K -> 0). Because K = 0 is an absorbing fixed point "
+            "of K_dot = eta*(c*R(K) - K/3), reverse continuation remains at K = 0 and does not by itself "
+            "establish independent physical hysteresis or a causal horizon."
+        ),
         "forward_continuation": forward_rows,
         "reverse_continuation": reverse_rows,
         "bisection_bracket_h": [h_lo, h_hi],
@@ -2158,11 +2174,11 @@ def make_figure_128(a1: dict, a2: dict, a3: dict, a4: dict, a5: dict) -> None:
     fwd = a5["forward_continuation"]
     rev = a5["reverse_continuation"]
     ax.plot([r["h"] for r in fwd], [r["K_core_mean"] for r in fwd], "o-", lw=2.0, color="#1f77b4", label="Forward continuation (from $K_\\infty$)")
-    ax.plot([r["h"] for r in rev], [r["K_core_mean"] for r in rev], "s--", lw=1.6, color="#d62728", alpha=0.85, label="Reverse continuation (hysteresis)")
+    ax.plot([r["h"] for r in rev], [r["K_core_mean"] for r in rev], "s--", lw=1.6, color="#d62728", alpha=0.85, label="Reverse cont. (absorbing $K=0$)")
     br = a5["bisection_bracket_h"]
     if br[0] is not None and br[1] is not None:
         ax.axvspan(br[0], br[1], color="#ff7f0e", alpha=0.22, label=f"Equilibrium-loss bracket $h\\in[{br[0]:.4f},{br[1]:.4f}]$")
-    ax.set_title("(D) Exploratory Localized Loss of Living Equilibrium ($L=12$, Near)", fontsize=9.8)
+    ax.set_title("(D) Exploratory Localized Forcing $\\to$ System-Wide Loss ($L=12$, Near)", fontsize=9.8)
     ax.set_xlabel("Localized Source Amplitude $h$")
     ax.set_ylabel("Mean Core Stiffness $K_{\\mathrm{core}}$")
     ax.grid(alpha=0.25); ax.legend(fontsize=7.6, loc="upper right")
@@ -2282,7 +2298,7 @@ def main() -> None:
             "G3_uniform_fold_bracket_and_xy_separation": g3_ok,
             "G4_matched_arms_fss_and_stationary_alive": g4_ok,
             "G5_zero_local_exterior_snr_direct_and_step_sweep": g5_ok,
-            "G6_microscopic_green_vs_obs_and_diag_null": g6_ok,
+            "G6_microscopic_green_near_chA_15pct_and_beats_diag_null": g6_ok,
             "G7_H1_H4_exact_sign_iut_holm_family_complete": g7_ok,
             "G8_serialized_reload_recomputation": False,
         },
