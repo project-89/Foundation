@@ -173,7 +173,8 @@ public:
         result.s_iso.assign(3 * model.n, -1.);
         result.s_fwd.assign(3 * model.n, -1.);
         result.r_sat.assign(3 * model.n, -1.);
-        result.c_hb.assign(model.c.begin(), model.c.begin() + nh_count);
+        result.c_hb.resize(nh_count);
+        for (int e = 0; e < nh_count; ++e) result.c_hb[e] = std::max(0.0, model.c[e]);
         result.c_np.assign(np_count, 0.);
         result.burial = model.envt.burial;
 
@@ -223,7 +224,9 @@ public:
             for (int lp = 0; lp < int(np_link_pos.size()); ++lp) {
                 const auto& link = model.links[np_link_pos[lp]];
                 const int e = link.index;
-                const double cval = elastic::alignment<false>(model.x, link, model.coop[e], model.slope[e]).c;
+                const double cval = std::max(
+                    0.0, elastic::alignment<false>(model.x, link, model.coop[e], model.slope[e]).c
+                );
                 model.c[e] = cval;
                 const int sid = np_state_for_link_phase[3 * lp + p_idx];
                 if (np_meta[sid].phase_idx == -1) {
@@ -370,7 +373,7 @@ struct Trial {
             for (int e = 0; e < m; ++e) {
                 double& k = k_vec[e];
                 const double ce = c_vec[e];
-                if (ce == 0.) k *= (2.0 / 3.0);
+                if (ce <= 0.) k *= (2.0 / 3.0);
                 else k += ce * cap::bessel(k).response - k / 3.0;
                 if (!(k > 0. && k <= 3.0 && std::isfinite(k)))
                     throw std::domain_error("warm r=6 K");
@@ -383,7 +386,7 @@ struct Trial {
         for (int e = 0; e < m; ++e) {
             double& k = k_vec[e];
             const double ce = c_vec[e];
-            if (ce == 0.) k *= (2.0 / 3.0);
+            if (ce <= 0.) k *= (2.0 / 3.0);
             else k += ce * cap::bessel(k).response - k / 3.0;
             if (!(k > 0. && k <= 3.0 && std::isfinite(k)))
                 throw std::domain_error("live r=6 K");

@@ -118,6 +118,7 @@ def test_directional_shell_cpp_vs_pure_python():
         assert abs(sh["shielded"] - off_bb[1]) < 1e-13
         assert abs(sh["hb_eq"] - off_bb[2]) < 1e-13
         assert np.max(np.abs(sh["hb_c"] - hb_c_bb)) < 1e-13
+        assert np.all(sh["hb_c"] >= 0.0) and np.all(sh["np_c"] >= 0.0), "negative alignment roundoff"
         assert abs((sh["np_cap_avg"] + sh["np_pair_eq"]) - sh["shielded"]) < 1e-13
 
         # Independent pure-Python reconstruction of b_fwd, b_cone, b_hemi, b_rev across 3 TIP phases
