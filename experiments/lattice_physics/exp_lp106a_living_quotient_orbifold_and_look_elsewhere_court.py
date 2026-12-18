@@ -1406,22 +1406,21 @@ def _active_index_normalized_step(
     unit_index_step: int,
     fallback: float,
 ) -> tuple[float, str]:
-    """Compute the median index-normalized positive single-step coupling spacing strictly inside
-    the active opportunity subset (`elig` or `all`), using surviving anchors only.
-    Normalizing by `(k2 - k1) / unit_index_step` prevents collapsed intermediate anchors from
-    silently doubling or tripling the null phase window width.
+    """Compute the exact index-normalized average single-step coupling spacing strictly inside
+    the active opportunity subset (`elig` or `all`), using surviving anchors only:
+        step = (A_last - A_first) / ((k_last - k_first) / unit_index_step).
+    This equals the index-gap-weighted average of consecutive single-step slopes, so it is
+    simultaneously invariant to collapsed intermediate anchors AND immune to bimodal even-odd
+    sawtooth median flips when a single even->odd dip turns slightly negative.
     """
     active_keys = [k for k in sorted(A_map.keys()) if (not use_elig or param_to_neff[k] >= xi_val)]
     pts = [(k, float(A_map[k])) for k in active_keys if (A_map[k] is not None and math.isfinite(float(A_map[k])))]
     if len(pts) >= 2:
-        norm_steps = [
-            (a2 - a1) / ((k2 - k1) / float(unit_index_step))
-            for (k1, a1), (k2, a2) in zip(pts[:-1], pts[1:])
-            if (k2 > k1)
-        ]
-        pos = [s for s in norm_steps if s > 0.0]
-        if pos:
-            return float(np.median(pos)), "active_index_normalized_median"
+        k_span = (pts[-1][0] - pts[0][0]) / float(unit_index_step)
+        if k_span > 0.0:
+            mean_step = (pts[-1][1] - pts[0][1]) / k_span
+            if mean_step > 0.0 and math.isfinite(mean_step):
+                return float(mean_step), "active_index_normalized_span_mean"
     return float(fallback), "fallback_insufficient_surviving_anchors"
 
 
@@ -1792,7 +1791,7 @@ def run_part_a3_courts_and_look_elsewhere(
     B_NULL = 999
     rng_null = np.random.default_rng(1062026)
     # Draw common uniform fractions u in [-0.5, +0.5] of each active subset's own index-normalized
-    # median single-step spacing (so shift = u * step in [-step/2, +step/2]).
+    # average single-step spacing (so shift = u * step in [-step/2, +step/2]).
     # Note: on living S^1/Z_2 orbifold ladders, the even-odd wall-deficit produces a nonuniform
     # alternating sawtooth (~1.4 even->odd vs ~6.0 odd->even), so this tiles a characteristic
     # single-step phase window around the physical origin rather than an exact uniform Voronoi cell.
@@ -1836,7 +1835,7 @@ def run_part_a3_courts_and_look_elsewhere(
             "n_valid_obs": n_val_0,
             "physical_matching_resolved": bool(n_val_0 > 0),
             "B": B_NULL,
-            "step_policy": "active_subset_index_normalized_median_surviving_stationary_anchors",
+            "step_policy": "active_subset_index_normalized_span_mean_surviving_stationary_anchors",
             "used_steps_A4_A2_Ah": [float(s4), float(s2), float(sh)],
             "used_step_sources_A4_A2_Ah": [src4, src2, srch],
             "hits_obs": hits_obs,
@@ -2182,6 +2181,7 @@ def make_figure_126(a1: dict, a2: dict, a3: dict, d105a: dict) -> None:
     ax.set_xticks(x_b); ax.set_xticklabels(short_l, rotation=32, ha="right", fontsize=7.5)
     ax.set_title("(B) Native $L=4$ ($V=256$) Periodic & Quotient Calibrations", fontsize=9.8)
     ax.set_ylabel("$A_{\\overline{\\mathrm{MS}}}$")
+    ax.set_ylim(0, max(max(m1_v), max(np.nan_to_num(np_v, nan=0.0))) * 1.22)
     ax.grid(axis="y", alpha=0.25); ax.legend(fontsize=7.8, loc="upper left")
 
     # Panel C: Primary Court Summary (Min Worst-Observable z_max across Topologies at xi=5 & xi=6)
