@@ -1,0 +1,24 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-18T16:19:03.260196Z",
+  "branch": "docs/agent-experiment-discovery",
+  "commit": "1438f1276663c051f35e1d10dc52834c0e36ed98",
+  "content_sha256": "7f4044f4692370dc8c5f585130ddc0649a129b09954190788fd1a2e466a2fe63",
+  "id": "20261218T161903Z-OPS-INTAKE-handoff-7f4044f46923",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Validate read-only discovery against the existing research record."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261218T161840Z-foundation-intake-author-399d03a5",
+    "status": "complete",
+    "summary": "Registered the agent discovery request in scout scope without changing any release packet.",
+    "validation": []
+  },
+  "schema_version": 1
+}
