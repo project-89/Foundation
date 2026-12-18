@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [],
+  "claim_ids": [
+    "OPS-CONTROL-INTEGRITY"
+  ],
+  "history": [
+    {
+      "actor": "foundation-intake-author",
+      "at": "2026-12-18T16:19:01.826319Z",
+      "event_id": "20261218T161901Z-OPS-AGENT-DISCOVERY-decision-44894c4e817a",
+      "initial": true,
+      "reason": "Give agents a searchable route to experiment evidence across Foundation, and align the existing entry guide with the parent research standards while preserving the original research record.",
+      "stage": "scout"
+    }
+  ],
+  "id": "OPS-AGENT-DISCOVERY",
+  "lane": "operations",
+  "next_action": "Validate discovery and parent alignment on a separate branch before integration. Preserve the active release candidate.",
+  "objective": "Give agents a searchable route to experiment evidence across Foundation, and align the existing entry guide with the parent research standards while preserving the original research record.",
+  "prerequisites": [],
+  "priority": "P1",
+  "roles": {
+    "author": "lean-steward",
+    "integrator": "lean-steward",
+    "orchestrator": "michael",
+    "referee": "fresh-agent-discovery-referee",
+    "scout": "lean-steward"
+  },
+  "stage": "scout",
+  "success_criteria": [
+    "Find studies, scripts, manifests and negative evidence without running experiments or promoting claims.",
+    "Route agents to live authority, the parent protocol and appropriate verification commands."
+  ],
+  "title": "Agent discovery of Foundation experiments and research standards",
+  "work_kind": "operations",
+  "write_scope": [
+    "AGENT.md",
+    "AGENTS.md",
+    "README.md",
+    "docs/referee_transcripts/AGENT_DISCOVERY.md",
+    "experiments/README.md",
+    "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+    "experiments/registry.json",
+    "generated/living_mind_inventory.json",
+    "generated/living_mind_status.md",
+    "generated/program_graph.json",
+    "generated/program_status.md",
+    "program/events/*-OPS-AGENT-DISCOVERY-*.json",
+    "program/events/*-OPS-INTAKE-handoff-*.json",
+    "program/events/20261218T161901Z-OPS-AGENT-DISCOVERY-decision-44894c4e817a.json",
+    "program/packets/OPS-AGENT-DISCOVERY.json",
+    "scripts/experiments.py",
+    "tests/test_experiment_discovery.py"
+  ]
+}
