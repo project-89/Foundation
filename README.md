@@ -90,6 +90,7 @@ A result that changes our minds is worth preserving. In [study d313](experiments
 | --- | --- |
 | Understand the research direction | [Vision](VISION.md) · [Roadmap](ROADMAP_BEGINNING_TO_MIND.md) · [Open problems](OPEN_PROBLEMS.md) |
 | See what is established today | [Proof registry](generated/registry.yaml) · [Program status](generated/program_status.md) · [Living Mind status](generated/living_mind_status.md) |
+| Find a study, control or failed run | [Search experiments](experiments/README.md#search-the-registry) · [Experiment registry](experiments/registry.json) · [Agent guide](AGENTS.md) |
 | Reproduce or challenge a result | [Experiments](experiments/README.md) · [Numerical checks](certs/) · [Papers](papers/) · [Contributing](CONTRIBUTING.md) |
 | Follow a review | [Research decisions](program/events/) · [Review collections](docs/reviews/) · [Wave 30 transcripts](reviews/) |
 

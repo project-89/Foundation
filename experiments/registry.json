@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "scope": "Discovery in this checkout. Paths are relative to the repository root. A listing, registered question or output file confers no scientific credit.",
+  "search": "python3 -I -S scripts/experiments.py",
+  "authority": {
+    "formal": "generated/registry.yaml",
+    "claims": "generated/program_status.md",
+    "living_mind": "LIVING_MIND.md",
+    "work": "program/living_mind/work_registry.json",
+    "evidence": "program/living_mind/evidence.json",
+    "inventory": "generated/living_mind_inventory.json",
+    "historical_audit": "experiments/lm_core/audit/FOUNDATION_LIVING_MIND_ALL_REF_AUDIT_2026-08-06.md"
+  },
+  "tracks": [
+    {
+      "id": "organism",
+      "title": "Resonant Organism studies, controls and recorded failures",
+      "root": "experiments/lm_core/organism",
+      "read": [
+        "experiments/lm_core/organism/README.md",
+        "experiments/lm_core/organism/RESULTS.md",
+        "experiments/lm_core/organism/LEDGER.md"
+      ]
+    },
+    {
+      "id": "living-mind",
+      "title": "Living Mind research manifests, hypotheses, protocols and reconciliation records",
+      "root": "experiments/lm_core",
+      "read": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/RESEARCH_AGENT_GUIDE.md",
+        "experiments/lm_core/STATUS.md"
+      ]
+    },
+    {
+      "id": "nursery",
+      "title": "Historical nursery baselines, gates and design record",
+      "root": "experiments/lm_core/nursery_gate_v0",
+      "read": [
+        "experiments/lm_core/nursery_gate_v0/README.md",
+        "experiments/lm_core/nursery_gate_v0/v15/DESIGN.md"
+      ]
+    },
+    {
+      "id": "driven-lattice",
+      "title": "Exploratory driven lattice and negentropy probes",
+      "root": "experiments/lm_core/theory/driven_lattice",
+      "read": ["experiments/lm_core/theory/driven_lattice/README.md"]
+    },
+    {
+      "id": "lattice-physics",
+      "title": "Lattice physics, metamaterials, astronomical controls, retired models and molecular studies",
+      "root": "experiments/lattice_physics",
+      "read": ["experiments/lattice_physics/README.md"],
+      "aliases": {
+        "EXP-LP-001": "experiments/lattice_physics/run_kz_nucleation_pilot.py",
+        "EXP-LP-002": "experiments/lattice_physics/verify_ring_longevity_and_plot.py",
+        "EXP-LP-003": "experiments/lattice_physics/verify_permanent_ring_lock.py"
+      }
+    },
+    {
+      "id": "ep-kuramoto",
+      "title": "Kuramoto equilibrium propagation, routing, binding and readout",
+      "root": "experiments/ep_kuramoto",
+      "read": ["experiments/README.md", "experiments/ep_kuramoto/active_exploration_routing.py"]
+    },
+    {
+      "id": "ep-vehicle",
+      "title": "Vehicle, bridge, basin credit and coherence gate controls",
+      "root": "experiments/ep_vehicle",
+      "read": ["experiments/README.md", "experiments/ep_vehicle/ep_vehicle.py"]
+    },
+    {
+      "id": "lm-hello",
+      "title": "Historical Living Mind calibration and task gates",
+      "root": "experiments/lm_hello",
+      "read": ["experiments/README.md", "experiments/lm_hello/lm_hello.py"]
+    },
+    {
+      "id": "strict-minima",
+      "title": "C9 strict-minimum instrument regressions and countermodels",
+      "root": "experiments/n2_strict_minima",
+      "read": ["experiments/n2_strict_minima/README.md"]
+    },
+    {
+      "id": "attention",
+      "title": "Exploratory attention and oscillator update comparison",
+      "root": "experiments/attention_correspondence",
+      "read": ["experiments/README.md", "experiments/attention_correspondence/attention_correspondence_probe.py"]
+    },
+    {
+      "id": "shannon",
+      "title": "Numerical Shannon and von Mises identity checks",
+      "root": "experiments/shannon_checks.py",
+      "read": ["experiments/README.md", "experiments/shannon_checks.py"]
+    }
+  ]
+}

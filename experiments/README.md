@@ -12,7 +12,40 @@
 
 ---
 
-## 1. Active Research Tracks
+## Search the registry
+
+The [experiment registry](registry.json) maps research tracks to their guides,
+ledgers and source files. Run the [read-only search](../scripts/experiments.py)
+from the Foundation root with Python and Git. Results are JSON.
+
+```bash
+python3 -I -S scripts/experiments.py
+python3 -I -S scripts/experiments.py --search EXP-LP-099
+python3 -I -S scripts/experiments.py --track organism --search d313
+python3 -I -S scripts/experiments.py --track living-mind --search SH06_FULL_RIG_TERMINAL_CORRECTION_AND_PROVISIONING_001
+python3 -I -S scripts/experiments.py --track shannon --files
+```
+
+- Search matches tracked paths, legacy aliases, Markdown guide lines and Living Mind
+  manifest questions, display IDs and claim IDs. Case, punctuation and spaces are
+  ignored. Each guide shows up to five matching line numbers. Use `--limit 0`
+  for all matching files. Open the linked sources to check the context.
+- Counts include supporting files. Multiple protocols or files can describe one
+  study. A manifest may describe a proposal. Only the original ledger, raw evidence
+  and review establish what happened. Follow the registry's `authority` links.
+- The scope is the current tracked experiment tree. Search does not read arbitrary
+  raw payloads, run stored commands or sweep history. Check the
+  [Living Mind prior-art protocol](lm_core/RESEARCH_AGENT_GUIDE.md) before registering.
+- To add a track, give it a unique `id`, a `title`, a repository-relative `root`
+  and `read` paths. Add `aliases` for historical filenames as needed. The most
+  specific root owns each tracked path under this directory, excluding this guide
+  and the registry. New files within an existing root appear once staged.
+  Run `python3 -I -S scripts/experiments.py --check` to validate coverage and links.
+
+## 1. Historical track overview
+
+The ranges and milestones below describe an earlier snapshot. Use the registry
+above and the source ledgers to find later studies and corrections.
 
 ### 1.1 Resonant Organism & Living Mind (`lm_core/organism/` & `lm_core/`)
 

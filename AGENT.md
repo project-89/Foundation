@@ -1,16 +1,10 @@
 # AGENT.md — Operating Protocol for the Coherence-First Foundation
 
-> **Quick orientation (2026-12-05):** Start at [`AGENTS.md`](AGENTS.md) for the
-> current 1-page repository map, live **3,022-node / 532-file** Lean 4 counts,
-> zero-free-parameter substrate canon (`MotherPrimitive` + `Spine.clr` + `Coherence
-> Capital` + Living Dynamic Vacuum; **Nov 2025 `CGAT` is RETIRED**), and all
-> active research tracks (`Foundation/`, `experiments/lm_core/organism/`,
-> `experiments/lattice_physics/`, indexed in [`experiments/README.md`](experiments/README.md)
-> and [`docs/INDEX.md`](docs/INDEX.md)). This file (`AGENT.md`) remains the full
-> governance handbook, Directive #0, errata catalogue (E1–E11), and control-plane
-> discipline; note that §6's `189`-node ledger below is a preserved July 2026
-> baseline snapshot (always check [`generated/registry.yaml`](generated/registry.yaml)
-> for live counts).
+> Start with [AGENTS.md](AGENTS.md) for the shared standards and working commands.
+> Search the [experiment registry](experiments/registry.json) using the
+> [experiment guide](experiments/README.md). This handbook preserves historical
+> baselines, including the July ledger in §6. Consult the
+> [compiled registry](generated/registry.yaml) for current formal counts.
 
 *This is the full Foundation governance and scientific-method checklist. Read it
 in full for authority, formal-registry, evidence-promotion, or control-plane

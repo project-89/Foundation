@@ -1,92 +1,122 @@
-# AGENTS.md — Quick-Start Guide for the Coherence-First Foundation
+# Foundation guide for agents and collaborators
 
-> **Start here if you are an AI agent or new collaborator.**
-> This file is the concise, current front door to `foundation/`.
-> For the full scientific-method checklist, Directive #0, errata catalogue, and control-plane rules, read [`AGENT.md`](AGENT.md).
-> For Living Mind work, start at [`LIVING_MIND.md`](LIVING_MIND.md) and [`experiments/lm_core/RESEARCH_AGENT_GUIDE.md`](experiments/lm_core/RESEARCH_AGENT_GUIDE.md).
+Start here for the mathematics, research records and experiments in Foundation.
+Read the [operating protocol](AGENT.md) for governance, formal verification,
+evidence promotion and control-plane work. See [Contributing](CONTRIBUTING.md)
+for the public contribution process.
 
----
+## Start with the shared standards
 
-## 1. Core Paradigm & Philosophy
+Foundation is the proof and research repository of [Coherence Lattice](https://github.com/project-89/coherence-lattice).
+If the parent is missing, clone `project-89/coherence-lattice` separately when
+you have access. Pull updates in your own clean parent checkout before coordinating
+cross-repository work. Read its `AGENTS.md`, `INTELLIGENCE_CONJECTURE.md`,
+`RUNGS_ARCHITECTURE.md`, `RESEARCH_METHODOLOGY.md`, `RESEARCH_BOARD.md`,
+`PROGRAM_MAP.md` and `PAPER_PUBLISHING_PROTOCOL.md`. Initialize only the
+repositories you need. For a standalone checkout, the public
+[agent guide](https://coherence.greenloom.org/agents.txt),
+[manifest](https://coherence.greenloom.org/.well-known/agent.json) and
+[orientation](https://coherence.greenloom.org/llms.txt) provide ecosystem context.
+The portal may describe a different pinned revision. Verify local claims here.
 
-**"No AI, No Neural Networks, All Physics, Math & Geometry."**
+## Find the experiment before proposing another
 
-We treat intelligence, memory, learning, and physical structure as **natural geometry** discovered analytically through coupled-oscillator coherence physics — not as neural-network model training.
-
-- **Unified Mother Primitive** ([`Foundation/Rung0_Substrate/MotherPrimitive.lean`](Foundation/Rung0_Substrate/MotherPrimitive.lean) & [`MotherSpine.lean`](Foundation/Rung0_Substrate/MotherSpine.lean)): every substrate energy across Abelian $U(1)$, non-Abelian $SU(2)$/Lohe, gauge-twisted lattices, and Resonant Organism dynamics descends from one sesquilinear matrix-oscillator bond functional:
-  $$
-  H_G(U) = -\sum_{i,j} K_{ij}\,\mathrm{Re}\,\mathrm{Tr}\!\left(U_i^\dagger R_{ij} U_j\right), \qquad K_{ij} \ge 0,\quad R_{ji} = R_{ij}^\dagger
-  $$
-  - `d = 1` specializes to $U(1)$ phase dynamics (`Spine.energy`, `SpineGauge.twistedEnergy`, and the Resonant Organism Hermitian body energy).
-  - `d = 2` specializes to $SU(2)$ / Lohe frame dynamics (`SpineSU2.su2Energy`, curved-link Yang–Mills, and non-Abelian gauge transport).
-- **Zero-Free-Parameter Substrate Canon (`CliffordMotherPrimitive` + Unified `CliffordCLR` + `Coherence Capital` + Living Dynamic Vacuum):**
-  > **PINNED REMINDER — ALWAYS A LIVING LATTICE (`dK/dt ≠ 0`):** All work in this program lives on a **living, self-adjusting coupled-oscillator lattice**, NOT a frozen static grid. Couplings $K_e$ evolve dynamically under our unified `CliffordMotherPrimitive` + alignment-coupled `CliffordCLR` (`K̇_e = η [c_e · R_G(K_e) − 2 K_e / r_e]`, effective coordination `r_eff = c_e · r_e`) and Coherence Capital ($C = I_\phi \cdot \rho$) in a living dynamic vacuum (and smooth $C^1$ two-mode Stuart–Landau poise in Living Mind). Never silently default to static/frozen uniform lattice equations ($dK/dt = 0$, fixed $c \equiv 1$, or uniform bulk=wall $K$) without explicitly labeling them as a static baseline control and testing the living CLR self-adjusted dynamics!
-  - **The Nov 2025 `CGAT` controller (`Melt = 0.33`, hardcoded `[0.72, 0.85]` switches) is RETIRED** and must not be reintroduced in new experiments or Lean proofs.
-- **Role of this repository:** `foundation/` is the curated, independently verifiable **proof spine and scientific court** of the Coherence Lattice program. It is its own git repository (also pinned as a submodule in parent workspaces) — **never stage `foundation/` as a raw blob from a parent repo**.
-
----
-
-## 2. Authority Order (Anti-Drift Rule)
-
-**Prose never grants credit or overrides machine records.** When any document disagrees with compiled or event-sourced records, the machine record wins:
-
-1. **Lean 4 kernel & generated registry:** [`generated/registry.yaml`](generated/registry.yaml) — currently **3,022 registered nodes** (**3,021 `proven`**, **1 `.assumed`** definition `Foundation.Rung1.K_BKT = 2/π` in [`Foundation/Rung1_EM_2D/Critical.lean`](Foundation/Rung1_EM_2D/Critical.lean), **`0 sorry`**, **`0` custom axioms**; axiom basis $\subseteq$ `{propext, Classical.choice, Quot.sound}` per [`AXIOM_ALLOWLIST.txt`](AXIOM_ALLOWLIST.txt); rung-clean and root-flag checked).
-2. **Program control graph:** `program/` and its rendered views [`generated/program_status.md`](generated/program_status.md) and [`generated/living_mind_status.md`](generated/living_mind_status.md), validated by `./foundationctl check --strict` (**31 claims**, **21 work packets**, **18 Living Mind organs**, **46 hypotheses**, **73 intake records**).
-3. **Track empirical records:**
-   - Resonant Organism & Living Mind: [`experiments/lm_core/nursery_gate_v0/v15/DESIGN.md`](experiments/lm_core/nursery_gate_v0/v15/DESIGN.md), [`experiments/lm_core/organism/RESULTS.md`](experiments/lm_core/organism/RESULTS.md), and [`experiments/lm_core/organism/LEDGER.md`](experiments/lm_core/organism/LEDGER.md) (through `DESIGN 11.440` / `d463`).
-   - 3D/4D Lattice Physics: [`experiments/lattice_physics/README.md`](experiments/lattice_physics/README.md) (`EXP-LP-001`–`045`, Tier A/B/C/D adjudication, and companion verification JSONs).
-4. **Operating protocol & synthesis:** [`AGENT.md`](AGENT.md) (full governance & Directive #0; note its §6 node count `189` is a preserved July 2026 snapshot — always read live counts from `generated/registry.yaml`) and [`docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md).
-
----
-
-## 3. Repository & Active Research Tracks Map
-
-| Track / Directory | Scope & Current State (2026-12-05) | Primary Entry Point |
-|---|---|---|
-| **`Foundation/`** | **532** `.lean` files (**388,310** lines), all transitively imported by [`Foundation.lean`](Foundation.lean): `Rung0_Substrate/` (499 files, 2,836 nodes — MotherPrimitive/Spine, CLR, Bessel, EP, runtime bridge, Acoustic Oscillator Synthesis, Platonic/Lohe/FoldCore, GoC & BCI laws, causal Minkowski Modules 28 & 29A, Resonant Organism Waves), `Rung1_EM_2D/` (1 file, 2 nodes), `Rung2_Matter_3D/` (28 files, 184 nodes — Diamond/Dirac/Simplex + Modules `29B, 32–47`, all Referee `PASS`, moving Rung 2 from `0 → 11` `.rooted` Mother-Primitive bridges via **Module 46 `MotherPrimitivePhysicsBridges.lean`** [8 `.rooted`] & **Module 47 `SimplexProjectorAndLiquidCrystalGravity.lean`** [3 `.rooted` + 1 `.mathematics`, zero free parameters]), `Upstream/` (2 files). | [`generated/registry.yaml`](generated/registry.yaml), [`ARCHITECTURE.md`](ARCHITECTURE.md), [`docs/INDEX.md`](docs/INDEX.md) |
-| **`experiments/lm_core/organism/`** | **Active — Resonant Organism & Living Mind.** Continuous Stuart–Landau oscillator substrate, Gate battery, Stage 1–3 closure, `d402_mute_home_partB` confirmatory `PASS` (`unit0_phasor`), and Embodied Frontier / Stages S0–S23 (`d411–d463`, including `d463` `LANGUAGE-3: PASS` and immutable negative custody on rejected stages). | [`experiments/lm_core/organism/README.md`](experiments/lm_core/organism/README.md), [`RESULTS.md`](experiments/lm_core/organism/RESULTS.md), [`LEDGER.md`](experiments/lm_core/organism/LEDGER.md) |
-| **`experiments/lattice_physics/`** | **Active — 3D/4D Lattice Physics & Emergent Gravity (Candidate Framework, NOT "Solved Quantum Gravity").** `EXP-LP-001`–`045`, 4 core engines, JSON receipts in `results/kz_pilot_2026-12-01/`, 53 figures (`fig1`–`fig53`), 4 watertight 3D-printable `.STL` Zero-Kleinman analog-GR acoustic metamaterials (`EXP-LP-025`), and 3 zero-CDN viewers (`webgpu_cosmos/`, `webgpu_universe/`, `metamaterial_viewer/`). Strict **Tier A** (classical wave/metamaterial) / **Tier B** (real DESI, Planck/ACT/LiteBIRD, LIGO/GWOSC, LHAASO, SPARC data) / **Tier C** (speculative vacuum nulls) / **Tier D** (retired ledger) separation. Companion to Modules `28, 29A, 29B, 32–47`. | [`experiments/lattice_physics/README.md`](experiments/lattice_physics/README.md), [`docs/COHERENCE_LATTICE_EXPERIMENTS_AND_TECH_BLUEPRINT_2026-12-02.md`](docs/COHERENCE_LATTICE_EXPERIMENTS_AND_TECH_BLUEPRINT_2026-12-02.md), [`docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md) |
-| **`experiments/lm_core/`** | Modular Living Mind bench (`rig.py`), `researchctl` manifests/hypotheses, frozen `nursery_gate_v0/v15/`, `formalization/`, `theory/driven_lattice/`, `ssc/`, `tests/`. | [`LIVING_MIND.md`](LIVING_MIND.md), [`experiments/lm_core/RESEARCH_AGENT_GUIDE.md`](experiments/lm_core/RESEARCH_AGENT_GUIDE.md) |
-| **Other `experiments/`** | Specialized & historical tracks (`ep_kuramoto/`, `ep_vehicle/`, `lm_hello/`, `n2_strict_minima/`, `attention_correspondence/`, `shannon_checks.py`). | [`experiments/README.md`](experiments/README.md) |
-| **`certs/`** | **15** standalone Python/NumPy numeric & empirical certificates (`R0_value`, `alpha_readout`, `clr_repulsion`, `finite_gibbs_ep`, `binding_verdict`, `z4_capital`, etc.). Zero dependency on the Rust engine. | [`ARCHITECTURE.md`](ARCHITECTURE.md) §3a |
-| **`program/` & `generated/`** | Machine-validated claims, packets, Living Mind architecture, append-only events, and auto-generated views (never hand-edit `generated/`). | [`program/README.md`](program/README.md), [`generated/program_status.md`](generated/program_status.md) |
-| **`docs/`** | **300** indexed top-level theory spines, blueprints, errata, preregistrations, adversarial audits (plus `INDEX.md`) + **14** subdirectories (`reviews/`, `audits/`, `referee_transcripts/`, `intake/`, `living_mind_paper/`, `EP_RUNTIME_BRIDGE_*`). | [`docs/INDEX.md`](docs/INDEX.md), [`docs/COHERENCE_FIRST_FOUNDATION.md`](docs/COHERENCE_FIRST_FOUNDATION.md) |
-
----
-
-## 4. Essential Commands
+Open the [experiment registry](experiments/registry.json) or the
+[search guide](experiments/README.md). From the Foundation root, use Git and
+Python to search this checkout without running experiments or installing packages.
 
 ```bash
-# 1. Control-plane & status checks (fast, run at session start)
-./foundationctl check --strict
-./foundationctl status
-./foundationctl sessions
-./researchctl hypotheses --check --json
-./researchctl intake check --json
-
-# 2. Lean 4 build & registry regeneration (ONE lake build at a time!)
-lake --no-cache build
-lake --no-cache exe gen_views           # prefer native binary over interpreted `lean --run`
-git diff --exit-code generated/registry.yaml
-
-# 3. Refresh program views (commit Foundation.lean FIRST before running render)
-./foundationctl render
-./foundationctl render --check
-
-# 4. Living Mind status check & test suite
-python3 experiments/lm_core/render_status.py --check
-python3 -m unittest discover -s tests -p 'test_foundationctl*.py'
+python3 -I -S scripts/experiments.py
+python3 -I -S scripts/experiments.py --search EXP-LP-099
+python3 -I -S scripts/experiments.py --track organism --search d313
 ```
 
-> **Build-performance notes:**
-> - **Never run concurrent `lake` builds** (`lake` holds a build lock).
-> - **Use compiled `lake --no-cache exe gen_views`**, not interpreted `lake env lean --run Tools/GenViews.lean` (interpreted mode stalls at 3,000+ nodes).
-> - **Do not touch `Foundation/Meta.lean`** unless strictly necessary — all 530 modules import it, forcing a full ~20-minute rebuild.
-> - **Always commit `Foundation.lean` before `./foundationctl render`**, which verifies `Foundation.lean` against `HEAD`.
+Follow the returned paths and line numbers. Read the protocol, controls, raw
+results, failure records and review together. Record the revision and cite the
+actual evidence. Registration alone establishes no outcome. An empty search
+leaves older revisions, other repositories and unindexed file contents open.
 
----
+| Question | Where to verify |
+| --- | --- |
+| Which results are formal? | [Compiled Lean registry](generated/registry.yaml), [axiom allowlist](AXIOM_ALLOWLIST.txt), [Lean imports](Foundation.lean) |
+| Who owns a claim or packet? | [Program records and events](program/README.md), [current status](generated/program_status.md) |
+| Which studies failed or were held? | [Organism results](experiments/lm_core/organism/RESULTS.md), [ledger](experiments/lm_core/organism/LEDGER.md), [physics record](experiments/lattice_physics/README.md) |
+| Which Living Mind evidence has credit? | [Work registry](program/living_mind/work_registry.json), [evidence](program/living_mind/evidence.json), [inventory](generated/living_mind_inventory.json), [status](generated/living_mind_status.md) |
+| Where are the numerical checks? | [Certificates](certs/) and [architecture](ARCHITECTURE.md) |
 
-## 5. Non-Negotiable Epistemic & Repo Rules
+For Living Mind, begin with [LIVING_MIND.md](LIVING_MIND.md) and the
+[research agent guide](experiments/lm_core/RESEARCH_AGENT_GUIDE.md).
+Include the [historical all-ref audit](experiments/lm_core/audit/FOUNDATION_LIVING_MIND_ALL_REF_AUDIT_2026-08-06.md)
+in the prior-art sweep. Write the study's `PRIOR_ART.md` before registration.
+Follow the guide through planning, execution and independent review.
+
+## Scientific standards
+
+Use physics, mathematics and geometry. Keep neural networks out of the physical
+substrate. Oscillator motion changes coupling and changing coupling feeds back
+into motion. State both dynamics explicitly. Use frozen bonds only as labeled
+controls alongside the living law. Start from [MotherPrimitive](Foundation/Rung0_Substrate/MotherPrimitive.lean)
+and [MotherSpine](Foundation/Rung0_Substrate/MotherSpine.lean). The matrix
+bond energy specializes to the phase model at dimension one and the frame
+model at dimension two. Check the precise hypotheses of each bridge.
+Identify the
+applicable specialization, including transport, `CliffordMotherPrimitive`,
+`CliffordCLR` and Coherence Capital where relevant.
+
+Preserve the parent evidence labels exactly. Keep premise, scope, local status
+and any imported assumption visible beside each claim.
+
+| Label | Required distinction |
+| --- | --- |
+| `PROVEN (Lean 4)` | Kernel-checked theorem under its premises. Runtime conformance requires separate evidence. |
+| `ALGEBRAIC IDENTITY` | Exact analytical equality, with numerical error reported separately. |
+| `MEASURED (Audited)` | Preregistered endpoints, reproducible measurements, raw records and independent audit. |
+| `PRELIMINARY / EXPLORATORY` | Early findings and candidate frameworks. |
+| `HYPOTHESIS` | Falsifiable proposal with explicit rejection conditions. |
+| `FALSIFIED / RETIRED` | Preserve negative, null, held and retired records with the actual reason and disposition. |
+
+Follow the parent's research sequence and the applicable local protocol.
+
+1. Ground the claim in existing mathematics. Explain how motion and evolving bonds affect free capital, costs and external work. Choose an independent outcome.
+2. Preregister endpoints, selection budgets, seeds and rejection conditions. Lock the inputs before running.
+3. Match resources and selection across arms. Include causal controls, the strongest plausible null and relevant frozen baselines.
+4. Obtain a fresh adversarial review of reachable scientific failures. Bound pre-run review to an audit and fix check. Only a new consequential scientific defect warrants a third round.
+5. Run deterministically from the recorded revision. Preserve scripts, inputs, hashes, figures, worktrees, audit logs and every raw result.
+6. Obtain independent post-run review. Preserve negative results and disagreements alongside successes.
+7. Lead reports with the question, outcome, mechanism and next test in plain language. Put numbers, identifiers and receipts below. Update the owning ledgers and coordinate publication separately.
+
+## Work safely in Foundation
+
+- Work from Foundation's Git root. Check the active branch, status and scope first.
+  For managed work, run `./foundationctl check --strict`, `./foundationctl status`
+  and `./foundationctl sessions`. Reserve nonoverlapping paths and record a handoff
+  under [the operating protocol](AGENT.md). Keep peer checkouts read-only.
+- Route shared mathematical requests and verified proof handoffs through the
+  parent's `docs/FOUNDATION_LEAN_CLEARINGHOUSE_PROTOCOL.md`. Keep application
+  glue with the domain owner. Keep worktrees outside the parent checkout.
+- Never stage Foundation files from the parent. Change its submodule pin only
+  when authorized. For an authorized portal refresh, run `make site-all` in
+  the parent and include refreshed `site/src/data/*.json` with the pin.
+- Never hand-edit generated views. Read current counts and assumptions from
+  the registry for the revision being described. Require zero `sorry`, zero `admit`
+  and no custom axioms. Only `propext`, `Classical.choice` and `Quot.sound`
+  are allowed. Preserve rung dependencies and root classifications.
+
+```bash
+python3 -I -S scripts/experiments.py --check
+python3 -I -S ci/verify_tracks.py --base main --plan
+python3 -I -S ci/verify_tracks.py --track math
+awk '/^  - decl:/ {decl=$3} /^    kind: assumed/ {print decl}' generated/registry.yaml
+```
+
+Choose `math`, `governance` or `living-mind` for focused checks. Run only one
+Lake build at a time. For manual regeneration use `lake --no-cache build`
+and `lake --no-cache exe gen_views`. Changes to `Foundation/Meta.lean` trigger
+a broad rebuild. Commit `Foundation.lean` before `./foundationctl render`, then
+verify with `./foundationctl render --check`. Integration still requires the
+[full independent review gate](docs/REVIEW_GATE_PROTOCOL.md).
+
+## Standing rules and known errata
 
 1. **Directive #0 — Symmetric selection budgets & strongest nulls ([`AGENT.md`](AGENT.md) §0):** Never tune a mechanism while holding its control untuned. State every arm's selection budget before running, name and run the strongest plausible null, and preserve negative results, nulls, and refutations on equal footing with positives.
 2. **Verify before asserting ([`AGENT.md`](AGENT.md) §5):** Confirm a file exists and read the actual artifact/data before citing paths, numbers, or claims. Never round `FRONTIER`, `EMPIRICAL`, or `IMPORTED` up to `PROVEN`.
@@ -102,7 +132,7 @@ python3 -m unittest discover -s tests -p 'test_foundationctl*.py'
 
 ---
 
-## 6. Key Reading Links
+## Further reading
 
 - **Overview & Direction:** [`README.md`](README.md) · [`VISION.md`](VISION.md) · [`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md) · [`STEWARDSHIP.md`](STEWARDSHIP.md)
 - **Governance & Judgment:** [`AGENT.md`](AGENT.md) · [`LIVING_MIND.md`](LIVING_MIND.md) · [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`docs/HANDOFF_JUDGMENT_2026-07-06.md`](docs/HANDOFF_JUDGMENT_2026-07-06.md)
