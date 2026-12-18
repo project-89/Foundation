@@ -17,6 +17,7 @@ import fcntl
 import hashlib
 import json
 import os
+import runpy
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -45,16 +46,6 @@ SUITES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("rung-negative", ("bash", "ci/rung_negative_test.sh")),
 )
 PREFLIGHT_NAMES = ("review-smoke", "lean-cache")
-READINESS_CHECK_NAMES = (
-    "review-smoke",
-    "program-strict",
-    "program-views",
-    "formal-map",
-    "research-hypotheses",
-    "research-backlog",
-    "living-mind-status",
-    "research-intake",
-)
 
 
 class ReviewGateError(RuntimeError):
@@ -402,6 +393,59 @@ def _blocker(code: str, message: str, **details: Any) -> dict[str, Any]:
     return value
 
 
+def certification_plan(repo: Path, base: str, candidate: str, packet: str) -> dict[str, Any]:
+    """Only a prior certified cutover of this exact base permits incremental work."""
+    full = {"profile": "full"}
+    router = Path(__file__).with_name("verify_tracks.py")
+    if (git_blob(repo, candidate, "ci/verify_tracks.py") != router.read_bytes()
+            or git_blob(repo, candidate, "ci/review_gate.py") != Path(__file__).read_bytes()):
+        return full
+    profile = runpy.run_path(str(router))["integration_profile"](repo, base, candidate, packet)
+    if profile == "full":
+        return full
+    root = common_git_dir(repo) / CONTROL_DIRECTORY
+    for path in sorted((root / "cutovers").glob("*.json")):
+        receipt = read_json(path)
+        if receipt.get("new_main") != base:
+            continue
+        tree = resolve_tree(repo, base)
+        report = root / "attestations" / path.name
+        if (receipt.get("kind") != KIND_CUTOVER or receipt.get("new_tree") != tree
+                or receipt.get("review_id") != path.stem or not report.is_file()
+                or receipt.get("attestation_sha256") != sha256_file(report)):
+            return full
+        prior = read_json(report, maximum_bytes=4 * 1024 * 1024)
+        if (prior.get("kind") != KIND_ATTESTATION or prior.get("review_id") != path.stem
+                or prior.get("candidate") != {"commit": base, "tree": tree}
+                or prior.get("outcome") != "green" or prior.get("cutover_eligible") is not True):
+            return full
+        return {"profile": profile, "base": base, "tree": tree, "review_id": path.stem,
+                "cutover_sha256": sha256_file(path)}
+    return full
+
+
+def required_suites(binding: Mapping[str, Any]) -> tuple[tuple[str, tuple[str, ...]], ...]:
+    plan = binding.get("certification", {})
+    profile = plan.get("profile", "full")
+    if profile == "full":
+        return SUITES
+    if profile not in ("documentation", "organization", "math", "living-mind"):
+        raise ReviewGateError("unknown certification profile")
+    return ((profile, (plan["python"], "-I", "-B", "ci/verify_tracks.py", "--track", profile)),)
+
+
+def owner_checks(repo: Path, python: Path, profile: str):
+    checks = readiness_commands(repo, python)
+    if profile in ("full", "living-mind"):
+        return checks
+    current = tuple(row for row in checks if row[0] in ("program-strict", "program-views", "formal-map"))
+    if profile == "math":
+        return (*current, ("source-bindings", (str(python), "-B", "-m", "unittest",
+                                                "discover", "-s", "experiments/lm_core/tests",
+                                                "-p", "test_*opaque*audit.py")))
+    return ((profile, (str(python), "-I", "-B", "ci/verify_docs.py", profile)), *current)
+
+
 def immutable_readiness_contract(
     repo: Path,
     *,
@@ -411,6 +455,7 @@ def immutable_readiness_contract(
     expected_main: str,
     referee_report: str,
     owner_role: str,
+    full_review: bool = False,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Recompute packet/diff readiness using only immutable Git objects."""
     validate_packet_id(packet_id)
@@ -629,6 +674,10 @@ def immutable_readiness_contract(
             "work_kind_limit": kind_limit,
         },
     }
+    contract["certification"] = (
+        {"profile": "full", "requested": True} if full_review
+        else certification_plan(repo, expected_main, candidate, packet_id)
+    )
     return contract, blockers
 
 
@@ -688,7 +737,7 @@ def consume_review_fuse(
         "controller_pid": os.getpid(),
         "suite_policy": [
             {"name": name, "argv": list(argv), "maximum_invocations": 1}
-            for name, argv in SUITES
+            for name, argv in required_suites(readiness)
         ],
         "retry_authorized": False,
     }
@@ -1065,6 +1114,8 @@ def preflight_commands(repo: Path, python: Path) -> tuple[tuple[str, tuple[str, 
 def readiness_commands(repo: Path, python: Path) -> tuple[tuple[str, tuple[str, ...]], ...]:
     return (
         ("review-smoke", smoke_command(python)),
+        ("scoped-review-tests", (str(python), "-B", "-m", "unittest", "discover",
+                                 "-s", "tests", "-p", "test_scoped_review.py")),
         ("program-strict", ("./foundationctl", "check", "--strict")),
         ("program-views", ("./foundationctl", "render", "--check")),
         (
@@ -1189,7 +1240,10 @@ def run_readiness(args: argparse.Namespace) -> int:
             expected_main=expected_main,
             referee_report=referee_report,
             owner_role=args.owner_role,
+            full_review=getattr(args, "full", False),
         )
+        profile = contract["certification"]["profile"]
+        print(f"certification_profile={profile}", flush=True)
         if git_text(repo, "rev-parse", "refs/heads/main") != expected_main:
             blockers.append(
                 _blocker("main_moved", "refs/heads/main differs from --expected-main")
@@ -1210,13 +1264,15 @@ def run_readiness(args: argparse.Namespace) -> int:
         runtime: dict[str, Any] | None = None
         if not blockers:
             try:
-                python = resolve_cert_python(repo, args.python)
+                python = (resolve_cert_python(repo, args.python)
+                          if profile in ("full", "living-mind")
+                          else Path(os.path.abspath(args.python or sys.executable)))
                 runtime = _python_binding(python)
             except ReviewGateError as exc:
                 blockers.append(_blocker("python_unavailable", str(exc)))
         if not blockers and runtime is not None:
             environment = readiness_environment(root, repo, packet_id, candidate)
-            commands = readiness_commands(repo, Path(runtime["path"]))
+            commands = owner_checks(repo, Path(runtime["path"]), profile)
             for index, (name, argv) in enumerate(commands):
                 print(f"== Bundle-owner readiness: {name} ==", flush=True)
                 row: dict[str, Any] = {
@@ -1356,6 +1412,7 @@ def _validate_green_readiness(
         expected_main=expected_main,
         referee_report=referee_report,
         owner_role=owner_role,
+        full_review=record["structural_contract"].get("certification", {}).get("requested") is True,
     )
     if blockers or record.get("structural_contract") != contract:
         raise ReviewGateError("readiness structural contract no longer recomputes green")
@@ -1380,13 +1437,14 @@ def _validate_green_readiness(
         or sha256_file(runtime_path.resolve()) != runtime["resolved_sha256"]
     ):
         raise ReviewGateError("readiness runtime moved after measurement")
-    expected_commands = readiness_commands(repo, runtime_path)
+    plan = contract["certification"]
+    expected_commands = owner_checks(repo, runtime_path, plan["profile"])
     checks = record.get("checks")
     if (
         not isinstance(checks, list)
         or len(checks) != len(expected_commands)
         or [row.get("name") for row in checks if isinstance(row, dict)]
-        != list(READINESS_CHECK_NAMES)
+        != [name for name, _ in expected_commands]
     ):
         raise ReviewGateError("readiness check census is incomplete")
     attempt_root = Path(record.get("attempt_root", "")).resolve()
@@ -1429,11 +1487,13 @@ def _validate_green_readiness(
         "receipt_key": str(path.relative_to(root)),
         "receipt_sha256": sha256_bytes(payload),
     }
+    if plan["profile"] != "full":
+        binding["certification"] = {**plan, "python": str(runtime_path)}
     return record, binding
 
 
-def validate_invocation_census(suites: Sequence[Mapping[str, Any]]) -> None:
-    expected = [(name, list(argv)) for name, argv in SUITES]
+def validate_invocation_census(suites: Sequence[Mapping[str, Any]], policy=SUITES) -> None:
+    expected = [(name, list(argv)) for name, argv in policy]
     observed = [
         (row.get("name"), row.get("argv"))
         for row in suites
@@ -1446,7 +1506,7 @@ def validate_invocation_census(suites: Sequence[Mapping[str, Any]]) -> None:
 
 
 def write_attestation(root: Path, review_id: str, value: dict[str, Any]) -> Path:
-    validate_invocation_census(value.get("suites", []))
+    validate_invocation_census(value.get("suites", []), required_suites(value.get("readiness", {})))
     path = root / "attestations" / f"{review_id}.json"
     exclusive_write(path, stable_json_bytes(value))
     return path
@@ -1493,7 +1553,13 @@ def run_review(args: argparse.Namespace) -> int:
             referee_report=concrete_report_path(args.referee_report),
             owner_role=args.owner_role,
         )
-        source_cache = cache_source_path(args.cache_source)
+        suites = required_suites(readiness_binding)
+        profile = _readiness_record["structural_contract"]["certification"]["profile"]
+        source_cache = None
+        if profile in ("full", "math"):
+            if args.cache_source is None:
+                raise ReviewGateError(f"{profile} certification requires --cache-source")
+            source_cache = cache_source_path(args.cache_source)
         review_path, candidate_path = fuse_paths(root, review_id, candidate)
         if review_path.exists():
             raise ReviewGateError(f"review gate already consumed: {review_id}")
@@ -1514,14 +1580,18 @@ def run_review(args: argparse.Namespace) -> int:
         telemetry.mkdir(mode=0o700)
         positive = create_detached_worktree(repo, run_root, "positive", candidate)
         identity = require_exact_detached_candidate(positive, candidate, candidate_tree)
-        python = resolve_cert_python(positive, args.python)
+        python = (resolve_cert_python(positive, args.python) if profile == "full"
+                  else Path(_readiness_record["runtime"]["path"]))
         smoke, lean_cache = preflight_commands(positive, python)
-        # The reviewer can have a different umask, temp volume or runtime.
-        # Reject those mismatches before copying the large Lean cache.
-        preflight = [run_preflight_check(positive, smoke, logs, identity, lease_nonce)]
-        cache = clone_cache(source_cache, positive)
-        identity = require_exact_detached_candidate(positive, candidate, candidate_tree)
-        preflight.append(run_preflight_check(positive, lean_cache, logs, identity, lease_nonce))
+        # Preflight occurs before the irreversible review fuse.
+        first = (smoke if profile in ("full", "living-mind") else
+                 ("diff-check", ("git", "diff", "--check", expected_main, candidate, "--")))
+        preflight = [run_preflight_check(positive, first, logs, identity, lease_nonce)]
+        cache = None
+        if source_cache is not None:
+            cache = clone_cache(source_cache, positive)
+            identity = require_exact_detached_candidate(positive, candidate, candidate_tree)
+            preflight.append(run_preflight_check(positive, lean_cache, logs, identity, lease_nonce))
         # Re-resolve every authority immediately before spending the fuse.
         if git_text(repo, "rev-parse", "refs/heads/main") != expected_main:
             raise ReviewGateError("main moved during review preflight")
@@ -1547,8 +1617,8 @@ def run_review(args: argparse.Namespace) -> int:
                     "FOUNDATION_TELEMETRY_OUTPUT_DIR": str(telemetry),
                 }
             )
-            name, argv = SUITES[0]
-            print(f"== Review suite 1/3, single invocation: {name} ==", flush=True)
+            name, argv = suites[0]
+            print(f"== Review suite 1/{len(suites)}, single invocation: {name} ==", flush=True)
             suite_entry: dict[str, Any] = {
                 "name": name,
                 "argv": list(argv),
@@ -1563,25 +1633,26 @@ def run_review(args: argparse.Namespace) -> int:
                     log_path=logs / f"suite-{name}.log",
                     environment=positive_environment,
                     expected_identity=identity,
-                    allowed_transient_paths=("generated/registry.yaml",),
+                    allowed_transient_paths=("generated/registry.yaml",) if profile == "full" else (),
                 )
             )
             if suite_entry["exit_status"] != 0:
                 raise ReviewGateError(f"single-use review suite failed: {name}")
 
-            hostile = create_detached_worktree(repo, run_root, "hostile", candidate)
-            hostile_cache = clone_cache(source_cache, hostile)
-            hostile_identity = require_exact_detached_candidate(
-                hostile, candidate, candidate_tree
-            )
-            if hostile_cache != cache:
-                raise ReviewGateError("positive and hostile cache clone manifests differ")
-            hostile_environment = sanitize_environment(
-                {"FOUNDATION_REVIEW_LEASE_NONCE": lease_nonce}
-            )
-            for suite_index, (name, argv) in enumerate(SUITES[1:], start=2):
+            if len(suites) > 1:
+                hostile = create_detached_worktree(repo, run_root, "hostile", candidate)
+                hostile_cache = clone_cache(source_cache, hostile)
+                hostile_identity = require_exact_detached_candidate(
+                    hostile, candidate, candidate_tree
+                )
+                if hostile_cache != cache:
+                    raise ReviewGateError("positive and hostile cache clone manifests differ")
+                hostile_environment = sanitize_environment(
+                    {"FOUNDATION_REVIEW_LEASE_NONCE": lease_nonce}
+                )
+            for suite_index, (name, argv) in enumerate(suites[1:], start=2):
                 print(
-                    f"== Review suite {suite_index}/3, single invocation: {name} ==",
+                    f"== Review suite {suite_index}/{len(suites)}, single invocation: {name} ==",
                     flush=True,
                 )
                 suite_entry = {
@@ -1608,13 +1679,13 @@ def run_review(args: argparse.Namespace) -> int:
                 suite_entry["repository_after"] = final_identity
                 if suite_entry["exit_status"] != 0:
                     raise ReviewGateError(f"single-use review suite failed: {name}")
-            validate_invocation_census(suite_rows)
+            validate_invocation_census(suite_rows, suites)
             outcome = "green"
         except BaseException as exc:
             error = f"{type(exc).__name__}: {exc}"
             # The census remains explicit even when later suites were never entered.
             entered = {row["name"] for row in suite_rows}
-            for name, argv in SUITES:
+            for name, argv in suites:
                 if name not in entered:
                     suite_rows.append(
                         {
@@ -1650,7 +1721,7 @@ def run_review(args: argparse.Namespace) -> int:
             "error": error,
         }
         if outcome == "green":
-            validate_invocation_census(suite_rows)
+            validate_invocation_census(suite_rows, suites)
         attestation_path = root / "attestations" / f"{review_id}.json"
         exclusive_write(attestation_path, stable_json_bytes(attestation))
         print(f"review_attestation={attestation_path}")
@@ -1731,23 +1802,33 @@ def _validate_green_attestation(
         or controller.get("source_sha256") != sha256_bytes(controller_source.stdout)
     ):
         raise ReviewGateError("attested controller source is not candidate-exact")
+    profile = readiness.get("certification", {}).get("profile", "full")
+    preflight_names = {
+        "full": PREFLIGHT_NAMES, "math": ("diff-check", "lean-cache"),
+        "documentation": ("diff-check",), "organization": ("diff-check",),
+        "living-mind": ("review-smoke",),
+    }[profile]
     preflight = attestation.get("preflight")
     if (
         not isinstance(preflight, list)
         or [row.get("name") for row in preflight if isinstance(row, dict)]
-        != list(PREFLIGHT_NAMES)
+        != list(preflight_names)
         or any(row.get("exit_status") != 0 for row in preflight)
     ):
         raise ReviewGateError("attested cheap preflight is incomplete or non-green")
     cache = attestation.get("cache_clone", {})
-    if (
-        cache.get("all_regular_inodes_distinct") is not True
+    if profile not in ("full", "math"):
+        if cache is not None:
+            raise ReviewGateError("unexpected cache for scoped certification")
+    elif (
+        not isinstance(cache, dict)
+        or cache.get("all_regular_inodes_distinct") is not True
         or cache.get("all_bytes_and_symlink_targets_equal") is not True
         or not isinstance(cache.get("canonical_manifest_sha256"), str)
         or re.fullmatch(r"[0-9a-f]{64}", cache["canonical_manifest_sha256"]) is None
     ):
         raise ReviewGateError("attested cache clone is non-green")
-    validate_invocation_census(attestation.get("suites", []))
+    validate_invocation_census(attestation.get("suites", []), required_suites(readiness))
     if any(row.get("exit_status") != 0 for row in attestation["suites"]):
         raise ReviewGateError("attested suite outcome is non-green")
     run_root = Path(attestation.get("run_root", "")).resolve()
@@ -1785,7 +1866,7 @@ def _validate_green_attestation(
         or fuse.get("suite_policy")
         != [
             {"name": name, "argv": list(argv), "maximum_invocations": 1}
-            for name, argv in SUITES
+            for name, argv in required_suites(readiness)
         ]
         or fuse.get("retry_authorized") is not False
     ):
@@ -1867,6 +1948,8 @@ def cutover_review(args: argparse.Namespace) -> int:
             "packet_id": attestation["readiness"]["packet_id"],
             "readiness_sha256": attestation["readiness"]["receipt_sha256"],
             "cutover_at": iso_now(),
+            "attestation_sha256": sha256_file(root / "attestations" / f"{review_id}.json"),
+            "profile": attestation["readiness"].get("certification", {}).get("profile", "full"),
             "suite_invocations": {row["name"]: row["invocation"] for row in attestation["suites"]},
         }
         exclusive_write(cutover_path, stable_json_bytes(record))
@@ -1902,6 +1985,7 @@ def build_parser() -> argparse.ArgumentParser:
     readiness.add_argument("--referee-report", required=True)
     readiness.add_argument("--owner-role", default="author")
     readiness.add_argument("--python", type=Path)
+    readiness.add_argument("--full", action="store_true", help="Require full release certification")
     readiness.set_defaults(func=run_readiness)
     run = commands.add_parser("run", help="run one fused detached review transaction")
     run.add_argument("--review-id", required=True)
@@ -1910,7 +1994,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--expected-main", required=True)
     run.add_argument("--referee-report", required=True)
     run.add_argument("--owner-role", default="author")
-    run.add_argument("--cache-source", type=Path, required=True)
+    run.add_argument("--cache-source", type=Path, help="Required for math and full certification")
     run.add_argument("--python", type=Path)
     run.add_argument("--output-root", type=Path)
     run.add_argument("--keep-worktrees", action="store_true")

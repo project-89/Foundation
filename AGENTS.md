@@ -108,12 +108,15 @@ python3 -I -S ci/verify_tracks.py --track math
 awk '/^  - decl:/ {decl=$3} /^    kind: assumed/ {print decl}' generated/registry.yaml
 ```
 
-Choose `math`, `governance` or `living-mind` for focused checks. Run only one
+Use `documentation` for public guides, `organization` for navigation, or
+`math`, `governance` and `living-mind` for focused research checks. Run only one
 Lake build at a time. For manual regeneration use `lake --no-cache build`
 and `lake --no-cache exe gen_views`. Changes to `Foundation/Meta.lean` trigger
 a broad rebuild. Commit `Foundation.lean` before `./foundationctl render`, then
 verify with `./foundationctl render --check`. Integration still requires the
-[full independent review gate](docs/REVIEW_GATE_PROTOCOL.md).
+[independent review gate](docs/REVIEW_GATE_PROTOCOL.md#which-checks-apply).
+Readiness selects the profile from the diff and certified base. Use `--full`
+for a release. Controller changes always require full review.
 
 ## Standing rules and known errata
 

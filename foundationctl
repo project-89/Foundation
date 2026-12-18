@@ -9366,9 +9366,9 @@ def cmd_review_run(args: argparse.Namespace) -> int:
         args.referee_report,
         "--owner-role",
         args.owner_role,
-        "--cache-source",
-        str(args.cache_source),
     ]
+    if args.cache_source is not None:
+        arguments.extend(("--cache-source", str(args.cache_source)))
     if args.python is not None:
         arguments.extend(("--python", str(args.python)))
     if args.output_root is not None:
@@ -9392,6 +9392,8 @@ def cmd_review_readiness(args: argparse.Namespace) -> int:
         "--owner-role",
         args.owner_role,
     ]
+    if getattr(args, "full", False):
+        arguments.append("--full")
     if args.python is not None:
         arguments.extend(("--python", str(args.python)))
     return run_review_gate_tool(arguments)
@@ -18180,6 +18182,7 @@ def build_parser() -> argparse.ArgumentParser:
     review_readiness.add_argument("--referee-report", required=True)
     review_readiness.add_argument("--owner-role", default="author")
     review_readiness.add_argument("--python", type=Path)
+    review_readiness.add_argument("--full", action="store_true", help="Require full release certification")
     review_readiness.set_defaults(func=cmd_review_readiness)
 
     review_run = sub.add_parser(
@@ -18192,7 +18195,7 @@ def build_parser() -> argparse.ArgumentParser:
     review_run.add_argument("--expected-main", required=True)
     review_run.add_argument("--referee-report", required=True)
     review_run.add_argument("--owner-role", default="author")
-    review_run.add_argument("--cache-source", type=Path, required=True)
+    review_run.add_argument("--cache-source", type=Path, help="Required for math and full certification")
     review_run.add_argument("--python", type=Path)
     review_run.add_argument("--output-root", type=Path)
     review_run.add_argument(

@@ -58,7 +58,11 @@ python3 -I -S ci/verify_tracks.py --track math
 
 This compiles the library, checks that each module enters the import graph, audits the registered proofs and compares the registry and both bridge reports without overwriting your files.
 
-For a mixed change, run `python3 ci/verify_tracks.py --base main --plan` to see which checks apply. Omit `--plan` to run them. The [verification guide](docs/REVIEW_GATE_PROTOCOL.md#ordinary-change-verification) explains the separate governance and Living Mind checks and the full integration review.
+For edits to public guides, run `python3 -I -S ci/verify_tracks.py --track documentation`.
+For moves or changes to experiment discovery, use `--track organization`.
+Both use standard Python and Git.
+
+For a mixed change, run `python3 ci/verify_tracks.py --base main --plan` to see which checks apply. Omit `--plan` to run them. The [verification guide](docs/REVIEW_GATE_PROTOCOL.md#ordinary-change-verification) explains the separate governance and Living Mind checks and [how independent review selects the required checks](docs/REVIEW_GATE_PROTOCOL.md#which-checks-apply).
 
 During development, build a single module first, for example `lake --no-cache build Foundation.Rung0_Substrate.JointCoherenceAscent`. Run one Lake build at a time. Keep [the dependency pins](lake-manifest.json) fixed unless the change specifically concerns a dependency.
 

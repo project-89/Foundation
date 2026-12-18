@@ -1,5 +1,14 @@
 {
   "schema_version": 1,
+  "certification": {
+    "version": 1,
+    "guides": [
+      "README.md", "CONTRIBUTING.md", "VISION.md", "OPEN_PROBLEMS.md",
+      "docs/README.md", "docs/INDEX.md", "docs/architecture/ARCHITECTURE.md",
+      "docs/roadmap/ROADMAP_BEGINNING_TO_MIND.md", "experiments/README.md"
+    ],
+    "navigation": ["experiments/registry.json", "scripts/experiments.py"]
+  },
   "program_id": "coherence-foundation",
   "event_sourcing_cutover": "2026-07-11T08:47:00Z",
   "enforcement_cutover": "2026-07-11T09:32:00Z",

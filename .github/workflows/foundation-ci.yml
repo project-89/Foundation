@@ -2,6 +2,7 @@ name: foundation-ci
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -19,15 +20,20 @@ jobs:
           fetch-depth: 0
 
       - name: Test verification routing
-        run: python3 -B -m unittest discover -s tests -p 'test_verify_tracks.py'
+        run: |
+          python3 -B -m unittest discover -s tests -p 'test_verify_tracks.py'
+          python3 -B -m unittest discover -s tests -p 'test_scoped_review.py'
 
       - name: Select affected tracks or the complete integration gate
         id: route
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
             tracks="$(python3 -B ci/verify_tracks.py --base "${BASE_SHA:?}" --plan)"
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            tracks="$(python3 -B ci/verify_tracks.py --integration-base "$BEFORE_SHA")"
           else
             tracks='["integration"]'
           fi
@@ -40,7 +46,7 @@ jobs:
       matrix:
         track: ${{ fromJSON(needs.plan.outputs.tracks) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - name: Free runner disk space for full Lean 4 + Mathlib build
         if: matrix.track == 'math' || matrix.track == 'integration'

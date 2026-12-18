@@ -18,8 +18,16 @@ class VerificationTracks(unittest.TestCase):
     def test_single_domain_changes(self):
         for path in (*tracks.MATH_INPUTS, "Foundation/New.lean", "Tools/GenViews.lean"):
             self.assertEqual(tracks.select([path]), ["math"])
-        self.assertEqual(tracks.select(["program/policy.json", "tests/test_foundationctl.py"]), ["governance"])
+        self.assertEqual(tracks.select(["tests/test_foundationctl.py"]), ["governance"])
+        self.assertEqual(tracks.select(["program/policy.json"]), list(tracks.TRACKS))
         self.assertEqual(tracks.select(["experiments/lm_core/organism/model.py"]), ["living-mind"])
+
+    def test_navigation_track_needs_only_standard_python(self):
+        self.assertEqual(tracks.select(["README.md", "experiments/registry.json"]), ["organization"])
+        for track in ("documentation", "organization"):
+            self.assertEqual(tracks.commands(track), [
+                (sys.executable, "-I", "-B", "ci/verify_docs.py", track)])
+        self.assertEqual(tracks.select(["README.md", "ci/check.sh"]), list(tracks.TRACKS))
 
     def test_relocated_living_mind_guide_and_certificate_runtime(self):
         for path in ("docs/research/LIVING_MIND.md", "certs/requirements-certs.txt"):
@@ -27,7 +35,7 @@ class VerificationTracks(unittest.TestCase):
 
     def test_mixed_and_uncertain_changes(self):
         self.assertEqual(tracks.select(["Foundation.lean", "program/events/a.json"]), ["math", "governance"])
-        self.assertEqual(tracks.select(["foundationctl"]), ["governance", "living-mind"])
+        self.assertEqual(tracks.select(["foundationctl"]), list(tracks.TRACKS))
         self.assertEqual(tracks.select(["Tools/OpaqueDefinitionAudit.lean"]), ["math", "living-mind"])
         for paths in ([], ["unknown"], ["ci/check.sh"], ["program/x", ".github/workflows/foundation-ci.yml"]):
             self.assertEqual(tracks.select(paths), list(tracks.TRACKS))
@@ -157,6 +165,8 @@ class VerificationTracks(unittest.TestCase):
     def test_integration_keeps_all_four_suites(self):
         workflow = (ROOT / ".github/workflows/foundation-ci.yml").read_text()
         self.assertIn("branches: [main]", workflow)
+        self.assertIn('--integration-base "$BEFORE_SHA"', workflow)
+        self.assertIn("workflow_dispatch:", workflow)
         self.assertIn('tracks=\'["integration"]\'', workflow)
         for script in ("check", "negative_test", "rung_negative_test", "root_negative_test"):
             self.assertIn(f"if: matrix.track == 'integration'\n        run: bash ci/{script}.sh", workflow)
