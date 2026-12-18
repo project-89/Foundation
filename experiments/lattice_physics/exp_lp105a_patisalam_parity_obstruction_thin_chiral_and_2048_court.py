@@ -242,28 +242,31 @@ def run_part_a1_elimination_parity_and_derivatives(d103a: dict) -> dict[str, Any
         and (b_chiR[2] - b_chiR[1]) == Fraction(2, 3)
     )
 
-    # Exact parity fixtures: planted admissible integer solution + forbidden midpoint + robust affine exclusion
-    Delta = 7.452
-    aL_f, aR_f = -10.751, -10.751  # calibrated such that a + 6*Delta = 33.961
-    # Planted admissible solution: (l, r) = (6, 8) -> sum = 14 (even), diff = +2 (even) -> hits target (s=14, d_even=+2)
+    # Exact parity fixtures (exact Fraction arithmetic — zero IEEE-754 boundary rounding!):
+    # planted admissible integer solution + forbidden midpoint + robust affine exclusion
+    Delta_q = Fraction(7452, 1000)
+    aL_q, aR_q = Fraction(-10751, 1000), Fraction(-10751, 1000)
+    Delta = float(Delta_q)
+    # Planted admissible solution: (l, r) = (6, 8) -> sum = 14 (even), diff = +2 (even)
     l_ok, r_ok = 6, 8
-    S_adm = (aL_f + Delta * l_ok) + (aR_f + Delta * r_ok)
-    D_adm = (aR_f + Delta * r_ok) - (aL_f + Delta * l_ok)
-    planted_admissible_ok = (abs(S_adm - ((aL_f + aR_f) + 14 * Delta)) < 1e-12 and abs(D_adm - 2 * Delta) < 1e-12)
+    S_adm = (aL_q + Delta_q * l_ok) + (aR_q + Delta_q * r_ok)
+    D_adm = (aR_q + Delta_q * r_ok) - (aL_q + Delta_q * l_ok)
+    planted_admissible_ok = (S_adm == (aL_q + aR_q) + 14 * Delta_q and D_adm == (aR_q - aL_q) + 2 * Delta_q)
     # Forbidden midpoint: sum target = s=14 (even), diff target = s + 2*(-7) + 1 = +1 (odd!)
-    # Every integer pair (l, r) with |S - S_14| < Delta has l+r=14 and |D - D_mid(+1)| >= Delta!
-    min_mid_dist = min(
-        abs(((aR_f + Delta * r) - (aL_f + Delta * l)) - ((aR_f - aL_f) + 1 * Delta))
+    # Every integer pair (l, r) with |S - S_14| < Delta_q has l+r=14 and |D - D_mid(+1)| >= Delta_q!
+    min_mid_dist_q = min(
+        abs(((aR_q + Delta_q * r) - (aL_q + Delta_q * l)) - ((aR_q - aL_q) + 1 * Delta_q))
         for l in range(0, 15) for r in range(0, 15)
-        if abs(((aL_f + Delta * l) + (aR_f + Delta * r)) - ((aL_f + aR_f) + 14 * Delta)) < Delta
+        if abs(((aL_q + Delta_q * l) + (aR_q + Delta_q * r)) - ((aL_q + aR_q) + 14 * Delta_q)) < Delta_q
     )
-    forbidden_midpoint_ok = bool(min_mid_dist >= Delta - 1e-12)
+    min_mid_dist = float(min_mid_dist_q)
+    forbidden_midpoint_ok = bool(min_mid_dist_q >= Delta_q)
     # Robust affine-error triangle fixture: eL = eR = 0.5, wS = 2.0, wD = 2.0, offset 1.0 => 2 + 1 + 1 = 4.0 < 7.452
-    eL_t, eR_t, wS_t, wD_t = 0.5, 0.5, 2.0, 2.0
-    S_t = (aL_f + aR_f) + 14 * Delta + 1.0
-    D_t = (aR_f - aL_f) + 1 * Delta + 1.0
-    robust_margin_S = Delta - (wS_t + abs(S_t - ((aL_f + aR_f) + 14 * Delta)) + eL_t + eR_t)
-    robust_margin_D = Delta - (wD_t + abs(D_t - ((aR_f - aL_f) + 1 * Delta)) + eL_t + eR_t)
+    eL_q, eR_q, wS_q, wD_q = Fraction(1, 2), Fraction(1, 2), Fraction(2, 1), Fraction(2, 1)
+    S_t = (aL_q + aR_q) + 14 * Delta_q + Fraction(1, 1)
+    D_t = (aR_q - aL_q) + 1 * Delta_q + Fraction(1, 1)
+    robust_margin_S = float(Delta_q - (wS_q + abs(S_t - ((aL_q + aR_q) + 14 * Delta_q)) + eL_q + eR_q))
+    robust_margin_D = float(Delta_q - (wD_q + abs(D_t - ((aR_q - aL_q) + 1 * Delta_q)) + eL_q + eR_q))
     robust_fixture_ok = bool(robust_margin_S > 0.0 and robust_margin_D > 0.0)
 
     # 2. 50-digit character derivatives for U(1) and SU(4) at r=6
