@@ -15,6 +15,8 @@ A question is enough to start a discussion. For a larger experiment, share the q
 
 ## Get a working copy
 
+Foundation has no Git submodules. You can check the proofs without cloning the parent project. Lake fetches the public Lean dependencies pinned in [the package manifest](lake-manifest.json).
+
 Use a full clone for history-dependent checks. For a pull request, fork the repository and substitute your fork's URL below.
 
 ```sh
