@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-18T21:41:23.207222Z",
+  "branch": "ops/scoped-foundation-certification",
+  "commit": "4976ed166b633bd617942cb09c14e4785e927b26",
+  "content_sha256": "41413854435c3f69c4ba1e6106311ad54818c14511cc82874288b4771d93ac8f",
+  "id": "20261218T214123Z-OPS-SCOPED-CERTIFICATION-handoff-41413854435c",
+  "kind": "handoff",
+  "packet": "OPS-SCOPED-CERTIFICATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-6.3-astra",
+    "next_actions": [
+      "Require owner readiness and independent full certification before updating local main via review-cutover. Preserve previous receipts and the parent checkout."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261218T214031Z-lean-steward-640567d3",
+    "status": "complete",
+    "summary": "Submitted the scoped review policy and research navigation work for full certification. The review includes the previous completed operations tracker closeout and both sides of the guide moves.",
+    "validation": [
+      "48 targeted tests and 81 quick checks passed on the implementation. No changes to Lean sources or the compiled registry. Rechecked the predecessor attestation and guarded cutover."
+    ]
+  },
+  "schema_version": 1
+}
