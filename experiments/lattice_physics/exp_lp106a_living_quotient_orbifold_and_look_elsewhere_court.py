@@ -860,6 +860,8 @@ def run_part_a1_L3_topologies(
 
     print(f"[A1] running {len(jobs)} equalized 72-epoch L=3 topology simulations on {MAX_WORKERS} workers ...", flush=True)
     runs: dict[str, dict] = {}
+    # Sort largest grids first so all 8 worker threads stay balanced with minimal tail straggling
+    null_jobs.sort(key=lambda item: -(int(np.sum(item[2]["elig"])) if item[4] else len(item[2]["A4"])))
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
         futs = [
             (j[0], ex.submit(_run_5d_topo_slab, clr, sp4_clr, 3, j[1], j[2], j[3], j[4], j[5], j[6], j[7], 72, fam_s4[j[1]]))
@@ -989,6 +991,8 @@ def run_part_a2_native_L4(
     ]
     print(f"[A2] running {len(l4_specs)} native L=4 (V=256) periodic & quotient runs on {MAX_WORKERS} workers ...", flush=True)
     runs: dict[str, dict] = {}
+    # Sort largest grids first so all 8 worker threads stay balanced with minimal tail straggling
+    null_jobs.sort(key=lambda item: -(int(np.sum(item[2]["elig"])) if item[4] else len(item[2]["A4"])))
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
         futs = [
             (sp[0], ex.submit(_run_5d_topo_slab, clr, sp4_clr, 4, sp[1], sp[2], sp[3], sp[4], sp[5], sp[6], sp[7], 56, fam_s4[sp[1]], tables4, None, None, True))
@@ -1696,6 +1700,8 @@ def run_part_a3_courts_and_look_elsewhere(
         null_jobs.append((lbl, "indep_4axis", g, u4_ind, use_e))
         null_jobs.append((lbl, "shared_weak_phiL_eq_phiR", g, u4_shw, use_e))
 
+    # Sort largest grids first so all 8 worker threads stay balanced with minimal tail straggling
+    null_jobs.sort(key=lambda item: -(int(np.sum(item[2]["elig"])) if item[4] else len(item[2]["A4"])))
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
         futs_n = [(lbl, nk, ex.submit(_run_phase_null_for_grid, g, ud, ue)) for lbl, nk, g, ud, ue in null_jobs]
         for lbl, nk, fut in futs_n:
@@ -1877,12 +1883,12 @@ def make_figure_126(a1: dict, a2: dict, a3: dict, d105a: dict) -> None:
     cols_c = ["#2ca02c" if t > 0 else "#4c78a8" for t in tri_el]
     xc = np.arange(len(c_keys))
     ax.bar(xc, z_el, color=cols_c, alpha=0.88, edgecolor="#222222", lw=0.7)
-    ax.axhline(1.0, color="#d62728", ls="--", lw=1.4, label="Triple-Pass Threshold ($z_{\\max} \\le 1$)")
+    ax.axhline(1.0, color="#d62728", ls="--", lw=1.4, label="Triple-Pass Threshold ($z_{\\max} \\leq 1$)")
     for i, (zv, tv) in enumerate(zip(z_el, tri_el)):
         ax.annotate(f"z={zv:.2f}\n({tv} hit)", (i, zv), textcoords="offset points", xytext=(0, 4), ha="center", fontsize=7.5, fontweight="bold")
     ax.set_xticks(xc); ax.set_xticklabels([lb for _, lb in c_keys], fontsize=7.6)
     ax.set_title("(C) Eligible Courts: Best Worst-Observable Error $z_{\\max}$", fontsize=9.8)
-    ax.set_ylabel("Minimum $z_{\\max}$ (Eligible $\\xi \\le N_{\\mathrm{eff}}$)")
+    ax.set_ylabel("Minimum $z_{\\max}$ (Eligible $\\xi \\leq N_{\\mathrm{eff}}$)")
     ax.set_ylim(0, max(z_el) * 1.25)
     ax.grid(axis="y", alpha=0.25); ax.legend(fontsize=7.8, loc="upper right")
 
