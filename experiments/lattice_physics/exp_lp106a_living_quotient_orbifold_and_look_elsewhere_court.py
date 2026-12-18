@@ -802,9 +802,9 @@ def _run_5d_topo_slab(
         "orbit_w": [float(x) for x in orbit_w],
         "A_bare_last16_mean": A_bare_tail,
         "A_bare_final": A_bare_fin,
-        "T_heavy_1loop": T_heavy,
-        "A_MSbar_M1": A_MSbar_M1,
-        "weighted_zm_err": zm_res,
+        "T_heavy_1loop": (T_heavy if math.isfinite(T_heavy) else None),
+        "A_MSbar_M1": (A_MSbar_M1 if math.isfinite(A_MSbar_M1) else None),
+        "weighted_zm_err": (zm_res if math.isfinite(zm_res) else None),
         "slope_Kmin_last16": float(slope_kmin),
         "slope_ia_last16": float(slope_ia),
     }
@@ -1341,22 +1341,37 @@ def _score_vectorized_pdg(
 # PART A3 — BLIND ZERO-LEAKAGE COURTS & B=999 PHASE-SHIFTED LOOK-ELSEWHERE NULL
 # ==============================================================================
 
+def _safe_median_step(vals: list[float | None], fallback: float) -> float:
+    fin = [float(v) for v in vals if (v is not None and math.isfinite(float(v)))]
+    if len(fin) >= 2:
+        diffs = np.diff(fin)
+        pos = diffs[diffs > 0.0]
+        if len(pos) > 0:
+            return float(np.median(pos))
+    return float(fallback)
+
+
+def _to_float_or_nan(v: float | None) -> float:
+    return float("nan") if v is None else float(v)
+
+
 def _build_unique_grid_arrays(
-    A4_map: dict[int, float], A2_map: dict[int, float], Ah_map: dict[int, float],
+    A4_map: dict[int, float | None], A2_map: dict[int, float | None], Ah_map: dict[int, float | None],
     param_to_neff: dict[int, float], xi_val: float,
+    fallback_steps: tuple[float, float, float] = (3.5, 3.6, 3.5),
 ) -> dict[str, Any]:
     """Build exact unique physical opportunity arrays (merging identical t_break=0 models while
-    preserving both weak orientations (pL, pR) and explicit xi <= N_eff cutoff flags)."""
+    preserving both weak orientations (pL, pR), failed/collapsed anchors as unsuccessful
+    opportunities, and explicit xi <= N_eff cutoff flags)."""
     p4s = sorted(A4_map.keys()); p2s = sorted(A2_map.keys()); phs = sorted(Ah_map.keys())
     A4_l, AL_l, AR_l, Ah_l, mod_l, tbr_l, elig_l, keys_l = [], [], [], [], [], [], [], []
-    # Exact 3 unique (model, t_break) specs: (t=0 merged), (PS_chiR t=2), (PS_chiL_chiR t=2)
     mt_specs = [(0, 0.0, "t0_merged"), (0, 2.0, "PS_chiR_t2"), (1, 2.0, "PS_chiL_chiR_t2")]
     for p4 in p4s:
         for pL in p2s:
             for pR in p2s:
                 for ph in phs:
                     elig = bool(min(param_to_neff[p4], param_to_neff[pL], param_to_neff[pR], param_to_neff[ph]) >= xi_val)
-                    a4v, aLv, aRv, ahv = float(A4_map[p4]), float(A2_map[pL]), float(A2_map[pR]), float(Ah_map[ph])
+                    a4v, aLv, aRv, ahv = _to_float_or_nan(A4_map[p4]), _to_float_or_nan(A2_map[pL]), _to_float_or_nan(A2_map[pR]), _to_float_or_nan(Ah_map[ph])
                     for mi, tb, ml in mt_specs:
                         A4_l.append(a4v); AL_l.append(aLv); AR_l.append(aRv); Ah_l.append(ahv)
                         mod_l.append(mi); tbr_l.append(tb); elig_l.append(elig)
@@ -1366,9 +1381,9 @@ def _build_unique_grid_arrays(
         "AR": np.array(AR_l, dtype=np.float64), "Ah": np.array(Ah_l, dtype=np.float64),
         "mod": np.array(mod_l, dtype=np.int32), "tbr": np.array(tbr_l, dtype=np.float64),
         "elig": np.array(elig_l, dtype=bool), "keys": keys_l,
-        "step_A4": float(np.median(np.diff([A4_map[k] for k in p4s]))),
-        "step_A2": float(np.median(np.diff([A2_map[k] for k in p2s]))),
-        "step_Ah": float(np.median(np.diff([Ah_map[k] for k in phs]))),
+        "step_A4": _safe_median_step([A4_map[k] for k in p4s], fallback_steps[0]),
+        "step_A2": _safe_median_step([A2_map[k] for k in p2s], fallback_steps[1]),
+        "step_Ah": _safe_median_step([Ah_map[k] for k in phs], fallback_steps[2]),
     }
 
 
@@ -1437,6 +1452,8 @@ def _summarize_court_eval(grid: dict, st: np.ndarray, sc: dict, betas: dict, ext
             "z_max": float(z_max_eff[idx]),
         })
 
+    min_ze = float(np.min(z_max_eff[elig])) if n_opp_elig > 0 else float("inf")
+    min_za = float(np.min(z_max_eff))
     return {
         "n_unique_opportunities_all": n_opp_all,
         "n_unique_opportunities_eligible": n_opp_elig,
@@ -1446,8 +1463,8 @@ def _summarize_court_eval(grid: dict, st: np.ndarray, sc: dict, betas: dict, ext
         "T_rate_eligible": (tri_elig / n_opp_elig) if n_opp_elig > 0 else 0.0,
         "T_rate_valid_eligible": (tri_elig / n_val_elig) if n_val_elig > 0 else 0.0,
         "T_rate_all": (tri_all / n_opp_all) if n_opp_all > 0 else 0.0,
-        "min_z_max_eligible": float(np.min(z_max_eff[elig])) if n_opp_elig > 0 else float("inf"),
-        "min_z_max_all": float(np.min(z_max_eff)),
+        "min_z_max_eligible": (min_ze if math.isfinite(min_ze) else None),
+        "min_z_max_all": (min_za if math.isfinite(min_za) else None),
         "rg_failure_reasons": fail_reasons,
         "dop853_boundary_rechecked": dop_rechecked,
         "dop853_class_mismatches": dop_mismatch,
@@ -1511,19 +1528,19 @@ def run_part_a3_courts_and_look_elsewhere(
                 p2n[N5] = float(N5)
             return A4_m, A2_m, Ah_m, p2n
         elif topo_name == "periodic_S1":
-            A4_m = {N5: float(r_a1[f"L3_SU4_per_N{N5}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"]) for N5 in (5, 6, 7, 8)}
-            A2_m = {N5: float(r_a1[f"L3_Chiral_d4_per_N{N5}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"]) for N5 in (5, 6, 7, 8)}
-            Ah_m = {N5: float(r_a1[f"L3_Sp4_per_N{N5}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"]) for N5 in (5, 6, 7, 8)}
+            A4_m = {N5: r_a1[f"L3_SU4_per_N{N5}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for N5 in (5, 6, 7, 8)}
+            A2_m = {N5: r_a1[f"L3_Chiral_d4_per_N{N5}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for N5 in (5, 6, 7, 8)}
+            Ah_m = {N5: r_a1[f"L3_Sp4_per_N{N5}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for N5 in (5, 6, 7, 8)}
             return A4_m, A2_m, Ah_m, {N5: float(N5) for N5 in (5, 6, 7, 8)}
         elif topo_name == "one_wall_site_link":
-            A4_m = {M: float(r_a1[f"L3_SU4_site_link_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"]) for M in (11, 13, 15)}
-            A2_m = {M: float(r_a1[f"L3_Chiral_d4_site_link_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"]) for M in (11, 13, 15)}
-            Ah_m = {M: float(r_a1[f"L3_Sp4_site_link_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"]) for M in (11, 13, 15)}
+            A4_m = {M: r_a1[f"L3_SU4_site_link_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for M in (11, 13, 15)}
+            A2_m = {M: r_a1[f"L3_Chiral_d4_site_link_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for M in (11, 13, 15)}
+            Ah_m = {M: r_a1[f"L3_Sp4_site_link_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for M in (11, 13, 15)}
             return A4_m, A2_m, Ah_m, {M: 0.5 * M for M in (11, 13, 15)}
         elif topo_name == "orbifold_S1_Z2":
-            A4_m = {M: float(r_a1[f"L3_SU4_{'site_site' if M%2==0 else 'site_link'}_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"]) for M in range(10, 17)}
-            A2_m = {M: float(r_a1[f"L3_Chiral_d4_{'site_site' if M%2==0 else 'site_link'}_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"]) for M in range(10, 17)}
-            Ah_m = {M: float(r_a1[f"L3_Sp4_{'site_site' if M%2==0 else 'site_link'}_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"]) for M in range(10, 17)}
+            A4_m = {M: r_a1[f"L3_SU4_{'site_site' if M%2==0 else 'site_link'}_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for M in range(10, 17)}
+            A2_m = {M: r_a1[f"L3_Chiral_d4_{'site_site' if M%2==0 else 'site_link'}_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for M in range(10, 17)}
+            Ah_m = {M: r_a1[f"L3_Sp4_{'site_site' if M%2==0 else 'site_link'}_M{M}_xi{xi_i}_{msuf}_Cold"]["A_MSbar_M1"] for M in range(10, 17)}
             return A4_m, A2_m, Ah_m, {M: 0.5 * M for M in range(10, 17)}
         raise ValueError(topo_name)
 
@@ -1563,14 +1580,14 @@ def run_part_a3_courts_and_look_elsewhere(
                     continue
                 g = _build_unique_grid_arrays(A4m, A2m, Ahm, p2n, float(xi_i))
                 grids_cache[(topo, xi_i, liv)] = g
-                st, a1, a2, a3, _ = _eval_batch_clean_c99(betas, g["A4"], g["AL"], g["AR"], g["Ah"], g["mod"], g["tbr"])
-                sc = _score_vectorized_pdg(st, a1, a2, a3, ext)
+                st_b, ia1_b, ia2_b, ia3_b, _ = _eval_batch_clean_c99(betas, g["A4"], g["AL"], g["AR"], g["Ah"], g["mod"], g["tbr"])
+                sc = _score_vectorized_pdg(st_b, ia1_b, ia2_b, ia3_b, ext)
                 key = f"{topo}_xi{xi_i}_{'Liv' if liv else 'Frz'}"
-                courts[key] = _summarize_court_eval(g, st, sc, betas, ext, verify_dop853=True)
+                courts[key] = _summarize_court_eval(g, st_b, sc, betas, ext, verify_dop853=True)
                 print(
                     f"  [Court {key:28s}] elig={courts[key]['n_unique_opportunities_eligible']:4d} "
                     f"tri_elig={courts[key]['triple_hits_eligible']:2d} (all={courts[key]['triple_hits_all']:2d}) "
-                    f"min_z_elig={courts[key]['min_z_max_eligible']:.3f} (all={courts[key]['min_z_max_all']:.3f})",
+                    f"min_z_elig={courts[key]['min_z_max_eligible']} (all={courts[key]['min_z_max_all']})",
                     flush=True,
                 )
 
@@ -1636,18 +1653,20 @@ def run_part_a3_courts_and_look_elsewhere(
             T_draws[b] = h_b / n_opp
             zmin_draws[b] = float(np.min(scb["z_max"]))
 
+        # Record both hits AND min_z_max draws cleanly (finite guard for any all-collapsed draw)
         p_ge = float((1 + np.sum(T_draws >= T_obs - 1e-15)) / (B_NULL + 1))
         p_z_le = float((1 + np.sum(zmin_draws <= zmin_obs + 1e-15)) / (B_NULL + 1))
+        fin_z = zmin_draws[np.isfinite(zmin_draws)]
         return {
             "n_opportunities": n_opp,
             "B": B_NULL,
             "hits_obs": hits_obs,
             "T_obs": T_obs,
-            "zmin_obs": zmin_obs,
+            "zmin_obs": zmin_obs if math.isfinite(zmin_obs) else None,
             "mean_hits_null": float(np.mean(hits_draws)),
             "mean_T_null": float(np.mean(T_draws)),
             "any_hit_prob_null": float(np.mean(hits_draws > 0)),
-            "median_zmin_null": float(np.median(zmin_draws)),
+            "median_zmin_null": float(np.median(fin_z)) if len(fin_z) > 0 else None,
             "p_emp_T_ge_obs": p_ge,
             "p_emp_zmin_le_obs": p_z_le,
             "hits_draws_raw": hits_draws.tolist(),
@@ -1835,7 +1854,7 @@ def make_figure_126(a1: dict, a2: dict, a3: dict, d105a: dict) -> None:
         ("open_2wall_xi6_Liv", "Open 2W\n$\\xi=6$ Liv"),
         ("periodic_S1_xi5_Liv", "Per $S^1$\n$\\xi=5$ Liv"),
         ("periodic_S1_xi6_Liv", "Per $S^1$\n$\\xi=6$ Liv"),
-        ("one_wall_site_link_xi5_Liv", "1-Wall SL\n$\\xi=5$ Liv"),
+        ("one_wall_site_link_xi6_Liv", "1-Wall SL\n$\\xi=6$ Liv"),
         ("orbifold_S1_Z2_xi5_Liv", "$S^1/\\mathbb{Z}_2$\n$\\xi=5$ Liv"),
         ("orbifold_S1_Z2_xi5_Frz", "$S^1/\\mathbb{Z}_2$\n$\\xi=5$ Frz"),
         ("orbifold_S1_Z2_xi6_Liv", "$S^1/\\mathbb{Z}_2$\n$\\xi=6$ Liv"),
