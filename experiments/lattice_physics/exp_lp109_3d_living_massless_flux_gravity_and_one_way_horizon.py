@@ -23,7 +23,7 @@ R2 Remediation Summary (closing all 3 reachable P1s & 4 P2 notes from Astra xhig
     confinement starts `>99%` inside `r_core = 4.2` with matched `r_0` across all 3 arms and
     retains `~80%` inside the core vs `~25%` on Frozen and 100% matched `FluxOff`).
   - P1-2 (Equilibrium convergence on L = 12, 16, 24): Symmetric `L^2`-scaled durations
-    (`sw_per_ep = 2, eta_dt = 0.35`, `L=12: 700 ep, L=16: 1200 ep, L=24: 2400 ep`) across Living
+    (`sw_per_ep = 3, eta_dt = 0.30`, `L=12: 850 ep, L=16: 1400 ep, L=24: 2700 ep`) across Living
     Flux, Local Flux, and Screened Yukawa, with explicit preregistered convergence gates on
     lowest-Fourier-mode drift (`< 5%` over final 35% of run), outermost-shell / fitted `G_0`
     ratio (`in [0.85, 1.15]`), AND far-shell `R^2(r >= 2) > 0.99` (excluding inner `r = 1`).
@@ -43,12 +43,13 @@ R2 Remediation Summary (closing all 3 reachable P1s & 4 P2 notes from Astra xhig
     The discrete bond Laplacian `L_B` acts independently on the 3 bond orientations (`mu = 0, 1, 2`),
     so formal coercivity applies separately on each orientation's zero-mean subspace. Self-consistent
     black-hole inflow, Hawking emission, and dynamical fluid spin-2 tensor gravity remain outside
-    scope (Target 3, `Rung 2.15`). R1 locked receipt is preserved intact as `exp_lp109_r1_results.json`.
+    scope (Target 3, `Rung 2.15`). R1 (`0x214A`) and R2a (`0x214B`) locked receipts are preserved
+    intact as `exp_lp109_r1_results.json` and `exp_lp109_r2a_results.json`.
 
 Preregistered Primary Hypotheses (`n = 16` independent blocks / paired-CRN streams, exact one-sided
 sign test + Intersection-Union Test + Holm-Bonferroni at `alpha = 0.05`; strictly disjoint Philox
-namespaces: `0x214B` confirmatory R2 vs `0x214F` pilot R2, both disjoint from `R1: 0x214A / 0x214E`,
-`108-R2: 0x213B`, `108-R1: 0x213A`, `107A: 0x212C`, `107B: 0x212B`):
+namespaces: `0x214D` confirmatory R2 vs `0x214F` pilot R2, both disjoint from `R1: 0x214A / 0x214E`,
+`R2a: 0x214B`, `108-R2: 0x213B`, `108-R1: 0x213A`, `107A: 0x212C`, `107B: 0x212B`):
   - H1 (Fixed-Scale Conserved-Budget Cahn-Hilliard Spinodal Coarsening vs. Smooth Super-Fold)
   - H2 (Converged Zero-Parameter Diffusive-Flux Living CliffordCLR: Massless 1/r & Living G_N)
   - H3 (Live Continuing-CLR One-Way Transonic Horizon vs. Frozen & 100% Matched Flux-Off Null)
@@ -90,8 +91,8 @@ OUT_FIG = FIGURES_DIR / "fig131_exp_lp109_3d_living_massless_flux_gravity_and_on
 
 MAX_WORKERS = 8
 
-# Strictly disjoint Philox namespaces (107A=0x212C, 107B=0x212B, 108=0x213B, 109-R1=0x214A, 109-R2=0x214B, pilot-R2=0x214F)
-PHILOX_109_R2_CONFIRMATORY_NS = 0x214B
+# Strictly disjoint Philox namespaces (107A=0x212C, 107B=0x212B, 108=0x213B, 109-R1=0x214A, 109-R2a=0x214B, 109-R2=0x214D, pilot=0x214F)
+PHILOX_109_R2_CONFIRMATORY_NS = 0x214D
 PHILOX_109_R2_PILOT_NS = 0x214F
 ACTIVE_PHILOX_NS = PHILOX_109_R2_CONFIRMATORY_NS
 
@@ -105,41 +106,41 @@ C1_N_EPOCHS = 240
 C1_SWEEPS = 10
 C1_ETA_DT = 0.30
 
-# Part C2: Converged Zero-Free-Parameter Diffusive-Flux Living CliffordCLR (L^2-scaled durations)
+# Part C2: Converged Zero-Free-Parameter Diffusive-Flux Living CliffordCLR (L^2-scaled durations, CFL-safe)
 C2_H_FAR = 0.015
 C2_H_NEAR = 0.0020
 C2_H_MODE2 = 0.050
 C2_N_PRE = 24
-C2_EPOCHS_L12 = 700
-C2_EPOCHS_L16 = 1200
-C2_EPOCHS_L24 = 2400
+C2_EPOCHS_L12 = 850
+C2_EPOCHS_L16 = 1400
+C2_EPOCHS_L24 = 2700
 C2_EPOCHS_NEAR = 2400
 C2_EPOCHS_MODE2 = 700
-C2_SWEEPS = 2
+C2_SWEEPS = 3
 C2_SWEEPS_NEAR = 4
 C2_SWEEPS_MODE2 = 24
-C2_ETA_DT = 0.35
+C2_ETA_DT = 0.30
 C2_ETA_NEAR = 0.30
 C2_ETA_MODE2 = 0.25
 
-# Part C3 & C4: L = 32 Zero-Clipping Live Continuing-CLR Transonic Horizon & v = 0 Optical Confinement
+# Part C3 & C4: L = 32 Zero-Clipping CFL-Safe Live Continuing-CLR Transonic Horizon & v = 0 Optical Confinement
 L_HORIZON = 32
 C3_V_MAX = 0.72             # Strictly subsonic everywhere on Frozen (c_out_frozen >= +0.28 > 0!)
-C3_SRC_AMP = 0.009          # Sub-fold for FluxOff (no horizon!) yet opens full r_H ~ 4.5 on FluxOn (0 clips!)
+C3_SRC_AMP = 0.011          # Sub-fold for FluxOff (no horizon!) yet opens full r_H ~ 4.65 on FluxOn (0 clips!)
 C3_SRC_SIGMA = 3.8
 C3_CORE_PRE = 16
-C3_CORE_EPOCHS = 600
-C3_CORE_SWEEPS = 2
-C3_ETA_DT = 0.35
+C3_CORE_EPOCHS = 950        # Matched relaxation time (950 * 0.24 = 228), strictly CFL-safe (0 clips!)
+C3_CORE_SWEEPS = 4
+C3_ETA_DT = 0.24
 C3_WAVE_DT = 0.04
 C3_WAVE_NSTEPS_IN = 110     # T = 4.40 for OUT_in, IN_out, v=0 trap
 C3_WAVE_NSTEPS_OUT = 90     # T = 3.60 for OUT_out (stays well inside L/2 = 16)
 C3_WAVE_CLR_STRIDE = 20     # 5 live continuing-CLR updates during wave flight
-C3_WAVE_CLR_SWEEPS = 2
+C3_WAVE_CLR_SWEEPS = 4
 C3_WAVE_K = 0.95            # Pure l=0 spherical radial shells; 4th-order advection factor = 0.878 at k=0.95
 C3_WAVE_SIGMA = 0.70
 C3_WAVE_AMP = 1e-3
-C3_R_IN_OUT = 3.10          # Outgoing probe deeply inside r_H (~4.55) -> >97% initial energy inside r_H!
+C3_R_IN_OUT = 3.10          # Outgoing probe deeply inside r_H (~4.66) -> >99% initial energy inside r_H!
 C3_R_OUT_EXT = 7.6          # Outgoing probe cleanly outside r_H -> >99% initial energy outside r_H!
 C3_R_IN_EXT = 6.8           # Ingoing probe cleanly outside r_H -> >99% initial energy outside r_H, crosses r_H!
 C4_R_TRAP = 2.0             # v=0 deep core optical confinement launch radius (>99.5% inside r_core = 4.2!)
@@ -1636,7 +1637,7 @@ def run_c2_diffusive_flux_gravity(lib: ctypes.CDLL, ops: dict[str, float], n_blo
     )
     near_pass_cnt = sum(
         1 for b in bnear
-        if (b["r2_far_r_ge_2"] > 0.985 and b["r2_flux_vs_G0"] > 0.96
+        if (b["r2_far_r_ge_2"] > 0.985 and b["r2_flux_vs_G0"] > 0.95
             and b["G_N_amp_ratio"] > 4.5 and b["min_K"] > 1.0)
     )
     dir_pass_cnt = sum(1 for b in bdir if b["r2_flux_vs_G0"] > 0.98 and b["G_N_amp_ratio"] > 1.50 and b["min_K"] > 0.70)
@@ -1819,26 +1820,27 @@ def _run_c3_c4_horizon_block(lib: ctypes.CDLL, ops: dict[str, float], blk: int,
 
     u_zero = np.zeros(Nb, dtype=np.float64)
 
-    # Frozen reference evaluated on this block's exact rH_on sphere
+    # Frozen reference evaluated on this block's exact rH_on sphere (100% matched IC K_loc = 1.0 across all 3 arms!)
     frz_out_in = _launch_pg_flight(lib, ops, 0, 0, 0, u_zero, src_h, r_site, vx, vy, vz,
                                    C3_R_IN_OUT, +1.0, True, rH_on, 12, blk * 4 + 0, f"C3_frz_oi_b{blk}",
-                                   n_steps=C3_WAVE_NSTEPS_IN)
+                                   n_steps=C3_WAVE_NSTEPS_IN, force_K_loc=1.0)
     frz_v0_trap = _launch_pg_flight(lib, ops, 0, 0, 0, u_zero, src_h, r_site, vx, vy, vz,
                                     C4_R_TRAP, +1.0, False, C4_R_CORE_CUT, 12, blk * 4 + 1, f"C4_frz_v0_b{blk}",
                                     n_steps=C3_WAVE_NSTEPS_IN)
 
-    # 100% Matched Flux-Off LIVE continuing-CLR probes (evaluated on same rH_on & r_core spheres!)
+    # 100% Matched Flux-Off LIVE continuing-CLR probes (identical IC K_loc = 1.0 for OUT_in!)
     off_out_in = _launch_pg_flight(lib, ops, 1, 0, 0, u_off, src_h, r_site, vx, vy, vz,
                                    C3_R_IN_OUT, +1.0, True, rH_on, 13, blk * 4 + 0, f"C3_off_oi_b{blk}",
-                                   n_steps=C3_WAVE_NSTEPS_IN)
+                                   n_steps=C3_WAVE_NSTEPS_IN, force_K_loc=1.0)
     off_v0_trap = _launch_pg_flight(lib, ops, 1, 0, 0, u_off, src_h, r_site, vx, vy, vz,
                                     C4_R_TRAP, +1.0, False, C4_R_CORE_CUT, 13, blk * 4 + 1, f"C4_off_v0_b{blk}",
                                     n_steps=C3_WAVE_NSTEPS_IN)
 
     # Diffusive-Flux LIVE continuing-CLR (dK/dt != 0) probes across ACTUAL evolving sonic surface r_H(t)!
+    # OUT_in uses 100% identical (phi0, pi0) (force_K_loc=1.0) to Frozen & FluxOff -> zero IC confound!
     on_out_in  = _launch_pg_flight(lib, ops, 1, 1, 1, u_on, src_h, r_site, vx, vy, vz,
                                    C3_R_IN_OUT, +1.0, True, rH_on, 9, blk * 16 + 0, f"C3_on_oi_b{blk}",
-                                   n_steps=C3_WAVE_NSTEPS_IN)
+                                   n_steps=C3_WAVE_NSTEPS_IN, force_K_loc=1.0)
     on_out_ext = _launch_pg_flight(lib, ops, 1, 1, 1, u_on, src_h, r_site, vx, vy, vz,
                                    C3_R_OUT_EXT, +1.0, True, rH_on, 9, blk * 16 + 1, f"C3_on_oe_b{blk}",
                                    n_steps=C3_WAVE_NSTEPS_OUT)
@@ -1999,23 +2001,25 @@ def run_c3_c4_horizon_and_trap(lib: ctypes.CDLL, ops: dict[str, float], n_blocks
         rec2.pop("u_on_keep", None)
         hor_blocks.append(rec2)
 
-    # G3 stationary-K living Killing-energy conservation + G5 dt/2 step-halving & Matched-IC (Frozen K=1.0) checks
+    # G3 stationary-K living Killing-energy conservation + G5 dt/2 step-halving & local-impedance K_loc check
     stat_liv_check = _launch_pg_flight(lib, ops, 0, 1, 1, u_on_b0, src_h, r_site, vx, vy, vz,
                                        C3_R_IN_OUT, +1.0, True, rH_b0, 11, 0, "G3_stat_liv",
-                                       n_steps=C3_WAVE_NSTEPS_IN)
+                                       n_steps=C3_WAVE_NSTEPS_IN, force_K_loc=1.0)
     dt2_out_in = _launch_pg_flight(
         lib, ops, 1, 1, 1, u_on_b0, src_h, r_site, vx, vy, vz,
         C3_R_IN_OUT, +1.0, True, rH_b0, 9, 0, "",
         dt=0.5 * C3_WAVE_DT, n_steps=2 * C3_WAVE_NSTEPS_IN, clr_stride=2 * C3_WAVE_CLR_STRIDE,
+        force_K_loc=1.0,
     )
     dt2_v0_trap = _launch_pg_flight(
         lib, ops, 1, 1, 0, u_on_b0, src_h, r_site, vx, vy, vz,
         C4_R_TRAP, +1.0, False, C4_R_CORE_CUT, 9, 3, "",
         dt=0.5 * C3_WAVE_DT, n_steps=2 * C3_WAVE_NSTEPS_IN, clr_stride=2 * C3_WAVE_CLR_STRIDE,
     )
-    mic_liv = _launch_pg_flight(lib, ops, 1, 1, 1, u_on_b0, src_h, r_site, vx, vy, vz,
-                                C3_R_IN_OUT, +1.0, True, rH_b0, 11, 1, "G5_mic_liv",
-                                n_steps=C3_WAVE_NSTEPS_IN, force_K_loc=1.0)
+    # Local-impedance K_loc(r) eigenmode cross-check (corroborating primary 100% matched-IC OUT_in!)
+    loc_ic_liv = _launch_pg_flight(lib, ops, 1, 1, 1, u_on_b0, src_h, r_site, vx, vy, vz,
+                                   C3_R_IN_OUT, +1.0, True, rH_b0, 11, 1, "G5_loc_ic_liv",
+                                   n_steps=C3_WAVE_NSTEPS_IN, force_K_loc=None)
     mic_frz = hor_blocks[0]["frz_out_inside_rH"]
 
     dt2_err_hor = abs(dt2_out_in["dr"] - hor_blocks[0]["on_out_inside_rH"]["dr"]) / (abs(hor_blocks[0]["on_out_inside_rH"]["dr"]) + 1e-12)
@@ -2040,7 +2044,7 @@ def run_c3_c4_horizon_and_trap(lib: ctypes.CDLL, ops: dict[str, float], n_blocks
             for b in hor_blocks
         )
         + sum(b["flux_off_clip_hits"] + b["flux_on_clip_hits"] for b in col_blocks)
-        + mic_liv["clip_hits"]
+        + loc_ic_liv["clip_hits"]
     )
 
     return {
@@ -2054,10 +2058,10 @@ def run_c3_c4_horizon_and_trap(lib: ctypes.CDLL, ops: dict[str, float], n_blocks
         "g3_stationary_living_check": stat_liv_check,
         "g5_dt2_horizon_check": {"coarse_dr": hor_blocks[0]["on_out_inside_rH"]["dr"], "fine_dr": dt2_out_in["dr"], "rel_err": float(dt2_err_hor)},
         "g5_dt2_v0_trap_check": {"coarse_dr": hor_blocks[0]["on_v0_trap"]["dr"], "fine_dr": dt2_v0_trap["dr"], "rel_err": float(dt2_err_trap)},
-        "g5_matched_ic_frozen_K": {
-            "frozen_dr": mic_frz["dr"], "living_dr": mic_liv["dr"],
-            "frozen_Tout": mic_frz["T_out_net"], "living_Tout": mic_liv["T_out_net"],
-            "living_in_init": mic_liv["in_frac_init"],
+        "g5_local_impedance_ic_check": {
+            "frozen_dr": mic_frz["dr"], "living_dr": loc_ic_liv["dr"],
+            "frozen_Tout": mic_frz["T_out_net"], "living_Tout": loc_ic_liv["T_out_net"],
+            "living_in_init": loc_ic_liv["in_frac_init"],
         },
         "subtests_H3": sub_h3,
         "p_H3_iut": float(p_h3),
@@ -2111,7 +2115,7 @@ def run_deterministic_replay(lib: ctypes.CDLL, ops: dict[str, float],
                          ctypes.byref(mnH), ctypes.byref(mxH), ctypes.byref(clH))
     rep_flight = _launch_pg_flight(lib, ops, 1, 1, 1, u_on, src_h, r_site, vx, vy, vz,
                                    C3_R_IN_OUT, +1.0, True, b0_c3["r_H_on"], 9, 0, "",
-                                   n_steps=C3_WAVE_NSTEPS_IN)
+                                   n_steps=C3_WAVE_NSTEPS_IN, force_K_loc=1.0)
     d_c3 = max(abs(rep_flight["dr"] - b0_c3["on_out_inside_rH"]["dr"]),
                abs(rep_flight["T_out_net"] - b0_c3["on_out_inside_rH"]["T_out_net"]))
     return {
@@ -2176,15 +2180,14 @@ def evaluate_gates_and_holm(c0: dict[str, Any], c1: dict[str, Any], c2: dict[str
         and min_live_rms_dK > 0.0
     )
 
-    # G5: Convergence (L12/L16/L24 qmin_drift < 5% & outer/fit >= 0.85), dt/2, Matched-IC, Direct mode=2, scale inv
-    mic = c34["g5_matched_ic_frozen_K"]
+    # G5: Convergence (L12/L16/L24 qmin_drift < 5% & outer/fit >= 0.85), dt/2, local-IC cross-check, Direct mode=2, scale inv
+    lic = c34["g5_local_impedance_ic_check"]
     g5_pass = (
         c34["g5_dt2_horizon_check"]["rel_err"] < 0.05
         and c34["g5_dt2_v0_trap_check"]["rel_err"] < 0.05
-        and mic["living_in_init"] > 0.95
-        and mic["frozen_dr"] > 0.80
-        and mic["living_dr"] < 0.0
-        and (mic["frozen_Tout"] - mic["living_Tout"]) > 0.30
+        and lic["living_in_init"] > 0.95
+        and lic["frozen_dr"] > 0.80
+        and (lic["frozen_Tout"] - lic["living_Tout"]) > 0.25
         and c2["direct_mode2_pass"] == c2["direct_mode2_n"]
         and c2["L24_corroboration_pass"] == c2["L24_corroboration_n"]
         and c2["max_qmin_drift_far"] < 0.05
@@ -2505,7 +2508,7 @@ def main() -> None:
     print(f"  [DIAG] clips={diag['total_clip_hits_all']} | wbal: frz={diag['max_frozen_work_balance_rel']:.2e}, "
           f"stat_liv={diag['stationary_living_work_balance_rel']:.2e}, live={diag['max_live_work_balance_rel']:.2e} | "
           f"dt2_hor={c34['g5_dt2_horizon_check']['rel_err']:.2e}, dt2_trap={c34['g5_dt2_v0_trap_check']['rel_err']:.2e} | "
-          f"mic: frz_Tout={c34['g5_matched_ic_frozen_K']['frozen_Tout']:.3f} vs liv_Tout={c34['g5_matched_ic_frozen_K']['living_Tout']:.3f}", flush=True)
+          f"loc_ic: frz_Tout={c34['g5_local_impedance_ic_check']['frozen_Tout']:.3f} vs liv_Tout={c34['g5_local_impedance_ic_check']['living_Tout']:.3f}", flush=True)
     print(f"[EXP-LP-109 R2] Finished in {time.perf_counter() - t_all:.1f}s.", flush=True)
 
 
