@@ -860,8 +860,6 @@ def run_part_a1_L3_topologies(
 
     print(f"[A1] running {len(jobs)} equalized 72-epoch L=3 topology simulations on {MAX_WORKERS} workers ...", flush=True)
     runs: dict[str, dict] = {}
-    # Sort largest grids first so all 8 worker threads stay balanced with minimal tail straggling
-    null_jobs.sort(key=lambda item: -(int(np.sum(item[2]["elig"])) if item[4] else len(item[2]["A4"])))
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
         futs = [
             (j[0], ex.submit(_run_5d_topo_slab, clr, sp4_clr, 3, j[1], j[2], j[3], j[4], j[5], j[6], j[7], 72, fam_s4[j[1]]))
@@ -991,8 +989,6 @@ def run_part_a2_native_L4(
     ]
     print(f"[A2] running {len(l4_specs)} native L=4 (V=256) periodic & quotient runs on {MAX_WORKERS} workers ...", flush=True)
     runs: dict[str, dict] = {}
-    # Sort largest grids first so all 8 worker threads stay balanced with minimal tail straggling
-    null_jobs.sort(key=lambda item: -(int(np.sum(item[2]["elig"])) if item[4] else len(item[2]["A4"])))
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
         futs = [
             (sp[0], ex.submit(_run_5d_topo_slab, clr, sp4_clr, 4, sp[1], sp[2], sp[3], sp[4], sp[5], sp[6], sp[7], 56, fam_s4[sp[1]], tables4, None, None, True))
