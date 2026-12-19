@@ -52,6 +52,35 @@ surplus through a prescribed phase-gap map into a living Bessel CLR gate bond
 without reset, and is contrasted with a frozen-bond control. It does not
 derive the multi-horizon comparator or surplus-to-gap map from unforced
 oscillator dynamics.
+
+Autonomy addresses three separate structural fronts while preserving explicit
+boundaries:
+1. Causal statistical context-tree scoring directly from a single raw binary
+   stream (`splitScore`) evaluated at a supplied suffix and depth: on a
+   zero-density noisy perturbation of a 50-bit cycle whose one- and two-bit
+   transitions match an order-1 law (`±1/5`, unclipped at depths 0–1),
+   exact-consistency `Formation.depth` diverges while shallow `splitScore`
+   produces an eventual depth-1 greedy stopping pattern (deeper 3-bit structure
+   remains at depth 2 with limiting score `3/100`); horizon-2 lookahead breaks
+   the myopic depth-0 trap on `pulse`; and a balanced 12-bit parity cycle
+   (`xor12`) defeats eventual positive-price root splitting at horizons `H = 1`
+   and `H = 2`.
+2. Driven phase-gap acquisition via `Spine.canonPhaseFlow` (`A_φ`, discrete
+   Adler locking at fixed `Kφ`) couples one-way into the living Bessel CLR bond
+   (`Spine.clr`, `A_K`) evaluated at the live angle `θ` (without `arccos` in
+   the bond law), accompanied by phase-slip (`Δω > 2 Kφ`) and anti-aligned
+   fixed-point controls. The surplus-to-detuning map `dynDetune` remains an
+   explicit frequency transducer, and bond strength does not feed back into `Kφ`.
+3. Shared-cost `Spine.clr` competitive budget mediation
+   (`λ_shared = lam₀ + μ ∑_e k_e`) drives weaker individually profitable rivals
+   to zero while the top candidate persists inside `[compWinFloor, compCap]`
+   and reverses dominance without reset whenever convergent nonnegative cosines
+   satisfy the explicit Bessel curvature margin `c e < c eStar * (1 - compCap^2 / 4)`
+   from positive seeds within `compCap`; inside that curvature band, exact
+   strict-ranking coexistence is proved (`comp_near_tie_coexistence`), alongside
+   abundant-budget (`μ = 0`) coexistence and frozen controls. The physical
+   witnesses consume supplied candidate-indexed observation banks rather than
+   `splitScore`.
 -/
 namespace Foundation.Rung0.DirectedMultiAttractorLearning
 open Filter Topology ContextReversal ChiralSurvival
@@ -4299,3 +4328,2747 @@ def node_myopic_vs_horizon_witness : NodeMeta :=
     paper := "DirectedMultiAttractorLearning.lean" }
 
 end Foundation.Rung0.DirectedMultiAttractorLearning.Valuation
+
+namespace Foundation.Rung0.DirectedMultiAttractorLearning.Autonomy
+open Filter Topology Observation Formation Valuation
+noncomputable section
+
+/-! ## Part 1: Autonomous noisy context-tree discovery from one raw binary stream
+
+Causal suffix-extension counters `occChild` read strictly earlier bits `< n`
+from a single unlabelled binary stream `x : Formation.Stream`, feed chronological
+future signs into `Observation.learn` (still rotating throughout), and evaluate
+the empirical separation score `splitScore` without supplying cue labels,
+periods, or exact deterministic consistency. -/
+
+/-- General consistency of `Observation.learn` for any limiting sample mean `t : ℝ`:
+the living oscillator converges to `clip t` (coinciding with `t` whenever `|t| ≤ 1/4`,
+and explicitly clipping stronger contrasts to `±1/4`). -/
+theorem consistent_clip {z : ℕ → ℝ} {t : ℝ} (hz : Tendsto (mean z) atTop (𝓝 t)) :
+    Tendsto (fun n => risk (clip t) (learn z n)) atTop (𝓝 0) ∧
+    Tendsto (fun n => (learn z n).x) atTop (𝓝 (clip t)) := by
+  have hc : Tendsto (fun n => clip (mean z (n + 1))) atTop (𝓝 (clip t)) := by
+    have hcont : Continuous clip := by unfold clip; fun_prop
+    exact (hcont.tendsto t).comp (hz.comp (tendsto_add_atTop_nat 1))
+  have he : Tendsto (fun n => 10 * (clip (mean z (n + 1)) - clip t) ^ 2) atTop (𝓝 0) := by
+    simpa using ((hc.sub_const (clip t)).pow 2).const_mul 10
+  have hlim : Tendsto (fun n => risk (clip t) (learn z n)) atTop (𝓝 0) := by
+    refine Metric.tendsto_nhds.mpr fun ε hε => ?_
+    obtain ⟨N, hb⟩ := eventually_atTop.1 (he.eventually (gt_mem_nhds
+      (show (0 : ℝ) < (ε / 2) / 5 by positivity)))
+    have hdec := (tendsto_pow_atTop_nhds_zero_of_lt_one
+      (show (0 : ℝ) ≤ 4 / 5 by norm_num) (by norm_num)).mul_const (risk (clip t) (learn z N))
+    rw [zero_mul] at hdec
+    obtain ⟨M, hd⟩ := eventually_atTop.1 (hdec.eventually
+      (gt_mem_nhds (show (0 : ℝ) < ε / 2 by positivity)))
+    refine eventually_atTop.2 ⟨N + M, fun n hn => ?_⟩
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le (show N ≤ n by omega)
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg (by unfold risk; positivity)]
+    have hsmall : (4 / 5 : ℝ) ^ k * risk (clip t) (learn z N) < ε / 2 := hd k (by omega)
+    linarith [tail_bound z (clip t) (ε / 2) N (fun i hi => (hb i hi).le) k]
+  refine ⟨hlim, tendsto_iff_dist_tendsto_zero.mpr ?_⟩
+  refine squeeze_zero (g := fun n => Real.sqrt (risk (clip t) (learn z n)))
+    (fun _ => dist_nonneg) (fun n => ?_) (by simpa using hlim.sqrt)
+  rw [Real.dist_eq]
+  apply Real.le_sqrt_of_sq_le
+  rw [sq_abs]
+  exact le_add_of_nonneg_right (sq_nonneg _)
+
+/-- Causal occurrence set of extended suffix `b :: w` with completed lag-`h`
+continuation strictly before time `n`. -/
+def occChild (x : Formation.Stream) (n d : ℕ) (b : Bool) (w : Fin d → Bool) (h : ℕ) : Finset ℕ :=
+  (Finset.range (n - (d + 1) - h)).filter fun j => x j = b ∧ word x d (j + 1) = w
+
+/-- Chronological lag-`h` replay sequence for child suffix `b :: w` at time `n`. -/
+def childChron (x : Formation.Stream) (n d : ℕ) (b : Bool) (w : Fin d → Bool) (h k : ℕ) : ℝ :=
+  let l := (occChild x n d b w h).sort (· ≤ ·)
+  if hk : k < l.length then Formation.sign (x (l[k] + (d + 1) + h)) else 0
+
+/-- Living directed oscillator cell fed chronologically by all completed raw-stream
+occurrences of `b :: w` at future lag `h`. -/
+def childCell (x : Formation.Stream) (n d : ℕ) (b : Bool) (w : Fin d → Bool) (h : ℕ) : State :=
+  learn (childChron x n d b w h) (occChild x n d b w h).card
+
+/-- Multi-horizon living bank for child suffix `b :: w`. -/
+def childBank (H : ℕ) (x : Formation.Stream) (n d : ℕ) (b : Bool) (w : Fin d → Bool) :
+    Valuation.HorizonBank H :=
+  fun h => childCell x n d b w h.val
+
+/-- Raw-stream empirical multi-horizon split score for extending suffix `w` by one
+older bit (`false` vs `true`) at time `n`, with zero-visit convention `p = 0`. -/
+def splitScore {H : ℕ} (γ : Fin H → ℝ) (x : Formation.Stream) (n d : ℕ) (w : Fin d → Bool) : ℝ :=
+  let N₀ := (occChild x n d false w 0).card
+  let N₁ := (occChild x n d true w 0).card
+  let p := empFreq (fun _ => N₀) (fun _ => N₁) 0
+  p * (1 - p) / 2 *
+    ∑ h : Fin H, γ h * ((childCell x n d false w h.val).x - (childCell x n d true w h.val).x) ^ 2
+
+private lemma learn_congr_aut {z₁ z₂ : ℕ → ℝ} {n : ℕ} (h : ∀ k < n, z₁ k = z₂ k) :
+    learn z₁ n = learn z₂ n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [learn, learn, ih (fun k hk => h k (Nat.lt_succ_of_lt hk))]
+    have hm : mean z₁ (n + 1) = mean z₂ (n + 1) := by
+      unfold mean
+      congr 1
+      refine Finset.sum_congr rfl fun k hk => h k (Finset.mem_range.mp hk)
+    rw [hm]
+
+/-- **Strict causality of raw-stream context-tree discovery.** Every occurrence set,
+living child oscillator, and empirical split score at time `n` depends exclusively
+on stream indices strictly below `n`. -/
+theorem splitScore_causal {H : ℕ} (γ : Fin H → ℝ) {x y : Formation.Stream} (n d : ℕ)
+    (w : Fin d → Bool) (hxy : ∀ k < n, x k = y k) :
+    (∀ b h, occChild x n d b w h = occChild y n d b w h ∧
+      childCell x n d b w h = childCell y n d b w h) ∧
+    splitScore γ x n d w = splitScore γ y n d w := by
+  have hocc : ∀ b h, occChild x n d b w h = occChild y n d b w h := by
+    intro b h
+    unfold occChild
+    refine Finset.filter_congr fun j hj => ?_
+    have hjlt := Finset.mem_range.mp hj
+    have hxj : x j = y j := hxy j (by omega)
+    have hword : word x d (j + 1) = word y d (j + 1) := by
+      funext k; unfold word; exact hxy _ (by omega)
+    rw [hxj, hword]
+  have hcell : ∀ b h, childCell x n d b w h = childCell y n d b w h := by
+    intro b h
+    unfold childCell
+    rw [hocc b h]
+    refine learn_congr_aut fun k hk => ?_
+    unfold childChron
+    rw [hocc b h]
+    have hlen : ((occChild y n d b w h).sort (· ≤ ·)).length = (occChild y n d b w h).card :=
+      Finset.length_sort (· ≤ ·)
+    have hk' : k < ((occChild y n d b w h).sort (· ≤ ·)).length := hlen.symm ▸ hk
+    simp only [dif_pos hk']
+    have hmem : ((occChild y n d b w h).sort (· ≤ ·))[k] ∈ occChild y n d b w h :=
+      (Finset.mem_sort (· ≤ ·)).mp (List.getElem_mem hk')
+    have hlt := Finset.mem_range.mp (Finset.mem_filter.mp hmem).1
+    rw [hxy _ (by omega)]
+  refine ⟨fun b h => ⟨hocc b h, hcell b h⟩, ?_⟩
+  unfold splitScore
+  simp only [hocc, hcell]
+
+private lemma filter_range_eq_image_nth (P : ℕ → Prop) [DecidablePred P]
+    (hinf : Set.Infinite {j | P j}) (m : ℕ) :
+    (Finset.range m).filter P = (Finset.range (((Finset.range m).filter P).card)).image (Nat.nth P) := by
+  have hcount : Nat.count P m = ((Finset.range m).filter P).card := by
+    rw [Nat.count_eq_card_filter_range]
+  ext j
+  simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_image]
+  constructor
+  · rintro ⟨hjm, hPj⟩
+    refine ⟨Nat.count P j, ?_, Nat.nth_count hPj⟩
+    rw [← hcount]
+    exact Nat.count_strict_mono hPj hjm
+  · rintro ⟨k, hk, rfl⟩
+    refine ⟨?_, Nat.nth_mem_of_infinite hinf k⟩
+    by_contra! hge
+    have hle : Nat.count P m ≤ Nat.count P (Nat.nth P k) := Nat.count_monotone P hge
+    rw [Nat.count_nth_of_infinite hinf, hcount] at hle
+    omega
+
+private lemma filter_range_sort_eq_map_nth (P : ℕ → Prop) [DecidablePred P]
+    (hinf : Set.Infinite {j | P j}) (m : ℕ) :
+    ((Finset.range m).filter P).sort (· ≤ ·) =
+      (List.range (((Finset.range m).filter P).card)).map (Nat.nth P) := by
+  have hmono : StrictMono (Nat.nth P) := Nat.nth_strictMono hinf
+  have h1 : (((Finset.range m).filter P).sort (· ≤ ·)).Pairwise (· < ·) :=
+    (Finset.sortedLT_sort _).pairwise
+  have h2 : ((List.range (((Finset.range m).filter P).card)).map (Nat.nth P)).Pairwise (· < ·) := by
+    rw [List.pairwise_map]
+    exact List.pairwise_lt_range.imp fun h => hmono h
+  apply List.Pairwise.eq_of_mem_iff h1 h2
+  intro a
+  rw [Finset.mem_sort, List.mem_map]
+  conv_lhs => rw [filter_range_eq_image_nth P hinf m, Finset.mem_image]
+  simp only [Finset.mem_range, List.mem_range]
+
+private lemma replay_filter_tendsto (P : ℕ → Prop) [DecidablePred P] (f : ℕ → ℝ) (t : ℝ)
+    (hcard : Tendsto (fun m => ((Finset.range m).filter P).card) atTop atTop)
+    (havg : Tendsto (fun m => (∑ j ∈ (Finset.range m).filter P, f j) /
+      (((Finset.range m).filter P).card : ℝ)) atTop (𝓝 t)) :
+    let replay (m : ℕ) : State :=
+      let S := (Finset.range m).filter P
+      let l := S.sort (· ≤ ·)
+      learn (fun k => if hk : k < l.length then f l[k] else 0) S.card
+    Tendsto (fun m => risk (clip t) (replay m)) atTop (𝓝 0) ∧
+    Tendsto (fun m => (replay m).x) atTop (𝓝 (clip t)) := by
+  dsimp only
+  have hinf : Set.Infinite {j | P j} := by
+    intro hfin
+    obtain ⟨B, hB⟩ := hfin.bddAbove
+    obtain ⟨m, hm⟩ := (hcard.eventually (eventually_gt_atTop (B + 1))).exists
+    have hsub : (Finset.range m).filter P ⊆ Finset.range (B + 1) := by
+      intro j hj
+      exact Finset.mem_range.mpr (Nat.lt_succ_of_le (hB (Finset.mem_filter.mp hj).2))
+    have hle := Finset.card_le_card hsub
+    rw [Finset.card_range] at hle
+    omega
+  have hmono : StrictMono (Nat.nth P) := Nat.nth_strictMono hinf
+  have hmean : Tendsto (mean (fun k => f (Nat.nth P k))) atTop (𝓝 t) := by
+    have hstep : Tendsto (fun K : ℕ => Nat.nth P (K - 1) + 1) atTop atTop :=
+      tendsto_atTop_mono (f := fun K : ℕ => K - 1)
+        (fun K => Nat.le_succ_of_le (hmono.id_le (K - 1)))
+        (tendsto_atTop_atTop.mpr fun N => ⟨N + 1, fun K hK => by omega⟩)
+    have hcomp := havg.comp hstep
+    refine hcomp.congr' ?_
+    filter_upwards [eventually_ge_atTop 1] with K hK
+    dsimp only [Function.comp_def, mean]
+    have hset : (Finset.range (Nat.nth P (K - 1) + 1)).filter P =
+        (Finset.range K).image (Nat.nth P) := by
+      ext j
+      simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_image]
+      constructor
+      · rintro ⟨hjl, hPj⟩
+        refine ⟨Nat.count P j, ?_, Nat.nth_count hPj⟩
+        have hle : Nat.nth P (Nat.count P j) ≤ Nat.nth P (K - 1) := by
+          rw [Nat.nth_count hPj]; omega
+        have := hmono.le_iff_le.mp hle
+        omega
+      · rintro ⟨i, hi, rfl⟩
+        refine ⟨?_, Nat.nth_mem_of_infinite hinf i⟩
+        have := hmono.monotone (show i ≤ K - 1 by omega)
+        omega
+    rw [hset, Finset.card_image_of_injective _ hmono.injective, Finset.card_range,
+      Finset.sum_image (fun a _ b _ hab => hmono.injective hab)]
+  obtain ⟨hrisk, hx⟩ := consistent_clip hmean
+  have heq : ∀ m,
+      learn (fun k => if hk : k < (((Finset.range m).filter P).sort (· ≤ ·)).length
+        then f ((((Finset.range m).filter P).sort (· ≤ ·))[k]) else 0)
+        ((Finset.range m).filter P).card =
+      learn (fun k => f (Nat.nth P k)) ((Finset.range m).filter P).card := by
+    intro m
+    refine learn_congr_aut fun k hk => ?_
+    have hsort := filter_range_sort_eq_map_nth P hinf m
+    have hlen : (((Finset.range m).filter P).sort (· ≤ ·)).length =
+        ((Finset.range m).filter P).card := Finset.length_sort (· ≤ ·)
+    have hk' : k < (((Finset.range m).filter P).sort (· ≤ ·)).length := hlen.symm ▸ hk
+    simp only [dif_pos hk']
+    have hget : (((Finset.range m).filter P).sort (· ≤ ·))[k]'hk' = Nat.nth P k := by
+      have : ∀ (l : List ℕ) (hl : l = (List.range (((Finset.range m).filter P).card)).map (Nat.nth P))
+          (hk1 : k < l.length), l[k]'hk1 = Nat.nth P k := by
+        rintro _ rfl hk1
+        simp
+      exact this _ hsort hk'
+    rw [hget]
+  constructor
+  · exact (hrisk.comp hcard).congr (fun m => by dsimp only [Function.comp_def]; rw [heq m])
+  · exact (hx.comp hcard).congr (fun m => by dsimp only [Function.comp_def]; rw [heq m])
+
+/-- **Raw-stream child cell consistency.** Whenever an extended suffix `b :: w`
+occurs unboundedly often in a raw binary stream `x` and its lag-`h` empirical
+conditional sign average converges to `t`, the living oscillator `childCell`
+converges to `clip t` while continuing to turn. -/
+theorem raw_childCell_consistent (x : Formation.Stream) (d : ℕ) (b : Bool)
+    (w : Fin d → Bool) (h : ℕ) (t : ℝ)
+    (hcard : Tendsto (fun n => (occChild x n d b w h).card) atTop atTop)
+    (havg : Tendsto (fun n => (∑ j ∈ occChild x n d b w h, Formation.sign (x (j + (d + 1) + h))) /
+      ((occChild x n d b w h).card : ℝ)) atTop (𝓝 t)) :
+    Tendsto (fun n => risk (clip t) (childCell x n d b w h)) atTop (𝓝 0) ∧
+    Tendsto (fun n => (childCell x n d b w h).x) atTop (𝓝 (clip t)) := by
+  let P : ℕ → Prop := fun j => x j = b ∧ word x d (j + 1) = w
+  let f : ℕ → ℝ := fun j => Formation.sign (x (j + (d + 1) + h))
+  have hshift : ∀ m, occChild x (m + (d + 1) + h) d b w h = (Finset.range m).filter P := by
+    intro m; unfold occChild P
+    have : m + (d + 1) + h - (d + 1) - h = m := by omega
+    rw [this]
+  have hcard' : Tendsto (fun m => ((Finset.range m).filter P).card) atTop atTop := by
+    have h1 := hcard.comp (tendsto_add_atTop_nat ((d + 1) + h))
+    refine h1.congr fun m => ?_
+    dsimp only [Function.comp_def]
+    rw [show m + (d + 1 + h) = m + (d + 1) + h by omega, hshift m]
+  have havg' : Tendsto (fun m => (∑ j ∈ (Finset.range m).filter P, f j) /
+      (((Finset.range m).filter P).card : ℝ)) atTop (𝓝 t) := by
+    have h1 := havg.comp (tendsto_add_atTop_nat ((d + 1) + h))
+    refine h1.congr fun m => ?_
+    dsimp only [Function.comp_def, f]
+    rw [show m + (d + 1 + h) = m + (d + 1) + h by omega, hshift m]
+  obtain ⟨hr, hx⟩ := replay_filter_tendsto P f t hcard' havg'
+  have hsub : Tendsto (fun n => n - (d + 1) - h) atTop atTop :=
+    tendsto_atTop_atTop.mpr fun M => ⟨M + (d + 1) + h, fun n hn => by omega⟩
+  exact ⟨hr.comp hsub, hx.comp hsub⟩
+
+/-- **Autonomous noisy context-tree splitting consistency.** Directly from one raw
+binary stream `x`, if both extensions `false :: w` and `true :: w` occur
+unboundedly often, their relative frequency converges to `p`, and their raw
+conditional lag-`h` sign averages converge to `t₀ h` and `t₁ h`, then `splitScore`
+converges to `sepVal` on the clipped profiles (exact `sepVal` whenever `|t₀|, |t₁| ≤ 1/4`)
+and eventually certifies splitting above break-even `c` and stopping below `c`. -/
+theorem noisy_tree_consistency {H : ℕ} (γ : Fin H → ℝ) (x : Formation.Stream)
+    (d : ℕ) (w : Fin d → Bool) (p : ℝ) (t₀ t₁ : Profile H)
+    (hcard0 : ∀ h : Fin H, Tendsto (fun n => (occChild x n d false w h.val).card) atTop atTop)
+    (hcard1 : ∀ h : Fin H, Tendsto (fun n => (occChild x n d true w h.val).card) atTop atTop)
+    (hfreq : Tendsto (fun n => empFreq (fun _ => (occChild x n d false w 0).card)
+      (fun _ => (occChild x n d true w 0).card) 0) atTop (𝓝 p))
+    (havg0 : ∀ h : Fin H, Tendsto (fun n =>
+      (∑ j ∈ occChild x n d false w h.val, Formation.sign (x (j + (d + 1) + h.val))) /
+      ((occChild x n d false w h.val).card : ℝ)) atTop (𝓝 (t₀ h)))
+    (havg1 : ∀ h : Fin H, Tendsto (fun n =>
+      (∑ j ∈ occChild x n d true w h.val, Formation.sign (x (j + (d + 1) + h.val))) /
+      ((occChild x n d true w h.val).card : ℝ)) atTop (𝓝 (t₁ h))) (c : ℝ) :
+    let V := sepVal γ p (1 - p) (fun h => clip (t₀ h)) (fun h => clip (t₁ h))
+    Tendsto (fun n => splitScore γ x n d w) atTop (𝓝 V) ∧
+    (c < V → ∀ᶠ n in atTop, c < splitScore γ x n d w) ∧
+    (V < c → ∀ᶠ n in atTop, splitScore γ x n d w < c) ∧
+    (bankAdmissible t₀ → bankAdmissible t₁ → V = sepVal γ p (1 - p) t₀ t₁) := by
+  dsimp only
+  have hfr : Tendsto (fun n => empFreq (fun _ => (occChild x n d false w 0).card)
+      (fun _ => (occChild x n d true w 0).card) 0 *
+      (1 - empFreq (fun _ => (occChild x n d false w 0).card)
+      (fun _ => (occChild x n d true w 0).card) 0) / 2) atTop (𝓝 (p * (1 - p) / 2)) :=
+    (hfreq.mul (tendsto_const_nhds.sub hfreq)).div_const 2
+  have hterm : ∀ h : Fin H, Tendsto (fun n =>
+      γ h * ((childCell x n d false w h.val).x - (childCell x n d true w h.val).x) ^ 2)
+      atTop (𝓝 (γ h * (clip (t₀ h) - clip (t₁ h)) ^ 2)) := by
+    intro h
+    have l0 := (raw_childCell_consistent x d false w h.val (t₀ h) (hcard0 h) (havg0 h)).2
+    have l1 := (raw_childCell_consistent x d true w h.val (t₁ h) (hcard1 h) (havg1 h)).2
+    exact ((l0.sub l1).pow 2).const_mul (γ h)
+  have hlim : Tendsto (fun n => splitScore γ x n d w) atTop
+      (𝓝 (sepVal γ p (1 - p) (fun h => clip (t₀ h)) (fun h => clip (t₁ h)))) := by
+    have hprod := hfr.mul (tendsto_finsetSum Finset.univ fun h _ => hterm h)
+    have heq : p * (1 - p) / 2 * ∑ h : Fin H, γ h * (clip (t₀ h) - clip (t₁ h)) ^ 2 =
+        sepVal γ p (1 - p) (fun h => clip (t₀ h)) (fun h => clip (t₁ h)) := by
+      unfold sepVal; ring
+    rw [heq] at hprod
+    exact hprod
+  refine ⟨hlim, fun hgt => hlim.eventually (lt_mem_nhds hgt),
+    fun hlt => hlim.eventually (gt_mem_nhds hlt), fun h0 h1 => ?_⟩
+  have hcl : ∀ (t : Profile H), bankAdmissible t → (fun h => clip (t h)) = t := by
+    intro t ht; funext h; unfold clip
+    rw [min_eq_right (abs_le.mp (ht h)).2, max_eq_right (by linarith [(abs_le.mp (ht h)).1])]
+  rw [hcl t₀ h0, hcl t₁ h1]
+
+/-! ### Periodic ergodic averages and zero-density perturbations -/
+
+private lemma periodic_sum_div_tendsto {P : ℕ} (hP : 0 < P) (g : ℕ → ℝ)
+    (hper : ∀ j, g (j + P) = g j) :
+    Tendsto (fun m : ℕ => (∑ j ∈ Finset.range m, g j) / (m : ℝ)) atTop
+      (𝓝 ((∑ r ∈ Finset.range P, g r) / (P : ℝ))) := by
+  have hshift : ∀ q r, g (q * P + r) = g r := by
+    intro q r
+    induction q with
+    | zero => simp
+    | succ q ihq =>
+      rw [show (q + 1) * P + r = (q * P + r) + P by ring, hper, ihq]
+  have hblock : ∀ q : ℕ, ∑ j ∈ Finset.range (q * P), g j = (q : ℝ) * ∑ r ∈ Finset.range P, g r := by
+    intro q
+    induction q with
+    | zero => simp
+    | succ q ih =>
+      rw [Nat.succ_mul, Finset.sum_range_add, ih]
+      simp only [hshift, Nat.cast_add, Nat.cast_one]
+      ring
+  have hbound : ∃ M : ℝ, 0 ≤ M ∧ ∀ m : ℕ,
+      |∑ j ∈ Finset.range (m % P), g (m / P * P + j)| ≤ M := by
+    refine ⟨∑ r ∈ Finset.range P, |g r|, Finset.sum_nonneg fun _ _ => abs_nonneg _, fun m => ?_⟩
+    calc |∑ j ∈ Finset.range (m % P), g (m / P * P + j)|
+        ≤ ∑ j ∈ Finset.range (m % P), |g (m / P * P + j)| := Finset.abs_sum_le_sum_abs _ _
+      _ = ∑ j ∈ Finset.range (m % P), |g j| := Finset.sum_congr rfl fun j _ => by rw [hshift]
+      _ ≤ ∑ r ∈ Finset.range P, |g r| :=
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (Nat.mod_lt m hP).le)
+            (fun _ _ _ => abs_nonneg _)
+  obtain ⟨M, hMnn, hM⟩ := hbound
+  set L := (∑ r ∈ Finset.range P, g r) / (P : ℝ)
+  have hPpos : (0 : ℝ) < P := by exact_mod_cast hP
+  refine Metric.tendsto_nhds.mpr fun ε hε => ?_
+  have hB : ∃ B : ℝ, 0 ≤ B ∧ ∀ m ≥ 1,
+      |(∑ j ∈ Finset.range m, g j) / (m : ℝ) - L| ≤ B / (m : ℝ) := by
+    refine ⟨M + (P : ℝ) * |L|, by positivity, fun m hm => ?_⟩
+    have hmpos : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)
+    have hdiv : m = m / P * P + m % P := (Nat.div_add_mod' m P).symm
+    have hsum : ∑ j ∈ Finset.range m, g j =
+        ((m / P : ℕ) : ℝ) * ∑ r ∈ Finset.range P, g r +
+        ∑ j ∈ Finset.range (m % P), g (m / P * P + j) := by
+      conv_lhs => rw [hdiv, Finset.sum_range_add]
+      rw [hblock (m / P)]
+    have hS : ∑ r ∈ Finset.range P, g r = (P : ℝ) * L := by
+      unfold L; field_simp [hPpos.ne']
+    have hmR : (m : ℝ) = ((m / P : ℕ) : ℝ) * (P : ℝ) + ((m % P : ℕ) : ℝ) := by exact_mod_cast hdiv
+    have hdiff : (∑ j ∈ Finset.range m, g j) / (m : ℝ) - L =
+        ((∑ j ∈ Finset.range (m % P), g (m / P * P + j)) - ((m % P : ℕ) : ℝ) * L) / (m : ℝ) := by
+      rw [hsum, hS]
+      field_simp [hmpos.ne']
+      rw [hmR]; ring
+    rw [hdiff, abs_div, abs_of_pos hmpos]
+    refine div_le_div_of_nonneg_right ?_ hmpos.le
+    have hmodle : ((m % P : ℕ) : ℝ) ≤ (P : ℝ) := by exact_mod_cast (Nat.mod_lt m hP).le
+    have habs_mod : |((m % P : ℕ) : ℝ) * L| = ((m % P : ℕ) : ℝ) * |L| := by
+      rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
+    calc |∑ j ∈ Finset.range (m % P), g (m / P * P + j) - ((m % P : ℕ) : ℝ) * L|
+        ≤ |∑ j ∈ Finset.range (m % P), g (m / P * P + j)| + |((m % P : ℕ) : ℝ) * L| := abs_sub _ _
+      _ ≤ M + ((m % P : ℕ) : ℝ) * |L| := by linarith [hM m, habs_mod]
+      _ ≤ M + (P : ℝ) * |L| := by nlinarith [abs_nonneg L]
+  obtain ⟨B, hBnn, hB⟩ := hB
+  have hzero : Tendsto (fun m : ℕ => B / (m : ℝ)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (hzero.eventually (gt_mem_nhds hε))
+  refine eventually_atTop.2 ⟨max N 1, fun m hm => ?_⟩
+  rw [Real.dist_eq]
+  exact (hB m (le_trans (le_max_right _ _) hm)).trans_lt (hN m (le_trans (le_max_left _ _) hm))
+
+private lemma zero_density_window_diff {x y : Formation.Stream}
+    (hzd : Tendsto (fun m => (((Finset.range m).filter fun j => x j ≠ y j).card : ℝ) / (m : ℝ))
+      atTop (𝓝 0)) (L : ℕ) (f g : ℕ → ℝ) (hbound : ∀ j, |f j| ≤ 1 ∧ |g j| ≤ 1)
+    (hloc : ∀ j, (∀ k ≤ L, x (j + k) = y (j + k)) → f j = g j) :
+    Tendsto (fun m => ((∑ j ∈ Finset.range m, f j) - ∑ j ∈ Finset.range m, g j) / (m : ℝ))
+      atTop (𝓝 0) := by
+  have hcard_le : ∀ m,
+      (((Finset.range m).filter fun j => f j ≠ g j).card : ℝ) ≤
+        ((L + 1 : ℕ) : ℝ) * (((Finset.range (m + L)).filter fun r => x r ≠ y r).card : ℝ) := by
+    intro m
+    let bad := (Finset.range (m + L)).filter fun r => x r ≠ y r
+    have hsub : ((Finset.range m).filter fun j => f j ≠ g j) ⊆
+        (Finset.range (L + 1)).biUnion fun k => bad.image (fun r => r - k) := by
+      intro j hj
+      obtain ⟨hjm, hne⟩ := Finset.mem_filter.mp hj
+      have hex : ∃ k ≤ L, x (j + k) ≠ y (j + k) := by
+        by_contra! hall; exact hne (hloc j hall)
+      obtain ⟨k, hkL, hkxy⟩ := hex
+      refine Finset.mem_biUnion.mpr ⟨k, Finset.mem_range.mpr (by omega), ?_⟩
+      refine Finset.mem_image.mpr ⟨j + k, ?_, by omega⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by have := Finset.mem_range.mp hjm; omega), hkxy⟩
+    have hcardNat : ((Finset.range m).filter fun j => f j ≠ g j).card ≤ (L + 1) * bad.card := by
+      calc ((Finset.range m).filter fun j => f j ≠ g j).card
+          ≤ ((Finset.range (L + 1)).biUnion fun k => bad.image (fun r => r - k)).card :=
+            Finset.card_le_card hsub
+        _ ≤ ∑ k ∈ Finset.range (L + 1), (bad.image (fun r => r - k)).card := Finset.card_biUnion_le
+        _ ≤ ∑ _k ∈ Finset.range (L + 1), bad.card :=
+            Finset.sum_le_sum fun _ _ => Finset.card_image_le
+        _ = (L + 1) * bad.card := by simp
+    exact_mod_cast hcardNat
+  have hlim_rhs : Tendsto (fun m : ℕ =>
+      2 * ((L + 1 : ℕ) : ℝ) * ((((Finset.range (m + L)).filter fun r => x r ≠ y r).card : ℝ) /
+        ((m + L : ℕ) : ℝ)) * (((m + L : ℕ) : ℝ) / (m : ℝ))) atTop (𝓝 0) := by
+    have h1 := hzd.comp (tendsto_add_atTop_nat L)
+    have hratio : Tendsto (fun m : ℕ => ((m + L : ℕ) : ℝ) / (m : ℝ)) atTop (𝓝 1) := by
+      have h0 : Tendsto (fun m : ℕ => 1 + (L : ℝ) / (m : ℝ)) atTop (𝓝 (1 + 0)) :=
+        tendsto_const_nhds.add (tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop)
+      rw [add_zero] at h0
+      refine h0.congr' ?_
+      filter_upwards [eventually_gt_atTop 0] with m hm
+      have hmpos : (0 : ℝ) < m := by exact_mod_cast hm
+      push_cast; field_simp [hmpos.ne']
+    have h2 := ((h1.const_mul (2 * ((L + 1 : ℕ) : ℝ))).mul hratio)
+    simpa only [Function.comp_def, mul_zero, zero_mul] using h2
+  refine squeeze_zero_norm' ?_ hlim_rhs
+  filter_upwards [eventually_gt_atTop 0] with m hm
+  have hmpos : (0 : ℝ) < m := by exact_mod_cast hm
+  have hmLpos : (0 : ℝ) < (m + L : ℕ) := by exact_mod_cast (show 0 < m + L by omega)
+  rw [Real.norm_eq_abs, abs_div, abs_of_pos hmpos, ← Finset.sum_sub_distrib]
+  have hsum_le : |∑ j ∈ Finset.range m, (f j - g j)| ≤
+      2 * (((Finset.range m).filter fun j => f j ≠ g j).card : ℝ) := by
+    calc |∑ j ∈ Finset.range m, (f j - g j)|
+        ≤ ∑ j ∈ Finset.range m, |f j - g j| := Finset.abs_sum_le_sum_abs _ _
+      _ = ∑ j ∈ (Finset.range m).filter (fun j => f j ≠ g j), |f j - g j| := by
+          symm
+          refine Finset.sum_subset (Finset.filter_subset _ _) fun j hj hnot => ?_
+          have hfeq : f j = g j := by
+            by_contra hne; exact hnot (Finset.mem_filter.mpr ⟨hj, hne⟩)
+          simp [hfeq]
+      _ ≤ ∑ _j ∈ (Finset.range m).filter (fun j => f j ≠ g j), (2 : ℝ) := by
+          refine Finset.sum_le_sum fun j _ => ?_
+          linarith [abs_sub (f j) (g j), (hbound j).1, (hbound j).2]
+      _ = 2 * (((Finset.range m).filter fun j => f j ≠ g j).card : ℝ) := by
+          simp [Finset.sum_const, nsmul_eq_mul]; ring
+  calc |∑ j ∈ Finset.range m, (f j - g j)| / (m : ℝ)
+      ≤ (2 * ((L + 1 : ℕ) : ℝ) *
+          (((Finset.range (m + L)).filter fun r => x r ≠ y r).card : ℝ)) / (m : ℝ) := by
+        refine div_le_div_of_nonneg_right ?_ hmpos.le
+        linarith [hcard_le m]
+    _ = 2 * ((L + 1 : ℕ) : ℝ) *
+          ((((Finset.range (m + L)).filter fun r => x r ≠ y r).card : ℝ) / ((m + L : ℕ) : ℝ)) *
+          (((m + L : ℕ) : ℝ) / (m : ℝ)) := by
+        field_simp [hmpos.ne', hmLpos.ne']
+
+private lemma child_stats_of_periodic_perturbed {x x₀ : Formation.Stream} {P : ℕ} (hP : 0 < P)
+    (hper : ∀ j, x₀ (j + P) = x₀ j)
+    (hzd : Tendsto (fun m => (((Finset.range m).filter fun j => x j ≠ x₀ j).card : ℝ) / (m : ℝ))
+      atTop (𝓝 0))
+    (d : ℕ) (b : Bool) (w : Fin d → Bool) (h : ℕ)
+    {c₀ : ℕ} {s₀ : ℝ} (hcpos₀ : 0 < c₀)
+    (hc₀ : ((Finset.range P).filter fun j => x₀ j = b ∧ word x₀ d (j + 1) = w).card = c₀)
+    (hs₀ : ∑ j ∈ (Finset.range P).filter (fun j => x₀ j = b ∧ word x₀ d (j + 1) = w),
+      Formation.sign (x₀ (j + (d + 1) + h)) = s₀) :
+    Tendsto (fun n => ((occChild x n d b w h).card : ℝ) / (n : ℝ)) atTop (𝓝 ((c₀ : ℝ) / (P : ℝ))) ∧
+    Tendsto (fun n => (occChild x n d b w h).card) atTop atTop ∧
+    Tendsto (fun n => (∑ j ∈ occChild x n d b w h, Formation.sign (x (j + (d + 1) + h))) /
+      ((occChild x n d b w h).card : ℝ)) atTop (𝓝 (s₀ / (c₀ : ℝ))) := by
+  let S₀ := (Finset.range P).filter fun j => x₀ j = b ∧ word x₀ d (j + 1) = w
+  have hS₀_card : S₀.card = c₀ := hc₀
+  have hS₀_sum : ∑ j ∈ S₀, Formation.sign (x₀ (j + (d + 1) + h)) = s₀ := hs₀
+  let indX : ℕ → ℝ := fun j => if x j = b ∧ word x d (j + 1) = w then 1 else 0
+  let ind₀ : ℕ → ℝ := fun j => if x₀ j = b ∧ word x₀ d (j + 1) = w then 1 else 0
+  let sgnX : ℕ → ℝ := fun j =>
+    if x j = b ∧ word x d (j + 1) = w then Formation.sign (x (j + (d + 1) + h)) else 0
+  let sgn₀ : ℕ → ℝ := fun j =>
+    if x₀ j = b ∧ word x₀ d (j + 1) = w then Formation.sign (x₀ (j + (d + 1) + h)) else 0
+  have hword_per : ∀ j, word x₀ d (j + P + 1) = word x₀ d (j + 1) := by
+    intro j; funext k; unfold word
+    rw [show j + P + 1 + k.val = j + 1 + k.val + P by omega, hper]
+  have hind_per : ∀ j, ind₀ (j + P) = ind₀ j := by
+    intro j; unfold ind₀; rw [hper, hword_per]
+  have hsgn_per : ∀ j, sgn₀ (j + P) = sgn₀ j := by
+    intro j; unfold sgn₀
+    rw [hper, hword_per, show j + P + (d + 1) + h = j + (d + 1) + h + P by omega, hper]
+  have hind_lim₀ := periodic_sum_div_tendsto hP ind₀ hind_per
+  have hsgn_lim₀ := periodic_sum_div_tendsto hP sgn₀ hsgn_per
+  have hind_sumP : ∑ r ∈ Finset.range P, ind₀ r = (c₀ : ℝ) := by
+    unfold ind₀; rw [Finset.sum_boole, hS₀_card]
+  have hsgn_sumP : ∑ r ∈ Finset.range P, sgn₀ r = s₀ := by
+    unfold sgn₀; rw [← Finset.sum_filter]; exact hS₀_sum
+  rw [hind_sumP] at hind_lim₀
+  rw [hsgn_sumP] at hsgn_lim₀
+  have hsign_abs : ∀ z : Bool, |Formation.sign z| ≤ 1 := by
+    intro z; cases z <;> norm_num [Formation.sign]
+  have hind_diff := zero_density_window_diff hzd (d + 1 + h) indX ind₀
+    (fun j => by unfold indX ind₀; split_ifs <;> norm_num)
+    (fun j hloc => by
+      unfold indX ind₀
+      have h1 : x j = x₀ j := by simpa using hloc 0 (by omega)
+      have h2 : word x d (j + 1) = word x₀ d (j + 1) := by
+        funext k; unfold word
+        have := hloc (1 + k.val) (by omega)
+        simpa [Nat.add_assoc] using this
+      rw [h1, h2])
+  have hsgn_diff := zero_density_window_diff hzd (d + 1 + h) sgnX sgn₀
+    (fun j => by
+      unfold sgnX sgn₀
+      constructor <;> (split_ifs; exact hsign_abs _; norm_num))
+    (fun j hloc => by
+      unfold sgnX sgn₀
+      have h1 : x j = x₀ j := by simpa using hloc 0 (by omega)
+      have h2 : word x d (j + 1) = word x₀ d (j + 1) := by
+        funext k; unfold word
+        have := hloc (1 + k.val) (by omega)
+        simpa [Nat.add_assoc] using this
+      have h3 : x (j + (d + 1) + h) = x₀ (j + (d + 1) + h) := by
+        have := hloc (d + 1 + h) le_rfl
+        simpa [Nat.add_assoc] using this
+      rw [h1, h2, h3])
+  have hind_lim : Tendsto (fun m : ℕ => (∑ j ∈ Finset.range m, indX j) / (m : ℝ)) atTop
+      (𝓝 ((c₀ : ℝ) / (P : ℝ))) := by
+    have hadd := hind_diff.add hind_lim₀
+    rw [zero_add] at hadd
+    refine hadd.congr fun m => by ring
+  have hsgn_lim : Tendsto (fun m : ℕ => (∑ j ∈ Finset.range m, sgnX j) / (m : ℝ)) atTop
+      (𝓝 (s₀ / (P : ℝ))) := by
+    have hadd := hsgn_diff.add hsgn_lim₀
+    rw [zero_add] at hadd
+    refine hadd.congr fun m => by ring
+  have hshift_div : Tendsto (fun n : ℕ => ((n - (d + 1) - h : ℕ) : ℝ) / (n : ℝ)) atTop (𝓝 1) := by
+    have h0 : Tendsto (fun n : ℕ => 1 - ((d + 1 + h : ℕ) : ℝ) / (n : ℝ)) atTop (𝓝 (1 - 0)) :=
+      tendsto_const_nhds.sub (tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop)
+    rw [sub_zero] at h0
+    refine h0.congr' ?_
+    filter_upwards [eventually_ge_atTop (d + 1 + h + 1)] with n hn
+    have hnpos : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+    have hsub : ((n - (d + 1) - h : ℕ) : ℝ) = (n : ℝ) - ((d + 1 + h : ℕ) : ℝ) := by
+      have : n - (d + 1) - h + (d + 1 + h) = n := by omega
+      have hR : ((n - (d + 1) - h : ℕ) : ℝ) + ((d + 1 + h : ℕ) : ℝ) = (n : ℝ) := by
+        exact_mod_cast this
+      linarith
+    rw [hsub]; field_simp [hnpos.ne']
+  have hsub_atTop : Tendsto (fun n : ℕ => n - (d + 1) - h) atTop atTop :=
+    tendsto_atTop_atTop.mpr fun M => ⟨M + (d + 1) + h, fun n hn => by omega⟩
+  have hrate : Tendsto (fun n : ℕ => ((occChild x n d b w h).card : ℝ) / (n : ℝ)) atTop
+      (𝓝 ((c₀ : ℝ) / (P : ℝ))) := by
+    have hmul := (hind_lim.comp hsub_atTop).mul hshift_div
+    rw [mul_one] at hmul
+    refine hmul.congr' ?_
+    filter_upwards [eventually_ge_atTop (d + 1 + h + 1)] with n hn
+    dsimp only [Function.comp_def]
+    have hnpos : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+    have hsubpos : (0 : ℝ) < (n - (d + 1) - h : ℕ) := by exact_mod_cast (show 0 < n - (d + 1) - h by omega)
+    have heq : ∑ j ∈ Finset.range (n - (d + 1) - h), indX j = ((occChild x n d b w h).card : ℝ) := by
+      unfold indX occChild; rw [Finset.sum_boole]
+    rw [heq]; field_simp [hnpos.ne', hsubpos.ne']
+  have hαpos : (0 : ℝ) < (c₀ : ℝ) / (P : ℝ) := by positivity
+  have hcard : Tendsto (fun n => (occChild x n d b w h).card) atTop atTop := by
+    refine tendsto_atTop_atTop.mpr fun M => ?_
+    obtain ⟨N, hN⟩ := eventually_atTop.1 (hrate.eventually (lt_mem_nhds (half_lt_self hαpos)))
+    refine ⟨max N (Nat.ceil (2 * (M : ℝ) / ((c₀ : ℝ) / (P : ℝ))) + 1), fun n hn => ?_⟩
+    have hnN : N ≤ n := le_trans (le_max_left _ _) hn
+    have hnpos : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+    have hr := hN n hnN
+    have hMle : (M : ℝ) ≤ ((occChild x n d b w h).card : ℝ) := by
+      have hceil : 2 * (M : ℝ) / ((c₀ : ℝ) / (P : ℝ)) ≤ (n : ℝ) := by
+        have h1 : Nat.ceil (2 * (M : ℝ) / ((c₀ : ℝ) / (P : ℝ))) ≤ n := by omega
+        exact (Nat.le_ceil _).trans (by exact_mod_cast h1)
+      have h1 : (M : ℝ) ≤ ((c₀ : ℝ) / (P : ℝ) / 2) * (n : ℝ) := by
+        have := (div_le_iff₀ hαpos).mp hceil
+        linarith
+      have h2 := (lt_div_iff₀ hnpos).mp hr
+      linarith
+    exact_mod_cast hMle
+  have hmean : Tendsto (fun n =>
+      (∑ j ∈ occChild x n d b w h, Formation.sign (x (j + (d + 1) + h))) /
+      ((occChild x n d b w h).card : ℝ)) atTop (𝓝 (s₀ / (c₀ : ℝ))) := by
+    have hdiv := (hsgn_lim.comp hsub_atTop).div (hind_lim.comp hsub_atTop) hαpos.ne'
+    have hlim_eq : (s₀ / (P : ℝ)) / ((c₀ : ℝ) / (P : ℝ)) = s₀ / (c₀ : ℝ) := by
+      have hPpos : (0 : ℝ) < P := by exact_mod_cast hP
+      field_simp [hPpos.ne']
+    rw [hlim_eq] at hdiv
+    refine hdiv.congr' ?_
+    filter_upwards [eventually_ge_atTop (d + 1 + h + 1), hcard.eventually (eventually_gt_atTop 0)] with n hn hnc
+    simp only [Pi.div_apply, Function.comp_def]
+    have hsubpos : (0 : ℝ) < (n - (d + 1) - h : ℕ) := by exact_mod_cast (show 0 < n - (d + 1) - h by omega)
+    have hcpos : (0 : ℝ) < (occChild x n d b w h).card := by exact_mod_cast hnc
+    have h1 : ∑ j ∈ Finset.range (n - (d + 1) - h), sgnX j =
+        ∑ j ∈ occChild x n d b w h, Formation.sign (x (j + (d + 1) + h)) := by
+      unfold sgnX occChild; rw [Finset.sum_filter]
+    have h2 : ∑ j ∈ Finset.range (n - (d + 1) - h), indX j =
+        ((occChild x n d b w h).card : ℝ) := by
+      unfold indX occChild; rw [Finset.sum_boole]
+    rw [h1, h2]; field_simp [hsubpos.ne', hcpos.ne']
+  exact ⟨hrate, hcard, hmean⟩
+
+private lemma empFreq_of_rates {N₀ N₁ : ℕ → ℕ} {α₀ α₁ : ℝ}
+    (h0 : Tendsto (fun n => (N₀ n : ℝ) / (n : ℝ)) atTop (𝓝 α₀))
+    (h1 : Tendsto (fun n => (N₁ n : ℝ) / (n : ℝ)) atTop (𝓝 α₁))
+    (hsum : 0 < α₀ + α₁) :
+    Tendsto (fun n => empFreq (fun _ => N₀ n) (fun _ => N₁ n) 0) atTop (𝓝 (α₀ / (α₀ + α₁))) := by
+  have hdiv := h0.div (h0.add h1) hsum.ne'
+  have hpos_ev := (h0.add h1).eventually (lt_mem_nhds hsum)
+  refine hdiv.congr' ?_
+  filter_upwards [eventually_gt_atTop 0, hpos_ev] with n hn hpos
+  have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
+  have hsum_pos : (0 : ℝ) < (N₀ n : ℝ) + (N₁ n : ℝ) := by
+    have : 0 < ((N₀ n : ℝ) + (N₁ n : ℝ)) / (n : ℝ) := by
+      simpa only [add_div] using hpos
+    exact (div_pos_iff_of_pos_right hnpos).mp this
+  have hne : N₀ n + N₁ n ≠ 0 := by
+    intro h00
+    have : (N₀ n : ℝ) + (N₁ n : ℝ) = 0 := by exact_mod_cast h00
+    linarith
+  simp only [Pi.div_apply, empFreq]
+  field_simp [hnpos.ne', hsum_pos.ne']
+
+/-- 50-bit periodic Euler cycle matching order-1 transition frequencies through
+two-bit histories (`P(1|0) = P(1|00) = P(1|10) = 2/5`, `P(1|1) = P(1|01) = P(1|11) = 3/5`,
+shallow contrasts `±1/5 ∈ [-1/4, 1/4]` with zero clipping bias at depths 0–1; deeper
+3-bit transitions retain additional structure, giving limiting depth-2 `splitScore = 3/100`). -/
+def base50Vec : Fin 50 → Bool :=
+  ![false, false, true, true, true, true, true, true, true, true,
+    true, true, true, false, true, true, false, true, true, false,
+    true, true, false, true, true, false, false, true, true, false,
+    false, true, false, false, true, false, false, true, false, false,
+    true, false, false, false, false, false, false, false, false, false]
+
+/-- Periodic 50-bit binary stream matching order-1 transition statistics through two-bit
+histories (not memoryless beyond two-bit histories). -/
+def base50 (n : ℕ) : Bool := base50Vec ⟨n % 50, Nat.mod_lt n (by decide)⟩
+
+/-- Zero-density noisy perturbation of `base50` injecting blocks `0^{k-1} 1`
+at octaves `8^k` (`k ≥ 2`) to defeat exact deterministic order discovery while
+leaving all limiting conditional statistics untouched. -/
+def noisyOrder1 (n : ℕ) : Bool :=
+  let k := Nat.log 8 n
+  if 2 ≤ k ∧ n < 8 ^ k + (k - 1) then false
+  else if 2 ≤ k ∧ n = 8 ^ k + (k - 1) then true
+  else base50 n
+
+private lemma sq_succ_le_pow4 (k : ℕ) : (k + 1) ^ 2 ≤ 4 ^ k := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+    cases k with
+    | zero => decide
+    | succ k =>
+      have : (k + 1 + 1 + 1) ^ 2 ≤ 4 * (k + 1 + 1) ^ 2 := by
+        zify; have hk : (0 : ℤ) ≤ k := Nat.cast_nonneg k; nlinarith
+      calc (k + 1 + 1 + 1) ^ 2 ≤ 4 * (k + 1 + 1) ^ 2 := this
+        _ ≤ 4 * 4 ^ (k + 1) := Nat.mul_le_mul_left 4 ih
+        _ = 4 ^ (k + 2) := by ring
+
+private lemma noisyOrder1_zero_density :
+    Tendsto (fun m => (((Finset.range m).filter fun j => noisyOrder1 j ≠ base50 j).card : ℝ) / (m : ℝ))
+      atTop (𝓝 0) := by
+  have hcard : ∀ m ≥ 1,
+      ((Finset.range m).filter fun j => noisyOrder1 j ≠ base50 j).card ≤ (Nat.log 8 m + 1) ^ 2 := by
+    intro m hm
+    let L := Nat.log 8 m
+    have hsub : ((Finset.range m).filter fun j => noisyOrder1 j ≠ base50 j) ⊆
+        (Finset.range (L + 1)).biUnion fun k => Finset.Ico (8 ^ k) (8 ^ k + k) := by
+      intro j hj
+      obtain ⟨hjm, hne⟩ := Finset.mem_filter.mp hj
+      have hjlt : j < m := Finset.mem_range.mp hjm
+      set k := Nat.log 8 j
+      have hk_le : k ≤ L := Nat.log_mono_right hjlt.le
+      have hk2 : 2 ≤ k ∧ j ≤ 8 ^ k + (k - 1) := by
+        unfold noisyOrder1 at hne
+        change (if 2 ≤ k ∧ j < 8 ^ k + (k - 1) then false
+          else if 2 ≤ k ∧ j = 8 ^ k + (k - 1) then true else base50 j) ≠ base50 j at hne
+        split_ifs at hne with h1 h2
+        · exact ⟨h1.1, by omega⟩
+        · exact ⟨h2.1, by omega⟩
+        · exact (hne rfl).elim
+      have hjpos : 0 < j := by
+        by_contra h0
+        have hj0 : j = 0 := by omega
+        have : k = 0 := by simp [k, hj0]
+        omega
+      refine Finset.mem_biUnion.mpr ⟨k, Finset.mem_range.mpr (by omega), ?_⟩
+      exact Finset.mem_Ico.mpr ⟨Nat.pow_log_le_self 8 hjpos.ne', by omega⟩
+    calc ((Finset.range m).filter fun j => noisyOrder1 j ≠ base50 j).card
+        ≤ ((Finset.range (L + 1)).biUnion fun k => Finset.Ico (8 ^ k) (8 ^ k + k)).card :=
+          Finset.card_le_card hsub
+      _ ≤ ∑ k ∈ Finset.range (L + 1), (Finset.Ico (8 ^ k) (8 ^ k + k)).card :=
+          Finset.card_biUnion_le
+      _ ≤ ∑ _k ∈ Finset.range (L + 1), (L + 1) := by
+          refine Finset.sum_le_sum fun k hk => ?_
+          rw [Nat.card_Ico]; have := Finset.mem_range.mp hk; omega
+      _ = (L + 1) ^ 2 := by simp [sq]
+  have hlog : Tendsto (fun m => Nat.log 8 m) atTop atTop :=
+    tendsto_atTop_atTop.mpr fun N => ⟨8 ^ N, fun m hm => by
+      have := Nat.log_mono_right (b := 8) hm
+      rwa [Nat.log_pow (by decide : 1 < 8)] at this⟩
+  have hhalf : Tendsto (fun m : ℕ => (1 / 2 : ℝ) ^ (Nat.log 8 m)) atTop (𝓝 0) :=
+    (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).comp hlog
+  refine squeeze_zero' (Filter.Eventually.of_forall fun _ => by positivity) ?_ hhalf
+  filter_upwards [eventually_ge_atTop 1] with m hm
+  have hmpos : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)
+  have h8le : (8 ^ Nat.log 8 m : ℝ) ≤ (m : ℝ) := by
+    exact_mod_cast Nat.pow_log_le_self 8 (by omega)
+  have h4ge : (((Finset.range m).filter fun j => noisyOrder1 j ≠ base50 j).card : ℝ) ≤
+      (4 ^ Nat.log 8 m : ℝ) := by
+    exact_mod_cast (hcard m hm).trans (sq_succ_le_pow4 (Nat.log 8 m))
+  have h8pos : (0 : ℝ) < (8 ^ Nat.log 8 m : ℝ) := by positivity
+  calc (((Finset.range m).filter fun j => noisyOrder1 j ≠ base50 j).card : ℝ) / (m : ℝ)
+      ≤ (4 ^ Nat.log 8 m : ℝ) / (8 ^ Nat.log 8 m : ℝ) := by
+        calc _ ≤ (4 ^ Nat.log 8 m : ℝ) / (m : ℝ) := div_le_div_of_nonneg_right h4ge hmpos.le
+          _ ≤ (4 ^ Nat.log 8 m : ℝ) / (8 ^ Nat.log 8 m : ℝ) :=
+              div_le_div_of_nonneg_left (by positivity) h8pos h8le
+    _ = (1 / 2 : ℝ) ^ (Nat.log 8 m) := by
+        rw [← div_pow]; norm_num
+
+/-- **Noisy raw-stream shallow stopping vs. exact deterministic depth blowup.** On
+the single unlabelled binary stream `noisyOrder1` (the 50-bit cycle `base50`, matching
+order-1 transition statistics through two-bit histories, perturbed by zero-density
+silence-then-pulse bursts), exact-consistency `Formation.depth` diverges to `∞`,
+whereas causal living-oscillator `splitScore` (`H = 1`, zero clipping bias on the
+tested depth-0 and depth-1 profiles since `|±1/5| < 1/4`) converges to `1/50` at
+depth `0` and to `0` at both depth-1 leaves, producing an eventual depth-1 greedy
+stopping pattern for every threshold `c ∈ (0, 1/50)`. (Deeper 3-bit correlations
+remain in `base50`, giving limiting depth-2 `splitScore = 3/100` where raw contrasts
+exceed `1/4` and clip.) -/
+theorem noisy_stream_beats_exact_depth (c : ℝ) (hc0 : 0 < c) (hc1 : c < 1 / 50) :
+    let γ₁ : Fin 1 → ℝ := fun _ => 1
+    Tendsto (Formation.depth noisyOrder1) atTop atTop ∧
+    Tendsto (fun n => splitScore γ₁ noisyOrder1 n 0 Fin.elim0) atTop (𝓝 (1 / 50 : ℝ)) ∧
+    Tendsto (fun n => splitScore γ₁ noisyOrder1 n 1 ![false]) atTop (𝓝 (0 : ℝ)) ∧
+    Tendsto (fun n => splitScore γ₁ noisyOrder1 n 1 ![true]) atTop (𝓝 (0 : ℝ)) ∧
+    (∀ᶠ n in atTop,
+      c < splitScore γ₁ noisyOrder1 n 0 Fin.elim0 ∧
+      splitScore γ₁ noisyOrder1 n 1 ![false] < c ∧
+      splitScore γ₁ noisyOrder1 n 1 ![true] < c) := by
+  dsimp only
+  have hdepth : Tendsto (Formation.depth noisyOrder1) atTop atTop := by
+    apply Formation.unbounded_silences
+    intro d
+    refine ⟨8 ^ (d + 2), fun j hj => ?_, ?_⟩
+    · have hlt : 8 ^ (d + 2) + j < 8 ^ (d + 3) := by
+        have h1 : d + 1 < 7 * 8 ^ (d + 2) := by
+          have := sq_succ_le_pow4 (d + 2)
+          have h48 : 4 ^ (d + 2) ≤ 8 ^ (d + 2) := Nat.pow_le_pow_left (by decide) _
+          nlinarith
+        have hpow : 8 ^ (d + 3) = 8 * 8 ^ (d + 2) := by ring
+        omega
+      have hlog : Nat.log 8 (8 ^ (d + 2) + j) = d + 2 := by
+        apply le_antisymm
+        · exact Nat.lt_succ_iff.mp ((Nat.log_lt_iff_lt_pow (by decide) (by positivity)).mpr hlt)
+        · simpa only [Nat.log_pow (b := 8) (by decide : 1 < 8) (d + 2)] using
+            Nat.log_mono_right (b := 8) (Nat.le_add_right (8 ^ (d + 2)) j)
+      unfold noisyOrder1
+      simp only [hlog]
+      rw [if_pos ⟨by omega, by omega⟩]
+    · have hlt : 8 ^ (d + 2) + d + 1 < 8 ^ (d + 3) := by
+        have h1 : d + 1 < 7 * 8 ^ (d + 2) := by
+          have := sq_succ_le_pow4 (d + 2)
+          have h48 : 4 ^ (d + 2) ≤ 8 ^ (d + 2) := Nat.pow_le_pow_left (by decide) _
+          nlinarith
+        have hpow : 8 ^ (d + 3) = 8 * 8 ^ (d + 2) := by ring
+        omega
+      have hlog : Nat.log 8 (8 ^ (d + 2) + d + 1) = d + 2 := by
+        apply le_antisymm
+        · exact Nat.lt_succ_iff.mp ((Nat.log_lt_iff_lt_pow (by decide) (by positivity)).mpr hlt)
+        · simpa only [Nat.log_pow (b := 8) (by decide : 1 < 8) (d + 2)] using
+            Nat.log_mono_right (b := 8) (show 8 ^ (d + 2) ≤ 8 ^ (d + 2) + d + 1 by omega)
+      unfold noisyOrder1
+      simp only [hlog]
+      rw [if_neg (by omega), if_pos ⟨by omega, by omega⟩]
+  have hper50 : ∀ j, base50 (j + 50) = base50 j := fun j => by
+    unfold base50; simp [Nat.add_mod_right]
+  have hzd := noisyOrder1_zero_density
+  -- Exact periodic counts and sign sums on base50
+  have hc0f : ((Finset.range 50).filter fun j => base50 j = false ∧ word base50 0 (j + 1) = Fin.elim0).card = 25 := by decide
+  have hc0t : ((Finset.range 50).filter fun j => base50 j = true ∧ word base50 0 (j + 1) = Fin.elim0).card = 25 := by decide
+  have hs0f : ∑ j ∈ (Finset.range 50).filter (fun j => base50 j = false ∧ word base50 0 (j + 1) = Fin.elim0),
+      Formation.sign (base50 (j + 1 + 0)) = (-5 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 50).filter (fun j => base50 j = false ∧ word base50 0 (j + 1) = Fin.elim0),
+        (if base50 (j + 1 + 0) then (1 : ℤ) else -1) = -5 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hs0t : ∑ j ∈ (Finset.range 50).filter (fun j => base50 j = true ∧ word base50 0 (j + 1) = Fin.elim0),
+      Formation.sign (base50 (j + 1 + 0)) = (5 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 50).filter (fun j => base50 j = true ∧ word base50 0 (j + 1) = Fin.elim0),
+        (if base50 (j + 1 + 0) then (1 : ℤ) else -1) = 5 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hc1ff : ((Finset.range 50).filter fun j => base50 j = false ∧ word base50 1 (j + 1) = ![false]).card = 15 := by decide
+  have hc1tf : ((Finset.range 50).filter fun j => base50 j = true ∧ word base50 1 (j + 1) = ![false]).card = 10 := by decide
+  have hs1ff : ∑ j ∈ (Finset.range 50).filter (fun j => base50 j = false ∧ word base50 1 (j + 1) = ![false]),
+      Formation.sign (base50 (j + 2 + 0)) = (-3 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 50).filter (fun j => base50 j = false ∧ word base50 1 (j + 1) = ![false]),
+        (if base50 (j + 2 + 0) then (1 : ℤ) else -1) = -3 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hs1tf : ∑ j ∈ (Finset.range 50).filter (fun j => base50 j = true ∧ word base50 1 (j + 1) = ![false]),
+      Formation.sign (base50 (j + 2 + 0)) = (-2 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 50).filter (fun j => base50 j = true ∧ word base50 1 (j + 1) = ![false]),
+        (if base50 (j + 2 + 0) then (1 : ℤ) else -1) = -2 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hc1ft : ((Finset.range 50).filter fun j => base50 j = false ∧ word base50 1 (j + 1) = ![true]).card = 10 := by decide
+  have hc1tt : ((Finset.range 50).filter fun j => base50 j = true ∧ word base50 1 (j + 1) = ![true]).card = 15 := by decide
+  have hs1ft : ∑ j ∈ (Finset.range 50).filter (fun j => base50 j = false ∧ word base50 1 (j + 1) = ![true]),
+      Formation.sign (base50 (j + 2 + 0)) = (2 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 50).filter (fun j => base50 j = false ∧ word base50 1 (j + 1) = ![true]),
+        (if base50 (j + 2 + 0) then (1 : ℤ) else -1) = 2 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hs1tt : ∑ j ∈ (Finset.range 50).filter (fun j => base50 j = true ∧ word base50 1 (j + 1) = ![true]),
+      Formation.sign (base50 (j + 2 + 0)) = (3 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 50).filter (fun j => base50 j = true ∧ word base50 1 (j + 1) = ![true]),
+        (if base50 (j + 2 + 0) then (1 : ℤ) else -1) = 3 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  -- Apply child_stats + noisy_tree_consistency
+  have hst0f := child_stats_of_periodic_perturbed (by decide : 0 < 50) hper50 hzd 0 false Fin.elim0 0 (by decide) hc0f hs0f
+  have hst0t := child_stats_of_periodic_perturbed (by decide : 0 < 50) hper50 hzd 0 true Fin.elim0 0 (by decide) hc0t hs0t
+  have hst1ff := child_stats_of_periodic_perturbed (by decide : 0 < 50) hper50 hzd 1 false ![false] 0 (by decide) hc1ff hs1ff
+  have hst1tf := child_stats_of_periodic_perturbed (by decide : 0 < 50) hper50 hzd 1 true ![false] 0 (by decide) hc1tf hs1tf
+  have hst1ft := child_stats_of_periodic_perturbed (by decide : 0 < 50) hper50 hzd 1 false ![true] 0 (by decide) hc1ft hs1ft
+  have hst1tt := child_stats_of_periodic_perturbed (by decide : 0 < 50) hper50 hzd 1 true ![true] 0 (by decide) hc1tt hs1tt
+  let γ₁ : Fin 1 → ℝ := fun _ => 1
+  have hlim0 : Tendsto (fun n => splitScore γ₁ noisyOrder1 n 0 Fin.elim0) atTop (𝓝 (1 / 50 : ℝ)) := by
+    have h := (noisy_tree_consistency γ₁ noisyOrder1 0 Fin.elim0
+      (((25 : ℕ) : ℝ) / (50 : ℝ) / (((25 : ℕ) : ℝ) / (50 : ℝ) + ((25 : ℕ) : ℝ) / (50 : ℝ)))
+      (fun _ => (-5 : ℝ) / ((25 : ℕ) : ℝ)) (fun _ => (5 : ℝ) / ((25 : ℕ) : ℝ))
+      (fun i => by fin_cases i; exact hst0f.2.1) (fun i => by fin_cases i; exact hst0t.2.1)
+      (empFreq_of_rates hst0f.1 hst0t.1 (by norm_num))
+      (fun i => by fin_cases i; exact hst0f.2.2) (fun i => by fin_cases i; exact hst0t.2.2) c).1
+    have hval : sepVal γ₁
+        (((25 : ℕ) : ℝ) / (50 : ℝ) / (((25 : ℕ) : ℝ) / (50 : ℝ) + ((25 : ℕ) : ℝ) / (50 : ℝ)))
+        (1 - ((25 : ℕ) : ℝ) / (50 : ℝ) / (((25 : ℕ) : ℝ) / (50 : ℝ) + ((25 : ℕ) : ℝ) / (50 : ℝ)))
+        (fun _ => clip ((-5 : ℝ) / ((25 : ℕ) : ℝ))) (fun _ => clip ((5 : ℝ) / ((25 : ℕ) : ℝ))) =
+        (1 / 50 : ℝ) := by
+      norm_num [sepVal, γ₁, clip]
+    rwa [hval] at h
+  have hlim1f : Tendsto (fun n => splitScore γ₁ noisyOrder1 n 1 ![false]) atTop (𝓝 (0 : ℝ)) := by
+    have h := (noisy_tree_consistency γ₁ noisyOrder1 1 ![false]
+      (((15 : ℕ) : ℝ) / (50 : ℝ) / (((15 : ℕ) : ℝ) / (50 : ℝ) + ((10 : ℕ) : ℝ) / (50 : ℝ)))
+      (fun _ => (-3 : ℝ) / ((15 : ℕ) : ℝ)) (fun _ => (-2 : ℝ) / ((10 : ℕ) : ℝ))
+      (fun i => by fin_cases i; exact hst1ff.2.1) (fun i => by fin_cases i; exact hst1tf.2.1)
+      (empFreq_of_rates hst1ff.1 hst1tf.1 (by norm_num))
+      (fun i => by fin_cases i; exact hst1ff.2.2) (fun i => by fin_cases i; exact hst1tf.2.2) c).1
+    have hval : sepVal γ₁
+        (((15 : ℕ) : ℝ) / (50 : ℝ) / (((15 : ℕ) : ℝ) / (50 : ℝ) + ((10 : ℕ) : ℝ) / (50 : ℝ)))
+        (1 - ((15 : ℕ) : ℝ) / (50 : ℝ) / (((15 : ℕ) : ℝ) / (50 : ℝ) + ((10 : ℕ) : ℝ) / (50 : ℝ)))
+        (fun _ => clip ((-3 : ℝ) / ((15 : ℕ) : ℝ))) (fun _ => clip ((-2 : ℝ) / ((10 : ℕ) : ℝ))) =
+        (0 : ℝ) := by
+      norm_num [sepVal, γ₁, clip]
+    rwa [hval] at h
+  have hlim1t : Tendsto (fun n => splitScore γ₁ noisyOrder1 n 1 ![true]) atTop (𝓝 (0 : ℝ)) := by
+    have h := (noisy_tree_consistency γ₁ noisyOrder1 1 ![true]
+      (((10 : ℕ) : ℝ) / (50 : ℝ) / (((10 : ℕ) : ℝ) / (50 : ℝ) + ((15 : ℕ) : ℝ) / (50 : ℝ)))
+      (fun _ => (2 : ℝ) / ((10 : ℕ) : ℝ)) (fun _ => (3 : ℝ) / ((15 : ℕ) : ℝ))
+      (fun i => by fin_cases i; exact hst1ft.2.1) (fun i => by fin_cases i; exact hst1tt.2.1)
+      (empFreq_of_rates hst1ft.1 hst1tt.1 (by norm_num))
+      (fun i => by fin_cases i; exact hst1ft.2.2) (fun i => by fin_cases i; exact hst1tt.2.2) c).1
+    have hval : sepVal γ₁
+        (((10 : ℕ) : ℝ) / (50 : ℝ) / (((10 : ℕ) : ℝ) / (50 : ℝ) + ((15 : ℕ) : ℝ) / (50 : ℝ)))
+        (1 - ((10 : ℕ) : ℝ) / (50 : ℝ) / (((10 : ℕ) : ℝ) / (50 : ℝ) + ((15 : ℕ) : ℝ) / (50 : ℝ)))
+        (fun _ => clip ((2 : ℝ) / ((10 : ℕ) : ℝ))) (fun _ => clip ((3 : ℝ) / ((15 : ℕ) : ℝ))) =
+        (0 : ℝ) := by
+      norm_num [sepVal, γ₁, clip]
+    rwa [hval] at h
+  refine ⟨hdepth, hlim0, hlim1f, hlim1t, ?_⟩
+  filter_upwards [hlim0.eventually (lt_mem_nhds hc1), hlim1f.eventually (gt_mem_nhds hc0),
+    hlim1t.eventually (gt_mem_nhds hc0)] with n h1 h2 h3
+  exact ⟨h1, h2, h3⟩
+
+/-- **Multi-horizon lookahead escapes the myopic depth-0 trap on `pulse`.**
+On `Formation.pulse` (`0011` periodic), a myopic (`H = 1`) root splitter sees
+zero value (`splitScore → 0`), whereas a horizon-2 (`H = 2`) root splitter
+sees `γ 1 / 32` (with lag-1 conditional means `±1` clipped to `±1/4`). -/
+theorem pulse_horizon_escapes_depth0_trap (γ₂ : Fin 2 → ℝ) (hγ1 : 0 < γ₂ 1) :
+    let γ₁ : Fin 1 → ℝ := fun _ => 1
+    Tendsto (fun n => splitScore γ₁ pulse n 0 Fin.elim0) atTop (𝓝 (0 : ℝ)) ∧
+    Tendsto (fun n => splitScore γ₂ pulse n 0 Fin.elim0) atTop (𝓝 (γ₂ 1 / 32)) ∧
+    0 < γ₂ 1 / 32 := by
+  dsimp only
+  have hper : ∀ j, pulse (j + 4) = pulse j := fun j => by unfold pulse; simp [Nat.add_mod_right]
+  have hzd : Tendsto (fun m => (((Finset.range m).filter fun j => pulse j ≠ pulse j).card : ℝ) / (m : ℝ))
+      atTop (𝓝 0) := by simp
+  have hcf : ((Finset.range 4).filter fun j => pulse j = false ∧ word pulse 0 (j + 1) = Fin.elim0).card = 2 := by decide
+  have hct : ((Finset.range 4).filter fun j => pulse j = true ∧ word pulse 0 (j + 1) = Fin.elim0).card = 2 := by decide
+  have hs0f : ∑ j ∈ (Finset.range 4).filter (fun j => pulse j = false ∧ word pulse 0 (j + 1) = Fin.elim0),
+      Formation.sign (pulse (j + 1 + 0)) = (0 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 4).filter (fun j => pulse j = false ∧ word pulse 0 (j + 1) = Fin.elim0),
+        (if pulse (j + 1 + 0) then (1 : ℤ) else -1) = 0 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hs0t : ∑ j ∈ (Finset.range 4).filter (fun j => pulse j = true ∧ word pulse 0 (j + 1) = Fin.elim0),
+      Formation.sign (pulse (j + 1 + 0)) = (0 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 4).filter (fun j => pulse j = true ∧ word pulse 0 (j + 1) = Fin.elim0),
+        (if pulse (j + 1 + 0) then (1 : ℤ) else -1) = 0 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hs1f : ∑ j ∈ (Finset.range 4).filter (fun j => pulse j = false ∧ word pulse 0 (j + 1) = Fin.elim0),
+      Formation.sign (pulse (j + 1 + 1)) = (2 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 4).filter (fun j => pulse j = false ∧ word pulse 0 (j + 1) = Fin.elim0),
+        (if pulse (j + 1 + 1) then (1 : ℤ) else -1) = 2 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hs1t : ∑ j ∈ (Finset.range 4).filter (fun j => pulse j = true ∧ word pulse 0 (j + 1) = Fin.elim0),
+      Formation.sign (pulse (j + 1 + 1)) = (-2 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 4).filter (fun j => pulse j = true ∧ word pulse 0 (j + 1) = Fin.elim0),
+        (if pulse (j + 1 + 1) then (1 : ℤ) else -1) = -2 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hst0f := child_stats_of_periodic_perturbed (by decide : 0 < 4) hper hzd 0 false Fin.elim0 0 (by decide) hcf hs0f
+  have hst0t := child_stats_of_periodic_perturbed (by decide : 0 < 4) hper hzd 0 true Fin.elim0 0 (by decide) hct hs0t
+  have hst1f := child_stats_of_periodic_perturbed (by decide : 0 < 4) hper hzd 0 false Fin.elim0 1 (by decide) hcf hs1f
+  have hst1t := child_stats_of_periodic_perturbed (by decide : 0 < 4) hper hzd 0 true Fin.elim0 1 (by decide) hct hs1t
+  have hfr := empFreq_of_rates hst0f.1 hst0t.1 (by norm_num)
+  refine ⟨?_, ?_, by linarith⟩
+  · have h := (noisy_tree_consistency (fun _ : Fin 1 => (1 : ℝ)) pulse 0 Fin.elim0
+      (((2 : ℕ) : ℝ) / (4 : ℝ) / (((2 : ℕ) : ℝ) / (4 : ℝ) + ((2 : ℕ) : ℝ) / (4 : ℝ)))
+      (fun _ => (0 : ℝ) / ((2 : ℕ) : ℝ)) (fun _ => (0 : ℝ) / ((2 : ℕ) : ℝ))
+      (fun i => by fin_cases i; exact hst0f.2.1) (fun i => by fin_cases i; exact hst0t.2.1)
+      hfr (fun i => by fin_cases i; exact hst0f.2.2) (fun i => by fin_cases i; exact hst0t.2.2) 0).1
+    have hv : sepVal (fun _ : Fin 1 => (1 : ℝ))
+        (((2 : ℕ) : ℝ) / (4 : ℝ) / (((2 : ℕ) : ℝ) / (4 : ℝ) + ((2 : ℕ) : ℝ) / (4 : ℝ)))
+        (1 - ((2 : ℕ) : ℝ) / (4 : ℝ) / (((2 : ℕ) : ℝ) / (4 : ℝ) + ((2 : ℕ) : ℝ) / (4 : ℝ)))
+        (fun _ => clip ((0 : ℝ) / ((2 : ℕ) : ℝ))) (fun _ => clip ((0 : ℝ) / ((2 : ℕ) : ℝ))) = 0 := by
+      norm_num [sepVal, clip]
+    rwa [hv] at h
+  · have h := (noisy_tree_consistency γ₂ pulse 0 Fin.elim0
+      (((2 : ℕ) : ℝ) / (4 : ℝ) / (((2 : ℕ) : ℝ) / (4 : ℝ) + ((2 : ℕ) : ℝ) / (4 : ℝ)))
+      ![(0 : ℝ) / ((2 : ℕ) : ℝ), (2 : ℝ) / ((2 : ℕ) : ℝ)]
+      ![(0 : ℝ) / ((2 : ℕ) : ℝ), (-2 : ℝ) / ((2 : ℕ) : ℝ)]
+      (fun i => by fin_cases i; exact hst0f.2.1; exact hst1f.2.1)
+      (fun i => by fin_cases i; exact hst0t.2.1; exact hst1t.2.1)
+      hfr
+      (fun i => by fin_cases i; exact hst0f.2.2; exact hst1f.2.2)
+      (fun i => by fin_cases i; exact hst0t.2.2; exact hst1t.2.2) 0).1
+    have hv : sepVal γ₂
+        (((2 : ℕ) : ℝ) / (4 : ℝ) / (((2 : ℕ) : ℝ) / (4 : ℝ) + ((2 : ℕ) : ℝ) / (4 : ℝ)))
+        (1 - ((2 : ℕ) : ℝ) / (4 : ℝ) / (((2 : ℕ) : ℝ) / (4 : ℝ) + ((2 : ℕ) : ℝ) / (4 : ℝ)))
+        (fun i => clip ((![(0 : ℝ) / ((2 : ℕ) : ℝ), (2 : ℝ) / ((2 : ℕ) : ℝ)] : Fin 2 → ℝ) i))
+        (fun i => clip ((![(0 : ℝ) / ((2 : ℕ) : ℝ), (-2 : ℝ) / ((2 : ℕ) : ℝ)] : Fin 2 → ℝ) i)) =
+        γ₂ 1 / 32 := by
+      norm_num [sepVal, Fin.sum_univ_two, clip]; ring
+    rwa [hv] at h
+
+/-- 12-bit balanced parity cycle trapping BOTH `H = 1` and `H = 2` greedy depth-0
+splitters (`t(0) = t(1) = 0` at both lags 0 and 1) while carrying strict order-2
+parity signal (`±1/3`, clipped to `±1/4` by `Observation.clip`). -/
+def xor12Vec : Fin 12 → Bool :=
+  ![false, false, false, false, true, false, true, true, false, true, true, true]
+
+/-- Periodic 12-bit balanced parity stream. -/
+def xor12 (n : ℕ) : Bool := xor12Vec ⟨n % 12, Nat.mod_lt n (by decide)⟩
+
+/-- **Asymptotic greedy depth-0 obstruction (`xor12`, horizons `H = 1` and `H = 2`).**
+On `xor12`, both myopic (`H = 1`) and two-horizon (`H = 2`) depth-0 `splitScore`
+converge to `0` (so eventual positive-price root splitting at those horizons fails),
+whereas both depth-1 splits carry limiting `H = 1` value `1/32` (with raw conditional
+means `±1/3` clipped to `±1/4`). This is an asymptotic obstruction for `H ∈ {1, 2}`
+(transient finite-time scores such as `n = 6` or longer temporal horizons such as
+lag index `3` / `H = 4` are outside this claim). -/
+theorem hidden_parity_greedy_obstruction (γ₂ : Fin 2 → ℝ) :
+    let γ₁ : Fin 1 → ℝ := fun _ => 1
+    Tendsto (fun n => splitScore γ₁ xor12 n 0 Fin.elim0) atTop (𝓝 (0 : ℝ)) ∧
+    Tendsto (fun n => splitScore γ₂ xor12 n 0 Fin.elim0) atTop (𝓝 (0 : ℝ)) ∧
+    Tendsto (fun n => splitScore γ₁ xor12 n 1 ![false]) atTop (𝓝 (1 / 32 : ℝ)) ∧
+    Tendsto (fun n => splitScore γ₁ xor12 n 1 ![true]) atTop (𝓝 (1 / 32 : ℝ)) := by
+  dsimp only
+  have hper : ∀ j, xor12 (j + 12) = xor12 j := fun j => by unfold xor12; simp [Nat.add_mod_right]
+  have hzd : Tendsto (fun m => (((Finset.range m).filter fun j => xor12 j ≠ xor12 j).card : ℝ) / (m : ℝ))
+      atTop (𝓝 0) := by simp
+  have hc0f : ((Finset.range 12).filter fun j => xor12 j = false ∧ word xor12 0 (j + 1) = Fin.elim0).card = 6 := by decide
+  have hc0t : ((Finset.range 12).filter fun j => xor12 j = true ∧ word xor12 0 (j + 1) = Fin.elim0).card = 6 := by decide
+  have hs00f : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = false ∧ word xor12 0 (j + 1) = Fin.elim0),
+      Formation.sign (xor12 (j + 1 + 0)) = (0 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = false ∧ word xor12 0 (j + 1) = Fin.elim0),
+        (if xor12 (j + 1 + 0) then (1 : ℤ) else -1) = 0 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hs00t : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = true ∧ word xor12 0 (j + 1) = Fin.elim0),
+      Formation.sign (xor12 (j + 1 + 0)) = (0 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = true ∧ word xor12 0 (j + 1) = Fin.elim0),
+        (if xor12 (j + 1 + 0) then (1 : ℤ) else -1) = 0 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hs01f : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = false ∧ word xor12 0 (j + 1) = Fin.elim0),
+      Formation.sign (xor12 (j + 1 + 1)) = (0 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = false ∧ word xor12 0 (j + 1) = Fin.elim0),
+        (if xor12 (j + 1 + 1) then (1 : ℤ) else -1) = 0 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hs01t : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = true ∧ word xor12 0 (j + 1) = Fin.elim0),
+      Formation.sign (xor12 (j + 1 + 1)) = (0 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = true ∧ word xor12 0 (j + 1) = Fin.elim0),
+        (if xor12 (j + 1 + 1) then (1 : ℤ) else -1) = 0 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hc1ff : ((Finset.range 12).filter fun j => xor12 j = false ∧ word xor12 1 (j + 1) = ![false]).card = 3 := by decide
+  have hc1tf : ((Finset.range 12).filter fun j => xor12 j = true ∧ word xor12 1 (j + 1) = ![false]).card = 3 := by decide
+  have hs1ff : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = false ∧ word xor12 1 (j + 1) = ![false]),
+      Formation.sign (xor12 (j + 2 + 0)) = (-1 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = false ∧ word xor12 1 (j + 1) = ![false]),
+        (if xor12 (j + 2 + 0) then (1 : ℤ) else -1) = -1 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hs1tf : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = true ∧ word xor12 1 (j + 1) = ![false]),
+      Formation.sign (xor12 (j + 2 + 0)) = (1 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = true ∧ word xor12 1 (j + 1) = ![false]),
+        (if xor12 (j + 2 + 0) then (1 : ℤ) else -1) = 1 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hc1ft : ((Finset.range 12).filter fun j => xor12 j = false ∧ word xor12 1 (j + 1) = ![true]).card = 3 := by decide
+  have hc1tt : ((Finset.range 12).filter fun j => xor12 j = true ∧ word xor12 1 (j + 1) = ![true]).card = 3 := by decide
+  have hs1ft : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = false ∧ word xor12 1 (j + 1) = ![true]),
+      Formation.sign (xor12 (j + 2 + 0)) = (1 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = false ∧ word xor12 1 (j + 1) = ![true]),
+        (if xor12 (j + 2 + 0) then (1 : ℤ) else -1) = 1 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hs1tt : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = true ∧ word xor12 1 (j + 1) = ![true]),
+      Formation.sign (xor12 (j + 2 + 0)) = (-1 : ℝ) := by
+    have : ∑ j ∈ (Finset.range 12).filter (fun j => xor12 j = true ∧ word xor12 1 (j + 1) = ![true]),
+        (if xor12 (j + 2 + 0) then (1 : ℤ) else -1) = -1 := by decide
+    have hcast : ∀ b : Bool, Formation.sign b = ((if b then (1 : ℤ) else -1 : ℤ) : ℝ) := by
+      intro b; cases b <;> simp [Formation.sign]
+    simp_rw [hcast, ← Int.cast_sum, this]; norm_num
+  have hst00f := child_stats_of_periodic_perturbed (by decide : 0 < 12) hper hzd 0 false Fin.elim0 0 (by decide) hc0f hs00f
+  have hst00t := child_stats_of_periodic_perturbed (by decide : 0 < 12) hper hzd 0 true Fin.elim0 0 (by decide) hc0t hs00t
+  have hst01f := child_stats_of_periodic_perturbed (by decide : 0 < 12) hper hzd 0 false Fin.elim0 1 (by decide) hc0f hs01f
+  have hst01t := child_stats_of_periodic_perturbed (by decide : 0 < 12) hper hzd 0 true Fin.elim0 1 (by decide) hc0t hs01t
+  have hst1ff := child_stats_of_periodic_perturbed (by decide : 0 < 12) hper hzd 1 false ![false] 0 (by decide) hc1ff hs1ff
+  have hst1tf := child_stats_of_periodic_perturbed (by decide : 0 < 12) hper hzd 1 true ![false] 0 (by decide) hc1tf hs1tf
+  have hst1ft := child_stats_of_periodic_perturbed (by decide : 0 < 12) hper hzd 1 false ![true] 0 (by decide) hc1ft hs1ft
+  have hst1tt := child_stats_of_periodic_perturbed (by decide : 0 < 12) hper hzd 1 true ![true] 0 (by decide) hc1tt hs1tt
+  have hfr0 := empFreq_of_rates hst00f.1 hst00t.1 (by norm_num)
+  have hfr1f := empFreq_of_rates hst1ff.1 hst1tf.1 (by norm_num)
+  have hfr1t := empFreq_of_rates hst1ft.1 hst1tt.1 (by norm_num)
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have h := (noisy_tree_consistency (fun _ : Fin 1 => (1 : ℝ)) xor12 0 Fin.elim0
+      (((6 : ℕ) : ℝ) / (12 : ℝ) / (((6 : ℕ) : ℝ) / (12 : ℝ) + ((6 : ℕ) : ℝ) / (12 : ℝ)))
+      (fun _ => (0 : ℝ) / ((6 : ℕ) : ℝ)) (fun _ => (0 : ℝ) / ((6 : ℕ) : ℝ))
+      (fun i => by fin_cases i; exact hst00f.2.1) (fun i => by fin_cases i; exact hst00t.2.1)
+      hfr0 (fun i => by fin_cases i; exact hst00f.2.2) (fun i => by fin_cases i; exact hst00t.2.2) 0).1
+    have hv : sepVal (fun _ : Fin 1 => (1 : ℝ))
+        (((6 : ℕ) : ℝ) / (12 : ℝ) / (((6 : ℕ) : ℝ) / (12 : ℝ) + ((6 : ℕ) : ℝ) / (12 : ℝ)))
+        (1 - ((6 : ℕ) : ℝ) / (12 : ℝ) / (((6 : ℕ) : ℝ) / (12 : ℝ) + ((6 : ℕ) : ℝ) / (12 : ℝ)))
+        (fun _ => clip ((0 : ℝ) / ((6 : ℕ) : ℝ))) (fun _ => clip ((0 : ℝ) / ((6 : ℕ) : ℝ))) = 0 := by
+      norm_num [sepVal, clip]
+    rwa [hv] at h
+  · have h := (noisy_tree_consistency γ₂ xor12 0 Fin.elim0
+      (((6 : ℕ) : ℝ) / (12 : ℝ) / (((6 : ℕ) : ℝ) / (12 : ℝ) + ((6 : ℕ) : ℝ) / (12 : ℝ)))
+      ![(0 : ℝ) / ((6 : ℕ) : ℝ), (0 : ℝ) / ((6 : ℕ) : ℝ)]
+      ![(0 : ℝ) / ((6 : ℕ) : ℝ), (0 : ℝ) / ((6 : ℕ) : ℝ)]
+      (fun i => by fin_cases i; exact hst00f.2.1; exact hst01f.2.1)
+      (fun i => by fin_cases i; exact hst00t.2.1; exact hst01t.2.1)
+      hfr0
+      (fun i => by fin_cases i; exact hst00f.2.2; exact hst01f.2.2)
+      (fun i => by fin_cases i; exact hst00t.2.2; exact hst01t.2.2) 0).1
+    have hv : sepVal γ₂
+        (((6 : ℕ) : ℝ) / (12 : ℝ) / (((6 : ℕ) : ℝ) / (12 : ℝ) + ((6 : ℕ) : ℝ) / (12 : ℝ)))
+        (1 - ((6 : ℕ) : ℝ) / (12 : ℝ) / (((6 : ℕ) : ℝ) / (12 : ℝ) + ((6 : ℕ) : ℝ) / (12 : ℝ)))
+        (fun i => clip ((![(0 : ℝ) / ((6 : ℕ) : ℝ), (0 : ℝ) / ((6 : ℕ) : ℝ)] : Fin 2 → ℝ) i))
+        (fun i => clip ((![(0 : ℝ) / ((6 : ℕ) : ℝ), (0 : ℝ) / ((6 : ℕ) : ℝ)] : Fin 2 → ℝ) i)) = 0 := by
+      norm_num [sepVal, Fin.sum_univ_two, clip]
+    rwa [hv] at h
+  · have h := (noisy_tree_consistency (fun _ : Fin 1 => (1 : ℝ)) xor12 1 ![false]
+      (((3 : ℕ) : ℝ) / (12 : ℝ) / (((3 : ℕ) : ℝ) / (12 : ℝ) + ((3 : ℕ) : ℝ) / (12 : ℝ)))
+      (fun _ => (-1 : ℝ) / ((3 : ℕ) : ℝ)) (fun _ => (1 : ℝ) / ((3 : ℕ) : ℝ))
+      (fun i => by fin_cases i; exact hst1ff.2.1) (fun i => by fin_cases i; exact hst1tf.2.1)
+      hfr1f (fun i => by fin_cases i; exact hst1ff.2.2) (fun i => by fin_cases i; exact hst1tf.2.2) 0).1
+    have hv : sepVal (fun _ : Fin 1 => (1 : ℝ))
+        (((3 : ℕ) : ℝ) / (12 : ℝ) / (((3 : ℕ) : ℝ) / (12 : ℝ) + ((3 : ℕ) : ℝ) / (12 : ℝ)))
+        (1 - ((3 : ℕ) : ℝ) / (12 : ℝ) / (((3 : ℕ) : ℝ) / (12 : ℝ) + ((3 : ℕ) : ℝ) / (12 : ℝ)))
+        (fun _ => clip ((-1 : ℝ) / ((3 : ℕ) : ℝ))) (fun _ => clip ((1 : ℝ) / ((3 : ℕ) : ℝ))) =
+        (1 / 32 : ℝ) := by
+      norm_num [sepVal, clip]
+    rwa [hv] at h
+  · have h := (noisy_tree_consistency (fun _ : Fin 1 => (1 : ℝ)) xor12 1 ![true]
+      (((3 : ℕ) : ℝ) / (12 : ℝ) / (((3 : ℕ) : ℝ) / (12 : ℝ) + ((3 : ℕ) : ℝ) / (12 : ℝ)))
+      (fun _ => (1 : ℝ) / ((3 : ℕ) : ℝ)) (fun _ => (-1 : ℝ) / ((3 : ℕ) : ℝ))
+      (fun i => by fin_cases i; exact hst1ft.2.1) (fun i => by fin_cases i; exact hst1tt.2.1)
+      hfr1t (fun i => by fin_cases i; exact hst1ft.2.2) (fun i => by fin_cases i; exact hst1tt.2.2) 0).1
+    have hv : sepVal (fun _ : Fin 1 => (1 : ℝ))
+        (((3 : ℕ) : ℝ) / (12 : ℝ) / (((3 : ℕ) : ℝ) / (12 : ℝ) + ((3 : ℕ) : ℝ) / (12 : ℝ)))
+        (1 - ((3 : ℕ) : ℝ) / (12 : ℝ) / (((3 : ℕ) : ℝ) / (12 : ℝ) + ((3 : ℕ) : ℝ) / (12 : ℝ)))
+        (fun _ => clip ((1 : ℝ) / ((3 : ℕ) : ℝ))) (fun _ => clip ((-1 : ℝ) / ((3 : ℕ) : ℝ))) =
+        (1 / 32 : ℝ) := by
+      norm_num [sepVal, clip]
+    rwa [hv] at h
+
+/-! ## Part 2: Autonomous physical phase-gap acquisition via `Spine.canonPhaseFlow` (`A_φ`)
+
+Instead of passing `arccos(gateAlign)` directly into `Spine.clr`, two unit oscillators
+with symmetric coupling `Kφ` and relative frequency detuning `Δω` evolve under
+`Spine.canonPhaseFlow` (`A_φ`), producing the Adler phase-gap dynamics
+`θ_{n+1} = θ_n + τ (Δω_n - 2 Kφ sin θ_n)`. The living Bessel CLR bond
+`k_{n+1} = k_n + Spine.clr η r⁻¹ θ_n k_n` reads the live evolving phase gap `θ_n`
+directly. Honest scope: `dynDetune` remains an explicit frequency transducer converting
+empirical surplus `v - c` into detuning `Δω`; unforced emergence of `Δω` from raw
+oscillator circuits without a transducer remains open. -/
+
+/-- Symmetric two-site coupling matrix of strength `Kφ` for a coupled phase pair. -/
+def symmPair (Kφ : NNReal) : Coupling (Fin 2) :=
+  fun i j => if i = j then 0 else Kφ
+
+/-- **Rooting Adler phase locking on the Spine (`A_φ`).** The phase-difference drift
+of two unit-amplitude oscillators coupled symmetrically by `Kφ` with detuning
+`![0, Δω]` under `Spine.canonPhaseFlow` equals `Δω - 2 Kφ sin(φ₁ - φ₀)`. -/
+theorem adler_on_spine (Kφ : NNReal) (Δω φ₀ φ₁ : ℝ) :
+    Spine.canonPhaseFlow (symmPair Kφ) ![0, Δω] 0 (Spine.unitState ![φ₀, φ₁]) 1 -
+    Spine.canonPhaseFlow (symmPair Kφ) ![0, Δω] 0 (Spine.unitState ![φ₀, φ₁]) 0 =
+      Δω - 2 * (Kφ : ℝ) * Real.sin (φ₁ - φ₀) := by
+  unfold Spine.canonPhaseFlow Spine.unitState Spine.Kr symmPair
+  simp only [Fin.sum_univ_two, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Pi.zero_apply, ↓reduceIte, zero_add, add_zero, NNReal.coe_zero, NNReal.coe_one,
+    mul_one, Fin.one_eq_zero_iff, Fin.zero_eq_one_iff, Nat.reduceEqDiff,
+    ← Real.Angle.coe_sub, Real.Angle.sin_coe, sub_self, Real.sin_zero, mul_zero]
+  rw [show φ₀ - φ₁ = -(φ₁ - φ₀) by ring, Real.sin_neg]
+  ring
+
+/-- Single discrete Euler step of the Adler phase-gap dynamics `A_φ`. -/
+def adlerStep (τ Kφ Δω θ : ℝ) : ℝ :=
+  θ + τ * (Δω - 2 * Kφ * Real.sin θ)
+
+/-- Iterated Adler phase-gap trajectory driven by a time-varying detuning stream `Δω`. -/
+def adlerTraj (τ Kφ : ℝ) (Δω : ℕ → ℝ) (θ₀ : ℝ) : ℕ → ℝ
+  | 0 => θ₀
+  | n + 1 => adlerStep τ Kφ (Δω n) (adlerTraj τ Kφ Δω θ₀ n)
+
+/-- Target alignment clamped inside `[2/r, 1]` (strictly positive and containing the
+critical CLR alignment `4/r` in its interior whenever `r > 4`). -/
+def dynAlign (r β c v : ℝ) : ℝ :=
+  min 1 (max (2 / r) (4 / r + β * (v - c)))
+
+/-- Explicit frequency-detuning transducer `Δω = 2 Kφ √(1 - a²)` corresponding to
+target alignment `a = dynAlign r β c v`. -/
+def dynDetune (Kφ r β c v : ℝ) : ℝ :=
+  2 * Kφ * Real.sqrt (1 - (dynAlign r β c v) ^ 2)
+
+private lemma dynAlign_bounds {r : ℝ} (hr4 : 4 < r) (β c v : ℝ) :
+    2 / r ≤ dynAlign r β c v ∧ dynAlign r β c v ≤ 1 := by
+  have hr : 0 < r := by linarith
+  have h2r : 2 / r ≤ 1 := (div_le_one hr).mpr (by linarith)
+  unfold dynAlign
+  exact ⟨le_min h2r (le_max_left _ _), min_le_left _ _⟩
+
+private lemma arccos_le_arccos_of_le {x y : ℝ} (hx : -1 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
+    Real.arccos y ≤ Real.arccos x := by
+  rcases eq_or_lt_of_le hxy with rfl | hlt
+  · exact le_rfl
+  · exact (Real.strictAntiOn_arccos ⟨hx, hxy.trans hy⟩ ⟨hx.trans hxy, hy⟩ hlt).le
+
+/-- **Uniform invariance and geometric contraction of Adler phase locking.** For `r > 4`,
+`0 < 2 Kφ τ ≤ 1`, and any target alignment `a ∈ [2/r, 1]`, the discrete Adler step maps
+the locking basin `[0, arccos(2/r)]` into itself and contracts distance to `arccos a`
+by at least `1 - 4 Kφ τ / r`. -/
+theorem adler_invariant_and_contraction {r Kφ τ a θ : ℝ} (hr4 : 4 < r)
+    (hK : 0 < Kφ) (hτ : 0 < τ) (hstep : 2 * Kφ * τ ≤ 1)
+    (ha0 : 2 / r ≤ a) (ha1 : a ≤ 1)
+    (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ Real.arccos (2 / r)) :
+    let Δω := 2 * Kφ * Real.sqrt (1 - a ^ 2)
+    let θStar := Real.arccos a
+    let θ' := adlerStep τ Kφ Δω θ
+    0 ≤ θ' ∧ θ' ≤ Real.arccos (2 / r) ∧
+    |θ' - θStar| ≤ (1 - 4 * Kφ * τ / r) * |θ - θStar| := by
+  dsimp only
+  have hr : 0 < r := by linarith
+  have h2r_pos : 0 < 2 / r := by positivity
+  have h2r_le1 : 2 / r ≤ 1 := (div_le_one hr).mpr (by linarith)
+  have hθStar0 : 0 ≤ Real.arccos a := Real.arccos_nonneg a
+  have hθStar_le : Real.arccos a ≤ Real.arccos (2 / r) :=
+    arccos_le_arccos_of_le (by linarith) ha0 ha1
+  have hmax_le_pi : Real.arccos (2 / r) ≤ Real.pi := Real.arccos_le_pi _
+  have hΔ : 2 * Kφ * Real.sqrt (1 - a ^ 2) = 2 * Kφ * Real.sin (Real.arccos a) := by
+    rw [Real.sin_arccos]
+  have hmvt : ∀ u v : ℝ, 0 ≤ u → u ≤ v → v ≤ Real.arccos (2 / r) →
+      (2 / r) * (v - u) ≤ Real.sin v - Real.sin u ∧ Real.sin v - Real.sin u ≤ v - u := by
+    intro u v hu huv hv
+    rcases eq_or_lt_of_le huv with rfl | hlt
+    · simp
+    · obtain ⟨ξ, ⟨hξu, hξv⟩, hslope⟩ := exists_deriv_eq_slope Real.sin hlt
+        Real.continuous_sin.continuousOn
+        (fun x _ => (Real.hasDerivAt_sin x).differentiableAt.differentiableWithinAt)
+      rw [Real.deriv_sin] at hslope
+      have hdiff : Real.sin v - Real.sin u = Real.cos ξ * (v - u) := by
+        have hne : v - u ≠ 0 := by linarith
+        field_simp [hne] at hslope
+        linarith
+      have hcos_lo : 2 / r ≤ Real.cos ξ := by
+        have hcos_le : Real.cos (Real.arccos (2 / r)) ≤ Real.cos ξ :=
+          Real.cos_le_cos_of_nonneg_of_le_pi (by linarith) hmax_le_pi (by linarith)
+        rwa [Real.cos_arccos (by linarith) h2r_le1] at hcos_le
+      have hcos_hi : Real.cos ξ ≤ 1 := Real.cos_le_one ξ
+      rw [hdiff]
+      exact ⟨by nlinarith, by nlinarith⟩
+  have hrew : adlerStep τ Kφ (2 * Kφ * Real.sqrt (1 - a ^ 2)) θ - Real.arccos a =
+      (θ - Real.arccos a) - 2 * Kφ * τ * (Real.sin θ - Real.sin (Real.arccos a)) := by
+    unfold adlerStep; rw [hΔ]; ring
+  have h2k_pos : 0 < 2 * Kφ * τ := by positivity
+  rcases le_total (Real.arccos a) θ with hge | hle
+  · obtain ⟨hlo, hhi⟩ := hmvt (Real.arccos a) θ hθStar0 hge hθ1
+    have hsin_nn : 0 ≤ Real.sin θ - Real.sin (Real.arccos a) :=
+      le_trans (mul_nonneg h2r_pos.le (sub_nonneg.mpr hge)) hlo
+    have hmul_hi : 2 * Kφ * τ * (Real.sin θ - Real.sin (Real.arccos a)) ≤ θ - Real.arccos a := by
+      simpa only [one_mul] using mul_le_mul hstep hhi hsin_nn zero_le_one
+    have hdiff_nn : 0 ≤ adlerStep τ Kφ (2 * Kφ * Real.sqrt (1 - a ^ 2)) θ - Real.arccos a := by
+      rw [hrew]; linarith
+    have hdiff_le : adlerStep τ Kφ (2 * Kφ * Real.sqrt (1 - a ^ 2)) θ - Real.arccos a ≤
+        (1 - 4 * Kφ * τ / r) * (θ - Real.arccos a) := by
+      rw [hrew]
+      have hmul := mul_le_mul_of_nonneg_left hlo h2k_pos.le
+      have hident : (1 - 4 * Kφ * τ / r) * (θ - Real.arccos a) =
+          (θ - Real.arccos a) - 2 * Kφ * τ * ((2 / r) * (θ - Real.arccos a)) := by ring
+      linarith
+    have hstep_le_θ : adlerStep τ Kφ (2 * Kφ * Real.sqrt (1 - a ^ 2)) θ ≤ θ := by
+      have : 0 ≤ 2 * Kφ * τ * (Real.sin θ - Real.sin (Real.arccos a)) :=
+        mul_nonneg h2k_pos.le hsin_nn
+      linarith [hrew]
+    refine ⟨by linarith, by linarith, ?_⟩
+    rw [abs_of_nonneg hdiff_nn, abs_of_nonneg (sub_nonneg.mpr hge)]
+    exact hdiff_le
+  · obtain ⟨hlo, hhi⟩ := hmvt θ (Real.arccos a) hθ0 hle hθStar_le
+    have hsin_nn : 0 ≤ Real.sin (Real.arccos a) - Real.sin θ :=
+      le_trans (mul_nonneg h2r_pos.le (sub_nonneg.mpr hle)) hlo
+    have hmul_hi : 2 * Kφ * τ * (Real.sin (Real.arccos a) - Real.sin θ) ≤ Real.arccos a - θ := by
+      simpa only [one_mul] using mul_le_mul hstep hhi hsin_nn zero_le_one
+    have hrew' : Real.arccos a - adlerStep τ Kφ (2 * Kφ * Real.sqrt (1 - a ^ 2)) θ =
+        (Real.arccos a - θ) - 2 * Kφ * τ * (Real.sin (Real.arccos a) - Real.sin θ) := by
+      linarith [hrew]
+    have hdiff_nn : 0 ≤ Real.arccos a - adlerStep τ Kφ (2 * Kφ * Real.sqrt (1 - a ^ 2)) θ := by
+      rw [hrew']; linarith
+    have hdiff_le : Real.arccos a - adlerStep τ Kφ (2 * Kφ * Real.sqrt (1 - a ^ 2)) θ ≤
+        (1 - 4 * Kφ * τ / r) * (Real.arccos a - θ) := by
+      rw [hrew']
+      have hmul := mul_le_mul_of_nonneg_left hlo h2k_pos.le
+      have hident : (1 - 4 * Kφ * τ / r) * (Real.arccos a - θ) =
+          (Real.arccos a - θ) - 2 * Kφ * τ * ((2 / r) * (Real.arccos a - θ)) := by ring
+      linarith
+    have hθ_le_step : θ ≤ adlerStep τ Kφ (2 * Kφ * Real.sqrt (1 - a ^ 2)) θ := by
+      have : 0 ≤ 2 * Kφ * τ * (Real.sin (Real.arccos a) - Real.sin θ) :=
+        mul_nonneg h2k_pos.le hsin_nn
+      linarith [hrew']
+    refine ⟨by linarith, by linarith, ?_⟩
+    rw [abs_sub_comm, abs_of_nonneg hdiff_nn, abs_sub_comm θ (Real.arccos a),
+      abs_of_nonneg (sub_nonneg.mpr hle)]
+    exact hdiff_le
+
+/-- **Autonomous Adler phase locking under time-varying empirical valuation.** From ANY
+initial phase gap `θ₀ ∈ [0, arccos(2/r)]`, whenever the surplus stream `v n → V`, the
+discrete `Spine.canonPhaseFlow` trajectory remains inside `[0, arccos(2/r)]`, locks to
+`arccos(dynAlign r β c V)`, and its cosine converges to `dynAlign r β c V`. -/
+theorem adler_locks {r Kφ τ β c V θ₀ : ℝ} (hr4 : 4 < r)
+    (hK : 0 < Kφ) (hτ : 0 < τ) (hstep : 2 * Kφ * τ ≤ 1)
+    (hθ₀0 : 0 ≤ θ₀) (hθ₀1 : θ₀ ≤ Real.arccos (2 / r))
+    {v : ℕ → ℝ} (hv : Tendsto v atTop (𝓝 V)) :
+    let θ := adlerTraj τ Kφ (fun n => dynDetune Kφ r β c (v n)) θ₀
+    (∀ n, 0 ≤ θ n ∧ θ n ≤ Real.arccos (2 / r) ∧ 2 / r ≤ Real.cos (θ n)) ∧
+    Tendsto θ atTop (𝓝 (Real.arccos (dynAlign r β c V))) ∧
+    Tendsto (fun n => Real.cos (θ n)) atTop (𝓝 (dynAlign r β c V)) := by
+  dsimp only
+  have hr : 0 < r := by linarith
+  have h2r_pos : 0 < 2 / r := by positivity
+  have h2r_le1 : 2 / r ≤ 1 := (div_le_one hr).mpr (by linarith)
+  let θ := adlerTraj τ Kφ (fun n => dynDetune Kφ r β c (v n)) θ₀
+  have hinv : ∀ n, 0 ≤ θ n ∧ θ n ≤ Real.arccos (2 / r) := by
+    intro n
+    induction n with
+    | zero => exact ⟨hθ₀0, hθ₀1⟩
+    | succ n ih =>
+      have ha := dynAlign_bounds hr4 β c (v n)
+      have hc := adler_invariant_and_contraction hr4 hK hτ hstep ha.1 ha.2 ih.1 ih.2
+      exact ⟨hc.1, hc.2.1⟩
+  have hcos_lb : ∀ n, 2 / r ≤ Real.cos (θ n) := by
+    intro n
+    have hle := Real.cos_le_cos_of_nonneg_of_le_pi (hinv n).1 (Real.arccos_le_pi _) (hinv n).2
+    rwa [Real.cos_arccos (by linarith) h2r_le1] at hle
+  let q : ℝ := 1 - 4 * Kφ * τ / r
+  have hq_lt1 : q < 1 := by
+    unfold q; linarith [show 0 < 4 * Kφ * τ / r by positivity]
+  have hq_nn : 0 ≤ q := by
+    unfold q
+    have h4 : 4 * Kφ * τ / r ≤ 2 / r := by
+      have : 4 * Kφ * τ ≤ 2 := by linarith
+      exact div_le_div_of_nonneg_right this hr.le
+    linarith
+  have halign_cont : Continuous (dynAlign r β c) := by unfold dynAlign; fun_prop
+  have htarget_lim : Tendsto (fun n => Real.arccos (dynAlign r β c (v n))) atTop
+      (𝓝 (Real.arccos (dynAlign r β c V))) :=
+    (Real.continuous_arccos.comp halign_cont).tendsto V |>.comp hv
+  have hθ_lim : Tendsto θ atTop (𝓝 (Real.arccos (dynAlign r β c V))) := by
+    let θStar := Real.arccos (dynAlign r β c V)
+    have h1mq : 0 < 1 - q := by linarith
+    refine Metric.tendsto_nhds.mpr fun ε hε => ?_
+    let δ := (1 - q) * (ε / 2) / (1 + q)
+    have hδpos : 0 < δ := by unfold δ; positivity
+    obtain ⟨N, hN⟩ := eventually_atTop.1 (Metric.tendsto_nhds.mp htarget_lim δ hδpos)
+    have hstep_err : ∀ n ≥ N, |θ (n + 1) - θStar| ≤ q * |θ n - θStar| + (1 - q) * (ε / 2) := by
+      intro n hn
+      have ha := dynAlign_bounds hr4 β c (v n)
+      have hc := (adler_invariant_and_contraction hr4 hK hτ hstep ha.1 ha.2 (hinv n).1 (hinv n).2).2.2
+      let tn := Real.arccos (dynAlign r β c (v n))
+      change |θ (n + 1) - tn| ≤ q * |θ n - tn| at hc
+      have htn : |tn - θStar| < δ := by simpa [Real.dist_eq, tn, θStar] using hN n hn
+      have htri1 : |θ (n + 1) - θStar| ≤ |θ (n + 1) - tn| + |tn - θStar| := by
+        simpa [sub_add_sub_cancel] using abs_add_le (θ (n + 1) - tn) (tn - θStar)
+      have htri2 : |θ n - tn| ≤ |θ n - θStar| + |tn - θStar| := by
+        have := abs_add_le (θ n - θStar) (θStar - tn)
+        rw [sub_add_sub_cancel, abs_sub_comm θStar tn] at this
+        exact this
+      have hmul : q * |θ n - tn| ≤ q * |θ n - θStar| + q * |tn - θStar| := by
+        nlinarith [mul_le_mul_of_nonneg_left htri2 hq_nn]
+      have hbound_δ : (1 + q) * |tn - θStar| ≤ (1 - q) * (ε / 2) := by
+        have h1q : 0 < 1 + q := by linarith
+        have hle : |tn - θStar| ≤ δ := htn.le
+        have hmul' := mul_le_mul_of_nonneg_left hle h1q.le
+        have hcancel : (1 + q) * δ = (1 - q) * (ε / 2) := by
+          unfold δ; field_simp [h1q.ne']
+        linarith
+      linarith
+    have htail : ∀ m, |θ (N + m) - θStar| ≤ q ^ m * |θ N - θStar| + ε / 2 := by
+      intro m
+      induction m with
+      | zero => simp; linarith
+      | succ m ih =>
+        rw [Nat.add_succ, pow_succ', mul_assoc]
+        have h1 := hstep_err (N + m) (Nat.le_add_right N m)
+        have h2 := mul_le_mul_of_nonneg_left ih hq_nn
+        linarith
+    have hdec := (tendsto_pow_atTop_nhds_zero_of_lt_one hq_nn hq_lt1).mul_const |θ N - θStar|
+    rw [zero_mul] at hdec
+    obtain ⟨M, hM⟩ := eventually_atTop.1 (hdec.eventually (gt_mem_nhds (half_pos hε)))
+    refine eventually_atTop.2 ⟨N + M, fun n hn => ?_⟩
+    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le (show N ≤ n by omega)
+    rw [Real.dist_eq]
+    have hsmall : q ^ m * |θ N - θStar| < ε / 2 := hM m (by omega)
+    linarith [htail m]
+  have hcos_lim : Tendsto (fun n => Real.cos (θ n)) atTop (𝓝 (dynAlign r β c V)) := by
+    have ha := dynAlign_bounds hr4 β c V
+    have h := (Real.continuous_cos.tendsto _).comp hθ_lim
+    simpa only [Function.comp_def, Real.cos_arccos (by linarith) ha.2] using h
+  exact ⟨fun n => ⟨(hinv n).1, (hinv n).2, hcos_lb n⟩, hθ_lim, hcos_lim⟩
+
+/-- **Adler phase-slip failure control (`Δω > 2 Kφ`, `Kφ ≥ 0`).** When frequency detuning
+exceeds the locking bandwidth `2 Kφ`, the discrete phase gap slips monotonically to `+∞`
+from every initial phase `θ₀`. -/
+theorem adler_unlocked_drift {τ Kφ Δω : ℝ} (hτ : 0 < τ) (hK : 0 ≤ Kφ) (hslip : 2 * Kφ < Δω) (θ₀ : ℝ) :
+    (∀ n : ℕ, θ₀ + (n : ℝ) * (τ * (Δω - 2 * Kφ)) ≤ adlerTraj τ Kφ (fun _ => Δω) θ₀ n) ∧
+    Tendsto (adlerTraj τ Kφ (fun _ => Δω) θ₀) atTop atTop := by
+  have hstep_inc : ∀ θ, θ + τ * (Δω - 2 * Kφ) ≤ adlerStep τ Kφ Δω θ := by
+    intro θ
+    unfold adlerStep
+    have h1 : 2 * Kφ * Real.sin θ ≤ 2 * Kφ := by
+      have := mul_le_mul_of_nonneg_left (Real.sin_le_one θ) (show 0 ≤ 2 * Kφ by linarith)
+      linarith
+    have h2 : τ * (Δω - 2 * Kφ) ≤ τ * (Δω - 2 * Kφ * Real.sin θ) :=
+      mul_le_mul_of_nonneg_left (by linarith) hτ.le
+    linarith
+  have hlin : ∀ n : ℕ, θ₀ + (n : ℝ) * (τ * (Δω - 2 * Kφ)) ≤ adlerTraj τ Kφ (fun _ => Δω) θ₀ n := by
+    intro n
+    induction n with
+    | zero => simp [adlerTraj]
+    | succ n ih =>
+      rw [adlerTraj, Nat.cast_add, Nat.cast_one]
+      have h1 := hstep_inc (adlerTraj τ Kφ (fun _ => Δω) θ₀ n)
+      linarith
+  refine ⟨hlin, tendsto_atTop_mono hlin ?_⟩
+  have hpos : 0 < τ * (Δω - 2 * Kφ) := by nlinarith
+  exact tendsto_atTop_add_const_left atTop θ₀ (tendsto_natCast_atTop_atTop.atTop_mul_const hpos)
+
+/-- **Anti-aligned unstable equilibrium control (`θ_u = π - arccos a`).** Even when
+the target alignment `a ∈ [2/r, 1]` is supercritical (`a > 4/r`), the anti-aligned
+angle `π - arccos a` is a fixed point of `adlerStep` with negative alignment `cos θ_u = -a < 0`,
+causing `Spine.clr` to strictly drain any positive bond (`Spine.clr η r⁻¹ θ_u k < 0`). -/
+theorem adler_unstable_equilibrium {r Kφ τ η a k : ℝ} (hr4 : 4 < r)
+    (ha0 : 2 / r ≤ a) (ha1 : a ≤ 1) (hη : 0 < η) (hk : 0 < k) :
+    let θu := Real.pi - Real.arccos a
+    adlerStep τ Kφ (2 * Kφ * Real.sqrt (1 - a ^ 2)) θu = θu ∧
+    Real.cos θu = -a ∧
+    Spine.clr η r⁻¹ θu k < 0 := by
+  dsimp only
+  have hr : 0 < r := by linarith
+  have ha_pos : 0 < a := lt_of_lt_of_le (by positivity) ha0
+  have hsin : Real.sin (Real.pi - Real.arccos a) = Real.sqrt (1 - a ^ 2) := by
+    rw [Real.sin_pi_sub, Real.sin_arccos]
+  have hcos : Real.cos (Real.pi - Real.arccos a) = -a := by
+    rw [Real.cos_pi_sub, Real.cos_arccos (by linarith) ha1]
+  refine ⟨by unfold adlerStep; rw [hsin]; ring, hcos, ?_⟩
+  unfold Spine.clr
+  rw [hcos]
+  have hRpos : 0 < Bessel.R0 k := div_pos (Bessel.I1_pos k hk) (Bessel.I0_pos k)
+  have hneg : Bessel.R0 k * (-a) - 2 * r⁻¹ * k < 0 := by
+    have h1 : 0 < Bessel.R0 k * a := mul_pos hRpos ha_pos
+    have h2 : 0 < 2 * r⁻¹ * k := by positivity
+    linarith
+  exact mul_neg_of_pos_of_neg hη hneg
+
+/-- Single-bond Bessel CLR trajectory driven directly by a live phase-gap sequence `θ`. -/
+def clrCosTraj (η r : ℝ) (θ : ℕ → ℝ) (k₀ : ℝ) : ℕ → ℝ
+  | 0 => k₀
+  | n + 1 => clrCosTraj η r θ k₀ n + Spine.clr η r⁻¹ (θ n) (clrCosTraj η r θ k₀ n)
+
+/-- Explicit supercritical persistence floor `√(2δ/(4+δ))` for a live cosine limit `aLim > 4/r`,
+using half the margin `δ = (r * aLim - 4) / 2` so strict inequality holds even when `aLim = 1`. -/
+def cosFloor (r aLim : ℝ) : ℝ :=
+  let δ := (r * aLim - 4) / 2
+  Real.sqrt (2 * δ / (4 + δ))
+
+/-- **General live-phase Bessel CLR dichotomy.** For any live phase trajectory `θ` with
+nonnegative cosine `0 ≤ cos(θ n)` converging to `aLim`:
+1. Under `0 < η`, `2η < r`, `k₀ > 0`, the bond remains strictly inside `(0, max k₀ (r/2)]`.
+2. Subcritical (`aLim < 4/r`): the bond dissolves geometrically to `0`.
+3. Supercritical (`4 < r` and `4/r < aLim`): the bond ignites in finite time above
+   `cosFloor r aLim > 0` and persists inside `[cosFloor r aLim, max k₀ (r/2)]` forever. -/
+theorem clr_cos_dynamics {η r k₀ aLim : ℝ} (hη : 0 < η) (hcfl : 2 * η < r) (hk₀ : 0 < k₀)
+    {θ : ℕ → ℝ} (hcos_nn : ∀ n, 0 ≤ Real.cos (θ n))
+    (hcos_lim : Tendsto (fun n => Real.cos (θ n)) atTop (𝓝 aLim)) :
+    (∀ n, 0 < clrCosTraj η r θ k₀ n ∧ clrCosTraj η r θ k₀ n ≤ max k₀ (r / 2)) ∧
+    (aLim < 4 / r → Tendsto (clrCosTraj η r θ k₀) atTop (𝓝 0)) ∧
+    (4 < r → 4 / r < aLim →
+      0 < cosFloor r aLim ∧ ∀ᶠ n in atTop,
+        cosFloor r aLim ≤ clrCosTraj η r θ k₀ n ∧
+        clrCosTraj η r θ k₀ n ≤ max k₀ (r / 2)) := by
+  have hr : 0 < r := by linarith
+  have h1m : 0 < 1 - 2 * η / r := by rw [sub_pos, div_lt_one hr]; linarith
+  have hstep_eq : ∀ n k, k + Spine.clr η r⁻¹ (θ n) k =
+      (1 - 2 * η / r) * k + η * Real.cos (θ n) * Bessel.R0 k := by
+    intro n k; unfold Spine.clr; field_simp [hr.ne']; ring
+  have hinv : ∀ n, 0 < clrCosTraj η r θ k₀ n ∧ clrCosTraj η r θ k₀ n ≤ max k₀ (r / 2) := by
+    intro n
+    induction n with
+    | zero => exact ⟨hk₀, le_max_left _ _⟩
+    | succ n ih =>
+      rw [clrCosTraj, hstep_eq]
+      have hRpos : 0 < Bessel.R0 (clrCosTraj η r θ k₀ n) :=
+        div_pos (Bessel.I1_pos _ ih.1) (Bessel.I0_pos _)
+      have hRle1 : Bessel.R0 (clrCosTraj η r θ k₀ n) ≤ 1 := (R0_lt_one _).le
+      have hc0 := hcos_nn n
+      have hc1 : Real.cos (θ n) ≤ 1 := Real.cos_le_one _
+      constructor
+      · have : 0 ≤ η * Real.cos (θ n) * Bessel.R0 (clrCosTraj η r θ k₀ n) := by positivity
+        nlinarith
+      · have hprod : η * Real.cos (θ n) * Bessel.R0 (clrCosTraj η r θ k₀ n) ≤ η := by
+          have h1 : Real.cos (θ n) * Bessel.R0 (clrCosTraj η r θ k₀ n) ≤ 1 := by nlinarith
+          nlinarith
+        have hM : r / 2 ≤ max k₀ (r / 2) := le_max_right _ _
+        have hlin : (1 - 2 * η / r) * max k₀ (r / 2) + η ≤ max k₀ (r / 2) := by
+          have : η ≤ (2 * η / r) * max k₀ (r / 2) := by
+            have heq : (2 * η / r) * (r / 2) = η := by field_simp [hr.ne']
+            nlinarith [mul_le_mul_of_nonneg_left hM (show 0 ≤ 2 * η / r by positivity)]
+          linarith
+        nlinarith [mul_le_mul_of_nonneg_left ih.2 h1m.le]
+  refine ⟨hinv, fun hsub => ?_, fun hr4 hsup => ?_⟩
+  · let a_hi := (aLim + 4 / r) / 2
+    have hlt_a : aLim < a_hi := by unfold a_hi; linarith
+    have hhi_lt : a_hi < 4 / r := by unfold a_hi; linarith
+    obtain ⟨N, hN⟩ := eventually_atTop.1 (hcos_lim.eventually (gt_mem_nhds hlt_a))
+    let ρ := 1 - η * (2 / r - a_hi / 2)
+    have hhalf4 : 2 / r = (4 / r) / 2 := by ring
+    have hρ_lt1 : ρ < 1 := by unfold ρ; nlinarith [show 0 < 2 / r - a_hi / 2 by linarith]
+    have hρ_nn : 0 ≤ ρ := by
+      have ha_nn : 0 ≤ aLim := ge_of_tendsto' hcos_lim hcos_nn
+      have h2r : 2 * η / r < 1 := (div_lt_one hr).mpr hcfl
+      have ha_hi_pos : 0 < a_hi := by unfold a_hi; positivity
+      have hrew_ρ : ρ = 1 - 2 * η / r + η * a_hi / 2 := by unfold ρ; ring
+      nlinarith
+    have hstep : ∀ n ≥ N, clrCosTraj η r θ k₀ (n + 1) ≤ ρ * clrCosTraj η r θ k₀ n := by
+      intro n hn
+      rw [clrCosTraj, hstep_eq]
+      have hkn := (hinv n).1
+      have hR := (SettledLattice.R0_lt_half hkn).le
+      have hcos_lt := (hN n hn).le
+      have h1 : Real.cos (θ n) * Bessel.R0 (clrCosTraj η r θ k₀ n) ≤
+          a_hi * (clrCosTraj η r θ k₀ n / 2) :=
+        mul_le_mul hcos_lt hR (div_pos (Bessel.I1_pos _ hkn) (Bessel.I0_pos _)).le
+          (le_trans (hcos_nn n) hcos_lt)
+      have hrew : (1 - 2 * η / r) * clrCosTraj η r θ k₀ n +
+          η * (a_hi * (clrCosTraj η r θ k₀ n / 2)) = ρ * clrCosTraj η r θ k₀ n := by
+        unfold ρ; field_simp [hr.ne']; ring
+      nlinarith [mul_le_mul_of_nonneg_left h1 hη.le]
+    have hdec : ∀ m, clrCosTraj η r θ k₀ (N + m) ≤ ρ ^ m * clrCosTraj η r θ k₀ N := by
+      intro m
+      induction m with
+      | zero => simp
+      | succ m ih =>
+        rw [Nat.add_succ, pow_succ', mul_assoc]
+        exact (hstep (N + m) (Nat.le_add_right N m)).trans (mul_le_mul_of_nonneg_left ih hρ_nn)
+    have hzero : Tendsto (fun m => ρ ^ m * clrCosTraj η r θ k₀ N) atTop (𝓝 0) := by
+      simpa only [zero_mul] using
+        (tendsto_pow_atTop_nhds_zero_of_lt_one hρ_nn hρ_lt1).mul_const _
+    rw [← tendsto_add_atTop_iff_nat N]
+    refine squeeze_zero (fun m => (hinv (m + N)).1.le)
+      (fun m => by simpa only [Nat.add_comm N m] using hdec m) hzero
+  · let δ := (r * aLim - 4) / 2
+    have hδ_pos : 0 < δ := by
+      unfold δ; have := (div_lt_iff₀ hr).mp hsup; linarith
+    have hal_lt : (4 + δ) / r < aLim := by
+      have h4 : 4 < r * aLim := by have := (div_lt_iff₀ hr).mp hsup; linarith [mul_comm aLim r]
+      rw [div_lt_iff₀ hr]; unfold δ; linarith [mul_comm aLim r]
+    have hkStar_sq : cosFloor r aLim ^ 2 = 2 * δ / (4 + δ) := by
+      unfold cosFloor; dsimp only; exact Real.sq_sqrt (by positivity)
+    have hkStar_pos : 0 < cosFloor r aLim := by
+      unfold cosFloor; dsimp only; exact Real.sqrt_pos.mpr (by positivity)
+    obtain ⟨N, hN⟩ := eventually_atTop.1 (hcos_lim.eventually (lt_mem_nhds hal_lt))
+    let g := 1 + η * δ / (4 * r)
+    have hg_gt1 : 1 < g := by unfold g; linarith [show 0 < η * δ / (4 * r) by positivity]
+    have hg_pos : 0 < g := by linarith
+    have hgrow : ∀ n ≥ N, ∀ k, 0 < k → k ≤ cosFloor r aLim →
+        g * k ≤ k + Spine.clr η r⁻¹ (θ n) k := by
+      intro n hn k hk hkle
+      rw [hstep_eq]
+      have hscha : k * (1 - Bessel.R0 k ^ 2) < 2 * Bessel.R0 k := Bessel.scha_sharp k hk
+      have hRhalf : Bessel.R0 k < k / 2 := SettledLattice.R0_lt_half hk
+      have hRpos : 0 < Bessel.R0 k := div_pos (Bessel.I1_pos k hk) (Bessel.I0_pos k)
+      have hRsq : Bessel.R0 k ^ 2 ≤ cosFloor r aLim ^ 2 / 4 := by
+        have : Bessel.R0 k ^ 2 ≤ (k / 2) ^ 2 := by nlinarith
+        have : (k / 2) ^ 2 ≤ (cosFloor r aLim / 2) ^ 2 := by nlinarith
+        linarith
+      have hRlb : k / 2 * (1 - cosFloor r aLim ^ 2 / 4) ≤ Bessel.R0 k := by nlinarith
+      have hfac : 0 ≤ 1 - cosFloor r aLim ^ 2 / 4 := by
+        rw [hkStar_sq]
+        have : 2 * δ / (4 + δ) < 2 := by rw [div_lt_iff₀ (by linarith)]; linarith
+        linarith
+      have h1 : η * ((4 + δ) / r) * (k / 2 * (1 - cosFloor r aLim ^ 2 / 4)) ≤
+          η * Real.cos (θ n) * Bessel.R0 k := by
+        calc η * ((4 + δ) / r) * (k / 2 * (1 - cosFloor r aLim ^ 2 / 4))
+            ≤ η * ((4 + δ) / r) * Bessel.R0 k := mul_le_mul_of_nonneg_left hRlb (by positivity)
+          _ ≤ η * Real.cos (θ n) * Bessel.R0 k :=
+              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hN n hn).le hη.le) hRpos.le
+      have h2 : (1 - 2 * η / r) * k + η * ((4 + δ) / r) * (k / 2 * (1 - cosFloor r aLim ^ 2 / 4)) =
+          g * k := by
+        rw [hkStar_sq]; unfold g; field_simp [hr.ne', show (4 : ℝ) + δ ≠ 0 by linarith]; ring
+      linarith
+    have hkeep : ∀ n ≥ N, ∀ k, cosFloor r aLim ≤ k →
+        cosFloor r aLim ≤ k + Spine.clr η r⁻¹ (θ n) k := by
+      intro n hn k hge
+      have hmono : cosFloor r aLim + Spine.clr η r⁻¹ (θ n) (cosFloor r aLim) ≤
+          k + Spine.clr η r⁻¹ (θ n) k := by
+        rw [hstep_eq, hstep_eq]
+        have hRmono : Bessel.R0 (cosFloor r aLim) ≤ Bessel.R0 k :=
+          Bessel.R0_strictMonoOn.monotoneOn (Set.mem_Ici.mpr hkStar_pos.le)
+            (Set.mem_Ici.mpr (hkStar_pos.le.trans hge)) hge
+        nlinarith [mul_le_mul_of_nonneg_left hge h1m.le,
+          mul_le_mul_of_nonneg_left hRmono (mul_nonneg hη.le (hcos_nn n))]
+      have hup := hgrow n hn (cosFloor r aLim) hkStar_pos le_rfl
+      nlinarith
+    have hhit : ∃ M ≥ N, cosFloor r aLim ≤ clrCosTraj η r θ k₀ M := by
+      by_contra! hnever
+      have hgeom : ∀ m, g ^ m * clrCosTraj η r θ k₀ N ≤ clrCosTraj η r θ k₀ (N + m) := by
+        intro m
+        induction m with
+        | zero => simp
+        | succ m ih =>
+          rw [Nat.add_succ, pow_succ', mul_assoc]
+          change g * (g ^ m * clrCosTraj η r θ k₀ N) ≤
+            clrCosTraj η r θ k₀ (N + m) + Spine.clr η r⁻¹ (θ (N + m)) (clrCosTraj η r θ k₀ (N + m))
+          exact (mul_le_mul_of_nonneg_left ih hg_pos.le).trans
+            (hgrow (N + m) (Nat.le_add_right N m) _ (hinv (N + m)).1
+              (hnever (N + m) (Nat.le_add_right N m)).le)
+      obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt (cosFloor r aLim / clrCosTraj η r θ k₀ N) hg_gt1
+      have hbig : cosFloor r aLim < g ^ m * clrCosTraj η r θ k₀ N :=
+        (div_lt_iff₀ (hinv N).1).mp hm
+      linarith [hgeom m, hnever (N + m) (Nat.le_add_right N m)]
+    obtain ⟨M, hMN, hMk⟩ := hhit
+    have hstay : ∀ m, cosFloor r aLim ≤ clrCosTraj η r θ k₀ (M + m) := by
+      intro m
+      induction m with
+      | zero => simpa using hMk
+      | succ m ih =>
+        rw [Nat.add_succ, clrCosTraj]
+        exact hkeep (M + m) (by omega) _ ih
+    refine ⟨hkStar_pos, eventually_atTop.2 ⟨M, fun n hn => ?_⟩⟩
+    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
+    exact ⟨hstay m, (hinv (M + m)).2⟩
+
+/-- Joint coupled `(θ, k)` step: `θ` advances by Adler `Spine.canonPhaseFlow` (`A_φ`)
+and `k` advances by `Spine.clr` (`A_K`) evaluated at the live angle `θ` (no `arccos`
+inside the bond law). -/
+def coupledPhaseCLRStep (η r τ Kφ β c v : ℝ) (st : ℝ × ℝ) : ℝ × ℝ :=
+  (adlerStep τ Kφ (dynDetune Kφ r β c v) st.1, st.2 + Spine.clr η r⁻¹ st.1 st.2)
+
+/-- Iterated coupled `(θ_n, k_n)` living phase-and-bond trajectory. -/
+def coupledPhaseCLRTraj (η r τ Kφ β c : ℝ) (v : ℕ → ℝ) (θ₀ k₀ : ℝ) : ℕ → ℝ × ℝ
+  | 0 => (θ₀, k₀)
+  | n + 1 => coupledPhaseCLRStep η r τ Kφ β c (v n) (coupledPhaseCLRTraj η r τ Kφ β c v θ₀ k₀ n)
+
+/-- **Rooting the coupled two-layer `(A_φ, A_K)` step on the Spine.** For any nonnegative
+coupling `Kφ`, the phase increment equals `τ` times the `Spine.canonPhaseFlow` difference
+on `symmPair Kφ`, and the bond increment equals `Spine.clr` at the live phase gap `θ`. -/
+theorem coupled_phase_clr_on_spine (η r τ : ℝ) (Kφ : NNReal) (β c v φ₀ φ₁ k : ℝ) :
+    let st := coupledPhaseCLRStep η r τ (Kφ : ℝ) β c v (φ₁ - φ₀, k)
+    st.1 - (φ₁ - φ₀) = τ * (Spine.canonPhaseFlow (symmPair Kφ) ![0, dynDetune (Kφ : ℝ) r β c v]
+        0 (Spine.unitState ![φ₀, φ₁]) 1 -
+      Spine.canonPhaseFlow (symmPair Kφ) ![0, dynDetune (Kφ : ℝ) r β c v]
+        0 (Spine.unitState ![φ₀, φ₁]) 0) ∧
+    st.2 - k = Spine.clr η r⁻¹ (φ₁ - φ₀) k := by
+  dsimp only
+  unfold coupledPhaseCLRStep adlerStep
+  rw [adler_on_spine]
+  constructor <;> ring
+
+private lemma coupledPhaseCLRTraj_proj (η r τ Kφ β c : ℝ) (v : ℕ → ℝ) (θ₀ k₀ : ℝ) (n : ℕ) :
+    (coupledPhaseCLRTraj η r τ Kφ β c v θ₀ k₀ n).1 =
+      adlerTraj τ Kφ (fun m => dynDetune Kφ r β c (v m)) θ₀ n ∧
+    (coupledPhaseCLRTraj η r τ Kφ β c v θ₀ k₀ n).2 =
+      clrCosTraj η r (adlerTraj τ Kφ (fun m => dynDetune Kφ r β c (v m)) θ₀) k₀ n := by
+  induction n with
+  | zero => exact ⟨rfl, rfl⟩
+  | succ n ih =>
+    unfold coupledPhaseCLRTraj coupledPhaseCLRStep
+    rw [ih.1, ih.2]
+    exact ⟨rfl, rfl⟩
+
+/-- **Autonomous coupled `(A_φ, A_K)` gate bifurcation and tail recovery without reset.**
+Starting from ANY phase gap `θ₀ ∈ [0, arccos(2/r)]` (including misaligned `θ₀ = arccos(2/r)`
+below the CLR threshold) and ANY positive seed `k₀ > 0`, if the surplus tail `v (cut + n) → V`:
+1. The phase remains in `[0, arccos(2/r)]`, locks to `arccos(dynAlign r β c V)`, and `k_n ∈ (0, max k₀ (r/2)]`.
+2. Supercritical (`c < V`): the bond ignites in finite time above `cosFloor r (dynAlign r β c V) > 0`
+   and persists forever.
+3. Subcritical (`V < c`): the bond dissolves geometrically to `0`. -/
+theorem coupled_phase_clr_gate {η r τ Kφ β c k₀ θ₀ V : ℝ}
+    (hη : 0 < η) (hr4 : 4 < r) (hcfl : 2 * η < r) (hK : 0 < Kφ) (hτ : 0 < τ)
+    (hstep : 2 * Kφ * τ ≤ 1) (hβ : 0 < β) (hk₀ : 0 < k₀)
+    (hθ₀0 : 0 ≤ θ₀) (hθ₀1 : θ₀ ≤ Real.arccos (2 / r))
+    (v : ℕ → ℝ) (cut : ℕ) (htail : Tendsto (fun n => v (cut + n)) atTop (𝓝 V)) :
+    let tr := coupledPhaseCLRTraj η r τ Kφ β c v θ₀ k₀
+    (∀ n, 0 ≤ (tr n).1 ∧ (tr n).1 ≤ Real.arccos (2 / r) ∧
+      0 < (tr n).2 ∧ (tr n).2 ≤ max k₀ (r / 2)) ∧
+    Tendsto (fun n => (tr n).1) atTop (𝓝 (Real.arccos (dynAlign r β c V))) ∧
+    Tendsto (fun n => Real.cos (tr n).1) atTop (𝓝 (dynAlign r β c V)) ∧
+    (c < V → 0 < cosFloor r (dynAlign r β c V) ∧ ∀ᶠ n in atTop,
+      cosFloor r (dynAlign r β c V) ≤ (tr n).2 ∧ (tr n).2 ≤ max k₀ (r / 2)) ∧
+    (V < c → Tendsto (fun n => (tr n).2) atTop (𝓝 0)) := by
+  dsimp only
+  have hr : 0 < r := by linarith
+  have hv : Tendsto v atTop (𝓝 V) :=
+    (tendsto_add_atTop_iff_nat cut).mp (by simpa only [Nat.add_comm cut] using htail)
+  obtain ⟨hθ_inv, hθ_lim, hcos_lim⟩ := adler_locks hr4 hK hτ hstep hθ₀0 hθ₀1 hv
+  have hcos_nn : ∀ n, 0 ≤ Real.cos (adlerTraj τ Kφ (fun m => dynDetune Kφ r β c (v m)) θ₀ n) :=
+    fun n => le_trans (by positivity) (hθ_inv n).2.2
+  obtain ⟨hk_inv, hk_sub, hk_sup⟩ := clr_cos_dynamics hη hcfl hk₀ hcos_nn hcos_lim
+  simp only [coupledPhaseCLRTraj_proj]
+  refine ⟨fun n => ⟨(hθ_inv n).1, (hθ_inv n).2.1, (hk_inv n).1, (hk_inv n).2⟩,
+    hθ_lim, hcos_lim, fun hgt => ?_, fun hlt => ?_⟩
+  · have ha_gt : 4 / r < dynAlign r β c V := by
+      unfold dynAlign
+      refine lt_min ((div_lt_one hr).mpr hr4) (lt_max_of_lt_right ?_)
+      nlinarith
+    exact hk_sup hr4 ha_gt
+  · have ha_lt : dynAlign r β c V < 4 / r := by
+      unfold dynAlign
+      refine lt_of_le_of_lt (min_le_right _ _) (max_lt ?_ ?_)
+      · exact div_lt_div_of_pos_right (by norm_num) hr
+      · nlinarith
+    exact hk_sub ha_lt
+
+/-! ## Part 3: Physical multi-gate competitive budget mediation via shared-cost `Spine.clr`
+
+A finite family `E` of living candidate memory gates competes for scarce maintenance
+capacity solely through one shared `Spine.clr` maintenance rate
+`λ_shared(k) = lam₀ + μ ∑_e k_e`. At `μ = 0` (abundant budget, `0 < η`, `0 < lam₀ < 1/4`,
+`2 η lam₀ < 1`, nonnegative convergent cosines, positive seeds), every individually
+profitable gate (`4 lam₀ < c e`) ignites and coexists. At `μ > 0` (`0 < η ≤ 1`,
+`0 < lam₀ < 1/4`), positive seeds with `∑ k₀ ≤ compCap = (1/2 - 2 lam₀)/(2μ)` stay
+strictly positive inside `compCap`, and whenever convergent nonnegative cosines satisfy
+`4 lam₀ < c eStar` AND the strict Bessel curvature margin
+`∀ e ≠ eStar, c e < c eStar * (1 - compCap^2 / 4)`, every weaker rival (even if
+individually profitable) converges to `0` while `eStar` persists inside
+`[compWinFloor, compCap]` and reverses dominance without reset. Inside the excluded
+curvature band, strict-ranking coexistence can occur (`comp_near_tie_coexistence`). -/
+
+/-- Shared maintenance rate `lam₀ + μ ∑_e k_e` mediating physical competition across `E`. -/
+def sharedLambda {E : Type} [Fintype E] (lam₀ μ : ℝ) (k : E → ℝ) : ℝ :=
+  lam₀ + μ * ∑ e : E, k e
+
+/-- Exact invariant total-bond ceiling `(1/2 - 2lam₀) / (2μ)` under shared-cost `Spine.clr`. -/
+def compCap (lam₀ μ : ℝ) : ℝ := (1 / 2 - 2 * lam₀) / (2 * μ)
+
+/-- Explicit positive persistence floor for the winning bond under shared-cost `Spine.clr`. -/
+def compWinFloor (lam₀ μ cStar : ℝ) : ℝ := min 1 ((cStar - 4 * lam₀) / (1 + 16 * μ))
+
+/-- Single explicit Euler step of the shared-cost competitive `Spine.clr` family. -/
+def compStep {E : Type} [Fintype E] (η lam₀ μ : ℝ) (θ k : E → ℝ) (e : E) : ℝ :=
+  k e + Spine.clr η (sharedLambda lam₀ μ k) (θ e) (k e)
+
+/-- Iterated shared-cost competitive `Spine.clr` trajectory across `E`. -/
+def compTraj {E : Type} [Fintype E] (η lam₀ μ : ℝ) (θ : ℕ → E → ℝ) (k₀ : E → ℝ) : ℕ → E → ℝ
+  | 0 => k₀
+  | n + 1 => compStep η lam₀ μ (θ n) (compTraj η lam₀ μ θ k₀ n)
+
+/-- **Rooting multi-gate competition on the Spine (`A_K`).** Every candidate bond
+increment in `compStep` IS `Spine.clr` (`clrDrift`) at the shared maintenance cost
+`sharedLambda lam₀ μ k` and live angle `θ e`. -/
+theorem comp_is_spine_clr {E : Type} [Fintype E] (η lam₀ μ : ℝ) (θ k : E → ℝ) (e : E) :
+    compStep η lam₀ μ θ k e - k e = Spine.clr η (sharedLambda lam₀ μ k) (θ e) (k e) ∧
+    compStep η lam₀ μ θ k e - k e =
+      clrDrift η (1 / sharedLambda lam₀ μ k) (Real.cos (θ e)) (k e) := by
+  have h1 : compStep η lam₀ μ θ k e - k e = Spine.clr η (sharedLambda lam₀ μ k) (θ e) (k e) := by
+    unfold compStep; ring
+  exact ⟨h1, h1.trans (Spine.clr_eq_clrDrift _ _ _ _)⟩
+
+/-- **Global positive simplex invariance of shared-cost `Spine.clr`.** For ANY finite
+candidate family `E`, `0 < η < 2`, `0 < lam₀ < 1/4`, `0 < μ`, nonnegative cosines
+`0 ≤ cos(θ n e)`, and positive seeds summing to at most `compCap lam₀ μ`, every bond
+remains strictly positive and total bond mass remains bounded by `compCap lam₀ μ` forever. -/
+theorem comp_invariant {E : Type} [Fintype E] {η lam₀ μ : ℝ}
+    (hη0 : 0 < η) (hη2 : η < 2) (hlam0 : 0 < lam₀) (hlam4 : lam₀ < 1 / 4) (hμ : 0 < μ)
+    {θ : ℕ → E → ℝ} (hcos : ∀ n e, 0 ≤ Real.cos (θ n e))
+    {k₀ : E → ℝ} (hk₀ : ∀ e, 0 < k₀ e) (hsum₀ : ∑ e, k₀ e ≤ compCap lam₀ μ) (n : ℕ) :
+    (∀ e, 0 < compTraj η lam₀ μ θ k₀ n e) ∧ (∑ e, compTraj η lam₀ μ θ k₀ n e) ≤ compCap lam₀ μ := by
+  have hcap_pos : 0 < compCap lam₀ μ := by unfold compCap; exact div_pos (by linarith) (by positivity)
+  have hcap_eq : 2 * μ * compCap lam₀ μ = 1 / 2 - 2 * lam₀ := by
+    unfold compCap; field_simp [hμ.ne']
+  induction n with
+  | zero => exact ⟨hk₀, hsum₀⟩
+  | succ n ih =>
+    obtain ⟨hpos, hsum⟩ := ih
+    let k := compTraj η lam₀ μ θ k₀ n
+    let S := ∑ e : E, k e
+    have hS_nn : 0 ≤ S := Finset.sum_nonneg fun e _ => (hpos e).le
+    have hlam_le : sharedLambda lam₀ μ k ≤ 1 / 4 := by
+      unfold sharedLambda
+      change lam₀ + μ * S ≤ 1 / 4
+      nlinarith [hcap_eq]
+    have h1m_pos : 0 < 1 - 2 * η * sharedLambda lam₀ μ k := by nlinarith
+    have hstep_pos : ∀ e, 0 < compStep η lam₀ μ (θ n) k e := by
+      intro e
+      unfold compStep Spine.clr
+      have hRpos : 0 < Bessel.R0 (k e) := div_pos (Bessel.I1_pos _ (hpos e)) (Bessel.I0_pos _)
+      have hnonneg : 0 ≤ η * Real.cos (θ n e) * Bessel.R0 (k e) :=
+        mul_nonneg (mul_nonneg hη0.le (hcos n e)) hRpos.le
+      have hrew : k e + η * (Bessel.R0 (k e) * Real.cos (θ n e) -
+          2 * sharedLambda lam₀ μ k * k e) =
+          (1 - 2 * η * sharedLambda lam₀ μ k) * k e + η * Real.cos (θ n e) * Bessel.R0 (k e) := by
+        ring
+      rw [hrew]
+      nlinarith [hpos e]
+    have hstep_le : ∀ e, compStep η lam₀ μ (θ n) k e ≤
+        (1 + η * (1 / 2 - 2 * sharedLambda lam₀ μ k)) * k e := by
+      intro e
+      unfold compStep Spine.clr
+      have hRhalf : Bessel.R0 (k e) ≤ k e / 2 := (SettledLattice.R0_lt_half (hpos e)).le
+      have hRpos : 0 < Bessel.R0 (k e) := div_pos (Bessel.I1_pos _ (hpos e)) (Bessel.I0_pos _)
+      have hcos1 : Real.cos (θ n e) ≤ 1 := Real.cos_le_one _
+      have hprod : Bessel.R0 (k e) * Real.cos (θ n e) ≤ k e / 2 := by nlinarith
+      nlinarith [mul_le_mul_of_nonneg_left hprod hη0.le]
+    have hsum_le : ∑ e : E, compStep η lam₀ μ (θ n) k e ≤ compCap lam₀ μ := by
+      have h1 : ∑ e : E, compStep η lam₀ μ (θ n) k e ≤
+          (1 + η * (1 / 2 - 2 * sharedLambda lam₀ μ k)) * S := by
+        calc ∑ e : E, compStep η lam₀ μ (θ n) k e
+            ≤ ∑ e : E, (1 + η * (1 / 2 - 2 * sharedLambda lam₀ μ k)) * k e :=
+              Finset.sum_le_sum fun e _ => hstep_le e
+          _ = (1 + η * (1 / 2 - 2 * sharedLambda lam₀ μ k)) * S := by rw [← Finset.mul_sum]
+      have h2 : (1 + η * (1 / 2 - 2 * sharedLambda lam₀ μ k)) * S =
+          compCap lam₀ μ - (compCap lam₀ μ - S) * (1 - 2 * η * μ * S) := by
+        unfold sharedLambda
+        change (1 + η * (1 / 2 - 2 * (lam₀ + μ * S))) * S = _
+        rw [show 1 / 2 - 2 * (lam₀ + μ * S) = (1 / 2 - 2 * lam₀) - 2 * μ * S by ring, ← hcap_eq]
+        ring
+      have hfac : 0 ≤ 1 - 2 * η * μ * S := by
+        have : 2 * μ * S ≤ 1 / 2 - 2 * lam₀ := by nlinarith [hcap_eq]
+        nlinarith
+      have hprod_nn : 0 ≤ (compCap lam₀ μ - S) * (1 - 2 * η * μ * S) :=
+        mul_nonneg (sub_nonneg.mpr hsum) hfac
+      linarith
+    exact ⟨hstep_pos, hsum_le⟩
+
+/-- **Frozen-bond and zero-seed controls for shared-cost competition.** At `η = 0` every
+bond stays permanently frozen; any candidate seeded at `0` remains identically `0`. -/
+theorem comp_frozen_and_zero_control {E : Type} [Fintype E] (η lam₀ μ : ℝ)
+    (θ : ℕ → E → ℝ) (k₀ : E → ℝ) :
+    (∀ n, compTraj 0 lam₀ μ θ k₀ n = k₀) ∧
+    (∀ e, k₀ e = 0 → ∀ n, compTraj η lam₀ μ θ k₀ n e = 0) := by
+  constructor
+  · intro n
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      funext e; rw [compTraj, ih]; unfold compStep Spine.clr; ring
+  · intro e he n
+    induction n with
+    | zero => exact he
+    | succ n ih =>
+      rw [compTraj]; unfold compStep Spine.clr; rw [ih, R0_zero]; ring
+
+private lemma comp_rival_tendsto_zero {E : Type} [Fintype E] {η lam₀ μ : ℝ}
+    (hη0 : 0 < η) (hη1 : η ≤ 1) (hlam0 : 0 < lam₀) (hlam4 : lam₀ < 1 / 4) (hμ : 0 < μ)
+    {θ : ℕ → E → ℝ} (hcos : ∀ n e, 0 ≤ Real.cos (θ n e))
+    {c : E → ℝ} (hlim : ∀ e, Tendsto (fun n => Real.cos (θ n e)) atTop (𝓝 (c e)))
+    {k₀ : E → ℝ} (hk₀ : ∀ e, 0 < k₀ e) (hsum₀ : ∑ e, k₀ e ≤ compCap lam₀ μ)
+    (eStar : E) (hprof : 4 * lam₀ < c eStar)
+    {e : E} (hbe : c e < c eStar * (1 - compCap lam₀ μ ^ 2 / 4)) :
+    Tendsto (fun n => compTraj η lam₀ μ θ k₀ n e) atTop (𝓝 0) := by
+  let k := compTraj η lam₀ μ θ k₀
+  let S_cap := compCap lam₀ μ
+  have hη2 : η < 2 := by linarith
+  have hcap_eq : 2 * μ * S_cap = 1 / 2 - 2 * lam₀ := by
+    unfold S_cap compCap; field_simp [hμ.ne']
+  have hinv := fun n => comp_invariant hη0 hη2 hlam0 hlam4 hμ hcos hk₀ hsum₀ n
+  have hle_cap : ∀ n j, k n j ≤ S_cap := fun n j =>
+    (Finset.single_le_sum (fun i _ => (hinv n).1 i |>.le) (Finset.mem_univ j)).trans (hinv n).2
+  have hc_le1 : c eStar ≤ 1 := le_of_tendsto' (hlim eStar) fun n => Real.cos_le_one _
+  have hc_nn : 0 ≤ c e := ge_of_tendsto' (hlim e) fun n => hcos n e
+  have hcStar_pos : 0 < c eStar := by linarith
+  have hcurv_pos : 0 < 1 - S_cap ^ 2 / 4 := by
+    have : 0 < c eStar * (1 - S_cap ^ 2 / 4) := lt_of_le_of_lt hc_nn hbe
+    exact (mul_pos_iff_of_pos_left hcStar_pos).mp this
+  let Δ := c eStar * (1 - S_cap ^ 2 / 4) - c e
+  have hΔ_pos : 0 < Δ := by unfold Δ; linarith
+  have hΔ_le1 : Δ ≤ 1 := by
+    have : c eStar * (1 - S_cap ^ 2 / 4) ≤ 1 := by nlinarith only [hc_le1, hcStar_pos, sq_nonneg S_cap]
+    unfold Δ; linarith only [this, hc_nn]
+  have hdiff_lim : Tendsto (fun n => Real.cos (θ n eStar) * (1 - S_cap ^ 2 / 4) - Real.cos (θ n e))
+      atTop (𝓝 Δ) := ((hlim eStar).mul_const (1 - S_cap ^ 2 / 4)).sub (hlim e)
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (hdiff_lim.eventually (lt_mem_nhds (half_lt_self hΔ_pos)))
+  let q := 1 - η * Δ / 6
+  have hq_lt1 : q < 1 := by unfold q; linarith [show 0 < η * Δ / 6 by positivity]
+  have hq_nn : 0 ≤ q := by unfold q; nlinarith only [hη0, hη1, hΔ_pos, hΔ_le1]
+  have hratio_step : ∀ n ≥ N, k (n + 1) e / k (n + 1) eStar ≤ q * (k n e / k n eStar) := by
+    intro n hn
+    have hke := (hinv n).1 e
+    have hks := (hinv n).1 eStar
+    have hks_le : k n eStar ≤ S_cap := hle_cap n eStar
+    have hlam_nn : 0 < sharedLambda lam₀ μ (k n) := by
+      unfold sharedLambda
+      have : 0 ≤ ∑ j : E, k n j := Finset.sum_nonneg fun j _ => (hinv n).1 j |>.le
+      nlinarith only [hlam0, hμ, this]
+    have hlam_le : sharedLambda lam₀ μ (k n) ≤ 1 / 4 := by
+      unfold sharedLambda
+      have hsum_le := (hinv n).2
+      nlinarith only [hcap_eq, hμ, hsum_le]
+    let Me := 1 - 2 * η * sharedLambda lam₀ μ (k n) + η * Real.cos (θ n e) / 2
+    let Ms := 1 - 2 * η * sharedLambda lam₀ μ (k n) +
+        η * Real.cos (θ n eStar) * (1 - S_cap ^ 2 / 4) / 2
+    have hke_up : k (n + 1) e ≤ Me * k n e := by
+      change compStep η lam₀ μ (θ n) (k n) e ≤ Me * k n e
+      unfold compStep Spine.clr Me
+      have hR := (SettledLattice.R0_lt_half hke).le
+      have h1 : Bessel.R0 (k n e) * Real.cos (θ n e) ≤ k n e / 2 * Real.cos (θ n e) :=
+        mul_le_mul_of_nonneg_right hR (hcos n e)
+      have h2 := mul_le_mul_of_nonneg_left h1 hη0.le
+      linarith only [h2]
+    have hks_lo : Ms * k n eStar ≤ k (n + 1) eStar := by
+      change Ms * k n eStar ≤ compStep η lam₀ μ (θ n) (k n) eStar
+      unfold compStep Spine.clr Ms
+      have hscha := Bessel.scha_sharp (k n eStar) hks
+      have hRhalf := SettledLattice.R0_lt_half hks
+      have hRpos : 0 < Bessel.R0 (k n eStar) := div_pos (Bessel.I1_pos _ hks) (Bessel.I0_pos _)
+      have hRsq : Bessel.R0 (k n eStar) ^ 2 ≤ S_cap ^ 2 / 4 := by
+        have h1 : Bessel.R0 (k n eStar) ^ 2 ≤ (k n eStar / 2) ^ 2 := by nlinarith only [hRpos, hRhalf]
+        have h2 : (k n eStar / 2) ^ 2 ≤ (S_cap / 2) ^ 2 := by nlinarith only [hks, hks_le]
+        linarith only [h1, h2]
+      have hRlb : k n eStar / 2 * (1 - S_cap ^ 2 / 4) ≤ Bessel.R0 (k n eStar) := by
+        nlinarith only [hks, hscha, hRsq]
+      have h1 : k n eStar / 2 * (1 - S_cap ^ 2 / 4) * Real.cos (θ n eStar) ≤
+          Bessel.R0 (k n eStar) * Real.cos (θ n eStar) :=
+        mul_le_mul_of_nonneg_right hRlb (hcos n eStar)
+      have h2 := mul_le_mul_of_nonneg_left h1 hη0.le
+      linarith only [h2]
+    have hMs_le : Ms ≤ 3 / 2 := by
+      unfold Ms
+      have h1 : Real.cos (θ n eStar) * (1 - S_cap ^ 2 / 4) ≤ 1 := by
+        have hc1 := Real.cos_le_one (θ n eStar)
+        have hc0 := hcos n eStar
+        nlinarith only [hc1, hc0, sq_nonneg S_cap]
+      have h2 : η * (Real.cos (θ n eStar) * (1 - S_cap ^ 2 / 4)) ≤ 1 := by
+        nlinarith only [hη0, hη1, h1]
+      have h3 : 0 ≤ 2 * η * sharedLambda lam₀ μ (k n) := mul_nonneg (by linarith only [hη0]) hlam_nn.le
+      linarith only [h2, h3]
+    have hgap : η * Δ / 4 ≤ Ms - Me := by
+      have hN' := (hN n hn).le
+      have hdiff_eq : Ms - Me = (η / 2) * (Real.cos (θ n eStar) * (1 - S_cap ^ 2 / 4) - Real.cos (θ n e)) := by
+        unfold Ms Me; ring
+      rw [hdiff_eq]
+      nlinarith only [hη0, hN']
+    have hMe_le : Me ≤ q * Ms := by
+      unfold q
+      have hηΔ : 0 < η * Δ := mul_pos hη0 hΔ_pos
+      have hmul : (η * Δ / 6) * Ms ≤ η * Δ / 4 := by nlinarith only [hηΔ, hMs_le]
+      linarith only [hgap, hmul]
+    have hks1_pos : 0 < k (n + 1) eStar := (hinv (n + 1)).1 eStar
+    have hks_ne : k n eStar ≠ 0 := hks.ne'
+    rw [div_le_iff₀ hks1_pos]
+    calc k (n + 1) e ≤ Me * k n e := hke_up
+      _ ≤ (q * Ms) * k n e := mul_le_mul_of_nonneg_right hMe_le hke.le
+      _ = q * (k n e / k n eStar) * (Ms * k n eStar) := by field_simp [hks_ne]
+      _ ≤ q * (k n e / k n eStar) * k (n + 1) eStar :=
+          mul_le_mul_of_nonneg_left hks_lo (mul_nonneg hq_nn (div_nonneg hke.le hks.le))
+  have hratio_dec : ∀ m, k (N + m) e / k (N + m) eStar ≤ q ^ m * (k N e / k N eStar) := by
+    intro m
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [Nat.add_succ, pow_succ', mul_assoc]
+      exact (hratio_step (N + m) (Nat.le_add_right N m)).trans
+        (mul_le_mul_of_nonneg_left ih hq_nn)
+  have hzero : Tendsto (fun m => q ^ m * (k N e / k N eStar) * S_cap) atTop (𝓝 0) := by
+    simpa only [zero_mul] using
+      ((tendsto_pow_atTop_nhds_zero_of_lt_one hq_nn hq_lt1).mul_const (k N e / k N eStar)).mul_const S_cap
+  rw [← tendsto_add_atTop_iff_nat N]
+  refine squeeze_zero (fun m => (hinv (m + N)).1 e |>.le) (fun m => ?_) hzero
+  have h1 : k (m + N) e = (k (m + N) e / k (m + N) eStar) * k (m + N) eStar :=
+    (div_mul_cancel₀ (k (m + N) e) ((hinv (m + N)).1 eStar).ne').symm
+  change k (m + N) e ≤ _
+  rw [h1, Nat.add_comm m N]
+  exact mul_le_mul (hratio_dec m) (hle_cap (N + m) eStar)
+    ((hinv (N + m)).1 eStar).le
+    (mul_nonneg (pow_nonneg hq_nn m) (div_nonneg ((hinv N).1 e).le ((hinv N).1 eStar).le))
+
+private lemma comp_winner_ignites {E : Type} [Fintype E] [DecidableEq E] {η lam₀ μ : ℝ}
+    (hη0 : 0 < η) (hη1 : η ≤ 1) (hlam0 : 0 < lam₀) (hlam4 : lam₀ < 1 / 4) (hμ : 0 < μ)
+    {θ : ℕ → E → ℝ} (hcos : ∀ n e, 0 ≤ Real.cos (θ n e))
+    (eStar : E) {cStar : ℝ} (hlimStar : Tendsto (fun n => Real.cos (θ n eStar)) atTop (𝓝 cStar))
+    {k₀ : E → ℝ} (hk₀ : ∀ e, 0 < k₀ e) (hsum₀ : ∑ e, k₀ e ≤ compCap lam₀ μ)
+    (hprof : 4 * lam₀ < cStar)
+    (hrival_zero : ∀ e, e ≠ eStar → Tendsto (fun n => compTraj η lam₀ μ θ k₀ n e) atTop (𝓝 0)) :
+    0 < compWinFloor lam₀ μ cStar ∧
+    ∀ᶠ n in atTop,
+      compWinFloor lam₀ μ cStar ≤ compTraj η lam₀ μ θ k₀ n eStar ∧
+      compTraj η lam₀ μ θ k₀ n eStar ≤ compCap lam₀ μ := by
+  let k := compTraj η lam₀ μ θ k₀
+  let S_cap := compCap lam₀ μ
+  have hη2 : η < 2 := by linarith only [hη1]
+  have hcap_eq : 2 * μ * S_cap = 1 / 2 - 2 * lam₀ := by
+    unfold S_cap compCap; field_simp [hμ.ne']
+  have hinv := fun n => comp_invariant hη0 hη2 hlam0 hlam4 hμ hcos hk₀ hsum₀ n
+  have hle_cap : ∀ n, k n eStar ≤ S_cap := fun n =>
+    (Finset.single_le_sum (fun j _ => (hinv n).1 j |>.le) (Finset.mem_univ eStar)).trans (hinv n).2
+  have hc_le1 : cStar ≤ 1 := le_of_tendsto' hlimStar fun n => Real.cos_le_one _
+  let kWin := compWinFloor lam₀ μ cStar
+  have hkWin_pos : 0 < kWin := by
+    unfold kWin compWinFloor
+    exact lt_min zero_lt_one (div_pos (by linarith only [hprof]) (by linarith only [hμ]))
+  have hkWin_le1 : kWin ≤ 1 := min_le_left _ _
+  have hkWin_le_frac : kWin ≤ (cStar - 4 * lam₀) / (1 + 16 * μ) := min_le_right _ _
+  let gap := (cStar - 4 * lam₀) / 4
+  have hgap_pos : 0 < gap := by unfold gap; linarith only [hprof]
+  let cLo := (cStar + 4 * lam₀) / 2
+  have hcLo_lt : cLo < cStar := by unfold cLo; linarith only [hprof]
+  have hcLo_le1 : cLo ≤ 1 := by unfold cLo; linarith only [hc_le1, hprof]
+  have hcLo_pos : 0 < cLo := by unfold cLo; linarith only [hlam0, hprof]
+  let rTol := gap / (8 * μ)
+  have hrTol_pos : 0 < rTol := div_pos hgap_pos (by linarith only [hμ])
+  have hrival_sum_lim : Tendsto (fun n => ∑ e ∈ Finset.univ.erase eStar, k n e) atTop (𝓝 0) := by
+    have hsum := tendsto_finsetSum (Finset.univ.erase eStar) fun e he =>
+      hrival_zero e (Finset.mem_erase.mp he).1
+    simpa only [Finset.sum_const_zero] using hsum
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (eventually_and.mpr
+    ⟨hlimStar.eventually (lt_mem_nhds hcLo_lt),
+     hrival_sum_lim.eventually (gt_mem_nhds hrTol_pos)⟩)
+  let g := 1 + η * gap / 4
+  have hg_gt1 : 1 < g := by unfold g; linarith only [mul_pos hη0 hgap_pos]
+  have hg_pos : 0 < g := by linarith only [hg_gt1]
+  have hsum_split : ∀ n, ∑ e : E, k n e = k n eStar + ∑ e ∈ Finset.univ.erase eStar, k n e := fun n =>
+    (Finset.add_sum_erase Finset.univ (k n) (Finset.mem_univ eStar)).symm
+  have hgrow : ∀ n ≥ N, ∀ x, 0 < x → x ≤ kWin →
+      g * x ≤ (1 - 2 * η * (lam₀ + μ * (x + ∑ e ∈ Finset.univ.erase eStar, k n e))) * x +
+        η * Real.cos (θ n eStar) * Bessel.R0 x := by
+    intro n hn x hx hxle
+    have hcos_ge : cLo ≤ Real.cos (θ n eStar) := (hN n hn).1.le
+    have hR_le : ∑ e ∈ Finset.univ.erase eStar, k n e ≤ rTol := (hN n hn).2.le
+    have hscha := Bessel.scha_sharp x hx
+    have hRhalf := SettledLattice.R0_lt_half hx
+    have hRpos : 0 < Bessel.R0 x := div_pos (Bessel.I1_pos x hx) (Bessel.I0_pos x)
+    have hRsq : Bessel.R0 x ^ 2 ≤ kWin ^ 2 / 4 := by
+      have h1 : Bessel.R0 x ^ 2 ≤ (x / 2) ^ 2 := by nlinarith only [hRpos, hRhalf]
+      have h2 : (x / 2) ^ 2 ≤ (kWin / 2) ^ 2 := by nlinarith only [hx, hxle]
+      linarith only [h1, h2]
+    have hRlb : x / 2 * (1 - kWin ^ 2 / 4) ≤ Bessel.R0 x := by nlinarith only [hx, hscha, hRsq]
+    have h1 : η * cLo * (x / 2 * (1 - kWin ^ 2 / 4)) ≤ η * Real.cos (θ n eStar) * Bessel.R0 x := by
+      calc η * cLo * (x / 2 * (1 - kWin ^ 2 / 4))
+          ≤ η * cLo * Bessel.R0 x := mul_le_mul_of_nonneg_left hRlb (mul_nonneg hη0.le hcLo_pos.le)
+        _ ≤ η * Real.cos (θ n eStar) * Bessel.R0 x :=
+            mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hcos_ge hη0.le) hRpos.le
+    have hkWin_sq_le : kWin ^ 2 ≤ kWin := by nlinarith only [hkWin_pos, hkWin_le1]
+    have hterm_kWin : (cLo / 8) * kWin ^ 2 + 2 * μ * kWin ≤ gap / 2 := by
+      have hlin1 : (cLo / 8) * kWin ^ 2 + 2 * μ * kWin ≤ (1 / 8 + 2 * μ) * kWin := by
+        nlinarith only [hcLo_pos, hcLo_le1, hkWin_pos, hkWin_sq_le]
+      have hpos_d : (0 : ℝ) < 1 + 16 * μ := by linarith only [hμ]
+      have hmul := mul_le_mul_of_nonneg_left hkWin_le_frac (by linarith only [hμ] : 0 ≤ 1 / 8 + 2 * μ)
+      have heq : (1 / 8 + 2 * μ) * ((cStar - 4 * lam₀) / (1 + 16 * μ)) = gap / 2 := by
+        unfold gap
+        have h1 : (1 / 8 + 2 * μ) = (1 + 16 * μ) / 8 := by ring
+        rw [h1, div_mul_div_comm, mul_comm (1 + 16 * μ), mul_div_mul_right _ _ hpos_d.ne']
+        ring
+      linarith only [hlin1, hmul, heq]
+    have hterm_R : 2 * μ * (∑ e ∈ Finset.univ.erase eStar, k n e) ≤ gap / 4 := by
+      have hmul := mul_le_mul_of_nonneg_left hR_le (by linarith only [hμ] : 0 ≤ 2 * μ)
+      have heq : 2 * μ * rTol = gap / 4 := by
+        unfold rTol
+        have h1 : 8 * μ = 4 * (2 * μ) := by ring
+        rw [h1, ← div_div, mul_div_cancel₀ _ (by linarith only [hμ] : (2 * μ : ℝ) ≠ 0)]
+      linarith only [hmul, heq]
+    have hdrift : gap / 4 ≤ cLo / 2 * (1 - kWin ^ 2 / 4) - 2 * lam₀ - 2 * μ * x -
+        2 * μ * (∑ e ∈ Finset.univ.erase eStar, k n e) := by
+      have hbase : cLo / 2 - 2 * lam₀ = gap := by unfold cLo gap; ring
+      have hx_le' : 2 * μ * x ≤ 2 * μ * kWin := by nlinarith only [hμ, hxle]
+      linarith only [hbase, hterm_kWin, hterm_R, hx_le']
+    have hstep_lb : g * x ≤ (1 - 2 * η * (lam₀ + μ * (x + ∑ e ∈ Finset.univ.erase eStar, k n e))) * x +
+        η * cLo * (x / 2 * (1 - kWin ^ 2 / 4)) := by
+      have hdiff : ((1 - 2 * η * (lam₀ + μ * (x + ∑ e ∈ Finset.univ.erase eStar, k n e))) * x +
+          η * cLo * (x / 2 * (1 - kWin ^ 2 / 4))) - g * x =
+          η * x * (cLo / 2 * (1 - kWin ^ 2 / 4) - 2 * lam₀ - 2 * μ * x -
+            2 * μ * (∑ e ∈ Finset.univ.erase eStar, k n e) - gap / 4) := by
+        unfold g; ring
+      have hnn : 0 ≤ η * x * (cLo / 2 * (1 - kWin ^ 2 / 4) - 2 * lam₀ - 2 * μ * x -
+          2 * μ * (∑ e ∈ Finset.univ.erase eStar, k n e) - gap / 4) :=
+        mul_nonneg (mul_nonneg hη0.le hx.le) (sub_nonneg.mpr hdrift)
+      linarith only [hdiff, hnn]
+    linarith only [hstep_lb, h1]
+  have hnext_eq : ∀ n, k (n + 1) eStar =
+      (1 - 2 * η * (lam₀ + μ * (k n eStar + ∑ e ∈ Finset.univ.erase eStar, k n e))) * k n eStar +
+        η * Real.cos (θ n eStar) * Bessel.R0 (k n eStar) := by
+    intro n
+    change compStep η lam₀ μ (θ n) (k n) eStar = _
+    unfold compStep Spine.clr sharedLambda
+    rw [hsum_split n]; ring
+  have hkeep : ∀ n ≥ N, kWin ≤ k n eStar → kWin ≤ k (n + 1) eStar := by
+    intro n hn hge
+    let R := ∑ e ∈ Finset.univ.erase eStar, k n e
+    have hR_nn : 0 ≤ R := Finset.sum_nonneg fun e _ => (hinv n).1 e |>.le
+    have hS_le : k n eStar + R ≤ S_cap := by rw [← hsum_split n]; exact (hinv n).2
+    have hmono_fac : 0 < 1 - 2 * η * lam₀ - 2 * η * μ * R - 2 * η * μ * (k n eStar + kWin) := by
+      have h1 : lam₀ + μ * R + μ * (k n eStar + kWin) ≤ lam₀ + 2 * μ * S_cap := by
+        nlinarith only [hμ, hR_nn, hS_le, hge]
+      have h2 : lam₀ + 2 * μ * S_cap = 1 / 2 - lam₀ := by linarith only [hcap_eq]
+      nlinarith only [hη0, hη1, hlam0, h1, h2]
+    have hRmono : Bessel.R0 kWin ≤ Bessel.R0 (k n eStar) :=
+      Bessel.R0_strictMonoOn.monotoneOn (Set.mem_Ici.mpr hkWin_pos.le)
+        (Set.mem_Ici.mpr (hkWin_pos.le.trans hge)) hge
+    have hdiff_F : ((1 - 2 * η * (lam₀ + μ * (k n eStar + R))) * k n eStar +
+        η * Real.cos (θ n eStar) * Bessel.R0 (k n eStar)) -
+        ((1 - 2 * η * (lam₀ + μ * (kWin + R))) * kWin +
+        η * Real.cos (θ n eStar) * Bessel.R0 kWin) =
+        (k n eStar - kWin) * (1 - 2 * η * lam₀ - 2 * η * μ * R - 2 * η * μ * (k n eStar + kWin)) +
+        η * Real.cos (θ n eStar) * (Bessel.R0 (k n eStar) - Bessel.R0 kWin) := by
+      ring
+    have hF_mono : (1 - 2 * η * (lam₀ + μ * (kWin + R))) * kWin +
+        η * Real.cos (θ n eStar) * Bessel.R0 kWin ≤ k (n + 1) eStar := by
+      rw [hnext_eq n]
+      have h1 : 0 ≤ (k n eStar - kWin) * (1 - 2 * η * lam₀ - 2 * η * μ * R - 2 * η * μ * (k n eStar + kWin)) :=
+        mul_nonneg (sub_nonneg.mpr hge) hmono_fac.le
+      have h2 : 0 ≤ η * Real.cos (θ n eStar) * (Bessel.R0 (k n eStar) - Bessel.R0 kWin) :=
+        mul_nonneg (mul_nonneg hη0.le (hcos n eStar)) (sub_nonneg.mpr hRmono)
+      linarith only [hdiff_F, h1, h2]
+    have hup := hgrow n hn kWin hkWin_pos le_rfl
+    have hgk : kWin ≤ g * kWin := by nlinarith only [hg_gt1, hkWin_pos]
+    linarith only [hF_mono, hup, hgk]
+  have hhit : ∃ M ≥ N, kWin ≤ k M eStar := by
+    by_contra! hnever
+    have hgeom : ∀ m, g ^ m * k N eStar ≤ k (N + m) eStar := by
+      intro m
+      induction m with
+      | zero => simp
+      | succ m ih =>
+        rw [show N + (m + 1) = (N + m) + 1 by omega, pow_succ', mul_assoc, hnext_eq (N + m)]
+        exact (mul_le_mul_of_nonneg_left ih hg_pos.le).trans
+          (hgrow (N + m) (Nat.le_add_right N m) (k (N + m) eStar)
+            ((hinv (N + m)).1 eStar) (hnever (N + m) (Nat.le_add_right N m)).le)
+    obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt (kWin / k N eStar) hg_gt1
+    have hbig : kWin < g ^ m * k N eStar := (div_lt_iff₀ ((hinv N).1 eStar)).mp hm
+    linarith only [hgeom m, hbig, hnever (N + m) (Nat.le_add_right N m)]
+  obtain ⟨M, hMN, hMk⟩ := hhit
+  have hstay : ∀ m, kWin ≤ k (M + m) eStar := by
+    intro m
+    induction m with
+    | zero => simpa using hMk
+    | succ m ih =>
+      rw [show M + (m + 1) = (M + m) + 1 by omega]
+      exact hkeep (M + m) (by omega) ih
+  refine ⟨hkWin_pos, eventually_atTop.2 ⟨M, fun n hn => ?_⟩⟩
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
+  exact ⟨hstay m, hle_cap (M + m)⟩
+
+/-- **Global competitive exclusion via shared-cost `Spine.clr`.** Across ANY finite
+candidate family `E`, with `0 < η ≤ 1`, `0 < lam₀ < 1/4`, `0 < μ`, nonnegative cosines
+converging to `c : E → ℝ`, and arbitrary positive seeds summing to `≤ compCap lam₀ μ`:
+if `eStar` is profitable at base cost (`4lam₀ < c eStar`) and beats every rival modulo
+the Bessel curvature factor (`∀ e ≠ eStar, c e < c eStar * (1 - (compCap lam₀ μ)^2 / 4)`),
+then EVERY rival `e ≠ eStar` is driven geometrically to `0`, while `eStar` ignites in
+finite time and persists forever inside `[compWinFloor lam₀ μ (c eStar), compCap lam₀ μ]`. -/
+theorem comp_winner_takes_all {E : Type} [Fintype E] [DecidableEq E] {η lam₀ μ : ℝ}
+    (hη0 : 0 < η) (hη1 : η ≤ 1) (hlam0 : 0 < lam₀) (hlam4 : lam₀ < 1 / 4) (hμ : 0 < μ)
+    {θ : ℕ → E → ℝ} (hcos : ∀ n e, 0 ≤ Real.cos (θ n e))
+    {c : E → ℝ} (hlim : ∀ e, Tendsto (fun n => Real.cos (θ n e)) atTop (𝓝 (c e)))
+    {k₀ : E → ℝ} (hk₀ : ∀ e, 0 < k₀ e) (hsum₀ : ∑ e, k₀ e ≤ compCap lam₀ μ)
+    (eStar : E) (hprof : 4 * lam₀ < c eStar)
+    (hbeat : ∀ e, e ≠ eStar → c e < c eStar * (1 - compCap lam₀ μ ^ 2 / 4)) :
+    let k := compTraj η lam₀ μ θ k₀
+    (∀ e, e ≠ eStar → Tendsto (fun n => k n e) atTop (𝓝 0)) ∧
+    0 < compWinFloor lam₀ μ (c eStar) ∧
+    (∀ᶠ n in atTop, compWinFloor lam₀ μ (c eStar) ≤ k n eStar ∧ k n eStar ≤ compCap lam₀ μ) := by
+  have hriv : ∀ e, e ≠ eStar → Tendsto (fun n => compTraj η lam₀ μ θ k₀ n e) atTop (𝓝 0) :=
+    fun e hne => comp_rival_tendsto_zero hη0 hη1 hlam0 hlam4 hμ hcos hlim hk₀ hsum₀ eStar hprof (hbeat e hne)
+  obtain ⟨hpos, hstay⟩ := comp_winner_ignites hη0 hη1 hlam0 hlam4 hμ hcos eStar (hlim eStar) hk₀ hsum₀ hprof hriv
+  exact ⟨hriv, hpos, hstay⟩
+
+/-- **Reversible competitive takeover without reset.** After ANY finite prefix `cut`,
+if the phase cosines settle to a new ranking with strict winner `eStar'` (satisfying the
+shared-cost exclusion gap), the same living bonds automatically drive every other
+candidate (including any previous incumbent) to `0` while `eStar'` overtakes and
+persists inside `[compWinFloor, compCap]`, with zero resets. -/
+theorem comp_reversible_takeover {E : Type} [Fintype E] [DecidableEq E] {η lam₀ μ : ℝ}
+    (hη0 : 0 < η) (hη1 : η ≤ 1) (hlam0 : 0 < lam₀) (hlam4 : lam₀ < 1 / 4) (hμ : 0 < μ)
+    {θ : ℕ → E → ℝ} (hcos : ∀ n e, 0 ≤ Real.cos (θ n e))
+    (cut : ℕ) {c' : E → ℝ}
+    (htail : ∀ e, Tendsto (fun n => Real.cos (θ (cut + n) e)) atTop (𝓝 (c' e)))
+    {k₀ : E → ℝ} (hk₀ : ∀ e, 0 < k₀ e) (hsum₀ : ∑ e, k₀ e ≤ compCap lam₀ μ)
+    (eStar' : E) (hprof : 4 * lam₀ < c' eStar')
+    (hbeat : ∀ e, e ≠ eStar' → c' e < c' eStar' * (1 - compCap lam₀ μ ^ 2 / 4)) :
+    let k := compTraj η lam₀ μ θ k₀
+    (∀ e, e ≠ eStar' → Tendsto (fun n => k n e) atTop (𝓝 0)) ∧
+    0 < compWinFloor lam₀ μ (c' eStar') ∧
+    (∀ᶠ n in atTop, compWinFloor lam₀ μ (c' eStar') ≤ k n eStar' ∧ k n eStar' ≤ compCap lam₀ μ) := by
+  have hlim : ∀ e, Tendsto (fun n => Real.cos (θ n e)) atTop (𝓝 (c' e)) := fun e =>
+    (tendsto_add_atTop_iff_nat cut).mp (by simpa only [Nat.add_comm cut] using htail e)
+  exact comp_winner_takes_all hη0 hη1 hlam0 hlam4 hμ hcos hlim hk₀ hsum₀ eStar' hprof hbeat
+
+/-- **Abundant-budget coexistence control (`μ = 0`).** Removing shared scarcity (`μ = 0`)
+decouples the `Spine.clr` gates at fixed maintenance `lam₀ = r⁻¹`: every candidate with
+`4lam₀ < c e` ignites and persists simultaneously above `cosFloor (1 / lam₀) (c e) > 0`,
+while every candidate with `c e < 4lam₀` dissolves to `0`. -/
+theorem comp_abundant_coexistence {E : Type} [Fintype E] {η lam₀ : ℝ}
+    (hη : 0 < η) (hlam0 : 0 < lam₀) (hlam4 : lam₀ < 1 / 4) (hcfl : 2 * η * lam₀ < 1)
+    {θ : ℕ → E → ℝ} (hcos : ∀ n e, 0 ≤ Real.cos (θ n e))
+    {c : E → ℝ} (hlim : ∀ e, Tendsto (fun n => Real.cos (θ n e)) atTop (𝓝 (c e)))
+    {k₀ : E → ℝ} (hk₀ : ∀ e, 0 < k₀ e) (e : E) :
+    let k := compTraj η lam₀ 0 θ k₀
+    (4 * lam₀ < c e → 0 < cosFloor (1 / lam₀) (c e) ∧
+      ∀ᶠ n in atTop, cosFloor (1 / lam₀) (c e) ≤ k n e ∧ k n e ≤ max (k₀ e) ((1 / lam₀) / 2)) ∧
+    (c e < 4 * lam₀ → Tendsto (fun n => k n e) atTop (𝓝 0)) := by
+  dsimp only
+  have hr4 : 4 < 1 / lam₀ := by rw [lt_div_iff₀ hlam0]; linarith
+  have hcfl' : 2 * η < 1 / lam₀ := by rw [lt_div_iff₀ hlam0]; linarith
+  have heq : ∀ n, compTraj η lam₀ 0 θ k₀ n e = clrCosTraj η (1 / lam₀) (fun m => θ m e) (k₀ e) n := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      rw [compTraj, clrCosTraj]
+      unfold compStep sharedLambda
+      rw [ih]
+      simp only [zero_mul, add_zero, one_div, inv_inv]
+  simp only [heq]
+  obtain ⟨_, hsub, hsup⟩ := clr_cos_dynamics hη hcfl' (hk₀ e) (fun n => hcos n e) (hlim e)
+  refine ⟨fun hgt => hsup hr4 ?_, fun hlt => hsub ?_⟩
+  · have : 4 / (1 / lam₀) = 4 * lam₀ := by field_simp [hlam0.ne']
+    rwa [this]
+  · have : 4 / (1 / lam₀) = 4 * lam₀ := by field_simp [hlam0.ne']
+    rwa [this]
+
+/-- **Strict ranking alone is insufficient for exclusion: exact near-tie coexistence
+under shared-cost `Spine.clr`.** At `lam₀ = 1/8`, `μ = 1/2`, `η = 1/2` (`compCap = 1/4`),
+there exist constant admissible angles `θ : Bool → ℝ` and positive bonds
+`k₀ false = 1/10`, `k₀ true = 1/20` (`∑ k₀ = 3/20 < 1/4`) with strictly ranked,
+individually profitable alignments (`1/2 < cos(θ true) < cos(θ false) < 1`) inside
+the excluded Bessel curvature band such that `compTraj ... n = k₀` identically for
+all `n` — the weaker rival survives indefinitely. -/
+theorem comp_near_tie_coexistence :
+    let k₀ : Bool → ℝ := fun b => if b then 1 / 20 else 1 / 10
+    ∃ θ : Bool → ℝ,
+      (∀ b, 0 ≤ Real.cos (θ b)) ∧
+      4 * (1 / 8 : ℝ) < Real.cos (θ true) ∧
+      Real.cos (θ true) < Real.cos (θ false) ∧
+      Real.cos (θ false) < 1 ∧
+      (∀ b, 0 < k₀ b) ∧ (∑ b : Bool, k₀ b) < compCap (1 / 8) (1 / 2) ∧
+      (∀ n, compTraj (1 / 2) (1 / 8) (1 / 2) (fun _ => θ) k₀ n = k₀) := by
+  dsimp only
+  let k₀ : Bool → ℝ := fun b => if b then 1 / 20 else 1 / 10
+  let c : Bool → ℝ := fun b => (2 / 5 : ℝ) * (k₀ b / Bessel.R0 (k₀ b))
+  let θ : Bool → ℝ := fun b => Real.arccos (c b)
+  have hk_pos : ∀ b, 0 < k₀ b := fun b => by cases b <;> norm_num [k₀]
+  have hk_le : ∀ b, k₀ b ≤ 1 / 10 := fun b => by cases b <;> norm_num [k₀]
+  have hR_pos : ∀ b, 0 < Bessel.R0 (k₀ b) := fun b =>
+    div_pos (Bessel.I1_pos _ (hk_pos b)) (Bessel.I0_pos _)
+  have hc_gt : ∀ b, (4 / 5 : ℝ) < c b := by
+    intro b
+    have h2 := SettledLattice.two_lt_ratio (hk_pos b)
+    unfold c; linarith
+  have hc_lt1 : ∀ b, c b < 1 := by
+    intro b
+    have hk := hk_pos b
+    have hkle := hk_le b
+    have hR := hR_pos b
+    have hscha := Bessel.scha_sharp (k₀ b) hk
+    have hRhalf := SettledLattice.R0_lt_half hk
+    have hRsq : Bessel.R0 (k₀ b) ^ 2 < 1 / 400 := by
+      have h1 : Bessel.R0 (k₀ b) ^ 2 < (k₀ b / 2) ^ 2 := by nlinarith only [hR, hRhalf]
+      have h2 : (k₀ b / 2) ^ 2 ≤ (1 / 20 : ℝ) ^ 2 := by nlinarith only [hk, hkle]
+      linarith only [h1, h2]
+    have hlb : k₀ b * (399 / 400 : ℝ) < 2 * Bessel.R0 (k₀ b) := by nlinarith only [hk, hscha, hRsq]
+    have hrat : k₀ b / Bessel.R0 (k₀ b) < 800 / 399 := by
+      rw [div_lt_iff₀ hR]; linarith only [hlb]
+    unfold c; linarith only [hrat]
+  have hcos : ∀ b, Real.cos (θ b) = c b := fun b =>
+    Real.cos_arccos (by linarith [hc_gt b]) (hc_lt1 b).le
+  have hstrict : c true < c false := by
+    unfold c
+    have hmono := SettledLattice.ratio_strictMonoOn
+      (Set.mem_Ioi.mpr (hk_pos true)) (Set.mem_Ioi.mpr (hk_pos false))
+      (by norm_num [k₀] : k₀ true < k₀ false)
+    linarith
+  have hlam : sharedLambda (1 / 8) (1 / 2) k₀ = 1 / 5 := by
+    unfold sharedLambda; norm_num [Fintype.sum_bool, k₀]
+  have hfixed : compStep (1 / 2) (1 / 8) (1 / 2) θ k₀ = k₀ := by
+    funext b
+    unfold compStep Spine.clr
+    rw [hlam, hcos b]
+    have hRne : Bessel.R0 (k₀ b) ≠ 0 := (hR_pos b).ne'
+    unfold c
+    field_simp [hRne]
+    ring
+  refine ⟨θ, fun b => by rw [hcos b]; linarith [hc_gt b],
+    by rw [hcos true]; linarith [hc_gt true],
+    by rw [hcos true, hcos false]; exact hstrict,
+    by rw [hcos false]; exact hc_lt1 false,
+    hk_pos, by norm_num [Fintype.sum_bool, k₀, compCap], fun n => ?_⟩
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [compTraj, ih, hfixed]
+
+/-- Joint coupled `(A_φ, A_K)` competitive multi-gate step (one-way phase-to-bond cascade
+with shared-cost feedback among bonds): every candidate `e`'s phase evolves by Adler
+`Spine.canonPhaseFlow` at fixed `Kφ` from `dynDetune`, while all candidate bonds evolve
+simultaneously by shared-cost `Spine.clr` (`compStep`) reading the live angles `st.1`. -/
+def coupledCompStep {E : Type} [Fintype E] (η lam₀ μ τ Kφ β c : ℝ) (v : E → ℝ)
+    (st : (E → ℝ) × (E → ℝ)) : (E → ℝ) × (E → ℝ) :=
+  (fun e => adlerStep τ Kφ (dynDetune Kφ (1 / lam₀) β c (v e)) (st.1 e),
+   compStep η lam₀ μ st.1 st.2)
+
+/-- Iterated coupled `(A_φ, A_K)` competitive multi-gate trajectory. -/
+def coupledCompTraj {E : Type} [Fintype E] (η lam₀ μ τ Kφ β c : ℝ) (v : ℕ → E → ℝ)
+    (θ₀ k₀ : E → ℝ) : ℕ → (E → ℝ) × (E → ℝ)
+  | 0 => (θ₀, k₀)
+  | n + 1 => coupledCompStep η lam₀ μ τ Kφ β c (v n) (coupledCompTraj η lam₀ μ τ Kφ β c v θ₀ k₀ n)
+
+private lemma coupledCompTraj_proj {E : Type} [Fintype E] (η lam₀ μ τ Kφ β c : ℝ)
+    (v : ℕ → E → ℝ) (θ₀ k₀ : E → ℝ) (n : ℕ) :
+    (coupledCompTraj η lam₀ μ τ Kφ β c v θ₀ k₀ n).1 =
+      (fun e => adlerTraj τ Kφ (fun m => dynDetune Kφ (1 / lam₀) β c (v m e)) (θ₀ e) n) ∧
+    (coupledCompTraj η lam₀ μ τ Kφ β c v θ₀ k₀ n).2 =
+      compTraj η lam₀ μ (fun m e => adlerTraj τ Kφ
+        (fun j => dynDetune Kφ (1 / lam₀) β c (v j e)) (θ₀ e) m) k₀ n := by
+  induction n with
+  | zero => exact ⟨rfl, rfl⟩
+  | succ n ih =>
+    unfold coupledCompTraj coupledCompStep
+    rw [ih.1, ih.2]
+    exact ⟨rfl, rfl⟩
+
+private lemma coupledCompTraj_congr {E : Type} [Fintype E] {η lam₀ μ τ Kφ β c : ℝ}
+    {v₁ v₂ : ℕ → E → ℝ} {θ₀ k₀ : E → ℝ} {N : ℕ} (h : ∀ n < N, v₁ n = v₂ n) :
+    coupledCompTraj η lam₀ μ τ Kφ β c v₁ θ₀ k₀ N = coupledCompTraj η lam₀ μ τ Kφ β c v₂ θ₀ k₀ N := by
+  induction N with
+  | zero => rfl
+  | succ N ih =>
+    rw [coupledCompTraj, coupledCompTraj, ih (fun n hn => h n (by omega)), h N (Nat.lt_succ_self N)]
+
+/-- **End-to-end driven cascade witness (empirical valuation → `dynDetune` → Adler
+`A_φ` → shared-cost `Spine.clr` `A_K` on the profitable-pair regime of
+`myopic_vs_horizon_witness`).** Uses supplied candidate-indexed deterministic
+floor-difference `±1` streams (`Observation.signs`, `n + 1` clocks; does not consume
+raw-stream `splitScore`) with `γ₂ = ![1, 1/2]`, `cComp = 1/256` (`V₂(A) = 1/128`,
+`V₂(B) = 1/64`, both strictly profitable), `lam₀ = 1/8` (`r = 8`), `β = 32`, `η = 1/2`,
+`Kφ = 1/2` (fixed in `A_φ`, one-way phase-to-bond coupling), `τ = 1`, starting with `A`
+already dominant and aligned (`k_A(0) = 1/5`, `θ_A(0) = 0`) while `B` starts 10× weaker
+and misaligned (`k_B(0) = 1/50`, `θ_B(0) = arccos(1/4)` — below the `1/2` CLR threshold):
+1. **Dynamic Adler locking (`A_φ`):** `cos θ_A → 5/8` and `cos θ_B → 7/8` (rising from `1/4`).
+2. **Abundant-budget control (`μ = 0`):** BOTH `A` and `B` ignite and persist simultaneously
+   (`k_A > 1/3` and `k_B > 2/3`).
+3. **Scarce shared-cost `Spine.clr` (`μ = 1/2`, `compCap = 1/4`):** `B` physically overtakes
+   `A` upward from `1/50` into `[1/24, 1/4]` eventually, while the individually profitable
+   incumbent `A` converges from `1/5` to `0`.
+4. **Frozen-bond control (`η = 0`):** stays stuck at `(1/5, 1/50)`. -/
+theorem unified_autonomous_witness :
+    let γ₂ : Fin 2 → ℝ := ![1, 1 / 2]
+    let cComp : ℝ := 1 / 256
+    let clock : ℕ → ℕ := fun n => n + 1
+    let θ₀ : Bool → ℝ := fun b => if b then Real.arccos (1 / 4) else 0
+    let k₀ : Bool → ℝ := fun b => if b then 1 / 50 else 1 / 5
+    ∃ (zuA zvA zuB zvB : Fin 2 → ℕ → ℝ),
+      (∀ h n, (zuA h n = 1 ∨ zuA h n = -1) ∧ (zvA h n = 1 ∨ zvA h n = -1) ∧
+              (zuB h n = 1 ∨ zuB h n = -1) ∧ (zvB h n = 1 ∨ zvB h n = -1)) ∧
+      let v : ℕ → Bool → ℝ := fun n b =>
+        if b then empVal γ₂ zuB zvB clock clock n else empVal γ₂ zuA zvA clock clock n
+      let trScarce := coupledCompTraj (1 / 2) (1 / 8) (1 / 2) 1 (1 / 2) 32 cComp v θ₀ k₀
+      let trAbund := coupledCompTraj (1 / 2) (1 / 8) 0 1 (1 / 2) 32 cComp v θ₀ k₀
+      let trFrozen := coupledCompTraj 0 (1 / 8) (1 / 2) 1 (1 / 2) 32 cComp v θ₀ k₀
+      -- 1. Live Adler phase locking (starting misaligned at θ_B(0) = arccos(1/4))
+      Tendsto (fun n => Real.cos ((trScarce n).1 false)) atTop (𝓝 (5 / 8 : ℝ)) ∧
+      Tendsto (fun n => Real.cos ((trScarce n).1 true)) atTop (𝓝 (7 / 8 : ℝ)) ∧
+      -- 2. Abundant budget (μ = 0): both individually profitable memories coexist
+      (∀ᶠ n in atTop, (1 / 3 : ℝ) < (trAbund n).2 false ∧ (2 / 3 : ℝ) < (trAbund n).2 true) ∧
+      -- 3. Scarce shared-cost Spine.clr (μ = 1/2): B overtakes from 1/50 to [1/24, 1/4], A -> 0
+      Tendsto (fun n => (trScarce n).2 false) atTop (𝓝 0) ∧
+      (∀ᶠ n in atTop, (1 / 24 : ℝ) ≤ (trScarce n).2 true ∧ (trScarce n).2 true ≤ 1 / 4) ∧
+      -- 4. Frozen-bond control (η = 0)
+      (∀ n, (trFrozen n).2 false = 1 / 5 ∧ (trFrozen n).2 true = 1 / 50) := by
+  dsimp only
+  let γ₂ : Fin 2 → ℝ := ![1, 1 / 2]
+  let cComp : ℝ := 1 / 256
+  let clock : ℕ → ℕ := fun n => n + 1
+  let θ₀ : Bool → ℝ := fun b => if b then Real.arccos (1 / 4) else 0
+  let k₀ : Bool → ℝ := fun b => if b then 1 / 50 else 1 / 5
+  let tuA : Profile 2 := ![1 / 8, 0]
+  let tvA : Profile 2 := ![-1 / 8, 0]
+  let tuB : Profile 2 := ![1 / 4, 1 / 4]
+  let tvB : Profile 2 := ![1 / 4, -1 / 4]
+  let zuA : Fin 2 → ℕ → ℝ := fun h => signs ((1 + tuA h) / 2)
+  let zvA : Fin 2 → ℕ → ℝ := fun h => signs ((1 + tvA h) / 2)
+  let zuB : Fin 2 → ℕ → ℝ := fun h => signs ((1 + tuB h) / 2)
+  let zvB : Fin 2 → ℕ → ℝ := fun h => signs ((1 + tvB h) / 2)
+  have htuA : bankAdmissible tuA := fun h => by fin_cases h <;> norm_num [tuA]
+  have htvA : bankAdmissible tvA := fun h => by fin_cases h <;> norm_num [tvA]
+  have htuB : bankAdmissible tuB := fun h => by fin_cases h <;> norm_num [tuB]
+  have htvB : bankAdmissible tvB := fun h => by fin_cases h <;> norm_num [tvB]
+  have hclk : Tendsto clock atTop atTop := tendsto_add_atTop_nat 1
+  have hfreq : Tendsto (empFreq clock clock) atTop (𝓝 (1 / 2 : ℝ)) := by
+    have hconst : empFreq clock clock = fun _ => (1 / 2 : ℝ) := by
+      funext n; unfold empFreq clock
+      have hp : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+      field_simp [hp.ne']; ring
+    rw [hconst]; exact tendsto_const_nhds
+  have hlim : ∀ (t : Profile 2) (h : Fin 2),
+      Tendsto (mean (signs ((1 + t h) / 2))) atTop (𝓝 (t h)) := fun t h => by
+    simpa only [show 2 * ((1 + t h) / 2) - 1 = t h by ring] using signs_limit ((1 + t h) / 2)
+  have hlA : Tendsto (empVal γ₂ zuA zvA clock clock) atTop (𝓝 (1 / 128 : ℝ)) := by
+    have h := empVal_tendsto γ₂ htuA htvA hclk hclk hfreq (hlim tuA) (hlim tvA)
+    have heq : sepVal γ₂ (1 / 2) (1 - (1 / 2 : ℝ)) tuA tvA = 1 / 128 := by
+      norm_num [sepVal, Fin.sum_univ_two, γ₂, tuA, tvA]
+    rwa [heq] at h
+  have hlB : Tendsto (empVal γ₂ zuB zvB clock clock) atTop (𝓝 (1 / 64 : ℝ)) := by
+    have h := empVal_tendsto γ₂ htuB htvB hclk hclk hfreq (hlim tuB) (hlim tvB)
+    have heq : sepVal γ₂ (1 / 2) (1 - (1 / 2 : ℝ)) tuB tvB = 1 / 64 := by
+      norm_num [sepVal, Fin.sum_univ_two, γ₂, tuB, tvB]
+    rwa [heq] at h
+  let v : ℕ → Bool → ℝ := fun n b =>
+    if b then empVal γ₂ zuB zvB clock clock n else empVal γ₂ zuA zvA clock clock n
+  let θtr : ℕ → Bool → ℝ := fun n b =>
+    adlerTraj 1 (1 / 2) (fun m => dynDetune (1 / 2) (1 / (1 / 8 : ℝ)) 32 cComp (v m b)) (θ₀ b) n
+  have hr8 : (1 / (1 / 8 : ℝ) : ℝ) = 8 := by norm_num
+  have hlockA := adler_locks (r := 1 / (1 / 8 : ℝ)) (Kφ := 1 / 2) (τ := 1) (β := 32)
+    (c := cComp) (V := 1 / 128) (θ₀ := 0) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) le_rfl (Real.arccos_nonneg _) hlA
+  have hlockB := adler_locks (r := 1 / (1 / 8 : ℝ)) (Kφ := 1 / 2) (τ := 1) (β := 32)
+    (c := cComp) (V := 1 / 64) (θ₀ := Real.arccos (1 / 4)) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (Real.arccos_nonneg _) (by norm_num [hr8]) hlB
+  have hdaA : dynAlign (1 / (1 / 8 : ℝ)) 32 cComp (1 / 128) = 5 / 8 := by
+    norm_num [dynAlign, cComp]
+  have hdaB : dynAlign (1 / (1 / 8 : ℝ)) 32 cComp (1 / 64) = 7 / 8 := by
+    norm_num [dynAlign, cComp]
+  have hcos_nn : ∀ n b, 0 ≤ Real.cos (θtr n b) := by
+    intro n b; cases b
+    · exact le_trans (by norm_num) (hlockA.1 n).2.2
+    · exact le_trans (by norm_num) (hlockB.1 n).2.2
+  let cLim : Bool → ℝ := fun b => if b then 7 / 8 else 5 / 8
+  have hcos_lim : ∀ b, Tendsto (fun n => Real.cos (θtr n b)) atTop (𝓝 (cLim b)) := by
+    intro b; cases b
+    · simpa only [θtr, θ₀, v, cLim, hdaA, Bool.false_eq_true, ↓reduceIte] using hlockA.2.2
+    · simpa only [θtr, θ₀, v, cLim, hdaB, ↓reduceIte] using hlockB.2.2
+  have hk₀_pos : ∀ b, 0 < k₀ b := fun b => by cases b <;> norm_num [k₀]
+  have hk₀_sum : ∑ b : Bool, k₀ b ≤ compCap (1 / 8) (1 / 2) := by
+    norm_num [Fintype.sum_bool, k₀, compCap]
+  have hwta := comp_winner_takes_all (η := 1 / 2) (lam₀ := 1 / 8) (μ := 1 / 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hcos_nn hcos_lim hk₀_pos hk₀_sum true (by norm_num [cLim])
+    (fun b hb => by cases b; norm_num [cLim, compCap]; exact (hb rfl).elim)
+  have hcoexA := (comp_abundant_coexistence (η := 1 / 2) (lam₀ := 1 / 8)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hcos_nn hcos_lim hk₀_pos false).1 (by norm_num [cLim])
+  have hcoexB := (comp_abundant_coexistence (η := 1 / 2) (lam₀ := 1 / 8)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hcos_nn hcos_lim hk₀_pos true).1 (by norm_num [cLim])
+  have hcfA : (1 / 3 : ℝ) < cosFloor (1 / (1 / 8 : ℝ)) (cLim false) := by
+    have heq : cosFloor (1 / (1 / 8 : ℝ)) (cLim false) = Real.sqrt (2 / 9) := by
+      unfold cosFloor; norm_num [cLim]
+    rw [heq]; exact Real.lt_sqrt_of_sq_lt (by norm_num)
+  have hcfB : (2 / 3 : ℝ) < cosFloor (1 / (1 / 8 : ℝ)) (cLim true) := by
+    have heq : cosFloor (1 / (1 / 8 : ℝ)) (cLim true) = Real.sqrt (6 / 11) := by
+      unfold cosFloor; norm_num [cLim]
+    rw [heq]; exact Real.lt_sqrt_of_sq_lt (by norm_num)
+  have hwin_eq : compWinFloor (1 / 8) (1 / 2) (cLim true) = 1 / 24 := by
+    norm_num [compWinFloor, cLim]
+  have hcap_eq : compCap (1 / 8) (1 / 2) = 1 / 4 := by norm_num [compCap]
+  refine ⟨zuA, zvA, zuB, zvB, fun h n => ⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact binary (by linarith [(abs_le.mp (htuA h)).1]) (by linarith [(abs_le.mp (htuA h)).2]) n
+  · exact binary (by linarith [(abs_le.mp (htvA h)).1]) (by linarith [(abs_le.mp (htvA h)).2]) n
+  · exact binary (by linarith [(abs_le.mp (htuB h)).1]) (by linarith [(abs_le.mp (htuB h)).2]) n
+  · exact binary (by linarith [(abs_le.mp (htvB h)).1]) (by linarith [(abs_le.mp (htvB h)).2]) n
+  · simpa only [coupledCompTraj_proj, θtr, θ₀, v, cLim, Bool.false_eq_true, ↓reduceIte] using hcos_lim false
+  · simpa only [coupledCompTraj_proj, θtr, θ₀, v, cLim, ↓reduceIte] using hcos_lim true
+  · filter_upwards [hcoexA.2, hcoexB.2] with n hA hB
+    simp only [coupledCompTraj_proj]
+    exact ⟨lt_of_lt_of_le hcfA hA.1, lt_of_lt_of_le hcfB hB.1⟩
+  · have := hwta.1 false (by decide)
+    simpa only [coupledCompTraj_proj] using this
+  · filter_upwards [hwta.2.2] with n hn
+    simp only [coupledCompTraj_proj, hwin_eq, hcap_eq] at hn ⊢
+    exact hn
+  · intro n
+    rw [(coupledCompTraj_proj 0 (1 / 8) (1 / 2) 1 (1 / 2) 32 cComp v θ₀ k₀ n).2,
+      (comp_frozen_and_zero_control 0 (1 / 8) (1 / 2) _ k₀).1 n]
+    norm_num [k₀]
+
+private def spliceAut (N : ℕ) (pre post : ℕ → ℝ) (k : ℕ) : ℝ :=
+  if k < N then pre k else post (k - N)
+
+/-- **Two-phase switched competitive takeover witness (actual crossed regimes in both
+phases, zero reset).** On the driven one-way coupled `(A_φ, A_K)` shared-cost competitive
+system (`lam₀ = 1/8`, `μ = 1/2`, `η = 1/2`, fixed `Kφ = 1/2`, `τ = 1`, `β = 32`,
+`cComp = 1/256`) using supplied candidate-indexed binary `±1` streams on `n + 1` clocks:
+- **Phase 1 (`n ≤ N`):** Starting with `B` 10× stronger and aligned (`k_B(0) = 1/5`, `θ_B(0) = 0`)
+  and `A` tiny and misaligned (`k_A(0) = 1/50`, `θ_A(0) = arccos(1/4)`), `A` leads (`1/64` vs `1/128`),
+  driving its phase toward `arccos(7/8)` while establishing the finite bond crossing
+  `k_A(N) ≥ 1/24` and pushing `0 < k_B(N) < 1/100`.
+- **Phase 2 (regime switch at `N + 1`, zero reset of accumulators, phases, or bonds):**
+  `B` rises to `1/64` while `A` drops to `1/128`; `B`'s phase locks toward `arccos(7/8)` and
+  its bond recovers from `< 1/100` upward into `[1/24, 1/4]` eventually, while `A → 0`. -/
+theorem comp_switched_takeover_witness :
+    let γ₂ : Fin 2 → ℝ := ![1, 1 / 2]
+    let cComp : ℝ := 1 / 256
+    let clock : ℕ → ℕ := fun n => n + 1
+    let θ₀ : Bool → ℝ := fun b => if b then 0 else Real.arccos (1 / 4)
+    let k₀ : Bool → ℝ := fun b => if b then 1 / 5 else 1 / 50
+    ∃ (zuA zvA zuB zvB : Fin 2 → ℕ → ℝ) (N : ℕ),
+      (∀ h n, (zuA h n = 1 ∨ zuA h n = -1) ∧ (zvA h n = 1 ∨ zvA h n = -1) ∧
+              (zuB h n = 1 ∨ zuB h n = -1) ∧ (zvB h n = 1 ∨ zvB h n = -1)) ∧
+      let v : ℕ → Bool → ℝ := fun n b =>
+        if b then empVal γ₂ zuB zvB clock clock n else empVal γ₂ zuA zvA clock clock n
+      let tr := coupledCompTraj (1 / 2) (1 / 8) (1 / 2) 1 (1 / 2) 32 cComp v θ₀ k₀
+      -- Phase 1 crossing at finite time N: A wins >= 1/24, B pushed into (0, 1/100)
+      (1 / 24 : ℝ) ≤ (tr N).2 false ∧
+      0 < (tr N).2 true ∧ (tr N).2 true < 1 / 100 ∧
+      -- Phase 2 post-switch takeover without reset: B recovers to [1/24, 1/4], A -> 0
+      Tendsto (fun n => (tr n).2 false) atTop (𝓝 0) ∧
+      (∀ᶠ n in atTop, (1 / 24 : ℝ) ≤ (tr n).2 true ∧ (tr n).2 true ≤ 1 / 4) := by
+  dsimp only
+  let γ₂ : Fin 2 → ℝ := ![1, 1 / 2]
+  let cComp : ℝ := 1 / 256
+  let clock : ℕ → ℕ := fun n => n + 1
+  let θ₀ : Bool → ℝ := fun b => if b then 0 else Real.arccos (1 / 4)
+  let k₀ : Bool → ℝ := fun b => if b then 1 / 5 else 1 / 50
+  let tLow_u : Profile 2 := ![1 / 8, 0]
+  let tLow_v : Profile 2 := ![-1 / 8, 0]
+  let tHi_u : Profile 2 := ![1 / 4, 1 / 4]
+  let tHi_v : Profile 2 := ![1 / 4, -1 / 4]
+  let zLo_u : Fin 2 → ℕ → ℝ := fun h => signs ((1 + tLow_u h) / 2)
+  let zLo_v : Fin 2 → ℕ → ℝ := fun h => signs ((1 + tLow_v h) / 2)
+  let zHi_u : Fin 2 → ℕ → ℝ := fun h => signs ((1 + tHi_u h) / 2)
+  let zHi_v : Fin 2 → ℕ → ℝ := fun h => signs ((1 + tHi_v h) / 2)
+  have htLo_u : bankAdmissible tLow_u := fun h => by fin_cases h <;> norm_num [tLow_u]
+  have htLo_v : bankAdmissible tLow_v := fun h => by fin_cases h <;> norm_num [tLow_v]
+  have htHi_u : bankAdmissible tHi_u := fun h => by fin_cases h <;> norm_num [tHi_u]
+  have htHi_v : bankAdmissible tHi_v := fun h => by fin_cases h <;> norm_num [tHi_v]
+  have hclk : Tendsto clock atTop atTop := tendsto_add_atTop_nat 1
+  have hfreq : Tendsto (empFreq clock clock) atTop (𝓝 (1 / 2 : ℝ)) := by
+    have hconst : empFreq clock clock = fun _ => (1 / 2 : ℝ) := by
+      funext n; unfold empFreq clock
+      have hp : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+      field_simp [hp.ne']; ring
+    rw [hconst]; exact tendsto_const_nhds
+  have hlim : ∀ (t : Profile 2) (h : Fin 2),
+      Tendsto (mean (signs ((1 + t h) / 2))) atTop (𝓝 (t h)) := fun t h => by
+    simpa only [show 2 * ((1 + t h) / 2) - 1 = t h by ring] using signs_limit ((1 + t h) / 2)
+  have hbin : ∀ (t : Profile 2) (ht : bankAdmissible t) (h : Fin 2) (n : ℕ),
+      signs ((1 + t h) / 2) n = 1 ∨ signs ((1 + t h) / 2) n = -1 := fun t ht h n =>
+    binary (by linarith [(abs_le.mp (ht h)).1]) (by linarith [(abs_le.mp (ht h)).2]) n
+  have hk₀_pos : ∀ b, 0 < k₀ b := fun b => by cases b <;> norm_num [k₀]
+  have hk₀_sum : ∑ b : Bool, k₀ b ≤ compCap (1 / 8) (1 / 2) := by
+    norm_num [Fintype.sum_bool, k₀, compCap]
+  -- Phase 1 unspliced trajectory: A = Hi (1/64 -> 7/8), B = Lo (1/128 -> 5/8)
+  have hVLo : sepVal γ₂ (1 / 2) (1 - (1 / 2 : ℝ)) tLow_u tLow_v = 1 / 128 := by
+    norm_num [sepVal, Fin.sum_univ_two, γ₂, tLow_u, tLow_v]
+  have hVHi : sepVal γ₂ (1 / 2) (1 - (1 / 2 : ℝ)) tHi_u tHi_v = 1 / 64 := by
+    norm_num [sepVal, Fin.sum_univ_two, γ₂, tHi_u, tHi_v]
+  have hlHi := hVHi ▸ empVal_tendsto γ₂ htHi_u htHi_v hclk hclk hfreq (hlim tHi_u) (hlim tHi_v)
+  have hlLo := hVLo ▸ empVal_tendsto γ₂ htLo_u htLo_v hclk hclk hfreq (hlim tLow_u) (hlim tLow_v)
+  let vPre : ℕ → Bool → ℝ := fun n b =>
+    if b then empVal γ₂ zLo_u zLo_v clock clock n else empVal γ₂ zHi_u zHi_v clock clock n
+  let θPre : ℕ → Bool → ℝ := fun n b =>
+    adlerTraj 1 (1 / 2) (fun m => dynDetune (1 / 2) (1 / (1 / 8 : ℝ)) 32 cComp (vPre m b)) (θ₀ b) n
+  have hr8 : (1 / (1 / 8 : ℝ) : ℝ) = 8 := by norm_num
+  have hlockPreA := adler_locks (r := 1 / (1 / 8 : ℝ)) (Kφ := 1 / 2) (τ := 1) (β := 32)
+    (c := cComp) (V := 1 / 64) (θ₀ := Real.arccos (1 / 4)) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (Real.arccos_nonneg _) (by norm_num [hr8]) hlHi
+  have hlockPreB := adler_locks (r := 1 / (1 / 8 : ℝ)) (Kφ := 1 / 2) (τ := 1) (β := 32)
+    (c := cComp) (V := 1 / 128) (θ₀ := 0) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) le_rfl (Real.arccos_nonneg _) hlLo
+  have hdaLo : dynAlign (1 / (1 / 8 : ℝ)) 32 cComp (1 / 128) = 5 / 8 := by
+    norm_num [dynAlign, cComp]
+  have hdaHi : dynAlign (1 / (1 / 8 : ℝ)) 32 cComp (1 / 64) = 7 / 8 := by
+    norm_num [dynAlign, cComp]
+  have hcosPre_nn : ∀ n b, 0 ≤ Real.cos (θPre n b) := by
+    intro n b; cases b
+    · exact le_trans (by norm_num) (hlockPreA.1 n).2.2
+    · exact le_trans (by norm_num) (hlockPreB.1 n).2.2
+  let cPre : Bool → ℝ := fun b => if b then 5 / 8 else 7 / 8
+  have hcosPre_lim : ∀ b, Tendsto (fun n => Real.cos (θPre n b)) atTop (𝓝 (cPre b)) := by
+    intro b; cases b
+    · simpa only [θPre, θ₀, vPre, cPre, hdaHi, Bool.false_eq_true, ↓reduceIte] using hlockPreA.2.2
+    · simpa only [θPre, θ₀, vPre, cPre, hdaLo, ↓reduceIte] using hlockPreB.2.2
+  have hwta1 := comp_winner_takes_all (η := 1 / 2) (lam₀ := 1 / 8) (μ := 1 / 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hcosPre_nn hcosPre_lim hk₀_pos hk₀_sum false (by norm_num [cPre])
+    (fun b hb => by cases b; exact (hb rfl).elim; norm_num [cPre, compCap])
+  have hwin1_eq : compWinFloor (1 / 8) (1 / 2) (cPre false) = 1 / 24 := by
+    norm_num [compWinFloor, cPre]
+  obtain ⟨N, hN⟩ := (eventually_and.mpr
+    ⟨hwta1.2.2, (hwta1.1 true (by decide)).eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 100))⟩).exists
+  -- Construct spliced streams at N + 1
+  let zuA := fun h => spliceAut (N + 1) (zHi_u h) (zLo_u h)
+  let zvA := fun h => spliceAut (N + 1) (zHi_v h) (zLo_v h)
+  let zuB := fun h => spliceAut (N + 1) (zLo_u h) (zHi_u h)
+  let zvB := fun h => spliceAut (N + 1) (zLo_v h) (zHi_v h)
+  let v : ℕ → Bool → ℝ := fun n b =>
+    if b then empVal γ₂ zuB zvB clock clock n else empVal γ₂ zuA zvA clock clock n
+  have hv_pre : ∀ n < N, v n = vPre n := by
+    intro n hn
+    funext b
+    have hs : ∀ (pu pv qu qv : Fin 2 → ℕ → ℝ),
+        empVal γ₂ (fun h => spliceAut (N + 1) (pu h) (qu h))
+          (fun h => spliceAut (N + 1) (pv h) (qv h)) clock clock n =
+        empVal γ₂ pu pv clock clock n := by
+      intro pu pv qu qv
+      unfold empVal; dsimp only; congr 1
+      refine Finset.sum_congr rfl fun h _ => ?_
+      have lu := learn_congr_aut (z₁ := spliceAut (N + 1) (pu h) (qu h)) (z₂ := pu h)
+        (n := clock n) fun k hk => by unfold spliceAut; unfold clock at hk; rw [if_pos (by omega)]
+      have lv := learn_congr_aut (z₁ := spliceAut (N + 1) (pv h) (qv h)) (z₂ := pv h)
+        (n := clock n) fun k hk => by unfold spliceAut; unfold clock at hk; rw [if_pos (by omega)]
+      rw [lu, lv]
+    cases b
+    · simpa only [v, vPre, Bool.false_eq_true, ↓reduceIte] using hs zHi_u zHi_v zLo_u zLo_v
+    · simpa only [v, vPre, ↓reduceIte] using hs zLo_u zLo_v zHi_u zHi_v
+  have htr_N : coupledCompTraj (1 / 2) (1 / 8) (1 / 2) 1 (1 / 2) 32 cComp v θ₀ k₀ N =
+      coupledCompTraj (1 / 2) (1 / 8) (1 / 2) 1 (1 / 2) 32 cComp vPre θ₀ k₀ N :=
+    coupledCompTraj_congr hv_pre
+  -- Phase 2 limits without reset
+  have htail_eq : ∀ (p q : ℕ → ℝ), (fun n => spliceAut (N + 1) p q ((N + 1) + n)) = q := by
+    intro p q; funext n; unfold spliceAut; rw [if_neg (by omega), Nat.add_sub_cancel_left]
+  have hlA2 : Tendsto (empVal γ₂ zuA zvA clock clock) atTop (𝓝 (1 / 128 : ℝ)) := by
+    have h := reversible_split_merge γ₂ (zu := zuA) (zv := zvA) htLo_u htLo_v hclk hclk hfreq (N + 1) (N + 1)
+      (fun h => by rw [htail_eq]; exact hlim tLow_u h)
+      (fun h => by rw [htail_eq]; exact hlim tLow_v h)
+    rwa [hVLo] at h
+  have hlB2 : Tendsto (empVal γ₂ zuB zvB clock clock) atTop (𝓝 (1 / 64 : ℝ)) := by
+    have h := reversible_split_merge γ₂ (zu := zuB) (zv := zvB) htHi_u htHi_v hclk hclk hfreq (N + 1) (N + 1)
+      (fun h => by rw [htail_eq]; exact hlim tHi_u h)
+      (fun h => by rw [htail_eq]; exact hlim tHi_v h)
+    rwa [hVHi] at h
+  let θtr : ℕ → Bool → ℝ := fun n b =>
+    adlerTraj 1 (1 / 2) (fun m => dynDetune (1 / 2) (1 / (1 / 8 : ℝ)) 32 cComp (v m b)) (θ₀ b) n
+  have hlock2A := adler_locks (r := 1 / (1 / 8 : ℝ)) (Kφ := 1 / 2) (τ := 1) (β := 32)
+    (c := cComp) (V := 1 / 128) (θ₀ := Real.arccos (1 / 4)) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (Real.arccos_nonneg _) (by norm_num [hr8]) hlA2
+  have hlock2B := adler_locks (r := 1 / (1 / 8 : ℝ)) (Kφ := 1 / 2) (τ := 1) (β := 32)
+    (c := cComp) (V := 1 / 64) (θ₀ := 0) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) le_rfl (Real.arccos_nonneg _) hlB2
+  have hcos2_nn : ∀ n b, 0 ≤ Real.cos (θtr n b) := by
+    intro n b; cases b
+    · exact le_trans (by norm_num) (hlock2A.1 n).2.2
+    · exact le_trans (by norm_num) (hlock2B.1 n).2.2
+  let cPost : Bool → ℝ := fun b => if b then 7 / 8 else 5 / 8
+  have hcos2_lim : ∀ b, Tendsto (fun n => Real.cos (θtr n b)) atTop (𝓝 (cPost b)) := by
+    intro b; cases b
+    · simpa only [θtr, θ₀, v, cPost, hdaLo, Bool.false_eq_true, ↓reduceIte] using hlock2A.2.2
+    · simpa only [θtr, θ₀, v, cPost, hdaHi, ↓reduceIte] using hlock2B.2.2
+  have hwta2 := comp_winner_takes_all (η := 1 / 2) (lam₀ := 1 / 8) (μ := 1 / 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hcos2_nn hcos2_lim hk₀_pos hk₀_sum true (by norm_num [cPost])
+    (fun b hb => by cases b; norm_num [cPost, compCap]; exact (hb rfl).elim)
+  have hwin2_eq : compWinFloor (1 / 8) (1 / 2) (cPost true) = 1 / 24 := by
+    norm_num [compWinFloor, cPost]
+  have hcap_eq : compCap (1 / 8) (1 / 2) = 1 / 4 := by norm_num [compCap]
+  have hBpos_N : 0 < (coupledCompTraj (1 / 2) (1 / 8) (1 / 2) 1 (1 / 2) 32 cComp vPre θ₀ k₀ N).2 true := by
+    rw [(coupledCompTraj_proj _ _ _ _ _ _ _ _ _ _ N).2]
+    exact (comp_invariant (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      hcosPre_nn hk₀_pos hk₀_sum N).1 true
+  refine ⟨zuA, zvA, zuB, zvB, N, fun h n => ⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold zuA spliceAut; split_ifs
+    · exact hbin tHi_u htHi_u h n
+    · exact hbin tLow_u htLo_u h (n - (N + 1))
+  · unfold zvA spliceAut; split_ifs
+    · exact hbin tHi_v htHi_v h n
+    · exact hbin tLow_v htLo_v h (n - (N + 1))
+  · unfold zuB spliceAut; split_ifs
+    · exact hbin tLow_u htLo_u h n
+    · exact hbin tHi_u htHi_u h (n - (N + 1))
+  · unfold zvB spliceAut; split_ifs
+    · exact hbin tLow_v htLo_v h n
+    · exact hbin tHi_v htHi_v h (n - (N + 1))
+  · rw [htr_N, (coupledCompTraj_proj _ _ _ _ _ _ _ _ _ _ N).2]
+    exact hwin1_eq ▸ hN.1.1
+  · rw [htr_N]; exact hBpos_N
+  · rw [htr_N, (coupledCompTraj_proj _ _ _ _ _ _ _ _ _ _ N).2]; exact hN.2
+  · have := hwta2.1 false (by decide)
+    simpa only [coupledCompTraj_proj] using this
+  · filter_upwards [hwta2.2.2] with n hn
+    simp only [coupledCompTraj_proj, hwin2_eq, hcap_eq] at hn ⊢
+    exact hn
+
+end
+
+open Foundation.Meta
+
+def node_consistent_clip : NodeMeta :=
+  { decl := ``consistent_clip, rung := 0, kind := .proven, root := .mathematics,
+    title := "Living directed oscillators converge to the clipped limiting mean for any real sample-mean limit",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_splitScore_causal : NodeMeta :=
+  { decl := ``splitScore_causal, rung := 0, kind := .proven, root := .mathematics,
+    title := "Raw-stream suffix occurrence sets, living child cells and empirical split scores depend strictly on earlier bits",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_raw_childCell_consistent : NodeMeta :=
+  { decl := ``raw_childCell_consistent, rung := 0, kind := .proven, root := .mathematics,
+    title := "Chronological raw-stream replay converges to the clipped conditional lag-h contrast of each suffix extension",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_noisy_tree_consistency : NodeMeta :=
+  { decl := ``noisy_tree_consistency, rung := 0, kind := .proven, root := .mathematics,
+    title := "Raw-stream splitScore converges to sepVal on clipped conditional profiles and decides splitting above or below price",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_noisy_stream_beats_exact_depth : NodeMeta :=
+  { decl := ``noisy_stream_beats_exact_depth, rung := 0, kind := .proven, root := .mathematics,
+    title := "On a zero-density noisy stream matching order-1 two-bit transitions Formation.depth diverges while shallow splitScore yields a depth-1 greedy stopping pattern",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_pulse_horizon_escapes_depth0_trap : NodeMeta :=
+  { decl := ``pulse_horizon_escapes_depth0_trap, rung := 0, kind := .proven, root := .mathematics,
+    title := "Horizon-2 raw-stream splitScore breaks the myopic depth-0 trap on pulse",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_hidden_parity_greedy_obstruction : NodeMeta :=
+  { decl := ``hidden_parity_greedy_obstruction, rung := 0, kind := .proven, root := .mathematics,
+    title := "Balanced 12-bit parity cycle sends H=1 and H=2 root splitScore to zero while depth-1 splits converge to 1/32",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_adler_on_spine : NodeMeta :=
+  { decl := ``adler_on_spine, rung := 0, kind := .proven, root := .spine,
+    title := "Phase-difference drift of two detuned unit oscillators under Spine.canonPhaseFlow equals the Adler law",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_adler_invariant_and_contraction : NodeMeta :=
+  { decl := ``adler_invariant_and_contraction, rung := 0, kind := .proven, root := .mathematics,
+    title := "Discrete Adler flow preserves the locking basin [0, arccos(2/r)] and contracts uniformly to arccos a",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_adler_locks : NodeMeta :=
+  { decl := ``adler_locks, rung := 0, kind := .proven, root := .mathematics,
+    title := "Discrete Adler angle locks to arccos(dynAlign) and cosine to dynAlign under convergent valuation from [0, arccos(2/r)]",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_adler_unlocked_drift : NodeMeta :=
+  { decl := ``adler_unlocked_drift, rung := 0, kind := .proven, root := .mathematics,
+    title := "Above the Adler locking bandwidth 2 Kφ the discrete phase gap slips monotonically to infinity",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_adler_unstable_equilibrium : NodeMeta :=
+  { decl := ``adler_unstable_equilibrium, rung := 0, kind := .proven, root := .rooted,
+    title := "The anti-aligned Adler fixed point pi - arccos a has negative cosine and strictly drains Spine.clr",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_clr_cos_dynamics : NodeMeta :=
+  { decl := ``clr_cos_dynamics, rung := 0, kind := .proven, root := .rooted,
+    title := "Live-phase Spine.clr bond preserves positivity, dissolves below 4/r and ignites above 4/r to cosFloor",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_coupled_phase_clr_on_spine : NodeMeta :=
+  { decl := ``coupled_phase_clr_on_spine, rung := 0, kind := .proven, root := .spine,
+    title := "The coupled two-layer step advances phase by Spine.canonPhaseFlow and bond by Spine.clr at the live phase gap",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_coupled_phase_clr_gate : NodeMeta :=
+  { decl := ``coupled_phase_clr_gate, rung := 0, kind := .proven, root := .rooted,
+    title := "Coupled Adler phase and living Bessel CLR bond bifurcate at slot price and recover tails without reset",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_comp_is_spine_clr : NodeMeta :=
+  { decl := ``comp_is_spine_clr, rung := 0, kind := .proven, root := .spine,
+    title := "Every bond in the shared-cost competitive family obeys Spine.clr at the shared maintenance rate",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_comp_invariant : NodeMeta :=
+  { decl := ``comp_invariant, rung := 0, kind := .proven, root := .rooted,
+    title := "Shared-cost Spine.clr preserves strict positivity and total-bond capacity compCap across any finite candidate set",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_comp_frozen_and_zero_control : NodeMeta :=
+  { decl := ``comp_frozen_and_zero_control, rung := 0, kind := .proven, root := .rooted,
+    title := "Shared-cost competitive Spine.clr stays frozen at zero gain and zero seeds never self-ignite",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_comp_winner_takes_all : NodeMeta :=
+  { decl := ``comp_winner_takes_all, rung := 0, kind := .proven, root := .rooted,
+    title := "Under shared-cost Spine.clr with positive seeds in compCap, convergent nonnegative cosines, profitable leader and strict Bessel curvature margin, rivals vanish and the leader persists in [compWinFloor, compCap]",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_comp_reversible_takeover : NodeMeta :=
+  { decl := ``comp_reversible_takeover, rung := 0, kind := .proven, root := .rooted,
+    title := "With positive seeds in compCap, nonnegative cosines converging after any finite prefix, profitable new leader and strict Bessel curvature margin, shared-cost Spine.clr reverses dominance without reset",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_comp_abundant_coexistence : NodeMeta :=
+  { decl := ``comp_abundant_coexistence, rung := 0, kind := .proven, root := .rooted,
+    title := "At zero shared scarcity all individually profitable Spine.clr gates ignite and coexist simultaneously",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_comp_near_tie_coexistence : NodeMeta :=
+  { decl := ``comp_near_tie_coexistence, rung := 0, kind := .proven, root := .rooted,
+    title := "Inside the Bessel curvature band strictly ranked profitable rivals form an exact stationary coexistence equilibrium under shared-cost Spine.clr",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_unified_autonomous_witness : NodeMeta :=
+  { decl := ``unified_autonomous_witness, rung := 0, kind := .proven, root := .rooted,
+    title := "Driven cascade witness couples empirical valuation, Adler locking and shared-cost Spine.clr so B overtakes profitable incumbent A while both coexist at zero scarcity",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_comp_switched_takeover_witness : NodeMeta :=
+  { decl := ``comp_switched_takeover_witness, rung := 0, kind := .proven, root := .rooted,
+    title := "Switched cascade witness crosses bond dominance from A to B on one driven Adler-CLR competitive system without reset",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+end Foundation.Rung0.DirectedMultiAttractorLearning.Autonomy

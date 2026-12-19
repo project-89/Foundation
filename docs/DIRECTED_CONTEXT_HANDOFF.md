@@ -10,18 +10,30 @@ With repeated observations it can discover which visible cues predict the
 same outcome when the cues fall into two groups with different odds.
 We then removed the cue list in a separate setting. On a repeating
 stream, the learner can distinguish moments that look alike and have
-the same next answer when their later futures differ. Looking beyond a
-single next step then lets the learner price a candidate split by its
-future usefulness: below a price-dependent encounter floor rare noise
+the same next answer when their later futures differ. Looking beyond a single next step lets the learner price a candidate split by
+its future usefulness: below a price-dependent encounter floor rare noise
 cannot pay for a permanent split at centered quadratic capital, delayed
-distinctions that look identical today can justify keeping two memories
-apart when a differing future lag carries positive weight, and a living
-Bessel CLR gate bond driven by the empirical surplus can ignite above
-cost, dissolve below cost, and cross back in either direction after a
-rule change without a reset. The open challenge is having the physical
-oscillators discover candidate histories, acquire phase locking, and
-reallocate memory autonomously without a supplied search, cue list, or
-comparator.
+distinctions that look identical today can justify keeping two memories apart
+when a differing future lag carries positive weight, and a living Bessel CLR
+gate bond can ignite above cost, dissolve below cost, and cross back after a
+rule change without a reset. In the `Autonomy` extension, three separate constructions advance the living
+substrate: causal statistical scoring evaluates candidate splits directly on a
+single noisy raw binary stream where exact consistency breaks down (producing a
+shallow depth-1 greedy stopping pattern while disclosing deeper 3-bit structure
+and an asymptotic balanced-parity obstruction at horizons 1 and 2); discrete
+Adler phase dynamics (`Spine.canonPhaseFlow`, at fixed `Kφ` driven by an
+explicit surplus-to-detuning transducer) acquire the phase gap one-way into
+`Spine.clr` (with phase-slip and anti-aligned controls); and shared-cost
+`Spine.clr` scarcity mediates physical winner-take-all exclusion and reversible
+takeover across individually profitable candidates under an explicit Bessel
+curvature margin (contrasted with exact near-tie coexistence inside the
+curvature band, abundant-budget coexistence, and frozen-bond controls). The
+physical witnesses consume supplied candidate-indexed observation banks rather
+than raw-stream `splitScore`. Composing raw-stream discovery into competitive
+physical gates, oscillator-driven candidate discovery, reciprocal bond-to-phase
+feedback (`k → Kφ`), unforced synthesis of the frequency transducer, non-greedy
+multi-bit noisy search, and multi-slot (`K > 1`) physical competition remain
+open.
 
 ## Technical details and receipts
 
@@ -429,11 +441,178 @@ realizing Split `A` (`tuA = ![1/8, 0]`, `tvA = ![-1/8, 0]`, `V₁ = V₂ =
    slot cap would require a separate competitive mechanism beyond
    independent gates.)
 
-**Open.** Unsupervised noisy history discovery without supplied cue pairs,
-autonomous oscillator-driven history search, phase-gap acquisition, and
-competitive multi-gate budget reallocation, adaptive closed-loop sampling
-under non-i.i.d. exploration, and pricing rare catastrophic events beyond
-unweighted quadratic capital remain open.
+**Open.** Local causal statistical split scoring on noisy raw streams, driven
+one-way Adler phase-gap acquisition via `Spine.canonPhaseFlow`, and physical
+shared-cost `Spine.clr` winner-take-all competition (under a Bessel curvature
+margin) are addressed as separate constructions in the `Autonomy` section
+immediately below. Oscillator-driven candidate discovery, composing raw-stream
+discovery into competitive physical gates, reciprocal bond-to-phase (`k → Kφ`)
+feedback, adaptive closed-loop sampling under non-i.i.d. exploration, unforced
+oscillator synthesis of the frequency transducer, non-greedy multi-bit search,
+multi-slot (`K > 1`) physical competition, and pricing rare catastrophic events
+beyond unweighted quadratic capital remain open.
+
+### Noisy raw-stream split scoring, driven Adler phase locking and shared-cost CLR competition
+
+**PROVEN (Lean 4)** in
+[`DirectedMultiAttractorLearning.Autonomy`](../Foundation/Rung0_Substrate/DirectedMultiAttractorLearning.lean).
+This section develops three separate constructions on the living substrate
+while keeping every hypothesis and boundary explicit.
+
+**1. Causal noisy context-tree split scoring from one raw binary stream.**
+`consistent_clip` extends `Observation.consistent` to arbitrary limiting
+sample means `t : ℝ` (the living oscillator converges to `clip t`, matching
+`t` verbatim when `|t| ≤ 1/4` and clipping stronger contrasts to `±1/4`). For
+a single raw binary stream `x : Formation.Stream` and a supplied parent suffix
+`(d, w)`, `occChild x n d b w h` records only completed suffix extensions
+`b :: w` whose lag-`h` continuation lies strictly before `n`, `childCell`
+replays their chronological signs into `Observation.learn`, and `splitScore`
+evaluates the empirical separation score (zero-visit convention `p = 0`,
+`splitScore = 0`; empty horizon `H = 0` gives `0`). `splitScore_causal` proves
+strict causality (dependence exclusively on bits `< n`).
+`raw_childCell_consistent` and `noisy_tree_consistency` prove that whenever
+both child counts diverge, their empirical frequency converges to `p`, and
+their raw conditional lag-`h` sign averages converge to `t₀ h` and `t₁ h`,
+`splitScore` converges to `sepVal` on the clipped profiles (exact `sepVal`
+when both profiles satisfy `|t| ≤ 1/4`), deciding splitting above `c` and
+stopping below `c`. Three raw-stream witnesses delineate both capability and
+limits:
+
+- `noisy_stream_beats_exact_depth`: on `noisyOrder1` (the deterministic 50-bit
+  periodic Euler cycle `base50` — whose one- and two-bit empirical transitions
+  match an order-1 transition law with shallow contrasts `±1/5 ∈ [-1/4, 1/4]`
+  and zero clipping bias on the tested depth-0 and depth-1 profiles — perturbed
+  on sparse blocks `0^{k-1} 1` at `8^k` (`k ≥ 2`) of cumulative density
+  `≤ (log₈ m + 1)^2 / m → 0`), exact-consistency `Formation.depth` diverges to
+  `∞`, whereas causal `H = 1` `splitScore` converges to `1/50` at depth `0` and
+  to `0` at both depth-1 leaves `![false]` and `![true]`, producing an eventual
+  depth-1 greedy stopping pattern for every `c ∈ (0, 1/50)`. *Deeper-structure
+  disclosure:* `base50` is not memoryless beyond two-bit histories — all four
+  depth-2 splits retain 3-bit predictive dependence with limiting `H = 1`
+  `splitScore = 3/100` (where raw contrasts exceed `1/4` and clip), which a
+  depth-1 greedy stopper misses.
+- `pulse_horizon_escapes_depth0_trap`: on `Formation.pulse` (`0011`), a myopic
+  (`H = 1`) depth-0 splitter sees `splitScore → 0`, whereas horizon `H = 2`
+  (`γ₂ 1 > 0`) sees `γ₂ 1 / 32 > 0` (with lag-1 conditional means `±1` clipped
+  to `±1/4`).
+- `hidden_parity_greedy_obstruction`: on the deterministic 12-bit balanced
+  parity cycle `xor12` (`000010110111`), BOTH `H = 1` and `H = 2` root (`d = 0`)
+  `splitScore` converge to `0` (defeating eventual positive-price root splitting
+  at horizons `1` and `2`), while both depth-1 splits (`![false]` and `![true]`)
+  converge to `1/32 > 0` at `H = 1` (with raw conditional means `±1/3` clipped
+  to `±1/4`). This obstruction is asymptotic and specific to horizons `H ∈ {1, 2}`
+  (transient finite-time scores such as `n = 6` or longer temporal horizons such
+  as lag index `3` / `H = 4` lie outside this claim).
+
+**2. Driven phase-gap acquisition via `Spine.canonPhaseFlow` (`A_φ`) coupled
+one-way into `Spine.clr` (`A_K`).** `adler_on_spine` roots the phase-difference
+drift of two unit oscillators coupled symmetrically by `Kφ` with detuning
+`![0, Δω]` directly on `Spine.canonPhaseFlow`, yielding
+`Δω - 2 Kφ sin(φ₁ - φ₀)`. Mapping valuation surplus `v - c` into clamped
+target alignment `dynAlign r β c v = min 1 (max (2/r) (4/r + β*(v - c))) ∈
+[2/r, 1]` and frequency detuning `dynDetune Kφ r β c v = 2 Kφ √(1 - dynAlign²)`
+drives discrete Adler updates `adlerStep τ Kφ Δω θ = θ + τ*(Δω - 2 Kφ sin θ)`
+at fixed `Kφ`. For `r > 4`, `0 < Kφ`, `0 < τ`, and `2 Kφ τ ≤ 1`,
+`adler_invariant_and_contraction` proves invariance of `[0, arccos(2/r)]` and
+uniform contraction `1 - 4 Kφ τ / r` to `arccos a`, and `adler_locks` proves
+that under convergent valuation `v n → V` from ANY initial angle
+`θ₀ ∈ [0, arccos(2/r)]`, the angle locks to `arccos(dynAlign r β c V)` and its
+cosine locks to `dynAlign r β c V`. Two explicit failure controls establish the
+locking boundaries: `adler_unlocked_drift` proves monotonic phase slip to `+∞`
+whenever `Kφ ≥ 0`, `τ > 0`, and `Δω > 2 Kφ`, and `adler_unstable_equilibrium`
+proves that `θ_u = π - arccos a` is a fixed point with `cos θ_u = -a ≤ -2/r < 0`
+that strictly drains `Spine.clr η r⁻¹ θ_u k < 0` for every `η, k > 0` even when
+`a > 4/r` (without separately exporting a stability theorem).
+`coupled_phase_clr_on_spine` roots the two-layer step `coupledPhaseCLRStep` on
+both `Spine.canonPhaseFlow` (`A_φ`) and `Spine.clr` (`A_K`) evaluated at the
+**live angle `θ`** (removing `arccos` from the bond law). `clr_cos_dynamics`
+and `coupled_phase_clr_gate` prove that under `0 < η`, `4 < r`, `2η < r`,
+`0 < Kφ`, `0 < τ`, `2 Kφ τ ≤ 1`, `0 < β`, `0 < k₀`, and ANY
+`θ₀ ∈ [0, arccos(2/r)]`, a convergent surplus tail `v (cut + n) → V` preserves
+`θ_n ∈ [0, arccos(2/r)]` and `k_n ∈ (0, max k₀ (r/2)]`, eventually persists
+above `cosFloor r (dynAlign r β c V) > 0` (using half-margin `(r * aLim - 4)/2`
+so strict crossing holds even when `dynAlign = 1`) for `V > c`, and converges
+to `0` (via geometric decay inside the proof) for `V < c`, without reset.
+*Honest scope:* `dynDetune` is an explicit surplus-to-frequency transducer and
+`Kφ` is fixed (one-way phase-to-bond cascade; the evolving CLR bond does not
+feed back into `A_φ`).
+
+**3. Physical multi-gate competitive budget mediation via shared-cost
+`Spine.clr`.** Across any finite candidate family `E`, coupling all candidate
+memory gates through one shared maintenance rate
+`sharedLambda lam₀ μ k = lam₀ + μ ∑_e k_e` defines `compStep` and `compTraj`.
+`comp_is_spine_clr` roots every bond increment directly on `Spine.clr`
+(`clrDrift`) at the shared maintenance cost and live angle `θ e`. For
+`0 < η < 2`, `0 < lam₀ < 1/4`, `0 < μ`, nonnegative cosines `0 ≤ cos(θ n e)`,
+and positive seeds summing to at most `compCap lam₀ μ = (1/2 - 2 lam₀)/(2μ)`,
+`comp_invariant` proves strict positivity `0 < k n e` and global capacity
+invariance `∑_e k n e ≤ compCap lam₀ μ` for all `n`.
+`comp_frozen_and_zero_control` verifies frozen-bond immobility (`η = 0`) and
+zero-seed non-ignition (`k₀ e = 0`). Under `0 < η ≤ 1`, `0 < lam₀ < 1/4`,
+`0 < μ`, nonnegative cosines `0 ≤ cos(θ n e)` converging to limiting cosines
+`c e` (`Real.cos (θ n e) → c e`), and positive seeds with `∑ k₀ ≤ compCap lam₀ μ`,
+if a unique leader `eStar` is profitable at base cost (`4 lam₀ < c eStar`) AND
+beats every rival modulo the strict Bessel curvature margin
+`∀ e ≠ eStar, c e < c eStar * (1 - compCap^2 / 4)`, then `comp_winner_takes_all`
+proves that EVERY rival `e ≠ eStar` (even if individually profitable and
+initially stronger inside `compCap`) converges to `0` (via geometric ratio
+contraction inside the proof), while `eStar` eventually persists inside
+`[compWinFloor lam₀ μ (c eStar), compCap lam₀ μ]` (`compWinFloor = min 1
+((cStar - 4 lam₀)/(1 + 16μ))`). `comp_reversible_takeover` proves post-switch
+takeover after any finite prefix `cut` without reset under the same hypotheses.
+Conversely, two coexistence results illustrate limits of exclusion:
+
+- `comp_abundant_coexistence`: at zero shared scarcity (`μ = 0`, `0 < η`,
+  `0 < lam₀ < 1/4`, `2 η lam₀ < 1`, nonnegative convergent cosines
+  `Real.cos (θ n e) → c e`, positive seeds `k₀ e > 0`), every individually
+  profitable gate (`4 lam₀ < c e`) eventually persists inside
+  `[cosFloor (1 / lam₀) (c e), max (k₀ e) ((1 / lam₀) / 2)]` while subcritical
+  gates (`c e < 4 lam₀`) converge to `0`.
+- `comp_near_tie_coexistence`: inside the excluded Bessel curvature band, even
+  at positive scarcity (`lam₀ = 1/8`, `μ = 1/2`, `η = 1/2`, `compCap = 1/4`),
+  strictly ranked individually profitable alignments
+  `1/2 < cos(θ true) < cos(θ false) < 1` with positive seeds `k₀ = (1/10, 1/20)`
+  (`∑ k₀ = 3/20 < 1/4`) form an exact stationary equilibrium (`compTraj ... n =
+  k₀` for all `n`) where the weaker rival survives indefinitely.
+
+Two concrete witnesses cover the driven one-way cascade **empirical valuation
+(from supplied candidate-indexed observation banks on synchronized `n + 1`
+clocks) → `dynDetune` → Adler phase acquisition (fixed `Kφ`) → competitive
+`Spine.clr`** on deterministic floor-difference `±1` streams
+(`Observation.signs`, `γ₂ = ![1, 1/2]`) in the exact profitable-pair regime of
+`myopic_vs_horizon_witness` (`cComp = 1/256`, `V₂(A) = 1/128 → 5/8`,
+`V₂(B) = 1/64 → 7/8`, `lam₀ = 1/8`, `β = 32`, `η = 1/2`, `Kφ = 1/2`, `τ = 1`).
+Neither witness consumes raw-stream `splitScore` or discovers its candidate
+family from a single unlabelled stream:
+
+- `unified_autonomous_witness`: starting with incumbent `A` 10× stronger and
+  aligned (`k_A(0) = 1/5`, `θ_A(0) = 0`) and challenger `B` tiny and misaligned
+  below the CLR threshold (`k_B(0) = 1/50`, `θ_B(0) = arccos(1/4)`),
+  `cos θ_A → 5/8` and `cos θ_B → 7/8`; under abundant budget (`μ = 0`), BOTH
+  eventually persist (`k_A > 1/3`, `k_B > 2/3`); under scarce shared-cost
+  `Spine.clr` (`μ = 1/2`, `compCap = 1/4`), `B` physically overtakes `A` upward
+  from `1/50` into `[1/24, 1/4]` eventually while the profitable incumbent `A`
+  converges from `1/5` to `0`; the frozen control (`η = 0`) stays stuck at
+  `(1/5, 1/50)`.
+- `comp_switched_takeover_witness`: actual two-phase switched bond dominance on
+  one driven `(A_φ, A_K)` shared-cost cascade with zero reset — Phase 1
+  (`n ≤ N`) starts with `B` dominant (`1/5`, `θ = 0`) and `A` tiny and
+  misaligned (`1/50`, `arccos(1/4)`), `A` leads (`1/64` vs `1/128`), driving
+  its phase toward `arccos(7/8)` while establishing the finite bond crossing
+  `k_A(N) ≥ 1/24` and pushing `0 < k_B(N) < 1/100`; splicing the supplied
+  streams at `N + 1` without resetting accumulators, phases, or bonds reverses
+  leadership so `B` recovers from `< 1/100` into `[1/24, 1/4]` eventually while
+  `A → 0`.
+
+**Open.** Composing raw-stream candidate discovery (`splitScore`) directly into
+competitive physical gates, oscillator-driven candidate search, reciprocal
+bond-to-phase (`k → Kφ`) feedback, unforced oscillator synthesis of the
+surplus-to-detuning transducer `dynDetune`, non-greedy multi-bit search over
+noisy raw streams (beyond balanced-parity obstructions like `xor12` and deeper
+correlations like depth-2 of `base50`), physical multi-slot (`K > 1`)
+competitive equilibria and general near-tie dynamics inside the Bessel
+curvature band, adaptive closed-loop sampling, and pricing rare catastrophic
+events remain open.
 
 ### Stage 2 import manifest
 
@@ -476,6 +655,21 @@ import. Start with `bank_field_on_spine`, `bank_capital_identity`,
 `gate_ignites_and_persists`, `empirical_gate_reversibility`,
 `switched_stream_gate_witness`, `budget_allocation_optimal`,
 `physical_budget_allocation_optimal` and `myopic_vs_horizon_witness`.
+
+For noisy raw-stream split scoring, driven Adler phase locking on
+`Spine.canonPhaseFlow`, and shared-cost `Spine.clr` competitive budget
+mediation use `Foundation.Rung0.DirectedMultiAttractorLearning.Autonomy` in
+that same import. Start with `consistent_clip`, `splitScore_causal`,
+`raw_childCell_consistent`, `noisy_tree_consistency`,
+`noisy_stream_beats_exact_depth`, `pulse_horizon_escapes_depth0_trap`,
+`hidden_parity_greedy_obstruction`, `adler_on_spine`,
+`adler_invariant_and_contraction`, `adler_locks`, `adler_unlocked_drift`,
+`adler_unstable_equilibrium`, `clr_cos_dynamics`, `coupled_phase_clr_on_spine`,
+`coupled_phase_clr_gate`, `comp_is_spine_clr`, `comp_invariant`,
+`comp_frozen_and_zero_control`, `comp_winner_takes_all`,
+`comp_reversible_takeover`, `comp_abundant_coexistence`,
+`comp_near_tie_coexistence`, `unified_autonomous_witness` and
+`comp_switched_takeover_witness`.
 
 ### Deduplication and limits
 
@@ -532,6 +726,31 @@ GPT-6.3 Astra rounds audited the new proofs and claims:
   corrected before final build and inventory regeneration. Neither round
   replaced formal integration certification.
 
+For the `Autonomy` pass, two bounded read-only GPT-6.3 Astra rounds audited the
+new proofs and claims:
+
+- **Round 1 (`FAIL (P1)` — 0 P0, 3 P1, 5 P2):** Independently confirmed all 23
+  initial Lean theorem bodies and witness arithmetic (plus numerical replay of
+  the two-phase dominance switch), and flagged three scope overclaims: `base50`
+  retains deeper 3-bit correlations at depth 2 (`splitScore = 3/100`) so the
+  noisy witness demonstrates a shallow depth-1 greedy stopping pattern rather
+  than exact order-1 recovery; the competitive overview omitted the Bessel
+  curvature margin and `compCap` seed bound (accompanied by an exact near-tie
+  coexistence counterexample inside the curvature band); and the physical
+  witnesses form a driven one-way phase-to-bond cascade over supplied
+  observation banks rather than consuming raw-stream `splitScore`. All three P1
+  findings and all five P2 notes were addressed, and the exact near-tie
+  coexistence equilibrium was formalized as a 24th theorem
+  (`comp_near_tie_coexistence`).
+- **Round 2 (`PASS WITH REPAIRS` — 0 P0, 0 P1, 2 P2):** Independently verified
+  all Round 1 repairs and the new `comp_near_tie_coexistence` proof, requesting
+  two minor wording refinements (not claiming sharpness/necessity of the
+  sufficient curvature bound from one counterexample, and retaining convergent
+  nonnegative cosines, positive seeds, and leader profitability in the two
+  competitive `NodeMeta` titles). Both wording refinements were applied before
+  the final build and registry regeneration. Neither round replaced formal
+  integration certification.
+
 ### Kernel checks
 
 The initial 118 theorem names were queried individually with `#print axioms`.
@@ -570,3 +789,15 @@ with warnings fatal. The separate repository-wide `lake --wfail` check failed
 on pre-existing warnings. Its 228 warning headers and the ordinary build's
 786 panic headers match the certified base. This branch leaves the unrelated
 sources unchanged.
+
+The 24 additional `Autonomy` theorems were checked with
+`lake env lean -DwarningAsError=true`, built cleanly via `lake build Foundation`,
+and queried individually with `#print axioms` from `import Foundation`. All 24
+depend only on `propext`, `Classical.choice` and `Quot.sound` (zero `sorry`,
+zero custom axioms, zero warnings). `lake exe gen_views` updated the compiled
+registry from 3,854 to 3,878 entries (3,877 proven + 1 existing imported
+assumption `K_BKT`, with all 3,854 prior entries preserved verbatim, for 240
+total additions across this branch; axiom cache self-check passed; zero
+cross-rung leaks; all root flags verified). The semantic bridge audit added 14
+strict spine laws (3 `.spine` + 11 `.rooted`) and 10 standalone mathematical
+results (0 conjunction bundles, 0 primitive-mention-only, 0 unrooted).
