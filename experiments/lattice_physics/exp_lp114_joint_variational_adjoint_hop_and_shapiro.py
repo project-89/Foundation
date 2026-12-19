@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """
-EXP-LP-114 (Rung 2.17 / Pinned Living-Gravity Target 3C-1b) — Joint Variational Implicit-Field
+EXP-LP-114 R2 (Rung 2.17 / Pinned Living-Gravity Target 3C-1b) — Joint Variational Implicit-Field
 Adjoint Equilibrium (Rigid-Wall Box-Tension No-Go vs. Free-Breathing P_ext = 0 Binding),
-Anisotropic Radial HOP Zero-Bending Diagnosis & Isotropic Fluid Cure, 4-Stage Shapiro Shortfall
-Decomposition & Breathing-Box Eulerian Restoration, and Living Thermal Bath Verification.
+Matched-Connectivity Anisotropic Radial HOP Diagnosis & Prescribed Isotropic-Covariance Cure,
+2x2x2 Separated Shapiro Decomposition (Boundary x Wave Dynamics x Centroid Readout),
+and Living Thermal Bath Verification.
 
 Lean 4 Companion:
-  Foundation/Rung2_Matter_3D/LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.lean (Module 114)
+  Foundation/Rung2_Matter_3D/LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.lean (Module 114 R2)
 
 Core Paradigm:
   "No AI, No Neural Networks — All Physics, Math, and Geometry — ALWAYS ON A LIVING LATTICE (dK/dt ≠ 0)."
 
-What Target 3C-1b Resolves Beyond EXP-LP-113 R2:
+What Target 3C-1b (R2 Remediation Following Independent Astra xhigh R1 Audit) Closes:
   1. True Joint Variational Equilibrium (Closes Astra R2 P1 on EXP-LP-113 R2):
      Replaces EXP-LP-113's alternating fixed-K vertex relaxation with ONE unified joint variational
      energy functional
@@ -20,33 +21,41 @@ What Target 3C-1b Resolves Beyond EXP-LP-113 R2:
      compiled-C99 discrete adjoint implicit-field force + 3D P1-FEM Maxwell stress tensor for the
      4th-order Module 109 diffusive-flux operator M(X) = R_0 (delta_gap L_ii + p_1 L_ii^2) plus
      exact mass-conserved ds/dX gradients. Proves head-to-head on all 16 blocks:
-       - Rigid-Wall (s_box = 1) volume clamping creates a strictly repulsive global box-tension
-         cell cross-term C_rigid > |F|, flipping complete joint binding POSITIVE (E_bind_rigid(A+B) > 0);
+       - Rigid-Wall (s_box = 1, conserving total hull volume) induces a strictly repulsive cell
+         cross-term C_rigid > |F|, flipping complete joint binding POSITIVE (E_bind_rigid(A+B) > 0);
        - Free-Breathing (P_ext = 0) boundary scaling eliminates C_rigid by >100x and restores true
          strictly negative joint-equilibrium binding (E_bind_breath(A+B) < 0 < E_bind_breath(A-B))
-         at verified convex local minima (independent central-FD |dE/dX| < 1e-4, d^2E/dX^2 > 0).
-  2. Anisotropic Radial HOP Zero-Bending Diagnosis & Isotropic Fluid Cure:
-     Directly measures quenched edge-flip fraction (~1-2%) and shell [2.0, 4.5] geometric edge
-     covariance shifts (dS_rr ~ 0, dS_tt ~ 3*Psi), proving quantitatively why raw unflipped HOP
-     fails to double bending (~1.1x) while overshooting Shapiro delay (~2.4x), and verifying that
-     restoring Module 114's isotropic fluid edge covariance (Sigma_rr = Sigma_tt = 2*Psi, CRN-paired)
-     immediately restores ~2.2x HOP bending alongside matching Shapiro delay.
-  3. 4-Stage Shapiro Shortfall Decomposition & Breathing-Box Eulerian Restoration:
-     Runs the exact 2x2 factorial (Rigid-Wall vs. Free-Breathing) x (Site-Count I_i = V_0 vs.
-     Eulerian I_i = V_i) with odd-symmetrized numerators and denominators across all 16 blocks,
-     isolating (i) rigid-wall exterior rarefaction Psi_ext > 0 and (ii) unweighted site-count
-     centroid bias +alpha*sigma^2, lifting odd Shapiro delay from ~1.39x -> ~1.87x (tracking odd
-     bending ~1.93x) while collapsing initial centroid bias >20x and verifying the O(A^2)
-     half-amplitude midpoint law and 1D open-vs-box Shapiro doubling.
+         with verified stationarity and positive directional curvature along observed deformations
+         (independent central-FD |dE/dlambda| < 1e-4, d^2E/dlambda^2 > 0; directional stability
+         along deformation, not full-Hessian certification).
+  2. Matched-Connectivity Anisotropic Radial HOP Diagnosis & Prescribed Isotropic-Covariance Cure:
+     Separately reports interior edge flips (~0.00%, proving bulk sites stay inside an unflipped
+     elastic cage) vs. outer-wall boundary-to-boundary diagonal flips (~1.09%), measures shell
+     [2.0, 4.5] geometric edge covariance shifts (dS_rr ~ 0, dS_tt ~ 3*Psi), and compares raw
+     radially-strained HOP on the EXACT MATCHED vacuum connectivity (eliminating outer-wall flip
+     confounding; ~1.13x bend / ~2.43x delay) against a prescribed isotropic-fluid edge-covariance
+     intervention on the paired vacuum graph (K_e^iso = K_e (V_on/V_vac)^{2/3}, ~2.11x bend / ~2.28x delay).
+  3. Complete 2x2x2 Separated Shapiro Decomposition (Boundary x Wave Dynamics x Centroid Readout):
+     Evaluates BOTH site-count and volume-weighted centroids on each identical wavepacket trajectory
+     across Rigid vs. Breathing boundaries and Site-Inertia (I_i = V_0) vs. Eulerian (I_i = V_i)
+     wave operators across all 16 blocks (with odd-symmetrized numerators and denominators),
+     cleanly separating:
+       (i)   Boundary effect: Free-Breathing removes relative exterior rarefaction
+             (psi_ext_fixed - psi_ext_breath > 0), lifting odd Shapiro delay at matched dynamics/readout;
+       (ii)  Wave-Dynamics effect: Eulerian inertia/stiffness (I_i = V_i, w_t ~ V^{+2/3}) removes
+             the site-inertia impedance mismatch, strongly lifting odd Shapiro delay at every matched
+             boundary and readout;
+       (iii) Centroid-Readout effect: Volume-weighted readout eliminates the +0.0051 initial spatial
+             centroid bias (>10x collapse) while lowering apparent delay on identical trajectories,
+             bringing Eulerian Breathing from ~2.23x (site-biased) down to ~1.86x (unbiased,
+             matching ~1.94x odd bending).
   4. Intrinsic Fixed-Mass Living Thermal Bath Amplification on the Joint-Equilibrium Breathing Graph:
-     Verifies Warm vs. Stiff living 3D XY CliffordCLR bath amplification vs. exact 1.000x executed
-     Frozen-Bath null with strictly fixed physical source mass on the converged breathing Eulerian
-     graph.
+     Verifies Warm vs. Stiff living 3D XY CliffordCLR scalar bath amplification vs. exact 1.000x
+     executed Frozen-Bath null with strictly fixed physical source mass on the converged breathing
+     Eulerian graph (noting the bath evolves on a separate periodic 3D XY lattice).
 
 Honest Scope Boundary (Preserved Explicitly):
-  - Closes Target 3C-1b (joint variational equilibrium binding, anisotropic HOP diagnosis, and
-    finite-packet Shapiro shortfall diagnosis/cure) conditioned on the 3D cohesive fluid EoS gap
-    Delta Gamma = 2/3.
+  - Closes Target 3C-1b conditioned on the 3D cohesive fluid EoS gap Delta Gamma = 2/3.
   - Does NOT derive Delta Gamma = 2/3 from a non-perturbative 4D CDT path integral (Target 3C-2:
     N_4 = 256k-512k C_b criticality & N_4 ~ 10^7 1/r^4 QRC separation; logged via EXP-LP-078)
     and does NOT dynamically derive Lambda_obs (Target 3C-3).
@@ -89,8 +98,8 @@ RESULTS_SHA = RESULTS_DIR / "exp_lp114_results.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig136_exp_lp114_joint_variational_adjoint_hop_and_shapiro.png"
 EXP078_JSON = RESULTS_DIR / "exp_lp078_results.json"
 
-PHILOX_NAMESPACE_CONF = 0x219A  # Virgin confirmatory namespace
-PHILOX_NAMESPACE_DEV = 0x2199   # Disjoint smoke/dev namespace (never collides with 0x219A)
+PHILOX_NAMESPACE_CONF = 0x219B  # Virgin R2 confirmatory namespace (R1 archived at 0x219A; dev at 0x2199)
+PHILOX_NAMESPACE_DEV = 0x2199   # Disjoint smoke/dev namespace (never collides with 0x219A or 0x219B)
 ALPHA_HOLM = 0.05
 
 # Main unstructured 3D Delaunay fluid geometry (exact 12,672-oscillator match to EXP-LP-113)
@@ -839,14 +848,16 @@ def run_part_g0_mpmath() -> Dict[str, Any]:
     cross_pred = (kv * beta ** 2 / 3) * sum(uA) * sum(uB)
     errs["rigid_box_cross_err"] = float(abs(cross_box - cross_pred))
 
-    # 2. Anisotropic radial HOP finite-ray integral + isotropic speed identity
+    # 2. Anisotropic radial HOP finite-ray integral + simulator-signed & positive-potential isotropic speed
     M_src, L_ray, b_ray = mp.mpf("0.04"), mp.mpf("6.5"), mp.mpf("2.2")
     int_aniso = mp.quad(lambda x: (mp.mpf(3) / 2) * M_src * b_ray ** 2 / (mp.sqrt(x * x + b_ray * b_ray) ** 3), [-L_ray, L_ray])
     closed_aniso = 3 * M_src * L_ray / mp.sqrt(L_ray ** 2 + b_ray ** 2)
     errs["aniso_hop_ftc_err"] = float(abs(int_aniso - closed_aniso))
-    K_t, Psi_t, th_t = mp.mpf("1.96"), mp.mpf("-0.015"), mp.mpf("0.73")
-    c2_iso = K_t * (1 + 2 * (mp.cos(th_t) ** 2 * (-Psi_t) + mp.sin(th_t) ** 2 * (-Psi_t)))
-    errs["iso_hop_angle_inv_err"] = float(abs(c2_iso - K_t * (1 - 2 * Psi_t)))
+    K_t, Psi_sim, th_t = mp.mpf("1.96"), mp.mpf("-0.015"), mp.mpf("0.73")
+    c2_iso_sim = K_t * (1 + 2 * (mp.cos(th_t) ** 2 * Psi_sim + mp.sin(th_t) ** 2 * Psi_sim))
+    c2_iso_pos = K_t * (1 + 2 * (mp.cos(th_t) ** 2 * (-Psi_sim) + mp.sin(th_t) ** 2 * (-Psi_sim)))
+    errs["iso_hop_sim_signed_err"] = float(abs(c2_iso_sim - K_t * (1 + 2 * Psi_sim)))
+    errs["iso_hop_pos_conv_err"] = float(abs(c2_iso_pos - K_t * (1 - 2 * Psi_sim)))
 
     # 3. Shapiro midpoint identity & unweighted vs Eulerian centroid bias
     c1, c2, cK, A = mp.mpf("1.85"), mp.mpf("20.0"), mp.mpf("1.0"), mp.mpf("0.0054")
@@ -1256,6 +1267,54 @@ def measure_om0(pts_c: np.ndarray, Kmat: Any, invM: np.ndarray) -> float:
     return math.sqrt(float(np.real(np.vdot(pw[int_m], (invM * (Kmat @ pw))[int_m]) / np.vdot(pw[int_m], pw[int_m]))))
 
 
+def propagate_packet_dual_readout(
+    pts_c: np.ndarray, Kmat: Any, invM: np.ndarray, om0: float,
+    weight_vol: np.ndarray, dt: float = WP_DT, nsteps: int = WP_NSTEPS,
+) -> Dict[str, Tuple[float, float, float]]:
+    """Propagate ONE single wavepacket trajectory and measure BOTH unweighted site-count
+    centroid ('site') and volume-weighted centroid ('vol') on that EXACT SAME trajectory,
+    cleanly isolating readout weighting from wave-operator dynamics."""
+    dx = pts_c[:, 0] - WP_X0
+    dy = pts_c[:, 1] - WP_B_IMP
+    dz = pts_c[:, 2]
+    env = np.exp(-0.5 * (dx * dx / (WP_SIG_X ** 2) + (dy * dy + dz * dz) / (WP_SIG_YZ ** 2)))
+    u = env * np.exp(1j * WP_K0 * dx)
+    v = (-1j * om0 + (om0 / WP_K0) * (dx / (WP_SIG_X ** 2))) * u
+    acc = -(invM * (Kmat @ u))
+    ts = np.empty(nsteps + 1, dtype=np.float64)
+    xs_s = np.empty(nsteps + 1, dtype=np.float64)
+    ys_s = np.empty(nsteps + 1, dtype=np.float64)
+    xs_v = np.empty(nsteps + 1, dtype=np.float64)
+    ys_v = np.empty(nsteps + 1, dtype=np.float64)
+    inv_om2 = 1.0 / (om0 * om0)
+    x_coord = pts_c[:, 0]
+    y_coord = pts_c[:, 1]
+    for s in range(nsteps + 1):
+        w_s = (u.real * u.real + u.imag * u.imag) + (v.real * v.real + v.imag * v.imag) * inv_om2
+        w_v = w_s * weight_vol
+        Ws = float(np.sum(w_s))
+        Wv = float(np.sum(w_v))
+        ts[s] = s * dt
+        xs_s[s] = float(np.sum(w_s * x_coord) / Ws)
+        ys_s[s] = float(np.sum(w_s * y_coord) / Ws)
+        xs_v[s] = float(np.sum(w_v * x_coord) / Wv)
+        ys_v[s] = float(np.sum(w_v * y_coord) / Wv)
+        if s < nsteps:
+            u = u + dt * v + (0.5 * dt * dt) * acc
+            acc2 = -(invM * (Kmat @ u))
+            v = v + (0.5 * dt) * (acc + acc2)
+            acc = acc2
+
+    def extract(xs_arr: np.ndarray, ys_arr: np.ndarray) -> Tuple[float, float, float]:
+        t_in = float(np.interp(-WP_GATE_X, xs_arr, ts))
+        t_out = float(np.interp(+WP_GATE_X, xs_arr, ts))
+        m_late = (xs_arr >= WP_SLOPE_XMIN) & (xs_arr <= WP_SLOPE_XMAX)
+        slope = float(np.polyfit(xs_arr[m_late], ys_arr[m_late], 1)[0])
+        return t_out - t_in, slope, float(xs_arr[0])
+
+    return {"site": extract(xs_s, ys_s), "vol": extract(xs_v, ys_v)}
+
+
 def propagate_packet(
     pts_c: np.ndarray, Kmat: Any, invM: np.ndarray, om0: float,
     weight_vol: np.ndarray | None = None, dt: float = WP_DT, nsteps: int = WP_NSTEPS,
@@ -1502,7 +1561,10 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
     psi_ext_b = float(np.mean((1.0 / 3.0) * np.log(on_b["V"][m_ext_b] / vac_b["V"][m_ext_b])))
     fd_dir_1b, fd_curv_1b = central_fd_stationarity(on_b, vac_b["pts"], int_idx, bdy_idx, True)
 
-    # 4. H3 — Complete 4-Stage Shapiro Shortfall Decomposition Ladder (2x2 Factorial, Odd-Symmetrized)
+    # 4. H3 — Complete 2x2x2 Separated Shapiro Decomposition (Boundary x Wave Dynamics x Centroid Readout)
+    # Evaluates BOTH site-count ('site_ro') and volume-weighted ('vol_ro') centroids on each IDENTICAL
+    # wavepacket trajectory (with matched K-only denominators per readout!), isolating wave-operator
+    # inertia dynamics from readout weighting cleanly!
     def eval_shapiro_pair(vac_st: Dict[str, Any], on_st: Dict[str, Any], an_st: Dict[str, Any]) -> Dict[str, Dict[str, float]]:
         K_vec = np.full(N, ks_m, dtype=np.float64)
         sim_v, vol_v, grads_v, _, _ = triangulate_3d(vac_st["pts"])
@@ -1511,58 +1573,73 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
         uk_p, _ = solve_diffusive_flux_clr_on_mesh(vac_st["pts"], sim_v, vol_v, grads_v, mask_int, int_idx, V0_site, src_p, K_inf=ks_m)
         uk_m, _ = solve_diffusive_flux_clr_on_mesh(vac_st["pts"], sim_v, vol_v, grads_v, mask_int, int_idx, V0_site, src_m, K_inf=ks_m)
         out: Dict[str, Dict[str, float]] = {}
-        for wmode in ["site", "euler"]:
-            K0, im0, V0_w = build_wave_ops(vac_st["pts"], K_vec, V0_site, wmode)
-            Kp, imp, _ = build_wave_ops(vac_st["pts"], ks_m * np.exp(uk_p), V0_site, wmode)
-            Km, imm, _ = build_wave_ops(vac_st["pts"], ks_m * np.exp(uk_m), V0_site, wmode)
-            K1, im1, V1_w = build_wave_ops(on_st["pts"], ks_m * np.exp(on_st["u"]), V0_site, wmode)
-            Ka, ima, Va_w = build_wave_ops(an_st["pts"], ks_m * np.exp(an_st["u"]), V0_site, wmode)
-            wv0 = V0_w if wmode == "euler" else None
-            wv1 = V1_w if wmode == "euler" else None
-            wva = Va_w if wmode == "euler" else None
+        for dyn in ["site", "euler"]:
+            K0, im0, V0_w = build_wave_ops(vac_st["pts"], K_vec, V0_site, dyn)
+            Kp, imp, _ = build_wave_ops(vac_st["pts"], ks_m * np.exp(uk_p), V0_site, dyn)
+            Km, imm, _ = build_wave_ops(vac_st["pts"], ks_m * np.exp(uk_m), V0_site, dyn)
+            K1, im1, V1_w = build_wave_ops(on_st["pts"], ks_m * np.exp(on_st["u"]), V0_site, dyn)
+            Ka, ima, Va_w = build_wave_ops(an_st["pts"], ks_m * np.exp(an_st["u"]), V0_site, dyn)
             om0 = measure_om0(vac_st["pts"], K0, im0)
-            t0_, th0, x0_0 = propagate_packet(vac_st["pts"], K0, im0, om0, wv0, dt=dt_s)
-            tp_, thp, _ = propagate_packet(vac_st["pts"], Kp, imp, om0, wv0, dt=dt_s)
-            tm_, thm, _ = propagate_packet(vac_st["pts"], Km, imm, om0, wv0, dt=dt_s)
-            t1_, th1, x0_1 = propagate_packet(on_st["pts"], K1, im1, om0, wv1, dt=dt_s)
-            ta_, tha, _ = propagate_packet(an_st["pts"], Ka, ima, om0, wva, dt=dt_s)
-            dk_th_lin = 0.5 * ((thp - th0) - (thm - th0))
-            dk_sh_lin = 0.5 * ((tp_ - t0_) - (tm_ - t0_))
-            d1_th, da_th = th1 - th0, tha - th0
-            d1_sh, da_sh = t1_ - t0_, ta_ - t0_
-            out[wmode] = {
-                "t0": float(t0_),
-                "d1_th": float(d1_th), "d1_sh": float(d1_sh),
-                "dk_th_lin": float(dk_th_lin), "dk_sh_lin": float(dk_sh_lin),
-                "raw_bend": float(d1_th / (thp - th0)),
-                "odd_bend": float(0.5 * (d1_th - da_th) / dk_th_lin),
-                "raw_shap": float(d1_sh / (tp_ - t0_)),
-                "raw_shap_over_linK": float(d1_sh / dk_sh_lin),
-                "odd_shap": float(0.5 * (d1_sh - da_sh) / dk_sh_lin),
-                "anti_bend": float(da_th / d1_th),
-                "anti_shap": float(da_sh / d1_sh),
-                "xs0_bias": float(x0_1 - x0_0),
-                "om0": float(om0),
-            }
+            r0 = propagate_packet_dual_readout(vac_st["pts"], K0, im0, om0, V0_w, dt=dt_s)
+            rp = propagate_packet_dual_readout(vac_st["pts"], Kp, imp, om0, V0_w, dt=dt_s)
+            rm = propagate_packet_dual_readout(vac_st["pts"], Km, imm, om0, V0_w, dt=dt_s)
+            r1 = propagate_packet_dual_readout(on_st["pts"], K1, im1, om0, V1_w, dt=dt_s)
+            ra = propagate_packet_dual_readout(an_st["pts"], Ka, ima, om0, Va_w, dt=dt_s)
+            for ro in ["site", "vol"]:
+                t0_, th0, x0_0 = r0[ro]
+                tp_, thp, _ = rp[ro]
+                tm_, thm, _ = rm[ro]
+                t1_, th1, x0_1 = r1[ro]
+                ta_, tha, _ = ra[ro]
+                dk_th_lin = 0.5 * ((thp - th0) - (thm - th0))
+                dk_sh_lin = 0.5 * ((tp_ - t0_) - (tm_ - t0_))
+                d1_th, da_th = th1 - th0, tha - th0
+                d1_sh, da_sh = t1_ - t0_, ta_ - t0_
+                out[f"{dyn}_dyn_{ro}_ro"] = {
+                    "t0": float(t0_),
+                    "d1_th": float(d1_th), "d1_sh": float(d1_sh),
+                    "dk_th_lin": float(dk_th_lin), "dk_sh_lin": float(dk_sh_lin),
+                    "raw_bend": float(d1_th / (thp - th0)),
+                    "odd_bend": float(0.5 * (d1_th - da_th) / dk_th_lin),
+                    "raw_shap": float(d1_sh / (tp_ - t0_)),
+                    "raw_shap_over_linK": float(d1_sh / dk_sh_lin),
+                    "odd_shap": float(0.5 * (d1_sh - da_sh) / dk_sh_lin),
+                    "anti_bend": float(da_th / d1_th),
+                    "anti_shap": float(da_sh / d1_sh),
+                    "xs0_bias": float(x0_1 - x0_0),
+                    "om0": float(om0),
+                }
         return out
 
     opt_f = eval_shapiro_pair(vac_f, on_f, an_f)
     opt_b = eval_shapiro_pair(vac_b, on_b, an_b)
 
-    # 5. H2 — Anisotropic Radial HOP Zero-Bending Diagnosis & Isotropic-Fluid Covariance Cure
+    # 5. H2 — Matched-Connectivity Anisotropic Radial HOP Diagnosis & Prescribed Isotropic-Covariance Cure
+    # Explicitly separates interior bulk edge flips (~0.00%) from outer-wall boundary-to-boundary flips,
+    # and matches edge connectivity (eu_v) identically between raw radially-strained HOP and the prescribed
+    # isotropic-fluid edge-covariance intervention on the paired vacuum graph!
     eu_v = edge_set(vac_b["sim"])
     eu_on = edge_set(on_b["sim"])
     sv_set = set(map(tuple, eu_v.tolist()))
     son_set = set(map(tuple, eu_on.tolist()))
-    edge_flip_frac = len(sv_set.symmetric_difference(son_set)) / (2.0 * max(len(sv_set), 1))
+    sym_diff = sv_set.symmetric_difference(son_set)
+    n_int_flips = sum(1 for (u_e, v_e) in sym_diff if (mask_int[u_e] or mask_int[v_e]))
+    n_bdy_flips = len(sym_diff) - n_int_flips
+    n_int_edges_v = sum(1 for (u_e, v_e) in sv_set if (mask_int[u_e] or mask_int[v_e]))
+    n_bdy_edges_v = len(sv_set) - n_int_edges_v
+    total_edge_flip_frac = len(sym_diff) / (2.0 * max(len(sv_set), 1))
+    interior_edge_flip_frac = n_int_flips / (2.0 * max(n_int_edges_v, 1))
+    boundary_edge_flip_frac = n_bdy_flips / (2.0 * max(n_bdy_edges_v, 1))
+
     sh_m = mask_int & (r_b >= 2.0) & (r_b <= 4.5)
     srr_v, stt_v = shell_edge_cov_on_mask(vac_b["pts"], eu_v, sh_m)
-    srr_o, stt_o = shell_edge_cov_on_mask(on_b["pts"], eu_on, sh_m)
+    srr_o, stt_o = shell_edge_cov_on_mask(on_b["pts"], eu_v, sh_m)
     dS_rr = float(np.mean((srr_o - srr_v) / srr_v))
     dS_tt = float(np.mean((stt_o - stt_v) / stt_v))
     psi_sh = float(np.mean((1.0 / 3.0) * np.log(on_b["V"][sh_m] / vac_b["V"][sh_m])))
 
-    # Raw unflipped HOP vs CRN-paired Isotropic-Fluid Covariance HOP (Module 114 Part 2C)
+    # Matched-connectivity raw HOP (eu_v on on_b["pts"]) vs. prescribed isotropic-fluid covariance HOP
+    # (eu_v on vac_b["pts"] with K_e^iso = K_e (V_on/V_vac)^{2/3}) + evolved-connectivity diagnostic!
     K_vec_s = np.full(N, ks_m, dtype=np.float64)
     sim_vb, vol_vb, grads_vb, _, _ = triangulate_3d(vac_b["pts"])
     src_p_b = build_conserved_source(vac_b["pts"], mask_int, V0_site, [((0.0, 0.0, 0.0), +SRC_PHYS_AMP)])
@@ -1573,25 +1650,29 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
     eur, evr = eu_on[:, 0], eu_on[:, 1]
     Kh_v, imh_v = build_hop_op(vac_b["pts"], eu_v, 0.5 * (K_vec_s[eu0] + K_vec_s[ev0]))
     Kh_k, imh_k = build_hop_op(vac_b["pts"], eu_v, 0.5 * (K_kp_s[eu0] + K_kp_s[ev0]))
-    Kh_raw, imh_raw = build_hop_op(on_b["pts"], eu_on, 0.5 * (K_on_s[eur] + K_on_s[evr]))
+    Kh_raw_matched, imh_raw_matched = build_hop_op(on_b["pts"], eu_v, 0.5 * (K_on_s[eu0] + K_on_s[ev0]))
+    Kh_raw_evol, imh_raw_evol = build_hop_op(on_b["pts"], eu_on, 0.5 * (K_on_s[eur] + K_on_s[evr]))
     vfac_e = (0.5 * (on_b["V"][eu0] + on_b["V"][ev0]) / (0.5 * (vac_b["V"][eu0] + vac_b["V"][ev0]))) ** (2.0 / 3.0)
     Ke_iso = 0.5 * (K_on_s[eu0] + K_on_s[ev0]) * vfac_e
     Kh_iso, imh_iso = build_hop_op(vac_b["pts"], eu_v, Ke_iso)
-    # Direct verification that isotropic-fluid weighted covariance restores dS_rr_iso == dS_tt_iso ~ 2*psi_sh!
+    # Direct verification that prescribed isotropic-fluid weighted covariance gives dS_rr_iso == dS_tt_iso ~ 2*psi_sh!
     srr_i, stt_i = shell_edge_cov_on_mask(vac_b["pts"], eu_v, sh_m, edge_weights=vfac_e)
     dS_rr_iso = float(np.mean((srr_i - srr_v) / srr_v))
     dS_tt_iso = float(np.mean((stt_i - stt_v) / stt_v))
 
-    om0_fem_b = opt_b["site"]["om0"]
+    om0_fem_b = opt_b["site_dyn_site_ro"]["om0"]
     om0_hop = measure_om0(vac_b["pts"], Kh_v, imh_v)
     dt_hop = dt_s / (om0_hop / om0_fem_b)
     ns_hop = int(round(WP_NSTEPS * 1.08))
     t0_h, th0_h, _ = propagate_packet(vac_b["pts"], Kh_v, imh_v, om0_hop, None, dt=dt_hop, nsteps=ns_hop)
     tk_h, thk_h, _ = propagate_packet(vac_b["pts"], Kh_k, imh_k, om0_hop, None, dt=dt_hop, nsteps=ns_hop)
-    tr_h, thr_h, _ = propagate_packet(on_b["pts"], Kh_raw, imh_raw, om0_hop, None, dt=dt_hop, nsteps=ns_hop)
+    trm_h, thrm_h, _ = propagate_packet(on_b["pts"], Kh_raw_matched, imh_raw_matched, om0_hop, None, dt=dt_hop, nsteps=ns_hop)
+    tre_h, thre_h, _ = propagate_packet(on_b["pts"], Kh_raw_evol, imh_raw_evol, om0_hop, None, dt=dt_hop, nsteps=ns_hop)
     ti_h, thi_h, _ = propagate_packet(vac_b["pts"], Kh_iso, imh_iso, om0_hop, None, dt=dt_hop, nsteps=ns_hop)
-    raw_hop_bend = float((thr_h - th0_h) / (thk_h - th0_h))
-    raw_hop_shap = float((tr_h - t0_h) / (tk_h - t0_h))
+    raw_hop_matched_bend = float((thrm_h - th0_h) / (thk_h - th0_h))
+    raw_hop_matched_shap = float((trm_h - t0_h) / (tk_h - t0_h))
+    raw_hop_evolved_bend = float((thre_h - th0_h) / (thk_h - th0_h))
+    raw_hop_evolved_shap = float((tre_h - t0_h) / (tk_h - t0_h))
     iso_hop_bend = float((thi_h - th0_h) / (thk_h - th0_h))
     iso_hop_shap = float((ti_h - t0_h) / (tk_h - t0_h))
 
@@ -1626,6 +1707,8 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
         dlnV_mid_A = float(np.mean(np.log(sA["V"][m_mid] / vac_st["V"][m_mid])))
         dlnV_mid_AB = float(np.mean(np.log(sAB["V"][m_mid] / vac_st["V"][m_mid])))
         dlnV_mid_AmB = float(np.mean(np.log(sAmB["V"][m_mid] / vac_st["V"][m_mid])))
+        hull_vol_rel_err_AB = abs(float(np.sum(sAB["V"]) - np.sum(vac_st["V"]))) / float(np.sum(vac_st["V"]))
+        dV_int_AB = float(np.sum(sAB["V"][int_idx]) - np.sum(vac_st["V"][int_idx]))
         tb_out[tag] = {
             "E_bind_tot_AB": float(eb_tot_AB), "E_bind_field_AB": float(eb_f_AB),
             "E_bind_cell_AB": float(eb_c_AB), "E_bind_qual_AB": float(eb_q_AB),
@@ -1635,6 +1718,8 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
             "max_g_inf": float(max(vac_st["g_inf"], sA["g_inf"], sB["g_inf"], smB["g_inf"], sAB["g_inf"], sAmB["g_inf"])),
             "fd_dir_AB": float(fd_ab), "fd_curv_AB": float(curv_ab),
             "s_box_AB": float(sAB["s_box"]),
+            "hull_vol_rel_err_AB": float(hull_vol_rel_err_AB),
+            "dV_int_AB": float(dV_int_AB),
             "post_flip_AB": float(sAB["post_polish_flip_frac"]),
             "dlnV_mid_A": dlnV_mid_A, "dlnV_mid_AB": dlnV_mid_AB, "dlnV_mid_AmB": dlnV_mid_AmB,
         }
@@ -1658,10 +1743,11 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
     Ke_bfw, ime_bfw, V_bfw = build_wave_ops(on_bfw["pts"], kfw_m * np.exp(on_bfw["u"]), V0_site, "euler")
     t1_efw, th1_efw, _ = propagate_packet(on_bfw["pts"], Ke_bfw, ime_bfw, om0_e_fw, V_bfw, dt=dt_fw)
 
-    shap_frac_stiff = opt_b["euler"]["d1_sh"] / opt_b["euler"]["t0"]
-    warm_over_stiff_bend = float((th1_ew - th0_ew) / opt_b["euler"]["d1_th"])
+    be_ref = opt_b["euler_dyn_vol_ro"]
+    shap_frac_stiff = be_ref["d1_sh"] / be_ref["t0"]
+    warm_over_stiff_bend = float((th1_ew - th0_ew) / be_ref["d1_th"])
     warm_over_stiff_shap = float(((t1_ew - t0_ew) / t0_ew) / shap_frac_stiff)
-    froz_warm_over_stiff_bend = float((th1_efw - th0_efw) / opt_b["euler"]["d1_th"])
+    froz_warm_over_stiff_bend = float((th1_efw - th0_efw) / be_ref["d1_th"])
     froz_warm_over_stiff_shap = float(((t1_efw - t0_efw) / t0_efw) / shap_frac_stiff)
 
     tot_inv = (
@@ -1687,6 +1773,7 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
             "r2_1r_psi_breath": r2_psi,
             "psi_ext_fixed": psi_ext_f,
             "psi_ext_breath": psi_ext_b,
+            "rel_rarefaction_fixed_minus_breath": float(psi_ext_f - psi_ext_b),
             "g_inf_breath": on_b["g_inf"],
             "fd_dir_1b": fd_dir_1b,
             "fd_curv_1b": fd_curv_1b,
@@ -1694,7 +1781,11 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
         },
         "twobody": tb_out,
         "hop": {
-            "edge_flip_frac": float(edge_flip_frac),
+            "total_edge_flip_frac": float(total_edge_flip_frac),
+            "interior_edge_flip_frac": float(interior_edge_flip_frac),
+            "boundary_edge_flip_frac": float(boundary_edge_flip_frac),
+            "n_interior_flips": int(n_int_flips),
+            "n_boundary_flips": int(n_bdy_flips),
             "psi_shell": float(psi_sh),
             "pred_3psi": float(3.0 * psi_sh),
             "pred_2psi": float(2.0 * psi_sh),
@@ -1704,16 +1795,24 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
             "abs_dS_rr_over_dS_tt": float(abs(dS_rr) / max(abs(dS_tt), 1e-12)),
             "dS_rr_iso": dS_rr_iso,
             "dS_tt_iso": dS_tt_iso,
-            "raw_hop_bend": raw_hop_bend,
-            "raw_hop_shap": raw_hop_shap,
+            "raw_hop_matched_conn_bend": raw_hop_matched_bend,
+            "raw_hop_matched_conn_shap": raw_hop_matched_shap,
+            "raw_hop_evolved_conn_bend": raw_hop_evolved_bend,
+            "raw_hop_evolved_conn_shap": raw_hop_evolved_shap,
+            "outer_wall_conn_bend_delta": float(raw_hop_evolved_bend - raw_hop_matched_bend),
             "iso_fluid_cov_hop_bend": iso_hop_bend,
             "iso_fluid_cov_hop_shap": iso_hop_shap,
+            "iso_arm_scope": "prescribed_isotropic_fluid_edge_covariance_on_paired_vacuum_graph",
         },
-        "shapiro_ladder": {
-            "fixed_site": opt_f["site"],
-            "fixed_euler": opt_f["euler"],
-            "breath_site": opt_b["site"],
-            "breath_euler": opt_b["euler"],
+        "shapiro_factorial": {
+            "rigid_site_dyn_site_ro": opt_f["site_dyn_site_ro"],
+            "rigid_site_dyn_vol_ro": opt_f["site_dyn_vol_ro"],
+            "rigid_euler_dyn_site_ro": opt_f["euler_dyn_site_ro"],
+            "rigid_euler_dyn_vol_ro": opt_f["euler_dyn_vol_ro"],
+            "breath_site_dyn_site_ro": opt_b["site_dyn_site_ro"],
+            "breath_site_dyn_vol_ro": opt_b["site_dyn_vol_ro"],
+            "breath_euler_dyn_site_ro": opt_b["euler_dyn_site_ro"],
+            "breath_euler_dyn_vol_ro": opt_b["euler_dyn_vol_ro"],
         },
         "thermal": {
             "g_mesh_warm": gm_bw,
@@ -1767,24 +1866,24 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
         fd_dir_alt = (Ep_a - Em_a) / 2e-4
         fd_dir_joint_f, fd_curv_joint_f = central_fd_stationarity(on_f, vac_f["pts"], int_idx, bdy_idx, False)
 
-        # (3) O(A^2) Half-Amplitude Midpoint Law on BREATH-EULER & FIXED-SITE (using exact linear c_K*A denominator!)
+        # (3) O(A^2) Half-Amplitude Midpoint Law on BREATH-EULER-VOL (using finite-amplitude odd K-only denominator!)
         hf_b = solve_joint_equilibrium(lib, vac_b["pts"], mask_int, int_idx, bdy_idx, V0_site, [((0.0, 0.0, 0.0), +0.5 * SRC_PHYS_AMP)], ks_m, ALPHA_MECH, LAM_QUAL, True, OPT_ON_MAXITER, OPT_N_RETRI)
         Ke_v0, ime_v0, V_v0 = build_wave_ops(vac_b["pts"], K_vec_s, V0_site, "euler")
-        om0_eb = opt_b["euler"]["om0"]
-        t0_eb = opt_b["euler"]["t0"]
+        om0_eb = be_ref["om0"]
+        t0_eb = be_ref["t0"]
         Ke_hf, ime_hf, V_hf = build_wave_ops(hf_b["pts"], ks_m * np.exp(hf_b["u"]), V0_site, "euler")
         thf_eb, _, _ = propagate_packet(hf_b["pts"], Ke_hf, ime_hf, om0_eb, V_hf, dt=dt_s)
-        R_A_linK = opt_b["euler"]["raw_shap_over_linK"]
-        R_odd_eb = opt_b["euler"]["odd_shap"]
-        R_half_linK = float((thf_eb - t0_eb) / (0.5 * opt_b["euler"]["dk_sh_lin"]))
+        R_A_linK = be_ref["raw_shap_over_linK"]
+        R_odd_eb = be_ref["odd_shap"]
+        R_half_linK = float((thf_eb - t0_eb) / (0.5 * be_ref["dk_sh_lin"]))
         R_mid_pred = 0.5 * (R_A_linK + R_odd_eb)
 
-        # (4) dt/2 convergence on BREATH-EULER + 1D open-vs-box Shapiro + uniform isotropic HOP s^2 check
+        # (4) dt/2 convergence on BREATH-EULER-VOL + 1D open-vs-box Shapiro + uniform isotropic HOP s^2 check
         Ke_1b, ime_1b, V_1b = build_wave_ops(on_b["pts"], ks_m * np.exp(on_b["u"]), V0_site, "euler")
         t0_dt2, th0_dt2, _ = propagate_packet(vac_b["pts"], Ke_v0, ime_v0, om0_eb, V_v0, dt=0.5 * dt_s, nsteps=2 * WP_NSTEPS)
         t1_dt2, th1_dt2, _ = propagate_packet(on_b["pts"], Ke_1b, ime_1b, om0_eb, V_1b, dt=0.5 * dt_s, nsteps=2 * WP_NSTEPS)
-        dt2_dth_err = abs((th1_dt2 - th0_dt2) - opt_b["euler"]["d1_th"]) / max(abs(opt_b["euler"]["d1_th"]), 1e-12)
-        dt2_dsh_err = abs((t1_dt2 - t0_dt2) - opt_b["euler"]["d1_sh"]) / max(abs(opt_b["euler"]["d1_sh"]), 1e-12)
+        dt2_dth_err = abs((th1_dt2 - th0_dt2) - be_ref["d1_th"]) / max(abs(be_ref["d1_th"]), 1e-12)
+        dt2_dsh_err = abs((t1_dt2 - t0_dt2) - be_ref["d1_sh"]) / max(abs(be_ref["d1_sh"]), 1e-12)
 
         hop_iso_errs = {}
         for s_val in [0.85, 0.92, 1.08]:
@@ -1915,10 +2014,11 @@ def load_exp078_frontier() -> Dict[str, Any]:
         "part3_qrc_verdict_tag": verdict_tag,
         "part3_max_spin0_shift_err": spin0_err,
         "open_frontier_statement": (
-            "EXP-LP-114 closes Target 3C-1b (true joint variational implicit-field adjoint equilibrium "
+            "EXP-LP-114 R2 closes Target 3C-1b (true joint variational implicit-field adjoint equilibrium "
             "binding via zero-tadpole cohesive energy + P_ext = 0 breathing boundary vs. rigid-wall "
-            "box-tension no-go, anisotropic radial HOP zero-bending diagnosis & isotropic fluid cure, "
-            "and 4-stage finite-packet Shapiro shortfall diagnosis & breathing-box Eulerian cure). "
+            "box-tension no-go, matched-connectivity anisotropic radial HOP zero-bending diagnosis & "
+            "prescribed isotropic-covariance fluid intervention, and complete 2x2x2 separated "
+            "finite-packet Shapiro decomposition across Boundary x Wave Dynamics x Centroid Readout). "
             "Remaining Target 3C-2/3C-3 frontiers stay explicitly open: deriving Delta Gamma = 2/3 "
             "dynamically from non-perturbative 4D CDT (N_4 = 256k-512k C_b criticality & N_4 ~ 10^7 "
             f"1/r^4 QRC separation; currently {verdict_tag} at N_4 = {n4_fin} in EXP-LP-078) and "
@@ -1976,45 +2076,65 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     p_h1_crowd = exact_paired_signflip_p(dlnV_A - dlnV_AB, "greater")
     p_H1 = max(p_h1_rig_rep, p_h1_rig_amb, p_h1_br_att, p_h1_br_amb, p_h1_br_vs_rig, p_h1_cell_drop, p_h1_crowd)
 
-    # H2: Anisotropic Radial HOP Zero-Bending Diagnosis & Isotropic-Fluid Covariance Cure
-    flips = arr("hop", "edge_flip_frac")
+    # H2: Matched-Connectivity Anisotropic Radial HOP Diagnosis & Prescribed Isotropic-Covariance Cure
+    int_flips = arr("hop", "interior_edge_flip_frac")
+    bdy_flips = arr("hop", "boundary_edge_flip_frac")
+    tot_flips = arr("hop", "total_edge_flip_frac")
     dS_rr = arr("hop", "dS_rr")
     dS_tt = arr("hop", "dS_tt")
     dS_tt_3p = arr("hop", "dS_tt_over_3psi")
     aniso_rat = arr("hop", "abs_dS_rr_over_dS_tt")
-    raw_hb = arr("hop", "raw_hop_bend")
-    raw_hs = arr("hop", "raw_hop_shap")
+    raw_m_hb = arr("hop", "raw_hop_matched_conn_bend")
+    raw_m_hs = arr("hop", "raw_hop_matched_conn_shap")
+    raw_e_hb = arr("hop", "raw_hop_evolved_conn_bend")
+    raw_e_hs = arr("hop", "raw_hop_evolved_conn_shap")
     iso_hb = arr("hop", "iso_fluid_cov_hop_bend")
     iso_hs = arr("hop", "iso_fluid_cov_hop_shap")
 
     p_h2_aniso = exact_paired_signflip_p(np.abs(dS_tt) - np.abs(dS_rr), "greater")
-    p_h2_raw_fail = exact_paired_signflip_p(1.40 - raw_hb, "greater")
-    p_h2_iso_lift = exact_paired_signflip_p(iso_hb - raw_hb, "greater")
+    p_h2_raw_fail = exact_paired_signflip_p(1.40 - raw_m_hb, "greater")
+    p_h2_iso_lift = exact_paired_signflip_p(iso_hb - raw_m_hb, "greater")
     p_h2_iso_dbl = exact_paired_signflip_p(iso_hb - 1.85, "greater")
     p_H2 = max(p_h2_aniso, p_h2_raw_fail, p_h2_iso_lift, p_h2_iso_dbl)
 
-    # H3: 4-Stage Shapiro Shortfall Decomposition & Breathing-Box Eulerian Restoration
-    fs_sh = arr("shapiro_ladder", "fixed_site", "odd_shap")
-    fe_sh = arr("shapiro_ladder", "fixed_euler", "odd_shap")
-    bs_sh = arr("shapiro_ladder", "breath_site", "odd_shap")
-    be_sh = arr("shapiro_ladder", "breath_euler", "odd_shap")
-    be_bd = arr("shapiro_ladder", "breath_euler", "odd_bend")
-    fs_xs0 = arr("shapiro_ladder", "fixed_site", "xs0_bias")
-    be_xs0 = arr("shapiro_ladder", "breath_euler", "xs0_bias")
-    fs_anti = arr("shapiro_ladder", "fixed_site", "anti_shap")
-    be_anti = arr("shapiro_ladder", "breath_euler", "anti_shap")
+    # H3: Complete 2x2x2 Separated Shapiro Decomposition (Boundary x Wave Dynamics x Centroid Readout)
+    r_ss = arr("shapiro_factorial", "rigid_site_dyn_site_ro", "odd_shap")
+    r_sv = arr("shapiro_factorial", "rigid_site_dyn_vol_ro", "odd_shap")
+    r_es = arr("shapiro_factorial", "rigid_euler_dyn_site_ro", "odd_shap")
+    r_ev = arr("shapiro_factorial", "rigid_euler_dyn_vol_ro", "odd_shap")
+    b_ss = arr("shapiro_factorial", "breath_site_dyn_site_ro", "odd_shap")
+    b_sv = arr("shapiro_factorial", "breath_site_dyn_vol_ro", "odd_shap")
+    b_es = arr("shapiro_factorial", "breath_euler_dyn_site_ro", "odd_shap")
+    b_ev = arr("shapiro_factorial", "breath_euler_dyn_vol_ro", "odd_shap")
+    be_bd = arr("shapiro_factorial", "breath_euler_dyn_vol_ro", "odd_bend")
+    r_ss_xs0 = arr("shapiro_factorial", "rigid_site_dyn_site_ro", "xs0_bias")
+    b_es_xs0 = arr("shapiro_factorial", "breath_euler_dyn_site_ro", "xs0_bias")
+    b_ev_xs0 = arr("shapiro_factorial", "breath_euler_dyn_vol_ro", "xs0_bias")
+    r_ss_anti = arr("shapiro_factorial", "rigid_site_dyn_site_ro", "anti_shap")
+    b_ev_anti = arr("shapiro_factorial", "breath_euler_dyn_vol_ro", "anti_shap")
     psi_ext_f = arr("single_body", "psi_ext_fixed")
     psi_ext_b = arr("single_body", "psi_ext_breath")
 
+    # (i) Boundary main effect (eliminating relative exterior rarefaction psi_ext_fixed - psi_ext_breath > 0)
     p_h3_ext = exact_paired_signflip_p(psi_ext_f - psi_ext_b, "greater")
-    p_h3_eul_fix = exact_paired_signflip_p(fe_sh - fs_sh, "greater")
-    p_h3_br_site = exact_paired_signflip_p(bs_sh - fs_sh, "greater")
-    p_h3_eul_br = exact_paired_signflip_p(be_sh - bs_sh, "greater")
-    p_h3_br_eul = exact_paired_signflip_p(be_sh - fe_sh, "greater")
-    p_h3_xs0 = exact_paired_signflip_p(np.abs(fs_xs0) - np.abs(be_xs0), "greater")
-    p_h3_anti = exact_paired_signflip_p(fs_anti - be_anti, "greater")  # be_anti more negative than fs_anti!
-    p_h3_target = exact_paired_signflip_p(be_sh - 1.75, "greater")
-    p_H3 = max(p_h3_ext, p_h3_eul_fix, p_h3_br_site, p_h3_eul_br, p_h3_br_eul, p_h3_xs0, p_h3_anti, p_h3_target)
+    p_h3_bdy_ss = exact_paired_signflip_p(b_ss - r_ss, "greater")
+    p_h3_bdy_ev = exact_paired_signflip_p(b_ev - r_ev, "greater")
+    # (ii) Wave-dynamics main effect (Eulerian I_i=V_i vs Site I_i=V_0 at matched boundary & readout!)
+    p_h3_dyn_rs = exact_paired_signflip_p(r_es - r_ss, "greater")
+    p_h3_dyn_rv = exact_paired_signflip_p(r_ev - r_sv, "greater")
+    p_h3_dyn_bs = exact_paired_signflip_p(b_es - b_ss, "greater")
+    p_h3_dyn_bv = exact_paired_signflip_p(b_ev - b_sv, "greater")
+    # (iii) Readout-only effect on identical trajectories (eliminates xs0_bias while lowering delay!)
+    p_h3_ro_xs0 = exact_paired_signflip_p(np.abs(b_es_xs0) - np.abs(b_ev_xs0), "greater")
+    p_h3_ro_drop_be = exact_paired_signflip_p(b_es - b_ev, "greater")
+    # (iv) Combined unbiased breathing-Eulerian target (> 1.75x) & improved anti-source symmetry
+    p_h3_anti = exact_paired_signflip_p(r_ss_anti - b_ev_anti, "greater")
+    p_h3_target = exact_paired_signflip_p(b_ev - 1.75, "greater")
+    p_H3 = max(
+        p_h3_ext, p_h3_bdy_ss, p_h3_bdy_ev,
+        p_h3_dyn_rs, p_h3_dyn_rv, p_h3_dyn_bs, p_h3_dyn_bv,
+        p_h3_ro_xs0, p_h3_ro_drop_be, p_h3_anti, p_h3_target,
+    )
 
     # H4: Intrinsic Fixed-Mass Living Thermal Bath Amplification vs. Executed Frozen-Bath Null
     wb = arr("thermal", "warm_over_stiff_bend")
@@ -2088,22 +2208,23 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             and float(np.mean(eb_b_AmB)) > 0.0
             and float(np.mean(gm_b)) > 0.98
         ),
-        "H2_anisotropic_hop_nogo_and_isotropic_fluid_cure": bool(
+        "H2_matched_conn_anisotropic_hop_and_iso_cov_cure": bool(
             p_holm["H2"] < ALPHA_HOLM
-            and float(np.mean(flips)) < 0.05
+            and float(np.mean(int_flips)) < 0.01
             and float(np.mean(aniso_rat)) < 0.15
             and 0.85 <= float(np.mean(dS_tt_3p)) <= 1.15
-            and float(np.mean(raw_hb)) < 1.35
+            and float(np.mean(raw_m_hb)) < 1.35
             and float(np.mean(iso_hb)) > 1.95
         ),
-        "H3_shapiro_4stage_decomposition_and_breath_euler_cure": bool(
+        "H3_shapiro_2x2x2_separated_boundary_dynamics_readout": bool(
             p_holm["H3"] < ALPHA_HOLM
-            and float(np.mean(fs_sh)) < 1.50
-            and float(np.mean(be_sh)) > 1.80
-            and float(np.mean(be_sh)) > float(np.mean(fe_sh))
-            and float(np.mean(be_sh)) > float(np.mean(bs_sh))
-            and abs(float(np.mean(be_xs0))) < 0.1 * abs(float(np.mean(fs_xs0)))
-            and float(np.mean(be_anti)) < float(np.mean(fs_anti))
+            and float(np.mean(r_ss)) < 1.50
+            and float(np.mean(b_ev)) > 1.80
+            and float(np.mean(b_ev)) > float(np.mean(r_ev))
+            and float(np.mean(b_ev)) > float(np.mean(b_sv))
+            and float(np.mean(b_es)) > float(np.mean(b_ev))
+            and abs(float(np.mean(b_ev_xs0))) < 0.1 * abs(float(np.mean(b_es_xs0)))
+            and float(np.mean(b_ev_anti)) < float(np.mean(r_ss_anti))
         ),
         "H4_living_thermal_bath_on_joint_breathing_graph": bool(
             p_holm["H4"] < ALPHA_HOLM
@@ -2122,6 +2243,7 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         "r2_1r_psi_breath": mean_se_ci95(arr("single_body", "r2_1r_psi_breath")),
         "psi_ext_fixed": mean_se_ci95(psi_ext_f),
         "psi_ext_breath": mean_se_ci95(psi_ext_b),
+        "rel_rarefaction_fixed_minus_breath": mean_se_ci95(psi_ext_f - psi_ext_b),
         "E_bind_rigid_AB": mean_se_ci95(eb_r_AB),
         "E_bind_rigid_field_AB": mean_se_ci95(arr("twobody", "rigid", "E_bind_field_AB")),
         "E_bind_rigid_cell_AB": mean_se_ci95(ec_r_AB),
@@ -2132,29 +2254,41 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         "E_bind_breath_cell_AB": mean_se_ci95(ec_b_AB),
         "E_bind_breath_qual_AB": mean_se_ci95(arr("twobody", "breath", "E_bind_qual_AB")),
         "E_bind_breath_AmB": mean_se_ci95(eb_b_AmB),
+        "rigid_hull_vol_rel_err_AB": float(np.max(arr("twobody", "rigid", "hull_vol_rel_err_AB"))),
+        "rigid_dV_int_AB": mean_se_ci95(arr("twobody", "rigid", "dV_int_AB")),
         "dlnV_mid_breath_A": mean_se_ci95(dlnV_A),
         "dlnV_mid_breath_AB": mean_se_ci95(dlnV_AB),
-        "edge_flip_frac": mean_se_ci95(flips),
+        "total_edge_flip_frac": mean_se_ci95(tot_flips),
+        "interior_edge_flip_frac": mean_se_ci95(int_flips),
+        "boundary_edge_flip_frac": mean_se_ci95(bdy_flips),
         "dS_rr": mean_se_ci95(dS_rr),
         "dS_tt": mean_se_ci95(dS_tt),
         "dS_tt_over_3psi": mean_se_ci95(dS_tt_3p),
         "abs_dS_rr_over_dS_tt": mean_se_ci95(aniso_rat),
         "dS_rr_iso": mean_se_ci95(arr("hop", "dS_rr_iso")),
         "dS_tt_iso": mean_se_ci95(arr("hop", "dS_tt_iso")),
-        "raw_hop_bend": mean_se_ci95(raw_hb),
-        "raw_hop_shap": mean_se_ci95(raw_hs),
+        "raw_hop_matched_conn_bend": mean_se_ci95(raw_m_hb),
+        "raw_hop_matched_conn_shap": mean_se_ci95(raw_m_hs),
+        "raw_hop_evolved_conn_bend": mean_se_ci95(raw_e_hb),
+        "raw_hop_evolved_conn_shap": mean_se_ci95(raw_e_hs),
+        "outer_wall_conn_bend_delta": mean_se_ci95(arr("hop", "outer_wall_conn_bend_delta")),
         "iso_fluid_cov_hop_bend": mean_se_ci95(iso_hb),
         "iso_fluid_cov_hop_shap": mean_se_ci95(iso_hs),
-        "shapiro_fixed_site_odd": mean_se_ci95(fs_sh),
-        "shapiro_fixed_euler_odd": mean_se_ci95(fe_sh),
-        "shapiro_breath_site_odd": mean_se_ci95(bs_sh),
-        "shapiro_breath_euler_odd": mean_se_ci95(be_sh),
-        "shapiro_breath_euler_raw": mean_se_ci95(arr("shapiro_ladder", "breath_euler", "raw_shap")),
-        "bend_breath_euler_odd": mean_se_ci95(be_bd),
-        "xs0_bias_fixed_site": mean_se_ci95(fs_xs0),
-        "xs0_bias_breath_euler": mean_se_ci95(be_xs0),
-        "anti_shap_fixed_site": mean_se_ci95(fs_anti),
-        "anti_shap_breath_euler": mean_se_ci95(be_anti),
+        "shapiro_rigid_site_dyn_site_ro": mean_se_ci95(r_ss),
+        "shapiro_rigid_site_dyn_vol_ro": mean_se_ci95(r_sv),
+        "shapiro_rigid_euler_dyn_site_ro": mean_se_ci95(r_es),
+        "shapiro_rigid_euler_dyn_vol_ro": mean_se_ci95(r_ev),
+        "shapiro_breath_site_dyn_site_ro": mean_se_ci95(b_ss),
+        "shapiro_breath_site_dyn_vol_ro": mean_se_ci95(b_sv),
+        "shapiro_breath_euler_dyn_site_ro": mean_se_ci95(b_es),
+        "shapiro_breath_euler_dyn_vol_ro": mean_se_ci95(b_ev),
+        "shapiro_breath_euler_vol_raw": mean_se_ci95(arr("shapiro_factorial", "breath_euler_dyn_vol_ro", "raw_shap")),
+        "bend_breath_euler_vol_odd": mean_se_ci95(be_bd),
+        "xs0_bias_rigid_site_ro": mean_se_ci95(r_ss_xs0),
+        "xs0_bias_breath_euler_site_ro": mean_se_ci95(b_es_xs0),
+        "xs0_bias_breath_euler_vol_ro": mean_se_ci95(b_ev_xs0),
+        "anti_shap_rigid_site_ro": mean_se_ci95(r_ss_anti),
+        "anti_shap_breath_euler_vol_ro": mean_se_ci95(b_ev_anti),
         "K_warm": mean_se_ci95(arr("bath", "K_warm")),
         "K_stiff": mean_se_ci95(arr("bath", "K_stiff")),
         "A_flux_liv": mean_se_ci95(arr("bath", "A_flux_liv")),
@@ -2222,13 +2356,13 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.legend(loc="upper right", fontsize=7.8, frameon=True, facecolor="white")
     ax.grid(axis="y", alpha=0.25)
 
-    # Panel B: H2 — Anisotropic Radial HOP Diagnosis & Isotropic-Fluid Covariance Cure
+    # Panel B: H2 — Matched-Connectivity Anisotropic Radial HOP vs. Prescribed Isotropic-Covariance Cure
     ax = axes[0, 1]
-    b_labs = ["Raw HOP\nBend", "Raw HOP\nShapiro", "Iso-Fluid HOP\nBend", "Iso-Fluid HOP\nShapiro"]
-    b_m = [s["raw_hop_bend"]["mean"], s["raw_hop_shap"]["mean"],
+    b_labs = ["Raw HOP\n(Matched)\nBend", "Raw HOP\n(Matched)\nShapiro", "Prescribed\nIso-Cov\nBend", "Prescribed\nIso-Cov\nShapiro"]
+    b_m = [s["raw_hop_matched_conn_bend"]["mean"], s["raw_hop_matched_conn_shap"]["mean"],
            s["iso_fluid_cov_hop_bend"]["mean"], s["iso_fluid_cov_hop_shap"]["mean"]]
-    b_e = [s["raw_hop_bend"]["ci95_hi"] - s["raw_hop_bend"]["mean"],
-           s["raw_hop_shap"]["ci95_hi"] - s["raw_hop_shap"]["mean"],
+    b_e = [s["raw_hop_matched_conn_bend"]["ci95_hi"] - s["raw_hop_matched_conn_bend"]["mean"],
+           s["raw_hop_matched_conn_shap"]["ci95_hi"] - s["raw_hop_matched_conn_shap"]["mean"],
            s["iso_fluid_cov_hop_bend"]["ci95_hi"] - s["iso_fluid_cov_hop_bend"]["mean"],
            s["iso_fluid_cov_hop_shap"]["ci95_hi"] - s["iso_fluid_cov_hop_shap"]["mean"]]
     xb = np.arange(4)
@@ -2238,48 +2372,46 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.axhline(1.0, color="#555555", ls=":", lw=1.0, label="K-only (1×) baseline")
     for i, m in enumerate(b_m):
         ax.text(i, m + b_e[i] + 0.05, f"{m:.2f}×", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
-    ax.set_xticks(xb); ax.set_xticklabels(b_labs, fontsize=8.4)
-    ax.set_ylim(0.0, 2.95)
+    ax.set_xticks(xb); ax.set_xticklabels(b_labs, fontsize=8.0)
+    ax.set_ylim(0.0, 3.45)
     ax.set_ylabel("HOP ratio relative to K-only")
-    ax.set_title("B. Anisotropic Radial HOP No-Go vs. Isotropic Fluid Cure", fontweight="bold")
+    ax.set_title("B. Matched-Connectivity HOP No-Go vs. Iso-Cov Cure", fontweight="bold")
     ax.legend(loc="upper left", fontsize=7.8, frameon=True, facecolor="white")
     ax.grid(axis="y", alpha=0.25)
     pred_3psi_mean = float(np.mean([blk["hop"]["pred_3psi"] for blk in data["blocks"]]))
-    note_b = (f"Shell [2.0, 4.5] Edge Covariance:\n"
-              f"Edge flips = {100*s['edge_flip_frac']['mean']:.2f}%\n"
+    note_b = (f"Shell [2.0, 4.5] (Matched Conn):\n"
+              f"Interior flips = {100*s['interior_edge_flip_frac']['mean']:.2f}%\n"
+              f"Boundary flips = {100*s['boundary_edge_flip_frac']['mean']:.2f}%\n"
               f"δΣ_rr = {s['dS_rr']['mean']:+.4f} (pred 0)\n"
               f"δΣ_tt = {s['dS_tt']['mean']:+.4f} (pred {pred_3psi_mean:+.4f})")
-    ax.text(0.97, 0.05, note_b, transform=ax.transAxes, ha="right", va="bottom", fontsize=7.6,
-            bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8F9FA", edgecolor="#BBBBBB"))
+    ax.text(0.98, 0.97, note_b, transform=ax.transAxes, ha="right", va="top", fontsize=7.2,
+            bbox=dict(boxstyle="round,pad=0.32", facecolor="#F8F9FA", edgecolor="#BBBBBB"))
 
-    # Panel C: H3 — 4-Stage Shapiro Shortfall Decomposition & Breathing-Box Eulerian Restoration
+    # Panel C: H3 — Separated 2x2x2 Shapiro Decomposition (Boundary x Wave Dynamics x Readout)
     ax = axes[1, 0]
-    s_labs = ["Fixed +\nSite-Count\n(113 baseline)", "Fixed +\nEulerian\n(I_i = V_i)", "Breathing +\nSite-Count\n(P_ext = 0)", "Breathing +\nEulerian\n(Both cures)", "Breathing +\nEulerian\n(Odd Bend)"]
-    s_m = [s["shapiro_fixed_site_odd"]["mean"], s["shapiro_fixed_euler_odd"]["mean"],
-           s["shapiro_breath_site_odd"]["mean"], s["shapiro_breath_euler_odd"]["mean"], s["bend_breath_euler_odd"]["mean"]]
-    s_e = [s["shapiro_fixed_site_odd"]["ci95_hi"] - s["shapiro_fixed_site_odd"]["mean"],
-           s["shapiro_fixed_euler_odd"]["ci95_hi"] - s["shapiro_fixed_euler_odd"]["mean"],
-           s["shapiro_breath_site_odd"]["ci95_hi"] - s["shapiro_breath_site_odd"]["mean"],
-           s["shapiro_breath_euler_odd"]["ci95_hi"] - s["shapiro_breath_euler_odd"]["mean"],
-           s["bend_breath_euler_odd"]["ci95_hi"] - s["bend_breath_euler_odd"]["mean"]]
-    xs = np.arange(5)
-    ax.bar(xs, s_m, yerr=s_e, width=0.56, color=["#8E9AAF", "#5C80BC", "#48A9A6", "#1B7A43", "#2C3E50"],
-           edgecolor="#222222", capsize=3.5, zorder=3)
+    grp_labs = ["Rigid +\nSite Dyn", "Rigid +\nEuler Dyn", "Breath +\nSite Dyn", "Breath +\nEuler Dyn"]
+    site_ro_m = [s["shapiro_rigid_site_dyn_site_ro"]["mean"], s["shapiro_rigid_euler_dyn_site_ro"]["mean"],
+                 s["shapiro_breath_site_dyn_site_ro"]["mean"], s["shapiro_breath_euler_dyn_site_ro"]["mean"]]
+    vol_ro_m = [s["shapiro_rigid_site_dyn_vol_ro"]["mean"], s["shapiro_rigid_euler_dyn_vol_ro"]["mean"],
+                s["shapiro_breath_site_dyn_vol_ro"]["mean"], s["shapiro_breath_euler_dyn_vol_ro"]["mean"]]
+    xg = np.arange(4)
+    wg = 0.36
+    ax.bar(xg - wg / 2, site_ro_m, width=wg, color="#8E9AAF", edgecolor="#222222", label="Site-count readout (biased xs0)")
+    ax.bar(xg + wg / 2, vol_ro_m, width=wg, color="#1B7A43", edgecolor="#222222", label="Volume readout (unbiased xs0)")
     ax.axhline(2.0, color="#1B7A43", ls="--", lw=1.2, label="GR 2× eikonal doubling")
-    ax.axhline(1.0, color="#555555", ls=":", lw=1.0)
-    for i, m in enumerate(s_m):
-        if i == 4:
-            ax.text(i, m - 0.06, f"{m:.3f}×", ha="center", va="top", fontsize=8.3, fontweight="bold", color="white", zorder=5)
-        else:
-            ax.text(i, m + s_e[i] + 0.04, f"{m:.3f}×", ha="center", va="bottom", fontsize=8.1, fontweight="bold")
-    ax.set_xticks(xs); ax.set_xticklabels(s_labs, fontsize=7.6)
-    ax.set_ylim(0.85, 2.35)
-    ax.set_ylabel("Odd-symmetrized ratio / linear K-only")
-    ax.set_title("C. 4-Stage Shapiro Shortfall Cure (Rarefaction + Eulerian)", fontweight="bold")
-    ax.legend(loc="upper left", fontsize=7.8, frameon=True, facecolor="white")
+    ax.axhline(s["bend_breath_euler_vol_odd"]["mean"], color="#2C3E50", ls=":", lw=1.3,
+               label=f"Breath-Euler odd bend ({s['bend_breath_euler_vol_odd']['mean']:.3f}×)")
+    for i, (sv, vv) in enumerate(zip(site_ro_m, vol_ro_m)):
+        ax.text(i - wg / 2, sv + 0.03, f"{sv:.2f}×", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#444444")
+        ax.text(i + wg / 2, vv + 0.03, f"{vv:.2f}×", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#145A32")
+    ax.set_xticks(xg); ax.set_xticklabels(grp_labs, fontsize=8.0)
+    ax.set_ylim(0.95, 2.55)
+    ax.set_ylabel("Odd-symmetrized Shapiro / linear K-only")
+    ax.set_title("C. Separated 2×2×2 Shapiro: Boundary × Dynamics × Readout", fontweight="bold")
+    ax.legend(loc="upper left", fontsize=7.2, frameon=True, facecolor="white")
     ax.grid(axis="y", alpha=0.25)
 
-    # Panel D: H4 — Living Thermal Bath Amplification & Resolution Stability (5.4k -> 12.7k)
+    # Panel D: H4 — Living Thermal Bath Amplification & Directional Stationarity
     ax = axes[1, 1]
     t_labs = ["Mod-109 Flux\nA_flux (Live)", "Breathing\nBend (W/S)", "Breathing\nShap (W/S)", "Executed\nFrozen Bend", "Executed\nFrozen Shap"]
     t_m = [s["A_flux_liv"]["mean"], s["warm_over_stiff_bend"]["mean"], s["warm_over_stiff_shap"]["mean"], 1.0, 1.0]
@@ -2298,17 +2430,17 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.set_title("D. Living Thermal Bath on Joint-Equilibrium Breathing Graph", fontweight="bold")
     ax.legend(loc="upper right", fontsize=7.8, frameon=True, facecolor="white")
     ax.grid(axis="y", alpha=0.25)
-    note_d = (f"Joint Stationarity (16 blocks, N=12,672):\n"
-              f"max |FD dE/dX| = {s['max_fd_dir']:.2e}\n"
-              f"min d²E/dX² = +{s['min_fd_curv']:.2e} > 0\n"
+    note_d = (f"Directional Stationarity (16 blk, 12.7k):\n"
+              f"max |FD dE/dλ| = {s['max_fd_dir']:.2e}\n"
+              f"min d²E/dλ² = +{s['min_fd_curv']:.2e} > 0\n"
               f"γ_mesh (breath) = {s['g_mesh_breath']['mean']:.4f}\n"
               f"γ(W/S) = {s['gamma_warm_over_stiff']['mean']:.4f}")
-    ax.text(0.97, 0.48, note_d, transform=ax.transAxes, ha="right", va="bottom", fontsize=7.5,
+    ax.text(0.97, 0.48, note_d, transform=ax.transAxes, ha="right", va="bottom", fontsize=7.4,
             bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8F9FA", edgecolor="#BBBBBB"))
 
     fig.suptitle(
-        "EXP-LP-114 (Target 3C-1b / Module 114): Joint Variational Adjoint Equilibrium, Anisotropic HOP & Shapiro Cure",
-        fontsize=12.0, fontweight="bold", y=0.985,
+        "EXP-LP-114 R2 (Target 3C-1b / Module 114 R2): Joint Adjoint Equilibrium, Matched HOP & 2×2×2 Shapiro Cure",
+        fontsize=11.8, fontweight="bold", y=0.985,
     )
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     fig.savefig(FIGURE_PNG, dpi=300, facecolor="white")
@@ -2422,8 +2554,17 @@ def main() -> None:
 
     payload: Dict[str, Any] = {
         "experiment_id": "EXP-LP-114",
+        "revision": "R2",
         "rung": "Rung 2.17 (Target 3C-1b)",
         "lean_module": "Foundation/Rung2_Matter_3D/LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.lean",
+        "r1_archived_receipt": "experiments/lattice_physics/results/exp_lp114_r1_results.json",
+        "scope_notes": {
+            "stationarity": "Central-FD directional first/second derivatives along observed deformation directions (not full-Hessian certification).",
+            "rigid_wall_volume": "Rigid boundary conserves total convex-hull volume to machine precision (<1e-14) while interior vertices exchange volume with boundary-adjacent tetrahedra.",
+            "hop_iso_arm": "Prescribed isotropic-fluid edge covariance intervention K_e^iso = K_e (V_on/V_vac)^{2/3} on the paired vacuum graph connectivity.",
+            "thermal_bath": "Separate periodic 3D XY scalar CliffordCLR living thermal bath coupled via K_inf to the unstructured 3D Delaunay breathing graph.",
+            "odd_k_denominator": "Finite-amplitude odd-symmetrized K-only denominator (matches infinitesimal derivative to O(A^2) ~ 1e-4).",
+        },
         "mode": args.mode,
         "n_blocks": args.n_blocks,
         "alpha_mech": ALPHA_MECH,
@@ -2440,11 +2581,11 @@ def main() -> None:
 
     adj = payload["adjudication"]
     s = adj["summary"]
-    print(f"\n[EXP-LP-114] DONE in {payload['total_elapsed_s']}s | all_passed={adj['all_passed']}")
+    print(f"\n[EXP-LP-114 R2] DONE in {payload['total_elapsed_s']}s | all_passed={adj['all_passed']}")
     print(f"  H1 Joint Binding: Rigid E(A+B)={s['E_bind_rigid_AB']['mean']:+.6f} [C={s['E_bind_rigid_cell_AB']['mean']:+.6f}] E(A-B)={s['E_bind_rigid_AmB']['mean']:+.6f} | Breath E(A+B)={s['E_bind_breath_AB']['mean']:+.6f} [C={s['E_bind_breath_cell_AB']['mean']:+.6f}] E(A-B)={s['E_bind_breath_AmB']['mean']:+.6f}")
     print(f"  H1 Stationarity: max|FD|={s['max_fd_dir']:.2e}, min_curv={s['min_fd_curv']:+.2e}, g_mesh(br)={s['g_mesh_breath']['mean']:.4f} vs (rig)={s['g_mesh_fixed']['mean']:.4f}")
-    print(f"  H2 HOP: flips={100*s['edge_flip_frac']['mean']:.2f}%, dS_rr={s['dS_rr']['mean']:+.5f}, dS_tt={s['dS_tt']['mean']:+.5f} (dS_tt/3Psi={s['dS_tt_over_3psi']['mean']:.3f}) | raw={s['raw_hop_bend']['mean']:.3f}x/{s['raw_hop_shap']['mean']:.3f}x -> iso={s['iso_fluid_cov_hop_bend']['mean']:.3f}x/{s['iso_fluid_cov_hop_shap']['mean']:.3f}x")
-    print(f"  H3 Shapiro Ladder: FS={s['shapiro_fixed_site_odd']['mean']:.3f}x -> FE={s['shapiro_fixed_euler_odd']['mean']:.3f}x / BS={s['shapiro_breath_site_odd']['mean']:.3f}x -> BE={s['shapiro_breath_euler_odd']['mean']:.3f}x (bend={s['bend_breath_euler_odd']['mean']:.3f}x) | xs0: {s['xs0_bias_fixed_site']['mean']:+.5f} -> {s['xs0_bias_breath_euler']['mean']:+.5f}")
+    print(f"  H2 HOP (Matched Conn): int_flips={100*s['interior_edge_flip_frac']['mean']:.2f}%, bdy_flips={100*s['boundary_edge_flip_frac']['mean']:.2f}%, dS_rr={s['dS_rr']['mean']:+.5f}, dS_tt={s['dS_tt']['mean']:+.5f} (dS_tt/3Psi={s['dS_tt_over_3psi']['mean']:.3f}) | raw_m={s['raw_hop_matched_conn_bend']['mean']:.3f}x/{s['raw_hop_matched_conn_shap']['mean']:.3f}x -> iso={s['iso_fluid_cov_hop_bend']['mean']:.3f}x/{s['iso_fluid_cov_hop_shap']['mean']:.3f}x (bdy_delta={s['outer_wall_conn_bend_delta']['mean']:+.3f}x)")
+    print(f"  H3 2x2x2 Shapiro: Rigid(S/V): SiteDyn={s['shapiro_rigid_site_dyn_site_ro']['mean']:.3f}/{s['shapiro_rigid_site_dyn_vol_ro']['mean']:.3f} EulerDyn={s['shapiro_rigid_euler_dyn_site_ro']['mean']:.3f}/{s['shapiro_rigid_euler_dyn_vol_ro']['mean']:.3f} | Breath(S/V): SiteDyn={s['shapiro_breath_site_dyn_site_ro']['mean']:.3f}/{s['shapiro_breath_site_dyn_vol_ro']['mean']:.3f} EulerDyn={s['shapiro_breath_euler_dyn_site_ro']['mean']:.3f}/{s['shapiro_breath_euler_dyn_vol_ro']['mean']:.3f} (bend={s['bend_breath_euler_vol_odd']['mean']:.3f}x)")
     print(f"  H4 Thermal (W/S): A_flux={s['A_flux_liv']['mean']:.3f}x, bend={s['warm_over_stiff_bend']['mean']:.3f}x, shap={s['warm_over_stiff_shap']['mean']:.3f}x, gamma_W/S={s['gamma_warm_over_stiff']['mean']:.4f}, max_froz_dev={s['max_froz_dev']:.2e}")
     print(f"  Controls B0: {blocks[0]['controls_b0']}")
     print(f"  Resolution: {res_sc['levels']}")
