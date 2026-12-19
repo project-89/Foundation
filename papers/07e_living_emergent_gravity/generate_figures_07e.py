@@ -117,8 +117,9 @@ def make_fig01():
         ax.text(x[i], 0.35, f"$Q_B={q_b[i]:.2f}$", ha="center", va="bottom", fontsize=6.6, color="white", fontweight="bold")
 
     la = t32["descriptive_log_amplification_far_to_near"]
+    q_ratio_32 = q_l[2] / q_l[0]
     box_txt = (
-        f"Far$\\to$Near $2.00\\times$ log-split:\n"
+        f"Far$\\to$Near ({q_ratio_32:.2f}$\\times$, tail32):\n"
         f"$C_0$: {la['pct_local_C0']:.1f}%, $\\hat{{\\Gamma}}$: {la['pct_collective_Gamma']:.1f}%\n"
         f"Bulk $Q_B$: {la['pct_nonwall_interior']:.1f}%, Syn: {la['pct_higher_order_syn']:.1f}%"
     )
@@ -128,13 +129,17 @@ def make_fig01():
     ax.set_xticklabels(["Far\n($\\langle K_w\\rangle=1.431$)", "Mid\n($1.380$)", "Near\n($1.320$)"])
     ax.set_ylabel("Normalized curvature response $Q$")
     ax.set_ylim(0, 12.2)
-    ax.set_title("A. 5D Multi-Slice Curvature Feedback (106B)")
+    ax.set_title("A. 5D Multi-Slice Curvature Feedback")
     ax.legend(loc="upper left", bbox_to_anchor=(0.01, 0.76), fontsize=6.5)
 
     # --- Panel B: EXP-LP-107A 3D Living Stiffness Depression Bowl ---
     ax = axes[1]
     arms = d107a["parts"]["a3_production_and_fss"]["arms"]
     yuk = d107a["parts"]["a3_production_and_fss"]["scalar_yukawa_adequacy"]
+    a4 = d107a["parts"]["a4_two_source_nonlinear_deepening"]["results"]["chA_h0p002"]
+    m4c_m = a4["M_4corner_stats"]["mean"]
+    m4c_se = a4["M_4corner_stats"]["se"]
+    mf2_m = a4["M_local_excess_4corner_stats"]["mean"]
     shells = ["shell_1", "shell_2", "shell_3", "shell_4", "shell_5"]
     rs = np.array([1, 2, 3, 4, 5], dtype=float)
     specs = [
@@ -154,21 +159,23 @@ def make_fig01():
     ax.set_xticks(rs)
     ax.set_xticklabels([f"$r={int(r)}$" for r in rs])
     ax.set_ylabel("Exterior depression $-\\Delta K(r)$ ($\\times 10^{-3}$)")
-    ax.set_xlabel("3D exterior Manhattan/Euclidean shell $r$ ($L=12$, ChA)")
-    ax.set_ylim(-0.008, 2.6)
-    ax.set_title("B. Localized 3D Living Bowl & Range Growth (107A)")
-    ax.legend(loc="upper right", fontsize=6.7)
-    ax.text(0.03, 0.14, "Two-source deepening:\n$M_{\\mathrm{4c}}=50.9\\pm 10.8$, $M_{F''}=12.1$\n(Honest G6: A2 single-chain noise)",
-            transform=ax.transAxes, va="bottom", ha="left", fontsize=6.5,
-            bbox=dict(boxstyle="round,pad=0.28", fc="#FEF9E7", ec=C_GOLD, lw=0.7))
+    ax.set_xlabel("3D exterior radial shell $r$ ($L=12$, ChA)")
+    ax.set_ylim(-0.015, 14.0)
+    ax.set_title("B. Localized 3D Living Bowl & Range Growth")
+    ax.legend(loc="upper right", fontsize=6.4)
+    # Placed cleanly in upper-left empty area well above r=1 Near (1.45e-3) — zero curve overlap!
+    ax.text(0.03, 0.96,
+            f"Two-source deepening:\n$M_{{\\mathrm{{4c}}}}={m4c_m:.1f}\\pm {m4c_se:.1f}$ (SE)\n$M_{{F''}}={mf2_m:.1f}$ (G6 shell-4 noise)",
+            transform=ax.transAxes, va="top", ha="left", fontsize=6.2,
+            bbox=dict(boxstyle="round,pad=0.25", fc="#FEF9E7", ec=C_GOLD, lw=0.7))
 
-    # --- Panel C: EXP-LP-107B Live 3D Inertial Wave Refraction & Shapiro Delay ---
+    # --- Panel C: EXP-LP-107B Settled-Bowl 3D Inertial Wave Refraction & Shapiro Delay ---
     ax = axes[2]
     b3h = d107b["parts"]["b3_primary_hypotheses_holm"]["hypotheses"]
     h1c = b3h["H1_near_inward_bending_vs_all_3_controls"]["components"]
     h2c = b3h["H2_near_shapiro_delay_vs_all_3_controls"]["components"]
     h3c = b3h["H3_anti_well_reverses_bending_and_delay"]["components"]
-    h4c = b3h["H4_near_exceeds_far_and_born_sign_match"]["components"]
+    max_wk = d107b["gate_diagnostics"]["live_clr_max_work_balance_rel_err"]
 
     # Extract per-block far vs frozen values directly from b2 blocks
     b2_blocks = d107b["parts"]["b2_16block_matched_controls"]["blocks"]
@@ -180,7 +187,6 @@ def make_fig01():
 
     cats = ["Living\nNear", "Living\nFar", "Anti-Well\n($-\\Delta K$)", "Frozen /\nLocal-CLR"]
     xc = np.arange(len(cats))
-    # Bending (inward positive, x 1e-5)
     bend_vals = [
         h1c["near_inward_vs_frozen"]["mean"] * 1e5,
         far_bend_m * 1e5,
@@ -193,7 +199,6 @@ def make_fig01():
         T95[15] * h3c["anti_well_outward_bending"]["se"] * 1e5,
         0.0,
     ]
-    # Shapiro delay (x 1e-4)
     dt_vals = [
         h2c["near_delay_vs_frozen"]["mean"] * 1e4,
         far_dT_m * 1e4,
@@ -214,13 +219,14 @@ def make_fig01():
     ax.set_xticklabels(cats)
     ax.set_ylabel("Optical lensing & delay ($16$-block 95% CI)")
     ax.set_ylim(-2.95, 2.75)
-    ax.set_title("C. Live 3D Wave Lensing & Shapiro Delay (107B)")
-    ax.legend(loc="upper right", fontsize=6.6)
-    ax.text(0.03, 0.03, "All $H_1$–$H_4$: $16/16$ ($p_{\\mathrm{Holm}}=6.1\\times 10^{-5}$)\nContinuing CLR (84 live updates): work err $\\leq 6.2\\times 10^{-9}$",
-            transform=ax.transAxes, va="bottom", ha="left", fontsize=6.5,
+    ax.set_title("C. Settled-Bowl Wave Lensing & Shapiro Delay")
+    ax.legend(loc="upper right", fontsize=6.5)
+    ax.text(0.03, 0.03,
+            f"Settled $L=24$ bowls: $16/16$ ($p_{{\\mathrm{{Holm}}}}=6.1\\times 10^{{-5}}$)\nLive-CLR check ($n=4$): work err $\\leq {max_wk:.2e}$",
+            transform=ax.transAxes, va="bottom", ha="left", fontsize=6.4,
             bbox=dict(boxstyle="round,pad=0.28", fc="#EBF5FB", ec=C_BLUE, lw=0.7))
 
-    fig.suptitle("Multi-Slice Living Curvature Feedback, 3D Localized Stiffness Bowl, and Live Inertial Wave Refraction", fontsize=10.5, fontweight="bold", y=0.97)
+    fig.suptitle("Multi-Slice Living Curvature Feedback, 3D Localized Stiffness Bowl, and Inertial Wave Refraction", fontsize=10.5, fontweight="bold", y=0.97)
     save_rgb_png(fig, "fig01_curvature_and_3d_bowl.png")
 
 
@@ -232,6 +238,8 @@ def make_fig02():
     b1 = d["parts"]["b1_unpinned_two_body"]
     b2 = d["parts"]["b2_galileo_wep"]
     b3 = d["parts"]["b3_conserved_budget"]
+    p_h1 = d["parts"]["b4_primary_hypotheses_holm"]["holm_p"]["H1_unpinned_two_body_poynting"]
+    p_h2 = d["parts"]["b4_primary_hypotheses_holm"]["holm_p"]["H2_poynting_reciprocity_and_hierarchy"]
 
     fig, axes = plt.subplots(2, 2, figsize=(12.6, 8.2))
     fig.subplots_adjust(left=0.07, right=0.975, top=0.91, bottom=0.09, wspace=0.27, hspace=0.35)
@@ -252,7 +260,7 @@ def make_fig02():
     cis = [liv_ci, 0.0, 0.0, 0.0, 0.0]
     cols = [C_BLUE, C_ORANGE, C_GOLD, C_LGRAY, C_GRAY]
     xp = np.arange(len(labels))
-    bars = ax.bar(xp, vals, width=0.58, yerr=cis, capsize=4, color=cols, edgecolor="#1B2631", lw=0.7)
+    ax.bar(xp, vals, width=0.58, yerr=cis, capsize=4, color=cols, edgecolor="#1B2631", lw=0.7)
     for i, (v, c) in enumerate(zip(vals, cis)):
         txt = f"{v:.2f}" if i == 0 else (f"{v:.2f}\n({100*v/liv_m:.1f}%)" if v > 0 else "0.00")
         ax.text(xp[i], v + c + 0.35, txt, ha="center", va="bottom", fontsize=7.0, fontweight="bold" if i == 0 else "normal")
@@ -261,7 +269,8 @@ def make_fig02():
     ax.set_ylabel("Inward energy-current shift $\\Delta y_J$ ($\\times 10^{-6}$)")
     ax.set_ylim(0, 15.6)
     ax.set_title("A. Unpinned Two-Body Poynting Attraction ($H_1$)")
-    ax.text(0.46, 0.88, "$6.5\\times$ non-local excess over\nUniform-Gain Local-CLR\n($15/16$, $p_{\\mathrm{Holm}}=5.19\\times 10^{-4}$)",
+    exc = liv_m / vals[1]
+    ax.text(0.45, 0.88, f"${exc:.1f}\\times$ non-local excess over\nUniform-Gain Local-CLR\n($15/16$, $p_{{\\mathrm{{Holm}}}}={p_h1:.2e}$)",
             transform=ax.transAxes, va="top", ha="left", fontsize=6.9,
             bbox=dict(boxstyle="round,pad=0.3", fc="#EBF5FB", ec=C_BLUE, lw=0.7))
 
@@ -272,9 +281,10 @@ def make_fig02():
     mpb = np.array([-r["PB"] * 1e6 for r in ab])
     imb = np.array([r["p_imbalance"] for r in ab])
     ok = imb < 0.50
-    ax.scatter(pa[ok], mpb[ok], color=C_TEAL, s=36, edgecolor="#1B2631", lw=0.6, zorder=4, label=f"Block imb $<0.50$ ({np.sum(ok)}/16)")
+    ens_imb = abs(float(np.mean(pa) - np.mean(mpb))) / (abs(float(np.mean(pa))) + abs(float(np.mean(mpb))))
+    ax.scatter(pa[ok], mpb[ok], color=C_TEAL, s=36, edgecolor="#1B2631", lw=0.6, zorder=4, label=f"Block imb $<0.50$ ({int(np.sum(ok))}/16)")
     if np.any(~ok):
-        ax.scatter(pa[~ok], mpb[~ok], color=C_RED, marker="x", s=55, lw=1.6, zorder=5, label=f"Block imb $\\geq 0.50$ ({np.sum(~ok)}/16)")
+        ax.scatter(pa[~ok], mpb[~ok], color=C_RED, marker="x", s=55, lw=1.6, zorder=5, label=f"Block imb $\\geq 0.50$ ({int(np.sum(~ok))}/16)")
     lo, hi = min(pa.min(), mpb.min()) - 0.8, max(pa.max(), mpb.max()) + 0.8
     ax.plot([lo, hi], [lo, hi], ls="--", color=C_GRAY, lw=1.2, label="Exact reciprocity $P_A = -P_B$")
     ax.scatter([np.mean(pa)], [np.mean(mpb)], color=C_BLUE, marker="D", s=60, edgecolor="white", lw=0.8, zorder=6, label="16-block mean")
@@ -282,46 +292,56 @@ def make_fig02():
     ax.set_ylim(lo, hi)
     ax.set_xlabel("Lighter body ($E_A$) energy current $P_A$ ($\\times 10^{-6}$)")
     ax.set_ylabel("Heavier body ($E_B=2E_A$) $-P_B$ ($\\times 10^{-6}$)")
-    ax.set_title("B. Antithetic Energy-Current Reciprocity ($H_2$, Narrowed Scope)")
+    ax.set_title("B. Antithetic Energy-Current Reciprocity ($H_2$, Narrowed)")
     ax.legend(loc="lower right", fontsize=6.8)
-    ax.text(0.03, 0.96, "Mean $P_A=+3.00$, $P_B=-3.71$ ($\\times 10^{-6}$)\nEnsemble imb $=0.106$; lighter deflects\nmore $16/16$ ($p_{\\mathrm{Holm}}=0.0106$)\nCaveat: block-averaged current, not recoil",
-            transform=ax.transAxes, va="top", ha="left", fontsize=6.6,
+    ax.text(0.03, 0.96,
+            f"Mean $P_A={np.mean(pa):+.2f}$, $P_B={-np.mean(mpb):+.2f}$ ($\\times 10^{{-6}}$)\n"
+            f"Ens. imb $={ens_imb:.3f}$; lighter $>$ heavier $16/16$\n"
+            f"Local-CLR excess $13/16$ ($p_{{\\mathrm{{Holm}}}}={p_h2:.4f}$)\n"
+            f"Caveat: block-averaged current, not recoil",
+            transform=ax.transAxes, va="top", ha="left", fontsize=6.5,
             bbox=dict(boxstyle="round,pad=0.28", fc="#FEF9E7", ec=C_GOLD, lw=0.7))
 
     # --- Panel C: H3 Live Continuing-CLR Galileo WEP vs Bare-Mass Eotvos Violation ---
     ax = axes[1, 0]
     lb = b2["live_blocks"]
-    g1 = np.array([r["a_G1"] for r in lb])
-    r_g1 = np.ones_like(g1)
+    r_g1 = np.ones(len(lb))
     r_g2 = np.array([r["a_G2"] / r["a_G1"] for r in lb])
     r_g3 = np.array([r["a_G3"] / r["a_G1"] for r in lb])
     r_bm = np.array([r["ratio_Bm_G1"] for r in lb])
     r_b2 = np.array([r["ratio_B2_G1"] for r in lb])
+    # Exact matched L=32 stationary anti-well ratio (NOT cross-size L=32/L=24!)
     sb = b2["stationary_blocks"]
-    # Anti-well ratio from summary mean (outward flip is negative relative to inward G1)
-    anti_ratio = -b2["summaries"]["stat_anti_well_outward_flip"]["mean"] / abs(float(np.mean(g1)))
+    stat_g1_m = float(np.mean([r["a_G1"] for r in sb]))
+    stat_anti_m = float(np.mean([r["a_anti_G1"] for r in sb]))
+    anti_ratio = -stat_anti_m / abs(stat_g1_m)
 
-    w_labels = ["G1\n(1-axis)", "G2\n(2-axis)", "G3\n($100\\times E$)", "B1\n(freq-match)", "B2\n(heavy $m_0$)", "Frozen\nNull", "Anti-Well\n($-\\Delta K$)"]
+    w_labels = ["G1\n(1-axis)", "G2\n(2-axis)", "G3\n($100\\times E$)", "B1\n(freq-match)", "B2\n(heavy $m_0$)", "Frozen\nNull", "Anti-Well\n($L=32$ stat.)"]
     w_means = [np.mean(r_g1), np.mean(r_g2), np.mean(r_g3), np.mean(r_bm), np.mean(r_b2), 0.0, anti_ratio]
     w_cis = [0.0, ci95_from_arr(r_g2)[1], ci95_from_arr(r_g3)[1], ci95_from_arr(r_bm)[1], ci95_from_arr(r_b2)[1], 0.0, 0.0]
     w_cols = [C_BLUE, C_BLUE, C_BLUE, C_ORANGE, C_RED, C_GRAY, C_PURPLE]
     xw = np.arange(len(w_labels))
     ax.bar(xw, w_means, width=0.58, yerr=w_cis, capsize=3, color=w_cols, edgecolor="#1B2631", lw=0.7)
-    # Module 108 theoretical markers
+    # Module 108 theoretical markers on ALL geometric & bare-mass bars INCLUDING G2 (B1 fix!)
     pred = b2["mod108_predictions"]
-    ax.scatter([0, 2, 3, 4], [1.0, 1.0, pred["pred_ratio_Bm_over_G1"], pred["pred_ratio_B2_over_G1"]],
-               color="#F4D03F", edgecolor="black", marker="*", s=95, zorder=6, label="Lean 4 Mod. 108 analytic law")
+    ax.scatter([0, 1, 2, 3, 4], [1.0, 1.0, 1.0, pred["pred_ratio_Bm_over_G1"], pred["pred_ratio_B2_over_G1"]],
+               color="#F4D03F", edgecolor="black", marker="*", s=95, zorder=6, label="Mod. 108 point-particle law")
     for i, v in enumerate(w_means):
-        off = 0.05 if v >= 0 else -0.13
-        ax.text(xw[i], v + off, f"{v:+.3f}" if i == 6 else f"{v:.4f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=6.6, fontweight="bold")
+        off = 0.06 if v >= 0 else -0.11
+        ax.text(xw[i], v + off, f"{v:+.4f}" if i == 6 else f"{v:.4f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=6.4, fontweight="bold")
     ax.axhline(0.0, color="#333333", lw=0.8)
     ax.axhline(1.0, color=C_BLUE, ls=":", lw=0.9, alpha=0.7)
     ax.set_xticks(xw)
-    ax.set_xticklabels(w_labels, fontsize=7.3)
-    ax.set_ylabel("Acceleration ratio $a / a(\\mathrm{G1})$ (live $\\dot{K}\\neq 0$)")
-    ax.set_ylim(-1.28, 1.30)
-    ax.set_title("C. Live Continuing-CLR Galileo WEP vs. Bare-Mass Violation ($H_3$)")
-    ax.legend(loc="lower left", fontsize=6.8)
+    ax.set_xticklabels(w_labels, fontsize=7.1)
+    ax.set_ylabel("Acceleration ratio $a / a(\\mathrm{G1})$")
+    ax.set_ylim(-1.32, 1.36)
+    ax.set_title("C. Continuing-CLR Galileo WEP vs. Bare-Mass Violation ($H_3$)")
+    ax.legend(loc="lower left", fontsize=6.6)
+    eta12 = b2["summaries"]["live_mean_eta_G1_G2"]
+    eta13 = b2["summaries"]["live_mean_eta_G1_G3"]
+    ax.text(0.02, 0.44, f"Comp. $\\eta(\\mathrm{{G1,G2}})={eta12:.4f}$ ($5.7\\%$)\nAmp. $\\eta(\\mathrm{{G1,G3}})={eta13:.1e}$",
+            transform=ax.transAxes, va="top", ha="left", fontsize=6.2,
+            bbox=dict(boxstyle="round,pad=0.22", fc="#F8F9F9", ec=C_GRAY, lw=0.6))
 
     # --- Panel D: H4 Conserved-Budget Sub-Fold Rescue & Potential Deepening ---
     ax = axes[1, 1]
@@ -332,7 +352,7 @@ def make_fig02():
     w4 = 0.34
     unc_pot = [l12["far_t1p20"]["unconstrained_mean_pot_drop"] * 1e3,
                l12["near_t0p96"]["unconstrained_mean_pot_drop"] * 1e3,
-               0.0, 0.0]  # collapsed (0/16 alive) shown as hatched collapse annotation
+               0.0, 0.0]
     con_pot = [l12["far_t1p20"]["conserved_mean_pot_drop"] * 1e3,
                l12["near_t0p96"]["conserved_mean_pot_drop"] * 1e3,
                l12["subfold_b0p695"]["conserved_mean_pot_drop"] * 1e3,
@@ -340,22 +360,27 @@ def make_fig02():
     ax.bar(x4 - w4 / 2, unc_pot, w4, color=C_LGRAY, edgecolor="#1B2631", lw=0.7, label="Unconstrained CLR (collapses at $\\beta=0.695$)")
     ax.bar(x4 + w4 / 2, con_pot, w4, color=C_GREEN, edgecolor="#1B2631", lw=0.7, label="Conserved-budget CLR ($\\sum \\dot{K}_e = 0$)")
     for i in [2, 3]:
-        ax.text(x4[i] - w4 / 2, 0.6, "0% alive\n($K\\to 0$)", ha="center", va="bottom", fontsize=6.7, color=C_RED, fontweight="bold")
+        ax.text(x4[i] - w4 / 2, 0.7, "0% alive\n($K\\to 0$)", ha="center", va="bottom", fontsize=6.5, color=C_RED, fontweight="bold")
     for i, v in enumerate(con_pot):
-        ax.text(x4[i] + w4 / 2, v + 0.45, f"{v:.1f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=C_GREEN)
-    ax.text(x4[0] - w4 / 2, unc_pot[0] + 0.45, f"{unc_pot[0]:.1f}", ha="center", va="bottom", fontsize=6.8)
-    ax.text(x4[1] - w4 / 2, unc_pot[1] + 0.45, f"{unc_pot[1]:.1f}", ha="center", va="bottom", fontsize=6.8)
+        ax.text(x4[i] + w4 / 2, v + 0.75, f"{v:.1f}", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=C_GREEN)
+    ax.text(x4[0] - w4 / 2, unc_pot[0] + 0.75, f"{unc_pot[0]:.1f}", ha="center", va="bottom", fontsize=6.7)
+    ax.text(x4[1] - w4 / 2, unc_pot[1] + 0.75, f"{unc_pot[1]:.1f}", ha="center", va="bottom", fontsize=6.7)
     ax.set_xticks(x4)
     ax.set_xticklabels(reg_lbls, fontsize=7.5)
     ax.set_ylabel("Exterior potential drop $\\Delta\\Phi(1\\mathrm{-}3)$ ($\\times 10^{-3}$)")
-    ax.set_ylim(0, 31.5)
+    ax.set_ylim(0, 36.5)
     ax.set_title("D. Conserved-Budget Sub-Fold Rescue & Deepening ($H_4$)")
-    ax.legend(loc="upper left", fontsize=6.7)
-    ax.text(0.03, 0.80, "Sub-fold survival: $0\\%\\to 100\\%$ ($16/16, 4/4$)\n$4.65\\times$ deeper vs. unc. Far ($4.72\\times$ vs. cons. Far)\nPreserved G5 miss: touching-star ChB $0.836\\times$",
-            transform=ax.transAxes, va="top", ha="left", fontsize=6.5,
-            bbox=dict(boxstyle="round,pad=0.28", fc="#EAFAF1", ec=C_GREEN, lw=0.7))
+    ax.legend(loc="upper left", fontsize=6.5)
+    r_far = con_pot[2] / unc_pot[0]
+    r_near = con_pot[2] / unc_pot[1]
+    ax.text(0.03, 0.79,
+            f"Sub-fold survival: $0\\%\\to 100\\%$ ($16/16, 4/4$)\n"
+            f"${r_far:.2f}\\times$ vs. unc. Far (${r_near:.2f}\\times$ vs. unc. Near)\n"
+            f"Preserved G5 miss: touching-star ChB $0.836\\times$",
+            transform=ax.transAxes, va="top", ha="left", fontsize=6.4,
+            bbox=dict(boxstyle="round,pad=0.26", fc="#EAFAF1", ec=C_GREEN, lw=0.7))
 
-    fig.suptitle("EXP-LP-108 R2: Unpinned Two-Body Attraction, Live Continuing-CLR Galileo WEP, and Sub-Fold Rescue", fontsize=10.8, fontweight="bold", y=0.97)
+    fig.suptitle("Unpinned Two-Body Attraction, Continuing-CLR Galileo WEP, and Sub-Fold Conserved-Budget Rescue", fontsize=10.6, fontweight="bold", y=0.97)
     save_rgb_png(fig, "fig02_two_body_wep_and_conserved_rescue.png")
 
 
@@ -377,7 +402,6 @@ def make_fig03():
     std_spin = [b["spinodal"]["std_K"] for b in c1["L12_blocks"]]
     std_sm = [b["smooth"]["std_K"] for b in c1["L12_blocks"]]
     std_spin_16 = [b["spinodal"]["std_K"] for b in c1["L16_corroboration_blocks"]]
-    std_sm_16 = [b["smooth"]["std_K"] for b in c1["L16_corroboration_blocks"]]
 
     ax.plot(b_idx, std_spin, "o-", color=C_RED, ms=4.2, label=f"Sub-fold $K_{{\\mathrm{{init}}}}=0.80$ ($L=12$, mean {np.mean(std_spin):.3f})")
     ax.plot(b_idx, std_sm, "s-", color=C_BLUE, ms=4.0, label=f"Super-fold $K_{{\\mathrm{{init}}}}=1.329$ ($L=12$, mean {np.mean(std_sm):.3f})")
@@ -395,19 +419,17 @@ def make_fig03():
 
     # --- Panel B: H2 Protected Massless 1/r Reach across L=12, 16, 24 ---
     ax = axes[0, 1]
-    # Plot normalized radial profile for L=24 (mean across 4 blocks) and R^2 summary across L=12,16,24
     l24 = c2["L24_far_corroboration"]
     emp24 = np.mean([r["emp_shells_diff"] for r in l24], axis=0)
     ref24 = np.mean([r["ref_G0_diff"] for r in l24], axis=0)
     yuk24 = np.mean([r["yukawa_shells_diff"] for r in l24], axis=0)
-    # Normalize each to shell 1 for clean shape comparison against exact 3D periodic massless G0(r)
     emp24_n = emp24 / emp24[0]
     ref24_n = ref24 / ref24[0]
     yuk24_n = yuk24 / yuk24[0]
     rr = np.arange(1, len(emp24) + 1)
 
     ax.plot(rr, ref24_n, "k--", lw=1.8, label="Exact 3D periodic massless $G_0(r)$")
-    ax.plot(rr, emp24_n, "o-", color=C_BLUE, ms=5.0, lw=1.7, label=f"Living diffusive-flux ($L=24$, $R^2={np.mean([r['r2_flux_vs_G0'] for r in l24]):.5f}$)")
+    ax.plot(rr, emp24_n, "o-", color=C_BLUE, ms=5.0, lw=1.7, label=f"Living diffusive-flux ($L=24$, $n=4$, $R^2={np.mean([r['r2_flux_vs_G0'] for r in l24]):.5f}$)")
     ax.plot(rr, yuk24_n, "s-", color=C_RED, ms=4.5, lw=1.5, label=f"Matched FluxOff Yukawa ($R^2={np.mean([r['r2_yukawa_vs_G0'] for r in l24]):.3f}$)")
     ax.set_yscale("log")
     ax.set_xlabel("Radial distance $r$ from localized source ($L=24$)")
@@ -415,20 +437,20 @@ def make_fig03():
     ax.set_xticks(rr)
     ax.set_ylim(1e-5, 1.8)
     ax.set_title("B. Protected Massless $1/r$ Reach vs. Yukawa ($H_2$)")
-    ax.legend(loc="lower left", fontsize=6.7)
+    ax.legend(loc="lower left", fontsize=6.5)
     r2_12 = np.mean([r["r2_flux_vs_G0"] for r in c2["L12_far_blocks"]])
     r2_16 = np.mean([r["r2_flux_vs_G0"] for r in c2["L16_far_blocks"]])
     r2_24 = np.mean([r["r2_flux_vs_G0"] for r in l24])
     y2_12 = np.mean([r["r2_yukawa_vs_G0"] for r in c2["L12_far_blocks"]])
     y2_16 = np.mean([r["r2_yukawa_vs_G0"] for r in c2["L16_far_blocks"]])
     y2_24 = np.mean([r["r2_yukawa_vs_G0"] for r in l24])
-    ax.text(0.45, 0.96,
+    ax.text(0.44, 0.96,
             f"$R^2$ FluxOn / FluxOff:\n"
-            f"$L=12$: {r2_12:.5f} / {y2_12:.3f}\n"
-            f"$L=16$: {r2_16:.5f} / {y2_16:.3f}\n"
-            f"$L=24$: {r2_24:.5f} / {y2_24:.3f}\n"
+            f"$L=12$ ($n=16$): {r2_12:.5f} / {y2_12:.3f}\n"
+            f"$L=16$ ($n=16$): {r2_16:.5f} / {y2_16:.3f}\n"
+            f"$L=24$ ($n=4$): {r2_24:.5f} / {y2_24:.3f}\n"
             f"$G_N$ slope $L_{{24}}/L_{{12}}={c2['scale_invariance_GN_L24_over_L12']:.3f}$",
-            transform=ax.transAxes, va="top", ha="left", fontsize=6.6,
+            transform=ax.transAxes, va="top", ha="left", fontsize=6.4,
             bbox=dict(boxstyle="round,pad=0.28", fc="#EBF5FB", ec=C_BLUE, lw=0.7))
 
     # --- Panel C: H3 L=32 Transonic Acoustic Horizon Profile c_out(r) ---
@@ -442,20 +464,26 @@ def make_fig03():
     m_on, ci_on = np.mean(cout_on, axis=0), T95[15] * np.std(cout_on, axis=0, ddof=1) / 4.0
     m_off, ci_off = np.mean(cout_off, axis=0), T95[15] * np.std(cout_off, axis=0, ddof=1) / 4.0
     m_frz = np.mean(cout_frz, axis=0)
-    rH_mean = float(np.mean([b["r_H_on"] for b in hb]))
+    rH_arr = np.array([b["r_H_on"] for b in hb])
+    rH_mean, rH_se = float(np.mean(rH_arr)), float(np.std(rH_arr, ddof=1) / 4.0)
+    kcore_on = float(np.mean([b["K_core_on_ratio"] for b in hb]))
+    min_k_c3 = d["summary"]["min_K_c3"]
 
     ax.axhline(0.0, color="black", ls="-", lw=1.1)
     ax.axhspan(-0.65, 0.0, color="#FADBD8", alpha=0.35, label="Trapped supersonic interior ($c_{\\mathrm{out}} < 0$)")
     ax.plot(rs_h, m_frz, "^--", color=C_GRAY, ms=4.0, label="Frozen control ($\\min c_{\\mathrm{out}} = +0.28$, no horizon)")
-    ax.errorbar(rs_h, m_off, yerr=ci_off, fmt="s-", color=C_ORANGE, ms=4.0, capsize=2.5, label="Matched FluxOff ($\\min = +0.241$, no horizon)")
-    ax.errorbar(rs_h, m_on, yerr=ci_on, fmt="o-", color=C_BLUE, ms=4.5, capsize=2.5, label=f"Living FluxOn ($r_H = {rH_mean:.2f}$, $\\min = -0.502$)")
+    ax.errorbar(rs_h, m_off, yerr=ci_off, fmt="s-", color=C_ORANGE, ms=4.0, capsize=2.5, label=f"Matched FluxOff ($\\min = +{m_off.min():.3f}$, no horizon)")
+    ax.errorbar(rs_h, m_on, yerr=ci_on, fmt="o-", color=C_BLUE, ms=4.5, capsize=2.5, label=f"Living FluxOn ($r_H = {rH_mean:.2f}\\pm {rH_se:.2f}$ SE)")
     ax.axvline(rH_mean, color=C_BLUE, ls=":", lw=1.3)
     ax.set_xlabel("Radius $r$ on $L=32$ lattice (prescribed subsonic river $|v|_{\\max}=0.72$)")
     ax.set_ylabel("Outgoing radial speed $c_{\\mathrm{out}}(r) = c_{\\mathrm{loc}} - |v|$")
     ax.set_xlim(0.7, 13.3)
     ax.set_ylim(-0.62, 1.15)
     ax.set_title("C. Flux-Isolated Acoustic Analog Horizon ($H_3$)")
-    ax.legend(loc="lower right", fontsize=6.4)
+    ax.legend(loc="lower right", fontsize=6.3)
+    ax.text(0.03, 0.96, f"Deep core: $K_{{\\mathrm{{core}}}}/K_\\infty={kcore_on:.3f}$\n($\\min K={min_k_c3:.3f}$ vs. FluxOff $0.823$)",
+            transform=ax.transAxes, va="top", ha="left", fontsize=6.2,
+            bbox=dict(boxstyle="round,pad=0.22", fc="#FEF9E7", ec=C_GOLD, lw=0.6))
 
     # --- Panel D: H3 & H4 Fractional Wave-Energy Escape & v=0 Optical Trap ---
     ax = axes[1, 1]
@@ -476,24 +504,27 @@ def make_fig03():
     ci_off_g = [ci95_from_arr(t_out_off)[1], 0.0, ci95_from_arr(v0_off)[1]]
     m_on_g = [ci95_from_arr(t_out_on)[0], ci95_from_arr(t_in_on)[0], ci95_from_arr(v0_on)[0]]
     ci_on_g = [ci95_from_arr(t_out_on)[1], ci95_from_arr(t_in_on)[1], ci95_from_arr(v0_on)[1]]
+    cut_out = m_off_g[0] / m_on_g[0]
+    ratio_io = m_on_g[1] / m_on_g[0]
+    cut_v0 = m_off_g[2] / m_on_g[2]
 
     ax.bar(xg[[0, 2]] - wg, [m_frz_g[0], m_frz_g[2]], wg, yerr=[ci_frz_g[0], ci_frz_g[2]], capsize=3, color=C_LGRAY, edgecolor="#1B2631", lw=0.6, label="Frozen control")
     ax.bar(xg[[0, 2]], [m_off_g[0], m_off_g[2]], wg, yerr=[ci_off_g[0], ci_off_g[2]], capsize=3, color=C_ORANGE, edgecolor="#1B2631", lw=0.6, label="Matched FluxOff")
     ax.bar(xg + np.array([wg, 0.0, wg]), m_on_g, wg, yerr=ci_on_g, capsize=3, color=C_BLUE, edgecolor="#1B2631", lw=0.6, label="Living FluxOn (live $\\dot{K}\\neq 0$)")
-    ax.text(xg[0] + wg + 0.04, m_on_g[0] + 0.025, f"{m_on_g[0]:.3f}\n($>7\\times$ cut)", ha="center", va="bottom", fontsize=6.4, color=C_BLUE, fontweight="bold")
-    ax.text(xg[1], m_on_g[1] + 0.025, f"{m_on_g[1]:.3f}\n($5.16\\times$ ratio)", ha="center", va="bottom", fontsize=6.5, color=C_BLUE, fontweight="bold")
-    ax.text(xg[2] + wg + 0.04, m_on_g[2] + 0.025, f"{m_on_g[2]:.3f}\n($9.6\\times$ cut)", ha="center", va="bottom", fontsize=6.4, color=C_BLUE, fontweight="bold")
+    ax.text(xg[0] + wg + 0.04, m_on_g[0] + 0.025, f"{m_on_g[0]:.3f}\n(${cut_out:.1f}\\times$ cut)", ha="center", va="bottom", fontsize=6.4, color=C_BLUE, fontweight="bold")
+    ax.text(xg[1], m_on_g[1] + 0.025, f"{m_on_g[1]:.3f}\n(${ratio_io:.2f}\\times$ ratio)", ha="center", va="bottom", fontsize=6.5, color=C_BLUE, fontweight="bold")
+    ax.text(xg[2] + wg + 0.04, m_on_g[2] + 0.025, f"{m_on_g[2]:.3f}\n(${cut_v0:.1f}\\times$ cut)", ha="center", va="bottom", fontsize=6.4, color=C_BLUE, fontweight="bold")
     ax.set_xticks(xg)
     ax.set_xticklabels(groups, fontsize=7.5)
     ax.set_ylabel("Fractional energy redistribution (16-block 95% CI)")
     ax.set_ylim(0, 1.12)
     ax.set_title("D. One-Way Fractional Redistribution & $v=0$ Core Trap ($H_3, H_4$)")
     ax.legend(loc="upper right", fontsize=6.5)
-    ax.text(0.02, 0.97, "Caveat: prescribed inflow & instant.\ncomoving norm. (fixed-$E_0$: $1.29\\times$)",
+    ax.text(0.02, 0.97, "Caveat: prescribed inflow & instant.\ncomoving-energy normalization",
             transform=ax.transAxes, va="top", ha="left", fontsize=6.3,
             bbox=dict(boxstyle="round,pad=0.25", fc="#FEF9E7", ec=C_GOLD, lw=0.7))
 
-    fig.suptitle("EXP-LP-109 R2: Cahn–Hilliard No-Go, Protected Massless 1/r Reach, and Transonic Acoustic Analog Horizon", fontsize=10.8, fontweight="bold", y=0.97)
+    fig.suptitle("Fixed-Scale Cahn–Hilliard No-Go, Protected Massless 1/r Reach, and Transonic Acoustic Horizon", fontsize=10.6, fontweight="bold", y=0.97)
     save_rgb_png(fig, "fig03_massless_flux_and_horizon.png")
 
 
@@ -548,7 +579,7 @@ def make_fig04():
     # Static-Bath ablation markers
     sb = d2["static_bath_ablation_block0"]
     ax.scatter([2 - wa / 2, 2 + wa / 2], [sb["R_angle_fluid_static_bath"], sb["R_tshap_fluid_static_bath"]],
-               color="#F4D03F", edgecolor="black", marker="D", s=46, zorder=6, label="Static-Bath ($\\dot{K}=0$) ablation (0.03–0.20%)")
+               color="#F4D03F", edgecolor="black", marker="D", s=46, zorder=6, label="Static-Bath blk-0 ablation (0.03–0.20%)")
     for yref, lbl in [(1.0, "$1.0\\times$"), (1.5, "$1.5\\times$"), (2.0, "$2.0\\times$")]:
         ax.axhline(yref, color=C_GRAY, ls=":", lw=0.9, alpha=0.8)
     for i in range(3):
@@ -558,8 +589,8 @@ def make_fig04():
     ax.set_xticklabels(arms_l)
     ax.set_ylabel("Ratio relative to Scalar ($\\gamma=0$) baseline")
     ax.set_ylim(0, 2.55)
-    ax.set_title("B. Dynamical PPN $\\gamma=+1$ vs. vDVZ & Scalar ($H_2$)")
-    ax.legend(loc="upper left", fontsize=6.6)
+    ax.set_title("B. Coupled Fluid-EFT PPN $\\gamma=+1$ vs. vDVZ & Scalar ($H_2$)")
+    ax.legend(loc="upper left", fontsize=6.5)
 
     # --- Panel C: H3 Stationary Living Thermal Planck-Stiffness Breathing ---
     ax = axes[1, 0]
@@ -590,7 +621,7 @@ def make_fig04():
     ax.set_ylim(0, 2.22)
     ax.set_title("C. Stationary Living Thermal Planck Breathing ($H_3$)")
     ax.legend(loc="upper left", fontsize=6.7)
-    ax.text(0.45, 0.96, f"Pre-echo 3D arrival:\n$t_{{\\mathrm{{fluid}}}}=t_{{\\mathrm{{light}}}}={d3['t_peak_gw_fluid_mean']:.3f}$\n$t_{{\\mathrm{{solid}}}}={d3['t_peak_gw_solid_mean']:.3f}$ ($+0.360$)\n$P_{{TT}}$ leak $=0.0$; $K_{{\\mathrm{{init}}}}$ inv. $1.98\\%$",
+    ax.text(0.45, 0.96, f"Pre-echo 3D arrival:\n$t_{{\\mathrm{{fluid}}}}=t_{{\\mathrm{{light}}}}={d3['t_peak_gw_fluid_mean']:.3f}$\n$t_{{\\mathrm{{solid}}}}={d3['t_peak_gw_solid_mean']:.3f}$ ($+{d3['solid_delay_mean']:.3f}$)\n$P_{{TT}}$ leak $=0.0$",
             transform=ax.transAxes, va="top", ha="left", fontsize=6.4,
             bbox=dict(boxstyle="round,pad=0.26", fc="#F5EEF8", ec=C_PURPLE, lw=0.7))
 
@@ -604,7 +635,7 @@ def make_fig04():
     ax.bar(xl, lv, width=0.56, yerr=lci, capsize=3, color=lcol, edgecolor="#1B2631", lw=0.7)
     sb4 = d4["static_bath_ablation_block0"]
     ax.scatter([0, 1], [sb4["hp_diff_xy_static_bath"], sb4["hx_diff_45_static_bath"]],
-               color="#F4D03F", edgecolor="black", marker="D", s=46, zorder=6, label="Static-Bath ($\\dot{K}=0$) ablation ($0.07\\%$)")
+               color="#F4D03F", edgecolor="black", marker="D", s=46, zorder=6, label="Static-Bath blk-0 ablation ($0.07\\%$)")
     ax.axhline(0.0, color="#333333", lw=0.8)
     for i, v in enumerate(lv):
         if i < 3:
@@ -618,12 +649,12 @@ def make_fig04():
     ax.set_ylabel("Differential arm-transit shift")
     ax.set_ylim(-0.56, 0.56)
     ax.set_title("D. 3D One-Way LIGO Optical Transport Analogue ($H_4$)")
-    ax.legend(loc="lower right", fontsize=6.7)
-    ax.text(0.45, 0.96, "Cross-talk $\\leq 1.0\\times 10^{-13}$\nWork err $\\leq 2.4\\times 10^{-5}$\nCausal note: EFT+ADM sets $\\gamma, h_{+/\\times}$;\nliving bath sets $F_{\\mathrm{Bessel}}(K)$",
+    ax.legend(loc="lower right", fontsize=6.6)
+    ax.text(0.45, 0.96, "Cross-talk $\\leq 1.0\\times 10^{-13}$\nCausal note: EFT+ADM sets $\\gamma, h_{+/\\times}$;\nliving bath sets $F_{\\mathrm{Bessel}}(K)$",
             transform=ax.transAxes, va="top", ha="left", fontsize=6.3,
             bbox=dict(boxstyle="round,pad=0.25", fc="#FEF9E7", ec=C_GOLD, lw=0.7))
 
-    fig.suptitle("EXP-LP-110 R2b (8/8 AUDIT_PASS): Fluid Spin-2 Dispersion, Dynamical PPN γ = +1, Planck Breathing, and LIGO Analogue", fontsize=10.6, fontweight="bold", y=0.97)
+    fig.suptitle("Coupled Fluid Spin-2 Dispersion, Dynamical PPN γ = +1, Living Planck Breathing, and 3D LIGO Analogue", fontsize=10.5, fontweight="bold", y=0.97)
     save_rgb_png(fig, "fig04_fluid_spin2_ppn_and_ligo.png")
 
 
@@ -637,7 +668,7 @@ def make_fig05():
     fig, axes = plt.subplots(1, 3, figsize=(13.6, 4.55))
     fig.subplots_adjust(left=0.055, right=0.985, top=0.85, bottom=0.19, wspace=0.29)
 
-    # --- Panel A: E1 2D Lawson-Delaunay Fluid Shear Melting (13/16 preserved) ---
+    # --- Panel A: E1 2D Lawson-Delaunay Fluid Shear Melting (H1 FAILED preregistered 16/16 rule) ---
     ax = axes[0]
     rows1 = e1["rows"]
     arms_e1 = ["Frozen\nTethered", "Living\nTethered", "Frozen\nFluid", "Living CLR\nFluid"]
@@ -649,30 +680,39 @@ def make_fig05():
     ]
     ms = [ci95_from_arr(a)[0] for a in sh_arrays]
     cis = [ci95_from_arr(a)[1] for a in sh_arrays]
+    sh_abs_cut = float(np.mean(np.abs(sh_arrays[0])) / np.mean(np.abs(sh_arrays[3])))
+    qk_abs_cut = float(np.mean(np.abs([r["qk_froz_teth"] for r in rows1])) / np.mean(np.abs([r["qk_liv_fluid"] for r in rows1])))
+    dk_bulk = float(np.mean([r["dK_bulk_liv"] for r in rows1]))
     x1 = np.arange(4)
     ax.bar(x1, ms, width=0.56, yerr=cis, capsize=3.5, color=[C_GRAY, C_ORANGE, C_TEAL, C_BLUE], edgecolor="#1B2631", lw=0.7)
-    # Overlay individual 16 block points on Living CLR Fluid, highlighting missed block 5
+    # Overlay individual 16 block points on Living CLR Fluid, highlighting non-passing blocks
     rng_off = np.linspace(-0.14, 0.14, 16)
     for idx, r in enumerate(rows1):
         col = C_RED if not r["pass"] else "#1B2631"
         mk = "x" if not r["pass"] else "o"
         ax.scatter(3 + rng_off[idx], r["sh_liv_fluid"], color=col, marker=mk, s=22 if not r["pass"] else 12, zorder=5, alpha=0.85)
     ax.axhline(0.0, color="#333333", lw=0.8)
+    # Lift bar-3 label cleanly ABOVE block-5 outlier marker (0.205) so ZERO collision! (m10)
     for i, (m, c) in enumerate(zip(ms, cis)):
-        y_txt = 0.235 if i == 3 else (max(m, 0) + c + 0.035)
+        y_txt = 0.285 if i == 3 else (max(m, 0) + c + 0.035)
         ax.text(x1[i], y_txt, f"{m:+.3f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
     ax.set_xticks(x1)
     ax.set_xticklabels(arms_e1, fontsize=7.5)
     ax.set_ylabel("Mean shear stress ($\\varepsilon=0.20$)")
-    ax.set_ylim(-0.18, 1.05)
-    ax.set_title("A. 2D Lawson–Delaunay Living Fluid ($H_1$: 13/16)")
-    ax.text(0.32, 0.96, "Shear cut $37.3\\times$; $Q_K$ cut $80.5\\times$\nBulk $\\Delta K_{\\mathrm{liv}}=+0.116$ vs. $0$ Frozen\nPreserved FAIL (8/9): blocks 3,5,6\n($p_{\\mathrm{Holm}}=0.0106<0.05$, non-unanimous)",
-            transform=ax.transAxes, va="top", ha="left", fontsize=6.3,
+    ax.set_ylim(-0.18, 1.08)
+    ax.set_title("A. 2D Lawson–Delaunay Fluid ($H_1$ FAIL: 13/16)")
+    ax.text(0.32, 0.96,
+            f"Mean-$|\\cdot|$ cut: ${sh_abs_cut:.1f}\\times$ shear, ${qk_abs_cut:.1f}\\times$ $Q_K$\n"
+            f"Bulk $\\Delta K_{{\\mathrm{{liv}}}}={dk_bulk:+.3f}$ vs. $0$ Frozen\n"
+            f"$H_1$ FAILED prereg. rule (blks 3,5,6)\n"
+            f"(post-hoc descriptive $p_{{\\mathrm{{Holm}}}}=0.0106$)",
+            transform=ax.transAxes, va="top", ha="left", fontsize=6.2,
             bbox=dict(boxstyle="round,pad=0.26", fc="#FEF9E7", ec=C_GOLD, lw=0.7))
 
     # --- Panel B: E2 Direct Living-Graph Heat Kernel & 64 3D Poisson-Delaunay Meshes ---
     ax = axes[1]
     u3 = e2s["summary"]["unstructured_3d_poisson_summary"]
+    hk_cut = e2s["summary"]["direct_e1_suppression_factor_mean"]
     rows2 = e2s["rows"]
     hk_teth = [r["direct_e1_live_graph_dHK_teth"] for r in rows2]
     hk_flu = [r["direct_e1_live_graph_dHK_fluid"] for r in rows2]
@@ -699,8 +739,9 @@ def make_fig05():
     ax.set_title("B. Direct Heat-Kernel & 3D Delaunay ($H_2, G_{2B}$)")
     ax.legend(loc="lower right", fontsize=6.6)
     r_u0 = e2a["fluid_richardson_u0"]
-    ax.text(0.35, 0.26, f"2D HK cut $8.72\\times$ ($16/16$)\nDet. E2A ($G_{{2B}}$): $\\gamma_{{\\mathrm{{ind}}}}={r_u0['gamma_ppn_ind']:.5f}$\n$(c_1..c_4)=(1,-2.00,+2.00,-1.00)$\nCubic-$xy$ ablation: $\\gamma=0.287$",
-            transform=ax.transAxes, va="bottom", ha="left", fontsize=6.3,
+    g_cub = e2a["ablation_remesh_peierls_cubic_xy_u1"]["gamma_u"]
+    ax.text(0.35, 0.26, f"2D HK cut ${hk_cut:.2f}\\times$ ($16/16$)\nDet. E2A (2-pt Rich.): $\\gamma_{{\\mathrm{{ind}}}}={r_u0['gamma_ppn_ind']:.5f}$\n$(c_1..c_4)=(1,-2.00,+2.00,-1.00)$\nCubic-$xy$ ablation: $\\gamma={g_cub:.3f}$",
+            transform=ax.transAxes, va="bottom", ha="left", fontsize=6.2,
             bbox=dict(boxstyle="round,pad=0.25", fc="#EBF5FB", ec=C_BLUE, lw=0.7))
 
     # --- Panel C: E3 Dual-Regulator UV Sign Reversal across 16 Living XY Bath Blocks ---
@@ -709,7 +750,6 @@ def make_fig05():
     b_ix = np.arange(1, 17)
     g_sp = [r["G_ratio_warm_over_stiff_spatial"] for r in r3]
     g_pt = [r["G_ratio_warm_over_stiff_proper_time"] for r in r3]
-    g_frz = [r["G_ratio_frozen_bath_null_spatial"] for r in r3]
 
     ax.axhline(1.0, color=C_GRAY, ls="--", lw=1.3, label="Exact Frozen-Bath null ($1.0000$)")
     ax.plot(b_ix, g_sp, "o-", color=C_RED, ms=4.2, label=f"Fixed spatial cutoff ($G_W/G_S={np.mean(g_sp):.4f}$)")
@@ -722,11 +762,14 @@ def make_fig05():
     ax.set_ylim(0.86, 1.15)
     ax.set_title("C. Dual-Regulator Sakharov UV Sign Reversal ($H_3$)")
     ax.legend(loc="lower left", fontsize=6.5)
-    ax.text(0.03, 0.96, "2,720-ep bath: 0 collapses, drift $\\leq 0.45\\%$\nSpatial: $G\\propto 1/\\sqrt{K}$ ($+8.6\\%$)\nProper-time: $G\\propto \\sqrt{K}$ ($-7.9\\%$)",
+    ax.text(0.03, 0.96,
+            f"2,720-ep bath: 0 collapses, drift $\\leq 0.45\\%$\n"
+            f"Spatial: $G\\propto 1/\\sqrt{{K}}$ (${(np.mean(g_sp)-1)*100:+.1f}\\%$)\n"
+            f"Proper-time: $G\\propto \\sqrt{{K}}$ (${(np.mean(g_pt)-1)*100:+.1f}\\%$)",
             transform=ax.transAxes, va="top", ha="left", fontsize=6.4,
             bbox=dict(boxstyle="round,pad=0.25", fc="#FDEDEC", ec=C_RED, lw=0.7))
 
-    fig.suptitle("EXP-LP-111 R2 (Preserved 8/9 AUDIT_FAIL; H1–H4 Holm p ≤ 0.0106): Microscopic Fluid Remeshing & Dual-Regulator Sakharov Bridge", fontsize=10.3, fontweight="bold", y=0.97)
+    fig.suptitle("Microscopic 2D/3D Fluid Remeshing, Direct Heat Kernels, and Dual-Regulator Sakharov Sign Reversal", fontsize=10.4, fontweight="bold", y=0.97)
     save_rgb_png(fig, "fig05_microscopic_fluid_and_dual_regulator.png")
 
 
@@ -736,7 +779,8 @@ def make_fig05():
 def make_fig06():
     d = load_json("exp_lp112_results.json")
     f1 = d["part_f1_3d_fluid"]["summary"]
-    f2a = d["part_f2a_4d_delaunay"]["summary"]
+    f2a_all = d["part_f2a_4d_delaunay"]
+    f2a = f2a_all["summary"]
     f2b = d["part_f2b_4d_symanzik"]
     f3 = d["part_f3_single_graph_lensing"]
 
@@ -754,9 +798,11 @@ def make_fig06():
     pci = [f1[k]["ci95_hi"] - f1[k]["mean"] for k in p_keys]
     xm_v = [f1[k]["mean"] for k in x_keys]
     xci = [f1[k]["ci95_hi"] - f1[k]["mean"] for k in x_keys]
+    p_drop = (1.0 - pm[3] / pm[1]) * 100.0
+    x_drop = (1.0 - xm_v[3] / xm_v[1]) * 100.0
 
-    ax.bar(x1 - w1 / 2, pm, w1, yerr=pci, capsize=3, color=C_BLUE, edgecolor="#1B2631", lw=0.7, label="3D Plus shear ($66.6\\%$ drop)")
-    ax.bar(x1 + w1 / 2, xm_v, w1, yerr=xci, capsize=3, color=C_RED, edgecolor="#1B2631", lw=0.7, label="3D Cross shear ($86.8\\%$ drop)")
+    ax.bar(x1 - w1 / 2, pm, w1, yerr=pci, capsize=3, color=C_BLUE, edgecolor="#1B2631", lw=0.7, label=f"3D Plus shear (${p_drop:.1f}\\%$ drop)")
+    ax.bar(x1 + w1 / 2, xm_v, w1, yerr=xci, capsize=3, color=C_RED, edgecolor="#1B2631", lw=0.7, label=f"3D Cross shear (${x_drop:.1f}\\%$ drop)")
     for i in range(4):
         ax.text(x1[i] - w1 / 2, pm[i] + pci[i] + 0.25, f"{pm[i]:.2f}", ha="center", va="bottom", fontsize=6.6, color=C_BLUE, fontweight="bold")
         ax.text(x1[i] + w1 / 2, xm_v[i] + xci[i] + 0.25, f"{xm_v[i]:.2f}", ha="center", va="bottom", fontsize=6.6, color=C_RED, fontweight="bold")
@@ -766,44 +812,64 @@ def make_fig06():
     ax.set_ylim(0, 17.5)
     ax.set_title("A. 3D Living Delaunay Fluid Shear & Bulk Stiffening ($F_1$)")
     ax.legend(loc="upper right", fontsize=6.6)
-    ax.text(0.50, 0.72, "Causal disclosure: LivFlu $\\approx$ FrozFlu\n($2s\\,p=0.590$ Plus, $0.947$ Cross)\nLiving CLR supplies $\\Delta K_{\\mathrm{bulk}}=+0.102$\n(vs. $1.6\\times 10^{-14}$ Froz) & 3D HK cut $2.66\\times$",
-            transform=ax.transAxes, va="top", ha="left", fontsize=6.3,
+    dk_b = f1["dK_bulk_liv"]["mean"]
+    ax.text(0.49, 0.72, f"Causal disclosure: LivFlu $\\approx$ FrozFlu\n($2s\\,p=0.590$ Plus, $0.947$ Cross)\nLiving CLR supplies $\\Delta K_{{\\mathrm{{bulk}}}}={dk_b:+.3f}$\n(vs. $1.6\\times 10^{{-14}}$ Froz) & 3D HK cut $2.66\\times$",
+            transform=ax.transAxes, va="top", ha="left", fontsize=6.2,
             bbox=dict(boxstyle="round,pad=0.26", fc="#FEF9E7", ec=C_GOLD, lw=0.7))
 
-    # --- Panel B: F2A 4D T^4 Delaunay Kinetic Isotropy + F2B Discrete 4D Symanzik Psi=Phi ---
+    # --- Panel B: F2B Discrete 4D Symanzik (2-pt extrapolant marked explicitly!) + F2A inset (no fake u!) ---
     ax = axes[0, 1]
-    u_pts = [0.32, 0.16, 0.0]
     a0 = {r["u"]: r for r in f2b["a_to_0"]}
     fc = f2b["final_continuum"]
-    gam_curve = [a0[0.32]["gamma_PPN_4D"], a0[0.16]["gamma_PPN_4D"], fc["gamma_PPN_4D"]]
-    hss_curve = [-a0[0.32]["Hss_over_Hhp"] / 4.0, -a0[0.16]["Hss_over_Hhp"] / 4.0, -fc["Hss_over_Hhp"] / 4.0]
-    hhx_curve = [a0[0.32]["Hhx_over_Hhp"], a0[0.16]["Hhx_over_Hhp"], fc["Hhx_over_Hhp"]]
+    u_raw = [0.32, 0.16]
+    u_ext = [0.16, 0.0]
 
-    ax.plot(u_pts, gam_curve, "o-", color=C_BLUE, ms=5.5, lw=1.8, label=f"4D Symanzik $\\gamma_{{\\mathrm{{PPN}}}}^{{4\\mathrm{{D}}}}$ ($\\to {fc['gamma_PPN_4D']:.5f}$)")
-    ax.plot(u_pts, hss_curve, "s-", color=C_RED, ms=5.0, lw=1.6, label=f"$-H_{{\\Psi\\Psi}}/(4 H_{{h_+h_+}})$ ($\\to {-fc['Hss_over_Hhp']/4:.4f}$)")
-    ax.plot(u_pts, hhx_curve, "^--", color=C_GREEN, ms=5.0, lw=1.5, label=f"$H_{{h_\\times h_\\times}}/H_{{h_+h_+}}$ ($\\to {fc['Hhx_over_Hhp']:.5f}$)")
-    ax.axhline(1.0, color=C_GRAY, ls=":", lw=1.1, label="Exact Einstein–Hilbert target ($1.0$)")
-    # Overlay F2A unstructured 4D Delaunay ratios at u=0.05 (annotated cleanly)
+    # Solid segment between computed u=0.32 and u=0.16; dashed line + hollow marker to u=0 extrapolant (M3!)
+    ax.plot(u_raw, [a0[0.32]["gamma_PPN_4D"], a0[0.16]["gamma_PPN_4D"]], "o-", color=C_BLUE, ms=5.5, lw=1.8,
+            label=f"$\\gamma_{{\\mathrm{{PPN}}}}^{{4\\mathrm{{D}}}}$ ($0.901\\to 0.943$; 2-pt extr. ${fc['gamma_PPN_4D']:.4f}$)")
+    ax.plot(u_ext, [a0[0.16]["gamma_PPN_4D"], fc["gamma_PPN_4D"]], "--", color=C_BLUE, lw=1.3)
+    ax.scatter([0.0], [fc["gamma_PPN_4D"]], facecolors="white", edgecolors=C_BLUE, marker="o", s=50, lw=1.6, zorder=6)
+
+    ax.plot(u_raw, [-a0[0.32]["Hss_over_Hhp"] / 4.0, -a0[0.16]["Hss_over_Hhp"] / 4.0], "s-", color=C_RED, ms=5.0, lw=1.6,
+            label=f"$-H_{{\\Psi\\Psi}}/(4 H_{{h_+h_+}})$ (2-pt extr. ${-fc['Hss_over_Hhp']/4:.4f}$)")
+    ax.plot(u_ext, [-a0[0.16]["Hss_over_Hhp"] / 4.0, -fc["Hss_over_Hhp"] / 4.0], "--", color=C_RED, lw=1.2)
+    ax.scatter([0.0], [-fc["Hss_over_Hhp"] / 4.0], facecolors="white", edgecolors=C_RED, marker="s", s=46, lw=1.6, zorder=6)
+
+    ax.plot(u_raw, [a0[0.32]["Hhx_over_Hhp"], a0[0.16]["Hhx_over_Hhp"]], "^-", color=C_GREEN, ms=5.0, lw=1.5,
+            label=f"$H_{{h_\\times h_\\times}}/H_{{h_+h_+}}$ (2-pt extr. ${fc['Hhx_over_Hhp']:.4f}$)")
+    ax.plot(u_ext, [a0[0.16]["Hhx_over_Hhp"], fc["Hhx_over_Hhp"]], "--", color=C_GREEN, lw=1.2)
+    ax.scatter([0.0], [fc["Hhx_over_Hhp"]], facecolors="white", edgecolors=C_GREEN, marker="^", s=48, lw=1.6, zorder=6)
+
+    ax.axhline(1.0, color=C_GRAY, ls=":", lw=1.1, label="Einstein–Hilbert target ($1.0$); open = 2-pt extr.")
+    ax.set_xlabel("Heat-kernel parameter $u$ ($a\\to 0$ from $N=48,64,96$)")
+    ax.set_ylabel("Dimensionless 4D Symanzik ratio")
+    ax.set_xlim(-0.025, 0.355)
+    ax.set_ylim(0.58, 1.42)
+    ax.set_title("B. Discrete 4D Symanzik & $T^4$ Delaunay Inset ($F_{2A}, F_{2B}$)")
+    ax.legend(loc="upper left", fontsize=5.9, ncol=1)
+
+    # Dedicated inset for F2A 4D T^4 Delaunay ratios in wide-open lower-left well below all curves!
+    ins = ax.inset_axes([0.12, 0.10, 0.43, 0.24])
     kt_m = f2a["ratio_kin_ktau_over_kz"]["mean"]
     kt_ci = f2a["ratio_kin_ktau_over_kz"]["ci95_hi"] - kt_m
     hx_m = f2a["ratio_kin_hx_over_hp"]["mean"]
     hx_ci = f2a["ratio_kin_hx_over_hp"]["ci95_hi"] - hx_m
-    ax.errorbar([0.055], [kt_m], yerr=[kt_ci], fmt="D", color=C_PURPLE, capsize=3, ms=5.5, zorder=6, label=f"4D $T^4$ Delaunay $k_\\tau/k_z={kt_m:.4f}$")
-    ax.errorbar([0.085], [hx_m], yerr=[hx_ci], fmt="P", color=C_ORANGE, capsize=3, ms=6.0, zorder=6, label=f"4D $T^4$ Delaunay $h_\\times/h_+={hx_m:.4f}$")
-    ax.set_xlabel("Heat-kernel parameter $u$ ($a\\to 0$ extrapolated from $N=48,64,96$)")
-    ax.set_ylabel("Dimensionless 4D Sakharov / GW ratio")
-    ax.set_xlim(-0.02, 0.35)
-    ax.set_ylim(0.79, 1.33)
-    ax.set_title("B. 4D Unstructured Delaunay & Discrete Symanzik ($F_{2A}, F_{2B}$)")
-    ax.legend(loc="upper left", fontsize=6.2, ncol=1)
-    ax.text(0.45, 0.03, f"4D $T^4$ $k=0$ remesh: $-55.19\\to -0.63$\n($98.9\\%$ cut, $p=0.853$, vol err $1.46\\times 10^{{-16}}$)\n$n_2/n_1={f2a['ratio_kin_n2_over_n1']['mean']:.3f}$; tail $1.86\\times 10^{{-15}}$",
-            transform=ax.transAxes, va="bottom", ha="left", fontsize=6.2,
-            bbox=dict(boxstyle="round,pad=0.25", fc="#EBF5FB", ec=C_BLUE, lw=0.7))
+    s0_rem_abs_supp = (1.0 - float(np.mean([abs(b["s0_rem"]) for b in f2a_all["blocks"]])) / float(np.mean([abs(b["s0_fix"]) for b in f2a_all["blocks"]]))) * 100.0
+    ins.axhline(1.0, color=C_GRAY, ls=":", lw=0.9)
+    ins.errorbar([0, 1], [kt_m, hx_m], yerr=[kt_ci, hx_ci], fmt="D", color=C_PURPLE, capsize=3, ms=4.5)
+    ins.set_xticks([0, 1])
+    ins.set_xticklabels(["$k_\\tau/k_z$", "$h_\\times/h_+$"], fontsize=6.4)
+    ins.set_xlim(-0.5, 1.5)
+    ins.set_ylim(0.92, 1.05)
+    ins.tick_params(axis="y", labelsize=6.0)
+    ins.set_title(f"$T^4$ ($N=240$, $|s_0|$ $-{s0_rem_abs_supp:.0f}\\%$)", fontsize=6.2, pad=2)
+    ins.grid(alpha=0.25)
 
-    # --- Panel C: F3 Zero-ADM Intrinsic 3D Delaunay Wave Lensing (Coupled Multi-Module) ---
+    # --- Panel C: F3 Zero-ADM Intrinsic 3D Delaunay Wave Lensing (with honest Shapiro shortfall! B2) ---
     ax = axes[1, 0]
     ls = f3["lensing_summary"]
-    cats3 = ["$K$-only\n(baseline)", "Pure Mesh-G\n($K\\equiv 1$)", "Mesh-Full\n($\\gamma_{\\mathrm{ext}}=0.9855$)", "Warm / Stiff\n(Living bath)", "Warm / Stiff\n(Frozen null)"]
+    b0c = f3["controls_b0"]
+    cats3 = ["$K$-only\n(baseline)", "Pure Mesh-G\n($K\\equiv 1$)", "Mesh-Full\n($\\gamma_{\\mathrm{ext}}=0.985$)", "Warm / Stiff\n(Living bath)", "Warm / Stiff\n(Frozen null)"]
     x3 = np.arange(len(cats3))
     w3 = 0.35
     th_m = [1.0, ls["ratio_th_meshg_over_konly"]["mean"], ls["ratio_th_full_over_konly"]["mean"], ls["ratio_th_warm_over_stiff_liv"]["mean"], 1.0]
@@ -817,7 +883,8 @@ def make_fig06():
 
     ax.bar(x3 - w3 / 2, th_m, w3, yerr=th_ci, capsize=3, color=C_BLUE, edgecolor="#1B2631", lw=0.7, label="Inward bending ratio")
     ax.bar(x3 + w3 / 2, sh_m, w3, yerr=sh_ci, capsize=3, color=C_TEAL, edgecolor="#1B2631", lw=0.7, label="Finite-packet Shapiro ratio")
-    ax.axhline(2.0, color=C_BLUE, ls=":", lw=0.9, alpha=0.7)
+    ax.axhline(2.0, color=C_BLUE, ls=":", lw=0.9, alpha=0.8, label="GR $2.0\\times$ / vDVZ $1.5\\times$ refs.")
+    ax.axhline(1.5, color=C_ORANGE, ls="-.", lw=0.9, alpha=0.8)
     ax.axhline(1.0, color=C_GRAY, ls="--", lw=0.9)
     for i in range(len(cats3)):
         ax.text(x3[i] - w3 / 2, th_m[i] + th_ci[i] + 0.04, f"{th_m[i]:.3f}", ha="center", va="bottom", fontsize=6.4, color=C_BLUE, fontweight="bold")
@@ -825,12 +892,15 @@ def make_fig06():
     ax.set_xticks(x3)
     ax.set_xticklabels(cats3, fontsize=7.1)
     ax.set_ylabel("Lensing & Shapiro ratio (zero-ADM P1-FEM)")
-    ax.set_ylim(0, 2.88)
-    ax.set_title("C. Zero-ADM 3D Delaunay Lensing on Coupled Geometry ($F_3$)")
-    ax.legend(loc="upper right", fontsize=6.5)
-    ax.text(0.02, 0.97, "$N=23{,}000$ 3D Delaunay ($1.58\\times 10^{-14}$ flat err)\nCoupled F2B+F3A (not autonomous single-graph)\nFrozen bath dev $= 0.000$",
-            transform=ax.transAxes, va="top", ha="left", fontsize=6.2,
-            bbox=dict(boxstyle="round,pad=0.25", fc="#EAFAF1", ec=C_GREEN, lw=0.7))
+    ax.set_ylim(0, 2.95)
+    ax.set_title("C. Zero-ADM 3D Delaunay Bending vs. Shapiro Deficit ($F_3$)")
+    ax.legend(loc="upper right", fontsize=6.2)
+    ax.text(0.02, 0.97,
+            f"Bending $2.12\\times$ (odd ${b0c['odd_full_over_konly_th']:.2f}\\times$) supports $\\gamma\\approx 1$\n"
+            f"Shapiro shortfall: ${sh_m[2]:.2f}\\times$ (odd ${b0c['odd_full_over_konly_shap']:.2f}\\times$, near vDVZ)\n"
+            f"Coupled F2B+F3A; Frozen dev $= 0.000$",
+            transform=ax.transAxes, va="top", ha="left", fontsize=6.1,
+            bbox=dict(boxstyle="round,pad=0.25", fc="#FEF9E7", ec=C_GOLD, lw=0.7))
 
     # --- Panel D: F4 Bare Conformal UV Growth vs Conditional Unimodular Decoupling ---
     ax = axes[1, 1]
@@ -839,6 +909,8 @@ def make_fig06():
     dt_ci = [f2a["dT_conf_t025"]["ci95_hi"] - f2a["dT_conf_t025"]["mean"],
              f2a["dT_conf_t045"]["ci95_hi"] - f2a["dT_conf_t045"]["mean"],
              f2a["dT_conf_t065"]["ci95_hi"] - f2a["dT_conf_t065"]["mean"]]
+    ds_bare = float(np.mean([b["dS_lam_conf"] for b in f2a_all["blocks"]]))
+    n4_078 = d["part_f4_cdt_frontier"]["living_210k_N4_final"]
     x4 = np.arange(3)
     w4 = 0.35
     ax.bar(x4 - w4 / 2, dt_bare, w4, yerr=dt_ci, capsize=3, color=C_RED, edgecolor="#1B2631", lw=0.7, label="Bare conformal shift $\\Delta T_{\\mathrm{conf}}$ (UV grows)")
@@ -852,11 +924,11 @@ def make_fig06():
     ax.set_ylim(0, 12.0)
     ax.set_title("D. Bosonic $\\Lambda_{\\mathrm{ind}}>0$ UV Growth vs. Unimodular Decoupling ($F_4$)")
     ax.legend(loc="upper right", fontsize=6.5)
-    ax.text(0.52, 0.80, "Bare $\\Delta S_\\Lambda = 345.1$ vs. Unimodular $0.00$\nNo-go: bosonic $\\Lambda_{\\mathrm{ind}}>0$ (no dynamical\ncancellation; conditional decoupling only)\nEXP-LP-078 ($202{,}626$): horizon-limited QRC",
-            transform=ax.transAxes, va="top", ha="left", fontsize=6.3,
+    ax.text(0.50, 0.80, f"Bare $\\Delta S_\\Lambda = {ds_bare:.1f}$ vs. Unimodular $0.00$\nNo-go: bosonic $\\Lambda_{{\\mathrm{{ind}}}}>0$ (conditional\ndecoupling only, not cancellation)\n4D CDT ($N_4={n4_078:,}$): horizon-limited",
+            transform=ax.transAxes, va="top", ha="left", fontsize=6.2,
             bbox=dict(boxstyle="round,pad=0.25", fc="#FDEDEC", ec=C_RED, lw=0.7))
 
-    fig.suptitle("EXP-LP-112 (Final Closure ns=0x217D, 11/11 PASS): 3D Fluid, 4D Sakharov Ψ = Φ, Zero-ADM 3D Lensing, & Unimodular Λ", fontsize=10.5, fontweight="bold", y=0.97)
+    fig.suptitle("3D Living Fluid, 4D Discrete Sakharov Extrapolation, Zero-ADM 3D Lensing, and Unimodular Λ Decoupling", fontsize=10.3, fontweight="bold", y=0.97)
     save_rgb_png(fig, "fig06_microscopic_4d_sakharov_and_zero_adm_lensing.png")
 
 
