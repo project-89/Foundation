@@ -1,0 +1,63 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [],
+  "claim_ids": [
+    "LM-ROUTING-DIRECTIONAL",
+    "LM-EP-LOCAL-LEARNING"
+  ],
+  "history": [
+    {
+      "actor": "foundation-intake-author",
+      "at": "2026-12-19T16:04:14.884678Z",
+      "event_id": "20261219T160414Z-FND-DIRECTED-CONTEXT-decision-b63df227c4ce",
+      "initial": true,
+      "reason": "Extract reusable response geometry and test conditional directed learning with separate contexts and explicit reversal.",
+      "stage": "scout"
+    }
+  ],
+  "id": "FND-DIRECTED-CONTEXT",
+  "lane": "foundation",
+  "next_action": "Check the mathematical hypotheses and prepare a local handoff for independent review.",
+  "objective": "Extract reusable response geometry and test conditional directed learning with separate contexts and explicit reversal.",
+  "prerequisites": [],
+  "priority": "P0",
+  "roles": {
+    "author": "lean-steward",
+    "integrator": "lean-steward",
+    "orchestrator": "michael",
+    "referee": "fresh-directed-context-referee",
+    "scout": "lean-steward"
+  },
+  "stage": "scout",
+  "success_criteria": [
+    "Prove conditional convergence and distinguish input assumptions from the dynamics.",
+    "Verify every new theorem against the axiom allowlist and keep runtime integration downstream."
+  ],
+  "title": "Directed context learning and reversible plasticity",
+  "work_kind": "formal",
+  "write_scope": [
+    ".gitignore",
+    "Foundation.lean",
+    "Foundation/Rung0_Substrate/ChiralSurvival.lean",
+    "Foundation/Rung0_Substrate/ContextReversal.lean",
+    "Foundation/Rung0_Substrate/DirectedMultiAttractorLearning.lean",
+    "Foundation/Rung0_Substrate/DirectedResponseGeometry.lean",
+    "Foundation/Rung0_Substrate/MaskedGateStarvation.lean",
+    "OPEN_PROBLEMS.md",
+    "docs/DIRECTED_CONTEXT_HANDOFF.md",
+    "docs/referee_transcripts/DIRECTED_CONTEXT.md",
+    "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+    "generated/bridge_audit.md",
+    "generated/living_mind_inventory.json",
+    "generated/living_mind_status.md",
+    "generated/program_graph.json",
+    "generated/program_status.md",
+    "generated/registry.yaml",
+    "program/events/*-FND-DIRECTED-CONTEXT-*.json",
+    "program/events/*-OPS-INTAKE-handoff-*.json",
+    "program/events/20261219T160414Z-FND-DIRECTED-CONTEXT-decision-b63df227c4ce.json",
+    "program/packets/FND-DIRECTED-CONTEXT.json"
+  ]
+}

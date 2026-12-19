@@ -1,0 +1,27 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-19T16:04:15.577884Z",
+  "branch": "lean/directed-context-learning",
+  "commit": "473996dcf7bd5d5dce297b71534e5a0ba61bdc2b",
+  "content_sha256": "b9f8b17e6ad0a6e7f3528ec91beb0e356ff7dec7a9210d02fcaf1f1cc571e12a",
+  "id": "20261219T160415Z-OPS-INTAKE-handoff-b9f8b17e6ad0",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20261219T160414Z-FND-DIRECTED-CONTEXT-decision-b63df227c4ce.json",
+      "?? program/packets/FND-DIRECTED-CONTEXT.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Author to audit proof scope on the local branch."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261219T160335Z-foundation-intake-author-0aecf601",
+    "status": "complete",
+    "summary": "Registered the local directed-context formal scout. No experiment or promotion.",
+    "validation": []
+  },
+  "schema_version": 1
+}
