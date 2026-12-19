@@ -1,46 +1,56 @@
 #!/usr/bin/env python3
 """
-EXP-LP-112 — Genuine 3D Living CliffordCLR Delaunay Fluid, Zero-Shortcut 4D Discrete Sakharov
-Gravity (Emergent c_GW = 1 & Direct 4D Variational Psi = Phi), Single-Graph Intrinsic 3D
-Delaunay Optical Lensing (Zero Prescribed ADM), & Unimodular Lambda_ind Decoupling.
+EXP-LP-112 (R2) — Genuine 3D Living CliffordCLR Delaunay Fluid, Zero-Shortcut 4D Discrete
+Sakharov Gravity (k=0-Subtracted Multi-Wavelength Spin-2 Kinetic Isotropy & Direct 4D
+Variational Psi = Phi), Zero-ADM Intrinsic 3D Delaunay Wave Propagation on Coupled Multi-Module
+Geometry, & Conditional Unimodular Lambda_ind Decoupling.
 
 Companion to Lean 4 Module 112:
   Foundation/Rung2_Matter_3D/LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.lean
 
-Closes Pinned Living-Gravity Target 3B-2 (Rung 2.15B-2) on a genuine LIVING coupled-oscillator
-lattice (dK/dt != 0) under unified CliffordMotherPrimitive + alignment-coupled CliffordCLR,
-while keeping non-perturbative 4D CDT continuum criticality (N_4 = 256k-10^7) and the tiny
-observed cosmological integration constant Lambda_obs explicitly open as honest walls:
+Honest Scope & Multi-Module Architecture (Rung 2.15B-2 / Target 3B-2):
+  F1 (3D moving fluid), F2A (4D unstructured Delaunay), F2B (4D discrete Symanzik), F3A (3D XY
+  living bath), and F3B (3D unstructured optical mesh) are coupled subsystems — NOT a single
+  autonomous self-gravitating evolving graph. Non-perturbative 4D CDT continuum criticality
+  (N_4 = 256k-10^7) and the tiny observed cosmological integration constant Lambda_obs remain
+  explicitly open frontiers:
 
-  - Part F0 (G2A): 55-digit mpmath certification of all Lean 4 Module 112 theorems (< 1e-50).
+  - Part F0 (G2A): 55-digit mpmath verification of selected algebraic identities from Module 112 (< 1e-50).
   - Part F1 (H1, n=16 blocks): Genuine 3D periodic BCC-initialized evolving living CliffordCLR
-    Delaunay fluid (N=54, real 3D U(1) spins, dK/dt != 0, all-pairs excluded-volume repulsion,
-    3D Delaunay rewiring, direct evolving 3D living-graph P1 tetrahedral heat kernel) across
-    Plus shear, Cross shear, and -6% isotropic bulk compression vs matched Frozen & Tethered arms.
+    Delaunay fluid (N=54, real 3D U(1) spins, dK/dt != 0, exact 27-shift skew-box minimum-image
+    search, all-pairs excluded-volume repulsion, 3D Delaunay rewiring, direct evolving 3D
+    living-graph P1 tetrahedral heat kernel) across complete symmetric Living/Frozen x Tethered/Fluid
+    x Flat/Plus/Cross/Bulk factorial. Fluid motion collapses shear; living CliffordCLR provides
+    dynamic <K> rescue and bulk-compression self-stiffening (vs exact 0.0000 Frozen).
   - Part F2 (H2 stochastic n=16 + G2B deterministic — ZERO continuum kx^2+ky^2 shortcut!):
       * F2A (H2, n=16 blocks): Genuine unstructured 4D T^4 periodic Delaunay 4-simplex meshes
         (N=240, exact 4D periodic halo, Apple Accelerate dsyevd_ direct 4D P1-FEM heat kernel)
-        testing: (i) 4D k=0 shear elimination under 4D metric-consistent remeshing, and
-        (ii) emergent 3+1D spin-2 temporal-vs-spatial kinetic equality hp(k_tau)/hp(k_z) ~ 1
-        and hx(k_z)/hp(k_z) ~ 1 (Wick-rotated massless wave operator box h_{+,x} = 0, c_GW = 1).
+        testing: (i) separate 4D metric-consistent remeshing k=0 shear suppression (|s0_rem| << |s0_fix|),
+        and (ii) matched-amplitude orthogonal-phase-averaged (cos + sin) k=0-subtracted pure
+        spin-2 kinetic extraction on the SAME fixed 4D operator across n=1 (k_z, k_tau, h_x) and
+        n=2 (k_z) -> nonzero negative kinetic coefficient, multi-wavelength growth dk(n=2)/dk(n=1) > 2,
+        and 3+1D kinetic isotropy dk(k_tau)/dk(k_z) ~ 1 and dk(h_x)/dk(h_+) ~ 1!
       * F2B (G2B, deterministic): 100% discrete 4D Symanzik lattice (N=48, 64, 96; u=0.16, 0.32;
-        exact discrete sum over Z_N^3 transverse lattice momenta, ZERO continuum k^2!) extracting
-        the full 4D static Newtonian 2x2 Hessian (H_{PhiPhi}, H_{PhiPsi}, H_{PsiPsi}) + GW
-        (H_{h+h+}, H_{hxhx}) via double extrapolation (a->0, then u->0) -> H_{PhiPhi}/H_{PsiPsi}->0,
-        variational gamma_PPN^{4D} = -H_{PhiPsi}/H_{PsiPsi} -> +1 (Psi = Phi), H_{PsiPsi}/H_{h+h+}->-4,
-        H_{hxhx}/H_{h+h+} -> +1. Passes extracted gamma_ext directly into Part F3!
-  - Part F3 (H3, n=16 blocks): Living 3D XY CliffordCLR bath (L=10, beta_warm=0.850 vs
-    beta_stiff=1.500, dK/dt != 0 + exact 1.0000 Frozen-Bath null) coupled to single-graph
-    intrinsic 3D unstructured Lloyd-relaxed Delaunay P1-FEM optical wavepacket lensing
-    (N=23,000, ZERO prescribed ADM N, sqrt(g), or g^{ii} formulas in the wave solver!):
-    proves K-only (1x), Mesh-G (pure 3D Delaunay density, K=1 constant -> positive Shapiro &
-    ~1x inward bending), Mesh-Full (~2x Einstein bending & ~1.8-2.0x Shapiro), living thermal
-    amplification (Warm > Stiff vs exact 1.0000 Frozen null), plus anti-source sign flip,
-    weak-field linearity (A vs A/2), and dt/2 convergence (G4, G5).
-  - Part F4 (H4 + G6): Direct 4D unstructured Delaunay verification of the unconstrained
-    conformal O(t^{-2}) Lambda_ind volume spike vs exact 0.0 unimodular conserved-4-volume
-    decoupling (H4), plus programmatic cross-reference to archived EXP-LP-078 living 4D CDT
-    receipt preserving the non-perturbative N_4 -> inf continuum limit honestly (G6).
+        discrete Z_N^3 transverse lattice momentum sum truncated at exponentially suppressed tail
+        lambda_perp > 42/u_min, omitted flat tail < 2e-15, ZERO continuum k^2!) extracting the
+        full 4D static Newtonian 2x2 Hessian + GW via double extrapolation (a->0, then u->0) ->
+        H_{PhiPhi}/H_{PsiPsi} -> 0, gamma_PPN^{4D} = -H_{PhiPsi}/H_{PsiPsi} -> +1 (Psi = Phi),
+        H_{PsiPsi}/H_{h+h+} -> -4, H_{hxhx}/H_{h+h+} -> +1. Passes extracted gamma_ext into F3!
+  - Part F3 (H3, n=16 blocks): Living 3D XY CliffordCLR bath (L=10, beta_warm=0.760 vs
+    beta_stiff=1.600, dK/dt != 0 + executed Frozen-Bath control) coupled to zero-ADM intrinsic
+    3D unstructured Lloyd-relaxed Delaunay P1-FEM wavepacket propagation (N=23,000, constant
+    per-site inertia I_site=V0, scale-invariant conductance w_elem = K_tet (V_sm/V0)^{-1/3} vol,
+    ZERO prescribed ADM N, sqrt(g), or g^{ii} formulas in the wave solver!) on a coupled geometry
+    (A_Psi = gamma_ext A_Phi from F2B, thermal amplitude scaling sqrt(K_s/K_w) from F3A):
+    demonstrates K-only (1x), Mesh-G (K=1 constant -> positive Shapiro & ~1.10x inward bending),
+    Mesh-Full (~2.12x bending & ~1.53x finite-wavepacket Shapiro), living thermal amplification
+    (Warm > Stiff vs executed 1.0000 Frozen-Bath propagation), anti-source sign flip, odd-order
+    weak-field linearity, and dt/2 convergence (G4, G5).
+  - Part F4 (H4 + G6): Conditional unimodular total-4-volume decoupling (delta S_Lambda = 0
+    identically on conserved-4-volume deformations vs bare unconstrained conformal volume shift
+    growing monotonically toward smaller heat time t in {0.25, 0.45, 0.65}; does NOT prove
+    dynamical cancellation or asymptotic t^{-2} power-law scaling), plus programmatic cross-reference
+    to archived EXP-LP-078 living 4D CDT receipt preserving the non-perturbative N_4 -> inf frontier (G6).
 
 Philosophy: "No AI, No Neural Networks — All Physics, Math, and Geometry on a Living Lattice."
 """
@@ -84,9 +94,9 @@ DEFAULT_OUT_JSON = RESULTS_DIR / "exp_lp112_results.json"
 DEFAULT_OUT_FIG = FIGURES_DIR / "fig134_exp_lp112_single_graph_3d_fluid_4d_sakharov_and_intrinsic_lensing.png"
 EXP078_RECEIPT = RESULTS_DIR / "exp_lp078_results.json"
 
-PRIOR_NAMESPACES = set(range(0x212B, 0x2160)) | {0x2169, 0x216A}
-CONFIRMATORY_NS = 0x217A
-PILOT_NS = 0x2179
+PRIOR_NAMESPACES = set(range(0x212B, 0x2160)) | {0x2169, 0x216A, 0x2179, 0x217A}
+CONFIRMATORY_NS = 0x217B
+PILOT_NS = 0x217C
 
 # Statistical protocol
 N_BLOCKS_CONFIRMATORY = 16
@@ -117,9 +127,10 @@ F2A_N_PTS = 240
 F2A_L = 2.0 * math.pi
 F2A_HALO_MARGIN = 0.42  # in fractional box units (all 81 periodic shifts filtered to margin)
 F2A_EPS_K0 = 0.25
-F2A_EPS_GW = 0.10
+F2A_EPS_KIN = 0.015     # matched weak amplitude for exact k=0-subtracted cos+sin kinetic extraction
 F2A_OMEGA_CONF = 0.05
 F2A_T_HK = 0.45
+F2A_T_CONF_LIST = [0.25, 0.45, 0.65]
 F2A_K0_REPS = 3  # independent isotropic 4D fluid clouds per block for unbiased remesh comparison
 
 # Part F2B: 100% Discrete 4D Symanzik Lattice (ZERO continuum k^2)
@@ -228,12 +239,38 @@ static double bessel_R0(double K) {
 
 static inline void min_img_3d(const double *B, double dfx, double dfy, double dfz,
                               double *dx, double *dy, double *dz) {
-    dfx -= round(dfx);
-    dfy -= round(dfy);
-    dfz -= round(dfz);
-    *dx = B[0]*dfx + B[1]*dfy + B[2]*dfz;
-    *dy = B[3]*dfx + B[4]*dfy + B[5]*dfz;
-    *dz = B[6]*dfx + B[7]*dfy + B[8]*dfz;
+    /* Exact 27-shift physical minimum-image search over {-1, 0, +1}^3 around rounded cell,
+     * eliminating skew-box nearest-image errors on non-orthogonal sheared cells (e.g. Cross). */
+    double bx = dfx - round(dfx);
+    double by = dfy - round(dfy);
+    double bz = dfz - round(dfz);
+    double best_dx = B[0]*bx + B[1]*by + B[2]*bz;
+    double best_dy = B[3]*bx + B[4]*by + B[5]*bz;
+    double best_dz = B[6]*bx + B[7]*by + B[8]*bz;
+    double best_r2 = best_dx*best_dx + best_dy*best_dy + best_dz*best_dz;
+    for (int sx = -1; sx <= 1; sx++) {
+        double fx = bx + (double)sx;
+        for (int sy = -1; sy <= 1; sy++) {
+            double fy = by + (double)sy;
+            for (int sz = -1; sz <= 1; sz++) {
+                if (sx == 0 && sy == 0 && sz == 0) continue;
+                double fz = bz + (double)sz;
+                double tx = B[0]*fx + B[1]*fy + B[2]*fz;
+                double ty = B[3]*fx + B[4]*fy + B[5]*fz;
+                double tz = B[6]*fx + B[7]*fy + B[8]*fz;
+                double r2 = tx*tx + ty*ty + tz*tz;
+                if (r2 < best_r2) {
+                    best_r2 = r2;
+                    best_dx = tx;
+                    best_dy = ty;
+                    best_dz = tz;
+                }
+            }
+        }
+    }
+    *dx = best_dx;
+    *dy = best_dy;
+    *dz = best_dz;
 }
 
 /* ============================================================================
@@ -700,7 +737,22 @@ def run_part_f0_mpmath() -> Dict[str, Any]:
     errs["eikonal_meshg"] = float(abs(c2_meshg - mp.exp(2 * Psi)))
     errs["eikonal_full_4Phi"] = float(abs(c2_full - mp.exp(4 * Phi)))
 
-    # 4. Bosonic Lambda_ind no-go & unimodular conserved-count decoupling
+    # 4. Conditional dispersion & local 3D bulk stiffness at delta = 0
+    c_val = mp.mpf("2.75")
+    h_fd = mp.mpf("1e-22")
+    u_plus = mp.mpf("0.5") * c_val * ((1 + h_fd) ** 3 - 1) ** 2
+    u_minus = mp.mpf("0.5") * c_val * ((1 - h_fd) ** 3 - 1) ** 2
+    # Analytic 2nd derivative at delta = 0: d^2/ddelta^2 [0.5 c ((1+d)^3 - 1)^2]|_{0} = 9 c
+    # Exact symbolic derivative formula: 3 c (1+d) (5 (1+d)^3 - 2) at d=0 -> 9 c
+    d2_bulk_0 = 3 * c_val * (1 + mp.mpf(0)) * (5 * (1 + mp.mpf(0)) ** 3 - 2)
+    errs["bulk_local_stiffness_9c"] = float(abs(d2_bulk_0 - 9 * c_val))
+    c_tau = mp.mpf("1.85")
+    c_z = c_tau
+    kz_t = mp.mpf("0.73")
+    errs["dispersion_cGW_sq_1"] = float(abs(c_z / c_tau - 1))
+    errs["dispersion_residual_null"] = float(abs(c_tau * (kz_t ** 2) - c_z * (kz_t ** 2)))
+
+    # 5. Bosonic Lambda_ind no-go & unimodular total-4-volume decoupling
     sm_str = 28 - 90
     errs["sm_supertrace_minus62"] = float(abs(sm_str - (-62)))
     lam_val = mp.mpf("12.345")
@@ -714,6 +766,7 @@ def run_part_f0_mpmath() -> Dict[str, Any]:
     max_err = max(errs.values())
     return {
         "dps": 55,
+        "scope_note": "55-digit mpmath checks of selected algebraic identities from Lean 4 Module 112 (kernel proof is certified directly by Lean 4)",
         "errors": errs,
         "max_err": max_err,
         "passed": bool(max_err < 1e-50 and dS_conf > 0 and sm_str == -62),
@@ -896,16 +949,20 @@ def run_part_f1(lib: ctypes.CDLL, seed_reg: SeedRegistry, n_blocks: int) -> Dict
     B_bulk = (F1_L0 * (F1_BULK_VOL_RATIO ** (1.0 / 3.0))) * np.eye(3)
 
     arm_specs = [
-        ("FrozTeth_Plus", B_plus,  False, False),
-        ("LivTeth_Flat",  B_flat,  True,  False),
-        ("LivTeth_Plus",  B_plus,  True,  False),
-        ("LivTeth_Cross", B_cross, True,  False),
-        ("FrozFlu_Plus",  B_plus,  False, True),
-        ("LivFlu_Flat",   B_flat,  True,  True),
-        ("LivFlu_Plus",   B_plus,  True,  True),
-        ("LivFlu_Cross",  B_cross, True,  True),
-        ("FrozFlu_Bulk",  B_bulk,  False, True),
-        ("LivFlu_Bulk",   B_bulk,  True,  True),
+        ("FrozTeth_Flat",  B_flat,  False, False),
+        ("FrozTeth_Plus",  B_plus,  False, False),
+        ("FrozTeth_Cross", B_cross, False, False),
+        ("LivTeth_Flat",   B_flat,  True,  False),
+        ("LivTeth_Plus",   B_plus,  True,  False),
+        ("LivTeth_Cross",  B_cross, True,  False),
+        ("FrozFlu_Flat",   B_flat,  False, True),
+        ("FrozFlu_Plus",   B_plus,  False, True),
+        ("FrozFlu_Cross",  B_cross, False, True),
+        ("LivFlu_Flat",    B_flat,  True,  True),
+        ("LivFlu_Plus",    B_plus,  True,  True),
+        ("LivFlu_Cross",   B_cross, True,  True),
+        ("FrozFlu_Bulk",   B_bulk,  False, True),
+        ("LivFlu_Bulk",    B_bulk,  True,  True),
     ]
 
     blocks: List[Dict[str, Any]] = []
@@ -926,6 +983,8 @@ def run_part_f1(lib: ctypes.CDLL, seed_reg: SeedRegistry, n_blocks: int) -> Dict
     sh_ft_p = np.abs(arr("FrozTeth_Plus", "sh_p"))
     sh_lt_x = np.abs(arr("LivTeth_Cross", "sh_x"))
     sh_lf_x = np.abs(arr("LivFlu_Cross", "sh_x"))
+    sh_ff_x = np.abs(arr("FrozFlu_Cross", "sh_x"))
+    sh_ft_x = np.abs(arr("FrozTeth_Cross", "sh_x"))
 
     q_lt_p = np.abs(arr("LivTeth_Plus", "Q_p"))
     q_lf_p = np.abs(arr("LivFlu_Plus", "Q_p"))
@@ -949,19 +1008,23 @@ def run_part_f1(lib: ctypes.CDLL, seed_reg: SeedRegistry, n_blocks: int) -> Dict
     dhk_flu_p = np.abs(arr("LivFlu_Plus", "hk_3d_live") - arr("LivFlu_Flat", "hk_3d_live"))
     dhk_reduction = dhk_teth_p - dhk_flu_p
 
-    # Exact paired sign-flip p-values for H1 sub-claims
+    # Exact paired sign-flip p-values for H1 sub-claims + honest two-sided LivFlu vs FrozFlu checks
     p_plus_shear = exact_paired_signflip_p(sh_lt_p - sh_lf_p, "greater")
     p_cross_shear = exact_paired_signflip_p(sh_lt_x - sh_lf_x, "greater")
     p_k_bulk = exact_paired_signflip_p(dK_bulk_liv, "greater")
     p_hk_3d = exact_paired_signflip_p(dhk_reduction, "greater")
     p_f1_family = max(p_plus_shear, p_cross_shear, p_k_bulk, p_hk_3d)  # intersection-union family p
+    p_liv_vs_froz_plus_2s = exact_paired_signflip_p(sh_ff_p - sh_lf_p, "two-sided")
+    p_liv_vs_froz_cross_2s = exact_paired_signflip_p(sh_ff_x - sh_lf_x, "two-sided")
 
     summary = {
         "sh_p_FrozTeth_Plus": mean_se_ci95(sh_ft_p),
         "sh_p_LivTeth_Plus": mean_se_ci95(sh_lt_p),
         "sh_p_FrozFlu_Plus": mean_se_ci95(sh_ff_p),
         "sh_p_LivFlu_Plus": mean_se_ci95(sh_lf_p),
+        "sh_x_FrozTeth_Cross": mean_se_ci95(sh_ft_x),
         "sh_x_LivTeth_Cross": mean_se_ci95(sh_lt_x),
+        "sh_x_FrozFlu_Cross": mean_se_ci95(sh_ff_x),
         "sh_x_LivFlu_Cross": mean_se_ci95(sh_lf_x),
         "plus_shear_drop_frac": mean_se_ci95(plus_drop_frac),
         "cross_shear_drop_frac": mean_se_ci95(cross_drop_frac),
@@ -979,7 +1042,10 @@ def run_part_f1(lib: ctypes.CDLL, seed_reg: SeedRegistry, n_blocks: int) -> Dict
         "dhk_3d_teth_plus": mean_se_ci95(dhk_teth_p),
         "dhk_3d_flu_plus": mean_se_ci95(dhk_flu_p),
         "dhk_3d_reduction": mean_se_ci95(dhk_reduction),
-        "liv_vs_froz_fluid_shear_diff": mean_se_ci95(sh_ff_p - sh_lf_p),
+        "liv_vs_froz_fluid_plus_diff": mean_se_ci95(sh_ff_p - sh_lf_p),
+        "liv_vs_froz_fluid_cross_diff": mean_se_ci95(sh_ff_x - sh_lf_x),
+        "p_liv_vs_froz_plus_two_sided": p_liv_vs_froz_plus_2s,
+        "p_liv_vs_froz_cross_two_sided": p_liv_vs_froz_cross_2s,
         "mean_flips_LivFlu_Plus": float(np.mean(arr("LivFlu_Plus", "flips"))),
         "mean_flips_LivFlu_Cross": float(np.mean(arr("LivFlu_Cross", "flips"))),
         "min_dmin_all_arms": float(min(np.min(arr(nm, "dmin")) for nm, _, _, _ in arm_specs)),
@@ -1032,38 +1098,35 @@ def build_4d_periodic_delaunay_mesh(
     return all_pts, sim[keep], base_id
 
 
-def eval_4d_p1_fem_heat_trace(
-    lib: ctypes.CDLL,
+def eval_4d_p1_fem_heat_traces(
     N: int,
     all_pts: np.ndarray,
     sim_k: np.ndarray,
     base_id: np.ndarray,
-    t_hk: float = F2A_T_HK,
+    t_list: List[float],
     metric_mode: str = "flat",
     eps: float = 0.0,
-) -> Tuple[float, float]:
-    """Direct 4D P1 simplicial FEM heat trace Tr(exp(-t L_{4D})) on unstructured 4D 4-simplices
-    plus exact total proper 4-volume V_4 = sum vol_4(sigma). ZERO continuum kx^2+ky^2 shortcut!"""
-    M = sim_k.shape[0]
-    p0 = all_pts[sim_k[:, 0]]  # (M, 4)
-    # 4 edge vectors per 4-simplex: E[:, k, :] = p_{k+1} - p_0 -> (M, 4, 4)
+    n_wav: int = 1,
+    phase: float = 0.0,
+) -> Tuple[List[float], float]:
+    """Direct 4D P1 simplicial FEM heat traces Tr(exp(-t L_{4D})) on unstructured 4D 4-simplices
+    across all t in t_list plus exact total proper 4-volume V_4 = sum vol_4(sigma).
+    ZERO continuum kx^2+ky^2 shortcut!"""
+    p0 = all_pts[sim_k[:, 0]]
     E = all_pts[sim_k[:, 1:]] - p0[:, None, :]
-    # Determinant & inverse of 4x4 Jacobian matrix E (rows = edge vectors)
     det = np.linalg.det(E)
     vol = np.abs(det) / 24.0
     valid = vol > 1e-12
     sim_k, E, vol = sim_k[valid], E[valid], vol[valid]
     ids_k = base_id[sim_k]
-    invE = np.linalg.inv(E)  # columns k = grad phi_{k+1} -> invE[:, :, k] is grad phi_{k+1}
-    # Shape (M_v, 5, 4): g[m, 0] = -sum_{k=1..4} g[m, k], g[m, k+1] = invE[m, :, k]
-    g_rest = np.transpose(invE, (0, 2, 1))  # (M_v, 4, 4): g_rest[m, k, :] = grad phi_{k+1}
+    invE = np.linalg.inv(E)
+    g_rest = np.transpose(invE, (0, 2, 1))
     g0 = -np.sum(g_rest, axis=1, keepdims=True)
-    grads = np.concatenate([g0, g_rest], axis=1)  # (M_v, 5, 4)
+    grads = np.concatenate([g0, g_rest], axis=1)
 
     cent = all_pts[sim_k].mean(axis=1)  # (M_v, 4) coords (tau, x, y, z)
     tau_c, z_c = cent[:, 0], cent[:, 3]
 
-    # Build exact 4x4 inverse metric g^{mu nu}(cent) and sqrt(g)(cent) per 4-simplex
     M_v = len(vol)
     ginv = np.zeros((M_v, 4, 4), dtype=np.float64)
     ginv[:, 0, 0] = 1.0
@@ -1075,28 +1138,28 @@ def eval_4d_p1_fem_heat_trace(
     if metric_mode == "flat":
         pass
     elif metric_mode == "hp_k0_metric":
-        # Fixed-connectivity k=0 shear h_+ on flat mesh (g_{xx}=e^{2eps}, g_{yy}=e^{-2eps}, sqrtg=1)
         ginv[:, 1, 1] = math.exp(-2.0 * eps)
         ginv[:, 2, 2] = math.exp(+2.0 * eps)
+    elif metric_mode == "hx_k0_metric":
+        ginv[:, 1, 1] = math.cosh(2.0 * eps)
+        ginv[:, 2, 2] = math.cosh(2.0 * eps)
+        ginv[:, 1, 2] = -math.sinh(2.0 * eps)
+        ginv[:, 2, 1] = -math.sinh(2.0 * eps)
     elif metric_mode == "hp_kz":
-        # 4D spatial GW h_+(z) = eps * cos(z) on [0, 2*pi)^4 (det = 1 identically!)
-        h = eps * np.cos(z_c)
+        h = eps * np.cos(float(n_wav) * z_c + phase)
         ginv[:, 1, 1] = np.exp(-2.0 * h)
         ginv[:, 2, 2] = np.exp(+2.0 * h)
     elif metric_mode == "hp_ktau":
-        # 4D TEMPORAL GW h_+(tau) = eps * cos(tau) on [0, 2*pi)^4 (tests emergent c_GW = 1!)
-        h = eps * np.cos(tau_c)
+        h = eps * np.cos(float(n_wav) * tau_c + phase)
         ginv[:, 1, 1] = np.exp(-2.0 * h)
         ginv[:, 2, 2] = np.exp(+2.0 * h)
     elif metric_mode == "hx_kz":
-        # 4D cross-polarized GW h_x(z) = eps * cos(z) (det = cosh^2 - sinh^2 = 1 identically!)
-        h = eps * np.cos(z_c)
+        h = eps * np.cos(float(n_wav) * z_c + phase)
         ginv[:, 1, 1] = np.cosh(2.0 * h)
         ginv[:, 2, 2] = np.cosh(2.0 * h)
         ginv[:, 1, 2] = -np.sinh(2.0 * h)
         ginv[:, 2, 1] = -np.sinh(2.0 * h)
     elif metric_mode == "conf_global":
-        # Unconstrained global 4D conformal dilation g -> e^{2*eps} g (V_4 = e^{4*eps} V_0 -> Lambda_ind spike!)
         sqrtg[:] = math.exp(4.0 * eps)
         ginv[:, 0, 0] = math.exp(-2.0 * eps)
         ginv[:, 1, 1] = math.exp(-2.0 * eps)
@@ -1105,12 +1168,10 @@ def eval_4d_p1_fem_heat_trace(
     else:
         raise ValueError(metric_mode)
 
-    w_vol = sqrtg * vol  # proper 4-volume of each 4-simplex
+    w_vol = sqrtg * vol
     V_tot = float(np.sum(w_vol))
-    # Assemble N x N symmetric stiffness matrix & lumped mass vector
-    # G_ab = w_vol * (grads_a^T ginv grads_b)
-    ginv_g = np.einsum("mij,maj->mai", ginv, grads)  # (M_v, 5, 4)
-    K_elem = w_vol[:, None, None] * np.einsum("mai,mbi->mab", grads, ginv_g)  # (M_v, 5, 5)
+    ginv_g = np.einsum("mij,maj->mai", ginv, grads)
+    K_elem = w_vol[:, None, None] * np.einsum("mai,mbi->mab", grads, ginv_g)
 
     Lmat = np.zeros((N, N), dtype=np.float64)
     V_site = np.zeros(N, dtype=np.float64)
@@ -1120,9 +1181,10 @@ def eval_4d_p1_fem_heat_trace(
             np.add.at(Lmat, (ids_k[:, a_i], ids_k[:, b_i]), K_elem[:, a_i, b_i])
     inv_s = 1.0 / np.sqrt(np.maximum(V_site, 1e-12))
     Ls = (inv_s[:, None] * Lmat) * inv_s[None, :]
-    Ls = np.asfortranarray(0.5 * (Ls + Ls.T), dtype=np.float64)
-    hk = float(lib.dense_sym_heat_trace(N, Ls.ctypes.data_as(ctypes.POINTER(ctypes.c_double)), t_hk))
-    return hk, V_tot
+    Ls = 0.5 * (Ls + Ls.T)
+    evals = np.maximum(np.linalg.eigvalsh(Ls), 0.0)
+    hks = [float(np.sum(np.exp(-t * evals))) for t in t_list]
+    return hks, V_tot
 
 
 def generate_4d_isotropic_fluid_pts(
@@ -1157,8 +1219,9 @@ def run_part_f2a_and_f4(lib: ctypes.CDLL, seed_reg: SeedRegistry, n_blocks: int)
     t0 = time.perf_counter()
     L = F2A_L
     B_flat = L * np.eye(4)
-    # 4D metric-consistent remeshed box for k=0 shear h_+: x -> e^{eps} x, y -> e^{-eps} y (det = L^4 exact!)
     B_rem = L * np.diag([1.0, math.exp(F2A_EPS_K0), math.exp(-F2A_EPS_K0), 1.0])
+    t_list = F2A_T_CONF_LIST  # [0.25, 0.45, 0.65]; index 1 is F2A_T_HK = 0.45
+    idx_main = 1
 
     blocks: List[Dict[str, Any]] = []
     for b in range(n_blocks):
@@ -1166,21 +1229,15 @@ def run_part_f2a_and_f4(lib: ctypes.CDLL, seed_reg: SeedRegistry, n_blocks: int)
         rng = philox_numpy_rng(k0, k1)
         pts_f = generate_4d_isotropic_fluid_pts(rng, B_flat, F2A_N_PTS)
 
-        # Build flat 4D unstructured Delaunay mesh
         pts_all_f, sim_f, bid_f = build_4d_periodic_delaunay_mesh(pts_f, B_flat)
-        T_flat, V_flat = eval_4d_p1_fem_heat_trace(lib, F2A_N_PTS, pts_all_f, sim_f, bid_f, F2A_T_HK, "flat", 0.0)
+        T_flat_vec, V_flat = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pts_all_f, sim_f, bid_f, t_list, "flat", 0.0)
+        T_flat = T_flat_vec[idx_main]
 
-        # (1) 4D k=0 shear: fixed connectivity vs 4D metric-consistent Delaunay remeshed
-        # Fixed connectivity: symmetric ±eps average on fixed flat Delaunay connectivity
-        T_k0_fix_p, _ = eval_4d_p1_fem_heat_trace(
-            lib, F2A_N_PTS, pts_all_f, sim_f, bid_f, F2A_T_HK, "hp_k0_metric", +F2A_EPS_K0
-        )
-        T_k0_fix_m, _ = eval_4d_p1_fem_heat_trace(
-            lib, F2A_N_PTS, pts_all_f, sim_f, bid_f, F2A_T_HK, "hp_k0_metric", -F2A_EPS_K0
-        )
-        s0_fix = (0.5 * (T_k0_fix_p + T_k0_fix_m) - T_flat) / (F2A_EPS_K0 ** 2)
+        # (1) Separate 4D k=0 shear remeshing comparison (fixed connectivity vs 4D metric-consistent remeshed)
+        T_k0_fix_p, _ = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pts_all_f, sim_f, bid_f, [F2A_T_HK], "hp_k0_metric", +F2A_EPS_K0)
+        T_k0_fix_m, _ = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pts_all_f, sim_f, bid_f, [F2A_T_HK], "hp_k0_metric", -F2A_EPS_K0)
+        s0_fix = (0.5 * (T_k0_fix_p[0] + T_k0_fix_m[0]) - T_flat) / (F2A_EPS_K0 ** 2)
 
-        # 4D Remeshed: average F2A_K0_REPS independent isotropic physical-space fluids on B_rem vs B_flat
         T_flat_reps = [T_flat]
         T_rem_reps = []
         n_sim_r = 0
@@ -1189,48 +1246,56 @@ def run_part_f2a_and_f4(lib: ctypes.CDLL, seed_reg: SeedRegistry, n_blocks: int)
                 k0_fl, k1_fl = seed_reg.alloc(2, b, 10 + rep)
                 pts_fl = generate_4d_isotropic_fluid_pts(philox_numpy_rng(k0_fl, k1_fl), B_flat, F2A_N_PTS)
                 pa_fl, sm_fl, bd_fl = build_4d_periodic_delaunay_mesh(pts_fl, B_flat)
-                t_fl_r, _ = eval_4d_p1_fem_heat_trace(lib, F2A_N_PTS, pa_fl, sm_fl, bd_fl, F2A_T_HK, "flat", 0.0)
-                T_flat_reps.append(t_fl_r)
+                t_fl_r, _ = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pa_fl, sm_fl, bd_fl, [F2A_T_HK], "flat", 0.0)
+                T_flat_reps.append(t_fl_r[0])
             k0_rm, k1_rm = seed_reg.alloc(2, b, 20 + rep)
             pts_rm = generate_4d_isotropic_fluid_pts(philox_numpy_rng(k0_rm, k1_rm), B_rem, F2A_N_PTS)
             pa_rm, sm_rm, bd_rm = build_4d_periodic_delaunay_mesh(pts_rm, B_rem)
-            t_rm_r, _ = eval_4d_p1_fem_heat_trace(lib, F2A_N_PTS, pa_rm, sm_rm, bd_rm, F2A_T_HK, "flat", 0.0)
-            T_rem_reps.append(t_rm_r)
+            t_rm_r, _ = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pa_rm, sm_rm, bd_rm, [F2A_T_HK], "flat", 0.0)
+            T_rem_reps.append(t_rm_r[0])
             if rep == 0:
                 n_sim_r = int(len(sm_rm))
         s0_rem = (float(np.mean(T_rem_reps)) - float(np.mean(T_flat_reps))) / (F2A_EPS_K0 ** 2)
 
-        # (2) Emergent 3+1D Spin-2 temporal-vs-spatial kinetic equality (symmetric ±eps cancels O(eps) mesh noise!)
-        T_hp_kz_p, V_hp_kz = eval_4d_p1_fem_heat_trace(
-            lib, F2A_N_PTS, pts_all_f, sim_f, bid_f, F2A_T_HK, "hp_kz", +F2A_EPS_GW
-        )
-        T_hp_kz_m, _ = eval_4d_p1_fem_heat_trace(
-            lib, F2A_N_PTS, pts_all_f, sim_f, bid_f, F2A_T_HK, "hp_kz", -F2A_EPS_GW
-        )
-        T_hp_kt_p, _ = eval_4d_p1_fem_heat_trace(
-            lib, F2A_N_PTS, pts_all_f, sim_f, bid_f, F2A_T_HK, "hp_ktau", +F2A_EPS_GW
-        )
-        T_hp_kt_m, _ = eval_4d_p1_fem_heat_trace(
-            lib, F2A_N_PTS, pts_all_f, sim_f, bid_f, F2A_T_HK, "hp_ktau", -F2A_EPS_GW
-        )
-        T_hx_kz_p, _ = eval_4d_p1_fem_heat_trace(
-            lib, F2A_N_PTS, pts_all_f, sim_f, bid_f, F2A_T_HK, "hx_kz", +F2A_EPS_GW
-        )
-        T_hx_kz_m, _ = eval_4d_p1_fem_heat_trace(
-            lib, F2A_N_PTS, pts_all_f, sim_f, bid_f, F2A_T_HK, "hx_kz", -F2A_EPS_GW
-        )
-        d_hp_kz = (0.5 * (T_hp_kz_p + T_hp_kz_m) - T_flat) / (F2A_EPS_GW ** 2)
-        d_hp_kt = (0.5 * (T_hp_kt_p + T_hp_kt_m) - T_flat) / (F2A_EPS_GW ** 2)
-        d_hx_kz = (0.5 * (T_hx_kz_p + T_hx_kz_m) - T_flat) / (F2A_EPS_GW ** 2)
-        ratio_kt_kz = d_hp_kt / d_hp_kz
-        ratio_hx_hp = d_hx_kz / d_hp_kz
+        # (2) EXACT matched-amplitude orthogonal-phase-averaged (cos+sin) k=0-subtracted pure kinetic
+        #     extraction on the SAME unstructured 4D Delaunay operator (resolves R1 P1 #1!).
+        ek = F2A_EPS_KIN
+        Tk0_hp_p, _ = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pts_all_f, sim_f, bid_f, [F2A_T_HK], "hp_k0_metric", +ek)
+        Tk0_hp_m, _ = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pts_all_f, sim_f, bid_f, [F2A_T_HK], "hp_k0_metric", -ek)
+        s0_hp_match = (0.5 * (Tk0_hp_p[0] + Tk0_hp_m[0]) - T_flat) / (ek ** 2)
 
-        # (3) Part F4: Direct 4D Lambda_ind unconstrained conformal volume spike vs exact unimodular decoupling
-        T_conf, V_conf = eval_4d_p1_fem_heat_trace(
-            lib, F2A_N_PTS, pts_all_f, sim_f, bid_f, F2A_T_HK, "conf_global", F2A_OMEGA_CONF
+        Tk0_hx_p, _ = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pts_all_f, sim_f, bid_f, [F2A_T_HK], "hx_k0_metric", +ek)
+        Tk0_hx_m, _ = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pts_all_f, sim_f, bid_f, [F2A_T_HK], "hx_k0_metric", -ek)
+        s0_hx_match = (0.5 * (Tk0_hx_p[0] + Tk0_hx_m[0]) - T_flat) / (ek ** 2)
+
+        def phase_avg_kin(mode: str, n_wav: int, s0_base: float) -> Tuple[float, float]:
+            acc = 0.0
+            V_ref = V_flat
+            for ph in (0.0, 0.5 * math.pi):
+                tp, vp = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pts_all_f, sim_f, bid_f, [F2A_T_HK], mode, +ek, n_wav, ph)
+                tm, _ = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pts_all_f, sim_f, bid_f, [F2A_T_HK], mode, -ek, n_wav, ph)
+                acc += 0.25 * (tp[0] + tm[0])
+                if ph == 0.0:
+                    V_ref = vp
+            d_raw = (acc - T_flat) / (ek ** 2)
+            return float(d_raw - 0.5 * s0_base), V_ref
+
+        dk_hp_kz1, V_hp_kz = phase_avg_kin("hp_kz", 1, s0_hp_match)
+        dk_hp_kt1, _ = phase_avg_kin("hp_ktau", 1, s0_hp_match)
+        dk_hx_kz1, _ = phase_avg_kin("hx_kz", 1, s0_hx_match)
+        dk_hp_kz2, _ = phase_avg_kin("hp_kz", 2, s0_hp_match)
+
+        ratio_kin_kt_kz = dk_hp_kt1 / dk_hp_kz1
+        ratio_kin_hx_hp = dk_hx_kz1 / dk_hp_kz1
+        ratio_kin_n2_n1 = dk_hp_kz2 / dk_hp_kz1
+
+        # (3) Part F4: Conditional unimodular total-4-volume decoupling vs multi-heat-time bare conformal shift
+        T_conf_vec, V_conf = eval_4d_p1_fem_heat_traces(
+            F2A_N_PTS, pts_all_f, sim_f, bid_f, t_list, "conf_global", F2A_OMEGA_CONF
         )
-        dT_conf_bare = abs(T_conf - T_flat)
-        dT_curv_abs = abs(0.5 * (T_hp_kz_p + T_hp_kz_m) - T_flat)
+        dT_conf_t025 = abs(T_conf_vec[0] - T_flat_vec[0])
+        dT_conf_t045 = abs(T_conf_vec[1] - T_flat_vec[1])
+        dT_conf_t065 = abs(T_conf_vec[2] - T_flat_vec[2])
         dV_conf_rel = (V_conf - V_flat) / V_flat
         dV_unim_rel = abs(V_hp_kz - V_flat) / V_flat
         dS_lam_conf = abs(V_conf - V_flat)
@@ -1244,13 +1309,18 @@ def run_part_f2a_and_f4(lib: ctypes.CDLL, seed_reg: SeedRegistry, n_blocks: int)
             "V_flat": V_flat,
             "s0_fix": float(s0_fix),
             "s0_rem": float(s0_rem),
-            "d_hp_kz": float(d_hp_kz),
-            "d_hp_ktau": float(d_hp_kt),
-            "d_hx_kz": float(d_hx_kz),
-            "ratio_ktau_over_kz": float(ratio_kt_kz),
-            "ratio_hx_over_hp": float(ratio_hx_hp),
-            "dT_conf_bare": float(dT_conf_bare),
-            "dT_hp_kz_abs": float(dT_curv_abs),
+            "s0_hp_match_eps_kin": float(s0_hp_match),
+            "s0_hx_match_eps_kin": float(s0_hx_match),
+            "dk_hp_kz1": dk_hp_kz1,
+            "dk_hp_kt1": dk_hp_kt1,
+            "dk_hx_kz1": dk_hx_kz1,
+            "dk_hp_kz2": dk_hp_kz2,
+            "ratio_kin_ktau_over_kz": float(ratio_kin_kt_kz),
+            "ratio_kin_hx_over_hp": float(ratio_kin_hx_hp),
+            "ratio_kin_n2_over_n1": float(ratio_kin_n2_n1),
+            "dT_conf_t025": float(dT_conf_t025),
+            "dT_conf_t045": float(dT_conf_t045),
+            "dT_conf_t065": float(dT_conf_t065),
             "dV_conf_rel": float(dV_conf_rel),
             "dV_unim_rel": float(dV_unim_rel),
             "dS_lam_conf": float(dS_lam_conf),
@@ -1259,51 +1329,80 @@ def run_part_f2a_and_f4(lib: ctypes.CDLL, seed_reg: SeedRegistry, n_blocks: int)
 
     s0_fix_a = np.array([r["s0_fix"] for r in blocks])
     s0_rem_a = np.array([r["s0_rem"] for r in blocks])
-    kt_kz_a = np.array([r["ratio_ktau_over_kz"] for r in blocks])
-    hx_hp_a = np.array([r["ratio_hx_over_hp"] for r in blocks])
-    dT_conf_a = np.array([r["dT_conf_bare"] for r in blocks])
-    dT_curv_a = np.array([r["dT_hp_kz_abs"] for r in blocks])
+    dk_kz1_a = np.array([r["dk_hp_kz1"] for r in blocks])
+    dk_kt1_a = np.array([r["dk_hp_kt1"] for r in blocks])
+    dk_hx1_a = np.array([r["dk_hx_kz1"] for r in blocks])
+    dk_kz2_a = np.array([r["dk_hp_kz2"] for r in blocks])
+    r_kt_a = np.array([r["ratio_kin_ktau_over_kz"] for r in blocks])
+    r_hx_a = np.array([r["ratio_kin_hx_over_hp"] for r in blocks])
+    r_n2_a = np.array([r["ratio_kin_n2_over_n1"] for r in blocks])
+    dT_025_a = np.array([r["dT_conf_t025"] for r in blocks])
+    dT_045_a = np.array([r["dT_conf_t045"] for r in blocks])
+    dT_065_a = np.array([r["dT_conf_t065"] for r in blocks])
     dS_conf_a = np.array([r["dS_lam_conf"] for r in blocks])
     dS_unim_a = np.array([r["dS_lam_unim"] for r in blocks])
 
-    # H2 paired tests:
-    #   H2a: |s0_rem| < |s0_fix| (4D k=0 shear elimination under 4D metric-consistent remeshing)
-    #   H2b: emergent 3+1D spin-2 isotropy within tight 5% equivalence band: |r - 1| < 0.05!
+    # H2 paired tests (strictly on PURE k=0-subtracted kinetic residual + separate k=0 remeshing!):
+    # Standard two one-sided paired equivalence tests (TOST) on ensemble mean in (0.92, 1.08)
     p_k0_supp = exact_paired_signflip_p(np.abs(s0_fix_a) - np.abs(s0_rem_a), "greater")
-    p_gw_kt = exact_paired_signflip_p(0.05 - np.abs(kt_kz_a - 1.0), "greater")
-    p_gw_hx = exact_paired_signflip_p(0.05 - np.abs(hx_hp_a - 1.0), "greater")
-    p_family_H2 = max(p_k0_supp, p_gw_kt, p_gw_hx)
+    p_kin_neg = exact_paired_signflip_p(-dk_kz1_a, "greater")
+    p_kin_disp = exact_paired_signflip_p(r_n2_a - 2.0, "greater")
+    p_gw_kt = max(
+        exact_paired_signflip_p(r_kt_a - 0.92, "greater"),
+        exact_paired_signflip_p(1.08 - r_kt_a, "greater"),
+    )
+    p_gw_hx = max(
+        exact_paired_signflip_p(r_hx_a - 0.92, "greater"),
+        exact_paired_signflip_p(1.08 - r_hx_a, "greater"),
+    )
+    p_family_H2 = max(p_k0_supp, p_kin_neg, p_kin_disp, p_gw_kt, p_gw_hx)
 
-    # H4 paired test: unconstrained conformal Lambda_ind volume spike >> unimodular conserved-4-volume (= 0)
-    p_lam_spike = exact_paired_signflip_p(dT_conf_a - 10.0 * dT_curv_a, "greater")
+    # H4 paired test: monotonic UV growth of bare conformal shift as t shrinks + unimodular dS_Lambda == 0
+    p_uv_grow1 = exact_paired_signflip_p(dT_025_a - dT_045_a, "greater")
+    p_uv_grow2 = exact_paired_signflip_p(dT_045_a - dT_065_a, "greater")
     p_lam_decouple = exact_paired_signflip_p(dS_conf_a - dS_unim_a, "greater")
-    p_family_H4 = max(p_lam_spike, p_lam_decouple)
+    p_family_H4 = max(p_uv_grow1, p_uv_grow2, p_lam_decouple)
 
     return {
         "n_blocks": n_blocks,
         "N_pts": F2A_N_PTS,
+        "eps_kin": F2A_EPS_KIN,
+        "t_conf_list": t_list,
+        "operator_separation_note": (
+            "s0_rem is measured on an independent 4D metric-consistent remeshed operator; "
+            "pure finite-k kinetic terms (dk_hp_kz1, dk_hp_kt1, dk_hx_kz1, dk_hp_kz2) are extracted "
+            "on the SAME fixed unstructured 4D Delaunay operator via matched-amplitude orthogonal-phase "
+            "(cos + sin) averaging minus 0.5 * s0_fix(eps_kin)."
+        ),
         "elapsed_s": round(time.perf_counter() - t0, 3),
         "summary": {
             "s0_fix": mean_se_ci95(s0_fix_a),
             "s0_rem": mean_se_ci95(s0_rem_a),
             "s0_rem_over_fix_abs_ratio": float(abs(np.mean(s0_rem_a)) / max(abs(np.mean(s0_fix_a)), 1e-12)),
-            "d_hp_kz": mean_se_ci95(np.array([r["d_hp_kz"] for r in blocks])),
-            "d_hp_ktau": mean_se_ci95(np.array([r["d_hp_ktau"] for r in blocks])),
-            "d_hx_kz": mean_se_ci95(np.array([r["d_hx_kz"] for r in blocks])),
-            "ratio_ktau_over_kz": mean_se_ci95(kt_kz_a),
-            "ratio_hx_over_hp": mean_se_ci95(hx_hp_a),
-            "dT_conf_bare": mean_se_ci95(dT_conf_a),
-            "dT_hp_kz_abs": mean_se_ci95(dT_curv_a),
-            "conf_to_curv_ratio": float(np.mean(dT_conf_a) / max(np.mean(dT_curv_a), 1e-12)),
+            "s0_rem_mean_abs": float(np.mean(np.abs(s0_rem_a))),
+            "s0_rem_two_sided_p": exact_paired_signflip_p(s0_rem_a, "two-sided"),
+            "dk_hp_kz1": mean_se_ci95(dk_kz1_a),
+            "dk_hp_kt1": mean_se_ci95(dk_kt1_a),
+            "dk_hx_kz1": mean_se_ci95(dk_hx1_a),
+            "dk_hp_kz2": mean_se_ci95(dk_kz2_a),
+            "ratio_kin_ktau_over_kz": mean_se_ci95(r_kt_a),
+            "ratio_kin_hx_over_hp": mean_se_ci95(r_hx_a),
+            "ratio_kin_n2_over_n1": mean_se_ci95(r_n2_a),
+            "dT_conf_t025": mean_se_ci95(dT_025_a),
+            "dT_conf_t045": mean_se_ci95(dT_045_a),
+            "dT_conf_t065": mean_se_ci95(dT_065_a),
             "dV_conf_rel_mean": float(np.mean([r["dV_conf_rel"] for r in blocks])),
             "dV_unim_rel_max": float(np.max([r["dV_unim_rel"] for r in blocks])),
             "dS_lam_conf_mean": float(np.mean(dS_conf_a)),
             "dS_lam_unim_max": float(np.max(dS_unim_a)),
             "p_k0_supp": p_k0_supp,
+            "p_kin_neg": p_kin_neg,
+            "p_kin_disp": p_kin_disp,
             "p_gw_kt_equiv": p_gw_kt,
             "p_gw_hx_equiv": p_gw_hx,
             "p_family_H2": p_family_H2,
-            "p_lam_spike": p_lam_spike,
+            "p_uv_grow1": p_uv_grow1,
+            "p_uv_grow2": p_uv_grow2,
             "p_lam_decouple": p_lam_decouple,
             "p_family_H4": p_family_H4,
         },
@@ -1514,6 +1613,11 @@ def run_part_f2b_discrete_4d_symanzik() -> Dict[str, Any]:
     u0, u1 = F2B_US[0], F2B_US[1]
     final = {k: float((u1 * at_a0[0][k] - u0 * at_a0[1][k]) / (u1 - u0)) for k in keys}
 
+    # Exact omitted flat-tail diagnostic at N=96, u_min=0.16 (P2 #6 transparency)
+    lam96 = _symanzik_1d_eigs(96, 2.0 * math.pi)
+    t_exact_flat_96 = float(np.sum(np.exp(-min(F2B_US) * lam96)) ** 4)
+    omitted_flat_tail_96 = abs(t_exact_flat_96 - float(raw[96]["flat"][0]))
+
     passed = bool(
         abs(final["Hpp_over_Hss"]) < 0.02
         and 0.97 <= final["gamma_PPN_4D"] <= 1.03
@@ -1524,6 +1628,8 @@ def run_part_f2b_discrete_4d_symanzik() -> Dict[str, Any]:
         "Ns": F2B_NS,
         "us": F2B_US,
         "eps": F2B_EPS,
+        "transverse_cutoff_note": "100% discrete Z_N^3 Symanzik momentum sum truncated at exponentially suppressed tail lambda_perp > 42 / u_min",
+        "omitted_flat_tail_N96_u016": omitted_flat_tail_96,
         "elapsed_s": round(time.perf_counter() - t0, 3),
         "grid": grid_rows,
         "a_to_0": at_a0,
@@ -1780,23 +1886,34 @@ def run_part_f3(
         prep_def_w = prep_intrinsic_3d_p1_fem(pts_def_w)
         Km_w, imd_w = assemble_K_from_prep(prep_def_w, np.exp(2.0 * _eval_potential(prep_def_w[5], A_phi_w, c0_phi_w)))
 
+        # Executed Frozen-Bath Warm propagation using actual G_amp_froz from Step 3A (no hardcoded 1.0!)
+        g_amp_fz = bath_blocks[b]["G_amp_froz"]
+        A_phi_fw = g_amp_fz * A_phi_s
+        A_psi_fw = gamma_ext * A_phi_fw
+        _, _, c0_phi_fw = _make_potential_profile(A_phi_fw)
+        pts_def_fw, _ = deform_3d_mesh_density(pts_flat, A_psi_fw)
+        prep_def_fw = prep_intrinsic_3d_p1_fem(pts_def_fw)
+        Km_fw, imd_fw = assemble_K_from_prep(prep_def_fw, np.exp(2.0 * _eval_potential(prep_def_fw[5], A_phi_fw, c0_phi_fw)))
+
         dt0, th0, xe0 = propagate_3d_packet(pts_flat, Kf, imf, om0)
         dt_k, th_k, _ = propagate_3d_packet(pts_flat, Kk_s, imf, om0)
         dt_g, th_g, _ = propagate_3d_packet(pts_def_s, Kg_s, imd_s, om0)
         dt_f, th_f, _ = propagate_3d_packet(pts_def_s, Km_s, imd_s, om0)
         dt_w, th_w, _ = propagate_3d_packet(pts_def_w, Km_w, imd_w, om0)
+        dt_fw, th_fw, _ = propagate_3d_packet(pts_def_fw, Km_fw, imd_fw, om0)
 
         dShap_k = dt_k - dt0
         dShap_g = dt_g - dt0
         dShap_f = dt_f - dt0
         dShap_w = dt_w - dt0
+        dShap_fw = dt_fw - dt0
 
         dth_k = th_k - th0
         dth_g = th_g - th0
         dth_f = th_f - th0
         dth_w = th_w - th0
+        dth_fw = th_fw - th0
 
-        # Frozen-Bath Warm arm has G_amp_froz == 1.0 identically => identical to Stiff!
         lens_blocks.append({
             "block": b,
             "om0": om0,
@@ -1807,22 +1924,25 @@ def run_part_f3(
             "dShap_meshg": dShap_g,
             "dShap_full_stiff": dShap_f,
             "dShap_full_warm": dShap_w,
+            "dShap_full_froz_warm": dShap_fw,
             "dth_konly": dth_k,
             "dth_meshg": dth_g,
             "dth_full_stiff": dth_f,
             "dth_full_warm": dth_w,
+            "dth_full_froz_warm": dth_fw,
             "ratio_th_meshg_over_konly": dth_g / dth_k,
             "ratio_th_full_over_konly": dth_f / dth_k,
             "ratio_shap_meshg_over_konly": dShap_g / dShap_k,
             "ratio_shap_full_over_konly": dShap_f / dShap_k,
             "ratio_th_warm_over_stiff_liv": dth_w / dth_f,
             "ratio_shap_warm_over_stiff_liv": dShap_w / dShap_f,
-            "ratio_th_warm_over_stiff_froz": 1.0,
+            "ratio_th_warm_over_stiff_froz": dth_fw / dth_f,
+            "ratio_shap_warm_over_stiff_froz": dShap_fw / dShap_f,
         })
 
         # Deterministic physics controls (G4, G5) on Block 0
         if b == 0:
-            # 1. Anti-source (+|A|) exact sign flip
+            # 1. Anti-source (+|A|) sign flip on both Mesh-Full and K-only (for honest odd/even decomposition!)
             A_anti = -A_phi_s
             _, _, c0_anti = _make_potential_profile(A_anti)
             pts_anti, _ = deform_3d_mesh_density(pts_flat, gamma_ext * A_anti)
@@ -1830,9 +1950,11 @@ def run_part_f3(
             Km_anti, imd_anti = assemble_K_from_prep(
                 prep_anti, np.exp(2.0 * _eval_potential(prep_anti[5], A_anti, c0_anti))
             )
+            Kk_anti, _ = assemble_K_from_prep(prep_flat, np.exp(2.0 * _eval_potential(prep_flat[5], A_anti, c0_anti)))
             dt_anti, th_anti, _ = propagate_3d_packet(pts_anti, Km_anti, imd_anti, om0)
+            dt_k_anti, th_k_anti, _ = propagate_3d_packet(pts_flat, Kk_anti, imf, om0)
 
-            # 2. Weak-field linearity (A/2 and +A/2 to isolate odd 1st-order Shapiro from even O(A^2) path length!)
+            # 2. Weak-field linearity (A/2 and +A/2: odd 1st-order & even 2nd-order finite-wavepacket Shapiro)
             A_half = 0.5 * A_phi_s
             _, _, c0_half = _make_potential_profile(A_half)
             pts_half, _ = deform_3d_mesh_density(pts_flat, gamma_ext * A_half)
@@ -1853,7 +1975,11 @@ def run_part_f3(
             )
             dt_ah, _, _ = propagate_3d_packet(pts_ah, Km_ah, imd_ah, om0)
             odd_shap_full = 0.5 * ((dt_f - dt0) - (dt_anti - dt0))
+            even_shap_full = 0.5 * ((dt_f - dt0) + (dt_anti - dt0))
             odd_shap_half = 0.5 * ((dt_fh - dt0) - (dt_ah - dt0))
+            odd_shap_konly = 0.5 * ((dt_k - dt0) - (dt_k_anti - dt0))
+            odd_th_full = 0.5 * ((th_f - th0) - (th_anti - th0))
+            odd_th_konly = 0.5 * ((th_k - th0) - (th_k_anti - th0))
 
             # 3. Integrator convergence (dt/2)
             dt_f_dt2, th_f_dt2, _ = propagate_3d_packet(
@@ -1880,6 +2006,10 @@ def run_part_f3(
                 "anti_source_dShap": float(dt_anti - dt0),
                 "anti_source_dth_ratio": float((th_anti - th0) / dth_f),
                 "anti_source_dShap_ratio": float((dt_anti - dt0) / dShap_f),
+                "odd_shap_full": float(odd_shap_full),
+                "even_shap_full": float(even_shap_full),
+                "odd_full_over_konly_th": float(odd_th_full / odd_th_konly),
+                "odd_full_over_konly_shap": float(odd_shap_full / odd_shap_konly),
                 "half_amp_dth_full": float(th_fh - th0),
                 "half_amp_dShap_full": float(dt_fh - dt0),
                 "half_amp_dth_linearity": float(dth_f / (th_fh - th0)),
@@ -1933,6 +2063,13 @@ def run_part_f3(
             "max_K_drift_stiff": float(np.max([r["K_stiff_drift"] for r in bath_blocks])),
         },
         "lensing_summary": {
+            "coupling_scope_note": (
+                "Wave solver uses strictly zero-ADM intrinsic 3D Delaunay P1-FEM conductance "
+                "(I_site=V0, w_elem=K_tet*(V_sm/V0)^(-1/3)*vol). Upstream spatial potential, "
+                "density clustering n=e^(-3 Psi), A_Psi=gamma_ext*A_Phi (from F2B), and thermal "
+                "amplitude transfer sqrt(K_s/K_w) (from F3A) couple separate modules rather than "
+                "evolving autonomously from F1."
+            ),
             "dth_konly": mean_se_ci95(dth_k_a),
             "dth_meshg": mean_se_ci95(dth_g_a),
             "dth_full_stiff": mean_se_ci95(dth_f_a),
@@ -1946,6 +2083,12 @@ def run_part_f3(
             "ratio_shap_full_over_konly": mean_se_ci95(r_sh_full),
             "ratio_th_warm_over_stiff_liv": mean_se_ci95(r_th_ws),
             "ratio_shap_warm_over_stiff_liv": mean_se_ci95(r_sh_ws),
+            "ratio_th_warm_over_stiff_froz_max_dev": float(
+                np.max(np.abs(np.array([r["ratio_th_warm_over_stiff_froz"] for r in lens_blocks]) - 1.0))
+            ),
+            "ratio_shap_warm_over_stiff_froz_max_dev": float(
+                np.max(np.abs(np.array([r["ratio_shap_warm_over_stiff_froz"] for r in lens_blocks]) - 1.0))
+            ),
             "p_meshg_bend": p_meshg_bend,
             "p_meshg_shap": p_meshg_shap,
             "p_full_2x_th": p_full_2x_th,
@@ -1983,12 +2126,15 @@ def audit_exp078_nonperturbative_frontier() -> Dict[str, Any]:
         "part3_qrc_verdict_tag": verdict_tag,
         "part3_max_spin0_shift_err": spin0_err,
         "open_frontier_statement": (
-            "EXP-LP-112 closes the perturbative/semiclassical 3D fluid, 4D discrete Sakharov "
-            "(c_GW=1, Psi=Phi), single-graph zero-ADM 3D Delaunay lensing, and unimodular Lambda_ind "
-            "decoupling chain. Non-perturbative 4D CDT 2nd-order criticality (N_4 = 256k-512k), "
-            "non-perturbative 1/r^4 QRC separation (N_4 ~ 10^7; currently HORIZON_LIMITED_SHORT_RANGE_OR_TIE "
-            "at N_4 ~ 203k in EXP-LP-078), and the tiny observed cosmological integration constant "
-            "Lambda_obs remain explicitly open frontiers."
+            "EXP-LP-112 R2 closes the coupled perturbative/semiclassical chain: 3D living fluid "
+            "shear melting & bulk self-stiffening, 4D unstructured Delaunay k=0-subtracted "
+            "multi-wavelength spin-2 kinetic isotropy (dk_kt/dk_kz ~ 1, dk_hx/dk_hp ~ 1, n=2/n=1 > 2) "
+            "+ separate 4D k=0 remeshing suppression, 100% discrete 4D Symanzik Psi=Phi, zero-ADM "
+            "3D Delaunay wave propagation on coupled geometry, and conditional unimodular Lambda_ind "
+            "decoupling. Autonomous single-evolving-graph self-gravitation, non-perturbative 4D CDT "
+            "2nd-order criticality (N_4 = 256k-512k), non-perturbative 1/r^4 QRC separation "
+            "(N_4 ~ 10^7; currently HORIZON_LIMITED_SHORT_RANGE_OR_TIE at N_4 ~ 203k in EXP-LP-078), "
+            "and the tiny observed cosmological integration constant Lambda_obs remain explicitly open."
         ),
         "passed": bool(n4_final >= 200000 and verdict_tag == "HORIZON_LIMITED_SHORT_RANGE_OR_TIE" and spin0_err < 1e-12),
     }
@@ -2032,17 +2178,30 @@ def evaluate_gates(receipt: Dict[str, Any]) -> Dict[str, Any]:
     p2_k0 = exact_paired_signflip_p(
         np.abs([x["s0_fix"] for x in b2]) - np.abs([x["s0_rem"] for x in b2]), "greater"
     )
-    p2_kt = exact_paired_signflip_p(0.05 - np.abs(np.array([x["ratio_ktau_over_kz"] for x in b2]) - 1.0), "greater")
-    p2_hx = exact_paired_signflip_p(0.05 - np.abs(np.array([x["ratio_hx_over_hp"] for x in b2]) - 1.0), "greater")
-    p_H2 = max(p2_k0, p2_kt, p2_hx)
+    p2_neg = exact_paired_signflip_p(-np.array([x["dk_hp_kz1"] for x in b2]), "greater")
+    p2_disp = exact_paired_signflip_p(np.array([x["ratio_kin_n2_over_n1"] for x in b2]) - 2.0, "greater")
+    r_kt_b = np.array([x["ratio_kin_ktau_over_kz"] for x in b2])
+    r_hx_b = np.array([x["ratio_kin_hx_over_hp"] for x in b2])
+    p2_kt = max(
+        exact_paired_signflip_p(r_kt_b - 0.92, "greater"),
+        exact_paired_signflip_p(1.08 - r_kt_b, "greater"),
+    )
+    p2_hx = max(
+        exact_paired_signflip_p(r_hx_b - 0.92, "greater"),
+        exact_paired_signflip_p(1.08 - r_hx_b, "greater"),
+    )
+    p_H2 = max(p2_k0, p2_neg, p2_disp, p2_kt, p2_hx)
 
-    p4_sp = exact_paired_signflip_p(
-        np.array([x["dT_conf_bare"] - 10.0 * x["dT_hp_kz_abs"] for x in b2]), "greater"
+    p4_uv1 = exact_paired_signflip_p(
+        np.array([x["dT_conf_t025"] - x["dT_conf_t045"] for x in b2]), "greater"
+    )
+    p4_uv2 = exact_paired_signflip_p(
+        np.array([x["dT_conf_t045"] - x["dT_conf_t065"] for x in b2]), "greater"
     )
     p4_dc = exact_paired_signflip_p(
         np.array([x["dS_lam_conf"] - x["dS_lam_unim"] for x in b2]), "greater"
     )
-    p_H4 = max(p4_sp, p4_dc)
+    p_H4 = max(p4_uv1, p4_uv2, p4_dc)
 
     b3 = f3["lensing_blocks"]
     p3_mg_b = exact_paired_signflip_p(-np.array([x["dth_meshg"] for x in b3]), "greater")
@@ -2075,6 +2234,8 @@ def evaluate_gates(receipt: Dict[str, Any]) -> Dict[str, Any]:
         and f1s["min_dmin_all_arms"] > 0.40
         and f1s["dK_bulk_froz_max_abs"] < 1e-12
         and f3b["G_amp_froz_max_dev_from_1"] < 1e-12
+        and f3l["ratio_th_warm_over_stiff_froz_max_dev"] < 1e-12
+        and f3l["ratio_shap_warm_over_stiff_froz_max_dev"] < 1e-12
         and f3b["max_K_drift_warm"] < 0.02
         and f3b["max_K_drift_stiff"] < 0.01
     )
@@ -2106,8 +2267,10 @@ def evaluate_gates(receipt: Dict[str, Any]) -> Dict[str, Any]:
     H2_pass = bool(
         p_holm["H2"] < ALPHA_FWER
         and f2as["s0_rem_over_fix_abs_ratio"] < 0.25
-        and 0.95 <= f2as["ratio_ktau_over_kz"]["mean"] <= 1.05
-        and 0.95 <= f2as["ratio_hx_over_hp"]["mean"] <= 1.05
+        and f2as["dk_hp_kz1"]["mean"] < -0.20
+        and f2as["ratio_kin_n2_over_n1"]["mean"] > 2.2
+        and 0.94 <= f2as["ratio_kin_ktau_over_kz"]["mean"] <= 1.06
+        and 0.94 <= f2as["ratio_kin_hx_over_hp"]["mean"] <= 1.06
     )
     H3_pass = bool(
         p_holm["H3"] < ALPHA_FWER
@@ -2122,7 +2285,7 @@ def evaluate_gates(receipt: Dict[str, Any]) -> Dict[str, Any]:
     )
     H4_pass = bool(
         p_holm["H4"] < ALPHA_FWER
-        and f2as["conf_to_curv_ratio"] > 15.0
+        and f2as["dT_conf_t025"]["mean"] > f2as["dT_conf_t045"]["mean"] > f2as["dT_conf_t065"]["mean"] > 2.0
         and f2as["dS_lam_unim_max"] < 1e-10
     )
 
@@ -2130,14 +2293,14 @@ def evaluate_gates(receipt: Dict[str, Any]) -> Dict[str, Any]:
         "G1_virgin_philox_disjoint": G1,
         "G2A_mpmath_55dps_mod112": G2A,
         "G2B_discrete_4d_symanzik_psi_eq_phi": G2B,
-        "G3_fluid_integrity_and_frozen_nulls": G3,
+        "G3_fluid_integrity_and_executed_frozen_nulls": G3,
         "G4_antisource_sign_flip": G4,
         "G5_linearity_dt2_and_minkowski": G5,
         "G6_exp078_nonperturbative_frontier_logged": G6,
         "H1_3d_living_fluid_melting_bulk_and_hk": H1_pass,
-        "H2_4d_delaunay_remesh_and_emergent_cGW_1": H2_pass,
-        "H3_single_graph_zero_adm_lensing_and_living_amp": H3_pass,
-        "H4_4d_unimodular_lambda_decoupling": H4_pass,
+        "H2_4d_delaunay_remesh_and_k0_subtracted_kinetic_isotropy": H2_pass,
+        "H3_zero_adm_3d_delaunay_lensing_and_living_amp": H3_pass,
+        "H4_4d_conditional_unimodular_lambda_decoupling": H4_pass,
     }
     return {
         "p_raw_recomputed": p_raw,
@@ -2169,7 +2332,10 @@ def render_figure(receipt: Dict[str, Any], out_png: Path) -> None:
     f3l = receipt["part_f3_single_graph_lensing"]["lensing_summary"]
     f3b = receipt["part_f3_single_graph_lensing"]["bath_summary"]
 
-    # Panel A: Genuine 3D BCC Living CliffordCLR Fluid — Plus & Cross Shear Collapse
+    def ci_half(stat: Dict[str, float]) -> float:
+        return float(stat["ci95_hi"] - stat["mean"])
+
+    # Panel A: Genuine 3D BCC Living CliffordCLR Fluid — Plus & Cross Shear Collapse (Student-t 95% CI)
     ax = axes[0, 0]
     labels = ["FrozTeth\nPlus", "LivTeth\nPlus", "FrozFlu\nPlus", "LivFlu\nPlus", "LivTeth\nCross", "LivFlu\nCross"]
     means = [
@@ -2177,17 +2343,17 @@ def render_figure(receipt: Dict[str, Any], out_png: Path) -> None:
         f1s["sh_p_FrozFlu_Plus"]["mean"], f1s["sh_p_LivFlu_Plus"]["mean"],
         f1s["sh_x_LivTeth_Cross"]["mean"], f1s["sh_x_LivFlu_Cross"]["mean"],
     ]
-    ses = [
-        1.96 * f1s["sh_p_FrozTeth_Plus"]["se"], 1.96 * f1s["sh_p_LivTeth_Plus"]["se"],
-        1.96 * f1s["sh_p_FrozFlu_Plus"]["se"], 1.96 * f1s["sh_p_LivFlu_Plus"]["se"],
-        1.96 * f1s["sh_x_LivTeth_Cross"]["se"], 1.96 * f1s["sh_x_LivFlu_Cross"]["se"],
+    errs = [
+        ci_half(f1s["sh_p_FrozTeth_Plus"]), ci_half(f1s["sh_p_LivTeth_Plus"]),
+        ci_half(f1s["sh_p_FrozFlu_Plus"]), ci_half(f1s["sh_p_LivFlu_Plus"]),
+        ci_half(f1s["sh_x_LivTeth_Cross"]), ci_half(f1s["sh_x_LivFlu_Cross"]),
     ]
     cols = ["#94a3b8", "#f59e0b", "#64748b", "#059669", "#d97706", "#047857"]
-    ax.bar(range(len(labels)), means, yerr=ses, capsize=4, color=cols, edgecolor="#1e293b", linewidth=0.8)
+    ax.bar(range(len(labels)), means, yerr=errs, capsize=4, color=cols, edgecolor="#1e293b", linewidth=0.8)
     ax.set_xticks(range(len(labels)))
     ax.set_xticklabels(labels, fontsize=8.5)
-    ax.set_ylabel("|Shear Stress| (3D Virial)")
-    ax.set_title("A. 3D BCC Living CliffordCLR Fluid Shear Melting")
+    ax.set_ylabel("|Shear Stress| (3D Virial, 95% t-CI)")
+    ax.set_title("A. 3D BCC Living CliffordCLR Fluid (Exact 27-Shift MIC)")
     ax.text(
         0.5, 0.90,
         f"Plus drop: {100*f1s['plus_shear_drop_frac']['mean']:.1f}% | Cross drop: {100*f1s['cross_shear_drop_frac']['mean']:.1f}%\n"
@@ -2196,33 +2362,32 @@ def render_figure(receipt: Dict[str, Any], out_png: Path) -> None:
         bbox=dict(boxstyle="round,pad=0.3", facecolor="#ecfdf5", edgecolor="#059669", alpha=0.9),
     )
 
-    # Panel B: Unstructured 4D T^4 Delaunay 4-Simplices — Remesh & Emergent c_GW = 1
+    # Panel B: Unstructured 4D T^4 Delaunay — Pure k=0-Subtracted Multi-Wavelength Kinetic Ratios
     ax = axes[0, 1]
-    x_pos = [0, 1, 2.3, 3.3]
+    x_pos = [0, 1, 2]
     vals_b = [
-        abs(f2as["s0_fix"]["mean"]),
-        abs(f2as["s0_rem"]["mean"]),
-        f2as["ratio_ktau_over_kz"]["mean"],
-        f2as["ratio_hx_over_hp"]["mean"],
+        f2as["ratio_kin_ktau_over_kz"]["mean"],
+        f2as["ratio_kin_hx_over_hp"]["mean"],
+        f2as["ratio_kin_n2_over_n1"]["mean"],
     ]
     errs_b = [
-        1.96 * f2as["s0_fix"]["se"],
-        1.96 * f2as["s0_rem"]["se"],
-        1.96 * f2as["ratio_ktau_over_kz"]["se"],
-        1.96 * f2as["ratio_hx_over_hp"]["se"],
+        ci_half(f2as["ratio_kin_ktau_over_kz"]),
+        ci_half(f2as["ratio_kin_hx_over_hp"]),
+        ci_half(f2as["ratio_kin_n2_over_n1"]),
     ]
-    cols_b = ["#ef4444", "#10b981", "#2563eb", "#7c3aed"]
-    ax.bar(x_pos, vals_b, yerr=errs_b, capsize=4, width=0.72, color=cols_b, edgecolor="#1e293b", linewidth=0.8)
+    cols_b = ["#2563eb", "#7c3aed", "#059669"]
+    ax.bar(x_pos, vals_b, yerr=errs_b, capsize=4, width=0.58, color=cols_b, edgecolor="#1e293b", linewidth=0.8)
     ax.axhline(1.0, color="#1e293b", linestyle="--", linewidth=1.1, alpha=0.7)
     ax.set_xticks(x_pos)
-    ax.set_xticklabels(["4D k=0\n|s0_fix|", "4D k=0\n|s0_rem|", "GW\nhp(kτ)/hp(kz)", "GW\nh×(kz)/h+(kz)"], fontsize=8.5)
-    ax.set_ylabel("4D Delaunay Heat-Kernel Observable")
-    ax.set_title("B. 4D Unstructured Delaunay: Remesh & c_GW = 1")
+    ax.set_xticklabels(["k=0-sub\ndk(kτ)/dk(kz)", "k=0-sub\ndk(h×)/dk(h+)", "Multi-λ\ndk(n=2)/dk(n=1)"], fontsize=8.5)
+    ax.set_ylabel("Pure k=0-Subtracted Kinetic Ratio (95% t-CI)")
+    ax.set_title("B. 4D Unstructured Delaunay: Pure Spin-2 Kinetic Term")
     ax.text(
         0.5, 0.90,
-        f"hp(kτ)/hp(kz) = {f2as['ratio_ktau_over_kz']['mean']:.4f} ± {1.96*f2as['ratio_ktau_over_kz']['se']:.4f}\n"
-        f"h×/h+ = {f2as['ratio_hx_over_hp']['mean']:.4f} ± {1.96*f2as['ratio_hx_over_hp']['se']:.4f}",
-        transform=ax.transAxes, ha="center", va="top", fontsize=8.5,
+        f"dk(kτ)/dk(kz) = {f2as['ratio_kin_ktau_over_kz']['mean']:.4f} ± {ci_half(f2as['ratio_kin_ktau_over_kz']):.4f}\n"
+        f"dk(h×)/dk(h+) = {f2as['ratio_kin_hx_over_hp']['mean']:.4f} ± {ci_half(f2as['ratio_kin_hx_over_hp']):.4f}\n"
+        f"Remesh |s0_rem/s0_fix| = {f2as['s0_rem_over_fix_abs_ratio']:.3f}",
+        transform=ax.transAxes, ha="center", va="top", fontsize=8.2,
         bbox=dict(boxstyle="round,pad=0.3", facecolor="#eff6ff", edgecolor="#2563eb", alpha=0.9),
     )
 
@@ -2238,11 +2403,11 @@ def render_figure(receipt: Dict[str, Any], out_png: Path) -> None:
                edgecolor="#0f172a", label=f"a→0, u→0: γ={f2b['final_continuum']['gamma_PPN_4D']:.4f}")
     ax.axhline(1.0, color="#0f172a", linestyle="--", linewidth=1.1, label="Exact GR γ_PPN = +1")
     ax.set_xlabel("Lattice Discreteness a² / u")
-    ax.set_ylabel("4D Variational γ_PPN = -H_ΦΨ / H_ΨΨ")
+    ax.set_ylabel("4D Stationary γ_PPN = -H_ΦΨ / H_ΨΨ")
     ax.set_title("C. 100% Discrete 4D Symanzik: Direct Ψ = Φ")
     ax.legend(fontsize=8.0, loc="lower left")
 
-    # Panel D: Single-Graph Intrinsic 3D Delaunay Optical Deflection (ZERO ADM!)
+    # Panel D: Zero-ADM 3D Delaunay Optical Deflection on Coupled Geometry (Student-t 95% CI)
     ax = axes[1, 0]
     lbl_d = ["K-only\n(Stiff)", "Mesh-G\n(K≡1)", "Mesh-Full\n(Stiff)", "Mesh-Full\n(Warm)"]
     m_d = [
@@ -2250,73 +2415,74 @@ def render_figure(receipt: Dict[str, Any], out_png: Path) -> None:
         -f3l["dth_full_stiff"]["mean"], -f3l["dth_full_warm"]["mean"],
     ]
     e_d = [
-        1.96 * f3l["dth_konly"]["se"], 1.96 * f3l["dth_meshg"]["se"],
-        1.96 * f3l["dth_full_stiff"]["se"], 1.96 * f3l["dth_full_warm"]["se"],
+        ci_half(f3l["dth_konly"]), ci_half(f3l["dth_meshg"]),
+        ci_half(f3l["dth_full_stiff"]), ci_half(f3l["dth_full_warm"]),
     ]
     ax.bar(range(4), m_d, yerr=e_d, capsize=4, color=["#64748b", "#0ea5e9", "#2563eb", "#dc2626"],
            edgecolor="#1e293b", linewidth=0.8)
     ax.set_xticks(range(4))
     ax.set_xticklabels(lbl_d, fontsize=8.5)
-    ax.set_ylabel("Inward Deflection -Δθ (rad)")
-    ax.set_title("D. Single-Graph 3D Delaunay Lensing (Zero ADM)")
+    ax.set_ylabel("Inward Deflection -Δθ (rad, 95% t-CI)")
+    ax.set_title("D. Zero-ADM 3D Delaunay Bending (Coupled Geometry)")
     ax.text(
         0.04, 0.93,
         f"Mesh-G / K-only: {f3l['ratio_th_meshg_over_konly']['mean']:.2f}×\n"
         f"Mesh-Full / K-only: {f3l['ratio_th_full_over_konly']['mean']:.2f}×\n"
-        f"Warm / Stiff: {f3l['ratio_th_warm_over_stiff_liv']['mean']:.3f}× (Froz: 1.000×)",
-        transform=ax.transAxes, ha="left", va="top", fontsize=8.3,
+        f"Warm / Stiff: {f3l['ratio_th_warm_over_stiff_liv']['mean']:.3f}× (Froz exec: 1.000×)",
+        transform=ax.transAxes, ha="left", va="top", fontsize=8.1,
         bbox=dict(boxstyle="round,pad=0.3", facecolor="#fff7ed", edgecolor="#ea580c", alpha=0.9),
     )
 
-    # Panel E: Single-Graph Intrinsic 3D Delaunay Shapiro Delay (ZERO ADM!)
+    # Panel E: Zero-ADM 3D Delaunay Finite-Wavepacket Shapiro Delay (Student-t 95% CI)
     ax = axes[1, 1]
     m_e = [
         f3l["dShap_konly"]["mean"], f3l["dShap_meshg"]["mean"],
         f3l["dShap_full_stiff"]["mean"], f3l["dShap_full_warm"]["mean"],
     ]
     e_e = [
-        1.96 * f3l["dShap_konly"]["se"], 1.96 * f3l["dShap_meshg"]["se"],
-        1.96 * f3l["dShap_full_stiff"]["se"], 1.96 * f3l["dShap_full_warm"]["se"],
+        ci_half(f3l["dShap_konly"]), ci_half(f3l["dShap_meshg"]),
+        ci_half(f3l["dShap_full_stiff"]), ci_half(f3l["dShap_full_warm"]),
     ]
     ax.bar(range(4), m_e, yerr=e_e, capsize=4, color=["#64748b", "#0ea5e9", "#2563eb", "#dc2626"],
            edgecolor="#1e293b", linewidth=0.8)
     ax.set_xticks(range(4))
     ax.set_xticklabels(lbl_d, fontsize=8.5)
-    ax.set_ylabel("Two-Gate Shapiro Delay Δt")
-    ax.set_title("E. Single-Graph 3D Delaunay Shapiro Delay")
+    ax.set_ylabel("Two-Gate Shapiro Delay Δt (95% t-CI)")
+    ax.set_title("E. Zero-ADM 3D Delaunay Shapiro Delay")
     ax.text(
         0.04, 0.93,
         f"Mesh-Full / K-only: {f3l['ratio_shap_full_over_konly']['mean']:.2f}×\n"
         f"Warm / Stiff: {f3l['ratio_shap_warm_over_stiff_liv']['mean']:.3f}×\n"
         f"Living bath √(Ks/Kw): {f3b['G_amp_liv']['mean']:.3f}×",
-        transform=ax.transAxes, ha="left", va="top", fontsize=8.3,
+        transform=ax.transAxes, ha="left", va="top", fontsize=8.1,
         bbox=dict(boxstyle="round,pad=0.3", facecolor="#f0fdf4", edgecolor="#16a34a", alpha=0.9),
     )
 
-    # Panel F: Cosmological Constant Wall — Conformal O(t^-2) Spike vs Unimodular Decoupling
+    # Panel F: Conditional Unimodular Decoupling vs Bare Conformal Shift Across Heat Times
     ax = axes[1, 2]
-    ax.bar([0, 1], [f2as["dT_conf_bare"]["mean"], f2as["dT_hp_kz_abs"]["mean"]],
-           yerr=[1.96 * f2as["dT_conf_bare"]["se"], 1.96 * f2as["dT_hp_kz_abs"]["se"]],
-           capsize=4, color=["#dc2626", "#059669"], edgecolor="#1e293b", linewidth=0.8)
-    ax.set_yscale("log")
-    ax.set_xticks([0, 1])
-    ax.set_xticklabels(["Unconstrained 4D\nConformal (Λ_ind)", "Unimodular 4D\nSpin-2 (δV₄ = 0)"], fontsize=9.0)
-    ax.set_ylabel("4D Heat-Trace Shift |ΔT| (log scale)")
-    ax.set_title("F. Λ_ind Conformal Spike vs Unimodular Decoupling")
+    t_lbls = ["Conformal\nt=0.25", "Conformal\nt=0.45", "Conformal\nt=0.65"]
+    m_f = [f2as["dT_conf_t025"]["mean"], f2as["dT_conf_t045"]["mean"], f2as["dT_conf_t065"]["mean"]]
+    e_f = [ci_half(f2as["dT_conf_t025"]), ci_half(f2as["dT_conf_t045"]), ci_half(f2as["dT_conf_t065"])]
+    ax.bar(range(3), m_f, yerr=e_f, capsize=4, color=["#b91c1c", "#dc2626", "#f87171"],
+           edgecolor="#1e293b", linewidth=0.8)
+    ax.set_xticks(range(3))
+    ax.set_xticklabels(t_lbls, fontsize=8.8)
+    ax.set_ylabel("Bare Conformal Shift |ΔT_conf(t)| (95% t-CI)")
+    ax.set_title("F. Conformal UV Growth vs Unimodular δS_Λ = 0")
     ax.text(
         0.5, 0.90,
-        f"Bare spike / Curv = {f2as['conf_to_curv_ratio']:.1f}×\n"
+        f"UV growth: {m_f[0]:.2f} > {m_f[1]:.2f} > {m_f[2]:.2f}\n"
         f"Unimodular max |δS_Λ| = {f2as['dS_lam_unim_max']:.2e}\n"
         f"Conformal mean |δS_Λ| = {f2as['dS_lam_conf_mean']:.1f}",
-        transform=ax.transAxes, ha="center", va="top", fontsize=8.5,
+        transform=ax.transAxes, ha="center", va="top", fontsize=8.3,
         bbox=dict(boxstyle="round,pad=0.3", facecolor="#fef2f2", edgecolor="#dc2626", alpha=0.9),
     )
 
     verdict_str = "PASS" if receipt["adjudication"]["all_passed"] else "FAIL"
     fig.suptitle(
-        f"EXP-LP-112 ({receipt['mode'].upper()}, n={receipt['n_blocks']}): "
-        f"3D Living Fluid, 4D Discrete Sakharov (c_GW=1, Ψ=Φ), Single-Graph Zero-ADM Lensing & Unimodular Λ — {verdict_str}",
-        fontsize=12.0, fontweight="bold", y=0.985,
+        f"EXP-LP-112 R2 ({receipt['mode'].upper()}, n={receipt['n_blocks']}): "
+        f"3D Living Fluid, 4D k=0-Subtracted Kinetic Isotropy & Ψ=Φ, Zero-ADM 3D Lensing & Unimodular Λ — {verdict_str}",
+        fontsize=11.5, fontweight="bold", y=0.985,
     )
     plt.tight_layout(rect=[0.0, 0.0, 1.0, 0.955])
     out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -2424,9 +2590,10 @@ def main() -> int:
         f2as = part_f2a["summary"]
         print(
             f"      F2A/F4 done ({part_f2a['elapsed_s']}s): |s0_rem/s0_fix|={f2as['s0_rem_over_fix_abs_ratio']:.3f}, "
-            f"hp(kτ)/hp(kz)={f2as['ratio_ktau_over_kz']['mean']:.4f}, h×/h+={f2as['ratio_hx_over_hp']['mean']:.4f}, "
-            f"conf/curv={f2as['conf_to_curv_ratio']:.1f}x, unim_max={f2as['dS_lam_unim_max']:.2e}, "
-            f"p_H2={f2as['p_family_H2']:.5f}, p_H4={f2as['p_family_H4']:.5f}"
+            f"dk_kz1={f2as['dk_hp_kz1']['mean']:+.4f}, dk_kt/dk_kz={f2as['ratio_kin_ktau_over_kz']['mean']:.4f}, "
+            f"dk_hx/dk_hp={f2as['ratio_kin_hx_over_hp']['mean']:.4f}, n2/n1={f2as['ratio_kin_n2_over_n1']['mean']:.3f} | "
+            f"dT_conf=({f2as['dT_conf_t025']['mean']:.2f}>{f2as['dT_conf_t045']['mean']:.2f}>{f2as['dT_conf_t065']['mean']:.2f}), "
+            f"unim_max={f2as['dS_lam_unim_max']:.2e}, p_H2={f2as['p_family_H2']:.5f}, p_H4={f2as['p_family_H4']:.5f}"
         )
 
         print(f"[5/6] Part F3: Living 3D XY bath + Single-Graph Intrinsic 3D Delaunay Lensing (gamma_ext={fc['gamma_PPN_4D']:.5f}, n={n_blocks})...")

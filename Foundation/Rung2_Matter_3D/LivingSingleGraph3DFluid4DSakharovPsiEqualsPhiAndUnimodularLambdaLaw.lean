@@ -17,39 +17,43 @@ Formalizes the Lean 4 mathematical spine for Pinned Living-Gravity Target 3B-2
 
 1. **Part 1 (`four_dim_static_newtonian_sakharov_psi_equals_phi_and_shear_degradation_law`,
    `root := .mathematics`):**
-   - **(1A) Exact 4D Static Newtonian Sakharov `2 × 2` Hessian & GW Ratio:**
-     For the 4D Euclidean static metric
-     `ds_E² = e^{2 Φ(z)} dτ² + e^{-2 Ψ(z)} (dx² + dy² + dz²)`,
-     the Einstein–Hilbert curvature density (after integration by parts) is
-     `e^{Φ - Ψ} (-4 Φ' Ψ' + 2 (Ψ')²)`, whose quadratic `2 × 2` Hessian in `(Φ', Ψ')` is
-     `H = !![0, -4; -4, 4]` (`det H = -16 ≠ 0`, `H_{ΦΦ} / H_{ΨΨ} = 0`, `H_{ΦΨ} / H_{ΨΨ} = -1`,
-     and `H_{ΨΨ} / H_{h_+ h_+} = -4` against linearized GW `-(1/2) (h_+')²`);
-   - **(1B) Direct 4D Variational `Ψ = Φ` (`γ_PPN = +1`) WITHOUT Assuming 4D Lorentz Lift from 3D:**
-     Minimizing the 4D static Sakharov + source Fourier energy
-     `E_4D(κ, k², ρ, Φ, Ψ) = κ k² (2 Ψ² - 4 Φ Ψ) + ρ Φ` (`κ > 0, k² > 0`) yields the exact
-     variational equivalence `∂_Ψ E_4D = 0 ∧ ∂_Φ E_4D = 0 ↔ Ψ = Φ ∧ 4 κ k² Φ = ρ ∧ Φ + Ψ = 2 Φ`,
-     with strict quadratic convexity `E_4D(Φ, Ψ) - E_4D(Φ, Φ) = 2 κ k² (Ψ - Φ)² ≥ 0`;
+   - **(1A) Stipulated 4D Static Newtonian Einstein–Hilbert Model & `2 × 2` Hessian vs. GW Ratio:**
+     For the stipulated continuum model density `eh4DStaticDensity Φ Ψ dΦ dΨ = e^{Φ - Ψ} (-4 dΦ dΨ + 2 dΨ²)`
+     (representing the integration-by-parts Einstein–Hilbert density of
+     `ds_E² = e^{2 Φ(z)} dτ² + e^{-2 Ψ(z)} (dx² + dy² + dz²)`) and stipulated linearized GW Hessian
+     `eh4DGWHessian = -1`, proves that the quadratic `2 × 2` Hessian at `(Φ, Ψ) = (0, 0)` is
+     `H = !![0, -4; -4, 4]` (`det H = -16 ≠ 0` — an indefinite saddle in `(Φ, Ψ)` — with
+     `H_{ΦΦ} / H_{ΨΨ} = 0`, `-H_{ΦΨ} / H_{ΨΨ} = 1`, and `H_{ΨΨ} / H_{h_+ h_+} = -4`);
+   - **(1B) Direct 4D Stationary Equivalence `Ψ = Φ` (`γ_PPN = +1`) & Strict Minimization in `Ψ` at Fixed `Φ`:**
+     For the static 4D Sakharov + source Fourier energy
+     `E_4D(κ, k², ρ, Φ, Ψ) = κ k² (2 Ψ² - 4 Φ Ψ) + ρ Φ` (`κ > 0, k² > 0`), proves strict global
+     minimization in `Ψ` at fixed `Φ` (`E_4D(Φ, Ψ) - E_4D(Φ, Φ) = 2 κ k² (Ψ - Φ)² ≥ 0`, strictly
+     positive iff `Ψ ≠ Φ`) and the exact stationary saddle-point equivalence
+     `∂_Ψ E_4D = 0 ∧ ∂_Φ E_4D = 0 ↔ Ψ = Φ ∧ 4 κ k² Φ = ρ ∧ Φ + Ψ = 2 Φ`;
    - **(1C) Exact Solid-Shear Mass `γ_PPN` Degradation Law:**
      Adding any fixed-mesh solid shear penalty `κ k² m_s² (Φ + Ψ)²` (`m_s² ≥ 0`) shifts the
      stationary `Ψ/Φ` ratio to `γ_PPN(m_s²) = (2 - m_s²) / (2 + m_s²)`, which equals `+1`
      if and only if `m_s² = 0` (remeshed fluid) and satisfies `-1 < γ_PPN(m_s²) < 1` strictly
      monotonically decreasing for every `m_s² > 0`;
-   - **(1D) Exact `SL(3, ℤ)` 3D Unimodular Integer Lattice Remeshing vs. 3D Bulk Curvature:**
+   - **(1D) Exact `SL(3, ℤ)` 3D Unimodular Integer Lattice Remeshing vs. Positive Local 3D Bulk Stiffness:**
      Every `M : Matrix (Fin 3) (Fin 3) ℤ` with `M.det = 1` admits an exact integer inverse
      `M.adjugate` (`M * M.adjugate = 1 ∧ M.adjugate * M = 1`) preserving 3D box volume
-     `det(M B) = det B`, whereas 3D isotropic compression `B ↦ (1 + δ) B` scales volume by
-     `(1 + δ)³` with strictly positive bulk curvature `9 c > 0`.
+     `det(M B) = det B`, whereas `bulkVolumeEnergy3D c δ = (1/2) c ((1 + δ)³ - 1)²` vanishes at
+     `δ = 0`, is strictly positive for all `δ > -1, δ ≠ 0`, and has strictly positive local bulk
+     stiffness `9 c > 0` at `δ = 0` (not globally convex for large negative strain
+     `δ < (2/5)^{1/3} - 1`).
 
 2. **Part 2 (`emergent_3p1d_gw_dispersion_and_intrinsic_3d_mesh_eikonal_law`,
    `root := .mathematics`):**
-   - **(2A) Emergent 3+1D Spin-2 Light Cone (`c_GW = 1`):**
-     For an isotropic 4D Euclidean spin-2 kinetic energy `(1/2)(c_τ k_τ² + c_z k_z²)(h_+² + h_×²)`,
-     equality of temporal and spatial tensor stiffness (`c_τ = c_z > 0`) forces the Wick-rotated
-     Lorentzian wave speed `c_GW² = c_z / c_τ = 1` (`ω² = k_z²`) identically on both polarizations;
+   - **(2A) Conditional 3+1D Spin-2 Light-Cone Dispersion Identity (`c_GW = 1`):**
+     For the stipulated 4D Euclidean spin-2 kinetic form `(1/2)(c_τ k_τ² + c_z k_z²)(h_+² + h_×²)`
+     and defined Wick-rotated Lorentzian residual `c_τ ω² - c_z k_z²`, *assuming* equal positive
+     kinetic coefficients (`c_τ = c_z > 0`), proves `c_z / c_τ = 1` and the conditional dispersion
+     equivalence `c_τ ω² - c_z k_z² = 0 ↔ ω² = k_z²`;
    - **(2B) Exact Scale-Invariant Intrinsic 3D Tetrahedral P1-FEM Conductance & Zero-ADM Eikonal Law:**
      The intrinsic tetrahedral Dirichlet weight `w_elem(K, V₀, V) = K · (V / V₀)^{-1/3} · V`
-     satisfies exact spatial scale invariance `w_elem(K, V₀, λ³ V) · (λ^{-2} gSq) = w_elem(K, V₀, V) · gSq`
-     for all `λ > 0`, and with constant per-oscillator inertia `I_site = V₀` gives the exact
+     satisfies exact spatial scale invariance `w_elem(K, V₀, s³ V) · (s^{-2} gSq) = w_elem(K, V₀, V) · gSq`
+     for all `s > 0`, and with constant per-oscillator inertia `I_site = V₀` gives the exact
      effective optical wave speed squared `c_coord² = K · (V / V₀)^{2/3}` with ZERO prescribed
      ADM metric formulas in the wave operator:
      - `K-only` (`K = e^{2Φ}, V = V₀`): `c_coord² = e^{2Φ}`;
@@ -63,11 +67,13 @@ Formalizes the Lean 4 mathematical spine for Pinned Living-Gravity Target 3B-2
      every pure bosonic `MotherPrimitive` oscillator substrate (`N_B > 0, N_F = 0`) has strictly
      positive `Λ_ind > 0` (no dynamical cancellation without `N_B = N_F`), and the Standard Model
      counting (`N_B = 28, N_F = 90`) gives `Str[1] = -62 ≠ 0` (`Λ_ind < 0`);
-   - **(3B) Exact Unimodular / Conserved-Simplex-Count Decoupling Law:**
-     On any 4D fluctuation preserving total 4-volume `V(g) = V₀` (such as a conserved-simplex-count
-     unimodular Delaunay fluid), the cosmological volume variation `Λ V(g) - Λ V₀ = 0` vanishes
+   - **(3B) Exact Unimodular Total-4-Volume Decoupling Law:**
+     On any finite simplicial 4-manifold preserving total proper 4-volume `∑_σ vol_4(σ) = V₀`
+     (in particular, conserved simplex count `m` with uniform fixed proper volume `v₀`, noting
+     that conserved simplex count alone does NOT conserve total proper 4-volume when simplex
+     volumes vary freely), the cosmological volume variation `Λ V(g) - Λ V₀ = 0` vanishes
      identically for EVERY `Λ ∈ ℝ`, whereas any unconstrained conformal volume scaling
-     `V = e^{4 ω} V₀` (`ω ≠ 0`) produces nonzero variation `Λ V₀ (e^{4 ω} - 1) ≠ 0`.
+     `V = e^{4 ω} V₀` (`ω ≠ 0`, `V₀ > 0`, `Λ ≠ 0`) produces nonzero variation `Λ V₀ (e^{4 ω} - 1) ≠ 0`.
 
 4. **Part 4 (`canonical_living_single_graph_4d_sakharov_bridge` &
    `canonical_living_single_graph_4d_sakharov_witness`, `root := .rooted`, `eft_interface_bridged`):**
@@ -133,8 +139,9 @@ of solid shear mass penalty `m_s² ≥ 0`. -/
 def gammaPPNSolidShear (mShearSq : ℝ) : ℝ :=
   (2 - mShearSq) / (2 + mShearSq)
 
-/-- Convex 3D isotropic bulk compression energy `U_bulk3D(c, δ) = (1/2) c ((1 + δ)³ - 1)²`
-under uniform 3D box rescaling `B ↦ (1 + δ) B` (`Vol ↦ (1 + δ)³ Vol`). -/
+/-- 3D isotropic bulk compression energy `U_bulk3D(c, δ) = (1/2) c ((1 + δ)³ - 1)²`
+under uniform 3D box rescaling `B ↦ (1 + δ) B` (`Vol ↦ (1 + δ)³ Vol`); strictly positive
+local bulk stiffness `9 c > 0` at `δ = 0` (not globally convex for `δ < (2/5)^{1/3} - 1`). -/
 def bulkVolumeEnergy3D (c δ : ℝ) : ℝ :=
   (1 / 2) * c * ((1 + δ) ^ 3 - 1) ^ 2
 
@@ -527,17 +534,17 @@ section Part4RootedSingleGraph4DSakharovBridge
 
 /-- **Part 4A Master Bridge (`.rooted`, `eft_interface_bridged`):**
 Constructively wires ANY Rung-0 `SubstrateSpec S` (`r_4D = 5`, `K_∞ = S.K_4D`, `c_∞ = 5/6`) plus
-`Module 47`, `Module 110`, and `Module 111` across:
+`Module 47`, `Module 110`, and `Module 111` directly into the actual conjuncts proved below:
 1. Vacuum living `CliffordCLR` equilibrium (`alignedCliffordCLR_U1 S.η 6 (5/6) K_∞ = 0`,
-   `K_∞ > 0`, `F_Bessel K_∞ > 0`) and `√2` living thermal `G_ind` amplification at `K_∞ / 2`;
-2. Direct 4D static Newtonian Sakharov variational uniqueness `Ψ = Φ` (`γ_PPN = +1` at `m_s² = 0`,
-   `H_{ΨΨ} / H_{h_+ h_+} = -4`) and strict solid-shear degradation `γ_PPN(m_s²) < 1` for `m_s² > 0`,
-   paired with exact `SL(3, ℤ)` 3D unimodular shear volume preservation;
-3. Emergent 3+1D spin-2 light-cone dispersion (`c_GW² = c_z / c_τ = 1`) and exact scale-invariant
-   intrinsic 3D tetrahedral P1-FEM eikonal law `c_coord² = K · (V/V₀)^{2/3}` giving `e^{4Φ}` at
-   `Ψ = Φ` with zero prescribed ADM metric formulas;
-4. Pure-bosonic `Λ_ind > 0` no-go, Standard Model `Str[1] = -62`, and exact unimodular
-   conserved-simplex-count decoupling (`δS_Λ = 0` for all `Λ ∈ ℝ`). -/
+   `K_∞ > 0`, `F_Bessel K_∞ > 0`) and `√2` fixed-spatial-cutoff `G_ind` scaling at `K_∞ / 2`;
+2. Stipulated 4D static Newtonian Hessian ratios (`det = -16`, `-H_{01}/H_{11} = 1`,
+   `H_{11}/H_{h_+ h_+} = -4`), direct 4D stationary equivalence `Ψ = Φ` (strictly minimizing in `Ψ`
+   at fixed `Φ`), solid-shear degradation `γ_PPN(m_s²) < 1` for `m_s² > 0`, and `SL(3, ℤ)` volume
+   preservation on the 3D Dehn shear `dehn3`;
+3. Conditional Wick-rotated spin-2 dispersion equivalence (`c_τ = c_z > 0 → (c_τ ω² - c_z k_z² = 0 ↔ ω² = k_z²)`)
+   and scale-invariant intrinsic 3D P1-FEM eikonal specializations (`e^{2Φ}`, `e^{2Φ}`, `e^{4Φ}`);
+4. Pure-bosonic `Λ_ind > 0` no-go, Standard Model `Str[1] = -62` (`Λ_ind < 0`), and exact
+   total-4-volume-preserving unimodular decoupling (`∑ vol_4 = V₀ → δS_Λ = 0` for all `Λ ∈ ℝ`). -/
 theorem canonical_living_single_graph_4d_sakharov_bridge
     (S : SubstrateSpec) (hr4 : S.r_4D = 5) :
     let K_inf := S.K_4D
@@ -550,14 +557,19 @@ theorem canonical_living_single_graph_4d_sakharov_bridge
     (eh4DNewtonianHessian.det = -16 ∧
       -eh4DNewtonianHessian 0 1 / eh4DNewtonianHessian 1 1 = 1 ∧
       eh4DNewtonianHessian 1 1 / eh4DGWHessian = -4 ∧
+      (∀ κ kSq ρ Φ Ψ : ℝ, 0 < κ → 0 < kSq →
+        ((4 * κ * kSq * (Ψ - Φ) = 0 ∧ -4 * κ * kSq * Ψ + ρ = 0) ↔
+          (Ψ = Φ ∧ 4 * κ * kSq * Φ = ρ ∧ Φ + Ψ = 2 * Φ))) ∧
       gammaPPNSolidShear 0 = 1 ∧
       (∀ mSq : ℝ, 0 < mSq → gammaPPNSolidShear mSq < 1)) ∧
     (dehn3.det = 1 ∧ dehn3 * dehn3.adjugate = 1 ∧
       ∀ B : Matrix (Fin 3) (Fin 3) ℝ, (dehn3.map (Int.cast : ℤ → ℝ) * B).det = B.det) ∧
-    (∀ V₀ Φ : ℝ, 0 < V₀ →
-      intrinsic3DMeshSpeedSq (Real.exp (2 * Φ)) V₀ V₀ = Real.exp (2 * Φ) ∧
-      intrinsic3DMeshSpeedSq 1 V₀ (Real.exp (3 * Φ) * V₀) = Real.exp (2 * Φ) ∧
-      intrinsic3DMeshSpeedSq (Real.exp (2 * Φ)) V₀ (Real.exp (3 * Φ) * V₀) = Real.exp (4 * Φ)) ∧
+    ((∀ c_τ c_z ω k_z : ℝ, 0 < c_z → c_τ = c_z →
+        (lorentzGWDispersionResidual c_τ c_z ω k_z = 0 ↔ ω ^ 2 = k_z ^ 2)) ∧
+      (∀ V₀ Φ : ℝ, 0 < V₀ →
+        intrinsic3DMeshSpeedSq (Real.exp (2 * Φ)) V₀ V₀ = Real.exp (2 * Φ) ∧
+        intrinsic3DMeshSpeedSq 1 V₀ (Real.exp (3 * Φ) * V₀) = Real.exp (2 * Φ) ∧
+        intrinsic3DMeshSpeedSq (Real.exp (2 * Φ)) V₀ (Real.exp (3 * Φ) * V₀) = Real.exp (4 * Φ))) ∧
     (0 < lambdaInd4D 1 1 0 1 ∧
       lambdaInd4D 1 28 90 1 < 0 ∧
       ∀ {m : ℕ} (vol4 : Fin m → ℝ) (V₀ Λ : ℝ),
@@ -574,10 +586,12 @@ theorem canonical_living_single_graph_4d_sakharov_bridge
     simp [Matrix.det_fin_three]
   have hdehn3 := h1.2.2.2.1 !![(1 : ℤ), 1, 0; 0, 1, 0; 0, 0, 1] hdehn3_det
   refine ⟨hvac, hKpos, hFpos, hGrat,
-    ⟨h1.1.2.1, h1.1.2.2.2.1, h1.1.2.2.2.2, h1.2.2.1.2.1,
+    ⟨h1.1.2.1, h1.1.2.2.2.1, h1.1.2.2.2.2,
+      fun κ kSq ρ Φ Ψ hκ hk => (h1.2.1 κ kSq ρ Φ Ψ hκ hk).2.2.2,
+      h1.2.2.1.2.1,
       fun mSq hm => (h1.2.2.1.2.2.1 mSq hm).2⟩,
     ⟨hdehn3_det, hdehn3.1, hdehn3.2.2⟩,
-    ?_,
+    ⟨fun c_τ c_z ω k_z hcz heq => (h2.1 c_τ c_z 0 k_z ω 0 0 hcz heq).2.2, ?_⟩,
     ⟨(h3.1 1 1 one_pos one_pos).1 1 one_pos,
       (h3.1 1 1 one_pos one_pos).2.2.2,
       fun vol4 V₀ Λ hvol => h3.2.1 vol4 V₀ Λ hvol⟩⟩
@@ -601,7 +615,7 @@ theorem canonical_living_single_graph_4d_sakharov_witness :
   obtain ⟨S, hr4, hr5, _, _⟩ := canonicalSubstrate_exists
   have hbr := canonical_living_single_graph_4d_sakharov_bridge S hr4
   dsimp only at hbr
-  obtain ⟨hvac, hKpos, hFpos, hGrat, ⟨_, _, _, hgam0, _⟩, _, _, ⟨hlam_pos, _, _⟩⟩ := hbr
+  obtain ⟨hvac, hKpos, hFpos, hGrat, ⟨_, _, _, _, hgam0, _⟩, _, _, ⟨hlam_pos, _, _⟩⟩ := hbr
   have hgam1 : gammaPPNSolidShear 1 = 1 / 3 := by unfold gammaPPNSolidShear; norm_num
   exact ⟨S, hr4, hr5, hvac, hKpos, hFpos, hGrat, hgam0, hgam1, hlam_pos⟩
 
@@ -618,8 +632,8 @@ def node_four_dim_static_newtonian_sakharov_psi_equals_phi_and_shear_degradation
     rung := 2, kind := .proven, root := .mathematics,
     imports := [
       "IMPORTED: Mathlib.{Matrix.det_fin_two, Matrix.mul_adjugate, Matrix.adjugate_mul, Matrix.det_mul, RingHom.map_det, HasDerivAt, nlinarith}",
-      "MODEL: 4D Euclidean static metric Einstein-Hilbert density e^{Phi-Psi}(-4 Phi' Psi' + 2 (Psi')^2), 2x2 Newtonian Hessian H = [[0,-4],[-4,4]] vs linearized GW H_{h+h+} = -1, solid-shear-penalized static Sakharov energy E_solid(Phi, Psi; m_s^2), unimodular SL(3, Z) 3D integer remeshing matrices, and 3D convex bulk energy U_bulk3D(c, delta)",
-      "SCOPE: proves directly in the registered headline (1A) exact 2x2 Hessian det = -16, H_{00}/H_{11} = 0, -H_{01}/H_{11} = 1, and H_{11}/H_{h+h+} = -4; (1B) direct 4D variational uniqueness Psi = Phi (gamma_PPN = +1) without assuming 3D->4D Lorentz lift; (1C) exact solid-shear degradation gamma_PPN(m_s^2) = (2 - m_s^2)/(2 + m_s^2) < 1 strictly decreasing for m_s^2 > 0; and (1D) exact SL(3, Z) integer invertibility & 3D volume preservation vs positive bulk stiffness 9 c > 0. HARD BOUNDARY: algebraic, variational, and lattice-group identities; dynamical 3D fluid melting and discrete 4D heat-kernel extraction are audited empirically in EXP-LP-112"
+      "MODEL: stipulated 4D Euclidean static metric Einstein-Hilbert model density e^{Phi-Psi}(-4 Phi' Psi' + 2 (Psi')^2), 2x2 Newtonian Hessian H = [[0,-4],[-4,4]] vs stipulated linearized GW H_{h+h+} = -1, solid-shear-penalized static Sakharov energy E_solid(Phi, Psi; m_s^2), unimodular SL(3, Z) 3D integer remeshing matrices, and 3D bulk energy U_bulk3D(c, delta)",
+      "SCOPE: proves directly in the registered headline (1A) exact 2x2 saddle Hessian det = -16, H_{00}/H_{11} = 0, -H_{01}/H_{11} = 1, and H_{11}/H_{h+h+} = -4 on the stipulated model definitions; (1B) strict global minimization in Psi at fixed Phi and exact saddle stationary equivalence Psi = Phi (gamma_PPN = +1); (1C) exact solid-shear degradation gamma_PPN(m_s^2) = (2 - m_s^2)/(2 + m_s^2) < 1 strictly decreasing for m_s^2 > 0; and (1D) exact SL(3, Z) integer invertibility & 3D volume preservation vs positive local bulk stiffness 9 c > 0 at delta = 0 (not globally convex for large negative strain). HARD BOUNDARY: algebraic, variational, and lattice-group identities on stipulated continuum models; dynamical 3D fluid melting and discrete 4D heat-kernel extraction are audited empirically in EXP-LP-112"
     ],
     title := "PART 1 (MOD 112) — DIRECT 4D NEWTONIAN SAKHAROV `Ψ = Φ`, SOLID-SHEAR DEGRADATION, & `SL(3, ℤ)` REMESHING",
     paper := "Foundation/Rung2_Matter_3D/LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.lean (Module 112, Part 1)" }
@@ -630,7 +644,7 @@ def node_emergent_3p1d_gw_dispersion_and_intrinsic_3d_mesh_eikonal_law : NodeMet
     imports := [
       "IMPORTED: Mathlib.{Real.mul_rpow, Real.rpow_add, Real.rpow_mul, Real.exp_mul, Real.exp_add, field_simp}",
       "MODEL: 4D Euclidean spin-2 kinetic energy (1/2)(c_tau k_tau^2 + c_z k_z^2)(h_+^2 + h_x^2), Wick-rotated Lorentzian dispersion c_tau omega^2 - c_z k_z^2 = 0, scale-invariant intrinsic 3D tetrahedral P1-FEM Dirichlet weight K (V/V_0)^(-1/3) V gSq, and single-graph intrinsic optical wave speed c_coord^2 = (K (V/V_0)^(-1/3)) / (V_0/V)",
-      "SCOPE: proves directly in the registered headline (2A) SO(4) temporal/spatial kinetic equality c_tau = c_z > 0 implies exact Wick-rotated light-cone speed c_GW^2 = 1 (omega^2 = k_z^2) for both h_+ and h_x; (2B) exact spatial dilation invariance of intrinsic 3D tetrahedral Dirichlet energy under V -> lambda^3 V, gSq -> lambda^(-2) gSq; and (2C) exact zero-ADM optical eikonal speed c_coord^2 = K (V/V_0)^(2/3), yielding e^(2 Phi) for K-only, e^(2 Psi) for Mesh-G, and e^(2(Phi+Psi)) = e^(4 Phi) at Psi = Phi for Mesh-Full. HARD BOUNDARY: continuum dispersion and algebraic eikonal laws; discrete 4D Delaunay temporal/spatial isotropy and finite-wavelength 3D Delaunay wavepacket lensing are audited in EXP-LP-112"
+      "SCOPE: proves directly in the registered headline (2A) conditional on equal positive kinetic coefficients c_tau = c_z > 0, the defined Wick-rotated Lorentzian dispersion residual vanishes iff omega^2 = k_z^2 (c_GW^2 = 1); (2B) exact spatial dilation invariance of intrinsic 3D tetrahedral Dirichlet energy under V -> s^3 V, gSq -> s^(-2) gSq; and (2C) exact zero-ADM optical eikonal speed c_coord^2 = K (V/V_0)^(2/3), yielding e^(2 Phi) for K-only, e^(2 Psi) for Mesh-G, and e^(2(Phi+Psi)) = e^(4 Phi) at Psi = Phi for Mesh-Full. HARD BOUNDARY: conditional dispersion identity and continuum algebraic eikonal laws; discrete 4D Delaunay k=0-subtracted kinetic isotropy and finite-wavepacket 3D Delaunay propagation are audited in EXP-LP-112"
     ],
     title := "PART 2 (MOD 112) — EMERGENT 3+1D `c_GW = 1` DISPERSION & SCALE-INVARIANT INTRINSIC 3D MESH EIKONAL LAW",
     paper := "Foundation/Rung2_Matter_3D/LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.lean (Module 112, Part 2)" }
@@ -641,7 +655,7 @@ def node_cosmological_constant_bosonic_nogo_and_unimodular_conserved_count_decou
     imports := [
       "IMPORTED: Mathlib.{Finset.sum_const, Real.exp_injective, div_pos, div_neg_of_neg_of_pos}",
       "MODEL: 4D one-loop quartic induced cosmological constant Lambda_ind = c_0 (N_B - N_F) / a^4, simplicial 4-volume sum_{sigma} vol_4(sigma), and cosmological volume action S_Lambda = Lambda * V",
-      "SCOPE: proves directly in the registered headline (3A) strict positivity Lambda_ind > 0 for every pure-bosonic MotherPrimitive oscillator substrate (N_B > 0, N_F = 0), exact cancellation biconditional Lambda_ind = 0 iff N_B = N_F, and Standard Model supertrace obstruction Str[1] = 28 - 90 = -62 (Lambda_ind < 0); and (3B) exact vanishing variation S_Lambda(V) - S_Lambda(V_0) = 0 on all volume-conserving / conserved-simplex-count fluctuations for every Lambda, contrasted with nonzero variation Lambda V_0 (e^(4 omega) - 1) != 0 under unconstrained conformal volume scaling. HARD BOUNDARY: unimodular decoupling removes Lambda_ind from the equations of motion but does NOT dynamically explain the small observed value of the cosmological integration constant Lambda_obs"
+      "SCOPE: proves directly in the registered headline (3A) strict positivity Lambda_ind > 0 for every pure-bosonic MotherPrimitive oscillator substrate (N_B > 0, N_F = 0), exact cancellation biconditional Lambda_ind = 0 iff N_B = N_F, and Standard Model supertrace obstruction Str[1] = 28 - 90 = -62 (Lambda_ind < 0); and (3B) exact vanishing variation S_Lambda(V) - S_Lambda(V_0) = 0 on all total-4-volume-preserving fluctuations (in particular conserved simplex count m with uniform fixed simplex volume v_0; conserved simplex count alone does NOT conserve total proper volume when simplex volumes vary freely) for every Lambda, contrasted with nonzero variation Lambda V_0 (e^(4 omega) - 1) != 0 under unconstrained conformal volume scaling whenever Lambda != 0, V_0 > 0, and omega != 0. HARD BOUNDARY: conditional unimodular decoupling removes Lambda_ind from volume-preserving variations but does NOT dynamically cancel Lambda_ind or explain the small observed cosmological integration constant Lambda_obs"
     ],
     title := "PART 3 (MOD 112) — BOSONIC `Λ_ind` NO-GO & UNIMODULAR CONSERVED-SIMPLEX-COUNT DECOUPLING LAW",
     paper := "Foundation/Rung2_Matter_3D/LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.lean (Module 112, Part 3)" }
@@ -651,8 +665,8 @@ def node_canonical_living_single_graph_4d_sakharov_bridge : NodeMeta :=
     rung := 2, kind := .proven, root := .rooted,
     imports := [
       "IMPORTED: Mod62.{SubstrateSpec}, Mod76.{alignedCliffordCLR_U1}, Mod47.{F_Bessel}, Mod111.{canonical_living_microscopic_fluid_sakharov_bridge, sakharovGInd}, Part1-Part3",
-      "MODEL: Rung-0 SubstrateSpec S (r_4D = 5, K_inf = S.K_4D) wired to vacuum CliffordCLR equilibrium, sqrt(2) living thermal G_ind amplification, direct 4D Newtonian Sakharov Hessian & solid-shear gamma_PPN degradation, SL(3, Z) 3D shear volume preservation, scale-invariant zero-ADM 3D mesh eikonal e^(4 Phi), and bosonic Lambda_ind no-go + unimodular conserved-count decoupling",
-      "SCOPE: constructively instantiates any Rung-0 SubstrateSpec S (r_4D = 5) across Parts 1-3 and Modules 47/110/111. HARD BOUNDARY (eft_interface_bridged): conditional formal interface only — does NOT construct discrete 3D/4D Delaunay spectra inside Lean, does NOT prove the non-perturbative 4D CDT (N_4 -> inf) continuum limit, and does NOT dynamically derive Lambda_obs"
+      "MODEL: Rung-0 SubstrateSpec S (r_4D = 5, K_inf = S.K_4D) wired to vacuum CliffordCLR equilibrium, fixed-spatial-cutoff sqrt(2) G_ind scaling, stipulated 4D Newtonian Hessian & direct stationary equivalence Psi = Phi, solid-shear gamma_PPN degradation, SL(3, Z) 3D shear volume preservation, conditional Wick-rotated spin-2 dispersion equivalence, scale-invariant zero-ADM 3D mesh eikonal e^(4 Phi), and bosonic Lambda_ind no-go + total-4-volume unimodular decoupling",
+      "SCOPE: constructively instantiates any Rung-0 SubstrateSpec S (r_4D = 5) across all conjuncts proved directly in the headline (vacuum equilibrium, sqrt(2) fixed-cutoff G_ind scaling, 4D Newtonian Hessian ratios & stationary Psi = Phi equivalence, solid-shear degradation, SL(3, Z) volume preservation, conditional dispersion equivalence, zero-ADM eikonal specializations, bosonic Lambda_ind no-go, SM Str[1] = -62, and total-4-volume unimodular decoupling). HARD BOUNDARY (eft_interface_bridged): conditional formal interface only — does NOT construct discrete 3D/4D Delaunay spectra inside Lean, does NOT prove autonomous single-evolving-graph emergence, does NOT prove the non-perturbative 4D CDT (N_4 -> inf) continuum limit, and does NOT dynamically derive Lambda_obs"
     ],
     title := "PART 4A (MOD 112) — `.rooted` SINGLE-GRAPH 3D FLUID, 4D SAKHAROV `Ψ = Φ`, & UNIMODULAR `Λ` BRIDGE (`eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.lean (Module 112, Part 4)" }
