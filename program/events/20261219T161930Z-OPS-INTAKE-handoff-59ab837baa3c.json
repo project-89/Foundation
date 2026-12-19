@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-19T16:19:30.760594Z",
+  "branch": "lean/directed-context-learning",
+  "commit": "bee41c035dd14329222937f502cd357a9aa95d20",
+  "content_sha256": "59ab837baa3c47dd6cb2bfb7f91c762358eac6e01d7c0604133cdba3a0cf1d64",
+  "id": "20261219T161930Z-OPS-INTAKE-handoff-59ab837baa3c",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/FND-DIRECTED-CONTEXT.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Confirm the historical umbrella remains import-only and all declarations remain in place."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261219T161917Z-foundation-intake-author-fdad7856",
+    "status": "complete",
+    "summary": "Include the README counts and only the four umbrella manifests and two exact fingerprint expectations affected by the new imports. Preserve scientific statements and test logic.",
+    "validation": []
+  },
+  "schema_version": 1
+}
