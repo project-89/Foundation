@@ -1,0 +1,960 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.76in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\makeatletter
+\def\@listi{\leftmargin\leftmargini\parsep 0pt\topsep 2.0pt plus 1pt minus 0.8pt\itemsep 1.0pt plus 0.6pt minus 0.4pt}
+\let\@listI\@listi
+\makeatother
+\usepackage[hyphens]{url}
+\usepackage[numbers,sort&compress]{natbib}
+
+\definecolor{linkblue}{HTML}{1B4965}
+\definecolor{citeblue}{HTML}{2C5F8A}
+\definecolor{urlslate}{HTML}{3D5A80}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=citeblue,
+  urlcolor=urlslate,
+  pdftitle={The Living Emergent Gravity Lattice: Dynamical Equivalence Principle, Protected Massless 1/r Reach, Fluid Spin-2 Lensing, and Microscopic Unstructured-Mesh Closure},
+  pdfauthor={Michael Sharpe}
+]{hyperref}
+
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\-%
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M%
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z%
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\makeatother
+\DeclareRobustCommand{\codeid}[1]{{\footnotesize\normalfont\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\leanpath}[1]{{\footnotesize\normalfont\ttfamily\nolinkurl{#1}}}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Str}{Str}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.06em}
+\emergencystretch=1.8em
+
+% Keep tables and figures snugly with their sections
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+
+% Compact PRD/CQG-style bibliography
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{0pt}
+
+\title{\vspace{-1.4em}\textbf{The Living Emergent Gravity Lattice: Dynamical Equivalence Principle, Protected Massless $1/r$ Reach, Fluid Spin-2 Lensing, and Microscopic Unstructured-Mesh Closure}}
+
+\author{
+  Michael Sharpe\\[0.35em]
+  \small\textit{Project 89 / Green Loom Association}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Can a self-adjusting (``living,'' $\dot{K}_e \neq 0$) coupled-oscillator lattice climb the perturbative and semiclassical gravitational ladder---localized curvature bowls, unpinned attraction, the Weak Equivalence Principle (WEP), massless $1/r$ reach, spin-2 PPN $\gamma = +1$ lensing, and microscopic Sakharov geometry---against frozen ($\dot{K}_e = 0$) and local controls? This companion to our non-perturbative 4D CDT study synthesizes seven Lean~4 modules (Modules~106--112: 35 nodes, 14 rooted EFT bridges, 0 \texttt{sorry}, standard axioms only) and eight locked deterministic suites (\codeid{EXP-LP-106B}--\codeid{112}). On living 3D \codeid{CliffordCLR} lattices, localized stress carves screened-Poisson bowls that refract live wavepackets, drive $6.5\times$ non-local unpinned Poynting attraction over uniform-gain local controls, and confirm live continuing-CLR Galileo WEP ($\eta = 7.7\times 10^{-8}$) vs.\ exact frequency-matched bare-mass violations ($0.00\text{--}0.02\%$ of theory). Zero-parameter Gauss-law diffusive flux protects $1/r$ reach through $L = 24$ ($R^2 = 0.99995$ vs.\ $0.765$ Yukawa) and opens a flux-isolated acoustic analog horizon ($r_H = 4.69$, $>7\times$ escape cut) on a prescribed subsonic river. Coupled fluid-EFT dynamics confirm $\gamma = +1$ ($2.041\times$ deflection, $1.960\times$ Shapiro), living Planck breathing ($1.399\times$), and LIGO-type transport; microscopically, 2D/3D Delaunay fluids melt shear, 4D $T^4$ Delaunay and discrete Symanzik lattices lock $\gamma_{\mathrm{PPN}}^{4\mathrm{D}} = 0.9855$ and $k_\tau/k_z = 1.0066$, and zero-ADM 3D Delaunay waves yield $2.121\times$ bending. Preserved misses, UV regulator sign reversal, bosonic $\Lambda_{\mathrm{ind}} > 0$ no-go, and three open frontiers are retained.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+{\small\setlength{\parskip}{0pt}\renewcommand{\baselinestretch}{0.83}\selectfont\tableofcontents}
+\clearpage
+
+% ==============================================================================
+\section{Introduction, Living-Gravity Proposal, and Summary of Results}
+\label{sec:intro}
+% ==============================================================================
+
+Emergent and induced approaches to gravitation---spanning Sakharov's one-loop metric elasticity~\cite{Sakharov1967,Adler1982Induced,Visser2002Sakharov}, optical and acoustic analogue gravity~\cite{Gordon1923,Unruh1981,Visser1998Acoustic,BarceloLiberatiVisser2011}, and discrete lattice formulations~\cite{Regge1961,AmbjornJurkiewiczLoll2004,AmbjornGorlichJurkiewiczLoll2008,Loll2020Review}---confront a stringent sequential hierarchy of physical obstructions. A candidate microscopic substrate cannot claim gravitational relevance merely by fitting an isolated potential profile or exhibiting a formal symmetry in one decoupled limit. To serve as a credible perturbative and semiclassical gravitational medium, it must pass an ordered chain of falsifiable tests against matched null controls:
+\begin{enumerate}
+  \item \textbf{Non-local stiffness transmission:} localized energy stress must depress bond stiffnesses strictly outside the source footprint through collective bond--bond correlations rather than remaining trapped on source links.
+  \item \textbf{Unpinned mutual attraction:} two free wavepackets must exhibit genuine inward energy-current transport exceeding the strongest calibrated local-nonlinearity control that lacks spatial bond--bond feedback.
+  \item \textbf{Weak Equivalence Principle (WEP)~\cite{Will2014LivingRev}:} under live, continuously relaxing substrate dynamics ($\dot{K}_e \neq 0$), purely geometric excitations of different internal structures and energies must fall universally, whereas bare-mass defects must break universality at an exact analytically predicted E\"otv\"os ratio.
+  \item \textbf{Protected massless $1/r$ infrared reach:} the gravitational potential must evade both finite-range Yukawa screening above the spinodal fold and Cahn--Hilliard phase separation~\cite{CahnHilliard1958} below it, while sustaining localized transonic acoustic horizons without global vacuum collapse.
+  \item \textbf{Fluid spin-2 tensor gravity and PPN $\gamma = +1$:} removing solid-lattice shear rigidity must eliminate the Fierz--Pauli graviton mass gap and evade the van Dam--Veltman--Zakharov (vDVZ) discontinuity ($\gamma_{\mathrm{vDVZ}} = 1/2$)~\cite{FierzPauli1939,vanDamVeltman1970,Zakharov1970,BoulwareDeser1972}, doubling scalar light deflection and Shapiro time delay ($1 + \gamma = 2$)~\cite{Shapiro1964,Will2014LivingRev} and supporting transverse-traceless ($h_+, h_\times$) gravitational waves~\cite{FlanaganHughes2005,Maggiore2007,LIGO2016GW150914}.
+  \item \textbf{Microscopic unstructured-mesh closure and vacuum-energy honesty:} topological remeshing on evolving 2D/3D/4D Delaunay meshes must melt shear rigidity microscopically, discrete 4D induced elasticity must lock $\Psi = \Phi$ without prescribed continuum shortcuts, intrinsic unstructured-mesh wave propagation must recover relativistic lensing without hard-coded ADM formulas, and the bosonic cosmological constant obstruction ($\Lambda_{\mathrm{ind}} > 0$)~\cite{Weinberg1989CC,Einstein1919Unimodular,HenneauxTeitelboim1989,Ellis2011Unimodular,CarballoRubio2022Unimodular} must be confronted without disguising conditional unimodular decoupling as dynamical cancellation.
+\end{enumerate}
+
+In our companion non-perturbative four-dimensional simplicial-gravity study (Paper~07B~\cite{Sharpe2026Paper07B}), we tested a dynamical-lattice (``living,'' $\dot{K}_e \neq 0$) coupling law on 4D Causal Dynamical Triangulations (CDT) up to $N_4 \approx 207\mathrm{k}$ 4-simplices. That non-perturbative investigation established autonomous interior coupling steering into the semiclassical de Sitter neighborhood alongside two sharp physical limits: an unequilibrated continuum candidate along the quenched diagonal corridor and a strict combinatorial horizon wall ($R_{\mathrm{dS}}^{\mathrm{QRC}} = 5.27\text{--}5.98$ dual hops) preventing full-support directional quantum Ricci curvature (QRC)~\cite{KlitgaardLoll2018a} separation at $N_4 \approx 203\mathrm{k}$ (\codeid{EXP-LP-078}). The present work---standalone companion Paper~07E within our broader Coherence Lattice program~\cite{Sharpe2026Archive,Sharpe2026Paper07A,Sharpe2026Paper07B,Sharpe2026Paper07C,Sharpe2026Paper07D}---attacks the complementary \emph{perturbative and semiclassical} gravitational ladder directly on living ($\dot{K}_e \neq 0$) coupled-oscillator lattices governed by \codeid{CliffordMotherPrimitive} and alignment-coupled \codeid{CliffordCLR}, with zero neural networks, zero learned surrogates, and matched frozen ($\dot{K}_e = 0$) and zero-feedback local controls at every stage.
+
+\paragraph{Strict epistemic scope.}
+We state our scope boundary at the outset: \emph{we do not claim to have solved non-perturbative quantum gravity, autonomous single-graph self-gravitation, or the observed cosmological constant problem.} Instead, Paper~07E establishes a machine-checked Lean~4 formal backbone (Modules~106--112: 35 registered nodes, 14 \codeid{.rooted} \codeid{eft\_interface\_bridged} witnesses, 70 theorems/lemmas across 6,562 lines, zero \texttt{sorry}, standard axioms only) paired with eight locked, bit-exact replayable numerical suites (\codeid{EXP-LP-106B} through \codeid{EXP-LP-112}) closing the coupled perturbative/semiclassical gravitational chain while retaining every failed secondary gate, causal-isolation ablation, narrowed scope qualification, UV-regulator sign reversal, and open Target~3C frontier verbatim.
+
+\paragraph{Seven-stage progression and organization.}
+Table~\ref{tab:concepts} defines all recurring notation before use, and Table~\ref{tab:results_summary} summarizes the complete scorecard across all seven formal modules and eight locked suites. Section~\ref{sec:formal_spine} reviews the living coupled-oscillator substrate and collects the machine-checked Lean~4 formal spine (Modules~106--112, Theorems~\ref{thm:mod106}--\ref{thm:mod112}, and the 35-node formal declaration map). Section~\ref{sec:bowls_refraction} documents the discovery of non-local multi-slice curvature transmission (\codeid{EXP-LP-106B}), 3D localized stiffness bowls and two-source super-additive deepening (\codeid{EXP-LP-107A}), and live continuing-CLR inertial wavepacket refraction and Shapiro delay (\codeid{EXP-LP-107B}). Section~\ref{sec:two_body_wep} establishes unpinned two-body Poynting attraction, narrowed antithetic energy-current reciprocity, live continuing-CLR Galileo WEP universality versus bare-mass E\"otv\"os violation, and conserved-budget sub-fold rescue (\codeid{EXP-LP-108 R2}). Section~\ref{sec:massless_horizon} proves the fixed-scale Cahn--Hilliard no-go and establishes zero-parameter Gauss-law diffusive-flux massless $1/r$ reach through $L = 24$ together with a flux-isolated transonic acoustic analog horizon (\codeid{EXP-LP-109 R2}). Section~\ref{sec:fluid_spin2} validates coupled linearized fluid-EFT spin-2 dispersion, dynamical PPN $\gamma = +1$, stationary living Planck-stiffness breathing, and a 3D one-way LIGO optical transport analogue alongside built-in \codeid{Static-Bath} causal ablations (\codeid{EXP-LP-110 R2b}). Section~\ref{sec:micro_fluid_111} ascends to genuine microscopic 2D/3D Delaunay fluids, direct living-graph heat kernels, deterministic 4-channel Sakharov inversion, and dual-regulator UV sign reversal (\codeid{EXP-LP-111 R2}, preserving its locked \codeid{AUDIT\_FAIL 8/9} verdict). Section~\ref{sec:closure_112} presents the final post-R2 microscopic closure (\codeid{EXP-LP-112}, \codeid{ns = 0x217D}, \codeid{11/11 PASS}): 3D BCC living Delaunay fluid, unstructured 4D $T^4$ Delaunay kinetic isotropy, 100\% discrete 4D Symanzik $\Psi = \Phi$, zero-ADM intrinsic 3D Delaunay wave lensing on coupled geometry, and conditional unimodular $\Lambda$ decoupling cross-referenced to Paper~07B's \codeid{EXP-LP-078}. Section~\ref{sec:discussion} synthesizes the complete nine-item falsification and caveat ledger, pins the three open Target~3C frontiers, and indexes every checksummed artifact for bit-exact reproduction.
+
+\begin{table}[htbp]
+\centering
+\caption{Concepts and notation guide for Paper~07E. Symbols are disambiguated across living stiffness ($K_e$), PPN curvature ratio ($\gamma$), collective Schur gain ($\Gamma_w$), E\"otv\"os parameter ($\eta$), heat-kernel proper time ($t$ or $u$), and cosmological constant ($\Lambda$).}
+\label{tab:concepts}
+\scriptsize
+\renewcommand{\arraystretch}{0.91}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Term / Symbol} & \textbf{Definition and Physical Role} \\
+\midrule
+Living vs.\ Frozen ($\dot{K}_e \neq 0$ vs.\ $\dot{K}_e = 0$) & \emph{Living} dynamics evolve bond stiffnesses $K_e(t) > 0$ self-consistently with local oscillator alignment under \codeid{CliffordCLR}; \emph{Frozen} ($\dot{K}_e = 0$) and \emph{Local-CLR} (zero off-diagonal coupling) baselines serve as strict causal controls. \\
+\codeid{CliffordCLR} \& $\mathcal{C}$ & Alignment-coupled Coherence-Lattice Relaxation $\dot{K}_e = \eta[c_e R_0(K_e) - 2K_e/r_e]$, with $U(1)$ Bessel ratio $R_0(K) = I_1(K)/I_0(K)$, effective coordination $r_{\mathrm{eff}} = c_e r_e$, inverse map $F(K) = 2K/[r R_0(K)]$, and Coherence Capital $\mathcal{C} = I_\phi \rho = R_0(K) K$. \\
+$J = \mathrm{diag}(f) - P$, $G = J^{-1}$ & Linearized living equilibrium M-matrix Jacobian on a finite graph: local restoring stiffness $f_i = F'(K_i)$, nonnegative thermal bond--bond covariance $P_{ij} \ge 0$, Green inverse $G \ge 0$, and Schur wall gain $\Gamma_w = 1 + (GP)_{ww} \ge 1$. \\
+$Q_L, Q_W, Q_B, Q_S$, $Q_{\mathrm{rep}}$ & Normalized $O(h^2)$ multi-slice curvature responses in the $2\times 2$ factorial (\codeid{EXP-LP-106B}): total ($L$), wall-only ($W$), interior bulk-only ($B$), and synergy ($S$), contrasted with zero-feedback local nonlinear replay $Q_{\mathrm{rep}}$. \\
+$\Delta y_J$, $P_i$, $\eta(A,B)$ & Work-separated Poynting energy-current displacement $\Delta y_J$; integrated block energy current $P_i = E_{i,0}\Delta y_{J,i}$ (distinct from mechanical recoil); E\"otv\"os parameter $\eta(A,B) = 2|a_A - a_B|/(|a_A| + |a_B|)$. \\
+$M_{\mathrm{flux}} = R_0 L J_{\mathrm{CLR}}$ & Zero-free-parameter Gauss-law diffusive-flux operator on log-stiffness $u = \ln(K/K_\infty)$: preserves exact shift symmetry $M_{\mathrm{flux}}\mathbf{1} = 0$, massless $1/\lambda$ IR pole, UV Pauli--Villars regulator, and $K > 0$ positivity. \\
+$r_H$, $c_{\mathrm{out}}(r)$, $T_{\mathrm{out}}, T_{\mathrm{in}}$ & Acoustic analog horizon radius where outgoing speed $c_{\mathrm{out}}(r) = c_{\mathrm{loc}}(r) - |v(r)|$ crosses zero on an externally prescribed subsonic inflow $|v|_{\max} = 0.72$; fractional energy redistribution $T_{\mathrm{out}}, T_{\mathrm{in}}$ normalized by instantaneous comoving energy. \\
+PPN $\gamma$, $\Phi, \Psi$, vDVZ & Static Newtonian potentials $ds^2 = -(1+2\Phi)dt^2 + (1-2\Psi)d\mathbf{x}^2$, $\gamma \equiv \Psi/\Phi$: Scalar ($\gamma = 0$, $1\times$ lensing), massive Fierz--Pauli vDVZ ($\gamma = 1/2$, $1.5\times$), massless fluid spin-2 GR ($\gamma = +1$, $2\times$). \\
+$F_{\mathrm{Bessel}}(K)$, $P_{TT}$ & Living thermal Planck-stiffness scale $F_{\mathrm{Bessel}}(K) \propto K R_0(K)$ modulating radiated strain $h \propto 1/F_{\mathrm{Bessel}}(K)$; Flanagan--Hughes transverse-traceless projector $P_{TT}$ isolating physical $h_+, h_\times$ modes. \\
+$s_0$, $\Delta\mathrm{HK}$, $\gamma_{\mathrm{PPN}}^{4\mathrm{D}}$ & Uniform $k = 0$ shear heat-kernel shift $s_0$ (fixed-topology vs.\ remeshed fluid); direct evolving living-graph P1-FEM heat-kernel distortion $\Delta\mathrm{HK}$; discrete 4D Symanzik ratio $\gamma_{\mathrm{PPN}}^{4\mathrm{D}} = -H_{\Phi\Psi}/H_{\Psi\Psi}$. \\
+$\Lambda_{\mathrm{ind}}$, $\delta S_\Lambda$, $\Str[1]$ & Bosonic Sakharov-induced cosmological constant ($\Lambda_{\mathrm{ind}} > 0$ no-go); unimodular fixed-total-4-volume variation $\delta S_\Lambda \equiv 0$; Standard Model supertrace $\Str[1] = N_B - N_F = -62$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Master summary of Paper~07E results across Lean~4 Modules~106--112 and locked suites \codeid{EXP-LP-106B}--\codeid{112}. All primary Holm-adjusted $p$-values use exact one-sided block sign intersection-union tests~\cite{Holm1979}; preserved gate misses and caveats are reported verbatim.}
+\label{tab:results_summary}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Stage \& Suite} & \textbf{Primary Result (Living / Coupled)} & \textbf{Controls, Preserved Misses \& Caveats} & \textbf{Status} \\
+\midrule
+Lean~4 Spine Mods.~106--112 (Sec.~\ref{sec:formal_spine}) & 35 registered nodes (14 \codeid{.rooted} \codeid{eft\_interface\_bridged} + 21 \codeid{.mathematics}), 70 thms/lemmas, 6,562 lines, \texttt{0 sorry}, standard axioms only. & Conditional algebraic/EFT-interface theorems; microscopic continuum emergence audited empirically. & \textbf{Established} (kernel-checked) \\
+\addlinespace[2pt]
+5D Multi-Slice \codeid{EXP-LP-106B} (Sec.~\ref{sec:bowls_refraction}) & \codeid{8/8 AUDIT\_PASS}; $H_2$--$H_4$ PASS ($p_{\mathrm{Holm}} = 0.0156$): $Q_B: 0.178\to 0.258\to 0.468$, $\hat{\Gamma}: 1.262\to 1.321\to 1.521$ vs.\ replay $1.037\to 1.095$; $2.00\times$ log split. & Strict 8-comp $H_1$ non-pass solely on mild far$\to$mid step ($5/8$, $p_{\mathrm{Holm}} = 0.363$); $|R_B|/R_L \le 0.12\%$; untwisted 5D coupling hits (\codeid{106A}) $0/14$ retired. & \textbf{Established} (multi-slice feedback) \\
+\addlinespace[2pt]
+3D Bowl \& Waves \codeid{EXP-LP-107A/B} (Sec.~\ref{sec:bowls_refraction}) & \codeid{107A}: $H_1$--$H_4$ Holm PASS ($p \le 2.59\times 10^{-4}$), $\xi_Y: 0.48\to 1.17$, $M_{\mathrm{4c}}=50.9$. \codeid{107B}: \codeid{8/8 PASS}, $16/16$ $H_1$--$H_4$ ($6.10\times 10^{-5}$), work err $\le 6.2\times 10^{-9}$. & \codeid{107A} honest \codeid{G6} miss ($7/8$): single-chain \codeid{A2} covariance noise at shell 4; deep forcing triggers global $K\to 0$ collapse ($h \in [0.008875,0.009000]$). Exact $0$ Frozen/Local nulls. & \textbf{Established} (3D bowl + refraction) \\
+\addlinespace[2pt]
+Two-Body \& WEP \codeid{EXP-LP-108 R2} (Sec.~\ref{sec:two_body_wep}) & $H_1$--$H_4$ ALL Holm PASS: $6.5\times$ Poynting excess ($H_1$); $15/16$ imb $<0.50$ ($H_2$); live WEP $\eta=7.7\times 10^{-8}$, $B_1/G_1 = 0.5244$ vs.\ $0.5245$ ($H_3$); $0\%\to 100\%$ rescue ($H_4$). & Narrowed $H_2$ scope (block-averaged current, not mechanical recoil; single-run $4/16, 6/16 < 0.50$). Preserved \codeid{G5} miss ($7/8$): touching-star \codeid{ChB} $0.836\times$, $p_{\mathrm{imb}} = 0.0558$. & \textbf{Closed} (scoped $H_2$ \& \codeid{G5}) \\
+\addlinespace[2pt]
+Massless $1/r$ \& Horizon \codeid{109 R2} (Sec.~\ref{sec:massless_horizon}) & $H_1$--$H_4$ ALL $16/16$ ($p_{\mathrm{Holm}}=6.10\times 10^{-5}$): Cahn--Hilliard no-go ($0.768$ vs.\ $0.084$); $L=24$ $1/r$ $R^2=0.99995$ vs.\ $0.765$ Yukawa; $r_H=4.69$ ($>7\times$ escape cut); $92.2\%$ $v=0$ trap. & Narrowed conservation scope (log-coord ablation $0.322$); prescribed inflow + comoving norm (fixed-$E_0$ $1.29\times$); $L=36+$ open; honest $6/8$ grazes (\codeid{G5} mode2 $0.9753$, \codeid{G6} NEAR $\min K=0.9346$). & \textbf{Qualified closure} (narrowed scope) \\
+\addlinespace[2pt]
+Fluid Spin-2 EFT \codeid{EXP-LP-110 R2b} (Sec.~\ref{sec:fluid_spin2}) & \codeid{8/8 AUDIT\_PASS}, $16/16$ $H_1$--$H_4$ ($6.10\times 10^{-5}$): $v_g/c = 1.00000$; $R_{\mathrm{angle}}=2.041$, $R_{\mathrm{Shap}}=1.960$; $F_{\mathrm{Bessel}}$ breathing $1.399\times$; LIGO $h_+=+0.4234, h_\times=+0.3287$. & \codeid{Static-Bath} ($\dot{K}=0$) ablations agree within $0.03\text{--}0.20\%$ in D2/D4: coupled fluid-EFT + ADM drives $\gamma = +1$ and $h_{+/\times}$ while live \codeid{CliffordCLR} drives $F_{\mathrm{Bessel}}(K)$ in D3. & \textbf{Scoped closure} (coupled EFT + bath) \\
+\addlinespace[2pt]
+Micro Fluid \& UV \codeid{EXP-LP-111 R2} (Sec.~\ref{sec:micro_fluid_111}) & $H_1$--$H_4$ Holm $p \le 0.0106$: 2D fluid cuts shear $37.3\times$; 2D HK cut $8.72\times$; 64 3D meshes $\le 13.6\%$ bound; det.\ E2A $\gamma_{\mathrm{ind}}=0.99886$; 2,720-ep zero-collapse bath. & Preserved \codeid{AUDIT\_FAIL} ($8/9$) on strict $H_1$ unanimity ($13/16$: blocks 3,5,6); dual-regulator UV sign flip ($1.0862\times$ spatial vs.\ $0.9212\times$ proper-time); cubic-$xy$ ablation $\gamma=0.287$; remeshing drives shear melt. & \textbf{Conditional closure} (8/9 preserved) \\
+\addlinespace[2pt]
+4D Sakharov \& 3D Mesh \codeid{112} (Sec.~\ref{sec:closure_112}) & Final \codeid{ns=0x217D}: \codeid{11/11 PASS}, \codeid{VERIFY OK}: 3D fluid ($66.6\%/86.8\%$); 4D $T^4$ ($k_\tau/k_z=1.0066$, vol err $1.46\times 10^{-16}$); Symanzik $\gamma_{\mathrm{PPN}}^{4\mathrm{D}}=0.98549$; zero-ADM $2.121\times$ bend; unimodular $\delta S_\Lambda=0$. & \codeid{LivFlu} $\approx$ \codeid{FrozFlu} shear melt ($p=0.590/0.947$); coupled F2B+F3A (not autonomous single-graph); bosonic $\Lambda_{\mathrm{ind}}>0$ no-go (conditional decoupling only); \codeid{EXP-LP-078} horizon-limited. & \textbf{Scoped closure} (Target 3C open) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{The Living-Lattice Substrate and Machine-Checked Lean~4 Formal Spine}
+\label{sec:formal_spine}
+% ==============================================================================
+
+\subsection{Unified Mother Primitive, Alignment-Coupled \texorpdfstring{\texttt{CliffordCLR}}{CliffordCLR}, and Static Controls}
+\label{subsec:living_substrate}
+
+All formal theorems and numerical suites in this paper operate on a \emph{living, self-adjusting coupled-oscillator lattice} ($\dot{K}_e \neq 0$) descended from the unified \codeid{CliffordMotherPrimitive} sesquilinear bond functional~\cite{Sharpe2026Archive,Sharpe2026Paper07A},
+\begin{equation}
+  H_G(U; K) \;=\; -\sum_{e=(i,j)} K_e\,\mathrm{Re}\,\Tr\!\left(U_i^\dagger R_{ij} U_j\right),
+  \qquad
+  K_e \ge 0,
+  \qquad
+  R_{ji} = R_{ij}^\dagger,
+  \label{eq:mother_primitive}
+\end{equation}
+whose $d = 1$ Abelian specialization produces the $U(1)$ XY phase Hamiltonian $H(\theta; K) = -\sum_{e=(i,j)} K_e \cos(\theta_i - \theta_j - A_{ij})$, with optional Peierls link phase $A_{ij}$ (setting $A_{ij} = 0$ on untwisted spatial lattices). Whereas conventional lattice field theories fix bare link couplings externally ($\dot{K}_e \equiv 0$), every living bond stiffness $K_e(t)$ relaxes continuously under the zero-free-parameter alignment-coupled Coherence-Lattice Relaxation (\codeid{CliffordCLR}) law,
+\begin{equation}
+  \dot{K}_e \;=\; \eta\!\left[ c_e \, R_0(K_e) - \frac{2 K_e}{r_e} \right],
+  \qquad
+  r_{\mathrm{eff}}(e) \;=\; c_e \, r_e,
+  \qquad
+  R_0(K) \;\equiv\; \frac{I_1(K)}{I_0(K)},
+  \label{eq:clr_law}
+\end{equation}
+where $\eta > 0$ sets the stiffness relaxation rate, $r_e$ is the bare channel coordination ($r_e = 6$ on a 3D cubic lattice, $r_e = 2d$ in $d$ spatial dimensions, or dynamic Delaunay link coordination on fluid meshes), $c_e \in [0,1]$ is the local bond alignment $\langle \cos\Delta\theta_e \rangle$, and $R_0(K)$ is the strictly increasing, strictly concave modified Bessel ratio~\cite{Amos1974} ($R_0'(0) = 1/2$, $\lim_{K\to\infty} R_0(K) = 1$). Defining the local inverse equilibrium function
+\begin{equation}
+  F(K) \;\equiv\; \frac{2 K}{r \, R_0(K)},
+  \qquad
+  \lim_{K\to 0^+} F(K) = \frac{4}{r},
+  \qquad
+  F'(K) > 0, \quad F''(K) > 0 \;\;\text{for all } K > 0,
+  \label{eq:inv_bessel_F}
+\end{equation}
+any positive stationary equilibrium satisfies $F(K_e^*) = c_e(K^*)$, carrying local equilibrium Coherence Capital density $\mathcal{C}(K^*) = I_\phi \rho = R_0(K^*) K^* = 2(K^*)^2/r_{\mathrm{eff}}$ whenever $r_{\mathrm{eff}} > r_c = 4$.
+
+Coupling the stiffness field $K$ to a thermal $U(1)$ phase bath at inverse temperature $\beta$ yields a smooth bond-alignment curve $c_{\mathrm{eq}}(K; \beta)$ that intersects $F(K)$ at two branches above a saddle-node spinodal fold $(\beta_{\mathrm{fold}}, K_{\mathrm{fold}})$:
+\begin{itemize}
+  \item \textbf{Super-fold stable branch:} The local restoring slope $f \equiv F'(K^*)$ strictly exceeds the uniform thermal susceptibility $\chi_{\mathrm{unif}} = \sum_j P_{ij} = \partial c_{\mathrm{eq}}/\partial K$, where $P_{ij} = \beta\,\mathrm{Cov}(\cos\Delta\theta_i, \cos\Delta\theta_j) \ge 0$ is the ferromagnetic Griffiths-positive thermal bond--bond covariance matrix. The linearized equilibrium Jacobian $J = \mathrm{diag}(f) - P$ is therefore a strictly diagonally dominant M-matrix~\cite{BermanPlemmons1994} with uniform drift gap $\delta_{\mathrm{gap}} \equiv f - \chi_{\mathrm{unif}} > 0$.
+  \item \textbf{Spinodal fold and sub-fold collapse:} As $\beta \downarrow \beta_{\mathrm{fold}}^+$, $\delta_{\mathrm{gap}} \to 0^+$, causing the linear susceptibility $G = J^{-1}$ and correlation range $\xi_Y \sim \sqrt{p_1 / \delta_{\mathrm{gap}}}$ to grow rapidly. Below the fold ($\delta_{\mathrm{gap}} < 0$), unconstrained local dynamics collapse globally to the absorbing fixed point $K_e \to 0$, motivating the conserved-budget and Gauss-law diffusive-flux dynamics analyzed in Sections~\ref{sec:two_body_wep} and~\ref{sec:massless_horizon}.
+\end{itemize}
+
+\paragraph{Strict causal-control discipline.}
+Throughout every experiment in Paper~07E, living ($\dot{K}_e \neq 0$) dynamics are paired under common random numbers (CRN) and virgin disjoint Philox4x32-10~\cite{Salmon2011Philox} keys against three explicit null families: (i)~\emph{Frozen} controls ($\dot{K}_e \equiv 0$, $K_e \equiv K_\infty$); (ii)~\emph{Local-CLR} controls that retain single-bond relaxation (raw $f_i$, diagonal-calibrated $f_i - P_{ii}$, or strongest-possible uniform-gain $f_i - \chi_{\mathrm{unif}}$) while severing spatial off-diagonal bond--bond coupling ($P_{ij} = 0$ for $i \neq j$); and (iii)~\emph{Static-Bath} or \emph{Frozen-Fluid} ablations that cleanly separate topological remeshing or EFT optical transport from live thermal \codeid{CliffordCLR} coupling modulation.
+
+\subsection{Complete Lean~4 Formal Backbone (Modules~106--112)}
+\label{subsec:lean_spine}
+
+All seven formal modules supporting Paper~07E are compiled in Lean~4 (\texttt{v4.31.0-rc1}~\cite{MouraUllrich2021}) under \codeid{Foundation/Rung2\_Matter\_3D/} and transitively imported by \codeid{Foundation.lean}. Table~\ref{tab:lean_spine} lists the exact filenames, line counts, registered node counts, rooted EFT-interface bridge counts, and SHA-256 digests audited directly from \codeid{generated/registry.yaml} and disk files. Across all seven modules (6,562 lines, 70 theorems and lemmas), all 35 registered nodes (14 \codeid{.rooted} \codeid{eft\_interface\_bridged} witnesses/bridges and 21 \codeid{.mathematics} theorems) compile with \texttt{0 sorry} and zero custom axioms, using strictly the three standard kernel axioms (\codeid{propext}, \codeid{Classical.choice}, \codeid{Quot.sound}).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Lean~4 formal backbone for Paper~07E (\codeid{Foundation/Rung2\_Matter\_3D/}, Lean~\texttt{v4.31.0-rc1}). Every module registers 5 nodes (2 \codeid{.rooted} \codeid{eft\_interface\_bridged} + 3 \codeid{.mathematics}), \texttt{0 sorry}, and standard axioms only.}
+\label{tab:lean_spine}
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{@{} c >{\raggedright\arraybackslash}p{5.9cm} c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Mod.} & \textbf{File (\codeid{Foundation/Rung2\_Matter\_3D/})} & \textbf{Lines} & \textbf{Nodes (Root)} & \textbf{SHA-256[:12]} & \textbf{Kernel-Certified Mathematical Scope} \\
+\midrule
+106 & \leanpath{LivingMultiSliceCurvatureDecompositionAndBoundaryParityLaw.lean} & 1,043 & 5 (2) & \codeid{341a905fa2e9} & $2\times 2$ $O(h^2)$ split $X_L=X_W+X_B$, $\Gamma_w = 1+(GP)_{ww}$, affine-wall null, $S^1/\mathbb{Z}_2$ parity \\
+107 & \leanpath{LivingLocalizedCurvatureYukawaGreenAndOpticalMetricLaw.lean} & 960 & 5 (2) & \codeid{2b33c31df3d9} & Finite-graph M-matrix bowl, screened Poisson, two-source $F''$ deepening, discrete optical metric \\
+108 & \leanpath{LivingTwoBodyAttractionEquivalencePrincipleAndMasslessLimit.lean} & 1,138 & 5 (2) & \codeid{660b0eb43229} & Symmetric M-matrix binding, all-orders MVT reciprocity, WEP dichotomy, conserved-budget $1^\perp$ \\
+109 & \leanpath{LivingMasslessScaleInvariantGravityAndOneWayHorizonLaw.lean} & 720 & 5 (2) & \codeid{f1b878812faa} & Cahn--Hilliard dichotomy, diffusive-flux Pauli--Villars $1/\lambda$, living $G_N$, PG horizon IVT \\
+110 & \leanpath{LivingFluidSpin2TensorGravityAndPPNGammaOneLaw.lean} & 1,286 & 5 (2) & \codeid{21be8ecbb9cf} & Lovelock--FP uniqueness, vDVZ trichotomy ($\gamma=0,1/2,1$), 6-NNN FCC ADM, $F_{\mathrm{Bessel}}$ breathing \\
+111 & \leanpath{LivingMicroscopicFluidRemeshingAndSakharovInducedSpin2Law.lean} & 726 & 5 (2) & \codeid{d574cb6198d8} & Schur shear no-go vs.\ $SL(2,\mathbb{Z})$, UV Bessel obstruction, 4-ch Sakharov, Peierls, $G_{\mathrm{ind}}\propto K^{-1/2}$ \\
+112 & \leanpath{LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.lean} & 689 & 5 (2) & \codeid{74dff2f30107} & 4D Newtonian $\Psi=\Phi$ Hessian \& solid $\gamma(m_s^2)$, $c_{\mathrm{GW}}^2=1$, 3D FEM $4\Phi$, $\Lambda_{\mathrm{ind}}>0$ \& unimodular \\
+\midrule
+\textbf{Total} & \textbf{7 Modules (70 theorems/lemmas)} & \textbf{6,562} & \textbf{35 (14)} & \textbf{\texttt{0 sorry}} & \textbf{100\% standard Lean~4 kernel axioms} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Below we collect the seven core theorems in unified notation matching the kernel-checked Lean~4 statements.
+
+\begin{theorem}[Multi-Slice Living Curvature Decomposition and Schur Gain --- Module~106]
+\label{thm:mod106}
+Let $J = \mathrm{diag}(f) - P$ be a finite-index living equilibrium Jacobian with $f_i > 0$, $P_{ij} \ge 0$, and entrywise nonnegative inverse $G = J^{-1} \ge 0$. Under the $2\times 2$ quadratic curvature perturbation $J k_2 = q - m \odot u^2$ with wall subset $W \subset \iota$, local curvature weights $b_j = \frac{1}{2} F''(K_j) \ge 0$, and four factorial arms $L = (b_W, b_B)$, $W = (b_W, 0)$, $B = (0, b_B)$, $T = (0,0)$ sharing arbitrary gauge nonlinearity $q$:
+\begin{enumerate}
+  \item Gauge nonlinearity $q$ cancels identically in $X_L, X_W, X_B$; exact $O(h^2)$ additivity $X_L = X_W + X_B$ and zero synergy $X_{\mathrm{syn}} = X_L - X_W - X_B = 0$ hold, with non-negative non-wall transmission $X_B \ge 0$ (strictly positive whenever $P_{wb} > 0$, $b_b > 0$, $u_b \neq 0$).
+  \item At any wall site $w$, normalizing the wall channel by the bare local curvature $C_{0,w} = b_w / f_w^2$ isolates the collective Schur-complement feedback gain:
+  \begin{equation}
+    \frac{Q_W}{C_{0,w}} \;=\; f_w G_{ww} \;=\; 1 + (GP)_{ww} \;=\; \Gamma_w \;\ge\; 1,
+    \qquad
+    Q_W - C_{0,w} \;=\; C_{0,w}(\Gamma_w - 1) \;\ge\; 0.
+    \label{eq:mod106_gain}
+  \end{equation}
+  In the two-node wall--bulk specialization with Schur complement $s_w = \det(J)/(f_b - p_{bb}) > 0$ and transmission $\tau = p_{wb}/(f_b - p_{bb}) \ge 0$, decreasing $f_w$ or $f_b$ strictly increases $\Gamma_w$ whenever cross-coupling is active.
+  \item On any affine wall law $c_0 + f_w (K - K_0) = c$, the three-point calibration difference $(K_0 - K_-)/(c_0 - c_-) - (K_+ - K_0)/(c_+ - c_0)$ vanishes identically even for asymmetric step sizes.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Finite-Graph M-Matrix Bowl, Two-Source Deepening, and Optical Metric --- Module~107]
+\label{thm:mod107}
+Let $J = \mathrm{diag}(f) - P$ be strictly row-dominant ($P_{ij} \ge 0$, $\sum_j P_{ij} < f_i$) on a finite graph $\iota$~\cite{BermanPlemmons1994}. Then:
+\begin{enumerate}
+  \item $J$ is nonsingular with $G_{ij} \ge 0$, $G_{ii} > 0$, and one-hop exterior transmission $P_{xy} > 0 \implies G_{xy} > 0$. Any nonnegative localized stress $s \ge 0$ supported on $S \subset \iota$ produces $\Delta K = -G s \le 0$ everywhere, strict exterior depression $\Delta K_x < 0$ wherever $\exists y \in S$ with $G_{xy} s_y > 0$, and identically zero exterior depression for Frozen ($\Delta K = 0$) and Local-CLR ($P_{\mathrm{off}} = 0$) controls.
+  \item On a $d$-regular graph with $P = p_0 I + p_1 A$, $J = (f - p_0 - d p_1) I + p_1 L$ is an exact discrete screened-Poisson operator with Yukawa mass squared $m^2 = (f - p_0 - d p_1)/p_1 \to 0^+$ at the uniform living spinodal fold, and resolvent monotonicity $G_2 - G_1 = G_2 (J_1 - J_2) G_1$ deepens and widens the bowl monotonically as $f$ decreases.
+  \item For two sources $s_A, s_B$, the mixed second-order response obeys $k_{AB} = G c_2 - G(F'' \odot u_A \odot u_B)$, separating thermal third-cumulant curvature $c_2$ from strictly deepening inverse-Bessel convexity $-G(F'' \odot u_A \odot u_B) \le 0$; subtracting the matched tangent-local control ($F'' \mapsto 0$) cancels $c_2$ identically.
+  \item A discrete inertial wavepacket with local wave speed $c(x) = \sqrt{K(x)}$ experiences strictly positive Shapiro travel-time delay and inward ray refraction across any depressed bowl ($\Delta K < 0$), flipping sign identically on an anti-well ($-\Delta K$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Variational Two-Body Binding, WEP Dichotomy, and Conserved-Budget Algebra --- Module~108]
+\label{thm:mod108}
+Let $J = \mathrm{diag}(f) - P$ be a symmetric strictly row-dominant living M-matrix ($P^T = P$).
+\begin{enumerate}
+  \item \emph{Quadratic and all-orders binding:} $J$ satisfies the exact positive-definite energy identity
+  \begin{equation}
+    v \cdot (J v) \;=\; \sum_i \Bigl(f_i - \sum_j P_{ij}\Bigr) v_i^2 + \frac{1}{2}\sum_{i,j} P_{ij}(v_i - v_j)^2 \;>\; 0 \quad (v \neq 0),
+    \label{eq:mod108_spd}
+  \end{equation}
+  uniquely minimizing $Q_J(s, \Delta K) = \frac{1}{2}\Delta K \cdot J\Delta K + s\cdot\Delta K$ at $\Delta K^*(s) = -Gs$, with exact symmetric mutual binding energy $V_{\mathrm{int}}(s_A, s_B) = -s_A \cdot G s_B = V_{\mathrm{int}}(s_B, s_A) < 0$ and exact zero nulls for Frozen and disjoint Local-CLR controls. To all nonlinear orders, any differentiable optimal living free energy $g(s)$ obeying $\frac{d}{dt}g(s_0 + t s_B) = s_B \cdot K^*(s_0 + t s_B)$ satisfies $g(s_A + s_B) - g(s_A) - g(s_B) + g(0) < 0$ whenever cross-depression $s_B \cdot [K^*(s_A + t s_B) - K^*(t s_B)] < 0$, and any radial pair potential $V(x_A, x_B) = -q_A q_B g(x_B - x_A)$ ($g' < 0$) satisfies exact Newton's third law $F_A + F_B = 0$.
+  \item \emph{WEP universality vs.\ bare-mass violation:} For a composite excitation with rest frequency $\omega^2 = \mu^2 K + m_0^2$ (geometric gradient stiffness $\mu^2 K$ plus bare mass $m_0^2 \ge 0$), the gravitational sensitivity is $\beta_{\mathrm{grav}} = \mu^2 K / [2(\mu^2 K + m_0^2)]$. Purely geometric excitations ($m_0 = 0$) obey exact WEP universality ($\eta = 0$) independently of internal wavenumber $\mu$ or energy, whereas any bare mass $m_0 > 0$ breaks WEP with exact E\"otv\"os parameter and acceleration ratio
+  \begin{equation}
+    \eta(\mathrm{geom}, m_0) \;=\; \frac{2 m_0^2}{2 \mu^2 K + m_0^2} \;>\; 0,
+    \qquad
+    \frac{a(m_0)}{a(\mathrm{geom})} \;=\; \frac{\mu^2 K}{\mu^2 K + m_0^2}.
+    \label{eq:mod108_wep}
+  \end{equation}
+  \item \emph{Screening--spinodal tradeoff:} Local screening obeys $p_1 m^2 \chi_{\mathrm{unif}} = 1$ (at unit susceptibility normalization), enforcing a finite-range vs.\ spinodal-collapse tradeoff on unconstrained dynamics, while projecting onto the zero-mean subspace $\mathbf{1}^\perp$ yields unique Fiedler-stabilized equilibria with a core-clamped exterior maximum principle.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Cahn--Hilliard Dichotomy, Gauss-Law Diffusive Flux, and PG Horizon --- Module~109]
+\label{thm:mod109}
+Let $L$ be a symmetric positive-semidefinite graph Laplacian with $\ker L = \mathrm{span}\{\mathbf{1}\}$ and Fiedler gap $\lambda_{\min} > 0$ on $\mathbf{1}^\perp$, and let $J_{\mathrm{CLR}} = \delta_{\mathrm{gap}} I + p_1 L$ ($p_1 > 0$).
+\begin{enumerate}
+  \item \emph{Fixed-scale conservation no-go:} Projecting $J_{\mathrm{CLR}}$ onto $\mathbf{1}^\perp$ (global budget conservation or Kawasaki $L(J_{\mathrm{CLR}} u - s) = 0$) leaves every nonuniform eigenmode $Lv = \lambda v$ ($\lambda > 0$) with the \emph{exact same} screened Yukawa mass $m^2 = \delta_{\mathrm{gap}}/p_1 > 0$ for $\delta_{\mathrm{gap}} > 0$, while for $\delta_{\mathrm{gap}} < 0$ every box with $\lambda_{\min} < -\delta_{\mathrm{gap}}/p_1$ undergoes Cahn--Hilliard spinodal coarsening. Unscreened masslessness on all nonzero modes holds if and only if $\delta_{\mathrm{gap}} = 0$.
+  \item \emph{Zero-parameter Gauss-law diffusive-flux protection:} The diffusive-flux operator $M_{\mathrm{flux}} = R_0 (L \cdot J_{\mathrm{CLR}})$ ($R_0, \delta_{\mathrm{gap}} > 0$) satisfies exact shift symmetry $M_{\mathrm{flux}}\mathbf{1} = 0$, strict coercivity and uniqueness on $\mathbf{1}^\perp$ for all box sizes, exact Pauli--Villars partial-fraction decomposition on every mode $\lambda > 0$,
+  \begin{equation}
+    \frac{1}{R_0 \lambda (\delta_{\mathrm{gap}} + p_1 \lambda)}
+    \;=\;
+    \underbrace{\frac{1}{R_0 \delta_{\mathrm{gap}}}}_{G_{\mathrm{liv}}}
+    \left(\frac{1}{\lambda} - \frac{1}{\lambda + \delta_{\mathrm{gap}}/p_1}\right),
+    \label{eq:mod109_pv}
+  \end{equation}
+  exponential strict positivity $K_\infty e^u > 0$ for all $u \in \mathbb{R}$, and strict living thermal amplification $G_{\mathrm{liv}}/G_{\mathrm{loc}} = f_0 / (f_0 - \chi_{\mathrm{unif}}) > 1$.
+  \item \emph{Transonic acoustic analog horizon:} Under a Painlev\'e--Gullstrand inflow $v(r)$~\cite{Painleve1921,Gullstrand1922} that remains strictly subsonic on Frozen ($c_{\mathrm{out}}^{\mathrm{frz}} = c_\infty - |v| > 0$), a diffusive-flux softened core $c_{\mathrm{loc}}(r) = \sqrt{K(r)}$ crossing $|v(r)|$ guarantees a localized horizon $r_H$ by the Intermediate Value Theorem with positive surface gravity $\kappa_H > 0$ and acoustic temperature $T_H = \kappa_H/(2\pi) > 0$, plus $v = 0$ optical impedance reflectance $R = (c_{\mathrm{ext}} - c_{\mathrm{core}})^2/(c_{\mathrm{ext}} + c_{\mathrm{core}})^2$ ($= 1/9$ at $2{:}1$ speed contrast).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Lovelock--Fierz--Pauli Uniqueness, vDVZ Trichotomy, and 6-NNN FCC ADM --- Module~110]
+\label{thm:mod110}
+On the general 6-parameter quadratic symmetric tensor Lagrangian $\mathcal{L}(c_1,c_2,c_3,c_4,m_1^2,m_2^2; k, h)$ in $(-,+,+,+)$ Minkowski momentum space:
+\begin{enumerate}
+  \item Zero-momentum fluid shear-freeness holds if and only if $m_1^2 = m_2^2 = 0$; linearized diffeomorphism invariance $h_{\mu\nu} \mapsto h_{\mu\nu} + k_\mu \xi_\nu + k_\nu \xi_\mu$ holds if and only if $(c_1, c_2, c_3, c_4) = c_1(1, -2, 2, -1)$ and $m_1^2 = m_2^2 = 0$, recovering the linearized Einstein--Hilbert action uniquely~\cite{Lovelock1971,FierzPauli1939}.
+  \item On static scalar+longitudinal perturbations $h_{00} = -2\Phi$, $h_{ij} = -2\Psi\delta_{ij} + 2 q_i q_j E$ ($X \equiv q^2 E$), the Fierz--Pauli mass term cancels $X^2$ identically ($h_{\mu\nu}h^{\mu\nu} - h^2 = 24\Phi\Psi - 24\Psi^2 - 8\Phi X + 16\Psi X$) and forces $\Psi = \frac{1}{2}\Phi$ ($\gamma_{\mathrm{vDVZ}} = 1/2$, $-3\kappa(q^2 + m^2)\Phi = \rho$, light-bending potential $\Phi + \Psi = \frac{3}{2}\Phi$) for \emph{every} $m^2 > 0$~\cite{vanDamVeltman1970,Zakharov1970}, whereas $m^2 = 0$ decouples $E$ identically ($\partial_E \mathcal{L}_{\mathrm{FP}} \equiv 0$) and enforces $\Psi = \Phi$ ($\gamma_{\mathrm{PPN}} = +1$, $-4\kappa q^2 \Phi = \rho$, $\Phi + \Psi = 2\Phi$, $2\times$ the $\gamma = 0$ scalar factor).
+  \item On the 6 next-nearest-neighbor (NNN) FCC directional metric star ($J_m = 1 - 2\Psi - h_m$), isotropic $\Psi$ leaves all directional differences zero, spin-2 $h_+/h_\times$ obeys exact $45^\circ$ swap and $90^\circ$ sign inversion, analytic remeshing yields zero shear energy ($\Delta E_{\mathrm{fluid}} = 0$) against Module~47's rigid NNN lower bounds ($\ge 32 J_0 \varepsilon^2$ for $h_+$, $\ge 64 J_0 \varepsilon^2$ for $h_\times$; $96 J_0 \varepsilon^2$ unrelaxed 4-NN + 6-NNN cross), and living thermal Planck-stiffness modulation $h \propto 1/F_{\mathrm{Bessel}}(K)$ is strictly decreasing in $F_{\mathrm{Bessel}}(K)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Fixed-Graph Shear No-Go, Conditional 4-Channel Sakharov Inversion, and Peierls Invariance --- Module~111]
+\label{thm:mod111}
+For a microscopic coupled-oscillator mesh:
+\begin{enumerate}
+  \item \emph{Fixed-graph living Schur-complement shear no-go:} Under quadratic shear--bond energy $F(\varepsilon, dK) = \frac{1}{2}\mu_0 \varepsilon^2 + g\varepsilon\,dK + \frac{1}{2} h_K dK^2$ ($h_K > 0$), variational elimination $dK^*(\varepsilon) = -(g/h_K)\varepsilon$ softens the shear modulus to $\mu_{\mathrm{eff}} = \mu_0 - g^2/h_K \le \mu_0$, obeying the exact determinant trichotomy: $\mu_0 h_K > g^2 \iff \mu_{\mathrm{eff}} > 0$ (retaining positive solid shear rigidity), $\mu_0 h_K = g^2 \iff \mu_{\mathrm{eff}} = 0$, and $\mu_0 h_K < g^2 \iff \mu_{\mathrm{eff}} < 0$ (nematic buckling). By contrast, every unimodular integer remeshing $M \in SL(2,\mathbb{Z})$ admits an exact integer inverse and preserves box area $\det(M B) = \det B$, while isotropic scaling $(1+\delta)B$ retains strictly positive bulk curvature $4c > 0$.
+  \item \emph{Rigid-crystal UV Bessel obstruction:} On the UV proper-time domain $u \in (0,1]$, the rigid-lattice Bessel heat-kernel shear-mass coefficient satisfies $2u[u(1 - R_0(u)^2) - 1] < 0$ strictly.
+  \item \emph{Conditional 4-channel Sakharov inversion and Peierls invariance:} Assuming a 3+1D Lorentz-covariant quadratic induced action with vanishing mass terms ($m_1^2 = m_2^2 = 0$), measuring four orthogonal channels ($h_+$, longitudinal diffeomorphism, transverse diffeomorphism, and conformal mode) uniquely inverts $(c_1,c_2,c_3,c_4) = c_1(1,-2,2,-1)$ and locks $\gamma_{\mathrm{PPN}} = +1$. Unitary gauge rotation of \codeid{MotherPrimitive} Peierls links leaves the heat-kernel trace $\Tr(e^{-t L})$ strictly invariant, and at fixed spatial cutoff $a_{\mathrm{phys}}$, thermal softening scales $G_{\mathrm{ind}}(K) \propto 1/\sqrt{K}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[4D Static Newtonian $\Psi = \Phi$, Scale-Invariant 3D P1-FEM Eikonal, and Unimodular $\Lambda$ --- Module~112]
+\label{thm:mod112}
+Consider the 4D static Euclidean metric $ds_E^2 = e^{2\Phi(z)} d\tau^2 + e^{-2\Psi(z)}(dx^2 + dy^2 + dz^2)$ and an intrinsic 3D tetrahedral P1-FEM wave operator with site inertia $I_i = V_{0,i}$ and element conductance $w_T = K_T (V_T/V_{0,T})^{-1/3} V_T$:
+\begin{enumerate}
+  \item \emph{4D Newtonian Hessian and solid-shear degradation:} The quadratic Einstein--Hilbert density $e^{\Phi-\Psi}(-4\Phi'\Psi' + 2\Psi'^2)$ has exact $2\times 2$ Hessian at $(\Phi,\Psi)=(0,0)$:
+  \begin{equation}
+    H \;=\; \begin{pmatrix} 0 & -4 \\ -4 & 4 \end{pmatrix},
+    \qquad
+    \det H = -16 < 0,
+    \qquad
+    \frac{H_{\Phi\Phi}}{H_{\Psi\Psi}} = 0,
+    \qquad
+    -\frac{H_{\Phi\Psi}}{H_{\Psi\Psi}} = 1,
+    \qquad
+    \frac{H_{\Psi\Psi}}{H_{h_+h_+}} = -4.
+    \label{eq:mod112_hessian}
+  \end{equation}
+  Coupling $E_{4\mathrm{D}} = \kappa k^2(2\Psi^2 - 4\Phi\Psi) + \rho\Phi$ gives strict global minimization in $\Psi$ at fixed $\Phi$ ($E_{4\mathrm{D}}(\Phi,\Psi) - E_{4\mathrm{D}}(\Phi,\Phi) = 2\kappa k^2(\Psi-\Phi)^2 \ge 0$) and unique stationarity $\Psi = \Phi$ ($\gamma_{\mathrm{PPN}} = +1$, $4\kappa k^2 \Phi = \rho$). Adding any fixed-mesh solid shear penalty $\kappa k^2 m_s^2(\Phi+\Psi)^2$ ($m_s^2 > 0$) degrades the stationary ratio strictly monotonically to
+  \begin{equation}
+    \gamma_{\mathrm{PPN}}(m_s^2) \;=\; \frac{2 - m_s^2}{2 + m_s^2} \;\in\; (-1, 1),
+    \qquad
+    \gamma_{\mathrm{PPN}}(m_s^2) = +1 \iff m_s^2 = 0.
+    \label{eq:mod112_solid_gamma}
+  \end{equation}
+  Every $M \in SL(3,\mathbb{Z})$ admits an exact integer inverse $M^{\mathrm{adj}}$ preserving 3D box volume, whereas isotropic scaling retains positive bulk energy $\frac{1}{2}c((1+\delta)^3 - 1)^2 > 0$.
+  \item \emph{Intrinsic 3D P1-FEM eikonal scaling:} Under uniform metric rescaling $g_{ij} \mapsto s^2 g_{ij}$, the 3D P1-FEM stiffness scales as $s^{-1+3-2} = 1$, giving exact coordinate wave speed $c_{\mathrm{coord}}^2 = K (V/V_0)^{2/3} = e^{2(\Phi+\Psi)}$ with total eikonal lensing factor $4\Phi$ ($2\Phi$ from $K$-softening plus $2\Psi$ from pure metric mesh clustering), while conditional Wick rotation of equal 4D Euclidean kinetic eigenvalues ($H_{k_\tau} = H_{k_z}$) gives massless gravitational-wave speed $c_{\mathrm{GW}}^2 = 1$.
+  \item \emph{Cosmological constant no-go and conditional unimodular decoupling:} A purely bosonic 4D heat-kernel effective action~\cite{Vassilevich2003HeatKernel} produces a strictly positive UV-divergent volume term $\Lambda_{\mathrm{ind}} > 0$ (no dynamical bosonic cancellation; the Standard Model supertrace is $\Str[1] = 28 - 90 = -62$). Under the unimodular fixed-total-4-volume constraint $\int \sqrt{g}\,d^4 x = V_4^{\mathrm{tot}}$, the variation $\delta S_\Lambda$ vanishes identically ($\delta S_\Lambda = 0$), conditionally decoupling $\Lambda_{\mathrm{ind}}$ from the trace-free field equations while leaving the observed integration constant $\Lambda_{\mathrm{obs}}$ undetermined~\cite{Weinberg1989CC,Einstein1919Unimodular,HenneauxTeitelboim1989,Ellis2011Unimodular,CarballoRubio2022Unimodular}.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Formal declaration map (all 35 registered Lean~4 nodes).}
+Every theorem above maps 1-to-1 to the 35 kernel-certified declarations in \codeid{generated/registry.yaml} (each module containing 3 \codeid{.mathematics} theorems and 2 \codeid{.rooted} \codeid{eft\_interface\_bridged} witness/bridge declarations chained back to Rung-0 \codeid{SubstrateSpec}):
+\begin{itemize}
+  \item \textbf{Module~106:} \codeid{two\_node\_living\_curvature\_decomposition\_and\_gain\_monotonicity\_law}, \codeid{finite\_multislice\_living\_curvature\_decomposition\_law}, \codeid{boundary\_wall\_parity\_conservation\_flip\_and\_orbifold\_law}, plus rooted \codeid{canonical\_living\_wall\_bulk\_two\_node\_feedback\_bridge} and \codeid{canonical\_physical\_alignment\_two\_node\_feedback\_witness}.
+  \item \textbf{Module~107:} \codeid{finite\_graph\_mmatrix\_localized\_bowl\_and\_screened\_poisson\_law}, \codeid{two\_source\_nonlinear\_superadditive\_deepening\_law}, \codeid{discrete\_optical\_metric\_shapiro\_delay\_lensing\_and\_dispersion\_law}, plus rooted \codeid{canonical\_living\_three\_shell\_spatial\_bowl\_and\_optical\_bridge} and \codeid{canonical\_three\_shell\_living\_bowl\_witness}.
+  \item \textbf{Module~108:} \codeid{living\_two\_body\_variational\_binding\_reciprocity\_and\_attraction\_law}, \codeid{weak\_equivalence\_principle\_geometric\_universality\_and\_eotvos\_dichotomy}, \codeid{screening\_spinodal\_dichotomy\_conserved\_budget\_massless\_and\_core\_barrier\_law}, plus rooted \codeid{canonical\_living\_two\_body\_wep\_and\_massless\_bridge} and \codeid{canonical\_living\_two\_body\_wep\_witness}.
+  \item \textbf{Module~109:} \codeid{fixed\_scale\_conserved\_budget\_screening\_and\_cahn\_hilliard\_dichotomy}, \codeid{gauss\_law\_diffusive\_flux\_massless\_pauli\_villars\_and\_living\_G\_amplification\_law}, \codeid{painleve\_gullstrand\_living\_transonic\_one\_way\_horizon\_and\_optical\_trap\_law}, plus rooted \codeid{canonical\_living\_massless\_flux\_and\_one\_way\_horizon\_bridge} and \codeid{canonical\_living\_massless\_horizon\_witness}.
+  \item \textbf{Module~110:} \codeid{shear\_free\_diffeomorphism\_uniqueness\_and\_vdvz\_ppn\_trichotomy}, \codeid{fcc\_nnn\_spin2\_polarization\_rotation\_and\_ligo\_tidal\_strain\_law}, \codeid{massless\_fluid\_spin2\_dispersion\_vs\_solid\_gap\_and\_living\_planck\_breathing\_law}, plus rooted \codeid{canonical\_living\_fluid\_spin2\_and\_ppn\_gamma\_one\_bridge} and \codeid{canonical\_living\_fluid\_spin2\_witness}.
+  \item \textbf{Module~111:} \codeid{fixed\_graph\_clr\_shear\_nogo\_and\_unimodular\_remeshing\_zero\_mode\_law}, \codeid{sakharov\_four\_channel\_einstein\_hilbert\_uniqueness\_and\_ppn\_gamma\_one\_law}, \codeid{peierls\_mother\_primitive\_gauge\_invariance\_and\_living\_sakharov\_newton\_law}, plus rooted \codeid{canonical\_living\_microscopic\_fluid\_sakharov\_bridge} and \codeid{canonical\_living\_microscopic\_fluid\_sakharov\_witness}.
+  \item \textbf{Module~112:} \codeid{four\_dim\_static\_newtonian\_sakharov\_psi\_equals\_phi\_and\_shear\_degradation\_law}, \codeid{emergent\_3p1d\_gw\_dispersion\_and\_intrinsic\_3d\_mesh\_eikonal\_law}, \codeid{cosmological\_constant\_bosonic\_nogo\_and\_unimodular\_conserved\_count\_decoupling\_law}, plus rooted \codeid{canonical\_living\_single\_graph\_4d\_sakharov\_bridge} and \codeid{canonical\_living\_single\_graph\_4d\_sakharov\_witness}.
+\end{itemize}
+
+% ==============================================================================
+\section{Multi-Slice Curvature Feedback, 3D Living Bowls, and Live Wave Refraction}
+\label{sec:bowls_refraction}
+% ==============================================================================
+
+\subsection{Discovery of Non-Local Multi-Slice Curvature Transmission (\codeid{EXP-LP-106B})}
+\label{subsec:exp106b}
+
+The empirical starting point of our emergent-gravity ladder arose directly from a falsification in the companion 5D gauge track. Across \codeid{EXP-LP-100A}--\codeid{106A} (Modules~100--106), we systematically tested untwisted 5D flat, warped, cyclic, open 2-wall Pati--Salam, periodic $S^1$, 1-wall Site--Link, and trivial-twist ($P = +1$) $S^1/\mathbb{Z}_2$ orbifold living slabs against low-energy gauge couplings $(\sin^2\theta_W, \alpha_s, \alpha_{\mathrm{EM}}^{-1}(0))$. Every single real-topology court failed ($0/14$ pass in \codeid{EXP-LP-106A}; $B = 999$ phase-shifted look-elsewhere best-of-3 $p_{\mathrm{emp}} = 1.000$), formally retiring untwisted geometric half-step unification. Yet inspecting \emph{why} living \codeid{CliffordCLR} destroyed static half-steps uncovered new living-lattice physics: softening an open boundary wall transmits collective curvature deep into interior bulk links, converting flat static profiles into an amplified non-local even--odd sawtooth.
+
+To isolate and quantify this multi-slice curvature transmission free of gauge-matching confounds, \codeid{EXP-LP-106B} (pre-run clean commit \codeid{9722e9fa73}, runtime $1{,}524.2\,\mathrm{s}$, \codeid{8/8 AUDIT\_PASS}, receipt SHA-256 \codeid{745e9608c1af}) executes a preregistered $8\text{-block} \times 3\text{-regime}$ (\codeid{far}: $\delta_0 = +0.08$, $\langle K_w\rangle = 1.4314$; \codeid{mid}: $\delta_0 = 0.0$, $\langle K_w\rangle = 1.3796$; \codeid{near}: $\delta_0 = -0.08$, $\langle K_w\rangle = 1.3202$) $\times 2\times 2$ factorial $(L, W, B, T)$ consisting of 24 stationary baselines, 288 cloned continuations, and 72 zero-feedback local nonlinear replays. On each block and regime, symmetric $\pm h$ wall perturbations ($h = 0.075$) measure the quadratic stiffness response across the four arms of Theorem~\ref{thm:mod106}: full living curvature $L = (b_W, b_B)$, wall-only curvature $W = (b_W, 0)$, bulk-only curvature $B = (0, b_B)$, and tangent-linearized baseline $T = (0, 0)$. All 288 continuations remain stationary, unclipped, and strictly above the spinodal fold, all 24 denominator SNRs exceed $5$, spline vs.\ 55-digit mpmath $F'(K)$ agrees to $1.16\times 10^{-8}$, and the discrete endpoint identities of Theorem~\ref{thm:mod106} hold to $3.55\times 10^{-15}$ ($T$) and $3.77\times 10^{-15}$ ($B$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig01_curvature_and_3d_bowl.png}
+  \caption{Multi-slice living curvature transmission (\codeid{EXP-LP-106B}), 3D localized stiffness bowl (\codeid{EXP-LP-107A}), and live 3D inertial wavepacket refraction (\codeid{EXP-LP-107B}). \textbf{(A)}~$2\times 2$ factorial curvature responses $Q_L, Q_W$, bulk interior $Q_B$, and zero-feedback local replay $Q_{\mathrm{rep}}$ across \codeid{far/mid/near} regimes ($n = 8$ blocks, 95\% CIs), annotated with collective gain $\hat{\Gamma}$ and the exact $2.00\times$ far$\to$near log-amplification partition. \textbf{(B)}~3D exterior stiffness depression $-\Delta K(r)$ on $L = 12$ ChA across shells $r = 1\text{--}5$ ($n = 16$ blocks, 95\% CIs) versus exact $0$ Frozen and Local-CLR exterior nulls, showing Yukawa range growth $\xi_Y: 0.48 \to 0.80 \to 1.17$, two-source super-additive deepening, and the honest \codeid{G6} single-chain \codeid{A2} covariance noise note. \textbf{(C)}~Live 3D wavepacket inward bending $-\Delta\alpha$ and Shapiro delay $\Delta T$ across Living Near, Living Far, exact Anti-Well sign reversal, and Frozen/Local-CLR nulls ($16/16$ all four hypotheses, $p_{\mathrm{Holm}} = 6.10\times 10^{-5}$).}
+  \label{fig:bowl_refraction}
+\end{figure}
+
+Figure~\ref{fig:bowl_refraction}A and Table~\ref{tab:106_107} document the exact \codeid{tail32} confirmatory results and window stability (\codeid{tail24}, \codeid{tail16}, and \codeid{ep25\_40}):
+\begin{itemize}
+  \item \textbf{Non-local interior curvature transmission ($H_2$ PASS, $8/8$, $p_{\mathrm{Holm}} = 0.0156$):} Perturbing only the boundary wall induces strictly positive non-wall interior curvature $Q_B$ on every block, climbing from $0.1776 \pm 0.0040$ (\codeid{far}) $\to 0.2579 \pm 0.0126$ (\codeid{mid}) $\to 0.4676 \pm 0.0250$ (\codeid{near}), consistent across \codeid{tail24} ($0.1783 \to 0.2650 \to 0.4838$) and \codeid{tail16} ($0.1793 \to 0.2769 \to 0.5075$).
+  \item \textbf{Collective Schur gain and affine wall calibration ($H_3, H_4$ PASS, $8/8$, $p_{\mathrm{Holm}} = 0.0156$):} The wall channel $Q_W$ climbs monotonically ($4.188 \to 5.435 \to 8.226$), collective gain $\hat{\Gamma} = Q_W/C_0$ rises from $1.2625 \pm 0.0192 \to 1.3205 \pm 0.0468 \to 1.5210 \pm 0.0377$ and beats both bare $C_0$ and the 72 zero-feedback nonlinear local replays ($Q_{\mathrm{rep}}/C_0 = 1.0370, 1.0408, 1.0945$) on $8/8$ blocks in every regime, while affine wall-linear calibration holds with $|R_B|/R_L = 0.040\%, 0.076\%, 0.119\% \ll 5\%$.
+  \item \textbf{Exact $2.00\times$ far$\to$near log-amplification partition and preserved $H_1$ non-pass:} Total curvature doubles from \codeid{far} to \codeid{near} ($Q_L^{\mathrm{near}}/Q_L^{\mathrm{far}} = 2.0003$, $\ln = 0.6933$), decomposing with zero residual into $70.57\%$ bare local $C_0$, $26.81\%$ collective Schur feedback $\hat{\Gamma}$, $1.98\%$ non-wall interior $Q_B$, and $0.64\%$ higher-order synergy $Q_S$. Under the strict 8-component intersection-union conjunction, $H_1$ honestly records a non-pass ($p_{\mathrm{Holm}} = 0.363$) solely because the mild \codeid{far}$\to$\codeid{mid} gain increment ($\Delta\hat{\Gamma} = +0.058 \pm 0.056$) was positive on $5/8$ blocks, whereas all individual regimes and the full \codeid{far}$\to$\codeid{near} climb passed $8/8$.
+\end{itemize}
+
+\subsection{Localized 3D Living Stiffness Bowl, Two-Source Deepening, and Honest \codeid{G6} Miss (\codeid{EXP-LP-107A})}
+\label{subsec:exp107a}
+
+Lifting living feedback from 1D slab slices to full 3D periodic cubic lattices ($L = 8, 12, 16, 24, 32$, coordination $r = 6$), \codeid{EXP-LP-107A} (virgin namespace \codeid{0x212C}, pre-run clean commit \codeid{abb003bde3}, runtime $1{,}607.1\,\mathrm{s}$, receipt SHA-256 \codeid{4689fec35e45}) applies a localized bond-stress source $h$ to an $O_h$-symmetric star (Channel~A: 6 bonds meeting at one vertex; Channel~B: 12-bond cube/plaquette star) and measures the 3D exterior stiffness depression $-\Delta K(r)$ across radial shells $r = 1,\dots,6$ over 16 independent blocks with CRN pairing. Operating points are calibrated directly from the uniform 3D XY living fold curve (\codeid{Part A1}): at $L = 24$, \codeid{far} sits at $\beta = 0.7769, K_{\mathrm{eq}} = 1.5445, \delta_{\mathrm{gap}} = 0.0658$, while \codeid{near} sits at $\beta = 0.7233, K_{\mathrm{eq}} = 1.3273, \delta_{\mathrm{gap}} = 0.0131$ ($L = 32$ \codeid{near}: $\beta = 0.7231, K_{\mathrm{eq}} = 1.3276, \delta_{\mathrm{gap}} = 0.0090$).
+
+All four primary hypotheses clear strict Holm--Bonferroni significance ($p_{\mathrm{Holm}} \le 2.59\times 10^{-4}$; Fig.~\ref{fig:bowl_refraction}B and Tables~\ref{tab:106_107}--\ref{tab:107a_fss}):
+\begin{enumerate}
+  \item \textbf{Exterior living bowl vs.\ zero local/frozen nulls ($H_1$ PASS, $16/16$, $p_{\mathrm{Holm}} = 6.10\times 10^{-5}$):} On $L = 12$ \codeid{near} ChA ($h = 0.001$), the core softens by $11.558\times 10^{-3}$ and carves an exterior depressed stiffness bowl across shells $r = 1, 2, 3$ of $(1.449 \pm 0.042)\times 10^{-3}$, $(0.412 \pm 0.011)\times 10^{-3}$, and $(0.136 \pm 0.005)\times 10^{-3}$ ($\min\mathrm{SNR} = 30.12$), whereas matched Frozen and Local-CLR controls exhibit identically zero exterior depression ($0.0$). Direct unvariated (non-CRN) runs agree within $2.5\,\mathrm{SE}$ at both $h = 0.001$ and $h = 0.004$, and step-halving ($1.36\%$) and doubled-sweep ($0.15\%$) checks confirm temporal convergence.
+  \item \textbf{Spinodal range growth and finite-size stability ($H_2$ PASS, $p_{\mathrm{Holm}} = 2.59\times 10^{-4}$):} Approaching the living spinodal fold drops the screened-Poisson Yukawa mass $m_{\mathrm{fit}}$ and widens the correlation length $\xi_Y = 1/m_{\mathrm{fit}}$ monotonically across \codeid{far} $\to$ \codeid{mid} $\to$ \codeid{near} ($0.479 \to 0.800 \to 1.171$ on $L = 12$ ChA; $0.586 \to 1.025 \to 1.571$ on $L = 12$ ChB, RMS fit error $0.22\%$; Table~\ref{tab:107a_fss}), stable across $L = 8 \to 12 \to 16$ ($L = 16$ ChA: $0.495 \to 1.198$, $16/16$).
+  \item \textbf{Two-source nonlinear super-additive deepening ($H_3$ PASS, $16/16$, $p_{\mathrm{Holm}} = 6.10\times 10^{-5}$):} Placing two pinned sources at separation $d = 4$ deepens the midpoint strictly beyond linear superposition ($M_{\mathrm{direct}} = 62.19 \pm 8.87$, 4-corner estimator $M_{\mathrm{4c}} = 50.92 \pm 5.05$), and subtracting the matched tangent-local control ($F'' \mapsto 0$) isolates Theorem~\ref{thm:mod107}(3)'s exact inverse-Bessel convexity deepening ($M_{F''} = 12.08 \pm 0.56$, $\Delta K_{AB}^{\mathrm{full}-\mathrm{tan}} = (2.49 \pm 0.10)\times 10^{-4}$, $16/16$).
+  \item \textbf{Microscopic covariance Green's function ($H_4$ PASS, $16/16$) vs.\ honest \codeid{G6} miss ($7/8$ gates):} Inverting the independently sampled microscopic bond--bond covariance matrix $P_{ij}$ (\codeid{Part A2}) beats the diagonal-only null in $L^2$ error by $29\times\text{--}79\times$ across all 16 blocks at $L = 12$ and $L = 16$ ($p_{\mathrm{Holm}} = 6.10\times 10^{-5}$). However, secondary gate \codeid{G6}---requiring $\le 15\%$ shell-by-shell relative error across \emph{all} shells $r = 1\text{--}4$ on $L = 12$ \codeid{near} ChA---honestly \textbf{failed} (per-shell errors $1.32\%, 7.66\%, 21.27\%, 42.51\%$; locked \codeid{AUDIT\_FAIL 7/8} preserved verbatim) because statistical sampling noise in the single-chain \codeid{A2} covariance matrix dominates the small shell-3/4 signal. Finally, \codeid{Part A5} maps exploratory strong forcing past the spinodal fold, bracketing global absorbing equilibrium loss ($K \to 0$ across the entire lattice) at $h \in [0.008875, 0.009000]$---explicitly labeled as system-wide fold collapse rather than a causal horizon, motivating the conserved-budget and diffusive-flux dynamics of Sections~\ref{sec:two_body_wep} and~\ref{sec:massless_horizon}.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Finite-size scaling ($L = 8, 12, 16$) and screened-Poisson Yukawa adequacy across Channel~A (6-bond vertex star) and Channel~B (12-bond cube star) in \codeid{EXP-LP-107A} ($h = 0.001$, $n = 16$ blocks; exact $0$ exterior depression in Frozen and Local-CLR nulls).}
+\label{tab:107a_fss}
+\scriptsize
+\renewcommand{\arraystretch}{0.89}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{} l c c c c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Arm ($h=0.001$)} & \textbf{Core} & \textbf{Shell 1} & \textbf{Shell 2} & \textbf{Shell 3} & $\xi_2$ & $m_{\mathrm{fit}}$ & $\xi_Y$ & \textbf{Yukawa RMS Err} \\
+ & ($\times 10^{-3}$) & ($\times 10^{-3}$) & ($\times 10^{-3}$) & ($\times 10^{-3}$) & & & & \\
+\midrule
+$L=8$ \codeid{far} ChA & $6.602$ & $0.2239$ & $0.0256$ & $0.0033$ & $0.356$ & $2.012$ & $0.497$ & $9.37\%$ \\
+$L=8$ \codeid{near} ChA & $11.446$ & $1.4547$ & $0.4181$ & $0.1495$ & $1.089$ & $0.870$ & $1.150$ & $1.48\%$ \\
+\midrule
+$L=12$ \codeid{far} ChA & $6.615$ & $0.2266$ & $0.0255$ & $0.0031$ & $0.362$ & $2.086$ & $0.479$ & $8.65\%$ \\
+$L=12$ \codeid{mid} ChA & $9.642$ & $0.8312$ & $0.1712$ & $0.0404$ & $0.742$ & $1.250$ & $0.800$ & $3.45\%$ \\
+$L=12$ \codeid{near} ChA & $11.558$ & $1.4492$ & $0.4121$ & $0.1360$ & $1.146$ & $0.854$ & $1.171$ & $1.88\%$ (\codeid{G6} shell-4: $42.5\%$) \\
+$L=12$ \codeid{far} ChB & $5.714$ & $0.2415$ & $0.0400$ & $0.0063$ & $0.477$ & $1.708$ & $0.586$ & $1.93\%$ \\
+$L=12$ \codeid{mid} ChB & $7.397$ & $0.6970$ & $0.1886$ & $0.0549$ & $0.966$ & $0.976$ & $1.025$ & $0.70\%$ \\
+$L=12$ \codeid{near} ChB & $8.319$ & $1.1013$ & $0.3889$ & $0.1550$ & $1.514$ & $0.636$ & $1.571$ & $0.22\%$ \\
+\midrule
+$L=16$ \codeid{far} ChA & $6.612$ & $0.2247$ & $0.0262$ & $0.0034$ & $0.373$ & $2.019$ & $0.495$ & $8.06\%$ \\
+$L=16$ \codeid{near} ChA & $11.506$ & $1.4546$ & $0.4223$ & $0.1428$ & $1.192$ & $0.835$ & $1.198$ & $1.35\%$ \\
+$L=16$ \codeid{far} ChB & $5.689$ & $0.2381$ & $0.0406$ & $0.0066$ & $0.498$ & $1.662$ & $0.602$ & $1.87\%$ \\
+$L=16$ \codeid{near} ChB & $8.338$ & $1.1041$ & $0.3846$ & $0.1507$ & $1.533$ & $0.647$ & $1.546$ & $0.29\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Live 3D Inertial Wavepacket Refraction and Shapiro Delay (\codeid{EXP-LP-107B})}
+\label{subsec:exp107b}
+
+To verify Theorem~\ref{thm:mod107}(4)---that a depressed living 3D stiffness bowl acts as a genuine optical metric on propagating inertial waves---\codeid{EXP-LP-107B} (virgin namespace \codeid{0x212B}, pre-run clean commit \codeid{29418269e7}, runtime $106.9\,\mathrm{s}$, \codeid{8/8 AUDIT\_PASS}, receipt SHA-256 \codeid{165368322cdc}) integrates the discrete 3D inertial phase Hamiltonian
+\begin{equation}
+  H_{\mathrm{wave}}(\theta, \pi; K) \;=\; \frac{1}{2}\sum_x \pi_x^2 + \sum_{e=(x,y)} 2 K_e \sin^2\!\left(\frac{\theta_x - \theta_y}{2}\right)
+  \label{eq:wave_ham_107b}
+\end{equation}
+with symplectic St\"ormer--Verlet stepping past the $O_h$-symmetrized $L = 24/32$ living bowls from \codeid{EXP-LP-107A} (after verifying the corrected \codeid{inv\_perms[p][d]} in \codeid{project\_oh\_3d} to machine precision). Crucially, \codeid{Part B1} also runs real-time \emph{continuing-CLR} simulations ($\dot{K}_e \neq 0$ executing 84 live CLR updates with exact nonlinear wave back-reaction $-2\sin^2(\Delta\theta_{\mathrm{wave}}/2)$ during transit $t \in [-36, 48]$ across $\eta_{\mathrm{CLR}}\Delta t = 0.10, 0.25$), checking the exact symplectic midpoint work identity $\Delta H = \sum_t \sum_e \Delta K_e(t)\, 2\sin^2(\Delta\theta_e/2)$ to relative error $2.63\times 10^{-10}\text{--}6.23\times 10^{-9}$ and confirming that live evolving refraction matches the time-averaged bowl within $0.30\%\text{--}3.03\%$.
+
+Across all 16 matched blocks, every component of $H_1$--$H_4$ passes $16/16$ ($p_{\mathrm{Holm}} = 6.1035\times 10^{-5}$; Fig.~\ref{fig:bowl_refraction}C and Table~\ref{tab:106_107}):
+\begin{itemize}
+  \item \textbf{Inward bending ($H_1$) and positive Shapiro delay ($H_2$):} Relative to Frozen, exterior Local-CLR, and mean-matched controls, the \codeid{near} living bowl deflects wavepackets inward by $-\Delta\alpha = (1.712 \pm 0.044)\times 10^{-5}$ ($\mathrm{SNR} = 39.1$) and delays arrival across the exit flux planes by $\Delta T = (1.797 \pm 0.053)\times 10^{-4}$ ($\mathrm{SNR} = 33.6$; $1.785\times 10^{-4}$ vs.\ mean-matched), with zero response ($0.0$) on Frozen and exterior Local-CLR nulls.
+  \item \textbf{Anti-well sign reversal ($H_3$) and near$>$far + Born benchmark ($H_4$):} Inverting $\Delta K \mapsto -\Delta K$ reverses both observables symmetrically to outward bending $(1.715 \pm 0.044)\times 10^{-5}$ and time advance $(1.793 \pm 0.053)\times 10^{-4}$ ($16/16$). Near bowls exceed far bowls on $16/16$ blocks, linear Born scattering agrees with full nonlinear wave propagation to $< 0.1\%$, and convergence checks confirm stability under transfer-radius enlargement ($L = 32$, $R_{\mathrm{cut}} = 13.5 \to 15.5$: $9.1\times 10^{-5}$ in $\Delta T$, $7.5\times 10^{-5}$ in $\Delta\alpha$), step-halving ($0.26\%$ in $\Delta T$, $0.003\%$ in $\Delta\alpha$), amplitude scaling ($A = 10^{-5}\text{--}10^{-3}$: $< 7.5\times 10^{-7}$), and box enlargement ($160\times 120\times 120$: $< 5\times 10^{-9}$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Quantitative summary of \codeid{EXP-LP-106B}, \codeid{EXP-LP-107A}, and \codeid{EXP-LP-107B} (means $\pm$ SE across $n$ independent blocks, exact one-sided block sign Holm $p$-values, and preserved misses).}
+\label{tab:106_107}
+\scriptsize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{4.3cm} c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Suite} & \textbf{Observable / Hypothesis} & \textbf{Blocks} & \textbf{Living Value} & \textbf{Control / Null} & \textbf{$p_{\mathrm{Holm}}$ \& Scope Note} \\
+\midrule
+\codeid{106B} & $Q_B$ interior bulk (\codeid{far/mid/near}, $H_2$) & $8/8$ & $0.178 / 0.258 / 0.468$ & $0.0$ (local) & $0.0156$ (PASS; $|R_B|/R_L \le 0.12\%$) \\
+\codeid{106B} & $\hat{\Gamma} = Q_W/C_0$ vs.\ replay ($H_1, H_3$) & $8/8^*$ & $1.262 / 1.321 / 1.521$ & $1.037 / 1.041 / 1.095$ & $H_3$: $0.0156$; $^*H_1$ far$\to$mid $5/8$ ($0.363$) \\
+\codeid{107A} & $L=12$ \codeid{near} ChA $-\Delta K(r=1,2,3)$ ($H_1$) & $16/16$ & $(1.449, 0.412, 0.136)\times 10^{-3}$ & $0.0$ (Frz \& Loc) & $6.10\times 10^{-5}$ (PASS; $\mathrm{SNR}\ge 30.1$) \\
+\codeid{107A} & Range $\xi_Y$ \codeid{far}$\to$\codeid{mid}$\to$\codeid{near} ($H_2$) & $15/16$ & $0.479 \to 0.800 \to 1.171$ & $0.0$ (Frz \& Loc) & $2.59\times 10^{-4}$ (ChB: $0.586\to 1.571$) \\
+\codeid{107A} & Two-source $M_{\mathrm{4c}}$ / local $M_{F''}$ ($H_3$) & $16/16$ & $50.92 \pm 5.05$ / $12.08 \pm 0.56$ & $0.0$ (linear) & $6.10\times 10^{-5}$ (\codeid{G6} shell-4 noise $42.5\%$) \\
+\codeid{107B} & Inward bending $-\Delta\alpha$ ($H_1$) & $16/16$ & $(1.712 \pm 0.044)\times 10^{-5}$ & $0.0$ (Frz \& Loc) & $6.10\times 10^{-5}$ (Anti-well: $+1.715\times 10^{-5}$) \\
+\codeid{107B} & Shapiro travel delay $\Delta T$ ($H_2$) & $16/16$ & $(1.797 \pm 0.053)\times 10^{-4}$ & $0.0$ (Frz \& Loc) & $6.10\times 10^{-5}$ (Live CLR work $\le 6.2\times 10^{-9}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Unpinned Two-Body Attraction, Dynamical WEP, and Conserved-Budget Rescue}
+\label{sec:two_body_wep}
+% ==============================================================================
+
+Pinned sources in \codeid{EXP-LP-107A/B} probe test-particle refraction in a background well, leaving open Target~1's three dynamical questions (Module~108 + \codeid{EXP-LP-108 R2}): (i)~do two \emph{unpinned} wavepackets mutually attract through their shared living \codeid{CliffordCLR} medium strictly beyond the strongest local-nonlinearity control? (ii)~do composite excitations obey the Weak Equivalence Principle under \emph{live continuing-CLR} ($\dot{K}_e \neq 0$) evolution while frequency-matched bare-mass defects violate it at Eq.~\eqref{eq:mod108_wep}'s exact ratio? and (iii)~does global budget conservation ($\sum_e \dot{K}_e = 0$) rescue a sub-fold living lattice from $K \to 0$ collapse while deepening its gravitational potential?
+
+\codeid{EXP-LP-108 R2} (virgin namespace \codeid{0x213B}, pre-run clean commit \codeid{42038ebce0}, locked commit \codeid{c2f94c613}, runtime $363.5\,\mathrm{s}$, receipt SHA-256 \codeid{7f2171782ddc}; archived R1 baseline \codeid{12653a4f0bf4}) executes all four experiments across 16 independent blocks with exact deterministic replay (\codeid{diff = 0.0}) and 55-digit mpmath verification of all Module~108 laws ($\le 2.55\times 10^{-57}$). All four primary hypotheses clear Holm--Bonferroni significance ($H_1$--$H_4$ ALL PASS; Fig.~\ref{fig:two_body_wep} and Tables~\ref{tab:108}--\ref{tab:108_wep}), while explicitly retaining two important scientific boundaries: a narrowed reciprocity scope in $H_2$ and an honest secondary \codeid{G5} gate miss ($7/8$ gates).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig02_two_body_wep_and_conserved_rescue.png}
+  \caption{\codeid{EXP-LP-108 R2}: Unpinned two-body attraction, live continuing-CLR Galileo WEP, and conserved-budget sub-fold rescue. \textbf{(A)}~Work-separated Poynting energy-current inward shift $\Delta y_J$ on unpinned $L = 20$ wavepackets ($n = 16$, 95\% CI): Living \codeid{CliffordCLR} exceeds \codeid{Uniform-Gain Local-CLR} by $6.5\times$ ($15/16$, $p_{\mathrm{Holm}} = 5.19\times 10^{-4}$). \textbf{(B)}~Asymmetric $1{:}2$ energy-pair antithetic block averages ($P_A$ vs.\ $-P_B$): $15/16$ blocks below $0.50$ imbalance (ensemble imbalance $0.106$), explicitly preserving the narrowed current-reciprocity scope. \textbf{(C)}~Live continuing-CLR ($\dot{K}_e \neq 0$) Galileo drops ($a/a(\mathrm{G1})$) versus Module~108 analytic stars: geometric \codeid{G1, G2, G3 ($100\times E$)} fall together ($\eta(\mathrm{G1},\mathrm{G3}) = 7.7\times 10^{-8}$) while frequency-matched \codeid{B1} ($0.5244$) and heavy \codeid{B2} ($0.2034$) match Eq.~\eqref{eq:mod108_wep} to $0.00\text{--}0.02\%$, with exact Frozen null ($0.0$) and Anti-Well reversal ($-1.002$). \textbf{(D)}~Conserved-budget ($\sum \dot{K}_e = 0$) sub-fold rescue at $\beta = 0.695$ ($0\% \to 100\%$ survival, $4.65\times / 4.72\times$ potential deepening).}
+  \label{fig:two_body_wep}
+\end{figure}
+
+\subsection{Work-Separated Poynting Attraction (\texorpdfstring{$H_1$}{H1}) and Narrowed Reciprocity Scope (\texorpdfstring{$H_2$}{H2})}
+\label{subsec:exp108_h1_h2}
+
+On an unpinned $L = 20$ periodic 3D lattice, two Gaussian wavepackets ($\sigma_{xz} = 1.2, \sigma_y = 0.85, A = 0.135$, initial separation $d = 5.0$) evolve jointly with the 3D XY thermal bath and living \codeid{CliffordCLR} via Strang-split symplectic integration ($\Delta t = 0.015$, 168 steps, CLR stride 3, 24 sweeps per update, $\eta\Delta t = 0.85$; $\min K = 1.030$, max normalized work-balance error $4.76\times 10^{-5}$, step-halving diff $2.28\times 10^{-4}$). Because time-varying bond stiffnesses $\dot{K}_e(t)$ perform local work $\dot{w}_x$ on wavepacket envelopes, the local discrete energy density $\mathcal{E}_x(t)$ satisfies the exact balance equation
+\begin{equation}
+  \frac{d\mathcal{E}_x}{dt} + (\nabla \cdot \mathbf{J})_x \;=\; \dot{w}_x,
+  \qquad
+  J_{y}(x) \;=\; -\frac{1}{2} K_{(x,x+\hat{y})}(\pi_x + \pi_{x+\hat{y}})\sin(\theta_{x+\hat{y}} - \theta_x),
+  \label{eq:poynting_balance}
+\end{equation}
+which closes across periodic boundaries to relative error $\le 1.52\times 10^{-3}$. Integrating the Poynting energy current $\Delta y_J \equiv E_0^{-1}\int_0^T \sum_x J_y(x,t)\,dt$ separates genuine inward momentum/energy flow from spurious centroid shifts caused by asymmetric local work dimming:
+\begin{itemize}
+  \item \textbf{Symmetric two-body attraction ($H_1$ PASS, $p_{\mathrm{Holm}} = 5.19\times 10^{-4}$):} Living \codeid{CliffordCLR} produces inward transport $\Delta y_J = (+9.962 \pm 1.519)\times 10^{-6}$ ($\mathrm{SNR} = 6.56$; body~A $+4.981\times 10^{-6}$, body~B $+4.981\times 10^{-6}$), beating Frozen ($0.0$, $16/16$), Raw Local-CLR ($0.736\times 10^{-6}$, $7.4\%$, $16/16$), Diagonal-Calibrated Local-CLR ($\chi_{\mathrm{diag}} = 0.0490$: $0.863\times 10^{-6}$, $8.7\%$, $16/16$), and the strongest-possible \codeid{Uniform-Gain Local-CLR} control ($\chi_{\mathrm{unif}} = 0.1729$: $1.532\times 10^{-6}$, $15.4\%$ of Living---a \textbf{$6.50\times$ non-local living excess}, $15/16$; flat centroid excess $16/16$, $\mathrm{SNR} = 12.23$; Fig.~\ref{fig:two_body_wep}A). On an orthogonal-parity single-field $U(1)$ test ($n = 8$ blocks), Living also exceeds both Frozen and \codeid{Uniform-Gain Local-CLR} on $8/8$ blocks (noting Astra's attribution caveat that half-space partitioning of a single field mixes overlapping interference fringes, so the clean two-sector test anchors the primary claim).
+  \item \textbf{Asymmetric $1{:}2$ energy-current reciprocity ($H_2$ PASS, $p_{\mathrm{Holm}} = 0.01064$ --- Narrowed Scope):} Setting $E_B / E_A = 1.9968$ and applying unbiased parity-preserving antithetic block pairing ($y \mapsto (L - y)\bmod L$) yields mean currents $P_A = +3.00\times 10^{-6}$ and $P_B = -3.71\times 10^{-6}$ (ensemble imbalance $|P_A + P_B|/(|P_A|+|P_B|) = 0.106$; mean block imbalance $0.126$; $15/16$ blocks $< 0.50$, Fig.~\ref{fig:two_body_wep}B), with the lighter body deflecting farther on $16/16$ blocks (mean ratio $2.27$, $\mathrm{SNR} = 9.37$) and each arm individually beating \codeid{Uniform-Gain Local-CLR} on $13/16$ blocks ($p = 0.01064$). \emph{Preserved scope qualification:} $P_i = E_{i,0}\Delta y_{J,i}$ is integrated energy current rather than an independently closed mechanical impulse plus lattice-recoil law, and unaveraged single thermal realizations exhibit substantial dipole-fluctuation imbalance ($4/16$ and $6/16$ below $0.50$ prior to unbiased antithetic averaging).
+\end{itemize}
+
+\subsection{Live Continuing-CLR Galileo WEP (\texorpdfstring{$H_3$}{H3}), Sub-Fold Rescue (\texorpdfstring{$H_4$}{H4}), and Preserved \codeid{G5} Miss}
+\label{subsec:exp108_h3_h4}
+
+On $L = 24$, we drop six test wavepackets across the living gravitational bowl while the \codeid{CliffordCLR} lattice evolves live throughout every drop ($\dot{K}_e \neq 0$, mean $\mathrm{rms}(\Delta K_{\mathrm{step}}) = 4.48\times 10^{-5}$, $\min K = 1.314$, paired against CRN source-off living vacuum; step-halving relative diff $2.12\times 10^{-5}$): three purely geometric excitations (\codeid{G1}: 1-axis, \codeid{G2}: 2-axis composite, \codeid{G3}: $100\times$ energy) and bare-mass excitations \codeid{B1\_matched} (total rest frequency $\omega^2$ matched identically to \codeid{G2}) and heavy \codeid{B2} ($m_0 = 4.0$). Table~\ref{tab:108_wep} and Fig.~\ref{fig:two_body_wep}C verify Eq.~\eqref{eq:mod108_wep} to $0.00\text{--}0.02\%$ across $16/16$ blocks ($H_3$ PASS, $p_{\mathrm{Holm}} = 6.10\times 10^{-5}$): \codeid{G1} and \codeid{G3} ($100\times E$) fall identically ($\eta = 7.68\times 10^{-8}$), finite-envelope \codeid{G1} vs.\ \codeid{G2} stays small ($\eta = 0.0572$), whereas frequency-matched \codeid{B1\_matched} breaks WEP by $\eta(\mathrm{G2},\mathrm{B1\_matched}) = 0.6752$ ($11.8\times$ larger) at $a_{\mathrm{B1}}/a_{\mathrm{G1}} = 0.52440$ vs.\ theory $0.52452$, and heavy \codeid{B2} lands at $0.20345$ vs.\ $0.20338$, alongside exact $0.0000$ centered Frozen drops ($\le 10^{-14}$) and Anti-Well outward reversal ($-1.002$, $16/16$).
+
+\begin{table}[htbp]
+\centering
+\caption{Live continuing-CLR ($\dot{K}_e \neq 0$) Galileo WEP drop scorecard in \codeid{EXP-LP-108 R2} ($L = 24$, $n = 16$ blocks, paired CRN living vacuum) versus Module~108 Eq.~\eqref{eq:mod108_wep} analytic predictions and exact centered Frozen control.}
+\label{tab:108_wep}
+\scriptsize
+\renewcommand{\arraystretch}{0.89}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{} l c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Test Excitation} & \textbf{Live Accel.\ $a$ ($\times 10^{-5}$)} & \textbf{Live $a / a(\mathrm{G1})$} & \textbf{Mod.~108 Theory} & \textbf{Frozen Null} & \textbf{E\"otv\"os $\eta$ \& Verification Note} \\
+\midrule
+\codeid{G1} (1-axis geom.) & $-8.258 \pm 0.119$ & $1.00000$ & $1.00000$ & $0.0000$ & Reference geometric mode ($16/16$ inward) \\
+\codeid{G2} (2-axis comp.) & $-8.744 \pm 0.123$ & $1.05882$ & $1.00000^*$ & $0.0000$ & $\eta(\mathrm{G1},\mathrm{G2}) = 0.0572 \pm 0.0006$ ($^*$finite-env.) \\
+\codeid{G3} ($100\times E$ geom.) & $-8.258 \pm 0.119$ & $1.00000$ & $1.00000$ & $0.0000$ & $\eta(\mathrm{G1},\mathrm{G3}) = (7.68 \pm 0.04)\times 10^{-8}$ ($16/16$) \\
+\codeid{B1\_matched} (freq=G2) & $-4.331 \pm 0.062$ & $0.52440 \pm 0.00001$ & $0.52452$ & $0.0000$ & $0.02\%$ err; $\eta(\mathrm{G2},\mathrm{B1}) = 0.6752$ ($11.8\times$) \\
+\codeid{B2} (heavy $m_0=4$) & $-1.680 \pm 0.024$ & $0.20345 \pm 0.00001$ & $0.20338$ & $0.0000$ & $0.00\%$ rounded ($\Delta = 6.6\times 10^{-5}$); $\eta = 1.3238$ \\
+Anti-Well ($-\Delta K$) & $+8.274 \pm 0.112$ & $-1.00196$ & $-1.00000$ & $0.0000$ & Exact outward sign flip ($16/16$, stationary) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Conserved-budget sub-fold rescue ($H_4$ PASS, $16/16$) and preserved secondary \codeid{G5} miss ($7/8$ gates).}
+Enforcing zero-parameter global budget conservation ($\sum_e \dot{K}_e = 0$, projecting out only the uniform mode without pinning $c_\infty$) rescues sub-fold $\beta = 0.695$ from $0/16$ survival ($\min K = 3.88\times 10^{-5}$, global $K \to 0$ collapse) to $16/16$ survival on $L = 12$ ($\min K = 0.9858$) and $4/4$ on $L = 16$, deepening the exterior potential drop $\Delta\Phi(1\text{--}3)$ by $4.65\times$ over unconstrained \codeid{far} ($18.84$ vs.\ $4.05\times 10^{-3}$) and $4.72\times$ over conserved \codeid{far} ($3.99\times 10^{-3}$; $L = 16$: $21.41$ vs.\ $3.90\times 10^{-3}$, $4/4$; Fig.~\ref{fig:two_body_wep}D). Secondary gate \codeid{G5} is honestly preserved as \codeid{FAIL} ($7/8$ gates, locked \codeid{AUDIT\_FAIL}): on a 1-hop touching-star \codeid{ChB} diagnostic, living $\Delta y_J$ lagged \codeid{LocRaw} ($0.836\times$ despite exceeding it $7.7\times$ in flat centroid), and the weak-field amplitude sweep ($A = 0.135 \to 0.08 \to 0.03$) dropped $p_{\mathrm{imb}}$ monotonically ($0.2448 \to 0.1850 \to 0.0558$), grazing the preregistered $< 0.05$ cutoff by $0.0058$.
+
+\begin{table}[htbp]
+\centering
+\caption{Confirmatory scorecard for \codeid{EXP-LP-108 R2} ($n = 16$ blocks, \codeid{ns = 0x213B}, locked receipt \codeid{7f2171782ddc}). All four primary hypotheses clear Holm--Bonferroni ($p \le 0.01064$); secondary gate \codeid{G5} miss is preserved verbatim.}
+\label{tab:108}
+\scriptsize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{} c >{\raggedright\arraybackslash}p{4.4cm} c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Hyp.} & \textbf{Primary Observable} & \textbf{Wins} & \textbf{Living Result} & \textbf{Strongest Null / Theory} & \textbf{$p_{\mathrm{Holm}}$ \& Qualification} \\
+\midrule
+$H_1$ & Unpinned Poynting $\Delta y_J$ ($L=20$) & $15/16$ & $(+9.96 \pm 1.52)\times 10^{-6}$ & LocUnif $1.53\times 10^{-6}$ ($6.5\times$) & $5.19\times 10^{-4}$ (Frz/Raw/Diag $16/16$) \\
+$H_2$ & $1{:}2$ antithetic $P_A, P_B$ & $15/16$ & $+3.00, -3.71\times 10^{-6}$ & Ensemble imb $0.106$ & $0.01064$ (Narrowed: current, not recoil) \\
+$H_3$ & Live CLR WEP: $B_1/G_1$, $B_2/G_1$ & $16/16$ & $0.52440$, $0.20345$ & Mod.~108: $0.52452, 0.20338$ & $6.10\times 10^{-5}$ ($\eta_{\mathrm{G1,G3}}=7.7\times 10^{-8}$) \\
+$H_4$ & Sub-fold $\beta=0.695$ rescue & $16/16$ & $\min K = 0.986$, $4.65\times$ drop & Unconstrained $0\%$ alive & $6.10\times 10^{-5}$ ($L=16$: $4/4$; \codeid{G5} fail) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Protected Massless \texorpdfstring{$1/r$}{1/r} Reach and Transonic Acoustic Analog Horizon}
+\label{sec:massless_horizon}
+% ==============================================================================
+
+Target~2 (Module~109 + \codeid{EXP-LP-109 R2}) resolves the fundamental infrared bottleneck exposed by Target~1: global budget conservation ($\sum_e \dot{K}_e = 0$) rescued small boxes ($L = 12, 16$) below the spinodal fold, yet Theorem~\ref{thm:mod109}(1) proves that projecting a fixed-scale operator $J_{\mathrm{CLR}} = \delta_{\mathrm{gap}} I + p_1 L$ onto $\mathbf{1}^\perp$ \emph{cannot} protect massless $1/r$ gravity at large volume---above the fold every nonuniform mode keeps Yukawa mass $m^2 = \delta_{\mathrm{gap}}/p_1 > 0$, while below the fold large boxes undergo Cahn--Hilliard phase separation~\cite{CahnHilliard1958}. Replacing non-conservative relaxation with a zero-free-parameter \emph{Gauss-law diffusive stiffness flux} on log-stiffness $u_e = \ln(K_e / K_\infty)$,
+\begin{equation}
+  \dot{u}_e \;=\; \eta_{\mathrm{flux}}\,\bigl[ L_{\mathrm{graph}}\bigl( c_e R_0(K_e) - 2 K_e/r_e \bigr) \bigr]_e
+  \quad\Longrightarrow\quad
+  M_{\mathrm{flux}} \;=\; R_0 \, L_{\mathrm{graph}} J_{\mathrm{CLR}},
+  \label{eq:diffusive_flux}
+\end{equation}
+simultaneously enforces exact shift symmetry ($M_{\mathrm{flux}}\mathbf{1} = 0$), strict exponential positivity ($K_e = K_\infty e^{u_e} > 0$), exact Pauli--Villars partial-fraction protection of a massless $1/\lambda$ IR pole (Eq.~\eqref{eq:mod109_pv}), and living thermal amplification of Newton's constant $G_{\mathrm{liv}}/G_{\mathrm{loc}} = f_0 / (f_0 - \chi_{\mathrm{unif}}) > 1$.
+
+\codeid{EXP-LP-109 R2} (virgin namespace \codeid{0x214D}, pre-run clean commit \codeid{598a90baba}, locked commit \codeid{d117274b4}, runtime $800.9\,\mathrm{s}$, 227 unique Philox keys, $0$ log-bound clip hits across the entire suite, exact deterministic replay \codeid{0.0}, 55-digit mpmath error $\le 3.26\times 10^{-55}$, receipt SHA-256 \codeid{ea5bc5676ee7}; archived custody R1 \codeid{f2a9823f9f26}, R2a \codeid{6cafdb511b21}) tests all four predictions across 16 independent blocks (37/37 component subtests pass $16/16$, $p_{\mathrm{Holm}} = 6.1035\times 10^{-5}$; Fig.~\ref{fig:massless_horizon} and Tables~\ref{tab:109_fss}--\ref{tab:109}), while transparently preserving two secondary $3/4$ grazes (\codeid{6/8} gates) and two Astra~R2 narrowed-scope qualifications.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig03_massless_flux_and_horizon.png}
+  \caption{\codeid{EXP-LP-109 R2}: Fixed-scale Cahn--Hilliard no-go, zero-parameter diffusive-flux massless $1/r$ reach, and flux-isolated acoustic analog horizon. \textbf{(A)}~Fixed-scale conserved-budget $\mathrm{std}(K)$ across 16 blocks at $\beta = 0.695$: bimodal spinodal coarsening at $K_{\mathrm{init}} = 0.80$ ($0.768$; $L = 16$: $0.774$, $4/4$) vs.\ smooth super-fold $1.329$ ($0.084$). \textbf{(B)}~Normalized $L = 24$ radial potential $-\Delta u(r)$: Living diffusive-flux tracks the exact 3D periodic massless Green's function $G_0(r)$ ($R^2 = 0.99995$, far-shell $0.99987$) while matched \codeid{FluxOff} Yukawa decays exponentially ($R^2 = 0.765$). \textbf{(C)}~$L = 32$ outgoing radial speed $c_{\mathrm{out}}(r) = c_{\mathrm{loc}} - |v|$ on a prescribed subsonic river ($|v|_{\max} = 0.72$): only Living \codeid{FluxOn} crosses zero ($r_H = 4.69$, $\min c_{\mathrm{out}} = -0.502$), whereas Frozen ($+0.28$) and \codeid{FluxOff} ($+0.241$) have zero horizon. \textbf{(D)}~Fractional wave-energy redistribution ($>7\times$ escape cut inside $r_H$, $5.16\times$ peak-in/final-out, $9.6\times$ $v = 0$ trap cut) with explicit ergoregion normalization caveat.}
+  \label{fig:massless_horizon}
+\end{figure}
+
+\subsection{Cahn--Hilliard No-Go (\texorpdfstring{$H_1$}{H1}) and Converged \texorpdfstring{$1/r$}{1/r} Reach Through \texorpdfstring{$L = 24$}{L = 24} (\texorpdfstring{$H_2$}{H2})}
+\label{subsec:exp109_h1_h2}
+
+\begin{itemize}
+  \item \textbf{Fixed-scale Cahn--Hilliard coarsening ($H_1$ PASS, $16/16$, $p_{\mathrm{Holm}} = 6.10\times 10^{-5}$):} Initializing fixed-scale conserved-budget \codeid{CliffordCLR} at sub-fold $\beta = 0.695, K_{\mathrm{init}} = 0.80$ conserves mean stiffness to $\le 6.44\times 10^{-15}$ with zero floor hits yet undergoes massive bimodal spinodal phase separation ($\mathrm{std}(K) = 0.768$ on $L = 12$, $0.774$ on $L = 16$ [$4/4$]) versus smooth super-fold $K_{\mathrm{init}} = 1.3287$ ($\mathrm{std}(K) = 0.084$; Fig.~\ref{fig:massless_horizon}A), confirming Theorem~\ref{thm:mod109}(1) directly.
+  \item \textbf{Protected massless $1/r$ reach ($H_2$ PASS, $16/16$, $p_{\mathrm{Holm}} = 6.10\times 10^{-5}$):} Scaling relaxation epochs symmetrically as $L^2$ ($850 / 1{,}400 / 2{,}700$ epochs at $L = 12, 16, 24$, $0$ clips, $h = 0$ null $\le 1.01\times 10^{-15}$), diffusive-flux living \codeid{CliffordCLR} matches the exact 3D periodic massless lattice Green's function $G_0(r)$ to $R^2 = 0.99969, 0.99984, 0.99995$ (far-shell $r \ge 2$: $0.99997, 0.99997, 0.99987$), decisively outperforming 100\% matched \codeid{FluxOff} Yukawa ($R^2 = 0.858, 0.815, 0.765$) on $16/16$ blocks (Fig.~\ref{fig:massless_horizon}B and Table~\ref{tab:109_fss}). At $L = 24$, the outermost shell reaches $97.2\%$ of equilibrium fit (remediated from $45.0\%$ in archived R1), lowest-mode drift stays $\le 3.04\%$, the $G_N$ slope ratios stay volume-invariant ($L_{16}/L_{12} = 1.017$, $L_{24}/L_{12} = 1.034$), and living thermal amplification converges smoothly toward the analytic prediction $2.0231\times$ ($1.944\times$ at $L = 12$, $1.977\times$ at $L = 16$, $2.008\times$ [range $1.998\text{--}2.020\times$] at $L = 24$).
+  \item \textbf{Open $L = 36+$ follow-up and preserved secondary $3/4$ grazes (\codeid{6/8} gates):} Finite-volume $1/r$ evidence is converged through $L = 24$, while $L = 36+$ continuum extrapolation remains open. Secondary gates \codeid{G5} and \codeid{G6} are transparently preserved as \codeid{FAIL} on single-block $3/4$ grazes: direct \codeid{mode2} block~0 scored $R^2 = 0.9753 < 0.98$ (far-shell $0.9900$, amp $2.01\times$), and strong-coupling \codeid{NEAR} block~1 hit $\min K = 0.9346 < 1.00$ (far-shell $0.9971$, amp $6.53\times$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Finite-volume convergence of zero-free-parameter diffusive-flux massless $1/r$ reach vs.\ matched \codeid{FluxOff} Yukawa in \codeid{EXP-LP-109 R2} (\codeid{Part C2}, $0$ clip hits, analytic far amplification $2.0231\times$).}
+\label{tab:109_fss}
+\scriptsize
+\renewcommand{\arraystretch}{0.89}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{} l c c c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Ensemble} & $n$ & \textbf{FluxOn $R^2$} & \textbf{Far $R^2$ ($r\ge 2$)} & \textbf{FluxOff $R^2$} & \textbf{Outer/Fit} & \textbf{$G_N$ Amp} & \textbf{Min $K$ \& Secondary Gate Audit} \\
+\midrule
+$L = 12$ \codeid{far} & 16 & $0.99969$ & $0.99997$ & $0.8578$ & $1.022$ & $1.944\times$ & $\min K = 1.259$; $16/16$ beat Yukawa \\
+$L = 16$ \codeid{far} & 16 & $0.99984$ & $0.99997$ & $0.8146$ & $0.997$ & $1.977\times$ & $\min K = 1.381$; slope $L_{16}/L_{12} = 1.017$ \\
+$L = 24$ \codeid{far} & 4 & $0.99995$ & $0.99987$ & $0.7647$ & $0.972$ & $2.008\times$ & Range $1.998\text{--}2.020\times$; slope $L_{24}/L_{12} = 1.034$ \\
+\midrule
+$L = 12$ \codeid{mode2} & 4 & $0.98974$ & $0.99294$ & --- & $0.904$ & $2.070\times$ & \codeid{G5} $3/4$: block~0 $R^2 = 0.9753 < 0.98$ \\
+$L = 12$ \codeid{near} & 4 & $0.97372$ & $0.99293$ & --- & $1.375$ & $6.013\times$ & \codeid{G6} $3/4$: block~1 $\min K = 0.9346 < 1.00$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Flux-Isolated Acoustic Analog Horizon (\texorpdfstring{$H_3$}{H3}) and Narrowed Conservation Scope (\texorpdfstring{$H_4$}{H4})}
+\label{subsec:exp109_h3_h4}
+
+On $L = 32$ ($0$ clips, exact discrete adjoint Painlev\'e--Gullstrand Killing-energy and live work balance $\le 3.85\times 10^{-6}$, stationary living work error $2.47\times 10^{-8}$, $\Delta t/2$ relative errors $5.06\times 10^{-8}$ and $5.38\times 10^{-9}$), we impose an externally prescribed radial inflow velocity field $v_r(r) \le 0$ that remains strictly subsonic everywhere on the Frozen background ($|v|_{\max} = 0.72$, $\min c_{\mathrm{out}}^{\mathrm{frz}} = +0.28 > 0$). Remarkably, even 100\% matched \codeid{FluxOff} stays strictly subsonic everywhere ($\min c_{\mathrm{out}}^{\mathrm{off}} = +0.241 > 0$, zero horizon), whereas diffusive-flux living \codeid{CliffordCLR} (\codeid{FluxOn}) deepens the core sufficiently to create a localized transonic acoustic analog horizon~\cite{Unruh1981,Visser1998Acoustic,BarceloLiberatiVisser2011} at shell-averaged $r_H = 4.69 \pm 0.04$ ($\min c_{\mathrm{out}}^{\mathrm{on}} = -0.502$) while keeping the exterior stiff ($K_{\mathrm{ext}}/K_\infty = 1.043$) under active live $\dot{K}_e \neq 0$ (Fig.~\ref{fig:massless_horizon}C).
+
+Launching pure $l = 0$ radial shells with 100\% identical initial states $(\phi_0, \pi_0)$ across Frozen, \codeid{FluxOff}, and \codeid{FluxOn} ($98.9\%$ initial support inside $r_H(0)$ for \codeid{OUT}; $99.99\%$ outside for \codeid{IN}; Fig.~\ref{fig:massless_horizon}D):
+\begin{itemize}
+  \item \textbf{One-way fractional energy redistribution ($H_3$ PASS, $16/16$, $p_{\mathrm{Holm}} = 6.10\times 10^{-5}$ --- Narrowed Caveat):} \codeid{OUT} wavepackets initialized inside $r_H$ are dragged inward ($\Delta r = -0.626$) with net outward fraction $T_{\mathrm{out}} = 0.0713$ versus Frozen $0.5305$ and matched \codeid{FluxOff} $0.5185$ ($7.44\times$ and $7.27\times$ aggregate escape suppression; $>7\times$ on $11/16$ individual blocks; local-impedance IC check $0.536$ vs.\ $0.150$). Meanwhile, \codeid{IN} packets launched outside $r_H$ cross inward into $r < r_H(t)$ ($\Delta r = -1.089$, peak $T_{\mathrm{in}}^{\max} = 0.3684$, giving $5.16\times$ peak-in/final-out and $2.42\times$ final/final ratios on $16/16$ blocks). \emph{Preserved Astra~R2 caveat:} inside the ergoregion ($c_{\mathrm{loc}} < |v|$), the instantaneous comoving energy grows $4.00\times$ on block~0, yielding a fixed-initial-energy ratio of $1.29\times$. Accordingly, we report $H_3$ strictly as \textbf{fractional energy redistribution} normalized by instantaneous comoving energy on an externally prescribed acoustic inflow---not an independently measured scattering transmission coefficient, self-consistent back-reacted inflow, or Hawking emission.
+  \item \textbf{$v = 0$ optical core trap and narrowed conservation scope ($H_4$ PASS, $16/16$, $p_{\mathrm{Holm}} = 6.10\times 10^{-5}$):} Switching off the prescribed flow completely ($v \equiv 0$, $>99.9\%$ inside $r_{\mathrm{core}} = 4.2$), diffusive-flux living \codeid{CliffordCLR} retains $92.16\%$ of wave energy inside the core (escaped fraction $0.0784$) vs.\ $25.09\%$ on Frozen ($0.7491$) and $24.97\%$ on \codeid{FluxOff} ($0.7503$)---a $9.6\times$ escape suppression from the living impedance well alone. In the $L = 12$ \codeid{NEAR} collapse contrast, both conserved arms maintain stiff exteriors (\codeid{FluxOn} $1.323$, \codeid{FluxOff} $1.405$) vs.\ unconstrained \codeid{CliffordCLR} ($5.47\times 10^{-6}$). \emph{Preserved Astra~R2 narrowing:} an independent matched non-conserved log-coordinate ablation weakened the exterior substantially ($0.322$, $0/16$ below $0.05$) without near-total collapse, so we narrow the anti-collapse finding strictly to \textbf{shared exterior survival under the conserved dynamics} rather than attributing near-total collapse exclusively to removing conservation alone.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Confirmatory scorecard for \codeid{EXP-LP-109 R2} ($n = 16$ blocks, \codeid{ns = 0x214D}, $0$ clips, locked receipt \codeid{ea5bc5676ee7}). All 37/37 primary component subtests clear $16/16$ ($p_{\mathrm{Holm}} = 6.10\times 10^{-5}$); two secondary $3/4$ grazes (\codeid{G5/G6}) and Astra~R2 narrowings are preserved.}
+\label{tab:109}
+\scriptsize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{} c >{\raggedright\arraybackslash}p{4.3cm} c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Hyp.} & \textbf{Observable} & \textbf{Wins} & \textbf{Living FluxOn} & \textbf{Matched Control} & \textbf{Caveat / Scope Qualification} \\
+\midrule
+$H_1$ & Fixed-scale Cahn--Hilliard $\mathrm{std}(K)$ & $16/16$ & $0.768$ ($L=16$: $0.774$) & Smooth $0.084$ & Budget drift $\le 6.4\times 10^{-15}$, $0$ clips \\
+$H_2$ & Massless $1/r$ $R^2$ ($L=12/16/24$) & $16/16$ & $0.99969 / 0.99984 / 0.99995$ & \codeid{FluxOff} $0.858 / 0.815 / 0.765$ & $L=36+$ open; \codeid{G5/G6} $3/4$ grazes ($0.9753$, $0.9346$) \\
+$H_3$ & $L=32$ horizon $r_H$, $T_{\mathrm{out}}$, $T_{\mathrm{in}}^{\max}$ & $16/16$ & $r_H=4.69$, $0.071$, $0.368$ & Frz $0.530$, Off $0.519$ ($r_H=0$) & Prescribed inflow; instant.\ comoving norm ($1.29\times$ fixed-$E_0$) \\
+$H_4$ & $v=0$ core retention; ext.\ survival & $16/16$ & $92.2\%$; $1.323$ & Frz/Off $25.0\%$; Unc $5.5\times 10^{-6}$ & Narrowed: shared conserved survival (log-coord $0.322$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Linearized Fluid Spin-2 Gravity, Dynamical PPN \texorpdfstring{$\gamma = +1$}{gamma = +1}, and LIGO Analogue}
+\label{sec:fluid_spin2}
+% ==============================================================================
+
+Sections~\ref{sec:bowls_refraction}--\ref{sec:massless_horizon} established scalar living gravity ($\Psi = 0$, $\gamma_{\mathrm{PPN}} = 0$), which reproduces Newtonian attraction, WEP, protected massless $1/r$ reach, and acoustic horizons, yet yields only half of General Relativity's relativistic light deflection and Shapiro time delay ($1 + \gamma = 1$ vs.\ $2$) and lacks transverse-traceless spin-2 tensor waves ($h_+, h_\times$). As certified in Module~110 (Theorem~\ref{thm:mod110}), restoring full relativistic PPN $\gamma = +1$ requires two ingredients: (i)~removing solid-lattice shear rigidity via fluid remeshing so that $m_1^2 = m_2^2 = 0$ evades the vDVZ discontinuity ($\gamma_{\mathrm{vDVZ}} = 1/2$)~\cite{vanDamVeltman1970,Zakharov1970}, and (ii)~coupling optical propagation to both temporal ($\Phi$) and spatial ($\Psi$) metric curvature via the 6-NNN FCC ADM directional bond conductance $J_m = 1 - 2\Psi - h_m$.
+
+\codeid{EXP-LP-110 R2b} (Target~3A, virgin namespace \codeid{0x215C}, pre-run clean commit \codeid{aaac035ede}, locked commit \codeid{9491d4871}, runtime $73.8\,\mathrm{s}$, 192 unique Philox keys, \codeid{8/8 AUDIT\_PASS}, exact replay \codeid{0.0}, 55-digit mpmath error $\le 2.88\times 10^{-56}$, receipt SHA-256 \codeid{ec8bb94eb9a9}; archived R1 \codeid{f612f24fc5f3}, R2a \codeid{46f9feb63fcb}) verifies all four coupled fluid-EFT + live-bath hypotheses on $16/16$ blocks ($p_{\mathrm{Holm}} = 6.1035\times 10^{-5}$; Fig.~\ref{fig:fluid_spin2} and Table~\ref{tab:110}), while explicitly isolating causal roles via built-in \codeid{Static-Bath} ($\dot{K} = 0$) ablations.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig04_fluid_spin2_ppn_and_ligo.png}
+  \caption{\codeid{EXP-LP-110 R2b} (\codeid{8/8 AUDIT\_PASS}): Coupled fluid-EFT spin-2 dispersion, dynamical PPN $\gamma = +1$, stationary living Planck-stiffness breathing, and 3D LIGO optical transport analogue. \textbf{(A)}~Gapless fluid spin-2 light cone ($v_p/c = v_g/c = 1.00000$, $m_g^2 \le 5.6\times 10^{-15}$) vs.\ rigid FCC solid shear gap ($m_g^2 = 0.2472$, $v_g/c = 0.7476$). \textbf{(B)}~$L = 32$ 6-NNN FCC ADM optical deflection $R_{\mathrm{angle}}$ ($2.041\times$ Fluid GR vs.\ $1.531\times$ vDVZ vs.\ $1.00\times$ Scalar) and common fixed-receiver ($cx = +4.0$) Shapiro arrival delay $R_{\mathrm{Shap}}$ ($1.960\times$ vs.\ $1.497\times$ vs.\ $1.00\times$), with yellow \codeid{Static-Bath} causal-isolation diamonds ($0.03\text{--}0.20\%$ agreement). \textbf{(C)}~Stationary living Planck stiffness $F_{\mathrm{Bessel}}(K)$ stepping down ($1.573 \to 1.277 \to 0.913$) and amplifying radiated strain ($1.00\times \to 1.232\times \to 1.724\times$), plus pre-echo first-pass arrival time ($t_{\mathrm{fluid}} = t_{\mathrm{light}} = 12.645$ vs.\ $t_{\mathrm{solid}} = 13.005$). \textbf{(D)}~3D one-way directional LIGO optical transport ($h_+ = +0.4234$, $h_\times = +0.3287$, mirror $-h_+ = -0.4234$) vs.\ exact Scalar and Zero-Metric nulls ($\le 4.0\times 10^{-14}$).}
+  \label{fig:fluid_spin2}
+\end{figure}
+
+\subsection{Dispersion (\texorpdfstring{$H_1$}{H1}), Dynamical PPN \texorpdfstring{$\gamma = +1$}{gamma = +1} (\texorpdfstring{$H_2$}{H2}), Planck Breathing (\texorpdfstring{$H_3$}{H3}), and LIGO Analogue (\texorpdfstring{$H_4$}{H4})}
+\label{subsec:exp110_results}
+
+\begin{enumerate}
+  \item \textbf{Rigid solid shear gap vs.\ gapless fluid light cone ($H_1$ PASS, $16/16$):} Applying static shear $\varepsilon = 0.08$ to a rigid FCC star incurs $\Delta E_{h_+} = 9.927\times 10^{-3}$ and $\Delta E_{h_\times} = 2.934\times 10^{-2}$ (matching Module~47's exact $32/64\,J_0\varepsilon^2$ lower bounds and producing a shear-derived mass gap $m_{\mathrm{solid}}^2 = 0.2479$), whereas analytic remeshing eliminates static shear to $\le 2.22\times 10^{-16}$. Synchronized live-bath spin-2 dispersion locks onto the exact light cone ($v_p/c = 1.00000$, $v_g/c = 1.00000$, $\mathrm{gap}^2 \le 5.57\times 10^{-15}$), while the shear-derived solid is gapped ($\mathrm{gap}^2 = 0.2472$, $v_p/c = 1.6211$, $v_g/c = 0.7476$; Fig.~\ref{fig:fluid_spin2}A).
+  \item \textbf{Dynamical PPN $\gamma = +1$ vs.\ vDVZ and Scalar ($H_2$ PASS, $16/16$):} Zero-initial-condition real-space \codeid{BiCGSTAB} relaxation ($\max\text{res} = 5.49\times 10^{-12}$) converges to exact field ratios $\gamma_{\mathrm{field}} = 0.000000$ (Scalar), $0.500000$ (vDVZ, $m = 0.015$), and $1.000000$ (Fluid GR). Propagating $L = 32$ 6-NNN FCC ADM optical wavepackets launched at $x = -6.0$ past closest approach to common source-centered coordinate $cx \approx +5.49$ (work error $\le 8.50\times 10^{-5}$, $\Delta t/2$ relative diff $1.88\times 10^{-6}$ in angle and $2.81\times 10^{-5}$ in Shapiro) yields \textbf{true outgoing deflection angle} $R_{\mathrm{angle}} = 2.0407 \pm 0.0038$ (Fluid GR) vs.\ $1.5307$ (vDVZ) vs.\ $1.000$ (Scalar), and \textbf{common fixed-receiver ($cx = +4.0$) Shapiro arrival-time delay} $R_{\mathrm{Shap}} = 1.9604 \pm 0.0004$ vs.\ $1.4969$ vs.\ $1.000$ (Fig.~\ref{fig:fluid_spin2}B). Non-relativistic massive free-fall obeys the classic vDVZ enhancement $a_{\mathrm{vDVZ}}/a_{\mathrm{Fluid}} = 1.315$ ($\approx 4/3$) while Fluid/Scalar remains $1.015 \approx 1$, and anti-well sign reversals pass $16/16$.
+  \item \textbf{Pre-echo 3D spin-2 radiation, $P_{TT}$ extraction, and living Planck breathing ($H_3$ PASS, $16/16$):} On $L = 24$ ($T = 15.075$, strictly pre-echo), first-pass interior fluid gravitational-wave peaks arrive simultaneously with light ($t_{\mathrm{fluid}} = t_{\mathrm{light}} = 12.645$) while the gapped solid lags ($t_{\mathrm{solid}} = 13.005$, delay $+0.360$). Applying the Flanagan--Hughes projector $P_{TT}$~\cite{FlanaganHughes2005} to a nonzero-trace source with $60.0\%$ raw non-TT contamination yields $0.0$ TT leakage, $0.0$ $45^\circ$ swap error, and $0.0$ $90^\circ$ inversion error. On the stationary super-fold living 3D XY bath ($K_{\mathrm{init}} = 1.80$, equal 340-epoch warmup, max late drift $1.78\%$, factorial $K_{\mathrm{init}} = 1.35$ vs.\ $1.80$ invariance $1.98\% < 3\%$), thermal softening lowers $F_{\mathrm{Bessel}}(K)$ monotonically from $1.573$ (Local-CLR) $\to 1.277$ (Stiff, $\beta = 1.250$) $\to 0.913$ (Warm, $\beta = 0.7765$), amplifying radiated spin-2 strain by $1.232\times$ (Stiff/Local) and $1.399\times$ (Warm/Stiff; $1.724\times$ total; Fig.~\ref{fig:fluid_spin2}C).
+  \item \textbf{3D one-way directional LIGO optical transport analogue ($H_4$ PASS, $16/16$):} Propagating orthogonal optical beams across a live $\dot{K}_e \neq 0$ bath perturbed by $h_+$ ($0^\circ$) and $h_\times$ ($45^\circ$) tensor waves (work error $\le 2.41\times 10^{-5}$, $\Delta t/2 \le 9.87\times 10^{-4}$; Fig.~\ref{fig:fluid_spin2}D) yields differential arm shifts $+0.4234 \pm 0.0003$ ($h_+$, cross-talk $\le 1.99\times 10^{-14}$), $+0.3287 \pm 0.0002$ ($h_\times$, cross-talk $\le 1.00\times 10^{-13}$), and exact mirror $-0.4234$ ($-h_+$), against exact \codeid{Zero-Metric} ($\le 2.09\times 10^{-14}$) and \codeid{Isotropic Scalar} ($\le 4.00\times 10^{-14}$) nulls.
+\end{enumerate}
+
+\paragraph{Explicit causal-isolation disclosure.}
+Built-in \codeid{Static-Bath} ($\dot{K}_e = 0$) ablations executed directly inside Parts~D2 and~D4 reproduce the optical lensing ratios within $0.20\%$ ($R_{\mathrm{angle}}$: $2.0400$ vs.\ $2.0407$) and $0.03\%$ ($R_{\mathrm{Shap}}$: $1.9605$ vs.\ $1.9604$), and the LIGO differential shifts within $0.07\%$ ($0.4235, 0.3288$). This proves transparently that $\gamma = +1$, $h_+/h_\times$ wave propagation, and directional optical transport arise from the coupled linearized fluid-EFT + ADM equations, whereas the living \codeid{CliffordCLR} bath drives the stationary Planck-stiffness scale $F_{\mathrm{Bessel}}(K)$ in Part~D3. Removing the prescribed fluid-EFT equations and testing genuine microscopic fluid remeshing and Sakharov induction is the exact task of Sections~\ref{sec:micro_fluid_111} and~\ref{sec:closure_112}.
+
+\begin{table}[htbp]
+\centering
+\caption{Confirmatory scorecard for \codeid{EXP-LP-110 R2b} ($n = 16$ blocks, \codeid{ns = 0x215C}, \codeid{8/8 AUDIT\_PASS}, locked receipt \codeid{ec8bb94eb9a9}). All four hypotheses pass $16/16$ ($p_{\mathrm{Holm}} = 6.1035\times 10^{-5}$).}
+\label{tab:110}
+\scriptsize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{} c >{\raggedright\arraybackslash}p{4.3cm} c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Part} & \textbf{Primary Observable} & \textbf{Wins} & \textbf{Fluid / Living} & \textbf{Solid / vDVZ / Null} & \textbf{Causal Isolation \& Convergence} \\
+\midrule
+D1 ($H_1$) & Spin-2 $v_g/c$, gap$^2$ & $16/16$ & $1.00000$, $\le 5.6\times 10^{-15}$ & Solid $0.7476$, $0.2472$ & Remesh $\le 2.2\times 10^{-16}$ vs.\ solid $0.0099/0.0293$ \\
+D2 ($H_2$) & $R_{\mathrm{angle}}$, $R_{\mathrm{Shap}}$ ($cx=+4$) & $16/16$ & $2.0407$, $1.9604$ & vDVZ $1.531, 1.497$; Sc $1.00$ & \codeid{Static-Bath} $0.20\%/0.03\%$; $\Delta t/2 \le 2.8\times 10^{-5}$ \\
+D3 ($H_3$) & $t_{\mathrm{peak}}$; Planck amp $h_W/h_S$ & $16/16$ & $12.645$; $1.399\times$ ($F:0.913$) & Solid $13.005$; Stiff $F:1.277$ & $P_{TT}$ leak $0.0$; $K_{\mathrm{init}}$ inv.\ $1.98\%$ \\
+D4 ($H_4$) & LIGO $h_+$, $h_\times$, $-h_+$ & $16/16$ & $+0.4234, +0.3287, -0.4234$ & Scalar/Zero $\le 4.0\times 10^{-14}$ & \codeid{Static-Bath} $0.07\%$; $\Delta t/2 \le 9.9\times 10^{-4}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Microscopic Living Fluid Remeshing and Dual-Regulator Sakharov Bridge}
+\label{sec:micro_fluid_111}
+% ==============================================================================
+
+To move beyond the prescribed fluid-EFT equations of \codeid{EXP-LP-110}, Target~3B-1 (Module~111 + \codeid{EXP-LP-111 R2}) tests four microscopic links directly: (i)~a genuine 2D periodic Lawson--Delaunay fluid~\cite{Lawson1977} with real $U(1)$ spins, all-pairs excluded-volume repulsion, and active living \codeid{CliffordCLR} ($\dot{K}_e \neq 0$); (ii)~direct evolving living-graph P1 cotangent-FEM heat kernels corroborated by 64 unstructured 3D Poisson--Delaunay meshes and a deterministic 4-channel Sakharov inversion; (iii)~a 2,720-epoch zero-collapse living 3D XY bath driving raw LAPACK Sakharov zero-point $G_{\mathrm{ind}}$ under \emph{both} spatial and proper-time UV regulators; and (iv)~conditional closed-loop 3D ADM optical lensing fed by the extracted $(\gamma_{\mathrm{ind}}, G_{\mathrm{ratio}})$ couplings.
+
+\codeid{EXP-LP-111 R2} (virgin namespace \codeid{0x216A}, pre-run clean commit \codeid{de0171a131}, locked commit \codeid{f08a38491}, runtime $87.8\,\mathrm{s}$, 277 unique keys, exact replay \codeid{0.0}, 55-digit mpmath error $\le 6.22\times 10^{-61}$, receipt SHA-256 \codeid{22a9eef78c93}; archived R1 \codeid{1619880e068f}) clears Holm--Bonferroni significance on all four primary hypotheses ($p_{\mathrm{Holm}} \le 0.010635 < 0.05$; Fig.~\ref{fig:micro_fluid_111} and Tables~\ref{tab:111_e2a}--\ref{tab:111}), while honestly preserving its locked script verdict \codeid{AUDIT\_FAIL} ($8/9$ gates) because preregistered gate \codeid{G4} enforced strict $16/16$ unanimity on $H_1$ whereas $H_1$ scored $13/16$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig05_microscopic_fluid_and_dual_regulator.png}
+  \caption{\codeid{EXP-LP-111 R2} (locked verdict \codeid{AUDIT\_FAIL 8/9} preserved verbatim; $H_1$--$H_4$ Holm $p \le 0.0106$): microscopic 2D/3D fluid remeshing, direct heat-kernel shear suppression, and dual-regulator Sakharov UV sign reversal. \textbf{(A)}~2D periodic Lawson--Delaunay shear stress ($\varepsilon = 0.20$, $n = 16$, 95\% CIs): Frozen Tethered ($+0.812$) $\to$ Living Tethered ($+0.496$) $\to$ Frozen Fluid ($-0.010$) / Living CLR Fluid ($+0.022$, $37.3\times$ cut), with individual blocks overlaid and the three non-unanimous blocks (`3, 5, 6`) marked by red crosses. \textbf{(B)}~Direct evolving E1 living-graph heat-kernel shear distortion ($8.72\times$ cut, $16/16$) and 64 unstructured 3D Poisson--Delaunay meshes ($h_+$: $-0.279 \to -0.008$, $h_\times$: $-0.293 \to +0.006$, $\le 13.6\%$ 95\% bounds), annotated with deterministic E2A $\gamma_{\mathrm{ind}} = 0.99886$ vs.\ cubic-$xy$ ablation $0.287$. \textbf{(C)}~Raw LAPACK Sakharov $G_{\mathrm{ind}}(\mathrm{Warm})/G_{\mathrm{ind}}(\mathrm{Stiff})$ across 16 living 3D XY bath blocks ($2{,}720$-ep zero-collapse verified): fixed spatial cutoff strengthens gravity ($1.0862\times$, $+8.6\%$) while fixed proper-time cutoff reverses sign ($0.9212\times$, $-7.9\%$) against exact $1.0000$ Frozen nulls.}
+  \label{fig:micro_fluid_111}
+\end{figure}
+
+\subsection{2D Living Fluid (\texorpdfstring{$H_1$}{H1}: Preserved \texorpdfstring{$13/16$}{13/16}), Direct Heat Kernel, and Deterministic \codeid{E2A}}
+\label{subsec:exp111_e1_e2}
+
+\begin{itemize}
+  \item \textbf{2D Lawson--Delaunay living fluid ($H_1$: $13/16$, $p_{\mathrm{Holm}} = 0.010635 < 0.05$, non-unanimous \codeid{FAIL} preserved):} Across 16 blocks ($8\times 8$ periodic particles, $\varepsilon = 0.20$, $T_{\mathrm{pos}} = 0.17, A_{\mathrm{rep}} = 0.4, \beta = 3.2$, mean $1{,}306$ Delaunay edge flips per living fluid run, $\max\text{clip} = 0.0345\%$, $\max K_{\mathrm{drift}} = 0.968\%$, $\Delta t/2$ rel.\ diff $9.3\times 10^{-4}$, and \textbf{$0.000\%$ inverted frames} in the Living Fluid arm across all 16 blocks), shear stress drops $37.3\times$ from $+0.8122$ (Frozen Tethered) $\to +0.4962$ (stationary Living Tethered, illustrating Theorem~\ref{thm:mod111}(1)'s Schur softening without vanishing) $\to -0.0100$ (Frozen Fluid) / $+0.0218$ (Living CLR Fluid), while nematic order $Q_K$ drops $80.5\times$ ($+0.2259 \to +0.1073 \to +0.00075$ Frozen Fluid / $+0.00281$ Living Fluid; Fig.~\ref{fig:micro_fluid_111}A). Remeshing rescues average stiffness ($\langle K\rangle: 1.794 \to 1.992$) and $6\%$ bulk compression triggers living self-stiffening ($\Delta K_{\mathrm{bulk}} = +0.1162$, $\Delta P_{\mathrm{bulk}} = +2.306$ vs.\ $0.0$ Frozen Fluid). \emph{Causal attribution and exact misses:} shear relaxation comes principally from topological remeshing (since Frozen Fluid also melts shear), while living \codeid{CliffordCLR} supplies bulk self-stiffening and thermal modulation. Blocks~3 and~6 grazed the $<0.5\%$ tethered-arm triangle-inversion check at $1.17\%$ and $0.75\%$ (down from R1's $100\%$), and block~5 grazed the shear bound at $|\mathrm{sh}_{\mathrm{liv,flu}}| = 0.2046$ vs.\ $0.172$.
+  \item \textbf{Direct evolving heat kernel and 64 unstructured 3D meshes ($H_2$ PASS, $16/16$, $p_{\mathrm{Holm}} = 6.10\times 10^{-5}$):} Evaluating the P1 cotangent-FEM heat kernel $\Tr(e^{-0.5 L_{\mathrm{live}}})$ directly on the evolving E1 living graphs cuts spectral shear distortion $8.72\times$ ($-0.8883$ Living Tethered vs.\ $-0.1019$ Living Fluid, $16/16$, unaffected by omitting the two inverted tethered snapshots). Independently, 64 unstructured 3D periodic Poisson--Delaunay meshes ($N = 200$, $\varepsilon = 0.35$, zero Fourier shortcut) collapse fixed-topology shear for both constant $h_+$ ($-0.2792 \to -0.0083 \pm 0.0148$, 95\% equivalence margin $13.55\% \ll 50\%$) and $h_\times$ ($-0.2934 \to +0.0055 \pm 0.0167$, 95\% margin $13.23\% \ll 50\%$, modulus ratio $1.029$; Fig.~\ref{fig:micro_fluid_111}B).
+  \item \textbf{Deterministic 4-channel Sakharov inversion (\codeid{G2B} PASS) and explicit cubic-$xy$ ablation:} Table~\ref{tab:111_e2a} presents the complete deterministic semi-continuum 3D Peierls-linked \codeid{E2A} extraction ($N = 64$, $u = 0.04, 0.08$, Richardson extrapolated to $u \to 0$). The fluid branch locks $(c_1, c_2, c_3, c_4) = (1.0000, -2.0000, +2.0007, -1.0007)$ and $\gamma_{\mathrm{ind}} = 0.99886$ (diffeomorphism residuals $\le 8.1\times 10^{-9}$, $s_0/h_+ = -4.4\times 10^{-7}$). Crucially, the built-in cubic-$xy$ ablation retains $z$-remeshing+Peierls diffeomorphism invariance ($\mathrm{difL} = -1.1\times 10^{-9}$, $\mathrm{difT} = -1.8\times 10^{-10}$) yet breaks transverse isotropy ($s_0/h_+ = +2.394$, $h_\times/h_+ = -4.739$, $\gamma = 0.287$), proving transparently that E2A's transverse isotropy relied on the prescribed continuum $k_x^2 + k_y^2$ plane---directly motivating the 100\% unstructured 4D $T^4$ Delaunay and 4D discrete Symanzik calculations of Section~\ref{sec:closure_112}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Deterministic 4-channel Sakharov inversion (\codeid{EXP-LP-111 R2}, \codeid{Part E2A}, \codeid{G2B PASS}) contrasting the remeshed fluid branch ($u = 0.04, 0.08$, Richardson $u \to 0$) against the explicit cubic-$xy$ transverse ablation and rigid cubic crystal.}
+\label{tab:111_e2a}
+\scriptsize
+\renewcommand{\arraystretch}{0.89}
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabularx}{\textwidth}{@{} l c c c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{E2A Model Branch} & $s_0/h_+$ & $\mathrm{difL}/h_+$ & $\mathrm{difT}/h_+$ & $\mathrm{conf}/h_+$ & $h_\times/h_+$ & $\gamma_{\mathrm{PPN}}$ & \textbf{Inverted $(c_1, c_2, c_3, c_4)$} \\
+\midrule
+Fluid ($u = 0.08$) & $-4.9\times 10^{-8}$ & $+5.0\times 10^{-9}$ & $+4.6\times 10^{-9}$ & $-4.260$ & $1.00000$ & $0.96443$ & $(1.000, -2.000, +2.022, -1.022)$ \\
+Fluid ($u = 0.04$) & $-4.4\times 10^{-7}$ & $-1.5\times 10^{-9}$ & $+4.1\times 10^{-9}$ & $-4.134$ & $1.00000$ & $0.98112$ & $(1.000, -2.000, +2.011, -1.011)$ \\
+\textbf{Fluid Richardson ($u\to 0$)} & $\to 0$ & $-8.1\times 10^{-9}$ & $+3.6\times 10^{-9}$ & $\mathbf{-4.008}$ & $\mathbf{1.00000}$ & $\mathbf{0.99886}$ & $\mathbf{(1.000, -2.000, +2.001, -1.001)}$ \\
+\midrule
+Ablation (remesh+cubic-$xy$) & $+2.394$ & $-1.1\times 10^{-9}$ & $-1.8\times 10^{-10}$ & $+18.003$ & $-4.739$ & $0.28706$ & $(1.000, -2.000, +0.166, +0.834)$ \\
+Rigid cubic crystal ($u = 0.04$) & $+2.394$ & $+0.863$ & $-4.578$ & $+26.712$ & $-4.739$ & $0.00382$ & $(1.000, -11.156, +14.239, -2.356)$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Dual-Regulator UV Sign Reversal (\texorpdfstring{$H_3$}{H3}) and Conditional ADM Optical Verification (\texorpdfstring{$H_4$}{H4})}
+\label{subsec:exp111_e3_e4}
+
+\begin{itemize}
+  \item \textbf{Dual-regulator Sakharov $G_{\mathrm{ind}}$ sign reversal ($H_3$ PASS, $16/16$, $p_{\mathrm{Holm}} = 6.10\times 10^{-5}$):} A deep super-fold living 3D XY bath ($\beta_{\mathrm{warm}} = 0.850$, $\beta_{\mathrm{stiff}} = 1.500$, $K_{\mathrm{local}} = 2.172 \to K_{\mathrm{stiff}} = 1.942 \to K_{\mathrm{warm}} = 1.646$, 680 epochs + explicit 2,720-epoch verification on blocks $0\text{--}1$ from $K_{\mathrm{init}} = 1.80, 1.35$: \textbf{0 collapses}, $\min K = 1.643$, max drift $0.454\%$, $K_{\mathrm{init}}$ invariance $0.28\%$) drives raw LAPACK zero-point Sakharov $G_{\mathrm{ind}}$ under two UV regularizations (Fig.~\ref{fig:micro_fluid_111}C). Holding a \emph{fixed spatial lattice cutoff} ($a_{\mathrm{phys}} = \mathrm{const}$) yields $G_{\mathrm{ind}} \propto 1/\sqrt{K^*}$, so thermal softening \textbf{strengthens} gravity ($G_W/G_S = 1.0862$, $+8.6\%$; $G_S/G_{\mathrm{loc}} = 1.0576$). Holding a \emph{fixed proper-time/frequency cutoff} ($\tau_{\mathrm{cut}} = \mathrm{const}$ on $K^*(-\Delta)$) yields $G_{\mathrm{ind}} \propto \sqrt{K^*}$, cleanly \textbf{reversing the sign} ($G_W/G_S = 0.9212$, $-7.9\%$; $G_S/G_{\mathrm{loc}} = 0.9454$), both measured against exact $1.000000$ Frozen-Bath nulls. Documenting both UV schemes eliminates hidden regulator assumptions in induced-gravity cosmology.
+  \item \textbf{Conditional closed-loop ADM verification ($H_4$ PASS, $16/16$, $p_{\mathrm{Holm}} = 6.10\times 10^{-5}$):} Feeding $(\gamma_{\mathrm{ind}} = 0.99886, G_W/G_S = 1.0862)$ into prescribed real-space Poisson/ADM optical propagation (two-gate transit $cx = -4 \to +4$, $A = 0.008$, $\sim 3.30\%$ initial finite-packet backward energy, work error $\le 2.75\times 10^{-5}$) yields $R_{\mathrm{angle}} = 2.1173$, $R_{\mathrm{Shap}} = 2.0155$ (weak-source $A/2 = 0.004$: $2.1199 / 1.9509$; $\Delta t/2 \le 1.29\times 10^{-5}$) vs.\ an explicitly labeled \codeid{synthetic\_vdvz\_reference} ($1.5311 / 1.2246$), living thermal amplification $1.0851\times / 1.0970\times$ vs.\ exact $1.000000$ Frozen null, and exact anti-source sign flips.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Confirmatory scorecard for \codeid{EXP-LP-111 R2} ($n = 16$ blocks, \codeid{ns = 0x216A}, receipt \codeid{22a9eef78c93}). Locked verdict \codeid{AUDIT\_FAIL} ($8/9$ gates) is preserved verbatim due to strict $H_1$ unanimity ($13/16$, Holm $p = 0.010635 < 0.05$).}
+\label{tab:111}
+\scriptsize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{} c >{\raggedright\arraybackslash}p{4.3cm} c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Part} & \textbf{Observable} & \textbf{Wins} & \textbf{Living / Remeshed} & \textbf{Control / Ablation} & \textbf{$p_{\mathrm{Holm}}$ \& Disclosure} \\
+\midrule
+E1 ($H_1$) & 2D shear, $Q_K$, $\Delta K_{\mathrm{bulk}}$ & $13/16^*$ & $+0.0218$, $0.0028$, $+0.1162$ & FrozTeth $0.812$; FrozFlu $-0.010, 0$ & $0.01064$ ($^*$non-unanimous: blks 3,5,6) \\
+E2 ($H_2$) & 2D HK; 64 3D Delaunay $h_+/h_\times$ & $16/16$ & $-0.102$; $-0.008/+0.006$ & Fixed $-0.888$; $-0.279/-0.293$ & $6.10\times 10^{-5}$ (95\% margins $13.55\%/13.23\%$) \\
+E2A (\codeid{G2B}) & 4-ch Sakharov $\gamma_{\mathrm{ind}}$ & det. & $0.99886$ $(1,-2,2,-1)$ & Cubic-$xy$ ablation $0.287$ & Isolates $z$-remesh vs.\ continuum $k_x^2+k_y^2$ \\
+E3 ($H_3$) & Dual-reg.\ $G_W/G_S$ (2,720-ep) & $16/16$ & Spatial $1.0862\times$ & Proper-time $0.9212\times$; Frz $1.000$ & $6.10\times 10^{-5}$ (0 collapses, drift $\le 0.45\%$) \\
+E4 ($H_4$) & Cond.\ ADM $R_{\mathrm{angle}}, R_{\mathrm{Shap}}$ & $16/16$ & $2.1173, 2.0155$ ($1.085/1.097\times$) & Synth vDVZ $1.531, 1.225$; Frz $1.00$ & $6.10\times 10^{-5}$ (conditional on E2A/E3) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Microscopic 3D Fluid, 4D Sakharov \texorpdfstring{$\Psi = \Phi$}{Psi = Phi}, Zero-ADM Lensing, and Unimodular \texorpdfstring{$\Lambda$}{Lambda}}
+\label{sec:closure_112}
+% ==============================================================================
+
+\codeid{EXP-LP-111 R2} pinpointed three remaining perturbative/semiclassical gaps: (i)~E1's evolving fluid was 2D rather than 3D; (ii)~E2A relied on a prescribed continuum $k_x^2 + k_y^2$ transverse plane rather than a 100\% discrete 4D operator; and (iii)~E4 propagated optical packets using prescribed ADM equations rather than intrinsic unstructured-mesh wave conductance. Target~3B-2 (Module~112 + \codeid{EXP-LP-112}) closes all three gaps within a coupled multi-module perturbative/semiclassical pipeline while explicitly testing the bosonic cosmological constant no-go and cross-referencing Paper~07B's non-perturbative 4D CDT horizon frontier.
+
+Following Astra~R1 (\codeid{FAIL}) and Astra~R2 (\codeid{CONDITIONAL\_PASS 0 P0 / 1 P1 / 1 P2}), the post-R2 targeted deterministic closure widened the 4D periodic Delaunay halo margin from $0.42 \to 0.70$ (driving max 4-volume relative error across all $96/96$ periodic 4D point clouds to $1.459\times 10^{-16}$) and replaced the F2B omitted-tail bound with the direct positive tail sum ($1.864225978119\times 10^{-15}$, matching an independent 50-digit reference to 13 digits). The final locked confirmatory run (\codeid{ns = 0x217D}, pre-run clean commit \codeid{984dfe6a7b}, locked commit \codeid{27931fadf}, runtime $459.4\,\mathrm{s}$, 400 unique virgin Philox keys, \codeid{11/11 PASS}, \codeid{--verify-only VERIFY OK}, receipt SHA-256 \codeid{f881ef59b1c9}; immutable archives preserved intact: R1 \codeid{219ebf5989a7}, R2 \codeid{584ea2495df1}) passes all 11 gates, starting with \codeid{F0} (\codeid{G2A}), which verifies 19 selected Module~112 algebraic identities at 55 decimal digits ($\max\text{err} = 8.157\times 10^{-56}$; Fig.~\ref{fig:closure_112} and Tables~\ref{tab:112_f2b}--\ref{tab:112}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig06_microscopic_4d_sakharov_and_zero_adm_lensing.png}
+  \caption{\codeid{EXP-LP-112} (final post-R2 closure \codeid{ns = 0x217D}, \codeid{11/11 PASS}, \codeid{VERIFY OK}): 3D living Delaunay fluid, 4D unstructured Delaunay + discrete Symanzik $\Psi = \Phi$, zero-ADM 3D Delaunay wave lensing, and unimodular $\Lambda$ decoupling. \textbf{(A)}~3D periodic BCC living \codeid{CliffordCLR} Delaunay fluid ($N = 54$, 0 inversions, 14-arm factorial): $66.6\%$ Plus and $86.8\%$ Cross shear melting, transparently showing \codeid{LivFlu} $\approx$ \codeid{FrozFlu} ($2s\,p = 0.590/0.947$) while living \codeid{CliffordCLR} supplies $\Delta K_{\mathrm{bulk}} = +0.102$ and $2.66\times$ 3D heat-kernel cut. \textbf{(B)}~100\% discrete 4D Symanzik double continuum extrapolation ($u = 0.32 \to 0.16 \to 0$) locking $\gamma_{\mathrm{PPN}}^{4\mathrm{D}} = 0.98549$, $-H_{\Psi\Psi}/(4 H_{h_+h_+}) = 1.0045$, and $H_{h_\times h_\times}/H_{h_+h_+} = 0.99989$, overlaid with unstructured 4D $T^4$ Delaunay kinetic isotropy ($k_\tau/k_z = 1.0066$, $h_\times/h_+ = 0.9647$). \textbf{(C)}~Zero-ADM intrinsic 3D Delaunay P1-FEM wave lensing ($N = 23{,}000$, coupled from F2B+F3A): $1.097\times$ pure \codeid{Mesh-G} bending, $2.121\times$ \codeid{Mesh-Full} bending ($1.532\times$ Shapiro), and $1.143\times / 1.195\times$ living Warm/Stiff amplification vs.\ exact $0.000$ deviation Frozen-Bath null. \textbf{(D)}~Monotonic UV growth of bare 4D conformal shift ($7.76 > 6.41 > 4.74$) vs.\ exact $0.00$ conditional unimodular $\delta S_\Lambda$.}
+  \label{fig:closure_112}
+\end{figure}
+
+\subsection{3D Living Delaunay Fluid (\texorpdfstring{$F_1 / H_1$}{F1 / H1}) and Explicit Causal Attribution}
+\label{subsec:exp112_f1}
+
+Part~\codeid{F1} simulates a genuine 3D periodic BCC-initialized evolving living \codeid{CliffordCLR} Delaunay fluid ($N = 54$ particles, exact 27-shift skewed-box minimum-image convention, real $U(1)$ spins, active $\dot{K}_e \neq 0$, 14-arm factorial across 16 blocks, $\min d_{\min} = 0.4893$, \textbf{0 inversions across all arms}, mean $721 / 726$ topological flips per Living Fluid run). All four $H_1$ conjunctions clear $16/16$ ($p_{\mathrm{Holm}} = 6.1035\times 10^{-5}$; Fig.~\ref{fig:closure_112}A):
+\begin{itemize}
+  \item 3D \codeid{Plus} shear drops $66.64\%$ from $5.078 \pm 0.059$ (\codeid{LivTeth}; \codeid{FrozTeth} $5.859 \pm 0.050$) to $1.690 \pm 0.049$ (\codeid{LivFlu}), and \codeid{Cross} shear drops $86.77\%$ from $13.039 \pm 0.029$ (\codeid{LivTeth}; \codeid{FrozTeth} $14.524 \pm 0.031$) to $1.722 \pm 0.321$ (\codeid{LivFlu}), accompanied by $77.35\%$ and $84.31\%$ nematic-order reductions.
+  \item Remeshing rescues average stiffness ($\Delta K_{\mathrm{rescue,Plus}} = +0.0832 \pm 0.0052$, lifting $\langle K\rangle: 5.981 \to 6.064$), bulk compression triggers living self-stiffening ($\Delta K_{\mathrm{bulk}} = +0.1020 \pm 0.0005$, $\Delta P_{\mathrm{bulk}} = +2.751 \pm 0.007$ vs.\ max $|\Delta K_{\mathrm{bulk}}^{\mathrm{froz}}| = 1.60\times 10^{-14}$), and the direct 3D living-graph P1 tetrahedral heat-kernel shear distortion drops $2.66\times$ from $0.7338 \pm 0.0264$ (\codeid{LivTeth}) to $0.2762 \pm 0.0070$ (\codeid{LivFlu}, reduction $+0.4576 \pm 0.0272$).
+  \item \textbf{Explicit causal disclosure:} Comparing \codeid{LivFlu} directly against \codeid{FrozFlu} ($1.606 \pm 0.138$ Plus, $1.758 \pm 0.336$ Cross) confirms that 3D shear melting is statistically indistinguishable between living and frozen fluids (two-sided $p = 0.590$ Plus, $p = 0.947$ Cross). Thus \emph{topological fluid motion} drives 3D shear melting, whereas \emph{living \codeid{CliffordCLR}} supplies dynamical $\langle K\rangle$ rescue and bulk compression self-stiffening.
+\end{itemize}
+
+\subsection{4D Unstructured \texorpdfstring{$T^4$}{T4} Delaunay (\texorpdfstring{$F_{2A} / H_2$}{F2A / H2}) and 100\% Discrete 4D Symanzik \texorpdfstring{$\Psi = \Phi$}{Psi = Phi} (\texorpdfstring{$F_{2B} / G_{2B}$}{F2B / G2B})}
+\label{subsec:exp112_f2}
+
+Part~\codeid{F2A} eliminates \codeid{EXP-LP-111}'s continuum $k_x^2 + k_y^2$ transverse plane completely by constructing 96 unstructured 4D periodic $T^4$ Delaunay 4-simplex meshes ($N = 240$ points, halo margin $0.70$, max 4-volume error $1.459\times 10^{-16}$ across all $96/96$ clouds; $H_2$ PASS, $16/16$, $p_{\mathrm{Holm}} = 3.967\times 10^{-4}$; Fig.~\ref{fig:closure_112}B):
+\begin{itemize}
+  \item Separate 4D metric-consistent remeshing suppresses the uniform $k = 0$ shear shift by $98.86\%$ ($s_{0,\mathrm{fix}} = -55.191 \pm 0.224 \to s_{0,\mathrm{rem}} = -0.632 \pm 3.272$, two-sided $p = 0.853$, consistent with zero).
+  \item On the shared fixed 4D operator, matched-amplitude orthogonal-phase-averaged ($\cos + \sin$) $k = 0$-subtracted multi-wavelength spin-2 kinetic probes confirm negative kinetic stiffness ($dk_{k_z1} = -0.3441 \pm 0.0037$), space--time kinetic isotropy (\textbf{$dk_{k_\tau}/dk_{k_z} = 1.0066$}, 95\% CI $[0.989, 1.024]$), polarization isotropy (\textbf{$dk_{h_\times}/dk_{h_+} = 0.9647$}, 95\% CI $[0.940, 0.989]$), and gradient-squared dispersion (\textbf{$n_2/n_1 = 3.0390 > 3\times$}, 95\% CI $[3.023, 3.055]$).
+\end{itemize}
+
+Part~\codeid{F2B} (\codeid{G2B} PASS) then evaluates the full 100\% discrete 4D Symanzik-improved~\cite{Symanzik1983} static Newtonian heat kernel across $N \in \{48, 64, 96\}$ and $u \in \{0.16, 0.32\}$ (direct positive omitted flat tail $1.864225978119\times 10^{-15}$). Table~\ref{tab:112_f2b} documents the full $(N, u)$ grid and double continuum extrapolation ($a \to 0$ then $u \to 0$; Fig.~\ref{fig:closure_112}B), locking all four Module~112 Einstein--Hilbert Hessian targets ($H_{\Phi\Phi}/H_{\Psi\Psi} = +0.00678$, $\gamma_{\mathrm{PPN}}^{4\mathrm{D}} = +0.98549$, $H_{\Psi\Psi}/H_{h_+h_+} = -4.01811$, $H_{h_\times h_\times}/H_{h_+h_+} = +0.99989$) and exporting $\gamma_{\mathrm{ext}} = 0.98549$ directly into Part~\codeid{F3}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 100\% discrete 4D Symanzik lattice grid ($N \in \{48, 64, 96\}$, $u \in \{0.16, 0.32\}$, $\varepsilon = 0.02$, direct positive tail $1.864\times 10^{-15}$) and double continuum extrapolation ($a \to 0$, $u \to 0$) in \codeid{EXP-LP-112} \codeid{Part F2B}.}
+\label{tab:112_f2b}
+\scriptsize
+\renewcommand{\arraystretch}{0.89}
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabularx}{\textwidth}{@{} l c c c c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Lattice / Limit} & $a^2 / u$ & $H_{\Phi\Phi}/H_{\Psi\Psi}$ & $\gamma_{\mathrm{PPN}}^{4\mathrm{D}} = -H_{\Phi\Psi}/H_{\Psi\Psi}$ & $H_{\Psi\Psi}/H_{h_+h_+}$ & $H_{h_\times h_\times}/H_{h_+h_+}$ & \textbf{Convergence Stage} \\
+\midrule
+$N = 48, u = 0.32$ & $0.0535$ & $+0.05334$ & $0.88242$ & $-5.16857$ & $1.02589$ & Coarse grid, larger $u$ \\
+$N = 64, u = 0.32$ & $0.0301$ & $+0.05075$ & $0.89501$ & $-5.04508$ & $1.00823$ & Medium grid, $u = 0.32$ \\
+$N = 96, u = 0.32$ & $0.0134$ & $+0.04974$ & $0.89987$ & $-4.99893$ & $1.00163$ & Fine grid, $u = 0.32$ \\
+$a \to 0$ at $u = 0.32$ & $0$ & $+0.04949$ & $0.90107$ & $-4.98756$ & $1.00001$ & Lattice continuum at $u = 0.32$ \\
+\midrule
+$N = 48, u = 0.16$ & $0.1071$ & $+0.05976$ & $0.80381$ & $-5.95530$ & $1.21812$ & Coarse grid, UV $u = 0.16$ \\
+$N = 64, u = 0.16$ & $0.0602$ & $+0.03969$ & $0.89238$ & $-4.94875$ & $1.06694$ & Medium grid, $u = 0.16$ \\
+$N = 96, u = 0.16$ & $0.0268$ & $+0.03042$ & $0.93322$ & $-4.59092$ & $1.01318$ & Fine grid, $u = 0.16$ \\
+$a \to 0$ at $u = 0.16$ & $0$ & $+0.02814$ & $0.94328$ & $-4.50284$ & $0.99995$ & Lattice continuum at $u = 0.16$ \\
+\midrule
+\textbf{Final ($a \to 0, u \to 0$)} & $\mathbf{0}$ & $\mathbf{+0.00678}$ & $\mathbf{+0.98549}$ & $\mathbf{-4.01811}$ & $\mathbf{+0.99989}$ & \textbf{Exported $\gamma_{\mathrm{ext}} = 0.98549 \to$ F3} \\
+\textit{Module~112 Exact Target} & $0$ & $0.00000$ & $+1.00000$ & $-4.00000$ & $+1.00000$ & Eq.~\eqref{eq:mod112_hessian} Einstein--Hilbert \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Zero-ADM Intrinsic 3D Delaunay Wave Lensing (\texorpdfstring{$F_3 / H_3$}{F3 / H3}) and Unimodular \texorpdfstring{$\Lambda$}{Lambda} (\texorpdfstring{$F_4 / H_4$}{F4 / H4})}
+\label{subsec:exp112_f3_f4}
+
+Part~\codeid{F3} ($H_3, G_3\text{--}G_5$ PASS, $16/16$, $p_{\mathrm{Holm}} = 6.1035\times 10^{-5}$; Fig.~\ref{fig:closure_112}C) removes prescribed ADM metric equations from the wave solver altogether, evolving scalar wavepackets on a Lloyd-relaxed~\cite{Lloyd1982} 3D unstructured Delaunay tetrahedral mesh ($N = 23{,}000$ sites) using strictly the intrinsic scale-invariant P1-FEM conductance of Theorem~\ref{thm:mod112}(2) ($I_i = V_{0,i}$, $w_T = K_T (V_{\mathrm{sm},T}/V_{0,T})^{-1/3} V_T$; regular-BCC Minkowski linear reproduction error $1.58\times 10^{-14}$). \emph{Explicit coupled multi-module disclosure:} while the 3D wave operator itself is strictly zero-ADM, the upstream spatial vertex density $n = e^{-3\Psi}$, potential ratio $A_\Psi = \gamma_{\mathrm{ext}} A_\Phi$ ($\gamma_{\mathrm{ext}} = 0.98549$ from \codeid{F2B}), and thermal amplitude transfer $G_{\mathrm{amp}} = \sqrt{K_S/K_W} = 1.1413 \pm 0.0006$ (from the live 3D XY \codeid{CliffordCLR} bath \codeid{F3A}, $\beta = 0.760$ vs.\ $1.600$, $K_{\mathrm{warm}} = 1.5041$, $K_{\mathrm{stiff}} = 1.9592$, max drift $0.84\%$, Frozen dev $0.0$) couple separate modules rather than co-evolving autonomously on a single \codeid{F1} graph:
+\begin{itemize}
+  \item \textbf{Pure-geometry \codeid{Mesh-G} ($K \equiv 1$):} Spatial vertex clustering alone bends waves inward at $1.0971 \pm 0.0015\times$ the \codeid{K-only} baseline ($\Delta\theta = -7.331\times 10^{-3}$ vs.\ $-6.681\times 10^{-3}$) and generates positive Shapiro delay $+0.00515 \pm 0.00010$ ($0.284\times$ \codeid{K-only}).
+  \item \textbf{Combined \codeid{Mesh-Full} ($\gamma_{\mathrm{ext}} = 0.98549$):} Combining stiffness softening and spatial mesh clustering delivers \textbf{$2.1210 \pm 0.0019\times$} inward bending (odd-part $2.1086\times$) and \textbf{$1.5323 \pm 0.0028\times$} finite-wavepacket Shapiro delay (odd-part $1.1720\times$), verified by anti-source sign reversal ($-0.974 / -0.346$), $A/2$ linearity ($2.017 / 2.016$), and $\Delta t/2$ convergence ($0.16\% / 0.19\%$).
+  \item \textbf{Live thermal amplification vs.\ executed Frozen-Bath optical null:} Living \codeid{Warm/Stiff} amplifies bending by $1.1430 \pm 0.0005\times$ and Shapiro delay by $1.1948 \pm 0.0011\times$, against an executed Frozen-Bath optical null with \textbf{max deviation $0.000\times 10^0$} (exact $1.000000\times$).
+\end{itemize}
+
+Finally, Part~\codeid{F4} ($H_4, G_6$ PASS, $16/16$, $p_{\mathrm{Holm}} = 6.1035\times 10^{-5}$; Fig.~\ref{fig:closure_112}D) empirically verifies the bosonic $\Lambda_{\mathrm{ind}} > 0$ UV-growth no-go on the unstructured 4D $T^4$ Delaunay meshes: bare conformal volume shifts grow monotonically toward the UV ($7.765 \pm 0.009 > 6.406 \pm 0.021 > 4.743 \pm 0.022$ at $t = 0.25, 0.45, 0.65$; bare $\Delta S_\Lambda = 345.1$), whereas enforcing the unimodular fixed-total-4-volume constraint yields exact $\delta S_\Lambda \equiv 0.000$ ($16/16$). We emphasize strictly that unimodular invariance achieves \emph{conditional decoupling} only---not dynamical cancellation of $\Lambda_{\mathrm{ind}}$ or prediction of $\Lambda_{\mathrm{obs}}$. Part~\codeid{F4} (\codeid{G6}) also programmatically cross-references Paper~07B's locked receipt \codeid{exp\_lp078\_results.json} (\codeid{b48f8743e861}): $N_4 = 202{,}626$, $R^2_{\cos^3} = 0.645$, \codeid{max\_spin0\_shift\_err} $= 4.22\times 10^{-15}$, and verdict tag \codeid{HORIZON\_LIMITED\_SHORT\_RANGE\_OR\_TIE}, bridging Paper~07E cleanly back to Paper~07B's non-perturbative frontier.
+
+\begin{table}[htbp]
+\centering
+\caption{Confirmatory scorecard for final post-R2 \codeid{EXP-LP-112} ($n = 16$ blocks, \codeid{ns = 0x217D}, \codeid{11/11 PASS}, \codeid{VERIFY OK}, locked receipt \codeid{f881ef59b1c9}).}
+\label{tab:112}
+\scriptsize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{2.9cm} c >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Part} & \textbf{Observable} & \textbf{Wins} & \textbf{Result (95\% CI)} & \textbf{Null / Target} & \textbf{$p_{\mathrm{Holm}}$ \& Scope Note} \\
+\midrule
+F0 (\codeid{G2A}) & 19 Mod.~112 ids (55 dps) & $19/19$ & $\max\text{err} = 8.16\times 10^{-56}$ & $0$ & Exact formal-numeric match \\
+F1 ($H_1$) & 3D fluid shear; $\Delta K_{\mathrm{bulk}}$; HK & $16/16$ & $-66.6\%/-86.8\%$; $+0.102$; $-62.4\%$ & \codeid{FrozFlu} $p=0.590/0.947$; Frz $1.6\times 10^{-14}$ & $6.10\times 10^{-5}$ (0 inv.; remesh melts shear) \\
+F2A ($H_2$) & 4D $T^4$ remesh; $k_\tau/k_z, h_\times/h_+$ & $16/16$ & $-98.9\%$; $1.0066, 0.9647$; $n_2/n_1=3.039$ & $p=0.853$; target $1.0, 1.0$ & $3.97\times 10^{-4}$ (vol err $1.46\times 10^{-16}$) \\
+F2B (\codeid{G2B}) & Discrete 4D Symanzik & det. & $\gamma_{\mathrm{PPN}}^{4\mathrm{D}}=+0.98549$; $H_{\Psi\Psi}/H_{h_+}=-4.018$ & $+1.000$; $-4.000$; $H_{\Phi\Phi}/H_{\Psi\Psi}=0.0068$ & Direct positive tail $1.864\times 10^{-15}$ \\
+F3 ($H_3$) & Zero-ADM 3D bend; Shap; W/S & $16/16$ & $2.121\times$; $1.532\times$; $1.143/1.195\times$ & Exec.\ Frz dev $= 0.000$; flat $1.58\times 10^{-14}$ & $6.10\times 10^{-5}$ (coupled F2B+F3A, not autonomous) \\
+F4 ($H_4$) & Bare 4D UV $\Delta T_{\mathrm{conf}}$ vs.\ $\delta S_\Lambda$ & $16/16$ & $7.76 > 6.41 > 4.74$ vs.\ $0.00$ & Unimodular $\delta S_\Lambda \equiv 0$ & $6.10\times 10^{-5}$ (cond.\ decoupling; \codeid{078} linked) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Falsification Ledger, Three Preserved Open Frontiers, and Reproducibility}
+\label{sec:discussion}
+% ==============================================================================
+
+\subsection{Synthesis with Companion Paper~07B: Perturbative vs.\ Non-Perturbative Rails}
+\label{subsec:synthesis_07b}
+
+Paper~07E and companion Paper~07B~\cite{Sharpe2026Paper07B} deliberately keep the \emph{perturbative/semiclassical} and \emph{non-perturbative 4D CDT} gravitational rails strictly separate so that evidence on one rail never grants unverified credit to the other. Together, they clarify both the strengths and the exact boundary of living-lattice gravity:
+\begin{itemize}
+  \item On the \textbf{non-perturbative 4D CDT rail (Paper~07B)}, per-link dihedral alignment on $(5,7)$ coordination steers bare couplings autonomously into the $C_{\mathrm{dS}}$ neighborhood through $N_4 \approx 207\mathrm{k}$, yet quenched continuum scaling along Route~\#2 remains an unequilibrated candidate and directional QRC correlations hit a strict combinatorial horizon wall ($R_{\mathrm{dS}}^{\mathrm{QRC}} = 5.27\text{--}5.98 < r_{\mathrm{full}} = 9 + 2R$).
+  \item On the \textbf{perturbative/semiclassical rail (Paper~07E)}, living \codeid{CliffordCLR} + topological fluid remeshing + discrete 4D Sakharov elasticity close the coupled weak-field chain---from localized 3D stiffness bowls, unpinned attraction, and live continuing-CLR WEP universality, through protected massless $1/r$ reach and flux-isolated acoustic horizons, to dynamical PPN $\gamma = +1$, zero-ADM 3D Delaunay lensing, and conditional unimodular $\Lambda$ decoupling---while pinning exactly where multi-module coupling, regulator dependence, and non-perturbative criticality remain open.
+\end{itemize}
+
+\subsection{Complete Negative-Result, Caveat, and Falsification Ledger}
+\label{subsec:falsification_ledger}
+
+Every failed secondary gate, causal-isolation ablation, narrowed scope, and negative result encountered across Rungs~2.11--2.15B-2 is preserved permanently alongside our positive results:
+\begin{enumerate}
+  \item \textbf{Untwisted 5D top-down gauge-coupling matching (\codeid{EXP-LP-100A}--\codeid{106A}, retired):} $0/14$ real-topology untwisted 5D living slabs match $(\sin^2\theta_W, \alpha_s, \alpha_{\mathrm{EM}}^{-1}(0))$ ($B = 999$ phase-shifted look-elsewhere $p_{\mathrm{emp}} = 1.000$); living \codeid{CliffordCLR} turns static half-steps into an even--odd sawtooth. Top-down zero-CODATA $\alpha_{\mathrm{EM}}$ remains open.
+  \item \textbf{Mild far$\to$mid gain step in \codeid{EXP-LP-106B} ($H_1$ non-pass):} Strict 8-component $H_1$ scored $p_{\mathrm{Holm}} = 0.363$ solely on the mild \codeid{far}$\to$\codeid{mid} step ($5/8$), while all individual regimes and \codeid{far}$\to$\codeid{near} passed $8/8$.
+  \item \textbf{Single-chain covariance noise and global fold collapse in \codeid{EXP-LP-107A} (\codeid{G6} \codeid{FAIL}, $7/8$):} Single-chain \codeid{A2} covariance sampling noise drove shell-4 relative error to $42.5\%$ on $L = 12$ \codeid{near} ChA (\codeid{AUDIT\_FAIL 7/8} preserved); deep localized forcing ($h \in [0.008875, 0.009000]$) triggers global absorbing $K \to 0$ box collapse, not a causal horizon.
+  \item \textbf{Narrowed reciprocity scope and secondary \codeid{G5} miss in \codeid{EXP-LP-108 R2} ($7/8$):} $H_2$ certifies approximate reciprocity of parity-preserving antithetic block-averaged work-separated Poynting energy transport (not an independent mechanical impulse/recoil law; unaveraged single realizations satisfy $<0.50$ on $4/16, 6/16$ vs.\ $15/16$ after antithetic averaging). Touching-star \codeid{ChB} lagged \codeid{LocRaw} ($0.836\times$) and weak-field $p_{\mathrm{imb}} = 0.0558$ grazed $<0.05$ (\codeid{G5} \codeid{FAIL} preserved).
+  \item \textbf{Narrowed conservation, prescribed-inflow horizon, $L = 36+$ volume, and secondary grazes in \codeid{EXP-LP-109 R2} ($6/8$):} Fixed-scale conserved-budget dynamics suffer Cahn--Hilliard spinodal coarsening ($H_1$). Anti-collapse is narrowed strictly to shared exterior survival under conserved dynamics (Astra's matched non-conserved log-coordinate ablation weakened the exterior to $0.322$ without total collapse). The $L = 32$ horizon uses an externally prescribed subsonic inflow river and certifies instantaneous-comoving-energy fractional redistribution ($5.16\times$ peak-in/final-out, $2.42\times$ final/final, vs.\ $1.29\times$ fixed-$E_0$ sensitivity due to $4.00\times$ ergoregion energy growth)---not a transmission coefficient, self-consistent inflow, or Hawking emission. Finite-volume $1/r$ is converged through $L = 24$ ($L = 36+$ open), and \codeid{G5} (\codeid{mode2} $b = 0$: $0.9753 < 0.98$) and \codeid{G6} (\codeid{NEAR} $b = 1$: $\min K = 0.9346 < 1.00$) are preserved as honest $3/4$ grazes.
+  \item \textbf{Causal isolation in \codeid{EXP-LP-110 R2b}:} Built-in \codeid{Static-Bath} ($\dot{K} = 0$) ablations match D2/D4 optical ratios within $0.03\text{--}0.20\%$, proving that $\gamma = +1$ and $h_+/h_\times$ propagation come from coupled fluid-EFT + ADM equations while live \codeid{CliffordCLR} supplies the stationary Planck-stiffness scale $F_{\mathrm{Bessel}}(K)$ in D3.
+  \item \textbf{Preserved \codeid{AUDIT\_FAIL} ($8/9$), UV-regulator sign reversal, and cubic-$xy$ ablation in \codeid{EXP-LP-111 R2}:} Strict $H_1$ unanimity failed ($13/16$, blocks `3, 5, 6`, Holm $p = 0.0106 < 0.05$). Raw LAPACK Sakharov $G_{\mathrm{ind}}$ reverses sign between fixed spatial cutoff ($1.0862\times$) and fixed proper-time cutoff ($0.9212\times$). E2A's cubic-$xy$ ablation ($\gamma = 0.287$) isolated the role of continuum $k_x^2 + k_y^2$ transverse dispersion.
+  \item \textbf{Causal attribution and coupled multi-module boundary in \codeid{EXP-LP-112}:} 3D shear melting is statistically indistinguishable between \codeid{LivFlu} and \codeid{FrozFlu} ($p = 0.590 / 0.947$): topological fluid motion melts shear while living \codeid{CliffordCLR} supplies $\langle K\rangle$ rescue and bulk self-stiffening. Part~\codeid{F3}'s zero-ADM wave solver couples $\gamma_{\mathrm{ext}} = 0.98549$ from \codeid{F2B} and live bath $G_{\mathrm{amp}} = 1.1413$ from \codeid{F3A} rather than evolving autonomously on a single \codeid{F1} graph.
+  \item \textbf{Bosonic $\Lambda_{\mathrm{ind}} > 0$ no-go and Paper~07B's non-perturbative horizon wall:} Purely bosonic Sakharov effective actions generate UV-growing $\Lambda_{\mathrm{ind}} > 0$ ($7.76 > 6.41 > 4.74$); unimodular invariance gives conditional decoupling ($\delta S_\Lambda = 0$) only, not dynamical cancellation. Companion \codeid{EXP-LP-078} ($N_4 = 202{,}626$) remains \codeid{HORIZON\_LIMITED\_SHORT\_RANGE\_OR\_TIE}.
+\end{enumerate}
+
+\subsection{Three Preserved Open Frontiers (Target~3C)}
+\label{subsec:open_frontiers}
+
+Closing the coupled perturbative/semiclassical chain sharpens three genuine, falsifiable long-term frontiers pinned as \textbf{Target~3C} (\codeid{Rung 2.16+}):
+\begin{enumerate}
+  \item \textbf{Autonomous single-evolving-graph self-gravitation:} Constructing a single evolving 3D/4D living \codeid{CliffordCLR} Delaunay graph in which localized energy stress dynamically reshapes the \emph{same} fluid mesh's connectivity, vertex density, and stiffnesses to self-consistently yield $\Psi = \Phi$ ($2\times$ light bending) and gapless spin-2 radiation with zero cross-module handoff between \codeid{F1}, \codeid{F2B}, and \codeid{F3}.
+  \item \textbf{Non-perturbative 4D CDT continuum criticality ($N_4 = 256\mathrm{k}\text{--}10^7$) and $1/r^4$ / $1/r^6$ QRC separation:} Directly linking back to Paper~07B~\cite{Sharpe2026Paper07B}, resolving whether $10\times$ longer zero-bias equilibration at $N_4 = 256\mathrm{k}\text{--}512\mathrm{k}$ establishes a genuine second-order $C_b$ continuum limit, and scaling triangulation volume quartically to $N_4 \sim 3\times 10^7\text{--}10^8$ to open a strict 4D outer-support-disjoint window ($r \ge 9 + 2R < R_{\mathrm{dS}}^{\mathrm{QRC}}$) capable of separating power-law graviton tails from exponential decay beyond \codeid{EXP-LP-078}'s horizon wall.
+  \item \textbf{Dynamical origin of the observed cosmological constant $\Lambda_{\mathrm{obs}}$:} Determining whether fermionic--bosonic supertrace structure ($\Str[1] = -62$ in Module~112), living vacuum coherence-capital equilibration, or non-perturbative unimodular boundary dynamics selects the tiny observed cosmological integration constant $\Lambda_{\mathrm{obs}}$ without fine-tuning, going beyond conditional unimodular decoupling and addressing Lorentzian unitarity.
+\end{enumerate}
+
+\subsection{Complete Reproducibility Provenance Index}
+\label{subsec:repro}
+
+All Lean~4 modules (Lean~\texttt{v4.31.0-rc1}), compiled-C99/Python deterministic suites (Philox4x32-10~\cite{Salmon2011Philox}, 10-core Apple Silicon \codeid{arm64}, clean Git \codeid{HEAD} verified before every confirmatory run), locked JSON receipts, immutable pre-remediation archives, and the standalone figure generator (\codeid{papers/07e\_living\_emergent\_gravity/generate\_figures\_07e.py}) reside under repository root \codeid{foundation/} (\url{https://github.com/project-89/Foundation}) with zero absolute local paths. Table~\ref{tab:repro} indexes every locked receipt, archive, namespace, pre-run clean commit, and verified 12-character SHA-256 digest.
+
+\begin{table}[!tbp]
+\centering
+\caption{Complete reproducibility provenance index under \codeid{foundation/}. All JSON receipts carry verified \codeid{.sha256} sidecars matching disk bytes; archived R1/R2 baselines are retained intact for immutable audit custody.}
+\label{tab:repro}
+\scriptsize
+\DeclareRobustCommand{\codeid}[1]{{\scriptsize\normalfont\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+\renewcommand{\arraystretch}{0.83}
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{7.6cm} c c >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Locked Receipt / Archive (\codeid{experiments/lattice\_physics/results/})} & \textbf{Namespace} & \textbf{SHA-256[:12]} & \textbf{Pre-Run Git; Verdict; Runtime} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Primary Locked Confirmatory Receipts (8 suites; all sidecars verified \codeid{OK}; Lean~4 Modules~106--112 indexed in Table~\ref{tab:lean_spine})}} \\
+\codeid{exp\_lp106b\_results.json} & \codeid{0x106bf...} & \codeid{745e9608c1af} & \codeid{9722e9fa73}; \codeid{8/8 AUDIT\_PASS}; $1{,}524\,\mathrm{s}$ \\
+\codeid{exp\_lp107a\_results.json} & \codeid{0x212C} & \codeid{4689fec35e45} & \codeid{abb003bde3}; \codeid{7/8 FAIL} (\codeid{G6}); $1{,}607\,\mathrm{s}$ \\
+\codeid{exp\_lp107b\_results.json} & \codeid{0x212B} & \codeid{165368322cdc} & \codeid{29418269e7}; \codeid{8/8 AUDIT\_PASS}; $107\,\mathrm{s}$ \\
+\codeid{exp\_lp108\_results.json} (R2) & \codeid{0x213B} & \codeid{7f2171782ddc} & \codeid{42038ebce0}; \codeid{7/8 FAIL} (\codeid{G5}); $364\,\mathrm{s}$ \\
+\codeid{exp\_lp109\_results.json} (R2) & \codeid{0x214D} & \codeid{ea5bc5676ee7} & \codeid{598a90baba}; \codeid{6/8} (\codeid{G5/G6}); $801\,\mathrm{s}$ \\
+\codeid{exp\_lp110\_results.json} (R2b) & \codeid{0x215C} & \codeid{ec8bb94eb9a9} & \codeid{aaac035ede}; \codeid{8/8 AUDIT\_PASS}; $74\,\mathrm{s}$ \\
+\codeid{exp\_lp111\_results.json} (R2) & \codeid{0x216A} & \codeid{22a9eef78c93} & \codeid{de0171a131}; \codeid{8/9 FAIL} ($H_1$); $88\,\mathrm{s}$ \\
+\codeid{exp\_lp112\_results.json} (Final post-R2) & \codeid{0x217D} & \codeid{f881ef59b1c9} & \codeid{984dfe6a7b}; \codeid{11/11 PASS}; $459\,\mathrm{s}$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Immutable Archived Custody Baselines \& Cross-Referenced Non-Perturbative Frontier}} \\
+\codeid{exp\_lp108\_results\_r1\_baseline.json} & \codeid{0x213A} & \codeid{12653a4f0bf4} & Archived R1 custody (\codeid{AUDIT\_PASS}) \\
+\codeid{exp\_lp109\_r1\_results.json} / \codeid{exp\_lp109\_r2a\_results.json} & \codeid{0x214A/B} & \codeid{f2a9823f}/\codeid{6cafdb51} & \codeid{18a736f647} / \codeid{73f732b9f1} archived \\
+\codeid{exp\_lp110\_r1\_results.json} / \codeid{exp\_lp110\_r2a\_results.json} & \codeid{0x215A/B} & \codeid{f612f24f}/\codeid{46f9feb6} & \codeid{417fddf568} / \codeid{63a7b87ddc} archived \\
+\codeid{exp\_lp111\_r1\_results.json} & \codeid{0x215D} & \codeid{1619880e068f} & \codeid{4ff4795eab} archived R1 custody \\
+\codeid{exp\_lp112\_r1\_results.json} / \codeid{exp\_lp112\_r2\_results.json} & \codeid{0x217A/B} & \codeid{219ebf59}/\codeid{584ea249} & \codeid{ef423188e5} / \codeid{3c45eebbb2} archived \\
+\codeid{exp\_lp078\_results.json} (Paper~07B frontier) & \codeid{78100+} & \codeid{b48f8743e861} & $N_4=202{,}626$ living CDT; horizon-limited \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+From repository root \codeid{foundation/}, the entire formal spine, verification checks, and figures reproduce directly:
+{\scriptsize
+\begin{verbatim}
+lake --no-cache build Foundation                                              # Verify Lean 4 Mods. 106-112 (0 sorry)
+python3 experiments/lattice_physics/exp_lp112_single_graph_3d_fluid_4d_sakharov_and_intrinsic_lensing.py --verify-only
+python3 papers/07e_living_emergent_gravity/generate_figures_07e.py            # Regenerate Figs. 1-6 from locked JSONs
+\end{verbatim}
+}
+
+\paragraph{Data and code availability.}
+All Lean~4 formal proofs, standalone C99/Python simulation drivers, deterministic JSON receipts and SHA-256 sidecars (Table~\ref{tab:repro}), and the figure generation script are prepared for open archival release at \url{https://github.com/project-89/Foundation} under \codeid{foundation/}. No proprietary datasets were used.
+
+\paragraph{Acknowledgments and AI-assistance disclosure.}
+The author thanks the Project~89 and Green Loom Association community for critical feedback during verification audits. In accordance with APS and IOP editorial policies, large language model assistants were used under author direction for mathematical exploration, Lean~4 proof drafting, numerical simulation code generation, adversarial manuscript auditing, and LaTeX formatting; every formal theorem was independently machine-checked by the Lean~4 kernel, every numerical suite was executed deterministically in standalone C99/Python pipelines with verified SHA-256 receipts, and the author takes full responsibility for the scientific content and conclusions.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
