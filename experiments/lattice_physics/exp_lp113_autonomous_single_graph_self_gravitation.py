@@ -66,6 +66,7 @@ from scipy.optimize import minimize
 from scipy.sparse import coo_matrix, diags
 from scipy.sparse.linalg import cg
 from scipy.spatial import Delaunay
+from scipy.special import i0 as bessel_i0, i1 as bessel_i1
 
 # ==============================================================================================
 # REPOSITORY PATHS & PREREGISTERED CONSTANTS (LOCKED BEFORE CONFIRMATORY RUN)
@@ -80,7 +81,7 @@ RESULTS_SHA = RESULTS_DIR / "exp_lp113_results.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig135_exp_lp113_autonomous_single_graph_self_gravitation.png"
 EXP078_JSON = RESULTS_DIR / "exp_lp078_results.json"
 
-PHILOX_NAMESPACE = 0x218A  # Virgin namespace (EXP-LP-112 used 0x217A..0x217D)
+PHILOX_NAMESPACE = 0x218C  # Virgin R2 confirmatory namespace (R1 used 0x218A; 0x218B used for Block-0 smoke check)
 ALPHA_HOLM = 0.05
 
 # Main unstructured 3D Delaunay fluid geometry (12,672 living oscillator sites)
@@ -89,10 +90,12 @@ MESH_MX, MESH_MY, MESH_MZ = 22, 18, 16
 LLOYD_INIT_ITERS = 3
 JITTER_FRAC = 0.14
 
-# Zero-free-parameter diffusive-flux CliffordCLR on unstructured 3D graph
-SRC_AMP_STIFF = 0.045
+# Zero-free-parameter Module 109 diffusive-flux CliffordCLR on unstructured 3D graph
+# Strictly FIXED physical source mass amplitude & UV gradient stiffness (ZERO thermal source rescaling!):
+#   R_0(K_inf) * L_Del * (delta_gap(K_inf) * I + PV_P1_PHYS * L_Del) u = -s_fixed
+SRC_PHYS_AMP = 0.0054   # Yields u_min ~ -0.075 at K_stiff ~ 1.96 (weak-field linear regime)
 SRC_SIGMA = 1.40
-PV_P1 = 0.15
+PV_P1_PHYS = 0.026      # Yields PV_P1_PHYS / delta_gap(1.96) ~ 0.15
 
 # Autonomous single-graph mechanical vertex relaxation (L-BFGS-B + live 3D Delaunay retriangulation)
 LAM_QUAL = 0.002       # Scale-invariant tet quality regularizer (degree-0 homogeneous: ZERO volume bias!)
@@ -106,7 +109,7 @@ WP_B_IMP = 2.2
 WP_SIG_X = 1.25
 WP_SIG_YZ = 1.35
 WP_K0 = 1.35
-WP_DT = 0.030
+WP_DT = 0.030          # Physical step scaled by 1/sqrt(K_inf) so CFL c*dt/dx and gate travel match across K_inf
 WP_NSTEPS = 520
 WP_GATE_X = 4.0
 WP_SLOPE_XMIN = 2.5
@@ -123,9 +126,9 @@ BATH_WARM_EP = 440
 BATH_MEAS_EP = 200
 BATH_SWEEPS_PER_EP = 4
 
-# Two-body autonomous binding separation
+# Two-body autonomous binding separation (strictly fixed physical source mass per clump)
 TWOBODY_SEP = 4.0
-TWOBODY_AMP = 0.035
+TWOBODY_PHYS_AMP = 0.0042
 
 # ==============================================================================================
 # COMPILED C99 KERNEL: LIVE 3D XY CLIFFORDCLR BATH (PHILOX 4x32-10)
@@ -193,7 +196,7 @@ void run_3d_xy_clr_bath(
             th[i + j] = (u01_from_u32(rnd[j]) - 0.5) * 0.4;
     }
     double K = K_init;
-    double sum_K = 0.0, sum_h1 = 0.0, sum_h2 = 0.0, sum_c = 0.0, sum_dK = 0.0;
+    double mean_K = 0.0, mean_h1 = 0.0, mean_h2 = 0.0, sum_c = 0.0, sum_dK = 0.0;
     int half = n_meas / 2;
     const double TWO_PI = 6.28318530717958647692;
     for (int ep = 0; ep < n_warm + n_meas; ++ep) {
@@ -250,17 +253,17 @@ void run_3d_xy_clr_bath(
         }
         if (ep >= n_warm) {
             int k_m = ep - n_warm;
-            sum_K += K;
-            if (k_m < half) sum_h1 += K;
-            else sum_h2 += K;
+            mean_K += (K - mean_K) / (double)(k_m + 1);
+            if (k_m < half) mean_h1 += (K - mean_h1) / (double)(k_m + 1);
+            else mean_h2 += (K - mean_h2) / (double)(k_m - half + 1);
             sum_c += c_mean;
             sum_dK += fabs(dK);
         }
     }
     free(th);
-    out_stats[0] = sum_K / (double)n_meas;
-    out_stats[1] = sum_h1 / (double)half;
-    out_stats[2] = sum_h2 / (double)(n_meas - half);
+    out_stats[0] = mean_K;
+    out_stats[1] = mean_h1;
+    out_stats[2] = mean_h2;
     out_stats[3] = sum_c / (double)n_meas;
     out_stats[4] = sum_dK / (double)n_meas;
 }
@@ -431,12 +434,20 @@ def run_part_g0_mpmath() -> Dict[str, Any]:
     v_val = (mp.mpf(3) / 2) * u_val
     errs["optical_pot_2Phi"] = float(abs(mp.mpf("0.5") * u_val + (mp.mpf(1) / 3) * v_val - 2 * Phi))
 
-    # 5. Thermal bath amplification ratio invariance & Frozen null
+    # 5. Thermal bath amplification ratio invariance & Frozen null (Sakharov & Module 109 diffusive-flux)
     Kw = mp.mpf("1.50")
     Ks = mp.mpf("1.96")
     A_th = (1 / mp.sqrt(Kw)) / (1 / mp.sqrt(Ks))
     errs["thermal_amp_sqrt"] = float(abs(A_th - mp.sqrt(Ks / Kw)))
     errs["thermal_ratio_inv"] = float(abs((g_coh * (A_th * Phi)) / (A_th * Phi) - g_coh))
+    def _mp_Seff(Kv):
+        r0 = mp.besseli(1, Kv) / mp.besseli(0, Kv)
+        r0p = 1 - r0 / Kv - r0 * r0
+        dgap = (mp.mpf(2) / 6) * (1 - Kv * r0p / r0)
+        return r0 * dgap
+    A_fl = _mp_Seff(Ks) / _mp_Seff(Kw)
+    errs["flux_amp_gt_one"] = 0.0 if A_fl > 1 else 1.0
+    errs["flux_ratio_inv"] = float(abs((g_coh * (A_fl * Phi)) / (A_fl * Phi) - g_coh))
 
     max_err = max(errs.values())
     return {
@@ -451,6 +462,19 @@ def run_part_g0_mpmath() -> Dict[str, Any]:
 # ==============================================================================================
 # SINGLE-GRAPH 3D DELAUNAY ENGINE: DIFFUSIVE-FLUX CLR + AUTONOMOUS L-BFGS-B + ZERO-ADM WAVE SOLVER
 # ==============================================================================================
+
+def bessel_R0(K: float) -> float:
+    return float(bessel_i1(K) / bessel_i0(K))
+
+
+def clr_dgap_and_Seff(K_inf: float, r_e: float = BATH_R_E) -> Tuple[float, float, float]:
+    """Exact Module 109 living CliffordCLR background alignment response R_0(K_inf),
+    local restorative gap delta_gap(K_inf) = (2/r_e)*(1 - K_inf*R_0'(K_inf)/R_0(K_inf)),
+    and IR diffusive-flux stiffness product S_eff(K_inf) = R_0(K_inf) * delta_gap(K_inf)."""
+    r0 = bessel_R0(K_inf)
+    r0p = 1.0 - r0 / K_inf - r0 * r0
+    dgap = (2.0 / r_e) * (1.0 - K_inf * r0p / r0)
+    return r0, dgap, r0 * dgap
 
 def build_initial_3d_fluid(
     rng: np.random.Generator,
@@ -549,12 +573,14 @@ def build_conserved_source(
 def solve_diffusive_flux_clr_on_mesh(
     pts_c: np.ndarray, sim: np.ndarray, vol: np.ndarray, grads: np.ndarray,
     mask_int: np.ndarray, int_idx: np.ndarray, V0_site: float,
-    src_vec: np.ndarray, p1_pv: float = PV_P1,
+    src_vec: np.ndarray, K_inf: float, p1_phys: float = PV_P1_PHYS,
 ) -> Tuple[np.ndarray, float]:
-    """Zero-free-parameter diffusive-flux living CliffordCLR (Module 109) solved DIRECTLY on
-    the unstructured 3D Delaunay graph's own P1-FEM Laplacian L_Del(X):
-      L_ii (I + p1_pv L_ii) u = -src_i  (Dirichlet u = 0 on outer boundary frame).
-    Returns (u_full, quadratic_stiffness_energy_min = -0.5 * <src, -u>)."""
+    """Zero-free-parameter Module 109 diffusive-flux living CliffordCLR solved DIRECTLY on
+    the unstructured 3D Delaunay graph's own P1-FEM Laplacian L_Del(X) at background bath
+    equilibrium K_inf (strictly FIXED physical source mass src_vec, ZERO source rescaling!):
+      R_0(K_inf) * L_ii * (delta_gap(K_inf) * I + p1_phys * L_ii) u = -src_i
+    (Dirichlet u = 0 on outer boundary frame).
+    Returns (u_full, minimized quadratic stiffness free energy F_field = +0.5 * <src, u>)."""
     N = len(pts_c)
     rows, cols, vals = [], [], []
     for a in range(4):
@@ -567,25 +593,64 @@ def solve_diffusive_flux_clr_on_mesh(
     s_i = src_vec[int_idx]
     if float(np.linalg.norm(s_i)) < 1e-15:
         return np.zeros(N, dtype=np.float64), 0.0
-    M_pv = diags(np.ones(len(int_idx), dtype=np.float64)) + p1_pv * L_ii
+    r0, dgap, _ = clr_dgap_and_Seff(K_inf)
+    M_pv = r0 * (diags(np.full(len(int_idx), dgap, dtype=np.float64)) + p1_phys * L_ii)
     w_i, info1 = cg(M_pv, s_i, rtol=1e-11, maxiter=2000)
     u_i, info2 = cg(L_ii, -w_i, rtol=1e-11, maxiter=3000)
     if info1 != 0 or info2 != 0:
         raise RuntimeError(f"Diffusive-flux CG did not converge: info1={info1}, info2={info2}")
     u_full = np.zeros(N, dtype=np.float64)
     u_full[int_idx] = u_i
-    # Exact minimized quadratic stiffness free energy F_min = +0.5 * <s_i, u_i> (negative for positive s_i, u_i < 0!)
+    # Exact minimized quadratic stiffness free energy F_field = +0.5 * <s_i, u_i> (< 0 for positive s_i, u_i < 0!)
     F_min = 0.5 * float(np.dot(s_i, u_i))
     return u_full, F_min
 
 
+def eval_cell_and_qual_energy(
+    pts_c: np.ndarray, K_site: np.ndarray, int_idx: np.ndarray, V0_site: float,
+    K_inf: float, mode: str = "coh", lam_q: float = LAM_QUAL,
+) -> Tuple[float, float]:
+    """Evaluate exact mechanical cell free energy E_cell(X; K) and scale-invariant tetrahedral
+    quality energy E_qual(X) on the current 3D Delaunay triangulation (for complete variational
+    coupled two-body binding energy E_tot = F_field + E_cell + E_qual)."""
+    sim, vol, _, V_site, _ = triangulate_3d(pts_c)
+    rv = V0_site / V_site
+    krel = K_site / K_inf
+    if mode == "coh":
+        e_cell = V0_site * (0.6 * krel * (rv ** (5.0 / 3.0)) - rv)
+    elif mode == "rep_casimir":
+        e_cell = V0_site * (3.0 * krel * (rv ** (1.0 / 3.0)) + V_site / V0_site)
+    elif mode == "rep_kinetic":
+        e_cell = V0_site * (1.5 * krel * (rv ** (2.0 / 3.0)) + V_site / V0_site)
+    else:
+        raise ValueError(mode)
+    E_cell = float(np.sum(e_cell[int_idx]))
+    E_qual = 0.0
+    if lam_q > 0.0:
+        c_reg = 6.0 * math.sqrt(2.0)
+        e01 = pts_c[sim[:, 1]] - pts_c[sim[:, 0]]
+        e02 = pts_c[sim[:, 2]] - pts_c[sim[:, 0]]
+        e03 = pts_c[sim[:, 3]] - pts_c[sim[:, 0]]
+        e12 = pts_c[sim[:, 2]] - pts_c[sim[:, 1]]
+        e13 = pts_c[sim[:, 3]] - pts_c[sim[:, 1]]
+        e23 = pts_c[sim[:, 3]] - pts_c[sim[:, 2]]
+        S2 = (
+            np.sum(e01 ** 2, 1) + np.sum(e02 ** 2, 1) + np.sum(e03 ** 2, 1)
+            + np.sum(e12 ** 2, 1) + np.sum(e13 ** 2, 1) + np.sum(e23 ** 2, 1)
+        ) / 6.0
+        R = (S2 ** 1.5) / (c_reg * vol)
+        E_qual = float(lam_q * V0_site * np.sum((R - 1.0) ** 2))
+    return E_cell, E_qual
+
+
 def relax_autonomous_mesh(
     pts_init: np.ndarray, K_site: np.ndarray, int_idx: np.ndarray, V0_site: float,
-    mode: str = "coh", lam_q: float = LAM_QUAL, maxiter: int = RELAX_ON_ITERS,
+    K_inf: float = 1.0, mode: str = "coh", lam_q: float = LAM_QUAL, maxiter: int = RELAX_ON_ITERS,
 ) -> Tuple[np.ndarray, int, float, int]:
     """Autonomous single-graph mechanical vertex relaxation under Module 113's cell free energy
-    e_cell(K_i, V_i) + scale-invariant tet quality regularizer (ZERO prescribed metric map!)."""
+    e_cell(K_i, V_i; K_inf) + scale-invariant tet quality regularizer (ZERO prescribed metric map!)."""
     N = len(pts_init)
+    krel = K_site / K_inf
     sim, _, _, _, _ = triangulate_3d(pts_init)
     c_reg = 6.0 * math.sqrt(2.0)
 
@@ -611,16 +676,16 @@ def relax_autonomous_mesh(
         rv = V0_site / V_site
         if mode == "coh":
             # Self-bound cohesive Delta Gamma = 2/3: alpha_r = 5/3, alpha_a = 1 (P_ext = 0)
-            e_cell = V0_site * (0.6 * K_site * (rv ** (5.0 / 3.0)) - rv)
-            dE_dV = (rv ** 2.0) - K_site * (rv ** (8.0 / 3.0))
+            e_cell = V0_site * (0.6 * krel * (rv ** (5.0 / 3.0)) - rv)
+            dE_dV = (rv ** 2.0) - krel * (rv ** (8.0 / 3.0))
         elif mode == "rep_casimir":
             # Purely repulsive Casimir alpha_r = 1/3 under positive P_0
-            e_cell = V0_site * (3.0 * K_site * (rv ** (1.0 / 3.0)) + V_site / V0_site)
-            dE_dV = 1.0 - K_site * (rv ** (4.0 / 3.0))
+            e_cell = V0_site * (3.0 * krel * (rv ** (1.0 / 3.0)) + V_site / V0_site)
+            dE_dV = 1.0 - krel * (rv ** (4.0 / 3.0))
         elif mode == "rep_kinetic":
             # Purely repulsive kinetic alpha_r = 2/3 under positive P_0
-            e_cell = V0_site * (1.5 * K_site * (rv ** (2.0 / 3.0)) + V_site / V0_site)
-            dE_dV = 1.0 - K_site * (rv ** (5.0 / 3.0))
+            e_cell = V0_site * (1.5 * krel * (rv ** (2.0 / 3.0)) + V_site / V0_site)
+            dE_dV = 1.0 - krel * (rv ** (5.0 / 3.0))
         else:
             raise ValueError(mode)
         E_tot = float(np.sum(e_cell[int_idx]))
@@ -668,25 +733,27 @@ def relax_autonomous_mesh(
 def evolve_coupled_single_graph(
     pts_off: np.ndarray, mask_int: np.ndarray, int_idx: np.ndarray, V0_site: float,
     centers_and_amps: List[Tuple[Tuple[float, float, float], float]],
-    mode: str = "coh", n_cycles: int = COUPLED_OUTER_CYCLES,
-) -> Tuple[np.ndarray, np.ndarray, np.ndarray, float, int]:
-    """Full 2-way self-consistent single-graph evolution:
-      (1) live diffusive-flux CliffordCLR on current 3D Delaunay graph -> K(X)
-      (2) autonomous mechanical vertex relaxation under e_cell(K, V) -> X'
-      (3) live 3D Delaunay retriangulation -> repeat."""
+    K_inf: float, mode: str = "coh", n_cycles: int = COUPLED_OUTER_CYCLES,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, float, float, float, int]:
+    """Full 2-way self-consistent single-graph evolution at actual living bath equilibrium K_inf:
+      (1) live Module 109 diffusive-flux CliffordCLR on current 3D Delaunay graph -> K(X) = K_inf * exp(u)
+      (2) autonomous mechanical vertex relaxation under e_cell(K, V; K_inf) -> X'
+      (3) live 3D Delaunay retriangulation -> repeat.
+    Returns (pts_cur, u_f, V_f, F_field, E_cell, E_qual, tot_inv)."""
     pts_cur = pts_off.copy()
     tot_inv = 0
     for _ in range(n_cycles):
         sim_c, vol_c, grads_c, _, _ = triangulate_3d(pts_cur)
         src_c = build_conserved_source(pts_cur, mask_int, V0_site, centers_and_amps)
-        u_c, _ = solve_diffusive_flux_clr_on_mesh(pts_cur, sim_c, vol_c, grads_c, mask_int, int_idx, V0_site, src_c)
-        K_c = np.exp(u_c)
-        pts_cur, _, _, n_inv = relax_autonomous_mesh(pts_cur, K_c, int_idx, V0_site, mode=mode, maxiter=RELAX_ON_ITERS)
+        u_c, _ = solve_diffusive_flux_clr_on_mesh(pts_cur, sim_c, vol_c, grads_c, mask_int, int_idx, V0_site, src_c, K_inf=K_inf)
+        K_c = K_inf * np.exp(u_c)
+        pts_cur, _, _, n_inv = relax_autonomous_mesh(pts_cur, K_c, int_idx, V0_site, K_inf=K_inf, mode=mode, maxiter=RELAX_ON_ITERS)
         tot_inv += n_inv
     sim_f, vol_f, grads_f, V_f, _ = triangulate_3d(pts_cur)
     src_f = build_conserved_source(pts_cur, mask_int, V0_site, centers_and_amps)
-    u_f, F_min = solve_diffusive_flux_clr_on_mesh(pts_cur, sim_f, vol_f, grads_f, mask_int, int_idx, V0_site, src_f)
-    return pts_cur, u_f, V_f, F_min, tot_inv
+    u_f, F_field = solve_diffusive_flux_clr_on_mesh(pts_cur, sim_f, vol_f, grads_f, mask_int, int_idx, V0_site, src_f, K_inf=K_inf)
+    E_cell, E_qual = eval_cell_and_qual_energy(pts_cur, K_inf * np.exp(u_f), int_idx, V0_site, K_inf=K_inf, mode=mode)
+    return pts_cur, u_f, V_f, F_field, E_cell, E_qual, tot_inv
 
 
 def build_zero_adm_wave_ops(
@@ -820,155 +887,210 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
     kfs_m, _, _, _ = run_bath(BATH_BETA_STIFF, 0, ks_m, 100, 60, job["k_bath_fs"])
     g_amp_liv = math.sqrt(ks_m / kw_m)
     g_amp_froz = math.sqrt(kfs_m / kfw_m)
+    _, _, seff_w = clr_dgap_and_Seff(kw_m)
+    _, _, seff_s = clr_dgap_and_Seff(ks_m)
+    _, _, seff_fw = clr_dgap_and_Seff(kfw_m)
+    _, _, seff_fs = clr_dgap_and_Seff(kfs_m)
+    a_flux_liv = seff_s / seff_w
+    a_flux_froz = seff_fs / seff_fw
 
     # 2. Build unstructured 3D fluid mesh for this block
     rng_m = philox_numpy_rng(job["k_mesh"][0], job["k_mesh"][1])
     pts_init, mask_int, int_idx, hull_vol, V0_site = build_initial_3d_fluid(rng_m)
     N = len(pts_init)
-    ones_K = np.ones(N, dtype=np.float64)
+    K_stiff_vec = np.full(N, ks_m, dtype=np.float64)
+    K_warm_vec = np.full(N, kw_m, dtype=np.float64)
+    K_fw_vec = np.full(N, kfw_m, dtype=np.float64)
+    dt_s = WP_DT / math.sqrt(ks_m)
+    dt_w = WP_DT / math.sqrt(kw_m)
+    dt_fw_step = WP_DT / math.sqrt(kfw_m)
 
-    # 3. Equilibrate Source-OFF vacuum for each EoS arm
-    pts_off_coh, _, _, inv_v_coh = relax_autonomous_mesh(pts_init, ones_K, int_idx, V0_site, mode="coh", maxiter=RELAX_VAC_ITERS)
-    pts_off_cas, _, _, inv_v_cas = relax_autonomous_mesh(pts_init, ones_K, int_idx, V0_site, mode="rep_casimir", maxiter=RELAX_VAC_ITERS)
-    pts_off_kin, _, _, inv_v_kin = relax_autonomous_mesh(pts_init, ones_K, int_idx, V0_site, mode="rep_kinetic", maxiter=RELAX_VAC_ITERS)
+    # 3. Equilibrate Source-OFF vacuum for each EoS arm at actual background K_inf = ks_m
+    pts_off_coh, _, _, inv_v_coh = relax_autonomous_mesh(pts_init, K_stiff_vec, int_idx, V0_site, K_inf=ks_m, mode="coh", maxiter=RELAX_VAC_ITERS)
+    pts_off_cas, _, _, inv_v_cas = relax_autonomous_mesh(pts_init, K_stiff_vec, int_idx, V0_site, K_inf=ks_m, mode="rep_casimir", maxiter=RELAX_VAC_ITERS)
+    pts_off_kin, _, _, inv_v_kin = relax_autonomous_mesh(pts_init, K_stiff_vec, int_idx, V0_site, K_inf=ks_m, mode="rep_kinetic", maxiter=RELAX_VAC_ITERS)
 
-    # Reference vacuum operators & background wave frequency on pts_off_coh
+    # Reference vacuum operators & dimensional background wave frequencies on pts_off_coh
     sim_v0, vol_v0, grads_v0, V_off_coh, _ = triangulate_3d(pts_off_coh)
     _, _, _, V_off_cas, _ = triangulate_3d(pts_off_cas)
     _, _, _, V_off_kin, _ = triangulate_3d(pts_off_kin)
 
-    Kf_v0, imf_v0, Kh_v0, imh_v0 = build_zero_adm_wave_ops(pts_off_coh, ones_K, V0_site, build_hop=True)
+    Kf_v0, imf_v0, Kh_v0, imh_v0 = build_zero_adm_wave_ops(pts_off_coh, K_stiff_vec, V0_site, build_hop=True)
     om0_fem = measure_om0(pts_off_coh, Kf_v0, imf_v0)
     om0_hop = measure_om0(pts_off_coh, Kh_v0, imh_v0)
-    dt_hop = WP_DT / (om0_hop / om0_fem)
+    dt_hop = dt_s / (om0_hop / om0_fem)
     nsteps_hop = int(round(WP_NSTEPS * 1.08))
 
     # Flat vacuum propagation (also exact Frozen-Static arm!)
-    dt0_coh, th0_coh, xe0_coh = propagate_packet(pts_off_coh, Kf_v0, imf_v0, om0_fem)
+    dt0_coh, th0_coh, xe0_coh = propagate_packet(pts_off_coh, Kf_v0, imf_v0, om0_fem, dt=dt_s)
     dt0_coh_h, th0_coh_h, _ = propagate_packet(pts_off_coh, Kh_v0, imh_v0, om0_hop, dt=dt_hop, nsteps=nsteps_hop)
 
-    # Living-Fixed-Mesh (stiffness bowl only on pts_off_coh)
-    src_s0 = build_conserved_source(pts_off_coh, mask_int, V0_site, [((0.0, 0.0, 0.0), SRC_AMP_STIFF)])
-    u_konly, _ = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, src_s0)
+    # Living-Fixed-Mesh (stiffness bowl only on pts_off_coh at actual Stiff bath K_inf = ks_m)
+    src_s0 = build_conserved_source(pts_off_coh, mask_int, V0_site, [((0.0, 0.0, 0.0), SRC_PHYS_AMP)])
+    u_konly, _ = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, src_s0, K_inf=ks_m)
     r2_1r_u = fit_1r_r2(pts_off_coh, mask_int, u_konly)
-    Kf_konly, imf_konly, Kh_konly, imh_konly = build_zero_adm_wave_ops(pts_off_coh, np.exp(u_konly), V0_site, build_hop=True)
-    dtk_coh, thk_coh, _ = propagate_packet(pts_off_coh, Kf_konly, imf_konly, om0_fem)
+    Kf_konly, imf_konly, Kh_konly, imh_konly = build_zero_adm_wave_ops(pts_off_coh, ks_m * np.exp(u_konly), V0_site, build_hop=True)
+    dtk_coh, thk_coh, _ = propagate_packet(pts_off_coh, Kf_konly, imf_konly, om0_fem, dt=dt_s)
     dtk_coh_h, thk_coh_h, _ = propagate_packet(pts_off_coh, Kh_konly, imh_konly, om0_hop, dt=dt_hop, nsteps=nsteps_hop)
     dth_konly = thk_coh - th0_coh
     dsh_konly = dtk_coh - dt0_coh
     dth_konly_h = thk_coh_h - th0_coh_h
     dsh_konly_h = dtk_coh_h - dt0_coh_h
 
-    # Arm 1: Autonomous Self-Bound Cohesive (Delta Gamma = 2/3, gamma_th = 1.0)
-    pts_coh, u_coh, V_coh, _, inv_coh = evolve_coupled_single_graph(
-        pts_off_coh, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), SRC_AMP_STIFF)], mode="coh"
+    # Arm 1: Autonomous Self-Bound Cohesive (Delta Gamma = 2/3, gamma_th = 1.0) at Stiff bath K_inf = ks_m
+    pts_coh, u_coh, V_coh, _, _, _, inv_coh = evolve_coupled_single_graph(
+        pts_off_coh, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), SRC_PHYS_AMP)], K_inf=ks_m, mode="coh"
     )
     g_mesh_coh = measure_gamma_mesh(pts_coh, mask_int, u_coh, V_coh, V_off_coh)
     vol_cons_err_coh = abs(float(np.sum(V_coh) - np.sum(V_off_coh))) / float(np.sum(V_off_coh))
     r2_1r_psi_coh = fit_1r_r2(pts_coh, mask_int, (1.0 / 3.0) * np.log(V_coh / V_off_coh))
-    Kf_coh, imf_coh, Kh_coh, imh_coh = build_zero_adm_wave_ops(pts_coh, np.exp(u_coh), V0_site, build_hop=True)
-    dt_coh, th_coh, xe_coh = propagate_packet(pts_coh, Kf_coh, imf_coh, om0_fem)
+    Kf_coh, imf_coh, Kh_coh, imh_coh = build_zero_adm_wave_ops(pts_coh, ks_m * np.exp(u_coh), V0_site, build_hop=True)
+    dt_coh, th_coh, xe_coh = propagate_packet(pts_coh, Kf_coh, imf_coh, om0_fem, dt=dt_s)
     dt_coh_h, th_coh_h, _ = propagate_packet(pts_coh, Kh_coh, imh_coh, om0_hop, dt=dt_hop, nsteps=nsteps_hop)
     dth_coh = th_coh - th0_coh
     dsh_coh = dt_coh - dt0_coh
+    shap_frac_stiff = dsh_coh / dt0_coh
     bend_ratio_coh = dth_coh / dth_konly
     shap_ratio_coh = dsh_coh / dsh_konly
     hop_bend_ratio_coh = (th_coh_h - th0_coh_h) / dth_konly_h
     hop_shap_ratio_coh = (dt_coh_h - dt0_coh_h) / dsh_konly_h
 
     # Arm 2: Autonomous Purely Repulsive Casimir (alpha_r = 1/3, gamma_th = 0.50 < 2/3)
-    Kf_vcas, imf_vcas, _, _ = build_zero_adm_wave_ops(pts_off_cas, ones_K, V0_site, build_hop=False)
-    dt0_cas, th0_cas, _ = propagate_packet(pts_off_cas, Kf_vcas, imf_vcas, om0_fem)
+    Kf_vcas, imf_vcas, _, _ = build_zero_adm_wave_ops(pts_off_cas, K_stiff_vec, V0_site, build_hop=False)
+    dt0_cas, th0_cas, _ = propagate_packet(pts_off_cas, Kf_vcas, imf_vcas, om0_fem, dt=dt_s)
     sim_vcas, vol_vcas, grads_vcas, _, _ = triangulate_3d(pts_off_cas)
-    src_cas0 = build_conserved_source(pts_off_cas, mask_int, V0_site, [((0.0, 0.0, 0.0), SRC_AMP_STIFF)])
-    u_k_cas, _ = solve_diffusive_flux_clr_on_mesh(pts_off_cas, sim_vcas, vol_vcas, grads_vcas, mask_int, int_idx, V0_site, src_cas0)
-    Kf_kcas, imf_kcas, _, _ = build_zero_adm_wave_ops(pts_off_cas, np.exp(u_k_cas), V0_site, build_hop=False)
-    dtk_cas, thk_cas, _ = propagate_packet(pts_off_cas, Kf_kcas, imf_kcas, om0_fem)
-    pts_cas, u_cas, V_cas, _, inv_cas = evolve_coupled_single_graph(
-        pts_off_cas, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), SRC_AMP_STIFF)], mode="rep_casimir"
+    src_cas0 = build_conserved_source(pts_off_cas, mask_int, V0_site, [((0.0, 0.0, 0.0), SRC_PHYS_AMP)])
+    u_k_cas, _ = solve_diffusive_flux_clr_on_mesh(pts_off_cas, sim_vcas, vol_vcas, grads_vcas, mask_int, int_idx, V0_site, src_cas0, K_inf=ks_m)
+    Kf_kcas, imf_kcas, _, _ = build_zero_adm_wave_ops(pts_off_cas, ks_m * np.exp(u_k_cas), V0_site, build_hop=False)
+    dtk_cas, thk_cas, _ = propagate_packet(pts_off_cas, Kf_kcas, imf_kcas, om0_fem, dt=dt_s)
+    pts_cas, u_cas, V_cas, _, _, _, inv_cas = evolve_coupled_single_graph(
+        pts_off_cas, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), SRC_PHYS_AMP)], K_inf=ks_m, mode="rep_casimir"
     )
     g_mesh_cas = measure_gamma_mesh(pts_cas, mask_int, u_cas, V_cas, V_off_cas)
-    Kf_cas, imf_cas, _, _ = build_zero_adm_wave_ops(pts_cas, np.exp(u_cas), V0_site, build_hop=False)
-    dt_cas, th_cas, _ = propagate_packet(pts_cas, Kf_cas, imf_cas, om0_fem)
+    Kf_cas, imf_cas, _, _ = build_zero_adm_wave_ops(pts_cas, ks_m * np.exp(u_cas), V0_site, build_hop=False)
+    dt_cas, th_cas, _ = propagate_packet(pts_cas, Kf_cas, imf_cas, om0_fem, dt=dt_s)
     bend_ratio_cas = (th_cas - th0_cas) / (thk_cas - th0_cas)
     shap_ratio_cas = (dt_cas - dt0_cas) / (dtk_cas - dt0_cas)
 
     # Arm 3: Autonomous Purely Repulsive Kinetic (alpha_r = 2/3, gamma_th = 0.40 < 2/3)
-    Kf_vkin, imf_vkin, _, _ = build_zero_adm_wave_ops(pts_off_kin, ones_K, V0_site, build_hop=False)
-    dt0_kin, th0_kin, _ = propagate_packet(pts_off_kin, Kf_vkin, imf_vkin, om0_fem)
+    Kf_vkin, imf_vkin, _, _ = build_zero_adm_wave_ops(pts_off_kin, K_stiff_vec, V0_site, build_hop=False)
+    dt0_kin, th0_kin, _ = propagate_packet(pts_off_kin, Kf_vkin, imf_vkin, om0_fem, dt=dt_s)
     sim_vkin, vol_vkin, grads_vkin, _, _ = triangulate_3d(pts_off_kin)
-    src_kin0 = build_conserved_source(pts_off_kin, mask_int, V0_site, [((0.0, 0.0, 0.0), SRC_AMP_STIFF)])
-    u_k_kin, _ = solve_diffusive_flux_clr_on_mesh(pts_off_kin, sim_vkin, vol_vkin, grads_vkin, mask_int, int_idx, V0_site, src_kin0)
-    Kf_kkin, imf_kkin, _, _ = build_zero_adm_wave_ops(pts_off_kin, np.exp(u_k_kin), V0_site, build_hop=False)
-    dtk_kin, thk_kin, _ = propagate_packet(pts_off_kin, Kf_kkin, imf_kkin, om0_fem)
-    pts_kin, u_kin, V_kin, _, inv_kin = evolve_coupled_single_graph(
-        pts_off_kin, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), SRC_AMP_STIFF)], mode="rep_kinetic"
+    src_kin0 = build_conserved_source(pts_off_kin, mask_int, V0_site, [((0.0, 0.0, 0.0), SRC_PHYS_AMP)])
+    u_k_kin, _ = solve_diffusive_flux_clr_on_mesh(pts_off_kin, sim_vkin, vol_vkin, grads_vkin, mask_int, int_idx, V0_site, src_kin0, K_inf=ks_m)
+    Kf_kkin, imf_kkin, _, _ = build_zero_adm_wave_ops(pts_off_kin, ks_m * np.exp(u_k_kin), V0_site, build_hop=False)
+    dtk_kin, thk_kin, _ = propagate_packet(pts_off_kin, Kf_kkin, imf_kkin, om0_fem, dt=dt_s)
+    pts_kin, u_kin, V_kin, _, _, _, inv_kin = evolve_coupled_single_graph(
+        pts_off_kin, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), SRC_PHYS_AMP)], K_inf=ks_m, mode="rep_kinetic"
     )
     g_mesh_kin = measure_gamma_mesh(pts_kin, mask_int, u_kin, V_kin, V_off_kin)
-    Kf_kin, imf_kin, _, _ = build_zero_adm_wave_ops(pts_kin, np.exp(u_kin), V0_site, build_hop=False)
-    dt_kin, th_kin, _ = propagate_packet(pts_kin, Kf_kin, imf_kin, om0_fem)
+    Kf_kin, imf_kin, _, _ = build_zero_adm_wave_ops(pts_kin, ks_m * np.exp(u_kin), V0_site, build_hop=False)
+    dt_kin, th_kin, _ = propagate_packet(pts_kin, Kf_kin, imf_kin, om0_fem, dt=dt_s)
     bend_ratio_kin = (th_kin - th0_kin) / (thk_kin - th0_kin)
     shap_ratio_kin = (dt_kin - dt0_kin) / (dtk_kin - dt0_kin)
 
-    # Arm 4 (H2): Living Thermal Bath Warm Re-Evolution vs Executed Frozen-Bath Null (on Cohesive)
-    pts_warm, u_warm, V_warm, _, inv_warm = evolve_coupled_single_graph(
-        pts_off_coh, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), g_amp_liv * SRC_AMP_STIFF)], mode="coh"
+    # Arm 4 (H2): True Intrinsic Fixed-Mass Living Thermal Bath Modulation vs Executed Frozen-Bath Null
+    # Physical source amplitude SRC_PHYS_AMP is 100% FIXED (ZERO source rescaling!); only K_inf changes!
+    Kf_vw, imf_vw, _, _ = build_zero_adm_wave_ops(pts_off_coh, K_warm_vec, V0_site, build_hop=False)
+    om0_fem_w = measure_om0(pts_off_coh, Kf_vw, imf_vw)
+    dt0_warm, th0_warm, _ = propagate_packet(pts_off_coh, Kf_vw, imf_vw, om0_fem_w, dt=dt_w)
+    pts_warm, u_warm, V_warm, _, _, _, inv_warm = evolve_coupled_single_graph(
+        pts_off_coh, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), SRC_PHYS_AMP)], K_inf=kw_m, mode="coh"
     )
     g_mesh_warm = measure_gamma_mesh(pts_warm, mask_int, u_warm, V_warm, V_off_coh)
-    Kf_warm, imf_warm, _, _ = build_zero_adm_wave_ops(pts_warm, np.exp(u_warm), V0_site, build_hop=False)
-    dt_warm, th_warm, _ = propagate_packet(pts_warm, Kf_warm, imf_warm, om0_fem)
-    warm_over_stiff_bend = (th_warm - th0_coh) / dth_coh
-    warm_over_stiff_shap = (dt_warm - dt0_coh) / dsh_coh
+    Kf_warm, imf_warm, _, _ = build_zero_adm_wave_ops(pts_warm, kw_m * np.exp(u_warm), V0_site, build_hop=False)
+    dt_warm, th_warm, _ = propagate_packet(pts_warm, Kf_warm, imf_warm, om0_fem_w, dt=dt_w)
+    warm_over_stiff_bend = (th_warm - th0_warm) / dth_coh
+    shap_frac_warm = (dt_warm - dt0_warm) / dt0_warm
+    warm_over_stiff_shap = shap_frac_warm / shap_frac_stiff
 
-    # Executed Frozen-Bath Warm (literally runs full single-graph loop with actual g_amp_froz!)
-    pts_fw, u_fw, _, _, inv_fw = evolve_coupled_single_graph(
-        pts_off_coh, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), g_amp_froz * SRC_AMP_STIFF)], mode="coh"
+    # Executed Frozen-Bath Warm (literally runs full single-graph loop at K_inf = kfw_m with fixed SRC_PHYS_AMP!)
+    Kf_vfw, imf_vfw, _, _ = build_zero_adm_wave_ops(pts_off_coh, K_fw_vec, V0_site, build_hop=False)
+    om0_fem_fw = measure_om0(pts_off_coh, Kf_vfw, imf_vfw)
+    dt0_fw, th0_fw, _ = propagate_packet(pts_off_coh, Kf_vfw, imf_vfw, om0_fem_fw, dt=dt_fw_step)
+    pts_fw, u_fw, _, _, _, _, inv_fw = evolve_coupled_single_graph(
+        pts_off_coh, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), SRC_PHYS_AMP)], K_inf=kfw_m, mode="coh"
     )
-    Kf_fw, imf_fw, _, _ = build_zero_adm_wave_ops(pts_fw, np.exp(u_fw), V0_site, build_hop=False)
-    dt_fw, th_fw, _ = propagate_packet(pts_fw, Kf_fw, imf_fw, om0_fem)
-    froz_warm_over_stiff_bend = (th_fw - th0_coh) / dth_coh
-    froz_warm_over_stiff_shap = (dt_fw - dt0_coh) / dsh_coh
+    Kf_fw, imf_fw, _, _ = build_zero_adm_wave_ops(pts_fw, kfw_m * np.exp(u_fw), V0_site, build_hop=False)
+    dt_fw, th_fw, _ = propagate_packet(pts_fw, Kf_fw, imf_fw, om0_fem_fw, dt=dt_fw_step)
+    froz_warm_over_stiff_bend = (th_fw - th0_fw) / dth_coh
+    froz_warm_over_stiff_shap = ((dt_fw - dt0_fw) / dt0_fw) / shap_frac_stiff
 
-    # Arm 5 (H4): Anti-Source (-SRC_AMP_STIFF) full autonomous single-graph evolution
-    pts_anti, u_anti, V_anti, _, inv_anti = evolve_coupled_single_graph(
-        pts_off_coh, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), -SRC_AMP_STIFF)], mode="coh"
+    # Arm 5 (H4): Anti-Source (-SRC_PHYS_AMP) full autonomous single-graph evolution at K_inf = ks_m
+    pts_anti, u_anti, V_anti, _, _, _, inv_anti = evolve_coupled_single_graph(
+        pts_off_coh, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), -SRC_PHYS_AMP)], K_inf=ks_m, mode="coh"
     )
     vol_cons_err_anti = abs(float(np.sum(V_anti) - np.sum(V_off_coh))) / float(np.sum(V_off_coh))
-    Kf_anti, imf_anti, _, _ = build_zero_adm_wave_ops(pts_anti, np.exp(u_anti), V0_site, build_hop=False)
-    dt_anti, th_anti, _ = propagate_packet(pts_anti, Kf_anti, imf_anti, om0_fem)
+    Kf_anti, imf_anti, _, _ = build_zero_adm_wave_ops(pts_anti, ks_m * np.exp(u_anti), V0_site, build_hop=False)
+    dt_anti, th_anti, _ = propagate_packet(pts_anti, Kf_anti, imf_anti, om0_fem, dt=dt_s)
     dth_anti = th_anti - th0_coh
     dsh_anti = dt_anti - dt0_coh
     anti_bend_ratio = dth_anti / dth_coh
     anti_shap_ratio = dsh_anti / dsh_coh
 
-    # Arm 6 (H3): Two-Body Autonomous Binding & Midpoint Crowding on the SAME evolving 3D fluid
+    # Arm 6 (H3): Complete 6-State Variational Two-Body Binding & Midpoint Crowding on SAME evolving 3D fluid
+    # Includes F_field + E_cell(X; K) + E_qual(X) referenced to vacuum, with MATCHED isolated -B state for A - B!
     cA = (-0.5 * TWOBODY_SEP, 0.0, 0.0)
     cB = (+0.5 * TWOBODY_SEP, 0.0, 0.0)
-    sA_0 = build_conserved_source(pts_off_coh, mask_int, V0_site, [(cA, TWOBODY_AMP)])
-    sB_0 = build_conserved_source(pts_off_coh, mask_int, V0_site, [(cB, TWOBODY_AMP)])
+    sA_0 = build_conserved_source(pts_off_coh, mask_int, V0_site, [(cA, TWOBODY_PHYS_AMP)])
+    sB_0 = build_conserved_source(pts_off_coh, mask_int, V0_site, [(cB, TWOBODY_PHYS_AMP)])
     # Linearized Schur-complement quadratic check on pts_off_coh (exact reciprocity & sign flip!)
-    _, F_qA = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, sA_0)
-    _, F_qB = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, sB_0)
-    _, F_qAB = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, sA_0 + sB_0)
-    _, F_qBA = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, sB_0 + sA_0)
-    _, F_qAmB = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, sA_0 - sB_0)
+    _, F_qA = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, sA_0, K_inf=ks_m)
+    _, F_qB = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, sB_0, K_inf=ks_m)
+    _, F_qAB = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, sA_0 + sB_0, K_inf=ks_m)
+    _, F_qBA = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, sB_0 + sA_0, K_inf=ks_m)
+    _, F_qAmB = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, sA_0 - sB_0, K_inf=ks_m)
     E_bind_quad_AB = F_qAB - F_qA - F_qB
     E_bind_quad_BA = F_qBA - F_qB - F_qA
     E_bind_quad_AmB = F_qAmB - F_qA - F_qB
-    # Full nonlinear 2-way coupled single-graph two-body evolution (A alone, B alone, A+B, A-B)
-    pts_A, u_A, V_A, F_nlA, inv_2a = evolve_coupled_single_graph(pts_off_coh, mask_int, int_idx, V0_site, [(cA, TWOBODY_AMP)], mode="coh", n_cycles=1)
-    pts_B, u_B, V_B, F_nlB, inv_2b = evolve_coupled_single_graph(pts_off_coh, mask_int, int_idx, V0_site, [(cB, TWOBODY_AMP)], mode="coh", n_cycles=1)
-    pts_AB, u_AB, V_AB, F_nlAB, inv_2ab = evolve_coupled_single_graph(pts_off_coh, mask_int, int_idx, V0_site, [(cA, TWOBODY_AMP), (cB, TWOBODY_AMP)], mode="coh", n_cycles=1)
-    pts_AmB, u_AmB, V_AmB, F_nlAmB, inv_2amb = evolve_coupled_single_graph(pts_off_coh, mask_int, int_idx, V0_site, [(cA, TWOBODY_AMP), (cB, -TWOBODY_AMP)], mode="coh", n_cycles=1)
-    E_bind_nl_AB = F_nlAB - F_nlA - F_nlB
-    E_bind_nl_AmB = F_nlAmB - F_nlA - F_nlB
+
+    # Complete 6-state nonlinear 2-way coupled single-graph two-body evolution (vac, A, +B, -B, A+B, A-B)
+    Ec_vac, Eq_vac = eval_cell_and_qual_energy(pts_off_coh, K_stiff_vec, int_idx, V0_site, K_inf=ks_m, mode="coh")
+    pts_A, _, V_A, F_nlA, Ec_A, Eq_A, inv_2a = evolve_coupled_single_graph(
+        pts_off_coh, mask_int, int_idx, V0_site, [(cA, TWOBODY_PHYS_AMP)], K_inf=ks_m, mode="coh", n_cycles=COUPLED_OUTER_CYCLES
+    )
+    _, _, _, F_nlB, Ec_B, Eq_B, inv_2b = evolve_coupled_single_graph(
+        pts_off_coh, mask_int, int_idx, V0_site, [(cB, TWOBODY_PHYS_AMP)], K_inf=ks_m, mode="coh", n_cycles=COUPLED_OUTER_CYCLES
+    )
+    _, _, _, F_nlmB, Ec_mB, Eq_mB, inv_2mb = evolve_coupled_single_graph(
+        pts_off_coh, mask_int, int_idx, V0_site, [(cB, -TWOBODY_PHYS_AMP)], K_inf=ks_m, mode="coh", n_cycles=COUPLED_OUTER_CYCLES
+    )
+    _, _, V_AB, F_nlAB, Ec_AB, Eq_AB, inv_2ab = evolve_coupled_single_graph(
+        pts_off_coh, mask_int, int_idx, V0_site, [(cA, TWOBODY_PHYS_AMP), (cB, TWOBODY_PHYS_AMP)], K_inf=ks_m, mode="coh", n_cycles=COUPLED_OUTER_CYCLES
+    )
+    _, _, V_AmB, F_nlAmB, Ec_AmB, Eq_AmB, inv_2amb = evolve_coupled_single_graph(
+        pts_off_coh, mask_int, int_idx, V0_site, [(cA, TWOBODY_PHYS_AMP), (cB, -TWOBODY_PHYS_AMP)], K_inf=ks_m, mode="coh", n_cycles=COUPLED_OUTER_CYCLES
+    )
+    dEc_A, dEq_A = Ec_A - Ec_vac, Eq_A - Eq_vac
+    dEc_B, dEq_B = Ec_B - Ec_vac, Eq_B - Eq_vac
+    dEc_mB, dEq_mB = Ec_mB - Ec_vac, Eq_mB - Eq_vac
+    dEc_AB, dEq_AB = Ec_AB - Ec_vac, Eq_AB - Eq_vac
+    dEc_AmB, dEq_AmB = Ec_AmB - Ec_vac, Eq_AmB - Eq_vac
+
+    E_bind_field_AB = F_nlAB - F_nlA - F_nlB
+    E_bind_cell_AB = dEc_AB - dEc_A - dEc_B
+    E_bind_qual_AB = dEq_AB - dEq_A - dEq_B
+    E_bind_tot_AB = (F_nlAB + dEc_AB + dEq_AB) - (F_nlA + dEc_A + dEq_A) - (F_nlB + dEc_B + dEq_B)
+
+    E_bind_field_AmB = F_nlAmB - F_nlA - F_nlmB
+    E_bind_cell_AmB = dEc_AmB - dEc_A - dEc_mB
+    E_bind_qual_AmB = dEq_AmB - dEq_A - dEq_mB
+    E_bind_tot_AmB = (F_nlAmB + dEc_AmB + dEq_AmB) - (F_nlA + dEc_A + dEq_A) - (F_nlmB + dEc_mB + dEq_mB)
+    E_bind_decomp_err = max(
+        abs(E_bind_tot_AB - (E_bind_field_AB + E_bind_cell_AB + E_bind_qual_AB)),
+        abs(E_bind_tot_AmB - (E_bind_field_AmB + E_bind_cell_AmB + E_bind_qual_AmB)),
+    )
+
     # Midpoint crowding (r < 1.5 around origin, midway between A and B!)
     m_mid = mask_int & (np.linalg.norm(pts_off_coh, axis=1) < 1.5)
     dlnV_mid_A = float(np.mean(np.log(V_A[m_mid] / V_off_coh[m_mid])))
     dlnV_mid_AB = float(np.mean(np.log(V_AB[m_mid] / V_off_coh[m_mid])))
     dlnV_mid_AmB = float(np.mean(np.log(V_AmB[m_mid] / V_off_coh[m_mid])))
 
-    tot_inv = inv_v_coh + inv_v_cas + inv_v_kin + inv_coh + inv_cas + inv_kin + inv_warm + inv_fw + inv_anti + inv_2a + inv_2b + inv_2ab + inv_2amb
+    tot_inv = (
+        inv_v_coh + inv_v_cas + inv_v_kin + inv_coh + inv_cas + inv_kin
+        + inv_warm + inv_fw + inv_anti + inv_2a + inv_2b + inv_2mb + inv_2ab + inv_2amb
+    )
 
     res: Dict[str, Any] = {
         "block": b,
@@ -977,6 +1099,7 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
             "K_stiff": ks_m, "K_stiff_drift": abs(ks_h2 - ks_h1) / ks_m,
             "dK_abs_warm": kw_dK, "dK_abs_stiff": ks_dK,
             "G_amp_liv": g_amp_liv, "G_amp_froz": g_amp_froz,
+            "A_flux_liv": a_flux_liv, "A_flux_froz": a_flux_froz,
         },
         "eos": {
             "r2_1r_u": r2_1r_u,
@@ -1008,8 +1131,15 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
             "E_bind_quad_AB": E_bind_quad_AB,
             "E_bind_quad_reciprocity_err": abs(E_bind_quad_AB - E_bind_quad_BA),
             "E_bind_quad_AmB": E_bind_quad_AmB,
-            "E_bind_nl_AB": E_bind_nl_AB,
-            "E_bind_nl_AmB": E_bind_nl_AmB,
+            "E_bind_field_AB": E_bind_field_AB,
+            "E_bind_cell_AB": E_bind_cell_AB,
+            "E_bind_qual_AB": E_bind_qual_AB,
+            "E_bind_tot_AB": E_bind_tot_AB,
+            "E_bind_field_AmB": E_bind_field_AmB,
+            "E_bind_cell_AmB": E_bind_cell_AmB,
+            "E_bind_qual_AmB": E_bind_qual_AmB,
+            "E_bind_tot_AmB": E_bind_tot_AmB,
+            "E_bind_decomp_err": E_bind_decomp_err,
             "dlnV_mid_A": dlnV_mid_A,
             "dlnV_mid_AB": dlnV_mid_AB,
             "dlnV_mid_AmB": dlnV_mid_AmB,
@@ -1024,41 +1154,44 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
         "total_inversions": int(tot_inv),
     }
 
-    # Block 0 deterministic controls: A/2 linearity, dt/2 convergence, uniform isotropic HOP=FEM check
+    # Block 0 deterministic controls: A/2 linearity, odd-symmetrized numerator+denominator, dt/2, uniform HOP=FEM
     if b == 0:
-        pts_half, u_half, _, _, inv_h = evolve_coupled_single_graph(
-            pts_off_coh, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), 0.5 * SRC_AMP_STIFF)], mode="coh"
+        # Anti-source K-only baseline for fully odd-symmetrized bending & Shapiro ratios
+        src_sa = build_conserved_source(pts_off_coh, mask_int, V0_site, [((0.0, 0.0, 0.0), -SRC_PHYS_AMP)])
+        u_konly_anti, _ = solve_diffusive_flux_clr_on_mesh(pts_off_coh, sim_v0, vol_v0, grads_v0, mask_int, int_idx, V0_site, src_sa, K_inf=ks_m)
+        Kf_ka, imf_ka, _, _ = build_zero_adm_wave_ops(pts_off_coh, ks_m * np.exp(u_konly_anti), V0_site, build_hop=False)
+        dtka, thka, _ = propagate_packet(pts_off_coh, Kf_ka, imf_ka, om0_fem, dt=dt_s)
+        dth_konly_anti = thka - th0_coh
+        dsh_konly_anti = dtka - dt0_coh
+
+        pts_half, u_half, _, _, _, _, inv_h = evolve_coupled_single_graph(
+            pts_off_coh, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), 0.5 * SRC_PHYS_AMP)], K_inf=ks_m, mode="coh"
         )
-        Kf_h, imf_h, _, _ = build_zero_adm_wave_ops(pts_half, np.exp(u_half), V0_site, build_hop=False)
-        dt_h, th_h, _ = propagate_packet(pts_half, Kf_h, imf_h, om0_fem)
+        Kf_h, imf_h, _, _ = build_zero_adm_wave_ops(pts_half, ks_m * np.exp(u_half), V0_site, build_hop=False)
+        dt_h, th_h, _ = propagate_packet(pts_half, Kf_h, imf_h, om0_fem, dt=dt_s)
         odd_dth_full = 0.5 * (dth_coh - dth_anti)
         odd_dsh_full = 0.5 * (dsh_coh - dsh_anti)
-        pts_ahalf, u_ahalf, _, _, _ = evolve_coupled_single_graph(
-            pts_off_coh, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), -0.5 * SRC_AMP_STIFF)], mode="coh"
+        odd_dth_konly = 0.5 * (dth_konly - dth_konly_anti)
+        odd_dsh_konly = 0.5 * (dsh_konly - dsh_konly_anti)
+        pts_ahalf, u_ahalf, _, _, _, _, _ = evolve_coupled_single_graph(
+            pts_off_coh, mask_int, int_idx, V0_site, [((0.0, 0.0, 0.0), -0.5 * SRC_PHYS_AMP)], K_inf=ks_m, mode="coh"
         )
-        Kf_ah, imf_ah, _, _ = build_zero_adm_wave_ops(pts_ahalf, np.exp(u_ahalf), V0_site, build_hop=False)
-        dt_ah, th_ah, _ = propagate_packet(pts_ahalf, Kf_ah, imf_ah, om0_fem)
+        Kf_ah, imf_ah, _, _ = build_zero_adm_wave_ops(pts_ahalf, ks_m * np.exp(u_ahalf), V0_site, build_hop=False)
+        dt_ah, th_ah, _ = propagate_packet(pts_ahalf, Kf_ah, imf_ah, om0_fem, dt=dt_s)
         odd_dth_half = 0.5 * ((th_h - th0_coh) - (th_ah - th0_coh))
         odd_dsh_half = 0.5 * ((dt_h - dt0_coh) - (dt_ah - dt0_coh))
 
         # dt/2 convergence
-        dt0_dt2, th0_dt2, _ = propagate_packet(pts_off_coh, Kf_v0, imf_v0, om0_fem, dt=0.5 * WP_DT, nsteps=2 * WP_NSTEPS)
-        dt1_dt2, th1_dt2, _ = propagate_packet(pts_coh, Kf_coh, imf_coh, om0_fem, dt=0.5 * WP_DT, nsteps=2 * WP_NSTEPS)
+        dt0_dt2, th0_dt2, _ = propagate_packet(pts_off_coh, Kf_v0, imf_v0, om0_fem, dt=0.5 * dt_s, nsteps=2 * WP_NSTEPS)
+        dt1_dt2, th1_dt2, _ = propagate_packet(pts_coh, Kf_coh, imf_coh, om0_fem, dt=0.5 * dt_s, nsteps=2 * WP_NSTEPS)
         dt2_dth_err = abs((th1_dt2 - th0_dt2) - dth_coh) / max(abs(dth_coh), 1e-12)
         dt2_dsh_err = abs((dt1_dt2 - dt0_dt2) - dsh_coh) / max(abs(dsh_coh), 1e-12)
 
         # Uniform isotropic dilation check: pure topological HOP c^2(s)/c^2(1) == s^2 (Module 113 Part 2A!)
         hop_iso_errs = {}
-        om_hop_ref = measure_om0(pts_off_coh, Kh_v0, imh_v0)
         for s_val in [0.85, 0.92, 1.08]:
             pts_sc = pts_off_coh * s_val
-            # Under uniform scaling of vertices, topology is IDENTICAL; wave vector k_sc = WP_K0 / s_val has same phase!
-            # Measure c_hop^2(s) at fixed physical k = WP_K0 (so phase = exp(i k x_sc) = exp(i (k s) x_0))!
             int_sc = (np.abs(pts_sc[:, 0]) < 6.0 * s_val) & (np.abs(pts_sc[:, 1]) < 5.0 * s_val) & (np.abs(pts_sc[:, 2]) < 4.0 * s_val)
-            pw_sc = np.exp(1j * WP_K0 * pts_sc[:, 0])
-            om_sc = math.sqrt(float(np.real(np.vdot(pw_sc[int_sc], (imh_v0 * (Kh_v0 @ pw_sc))[int_sc]) / np.vdot(pw_sc[int_sc], pw_sc[int_sc]))))
-            # In long-wavelength continuum limit, (om_sc / om_hop_ref)^2 -> s_val^2!
-            # Check at small k = 0.20 to avoid lattice dispersion O((k a)^2):
             k_lw = 0.20
             pw0 = np.exp(1j * k_lw * pts_off_coh[:, 0])
             pw1 = np.exp(1j * k_lw * pts_sc[:, 0])
@@ -1072,6 +1205,8 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
             "half_amp_odd_dsh_linearity": float(odd_dsh_full / odd_dsh_half),
             "odd_bend_ratio_coh": float(odd_dth_full / dth_konly),
             "odd_shap_ratio_coh": float(odd_dsh_full / dsh_konly),
+            "odd_bend_ratio_both": float(odd_dth_full / odd_dth_konly),
+            "odd_shap_ratio_both": float(odd_dsh_full / odd_dsh_konly),
             "dt2_dth_rel_err": float(dt2_dth_err),
             "dt2_dsh_rel_err": float(dt2_dsh_err),
             "uniform_iso_hop_s2_rel_errs": hop_iso_errs,
@@ -1082,31 +1217,32 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
 
 
 # ==============================================================================================
-# RESOLUTION SCALING CHECK (G5: N_coarse = 8,960 -> N_main = 12,672 -> N_fine = 17,280)
+# RESOLUTION STABILITY CHECK (G5: N_coarse = 8,960 -> N_main = 12,672 -> N_fine = 17,280)
 # ==============================================================================================
 
-def run_resolution_scaling(seed_reg: SeedRegistry) -> Dict[str, Any]:
+def run_resolution_scaling(seed_reg: SeedRegistry, K_inf_ref: float = 1.96) -> Dict[str, Any]:
     rows = []
+    dt_ref = WP_DT / math.sqrt(K_inf_ref)
     for tag, (mx, my, mz) in [("coarse", (20, 16, 14)), ("main", (22, 18, 16)), ("fine", (24, 20, 18))]:
         k0, k1 = seed_reg.alloc(5, 0, len(rows))
         rng = philox_numpy_rng(k0, k1)
         pts0, mask_int, int_idx, _, V0 = build_initial_3d_fluid(rng, MESH_LX, MESH_LY, MESH_LZ, mx, my, mz)
-        ones_K = np.ones(len(pts0), dtype=np.float64)
-        pts_off, _, _, inv0 = relax_autonomous_mesh(pts0, ones_K, int_idx, V0, mode="coh", maxiter=RELAX_VAC_ITERS)
+        K_ref_vec = np.full(len(pts0), K_inf_ref, dtype=np.float64)
+        pts_off, _, _, inv0 = relax_autonomous_mesh(pts0, K_ref_vec, int_idx, V0, K_inf=K_inf_ref, mode="coh", maxiter=RELAX_VAC_ITERS)
         sim0, vol0, grads0, V_off, _ = triangulate_3d(pts_off)
-        Kf0, imf0, _, _ = build_zero_adm_wave_ops(pts_off, ones_K, V0, build_hop=False)
+        Kf0, imf0, _, _ = build_zero_adm_wave_ops(pts_off, K_ref_vec, V0, build_hop=False)
         om0 = measure_om0(pts_off, Kf0, imf0)
-        dt0, th0, _ = propagate_packet(pts_off, Kf0, imf0, om0)
-        src0 = build_conserved_source(pts_off, mask_int, V0, [((0.0, 0.0, 0.0), SRC_AMP_STIFF)])
-        uk, _ = solve_diffusive_flux_clr_on_mesh(pts_off, sim0, vol0, grads0, mask_int, int_idx, V0, src0)
-        Kfk, imfk, _, _ = build_zero_adm_wave_ops(pts_off, np.exp(uk), V0, build_hop=False)
-        dtk, thk, _ = propagate_packet(pts_off, Kfk, imfk, om0)
-        pts_on, u_on, V_on, _, inv1 = evolve_coupled_single_graph(
-            pts_off, mask_int, int_idx, V0, [((0.0, 0.0, 0.0), SRC_AMP_STIFF)], mode="coh"
+        dt0, th0, _ = propagate_packet(pts_off, Kf0, imf0, om0, dt=dt_ref)
+        src0 = build_conserved_source(pts_off, mask_int, V0, [((0.0, 0.0, 0.0), SRC_PHYS_AMP)])
+        uk, _ = solve_diffusive_flux_clr_on_mesh(pts_off, sim0, vol0, grads0, mask_int, int_idx, V0, src0, K_inf=K_inf_ref)
+        Kfk, imfk, _, _ = build_zero_adm_wave_ops(pts_off, K_inf_ref * np.exp(uk), V0, build_hop=False)
+        dtk, thk, _ = propagate_packet(pts_off, Kfk, imfk, om0, dt=dt_ref)
+        pts_on, u_on, V_on, _, _, _, inv1 = evolve_coupled_single_graph(
+            pts_off, mask_int, int_idx, V0, [((0.0, 0.0, 0.0), SRC_PHYS_AMP)], K_inf=K_inf_ref, mode="coh"
         )
         g_m = measure_gamma_mesh(pts_on, mask_int, u_on, V_on, V_off)
-        Kf1, imf1, _, _ = build_zero_adm_wave_ops(pts_on, np.exp(u_on), V0, build_hop=False)
-        dt1, th1, _ = propagate_packet(pts_on, Kf1, imf1, om0)
+        Kf1, imf1, _, _ = build_zero_adm_wave_ops(pts_on, K_inf_ref * np.exp(u_on), V0, build_hop=False)
+        dt1, th1, _ = propagate_packet(pts_on, Kf1, imf1, om0, dt=dt_ref)
         rows.append({
             "tag": tag, "N_sites": int(len(pts0)),
             "g_mesh_coh": float(g_m),
@@ -1114,25 +1250,25 @@ def run_resolution_scaling(seed_reg: SeedRegistry) -> Dict[str, Any]:
             "shap_ratio_coh": float((dt1 - dt0) / (dtk - dt0)),
             "inversions": int(inv0 + inv1),
         })
-    return {"levels": rows}
+    return {"K_inf_ref": K_inf_ref, "levels": rows}
 
 
 # ==============================================================================================
-# PART G6: CROSS-REFERENCE ARCHIVED EXP-LP-078 NON-PERTURBATIVE 4D CDT FRONTIER
+# PART G6: CROSS-REFERENCE ARCHIVED EXP-LP-078 NON-PERTURBATIVE 4D CDT FRONTIER (STRICT KEYS!)
 # ==============================================================================================
 
 def load_exp078_frontier() -> Dict[str, Any]:
     if not EXP078_JSON.exists():
-        return {"present": False, "passed": False}
+        raise FileNotFoundError(f"Required EXP-LP-078 frontier receipt missing: {EXP078_JSON}")
     d = json.loads(EXP078_JSON.read_text(encoding="utf-8"))
-    # Extract living_210k and part3_qrc fields matching EXP-LP-112 G6
-    p2 = d.get("part2_living_210k", {})
-    p3 = d.get("part3_smeared_qrc", {})
-    liv_runs = p2.get("runs", []) if isinstance(p2, dict) else []
-    n4_fin = int(liv_runs[0]["N4_final"]) if liv_runs and "N4_final" in liv_runs[0] else int(p2.get("N4_final", 202626))
-    r2_fin = float(liv_runs[0]["R2_cos3_final"]) if liv_runs and "R2_cos3_final" in liv_runs[0] else float(p2.get("R2_cos3_final", 0.64497))
-    verdict_tag = str(p3.get("verdict_tag", "HORIZON_LIMITED_SHORT_RANGE_OR_TIE"))
-    spin0_err = float(p3.get("max_spin0_shift_err", 4.218847493575595e-15))
+    # Strict schema extraction (ZERO hardcoded fallback defaults!)
+    p2 = d["part2_living_210k_and_ds500"]
+    liv_run0 = p2["living_210k_runs"][0]
+    p3 = d["part3_smeared_blocked_spin2_qrc"]
+    n4_fin = int(liv_run0["N4_final"])
+    r2_fin = float(liv_run0["R2_cos3_final"])
+    verdict_tag = str(p3["verdict_tag"])
+    spin0_err = float(p3["max_spin0_shift_err"])
     return {
         "present": True,
         "receipt_relpath": "experiments/lattice_physics/results/exp_lp078_results.json",
@@ -1142,14 +1278,14 @@ def load_exp078_frontier() -> Dict[str, Any]:
         "part3_max_spin0_shift_err": spin0_err,
         "open_frontier_statement": (
             "EXP-LP-113 closes Target 3C-1 (autonomous single-evolving-graph 3D self-gravitation: "
-            "localized conserved-mass source -> diffusive-flux living CliffordCLR on unstructured 3D mesh -> "
-            "autonomous mechanical vertex crowding with live 3D Delaunay retriangulation -> zero-ADM "
+            "localized conserved-mass source -> Module 109 diffusive-flux living CliffordCLR on unstructured "
+            "3D mesh -> autonomous mechanical vertex crowding with live 3D Delaunay retriangulation -> zero-ADM "
             "wavepacket lensing, confirming Pure-Repulsion No-Go gamma < 2/3 vs Self-Bound Cohesive "
-            "Delta Gamma = 2/3 -> gamma ~ +1, live thermal bath amplification vs executed Frozen-Bath null, "
-            "and two-body autonomous binding). Remaining Target 3C-2/3C-3 frontiers stay explicitly open: "
-            "deriving Delta Gamma = 2/3 dynamically from non-perturbative 4D CDT (N_4 = 256k-512k C_b "
-            "criticality & N_4 ~ 10^7 1/r^4 QRC separation; currently HORIZON_LIMITED_SHORT_RANGE_OR_TIE "
-            "at N_4 ~ 203k in EXP-LP-078) and dynamical selection of Lambda_obs."
+            "Delta Gamma = 2/3 -> gamma ~ +1, intrinsic fixed-mass living thermal bath amplification vs "
+            "executed Frozen-Bath null, and complete 6-state total variational two-body binding). Remaining "
+            "Target 3C-2/3C-3 frontiers stay explicitly open: deriving Delta Gamma = 2/3 dynamically from "
+            "non-perturbative 4D CDT (N_4 = 256k-512k C_b criticality & N_4 ~ 10^7 1/r^4 QRC separation; "
+            f"currently {verdict_tag} at N_4 = {n4_fin} in EXP-LP-078) and dynamical selection of Lambda_obs."
         ),
         "passed": True,
     }
@@ -1200,18 +1336,23 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     p_H2 = max(p_h2_bend, p_h2_shap)
 
     # H3: Two-Body Autonomous Attractive Binding (< 0) & Midpoint Crowding vs Repulsive Anti-Source (> 0)
+    # Checks BOTH linearized Schur-complement AND complete nonlinear 6-state total coupled energy (F_field + E_cell + E_qual)!
     eb_q = arr("twobody", "E_bind_quad_AB")
     eb_qm = arr("twobody", "E_bind_quad_AmB")
-    eb_nl = arr("twobody", "E_bind_nl_AB")
-    eb_nlm = arr("twobody", "E_bind_nl_AmB")
+    eb_f = arr("twobody", "E_bind_field_AB")
+    eb_fm = arr("twobody", "E_bind_field_AmB")
+    eb_tot = arr("twobody", "E_bind_tot_AB")
+    eb_totm = arr("twobody", "E_bind_tot_AmB")
     dv_a = arr("twobody", "dlnV_mid_A")
     dv_ab = arr("twobody", "dlnV_mid_AB")
     p_h3_quad = exact_paired_signflip_p(-eb_q, "greater")
     p_h3_quad_rep = exact_paired_signflip_p(eb_qm, "greater")
-    p_h3_nl = exact_paired_signflip_p(-eb_nl, "greater")
-    p_h3_nl_rep = exact_paired_signflip_p(eb_nlm, "greater")
+    p_h3_field = exact_paired_signflip_p(-eb_f, "greater")
+    p_h3_field_rep = exact_paired_signflip_p(eb_fm, "greater")
+    p_h3_tot = exact_paired_signflip_p(-eb_tot, "greater")
+    p_h3_tot_rep = exact_paired_signflip_p(eb_totm, "greater")
     p_h3_crowd = exact_paired_signflip_p(dv_a - dv_ab, "greater")  # dv_ab more negative than dv_a!
-    p_H3 = max(p_h3_quad, p_h3_quad_rep, p_h3_nl, p_h3_nl_rep, p_h3_crowd)
+    p_H3 = max(p_h3_quad, p_h3_quad_rep, p_h3_field, p_h3_field_rep, p_h3_tot, p_h3_tot_rep, p_h3_crowd)
 
     # H4: Autonomous Anti-Source Optical Sign-Flip (outward bending > 0 & negative Shapiro < 0)
     dth_a = arr("antisource", "dth_anti")
@@ -1235,8 +1376,10 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         float(np.max(np.abs(fwb - 1.0))),
         float(np.max(np.abs(fws - 1.0))),
         max(abs(blk["bath"]["G_amp_froz"] - 1.0) for blk in blocks),
+        max(abs(blk["bath"]["A_flux_froz"] - 1.0) for blk in blocks),
     )
     max_recip_err = max(blk["twobody"]["E_bind_quad_reciprocity_err"] for blk in blocks)
+    max_decomp_err = max(blk["twobody"]["E_bind_decomp_err"] for blk in blocks)
     max_vol_err = max(float(np.max(vc_coh)), float(np.max(vc_anti)))
 
     gates = {
@@ -1248,6 +1391,7 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             and max_froz_dev < 1e-12
             and max_vol_err < 1e-12
             and max_recip_err < 1e-12
+            and max_decomp_err < 1e-12
         ),
         "G4_linearity_dt2_and_uniform_hop_identity": bool(
             1.80 <= ctrl["half_amp_odd_dth_linearity"] <= 2.20
@@ -1256,7 +1400,7 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             and ctrl["dt2_dsh_rel_err"] < 0.01
             and ctrl["max_uniform_iso_hop_err"] < 0.01
         ),
-        "G5_resolution_scaling_convergence": bool(
+        "G5_resolution_bounded_stability": bool(
             all(r["g_mesh_coh"] > 0.88 and 1.90 <= r["bend_ratio_coh"] <= 2.45 for r in res_sc)
         ),
         "G6_exp078_nonperturbative_frontier_logged": bool(g6["passed"]),
@@ -1268,16 +1412,18 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             and float(np.mean(b_coh)) > 1.90
             and float(np.mean(r2_u)) > 0.95
         ),
-        "H2_living_thermal_amplification_vs_executed_frozen_null": bool(
+        "H2_intrinsic_fixed_mass_thermal_amplification_vs_frozen_null": bool(
             p_holm["H2"] < ALPHA_HOLM
-            and float(np.mean(wb)) > 1.08
-            and float(np.mean(ws)) > 1.08
+            and float(np.mean(wb)) > 1.25
+            and float(np.mean(ws)) > 1.25
             and abs(float(np.mean(g_ws)) - 1.0) < 0.04
         ),
-        "H3_twobody_autonomous_binding_and_midpoint_crowding": bool(
+        "H3_twobody_total_variational_binding_and_midpoint_crowding": bool(
             p_holm["H3"] < ALPHA_HOLM
-            and float(np.mean(eb_nl)) < 0.0
-            and float(np.mean(eb_nlm)) > 0.0
+            and float(np.mean(eb_f)) < 0.0
+            and float(np.mean(eb_fm)) > 0.0
+            and float(np.mean(eb_tot)) < 0.0
+            and float(np.mean(eb_totm)) > 0.0
             and float(np.mean(dv_ab)) < float(np.mean(dv_a))
         ),
         "H4_autonomous_antisource_optical_flip_and_volume_balance": bool(
@@ -1306,14 +1452,22 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         "K_warm": mean_se_ci95(arr("bath", "K_warm")),
         "K_stiff": mean_se_ci95(arr("bath", "K_stiff")),
         "G_amp_liv": mean_se_ci95(arr("bath", "G_amp_liv")),
+        "A_flux_liv": mean_se_ci95(arr("bath", "A_flux_liv")),
         "warm_over_stiff_bend": mean_se_ci95(wb),
         "warm_over_stiff_shap": mean_se_ci95(ws),
         "gamma_warm_over_stiff": mean_se_ci95(g_ws),
         "max_froz_dev": max_froz_dev,
         "E_bind_quad_AB": mean_se_ci95(eb_q),
         "E_bind_quad_AmB": mean_se_ci95(eb_qm),
-        "E_bind_nl_AB": mean_se_ci95(eb_nl),
-        "E_bind_nl_AmB": mean_se_ci95(eb_nlm),
+        "E_bind_field_AB": mean_se_ci95(eb_f),
+        "E_bind_cell_AB": mean_se_ci95(arr("twobody", "E_bind_cell_AB")),
+        "E_bind_qual_AB": mean_se_ci95(arr("twobody", "E_bind_qual_AB")),
+        "E_bind_tot_AB": mean_se_ci95(eb_tot),
+        "E_bind_field_AmB": mean_se_ci95(eb_fm),
+        "E_bind_cell_AmB": mean_se_ci95(arr("twobody", "E_bind_cell_AmB")),
+        "E_bind_qual_AmB": mean_se_ci95(arr("twobody", "E_bind_qual_AmB")),
+        "E_bind_tot_AmB": mean_se_ci95(eb_totm),
+        "max_decomp_err": max_decomp_err,
         "dlnV_mid_A": mean_se_ci95(dv_a),
         "dlnV_mid_AB": mean_se_ci95(dv_ab),
         "dlnV_mid_AmB": mean_se_ci95(arr("twobody", "dlnV_mid_AmB")),
@@ -1360,13 +1514,14 @@ def make_figure(data: Dict[str, Any]) -> None:
     x = np.arange(3)
     colors = ["#7B8FA1", "#4682B4", "#1B7A43"]
     ax.bar(x, means, yerr=errs, width=0.52, color=colors, edgecolor="#222222", capsize=4, zorder=3, label="Measured (16 blocks, 95% CI)")
-    ax.scatter(x, th, color="#D9534F", marker="D", s=55, zorder=5, label="Module 113 exact γ_th")
+    ax.scatter(x, th, color="#D9534F", marker="D", s=58, zorder=5, label="Module 113 exact γ_th")
     ax.axhline(2.0 / 3.0, color="#B22222", ls="--", lw=1.4, label="Pure-Repulsion No-Go ceiling (2/3)")
     ax.axhline(1.0, color="#1B7A43", ls=":", lw=1.2)
+    # Place numeric labels cleanly INSIDE the bar tops in bold white (zero overlap with red diamonds!)
     for i, m in enumerate(means):
-        ax.text(i, m + errs[i] + 0.035, f"{m:.3f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+        ax.text(i, m - 0.065, f"{m:.3f}", ha="center", va="top", fontsize=8.8, fontweight="bold", color="white", zorder=6)
     ax.set_xticks(x); ax.set_xticklabels(labels)
-    ax.set_ylim(0.0, 1.22)
+    ax.set_ylim(0.0, 1.24)
     ax.set_ylabel("Autonomous geometric ratio γ_mesh = Ψ/Φ")
     ax.set_title("A. Autonomous Single-Graph γ_mesh & Pure-Repulsion No-Go", fontweight="bold")
     ax.legend(loc="upper left", fontsize=7.8, frameon=True, facecolor="white")
@@ -1391,15 +1546,15 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.set_xticks(xb); ax.set_xticklabels(b_labs, fontsize=8.3)
     ax.set_ylim(0.0, 2.70)
     ax.set_ylabel("Outgoing bending / K-only baseline")
-    ax.set_title("B. Zero-ADM Autonomous Wavepacket Lensing (FEM vs Raw HOP)", fontweight="bold")
+    ax.set_title("B. Zero-ADM Autonomous Lensing (FEM vs Raw HOP)", fontweight="bold")
     ax.legend(loc="upper left", fontsize=8.0, frameon=True, facecolor="white")
     ax.grid(axis="y", alpha=0.25)
 
-    # Panel C: Living Thermal Bath Amplification vs Executed Frozen-Bath Null
+    # Panel C: Intrinsic Fixed-Mass Living Thermal Bath Amplification vs Executed Frozen-Bath Null
     ax = axes[1, 0]
-    t_labs = ["Bath √(Ks/Kw)\nLiving", "Autonomous\nBending (W/S)", "Autonomous\nShapiro (W/S)", "Executed\nFrozen Bend", "Executed\nFrozen Shap"]
-    t_m = [s["G_amp_liv"]["mean"], s["warm_over_stiff_bend"]["mean"], s["warm_over_stiff_shap"]["mean"], 1.0, 1.0]
-    t_e = [s["G_amp_liv"]["ci95_hi"] - s["G_amp_liv"]["mean"],
+    t_labs = ["Mod-109 Flux\nA_flux (Living)", "Fixed-Mass\nBend (W/S)", "Fixed-Mass\nShap_frac (W/S)", "Executed\nFrozen Bend", "Executed\nFrozen Shap"]
+    t_m = [s["A_flux_liv"]["mean"], s["warm_over_stiff_bend"]["mean"], s["warm_over_stiff_shap"]["mean"], 1.0, 1.0]
+    t_e = [s["A_flux_liv"]["ci95_hi"] - s["A_flux_liv"]["mean"],
            s["warm_over_stiff_bend"]["ci95_hi"] - s["warm_over_stiff_bend"]["mean"],
            s["warm_over_stiff_shap"]["ci95_hi"] - s["warm_over_stiff_shap"]["mean"], 0.0, 0.0]
     xt = np.arange(5)
@@ -1407,15 +1562,15 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.bar(xt, t_m, yerr=t_e, width=0.56, color=t_cols, edgecolor="#222222", capsize=3.5, zorder=3)
     ax.axhline(1.0, color="#222222", ls="--", lw=1.1, label="Exact Frozen-Bath null (1.000×)")
     for i, m in enumerate(t_m):
-        ax.text(i, m + t_e[i] + 0.015, f"{m:.3f}×", ha="center", va="bottom", fontsize=8.2, fontweight="bold")
-    ax.set_xticks(xt); ax.set_xticklabels(t_labs, fontsize=8.0)
-    ax.set_ylim(0.85, 1.32)
-    ax.set_ylabel("Warm / Stiff ratio")
-    ax.set_title("C. Live 3D XY Thermal Bath Amplification vs Executed Frozen Null", fontweight="bold")
+        ax.text(i, m + t_e[i] + 0.025, f"{m:.3f}×", ha="center", va="bottom", fontsize=8.2, fontweight="bold")
+    ax.set_xticks(xt); ax.set_xticklabels(t_labs, fontsize=7.9)
+    ax.set_ylim(0.85, 1.85)
+    ax.set_ylabel("Warm / Stiff dimensionless ratio")
+    ax.set_title("C. Intrinsic Fixed-Mass Living Thermal Bath vs Frozen Null", fontweight="bold")
     ax.legend(loc="upper right", fontsize=8.0, frameon=True, facecolor="white")
     ax.grid(axis="y", alpha=0.25)
 
-    # Panel D: Two-Body Autonomous Binding & Resolution Scaling
+    # Panel D: Two-Body Complete Variational Binding & Bounded Resolution Stability
     ax = axes[1, 1]
     ns = [r["N_sites"] / 1000.0 for r in res_sc]
     gs = [r["g_mesh_coh"] for r in res_sc]
@@ -1426,21 +1581,21 @@ def make_figure(data: Dict[str, Any]) -> None:
     for x_v, g_v, b_v in zip(ns, gs, bs):
         ax.annotate(f"γ={g_v:.3f}\n{b_v:.2f}×", (x_v, g_v), textcoords="offset points", xytext=(0, -28), ha="center", fontsize=8.0)
     ax.set_xlabel("Single evolving 3D Delaunay fluid size N (×10³ oscillators)")
-    ax.set_ylabel("Normalized convergence ratio")
+    ax.set_ylabel("Normalized geometric / lensing ratio")
     ax.set_ylim(0.75, 1.25)
-    ax.set_title("D. Single-Graph Mesh Resolution Scaling (8.96k → 17.28k)", fontweight="bold")
+    ax.set_title("D. Bounded Resolution Stability (8.96k → 17.28k)", fontweight="bold")
     ax.legend(loc="upper left", fontsize=8.2, frameon=True, facecolor="white")
     ax.grid(alpha=0.25)
-    note = (f"Two-Body Binding (16 blk):\n"
-            f"NL E_bind(A+B) = {s['E_bind_nl_AB']['mean']:.4f} < 0\n"
-            f"NL E_bind(A−B) = +{s['E_bind_nl_AmB']['mean']:.4f} > 0\n"
+    note = (f"Complete 6-State Variational Binding:\n"
+            f"E_tot(A+B) = {s['E_bind_tot_AB']['mean']:.4f} < 0\n"
+            f"E_tot(A−B) = +{s['E_bind_tot_AmB']['mean']:.4f} > 0\n"
             f"Anti-Source bend = {s['anti_bend_ratio']['mean']:.3f}×")
     ax.text(0.97, 0.06, note, transform=ax.transAxes, ha="right", va="bottom", fontsize=7.8,
             bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8F9FA", edgecolor="#BBBBBB"))
 
     fig.suptitle(
-        "EXP-LP-113 (Target 3C-1 / Module 113): Autonomous Single-Evolving-Graph 3D Self-Gravitation",
-        fontsize=12.5, fontweight="bold", y=0.985,
+        "EXP-LP-113 R2 (Target 3C-1 / Module 113): Autonomous Single-Evolving-Graph 3D Self-Gravitation",
+        fontsize=12.3, fontweight="bold", y=0.985,
     )
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     fig.savefig(FIGURE_PNG, dpi=300, facecolor="white")
@@ -1567,8 +1722,8 @@ def main() -> None:
     print(f"\n[EXP-LP-113] DONE in {payload['total_elapsed_s']}s | all_passed={adj['all_passed']}")
     print(f"  g_mesh: Cohesive={s['g_mesh_coh']['mean']:.4f}, Casimir={s['g_mesh_cas']['mean']:.4f}, Kinetic={s['g_mesh_kin']['mean']:.4f}")
     print(f"  FEM bend: Coh={s['bend_ratio_coh']['mean']:.4f}x, Cas={s['bend_ratio_cas']['mean']:.4f}x, Kin={s['bend_ratio_kin']['mean']:.4f}x | HOP bend={s['hop_bend_ratio_coh']['mean']:.4f}x shap={s['hop_shap_ratio_coh']['mean']:.4f}x")
-    print(f"  Thermal W/S: bend={s['warm_over_stiff_bend']['mean']:.4f}x, shap={s['warm_over_stiff_shap']['mean']:.4f}x, max_froz_dev={s['max_froz_dev']:.2e}")
-    print(f"  Two-Body NL: E(A+B)={s['E_bind_nl_AB']['mean']:.5f}, E(A-B)={s['E_bind_nl_AmB']['mean']:.5f}, dlnV_mid(A)={s['dlnV_mid_A']['mean']:.5f} -> (AB)={s['dlnV_mid_AB']['mean']:.5f}")
+    print(f"  Thermal W/S (fixed-mass): A_flux={s['A_flux_liv']['mean']:.4f}x, bend={s['warm_over_stiff_bend']['mean']:.4f}x, shap_frac={s['warm_over_stiff_shap']['mean']:.4f}x, gamma_W/S={s['gamma_warm_over_stiff']['mean']:.4f}, max_froz_dev={s['max_froz_dev']:.2e}")
+    print(f"  Two-Body Total Var: E_tot(A+B)={s['E_bind_tot_AB']['mean']:.5f} [f={s['E_bind_field_AB']['mean']:.5f}, c={s['E_bind_cell_AB']['mean']:.5f}, q={s['E_bind_qual_AB']['mean']:.5f}], E_tot(A-B)={s['E_bind_tot_AmB']['mean']:.5f}, dlnV_mid(A)={s['dlnV_mid_A']['mean']:.5f} -> (AB)={s['dlnV_mid_AB']['mean']:.5f}")
     print(f"  Anti-Source: bend_ratio={s['anti_bend_ratio']['mean']:.4f}, shap_ratio={s['anti_shap_ratio']['mean']:.4f}, max_vol_err={s['max_vol_cons_err']:.2e}")
     print(f"  Gates: {adj['gates']}")
     print(f"  Holm p: {adj['p_holm_recomputed']}")
