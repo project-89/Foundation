@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2218,
+  "standalone_mathematics": 2221,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 65,
+  "eft_interface_bridged": 67,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 447,
+  {"total": 452,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 349,
+    "standalone_mathematics": 352,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 65,
+    "eft_interface_bridged": 67,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 447,
+ {"total": 452,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -3332,6 +3332,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingHypercolorRunningDiscreteRelaxationAndCurvatureExcess.hypercolor_color_rg_monotonicity_and_casimir_sign_inversion_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 2 (MOD 114) — ANISOTROPIC RADIAL `HOP` ZERO-BENDING NO-GO & ISOTROPIC FLUID CURE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.anisotropic_radial_hop_zero_bending_nogo_and_isotropic_fluid_cure_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4A (MOD 114) — `.rooted` JOINT ADJOINT, ANISOTROPIC `HOP` & SHAPIRO BRIDGE (`eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.canonical_living_joint_variational_adjoint_hop_and_shapiro_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 114) — NON-VACUOUS JOINT ADJOINT, `HOP` & SHAPIRO WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.canonical_living_joint_variational_adjoint_hop_and_shapiro_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 1 (MOD 114) — ZERO-TADPOLE COHESIVE ENERGY, DISCRETE ADJOINT + MAXWELL STRESS & BREATHING BINDING",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.joint_variational_adjoint_box_tension_and_breathing_binding_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 3 (MOD 114) — SHAPIRO SHORTFALL DECOMPOSITION (RAREFACTION, O(A^2) MIDPOINT, EULERIAN CENTROID)",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.shapiro_shortfall_decomposition_rarefaction_even_bias_and_eulerian_cure_law"},
    {"uses_typed_bridge": true,
     "total_conjuncts": 1,
     "title":
@@ -6539,12 +6599,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 349,
+   "standalone_mathematics": 352,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 65,
+   "eft_interface_bridged": 67,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -6882,7 +6942,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3387,
+ "node_count": 3392,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -7136,6 +7196,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingHypercolorRunningDiscreteRelaxationAndCurvatureExcess.canonical_physical_alignment_witness_and_wall_curvature_excess"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4A (MOD 114) — `.rooted` JOINT ADJOINT, ANISOTROPIC `HOP` & SHAPIRO BRIDGE (`eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.canonical_living_joint_variational_adjoint_hop_and_shapiro_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 114) — NON-VACUOUS JOINT ADJOINT, `HOP` & SHAPIRO WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.canonical_living_joint_variational_adjoint_hop_and_shapiro_witness"},
   {"total_conjuncts": 1,
    "title":
    "PART 4A (MOD 107) — `.rooted` 3-SHELL LIVING SPATIAL BOWL, RANGE GROWTH & FINITE SUPER-ADDITIVITY BRIDGE (`eft_interface_bridged`)",
