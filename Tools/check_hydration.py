@@ -166,7 +166,7 @@ def verify(folder):
                 abs((dssq1 - dssq0) - ga["d_ds_sq"]),
             )
 
-            rm, dsm, rgm, _, _, _ = shape_metrics(tr_mid["bb"], ref)
+            rm, dsm, rgm, _, _, _ = shape_metrics(tr_mid["mid"]["bb"], ref)
             max_svd_mid = max(max_svd_mid, abs((rm - r0) - ga["mid"]["delta"]))
             max_ds_mid = max(max_ds_mid, abs((dsm - ds0) - ga["mid"]["d_shape"]))
 
